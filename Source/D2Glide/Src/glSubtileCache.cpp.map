@@ -4,7 +4,7 @@
   "file": "Source/D2Glide/Src/glSubtileCache.cpp",
   "functions": [
     {
-      "name": "GLSUBTILE_Initialize",
+      "name": "Init",
       "address": "0050ed90",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Glide::glSubtileCache",
       "calledFunctions": [
-        "GLSUBTILE_Initialize",
+        "Init",
         "AllocClientMemory",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -49,7 +49,7 @@
       ]
     },
     {
-      "name": "GLSUBTILE_AppendNodeToTail",
+      "name": "sAppendNodeToTail",
       "address": "0050ef40",
       "lines": [
         {
@@ -59,7 +59,7 @@
       ],
       "namespace": "D2Glide::glSubtileCache",
       "calledFunctions": [
-        "GLSUBTILE_AppendNodeToTail"
+        "sAppendNodeToTail"
       ],
       "usedTypes": [
         "GlSubtileCacheNodeStrc",
@@ -103,7 +103,7 @@
       ]
     },
     {
-      "name": "GLSUBTILE_RemoveNodeFromHead",
+      "name": "RemoveNodeFromHead",
       "address": "0050ef80",
       "lines": [
         {
@@ -113,7 +113,7 @@
       ],
       "namespace": "D2Glide::glSubtileCache",
       "calledFunctions": [
-        "GLSUBTILE_RemoveNodeFromHead"
+        "RemoveNodeFromHead"
       ],
       "usedTypes": [
         "GlSubtileCacheNodeStrc",
@@ -154,7 +154,7 @@
       ]
     },
     {
-      "name": "GLSUBTILE_RemoveNodeByIndex",
+      "name": "sRemoveNodeByIndex",
       "address": "0050efe0",
       "lines": [
         {
@@ -164,11 +164,11 @@
       ],
       "namespace": "D2Glide::glSubtileCache",
       "calledFunctions": [
-        "GLSUBTILE_RemoveNodeByIndex",
+        "sRemoveNodeByIndex",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "GLSUBTILE_RemoveNodeFromHead"
+        "RemoveNodeFromHead"
       ],
       "usedTypes": [
         "GlSubtileCacheNodeStrc",
@@ -189,7 +189,7 @@
       ]
     },
     {
-      "name": "GLSUBTILE_AllocateNode",
+      "name": "sAllocNode",
       "address": "0050f070",
       "lines": [
         {
@@ -199,7 +199,7 @@
       ],
       "namespace": "D2Glide::glSubtileCache",
       "calledFunctions": [
-        "GLSUBTILE_AllocateNode",
+        "sAllocNode",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -218,7 +218,7 @@
       ]
     },
     {
-      "name": "GLSUBTILE_PromoteNodeToMRU",
+      "name": "PromoteNodeToMRU",
       "address": "0050f0f0",
       "lines": [
         {
@@ -228,9 +228,9 @@
       ],
       "namespace": "D2Glide::glSubtileCache",
       "calledFunctions": [
-        "GLSUBTILE_PromoteNodeToMRU",
-        "GLSUBTILE_RemoveNodeByIndex",
-        "GLSUBTILE_AppendNodeToTail",
+        "PromoteNodeToMRU",
+        "sRemoveNodeByIndex",
+        "sAppendNodeToTail",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -273,7 +273,7 @@
       ]
     },
     {
-      "name": "GLSUBTILE_InvalidateByIndex",
+      "name": "InvalidateByIndex",
       "address": "0050f1b0",
       "lines": [
         {
@@ -283,8 +283,8 @@
       ],
       "namespace": "D2Glide::glSubtileCache",
       "calledFunctions": [
-        "GLSUBTILE_InvalidateByIndex",
-        "GLSUBTILE_RemoveNodeByIndex"
+        "InvalidateByIndex",
+        "sRemoveNodeByIndex"
       ],
       "usedTypes": [
         "GlSubtileCacheStrc"
@@ -302,7 +302,7 @@
       ]
     },
     {
-      "name": "GLSUBTILE_Destroy",
+      "name": "Destroy",
       "address": "0050f210",
       "lines": [
         {
@@ -312,7 +312,7 @@
       ],
       "namespace": "D2Glide::glSubtileCache",
       "calledFunctions": [
-        "GLSUBTILE_Destroy",
+        "Destroy",
         "FreeClientMemory"
       ],
       "usedTypes": [
@@ -333,7 +333,7 @@
       ]
     },
     {
-      "name": "GLSUBTILE_EnsureCapacity",
+      "name": "EnsureCapacity",
       "address": "0050f2b0",
       "lines": [
         {
@@ -343,8 +343,8 @@
       ],
       "namespace": "D2Glide::glSubtileCache",
       "calledFunctions": [
-        "GLSUBTILE_EnsureCapacity",
-        "GLSUBTILE_AllocateNode"
+        "EnsureCapacity",
+        "sAllocNode"
       ],
       "usedTypes": [
         "GlSubtileCacheNodeStrc",

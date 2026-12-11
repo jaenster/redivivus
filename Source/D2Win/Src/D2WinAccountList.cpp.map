@@ -213,7 +213,7 @@
         "SetAndReturnLastFont",
         "CONTAINER_InitializeBuffer",
         "D2WINFONT_GetCurrentFontHeight",
-        "D2GFX_DrawSolidRectEx",
+        "DrawSolidRectEx",
         "win2Unicode",
         "DRAW_text"
       ],

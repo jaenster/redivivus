@@ -32,7 +32,7 @@ struct D2DrlgTileDataStrc {
     /* 0x1C */ int nTileType; // Tile orientation/type (0=floor, 3=left wall, 4=right wall, 0xD=shadow, etc)
     /* 0x20 */ struct D2DrlgTileDataStrc * pNext; // Next tile in linked list (or next in array when no links)
     /* 0x24 */ int nTransitionFlags; // Bit0 = wall currently faded for player occlusion (selects aIntensityTable_Mode1 in dWallPass), bit1 = fade in progress, bit2 = hide when the fade ends (WALL2_AddWallTile, dWallPass)
-    /* 0x28 */ uint8_t nCurrentAlpha; // Current wall alpha (0xFF opaque, 0 hidden); drawn via D2GFX_DrawTransWallTile when not 0xFF, interpolated nAlphaStart->nAlphaEnd while nTransitionFlags bit1 is set (dWallPass, WALL2_DrawWallTilesWithAlpha)
+    /* 0x28 */ uint8_t nCurrentAlpha; // Current wall alpha (0xFF opaque, 0 hidden); drawn via DrawTransWallTile when not 0xFF, interpolated nAlphaStart->nAlphaEnd while nTransitionFlags bit1 is set (dWallPass, WALL2_DrawWallTilesWithAlpha)
     /* 0x29 */ uint8_t nAlphaStart; // Fade start alpha; WALL2_AddWallTile sets 0x80/0xFF when the wall starts fading, the room-tile initialisers 0xFF
     /* 0x2A */ uint8_t nAlphaEnd; // Fade target alpha; copied to nCurrentAlpha when the fade deadline nFadeEndTime passes
     /* 0x2B */ uint8_t nIntensity; // No 1.14d reader or writer found among the tile functions (the initialisers write only +0x28..+0x2a); name unverified

@@ -250,7 +250,7 @@ static D2_FORCEINLINE uint32_t RENDERER_GLIDE_AlignTexAddress(uint32_t dwAddress
     return dwAddress;
 }
 
-int32_t __fastcall RENDERER_GLIDE_InitDebugFont(FxU32 dwTexMemStart, int32_t nTexMemAlignment) {
+int32_t __fastcall InitDebugFont(FxU32 dwTexMemStart, int32_t nTexMemAlignment) {
     const int nTexStride = (int)RENDERER_GLIDE_AlignTexAddress(0x80, nTexMemAlignment);
     const int nTotalSize = nTexStride * 0x60;
     dwTexMemStart = RENDERER_GLIDE_AlignTexAddress(dwTexMemStart, nTexMemAlignment);
@@ -292,10 +292,10 @@ int32_t __fastcall RENDERER_GLIDE_InitDebugFont(FxU32 dwTexMemStart, int32_t nTe
     return nTotalSize;
 }
 
-void __stdcall RENDERER_GLIDE_GenerateDebugFont() {
+void __stdcall GenerateDebugFont() {
     // Static local variables (originally global data)
-    static uint32_t gnGlideDebugFontTextureHandle = 0xffffff; D2_STATIC_GUARD(gnGlideDebugFontTextureHandle, "D2Glide::Renderer::Glide::RENDERER_GLIDE_GenerateDebugFont::gnGlideDebugFontTextureHandle");
-    static COLORREF gnGlideDebugFontBkColor = 0; D2_STATIC_GUARD(gnGlideDebugFontBkColor, "D2Glide::Renderer::Glide::RENDERER_GLIDE_GenerateDebugFont::gnGlideDebugFontBkColor");
+    static uint32_t gnGlideDebugFontTextureHandle = 0xffffff; D2_STATIC_GUARD(gnGlideDebugFontTextureHandle, "D2Glide::Renderer::Glide::GenerateDebugFont::gnGlideDebugFontTextureHandle");
+    static COLORREF gnGlideDebugFontBkColor = 0; D2_STATIC_GUARD(gnGlideDebugFontBkColor, "D2Glide::Renderer::Glide::GenerateDebugFont::gnGlideDebugFontBkColor");
 
     HDC hdc = CreateCompatibleDC((HDC)0x0);
     HFONT hFont = CreateFontA(10, 0, 0, 0, 400, 0, 0, 0, 0, 0, 0, 0, 1, "Courier");
@@ -334,7 +334,7 @@ void __stdcall RENDERER_GLIDE_GenerateDebugFont() {
     DeleteDC(hdc);
 }
 
-void __stdcall RENDERER_GLIDE_FreeDebugFont() {
+void __stdcall FreeDebugFont() {
     if (!gpGlideDebugFontTexture) {
       return;
     }
@@ -343,7 +343,7 @@ void __stdcall RENDERER_GLIDE_FreeDebugFont() {
     gpGlideDebugFontTexture = 0;
 }
 
-static int32_t __stdcall RENDERER_GLIDE_DrawDebugChar(int32_t nPosX, int32_t nPosY, char byChar) {
+static int32_t __stdcall sDrawDebugChar(int32_t nPosX, int32_t nPosY, char byChar) {
     if (nPosX > 0x280) {
       return 0;
     }
@@ -375,13 +375,13 @@ void __fastcall DrawString(int32_t nPosX, int32_t nPosY, char * szFormat, va_lis
     char szBuf[512];
     int nStrLen = wvsprintfA(szBuf, szFormat, va);
     int nStartX = nPosX;
-    RENDERER_GLIDE_SetColorCombine(1);
-    RENDERER_GLIDE_SetAlphaBlendMode(1);
-    RENDERER_GLIDE_SetTextureFiltering(1);
-    RENDERER_GLIDE_SetTextureMode(gnGlideDebugFontTMU);
+    SetColorCombine(1);
+    SetAlphaBlendMode(1);
+    SetTextureFiltering(1);
+    SetTextureMode(gnGlideDebugFontTMU);
     for (nCharIdx = 0; nCharIdx < nStrLen; nCharIdx++) {
       int32_t nCharAdvance;
-      nCharAdvance = RENDERER_GLIDE_DrawDebugChar(nPosX, nPosY, szBuf[nCharIdx]);
+      nCharAdvance = sDrawDebugChar(nPosX, nPosY, szBuf[nCharIdx]);
       nPosX += nCharAdvance;
       if (szBuf[nCharIdx] == '\n') {
         nPosY += 0xc;

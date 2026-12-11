@@ -1128,8 +1128,8 @@
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
         "ExitFunction",
-        "D2GFX_DestroyWindow",
-        "D2GFX_Release"
+        "D2GfxDestroyWindow",
+        "Release"
       ],
       "dh": "1e0f517d",
       "paramStorage": [
@@ -1280,7 +1280,7 @@
       "calledFunctions": [
         "InGameDraw",
         "CleanupAfterLoadingAct",
-        "D2GFX_EndCutSceneReturnSceneState",
+        "EndCutSceneReturnSceneState",
         "GetPlayerUnit_UI",
         "VIEW_GetViewRect",
         "GetScreenX",
@@ -1290,14 +1290,14 @@
         "GAMEVIEW_PrepareScene",
         "WeatherEffects",
         "DRLGENV_GetLightColorFromAct",
-        "D2GFX_SetGlobalLight",
+        "SetGlobalLight",
         "GetCurrentRoom",
         "DRLGROOM_GetLevelIdFromRoom",
         "TXT_Levels_GetLine",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "D2GFX_BeginScene",
+        "BeginScene",
         "DRAW_SetOrReloadPalleteMain",
         "DRAW_UpdateMouseWorldOffsets",
         "DRAW_GetTypeOfBorder",
@@ -1307,8 +1307,8 @@
         "nullSub_CharonGameDraw",
         "DrawCursor",
         "DRAW_UI_FPSStats",
-        "D2GFX_ClearScreen",
-        "D2GFX_EndScene"
+        "ClearScreen",
+        "EndScene"
       ],
       "usedTypes": [
         "D2LevelsTxt",
@@ -1339,9 +1339,9 @@
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
         "DrawLoadingMessage",
-        "D2GFX_EndCutSceneReturnSceneState",
-        "D2GFX_BeginScene",
-        "D2GFX_ClearScreen",
+        "EndCutSceneReturnSceneState",
+        "BeginScene",
+        "ClearScreen",
         "SetAndReturnLastFont",
         "GetLocaleString",
         "DRAW_text0",
@@ -1350,7 +1350,7 @@
         "DRAW_text",
         "D2WINFONT_FreeWordWrapList",
         "RENDERER_DrawOutOfGameScene",
-        "D2GFX_EndScene"
+        "EndScene"
       ],
       "usedTypes": [
         "D2TextLineStrc",
@@ -1654,14 +1654,14 @@
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
         "DrawBetaScreen",
-        "D2GFX_EndCutSceneReturnSceneState",
-        "D2GFX_BeginScene",
+        "EndCutSceneReturnSceneState",
+        "BeginScene",
         "IMAGE_LoadDC6Ex",
         "GetTickCount",
         "D2WINPAL_LoadActPalette",
         "memset",
-        "D2GFX_DrawImage",
-        "D2GFX_EndScene",
+        "DrawImage",
+        "EndScene",
         "DC6_FreeAndDelete",
         "D2CLIENT_SetExitVar1"
       ],
@@ -2157,7 +2157,7 @@
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
         "ClientInit_AspectRatio",
-        "D2GFX_DisableFixAspect"
+        "DisableFixAspect"
       ],
       "usedTypes": [
         "D2IniConfigStrc"
@@ -2331,7 +2331,7 @@
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
         "ClientInit_Vsync",
-        "D2GFX_EnableVSync"
+        "EnableVSync"
       ],
       "usedTypes": [
         "D2IniConfigStrc"
@@ -3763,14 +3763,14 @@
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
         "DRAW_Congratz",
-        "D2GFX_EndCutSceneReturnSceneState",
-        "D2GFX_BeginScene",
+        "EndCutSceneReturnSceneState",
+        "BeginScene",
         "sprintf",
         "IMAGE_LoadDC6Ex",
         "LoadPalette",
         "memset",
         "DRAW_SetOrReloadPalleteMain",
-        "D2GFX_DrawImage",
+        "DrawImage",
         "SetAndReturnLastFont",
         "GAMEDATA_DrawLoadingScreenText",
         "GAMEDATA_DrawCharacterPortrait",
@@ -3778,7 +3778,7 @@
         "GetLocaleString",
         "DRAW_text",
         "DrawCursor",
-        "D2GFX_EndScene",
+        "EndScene",
         "DC6_FreeAndDelete",
         "D2CLIENT_SetExitVar1"
       ],
@@ -3893,7 +3893,7 @@
       "calledFunctions": [
         "CLIENT_GameLoopFrame",
         "GetPlayerUnit_UI",
-        "D2GFX_EndCutSceneReturnSceneState",
+        "EndCutSceneReturnSceneState",
         "GetTickCount",
         "UI_GetFlag",
         "GetCurrentRoom",

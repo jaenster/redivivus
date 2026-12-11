@@ -4,7 +4,7 @@
   "file": "Source/D2Direct3D/Src/d3dEngine.cpp",
   "functions": [
     {
-      "name": "RENDERER_D3D_CreateFontTextures",
+      "name": "CreateFontTextures",
       "address": "006b72a0",
       "lines": [
         {
@@ -14,12 +14,12 @@
       ],
       "namespace": "D2Direct3D::Renderer::Direct3D",
       "calledFunctions": [
-        "RENDERER_D3D_CreateFontTextures",
-        "RENDERER_D3D_CreateSystemMemoryTexture",
+        "CreateFontTextures",
+        "CreateSystemMemoryTexture",
         "memset",
-        "DIRECTD3D_LogError",
-        "RENDERER_D3D_CreateSurfaceWithTexture",
-        "RENDERER_D3D_CopySurfacePixels",
+        "DirectD3DLogError",
+        "CreateSurfaceWithTexture",
+        "CopySurfacePixels",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -38,7 +38,7 @@
       "dh": "ce2ba457"
     },
     {
-      "name": "Unreferenced_006b74f0",
+      "name": "SetFontTexturesPalette",
       "address": "006b74f0",
       "lines": [
         {
@@ -48,8 +48,8 @@
       ],
       "namespace": "D2Direct3D::Renderer::Direct3D",
       "calledFunctions": [
-        "Unreferenced_006b74f0",
-        "DIRECTD3D_LogError",
+        "SetFontTexturesPalette",
+        "DirectD3DLogError",
         "SetPalette"
       ],
       "dh": "4b511025",
@@ -61,7 +61,7 @@
       ]
     },
     {
-      "name": "RENDERER_D3D_DrawGlyph",
+      "name": "DrawGlyph",
       "address": "006b7530",
       "lines": [
         {
@@ -71,7 +71,7 @@
       ],
       "namespace": "D2Direct3D::Renderer::Direct3D",
       "calledFunctions": [
-        "RENDERER_D3D_DrawGlyph"
+        "DrawGlyph"
       ],
       "dh": "21c519d4",
       "paramStorage": [
@@ -101,10 +101,10 @@
       "namespace": "D2Direct3D::Renderer::Direct3D",
       "calledFunctions": [
         "DrawString",
-        "RENDERER_D3D_SetBlendMode",
+        "SetBlendMode2",
         "SetBlendMode",
-        "RENDERER_D3D_SetTextureFilterMode",
-        "RENDERER_D3D_DrawGlyph"
+        "SetTextureFilterMode",
+        "DrawGlyph"
       ],
       "usedTypes": [
         "va_list"
@@ -130,7 +130,7 @@
       ]
     },
     {
-      "name": "RENDERER_D3D_InitializeFontSystem",
+      "name": "InitFontSystem",
       "address": "006b76d0",
       "lines": [
         {
@@ -140,8 +140,8 @@
       ],
       "namespace": "D2Direct3D::Renderer::Direct3D",
       "calledFunctions": [
-        "RENDERER_D3D_InitializeFontSystem",
-        "RENDERER_D3D_CreateFontTextures"
+        "InitFontSystem",
+        "CreateFontTextures"
       ],
       "dh": "1fd5469d",
       "paramStorage": [
@@ -152,7 +152,7 @@
       ]
     },
     {
-      "name": "RENDERER_D3D_IsShadowBlendingEnabled",
+      "name": "IsShadowBlendingEnabled",
       "address": "006b77a0",
       "lines": [
         {
@@ -162,7 +162,7 @@
       ],
       "namespace": "D2Direct3D::Renderer::Direct3D",
       "calledFunctions": [
-        "RENDERER_D3D_IsShadowBlendingEnabled"
+        "IsShadowBlendingEnabled"
       ],
       "dh": "a4113d79"
     },
@@ -181,10 +181,10 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "RENDERER_D3D_SetBlendMode",
+        "SetBlendMode2",
         "SetBlendMode",
-        "RENDERER_D3D_SetTextureFilterMode",
-        "PALETTE_GetColorByIndex"
+        "SetTextureFilterMode",
+        "PaletteGetColorByIndex"
       ],
       "usedTypes": [
         "D2D3DVertexStrc",
@@ -233,10 +233,10 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "RENDERER_D3D_SetBlendMode",
+        "SetBlendMode2",
         "SetBlendMode",
-        "RENDERER_D3D_SetTextureFilterMode",
-        "PALETTE_GetColorByIndex"
+        "SetTextureFilterMode",
+        "PaletteGetColorByIndex"
       ],
       "usedTypes": [
         "D2D3DVertexStrc",
@@ -282,10 +282,10 @@
       "namespace": "D2Direct3D::Renderer::Direct3D",
       "calledFunctions": [
         "DrawLine",
-        "PALETTE_GetColorByIndex",
-        "RENDERER_D3D_SetBlendMode",
+        "PaletteGetColorByIndex",
+        "SetBlendMode2",
         "SetBlendMode",
-        "RENDERER_D3D_SetTextureFilterMode"
+        "SetTextureFilterMode"
       ],
       "usedTypes": [
         "D2D3DVertexStrc",

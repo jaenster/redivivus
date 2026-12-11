@@ -50,27 +50,27 @@ namespace D2Glide::glFloorCache {
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Glide)
 // Initializes Glide floor cache with LRU eviction policy. Allocates node array (0x14 bytes per entry). Halts with error 0x2a if allocation fails.
 // @sourcefile .\Src\glFloorCache.cpp
-int __fastcall GLFLOOR_Initialize(struct GlFloorCacheStrc * pCache, int nVramStart, int nVramEnd, uint32_t dwFloorSize);
+int __fastcall Init(struct GlFloorCacheStrc * pCache, int nVramStart, int nVramEnd, uint32_t dwFloorSize);
 // Removes a floor cache node from the active LRU list by index. Returns pointer to removed node.
-struct GlFloorCacheNodeStrc * __fastcall GLFLOOR_RemoveNodeByIndex(struct GlFloorCacheStrc * pCache, int nNodeIndex);
+struct GlFloorCacheNodeStrc * __fastcall RemoveNodeByIndex(struct GlFloorCacheStrc * pCache, int nNodeIndex);
 // Promotes a floor cache node to most-recently-used position (active list tail).
-void __fastcall GLFLOOR_PromoteNodeToMRU(struct GlFloorCacheStrc * pCache, int nNodeIndex1Based);
+void __fastcall PromoteNodeToMRU(struct GlFloorCacheStrc * pCache, int nNodeIndex1Based);
 // Evicts the least recently used floor-tile node: unlinks the head of the active list (pActiveHead,
 // clearing pActiveTail when it empties), clears the node's tile's nTextureCacheIndex (word [pTile+0x42])
 // and detaches the tile, then appends the node to the free list and decrements nUsedCount. Halts on line
 // 0xd3 if pTile is null.
 // Provenance: 1.14d asm 0050f6d0 (MOV word [EDX+0x42] through node+8 at 0050f71d).
-void __fastcall GLFLOOR_EvictLRU(struct GlFloorCacheStrc * pCache);
-// Removes the floor-cache node at nNodeIndex from the active list (GLFLOOR_RemoveNodeByIndex), clears the
+void __fastcall EvictLRU(struct GlFloorCacheStrc * pCache);
+// Removes the floor-cache node at nNodeIndex from the active list (RemoveNodeByIndex), clears the
 // node's tile's nTextureCacheIndex (word [pTile+0x42]) and detaches the tile, then appends the node to
 // the free list and decrements nUsedCount. Halts on line 0xf1 if pTile is null.
-// Provenance: 1.14d asm 0050f750 (same tile-clear sequence as GLFLOOR_EvictLRU).
-void __fastcall GLFLOOR_InvalidateByIndex(struct GlFloorCacheStrc * pCache, int nNodeIndex);
+// Provenance: 1.14d asm 0050f750 (same tile-clear sequence as EvictLRU).
+void __fastcall InvalidateByIndex(struct GlFloorCacheStrc * pCache, int nNodeIndex);
 // Destroys floor cache by evicting all active entries and freeing node array memory.
 // @sourcefile .\Src\glFloorCache.cpp
-void __fastcall GLFLOOR_Destroy(struct GlFloorCacheStrc * pCacheData, struct GlFloorCacheStrc * pCache);
+void __fastcall Destroy(struct GlFloorCacheStrc * pCacheData, struct GlFloorCacheStrc * pCache);
 // Ensures cache has free capacity by allocating a node. If cache is full, evicts LRU entry first. Returns success status.
-short __fastcall GLFLOOR_EnsureCapacity(struct GlFloorCacheStrc * pCache);
+short __fastcall EnsureCapacity(struct GlFloorCacheStrc * pCache);
 #endif // D2_MODULE_D2Glide
 // 2 internal functions (defined in .cpp)
 

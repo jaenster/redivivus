@@ -173,9 +173,9 @@ void __thiscall Draw(::SpinnerImplementation * pThis) {
     sGfxData.pDC6 = pThis->pDC6;
     sGfxData.nFrameNumber = pThis->bUpPressed * 2;
     sGfxData.nDirection = 0;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, pThis->nUpButtonX, pThis->nUpButtonY, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, pThis->nUpButtonX, pThis->nUpButtonY, -1, DRAW_SOLID, nullptr);
     sGfxData.nFrameNumber = pThis->bDownPressed * 2 + 1;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, pThis->nDownButtonX, pThis->nDownButtonY, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, pThis->nDownButtonX, pThis->nDownButtonY, -1, DRAW_SOLID, nullptr);
 }
 
 BOOL __thiscall IsMouseOnUpButton(::SpinnerImplementation * pThis, D2UIMouseMsgStrc * pMsg) {

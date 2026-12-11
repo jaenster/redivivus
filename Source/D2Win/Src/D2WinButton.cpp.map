@@ -436,7 +436,7 @@
         "exit",
         "D2WINBUTTON_IsPointInside",
         "memset",
-        "D2GFX_DrawImage",
+        "DrawImage",
         "D2WINBUTTON_DrawText",
         "D2WINMAIN_GetFormImage"
       ],

@@ -76,9 +76,9 @@ void* GetHwnd(void);
 using D2gfx::D2GFX::GetHwnd;
 namespace D2gfx::D2GFX {
 // 1.14d mac: 002b5b81
-int D2GFX_GetScreenSize(int* pnWidth, int* pnHeight);
+int GetScreenSize(int* pnWidth, int* pnHeight);
 }
-using D2gfx::D2GFX::D2GFX_GetScreenSize;
+using D2gfx::D2GFX::GetScreenSize;
 // 1.14d mac: 002b5da4
 // Hands a Carbon event to the renderer; 0 without one.
 uint8_t FUN_002b5da4(EventRecord* pEvent);
@@ -139,7 +139,7 @@ bool MAC_IsMousePointInGameScreen(Point ptMouse) {
         if (FUN_002b5dc3(&ptLocal) != 0) {
             int nScreenWidth;
             int nScreenHeight;
-            D2GFX_GetScreenSize(&nScreenWidth, &nScreenHeight);
+            GetScreenSize(&nScreenWidth, &nScreenHeight);
             if (-1 < ptLocal.h && ptLocal.h <= nScreenWidth) {
                 if (-1 < ptLocal.v) {
                     return ptLocal.v <= nScreenHeight;
@@ -329,7 +329,7 @@ static uint8_t MAC_PostMouseMessage(uint32_t nMessage, uint32_t nWParamHigh, uin
         bInWindow = (short)nPoint < aWindowRect[3] && aWindowRect[1] <= (short)nPoint;
     }
     if (s_bEventsEnabled && (uint8_t)FUN_002b5dc3(&ptMouse)) {
-        D2GFX_GetScreenSize(&nScreenWidth, &nScreenHeight);
+        GetScreenSize(&nScreenWidth, &nScreenHeight);
         if (ptMouse.h < 0) {
             ptMouse.h = 0;
         }

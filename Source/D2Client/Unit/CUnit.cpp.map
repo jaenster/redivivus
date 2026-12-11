@@ -2122,7 +2122,7 @@
         "UpdatePops",
         "DRLGROOM_GetLevelIdFromRoom",
         "LVLTBLS_GetNoPer",
-        "D2GFX_SetPerspectiveCapable",
+        "SetPerspectiveCapable",
         "TXT_Levels_GetLine",
         "D2WINPAL_LoadActPalette",
         "PaletteSetAct",

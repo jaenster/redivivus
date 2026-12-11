@@ -215,7 +215,7 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_7(D2UnitStrc * p)
 // @sourcefile .\UI\showitems.cpp
 // 1.14d mac: 000dceef
 void __stdcall DRAW_AltItems() {
-    const uint32_t bPerspectiveActive = D2gfx::D2GFX::D2GFX_IsPerspectiveActive();
+    const uint32_t bPerspectiveActive = D2gfx::D2GFX::IsPerspectiveActive();
     D2UnitStrc* pPlayerUnit = UNIT::Player::GetPlayerUnit_UI();
     if (!pPlayerUnit) {
       return;
@@ -249,13 +249,13 @@ void __stdcall DRAW_AltItems() {
         if (bPerspectiveActive) {
           const int32_t nPrecisionX = D2Common::Units::GetPrecisionX(pItem);
           const int32_t nPrecisionY = D2Common::Units::GetPrecisionY(pItem);
-          if (!D2gfx::D2GFX::D2GFX_IsInPerspectiveBounds(nPrecisionX, nPrecisionY)) {
+          if (!D2gfx::D2GFX::IsInPerspectiveBounds(nPrecisionX, nPrecisionY)) {
             continue;
           }
 
           int nProjectedX;
           int nProjectedY;
-          D2gfx::D2GFX::D2GFX_AdjustPerspectivePosition(nPrecisionX, nPrecisionY, 0, &nProjectedX, &nProjectedY);
+          D2gfx::D2GFX::AdjustPerspectivePosition(nPrecisionX, nPrecisionY, 0, &nProjectedX, &nProjectedY);
           switch (Path::DRAW_GetTypeOfBorder()) {
             case 1:
               nProjectedX += -(ui::ScreenSizeX / 4);

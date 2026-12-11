@@ -15,7 +15,7 @@
       "namespace": "D2Win::Src::D2WinPalette",
       "calledFunctions": [
         "D2WINPALETTE_LoadPalettes",
-        "D2GFX_SetPaletteTable"
+        "SetPaletteTable"
       ],
       "usedTypes": [
         "uint8_t",
@@ -61,7 +61,7 @@
       "calledFunctions": [
         "DRAW_SetOrReloadPalleteMain",
         "GetTickCount",
-        "D2GFX_SetPalette"
+        "SetPalette"
       ],
       "dh": "6fdc0019"
     },
@@ -78,7 +78,7 @@
       "calledFunctions": [
         "D2WINPALETTE_SetPaletteIndex",
         "GetTickCount",
-        "D2GFX_SetPalette"
+        "SetPalette"
       ],
       "usedTypes": [
         "int32_t"
@@ -136,7 +136,7 @@
       "namespace": "D2Win::Src::D2WinPalette",
       "calledFunctions": [
         "Unreferenced_004fb1b0",
-        "D2GFX_SetPalette"
+        "SetPalette"
       ],
       "dh": "f3e8bb3c"
     },
@@ -179,7 +179,7 @@
         "memcpy",
         "FindNearestPaletteIndex",
         "D2WINPALETTE_LoadPalettes",
-        "D2GFX_SetPalette",
+        "SetPalette",
         "FreeClientMemory"
       ],
       "usedTypes": [
@@ -215,7 +215,7 @@
         "D2WINPAL_LoadActPalette",
         "sprintf",
         "D2WINPAL_LoadPaletteFiles",
-        "D2GFX_SetPalette"
+        "SetPalette"
       ],
       "usedTypes": [
         "int32_t",

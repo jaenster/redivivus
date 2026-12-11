@@ -235,7 +235,7 @@ typedef void (__stdcall *fnBinkFrameCallback)();
 namespace D2Glide::Renderer::Glide {
 
 // @sourcefile .\Src\glSmack.cpp
-void __stdcall GLSMACK_AllocBuffers() {
+void __stdcall GlSmackAllocBuffers() {
     gaGlideSmackerVertices[0].dwColor = -1;
     gaGlideSmackerVertices[1].dwColor = -1;
     gaGlideSmackerVertices[2].dwColor = -1;
@@ -246,7 +246,7 @@ void __stdcall GLSMACK_AllocBuffers() {
 }
 
 // @sourcefile .\Src\glSmack.cpp
-void __stdcall GLSMACK_FreeBuffers() {
+void __stdcall GlSmackFreeBuffers() {
     if (gpGlideSmackerTexBuf0) {
       D2_FREE_AT(gpGlideSmackerTexBuf0, ".\\Src\\glSmack.cpp", 0x56);
       gpGlideSmackerTexBuf0 = 0;
@@ -263,7 +263,7 @@ void __stdcall GLSMACK_FreeBuffers() {
     gpGlideSmackerTexBuf2 = 0;
 }
 
-int32_t __fastcall GLSMACK_AllocTextureMemory(uint32_t dwBaseAddr, uint32_t dwTexSize) {
+int32_t __fastcall GlSmackAllocTextureMemory(uint32_t dwBaseAddr, uint32_t dwTexSize) {
     int nTexBlockSize = 0x8000;
     uint32_t uAlignedSize = dwTexSize - 1;
     if (uAlignedSize & 0x8000) {
@@ -280,7 +280,7 @@ int32_t __fastcall GLSMACK_AllocTextureMemory(uint32_t dwBaseAddr, uint32_t dwTe
     return nTexBlockSize * 2;
 }
 
-void __stdcall GLSMACK_DestroyNoop() {
+void __stdcall GlSmackFreeNoop() {
 
 }
 
@@ -298,7 +298,7 @@ static inline uint16_t GLSMACK_PackRgb565(uint8_t nRed, uint8_t nGreen, uint8_t 
     return (uint16_t)((((nRed & 0xf8) << 5 | (nGreen & 0xfc)) << 3) | (nBlue >> 3));
 }
 
-void __fastcall GLSMACK_ConvertPaletteToRGB565(uint8_t * pRgbPalette) {
+void __fastcall GlSmackConvertPaletteToRGB565(uint8_t * pRgbPalette) {
     uint8_t* pbSrc = *gpGlideSmackerTexBuf2;
     uint16_t* pwLeft = (uint16_t*)*gpGlideSmackerTexBuf0;
     uint16_t* pwRight = (uint16_t*)*gpGlideSmackerTexBuf1;
@@ -316,16 +316,16 @@ void __fastcall GLSMACK_ConvertPaletteToRGB565(uint8_t * pRgbPalette) {
     }
 }
 
-void __stdcall GLSMACK_UploadTextures() {
+void __stdcall GlSmackUploadTextures() {
     (*GLIDEDLL_grTexDownloadMipMap_16)(gnGlideTMUHandle, gnGlideSmackTex1StartAddr, 3, &gTexInfoBlocks0Glide);
     (*GLIDEDLL_grTexDownloadMipMap_16)(gnGlideTMUHandle, gnGlideSmackTex2StartAddr, 3, &gTexInfoBlocks1Glide);
 }
 
-static void __stdcall GLSMACK_DrawSmackerQuad(D2SmackerContextStrc * pSmackerData, int32_t nHeight, int32_t nWidth) {
-    RENDERER_GLIDE_SetColorCombine(1);
-    RENDERER_GLIDE_SetAlphaBlendMode(1);
-    RENDERER_GLIDE_SetTextureFiltering(2);
-    RENDERER_GLIDE_SetTextureMode(gnGlideTMUHandle);
+static void __stdcall sGlSmackDrawSmackerQuad(D2SmackerContextStrc * pSmackerData, int32_t nHeight, int32_t nWidth) {
+    SetColorCombine(1);
+    SetAlphaBlendMode(1);
+    SetTextureFiltering(2);
+    SetTextureMode(gnGlideTMUHandle);
     (*GLIDEDLL_grChromakeyMode_4)(0);
     int nTop = pSmackerData->nY - nHeight;
     int nBottom = pSmackerData->nY;
@@ -398,7 +398,7 @@ void __fastcall DecodeSmacker(char * szSmacker, D2SmackerContextStrc * pBuffer, 
     memset(gpGlideSmackerTexBuf0, 0, 0x8000);
     memset(gpGlideSmackerTexBuf1, 0, 0x8000);
     if (!gnRenderState) {
-      GLSMACK_UploadTextures();
+      GlSmackUploadTextures();
     }
 
     pBuffer->eMode = (char)nVersion;
@@ -444,8 +444,8 @@ void __fastcall DecodeSmacker(char * szSmacker, D2SmackerContextStrc * pBuffer, 
           memmove(*gpGlideSmackerTexBuf2 + y * 0x200, *gpGlideSmackerTexBuf2 + y * nImgWidth, nImgWidth);
         }
 
-        GLSMACK_ConvertPaletteToRGB565(abPalBuf);
-        GLSMACK_UploadTextures();
+        GlSmackConvertPaletteToRGB565(abPalBuf);
+        GlSmackUploadTextures();
         return;
       }
 
@@ -492,14 +492,14 @@ void __fastcall PlayerSmacker(D2SmackerContextStrc * pContext) {
               return;
             }
 
-            GLSMACK_ConvertPaletteToRGB565(((Smack*)hSmack)->Palette);
-            GLSMACK_UploadTextures();
+            GlSmackConvertPaletteToRGB565(((Smack*)hSmack)->Palette);
+            GlSmackUploadTextures();
           }
           if (gnRenderState) {
             return;
           }
 
-          GLSMACK_DrawSmackerQuad(pContext, (int32_t)((Smack*)hSmack)->Height, (int32_t)((Smack*)hSmack)->Width);
+          sGlSmackDrawSmackerQuad(pContext, (int32_t)((Smack*)hSmack)->Height, (int32_t)((Smack*)hSmack)->Width);
         }
       case 'p':
         {
@@ -507,7 +507,7 @@ void __fastcall PlayerSmacker(D2SmackerContextStrc * pContext) {
             return;
           }
 
-          GLSMACK_DrawSmackerQuad(pContext, 0x3c, 0x1d4);
+          sGlSmackDrawSmackerQuad(pContext, 0x3c, 0x1d4);
           return;
         }
     }

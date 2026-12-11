@@ -4,7 +4,7 @@
   "file": "Source/D2DDraw/Renderer/DirectDraw.cpp",
   "functions": [
     {
-      "name": "DrawImageFast_Unref_0045f7a0",
+      "name": "DrawImageFast",
       "address": "0045f7a0",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2DDraw::Renderer::DirectDraw",
       "calledFunctions": [
-        "DrawImageFast_Unref_0045f7a0"
+        "DrawImageFast"
       ],
       "usedTypes": [
         "D2GfxDataStrc",
@@ -41,7 +41,7 @@
       ]
     },
     {
-      "name": "PerspectiveScalePosition_Unref_005043d0",
+      "name": "PerspectiveScalePosition2",
       "address": "005043d0",
       "lines": [
         {
@@ -51,7 +51,7 @@
       ],
       "namespace": "D2DDraw::Renderer::DirectDraw",
       "calledFunctions": [
-        "PerspectiveScalePosition_Unref_005043d0"
+        "PerspectiveScalePosition2"
       ],
       "usedTypes": [
         "int32_t"
@@ -85,7 +85,7 @@
       ]
     },
     {
-      "name": "Initialize",
+      "name": "Init",
       "address": "00510020",
       "lines": [
         {
@@ -95,7 +95,7 @@
       ],
       "namespace": "D2DDraw::Renderer::DirectDraw",
       "calledFunctions": [
-        "Initialize",
+        "Init",
         "GetGlobalPointer",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -537,7 +537,7 @@
       ]
     },
     {
-      "name": "InternalOpenWindow",
+      "name": "sInternalOpenWindow",
       "address": "00511210",
       "lines": [
         {
@@ -547,8 +547,8 @@
       ],
       "namespace": "D2DDraw::Renderer::DirectDraw",
       "calledFunctions": [
-        "InternalOpenWindow",
-        "RENDERER_DDRAW_SetHorizontalBounds",
+        "sInternalOpenWindow",
+        "RendererSetHorizontalBounds",
         "DirectDrawErrorHandler",
         "memset",
         "LOGFILE_WriteStringToFile",
@@ -595,7 +595,7 @@
       "dh": "5e8c6642"
     },
     {
-      "name": "CreateWindow",
+      "name": "RendererCreateWindow",
       "address": "005115e0",
       "lines": [
         {
@@ -605,10 +605,10 @@
       ],
       "namespace": "D2DDraw::Renderer::DirectDraw",
       "calledFunctions": [
-        "CreateWindow",
+        "RendererCreateWindow",
         "DirectDrawErrorHandler",
         "memset",
-        "InternalOpenWindow"
+        "sInternalOpenWindow"
       ],
       "usedTypes": [
         "int32_t"
@@ -642,7 +642,7 @@
         "UnrecoverableInternalErrorHalt",
         "exit",
         "DirectDrawErrorHandler",
-        "BINK_PlayVideoFile"
+        "BinkPlayVideoFile"
       ],
       "usedTypes": [
         "DDBLTFX",
@@ -811,7 +811,7 @@
       "dh": "cbc200b2"
     },
     {
-      "name": "RENDERER_DDRAW_DestroyWindow",
+      "name": "DirectDrawDestroyWindow",
       "address": "00511b30",
       "lines": [
         {
@@ -821,7 +821,7 @@
       ],
       "namespace": "D2DDraw::Renderer::DirectDraw",
       "calledFunctions": [
-        "RENDERER_DDRAW_DestroyWindow",
+        "DirectDrawDestroyWindow",
         "InternalReleaseWindow"
       ],
       "dh": "83de296f"
@@ -839,7 +839,7 @@
       "calledFunctions": [
         "ResizeWindow",
         "InternalReleaseWindow",
-        "InternalOpenWindow"
+        "sInternalOpenWindow"
       ],
       "dh": "a4eda3fb",
       "paramStorage": [
@@ -867,7 +867,7 @@
         "Release",
         "InternalReleaseWindow",
         "FreeClientMemory",
-        "D2ddDebugFont_Free"
+        "D2ddDebugFontFree"
       ],
       "dh": "5e7ce4c2"
     },
@@ -887,7 +887,7 @@
         "UnrecoverableInternalErrorHalt",
         "exit",
         "InternalReleaseWindow",
-        "CreateWindow"
+        "RendererCreateWindow"
       ],
       "usedTypes": [
         "int32_t"
@@ -909,7 +909,7 @@
       ]
     },
     {
-      "name": "thunk_Release",
+      "name": "ReleaseThunk",
       "address": "00511cd0",
       "lines": [],
       "namespace": "D2DDraw::Renderer::DirectDraw",
@@ -929,7 +929,7 @@
       "namespace": "D2DDraw::Renderer::DirectDraw",
       "calledFunctions": [
         "InitPerspective",
-        "D2ddDebugFont_Alloc",
+        "D2ddDebugFontAlloc",
         "DirectDrawErrorHandler",
         "atexit",
         "AllocClientMemory"
@@ -964,7 +964,7 @@
       "calledFunctions": [
         "DrawShadowTile",
         "AllocEntry",
-        "RENDERER_DDRAW_AreBlendedShadowsEnabled"
+        "AreBlendedShadowsEnabled"
       ],
       "usedTypes": [
         "D2TileLibraryEntryStrc",
@@ -1171,7 +1171,7 @@
       ]
     },
     {
-      "name": "RENDERER_DDRAW_BlitSmackerFrame",
+      "name": "sBlitSmackerFrame",
       "address": "00513380",
       "lines": [
         {
@@ -1181,7 +1181,7 @@
       ],
       "namespace": "D2DDraw::Renderer::DirectDraw",
       "calledFunctions": [
-        "RENDERER_DDRAW_BlitSmackerFrame"
+        "sBlitSmackerFrame"
       ],
       "usedTypes": [
         "D2SmackerContextStrc",
@@ -1258,7 +1258,7 @@
       "namespace": "D2DDraw::Renderer::DirectDraw",
       "calledFunctions": [
         "PlayerSmacker",
-        "RENDERER_DDRAW_BlitSmackerFrame",
+        "sBlitSmackerFrame",
         "FindNearestPaletteIndex",
         "CloseSmacker"
       ],
@@ -1275,7 +1275,7 @@
       ]
     },
     {
-      "name": "BINK_RenderVideoFrame",
+      "name": "BinkDrawVideoFrame",
       "address": "005136f0",
       "lines": [
         {
@@ -1285,7 +1285,7 @@
       ],
       "namespace": "D2DDraw::Renderer::DirectDraw",
       "calledFunctions": [
-        "BINK_RenderVideoFrame",
+        "BinkDrawVideoFrame",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -1298,7 +1298,7 @@
       "dh": "95bd72df"
     },
     {
-      "name": "BINK_PlayVideoFile",
+      "name": "BinkPlayVideoFile",
       "address": "005137e0",
       "lines": [
         {
@@ -1308,11 +1308,11 @@
       ],
       "namespace": "D2DDraw::Renderer::DirectDraw",
       "calledFunctions": [
-        "BINK_PlayVideoFile",
+        "BinkPlayVideoFile",
         "GetUseDirectCommand",
         "SFileOpenFileEx",
         "GetTickCount",
-        "BINK_RenderVideoFrame",
+        "BinkDrawVideoFrame",
         "SOUNDSMP_SetGlobalVolume",
         "exit"
       ],
@@ -1339,7 +1339,7 @@
       ]
     },
     {
-      "name": "ActivateWindow_Unref_00513b80",
+      "name": "ActivateWindow2",
       "address": "00513b80",
       "lines": [
         {
@@ -1349,12 +1349,12 @@
       ],
       "namespace": "D2DDraw::Renderer::DirectDraw",
       "calledFunctions": [
-        "ActivateWindow_Unref_00513b80"
+        "ActivateWindow2"
       ],
       "dh": "f49ac184"
     },
     {
-      "name": "SetDefaultPerspectiveFactor_Unref_00514040",
+      "name": "SetDefaultPerspectiveFactor2",
       "address": "00514040",
       "lines": [
         {
@@ -1364,12 +1364,12 @@
       ],
       "namespace": "D2DDraw::Renderer::DirectDraw",
       "calledFunctions": [
-        "SetDefaultPerspectiveFactor_Unref_00514040"
+        "SetDefaultPerspectiveFactor2"
       ],
       "dh": "c3792e19"
     },
     {
-      "name": "SetDefaultPerspectiveFactor_Unref_00514050",
+      "name": "SetDefaultPerspectiveFactor3",
       "address": "00514050",
       "lines": [
         {
@@ -1379,7 +1379,7 @@
       ],
       "namespace": "D2DDraw::Renderer::DirectDraw",
       "calledFunctions": [
-        "SetDefaultPerspectiveFactor_Unref_00514050"
+        "SetDefaultPerspectiveFactor3"
       ],
       "dh": "76ff9d9e"
     }

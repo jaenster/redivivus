@@ -12,7 +12,7 @@
 //   the game's Ctrl-click. Off, it is VK_LWIN/VK_RWIN, as in Win32Mac's key table. Either way it
 //   types no characters, and Cmd-X, Cmd-C, Cmd-V and Cmd-A edit as on the 1.14d Mac
 //   (UserKeys.cpp).
-// - Full screen at run time: 1.14d has no switch for it on Windows (D2GFX_ActivateWindow has
+// - Full screen at run time: 1.14d has no switch for it on Windows (ActivateWindow has
 //   no caller and no window procedure handles Alt-Enter; windowed is -w at launch), so it is
 //   the layer's: the game keeps the window and the client size it made, and the layer shows
 //   that window full screen (borderless, over the desktop, the client scaled with its aspect

@@ -463,7 +463,7 @@ void __fastcall SPELLSEL_DrawSkillIconWithQuantity(DC6 * pDC6, short * pSkillId,
     sGfxData.pDC6 = pDC6;
     sGfxData.nDirection = 0;
     sGfxData.nFrameNumber = nIconCel;
-    D2gfx::D2GFX::D2GFX_DrawShiftedImage(&sGfxData, nSkillIdSlot, nIconX, -1, DRAW_SOLID, nPalette);
+    D2gfx::D2GFX::DrawShiftedImage(&sGfxData, nSkillIdSlot, nIconX, -1, DRAW_SOLID, nPalette);
     if (bIsLeftHand) {
       SPELLSEL_DrawKeyBindingsForLeftHand(nSkillId, pSkillId, nSkillIdSlot, nIconX);
     } else {
@@ -567,7 +567,7 @@ void __fastcall SPELLSEL_DrawSkillIcon(short * pSkillId, int32_t nSlotIndex, int
     sGfxData.pDC6 = pSkillArchive;
     sGfxData.nDirection = 0;
     sGfxData.nFrameNumber = nFrame;
-    D2gfx::D2GFX::D2GFX_DrawShiftedImage(&sGfxData, nIconX, nIconY, -1, DRAW_SOLID, nGlobalPaletteShift);
+    D2gfx::D2GFX::DrawShiftedImage(&sGfxData, nIconX, nIconY, -1, DRAW_SOLID, nGlobalPaletteShift);
     if (bIsLeftHand) {
       SPELLSEL_DrawKeyBindingsForLeftHand(nSlotIndex, pSkillId, nIconX, nIconY);
       SPELLSEL_DrawSkillLevel(nSkillId, nIconX, nIconY);
@@ -1295,22 +1295,22 @@ void __stdcall SPELLSEL_DrawSkilltreeBackground(DC6 * pDC6, int32_t nSkillTreeTa
     sGfxData.pDC6 = pDC6;
     sGfxData.nDirection = 0;
     sGfxData.nFrameNumber = 0;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, ui::ScreenSizeX - Inv::gnPanelOffsetX - 0x140, Inv::gnPanelOffsetY - 0xe0 + Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, ui::ScreenSizeX - Inv::gnPanelOffsetX - 0x140, Inv::gnPanelOffsetY - 0xe0 + Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
     sGfxData.nFrameNumber = 1;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, ui::ScreenSizeX - Inv::gnPanelOffsetX - 0x40, Inv::gnPanelOffsetY - 0xe0 + Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, ui::ScreenSizeX - Inv::gnPanelOffsetX - 0x40, Inv::gnPanelOffsetY - 0xe0 + Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
     sGfxData.nFrameNumber = 2;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, ui::ScreenSizeX - Inv::gnPanelOffsetX - 0x140, Inv::gnPanelOffsetY - 0x30 + Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, ui::ScreenSizeX - Inv::gnPanelOffsetX - 0x140, Inv::gnPanelOffsetY - 0x30 + Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
     sGfxData.nFrameNumber = 3;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, ui::ScreenSizeX - Inv::gnPanelOffsetX - 0x40, Inv::gnPanelOffsetY - 0x30 + Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, ui::ScreenSizeX - Inv::gnPanelOffsetX - 0x40, Inv::gnPanelOffsetY - 0x30 + Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
     int nBaseFrame = nSkillTreeTab * 4;
     sGfxData.nFrameNumber = nBaseFrame;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, ui::ScreenSizeX - Inv::gnPanelOffsetX - 0x140, Inv::gnPanelOffsetY - 0xe0 + Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, ui::ScreenSizeX - Inv::gnPanelOffsetX - 0x140, Inv::gnPanelOffsetY - 0xe0 + Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
     sGfxData.nFrameNumber = nBaseFrame + 1;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, ui::ScreenSizeX - Inv::gnPanelOffsetX - 0x40, Inv::gnPanelOffsetY - 0xe0 + Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, ui::ScreenSizeX - Inv::gnPanelOffsetX - 0x40, Inv::gnPanelOffsetY - 0xe0 + Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
     sGfxData.nFrameNumber = nBaseFrame + 2;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, ui::ScreenSizeX - Inv::gnPanelOffsetX - 0x140, Inv::gnPanelOffsetY - 0x30 + Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, ui::ScreenSizeX - Inv::gnPanelOffsetX - 0x140, Inv::gnPanelOffsetY - 0x30 + Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
     sGfxData.nFrameNumber = nBaseFrame + 3;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, ui::ScreenSizeX - Inv::gnPanelOffsetX - 0x40, Inv::gnPanelOffsetY - 0x30 + Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, ui::ScreenSizeX - Inv::gnPanelOffsetX - 0x40, Inv::gnPanelOffsetY - 0x30 + Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
 }
 
 void __stdcall DRAW_UI_SkillsWindow_II() {
@@ -1499,7 +1499,7 @@ void __stdcall SKILLTREE_DrawBackground() {
     sGfxData.pDC6 = ui::GetBuySellBtnDC6();
     sGfxData.nDirection = 0;
     sGfxData.nFrameNumber = gbSpellSelSkillTreeBackground != 0 ? 11 : 10;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nTabHighlightX, Inv::gnPanelOffsetY - 0x3f + Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, nTabHighlightX, Inv::gnPanelOffsetY - 0x3f + Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
 }
 
 // 1.14d mac: 000ebbe7
@@ -1899,7 +1899,7 @@ static void __stdcall SKILLTREE_DrawSkillNode(eD2Skills eSkill, D2SkillsTxt * pS
     sGfxData.pDC6 = pIcons;
     sGfxData.nDirection = 0;
     sGfxData.nFrameNumber = nFrame;
-    D2gfx::D2GFX::D2GFX_DrawShiftedImage(&sGfxData, nColumnX, nRowY, -1, DRAW_SOLID, nGlobalPaletteShift);
+    D2gfx::D2GFX::DrawShiftedImage(&sGfxData, nColumnX, nRowY, -1, DRAW_SOLID, nGlobalPaletteShift);
     if (nMouseX > nColumnX && nMouseX < nColumnX + 0x30 && nMouseY > nRowY - 0x30 && nMouseY < nRowY) {
       if (nSkillIconState != -1) {
         SkillDesc::SKILLDESC_BuildSkillTooltip(UNIT::Player::GetPlayerUnit_UI(), eSkill, nDisplayLevel, 0, nColumnX, nRowY);

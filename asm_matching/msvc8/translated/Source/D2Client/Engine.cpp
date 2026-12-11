@@ -136,9 +136,9 @@ void __stdcall DrawPopupOk(int32_t bDiscPrompt) {
 
     sGfxData.nDirection = 0;
     sGfxData.nFrameNumber = 0;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, UI::Inv::gnPanelOffsetX + 0xbc, 0x148 - UI::Inv::gnPanelOffsetY, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, UI::Inv::gnPanelOffsetX + 0xbc, 0x148 - UI::Inv::gnPanelOffsetY, -1, DRAW_SOLID, nullptr);
     sGfxData.nFrameNumber = 1;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, UI::Inv::gnPanelOffsetX + 0x1bc, 0x148 - UI::Inv::gnPanelOffsetY, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, UI::Inv::gnPanelOffsetX + 0x1bc, 0x148 - UI::Inv::gnPanelOffsetY, -1, DRAW_SOLID, nullptr);
 }
 
 void __stdcall LOADER_CheckForInsertedDiscs() {
@@ -161,7 +161,7 @@ void __stdcall DrawOkCancel(int32_t nFrameNumber) {
     sGfxData.pDC6 = (DC6*)IMG_okcancelbtn;
     sGfxData.nFrameNumber = nFrameNumber;
     sGfxData.nDirection = 0;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, UI::Inv::gnPanelOffsetX + 0x110, 0x13e - UI::Inv::gnPanelOffsetY, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, UI::Inv::gnPanelOffsetX + 0x110, 0x13e - UI::Inv::gnPanelOffsetY, -1, DRAW_SOLID, nullptr);
 }
 
 void __stdcall LOADER_DrawInsertDiscMessage() {
@@ -176,24 +176,24 @@ uint32_t __stdcall DRAW_IsCharScreenOkPressed() {
 
 // 1.14d mac: 000aa6e6
 void __fastcall LOADER_DrawInsertDiscScreen(int32_t nUnused) {
-    int32_t nSceneState = D2gfx::D2GFX::D2GFX_EndCutSceneReturnSceneState();
+    int32_t nSceneState = D2gfx::D2GFX::EndCutSceneReturnSceneState();
     if (nSceneState) {
       return;
     }
 
-    BOOL bBeganScene = D2gfx::D2GFX::D2GFX_BeginScene(1, 0, 0, 0);
+    BOOL bBeganScene = D2gfx::D2GFX::BeginScene(1, 0, 0, 0);
     if (!bBeganScene) {
       return;
     }
 
-    D2gfx::D2GFX::D2GFX_ClearScreen(0);
+    D2gfx::D2GFX::ClearScreen(0);
     D2Win::Src::D2WinPalette::DRAW_SetOrReloadPalleteMain();
     DrawPopupOk(1);
     LOADER_CheckForInsertedDiscs();
     DrawOkCancel(gnCharScreenOkButtonPressed);
     LOADER_DrawInsertDiscMessage();
     Cursor::DrawCursor();
-    D2gfx::D2GFX::D2GFX_EndScene();
+    D2gfx::D2GFX::EndScene();
 }
 
 // 1.14d mac: 000aab72
@@ -268,9 +268,9 @@ void __stdcall LOADER_DrawOkCancelButtons(int32_t nOkFrame, int32_t nCancelFrame
     sGfxData.pDC6 = (DC6*)IMG_okcancelbtn;
     sGfxData.nFrameNumber = nOkFrame;
     sGfxData.nDirection = 0;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, UI::Inv::gnPanelOffsetX + 0xce, 0x13e - UI::Inv::gnPanelOffsetY, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, UI::Inv::gnPanelOffsetX + 0xce, 0x13e - UI::Inv::gnPanelOffsetY, -1, DRAW_SOLID, nullptr);
     sGfxData.nFrameNumber = nCancelFrame;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, UI::Inv::gnPanelOffsetX + 0x152, 0x13e - UI::Inv::gnPanelOffsetY, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, UI::Inv::gnPanelOffsetX + 0x152, 0x13e - UI::Inv::gnPanelOffsetY, -1, DRAW_SOLID, nullptr);
 }
 
 void __stdcall DRAW_UI_OkCancel() {
@@ -290,24 +290,24 @@ int Unreferenced_00460170() {
 
 // 1.14d mac: 000aad48
 void __fastcall LOADER_DrawConnectionLostScreen(int32_t nUnused) {
-    int32_t nSceneState = D2gfx::D2GFX::D2GFX_EndCutSceneReturnSceneState();
+    int32_t nSceneState = D2gfx::D2GFX::EndCutSceneReturnSceneState();
     if (nSceneState) {
       return;
     }
 
-    BOOL bBeganScene = D2gfx::D2GFX::D2GFX_BeginScene(1, 0, 0, 0);
+    BOOL bBeganScene = D2gfx::D2GFX::BeginScene(1, 0, 0, 0);
     if (!bBeganScene) {
       return;
     }
 
-    D2gfx::D2GFX::D2GFX_ClearScreen(0);
+    D2gfx::D2GFX::ClearScreen(0);
     D2Win::Src::D2WinPalette::DRAW_SetOrReloadPalleteMain();
     DrawPopupOk(0);
     LOADER_DrawConnectionLostMessage();
     LOADER_DrawOkCancelButtons(gnCharScreenOkButtonPressed, gnConnectionLostScreenState);
     DRAW_UI_OkCancel();
     Cursor::DrawCursor();
-    D2gfx::D2GFX::D2GFX_EndScene();
+    D2gfx::D2GFX::EndScene();
 }
 
 // 1.14d mac: 000ab09f
@@ -466,19 +466,19 @@ uint32_t __stdcall fpGameLoopFunction(uint32_t dwUnused) {
 // 00451bb0 - neither loads ESI. Here the funcdef was right and the implementation was the outlier.
 uint32_t __stdcall fpGameLoopFunction(uint32_t dwUnused) {
     GAME::Msg::NET_D2GS_CLIENT_Send_0x6D_PING();
-    int32_t nSceneState = D2gfx::D2GFX::D2GFX_EndCutSceneReturnSceneState();
+    int32_t nSceneState = D2gfx::D2GFX::EndCutSceneReturnSceneState();
     if (!nSceneState) {
       BOOL bBeganScene;
-      bBeganScene = D2gfx::D2GFX::D2GFX_BeginScene(1, 0, 0, 0);
+      bBeganScene = D2gfx::D2GFX::BeginScene(1, 0, 0, 0);
       if (bBeganScene) {
-        D2gfx::D2GFX::D2GFX_ClearScreen(0);
+        D2gfx::D2GFX::ClearScreen(0);
         D2Win::Src::D2WinPalette::DRAW_SetOrReloadPalleteMain();
         DrawPopupOk(1);
         LOADER_CheckForInsertedDiscs();
         DrawOkCancel(gnCharScreenOkButtonPressed);
         LOADER_DrawInsertDiscMessage();
         Cursor::DrawCursor();
-        D2gfx::D2GFX::D2GFX_EndScene();
+        D2gfx::D2GFX::EndScene();
       }
     }
 

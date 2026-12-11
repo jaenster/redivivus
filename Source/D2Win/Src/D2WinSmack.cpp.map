@@ -57,8 +57,8 @@
         "UnrecoverableInternalErrorHalt",
         "exit",
         "strncpy",
-        "D2GFX_CloseSmacker",
-        "D2GFX_DecodeSmacker"
+        "CloseSmacker",
+        "DecodeSmacker"
       ],
       "usedTypes": [
         "D2WinSmack",
@@ -95,7 +95,7 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "D2GFX_CloseSmacker"
+        "CloseSmacker"
       ],
       "usedTypes": [
         "D2WinSmack",
@@ -206,7 +206,7 @@
         "UnrecoverableInternalErrorHalt",
         "exit",
         "D2WINSMACK_LoadAndDecodeSmacker",
-        "D2GFX_PlayerSmacker"
+        "PlayerSmacker"
       ],
       "usedTypes": [
         "D2WinSmack",

@@ -169,7 +169,7 @@
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
         "INPUT_StatScreenButtonDown",
-        "D2GFX_GetResolutionMode",
+        "GetResolutionMode",
         "GetUIFlag",
         "DRAW_GetTypeOfBorder",
         "UI_GetNewStatPointsCount",
@@ -204,7 +204,7 @@
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
         "INPUT_SkillTreeButtonDown",
-        "D2GFX_GetResolutionMode",
+        "GetResolutionMode",
         "GetUIFlag",
         "DRAW_GetTypeOfBorder",
         "UI_GetNewSkillPointsCount",
@@ -239,7 +239,7 @@
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
         "INPUT_StatScreenButtonUp",
-        "D2GFX_GetResolutionMode",
+        "GetResolutionMode",
         "GetUIFlag",
         "UI_HandleCursorMouseUp",
         "UI_GetNewStatPointsCount",
@@ -272,7 +272,7 @@
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
         "INPUT_SkillTreeButtonUp",
-        "D2GFX_GetResolutionMode",
+        "GetResolutionMode",
         "GetUIFlag",
         "UI_HandleCursorMouseUp",
         "UI_GetNewSkillPointsCount",
@@ -331,13 +331,13 @@
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
         "UI_DrawLevelUpButtonLeft",
-        "D2GFX_GetResolutionMode",
+        "GetResolutionMode",
         "memset",
         "UI_GetNewStatPointsCount",
         "GetUIFlag",
         "GetLocaleString",
         "TEXT_TooltipSetAttributes",
-        "D2GFX_DrawImage"
+        "DrawImage"
       ],
       "usedTypes": [
         "D2GfxDataStrc",
@@ -359,7 +359,7 @@
       "calledFunctions": [
         "DRAW_UI_NewStatPoints_II",
         "DRAW_GetTypeOfBorder",
-        "D2GFX_GetResolutionMode",
+        "GetResolutionMode",
         "UI_CanAllocateStatPoint",
         "memset",
         "CELCMP_GetDC6BlockFromGfxData",
@@ -367,7 +367,7 @@
         "GetLocaleString",
         "DRAW_text0",
         "DRAW_text",
-        "D2GFX_DrawImage",
+        "DrawImage",
         "UI_GetNewStatPointsCount",
         "GetMouseY",
         "GetMouseX",
@@ -421,13 +421,13 @@
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
         "UI_DrawLevelUpButtonRight",
-        "D2GFX_GetResolutionMode",
+        "GetResolutionMode",
         "memset",
         "UI_GetNewSkillPointsCount",
         "GetUIFlag",
         "GetLocaleString",
         "TEXT_TooltipSetAttributes",
-        "D2GFX_DrawImage"
+        "DrawImage"
       ],
       "usedTypes": [
         "D2GfxDataStrc",
@@ -449,7 +449,7 @@
       "calledFunctions": [
         "Draw_UI_NewStatPoints",
         "DRAW_GetTypeOfBorder",
-        "D2GFX_GetResolutionMode",
+        "GetResolutionMode",
         "UI_GetNewSkillPointsForClass",
         "memset",
         "CELCMP_GetDC6BlockFromGfxData",
@@ -457,7 +457,7 @@
         "GetLocaleString",
         "DRAW_text0",
         "DRAW_text",
-        "D2GFX_DrawImage",
+        "DrawImage",
         "UI_GetNewSkillPointsCount",
         "GetMouseY",
         "GetMouseX",

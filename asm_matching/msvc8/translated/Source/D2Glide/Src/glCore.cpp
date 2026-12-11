@@ -359,7 +359,7 @@ void __fastcall SetPalette(LPPALETTEENTRY pPalette) {
     (*GLIDEDLL_grTexDownloadTable_8)(2, gGlidePaletteEntry0);
 }
 
-int32_t __fastcall RENDERER_GLIDE_ScalePaletteValue(int32_t nPaletteIndex) {
+int32_t __fastcall ScalePaletteValue(int32_t nPaletteIndex) {
     return gGlidePaletteEntry0[nPaletteIndex] << 8;
 }
 
@@ -394,7 +394,7 @@ BOOL __fastcall SetOption(int32_t nOption, intptr_t nValue) {
     }
 }
 
-void __fastcall RENDERER_GLIDE_SetTextureMode(int32_t nTextureMode) {
+void __fastcall SetTextureMode(int32_t nTextureMode) {
     if (nTextureMode != gnGlideTextureMode) {
       if (nTextureMode == 1) {
         (*GLIDEDLL_grTexCombine_28)(0, 3, 8, 3, 8, 0, 0);
@@ -406,7 +406,7 @@ void __fastcall RENDERER_GLIDE_SetTextureMode(int32_t nTextureMode) {
     }
 }
 
-void __fastcall RENDERER_GLIDE_SetColorCombine(int32_t nCombineMode) {
+void __fastcall SetColorCombine(int32_t nCombineMode) {
     if (gnGlideColorCombineMode && nCombineMode == gnGlideColorCombineMode) {
       return;
     }
@@ -422,7 +422,7 @@ void __fastcall RENDERER_GLIDE_SetColorCombine(int32_t nCombineMode) {
     gnGlideColorCombineMode = nCombineMode;
 }
 
-void __fastcall RENDERER_GLIDE_SetAlphaBlendMode(int32_t nAlphaBlendMode) {
+void __fastcall SetAlphaBlendMode(int32_t nAlphaBlendMode) {
     int nBlendMode;
     if (!(!gnGlideAlphaBlendMode || (nBlendMode = gnGlideAlphaBlendMode , nAlphaBlendMode != gnGlideAlphaBlendMode))) {
       gnGlideAlphaBlendMode = nBlendMode;
@@ -456,7 +456,7 @@ void __fastcall RENDERER_GLIDE_SetAlphaBlendMode(int32_t nAlphaBlendMode) {
     gnGlideAlphaBlendMode = nBlendMode;
 }
 
-void __fastcall RENDERER_GLIDE_SetTextureFiltering(int32_t nFilteringMode) {
+void __fastcall SetTextureFiltering(int32_t nFilteringMode) {
     if (gnGlideTextureFilteringMode && nFilteringMode == gnGlideTextureFilteringMode) {
       return;
     }
@@ -483,7 +483,7 @@ int * __fastcall GetRenderStatistics() {
     return &gnTextureMemoryUsageBytes.nTextureMemoryUsageBytes;
 }
 
-BOOL __stdcall RENDERER_GLIDE_IsPerspectiveMode() {
+BOOL __stdcall IsPerspectiveMode() {
     return gbGlidePerspectiveMode;
 }
 
@@ -492,7 +492,7 @@ BOOL __stdcall RENDERER_GLIDE_IsPerspectiveMode() {
 uint32_t gnGlideTexMemBaseAddress[3] = {0}; D2_GLOBAL_GUARD(gnGlideTexMemBaseAddress, "gnGlideTexMemBaseAddress");
 uint32_t gnGlideTextureMemoryMax[3] = {0}; D2_GLOBAL_GUARD(gnGlideTextureMemoryMax, "gnGlideTextureMemoryMax");
 
-BOOL __stdcall RENDERER_GLIDE_InitTextureMemory() {
+BOOL __stdcall InitTextureMemory() {
     uint32_t dwAlignMask = gnGlideTextureMemoryMask - 1;
     uint32_t nTotalTexMem = 0;
     uint32_t nLargeTexSize = 0x10000;
@@ -532,7 +532,7 @@ BOOL __stdcall RENDERER_GLIDE_InitTextureMemory() {
         nFloorTexSize = (dwTileAlignMask | 0x8000) + 1;
       }
 
-      nVramStart += RENDERER_GLIDE_InitDebugFont(nVramStart, gnGlideTextureMemoryMask);
+      nVramStart += InitDebugFont(nVramStart, gnGlideTextureMemoryMask);
       uint32_t nFree = gnGlideTextureMemoryMax[0] - nVramStart;
       uint32_t nCacheEnd;
       if (gnGlideTextureMemoryUsed > 1) {
@@ -541,9 +541,9 @@ BOOL __stdcall RENDERER_GLIDE_InitTextureMemory() {
           nFloorSize = 0x1ccccc;
         }
         gnTextureMemoryUsageBytes.nTextureMemoryUsageBytes = nFloorSize;
-        nCacheEnd = glFloorCache::GLFLOOR_Initialize(&glBlocks::gGlideFloorTextureCache, nVramStart, nFloorSize + nVramStart, nFloorTexSize);
+        nCacheEnd = glFloorCache::Init(&glBlocks::gGlideFloorTextureCache, nVramStart, nFloorSize + nVramStart, nFloorTexSize);
         gnTextureMemoryUsageBytes.nGlideSubtileCacheMemBytes = gnGlideTextureMemoryMax[0] - nCacheEnd;
-        nCacheEnd = glSubtileCache::GLSUBTILE_Initialize(&glBlocks::gGlideSubtileTextureCache, nCacheEnd, gnGlideTextureMemoryMax[0], nSubtileTexSize);
+        nCacheEnd = glSubtileCache::Init(&glBlocks::gGlideSubtileTextureCache, nCacheEnd, gnGlideTextureMemoryMax[0], nSubtileTexSize);
       } else {
         uint32_t nFloorSize = nFree / 2;
         if (nFree / 2 >= 0x300000) {
@@ -554,9 +554,9 @@ BOOL __stdcall RENDERER_GLIDE_InitTextureMemory() {
           nSubtileSize = 0x100000;
         }
         gnTextureMemoryUsageBytes.nTextureMemoryUsageBytes = nFloorSize;
-        nCacheEnd = glFloorCache::GLFLOOR_Initialize(&glBlocks::gGlideFloorTextureCache, nVramStart, nFloorSize + nVramStart, nFloorTexSize);
+        nCacheEnd = glFloorCache::Init(&glBlocks::gGlideFloorTextureCache, nVramStart, nFloorSize + nVramStart, nFloorTexSize);
         gnTextureMemoryUsageBytes.nGlideSubtileCacheMemBytes = nSubtileSize;
-        nCacheEnd = glSubtileCache::GLSUBTILE_Initialize(&glBlocks::gGlideSubtileTextureCache, nCacheEnd, nSubtileSize + nCacheEnd, nSubtileTexSize);
+        nCacheEnd = glSubtileCache::Init(&glBlocks::gGlideSubtileTextureCache, nCacheEnd, nSubtileSize + nCacheEnd, nSubtileTexSize);
       }
 
       if (gnGlideTextureMemoryUsed > 1) {
@@ -566,38 +566,38 @@ BOOL __stdcall RENDERER_GLIDE_InitTextureMemory() {
 
       uint32_t nStart = nCacheEnd;
       uint32_t nSize = gnGlideTextureMemoryMax[nTMU] - nStart;
-      nCacheEnd = glTextureCache::GLTEXCACHE_Initialize(gGlideVertex0.aTextureCache, nStart, nStart + 25 * nSize / 100, nLargeTexSize);
+      nCacheEnd = glTextureCache::GlTexCacheInit(gGlideVertex0.aTextureCache, nStart, nStart + 25 * nSize / 100, nLargeTexSize);
       gnTextureMemoryUsageBytes.nGlideSmallTextureCacheMemBytes = gGlideVertex0.aTextureCache[0].nMaxEntries * nLargeTexSize;
-      nCacheEnd = glTextureCache::GLTEXCACHE_Initialize(gGlideVertex0.aTextureCache + 1, nCacheEnd, nStart + 65 * nSize / 100, nMedTexSize);
+      nCacheEnd = glTextureCache::GlTexCacheInit(gGlideVertex0.aTextureCache + 1, nCacheEnd, nStart + 65 * nSize / 100, nMedTexSize);
       gnTextureMemoryUsageBytes.nGlideMediumTextureCacheMemBytes = gGlideVertex0.aTextureCache[1].nMaxEntries * nMedTexSize;
-      glTextureCache::GLTEXCACHE_Initialize(gGlideVertex0.aTextureCache + 2, nCacheEnd, gnGlideTextureMemoryMax[nTMU], nSmallTexSize);
+      glTextureCache::GlTexCacheInit(gGlideVertex0.aTextureCache + 2, nCacheEnd, gnGlideTextureMemoryMax[nTMU], nSmallTexSize);
       gnTextureMemoryUsageBytes.nGlideLargeTextureCacheMemBytes = gGlideVertex0.aTextureCache[2].nMaxEntries * nSmallTexSize;
     } else if (RENDERER_nWindowWidth == 800 && RENDERER_nWindowHeight == 600) {
-      nVramStart += GLSMACK_AllocTextureMemory(nVramStart, gnGlideTextureMemoryMask);
+      nVramStart += GlSmackAllocTextureMemory(nVramStart, gnGlideTextureMemoryMask);
       uint32_t nFree = gnGlideTextureMemoryMax[0] - nVramStart;
       if (gnGlideTextureMemoryUsed > 1) {
-        int nCacheEnd = glTextureCache::GLTEXCACHE_Initialize(gGlideVertex0.aTextureCache + 1, nVramStart, nVramStart + 50 * nFree / 100, nMedTexSize);
+        int nCacheEnd = glTextureCache::GlTexCacheInit(gGlideVertex0.aTextureCache + 1, nVramStart, nVramStart + 50 * nFree / 100, nMedTexSize);
         gnTextureMemoryUsageBytes.nGlideMediumTextureCacheMemBytes = gGlideVertex0.aTextureCache[1].nMaxEntries * nMedTexSize;
-        glTextureCache::GLTEXCACHE_Initialize(gGlideVertex0.aTextureCache + 2, nCacheEnd, gnGlideTextureMemoryMax[0], nSmallTexSize);
+        glTextureCache::GlTexCacheInit(gGlideVertex0.aTextureCache + 2, nCacheEnd, gnGlideTextureMemoryMax[0], nSmallTexSize);
         gnTextureMemoryUsageBytes.nGlideLargeTextureCacheMemBytes = gGlideVertex0.aTextureCache[2].nMaxEntries * nSmallTexSize;
-        glTextureCache::GLTEXCACHE_Initialize(gGlideVertex0.aTextureCache, gnGlideTexMemBaseAddress[1], gnGlideTextureMemoryMax[1], nLargeTexSize);
+        glTextureCache::GlTexCacheInit(gGlideVertex0.aTextureCache, gnGlideTexMemBaseAddress[1], gnGlideTextureMemoryMax[1], nLargeTexSize);
         gnTextureMemoryUsageBytes.nGlideSmallTextureCacheMemBytes = gGlideVertex0.aTextureCache[0].nMaxEntries * nLargeTexSize;
       } else {
-        int nCacheEnd = glTextureCache::GLTEXCACHE_Initialize(gGlideVertex0.aTextureCache, nVramStart, nVramStart + 50 * nFree / 100, nLargeTexSize);
+        int nCacheEnd = glTextureCache::GlTexCacheInit(gGlideVertex0.aTextureCache, nVramStart, nVramStart + 50 * nFree / 100, nLargeTexSize);
         gnTextureMemoryUsageBytes.nGlideSmallTextureCacheMemBytes = gGlideVertex0.aTextureCache[0].nMaxEntries * nLargeTexSize;
-        nCacheEnd = glTextureCache::GLTEXCACHE_Initialize(gGlideVertex0.aTextureCache + 1, nCacheEnd, nVramStart + 75 * nFree / 100, nMedTexSize);
+        nCacheEnd = glTextureCache::GlTexCacheInit(gGlideVertex0.aTextureCache + 1, nCacheEnd, nVramStart + 75 * nFree / 100, nMedTexSize);
         gnTextureMemoryUsageBytes.nGlideMediumTextureCacheMemBytes = gGlideVertex0.aTextureCache[1].nMaxEntries * nMedTexSize;
-        glTextureCache::GLTEXCACHE_Initialize(gGlideVertex0.aTextureCache + 2, nCacheEnd, gnGlideTextureMemoryMax[0], nSmallTexSize);
+        glTextureCache::GlTexCacheInit(gGlideVertex0.aTextureCache + 2, nCacheEnd, gnGlideTextureMemoryMax[0], nSmallTexSize);
         gnTextureMemoryUsageBytes.nGlideLargeTextureCacheMemBytes = gGlideVertex0.aTextureCache[2].nMaxEntries * nSmallTexSize;
       }
     }
 
-    RENDERER_GLIDE_InitSpriteCache();
-    D2CMP::SRC::CelCmp::GfxSetSpriteCacheFreeCallback((pfnLruFreeEntry)glBlocks::GLBLOCKS_ReleaseTileTextures);
+    InitSpriteCache();
+    D2CMP::SRC::CelCmp::GfxSetSpriteCacheFreeCallback((pfnLruFreeEntry)glBlocks::ReleaseTileTextures);
     return 1;
 }
 
-void Unreferenced_00509a70() {
+void ClearAndSwapBuffers() {
     (*GLIDEDLL_grBufferClear_12)(0, '\0', 0);
     if (pD2GFXRenderedDataStrc->bVSync) {
       (*GLIDEDLL_grBufferSwap_4)(1);
@@ -607,7 +607,7 @@ void Unreferenced_00509a70() {
     (*GLIDEDLL_grBufferSwap_4)(0);
 }
 
-BOOL __stdcall RENDERER_GLIDE_DestroyWindow() {
+BOOL __stdcall GlideDestroyWindow() {
     int nCloseAttempt;
     if (!ghGlideWindow) {
       return 1;
@@ -616,16 +616,16 @@ BOOL __stdcall RENDERER_GLIDE_DestroyWindow() {
     ghGlideWindow = 0;
     (*GLIDEDLL_grFinish_0)();
     if (gbGlidePerspectiveMode) {
-      glFloorCache::GLFLOOR_Destroy(&glBlocks::gGlideFloorTextureCache, (GlFloorCacheStrc*)0x1);
-      glSubtileCache::GLSUBTILE_Destroy(&glBlocks::gGlideSubtileTextureCache, 1);
+      glFloorCache::Destroy(&glBlocks::gGlideFloorTextureCache, (GlFloorCacheStrc*)0x1);
+      glSubtileCache::Destroy(&glBlocks::gGlideSubtileTextureCache, 1);
     } else {
-      GLSMACK_DestroyNoop();
+      GlSmackFreeNoop();
     }
 
-    glTextureCache::GLTEXCACHE_Destroy(gGlideVertex0.aTextureCache, (GlTextureCacheStrc*)0x1);
-    glTextureCache::GLTEXCACHE_Destroy(gGlideVertex0.aTextureCache + 1, (GlTextureCacheStrc*)0x1);
-    glTextureCache::GLTEXCACHE_Destroy(gGlideVertex0.aTextureCache + 2, (GlTextureCacheStrc*)0x1);
-    RENDERER_GLIDE_FreeSpriteBuffers();
+    glTextureCache::GlTexCacheDestroy(gGlideVertex0.aTextureCache, (GlTextureCacheStrc*)0x1);
+    glTextureCache::GlTexCacheDestroy(gGlideVertex0.aTextureCache + 1, (GlTextureCacheStrc*)0x1);
+    glTextureCache::GlTexCacheDestroy(gGlideVertex0.aTextureCache + 2, (GlTextureCacheStrc*)0x1);
+    FreeSpriteBuffers();
     // codegen-chosen: the try limit folded into the close result, an unconditional loop
     for (nCloseAttempt = 0; ; nCloseAttempt++) {
       FxBool bCloseResult = nCloseAttempt < 100 ? (*_GLIDEDLL_grSstWinClose_4)(ghGlideSstWindow) : 1;
@@ -634,7 +634,7 @@ BOOL __stdcall RENDERER_GLIDE_DestroyWindow() {
       }
     }
 
-    RENDERER_GLIDE_FreeDebugFont();
+    FreeDebugFont();
     gnGlideWindowHandle = (HWND)0x0;
     return 1;
 }
@@ -652,15 +652,15 @@ void __fastcall PlayCutScene(char * szFile, int32_t nResolutionMode, void * fpFr
     }
 
     gbPlayingCutScene = 1;
-    glBlocks::GLBLOCKS_PlayBinkVideo(szFile, nResolutionMode, (fnBinkFrameCallback)fpFrame);
+    glBlocks::PlayBinkVideo(szFile, nResolutionMode, (fnBinkFrameCallback)fpFrame);
     gbPlayingCutScene = 0;
 }
 
-static BOOL RENDERER_GLIDE_InitWindow(int32_t nParam, HWND hWnd) {
+static BOOL sInitWindow(int32_t nParam, HWND hWnd) {
     // Static local variables (originally global data)
-    static uint32_t gnGlideRendererInitialized = 0x1; D2_STATIC_GUARD(gnGlideRendererInitialized, "D2Glide::Renderer::Glide::RENDERER_GLIDE_InitWindow::gnGlideRendererInitialized");
-    static int gnGlideRefreshRate640; D2_STATIC_GUARD_BSS(gnGlideRefreshRate640, "D2Glide::Renderer::Glide::RENDERER_GLIDE_InitWindow::gnGlideRefreshRate640");
-    static int gnGlideRefreshRate800; D2_STATIC_GUARD_BSS(gnGlideRefreshRate800, "D2Glide::Renderer::Glide::RENDERER_GLIDE_InitWindow::gnGlideRefreshRate800");
+    static uint32_t gnGlideRendererInitialized = 0x1; D2_STATIC_GUARD(gnGlideRendererInitialized, "D2Glide::Renderer::Glide::sInitWindow::gnGlideRendererInitialized");
+    static int gnGlideRefreshRate640; D2_STATIC_GUARD_BSS(gnGlideRefreshRate640, "D2Glide::Renderer::Glide::sInitWindow::gnGlideRefreshRate640");
+    static int gnGlideRefreshRate800; D2_STATIC_GUARD_BSS(gnGlideRefreshRate800, "D2Glide::Renderer::Glide::sInitWindow::gnGlideRefreshRate800");
 
     BOOL nResult;
     int nIsDebugHardware;
@@ -675,7 +675,7 @@ static BOOL RENDERER_GLIDE_InitWindow(int32_t nParam, HWND hWnd) {
       exit(-1);
     }
 
-    RENDERER_GLIDE_GenerateDebugFont();
+    GenerateDebugFont();
     nResult = 0;
     if (nParam == 0) {
       screen_resolution = 7;
@@ -746,7 +746,7 @@ static BOOL RENDERER_GLIDE_InitWindow(int32_t nParam, HWND hWnd) {
       }
 
       (*GLIDEDLL_grChromakeyValue_4)(0xff);
-      bInitTexMemOk = RENDERER_GLIDE_InitTextureMemory();
+      bInitTexMemOk = InitTextureMemory();
       if (bInitTexMemOk) {
         nResult = 1;
       }
@@ -759,12 +759,12 @@ static BOOL RENDERER_GLIDE_InitWindow(int32_t nParam, HWND hWnd) {
 
 BOOL Release() {
     if (gbGlideInitialized) {
-      GLSMACK_FreeBuffers();
-      RENDERER_GLIDE_DestroyWindow();
+      GlSmackFreeBuffers();
+      GlideDestroyWindow();
       (*GLIDEDLL_grGlideShutdown_0)();
-      glBlocks::GLBLOCKS_FreeBlockBuffers();
-      RENDERER_GLIDE_FreePerspectiveLUT();
-      RENDERER_GLIDE_FreeLightingTable();
+      glBlocks::FreeBlockBuffers();
+      FreePerspectiveLUT();
+      FreeLightingTable();
       gbGlideInitialized = 0;
     }
     if (RENDERER_SelectedRendererCore) {
@@ -779,12 +779,12 @@ BOOL Release() {
     return 1;
 }
 
-BOOL __fastcall CreateWindow(HWND hWnd, int32_t nResolutionMode) {
+BOOL __fastcall RendererCreateWindow(HWND hWnd, int32_t nResolutionMode) {
     if (ghGlideWindow) {
       return 1;
     }
 
-    BOOL bInitResult = RENDERER_GLIDE_InitWindow(nResolutionMode, hWnd);
+    BOOL bInitResult = sInitWindow(nResolutionMode, hWnd);
     if (!bInitResult) {
       return 0;
     }
@@ -807,10 +807,10 @@ void __fastcall EndCutScene(HWND hWnd, int32_t nResolutionMode, int32_t nWindowS
 
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&RENDERER_SelectedRendererCore->sLock);
     if (nWindowState) {
-      RENDERER_GLIDE_DestroyWindow();
+      GlideDestroyWindow();
       /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ gnRenderState = 1;
     } else {
-      Glide::CreateWindow(hWnd, nResolutionMode);
+      Glide::RendererCreateWindow(hWnd, nResolutionMode);
       /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ gnRenderState = 0;
     }
 
@@ -818,11 +818,11 @@ void __fastcall EndCutScene(HWND hWnd, int32_t nResolutionMode, int32_t nWindowS
 }
 
 BOOL __fastcall ResizeWindow(HWND hWnd, BOOL bForceResize) {
-    RENDERER_GLIDE_DestroyWindow();
+    GlideDestroyWindow();
     (*GLIDEDLL_grGlideShutdown_0)();
     (*GLIDEDLL_grGlideInit_0)();
     (*GLIDEDLL_grSstSelect_4)(0);
-    BOOL bInitResult = RENDERER_GLIDE_InitWindow(bForceResize, hWnd);
+    BOOL bInitResult = sInitWindow(bForceResize, hWnd);
     if (!bInitResult) {
       return 0;
     }
@@ -838,7 +838,7 @@ BOOL __fastcall ResizeWindow(HWND hWnd, BOOL bForceResize) {
 }
 
 // JMP thunk
-BOOL thunk_Release() {
+BOOL ReleaseThunk() {
     return ::D2Glide::Renderer::Glide::Release();
 }
 
@@ -864,18 +864,18 @@ BOOL __fastcall InitPerspective(D2GfxSettingsStrc * pSettings, ::D2GfxHelperStrc
 
     pD2GFXRenderedDataStrc = pSettings;
     D2GfxRendereInitFunctionsStrc = pHelpers;
-    glBlocks::GLBLOCKS_AllocBlockBuffers();
-    RENDERER_GLIDE_AllocPerspectiveLUT();
-    RENDERER_GLIDE_AllocLightingTable();
+    glBlocks::AllocBlockBuffers();
+    AllocPerspectiveLUT();
+    AllocLightingTable();
     (*GLIDEDLL_grGlideInit_0)();
     gbGlideInitialized = 1;
     (*GLIDEDLL_grSstSelect_4)(0);
-    atexit((void (__cdecl *)())(BOOL (*)())Glide::thunk_Release);
-    RENDERER_GLIDE_BuildLightingTable();
-    RENDERER_GLIDE_BuildPerspectiveLUT();
-    RENDERER_GLIDE_InitPerspectiveTables();
-    RENDERER_GLIDE_InitGroundTileVertices();
-    GLSMACK_AllocBuffers();
+    atexit((void (__cdecl *)())(BOOL (*)())Glide::ReleaseThunk);
+    BuildLightingTable();
+    BuildPerspectiveLUT();
+    InitPerspectiveTables();
+    InitGroundTileVertices();
+    GlSmackAllocBuffers();
     RENDERER_SelectedRendererCore = D2_NEW_AT(D2RendererCoreStrc, ".\\Src\\glCore.cpp", 0x2d5);
     /* LPCRITICAL_SECTION lpCriticalSection for InitializeCriticalSection */ InitializeCriticalSection(&RENDERER_SelectedRendererCore->sLock);
     return 1;

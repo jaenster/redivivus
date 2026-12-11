@@ -233,7 +233,7 @@
         "Draw",
         "SetAndReturnLastFont",
         "memset",
-        "D2GFX_DrawImage",
+        "DrawImage",
         "DRAW_text",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",

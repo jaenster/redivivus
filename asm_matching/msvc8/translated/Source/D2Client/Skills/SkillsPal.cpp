@@ -265,7 +265,7 @@ void __fastcall SKILL_DrawChargeTrail(D2UnitStrc * pUnit, uint32_t nGamma, int32
 
     int32_t nStepX = 15 * nVelX / nLength;
     int32_t nStepY = 15 * nVelY / nLength;
-    uint32_t bPerspective = D2gfx::D2GFX::D2GFX_IsPerspectiveActive();
+    uint32_t bPerspective = D2gfx::D2GFX::IsPerspectiveActive();
     int32_t nStartFrame = pUnit->nGfxCurrentFrame >> 8;
     int32_t nFrame = nStartFrame;
     int32_t nCount = D2Common::Skills::SKILL_GetParam3(pSkill);
@@ -279,7 +279,7 @@ void __fastcall SKILL_DrawChargeTrail(D2UnitStrc * pUnit, uint32_t nGamma, int32
 
       pUnit->nGfxCurrentFrame = nFrame << 8;
       if (bPerspective) {
-        D2gfx::D2GFX::D2GFX_PerspecitveScalePosition(D2Common::Units::GetPrecisionX(pUnit), D2Common::Units::GetPrecisionY(pUnit), 0x60, &nDrawX, &nDrawY, 0);
+        D2gfx::D2GFX::PerspecitveScalePosition(D2Common::Units::GetPrecisionX(pUnit), D2Common::Units::GetPrecisionY(pUnit), 0x60, &nDrawX, &nDrawY, 0);
         nDrawX += UI::Path::DRAW_GetWorldOffsetX();
         nDrawY += UI::Path::DRAW_GetWorldOffsetY();
       } else {

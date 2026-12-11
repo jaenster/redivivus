@@ -424,7 +424,7 @@ void UniBinkRenderFrame(BYTE * pDest, int nDestPitch, uint32_t dwSurfaceType) {
 }
 
 // ppc 1.10b: 10053a30 (1.00 10082e44, 1.13d 100598e0, carbon 1.10b 103a29e0, carbon 1.13d 103d1fc0)
-// The D2DDraw BINK_PlayVideoFile loop on the Mac event queue: open from the MPQ (direct when
+// The D2DDraw BinkPlayVideoFile loop on the Mac event queue: open from the MPQ (direct when
 // Fog says so), pick the BinkOpen flags by resolution, centre on the screen, and decode until the
 // movie ends or a mouse or key press (OSEventAvail) asks to quit. As on Windows, a quit request
 // lets 500 ms of frames play out first.
@@ -442,7 +442,7 @@ void UniPlayBinkFile(char * szFile, int nResolution, BYTE * pDest, int nDestPitc
     }
 
 #if D2_BACKEND_POSIX
-    // Win32Posix's DirectSound, as Windows D2DDraw's BINK_PlayVideoFile opens it.
+    // Win32Posix's DirectSound, as Windows D2DDraw's BinkPlayVideoFile opens it.
     BinkSetSoundSystem(BinkOpenDirectSound, 0);
 #else
     FlushEvents(everyEvent, 0);

@@ -533,11 +533,11 @@ namespace D2Direct3D::Renderer {
 // =============================================================================
 
 D2RendererFunctionsStrc Direct3DFunctionTable = {
-    /* .nfpInitialize = */ &D2Direct3D::Renderer::Initialize,
+    /* .nfpInitialize = */ &D2Direct3D::Renderer::Init,
     /* .nfpInitPerspective = */ &D2Direct3D::Renderer::InitPerspective,
     /* .nfpRelease = */ (fpRelease)&D2Direct3D::Renderer::Release,
-    /* .nfpCreateWindow = */ &D2Direct3D::Renderer::CreateWindow,
-    /* .nfpDestroyWindow = */ &D2Direct3D::Renderer::RENDERER_D3D_DestroyWindow,
+    /* .nfpCreateWindow = */ &D2Direct3D::Renderer::RendererCreateWindow,
+    /* .nfpDestroyWindow = */ &D2Direct3D::Renderer::RendererDestroyWindow,
     /* .nfpEndCutScene = */ &D2Direct3D::Renderer::EndCutScene,
     /* .nfpBeginScene = */ &D2Direct3D::Renderer::BeginScene,
     /* .fpEndScene1 = */ &D2Direct3D::Renderer::EndScene1,

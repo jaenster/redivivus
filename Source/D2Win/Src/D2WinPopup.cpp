@@ -146,8 +146,8 @@ BOOL __fastcall Draw(::D2WinPopup * pPopup) {
 
     const uint8_t nFillColor = D2WinPalette::D2GFX_GetColorFromCurrentPallete(0x3f, 0x3f, 0x3f);
     RECT sPopupRect = { pPopup->sControl.dwPosX - 5, pPopup->sControl.dwPosY - pPopup->sControl.dwSizeY - 5, pPopup->sControl.dwPosX + pPopup->sControl.dwSizeX + 5, pPopup->sControl.dwPosY + 5 };
-    D2gfx::D2GFX::D2GFX_DrawRectEx(&sPopupRect, 0xff);
-    D2gfx::D2GFX::D2GFX_DrawSolidRectEx(sPopupRect.left, sPopupRect.bottom, sPopupRect.right, sPopupRect.top, nFillColor, DRAW_LESSTRANSPARENT);
+    D2gfx::D2GFX::DrawRectEx(&sPopupRect, 0xff);
+    D2gfx::D2GFX::DrawSolidRectEx(sPopupRect.left, sPopupRect.bottom, sPopupRect.right, sPopupRect.top, nFillColor, DRAW_LESSTRANSPARENT);
     D2WinFont::SetAndReturnLastFont(1);
     for (int nMsg = 0; nMsg < pPopup->nMessageCount; ++nMsg) {
       D2WinFont::DRAW_text(pPopup->wszMessages[nMsg].wszText, pPopup->sControl.dwPosX, pPopup->sControl.dwPosY + 20 * (nMsg - pPopup->nMessageCount + 1), nMsg == pPopup->bCentered ? 3 : 0, 0);

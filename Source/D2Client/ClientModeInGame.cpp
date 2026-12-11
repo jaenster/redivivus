@@ -97,7 +97,7 @@ void __fastcall CLIENT_SetScreenResolution(DWORD RequestedScreenModeMaybe) {
     // Static local variables (originally global data)
     static int gbScreenResolutionChangeInitInProgress = 0x280; D2_STATIC_GUARD(gbScreenResolutionChangeInitInProgress, "D2Client::ClientModeInGame::CLIENT_SetScreenResolution::gbScreenResolutionChangeInitInProgress");
 
-    DWORD dwScreenSize = D2gfx::D2GFX::D2GFX_GetResolutionMode();
+    DWORD dwScreenSize = D2gfx::D2GFX::GetResolutionMode();
     if (RequestedScreenModeMaybe == dwScreenSize) {
       return;
     }
@@ -135,7 +135,7 @@ uint32_t __stdcall CLIENTMODE_WaitForQServerConnection(uint32_t dwUnused) {
     int32_t nState;
     uint8_t packetBuffer[512];
     if (eD2GSGameType_007a0610 == GAMETYPE_SINGLEPLAYER || eD2GSGameType_007a0610 == GAMETYPE_SINGLEPLAYER_UNCAPPED) {
-      nState = D2gfx::D2GFX::D2GFX_EndCutSceneReturnSceneState();
+      nState = D2gfx::D2GFX::EndCutSceneReturnSceneState();
       if (nState) {
         goto process_server_packets;
       }
@@ -184,7 +184,7 @@ int __stdcall CLIENTMODE_InitializeCallback() {
 
 // 1.14d mac: 00073a60
 BOOL __stdcall GameLoopFuncInitGame(uint32_t dwUnused) {
-    if ((eD2GSGameType_007a0610 != GAMETYPE_SINGLEPLAYER && eD2GSGameType_007a0610 != GAMETYPE_SINGLEPLAYER_UNCAPPED) || !D2gfx::D2GFX::D2GFX_EndCutSceneReturnSceneState()) {
+    if ((eD2GSGameType_007a0610 != GAMETYPE_SINGLEPLAYER && eD2GSGameType_007a0610 != GAMETYPE_SINGLEPLAYER_UNCAPPED) || !D2gfx::D2GFX::EndCutSceneReturnSceneState()) {
       int nInitResult = D2Net::Game::Server::CreateThreadClientSocketOrSingleplayer();
       if (!nInitResult) {
         GAME::Game::CLIENT_ConnectionRefused(6);
@@ -258,7 +258,7 @@ eD2ClientAppMode __stdcall NET_QServer_StartServer() {
 // 1.14d mac: 00073c58
 uint32_t __stdcall CLIENTMODE_WaitForServerShutdown(uint32_t dwUnused) {
     uint8_t packetBuffer[512];
-    D2gfx::D2GFX::D2GFX_EndCutSceneReturnSceneState();
+    D2gfx::D2GFX::EndCutSceneReturnSceneState();
     if (eD2GSGameType_007a0610 == GAMETYPE_SINGLEPLAYER || eD2GSGameType_007a0610 == GAMETYPE_SINGLEPLAYER_UNCAPPED) {
       D2Game::GAME::Server::NET_D2GS_SERVER_HandleAnyIncomingPacket();
     }

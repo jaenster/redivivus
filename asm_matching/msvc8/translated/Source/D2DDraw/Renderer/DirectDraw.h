@@ -445,15 +445,15 @@ struct DDBLTFX {
 namespace D2DDraw { namespace Renderer { namespace DirectDraw {
 
 // Function declarations
-BOOL __fastcall Initialize(HINSTANCE hInstance);
+BOOL __fastcall Init(HINSTANCE hInstance);
 BOOL __fastcall SetPalette(LPPALETTEENTRY pPalette);
-BOOL __fastcall CreateWindow(HWND hWnd, int32_t nResolutionMode);
+BOOL __fastcall RendererCreateWindow(HWND hWnd, int32_t nResolutionMode);
 // @sourcefile .\Src\ddCore.cpp
 BOOL Release();
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2DDraw)
-void __fastcall DrawImageFast_Unref_0045f7a0(struct D2GfxDataStrc * pData, int32_t nPosX, int32_t nPosY, BYTE nPaletteIndex);
-void __fastcall PerspectiveScalePosition_Unref_005043d0(int32_t nPosX, int32_t nPosY, int32_t nAngle, int * pXAdjust, int * pYAdjust, BOOL bOrder);
+void __fastcall DrawImageFast(struct D2GfxDataStrc * pData, int32_t nPosX, int32_t nPosY, BYTE nPaletteIndex);
+void __fastcall PerspectiveScalePosition2(int32_t nPosX, int32_t nPosY, int32_t nAngle, int * pXAdjust, int * pYAdjust, BOOL bOrder);
 void __fastcall ClearCaches();
 BOOL __fastcall CheckCutScene();
 int32_t __fastcall GetScreenSize(int * pWidth, int * pHeight);
@@ -478,27 +478,27 @@ BOOL __fastcall EndScene2();
 BOOL __fastcall GetBackBuffer(BYTE * pBuffer);
 void __stdcall InternalReleaseWindow();
 BOOL __stdcall BeginCutScene();
-BOOL __stdcall RENDERER_DDRAW_DestroyWindow();
+BOOL __stdcall DirectDrawDestroyWindow();
 BOOL __fastcall ResizeWindow(HWND hWnd, BOOL bForceResize);
 void __fastcall EndCutScene(HWND hWnd, int32_t nResolutionMode, int32_t nWindowState);
-BOOL thunk_Release();
+BOOL ReleaseThunk();
 // @sourcefile .\Src\ddCore.cpp
 BOOL __fastcall InitPerspective(struct D2GfxSettingsStrc * pSettings, ::D2GfxHelperStrc * pHelpers);
 // DirectDraw renderer: returns palette pointer for the specified render mode. Reads from gpPaletteTable offsets 0x0-0x10C based on the nPaletteMode index (0-6).
-BYTE * __fastcall RENDERER_DIRECTDRAW_GetPalettePointer(int32_t nPaletteMode, uint32_t * pnOutHeight);
+BYTE * __fastcall GetPalettePointer(int32_t nPaletteMode, uint32_t * pnOutHeight);
 // @sourcefile .\Src\ddDebugFont.cpp
-void __stdcall D2ddDebugFont_Alloc();
+void __stdcall D2ddDebugFontAlloc();
 // @sourcefile .\Src\ddDebugFont.cpp
-void __stdcall D2ddDebugFont_Free();
+void __stdcall D2ddDebugFontFree();
 void __fastcall DrawString(int32_t nPosX, int32_t nPosY, char * szFormat, va_list va);
 void __fastcall DrawLight(DWORD * pLight, DWORD * pPlayerLight, int32_t nPosX, int32_t nPosY);
 // DirectDraw renderer internal helpers for sprite visibility testing, clip rect computation, debug font rendering, shadow quality query, pixel/line drawing primitives, and smacker video frame blitting.
-BOOL __stdcall RENDERER_DDRAW_AreBlendedShadowsEnabled();
+BOOL __stdcall AreBlendedShadowsEnabled();
 void __fastcall DrawSolidRectEx(int32_t nXStart, int32_t nYStart, int32_t nXEnd, int32_t nYEnd, BYTE dwColor, int32_t nDrawMode);
 // Draws a solid rectangle with alpha blending transparency
 void __fastcall DrawSolidRectAlpha(int nXStart, int nYStart, int nXEnd, int nYEnd, DWORD dwColor, BYTE nAlpha);
 // DirectDraw renderer internal helpers for sprite visibility testing, clip rect computation, debug font rendering, shadow quality query, pixel/line drawing primitives, and smacker video frame blitting.
-void __fastcall RENDERER_DDRAW_DrawPixel(int32_t nX, int32_t nY, BYTE nPaletteIndex);
+void __fastcall DrawPixel(int32_t nX, int32_t nY, BYTE nPaletteIndex);
 void __fastcall DrawLine(int32_t nXStart, int32_t nYStart, int32_t nXEnd, int32_t nYEnd, BYTE dwColor, BYTE nAlpha);
 void __fastcall DrawRect(RECT * pRect, BYTE nColor);
 void __fastcall DrawRectEx(RECT * pRect, BYTE nColor);
@@ -514,11 +514,11 @@ void __fastcall CloseSmacker(struct D2SmackerContextStrc * pContext);
 // @sourcefile .\Src\ddSmack.cpp
 void __fastcall DecodeSmacker(char * szSmacker, struct D2SmackerContextStrc * pBuffer, int32_t nVersion);
 void __fastcall PlayerSmacker(struct D2SmackerContextStrc * pContext);
-void __stdcall BINK_RenderVideoFrame();
-void __fastcall BINK_PlayVideoFile(char * szFileName, int32_t nParam, fnBinkFrameCallback pfnFrameCallback);
-BOOL __fastcall ActivateWindow_Unref_00513b80();
-void __fastcall SetDefaultPerspectiveFactor_Unref_00514040();
-void __fastcall SetDefaultPerspectiveFactor_Unref_00514050();
+void __stdcall BinkDrawVideoFrame();
+void __fastcall BinkPlayVideoFile(char * szFileName, int32_t nParam, fnBinkFrameCallback pfnFrameCallback);
+BOOL __fastcall ActivateWindow2();
+void __fastcall SetDefaultPerspectiveFactor2();
+void __fastcall SetDefaultPerspectiveFactor3();
 #endif // D2_MODULE_D2DDraw
 // 3 internal functions (defined in .cpp)
 

@@ -200,11 +200,11 @@ BOOL __fastcall Draw(::D2WinAccountList * pAccountList) {
         if (i >= pAccountList->nTopIndex && i < pAccountList->nTopIndex + 0x18) {
           int nX = nPosX + i % 6 * 0x78;
           int nY = nBaseY + i / 6 * 0x14;
-          D2gfx::D2GFX::D2GFX_DrawSolidRectEx(nX, nY - 0xe, nX + 0x1c, nY, 0x55, DRAW_SOLID);
+          D2gfx::D2GFX::DrawSolidRectEx(nX, nY - 0xe, nX + 0x1c, nY, 0x55, DRAW_SOLID);
           D2Lang::Unicode::UNISYS::win2Unicode(wszAccountName, pEntry->szAccountName, 0x100);
           D2WinFont::DRAW_text(wszAccountName, nX + 0x20, nY, 0, 0);
           if (pEntry == pAccountList->pSelectedEntry) {
-            D2gfx::D2GFX::D2GFX_DrawSolidRectEx(nX - 1, nY - 0x10, nX + 0x76, nY + 1, 0xff, DRAW_TRANSPARENT);
+            D2gfx::D2GFX::DrawSolidRectEx(nX - 1, nY - 0x10, nX + 0x76, nY + 1, 0xff, DRAW_TRANSPARENT);
           }
         }
       }

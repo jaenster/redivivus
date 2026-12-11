@@ -696,7 +696,7 @@ BOOL __fastcall Draw(::D2WinTextBox * pTextBox) {
       sGfxData.pDC6 = pBgDC6;
       sGfxData.nDirection = 0;
       sGfxData.nFrameNumber = 0;
-      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, pTextBox->sControl.dwPosX, pTextBox->sControl.dwPosY - 1, -1, DRAW_SOLID, nullptr);
+      D2gfx::D2GFX::DrawImage(&sGfxData, pTextBox->sControl.dwPosX, pTextBox->sControl.dwPosY - 1, -1, DRAW_SOLID, nullptr);
     }
 
     D2WINTEXTBOX_ComputeLineSpacingForLanguage(pTextBox->nScrollWidth);

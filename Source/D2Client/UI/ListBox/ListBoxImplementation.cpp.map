@@ -89,7 +89,7 @@
       "calledFunctions": [
         "DrawScrollbar",
         "memset",
-        "D2GFX_DrawImage"
+        "DrawImage"
       ],
       "usedTypes": [
         "D2GfxDataStrc",
@@ -700,7 +700,7 @@
         "DRAW_Direct_RectFrame",
         "SetAndReturnLastFont",
         "memset",
-        "D2GFX_DrawImage",
+        "DrawImage",
         "GetVisibleItemCount",
         "DrawTruncatedText",
         "GetMouseY",
@@ -840,7 +840,7 @@
       "calledFunctions": [
         "Constructor",
         "CONTAINER_InitializeBuffer",
-        "D2GFX_GetResolutionMode"
+        "GetResolutionMode"
       ],
       "usedTypes": [
         "ListBoxImplementation",

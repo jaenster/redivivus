@@ -23,7 +23,7 @@ namespace D2Direct3D::d3dTextureCache {
 
 // Initializes a texture cache pool with doubly-linked free list. Allocates array of 32-byte cache entries (capped at 1024), creates surface+texture for each, links them via next/prev pointers. Returns updated memory usage.
 // @sourcefile .\Src\d3dTextureCache.cpp
-int __fastcall RENDERER_D3D_InitializeTextureCachePool(D3DTextureCacheStrc * pCache, int nBaseMemoryUsed, int nAvailableMemory, int nTextureWidth, int nTextureHeight) {
+int __fastcall RendererInitTextureCachePool(D3DTextureCacheStrc * pCache, int nBaseMemoryUsed, int nAvailableMemory, int nTextureWidth, int nTextureHeight) {
     D3DTextureCacheNodeStrc* pCurrentNode;
     int nBytesPerTexture = g_nBytesPerPixel * nTextureWidth * nTextureHeight;
     pCache->nMaxNodes = (nAvailableMemory - nBaseMemoryUsed) / nBytesPerTexture;
@@ -42,7 +42,7 @@ int __fastcall RENDERER_D3D_InitializeTextureCachePool(D3DTextureCacheStrc * pCa
         pCurrentNode->pPrev = &pCache->pNodeBuffer[nNodeIndex - 1];
       }
 
-      bSurfaceCreated = Renderer::RENDERER_D3D_CreateSurfaceWithTexture(&pCurrentNode->pSurface, (void**)&pCurrentNode->pTexture, nTextureWidth, nTextureHeight);
+      bSurfaceCreated = Renderer::CreateSurfaceWithTexture(&pCurrentNode->pSurface, (void**)&pCurrentNode->pTexture, nTextureWidth, nTextureHeight);
       if (!bSurfaceCreated) {
         if (pCurrentNode->pPrev) {
           pCurrentNode->pPrev->pNext = 0;
@@ -66,7 +66,7 @@ int __fastcall RENDERER_D3D_InitializeTextureCachePool(D3DTextureCacheStrc * pCa
     return pCache->nMaxNodes * nBytesPerTexture + nBaseMemoryUsed;
 }
 
-void __fastcall D3DTEXCACHE_SetPalette(D3DTextureCacheStrc * pCache, void * pPalette) {
+void __fastcall D3DTexCacheSetPalette(D3DTextureCacheStrc * pCache, void * pPalette) {
     if (!pPalette) {
       return;
     }
@@ -76,14 +76,14 @@ void __fastcall D3DTEXCACHE_SetPalette(D3DTextureCacheStrc * pCache, void * pPal
       if (pNode->pSurface) {
         DWORD nResult = pNode->pSurface->SetPalette((IDirectDrawPalette*)pPalette);
         if (nResult) {
-          Renderer::DIRECTD3D_LogError("SetPalette (texture surface)", nResult);
+          Renderer::DirectD3DLogError("SetPalette (texture surface)", nResult);
           return;
         }
       }
     }
 }
 
-static void __fastcall D3DTEXCACHE_InsertNodeAtTail(D3DTextureCacheNodeStrc * pNode, D3DTextureCacheStrc * pCache) {
+static void __fastcall D3DTexCacheInsertNodeAtTail(D3DTextureCacheNodeStrc * pNode, D3DTextureCacheStrc * pCache) {
     if (!pCache->pUsedHead) {
       pCache->pUsedHead = pNode;
     } else {
@@ -146,7 +146,7 @@ static inline D3DTextureCacheNodeStrc* D3DTEXCACHE_PopFreeHeadInline(D3DTextureC
     return pNode;
 }
 
-D3DTextureCacheNodeStrc * __fastcall D3DTEXCACHE_RemoveNodeByIndex(D3DTextureCacheStrc * pCache, int nIndex) {
+D3DTextureCacheNodeStrc * __fastcall D3DTexCacheRemoveNodeByIndex(D3DTextureCacheStrc * pCache, int nIndex) {
     D3DTextureCacheNodeStrc* pNextNode;
     D3DTextureCacheNodeStrc* pUsedHead = pCache->pUsedHead;
     if (!pUsedHead) {
@@ -182,7 +182,7 @@ D3DTextureCacheNodeStrc * __fastcall D3DTEXCACHE_RemoveNodeByIndex(D3DTextureCac
     return pTargetNode;
 }
 
-static int __stdcall D3DTEXCACHE_AllocateNodeFromFreeList(D3DTextureCacheStrc * pCache) {
+static int __stdcall D3DTexCacheAllocNodeFromFreeList(D3DTextureCacheStrc * pCache) {
     if (pCache->nUsedCount == pCache->nMaxNodes) {
       return 0;
     }
@@ -208,7 +208,7 @@ static int __stdcall D3DTEXCACHE_AllocateNodeFromFreeList(D3DTextureCacheStrc * 
     return pNode->nIndex + 1;
 }
 
-void __fastcall D3DTEXCACHE_InvalidateByIndex(D3DTextureCacheStrc * pCache, int nIndex) {
+void __fastcall D3DTexCacheInvalidateByIndex(D3DTextureCacheStrc * pCache, int nIndex) {
     D3DTextureCacheNodeStrc* pNode;
     if (pCache->nUsedCount <= 1) {
       return;
@@ -225,13 +225,13 @@ void __fastcall D3DTEXCACHE_InvalidateByIndex(D3DTextureCacheStrc * pCache, int 
         exit(-1);
       }
 
-      pNode = D3DTEXCACHE_RemoveNodeByIndex(pCache, nIndex - 1);
-      D3DTEXCACHE_InsertNodeAtTail(pNode, pCache);
+      pNode = D3DTexCacheRemoveNodeByIndex(pCache, nIndex - 1);
+      D3DTexCacheInsertNodeAtTail(pNode, pCache);
       return;
     }
 }
 
-void __fastcall D3DTEXCACHE_InvalidateByTilePtr(D3DTextureCacheStrc * pCache) {
+void __fastcall D3DTexCacheInvalidateByTilePtr(D3DTextureCacheStrc * pCache) {
     if (!pCache->nUsedCount) {
       return;
     }
@@ -271,7 +271,7 @@ void __fastcall D3DTEXCACHE_InvalidateByTilePtr(D3DTextureCacheStrc * pCache) {
 }
 
 // @sourcefile .\Src\d3dTextureCache.cpp
-void __fastcall D3DTEXCACHE_Free(D3DTextureCacheStrc * pCache, BOOL bInvalidateAll) {
+void __fastcall D3DTexCacheFree(D3DTextureCacheStrc * pCache, BOOL bInvalidateAll) {
     int nIndex;
     if (!pCache) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x71);
@@ -296,7 +296,7 @@ void __fastcall D3DTEXCACHE_Free(D3DTextureCacheStrc * pCache, BOOL bInvalidateA
       }
       if (bInvalidateAll) {
         while (pCache->nUsedCount) {
-          D3DTEXCACHE_InvalidateByTilePtr(pCache);
+          D3DTexCacheInvalidateByTilePtr(pCache);
         }
       }
       if (pCache->pNodeBuffer) {
@@ -308,10 +308,10 @@ void __fastcall D3DTEXCACHE_Free(D3DTextureCacheStrc * pCache, BOOL bInvalidateA
     }
 }
 
-int32_t __fastcall D3DTEXCACHE_EnsureAvailableNode(D3DTextureCacheStrc * pCache) {
+int32_t __fastcall D3DTexCacheEnsureAvailableNode(D3DTextureCacheStrc * pCache) {
     D3DTextureCacheNodeStrc* pEvictNode;
     D3DTextureCacheNodeStrc* pNextUsedHead;
-    int bAllocated = D3DTEXCACHE_AllocateNodeFromFreeList(pCache);
+    int bAllocated = D3DTexCacheAllocNodeFromFreeList(pCache);
     while (!bAllocated) {
       if (pCache->nUsedCount) {
         pEvictNode = pCache->pUsedHead;
@@ -345,7 +345,7 @@ int32_t __fastcall D3DTEXCACHE_EnsureAvailableNode(D3DTextureCacheStrc * pCache)
         pCache->nUsedCount--;
       }
 
-      bAllocated = D3DTEXCACHE_AllocateNodeFromFreeList(pCache);
+      bAllocated = D3DTexCacheAllocNodeFromFreeList(pCache);
     }
 
     return bAllocated;

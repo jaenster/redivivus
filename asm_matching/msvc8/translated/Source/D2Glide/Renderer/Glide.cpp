@@ -684,18 +684,18 @@ uint32_t gnGlideTMUHandle = 0; D2_GLOBAL_GUARD(gnGlideTMUHandle, "D2Glide::Rende
 
 namespace D2Glide { namespace Renderer { namespace Glide {
 
-BOOL __stdcall RENDERER_GLIDE_LoadLibrarySymbols() {
+BOOL __stdcall LoadLibrarySymbols() {
     // Static local variables (originally global data)
-    static grEnable GLIDEDLL_grEnable_4; D2_STATIC_GUARD_BSS(GLIDEDLL_grEnable_4, "D2Glide::Renderer::Glide::RENDERER_GLIDE_LoadLibrarySymbols::GLIDEDLL_grEnable_4");
-    static grGetString GLIDEDLL_grGetString_4; D2_STATIC_GUARD_BSS(GLIDEDLL_grGetString_4, "D2Glide::Renderer::Glide::RENDERER_GLIDE_LoadLibrarySymbols::GLIDEDLL_grGetString_4");
-    static grTexMipMapMode GLIDEDLL_grTexMipMapMode_12; D2_STATIC_GUARD_BSS(GLIDEDLL_grTexMipMapMode_12, "D2Glide::Renderer::Glide::RENDERER_GLIDE_LoadLibrarySymbols::GLIDEDLL_grTexMipMapMode_12");
-    static grDisable GLIDEDLL_grDisable_4; D2_STATIC_GUARD_BSS(GLIDEDLL_grDisable_4, "D2Glide::Renderer::Glide::RENDERER_GLIDE_LoadLibrarySymbols::GLIDEDLL_grDisable_4");
-    static grTexTextureMemRequired GLIDEDLL_grTexTextureMemRequired_8; D2_STATIC_GUARD_BSS(GLIDEDLL_grTexTextureMemRequired_8, "D2Glide::Renderer::Glide::RENDERER_GLIDE_LoadLibrarySymbols::GLIDEDLL_grTexTextureMemRequired_8");
-    static grGetProcAddress GLIDEDLL_grGetProcAddress_4; D2_STATIC_GUARD_BSS(GLIDEDLL_grGetProcAddress_4, "D2Glide::Renderer::Glide::RENDERER_GLIDE_LoadLibrarySymbols::GLIDEDLL_grGetProcAddress_4");
-    static grDrawTriangle GLIDEDLL_grDrawTriangle_12; D2_STATIC_GUARD_BSS(GLIDEDLL_grDrawTriangle_12, "D2Glide::Renderer::Glide::RENDERER_GLIDE_LoadLibrarySymbols::GLIDEDLL_grDrawTriangle_12");
-    static grClipWindow GLIDEDLL_grClipWindow_16; D2_STATIC_GUARD_BSS(GLIDEDLL_grClipWindow_16, "D2Glide::Renderer::Glide::RENDERER_GLIDE_LoadLibrarySymbols::GLIDEDLL_grClipWindow_16");
-    static grDepthBufferMode GLIDEDLL_grDepthBufferMode_4; D2_STATIC_GUARD_BSS(GLIDEDLL_grDepthBufferMode_4, "D2Glide::Renderer::Glide::RENDERER_GLIDE_LoadLibrarySymbols::GLIDEDLL_grDepthBufferMode_4");
-    static grDepthBufferFunction GLIDEDLL_grDepthBufferFunction_4; D2_STATIC_GUARD_BSS(GLIDEDLL_grDepthBufferFunction_4, "D2Glide::Renderer::Glide::RENDERER_GLIDE_LoadLibrarySymbols::GLIDEDLL_grDepthBufferFunction_4");
+    static grEnable GLIDEDLL_grEnable_4; D2_STATIC_GUARD_BSS(GLIDEDLL_grEnable_4, "D2Glide::Renderer::Glide::LoadLibrarySymbols::GLIDEDLL_grEnable_4");
+    static grGetString GLIDEDLL_grGetString_4; D2_STATIC_GUARD_BSS(GLIDEDLL_grGetString_4, "D2Glide::Renderer::Glide::LoadLibrarySymbols::GLIDEDLL_grGetString_4");
+    static grTexMipMapMode GLIDEDLL_grTexMipMapMode_12; D2_STATIC_GUARD_BSS(GLIDEDLL_grTexMipMapMode_12, "D2Glide::Renderer::Glide::LoadLibrarySymbols::GLIDEDLL_grTexMipMapMode_12");
+    static grDisable GLIDEDLL_grDisable_4; D2_STATIC_GUARD_BSS(GLIDEDLL_grDisable_4, "D2Glide::Renderer::Glide::LoadLibrarySymbols::GLIDEDLL_grDisable_4");
+    static grTexTextureMemRequired GLIDEDLL_grTexTextureMemRequired_8; D2_STATIC_GUARD_BSS(GLIDEDLL_grTexTextureMemRequired_8, "D2Glide::Renderer::Glide::LoadLibrarySymbols::GLIDEDLL_grTexTextureMemRequired_8");
+    static grGetProcAddress GLIDEDLL_grGetProcAddress_4; D2_STATIC_GUARD_BSS(GLIDEDLL_grGetProcAddress_4, "D2Glide::Renderer::Glide::LoadLibrarySymbols::GLIDEDLL_grGetProcAddress_4");
+    static grDrawTriangle GLIDEDLL_grDrawTriangle_12; D2_STATIC_GUARD_BSS(GLIDEDLL_grDrawTriangle_12, "D2Glide::Renderer::Glide::LoadLibrarySymbols::GLIDEDLL_grDrawTriangle_12");
+    static grClipWindow GLIDEDLL_grClipWindow_16; D2_STATIC_GUARD_BSS(GLIDEDLL_grClipWindow_16, "D2Glide::Renderer::Glide::LoadLibrarySymbols::GLIDEDLL_grClipWindow_16");
+    static grDepthBufferMode GLIDEDLL_grDepthBufferMode_4; D2_STATIC_GUARD_BSS(GLIDEDLL_grDepthBufferMode_4, "D2Glide::Renderer::Glide::LoadLibrarySymbols::GLIDEDLL_grDepthBufferMode_4");
+    static grDepthBufferFunction GLIDEDLL_grDepthBufferFunction_4; D2_STATIC_GUARD_BSS(GLIDEDLL_grDepthBufferFunction_4, "D2Glide::Renderer::Glide::LoadLibrarySymbols::GLIDEDLL_grDepthBufferFunction_4");
 
     /* LPCSTR lpLibFileName for LoadLibraryA */ lpGLIDE3x_dll = LoadLibraryA("glide3x.dll");
     if (!lpGLIDE3x_dll) {
@@ -980,8 +980,8 @@ void __stdcall RENDERER_GLIDE_LoadLibrarySymbols_HaltTail(int nLine) {
     exit(-1);
 }
 
-BOOL __fastcall Initialize(HINSTANCE hInstance) {
-    BOOL nLoadResult = RENDERER_GLIDE_LoadLibrarySymbols();
+BOOL __fastcall Init(HINSTANCE hInstance) {
+    BOOL nLoadResult = LoadLibrarySymbols();
     if (!nLoadResult) {
       return 0;
     }
@@ -991,11 +991,11 @@ BOOL __fastcall Initialize(HINSTANCE hInstance) {
 }
 
 void __fastcall ClearCaches() {
-    glFloorCache::GLFLOOR_Destroy(&glBlocks::gGlideFloorTextureCache, nullptr);
-    glSubtileCache::GLSUBTILE_Destroy(&glBlocks::gGlideSubtileTextureCache, 0);
-    glTextureCache::GLTEXCACHE_Destroy(gGlideVertex0.aTextureCache, nullptr);
-    glTextureCache::GLTEXCACHE_Destroy(gGlideVertex0.aTextureCache + 1, nullptr);
-    glTextureCache::GLTEXCACHE_Destroy(gGlideVertex0.aTextureCache + 2, nullptr);
+    glFloorCache::Destroy(&glBlocks::gGlideFloorTextureCache, nullptr);
+    glSubtileCache::Destroy(&glBlocks::gGlideSubtileTextureCache, 0);
+    glTextureCache::GlTexCacheDestroy(gGlideVertex0.aTextureCache, nullptr);
+    glTextureCache::GlTexCacheDestroy(gGlideVertex0.aTextureCache + 1, nullptr);
+    glTextureCache::GlTexCacheDestroy(gGlideVertex0.aTextureCache + 2, nullptr);
 }
 
 BOOL __fastcall CheckCutScene() {
@@ -1006,14 +1006,14 @@ void __fastcall UpdateScaleFactor(int32_t nScaleFactor) {
     gnScaleFactor = nScaleFactor;
 }
 
-void __fastcall GLIDE_SetPerspectiveMode(uint32_t bCompactLineSpacingMode) {
+void __fastcall SetPerspectiveMode(uint32_t bCompactLineSpacingMode) {
     gbGlidePerspectiveMode = bCompactLineSpacingMode;
 }
 
-static void RENDERER_GLIDE_DrawLightRadialPoints(int32_t nPosX, GrColor_t nColor, int32_t nPosY) {
+static void sDrawLightRadialPoints(int32_t nPosX, GrColor_t nColor, int32_t nPosY) {
     // Static local variables (originally global data)
-    static int gnGlideRadialLightPtr2[8] = { 0x1, 0x2, 0x0, 0x1, 0x2, 0x3, 0x1, 0x2 }; D2_STATIC_GUARD(gnGlideRadialLightPtr2, "D2Glide::Renderer::Glide::RENDERER_GLIDE_DrawLightRadialPoints::gnGlideRadialLightPtr2");
-    static int gnGlideRadialLightPtr[8] = { 0x0, 0x0, 0x1, 0x1, 0x1, 0x1, 0x2, 0x2 }; D2_STATIC_GUARD(gnGlideRadialLightPtr, "D2Glide::Renderer::Glide::RENDERER_GLIDE_DrawLightRadialPoints::gnGlideRadialLightPtr");
+    static int gnGlideRadialLightPtr2[8] = { 0x1, 0x2, 0x0, 0x1, 0x2, 0x3, 0x1, 0x2 }; D2_STATIC_GUARD(gnGlideRadialLightPtr2, "D2Glide::Renderer::Glide::sDrawLightRadialPoints::gnGlideRadialLightPtr2");
+    static int gnGlideRadialLightPtr[8] = { 0x0, 0x0, 0x1, 0x1, 0x1, 0x1, 0x2, 0x2 }; D2_STATIC_GUARD(gnGlideRadialLightPtr, "D2Glide::Renderer::Glide::sDrawLightRadialPoints::gnGlideRadialLightPtr");
 
     D2GlideVertexStrc fPointX;
     (*GLIDEDLL_grConstantColorValue_4)(nColor);
@@ -1026,7 +1026,7 @@ static void RENDERER_GLIDE_DrawLightRadialPoints(int32_t nPosX, GrColor_t nColor
     } while (nByteOffset < 8);
 }
 
-void __stdcall RENDERER_GLIDE_DrawLightGradient() {
+void __stdcall DrawLightGradient() {
     // Static local variables (originally global data)
     static uint32_t gColorDebugGradientGlide[18] = {
     0x0,
@@ -1047,7 +1047,7 @@ void __stdcall RENDERER_GLIDE_DrawLightGradient() {
     0xffffff00,
     0xffffff00,
     0x0
-}; D2_STATIC_GUARD(gColorDebugGradientGlide, "D2Glide::Renderer::Glide::RENDERER_GLIDE_DrawLightGradient::gColorDebugGradientGlide");
+}; D2_STATIC_GUARD(gColorDebugGradientGlide, "D2Glide::Renderer::Glide::DrawLightGradient::gColorDebugGradientGlide");
 
     (*GLIDEDLL_grColorCombine_20)(1, 0, 1, 2, 0);
     (*GLIDEDLL_grChromakeyMode_4)(0);
@@ -1068,7 +1068,7 @@ void __stdcall RENDERER_GLIDE_DrawLightGradient() {
       sPoint.nY = sBand.nBandX;
       sBand.nColCount = 0x20;
       do {
-        RENDERER_GLIDE_DrawLightRadialPoints(sPoint.nX, gColorDebugGradientGlide[*pGradientIdx], sPoint.nY);
+        sDrawLightRadialPoints(sPoint.nX, gColorDebugGradientGlide[*pGradientIdx], sPoint.nY);
         pGradientIdx++;
         sPoint.nY += 2;
         sPoint.nX += 2;
@@ -1079,7 +1079,7 @@ void __stdcall RENDERER_GLIDE_DrawLightGradient() {
     (*GLIDEDLL_grChromakeyMode_4)(1);
 }
 
-void __stdcall RENDERER_GLIDE_DrawLightMap() {
+void __stdcall DrawLightMap() {
     (*GLIDEDLL_grColorCombine_20)(1, 0, 1, 2, 0);
     (*GLIDEDLL_grChromakeyMode_4)(0);
     for (int nCol = 0; nCol < 0x30; nCol++) {
@@ -1087,12 +1087,12 @@ void __stdcall RENDERER_GLIDE_DrawLightMap() {
         const int nPosX = nRow * 2 + 100 - (nCol << 1);
         const int nPosY = (nCol + nRow + 0x32) * 2;
         if (nCol == 0x18 && nRow == nCol) {
-          RENDERER_GLIDE_DrawLightRadialPoints(nPosX, 0, nPosY);
+          sDrawLightRadialPoints(nPosX, 0, nPosY);
         } else {
           const uint8_t* pCell = &gpnLightmapRowPointers[nCol][nRow * 8];
           const uint32_t nAlpha = pCell[4];
           const GrColor_t nLightColor = ((pCell[5] * nAlpha / 256 * 256 + pCell[6] * nAlpha / 256) * 256 + pCell[7] * nAlpha / 256) * 256;
-          RENDERER_GLIDE_DrawLightRadialPoints(nPosX, nLightColor, nPosY);
+          sDrawLightRadialPoints(nPosX, nLightColor, nPosY);
         }
       }
     }
@@ -1110,10 +1110,10 @@ void __fastcall DrawLight(DWORD * pLight, DWORD * pPlayerLight, int32_t nPosX, i
     gnDrawLightSavedPosY = nPosY;
     memcpy(gaGlideColorDebugGradientIndices, pLight, sizeof(gaGlideColorDebugGradientIndices));
     memcpy(*gpnLightmapRowPointers, pPlayerLight, 0x4800);
-    RENDERER_GLIDE_DrawLightMap();
+    DrawLightMap();
 }
 
-BOOL __stdcall RENDERER_GLIDE_AreBlendedShadowsEnabled() {
+BOOL __stdcall AreBlendedShadowsEnabled() {
     return pD2GFXRenderedDataStrc->bBlendedShadows;
 }
 
@@ -1130,7 +1130,7 @@ void __fastcall ClearScreen(BOOL bPartial) {
     (*GLIDEDLL_grBufferClear_12)(0, '\0', 0);
 }
 
-static inline void __stdcall RENDERER_GLIDE_CalculateScreenBounds(int32_t nViewportMode, int32_t nScreenPanels, RECT * pnBounds, int * pnXOffset) {
+static inline void __stdcall sCalcScreenBounds(int32_t nViewportMode, int32_t nScreenPanels, RECT * pnBounds, int * pnXOffset) {
     if (!pnBounds) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x54);
         exit(-1);
@@ -1167,9 +1167,9 @@ static inline void __stdcall RENDERER_GLIDE_CalculateScreenBounds(int32_t nViewp
     }
 }
 
-void __stdcall RENDERER_GLIDE_InitPerspectiveTables() {
+void __stdcall InitPerspectiveTables() {
     // Static local variables (originally global data)
-    static uint32_t gbGlidePerspectiveTablesInitialized; D2_STATIC_GUARD_BSS(gbGlidePerspectiveTablesInitialized, "D2Glide::Renderer::Glide::RENDERER_GLIDE_InitPerspectiveTables::gbGlidePerspectiveTablesInitialized");
+    static uint32_t gbGlidePerspectiveTablesInitialized; D2_STATIC_GUARD_BSS(gbGlidePerspectiveTablesInitialized, "D2Glide::Renderer::Glide::InitPerspectiveTables::gbGlidePerspectiveTablesInitialized");
 
     gGlidePerspectiveVertexBuffer[0].fX = 0.0f;
     gGlidePerspectiveVertexBuffer[0].fY = 0.0f;
@@ -1212,7 +1212,7 @@ void __stdcall RENDERER_GLIDE_InitPerspectiveTables() {
     }
 }
 
-BOOL __fastcall RENDERER_GLIDE_DrawShadowTileSimple(D2TileLibraryEntryStrc * pTile, int32_t nPosX, int32_t nPosY, uint8_t nAlpha, int32_t nSubtileIdx) {
+BOOL __fastcall DrawShadowTileSimple(D2TileLibraryEntryStrc * pTile, int32_t nPosX, int32_t nPosY, uint8_t nAlpha, int32_t nSubtileIdx) {
     RECT tClip;
     tClip.left = 0;
     tClip.top = 0;
@@ -1236,7 +1236,7 @@ BOOL __fastcall RENDERER_GLIDE_DrawShadowTileSimple(D2TileLibraryEntryStrc * pTi
         const int nTop = nBottom - 32;
         bDrawn = 1;
         const int nRight = nLeft + 32;
-        glBlocks::GLBLOCKS_LoadWallSubtileTexture(&pTile->pSubTiles[i]);
+        glBlocks::LoadWallSubtileTexture(&pTile->pSubTiles[i]);
         gGlidePerspectiveVertexBuffer[0].fX = (float)nLeft;
         gGlidePerspectiveVertexBuffer[0].fY = (float)nTop;
         gGlidePerspectiveVertexBuffer[1].fX = (float)nLeft;
@@ -1245,7 +1245,7 @@ BOOL __fastcall RENDERER_GLIDE_DrawShadowTileSimple(D2TileLibraryEntryStrc * pTi
         gGlidePerspectiveVertexBuffer[2].fY = (float)nBottom;
         gGlidePerspectiveVertexBuffer[3].fX = (float)nRight;
         gGlidePerspectiveVertexBuffer[3].fY = (float)nTop;
-        RENDERER_GLIDE_ApplyShadowLighting(gGlidePerspectiveVertexBuffer, nAlpha);
+        ApplyShadowLighting(gGlidePerspectiveVertexBuffer, nAlpha);
         gGlidePerspectiveVertexBuffer[1].dwColor = gGlidePerspectiveVertexBuffer[0].dwColor;
         gGlidePerspectiveVertexBuffer[2].dwColor = gGlidePerspectiveVertexBuffer[0].dwColor;
         gGlidePerspectiveVertexBuffer[3].dwColor = gGlidePerspectiveVertexBuffer[0].dwColor;
@@ -1259,14 +1259,14 @@ BOOL __fastcall RENDERER_GLIDE_DrawShadowTileSimple(D2TileLibraryEntryStrc * pTi
 #define GLIDE_VERTEX_IN_BOUNDS(v, r) ((v).fX >= (r).left && (v).fX < (r).right && (v).fY >= (r).top && (v).fY < (r).bottom)
 
 // Renders shadow tile with perspective projection in GLIDE renderer. Takes screen coordinates and alpha, applies perspective transform and blending.
-BOOL __fastcall RENDERER_GLIDE_DrawShadowTilePerspective(D2TileLibraryEntryStrc * pTile, int32_t nPosX, int32_t nPosY, uint8_t nAlpha, int32_t nScreenPanels) {
+BOOL __fastcall DrawShadowTilePerspective(D2TileLibraryEntryStrc * pTile, int32_t nPosX, int32_t nPosY, uint8_t nAlpha, int32_t nScreenPanels) {
     // codegen-chosen: the original's shape - the corners projected per subtile, a goto into the draw from the
     // later corner tests, the row shift through a variable, and the row start re-read through volatile
     BOOL bDrawn = 0;
     int nScreenXOffset = 0;
     int nOne = 1;
     RECT tBounds;
-    RENDERER_GLIDE_CalculateScreenBounds(1, nScreenPanels, &tBounds, &nScreenXOffset);
+    sCalcScreenBounds(1, nScreenPanels, &tBounds, &nScreenXOffset);
     nPosX <<= 13;
     nPosY <<= 13;
     for (int nSubtileIdx = 0; nSubtileIdx < pTile->nSubTiles; ++nSubtileIdx) {
@@ -1294,7 +1294,7 @@ BOOL __fastcall RENDERER_GLIDE_DrawShadowTilePerspective(D2TileLibraryEntryStrc 
 
       if (GLIDE_VERTEX_IN_BOUNDS(gaGlidePerspectiveVertices[0], tBounds)) {
 draw_subtile:
-        glBlocks::GLBLOCKS_LoadWallSubtileTexture(&pTile->pSubTiles[nSubtileIdx]);
+        glBlocks::LoadWallSubtileTexture(&pTile->pSubTiles[nSubtileIdx]);
         const float fScreenXOffset = (float)nScreenXOffset;
         D2GlideVertexStrc* pVertex = gaGlidePerspectiveVertices;
         int nRowY = nStartY;
@@ -1306,7 +1306,7 @@ draw_subtile:
             Glide::AdjustPerspectivePosition(nX, nY, 0, &nAdjX, &nAdjY);
             pVertex->fY = (float)nAdjY;
             pVertex->fX = (float)nAdjX + fScreenXOffset;
-            RENDERER_GLIDE_ApplyShadowLighting(pVertex, nAlpha);
+            ApplyShadowLighting(pVertex, nAlpha);
             nX += 0x8000;
             ++pVertex;
             nY -= 0x8000;
@@ -1332,29 +1332,29 @@ draw_subtile:
 BOOL __fastcall DrawShadowTile(D2TileLibraryEntryStrc * pTile, int32_t nPosX, int32_t nPosY, int32_t nDrawMode, int32_t nScreenPanels) {
     BOOL bResult = FALSE;
     if (D2CMP::SRC::SpriteCache::AllocEntry(pTile, 1, 0)) {
-      RENDERER_GLIDE_SetColorCombine(1);
-      if (RENDERER_GLIDE_AreBlendedShadowsEnabled()) {
-        RENDERER_GLIDE_SetAlphaBlendMode(4);
+      SetColorCombine(1);
+      if (AreBlendedShadowsEnabled()) {
+        SetAlphaBlendMode(4);
         (*GLIDEDLL_grConstantColorValue_4)(0xc0);
       } else {
-        RENDERER_GLIDE_SetAlphaBlendMode(1);
+        SetAlphaBlendMode(1);
       }
 
-      RENDERER_GLIDE_SetTextureFiltering(1);
-      if (RENDERER_GLIDE_IsPerspectiveEnabled()) {
-        bResult = RENDERER_GLIDE_DrawShadowTilePerspective(pTile, nPosX, nPosY, (uint8_t)nDrawMode, nScreenPanels);
+      SetTextureFiltering(1);
+      if (IsPerspectiveEnabled()) {
+        bResult = DrawShadowTilePerspective(pTile, nPosX, nPosY, (uint8_t)nDrawMode, nScreenPanels);
       } else {
-        bResult = RENDERER_GLIDE_DrawShadowTileSimple(pTile, nPosX, nPosY, (uint8_t)nDrawMode, nScreenPanels);
+        bResult = DrawShadowTileSimple(pTile, nPosX, nPosY, (uint8_t)nDrawMode, nScreenPanels);
       }
     }
 
     return bResult;
 }
 
-static BOOL __fastcall RENDERER_GLIDE_DrawWallTileSimple(int32_t nScreenPanels, int, D2TileLibraryEntryStrc * pTile, int32_t nPosX, int32_t nPosY, D2GfxLightStrc * pColorTable) {
+static BOOL __fastcall sDrawWallTileSimple(int32_t nScreenPanels, int, D2TileLibraryEntryStrc * pTile, int32_t nPosX, int32_t nPosY, D2GfxLightStrc * pColorTable) {
     BOOL bDrawn = 0;
     RECT tBounds;
-    RENDERER_GLIDE_CalculateScreenBounds(0, nScreenPanels, &tBounds, nullptr);
+    sCalcScreenBounds(0, nScreenPanels, &tBounds, nullptr);
     nPosY += 0x20;
     for (int i = 0; i < pTile->nSubTiles; i++) {
       int nSubtileX = pTile->pSubTiles[i].nOffsetX;
@@ -1367,7 +1367,7 @@ static BOOL __fastcall RENDERER_GLIDE_DrawWallTileSimple(int32_t nScreenPanels, 
         int nTopY = nScreenY - 0x20;
         int nRightX = nScreenX + 0x20;
         bDrawn = 1;
-        glBlocks::GLBLOCKS_LoadWallSubtileTexture(&pTile->pSubTiles[i]);
+        glBlocks::LoadWallSubtileTexture(&pTile->pSubTiles[i]);
         gGlidePerspectiveVertexBuffer[0].fX = (float)nScreenX;
         gGlidePerspectiveVertexBuffer[0].fY = (float)nTopY;
         gGlidePerspectiveVertexBuffer[1].fX = (float)nScreenX;
@@ -1376,10 +1376,10 @@ static BOOL __fastcall RENDERER_GLIDE_DrawWallTileSimple(int32_t nScreenPanels, 
         gGlidePerspectiveVertexBuffer[2].fY = (float)nScreenY;
         gGlidePerspectiveVertexBuffer[3].fX = (float)nRightX;
         gGlidePerspectiveVertexBuffer[3].fY = (float)nTopY;
-        RENDERER_GLIDE_ApplyColorLighting(gGlidePerspectiveVertexBuffer, (uint32_t)d2_bits_of(dwColor0));
-        RENDERER_GLIDE_ApplyColorLighting(gGlidePerspectiveVertexBuffer + 1, (uint32_t)d2_bits_of(dwColor0));
-        RENDERER_GLIDE_ApplyColorLighting(gGlidePerspectiveVertexBuffer + 2, (uint32_t)d2_bits_of(dwColor1));
-        RENDERER_GLIDE_ApplyColorLighting(gGlidePerspectiveVertexBuffer + 3, (uint32_t)d2_bits_of(dwColor1));
+        ApplyColorLighting(gGlidePerspectiveVertexBuffer, (uint32_t)d2_bits_of(dwColor0));
+        ApplyColorLighting(gGlidePerspectiveVertexBuffer + 1, (uint32_t)d2_bits_of(dwColor0));
+        ApplyColorLighting(gGlidePerspectiveVertexBuffer + 2, (uint32_t)d2_bits_of(dwColor1));
+        ApplyColorLighting(gGlidePerspectiveVertexBuffer + 3, (uint32_t)d2_bits_of(dwColor1));
         (*GLIDEDLL_grDrawVertexArrayContiguous_16)(5, 4, gGlidePerspectiveVertexBuffer, 0x1c);
       }
     }
@@ -1388,11 +1388,11 @@ static BOOL __fastcall RENDERER_GLIDE_DrawWallTileSimple(int32_t nScreenPanels, 
 }
 
 // Draw wall tile with perspective projection in Glide renderer. Calculates 4 corner positions, tests screen bounds, applies color averaging and texturing. Returns 1 if tile was drawn, 0 otherwise.
-static int32_t __stdcall RENDERER_GLIDE_DrawWallTilePerspective(D2TileLibraryEntryStrc * pTile, int nPosX, int nPosY, D2GfxLightStrc * pLight, int32_t nScreenPanels) {
+static int32_t __stdcall DrawWallTilePerspective(D2TileLibraryEntryStrc * pTile, int nPosX, int nPosY, D2GfxLightStrc * pLight, int32_t nScreenPanels) {
     int32_t bDrawn = FALSE;
     int nScreenXOffset = 0;
     RECT tBounds;
-    RENDERER_GLIDE_CalculateScreenBounds(1, nScreenPanels, &tBounds, &nScreenXOffset);
+    sCalcScreenBounds(1, nScreenPanels, &tBounds, &nScreenXOffset);
 
     nPosY <<= 13;
     nPosX <<= 13;
@@ -1447,7 +1447,7 @@ static int32_t __stdcall RENDERER_GLIDE_DrawWallTilePerspective(D2TileLibraryEnt
             int nMixG = (uint8_t)(((uint8_t)(aColors[2] >> 8) + (uint8_t)(aColors[0] >> 8)) >> 1);
             int nMixB = (uint8_t)(((uint8_t)aColors[2] + (uint8_t)aColors[0]) >> 1);
             aColors[1] = (((((nMixA << 8) + nMixR) << 8) + nMixG) << 8) + nMixB;
-            glBlocks::GLBLOCKS_LoadWallSubtileTexture(&pTile->pSubTiles[i]);
+            glBlocks::LoadWallSubtileTexture(&pTile->pSubTiles[i]);
 
             float fXOffset = (float)nScreenXOffset;
             for (int nRow = 0; nRow < 5; ++nRow) {
@@ -1467,7 +1467,7 @@ static int32_t __stdcall RENDERER_GLIDE_DrawWallTilePerspective(D2TileLibraryEnt
                 for (int nCorner = 0; nCorner < 3; ++nCorner) {
                     D2GlideVertexStrc* pVertex = &gaGlidePerspectiveVertices[nRow * 3 + nCorner];
                     pVertex->fX = pVertex->fX + fXOffset;
-                    RENDERER_GLIDE_ApplyColorLighting(pVertex, aColors[nCorner]);
+                    ApplyColorLighting(pVertex, aColors[nCorner]);
                 }
             }
 
@@ -1480,22 +1480,22 @@ static int32_t __stdcall RENDERER_GLIDE_DrawWallTilePerspective(D2TileLibraryEnt
     return bDrawn;
 }
 
-static BOOL __stdcall RENDERER_GLIDE_DrawTransparentWallTile(int32_t nPosX, int32_t nPosY, D2GfxLightStrc * pLight, uint8_t nColor, D2TileLibraryEntryStrc * pTileLibraryEntry, int32_t nScreenPanels) {
+static BOOL __stdcall sDrawTransparentWallTile(int32_t nPosX, int32_t nPosY, D2GfxLightStrc * pLight, uint8_t nColor, D2TileLibraryEntryStrc * pTileLibraryEntry, int32_t nScreenPanels) {
     BOOL bResult = FALSE;
     if (D2CMP::SRC::SpriteCache::AllocEntry(pTileLibraryEntry, 1, 0)) {
-      RENDERER_GLIDE_SetColorCombine(1);
+      SetColorCombine(1);
       if (nColor == 0xff) {
-        RENDERER_GLIDE_SetAlphaBlendMode(1);
+        SetAlphaBlendMode(1);
       } else {
-        RENDERER_GLIDE_SetAlphaBlendMode(4);
+        SetAlphaBlendMode(4);
         (*GLIDEDLL_grConstantColorValue_4)((GrColor_t)nColor);
       }
 
-      RENDERER_GLIDE_SetTextureFiltering(1);
-      if (RENDERER_GLIDE_IsPerspectiveEnabled()) {
-        bResult = RENDERER_GLIDE_DrawWallTilePerspective(pTileLibraryEntry, nPosX, nPosY, pLight, nScreenPanels);
+      SetTextureFiltering(1);
+      if (IsPerspectiveEnabled()) {
+        bResult = DrawWallTilePerspective(pTileLibraryEntry, nPosX, nPosY, pLight, nScreenPanels);
       } else {
-        bResult = RENDERER_GLIDE_DrawWallTileSimple(nScreenPanels, 0, pTileLibraryEntry, nPosX, nPosY, pLight);
+        bResult = sDrawWallTileSimple(nScreenPanels, 0, pTileLibraryEntry, nPosX, nPosY, pLight);
       }
     }
 
@@ -1503,20 +1503,20 @@ static BOOL __stdcall RENDERER_GLIDE_DrawTransparentWallTile(int32_t nPosX, int3
 }
 
 BOOL __fastcall DrawTransWallTile(D2TileLibraryEntryStrc * pTile, int32_t nPosX, int32_t nPosY, D2GfxLightStrc * pLight, int32_t nScreenPanels, int32_t nAlpha) {
-    BOOL bResult = RENDERER_GLIDE_DrawTransparentWallTile(nPosX, nPosY, pLight, (uint8_t)nAlpha, pTile, nScreenPanels);
+    BOOL bResult = sDrawTransparentWallTile(nPosX, nPosY, pLight, (uint8_t)nAlpha, pTile, nScreenPanels);
     return bResult;
 }
 
 BOOL __fastcall DrawWallTile(D2TileLibraryEntryStrc * pTile, int32_t nPosX, int32_t nPosY, D2GfxLightStrc * pLight, int32_t nScreenPanels) {
     BOOL bResult = FALSE;
     if (D2CMP::SRC::SpriteCache::AllocEntry(pTile, 1, 0)) {
-      RENDERER_GLIDE_SetColorCombine(1);
-      RENDERER_GLIDE_SetAlphaBlendMode(1);
-      RENDERER_GLIDE_SetTextureFiltering(1);
-      if (RENDERER_GLIDE_IsPerspectiveEnabled()) {
-        bResult = RENDERER_GLIDE_DrawWallTilePerspective(pTile, nPosX, nPosY, pLight, nScreenPanels);
+      SetColorCombine(1);
+      SetAlphaBlendMode(1);
+      SetTextureFiltering(1);
+      if (IsPerspectiveEnabled()) {
+        bResult = DrawWallTilePerspective(pTile, nPosX, nPosY, pLight, nScreenPanels);
       } else {
-        bResult = RENDERER_GLIDE_DrawWallTileSimple(nScreenPanels, 0, pTile, nPosX, nPosY, pLight);
+        bResult = sDrawWallTileSimple(nScreenPanels, 0, pTile, nPosX, nPosY, pLight);
       }
     }
 
@@ -1528,7 +1528,7 @@ static D2_FORCEINLINE float GLIDE_TruncTexCoord(double dBias, double dPos, doubl
     return (float)(int)((dBias + dPos) * dScale);
 }
 
-void RENDERER_GLIDE_InitGroundTileVertices() {
+void InitGroundTileVertices() {
     D2GlideVertexStrc* pVertex = &gaGlideGroundTileVertices[0];
     for (int nRow = 0; nRow < 6; ++nRow) {
       for (int nCol = 0; nCol < 6; ++nCol, ++pVertex) {
@@ -1576,21 +1576,21 @@ static D2_FORCEINLINE void RENDERER_GLIDE_SetGroundVertex(const D2GfxLightExStrc
 void __fastcall DrawGroundTile(D2TileLibraryEntryStrc * pTile, D2GfxLightExStrc * pLight, int32_t nPosX, int32_t nPosY, int32_t nWorldXpos, int32_t nWorldYpos, BYTE nAlpha, int32_t nScreenPanels, void * pTileData) {
     static void * gapGlideGroundQuadCornerPtrs[4] = { (void*)&D2Glide::Renderer::Glide::gaGlideGroundTileVertices, (void*)&D2Glide::Renderer::Glide::gaGlideGroundTileVertices[5].fX, (void*)&D2Glide::Renderer::Glide::gaGlideGroundTileVertices[35].fX, (void*)&D2Glide::Renderer::Glide::gaGlideGroundTileVertices[30].fX }; D2_STATIC_GUARD(gapGlideGroundQuadCornerPtrs, "D2Glide::Renderer::Glide::DrawGroundTile::gapGlideGroundQuadCornerPtrs");
 
-    if (!glBlocks::GLBLOCKS_LoadFloorTileTexture(pTile)) {
+    if (!glBlocks::LoadFloorTileTexture(pTile)) {
         return;
     }
 
-    RENDERER_GLIDE_SetColorCombine(1);
+    SetColorCombine(1);
     if (nAlpha == 0xff) {
-        RENDERER_GLIDE_SetAlphaBlendMode(1);
+        SetAlphaBlendMode(1);
     } else {
-        RENDERER_GLIDE_SetAlphaBlendMode(4);
+        SetAlphaBlendMode(4);
         (*GLIDEDLL_grConstantColorValue_4)((GrColor_t)nAlpha);
     }
     if (pTileData) {
-        RENDERER_GLIDE_SetTextureFiltering(2);
+        SetTextureFiltering(2);
     } else {
-        RENDERER_GLIDE_SetTextureFiltering(1);
+        SetTextureFiltering(1);
     }
 
     if (pD2GFXRenderedDataStrc->bLowQuality) {

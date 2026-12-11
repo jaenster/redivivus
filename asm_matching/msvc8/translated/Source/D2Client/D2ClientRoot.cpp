@@ -1152,7 +1152,7 @@ void __stdcall dSceneTransitionDraw() {
         break;
     }
 
-    D2gfx::D2GFX::D2GFX_DrawSolidRectAlpha(nXStart, 0, nXEnd, nYEnd, 0, nTimeRemaining * 0xff / 500);
+    D2gfx::D2GFX::DrawSolidRectAlpha(nXStart, 0, nXEnd, nYEnd, 0, nTimeRemaining * 0xff / 500);
 }
 
 // 1.14d mac: 00062a07

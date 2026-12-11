@@ -274,7 +274,7 @@
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
         "INPUT_HighResLeftPanelClick",
-        "D2GFX_GetResolutionMode",
+        "GetResolutionMode",
         "PANEL_CalculateBeltSlotIndex",
         "GetItemType",
         "UI_DropCursorItemOnGround",
@@ -487,7 +487,7 @@
         "DRAW_UI_StatWindow_I",
         "GetPlayerUnit_UI",
         "memset",
-        "D2GFX_DrawImage",
+        "DrawImage",
         "GetMouseX",
         "GetMouseY",
         "GetLocaleString",

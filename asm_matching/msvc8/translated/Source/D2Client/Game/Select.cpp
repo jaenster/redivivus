@@ -362,7 +362,7 @@ static BOOL __stdcall SELECT_IsWarpDoubleClicked(int32_t nClick1X, D2UnitStrc * 
 }
 
 static void __stdcall SELECT_ScreenToWorldCoords(int * pnX, int * pnY) {
-    if (D2gfx::D2GFX::D2GFX_IsPerspectiveActive()) {
+    if (D2gfx::D2GFX::IsPerspectiveActive()) {
       *pnY -= *pnY / 0x28;
       const int nHalfWidth = UI::ui::ScreenSizeX / 2;
       *pnX += (0x28 - *pnY / 4) * (*pnX - nHalfWidth) / nHalfWidth;

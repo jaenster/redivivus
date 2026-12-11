@@ -31,7 +31,7 @@ BOOL __stdcall DRAW_ShouldDrawEdges(int32_t nParam) {
       eLevel = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
       pLevelTxt = D2Common::DATATBLS::LvlTbls::TXT_Levels_GetLine(eLevel);
       if (pLevelTxt->DrawEdges != '\0' && !nParam) {
-        dwResMode = D2gfx::D2GFX::D2GFX_GetResolutionMode();
+        dwResMode = D2gfx::D2GFX::GetResolutionMode();
         if (dwResMode == 2) {
           return 1;
         }
@@ -216,7 +216,7 @@ static void __stdcall DRAW_CalcRoofLightGridPerspective(int32_t nTileX, int32_t 
       const int nTileRowY = nTileY + nRowY;
       for (int nColX = 0; nColX < 6; ++nColX, ++pLightEntry) {
         if (!bBorderOnly || !nColX && !nRowY || nColX == 5 && !nRowY || nColX == 5 && nRowY == 5 || !nColX && nRowY == 5) {
-          D2gfx::D2GFX::D2GFX_AdjustPerspectivePosition((nTileX + nColX) << 16, nTileRowY << 16, nDepth, &pLightEntry->nX, &pLightEntry->nY);
+          D2gfx::D2GFX::AdjustPerspectivePosition((nTileX + nColX) << 16, nTileRowY << 16, nDepth, &pLightEntry->nX, &pLightEntry->nY);
           pLightEntry->nX += nScreenHalfAdj;
           pLightEntry->sLight.nIntensity = 0xff;
           pLightEntry->sLight.nRed = 0xff;
@@ -227,7 +227,7 @@ static void __stdcall DRAW_CalcRoofLightGridPerspective(int32_t nTileX, int32_t 
     }
 }
 
-// Fills a 6×6 grid of D2GfxLightExStrc light entries for a roof tile in perspective (3D) mode. Reads ambient intensity and RGB colour from the act DRLG environment, then for each grid point calls D2GFX_AdjustPerspectivePosition (depth != 0) or DRAW_CoordIsInCoord (depth == 0, orthographic fallback) to compute screen-space XY. Applies a horizontal split-screen offset when nSplitSide is 1 (left half) or 2 (right half). bBorderOnly restricts writes to the 4 border rows/columns.
+// Fills a 6×6 grid of D2GfxLightExStrc light entries for a roof tile in perspective (3D) mode. Reads ambient intensity and RGB colour from the act DRLG environment, then for each grid point calls AdjustPerspectivePosition (depth != 0) or DRAW_CoordIsInCoord (depth == 0, orthographic fallback) to compute screen-space XY. Applies a horizontal split-screen offset when nSplitSide is 1 (left half) or 2 (right half). bBorderOnly restricts writes to the 4 border rows/columns.
 // 1.14d mac: 0005ff42
 void __stdcall DRAW_CalcRoofLightPerspective(D2GfxLightExStrc * pLightGrid, int32_t nTileX, int32_t nTileY, int32_t nDepth, int32_t nSplitSide, int32_t bBorderOnly) {
     const uint8_t nIntensity = D2Common::Environment::DRLGENV_GetIntensityFromAct(Game::sgpDrlgAct);
@@ -255,7 +255,7 @@ void __stdcall DRAW_CalcRoofLightPerspective(D2GfxLightExStrc * pLightGrid, int3
         const int nTileRowY = nRow + nTileY;
         for (nCol = 0; nCol < 6; ++nCol) {
           if (!bBorderOnly || !nCol && !nRow || nCol == 5 && !nRow || nCol == 5 && nRow == 5 || !nCol && nRow == 5) {
-            D2gfx::D2GFX::D2GFX_AdjustPerspectivePosition((nCol + nTileX) << 16, nTileRowY << 16, nDepth, &pLightEntry->nX, &pLightEntry->nY);
+            D2gfx::D2GFX::AdjustPerspectivePosition((nCol + nTileX) << 16, nTileRowY << 16, nDepth, &pLightEntry->nX, &pLightEntry->nY);
             pLightEntry->nX += nScreenHalfAdj;
             pLightEntry->sLight.nIntensity = nIntensity;
             pLightEntry->sLight.nRed = nRed;
@@ -272,7 +272,7 @@ void __stdcall DRAW_CalcRoofLightPerspective(D2GfxLightExStrc * pLightGrid, int3
         for (nCol = 0; nCol < 6; ++nCol) {
           if (!bBorderOnly || !nCol && !nRow || nCol == 5 && !nRow || nCol == 5 && nRow == 5 || !nCol && nRow == 5) {
             const int nTileColX = nCol + nTileX;
-            D2gfx::D2GFX::D2GFX_AdjustPerspectivePosition(nTileColX << 16, nTileRowY << 16, 0, &pLightEntry->nX, &pLightEntry->nY);
+            D2gfx::D2GFX::AdjustPerspectivePosition(nTileColX << 16, nTileRowY << 16, 0, &pLightEntry->nX, &pLightEntry->nY);
             pLightEntry->nX += nScreenHalfAdj;
             View::DRAW_CoordIsInCoord(nTileColX << 3, nTileRowY << 3, &pLightEntry->sLight.nIntensity, &pLightEntry->sLight.nRed, &pLightEntry->sLight.nGreen, &pLightEntry->sLight.nBlue);
           }
@@ -283,7 +283,7 @@ void __stdcall DRAW_CalcRoofLightPerspective(D2GfxLightExStrc * pLightGrid, int3
     }
 }
 
-// Renders a single floor tile during the game draw pass. Skips tiles with flags 0x408 (hidden/special) or outside the extended view rect, and skips non-zero-orientation tiles. Computes a per-tile light intensity array (8x8 for software render, 6x6 for 3D) via GetIntensityFlagsForTile or DRAW_CalcRoofLight* variants (ortho vs perspective, normal vs grid-lit). Calls D2GFX_DrawGroundTile to blit. For wet-floor tiles (flag 0x2) may spawn weather splashes or bubbles via WEATHER_Spawn*. Updates tile visibility bounds after drawing.
+// Renders a single floor tile during the game draw pass. Skips tiles with flags 0x408 (hidden/special) or outside the extended view rect, and skips non-zero-orientation tiles. Computes a per-tile light intensity array (8x8 for software render, 6x6 for 3D) via GetIntensityFlagsForTile or DRAW_CalcRoofLight* variants (ortho vs perspective, normal vs grid-lit). Calls DrawGroundTile to blit. For wet-floor tiles (flag 0x2) may spawn weather splashes or bubbles via WEATHER_Spawn*. Updates tile visibility bounds after drawing.
 // 1.14d mac: 0005f8ea
 void __fastcall DrawFloorTile(D2DrawFloorStrc * pFloor, int, D2DrlgTileDataStrc * pTileData, void * pParam, int32_t nScreenX, int32_t nScreenY, int32_t nWorldX, int32_t nWorldY) {
     if (pTileData->nFlags & 0x408U) {
@@ -313,7 +313,7 @@ void __fastcall DrawFloorTile(D2DrawFloorStrc * pFloor, int, D2DrlgTileDataStrc 
         GetIntensityFlagsForTile(nWorldX, nWorldY, 0, aFloorLightGrid8x8);
       }
 
-      D2gfx::D2GFX::D2GFX_DrawGroundTile(pTileData->pTileLibraryEntry, aFloorLightGrid8x8, nScreenX, nScreenY, nWorldX, nWorldY, 0xff, pFloor->nWindowBorderType, pParam);
+      D2gfx::D2GFX::DrawGroundTile(pTileData->pTileLibraryEntry, aFloorLightGrid8x8, nScreenX, nScreenY, nWorldX, nWorldY, 0xff, pFloor->nWindowBorderType, pParam);
     } else {
       if (pFloor->bIsPerspective) {
         if (pTile->nFlags & 0x100U) {
@@ -329,7 +329,7 @@ void __fastcall DrawFloorTile(D2DrawFloorStrc * pFloor, int, D2DrlgTileDataStrc 
         }
       }
 
-      D2gfx::D2GFX::D2GFX_DrawGroundTile(pTileData->pTileLibraryEntry, aFloorLightGrid6x6, nScreenX, nScreenY, nWorldX, nWorldY, 0xff, pFloor->nWindowBorderType, pParam);
+      D2gfx::D2GFX::DrawGroundTile(pTileData->pTileLibraryEntry, aFloorLightGrid6x6, nScreenX, nScreenY, nWorldX, nWorldY, 0xff, pFloor->nWindowBorderType, pParam);
     }
 
     if (pTile->nFlags & 2) {
@@ -383,8 +383,8 @@ void __fastcall DrawFloorByViewAndFloor(D2DrawFloorStrc * pDrawFloor, int, D2Gam
     D2RoomStrc** ppRooms;
     int nRoomCount;
     int nTileCount;
-    *(BOOL*)pDrawFloor = D2gfx::D2GFX::D2GFX_GetLowQuality();
-    pDrawFloor->bIsPerspective = D2gfx::D2GFX::D2GFX_IsPerspectiveActive();
+    *(BOOL*)pDrawFloor = D2gfx::D2GFX::GetLowQuality();
+    pDrawFloor->bIsPerspective = D2gfx::D2GFX::IsPerspectiveActive();
     uint32_t nFrameIdx = Game::gnRecordingIndex();
     pDrawFloor->bWeatherSplashEnabled = 0;
     pDrawFloor->nRecordingRelated = 0;
@@ -394,7 +394,7 @@ void __fastcall DrawFloorByViewAndFloor(D2DrawFloorStrc * pDrawFloor, int, D2Gam
     pDrawFloor->pGameView = pGameView;
 
     D2RoomStrc* pRoom = UNIT::CUnit::GetCurrentRoom();
-    pDrawFloor->bPerspectiveHasEffectOnSprite = pRoom && D2Common::DATATBLS::LvlTbls::TXT_Levels_GetLine(D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom))->DrawEdges && !nBorderType && D2gfx::D2GFX::D2GFX_GetResolutionMode() == 2;
+    pDrawFloor->bPerspectiveHasEffectOnSprite = pRoom && D2Common::DATATBLS::LvlTbls::TXT_Levels_GetLine(D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom))->DrawEdges && !nBorderType && D2gfx::D2GFX::GetResolutionMode() == 2;
 
     pDrawFloor->nMinTileX = 0x7fffffff;
     pDrawFloor->nMaxTileX = -0x80000000;
@@ -500,8 +500,8 @@ void __fastcall DrawFloorByViewAndFloor(D2DrawFloorStrc * pDrawFloor, int, D2Gam
 void __fastcall dRoofDraw(D2GameViewStrc * pGameView) {
     uint32_t dwTickCount = GetTickCount();
     int nEngine = Rendering::GetCurrentEngine();
-    BOOL bIsPerspective = D2gfx::D2GFX::D2GFX_IsPerspectiveActive();
-    BOOL bLowQuality = D2gfx::D2GFX::D2GFX_GetLowQuality();
+    BOOL bIsPerspective = D2gfx::D2GFX::IsPerspectiveActive();
+    BOOL bLowQuality = D2gfx::D2GFX::GetLowQuality();
     int nOffsetX = 0x50 - pGameView->nCenterX;
     int nOffsetY = -0x50 - pGameView->nCenterY;
     uint32_t nCellCount = pGameView->sWall2.nWall2GridDim * pGameView->sWall2.nWall2GridDim;
@@ -565,7 +565,7 @@ void __fastcall dRoofDraw(D2GameViewStrc * pGameView) {
           int nWorldY = pRoofNode->nY >> 3;
           if (Rendering::GetCurrentEngine() < 4) {
             GetIntensityFlagsForTile(nWorldX, nWorldY, pTile->nRoofHeight, aRoofLightGrid8x8);
-            D2gfx::D2GFX::D2GFX_DrawGroundTile(pRoofEntry->pTileLibraryEntry, aRoofLightGrid8x8, nScreenX, nScreenY, nWorldX, nWorldY, pRoofEntry->nCurrentAlpha, nBorderType, nullptr);
+            D2gfx::D2GFX::DrawGroundTile(pRoofEntry->pTileLibraryEntry, aRoofLightGrid8x8, nScreenX, nScreenY, nWorldX, nWorldY, pRoofEntry->nCurrentAlpha, nBorderType, nullptr);
           } else {
             if (bIsPerspective) {
               DRAW_CalcRoofLightPerspective(aRoofLightGrid6x6, nWorldX, nWorldY, pTile->nRoofHeight, nBorderType, bLowQuality);
@@ -573,7 +573,7 @@ void __fastcall dRoofDraw(D2GameViewStrc * pGameView) {
               DRAW_CalcRoofLightOrtho(aRoofLightGrid6x6, nScreenX, nScreenY, nWorldX, nWorldY, pTile->nRoofHeight, nBorderType, bLowQuality);
             }
 
-            D2gfx::D2GFX::D2GFX_DrawGroundTile(pRoofEntry->pTileLibraryEntry, aRoofLightGrid6x6, nScreenX, nScreenY, nWorldX, nWorldY, pRoofEntry->nCurrentAlpha, nBorderType, nullptr);
+            D2gfx::D2GFX::DrawGroundTile(pRoofEntry->pTileLibraryEntry, aRoofLightGrid6x6, nScreenX, nScreenY, nWorldX, nWorldY, pRoofEntry->nCurrentAlpha, nBorderType, nullptr);
           }
 
           pRoofEntry->nFlags |= 0x20000;

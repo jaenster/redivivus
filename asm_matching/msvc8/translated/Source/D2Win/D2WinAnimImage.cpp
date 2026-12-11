@@ -240,12 +240,12 @@ BOOL __fastcall Draw(::D2WinAnimImage * pAnimImage) {
     if (pDC6) {
       sGfxData.nFrameNumber = pAnimImage->nCurrentFrame;
       sGfxData.pDC6 = pDC6;
-      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nPosX, nPosY, -1, nDrawMode, nullptr);
+      D2gfx::D2GFX::DrawImage(&sGfxData, nPosX, nPosY, -1, nDrawMode, nullptr);
     }
     if (pOverlayDC6) {
       sGfxData.pDC6 = pOverlayDC6;
       sGfxData.nFrameNumber = pAnimImage->nCurrentFrame;
-      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nPosX, nPosY, -1, eOverlayDrawMode, nullptr);
+      D2gfx::D2GFX::DrawImage(&sGfxData, nPosX, nPosY, -1, eOverlayDrawMode, nullptr);
     }
     if (!(pDC6Block && nFrameCount > 1 && pAnimImage->bAnimate)) {
       return 1;

@@ -1386,7 +1386,7 @@ BOOL __fastcall Draw(::D2WinEditBox * pEditBox) {
             szLine[pCur - pLineStart] = 0;
             D2Lang::Unicode::UNISYS::win2Unicode(wszLine, szLine, 0x100);
             D2WinFont::TEXT_CalcTextDimensions(wszLine, &nSelWidth, &nSelHeight);
-            D2gfx::D2GFX::D2GFX_DrawSolidRectEx(nSelX, nY - nLineHeight, nSelX + nSelWidth, nY, nSelColor, DRAW_SOLID);
+            D2gfx::D2GFX::DrawSolidRectEx(nSelX, nY - nLineHeight, nSelX + nSelWidth, nY, nSelColor, DRAW_SOLID);
           } else if (nSelMin >= nLineBegin && nSelMin < nLineEnd || nSelMax >= nLineBegin && nSelMax < nLineEnd) {
             const int nFrom = nSelMin > nLineBegin ? nSelMin : nLineBegin;
             const int nTo = nSelMax < nLineEnd ? nSelMax : nLineEnd;
@@ -1403,7 +1403,7 @@ BOOL __fastcall Draw(::D2WinEditBox * pEditBox) {
             szLine[nSelLen] = 0;
             D2Lang::Unicode::UNISYS::win2Unicode(wszLine, szLine, 0x100);
             D2WinFont::TEXT_CalcTextDimensions(wszLine, &nSelWidth, &nSelHeight);
-            D2gfx::D2GFX::D2GFX_DrawSolidRectEx(nSelX, nY - nLineHeight, nSelX + nSelWidth, nY, nSelColor, DRAW_SOLID);
+            D2gfx::D2GFX::DrawSolidRectEx(nSelX, nY - nLineHeight, nSelX + nSelWidth, nY, nSelColor, DRAW_SOLID);
           }
         }
 
@@ -1581,7 +1581,7 @@ BOOL __fastcall DrawFlag0x8(::D2WinEditBox * pEditBox) {
       sGfxData.pDC6 = pDC6;
       sGfxData.nDirection = 0;
       sGfxData.nFrameNumber = 0;
-      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, pEditBox->sControl.dwPosX, pEditBox->sControl.dwPosY - 1, -1, DRAW_SOLID, nullptr);
+      D2gfx::D2GFX::DrawImage(&sGfxData, pEditBox->sControl.dwPosX, pEditBox->sControl.dwPosY - 1, -1, DRAW_SOLID, nullptr);
     }
 
     D2WinFont::SetAndReturnLastFont(pEditBox->nFontId);

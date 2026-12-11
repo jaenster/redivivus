@@ -2168,7 +2168,7 @@
       "namespace": "D2Client::Source::ClientEngine",
       "calledFunctions": [
         "RENDERING_TogglePerspective_Thunk",
-        "RENDERER_TogglePerspective"
+        "RendererTogglePerspective"
       ],
       "dh": "597104a9"
     },
@@ -2184,7 +2184,7 @@
       "namespace": "D2Client::Source::ClientEngine",
       "calledFunctions": [
         "RENDERING_ToggleBlendedShadows_Thunk",
-        "RENDERER_ToggleBlendedShadows"
+        "RendererToggleBlendedShadows"
       ],
       "dh": "45a155c1"
     },
@@ -2200,7 +2200,7 @@
       "namespace": "D2Client::Source::ClientEngine",
       "calledFunctions": [
         "RENDERING_ToggleLowQuality_Thunk",
-        "D2GFX_ToggleLowQuality"
+        "ToggleLowQuality"
       ],
       "dh": "459c0913"
     },

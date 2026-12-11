@@ -203,11 +203,11 @@
         "GetScreenX",
         "GetScreenY",
         "PATH_GetScreenVelocity",
-        "D2GFX_IsPerspectiveActive",
+        "IsPerspectiveActive",
         "SKILL_GetParam3",
         "GetPrecisionY",
         "GetPrecisionX",
-        "D2GFX_PerspecitveScalePosition",
+        "PerspecitveScalePosition",
         "DRAW_GetWorldOffsetX",
         "DRAW_GetWorldOffsetY",
         "DRAW_WORLD_Unit_1"

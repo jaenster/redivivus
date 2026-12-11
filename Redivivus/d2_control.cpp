@@ -2397,13 +2397,13 @@ static void DumpAllThreads(void) {
 // Screen position is the transform the item-label code uses (ShowItems.cpp, 004c0b60):
 // the unit's target coordinate minus the world offset. That is CLIENT space - exactly
 // what `click x y` takes - so the two compose without a scale factor anywhere.
-// Perspective mode needs D2GFX_AdjustPerspectivePosition instead; it is off in the
+// Perspective mode needs AdjustPerspectivePosition instead; it is off in the
 // windowed test configuration, and `persp` in the reply says so rather than silently
 // reporting coordinates that are 40 pixels out.
 static int UnitsReply(char* out, int outMax, int nWantType) {
     const int nOffX = D2Client::UI::Path::DRAW_GetWorldOffsetX();
     const int nOffY = D2Client::UI::Path::DRAW_GetWorldOffsetY();
-    const int bPersp = (int)D2gfx::D2GFX::D2GFX_IsPerspectiveActive();
+    const int bPersp = (int)D2gfx::D2GFX::IsPerspectiveActive();
 
     // Both tables are walked and tagged. `UNITS_FindClientSideUnit` reads
     // ServerSideUnitHashTables and `UNITS_FindServerSideUnit` reads the Client one, so one

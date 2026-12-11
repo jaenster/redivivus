@@ -35,7 +35,7 @@ extern uint8_t gaSmackerPaletteRemap[256];
 // @data gbSmackerPaletteDirty
 // @wasnamed gnBinkDDrawYOffset
 // @evidence Set to 1 after a palette rebuild at 00513674, gates
-// RENDERER_DDRAW_BlitSmackerFrame at 005136aa, cleared to 0 at 00513493. A dirty flag, not an offset.
+// sBlitSmackerFrame at 005136aa, cleared to 0 at 00513493. A dirty flag, not an offset.
 // @wasnamed gnBinkDDrawYOffset; the genuine offset is 008816b8, computed at 005138ef as
 // (WindowHeight - binkHeight) >> 1 and passed to BinkCopyToBuffer.
 extern uint32_t gbSmackerPaletteDirty;

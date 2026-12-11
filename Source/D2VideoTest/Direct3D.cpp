@@ -65,7 +65,7 @@ static inline float UnsignedToFloat(uint32_t dwValue) {
 
 // Sets mask 9 on the slot's flags when the format is the 1555 one.
 // 1.13d D2VidTst: 00409240
-HRESULT __stdcall D3D_EnumTextureFormatsCallback(DDPIXELFORMAT_ * pFormat, void * pContext) {
+HRESULT __stdcall D3DEnumTextureFormatsCallback(DDPIXELFORMAT_ * pFormat, void * pContext) {
     uint32_t * pdwFlags = (uint32_t *)pContext;
     if (pdwFlags != nullptr
         && pFormat->dwFlags == s_pf1555.dwFlags
@@ -581,7 +581,7 @@ BOOL __stdcall sEnumerateD3DDevices(GUID * pGuid, char * szDriverDescription, ch
             }
         }
 
-        hResult = pDevice->EnumTextureFormats(D3D_EnumTextureFormatsCallback, &pSlot->dwFlags);
+        hResult = pDevice->EnumTextureFormats(D3DEnumTextureFormatsCallback, &pSlot->dwFlags);
         if (hResult != 0) {
             LogD3DError(hResult, "EnumTextureFormats() failed");
             goto cleanup;

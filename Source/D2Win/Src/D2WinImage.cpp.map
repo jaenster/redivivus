@@ -268,7 +268,7 @@
         "UnrecoverableInternalErrorHalt",
         "exit",
         "memset",
-        "D2GFX_DrawImage"
+        "DrawImage"
       ],
       "usedTypes": [
         "D2GfxDataStrc",
@@ -294,7 +294,7 @@
       "namespace": "D2Win::Src::D2WinImage",
       "calledFunctions": [
         "D2WinImage_Draw",
-        "D2GFX_DrawSprite6"
+        "DrawSprite6"
       ],
       "usedTypes": [
         "D2GfxDataStrc",

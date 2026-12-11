@@ -33,7 +33,7 @@ Source/Bnclient/net_sid.cpp	1410	NOTWIN	Win: LoadLibraryA kernel32 + GetProcAddr
 Source/D2CMP/Draw.h	43	CARBON	Win32 SDK stand-ins, off where a Win32 layer owns the types (Win32Mac or Win32Posix): no-layer fallback tagRGBQUAD; Mac gets it from Win32Mac.h (
 Source/D2CMP/Src/SpriteCache.cpp	1837	CARBON	Mac: STORM_StoreValue (StormMac SVID.CPP / Win32MacUser.h) eviction callback
 Source/D2CMP/Src/SpriteCache.cpp	2173	CARBON	Mac: SPRITECACHE_EvictCelCacheEntry for StormMac callback; 0x64 record layout = Win32Mac pthread CRITICAL_SECTION
-Source/D2Client/Core/WINMAIN.cpp	300	CARBON	Win: Unreferenced_0044b780 SendMessageA + D2GFX_ResetViewport; plain Win32 absent from Mac binary
+Source/D2Client/Core/WINMAIN.cpp	300	CARBON	Win: Unreferenced_0044b780 SendMessageA + ResetViewport; plain Win32 absent from Mac binary
 Source/D2Client/Core/WINMAIN.cpp	399	NOTWIN	Win: CLIENT_LoadLNG = LoadLibraryExA(D2.LNG) PE resource DLL + LoadAcceleratorsA
 Source/D2Client/D2Client.h	3054	CARBON	struct layout: D2SoundSmpStrc pDS3DBuffer/pEaxInterface absent in Win32Mac DirectSound emulation (0x58 bytes)
 Source/D2Client/D2ClientRoot.cpp	896	CARBON	Win: INPUT_HandleIMEComposition ImmGetContext/ImmGetCompositionStringA; Mac uses TSM; Win32PosixUser.h declares IMM32 (no POSIX IME: no context)
@@ -190,8 +190,8 @@ Source/D2Launch/Src/MainMenus.cpp	6188	MAC	Mac: fpLoadVideoMpqCallback file-scop
 Source/D2Launch/Src/MainMenus.cpp	6195	MAC	Win: static local fpLoadVideoMpqCallback; complement of MainMenus.cpp:6188
 Source/D2Launch/Src/MainMenus.cpp	6233	CARBON	Mac: GetCursorPos((POINT*)) - Win32MacUser.h POINT type differs from tagPOINT
 Source/D2Launch/Src/MainMenus.cpp	8121	CARBON	Mac: GetDiskFreeSpaceEx uint64 variant (Win32MacKernel.h), no wait screen; Win: GetDiskFreeSpaceA + FORMS wait screen, which Win32Posix takes
-Source/D2Launch/Src/MainMenus.cpp	8647	CARBON	Win: D2GFX_UpdateWindowSize (D2GFX.cpp: not on Mac, window moved by the Win32Mac window layer)
-Source/D2Launch/Src/MainMenus.cpp	8656	CARBON	Win: D2GFX_UpdateWindowSize (D2GFX.cpp: not on Mac, window moved by the Win32Mac window layer)
+Source/D2Launch/Src/MainMenus.cpp	8647	CARBON	Win: UpdateWindowSize (D2GFX.cpp: not on Mac, window moved by the Win32Mac window layer)
+Source/D2Launch/Src/MainMenus.cpp	8656	CARBON	Win: UpdateWindowSize (D2GFX.cpp: not on Mac, window moved by the Win32Mac window layer)
 Source/D2Launch/Src/MainMenus.cpp	9141	CARBON	Mac: GetDiskFreeSpaceEx uint64 variant (Win32MacKernel.h); Win: GetDiskFreeSpaceA
 Source/D2Launch/Src/MainMenus.cpp	9791	MAC	Mac: MAINMENU_ReturnTrue
 Source/D2Launch/Src/MainMenus.cpp	9798	CARBON	Mac: insert-CD dialog MAINMENU_PollInsertCdDialog calls ARCHIVE_UnmountCdVolumes (MacShell)
@@ -294,7 +294,7 @@ Source/D2gfx/Mac/MacSupport.mm	11	MAC	Mac: posix_spawn MAC_SpawnProcess, NSBundl
 Source/D2gfx/Src/D2GFX.cpp	20	MIXED	split: PPC D2Rave/D2Uni includes and FUN_002b6035 decl D2_MAC_CARBON; x86 D2OpenGL include and the arch #error stay D2_OS_MAC. Mac: PPC D2Rave/D2Uni includes + FUN_002b6035 decl (CARBON), x86 D2OpenGL include (MAC)
 Source/D2gfx/Src/D2GFX.cpp	68	MAC	Mac: IsOSCursorHidden inverted cursor flag; pairs with ShowCursor-based Hide/ShowOSCursor, nothing Carbon
 Source/D2gfx/Src/D2GFX.cpp	85	CARBON	Mac: extern RENDERER_CurrentRenderedFunctions defined in D2GFXMacRenderer.cpp (Mac renderer unit)
-Source/D2gfx/Src/D2GFX.cpp	142	CARBON	Mac: thunk_D2GFX_ResetViewport -> FUN_002b6035 (Mac renderer forwarder); Win: D2GFX_ResetViewport
+Source/D2gfx/Src/D2GFX.cpp	142	CARBON	Mac: ResetViewportThunk -> FUN_002b6035 (Mac renderer forwarder); Win: ResetViewport
 Source/D2gfx/Src/D2GFX.cpp	157	CARBON	Mac: Win32Mac 1-arg UnregisterClass("Diablo II"); Win: UnregisterClassA, MessageBoxA error
 Source/D2gfx/Src/D2GFX.cpp	316	MAC	Mac: renderer selector rows; x86 OpenGL-only row (MAC), PPC Uni/RAVE rows already arch-gated
 Source/D2gfx/Src/D2GFX.cpp	356	CARBON	Mac: Win32Mac WNDCLASS/RegisterClass, int hInstance, GetSystemMetrics as brush; Win: RegisterClassA, LoadImageA icon
@@ -304,10 +304,10 @@ Source/D2gfx/Src/D2GFX.cpp	534	CARBON	Mac: Win32Mac CreateWindowEx (int hInstanc
 Source/D2gfx/Src/D2GFX.cpp	741	MAC	Mac: ShowOSCursor (IsOSCursorHidden flag); Win: inline ShowCursor loop on IsOSCursorVisible
 Source/D2gfx/Src/D2GFX.cpp	762	CARBON	Win: ChangeDisplaySettingsA(nullptr,0); plain Win32 display API Win32Mac lacks
 Source/D2gfx/Src/D2GFX.cpp	786	MAC	Mac: UpdateOSCursorVisibilty always toggles via Show/HideOSCursor; Win gates on windowed/renderer; nothing Carbon
-Source/D2gfx/Src/D2GFX.cpp	831	MAC	Mac: D2GFX_ResizeWindow 1<->2 skip, no GetClientRect; AdjustWindowRectEx/SetWindowPos both sides, which Win32PosixUser.h declares
-Source/D2gfx/Src/D2GFX.cpp	899	CARBON	Win: D2GFX_UpdateWindowSize SystemParametersInfoA work area, GetWindowRect, GetClientRect, SetWindowPos
-Source/D2gfx/Src/D2GFX.cpp	1038	MIXED	split: taskbar DRAW_HideTaskbarAppBars/D2GFX_ResetViewport NOTWIN (defined(_WIN32)); D2GFX_EndCutScene !D2_MAC_CARBON. Win: SHAppBarMessage taskbar hide/restore (NOTWIN) + D2GFX_EndCutScene IsIconic/ShowWindow/ShowCursor (CARBON)
-Source/D2gfx/Src/D2GFX.cpp	1123	CARBON	Mac: Wnd_ReturnZero (Win32Mac IsIconic stub) in EndCutScene state; Win: D2GFX_EndCutScene
+Source/D2gfx/Src/D2GFX.cpp	831	MAC	Mac: ResizeWindow 1<->2 skip, no GetClientRect; AdjustWindowRectEx/SetWindowPos both sides, which Win32PosixUser.h declares
+Source/D2gfx/Src/D2GFX.cpp	899	CARBON	Win: UpdateWindowSize SystemParametersInfoA work area, GetWindowRect, GetClientRect, SetWindowPos
+Source/D2gfx/Src/D2GFX.cpp	1038	MIXED	split: taskbar DrawHideTaskbarAppBars/ResetViewport NOTWIN (defined(_WIN32)); EndCutScene2 !D2_MAC_CARBON. Win: SHAppBarMessage taskbar hide/restore (NOTWIN) + EndCutScene2 IsIconic/ShowWindow/ShowCursor (CARBON)
+Source/D2gfx/Src/D2GFX.cpp	1123	CARBON	Mac: Wnd_ReturnZero (Win32Mac IsIconic stub) in EndCutScene state; Win: EndCutScene2
 Source/Fog/Debug.cpp	276	NOTWIN	Win: dbghelp process HANDLE global (SymInitialize/SymCleanup); Mac: nothing (Mach exception server)
 Source/Fog/Debug.cpp	326	NOTWIN	Win: DebugThread - IsDebuggerPresent, RaiseException thread-name SEH __except; Mac: nothing
 Source/Fog/Debug.cpp	345	NOTWIN	Win: dbghelp/crash: CloseHandle, DEBUG_LoadDbgHelp64Apis, GetProcAddress, LoadLibraryW; Mac: nothing

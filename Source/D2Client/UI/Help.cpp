@@ -55,7 +55,7 @@ static void __stdcall SetSeenHelpMenu(BOOL bSeenHelpMenu) {
 void __stdcall LoadBorder() {
     char* pFilename;
     DWORD dwResolutionMode;
-    dwResolutionMode = D2gfx::D2GFX::D2GFX_GetResolutionMode();
+    dwResolutionMode = D2gfx::D2GFX::GetResolutionMode();
     if (dwResolutionMode == 2) {
       if (!pHelpBorder) {
         pFilename = "Menu\\800helpborder";
@@ -93,21 +93,21 @@ void __stdcall DrawBorderClassic() {
     sGfxData.pDC6 = pHelpBorder;
     sGfxData.nDirection = 0;
     sGfxData.nFrameNumber = 0;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, 0, 0x100, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, 0, 0x100, -1, DRAW_SOLID, nullptr);
     sGfxData.nFrameNumber = 1;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, 0x100, 0x100, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, 0x100, 0x100, -1, DRAW_SOLID, nullptr);
     sGfxData.nFrameNumber = 2;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, 0, Inv::ScreenSizeY - 0x30, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, 0, Inv::ScreenSizeY - 0x30, -1, DRAW_SOLID, nullptr);
     sGfxData.nFrameNumber = 3;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, 0x100, Inv::ScreenSizeY - 0x30, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, 0x100, Inv::ScreenSizeY - 0x30, -1, DRAW_SOLID, nullptr);
     sGfxData.nFrameNumber = 4;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, 0x140, 0x100, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, 0x140, 0x100, -1, DRAW_SOLID, nullptr);
     sGfxData.nFrameNumber = 5;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, 0x240, 0x100, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, 0x240, 0x100, -1, DRAW_SOLID, nullptr);
     sGfxData.nFrameNumber = 6;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, 0x140, Inv::ScreenSizeY - 0x30, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, 0x140, Inv::ScreenSizeY - 0x30, -1, DRAW_SOLID, nullptr);
     sGfxData.nFrameNumber = 7;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, 0x240, Inv::ScreenSizeY - 0x30, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, 0x240, Inv::ScreenSizeY - 0x30, -1, DRAW_SOLID, nullptr);
 }
 
 void __stdcall DrawBorderXpac() {
@@ -116,19 +116,19 @@ void __stdcall DrawBorderXpac() {
     sGfxData.pDC6 = pHelpBorder;
     sGfxData.nDirection = 0;
     sGfxData.nFrameNumber = 0;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, 0, 0x100, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, 0, 0x100, -1, DRAW_SOLID, nullptr);
     sGfxData.nFrameNumber = 1;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, 0, 0x200, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, 0, 0x200, -1, DRAW_SOLID, nullptr);
     sGfxData.nFrameNumber = 2;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, 0x42, 0x14, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, 0x42, 0x14, -1, DRAW_SOLID, nullptr);
     sGfxData.nFrameNumber = 3;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, 0x142, 0x14, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, 0x142, 0x14, -1, DRAW_SOLID, nullptr);
     sGfxData.nFrameNumber = 4;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, 0x217, 0x100, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, 0x217, 0x100, -1, DRAW_SOLID, nullptr);
     sGfxData.nFrameNumber = 5;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, 0x30c, 0x100, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, 0x30c, 0x100, -1, DRAW_SOLID, nullptr);
     sGfxData.nFrameNumber = 6;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, 0x30c, 0x200, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, 0x30c, 0x200, -1, DRAW_SOLID, nullptr);
 }
 
 // Same as HELP_DrawDarkOverlay 00494eb0: the two bodies are byte-identical apart
@@ -150,7 +150,7 @@ void __stdcall DrawYellowBullet() {
     sGfxData.nFrameNumber = 0;
     int nRemaining = 8;
     do {
-      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, 0x68, nPositionY, -1, DRAW_SOLID, nullptr);
+      D2gfx::D2GFX::DrawImage(&sGfxData, 0x68, nPositionY, -1, DRAW_SOLID, nullptr);
       nPositionY += 0x14;
       nRemaining--;
     } while (nRemaining);
@@ -162,33 +162,33 @@ void __stdcall DrawWhiteBulletClassic() {
     sGfxData.pDC6 = HelpWhiteBullet;
     sGfxData.nDirection = 0;
     sGfxData.nFrameNumber = 0;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, 0x33, 0x19e, -1, DRAW_SOLID, nullptr);
-    D2gfx::D2GFX::D2GFX_DrawLine(0x36, 0x16d, 0x36, 0x19b, 0xff, 0xff);
-    D2gfx::D2GFX::D2GFX_DrawLine(0x37, 0x16d, 0x37, 0x19b, 0xff, 0xff);
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, 0x7f, 0x1bc, -1, DRAW_SOLID, nullptr);
-    D2gfx::D2GFX::D2GFX_DrawLine(0x82, 0x145, 0x82, 0x1b9, 0xff, 0xff);
-    D2gfx::D2GFX::D2GFX_DrawLine(0x83, 0x145, 0x83, 0x1b9, 0xff, 0xff);
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, 0xb2, 0x1d0, -1, DRAW_SOLID, nullptr);
-    D2gfx::D2GFX::D2GFX_DrawLine(0xb5, 0x195, 0xb5, 0x1cd, 0xff, 0xff);
-    D2gfx::D2GFX::D2GFX_DrawLine(0xb6, 0x195, 0xb6, 0x1cd, 0xff, 0xff);
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, 0xe3, 0x1d0, -1, DRAW_SOLID, nullptr);
-    D2gfx::D2GFX::D2GFX_DrawLine(0xe6, 0x16d, 0xe6, 0x1cd, 0xff, 0xff);
-    D2gfx::D2GFX::D2GFX_DrawLine(0xe7, 0x16d, 0xe7, 0x1cd, 0xff, 0xff);
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, 0x11c, 0x1bd, -1, DRAW_SOLID, nullptr);
-    D2gfx::D2GFX::D2GFX_DrawLine(0x11f, 0x195, 0x11f, 0x1ba, 0xff, 0xff);
-    D2gfx::D2GFX::D2GFX_DrawLine(0x120, 0x195, 0x120, 0x1ba, 0xff, 0xff);
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, 0x15e, 0x19f, -1, DRAW_SOLID, nullptr);
-    D2gfx::D2GFX::D2GFX_DrawLine(0x161, 0x145, 0x161, 0x19b, 0xff, 0xff);
-    D2gfx::D2GFX::D2GFX_DrawLine(0x162, 0x145, 0x162, 0x19b, 0xff, 0xff);
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, 0x1bd, 0x1c2, -1, DRAW_SOLID, nullptr);
-    D2gfx::D2GFX::D2GFX_DrawLine(0x1c0, 0x195, 0x1c0, 0x1be, 0xff, 0xff);
-    D2gfx::D2GFX::D2GFX_DrawLine(0x1c1, 0x195, 0x1c1, 0x1be, 0xff, 0xff);
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, 0x1f7, 0x1bd, -1, DRAW_SOLID, nullptr);
-    D2gfx::D2GFX::D2GFX_DrawLine(0x1fa, 0x145, 0x1fa, 0x1b9, 0xff, 0xff);
-    D2gfx::D2GFX::D2GFX_DrawLine(0x1fb, 0x145, 0x1fb, 0x1b9, 0xff, 0xff);
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, 0x246, 0x19f, -1, DRAW_SOLID, nullptr);
-    D2gfx::D2GFX::D2GFX_DrawLine(0x249, 0x16d, 0x249, 0x19b, 0xff, 0xff);
-    D2gfx::D2GFX::D2GFX_DrawLine(0x24a, 0x16d, 0x24a, 0x19b, 0xff, 0xff);
+    D2gfx::D2GFX::DrawImage(&sGfxData, 0x33, 0x19e, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawLine(0x36, 0x16d, 0x36, 0x19b, 0xff, 0xff);
+    D2gfx::D2GFX::DrawLine(0x37, 0x16d, 0x37, 0x19b, 0xff, 0xff);
+    D2gfx::D2GFX::DrawImage(&sGfxData, 0x7f, 0x1bc, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawLine(0x82, 0x145, 0x82, 0x1b9, 0xff, 0xff);
+    D2gfx::D2GFX::DrawLine(0x83, 0x145, 0x83, 0x1b9, 0xff, 0xff);
+    D2gfx::D2GFX::DrawImage(&sGfxData, 0xb2, 0x1d0, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawLine(0xb5, 0x195, 0xb5, 0x1cd, 0xff, 0xff);
+    D2gfx::D2GFX::DrawLine(0xb6, 0x195, 0xb6, 0x1cd, 0xff, 0xff);
+    D2gfx::D2GFX::DrawImage(&sGfxData, 0xe3, 0x1d0, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawLine(0xe6, 0x16d, 0xe6, 0x1cd, 0xff, 0xff);
+    D2gfx::D2GFX::DrawLine(0xe7, 0x16d, 0xe7, 0x1cd, 0xff, 0xff);
+    D2gfx::D2GFX::DrawImage(&sGfxData, 0x11c, 0x1bd, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawLine(0x11f, 0x195, 0x11f, 0x1ba, 0xff, 0xff);
+    D2gfx::D2GFX::DrawLine(0x120, 0x195, 0x120, 0x1ba, 0xff, 0xff);
+    D2gfx::D2GFX::DrawImage(&sGfxData, 0x15e, 0x19f, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawLine(0x161, 0x145, 0x161, 0x19b, 0xff, 0xff);
+    D2gfx::D2GFX::DrawLine(0x162, 0x145, 0x162, 0x19b, 0xff, 0xff);
+    D2gfx::D2GFX::DrawImage(&sGfxData, 0x1bd, 0x1c2, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawLine(0x1c0, 0x195, 0x1c0, 0x1be, 0xff, 0xff);
+    D2gfx::D2GFX::DrawLine(0x1c1, 0x195, 0x1c1, 0x1be, 0xff, 0xff);
+    D2gfx::D2GFX::DrawImage(&sGfxData, 0x1f7, 0x1bd, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawLine(0x1fa, 0x145, 0x1fa, 0x1b9, 0xff, 0xff);
+    D2gfx::D2GFX::DrawLine(0x1fb, 0x145, 0x1fb, 0x1b9, 0xff, 0xff);
+    D2gfx::D2GFX::DrawImage(&sGfxData, 0x246, 0x19f, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawLine(0x249, 0x16d, 0x249, 0x19b, 0xff, 0xff);
+    D2gfx::D2GFX::DrawLine(0x24a, 0x16d, 0x24a, 0x19b, 0xff, 0xff);
 }
 
 void __stdcall DrawWhiteBulletXpac() {
@@ -197,39 +197,39 @@ void __stdcall DrawWhiteBulletXpac() {
     sGfxData.pDC6 = HelpWhiteBullet;
     sGfxData.nDirection = 0;
     sGfxData.nFrameNumber = 0;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, 0x37, 0x217, -1, DRAW_SOLID, nullptr);
-    D2gfx::D2GFX::D2GFX_DrawLine(0x3a, 0x1e6, 0x3a, 0x214, 0xff, 0xff);
-    D2gfx::D2GFX::D2GFX_DrawLine(0x3b, 0x1e6, 0x3b, 0x214, 0xff, 0xff);
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, 0x82, 0x234, -1, DRAW_SOLID, nullptr);
-    D2gfx::D2GFX::D2GFX_DrawLine(0x85, 0x1bd, 0x85, 0x231, 0xff, 0xff);
-    D2gfx::D2GFX::D2GFX_DrawLine(0x86, 0x1bd, 0x86, 0x231, 0xff, 0xff);
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, 0xd9, 0x23f, -1, DRAW_SOLID, nullptr);
-    D2gfx::D2GFX::D2GFX_DrawLine(0xdc, 0x177, 0xdc, 0x23c, 0xff, 0xff);
-    D2gfx::D2GFX::D2GFX_DrawLine(0xdd, 0x177, 0xdd, 0x23c, 0xff, 0xff);
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, 0x104, 0x249, -1, DRAW_SOLID, nullptr);
-    D2gfx::D2GFX::D2GFX_DrawLine(0x107, 0x20e, 0x107, 0x246, 0xff, 0xff);
-    D2gfx::D2GFX::D2GFX_DrawLine(0x108, 0x20e, 0x108, 0x246, 0xff, 0xff);
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, 0x136, 0x249, -1, DRAW_SOLID, nullptr);
-    D2gfx::D2GFX::D2GFX_DrawLine(0x139, 0x1e6, 0x139, 0x246, 0xff, 0xff);
-    D2gfx::D2GFX::D2GFX_DrawLine(0x13a, 0x1e6, 0x13a, 0x246, 0xff, 0xff);
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, 0x16d, 0x235, -1, DRAW_SOLID, nullptr);
-    D2gfx::D2GFX::D2GFX_DrawLine(0x170, 0x20d, 0x170, 0x232, 0xff, 0xff);
-    D2gfx::D2GFX::D2GFX_DrawLine(0x171, 0x20d, 0x171, 0x232, 0xff, 0xff);
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, 0x1bd, 0x21c, -1, DRAW_SOLID, nullptr);
-    D2gfx::D2GFX::D2GFX_DrawLine(0x1c0, 0x1c3, 0x1c0, 0x219, 0xff, 0xff);
-    D2gfx::D2GFX::D2GFX_DrawLine(0x1c1, 0x1c3, 0x1c1, 0x219, 0xff, 0xff);
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, 0x212, 0x239, -1, DRAW_SOLID, nullptr);
-    D2gfx::D2GFX::D2GFX_DrawLine(0x215, 0x20d, 0x215, 0x236, 0xff, 0xff);
-    D2gfx::D2GFX::D2GFX_DrawLine(0x216, 0x20d, 0x216, 0x236, 0xff, 0xff);
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, 0x23c, 0x23f, -1, DRAW_SOLID, nullptr);
-    D2gfx::D2GFX::D2GFX_DrawLine(0x23f, 0x177, 0x23f, 0x23c, 0xff, 0xff);
-    D2gfx::D2GFX::D2GFX_DrawLine(0x240, 0x177, 0x240, 0x23c, 0xff, 0xff);
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, 0x29e, 0x234, -1, DRAW_SOLID, nullptr);
-    D2gfx::D2GFX::D2GFX_DrawLine(0x2a1, 0x1bd, 0x2a1, 0x231, 0xff, 0xff);
-    D2gfx::D2GFX::D2GFX_DrawLine(0x2a2, 0x1bd, 0x2a2, 0x231, 0xff, 0xff);
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, 0x2e4, 0x217, -1, DRAW_SOLID, nullptr);
-    D2gfx::D2GFX::D2GFX_DrawLine(0x2e7, 0x1e6, 0x2e7, 0x214, 0xff, 0xff);
-    D2gfx::D2GFX::D2GFX_DrawLine(0x2e8, 0x1e6, 0x2e8, 0x214, 0xff, 0xff);
+    D2gfx::D2GFX::DrawImage(&sGfxData, 0x37, 0x217, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawLine(0x3a, 0x1e6, 0x3a, 0x214, 0xff, 0xff);
+    D2gfx::D2GFX::DrawLine(0x3b, 0x1e6, 0x3b, 0x214, 0xff, 0xff);
+    D2gfx::D2GFX::DrawImage(&sGfxData, 0x82, 0x234, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawLine(0x85, 0x1bd, 0x85, 0x231, 0xff, 0xff);
+    D2gfx::D2GFX::DrawLine(0x86, 0x1bd, 0x86, 0x231, 0xff, 0xff);
+    D2gfx::D2GFX::DrawImage(&sGfxData, 0xd9, 0x23f, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawLine(0xdc, 0x177, 0xdc, 0x23c, 0xff, 0xff);
+    D2gfx::D2GFX::DrawLine(0xdd, 0x177, 0xdd, 0x23c, 0xff, 0xff);
+    D2gfx::D2GFX::DrawImage(&sGfxData, 0x104, 0x249, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawLine(0x107, 0x20e, 0x107, 0x246, 0xff, 0xff);
+    D2gfx::D2GFX::DrawLine(0x108, 0x20e, 0x108, 0x246, 0xff, 0xff);
+    D2gfx::D2GFX::DrawImage(&sGfxData, 0x136, 0x249, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawLine(0x139, 0x1e6, 0x139, 0x246, 0xff, 0xff);
+    D2gfx::D2GFX::DrawLine(0x13a, 0x1e6, 0x13a, 0x246, 0xff, 0xff);
+    D2gfx::D2GFX::DrawImage(&sGfxData, 0x16d, 0x235, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawLine(0x170, 0x20d, 0x170, 0x232, 0xff, 0xff);
+    D2gfx::D2GFX::DrawLine(0x171, 0x20d, 0x171, 0x232, 0xff, 0xff);
+    D2gfx::D2GFX::DrawImage(&sGfxData, 0x1bd, 0x21c, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawLine(0x1c0, 0x1c3, 0x1c0, 0x219, 0xff, 0xff);
+    D2gfx::D2GFX::DrawLine(0x1c1, 0x1c3, 0x1c1, 0x219, 0xff, 0xff);
+    D2gfx::D2GFX::DrawImage(&sGfxData, 0x212, 0x239, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawLine(0x215, 0x20d, 0x215, 0x236, 0xff, 0xff);
+    D2gfx::D2GFX::DrawLine(0x216, 0x20d, 0x216, 0x236, 0xff, 0xff);
+    D2gfx::D2GFX::DrawImage(&sGfxData, 0x23c, 0x23f, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawLine(0x23f, 0x177, 0x23f, 0x23c, 0xff, 0xff);
+    D2gfx::D2GFX::DrawLine(0x240, 0x177, 0x240, 0x23c, 0xff, 0xff);
+    D2gfx::D2GFX::DrawImage(&sGfxData, 0x29e, 0x234, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawLine(0x2a1, 0x1bd, 0x2a1, 0x231, 0xff, 0xff);
+    D2gfx::D2GFX::DrawLine(0x2a2, 0x1bd, 0x2a2, 0x231, 0xff, 0xff);
+    D2gfx::D2GFX::DrawImage(&sGfxData, 0x2e4, 0x217, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawLine(0x2e7, 0x1e6, 0x2e7, 0x214, 0xff, 0xff);
+    D2gfx::D2GFX::DrawLine(0x2e8, 0x1e6, 0x2e8, 0x214, 0xff, 0xff);
 }
 
 // 1.14d mac: 000a83ba
@@ -239,13 +239,13 @@ void __stdcall DrawSellBtn() {
     sGfxData.pDC6 = ui::GetBuySellBtnDC6();
     sGfxData.nDirection = 0;
     sGfxData.nFrameNumber = gpHelpCloseButton != 0 ? 11 : 10;
-    DWORD eResMode = D2gfx::D2GFX::D2GFX_GetResolutionMode();
+    DWORD eResMode = D2gfx::D2GFX::GetResolutionMode();
     if (eResMode == 2) {
-      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, 0x2ad, 0x38, -1, DRAW_SOLID, nullptr);
+      D2gfx::D2GFX::DrawImage(&sGfxData, 0x2ad, 0x38, -1, DRAW_SOLID, nullptr);
       return;
     }
 
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, 0x20d, 0x38, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, 0x20d, 0x38, -1, DRAW_SOLID, nullptr);
 }
 
 // 1.14d mac: 000a5de6
@@ -275,7 +275,7 @@ void __stdcall FreeHelpBorder() {
 void __stdcall INPUT_HelpCloseButtonDown(D2UIMouseMsgStrc * pMsg) {
     int nMouseX = pMsg->uLParam.sMousePos.nMouseX;
     int nMouseY = pMsg->uLParam.sMousePos.nMouseY;
-    if (D2gfx::D2GFX::D2GFX_GetResolutionMode() == 2) {
+    if (D2gfx::D2GFX::GetResolutionMode() == 2) {
       if (nMouseX >= 0x2ad && nMouseX <= 0x2cd && nMouseY >= 0x18 && nMouseY <= 0x38) {
         gpHelpCloseButton = 1;
         pMsg->bHandled = 1;
@@ -370,10 +370,10 @@ void __stdcall HELP_DrawHelpButton() {
       sGfxData.pDC6 = gpUIStatLevelUpButtonImages;
       sGfxData.nDirection = 0;
       sGfxData.nFrameNumber = 0;
-      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, ui::ScreenSizeX - 0x4b, Inv::ScreenSizeY - 0xa0, -1, DRAW_SOLID, nullptr);
+      D2gfx::D2GFX::DrawImage(&sGfxData, ui::ScreenSizeX - 0x4b, Inv::ScreenSizeY - 0xa0, -1, DRAW_SOLID, nullptr);
       sGfxData.pDC6 = gpUIStatLevelUpPanelImages;
       sGfxData.nFrameNumber = (int)(gpHelpScrollButtonDown != 0);
-      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, ui::ScreenSizeX - 0x48, Inv::ScreenSizeY - 0xa4, -1, DRAW_SOLID, nullptr);
+      D2gfx::D2GFX::DrawImage(&sGfxData, ui::ScreenSizeX - 0x48, Inv::ScreenSizeY - 0xa4, -1, DRAW_SOLID, nullptr);
       return;
     }
 
@@ -882,7 +882,7 @@ void __stdcall DrawBackgroundHelpMenu() {
       gbMiniPanel = 1;
     }
 
-    DWORD eResMode = D2gfx::D2GFX::D2GFX_GetResolutionMode();
+    DWORD eResMode = D2gfx::D2GFX::GetResolutionMode();
     if (eResMode == 2) {
       DrawBorderXpac();
       DrawSellBtn();
@@ -904,7 +904,7 @@ void __stdcall INPUT_HelpCloseButtonUp(D2UIMouseMsgStrc * pMsg) {
     int nMouseX = pMsg->uLParam.sMousePos.nMouseX;
     int nMouseY = pMsg->uLParam.sMousePos.nMouseY;
     if (gpHelpCloseButton) {
-      if (D2gfx::D2GFX::D2GFX_GetResolutionMode() == 2) {
+      if (D2gfx::D2GFX::GetResolutionMode() == 2) {
         if (nMouseX >= 0x2ad && nMouseX <= 0x2cd && nMouseY >= 0x18 && nMouseY <= 0x38) {
           ui::SetUIFlag(UI_HELPSCREEN, UI_TOGGLE, 0);
           HELP_HideMiniPanel();

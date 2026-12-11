@@ -324,7 +324,7 @@
       "calledFunctions": [
         "Unreferenced_0044b780",
         "GetHwnd",
-        "D2GFX_ResetViewport"
+        "ResetViewport"
       ],
       "dh": "024584a4"
     },

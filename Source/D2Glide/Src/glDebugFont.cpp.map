@@ -4,7 +4,7 @@
   "file": "Source/D2Glide/Src/glDebugFont.cpp",
   "functions": [
     {
-      "name": "RENDERER_GLIDE_InitDebugFont",
+      "name": "InitDebugFont",
       "address": "0050b860",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Glide::Renderer::Glide",
       "calledFunctions": [
-        "RENDERER_GLIDE_InitDebugFont",
+        "InitDebugFont",
         "AllocClientMemory",
         "FreeClientMemory"
       ],
@@ -37,7 +37,7 @@
       ]
     },
     {
-      "name": "RENDERER_GLIDE_GenerateDebugFont",
+      "name": "GenerateDebugFont",
       "address": "0050b9e0",
       "lines": [
         {
@@ -47,7 +47,7 @@
       ],
       "namespace": "D2Glide::Renderer::Glide",
       "calledFunctions": [
-        "RENDERER_GLIDE_GenerateDebugFont",
+        "GenerateDebugFont",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -64,7 +64,7 @@
       "dh": "91a8843f"
     },
     {
-      "name": "RENDERER_GLIDE_FreeDebugFont",
+      "name": "FreeDebugFont",
       "address": "0050bb70",
       "lines": [
         {
@@ -74,7 +74,7 @@
       ],
       "namespace": "D2Glide::Renderer::Glide",
       "calledFunctions": [
-        "RENDERER_GLIDE_FreeDebugFont",
+        "FreeDebugFont",
         "FreeClientMemory"
       ],
       "dh": "12dcdf7c"

@@ -983,7 +983,7 @@ void __stdcall INV_DrawSocketedItems(D2UnitStrc * pUnit, D2GridScreenCoordinates
       sGfxData.pDC6 = Panel::GemSocket;
       sGfxData.nDirection = 0;
       sGfxData.nFrameNumber = 0;
-      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nPositionX - 1, nPositionY, -1, DRAW_VERYTRANSPARENT, nullptr);
+      D2gfx::D2GFX::DrawImage(&sGfxData, nPositionX - 1, nPositionY, -1, DRAW_VERYTRANSPARENT, nullptr);
       if (pSocketedItem) {
         D2UnitStrc* pGemItem = D2Common::INVENTORY::Inventory::GetCarriedItem(pSocketedItem);
         Engine::Gfx::DrawItemGfx(pGemItem, nPositionX, nPositionY - (uint32_t)pGridCoords->nCellHeight);
@@ -2858,7 +2858,7 @@ static BOOL __fastcall INV_IsMouseOverCloseButton(int32_t nMouseX, int32_t nMous
 
 // 1.14d mac: 000b5172
 static void __stdcall INV_HandleHighResDropClick(int32_t nMouseY, D2UIMouseMsgStrc * pMsg, int32_t nMouseX) {
-    DWORD eResMode = D2gfx::D2GFX::D2GFX_GetResolutionMode();
+    DWORD eResMode = D2gfx::D2GFX::GetResolutionMode();
     if (eResMode != 2) {
       return;
     }
@@ -3693,7 +3693,7 @@ void __fastcall DRAW_UI_INVENTORY_Gold(int32_t nGoldPanelMode) {
         nCoinY -= 2;
         sGfxData.pDC6 = gpInvGoldCoinImage;
         sGfxData.nFrameNumber = nCoinFrame;
-        D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nCoinX, nCoinY, -1, DRAW_SOLID, nullptr);
+        D2gfx::D2GFX::DrawImage(&sGfxData, nCoinX, nCoinY, -1, DRAW_SOLID, nullptr);
         break;
 
       case 1:
@@ -3704,7 +3704,7 @@ void __fastcall DRAW_UI_INVENTORY_Gold(int32_t nGoldPanelMode) {
         nCoinY -= 2;
         sGfxData.pDC6 = gpInvGoldCoinImage;
         sGfxData.nFrameNumber = nCoinFrame;
-        D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nCoinX, nCoinY, -1, DRAW_SOLID, nullptr);
+        D2gfx::D2GFX::DrawImage(&sGfxData, nCoinX, nCoinY, -1, DRAW_SOLID, nullptr);
         break;
 
       default:
@@ -3732,13 +3732,13 @@ void __stdcall DRAW_UI_Inventory_DrawShop() {
     sGfxData.pDC6 = gpNpcMenuShopInventoryDC6;
     sGfxData.nDirection = 0;
     sGfxData.nFrameNumber = 0;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gnPanelOffsetX, ScreenSizeY + gnPanelOffsetY - 0xe0, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, gnPanelOffsetX, ScreenSizeY + gnPanelOffsetY - 0xe0, -1, DRAW_SOLID, nullptr);
     sGfxData.nFrameNumber = 1;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gnPanelOffsetX + 0x100, ScreenSizeY + gnPanelOffsetY - 0xe0, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, gnPanelOffsetX + 0x100, ScreenSizeY + gnPanelOffsetY - 0xe0, -1, DRAW_SOLID, nullptr);
     sGfxData.nFrameNumber = 2;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gnPanelOffsetX, ScreenSizeY + gnPanelOffsetY - 0x30, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, gnPanelOffsetX, ScreenSizeY + gnPanelOffsetY - 0x30, -1, DRAW_SOLID, nullptr);
     sGfxData.nFrameNumber = 3;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gnPanelOffsetX + 0x100, ScreenSizeY + gnPanelOffsetY - 0x30, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, gnPanelOffsetX + 0x100, ScreenSizeY + gnPanelOffsetY - 0x30, -1, DRAW_SOLID, nullptr);
 
     int32_t nNpcGuid;
     if (npcmenu::GetInteractedUnitGuid(&nNpcGuid)) {
@@ -3751,7 +3751,7 @@ void __stdcall DRAW_UI_Inventory_DrawShop() {
     sGfxData.pDC6 = ui::GetBuySellBtnDC6();
     for (int i = 0; i < gaNpcShopButtonTable[0]; i++) {
       sGfxData.nFrameNumber = gaNpcShopButtons[i].wCurrentSelection + gaNpcShopButtons[i].nDrawCallback;
-      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, NPCButtonArray[CurrentNpcButtonSelection * 4 + i] + gnPanelOffsetX - 1, ScreenSizeY + gnPanelOffsetY - 0x3f, -1, DRAW_SOLID, nullptr);
+      D2gfx::D2GFX::DrawImage(&sGfxData, NPCButtonArray[CurrentNpcButtonSelection * 4 + i] + gnPanelOffsetX - 1, ScreenSizeY + gnPanelOffsetY - 0x3f, -1, DRAW_SOLID, nullptr);
     }
 
     int32_t nPrevFont = D2Win::Src::D2WinFont::SetAndReturnLastFont(1);
@@ -3771,7 +3771,7 @@ void __stdcall DRAW_UI_Inventory_DrawShop() {
           sGfxData.nFrameNumber = i + 4;
         }
 
-        D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, i * 0x50 + gnPanelOffsetX, ScreenSizeY + gnPanelOffsetY - 0x1c1, -1, DRAW_SOLID, nullptr);
+        D2gfx::D2GFX::DrawImage(&sGfxData, i * 0x50 + gnPanelOffsetX, ScreenSizeY + gnPanelOffsetY - 0x1c1, -1, DRAW_SOLID, nullptr);
         if (!npcmenu::NPCMENU_GetCurrentShopMode()) {
           D2Win::Src::D2WinFont::DRAW_text(pwszTabText, gaNpcShopTabs[i].nTextX - nTextWidth / 2 + gnPanelOffsetX, gaNpcShopTabs[i].nTextY + gnPanelOffsetY + ScreenSizeY - 0x1e0, nColor, 0);
         }
@@ -5648,13 +5648,13 @@ void __stdcall INV_DrawHirelingEmptySlots(D2UnitStrc * pUnit) {
     if (!pInventory || !D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 3)) {
       sGfxData.pDC6 = gpInvMercHelmetSlotImage;
       sGfxData.nFrameNumber = 0;
-      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gaHirelingBodySlotScreenCoords[3].nLeft + gnHirelingLArmSlotImageOffsetY, gaHirelingBodySlotScreenCoords[3].nBottom + gnHirelingLArmSlotImageOffsetX, -1, DRAW_SOLID, nullptr);
+      D2gfx::D2GFX::DrawImage(&sGfxData, gaHirelingBodySlotScreenCoords[3].nLeft + gnHirelingLArmSlotImageOffsetY, gaHirelingBodySlotScreenCoords[3].nBottom + gnHirelingLArmSlotImageOffsetX, -1, DRAW_SOLID, nullptr);
     }
 
     if (!pInventory || !D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 1)) {
       sGfxData.pDC6 = gpInvMercWeaponSlotImage2;
       sGfxData.nFrameNumber = 1;
-      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gaHirelingBodySlotScreenCoords[1].nLeft + gnHirelingHeadSlotImageOffsetY, gaHirelingBodySlotScreenCoords[1].nBottom + gnInvMercWeaponSlot2ImageOffsetY, -1, DRAW_SOLID, nullptr);
+      D2gfx::D2GFX::DrawImage(&sGfxData, gaHirelingBodySlotScreenCoords[1].nLeft + gnHirelingHeadSlotImageOffsetY, gaHirelingBodySlotScreenCoords[1].nBottom + gnInvMercWeaponSlot2ImageOffsetY, -1, DRAW_SOLID, nullptr);
     }
 
     D2UnitStrc* pRArmItem = pInventory ? D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 4) : nullptr;
@@ -5666,10 +5666,10 @@ void __stdcall INV_DrawHirelingEmptySlots(D2UnitStrc * pUnit) {
       sGfxData.nFrameNumber = 0;
       if (pRArmItem) {
         if (!bTwoHanded) {
-          D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gaHirelingBodySlotScreenCoords[5].nLeft + gnInvLArmSlotImageOffsetX, gaHirelingBodySlotScreenCoords[5].nBottom + gnInvLArmSlotImageOffsetY, -1, DRAW_SOLID, nullptr);
+          D2gfx::D2GFX::DrawImage(&sGfxData, gaHirelingBodySlotScreenCoords[5].nLeft + gnInvLArmSlotImageOffsetX, gaHirelingBodySlotScreenCoords[5].nBottom + gnInvLArmSlotImageOffsetY, -1, DRAW_SOLID, nullptr);
         }
       } else {
-        D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gaHirelingBodySlotScreenCoords[5].nLeft + gnInvLArmSlotImageOffsetX, gaHirelingBodySlotScreenCoords[5].nBottom + gnInvLArmSlotImageOffsetY, -1, DRAW_SOLID, nullptr);
+        D2gfx::D2GFX::DrawImage(&sGfxData, gaHirelingBodySlotScreenCoords[5].nLeft + gnInvLArmSlotImageOffsetX, gaHirelingBodySlotScreenCoords[5].nBottom + gnInvLArmSlotImageOffsetY, -1, DRAW_SOLID, nullptr);
       }
     }
 
@@ -5678,10 +5678,10 @@ void __stdcall INV_DrawHirelingEmptySlots(D2UnitStrc * pUnit) {
       sGfxData.nFrameNumber = 0;
       if (pLArmItem) {
         if (!bTwoHanded) {
-          D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gaHirelingBodySlotScreenCoords[4].nLeft + gnHirelingRArmSlotImageOffsetX, gaHirelingBodySlotScreenCoords[4].nBottom + gnHirelingRArmSlotImageOffsetY, -1, DRAW_SOLID, nullptr);
+          D2gfx::D2GFX::DrawImage(&sGfxData, gaHirelingBodySlotScreenCoords[4].nLeft + gnHirelingRArmSlotImageOffsetX, gaHirelingBodySlotScreenCoords[4].nBottom + gnHirelingRArmSlotImageOffsetY, -1, DRAW_SOLID, nullptr);
         }
       } else {
-        D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gaHirelingBodySlotScreenCoords[4].nLeft + gnHirelingRArmSlotImageOffsetX, gaHirelingBodySlotScreenCoords[4].nBottom + gnHirelingRArmSlotImageOffsetY, -1, DRAW_SOLID, nullptr);
+        D2gfx::D2GFX::DrawImage(&sGfxData, gaHirelingBodySlotScreenCoords[4].nLeft + gnHirelingRArmSlotImageOffsetX, gaHirelingBodySlotScreenCoords[4].nBottom + gnHirelingRArmSlotImageOffsetY, -1, DRAW_SOLID, nullptr);
       }
     }
 }
@@ -5979,13 +5979,13 @@ void __stdcall INV_DrawRecipeScroll() {
     sGfxData.pDC6 = pScrollImage;
     sGfxData.nDirection = 0;
     sGfxData.nFrameNumber = 0;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gnPanelOffsetX, gnPanelOffsetY - 0xe0 + ScreenSizeY, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, gnPanelOffsetX, gnPanelOffsetY - 0xe0 + ScreenSizeY, -1, DRAW_SOLID, nullptr);
     sGfxData.nFrameNumber = 1;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gnPanelOffsetX + 0x100, gnPanelOffsetY - 0xe0 + ScreenSizeY, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, gnPanelOffsetX + 0x100, gnPanelOffsetY - 0xe0 + ScreenSizeY, -1, DRAW_SOLID, nullptr);
     sGfxData.nFrameNumber = 2;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gnPanelOffsetX, gnPanelOffsetY - 0x30 + ScreenSizeY, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, gnPanelOffsetX, gnPanelOffsetY - 0x30 + ScreenSizeY, -1, DRAW_SOLID, nullptr);
     sGfxData.nFrameNumber = 3;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gnPanelOffsetX + 0x100, gnPanelOffsetY - 0x30 + ScreenSizeY, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, gnPanelOffsetX + 0x100, gnPanelOffsetY - 0x30 + ScreenSizeY, -1, DRAW_SOLID, nullptr);
     int32_t nPrevFont = D2Win::Src::D2WinFont::SetAndReturnLastFont(4);
     D2Win::Src::D2WinFont::DRAW_text(gpInvRecipeScrollImage, gnPanelOffsetX + 0x50, 0x82 - gnPanelOffsetY, gbInvRecipeScrollOpen, 0);
     D2Win::Src::D2WinFont::SetAndReturnLastFont(nPrevFont);
@@ -7478,13 +7478,13 @@ void __stdcall DRAW_UI_Inventory() {
           if (gpInvCubeBgImage) {
             sGfxData.pDC6 = gpInvCubeBgImage;
             sGfxData.nFrameNumber = 0;
-            D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gnPanelOffsetX, ScreenSizeY + gnPanelOffsetY - 0xe0, -1, DRAW_SOLID, nullptr);
+            D2gfx::D2GFX::DrawImage(&sGfxData, gnPanelOffsetX, ScreenSizeY + gnPanelOffsetY - 0xe0, -1, DRAW_SOLID, nullptr);
             sGfxData.nFrameNumber = 1;
-            D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gnPanelOffsetX + 0x100, ScreenSizeY + gnPanelOffsetY - 0xe0, -1, DRAW_SOLID, nullptr);
+            D2gfx::D2GFX::DrawImage(&sGfxData, gnPanelOffsetX + 0x100, ScreenSizeY + gnPanelOffsetY - 0xe0, -1, DRAW_SOLID, nullptr);
             sGfxData.nFrameNumber = 2;
-            D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gnPanelOffsetX, ScreenSizeY + gnPanelOffsetY - 0x30, -1, DRAW_SOLID, nullptr);
+            D2gfx::D2GFX::DrawImage(&sGfxData, gnPanelOffsetX, ScreenSizeY + gnPanelOffsetY - 0x30, -1, DRAW_SOLID, nullptr);
             sGfxData.nFrameNumber = 3;
-            D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gnPanelOffsetX + 0x100, ScreenSizeY + gnPanelOffsetY - 0x30, -1, DRAW_SOLID, nullptr);
+            D2gfx::D2GFX::DrawImage(&sGfxData, gnPanelOffsetX + 0x100, ScreenSizeY + gnPanelOffsetY - 0x30, -1, DRAW_SOLID, nullptr);
           }
 
           uint8_t nPrevPage = CurrentInventoryPage;
@@ -7496,10 +7496,10 @@ void __stdcall DRAW_UI_Inventory() {
 
           sGfxData.pDC6 = ui::GetBuySellBtnDC6();
           sGfxData.nFrameNumber = gbInvCubePageOpen + 10;
-          D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gnPanelOffsetX + 0x113, ScreenSizeY + gnPanelOffsetY - 0x41, -1, DRAW_SOLID, nullptr);
+          D2gfx::D2GFX::DrawImage(&sGfxData, gnPanelOffsetX + 0x113, ScreenSizeY + gnPanelOffsetY - 0x41, -1, DRAW_SOLID, nullptr);
           sGfxData.pDC6 = gpInvShopTab1Image;
           sGfxData.nFrameNumber = gbInvCubePageOpen2;
-          D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gnPanelOffsetX + 0x90, ScreenSizeY + gnPanelOffsetY - 0xbc, -1, DRAW_SOLID, nullptr);
+          D2gfx::D2GFX::DrawImage(&sGfxData, gnPanelOffsetX + 0x90, ScreenSizeY + gnPanelOffsetY - 0xbc, -1, DRAW_SOLID, nullptr);
           if (gpInvCubeImage1) {
             DWORD dwTick = GetTickCount();
             if (dwTick - gpInvCubeImage3 > 70) {
@@ -7516,7 +7516,7 @@ void __stdcall DRAW_UI_Inventory() {
 
             sGfxData.pDC6 = gpInvCubeImage4;
             sGfxData.nFrameNumber = gpInvCubeImage2;
-            D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, ui::ScreenSizeX / 2, ScreenSizeY / 2 - 1, -1, DRAW_LIGHTTRANSPARENT, nullptr);
+            D2gfx::D2GFX::DrawImage(&sGfxData, ui::ScreenSizeX / 2, ScreenSizeY / 2 - 1, -1, DRAW_LIGHTTRANSPARENT, nullptr);
           }
 
         cube_anim_done:
@@ -7543,13 +7543,13 @@ void __stdcall DRAW_UI_Inventory() {
             sGfxData.pDC6 = gpInvStashImage1;
           }
           sGfxData.nFrameNumber = 0;
-          D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gnPanelOffsetX, ScreenSizeY + gnPanelOffsetY - 0xe0, -1, DRAW_SOLID, nullptr);
+          D2gfx::D2GFX::DrawImage(&sGfxData, gnPanelOffsetX, ScreenSizeY + gnPanelOffsetY - 0xe0, -1, DRAW_SOLID, nullptr);
           sGfxData.nFrameNumber = 1;
-          D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gnPanelOffsetX + 0x100, ScreenSizeY + gnPanelOffsetY - 0xe0, -1, DRAW_SOLID, nullptr);
+          D2gfx::D2GFX::DrawImage(&sGfxData, gnPanelOffsetX + 0x100, ScreenSizeY + gnPanelOffsetY - 0xe0, -1, DRAW_SOLID, nullptr);
           sGfxData.nFrameNumber = 2;
-          D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gnPanelOffsetX, ScreenSizeY + gnPanelOffsetY - 0x30, -1, DRAW_SOLID, nullptr);
+          D2gfx::D2GFX::DrawImage(&sGfxData, gnPanelOffsetX, ScreenSizeY + gnPanelOffsetY - 0x30, -1, DRAW_SOLID, nullptr);
           sGfxData.nFrameNumber = 3;
-          D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gnPanelOffsetX + 0x100, ScreenSizeY + gnPanelOffsetY - 0x30, -1, DRAW_SOLID, nullptr);
+          D2gfx::D2GFX::DrawImage(&sGfxData, gnPanelOffsetX + 0x100, ScreenSizeY + gnPanelOffsetY - 0x30, -1, DRAW_SOLID, nullptr);
         }
 
         uint32_t nGoldLimit = D2Common::Units::GetStashGoldLimit(UNIT::Player::GetPlayerUnit_UI());
@@ -7570,7 +7570,7 @@ void __stdcall DRAW_UI_Inventory() {
         sGfxData.pDC6 = ui::GetBuySellBtnDC6();
         sGfxData.nFrameNumber = gbInvStashPageOpen + 10;
         int nButtonX = !GAME::Game::CLIENT_CheckExpansion() ? gnPanelOffsetX + 0x113 : gnPanelOffsetX + 0x110;
-        D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nButtonX, INV_GetGoldButtonY(), -1, DRAW_SOLID, nullptr);
+        D2gfx::D2GFX::DrawImage(&sGfxData, nButtonX, INV_GetGoldButtonY(), -1, DRAW_SOLID, nullptr);
 
         DRAW_UI_INVENTORY_Gold(0);
         int nCursorX = Cursor::GetMouseX();
@@ -7586,23 +7586,23 @@ void __stdcall DRAW_UI_Inventory() {
 
     sGfxData.pDC6 = Panel::InvChar;
     sGfxData.nFrameNumber = 4;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, ui::ScreenSizeX - gnPanelOffsetX - 0x140, ScreenSizeY + gnPanelOffsetY - 0xe0, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, ui::ScreenSizeX - gnPanelOffsetX - 0x140, ScreenSizeY + gnPanelOffsetY - 0xe0, -1, DRAW_SOLID, nullptr);
     sGfxData.nFrameNumber = 5;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, ui::ScreenSizeX - gnPanelOffsetX - 0x40, ScreenSizeY + gnPanelOffsetY - 0xe0, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, ui::ScreenSizeX - gnPanelOffsetX - 0x40, ScreenSizeY + gnPanelOffsetY - 0xe0, -1, DRAW_SOLID, nullptr);
     sGfxData.nFrameNumber = 6;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, ui::ScreenSizeX - gnPanelOffsetX - 0x140, ScreenSizeY + gnPanelOffsetY - 0x30, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, ui::ScreenSizeX - gnPanelOffsetX - 0x140, ScreenSizeY + gnPanelOffsetY - 0x30, -1, DRAW_SOLID, nullptr);
     sGfxData.nFrameNumber = 7;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, ui::ScreenSizeX - gnPanelOffsetX - 0x40, ScreenSizeY + gnPanelOffsetY - 0x30, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, ui::ScreenSizeX - gnPanelOffsetX - 0x40, ScreenSizeY + gnPanelOffsetY - 0x30, -1, DRAW_SOLID, nullptr);
 
     InitializeiInventoryPages();
 
     if (gbInvExpansionTabVisible && Fog::D2CheckExpansionGame() && GAME::Game::CLIENT_CheckExpansion()) {
       sGfxData.pDC6 = gpInvBodySlotImage4;
       sGfxData.nFrameNumber = 0;
-      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gaPlayerBodySlotScreenCoords[5].nLeft + gShopItemNameOffsetA, gaPlayerBodySlotScreenCoords[5].nBottom + gShopItemNameOffsetX, -1, DRAW_SOLID, nullptr);
+      D2gfx::D2GFX::DrawImage(&sGfxData, gaPlayerBodySlotScreenCoords[5].nLeft + gShopItemNameOffsetA, gaPlayerBodySlotScreenCoords[5].nBottom + gShopItemNameOffsetX, -1, DRAW_SOLID, nullptr);
       sGfxData.pDC6 = gpInvBodySlotImage4;
       sGfxData.nFrameNumber = 1;
-      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gaPlayerBodySlotScreenCoords[4].nLeft + gShopItemNameOffsetC, gaPlayerBodySlotScreenCoords[4].nBottom + gShopItemNameOffsetB, -1, DRAW_SOLID, nullptr);
+      D2gfx::D2GFX::DrawImage(&sGfxData, gaPlayerBodySlotScreenCoords[4].nLeft + gShopItemNameOffsetC, gaPlayerBodySlotScreenCoords[4].nBottom + gShopItemNameOffsetB, -1, DRAW_SOLID, nullptr);
     }
 
     D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnit_UI();
@@ -7611,42 +7611,42 @@ void __stdcall DRAW_UI_Inventory() {
     if (!D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 3)) {
       sGfxData.pDC6 = gpInvMercHelmetSlotImage;
       sGfxData.nFrameNumber = 0;
-      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gaPlayerBodySlotScreenCoords[3].nLeft + gnHirelingLArmSlotImageOffsetY, gaPlayerBodySlotScreenCoords[3].nBottom + gnHirelingLArmSlotImageOffsetX, -1, DRAW_SOLID, nullptr);
+      D2gfx::D2GFX::DrawImage(&sGfxData, gaPlayerBodySlotScreenCoords[3].nLeft + gnHirelingLArmSlotImageOffsetY, gaPlayerBodySlotScreenCoords[3].nBottom + gnHirelingLArmSlotImageOffsetX, -1, DRAW_SOLID, nullptr);
     }
     if (!D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 8)) {
       sGfxData.pDC6 = gpInvMercArmorSlotImage;
       sGfxData.nFrameNumber = 0;
-      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gaPlayerBodySlotScreenCoords[8].nLeft + gnHirelingHeadSlotImageSizeWidth, gaPlayerBodySlotScreenCoords[8].nBottom + gnInvMercArmorSlotImageOffsetY, -1, DRAW_SOLID, nullptr);
+      D2gfx::D2GFX::DrawImage(&sGfxData, gaPlayerBodySlotScreenCoords[8].nLeft + gnHirelingHeadSlotImageSizeWidth, gaPlayerBodySlotScreenCoords[8].nBottom + gnInvMercArmorSlotImageOffsetY, -1, DRAW_SOLID, nullptr);
     }
     if (!D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 9)) {
       sGfxData.pDC6 = gpInvMercWeaponSlotImage1;
       sGfxData.nFrameNumber = 0;
-      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gaPlayerBodySlotScreenCoords[9].nLeft + gHirelingHeadSlotImageOffsetZ, gaPlayerBodySlotScreenCoords[9].nBottom + gHirelingHeadSlotImageOffsetX, -1, DRAW_SOLID, nullptr);
+      D2gfx::D2GFX::DrawImage(&sGfxData, gaPlayerBodySlotScreenCoords[9].nLeft + gHirelingHeadSlotImageOffsetZ, gaPlayerBodySlotScreenCoords[9].nBottom + gHirelingHeadSlotImageOffsetX, -1, DRAW_SOLID, nullptr);
     }
     if (!D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 1)) {
       sGfxData.pDC6 = gpInvMercWeaponSlotImage2;
       sGfxData.nFrameNumber = 1;
-      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gaPlayerBodySlotScreenCoords[1].nLeft + gnHirelingHeadSlotImageOffsetY, gaPlayerBodySlotScreenCoords[1].nBottom + gnInvMercWeaponSlot2ImageOffsetY, -1, DRAW_SOLID, nullptr);
+      D2gfx::D2GFX::DrawImage(&sGfxData, gaPlayerBodySlotScreenCoords[1].nLeft + gnHirelingHeadSlotImageOffsetY, gaPlayerBodySlotScreenCoords[1].nBottom + gnInvMercWeaponSlot2ImageOffsetY, -1, DRAW_SOLID, nullptr);
     }
     if (!D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 10)) {
       sGfxData.pDC6 = gpInvMercWeaponSlotImage2;
       sGfxData.nFrameNumber = 0;
-      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gaPlayerBodySlotScreenCoords[10].nLeft + gHirelingRArmSlotImageOffsetR, gaPlayerBodySlotScreenCoords[10].nBottom + gHirelingRArmSlotImageOffsetS, -1, DRAW_SOLID, nullptr);
+      D2gfx::D2GFX::DrawImage(&sGfxData, gaPlayerBodySlotScreenCoords[10].nLeft + gHirelingRArmSlotImageOffsetR, gaPlayerBodySlotScreenCoords[10].nBottom + gHirelingRArmSlotImageOffsetS, -1, DRAW_SOLID, nullptr);
     }
     if (!D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 2)) {
       sGfxData.pDC6 = gpInvBodySlotImage1;
       sGfxData.nFrameNumber = 0;
-      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gaPlayerBodySlotScreenCoords[2].nLeft + gHirelingRArmSlotImageOffsetT, gaPlayerBodySlotScreenCoords[2].nBottom + gHirelingRArmSlotImageOffsetU, -1, DRAW_SOLID, nullptr);
+      D2gfx::D2GFX::DrawImage(&sGfxData, gaPlayerBodySlotScreenCoords[2].nLeft + gHirelingRArmSlotImageOffsetT, gaPlayerBodySlotScreenCoords[2].nBottom + gHirelingRArmSlotImageOffsetU, -1, DRAW_SOLID, nullptr);
     }
     if (!D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 6)) {
       sGfxData.pDC6 = gpInvBodySlotImage1;
       sGfxData.nFrameNumber = 1;
-      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gaPlayerBodySlotScreenCoords[6].nLeft + gHirelingRArmSlotImageOffsetZ, gaPlayerBodySlotScreenCoords[6].nBottom + gHirelingRArmSlotImageOffsetY, -1, DRAW_SOLID, nullptr);
+      D2gfx::D2GFX::DrawImage(&sGfxData, gaPlayerBodySlotScreenCoords[6].nLeft + gHirelingRArmSlotImageOffsetZ, gaPlayerBodySlotScreenCoords[6].nBottom + gHirelingRArmSlotImageOffsetY, -1, DRAW_SOLID, nullptr);
     }
     if (!D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 7)) {
       sGfxData.pDC6 = gpInvBodySlotImage1;
       sGfxData.nFrameNumber = 1;
-      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gaPlayerBodySlotScreenCoords[7].nLeft + gHirelingRArmSlotImageOffsetV, gaPlayerBodySlotScreenCoords[7].nBottom + gHirelingRArmSlotImageOffsetW, -1, DRAW_SOLID, nullptr);
+      D2gfx::D2GFX::DrawImage(&sGfxData, gaPlayerBodySlotScreenCoords[7].nLeft + gHirelingRArmSlotImageOffsetV, gaPlayerBodySlotScreenCoords[7].nBottom + gHirelingRArmSlotImageOffsetW, -1, DRAW_SOLID, nullptr);
     }
 
     int nOffsetX = 0;
@@ -7665,10 +7665,10 @@ void __stdcall DRAW_UI_Inventory() {
       sGfxData.nFrameNumber = 0;
       if (pRightHandItem) {
         if (!bTwoHanded) {
-          D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gaPlayerBodySlotScreenCoords[5].nLeft + gnInvLArmSlotImageOffsetX + nOffsetX, gaPlayerBodySlotScreenCoords[5].nBottom + gnInvLArmSlotImageOffsetY + nOffsetY, -1, DRAW_SOLID, nullptr);
+          D2gfx::D2GFX::DrawImage(&sGfxData, gaPlayerBodySlotScreenCoords[5].nLeft + gnInvLArmSlotImageOffsetX + nOffsetX, gaPlayerBodySlotScreenCoords[5].nBottom + gnInvLArmSlotImageOffsetY + nOffsetY, -1, DRAW_SOLID, nullptr);
         }
       } else {
-        D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gaPlayerBodySlotScreenCoords[5].nLeft + gnInvLArmSlotImageOffsetX + nOffsetX, gaPlayerBodySlotScreenCoords[5].nBottom + gnInvLArmSlotImageOffsetY + nOffsetY, -1, DRAW_SOLID, nullptr);
+        D2gfx::D2GFX::DrawImage(&sGfxData, gaPlayerBodySlotScreenCoords[5].nLeft + gnInvLArmSlotImageOffsetX + nOffsetX, gaPlayerBodySlotScreenCoords[5].nBottom + gnInvLArmSlotImageOffsetY + nOffsetY, -1, DRAW_SOLID, nullptr);
       }
     }
     if (!D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 4)) {
@@ -7676,10 +7676,10 @@ void __stdcall DRAW_UI_Inventory() {
       sGfxData.nFrameNumber = 0;
       if (pLeftHandItem) {
         if (!bTwoHanded) {
-          D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gaPlayerBodySlotScreenCoords[4].nLeft + gnHirelingRArmSlotImageOffsetX + nOffsetX, gaPlayerBodySlotScreenCoords[4].nBottom + gnHirelingRArmSlotImageOffsetY + nOffsetY, -1, DRAW_SOLID, nullptr);
+          D2gfx::D2GFX::DrawImage(&sGfxData, gaPlayerBodySlotScreenCoords[4].nLeft + gnHirelingRArmSlotImageOffsetX + nOffsetX, gaPlayerBodySlotScreenCoords[4].nBottom + gnHirelingRArmSlotImageOffsetY + nOffsetY, -1, DRAW_SOLID, nullptr);
         }
       } else {
-        D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gaPlayerBodySlotScreenCoords[4].nLeft + gnHirelingRArmSlotImageOffsetX + nOffsetX, gaPlayerBodySlotScreenCoords[4].nBottom + gnHirelingRArmSlotImageOffsetY + nOffsetY, -1, DRAW_SOLID, nullptr);
+        D2gfx::D2GFX::DrawImage(&sGfxData, gaPlayerBodySlotScreenCoords[4].nLeft + gnHirelingRArmSlotImageOffsetX + nOffsetX, gaPlayerBodySlotScreenCoords[4].nBottom + gnHirelingRArmSlotImageOffsetY + nOffsetY, -1, DRAW_SOLID, nullptr);
       }
     }
 
@@ -7688,51 +7688,51 @@ void __stdcall DRAW_UI_Inventory() {
     if (pRightHandItem && pLeftHandItem) {
       if (!bTwoHanded) {
         if (!D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 5)) {
-          D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gaPlayerBodySlotScreenCoords[5].nLeft + gnInvLArmSlotImageOffsetX, gaPlayerBodySlotScreenCoords[5].nBottom + gnInvLArmSlotImageOffsetY, -1, DRAW_SOLID, nullptr);
+          D2gfx::D2GFX::DrawImage(&sGfxData, gaPlayerBodySlotScreenCoords[5].nLeft + gnInvLArmSlotImageOffsetX, gaPlayerBodySlotScreenCoords[5].nBottom + gnInvLArmSlotImageOffsetY, -1, DRAW_SOLID, nullptr);
         }
         if (!D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 4)) {
-          D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gaPlayerBodySlotScreenCoords[4].nLeft + gnHirelingRArmSlotImageOffsetX, gaPlayerBodySlotScreenCoords[4].nBottom + gnHirelingRArmSlotImageOffsetY, -1, DRAW_SOLID, nullptr);
+          D2gfx::D2GFX::DrawImage(&sGfxData, gaPlayerBodySlotScreenCoords[4].nLeft + gnHirelingRArmSlotImageOffsetX, gaPlayerBodySlotScreenCoords[4].nBottom + gnHirelingRArmSlotImageOffsetY, -1, DRAW_SOLID, nullptr);
         }
       }
     } else if (!pRightHandItem && pLeftHandItem) {
       if (!D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 5)) {
-        D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gaPlayerBodySlotScreenCoords[5].nLeft + gnInvLArmSlotImageOffsetX, gaPlayerBodySlotScreenCoords[5].nBottom + gnInvLArmSlotImageOffsetY, -1, DRAW_SOLID, nullptr);
+        D2gfx::D2GFX::DrawImage(&sGfxData, gaPlayerBodySlotScreenCoords[5].nLeft + gnInvLArmSlotImageOffsetX, gaPlayerBodySlotScreenCoords[5].nBottom + gnInvLArmSlotImageOffsetY, -1, DRAW_SOLID, nullptr);
       }
     } else if (pRightHandItem && !pLeftHandItem) {
       if (!D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 4)) {
-        D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gaPlayerBodySlotScreenCoords[4].nLeft + gnHirelingRArmSlotImageOffsetX, gaPlayerBodySlotScreenCoords[4].nBottom + gnHirelingRArmSlotImageOffsetY, -1, DRAW_SOLID, nullptr);
+        D2gfx::D2GFX::DrawImage(&sGfxData, gaPlayerBodySlotScreenCoords[4].nLeft + gnHirelingRArmSlotImageOffsetX, gaPlayerBodySlotScreenCoords[4].nBottom + gnHirelingRArmSlotImageOffsetY, -1, DRAW_SOLID, nullptr);
       }
     }
 
     if (g_nCurrentInventoryPage == 11 && gpInvShopTabImage) {
       sGfxData.pDC6 = gpInvShopTabImage;
       sGfxData.nFrameNumber = 0;
-      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gnPanelOffsetX, ScreenSizeY + gnPanelOffsetY - 0xe0, -1, DRAW_SOLID, nullptr);
+      D2gfx::D2GFX::DrawImage(&sGfxData, gnPanelOffsetX, ScreenSizeY + gnPanelOffsetY - 0xe0, -1, DRAW_SOLID, nullptr);
       sGfxData.nFrameNumber = 1;
-      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gnPanelOffsetX + 0x100, ScreenSizeY + gnPanelOffsetY - 0xe0, -1, DRAW_SOLID, nullptr);
+      D2gfx::D2GFX::DrawImage(&sGfxData, gnPanelOffsetX + 0x100, ScreenSizeY + gnPanelOffsetY - 0xe0, -1, DRAW_SOLID, nullptr);
       sGfxData.nFrameNumber = 2;
-      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gnPanelOffsetX, ScreenSizeY + gnPanelOffsetY - 0x30, -1, DRAW_SOLID, nullptr);
+      D2gfx::D2GFX::DrawImage(&sGfxData, gnPanelOffsetX, ScreenSizeY + gnPanelOffsetY - 0x30, -1, DRAW_SOLID, nullptr);
       sGfxData.nFrameNumber = 3;
-      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gnPanelOffsetX + 0x100, ScreenSizeY + gnPanelOffsetY - 0x30, -1, DRAW_SOLID, nullptr);
+      D2gfx::D2GFX::DrawImage(&sGfxData, gnPanelOffsetX + 0x100, ScreenSizeY + gnPanelOffsetY - 0x30, -1, DRAW_SOLID, nullptr);
 
       sGfxData.pDC6 = ui::GetBuySellBtnDC6();
       if (gbInvTradeWindowOpen2) {
         sGfxData.nFrameNumber = 0x11;
-        D2gfx::D2GFX::D2GFX_DrawShiftedImage(&sGfxData, gnPanelOffsetX + 0x113, ScreenSizeY + gnPanelOffsetY - 0x116, -1, DRAW_SOLID, PALETTE_GREEN);
+        D2gfx::D2GFX::DrawShiftedImage(&sGfxData, gnPanelOffsetX + 0x113, ScreenSizeY + gnPanelOffsetY - 0x116, -1, DRAW_SOLID, PALETTE_GREEN);
       } else {
         sGfxData.nFrameNumber = 0x10;
-        D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gnPanelOffsetX + 0x113, ScreenSizeY + gnPanelOffsetY - 0x116, -1, DRAW_SOLID, nullptr);
+        D2gfx::D2GFX::DrawImage(&sGfxData, gnPanelOffsetX + 0x113, ScreenSizeY + gnPanelOffsetY - 0x116, -1, DRAW_SOLID, nullptr);
       }
 
       if (gpInvItemDescPending) {
         sGfxData.nFrameNumber = 0x10;
-        D2gfx::D2GFX::D2GFX_DrawShiftedImage(&sGfxData, gnPanelOffsetX + 0xdf, ScreenSizeY + gnPanelOffsetY - 0x40, -1, DRAW_SOLID, PALETTE_RED);
+        D2gfx::D2GFX::DrawShiftedImage(&sGfxData, gnPanelOffsetX + 0xdf, ScreenSizeY + gnPanelOffsetY - 0x40, -1, DRAW_SOLID, PALETTE_RED);
       } else if (!gbInvTradeWindowOpen && !gbTradeConfirmationPending) {
         sGfxData.nFrameNumber = 0x10;
-        D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gnPanelOffsetX + 0xdf, ScreenSizeY + gnPanelOffsetY - 0x40, -1, DRAW_SOLID, nullptr);
+        D2gfx::D2GFX::DrawImage(&sGfxData, gnPanelOffsetX + 0xdf, ScreenSizeY + gnPanelOffsetY - 0x40, -1, DRAW_SOLID, nullptr);
       } else {
         sGfxData.nFrameNumber = 0x11;
-        D2gfx::D2GFX::D2GFX_DrawShiftedImage(&sGfxData, gnPanelOffsetX + 0xdf, ScreenSizeY + gnPanelOffsetY - 0x40, -1, DRAW_SOLID, PALETTE_GREEN);
+        D2gfx::D2GFX::DrawShiftedImage(&sGfxData, gnPanelOffsetX + 0xdf, ScreenSizeY + gnPanelOffsetY - 0x40, -1, DRAW_SOLID, PALETTE_GREEN);
       }
 
       int nAcceptFrame = 10;
@@ -7740,7 +7740,7 @@ void __stdcall DRAW_UI_Inventory() {
         nAcceptFrame = 11;
       }
       sGfxData.nFrameNumber = nAcceptFrame;
-      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gnPanelOffsetX + 0x113, ScreenSizeY + gnPanelOffsetY - 0x40, -1, DRAW_SOLID, nullptr);
+      D2gfx::D2GFX::DrawImage(&sGfxData, gnPanelOffsetX + 0x113, ScreenSizeY + gnPanelOffsetY - 0x40, -1, DRAW_SOLID, nullptr);
 
       uint8_t nPrevPage = CurrentInventoryPage;
       CurrentInventoryPage = 1;
@@ -7807,7 +7807,7 @@ void __stdcall DRAW_UI_Inventory() {
 
     sGfxData.pDC6 = ui::GetBuySellBtnDC6();
     sGfxData.nFrameNumber = (gbInvPanelButtonPressed != 0) + 10;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, ui::ScreenSizeX - gnPanelOffsetX - 0x12e, ScreenSizeY + gnPanelOffsetY - 0x40, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, ui::ScreenSizeX - gnPanelOffsetX - 0x12e, ScreenSizeY + gnPanelOffsetY - 0x40, -1, DRAW_SOLID, nullptr);
 
     D2UnitStrc* pDescUnit = UNIT::Player::GetPlayerUnit_UI();
     BOOL bOtherUnit = 0;
@@ -9227,16 +9227,16 @@ void __stdcall DrawMercInventory() {
     sGfxData.pDC6 = gpInvMercBodyImage;
     sGfxData.nDirection = 0;
     sGfxData.nFrameNumber = 0;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gnPanelOffsetX, gnPanelOffsetY - 0xe0 + ScreenSizeY, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, gnPanelOffsetX, gnPanelOffsetY - 0xe0 + ScreenSizeY, -1, DRAW_SOLID, nullptr);
     sGfxData.nFrameNumber = 1;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gnPanelOffsetX + 0x100, gnPanelOffsetY - 0xe0 + ScreenSizeY, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, gnPanelOffsetX + 0x100, gnPanelOffsetY - 0xe0 + ScreenSizeY, -1, DRAW_SOLID, nullptr);
     sGfxData.nFrameNumber = 2;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gnPanelOffsetX, gnPanelOffsetY - 0x30 + ScreenSizeY, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, gnPanelOffsetX, gnPanelOffsetY - 0x30 + ScreenSizeY, -1, DRAW_SOLID, nullptr);
     sGfxData.nFrameNumber = 3;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gnPanelOffsetX + 0x100, gnPanelOffsetY - 0x30 + ScreenSizeY, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, gnPanelOffsetX + 0x100, gnPanelOffsetY - 0x30 + ScreenSizeY, -1, DRAW_SOLID, nullptr);
     sGfxData.pDC6 = ui::GetBuySellBtnDC6();
     sGfxData.nFrameNumber = gnInvMercBodySlot2 != 0 ? 11 : 10;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gnPanelOffsetX + 0x110, gnPanelOffsetY - 0x3f + ScreenSizeY, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, gnPanelOffsetX + 0x110, gnPanelOffsetY - 0x3f + ScreenSizeY, -1, DRAW_SOLID, nullptr);
     INV_DrawHirelingName(pMercUnit);
     INV_DrawHirelingStatLabels();
     INV_DrawHirelingStats(pMercUnit);

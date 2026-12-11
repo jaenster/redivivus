@@ -1562,7 +1562,7 @@ D2RoomStrc * __fastcall FindRoom(int32_t nX, int32_t nY) {
     return pRoom;
 }
 
-// Client-side teleport/warp of a unit to (nX,nY). Clears selection if moving the local player, finds the destination room, and validates the unit is alive and not in a death/kick anim. For the local player it also handles cross-room perspective (LVLTBLS_GetNoPer -> D2GFX_SetPerspectiveCapable), act-palette reload when crossing into a level with a different Pal, dungeon pop updates, and optional warp-fade timer (bWarpFade, skipped if current skill has flag 0x40). Snaps to a free collision-valid coordinate via GetFreeCoordinates_WithNeighboorRooms, refreshes the automap, clears weather particles for the player, and sends an idle-player message. Halts via Fog::ErrorManager on invalid path/room/collision states.
+// Client-side teleport/warp of a unit to (nX,nY). Clears selection if moving the local player, finds the destination room, and validates the unit is alive and not in a death/kick anim. For the local player it also handles cross-room perspective (LVLTBLS_GetNoPer -> SetPerspectiveCapable), act-palette reload when crossing into a level with a different Pal, dungeon pop updates, and optional warp-fade timer (bWarpFade, skipped if current skill has flag 0x40). Snaps to a free collision-valid coordinate via GetFreeCoordinates_WithNeighboorRooms, refreshes the automap, clears weather particles for the player, and sends an idle-player message. Halts via Fog::ErrorManager on invalid path/room/collision states.
 void __fastcall CLIENT_TeleportUnitToPosition(D2UnitStrc * pUnit, int32_t nX, int32_t nY, int32_t bWarpFade) {
     D2RoomStrc* pCurrentRoom;
     D2SkillStrc* pSkill;
@@ -1644,7 +1644,7 @@ void __fastcall CLIENT_TeleportUnitToPosition(D2UnitStrc * pUnit, int32_t nX, in
           eLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
           bVar1 = D2Common::DATATBLS::LvlTbls::LVLTBLS_GetNoPer(eLevelId);
           BOOL bNotVar1 = !bVar1;
-          D2gfx::D2GFX::D2GFX_SetPerspectiveCapable(bNotVar1);
+          D2gfx::D2GFX::SetPerspectiveCapable(bNotVar1);
           if (pCurrentRoom) {
             eLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pCurrentRoom);
 #if D2_ARCH_X86

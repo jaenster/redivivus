@@ -44,9 +44,9 @@ static uint32_t RENDERER_WINDOWED_nScaleWidth = 0; D2_STATIC_GUARD(RENDERER_WIND
 namespace D2Gdi::Renderer::Windowed {
 
 // Windowed renderer: returns palette pointer for the specified render mode. Reads from gpPaletteTable offsets 0x0-0x10C based on the nDrawMode index (0-6).
-BYTE * __fastcall RENDERER_WINDOWED_GetPalettePointer(int nDrawMode, uint32_t * pdwStateOut) {
+BYTE * __fastcall GetPalettePointer(int nDrawMode, uint32_t * pdwStateOut) {
     // Static local variables (originally global data)
-    static uint32_t gdwWindowedRendererState[8] = { 0x2, 0x2, 0x2, 0x1, 0x1, 0x0, 0x1, 0x0 }; D2_STATIC_GUARD(gdwWindowedRendererState, "D2Gdi::Renderer::Windowed::RENDERER_WINDOWED_GetPalettePointer::gdwWindowedRendererState");
+    static uint32_t gdwWindowedRendererState[8] = { 0x2, 0x2, 0x2, 0x1, 0x1, 0x0, 0x1, 0x0 }; D2_STATIC_GUARD(gdwWindowedRendererState, "D2Gdi::Renderer::Windowed::GetPalettePointer::gdwWindowedRendererState");
 
     *pdwStateOut = gdwWindowedRendererState[nDrawMode];
     switch (nDrawMode) {
@@ -68,7 +68,7 @@ BYTE * __fastcall RENDERER_WINDOWED_GetPalettePointer(int nDrawMode, uint32_t * 
 }
 
 // Windowed GDI renderer helper functions - DIB section allocation, palette conversion, line drawing (Bresenham), crop rect calculation, Smacker video blitting
-void __fastcall RENDERER_WINDOWED_UpdateScaleFactor(int nParam) {
+void __fastcall UpdateScaleFactor2(int nParam) {
     switch (nParam) {
       case 0:
         RENDERER_WINDOWED_nScaleWidth = 0x280;
@@ -86,7 +86,7 @@ void __fastcall RENDERER_WINDOWED_UpdateScaleFactor(int nParam) {
 }
 
 // Windowed GDI renderer helper functions - DIB section allocation, palette conversion, line drawing (Bresenham), crop rect calculation, Smacker video blitting
-static inline BOOL __stdcall RENDERER_WINDOWED_ValidateDC6Visibility(DC6Block * pDC6Block, int nScreenX, int nScreenY, int bShadow) {
+static inline BOOL __stdcall CheckDC6Visibility(DC6Block * pDC6Block, int nScreenX, int nScreenY, int bShadow) {
     int32_t nDC6Width = D2CMP::SRC::CelCmp::GetDC6Width(pDC6Block);
     int32_t nHeight = D2CMP::SRC::CelCmp::GetDC6Height(pDC6Block);
     if (bShadow) {
@@ -110,7 +110,7 @@ static inline BOOL __stdcall RENDERER_WINDOWED_ValidateDC6Visibility(DC6Block * 
 }
 
 // Calculates clipped crop rectangle for DC6 image rendering. Takes input crop rect + DC6 position/dimensions, clamps to window bounds, calculates top/bottom skip lines for partial draws. Outputs adjusted crop rect (nClippedLeft, nClippedRight, skipTop, visibleHeight) to pOutput array. Used to optimize blits by pre-calculating which scanlines to draw.
-static int __fastcall RENDERER_WINDOWED_CalculateCropRect(DC6Block * pDC6Block, int nPosY, int nPosX, uint32_t * pOutput, uint32_t * pCropRect) {
+static int __fastcall CalcCropRect(DC6Block * pDC6Block, int nPosY, int nPosX, uint32_t * pOutput, uint32_t * pCropRect) {
     int32_t nWidth = D2CMP::SRC::CelCmp::GetDC6Width(pDC6Block);
     int32_t nHeight = D2CMP::SRC::CelCmp::GetDC6Height(pDC6Block);
     int nClipLeft = (int)pCropRect[0] <= 0 ? 0 : pCropRect[0];
@@ -164,13 +164,13 @@ BOOL __fastcall DrawImage(D2GfxDataStrc * pData, int nPosX, int nPosY, DWORD dwG
       return 0;
     }
 
-    if (RENDERER_WINDOWED_ValidateDC6Visibility(pData->pDC6Block, nPosX, nPosY, 0)) {
+    if (CheckDC6Visibility(pData->pDC6Block, nPosX, nPosY, 0)) {
       return 0;
     }
 
     uint32_t nGammaIndex = dwGamma & 0xff;
     uint8_t* pRenderArg1 = 0;
-    uint8_t* pRenderArg2 = RENDERER_WINDOWED_GetPalettePointer(nDrawMode, (uint32_t*)&dwGamma);
+    uint8_t* pRenderArg2 = GetPalettePointer(nDrawMode, (uint32_t*)&dwGamma);
     if (nGammaIndex != 0xff) {
       pRenderArg1 = gpPaletteTable[((int)nGammaIndex >> 3) + 3];
     }
@@ -188,14 +188,14 @@ BOOL __fastcall DrawShiftedImage(D2GfxDataStrc * pData, int nPosX, int nPosY, DW
       return 0;
     }
 
-    if (RENDERER_WINDOWED_ValidateDC6Visibility(pData->pDC6Block, nPosX, nPosY, 0)) {
+    if (CheckDC6Visibility(pData->pDC6Block, nPosX, nPosY, 0)) {
       return 0;
     }
 
     uint32_t nBlendMode;
     uint8_t* pRenderArg1 = 0;
     uint8_t* pPalette = 0;
-    uint8_t* pRenderArg2 = RENDERER_WINDOWED_GetPalettePointer(nDrawMode, &nBlendMode);
+    uint8_t* pRenderArg2 = GetPalettePointer(nDrawMode, &nBlendMode);
     uint32_t nGammaIndex = dwGamma & 0xff;
     if (nGammaIndex != 0xff) {
       pRenderArg1 = gpPaletteTable[((int)nGammaIndex >> 3) + 3];
@@ -217,12 +217,12 @@ void __fastcall DrawVerticalCropImage(D2GfxDataStrc * pData, int nPosX, int nPos
       return;
     }
 
-    if (RENDERER_WINDOWED_ValidateDC6Visibility(pData->pDC6Block, nPosX, nPosY, 0)) {
+    if (CheckDC6Visibility(pData->pDC6Block, nPosX, nPosY, 0)) {
       return;
     }
 
     uint32_t nBlendMode;
-    uint8_t* pBlendTable = RENDERER_WINDOWED_GetPalettePointer(nDrawMode, &nBlendMode);
+    uint8_t* pBlendTable = GetPalettePointer(nDrawMode, &nBlendMode);
     D2CMP::SRC::CelCmp::DrawCelFrameFromGfxData(pData, nPosX, nPosY, RENDERER_WINDOWED_nScaleOffsetY, RENDERER_WINDOWED_nScaleWidth, gpRenderBackBufferBits, RENDERER_nWindowHeight, RENDERER_nWindowWidth, 0, pBlendTable, nSkipLines, nDrawLines, nullptr);
 }
 
@@ -246,13 +246,13 @@ void __fastcall DrawClippedImage(D2GfxDataStrc * pData, int32_t nPosX, int32_t n
       return;
     }
 
-    bOutOfBounds = RENDERER_WINDOWED_CalculateCropRect(pData->pDC6Block, nPosY, nPosX, &__frame0.nCropLeft, (uint32_t*)pCropRect);
+    bOutOfBounds = CalcCropRect(pData->pDC6Block, nPosY, nPosX, &__frame0.nCropLeft, (uint32_t*)pCropRect);
     if (bOutOfBounds) {
       return;
     }
 
     int32_t nClipBottom_00 = __frame0.nClipBottom;
-    uint8_t* pPalettePtr = RENDERER_WINDOWED_GetPalettePointer(nDrawMode, (uint32_t*)&pCropRect);
+    uint8_t* pPalettePtr = GetPalettePointer(nDrawMode, (uint32_t*)&pCropRect);
     D2CMP::SRC::CelCmp::DrawCelFrameFromGfxData(pData, nPosX, nPosY, __frame0.nCropLeft, __frame0.nCropRight, gpRenderBackBufferBits, RENDERER_nWindowHeight, RENDERER_nWindowWidth, 0, pPalettePtr, __frame0.nClipTop, nClipBottom_00, nullptr);
 }
 
@@ -262,12 +262,12 @@ void __fastcall DrawShadow(D2GfxDataStrc * pData, int nPosX, int nPosY) {
       return;
     }
 
-    if (RENDERER_WINDOWED_ValidateDC6Visibility(pData->pDC6Block, nPosX, nPosY, 1)) {
+    if (CheckDC6Visibility(pData->pDC6Block, nPosX, nPosY, 1)) {
       return;
     }
 
     uint8_t* pBlendTable = 0;
-    BOOL bBlendedShadowsEnabled = RENDERER_WINDOWED_CheckBlendedShadowsEnabled();
+    BOOL bBlendedShadowsEnabled = CheckBlendedShadowsEnabled();
     if (bBlendedShadowsEnabled) {
       pBlendTable = *gpPaletteTable;
     }
@@ -297,6 +297,6 @@ void __fastcall DrawPerspectiveImage(D2GfxDataStrc * pData, int nPosX, int nPosY
     Windowed::DrawImage(pData, nPosX, nPosY, dwGamma, nDrawMode, pPalette);
 }
 
-static void * keep_006c8310 = (0 ? (RENDERER_WINDOWED_ValidateDC6Visibility(*(DC6Block * *)0, *(int *)0, *(int *)0, *(int *)0), (void *)0) : (void *)0);
+static void * keep_006c8310 = (0 ? (CheckDC6Visibility(*(DC6Block * *)0, *(int *)0, *(int *)0, *(int *)0), (void *)0) : (void *)0);
 
 } // namespace D2Gdi::Renderer::Windowed

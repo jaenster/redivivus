@@ -402,7 +402,7 @@
         "memset",
         "GetDirection",
         "DC6_AssignParams",
-        "D2GFX_DrawImage"
+        "DrawImage"
       ],
       "usedTypes": [
         "D2GfxDataStrc",
@@ -450,7 +450,7 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "D2GFX_IsPerspectiveActive",
+        "IsPerspectiveActive",
         "GetAnimOrSeqMode",
         "GetScreenX",
         "DRAW_GetWorldOffsetX",
@@ -458,7 +458,7 @@
         "DRAW_GetWorldOffsetY",
         "GetPrecisionY",
         "GetPrecisionX",
-        "D2GFX_AdjustPerspectivePosition",
+        "AdjustPerspectivePosition",
         "DRAW_GetTypeOfBorder",
         "PARTICLE_GetX",
         "PARTICLE_GetY",
@@ -469,7 +469,7 @@
         "DC6_AssignParams",
         "GAMEDATA_GetBloodFlag",
         "PALSHIFT_GetGreenBloodTable",
-        "D2GFX_DrawImage"
+        "DrawImage"
       ],
       "usedTypes": [
         "D2GfxDataStrc",
@@ -1148,7 +1148,7 @@
         "GFXUTIL_IsDC6BlockOnScreen",
         "GetItemColor",
         "CheckItemFlag",
-        "D2GFX_DrawImage",
+        "DrawImage",
         "GetDC6Width",
         "DRAW_UNIT_States"
       ],
@@ -1189,7 +1189,7 @@
       "namespace": "D2Client::Engine::Gfx",
       "calledFunctions": [
         "D2GFX_DrawSolidRectExBySize",
-        "D2GFX_DrawSolidRectEx"
+        "DrawSolidRectEx"
       ],
       "usedTypes": [
         "DRAWMODE",
@@ -2603,7 +2603,7 @@
         "GetAnimOrSeqMode",
         "SKILLS_GetStateTransformGfx",
         "UNITS_GetRoom",
-        "D2GFX_EndCutSceneReturnSceneState",
+        "EndCutSceneReturnSceneState",
         "DRAW_GetLastPanelId",
         "GFX_PrecacheMonsterModeSprites"
       ],
@@ -2678,11 +2678,11 @@
         "SKILLS_GetStateTransformGfx",
         "DRAW_GetWorldOffsetX",
         "DRAW_GetWorldOffsetY",
-        "D2GFX_IsPerspectiveActive",
+        "IsPerspectiveActive",
         "DRAW_GetTypeOfBorder",
-        "D2GFX_GetPerspectiveCapable",
+        "GetPerspectiveCapable",
         "GetPlayerUnit_UI",
-        "D2GFX_SetPerspectiveCapable",
+        "SetPerspectiveCapable",
         "GFX_IsUnitOnScreen",
         "DRAW_UNIT_States",
         "GetShiftedFrameMetrics",
@@ -2716,8 +2716,8 @@
         "GFXUTIL_GetCofFrameCount",
         "GetPrecisionX",
         "GetPrecisionY",
-        "D2GFX_DrawPerspectiveImage",
-        "D2GFX_DrawImage",
+        "DrawPerspectiveImage",
+        "DrawImage",
         "GFXUTIL_GetCofDrawOrder",
         "UNIT_GetUnitState",
         "DRAW_WORLD_Unit"
@@ -2780,7 +2780,7 @@
         "UNIT_GetUnitState",
         "GetAnimOrSeqMode",
         "SKILLS_GetStateTransformGfx",
-        "D2GFX_IsPerspectiveActive",
+        "IsPerspectiveActive",
         "TXT_Objects_GetLine",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -2797,7 +2797,7 @@
         "GetShiftedFrameMetrics",
         "memset",
         "DC6_AssignParams",
-        "D2GFX_DrawShadow"
+        "DrawShadow"
       ],
       "usedTypes": [
         "D2GfxDataStrc",
@@ -2831,19 +2831,19 @@
         "UNIT_GetUnitState",
         "GFXUTIL_IsValidUnitType",
         "GFX_DrawUnitShadow",
-        "D2GFX_GetPerspectiveCapable",
-        "D2GFX_IsPerspectiveActive",
+        "GetPerspectiveCapable",
+        "IsPerspectiveActive",
         "GetPlayerUnit_UI",
         "CLIENT_GetEffectiveUnitType",
-        "D2GFX_SetPerspectiveCapable",
+        "SetPerspectiveCapable",
         "PARTICLE_GetScreenZ",
         "GetScreenX",
         "GetScreenY",
         "PARTICLE_GetPosZRaw",
         "GetPrecisionX",
         "GetPrecisionY",
-        "D2GFX_IsInPerspectiveBounds",
-        "D2GFX_AdjustPerspectivePosition",
+        "IsInPerspectiveBounds",
+        "AdjustPerspectivePosition",
         "DRAW_GetWorldOffsetX",
         "DRAW_GetWorldOffsetY",
         "PARTICLE_GetX",
@@ -2871,7 +2871,7 @@
         "GFXUTIL_GetCofAnimSpeed",
         "memset",
         "DC6_AssignParams",
-        "D2GFX_DrawShadow"
+        "DrawShadow"
       ],
       "usedTypes": [
         "D2GfxDataStrc",
@@ -2905,7 +2905,7 @@
         "GFX_DrawUnitColoredShape",
         "GetAnimOrSeqMode",
         "SKILLS_GetStateTransformGfx",
-        "D2GFX_IsPerspectiveActive",
+        "IsPerspectiveActive",
         "TXT_Objects_GetLine",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -2921,7 +2921,7 @@
         "GetShiftedFrameMetrics",
         "memset",
         "DC6_AssignParams",
-        "D2GFX_DrawImageColoredShape"
+        "DrawImageColoredShape"
       ],
       "usedTypes": [
         "D2GfxDataStrc",
@@ -2952,7 +2952,7 @@
       "namespace": "D2Client::Engine::Gfx",
       "calledFunctions": [
         "GFX_DrawUnitSelectionShape",
-        "D2GFX_IsPerspectiveActive",
+        "IsPerspectiveActive",
         "GFX_DrawUnitColoredShape",
         "GetScreenX",
         "DRAW_GetWorldOffsetX",
@@ -2963,7 +2963,7 @@
         "PARTICLE_GetScreenZ",
         "GetPrecisionY",
         "GetPrecisionX",
-        "D2GFX_AdjustPerspectivePosition",
+        "AdjustPerspectivePosition",
         "DRAW_GetTypeOfBorder",
         "GFX_IsUnitOnScreen",
         "GFX_GetUnitHealthBarColor",
@@ -2987,7 +2987,7 @@
         "GFXUTIL_GetUnitCofDirectionOnScreen",
         "memset",
         "DC6_AssignParams",
-        "D2GFX_DrawImageColoredShape"
+        "DrawImageColoredShape"
       ],
       "usedTypes": [
         "D2GfxDataStrc",
@@ -3018,7 +3018,7 @@
       "namespace": "D2Client::Engine::Gfx",
       "calledFunctions": [
         "DRAW_WORLD_Unit_1",
-        "D2GFX_IsPerspectiveActive",
+        "IsPerspectiveActive",
         "DecrementGfxTimer",
         "GFX_DrawUnitSelectionShape",
         "GetAnimOrSeqMode",
@@ -3048,7 +3048,7 @@
         "GetMissleById",
         "GAMEDATA_GetBloodFlag",
         "PALSHIFT_GetGreenBloodTable",
-        "D2GFX_DrawImage",
+        "DrawImage",
         "GetItemColor",
         "DRAW_UNIT_States"
       ],

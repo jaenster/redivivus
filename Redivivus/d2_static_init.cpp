@@ -160,11 +160,11 @@ extern "C" __attribute__((constructor(200))) void D2RunCppStaticInitializers() {
     D2Trace("staticinit[43] 006cade0");
     D2Client::UI::ShowItems::StaticInit_6cade0();
     D2Trace("staticinit[44] 006cadf0");
-    D2gfx::D2GFX::StaticInit_gpszWindowClassName();
+    D2gfx::D2GFX::StaticInitGpszWindowClassName();
     D2Trace("staticinit[45] 006cae00");
-    D2gfx::D2GFX::StaticInit_szWindowClassName();
+    D2gfx::D2GFX::StaticInitWindowClassName();
     D2Trace("staticinit[46] 006cae10");
-    D2gfx::D2GFX::StaticInit_gpszWindowTitle();
+    D2gfx::D2GFX::StaticInitGpszWindowTitle();
     D2Trace("staticinit[47] 006cae20");
     D2Win::Src::D2WinFont::StaticInit_DisplayedTooltip();
     D2Trace("staticinit[48] 006cae40");

@@ -21,7 +21,7 @@ namespace D2Glide::glSubtileCache {
 
 // Initializes Glide subtile cache with LRU eviction policy. Allocates node array (0x14 bytes per entry). Halts with error 0x2a if allocation fails.
 // @sourcefile .\Src\glSubtileCache.cpp
-int __fastcall GLSUBTILE_Initialize(GlSubtileCacheStrc * pCache, int nVramStart, int nVramEnd, uint32_t dwSubtileSize) {
+int __fastcall Init(GlSubtileCacheStrc * pCache, int nVramStart, int nVramEnd, uint32_t dwSubtileSize) {
     const int nEntryCount = (uint32_t)(nVramEnd - nVramStart) / dwSubtileSize;
     pCache->dwEntrySize = dwSubtileSize;
     pCache->nMaxEntries = nEntryCount;
@@ -75,7 +75,7 @@ int __fastcall GLSUBTILE_Initialize(GlSubtileCacheStrc * pCache, int nVramStart,
 }
 
 // Appends subtile cache node to tail of active LRU list (most-recently-used position).
-static void GLSUBTILE_AppendNodeToTail(GlSubtileCacheStrc * pCache, GlSubtileCacheNodeStrc * pNode) {
+static void sAppendNodeToTail(GlSubtileCacheStrc * pCache, GlSubtileCacheNodeStrc * pNode) {
     if (!pCache->pActiveHead) {
       pCache->pActiveHead = pNode;
     } else {
@@ -99,7 +99,7 @@ static void GLSUBTILE_AppendNodeToFreeTail(GlSubtileCacheStrc * pCache, GlSubtil
 }
 
 // Removes and returns the head node from active LRU list (least-recently-used).
-GlSubtileCacheNodeStrc * __fastcall GLSUBTILE_RemoveNodeFromHead(GlSubtileCacheNodeStrc * dwParam, GlSubtileCacheStrc * pCache) {
+GlSubtileCacheNodeStrc * __fastcall RemoveNodeFromHead(GlSubtileCacheNodeStrc * dwParam, GlSubtileCacheStrc * pCache) {
     GlSubtileCacheNodeStrc* pHeadNode = pCache->pActiveHead;
     if (!pHeadNode) {
       return nullptr;
@@ -139,7 +139,7 @@ static GlSubtileCacheNodeStrc * GLSUBTILE_PopFreeHead(GlSubtileCacheStrc * pCach
 }
 
 // Removes a subtile cache node from the active LRU list by index. Returns pointer to removed node.
-static GlSubtileCacheNodeStrc * GLSUBTILE_RemoveNodeByIndex(GlSubtileCacheStrc * pCache, int nNodeIndex) {
+static GlSubtileCacheNodeStrc * sRemoveNodeByIndex(GlSubtileCacheStrc * pCache, int nNodeIndex) {
     GlSubtileCacheNodeStrc* pPrevTail;
     GlSubtileCacheNodeStrc* pHeadNode = pCache->pActiveHead;
     if (!pHeadNode) {
@@ -152,7 +152,7 @@ static GlSubtileCacheNodeStrc * GLSUBTILE_RemoveNodeByIndex(GlSubtileCacheStrc *
 
     GlSubtileCacheNodeStrc* pTargetNode = pCache->pNodes + nNodeIndex;
     if (pTargetNode == pHeadNode) {
-      pHeadNode = GLSUBTILE_RemoveNodeFromHead(pHeadNode, pCache);
+      pHeadNode = RemoveNodeFromHead(pHeadNode, pCache);
       return pHeadNode;
     }
     if (pTargetNode == pCache->pActiveTail) {
@@ -170,7 +170,7 @@ static GlSubtileCacheNodeStrc * GLSUBTILE_RemoveNodeByIndex(GlSubtileCacheStrc *
 }
 
 // Allocates node from free list and moves to active list tail. Returns 1-based node index on success, 0 if cache full.
-static int GLSUBTILE_AllocateNode(GlSubtileCacheStrc * pCache) {
+static int sAllocNode(GlSubtileCacheStrc * pCache) {
     if (pCache->nUsedCount == pCache->nMaxEntries) {
       return 0;
     }
@@ -208,7 +208,7 @@ static int GLSUBTILE_AllocateNode(GlSubtileCacheStrc * pCache) {
 }
 
 // Promotes a subtile cache node to most-recently-used position (active list tail).
-void __fastcall GLSUBTILE_PromoteNodeToMRU(GlSubtileCacheStrc * pCache, int nNodeIndex1Based) {
+void __fastcall PromoteNodeToMRU(GlSubtileCacheStrc * pCache, int nNodeIndex1Based) {
     GlSubtileCacheNodeStrc* pNode;
     if ((int)pCache->nUsedCount <= 1) {
       return;
@@ -225,8 +225,8 @@ void __fastcall GLSUBTILE_PromoteNodeToMRU(GlSubtileCacheStrc * pCache, int nNod
         exit(-1);
       }
 
-      pNode = GLSUBTILE_RemoveNodeByIndex(pCache, nNodeIndex1Based - 1);
-      GLSUBTILE_AppendNodeToTail(pCache, pNode);
+      pNode = sRemoveNodeByIndex(pCache, nNodeIndex1Based - 1);
+      sAppendNodeToTail(pCache, pNode);
       return;
     }
 }
@@ -275,17 +275,17 @@ static inline void GLSUBTILE_EvictLRUInline(GlSubtileCacheStrc* pCache) {
     pCache->nUsedCount--;
 }
 
-// Removes the subtile-cache node at 0-based nNodeIndex (GLSUBTILE_RemoveNodeByIndex), clears its
+// Removes the subtile-cache node at 0-based nNodeIndex (sRemoveNodeByIndex), clears its
 // subtile's nTextureCacheIndex (word [pSubTile+4]) and detaches it when one is attached, then appends the
 // node to the free list and decrements nUsedCount. No-op when the cache is empty.
-// Provenance: 1.14d asm 0050f1b0; its caller GLBLOCKS_ReleaseTileTextures passes MOVSX EDX,(index-1) at
+// Provenance: 1.14d asm 0050f1b0; its caller ReleaseTileTextures passes MOVSX EDX,(index-1) at
 // 0050fcf0 and ignores EAX.
-void __fastcall GLSUBTILE_InvalidateByIndex(GlSubtileCacheStrc * pCache, int nNodeIndex) {
+void __fastcall InvalidateByIndex(GlSubtileCacheStrc * pCache, int nNodeIndex) {
     if (!pCache->nUsedCount) {
       return;
     }
 
-    GlSubtileCacheNodeStrc* pGVar1 = GLSUBTILE_RemoveNodeByIndex(pCache, nNodeIndex);
+    GlSubtileCacheNodeStrc* pGVar1 = sRemoveNodeByIndex(pCache, nNodeIndex);
     if (pGVar1) {
       if (pGVar1->pSubTile) {
         pGVar1->pSubTile->nTextureCacheIndex = 0;
@@ -308,7 +308,7 @@ void __fastcall GLSUBTILE_InvalidateByIndex(GlSubtileCacheStrc * pCache, int nNo
 
 // Destroys subtile cache by clearing all entries and freeing node array memory.
 // @sourcefile .\Src\glSubtileCache.cpp
-void __fastcall GLSUBTILE_Destroy(GlSubtileCacheStrc * pCacheData, int pCache) {
+void __fastcall Destroy(GlSubtileCacheStrc * pCacheData, int pCache) {
     if (pCache) {
       while (pCacheData->nUsedCount) {
         GLSUBTILE_EvictLRUInline(pCacheData);
@@ -323,11 +323,11 @@ void __fastcall GLSUBTILE_Destroy(GlSubtileCacheStrc * pCacheData, int pCache) {
 }
 
 // Ensures cache has free capacity by allocating a node. If cache is full, evicts LRU entry first.
-int __fastcall GLSUBTILE_EnsureCapacity(GlSubtileCacheStrc * pCache) {
-    int nNodeIndex = GLSUBTILE_AllocateNode(pCache);
+int __fastcall EnsureCapacity(GlSubtileCacheStrc * pCache) {
+    int nNodeIndex = sAllocNode(pCache);
     while (!nNodeIndex) {
       GLSUBTILE_EvictLRUInline(pCache);
-      nNodeIndex = GLSUBTILE_AllocateNode(pCache);
+      nNodeIndex = sAllocNode(pCache);
     }
 
     return nNodeIndex;

@@ -2411,7 +2411,7 @@
         "BeginCutSceneAtResolutionMode0",
         "GetLoggerStateStub",
         "MAINMENU_GetLocalizedFilePath",
-        "D2GFX_PlayCutScene",
+        "PlayCutScene",
         "SetResolutionModeWithEndCutScene",
         "MAINMENU_ShowCinematicsMenu"
       ],
@@ -3806,7 +3806,7 @@
         "sprintf",
         "SFileOpenFileEx",
         "SFileCloseFile",
-        "D2GFX_PlayCutScene",
+        "PlayCutScene",
         "SRegLoadString",
         "sscanf",
         "SRegSaveString"
@@ -3833,7 +3833,7 @@
         "GetAndDispatchAllPossible",
         "GetLoggerStateStub",
         "MAINMENU_GetLocalizedFilePath",
-        "D2GFX_PlayCutScene",
+        "PlayCutScene",
         "UIMENU_MainScreenBeforeMenu"
       ],
       "usedTypes": [
@@ -4878,7 +4878,7 @@
         "GetAndDispatchAllPossible",
         "BeginCutSceneAtResolutionMode0",
         "GetLoggerStateStub",
-        "D2GFX_PlayCutScene",
+        "PlayCutScene",
         "MAINMENU_ReadBattleNetRegistry",
         "SFileOpenArchive",
         "MAINMENU_PlayD2Intro",
@@ -5001,7 +5001,7 @@
         "UIMENU_CharacterSelectAllGameTypes",
         "LAUNCHER_InitNetworkLobbyQueue",
         "UIMENU_TCPIPOptions",
-        "D2GFX_UpdateWindowSize",
+        "UpdateWindowSize",
         "PlaysBlizzardNorthCutScene",
         "UIMENU_MainMenu",
         "SRegLoadValue",

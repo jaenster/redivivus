@@ -15,7 +15,7 @@
       "namespace": "D2Win::D2GFX",
       "calledFunctions": [
         "CreateWindowWithChecks",
-        "D2GFX_CreateWindow",
+        "D2GfxCreateWindow",
         "GfxInitCelDataCache",
         "GetHwnd"
       ],
@@ -96,7 +96,7 @@
       "calledFunctions": [
         "D2GFX_ShutdownSpriteCacheAndWindow",
         "Shutdown",
-        "D2GFX_DestroyWindow"
+        "D2GfxDestroyWindow"
       ],
       "dh": "598bcadf"
     },
@@ -112,7 +112,7 @@
       "namespace": "D2Win::D2GFX",
       "calledFunctions": [
         "BeginCutSceneAtResolutionMode0",
-        "D2GFX_BeginCutScene"
+        "BeginCutScene"
       ],
       "dh": "1ac0ea5d"
     },
@@ -156,9 +156,9 @@
       "calledFunctions": [
         "D2GFX_SetVideoMode",
         "GetHwnd",
-        "D2GFX_GetScreenSize",
+        "GetScreenSize",
         "Shutdown",
-        "D2GFX_ResizeWindow",
+        "ResizeWindow",
         "LOGFILE_WriteStringToFile",
         "exit",
         "D2WINPALETTE_SetPaletteIndex",
@@ -181,7 +181,7 @@
       "lines": [],
       "namespace": "D2Win::D2GFX",
       "calledFunctions": [
-        "D2GFX_ClearCaches"
+        "ClearCaches"
       ]
     }
   ]

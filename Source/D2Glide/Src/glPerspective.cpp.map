@@ -4,7 +4,7 @@
   "file": "Source/D2Glide/Src/glPerspective.cpp",
   "functions": [
     {
-      "name": "RENDERER_GLIDE_AllocPerspectiveLUT",
+      "name": "AllocPerspectiveLUT",
       "address": "0050dc80",
       "lines": [
         {
@@ -14,13 +14,13 @@
       ],
       "namespace": "D2Glide::Renderer::Glide",
       "calledFunctions": [
-        "RENDERER_GLIDE_AllocPerspectiveLUT",
+        "AllocPerspectiveLUT",
         "AllocClientMemory"
       ],
       "dh": "f649637e"
     },
     {
-      "name": "RENDERER_GLIDE_FreePerspectiveLUT",
+      "name": "FreePerspectiveLUT",
       "address": "0050dca0",
       "lines": [
         {
@@ -30,13 +30,13 @@
       ],
       "namespace": "D2Glide::Renderer::Glide",
       "calledFunctions": [
-        "RENDERER_GLIDE_FreePerspectiveLUT",
+        "FreePerspectiveLUT",
         "FreeClientMemory"
       ],
       "dh": "256e6f8c"
     },
     {
-      "name": "RENDERER_GLIDE_BuildPerspectiveLUT",
+      "name": "BuildPerspectiveLUT",
       "address": "0050dcd0",
       "lines": [
         {
@@ -46,7 +46,7 @@
       ],
       "namespace": "D2Glide::Renderer::Glide",
       "calledFunctions": [
-        "RENDERER_GLIDE_BuildPerspectiveLUT"
+        "BuildPerspectiveLUT"
       ],
       "usedTypes": [
         "int32_t"
@@ -54,7 +54,7 @@
       "dh": "9a576427"
     },
     {
-      "name": "RENDERER_GLIDE_IsPerspectiveEnabled",
+      "name": "IsPerspectiveEnabled",
       "address": "0050dd30",
       "lines": [
         {
@@ -64,7 +64,7 @@
       ],
       "namespace": "D2Glide::Renderer::Glide",
       "calledFunctions": [
-        "RENDERER_GLIDE_IsPerspectiveEnabled"
+        "IsPerspectiveEnabled"
       ],
       "dh": "1757ef6e"
     },

@@ -212,7 +212,7 @@ struct DDSURFACEDESC2 {
     /* 0x08 */ DWORD dwHeight;
     /* 0x0C */ DWORD dwWidth;
     /* 0x10 */ LONG lPitch; // Union lPitch/dwLinearSize. Bytes per scanline of the locked surface; the tile-cache blitters read this and use lPitch>>1 as a 16-bit stride.
-    /* 0x14 */ DWORD dwBackBufferCount; // DDSURFACEDESC2 union at offset 20; RENDERER_D3D_InitializeDevice (0x6b4fd0) sets dwFlags=0x21 (DDSD_CAPS|DDSD_BACKBUFFERCOUNT) then writes 1 here before IDirectDraw7::CreateSurface
+    /* 0x14 */ DWORD dwBackBufferCount; // DDSURFACEDESC2 union at offset 20; InitDevice (0x6b4fd0) sets dwFlags=0x21 (DDSD_CAPS|DDSD_BACKBUFFERCOUNT) then writes 1 here before IDirectDraw7::CreateSurface
     /* 0x18 */ DWORD dwMipMapCount; // Union dwMipMapCount/dwRefreshRate/dwSrcVBHandle
     /* 0x1C */ DWORD dwAlphaBitDepth;
     /* 0x20 */ DWORD dwReserved;
@@ -222,7 +222,7 @@ struct DDSURFACEDESC2 {
     /* 0x38 */ DWORD ddckCKSrcOverlay[2]; // DDCOLORKEY
     /* 0x40 */ DWORD ddckCKSrcBlt[2]; // DDCOLORKEY
     /* 0x48 */ DWORD ddpfPixelFormat[8]; // DDPIXELFORMAT, 32 bytes: dwSize, dwFlags, dwFourCC, dwRGBBitCount, dwRBitMask, dwGBitMask, dwBBitMask, dwRGBAlphaBitMask
-    /* 0x68 */ DWORD dwCaps; // First DWORD of the embedded DDSCAPS2 at offset 104; RENDERER_D3D_InitializeDevice writes 0x6218 here with DDSD_CAPS set
+    /* 0x68 */ DWORD dwCaps; // First DWORD of the embedded DDSCAPS2 at offset 104; InitDevice writes 0x6218 here with DDSD_CAPS set
     /* 0x6C */ DWORD ddsCapsRest[3]; // Remaining three DWORDs of the embedded DDSCAPS2 that starts at 104
     /* 0x78 */ DWORD dwTextureStage;
 };
@@ -645,10 +645,10 @@ struct IDirectDrawSurface7Vtbl {
 // Functions
 namespace D2Direct3D { namespace Renderer {
 void __fastcall SetPalette(LPPALETTEENTRY pPalette);
-BOOL __fastcall Initialize(HINSTANCE hInstance);
+BOOL __fastcall Init(HINSTANCE hInstance);
 // @sourcefile .\Src\d3dCore.cpp
 BOOL Release();
-BOOL __fastcall CreateWindow(HWND hWnd, int nResolutionMode);
+BOOL __fastcall RendererCreateWindow(HWND hWnd, int nResolutionMode);
 BOOL __fastcall BeginScene(BOOL bClear, BYTE nRed, BYTE nGreen, BYTE nBlue);
 }} // namespace D2Direct3D::Renderer
 

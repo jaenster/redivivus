@@ -14,14 +14,14 @@
 
 namespace D2gfx { namespace D2GFX {
 // 1.14d mac: 002b19a2
-void D2GFX_InitializeWindowSize(void);
+void InitWindowSize(void);
 }}
-using D2gfx::D2GFX::D2GFX_InitializeWindowSize;
+using D2gfx::D2GFX::InitWindowSize;
 namespace D2gfx { namespace D2GFX {
 // 1.14d mac: 002b51ca
-void D2GFX_SetPaletteTable(uint8_t** ppPaletteTables);
+void SetPaletteTable(uint8_t** ppPaletteTables);
 }}
-using D2gfx::D2GFX::D2GFX_SetPaletteTable;
+using D2gfx::D2GFX::SetPaletteTable;
 void FUN_002b36b6(void);
 void FUN_002b35e9(int nWidth, int nHeight);
 
@@ -57,7 +57,7 @@ void fpFillYBufferTable(void* pBits, int nPitch, int nHeight, int n0C) {
 
 // 1.14d mac: 002b1913
 // Takes a copy of the palette-table set and of its 49 shift tables.
-void PALETTE_InitColorLookupTables(uint8_t** ppPaletteTables) {
+void PaletteInitColorLookupTables(uint8_t** ppPaletteTables) {
     SMemCopy(g_apPaletteTables, ppPaletteTables, sizeof(g_apPaletteTables));
     g_ppPaletteTables = g_apPaletteTables;
     for (int i = 0; i < 49; i++) {
@@ -68,7 +68,7 @@ void PALETTE_InitColorLookupTables(uint8_t** ppPaletteTables) {
 // 1.14d mac: 002b1983
 // Applies the stored palette-table set again.
 void FUN_002b1983(void) {
-    D2GFX_SetPaletteTable(g_apPaletteTables);
+    SetPaletteTable(g_apPaletteTables);
 }
 
 #endif

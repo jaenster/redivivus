@@ -182,9 +182,9 @@ struct IDirectDrawVtbl {
 
 // Functions
 namespace D2DDraw { namespace Renderer { namespace DirectDraw {
-BOOL __fastcall Initialize(HINSTANCE hInstance);
+BOOL __fastcall Init(HINSTANCE hInstance);
 BOOL __fastcall SetPalette(LPPALETTEENTRY pPalette);
-BOOL __fastcall CreateWindow(HWND hWnd, int32_t nResolutionMode);
+BOOL __fastcall RendererCreateWindow(HWND hWnd, int32_t nResolutionMode);
 // @sourcefile .\Src\ddCore.cpp
 BOOL Release();
 }}} // namespace D2DDraw::Renderer::DirectDraw

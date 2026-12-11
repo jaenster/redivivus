@@ -71,7 +71,7 @@ struct D2RenderClipOutStrc {
 #endif // D2_DEFINED_D2RenderClipOutStrc
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Glide)
 struct GlideTexInfoStrc {
-    /* 0x00 */ struct D2GfxDataStrc * pSprite; // D2GfxDataStrc pointer; written by RENDERER_GLIDE_GetSpriteMetadata via EDI
+    /* 0x00 */ struct D2GfxDataStrc * pSprite; // D2GfxDataStrc pointer; written by sGetSpriteMetadata via EDI
     /* 0x04 */ int32_t nWidth; // Sprite width in pixels
     /* 0x08 */ int32_t nHeight; // Sprite height in pixels
     /* 0x0C */ int32_t nLeft; // Crop/clip left offset
@@ -117,7 +117,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2GlideVertexTexCacheBlockStrc {
 namespace D2Glide::Renderer::Glide {
 
 // @data gaGlideDebugFontVertices
-// @evidence The debug-font quad: 0050bc70 grDrawVertexArrayContiguous(FAN, 4, 0x880258, 0x1c). Four D2GlideVertexStrc; every store in RENDERER_GLIDE_InitDebugFont and DrawDebugChar is a 4-byte FST/MOV at +0 x, +4 y, +8 argb, +0xc oow, +0x10 s, +0x14 t.
+// @evidence The debug-font quad: 0050bc70 grDrawVertexArrayContiguous(FAN, 4, 0x880258, 0x1c). Four D2GlideVertexStrc; every store in InitDebugFont and DrawDebugChar is a 4-byte FST/MOV at +0 x, +4 y, +8 argb, +0xc oow, +0x10 s, +0x14 t.
 extern D2GlideVertexStrc gaGlideDebugFontVertices[4];
 extern D2GlideVertexStrc gaGlidePerspectiveVertices[15];
 extern D2GlideVertexStrc gGlidePerspectiveVertexBuffer[4];
@@ -129,12 +129,12 @@ extern D2GlideVertexStrc gaGlideSmackerVertices[4];
 namespace D2Glide::Renderer::Glide {
 
 // Function declarations
-BOOL __fastcall CreateWindow(HWND hWnd, int32_t nResolutionMode);
+BOOL __fastcall RendererCreateWindow(HWND hWnd, int32_t nResolutionMode);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Glide)
-BOOL __stdcall RENDERER_GLIDE_LoadLibrarySymbols();
+BOOL __stdcall LoadLibrarySymbols();
 void __stdcall RENDERER_GLIDE_LoadLibrarySymbols_HaltTail(int nLine);
-BOOL __fastcall Initialize(HINSTANCE hInstance);
+BOOL __fastcall Init(HINSTANCE hInstance);
 void __fastcall ClearCaches();
 BOOL __fastcall CheckCutScene();
 BOOL __fastcall BeginScene(BOOL bClear, BYTE nRed, BYTE nGreen, BYTE nBlue);
@@ -146,30 +146,30 @@ BOOL __fastcall EndScene2();
 BOOL __fastcall GetBackBuffer(BYTE * pBuffer);
 int32_t __fastcall GetScreenSize(int * pWidth, int * pHeight);
 void __fastcall SetPalette(LPPALETTEENTRY pPalette);
-int32_t __fastcall RENDERER_GLIDE_ScalePaletteValue(int32_t nPaletteIndex);
+int32_t __fastcall ScalePaletteValue(int32_t nPaletteIndex);
 void __fastcall SetPaletteTable(BYTE * * ppPaletteTable);
 BOOL __fastcall ActivateWindow();
 BOOL __fastcall SetOption(int32_t nOption, intptr_t nValue);
-void __fastcall RENDERER_GLIDE_SetTextureMode(int32_t nTextureMode);
-void __fastcall RENDERER_GLIDE_SetColorCombine(int32_t nCombineMode);
-void __fastcall RENDERER_GLIDE_SetAlphaBlendMode(int32_t nAlphaBlendMode);
-void __fastcall RENDERER_GLIDE_SetTextureFiltering(int32_t nFilteringMode);
+void __fastcall SetTextureMode(int32_t nTextureMode);
+void __fastcall SetColorCombine(int32_t nCombineMode);
+void __fastcall SetAlphaBlendMode(int32_t nAlphaBlendMode);
+void __fastcall SetTextureFiltering(int32_t nFilteringMode);
 int * __fastcall GetRenderStatistics();
-BOOL __stdcall RENDERER_GLIDE_IsPerspectiveMode();
-void __fastcall GLIDE_SetPerspectiveMode(uint32_t bCompactLineSpacingMode);
-BOOL __stdcall RENDERER_GLIDE_InitTextureMemory();
-void Unreferenced_00509a70();
-BOOL __stdcall RENDERER_GLIDE_DestroyWindow();
+BOOL __stdcall IsPerspectiveMode();
+void __fastcall SetPerspectiveMode(uint32_t bCompactLineSpacingMode);
+BOOL __stdcall InitTextureMemory();
+void ClearAndSwapBuffers();
+BOOL __stdcall GlideDestroyWindow();
 void __fastcall PlayCutScene(char * szFile, int32_t nResolutionMode, void * fpFrame);
 BOOL Release();
 void __fastcall EndCutScene(HWND hWnd, int32_t nResolutionMode, int32_t nWindowState);
 BOOL __fastcall ResizeWindow(HWND hWnd, BOOL bForceResize);
-BOOL thunk_Release();
+BOOL ReleaseThunk();
 BOOL __stdcall BeginCutScene();
 BOOL __fastcall InitPerspective(struct D2GfxSettingsStrc * pSettings, ::D2GfxHelperStrc * pHelpers);
 // @sourcefile .\Src\glSprite.cpp
-void __stdcall RENDERER_GLIDE_FreeSpriteBuffers();
-void __fastcall GLIDE_PixelDataFreeCallback_ClearCacheNodes(int * pCacheIndices);
+void __stdcall FreeSpriteBuffers();
+void __fastcall PixelDataFreeCallbackClearCacheNodes(int * pCacheIndices);
 // Glide: draw isometric perspective image with texture filtering and lighting
 BOOL __fastcall DrawPerspectiveImage(struct D2GfxDataStrc * pData, int32_t nPosX, int32_t nPosY, DWORD dwGamma, int32_t nDrawMode, int32_t nScreenMode, BYTE * pPalette);
 BOOL __fastcall DrawImage(struct D2GfxDataStrc * pData, int32_t nPosX, int32_t nPosY, DWORD dwGamma, int32_t nDrawMode, BYTE * pPalette);
@@ -180,15 +180,15 @@ void __fastcall DrawShadow(struct D2GfxDataStrc * pData, int32_t nPosX, int32_t 
 void __fastcall DrawImageFast(struct D2GfxDataStrc * pData, int32_t nPosX, int32_t nPosY, BYTE nPaletteIndex);
 void __fastcall DebugFillBackBuffer(int32_t nPosX, int32_t nPosY);
 // @sourcefile .\Src\glSprite.cpp
-void __stdcall RENDERER_GLIDE_InitSpriteCache();
-int32_t __fastcall RENDERER_GLIDE_InitDebugFont(FxU32 dwTexMemStart, int32_t nTexMemAlignment);
-void __stdcall RENDERER_GLIDE_GenerateDebugFont();
-void __stdcall RENDERER_GLIDE_FreeDebugFont();
+void __stdcall InitSpriteCache();
+int32_t __fastcall InitDebugFont(FxU32 dwTexMemStart, int32_t nTexMemAlignment);
+void __stdcall GenerateDebugFont();
+void __stdcall FreeDebugFont();
 void __fastcall DrawString(int32_t nPosX, int32_t nPosY, char * szFormat, va_list va);
-void __stdcall RENDERER_GLIDE_DrawLightGradient();
-void __stdcall RENDERER_GLIDE_DrawLightMap();
+void __stdcall DrawLightGradient();
+void __stdcall DrawLightMap();
 void __fastcall DrawLight(DWORD * pLight, DWORD * pPlayerLight, int32_t nPosX, int32_t nPosY);
-BOOL __stdcall RENDERER_GLIDE_AreBlendedShadowsEnabled();
+BOOL __stdcall AreBlendedShadowsEnabled();
 // Draws a solid rectangle using Glide API with blend mode
 void __fastcall DrawSolidRectEx(int32_t nXStart, int32_t nYStart, int32_t nXEnd, int32_t nYEnd, BYTE dwColor, int32_t nDrawMode);
 void __fastcall DrawSolidRectAlpha(int32_t nXStart, int32_t nYStart, int32_t nXEnd, int32_t nYEnd, DWORD dwColor, BYTE nAlpha);
@@ -198,40 +198,40 @@ void __fastcall DrawRectEx(RECT * pRect, DWORD nPaletteIndex);
 void __fastcall DrawSolidRect(RECT * pRect, BYTE nPaletteIndex);
 void __fastcall DrawSolidSquare(POINT * pPoint, BYTE nSize, int32_t nPaletteIndex);
 void __fastcall ClearScreen(BOOL bPartial);
-void __stdcall RENDERER_GLIDE_InitPerspectiveTables();
-BOOL __fastcall RENDERER_GLIDE_DrawShadowTileSimple(struct D2TileLibraryEntryStrc * pTile, int32_t nPosX, int32_t nPosY, uint8_t nAlpha, int32_t nSubtileIdx);
+void __stdcall InitPerspectiveTables();
+BOOL __fastcall DrawShadowTileSimple(struct D2TileLibraryEntryStrc * pTile, int32_t nPosX, int32_t nPosY, uint8_t nAlpha, int32_t nSubtileIdx);
 // Renders shadow tile with perspective projection in GLIDE renderer. Takes screen coordinates and alpha, applies perspective transform and blending.
-BOOL __fastcall RENDERER_GLIDE_DrawShadowTilePerspective(struct D2TileLibraryEntryStrc * pTile, int32_t nPosX, int32_t nPosY, uint8_t nAlpha, int32_t nScreenPanels);
+BOOL __fastcall DrawShadowTilePerspective(struct D2TileLibraryEntryStrc * pTile, int32_t nPosX, int32_t nPosY, uint8_t nAlpha, int32_t nScreenPanels);
 BOOL __fastcall DrawShadowTile(struct D2TileLibraryEntryStrc * pTile, int32_t nPosX, int32_t nPosY, int32_t nDrawMode, int32_t nScreenPanels);
 BOOL __fastcall DrawTransWallTile(struct D2TileLibraryEntryStrc * pTile, int32_t nPosX, int32_t nPosY, struct D2GfxLightStrc * pLight, int32_t nScreenPanels, int32_t nAlpha);
 BOOL __fastcall DrawWallTile(struct D2TileLibraryEntryStrc * pTile, int32_t nPosX, int32_t nPosY, struct D2GfxLightStrc * pLight, int32_t nScreenPanels);
-void RENDERER_GLIDE_InitGroundTileVertices();
+void InitGroundTileVertices();
 void __fastcall DrawGroundTile(struct D2TileLibraryEntryStrc * pTile, struct D2GfxLightExStrc * pLight, int32_t nPosX, int32_t nPosY, int32_t nWorldXpos, int32_t nWorldYpos, BYTE nAlpha, int32_t nScreenPanels, void * pTileData);
-void __stdcall RENDERER_GLIDE_AllocLightingTable();
-void __stdcall RENDERER_GLIDE_FreeLightingTable();
-void __stdcall RENDERER_GLIDE_BuildLightingTable();
+void __stdcall AllocLightingTable();
+void __stdcall FreeLightingTable();
+void __stdcall BuildLightingTable();
 void __fastcall SetGlobalLight(int nRed, int nGreen, int nBlue);
-void __fastcall RENDERER_GLIDE_ApplyShadowLighting(struct D2GlideVertexStrc * pVertex, uint8_t nIntensity);
-void __fastcall RENDERER_GLIDE_ApplyColorLighting(struct D2GlideVertexStrc * pVertex, uint32_t dwPackedColor);
+void __fastcall ApplyShadowLighting(struct D2GlideVertexStrc * pVertex, uint8_t nIntensity);
+void __fastcall ApplyColorLighting(struct D2GlideVertexStrc * pVertex, uint32_t dwPackedColor);
 // @sourcefile .\Src\glPerspective.cpp
-void __stdcall RENDERER_GLIDE_AllocPerspectiveLUT();
+void __stdcall AllocPerspectiveLUT();
 // @sourcefile .\Src\glPerspective.cpp
-void __stdcall RENDERER_GLIDE_FreePerspectiveLUT();
-void __stdcall RENDERER_GLIDE_BuildPerspectiveLUT();
-BOOL __stdcall RENDERER_GLIDE_IsPerspectiveEnabled();
+void __stdcall FreePerspectiveLUT();
+void __stdcall BuildPerspectiveLUT();
+BOOL __stdcall IsPerspectiveEnabled();
 void __fastcall SetPerspectiveScale(int32_t nScaleX, int32_t nScaleY);
 void __fastcall AdjustPerspectivePosition(int32_t nPosX, int32_t nPosY, int32_t nBais, int * pXAdjust, int * pYAdjust);
 void __fastcall PerspectiveScalePosition(int32_t nPosX, int32_t nPosY, int32_t nAngle, int * pXAdjust, int * pYAdjust, BOOL bOrder);
 void __fastcall SetDefaultPerspectiveFactor();
 // @sourcefile .\Src\glSmack.cpp
-void __stdcall GLSMACK_AllocBuffers();
+void __stdcall GlSmackAllocBuffers();
 // @sourcefile .\Src\glSmack.cpp
-void __stdcall GLSMACK_FreeBuffers();
-int32_t __fastcall GLSMACK_AllocTextureMemory(uint32_t dwBaseAddr, uint32_t dwTexSize);
-void __stdcall GLSMACK_DestroyNoop();
+void __stdcall GlSmackFreeBuffers();
+int32_t __fastcall GlSmackAllocTextureMemory(uint32_t dwBaseAddr, uint32_t dwTexSize);
+void __stdcall GlSmackFreeNoop();
 void __fastcall CloseSmacker(struct D2SmackerContextStrc * pContext);
-void __fastcall GLSMACK_ConvertPaletteToRGB565(uint8_t * pRgbPalette);
-void __stdcall GLSMACK_UploadTextures();
+void __fastcall GlSmackConvertPaletteToRGB565(uint8_t * pRgbPalette);
+void __stdcall GlSmackUploadTextures();
 // @sourcefile .\Src\glSmack.cpp
 void __fastcall DecodeSmacker(char * szSmacker, struct D2SmackerContextStrc * pBuffer, int32_t nVersion);
 void __fastcall PlayerSmacker(struct D2SmackerContextStrc * pContext);

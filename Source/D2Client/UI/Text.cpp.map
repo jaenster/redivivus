@@ -1413,10 +1413,10 @@
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
         "TEXT_DrawScrollBackground",
-        "D2GFX_DrawSolidRectEx",
+        "DrawSolidRectEx",
         "IMAGE_LoadDC6Ex",
         "memset",
-        "D2GFX_DrawImage",
+        "DrawImage",
         "GetBuySellBtnDC6"
       ],
       "usedTypes": [
@@ -1448,7 +1448,7 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "D2GFX_DrawImage"
+        "DrawImage"
       ],
       "usedTypes": [
         "D2GfxDataStrc",

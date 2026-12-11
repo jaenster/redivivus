@@ -4,7 +4,7 @@
   "file": "Source/D2Glide/Src/glVertex.cpp",
   "functions": [
     {
-      "name": "RENDERER_GLIDE_AllocLightingTable",
+      "name": "AllocLightingTable",
       "address": "0050db20",
       "lines": [
         {
@@ -14,13 +14,13 @@
       ],
       "namespace": "D2Glide::Renderer::Glide",
       "calledFunctions": [
-        "RENDERER_GLIDE_AllocLightingTable",
+        "AllocLightingTable",
         "AllocClientMemory"
       ],
       "dh": "25c77e93"
     },
     {
-      "name": "RENDERER_GLIDE_FreeLightingTable",
+      "name": "FreeLightingTable",
       "address": "0050db40",
       "lines": [
         {
@@ -30,13 +30,13 @@
       ],
       "namespace": "D2Glide::Renderer::Glide",
       "calledFunctions": [
-        "RENDERER_GLIDE_FreeLightingTable",
+        "FreeLightingTable",
         "FreeClientMemory"
       ],
       "dh": "d0d759a2"
     },
     {
-      "name": "RENDERER_GLIDE_BuildLightingTable",
+      "name": "BuildLightingTable",
       "address": "0050db70",
       "lines": [
         {
@@ -46,7 +46,7 @@
       ],
       "namespace": "D2Glide::Renderer::Glide",
       "calledFunctions": [
-        "RENDERER_GLIDE_BuildLightingTable"
+        "BuildLightingTable"
       ],
       "dh": "5442ca9a"
     },
@@ -80,7 +80,7 @@
       ]
     },
     {
-      "name": "RENDERER_GLIDE_ApplyShadowLighting",
+      "name": "ApplyShadowLighting",
       "address": "0050dbe0",
       "lines": [
         {
@@ -90,7 +90,7 @@
       ],
       "namespace": "D2Glide::Renderer::Glide",
       "calledFunctions": [
-        "RENDERER_GLIDE_ApplyShadowLighting"
+        "ApplyShadowLighting"
       ],
       "usedTypes": [
         "D2GlideVertexStrc",
@@ -109,7 +109,7 @@
       ]
     },
     {
-      "name": "RENDERER_GLIDE_ApplyColorLighting",
+      "name": "ApplyColorLighting",
       "address": "0050dc30",
       "lines": [
         {
@@ -119,7 +119,7 @@
       ],
       "namespace": "D2Glide::Renderer::Glide",
       "calledFunctions": [
-        "RENDERER_GLIDE_ApplyColorLighting"
+        "ApplyColorLighting"
       ],
       "usedTypes": [
         "D2GlideVertexStrc",

@@ -5799,7 +5799,7 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 006ff478	16	16	.rdata	D2Direct3D	gIID_IDirect3DSurface	?gIID_IDirect3DSurface@@3U_GUID@@A	Source/D2Direct3D/Renderer/Direct3D	data	name	GUID	MATCH		-1	0	16	
 006ff518	16	16	.rdata	D2Direct3D	IID_IDirect3DHALDevice	?IID_IDirect3DHALDevice@@3U_GUID@@A	Source/D2Direct3D/Renderer/Direct3D	data	name	GUID	MATCH		-1	0	16	
 006ff558	16	16	.rdata	D2Direct3D	D3DGuid	?D3DGuid@@3U_GUID@@A	Source/D2Direct3D/Renderer/Direct3D	data	name	GUID	MATCH		-1	0	16	
-006ff7c8	272	272	.rdata	D2Direct3D	gszRendererD3DDeviceInitializationCode	?gszRendererD3DDeviceInitializationCode@?1??RENDERER_D3D_InitializeDevice@Renderer@D2Direct3D@@YGHHPAUHWND__@@@Z@4PAEA	Source/D2Direct3D/Src/d3dCore	data	name	byte[272]	MATCH		-1	0	272	
+006ff7c8	272	272	.rdata	D2Direct3D	gszRendererD3DDeviceInitializationCode	?gszRendererD3DDeviceInitializationCode@?1??InitDevice@Renderer@D2Direct3D@@YGHHPAUHWND__@@@Z@4PAEA	Source/D2Direct3D/Src/d3dCore	data	name	byte[272]	MATCH		-1	0	272	
 006ff8d8	16	16	.rdata	D2Direct3D	IID_IDirectDraw7	?IID_IDirectDraw7@@3U_GUID@@A	Source/D2Direct3D/Renderer/Direct3D	data	name	GUID	MATCH		-1	0	16	
 006ff940	14	14	.rdata	Fog	s_BlizzardError_006ff940			strlit	use	string	MATCH		-1	0	14	untyped string, 1 code and 0 data uses in the original; 1 of 1 uses agree
 006ff950	33	33	.rdata	Fog	s__s__04d__02d__02d__02d__02d__02d_006ff950			strlit	use	string	MATCH		-1	0	33	untyped string, 1 code and 0 data uses in the original; 1 of 1 uses agree
@@ -6928,10 +6928,10 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 0072da0c	60	60	.data	Global	gaLanguageNames_0072da0c	?gaLanguageNames_0072da0c@@3PAPADA	Source/globals/globals	data	name	char *[15]	MATCH		-1	0	60	
 0072da48	24	24	.data	D2gfx	D2GFXRenderedData	?D2GFXRenderedData@@3UD2GfxSettingsStrc@@A	Source/D2gfx/Src/D2GFX	data	name	D2GfxSettingsStrc	MATCH		-1	0	24	
 0072da54	12	24	.data	D2gfx	dwD2GFX_Gamma	_dwD2GFX_Gamma	Source/D2gfx/Src/D2GFX	interior	name	D2GfxSettingsStrc	ZERO	SPLIT,ZERO,VALUE	0	3	0	3 bytes differ; interior label of D2GFXRenderedData +12, emitted as an object of its own; nothing of ours references it
-0072da60	28	28	.data	D2gfx	D2GfxHelperStrc_0072da60	?D2GfxHelperStrc_0072da60@?1??D2GFX_Initialize@D2GFX@D2gfx@@YGHPAUHINSTANCE__@@P6GJPAUHWND__@@IIJ@ZIH@Z@4UD2GfxHelperStrc@@A	Source/D2gfx/Src/D2GFX	data	name	D2GfxHelperStrc	MATCH		-1	0	28	
+0072da60	28	28	.data	D2gfx	D2GfxHelperStrc_0072da60	?D2GfxHelperStrc_0072da60@?1??Init@D2GFX@D2gfx@@YGHPAUHINSTANCE__@@P6GJPAUHWND__@@IIJ@ZIH@Z@4UD2GfxHelperStrc@@A	Source/D2gfx/Src/D2GFX	data	name	D2GfxHelperStrc	MATCH		-1	0	28	
 0072da7c	4	4	.data	D2gfx	bAspect	_bAspect	Source/D2gfx/Src/D2GFX	data	name	BOOL	MATCH		-1	0	4	
-0072da80	28	28	.data	D2gfx	RENDERER_RenderedFunctionsSelector	?RENDERER_RenderedFunctionsSelector@?1??D2GFX_Initialize@D2GFX@D2gfx@@YGHPAUHINSTANCE__@@P6GJPAUHWND__@@IIJ@ZIH@Z@4PAPAUD2RendererFunctionsStrc@@A	Source/D2gfx/Src/D2GFX	data	name	D2RendererFunctionsStrc *[7]	MATCH		-1	0	28	
-0072daa0	4	4	.data	D2gfx	fnCursorVisibilityHook	?fnCursorVisibilityHook@?1??StaticInit_gpszWindowClassName@D2GFX@D2gfx@@YAXXZ@4PADA	Source/D2gfx/Src/D2GFX	data	name	char *	MATCH		-1	0	4	
+0072da80	28	28	.data	D2gfx	RENDERER_RenderedFunctionsSelector	?RENDERER_RenderedFunctionsSelector@?1??Init@D2GFX@D2gfx@@YGHPAUHINSTANCE__@@P6GJPAUHWND__@@IIJ@ZIH@Z@4PAPAUD2RendererFunctionsStrc@@A	Source/D2gfx/Src/D2GFX	data	name	D2RendererFunctionsStrc *[7]	MATCH		-1	0	28	
+0072daa0	4	4	.data	D2gfx	fnCursorVisibilityHook	?fnCursorVisibilityHook@?1??StaticInitGpszWindowClassName@D2GFX@D2gfx@@YAXXZ@4PADA	Source/D2gfx/Src/D2GFX	data	name	char *	MATCH		-1	0	4	
 0072daa8	72	72	.data	Global	?s_Error_1__Diablo_II_is_unable_to_p_0072daa8@@3PADA	?s_Error_1__Diablo_II_is_unable_to_p_0072daa8@@3PADA	Source/globals/globals	noitem	name-address-noitem		MATCH		-1	0	72	
 0072daf0	72	72	.data	Global	?s_Error_1__Diablo_II_is_unable_to_p_0072daf0@@3PADA	?s_Error_1__Diablo_II_is_unable_to_p_0072daf0@@3PADA	Source/globals/globals	noitem	name-address-noitem		MATCH		-1	0	72	
 0072db38	4	4	.data	D2gfx	IsOSCursorVisible	_IsOSCursorVisible	Source/D2gfx/Src/D2GFX	data	name	undefined4	MATCH		-1	0	4	
@@ -6941,7 +6941,7 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 0072db48	60	60	.data	D2gfx	gaGroundTileRowOffsets	?gaGroundTileRowOffsets@D2GFX@D2gfx@@3PAHA	Source/globals/D2gfx	data	name	int[15]	MATCH		-1	0	60	
 0072db84	60	60	.data	D2gfx	gaGroundTileRowWidths	?gaGroundTileRowWidths@D2GFX@D2gfx@@3PAHA	Source/globals/D2gfx	data	name	int[15]	MATCH		-1	0	60	
 0072dbc0	60	60	.data	D2gfx	gaGroundTileSrcPointers	?gaGroundTileSrcPointers@D2GFX@D2gfx@@3PAHA	Source/globals/D2gfx	data	name	int[15]	MATCH		-1	0	60	
-0072dbfc	4	4	.data	D2gfx	fnFillYTableCookie	?fnFillYTableCookie@?1??fpFillYBufferTable@D2gfx@@YIXPAXHHH@Z@4IA	Source/D2gfx/D2GfxHelperStrc	data	name	undefined4	MATCH		-1	0	4	
+0072dbfc	4	4	.data	D2gfx	fnFillYTableCookie	?fnFillYTableCookie@?1??FillYBufferTable@D2gfx@@YIXPAXHHH@Z@4IA	Source/D2gfx/D2GfxHelperStrc	data	name	undefined4	MATCH		-1	0	4	
 0072dc3c	4	4	.data	D2Win	gbCursorVisible	_gbCursorVisible	Source/D2Win/Src/D2WinMain	data	name	undefined4	MATCH		-1	0	4	
 0072dc40	4	4	.data	D2Win	gnScreenshotSequenceIndex	?gnScreenshotSequenceIndex@?1??D2WIN_SaveScreenshotToFile@D2WinMain@Src@D2Win@@YGXPAEPBDHH@Z@4IA	Source/D2Win/Src/D2WinMain	data	name	undefined4	MATCH		-1	0	4	
 0072dc44	4	4	.data	D2Win	gbWindowIsActive	_gbWindowIsActive	Source/D2Win/Src/D2WinMain	data	name	undefined4	MATCH		-1	0	4	
@@ -6968,16 +6968,16 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 0072ef68	104	104	.data	D2Win	gaCompWeaponClassCodeMap	_gaCompWeaponClassCodeMap	Source/D2Win/Src/D2Comp	data	name	int[26]	MATCH		-1	0	104	
 0072efd0	4	4	.data	D2Win	gnCompWeaponClassCodeMapCount	_gnCompWeaponClassCodeMapCount	Source/D2Win/Src/D2Comp	data	name	uint	MATCH		-1	0	4	
 0072f178	216	216	.data	D2Glide	GlideFunctionTable	?GlideFunctionTable@Glide@Renderer@D2Glide@@3UD2RendererFunctionsStrc@@A	Source/globals/D2Glide	data	name	D2RendererFunctionsStrc	MATCH		-1	0	216	
-0072f250	4	4	.data	D2Glide	gnGlideRendererInitialized	?gnGlideRendererInitialized@?1??RENDERER_GLIDE_InitWindow@Glide@Renderer@D2Glide@@YAHHPAUHWND__@@@Z@4IA	Source/D2Glide/Src/glCore	data	name	undefined4	MATCH		-1	0	4	
+0072f250	4	4	.data	D2Glide	gnGlideRendererInitialized	?gnGlideRendererInitialized@?1??sInitWindow@Glide@Renderer@D2Glide@@YAHHPAUHWND__@@@Z@4IA	Source/D2Glide/Src/glCore	data	name	undefined4	MATCH		-1	0	4	
 0072f254	4	4	.data	D2Glide	gnGlideTextureMode	?gnGlideTextureMode@@3IA	Source/D2Glide/Renderer/Glide	data	name	undefined4	MATCH		-1	0	4	
-0072f258	16	16	.data	D2Glide	gnGlideCacheSizeB	?gnGlideCacheSizeB@?1??RENDERER_GLIDE_CalculateTextureSize@Glide@Renderer@D2Glide@@YAXPAUGlideTexInfoStrc@@@Z@4PAHA	Source/D2Glide/Src/glSprite	data	name	int[4]	MATCH		-1	0	16	
-0072f268	16	16	.data	D2Glide	gnGlideCacheSizeA	?gnGlideCacheSizeA@?1??RENDERER_GLIDE_CalculateTextureSize@Glide@Renderer@D2Glide@@YAXPAUGlideTexInfoStrc@@@Z@4PAHA	Source/D2Glide/Src/glSprite	data	name	int[4]	MATCH		-1	0	16	
+0072f258	16	16	.data	D2Glide	gnGlideCacheSizeB	?gnGlideCacheSizeB@?1??sCalcTextureSize@Glide@Renderer@D2Glide@@YAXPAUGlideTexInfoStrc@@@Z@4PAHA	Source/D2Glide/Src/glSprite	data	name	int[4]	MATCH		-1	0	16	
+0072f268	16	16	.data	D2Glide	gnGlideCacheSizeA	?gnGlideCacheSizeA@?1??sCalcTextureSize@Glide@Renderer@D2Glide@@YAXPAUGlideTexInfoStrc@@@Z@4PAHA	Source/D2Glide/Src/glSprite	data	name	int[4]	MATCH		-1	0	16	
 0072f278	56	56	.data	D2Glide	gaPerspectiveImageSizeTable	?gaPerspectiveImageSizeTable@@3PAHA	Source/D2Glide/Renderer/Glide	data	name	int[14]	MATCH		-1	0	56	
-0072f2b0	4	4	.data	D2Glide	gnGlideDebugFontTextureHandle	?gnGlideDebugFontTextureHandle@?1??RENDERER_GLIDE_GenerateDebugFont@Glide@Renderer@D2Glide@@YGXXZ@4IA	Source/D2Glide/Src/glDebugFont	data	name	undefined4	MATCH		-1	0	4	
+0072f2b0	4	4	.data	D2Glide	gnGlideDebugFontTextureHandle	?gnGlideDebugFontTextureHandle@?1??GenerateDebugFont@Glide@Renderer@D2Glide@@YGXXZ@4IA	Source/D2Glide/Src/glDebugFont	data	name	undefined4	MATCH		-1	0	4	
 0072f2b4	20	20	.data	D2Glide	gTexInfoDebugFontGlide	?gTexInfoDebugFontGlide@@3UGrTexInfo@@A	Source/D2Glide/Renderer/Glide	data	name	GrTexInfo	MATCH		-1	0	20	
-0072f2c8	32	32	.data	D2Glide	gnGlideRadialLightPtr2	?gnGlideRadialLightPtr2@?1??RENDERER_GLIDE_DrawLightRadialPoints@Glide@Renderer@D2Glide@@YAXHIH@Z@4PAHA	Source/D2Glide/Renderer/Glide	data	name	int[8]	MATCH		-1	0	32	
-0072f2e8	32	32	.data	D2Glide	gnGlideRadialLightPtr	?gnGlideRadialLightPtr@?1??RENDERER_GLIDE_DrawLightRadialPoints@Glide@Renderer@D2Glide@@YAXHIH@Z@4PAHA	Source/D2Glide/Renderer/Glide	data	name	int[8]	MATCH		-1	0	32	
-0072f308	72	72	.data	D2Glide	gColorDebugGradientGlide	?gColorDebugGradientGlide@?1??RENDERER_GLIDE_DrawLightGradient@Glide@Renderer@D2Glide@@YGXXZ@4PAIA	Source/D2Glide/Renderer/Glide	data	name	uint32_t[18]	MATCH		-1	0	72	
+0072f2c8	32	32	.data	D2Glide	gnGlideRadialLightPtr2	?gnGlideRadialLightPtr2@?1??sDrawLightRadialPoints@Glide@Renderer@D2Glide@@YAXHIH@Z@4PAHA	Source/D2Glide/Renderer/Glide	data	name	int[8]	MATCH		-1	0	32	
+0072f2e8	32	32	.data	D2Glide	gnGlideRadialLightPtr	?gnGlideRadialLightPtr@?1??sDrawLightRadialPoints@Glide@Renderer@D2Glide@@YAXHIH@Z@4PAHA	Source/D2Glide/Renderer/Glide	data	name	int[8]	MATCH		-1	0	32	
+0072f308	72	72	.data	D2Glide	gColorDebugGradientGlide	?gColorDebugGradientGlide@?1??DrawLightGradient@Glide@Renderer@D2Glide@@YGXXZ@4PAIA	Source/D2Glide/Renderer/Glide	data	name	uint32_t[18]	MATCH		-1	0	72	
 0072f350	40	40	.data	D2Glide	gapGlideStripVertexPtrsA	_gapGlideStripVertexPtrsA	Source/D2Glide/Renderer/Glide	data	name	void *[10]	MATCH		-1	0	40	
 0072f378	40	40	.data	D2Glide	gapGlideStripVertexPtrsB	_gapGlideStripVertexPtrsB	Source/D2Glide/Renderer/Glide	data	name	void *[10]	MATCH		-1	0	40	
 0072f3a0	720	720	.data	D2Glide	gaGlideWallCornerTable	_gaGlideWallCornerTable	Source/D2Glide/Renderer/Glide	data	name	D2GlideWallCornerStrc[60]	MATCH		-1	0	720	
@@ -6987,12 +6987,12 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 0072f6a8	20	20	.data	D2Glide	g_GrTexInfoGlBlocks	_g_GrTexInfoGlBlocks	Source/D2Glide/Src/glBlocks	data	name	GrTexInfo	MATCH		-1	0	20	
 0072f6bc	20	20	.data	D2Glide	gTexInfoGlideSurfaceBlocks	_gTexInfoGlideSurfaceBlocks	Source/D2Glide/Src/glBlocks	data	name	GrTexInfo	MATCH		-1	0	20	
 0072f6d0	216	216	.data	D2DDraw	DirectDrawFunctionTable	?DirectDrawFunctionTable@DirectDraw@Renderer@D2DDraw@@3UD2RendererFunctionsStrc@@A	Source/globals/D2DDraw	data	name	D2RendererFunctionsStrc	MATCH		-1	0	216	
-0072f7a8	16	16	.data	D2DDraw	gdwDirectDrawPaletteSizes	?gdwDirectDrawPaletteSizes@?1??InternalOpenWindow@DirectDraw@Renderer@D2DDraw@@YAHH@Z@4PAIA	Source/D2DDraw/Renderer/DirectDraw	data	name	uint[4]	MATCH		-1	0	16	
-0072f7b8	16	16	.data	D2DDraw	gdwDirectDrawSurfaceWidths	?gdwDirectDrawSurfaceWidths@?1??InternalOpenWindow@DirectDraw@Renderer@D2DDraw@@YAHH@Z@4PAIA	Source/D2DDraw/Renderer/DirectDraw	data	name	uint[4]	MATCH		-1	0	16	
+0072f7a8	16	16	.data	D2DDraw	gdwDirectDrawPaletteSizes	?gdwDirectDrawPaletteSizes@?1??sInternalOpenWindow@DirectDraw@Renderer@D2DDraw@@YAHH@Z@4PAIA	Source/D2DDraw/Renderer/DirectDraw	data	name	uint[4]	MATCH		-1	0	16	
+0072f7b8	16	16	.data	D2DDraw	gdwDirectDrawSurfaceWidths	?gdwDirectDrawSurfaceWidths@?1??sInternalOpenWindow@DirectDraw@Renderer@D2DDraw@@YAHH@Z@4PAIA	Source/D2DDraw/Renderer/DirectDraw	data	name	uint[4]	MATCH		-1	0	16	
 0072f7c8	4	4	.data	D2DDraw	gnDirectDrawPaletteSize	?gnDirectDrawPaletteSize@@3HA	Source/D2DDraw/Renderer/DirectDraw	data	name	int	MATCH		-1	0	4	
 0072f7cc	4	4	.data	D2DDraw	gnDirectDrawGamma	?gnDirectDrawGamma@@3IA	Source/D2DDraw/Renderer/DirectDraw	data	name	undefined4	MATCH		-1	0	4	
-0072f7d0	32	32	.data	D2DDraw	gdwDirectDrawSurfaceHeights	?gdwDirectDrawSurfaceHeights@?1??RENDERER_DIRECTDRAW_GetPalettePointer@DirectDraw@Renderer@D2DDraw@@YIPAEHPAI@Z@4PAIA	Source/D2DDraw/Src/ddSprite	data	name	uint[8]	MATCH		-1	0	32	
-0072f7f0	4	4	.data	D2DDraw	gnD2ddDebugFontTextColor	?gnD2ddDebugFontTextColor@?1??D2ddDebugFont_Alloc@DirectDraw@Renderer@D2DDraw@@YGXXZ@4IA	Source/D2DDraw/Renderer/DirectDraw	data	name	undefined4	MATCH		-1	0	4	
+0072f7d0	32	32	.data	D2DDraw	gdwDirectDrawSurfaceHeights	?gdwDirectDrawSurfaceHeights@?1??GetPalettePointer@DirectDraw@Renderer@D2DDraw@@YIPAEHPAI@Z@4PAIA	Source/D2DDraw/Src/ddSprite	data	name	uint[8]	MATCH		-1	0	32	
+0072f7f0	4	4	.data	D2DDraw	gnD2ddDebugFontTextColor	?gnD2ddDebugFontTextColor@?1??D2ddDebugFontAlloc@DirectDraw@Renderer@D2DDraw@@YGXXZ@4IA	Source/D2DDraw/Renderer/DirectDraw	data	name	undefined4	MATCH		-1	0	4	
 0072f830	4	4	.data	D2Sound	gnSoundHardwareAcceleration	_gnSoundHardwareAcceleration	Source/D2Sound/D2SoundRoot	data	name	undefined4	MATCH		-1	0	4	
 0072f878	64	64	.data	D2Sound	gAmbientSoundTable	?gAmbientSoundTable@D2SoundFast@Src@D2Sound@@3PAUD2AmbientSoundEntryStrc@123@A	Source/D2Sound/Src/D2SoundFast	data	name	int[16]	MATCH		-1	0	64	
 0072f8b8	64	64	.data	D2Sound	gaAmbientSoundEntryTable	?gaAmbientSoundEntryTable@D2SoundFast@Src@D2Sound@@3PAUD2AmbientSoundEntryStrc@123@A	Source/D2Sound/Src/D2SoundFast	data	name	int[16]	MATCH		-1	0	64	
@@ -7403,15 +7403,15 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 0074bc60	512	512	.data	Storm	gaPKWARE_DistCodeTable	?gaPKWARE_DistCodeTable@?1??implode@1PKWARE@_3rdparty@Storm@@YAIP6AIPAXPAI0@ZP6AX010@ZPAUTCmpStruct@@011@Z@4PAFA	Source/Storm/3rdparty/PKWARE/implode	data	name	short[256]	MATCH		-1	0	512	
 0074be60	196	196	.data	Global	?s_PKWARE_Data_Compression_Library_f_0074be60@@3PADA	?s_PKWARE_Data_Compression_Library_f_0074be60@@3PADA	Source/globals/globals	noitem	name-address-noitem		MATCH		-1	0	196	
 0074bf28	216	216	.data	D2Direct3D	Direct3DFunctionTable	?Direct3DFunctionTable@Renderer@D2Direct3D@@3UD2RendererFunctionsStrc@@A	Source/globals/D2Direct3D	data	name	D2RendererFunctionsStrc	MATCH		-1	0	216	
-0074c000	4	4	.data	D2Direct3D	gnD3DEnumDisplayModeCacheWidth	?gnD3DEnumDisplayModeCacheWidth@?1??RENDERER_D3D_EnumDisplayModeCallback@Renderer@D2Direct3D@@YGJPAHPAUD2D3DDeviceSlotStrc@@@Z@4IA	Source/D2Direct3D/Renderer/Direct3D	data	name	undefined4	MATCH		-1	0	4	
-0074c004	4	4	.data	D2Direct3D	gnD3DEnumDisplayModeCacheHeight	?gnD3DEnumDisplayModeCacheHeight@?1??RENDERER_D3D_EnumDisplayModeCallback@Renderer@D2Direct3D@@YGJPAHPAUD2D3DDeviceSlotStrc@@@Z@4IA	Source/D2Direct3D/Renderer/Direct3D	data	name	undefined4	MATCH		-1	0	4	
-0074c010	4	4	.data	D2Direct3D	gnD3DEnumDisplayModeCacheFormat	?gnD3DEnumDisplayModeCacheFormat@?1??RENDERER_D3D_EnumDisplayModeCallback@Renderer@D2Direct3D@@YGJPAHPAUD2D3DDeviceSlotStrc@@@Z@4IA	Source/D2Direct3D/Renderer/Direct3D	data	name	undefined4	MATCH		-1	0	4	
-0074c014	4	4	.data	D2Direct3D	gnD3DEnumDisplayModeCacheRefreshRate	?gnD3DEnumDisplayModeCacheRefreshRate@?1??RENDERER_D3D_EnumDisplayModeCallback@Renderer@D2Direct3D@@YGJPAHPAUD2D3DDeviceSlotStrc@@@Z@4IA	Source/D2Direct3D/Renderer/Direct3D	data	name	undefined4	MATCH		-1	0	4	
+0074c000	4	4	.data	D2Direct3D	gnD3DEnumDisplayModeCacheWidth	?gnD3DEnumDisplayModeCacheWidth@?1??EnumDisplayModeCallback@Renderer@D2Direct3D@@YGJPAHPAUD2D3DDeviceSlotStrc@@@Z@4IA	Source/D2Direct3D/Renderer/Direct3D	data	name	undefined4	MATCH		-1	0	4	
+0074c004	4	4	.data	D2Direct3D	gnD3DEnumDisplayModeCacheHeight	?gnD3DEnumDisplayModeCacheHeight@?1??EnumDisplayModeCallback@Renderer@D2Direct3D@@YGJPAHPAUD2D3DDeviceSlotStrc@@@Z@4IA	Source/D2Direct3D/Renderer/Direct3D	data	name	undefined4	MATCH		-1	0	4	
+0074c010	4	4	.data	D2Direct3D	gnD3DEnumDisplayModeCacheFormat	?gnD3DEnumDisplayModeCacheFormat@?1??EnumDisplayModeCallback@Renderer@D2Direct3D@@YGJPAHPAUD2D3DDeviceSlotStrc@@@Z@4IA	Source/D2Direct3D/Renderer/Direct3D	data	name	undefined4	MATCH		-1	0	4	
+0074c014	4	4	.data	D2Direct3D	gnD3DEnumDisplayModeCacheRefreshRate	?gnD3DEnumDisplayModeCacheRefreshRate@?1??EnumDisplayModeCallback@Renderer@D2Direct3D@@YGJPAHPAUD2D3DDeviceSlotStrc@@@Z@4IA	Source/D2Direct3D/Renderer/Direct3D	data	name	undefined4	MATCH		-1	0	4	
 0074c020	4	4	.data	D2Direct3D	BOOL_0074c020	_BOOL_0074c020	Source/D2Direct3D/Renderer/Direct3D	data	name	BOOL	MATCH		-1	0	4	
 0074c024	32	32	.data	D2Direct3D	gsD3DTextureDescTemplate	?gsD3DTextureDescTemplate@@3PAIA	Source/D2Direct3D/Renderer/Direct3D	data	name	uint[8]	MATCH		-1	0	32	
 0074c044	24	24	.data	Global	?s_Enumeration_Class_0074c044@@3PADA	?s_Enumeration_Class_0074c044@@3PADA	Source/globals/globals	noitem	name-address-noitem		VALUE	VALUE	20	4	20	4 bytes differ; referenced by our code
 0074c058	24	24	.data	Global	?s_Direct3D_Enumeration_0074c058@@3PADA	?s_Direct3D_Enumeration_0074c058@@3PADA	Source/globals/globals	noitem	name-address-noitem		MATCH		-1	0	24	
-0074c0cc	4	4	.data	D2Direct3D	gnD3DFontTextColor	?gnD3DFontTextColor@?1??RENDERER_D3D_CreateFontTextures@Renderer@D2Direct3D@@YGXXZ@4IA	Source/D2Direct3D/Src/d3dEngine	data	name	undefined4	MATCH		-1	0	4	
+0074c0cc	4	4	.data	D2Direct3D	gnD3DFontTextColor	?gnD3DFontTextColor@?1??CreateFontTextures@Renderer@D2Direct3D@@YGXXZ@4IA	Source/D2Direct3D/Src/d3dEngine	data	name	undefined4	MATCH		-1	0	4	
 0074c0d0	44	48	.data	D2Direct3D	gaD3DPerspectiveStripIndices	_gaD3DPerspectiveStripIndices	Source/D2Direct3D/Src/d3dWall	data	name	uint16_t[22]	MATCH		-1	0	44	
 0074c100	720	720	.data	D2Direct3D	gaD3DWallCornerTable	_gaD3DWallCornerTable	Source/D2Direct3D/Src/d3dWall	data	name	D2D3DTileCornerStrc[60]	MATCH		-1	0	720	
 0074c3d0	8	8	.data	D2Direct3D	gdwRendererMode	?gdwRendererMode@?1??DrawGroundTile@Renderer@D2Direct3D@@YIXPAUD2TileLibraryEntryStrc@@PAUD2GfxLightExStrc@@HHHHIHPAX@Z@4PAGA	Source/D2Direct3D/Src/d3dWall	data	name	ushort[4]	MATCH		-1	0	8	
@@ -7425,7 +7425,7 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 0074c48c	12	12	.data	Storm	gStormCmdListHeadBackslash	?gStormCmdListHeadBackslash@@3UStormLinkedListStrc@@A	Source/Storm/Source/SCMD	data	name	StormLinkedListStrc	MATCH		-1	0	12	
 0074c498	12	12	.data	Storm	gStormCmdListHeadSlash	?gStormCmdListHeadSlash@@3UStormLinkedListStrc@@A	Source/Storm/Source/SCMD	data	name	StormLinkedListStrc	MATCH		-1	0	12	
 0074c4a8	216	216	.data	D2Gdi	WindowedFunctionTable	?WindowedFunctionTable@Windowed@Renderer@D2Gdi@@3UD2RendererFunctionsStrc@@A	Source/globals/D2Gdi	data	name	D2RendererFunctionsStrc	MATCH		-1	0	216	
-0074c5a0	32	32	.data	D2Gdi	gdwWindowedRendererState	?gdwWindowedRendererState@?1??RENDERER_WINDOWED_GetPalettePointer@Windowed@Renderer@D2Gdi@@YIPAEHPAI@Z@4PAIA	Source/D2Gdi/Src/gdiSprite	data	name	uint[8]	MATCH		-1	0	32	
+0074c5a0	32	32	.data	D2Gdi	gdwWindowedRendererState	?gdwWindowedRendererState@?1??GetPalettePointer@Windowed@Renderer@D2Gdi@@YIPAEHPAI@Z@4PAIA	Source/D2Gdi/Src/gdiSprite	data	name	uint[8]	MATCH		-1	0	32	
 0074c5c0	4	4	.data	D2Gdi	gGlideDebugCharGfxHandle	?gGlideDebugCharGfxHandle@?1??DrawString@Windowed@Renderer@D2Gdi@@YIXHHPAD0@Z@4IA	Source/D2Gdi/Renderer/Windowed	data	name	undefined4	MATCH		-1	0	4	
 0074c5c8	256	256	.data	D2Hell	gaCharTypeFlags	?gaCharTypeFlags@?1??FOG_ParseFieldValue@D2Hell@@YIIPADPAPADPAH@Z@4PAEA	Source/D2Hell/D2HellRoot	data	name	uint8_t[256]	MATCH		-1	0	256	
 0074c6f0	4	4	.data	Fog	ghCurrentProcessHandle	_ghCurrentProcessHandle	Source/Fog/Debug	data	name	HANDLE	MATCH		-1	0	4	
@@ -8455,7 +8455,7 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 007bb39c	4	4	.bss	D2Client	gnFPSFrameCounterAccum	?gnFPSFrameCounterAccum@?1??DRAW_UI_FPSStats@Rendering@GAME@D2Client@@YGXXZ@4HA	Source/D2Client/Game/Rendering	data	name	int	MATCH		-1	0	4	
 007bb3a0	4	4	.bss	D2Client	gdwFPSStatsStartTick	?gdwFPSStatsStartTick@?1??DRAW_UI_FPSStats@Rendering@GAME@D2Client@@YGXXZ@4IA	Source/D2Client/Game/Rendering	data	name	undefined4	MATCH		-1	0	4	
 007bb3a4	4	4	.bss	D2Client	gbFPSStatsEnabled	_gbFPSStatsEnabled	Source/D2Client/Game/Rendering	data	name	undefined4	MATCH		-1	0	4	
-007bb3a8	4	4	.bss	D2gfx	gnCurrentEngineFlags	?gnCurrentEngineFlags@?1??RENDERING_ToggleCurrentEngineFlags@D2GFX@D2gfx@@YGXXZ@4IA	Source/D2gfx/Src/D2GFX	data	name	undefined4	MATCH		-1	0	4	
+007bb3a8	4	4	.bss	D2gfx	gnCurrentEngineFlags	?gnCurrentEngineFlags@?1??RenderingToggleCurrentEngineFlags@D2GFX@D2gfx@@YGXXZ@4IA	Source/D2gfx/Src/D2GFX	data	name	undefined4	MATCH		-1	0	4	
 007bb3ac	4	4	.bss	D2Client	gbHideExtendedFPSStats	_gbHideExtendedFPSStats	Source/D2Client/Game/Rendering	data	name	undefined4	MATCH		-1	0	4	
 007bb3b0	4	4	.bss	D2Client	gdwLastPingSentTick	?gdwLastPingSentTick@?1??NET_D2GS_CLIENT_Send_0x6D_PING@Msg@GAME@D2Client@@YGXXZ@4IA	Source/D2Client/Game/Msg	data	name	uint	MATCH		-1	0	4	
 007bb3b4	4	4	.bss	D2Client	gnLoadingProgressRatio	_gnLoadingProgressRatio	Source/D2Client/Game/Msg	data	name	undefined4	MATCH		-1	0	4	
@@ -8966,7 +8966,7 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 007c8ca0	4	4	.bss	D2Client	gnCachedClassSkillResult	?gnCachedClassSkillResult@?1??SKILLDESC_HasAnyClassSkill@SkillDesc@UI@D2Client@@YGHPAUD2UnitStrc@@@Z@4IA	Source/D2Client/UI/SkillDesc	data	name	undefined4	MATCH		-1	0	4	
 007c8ca4	1	1	.bss	D2Client	gbSkillDescDamageFontAdjusted	?gbSkillDescDamageFontAdjusted@?1??DRAW_UI_STAT_Damage@SkillDesc@UI@D2Client@@YIXPAUD2UnitStrc@@@Z@4EA	Source/D2Client/UI/SkillDesc	data	name	undefined1	MATCH		-1	0	1	
 007c8ca8	4	4	.bss	D2gfx	hInstance	_ghD2GFXInstance	Source/D2gfx/Src/D2GFX	data	datamap	HINSTANCE	MATCH		-1	0	4	
-007c8cac	4	4	.bss	D2gfx	gpfnWndProc	?gpfnWndProc@?1??D2GFX_Initialize@D2GFX@D2gfx@@YGHPAUHINSTANCE__@@P6GJPAUHWND__@@IIJ@ZIH@Z@4P6GJ1IIJ@ZA	Source/D2gfx/Src/D2GFX	data	name	WNDPROC	MATCH		-1	0	4	
+007c8cac	4	4	.bss	D2gfx	gpfnWndProc	?gpfnWndProc@?1??Init@D2GFX@D2gfx@@YGHPAUHINSTANCE__@@P6GJPAUHWND__@@IIJ@ZIH@Z@4P6GJ1IIJ@ZA	Source/D2gfx/Src/D2GFX	data	name	WNDPROC	MATCH		-1	0	4	
 007c8cb0	4	4	.bss	D2gfx	eRendererMode	?eRendererMode@D2GFX@D2gfx@@3IA	Source/D2gfx/Src/D2GFX	data	name	eD2RendererMode	MATCH		-1	0	4	
 007c8cb4	4	4	.bss	D2gfx	bD2GFX_Windowed	?bD2GFX_Windowed@@3HA	Source/D2gfx/Src/D2GFX	data	name	BOOL	MATCH		-1	0	4	
 007c8cb8	4	4	.bss	D2gfx	nResolutionMode	?gnD2GFXResolutionMode@@3IA	Source/D2gfx/Src/D2GFX	data	datamap	undefined4	MATCH		-1	0	4	
@@ -8990,15 +8990,15 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 007c9278	192	192	.bss	D2gfx	gaD2GFXWindowPlacements	_gaD2GFXWindowPlacements	Source/D2gfx/Src/D2GFX	data	name	D2GFXWindowPlacementStrc[4]	MATCH		-1	0	192	
 007c9338	4	4	.bss	D2gfx	ghWndMain	_ghWndMain	Source/D2gfx/Src/D2GFX	data	name	undefined4	MATCH		-1	0	4	
 007c933c	4	4	.bss	D2gfx	D2GFX_EndCutSceneCurrentState	_D2GFX_EndCutSceneCurrentState	Source/D2gfx/Src/D2GFX	data	name	undefined4	MATCH		-1	0	4	
-007c9340	4	4	.bss	D2gfx	D2GFX_EndCutScene	?D2GFX_EndCutScene@@3IA	Source/D2gfx/Src/D2GFX	data	name	undefined4	MATCH		-1	0	4	
+007c9340	4	4	.bss	D2gfx	EndCutScene2	?EndCutScene2@@3IA	Source/D2gfx/Src/D2GFX	data	name	undefined4	MATCH		-1	0	4	
 007c9344	4	4	.bss	D2gfx	szWindowClassName	_szWindowClassName	Source/D2gfx/Src/D2GFX	data	name	LPCSTR	MATCH		-1	0	4	
 007c9348	4	4	.bss	D2gfx	gpszWindowTitle	_gpszWindowTitle	Source/D2gfx/Src/D2GFX	data	name	LPCSTR	MATCH		-1	0	4	
-007c9350	8	8	.bss	D2gfx	gliPerfCounterStart	?gliPerfCounterStart@?1??D2GFX_CalculateGammaRamp@D2GFX@D2gfx@@YANXZ@4T_LARGE_INTEGER@@A	Source/D2gfx/Src/D2GFX	data	name	LARGE_INTEGER	MATCH		-1	0	8	
-007c9358	4	4	.bss	D2gfx	gbGammaRampInitialized	?gbGammaRampInitialized@?1??D2GFX_CalculateGammaRamp@D2GFX@D2gfx@@YANXZ@4IA	Source/D2gfx/Src/D2GFX	data	name	uint	MATCH		-1	0	4	
-007c9360	8	8	.bss	D2gfx	gdFrameSleepRemainder	?gdFrameSleepRemainder@?1??D2GFX_EndScene@D2GFX@D2gfx@@YGHXZ@4NA	Source/D2gfx/Src/D2GFX	data	name	double	MATCH		-1	0	8	
-007c9368	8	8	.bss	D2gfx	gdFrameStartTime	?gdFrameStartTime@?1??D2GFX_EndScene@D2GFX@D2gfx@@YGHXZ@4NA	Source/D2gfx/Src/D2GFX	data	name	double	MATCH		-1	0	8	
-007c9370	4	4	.bss	D2gfx	gbGammaRampInitialized_b	?gbGammaRampInitialized_b@?1??D2GFX_EndScene@D2GFX@D2gfx@@YGHXZ@4IA	Source/D2gfx/Src/D2GFX	data	name	uint	MATCH		-1	0	4	
-007c9378	1024	1024	.bss	D2gfx	gaPaletteCurrentBuffer	?gaPaletteCurrentBuffer@?1??D2GFX_SetPalette@D2GFX@D2gfx@@YGXPAUtagPALETTEENTRY@@@Z@4PAU4@A	Source/D2gfx/Src/D2GFX	data	name	tagPALETTEENTRY[256]	MATCH		-1	0	1024	
+007c9350	8	8	.bss	D2gfx	gliPerfCounterStart	?gliPerfCounterStart@?1??CalcGammaRamp@D2GFX@D2gfx@@YANXZ@4T_LARGE_INTEGER@@A	Source/D2gfx/Src/D2GFX	data	name	LARGE_INTEGER	MATCH		-1	0	8	
+007c9358	4	4	.bss	D2gfx	gbGammaRampInitialized	?gbGammaRampInitialized@?1??CalcGammaRamp@D2GFX@D2gfx@@YANXZ@4IA	Source/D2gfx/Src/D2GFX	data	name	uint	MATCH		-1	0	4	
+007c9360	8	8	.bss	D2gfx	gdFrameSleepRemainder	?gdFrameSleepRemainder@?1??EndScene@D2GFX@D2gfx@@YGHXZ@4NA	Source/D2gfx/Src/D2GFX	data	name	double	MATCH		-1	0	8	
+007c9368	8	8	.bss	D2gfx	gdFrameStartTime	?gdFrameStartTime@?1??EndScene@D2GFX@D2gfx@@YGHXZ@4NA	Source/D2gfx/Src/D2GFX	data	name	double	MATCH		-1	0	8	
+007c9370	4	4	.bss	D2gfx	gbGammaRampInitialized_b	?gbGammaRampInitialized_b@?1??EndScene@D2GFX@D2gfx@@YGHXZ@4IA	Source/D2gfx/Src/D2GFX	data	name	uint	MATCH		-1	0	4	
+007c9378	1024	1024	.bss	D2gfx	gaPaletteCurrentBuffer	?gaPaletteCurrentBuffer@?1??SetPalette@D2GFX@D2gfx@@YGXPAUtagPALETTEENTRY@@@Z@4PAU4@A	Source/D2gfx/Src/D2GFX	data	name	tagPALETTEENTRY[256]	MATCH		-1	0	1024	
 007c9778	4	4	.bss	D2gfx	nD2GFX_PerspectiveScaleY	_nD2GFX_PerspectiveScaleY	Source/D2gfx/Src/D2GFX	data	name	int	MATCH		-1	0	4	
 007c977c	4	4	.bss	D2gfx	nD2GFX_PerspectiveScaleX	_nD2GFX_PerspectiveScaleX	Source/D2gfx/Src/D2GFX	data	name	int32_t	MATCH		-1	0	4	
 007c9780	4	4	.bss	D2gfx	gnTileInnerClipZMin	?gnTileInnerClipZMin@D2GFX@D2gfx@@3HA	Source/globals/D2gfx	data	name	int	MATCH		-1	0	4	
@@ -9027,11 +9027,11 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 007d2348	12544	12544	.bss	D2gfx	gaPaletteColorLUT	?gaPaletteColorLUT@D2GFX@D2gfx@@3PAY0BAA@EA	Source/D2gfx/D2GfxHelperStrc	data	name	uint8_t[49][256]	MATCH		-1	0	12544	
 007d5448	4	4	.bss	D2gfx	pRenderSurfaceBuffer	_pRenderSurfaceBuffer	Source/D2gfx/D2GfxHelperStrc	data	name	uint8_t *	MATCH		-1	0	4	
 007d544c	4	4	.bss	D2gfx	gRenderBufferPitch	?gRenderBufferPitch@@3HA	Source/D2gfx/D2GfxHelperStrc	data	name	int32_t	MATCH		-1	0	4	
-007d5450	4	4	.bss	D2gfx	gnRenderSurfaceHeight	?gnRenderSurfaceHeight@?1??fpFillYBufferTable@D2gfx@@YIXPAXHHH@Z@4IA	Source/D2gfx/D2GfxHelperStrc	data	name	uint	MATCH		-1	0	4	
-007d5454	4	4	.bss	D2gfx	gnFillYBufferCookie	?gnFillYBufferCookie@?1??fpFillYBufferTable@D2gfx@@YIXPAXHHH@Z@4IA	Source/D2gfx/D2GfxHelperStrc	data	name	undefined4	MATCH		-1	0	4	
+007d5450	4	4	.bss	D2gfx	gnRenderSurfaceHeight	?gnRenderSurfaceHeight@?1??FillYBufferTable@D2gfx@@YIXPAXHHH@Z@4IA	Source/D2gfx/D2GfxHelperStrc	data	name	uint	MATCH		-1	0	4	
+007d5454	4	4	.bss	D2gfx	gnFillYBufferCookie	?gnFillYBufferCookie@?1??FillYBufferTable@D2gfx@@YIXPAXHHH@Z@4IA	Source/D2gfx/D2GfxHelperStrc	data	name	undefined4	MATCH		-1	0	4	
 007d5458	288	288	.bss	D2gfx	gaPaletteBlendEntries	_gaPaletteBlendEntries	Source/D2gfx/Src/D2GFX	data	name	BYTE *[72]	MATCH		-1	0	288	
 007d5578	4	4	.bss	D2gfx	gpPaletteBlendLookupTable	?gpPaletteBlendLookupTable@D2gfx@@3PAPAEA	Source/globals/D2gfx	data	name	BYTE * *	MATCH		-1	0	4	
-007d557c	4	4	.bss	D2gfx	gnLastRenderBufferWidth	?gnLastRenderBufferWidth@?1??fpFillYBufferTable@D2gfx@@YIXPAXHHH@Z@4IA	Source/D2gfx/D2GfxHelperStrc	data	name	undefined4	MATCH		-1	0	4	
+007d557c	4	4	.bss	D2gfx	gnLastRenderBufferWidth	?gnLastRenderBufferWidth@?1??FillYBufferTable@D2gfx@@YIXPAXHHH@Z@4IA	Source/D2gfx/D2GfxHelperStrc	data	name	undefined4	MATCH		-1	0	4	
 007d5580	16	16	.bss	D2Win	gWindowRect	?gWindowRect@?1??D2GFX_SetVideoMode@D2GFX@D2Win@@YGHH@Z@4UtagRECT@@A	Source/D2Win/D2GFX	data	name	RECT	MATCH		-1	0	16	
 007d5590	4	4	.bss	D2Win	D2GFX_eRendererMode	?D2GFX_eRendererMode@D2WinMain@Src@D2Win@@3IA	Source/D2Win/Src/D2WinMain	data	name	eD2RendererMode	MATCH		-1	0	4	
 007d5594	4	4	.bss	D2Win	gpCursorDC6	_gpCursorDC6	Source/D2Win/Src/D2WinMain	data	name	DC6 *	MATCH		-1	0	4	
@@ -9153,31 +9153,31 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 0087eab4	4	4	.bss	D2Glide	GLIDEDLL_grDitherMode@4	?GLIDEDLL_grDitherMode_4@Glide@Renderer@D2Glide@@3P6GXI@ZA	Source/D2Glide/Renderer/Glide	data	datamap	grDitherMode *	MATCH		-1	0	4	
 0087eab8	4	4	.bss	D2Glide	GLIDEDLL_grTexDownloadMipMap@16	?GLIDEDLL_grTexDownloadMipMap_16@Glide@Renderer@D2Glide@@3P6GXIIIPAUGrTexInfo@@@ZA	Source/D2Glide/Renderer/Glide	data	datamap	grTexDownloadMipMap *	MATCH		-1	0	4	
 0087eabc	4	4	.bss	D2Glide	GLIDEDLL_guGammaCorrectionRGB@12	?GLIDEDLL_guGammaCorrectionRGB_12@Glide@Renderer@D2Glide@@3P6GIMMM@ZA	Source/D2Glide/Renderer/Glide	data	datamap	pfnGlideGammaCorrectionRGB *	MATCH		-1	0	4	
-0087eac0	4	4	.bss	D2Glide	GLIDEDLL_grEnable@4	?GLIDEDLL_grEnable_4@?1??RENDERER_GLIDE_LoadLibrarySymbols@Glide@Renderer@D2Glide@@YGHXZ@4P6GXI@ZA	Source/D2Glide/Renderer/Glide	data	datamap	grEnable *	MATCH		-1	0	4	
+0087eac0	4	4	.bss	D2Glide	GLIDEDLL_grEnable@4	?GLIDEDLL_grEnable_4@?1??LoadLibrarySymbols@Glide@Renderer@D2Glide@@YGHXZ@4P6GXI@ZA	Source/D2Glide/Renderer/Glide	data	datamap	grEnable *	MATCH		-1	0	4	
 0087eac4	4	4	.bss	D2Glide	GLIDEDLL_grDrawVertexArrayContiguous@16	?GLIDEDLL_grDrawVertexArrayContiguous_16@@3P6GXIIPAXI@ZA	Source/D2Glide/Renderer/Glide	data	datamap	grDrawVertexArrayContiguous *	MATCH		-1	0	4	
-0087eac8	4	4	.bss	D2Glide	GLIDEDLL_grGetString@4	?GLIDEDLL_grGetString_4@?1??RENDERER_GLIDE_LoadLibrarySymbols@Glide@Renderer@D2Glide@@YGHXZ@4P6GPADI@ZA	Source/D2Glide/Renderer/Glide	data	datamap	grGetString *	MATCH		-1	0	4	
+0087eac8	4	4	.bss	D2Glide	GLIDEDLL_grGetString@4	?GLIDEDLL_grGetString_4@?1??LoadLibrarySymbols@Glide@Renderer@D2Glide@@YGHXZ@4P6GPADI@ZA	Source/D2Glide/Renderer/Glide	data	datamap	grGetString *	MATCH		-1	0	4	
 0087eacc	4	4	.bss	D2Glide	GLIDEDLL_grAlphaBlendFunction@16	?GLIDEDLL_grAlphaBlendFunction_16@@3P6GXIIII@ZA	Source/D2Glide/Renderer/Glide	data	datamap	grAlphaBlendFunction *	MATCH		-1	0	4	
 0087ead0	4	4	.bss	D2Glide	GLIDEDLL_grTexCombine@28	?GLIDEDLL_grTexCombine_28@@3P6GXIIIIIHH@ZA	Source/D2Glide/Renderer/Glide	data	datamap	grTexCombine *	MATCH		-1	0	4	
-0087ead4	4	4	.bss	D2Glide	GLIDEDLL_grTexMipMapMode@12	?GLIDEDLL_grTexMipMapMode_12@?1??RENDERER_GLIDE_LoadLibrarySymbols@Glide@Renderer@D2Glide@@YGHXZ@4P6GXIIH@ZA	Source/D2Glide/Renderer/Glide	data	datamap	grTexMipMapMode *	MATCH		-1	0	4	
+0087ead4	4	4	.bss	D2Glide	GLIDEDLL_grTexMipMapMode@12	?GLIDEDLL_grTexMipMapMode_12@?1??LoadLibrarySymbols@Glide@Renderer@D2Glide@@YGHXZ@4P6GXIIH@ZA	Source/D2Glide/Renderer/Glide	data	datamap	grTexMipMapMode *	MATCH		-1	0	4	
 0087ead8	4	4	.bss	D2Glide	GLIDEDLL_grLfbUnlock@8	?GLIDEDLL_grLfbUnlock_8@Glide@Renderer@D2Glide@@3P6GHII@ZA	Source/D2Glide/Renderer/Glide	data	datamap	grLfbUnlock *	MATCH		-1	0	4	
 0087eadc	4	4	.bss	D2Glide	GLIDEDLL_grLfbLock@24	?GLIDEDLL_grLfbLock_24@Glide@Renderer@D2Glide@@3P6GHIIIIHPAUGrLfbInfo_t@@@ZA	Source/D2Glide/Renderer/Glide	data	datamap	grLfbLock *	MATCH		-1	0	4	
 0087eae0	4	4	.bss	D2Glide	GLIDEDLL_grLoadGammaTable@16	?GLIDEDLL_grLoadGammaTable_16@Glide@Renderer@D2Glide@@3P6GXIPAI00@ZA	Source/D2Glide/Renderer/Glide	data	datamap	grLoadGammaTable *	MATCH		-1	0	4	
 0087eae4	12	12	.bss	D2Glide	gnGlideTextureMemoryMax	?gnGlideTextureMemoryMax@Glide@Renderer@D2Glide@@3PAIA	Source/D2Glide/Src/glCore	data	name	uint[3]	MATCH		-1	0	12	
 0087eaf0	4	4	.bss	D2Glide	GLIDEDLL_grAlphaCombine@20	?GLIDEDLL_grAlphaCombine_20@Glide@Renderer@D2Glide@@3P6GXIIIIH@ZA	Source/D2Glide/Renderer/Glide	data	datamap	grAlphaCombine *	MATCH		-1	0	4	
 0087eaf4	4	4	.bss	D2Glide	GLIDEDLL_grSstWinOpen@28	?GLIDEDLL_grSstWinOpen_28@Glide@Renderer@D2Glide@@3P6GIIIIIIHH@ZA	Source/D2Glide/Renderer/Glide	data	datamap	grSstWinOpen *	MATCH		-1	0	4	
-0087eaf8	4	4	.bss	D2Glide	GLIDEDLL_grDisable@4	?GLIDEDLL_grDisable_4@?1??RENDERER_GLIDE_LoadLibrarySymbols@Glide@Renderer@D2Glide@@YGHXZ@4P6GXI@ZA	Source/D2Glide/Renderer/Glide	data	datamap	grDisable *	MATCH		-1	0	4	
+0087eaf8	4	4	.bss	D2Glide	GLIDEDLL_grDisable@4	?GLIDEDLL_grDisable_4@?1??LoadLibrarySymbols@Glide@Renderer@D2Glide@@YGHXZ@4P6GXI@ZA	Source/D2Glide/Renderer/Glide	data	datamap	grDisable *	MATCH		-1	0	4	
 0087eafc	4	4	.bss	D2Glide	GLIDEDLL_grTexFilterMode@12	?GLIDEDLL_grTexFilterMode_12@@3P6GXIII@ZA	Source/D2Glide/Renderer/Glide	data	datamap	grTexFilterMode *	MATCH		-1	0	4	
-0087eb00	4	4	.bss	D2Glide	GLIDEDLL_grTexTextureMemRequired@8	?GLIDEDLL_grTexTextureMemRequired_8@?1??RENDERER_GLIDE_LoadLibrarySymbols@Glide@Renderer@D2Glide@@YGHXZ@4P6GIIPAUGrTexInfo@@@ZA	Source/D2Glide/Renderer/Glide	data	datamap	grTexTextureMemRequired *	MATCH		-1	0	4	
+0087eb00	4	4	.bss	D2Glide	GLIDEDLL_grTexTextureMemRequired@8	?GLIDEDLL_grTexTextureMemRequired_8@?1??LoadLibrarySymbols@Glide@Renderer@D2Glide@@YGHXZ@4P6GIIPAUGrTexInfo@@@ZA	Source/D2Glide/Renderer/Glide	data	datamap	grTexTextureMemRequired *	MATCH		-1	0	4	
 0087eb04	4	4	.bss	D2Glide	GLIDEDLL_grGlideInit@0	?GLIDEDLL_grGlideInit_0@@3P6GXXZA	Source/D2Glide/Renderer/Glide	data	datamap	grGlideInit *	MATCH		-1	0	4	
-0087eb08	4	4	.bss	D2Glide	GLIDEDLL_grGetProcAddress@4	?GLIDEDLL_grGetProcAddress_4@?1??RENDERER_GLIDE_LoadLibrarySymbols@Glide@Renderer@D2Glide@@YGHXZ@4P6GP6AXXZPAD@ZA	Source/D2Glide/Renderer/Glide	data	datamap	grGetProcAddress *	MATCH		-1	0	4	
-0087eb0c	4	4	.bss	D2Glide	GLIDEDLL_grDrawTriangle@12	?GLIDEDLL_grDrawTriangle_12@?1??RENDERER_GLIDE_LoadLibrarySymbols@Glide@Renderer@D2Glide@@YGHXZ@4P6GXPAX00@ZA	Source/D2Glide/Renderer/Glide	data	datamap	grDrawTriangle *	MATCH		-1	0	4	
-0087eb10	4	4	.bss	D2Glide	GLIDEDLL_grClipWindow@16	?GLIDEDLL_grClipWindow_16@?1??RENDERER_GLIDE_LoadLibrarySymbols@Glide@Renderer@D2Glide@@YGHXZ@4P6GXIIII@ZA	Source/D2Glide/Renderer/Glide	data	datamap	grClipWindow *	MATCH		-1	0	4	
+0087eb08	4	4	.bss	D2Glide	GLIDEDLL_grGetProcAddress@4	?GLIDEDLL_grGetProcAddress_4@?1??LoadLibrarySymbols@Glide@Renderer@D2Glide@@YGHXZ@4P6GP6AXXZPAD@ZA	Source/D2Glide/Renderer/Glide	data	datamap	grGetProcAddress *	MATCH		-1	0	4	
+0087eb0c	4	4	.bss	D2Glide	GLIDEDLL_grDrawTriangle@12	?GLIDEDLL_grDrawTriangle_12@?1??LoadLibrarySymbols@Glide@Renderer@D2Glide@@YGHXZ@4P6GXPAX00@ZA	Source/D2Glide/Renderer/Glide	data	datamap	grDrawTriangle *	MATCH		-1	0	4	
+0087eb10	4	4	.bss	D2Glide	GLIDEDLL_grClipWindow@16	?GLIDEDLL_grClipWindow_16@?1??LoadLibrarySymbols@Glide@Renderer@D2Glide@@YGHXZ@4P6GXIIII@ZA	Source/D2Glide/Renderer/Glide	data	datamap	grClipWindow *	MATCH		-1	0	4	
 0087eb14	4	4	.bss	D2Glide	GLIDEDLL_grFinish@0	?GLIDEDLL_grFinish_0@@3P6GXXZA	Source/D2Glide/Renderer/Glide	data	datamap	grFinish *	MATCH		-1	0	4	
 0087eb18	4	4	.bss	D2Glide	GLIDEDLL_grDrawVertexArray@12	?GLIDEDLL_grDrawVertexArray_12@@3P6GIIIPAX@ZA	Source/D2Glide/Renderer/Glide	data	datamap	pfnGlideDrawVertexArray *	MATCH		-1	0	4	
 0087eb1c	4	4	.bss	D2Glide	GLIDEDLL_grGet@12	?GLIDEDLL_grGet_12@@3P6GIIIPAH@ZA	Source/D2Glide/Renderer/Glide	data	datamap	grGet *	MATCH		-1	0	4	
-0087eb20	4	4	.bss	D2Glide	GLIDEDLL_grDepthBufferMode@4	?GLIDEDLL_grDepthBufferMode_4@?1??RENDERER_GLIDE_LoadLibrarySymbols@Glide@Renderer@D2Glide@@YGHXZ@4P6GXI@ZA	Source/D2Glide/Renderer/Glide	data	datamap	grDepthBufferMode *	MATCH		-1	0	4	
+0087eb20	4	4	.bss	D2Glide	GLIDEDLL_grDepthBufferMode@4	?GLIDEDLL_grDepthBufferMode_4@?1??LoadLibrarySymbols@Glide@Renderer@D2Glide@@YGHXZ@4P6GXI@ZA	Source/D2Glide/Renderer/Glide	data	datamap	grDepthBufferMode *	MATCH		-1	0	4	
 0087eb24	4	4	.bss	D2Glide	GLIDEDLL_grTexMinAddress@4	?GLIDEDLL_grTexMinAddress_4@@3P6GII@ZA	Source/D2Glide/Renderer/Glide	data	datamap	grTexMinAddress *	MATCH		-1	0	4	
-0087eb28	4	4	.bss	D2Glide	GLIDEDLL_grDepthBufferFunction@4	?GLIDEDLL_grDepthBufferFunction_4@?1??RENDERER_GLIDE_LoadLibrarySymbols@Glide@Renderer@D2Glide@@YGHXZ@4P6GXI@ZA	Source/D2Glide/Renderer/Glide	data	datamap	grDepthBufferFunction *	MATCH		-1	0	4	
+0087eb28	4	4	.bss	D2Glide	GLIDEDLL_grDepthBufferFunction@4	?GLIDEDLL_grDepthBufferFunction_4@?1??LoadLibrarySymbols@Glide@Renderer@D2Glide@@YGHXZ@4P6GXI@ZA	Source/D2Glide/Renderer/Glide	data	datamap	grDepthBufferFunction *	MATCH		-1	0	4	
 0087eb2c	4	4	.bss	D2Glide	GLIDEDLL_grColorCombine@20	?GLIDEDLL_grColorCombine_20@Glide@Renderer@D2Glide@@3P6GXIIIIH@ZA	Source/D2Glide/Renderer/Glide	data	datamap	grColorCombine *	MATCH		-1	0	4	
 0087eb30	4	4	.bss	D2Glide	GLIDEDLL_grColorMask@8	?GLIDEDLL_grColorMask_8@Glide@Renderer@D2Glide@@3P6GXHH@ZA	Source/D2Glide/Renderer/Glide	data	datamap	grColorMask *	MATCH		-1	0	4	
 0087eb34	4	4	.bss	D2Glide	GLIDEDLL_grChromakeyValue@4	?GLIDEDLL_grChromakeyValue_4@Glide@Renderer@D2Glide@@3P6GXI@ZA	Source/D2Glide/Renderer/Glide	data	datamap	grChromakeyValue *	MATCH		-1	0	4	
@@ -9197,8 +9197,8 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 0087efa0	4	4	.bss	D2Glide	GLIDEDLL_grConstantColorValue@4	?GLIDEDLL_grConstantColorValue_4@@3P6GXI@ZA	Source/D2Glide/Renderer/Glide	data	datamap	grConstantColorValue *	MATCH		-1	0	4	
 0087efa4	4	4	.bss	D2Glide	_GLIDEDLL_grSstWinClose@4	?_GLIDEDLL_grSstWinClose_4@@3P6GHI@ZA	Source/D2Glide/Renderer/Glide	data	datamap	grSstWinClose *	MATCH		-1	0	4	
 0087efa8	4	4	.bss	D2Glide	lpGLIDE3x_dll	?lpGLIDE3x_dll@@3PAUHINSTANCE__@@A	Source/D2Glide/Renderer/Glide	data	name	HMODULE	MATCH		-1	0	4	
-0087efac	4	4	.bss	D2Glide	gnGlideRefreshRate640	?gnGlideRefreshRate640@?1??RENDERER_GLIDE_InitWindow@Glide@Renderer@D2Glide@@YAHHPAUHWND__@@@Z@4HA	Source/D2Glide/Src/glCore	data	name	int	MATCH		-1	0	4	
-0087efb0	4	4	.bss	D2Glide	gnGlideRefreshRate800	?gnGlideRefreshRate800@?1??RENDERER_GLIDE_InitWindow@Glide@Renderer@D2Glide@@YAHHPAUHWND__@@@Z@4HA	Source/D2Glide/Src/glCore	data	name	int	MATCH		-1	0	4	
+0087efac	4	4	.bss	D2Glide	gnGlideRefreshRate640	?gnGlideRefreshRate640@?1??sInitWindow@Glide@Renderer@D2Glide@@YAHHPAUHWND__@@@Z@4HA	Source/D2Glide/Src/glCore	data	name	int	MATCH		-1	0	4	
+0087efb0	4	4	.bss	D2Glide	gnGlideRefreshRate800	?gnGlideRefreshRate800@?1??sInitWindow@Glide@Renderer@D2Glide@@YAHHPAUHWND__@@@Z@4HA	Source/D2Glide/Src/glCore	data	name	int	MATCH		-1	0	4	
 0087efb4	4	4	.bss	D2Glide	gnGlideTextureMemoryUsed	?gnGlideTextureMemoryUsed@@3HA	Source/D2Glide/Renderer/Glide	data	name	int	MATCH		-1	0	4	
 0087efb8	4	4	.bss	D2Glide	gbGlideIsDebugBuild	?gbGlideIsDebugBuild@@3IA	Source/D2Glide/Renderer/Glide	data	name	undefined4	MATCH		-1	0	4	
 0087efbc	4	4	.bss	D2Glide	gnGlideTextureMemoryMask	?gnGlideTextureMemoryMask@@3HA	Source/D2Glide/Renderer/Glide	data	name	FxI32	MATCH		-1	0	4	
@@ -9223,13 +9223,13 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 008800d8	384	384	.bss	D2Glide	gaGlideDebugFontTexStartAddrs	?gaGlideDebugFontTexStartAddrs@Glide@Renderer@D2Glide@@3PAIA	Source/D2Glide/Renderer/Glide	data	name	uint[96]	MATCH		-1	0	384	
 00880258	112	112	.bss	D2Glide	gaGlideDebugFontVertices	?gaGlideDebugFontVertices@Glide@Renderer@D2Glide@@3PAUD2GlideVertexStrc@@A	Source/D2Glide/Renderer/Glide	data	name	D2GlideVertexStrc[4]	MATCH		-1	0	112	
 008802c8	384	384	.bss	D2Glide	lpBuffer_008802c8	?gaGlideDebugFontCharWidths@Glide@Renderer@D2Glide@@3PAHA	Source/D2Glide/Renderer/Glide	data	datamap	void *32[96]	MATCH		-1	0	384	
-00880448	4	4	.bss	D2Glide	gnGlideDebugFontBkColor	?gnGlideDebugFontBkColor@?1??RENDERER_GLIDE_GenerateDebugFont@Glide@Renderer@D2Glide@@YGXXZ@4KA	Source/D2Glide/Src/glDebugFont	data	name	COLORREF	MATCH		-1	0	4	
+00880448	4	4	.bss	D2Glide	gnGlideDebugFontBkColor	?gnGlideDebugFontBkColor@?1??GenerateDebugFont@Glide@Renderer@D2Glide@@YGXXZ@4KA	Source/D2Glide/Src/glDebugFont	data	name	COLORREF	MATCH		-1	0	4	
 0088044c	4	4	.bss	D2Glide	gpGlideDebugFontTexture	?gpGlideDebugFontTexture@Glide@Renderer@D2Glide@@3PAXA	Source/D2Glide/Renderer/Glide	data	name	void *	MATCH		-1	0	4	
 00880450	4	4	.bss	D2Glide	gnGlideDebugFontTMU	?gnGlideDebugFontTMU@Glide@Renderer@D2Glide@@3IA	Source/D2Glide/Renderer/Glide	data	name	undefined4	MATCH		-1	0	4	
 00880454	4	4	.bss	D2Glide	gpnLightmapRowPointers	?gpnLightmapRowPointers@Glide@Renderer@D2Glide@@3PAPAEA	Source/D2Glide/Renderer/Glide	data	name	uint8_t * *	MATCH		-1	0	4	
 00880458	420	420	.bss	D2Glide	gaGlidePerspectiveVertices	?gaGlidePerspectiveVertices@Glide@Renderer@D2Glide@@3PAUD2GlideVertexStrc@@A	Source/D2Glide/Renderer/Glide	data	name	D2GlideVertexStrc[15]	MATCH		-1	0	420	
 00880600	112	112	.bss	D2Glide	gGlidePerspectiveVertexBuffer	?gGlidePerspectiveVertexBuffer@Glide@Renderer@D2Glide@@3PAUD2GlideVertexStrc@@A	Source/D2Glide/Renderer/Glide	data	name	D2GlideVertexStrc[4]	MATCH		-1	0	112	
-00880670	4	4	.bss	D2Glide	gbGlidePerspectiveTablesInitialized	?gbGlidePerspectiveTablesInitialized@?1??RENDERER_GLIDE_InitPerspectiveTables@Glide@Renderer@D2Glide@@YGXXZ@4IA	Source/D2Glide/Renderer/Glide	data	name	undefined4	MATCH		-1	0	4	
+00880670	4	4	.bss	D2Glide	gbGlidePerspectiveTablesInitialized	?gbGlidePerspectiveTablesInitialized@?1??InitPerspectiveTables@Glide@Renderer@D2Glide@@YGXXZ@4IA	Source/D2Glide/Renderer/Glide	data	name	undefined4	MATCH		-1	0	4	
 00880678	1008	1008	.bss	D2Glide	gaGlideGroundTileVertices	?gaGlideGroundTileVertices@Glide@Renderer@D2Glide@@3PAUD2GlideVertexStrc@@A	Source/D2Glide/Renderer/Glide	data	name	D2GlideVertexStrc[36]	MATCH		-1	0	1008	
 00880a68	240	240	.bss	D2Glide	gapGlideGroundStripVertexPtrs	?gapGlideGroundStripVertexPtrs@Glide@Renderer@D2Glide@@3PAPAXA	Source/D2Glide/Renderer/Glide	data	name	void *[60]	MATCH		-1	0	240	
 00880b58	1	1	.bss	D2Glide	gbGlideGlobalLightGreen	?gbGlideGlobalLightGreen@Glide@Renderer@D2Glide@@3EA	Source/D2Glide/Renderer/Glide	data	name	undefined1	MATCH		-1	0	1	
@@ -9255,15 +9255,15 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 00880c0c	4	4	.bss	D2Glide	gpBinkVideoGlide	_gpBinkVideoGlide	Source/D2Glide/Src/glBlocks	data	name	BINK *	MATCH		-1	0	4	
 00880c14	4	4	.bss	D2Glide	gnGlideBinkSurfaceType	_gnGlideBinkSurfaceType	Source/D2Glide/Src/glBlocks	data	name	undefined4	MATCH		-1	0	4	
 00880c18	4	4	.bss	D2Glide	g_bGlideBinkVideoQuitRequested	_g_bGlideBinkVideoQuitRequested	Source/D2Glide/Src/glBlocks	data	name	undefined4	MATCH		-1	0	4	
-00880c1c	4	4	.bss	D2Glide	gdwGlideBinkClickTimestamp	?gdwGlideBinkClickTimestamp@?1??GLBLOCKS_PlayBinkVideo@glBlocks@D2Glide@@YIXPADHP6GXXZ@Z@4IA	Source/D2Glide/Src/glBlocks	data	name	uint	MATCH		-1	0	4	
+00880c1c	4	4	.bss	D2Glide	gdwGlideBinkClickTimestamp	?gdwGlideBinkClickTimestamp@?1??PlayBinkVideo@glBlocks@D2Glide@@YIXPADHP6GXXZ@Z@4IA	Source/D2Glide/Src/glBlocks	data	name	uint	MATCH		-1	0	4	
 00880c20	288	288	.bss	D2DDraw	gaPaletteTableLocal	?gaPaletteTableLocal@?1??SetPaletteTable@DirectDraw@Renderer@D2DDraw@@YIXPAPAE@Z@4PAPAEA	Source/D2DDraw/Renderer/DirectDraw	data	name	BYTE *[72]	MATCH		-1	0	288	
 00880d40	1024	1024	.bss	D2DDraw	gaPaletteEntries	?gaPaletteEntries@@3PAUtagPALETTEENTRY@@A	Source/D2DDraw/Renderer/DirectDraw	data	name	PALETTEENTRY[256]	MATCH		-1	0	1024	
 00881140	4	4	.bss	D2DDraw	gdwDDrawInitFlags	?gdwDDrawInitFlags@@3IA	Source/D2DDraw/Renderer/DirectDraw	data	name	undefined4	MATCH		-1	0	4	
 00881144	16	16	.bss	D2DDraw	gGlideOpenWindowConfig	?gGlideOpenWindowConfig@@3U_GUID@@A	Source/D2DDraw/Renderer/DirectDraw	data	name	GUID	MATCH		-1	0	16	
-00881154	256	256	.bss	D2DDraw	gszRendererDeviceName	?gszRendererDeviceName@?1??Initialize@DirectDraw@Renderer@D2DDraw@@YIHPAUHINSTANCE__@@@Z@4PADA	Source/D2DDraw/Renderer/DirectDraw	data	name	char[256]	MATCH		-1	0	256	
+00881154	256	256	.bss	D2DDraw	gszRendererDeviceName	?gszRendererDeviceName@?1??Init@DirectDraw@Renderer@D2DDraw@@YIHPAUHINSTANCE__@@@Z@4PADA	Source/D2DDraw/Renderer/DirectDraw	data	name	char[256]	MATCH		-1	0	256	
 00881254	4	4	.bss	D2DDraw	gnDDrawSurfaceWidth	_gnDDrawSurfaceWidth	Source/D2DDraw/Renderer/DirectDraw	data	name	undefined4	MATCH		-1	0	4	
 00881258	4	4	.bss	D2DDraw	gnDDrawDisplayModeIndex	_gnDDrawDisplayModeIndex	Source/D2DDraw/Renderer/DirectDraw	data	name	undefined4	MATCH		-1	0	4	
-0088125c	4	4	.bss	D2DDraw	g_bDDrawGammaInitialized	?g_bDDrawGammaInitialized@?1??Initialize@DirectDraw@Renderer@D2DDraw@@YIHPAUHINSTANCE__@@@Z@4HA	Source/D2DDraw/Renderer/DirectDraw	data	name	int	MATCH		-1	0	4	
+0088125c	4	4	.bss	D2DDraw	g_bDDrawGammaInitialized	?g_bDDrawGammaInitialized@?1??Init@DirectDraw@Renderer@D2DDraw@@YIHPAUHINSTANCE__@@@Z@4HA	Source/D2DDraw/Renderer/DirectDraw	data	name	int	MATCH		-1	0	4	
 00881260	4	4	.bss	D2DDraw	gnDDrawSurfaceHeight	?gnDDrawSurfaceHeight@@3IA	Source/D2DDraw/Renderer/DirectDraw	data	name	undefined4	MATCH		-1	0	4	
 00881264	4	4	.bss	D2DDraw	gbDDrawWindowInitialized	_gbDDrawWindowInitialized	Source/D2DDraw/Renderer/DirectDraw	data	name	undefined4	MATCH		-1	0	4	
 00881268	4	4	.bss	D2DDraw	gbDDrawPaletteSet	_gbDDrawPaletteSet	Source/D2DDraw/Renderer/DirectDraw	data	name	BOOL	MATCH		-1	0	4	
@@ -9280,7 +9280,7 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 008812a0	4	4	.bss	D2DDraw	gnDDrawRenderWidth	?gnDDrawRenderWidth@@3IA	Source/D2DDraw/Src/ddSprite	data	name	undefined4	MATCH		-1	0	4	
 008812a8	384	384	.bss	D2DDraw	gaD2ddDebugFontCharOffsets	_gaD2ddDebugFontCharOffsets	Source/D2DDraw/Renderer/DirectDraw	data	name	uint32_t[96]	MATCH		-1	0	384	
 00881428	384	384	.bss	D2DDraw	lpBuffer_00881428	_gaD2ddDebugFontCharWidths	Source/D2DDraw/Renderer/DirectDraw	data	datamap	void *32[96]	MATCH		-1	0	384	
-008815a8	4	4	.bss	D2DDraw	gnD2ddDebugFontBkColor	?gnD2ddDebugFontBkColor@?1??D2ddDebugFont_Alloc@DirectDraw@Renderer@D2DDraw@@YGXXZ@4KA	Source/D2DDraw/Renderer/DirectDraw	data	name	COLORREF	MATCH		-1	0	4	
+008815a8	4	4	.bss	D2DDraw	gnD2ddDebugFontBkColor	?gnD2ddDebugFontBkColor@?1??D2ddDebugFontAlloc@DirectDraw@Renderer@D2DDraw@@YGXXZ@4KA	Source/D2DDraw/Renderer/DirectDraw	data	name	COLORREF	MATCH		-1	0	4	
 008815ac	4	4	.bss	D2DDraw	gpD2ddDebugFont	_gpD2ddDebugFont	Source/D2DDraw/Renderer/DirectDraw	data	name	D2ddDebugFont *	MATCH		-1	0	4	
 008815b0	256	256	.bss	D2DDraw	gaSmackerPaletteRemap	?gaSmackerPaletteRemap@@3PAEA	Source/D2DDraw/Renderer/DirectDraw	data	name	byte[256]	MATCH		-1	0	256	
 008816b0	4	4	.bss	D2DDraw	gpSmackerImageBuffer	_gpSmackerImageBuffer	Source/D2DDraw/Renderer/DirectDraw	data	name	void *	MATCH		-1	0	4	
@@ -9290,8 +9290,8 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 008816c0	4	4	.bss	D2DDraw	gpBinkVideoDirectDraw	_gpBinkVideoDirectDraw	Source/D2DDraw/Renderer/DirectDraw	data	name	BINK *	MATCH		-1	0	4	
 008816c8	4	4	.bss	D2DDraw	gnBinkDDrawSurfaceType	_gnBinkDDrawSurfaceType	Source/D2DDraw/Renderer/DirectDraw	data	name	undefined4	MATCH		-1	0	4	
 008816cc	4	4	.bss	D2DDraw	g_bBinkDDrawVideoQuitRequested	_g_bBinkDDrawVideoQuitRequested	Source/D2DDraw/Renderer/DirectDraw	data	name	undefined4	MATCH		-1	0	4	
-008816d0	4	4	.bss	D2DDraw	gbBinkDDrawVideoExitRequested	?gbBinkDDrawVideoExitRequested@?1??BINK_PlayVideoFile@DirectDraw@Renderer@D2DDraw@@YIXPADHP6GXXZ@Z@4IA	Source/D2DDraw/Renderer/DirectDraw	data	name	undefined4	MATCH		-1	0	4	
-008816d4	4	4	.bss	D2DDraw	gdwBinkVideoLastClickTick	?gdwBinkVideoLastClickTick@?1??BINK_PlayVideoFile@DirectDraw@Renderer@D2DDraw@@YIXPADHP6GXXZ@Z@4IA	Source/D2DDraw/Renderer/DirectDraw	data	name	uint	MATCH		-1	0	4	
+008816d0	4	4	.bss	D2DDraw	gbBinkDDrawVideoExitRequested	?gbBinkDDrawVideoExitRequested@?1??BinkPlayVideoFile@DirectDraw@Renderer@D2DDraw@@YIXPADHP6GXXZ@Z@4IA	Source/D2DDraw/Renderer/DirectDraw	data	name	undefined4	MATCH		-1	0	4	
+008816d4	4	4	.bss	D2DDraw	gdwBinkVideoLastClickTick	?gdwBinkVideoLastClickTick@?1??BinkPlayVideoFile@DirectDraw@Renderer@D2DDraw@@YIXPADHP6GXXZ@Z@4IA	Source/D2DDraw/Renderer/DirectDraw	data	name	uint	MATCH		-1	0	4	
 008816d8	4	4	.bss	D2Sound	gpDirectSoundEAXInterface	?gpDirectSoundEAXInterface@Sound@D2Sound@@3PAUIKsPropertySet@@A	Source/globals/D2Sound	data	name	IKsPropertySet *	MATCH		-1	0	4	
 008816dc	4	4	.bss	D2Sound	gbSoundInBackground	_gbSoundInBackground	Source/D2Sound/Sound	data	name	BOOL	MATCH		-1	0	4	
 008816e0	96	96	.bss	D2Sound	gDSoundCapsBuffer	?gDSoundCapsBuffer@?1??SOUND_InitDirectSound@Sound@D2Sound@@YGXXZ@4UDSCAPS@@A	Source/D2Sound/Sound	data	name	DSCAPS	MATCH		-1	0	96	
@@ -9648,12 +9648,12 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 0096f3a4	4	4	.bss	D2Direct3D	gnD3DBytesPerPixelDevice0	?gnD3DBytesPerPixelDevice0@?1??Direct3DCallBack@Renderer@D2Direct3D@@YGHPAU_GUID@@PAD1PAX@Z@4HA	Source/D2Direct3D/Renderer/Direct3D	data	name	int	MATCH		-1	0	4	
 0096f3a8	4	4	.bss	D2Direct3D	gnD3DTextureCapFlags	?gnD3DTextureCapFlags@Renderer@D2Direct3D@@3IA	Source/D2Direct3D/Renderer/Direct3D	data	name	uint	MATCH		-1	0	4	
 0096f3ac	16	16	.bss	D2Direct3D	gsD3DAdapterGuid	?gsD3DAdapterGuid@@3U_GUID@@A	Source/D2Direct3D/Renderer/Direct3D	data	name	GUID	MATCH		-1	0	16	
-0096f3bc	264	264	.bss	D2Direct3D	gD3DAdapterInfoBuffer	?gD3DAdapterInfoBuffer@?1??Initialize@Renderer@D2Direct3D@@YIHPAUHINSTANCE__@@@Z@4PAEA	Source/D2Direct3D/Renderer/Direct3D	data	name	byte[264]	MATCH		-1	0	264	
-0096f4c4	4	4	.bss	D2Direct3D	gdwD3DTextureAvailableMemory	?gdwD3DTextureAvailableMemory@?1??RENDERER_D3D_InitializeDevice@Renderer@D2Direct3D@@YGHHPAUHWND__@@@Z@4IA	Source/D2Direct3D/Src/d3dCore	data	name	uint	MATCH		-1	0	4	
-0096f4c8	4	4	.bss	D2Direct3D	bD3DDeviceInitialized	?bD3DDeviceInitialized@?1??RENDERER_D3D_InitializeDevice@Renderer@D2Direct3D@@YGHHPAUHWND__@@@Z@4HA	Source/D2Direct3D/Src/d3dCore	data	name	int	MATCH		-1	0	4	
-0096f4cc	4	4	.bss	D2Direct3D	gdwD3DLocalTextureAvailableMemory	?gdwD3DLocalTextureAvailableMemory@?1??RENDERER_D3D_InitializeDevice@Renderer@D2Direct3D@@YGHHPAUHWND__@@@Z@4IA	Source/D2Direct3D/Src/d3dCore	data	name	uint	MATCH		-1	0	4	
+0096f3bc	264	264	.bss	D2Direct3D	gD3DAdapterInfoBuffer	?gD3DAdapterInfoBuffer@?1??Init@Renderer@D2Direct3D@@YIHPAUHINSTANCE__@@@Z@4PAEA	Source/D2Direct3D/Renderer/Direct3D	data	name	byte[264]	MATCH		-1	0	264	
+0096f4c4	4	4	.bss	D2Direct3D	gdwD3DTextureAvailableMemory	?gdwD3DTextureAvailableMemory@?1??InitDevice@Renderer@D2Direct3D@@YGHHPAUHWND__@@@Z@4IA	Source/D2Direct3D/Src/d3dCore	data	name	uint	MATCH		-1	0	4	
+0096f4c8	4	4	.bss	D2Direct3D	bD3DDeviceInitialized	?bD3DDeviceInitialized@?1??InitDevice@Renderer@D2Direct3D@@YGHHPAUHWND__@@@Z@4HA	Source/D2Direct3D/Src/d3dCore	data	name	int	MATCH		-1	0	4	
+0096f4cc	4	4	.bss	D2Direct3D	gdwD3DLocalTextureAvailableMemory	?gdwD3DLocalTextureAvailableMemory@?1??InitDevice@Renderer@D2Direct3D@@YGHHPAUHWND__@@@Z@4IA	Source/D2Direct3D/Src/d3dCore	data	name	uint	MATCH		-1	0	4	
 0096f4d0	4	4	.bss	D2Direct3D	g_nVideoMemoryTotal	?g_nVideoMemoryTotal@@3IA	Source/D2Direct3D/Renderer/Direct3D	data	name	uint	MATCH		-1	0	4	
-0096f4d4	4	4	.bss	D2Direct3D	gdwD3DAgpTextureAvailableMemory	?gdwD3DAgpTextureAvailableMemory@?1??RENDERER_D3D_InitializeDevice@Renderer@D2Direct3D@@YGHHPAUHWND__@@@Z@4IA	Source/D2Direct3D/Src/d3dCore	data	name	uint	MATCH		-1	0	4	
+0096f4d4	4	4	.bss	D2Direct3D	gdwD3DAgpTextureAvailableMemory	?gdwD3DAgpTextureAvailableMemory@?1??InitDevice@Renderer@D2Direct3D@@YGHHPAUHWND__@@@Z@4IA	Source/D2Direct3D/Src/d3dCore	data	name	uint	MATCH		-1	0	4	
 0096f4d8	4	4	.bss	D2Direct3D	g_nVideoMemoryFree	?g_nVideoMemoryFree@@3IA	Source/D2Direct3D/Renderer/Direct3D	data	name	uint	MATCH		-1	0	4	
 0096f4dc	4	4	.bss	D2Direct3D	gnD3DTextureCacheBlockSize	?gnD3DTextureCacheBlockSize@@3IA	Source/D2Direct3D/Renderer/Direct3D	data	name	uint	MATCH		-1	0	4	
 0096f4e0	1152	1152	.bss	D2Direct3D	gdwD3DDeviceFlags	_gdwD3DDeviceFlags	Source/D2Direct3D/Renderer/Direct3D	data	name	D2D3DDeviceInfoStrc[4]	MATCH		-1	0	1152	
@@ -9676,7 +9676,7 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 00970e64	4	4	.bss	D2Direct3D	g_pDirect3D7	?g_pDirect3D7@@3PAUIDirect3DInterface7@@A	Source/D2Direct3D/Renderer/Direct3D	data	name	IDirect3DInterface7 *	MATCH		-1	0	4	
 00970e68	4	4	.bss	D2Direct3D	g_pD3DSurfaceBackbuffer	?g_pD3DSurfaceBackbuffer@@3PAUIDirectDrawSurface7@@A	Source/D2Direct3D/Renderer/Direct3D	data	name	IDirectDrawSurface7 *	MATCH		-1	0	4	
 00970e6c	4	4	.bss	D2Direct3D	D3DSurfaceSecondary	?D3DSurfaceSecondary@@3PAUIDirectDrawSurface7@@A	Source/D2Direct3D/Renderer/Direct3D	data	name	IDirectDrawSurface7 *	MATCH		-1	0	4	
-00970e70	4	4	.bss	D2Direct3D	g_pD3DSurfacePrimary	?g_pD3DSurfacePrimary@?1??RENDERER_D3D_ReleaseDevice@Renderer@D2Direct3D@@YGXXZ@4PAUIDirectDrawSurface7@@A	Source/D2Direct3D/Renderer/Direct3D	data	name	IDirectDrawSurface7 *	MATCH		-1	0	4	
+00970e70	4	4	.bss	D2Direct3D	g_pD3DSurfacePrimary	?g_pD3DSurfacePrimary@?1??ReleaseDevice@Renderer@D2Direct3D@@YGXXZ@4PAUIDirectDrawSurface7@@A	Source/D2Direct3D/Renderer/Direct3D	data	name	IDirectDrawSurface7 *	MATCH		-1	0	4	
 00970e74	4	4	.bss	D2Direct3D	g_pDDGammaControl	?g_pDDGammaControl@@3PAUIDirectDrawGammaControl@@A	Source/D2Direct3D/Renderer/Direct3D	data	name	IDirectDrawGammaControl *	MATCH		-1	0	4	
 00970e78	4	4	.bss	D2Direct3D	g_pD3DDevice	?g_pD3DDevice@@3PAUIDirect3DDevice@@A	Source/D2Direct3D/Renderer/Direct3D	data	name	IDirect3DDevice *	MATCH		-1	0	4	
 00970e7c	4	4	.bss	D2Direct3D	g_pD3DViewport	?g_pD3DViewport@@3PAUIDirect3DViewport3@@A	Source/D2Direct3D/Renderer/Direct3D	data	name	IDirect3DViewport3 *	MATCH		-1	0	4	
@@ -9684,8 +9684,8 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 00970e84	4	4	.bss	D2Direct3D	ghD3DEnumWindowHandle	_ghD3DEnumWindowHandle	Source/D2Direct3D/Renderer/Direct3D	data	name	HWND	MATCH		-1	0	4	
 00970e88	4	4	.bss	D2Direct3D	gnDirect3DDeviceCount	_gnDirect3DDeviceCount	Source/D2Direct3D/Renderer/Direct3D	data	name	int	MATCH		-1	0	4	
 00970e8c	4	4	.bss	D2Direct3D	g_bPerspectiveMode	?g_bPerspectiveMode@@3IA	Source/D2Direct3D/Renderer/Direct3D	data	name	uint	MATCH		-1	0	4	
-00970eb8	4	4	.bss	D2Direct3D	gpD3DDevice8	?gpD3DDevice8@?1??Initialize@Renderer@D2Direct3D@@YIHPAUHINSTANCE__@@@Z@4IA	Source/D2Direct3D/Renderer/Direct3D	data	name	uint	MATCH		-1	0	4	
-00970ebc	4	4	.bss	D2Direct3D	gnD3DAdapterIndex	?gnD3DAdapterIndex@?1??Initialize@Renderer@D2Direct3D@@YIHPAUHINSTANCE__@@@Z@4IA	Source/D2Direct3D/Renderer/Direct3D	data	name	uint	MATCH		-1	0	4	
+00970eb8	4	4	.bss	D2Direct3D	gpD3DDevice8	?gpD3DDevice8@?1??Init@Renderer@D2Direct3D@@YIHPAUHINSTANCE__@@@Z@4IA	Source/D2Direct3D/Renderer/Direct3D	data	name	uint	MATCH		-1	0	4	
+00970ebc	4	4	.bss	D2Direct3D	gnD3DAdapterIndex	?gnD3DAdapterIndex@?1??Init@Renderer@D2Direct3D@@YIHPAUHINSTANCE__@@@Z@4IA	Source/D2Direct3D/Renderer/Direct3D	data	name	uint	MATCH		-1	0	4	
 00970ec8	108	112	.bss	D2Direct3D	gD3DGenericTextureCache	?gD3DGenericTextureCache@@3UD3DTextureCacheSetStrc@@A	Source/D2Direct3D/Renderer/Direct3D	data	name	D3DTextureCacheSetStrc	MATCH		-1	0	108	
 00970f34	4	4	.bss	D2Direct3D	gpD3DTextureSpritePoolMemory0	_gpD3DTextureSpritePoolMemory0	Source/D2Direct3D/Src/d3dSprite	data	name	uint8_t *	MATCH		-1	0	4	
 00970f38	4	4	.bss	D2Direct3D	gpD3DTextureSpritePoolMemory1	_gpD3DTextureSpritePoolMemory1	Source/D2Direct3D/Src/d3dSprite	data	name	void *	MATCH		-1	0	4	
@@ -9693,7 +9693,7 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 00970f40	4	4	.bss	D2Direct3D	gd3dVertexBufferOffset	_gd3dVertexBufferOffset	Source/D2Direct3D/Src/d3dSprite	data	name	int	MATCH		-1	0	4	
 00970f48	128	128	.bss	D2Direct3D	gD3DFontVertex0	_gD3DFontVertex0	Source/D2Direct3D/Src/d3dEngine	data	name	D2D3DVertexStrc[4]	MATCH		-1	0	128	
 00970fc8	384	384	.bss	D2Direct3D	g_pFontTextureBuffer	_g_pFontTextureBuffer	Source/D2Direct3D/Src/d3dEngine	data	name	int[96]	MATCH		-1	0	384	
-00971148	4	4	.bss	D2Direct3D	gnD3DFontBkColor	?gnD3DFontBkColor@?1??RENDERER_D3D_CreateFontTextures@Renderer@D2Direct3D@@YGXXZ@4KA	Source/D2Direct3D/Src/d3dEngine	data	name	COLORREF	MATCH		-1	0	4	
+00971148	4	4	.bss	D2Direct3D	gnD3DFontBkColor	?gnD3DFontBkColor@?1??CreateFontTextures@Renderer@D2Direct3D@@YGXXZ@4KA	Source/D2Direct3D/Src/d3dEngine	data	name	COLORREF	MATCH		-1	0	4	
 00971150	384	384	.bss	D2Direct3D	g_pFontTextureSurface	?g_pFontTextureSurface@@3PAPAXA	Source/D2Direct3D/Renderer/Direct3D	data	name	void *[96]	MATCH		-1	0	384	
 009712d0	384	384	.bss	D2Direct3D	g_pFontTextureHandle	?g_pFontTextureHandle@@3PAPAXA	Source/D2Direct3D/Renderer/Direct3D	data	name	void *[96]	MATCH		-1	0	384	
 00971450	480	480	.bss	D2Direct3D	gaD3DPerspectiveStripVertices	_gaD3DPerspectiveStripVertices	Source/D2Direct3D/Src/d3dWall	data	name	D2D3DVertexStrc[15]	MATCH		-1	0	480	
@@ -9714,7 +9714,7 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 009897dc	8	8	.bss	D2Direct3D	gpD3DSmackerSystemTexture0	_gpD3DSmackerSystemTexture0	Source/D2Direct3D/Src/d3dSmack	data	name	IDirect3DTexture2 *[2]	MATCH		-1	0	8	
 009897e4	8	8	.bss	D2Direct3D	gpD3DSmackerVideoSurface0	_gpD3DSmackerVideoSurface0	Source/D2Direct3D/Src/d3dSmack	data	name	IDirectDrawSurface7 *[2]	MATCH		-1	0	8	
 009897ec	8	8	.bss	D2Direct3D	gpD3DSmackerVideoTexture0	_gpD3DSmackerVideoTexture0	Source/D2Direct3D/Src/d3dSmack	data	name	IDirect3DTexture2 *[2]	MATCH		-1	0	8	
-009897f8	1024	1024	.bss	D2Direct3D	gfD3DSmackerVertex1RhwOrZ	?gfD3DSmackerVertex1RhwOrZ@?1??D3D_RenderSubtileToTexture@d3dFloorCache@D2Direct3D@@YIXPAUD2GroundSubTileStrc@@@Z@4PAEA	Source/D2Direct3D/Src/d3dBlocks	data	name	uint8_t[1024]	MATCH		-1	0	1024	
+009897f8	1024	1024	.bss	D2Direct3D	gfD3DSmackerVertex1RhwOrZ	?gfD3DSmackerVertex1RhwOrZ@?1??DrawSubtileToTexture@d3dFloorCache@D2Direct3D@@YIXPAUD2GroundSubTileStrc@@@Z@4PAEA	Source/D2Direct3D/Src/d3dBlocks	data	name	uint8_t[1024]	MATCH		-1	0	1024	
 00989bf8	4	4	.bss	D2Direct3D	gpD3DFloorTileSystemSurface	_gpD3DFloorTileSystemSurface	Source/D2Direct3D/Src/d3dBlocks	data	name	IDirectDrawSurface7 *	MATCH		-1	0	4	
 00989bfc	4	4	.bss	D2Direct3D	gpD3DFloorTileMemoryTexture	_gpD3DFloorTileMemoryTexture	Source/D2Direct3D/Src/d3dBlocks	data	name	IDirect3DTexture2 *	MATCH		-1	0	4	
 00989c00	4	4	.bss	D2Direct3D	gpD3DSubtileSystemSurface	_gpD3DSubtileSystemSurface	Source/D2Direct3D/Src/d3dBlocks	data	name	IDirectDrawSurface7 *	MATCH		-1	0	4	
@@ -9724,8 +9724,8 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 00989c10	4	4	.bss	D2Direct3D	gpBinkVideoD3D	_gpBinkVideoD3D	Source/D2Direct3D/Src/d3dFloorCache	data	name	BINK *	MATCH		-1	0	4	
 00989c18	4	4	.bss	D2Direct3D	gnBinkDDSurfaceType	_gnBinkDDSurfaceType	Source/D2Direct3D/Src/d3dFloorCache	data	name	undefined4	MATCH		-1	0	4	
 00989c1c	4	4	.bss	D2Direct3D	gbBinkVideoShouldStop	_gbBinkVideoShouldStop	Source/D2Direct3D/Src/d3dFloorCache	data	name	undefined4	MATCH		-1	0	4	
-00989c20	4	4	.bss	D2Direct3D	gbBinkVideoExitProcess	?gbBinkVideoExitProcess@?1??D3D_PlayBinkVideo@d3dFloorCache@D2Direct3D@@YIXPADHP6GXXZ@Z@4IA	Source/D2Direct3D/Src/d3dFloorCache	data	name	undefined4	MATCH		-1	0	4	
-00989c24	4	4	.bss	D2Direct3D	gdwBinkVideoClickTime	?gdwBinkVideoClickTime@?1??D3D_PlayBinkVideo@d3dFloorCache@D2Direct3D@@YIXPADHP6GXXZ@Z@4IA	Source/D2Direct3D/Src/d3dFloorCache	data	name	uint	MATCH		-1	0	4	
+00989c20	4	4	.bss	D2Direct3D	gbBinkVideoExitProcess	?gbBinkVideoExitProcess@?1??PlayBinkVideo@d3dFloorCache@D2Direct3D@@YIXPADHP6GXXZ@Z@4IA	Source/D2Direct3D/Src/d3dFloorCache	data	name	undefined4	MATCH		-1	0	4	
+00989c24	4	4	.bss	D2Direct3D	gdwBinkVideoClickTime	?gdwBinkVideoClickTime@?1??PlayBinkVideo@d3dFloorCache@D2Direct3D@@YIXPADHP6GXXZ@Z@4IA	Source/D2Direct3D/Src/d3dFloorCache	data	name	uint	MATCH		-1	0	4	
 00989c28	4	4	.bss	Fog	gbQServerUseDedicatedIoWorkers	_gbQServerUseDedicatedIoWorkers	Source/Fog/Src/QServer/QServer	data	name	undefined4	MATCH		-1	0	4	
 00989c34	4	4	.bss	Fog	gdwHacklistLastLogTime	_gdwHacklistLastLogTime	Source/Fog/Src/QServer/QServer	data	name	uint	MATCH		-1	0	4	
 00989c38	4	4	.bss	Storm	gbScmdHasPriorityCommand	_gbScmdHasPriorityCommand	Source/Storm/Source/SCMD	data	name	undefined4	MATCH		-1	0	4	

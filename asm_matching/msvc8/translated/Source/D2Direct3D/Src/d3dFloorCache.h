@@ -55,34 +55,34 @@ namespace D2Direct3D { namespace d3dFloorCache {
 // Function declarations
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Direct3D)
-int __fastcall D3DFLOOR_Initialize(struct D3DFloorCacheStrc * pCache, int nBaseMemoryUsed, int nAvailableMemory, uint32_t dwTextureSize);
-void __fastcall D3DFLOOR_SetPalette(struct D3DFloorCacheStrc * pCache, void * pPalette);
-struct D3DFloorCacheNodeStrc * __fastcall D3DFLOOR_RemoveNodeByIndex(struct D3DFloorCacheStrc * pCache, int nIndex);
+int __fastcall Init(struct D3DFloorCacheStrc * pCache, int nBaseMemoryUsed, int nAvailableMemory, uint32_t dwTextureSize);
+void __fastcall SetPalette(struct D3DFloorCacheStrc * pCache, void * pPalette);
+struct D3DFloorCacheNodeStrc * __fastcall RemoveNodeByIndex(struct D3DFloorCacheStrc * pCache, int nIndex);
 // Moves the floor-cache node for the 1-based nIndex to the most-recently-used end: returns at once if
-// fewer than 2 nodes are in use, otherwise D3DFLOOR_RemoveNodeByIndex(nIndex-1) then
-// D3DFLOOR_InsertNodeAtTail. Halts on line 199 (nIndex 0), 200 (nIndex > nMaxNodes) or 0xc9 (negative).
-// Provenance: 1.14d asm 006bb2d0; Direct3D twin of GLFLOOR_PromoteNodeToMRU (0050f670).
-void __fastcall D3DFLOOR_PromoteNodeToMRU(struct D3DFloorCacheStrc * pCache, int nIndex);
-// Evicts the least-recently-used node of a D3D floor-texture cache: unlinks the head of the used list, clears its tile's nTextureCacheIndex, appends it to the free list. D3D twin of GLFLOOR_EvictLRU (0050f6d0) without the null-tile halt.
+// fewer than 2 nodes are in use, otherwise RemoveNodeByIndex(nIndex-1) then
+// InsertNodeAtTail. Halts on line 199 (nIndex 0), 200 (nIndex > nMaxNodes) or 0xc9 (negative).
+// Provenance: 1.14d asm 006bb2d0; Direct3D twin of PromoteNodeToMRU (0050f670).
+void __fastcall PromoteNodeToMRU(struct D3DFloorCacheStrc * pCache, int nIndex);
+// Evicts the least-recently-used node of a D3D floor-texture cache: unlinks the head of the used list, clears its tile's nTextureCacheIndex, appends it to the free list. D3D twin of EvictLRU (0050f6d0) without the null-tile halt.
 // Provenance: 1.14d asm 006bb330..006bb38a; no references (EnsureAvailableNode inlines the same body).
-void __fastcall D3DFLOOR_EvictLRU(struct D3DFloorCacheStrc * pCache);
-// Removes the floor-cache node at 0-based nTileIndex (D3DFLOOR_RemoveNodeByIndex), clears its tile's
+void __fastcall EvictLRU(struct D3DFloorCacheStrc * pCache);
+// Removes the floor-cache node at 0-based nTileIndex (RemoveNodeByIndex), clears its tile's
 // nTextureCacheIndex (word [pTile+0x42]) and detaches the tile when one is attached, then appends the node
 // to the free list and decrements nUsedCount. No-op when the cache is empty.
-// Provenance: 1.14d asm 006bb390; Direct3D twin of GLFLOOR_InvalidateByIndex (0050f750) without its null-tile
+// Provenance: 1.14d asm 006bb390; Direct3D twin of InvalidateByIndex (0050f750) without its null-tile
 // halt.
-void __fastcall D3DFLOOR_InvalidateByIndex(struct D3DFloorCacheStrc * pCache, int nTileIndex);
+void __fastcall InvalidateByIndex(struct D3DFloorCacheStrc * pCache, int nTileIndex);
 // @sourcefile .\Src\d3dFloorCache.cpp
-void __fastcall D3DFLOOR_Free(struct D3DFloorCacheStrc * pCache, BOOL bInvalidateAll);
-int32_t __fastcall D3DFLOOR_EnsureAvailableNode(struct D3DFloorCacheStrc * pCache);
-void __stdcall D3D_CreateSystemMemoryTexturesForTiles();
-void __stdcall D3D_FreeSystemMemoryTexturesForTiles();
-void __stdcall D3D_RenderTileComponentsToPixelBuffer(struct D2TileLibraryEntryStrc * pTileEntry, uint16_t * pwDstPixels, int nPitchPixels);
-BOOL __fastcall D3D_RenderFloorTileToTexture(struct D2TileLibraryEntryStrc * pTileLibraryEntry);
-void __fastcall D3D_RenderSubtileToTexture(struct D2GroundSubTileStrc * pSubTile);
-void __fastcall D3D_InvalidateTileCachesForEntry(struct D2TileLibraryEntryStrc * pTile);
-void __stdcall D3D_RenderBinkVideoFrame();
-void __fastcall D3D_PlayBinkVideo(char * szVideoPath, int nAudioMode, fnBinkFrameCallback pfnCallback);
+void __fastcall Free(struct D3DFloorCacheStrc * pCache, BOOL bInvalidateAll);
+int32_t __fastcall EnsureAvailableNode(struct D3DFloorCacheStrc * pCache);
+void __stdcall CreateSystemMemoryTexturesForTiles();
+void __stdcall FreeSystemMemoryTexturesForTiles();
+void __stdcall DrawTileComponentsToPixelBuffer(struct D2TileLibraryEntryStrc * pTileEntry, uint16_t * pwDstPixels, int nPitchPixels);
+BOOL __fastcall DrawFloorTileToTexture(struct D2TileLibraryEntryStrc * pTileLibraryEntry);
+void __fastcall DrawSubtileToTexture(struct D2GroundSubTileStrc * pSubTile);
+void __fastcall InvalidateTileCachesForEntry(struct D2TileLibraryEntryStrc * pTile);
+void __stdcall DrawBinkVideoFrame();
+void __fastcall PlayBinkVideo(char * szVideoPath, int nAudioMode, fnBinkFrameCallback pfnCallback);
 #endif // D2_MODULE_D2Direct3D
 // 3 internal functions (defined in .cpp)
 

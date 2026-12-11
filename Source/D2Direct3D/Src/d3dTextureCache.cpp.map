@@ -4,7 +4,7 @@
   "file": "Source/D2Direct3D/Src/d3dTextureCache.cpp",
   "functions": [
     {
-      "name": "RENDERER_D3D_InitializeTextureCachePool",
+      "name": "RendererInitTextureCachePool",
       "address": "006ba420",
       "lines": [
         {
@@ -14,10 +14,10 @@
       ],
       "namespace": "D2Direct3D::d3dTextureCache",
       "calledFunctions": [
-        "RENDERER_D3D_InitializeTextureCachePool",
+        "RendererInitTextureCachePool",
         "AllocClientMemory",
         "memset",
-        "RENDERER_D3D_CreateSurfaceWithTexture",
+        "CreateSurfaceWithTexture",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -51,7 +51,7 @@
       ]
     },
     {
-      "name": "D3DTEXCACHE_SetPalette",
+      "name": "D3DTexCacheSetPalette",
       "address": "006ba550",
       "lines": [
         {
@@ -61,8 +61,8 @@
       ],
       "namespace": "D2Direct3D::d3dTextureCache",
       "calledFunctions": [
-        "D3DTEXCACHE_SetPalette",
-        "DIRECTD3D_LogError",
+        "D3DTexCacheSetPalette",
+        "DirectD3DLogError",
         "SetPalette"
       ],
       "usedTypes": [
@@ -82,7 +82,7 @@
       ]
     },
     {
-      "name": "D3DTEXCACHE_InsertNodeAtTail",
+      "name": "D3DTexCacheInsertNodeAtTail",
       "address": "006ba5c0",
       "lines": [
         {
@@ -92,7 +92,7 @@
       ],
       "namespace": "D2Direct3D::d3dTextureCache",
       "calledFunctions": [
-        "D3DTEXCACHE_InsertNodeAtTail"
+        "D3DTexCacheInsertNodeAtTail"
       ],
       "usedTypes": [
         "D3DTextureCacheNodeStrc",
@@ -178,7 +178,7 @@
       ]
     },
     {
-      "name": "D3DTEXCACHE_RemoveNodeByIndex",
+      "name": "D3DTexCacheRemoveNodeByIndex",
       "address": "006ba660",
       "lines": [
         {
@@ -188,7 +188,7 @@
       ],
       "namespace": "D2Direct3D::d3dTextureCache",
       "calledFunctions": [
-        "D3DTEXCACHE_RemoveNodeByIndex"
+        "D3DTexCacheRemoveNodeByIndex"
       ],
       "usedTypes": [
         "D3DTextureCacheNodeStrc",
@@ -207,7 +207,7 @@
       ]
     },
     {
-      "name": "D3DTEXCACHE_AllocateNodeFromFreeList",
+      "name": "D3DTexCacheAllocNodeFromFreeList",
       "address": "006ba6d0",
       "lines": [
         {
@@ -217,7 +217,7 @@
       ],
       "namespace": "D2Direct3D::d3dTextureCache",
       "calledFunctions": [
-        "D3DTEXCACHE_AllocateNodeFromFreeList",
+        "D3DTexCacheAllocNodeFromFreeList",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -235,7 +235,7 @@
       ]
     },
     {
-      "name": "D3DTEXCACHE_InvalidateByIndex",
+      "name": "D3DTexCacheInvalidateByIndex",
       "address": "006ba760",
       "lines": [
         {
@@ -245,9 +245,9 @@
       ],
       "namespace": "D2Direct3D::d3dTextureCache",
       "calledFunctions": [
-        "D3DTEXCACHE_InvalidateByIndex",
-        "D3DTEXCACHE_RemoveNodeByIndex",
-        "D3DTEXCACHE_InsertNodeAtTail",
+        "D3DTexCacheInvalidateByIndex",
+        "D3DTexCacheRemoveNodeByIndex",
+        "D3DTexCacheInsertNodeAtTail",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -268,7 +268,7 @@
       ]
     },
     {
-      "name": "D3DTEXCACHE_InvalidateByTilePtr",
+      "name": "D3DTexCacheInvalidateByTilePtr",
       "address": "006ba7c0",
       "lines": [
         {
@@ -278,7 +278,7 @@
       ],
       "namespace": "D2Direct3D::d3dTextureCache",
       "calledFunctions": [
-        "D3DTEXCACHE_InvalidateByTilePtr"
+        "D3DTexCacheInvalidateByTilePtr"
       ],
       "usedTypes": [
         "D3DTextureCacheNodeStrc",
@@ -293,7 +293,7 @@
       ]
     },
     {
-      "name": "D3DTEXCACHE_Free",
+      "name": "D3DTexCacheFree",
       "address": "006ba830",
       "lines": [
         {
@@ -303,11 +303,11 @@
       ],
       "namespace": "D2Direct3D::d3dTextureCache",
       "calledFunctions": [
-        "D3DTEXCACHE_Free",
+        "D3DTexCacheFree",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "D3DTEXCACHE_InvalidateByTilePtr",
+        "D3DTexCacheInvalidateByTilePtr",
         "FreeClientMemory"
       ],
       "usedTypes": [
@@ -328,7 +328,7 @@
       ]
     },
     {
-      "name": "D3DTEXCACHE_EnsureAvailableNode",
+      "name": "D3DTexCacheEnsureAvailableNode",
       "address": "006ba920",
       "lines": [
         {
@@ -338,8 +338,8 @@
       ],
       "namespace": "D2Direct3D::d3dTextureCache",
       "calledFunctions": [
-        "D3DTEXCACHE_EnsureAvailableNode",
-        "D3DTEXCACHE_AllocateNodeFromFreeList"
+        "D3DTexCacheEnsureAvailableNode",
+        "D3DTexCacheAllocNodeFromFreeList"
       ],
       "usedTypes": [
         "D3DTextureCacheNodeStrc",

@@ -382,7 +382,7 @@
       "namespace": "D2Win::Src::D2WinFont",
       "calledFunctions": [
         "D2WINFONT_DrawSolidRectFromBottomLeft",
-        "D2GFX_DrawSolidRectEx"
+        "DrawSolidRectEx"
       ],
       "usedTypes": [
         "DRAWMODE",
@@ -433,7 +433,7 @@
         "D2WINFONT_GetFirstLinePixelWidth",
         "memset",
         "CompareWideStringsN",
-        "D2GFX_DrawShiftedImage"
+        "DrawShiftedImage"
       ],
       "usedTypes": [
         "D2FontGlyphStrc",
@@ -486,7 +486,7 @@
         "D2WINFONT_GetFirstLinePixelWidth",
         "memset",
         "CompareWideStringsN",
-        "D2GFX_DrawShiftedImage"
+        "DrawShiftedImage"
       ],
       "usedTypes": [
         "D2FontGlyphStrc",
@@ -540,14 +540,14 @@
       "namespace": "D2Win::Src::D2WinFont",
       "calledFunctions": [
         "D2WINFONT_DrawVerticalCroppedText",
-        "D2GFX_GetRendererMode",
+        "GetRendererMode",
         "strlen",
         "memset",
         "CompareWideStringsN",
-        "D2GFX_DrawImage",
+        "DrawImage",
         "CELCMP_GetDC6BlockFromGfxData",
         "GetDC6Height",
-        "D2GFX_DrawVerticalCropImage"
+        "DrawVerticalCropImage"
       ],
       "usedTypes": [
         "D2FontGlyphStrc",
@@ -601,7 +601,7 @@
         "strlen",
         "memset",
         "CompareWideStringsN",
-        "D2GFX_DrawShiftedImage"
+        "DrawShiftedImage"
       ],
       "usedTypes": [
         "D2FontGlyphStrc",
@@ -653,7 +653,7 @@
         "D2WINFONT_DrawWideStringSimple",
         "strlen",
         "memset",
-        "D2GFX_DrawImage"
+        "DrawImage"
       ],
       "usedTypes": [
         "D2FontGlyphStrc",
@@ -908,8 +908,8 @@
         "D2WINFONT_DrawTextWithBackgroundRect",
         "TEXT_CalculateTextWidth",
         "TEXT_CalculateTextHeight",
-        "D2GFX_GetScreenSize",
-        "D2GFX_DrawSolidRectEx",
+        "GetScreenSize",
+        "DrawSolidRectEx",
         "D2WINFONT_DrawWideString"
       ],
       "usedTypes": [
@@ -960,8 +960,8 @@
       "calledFunctions": [
         "D2WINFONT_DrawTextWithSimpleBackground",
         "TEXT_CalculateTextWidth",
-        "D2GFX_GetScreenSize",
-        "D2GFX_DrawSolidRectEx",
+        "GetScreenSize",
+        "DrawSolidRectEx",
         "D2WINFONT_DrawWideString"
       ],
       "usedTypes": [
@@ -1075,8 +1075,8 @@
       "calledFunctions": [
         "D2WINFONT_DrawTextWithOffsetBackground",
         "TEXT_CalculateTextHeight",
-        "D2GFX_GetScreenSize",
-        "D2GFX_DrawSolidRectEx",
+        "GetScreenSize",
+        "DrawSolidRectEx",
         "D2WINFONT_DrawWideString"
       ],
       "usedTypes": [
@@ -1134,8 +1134,8 @@
         "memset",
         "CELCMP_GetDC6BlockFromGfxData",
         "GetDC6Width",
-        "D2GFX_DrawImage",
-        "D2GFX_DrawShiftedImage"
+        "DrawImage",
+        "DrawShiftedImage"
       ],
       "usedTypes": [
         "D2GfxDataStrc",
@@ -1189,9 +1189,9 @@
         "strlen",
         "TEXT_CalculateTextWidth",
         "TEXT_CalculateTextHeight",
-        "D2GFX_GetScreenSize",
+        "GetScreenSize",
         "D2GFX_GetColorFromCurrentPallete",
-        "D2GFX_DrawSolidRectEx",
+        "DrawSolidRectEx",
         "D2WINFONT_DrawWideString"
       ],
       "usedTypes": [
@@ -1423,9 +1423,9 @@
         "strlen",
         "TEXT_CalculateTextWidth",
         "TEXT_CalculateTextHeight",
-        "D2GFX_GetScreenSize",
+        "GetScreenSize",
         "SetAndReturnLastFont",
-        "D2GFX_DrawSolidRectEx",
+        "DrawSolidRectEx",
         "D2GFX_GetColorFromCurrentPallete",
         "D2WINFONT_DrawWideString"
       ],

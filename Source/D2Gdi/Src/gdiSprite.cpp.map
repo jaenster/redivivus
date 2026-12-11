@@ -4,7 +4,7 @@
   "file": "Source/D2Gdi/Src/gdiSprite.cpp",
   "functions": [
     {
-      "name": "RENDERER_WINDOWED_GetPalettePointer",
+      "name": "GetPalettePointer",
       "address": "006c8250",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Gdi::Renderer::Windowed",
       "calledFunctions": [
-        "RENDERER_WINDOWED_GetPalettePointer"
+        "GetPalettePointer"
       ],
       "dh": "b1d833f6",
       "paramStorage": [
@@ -29,7 +29,7 @@
       ]
     },
     {
-      "name": "RENDERER_WINDOWED_UpdateScaleFactor",
+      "name": "UpdateScaleFactor2",
       "address": "006c82d0",
       "lines": [
         {
@@ -39,7 +39,7 @@
       ],
       "namespace": "D2Gdi::Renderer::Windowed",
       "calledFunctions": [
-        "RENDERER_WINDOWED_UpdateScaleFactor"
+        "UpdateScaleFactor2"
       ],
       "dh": "331a45a6",
       "paramStorage": [
@@ -50,7 +50,7 @@
       ]
     },
     {
-      "name": "RENDERER_WINDOWED_ValidateDC6Visibility",
+      "name": "CheckDC6Visibility",
       "address": "006c8310",
       "lines": [
         {
@@ -60,7 +60,7 @@
       ],
       "namespace": "D2Gdi::Renderer::Windowed",
       "calledFunctions": [
-        "RENDERER_WINDOWED_ValidateDC6Visibility",
+        "CheckDC6Visibility",
         "GetDC6Width",
         "GetDC6Height",
         "GetDC6OffsetX",
@@ -91,7 +91,7 @@
       ]
     },
     {
-      "name": "RENDERER_WINDOWED_CalculateCropRect",
+      "name": "CalcCropRect",
       "address": "006c8380",
       "lines": [
         {
@@ -101,7 +101,7 @@
       ],
       "namespace": "D2Gdi::Renderer::Windowed",
       "calledFunctions": [
-        "RENDERER_WINDOWED_CalculateCropRect",
+        "CalcCropRect",
         "GetDC6Width",
         "GetDC6Height",
         "GetDC6OffsetX",
@@ -156,7 +156,7 @@
         "GetDC6Height",
         "GetDC6OffsetX",
         "GetDC6OffsetY",
-        "RENDERER_WINDOWED_GetPalettePointer",
+        "GetPalettePointer",
         "DrawCelFrame"
       ],
       "usedTypes": [
@@ -209,7 +209,7 @@
         "GetDC6Height",
         "GetDC6OffsetX",
         "GetDC6OffsetY",
-        "RENDERER_WINDOWED_GetPalettePointer",
+        "GetPalettePointer",
         "DrawCelFrame"
       ],
       "usedTypes": [
@@ -261,7 +261,7 @@
         "GetDC6Height",
         "GetDC6OffsetX",
         "GetDC6OffsetY",
-        "RENDERER_WINDOWED_GetPalettePointer",
+        "GetPalettePointer",
         "DrawCelFrameFromGfxData"
       ],
       "usedTypes": [
@@ -309,8 +309,8 @@
       "calledFunctions": [
         "DrawClippedImage",
         "GetOrLoadSprite",
-        "RENDERER_WINDOWED_CalculateCropRect",
-        "RENDERER_WINDOWED_GetPalettePointer",
+        "CalcCropRect",
+        "GetPalettePointer",
         "DrawCelFrameFromGfxData"
       ],
       "usedTypes": [
@@ -360,7 +360,7 @@
         "GetDC6Height",
         "GetDC6OffsetX",
         "GetDC6OffsetY",
-        "RENDERER_WINDOWED_CheckBlendedShadowsEnabled",
+        "CheckBlendedShadowsEnabled",
         "DrawCelFrameCentered"
       ],
       "usedTypes": [

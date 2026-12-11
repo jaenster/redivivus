@@ -4,7 +4,7 @@
   "file": "Source/D2Direct3D/Src/d3dFloorCache.cpp",
   "functions": [
     {
-      "name": "D3DFLOOR_Initialize",
+      "name": "Init",
       "address": "006bafc0",
       "lines": [
         {
@@ -14,13 +14,13 @@
       ],
       "namespace": "D2Direct3D::d3dFloorCache",
       "calledFunctions": [
-        "D3DFLOOR_Initialize",
+        "Init",
         "AllocClientMemory",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "memset",
-        "RENDERER_D3D_CreateSurfaceWithTexture"
+        "CreateSurfaceWithTexture"
       ],
       "usedTypes": [
         "D3DFloorCacheNodeStrc",
@@ -48,7 +48,7 @@
       ]
     },
     {
-      "name": "D3DFLOOR_SetPalette",
+      "name": "SetPalette",
       "address": "006bb0e0",
       "lines": [
         {
@@ -58,8 +58,8 @@
       ],
       "namespace": "D2Direct3D::d3dFloorCache",
       "calledFunctions": [
-        "D3DFLOOR_SetPalette",
-        "DIRECTD3D_LogError",
+        "SetPalette",
+        "DirectD3DLogError",
         "SetPalette"
       ],
       "usedTypes": [
@@ -79,7 +79,7 @@
       ]
     },
     {
-      "name": "D3DFLOOR_InsertNodeAtTail",
+      "name": "InsertNodeAtTail",
       "address": "006bb150",
       "lines": [
         {
@@ -89,7 +89,7 @@
       ],
       "namespace": "D2Direct3D::d3dFloorCache",
       "calledFunctions": [
-        "D3DFLOOR_InsertNodeAtTail"
+        "InsertNodeAtTail"
       ],
       "usedTypes": [
         "D3DFloorCacheNodeStrc",
@@ -175,7 +175,7 @@
       ]
     },
     {
-      "name": "D3DFLOOR_RemoveNodeByIndex",
+      "name": "RemoveNodeByIndex",
       "address": "006bb1f0",
       "lines": [
         {
@@ -185,7 +185,7 @@
       ],
       "namespace": "D2Direct3D::d3dFloorCache",
       "calledFunctions": [
-        "D3DFLOOR_RemoveNodeByIndex"
+        "RemoveNodeByIndex"
       ],
       "usedTypes": [
         "D3DFloorCacheNodeStrc",
@@ -204,7 +204,7 @@
       ]
     },
     {
-      "name": "D3DFLOOR_AllocateNodeFromFreeList",
+      "name": "AllocNodeFromFreeList",
       "address": "006bb270",
       "lines": [
         {
@@ -214,7 +214,7 @@
       ],
       "namespace": "D2Direct3D::d3dFloorCache",
       "calledFunctions": [
-        "D3DFLOOR_AllocateNodeFromFreeList"
+        "AllocNodeFromFreeList"
       ],
       "usedTypes": [
         "D3DFloorCacheNodeStrc",
@@ -229,7 +229,7 @@
       ]
     },
     {
-      "name": "D3DFLOOR_PromoteNodeToMRU",
+      "name": "PromoteNodeToMRU",
       "address": "006bb2d0",
       "lines": [
         {
@@ -239,10 +239,10 @@
       ],
       "namespace": "D2Direct3D::d3dFloorCache",
       "calledFunctions": [
-        "D3DFLOOR_RemoveNodeByIndex",
-        "GLFLOOR_PromoteNodeToMRU",
-        "D3DFLOOR_PromoteNodeToMRU",
-        "D3DFLOOR_InsertNodeAtTail",
+        "RemoveNodeByIndex",
+        "PromoteNodeToMRU",
+        "PromoteNodeToMRU",
+        "InsertNodeAtTail",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -263,7 +263,7 @@
       ]
     },
     {
-      "name": "D3DFLOOR_EvictLRU",
+      "name": "EvictLRU",
       "address": "006bb330",
       "lines": [
         {
@@ -273,8 +273,8 @@
       ],
       "namespace": "D2Direct3D::d3dFloorCache",
       "calledFunctions": [
-        "GLFLOOR_EvictLRU",
-        "D3DFLOOR_EvictLRU"
+        "EvictLRU",
+        "EvictLRU"
       ],
       "usedTypes": [
         "D3DFloorCacheNodeStrc",
@@ -289,7 +289,7 @@
       ]
     },
     {
-      "name": "D3DFLOOR_InvalidateByIndex",
+      "name": "InvalidateByIndex",
       "address": "006bb390",
       "lines": [
         {
@@ -299,9 +299,9 @@
       ],
       "namespace": "D2Direct3D::d3dFloorCache",
       "calledFunctions": [
-        "GLFLOOR_InvalidateByIndex",
-        "D3DFLOOR_InvalidateByIndex",
-        "D3DFLOOR_RemoveNodeByIndex"
+        "InvalidateByIndex",
+        "InvalidateByIndex",
+        "RemoveNodeByIndex"
       ],
       "usedTypes": [
         "D3DFloorCacheStrc"
@@ -319,7 +319,7 @@
       ]
     },
     {
-      "name": "D3DFLOOR_Free",
+      "name": "Free",
       "address": "006bb3e0",
       "lines": [
         {
@@ -329,7 +329,7 @@
       ],
       "namespace": "D2Direct3D::d3dFloorCache",
       "calledFunctions": [
-        "D3DFLOOR_Free",
+        "Free",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -353,7 +353,7 @@
       ]
     },
     {
-      "name": "D3DFLOOR_EnsureAvailableNode",
+      "name": "EnsureAvailableNode",
       "address": "006bb520",
       "lines": [
         {
@@ -363,8 +363,8 @@
       ],
       "namespace": "D2Direct3D::d3dFloorCache",
       "calledFunctions": [
-        "D3DFLOOR_EnsureAvailableNode",
-        "D3DFLOOR_AllocateNodeFromFreeList"
+        "EnsureAvailableNode",
+        "AllocNodeFromFreeList"
       ],
       "usedTypes": [
         "D3DFloorCacheNodeStrc",
@@ -380,7 +380,7 @@
       ]
     },
     {
-      "name": "D3D_InvalidateTileCachesForEntry",
+      "name": "InvalidateTileCachesForEntry",
       "address": "006bbb90",
       "lines": [
         {
@@ -390,9 +390,9 @@
       ],
       "namespace": "D2Direct3D::d3dFloorCache",
       "calledFunctions": [
-        "D3D_InvalidateTileCachesForEntry",
-        "D3DFLOOR_InvalidateByIndex",
-        "D3DSUBTILE_InvalidateByIndex"
+        "InvalidateTileCachesForEntry",
+        "InvalidateByIndex",
+        "InvalidateByIndex"
       ],
       "usedTypes": [
         "D2TileLibraryEntryStrc"
@@ -406,7 +406,7 @@
       ]
     },
     {
-      "name": "D3D_RenderBinkVideoFrame",
+      "name": "DrawBinkVideoFrame",
       "address": "006bbbf0",
       "lines": [
         {
@@ -416,7 +416,7 @@
       ],
       "namespace": "D2Direct3D::d3dFloorCache",
       "calledFunctions": [
-        "D3D_RenderBinkVideoFrame",
+        "DrawBinkVideoFrame",
         "memset",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -429,7 +429,7 @@
       "dh": "8186c82d"
     },
     {
-      "name": "D3D_PlayBinkVideo",
+      "name": "PlayBinkVideo",
       "address": "006bbce0",
       "lines": [
         {
@@ -439,13 +439,13 @@
       ],
       "namespace": "D2Direct3D::d3dFloorCache",
       "calledFunctions": [
-        "D3D_PlayBinkVideo",
+        "PlayBinkVideo",
         "GetUseDirectCommand",
         "SFileOpenFileEx",
         "GetTickCount",
         "SOUNDSMP_SetGlobalVolume",
         "exit",
-        "D3D_RenderBinkVideoFrame"
+        "DrawBinkVideoFrame"
       ],
       "usedTypes": [
         "fnBinkFrameCallback",

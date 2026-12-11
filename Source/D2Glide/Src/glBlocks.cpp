@@ -56,7 +56,7 @@ static uint32_t g_bGlideBinkVideoQuitRequested = 0; D2_STATIC_GUARD(g_bGlideBink
 namespace D2Glide::glBlocks {
 
 // @sourcefile .\Src\glBlocks.cpp
-void __stdcall GLBLOCKS_AllocBlockBuffers() {
+void __stdcall AllocBlockBuffers() {
     gpGlBlocksWallBuffer = D2_ALLOC_AT(0x400, ".\\Src\\glBlocks.cpp", 0x33);
     gpGlBlocksFloorBuffer = D2_ALLOC_AT(0x8000, ".\\Src\\glBlocks.cpp", 0x34);
     g_GrTexInfoGlBlocks.data = gpGlBlocksWallBuffer;
@@ -64,7 +64,7 @@ void __stdcall GLBLOCKS_AllocBlockBuffers() {
 }
 
 // @sourcefile .\Src\glBlocks.cpp
-void __stdcall GLBLOCKS_FreeBlockBuffers() {
+void __stdcall FreeBlockBuffers() {
     if (gpGlBlocksWallBuffer) {
       D2_FREE_AT(gpGlBlocksWallBuffer, ".\\Src\\glBlocks.cpp", 0x3f);
       gpGlBlocksWallBuffer = 0;
@@ -77,7 +77,7 @@ void __stdcall GLBLOCKS_FreeBlockBuffers() {
     gpGlBlocksFloorBuffer = 0;
 }
 
-static void GLBLOCKS_DecodeRLEBlock(uint8_t * pbSrc, uint8_t * pbDstRow) {
+static void sDecodeRLEBlock(uint8_t * pbSrc, uint8_t * pbDstRow) {
     int nRowsLeft = 0x20;
     uint8_t* pbRow = pbDstRow;
     uint8_t* pbDst = pbDstRow;
@@ -99,7 +99,7 @@ static void GLBLOCKS_DecodeRLEBlock(uint8_t * pbSrc, uint8_t * pbDstRow) {
     } while (nRowsLeft);
 }
 
-void __stdcall GLBLOCKS_RenderTileSubBlocks(D2TileLibraryEntryStrc * pTileEntry, uint8_t * pbDstBuf) {
+void __stdcall DrawTileSubBlocks(D2TileLibraryEntryStrc * pTileEntry, uint8_t * pbDstBuf) {
     uint8_t* pbSrc;
     void* nErrAddr;
     uint8_t byRunLen;
@@ -175,7 +175,7 @@ void __stdcall GLBLOCKS_RenderTileSubBlocks(D2TileLibraryEntryStrc * pTileEntry,
     } while (nSubBlockIdx < pTileEntry->nSubTiles);
 }
 
-BOOL __fastcall GLBLOCKS_LoadFloorTileTexture(D2TileLibraryEntryStrc * pTileLibraryEntry) {
+BOOL __fastcall LoadFloorTileTexture(D2TileLibraryEntryStrc * pTileLibraryEntry) {
     FxU32 startAddress;
     int nNodeIndex;
     BOOL bResult = 0;
@@ -188,8 +188,8 @@ BOOL __fastcall GLBLOCKS_LoadFloorTileTexture(D2TileLibraryEntryStrc * pTileLibr
         exit(-1);
       }
       if (!nCacheSlot) {
-        GLBLOCKS_RenderTileSubBlocks(pTileLibraryEntry, (uint8_t*)gpGlBlocksFloorBuffer);
-        pTileLibraryEntry->nTextureCacheIndex = glFloorCache::GLFLOOR_EnsureCapacity(&gGlideFloorTextureCache);
+        DrawTileSubBlocks(pTileLibraryEntry, (uint8_t*)gpGlBlocksFloorBuffer);
+        pTileLibraryEntry->nTextureCacheIndex = glFloorCache::EnsureCapacity(&gGlideFloorTextureCache);
         nNodeIndex = pTileLibraryEntry->nTextureCacheIndex - 1;
         if (nNodeIndex < 0) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe5);
@@ -204,19 +204,19 @@ BOOL __fastcall GLBLOCKS_LoadFloorTileTexture(D2TileLibraryEntryStrc * pTileLibr
         startAddress = gGlideFloorTextureCache.pNodes[pTileLibraryEntry->nTextureCacheIndex - 1].dwAddress;
         (*Renderer::Glide::GLIDEDLL_grTexDownloadMipMap_16)(gnGlideTMUId, startAddress, 3, &gTexInfoGlideSurfaceBlocks);
       } else {
-        glFloorCache::GLFLOOR_PromoteNodeToMRU(&gGlideFloorTextureCache, (int)nCacheSlot);
+        glFloorCache::PromoteNodeToMRU(&gGlideFloorTextureCache, (int)nCacheSlot);
         startAddress = gGlideFloorTextureCache.pNodes[pTileLibraryEntry->nTextureCacheIndex - 1].dwAddress;
       }
 
       (*GLIDEDLL_grTexSource_16)(gnGlideTMUId, startAddress, 3, &gTexInfoGlideSurfaceBlocks);
-      Renderer::Glide::RENDERER_GLIDE_SetTextureMode(gnGlideTMUId);
+      Renderer::Glide::SetTextureMode(gnGlideTMUId);
       bResult = 1;
     }
 
     return bResult;
 }
 
-void __fastcall GLBLOCKS_LoadWallSubtileTexture(D2GroundSubTileStrc * pSubTile) {
+void __fastcall LoadWallSubtileTexture(D2GroundSubTileStrc * pSubTile) {
     int nNodeIdx0;
     short int nTexCacheIdx = pSubTile->nTextureCacheIndex;
     if (nTexCacheIdx < 0) {
@@ -225,8 +225,8 @@ void __fastcall GLBLOCKS_LoadWallSubtileTexture(D2GroundSubTileStrc * pSubTile) 
     } else {
       FxU32 startAddress;
       if (!nTexCacheIdx) {
-        GLBLOCKS_DecodeRLEBlock(pSubTile->pPixelData, (uint8_t*)gpGlBlocksWallBuffer);
-        const int nNewIndex = glSubtileCache::GLSUBTILE_EnsureCapacity(&gGlideSubtileTextureCache);
+        sDecodeRLEBlock(pSubTile->pPixelData, (uint8_t*)gpGlBlocksWallBuffer);
+        const int nNewIndex = glSubtileCache::EnsureCapacity(&gGlideSubtileTextureCache);
         pSubTile->nTextureCacheIndex = (short int)nNewIndex;
         nNodeIdx0 = (short int)nNewIndex - 1;
         if (nNodeIdx0 < 0) {
@@ -243,18 +243,18 @@ void __fastcall GLBLOCKS_LoadWallSubtileTexture(D2GroundSubTileStrc * pSubTile) 
           (*Renderer::Glide::GLIDEDLL_grTexDownloadMipMap_16)(gnGlideTMUId, startAddress, 3, &g_GrTexInfoGlBlocks);
         }
       } else {
-        glSubtileCache::GLSUBTILE_PromoteNodeToMRU(&gGlideSubtileTextureCache, (int)nTexCacheIdx);
+        glSubtileCache::PromoteNodeToMRU(&gGlideSubtileTextureCache, (int)nTexCacheIdx);
         startAddress = gGlideSubtileTextureCache.pNodes[pSubTile->nTextureCacheIndex - 1].dwAddress;
       }
       (*GLIDEDLL_grTexSource_16)(gnGlideTMUId, startAddress, 3, &g_GrTexInfoGlBlocks);
-      Renderer::Glide::RENDERER_GLIDE_SetTextureMode(gnGlideTMUId);
+      Renderer::Glide::SetTextureMode(gnGlideTMUId);
       return;
     }
 }
 
-void __fastcall GLBLOCKS_ReleaseTileTextures(D2TileLibraryEntryStrc * pTile) {
+void __fastcall ReleaseTileTextures(D2TileLibraryEntryStrc * pTile) {
     if (pTile->nTextureCacheIndex > 0) {
-      glFloorCache::GLFLOOR_InvalidateByIndex(&gGlideFloorTextureCache, (int)(short int)(pTile->nTextureCacheIndex - 1));
+      glFloorCache::InvalidateByIndex(&gGlideFloorTextureCache, (int)(short int)(pTile->nTextureCacheIndex - 1));
     }
 
     int nSubBlockIdx = 0;
@@ -266,14 +266,14 @@ void __fastcall GLBLOCKS_ReleaseTileTextures(D2TileLibraryEntryStrc * pTile) {
       short int nSubtileCacheIdx;
       nSubtileCacheIdx = pTile->pSubTiles[nSubBlockIdx].nTextureCacheIndex;
       if (nSubtileCacheIdx > 0) {
-        glSubtileCache::GLSUBTILE_InvalidateByIndex(&gGlideSubtileTextureCache, (int)(short int)(nSubtileCacheIdx - 1));
+        glSubtileCache::InvalidateByIndex(&gGlideSubtileTextureCache, (int)(short int)(nSubtileCacheIdx - 1));
       }
 
       nSubBlockIdx++;
     } while (nSubBlockIdx < pTile->nSubTiles);
 }
 
-void __stdcall GLBLOCKS_RenderBinkVideoFrame() {
+void __stdcall DrawBinkVideoFrame() {
     if (!gnGlideWindowHandle) {
       return;
     }
@@ -301,9 +301,9 @@ void __stdcall GLBLOCKS_RenderBinkVideoFrame() {
     BinkNextFrame(gpBinkVideoGlide);
 }
 
-void __fastcall GLBLOCKS_PlayBinkVideo(char * szFileName, int32_t nAudioChannel, fnBinkFrameCallback pfnCallback) {
+void __fastcall PlayBinkVideo(char * szFileName, int32_t nAudioChannel, fnBinkFrameCallback pfnCallback) {
     // Static local variables (originally global data)
-    static unsigned int gdwGlideBinkClickTimestamp; D2_STATIC_GUARD_BSS(gdwGlideBinkClickTimestamp, "D2Glide::glBlocks::GLBLOCKS_PlayBinkVideo::gdwGlideBinkClickTimestamp");
+    static unsigned int gdwGlideBinkClickTimestamp; D2_STATIC_GUARD_BSS(gdwGlideBinkClickTimestamp, "D2Glide::glBlocks::PlayBinkVideo::gdwGlideBinkClickTimestamp");
 
     int bMouseClicked = 0;
     g_bGlideBinkVideoQuitRequested = 0;
@@ -390,7 +390,7 @@ open_failed:
           TranslateMessage(&msg);
           DispatchMessageA(&msg);
         } else if (!BinkWait(gpBinkVideoGlide)) {
-          GLBLOCKS_RenderBinkVideoFrame();
+          DrawBinkVideoFrame();
         } else {
           Sleep(1);
         }

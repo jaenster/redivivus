@@ -325,22 +325,22 @@ BOOL __fastcall Draw(::D2WinScrollbar * pScrollbar) {
         sGfxData.pDC6 = pDC6;
         sGfxData.nDirection = 0;
         sGfxData.nFrameNumber = pScrollbar->bDownArrowPressed != 0 ? 0x3U : 0x1U;
-        D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nLine, nDrawY, -1, DRAW_SOLID, nullptr);
+        D2gfx::D2GFX::DrawImage(&sGfxData, nLine, nDrawY, -1, DRAW_SOLID, nullptr);
         sGfxData.nFrameNumber = 5;
         if (pScrollbar->sControl.dwSizeY - 10 > 10) {
           nDC6 = 0xa;
           do {
             nDC6 = nDC6 + 8 + 2;
             nDrawY += -10;
-            D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nLine, nDrawY, -1, DRAW_SOLID, nullptr);
+            D2gfx::D2GFX::DrawImage(&sGfxData, nLine, nDrawY, -1, DRAW_SOLID, nullptr);
           } while (nDC6 < pScrollbar->sControl.dwSizeY - 10);
         }
 
         sGfxData.nFrameNumber = pScrollbar->bUpArrowPressed ? 2 : 0;
-        D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nLine, pScrollbar->sControl.dwPosY - pScrollbar->sControl.dwSizeY + 9, -1, DRAW_SOLID, nullptr);
+        D2gfx::D2GFX::DrawImage(&sGfxData, nLine, pScrollbar->sControl.dwPosY - pScrollbar->sControl.dwSizeY + 9, -1, DRAW_SOLID, nullptr);
         nDrawY = pScrollbar->sControl.dwSizeY;
         sGfxData.nFrameNumber = 4;
-        D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nLine, (nDrawY - 0x1e) * pScrollbar->nPosition / pScrollbar->nMaxValue - nDrawY + 0x13 + pScrollbar->sControl.dwPosY, -1, DRAW_SOLID, nullptr);
+        D2gfx::D2GFX::DrawImage(&sGfxData, nLine, (nDrawY - 0x1e) * pScrollbar->nPosition / pScrollbar->nMaxValue - nDrawY + 0x13 + pScrollbar->sControl.dwPosY, -1, DRAW_SOLID, nullptr);
         return 1;
       }
 

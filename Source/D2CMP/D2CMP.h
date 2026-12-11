@@ -146,7 +146,7 @@ struct D2GroundSubTileStrc {
     /* 0x04 */ short nTextureCacheIndex; // 1-based index of this subtile's texture-cache node, 0 = not cached; read/written as a signed word (0050fbd3, 0050fce3, 006bba09, 006bbbc3)
     /* 0x06 */ uint8_t nSubIdxLo; // Sub-tile index low byte (pSubTile[3])
     /* 0x07 */ uint8_t nSubIdxHi; // Sub-tile index high byte
-    /* 0x08 */ uint16_t wFormat; // DT1 sub-block format word; renderers read it as a word (GLBLOCKS_RenderTileSubBlocks, D3D_RenderTileComponentsToPixelBuffer) and test bit 0 and bit 2 (bit 2 clear = isometric block)
+    /* 0x08 */ uint16_t wFormat; // DT1 sub-block format word; renderers read it as a word (DrawTileSubBlocks, DrawTileComponentsToPixelBuffer) and test bit 0 and bit 2 (bit 2 clear = isometric block)
     /* 0x0A */ uint16_t wDataLength; // Unknown (no reader found)
     /* 0x0C */ uint8_t field_0xc;
     /* 0x0D */ uint8_t field_0xd;

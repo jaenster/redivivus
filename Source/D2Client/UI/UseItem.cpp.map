@@ -175,7 +175,7 @@
         "TEXT_DrawCashDisplay",
         "SetAndReturnLastFont",
         "memset",
-        "D2GFX_DrawImage",
+        "DrawImage",
         "GetBuySellBtnDC6",
         "GetMouseX",
         "GetMouseY",

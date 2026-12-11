@@ -48,19 +48,19 @@ static uint32_t gnSmackerDecodeState = 0; D2_STATIC_GUARD(gnSmackerDecodeState, 
 
 namespace D2Gdi::Renderer::Windowed {
 
-void __fastcall AdjustPerspectivePosition_Unref_00646010(int nPosX, int nPosY, int nBais, int * pXAdjust, int * pYAdjust) {
+void __fastcall AdjustPerspectivePosition2(int nPosX, int nPosY, int nBais, int * pXAdjust, int * pYAdjust) {
 
 }
 
-void __fastcall AdjustPerspectivePosition_Unref_006460d0(int nPosX, int nPosY, int nBais, int * pXAdjust, int * pYAdjust) {
+void __fastcall AdjustPerspectivePosition3(int nPosX, int nPosY, int nBais, int * pXAdjust, int * pYAdjust) {
 
 }
 
-void __fastcall AdjustPerspectivePosition_Unref_006bf250(int nPosX, int nPosY, int nBais, int * pXAdjust, int * pYAdjust) {
+void __fastcall AdjustPerspectivePosition4(int nPosX, int nPosY, int nBais, int * pXAdjust, int * pYAdjust) {
 
 }
 
-BOOL __fastcall Initialize(HINSTANCE hInstance) {
+BOOL __fastcall Init(HINSTANCE hInstance) {
     return 1;
 }
 
@@ -89,7 +89,7 @@ void __fastcall ClearCaches() {
 }
 
 // Allocates the GDI DIB section for windowed software rendering. Maps resolution mode (0=640×480, 1/2=800×600, 3=1360×700) to window dimensions, creates BITMAPINFO header with 8-bit indexed color, calls CreateDIBSection to allocate shared bitmap memory. Stores HBITMAP handle in RENDERER_WINDOWED_hDIBitmap global and pixel buffer pointer in ppvBits_007c9154. Initializes Y-buffer table via fpFillYBufferTable callback.
-static void __stdcall RENDERER_WINDOWED_AllocateDIBSection(int nResolutionMode) {
+static void __stdcall AllocDIBSection(int nResolutionMode) {
     int nHeight;
     int nWidth;
     BITMAPINFO256 sBitmapInfo;
@@ -125,21 +125,21 @@ static void __stdcall RENDERER_WINDOWED_AllocateDIBSection(int nResolutionMode) 
     D2GfxRendereInitFunctionsStrc->nfpFillYBufferTable(gpRenderBackBufferBits, RENDERER_nWindowWidth, RENDERER_nWindowHeight, 0);
 }
 
-BOOL __fastcall CreateWindow(HWND hWnd, int nResolutionMode) {
+BOOL __fastcall RendererCreateWindow(HWND hWnd, int nResolutionMode) {
     D2LogPalette256Strc sLogPalette;
     gnGlideWindowHandle = hWnd;
-    RENDERER_WINDOWED_AllocateDIBSection(nResolutionMode);
+    AllocDIBSection(nResolutionMode);
     memset(gaDirectDrawDitherPaletteRemap, 0, sizeof(gaDirectDrawDitherPaletteRemap));
     sLogPalette.palVersion = 0x300;
     sLogPalette.palNumEntries = 0x100;
     memset(sLogPalette.palPalEntry, 0, sizeof(sLogPalette.palPalEntry));
     /* LOGPALETTE * plpal for CreatePalette */ RENDERER_WINDOWED_hPalette = CreatePalette((LOGPALETTE*)&sLogPalette);
-    RENDERER_WINDOWED_CreateDebugFont();
-    RENDERER_WINDOWED_UpdateScaleFactor(nResolutionMode);
+    CreateDebugFont();
+    UpdateScaleFactor2(nResolutionMode);
     return 1;
 }
 
-void Unreferenced_006c7c90() {
+void FreeDIBSection() {
     DeleteObject(RENDERER_WINDOWED_hDIBitmap);
     gpRenderBackBufferBits = 0;
     D2GfxRendereInitFunctionsStrc->nfpFillYBufferTable(nullptr, 0, 0, 0);
@@ -157,8 +157,8 @@ BOOL __fastcall CheckCutScene() {
     return 0;
 }
 
-BOOL __stdcall RENDERER_WINDOWED_DestroyWindow() {
-    RENDERER_WINDOWED_DestroyDebugFont();
+BOOL __stdcall WindowedDestroyWindow() {
+    FreeDebugFont();
     /* HGDIOBJ ho for DeleteObject */ DeleteObject(RENDERER_WINDOWED_hDIBitmap);
     gpRenderBackBufferBits = 0;
     D2GfxRendereInitFunctionsStrc->nfpFillYBufferTable(nullptr, 0, 0, 0);
@@ -187,7 +187,7 @@ BOOL __fastcall BeginScene(BOOL bClear, BYTE nRed, BYTE nGreen, BYTE nBlue) {
 
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&RENDERER_SelectedRendererCore->sLock);
     if (bClear) {
-      RENDERER_WINDOWED_ClearScreen(1, nRed, nGreen, nBlue);
+      ClearScreen2(1, nRed, nGreen, nBlue);
     }
 
     return 1;
@@ -267,7 +267,7 @@ void __fastcall SetPaletteTable(BYTE * * ppPaletteTable) {
 }
 
 // Windowed GDI renderer helper functions - DIB section allocation, palette conversion, line drawing (Bresenham), crop rect calculation, Smacker video blitting
-HBITMAP __stdcall RENDERER_WINDOWED_GetBitmapHandle() {
+HBITMAP __stdcall GetBitmapHandle() {
     return RENDERER_WINDOWED_hDIBitmap;
 }
 
@@ -307,8 +307,8 @@ BOOL __fastcall ResizeWindow(HWND hWnd, BOOL bForceResize) {
     /* HGDIOBJ ho for DeleteObject */ DeleteObject(RENDERER_WINDOWED_hDIBitmap);
     gpRenderBackBufferBits = 0;
     D2GfxRendereInitFunctionsStrc->nfpFillYBufferTable(nullptr, 0, 0, 0);
-    RENDERER_WINDOWED_AllocateDIBSection(bForceResize);
-    RENDERER_WINDOWED_UpdateScaleFactor(bForceResize);
+    AllocDIBSection(bForceResize);
+    UpdateScaleFactor2(bForceResize);
     return 1;
 }
 
@@ -327,7 +327,7 @@ static inline int RENDERER_WINDOWED_AbsDelta(int nValue, int nTarget) {
 }
 
 // Palette quantization via brute-force nearest-neighbor search. Iterates all 256 palette entries (prgbq_00989c40), calculates Manhattan distance (|R1-R2| + |G1-G2| + |B1-B2|) in RGB space, returns index of closest match. Classic indexed color dithering support for 8-bit framebuffer.
-uint8_t __fastcall RENDERER_WINDOWED_FindNearestPaletteIndex(int nRed, int nBlue, int nGreen) {
+uint8_t __fastcall FindNearestPaletteIndex(int nRed, int nBlue, int nGreen) {
     uint8_t nBestIdx = 0;
     int nBestDist = 10000;
     int nPaletteIdx = 1;
@@ -354,7 +354,7 @@ int * __fastcall GetRendererStatistics() {
 
 // Stores RENDERER_WINDOWED_hPalette in *phPalette and the RGBQUAD table at 0x989c40 in *ppRgbQuad; halts (lines 546/547) on a NULL out-pointer.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
-void __fastcall RENDERER_WINDOWED_GetPalette(HPALETTE * phPalette, RGBQUAD * * ppRgbQuad) {
+void __fastcall GetPalette(HPALETTE * phPalette, RGBQUAD * * ppRgbQuad) {
     if (!phPalette) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x222);
       exit(-1);
@@ -371,7 +371,7 @@ void __fastcall RENDERER_WINDOWED_GetPalette(HPALETTE * phPalette, RGBQUAD * * p
 }
 
 // Windowed GDI renderer helper functions - DIB section allocation, palette conversion, line drawing (Bresenham), crop rect calculation, Smacker video blitting
-void __fastcall RENDERER_WINDOWED_GetFramebufferInfo(BYTE * * ppvBitsOut, uint32_t * pnHeightOut, uint32_t * pnWidthOut) {
+void __fastcall GetFramebufferInfo(BYTE * * ppvBitsOut, uint32_t * pnHeightOut, uint32_t * pnWidthOut) {
     if (!ppvBitsOut) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x230);
       exit(-1);
@@ -391,7 +391,7 @@ void __fastcall RENDERER_WINDOWED_GetFramebufferInfo(BYTE * * ppvBitsOut, uint32
     }
 }
 
-HBITMAP __stdcall RENDERER_WINDOWED_GetInitFunctionsStrc() {
+HBITMAP __stdcall GetInitFuncsStrc() {
     return (HBITMAP)D2GfxRendereInitFunctionsStrc;
 }
 
@@ -416,7 +416,7 @@ BOOL __fastcall DrawShadowTile(D2TileLibraryEntryStrc * pTile, int32_t nPosX, in
         const int nSubtileY = pTile->pSubTiles[i].nOffsetY + nPosY;
         if (nSubtileX >= nClipLeft && nSubtileX < nClipRight && nSubtileY >= -0x20 && nSubtileY < nClipBottom) {
           bAnyDrawn = 1;
-          if (RENDERER_WINDOWED_CheckBlendedShadowsEnabled()) {
+          if (CheckBlendedShadowsEnabled()) {
             D2GfxRendereInitFunctionsStrc->nfpDrawBlendedVisTile(pTile->pSubTiles[i].pPixelData, nSubtileX, nSubtileY, 0xc0);
           } else {
             D2GfxRendereInitFunctionsStrc->nfpDrawVisTile(pTile->pSubTiles[i].pPixelData, nSubtileX, nSubtileY);
@@ -496,7 +496,7 @@ BOOL __fastcall DrawWallTile(D2TileLibraryEntryStrc * pTile, int nPosX, int nPos
     return bAnyDrawn;
 }
 
-void __fastcall SetDefaultPerspectiveFactor_Unref_006c95c0() {
+void __fastcall SetDefaultPerspectiveFactor2() {
 
 }
 
@@ -541,7 +541,7 @@ static inline void RENDERER_WINDOWED_RemapSmackerRow(uint8_t * pDst, const uint8
     }
 }
 
-static void __stdcall RENDERER_WINDOWED_BlitSmackerFrame(int nWidth, D2SmackerContextStrc * pSmacker, int nHeight) {
+static void __stdcall BlitSmackerFrame(int nWidth, D2SmackerContextStrc * pSmacker, int nHeight) {
     const uint8_t* pSrcRow = (uint8_t*)gnSmackerGlideYOffset.pFrameBuffer;
     uint8_t* pDstRow = (pSmacker->nY - nHeight) * RENDERER_nWindowWidth + pSmacker->nX + gpRenderBackBufferBits;
     int nRowsLeft = nHeight;
@@ -650,12 +650,12 @@ void __fastcall PlayerSmacker(D2SmackerContextStrc * pContext) {
           }
         }
         if (!gnRenderState && gnSmackerDecodeState) {
-          RENDERER_WINDOWED_BlitSmackerFrame(hSmack->Width, pContext, hSmack->Height);
+          BlitSmackerFrame(hSmack->Width, pContext, hSmack->Height);
         }
       }
     } else {
       if (!gnRenderState) {
-        RENDERER_WINDOWED_BlitSmackerFrame(0x1d4, pContext, 0x3c);
+        BlitSmackerFrame(0x1d4, pContext, 0x3c);
         return;
       }
     }

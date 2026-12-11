@@ -52,7 +52,7 @@
       "calledFunctions": [
         "MINIPANEL_DrawBackground",
         "memset",
-        "D2GFX_DrawImage"
+        "DrawImage"
       ],
       "usedTypes": [
         "D2GfxDataStrc",
@@ -79,7 +79,7 @@
       "calledFunctions": [
         "MINIPANEL_DrawButton",
         "memset",
-        "D2GFX_DrawImage"
+        "DrawImage"
       ],
       "usedTypes": [
         "D2GfxDataStrc",
@@ -139,7 +139,7 @@
       "calledFunctions": [
         "MINIPANEL_DrawAllButtons",
         "memset",
-        "D2GFX_DrawImage"
+        "DrawImage"
       ],
       "usedTypes": [
         "D2GfxDataStrc",
@@ -513,7 +513,7 @@
         "IsLeftScreenOpen",
         "IsRightScreenOpen",
         "memset",
-        "D2GFX_DrawImage",
+        "DrawImage",
         "MINIPANEL_CalculateButtonPositions",
         "MINIPANEL_DrawAllButtons",
         "MINIPANEL_HandleMouseHover",

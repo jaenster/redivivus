@@ -5882,7 +5882,7 @@ void __stdcall TEXT_CloseScrollingText() {
 // 1.14d mac: 000f332c
 void __stdcall TEXT_DrawScrollBackground() {
     D2GfxDataStrc sGfxData;
-    D2gfx::D2GFX::D2GFX_DrawSolidRectEx(Inv::gnPanelOffsetX, Inv::gnPanelOffsetY - 0xe0 + Inv::ScreenSizeY, ui::ScreenSizeX / 2, Inv::ScreenSizeY - 0x30, 0, DRAW_SOLID);
+    D2gfx::D2GFX::DrawSolidRectEx(Inv::gnPanelOffsetX, Inv::gnPanelOffsetY - 0xe0 + Inv::ScreenSizeY, ui::ScreenSizeX / 2, Inv::ScreenSizeY - 0x30, 0, DRAW_SOLID);
     if (!gpQuestScrollImageBg) {
       char szImagePath[260];
       /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szImagePath, "%s\\UI\\MENU\\scroin", "DATA\\GLOBAL");
@@ -5894,16 +5894,16 @@ void __stdcall TEXT_DrawScrollBackground() {
     sGfxData.pDC6 = pScrollBgImage;
     sGfxData.nDirection = 0;
     sGfxData.nFrameNumber = 0;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, Inv::gnPanelOffsetX, Inv::gnPanelOffsetY - 0x6d + Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, Inv::gnPanelOffsetX, Inv::gnPanelOffsetY - 0x6d + Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
     sGfxData.nFrameNumber = 1;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, Inv::gnPanelOffsetX + 0x100, Inv::gnPanelOffsetY - 0x6d + Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, Inv::gnPanelOffsetX + 0x100, Inv::gnPanelOffsetY - 0x6d + Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
     sGfxData.nFrameNumber = 2;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, Inv::gnPanelOffsetX, Inv::gnPanelOffsetY - 0x31 + Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, Inv::gnPanelOffsetX, Inv::gnPanelOffsetY - 0x31 + Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
     sGfxData.nFrameNumber = 3;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, Inv::gnPanelOffsetX + 0x100, Inv::gnPanelOffsetY - 0x31 + Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, Inv::gnPanelOffsetX + 0x100, Inv::gnPanelOffsetY - 0x31 + Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
     sGfxData.pDC6 = ui::GetBuySellBtnDC6();
     sGfxData.nFrameNumber = 10;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, Inv::gnPanelOffsetX + 0x115, Inv::gnPanelOffsetY - 0x3d + Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, Inv::gnPanelOffsetX + 0x115, Inv::gnPanelOffsetY - 0x3d + Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
 }
 
 // 1.14d mac: 000f2fad
@@ -5989,12 +5989,12 @@ void __stdcall TEXT_DrawQuestScrollAnimation(int32_t bDraw) {
             exit(-1);
           }
 
-          D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gaTextDrawAnimPos[nLineValue * 2] + Inv::gnPanelOffsetX, gaTextDrawAnimPos[nLineValue * 2 + 1] - Inv::gnPanelOffsetY, -1, eDrawMode, nullptr);
+          D2gfx::D2GFX::DrawImage(&sGfxData, gaTextDrawAnimPos[nLineValue * 2] + Inv::gnPanelOffsetX, gaTextDrawAnimPos[nLineValue * 2 + 1] - Inv::gnPanelOffsetY, -1, eDrawMode, nullptr);
           D2GfxDataStrc sOverlay;
           memset(&sOverlay, 0, sizeof(sOverlay));
           sOverlay.pDC6 = gpQuestScrollImageTop;
           sOverlay.nFrameNumber = nElapsed >= 21 ? 0 : nElapsed;
-          D2gfx::D2GFX::D2GFX_DrawImage(&sOverlay, gaTextAnimBounds[nLineValue * 2] + Inv::gnPanelOffsetX, gaTextAnimBounds[nLineValue * 2 + 1] - Inv::gnPanelOffsetY, -1, DRAW_LIGHTTRANSPARENT, nullptr);
+          D2gfx::D2GFX::DrawImage(&sOverlay, gaTextAnimBounds[nLineValue * 2] + Inv::gnPanelOffsetX, gaTextAnimBounds[nLineValue * 2 + 1] - Inv::gnPanelOffsetY, -1, DRAW_LIGHTTRANSPARENT, nullptr);
         }
       }
     }

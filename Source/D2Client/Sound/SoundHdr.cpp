@@ -1009,8 +1009,8 @@ static void SOUND_LocalizeSoundPath(char * pszOutPath, char * szFormat, char * p
 // different conventions - fpRequiredUserAction (BOOL __cdecl(void)), UI_ShowPopupDialog and
 // NET_D2GS_CLIENT_Send_0x6D_PING (void __stdcall(void)). Typing it void * split it into two register
 // variables with disjoint live ranges: pfnCallback, which reaches MPQ_LoadVideoMpqFiles, and pfFrame,
-// which reaches D2GFX_PlayCutScene and only ever holds PING or 0. void * is the honest type for both -
-// it is what D2GFX_PlayCutScene declares for the parameter - and no call is made through either slot
+// which reaches PlayCutScene and only ever holds PING or 0. void * is the honest type for both -
+// it is what PlayCutScene declares for the parameter - and no call is made through either slot
 // here.
 // Passes LOADER_RunInsertDiscPopup by address.
 void __fastcall ExitGamePlayCutScene(int32_t nCutsceneId) {
@@ -1091,15 +1091,15 @@ void __fastcall ExitGamePlayCutScene(int32_t nCutsceneId) {
       UI::ui::SetUIFlag(UI_NODRAW, UI_SET, 0);
       if (D2Win::D2GFX::BeginCutSceneAtResolutionMode0()) {
         if (gbCutsceneActive) {
-          D2gfx::D2GFX::D2GFX_PlayCutScene(szSoundPath, nPlayMode, 0);
+          D2gfx::D2GFX::PlayCutScene(szSoundPath, nPlayMode, 0);
         } else {
-          D2gfx::D2GFX::D2GFX_PlayCutScene(szSoundPath, nPlayMode, (void*)GAME::Msg::NET_D2GS_CLIENT_Send_0x6D_PING);
+          D2gfx::D2GFX::PlayCutScene(szSoundPath, nPlayMode, (void*)GAME::Msg::NET_D2GS_CLIENT_Send_0x6D_PING);
         }
         bCutscenePlayed = 1;
       }
 
       if (nCutsceneId != 5 || !geCutsceneCurrentSoundId) {
-        D2Win::D2GFX::SetResolutionModeWithEndCutScene(D2gfx::D2GFX::D2GFX_GetResolutionMode());
+        D2Win::D2GFX::SetResolutionModeWithEndCutScene(D2gfx::D2GFX::GetResolutionMode());
         UI::ui::SetUIFlag(UI_NODRAW, UI_RESET, 0);
         bExitCutsceneActive = 0;
       }
@@ -1110,7 +1110,7 @@ void __fastcall ExitGamePlayCutScene(int32_t nCutsceneId) {
         D2Win::Src::D2WinArchive::MPQ_UnloadAllMediaMpqFiles();
       }
       if (bCutscenePlayed) {
-        D2Win::D2GFX::SetResolutionModeWithEndCutScene(D2gfx::D2GFX::D2GFX_GetResolutionMode());
+        D2Win::D2GFX::SetResolutionModeWithEndCutScene(D2gfx::D2GFX::GetResolutionMode());
       }
 
       Engine::LOADER_SetConnectionLostFlag(1);
@@ -1130,12 +1130,12 @@ void __fastcall ExitGamePlayCutScene(int32_t nCutsceneId) {
         }
 
         if (D2Win::D2GFX::BeginCutSceneAtResolutionMode0()) {
-          D2gfx::D2GFX::D2GFX_PlayCutScene(szSoundPath, nPlayMode, (void*)GAME::Msg::NET_D2GS_CLIENT_Send_0x6D_PING);
+          D2gfx::D2GFX::PlayCutScene(szSoundPath, nPlayMode, (void*)GAME::Msg::NET_D2GS_CLIENT_Send_0x6D_PING);
           Sound::SoundHdr::SOUNDHDR_UpdateRegistryVersion(nCutsceneId);
         }
       }
 
-      D2Win::D2GFX::SetResolutionModeWithEndCutScene(D2gfx::D2GFX::D2GFX_GetResolutionMode());
+      D2Win::D2GFX::SetResolutionModeWithEndCutScene(D2gfx::D2GFX::GetResolutionMode());
       UI::ui::SetUIFlag(UI_NODRAW, UI_RESET, 0);
       bExitCutsceneActive = 0;
       geCutsceneCurrentSoundId = 0;

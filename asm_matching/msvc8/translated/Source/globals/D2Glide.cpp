@@ -293,11 +293,11 @@ namespace D2Glide { namespace Renderer { namespace Glide {
 // =============================================================================
 
 D2RendererFunctionsStrc GlideFunctionTable = {
-    /* .nfpInitialize = */ &D2Glide::Renderer::Glide::Initialize,
+    /* .nfpInitialize = */ &D2Glide::Renderer::Glide::Init,
     /* .nfpInitPerspective = */ &D2Glide::Renderer::Glide::InitPerspective,
     /* .nfpRelease = */ (fpRelease)&D2Glide::Renderer::Glide::Release,
-    /* .nfpCreateWindow = */ (fpCreateWindow)&D2Glide::Renderer::Glide::CreateWindow,
-    /* .nfpDestroyWindow = */ &D2Glide::Renderer::Glide::RENDERER_GLIDE_DestroyWindow,
+    /* .nfpCreateWindow = */ (fpCreateWindow)&D2Glide::Renderer::Glide::RendererCreateWindow,
+    /* .nfpDestroyWindow = */ &D2Glide::Renderer::Glide::GlideDestroyWindow,
     /* .nfpEndCutScene = */ (fpEndCutScene)&D2Glide::Renderer::Glide::EndCutScene,
     /* .nfpBeginScene = */ &D2Glide::Renderer::Glide::BeginScene,
     /* .fpEndScene1 = */ &D2Glide::Renderer::Glide::EndScene1,

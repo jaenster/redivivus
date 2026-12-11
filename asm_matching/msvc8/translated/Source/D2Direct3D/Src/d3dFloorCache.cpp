@@ -59,7 +59,7 @@ static inline D3DFloorCacheNodeStrc* __fastcall D3DFLOOR_PopUsedHead(D3DFloorCac
     return pNode;
 }
 
-int __fastcall D3DFLOOR_Initialize(D3DFloorCacheStrc * pCache, int nBaseMemoryUsed, int nAvailableMemory, uint32_t dwTextureSize) {
+int __fastcall Init(D3DFloorCacheStrc * pCache, int nBaseMemoryUsed, int nAvailableMemory, uint32_t dwTextureSize) {
     D3DFloorCacheNodeStrc* pCurrentNode;
     pCache->nMaxNodes = (uint32_t)(nAvailableMemory - nBaseMemoryUsed) / dwTextureSize;
     pCache->nMaxNodes = pCache->nMaxNodes < 0x400 ? pCache->nMaxNodes : 0x400;
@@ -82,7 +82,7 @@ int __fastcall D3DFLOOR_Initialize(D3DFloorCacheStrc * pCache, int nBaseMemoryUs
         pCurrentNode->pPrev = &pCache->pNodeBuffer[nNodeIndex - 1];
       }
 
-      bSurfaceCreated = Renderer::RENDERER_D3D_CreateSurfaceWithTexture(&pCurrentNode->pSurface, (void**)&pCurrentNode->pTexture, gnD3DTextureCacheBlockSize, gnD3DTextureCacheCount);
+      bSurfaceCreated = Renderer::CreateSurfaceWithTexture(&pCurrentNode->pSurface, (void**)&pCurrentNode->pTexture, gnD3DTextureCacheBlockSize, gnD3DTextureCacheCount);
       if (!bSurfaceCreated) {
         if (pCurrentNode->pPrev) {
           pCurrentNode->pPrev->pNext = 0;
@@ -106,7 +106,7 @@ int __fastcall D3DFLOOR_Initialize(D3DFloorCacheStrc * pCache, int nBaseMemoryUs
     return pCache->nMaxNodes * dwTextureSize + nBaseMemoryUsed;
 }
 
-void __fastcall D3DFLOOR_SetPalette(D3DFloorCacheStrc * pCache, void * pPalette) {
+void __fastcall SetPalette(D3DFloorCacheStrc * pCache, void * pPalette) {
     if (!pPalette) {
       return;
     }
@@ -116,14 +116,14 @@ void __fastcall D3DFLOOR_SetPalette(D3DFloorCacheStrc * pCache, void * pPalette)
       if (pNode->pSurface) {
         DWORD nResult = pNode->pSurface->SetPalette((IDirectDrawPalette*)pPalette);
         if (nResult) {
-          Renderer::DIRECTD3D_LogError("SetPalette (floor surface)", nResult);
+          Renderer::DirectD3DLogError("SetPalette (floor surface)", nResult);
           return;
         }
       }
     }
 }
 
-static void __fastcall D3DFLOOR_InsertNodeAtTail(D3DFloorCacheNodeStrc * pNode, D3DFloorCacheStrc * pCache) {
+static void __fastcall InsertNodeAtTail(D3DFloorCacheNodeStrc * pNode, D3DFloorCacheStrc * pCache) {
     if (!pCache->pUsedHead) {
       pCache->pUsedHead = pNode;
     } else {
@@ -166,7 +166,7 @@ static inline D3DFloorCacheNodeStrc* D3DFLOOR_PopFreeHeadInline(D3DFloorCacheStr
     return pNode;
 }
 
-D3DFloorCacheNodeStrc * __fastcall D3DFLOOR_RemoveNodeByIndex(D3DFloorCacheStrc * pCache, int nIndex) {
+D3DFloorCacheNodeStrc * __fastcall RemoveNodeByIndex(D3DFloorCacheStrc * pCache, int nIndex) {
     D3DFloorCacheNodeStrc* pNextNode;
     D3DFloorCacheNodeStrc* pUsedHead = pCache->pUsedHead;
     if (!pUsedHead) {
@@ -202,7 +202,7 @@ D3DFloorCacheNodeStrc * __fastcall D3DFLOOR_RemoveNodeByIndex(D3DFloorCacheStrc 
     return pTargetNode;
 }
 
-static int __stdcall D3DFLOOR_AllocateNodeFromFreeList(D3DFloorCacheStrc * pCache) {
+static int __stdcall AllocNodeFromFreeList(D3DFloorCacheStrc * pCache) {
     if (pCache->nUsedCount == pCache->nMaxNodes) {
       return 0;
     }
@@ -237,10 +237,10 @@ static int __stdcall D3DFLOOR_AllocateNodeFromFreeList(D3DFloorCacheStrc * pCach
 }
 
 // Moves the floor-cache node for the 1-based nIndex to the most-recently-used end: returns at once if
-// fewer than 2 nodes are in use, otherwise D3DFLOOR_RemoveNodeByIndex(nIndex-1) then
-// D3DFLOOR_InsertNodeAtTail. Halts on line 199 (nIndex 0), 200 (nIndex > nMaxNodes) or 0xc9 (negative).
-// Provenance: 1.14d asm 006bb2d0; Direct3D twin of GLFLOOR_PromoteNodeToMRU (0050f670).
-void __fastcall D3DFLOOR_PromoteNodeToMRU(D3DFloorCacheStrc * pCache, int nIndex) {
+// fewer than 2 nodes are in use, otherwise RemoveNodeByIndex(nIndex-1) then
+// InsertNodeAtTail. Halts on line 199 (nIndex 0), 200 (nIndex > nMaxNodes) or 0xc9 (negative).
+// Provenance: 1.14d asm 006bb2d0; Direct3D twin of PromoteNodeToMRU (0050f670).
+void __fastcall PromoteNodeToMRU(D3DFloorCacheStrc * pCache, int nIndex) {
     D3DFloorCacheNodeStrc* pNode;
     if (pCache->nUsedCount <= 1) {
       return;
@@ -257,15 +257,15 @@ void __fastcall D3DFLOOR_PromoteNodeToMRU(D3DFloorCacheStrc * pCache, int nIndex
         exit(-1);
       }
 
-      pNode = D3DFLOOR_RemoveNodeByIndex(pCache, nIndex - 1);
-      D3DFLOOR_InsertNodeAtTail(pNode, pCache);
+      pNode = RemoveNodeByIndex(pCache, nIndex - 1);
+      InsertNodeAtTail(pNode, pCache);
       return;
     }
 }
 
-// Evicts the least-recently-used node of a D3D floor-texture cache: unlinks the head of the used list, clears its tile's nTextureCacheIndex, appends it to the free list. D3D twin of GLFLOOR_EvictLRU (0050f6d0) without the null-tile halt.
+// Evicts the least-recently-used node of a D3D floor-texture cache: unlinks the head of the used list, clears its tile's nTextureCacheIndex, appends it to the free list. D3D twin of EvictLRU (0050f6d0) without the null-tile halt.
 // Provenance: 1.14d asm 006bb330..006bb38a; no references (EnsureAvailableNode inlines the same body).
-inline void __fastcall D3DFLOOR_EvictLRU(D3DFloorCacheStrc * pCache) {
+inline void __fastcall EvictLRU(D3DFloorCacheStrc * pCache) {
     D3DFloorCacheNodeStrc* pEvictNode;
     if (!pCache->nUsedCount) {
       return;
@@ -290,17 +290,17 @@ inline void __fastcall D3DFLOOR_EvictLRU(D3DFloorCacheStrc * pCache) {
     pCache->nUsedCount--;
 }
 
-// Removes the floor-cache node at 0-based nTileIndex (D3DFLOOR_RemoveNodeByIndex), clears its tile's
+// Removes the floor-cache node at 0-based nTileIndex (RemoveNodeByIndex), clears its tile's
 // nTextureCacheIndex (word [pTile+0x42]) and detaches the tile when one is attached, then appends the node
 // to the free list and decrements nUsedCount. No-op when the cache is empty.
-// Provenance: 1.14d asm 006bb390; Direct3D twin of GLFLOOR_InvalidateByIndex (0050f750) without its null-tile
+// Provenance: 1.14d asm 006bb390; Direct3D twin of InvalidateByIndex (0050f750) without its null-tile
 // halt.
-void __fastcall D3DFLOOR_InvalidateByIndex(D3DFloorCacheStrc * pCache, int nTileIndex) {
+void __fastcall InvalidateByIndex(D3DFloorCacheStrc * pCache, int nTileIndex) {
     if (!pCache->nUsedCount) {
       return;
     }
 
-    D3DFloorCacheNodeStrc* pDVar1 = D3DFLOOR_RemoveNodeByIndex(pCache, nTileIndex);
+    D3DFloorCacheNodeStrc* pDVar1 = RemoveNodeByIndex(pCache, nTileIndex);
     if (pDVar1) {
       if (pDVar1->pTile) {
         pDVar1->pTile->nTextureCacheIndex = 0;
@@ -322,7 +322,7 @@ void __fastcall D3DFLOOR_InvalidateByIndex(D3DFloorCacheStrc * pCache, int nTile
 }
 
 // @sourcefile .\Src\d3dFloorCache.cpp
-void __fastcall D3DFLOOR_Free(D3DFloorCacheStrc * pCache, BOOL bInvalidateAll) {
+void __fastcall Free(D3DFloorCacheStrc * pCache, BOOL bInvalidateAll) {
     int nNodeIndex;
     IUnknown* pIface2;
     IUnknown* pIface;
@@ -353,7 +353,7 @@ void __fastcall D3DFLOOR_Free(D3DFloorCacheStrc * pCache, BOOL bInvalidateAll) {
       }
       if (bInvalidateAll) {
         while (pCache->nUsedCount) {
-          D3DFLOOR_EvictLRU(pCache);
+          EvictLRU(pCache);
         }
       }
       if (pCache->pNodeBuffer) {
@@ -383,19 +383,19 @@ static inline int D3DFLOOR_AllocateNodeInline(D3DFloorCacheStrc * pCache) {
     return pNode->nIndex + 1;
 }
 
-int32_t __fastcall D3DFLOOR_EnsureAvailableNode(D3DFloorCacheStrc * pCache) {
-    int nAllocResult = D3DFLOOR_AllocateNodeFromFreeList(pCache);
+int32_t __fastcall EnsureAvailableNode(D3DFloorCacheStrc * pCache) {
+    int nAllocResult = AllocNodeFromFreeList(pCache);
     while (!nAllocResult) {
-      D3DFLOOR_EvictLRU(pCache);
+      EvictLRU(pCache);
       nAllocResult = D3DFLOOR_AllocateNodeInline(pCache);
     }
 
     return nAllocResult;
 }
 
-void __fastcall D3D_InvalidateTileCachesForEntry(D2TileLibraryEntryStrc * pTile) {
+void __fastcall InvalidateTileCachesForEntry(D2TileLibraryEntryStrc * pTile) {
     if (pTile->nTextureCacheIndex > 0) {
-      D3DFLOOR_InvalidateByIndex(&gD3DFloorTextureCache, (int)(short int)(pTile->nTextureCacheIndex - 1));
+      InvalidateByIndex(&gD3DFloorTextureCache, (int)(short int)(pTile->nTextureCacheIndex - 1));
     }
 
     int nOpEntryIndex = 0;
@@ -407,14 +407,14 @@ void __fastcall D3D_InvalidateTileCachesForEntry(D2TileLibraryEntryStrc * pTile)
       short int wSubtileId;
       wSubtileId = pTile->pSubTiles[nOpEntryIndex].nTextureCacheIndex;
       if (wSubtileId > 0) {
-        d3dSubtileCache::D3DSUBTILE_InvalidateByIndex(&gD3DSubtileTextureCache, (int)(short int)(wSubtileId - 1));
+        d3dSubtileCache::InvalidateByIndex(&gD3DSubtileTextureCache, (int)(short int)(wSubtileId - 1));
       }
 
       nOpEntryIndex++;
     } while (nOpEntryIndex < pTile->nSubTiles);
 }
 
-void __stdcall D3D_RenderBinkVideoFrame() {
+void __stdcall DrawBinkVideoFrame() {
     DDSURFACEDESC2 dwSurfDescSize;
     if (!gnGlideWindowHandle) {
       return;
@@ -444,10 +444,10 @@ void __stdcall D3D_RenderBinkVideoFrame() {
     BinkNextFrame(gpBinkVideoD3D);
 }
 
-void __fastcall D3D_PlayBinkVideo(char * szVideoPath, int nAudioMode, fnBinkFrameCallback pfnCallback) {
+void __fastcall PlayBinkVideo(char * szVideoPath, int nAudioMode, fnBinkFrameCallback pfnCallback) {
     // Static local variables (originally global data)
-    static uint32_t gbBinkVideoExitProcess; D2_STATIC_GUARD_BSS(gbBinkVideoExitProcess, "D2Direct3D::d3dFloorCache::D3D_PlayBinkVideo::gbBinkVideoExitProcess");
-    static unsigned int gdwBinkVideoClickTime; D2_STATIC_GUARD_BSS(gdwBinkVideoClickTime, "D2Direct3D::d3dFloorCache::D3D_PlayBinkVideo::gdwBinkVideoClickTime");
+    static uint32_t gbBinkVideoExitProcess; D2_STATIC_GUARD_BSS(gbBinkVideoExitProcess, "D2Direct3D::d3dFloorCache::PlayBinkVideo::gbBinkVideoExitProcess");
+    static unsigned int gdwBinkVideoClickTime; D2_STATIC_GUARD_BSS(gdwBinkVideoClickTime, "D2Direct3D::d3dFloorCache::PlayBinkVideo::gdwBinkVideoClickTime");
 
     uint32_t dwBinkOpenFlags;
     tagMSG sMsg;
@@ -535,7 +535,7 @@ void __fastcall D3D_PlayBinkVideo(char * szVideoPath, int nAudioMode, fnBinkFram
             TranslateMessage(&sMsg);
             DispatchMessageA(&sMsg);
           } else if (!BinkWait(gpBinkVideoD3D)) {
-            D3D_RenderBinkVideoFrame();
+            DrawBinkVideoFrame();
           } else {
             Sleep(1);
           }

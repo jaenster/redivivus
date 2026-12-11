@@ -18,7 +18,7 @@
         "GetCurrentRoom",
         "DRLGROOM_GetLevelIdFromRoom",
         "TXT_Levels_GetLine",
-        "D2GFX_GetResolutionMode"
+        "GetResolutionMode"
       ],
       "usedTypes": [
         "D2LevelsTxt",
@@ -270,7 +270,7 @@
       "namespace": "D2Client::GAME::Draw",
       "calledFunctions": [
         "DRAW_CalcRoofLightGridPerspective",
-        "D2GFX_AdjustPerspectivePosition"
+        "AdjustPerspectivePosition"
       ],
       "usedTypes": [
         "D2GfxLightExStrc",
@@ -315,7 +315,7 @@
       ],
       "namespace": "D2Client::GAME::Draw",
       "calledFunctions": [
-        "D2GFX_AdjustPerspectivePosition",
+        "AdjustPerspectivePosition",
         "DRAW_CoordIsInCoord",
         "DRAW_CalcRoofLightPerspective",
         "DRLGENV_GetIntensityFromAct",
@@ -375,7 +375,7 @@
         "DRAW_CalcRoofLightGridOrtho",
         "DRAW_CalcRoofLightPerspective",
         "DRAW_CalcRoofLightGridPerspective",
-        "D2GFX_DrawGroundTile",
+        "DrawGroundTile",
         "RollBetweenMinAndMax",
         "WEATHER_SpawnSplash",
         "WEATHER_SpawnBubble",
@@ -515,15 +515,15 @@
       "namespace": "D2Client::GAME::Draw",
       "calledFunctions": [
         "DrawFloorByViewAndFloor",
-        "D2GFX_GetLowQuality",
-        "D2GFX_IsPerspectiveActive",
+        "GetLowQuality",
+        "IsPerspectiveActive",
         "gnRecordingIndex",
         "WEATHER_FloatPassthrough",
         "DRAW_GetTypeOfBorder",
         "GetCurrentRoom",
         "DRLGROOM_GetLevelIdFromRoom",
         "TXT_Levels_GetLine",
-        "D2GFX_GetResolutionMode",
+        "GetResolutionMode",
         "WEATHER_GetCurrentLevelWeatherFlags",
         "GetPlayerUnit_UI",
         "GetInstructionPointer",
@@ -577,8 +577,8 @@
         "dRoofDraw",
         "GetTickCount",
         "GetCurrentEngine",
-        "D2GFX_IsPerspectiveActive",
-        "D2GFX_GetLowQuality",
+        "IsPerspectiveActive",
+        "GetLowQuality",
         "DRAW_GetTypeOfBorder",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -586,7 +586,7 @@
         "GetIntensityFlagsForTile",
         "DRAW_CalcRoofLightOrtho",
         "DRAW_CalcRoofLightPerspective",
-        "D2GFX_DrawGroundTile"
+        "DrawGroundTile"
       ],
       "usedTypes": [
         "D2DrlgTileDataStrc",

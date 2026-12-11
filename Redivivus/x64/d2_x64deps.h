@@ -27,7 +27,7 @@ struct BINK {
     uint32_t FrameNum;
 };
 
-// BinkOpen flags the game passes (DirectDraw.cpp BINK_PlayVideoFile, 005137e0).
+// BinkOpen flags the game passes (DirectDraw.cpp BinkPlayVideoFile, 005137e0).
 #define BINKFILEHANDLE   0x00800000u  // `name` is a Win32 file HANDLE at the video's offset
 #define BINKCOPY2XH      0x10000000u  // decode at twice the height
 #define BINKCOPY2XHI     0x20000000u  // (interlaced variant; same output size)

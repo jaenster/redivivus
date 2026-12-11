@@ -99,11 +99,11 @@
       "calledFunctions": [
         "WALL2_DrawUnderFloorTiles",
         "DRAW_GetTypeOfBorder",
-        "D2GFX_IsPerspectiveActive",
+        "IsPerspectiveActive",
         "GetTickCount",
         "DRAW_CoordIsInCoord",
-        "D2GFX_DrawWallTile",
-        "D2GFX_DrawTransWallTile"
+        "DrawWallTile",
+        "DrawTransWallTile"
       ],
       "usedTypes": [
         "D2DrlgTileDataStrc",
@@ -140,12 +140,12 @@
       "calledFunctions": [
         "WALL2_DrawWallTilesWithAlpha",
         "DRAW_GetTypeOfBorder",
-        "D2GFX_IsPerspectiveActive",
+        "IsPerspectiveActive",
         "GetCurrentEngine",
         "GetTickCount",
         "DRAW_CoordIsInCoord",
-        "D2GFX_DrawWallTile",
-        "D2GFX_DrawTransWallTile",
+        "DrawWallTile",
+        "DrawTransWallTile",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -189,15 +189,15 @@
       "calledFunctions": [
         "dWallPass",
         "DRAW_GetTypeOfBorder",
-        "D2GFX_IsPerspectiveActive",
+        "IsPerspectiveActive",
         "GetCurrentEngine",
         "GetTickCount",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "DRAW_CoordIsInCoord",
-        "D2GFX_DrawWallTile",
-        "D2GFX_DrawTransWallTile",
+        "DrawWallTile",
+        "DrawTransWallTile",
         "DRAW_WORLD_Unit"
       ],
       "usedTypes": [
@@ -273,9 +273,9 @@
         "DRAW_GetTypeOfBorder",
         "DRAW_CoordIsInCoord",
         "DRAW_WORLD_Unit",
-        "D2GFX_IsPerspectiveActive",
+        "IsPerspectiveActive",
         "DrawUnitShadows",
-        "D2GFX_DrawShadowTile",
+        "DrawShadowTile",
         "WALL2_DrawWallTilesWithAlpha"
       ],
       "usedTypes": [

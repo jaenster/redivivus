@@ -423,7 +423,7 @@ void __stdcall MOUSE_DrawCursorSprite() {
     sGfxData.pDC6 = pCursorsDC6[nCursorDataIndex];
     sGfxData.nDirection = 0;
     sGfxData.nFrameNumber = gCursorAnimationFrame >> 8;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nPositionX, nPositionY, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, nPositionX, nPositionY, -1, DRAW_SOLID, nullptr);
     UI_UpdateCursorAnimation();
 }
 
@@ -435,7 +435,7 @@ void __stdcall UI_DrawCursorIcon() {
     sGfxData.nFrameNumber = gCursorAnimationFrame;
     sGfxData.nDirection = 0;
     int t2_c0 = MouseX;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gnCursorType + t2_c0, MouseY + 0x21, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, gnCursorType + t2_c0, MouseY + 0x21, -1, DRAW_SOLID, nullptr);
 }
 
 // 1.14d mac: 00063534
@@ -514,7 +514,7 @@ void __stdcall UI_DrawCursorWithItem() {
     sGfxData.pDC6 = pCursorsDC6[nCursorIndex];
     sGfxData.nDirection = 0;
     sGfxData.nFrameNumber = gCursorAnimationFrame >> 8;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nPositionX, nPositionY, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, nPositionX, nPositionY, -1, DRAW_SOLID, nullptr);
     UI_UpdateCursorAnimation();
 }
 
@@ -575,7 +575,7 @@ void __stdcall UI_HandleMousePositionUpdate(D2UIMouseMsgStrc * pMsg) {
     gnCursorInitialized = 1;
     MouseX = nMouseX;
     MouseY = nMouseY;
-    if (D2gfx::D2GFX::D2GFX_IsWindowActive() && !Fog::Src::ErrorManager::GetErrorState()) {
+    if (D2gfx::D2GFX::IsWindowActive() && !Fog::Src::ErrorManager::GetErrorState()) {
       bClamped = FALSE;
       if (MouseX > UI::ui::ScreenSizeX - 1) {
         MouseX = UI::ui::ScreenSizeX - 1;

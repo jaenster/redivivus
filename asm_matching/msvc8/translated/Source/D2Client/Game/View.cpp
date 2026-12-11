@@ -313,7 +313,7 @@ void __fastcall SetViewRectangleSize(D2GameViewStrc * pGameView, int32_t xLeft, 
     }
 
     /* int yBottom for SetRect */ /* int xRight for SetRect */ /* int yTop for SetRect */ /* int xLeft for SetRect */ /* LPRECT lprc for SetRect */ SetRect(&pGameView->pView, xLeft, yTop, xRight, yBottom);
-    _bPerspective = D2gfx::D2GFX::D2GFX_IsPerspectiveActive();
+    _bPerspective = D2gfx::D2GFX::IsPerspectiveActive();
     tagRECT* lprc = &pGameView->rcExtendedView;
     /* LPRECT lprc for SetRect */ SetRect(lprc, -0x50, -0x50, UI::ui::ScreenSizeX + 0x50, UI::Inv::ScreenSizeY - 0x2f);
     if (_bPerspective) {
@@ -419,7 +419,7 @@ void __stdcall VIEW_GenerateRandomViewParams(int32_t nStarIndex, int32_t bRespaw
     gaArcaneStarColors[nStarIndex] = gaArcaneStarColorTable[D2_SeedRoll(pStarSeed) & 7];
 }
 
-// Renders the animated star-field overlay used in the Arcane Sanctuary. On first call, seeds a PRNG from SHAKE_StartTickcount, generates 8 brightness-graduated palette entries into gaArcaneStarColorTable, then calls VIEW_GenerateRandomViewParams for each of the 256 stars. Each frame, draws all 256 stars as single-pixel lines using D2GFX_DrawLine. Every 40 ms (tick delta > 0x28), advances each star's X position by its velocity; stars that fall off-screen are re-randomised via VIEW_GenerateRandomViewParams.
+// Renders the animated star-field overlay used in the Arcane Sanctuary. On first call, seeds a PRNG from SHAKE_StartTickcount, generates 8 brightness-graduated palette entries into gaArcaneStarColorTable, then calls VIEW_GenerateRandomViewParams for each of the 256 stars. Each frame, draws all 256 stars as single-pixel lines using DrawLine. Every 40 ms (tick delta > 0x28), advances each star's X position by its velocity; stars that fall off-screen are re-randomised via VIEW_GenerateRandomViewParams.
 void __stdcall DRAW_Overlay_ArcaneStars() {
     // Static local variables (originally global data)
     static unsigned int gdwArcaneStarsLastUpdateTick; D2_STATIC_GUARD_BSS(gdwArcaneStarsLastUpdateTick, "D2Client::GAME::View::DRAW_Overlay_ArcaneStars::gdwArcaneStarsLastUpdateTick");
@@ -454,7 +454,7 @@ void __stdcall DRAW_Overlay_ArcaneStars() {
     }
 
     for (int i = 0; i < 0x100; ++i) {
-      D2gfx::D2GFX::D2GFX_DrawLine(gaArcaneStarXPos[i], gaArcaneStarYPos[i], gaArcaneStarXPos[i], gaArcaneStarYPos[i], gaArcaneStarColors[i], 0xff);
+      D2gfx::D2GFX::DrawLine(gaArcaneStarXPos[i], gaArcaneStarYPos[i], gaArcaneStarXPos[i], gaArcaneStarYPos[i], gaArcaneStarColors[i], 0xff);
     }
 
     DWORD dwTickNow = GetTickCount();
@@ -526,47 +526,47 @@ static void DRAW_Background_Ancients(D2UnitStrc * pPlayerUnit) {
     if (pSummitDC6) {
       sGfxData.pDC6 = pSummitDC6;
       sGfxData.nFrameNumber = nCloudFrame;
-      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nScrollOffset, 0x100, -1, DRAW_SOLID, nullptr);
+      D2gfx::D2GFX::DrawImage(&sGfxData, nScrollOffset, 0x100, -1, DRAW_SOLID, nullptr);
       nTileFrameX = (int)(nCloudFrame + 1) % 4;
       sGfxData.nFrameNumber = nTileFrameX;
-      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nScrollOffset + 0x100, 0x100, -1, DRAW_SOLID, nullptr);
+      D2gfx::D2GFX::DrawImage(&sGfxData, nScrollOffset + 0x100, 0x100, -1, DRAW_SOLID, nullptr);
       nFrameIdx = (int)(nCloudFrame + 2) % 4;
       sGfxData.nFrameNumber = nFrameIdx;
-      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nScrollOffset + 0x200, 0x100, -1, DRAW_SOLID, nullptr);
+      D2gfx::D2GFX::DrawImage(&sGfxData, nScrollOffset + 0x200, 0x100, -1, DRAW_SOLID, nullptr);
       nTileFrame3 = (int)(nCloudFrame + 3) % 4;
       sGfxData.nFrameNumber = nTileFrame3;
-      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nScrollOffset + 0x300, 0x100, -1, DRAW_SOLID, nullptr);
+      D2gfx::D2GFX::DrawImage(&sGfxData, nScrollOffset + 0x300, 0x100, -1, DRAW_SOLID, nullptr);
       if (nScrollOffset > 0) {
         sGfxData.nFrameNumber = nTileFrame3;
-        D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nScrollOffset - 0x100, 0x100, -1, DRAW_SOLID, nullptr);
+        D2gfx::D2GFX::DrawImage(&sGfxData, nScrollOffset - 0x100, 0x100, -1, DRAW_SOLID, nullptr);
       }
 
       sGfxData.nFrameNumber = nCloudFrame + 4;
-      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nScrollOffset, 0x200, -1, DRAW_SOLID, nullptr);
+      D2gfx::D2GFX::DrawImage(&sGfxData, nScrollOffset, 0x200, -1, DRAW_SOLID, nullptr);
       sGfxData.nFrameNumber = nTileFrameX + 4;
-      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nScrollOffset + 0x100, 0x200, -1, DRAW_SOLID, nullptr);
+      D2gfx::D2GFX::DrawImage(&sGfxData, nScrollOffset + 0x100, 0x200, -1, DRAW_SOLID, nullptr);
       sGfxData.nFrameNumber = nFrameIdx + 4;
-      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nScrollOffset + 0x200, 0x200, -1, DRAW_SOLID, nullptr);
+      D2gfx::D2GFX::DrawImage(&sGfxData, nScrollOffset + 0x200, 0x200, -1, DRAW_SOLID, nullptr);
       sGfxData.nFrameNumber = nTileFrame3 + 4;
-      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nScrollOffset + 0x300, 0x200, -1, DRAW_SOLID, nullptr);
+      D2gfx::D2GFX::DrawImage(&sGfxData, nScrollOffset + 0x300, 0x200, -1, DRAW_SOLID, nullptr);
       if (nScrollOffset > 0) {
         sGfxData.nFrameNumber = nTileFrame3 + 4;
-        D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nScrollOffset - 0x100, 0x200, -1, DRAW_SOLID, nullptr);
+        D2gfx::D2GFX::DrawImage(&sGfxData, nScrollOffset - 0x100, 0x200, -1, DRAW_SOLID, nullptr);
       }
 
-      dwResMode = D2gfx::D2GFX::D2GFX_GetResolutionMode();
+      dwResMode = D2gfx::D2GFX::GetResolutionMode();
       if (dwResMode == 2) {
         sGfxData.nFrameNumber = nCloudFrame + 8;
-        D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nScrollOffset, 0x300, -1, DRAW_SOLID, nullptr);
+        D2gfx::D2GFX::DrawImage(&sGfxData, nScrollOffset, 0x300, -1, DRAW_SOLID, nullptr);
         sGfxData.nFrameNumber = nTileFrameX + 8;
-        D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nScrollOffset + 0x100, 0x300, -1, DRAW_SOLID, nullptr);
+        D2gfx::D2GFX::DrawImage(&sGfxData, nScrollOffset + 0x100, 0x300, -1, DRAW_SOLID, nullptr);
         sGfxData.nFrameNumber = nFrameIdx + 8;
-        D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nScrollOffset + 0x200, 0x300, -1, DRAW_SOLID, nullptr);
+        D2gfx::D2GFX::DrawImage(&sGfxData, nScrollOffset + 0x200, 0x300, -1, DRAW_SOLID, nullptr);
         sGfxData.nFrameNumber = nTileFrame3 + 8;
-        D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nScrollOffset + 0x300, 0x300, -1, DRAW_SOLID, nullptr);
+        D2gfx::D2GFX::DrawImage(&sGfxData, nScrollOffset + 0x300, 0x300, -1, DRAW_SOLID, nullptr);
         if (nScrollOffset > 0) {
           sGfxData.nFrameNumber = nTileFrame3 + 8;
-          D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nScrollOffset - 0x100, 0x300, -1, DRAW_SOLID, nullptr);
+          D2gfx::D2GFX::DrawImage(&sGfxData, nScrollOffset - 0x100, 0x300, -1, DRAW_SOLID, nullptr);
         }
       }
     }
@@ -614,9 +614,9 @@ static void DRAW_Background_Ancients(D2UnitStrc * pPlayerUnit) {
       nCloudIdx = *(int*)((char*)gaAncientsCloudXPos + nScrollOffset) / 16;
       sGfxData.pDC6 = gpCloudBackgroundDC6;
       sGfxData.nFrameNumber = 0;
-      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nCloudIdx, *(int32_t*)((char*)gaAncientsCloudYPos + nScrollOffset), -0x22222223, DRAW_LIGHTTRANSPARENT, nullptr);
+      D2gfx::D2GFX::DrawImage(&sGfxData, nCloudIdx, *(int32_t*)((char*)gaAncientsCloudYPos + nScrollOffset), -0x22222223, DRAW_LIGHTTRANSPARENT, nullptr);
       sGfxData.nFrameNumber = 1;
-      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nCloudIdx + 0x100, *(int32_t*)((char*)gaAncientsCloudYPos + nScrollOffset), -0x22222223, DRAW_LIGHTTRANSPARENT, nullptr);
+      D2gfx::D2GFX::DrawImage(&sGfxData, nCloudIdx + 0x100, *(int32_t*)((char*)gaAncientsCloudYPos + nScrollOffset), -0x22222223, DRAW_LIGHTTRANSPARENT, nullptr);
       nScrollOffset += 4;
     } while (nScrollOffset < 0x28);
 }
@@ -766,9 +766,9 @@ void __fastcall ViewDraw2(D2GameViewStrc * pGameView) {
       return;
     }
 
-    D2gfx::D2GFX::D2GFX_UpdateScaleFactor();
-    gnScaleFactor = D2gfx::D2GFX::D2GFX_GetScaleFactor();
-    _bPerspective = D2gfx::D2GFX::D2GFX_IsPerspectiveActive();
+    D2gfx::D2GFX::UpdateScaleFactor();
+    gnScaleFactor = D2gfx::D2GFX::GetScaleFactor();
+    _bPerspective = D2gfx::D2GFX::IsPerspectiveActive();
     if (_bPerspective) {
       int32_t nXScale;
       pPlayerUnit_lcl = UNIT::Player::GetPlayerUnit_UI();
@@ -784,7 +784,7 @@ void __fastcall ViewDraw2(D2GameViewStrc * pGameView) {
         nYScale += nShakeOffsetY;
       }
 
-      D2gfx::D2GFX::D2GFX_SetPerspectiveScale(nXScale, nYScale);
+      D2gfx::D2GFX::SetPerspectiveScale(nXScale, nYScale);
     }
 
     uint32_t nRecordingFrame = Game::gnRecordingIndex();
@@ -832,7 +832,7 @@ void __fastcall ViewDraw2(D2GameViewStrc * pGameView) {
       View::DrawLight();
     }
 
-    D2gfx::D2GFX::D2GFX_SetDefaultScaleFactor();
+    D2gfx::D2GFX::SetDefaultScaleFactor();
     D2Client::Draw::Weather::DRAW_Overlay_Weather();
     dSceneTransitionDraw();
 }

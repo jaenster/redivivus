@@ -4,7 +4,7 @@
   "file": "Source/D2Direct3D/Src/d3dSmack.cpp",
   "functions": [
     {
-      "name": "RENDERER_D3D_InitSmackerVertexBuffer",
+      "name": "InitSmackerVertexBuffer",
       "address": "006b9a10",
       "lines": [
         {
@@ -14,14 +14,14 @@
       ],
       "namespace": "D2Direct3D::Renderer::Direct3D",
       "calledFunctions": [
-        "RENDERER_D3D_InitSmackerVertexBuffer",
+        "InitSmackerVertexBuffer",
         "AllocClientMemory",
         "memset"
       ],
       "dh": "0f934080"
     },
     {
-      "name": "RENDERER_D3D_CreateSmackerSurfaces",
+      "name": "CreateSmackerSurfaces",
       "address": "006b9a50",
       "lines": [
         {
@@ -31,12 +31,12 @@
       ],
       "namespace": "D2Direct3D::Renderer::Direct3D",
       "calledFunctions": [
-        "RENDERER_D3D_CreateSmackerSurfaces",
-        "RENDERER_D3D_CreateSystemMemoryTexture",
+        "CreateSmackerSurfaces",
+        "CreateSystemMemoryTexture",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "RENDERER_D3D_CreateSurfaceWithTexture"
+        "CreateSurfaceWithTexture"
       ],
       "usedTypes": [
         "uint32_t"
@@ -50,7 +50,7 @@
       ]
     },
     {
-      "name": "RENDERER_D3D_ReleaseSmackerBuffer",
+      "name": "ReleaseSmackerBuffer",
       "address": "006b9b00",
       "lines": [
         {
@@ -60,13 +60,13 @@
       ],
       "namespace": "D2Direct3D::Renderer::Direct3D",
       "calledFunctions": [
-        "RENDERER_D3D_ReleaseSmackerBuffer",
+        "ReleaseSmackerBuffer",
         "FreeClientMemory"
       ],
       "dh": "357de7f2"
     },
     {
-      "name": "RENDERER_D3D_ReleaseSmackerSurfaces",
+      "name": "ReleaseSmackerSurfaces",
       "address": "006b9b30",
       "lines": [
         {
@@ -76,7 +76,7 @@
       ],
       "namespace": "D2Direct3D::Renderer::Direct3D",
       "calledFunctions": [
-        "RENDERER_D3D_ReleaseSmackerSurfaces"
+        "ReleaseSmackerSurfaces"
       ],
       "usedTypes": [
         "IDirect3DTexture2",
@@ -109,7 +109,7 @@
       ]
     },
     {
-      "name": "RENDERER_D3D_ResetSmackerSurfaces",
+      "name": "ResetSmackerSurfaces",
       "address": "006b9bd0",
       "lines": [
         {
@@ -119,13 +119,13 @@
       ],
       "namespace": "D2Direct3D::Renderer::Direct3D",
       "calledFunctions": [
-        "RENDERER_D3D_ResetSmackerSurfaces",
-        "RENDERER_D3D_CopySurfacePixels"
+        "ResetSmackerSurfaces",
+        "CopySurfacePixels"
       ],
       "dh": "5c28a95a"
     },
     {
-      "name": "RENDERER_D3D_BlitSmackerFrame",
+      "name": "BlitSmackerFrame",
       "address": "006b9c40",
       "lines": [
         {
@@ -135,10 +135,10 @@
       ],
       "namespace": "D2Direct3D::Renderer::Direct3D",
       "calledFunctions": [
-        "RENDERER_D3D_BlitSmackerFrame",
-        "RENDERER_D3D_SetBlendMode",
+        "BlitSmackerFrame",
+        "SetBlendMode2",
         "SetBlendMode",
-        "RENDERER_D3D_SetTextureFilterMode"
+        "SetTextureFilterMode"
       ],
       "usedTypes": [
         "D2SmackerContextStrc"
@@ -160,7 +160,7 @@
       ]
     },
     {
-      "name": "RENDERER_D3D_CopySmackerRowWithAlpha",
+      "name": "CopySmackerRowWithAlpha",
       "address": "006b9eb0",
       "lines": [
         {
@@ -170,7 +170,7 @@
       ],
       "namespace": "D2Direct3D::Renderer::Direct3D",
       "calledFunctions": [
-        "RENDERER_D3D_CopySmackerRowWithAlpha"
+        "CopySmackerRowWithAlpha"
       ],
       "usedTypes": [
         "uint16_t",
@@ -193,7 +193,7 @@
       ]
     },
     {
-      "name": "RENDERER_D3D_PresentSmackerFrame",
+      "name": "PresentSmackerFrame",
       "address": "006b9f00",
       "lines": [
         {
@@ -203,10 +203,10 @@
       ],
       "namespace": "D2Direct3D::Renderer::Direct3D",
       "calledFunctions": [
-        "RENDERER_D3D_PresentSmackerFrame",
+        "PresentSmackerFrame",
         "memset",
-        "DIRECTD3D_LogError",
-        "RENDERER_D3D_CopySmackerRowWithAlpha",
+        "DirectD3DLogError",
+        "CopySmackerRowWithAlpha",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -232,8 +232,8 @@
         "UnrecoverableInternalErrorHalt",
         "exit",
         "memset",
-        "RENDERER_D3D_PresentSmackerFrame",
-        "RENDERER_D3D_ResetSmackerSurfaces",
+        "PresentSmackerFrame",
+        "ResetSmackerSurfaces",
         "SFileLoadFileEx",
         "SBmpDecodeImage",
         "SMemFree"
@@ -272,10 +272,10 @@
       "namespace": "D2Direct3D::Renderer::Direct3D",
       "calledFunctions": [
         "PlayerSmacker",
-        "RENDERER_D3D_BlitSmackerFrame",
-        "RENDERER_D3D_PresentSmackerFrame",
+        "BlitSmackerFrame",
+        "PresentSmackerFrame",
         "CloseSmacker",
-        "RENDERER_D3D_ResetSmackerSurfaces"
+        "ResetSmackerSurfaces"
       ],
       "usedTypes": [
         "D2SmackerContextStrc",

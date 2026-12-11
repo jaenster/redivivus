@@ -184,7 +184,7 @@
       "namespace": "D2Client::GAME::Select",
       "calledFunctions": [
         "SELECT_ScreenToWorldCoords",
-        "D2GFX_IsPerspectiveActive",
+        "IsPerspectiveActive",
         "DRAW_GetWorldOffsetX",
         "DRAW_GetWorldOffsetY"
       ],

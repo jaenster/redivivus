@@ -639,7 +639,7 @@ int __fastcall UI_AppendColorCodeToString(uint16_t * pWszString, uint16_t * * pN
 
 // 1.14d mac: 0009e6ff
 static int INPUT_HighResLeftPanelClick(D2UIMouseMsgStrc * pMsg) {
-    DWORD dwResMode = D2gfx::D2GFX::D2GFX_GetResolutionMode();
+    DWORD dwResMode = D2gfx::D2GFX::GetResolutionMode();
     if (dwResMode != 2) {
       return 0;
     }
@@ -987,13 +987,13 @@ void __stdcall DRAW_UI_StatWindow_I() {
     sGfxData.pDC6 = Panel::InvChar;
     sGfxData.nDirection = 0;
     sGfxData.nFrameNumber = 0;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, Inv::gnPanelOffsetX, Inv::gnPanelOffsetY - 0xe0 + Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, Inv::gnPanelOffsetX, Inv::gnPanelOffsetY - 0xe0 + Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
     sGfxData.nFrameNumber = 1;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, Inv::gnPanelOffsetX + 0x100, Inv::gnPanelOffsetY - 0xe0 + Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, Inv::gnPanelOffsetX + 0x100, Inv::gnPanelOffsetY - 0xe0 + Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
     sGfxData.nFrameNumber = 2;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, Inv::gnPanelOffsetX, Inv::gnPanelOffsetY - 0x30 + Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, Inv::gnPanelOffsetX, Inv::gnPanelOffsetY - 0x30 + Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
     sGfxData.nFrameNumber = 3;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, Inv::gnPanelOffsetX + 0x100, Inv::gnPanelOffsetY - 0x30 + Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, Inv::gnPanelOffsetX + 0x100, Inv::gnPanelOffsetY - 0x30 + Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
 
     int nMouseX = Cursor::GetMouseX();
     int nMouseY = Cursor::GetMouseY();
@@ -1004,7 +1004,7 @@ void __stdcall DRAW_UI_StatWindow_I() {
     if (D2Common::Stats::StatsEx::SERVER_GetUnitStat(pPlayer, UNITSTAT_statpts, 0)) {
       sGfxData.pDC6 = Panel::skillpoints;
       sGfxData.nFrameNumber = 0;
-      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, Inv::gnPanelOffsetX + 3, Inv::gnPanelOffsetY - 0x74 + Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
+      D2gfx::D2GFX::DrawImage(&sGfxData, Inv::gnPanelOffsetX + 3, Inv::gnPanelOffsetY - 0x74 + Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
 
       uint16_t wszStatPoints[10];
       wszStatPoints[0] = L'\0';
@@ -1034,10 +1034,10 @@ void __stdcall DRAW_UI_StatWindow_I() {
         int nX = gaStatScreenButtons[i].nX + Inv::gnPanelOffsetX;
         int nY = gaStatScreenButtons[i].nY + Inv::gnPanelOffsetY + Inv::ScreenSizeY - 0x1e0;
         sGfxData.nFrameNumber = 0;
-        D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nX + 5, nY + 5, -1, DRAW_SOLID, nullptr);
+        D2gfx::D2GFX::DrawImage(&sGfxData, nX + 5, nY + 5, -1, DRAW_SOLID, nullptr);
         sGfxData.pDC6 = gpUIStatLevelUpPanelImages;
         sGfxData.nFrameNumber = gaStatScreenButtons[i].bHitTest != 0;
-        D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nX + 8, nY + 1, -1, DRAW_SOLID, nullptr);
+        D2gfx::D2GFX::DrawImage(&sGfxData, nX + 8, nY + 1, -1, DRAW_SOLID, nullptr);
       }
     }
 
@@ -1089,7 +1089,7 @@ void __stdcall DRAW_UI_StatWindow_I() {
 
     sGfxData.pDC6 = GetBuySellBtnDC6();
     sGfxData.nFrameNumber = (gbUIStatScreenMouseDown != 0) + 10;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, Inv::gnPanelOffsetX + 0x80, Inv::gnPanelOffsetY - 0x3c + Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, Inv::gnPanelOffsetX + 0x80, Inv::gnPanelOffsetY - 0x3c + Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
 
     char szValue[128];
     uint16_t wszText[128];

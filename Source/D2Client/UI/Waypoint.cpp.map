@@ -288,7 +288,7 @@
         "NET_D2GS_CLIENT_Send_INT_INT",
         "SetAndReturnLastFont",
         "memset",
-        "D2GFX_DrawImage",
+        "DrawImage",
         "GetMouseX",
         "GetMouseY",
         "D2CheckExpansionGame",
@@ -301,7 +301,7 @@
         "DRAW_text",
         "GetLocaleString",
         "DRAW_text0",
-        "D2GFX_DrawSolidRectEx"
+        "DrawSolidRectEx"
       ],
       "usedTypes": [
         "D2BitBufferStrc",

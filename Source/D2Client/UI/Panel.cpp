@@ -279,7 +279,7 @@ void __stdcall PANEL_DrawHostileIndicator() {
       nYOffset = 0x46;
     }
 
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, ui::ScreenSizeX - 0x3a, nYOffset + 0x2d, -1, DRAW_TRANSPARENT, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, ui::ScreenSizeX - 0x3a, nYOffset + 0x2d, -1, DRAW_TRANSPARENT, nullptr);
 }
 
 void __fastcall SPELLSEL_DrawSkillIcon(D2UnitStrc * pUnit, D2SkillStrc * pSkill, int32_t nScreenX, int32_t nScreenY, int32_t bIsLeftHand) {
@@ -489,30 +489,30 @@ void __stdcall PANEL_DrawHealthOrb() {
         nRegenWidth = 0x50;
       }
       if (nRegenWidth > nPercentHideFromBottom) {
-        if (D2gfx::D2GFX::D2GFX_GetRendererMode() == RENDERER_Direct3D) {
-          D2gfx::D2GFX::D2GFX_DrawVerticalCropImage(&sGfxData, 0x1c, Inv::ScreenSizeY - 0xd, nPercentHideFromBottom, nRegenWidth - nPercentHideFromBottom, DRAW_VERYTRANSPARENT);
+        if (D2gfx::D2GFX::GetRendererMode() == RENDERER_Direct3D) {
+          D2gfx::D2GFX::DrawVerticalCropImage(&sGfxData, 0x1c, Inv::ScreenSizeY - 0xd, nPercentHideFromBottom, nRegenWidth - nPercentHideFromBottom, DRAW_VERYTRANSPARENT);
         } else {
-          D2gfx::D2GFX::D2GFX_DrawVerticalCropImage(&sGfxData, 0x1d, Inv::ScreenSizeY - 0xd, nPercentHideFromBottom, nRegenWidth - nPercentHideFromBottom, DRAW_VERYTRANSPARENT);
+          D2gfx::D2GFX::DrawVerticalCropImage(&sGfxData, 0x1d, Inv::ScreenSizeY - 0xd, nPercentHideFromBottom, nRegenWidth - nPercentHideFromBottom, DRAW_VERYTRANSPARENT);
         }
       }
     }
 
     sGfxData.nFrameNumber = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(UNIT::Player::GetPlayerUnit_UI(), STATE_poison) ? 2 : 0;
     if (nPercentHideFromBottom) {
-      switch (D2gfx::D2GFX::D2GFX_GetRendererMode()) {
+      switch (D2gfx::D2GFX::GetRendererMode()) {
         case RENDERER_Windowed:
         case RENDERED_DirectDraw:
-          D2gfx::D2GFX::D2GFX_DrawVerticalCropImage(&sGfxData, 0x1d, Inv::ScreenSizeY - 0xd, 0, nPercentHideFromBottom, DRAW_SOLID);
+          D2gfx::D2GFX::DrawVerticalCropImage(&sGfxData, 0x1d, Inv::ScreenSizeY - 0xd, 0, nPercentHideFromBottom, DRAW_SOLID);
           break;
         default:
-          D2gfx::D2GFX::D2GFX_DrawVerticalCropImage(&sGfxData, 0x1d, Inv::ScreenSizeY - 0xd, 0, nPercentHideFromBottom, DRAW_SOLID);
+          D2gfx::D2GFX::DrawVerticalCropImage(&sGfxData, 0x1d, Inv::ScreenSizeY - 0xd, 0, nPercentHideFromBottom, DRAW_SOLID);
           break;
       }
     }
 
     sGfxData.pDC6 = overlap;
     sGfxData.nFrameNumber = 0;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, 0x1c, Inv::ScreenSizeY - 5, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, 0x1c, Inv::ScreenSizeY - 5, -1, DRAW_SOLID, nullptr);
 }
 
 void __stdcall PANEL_DrawManaOrb() {
@@ -538,27 +538,27 @@ void __stdcall PANEL_DrawManaOrb() {
         nRegenWidth = 0x50;
       }
       if (nRegenWidth > nPercentHideFromBottom) {
-        if (D2gfx::D2GFX::D2GFX_GetRendererMode() == RENDERER_Direct3D) {
-          D2gfx::D2GFX::D2GFX_DrawVerticalCropImage(&sGfxData, ui::ScreenSizeX - 0x70, Inv::ScreenSizeY - 0xd, nPercentHideFromBottom, nRegenWidth - nPercentHideFromBottom, DRAW_VERYTRANSPARENT);
+        if (D2gfx::D2GFX::GetRendererMode() == RENDERER_Direct3D) {
+          D2gfx::D2GFX::DrawVerticalCropImage(&sGfxData, ui::ScreenSizeX - 0x70, Inv::ScreenSizeY - 0xd, nPercentHideFromBottom, nRegenWidth - nPercentHideFromBottom, DRAW_VERYTRANSPARENT);
         } else {
-          D2gfx::D2GFX::D2GFX_DrawVerticalCropImage(&sGfxData, ui::ScreenSizeX - 0x6f, Inv::ScreenSizeY - 0xd, nPercentHideFromBottom, nRegenWidth - nPercentHideFromBottom, DRAW_VERYTRANSPARENT);
+          D2gfx::D2GFX::DrawVerticalCropImage(&sGfxData, ui::ScreenSizeX - 0x6f, Inv::ScreenSizeY - 0xd, nPercentHideFromBottom, nRegenWidth - nPercentHideFromBottom, DRAW_VERYTRANSPARENT);
         }
       }
     }
 
-    switch (D2gfx::D2GFX::D2GFX_GetRendererMode()) {
+    switch (D2gfx::D2GFX::GetRendererMode()) {
       case RENDERER_Windowed:
       case RENDERED_DirectDraw:
-        D2gfx::D2GFX::D2GFX_DrawVerticalCropImage(&sGfxData, ui::ScreenSizeX - 0x6f, Inv::ScreenSizeY - 0xd, 0, nPercentHideFromBottom, DRAW_SOLID);
+        D2gfx::D2GFX::DrawVerticalCropImage(&sGfxData, ui::ScreenSizeX - 0x6f, Inv::ScreenSizeY - 0xd, 0, nPercentHideFromBottom, DRAW_SOLID);
         break;
       default:
-        D2gfx::D2GFX::D2GFX_DrawVerticalCropImage(&sGfxData, ui::ScreenSizeX - 0x6f, Inv::ScreenSizeY - 0xd, 0, nPercentHideFromBottom, DRAW_SOLID);
+        D2gfx::D2GFX::DrawVerticalCropImage(&sGfxData, ui::ScreenSizeX - 0x6f, Inv::ScreenSizeY - 0xd, 0, nPercentHideFromBottom, DRAW_SOLID);
         break;
     }
 
     sGfxData.pDC6 = overlap;
     sGfxData.nFrameNumber = 1;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, ui::ScreenSizeX - 0x6e, Inv::ScreenSizeY - 9, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, ui::ScreenSizeX - 0x6e, Inv::ScreenSizeY - 9, -1, DRAW_SOLID, nullptr);
 }
 
 // 1.14d mac: 000cf2bd
@@ -645,7 +645,7 @@ void __stdcall PANEL_DrawRunButton() {
       }
     }
 
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, ui::ScreenSizeX / 2 - 0x91, Inv::ScreenSizeY - 10, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, ui::ScreenSizeX / 2 - 0x91, Inv::ScreenSizeY - 10, -1, DRAW_SOLID, nullptr);
     if (!(nMouseX >= ui::ScreenSizeX / 2 - 0x91 && nMouseX <= ui::ScreenSizeX / 2 - 0x80 && nMouseY >= Inv::ScreenSizeY - 0x1c && nMouseY <= Inv::ScreenSizeY - 8)) {
       return;
     }
@@ -759,7 +759,7 @@ void __stdcall PANEL_DrawMenuButton() {
     }
 
     draw_menu_button:
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, ui::ScreenSizeX / 2 - 8, Inv::ScreenSizeY - 0x10, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, ui::ScreenSizeX / 2 - 8, Inv::ScreenSizeY - 0x10, -1, DRAW_SOLID, nullptr);
 }
 
 // 1.14d mac: 000d2f5d
@@ -939,7 +939,7 @@ void __stdcall PANEL_DrawBeltSlots(int32_t nFrameNumber) {
       nPositionY += 0x1e;
     }
 
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nPositionX, nPositionY, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, nPositionX, nPositionY, -1, DRAW_SOLID, nullptr);
 }
 
 static void __stdcall Draw_EquipmentNeedToRepairBody_1(int32_t nRepairState, int32_t bIsShield, int32_t bIsQuiver, eD2BodyLocDWORD eEquipSlot)
@@ -993,11 +993,11 @@ static void __stdcall Draw_EquipmentNeedToRepairBody_1(int32_t nRepairState, int
         nOffsetY = 0x2b;
       }
 
-      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, ui::ScreenSizeX - 0x3c, nOffsetY + 0x8c, -1, DRAW_TRANSPARENT, nullptr);
+      D2gfx::D2GFX::DrawImage(&sGfxData, ui::ScreenSizeX - 0x3c, nOffsetY + 0x8c, -1, DRAW_TRANSPARENT, nullptr);
       return;
     }
 
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, ui::ScreenSizeX - 0x3c, 0x6e, -1, DRAW_TRANSPARENT, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, ui::ScreenSizeX - 0x3c, 0x6e, -1, DRAW_TRANSPARENT, nullptr);
     return;
 }
 
@@ -1234,7 +1234,7 @@ void __stdcall PANEL_DrawLife() {
 static void PANEL_DrawCharacterInfo(int32_t nPanelOffsetY) {
     D2GfxDataStrc sGfxData;
     memset(&sGfxData, 0, sizeof(sGfxData));
-    DWORD eResolutionMode = D2gfx::D2GFX::D2GFX_GetResolutionMode();
+    DWORD eResolutionMode = D2gfx::D2GFX::GetResolutionMode();
     switch (eResolutionMode) {
       case 2:
         {
@@ -1249,17 +1249,17 @@ static void PANEL_DrawCharacterInfo(int32_t nPanelOffsetY) {
           sGfxData.pDC6 = _00CtrlPnl7;
           sGfxData.nDirection = 0;
           sGfxData.nFrameNumber = 0;
-          D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, 0, Inv::ScreenSizeY - nPanelOffsetY, -1, DRAW_SOLID, nullptr);
+          D2gfx::D2GFX::DrawImage(&sGfxData, 0, Inv::ScreenSizeY - nPanelOffsetY, -1, DRAW_SOLID, nullptr);
           sGfxData.nFrameNumber = 1;
-          D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, ui::ScreenSizeX / 2 - 0xeb, Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
+          D2gfx::D2GFX::DrawImage(&sGfxData, ui::ScreenSizeX / 2 - 0xeb, Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
           sGfxData.nFrameNumber = 2;
-          D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, ui::ScreenSizeX / 2 - 0x6b, Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
+          D2gfx::D2GFX::DrawImage(&sGfxData, ui::ScreenSizeX / 2 - 0x6b, Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
           sGfxData.nFrameNumber = 3;
-          D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, ui::ScreenSizeX / 2 + 0x15, Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
+          D2gfx::D2GFX::DrawImage(&sGfxData, ui::ScreenSizeX / 2 + 0x15, Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
           sGfxData.nFrameNumber = 4;
-          D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, ui::ScreenSizeX / 2 + 0x95, Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
+          D2gfx::D2GFX::DrawImage(&sGfxData, ui::ScreenSizeX / 2 + 0x95, Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
           sGfxData.nFrameNumber = 5;
-          D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, ui::ScreenSizeX - 0x75, Inv::ScreenSizeY - nPanelOffsetY, -1, DRAW_SOLID, nullptr);
+          D2gfx::D2GFX::DrawImage(&sGfxData, ui::ScreenSizeX - 0x75, Inv::ScreenSizeY - nPanelOffsetY, -1, DRAW_SOLID, nullptr);
           return;
         }
       default:
@@ -1279,15 +1279,15 @@ static void PANEL_DrawCharacterInfo(int32_t nPanelOffsetY) {
           sGfxData.pDC6 = CtrlPnl7;
           sGfxData.nDirection = 0;
           sGfxData.nFrameNumber = 0;
-          D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, 0, Inv::ScreenSizeY - nPanelOffsetY, -1, DRAW_SOLID, nullptr);
+          D2gfx::D2GFX::DrawImage(&sGfxData, 0, Inv::ScreenSizeY - nPanelOffsetY, -1, DRAW_SOLID, nullptr);
           sGfxData.nFrameNumber = 1;
-          D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, ui::ScreenSizeX / 2 - 0x9b, Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
+          D2gfx::D2GFX::DrawImage(&sGfxData, ui::ScreenSizeX / 2 - 0x9b, Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
           sGfxData.nFrameNumber = 2;
-          D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, ui::ScreenSizeX / 2 - 0x1b, Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
+          D2gfx::D2GFX::DrawImage(&sGfxData, ui::ScreenSizeX / 2 - 0x1b, Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
           sGfxData.nFrameNumber = 3;
-          D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, ui::ScreenSizeX / 2 + 0x65, Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
+          D2gfx::D2GFX::DrawImage(&sGfxData, ui::ScreenSizeX / 2 + 0x65, Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
           sGfxData.nFrameNumber = 4;
-          D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, ui::ScreenSizeX - 0x75, Inv::ScreenSizeY - nPanelOffsetY, -1, DRAW_SOLID, nullptr);
+          D2gfx::D2GFX::DrawImage(&sGfxData, ui::ScreenSizeX - 0x75, Inv::ScreenSizeY - nPanelOffsetY, -1, DRAW_SOLID, nullptr);
           return;
         }
     }
@@ -1303,15 +1303,15 @@ void __stdcall DRAW_UI_BorderLeft() {
     sGfxData.pDC6 = _00BorderFrame;
     sGfxData.nDirection = 0;
     sGfxData.nFrameNumber = 0;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, 0, 0xfd, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, 0, 0xfd, -1, DRAW_SOLID, nullptr);
     sGfxData.nFrameNumber = 1;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, 0x100, 0x3f, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, 0x100, 0x3f, -1, DRAW_SOLID, nullptr);
     sGfxData.nFrameNumber = 2;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, 0, 0x1e4, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, 0, 0x1e4, -1, DRAW_SOLID, nullptr);
     sGfxData.nFrameNumber = 3;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, 0, 0x229, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, 0, 0x229, -1, DRAW_SOLID, nullptr);
     sGfxData.nFrameNumber = 4;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, 0x100, 0x229, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, 0x100, 0x229, -1, DRAW_SOLID, nullptr);
 }
 
 void __stdcall DRAW_UI_BorderRight() {
@@ -1325,15 +1325,15 @@ void __stdcall DRAW_UI_BorderRight() {
     sGfxData.pDC6 = pDVar1;
     sGfxData.nDirection = 0;
     sGfxData.nFrameNumber = 5;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, 400, 0x3f, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, 400, 0x3f, -1, DRAW_SOLID, nullptr);
     sGfxData.nFrameNumber = 6;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, 0x220, 0xfd, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, 0x220, 0xfd, -1, DRAW_SOLID, nullptr);
     sGfxData.nFrameNumber = 7;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, 0x2c9, 0x1e4, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, 0x2c9, 0x1e4, -1, DRAW_SOLID, nullptr);
     sGfxData.nFrameNumber = 8;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, 0x220, 0x229, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, 0x220, 0x229, -1, DRAW_SOLID, nullptr);
     sGfxData.nFrameNumber = 9;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, 400, 0x229, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, 400, 0x229, -1, DRAW_SOLID, nullptr);
 }
 
 // 1.14d mac: 000d2aed
@@ -1681,9 +1681,9 @@ void __stdcall PANEL_DrawGoldAmount() {
     const int nXStart = ui::ScreenSizeX / 2 - 0x90;
     int nY = Inv::ScreenSizeY - 0x26;
     const int nXEnd = nXStart + nPixels;
-    D2gfx::D2GFX::D2GFX_DrawLine(nXStart, nY, nXEnd, nY, 0xff, 0xff);
+    D2gfx::D2GFX::DrawLine(nXStart, nY, nXEnd, nY, 0xff, 0xff);
     ++nY;
-    D2gfx::D2GFX::D2GFX_DrawLine(nXStart, nY, nXEnd, nY, 0xff, 0xff);
+    D2gfx::D2GFX::DrawLine(nXStart, nY, nXEnd, nY, 0xff, 0xff);
 }
 
 // Renders bottom UI panel - belt slots, expanded rows animation, item highlights, hotkey text
@@ -1765,7 +1765,7 @@ void __stdcall PANEL_DrawBottomPanel() {
       char* pbRowVisible = aRowVisible;
       for (int i = 0; i < 3; i++) {
         if (*pbRowVisible) {
-          D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, ui::ScreenSizeX / 2 + 0x15, Inv::ScreenSizeY - nDrawY - 0x29, -1, DRAW_SOLID, nullptr);
+          D2gfx::D2GFX::DrawImage(&sGfxData, ui::ScreenSizeX / 2 + 0x15, Inv::ScreenSizeY - nDrawY - 0x29, -1, DRAW_SOLID, nullptr);
         }
 
         pbRowVisible++;
@@ -1861,11 +1861,11 @@ void __stdcall PANEL_DrawBottomPanel() {
 void __stdcall DRAW_UI_BordersAndOrbsAndFillers() {
     eD2LevelId eRoomLevelId;
     BOOL bDirectDraw = FALSE;
-    if (D2gfx::D2GFX::D2GFX_GetRendererMode() == RENDERED_DirectDraw) {
+    if (D2gfx::D2GFX::GetRendererMode() == RENDERED_DirectDraw) {
       bDirectDraw = TRUE;
     }
 
-    DWORD eResolutionMode = D2gfx::D2GFX::D2GFX_GetResolutionMode();
+    DWORD eResolutionMode = D2gfx::D2GFX::GetResolutionMode();
     if (eResolutionMode == 2) {
       uint32_t eBorderType;
       eBorderType = Path::DRAW_GetTypeOfBorder();

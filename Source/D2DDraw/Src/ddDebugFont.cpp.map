@@ -4,7 +4,7 @@
   "file": "Source/D2DDraw/Src/ddDebugFont.cpp",
   "functions": [
     {
-      "name": "D2ddDebugFont_Alloc",
+      "name": "D2ddDebugFontAlloc",
       "address": "00512430",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2DDraw::Renderer::DirectDraw",
       "calledFunctions": [
-        "D2ddDebugFont_Alloc",
+        "D2ddDebugFontAlloc",
         "AllocClientMemory"
       ],
       "usedTypes": [
@@ -29,7 +29,7 @@
       "dh": "eac2fbe6"
     },
     {
-      "name": "D2ddDebugFont_Free",
+      "name": "D2ddDebugFontFree",
       "address": "005125b0",
       "lines": [
         {
@@ -39,13 +39,13 @@
       ],
       "namespace": "D2DDraw::Renderer::DirectDraw",
       "calledFunctions": [
-        "D2ddDebugFont_Free",
+        "D2ddDebugFontFree",
         "FreeClientMemory"
       ],
       "dh": "382cf82b"
     },
     {
-      "name": "RENDERER_DDRAW_DrawDebugFontChar",
+      "name": "sDrawDebugFontChar",
       "address": "005125e0",
       "lines": [
         {
@@ -55,7 +55,7 @@
       ],
       "namespace": "D2DDraw::Renderer::DirectDraw",
       "calledFunctions": [
-        "RENDERER_DDRAW_DrawDebugFontChar"
+        "sDrawDebugFontChar"
       ],
       "usedTypes": [
         "LPINT",
@@ -90,7 +90,7 @@
       "namespace": "D2DDraw::Renderer::DirectDraw",
       "calledFunctions": [
         "DrawString",
-        "RENDERER_DDRAW_DrawDebugFontChar"
+        "sDrawDebugFontChar"
       ],
       "usedTypes": [
         "LPINT",
@@ -154,7 +154,7 @@
       ]
     },
     {
-      "name": "RENDERER_DDRAW_AreBlendedShadowsEnabled",
+      "name": "AreBlendedShadowsEnabled",
       "address": "00512700",
       "lines": [
         {
@@ -164,7 +164,7 @@
       ],
       "namespace": "D2DDraw::Renderer::DirectDraw",
       "calledFunctions": [
-        "RENDERER_DDRAW_AreBlendedShadowsEnabled"
+        "AreBlendedShadowsEnabled"
       ],
       "dh": "8f62b9f9"
     },
@@ -180,7 +180,7 @@
       "namespace": "D2DDraw::Renderer::DirectDraw",
       "calledFunctions": [
         "DrawSolidRectEx",
-        "RENDERER_DIRECTDRAW_GetPalettePointer",
+        "GetPalettePointer",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -265,7 +265,7 @@
       ]
     },
     {
-      "name": "RENDERER_DDRAW_DrawPixel",
+      "name": "DrawPixel",
       "address": "00512900",
       "lines": [
         {
@@ -275,7 +275,7 @@
       ],
       "namespace": "D2DDraw::Renderer::DirectDraw",
       "calledFunctions": [
-        "RENDERER_DDRAW_DrawPixel"
+        "DrawPixel"
       ],
       "usedTypes": [
         "int32_t"
@@ -341,7 +341,7 @@
       ]
     },
     {
-      "name": "RENDERER_DDRAW_DrawLine",
+      "name": "DrawLine2",
       "address": "00512a50",
       "lines": [
         {
@@ -351,7 +351,7 @@
       ],
       "namespace": "D2DDraw::Renderer::DirectDraw",
       "calledFunctions": [
-        "RENDERER_DDRAW_DrawLine"
+        "DrawLine2"
       ],
       "usedTypes": [
         "POINT"
@@ -384,7 +384,7 @@
       "namespace": "D2DDraw::Renderer::DirectDraw",
       "calledFunctions": [
         "DrawRect",
-        "RENDERER_DDRAW_DrawLine",
+        "DrawLine2",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -419,7 +419,7 @@
       "namespace": "D2DDraw::Renderer::DirectDraw",
       "calledFunctions": [
         "DrawRectEx",
-        "RENDERER_DDRAW_DrawLine",
+        "DrawLine2",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"

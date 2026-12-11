@@ -53,7 +53,7 @@ BOOL __fastcall Draw(::D2WinProgressBar * pProgressBar) {
       nYStart = pProgressBar->sControl.dwPosY;
       nXStart = pProgressBar->sControl.dwPosX;
       *(uint8_t*)&dwColor = bVar2;
-      D2gfx::D2GFX::D2GFX_DrawSolidRectEx(nXStart, nYStart, (int)((float)pProgressBar->sControl.dwSizeX * pProgressBar->fCurrentProgress) + nXStart, pProgressBar->sControl.dwSizeY + nYStart, dwColor, DRAW_SOLID);
+      D2gfx::D2GFX::DrawSolidRectEx(nXStart, nYStart, (int)((float)pProgressBar->sControl.dwSizeX * pProgressBar->fCurrentProgress) + nXStart, pProgressBar->sControl.dwSizeY + nYStart, dwColor, DRAW_SOLID);
       return 1;
     }
 

@@ -4,7 +4,7 @@
   "file": "Source/D2Gdi/Renderer/Windowed.cpp",
   "functions": [
     {
-      "name": "AdjustPerspectivePosition_Unref_00646010",
+      "name": "AdjustPerspectivePosition2",
       "address": "00646010",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Gdi::Renderer::Windowed",
       "calledFunctions": [
-        "AdjustPerspectivePosition_Unref_00646010"
+        "AdjustPerspectivePosition2"
       ],
       "dh": "34d314ba",
       "paramStorage": [
@@ -41,7 +41,7 @@
       ]
     },
     {
-      "name": "AdjustPerspectivePosition_Unref_006460d0",
+      "name": "AdjustPerspectivePosition3",
       "address": "006460d0",
       "lines": [
         {
@@ -51,7 +51,7 @@
       ],
       "namespace": "D2Gdi::Renderer::Windowed",
       "calledFunctions": [
-        "AdjustPerspectivePosition_Unref_006460d0"
+        "AdjustPerspectivePosition3"
       ],
       "dh": "704d6791",
       "paramStorage": [
@@ -78,7 +78,7 @@
       ]
     },
     {
-      "name": "AdjustPerspectivePosition_Unref_006bf250",
+      "name": "AdjustPerspectivePosition4",
       "address": "006bf250",
       "lines": [
         {
@@ -88,7 +88,7 @@
       ],
       "namespace": "D2Gdi::Renderer::Windowed",
       "calledFunctions": [
-        "AdjustPerspectivePosition_Unref_006bf250"
+        "AdjustPerspectivePosition4"
       ],
       "dh": "da3f220e",
       "paramStorage": [
@@ -115,7 +115,7 @@
       ]
     },
     {
-      "name": "Initialize",
+      "name": "Init",
       "address": "006c7a60",
       "lines": [
         {
@@ -125,7 +125,7 @@
       ],
       "namespace": "D2Gdi::Renderer::Windowed",
       "calledFunctions": [
-        "Initialize"
+        "Init"
       ],
       "dh": "e1dd5d2c",
       "paramStorage": [
@@ -197,7 +197,7 @@
       "dh": "3be2102d"
     },
     {
-      "name": "RENDERER_WINDOWED_AllocateDIBSection",
+      "name": "AllocDIBSection",
       "address": "006c7b00",
       "lines": [
         {
@@ -207,7 +207,7 @@
       ],
       "namespace": "D2Gdi::Renderer::Windowed",
       "calledFunctions": [
-        "RENDERER_WINDOWED_AllocateDIBSection",
+        "AllocDIBSection",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -226,7 +226,7 @@
       ]
     },
     {
-      "name": "CreateWindow",
+      "name": "RendererCreateWindow",
       "address": "006c7c10",
       "lines": [
         {
@@ -236,11 +236,11 @@
       ],
       "namespace": "D2Gdi::Renderer::Windowed",
       "calledFunctions": [
-        "CreateWindow",
-        "RENDERER_WINDOWED_AllocateDIBSection",
+        "RendererCreateWindow",
+        "AllocDIBSection",
         "memset",
-        "RENDERER_WINDOWED_CreateDebugFont",
-        "RENDERER_WINDOWED_UpdateScaleFactor"
+        "CreateDebugFont",
+        "UpdateScaleFactor2"
       ],
       "usedTypes": [
         "D2LogPalette256Strc"
@@ -258,7 +258,7 @@
       ]
     },
     {
-      "name": "Unreferenced_006c7c90",
+      "name": "FreeDIBSection",
       "address": "006c7c90",
       "lines": [
         {
@@ -268,7 +268,7 @@
       ],
       "namespace": "D2Gdi::Renderer::Windowed",
       "calledFunctions": [
-        "Unreferenced_006c7c90"
+        "FreeDIBSection"
       ],
       "dh": "6a3a9456"
     },
@@ -332,7 +332,7 @@
       "dh": "9c381687"
     },
     {
-      "name": "RENDERER_WINDOWED_DestroyWindow",
+      "name": "WindowedDestroyWindow",
       "address": "006c7cf0",
       "lines": [
         {
@@ -342,8 +342,8 @@
       ],
       "namespace": "D2Gdi::Renderer::Windowed",
       "calledFunctions": [
-        "RENDERER_WINDOWED_DestroyWindow",
-        "RENDERER_WINDOWED_DestroyDebugFont"
+        "WindowedDestroyWindow",
+        "FreeDebugFont"
       ],
       "dh": "f9212d55"
     },
@@ -394,7 +394,7 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "RENDERER_WINDOWED_ClearScreen"
+        "ClearScreen2"
       ],
       "dh": "c737fba9",
       "paramStorage": [
@@ -553,7 +553,7 @@
       ]
     },
     {
-      "name": "RENDERER_WINDOWED_GetBitmapHandle",
+      "name": "GetBitmapHandle",
       "address": "006c8020",
       "lines": [
         {
@@ -563,7 +563,7 @@
       ],
       "namespace": "D2Gdi::Renderer::Windowed",
       "calledFunctions": [
-        "RENDERER_WINDOWED_GetBitmapHandle"
+        "GetBitmapHandle"
       ],
       "usedTypes": [
         "HBITMAP"
@@ -786,8 +786,8 @@
       "namespace": "D2Gdi::Renderer::Windowed",
       "calledFunctions": [
         "ResizeWindow",
-        "RENDERER_WINDOWED_AllocateDIBSection",
-        "RENDERER_WINDOWED_UpdateScaleFactor"
+        "AllocDIBSection",
+        "UpdateScaleFactor2"
       ],
       "dh": "a6ad7d3b",
       "paramStorage": [
@@ -842,7 +842,7 @@
       ]
     },
     {
-      "name": "RENDERER_WINDOWED_FindNearestPaletteIndex",
+      "name": "FindNearestPaletteIndex",
       "address": "006c8110",
       "lines": [
         {
@@ -852,7 +852,7 @@
       ],
       "namespace": "D2Gdi::Renderer::Windowed",
       "calledFunctions": [
-        "RENDERER_WINDOWED_FindNearestPaletteIndex"
+        "FindNearestPaletteIndex"
       ],
       "usedTypes": [
         "uint32_t",
@@ -890,7 +890,7 @@
       "dh": "5610ffa0"
     },
     {
-      "name": "RENDERER_WINDOWED_GetPalette",
+      "name": "GetPalette",
       "address": "006c81a0",
       "lines": [
         {
@@ -900,7 +900,7 @@
       ],
       "namespace": "D2Gdi::Renderer::Windowed",
       "calledFunctions": [
-        "RENDERER_WINDOWED_GetPalette",
+        "GetPalette",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -922,7 +922,7 @@
       ]
     },
     {
-      "name": "RENDERER_WINDOWED_GetFramebufferInfo",
+      "name": "GetFramebufferInfo",
       "address": "006c81e0",
       "lines": [
         {
@@ -932,7 +932,7 @@
       ],
       "namespace": "D2Gdi::Renderer::Windowed",
       "calledFunctions": [
-        "RENDERER_WINDOWED_GetFramebufferInfo",
+        "GetFramebufferInfo",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -954,7 +954,7 @@
       ]
     },
     {
-      "name": "RENDERER_WINDOWED_GetInitFunctionsStrc",
+      "name": "GetInitFuncsStrc",
       "address": "006c8240",
       "lines": [
         {
@@ -964,7 +964,7 @@
       ],
       "namespace": "D2Gdi::Renderer::Windowed",
       "calledFunctions": [
-        "RENDERER_WINDOWED_GetInitFunctionsStrc"
+        "GetInitFuncsStrc"
       ],
       "usedTypes": [
         "HBITMAP"
@@ -984,7 +984,7 @@
       "calledFunctions": [
         "DrawShadowTile",
         "AllocEntry",
-        "RENDERER_WINDOWED_CheckBlendedShadowsEnabled"
+        "CheckBlendedShadowsEnabled"
       ],
       "usedTypes": [
         "D2TileLibraryEntryStrc",
@@ -1105,7 +1105,7 @@
       ]
     },
     {
-      "name": "SetDefaultPerspectiveFactor_Unref_006c95c0",
+      "name": "SetDefaultPerspectiveFactor2",
       "address": "006c95c0",
       "lines": [
         {
@@ -1115,7 +1115,7 @@
       ],
       "namespace": "D2Gdi::Renderer::Windowed",
       "calledFunctions": [
-        "SetDefaultPerspectiveFactor_Unref_006c95c0"
+        "SetDefaultPerspectiveFactor2"
       ],
       "dh": "2633034d"
     },
@@ -1203,7 +1203,7 @@
       ]
     },
     {
-      "name": "RENDERER_WINDOWED_BlitSmackerFrame",
+      "name": "BlitSmackerFrame",
       "address": "006c9690",
       "lines": [
         {
@@ -1213,7 +1213,7 @@
       ],
       "namespace": "D2Gdi::Renderer::Windowed",
       "calledFunctions": [
-        "RENDERER_WINDOWED_BlitSmackerFrame"
+        "BlitSmackerFrame"
       ],
       "usedTypes": [
         "D2SmackerContextStrc",
@@ -1289,7 +1289,7 @@
       "namespace": "D2Gdi::Renderer::Windowed",
       "calledFunctions": [
         "PlayerSmacker",
-        "RENDERER_WINDOWED_BlitSmackerFrame",
+        "BlitSmackerFrame",
         "FindNearestPaletteIndex",
         "CloseSmacker"
       ],

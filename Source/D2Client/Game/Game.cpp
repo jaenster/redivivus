@@ -792,8 +792,8 @@ void __stdcall GAMEDATA_InitializeEclipseEnvironment() {
 
 // 1.14d mac: 0006e8de
 void __stdcall ExitFunction(uint32_t dwArg1, uint32_t dwArg2, uint32_t dwArg3) {
-    D2gfx::D2GFX::D2GFX_DestroyWindow();
-    D2gfx::D2GFX::D2GFX_Release();
+    D2gfx::D2GFX::D2GfxDestroyWindow();
+    D2gfx::D2GFX::Release();
 }
 
 // 1.14d mac: 0006e8f2
@@ -889,7 +889,7 @@ void __fastcall InGameDraw(int32_t bSkipCursor) {
     static uint32_t gnLastCameraWorldX = -0x1; D2_STATIC_GUARD(gnLastCameraWorldX, "D2Client::GAME::Game::InGameDraw::gnLastCameraWorldX");
 
     UI::ui::CleanupAfterLoadingAct();
-    if (D2gfx::D2GFX::D2GFX_EndCutSceneReturnSceneState()) {
+    if (D2gfx::D2GFX::EndCutSceneReturnSceneState()) {
       return;
     }
 
@@ -920,8 +920,8 @@ void __fastcall InGameDraw(int32_t bSkipCursor) {
     uint8_t nGreen;
     uint8_t nBlue;
     D2Common::Environment::DRLGENV_GetLightColorFromAct(sgpDrlgAct, &nRed, &nGreen, &nBlue);
-    D2gfx::D2GFX::D2GFX_SetGlobalLight(nRed, nGreen, nBlue);
-    BOOL bSceneBegun = D2gfx::D2GFX::D2GFX_BeginScene(ROOM_GetLevelBlankScreen(UNIT::CUnit::GetCurrentRoom()), 0, 0, 0);
+    D2gfx::D2GFX::SetGlobalLight(nRed, nGreen, nBlue);
+    BOOL bSceneBegun = D2gfx::D2GFX::BeginScene(ROOM_GetLevelBlankScreen(UNIT::CUnit::GetCurrentRoom()), 0, 0, 0);
     if (!bSceneBegun) {
       return;
     }
@@ -942,14 +942,14 @@ void __fastcall InGameDraw(int32_t bSkipCursor) {
 
     Rendering::DRAW_UI_FPSStats();
     if (gnActTransitionFadeFrames) {
-      D2gfx::D2GFX::D2GFX_ClearScreen(0);
+      D2gfx::D2GFX::ClearScreen(0);
       gnActTransitionFadeFrames--;
       if (gnActTransitionFadeFrames < 0) {
         gnActTransitionFadeFrames = 0;
       }
     }
 
-    D2gfx::D2GFX::D2GFX_EndScene();
+    D2gfx::D2GFX::EndScene();
 }
 
 // Draw localized loading message (single or multi-line) centered on screen.
@@ -995,18 +995,18 @@ void __stdcall DrawLoadingMessage() {
     D2TextLineStrc* pLine;
     uint32_t nLineCount;
     int32_t nTextWidth;
-    nTextWidth = D2gfx::D2GFX::D2GFX_EndCutSceneReturnSceneState();
+    nTextWidth = D2gfx::D2GFX::EndCutSceneReturnSceneState();
     if (nTextWidth) {
       return;
     }
 
     BOOL bSceneBegun;
-    bSceneBegun = D2gfx::D2GFX::D2GFX_BeginScene(1, 0, 0, 0);
+    bSceneBegun = D2gfx::D2GFX::BeginScene(1, 0, 0, 0);
     if (!bSceneBegun) {
       return;
     }
 
-    D2gfx::D2GFX::D2GFX_ClearScreen(0);
+    D2gfx::D2GFX::ClearScreen(0);
     D2Win::Src::D2WinFont::SetAndReturnLastFont(3);
     uint16_t* wMessage;
     wMessage = D2Lang::StrTable::strtable::GetLocaleString(gwLoadingMessageStringIds[gnConnectionRefusedReason]);
@@ -1043,7 +1043,7 @@ void __stdcall DrawLoadingMessage() {
     }
 
     D2Win::Src::D2WinMain::RENDERER_DrawOutOfGameScene();
-    D2gfx::D2GFX::D2GFX_EndScene();
+    D2gfx::D2GFX::EndScene();
 }
 
 // Compute frame-skip level based on elapsed ticks and fps_drawn.
@@ -1288,10 +1288,10 @@ uint32_t __stdcall DrawBetaScreen(uint32_t dwUnused) {
     BetaScreenEntry * ppCachedImage;
     char szImagePath[260];
     D2GfxDataStrc sGfxData;
-    int32_t nCutsceneState = D2gfx::D2GFX::D2GFX_EndCutSceneReturnSceneState();
+    int32_t nCutsceneState = D2gfx::D2GFX::EndCutSceneReturnSceneState();
     if (!nCutsceneState) {
       BOOL bSceneBegun;
-      bSceneBegun = D2gfx::D2GFX::D2GFX_BeginScene(1, 0, 0, 0);
+      bSceneBegun = D2gfx::D2GFX::BeginScene(1, 0, 0, 0);
       if (bSceneBegun) {
       nScreenIndex = (uint32_t)gBetaScreenIndex;
       if ((int)nScreenIndex < gnBetaScreenCount) {
@@ -1308,20 +1308,20 @@ uint32_t __stdcall DrawBetaScreen(uint32_t dwUnused) {
         sGfxData.pDC6 = gBetaScreenEntries[gBetaScreenIndex].cachedImage;
         sGfxData.nDirection = 0;
         sGfxData.nFrameNumber = 0;
-        D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, 0, 0x100, -1, DRAW_SOLID, nullptr);
+        D2gfx::D2GFX::DrawImage(&sGfxData, 0, 0x100, -1, DRAW_SOLID, nullptr);
         sGfxData.nFrameNumber = 1;
-        D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, 0x100, 0x100, -1, DRAW_SOLID, nullptr);
+        D2gfx::D2GFX::DrawImage(&sGfxData, 0x100, 0x100, -1, DRAW_SOLID, nullptr);
         sGfxData.nFrameNumber = 2;
-        D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, 0x200, 0x100, -1, DRAW_SOLID, nullptr);
+        D2gfx::D2GFX::DrawImage(&sGfxData, 0x200, 0x100, -1, DRAW_SOLID, nullptr);
         sGfxData.nFrameNumber = 3;
-        D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, 0, 0x1e0, -1, DRAW_SOLID, nullptr);
+        D2gfx::D2GFX::DrawImage(&sGfxData, 0, 0x1e0, -1, DRAW_SOLID, nullptr);
         sGfxData.nFrameNumber = 4;
-        D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, 0x100, 0x1e0, -1, DRAW_SOLID, nullptr);
+        D2gfx::D2GFX::DrawImage(&sGfxData, 0x100, 0x1e0, -1, DRAW_SOLID, nullptr);
         sGfxData.nFrameNumber = 5;
-        D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, 0x200, 0x1e0, -1, DRAW_SOLID, nullptr);
+        D2gfx::D2GFX::DrawImage(&sGfxData, 0x200, 0x1e0, -1, DRAW_SOLID, nullptr);
       }
 
-      D2gfx::D2GFX::D2GFX_EndScene();
+      D2gfx::D2GFX::EndScene();
       } else {
         return 0;
       }
@@ -1592,7 +1592,7 @@ void __fastcall ClientInit_AspectRatio(D2IniConfigStrc * pIniConfig) {
       return;
     }
 
-    D2gfx::D2GFX::D2GFX_DisableFixAspect();
+    D2gfx::D2GFX::DisableFixAspect();
 }
 
 // Select 3DFX renderer.
@@ -1659,7 +1659,7 @@ void __fastcall ClientInit_Vsync(D2IniConfigStrc * pIniConfig) {
       return;
     }
 
-    D2gfx::D2GFX::D2GFX_EnableVSync();
+    D2gfx::D2GFX::EnableVSync();
 }
 
 // 1.14d mac: 00071bc6
@@ -2377,10 +2377,10 @@ uint32_t __stdcall DRAW_Congratz(uint32_t dwUnused) {
     char szPathPal[260];
     char szBaseName[260];
     D2GfxDataStrc sGfxData;
-    int32_t nQueryResult = D2gfx::D2GFX::D2GFX_EndCutSceneReturnSceneState();
+    int32_t nQueryResult = D2gfx::D2GFX::EndCutSceneReturnSceneState();
     if (!nQueryResult) {
       BOOL bDrawFlag;
-      bDrawFlag = D2gfx::D2GFX::D2GFX_BeginScene(1, 0, 0, 0);
+      bDrawFlag = D2gfx::D2GFX::BeginScene(1, 0, 0, 0);
       if (!bDrawFlag) {
         return 0;
       }
@@ -2407,45 +2407,45 @@ uint32_t __stdcall DRAW_Congratz(uint32_t dwUnused) {
       D2Win::Src::D2WinPalette::DRAW_SetOrReloadPalleteMain();
       sGfxData.nFrameNumber = 0;
       if (!gClientGameData.CLIENT_bExpansion) {
-        D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, 0, 0x100, -1, DRAW_SOLID, nullptr);
+        D2gfx::D2GFX::DrawImage(&sGfxData, 0, 0x100, -1, DRAW_SOLID, nullptr);
         sGfxData.nFrameNumber = 1;
-        D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, 0x100, 0x100, -1, DRAW_SOLID, nullptr);
+        D2gfx::D2GFX::DrawImage(&sGfxData, 0x100, 0x100, -1, DRAW_SOLID, nullptr);
         sGfxData.nFrameNumber = 2;
-        D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, 0, UI::Inv::ScreenSizeY - 1, -1, DRAW_SOLID, nullptr);
+        D2gfx::D2GFX::DrawImage(&sGfxData, 0, UI::Inv::ScreenSizeY - 1, -1, DRAW_SOLID, nullptr);
         sGfxData.nFrameNumber = 3;
-        D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, 0x100, UI::Inv::ScreenSizeY - 1, -1, DRAW_SOLID, nullptr);
+        D2gfx::D2GFX::DrawImage(&sGfxData, 0x100, UI::Inv::ScreenSizeY - 1, -1, DRAW_SOLID, nullptr);
         sGfxData.nFrameNumber = 4;
-        D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, UI::ui::ScreenSizeX / 2, 0x100, -1, DRAW_SOLID, nullptr);
+        D2gfx::D2GFX::DrawImage(&sGfxData, UI::ui::ScreenSizeX / 2, 0x100, -1, DRAW_SOLID, nullptr);
         sGfxData.nFrameNumber = 5;
-        D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, UI::ui::ScreenSizeX / 2 + 0x100, 0x100, -1, DRAW_SOLID, nullptr);
+        D2gfx::D2GFX::DrawImage(&sGfxData, UI::ui::ScreenSizeX / 2 + 0x100, 0x100, -1, DRAW_SOLID, nullptr);
         sGfxData.nFrameNumber = 6;
-        D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, UI::ui::ScreenSizeX / 2, UI::Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
+        D2gfx::D2GFX::DrawImage(&sGfxData, UI::ui::ScreenSizeX / 2, UI::Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
         sGfxData.nFrameNumber = 7;
-        D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, UI::ui::ScreenSizeX / 2 + 0x100, UI::Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
+        D2gfx::D2GFX::DrawImage(&sGfxData, UI::ui::ScreenSizeX / 2 + 0x100, UI::Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
       } else {
-        D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, 0, 0x100, -1, DRAW_SOLID, nullptr);
+        D2gfx::D2GFX::DrawImage(&sGfxData, 0, 0x100, -1, DRAW_SOLID, nullptr);
         sGfxData.nFrameNumber = 1;
-        D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, 0x100, 0x100, -1, DRAW_SOLID, nullptr);
+        D2gfx::D2GFX::DrawImage(&sGfxData, 0x100, 0x100, -1, DRAW_SOLID, nullptr);
         sGfxData.nFrameNumber = 2;
-        D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, 0x200, 0x100, -1, DRAW_SOLID, nullptr);
+        D2gfx::D2GFX::DrawImage(&sGfxData, 0x200, 0x100, -1, DRAW_SOLID, nullptr);
         sGfxData.nFrameNumber = 3;
-        D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, 0x300, 0x100, -1, DRAW_SOLID, nullptr);
+        D2gfx::D2GFX::DrawImage(&sGfxData, 0x300, 0x100, -1, DRAW_SOLID, nullptr);
         sGfxData.nFrameNumber = 4;
-        D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, 0, 0x200, -1, DRAW_SOLID, nullptr);
+        D2gfx::D2GFX::DrawImage(&sGfxData, 0, 0x200, -1, DRAW_SOLID, nullptr);
         sGfxData.nFrameNumber = 5;
-        D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, 0x100, 0x200, -1, DRAW_SOLID, nullptr);
+        D2gfx::D2GFX::DrawImage(&sGfxData, 0x100, 0x200, -1, DRAW_SOLID, nullptr);
         sGfxData.nFrameNumber = 6;
-        D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, 0x200, 0x200, -1, DRAW_SOLID, nullptr);
+        D2gfx::D2GFX::DrawImage(&sGfxData, 0x200, 0x200, -1, DRAW_SOLID, nullptr);
         sGfxData.nFrameNumber = 7;
-        D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, 0x300, 0x200, -1, DRAW_SOLID, nullptr);
+        D2gfx::D2GFX::DrawImage(&sGfxData, 0x300, 0x200, -1, DRAW_SOLID, nullptr);
         sGfxData.nFrameNumber = 8;
-        D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, 0, 600, -1, DRAW_SOLID, nullptr);
+        D2gfx::D2GFX::DrawImage(&sGfxData, 0, 600, -1, DRAW_SOLID, nullptr);
         sGfxData.nFrameNumber = 9;
-        D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, 0x100, 600, -1, DRAW_SOLID, nullptr);
+        D2gfx::D2GFX::DrawImage(&sGfxData, 0x100, 600, -1, DRAW_SOLID, nullptr);
         sGfxData.nFrameNumber = 10;
-        D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, 0x200, 600, -1, DRAW_SOLID, nullptr);
+        D2gfx::D2GFX::DrawImage(&sGfxData, 0x200, 600, -1, DRAW_SOLID, nullptr);
         sGfxData.nFrameNumber = 0xb;
-        D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, 0x300, 600, -1, DRAW_SOLID, nullptr);
+        D2gfx::D2GFX::DrawImage(&sGfxData, 0x300, 600, -1, DRAW_SOLID, nullptr);
       }
 
       D2Win::Src::D2WinFont::SetAndReturnLastFont(3);
@@ -2456,7 +2456,7 @@ uint32_t __stdcall DRAW_Congratz(uint32_t dwUnused) {
       sGfxData.pDC6 = gpCongratzOkButtonDC6;
       sGfxData.nDirection = 0;
       sGfxData.nFrameNumber = (int)(gbMinimapClickValid != 0);
-      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, UI::ui::ScreenSizeX / 2 - 0x30, UI::Inv::ScreenSizeY - 0x50, -1, DRAW_SOLID, nullptr);
+      D2gfx::D2GFX::DrawImage(&sGfxData, UI::ui::ScreenSizeX / 2 - 0x30, UI::Inv::ScreenSizeY - 0x50, -1, DRAW_SOLID, nullptr);
       nQueryResult = GAMEDATA_GetCenteredTextX(0x13ee, UI::ui::ScreenSizeX / 2);
       nFrameOffset = 0;
       if (gbMinimapClickValid) {
@@ -2465,7 +2465,7 @@ uint32_t __stdcall DRAW_Congratz(uint32_t dwUnused) {
 
       D2Win::Src::D2WinFont::DRAW_text(D2Lang::StrTable::strtable::GetLocaleString(0x13ee), nQueryResult - nFrameOffset, UI::Inv::ScreenSizeY - 0x58 + nFrameOffset, 0, 0);
       Cursor::DrawCursor();
-      D2gfx::D2GFX::D2GFX_EndScene();
+      D2gfx::D2GFX::EndScene();
     }
     if (gCongratzOkClicked) {
       if (gpCongratsBgDC6) {
@@ -2541,7 +2541,7 @@ uint32_t __stdcall CLIENT_GameLoopFrame(uint32_t dwUnused) {
     int32_t didClientLoop = 0;
     D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnit_UI();
     if (eD2GSGameType_007a0610 == GAMETYPE_SINGLEPLAYER || eD2GSGameType_007a0610 == GAMETYPE_SINGLEPLAYER_UNCAPPED) {
-      if (D2gfx::D2GFX::D2GFX_EndCutSceneReturnSceneState()) {
+      if (D2gfx::D2GFX::EndCutSceneReturnSceneState()) {
         gClientGameData.uGlobalElapsed = GetTickCount();
         return 0;
       }
@@ -2688,7 +2688,7 @@ uint32_t __stdcall CLIENT_GameLoopFrame(uint32_t dwUnused) {
 
       gnFrameSkipCounter++;
     } else {
-      D2gfx::D2GFX::D2GFX_EndCutSceneReturnSceneState();
+      D2gfx::D2GFX::EndCutSceneReturnSceneState();
     }
 
     if (!D2CLIENT_ExitVar3) {

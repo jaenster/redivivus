@@ -1162,12 +1162,12 @@ int __fastcall ApplicationMain(HINSTANCE hInstance, D2IniConfigStrc * pD2IniData
       MAC_ApplyDisplayModuleSettings();
 #endif
       if (pD2IniData->bPERSPECTIVE && eD2ApplicationModeAndRenderer >= RENDERER_Glide) {
-        D2gfx::D2GFX::D2GFX_SetPerspective(1);
+        D2gfx::D2GFX::SetPerspective(1);
       }
 
       bMpqLoaded = D2Win::D2GFX::CreateWindowWithChecks(bWindowed, nResolution);
       if (!bMpqLoaded) {
-        D2gfx::D2GFX::D2GFX_Release();
+        D2gfx::D2GFX::Release();
 #if !defined(_WIN32) && D2_MAC_CARBON
         MAC_ResetVideoSettingsAndExit();
 #endif
@@ -1197,13 +1197,13 @@ int __fastcall ApplicationMain(HINSTANCE hInstance, D2IniConfigStrc * pD2IniData
 #endif
 #if D2_TARGET_CLIENT
     if (pD2IniData->bQUALITY) {
-      D2gfx::D2GFX::D2GFX_ToggleLowQuality();
+      D2gfx::D2GFX::ToggleLowQuality();
     }
     if (pD2IniData->nGAMMA) {
-      D2gfx::D2GFX::D2GFX_SetGamma(pD2IniData->nGAMMA);
+      D2gfx::D2GFX::SetGamma(pD2IniData->nGAMMA);
     }
     if (pD2IniData->bVSYNC) {
-      D2gfx::D2GFX::D2GFX_EnableVSync();
+      D2gfx::D2GFX::EnableVSync();
     }
 #elif D2_TARGET_SERVER
 #else
@@ -1214,7 +1214,7 @@ int __fastcall ApplicationMain(HINSTANCE hInstance, D2IniConfigStrc * pD2IniData
     Storm::Source::SReg::SRegLoadValue("Diablo II", "Fixed Aspect Ratio", 0, &nFixedAspectRatio);
 #if D2_TARGET_CLIENT
     if (pD2IniData->bASPECT || nFixedAspectRatio != 1) {
-      D2gfx::D2GFX::D2GFX_DisableFixAspect();
+      D2gfx::D2GFX::DisableFixAspect();
     }
 #elif D2_TARGET_SERVER
 #else
@@ -1242,7 +1242,7 @@ int __fastcall ApplicationMain(HINSTANCE hInstance, D2IniConfigStrc * pD2IniData
         }
         if (bWindowCreated) {
           D2Win::D2GFX::D2GFX_ShutdownSpriteCacheAndWindow();
-          D2gfx::D2GFX::D2GFX_Release();
+          D2gfx::D2GFX::Release();
           bWindowCreated = 0;
         }
 #elif D2_TARGET_SERVER
@@ -1260,7 +1260,7 @@ int __fastcall ApplicationMain(HINSTANCE hInstance, D2IniConfigStrc * pD2IniData
     }
     if (bWindowCreated) {
       D2Win::D2GFX::D2GFX_ShutdownSpriteCacheAndWindow();
-      D2gfx::D2GFX::D2GFX_Release();
+      D2gfx::D2GFX::Release();
     }
 
     D2Win::Src::D2WinArchive::MPQ_UnloadAllDataMpqFiles();

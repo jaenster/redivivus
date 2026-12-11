@@ -160,7 +160,7 @@ struct SpinnerImplementation {
     /* 0x44 */ uint32_t dwPressStartTick; // GetTickCount at SPINNER_OnMouseDown; SPINNER_GetRepeatDelta measures the hold against it
     /* 0x48 */ uint32_t dwLastRepeatTick; // GetTickCount of the last repeat; SPINNER_GetRepeatDelta rate-limits to 0x46 ms
     /* 0x4C */ int bInRepeatAction; // reentrancy guard set around the pfnRepeatAction call in SPINNER_OnMouseDown
-    /* 0x50 */ struct DC6 * pDC6; // image handed to D2GFX_DrawImage as sGfxData.pDC6 by SPINNER_Draw
+    /* 0x50 */ struct DC6 * pDC6; // image handed to DrawImage as sGfxData.pDC6 by SPINNER_Draw
 };
 
 #endif // D2_DEFINED_SpinnerImplementation

@@ -294,14 +294,14 @@ BOOL __fastcall Draw(::D2WinButton * pButton) {
       for (int nRow = 0; nRow < nLastTileRow; ++nRow) {
         for (int nCol = 0; nCol < nTileCols; ++nCol) {
           sGfxData.nFrameNumber = nFrameBase + nCol + 4 * nRow;
-          D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nPosX + 0x100 * nCol, nBaseY + 0x100 * (nRow + 1), -1, eDrawMode, nullptr);
+          D2gfx::D2GFX::DrawImage(&sGfxData, nPosX + 0x100 * nCol, nBaseY + 0x100 * (nRow + 1), -1, eDrawMode, nullptr);
         }
       }
 
       if (nLastTileRow >= 0) {
         for (int nCol = 0; nCol < nTileCols; ++nCol) {
           sGfxData.nFrameNumber = nFrameBase + nCol + 4 * nLastTileRow;
-          D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nPosX + 0x100 * nCol, pButton->sControl.dwPosY, -1, eDrawMode, nullptr);
+          D2gfx::D2GFX::DrawImage(&sGfxData, nPosX + 0x100 * nCol, pButton->sControl.dwPosY, -1, eDrawMode, nullptr);
         }
       }
 

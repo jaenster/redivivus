@@ -236,7 +236,7 @@ typedef void (__stdcall *fnBinkFrameCallback)();
 namespace D2Glide::Renderer::Glide {
 
 // @sourcefile .\Src\glSprite.cpp
-void __stdcall RENDERER_GLIDE_FreeSpriteBuffers() {
+void __stdcall FreeSpriteBuffers() {
     if (gpGlideSpriteBuffer) {
       D2_FREE_AT(gpGlideSpriteBuffer, ".\\Src\\glSprite.cpp", 0x74);
       gpGlideSpriteBuffer = 0;
@@ -249,7 +249,7 @@ void __stdcall RENDERER_GLIDE_FreeSpriteBuffers() {
     gpGlideSpritePixelBuffer = 0;
 }
 
-void __fastcall GLIDE_PixelDataFreeCallback_ClearCacheNodes(int * pCacheIndices) {
+void __fastcall PixelDataFreeCallbackClearCacheNodes(int * pCacheIndices) {
     int nCacheIndex;
     int nNodeIndex;
     nCacheIndex = static_cast<int>(pCacheIndices[0] - 1u);
@@ -307,7 +307,7 @@ static int32_t RENDERER_GLIDE_RoundUpToTextureSize(int32_t nSize) {
     return nSize > 8 ? 0x10 : 8;
 }
 
-static int32_t __stdcall Unreferenced_0050a220(int32_t nValue) {
+static int32_t __stdcall CalcLodLog2(int32_t nValue) {
     if (nValue == 0x100) {
       return 8;
     }
@@ -324,7 +324,7 @@ static int32_t __stdcall Unreferenced_0050a220(int32_t nValue) {
     return nValue == 0x10 ? 4 : 3;
 }
 
-static int RENDERER_GLIDE_GetSpriteMetadata(D2GfxDataStrc * pGfxData, GlideTexInfoStrc * ppMetadata) {
+static int sGetSpriteMetadata(D2GfxDataStrc * pGfxData, GlideTexInfoStrc * ppMetadata) {
     int bSpriteLoaded = D2CMP::SRC::SpriteCache::GetOrLoadSprite(pGfxData, 0, 1);
     if (!bSpriteLoaded) {
       return 0;
@@ -346,10 +346,10 @@ static int RENDERER_GLIDE_GetSpriteMetadata(D2GfxDataStrc * pGfxData, GlideTexIn
     return 1;
 }
 
-static void RENDERER_GLIDE_CalculateTextureSize(GlideTexInfoStrc * pTexInfo) {
+static void sCalcTextureSize(GlideTexInfoStrc * pTexInfo) {
     // Static local variables (originally global data)
-    static int gnGlideCacheSizeB[4] = { 0x0, -0x1, -0x2, -0x3 }; D2_STATIC_GUARD(gnGlideCacheSizeB, "D2Glide::Renderer::Glide::RENDERER_GLIDE_CalculateTextureSize::gnGlideCacheSizeB");
-    static int gnGlideCacheSizeA[4] = { 0x0, 0x1, 0x2, 0x3 }; D2_STATIC_GUARD(gnGlideCacheSizeA, "D2Glide::Renderer::Glide::RENDERER_GLIDE_CalculateTextureSize::gnGlideCacheSizeA");
+    static int gnGlideCacheSizeB[4] = { 0x0, -0x1, -0x2, -0x3 }; D2_STATIC_GUARD(gnGlideCacheSizeB, "D2Glide::Renderer::Glide::sCalcTextureSize::gnGlideCacheSizeB");
+    static int gnGlideCacheSizeA[4] = { 0x0, 0x1, 0x2, 0x3 }; D2_STATIC_GUARD(gnGlideCacheSizeA, "D2Glide::Renderer::Glide::sCalcTextureSize::gnGlideCacheSizeA");
 
     int nTexWidthPow2;
     if (pTexInfo->nWidth > 0x80) {
@@ -424,7 +424,7 @@ static void RENDERER_GLIDE_CalculateTextureSize(GlideTexInfoStrc * pTexInfo) {
       pTexInfo->nAspect = gnGlideCacheSizeA[nAspectLog];
     }
 
-    if (!RENDERER_GLIDE_IsPerspectiveEnabled()) {
+    if (!IsPerspectiveEnabled()) {
       pTexInfo->fS0 = 0.0;
       pTexInfo->fS1 = (float)pTexInfo->nWidth / (float)pTexInfo->nTexWidth;
       pTexInfo->fT0 = 1.0 - (float)pTexInfo->nHeight / (float)pTexInfo->nTexHeight;
@@ -440,7 +440,7 @@ static void RENDERER_GLIDE_CalculateTextureSize(GlideTexInfoStrc * pTexInfo) {
 }
 
 // Glide texture cache: uploads a DC6 frame to video memory. Determines LOD level based on texture size, allocates cache slot, renders frame to buffer, encrypts with hash, and downloads to TMU via grTexDownloadMipMap.
-static int32_t __stdcall RENDERER_GLIDE_UploadTextureToCache(BYTE * pPalette, uint8_t nOutlineColor, int32_t nMode, GlideTexInfoStrc * pTexInfo) {
+static int32_t __stdcall sUploadTextureToCache(BYTE * pPalette, uint8_t nOutlineColor, int32_t nMode, GlideTexInfoStrc * pTexInfo) {
     DC6Block* pDC6Block = pTexInfo->pSprite->pDC6Block;
     if (!pDC6Block) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x12d);
@@ -482,11 +482,11 @@ static int32_t __stdcall RENDERER_GLIDE_UploadTextureToCache(BYTE * pPalette, ui
 
     uint32_t dwTmuAddress;
     if (pCellNode->aModes[nMode].nCacheNode && (pCache->pNodes[pCellNode->aModes[nMode].nCacheNode - 1].pPalette == pPalette || nRequestedMode == 4)) {
-        glTextureCache::GLTEXCACHE_PromoteNodeToMRU(&(&gGlideVertex0.aTextureCache[-1])[nSizeClass], pSlot->nCacheNode);
+        glTextureCache::GlTexCachePromoteNodeToMRU(&(&gGlideVertex0.aTextureCache[-1])[nSizeClass], pSlot->nCacheNode);
         dwTmuAddress = pCache->pNodes[pSlot->nCacheNode - 1].dwAddress;
     } else {
         if (!pSlot->nCacheNode) {
-            pSlot->nCacheNode = glTextureCache::GLTEXCACHE_EnsureCapacity(pCache);
+            pSlot->nCacheNode = glTextureCache::GlTexCacheEnsureCapacity(pCache);
         }
 
         pCache->pNodes[pSlot->nCacheNode - 1].pHashTable = pCellNode;
@@ -559,11 +559,11 @@ static int32_t __stdcall RENDERER_GLIDE_UploadTextureToCache(BYTE * pPalette, ui
     }
 
     (*GLIDEDLL_grTexSource_16)(gnGlideTMUIndex, dwTmuAddress, 3, &grTexInfo);
-    RENDERER_GLIDE_SetTextureMode(gnGlideTMUIndex);
+    SetTextureMode(gnGlideTMUIndex);
     return 1;
 }
 
-static void __stdcall RENDERER_GLIDE_DrawShadowQuad(int32_t nPosX, int32_t nPosY, GlideTexInfoStrc * pTexInfo) {
+static void __stdcall sDrawShadowQuad(int32_t nPosX, int32_t nPosY, GlideTexInfoStrc * pTexInfo) {
     int nDimIndex = pTexInfo->nAspect + 3;
     int nTexWidth = gaPerspectiveImageSizeTable[nDimIndex].nWidth;
     int nTexHeight = gaPerspectiveImageSizeTable[nDimIndex].nHeight;
@@ -572,7 +572,7 @@ static void __stdcall RENDERER_GLIDE_DrawShadowQuad(int32_t nPosX, int32_t nPosY
     float fTexT0 = pTexInfo->fT0 * nTexHeight;
     float fTexT1 = pTexInfo->fT1 * nTexHeight;
 
-    BOOL bPerspectiveEnabled = RENDERER_GLIDE_IsPerspectiveEnabled();
+    BOOL bPerspectiveEnabled = IsPerspectiveEnabled();
     int nWidth;
     int nHeight;
     if (!bPerspectiveEnabled) {
@@ -631,11 +631,11 @@ static void __stdcall RENDERER_GLIDE_DrawShadowQuad(int32_t nPosX, int32_t nPosY
 }
 
 // Glide renderer: draws a textured quad using the palette table at gpPaletteTable+0x114. Applies viewport scaling, handles palette color lookup, and submits a 4-vertex triangle fan via grDrawVertexArrayContiguous.
-static void __stdcall RENDERER_GLIDE_DrawPalettedQuad(int32_t nPosX, int32_t nPosY, uint32_t dwColor, BOOL bTinted, GlideTexInfoStrc * pGlideQuad, int32_t nPaletteIndex) {
-    RENDERER_GLIDE_SetColorCombine(1);
-    RENDERER_GLIDE_SetTextureFiltering(1);
+static void __stdcall sDrawPalettedQuad(int32_t nPosX, int32_t nPosY, uint32_t dwColor, BOOL bTinted, GlideTexInfoStrc * pGlideQuad, int32_t nPaletteIndex) {
+    SetColorCombine(1);
+    SetTextureFiltering(1);
     if (!nPaletteIndex && !bTinted) {
-        RENDERER_GLIDE_ApplyColorLighting(gGlideVertex0.aVertex, dwColor);
+        ApplyColorLighting(gGlideVertex0.aVertex, dwColor);
     } else {
         gGlideVertex0.aVertex[0].dwColor = ((gpPaletteTable[0x45][nPaletteIndex * 3] | 0xffffff00) << 8 | gpPaletteTable[0x45][nPaletteIndex * 3 + 1]) << 8 | gpPaletteTable[0x45][nPaletteIndex * 3 + 2];
     }
@@ -651,7 +651,7 @@ static void __stdcall RENDERER_GLIDE_DrawPalettedQuad(int32_t nPosX, int32_t nPo
     float fTexT0 = pGlideQuad->fT0 * nTexHeight;
     float fTexT1 = pGlideQuad->fT1 * nTexHeight;
 
-    BOOL bPerspectiveEnabled = RENDERER_GLIDE_IsPerspectiveEnabled();
+    BOOL bPerspectiveEnabled = IsPerspectiveEnabled();
     int nWidth;
     int nHeight;
     if (!bPerspectiveEnabled) {
@@ -702,10 +702,10 @@ static void __stdcall RENDERER_GLIDE_DrawPalettedQuad(int32_t nPosX, int32_t nPo
     (*GLIDEDLL_grDitherMode_4)(2);
 }
 
-static void RENDERER_GLIDE_SetDrawMode(int32_t nDrawMode) {
+static void sSetDrawMode(int32_t nDrawMode) {
     if (false) {
       default_case:
-      RENDERER_GLIDE_SetAlphaBlendMode(4);
+      SetAlphaBlendMode(4);
       (*GLIDEDLL_grDitherMode_4)(0);
       if (!nDrawMode) {
         (*GLIDEDLL_grConstantColorValue_4)(0x40);
@@ -727,17 +727,17 @@ static void RENDERER_GLIDE_SetDrawMode(int32_t nDrawMode) {
       case 5:
 
       case 7:
-        RENDERER_GLIDE_SetAlphaBlendMode(1);
+        SetAlphaBlendMode(1);
       return;
       default:
         goto default_case;
       case 3:
-        RENDERER_GLIDE_SetAlphaBlendMode(2);
+        SetAlphaBlendMode(2);
       (*GLIDEDLL_grConstantColorValue_4)(0xff);
       (*GLIDEDLL_grDitherMode_4)(0);
       return;
       case 4:
-        RENDERER_GLIDE_SetAlphaBlendMode(3);
+        SetAlphaBlendMode(3);
       (*GLIDEDLL_grConstantColorValue_4)(0xff);
       (*GLIDEDLL_grDitherMode_4)(0);
       return;
@@ -765,11 +765,11 @@ BOOL __fastcall DrawPerspectiveImage(D2GfxDataStrc * pData, int32_t nPosX, int32
     GlideTexInfoStrc textureSize;
     int nScreenX;
     int nScreenY;
-    if (!RENDERER_GLIDE_GetSpriteMetadata(pData, &textureSize)) {
+    if (!sGetSpriteMetadata(pData, &textureSize)) {
       return FALSE;
     }
 
-    RENDERER_GLIDE_CalculateTextureSize(&textureSize);
+    sCalcTextureSize(&textureSize);
     int nScaleS = gaPerspectiveImageSizeTable[textureSize.nAspect + 3].nWidth;
     int nScaleT = gaPerspectiveImageSizeTable[textureSize.nAspect + 3].nHeight;
     float fS0 = nScaleS * textureSize.fS0;
@@ -779,7 +779,7 @@ BOOL __fastcall DrawPerspectiveImage(D2GfxDataStrc * pData, int32_t nPosX, int32
 
     int nWidth;
     int nHeight;
-    if (!RENDERER_GLIDE_IsPerspectiveEnabled()) {
+    if (!IsPerspectiveEnabled()) {
       nWidth = textureSize.nWidth << 11;
       nHeight = textureSize.nHeight << 12;
     } else {
@@ -841,14 +841,14 @@ BOOL __fastcall DrawPerspectiveImage(D2GfxDataStrc * pData, int32_t nPosX, int32
         || (gGlideVertex0.aVertex[1].fX >= 0.0f && gGlideVertex0.aVertex[1].fX < nScreenWidth && gGlideVertex0.aVertex[1].fY >= 0.0f && gGlideVertex0.aVertex[1].fY < nScreenHeight)
         || (gGlideVertex0.aVertex[2].fX >= 0.0f && gGlideVertex0.aVertex[2].fX < nScreenWidth && gGlideVertex0.aVertex[2].fY >= 0.0f && gGlideVertex0.aVertex[2].fY < nScreenHeight)
         || (gGlideVertex0.aVertex[3].fX >= 0.0f && gGlideVertex0.aVertex[3].fX < nScreenWidth && gGlideVertex0.aVertex[3].fY >= 0.0f && gGlideVertex0.aVertex[3].fY < nScreenHeight)) {
-      if (!RENDERER_GLIDE_UploadTextureToCache(pPalette, 0, 1, &textureSize)) {
+      if (!sUploadTextureToCache(pPalette, 0, 1, &textureSize)) {
         return TRUE;
       }
 
-      RENDERER_GLIDE_SetDrawMode(nDrawMode);
-      RENDERER_GLIDE_SetColorCombine(1);
-      RENDERER_GLIDE_SetTextureFiltering(1);
-      RENDERER_GLIDE_ApplyColorLighting(gGlideVertex0.aVertex, dwGamma);
+      sSetDrawMode(nDrawMode);
+      SetColorCombine(1);
+      SetTextureFiltering(1);
+      ApplyColorLighting(gGlideVertex0.aVertex, dwGamma);
       gGlideVertex0.aVertex[1].dwColor = gGlideVertex0.aVertex[0].dwColor;
       gGlideVertex0.aVertex[2].dwColor = gGlideVertex0.aVertex[0].dwColor;
       gGlideVertex0.aVertex[3].dwColor = gGlideVertex0.aVertex[0].dwColor;
@@ -862,7 +862,7 @@ BOOL __fastcall DrawPerspectiveImage(D2GfxDataStrc * pData, int32_t nPosX, int32
 
 BOOL __fastcall DrawImage(D2GfxDataStrc * pData, int32_t nPosX, int32_t nPosY, DWORD dwGamma, int32_t nDrawMode, BYTE * pPalette) {
     GlideTexInfoStrc texInfo;
-    if (!RENDERER_GLIDE_GetSpriteMetadata(pData, &texInfo)) {
+    if (!sGetSpriteMetadata(pData, &texInfo)) {
         return 0;
     }
 
@@ -870,23 +870,23 @@ BOOL __fastcall DrawImage(D2GfxDataStrc * pData, int32_t nPosX, int32_t nPosY, D
         return 0;
     }
 
-    RENDERER_GLIDE_CalculateTextureSize(&texInfo);
+    sCalcTextureSize(&texInfo);
     if (nDrawMode == 7) {
-        if (!RENDERER_GLIDE_UploadTextureToCache(pPalette, 0, 2, &texInfo)) {
+        if (!sUploadTextureToCache(pPalette, 0, 2, &texInfo)) {
             return 1;
         }
-    } else if (!RENDERER_GLIDE_UploadTextureToCache(pPalette, 0, 1, &texInfo)) {
+    } else if (!sUploadTextureToCache(pPalette, 0, 1, &texInfo)) {
         return 1;
     }
 
-    RENDERER_GLIDE_SetDrawMode(nDrawMode);
-    RENDERER_GLIDE_DrawPalettedQuad(nPosX, nPosY, dwGamma, 0, &texInfo, 0);
+    sSetDrawMode(nDrawMode);
+    sDrawPalettedQuad(nPosX, nPosY, dwGamma, 0, &texInfo, 0);
     return 1;
 }
 
 BOOL __fastcall DrawShiftedImage(D2GfxDataStrc * pData, int32_t nPosX, int32_t nPosY, DWORD dwGamma, int32_t nDrawMode, int32_t nGlobalPaletteShift) {
     GlideTexInfoStrc texInfo;
-    if (!RENDERER_GLIDE_GetSpriteMetadata(pData, &texInfo)) {
+    if (!sGetSpriteMetadata(pData, &texInfo)) {
         return FALSE;
     }
 
@@ -894,29 +894,29 @@ BOOL __fastcall DrawShiftedImage(D2GfxDataStrc * pData, int32_t nPosX, int32_t n
         return FALSE;
     }
 
-    RENDERER_GLIDE_CalculateTextureSize(&texInfo);
-    if (RENDERER_GLIDE_UploadTextureToCache(nullptr, 0, 1, &texInfo)) {
-        RENDERER_GLIDE_SetDrawMode(nDrawMode);
-        RENDERER_GLIDE_DrawPalettedQuad(nPosX, nPosY, dwGamma, 0, &texInfo, nGlobalPaletteShift);
+    sCalcTextureSize(&texInfo);
+    if (sUploadTextureToCache(nullptr, 0, 1, &texInfo)) {
+        sSetDrawMode(nDrawMode);
+        sDrawPalettedQuad(nPosX, nPosY, dwGamma, 0, &texInfo, nGlobalPaletteShift);
     }
     return TRUE;
 }
 
 void __fastcall DrawVerticalCropImage(D2GfxDataStrc * pData, int32_t nPosX, int32_t nPosY, uint32_t nSkipLines, uint32_t nDrawLines, int32_t nDrawMode) {
-    RENDERER_GLIDE_SetDrawMode(nDrawMode);
+    sSetDrawMode(nDrawMode);
 
     GlideTexInfoStrc texInfo;
-    if (!RENDERER_GLIDE_GetSpriteMetadata(pData, &texInfo)) {
+    if (!sGetSpriteMetadata(pData, &texInfo)) {
         return;
     }
 
-    RENDERER_GLIDE_CalculateTextureSize(&texInfo);
-    if (!RENDERER_GLIDE_UploadTextureToCache(nullptr, 0, 1, &texInfo)) {
+    sCalcTextureSize(&texInfo);
+    if (!sUploadTextureToCache(nullptr, 0, 1, &texInfo)) {
         return;
     }
 
     float fRowScale = 1.0f / texInfo.nTexHeight;
-    if (!RENDERER_GLIDE_IsPerspectiveEnabled()) {
+    if (!IsPerspectiveEnabled()) {
         if (nSkipLines) {
             nPosY -= nSkipLines;
             texInfo.fT0 += (texInfo.nHeight - nSkipLines - nDrawLines) * fRowScale;
@@ -937,7 +937,7 @@ void __fastcall DrawVerticalCropImage(D2GfxDataStrc * pData, int32_t nPosX, int3
         texInfo.nTexHeight = nDrawLines;
     }
 
-    RENDERER_GLIDE_DrawPalettedQuad(nPosX, nPosY, -1, 0, &texInfo, 0);
+    sDrawPalettedQuad(nPosX, nPosY, -1, 0, &texInfo, 0);
 }
 
 #ifndef D2_DEFINED_D2GfxCropRectStrc
@@ -951,7 +951,7 @@ struct D2GfxCropRectStrc {
 };
 #endif // D2_DEFINED_D2GfxCropRectStrc
 
-static BOOL __stdcall RENDERER_GLIDE_CalculateClipRect(GlideTexInfoStrc * pTexInfo, int32_t nPosY, const D2GfxCropRectStrc * pCropRect, int32_t nPosX, D2RenderClipOutStrc * pClip) {
+static BOOL __stdcall sCalcClipRect(GlideTexInfoStrc * pTexInfo, int32_t nPosY, const D2GfxCropRectStrc * pCropRect, int32_t nPosX, D2RenderClipOutStrc * pClip) {
     nPosX += pTexInfo->nLeft;
     int nWidth = pTexInfo->nWidth;
     int nHeight = pTexInfo->nHeight;
@@ -1006,24 +1006,24 @@ static BOOL __stdcall RENDERER_GLIDE_CalculateClipRect(GlideTexInfoStrc * pTexIn
 }
 
 void __fastcall DrawClippedImage(D2GfxDataStrc * pData, int32_t nPosX, int32_t nPosY, void * pCropRect, int32_t nDrawMode) {
-    RENDERER_GLIDE_SetDrawMode(nDrawMode);
+    sSetDrawMode(nDrawMode);
     GlideTexInfoStrc texInfo;
-    if (!RENDERER_GLIDE_GetSpriteMetadata(pData, &texInfo)) {
+    if (!sGetSpriteMetadata(pData, &texInfo)) {
         return;
     }
-    RENDERER_GLIDE_CalculateTextureSize(&texInfo);
-    if (!RENDERER_GLIDE_UploadTextureToCache(nullptr, 0, 1, &texInfo)) {
+    sCalcTextureSize(&texInfo);
+    if (!sUploadTextureToCache(nullptr, 0, 1, &texInfo)) {
         return;
     }
 
     D2RenderClipOutStrc sClip;
-    if (RENDERER_GLIDE_CalculateClipRect(&texInfo, nPosY, (const D2GfxCropRectStrc*)pCropRect, nPosX, &sClip)) {
+    if (sCalcClipRect(&texInfo, nPosY, (const D2GfxCropRectStrc*)pCropRect, nPosX, &sClip)) {
         return;
     }
 
     float fRowScale = 1.0f / texInfo.nTexHeight;
     float fColumnScale = 1.0f / texInfo.nTexWidth;
-    if (!RENDERER_GLIDE_IsPerspectiveEnabled()) {
+    if (!IsPerspectiveEnabled()) {
         if (sClip.nSkipTop) {
             nPosY -= sClip.nSkipTop;
             texInfo.fT0 += (texInfo.nHeight - sClip.nDrawHeight - sClip.nSkipTop) * fRowScale;
@@ -1058,55 +1058,55 @@ void __fastcall DrawClippedImage(D2GfxDataStrc * pData, int32_t nPosX, int32_t n
         }
         texInfo.nTexWidth = sClip.nDrawWidth;
     }
-    RENDERER_GLIDE_DrawPalettedQuad(nPosX, nPosY, -1, 0, &texInfo, 0);
+    sDrawPalettedQuad(nPosX, nPosY, -1, 0, &texInfo, 0);
 }
 
 void __fastcall DrawShadow(D2GfxDataStrc * pData, int32_t nPosX, int32_t nPosY) {
     GlideTexInfoStrc texSizeBuf;
-    int pSpriteMetadata = RENDERER_GLIDE_GetSpriteMetadata(pData, &texSizeBuf);
+    int pSpriteMetadata = sGetSpriteMetadata(pData, &texSizeBuf);
     if (!pSpriteMetadata) {
       return;
     }
 
-    RENDERER_GLIDE_CalculateTextureSize(&texSizeBuf);
-    int32_t nUploadResult = RENDERER_GLIDE_UploadTextureToCache(nullptr, 0, 4, &texSizeBuf);
+    sCalcTextureSize(&texSizeBuf);
+    int32_t nUploadResult = sUploadTextureToCache(nullptr, 0, 4, &texSizeBuf);
     if (!nUploadResult) {
       return;
     }
 
-    RENDERER_GLIDE_SetColorCombine(1);
-    BOOL bBlendedShadows = RENDERER_GLIDE_AreBlendedShadowsEnabled();
+    SetColorCombine(1);
+    BOOL bBlendedShadows = AreBlendedShadowsEnabled();
     if (bBlendedShadows) {
-      RENDERER_GLIDE_SetAlphaBlendMode(4);
+      SetAlphaBlendMode(4);
       (*GLIDEDLL_grConstantColorValue_4)(0xc0);
     } else {
-      RENDERER_GLIDE_SetAlphaBlendMode(1);
+      SetAlphaBlendMode(1);
     }
 
-    RENDERER_GLIDE_SetTextureFiltering(1);
-    RENDERER_GLIDE_DrawShadowQuad(nPosX, nPosY, &texSizeBuf);
+    SetTextureFiltering(1);
+    sDrawShadowQuad(nPosX, nPosY, &texSizeBuf);
 }
 
 void __fastcall DrawImageFast(D2GfxDataStrc * pData, int32_t nPosX, int32_t nPosY, BYTE nPaletteIndex) {
     int32_t nUploadResult;
     GlideTexInfoStrc texSizeBuf;
-    RENDERER_GLIDE_SetAlphaBlendMode(4);
+    SetAlphaBlendMode(4);
     (*GLIDEDLL_grDitherMode_4)(0);
     (*GLIDEDLL_grConstantColorValue_4)(0x40);
-    int pSpriteMetadata = RENDERER_GLIDE_GetSpriteMetadata(pData, &texSizeBuf);
+    int pSpriteMetadata = sGetSpriteMetadata(pData, &texSizeBuf);
     if (!pSpriteMetadata) {
       return;
     }
 
     texSizeBuf.nWidth += 2;
     texSizeBuf.nHeight += 2;
-    RENDERER_GLIDE_CalculateTextureSize(&texSizeBuf);
-    nUploadResult = RENDERER_GLIDE_UploadTextureToCache(nullptr, nPaletteIndex, 3, &texSizeBuf);
+    sCalcTextureSize(&texSizeBuf);
+    nUploadResult = sUploadTextureToCache(nullptr, nPaletteIndex, 3, &texSizeBuf);
     if (!nUploadResult) {
       return;
     }
 
-    RENDERER_GLIDE_DrawPalettedQuad(nPosX - 1, nPosY + 1, -1, 1, &texSizeBuf, 0);
+    sDrawPalettedQuad(nPosX - 1, nPosY + 1, -1, 1, &texSizeBuf, 0);
 }
 
 void __fastcall DebugFillBackBuffer(int32_t nPosX, int32_t nPosY) {
@@ -1114,7 +1114,7 @@ void __fastcall DebugFillBackBuffer(int32_t nPosX, int32_t nPosY) {
 }
 
 // @sourcefile .\Src\glSprite.cpp
-void __stdcall RENDERER_GLIDE_InitSpriteCache() {
+void __stdcall InitSpriteCache() {
     if (gpGlideSpriteBuffer) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4a);
       exit(-1);
@@ -1129,14 +1129,14 @@ void __stdcall RENDERER_GLIDE_InitSpriteCache() {
 
       gpGlideSpriteBuffer = (uint8_t*)D2_ALLOC_AT(0x10000, ".\\Src\\glSprite.cpp", 0x4c);
       gpGlideSpritePixelBuffer = D2_ALLOC_AT(0x10000, ".\\Src\\glSprite.cpp", 0x4d);
-      D2CMP::SRC::CelCmp::SetPixelDataFreeCallback(GLIDE_PixelDataFreeCallback_ClearCacheNodes);
+      D2CMP::SRC::CelCmp::SetPixelDataFreeCallback(PixelDataFreeCallbackClearCacheNodes);
       gnGlideSpriteSecondaryTMUEnabled = 0;
       gnGlideTMUIndex = (uint32_t)(gnGlideTextureMemoryUsed > 1);
       if (gnGlideTextureMemoryUsed <= 1) {
         return;
       }
 
-      bIsPerspective = RENDERER_GLIDE_IsPerspectiveMode();
+      bIsPerspective = IsPerspectiveMode();
       if (bIsPerspective) {
         return;
       }
@@ -1147,7 +1147,7 @@ void __stdcall RENDERER_GLIDE_InitSpriteCache() {
 }
 
 static void * keep_0050ac90 = (0 ? (RENDERER_GLIDE_IsSpriteOffscreen(*(GlideTexInfoStrc * *)0, *(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
-static void * keep_0050a220 = (0 ? (Unreferenced_0050a220(*(int32_t *)0), (void *)0) : (void *)0);
+static void * keep_0050a220 = (0 ? (CalcLodLog2(*(int32_t *)0), (void *)0) : (void *)0);
 
 static void * keep_0050a1e0 = (0 ? (RENDERER_GLIDE_RoundUpToTextureSize(*(int32_t *)0), (void *)0) : (void *)0);
 } // namespace D2Glide::Renderer::Glide

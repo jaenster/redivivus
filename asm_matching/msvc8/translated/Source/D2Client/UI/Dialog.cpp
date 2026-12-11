@@ -1003,7 +1003,7 @@ void __fastcall DIALOG_DrawBackground(D2DialogStrc * pDialog) {
         if (pDialog->pBackgroundDC6) {
           sGfxData.pDC6 = pDialog->pBackgroundDC6;
           sGfxData.nFrameNumber = 0;
-          D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, pDialog->pCoords2.x, pDialog->pCoords2.y + pDialog->nBackgroundHeight, -1, DRAW_SOLID, nullptr);
+          D2gfx::D2GFX::DrawImage(&sGfxData, pDialog->pCoords2.x, pDialog->pCoords2.y + pDialog->nBackgroundHeight, -1, DRAW_SOLID, nullptr);
         }
       } else {
         Engine::Gfx::D2GFX_DrawSolidRectExBySize(sBgRect.left, sBgRect.top, sBgRect.right - sBgRect.left + 1, sBgRect.bottom - sBgRect.top + 1, 0, DRAW_TRANSPARENT);
@@ -1036,8 +1036,8 @@ void __fastcall DIALOG_DrawBackground(D2DialogStrc * pDialog) {
             if (pDialog->nHighlightStyle == 2) {
               sGfxData.pDC6 = ui::UI_GetCursorIconDC6();
               sGfxData.nFrameNumber = gnDialogBackgroundFrame % 7;
-              D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nBottom - 0x18, nColor_lcl + 4, -1, DRAW_SOLID, nullptr);
-              D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, pDialog->aStringData[nStringIdx].nTextWidth + 2 + nBottom, nColor_lcl + 4, -1, DRAW_SOLID, nullptr);
+              D2gfx::D2GFX::DrawImage(&sGfxData, nBottom - 0x18, nColor_lcl + 4, -1, DRAW_SOLID, nullptr);
+              D2gfx::D2GFX::DrawImage(&sGfxData, pDialog->aStringData[nStringIdx].nTextWidth + 2 + nBottom, nColor_lcl + 4, -1, DRAW_SOLID, nullptr);
               gnDialogBackgroundFrame++;
             }
           }

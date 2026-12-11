@@ -3493,16 +3493,16 @@ void __stdcall UI_DrawMercenaryHealthBar() {
       return;
     }
 
-    if (D2gfx::D2GFX::D2GFX_IsPerspectiveActive()) {
+    if (D2gfx::D2GFX::IsPerspectiveActive()) {
       int32_t nPrecisionX = D2Common::Units::GetPrecisionX(pMercUnit);
       int32_t nPrecisionY = D2Common::Units::GetPrecisionY(pMercUnit);
-      if (!D2gfx::D2GFX::D2GFX_IsInPerspectiveBounds(nPrecisionX, nPrecisionY)) {
+      if (!D2gfx::D2GFX::IsInPerspectiveBounds(nPrecisionX, nPrecisionY)) {
         return;
       }
 
       int nScreenX;
       int nScreenY;
-      D2gfx::D2GFX::D2GFX_AdjustPerspectivePosition(nPrecisionX, nPrecisionY, 0, &nScreenX, &nScreenY);
+      D2gfx::D2GFX::AdjustPerspectivePosition(nPrecisionX, nPrecisionY, 0, &nScreenX, &nScreenY);
       switch (Path::DRAW_GetTypeOfBorder()) {
         case 1:
           nScreenX -= ScreenSizeX / 4;
@@ -3539,31 +3539,31 @@ void __fastcall DRAW_Direct_RectFrame(RECT * pRect) {
     const int nHorizontalStart = nLeft + 0xc;
     for (int nX = nHorizontalStart; nX < nRightCorner - 1; nX += 0xc) {
       sGfxData.nFrameNumber = ++nPiece % 6 + 2;
-      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nX, nTop + 0xc, -1, DRAW_SOLID, nullptr);
+      D2gfx::D2GFX::DrawImage(&sGfxData, nX, nTop + 0xc, -1, DRAW_SOLID, nullptr);
     }
     for (int nX = nHorizontalStart + 1; nX < nRightCorner - 1; nX += 0xc) {
       sGfxData.nFrameNumber = ++nPiece % 6 + 0x10;
-      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nX, nBottom + 10, -1, DRAW_SOLID, nullptr);
+      D2gfx::D2GFX::DrawImage(&sGfxData, nX, nBottom + 10, -1, DRAW_SOLID, nullptr);
     }
 
     const int nVerticalStart = nTop + 0xc;
     for (int nY = nVerticalStart + 10; nY < nBottom - 1; nY += 0xc) {
       sGfxData.nFrameNumber = ++nPiece % 3 + 10;
-      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nLeft - 4, nY, -1, DRAW_SOLID, nullptr);
+      D2gfx::D2GFX::DrawImage(&sGfxData, nLeft - 4, nY, -1, DRAW_SOLID, nullptr);
     }
     for (int nY = nVerticalStart + 0xc; nY < nBottom - 1; nY += 0xc) {
       sGfxData.nFrameNumber = ++nPiece % 3 + 0xd;
-      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nRight - 7, nY, -1, DRAW_SOLID, nullptr);
+      D2gfx::D2GFX::DrawImage(&sGfxData, nRight - 7, nY, -1, DRAW_SOLID, nullptr);
     }
 
     sGfxData.nFrameNumber = 0;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nLeft, nVerticalStart, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, nLeft, nVerticalStart, -1, DRAW_SOLID, nullptr);
     sGfxData.nFrameNumber = 1;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nRightCorner, nVerticalStart, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, nRightCorner, nVerticalStart, -1, DRAW_SOLID, nullptr);
     sGfxData.nFrameNumber = 8;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nLeft, nBottom + 1, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, nLeft, nBottom + 1, -1, DRAW_SOLID, nullptr);
     sGfxData.nFrameNumber = 9;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nRightCorner, nBottom + 1, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, nRightCorner, nBottom + 1, -1, DRAW_SOLID, nullptr);
 }
 
 // 1.14d mac: 000f7403
@@ -3739,7 +3739,7 @@ void __stdcall UI_DrawPlayerStateOverlays() {
 
     int32_t nScreenY = Inv::ScreenSizeY - gaAutoMapRenderingLayerVisibilityArray1;
     int nScreenX = ScreenSizeX - gaAutoMapRenderingLayerVisibilityArray2;
-    DWORD eResolution = D2gfx::D2GFX::D2GFX_GetResolutionMode();
+    DWORD eResolution = D2gfx::D2GFX::GetResolutionMode();
     if (eResolution == 2) {
       nScreenY = Inv::ScreenSizeY - gaAutoMapRenderingLayerVisibilityArray3;
     }
@@ -4827,16 +4827,16 @@ void __fastcall DRAW_UnitUnderMouse(D2UnitStrc * pUnit) {
     if (nUnitType == UNIT_WARP && D2Common::Collision::GetCollisionDistance(pUnit, UNIT::Player::GetPlayerUnit_UI()) > 100) {
       return;
     }
-    if (D2gfx::D2GFX::D2GFX_IsPerspectiveActive()) {
+    if (D2gfx::D2GFX::IsPerspectiveActive()) {
       int nPrecisionX = D2Common::Units::GetPrecisionX(pUnit);
       int nPrecisionY = D2Common::Units::GetPrecisionY(pUnit);
-      if (!D2gfx::D2GFX::D2GFX_IsInPerspectiveBounds(nPrecisionX, nPrecisionY)) {
+      if (!D2gfx::D2GFX::IsInPerspectiveBounds(nPrecisionX, nPrecisionY)) {
         return;
       }
 
       int nScreenX;
       int nScreenY;
-      D2gfx::D2GFX::D2GFX_AdjustPerspectivePosition(nPrecisionX, nPrecisionY, 0, &nScreenX, &nScreenY);
+      D2gfx::D2GFX::AdjustPerspectivePosition(nPrecisionX, nPrecisionY, 0, &nScreenX, &nScreenY);
       switch (Path::DRAW_GetTypeOfBorder()) {
         case 1:
           nScreenX -= ScreenSizeX / 4;
@@ -5793,14 +5793,14 @@ void __fastcall Draw_UI_LoadGame(int32_t bAdvanceFrame) {
 
     int nSizeX;
     D2GfxDataStrc sLoadGfx;
-    int32_t nResult = D2gfx::D2GFX::D2GFX_EndCutSceneReturnSceneState();
+    int32_t nResult = D2gfx::D2GFX::EndCutSceneReturnSceneState();
     if (!nResult) {
-      D2gfx::D2GFX::D2GFX_ClearScreen(0);
+      D2gfx::D2GFX::ClearScreen(0);
     }
 
     eD2GSGameType eGameType = GAME::Game::CLIENT_GetD2GSGameType();
     GAME::Game::GAMEDATA_SendPeriodicPing();
-    nResult = D2gfx::D2GFX::D2GFX_EndCutSceneReturnSceneState();
+    nResult = D2gfx::D2GFX::EndCutSceneReturnSceneState();
     if (nResult) {
       if (!bAdvanceFrame) {
         return;
@@ -5813,7 +5813,7 @@ void __fastcall Draw_UI_LoadGame(int32_t bAdvanceFrame) {
     {
       BOOL bSceneBegun;
       D2Win::Src::D2WinPalette::DRAW_SetOrReloadPalleteMain();
-      bSceneBegun = D2gfx::D2GFX::D2GFX_BeginScene(1, 0, 0, 0);
+      bSceneBegun = D2gfx::D2GFX::BeginScene(1, 0, 0, 0);
       if (bSceneBegun) {
         if (!gpLoadingScreenDC6) {
           LoadingsScreen();
@@ -5828,8 +5828,8 @@ void __fastcall Draw_UI_LoadGame(int32_t bAdvanceFrame) {
             gbLoadBarOutlineColor = D2Win::Src::D2WinPalette::D2GFX_GetColorFromCurrentPallete(0xff, 0xff, 0);
           }
           if (!gbLoadScreenLevelLoadInProgress) {
-            D2gfx::D2GFX::D2GFX_DrawSolidRectEx(ui::ScreenSizeX / 2 - 0x82, Inv::ScreenSizeY / 2 + 0x9e, ui::ScreenSizeX / 2 + 0x82, Inv::ScreenSizeY / 2 + 0xb2, (uint32_t)gbLoadBarOutlineColor, DRAW_TRANSPARENT);
-            D2gfx::D2GFX::D2GFX_DrawSolidRectEx(ui::ScreenSizeX / 2 - 0x80, Inv::ScreenSizeY / 2 + 0xa0, ui::ScreenSizeX / 2 + 0x80, Inv::ScreenSizeY / 2 + 0xb0, 0, DRAW_SOLID);
+            D2gfx::D2GFX::DrawSolidRectEx(ui::ScreenSizeX / 2 - 0x82, Inv::ScreenSizeY / 2 + 0x9e, ui::ScreenSizeX / 2 + 0x82, Inv::ScreenSizeY / 2 + 0xb2, (uint32_t)gbLoadBarOutlineColor, DRAW_TRANSPARENT);
+            D2gfx::D2GFX::DrawSolidRectEx(ui::ScreenSizeX / 2 - 0x80, Inv::ScreenSizeY / 2 + 0xa0, ui::ScreenSizeX / 2 + 0x80, Inv::ScreenSizeY / 2 + 0xb0, 0, DRAW_SOLID);
             nSizeX = GAME::Msg::LOADING_GetProgressRatio();
             if (nSizeX) {
               Engine::Gfx::D2GFX_DrawSolidRectExBySize(ui::ScreenSizeX / 2 - 0x80, Inv::ScreenSizeY / 2 + 0xa0, nSizeX, 0x10, (uint32_t)gbLoadBarColorInitialized, DRAW_SOLID);
@@ -5845,8 +5845,8 @@ void __fastcall Draw_UI_LoadGame(int32_t bAdvanceFrame) {
         sLoadGfx.pDC6 = gpLoadingScreenDC6;
         sLoadGfx.nFrameNumber = gnLoadScreenAnimFrame;
         sLoadGfx.nDirection = 0;
-        D2gfx::D2GFX::D2GFX_DrawImage(&sLoadGfx, ui::ScreenSizeX / 2 - 0x80, Inv::ScreenSizeY / 2 + 0x80, -1, DRAW_SOLID, nullptr);
-        D2gfx::D2GFX::D2GFX_EndScene();
+        D2gfx::D2GFX::DrawImage(&sLoadGfx, ui::ScreenSizeX / 2 - 0x80, Inv::ScreenSizeY / 2 + 0x80, -1, DRAW_SOLID, nullptr);
+        D2gfx::D2GFX::EndScene();
         GAME::Game::UI_ResetInputState();
         GAME::Game::GAMEDATA_ClearQueuedClicks();
       }
@@ -6183,7 +6183,7 @@ void __fastcall DRAW_UI(D2GameViewStrc * pGameView) {
     }
 
     DWORD dwResolutionMode;
-    dwResolutionMode = D2gfx::D2GFX::D2GFX_GetResolutionMode();
+    dwResolutionMode = D2gfx::D2GFX::GetResolutionMode();
     if (dwResolutionMode == 2) {
       Inv::gnPanelOffsetX = 80;
       Inv::gnPanelOffsetY = -60;

@@ -424,7 +424,7 @@ list(SORT D2OPENGL_SOURCES)
 if(D2OPENGL_SOURCES AND (NOT MSVC OR REDIVIVUS_OPENGL))
     add_library(d2opengl_objs OBJECT EXCLUDE_FROM_ALL ${D2OPENGL_SOURCES})
     target_link_libraries(d2opengl_objs PRIVATE d2_flags)
-    # REDIVIVUS_OPENGL links it into the game: D2GFX_Initialize's mode-5 row and
+    # REDIVIVUS_OPENGL links it into the game: D2gfx::Init's mode-5 row and
     # ApplicationMain's -opengl choice are compiled in with D2_RENDERER_OPENGL.
     if(REDIVIVUS_OPENGL AND NOT REDIVIVUS_SERVER)
         target_sources(d2 PRIVATE $<TARGET_OBJECTS:d2opengl_objs>)

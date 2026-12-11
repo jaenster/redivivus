@@ -20,7 +20,7 @@
 
 namespace D2Direct3D { namespace d3dSubtileCache {
 
-int __fastcall D3DSUBTILE_Initialize(D3DSubtileCacheStrc * pCache, int nBaseMemoryUsed, int nAvailableMemory, uint32_t dwTextureSize) {
+int __fastcall Init(D3DSubtileCacheStrc * pCache, int nBaseMemoryUsed, int nAvailableMemory, uint32_t dwTextureSize) {
     D3DSubtileCacheNodeStrc* pCurrentNode;
     pCache->nMaxNodes = (uint32_t)(nAvailableMemory - nBaseMemoryUsed) / dwTextureSize;
     pCache->nMaxNodes = pCache->nMaxNodes < 0x800 ? pCache->nMaxNodes : 0x800;
@@ -43,7 +43,7 @@ int __fastcall D3DSUBTILE_Initialize(D3DSubtileCacheStrc * pCache, int nBaseMemo
         pCurrentNode->pPrev = &pCache->pNodeBuffer[nNodeIndex - 1];
       }
 
-      bSurfaceCreated = Renderer::RENDERER_D3D_CreateSurfaceWithTexture(&pCurrentNode->pSurface, (void**)&pCurrentNode->pTexture, 0x20, 0x20);
+      bSurfaceCreated = Renderer::CreateSurfaceWithTexture(&pCurrentNode->pSurface, (void**)&pCurrentNode->pTexture, 0x20, 0x20);
       if (!bSurfaceCreated) {
         if (pCurrentNode->pPrev) {
           pCurrentNode->pPrev->pNext = 0;
@@ -67,7 +67,7 @@ int __fastcall D3DSUBTILE_Initialize(D3DSubtileCacheStrc * pCache, int nBaseMemo
     return pCache->nMaxNodes * dwTextureSize + nBaseMemoryUsed;
 }
 
-void __fastcall D3DSUBTILE_SetPalette(D3DSubtileCacheStrc * pCache, void * pPalette) {
+void __fastcall SetPalette(D3DSubtileCacheStrc * pCache, void * pPalette) {
     if (!pPalette) {
       return;
     }
@@ -77,14 +77,14 @@ void __fastcall D3DSUBTILE_SetPalette(D3DSubtileCacheStrc * pCache, void * pPale
       if (pNode->pSurface) {
         DWORD nResult = pNode->pSurface->SetPalette((IDirectDrawPalette*)pPalette);
         if (nResult) {
-          Renderer::DIRECTD3D_LogError("SetPalette (subtile surface)", nResult);
+          Renderer::DirectD3DLogError("SetPalette (subtile surface)", nResult);
           return;
         }
       }
     }
 }
 
-static void __fastcall D3DSUBTILE_InsertNodeAtTail(D3DSubtileCacheNodeStrc * pNode, D3DSubtileCacheStrc * pCache) {
+static void __fastcall InsertNodeAtTail(D3DSubtileCacheNodeStrc * pNode, D3DSubtileCacheStrc * pCache) {
     if (!pCache->pUsedHead) {
       pCache->pUsedHead = pNode;
     } else {
@@ -127,7 +127,7 @@ static inline D3DSubtileCacheNodeStrc* D3DSUBTILE_PopFreeHeadInline(D3DSubtileCa
     return pNode;
 }
 
-D3DSubtileCacheNodeStrc * __fastcall D3DSUBTILE_RemoveNodeByIndex(D3DSubtileCacheStrc * pCache, int nIndex) {
+D3DSubtileCacheNodeStrc * __fastcall RemoveNodeByIndex(D3DSubtileCacheStrc * pCache, int nIndex) {
     D3DSubtileCacheNodeStrc* pNextNode;
     D3DSubtileCacheNodeStrc* pUsedHead = pCache->pUsedHead;
     if (!pUsedHead) {
@@ -163,7 +163,7 @@ D3DSubtileCacheNodeStrc * __fastcall D3DSUBTILE_RemoveNodeByIndex(D3DSubtileCach
     return pTargetNode;
 }
 
-static int __stdcall D3DSUBTILE_AllocateNodeFromFreeList(D3DSubtileCacheStrc * pCache) {
+static int __stdcall AllocNodeFromFreeList(D3DSubtileCacheStrc * pCache) {
     if (pCache->nUsedCount == pCache->nMaxNodes) {
       return 0;
     }
@@ -198,10 +198,10 @@ static int __stdcall D3DSUBTILE_AllocateNodeFromFreeList(D3DSubtileCacheStrc * p
 }
 
 // Moves the subtile-cache node for the 1-based nIndex to the most-recently-used end: returns at once if
-// fewer than 2 nodes are in use, otherwise D3DSUBTILE_RemoveNodeByIndex(nIndex-1) then
-// D3DSUBTILE_InsertNodeAtTail. Halts on line 199 (nIndex 0), 200 (nIndex > nMaxNodes) or 0xc9 (negative).
-// Provenance: 1.14d asm 006bacb0; Direct3D twin of GLSUBTILE_PromoteNodeToMRU (0050f0f0).
-void __fastcall D3DSUBTILE_PromoteNodeToMRU(D3DSubtileCacheStrc * pCache, int nIndex) {
+// fewer than 2 nodes are in use, otherwise RemoveNodeByIndex(nIndex-1) then
+// InsertNodeAtTail. Halts on line 199 (nIndex 0), 200 (nIndex > nMaxNodes) or 0xc9 (negative).
+// Provenance: 1.14d asm 006bacb0; Direct3D twin of PromoteNodeToMRU (0050f0f0).
+void __fastcall PromoteNodeToMRU(D3DSubtileCacheStrc * pCache, int nIndex) {
     D3DSubtileCacheNodeStrc* pNode;
     if (pCache->nUsedCount <= 1) {
       return;
@@ -218,22 +218,22 @@ void __fastcall D3DSUBTILE_PromoteNodeToMRU(D3DSubtileCacheStrc * pCache, int nI
         exit(-1);
       }
 
-      pNode = D3DSUBTILE_RemoveNodeByIndex(pCache, nIndex - 1);
-      D3DSUBTILE_InsertNodeAtTail(pNode, pCache);
+      pNode = RemoveNodeByIndex(pCache, nIndex - 1);
+      InsertNodeAtTail(pNode, pCache);
       return;
     }
 }
 
-// Removes the subtile-cache node at 0-based nTileIndex (D3DSUBTILE_RemoveNodeByIndex), clears the word at
+// Removes the subtile-cache node at 0-based nTileIndex (RemoveNodeByIndex), clears the word at
 // +4 of its subtile (the subtile's 1-based texture-cache index) and detaches it when one is attached,
 // then appends the node to the free list and decrements nUsedCount. No-op when the cache is empty.
-// Provenance: 1.14d asm 006bad70; Direct3D twin of GLSUBTILE_InvalidateByIndex (0050f1b0).
-void __fastcall D3DSUBTILE_InvalidateByIndex(D3DSubtileCacheStrc * pCache, int nTileIndex) {
+// Provenance: 1.14d asm 006bad70; Direct3D twin of InvalidateByIndex (0050f1b0).
+void __fastcall InvalidateByIndex(D3DSubtileCacheStrc * pCache, int nTileIndex) {
     if (!pCache->nUsedCount) {
       return;
     }
 
-    D3DSubtileCacheNodeStrc* pDVar1 = D3DSUBTILE_RemoveNodeByIndex(pCache, nTileIndex);
+    D3DSubtileCacheNodeStrc* pDVar1 = RemoveNodeByIndex(pCache, nTileIndex);
     if (pDVar1) {
       if (pDVar1->pSubTile) {
         pDVar1->pSubTile->nTextureCacheIndex = 0;
@@ -299,7 +299,7 @@ static inline void __fastcall D3DSUBTILE_EvictLRU(D3DSubtileCacheStrc * pCache) 
 }
 
 // @sourcefile .\Src\d3dSubtileCache.cpp
-void __fastcall D3DSUBTILE_Free(D3DSubtileCacheStrc * pCache, BOOL bInvalidateAll) {
+void __fastcall Free(D3DSubtileCacheStrc * pCache, BOOL bInvalidateAll) {
     int nNodeIndex;
     IUnknown* pComIface;
     IUnknown* pComIface2;
@@ -360,8 +360,8 @@ static inline int D3DSUBTILE_AllocateNodeInline(D3DSubtileCacheStrc * pCache) {
     return pNode->nIndex + 1;
 }
 
-int32_t __fastcall D3DSUBTILE_EnsureAvailableNode(D3DSubtileCacheStrc * pCache) {
-    int nAllocResult = D3DSUBTILE_AllocateNodeFromFreeList(pCache);
+int32_t __fastcall EnsureAvailableNode(D3DSubtileCacheStrc * pCache) {
+    int nAllocResult = AllocNodeFromFreeList(pCache);
     while (!nAllocResult) {
       D3DSUBTILE_EvictLRU(pCache);
       nAllocResult = D3DSUBTILE_AllocateNodeInline(pCache);

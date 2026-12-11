@@ -15,7 +15,7 @@
       "namespace": "D2Client::GAME::Rendering",
       "calledFunctions": [
         "SetupGamma",
-        "D2GFX_SetGamma"
+        "SetGamma"
       ],
       "dh": "03942bfb",
       "paramStorage": [
@@ -162,8 +162,8 @@
         "DrawRenderStats",
         "GetStats",
         "sprintf",
-        "D2GFX_DrawString",
-        "D2GFX_GetRenderStatistics"
+        "DrawString",
+        "GetRenderStatistics"
       ],
       "usedTypes": [
         "D2FloatIntUnion",
@@ -186,9 +186,9 @@
         "DRAW_UI_FPSStats",
         "GetTickCount",
         "GetFPSSkip",
-        "D2GFX_DrawString",
+        "DrawString",
         "GetPing",
-        "D2GFX_GetRendererMode",
+        "GetRendererMode",
         "sprintf",
         "GFX_GetGfxMemory",
         "GFX_GetCofCacheMemLimit",
@@ -221,7 +221,7 @@
       "namespace": "D2Client::GAME::Rendering",
       "calledFunctions": [
         "ResetStats",
-        "D2GFX_GetRenderStatistics",
+        "GetRenderStatistics",
         "Lock"
       ],
       "dh": "513b332b"

@@ -21,7 +21,7 @@ namespace D2Client::GAME::Rendering {
 
 // 1.14d mac: 0005e6a3
 void __fastcall SetupGamma(DWORD dwGamma) {
-    D2gfx::D2GFX::D2GFX_SetGamma(dwGamma);
+    D2gfx::D2GFX::SetGamma(dwGamma);
 }
 
 #if !defined(_WIN32) && D2_OS_MAC
@@ -74,7 +74,7 @@ uint32_t __stdcall IsWindowMode() {
     return (uint32_t)(CurrentRendingEngine >= 4);
 }
 
-// Debug overlay that queries sprite-cache and floor/subtile/sprite-cache render statistics and prints them as formatted strings to the screen via D2GFX_DrawString. Displays tile cache KB size, miss rate, and percent utilization; floor cache, subtile cache, and three sprite cache tiers if their sizes are nonzero.
+// Debug overlay that queries sprite-cache and floor/subtile/sprite-cache render statistics and prints them as formatted strings to the screen via DrawString. Displays tile cache KB size, miss rate, and percent utilization; floor cache, subtile cache, and three sprite cache tiers if their sizes are nonzero.
 void __stdcall DrawRenderStats() {
     char szStatLine[1024];
     size_t nCacheSize;
@@ -86,10 +86,10 @@ void __stdcall DrawRenderStats() {
     if ((int)nAccesses > 0) {
       fValue.fValue = (float)nMisses * 100.0 / (float)(int)nAccesses;
       sprintf(szStatLine, "Tile Cache: (%.2fK) %3.2f%%, Misses: %d, %d percent utilized\n", (double)((float)nCacheSize * 0.0009765625), (double)fValue.fValue, nMisses, nPercentUtilized);
-      D2gfx::D2GFX::D2GFX_DrawString(10, 0x30, szStatLine);
+      D2gfx::D2GFX::DrawString(10, 0x30, szStatLine);
     }
 
-    DWORD* pRenderStats = D2gfx::D2GFX::D2GFX_GetRenderStatistics();
+    DWORD* pRenderStats = D2gfx::D2GFX::GetRenderStatistics();
     if (!pRenderStats) {
       return;
     }
@@ -98,25 +98,25 @@ void __stdcall DrawRenderStats() {
     nCacheBytes = pRenderStats[0];
     if (nCacheBytes) {
       sprintf(szStatLine, "Floor Cache: (%.2fK) Misses: %d\n", (float)nCacheBytes * 0.0009765625, pRenderStats[2]);
-      D2gfx::D2GFX::D2GFX_DrawString(10, 0x3c, szStatLine);
+      D2gfx::D2GFX::DrawString(10, 0x3c, szStatLine);
     }
 
     nCacheBytes = pRenderStats[3];
     if (nCacheBytes) {
       sprintf(szStatLine, "Subtile Cache: (%.2fK) Misses: %d\n", (float)nCacheBytes * 0.0009765625, pRenderStats[5]);
-      D2gfx::D2GFX::D2GFX_DrawString(10, 0x48, szStatLine);
+      D2gfx::D2GFX::DrawString(10, 0x48, szStatLine);
     }
 
     nCacheBytes = pRenderStats[6];
     if (nCacheBytes) {
       sprintf(szStatLine, "Sprite Cache 1: (%.2fK) Misses: %d, Accesses Per Frame: %d\n", (float)nCacheBytes * 0.0009765625, pRenderStats[0xc], pRenderStats[0x12]);
-      D2gfx::D2GFX::D2GFX_DrawString(10, 0x54, szStatLine);
+      D2gfx::D2GFX::DrawString(10, 0x54, szStatLine);
     }
 
     nCacheBytes = pRenderStats[7];
     if (nCacheBytes) {
       sprintf(szStatLine, "Sprite Cache 2: (%.2fK) Misses: %d, Accesses Per Frame: %d\n", (float)nCacheBytes * 0.0009765625, pRenderStats[0xd], pRenderStats[0x13]);
-      D2gfx::D2GFX::D2GFX_DrawString(10, 0x60, szStatLine);
+      D2gfx::D2GFX::DrawString(10, 0x60, szStatLine);
     }
 
     nCacheBytes = pRenderStats[8];
@@ -125,7 +125,7 @@ void __stdcall DrawRenderStats() {
     }
 
     sprintf(szStatLine, "Sprite Cache 3: (%.2fK) Misses: %d, Accesses Per Frame: %d\n", (float)nCacheBytes * 0.0009765625, pRenderStats[0xe], pRenderStats[0x14]);
-    D2gfx::D2GFX::D2GFX_DrawString(10, 0x6c, szStatLine);
+    D2gfx::D2GFX::DrawString(10, 0x6c, szStatLine);
 }
 
 // Renders the in-game FPS and diagnostic stats overlay (toggled by gbFPSStatsEnabled). Maintains a per-second frame counter (fps global) and a cumulative frame accumulator. When enabled, draws: FPS + skip count, ping, physical/page memory usage (via GlobalMemoryStatus), renderer name (Software/DirectDraw/Glide/OpenGL/Direct3D/RAVE), and optionally COF memory, sprite cache, async file count, and CelData cache stats. Called each render frame from the game rendering path.
@@ -167,18 +167,18 @@ void __stdcall DRAW_UI_FPSStats() {
 
     int32_t nStat;
     nStat = Game::GetFPSSkip();
-    D2gfx::D2GFX::D2GFX_DrawString(10, 2, "%d FPS  %d Skip", fps, nStat);
+    D2gfx::D2GFX::DrawString(10, 2, "%d FPS  %d Skip", fps, nStat);
     nStatValue = Game::GetPing();
-    D2gfx::D2GFX::D2GFX_DrawString(0xa0, 2, "Ping: %d", nStatValue);
+    D2gfx::D2GFX::DrawString(0xa0, 2, "Ping: %d", nStatValue);
 #if !defined(_WIN32)
     // The Mac overlay shows no physical or page memory (0005e76a).
 #else
     /* LPMEMORYSTATUS lpBuffer for GlobalMemoryStatus */ memStatus.dwLength = sizeof(memStatus);
     GlobalMemoryStatus(&memStatus);
-    D2gfx::D2GFX::D2GFX_DrawString(10, 0x10, "Phys:%d/%dm", (memStatus.dwTotalPhys - memStatus.dwAvailPhys >> 0x14) + 1, (memStatus.dwTotalPhys >> 0x14) + 1);
-    D2gfx::D2GFX::D2GFX_DrawString(0xa0, 0x10, "Page:%d/%dm", (memStatus.dwTotalPageFile - memStatus.dwAvailPageFile >> 0x14) + 1, (memStatus.dwTotalPageFile >> 0x14) + 1);
+    D2gfx::D2GFX::DrawString(10, 0x10, "Phys:%d/%dm", (memStatus.dwTotalPhys - memStatus.dwAvailPhys >> 0x14) + 1, (memStatus.dwTotalPhys >> 0x14) + 1);
+    D2gfx::D2GFX::DrawString(0xa0, 0x10, "Page:%d/%dm", (memStatus.dwTotalPageFile - memStatus.dwAvailPageFile >> 0x14) + 1, (memStatus.dwTotalPageFile >> 0x14) + 1);
 #endif
-    eRendererMode_lcl = D2gfx::D2GFX::D2GFX_GetRendererMode();
+    eRendererMode_lcl = D2gfx::D2GFX::GetRendererMode();
     switch (eRendererMode_lcl) {
       case RENDERER_Windowed:
         sprintf(szVideoMode, "Software");
@@ -205,22 +205,22 @@ void __stdcall DRAW_UI_FPSStats() {
         sprintf(szVideoMode, "Unknown");
     }
 
-    D2gfx::D2GFX::D2GFX_DrawString(500, 2, "Video: %s", szVideoMode);
+    D2gfx::D2GFX::DrawString(500, 2, "Video: %s", szVideoMode);
     if (gbHideExtendedFPSStats) {
       return;
     }
 
     nMemory = Engine::Gfx::GFX_GetGfxMemory();
-    D2gfx::D2GFX::D2GFX_DrawString(10, 0x78, "GFX Memory->%i", nMemory);
+    D2gfx::D2GFX::DrawString(10, 0x78, "GFX Memory->%i", nMemory);
     nMemory = Engine::Gfx::GFX_GetCofCacheMemLimit();
-    D2gfx::D2GFX::D2GFX_DrawString(10, 0x84, "COF Memory->%i of %i", Engine::Gfx::GFX_GetCofCacheMemUsage(), nMemory);
+    D2gfx::D2GFX::DrawString(10, 0x84, "COF Memory->%i of %i", Engine::Gfx::GFX_GetCofCacheMemUsage(), nMemory);
     dwSpriteCacheSize = D2CMP::SRC::SpriteCache::GetCacheSize();
     nCacheTotal = D2CMP::SRC::SpriteCache::GetMemUsage();
-    D2gfx::D2GFX::D2GFX_DrawString(10, 0x90, "Sprite Cache Memory->%i of %i", nCacheTotal, dwSpriteCacheSize);
+    D2gfx::D2GFX::DrawString(10, 0x90, "Sprite Cache Memory->%i of %i", nCacheTotal, dwSpriteCacheSize);
     nAsyncFiles = Fog::GetAsyncFileCountReturnZero2();
-    D2gfx::D2GFX::D2GFX_DrawString(10, 0x9c, "Async Files->%i", nAsyncFiles);
+    D2gfx::D2GFX::DrawString(10, 0x9c, "Async Files->%i", nAsyncFiles);
     nCelCacheCurrent = D2CMP::SRC::SpriteCache::CelDataCacheGetMemLimit();
-    D2gfx::D2GFX::D2GFX_DrawString(10, 0xa8, "CelData Cache Memory->%i of %i", D2CMP::SRC::SpriteCache::CelDataCacheGetMemUsage(), nCelCacheCurrent);
+    D2gfx::D2GFX::DrawString(10, 0xa8, "CelData Cache Memory->%i of %i", D2CMP::SRC::SpriteCache::CelDataCacheGetMemUsage(), nCelCacheCurrent);
     D2Client::Sound::SoundHdr::SOUNDHDR_Nop();
     DrawRenderStats();
     return;
@@ -234,7 +234,7 @@ void __stdcall ResetStats() {
       return;
     }
 
-    DWORD* pRenderStats = D2gfx::D2GFX::D2GFX_GetRenderStatistics();
+    DWORD* pRenderStats = D2gfx::D2GFX::GetRenderStatistics();
     if (pRenderStats) {
       pRenderStats[1] = 0;
       pRenderStats[2] = 0;

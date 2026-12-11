@@ -44,7 +44,7 @@
         "UnrecoverableInternalErrorHalt",
         "exit",
         "D2GFX_GetColorFromCurrentPallete",
-        "D2GFX_DrawSolidRectEx"
+        "DrawSolidRectEx"
       ],
       "usedTypes": [
         "D2WinProgressBar",

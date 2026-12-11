@@ -1070,7 +1070,7 @@ int __stdcall LIGHTMAP_GetQualityLevel() {
     static int gnLightmapQualityLevel; D2_STATIC_GUARD_BSS(gnLightmapQualityLevel, "D2Client::Draw::LightMap::LIGHTMAP_GetQualityLevel::gnLightmapQualityLevel");
 
     int nQualityLevel = 2;
-    if (D2gfx::D2GFX::D2GFX_GetLowQuality()) {
+    if (D2gfx::D2GFX::GetLowQuality()) {
       if (UNIT::Missile::LIGHTMAP_GetQualityLevel()) {
         nQualityLevel = 1;
       } else {
@@ -1233,7 +1233,7 @@ namespace D2Client { namespace GAME { namespace View {
 // light map's object as in the original (00475b20).
 // 1.14d mac: 00062570
 void __stdcall DrawLight() {
-    D2gfx::D2GFX::D2GFX_DrawLight((DWORD*)gLightMapBuffer, (DWORD*)D2Client::Draw::LightMap::gaLightMapCells, D2Client::Draw::LightMap::gpLightMap->nGridX, D2Client::Draw::LightMap::gpLightMap->nGridY);
+    D2gfx::D2GFX::DrawLight((DWORD*)gLightMapBuffer, (DWORD*)D2Client::Draw::LightMap::gaLightMapCells, D2Client::Draw::LightMap::gpLightMap->nGridX, D2Client::Draw::LightMap::gpLightMap->nGridY);
 }
 
 }}} // namespace D2Client::GAME::View

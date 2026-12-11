@@ -179,7 +179,7 @@
         "CELCMP_GetDC6BlockFromGfxData",
         "GetDC6OffsetY",
         "GetDC6OffsetX",
-        "D2GFX_DrawImage",
+        "DrawImage",
         "GetTickCount"
       ],
       "usedTypes": [

@@ -64,7 +64,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2WinAnimImage {
     /* 0x48 */ DWORD dwAnimStartTick; // GetTickCount() when the current state's animation started; set at creation (005008e8) and on each state change (Push, UpdateFrame, TryAdvanceToPlaying). Was nAnimPosX.
     /* 0x4C */ int nCurrentFrame; // Frame drawn this tick (sGfxData.nFrameNumber in Draw); recomputed from (GetTickCount() - dwAnimStartTick) / (row nFrameDelay * 40 ms), wrapping while the state loops, clamped to the last frame in states 2 and 4; reset to 0 on every state change. Was dwAnimStartTick.
     /* 0x50 */ int nAnimState; // Row of pAnimFrames in use: 0 idle, 1 mouse over (DrawAnim hit test), 2 set by a press from 1 and becomes 3 when its frames run out, 4 set by a press or TryAdvanceToPlaying from 3 and becomes 1 when its frames run out. Read by D2WINANIMIMAGE_GetCurrentState. Was nAnimPosY.
-    /* 0x54 */ DRAWMODE eDrawMode; // DRAWMODE for the base image (D2GFX_DrawImage eDrawMode in Draw); the constructor stores DRAW_SOLID (5) when given 0 (005008fe). Was nFrameIntervalMs.
+    /* 0x54 */ DRAWMODE eDrawMode; // DRAWMODE for the base image (DrawImage eDrawMode in Draw); the constructor stores DRAW_SOLID (5) when given 0 (005008fe). Was nFrameIntervalMs.
     /* 0x58 */ void (__stdcall *pfnOnStateChange)(void *); // Not a frame index. D2WINANIMIMAGE_UpdateFrame @00500480 does MOV EAX,[ESI+0x58]; TEST EAX,EAX; LEA EDX,[EBP-0x24]; PUSH EDX; CALL EAX (005004df-005004f3) - a null-checked 1-arg stdcall on a stack notify block.
     /* 0x5C */ BOOL bAnimate; // Draw advances nCurrentFrame only while non-zero; 1 at creation (00500911), written by D2WINANIMIMAGE_SetAnimate. Was bLooping.
 }; D2_PACKED_END

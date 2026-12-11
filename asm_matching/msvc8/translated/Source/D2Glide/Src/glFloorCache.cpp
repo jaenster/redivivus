@@ -21,7 +21,7 @@ namespace D2Glide { namespace glFloorCache {
 
 // Initializes Glide floor cache with LRU eviction policy. Allocates node array (0x14 bytes per entry). Halts with error 0x2a if allocation fails.
 // @sourcefile .\Src\glFloorCache.cpp
-int __fastcall GLFLOOR_Initialize(GlFloorCacheStrc * pCache, int nVramStart, int nVramEnd, uint32_t dwFloorSize) {
+int __fastcall Init(GlFloorCacheStrc * pCache, int nVramStart, int nVramEnd, uint32_t dwFloorSize) {
     const int nEntryCount = (uint32_t)(nVramEnd - nVramStart) / dwFloorSize;
     pCache->dwEntrySize = dwFloorSize;
     pCache->nMaxEntries = nEntryCount;
@@ -75,7 +75,7 @@ int __fastcall GLFLOOR_Initialize(GlFloorCacheStrc * pCache, int nVramStart, int
 }
 
 // Appends floor cache node to tail of active LRU list (most-recently-used position). Creates list if empty, otherwise links to existing tail.
-static void GLFLOOR_AppendNodeToTail(GlFloorCacheStrc * pCache, GlFloorCacheNodeStrc * pNode) {
+static void sAppendNodeToTail(GlFloorCacheStrc * pCache, GlFloorCacheNodeStrc * pNode) {
     if (!pCache->pActiveHead) {
       pCache->pActiveHead = pNode;
     } else {
@@ -139,7 +139,7 @@ static GlFloorCacheNodeStrc * GLFLOOR_PopFreeHead(GlFloorCacheStrc * pCache) {
 }
 
 // Removes a floor cache node from the active LRU list by index. Returns pointer to removed node.
-GlFloorCacheNodeStrc * __fastcall GLFLOOR_RemoveNodeByIndex(GlFloorCacheStrc * pCache, int nNodeIndex) {
+GlFloorCacheNodeStrc * __fastcall RemoveNodeByIndex(GlFloorCacheStrc * pCache, int nNodeIndex) {
     GlFloorCacheNodeStrc* pActiveHead = pCache->pActiveHead;
     if (!pActiveHead) {
       return nullptr;
@@ -174,7 +174,7 @@ GlFloorCacheNodeStrc * __fastcall GLFLOOR_RemoveNodeByIndex(GlFloorCacheStrc * p
 }
 
 // Allocates node from free list and moves to active list tail. Returns 1-based node index on success, 0 if cache full.
-static int GLFLOOR_AllocateNode(GlFloorCacheStrc * pCache) {
+static int sAllocNode(GlFloorCacheStrc * pCache) {
     if (pCache->nUsedCount == pCache->nMaxEntries) {
       return 0;
     }
@@ -213,7 +213,7 @@ static int GLFLOOR_AllocateNode(GlFloorCacheStrc * pCache) {
 }
 
 // Promotes a floor cache node to most-recently-used position (active list tail).
-void __fastcall GLFLOOR_PromoteNodeToMRU(GlFloorCacheStrc * pCache, int nNodeIndex1Based) {
+void __fastcall PromoteNodeToMRU(GlFloorCacheStrc * pCache, int nNodeIndex1Based) {
     GlFloorCacheNodeStrc* pNode;
     if ((int)pCache->nUsedCount <= 1) {
       return;
@@ -230,8 +230,8 @@ void __fastcall GLFLOOR_PromoteNodeToMRU(GlFloorCacheStrc * pCache, int nNodeInd
         exit(-1);
       }
 
-      pNode = GLFLOOR_RemoveNodeByIndex(pCache, nNodeIndex1Based - 1);
-      GLFLOOR_AppendNodeToTail(pCache, pNode);
+      pNode = RemoveNodeByIndex(pCache, nNodeIndex1Based - 1);
+      sAppendNodeToTail(pCache, pNode);
       return;
     }
 }
@@ -241,7 +241,7 @@ void __fastcall GLFLOOR_PromoteNodeToMRU(GlFloorCacheStrc * pCache, int nNodeInd
 // and detaches the tile, then appends the node to the free list and decrements nUsedCount. Halts on line
 // 0xd3 if pTile is null.
 // Provenance: 1.14d asm 0050f6d0 (MOV word [EDX+0x42] through node+8 at 0050f71d).
-void __fastcall GLFLOOR_EvictLRU(GlFloorCacheStrc * pCache) {
+void __fastcall EvictLRU(GlFloorCacheStrc * pCache) {
     GlFloorCacheNodeStrc* pNextNode;
     if (!pCache->nUsedCount) {
       return;
@@ -288,16 +288,16 @@ void __fastcall GLFLOOR_EvictLRU(GlFloorCacheStrc * pCache) {
     pCache->nUsedCount--;
 }
 
-// Removes the floor-cache node at nNodeIndex from the active list (GLFLOOR_RemoveNodeByIndex), clears the
+// Removes the floor-cache node at nNodeIndex from the active list (RemoveNodeByIndex), clears the
 // node's tile's nTextureCacheIndex (word [pTile+0x42]) and detaches the tile, then appends the node to
 // the free list and decrements nUsedCount. Halts on line 0xf1 if pTile is null.
-// Provenance: 1.14d asm 0050f750 (same tile-clear sequence as GLFLOOR_EvictLRU).
-void __fastcall GLFLOOR_InvalidateByIndex(GlFloorCacheStrc * pCache, int nNodeIndex) {
+// Provenance: 1.14d asm 0050f750 (same tile-clear sequence as EvictLRU).
+void __fastcall InvalidateByIndex(GlFloorCacheStrc * pCache, int nNodeIndex) {
     if (!pCache->nUsedCount) {
       return;
     }
 
-    GlFloorCacheNodeStrc* pNode = GLFLOOR_RemoveNodeByIndex(pCache, nNodeIndex);
+    GlFloorCacheNodeStrc* pNode = RemoveNodeByIndex(pCache, nNodeIndex);
     if (pNode) {
       if (!pNode->pTile) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf1);
@@ -323,12 +323,12 @@ void __fastcall GLFLOOR_InvalidateByIndex(GlFloorCacheStrc * pCache, int nNodeIn
 
 // Destroys floor cache by evicting all active entries and freeing node array memory.
 // @sourcefile .\Src\glFloorCache.cpp
-void __fastcall GLFLOOR_Destroy(GlFloorCacheStrc * pCacheData, GlFloorCacheStrc * pCache) {
+void __fastcall Destroy(GlFloorCacheStrc * pCacheData, GlFloorCacheStrc * pCache) {
     uint32_t nUsedCount;
     if (pCache) {
       nUsedCount = pCacheData->nUsedCount;
       while (nUsedCount) {
-        GLFLOOR_EvictLRU(pCacheData);
+        EvictLRU(pCacheData);
         nUsedCount = pCacheData->nUsedCount;
       }
     }
@@ -341,11 +341,11 @@ void __fastcall GLFLOOR_Destroy(GlFloorCacheStrc * pCacheData, GlFloorCacheStrc 
 }
 
 // Ensures cache has free capacity by allocating a node. If cache is full, evicts LRU entry first. Returns success status.
-short __fastcall GLFLOOR_EnsureCapacity(GlFloorCacheStrc * pCache) {
-    int nNodeIndex = GLFLOOR_AllocateNode(pCache);
+short __fastcall EnsureCapacity(GlFloorCacheStrc * pCache) {
+    int nNodeIndex = sAllocNode(pCache);
     if (!nNodeIndex) {
-      GLFLOOR_EvictLRU(pCache);
-      nNodeIndex = GLFLOOR_AllocateNode(pCache);
+      EvictLRU(pCache);
+      nNodeIndex = sAllocNode(pCache);
       if (!nNodeIndex) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8b);
         exit(-1);

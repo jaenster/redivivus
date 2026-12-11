@@ -637,7 +637,7 @@ void __fastcall DumpAnnotatedStackMemory(HANDLE hSymHandle, CONTEXT * pContext, 
 
 static D2FogModuleNodeStrc * __stdcall sLoadSymbolsForAllModules(HANDLE hProcess, uint32_t dwProcessId) {
     // Static local variables (originally global data)
-    static uint32_t gnSymbolLoadState; D2_STATIC_GUARD_BSS(gnSymbolLoadState, "Fog::Debug::LoadSymbolsForAllModules::gnSymbolLoadState");
+    static uint32_t gnSymbolLoadState; D2_STATIC_GUARD_BSS(gnSymbolLoadState, "Fog::Debug::sLoadSymbolsForAllModules::gnSymbolLoadState");
 
     D2FogModuleNodeStrc* pszCopySrc;
     DWORD_PTR dwLastError; // SymLoadModule result: the module base, 0 on failure
@@ -813,7 +813,7 @@ static void __stdcall sGetLogicalAddress(void * pAddress, char * szModulePath, i
 // @sourcefile .\Src\Exceptions.cpp
 int __stdcall s_DoSymInitialize() {
     // Static local variables (originally global data)
-    static char szDbgSymbolSearchPath[4096] = {0}; D2_STATIC_GUARD(szDbgSymbolSearchPath, "Fog::Debug::InitializeSymbolsWithRefcount::szDbgSymbolSearchPath");
+    static char szDbgSymbolSearchPath[4096] = {0}; D2_STATIC_GUARD(szDbgSymbolSearchPath, "Fog::Debug::s_DoSymInitialize::szDbgSymbolSearchPath");
 
     HANDLE hProcess;
     BOOL BVar1;
@@ -903,7 +903,7 @@ typedef IMAGEHLP_LINE64 IMAGEHLP_LINE;
 #endif
 
 BOOL __fastcall QuickStackWalk(char * szLogPrefix, HANDLE hThread, CONTEXT * pContext) {
-    static uint32_t gnStackWalkInProgress; D2_STATIC_GUARD_BSS(gnStackWalkInProgress, "Fog::Debug::QuickStackWalkWithSymbols::gnStackWalkInProgress");
+    static uint32_t gnStackWalkInProgress; D2_STATIC_GUARD_BSS(gnStackWalkInProgress, "Fog::Debug::QuickStackWalk::gnStackWalkInProgress");
     if (gnStackWalkInProgress > 0) {
       return FALSE;
     }

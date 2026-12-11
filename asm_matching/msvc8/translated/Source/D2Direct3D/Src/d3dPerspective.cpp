@@ -27,7 +27,7 @@ static int gnPerspectiveScaleZ = 0; D2_STATIC_GUARD(gnPerspectiveScaleZ, "gnPers
 
 namespace D2Direct3D { namespace Renderer {
 
-void __stdcall RENDERER_D3D_InitPerspectiveTransformTable() {
+void __stdcall InitPerspectiveTransformTable() {
     int nZ = -0x1000;
     for (int i = 0; i < (int)_countof(g_aPerspectiveZDivisionTable); i++) {
       int nClampedZ;
@@ -45,7 +45,7 @@ void __stdcall RENDERER_D3D_InitPerspectiveTransformTable() {
     g_aSmackerSurfaceArray = 0x100;
 }
 
-BOOL __stdcall RENDERER_D3D_IsPerspectiveEnabled() {
+BOOL __stdcall IsPerspectiveEnabled() {
     if (pD2GFXRenderedDataStrc->bPerspectiveCapable) {
       return pD2GFXRenderedDataStrc->bPerspectiveEnabled;
     }

@@ -60,7 +60,7 @@
       "namespace": "D2Client::GAME::View",
       "calledFunctions": [
         "DrawLight",
-        "D2GFX_DrawLight"
+        "DrawLight"
       ],
       "dh": "12c3daa3"
     },
@@ -367,7 +367,7 @@
       "namespace": "D2Client::GAME::View",
       "calledFunctions": [
         "SetViewRectangleSize",
-        "D2GFX_IsPerspectiveActive"
+        "IsPerspectiveActive"
       ],
       "usedTypes": [
         "D2GameViewStrc",
@@ -631,7 +631,7 @@
         "InitSeed_Param_666",
         "D2GFX_GetColorFromCurrentPallete",
         "VIEW_GenerateRandomViewParams",
-        "D2GFX_DrawLine",
+        "DrawLine",
         "GetTickCount"
       ],
       "usedTypes": [
@@ -655,8 +655,8 @@
         "GetScreenX",
         "IMAGE_LoadDC6Ex",
         "memset",
-        "D2GFX_DrawImage",
-        "D2GFX_GetResolutionMode",
+        "DrawImage",
+        "GetResolutionMode",
         "SEED_InitDefault",
         "GetTickCount",
         "SEED_GenerateRandomSeed",
@@ -839,14 +839,14 @@
       "namespace": "D2Client::GAME::View",
       "calledFunctions": [
         "ViewDraw2",
-        "D2GFX_UpdateScaleFactor",
-        "D2GFX_GetScaleFactor",
-        "D2GFX_IsPerspectiveActive",
+        "UpdateScaleFactor",
+        "GetScaleFactor",
+        "IsPerspectiveActive",
         "GetPlayerUnit_UI",
         "GetPrecisionX",
         "GetPrecisionY",
         "DRLG_ScreenToWorldShift5",
-        "D2GFX_SetPerspectiveScale",
+        "SetPerspectiveScale",
         "gnRecordingIndex",
         "dLightMapUpdate",
         "dInitWallDraw",
@@ -862,7 +862,7 @@
         "dWallPass",
         "dRoofDraw",
         "DrawLight",
-        "D2GFX_SetDefaultScaleFactor",
+        "SetDefaultScaleFactor",
         "DRAW_Overlay_Weather",
         "dSceneTransitionDraw"
       ],

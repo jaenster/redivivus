@@ -304,7 +304,7 @@ void Unreferenced_0044b780() {
       SendMessageA(hWnd, 0x1c, 0, 0);
     }
 
-    D2gfx::D2GFX::D2GFX_ResetViewport();
+    D2gfx::D2GFX::ResetViewport();
 }
 #endif
 

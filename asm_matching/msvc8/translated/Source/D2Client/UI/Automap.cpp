@@ -1778,7 +1778,7 @@ void __fastcall AUTOMAP_DrawCellTree(D2AutomapCellStrc * pCell, D2AutomapDrawCtx
           break;
       }
 
-      D2gfx::D2GFX::D2GFX_DrawSprite6(&sGfxData, nPosX, nPosY, &sClipRect, nDrawMode);
+      D2gfx::D2GFX::DrawSprite6(&sGfxData, nPosX, nPosY, &sClipRect, nDrawMode);
     }
 
     if (nPosY <= apDC6Layers->nClipBottom) {
@@ -2563,7 +2563,7 @@ static void __stdcall AUTOMAP_DrawXMarker(int32_t nX, uint8_t nColor, int32_t nY
 
     uint32_t nOffset = 0;
     do {
-      D2gfx::D2GFX::D2GFX_DrawLine(nX + (int)gaAutomapXMarkerPolyline[nOffset].x * 2, nY + (int)gaAutomapXMarkerPolyline[nOffset].y * 2, nX + (int)gaAutomapXMarkerPolyline[nOffset + 1].x * 2, nY + (int)gaAutomapXMarkerPolyline[nOffset + 1].y * 2, nColor, 0xff);
+      D2gfx::D2GFX::DrawLine(nX + (int)gaAutomapXMarkerPolyline[nOffset].x * 2, nY + (int)gaAutomapXMarkerPolyline[nOffset].y * 2, nX + (int)gaAutomapXMarkerPolyline[nOffset + 1].x * 2, nY + (int)gaAutomapXMarkerPolyline[nOffset + 1].y * 2, nColor, 0xff);
       nOffset++;
     } while (nOffset < 12);
 }
@@ -2689,7 +2689,7 @@ static void AUTOMAP_DrawPartyMember(D2RosterStrc * pRoster) {
 
     uint32_t nOffset = 0;
     do {
-      D2gfx::D2GFX::D2GFX_DrawLine(nScreenX + (int)gaAutomapXMarkerPolyline[nOffset].x * 2, nScreenY + (int)gaAutomapXMarkerPolyline[nOffset].y * 2, nScreenX + (int)gaAutomapXMarkerPolyline[nOffset + 1].x * 2, nScreenY + (int)gaAutomapXMarkerPolyline[nOffset + 1].y * 2, (uint32_t)nAutoMapColorParty, 0xff);
+      D2gfx::D2GFX::DrawLine(nScreenX + (int)gaAutomapXMarkerPolyline[nOffset].x * 2, nScreenY + (int)gaAutomapXMarkerPolyline[nOffset].y * 2, nScreenX + (int)gaAutomapXMarkerPolyline[nOffset + 1].x * 2, nScreenY + (int)gaAutomapXMarkerPolyline[nOffset + 1].y * 2, (uint32_t)nAutoMapColorParty, 0xff);
       nOffset++;
     } while (nOffset < 12);
 

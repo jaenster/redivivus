@@ -116,7 +116,7 @@
         "ROSTER_CheckAnyPlayerHostileToMe",
         "GetUIFlag",
         "TRADE_GetTradeStatus",
-        "D2GFX_DrawImage"
+        "DrawImage"
       ],
       "usedTypes": [
         "D2GfxDataStrc"
@@ -261,9 +261,9 @@
         "memset",
         "UNIT_GetUnitState",
         "STATSEX_GetCurrentStat",
-        "D2GFX_GetRendererMode",
-        "D2GFX_DrawVerticalCropImage",
-        "D2GFX_DrawImage"
+        "GetRendererMode",
+        "DrawVerticalCropImage",
+        "DrawImage"
       ],
       "usedTypes": [
         "D2GfxDataStrc",
@@ -294,9 +294,9 @@
         "memset",
         "UNIT_GetUnitState",
         "STATSEX_GetCurrentStat",
-        "D2GFX_GetRendererMode",
-        "D2GFX_DrawVerticalCropImage",
-        "D2GFX_DrawImage"
+        "GetRendererMode",
+        "DrawVerticalCropImage",
+        "DrawImage"
       ],
       "usedTypes": [
         "D2GfxDataStrc",
@@ -443,7 +443,7 @@
         "GetMouseY",
         "memset",
         "GetGlobalAlwaysRun",
-        "D2GFX_DrawImage",
+        "DrawImage",
         "PANEL_ShowRunButtonTooltip"
       ],
       "usedTypes": [
@@ -528,7 +528,7 @@
         "GetUIFlag",
         "GetMouseY",
         "GetMouseX",
-        "D2GFX_DrawImage"
+        "DrawImage"
       ],
       "usedTypes": [
         "D2GfxDataStrc"
@@ -687,7 +687,7 @@
         "memset",
         "GetUIFlag",
         "ROSTER_CheckAnyPlayerHostileToMe",
-        "D2GFX_DrawImage"
+        "DrawImage"
       ],
       "usedTypes": [
         "D2GfxDataStrc",
@@ -716,7 +716,7 @@
         "Draw_EquipmentNeedToRepairBody_1",
         "memset",
         "GetUIFlag",
-        "D2GFX_DrawImage",
+        "DrawImage",
         "ROSTER_CheckAnyPlayerHostileToMe"
       ],
       "usedTypes": [
@@ -898,10 +898,10 @@
       "calledFunctions": [
         "PANEL_DrawCharacterInfo",
         "memset",
-        "D2GFX_GetResolutionMode",
+        "GetResolutionMode",
         "ARCHIVE_LoadOverlayImageUsedInGame",
         "DC6_FreeAndDelete",
-        "D2GFX_DrawImage"
+        "DrawImage"
       ],
       "usedTypes": [
         "D2GfxDataStrc",
@@ -929,7 +929,7 @@
         "DRAW_UI_BorderLeft",
         "memset",
         "ARCHIVE_LoadOverlayImageUsedInGame",
-        "D2GFX_DrawImage"
+        "DrawImage"
       ],
       "usedTypes": [
         "D2GfxDataStrc"
@@ -950,7 +950,7 @@
         "DRAW_UI_BorderRight",
         "ARCHIVE_LoadOverlayImageUsedInGame",
         "memset",
-        "D2GFX_DrawImage"
+        "DrawImage"
       ],
       "usedTypes": [
         "D2GfxDataStrc"
@@ -1415,7 +1415,7 @@
         "sprintf",
         "TEXT_TooltipSetAttributes",
         "TXT_Experience_GetMaxLevel",
-        "D2GFX_DrawLine"
+        "DrawLine"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1447,7 +1447,7 @@
         "exit",
         "GetUIFlag",
         "memset",
-        "D2GFX_DrawImage",
+        "DrawImage",
         "GetBeltsLine",
         "INVENTORY_GetItemInBeltSlot",
         "GetXPos",
@@ -1493,8 +1493,8 @@
       "namespace": "D2Client::UI::Panel",
       "calledFunctions": [
         "DRAW_UI_BordersAndOrbsAndFillers",
-        "D2GFX_GetRendererMode",
-        "D2GFX_GetResolutionMode",
+        "GetRendererMode",
+        "GetResolutionMode",
         "DRAW_GetTypeOfBorder",
         "DRAW_UI_BorderLeft",
         "DRAW_UI_BorderRight",

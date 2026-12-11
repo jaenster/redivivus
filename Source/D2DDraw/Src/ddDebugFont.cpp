@@ -58,10 +58,10 @@ static D2ddDebugFont * gpD2ddDebugFont = 0; D2_STATIC_GUARD(gpD2ddDebugFont, "gp
 namespace D2DDraw::Renderer::DirectDraw {
 
 // @sourcefile .\Src\ddDebugFont.cpp
-void __stdcall D2ddDebugFont_Alloc() {
+void __stdcall D2ddDebugFontAlloc() {
     // Static local variables (originally global data)
-    static uint32_t gnD2ddDebugFontTextColor = 0xffffff; D2_STATIC_GUARD(gnD2ddDebugFontTextColor, "D2DDraw::Renderer::DirectDraw::D2ddDebugFont_Alloc::gnD2ddDebugFontTextColor");
-    static COLORREF gnD2ddDebugFontBkColor = 0; D2_STATIC_GUARD(gnD2ddDebugFontBkColor, "D2DDraw::Renderer::DirectDraw::D2ddDebugFont_Alloc::gnD2ddDebugFontBkColor");
+    static uint32_t gnD2ddDebugFontTextColor = 0xffffff; D2_STATIC_GUARD(gnD2ddDebugFontTextColor, "D2DDraw::Renderer::DirectDraw::D2ddDebugFontAlloc::gnD2ddDebugFontTextColor");
+    static COLORREF gnD2ddDebugFontBkColor = 0; D2_STATIC_GUARD(gnD2ddDebugFontBkColor, "D2DDraw::Renderer::DirectDraw::D2ddDebugFontAlloc::gnD2ddDebugFontBkColor");
 
     tagRECT rcCharRect;
     char cCurrentChar;
@@ -105,7 +105,7 @@ void __stdcall D2ddDebugFont_Alloc() {
 }
 
 // @sourcefile .\Src\ddDebugFont.cpp
-void __stdcall D2ddDebugFont_Free() {
+void __stdcall D2ddDebugFontFree() {
     if (!gpD2ddDebugFont) {
       return;
     }
@@ -115,7 +115,7 @@ void __stdcall D2ddDebugFont_Free() {
 }
 
 // DirectDraw renderer internal helpers for sprite visibility testing, clip rect computation, debug font rendering, shadow quality query, pixel/line drawing primitives, and smacker video frame blitting.
-static int32_t __stdcall RENDERER_DDRAW_DrawDebugFontChar(int32_t nX, char cCharacter, int32_t nY) {
+static int32_t __stdcall sDrawDebugFontChar(int32_t nX, char cCharacter, int32_t nY) {
     uint8_t* pFontData;
     int nRowCount;
     int nColCount;
@@ -158,7 +158,7 @@ void __fastcall DrawString(int32_t nPosX, int32_t nPosY, char * szFormat, va_lis
     int nCharCount = wvsprintfA(szBuf, szFormat, va);
     int nStartX = nPosX;
     for (int nCharIdx = 0; nCharIdx < nCharCount; nCharIdx++) {
-      nPosX += RENDERER_DDRAW_DrawDebugFontChar(nPosX, szBuf[nCharIdx], nPosY);
+      nPosX += sDrawDebugFontChar(nPosX, szBuf[nCharIdx], nPosY);
       if (szBuf[nCharIdx] == '\n') {
         nPosY += 0xc;
         nPosX = nStartX;
@@ -171,13 +171,13 @@ void __fastcall DrawLight(DWORD * pLight, DWORD * pPlayerLight, int32_t nPosX, i
 }
 
 // DirectDraw renderer internal helpers for sprite visibility testing, clip rect computation, debug font rendering, shadow quality query, pixel/line drawing primitives, and smacker video frame blitting.
-BOOL __stdcall RENDERER_DDRAW_AreBlendedShadowsEnabled() {
+BOOL __stdcall AreBlendedShadowsEnabled() {
     return pD2GFXRenderedDataStrc->bBlendedShadows;
 }
 
 void __fastcall DrawSolidRectEx(int32_t nXStart, int32_t nYStart, int32_t nXEnd, int32_t nYEnd, BYTE dwColor, int32_t nDrawMode) {
     int nDrawMode2;
-    uint8_t* pBlendTable = RENDERER_DIRECTDRAW_GetPalettePointer(nDrawMode, (uint32_t*)&nDrawMode2);
+    uint8_t* pBlendTable = GetPalettePointer(nDrawMode, (uint32_t*)&nDrawMode2);
     const int nX1 = min(max(nXStart, 0), RENDERER_nWindowWidth - 1); // steer-ok: windef.h min/max macros
     const int nX2 = min(max(nXEnd, 0), RENDERER_nWindowWidth - 1); // steer-ok: windef.h min/max macros
     if (nX1 == nX2) {
@@ -257,7 +257,7 @@ void __fastcall DrawSolidRectAlpha(int nXStart, int nYStart, int nXEnd, int nYEn
 }
 
 // DirectDraw renderer internal helpers for sprite visibility testing, clip rect computation, debug font rendering, shadow quality query, pixel/line drawing primitives, and smacker video frame blitting.
-void __fastcall RENDERER_DDRAW_DrawPixel(int32_t nX, int32_t nY, BYTE nPaletteIndex) {
+void __fastcall DrawPixel(int32_t nX, int32_t nY, BYTE nPaletteIndex) {
     if (!(nX >= 0 && nX < RENDERER_nWindowWidth && nY >= 0 && nY < RENDERER_nWindowHeight)) {
       return;
     }
@@ -317,7 +317,7 @@ void __fastcall DrawLine(int32_t nXStart, int32_t nYStart, int32_t nXEnd, int32_
 }
 
 // DirectDraw renderer internal helpers for sprite visibility testing, clip rect computation, debug font rendering, shadow quality query, pixel/line drawing primitives, and smacker video frame blitting.
-static void __stdcall RENDERER_DDRAW_DrawLine(POINT * pStartPoint, POINT * pEndPoint, BYTE nPaletteIndex) {
+static void __stdcall DrawLine2(POINT * pStartPoint, POINT * pEndPoint, BYTE nPaletteIndex) {
     int nDeltaX = pEndPoint->x - pStartPoint->x;
     int nDeltaY = pEndPoint->y - pStartPoint->y;
     if (!nDeltaX && !nDeltaY) {
@@ -420,10 +420,10 @@ void __fastcall DrawRect(RECT * pRect, BYTE nColor) {
     ptBottom.y = nBottom;
     ptLeft.x = pRect->left;
     ptLeft.y = pRect->top + (nHeight >> 1);
-    RENDERER_DDRAW_DrawLine(&ptTop, &ptRight, nColor);
-    RENDERER_DDRAW_DrawLine(&ptRight, &ptBottom, nColor);
-    RENDERER_DDRAW_DrawLine(&ptBottom, &ptLeft, nColor);
-    RENDERER_DDRAW_DrawLine(&ptLeft, &ptTop, nColor);
+    DrawLine2(&ptTop, &ptRight, nColor);
+    DrawLine2(&ptRight, &ptBottom, nColor);
+    DrawLine2(&ptBottom, &ptLeft, nColor);
+    DrawLine2(&ptLeft, &ptTop, nColor);
 }
 
 void __fastcall DrawRectEx(RECT * pRect, BYTE nColor) {
@@ -452,10 +452,10 @@ void __fastcall DrawRectEx(RECT * pRect, BYTE nColor) {
     aCorners[2].y = pRect->bottom;
     aCorners[0].x = nLeft;
     aCorners[0].y = pRect->bottom;
-    RENDERER_DDRAW_DrawLine(&aCorners[1], &aCorners[3], nColor);
-    RENDERER_DDRAW_DrawLine(&aCorners[3], &aCorners[2], nColor);
-    RENDERER_DDRAW_DrawLine(&aCorners[2], &aCorners[0], nColor);
-    RENDERER_DDRAW_DrawLine(&aCorners[0], &aCorners[1], nColor);
+    DrawLine2(&aCorners[1], &aCorners[3], nColor);
+    DrawLine2(&aCorners[3], &aCorners[2], nColor);
+    DrawLine2(&aCorners[2], &aCorners[0], nColor);
+    DrawLine2(&aCorners[0], &aCorners[1], nColor);
 }
 
 void __fastcall DrawSolidRect(RECT * pRect, BYTE nPaletteIndex) {

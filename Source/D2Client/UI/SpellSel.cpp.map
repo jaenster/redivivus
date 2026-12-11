@@ -389,7 +389,7 @@
         "GetMouseX",
         "GetMouseY",
         "memset",
-        "D2GFX_DrawShiftedImage",
+        "DrawShiftedImage",
         "SPELLSEL_DrawKeyBindingsForRightHand",
         "SPELLSEL_DrawKeyBindingsForLeftHand",
         "GetPlayerUnit_UI",
@@ -464,7 +464,7 @@
         "GetMouseX",
         "GetMouseY",
         "memset",
-        "D2GFX_DrawShiftedImage",
+        "DrawShiftedImage",
         "SPELLSEL_DrawKeyBindingsForLeftHand",
         "SPELLSEL_DrawSkillLevel",
         "SPELLSEL_DrawKeyBindingsForRightHand"
@@ -1397,7 +1397,7 @@
       "calledFunctions": [
         "SPELLSEL_DrawSkilltreeBackground",
         "memset",
-        "D2GFX_DrawImage"
+        "DrawImage"
       ],
       "usedTypes": [
         "D2GfxDataStrc",
@@ -1500,7 +1500,7 @@
         "SKILLTREE_DrawBackground",
         "memset",
         "GetBuySellBtnDC6",
-        "D2GFX_DrawImage"
+        "DrawImage"
       ],
       "usedTypes": [
         "D2GfxDataStrc"
@@ -1726,7 +1726,7 @@
         "GetSkillLevel",
         "GetSkillBonus",
         "memset",
-        "D2GFX_DrawShiftedImage",
+        "DrawShiftedImage",
         "SKILLDESC_BuildSkillTooltip_NoMaxLevelCheck",
         "SKILLDESC_BuildSkillTooltip",
         "toUnicode",

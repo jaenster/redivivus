@@ -4,7 +4,7 @@
   "file": "Source/D2Glide/Src/glBlocks.cpp",
   "functions": [
     {
-      "name": "GLBLOCKS_AllocBlockBuffers",
+      "name": "AllocBlockBuffers",
       "address": "0050f870",
       "lines": [
         {
@@ -14,13 +14,13 @@
       ],
       "namespace": "D2Glide::glBlocks",
       "calledFunctions": [
-        "GLBLOCKS_AllocBlockBuffers",
+        "AllocBlockBuffers",
         "AllocClientMemory"
       ],
       "dh": "3b4a9a7b"
     },
     {
-      "name": "GLBLOCKS_FreeBlockBuffers",
+      "name": "FreeBlockBuffers",
       "address": "0050f8c0",
       "lines": [
         {
@@ -30,13 +30,13 @@
       ],
       "namespace": "D2Glide::glBlocks",
       "calledFunctions": [
-        "GLBLOCKS_FreeBlockBuffers",
+        "FreeBlockBuffers",
         "FreeClientMemory"
       ],
       "dh": "c8b64e3f"
     },
     {
-      "name": "GLBLOCKS_DecodeRLEBlock",
+      "name": "sDecodeRLEBlock",
       "address": "0050f910",
       "lines": [
         {
@@ -46,7 +46,7 @@
       ],
       "namespace": "D2Glide::glBlocks",
       "calledFunctions": [
-        "GLBLOCKS_DecodeRLEBlock",
+        "sDecodeRLEBlock",
         "memset"
       ],
       "usedTypes": [
@@ -65,7 +65,7 @@
       ]
     },
     {
-      "name": "GLBLOCKS_RenderTileSubBlocks",
+      "name": "DrawTileSubBlocks",
       "address": "0050f980",
       "lines": [
         {
@@ -75,7 +75,7 @@
       ],
       "namespace": "D2Glide::glBlocks",
       "calledFunctions": [
-        "GLBLOCKS_RenderTileSubBlocks",
+        "DrawTileSubBlocks",
         "memset",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -100,7 +100,7 @@
       ]
     },
     {
-      "name": "GLBLOCKS_LoadFloorTileTexture",
+      "name": "LoadFloorTileTexture",
       "address": "0050fad0",
       "lines": [
         {
@@ -110,15 +110,15 @@
       ],
       "namespace": "D2Glide::glBlocks",
       "calledFunctions": [
-        "GLBLOCKS_LoadFloorTileTexture",
+        "LoadFloorTileTexture",
         "AllocEntry",
-        "GLBLOCKS_RenderTileSubBlocks",
-        "GLFLOOR_EnsureCapacity",
+        "DrawTileSubBlocks",
+        "EnsureCapacity",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "GLFLOOR_PromoteNodeToMRU",
-        "RENDERER_GLIDE_SetTextureMode"
+        "PromoteNodeToMRU",
+        "SetTextureMode"
       ],
       "usedTypes": [
         "D2TileLibraryEntryStrc",
@@ -134,7 +134,7 @@
       ]
     },
     {
-      "name": "GLBLOCKS_LoadWallSubtileTexture",
+      "name": "LoadWallSubtileTexture",
       "address": "0050fbd0",
       "lines": [
         {
@@ -144,11 +144,11 @@
       ],
       "namespace": "D2Glide::glBlocks",
       "calledFunctions": [
-        "GLBLOCKS_LoadWallSubtileTexture",
-        "GLSUBTILE_PromoteNodeToMRU",
-        "RENDERER_GLIDE_SetTextureMode",
-        "GLBLOCKS_DecodeRLEBlock",
-        "GLSUBTILE_EnsureCapacity",
+        "LoadWallSubtileTexture",
+        "PromoteNodeToMRU",
+        "SetTextureMode",
+        "sDecodeRLEBlock",
+        "EnsureCapacity",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -167,7 +167,7 @@
       ]
     },
     {
-      "name": "GLBLOCKS_ReleaseTileTextures",
+      "name": "ReleaseTileTextures",
       "address": "0050fcb0",
       "lines": [
         {
@@ -177,9 +177,9 @@
       ],
       "namespace": "D2Glide::glBlocks",
       "calledFunctions": [
-        "GLBLOCKS_ReleaseTileTextures",
-        "GLFLOOR_InvalidateByIndex",
-        "GLSUBTILE_InvalidateByIndex"
+        "ReleaseTileTextures",
+        "InvalidateByIndex",
+        "InvalidateByIndex"
       ],
       "usedTypes": [
         "D2TileLibraryEntryStrc"
@@ -193,7 +193,7 @@
       ]
     },
     {
-      "name": "GLBLOCKS_RenderBinkVideoFrame",
+      "name": "DrawBinkVideoFrame",
       "address": "0050fd10",
       "lines": [
         {
@@ -203,7 +203,7 @@
       ],
       "namespace": "D2Glide::glBlocks",
       "calledFunctions": [
-        "GLBLOCKS_RenderBinkVideoFrame",
+        "DrawBinkVideoFrame",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -216,7 +216,7 @@
       "dh": "fdc4e997"
     },
     {
-      "name": "GLBLOCKS_PlayBinkVideo",
+      "name": "PlayBinkVideo",
       "address": "0050fdf0",
       "lines": [
         {
@@ -226,11 +226,11 @@
       ],
       "namespace": "D2Glide::glBlocks",
       "calledFunctions": [
-        "GLBLOCKS_PlayBinkVideo",
+        "PlayBinkVideo",
         "GetUseDirectCommand",
         "SFileOpenFileEx",
         "GetTickCount",
-        "GLBLOCKS_RenderBinkVideoFrame",
+        "DrawBinkVideoFrame",
         "SOUNDSMP_SetGlobalVolume"
       ],
       "usedTypes": [

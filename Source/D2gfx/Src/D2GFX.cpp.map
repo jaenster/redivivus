@@ -4,7 +4,7 @@
   "file": "Source/D2gfx/Src/D2GFX.cpp",
   "functions": [
     {
-      "name": "RENDERING_ToggleCurrentEngineFlags",
+      "name": "RenderingToggleCurrentEngineFlags",
       "address": "00477be0",
       "lines": [
         {
@@ -14,39 +14,39 @@
       ],
       "namespace": "D2gfx::D2GFX",
       "calledFunctions": [
-        "RENDERING_ToggleCurrentEngineFlags"
+        "RenderingToggleCurrentEngineFlags"
       ],
       "dh": "f2b4079e"
     },
     {
-      "name": "D2GFX_GetPerspectiveCapable_ForPerspectiveItem",
+      "name": "GetPerspectiveCapableForPerspectiveItem",
       "address": "0047d120",
       "lines": [],
       "namespace": "D2gfx::D2GFX",
       "calledFunctions": [
-        "D2GFX_GetPerspectiveCapable"
+        "GetPerspectiveCapable"
       ]
     },
     {
-      "name": "D2GFX_CheckGamma_ForGammaItem",
+      "name": "CheckGammaForGammaItem",
       "address": "0047d1f0",
       "lines": [],
       "namespace": "D2gfx::D2GFX",
       "calledFunctions": [
-        "D2GFX_CheckGamma"
+        "CheckGamma"
       ]
     },
     {
-      "name": "thunk_D2GFX_ResetViewport",
+      "name": "ResetViewportThunk",
       "address": "004f5030",
       "lines": [],
       "namespace": "D2gfx::D2GFX",
       "calledFunctions": [
-        "D2GFX_ResetViewport"
+        "ResetViewport"
       ]
     },
     {
-      "name": "Unreferenced_004f5040",
+      "name": "Unknown1",
       "address": "004f5040",
       "lines": [
         {
@@ -56,7 +56,7 @@
       ],
       "namespace": "D2gfx::D2GFX",
       "calledFunctions": [
-        "Unreferenced_004f5040"
+        "Unknown1"
       ],
       "dh": "72e18788",
       "paramStorage": [
@@ -75,7 +75,7 @@
       ]
     },
     {
-      "name": "D2GFX_Release",
+      "name": "Release",
       "address": "004f5050",
       "lines": [
         {
@@ -85,13 +85,13 @@
       ],
       "namespace": "D2gfx::D2GFX",
       "calledFunctions": [
-        "D2GFX_Release",
+        "Release",
         "sprintf"
       ],
       "dh": "a3b6f1e8"
     },
     {
-      "name": "D2GFX_GetRendererMode",
+      "name": "GetRendererMode",
       "address": "004f5140",
       "lines": [
         {
@@ -101,7 +101,7 @@
       ],
       "namespace": "D2gfx::D2GFX",
       "calledFunctions": [
-        "D2GFX_GetRendererMode"
+        "GetRendererMode"
       ],
       "usedTypes": [
         "eD2RendererMode"
@@ -109,7 +109,7 @@
       "dh": "1d5c3c6e"
     },
     {
-      "name": "D2GFX_GetWindowed",
+      "name": "GetWindowed",
       "address": "004f5150",
       "lines": [
         {
@@ -119,7 +119,7 @@
       ],
       "namespace": "D2gfx::D2GFX",
       "calledFunctions": [
-        "D2GFX_GetWindowed"
+        "GetWindowed"
       ],
       "usedTypes": [
         "eD2RendererMode"
@@ -127,7 +127,7 @@
       "dh": "43649f6f"
     },
     {
-      "name": "D2GFX_GetResolutionMode",
+      "name": "GetResolutionMode",
       "address": "004f5160",
       "lines": [
         {
@@ -137,12 +137,12 @@
       ],
       "namespace": "D2gfx::D2GFX",
       "calledFunctions": [
-        "D2GFX_GetResolutionMode"
+        "GetResolutionMode"
       ],
       "dh": "9e8a0232"
     },
     {
-      "name": "D2GFX_GetPerspectiveCapable",
+      "name": "GetPerspectiveCapable",
       "address": "004f5170",
       "lines": [
         {
@@ -152,12 +152,12 @@
       ],
       "namespace": "D2gfx::D2GFX",
       "calledFunctions": [
-        "D2GFX_GetPerspectiveCapable"
+        "GetPerspectiveCapable"
       ],
       "dh": "7f5375fb"
     },
     {
-      "name": "D2GFX_GetFixAspect",
+      "name": "GetFixAspect",
       "address": "004f5180",
       "lines": [
         {
@@ -167,12 +167,12 @@
       ],
       "namespace": "D2gfx::D2GFX",
       "calledFunctions": [
-        "D2GFX_GetFixAspect"
+        "GetFixAspect"
       ],
       "dh": "d6834d82"
     },
     {
-      "name": "D2GFX_SetPerspectiveCapable",
+      "name": "SetPerspectiveCapable",
       "address": "004f5190",
       "lines": [
         {
@@ -182,7 +182,7 @@
       ],
       "namespace": "D2gfx::D2GFX",
       "calledFunctions": [
-        "D2GFX_SetPerspectiveCapable"
+        "SetPerspectiveCapable"
       ],
       "dh": "8dfc3c3a",
       "paramStorage": [
@@ -211,7 +211,7 @@
       "dh": "f2a25188"
     },
     {
-      "name": "D2GFX_IsPerspectiveActive",
+      "name": "IsPerspectiveActive",
       "address": "004f51d0",
       "lines": [
         {
@@ -221,7 +221,7 @@
       ],
       "namespace": "D2gfx::D2GFX",
       "calledFunctions": [
-        "D2GFX_IsPerspectiveActive"
+        "IsPerspectiveActive"
       ],
       "usedTypes": [
         "uint32_t"
@@ -229,7 +229,7 @@
       "dh": "9a9f437a"
     },
     {
-      "name": "D2GFX_SetPerspective",
+      "name": "SetPerspective",
       "address": "004f51e0",
       "lines": [
         {
@@ -239,7 +239,7 @@
       ],
       "namespace": "D2gfx::D2GFX",
       "calledFunctions": [
-        "D2GFX_SetPerspective"
+        "SetPerspective"
       ],
       "dh": "5dd70211",
       "paramStorage": [
@@ -250,7 +250,7 @@
       ]
     },
     {
-      "name": "D2GFX_GetBlendedShadows",
+      "name": "GetBlendedShadows",
       "address": "004f51f0",
       "lines": [
         {
@@ -260,12 +260,12 @@
       ],
       "namespace": "D2gfx::D2GFX",
       "calledFunctions": [
-        "D2GFX_GetBlendedShadows"
+        "GetBlendedShadows"
       ],
       "dh": "141e9635"
     },
     {
-      "name": "D2GFX_SetBlendedShadows",
+      "name": "SetBlendedShadows",
       "address": "004f5200",
       "lines": [
         {
@@ -275,7 +275,7 @@
       ],
       "namespace": "D2gfx::D2GFX",
       "calledFunctions": [
-        "D2GFX_SetBlendedShadows"
+        "SetBlendedShadows"
       ],
       "dh": "0f0fb76e",
       "paramStorage": [
@@ -286,7 +286,7 @@
       ]
     },
     {
-      "name": "D2GFX_GetLowQuality",
+      "name": "GetLowQuality",
       "address": "004f5210",
       "lines": [
         {
@@ -296,12 +296,12 @@
       ],
       "namespace": "D2gfx::D2GFX",
       "calledFunctions": [
-        "D2GFX_GetLowQuality"
+        "GetLowQuality"
       ],
       "dh": "1e17ad2d"
     },
     {
-      "name": "D2GFX_SetLowQuality",
+      "name": "SetLowQuality",
       "address": "004f5220",
       "lines": [
         {
@@ -311,7 +311,7 @@
       ],
       "namespace": "D2gfx::D2GFX",
       "calledFunctions": [
-        "D2GFX_SetLowQuality"
+        "SetLowQuality"
       ],
       "dh": "6307561f",
       "paramStorage": [
@@ -322,7 +322,7 @@
       ]
     },
     {
-      "name": "D2GFX_SetGamma",
+      "name": "SetGamma",
       "address": "004f5230",
       "lines": [
         {
@@ -332,7 +332,7 @@
       ],
       "namespace": "D2gfx::D2GFX",
       "calledFunctions": [
-        "D2GFX_SetGamma"
+        "SetGamma"
       ],
       "dh": "1fceb3cd",
       "paramStorage": [
@@ -343,7 +343,7 @@
       ]
     },
     {
-      "name": "D2GFX_CheckGamma",
+      "name": "CheckGamma",
       "address": "004f5260",
       "lines": [
         {
@@ -353,12 +353,12 @@
       ],
       "namespace": "D2gfx::D2GFX",
       "calledFunctions": [
-        "D2GFX_CheckGamma"
+        "CheckGamma"
       ],
       "dh": "f43ce7b3"
     },
     {
-      "name": "D2GFX_EnableVSync",
+      "name": "EnableVSync",
       "address": "004f5270",
       "lines": [
         {
@@ -368,12 +368,12 @@
       ],
       "namespace": "D2gfx::D2GFX",
       "calledFunctions": [
-        "D2GFX_EnableVSync"
+        "EnableVSync"
       ],
       "dh": "acaa0e6c"
     },
     {
-      "name": "D2GFX_DisableFixAspect",
+      "name": "DisableFixAspect",
       "address": "004f5280",
       "lines": [
         {
@@ -383,12 +383,12 @@
       ],
       "namespace": "D2gfx::D2GFX",
       "calledFunctions": [
-        "D2GFX_DisableFixAspect"
+        "DisableFixAspect"
       ],
       "dh": "6a2b9af6"
     },
     {
-      "name": "D2GFX_GetRenderStatistics",
+      "name": "GetRenderStatistics",
       "address": "004f5290",
       "lines": [
         {
@@ -398,12 +398,12 @@
       ],
       "namespace": "D2gfx::D2GFX",
       "calledFunctions": [
-        "D2GFX_GetRenderStatistics"
+        "GetRenderStatistics"
       ],
       "dh": "1eb769dc"
     },
     {
-      "name": "D2GFX_SetOverlayMode",
+      "name": "SetOverlayMode",
       "address": "004f52a0",
       "lines": [
         {
@@ -413,7 +413,7 @@
       ],
       "namespace": "D2gfx::D2GFX",
       "calledFunctions": [
-        "D2GFX_SetOverlayMode"
+        "SetOverlayMode"
       ],
       "dh": "e923bf1f",
       "paramStorage": [
@@ -424,7 +424,7 @@
       ]
     },
     {
-      "name": "D2GFX_SetOption",
+      "name": "SetOption",
       "address": "004f52b0",
       "lines": [
         {
@@ -434,7 +434,7 @@
       ],
       "namespace": "D2gfx::D2GFX",
       "calledFunctions": [
-        "D2GFX_SetOption"
+        "SetOption"
       ],
       "usedTypes": [
         "int32_t"
@@ -452,7 +452,7 @@
       ]
     },
     {
-      "name": "D2GFX_Initialize",
+      "name": "Init",
       "address": "004f52e0",
       "lines": [
         {
@@ -462,10 +462,10 @@
       ],
       "namespace": "D2gfx::D2GFX",
       "calledFunctions": [
-        "D2GFX_Initialize",
+        "Init",
         "D2CheckExpansionGame",
         "FAULT_ShowFormattedErrorWithArgs",
-        "D2GFX_SetupRenderFunctions",
+        "InitRenderFuncs",
         "atexit",
         "LOGFILE_WriteStringToFile",
         "ErrorHandler"
@@ -498,7 +498,7 @@
       ]
     },
     {
-      "name": "RENDERER_TogglePerspective",
+      "name": "RendererTogglePerspective",
       "address": "004f54b0",
       "lines": [
         {
@@ -508,12 +508,12 @@
       ],
       "namespace": "D2gfx::D2GFX",
       "calledFunctions": [
-        "RENDERER_TogglePerspective"
+        "RendererTogglePerspective"
       ],
       "dh": "43e98eed"
     },
     {
-      "name": "RENDERER_ToggleBlendedShadows",
+      "name": "RendererToggleBlendedShadows",
       "address": "004f54d0",
       "lines": [
         {
@@ -523,12 +523,12 @@
       ],
       "namespace": "D2gfx::D2GFX",
       "calledFunctions": [
-        "RENDERER_ToggleBlendedShadows"
+        "RendererToggleBlendedShadows"
       ],
       "dh": "f2f9b35e"
     },
     {
-      "name": "D2GFX_ToggleLowQuality",
+      "name": "ToggleLowQuality",
       "address": "004f54f0",
       "lines": [
         {
@@ -538,7 +538,7 @@
       ],
       "namespace": "D2gfx::D2GFX",
       "calledFunctions": [
-        "D2GFX_ToggleLowQuality"
+        "ToggleLowQuality"
       ],
       "dh": "dd8e3b03"
     },
@@ -573,7 +573,7 @@
       "dh": "ae82a531"
     },
     {
-      "name": "D2GFX_GetWindowSizeByResolutionMode",
+      "name": "GetWindowSizeByResolutionMode",
       "address": "004f5570",
       "lines": [
         {
@@ -583,7 +583,7 @@
       ],
       "namespace": "D2gfx::D2GFX",
       "calledFunctions": [
-        "D2GFX_GetWindowSizeByResolutionMode",
+        "GetWindowSizeByResolutionMode",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -608,7 +608,7 @@
       ]
     },
     {
-      "name": "D2GFX_CreateWindow",
+      "name": "D2GfxCreateWindow",
       "address": "004f5610",
       "lines": [
         {
@@ -618,14 +618,14 @@
       ],
       "namespace": "D2gfx::D2GFX",
       "calledFunctions": [
-        "D2GFX_CreateWindow",
+        "D2GfxCreateWindow",
         "sprintf",
-        "D2GFX_GetWindowSizeByResolutionMode",
+        "GetWindowSizeByResolutionMode",
         "memset",
         "FAULT_ShowFormattedErrorWithArgs",
         "HideOSCursor",
         "ShowOSCursor",
-        "D2GFX_InitializeWindowSize",
+        "InitWindowSize",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -648,7 +648,7 @@
       ]
     },
     {
-      "name": "D2GFX_DestroyWindow",
+      "name": "D2GfxDestroyWindow",
       "address": "004f5900",
       "lines": [
         {
@@ -658,7 +658,7 @@
       ],
       "namespace": "D2gfx::D2GFX",
       "calledFunctions": [
-        "D2GFX_DestroyWindow",
+        "D2GfxDestroyWindow",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -670,7 +670,7 @@
       "dh": "c14e24d4"
     },
     {
-      "name": "D2GFX_OnActivationChange",
+      "name": "OnActivationChange",
       "address": "004f5990",
       "lines": [
         {
@@ -680,7 +680,7 @@
       ],
       "namespace": "D2gfx::D2GFX",
       "calledFunctions": [
-        "D2GFX_OnActivationChange"
+        "OnActivationChange"
       ],
       "dh": "19a54639",
       "paramStorage": [
@@ -706,7 +706,7 @@
       "dh": "07af245d"
     },
     {
-      "name": "D2GFX_GetScreenSize",
+      "name": "GetScreenSize",
       "address": "004f59b0",
       "lines": [
         {
@@ -716,7 +716,7 @@
       ],
       "namespace": "D2gfx::D2GFX",
       "calledFunctions": [
-        "D2GFX_GetScreenSize",
+        "GetScreenSize",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -781,7 +781,7 @@
       "dh": "07f5c42b"
     },
     {
-      "name": "D2GFX_ActivateWindow",
+      "name": "ActivateWindow",
       "address": "004f5a50",
       "lines": [
         {
@@ -791,7 +791,7 @@
       ],
       "namespace": "D2gfx::D2GFX",
       "calledFunctions": [
-        "D2GFX_ActivateWindow",
+        "ActivateWindow",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -808,7 +808,7 @@
       ]
     },
     {
-      "name": "D2GFX_ResizeWindow",
+      "name": "ResizeWindow",
       "address": "004f5aa0",
       "lines": [
         {
@@ -818,12 +818,12 @@
       ],
       "namespace": "D2gfx::D2GFX",
       "calledFunctions": [
-        "D2GFX_ResizeWindow",
+        "ResizeWindow",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "D2GFX_GetWindowSizeByResolutionMode",
-        "D2GFX_InitializeWindowSize"
+        "GetWindowSizeByResolutionMode",
+        "InitWindowSize"
       ],
       "usedTypes": [
         "int32_t",
@@ -842,7 +842,7 @@
       ]
     },
     {
-      "name": "D2GFX_UpdateWindowSize",
+      "name": "UpdateWindowSize",
       "address": "004f5bc0",
       "lines": [
         {
@@ -852,8 +852,8 @@
       ],
       "namespace": "D2gfx::D2GFX",
       "calledFunctions": [
-        "D2GFX_UpdateWindowSize",
-        "D2GFX_GetWindowSizeByResolutionMode",
+        "UpdateWindowSize",
+        "GetWindowSizeByResolutionMode",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -871,7 +871,7 @@
       ]
     },
     {
-      "name": "D2GFX_ClearCaches",
+      "name": "ClearCaches",
       "address": "004f5d50",
       "lines": [
         {
@@ -881,12 +881,12 @@
       ],
       "namespace": "D2gfx::D2GFX",
       "calledFunctions": [
-        "D2GFX_ClearCaches"
+        "ClearCaches"
       ],
       "dh": "4231f4e3"
     },
     {
-      "name": "D2GFX_BeginCutScene",
+      "name": "BeginCutScene",
       "address": "004f5d60",
       "lines": [
         {
@@ -896,7 +896,7 @@
       ],
       "namespace": "D2gfx::D2GFX",
       "calledFunctions": [
-        "D2GFX_BeginCutScene",
+        "BeginCutScene",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -907,7 +907,7 @@
       "dh": "c01dfff4"
     },
     {
-      "name": "D2GFX_PlayCutScene",
+      "name": "PlayCutScene",
       "address": "004f5d90",
       "lines": [
         {
@@ -917,7 +917,7 @@
       ],
       "namespace": "D2gfx::D2GFX",
       "calledFunctions": [
-        "D2GFX_PlayCutScene",
+        "PlayCutScene",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -942,7 +942,7 @@
       ]
     },
     {
-      "name": "D2GFX_CheckCutScene",
+      "name": "CheckCutScene",
       "address": "004f5dd0",
       "lines": [
         {
@@ -952,7 +952,7 @@
       ],
       "namespace": "D2gfx::D2GFX",
       "calledFunctions": [
-        "D2GFX_CheckCutScene",
+        "CheckCutScene",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -963,7 +963,7 @@
       "dh": "e5f8c926"
     },
     {
-      "name": "D2GFX_DecodeSmacker",
+      "name": "DecodeSmacker",
       "address": "004f5e00",
       "lines": [
         {
@@ -973,7 +973,7 @@
       ],
       "namespace": "D2gfx::D2GFX",
       "calledFunctions": [
-        "D2GFX_DecodeSmacker",
+        "DecodeSmacker",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -999,7 +999,7 @@
       ]
     },
     {
-      "name": "D2GFX_PlayerSmacker",
+      "name": "PlayerSmacker",
       "address": "004f5e40",
       "lines": [
         {
@@ -1009,7 +1009,7 @@
       ],
       "namespace": "D2gfx::D2GFX",
       "calledFunctions": [
-        "D2GFX_PlayerSmacker",
+        "PlayerSmacker",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1027,7 +1027,7 @@
       ]
     },
     {
-      "name": "D2GFX_CloseSmacker",
+      "name": "CloseSmacker",
       "address": "004f5e80",
       "lines": [
         {
@@ -1037,7 +1037,7 @@
       ],
       "namespace": "D2gfx::D2GFX",
       "calledFunctions": [
-        "D2GFX_CloseSmacker",
+        "CloseSmacker",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1055,7 +1055,7 @@
       ]
     },
     {
-      "name": "DRAW_HideTaskbarAppBars",
+      "name": "DrawHideTaskbarAppBars",
       "address": "004f5ec0",
       "lines": [
         {
@@ -1065,7 +1065,7 @@
       ],
       "namespace": "D2gfx::D2GFX",
       "calledFunctions": [
-        "DRAW_HideTaskbarAppBars"
+        "DrawHideTaskbarAppBars"
       ],
       "usedTypes": [
         "D2GFXWindowPlacementStrc",
@@ -1074,7 +1074,7 @@
       "dh": "3c5abc07"
     },
     {
-      "name": "D2GFX_ResetViewport",
+      "name": "ResetViewport",
       "address": "004f5f60",
       "lines": [
         {
@@ -1084,7 +1084,7 @@
       ],
       "namespace": "D2gfx::D2GFX",
       "calledFunctions": [
-        "D2GFX_ResetViewport"
+        "ResetViewport"
       ],
       "usedTypes": [
         "D2GFXWindowPlacementStrc"
@@ -1092,7 +1092,7 @@
       "dh": "2b075a77"
     },
     {
-      "name": "D2GFX_EndCutScene",
+      "name": "EndCutScene2",
       "address": "004f5fa0",
       "lines": [
         {
@@ -1102,14 +1102,14 @@
       ],
       "namespace": "D2gfx::D2GFX",
       "calledFunctions": [
-        "D2GFX_EndCutScene",
+        "EndCutScene2",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "DRAW_HideTaskbarAppBars",
-        "D2GFX_ResetViewport",
-        "D2GFX_SetPalette",
-        "D2GFX_InitializeWindowSize"
+        "DrawHideTaskbarAppBars",
+        "ResetViewport",
+        "SetPalette",
+        "InitWindowSize"
       ],
       "usedTypes": [
         "int32_t"
@@ -1117,7 +1117,7 @@
       "dh": "bf891642"
     },
     {
-      "name": "D2GFX_EndCutSceneReturnSceneState",
+      "name": "EndCutSceneReturnSceneState",
       "address": "004f6070",
       "lines": [
         {
@@ -1127,8 +1127,8 @@
       ],
       "namespace": "D2gfx::D2GFX",
       "calledFunctions": [
-        "D2GFX_EndCutSceneReturnSceneState",
-        "D2GFX_EndCutScene"
+        "EndCutSceneReturnSceneState",
+        "EndCutScene2"
       ],
       "usedTypes": [
         "int32_t"
@@ -1150,10 +1150,10 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "D2GFX_EndCutScene",
-        "D2GFX_ResizeWindow",
+        "EndCutScene2",
+        "ResizeWindow",
         "LOGFILE_WriteStringToFile",
-        "D2GFX_SetPalette"
+        "SetPalette"
       ],
       "usedTypes": [
         "int32_t"
@@ -1167,7 +1167,7 @@
       ]
     },
     {
-      "name": "D2GFX_BeginScene",
+      "name": "BeginScene",
       "address": "004f60f0",
       "lines": [
         {
@@ -1177,7 +1177,7 @@
       ],
       "namespace": "D2gfx::D2GFX",
       "calledFunctions": [
-        "D2GFX_BeginScene"
+        "BeginScene"
       ],
       "dh": "a77e5a71",
       "paramStorage": [
@@ -1200,7 +1200,7 @@
       ]
     },
     {
-      "name": "D2GFX_GetPerformanceFrequency",
+      "name": "GetPerformanceFrequency",
       "address": "004f6110",
       "lines": [
         {
@@ -1210,7 +1210,7 @@
       ],
       "namespace": "D2gfx::D2GFX",
       "calledFunctions": [
-        "D2GFX_GetPerformanceFrequency"
+        "GetPerformanceFrequency"
       ],
       "usedTypes": [
         "LARGE_INTEGER"
@@ -1218,7 +1218,7 @@
       "dh": "0e53c8a8"
     },
     {
-      "name": "D2GFX_CalculateGammaRamp",
+      "name": "CalcGammaRamp",
       "address": "004f6130",
       "lines": [
         {
@@ -1228,7 +1228,7 @@
       ],
       "namespace": "D2gfx::D2GFX",
       "calledFunctions": [
-        "D2GFX_CalculateGammaRamp"
+        "CalcGammaRamp"
       ],
       "usedTypes": [
         "LARGE_INTEGER",
@@ -1237,7 +1237,7 @@
       "dh": "56860eea"
     },
     {
-      "name": "D2GFX_EndScene",
+      "name": "EndScene",
       "address": "004f6190",
       "lines": [
         {
@@ -1247,13 +1247,13 @@
       ],
       "namespace": "D2gfx::D2GFX",
       "calledFunctions": [
-        "D2GFX_EndScene",
-        "D2GFX_CalculateGammaRamp"
+        "EndScene",
+        "CalcGammaRamp"
       ],
       "dh": "39115b64"
     },
     {
-      "name": "D2GFX_GetBackBuffer",
+      "name": "GetBackBuffer",
       "address": "004f6250",
       "lines": [
         {
@@ -1263,7 +1263,7 @@
       ],
       "namespace": "D2gfx::D2GFX",
       "calledFunctions": [
-        "D2GFX_GetBackBuffer"
+        "GetBackBuffer"
       ],
       "dh": "5e777aaa",
       "paramStorage": [
@@ -1274,7 +1274,7 @@
       ]
     },
     {
-      "name": "D2GFX_IsWindowActive",
+      "name": "IsWindowActive",
       "address": "004f6270",
       "lines": [
         {
@@ -1284,7 +1284,7 @@
       ],
       "namespace": "D2gfx::D2GFX",
       "calledFunctions": [
-        "D2GFX_IsWindowActive"
+        "IsWindowActive"
       ],
       "usedTypes": [
         "uint32_t"
@@ -1292,7 +1292,7 @@
       "dh": "c10df7ce"
     },
     {
-      "name": "D2GFX_DrawRect",
+      "name": "DrawRect",
       "address": "004f6280",
       "lines": [
         {
@@ -1302,7 +1302,7 @@
       ],
       "namespace": "D2gfx::D2GFX",
       "calledFunctions": [
-        "D2GFX_DrawRect"
+        "DrawRect"
       ],
       "usedTypes": [
         "RECT"
@@ -1320,7 +1320,7 @@
       ]
     },
     {
-      "name": "D2GFX_DrawRectEx",
+      "name": "DrawRectEx",
       "address": "004f62a0",
       "lines": [
         {
@@ -1330,7 +1330,7 @@
       ],
       "namespace": "D2gfx::D2GFX",
       "calledFunctions": [
-        "D2GFX_DrawRectEx"
+        "DrawRectEx"
       ],
       "usedTypes": [
         "RECT"
@@ -1348,7 +1348,7 @@
       ]
     },
     {
-      "name": "D2GFX_DrawSolidRect",
+      "name": "DrawSolidRect",
       "address": "004f62c0",
       "lines": [
         {
@@ -1358,7 +1358,7 @@
       ],
       "namespace": "D2gfx::D2GFX",
       "calledFunctions": [
-        "D2GFX_DrawSolidRect"
+        "DrawSolidRect"
       ],
       "usedTypes": [
         "RECT"
@@ -1376,7 +1376,7 @@
       ]
     },
     {
-      "name": "D2GFX_DrawSolidSquare",
+      "name": "DrawSolidSquare",
       "address": "004f62e0",
       "lines": [
         {
@@ -1386,7 +1386,7 @@
       ],
       "namespace": "D2gfx::D2GFX",
       "calledFunctions": [
-        "D2GFX_DrawSolidSquare"
+        "DrawSolidSquare"
       ],
       "usedTypes": [
         "POINT"
@@ -1408,7 +1408,7 @@
       ]
     },
     {
-      "name": "D2GFX_DrawSolidRectEx",
+      "name": "DrawSolidRectEx",
       "address": "004f6300",
       "lines": [
         {
@@ -1418,7 +1418,7 @@
       ],
       "namespace": "D2gfx::D2GFX",
       "calledFunctions": [
-        "D2GFX_DrawSolidRectEx"
+        "DrawSolidRectEx"
       ],
       "usedTypes": [
         "DRAWMODE",
@@ -1453,7 +1453,7 @@
       ]
     },
     {
-      "name": "D2GFX_DrawSolidRectAlpha",
+      "name": "DrawSolidRectAlpha",
       "address": "004f6340",
       "lines": [
         {
@@ -1463,7 +1463,7 @@
       ],
       "namespace": "D2gfx::D2GFX",
       "calledFunctions": [
-        "D2GFX_DrawSolidRectAlpha"
+        "DrawSolidRectAlpha"
       ],
       "usedTypes": [
         "int32_t"
@@ -1497,7 +1497,7 @@
       ]
     },
     {
-      "name": "D2GFX_DrawLine",
+      "name": "DrawLine",
       "address": "004f6380",
       "lines": [
         {
@@ -1507,7 +1507,7 @@
       ],
       "namespace": "D2gfx::D2GFX",
       "calledFunctions": [
-        "D2GFX_DrawLine"
+        "DrawLine"
       ],
       "usedTypes": [
         "int32_t"
@@ -1541,7 +1541,7 @@
       ]
     },
     {
-      "name": "D2GFX_ClearScreen",
+      "name": "ClearScreen",
       "address": "004f63b0",
       "lines": [
         {
@@ -1551,7 +1551,7 @@
       ],
       "namespace": "D2gfx::D2GFX",
       "calledFunctions": [
-        "D2GFX_ClearScreen"
+        "ClearScreen"
       ],
       "dh": "9d88171c",
       "paramStorage": [
@@ -1562,7 +1562,7 @@
       ]
     },
     {
-      "name": "D2GFX_SetPalette",
+      "name": "SetPalette",
       "address": "004f63d0",
       "lines": [
         {
@@ -1572,7 +1572,7 @@
       ],
       "namespace": "D2gfx::D2GFX",
       "calledFunctions": [
-        "D2GFX_SetPalette"
+        "SetPalette"
       ],
       "usedTypes": [
         "LPPALETTEENTRY",
@@ -1587,7 +1587,7 @@
       ]
     },
     {
-      "name": "D2GFX_SetPaletteTable",
+      "name": "SetPaletteTable",
       "address": "004f6410",
       "lines": [
         {
@@ -1597,8 +1597,8 @@
       ],
       "namespace": "D2gfx::D2GFX",
       "calledFunctions": [
-        "D2GFX_SetPaletteTable",
-        "PALETTE_InitColorLookupTables"
+        "SetPaletteTable",
+        "PaletteInitColorLookupTables"
       ],
       "usedTypes": [
         "BYTE *"
@@ -1612,7 +1612,7 @@
       ]
     },
     {
-      "name": "D2GFX_SetGlobalLight",
+      "name": "SetGlobalLight",
       "address": "004f6430",
       "lines": [
         {
@@ -1622,7 +1622,7 @@
       ],
       "namespace": "D2gfx::D2GFX",
       "calledFunctions": [
-        "D2GFX_SetGlobalLight"
+        "SetGlobalLight"
       ],
       "dh": "e5b5a2d2",
       "paramStorage": [
@@ -1641,7 +1641,7 @@
       ]
     },
     {
-      "name": "D2GFX_DrawPerspectiveImage",
+      "name": "DrawPerspectiveImage",
       "address": "004f6450",
       "lines": [
         {
@@ -1651,7 +1651,7 @@
       ],
       "namespace": "D2gfx::D2GFX",
       "calledFunctions": [
-        "D2GFX_DrawPerspectiveImage"
+        "DrawPerspectiveImage"
       ],
       "usedTypes": [
         "D2GfxDataStrc",
@@ -1690,7 +1690,7 @@
       ]
     },
     {
-      "name": "D2GFX_DrawImage",
+      "name": "DrawImage",
       "address": "004f6480",
       "lines": [
         {
@@ -1700,7 +1700,7 @@
       ],
       "namespace": "D2gfx::D2GFX",
       "calledFunctions": [
-        "D2GFX_DrawImage"
+        "DrawImage"
       ],
       "usedTypes": [
         "D2GamePalShiftGreenBloodStrc",
@@ -1737,7 +1737,7 @@
       ]
     },
     {
-      "name": "D2GFX_DrawShiftedImage",
+      "name": "DrawShiftedImage",
       "address": "004f64b0",
       "lines": [
         {
@@ -1747,7 +1747,7 @@
       ],
       "namespace": "D2gfx::D2GFX",
       "calledFunctions": [
-        "D2GFX_DrawShiftedImage"
+        "DrawShiftedImage"
       ],
       "usedTypes": [
         "D2GfxDataStrc",
@@ -1784,7 +1784,7 @@
       ]
     },
     {
-      "name": "D2GFX_DrawVerticalCropImage",
+      "name": "DrawVerticalCropImage",
       "address": "004f64e0",
       "lines": [
         {
@@ -1794,7 +1794,7 @@
       ],
       "namespace": "D2gfx::D2GFX",
       "calledFunctions": [
-        "D2GFX_DrawVerticalCropImage"
+        "DrawVerticalCropImage"
       ],
       "usedTypes": [
         "D2GfxDataStrc",
@@ -1830,7 +1830,7 @@
       ]
     },
     {
-      "name": "D2GFX_DrawSprite6",
+      "name": "DrawSprite6",
       "address": "004f6510",
       "lines": [
         {
@@ -1840,7 +1840,7 @@
       ],
       "namespace": "D2gfx::D2GFX",
       "calledFunctions": [
-        "D2GFX_DrawSprite6"
+        "DrawSprite6"
       ],
       "usedTypes": [
         "D2GfxDataStrc",
@@ -1872,7 +1872,7 @@
       ]
     },
     {
-      "name": "D2GFX_DrawShadow",
+      "name": "DrawShadow",
       "address": "004f6540",
       "lines": [
         {
@@ -1882,7 +1882,7 @@
       ],
       "namespace": "D2gfx::D2GFX",
       "calledFunctions": [
-        "D2GFX_DrawShadow"
+        "DrawShadow"
       ],
       "usedTypes": [
         "D2GfxDataStrc",
@@ -1905,7 +1905,7 @@
       ]
     },
     {
-      "name": "D2GFX_DrawImageColoredShape",
+      "name": "DrawImageColoredShape",
       "address": "004f6570",
       "lines": [
         {
@@ -1915,7 +1915,7 @@
       ],
       "namespace": "D2gfx::D2GFX",
       "calledFunctions": [
-        "D2GFX_DrawImageColoredShape"
+        "DrawImageColoredShape"
       ],
       "usedTypes": [
         "D2GfxDataStrc",
@@ -1942,7 +1942,7 @@
       ]
     },
     {
-      "name": "D2GFX_DebugFillBackBuffer",
+      "name": "DebugFillBackBuffer",
       "address": "004f65a0",
       "lines": [
         {
@@ -1952,7 +1952,7 @@
       ],
       "namespace": "D2gfx::D2GFX",
       "calledFunctions": [
-        "D2GFX_DebugFillBackBuffer"
+        "DebugFillBackBuffer"
       ],
       "usedTypes": [
         "int32_t"
@@ -1970,7 +1970,7 @@
       ]
     },
     {
-      "name": "D2GFX_UpdateScaleFactor",
+      "name": "UpdateScaleFactor",
       "address": "004f65c0",
       "lines": [
         {
@@ -1980,12 +1980,12 @@
       ],
       "namespace": "D2gfx::D2GFX",
       "calledFunctions": [
-        "D2GFX_UpdateScaleFactor"
+        "UpdateScaleFactor"
       ],
       "dh": "3acdc150"
     },
     {
-      "name": "D2GFX_GetScaleFactor",
+      "name": "GetScaleFactor",
       "address": "004f65e0",
       "lines": [
         {
@@ -1995,7 +1995,7 @@
       ],
       "namespace": "D2gfx::D2GFX",
       "calledFunctions": [
-        "D2GFX_GetScaleFactor"
+        "GetScaleFactor"
       ],
       "usedTypes": [
         "int32_t"
@@ -2003,7 +2003,7 @@
       "dh": "ddd85e51"
     },
     {
-      "name": "D2GFX_SetDefaultScaleFactor",
+      "name": "SetDefaultScaleFactor",
       "address": "004f65f0",
       "lines": [
         {
@@ -2013,12 +2013,12 @@
       ],
       "namespace": "D2gfx::D2GFX",
       "calledFunctions": [
-        "D2GFX_SetDefaultScaleFactor"
+        "SetDefaultScaleFactor"
       ],
       "dh": "f8363869"
     },
     {
-      "name": "Unreferenced_004f6610",
+      "name": "IncreaseScaleFactor",
       "address": "004f6610",
       "lines": [
         {
@@ -2028,12 +2028,12 @@
       ],
       "namespace": "D2gfx::D2GFX",
       "calledFunctions": [
-        "Unreferenced_004f6610"
+        "IncreaseScaleFactor"
       ],
       "dh": "fb3a8b15"
     },
     {
-      "name": "Unreferenced_004f6640",
+      "name": "DecreaseScaleFactor",
       "address": "004f6640",
       "lines": [
         {
@@ -2043,12 +2043,12 @@
       ],
       "namespace": "D2gfx::D2GFX",
       "calledFunctions": [
-        "Unreferenced_004f6640"
+        "DecreaseScaleFactor"
       ],
       "dh": "ea18b9f0"
     },
     {
-      "name": "D2GFX_SetPerspectiveScale",
+      "name": "SetPerspectiveScale",
       "address": "004f6670",
       "lines": [
         {
@@ -2058,7 +2058,7 @@
       ],
       "namespace": "D2gfx::D2GFX",
       "calledFunctions": [
-        "D2GFX_SetPerspectiveScale",
+        "SetPerspectiveScale",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -2079,7 +2079,7 @@
       ]
     },
     {
-      "name": "D2GFX_IsInPerspectiveBounds",
+      "name": "IsInPerspectiveBounds",
       "address": "004f66e0",
       "lines": [
         {
@@ -2089,7 +2089,7 @@
       ],
       "namespace": "D2gfx::D2GFX",
       "calledFunctions": [
-        "D2GFX_IsInPerspectiveBounds",
+        "IsInPerspectiveBounds",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -2111,7 +2111,7 @@
       ]
     },
     {
-      "name": "D2GFX_AdjustPerspectivePosition",
+      "name": "AdjustPerspectivePosition",
       "address": "004f6760",
       "lines": [
         {
@@ -2121,7 +2121,7 @@
       ],
       "namespace": "D2gfx::D2GFX",
       "calledFunctions": [
-        "D2GFX_AdjustPerspectivePosition",
+        "AdjustPerspectivePosition",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -2154,7 +2154,7 @@
       ]
     },
     {
-      "name": "D2GFX_PerspecitveScalePosition",
+      "name": "PerspecitveScalePosition",
       "address": "004f67c0",
       "lines": [
         {
@@ -2164,7 +2164,7 @@
       ],
       "namespace": "D2gfx::D2GFX",
       "calledFunctions": [
-        "D2GFX_PerspecitveScalePosition",
+        "PerspecitveScalePosition",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -2201,7 +2201,7 @@
       ]
     },
     {
-      "name": "D2GFX_SetDefaultPerspectiveFactor",
+      "name": "SetDefaultPerspectiveFactor",
       "address": "004f6830",
       "lines": [
         {
@@ -2211,7 +2211,7 @@
       ],
       "namespace": "D2gfx::D2GFX",
       "calledFunctions": [
-        "D2GFX_SetDefaultPerspectiveFactor",
+        "SetDefaultPerspectiveFactor",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -2222,7 +2222,7 @@
       "dh": "80fb4b24"
     },
     {
-      "name": "D2GFX_DrawString",
+      "name": "DrawString",
       "address": "004f6890",
       "lines": [
         {
@@ -2232,7 +2232,7 @@
       ],
       "namespace": "D2gfx::D2GFX",
       "calledFunctions": [
-        "D2GFX_DrawString"
+        "DrawString"
       ],
       "usedTypes": [
         "int32_t"
@@ -2240,7 +2240,7 @@
       "dh": "0695ca15"
     },
     {
-      "name": "D2GFX_DrawLight",
+      "name": "DrawLight",
       "address": "004f68b0",
       "lines": [
         {
@@ -2250,7 +2250,7 @@
       ],
       "namespace": "D2gfx::D2GFX",
       "calledFunctions": [
-        "D2GFX_DrawLight"
+        "DrawLight"
       ],
       "usedTypes": [
         "int32_t"
@@ -2276,7 +2276,7 @@
       ]
     },
     {
-      "name": "D2GFX_DrawGroundTile",
+      "name": "DrawGroundTile",
       "address": "004f68e0",
       "lines": [
         {
@@ -2286,7 +2286,7 @@
       ],
       "namespace": "D2gfx::D2GFX",
       "calledFunctions": [
-        "D2GFX_DrawGroundTile"
+        "DrawGroundTile"
       ],
       "usedTypes": [
         "D2GfxLightExStrc",
@@ -2334,7 +2334,7 @@
       ]
     },
     {
-      "name": "D2GFX_DrawWallTile",
+      "name": "DrawWallTile",
       "address": "004f6920",
       "lines": [
         {
@@ -2344,7 +2344,7 @@
       ],
       "namespace": "D2gfx::D2GFX",
       "calledFunctions": [
-        "D2GFX_DrawWallTile"
+        "DrawWallTile"
       ],
       "usedTypes": [
         "D2GfxLightStrc",
@@ -2376,7 +2376,7 @@
       ]
     },
     {
-      "name": "D2GFX_DrawTransWallTile",
+      "name": "DrawTransWallTile",
       "address": "004f6950",
       "lines": [
         {
@@ -2386,7 +2386,7 @@
       ],
       "namespace": "D2gfx::D2GFX",
       "calledFunctions": [
-        "D2GFX_DrawTransWallTile"
+        "DrawTransWallTile"
       ],
       "usedTypes": [
         "D2GfxLightStrc",
@@ -2422,7 +2422,7 @@
       ]
     },
     {
-      "name": "D2GFX_DrawShadowTile",
+      "name": "DrawShadowTile",
       "address": "004f6980",
       "lines": [
         {
@@ -2432,7 +2432,7 @@
       ],
       "namespace": "D2gfx::D2GFX",
       "calledFunctions": [
-        "D2GFX_DrawShadowTile"
+        "DrawShadowTile"
       ],
       "usedTypes": [
         "D2TileLibraryEntryStrc",
@@ -2463,7 +2463,7 @@
       ]
     },
     {
-      "name": "D2GFX_DrawTileSimple",
+      "name": "DrawTileSimple",
       "address": "004f69b0",
       "lines": [
         {
@@ -2473,7 +2473,7 @@
       ],
       "namespace": "D2gfx::D2GFX",
       "calledFunctions": [
-        "D2GFX_DrawTileSimple"
+        "DrawTileSimple"
       ],
       "usedTypes": [
         "uint8_t"
@@ -2495,7 +2495,7 @@
       ]
     },
     {
-      "name": "D2GFX_DrawTileAdvanced",
+      "name": "DrawTileAdvanced",
       "address": "004f6bb0",
       "lines": [
         {
@@ -2505,7 +2505,7 @@
       ],
       "namespace": "D2gfx::D2GFX",
       "calledFunctions": [
-        "D2GFX_DrawTileAdvanced"
+        "DrawTileAdvanced"
       ],
       "usedTypes": [
         "int32_t",
@@ -2540,7 +2540,7 @@
       ]
     },
     {
-      "name": "D2GFX_DrawWallTileBasic",
+      "name": "DrawWallTileBasic",
       "address": "004f6f60",
       "lines": [
         {
@@ -2550,7 +2550,7 @@
       ],
       "namespace": "D2gfx::D2GFX",
       "calledFunctions": [
-        "D2GFX_DrawWallTileBasic"
+        "DrawWallTileBasic"
       ],
       "usedTypes": [
         "int32_t",
@@ -2578,7 +2578,7 @@
       ]
     },
     {
-      "name": "D2GFX_DrawWallTileWithPerspective",
+      "name": "DrawWallTileWithPerspective",
       "address": "004f71a0",
       "lines": [
         {
@@ -2588,7 +2588,7 @@
       ],
       "namespace": "D2gfx::D2GFX",
       "calledFunctions": [
-        "D2GFX_DrawWallTileWithPerspective"
+        "DrawWallTileWithPerspective"
       ],
       "usedTypes": [
         "int32_t",
@@ -2633,7 +2633,7 @@
       ]
     },
     {
-      "name": "D2GFX_DrawGroundTileBasic",
+      "name": "DrawGroundTileBasic",
       "address": "004f7580",
       "lines": [
         {
@@ -2643,7 +2643,7 @@
       ],
       "namespace": "D2gfx::D2GFX",
       "calledFunctions": [
-        "D2GFX_DrawGroundTileBasic"
+        "DrawGroundTileBasic"
       ],
       "usedTypes": [
         "int32_t",
@@ -2679,7 +2679,7 @@
       ]
     },
     {
-      "name": "D2GFX_DrawGroundTileWithPerspective",
+      "name": "DrawGroundTileWithPerspective",
       "address": "004f7850",
       "lines": [
         {
@@ -2689,7 +2689,7 @@
       ],
       "namespace": "D2gfx::D2GFX",
       "calledFunctions": [
-        "D2GFX_DrawGroundTileWithPerspective"
+        "DrawGroundTileWithPerspective"
       ],
       "usedTypes": [
         "int32_t",
@@ -2742,7 +2742,7 @@
       ]
     },
     {
-      "name": "D2GFX_InitializeLineBuffer",
+      "name": "InitLineBuffer",
       "address": "004f7cc0",
       "lines": [
         {
@@ -2752,7 +2752,7 @@
       ],
       "namespace": "D2gfx::D2GFX",
       "calledFunctions": [
-        "D2GFX_InitializeLineBuffer",
+        "InitLineBuffer",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -2763,7 +2763,7 @@
       "dh": "0fbf66b5"
     },
     {
-      "name": "D2GFX_FillYBufferFast",
+      "name": "FillYBufferFast",
       "address": "004f7da0",
       "lines": [
         {
@@ -2773,7 +2773,7 @@
       ],
       "namespace": "D2gfx::D2GFX",
       "calledFunctions": [
-        "D2GFX_FillYBufferFast"
+        "FillYBufferFast"
       ],
       "usedTypes": [
         "int32_t"
@@ -2791,7 +2791,7 @@
       ]
     },
     {
-      "name": "D2GFX_ClearYBuffer",
+      "name": "ClearYBuffer",
       "address": "004f7e70",
       "lines": [
         {
@@ -2801,7 +2801,7 @@
       ],
       "namespace": "D2gfx::D2GfxHelperStrc",
       "calledFunctions": [
-        "D2GFX_ClearYBuffer"
+        "ClearYBuffer"
       ],
       "usedTypes": [
         "int32_t",
@@ -2810,7 +2810,7 @@
       "dh": "f0a16302"
     },
     {
-      "name": "fpDrawVisTile",
+      "name": "DrawVisTile",
       "address": "004f7ea0",
       "lines": [
         {
@@ -2820,7 +2820,7 @@
       ],
       "namespace": "D2gfx::D2GfxHelperStrc",
       "calledFunctions": [
-        "fpDrawVisTile",
+        "DrawVisTile",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -2848,7 +2848,7 @@
       ]
     },
     {
-      "name": "DRAW_DrawWallTileWithLighting",
+      "name": "DrawDrawWallTileWithLighting",
       "address": "004f8050",
       "lines": [
         {
@@ -2858,12 +2858,12 @@
       ],
       "namespace": "D2gfx::D2GfxHelperStrc",
       "calledFunctions": [
-        "DRAW_DrawWallTileWithLighting",
+        "DrawDrawWallTileWithLighting",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "D2GFX_DrawWallTileBasic",
-        "D2GFX_DrawGroundTileBasic"
+        "DrawWallTileBasic",
+        "DrawGroundTileBasic"
       ],
       "usedTypes": [
         "int32_t",
@@ -2891,7 +2891,7 @@
       ]
     },
     {
-      "name": "fpDrawWallTile",
+      "name": "DrawWallTile",
       "address": "004f8120",
       "lines": [
         {
@@ -2901,14 +2901,14 @@
       ],
       "namespace": "D2gfx::D2GfxHelperStrc",
       "calledFunctions": [
-        "fpDrawWallTile",
-        "fpDrawVisTile",
-        "DRAW_DrawWallTileWithLighting",
+        "DrawWallTile",
+        "DrawVisTile",
+        "DrawDrawWallTileWithLighting",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "D2GFX_DrawWallTileWithPerspective",
-        "D2GFX_DrawGroundTileWithPerspective"
+        "DrawWallTileWithPerspective",
+        "DrawGroundTileWithPerspective"
       ],
       "usedTypes": [
         "int32_t",
@@ -2936,7 +2936,7 @@
       ]
     },
     {
-      "name": "fpDrawBlendedVisTile",
+      "name": "DrawBlendedVisTile",
       "address": "004f82d0",
       "lines": [
         {
@@ -2946,7 +2946,7 @@
       ],
       "namespace": "D2gfx::D2GfxHelperStrc",
       "calledFunctions": [
-        "fpDrawBlendedVisTile",
+        "DrawBlendedVisTile",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -2977,7 +2977,7 @@
       ]
     },
     {
-      "name": "fpDrawRoofTile",
+      "name": "DrawRoofTile",
       "address": "004f84f0",
       "lines": [
         {
@@ -2987,7 +2987,7 @@
       ],
       "namespace": "D2gfx::D2GfxHelperStrc",
       "calledFunctions": [
-        "fpDrawRoofTile",
+        "DrawRoofTile",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -3023,7 +3023,7 @@
       ]
     },
     {
-      "name": "D2GFXHELPER_DrawGroundTileDispatch1",
+      "name": "DrawGroundTileDispatch1",
       "address": "004f8810",
       "lines": [
         {
@@ -3033,9 +3033,9 @@
       ],
       "namespace": "D2gfx::D2GfxHelperStrc",
       "calledFunctions": [
-        "D2GFXHELPER_DrawGroundTileDispatch1",
-        "D2GFX_DrawWallTileBasic",
-        "D2GFX_DrawTileSimple"
+        "DrawGroundTileDispatch1",
+        "DrawWallTileBasic",
+        "DrawTileSimple"
       ],
       "usedTypes": [
         "D2GroundSubTileStrc",
@@ -3058,7 +3058,7 @@
       ]
     },
     {
-      "name": "D2GFXHELPER_DrawGroundTileDispatch2",
+      "name": "DrawGroundTileDispatch2",
       "address": "004f8850",
       "lines": [
         {
@@ -3068,9 +3068,9 @@
       ],
       "namespace": "D2gfx::D2GfxHelperStrc",
       "calledFunctions": [
-        "D2GFXHELPER_DrawGroundTileDispatch2",
-        "D2GFX_DrawWallTileWithPerspective",
-        "D2GFX_DrawTileAdvanced"
+        "DrawGroundTileDispatch2",
+        "DrawWallTileWithPerspective",
+        "DrawTileAdvanced"
       ],
       "usedTypes": [
         "D2GroundSubTileStrc",
@@ -3093,7 +3093,7 @@
       ]
     },
     {
-      "name": "D2GFXHELPER_DrawGroundTileWithLight",
+      "name": "DrawGroundTileWithLight",
       "address": "004f88b0",
       "lines": [
         {
@@ -3103,8 +3103,8 @@
       ],
       "namespace": "D2gfx::D2GfxHelperStrc",
       "calledFunctions": [
-        "D2GFXHELPER_DrawGroundTileWithLight",
-        "D2GFX_DrawGroundTileBasic"
+        "DrawGroundTileWithLight",
+        "DrawGroundTileBasic"
       ],
       "usedTypes": [
         "D2GroundSubTileStrc",
@@ -3137,7 +3137,7 @@
       ]
     },
     {
-      "name": "D2GFXHELPER_DrawGroundTileWithPerspectiveLight",
+      "name": "DrawGroundTileWithPerspectiveLight",
       "address": "004f89f0",
       "lines": [
         {
@@ -3147,8 +3147,8 @@
       ],
       "namespace": "D2gfx::D2GfxHelperStrc",
       "calledFunctions": [
-        "D2GFXHELPER_DrawGroundTileWithPerspectiveLight",
-        "D2GFX_DrawGroundTileWithPerspective"
+        "DrawGroundTileWithPerspectiveLight",
+        "DrawGroundTileWithPerspective"
       ],
       "usedTypes": [
         "D2GroundSubTileStrc",
@@ -3181,7 +3181,7 @@
       ]
     },
     {
-      "name": "fpDrawGroundTile",
+      "name": "DrawGroundTile",
       "address": "004f8b80",
       "lines": [
         {
@@ -3191,11 +3191,11 @@
       ],
       "namespace": "D2gfx::D2GfxHelperStrc",
       "calledFunctions": [
-        "fpDrawGroundTile",
-        "D2GFXHELPER_DrawGroundTileWithLight",
-        "D2GFXHELPER_DrawGroundTileWithPerspectiveLight",
-        "D2GFXHELPER_DrawGroundTileDispatch1",
-        "D2GFXHELPER_DrawGroundTileDispatch2"
+        "DrawGroundTile",
+        "DrawGroundTileWithLight",
+        "DrawGroundTileWithPerspectiveLight",
+        "DrawGroundTileDispatch1",
+        "DrawGroundTileDispatch2"
       ],
       "usedTypes": [
         "D2GfxLightExStrc",
@@ -3226,7 +3226,7 @@
       ]
     },
     {
-      "name": "D2GFX_SetupRenderFunctions",
+      "name": "InitRenderFuncs",
       "address": "004f8dc0",
       "lines": [
         {
@@ -3236,13 +3236,13 @@
       ],
       "namespace": "D2gfx::D2GfxHelperStrc",
       "calledFunctions": [
-        "D2GFX_SetupRenderFunctions",
-        "D2GFX_InitializeLineBuffer"
+        "InitRenderFuncs",
+        "InitLineBuffer"
       ],
       "dh": "2c1a4c3b"
     },
     {
-      "name": "Unreferenced_004f8dd0",
+      "name": "Unknown1",
       "address": "004f8dd0",
       "lines": [
         {
@@ -3252,12 +3252,12 @@
       ],
       "namespace": "D2gfx::D2GfxHelperStrc",
       "calledFunctions": [
-        "Unreferenced_004f8dd0"
+        "Unknown1"
       ],
       "dh": "d186793c"
     },
     {
-      "name": "fpFillYBufferTable",
+      "name": "FillYBufferTable",
       "address": "004f8de0",
       "lines": [
         {
@@ -3267,9 +3267,9 @@
       ],
       "namespace": "D2gfx::D2GfxHelperStrc",
       "calledFunctions": [
-        "fpFillYBufferTable",
-        "D2GFX_ClearYBuffer",
-        "D2GFX_FillYBufferFast"
+        "FillYBufferTable",
+        "ClearYBuffer",
+        "FillYBufferFast"
       ],
       "usedTypes": [
         "int32_t"
@@ -3295,7 +3295,7 @@
       ]
     },
     {
-      "name": "PALETTE_InitColorLookupTables",
+      "name": "PaletteInitColorLookupTables",
       "address": "004f8e40",
       "lines": [
         {
@@ -3305,7 +3305,7 @@
       ],
       "namespace": "D2gfx::D2GFX",
       "calledFunctions": [
-        "PALETTE_InitColorLookupTables"
+        "PaletteInitColorLookupTables"
       ],
       "usedTypes": [
         "BYTE *",
@@ -3320,7 +3320,7 @@
       ]
     },
     {
-      "name": "Unreferenced_004f8e90",
+      "name": "SetBlendPaletteTable",
       "address": "004f8e90",
       "lines": [
         {
@@ -3330,13 +3330,13 @@
       ],
       "namespace": "D2gfx::D2GFX",
       "calledFunctions": [
-        "Unreferenced_004f8e90",
-        "D2GFX_SetPaletteTable"
+        "SetBlendPaletteTable",
+        "SetPaletteTable"
       ],
       "dh": "87b11d56"
     },
     {
-      "name": "D2GFX_InitializeWindowSize",
+      "name": "InitWindowSize",
       "address": "004f8ea0",
       "lines": [
         {
@@ -3346,10 +3346,10 @@
       ],
       "namespace": "D2gfx::D2GFX",
       "calledFunctions": [
-        "D2GFX_InitializeWindowSize",
+        "InitWindowSize",
         "SRegLoadValue",
-        "D2GFX_SetOption",
-        "D2GFX_SetGamma"
+        "SetOption",
+        "SetGamma"
       ],
       "usedTypes": [
         "uint32_t"
@@ -3357,7 +3357,7 @@
       "dh": "8a9593ed"
     },
     {
-      "name": "StaticInit_gpszWindowClassName",
+      "name": "StaticInitGpszWindowClassName",
       "address": "006cadf0",
       "lines": [
         {
@@ -3367,12 +3367,12 @@
       ],
       "namespace": "D2gfx::D2GFX",
       "calledFunctions": [
-        "StaticInit_gpszWindowClassName"
+        "StaticInitGpszWindowClassName"
       ],
       "dh": "131a2e01"
     },
     {
-      "name": "StaticInit_szWindowClassName",
+      "name": "StaticInitWindowClassName",
       "address": "006cae00",
       "lines": [
         {
@@ -3382,12 +3382,12 @@
       ],
       "namespace": "D2gfx::D2GFX",
       "calledFunctions": [
-        "StaticInit_szWindowClassName"
+        "StaticInitWindowClassName"
       ],
       "dh": "3068f882"
     },
     {
-      "name": "StaticInit_gpszWindowTitle",
+      "name": "StaticInitGpszWindowTitle",
       "address": "006cae10",
       "lines": [
         {
@@ -3397,7 +3397,7 @@
       ],
       "namespace": "D2gfx::D2GFX",
       "calledFunctions": [
-        "StaticInit_gpszWindowTitle"
+        "StaticInitGpszWindowTitle"
       ],
       "dh": "8eceaa31"
     }

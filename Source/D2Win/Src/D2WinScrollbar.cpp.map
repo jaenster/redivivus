@@ -387,7 +387,7 @@
         "D2WINMAIN_IsMouseButtonDown",
         "Push",
         "memset",
-        "D2GFX_DrawImage",
+        "DrawImage",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"

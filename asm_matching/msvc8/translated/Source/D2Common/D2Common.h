@@ -766,7 +766,7 @@ struct D2DrlgTileDataStrc {
     /* 0x1C */ int nTileType; // Tile orientation/type (0=floor, 3=left wall, 4=right wall, 0xD=shadow, etc)
     /* 0x20 */ struct D2DrlgTileDataStrc * pNext; // Next tile in linked list (or next in array when no links)
     /* 0x24 */ int nTransitionFlags; // Bit0 = wall currently faded for player occlusion (selects aIntensityTable_Mode1 in dWallPass), bit1 = fade in progress, bit2 = hide when the fade ends (WALL2_AddWallTile, dWallPass)
-    /* 0x28 */ uint8_t nCurrentAlpha; // Current wall alpha (0xFF opaque, 0 hidden); drawn via D2GFX_DrawTransWallTile when not 0xFF, interpolated nAlphaStart->nAlphaEnd while nTransitionFlags bit1 is set (dWallPass, WALL2_DrawWallTilesWithAlpha)
+    /* 0x28 */ uint8_t nCurrentAlpha; // Current wall alpha (0xFF opaque, 0 hidden); drawn via DrawTransWallTile when not 0xFF, interpolated nAlphaStart->nAlphaEnd while nTransitionFlags bit1 is set (dWallPass, WALL2_DrawWallTilesWithAlpha)
     /* 0x29 */ uint8_t nAlphaStart; // Fade start alpha; WALL2_AddWallTile sets 0x80/0xFF when the wall starts fading, the room-tile initialisers 0xFF
     /* 0x2A */ uint8_t nAlphaEnd; // Fade target alpha; copied to nCurrentAlpha when the fade deadline nFadeEndTime passes
     /* 0x2B */ uint8_t nIntensity; // No 1.14d reader or writer found among the tile functions (the initialisers write only +0x28..+0x2a); name unverified
@@ -7806,7 +7806,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2TileLibraryEntryStrc {
     /* 0x24 */ int transparentColorRGB24; // Transparent colour, RGB24
     /* 0x28 */ BYTE abSubTileFlags[25]; // 25 subtile flag bytes (5x5, +0x28..+0x40); sSerializeTileSet copies them as 6 dwords + 1 byte (00609c82..00609c92) from D2TileCmpTileSetStrc.abSubTileFlags; TileGetTileFlags returns this array.
     /* 0x41 */ uint8_t field_0x41;
-    /* 0x42 */ short nTextureCacheIndex; // 1-based floor-texture cache slot, 0 = not cached: word [tile+0x42] in GLBLOCKS_LoadFloorTileTexture, D3D_RenderFloorTileToTexture, GLFLOOR_EvictLRU/InvalidateByIndex, D3DFLOOR_InvalidateByTilePtr/Free/EnsureAvailableNode.
+    /* 0x42 */ short nTextureCacheIndex; // 1-based floor-texture cache slot, 0 = not cached: word [tile+0x42] in LoadFloorTileTexture, DrawFloorTileToTexture, EvictLRU/InvalidateByIndex, D3DFLOOR_InvalidateByTilePtr/Free/EnsureAvailableNode.
     /* 0x44 */ int field14_0x44;
     /* 0x48 */ int dwBlockDataOffset; // Archive byte offset of tile block data; passed to D2FILE_SeekFile in AllocEntry
     /* 0x4C */ int nBlockDataSize;

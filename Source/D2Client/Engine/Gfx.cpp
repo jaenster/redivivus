@@ -667,7 +667,7 @@ void __fastcall GFX_DrawOverlayOnUnit(D2UnitStrc * pUnit, int32_t nOverlayId, in
           }
 
           if (nFrame < (int)pCur->nFrameDelay >> 8) {
-            D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, pCur->nOffsetX + nScreenX, pCur->nOffsetY + nScreenY, -0x80, (DRAWMODE)pOverlayTxt->Trans, nullptr);
+            D2gfx::D2GFX::DrawImage(&sGfxData, pCur->nOffsetX + nScreenX, pCur->nOffsetY + nScreenY, -0x80, (DRAWMODE)pOverlayTxt->Trans, nullptr);
           }
         }
       }
@@ -683,7 +683,7 @@ void __stdcall DRAW_UNIT_States(D2UnitStrc * pUnit, int32_t nBlendMode, int32_t 
       exit(-1);
     }
 
-    BOOL bPerspective = D2gfx::D2GFX::D2GFX_IsPerspectiveActive();
+    BOOL bPerspective = D2gfx::D2GFX::IsPerspectiveActive();
     D2GfxUnknown_0xa8* pCur = pGfxInfo->pOverlayList;
     if (!pCur) {
       return;
@@ -699,7 +699,7 @@ void __stdcall DRAW_UNIT_States(D2UnitStrc * pUnit, int32_t nBlendMode, int32_t 
         nDrawY = nScreenY;
       }
     } else {
-      D2gfx::D2GFX::D2GFX_AdjustPerspectivePosition(D2Common::Units::GetPrecisionX(pUnit), D2Common::Units::GetPrecisionY(pUnit), 0, &nScreenX, &nScreenY);
+      D2gfx::D2GFX::AdjustPerspectivePosition(D2Common::Units::GetPrecisionX(pUnit), D2Common::Units::GetPrecisionY(pUnit), 0, &nScreenX, &nScreenY);
       switch (UI::Path::DRAW_GetTypeOfBorder()) {
         case 1:
           nScreenX -= UI::ui::ScreenSizeX / 4;
@@ -757,7 +757,7 @@ void __stdcall DRAW_UNIT_States(D2UnitStrc * pUnit, int32_t nBlendMode, int32_t 
           GAME::PalShift::PALSHIFT_GetGreenBloodTable();
         }
 
-        D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, pCur->nOffsetX + nDrawX, pCur->nOffsetY + nDrawY, nBlendMode, (DRAWMODE)pOverlayTxt->Trans, nullptr);
+        D2gfx::D2GFX::DrawImage(&sGfxData, pCur->nOffsetX + nDrawX, pCur->nOffsetY + nDrawY, nBlendMode, (DRAWMODE)pOverlayTxt->Trans, nullptr);
       }
     }
 }
@@ -1280,14 +1280,14 @@ uint32_t __fastcall DrawItemGfx(D2UnitStrc * pUnit, int32_t nX, int32_t nY) {
       eDrawMode = DRAW_TRANSPARENT;
     }
 
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nSavedX, D2CMP::SRC::CelCmp::GetDC6Height(sGfxData.pDC6Block) + nY, -1, eDrawMode, pPalette);
+    D2gfx::D2GFX::DrawImage(&sGfxData, nSavedX, D2CMP::SRC::CelCmp::GetDC6Height(sGfxData.pDC6Block) + nY, -1, eDrawMode, pPalette);
     DRAW_UNIT_States(pUnit, 0xff, 0, ((uint32_t)D2CMP::SRC::CelCmp::GetDC6Width(sGfxData.pDC6Block) >> 1) + nSavedX, ((uint32_t)D2CMP::SRC::CelCmp::GetDC6Height(sGfxData.pDC6Block) >> 1) + nY, 0);
     return 1;
 }
 
 // 1.14d mac: 00067787
 void __fastcall D2GFX_DrawSolidRectExBySize(int32_t nStartX, int32_t nStartY, int32_t nSizeX, int32_t nSizeY, uint8_t nColor, DRAWMODE nDrawMode) {
-    D2gfx::D2GFX::D2GFX_DrawSolidRectEx(nStartX, nStartY, nSizeX + nStartX, nSizeY + nStartY, nColor, nDrawMode);
+    D2gfx::D2GFX::DrawSolidRectEx(nStartX, nStartY, nSizeX + nStartX, nSizeY + nStartY, nColor, nDrawMode);
 }
 
 // 1.14d mac: 000677c5
@@ -2401,7 +2401,7 @@ void __fastcall ANIM_ResetMonsterFrameCache(D2UnitStrc * pUnit) {
           g_pMonsterSpriteCofStatusTable[nClassId].nModeLoadStatus[nSeqMode] = 0;
           g_pMonsterSpriteCofStatusTable[nClassId].nModePrecacheStatus[nSeqMode] = 0;
           int32_t bShowLoadingUi = 1;
-          if (!D2Common::Units::UNITS_GetRoom(pUnit) || D2gfx::D2GFX::D2GFX_EndCutSceneReturnSceneState() || UI::ui::DRAW_GetLastPanelId()) {
+          if (!D2Common::Units::UNITS_GetRoom(pUnit) || D2gfx::D2GFX::EndCutSceneReturnSceneState() || UI::ui::DRAW_GetLastPanelId()) {
             bShowLoadingUi = 0;
           }
 
@@ -2565,7 +2565,7 @@ static BOOL __stdcall GFX_DrawUnitComponents(int32_t nWorldX, uint32_t nLightCol
     D2Common::Skills::SKILLS_GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nSeqMode, ".\\ENGINE\\Gfx.cpp", 0x52b);
     int nDrawX = nWorldX - UI::Path::DRAW_GetWorldOffsetX();
     int nDrawY = nWorldY - UI::Path::DRAW_GetWorldOffsetY();
-    uint32_t bPerspective = D2gfx::D2GFX::D2GFX_IsPerspectiveActive();
+    uint32_t bPerspective = D2gfx::D2GFX::IsPerspectiveActive();
     uint32_t nBorderType = UI::Path::DRAW_GetTypeOfBorder();
     if (bPerspective) {
       switch (nBorderType) {
@@ -2579,16 +2579,16 @@ static BOOL __stdcall GFX_DrawUnitComponents(int32_t nWorldX, uint32_t nLightCol
     }
 
     int32_t bPerspToggled = 0;
-    BOOL bPerspCapable = D2gfx::D2GFX::D2GFX_GetPerspectiveCapable();
+    BOOL bPerspCapable = D2gfx::D2GFX::GetPerspectiveCapable();
     if (bPerspCapable && bPerspective && pUnit == UNIT::Player::GetPlayerUnit_UI() && eUnitType == UNIT_PLAYER) {
-      D2gfx::D2GFX::D2GFX_SetPerspectiveCapable(0);
+      D2gfx::D2GFX::SetPerspectiveCapable(0);
       bPerspToggled = 1;
       bPerspective = 0;
     }
 
     if (!GFX_IsUnitOnScreen(pUnit, nDrawX, nDrawY, 1, 0)) {
       if (bPerspToggled) {
-        D2gfx::D2GFX::D2GFX_SetPerspectiveCapable(bPerspCapable);
+        D2gfx::D2GFX::SetPerspectiveCapable(bPerspCapable);
       }
       return 0;
     }
@@ -2695,17 +2695,17 @@ static BOOL __stdcall GFX_DrawUnitComponents(int32_t nWorldX, uint32_t nLightCol
         if (bPerspective && bOrderedDraw) {
           int nPrecisionX = D2Common::Units::GetPrecisionX(pUnit);
           int nPrecisionY = D2Common::Units::GetPrecisionY(pUnit);
-          D2gfx::D2GFX::D2GFX_DrawPerspectiveImage(&sGfxData, nPrecisionX, nPrecisionY, nLightColor, eDrawMode, nBorderType, pPalette->abyRemap);
+          D2gfx::D2GFX::DrawPerspectiveImage(&sGfxData, nPrecisionX, nPrecisionY, nLightColor, eDrawMode, nBorderType, pPalette->abyRemap);
         } else {
-          D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nDrawX, nDrawY, nLightColor, eDrawMode, pPalette);
+          D2gfx::D2GFX::DrawImage(&sGfxData, nDrawX, nDrawY, nLightColor, eDrawMode, pPalette);
         }
       } else if (!bIsSelected && !bEthereal && !bTransparent) {
         if (bPerspective && bOrderedDraw) {
           int nPrecisionX = D2Common::Units::GetPrecisionX(pUnit);
           int nPrecisionY = D2Common::Units::GetPrecisionY(pUnit);
-          D2gfx::D2GFX::D2GFX_DrawPerspectiveImage(&sGfxData, nPrecisionX, nPrecisionY, nLightColor, DRAW_SOLID, nBorderType, pPalette->abyRemap);
+          D2gfx::D2GFX::DrawPerspectiveImage(&sGfxData, nPrecisionX, nPrecisionY, nLightColor, DRAW_SOLID, nBorderType, pPalette->abyRemap);
         } else {
-          D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nDrawX, nDrawY, nLightColor, DRAW_SOLID, pPalette);
+          D2gfx::D2GFX::DrawImage(&sGfxData, nDrawX, nDrawY, nLightColor, DRAW_SOLID, pPalette);
         }
       } else {
         if (bTransparent) {
@@ -2716,7 +2716,7 @@ static BOOL __stdcall GFX_DrawUnitComponents(int32_t nWorldX, uint32_t nLightCol
           nAlpha = GFX_MIN(GFX_MAX(nAlpha, 0x40u), 0xffu);
           nLightColor = (nLightColor & 0xffffff00) | nAlpha;
         }
-        D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nDrawX, nDrawY, nLightColor, eDrawMode, pPalette);
+        D2gfx::D2GFX::DrawImage(&sGfxData, nDrawX, nDrawY, nLightColor, eDrawMode, pPalette);
       }
     }
 
@@ -2724,7 +2724,7 @@ static BOOL __stdcall GFX_DrawUnitComponents(int32_t nWorldX, uint32_t nLightCol
       DRAW_UNIT_States(pUnit, nLightColor, 0, -1, -1, bPerspToggled);
     }
     if (bPerspToggled) {
-      D2gfx::D2GFX::D2GFX_SetPerspectiveCapable(bPerspCapable);
+      D2gfx::D2GFX::SetPerspectiveCapable(bPerspCapable);
     }
     return 1;
 }
@@ -2748,7 +2748,7 @@ BOOL __fastcall GFX_DrawUnitShadow(D2UnitStrc * pUnit) {
     int nClassId = D2Common::Units::GetClassIdInline(pUnit);
     int32_t nSeqMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
     D2Common::Skills::SKILLS_GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nSeqMode, ".\\ENGINE\\Gfx.cpp", 0x86f);
-    uint32_t bPerspective = D2gfx::D2GFX::D2GFX_IsPerspectiveActive();
+    uint32_t bPerspective = D2gfx::D2GFX::IsPerspectiveActive();
     int nOffsetX = 0;
     int nOffsetY = 0;
     if (eUnitType == UNIT_OBJECT) {
@@ -2796,7 +2796,7 @@ BOOL __fastcall GFX_DrawUnitShadow(D2UnitStrc * pUnit) {
       return 0;
     }
 
-    D2gfx::D2GFX::D2GFX_DrawShadow(&sGfxData, nDrawX, nDrawY);
+    D2gfx::D2GFX::DrawShadow(&sGfxData, nDrawX, nDrawY);
     return 1;
 }
 
@@ -2837,25 +2837,25 @@ int32_t __fastcall DrawUnitShadows(D2UnitStrc * pUnit) {
     int nScreenY;
 
     bPerspectiveToggled = FALSE;
-    bPerspectiveCapable = D2gfx::D2GFX::D2GFX_GetPerspectiveCapable();
-    if (bPerspectiveCapable && D2gfx::D2GFX::D2GFX_IsPerspectiveActive() && pUnit == UNIT::Player::GetPlayerUnit_UI() && Source::ClientEngine::CLIENT_GetEffectiveUnitType(pUnit) == UNIT_PLAYER) {
-      D2gfx::D2GFX::D2GFX_SetPerspectiveCapable(FALSE);
+    bPerspectiveCapable = D2gfx::D2GFX::GetPerspectiveCapable();
+    if (bPerspectiveCapable && D2gfx::D2GFX::IsPerspectiveActive() && pUnit == UNIT::Player::GetPlayerUnit_UI() && Source::ClientEngine::CLIENT_GetEffectiveUnitType(pUnit) == UNIT_PLAYER) {
+      D2gfx::D2GFX::SetPerspectiveCapable(FALSE);
       bPerspectiveToggled = TRUE;
     }
 
-    bPerspective = D2gfx::D2GFX::D2GFX_IsPerspectiveActive();
+    bPerspective = D2gfx::D2GFX::IsPerspectiveActive();
     if (bPerspective) {
       int nZHalf = Particle::PARTICLE_GetPosZRaw(pUnit) / 2;
       int nPrecisionX = D2Common::Units::GetPrecisionX(pUnit) - nZHalf;
       int nPrecisionY = D2Common::Units::GetPrecisionY(pUnit) - nZHalf;
-      if (!D2gfx::D2GFX::D2GFX_IsInPerspectiveBounds(nPrecisionX, nPrecisionY)) {
+      if (!D2gfx::D2GFX::IsInPerspectiveBounds(nPrecisionX, nPrecisionY)) {
         if (bPerspectiveToggled) {
-          D2gfx::D2GFX::D2GFX_SetPerspectiveCapable(bPerspectiveCapable);
+          D2gfx::D2GFX::SetPerspectiveCapable(bPerspectiveCapable);
         }
         return 0;
       }
 
-      D2gfx::D2GFX::D2GFX_AdjustPerspectivePosition(nPrecisionX, nPrecisionY, 0, &nScreenX, &nScreenY);
+      D2gfx::D2GFX::AdjustPerspectivePosition(nPrecisionX, nPrecisionY, 0, &nScreenX, &nScreenY);
       nScreenX += UI::Path::DRAW_GetWorldOffsetX();
       nScreenY += UI::Path::DRAW_GetWorldOffsetY() + 16;
     } else {
@@ -2891,7 +2891,7 @@ int32_t __fastcall DrawUnitShadows(D2UnitStrc * pUnit) {
 
     if (!GFX_IsUnitOnScreen(pUnit, nDrawX, nDrawY, 0, 1)) {
       if (bPerspectiveToggled) {
-        D2gfx::D2GFX::D2GFX_SetPerspectiveCapable(bPerspectiveCapable);
+        D2gfx::D2GFX::SetPerspectiveCapable(bPerspectiveCapable);
       }
       return 0;
     }
@@ -2929,7 +2929,7 @@ int32_t __fastcall DrawUnitShadows(D2UnitStrc * pUnit) {
     nMaxY = 0;
     if (GfxUtil::GFXUTIL_CalcMaxSpriteHeight(pUnit, pCofHeader, pLayerOrder, &nMaxY, nDirection, nFrame) <= 0) {
       if (bPerspectiveToggled) {
-        D2gfx::D2GFX::D2GFX_SetPerspectiveCapable(bPerspectiveCapable);
+        D2gfx::D2GFX::SetPerspectiveCapable(bPerspectiveCapable);
       }
       return 0;
     }
@@ -2946,13 +2946,13 @@ int32_t __fastcall DrawUnitShadows(D2UnitStrc * pUnit) {
         int nItemClassId;
         memset(&sGfxData, 0, sizeof(sGfxData));
         if (GfxUtil::DC6_AssignParams(&sGfxData, pUnit, nullptr, nDirection, nFrame, &nItemClassId, nComponentType, -1)) {
-          D2gfx::D2GFX::D2GFX_DrawShadow(&sGfxData, nDrawX, nDrawY);
+          D2gfx::D2GFX::DrawShadow(&sGfxData, nDrawX, nDrawY);
         }
       }
     }
 
     if (bPerspectiveToggled) {
-      D2gfx::D2GFX::D2GFX_SetPerspectiveCapable(bPerspectiveCapable);
+      D2gfx::D2GFX::SetPerspectiveCapable(bPerspectiveCapable);
     }
     return 1;
 }
@@ -2966,7 +2966,7 @@ BOOL __fastcall GFX_DrawUnitColoredShape(D2UnitStrc * pUnit) {
     int nClassId = GetClassIdInline(pUnit);
     int32_t nSeqMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
     D2Common::Skills::SKILLS_GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nSeqMode, ".\\ENGINE\\Gfx.cpp", 0x9b6);
-    const uint32_t bPerspective = D2gfx::D2GFX::D2GFX_IsPerspectiveActive();
+    const uint32_t bPerspective = D2gfx::D2GFX::IsPerspectiveActive();
     if (eUnitType == UNIT_OBJECT) {
       D2ObjectsTxt* pObjectsTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(nClassId);
       if (!pObjectsTxt) {
@@ -3012,7 +3012,7 @@ BOOL __fastcall GFX_DrawUnitColoredShape(D2UnitStrc * pUnit) {
       return 0;
     }
 
-    D2gfx::D2GFX::D2GFX_DrawImageColoredShape(&sGfxData, nDrawX, nDrawY, nHealthColor);
+    D2gfx::D2GFX::DrawImageColoredShape(&sGfxData, nDrawX, nDrawY, nHealthColor);
     return 1;
 }
 
@@ -3021,11 +3021,11 @@ BOOL __fastcall GFX_DrawUnitColoredShape(D2UnitStrc * pUnit) {
 BOOL __fastcall GFX_DrawUnitSelectionShape(D2UnitStrc * pUnit) {
     int nX;
     int nY;
-    uint32_t bPerspective = D2gfx::D2GFX::D2GFX_IsPerspectiveActive();
+    uint32_t bPerspective = D2gfx::D2GFX::IsPerspectiveActive();
     if (pUnit && (int)UnitGetType(pUnit) >= 0 && (int)UnitGetType(pUnit) <= 2) {
       if (bPerspective) {
         int32_t nZ = Particle::PARTICLE_GetScreenZ(pUnit);
-        D2gfx::D2GFX::D2GFX_AdjustPerspectivePosition(D2Common::Units::GetPrecisionX(pUnit), D2Common::Units::GetPrecisionY(pUnit), nZ, &nX, &nY);
+        D2gfx::D2GFX::AdjustPerspectivePosition(D2Common::Units::GetPrecisionX(pUnit), D2Common::Units::GetPrecisionY(pUnit), nZ, &nX, &nY);
         switch (UI::Path::DRAW_GetTypeOfBorder()) {
           case 1:
             nX += -(UI::ui::ScreenSizeX / 4);
@@ -3095,7 +3095,7 @@ BOOL __fastcall GFX_DrawUnitSelectionShape(D2UnitStrc * pUnit) {
             memset(&sGfxData, 0, sizeof(sGfxData));
             int nItemClassId;
             if (GfxUtil::DC6_AssignParams(&sGfxData, pUnit, nullptr, nDirection, nFrame, &nItemClassId, nComponentType, -1)) {
-              D2gfx::D2GFX::D2GFX_DrawImageColoredShape(&sGfxData, nX, nY, nColor);
+              D2gfx::D2GFX::DrawImageColoredShape(&sGfxData, nX, nY, nColor);
             }
           }
         }
@@ -3113,7 +3113,7 @@ BOOL __fastcall GFX_DrawUnitSelectionShape(D2UnitStrc * pUnit) {
 // @sourcefile .\ENGINE\Gfx.cpp
 // 1.14d mac: 00066a50
 BOOL __fastcall DRAW_WORLD_Unit_1(D2UnitStrc * pUnit, uint32_t nGamma, int32_t nX, int32_t nY, int32_t pPalShift, int32_t bDrawStates) {
-    const uint32_t bPerspective = D2gfx::D2GFX::D2GFX_IsPerspectiveActive();
+    const uint32_t bPerspective = D2gfx::D2GFX::IsPerspectiveActive();
     if (pUnit && UnitGetType(pUnit) == UNIT_WARP) {
       return 0;
     }
@@ -3228,7 +3228,7 @@ BOOL __fastcall DRAW_WORLD_Unit_1(D2UnitStrc * pUnit, uint32_t nGamma, int32_t n
         pPalette = pPaletteShift;
       }
 
-      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nDrawX, nDrawY, nGamma, eDrawMode, pPalette);
+      D2gfx::D2GFX::DrawImage(&sGfxData, nDrawX, nDrawY, nGamma, eDrawMode, pPalette);
       return 1;
     }
 
@@ -3245,7 +3245,7 @@ BOOL __fastcall DRAW_WORLD_Unit_1(D2UnitStrc * pUnit, uint32_t nGamma, int32_t n
       }
     }
 
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nDrawX, nDrawY, nGamma, eDrawMode, pPalette);
+    D2gfx::D2GFX::DrawImage(&sGfxData, nDrawX, nDrawY, nGamma, eDrawMode, pPalette);
     if (bDrawStates) {
       DRAW_UNIT_States(pUnit, nGamma, 0, -1, -1, 0);
     }

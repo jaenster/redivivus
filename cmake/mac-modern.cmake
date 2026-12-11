@@ -30,7 +30,7 @@
 # in d2_modern_opengl_objs.
 #
 # REDIVIVUS_OPENGL (on by default here; off on Windows) links D2OpenGL into d2_modern and defines
-# D2_RENDERER_OPENGL=1: D2GFX_Initialize gets the mode-5 row, and -opengl on the command line
+# D2_RENDERER_OPENGL=1: D2gfx::Init gets the mode-5 row, and -opengl on the command line
 # selects it (ApplicationMain), as in the Windows build with the same option. Without -opengl
 # the game renders through D2Uni (mode 2) on the Mac; Linux (cmake/linux-modern.cmake) opens
 # OpenGL by default instead.

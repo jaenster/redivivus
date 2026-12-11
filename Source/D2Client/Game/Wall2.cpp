@@ -245,13 +245,13 @@ void __fastcall WALL2_DrawDebugUnitDiamond(D2UnitStrc * pUnit) {
     int nScreenX = pUnit->uSideData.pClientSide.nLastClickX;
     int nScreenY = pUnit->uSideData.pClientSide.nLastClickY;
     D2Common::Drlg::Transform::CoordsMapToScreen(&nScreenX, &nScreenY);
-    D2gfx::D2GFX::D2GFX_DrawLine(nScreenX - UI::Path::DRAW_GetWorldOffsetX(), nScreenY - UI::Path::DRAW_GetWorldOffsetY(), nScreenX - UI::Path::DRAW_GetWorldOffsetX() + 0x10, nScreenY - UI::Path::DRAW_GetWorldOffsetY() + 8, 0xff, 0xff);
-    D2gfx::D2GFX::D2GFX_DrawLine(nScreenX - UI::Path::DRAW_GetWorldOffsetX(), nScreenY - UI::Path::DRAW_GetWorldOffsetY(), nScreenX - UI::Path::DRAW_GetWorldOffsetX() - 0x10, nScreenY - UI::Path::DRAW_GetWorldOffsetY() + 8, 0xff, 0xff);
-    D2gfx::D2GFX::D2GFX_DrawLine(nScreenX - UI::Path::DRAW_GetWorldOffsetX() - 0x10, nScreenY - UI::Path::DRAW_GetWorldOffsetY() + 8, nScreenX - UI::Path::DRAW_GetWorldOffsetX(), nScreenY - UI::Path::DRAW_GetWorldOffsetY() + 0x10, 0xff, 0xff);
-    D2gfx::D2GFX::D2GFX_DrawLine(nScreenX - UI::Path::DRAW_GetWorldOffsetX() + 0x10, nScreenY - UI::Path::DRAW_GetWorldOffsetY() + 8, nScreenX - UI::Path::DRAW_GetWorldOffsetX(), nScreenY - UI::Path::DRAW_GetWorldOffsetY() + 0x10, 0xff, 0xff);
+    D2gfx::D2GFX::DrawLine(nScreenX - UI::Path::DRAW_GetWorldOffsetX(), nScreenY - UI::Path::DRAW_GetWorldOffsetY(), nScreenX - UI::Path::DRAW_GetWorldOffsetX() + 0x10, nScreenY - UI::Path::DRAW_GetWorldOffsetY() + 8, 0xff, 0xff);
+    D2gfx::D2GFX::DrawLine(nScreenX - UI::Path::DRAW_GetWorldOffsetX(), nScreenY - UI::Path::DRAW_GetWorldOffsetY(), nScreenX - UI::Path::DRAW_GetWorldOffsetX() - 0x10, nScreenY - UI::Path::DRAW_GetWorldOffsetY() + 8, 0xff, 0xff);
+    D2gfx::D2GFX::DrawLine(nScreenX - UI::Path::DRAW_GetWorldOffsetX() - 0x10, nScreenY - UI::Path::DRAW_GetWorldOffsetY() + 8, nScreenX - UI::Path::DRAW_GetWorldOffsetX(), nScreenY - UI::Path::DRAW_GetWorldOffsetY() + 0x10, 0xff, 0xff);
+    D2gfx::D2GFX::DrawLine(nScreenX - UI::Path::DRAW_GetWorldOffsetX() + 0x10, nScreenY - UI::Path::DRAW_GetWorldOffsetY() + 8, nScreenX - UI::Path::DRAW_GetWorldOffsetX(), nScreenY - UI::Path::DRAW_GetWorldOffsetY() + 0x10, 0xff, 0xff);
     int nBoxX = D2Common::Units::GetScreenX(pUnit) - UI::Path::DRAW_GetWorldOffsetX();
     int nBoxY = D2Common::Units::GetScreenY(pUnit) - UI::Path::DRAW_GetWorldOffsetY();
-    D2gfx::D2GFX::D2GFX_DrawSolidRectEx(nBoxX, nBoxY, nBoxX + 4, nBoxY + 4, 0xff, DRAW_SOLID);
+    D2gfx::D2GFX::DrawSolidRectEx(nBoxX, nBoxY, nBoxX + 4, nBoxY + 4, 0xff, DRAW_SOLID);
 }
 
 // Client-side LOS check for world rendering. pOtherUnit arrives in ESI: its only caller, DRAW_WORLD_Unit at 004dc7b0, takes the unit in ECX and moves it to ESI at 004dc7c0, so Ghidra modelled it as a local and the reconstruction read it uninitialised.
@@ -343,10 +343,10 @@ void __fastcall DRAW_WORLD_Unit(D2UnitStrc * pUnit, uint32_t nGamma, uint32_t bF
       }
     }
 
-    const uint32_t bPerspective = D2gfx::D2GFX::D2GFX_IsPerspectiveActive();
+    const uint32_t bPerspective = D2gfx::D2GFX::IsPerspectiveActive();
     const int nPrecisionX = D2Common::Units::GetPrecisionX(pUnit);
     const int nPrecisionY = D2Common::Units::GetPrecisionY(pUnit);
-    if (bPerspective && !D2gfx::D2GFX::D2GFX_IsInPerspectiveBounds(nPrecisionX, nPrecisionY)) {
+    if (bPerspective && !D2gfx::D2GFX::IsInPerspectiveBounds(nPrecisionX, nPrecisionY)) {
       return;
     }
 
@@ -364,7 +364,7 @@ void __fastcall DRAW_WORLD_Unit(D2UnitStrc * pUnit, uint32_t nGamma, uint32_t bF
           bOrder = 1;
         }
       }
-      D2gfx::D2GFX::D2GFX_PerspecitveScalePosition(nPrecisionX, nPrecisionY, 0x60, &nX, &nScaledY, bOrder);
+      D2gfx::D2GFX::PerspecitveScalePosition(nPrecisionX, nPrecisionY, 0x60, &nX, &nScaledY, bOrder);
       nX += UI::Path::DRAW_GetWorldOffsetX();
       nScaledY += UI::Path::DRAW_GetWorldOffsetY();
       nY = nScaledY;
@@ -411,7 +411,7 @@ void __fastcall DRAW_WORLD_Unit(D2UnitStrc * pUnit, uint32_t nGamma, uint32_t bF
     }
 
     if (bPerspective) {
-      D2gfx::D2GFX::D2GFX_SetDefaultPerspectiveFactor();
+      D2gfx::D2GFX::SetDefaultPerspectiveFactor();
     }
 }
 
@@ -1230,7 +1230,7 @@ void __fastcall WALL2_BuildSceneDrawList(D2GameViewStrc * pGameView, uint32_t nT
     D2Wall2DrawContextStrc sContext;
     sContext.pGameView = pGameView;
     sContext.nTickCount = nTickCount;
-    if (D2gfx::D2GFX::D2GFX_IsPerspectiveActive()) {
+    if (D2gfx::D2GFX::IsPerspectiveActive()) {
       SetRect(&sContext.rcCull, pGameView->nCenterX - 0x30, pGameView->nCenterY - 0x30, pGameView->pView.right - pGameView->pView.left + pGameView->nCenterX + 0x30, pGameView->pView.bottom - pGameView->pView.top + pGameView->nCenterY);
     } else {
       SetRect(&sContext.rcCull, pGameView->nCenterX, pGameView->nCenterY, pGameView->pView.right - pGameView->pView.left + pGameView->nCenterX, pGameView->pView.bottom - pGameView->pView.top + pGameView->nCenterY);

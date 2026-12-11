@@ -121,7 +121,7 @@ struct Smack {
 
 // Functions
 namespace D2Gdi { namespace Renderer { namespace Windowed {
-BOOL __fastcall CreateWindow(HWND hWnd, int nResolutionMode);
+BOOL __fastcall RendererCreateWindow(HWND hWnd, int nResolutionMode);
 }}} // namespace D2Gdi::Renderer::Windowed
 
 // Globals

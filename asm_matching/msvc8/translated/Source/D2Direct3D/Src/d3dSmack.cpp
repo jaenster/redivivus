@@ -80,7 +80,7 @@ static uint8_t * pSmackerDecodeBuffer = 0; D2_STATIC_GUARD(pSmackerDecodeBuffer,
 namespace D2Direct3D { namespace Renderer {
 
 // Initializes Smacker video subsystem. Allocates 64KB decode buffer at pSmackerDecodeBuffer, clears it to zero. Sets 4 corner vertex colors to 0xFFFFFFFF (white with full alpha) at offsets 0x00989760, 0x00989780, 0x009897a0, 0x009897c0.
-void __stdcall RENDERER_D3D_InitSmackerVertexBuffer() {
+void __stdcall InitSmackerVertexBuffer() {
     gaD3DSmackerVertices[0].dwDiffuse = -1;
     gaD3DSmackerVertices[1].dwDiffuse = -1;
     gaD3DSmackerVertices[2].dwDiffuse = -1;
@@ -89,9 +89,9 @@ void __stdcall RENDERER_D3D_InitSmackerVertexBuffer() {
     memset(pSmackerDecodeBuffer, 0, 0x10000);
 }
 
-int __fastcall RENDERER_D3D_CreateSmackerSurfaces(int nParam) {
+int __fastcall CreateSmackerSurfaces(int nParam) {
     for (int i = 0; i < 2; ++i) {
-      RENDERER_D3D_CreateSystemMemoryTexture(&gpD3DSmackerSystemSurface0[i], &gpD3DSmackerSystemTexture0[i], 256, 64);
+      CreateSystemMemoryTexture(&gpD3DSmackerSystemSurface0[i], &gpD3DSmackerSystemTexture0[i], 256, 64);
       if (!gpD3DSmackerSystemSurface0[i]) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4a);
         exit(-1);
@@ -101,7 +101,7 @@ int __fastcall RENDERER_D3D_CreateSmackerSurfaces(int nParam) {
         exit(-1);
       }
 
-      const BOOL bSurfaceCreated = RENDERER_D3D_CreateSurfaceWithTexture(&gpD3DSmackerVideoSurface0[i], (void**)&gpD3DSmackerVideoTexture0[i], 256, 64);
+      const BOOL bSurfaceCreated = CreateSurfaceWithTexture(&gpD3DSmackerVideoSurface0[i], (void**)&gpD3DSmackerVideoTexture0[i], 256, 64);
       if (!gpD3DSmackerVideoSurface0[i]) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4e);
         exit(-1);
@@ -119,7 +119,7 @@ int __fastcall RENDERER_D3D_CreateSmackerSurfaces(int nParam) {
     return nParam + 0x10000;
 }
 
-void __stdcall RENDERER_D3D_ReleaseSmackerBuffer() {
+void __stdcall ReleaseSmackerBuffer() {
     if (!pSmackerDecodeBuffer) {
       return;
     }
@@ -128,7 +128,7 @@ void __stdcall RENDERER_D3D_ReleaseSmackerBuffer() {
     pSmackerDecodeBuffer = 0;
 }
 
-void __stdcall RENDERER_D3D_ReleaseSmackerSurfaces() {
+void __stdcall ReleaseSmackerSurfaces() {
     IDirectDrawSurface7* pSmackerVideoSurface;
     IDirectDrawSurface7* pSmackerSystemSurface;
     IDirect3DTexture2* pSmackerVideoTexture;
@@ -172,13 +172,13 @@ void __fastcall CloseSmacker(D2SmackerContextStrc * pContext) {
     pContext->hSmack = 0;
 }
 
-void __stdcall RENDERER_D3D_ResetSmackerSurfaces() {
+void __stdcall ResetSmackerSurfaces() {
     if (!gpD3DSmackerSystemSurface0[0]) {
       return;
     }
     if (gnD3DTextureCapFlags & Fog::BitBuffer::gadwBitMasks[10]) {
-      RENDERER_D3D_CopySurfacePixels(gpD3DSmackerVideoSurface0[0], gpD3DSmackerSystemSurface0[0], 0x40);
-      RENDERER_D3D_CopySurfacePixels(gpD3DSmackerVideoSurface0[1], gpD3DSmackerSystemSurface0[1], 0x40);
+      CopySurfacePixels(gpD3DSmackerVideoSurface0[0], gpD3DSmackerSystemSurface0[0], 0x40);
+      CopySurfacePixels(gpD3DSmackerVideoSurface0[1], gpD3DSmackerSystemSurface0[1], 0x40);
       return;
     }
 
@@ -187,12 +187,12 @@ void __stdcall RENDERER_D3D_ResetSmackerSurfaces() {
 }
 
 // Blits decoded Smacker video frame to screen. Renders two textured quads: top 256x256 section uses first texture pair (gpD3DSmackerVideoTexture0), bottom section (256 to nHeight) uses second pair (gpD3DSmackerVideoTexture1). Texture V coordinate for bottom quad calculated as (nHeight-256)/256 for proper scaling. Sets blend mode 1, enables lighting and texture stage 0 before rendering.
-static void __stdcall RENDERER_D3D_BlitSmackerFrame(D2SmackerContextStrc * pSurface, int nWidth, int nHeight) {
+static void __stdcall BlitSmackerFrame(D2SmackerContextStrc * pSurface, int nWidth, int nHeight) {
     const int nTop = pSurface->nY - nHeight;
     const int nBottom = pSurface->nY;
-    RENDERER_D3D_SetBlendMode(1);
+    SetBlendMode2(1);
     SetBlendMode(1);
-    RENDERER_D3D_SetTextureFilterMode(1);
+    SetTextureFilterMode(1);
 
     int nLeft = pSurface->nX;
     int nRight = nLeft + 256;
@@ -254,7 +254,7 @@ static void __stdcall RENDERER_D3D_BlitSmackerFrame(D2SmackerContextStrc * pSurf
     g_pD3DDevice->DrawPrimitive(6, 0x1c4, gaD3DSmackerVertices, 4, 0x1c);
 }
 
-static void __fastcall RENDERER_D3D_CopySmackerRowWithAlpha(uint16_t * pSrc, int, uint8_t * pDest, int nPitch) {
+static void __fastcall CopySmackerRowWithAlpha(uint16_t * pSrc, int, uint8_t * pDest, int nPitch) {
     for (int nRow = 0; nRow < 0x40; nRow++) {
       uint16_t* pSrcPixel = pSrc;
       uint16_t* pDestPixel = (uint16_t*)pDest;
@@ -267,7 +267,7 @@ static void __fastcall RENDERER_D3D_CopySmackerRowWithAlpha(uint16_t * pSrc, int
     }
 }
 
-void __stdcall RENDERER_D3D_PresentSmackerFrame() {
+void __stdcall PresentSmackerFrame() {
     DDSURFACEDESC2 dwSurfDescSize;
     dwSurfDescSize.dwSize = sizeof(dwSurfDescSize);
     memset(&dwSurfDescSize.dwFlags, 0, sizeof(dwSurfDescSize) - sizeof(dwSurfDescSize.dwSize));
@@ -277,13 +277,13 @@ void __stdcall RENDERER_D3D_PresentSmackerFrame() {
 
     DWORD dwHResult = gpD3DSmackerSystemSurface0[0]->Lock(nullptr, &dwSurfDescSize, 0x21, nullptr);
     if (dwHResult) {
-      DIRECTD3D_LogError("Failed to lock memory surface", dwHResult);
+      DirectD3DLogError("Failed to lock memory surface", dwHResult);
     }
 
-    RENDERER_D3D_CopySmackerRowWithAlpha((uint16_t*)pSmackerDecodeBuffer, 0, (uint8_t*)dwSurfDescSize.lpSurface, dwSurfDescSize.lPitch);
+    CopySmackerRowWithAlpha((uint16_t*)pSmackerDecodeBuffer, 0, (uint8_t*)dwSurfDescSize.lpSurface, dwSurfDescSize.lPitch);
     dwHResult = gpD3DSmackerSystemSurface0[0]->Unlock(nullptr);
     if (dwHResult) {
-      DIRECTD3D_LogError("Failed to unlock memory surface", dwHResult);
+      DirectD3DLogError("Failed to unlock memory surface", dwHResult);
     }
     if (!gpD3DSmackerSystemSurface0[1]) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1db);
@@ -292,16 +292,16 @@ void __stdcall RENDERER_D3D_PresentSmackerFrame() {
 
     dwHResult = gpD3DSmackerSystemSurface0[1]->Lock(nullptr, &dwSurfDescSize, 0x21, nullptr);
     if (dwHResult) {
-      DIRECTD3D_LogError("Failed to lock memory surface", dwHResult);
+      DirectD3DLogError("Failed to lock memory surface", dwHResult);
     }
 
-    RENDERER_D3D_CopySmackerRowWithAlpha((uint16_t*)(pSmackerDecodeBuffer + 0x200), 0, (uint8_t*)dwSurfDescSize.lpSurface, dwSurfDescSize.lPitch);
+    CopySmackerRowWithAlpha((uint16_t*)(pSmackerDecodeBuffer + 0x200), 0, (uint8_t*)dwSurfDescSize.lpSurface, dwSurfDescSize.lPitch);
     dwHResult = gpD3DSmackerSystemSurface0[1]->Unlock(nullptr);
     if (!dwHResult) {
       return;
     }
 
-    DIRECTD3D_LogError("Failed to unlock memory surface", dwHResult);
+    DirectD3DLogError("Failed to unlock memory surface", dwHResult);
 }
 
 void __fastcall DecodeSmacker(char * szSmacker, D2SmackerContextStrc * pBuffer, int nVersion) {
@@ -312,8 +312,8 @@ void __fastcall DecodeSmacker(char * szSmacker, D2SmackerContextStrc * pBuffer, 
       }
 
       memset(pSmackerDecodeBuffer, 0, 0x10000);
-      RENDERER_D3D_PresentSmackerFrame();
-      RENDERER_D3D_ResetSmackerSurfaces();
+      PresentSmackerFrame();
+      ResetSmackerSurfaces();
     }
 
     pBuffer->eMode = (char)nVersion;
@@ -358,8 +358,8 @@ void __fastcall DecodeSmacker(char * szSmacker, D2SmackerContextStrc * pBuffer, 
         }
 
         if (!gnRenderState) {
-          RENDERER_D3D_PresentSmackerFrame();
-          RENDERER_D3D_ResetSmackerSurfaces();
+          PresentSmackerFrame();
+          ResetSmackerSurfaces();
         }
         return;
       }
@@ -388,7 +388,7 @@ void __fastcall PlayerSmacker(D2SmackerContextStrc * pContext) {
           }
 
           SmackDoFrame(pSmackHandle);
-          RENDERER_D3D_PresentSmackerFrame();
+          PresentSmackerFrame();
           if (pSmackHandle->FrameNum == pSmackHandle->Frames) {
             Renderer::CloseSmacker(pContext);
           } else {
@@ -399,18 +399,18 @@ void __fastcall PlayerSmacker(D2SmackerContextStrc * pContext) {
             return;
           }
 
-          RENDERER_D3D_ResetSmackerSurfaces();
+          ResetSmackerSurfaces();
         }
 
         if (!gnRenderState) {
-          RENDERER_D3D_BlitSmackerFrame(pContext, pSmackHandle->Width, pSmackHandle->Height);
+          BlitSmackerFrame(pContext, pSmackHandle->Width, pSmackHandle->Height);
         }
         break;
       }
 
       case 'p':
         if (!gnRenderState) {
-          RENDERER_D3D_BlitSmackerFrame(pContext, 468, 60);
+          BlitSmackerFrame(pContext, 468, 60);
         }
         break;
     }

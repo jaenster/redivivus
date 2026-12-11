@@ -50,22 +50,22 @@ namespace D2Glide::glSubtileCache {
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Glide)
 // Initializes Glide subtile cache with LRU eviction policy. Allocates node array (0x14 bytes per entry). Halts with error 0x2a if allocation fails.
 // @sourcefile .\Src\glSubtileCache.cpp
-int __fastcall GLSUBTILE_Initialize(struct GlSubtileCacheStrc * pCache, int nVramStart, int nVramEnd, uint32_t dwSubtileSize);
+int __fastcall Init(struct GlSubtileCacheStrc * pCache, int nVramStart, int nVramEnd, uint32_t dwSubtileSize);
 // Removes and returns the head node from active LRU list (least-recently-used).
-struct GlSubtileCacheNodeStrc * __fastcall GLSUBTILE_RemoveNodeFromHead(struct GlSubtileCacheNodeStrc * dwParam, struct GlSubtileCacheStrc * pCache);
+struct GlSubtileCacheNodeStrc * __fastcall RemoveNodeFromHead(struct GlSubtileCacheNodeStrc * dwParam, struct GlSubtileCacheStrc * pCache);
 // Promotes a subtile cache node to most-recently-used position (active list tail).
-void __fastcall GLSUBTILE_PromoteNodeToMRU(struct GlSubtileCacheStrc * pCache, int nNodeIndex1Based);
-// Removes the subtile-cache node at 0-based nNodeIndex (GLSUBTILE_RemoveNodeByIndex), clears its
+void __fastcall PromoteNodeToMRU(struct GlSubtileCacheStrc * pCache, int nNodeIndex1Based);
+// Removes the subtile-cache node at 0-based nNodeIndex (sRemoveNodeByIndex), clears its
 // subtile's nTextureCacheIndex (word [pSubTile+4]) and detaches it when one is attached, then appends the
 // node to the free list and decrements nUsedCount. No-op when the cache is empty.
-// Provenance: 1.14d asm 0050f1b0; its caller GLBLOCKS_ReleaseTileTextures passes MOVSX EDX,(index-1) at
+// Provenance: 1.14d asm 0050f1b0; its caller ReleaseTileTextures passes MOVSX EDX,(index-1) at
 // 0050fcf0 and ignores EAX.
-void __fastcall GLSUBTILE_InvalidateByIndex(struct GlSubtileCacheStrc * pCache, int nNodeIndex);
+void __fastcall InvalidateByIndex(struct GlSubtileCacheStrc * pCache, int nNodeIndex);
 // Destroys subtile cache by clearing all entries and freeing node array memory.
 // @sourcefile .\Src\glSubtileCache.cpp
-void __fastcall GLSUBTILE_Destroy(struct GlSubtileCacheStrc * pCacheData, int pCache);
+void __fastcall Destroy(struct GlSubtileCacheStrc * pCacheData, int pCache);
 // Ensures cache has free capacity by allocating a node. If cache is full, evicts LRU entry first.
-int __fastcall GLSUBTILE_EnsureCapacity(struct GlSubtileCacheStrc * pCache);
+int __fastcall EnsureCapacity(struct GlSubtileCacheStrc * pCache);
 #endif // D2_MODULE_D2Glide
 // 3 internal functions (defined in .cpp)
 

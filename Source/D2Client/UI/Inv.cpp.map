@@ -395,7 +395,7 @@
         "ITEM_GetItemsTxt_nWidthAndHeight",
         "ITEM_GetSocketsCount",
         "memset",
-        "D2GFX_DrawImage",
+        "DrawImage",
         "GetCarriedItem",
         "DrawItemGfx",
         "INVENTORY_GetNextItem"
@@ -1851,7 +1851,7 @@
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
         "INV_HandleHighResDropClick",
-        "D2GFX_GetResolutionMode",
+        "GetResolutionMode",
         "PANEL_CalculateBeltSlotIndex",
         "DRAW_GetTypeOfBorder",
         "GetItemType",
@@ -2597,7 +2597,7 @@
         "SStrPrintf",
         "win2Unicode",
         "DRAW_text",
-        "D2GFX_DrawImage"
+        "DrawImage"
       ],
       "usedTypes": [
         "D2GfxDataStrc",
@@ -2633,7 +2633,7 @@
         "INVENTORY_GetHandItem",
         "ITEM_SetItemOnHand",
         "memset",
-        "D2GFX_DrawImage",
+        "DrawImage",
         "GetInteractedUnitGuid",
         "UNITS_FindClientSideUnit",
         "DRAW_UI_InventoryContent",
@@ -4385,7 +4385,7 @@
         "INV_DrawHirelingEmptySlots",
         "memset",
         "INVENTORY_GetItemByGridOffset",
-        "D2GFX_DrawImage",
+        "DrawImage",
         "INVENTORY_GetWeaponHandedness"
       ],
       "usedTypes": [
@@ -4700,7 +4700,7 @@
         "GetUIFlag",
         "ARCHIVE_LoadOverlayImageUsedInGame",
         "memset",
-        "D2GFX_DrawImage",
+        "DrawImage",
         "SetAndReturnLastFont",
         "DRAW_text"
       ],
@@ -5223,7 +5223,7 @@
         "DRAW_UI_INVENTORY_Gold",
         "memset",
         "CLIENT_CheckExpansion",
-        "D2GFX_DrawImage",
+        "DrawImage",
         "GetPlayerUnit_UI",
         "GetStashGoldLimit",
         "CONTAINER_InitializeBuffer",
@@ -5248,7 +5248,7 @@
         "D2CheckExpansionGame",
         "INVENTORY_GetItemByGridOffset",
         "INVENTORY_GetWeaponHandedness",
-        "D2GFX_DrawShiftedImage",
+        "DrawShiftedImage",
         "GetPlayerRosterName",
         "win2Unicode",
         "TRADE_GetTradeWindowPtr",
@@ -5947,7 +5947,7 @@
         "UNITS_FindClientSideUnit",
         "InitializeiInventoryPages",
         "memset",
-        "D2GFX_DrawImage",
+        "DrawImage",
         "GetBuySellBtnDC6",
         "INV_DrawHirelingName",
         "INV_DrawHirelingStatLabels",

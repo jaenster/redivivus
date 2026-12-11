@@ -22,7 +22,7 @@ namespace D2Glide { namespace glTextureCache {
 
 // Initializes Glide texture cache with LRU eviction policy. Allocates node array (0x1C bytes per entry), sets up active/free lists, and constrains capacity to 2MB in debug builds.
 // @sourcefile .\Src\glTextureCache.cpp
-int __fastcall GLTEXCACHE_Initialize(GlTextureCacheStrc * pCache, int nVramStart, int nVramEnd, uint32_t dwTextureSize) {
+int __fastcall GlTexCacheInit(GlTextureCacheStrc * pCache, int nVramStart, int nVramEnd, uint32_t dwTextureSize) {
     const int nEntryCount = (uint32_t)(nVramEnd - nVramStart) / dwTextureSize;
     pCache->dwEntrySize = dwTextureSize;
     pCache->nMaxEntries = nEntryCount;
@@ -71,7 +71,7 @@ int __fastcall GLTEXCACHE_Initialize(GlTextureCacheStrc * pCache, int nVramStart
 }
 
 // Appends texture cache node to tail of active LRU list (most-recently-used position). Creates list if empty, otherwise links to existing tail.
-static void GLTEXCACHE_AppendNodeToTail(GlTextureCacheStrc * pCache, GlTextureCacheNodeStrc * pNode) {
+static void sGlTexCacheAppendNodeToTail(GlTextureCacheStrc * pCache, GlTextureCacheNodeStrc * pNode) {
     if (!pCache->pActiveHead) {
       pCache->pActiveHead = pNode;
     } else {
@@ -135,7 +135,7 @@ static GlTextureCacheNodeStrc * GLTEXCACHE_PopFreeHead(GlTextureCacheStrc * pCac
 }
 
 // Removes a texture cache node from the active LRU list by index. Returns pointer to removed node, or NULL if active list empty. Handles head, tail, and middle removal cases.
-GlTextureCacheNodeStrc * __fastcall GLTEXCACHE_RemoveNodeByIndex(GlTextureCacheStrc * pCache, int nNodeIndex) {
+GlTextureCacheNodeStrc * __fastcall GlTexCacheRemoveNodeByIndex(GlTextureCacheStrc * pCache, int nNodeIndex) {
     GlTextureCacheNodeStrc* pHead = pCache->pActiveHead;
     if (!pHead) {
       return nullptr;
@@ -170,7 +170,7 @@ GlTextureCacheNodeStrc * __fastcall GLTEXCACHE_RemoveNodeByIndex(GlTextureCacheS
 }
 
 // Allocates node from free list and moves to active list tail (MRU position). Returns 1-based node index on success, 0 if cache full. Halts with error 0xc1 if free list unexpectedly empty.
-static int GLTEXCACHE_AllocateNode(GlTextureCacheStrc * pCache) {
+static int sGlTexCacheAllocNode(GlTextureCacheStrc * pCache) {
     if (pCache->nUsedCount == pCache->nMaxEntries) {
       return 0;
     }
@@ -209,7 +209,7 @@ static int GLTEXCACHE_AllocateNode(GlTextureCacheStrc * pCache) {
 }
 
 // Promotes a texture cache node to most-recently-used position (active list tail). Validates index range and ensures cache has multiple entries before relinking.
-void __fastcall GLTEXCACHE_PromoteNodeToMRU(GlTextureCacheStrc * pCache, int nNodeIndex1Based) {
+void __fastcall GlTexCachePromoteNodeToMRU(GlTextureCacheStrc * pCache, int nNodeIndex1Based) {
     GlTextureCacheNodeStrc* pNode;
     if ((int)pCache->nUsedCount <= 1) {
       return;
@@ -226,14 +226,14 @@ void __fastcall GLTEXCACHE_PromoteNodeToMRU(GlTextureCacheStrc * pCache, int nNo
         exit(-1);
       }
 
-      pNode = GLTEXCACHE_RemoveNodeByIndex(pCache, nNodeIndex1Based - 1);
-      GLTEXCACHE_AppendNodeToTail(pCache, pNode);
+      pNode = GlTexCacheRemoveNodeByIndex(pCache, nNodeIndex1Based - 1);
+      sGlTexCacheAppendNodeToTail(pCache, pNode);
       return;
     }
 }
 
 // Evicts least recently used texture from cache by removing head of active list. Clears hash table entry and moves node to free list tail.
-void __fastcall GLTEXCACHE_EvictLRU(GlTextureCacheStrc * pCache) {
+void __fastcall GlTexCacheEvictLRU(GlTextureCacheStrc * pCache) {
     if (!pCache->nUsedCount) {
       return;
     }
@@ -274,12 +274,12 @@ void __fastcall GLTEXCACHE_EvictLRU(GlTextureCacheStrc * pCache) {
 
 // Destroys texture cache by evicting all active entries and freeing node array memory.
 // @sourcefile .\Src\glTextureCache.cpp
-void __fastcall GLTEXCACHE_Destroy(GlTextureCacheStrc * pCacheData, GlTextureCacheStrc * pCache) {
+void __fastcall GlTexCacheDestroy(GlTextureCacheStrc * pCacheData, GlTextureCacheStrc * pCache) {
     uint32_t nUsedCount;
     if (pCache) {
       nUsedCount = pCacheData->nUsedCount;
       while (nUsedCount) {
-        GLTEXCACHE_EvictLRU(pCacheData);
+        GlTexCacheEvictLRU(pCacheData);
         nUsedCount = pCacheData->nUsedCount;
       }
     }
@@ -292,10 +292,10 @@ void __fastcall GLTEXCACHE_Destroy(GlTextureCacheStrc * pCacheData, GlTextureCac
 }
 
 // Ensures cache has free capacity by allocating a node. If cache is full, evicts LRU entry first.
-int __fastcall GLTEXCACHE_EnsureCapacity(GlTextureCacheStrc * pCache) {
+int __fastcall GlTexCacheEnsureCapacity(GlTextureCacheStrc * pCache) {
     GlTextureCacheNodeStrc* pEvictNode;
     GlTextureCacheNodeStrc* pNextNode;
-    int nAllocResult = GLTEXCACHE_AllocateNode(pCache);
+    int nAllocResult = sGlTexCacheAllocNode(pCache);
     while (!nAllocResult) {
       if (pCache->nUsedCount) {
         pEvictNode = pCache->pActiveHead;
@@ -329,7 +329,7 @@ int __fastcall GLTEXCACHE_EnsureCapacity(GlTextureCacheStrc * pCache) {
         pCache->nUsedCount--;
       }
 
-      nAllocResult = GLTEXCACHE_AllocateNode(pCache);
+      nAllocResult = sGlTexCacheAllocNode(pCache);
     }
 
     return nAllocResult;

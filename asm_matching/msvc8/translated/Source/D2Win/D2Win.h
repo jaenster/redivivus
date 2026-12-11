@@ -312,7 +312,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct DC6Block {
 struct FORMS_AnimFrameStrc {
     /* 0x00 */ struct DC6 * * ppBaseImage; // Address of a struct DC6* global (so the table sees the image once it loads). Semantically struct DC6**, but declared void* because the initializer emitter renders a double-pointer slot as (struct DC6*)&global - a hard 'cannot convert struct DC6* to struct DC6**'. Readers cast explicitly: D2WinAnimImage::Draw 005005b0, DrawAnim 005003a0.
     /* 0x04 */ struct DC6 * * ppOverlayImage; // Second image drawn over the base, 0 when unused. void* for the same emitter reason as ppBaseImage.
-    /* 0x08 */ int32_t nDrawMode; // DRAWMODE passed to D2GFX_DrawImage for the overlay (row[2])
+    /* 0x08 */ int32_t nDrawMode; // DRAWMODE passed to DrawImage for the overlay (row[2])
     /* 0x0C */ int32_t nFrameDelay; // Frame interval scale: (row[3] * 1000) / 25 milliseconds
 };
 #endif // D2_DEFINED_FORMS_AnimFrameStrc
@@ -342,11 +342,11 @@ BOOL __stdcall D2GFX_ShutdownSpriteCacheAndWindow();
 // UIMENU_PlayIntroAndReturnToMainScreen, ExitGamePlayCutScene) and it mirrors
 // SetResolutionModeWithEndCutScene @004f9060, which takes the mode as a parameter.
 // 004f5d60 is the driver dispatch through RENDERER_CurrentRenderedFunctions->nfpBeginCutScene
-// (D2GFX_BeginCutScene).
+// (BeginCutScene).
 DWORD __stdcall BeginCutSceneAtResolutionMode0();
 void __stdcall SetResolutionModeWithEndCutScene(int32_t nResolutionMode);
 BOOL __stdcall D2GFX_SetVideoMode(int32_t nResolutionMode);
-// @wasnamed D2GFX_ClearCaches - one name on two different functions.
+// @wasnamed ClearCaches - one name on two different functions.
 // @evidence Body is one instruction: JMP 0x004f5d50. Thunk sharing its target's name.
 void __stdcall thunk_D2GFX_ClearCaches();
 }} // namespace D2Win::D2GFX

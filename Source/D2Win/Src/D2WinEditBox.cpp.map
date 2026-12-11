@@ -825,7 +825,7 @@
         "memset",
         "strncpy",
         "TEXT_CalcTextDimensions",
-        "D2GFX_DrawSolidRectEx"
+        "DrawSolidRectEx"
       ],
       "usedTypes": [
         "D2ControlMsg",
@@ -929,7 +929,7 @@
         "PushFlag0x8",
         "CONTAINER_InitializeBuffer",
         "memset",
-        "D2GFX_DrawImage",
+        "DrawImage",
         "SetAndReturnLastFont",
         "strncpy",
         "strlen",

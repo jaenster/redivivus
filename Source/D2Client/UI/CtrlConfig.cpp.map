@@ -689,7 +689,7 @@
         "UI_GetConfigControlTextColor",
         "CMD_GetKeyNameForCommand",
         "memset",
-        "D2GFX_DrawImage",
+        "DrawImage",
         "GetTickCount",
         "DRAW_text0"
       ],

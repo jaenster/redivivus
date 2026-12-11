@@ -4,7 +4,7 @@
   "file": "Source/D2Direct3D/Src/d3dVertex.cpp",
   "functions": [
     {
-      "name": "RENDERER_D3D_InitLightingTable",
+      "name": "InitLightingTable",
       "address": "006b96c0",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Direct3D::Renderer::Direct3D",
       "calledFunctions": [
-        "RENDERER_D3D_InitLightingTable"
+        "InitLightingTable"
       ],
       "usedTypes": [
         "uint8_t"
@@ -51,7 +51,7 @@
       ]
     },
     {
-      "name": "RENDERER_D3D_ApplyShadowTextureCoords",
+      "name": "ApplyShadowTextureCoords",
       "address": "006b9730",
       "lines": [
         {
@@ -61,7 +61,7 @@
       ],
       "namespace": "D2Direct3D::Renderer::Direct3D",
       "calledFunctions": [
-        "RENDERER_D3D_ApplyShadowTextureCoords"
+        "ApplyShadowTextureCoords"
       ],
       "usedTypes": [
         "D2D3DVertexStrc",
@@ -84,7 +84,7 @@
       ]
     },
     {
-      "name": "RENDERER_D3D_SetTextureStageColor",
+      "name": "SetTextureStageColor",
       "address": "006b9780",
       "lines": [
         {
@@ -94,7 +94,7 @@
       ],
       "namespace": "D2Direct3D::Renderer::Direct3D",
       "calledFunctions": [
-        "RENDERER_D3D_SetTextureStageColor"
+        "SetTextureStageColor"
       ],
       "usedTypes": [
         "D2D3DVertexStrc",

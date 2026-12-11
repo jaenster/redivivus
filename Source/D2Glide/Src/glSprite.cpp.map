@@ -4,7 +4,7 @@
   "file": "Source/D2Glide/Src/glSprite.cpp",
   "functions": [
     {
-      "name": "RENDERER_GLIDE_FreeSpriteBuffers",
+      "name": "FreeSpriteBuffers",
       "address": "0050a0c0",
       "lines": [
         {
@@ -14,13 +14,13 @@
       ],
       "namespace": "D2Glide::Renderer::Glide",
       "calledFunctions": [
-        "RENDERER_GLIDE_FreeSpriteBuffers",
+        "FreeSpriteBuffers",
         "FreeClientMemory"
       ],
       "dh": "0a9512b4"
     },
     {
-      "name": "GLIDE_PixelDataFreeCallback_ClearCacheNodes",
+      "name": "PixelDataFreeCallbackClearCacheNodes",
       "address": "0050a110",
       "lines": [
         {
@@ -30,7 +30,7 @@
       ],
       "namespace": "D2Glide::Renderer::Glide",
       "calledFunctions": [
-        "GLIDE_PixelDataFreeCallback_ClearCacheNodes"
+        "PixelDataFreeCallbackClearCacheNodes"
       ],
       "dh": "7ea1ea29",
       "paramStorage": [
@@ -62,7 +62,7 @@
       ]
     },
     {
-      "name": "Unreferenced_0050a220",
+      "name": "CalcLodLog2",
       "address": "0050a220",
       "lines": [
         {
@@ -72,7 +72,7 @@
       ],
       "namespace": "D2Glide::Renderer::Glide",
       "calledFunctions": [
-        "Unreferenced_0050a220"
+        "CalcLodLog2"
       ],
       "usedTypes": [
         "int32_t"
@@ -86,7 +86,7 @@
       ]
     },
     {
-      "name": "RENDERER_GLIDE_GetSpriteMetadata",
+      "name": "sGetSpriteMetadata",
       "address": "0050a260",
       "lines": [
         {
@@ -96,7 +96,7 @@
       ],
       "namespace": "D2Glide::Renderer::Glide",
       "calledFunctions": [
-        "RENDERER_GLIDE_GetSpriteMetadata",
+        "sGetSpriteMetadata",
         "GetOrLoadSprite",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -124,7 +124,7 @@
       ]
     },
     {
-      "name": "RENDERER_GLIDE_CalculateTextureSize",
+      "name": "sCalcTextureSize",
       "address": "0050a2d0",
       "lines": [
         {
@@ -134,8 +134,8 @@
       ],
       "namespace": "D2Glide::Renderer::Glide",
       "calledFunctions": [
-        "RENDERER_GLIDE_CalculateTextureSize",
-        "RENDERER_GLIDE_IsPerspectiveEnabled"
+        "sCalcTextureSize",
+        "IsPerspectiveEnabled"
       ],
       "usedTypes": [
         "GlideTexInfoStrc",
@@ -150,7 +150,7 @@
       ]
     },
     {
-      "name": "RENDERER_GLIDE_UploadTextureToCache",
+      "name": "sUploadTextureToCache",
       "address": "0050a450",
       "lines": [
         {
@@ -160,11 +160,11 @@
       ],
       "namespace": "D2Glide::Renderer::Glide",
       "calledFunctions": [
-        "RENDERER_GLIDE_UploadTextureToCache",
+        "sUploadTextureToCache",
         "GetDC6BlockPixelData",
-        "GLTEXCACHE_PromoteNodeToMRU",
-        "RENDERER_GLIDE_SetTextureMode",
-        "GLTEXCACHE_EnsureCapacity",
+        "GlTexCachePromoteNodeToMRU",
+        "SetTextureMode",
+        "GlTexCacheEnsureCapacity",
         "memset",
         "DrawCelFrame",
         "GetInstructionPointer",
@@ -198,7 +198,7 @@
       ]
     },
     {
-      "name": "RENDERER_GLIDE_DrawShadowQuad",
+      "name": "sDrawShadowQuad",
       "address": "0050a7b0",
       "lines": [
         {
@@ -208,8 +208,8 @@
       ],
       "namespace": "D2Glide::Renderer::Glide",
       "calledFunctions": [
-        "RENDERER_GLIDE_DrawShadowQuad",
-        "RENDERER_GLIDE_IsPerspectiveEnabled"
+        "sDrawShadowQuad",
+        "IsPerspectiveEnabled"
       ],
       "usedTypes": [
         "GlideTexInfoStrc",
@@ -232,7 +232,7 @@
       ]
     },
     {
-      "name": "RENDERER_GLIDE_DrawPalettedQuad",
+      "name": "sDrawPalettedQuad",
       "address": "0050a9a0",
       "lines": [
         {
@@ -242,11 +242,11 @@
       ],
       "namespace": "D2Glide::Renderer::Glide",
       "calledFunctions": [
-        "RENDERER_GLIDE_DrawPalettedQuad",
-        "RENDERER_GLIDE_SetColorCombine",
-        "RENDERER_GLIDE_SetTextureFiltering",
-        "RENDERER_GLIDE_ApplyColorLighting",
-        "RENDERER_GLIDE_IsPerspectiveEnabled"
+        "sDrawPalettedQuad",
+        "SetColorCombine",
+        "SetTextureFiltering",
+        "ApplyColorLighting",
+        "IsPerspectiveEnabled"
       ],
       "usedTypes": [
         "GlideTexInfoStrc",
@@ -283,7 +283,7 @@
       ]
     },
     {
-      "name": "RENDERER_GLIDE_SetDrawMode",
+      "name": "sSetDrawMode",
       "address": "0050abf0",
       "lines": [
         {
@@ -293,8 +293,8 @@
       ],
       "namespace": "D2Glide::Renderer::Glide",
       "calledFunctions": [
-        "RENDERER_GLIDE_SetDrawMode",
-        "RENDERER_GLIDE_SetAlphaBlendMode"
+        "sSetDrawMode",
+        "SetAlphaBlendMode"
       ],
       "usedTypes": [
         "int32_t"
@@ -348,15 +348,15 @@
       "namespace": "D2Glide::Renderer::Glide",
       "calledFunctions": [
         "DrawPerspectiveImage",
-        "RENDERER_GLIDE_GetSpriteMetadata",
-        "RENDERER_GLIDE_CalculateTextureSize",
-        "RENDERER_GLIDE_IsPerspectiveEnabled",
+        "sGetSpriteMetadata",
+        "sCalcTextureSize",
+        "IsPerspectiveEnabled",
         "AdjustPerspectivePosition",
-        "RENDERER_GLIDE_UploadTextureToCache",
-        "RENDERER_GLIDE_SetDrawMode",
-        "RENDERER_GLIDE_SetColorCombine",
-        "RENDERER_GLIDE_SetTextureFiltering",
-        "RENDERER_GLIDE_ApplyColorLighting"
+        "sUploadTextureToCache",
+        "sSetDrawMode",
+        "SetColorCombine",
+        "SetTextureFiltering",
+        "ApplyColorLighting"
       ],
       "usedTypes": [
         "D2GfxDataStrc",
@@ -407,11 +407,11 @@
       "namespace": "D2Glide::Renderer::Glide",
       "calledFunctions": [
         "DrawImage",
-        "RENDERER_GLIDE_GetSpriteMetadata",
-        "RENDERER_GLIDE_CalculateTextureSize",
-        "RENDERER_GLIDE_UploadTextureToCache",
-        "RENDERER_GLIDE_SetDrawMode",
-        "RENDERER_GLIDE_DrawPalettedQuad"
+        "sGetSpriteMetadata",
+        "sCalcTextureSize",
+        "sUploadTextureToCache",
+        "sSetDrawMode",
+        "sDrawPalettedQuad"
       ],
       "usedTypes": [
         "D2GfxDataStrc",
@@ -458,11 +458,11 @@
       "namespace": "D2Glide::Renderer::Glide",
       "calledFunctions": [
         "DrawShiftedImage",
-        "RENDERER_GLIDE_GetSpriteMetadata",
-        "RENDERER_GLIDE_CalculateTextureSize",
-        "RENDERER_GLIDE_UploadTextureToCache",
-        "RENDERER_GLIDE_SetDrawMode",
-        "RENDERER_GLIDE_DrawPalettedQuad"
+        "sGetSpriteMetadata",
+        "sCalcTextureSize",
+        "sUploadTextureToCache",
+        "sSetDrawMode",
+        "sDrawPalettedQuad"
       ],
       "usedTypes": [
         "D2GfxDataStrc",
@@ -509,12 +509,12 @@
       "namespace": "D2Glide::Renderer::Glide",
       "calledFunctions": [
         "DrawVerticalCropImage",
-        "RENDERER_GLIDE_SetDrawMode",
-        "RENDERER_GLIDE_GetSpriteMetadata",
-        "RENDERER_GLIDE_CalculateTextureSize",
-        "RENDERER_GLIDE_UploadTextureToCache",
-        "RENDERER_GLIDE_IsPerspectiveEnabled",
-        "RENDERER_GLIDE_DrawPalettedQuad"
+        "sSetDrawMode",
+        "sGetSpriteMetadata",
+        "sCalcTextureSize",
+        "sUploadTextureToCache",
+        "IsPerspectiveEnabled",
+        "sDrawPalettedQuad"
       ],
       "usedTypes": [
         "D2GfxDataStrc",
@@ -550,7 +550,7 @@
       ]
     },
     {
-      "name": "RENDERER_GLIDE_CalculateClipRect",
+      "name": "sCalcClipRect",
       "address": "0050b390",
       "lines": [
         {
@@ -560,7 +560,7 @@
       ],
       "namespace": "D2Glide::Renderer::Glide",
       "calledFunctions": [
-        "RENDERER_GLIDE_CalculateClipRect",
+        "sCalcClipRect",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -607,13 +607,13 @@
       "namespace": "D2Glide::Renderer::Glide",
       "calledFunctions": [
         "DrawClippedImage",
-        "RENDERER_GLIDE_SetDrawMode",
-        "RENDERER_GLIDE_GetSpriteMetadata",
-        "RENDERER_GLIDE_CalculateTextureSize",
-        "RENDERER_GLIDE_UploadTextureToCache",
-        "RENDERER_GLIDE_CalculateClipRect",
-        "RENDERER_GLIDE_IsPerspectiveEnabled",
-        "RENDERER_GLIDE_DrawPalettedQuad"
+        "sSetDrawMode",
+        "sGetSpriteMetadata",
+        "sCalcTextureSize",
+        "sUploadTextureToCache",
+        "sCalcClipRect",
+        "IsPerspectiveEnabled",
+        "sDrawPalettedQuad"
       ],
       "usedTypes": [
         "D2GfxDataStrc",
@@ -657,14 +657,14 @@
       "namespace": "D2Glide::Renderer::Glide",
       "calledFunctions": [
         "DrawShadow",
-        "RENDERER_GLIDE_GetSpriteMetadata",
-        "RENDERER_GLIDE_CalculateTextureSize",
-        "RENDERER_GLIDE_UploadTextureToCache",
-        "RENDERER_GLIDE_SetColorCombine",
-        "RENDERER_GLIDE_AreBlendedShadowsEnabled",
-        "RENDERER_GLIDE_SetAlphaBlendMode",
-        "RENDERER_GLIDE_SetTextureFiltering",
-        "RENDERER_GLIDE_DrawShadowQuad"
+        "sGetSpriteMetadata",
+        "sCalcTextureSize",
+        "sUploadTextureToCache",
+        "SetColorCombine",
+        "AreBlendedShadowsEnabled",
+        "SetAlphaBlendMode",
+        "SetTextureFiltering",
+        "sDrawShadowQuad"
       ],
       "usedTypes": [
         "D2GfxDataStrc",
@@ -699,11 +699,11 @@
       "namespace": "D2Glide::Renderer::Glide",
       "calledFunctions": [
         "DrawImageFast",
-        "RENDERER_GLIDE_SetAlphaBlendMode",
-        "RENDERER_GLIDE_GetSpriteMetadata",
-        "RENDERER_GLIDE_CalculateTextureSize",
-        "RENDERER_GLIDE_UploadTextureToCache",
-        "RENDERER_GLIDE_DrawPalettedQuad"
+        "SetAlphaBlendMode",
+        "sGetSpriteMetadata",
+        "sCalcTextureSize",
+        "sUploadTextureToCache",
+        "sDrawPalettedQuad"
       ],
       "usedTypes": [
         "D2GfxDataStrc",
@@ -759,7 +759,7 @@
       ]
     },
     {
-      "name": "RENDERER_GLIDE_InitSpriteCache",
+      "name": "InitSpriteCache",
       "address": "0050b7b0",
       "lines": [
         {
@@ -769,10 +769,10 @@
       ],
       "namespace": "D2Glide::Renderer::Glide",
       "calledFunctions": [
-        "RENDERER_GLIDE_InitSpriteCache",
+        "InitSpriteCache",
         "AllocClientMemory",
         "SetPixelDataFreeCallback",
-        "RENDERER_GLIDE_IsPerspectiveMode",
+        "IsPerspectiveMode",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"

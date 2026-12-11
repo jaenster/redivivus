@@ -160,7 +160,7 @@ static int32_t sFindFreeSlotInBitmap(uint32_t * pnBitmap, uint32_t nTotalBits) {
     0x3fffffff,
     0x7fffffff,
     0xffffffff
-}; D2_STATIC_GUARD(gdwFogMemoryAllocFlags, "Fog::Memory::FindFreeSlotInBitmap::gdwFogMemoryAllocFlags");
+}; D2_STATIC_GUARD(gdwFogMemoryAllocFlags, "Fog::Memory::sFindFreeSlotInBitmap::gdwFogMemoryAllocFlags");
 
     int nWordCount = (int)nTotalBits >> 5;
     int nBaseOffset = 0;

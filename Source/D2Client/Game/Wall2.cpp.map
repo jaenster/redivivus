@@ -52,10 +52,10 @@
         "CoordsMapToScreen",
         "DRAW_GetWorldOffsetY",
         "DRAW_GetWorldOffsetX",
-        "D2GFX_DrawLine",
+        "DrawLine",
         "GetScreenX",
         "GetScreenY",
-        "D2GFX_DrawSolidRectEx"
+        "DrawSolidRectEx"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -116,16 +116,16 @@
       "calledFunctions": [
         "DRAW_WORLD_Unit",
         "UNIT_GetUnitState",
-        "D2GFX_IsPerspectiveActive",
+        "IsPerspectiveActive",
         "GetPrecisionX",
         "GetPrecisionY",
-        "D2GFX_IsInPerspectiveBounds",
+        "IsInPerspectiveBounds",
         "DRAW_WORLD_IsUnitInLineOfSight",
         "GetScreenX",
         "GetScreenY",
         "TXT_Objects_GetLine",
         "GetAnimOrSeqMode",
-        "D2GFX_PerspecitveScalePosition",
+        "PerspecitveScalePosition",
         "DRAW_GetWorldOffsetX",
         "DRAW_GetWorldOffsetY",
         "PLRSKILLS_CheckSkillWhipAndLeap",
@@ -135,7 +135,7 @@
         "PLRSKILLS_DrawChargeTrailIfPrimary",
         "PLRSKILLS_DrawChargeTrailIfSecondary",
         "GetMissleById",
-        "D2GFX_SetDefaultPerspectiveFactor"
+        "SetDefaultPerspectiveFactor"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -819,7 +819,7 @@
         "CallRoomCallback",
         "WALL2_BuildSceneDrawList",
         "WALL2_AllocDrawList",
-        "D2GFX_IsPerspectiveActive",
+        "IsPerspectiveActive",
         "memset",
         "DRLG_OrthToIsoCoordsDiv160",
         "GetPlayerUnit_UI",

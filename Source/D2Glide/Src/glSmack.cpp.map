@@ -4,7 +4,7 @@
   "file": "Source/D2Glide/Src/glSmack.cpp",
   "functions": [
     {
-      "name": "GLSMACK_AllocBuffers",
+      "name": "GlSmackAllocBuffers",
       "address": "0050df10",
       "lines": [
         {
@@ -14,13 +14,13 @@
       ],
       "namespace": "D2Glide::Renderer::Glide",
       "calledFunctions": [
-        "GLSMACK_AllocBuffers",
+        "GlSmackAllocBuffers",
         "AllocClientMemory"
       ],
       "dh": "4228ae02"
     },
     {
-      "name": "GLSMACK_FreeBuffers",
+      "name": "GlSmackFreeBuffers",
       "address": "0050df70",
       "lines": [
         {
@@ -30,13 +30,13 @@
       ],
       "namespace": "D2Glide::Renderer::Glide",
       "calledFunctions": [
-        "GLSMACK_FreeBuffers",
+        "GlSmackFreeBuffers",
         "FreeClientMemory"
       ],
       "dh": "1d45befa"
     },
     {
-      "name": "GLSMACK_AllocTextureMemory",
+      "name": "GlSmackAllocTextureMemory",
       "address": "0050dfe0",
       "lines": [
         {
@@ -46,7 +46,7 @@
       ],
       "namespace": "D2Glide::Renderer::Glide",
       "calledFunctions": [
-        "GLSMACK_AllocTextureMemory"
+        "GlSmackAllocTextureMemory"
       ],
       "usedTypes": [
         "int32_t",
@@ -65,7 +65,7 @@
       ]
     },
     {
-      "name": "GLSMACK_DestroyNoop",
+      "name": "GlSmackFreeNoop",
       "address": "0050e030",
       "lines": [
         {
@@ -75,7 +75,7 @@
       ],
       "namespace": "D2Glide::Renderer::Glide",
       "calledFunctions": [
-        "GLSMACK_DestroyNoop"
+        "GlSmackFreeNoop"
       ],
       "dh": "9aa80ede"
     },
@@ -104,7 +104,7 @@
       ]
     },
     {
-      "name": "GLSMACK_ConvertPaletteToRGB565",
+      "name": "GlSmackConvertPaletteToRGB565",
       "address": "0050e070",
       "lines": [
         {
@@ -114,7 +114,7 @@
       ],
       "namespace": "D2Glide::Renderer::Glide",
       "calledFunctions": [
-        "GLSMACK_ConvertPaletteToRGB565"
+        "GlSmackConvertPaletteToRGB565"
       ],
       "usedTypes": [
         "uint8_t"
@@ -128,7 +128,7 @@
       ]
     },
     {
-      "name": "GLSMACK_UploadTextures",
+      "name": "GlSmackUploadTextures",
       "address": "0050e330",
       "lines": [
         {
@@ -138,12 +138,12 @@
       ],
       "namespace": "D2Glide::Renderer::Glide",
       "calledFunctions": [
-        "GLSMACK_UploadTextures"
+        "GlSmackUploadTextures"
       ],
       "dh": "73cde900"
     },
     {
-      "name": "GLSMACK_DrawSmackerQuad",
+      "name": "sGlSmackDrawSmackerQuad",
       "address": "0050e370",
       "lines": [
         {
@@ -153,11 +153,11 @@
       ],
       "namespace": "D2Glide::Renderer::Glide",
       "calledFunctions": [
-        "GLSMACK_DrawSmackerQuad",
-        "RENDERER_GLIDE_SetColorCombine",
-        "RENDERER_GLIDE_SetAlphaBlendMode",
-        "RENDERER_GLIDE_SetTextureFiltering",
-        "RENDERER_GLIDE_SetTextureMode"
+        "sGlSmackDrawSmackerQuad",
+        "SetColorCombine",
+        "SetAlphaBlendMode",
+        "SetTextureFiltering",
+        "SetTextureMode"
       ],
       "usedTypes": [
         "D2SmackerContextStrc",
@@ -195,12 +195,12 @@
         "UnrecoverableInternalErrorHalt",
         "exit",
         "memset",
-        "GLSMACK_UploadTextures",
+        "GlSmackUploadTextures",
         "SFileLoadFileEx",
         "SBmpDecodeImage",
         "SMemFree",
         "memmove",
-        "GLSMACK_ConvertPaletteToRGB565"
+        "GlSmackConvertPaletteToRGB565"
       ],
       "usedTypes": [
         "D2SmackerContextStrc",
@@ -237,9 +237,9 @@
       "calledFunctions": [
         "PlayerSmacker",
         "CloseSmacker",
-        "GLSMACK_ConvertPaletteToRGB565",
-        "GLSMACK_UploadTextures",
-        "GLSMACK_DrawSmackerQuad"
+        "GlSmackConvertPaletteToRGB565",
+        "GlSmackUploadTextures",
+        "sGlSmackDrawSmackerQuad"
       ],
       "usedTypes": [
         "D2SmackerContextStrc"

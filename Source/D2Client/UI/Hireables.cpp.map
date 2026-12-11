@@ -601,7 +601,7 @@
         "GetRosterHP",
         "GetRosterPerHPPercent",
         "D2GFX_GetColorFromCurrentPallete",
-        "D2GFX_DrawSolidRectEx"
+        "DrawSolidRectEx"
       ],
       "usedTypes": [
         "int32_t",
@@ -683,7 +683,7 @@
         "GetRosterName",
         "UI_DrawHirelingNameFromString",
         "memset",
-        "D2GFX_DrawImage"
+        "DrawImage"
       ],
       "usedTypes": [
         "D2GfxDataStrc",
@@ -732,7 +732,7 @@
         "UNITS_FindClientSideUnit",
         "UI_DrawHirelingNameFromUnit",
         "GetTickCount",
-        "D2GFX_DrawImage"
+        "DrawImage"
       ],
       "usedTypes": [
         "D2GfxDataStrc",
@@ -774,7 +774,7 @@
         "GetRosterIcon",
         "DrawHealthBar",
         "GetAndDrawHirelingName",
-        "D2GFX_DrawImage"
+        "DrawImage"
       ],
       "usedTypes": [
         "D2GfxDataStrc",
@@ -824,7 +824,7 @@
         "DrawHealthBar",
         "UI_DrawSummonCount",
         "GetAndDrawHirelingName",
-        "D2GFX_DrawImage"
+        "DrawImage"
       ],
       "usedTypes": [
         "D2GfxDataStrc",
@@ -872,7 +872,7 @@
         "GetRosterIcon",
         "DrawHealthBar",
         "GetAndDrawHirelingName",
-        "D2GFX_DrawImage"
+        "DrawImage"
       ],
       "usedTypes": [
         "D2GfxDataStrc",

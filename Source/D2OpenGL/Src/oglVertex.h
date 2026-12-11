@@ -27,7 +27,7 @@ void OGL_FillColorScaleTable(); // 1.14d mac: 002e4899
 // Scales the global RGB by an intensity through the table into the vertex color bytes.
 // Named from the Mac body: no Windows 1.14d twin (inlined there or Mac-only); description checked against this decompilation.
 void OGL_ScaleVertexColor(struct D2OGLVertexStrc * pVertex, BYTE nIntensity); // 1.14d mac: 002e48fc
-// Was named RENDERER_GLIDE_ApplyColorLighting after its Windows Glide counterpart (Game.exe 0050dc30); this is the OpenGL renderer's own copy.
+// Was named ApplyColorLighting after its Windows Glide counterpart (Game.exe 0050dc30); this is the OpenGL renderer's own copy.
 void OGL_ApplyColorLighting(struct D2OGLVertexStrc * pVertex, D2GfxLightStrc sLight); // 1.14d mac: 002e4940
 void OGL_SetGlobalLight(BYTE nRed, BYTE nGreen, BYTE nBlue); // 1.14d mac: 002e4981
 // Initialises a set of global fields (zeros, float ones and a float converted from a global integer) and fills a 5-row by 3-column grid of texture coordinates in steps of 0.5 and 0.25. On the first call it also shifts 10 rows of 6 integer pairs in a global table left by 16.

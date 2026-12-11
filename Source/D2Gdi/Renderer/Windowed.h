@@ -153,23 +153,23 @@ D2_PACKED_BEGIN struct __attribute__((packed)) BITMAPINFO256 {
 namespace D2Gdi::Renderer::Windowed {
 
 // Function declarations
-BOOL __fastcall CreateWindow(HWND hWnd, int nResolutionMode);
+BOOL __fastcall RendererCreateWindow(HWND hWnd, int nResolutionMode);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Gdi)
-void __fastcall AdjustPerspectivePosition_Unref_00646010(int nPosX, int nPosY, int nBais, int * pXAdjust, int * pYAdjust);
-void __fastcall AdjustPerspectivePosition_Unref_006460d0(int nPosX, int nPosY, int nBais, int * pXAdjust, int * pYAdjust);
-void __fastcall AdjustPerspectivePosition_Unref_006bf250(int nPosX, int nPosY, int nBais, int * pXAdjust, int * pYAdjust);
-BOOL __fastcall Initialize(HINSTANCE hInstance);
+void __fastcall AdjustPerspectivePosition2(int nPosX, int nPosY, int nBais, int * pXAdjust, int * pYAdjust);
+void __fastcall AdjustPerspectivePosition3(int nPosX, int nPosY, int nBais, int * pXAdjust, int * pYAdjust);
+void __fastcall AdjustPerspectivePosition4(int nPosX, int nPosY, int nBais, int * pXAdjust, int * pYAdjust);
+BOOL __fastcall Init(HINSTANCE hInstance);
 // @sourcefile .\Src\gdiCore.cpp
 BOOL __fastcall InitPerspective(struct D2GfxSettingsStrc * pSettings, ::D2GfxHelperStrc * pHelpers);
 // @sourcefile .\Src\gdiCore.cpp
 BOOL __fastcall Release();
 void __fastcall ClearCaches();
-void Unreferenced_006c7c90();
+void FreeDIBSection();
 BOOL __stdcall BeginCutScene();
 void __fastcall PlayCutScene(char * szFile, int nResolutionMode, void * fpFrame);
 BOOL __fastcall CheckCutScene();
-BOOL __stdcall RENDERER_WINDOWED_DestroyWindow();
+BOOL __stdcall WindowedDestroyWindow();
 void __fastcall EndCutScene(HWND hWnd, int nResolutionMode, int nWindowState);
 BOOL __fastcall BeginScene(BOOL bClear, BYTE nRed, BYTE nGreen, BYTE nBlue);
 BOOL __fastcall EndScene1();
@@ -179,7 +179,7 @@ int __fastcall GetScreenSize(int * pWidth, int * pHeight);
 void __fastcall SetPalette(LPPALETTEENTRY pPalette);
 void __fastcall SetPaletteTable(BYTE * * ppPaletteTable);
 // Windowed GDI renderer helper functions - DIB section allocation, palette conversion, line drawing (Bresenham), crop rect calculation, Smacker video blitting
-HBITMAP __stdcall RENDERER_WINDOWED_GetBitmapHandle();
+HBITMAP __stdcall GetBitmapHandle();
 void __fastcall UpdateScaleFactor(int nScaleFactor);
 void __fastcall SetGamma(int nGamma);
 int __fastcall CheckGamma();
@@ -192,18 +192,18 @@ BOOL __fastcall ResizeWindow(HWND hWnd, BOOL bForceResize);
 BOOL __fastcall ActivateWindow();
 BOOL __fastcall SetOption(int nOption, intptr_t nValue);
 // Palette quantization via brute-force nearest-neighbor search. Iterates all 256 palette entries (prgbq_00989c40), calculates Manhattan distance (|R1-R2| + |G1-G2| + |B1-B2|) in RGB space, returns index of closest match. Classic indexed color dithering support for 8-bit framebuffer.
-uint8_t __fastcall RENDERER_WINDOWED_FindNearestPaletteIndex(int nRed, int nBlue, int nGreen);
+uint8_t __fastcall FindNearestPaletteIndex(int nRed, int nBlue, int nGreen);
 int * __fastcall GetRendererStatistics();
 // Stores RENDERER_WINDOWED_hPalette in *phPalette and the RGBQUAD table at 0x989c40 in *ppRgbQuad; halts (lines 546/547) on a NULL out-pointer.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
-void __fastcall RENDERER_WINDOWED_GetPalette(HPALETTE * phPalette, RGBQUAD * * ppRgbQuad);
+void __fastcall GetPalette(HPALETTE * phPalette, RGBQUAD * * ppRgbQuad);
 // Windowed GDI renderer helper functions - DIB section allocation, palette conversion, line drawing (Bresenham), crop rect calculation, Smacker video blitting
-void __fastcall RENDERER_WINDOWED_GetFramebufferInfo(BYTE * * ppvBitsOut, uint32_t * pnHeightOut, uint32_t * pnWidthOut);
-HBITMAP __stdcall RENDERER_WINDOWED_GetInitFunctionsStrc();
+void __fastcall GetFramebufferInfo(BYTE * * ppvBitsOut, uint32_t * pnHeightOut, uint32_t * pnWidthOut);
+HBITMAP __stdcall GetInitFuncsStrc();
 // Windowed renderer: returns palette pointer for the specified render mode. Reads from gpPaletteTable offsets 0x0-0x10C based on the nDrawMode index (0-6).
-BYTE * __fastcall RENDERER_WINDOWED_GetPalettePointer(int nDrawMode, uint32_t * pdwStateOut);
+BYTE * __fastcall GetPalettePointer(int nDrawMode, uint32_t * pdwStateOut);
 // Windowed GDI renderer helper functions - DIB section allocation, palette conversion, line drawing (Bresenham), crop rect calculation, Smacker video blitting
-void __fastcall RENDERER_WINDOWED_UpdateScaleFactor(int nParam);
+void __fastcall UpdateScaleFactor2(int nParam);
 BOOL __fastcall DrawImage(struct D2GfxDataStrc * pData, int nPosX, int nPosY, DWORD dwGamma, int nDrawMode, BYTE * pPalette);
 BOOL __fastcall DrawShiftedImage(struct D2GfxDataStrc * pData, int nPosX, int nPosY, DWORD dwGamma, int nDrawMode, int nGlobalPaletteShift);
 void __fastcall DrawVerticalCropImage(struct D2GfxDataStrc * pData, int nPosX, int nPosY, int nSkipLines, int nDrawLines, int nDrawMode);
@@ -213,31 +213,31 @@ void __fastcall DrawImageFast(struct D2GfxDataStrc * pData, int nPosX, int nPosY
 void __fastcall DebugFillBackBuffer(int nPosX, int nPosY);
 void __fastcall DrawPerspectiveImage(struct D2GfxDataStrc * pData, int nPosX, int nPosY, DWORD dwGamma, int nDrawMode, int nScreenMode, BYTE * pPalette);
 // Windowed GDI renderer helper functions - DIB section allocation, palette conversion, line drawing (Bresenham), crop rect calculation, Smacker video blitting
-void __stdcall RENDERER_WINDOWED_CreateDebugFont();
+void __stdcall CreateDebugFont();
 // Windowed GDI renderer helper functions - DIB section allocation, palette conversion, line drawing (Bresenham), crop rect calculation, Smacker video blitting
-void __stdcall RENDERER_WINDOWED_DestroyDebugFont();
+void __stdcall FreeDebugFont();
 void __fastcall DrawString(int nPosX, int nPosY, char * szFormat, va_list va);
 void __fastcall DrawLight(DWORD * pLight, DWORD * pPlayerLight, int nPosX, int nPosY);
 // Windowed GDI renderer helper functions - DIB section allocation, palette conversion, line drawing (Bresenham), crop rect calculation, Smacker video blitting
-BOOL __stdcall RENDERER_WINDOWED_CheckBlendedShadowsEnabled();
+BOOL __stdcall CheckBlendedShadowsEnabled();
 void __fastcall DrawSolidRectEx(int nXStart, int nYStart, int nXEnd, int nYEnd, BYTE dwColor, int nDrawMode);
 void __fastcall DrawSolidRectAlpha(int nXStart, int nYStart, int nXEnd, int nYEnd, DWORD dwColor, BYTE nAlpha);
 // Windowed GDI renderer helper functions - DIB section allocation, palette conversion, line drawing (Bresenham), crop rect calculation, Smacker video blitting
-void __fastcall RENDERER_WINDOWED_DrawPixel(int nPosX, int nPosY, BYTE byColor);
+void __fastcall DrawPixel(int nPosX, int nPosY, BYTE byColor);
 void __fastcall DrawLine(int nXStart, int nYStart, int nXEnd, int nYEnd, BYTE dwColor, BYTE nAlpha);
 void __fastcall DrawRect(RECT * pRect, int nPaletteIndex);
 void __fastcall DrawRectEx(RECT * pRect, int nPaletteIndex);
 void __fastcall DrawSolidRect(tagRECT * pRect, uint8_t nPaletteIndex);
 void __fastcall DrawSolidSquare(POINT * pPoint, BYTE nSize, BYTE nPaletteIndex);
 // Windowed GDI renderer helper functions - DIB section allocation, palette conversion, line drawing (Bresenham), crop rect calculation, Smacker video blitting
-void __stdcall RENDERER_WINDOWED_ClearFramebuffer(int bPartial);
+void __stdcall ClearFramebuffer(int bPartial);
 void __fastcall ClearScreen(BOOL bPartial);
 // Windowed GDI renderer helper functions - DIB section allocation, palette conversion, line drawing (Bresenham), crop rect calculation, Smacker video blitting
-void __fastcall RENDERER_WINDOWED_ClearScreen(int nParam, BYTE nRed, BYTE nGreen, BYTE nBlue);
+void __fastcall ClearScreen2(int nParam, BYTE nRed, BYTE nGreen, BYTE nBlue);
 BOOL __fastcall DrawShadowTile(struct D2TileLibraryEntryStrc * pTile, int32_t nPosX, int32_t nPosY, int32_t nDrawMode, int32_t nScreenPanels);
 BOOL __fastcall DrawTransWallTile(struct D2TileLibraryEntryStrc * pTile, int nPosX, int nPosY, struct D2GfxLightStrc * pLight, int nScreenPanels, BYTE nAlpha);
 BOOL __fastcall DrawWallTile(struct D2TileLibraryEntryStrc * pTile, int nPosX, int nPosY, struct D2GfxLightStrc * pLight, int nScreenPanels);
-void __fastcall SetDefaultPerspectiveFactor_Unref_006c95c0();
+void __fastcall SetDefaultPerspectiveFactor2();
 BOOL __fastcall DrawGroundTile(struct D2TileLibraryEntryStrc * pTile, struct D2GfxLightExStrc * pLight, int nPosX, int nPosY, int nWorldXpos, int nWorldYpos, BYTE nAlpha, int nScreenPanels, void * pTileData);
 // @sourcefile .\Src\gdiSmack.cpp
 void __fastcall CloseSmacker(struct D2SmackerContextStrc * pContext);

@@ -135,7 +135,7 @@ struct GlTextureCacheNodeStrc {
 
 // Functions
 namespace D2Glide { namespace Renderer { namespace Glide {
-BOOL __fastcall CreateWindow(HWND hWnd, int32_t nResolutionMode);
+BOOL __fastcall RendererCreateWindow(HWND hWnd, int32_t nResolutionMode);
 }}} // namespace D2Glide::Renderer::Glide
 
 // Globals

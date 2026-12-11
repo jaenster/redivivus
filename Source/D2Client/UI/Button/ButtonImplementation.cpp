@@ -185,7 +185,7 @@ void __thiscall Draw(::ButtonImplementation * pThis) {
     sGfxData.pDC6 = ui::GetBuySellBtnDC6();
     sGfxData.nFrameNumber = (uint32_t)pThis->nFrameBase + pThis->bPressed;
     sGfxData.nDirection = 0;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, pThis->nPosX, pThis->nPosY, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, pThis->nPosX, pThis->nPosY, -1, DRAW_SOLID, nullptr);
     int nMouseX = Cursor::GetMouseX();
     int nMouseY = Cursor::GetMouseY();
     DWORD dwMousePos = MAKELONG(nMouseX, nMouseY); // steer-ok: the original packs the cursor position into one dword and unpacks both words before the tests

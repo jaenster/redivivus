@@ -541,11 +541,11 @@ namespace D2Gdi::Renderer::Windowed {
 // =============================================================================
 
 D2RendererFunctionsStrc WindowedFunctionTable = {
-    /* .nfpInitialize = */ &D2Gdi::Renderer::Windowed::Initialize,
+    /* .nfpInitialize = */ &D2Gdi::Renderer::Windowed::Init,
     /* .nfpInitPerspective = */ &D2Gdi::Renderer::Windowed::InitPerspective,
     /* .nfpRelease = */ &D2Gdi::Renderer::Windowed::Release,
-    /* .nfpCreateWindow = */ &D2Gdi::Renderer::Windowed::CreateWindow,
-    /* .nfpDestroyWindow = */ &D2Gdi::Renderer::Windowed::RENDERER_WINDOWED_DestroyWindow,
+    /* .nfpCreateWindow = */ &D2Gdi::Renderer::Windowed::RendererCreateWindow,
+    /* .nfpDestroyWindow = */ &D2Gdi::Renderer::Windowed::WindowedDestroyWindow,
     /* .nfpEndCutScene = */ &D2Gdi::Renderer::Windowed::EndCutScene,
     /* .nfpBeginScene = */ &D2Gdi::Renderer::Windowed::BeginScene,
     /* .fpEndScene1 = */ &D2Gdi::Renderer::Windowed::EndScene1,

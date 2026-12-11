@@ -79,13 +79,13 @@ void __stdcall UI_DrawPartyPanelBackground() {
     sGfxData.pDC6 = pMenu_party;
     sGfxData.nDirection = 0;
     sGfxData.nFrameNumber = 0;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, Inv::gnPanelOffsetX, Inv::gnPanelOffsetY - 0xe0 + Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, Inv::gnPanelOffsetX, Inv::gnPanelOffsetY - 0xe0 + Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
     sGfxData.nFrameNumber = 1;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, Inv::gnPanelOffsetX + 0x100, Inv::gnPanelOffsetY - 0xe0 + Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, Inv::gnPanelOffsetX + 0x100, Inv::gnPanelOffsetY - 0xe0 + Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
     sGfxData.nFrameNumber = 2;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, Inv::gnPanelOffsetX, Inv::gnPanelOffsetY - 0x30 + Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, Inv::gnPanelOffsetX, Inv::gnPanelOffsetY - 0x30 + Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
     sGfxData.nFrameNumber = 3;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, Inv::gnPanelOffsetX + 0x100, Inv::gnPanelOffsetY - 0x30 + Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, Inv::gnPanelOffsetX + 0x100, Inv::gnPanelOffsetY - 0x30 + Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
 }
 
 static void UI_DrawPartyMemberSeparatorBar(int32_t nBaseY) {
@@ -94,9 +94,9 @@ static void UI_DrawPartyMemberSeparatorBar(int32_t nBaseY) {
     sGfxData.pDC6 = pMenu_partybar;
     sGfxData.nDirection = 0;
     sGfxData.nFrameNumber = 0;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, Inv::gnPanelOffsetX + 0xc, nBaseY - Inv::gnPanelOffsetY, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, Inv::gnPanelOffsetX + 0xc, nBaseY - Inv::gnPanelOffsetY, -1, DRAW_SOLID, nullptr);
     sGfxData.nFrameNumber = 1;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, Inv::gnPanelOffsetX + 0x10b, nBaseY - Inv::gnPanelOffsetY, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, Inv::gnPanelOffsetX + 0x10b, nBaseY - Inv::gnPanelOffsetY, -1, DRAW_SOLID, nullptr);
 }
 
 static void __stdcall UI_DrawPartyButtonFrame(DC6 * pDC6, int32_t nX, int32_t nFrame, int32_t nY) {
@@ -105,7 +105,7 @@ static void __stdcall UI_DrawPartyButtonFrame(DC6 * pDC6, int32_t nX, int32_t nF
     sGfxData.pDC6 = pDC6;
     sGfxData.nFrameNumber = nFrame;
     sGfxData.nDirection = 0;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, Inv::gnPanelOffsetX + nX, nY - Inv::gnPanelOffsetY, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, Inv::gnPanelOffsetX + nX, nY - Inv::gnPanelOffsetY, -1, DRAW_SOLID, nullptr);
 }
 
 // 1.14d mac: 000d3048
@@ -391,7 +391,7 @@ void __stdcall UI_DrawPartyButtons(D2UiPartyStrc * pUiParty) {
               sGfxData.nFrameNumber = 4;
             }
 
-            D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, pUiParty->pPartyButtons[i].nX + Inv::gnPanelOffsetX, pUiParty->pPartyButtons[i].nY - Inv::gnPanelOffsetY, -1, DRAW_SOLID, nullptr);
+            D2gfx::D2GFX::DrawImage(&sGfxData, pUiParty->pPartyButtons[i].nX + Inv::gnPanelOffsetX, pUiParty->pPartyButtons[i].nY - Inv::gnPanelOffsetY, -1, DRAW_SOLID, nullptr);
             break;
           case 2:
             if (nFrame < 0xc || nFrame > 0xf) {
@@ -399,7 +399,7 @@ void __stdcall UI_DrawPartyButtons(D2UiPartyStrc * pUiParty) {
             }
 
             if (ClientModeInGame::CLIENTMODE_IsHardcoreCharacter()) {
-              D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, pUiParty->pPartyButtons[i].nX + Inv::gnPanelOffsetX, pUiParty->pPartyButtons[i].nY - Inv::gnPanelOffsetY, -1, DRAW_SOLID, nullptr);
+              D2gfx::D2GFX::DrawImage(&sGfxData, pUiParty->pPartyButtons[i].nX + Inv::gnPanelOffsetX, pUiParty->pPartyButtons[i].nY - Inv::gnPanelOffsetY, -1, DRAW_SOLID, nullptr);
             }
             break;
           case 3:
@@ -407,17 +407,17 @@ void __stdcall UI_DrawPartyButtons(D2UiPartyStrc * pUiParty) {
               sGfxData.nFrameNumber = 0;
             }
 
-            D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, pUiParty->pPartyButtons[i].nX + Inv::gnPanelOffsetX, pUiParty->pPartyButtons[i].nY - Inv::gnPanelOffsetY, -1, DRAW_SOLID, nullptr);
+            D2gfx::D2GFX::DrawImage(&sGfxData, pUiParty->pPartyButtons[i].nX + Inv::gnPanelOffsetX, pUiParty->pPartyButtons[i].nY - Inv::gnPanelOffsetY, -1, DRAW_SOLID, nullptr);
             break;
           case 4:
             if (nFrame < 8 || nFrame > 0xb) {
               sGfxData.nFrameNumber = 8;
             }
 
-            D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, pUiParty->pPartyButtons[i].nX + Inv::gnPanelOffsetX, pUiParty->pPartyButtons[i].nY - Inv::gnPanelOffsetY, -1, DRAW_SOLID, nullptr);
+            D2gfx::D2GFX::DrawImage(&sGfxData, pUiParty->pPartyButtons[i].nX + Inv::gnPanelOffsetX, pUiParty->pPartyButtons[i].nY - Inv::gnPanelOffsetY, -1, DRAW_SOLID, nullptr);
             break;
           default:
-            D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, pUiParty->pPartyButtons[i].nX + Inv::gnPanelOffsetX, pUiParty->pPartyButtons[i].nY - Inv::gnPanelOffsetY, -1, DRAW_SOLID, nullptr);
+            D2gfx::D2GFX::DrawImage(&sGfxData, pUiParty->pPartyButtons[i].nX + Inv::gnPanelOffsetX, pUiParty->pPartyButtons[i].nY - Inv::gnPanelOffsetY, -1, DRAW_SOLID, nullptr);
             break;
         }
       }
@@ -478,7 +478,7 @@ void __stdcall UI_DrawPartyAcceptButton() {
     sGfxData.pDC6 = ui::GetBuySellBtnDC6();
     sGfxData.nFrameNumber = gpPartyAcceptButton != 0 ? 11 : 10;
     sGfxData.nDirection = 0;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, Inv::gnPanelOffsetX + 0x116, 0x1a5 - Inv::gnPanelOffsetY, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, Inv::gnPanelOffsetX + 0x116, 0x1a5 - Inv::gnPanelOffsetY, -1, DRAW_SOLID, nullptr);
 }
 
 void __stdcall SetEachPlayerRosterGlobalPartyId() {

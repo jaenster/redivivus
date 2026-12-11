@@ -255,8 +255,8 @@ void __fastcall DrawSolidRectEx(int32_t nXStart, int32_t nYStart, int32_t nXEnd,
       exit(-1);
     }
 
-    RENDERER_GLIDE_SetColorCombine(2);
-    RENDERER_GLIDE_SetAlphaBlendMode(4);
+    SetColorCombine(2);
+    SetAlphaBlendMode(4);
     (*GLIDEDLL_grChromakeyMode_4)(0);
     aVertices[0].fX = (float)nLeft;
     aVertices[0].fY = (float)nTop;
@@ -278,7 +278,7 @@ void __fastcall DrawSolidRectEx(int32_t nXStart, int32_t nYStart, int32_t nXEnd,
     aVertices[3].fOOW = 1.0;
     aVertices[3].fS = 0.0;
     aVertices[3].fT = 0.0;
-    GrColor_t nGlideColor = RENDERER_GLIDE_ScalePaletteValue(dwColor) & 0xffffff00;
+    GrColor_t nGlideColor = ScalePaletteValue(dwColor) & 0xffffff00;
     switch (nDrawMode) {
       case 0:
         nGlideColor += 0x40;
@@ -317,8 +317,8 @@ void __fastcall DrawSolidRectAlpha(int32_t nXStart, int32_t nYStart, int32_t nXE
       exit(-1);
     }
 
-    RENDERER_GLIDE_SetColorCombine(2);
-    RENDERER_GLIDE_SetAlphaBlendMode(4);
+    SetColorCombine(2);
+    SetAlphaBlendMode(4);
     (*GLIDEDLL_grChromakeyMode_4)(0);
     float fX0 = (float)nXStart;
     fV0X[0].fX = fX0;
@@ -344,7 +344,7 @@ void __fastcall DrawSolidRectAlpha(int32_t nXStart, int32_t nYStart, int32_t nXE
     fV0X[3].fOOW = 1.0;
     fV0X[3].fS = 0.0;
     fV0X[3].fT = 0.0;
-    uint32_t nScaledColor = RENDERER_GLIDE_ScalePaletteValue((BYTE)dwColor);
+    uint32_t nScaledColor = ScalePaletteValue((BYTE)dwColor);
     (*GLIDEDLL_grConstantColorValue_4)(nScaledColor & -256 | (uint32_t)nAlpha);
     (*GLIDEDLL_grDrawVertexArrayContiguous_16)(5, 4, fV0X, 0x1c);
     (*GLIDEDLL_grChromakeyMode_4)(1);
@@ -356,12 +356,12 @@ void __fastcall DrawLine(int32_t nXStart, int32_t nYStart, int32_t nXEnd, int32_
       return;
     }
 
-    uint32_t nScaledColor = RENDERER_GLIDE_ScalePaletteValue((uint32_t)dwColor);
-    RENDERER_GLIDE_SetColorCombine(2);
+    uint32_t nScaledColor = ScalePaletteValue((uint32_t)dwColor);
+    SetColorCombine(2);
     if (nAlpha == 0xff) {
-      RENDERER_GLIDE_SetAlphaBlendMode(1);
+      SetAlphaBlendMode(1);
     } else {
-      RENDERER_GLIDE_SetAlphaBlendMode(4);
+      SetAlphaBlendMode(4);
       nScaledColor = nScaledColor & -256 | (uint32_t)nAlpha;
     }
 

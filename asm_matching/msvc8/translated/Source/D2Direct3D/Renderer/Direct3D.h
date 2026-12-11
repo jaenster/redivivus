@@ -645,7 +645,7 @@ struct DDSURFACEDESC2 {
     /* 0x08 */ DWORD dwHeight;
     /* 0x0C */ DWORD dwWidth;
     /* 0x10 */ LONG lPitch; // Union lPitch/dwLinearSize. Bytes per scanline of the locked surface; the tile-cache blitters read this and use lPitch>>1 as a 16-bit stride.
-    /* 0x14 */ DWORD dwBackBufferCount; // DDSURFACEDESC2 union at offset 20; RENDERER_D3D_InitializeDevice (0x6b4fd0) sets dwFlags=0x21 (DDSD_CAPS|DDSD_BACKBUFFERCOUNT) then writes 1 here before IDirectDraw7::CreateSurface
+    /* 0x14 */ DWORD dwBackBufferCount; // DDSURFACEDESC2 union at offset 20; InitDevice (0x6b4fd0) sets dwFlags=0x21 (DDSD_CAPS|DDSD_BACKBUFFERCOUNT) then writes 1 here before IDirectDraw7::CreateSurface
     /* 0x18 */ DWORD dwMipMapCount; // Union dwMipMapCount/dwRefreshRate/dwSrcVBHandle
     /* 0x1C */ DWORD dwAlphaBitDepth;
     /* 0x20 */ DWORD dwReserved;
@@ -655,7 +655,7 @@ struct DDSURFACEDESC2 {
     /* 0x38 */ DWORD ddckCKSrcOverlay[2]; // DDCOLORKEY
     /* 0x40 */ DWORD ddckCKSrcBlt[2]; // DDCOLORKEY
     /* 0x48 */ DWORD ddpfPixelFormat[8]; // DDPIXELFORMAT, 32 bytes: dwSize, dwFlags, dwFourCC, dwRGBBitCount, dwRBitMask, dwGBitMask, dwBBitMask, dwRGBAlphaBitMask
-    /* 0x68 */ DWORD dwCaps; // First DWORD of the embedded DDSCAPS2 at offset 104; RENDERER_D3D_InitializeDevice writes 0x6218 here with DDSD_CAPS set
+    /* 0x68 */ DWORD dwCaps; // First DWORD of the embedded DDSCAPS2 at offset 104; InitDevice writes 0x6218 here with DDSD_CAPS set
     /* 0x6C */ DWORD ddsCapsRest[3]; // Remaining three DWORDs of the embedded DDSCAPS2 that starts at 104
     /* 0x78 */ DWORD dwTextureStage;
 };
@@ -1217,10 +1217,10 @@ namespace D2Direct3D { namespace Renderer {
 
 // Function declarations
 void __fastcall SetPalette(LPPALETTEENTRY pPalette);
-BOOL __fastcall Initialize(HINSTANCE hInstance);
+BOOL __fastcall Init(HINSTANCE hInstance);
 // @sourcefile .\Src\d3dCore.cpp
 BOOL Release();
-BOOL __fastcall CreateWindow(HWND hWnd, int nResolutionMode);
+BOOL __fastcall RendererCreateWindow(HWND hWnd, int nResolutionMode);
 BOOL __fastcall BeginScene(BOOL bClear, BYTE nRed, BYTE nGreen, BYTE nBlue);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Direct3D)
@@ -1228,71 +1228,71 @@ BOOL __fastcall BeginScene(BOOL bClear, BYTE nRed, BYTE nGreen, BYTE nBlue);
 // PUSH at 006b4aff feeding IDirect3DDevice3::EnumTextureFormats in Direct3DCallBack, so it is the
 // D3DEnumPixelFormatsCallback. Parameter 1 is an LPDDPIXELFORMAT; parameter 2 is the device-caps flag word, and the 0x200 bit
 // it sets is the one Direct3DCallBack tests for "Supports 1555 textures".
-HRESULT __stdcall D3D_EnumTextureFormatsCallback(struct DDPIXELFORMAT * lpDDPixFmt, DWORD * pnDeviceFlags);
+HRESULT __stdcall D3DEnumTextureFormatsCallback(struct DDPIXELFORMAT * lpDDPixFmt, DWORD * pnDeviceFlags);
 void __fastcall ClearCaches();
 BOOL __fastcall CheckCutScene();
 void __fastcall UpdateScaleFactor(int nScaleFactor);
 int __fastcall CheckGamma();
 BOOL __fastcall EndScene2();
 int __fastcall GetScreenSize(int * pWidth, int * pHeight);
-uint32_t __fastcall PALETTE_GetColorByIndex(int nPaletteIndex);
+uint32_t __fastcall PaletteGetColorByIndex(int nPaletteIndex);
 void __fastcall SetPaletteTable(BYTE * * ppPaletteTable);
-void __fastcall RENDERER_D3D_ConvertPalettedTo16Bit(uint8_t * pSrc8Bit, uint16_t * pDest16Bit, int nWidth, int nHeight, int nDestPitchInPixels, uint32_t dwUnused);
-void __fastcall RENDERER_D3D_ConvertPalettedTo32Bit(uint8_t * pSrc8Bit, uint32_t * pDest32Bit, int nWidth, int nHeight, int nDestPitchInPixels, uint32_t dwParam6);
-void __fastcall RENDERER_D3D_SetBlendMode(int nBlendMode);
+void __fastcall ConvertPalettedTo16Bit(uint8_t * pSrc8Bit, uint16_t * pDest16Bit, int nWidth, int nHeight, int nDestPitchInPixels, uint32_t dwUnused);
+void __fastcall ConvertPalettedTo32Bit(uint8_t * pSrc8Bit, uint32_t * pDest32Bit, int nWidth, int nHeight, int nDestPitchInPixels, uint32_t dwParam6);
+void __fastcall SetBlendMode2(int nBlendMode);
 // Sets Direct3D alpha blending mode. Mode 1=opaque, 2=additive, 3=modulate, 4=alpha blend. Caches current mode to avoid redundant state changes.
 void __fastcall SetBlendMode(int nBlendMode);
-void __fastcall RENDERER_D3D_SetTextureFilterMode(int nFilterMode);
+void __fastcall SetTextureFilterMode(int nFilterMode);
 int * __fastcall GetRenderStatistics();
 BOOL __fastcall ActivateWindow();
 BOOL __fastcall SetOption(int nOption, intptr_t nValue);
-void __fastcall DIRECTD3D_LogError(char * szErrorMessage, DWORD nResult);
-uint32_t __stdcall DIRECT3D_GetPerspectiveMode();
-void __fastcall DIRECT3D_SetPerspectiveMode(uint32_t bPerspective);
-void __fastcall RENDERER_D3D_SaveDeviceConfigToRegistry(uint32_t nRenderMode, int nDeviceIndex);
-void __stdcall RENDERER_D3D_AllocateTextureCaches();
-void __stdcall RENDERER_D3D_FreeTextureCaches();
-void __stdcall RENDERER_D3D_ReleaseDevice();
-BOOL __stdcall RENDERER_D3D_DestroyWindow();
-BOOL __stdcall RENDERER_D3D_InitializeCutsceneMode();
+void __fastcall DirectD3DLogError(char * szErrorMessage, DWORD nResult);
+uint32_t __stdcall GetPerspectiveMode();
+void __fastcall SetPerspectiveMode(uint32_t bPerspective);
+void __fastcall SaveDeviceConfigToRegistry(uint32_t nRenderMode, int nDeviceIndex);
+void __stdcall AllocTextureCaches();
+void __stdcall FreeTextureCaches();
+void __stdcall ReleaseDevice();
+BOOL __stdcall RendererDestroyWindow();
+BOOL __stdcall InitCutsceneMode();
 BOOL __stdcall BeginCutScene();
 void __fastcall SetGamma(int nGamma);
 BOOL __fastcall GetBackBuffer(BYTE * pBuffer);
-int32_t __fastcall RENDERER_D3D_CreateSystemMemoryTexture(struct IDirectDrawSurface7 * * ppSurface, struct IDirect3DTexture2 * * ppTexture, int32_t nWidth, int32_t nHeight);
-void __stdcall RENDERER_D3D_ClearBackbuffer();
-void __fastcall RENDERER_D3D_CopySurfacePixels(struct IDirectDrawSurface7 * pDestSurface, struct IDirectDrawSurface7 * pSrcSurface, int nHeight);
-void __fastcall RENDERER_DIRECT3D_ErrorLog(char * szText, DWORD dwHResult);
-HRESULT __stdcall RENDERER_D3D_EnumDisplayModeCallback(struct DDSURFACEDESC2 * pDisplayModeDesc, struct D2D3DDeviceSlotStrc * pModeList);
+int32_t __fastcall CreateSystemMemoryTexture(struct IDirectDrawSurface7 * * ppSurface, struct IDirect3DTexture2 * * ppTexture, int32_t nWidth, int32_t nHeight);
+void __stdcall ClearBackbuffer();
+void __fastcall CopySurfacePixels(struct IDirectDrawSurface7 * pDestSurface, struct IDirectDrawSurface7 * pSrcSurface, int nHeight);
+void __fastcall ErrorLog(char * szText, DWORD dwHResult);
+HRESULT __stdcall EnumDisplayModeCallback(struct DDSURFACEDESC2 * pDisplayModeDesc, struct D2D3DDeviceSlotStrc * pModeList);
 BOOL __stdcall Direct3DCallBack(GUID * lpGUID, char * lpDriverDescription, char * lpDriverName, void * lpContext);
-int Unreferenced_006b5520();
+int ClearAndFlip();
 void __fastcall EndCutScene(HWND hWnd, int nResolutionMode, int nWindowState);
 void __fastcall PlayCutScene(char * szFile, int nResolutionMode, void * fpFrame);
 BOOL __fastcall EndScene1();
 BOOL __fastcall ResizeWindow(HWND hWnd, BOOL bForceResize);
-BOOL __fastcall RENDERER_D3D_CreateSurfaceWithTexture(struct IDirectDrawSurface7 * * ppSurface, void * * ppTexture, DWORD nWidth, DWORD nHeight);
+BOOL __fastcall CreateSurfaceWithTexture(struct IDirectDrawSurface7 * * ppSurface, void * * ppTexture, DWORD nWidth, DWORD nHeight);
 // @wasnamed Release - one name on two different functions.
 // @evidence Body is one instruction: JMP 0x006b5550 (e9 bb fb ff ff). A thunk sharing its target's name inside the same namespace - the emitter cannot disambiguate them.
-BOOL thunk_Release();
+BOOL ReleaseThunk();
 BOOL __fastcall InitPerspective(struct D2GfxSettingsStrc * pSettings, ::D2GfxHelperStrc * pHelpers);
-void __stdcall RENDERER_D3D_ReleaseTexturePools();
-void __fastcall D3D_PixelDataFreeCallback_ClearCacheNodes(int * pCacheIndices);
+void __stdcall ReleaseTexturePools();
+void __fastcall D3DPixelDataFreeCallbackClearCacheNodes(int * pCacheIndices);
 BOOL __fastcall DrawPerspectiveImage(struct D2GfxDataStrc * pData, int nPosX, int nPosY, DWORD dwGamma, int nDrawMode, int nScreenMode, BYTE * pPalette);
 BOOL __fastcall DrawImage(struct D2GfxDataStrc * pData, int nPosX, int nPosY, DWORD dwGamma, int nDrawMode, BYTE * pPalette);
 BOOL __fastcall DrawShiftedImage(struct D2GfxDataStrc * pData, int nPosX, int nPosY, DWORD dwGamma, int nDrawMode, int nGlobalPaletteShift);
 void __fastcall DrawVerticalCropImage(struct D2GfxDataStrc * pData, int nPosX, int nPosY, int nSkipLines, int nDrawLines, int nDrawMode);
 void __fastcall DrawClippedImage(struct D2GfxDataStrc * pData, int nPosX, int nPosY, void * pCropRect, int nDrawMode);
-// Draws the shadow sprite as one Direct3D quad through RENDERER_D3D_DrawShadowQuad, passing its D2D3DSpriteInfoStrc.
+// Draws the shadow sprite as one Direct3D quad through DrawShadowQuad, passing its D2D3DSpriteInfoStrc.
 void __fastcall DrawShadow(struct D2GfxDataStrc * pData, int nPosX, int nPosY);
 void __fastcall DrawImageFast(struct D2GfxDataStrc * pData, int nPosX, int nPosY, BYTE nPaletteIndex);
 void __fastcall DebugFillBackBuffer(int nPosX, int nPosY);
-void __stdcall RENDERER_D3D_InitializeTexturePools();
-void __stdcall RENDERER_D3D_ReleaseFontTextures();
-void __stdcall RENDERER_D3D_CreateFontTextures();
-void __fastcall Unreferenced_006b74f0(void * pPalette);
+void __stdcall InitTexturePools();
+void __stdcall ReleaseFontTextures();
+void __stdcall CreateFontTextures();
+void __fastcall SetFontTexturesPalette(void * pPalette);
 void __fastcall DrawString(int nPosX, int nPosY, char * szFormat, va_list va);
 void __fastcall DrawLight(DWORD * pLight, DWORD * pPlayerLight, int nPosX, int nPosY);
-int __fastcall RENDERER_D3D_InitializeFontSystem(int nBaseOffset);
-BOOL __stdcall RENDERER_D3D_IsShadowBlendingEnabled();
+int __fastcall InitFontSystem(int nBaseOffset);
+BOOL __stdcall IsShadowBlendingEnabled();
 void __fastcall DrawSolidRectEx(int nXStart, int nYStart, int nXEnd, int nYEnd, BYTE dwColor, int nDrawMode);
 void __fastcall DrawSolidRectAlpha(int nXStart, int nYStart, int nXEnd, int nYEnd, DWORD dwColor, BYTE nAlpha);
 void __fastcall DrawLine(int nXStart, int nYStart, int nXEnd, int nYEnd, BYTE dwColor, BYTE nAlpha);
@@ -1302,38 +1302,38 @@ void __fastcall DrawSolidRect(RECT * pRect, BYTE nPaletteIndex);
 void __fastcall DrawSolidSquare(POINT * pPoint, BYTE nSize, BYTE nPaletteIndex);
 void __fastcall ClearScreen(BOOL bPartial);
 // Initializes perspective rendering system. Builds 3x6 vertex grid at 0x00971630 with texture coordinates for ground tile cache. Transforms coordinate lookup table at 0x0074c110 (shifts all entries left 16 bits for fixed-point math). Sets up identity matrices and default vertex colors.
-void __stdcall RENDERER_D3D_InitPerspectiveVertexBuffer();
+void __stdcall InitPerspectiveVertexBuffer();
 // NOTE: Register params: pTileLibraryEntryStrc (ECX): D2TileLibraryEntryStrc *, nTilePosX (EDX): int
-int32_t __fastcall RENDERER_D3D_BuildShadowTileVertices(struct D2TileLibraryEntryStrc * pTileLibraryEntryStrc, int nTilePosX, int32_t nTilePosY, uint8_t byLightRow, uint8_t byAlpha, int32_t nScreenSplitIndex);
+int32_t __fastcall BuildShadowTileVertices(struct D2TileLibraryEntryStrc * pTileLibraryEntryStrc, int nTilePosX, int32_t nTilePosY, uint8_t byLightRow, uint8_t byAlpha, int32_t nScreenSplitIndex);
 // Renders a shadow tile to texture with perspective projection in Direct3D. Calculates viewport bounds and renders textured quad with shadow blending.
-int __fastcall RENDERER_D3D_RenderShadowTileWithPerspective(struct D2TileLibraryEntryStrc * pTileEntry, int nTilePosX, int32_t nTilePosY, uint8_t byLightRow, uint8_t byAlpha, int32_t nScreenSplitIndex);
+int __fastcall DrawShadowTileWithPerspective(struct D2TileLibraryEntryStrc * pTileEntry, int nTilePosX, int32_t nTilePosY, uint8_t byLightRow, uint8_t byAlpha, int32_t nScreenSplitIndex);
 BOOL __fastcall DrawShadowTile(struct D2TileLibraryEntryStrc * pTile, int nPosX, int nPosY, int nDrawMode, int nScreenPanels);
 BOOL __fastcall DrawTransWallTile(struct D2TileLibraryEntryStrc * pTile, int nPosX, int nPosY, struct D2GfxLightStrc * pLight, int nScreenPanels, BYTE nAlpha);
 BOOL __fastcall DrawWallTile(struct D2TileLibraryEntryStrc * pTile, int nPosX, int nPosY, struct D2GfxLightStrc * pLight, int nScreenPanels);
 // Creates ground tile vertex buffer (6x6 grid = 36 vertices) and index buffer (60 indices for 5x5 tile strips) for perspective tile rendering. Calculates texture coordinates based on window dimensions (gnD3DTextureCacheBlockSize, gnD3DTextureCacheCount). Each vertex has position adjustment flags at corners (±1 in X/Y) for isometric diamond shape. Index buffer stored at gaD3DGroundTileIndexBuffer.
-void __stdcall RENDERER_D3D_InitGroundTileCache();
-void __stdcall RENDERER_D3D_ReleaseGroundTileCache();
+void __stdcall InitGroundTileCache();
+void __stdcall ReleaseGroundTileCache();
 void __fastcall DrawGroundTile(struct D2TileLibraryEntryStrc * pTile, struct D2GfxLightExStrc * pLight, int nPosX, int nPosY, int nWorldXpos, int nWorldYpos, uint32_t nAlpha, int nScreenPanels, void * pTileData);
-// Builds 256x256 lighting lookup table at 0x00971740 for color modulation. Each entry[row][col] = clamp((row+col) / 255, 0, 255). Used by RENDERER_D3D_ApplyShadowTextureCoords and RENDERER_D3D_SetTextureStageColor to apply dynamic lighting to vertices. Total table size: 64KB.
-void __stdcall RENDERER_D3D_InitLightingTable();
+// Builds 256x256 lighting lookup table at 0x00971740 for color modulation. Each entry[row][col] = clamp((row+col) / 255, 0, 255). Used by ApplyShadowTextureCoords and SetTextureStageColor to apply dynamic lighting to vertices. Total table size: 64KB.
+void __stdcall InitLightingTable();
 void __fastcall SetGlobalLight(int nRed, int nGreen, int nBlue);
-void __fastcall RENDERER_D3D_ApplyShadowTextureCoords(struct D2D3DVertexStrc * pVertex, uint8_t nLightIndex, uint8_t byAlpha);
-void __fastcall RENDERER_D3D_SetTextureStageColor(struct D2D3DVertexStrc * pVertex, uint32_t dwGamma, uint8_t byAlpha);
+void __fastcall ApplyShadowTextureCoords(struct D2D3DVertexStrc * pVertex, uint8_t nLightIndex, uint8_t byAlpha);
+void __fastcall SetTextureStageColor(struct D2D3DVertexStrc * pVertex, uint32_t dwGamma, uint8_t byAlpha);
 // Initializes perspective Z-division table at 0x00981748 (8192 entries). For each Z coordinate in range [-4096, 4095], calculates perspective factor as 3059712 / (Z - 3000), clamped to range Z=[-2999, 2999] to prevent divide-by-zero. Used for depth-based vertex scaling in 3D tile rendering.
-void __stdcall RENDERER_D3D_InitPerspectiveTransformTable();
-BOOL __stdcall RENDERER_D3D_IsPerspectiveEnabled();
+void __stdcall InitPerspectiveTransformTable();
+BOOL __stdcall IsPerspectiveEnabled();
 void __fastcall SetPerspectiveScale(int nScaleX, int nScaleY);
 void __fastcall AdjustPerspectivePosition(int nPosX, int nPosY, int nBais, int * pXAdjust, int * pYAdjust);
 void __fastcall PerspectiveScalePosition(int nPosX, int nPosY, int nAngle, int * pXAdjust, int * pYAdjust, BOOL bOrder);
 void __fastcall SetDefaultPerspectiveFactor();
 // Initializes Smacker video subsystem. Allocates 64KB decode buffer at pSmackerDecodeBuffer, clears it to zero. Sets 4 corner vertex colors to 0xFFFFFFFF (white with full alpha) at offsets 0x00989760, 0x00989780, 0x009897a0, 0x009897c0.
-void __stdcall RENDERER_D3D_InitSmackerVertexBuffer();
-int __fastcall RENDERER_D3D_CreateSmackerSurfaces(int nParam);
-void __stdcall RENDERER_D3D_ReleaseSmackerBuffer();
-void __stdcall RENDERER_D3D_ReleaseSmackerSurfaces();
+void __stdcall InitSmackerVertexBuffer();
+int __fastcall CreateSmackerSurfaces(int nParam);
+void __stdcall ReleaseSmackerBuffer();
+void __stdcall ReleaseSmackerSurfaces();
 void __fastcall CloseSmacker(struct D2SmackerContextStrc * pContext);
-void __stdcall RENDERER_D3D_ResetSmackerSurfaces();
-void __stdcall RENDERER_D3D_PresentSmackerFrame();
+void __stdcall ResetSmackerSurfaces();
+void __stdcall PresentSmackerFrame();
 void __fastcall DecodeSmacker(char * szSmacker, struct D2SmackerContextStrc * pBuffer, int nVersion);
 void __fastcall PlayerSmacker(struct D2SmackerContextStrc * pContext);
 #endif // D2_MODULE_D2Direct3D

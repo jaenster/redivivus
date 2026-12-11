@@ -48,7 +48,7 @@
       "calledFunctions": [
         "UI_DrawPartyPanelBackground",
         "memset",
-        "D2GFX_DrawImage"
+        "DrawImage"
       ],
       "usedTypes": [
         "D2GfxDataStrc"
@@ -68,7 +68,7 @@
       "calledFunctions": [
         "UI_DrawPartyMemberSeparatorBar",
         "memset",
-        "D2GFX_DrawImage"
+        "DrawImage"
       ],
       "usedTypes": [
         "D2GfxDataStrc",
@@ -95,7 +95,7 @@
       "calledFunctions": [
         "UI_DrawPartyButtonFrame",
         "memset",
-        "D2GFX_DrawImage"
+        "DrawImage"
       ],
       "usedTypes": [
         "D2GfxDataStrc",
@@ -497,7 +497,7 @@
         "GetPlayerUnit_UI",
         "memset",
         "CLIENTMODE_IsHardcoreCharacter",
-        "D2GFX_DrawImage",
+        "DrawImage",
         "UNITS_GetRoom",
         "DRLGROOM_IsRoomInTown",
         "GetGUID",
@@ -579,7 +579,7 @@
         "UI_DrawPartyAcceptButton",
         "memset",
         "GetBuySellBtnDC6",
-        "D2GFX_DrawImage"
+        "DrawImage"
       ],
       "usedTypes": [
         "D2GfxDataStrc"

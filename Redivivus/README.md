@@ -260,7 +260,7 @@ sets is the one `Direct3DCallBack` tests for "supports 1555 textures". `__stdcal
 move_symbol_to_namespace(address="0x006b1b60", type="function", namespace="D2Direct3D::Renderer")
 ```
 
-A rename to `D3D_EnumTextureFormatsCallback` belongs to a naming lane; the tree spells the current
+A rename to `D3DEnumTextureFormatsCallback` belongs to a naming lane; the tree spells the current
 name, so renaming and moving must land in the same regen.
 
 ## C. String data typed as a FUNCTION

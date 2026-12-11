@@ -144,8 +144,8 @@
         "UnrecoverableInternalErrorHalt",
         "exit",
         "D2GFX_GetColorFromCurrentPallete",
-        "D2GFX_DrawRectEx",
-        "D2GFX_DrawSolidRectEx",
+        "DrawRectEx",
+        "DrawSolidRectEx",
         "SetAndReturnLastFont",
         "DRAW_text"
       ],

@@ -151,14 +151,14 @@ BOOL __fastcall Draw(::D2WinImage * pImage) {
 
       for (int nRow = 0; nRow < nRows; ++nRow) {
         for (int nColumn = 0; nColumn < nColumns; ++nColumn) {
-          D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nPosX + 256 * nColumn, nBaseY + 256 * (nRow + 1), -1, pImage->eDrawMode, nullptr);
+          D2gfx::D2GFX::DrawImage(&sGfxData, nPosX + 256 * nColumn, nBaseY + 256 * (nRow + 1), -1, pImage->eDrawMode, nullptr);
           ++sGfxData.nFrameNumber;
         }
       }
 
       if (nRows >= 0) {
         for (int nColumn = 0; nColumn < nColumns; ++nColumn) {
-          D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nPosX + 256 * nColumn, pImage->sControl.dwPosY, -1, pImage->eDrawMode, nullptr);
+          D2gfx::D2GFX::DrawImage(&sGfxData, nPosX + 256 * nColumn, pImage->sControl.dwPosY, -1, pImage->eDrawMode, nullptr);
           ++sGfxData.nFrameNumber;
         }
       }
@@ -173,7 +173,7 @@ static void __stdcall D2WinImage_Draw(D2GfxTileRectStrc * pScreenRect, D2GfxTile
     int nSrcHeight = pDstRect->nY1 - pDstRect->nY0;
     int nDstHeight = pScreenRect->nY1 - pScreenRect->nY0;
     if (nSrcWidth == nDstWidth && nSrcHeight == nDstHeight) {
-      D2gfx::D2GFX::D2GFX_DrawSprite6(pGfxData, pScreenRect->nX0 - pDstRect->nX0, pScreenRect->nY1 - pDstRect->nY1 + 0x100, pScreenRect, DRAW_SOLID);
+      D2gfx::D2GFX::DrawSprite6(pGfxData, pScreenRect->nX0 - pDstRect->nX0, pScreenRect->nY1 - pDstRect->nY1 + 0x100, pScreenRect, DRAW_SOLID);
       return;
     }
 
@@ -188,7 +188,7 @@ static void __stdcall D2WinImage_Draw(D2GfxTileRectStrc * pScreenRect, D2GfxTile
         sClipRect.nX1 = pScreenRect->nX1 < sClipRect.nX0 + nSrcWidth ? pScreenRect->nX1 : sClipRect.nX0 + nSrcWidth;
         sClipRect.nY0 = pScreenRect->nY0 > pDstRect->nY0 + nDrawY - 0x100 ? pScreenRect->nY0 : pDstRect->nY0 + nDrawY - 0x100;
         sClipRect.nY1 = pScreenRect->nY1 < sClipRect.nY0 + nSrcHeight ? pScreenRect->nY1 : sClipRect.nY0 + nSrcHeight;
-        D2gfx::D2GFX::D2GFX_DrawSprite6(pGfxData, nDrawX, nDrawY, &sClipRect, DRAW_SOLID);
+        D2gfx::D2GFX::DrawSprite6(pGfxData, nDrawX, nDrawY, &sClipRect, DRAW_SOLID);
         nDrawX += nSrcWidth;
       }
       nDrawY += nSrcHeight;

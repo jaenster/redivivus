@@ -14,7 +14,7 @@ struct EventRecord;
 struct Point;
 
 // 1.14d mac: 002b5122
-void D2GFX_DrawLine(int nXStart, int nYStart, int nXEnd, int nYEnd, uint32_t nColor, uint32_t nAlpha) {
+void DrawLine(int nXStart, int nYStart, int nXEnd, int nYEnd, uint32_t nColor, uint32_t nAlpha) {
     RENDERER_CurrentRenderedFunctions->pfnDrawLine(nXStart, nYStart, nXEnd, nYEnd, nColor, nAlpha);
 }
 

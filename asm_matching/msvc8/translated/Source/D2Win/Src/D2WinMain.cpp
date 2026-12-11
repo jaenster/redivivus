@@ -612,7 +612,7 @@ void __stdcall DrawCursorOOG() {
     sGfxData.nFrameNumber = D2GFX::gnCursorDC6FrameNumber;
     sGfxData.pDC6 = pDVar1;
     sGfxData.nDirection = 0;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gptMouse.x <= 0 ? 0 : gptMouse.x, (gptMouse.y <= 0 ? 0 : gptMouse.y) - 1, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, gptMouse.x <= 0 ? 0 : gptMouse.x, (gptMouse.y <= 0 ? 0 : gptMouse.y) - 1, -1, DRAW_SOLID, nullptr);
 }
 
 void __stdcall DRAW_UI_Sprites() {
@@ -638,7 +638,7 @@ void __stdcall RENDERER_DrawOutOfGameScene() {
     int32_t nScreenWidth;
     int nScreenHeight;
     D2ControlStrc* pForm;
-    if (D2gfx::D2GFX::D2GFX_EndCutSceneReturnSceneState()) {
+    if (D2gfx::D2GFX::EndCutSceneReturnSceneState()) {
       return;
     }
 
@@ -652,10 +652,10 @@ void __stdcall RENDERER_DrawOutOfGameScene() {
       return;
     }
 
-    D2gfx::D2GFX::D2GFX_GetScreenSize(&nScreenWidth, &nScreenHeight);
-    if (D2gfx::D2GFX::D2GFX_BeginScene(0, 0, 0, 0)) {
+    D2gfx::D2GFX::GetScreenSize(&nScreenWidth, &nScreenHeight);
+    if (D2gfx::D2GFX::BeginScene(0, 0, 0, 0)) {
       int nPositionX;
-      D2gfx::D2GFX::D2GFX_ClearScreen(0);
+      D2gfx::D2GFX::ClearScreen(0);
       if (gpOutOfGameBackgroundDC6) {
         memset(&sGfxData, 0, sizeof(sGfxData));
         sGfxData.pDC6 = gpOutOfGameBackgroundDC6;
@@ -665,7 +665,7 @@ void __stdcall RENDERER_DrawOutOfGameScene() {
         do {
           nPositionX = 0;
           do {
-            D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nPositionX, nPosition, -1, DRAW_SOLID, nullptr);
+            D2gfx::D2GFX::DrawImage(&sGfxData, nPositionX, nPosition, -1, DRAW_SOLID, nullptr);
             sGfxData.nFrameNumber++;
             nPositionX += 0x100;
           } while (nPositionX < 0x400);
@@ -675,7 +675,7 @@ void __stdcall RENDERER_DrawOutOfGameScene() {
 
         nPosition = 0;
         do {
-          D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nPosition, nScreenHeight - 1, -1, DRAW_SOLID, nullptr);
+          D2gfx::D2GFX::DrawImage(&sGfxData, nPosition, nScreenHeight - 1, -1, DRAW_SOLID, nullptr);
           sGfxData.nFrameNumber++;
           nPosition += 0x100;
         } while (nPosition < 0x400);
@@ -689,7 +689,7 @@ void __stdcall RENDERER_DrawOutOfGameScene() {
 
       DRAW_UI_Sprites();
       if (gnInitialFormState) {
-        D2gfx::D2GFX::D2GFX_DrawSolidRectAlpha(0, 0, nScreenWidth, nScreenHeight, 0, 0x7f);
+        D2gfx::D2GFX::DrawSolidRectAlpha(0, 0, nScreenWidth, nScreenHeight, 0, 0x7f);
       }
 
       for (pForm = pFormsList; pForm; pForm = pForm->pNext) {
@@ -699,7 +699,7 @@ void __stdcall RENDERER_DrawOutOfGameScene() {
       }
 
       DrawCursorOOG();
-      D2gfx::D2GFX::D2GFX_EndScene();
+      D2gfx::D2GFX::EndScene();
     }
 
     D2WINMAIN_FreeLeadingFormControls();
@@ -880,14 +880,14 @@ void __stdcall D2WIN_HandleSystemCommand(D2UIMouseMsgStrc * pMsg) {
     int nMonWorkWidth = sMonitorInfo.rcWork.right - sMonitorInfo.rcWork.left;
     int nMonWorkHeight = sMonitorInfo.rcWork.bottom - sMonitorInfo.rcWork.top;
     tagRECT rcTarget = {0};
-    DWORD dwResolutionMode = D2gfx::D2GFX::D2GFX_GetResolutionMode();
-    D2gfx::D2GFX::D2GFX_GetWindowSizeByResolutionMode(dwResolutionMode, (int*)&rcTarget.right, (int*)&rcTarget.bottom);
+    DWORD dwResolutionMode = D2gfx::D2GFX::GetResolutionMode();
+    D2gfx::D2GFX::GetWindowSizeByResolutionMode(dwResolutionMode, (int*)&rcTarget.right, (int*)&rcTarget.bottom);
     tagRECT rcDesktop;
     GetClientRect(GetDesktopWindow(), &rcDesktop);
     if (nClientWidth == rcTarget.right && nClientHeight == rcTarget.bottom && rcDesktop.right - rcDesktop.left > rcTarget.right && rcDesktop.bottom - rcDesktop.top > rcTarget.bottom) {
       rcTarget.left = rcWork.left;
       rcTarget.top = rcWork.top;
-      if (!D2gfx::D2GFX::D2GFX_GetFixAspect()) {
+      if (!D2gfx::D2GFX::GetFixAspect()) {
         return;
       }
 
@@ -914,10 +914,10 @@ void __stdcall D2WIN_HandleSystemCommand(D2UIMouseMsgStrc * pMsg) {
       }
     } else if (rcTarget.bottom < rcWork.bottom && rcTarget.right < rcWork.right) {
       tagRECT rcWindow = {0};
-      dwResolutionMode = D2gfx::D2GFX::D2GFX_GetResolutionMode();
-      D2gfx::D2GFX::D2GFX_GetWindowSizeByResolutionMode(dwResolutionMode, (int*)&rcWindow.right, (int*)&rcWindow.bottom);
+      dwResolutionMode = D2gfx::D2GFX::GetResolutionMode();
+      D2gfx::D2GFX::GetWindowSizeByResolutionMode(dwResolutionMode, (int*)&rcWindow.right, (int*)&rcWindow.bottom);
       SetWindowPos(hGameWnd, HWND_NOTOPMOST, 0, 0, rcWindow.right, rcWindow.bottom, 0x14);
-      D2gfx::D2GFX::D2GFX_UpdateWindowSize(dwResolutionMode);
+      D2gfx::D2GFX::UpdateWindowSize(dwResolutionMode);
     }
 
     pMsg->bHandled = 1;
@@ -936,7 +936,7 @@ void __stdcall D2WIN_HandleActivation(D2UIMouseMsgStrc * pMsg) {
       uint32_t nErrorState;
       nErrorState = Fog::Src::ErrorManager::GetErrorState();
       if (!nErrorState) {
-        D2gfx::D2GFX::D2GFX_OnActivationChange(0);
+        D2gfx::D2GFX::OnActivationChange(0);
         D2WinPalette::D2WINPALETTE_SetPaletteIndex(1);
       }
 
@@ -954,14 +954,14 @@ void __stdcall D2WIN_HandleActivation(D2UIMouseMsgStrc * pMsg) {
       // window stays shown. Reporting it would minimise the window and pause the renderer.
 #else
       if (gbWindowed != 1) {
-        D2gfx::D2GFX::D2GFX_OnActivationChange(1);
+        D2gfx::D2GFX::OnActivationChange(1);
       }
 #endif
     }
 
-    BOOL bIsCutScene = D2gfx::D2GFX::D2GFX_CheckCutScene();
+    BOOL bIsCutScene = D2gfx::D2GFX::CheckCutScene();
     if (bIsCutScene) {
-      D2gfx::D2GFX::D2GFX_EndCutSceneReturnSceneState();
+      D2gfx::D2GFX::EndCutSceneReturnSceneState();
     }
 
     pMsg->bHandled = 0;
@@ -1038,9 +1038,9 @@ void __fastcall D2WIN_TakeThrottledScreenshot(LPCSTR szFileName) {
 
     int nScreenWidth = 0;
     int nScreenHeight = 0;
-    D2gfx::D2GFX::D2GFX_GetScreenSize(&nScreenWidth, &nScreenHeight);
+    D2gfx::D2GFX::GetScreenSize(&nScreenWidth, &nScreenHeight);
     uint8_t* pBuffer = (uint8_t*)D2_ALLOC_AT(nScreenHeight * nScreenWidth * 3, ".\\Src\\D2WinMain.cpp", 0x6a7);
-    BOOL bGotBackBuffer = D2gfx::D2GFX::D2GFX_GetBackBuffer(pBuffer);
+    BOOL bGotBackBuffer = D2gfx::D2GFX::GetBackBuffer(pBuffer);
     if (bGotBackBuffer) {
       D2WIN_SaveScreenshotToFile(pBuffer, szFileName, nScreenWidth, nScreenHeight);
     }
@@ -1288,7 +1288,7 @@ void __stdcall D2WIN_HandleMouseLeave(D2UIMouseMsgStrc * pMsg) {
 BOOL __stdcall D2GFX_PreSetupBeforeCreatingWindow(HINSTANCE hInstance, eD2RendererMode eRenderedMode, BOOL bWindowed, BOOL bDontUseCompression) {
     D2GFX_eRendererMode = eRenderedMode;
     D2CMP::SRC::SpriteCache::SetCompressedDataGlobalAndSaveItToRegistry(bDontUseCompression);
-    BOOL BVar1 = D2gfx::D2GFX::D2GFX_Initialize(hInstance, (WNDPROC)WndProc, eRenderedMode, bWindowed);
+    BOOL BVar1 = D2gfx::D2GFX::Init(hInstance, (WNDPROC)WndProc, eRenderedMode, bWindowed);
     return BVar1;
 }
 
@@ -1388,10 +1388,10 @@ void __stdcall MOUSE_CaptureMousePosition(D2UIMouseMsgStrc * phWnd) {
     D2gfx::D2GFX::UpdateOSCursorVisibilty(1);
     int nMaxX;
     int nMaxY;
-    D2gfx::D2GFX::D2GFX_GetScreenSize(&nMaxX, &nMaxY);
+    D2gfx::D2GFX::GetScreenSize(&nMaxX, &nMaxY);
     nMaxX--;
     nMaxY--;
-    if (D2gfx::D2GFX::D2GFX_IsWindowActive()) {
+    if (D2gfx::D2GFX::IsWindowActive()) {
       BOOL bClamped = FALSE;
       if (nMouseX > nMaxX) {
         nMouseX = nMaxX;
@@ -1444,9 +1444,9 @@ void __stdcall TakeScreenshot() {
 
     int nScreenWidth = 0;
     int nScreenHeight = 0;
-    D2gfx::D2GFX::D2GFX_GetScreenSize(&nScreenWidth, &nScreenHeight);
+    D2gfx::D2GFX::GetScreenSize(&nScreenWidth, &nScreenHeight);
     uint8_t* pBuffer = (uint8_t*)D2_ALLOC_AT(nScreenHeight * nScreenWidth * 3, ".\\Src\\D2WinMain.cpp", 0x6a7);
-    BOOL bGotBackBuffer = D2gfx::D2GFX::D2GFX_GetBackBuffer(pBuffer);
+    BOOL bGotBackBuffer = D2gfx::D2GFX::GetBackBuffer(pBuffer);
     if (bGotBackBuffer) {
       D2WIN_SaveScreenshotToFile(pBuffer, (LPCSTR)0x0, nScreenWidth, nScreenHeight);
     }

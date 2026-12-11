@@ -4,7 +4,7 @@
   "file": "Source/D2Direct3D/Src/d3dBlocks.cpp",
   "functions": [
     {
-      "name": "D3D_CreateSystemMemoryTexturesForTiles",
+      "name": "CreateSystemMemoryTexturesForTiles",
       "address": "006bb5e0",
       "lines": [
         {
@@ -14,8 +14,8 @@
       ],
       "namespace": "D2Direct3D::d3dFloorCache",
       "calledFunctions": [
-        "D3D_CreateSystemMemoryTexturesForTiles",
-        "RENDERER_D3D_CreateSystemMemoryTexture",
+        "CreateSystemMemoryTexturesForTiles",
+        "CreateSystemMemoryTexture",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -26,7 +26,7 @@
       "dh": "f7e2903c"
     },
     {
-      "name": "D3D_FreeSystemMemoryTexturesForTiles",
+      "name": "FreeSystemMemoryTexturesForTiles",
       "address": "006bb640",
       "lines": [
         {
@@ -36,12 +36,12 @@
       ],
       "namespace": "D2Direct3D::d3dFloorCache",
       "calledFunctions": [
-        "D3D_FreeSystemMemoryTexturesForTiles"
+        "FreeSystemMemoryTexturesForTiles"
       ],
       "dh": "bb33b585"
     },
     {
-      "name": "D3D_DecompressRLESubtileToBuffer",
+      "name": "DecompressRLESubtileToBuffer",
       "address": "006bb6b0",
       "lines": [
         {
@@ -51,7 +51,7 @@
       ],
       "namespace": "D2Direct3D::d3dFloorCache",
       "calledFunctions": [
-        "D3D_DecompressRLESubtileToBuffer",
+        "DecompressRLESubtileToBuffer",
         "memset"
       ],
       "usedTypes": [
@@ -70,7 +70,7 @@
       ]
     },
     {
-      "name": "D3D_RenderTileComponentsToPixelBuffer",
+      "name": "DrawTileComponentsToPixelBuffer",
       "address": "006bb720",
       "lines": [
         {
@@ -80,7 +80,7 @@
       ],
       "namespace": "D2Direct3D::d3dFloorCache",
       "calledFunctions": [
-        "D3D_RenderTileComponentsToPixelBuffer",
+        "DrawTileComponentsToPixelBuffer",
         "memset"
       ],
       "usedTypes": [
@@ -105,7 +105,7 @@
       ]
     },
     {
-      "name": "D3D_RenderFloorTileToTexture",
+      "name": "DrawFloorTileToTexture",
       "address": "006bb870",
       "lines": [
         {
@@ -115,17 +115,17 @@
       ],
       "namespace": "D2Direct3D::d3dFloorCache",
       "calledFunctions": [
-        "D3D_RenderFloorTileToTexture",
+        "DrawFloorTileToTexture",
         "AllocEntry",
-        "D3DFLOOR_EnsureAvailableNode",
+        "EnsureAvailableNode",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "memset",
-        "DIRECTD3D_LogError",
-        "D3D_RenderTileComponentsToPixelBuffer",
-        "RENDERER_D3D_CopySurfacePixels",
-        "D3DFLOOR_PromoteNodeToMRU"
+        "DirectD3DLogError",
+        "DrawTileComponentsToPixelBuffer",
+        "CopySurfacePixels",
+        "PromoteNodeToMRU"
       ],
       "usedTypes": [
         "D2TileLibraryEntryStrc",
@@ -143,7 +143,7 @@
       ]
     },
     {
-      "name": "D3D_RenderSubtileToTexture",
+      "name": "DrawSubtileToTexture",
       "address": "006bba00",
       "lines": [
         {
@@ -153,14 +153,14 @@
       ],
       "namespace": "D2Direct3D::d3dFloorCache",
       "calledFunctions": [
-        "D3D_RenderSubtileToTexture",
-        "D3DSUBTILE_PromoteNodeToMRU",
-        "D3D_DecompressRLESubtileToBuffer",
-        "D3DSUBTILE_EnsureAvailableNode",
+        "DrawSubtileToTexture",
+        "PromoteNodeToMRU",
+        "DecompressRLESubtileToBuffer",
+        "EnsureAvailableNode",
         "memset",
-        "DIRECTD3D_LogError",
-        "RENDERER_D3D_ConvertPalettedTo16Bit",
-        "RENDERER_D3D_CopySurfacePixels",
+        "DirectD3DLogError",
+        "ConvertPalettedTo16Bit",
+        "CopySurfacePixels",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"

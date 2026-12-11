@@ -29,7 +29,7 @@ namespace D2Win { namespace D2GFX {
 // 1.14d mac: 0004a19f
 BOOL __stdcall CreateWindowWithChecks(BOOL bWindowed, int32_t nResolutionMode) {
     gbGfxWindowCreated = 1;
-    BOOL hWnd = D2gfx::D2GFX::D2GFX_CreateWindow(bWindowed, nResolutionMode);
+    BOOL hWnd = D2gfx::D2GFX::D2GfxCreateWindow(bWindowed, nResolutionMode);
     if (!hWnd) {
       return 0;
     }
@@ -77,7 +77,7 @@ BOOL __stdcall D2GFX_ShutdownSpriteCacheAndWindow() {
     gbGfxWindowCreated = 0;
     ghwndD2GFX_CachedWindow = (HWND)0x0;
     D2CMP::SRC::SpriteCache::Shutdown(1);
-    D2gfx::D2GFX::D2GFX_DestroyWindow();
+    D2gfx::D2GFX::D2GfxDestroyWindow();
     return 1;
 }
 
@@ -87,10 +87,10 @@ BOOL __stdcall D2GFX_ShutdownSpriteCacheAndWindow() {
 // UIMENU_PlayIntroAndReturnToMainScreen, ExitGamePlayCutScene) and it mirrors
 // SetResolutionModeWithEndCutScene @004f9060, which takes the mode as a parameter.
 // 004f5d60 is the driver dispatch through RENDERER_CurrentRenderedFunctions->nfpBeginCutScene
-// (D2GFX_BeginCutScene).
+// (BeginCutScene).
 DWORD __stdcall BeginCutSceneAtResolutionMode0() {
     gnResolutionMode = 0;
-    DWORD dwResult = D2gfx::D2GFX::D2GFX_BeginCutScene();
+    DWORD dwResult = D2gfx::D2GFX::BeginCutScene();
     return dwResult;
 }
 
@@ -117,13 +117,13 @@ static RECT gWindowRect = {0}; D2_STATIC_GUARD(gWindowRect, "D2Win::D2GFX::D2GFX
     if (!gnResolutionMode && !gWindowRect.right) {
       HWND hWndResult;
       hWndResult = D2gfx::D2GFX::GetHwnd();
-      D2gfx::D2GFX::D2GFX_GetScreenSize((int*)&gWindowRect.right, (int*)&gWindowRect.bottom);
+      D2gfx::D2GFX::GetScreenSize((int*)&gWindowRect.right, (int*)&gWindowRect.bottom);
       /* LPRECT lpRect for GetWindowRect */ /* HWND hWnd for GetWindowRect */ GetWindowRect(hWndResult, &gWindowRect);
     }
 
     gnResolutionMode = nResolutionMode;
     D2CMP::SRC::SpriteCache::Shutdown(1);
-    BOOL bResult = D2gfx::D2GFX::D2GFX_ResizeWindow(nResolutionMode, 0);
+    BOOL bResult = D2gfx::D2GFX::ResizeWindow(nResolutionMode, 0);
     if (!bResult) {
       Fog::Src::LogManager::LOGFILE_WriteStringToFile("Failed to resize window... this is fatal!");
       exit(-1);
@@ -136,7 +136,7 @@ static RECT gWindowRect = {0}; D2_STATIC_GUARD(gWindowRect, "D2Win::D2GFX::D2GFX
 
 // JMP thunk
 void __stdcall thunk_D2GFX_ClearCaches() {
-    ::D2gfx::D2GFX::D2GFX_ClearCaches();
+    ::D2gfx::D2GFX::ClearCaches();
 }
 
 }} // namespace D2Win::D2GFX

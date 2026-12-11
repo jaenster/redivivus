@@ -195,7 +195,7 @@ void OGL_PlayVideoFile(char * szFile, int nResolutionMode, BYTE * pBuffer, int n
       GLfloat x;
       __bzero(pBuffer, DAT_00552574 * DAT_00552578 * 4);
       DAT_00552580 = '\0';
-      D2gfx::D2GFX::D2GFX_GetScreenSize(&__frame0.nScreenWidth, &__frame0.nScreenHeight);
+      D2gfx::D2GFX::GetScreenSize(&__frame0.nScreenWidth, &__frame0.nScreenHeight);
       if (!(HBINK_00552584 || BOOL_005e9e30)) {
         FlushEvents(0xffff, 0);
         BinkSetSoundSystem(PTR_BINK_OpenSoundManager_00396374, 0);

@@ -279,7 +279,7 @@ void OGL_DrawPerspectiveImage(D2GfxDataStrc * pData, int nX, int nY, DWORD dwGam
     glEnd();
 }
 
-// Was named RENDERER_GLIDE_GetSpriteMetadata after its Windows Glide counterpart (Game.exe 0050a260); this is the OpenGL renderer's own copy.
+// Was named sGetSpriteMetadata after its Windows Glide counterpart (Game.exe 0050a260); this is the OpenGL renderer's own copy.
 // 1.14d mac: 002e33a9
 static BOOL OGL_GetSpriteMetadata(D2GfxDataStrc * pData, D2OGLSpriteStrc * pSprite) {
     BOOL BVar2 = 0;
@@ -512,7 +512,7 @@ static BOOL OGL_PrepareCelTexture(D2OGLSpriteStrc * pSprite, BYTE * pPalette, BY
     return 1;
 }
 
-// Was named RENDERER_GLIDE_SetDrawMode after its Windows Glide counterpart (Game.exe 0050abf0); this is the OpenGL renderer's own copy.
+// Was named sSetDrawMode after its Windows Glide counterpart (Game.exe 0050abf0); this is the OpenGL renderer's own copy.
 // 1.14d mac: 002e3934
 static BYTE OGL_SetDrawMode(int nDrawMode) {
     switch (nDrawMode) {
@@ -569,7 +569,7 @@ BOOL OGL_DrawImage(D2GfxDataStrc * pData, int nX, int nY, DWORD dwGamma, int nDr
 }
 
 // OpenGL: draws a sprite cel as one textured quad - colour from OGL_ApplyColorLighting, blending set by OGL_SetColorCombine, scaled for perspective when it is on - through glBegin/glColor4ubv/glTexCoord2f/glVertex2f.
-// Was named RENDERER_GLIDE_DrawPalettedQuad after its Windows Glide counterpart (Game.exe 0050a9a0); this is the OpenGL renderer's own copy.
+// Was named sDrawPalettedQuad after its Windows Glide counterpart (Game.exe 0050a9a0); this is the OpenGL renderer's own copy.
 // 1.14d mac: 002e3ab2
 static void OGL_DrawPalettedQuad(D2OGLSpriteStrc * pSprite, int nX, int nY, DWORD dwGamma, int nColorIndex, BYTE nAlpha, BOOL bUseColorIndex, int nTexWidth, int nTexHeight) {
     int iVar4;

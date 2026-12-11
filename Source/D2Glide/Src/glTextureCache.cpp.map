@@ -4,7 +4,7 @@
   "file": "Source/D2Glide/Src/glTextureCache.cpp",
   "functions": [
     {
-      "name": "GLTEXCACHE_Initialize",
+      "name": "GlTexCacheInit",
       "address": "0050e890",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Glide::glTextureCache",
       "calledFunctions": [
-        "GLTEXCACHE_Initialize",
+        "GlTexCacheInit",
         "AllocClientMemory",
         "memset"
       ],
@@ -44,7 +44,7 @@
       ]
     },
     {
-      "name": "GLTEXCACHE_AppendNodeToTail",
+      "name": "sGlTexCacheAppendNodeToTail",
       "address": "0050ea40",
       "lines": [
         {
@@ -54,7 +54,7 @@
       ],
       "namespace": "D2Glide::glTextureCache",
       "calledFunctions": [
-        "GLTEXCACHE_AppendNodeToTail"
+        "sGlTexCacheAppendNodeToTail"
       ],
       "usedTypes": [
         "GlTextureCacheNodeStrc",
@@ -140,7 +140,7 @@
       ]
     },
     {
-      "name": "GLTEXCACHE_RemoveNodeByIndex",
+      "name": "GlTexCacheRemoveNodeByIndex",
       "address": "0050eae0",
       "lines": [
         {
@@ -150,7 +150,7 @@
       ],
       "namespace": "D2Glide::glTextureCache",
       "calledFunctions": [
-        "GLTEXCACHE_RemoveNodeByIndex"
+        "GlTexCacheRemoveNodeByIndex"
       ],
       "usedTypes": [
         "GlTextureCacheNodeStrc",
@@ -169,7 +169,7 @@
       ]
     },
     {
-      "name": "GLTEXCACHE_AllocateNode",
+      "name": "sGlTexCacheAllocNode",
       "address": "0050eb60",
       "lines": [
         {
@@ -179,7 +179,7 @@
       ],
       "namespace": "D2Glide::glTextureCache",
       "calledFunctions": [
-        "GLTEXCACHE_AllocateNode",
+        "sGlTexCacheAllocNode",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -198,7 +198,7 @@
       ]
     },
     {
-      "name": "GLTEXCACHE_PromoteNodeToMRU",
+      "name": "GlTexCachePromoteNodeToMRU",
       "address": "0050ebe0",
       "lines": [
         {
@@ -208,9 +208,9 @@
       ],
       "namespace": "D2Glide::glTextureCache",
       "calledFunctions": [
-        "GLTEXCACHE_PromoteNodeToMRU",
-        "GLTEXCACHE_RemoveNodeByIndex",
-        "GLTEXCACHE_AppendNodeToTail",
+        "GlTexCachePromoteNodeToMRU",
+        "GlTexCacheRemoveNodeByIndex",
+        "sGlTexCacheAppendNodeToTail",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -232,7 +232,7 @@
       ]
     },
     {
-      "name": "GLTEXCACHE_EvictLRU",
+      "name": "GlTexCacheEvictLRU",
       "address": "0050ec40",
       "lines": [
         {
@@ -242,7 +242,7 @@
       ],
       "namespace": "D2Glide::glTextureCache",
       "calledFunctions": [
-        "GLTEXCACHE_EvictLRU"
+        "GlTexCacheEvictLRU"
       ],
       "usedTypes": [
         "GlTextureCacheNodeStrc",
@@ -257,7 +257,7 @@
       ]
     },
     {
-      "name": "GLTEXCACHE_Destroy",
+      "name": "GlTexCacheDestroy",
       "address": "0050ecb0",
       "lines": [
         {
@@ -267,8 +267,8 @@
       ],
       "namespace": "D2Glide::glTextureCache",
       "calledFunctions": [
-        "GLTEXCACHE_Destroy",
-        "GLTEXCACHE_EvictLRU",
+        "GlTexCacheDestroy",
+        "GlTexCacheEvictLRU",
         "FreeClientMemory"
       ],
       "usedTypes": [
@@ -288,7 +288,7 @@
       ]
     },
     {
-      "name": "GLTEXCACHE_EnsureCapacity",
+      "name": "GlTexCacheEnsureCapacity",
       "address": "0050ed10",
       "lines": [
         {
@@ -298,8 +298,8 @@
       ],
       "namespace": "D2Glide::glTextureCache",
       "calledFunctions": [
-        "GLTEXCACHE_EnsureCapacity",
-        "GLTEXCACHE_AllocateNode"
+        "GlTexCacheEnsureCapacity",
+        "sGlTexCacheAllocNode"
       ],
       "usedTypes": [
         "GlTextureCacheNodeStrc",

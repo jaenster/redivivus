@@ -42,7 +42,7 @@
       "calledFunctions": [
         "Draw",
         "memset",
-        "D2GFX_DrawImage"
+        "DrawImage"
       ],
       "usedTypes": [
         "D2GfxDataStrc",

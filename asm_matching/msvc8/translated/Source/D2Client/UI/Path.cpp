@@ -54,7 +54,7 @@ void __fastcall TypeOfUiOverlayOverWorld(uint32_t eBorderType) {
     }
 
     gnBorderType = eBorderType;
-    D2gfx::D2GFX::D2GFX_SetOverlayMode(MouseYRelatedB);
+    D2gfx::D2GFX::SetOverlayMode(MouseYRelatedB);
     int nViewOffsetX = SpellSel::WindowSizeX / 4;
     switch (eBorderType) {
       case 0:
@@ -97,7 +97,7 @@ int32_t __stdcall DRAW_GetWorldOffsetY() {
 void __fastcall ConvertCoordToPerspectiveView(int * pX, int * pY) {
     int nX = *pX;
     int nY = *pY;
-    uint32_t bPerspective = D2gfx::D2GFX::D2GFX_IsPerspectiveActive();
+    uint32_t bPerspective = D2gfx::D2GFX::IsPerspectiveActive();
     if (bPerspective) {
       int nDiv;
       nY += nY / -40;
@@ -119,7 +119,7 @@ void __fastcall DRAW_DrawRoomUnits(D2RoomStrc * pRoom) {
       for (D2UnitStrc* pUnit = pRoom->pUnitList; pUnit; pUnit = pUnit->pRoomNext) {
         const int nX = D2Common::Units::GetScreenX(pUnit) - MouseXOffset;
         const int nY = D2Common::Units::GetScreenY(pUnit) - MouseYOffset;
-        D2gfx::D2GFX::D2GFX_DrawSolidRectEx(nX, nY, nX + 4, nY + 4, 0xff, DRAW_SOLID);
+        D2gfx::D2GFX::DrawSolidRectEx(nX, nY, nX + 4, nY + 4, 0xff, DRAW_SOLID);
         if (pUnit && UnitGetType(pUnit) == UNIT_WARP) {
           // The asm walks unit+0x54 as a list of {x at 0x0, y at 0x4, next at 0x20} nodes, a
           // layout that is not D2GfxInfoStrc (0x00..0x27 are its component flags). The body never
@@ -127,7 +127,7 @@ void __fastcall DRAW_DrawRoomUnits(D2RoomStrc * pRoom) {
           // UNIT_WARP and AllocUnit zeroes the unit), and nothing calls this function. The next
           // link is read as 4 bytes, as the 32-bit pointer was.
           for (D2GfxInfoStrc* pGfxInfo = pUnit->pGfxInfo; pGfxInfo; pGfxInfo = (D2GfxInfoStrc*)(uintptr_t)*(uint32_t*)(pGfxInfo->nComponentFlags + 0x20)) {
-            D2gfx::D2GFX::D2GFX_DrawLine(D2Common::Units::GetScreenX(pUnit) - MouseXOffset, D2Common::Units::GetScreenY(pUnit) - MouseYOffset, *(int*)pGfxInfo->nComponentFlags - MouseXOffset, *(int*)(pGfxInfo->nComponentFlags + 4) - MouseYOffset, 0xff, 0xff);
+            D2gfx::D2GFX::DrawLine(D2Common::Units::GetScreenX(pUnit) - MouseXOffset, D2Common::Units::GetScreenY(pUnit) - MouseYOffset, *(int*)pGfxInfo->nComponentFlags - MouseXOffset, *(int*)(pGfxInfo->nComponentFlags + 4) - MouseYOffset, 0xff, 0xff);
           }
         }
       }
@@ -140,7 +140,7 @@ void __fastcall DEBUG_DrawRoomBoundsRect(int32_t nX, int32_t nY, BYTE bColor) {
     rect.top = nY - MouseYOffset;
     rect.right = nX - MouseXOffset + 0x10;
     rect.bottom = nY - MouseYOffset + 0x10;
-    D2gfx::D2GFX::D2GFX_DrawRect(&rect, bColor);
+    D2gfx::D2GFX::DrawRect(&rect, bColor);
 }
 
 void __stdcall DEBUG_DrawUnitShadowBounds(D2UnitStrc * pUnit) {
@@ -157,17 +157,17 @@ void __stdcall DEBUG_DrawUnitShadowBounds(D2UnitStrc * pUnit) {
     int32_t nTop = pLvlWarpTxt->SelectY - MouseYOffset + nY;
     int32_t nRight = pLvlWarpTxt->SelectDX + nLeft;
     int32_t nBottom = pLvlWarpTxt->SelectDY + nTop;
-    D2gfx::D2GFX::D2GFX_DrawLine(nLeft, nTop, nLeft, nBottom, 0xff, 0xff);
-    D2gfx::D2GFX::D2GFX_DrawLine(nLeft, nTop, nRight, nTop, 0xff, 0xff);
-    D2gfx::D2GFX::D2GFX_DrawLine(nLeft, nBottom, nRight, nBottom, 0xff, 0xff);
-    D2gfx::D2GFX::D2GFX_DrawLine(nRight, nTop, nRight, nBottom, 0xff, 0xff);
+    D2gfx::D2GFX::DrawLine(nLeft, nTop, nLeft, nBottom, 0xff, 0xff);
+    D2gfx::D2GFX::DrawLine(nLeft, nTop, nRight, nTop, 0xff, 0xff);
+    D2gfx::D2GFX::DrawLine(nLeft, nBottom, nRight, nBottom, 0xff, 0xff);
+    D2gfx::D2GFX::DrawLine(nRight, nTop, nRight, nBottom, 0xff, 0xff);
     nX += 1;
     RECT rect;
     rect.left = nX - MouseXOffset - 0x10;
     rect.right = nX - MouseXOffset + 0x10;
     rect.top = nY - MouseYOffset;
     rect.bottom = nY - MouseYOffset + 0x10;
-    D2gfx::D2GFX::D2GFX_DrawRect(&rect, 0xff);
+    D2gfx::D2GFX::DrawRect(&rect, 0xff);
     nX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
     nY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
     nX += pLvlWarpTxt->ExitWalkX;
@@ -178,7 +178,7 @@ void __stdcall DEBUG_DrawUnitShadowBounds(D2UnitStrc * pUnit) {
     rect.right = nX - MouseXOffset + 0x10;
     rect.top = nY - MouseYOffset;
     rect.bottom = nY - MouseYOffset + 0x10;
-    D2gfx::D2GFX::D2GFX_DrawRect(&rect, 0x2d);
+    D2gfx::D2GFX::DrawRect(&rect, 0x2d);
 }
 
 void __stdcall DEBUG_DrawWarpUnitBounds() {
@@ -256,10 +256,10 @@ void __stdcall DRAW_DrawRoomCollisionGrid(D2RoomStrc * pRoom) {
         rect.right = nScreenX - MouseXOffset + 0x10;
         rect.top = nScreenY - MouseYOffset;
         rect.bottom = rect.top + 0x10;
-        D2gfx::D2GFX::D2GFX_DrawRect(&rect, 'F');
+        D2gfx::D2GFX::DrawRect(&rect, 'F');
         nScreenX += -7 - MouseXOffset;
         nScreenY -= MouseYOffset;
-        D2gfx::D2GFX::D2GFX_DrawString(nScreenX, nScreenY, "%d", nGridIndex);
+        D2gfx::D2GFX::DrawString(nScreenX, nScreenY, "%d", nGridIndex);
         nX += 5;
         nXEnd = roomCoords.dwXSize + 5 + roomCoords.dwXStart;
         nXStart = roomCoords.dwXStart;
@@ -300,7 +300,7 @@ void __stdcall DRAW_DrawRoomWallTiles(D2RoomStrc * pRoom) {
         rect.right = nDiamondX - MouseXOffset + 0x10;
         rect.top = nScreenY - MouseYOffset;
         rect.bottom = nScreenY - MouseYOffset + 0x10;
-        D2gfx::D2GFX::D2GFX_DrawRect(&rect, 0x78);
+        D2gfx::D2GFX::DrawRect(&rect, 0x78);
       } else if (pTile->nFlags & 0x800) {
         DEBUG_DrawRoomBoundsRect(nScreenX + 0x10, nScreenY + 8, 0x78);
       } else {
@@ -309,7 +309,7 @@ void __stdcall DRAW_DrawRoomWallTiles(D2RoomStrc * pRoom) {
 
       nScreenX -= MouseXOffset + 7;
       nScreenY -= MouseYOffset;
-      D2gfx::D2GFX::D2GFX_DrawString(nScreenX, nScreenY, "%d", pTile->pRoomCoordList->nIndex);
+      D2gfx::D2GFX::DrawString(nScreenX, nScreenY, "%d", pTile->pRoomCoordList->nIndex);
     }
 
     if (pRoom == UNIT::CUnit::GetCurrentRoom()) {
@@ -327,16 +327,16 @@ void __stdcall DRAW_DrawRoomWallTiles(D2RoomStrc * pRoom) {
         }
 
         if (pRoom == UNIT::CUnit::GetCurrentRoom()) {
-          D2gfx::D2GFX::D2GFX_DrawLine(anX[0], anY[0], anX[0], anY[0] + 0x10, 0x78, 0xff);
-          D2gfx::D2GFX::D2GFX_DrawLine(anX[1], anY[1], anX[1] + 0x10, anY[1], 0x78, 0xff);
-          D2gfx::D2GFX::D2GFX_DrawLine(anX[2], anY[2], anX[2] - 0x10, anY[2], 0x78, 0xff);
-          D2gfx::D2GFX::D2GFX_DrawLine(anX[3], anY[3], anX[3], anY[3] - 0x10, 0x78, 0xff);
+          D2gfx::D2GFX::DrawLine(anX[0], anY[0], anX[0], anY[0] + 0x10, 0x78, 0xff);
+          D2gfx::D2GFX::DrawLine(anX[1], anY[1], anX[1] + 0x10, anY[1], 0x78, 0xff);
+          D2gfx::D2GFX::DrawLine(anX[2], anY[2], anX[2] - 0x10, anY[2], 0x78, 0xff);
+          D2gfx::D2GFX::DrawLine(anX[3], anY[3], anX[3], anY[3] - 0x10, 0x78, 0xff);
         }
 
-        D2gfx::D2GFX::D2GFX_DrawLine(anX[0], anY[0], anX[1], anY[1], 0x78, 0xff);
-        D2gfx::D2GFX::D2GFX_DrawLine(anX[0], anY[0], anX[2], anY[2], 0x78, 0xff);
-        D2gfx::D2GFX::D2GFX_DrawLine(anX[1], anY[1], anX[3], anY[3], 0x78, 0xff);
-        D2gfx::D2GFX::D2GFX_DrawLine(anX[2], anY[2], anX[3], anY[3], 0x78, 0xff);
+        D2gfx::D2GFX::DrawLine(anX[0], anY[0], anX[1], anY[1], 0x78, 0xff);
+        D2gfx::D2GFX::DrawLine(anX[0], anY[0], anX[2], anY[2], 0x78, 0xff);
+        D2gfx::D2GFX::DrawLine(anX[1], anY[1], anX[3], anY[3], 0x78, 0xff);
+        D2gfx::D2GFX::DrawLine(anX[2], anY[2], anX[3], anY[3], 0x78, 0xff);
       }
     }
 }
@@ -345,7 +345,7 @@ void __stdcall DRAW_DrawRoomWallTiles(D2RoomStrc * pRoom) {
 void __stdcall DEBUG_DrawLogicalRoomOverlay() {
     int nX;
     int nY;
-    eD2RendererMode eRendererMode_lcl = D2gfx::D2GFX::D2GFX_GetRendererMode();
+    eD2RendererMode eRendererMode_lcl = D2gfx::D2GFX::GetRendererMode();
     if (eRendererMode_lcl == RENDERED_DirectDraw) {
       return;
     }
@@ -371,7 +371,7 @@ void __stdcall DEBUG_DrawLogicalRoomOverlay() {
 
     D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
     int32_t nGridIndex = D2Common::DUNGEON::Dungeon::GetGridIndex(pRoom, nX, nY);
-    D2gfx::D2GFX::D2GFX_DrawString(10, 0x37, "Logical Room->%d", nGridIndex);
+    D2gfx::D2GFX::DrawString(10, 0x37, "Logical Room->%d", nGridIndex);
     DRAW_DrawRoomCollisionGrid(pRoom);
     DRAW_DrawRoomWallTiles(pRoom);
 }

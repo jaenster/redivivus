@@ -45,12 +45,12 @@ static HFONT RENDERER_WINDOWED_hDebugFont = 0; D2_STATIC_GUARD(RENDERER_WINDOWED
 namespace D2Gdi::Renderer::Windowed {
 
 // Windowed GDI renderer helper functions - DIB section allocation, palette conversion, line drawing (Bresenham), crop rect calculation, Smacker video blitting
-void __stdcall RENDERER_WINDOWED_CreateDebugFont() {
+void __stdcall CreateDebugFont() {
     /* LPCSTR pszFaceName for CreateFontA */ /* DWORD iPitchAndFamily for CreateFontA */ /* DWORD iQuality for CreateFontA */ /* DWORD iClipPrecision for CreateFontA */ /* DWORD iOutPrecision for CreateFontA */ /* DWORD iCharSet for CreateFontA */ /* DWORD bStrikeOut for CreateFontA */ /* DWORD bUnderline for CreateFontA */ /* DWORD bItalic for CreateFontA */ /* int cWeight for CreateFontA */ /* int cOrientation for CreateFontA */ /* int cEscapement for CreateFontA */ /* int cWidth for CreateFontA */ /* int cHeight for CreateFontA */ RENDERER_WINDOWED_hDebugFont = CreateFontA(10, 0, 0, 0, 400, 0, 0, 0, 0, 0, 0, 0, 1, "Courier");
 }
 
 // Windowed GDI renderer helper functions - DIB section allocation, palette conversion, line drawing (Bresenham), crop rect calculation, Smacker video blitting
-void __stdcall RENDERER_WINDOWED_DestroyDebugFont() {
+void __stdcall FreeDebugFont() {
     /* HGDIOBJ ho for DeleteObject */ DeleteObject(RENDERER_WINDOWED_hDebugFont);
 }
 
@@ -64,7 +64,7 @@ void __fastcall DrawString(int nPosX, int nPosY, char * szFormat, va_list va) {
     /* va_list arglist for wvsprintfA */ /* LPCSTR param_2 for wvsprintfA */ /* LPSTR param_1 for wvsprintfA */ wvsprintfA(szFormatted, szFormat, va);
     HDC hdc = GetDC((HWND)0x0);
     HDC hdcMem = CreateCompatibleDC(hdc);
-    HBITMAP hBitmap = RENDERER_WINDOWED_GetBitmapHandle();
+    HBITMAP hBitmap = GetBitmapHandle();
     /* HGDIOBJ h for SelectObject */ /* HDC hdc for SelectObject */ SelectObject(hdcMem, hBitmap);
     /* HGDIOBJ h for SelectObject */ /* HDC hdc for SelectObject */ SelectObject(hdcMem, RENDERER_WINDOWED_hDebugFont);
     /* COLORREF color for SetTextColor */ /* HDC hdc for SetTextColor */ SetTextColor(hdcMem, gGlideDebugCharGfxHandle);
@@ -81,13 +81,13 @@ void __fastcall DrawLight(DWORD * pLight, DWORD * pPlayerLight, int nPosX, int n
 }
 
 // Windowed GDI renderer helper functions - DIB section allocation, palette conversion, line drawing (Bresenham), crop rect calculation, Smacker video blitting
-BOOL __stdcall RENDERER_WINDOWED_CheckBlendedShadowsEnabled() {
+BOOL __stdcall CheckBlendedShadowsEnabled() {
     return pD2GFXRenderedDataStrc->bBlendedShadows;
 }
 
 void __fastcall DrawSolidRectEx(int nXStart, int nYStart, int nXEnd, int nYEnd, BYTE dwColor, int nDrawMode) {
     int nBlendMode;
-    uint8_t* pPaletteTable = RENDERER_WINDOWED_GetPalettePointer(nDrawMode, (uint32_t*)&nBlendMode);
+    uint8_t* pPaletteTable = GetPalettePointer(nDrawMode, (uint32_t*)&nBlendMode);
     const int nX1 = min(max(nXStart, 0), RENDERER_nWindowWidth - 1); // steer-ok: windef.h min/max macros
     const int nX2 = min(max(nXEnd, 0), RENDERER_nWindowWidth - 1); // steer-ok: windef.h min/max macros
     if (nX1 == nX2) {
@@ -166,7 +166,7 @@ void __fastcall DrawSolidRectAlpha(int nXStart, int nYStart, int nXEnd, int nYEn
 }
 
 // Windowed GDI renderer helper functions - DIB section allocation, palette conversion, line drawing (Bresenham), crop rect calculation, Smacker video blitting
-void __fastcall RENDERER_WINDOWED_DrawPixel(int nPosX, int nPosY, BYTE byColor) {
+void __fastcall DrawPixel(int nPosX, int nPosY, BYTE byColor) {
     if (!(nPosX >= 0 && nPosX < RENDERER_nWindowWidth && nPosY >= 0 && nPosY < RENDERER_nWindowHeight)) {
       return;
     }
@@ -226,7 +226,7 @@ void __fastcall DrawLine(int nXStart, int nYStart, int nXEnd, int nYEnd, BYTE dw
 }
 
 // Bresenham line drawing with 16-bit fixed-point sub-pixel tracking. Calculates delta vector and integer distance via crude integer square root. Steps along line with nDeltaX/nDeltaY accumulators (±0xFFFF threshold triggers pixel advance). Aggressively clips during iteration - exits early if coordinates leave window bounds. Plots pixel via direct ppvBits_007c9154 write at (nX + nY*RENDERER_nWindowWidth).
-static void __stdcall RENDERER_WINDOWED_DrawLineBresenham(POINT * pnStartPoint, POINT * pnEndPoint, BYTE byColorParam) {
+static void __stdcall DrawLineBresenham(POINT * pnStartPoint, POINT * pnEndPoint, BYTE byColorParam) {
     int nDeltaX = pnEndPoint->x - pnStartPoint->x;
     int nDeltaY = pnEndPoint->y - pnStartPoint->y;
     if (!nDeltaX && !nDeltaY) {
@@ -329,10 +329,10 @@ void __fastcall DrawRect(RECT * pRect, int nPaletteIndex) {
     ptBottom.y = nBottom;
     ptLeft.x = pRect->left;
     ptLeft.y = pRect->top + (nHeight >> 1);
-    RENDERER_WINDOWED_DrawLineBresenham(&ptTop, &ptRight, nPaletteIndex);
-    RENDERER_WINDOWED_DrawLineBresenham(&ptRight, &ptBottom, nPaletteIndex);
-    RENDERER_WINDOWED_DrawLineBresenham(&ptBottom, &ptLeft, nPaletteIndex);
-    RENDERER_WINDOWED_DrawLineBresenham(&ptLeft, &ptTop, nPaletteIndex);
+    DrawLineBresenham(&ptTop, &ptRight, nPaletteIndex);
+    DrawLineBresenham(&ptRight, &ptBottom, nPaletteIndex);
+    DrawLineBresenham(&ptBottom, &ptLeft, nPaletteIndex);
+    DrawLineBresenham(&ptLeft, &ptTop, nPaletteIndex);
 }
 
 void __fastcall DrawRectEx(RECT * pRect, int nPaletteIndex) {
@@ -361,10 +361,10 @@ void __fastcall DrawRectEx(RECT * pRect, int nPaletteIndex) {
     aCorners[2].y = pRect->bottom;
     aCorners[0].x = nLeft;
     aCorners[0].y = pRect->bottom;
-    RENDERER_WINDOWED_DrawLineBresenham(&aCorners[1], &aCorners[3], nPaletteIndex);
-    RENDERER_WINDOWED_DrawLineBresenham(&aCorners[3], &aCorners[2], nPaletteIndex);
-    RENDERER_WINDOWED_DrawLineBresenham(&aCorners[2], &aCorners[0], nPaletteIndex);
-    RENDERER_WINDOWED_DrawLineBresenham(&aCorners[0], &aCorners[1], nPaletteIndex);
+    DrawLineBresenham(&aCorners[1], &aCorners[3], nPaletteIndex);
+    DrawLineBresenham(&aCorners[3], &aCorners[2], nPaletteIndex);
+    DrawLineBresenham(&aCorners[2], &aCorners[0], nPaletteIndex);
+    DrawLineBresenham(&aCorners[0], &aCorners[1], nPaletteIndex);
 }
 
 void __fastcall DrawSolidRect(tagRECT * pRect, uint8_t nPaletteIndex) {
@@ -420,7 +420,7 @@ void __fastcall DrawSolidSquare(POINT * pPoint, BYTE nSize, BYTE nPaletteIndex) 
 }
 
 // Windowed GDI renderer helper functions - DIB section allocation, palette conversion, line drawing (Bresenham), crop rect calculation, Smacker video blitting
-void __stdcall RENDERER_WINDOWED_ClearFramebuffer(int bPartial) {
+void __stdcall ClearFramebuffer(int bPartial) {
     if (bPartial) {
       memset(gpRenderBackBufferBits, 0, (RENDERER_nWindowHeight - 0x2f) * RENDERER_nWindowWidth);
       return;
@@ -430,12 +430,12 @@ void __stdcall RENDERER_WINDOWED_ClearFramebuffer(int bPartial) {
 }
 
 void __fastcall ClearScreen(BOOL bPartial) {
-    RENDERER_WINDOWED_ClearFramebuffer(bPartial);
+    ClearFramebuffer(bPartial);
 }
 
 // Windowed GDI renderer helper functions - DIB section allocation, palette conversion, line drawing (Bresenham), crop rect calculation, Smacker video blitting
-void __fastcall RENDERER_WINDOWED_ClearScreen(int nParam, BYTE nRed, BYTE nGreen, BYTE nBlue) {
-    RENDERER_WINDOWED_ClearFramebuffer(nParam);
+void __fastcall ClearScreen2(int nParam, BYTE nRed, BYTE nGreen, BYTE nBlue) {
+    ClearFramebuffer(nParam);
 }
 
 } // namespace D2Gdi::Renderer::Windowed

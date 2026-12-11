@@ -6120,7 +6120,7 @@ static void __stdcall UIMENU_PlayCutScene(char * szSceneName, D2ControlMsg * pCo
       }
 
       MAINMENU_GetLocalizedFilePath(szFilePath, szSceneName, szResolution);
-      D2gfx::D2GFX::D2GFX_PlayCutScene(szFilePath, nFlags, nullptr);
+      D2gfx::D2GFX::PlayCutScene(szFilePath, nFlags, nullptr);
       D2Win::D2GFX::SetResolutionModeWithEndCutScene(1);
     }
 
@@ -7090,7 +7090,7 @@ void __stdcall MAINMENU_PlayExpansionIntro() {
       sprintf(szVideoPath, "%s\\video\\%s\\D2x_Intro%s.bik", "DATA\\LOCAL", "ENG", szVidSuffix);
     }
 
-    D2gfx::D2GFX::D2GFX_PlayCutScene(szVideoPath, nCutSceneFlags, nullptr);
+    D2gfx::D2GFX::PlayCutScene(szVideoPath, nCutSceneFlags, nullptr);
     nCutSceneFlags = Storm::Source::SReg::SRegLoadString("Diablo II", "Aux Battle.net", 0, szRegValue, 100);
     if (nCutSceneFlags) {
       long int nVerA;
@@ -7115,7 +7115,7 @@ void __stdcall MAINMENU_PlayD2Intro() {
     }
 
     MAINMENU_GetLocalizedFilePath(szVideoPath, "%s\\video\\%s\\d2intro%s.bik", szResolution);
-    D2gfx::D2GFX::D2GFX_PlayCutScene(szVideoPath, nCutSceneFlags, nullptr);
+    D2gfx::D2GFX::PlayCutScene(szVideoPath, nCutSceneFlags, nullptr);
     UIMENU_MainScreenBeforeMenu();
 }
 
@@ -8231,13 +8231,13 @@ void __stdcall PlaysBlizzardNorthCutScene() {
     if (bCutSceneStarted) {
       bIsExpansion = Fog::Src::LogManager::GetLoggerStateStub();
       if (!bIsExpansion) {
-        D2gfx::D2GFX::D2GFX_PlayCutScene("Data\\Local\\Video\\New_BLIZ640x480.bik", 0, nullptr);
+        D2gfx::D2GFX::PlayCutScene("Data\\Local\\Video\\New_BLIZ640x480.bik", 0, nullptr);
         nLine = 0;
-        D2gfx::D2GFX::D2GFX_PlayCutScene("Data\\Local\\Video\\BlizNorth640x480.bik", 0, nullptr);
+        D2gfx::D2GFX::PlayCutScene("Data\\Local\\Video\\BlizNorth640x480.bik", 0, nullptr);
       } else {
-        D2gfx::D2GFX::D2GFX_PlayCutScene("Data\\Local\\Video\\New_BLIZ640x240.bik", 2, nullptr);
+        D2gfx::D2GFX::PlayCutScene("Data\\Local\\Video\\New_BLIZ640x240.bik", 2, nullptr);
         nLine = 2;
-        D2gfx::D2GFX::D2GFX_PlayCutScene("Data\\Local\\Video\\BlizNorth640x240.bik", 2, nullptr);
+        D2gfx::D2GFX::PlayCutScene("Data\\Local\\Video\\BlizNorth640x240.bik", 2, nullptr);
       }
 
       bBnetRegEntry = MAINMENU_ReadBattleNetRegistry();
@@ -8525,7 +8525,7 @@ int32_t __fastcall fAPPMODE_launcher_ReturnAppMode_Caller(D2IniConfigStrc * pD2I
         D2IniData_launcher->bMainMenuEntered = 1;
         D2Win::D2GFX::D2GFX_SetVideoMode(1);
 #if !D2_MAC_CARBON
-        D2gfx::D2GFX::D2GFX_UpdateWindowSize(1);
+        D2gfx::D2GFX::UpdateWindowSize(1);
 #endif
         OogCurrentCharSelectionMode = nSkipToOpen ? CHAR_SELECTION_BNET_OPEN_Unsure : CHAR_SELECTION_BNET;
         UIMENU_MainMenuAgain();
@@ -8534,7 +8534,7 @@ int32_t __fastcall fAPPMODE_launcher_ReturnAppMode_Caller(D2IniConfigStrc * pD2I
           OogCurrentCharSelectionMode = CHAR_SELECTION_SP;
           D2Win::D2GFX::D2GFX_SetVideoMode(1);
 #if !D2_MAC_CARBON
-          D2gfx::D2GFX::D2GFX_UpdateWindowSize(1);
+          D2gfx::D2GFX::UpdateWindowSize(1);
 #endif
           /* Show intro and first screen without menus */ PlaysBlizzardNorthCutScene();
           D2IniData_launcher->bMainMenuEntered = 1;

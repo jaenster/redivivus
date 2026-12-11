@@ -1035,12 +1035,12 @@ void __stdcall DRAW_ConfigControlsMenu() {
     sGfxData.pDC6 = gpUICtrlConfigScrollbarDC6;
     sGfxData.nFrameNumber = 0xd;
     for (int i = 0; i < ((UI_CONFIG_PANEL_TOP + 0x131) - (UI_CONFIG_PANEL_TOP + 0x2f)) / 0xc; i++) {
-      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, UI_CONFIG_PANEL_RIGHT - 0x1f, UI_CONFIG_PANEL_TOP + 0x3b + i * 0xc, -1, DRAW_SOLID, nullptr);
+      D2gfx::D2GFX::DrawImage(&sGfxData, UI_CONFIG_PANEL_RIGHT - 0x1f, UI_CONFIG_PANEL_TOP + 0x3b + i * 0xc, -1, DRAW_SOLID, nullptr);
     }
 
     sGfxData.nFrameNumber = 0xe;
     for (int i = 0; i < gnUICtrlConfigScrollMaxLines; i++) {
-      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, UI_CONFIG_PANEL_RIGHT - 0x20, gnUICtrlConfigScrollPosition + 0xc + i * 0xc, -1, DRAW_SOLID, nullptr);
+      D2gfx::D2GFX::DrawImage(&sGfxData, UI_CONFIG_PANEL_RIGHT - 0x20, gnUICtrlConfigScrollPosition + 0xc + i * 0xc, -1, DRAW_SOLID, nullptr);
     }
 
     if (gaControlConfigRegionMouseState[1] && UI_IsMouseOnUpArrow(nMouseX, nMouseY)) {
@@ -1048,14 +1048,14 @@ void __stdcall DRAW_ConfigControlsMenu() {
     } else {
       sGfxData.nFrameNumber = 0xb;
     }
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, UI_CONFIG_PANEL_RIGHT - 0x1f, UI_CONFIG_PANEL_TOP + 0x2f, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, UI_CONFIG_PANEL_RIGHT - 0x1f, UI_CONFIG_PANEL_TOP + 0x2f, -1, DRAW_SOLID, nullptr);
 
     if (gaControlConfigRegionMouseState[2] && UI_IsMouseOnDownArrow(nMouseX, nMouseY)) {
       sGfxData.nFrameNumber = 8;
     } else {
       sGfxData.nFrameNumber = 10;
     }
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, UI_CONFIG_PANEL_RIGHT - 0x1f, UI_CONFIG_PANEL_TOP + UI_CONFIG_PANEL_HEIGHT - 0x40, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, UI_CONFIG_PANEL_RIGHT - 0x1f, UI_CONFIG_PANEL_TOP + UI_CONFIG_PANEL_HEIGHT - 0x40, -1, DRAW_SOLID, nullptr);
 
     for (uint32_t nButton = 0; nButton < 3; nButton++) {
       int nColor;

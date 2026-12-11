@@ -74,7 +74,7 @@ static BOOL g_bD3DCoreInitialized = 0; D2_STATIC_GUARD(g_bD3DCoreInitialized, "g
 
 namespace D2Direct3D::Renderer {
 
-static BOOL __stdcall RENDERER_D3D_InitializeDevice(int nResolutionMode, HWND hWnd) {
+static BOOL __stdcall InitDevice(int nResolutionMode, HWND hWnd) {
     // Static local variables (originally global data)
     static uint8_t gszRendererD3DDeviceInitializationCode[272] = {
     0x3e,
@@ -349,11 +349,11 @@ static BOOL __stdcall RENDERER_D3D_InitializeDevice(int nResolutionMode, HWND hW
     0x97,
     0xea,
     0x5b
-}; D2_STATIC_GUARD(gszRendererD3DDeviceInitializationCode, "D2Direct3D::Renderer::RENDERER_D3D_InitializeDevice::gszRendererD3DDeviceInitializationCode");
-    static unsigned int gdwD3DTextureAvailableMemory; D2_STATIC_GUARD_BSS(gdwD3DTextureAvailableMemory, "D2Direct3D::Renderer::RENDERER_D3D_InitializeDevice::gdwD3DTextureAvailableMemory");
-    static int bD3DDeviceInitialized; D2_STATIC_GUARD_BSS(bD3DDeviceInitialized, "D2Direct3D::Renderer::RENDERER_D3D_InitializeDevice::bD3DDeviceInitialized");
-    static unsigned int gdwD3DLocalTextureAvailableMemory; D2_STATIC_GUARD_BSS(gdwD3DLocalTextureAvailableMemory, "D2Direct3D::Renderer::RENDERER_D3D_InitializeDevice::gdwD3DLocalTextureAvailableMemory");
-    static unsigned int gdwD3DAgpTextureAvailableMemory; D2_STATIC_GUARD_BSS(gdwD3DAgpTextureAvailableMemory, "D2Direct3D::Renderer::RENDERER_D3D_InitializeDevice::gdwD3DAgpTextureAvailableMemory");
+}; D2_STATIC_GUARD(gszRendererD3DDeviceInitializationCode, "D2Direct3D::Renderer::InitDevice::gszRendererD3DDeviceInitializationCode");
+    static unsigned int gdwD3DTextureAvailableMemory; D2_STATIC_GUARD_BSS(gdwD3DTextureAvailableMemory, "D2Direct3D::Renderer::InitDevice::gdwD3DTextureAvailableMemory");
+    static int bD3DDeviceInitialized; D2_STATIC_GUARD_BSS(bD3DDeviceInitialized, "D2Direct3D::Renderer::InitDevice::bD3DDeviceInitialized");
+    static unsigned int gdwD3DLocalTextureAvailableMemory; D2_STATIC_GUARD_BSS(gdwD3DLocalTextureAvailableMemory, "D2Direct3D::Renderer::InitDevice::gdwD3DLocalTextureAvailableMemory");
+    static unsigned int gdwD3DAgpTextureAvailableMemory; D2_STATIC_GUARD_BSS(gdwD3DAgpTextureAvailableMemory, "D2Direct3D::Renderer::InitDevice::gdwD3DAgpTextureAvailableMemory");
 
     if (g_bDeviceInitialized) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x50f);
@@ -385,12 +385,12 @@ static BOOL __stdcall RENDERER_D3D_InitializeDevice(int nResolutionMode, HWND hW
 
     nResult = g_pDirectDraw7->SetCooperativeLevel(hWnd, 0x411);
     if (nResult) {
-      DIRECTD3D_LogError("SetCooperativeLevel failed!", nResult);
+      DirectD3DLogError("SetCooperativeLevel failed!", nResult);
       goto fail;
     }
     nResult = g_pDirectDraw7->SetDisplayMode(RENDERER_nWindowWidth, RENDERER_nWindowHeight, 32, 0, 0);
     if (nResult) {
-      DIRECTD3D_LogError("SetDisplayMode failed!", nResult);
+      DirectD3DLogError("SetDisplayMode failed!", nResult);
       return 0;
     }
 
@@ -404,7 +404,7 @@ static BOOL __stdcall RENDERER_D3D_InitializeDevice(int nResolutionMode, HWND hW
     ddsurfacedesc.dwBackBufferCount = 1;
     nResult = g_pDirectDraw7->CreateSurface(&ddsurfacedesc, (void**)&g_pD3DSurfaceBackbuffer, nullptr);
     if (nResult) {
-      DIRECTD3D_LogError("CreateSurface failed!", nResult);
+      DirectD3DLogError("CreateSurface failed!", nResult);
       goto fail;
     }
 
@@ -412,18 +412,18 @@ static BOOL __stdcall RENDERER_D3D_InitializeDevice(int nResolutionMode, HWND hW
     ddscaps.dwCaps = 4;
     nResult = g_pD3DSurfaceBackbuffer->GetAttachedSurface(&ddscaps, (void**)&D3DSurfaceSecondary);
     if (nResult) {
-      DIRECTD3D_LogError("GetAttachedSurface failed!", nResult);
+      DirectD3DLogError("GetAttachedSurface failed!", nResult);
       goto fail;
     }
     if (gnD3DTextureCapFlags & Fog::BitBuffer::gadwBitMasks[4]) {
       nResult = g_pD3DSurfaceBackbuffer->QueryInterface((GUID*)gszRendererD3DDeviceInitializationCode, (void**)&g_pDDGammaControl);
       if (nResult) {
-        DIRECTD3D_LogError("Failed to get gamma control interface!", nResult);
+        DirectD3DLogError("Failed to get gamma control interface!", nResult);
         goto fail;
       }
       nResult = g_pDDGammaControl->GetGammaRamp(0, g_OriginalGammaRamp);
       if (nResult) {
-        DIRECTD3D_LogError("Failed to get original gamma ramp", nResult);
+        DirectD3DLogError("Failed to get original gamma ramp", nResult);
         goto fail;
       }
     }
@@ -471,20 +471,20 @@ static BOOL __stdcall RENDERER_D3D_InitializeDevice(int nResolutionMode, HWND hW
     ddscaps.dwCaps = 0x5000;
     nResult = g_pDirectDraw7->GetAvailableVidMem(&ddscaps, (DWORD*)&gdwD3DTextureAvailableMemory, (DWORD*)&bD3DDeviceInitialized);
     if (nResult) {
-      DIRECTD3D_LogError("Failed to get available texture memory", nResult);
+      DirectD3DLogError("Failed to get available texture memory", nResult);
     }
     memset(&ddscaps, 0, sizeof(ddscaps));
     ddscaps.dwCaps = 0x10005000;
     nResult = g_pDirectDraw7->GetAvailableVidMem(&ddscaps, (DWORD*)&gdwD3DLocalTextureAvailableMemory, (DWORD*)&g_nVideoMemoryTotal);
     if (nResult) {
-      DIRECTD3D_LogError("Failed to get available local texture memory", nResult);
+      DirectD3DLogError("Failed to get available local texture memory", nResult);
     }
     if (gnD3DTextureCapFlags & Fog::BitBuffer::gadwBitMasks[1]) {
       memset(&ddscaps, 0, sizeof(ddscaps));
       ddscaps.dwCaps = 0x20005000;
       nResult = g_pDirectDraw7->GetAvailableVidMem(&ddscaps, (DWORD*)&gdwD3DAgpTextureAvailableMemory, (DWORD*)&g_nVideoMemoryFree);
       if (nResult) {
-        DIRECTD3D_LogError("Failed to get available AGP texture memory", nResult);
+        DirectD3DLogError("Failed to get available AGP texture memory", nResult);
       }
     }
 
@@ -497,27 +497,27 @@ static BOOL __stdcall RENDERER_D3D_InitializeDevice(int nResolutionMode, HWND hW
     g_pD3DDevice->SetRenderState(0x19, 6);
     g_pD3DDevice->SetRenderState(0x18, 0);
     g_pD3DDevice->SetTextureStageState(0, 0xc, 3);
-    RENDERER_D3D_SetTextureFilterMode(1);
+    SetTextureFilterMode(1);
     g_pD3DDevice->SetTextureStageState(0, 2, 2);
     g_pD3DDevice->SetTextureStageState(0, 3, 0);
     g_pD3DDevice->SetTextureStageState(0, 5, 2);
     g_pD3DDevice->SetTextureStageState(0, 6, 0);
-    RENDERER_D3D_AllocateTextureCaches();
-    d3dFloorCache::D3D_CreateSystemMemoryTexturesForTiles();
-    RENDERER_D3D_InitGroundTileCache();
+    AllocTextureCaches();
+    d3dFloorCache::CreateSystemMemoryTexturesForTiles();
+    InitGroundTileCache();
     return 1;
 
 fail_d3d:
-    RENDERER_DIRECT3D_ErrorLog((char*)szErrorMsg, nResult);
+    ErrorLog((char*)szErrorMsg, nResult);
 fail:
-    RENDERER_D3D_ReleaseDevice();
+    ReleaseDevice();
     gnGlideWindowHandle = (HWND)0x0;
     return 0;
 }
 
-int Unreferenced_006b5520() {
+int ClearAndFlip() {
     HRESULT HVar2;
-    RENDERER_D3D_ClearBackbuffer();
+    ClearBackbuffer();
     if (pD2GFXRenderedDataStrc->bVSync) {
       HVar2 = g_pD3DSurfaceBackbuffer->Flip(nullptr, 1);
       return HVar2;
@@ -530,8 +530,8 @@ int Unreferenced_006b5520() {
 // @sourcefile .\Src\d3dCore.cpp
 BOOL Release() {
     if (g_bD3DCoreInitialized) {
-      RENDERER_D3D_ReleaseSmackerBuffer();
-      RENDERER_D3D_ReleaseDevice();
+      ReleaseSmackerBuffer();
+      ReleaseDevice();
       gnGlideWindowHandle = (HWND)0x0;
       if (g_pDirect3D7) {
         g_pDirect3D7->Release();
@@ -553,17 +553,17 @@ BOOL Release() {
     return 1;
 }
 
-BOOL __fastcall CreateWindow(HWND hWnd, int nResolutionMode) {
+BOOL __fastcall RendererCreateWindow(HWND hWnd, int nResolutionMode) {
     if (g_bDeviceInitialized) {
       return 1;
     }
 
-    BOOL BVar2 = RENDERER_D3D_InitializeDevice(nResolutionMode, hWnd);
+    BOOL BVar2 = InitDevice(nResolutionMode, hWnd);
     if (!BVar2) {
       return 0;
     }
 
-    RENDERER_D3D_ClearBackbuffer();
+    ClearBackbuffer();
     if (pD2GFXRenderedDataStrc->bVSync) {
       g_pD3DSurfaceBackbuffer->Flip(nullptr, 1);
     } else {
@@ -582,11 +582,11 @@ void __fastcall EndCutScene(HWND hWnd, int nResolutionMode, int nWindowState) {
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&RENDERER_SelectedRendererCore->sLock);
     if (nWindowState) {
       gnRenderState = 1;
-      RENDERER_D3D_ReleaseDevice();
+      ReleaseDevice();
       gnGlideWindowHandle = (HWND)0x0;
     } else {
       gnRenderState = 0;
-      Renderer::CreateWindow(hWnd, nResolutionMode);
+      Renderer::RendererCreateWindow(hWnd, nResolutionMode);
     }
     LeaveCriticalSection(&RENDERER_SelectedRendererCore->sLock);
 }
@@ -598,7 +598,7 @@ void __fastcall PlayCutScene(char * szFile, int nResolutionMode, void * fpFrame)
     }
 
     g_bCutscenePlaying = 1;
-    RENDERER_D3D_ClearBackbuffer();
+    ClearBackbuffer();
     if (pD2GFXRenderedDataStrc->bVSync) {
       dwFlags = 1;
       g_pD3DSurfaceBackbuffer->Flip(nullptr, dwFlags);
@@ -607,7 +607,7 @@ void __fastcall PlayCutScene(char * szFile, int nResolutionMode, void * fpFrame)
       g_pD3DSurfaceBackbuffer->Flip(nullptr, dwFlags);
     }
 
-    d3dFloorCache::D3D_PlayBinkVideo(szFile, nResolutionMode, (fnBinkFrameCallback)fpFrame);
+    d3dFloorCache::PlayBinkVideo(szFile, nResolutionMode, (fnBinkFrameCallback)fpFrame);
     g_bCutscenePlaying = 0;
 }
 
@@ -631,7 +631,7 @@ BOOL __fastcall BeginScene(BOOL bClear, BYTE nRed, BYTE nGreen, BYTE nBlue) {
     Renderer::SetGlobalLight(0xff, 0xff, 0xff);
     DWORD dwHResult = g_pD3DDevice->BeginScene();
     if (dwHResult) {
-      RENDERER_DIRECT3D_ErrorLog("BeginScene failed!", dwHResult);
+      ErrorLog("BeginScene failed!", dwHResult);
     }
 
     return 1;
@@ -640,7 +640,7 @@ BOOL __fastcall BeginScene(BOOL bClear, BYTE nRed, BYTE nGreen, BYTE nBlue) {
 BOOL __fastcall EndScene1() {
     DWORD dwHResult = g_pD3DDevice->EndScene();
     if (dwHResult) {
-      RENDERER_DIRECT3D_ErrorLog("EndScene failed!", dwHResult);
+      ErrorLog("EndScene failed!", dwHResult);
     }
     if (!RENDERER_SelectedRendererCore) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8b3);
@@ -656,14 +656,14 @@ BOOL __fastcall ResizeWindow(HWND hWnd, BOOL bForceResize) {
       return 1;
     }
 
-    RENDERER_D3D_ReleaseDevice();
+    ReleaseDevice();
     gnGlideWindowHandle = (HWND)0x0;
-    BOOL BVar2 = RENDERER_D3D_InitializeDevice(bForceResize, hWnd);
+    BOOL BVar2 = InitDevice(bForceResize, hWnd);
     if (!BVar2) {
       return 0;
     }
 
-    RENDERER_D3D_ClearBackbuffer();
+    ClearBackbuffer();
     if (pD2GFXRenderedDataStrc->bVSync) {
       g_pD3DSurfaceBackbuffer->Flip(nullptr, 1);
     } else {
@@ -673,7 +673,7 @@ BOOL __fastcall ResizeWindow(HWND hWnd, BOOL bForceResize) {
     return 1;
 }
 
-BOOL __fastcall RENDERER_D3D_CreateSurfaceWithTexture(IDirectDrawSurface7 * * ppSurface, void * * ppTexture, DWORD nWidth, DWORD nHeight) {
+BOOL __fastcall CreateSurfaceWithTexture(IDirectDrawSurface7 * * ppSurface, void * * ppTexture, DWORD nWidth, DWORD nHeight) {
     int iLoop;
     DDSURFACEDESC2 ddsdSize;
     ddsdSize.dwSize = sizeof(ddsdSize);
@@ -689,7 +689,7 @@ BOOL __fastcall RENDERER_D3D_CreateSurfaceWithTexture(IDirectDrawSurface7 * * pp
     DWORD dwHResult = g_pDirectDraw7->CreateSurface(&ddsdSize, (void**)ppSurface, nullptr);
     if (dwHResult) {
       if (dwHResult != 0x8876017c) {
-        DIRECTD3D_LogError("CreateSurface (device surface)", dwHResult);
+        DirectD3DLogError("CreateSurface (device surface)", dwHResult);
       }
 
       return 0;
@@ -697,7 +697,7 @@ BOOL __fastcall RENDERER_D3D_CreateSurfaceWithTexture(IDirectDrawSurface7 * * pp
 
     dwHResult = (*ppSurface)->QueryInterface((GUID*)&gIID_IDirect3DSurface, ppTexture);
     if (dwHResult) {
-      RENDERER_DIRECT3D_ErrorLog("Failed to get texture interface for device surface", dwHResult);
+      ErrorLog("Failed to get texture interface for device surface", dwHResult);
       (*ppSurface)->Release();
       return 0;
     }
@@ -706,7 +706,7 @@ BOOL __fastcall RENDERER_D3D_CreateSurfaceWithTexture(IDirectDrawSurface7 * * pp
 }
 
 // JMP thunk
-BOOL thunk_Release() {
+BOOL ReleaseThunk() {
     return ::D2Direct3D::Renderer::Release();
 }
 
@@ -728,13 +728,13 @@ BOOL __fastcall InitPerspective(D2GfxSettingsStrc * pSettings, ::D2GfxHelperStrc
       DVar1 = DirectDrawCreate(&gsD3DAdapterGuid, &lpDD, nullptr);
     }
     if (DVar1) {
-      DIRECTD3D_LogError("DirectDrawCreate failed!", DVar1);
+      DirectD3DLogError("DirectDrawCreate failed!", DVar1);
       return 0;
     }
 
     DVar1 = lpDD->QueryInterface((IID*)&IID_IDirectDraw7, (LPVOID*)&g_pDirectDraw7);
     if (DVar1) {
-      DIRECTD3D_LogError("Failed to get DirectDraw4 interface!", DVar1);
+      DirectD3DLogError("Failed to get DirectDraw4 interface!", DVar1);
       return 0;
     }
 
@@ -742,21 +742,21 @@ BOOL __fastcall InitPerspective(D2GfxSettingsStrc * pSettings, ::D2GfxHelperStrc
     lpDD = 0;
     DVar1 = g_pDirectDraw7->QueryInterface((IID*)&D3DGuid, (LPVOID*)&g_pDirect3D7);
     if (DVar1) {
-      DIRECTD3D_LogError("Failed to get D3D interface!", DVar1);
+      DirectD3DLogError("Failed to get D3D interface!", DVar1);
       return 0;
     }
 
     DVar1 = g_pDirectDraw7->GetDeviceIdentifier(ddDeviceIdentifier, 0);
     if (DVar1) {
-      DIRECTD3D_LogError("Failed to get device identifier interface!", DVar1);
+      DirectD3DLogError("Failed to get device identifier interface!", DVar1);
     }
 
-    atexit((void (__cdecl *)())(BOOL (*)())Renderer::thunk_Release);
+    atexit((void (__cdecl *)())(BOOL (*)())Renderer::ReleaseThunk);
     g_bD3DCoreInitialized = 1;
-    RENDERER_D3D_InitLightingTable();
-    RENDERER_D3D_InitPerspectiveTransformTable();
-    RENDERER_D3D_InitPerspectiveVertexBuffer();
-    RENDERER_D3D_InitSmackerVertexBuffer();
+    InitLightingTable();
+    InitPerspectiveTransformTable();
+    InitPerspectiveVertexBuffer();
+    InitSmackerVertexBuffer();
     RENDERER_SelectedRendererCore = D2_NEW_AT(D2RendererCoreStrc, ".\\Src\\d3dCore.cpp", 0x6ea);
     /* LPCRITICAL_SECTION lpCriticalSection for InitializeCriticalSection */ InitializeCriticalSection(&RENDERER_SelectedRendererCore->sLock);
     return 1;

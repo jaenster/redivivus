@@ -28,7 +28,7 @@ static uint8_t GlobalBlue = 0; D2_STATIC_GUARD(GlobalBlue, "GlobalBlue");
 
 namespace D2Direct3D { namespace Renderer {
 
-void __stdcall RENDERER_D3D_InitLightingTable() {
+void __stdcall InitLightingTable() {
     for (int nRow = 0; nRow < 256; nRow++) {
       for (int nCol = 0; nCol < 256; nCol++) {
         g_aLightingTable[nRow * 256 + nCol] = (uint8_t)((nRow * nCol) / 255);
@@ -42,12 +42,12 @@ void __fastcall SetGlobalLight(int nRed, int nGreen, int nBlue) {
     GlobalBlue = (uint8_t)nBlue;
 }
 
-void __fastcall RENDERER_D3D_ApplyShadowTextureCoords(D2D3DVertexStrc * pVertex, uint8_t nLightIndex, uint8_t byAlpha) {
+void __fastcall ApplyShadowTextureCoords(D2D3DVertexStrc * pVertex, uint8_t nLightIndex, uint8_t byAlpha) {
     const uint8_t* pLightRow = &g_aLightingTable[nLightIndex << 8];
     pVertex->dwDiffuse = (((uint32_t)byAlpha << 8 | pLightRow[GlobalRed]) << 8 | pLightRow[GlobalGreen]) << 8 | pLightRow[GlobalBlue];
 }
 
-void __fastcall RENDERER_D3D_SetTextureStageColor(D2D3DVertexStrc * pVertex, uint32_t dwGamma, uint8_t byAlpha) {
+void __fastcall SetTextureStageColor(D2D3DVertexStrc * pVertex, uint32_t dwGamma, uint8_t byAlpha) {
     uint8_t* pLightRow = &g_aLightingTable[(uint8_t)dwGamma << 8];
     pVertex->dwDiffuse = (((uint32_t)byAlpha << 8 | pLightRow[(uint8_t)(dwGamma >> 8)]) << 8 | pLightRow[(uint8_t)(dwGamma >> 0x10)]) << 8 | pLightRow[dwGamma >> 0x18];
 }

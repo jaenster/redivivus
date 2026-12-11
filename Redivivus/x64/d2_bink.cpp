@@ -1,7 +1,7 @@
 // Bink (binkw32.dll) for the 64-bit build: the ten entry points the game calls,
 // decoding through FFmpeg's bink/binkaudio (d2_media.h).
 //
-// The game's loop (DirectDraw.cpp BINK_PlayVideoFile, 005137e0, and its D3D and
+// The game's loop (DirectDraw.cpp BinkPlayVideoFile, 005137e0, and its D3D and
 // Glide twins): BinkOpen on the MPQ file handle Storm positioned, then until
 // FrameNum == Frames: BinkWait says whether the frame is due; BinkDoFrame
 // decodes it; BinkCopyToBuffer writes it into the locked surface in the

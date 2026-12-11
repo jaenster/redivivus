@@ -3672,10 +3672,10 @@ addr	end	bytes	name	file_literal	win_twin	win_candidates	file_map
 000dc1fa	000dc284	138	D2Client::UI::EscMenu::UI_SLIDER_InitLightQuality		0047cfe0		
 000dc284	000dc2d2	78	D2Client::UI::EscMenu::UI_SLIDER_ApplyBlendedShadows		0047d040		
 000dc2d2	000dc320	78	D2Client::UI::EscMenu::UI_SLIDER_InitBlendedShadows		0047d070		
-000dc320	000dc329	9	D2gfx::D2GFX::D2GFX_GetPerspectiveCapable_ForPerspectiveItem		0047d120		
+000dc320	000dc329	9	D2gfx::D2GFX::GetPerspectiveCapableForPerspectiveItem		0047d120		
 000dc329	000dc3b1	136	D2Client::UI::EscMenu::UI_SLIDER_ApplyPerspective		0047d130		
 000dc3b1	000dc40a	89	UI_SLIDER_LoadAndApplyPerspective		0047d180		
-000dc40a	000dc413	9	D2gfx::D2GFX::D2GFX_CheckGamma_ForGammaItem		0047d1f0		
+000dc40a	000dc413	9	D2gfx::D2GFX::CheckGammaForGammaItem		0047d1f0		
 000dc413	000dc4ae	155	D2Client::UI::EscMenu::StoreGamma		0047d200		
 000dc4ae	000dc564	182	D2Client::UI::EscMenu::UI_SLIDER_InitGamma		0047d230		
 000dc564	000dc619	181	D2Client::UI::EscMenu::UI_SLIDER_ApplyContrast		0047d2b0		
@@ -10025,18 +10025,18 @@ addr	end	bytes	name	file_literal	win_twin	win_candidates	file_map
 002b16de	002b16ff	33	D2OpenGL::CD2Textures::EndFrame				MacSpecific/Source/CD2Textures/CD2Textures.cpp
 002b1700	002b1717	23	D2OpenGL::CD2Textures::GetFreeMemory				MacSpecific/Source/CD2Textures/CD2Textures.cpp
 002b1718	002b1888	368	D2OpenGL::CD2Textures::CD2TEXTURES_GrowEntries	MacSpecific/Source/CD2Textures/CD2Textures.cpp		20	MacSpecific/Source/CD2Textures/CD2Textures.cpp
-002b1888	002b18a8	32	D2gfx::D2GfxHelperStrc::D2GFX_SetupRenderFunctions		004f8dc0		
+002b1888	002b18a8	32	D2gfx::D2GfxHelperStrc::InitRenderFuncs		004f8dc0		
 002b18a8	002b1913	107	D2gfx::D2GFX::fpFillYBufferTable				
-002b1913	002b1983	112	D2gfx::D2GFX::PALETTE_InitColorLookupTables				
+002b1913	002b1983	112	D2gfx::D2GFX::PaletteInitColorLookupTables				
 002b1983	002b19a2	31	FUN_002b1983				
-002b19a2	002b1a44	162	D2gfx::D2GFX::D2GFX_InitializeWindowSize		004f8ea0		
+002b19a2	002b1a44	162	D2gfx::D2GFX::InitWindowSize		004f8ea0		
 002b1a44	002b1ca9	613	FUN_002b1a44				
 002b1ca9	002b224c	1443	FUN_002b1ca9				
 002b224c	002b2441	501	FUN_002b224c				
 002b24c4	002b2988	1220	FUN_002b24c4				
 002b2a08	002b2d25	797	FUN_002b2a08				
 002b2da8	002b34ad	1797	FUN_002b2da8				
-002b3530	002b35e9	185	D2gfx::D2GFX::D2GFX_InitializeLineBuffer		004f7cc0		
+002b3530	002b35e9	185	D2gfx::D2GFX::InitLineBuffer		004f7cc0		
 002b35e9	002b36b6	205	FUN_002b35e9				
 002b36b6	002b36e8	50	FUN_002b36b6				
 002b36e8	002b38f3	523	D2gfx::D2GFX::fpDrawVisTile				
@@ -10049,82 +10049,82 @@ addr	end	bytes	name	file_literal	win_twin	win_candidates	file_map
 002b4354	002b44c2	366	FUN_002b4354				
 002b44c2	002b4696	468	FUN_002b44c2				
 002b4696	002b4975	735	D2gfx::D2GFX::fpDrawGroundTile				
-002b4975	002b4b33	446	D2gfx::D2GFX::D2GFX_Initialize		004f52e0		
-002b4b33	002b4b3c	9	D2gfx::D2GFX::thunk_D2GFX_ResetViewport			2	
-002b4b3c	002b4b51	21	D2gfx::D2GFX::D2GFX_SetOption		004f52b0		
-002b4b51	002b4b72	33	D2gfx::D2GFX::D2GFX_SetPerspectiveCapable		004f5190		
+002b4975	002b4b33	446	D2gfx::D2GFX::Init		004f52e0		
+002b4b33	002b4b3c	9	D2gfx::D2GFX::ResetViewportThunk			2	
+002b4b3c	002b4b51	21	D2gfx::D2GFX::SetOption		004f52b0		
+002b4b51	002b4b72	33	D2gfx::D2GFX::SetPerspectiveCapable		004f5190		
 002b4b72	002b4cf8	390	D2gfx::D2GFX::D2GFX_SwitchModule			0	
-002b4cf8	002b4d0c	20	D2gfx::D2GFX::D2GFX_SetPerspective		004f51e0		
-002b4d0c	002b4d4f	67	D2gfx::D2GFX::D2GFX_Release		004f5050		
-002b4d4f	002b4d60	17	D2gfx::D2GFX::D2GFX_GetRendererMode		004f5140		
+002b4cf8	002b4d0c	20	D2gfx::D2GFX::SetPerspective		004f51e0		
+002b4d0c	002b4d4f	67	D2gfx::D2GFX::Release		004f5050		
+002b4d4f	002b4d60	17	D2gfx::D2GFX::GetRendererMode		004f5140		
 002b4d60	002b4d71	17	FUN_002b4d60				
-002b4d71	002b4d82	17	D2gfx::D2GFX::D2GFX_GetResolutionMode		004f5160		
-002b4d82	002b4d93	17	D2gfx::D2GFX::D2GFX_GetPerspectiveCapable		004f5170		
+002b4d71	002b4d82	17	D2gfx::D2GFX::GetResolutionMode		004f5160		
+002b4d82	002b4d93	17	D2gfx::D2GFX::GetPerspectiveCapable		004f5170		
 002b4d93	002b4dae	27	D2gfx::D2GFX::IsWindowMode		004f51c0		
-002b4dae	002b4dc8	26	D2gfx::D2GFX::D2GFX_IsPerspectiveActive		004f51d0		
-002b4dc8	002b4ddc	20	D2gfx::D2GFX::D2GFX_SetBlendedShadows		004f5200		
+002b4dae	002b4dc8	26	D2gfx::D2GFX::IsPerspectiveActive		004f51d0		
+002b4dc8	002b4ddc	20	D2gfx::D2GFX::SetBlendedShadows		004f5200		
 002b4ddc	002b4dfd	33	FUN_002b4ddc			5	
-002b4dfd	002b4e11	20	D2gfx::D2GFX::D2GFX_SetLowQuality		004f5220		
-002b4e11	002b4e22	17	D2gfx::D2GFX::D2GFX_GetLowQuality		004f5210		
-002b4e22	002b4e54	50	D2gfx::D2GFX::D2GFX_SetGamma		004f5230		
-002b4e54	002b4e69	21	D2gfx::D2GFX::D2GFX_CheckGamma		004f5260		
-002b4e69	002b4e7e	21	D2gfx::D2GFX::D2GFX_EnableVSync		004f5270		
-002b4e7e	002b4e93	21	D2gfx::D2GFX::D2GFX_DisableFixAspect		004f5280		
+002b4dfd	002b4e11	20	D2gfx::D2GFX::SetLowQuality		004f5220		
+002b4e11	002b4e22	17	D2gfx::D2GFX::GetLowQuality		004f5210		
+002b4e22	002b4e54	50	D2gfx::D2GFX::SetGamma		004f5230		
+002b4e54	002b4e69	21	D2gfx::D2GFX::CheckGamma		004f5260		
+002b4e69	002b4e7e	21	D2gfx::D2GFX::EnableVSync		004f5270		
+002b4e7e	002b4e93	21	D2gfx::D2GFX::DisableFixAspect		004f5280		
 002b4e93	002b4ea8	21	FUN_002b4e93			8	
-002b4ea8	002b4ebc	20	D2gfx::D2GFX::D2GFX_SetOverlayMode		004f52a0		
-002b4ebc	002b4ed3	23	D2gfx::D2GFX::D2GFX_BeginScene		004f60f0		
-002b4ed3	002b4fcf	252	D2gfx::D2GFX::D2GFX_EndScene		004f6190		
-002b4fe1	002b507e	157	D2gfx::D2GFX::D2GFX_CalculateGammaRamp		004f6130		
-002b5090	002b50a7	23	D2gfx::D2GFX::D2GFX_GetBackBuffer		004f6250		
-002b50a7	002b50c2	27	D2gfx::D2GFX::D2GFX_IsWindowActive		004f6270		
-002b50c2	002b50f2	48	D2gfx::D2GFX::D2GFX_DrawSolidRectEx		004f6300		
-002b50f2	002b5122	48	D2gfx::D2GFX::D2GFX_DrawSolidRectAlpha		004f6340		
-002b5122	002b513c	26	D2gfx::D2GFX::D2GFX_DrawLine			0	
-002b513c	002b5156	26	D2gfx::D2GFX::D2GFX_ClearScreen		004f63b0		
-002b5156	002b5170	26	D2gfx::D2GFX::D2GFX_DrawGroundTile		004f68e0		
-002b5170	002b51ca	90	D2gfx::D2GFX::D2GFX_SetPalette		004f63d0		
-002b51ca	002b51f3	41	D2gfx::D2GFX::D2GFX_SetPaletteTable			1	
-002b51f3	002b520d	26	D2gfx::D2GFX::D2GFX_SetGlobalLight		004f6430		
-002b520d	002b524a	61	D2gfx::D2GFX::D2GFX_DrawString		004f6890		
-002b524a	002b5264	26	D2gfx::D2GFX::D2GFX_DrawLight		004f68b0		
-002b5264	002b528f	43	D2gfx::D2GFX::D2GFX_UpdateScaleFactor			8	
-002b528f	002b52a0	17	D2gfx::D2GFX::D2GFX_GetScaleFactor			8	
-002b52a0	002b52cd	45	D2gfx::D2GFX::D2GFX_SetDefaultScaleFactor			8	
-002b52cd	002b5366	153	D2gfx::D2GFX::D2GFX_SetPerspectiveScale		004f6670		
-002b5366	002b5415	175	D2gfx::D2GFX::D2GFX_IsInPerspectiveBounds		004f66e0		
-002b5415	002b548b	118	D2gfx::D2GFX::D2GFX_AdjustPerspectivePosition		004f6760		
-002b548b	002b553b	176	D2gfx::D2GFX::D2GFX_PerspecitveScalePosition		004f67c0		
-002b553b	002b55be	131	D2gfx::D2GFX::D2GFX_SetDefaultPerspectiveFactor			3	
-002b55be	002b55d8	26	D2gfx::D2GFX::D2GFX_DrawPerspectiveImage			6	
-002b55d8	002b55f2	26	D2gfx::D2GFX::D2GFX_DrawImage		004f6480		
-002b55f2	002b560c	26	D2gfx::D2GFX::D2GFX_DrawShiftedImage		004f64b0		
-002b560c	002b562f	35	D2gfx::D2GFX::D2GFX_DrawVerticalCropImage		004f64e0		
+002b4ea8	002b4ebc	20	D2gfx::D2GFX::SetOverlayMode		004f52a0		
+002b4ebc	002b4ed3	23	D2gfx::D2GFX::BeginScene		004f60f0		
+002b4ed3	002b4fcf	252	D2gfx::D2GFX::EndScene		004f6190		
+002b4fe1	002b507e	157	D2gfx::D2GFX::CalcGammaRamp		004f6130		
+002b5090	002b50a7	23	D2gfx::D2GFX::GetBackBuffer		004f6250		
+002b50a7	002b50c2	27	D2gfx::D2GFX::IsWindowActive		004f6270		
+002b50c2	002b50f2	48	D2gfx::D2GFX::DrawSolidRectEx		004f6300		
+002b50f2	002b5122	48	D2gfx::D2GFX::DrawSolidRectAlpha		004f6340		
+002b5122	002b513c	26	D2gfx::D2GFX::DrawLine			0	
+002b513c	002b5156	26	D2gfx::D2GFX::ClearScreen		004f63b0		
+002b5156	002b5170	26	D2gfx::D2GFX::DrawGroundTile		004f68e0		
+002b5170	002b51ca	90	D2gfx::D2GFX::SetPalette		004f63d0		
+002b51ca	002b51f3	41	D2gfx::D2GFX::SetPaletteTable			1	
+002b51f3	002b520d	26	D2gfx::D2GFX::SetGlobalLight		004f6430		
+002b520d	002b524a	61	D2gfx::D2GFX::DrawString		004f6890		
+002b524a	002b5264	26	D2gfx::D2GFX::DrawLight		004f68b0		
+002b5264	002b528f	43	D2gfx::D2GFX::UpdateScaleFactor			8	
+002b528f	002b52a0	17	D2gfx::D2GFX::GetScaleFactor			8	
+002b52a0	002b52cd	45	D2gfx::D2GFX::SetDefaultScaleFactor			8	
+002b52cd	002b5366	153	D2gfx::D2GFX::SetPerspectiveScale		004f6670		
+002b5366	002b5415	175	D2gfx::D2GFX::IsInPerspectiveBounds		004f66e0		
+002b5415	002b548b	118	D2gfx::D2GFX::AdjustPerspectivePosition		004f6760		
+002b548b	002b553b	176	D2gfx::D2GFX::PerspecitveScalePosition		004f67c0		
+002b553b	002b55be	131	D2gfx::D2GFX::SetDefaultPerspectiveFactor			3	
+002b55be	002b55d8	26	D2gfx::D2GFX::DrawPerspectiveImage			6	
+002b55d8	002b55f2	26	D2gfx::D2GFX::DrawImage		004f6480		
+002b55f2	002b560c	26	D2gfx::D2GFX::DrawShiftedImage		004f64b0		
+002b560c	002b562f	35	D2gfx::D2GFX::DrawVerticalCropImage		004f64e0		
 002b562f	002b5649	26	FUN_002b562f			4	
-002b5649	002b567f	54	D2gfx::D2GFX::D2GFX_DrawShadow		004f6540		
-002b567f	002b5699	26	D2gfx::D2GFX::D2GFX_DrawImageColoredShape		004f6570		
-002b5699	002b56b3	26	D2gfx::D2GFX::D2GFX_DrawWallTile			4	
-002b56b3	002b56cd	26	D2gfx::D2GFX::D2GFX_DrawTransWallTile			4	
-002b56cd	002b56e7	26	D2gfx::D2GFX::D2GFX_DrawShadowTile			1	
-002b56e7	002b576b	132	D2gfx::D2GFX::D2GFX_GetWindowSizeByResolutionMode		004f5570		
-002b576b	002b5a1c	689	D2gfx::D2GFX::D2GFX_CreateWindow		004f5610		
-002b5a1c	002b5aab	143	D2gfx::D2GFX::D2GFX_DestroyWindow		004f5900		
-002b5aab	002b5b6d	194	D2gfx::D2GFX::D2GFX_EndCutSceneReturnSceneState		004f6070		
+002b5649	002b567f	54	D2gfx::D2GFX::DrawShadow		004f6540		
+002b567f	002b5699	26	D2gfx::D2GFX::DrawImageColoredShape		004f6570		
+002b5699	002b56b3	26	D2gfx::D2GFX::DrawWallTile			4	
+002b56b3	002b56cd	26	D2gfx::D2GFX::DrawTransWallTile			4	
+002b56cd	002b56e7	26	D2gfx::D2GFX::DrawShadowTile			1	
+002b56e7	002b576b	132	D2gfx::D2GFX::GetWindowSizeByResolutionMode		004f5570		
+002b576b	002b5a1c	689	D2gfx::D2GFX::D2GfxCreateWindow		004f5610		
+002b5a1c	002b5aab	143	D2gfx::D2GFX::D2GfxDestroyWindow		004f5900		
+002b5aab	002b5b6d	194	D2gfx::D2GFX::EndCutSceneReturnSceneState		004f6070		
 002b5b6d	002b5b81	20	D2gfx::D2GFX::GetHwnd		004f59a0		
-002b5b81	002b5bc7	70	D2gfx::D2GFX::D2GFX_GetScreenSize		004f59b0		
+002b5b81	002b5bc7	70	D2gfx::D2GFX::GetScreenSize		004f59b0		
 002b5bc7	002b5c1c	85	D2gfx::D2GFX::UpdateOSCursorVisibilty		004f59f0		
 002b5c1c	002b5c44	40	FUN_002b5c1c		004f5a30		
-002b5c44	002b5d9a	342	D2gfx::D2GFX::D2GFX_ResizeWindow		004f5aa0		
+002b5c44	002b5d9a	342	D2gfx::D2GFX::ResizeWindow		004f5aa0		
 002b5d9a	002b5da4	10	FUN_002b5d9a				
 002b5da4	002b5dc3	31	FUN_002b5da4				
 002b5dc3	002b5de2	31	FUN_002b5dc3				
 002b5de2	002b5e01	31	FUN_002b5de2				
-002b5e01	002b5e47	70	D2gfx::D2GFX::D2GFX_BeginCutScene		004f5d60		
+002b5e01	002b5e47	70	D2gfx::D2GFX::BeginCutScene		004f5d60		
 002b5e47	002b5ed7	144	D2gfx::D2GFX::EndCutScene		004f6080		
-002b5ed7	002b5f1d	70	D2gfx::D2GFX::D2GFX_PlayCutScene		004f5d90		
-002b5f1d	002b5f63	70	D2gfx::D2GFX::D2GFX_CheckCutScene		004f5dd0		
-002b5f63	002b5fa9	70	D2gfx::D2GFX::D2GFX_DecodeSmacker			5	
-002b5fa9	002b5fef	70	D2gfx::D2GFX::D2GFX_PlayerSmacker		004f5e40		
-002b5fef	002b6035	70	D2gfx::D2GFX::D2GFX_CloseSmacker			5	
+002b5ed7	002b5f1d	70	D2gfx::D2GFX::PlayCutScene		004f5d90		
+002b5f1d	002b5f63	70	D2gfx::D2GFX::CheckCutScene		004f5dd0		
+002b5f63	002b5fa9	70	D2gfx::D2GFX::DecodeSmacker			5	
+002b5fa9	002b5fef	70	D2gfx::D2GFX::PlayerSmacker		004f5e40		
+002b5fef	002b6035	70	D2gfx::D2GFX::CloseSmacker			5	
 002b6035	002b603a	5	FUN_002b6035				
 002b603a	002b64d5	1179	MACGFX_EnumerateDisplayModes				
 002b64d5	002b652b	86	FUN_002b64d5				

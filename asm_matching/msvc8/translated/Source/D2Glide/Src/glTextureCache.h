@@ -39,18 +39,18 @@ namespace D2Glide { namespace glTextureCache {
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Glide)
 // Initializes Glide texture cache with LRU eviction policy. Allocates node array (0x1C bytes per entry), sets up active/free lists, and constrains capacity to 2MB in debug builds.
 // @sourcefile .\Src\glTextureCache.cpp
-int __fastcall GLTEXCACHE_Initialize(struct GlTextureCacheStrc * pCache, int nVramStart, int nVramEnd, uint32_t dwTextureSize);
+int __fastcall GlTexCacheInit(struct GlTextureCacheStrc * pCache, int nVramStart, int nVramEnd, uint32_t dwTextureSize);
 // Removes a texture cache node from the active LRU list by index. Returns pointer to removed node, or NULL if active list empty. Handles head, tail, and middle removal cases.
-struct GlTextureCacheNodeStrc * __fastcall GLTEXCACHE_RemoveNodeByIndex(struct GlTextureCacheStrc * pCache, int nNodeIndex);
+struct GlTextureCacheNodeStrc * __fastcall GlTexCacheRemoveNodeByIndex(struct GlTextureCacheStrc * pCache, int nNodeIndex);
 // Promotes a texture cache node to most-recently-used position (active list tail). Validates index range and ensures cache has multiple entries before relinking.
-void __fastcall GLTEXCACHE_PromoteNodeToMRU(struct GlTextureCacheStrc * pCache, int nNodeIndex1Based);
+void __fastcall GlTexCachePromoteNodeToMRU(struct GlTextureCacheStrc * pCache, int nNodeIndex1Based);
 // Evicts least recently used texture from cache by removing head of active list. Clears hash table entry and moves node to free list tail.
-void __fastcall GLTEXCACHE_EvictLRU(struct GlTextureCacheStrc * pCache);
+void __fastcall GlTexCacheEvictLRU(struct GlTextureCacheStrc * pCache);
 // Destroys texture cache by evicting all active entries and freeing node array memory.
 // @sourcefile .\Src\glTextureCache.cpp
-void __fastcall GLTEXCACHE_Destroy(struct GlTextureCacheStrc * pCacheData, struct GlTextureCacheStrc * pCache);
+void __fastcall GlTexCacheDestroy(struct GlTextureCacheStrc * pCacheData, struct GlTextureCacheStrc * pCache);
 // Ensures cache has free capacity by allocating a node. If cache is full, evicts LRU entry first.
-int __fastcall GLTEXCACHE_EnsureCapacity(struct GlTextureCacheStrc * pCache);
+int __fastcall GlTexCacheEnsureCapacity(struct GlTextureCacheStrc * pCache);
 #endif // D2_MODULE_D2Glide
 // 2 internal functions (defined in .cpp)
 

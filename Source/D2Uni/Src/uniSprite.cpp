@@ -35,7 +35,7 @@ static inline DC6Block * UniGetCel(D2GfxDataStrc * pData) {
 }
 
 // The palette table a draw mode blits through, inlined into every sprite slot below; the same
-// switch as D2DDraw RENDERER_DIRECTDRAW_GetPalettePointer.
+// switch as D2DDraw GetPalettePointer.
 static inline BYTE * UniPaletteTableForMode(int nDrawMode) {
     switch (nDrawMode) {
         case 0:
@@ -183,7 +183,7 @@ BYTE * UniGetPaletteTable(int nDrawMode, int * pnTableKind) {
 }
 
 // ppc 1.10b: 10055d80 (1.00 10084cec, 1.13d 1005bec0, carbon 1.10b 103a4d30, carbon 1.13d 103d45a0)
-// The D2DDraw RENDERER_DDRAW_SetHorizontalBounds twin.
+// The D2DDraw RendererSetHorizontalBounds twin.
 void UniSpriteSetResolution(BOOL bLarge) {
     if (!bLarge) {
         gnUniSpriteClipLeft = 0;
@@ -197,7 +197,7 @@ void UniSpriteSetResolution(BOOL bLarge) {
 // ppc 1.10b: 10055c00 (1.13d 1005bd10, carbon 1.10b 103a4bb0, carbon 1.13d 103d43f0)
 // Clips a cel against a crop rectangle {left, right, top, bottom}; fills pClip with
 // {left, right, rows to skip, rows to draw}. Returns 1 when nothing is left. The D2DDraw
-// RENDERER_DDRAW_ComputeDC6ClipRect twin, without its zero-height halt.
+// sRendererCalcDC6ClipRect twin, without its zero-height halt.
 static BOOL sUniClipImage(DC6Block * pCel, int nPosX, int nPosY, const int * pCrop, int * pClip) {
     int nWidth = CelCmp::GetDC6Width(pCel);
     int nHeight = CelCmp::GetDC6Height(pCel);

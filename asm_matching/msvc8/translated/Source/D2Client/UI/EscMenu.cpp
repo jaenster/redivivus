@@ -25725,7 +25725,7 @@ static D2EscMenuItemStrc gaEscMenuSwitchClassTable[7] = {
             '\x00',
             '\x00'
         },
-        /* .fpVisibilityCheck = */ &D2gfx::D2GFX::D2GFX_GetPerspectiveCapable_ForPerspectiveItem,
+        /* .fpVisibilityCheck = */ &D2gfx::D2GFX::GetPerspectiveCapableForPerspectiveItem,
         /* .fpClickCallback = */ &D2Client::UI::EscMenu::UI_SLIDER_ApplyPerspective,
         /* .fpInitCallback = */ &D2Client::UI::EscMenu::UI_SLIDER_LoadAndApplyPerspective,
         /* .fpDrawCallback = */ nullptr,
@@ -27051,7 +27051,7 @@ static D2EscMenuItemStrc gaEscMenuSwitchClassTable[7] = {
             '\x00',
             '\x00'
         },
-        /* .fpVisibilityCheck = */ &D2gfx::D2GFX::D2GFX_CheckGamma_ForGammaItem,
+        /* .fpVisibilityCheck = */ &D2gfx::D2GFX::CheckGammaForGammaItem,
         /* .fpClickCallback = */ &D2Client::UI::EscMenu::StoreGamma,
         /* .fpInitCallback = */ &D2Client::UI::EscMenu::UI_SLIDER_InitGamma,
         /* .fpDrawCallback = */ nullptr,
@@ -36335,7 +36335,7 @@ static D2EscMenuItemStrc gaEscMenuDeleteCharTable[8] = {
             '\x00',
             '\x00'
         },
-        /* .fpVisibilityCheck = */ &D2gfx::D2GFX::D2GFX_GetPerspectiveCapable_ForPerspectiveItem,
+        /* .fpVisibilityCheck = */ &D2gfx::D2GFX::GetPerspectiveCapableForPerspectiveItem,
         /* .fpClickCallback = */ &D2Client::UI::EscMenu::UI_SLIDER_ApplyPerspective,
         /* .fpInitCallback = */ &D2Client::UI::EscMenu::UI_SLIDER_LoadAndApplyPerspective,
         /* .fpDrawCallback = */ nullptr,
@@ -37661,7 +37661,7 @@ static D2EscMenuItemStrc gaEscMenuDeleteCharTable[8] = {
             '\x00',
             '\x00'
         },
-        /* .fpVisibilityCheck = */ &D2gfx::D2GFX::D2GFX_CheckGamma_ForGammaItem,
+        /* .fpVisibilityCheck = */ &D2gfx::D2GFX::CheckGammaForGammaItem,
         /* .fpClickCallback = */ &D2Client::UI::EscMenu::StoreGamma,
         /* .fpInitCallback = */ &D2Client::UI::EscMenu::UI_SLIDER_InitGamma,
         /* .fpDrawCallback = */ nullptr,
@@ -58762,19 +58762,19 @@ void __fastcall UI_SLIDER_ApplyLightQuality(D2EscMenuItemStrc * pItem, D2UIMouse
         }
       case 0:
         {
-          D2gfx::D2GFX::D2GFX_SetLowQuality(1);
+          D2gfx::D2GFX::SetLowQuality(1);
           UNIT::Missile::LIGHTMAP_SetQualityLevel(0);
           return;
         }
       case 1:
         {
-          D2gfx::D2GFX::D2GFX_SetLowQuality(0);
+          D2gfx::D2GFX::SetLowQuality(0);
           UNIT::Missile::LIGHTMAP_SetQualityLevel(0);
           return;
         }
       case 2:
         {
-          D2gfx::D2GFX::D2GFX_SetLowQuality(0);
+          D2gfx::D2GFX::SetLowQuality(0);
           UNIT::Missile::LIGHTMAP_SetQualityLevel(1);
           return;
         }
@@ -58792,19 +58792,19 @@ void __fastcall UI_SLIDER_InitLightQuality(D2EscMenuItemStrc * pItem, D2UIMouseM
         }
       case 0:
         {
-          D2gfx::D2GFX::D2GFX_SetLowQuality(1);
+          D2gfx::D2GFX::SetLowQuality(1);
           UNIT::Missile::LIGHTMAP_SetQualityLevel(0);
           return;
         }
       case 1:
         {
-          D2gfx::D2GFX::D2GFX_SetLowQuality(0);
+          D2gfx::D2GFX::SetLowQuality(0);
           UNIT::Missile::LIGHTMAP_SetQualityLevel(0);
           return;
         }
       case 2:
         {
-          D2gfx::D2GFX::D2GFX_SetLowQuality(0);
+          D2gfx::D2GFX::SetLowQuality(0);
           UNIT::Missile::LIGHTMAP_SetQualityLevel(1);
           return;
         }
@@ -58814,13 +58814,13 @@ void __fastcall UI_SLIDER_InitLightQuality(D2EscMenuItemStrc * pItem, D2UIMouseM
 // 1.14d mac: 000dc284
 void __fastcall UI_SLIDER_ApplyBlendedShadows(D2EscMenuItemStrc * pItem, D2UIMouseMsgStrc * pMsg) {
     Storm::Source::SReg::SRegSaveValue("Diablo II", "Blended Shadows", 0, pItem->nImageIndex);
-    D2gfx::D2GFX::D2GFX_SetBlendedShadows(pItem->nImageIndex);
+    D2gfx::D2GFX::SetBlendedShadows(pItem->nImageIndex);
 }
 
 // 1.14d mac: 000dc2d2
 void __fastcall UI_SLIDER_InitBlendedShadows(D2EscMenuItemStrc * pItem, D2UIMouseMsgStrc * pMsg) {
     Storm::Source::SReg::SRegLoadValue("Diablo II", "Blended Shadows", 0, (int32_t*)&pItem->nImageIndex);
-    D2gfx::D2GFX::D2GFX_SetBlendedShadows(pItem->nImageIndex);
+    D2gfx::D2GFX::SetBlendedShadows(pItem->nImageIndex);
 }
 
 // 1.14d mac: 000dc792
@@ -58853,18 +58853,18 @@ void __fastcall UI_SLIDER_LoadAndApplyResolution(D2EscMenuItemStrc * pItem, D2UI
 // 1.14d mac: 000dc329
 void __fastcall UI_SLIDER_ApplyPerspective(D2EscMenuItemStrc * pItem, D2UIMouseMsgStrc * pMsg) {
     Storm::Source::SReg::SRegSaveValue("Diablo II", "Perspective", 0, pItem->nImageIndex);
-    D2gfx::D2GFX::D2GFX_SetPerspective(pItem->nImageIndex);
+    D2gfx::D2GFX::SetPerspective(pItem->nImageIndex);
     GAME::View::SetViewRectangleSize(GAME::Game::D2GameView, 0, 0, SpellSel::WindowSizeX, ui::WindowSizeY);
 }
 
-// Reads the perspective setting from the registry, applies it via D2GFX_SetPerspective if the hardware supports it, and updates the view rectangle. (StorePerspective at 0047d187 was a stray entry inside this body.)
+// Reads the perspective setting from the registry, applies it via SetPerspective if the hardware supports it, and updates the view rectangle. (StorePerspective at 0047d187 was a stray entry inside this body.)
 void __fastcall UI_SLIDER_LoadAndApplyPerspective(D2EscMenuItemStrc * pItem, D2UIMouseMsgStrc * pMsg) {
     int32_t* pnOut = (int32_t*)&pItem->nImageIndex;
     Storm::Source::SReg::SRegLoadValue("Diablo II", "Perspective", 0, pnOut);
-    BOOL BVar1 = D2gfx::D2GFX::D2GFX_GetPerspectiveCapable();
+    BOOL BVar1 = D2gfx::D2GFX::GetPerspectiveCapable();
     if (BVar1) {
       Storm::Source::SReg::SRegSaveValue("Diablo II", "Perspective", 0, *pnOut);
-      D2gfx::D2GFX::D2GFX_SetPerspective(*pnOut);
+      D2gfx::D2GFX::SetPerspective(*pnOut);
       GAME::View::SetViewRectangleSize(GAME::Game::D2GameView, 0, 0, SpellSel::WindowSizeX, ui::WindowSizeY);
       return;
     }
@@ -58885,7 +58885,7 @@ void __fastcall UI_SLIDER_InitGamma(D2EscMenuItemStrc * pItem, D2UIMouseMsgStrc 
     Storm::Source::SReg::SRegLoadValue("Diablo II", "Gamma", 0, &nStoredGamma);
     int32_t nSliderValue = UI_SLIDER_GetValueFromPosition(0x37, 0xff, pItem, nStoredGamma);
     pItem->nImageIndex = nSliderValue;
-    BOOL bGammaSupported = D2gfx::D2GFX::D2GFX_CheckGamma();
+    BOOL bGammaSupported = D2gfx::D2GFX::CheckGamma();
     if (!bGammaSupported) {
       return;
     }
@@ -58899,21 +58899,21 @@ void __fastcall UI_SLIDER_InitGamma(D2EscMenuItemStrc * pItem, D2UIMouseMsgStrc 
 void __fastcall UI_SLIDER_ApplyContrast(D2EscMenuItemStrc * pItem, D2UIMouseMsgStrc * pMsg) {
     uint32_t nContrastPos = UI_SLIDER_GetPositionFromValue(pItem, 0, 100);
     Storm::Source::SReg::SRegSaveValue("Diablo II", "Contrast", 0, nContrastPos);
-    D2gfx::D2GFX::D2GFX_SetOption(0xb, pItem->nImageIndex);
-    D2gfx::D2GFX::D2GFX_SetGamma(0);
+    D2gfx::D2GFX::SetOption(0xb, pItem->nImageIndex);
+    D2gfx::D2GFX::SetGamma(0);
 }
 
 // 1.14d mac: 000dc619
 void __fastcall UI_SLIDER_InitContrast(D2EscMenuItemStrc * pItem, D2UIMouseMsgStrc * pMsg) {
-    eD2RendererMode eRendererMode_lcl = D2gfx::D2GFX::D2GFX_GetRendererMode();
+    eD2RendererMode eRendererMode_lcl = D2gfx::D2GFX::GetRendererMode();
     int32_t nContrastVal = eRendererMode_lcl != RENDERER_Glide ? 100 : 0;
     Storm::Source::SReg::SRegLoadValue("Diablo II", "Contrast", 0, &nContrastVal);
     int32_t nSliderValue = UI_SLIDER_GetValueFromPosition(0, 100, pItem, nContrastVal);
     pItem->nImageIndex = nSliderValue;
     uint32_t nContrastPos = UI_SLIDER_GetPositionFromValue(pItem, 0, 100);
     Storm::Source::SReg::SRegSaveValue("Diablo II", "Contrast", 0, nContrastPos);
-    D2gfx::D2GFX::D2GFX_SetOption(0xb, pItem->nImageIndex);
-    D2gfx::D2GFX::D2GFX_SetGamma(0);
+    D2gfx::D2GFX::SetOption(0xb, pItem->nImageIndex);
+    D2gfx::D2GFX::SetGamma(0);
 }
 
 // 1.14d mac: 000dc6d0
@@ -59563,7 +59563,7 @@ void __stdcall ESCMENU_DrawProgressBar(D2EscMenuItemStrc * pMenuItem, int32_t nB
     D2GfxDataStrc sGfxData;
     memset(&sGfxData, 0, sizeof(sGfxData));
     sGfxData.pDC6 = gpEscMenuOptSkullDC6;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nKnobX, nKnobY, -1, eDrawMode, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, nKnobX, nKnobY, -1, eDrawMode, nullptr);
 }
 
 // Renders escape menu UI. Tracks mouse position, updates selection via GetItemIndexFromMouseY or handles slider drag. Iterates visible items (skipping expansion-only in classic mode), drawing based on type: 0=centered image, 1=dual-sided images (left -230px, right +230px), 2=progress bar. Draws rotating star cursor on both sides of selected item, animating at tick rate. Uses gpEscMenuItemCount header for spacing and gpEscMenuCurrentTable for item data.
@@ -59651,9 +59651,9 @@ void __stdcall DRAW_EscMenu() {
     }
 
     int nStarY = gpEscMenuCurrentTable[gnEscMenuSelectedIndex].nYPosition + gpEscMenuItemCount->nStarOffset;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, ui::ScreenSizeX / 2 - SizeCurrentSelectedEscMenuItem - 0xf9, nStarY, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, ui::ScreenSizeX / 2 - SizeCurrentSelectedEscMenuItem - 0xf9, nStarY, -1, DRAW_SOLID, nullptr);
     sGfxData.nFrameNumber = DRAW_RotatingStarPosition;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, ui::ScreenSizeX / 2 + 0xf9, nStarY, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, ui::ScreenSizeX / 2 + 0xf9, nStarY, -1, DRAW_SOLID, nullptr);
     if (ui::DRAW_CheckTickRateLimiter()) {
       DRAW_RotatingStarPosition = (int)(DRAW_RotatingStarPosition + 1) % 8;
     }

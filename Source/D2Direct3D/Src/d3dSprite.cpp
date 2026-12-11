@@ -78,7 +78,7 @@ static int gd3dVertexBufferOffset = 0; D2_STATIC_GUARD(gd3dVertexBufferOffset, "
 
 namespace D2Direct3D::Renderer {
 
-void __stdcall RENDERER_D3D_ReleaseTexturePools() {
+void __stdcall ReleaseTexturePools() {
     IDirect3DTexture2* pSpriteTexture;
     if (g_pD3DSpriteQuadVB) {
       g_pD3DSpriteQuadVB->Release();
@@ -112,7 +112,7 @@ void __stdcall RENDERER_D3D_ReleaseTexturePools() {
     } while (nByteOffset < (int)sizeof(gD3DGenericTextureCache.apSpriteTextures));
 }
 
-void __fastcall D3D_PixelDataFreeCallback_ClearCacheNodes(int * pCacheIndices) {
+void __fastcall D3DPixelDataFreeCallbackClearCacheNodes(int * pCacheIndices) {
     int nCacheIndex;
     int nNodeIndex;
     nCacheIndex = static_cast<int>(pCacheIndices[0] - 1u);
@@ -152,7 +152,7 @@ void __fastcall D3D_PixelDataFreeCallback_ClearCacheNodes(int * pCacheIndices) {
     }
 }
 
-static BOOL __stdcall RENDERER_D3D_ExtractSpriteInfo(D2GfxDataStrc * pSprite, D2D3DSpriteInfoStrc * pOutput) {
+static BOOL __stdcall ExtractSpriteInfo(D2GfxDataStrc * pSprite, D2D3DSpriteInfoStrc * pOutput) {
     int32_t nOffsetX;
     int32_t nHeight;
     int32_t nOffsetY;
@@ -178,7 +178,7 @@ static BOOL __stdcall RENDERER_D3D_ExtractSpriteInfo(D2GfxDataStrc * pSprite, D2
     return 1;
 }
 
-static void __stdcall RENDERER_D3D_CalculateTextureSize(D2D3DSpriteInfoStrc * pStruct) {
+static void __stdcall CalcTextureSize(D2D3DSpriteInfoStrc * pStruct) {
     int nWidth = pStruct->nWidth;
     int nTexDim = 0x20;
     if (nWidth <= 0x20 && pStruct->nHeight <= 0x20 || (nTexDim = 0x80 , nWidth <= 0x80 && pStruct->nHeight <= 0x80) || (nTexDim = 0x100 , nWidth <= 0x100 && pStruct->nHeight <= 0x100)) {
@@ -194,7 +194,7 @@ static void __stdcall RENDERER_D3D_CalculateTextureSize(D2D3DSpriteInfoStrc * pS
 }
 
 // Direct3D texture cache: uploads a DC6 frame to video memory. Determines mipmap level based on size, allocates cache slot, renders frame to memory surface, copies to texture via LockRect/memcpy, and sets as active texture.
-static int32_t __stdcall RENDERER_DIRECT3D_UploadTextureToCache(D2D3DSpriteInfoStrc * pTexInfo, BYTE * pPalette, uint8_t nOutlineColor, int32_t nMode) {
+static int32_t __stdcall UploadTextureToCache(D2D3DSpriteInfoStrc * pTexInfo, BYTE * pPalette, uint8_t nOutlineColor, int32_t nMode) {
     DC6Block* pDC6Block = pTexInfo->pSprite->pDC6Block;
     if (!pDC6Block) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x11e);
@@ -223,11 +223,11 @@ static int32_t __stdcall RENDERER_DIRECT3D_UploadTextureToCache(D2D3DSpriteInfoS
     D3DTextureCacheStrc* pCache = &gD3DGenericTextureCache.aCaches[pModeCache->nSizeClass - 1];
     HRESULT hResult;
     if (pModeCache->nCacheNode && (pCache->pNodeBuffer[pModeCache->nCacheNode - 1].field_0x0C == pPalette || nOrigMode == 4)) {
-      d3dTextureCache::D3DTEXCACHE_InvalidateByIndex(pCache, pModeCache->nCacheNode);
+      d3dTextureCache::D3DTexCacheInvalidateByIndex(pCache, pModeCache->nCacheNode);
       D3DTextureCacheNodeStrc* pHitNode = &pCache->pNodeBuffer[pModeCache->nCacheNode - 1];
       hResult = g_pD3DDevice->SetTexture(0, pHitNode->pTexture);
       if (hResult) {
-        RENDERER_DIRECT3D_ErrorLog("Failed to set texture", hResult);
+        ErrorLog("Failed to set texture", hResult);
       }
       return 1;
     }
@@ -235,7 +235,7 @@ static int32_t __stdcall RENDERER_DIRECT3D_UploadTextureToCache(D2D3DSpriteInfoS
     IDirectDrawSurface7* pMemorySurface = (IDirectDrawSurface7*)gD3DGenericTextureCache.apSpriteTextures[pModeCache->nSizeClass + 2];
     IDirect3DTexture2* pMemoryTexture = gD3DGenericTextureCache.apSpriteTextures[pModeCache->nSizeClass - 1];
     if (!pModeCache->nCacheNode) {
-      pModeCache->nCacheNode = d3dTextureCache::D3DTEXCACHE_EnsureAvailableNode(pCache);
+      pModeCache->nCacheNode = d3dTextureCache::D3DTexCacheEnsureAvailableNode(pCache);
     }
     if (!(pModeCache->nCacheNode - 1 >= 0)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x164);
@@ -333,32 +333,32 @@ static int32_t __stdcall RENDERER_DIRECT3D_UploadTextureToCache(D2D3DSpriteInfoS
     DDSURFACEDESC2 sSurfaceDesc = { sizeof(sSurfaceDesc) };
     hResult = pMemorySurface->Lock(nullptr, &sSurfaceDesc, 0x21, nullptr);
     if (hResult) {
-      DIRECTD3D_LogError("Failed to lock memory surface", hResult);
+      DirectD3DLogError("Failed to lock memory surface", hResult);
     }
     if (!(sSurfaceDesc.dwFlags & 8)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1c0);
       exit(-1);
     }
 
-    RENDERER_D3D_ConvertPalettedTo16Bit(pUploadPixels, (uint16_t*)sSurfaceDesc.lpSurface, pTexInfo->nTexWidth, pTexInfo->nTexHeight, sSurfaceDesc.lPitch >> 1, pTexInfo->nTexHeight);
+    ConvertPalettedTo16Bit(pUploadPixels, (uint16_t*)sSurfaceDesc.lpSurface, pTexInfo->nTexWidth, pTexInfo->nTexHeight, sSurfaceDesc.lPitch >> 1, pTexInfo->nTexHeight);
     hResult = pMemorySurface->Unlock(nullptr);
     if (hResult) {
-      DIRECTD3D_LogError("Failed to unlock memory surface", hResult);
+      DirectD3DLogError("Failed to unlock memory surface", hResult);
     }
     if (gnD3DTextureCapFlags & Fog::BitBuffer::gadwBitMasks[10]) {
-      RENDERER_D3D_CopySurfacePixels(pNode->pSurface, pMemorySurface, pTexInfo->nTexHeight);
+      CopySurfacePixels(pNode->pSurface, pMemorySurface, pTexInfo->nTexHeight);
     } else {
       pNode->pTexture->Load(pMemoryTexture);
     }
 
     hResult = g_pD3DDevice->SetTexture(0, pNode->pTexture);
     if (hResult) {
-      RENDERER_DIRECT3D_ErrorLog("Failed to set texture", hResult);
+      ErrorLog("Failed to set texture", hResult);
     }
     return 1;
 }
 
-static void __stdcall RENDERER_D3D_DrawShadowQuad(D2D3DSpriteInfoStrc * pTextureInfo, int nPosX, int nPosY, uint8_t nAlpha) {
+static void __stdcall DrawShadowQuad(D2D3DSpriteInfoStrc * pTextureInfo, int nPosX, int nPosY, uint8_t nAlpha) {
     int nQuadWidth;
     HRESULT nLockResult;
     int nTopYOffset;
@@ -371,7 +371,7 @@ static void __stdcall RENDERER_D3D_DrawShadowQuad(D2D3DSpriteInfoStrc * pTexture
     float fU1 = pTextureInfo->fU1;
     float fV0 = pTextureInfo->fV0;
     float fV1 = pTextureInfo->fV1;
-    BOOL bPerspectiveEnabled = RENDERER_D3D_IsPerspectiveEnabled();
+    BOOL bPerspectiveEnabled = IsPerspectiveEnabled();
     nQuadWidth = pTextureInfo->nTexWidth;
     nHalfHeight = pTextureInfo->nTexHeight >> 1;
     pTextureInfo->nOffsetY >>= 1;
@@ -433,16 +433,16 @@ static void __stdcall RENDERER_D3D_DrawShadowQuad(D2D3DSpriteInfoStrc * pTexture
 }
 
 // Direct3D renderer: draws a textured quad with palette or solid color fill. Looks up RGB color from gpPaletteTable+0x114 palette based on nParam4 index.
-static void __stdcall RENDERER_DIRECT3D_DrawPalettedQuad(D2D3DSpriteInfoStrc * pTextureInfo, int nPosX, int nPosY, uint32_t nColor, int nPaletteIndex, uint8_t nAlpha, int nParam6) {
+static void __stdcall DrawPalettedQuad(D2D3DSpriteInfoStrc * pTextureInfo, int nPosX, int nPosY, uint32_t nColor, int nPaletteIndex, uint8_t nAlpha, int nParam6) {
     D2D3DVertexStrc* pVertexData;
-    RENDERER_D3D_SetBlendMode(1);
-    RENDERER_D3D_SetTextureFilterMode(1);
+    SetBlendMode2(1);
+    SetTextureFilterMode(1);
     float fTexU0 = pTextureInfo->fU0;
     int nLockResult = pTextureInfo->nOffsetX;
     float fTexU1 = pTextureInfo->fU1;
     float fTexV0 = pTextureInfo->fV0;
     float fTexV1 = pTextureInfo->fV1;
-    BOOL bPerspective = RENDERER_D3D_IsPerspectiveEnabled();
+    BOOL bPerspective = IsPerspectiveEnabled();
     int nScaledOffsetX = pTextureInfo->nTexWidth;
     int nScaledHeight = pTextureInfo->nTexHeight;
     int nScaledWidth = pTextureInfo->nOffsetY - nScaledHeight;
@@ -466,7 +466,7 @@ static void __stdcall RENDERER_DIRECT3D_DrawPalettedQuad(D2D3DSpriteInfoStrc * p
 
     pVertexData += gd3dVertexBufferOffset;
     if (!nPaletteIndex && !nParam6) {
-      RENDERER_D3D_SetTextureStageColor(pVertexData, nColor, nAlpha);
+      SetTextureStageColor(pVertexData, nColor, nAlpha);
     } else {
       uint8_t* pPaletteEntry;
       pPaletteEntry = gpPaletteTable[0x45] + nPaletteIndex * 3;
@@ -559,11 +559,11 @@ BOOL __fastcall DrawPerspectiveImage(D2GfxDataStrc * pData, int nPosX, int nPosY
     D2D3DVertexStrc aVertices[4];
     int nScreenX;
     int nScreenY;
-    if (!RENDERER_D3D_ExtractSpriteInfo(pData, &spriteInfo)) {
+    if (!ExtractSpriteInfo(pData, &spriteInfo)) {
       return FALSE;
     }
 
-    RENDERER_D3D_CalculateTextureSize(&spriteInfo);
+    CalcTextureSize(&spriteInfo);
     int nOffsetX = spriteInfo.nOffsetX << 11;
     int nOffsetY = spriteInfo.nOffsetY << 12;
     nPosX += nOffsetY + nOffsetX;
@@ -630,13 +630,13 @@ BOOL __fastcall DrawPerspectiveImage(D2GfxDataStrc * pData, int nPosX, int nPosY
         || (aVertices[2].fX >= 0.0f && aVertices[2].fX < nScreenWidth && aVertices[2].fY >= 0.0f && aVertices[2].fY < nScreenHeight)
         || (aVertices[3].fX >= 0.0f && aVertices[3].fX < nScreenWidth && aVertices[3].fY >= 0.0f && aVertices[3].fY < nScreenHeight)) {
       uint8_t nAlpha = SetDrawModeAndGetAlpha(nDrawMode);
-      if (!RENDERER_DIRECT3D_UploadTextureToCache(&spriteInfo, pPalette, 0, 1)) {
+      if (!UploadTextureToCache(&spriteInfo, pPalette, 0, 1)) {
         return TRUE;
       }
 
-      RENDERER_D3D_SetBlendMode(1);
-      RENDERER_D3D_SetTextureFilterMode(1);
-      RENDERER_D3D_SetTextureStageColor(aVertices, dwGamma, nAlpha);
+      SetBlendMode2(1);
+      SetTextureFilterMode(1);
+      SetTextureStageColor(aVertices, dwGamma, nAlpha);
       aVertices[1].dwDiffuse = aVertices[0].dwDiffuse;
       aVertices[2].dwDiffuse = aVertices[0].dwDiffuse;
       aVertices[3].dwDiffuse = aVertices[0].dwDiffuse;
@@ -662,7 +662,7 @@ BOOL __fastcall DrawPerspectiveImage(D2GfxDataStrc * pData, int nPosX, int nPosY
 
 BOOL __fastcall DrawImage(D2GfxDataStrc * pData, int nPosX, int nPosY, DWORD dwGamma, int nDrawMode, BYTE * pPalette) {
     D2D3DSpriteInfoStrc aSpriteInfo;
-    if (!RENDERER_D3D_ExtractSpriteInfo(pData, &aSpriteInfo)) {
+    if (!ExtractSpriteInfo(pData, &aSpriteInfo)) {
       return 0;
     }
 
@@ -670,15 +670,15 @@ BOOL __fastcall DrawImage(D2GfxDataStrc * pData, int nPosX, int nPosY, DWORD dwG
       return 0;
     }
 
-    RENDERER_D3D_CalculateTextureSize(&aSpriteInfo);
+    CalcTextureSize(&aSpriteInfo);
     uint8_t nAlpha = SetDrawModeAndGetAlpha(nDrawMode);
     if (nDrawMode == 7) {
-      if (RENDERER_DIRECT3D_UploadTextureToCache(&aSpriteInfo, pPalette, 0, 2)) {
-        RENDERER_DIRECT3D_DrawPalettedQuad(&aSpriteInfo, nPosX, nPosY, dwGamma, 0, nAlpha, 0);
+      if (UploadTextureToCache(&aSpriteInfo, pPalette, 0, 2)) {
+        DrawPalettedQuad(&aSpriteInfo, nPosX, nPosY, dwGamma, 0, nAlpha, 0);
       }
     } else {
-      if (RENDERER_DIRECT3D_UploadTextureToCache(&aSpriteInfo, pPalette, 0, 1)) {
-        RENDERER_DIRECT3D_DrawPalettedQuad(&aSpriteInfo, nPosX, nPosY, dwGamma, 0, nAlpha, 0);
+      if (UploadTextureToCache(&aSpriteInfo, pPalette, 0, 1)) {
+        DrawPalettedQuad(&aSpriteInfo, nPosX, nPosY, dwGamma, 0, nAlpha, 0);
       }
     }
 
@@ -687,7 +687,7 @@ BOOL __fastcall DrawImage(D2GfxDataStrc * pData, int nPosX, int nPosY, DWORD dwG
 
 BOOL __fastcall DrawShiftedImage(D2GfxDataStrc * pData, int nPosX, int nPosY, DWORD dwGamma, int nDrawMode, int nGlobalPaletteShift) {
     D2D3DSpriteInfoStrc aSpriteInfo;
-    if (!RENDERER_D3D_ExtractSpriteInfo(pData, &aSpriteInfo)) {
+    if (!ExtractSpriteInfo(pData, &aSpriteInfo)) {
       return 0;
     }
 
@@ -695,11 +695,11 @@ BOOL __fastcall DrawShiftedImage(D2GfxDataStrc * pData, int nPosX, int nPosY, DW
       return 0;
     }
 
-    RENDERER_D3D_CalculateTextureSize(&aSpriteInfo);
-    int32_t bTextureUploaded = RENDERER_DIRECT3D_UploadTextureToCache(&aSpriteInfo, nullptr, 0, 1);
+    CalcTextureSize(&aSpriteInfo);
+    int32_t bTextureUploaded = UploadTextureToCache(&aSpriteInfo, nullptr, 0, 1);
     if (bTextureUploaded) {
       uint8_t nAlpha = SetDrawModeAndGetAlpha(nDrawMode);
-      RENDERER_DIRECT3D_DrawPalettedQuad(&aSpriteInfo, nPosX, nPosY, dwGamma, nGlobalPaletteShift, nAlpha, 0);
+      DrawPalettedQuad(&aSpriteInfo, nPosX, nPosY, dwGamma, nGlobalPaletteShift, nAlpha, 0);
     }
     return 1;
 }
@@ -707,13 +707,13 @@ BOOL __fastcall DrawShiftedImage(D2GfxDataStrc * pData, int nPosX, int nPosY, DW
 void __fastcall DrawVerticalCropImage(D2GfxDataStrc * pData, int nPosX, int nPosY, int nSkipLines, int nDrawLines, int nDrawMode) {
     D2D3DSpriteInfoStrc spriteInfo;
     uint8_t nAlpha = SetDrawModeAndGetAlpha(nDrawMode);
-    BOOL nUploadResult = RENDERER_D3D_ExtractSpriteInfo(pData, &spriteInfo);
+    BOOL nUploadResult = ExtractSpriteInfo(pData, &spriteInfo);
     if (!nUploadResult) {
       return;
     }
 
-    RENDERER_D3D_CalculateTextureSize(&spriteInfo);
-    int32_t bTextureUploaded = RENDERER_DIRECT3D_UploadTextureToCache(&spriteInfo, nullptr, 0, 1);
+    CalcTextureSize(&spriteInfo);
+    int32_t bTextureUploaded = UploadTextureToCache(&spriteInfo, nullptr, 0, 1);
     if (!bTextureUploaded) {
       return;
     }
@@ -729,7 +729,7 @@ void __fastcall DrawVerticalCropImage(D2GfxDataStrc * pData, int nPosX, int nPos
     }
 
     spriteInfo.nTexHeight = nDrawLines;
-    RENDERER_DIRECT3D_DrawPalettedQuad(&spriteInfo, nPosX, nPosY, -1, 0, nAlpha, 0);
+    DrawPalettedQuad(&spriteInfo, nPosX, nPosY, -1, 0, nAlpha, 0);
 }
 
 #ifndef D2_DEFINED_D2GfxCropRectStrc
@@ -743,7 +743,7 @@ struct D2GfxCropRectStrc {
 };
 #endif // D2_DEFINED_D2GfxCropRectStrc
 
-static BOOL __stdcall RENDERER_D3D_ClipSpriteToRect(D2D3DSpriteInfoStrc * pSpriteInfo, int nPosX, int nPosY, const D2GfxCropRectStrc * pCropRect, D2RenderClipOutStrc * pClip) {
+static BOOL __stdcall ClipSpriteToRect(D2D3DSpriteInfoStrc * pSpriteInfo, int nPosX, int nPosY, const D2GfxCropRectStrc * pCropRect, D2RenderClipOutStrc * pClip) {
     nPosX += pSpriteInfo->nOffsetX;
     int nWidth = pSpriteInfo->nWidth;
     int nHeight = pSpriteInfo->nHeight;
@@ -802,16 +802,16 @@ void __fastcall DrawClippedImage(D2GfxDataStrc * pData, int nPosX, int nPosY, vo
     D2RenderClipOutStrc sClip;
 
     uint8_t nAlpha = SetDrawModeAndGetAlpha(nDrawMode);
-    if (!RENDERER_D3D_ExtractSpriteInfo(pData, &spriteInfo)) {
+    if (!ExtractSpriteInfo(pData, &spriteInfo)) {
         return;
     }
 
-    RENDERER_D3D_CalculateTextureSize(&spriteInfo);
-    if (!RENDERER_DIRECT3D_UploadTextureToCache(&spriteInfo, nullptr, 0, 1)) {
+    CalcTextureSize(&spriteInfo);
+    if (!UploadTextureToCache(&spriteInfo, nullptr, 0, 1)) {
         return;
     }
 
-    if (RENDERER_D3D_ClipSpriteToRect(&spriteInfo, nPosX, nPosY, (const D2GfxCropRectStrc*)pCropRect, &sClip)) {
+    if (ClipSpriteToRect(&spriteInfo, nPosX, nPosY, (const D2GfxCropRectStrc*)pCropRect, &sClip)) {
         return;
     }
 
@@ -835,26 +835,26 @@ void __fastcall DrawClippedImage(D2GfxDataStrc * pData, int nPosX, int nPosY, vo
     }
     spriteInfo.nTexWidth = sClip.nDrawWidth;
 
-    RENDERER_DIRECT3D_DrawPalettedQuad(&spriteInfo, nPosX, nPosY, 0xffffffff, 0, nAlpha, 0);
+    DrawPalettedQuad(&spriteInfo, nPosX, nPosY, 0xffffffff, 0, nAlpha, 0);
 }
 
-// Draws the shadow sprite as one Direct3D quad through RENDERER_D3D_DrawShadowQuad, passing its D2D3DSpriteInfoStrc.
+// Draws the shadow sprite as one Direct3D quad through DrawShadowQuad, passing its D2D3DSpriteInfoStrc.
 void __fastcall DrawShadow(D2GfxDataStrc * pData, int nPosX, int nPosY) {
     D2D3DSpriteInfoStrc spriteInfo;
     uint8_t byAlpha = 0xff;
-    BOOL bShadowBlend = RENDERER_D3D_ExtractSpriteInfo(pData, &spriteInfo);
+    BOOL bShadowBlend = ExtractSpriteInfo(pData, &spriteInfo);
     if (!bShadowBlend) {
       return;
     }
 
-    RENDERER_D3D_CalculateTextureSize(&spriteInfo);
-    int32_t bTextureUploaded = RENDERER_DIRECT3D_UploadTextureToCache(&spriteInfo, nullptr, 0, 4);
+    CalcTextureSize(&spriteInfo);
+    int32_t bTextureUploaded = UploadTextureToCache(&spriteInfo, nullptr, 0, 4);
     if (!bTextureUploaded) {
       return;
     }
 
-    RENDERER_D3D_SetBlendMode(1);
-    bShadowBlend = RENDERER_D3D_IsShadowBlendingEnabled();
+    SetBlendMode2(1);
+    bShadowBlend = IsShadowBlendingEnabled();
     if (bShadowBlend) {
       SetBlendMode(4);
       byAlpha = 0xc0;
@@ -862,35 +862,35 @@ void __fastcall DrawShadow(D2GfxDataStrc * pData, int nPosX, int nPosY) {
       SetBlendMode(1);
     }
 
-    RENDERER_D3D_SetTextureFilterMode(1);
-    RENDERER_D3D_DrawShadowQuad(&spriteInfo, nPosX, nPosY, byAlpha);
+    SetTextureFilterMode(1);
+    DrawShadowQuad(&spriteInfo, nPosX, nPosY, byAlpha);
 }
 
 void __fastcall DrawImageFast(D2GfxDataStrc * pData, int nPosX, int nPosY, BYTE nPaletteIndex) {
     int32_t bTextureUploaded;
     D2D3DSpriteInfoStrc aSpriteInfo;
     SetBlendMode(4);
-    BOOL nExtractResult = RENDERER_D3D_ExtractSpriteInfo(pData, &aSpriteInfo);
+    BOOL nExtractResult = ExtractSpriteInfo(pData, &aSpriteInfo);
     if (!nExtractResult) {
       return;
     }
 
     aSpriteInfo.nWidth += 2;
     aSpriteInfo.nHeight += 2;
-    RENDERER_D3D_CalculateTextureSize(&aSpriteInfo);
-    bTextureUploaded = RENDERER_DIRECT3D_UploadTextureToCache(&aSpriteInfo, nullptr, nPaletteIndex, 3);
+    CalcTextureSize(&aSpriteInfo);
+    bTextureUploaded = UploadTextureToCache(&aSpriteInfo, nullptr, nPaletteIndex, 3);
     if (!bTextureUploaded) {
       return;
     }
 
-    RENDERER_DIRECT3D_DrawPalettedQuad(&aSpriteInfo, nPosX - 1, nPosY + 1, -1, 0, 0x40, 1);
+    DrawPalettedQuad(&aSpriteInfo, nPosX - 1, nPosY + 1, -1, 0, 0x40, 1);
 }
 
 void __fastcall DebugFillBackBuffer(int nPosX, int nPosY) {
 
 }
 
-void __stdcall RENDERER_D3D_InitializeTexturePools() {
+void __stdcall InitTexturePools() {
     int32_t nErrorLine;
     if (gpD3DTextureSpritePoolMemory0) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x55);
@@ -906,17 +906,17 @@ void __stdcall RENDERER_D3D_InitializeTexturePools() {
 
       gpD3DTextureSpritePoolMemory0 = (uint8_t*)D2_ALLOC_AT(0x10000, ".\\Src\\d3dSprite.cpp", 0x57);
       gpD3DTextureSpritePoolMemory1 = D2_ALLOC_AT(0x10000, ".\\Src\\d3dSprite.cpp", 0x58);
-      nErrorLine = RENDERER_D3D_CreateSystemMemoryTexture(gD3DGenericTextureCache.apSpriteSurfaces, gD3DGenericTextureCache.apSpriteTextures, 0x100, 0x100);
+      nErrorLine = CreateSystemMemoryTexture(gD3DGenericTextureCache.apSpriteSurfaces, gD3DGenericTextureCache.apSpriteTextures, 0x100, 0x100);
       if (!nErrorLine) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5e);
         exit(-1);
       } else {
-        nErrorLine = RENDERER_D3D_CreateSystemMemoryTexture(gD3DGenericTextureCache.apSpriteSurfaces + 1, gD3DGenericTextureCache.apSpriteTextures + 1, 0x80, 0x80);
+        nErrorLine = CreateSystemMemoryTexture(gD3DGenericTextureCache.apSpriteSurfaces + 1, gD3DGenericTextureCache.apSpriteTextures + 1, 0x80, 0x80);
         if (!nErrorLine) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x61);
           exit(-1);
         } else {
-          nErrorLine = RENDERER_D3D_CreateSystemMemoryTexture(gD3DGenericTextureCache.apSpriteSurfaces + 2, gD3DGenericTextureCache.apSpriteTextures + 2, 0x20, 0x20);
+          nErrorLine = CreateSystemMemoryTexture(gD3DGenericTextureCache.apSpriteSurfaces + 2, gD3DGenericTextureCache.apSpriteTextures + 2, 0x20, 0x20);
           if (!nErrorLine) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 100);
             exit(-1);
@@ -929,12 +929,12 @@ void __stdcall RENDERER_D3D_InitializeTexturePools() {
           sVBDesc.dwNumVertices = 0x30;
           dwHResult = g_pDirect3D7->CreateVertexBuffer(&sVBDesc, &g_pD3DSpriteQuadVB, 4, nullptr);
           if (dwHResult) {
-            RENDERER_DIRECT3D_ErrorLog("CreateVertexBuffer failed!", dwHResult);
+            ErrorLog("CreateVertexBuffer failed!", dwHResult);
             return;
           }
 
           gd3dVertexBufferOffset = 0;
-          D2CMP::SRC::CelCmp::SetPixelDataFreeCallback(D3D_PixelDataFreeCallback_ClearCacheNodes);
+          D2CMP::SRC::CelCmp::SetPixelDataFreeCallback(D3DPixelDataFreeCallbackClearCacheNodes);
           return;
         }
       }

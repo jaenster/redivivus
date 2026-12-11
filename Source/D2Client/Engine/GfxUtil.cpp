@@ -1134,11 +1134,11 @@ uint32_t __fastcall GFXUTIL_GetUnitCofDirectionOnScreen(D2UnitStrc * pUnit, uint
     int* pXAdjust;
     nScreenX = 0;
     nScreenY = 0;
-    uint32_t bIsPerspective = D2gfx::D2GFX::D2GFX_IsPerspectiveActive();
+    uint32_t bIsPerspective = D2gfx::D2GFX::IsPerspectiveActive();
     if (bIsPerspective) {
       pYAdjust = &nScreenY;
       pXAdjust = &nScreenX;
-      D2gfx::D2GFX::D2GFX_AdjustPerspectivePosition(D2Common::Units::GetPrecisionX(pUnit), D2Common::Units::GetPrecisionY(pUnit), 0, pXAdjust, pYAdjust);
+      D2gfx::D2GFX::AdjustPerspectivePosition(D2Common::Units::GetPrecisionX(pUnit), D2Common::Units::GetPrecisionY(pUnit), 0, pXAdjust, pYAdjust);
       nResult = UI::Path::DRAW_GetTypeOfBorder();
       switch (nResult) {
         case 1:

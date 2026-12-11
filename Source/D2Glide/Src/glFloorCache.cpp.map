@@ -4,7 +4,7 @@
   "file": "Source/D2Glide/Src/glFloorCache.cpp",
   "functions": [
     {
-      "name": "GLFLOOR_Initialize",
+      "name": "Init",
       "address": "0050f320",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Glide::glFloorCache",
       "calledFunctions": [
-        "GLFLOOR_Initialize",
+        "Init",
         "AllocClientMemory",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -48,7 +48,7 @@
       ]
     },
     {
-      "name": "GLFLOOR_AppendNodeToTail",
+      "name": "sAppendNodeToTail",
       "address": "0050f4d0",
       "lines": [
         {
@@ -58,7 +58,7 @@
       ],
       "namespace": "D2Glide::glFloorCache",
       "calledFunctions": [
-        "GLFLOOR_AppendNodeToTail"
+        "sAppendNodeToTail"
       ],
       "usedTypes": [
         "GlFloorCacheNodeStrc",
@@ -144,7 +144,7 @@
       ]
     },
     {
-      "name": "GLFLOOR_RemoveNodeByIndex",
+      "name": "RemoveNodeByIndex",
       "address": "0050f570",
       "lines": [
         {
@@ -154,7 +154,7 @@
       ],
       "namespace": "D2Glide::glFloorCache",
       "calledFunctions": [
-        "GLFLOOR_RemoveNodeByIndex"
+        "RemoveNodeByIndex"
       ],
       "usedTypes": [
         "GlFloorCacheNodeStrc",
@@ -173,7 +173,7 @@
       ]
     },
     {
-      "name": "GLFLOOR_AllocateNode",
+      "name": "sAllocNode",
       "address": "0050f5f0",
       "lines": [
         {
@@ -183,7 +183,7 @@
       ],
       "namespace": "D2Glide::glFloorCache",
       "calledFunctions": [
-        "GLFLOOR_AllocateNode",
+        "sAllocNode",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -202,7 +202,7 @@
       ]
     },
     {
-      "name": "GLFLOOR_PromoteNodeToMRU",
+      "name": "PromoteNodeToMRU",
       "address": "0050f670",
       "lines": [
         {
@@ -212,9 +212,9 @@
       ],
       "namespace": "D2Glide::glFloorCache",
       "calledFunctions": [
-        "GLFLOOR_PromoteNodeToMRU",
-        "GLFLOOR_RemoveNodeByIndex",
-        "GLFLOOR_AppendNodeToTail",
+        "PromoteNodeToMRU",
+        "RemoveNodeByIndex",
+        "sAppendNodeToTail",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -236,7 +236,7 @@
       ]
     },
     {
-      "name": "GLFLOOR_EvictLRU",
+      "name": "EvictLRU",
       "address": "0050f6d0",
       "lines": [
         {
@@ -246,7 +246,7 @@
       ],
       "namespace": "D2Glide::glFloorCache",
       "calledFunctions": [
-        "GLFLOOR_EvictLRU",
+        "EvictLRU",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -265,7 +265,7 @@
       ]
     },
     {
-      "name": "GLFLOOR_InvalidateByIndex",
+      "name": "InvalidateByIndex",
       "address": "0050f750",
       "lines": [
         {
@@ -275,8 +275,8 @@
       ],
       "namespace": "D2Glide::glFloorCache",
       "calledFunctions": [
-        "GLFLOOR_InvalidateByIndex",
-        "GLFLOOR_RemoveNodeByIndex",
+        "InvalidateByIndex",
+        "RemoveNodeByIndex",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -299,7 +299,7 @@
       ]
     },
     {
-      "name": "GLFLOOR_Destroy",
+      "name": "Destroy",
       "address": "0050f7c0",
       "lines": [
         {
@@ -309,8 +309,8 @@
       ],
       "namespace": "D2Glide::glFloorCache",
       "calledFunctions": [
-        "GLFLOOR_Destroy",
-        "GLFLOOR_EvictLRU",
+        "Destroy",
+        "EvictLRU",
         "FreeClientMemory"
       ],
       "usedTypes": [
@@ -330,7 +330,7 @@
       ]
     },
     {
-      "name": "GLFLOOR_EnsureCapacity",
+      "name": "EnsureCapacity",
       "address": "0050f820",
       "lines": [
         {
@@ -340,9 +340,9 @@
       ],
       "namespace": "D2Glide::glFloorCache",
       "calledFunctions": [
-        "GLFLOOR_EnsureCapacity",
-        "GLFLOOR_AllocateNode",
-        "GLFLOOR_EvictLRU",
+        "EnsureCapacity",
+        "sAllocNode",
+        "EvictLRU",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"

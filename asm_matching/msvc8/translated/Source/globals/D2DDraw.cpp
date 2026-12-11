@@ -293,11 +293,11 @@ namespace D2DDraw { namespace Renderer { namespace DirectDraw {
 // =============================================================================
 
 D2RendererFunctionsStrc DirectDrawFunctionTable = {
-    /* .nfpInitialize = */ &D2DDraw::Renderer::DirectDraw::Initialize,
+    /* .nfpInitialize = */ &D2DDraw::Renderer::DirectDraw::Init,
     /* .nfpInitPerspective = */ &D2DDraw::Renderer::DirectDraw::InitPerspective,
     /* .nfpRelease = */ (fpRelease)&D2DDraw::Renderer::DirectDraw::Release,
-    /* .nfpCreateWindow = */ (fpCreateWindow)&D2DDraw::Renderer::DirectDraw::CreateWindow,
-    /* .nfpDestroyWindow = */ &D2DDraw::Renderer::DirectDraw::RENDERER_DDRAW_DestroyWindow,
+    /* .nfpCreateWindow = */ (fpCreateWindow)&D2DDraw::Renderer::DirectDraw::RendererCreateWindow,
+    /* .nfpDestroyWindow = */ &D2DDraw::Renderer::DirectDraw::DirectDrawDestroyWindow,
     /* .nfpEndCutScene = */ (fpEndCutScene)&D2DDraw::Renderer::DirectDraw::EndCutScene,
     /* .nfpBeginScene = */ &D2DDraw::Renderer::DirectDraw::BeginScene,
     /* .fpEndScene1 = */ &D2DDraw::Renderer::DirectDraw::EndScene1,

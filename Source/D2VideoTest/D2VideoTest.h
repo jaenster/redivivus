@@ -195,7 +195,7 @@ constexpr int D2VT_LANGUAGE_COUNT = 13;
 extern const D2VideoLanguageStrc gaLanguages[D2VT_LANGUAGE_COUNT];  // 1.13d D2VidTst: 00416c48
 
 // ---- Direct3D.cpp
-HRESULT __stdcall D3D_EnumTextureFormatsCallback(DirectX::DDPIXELFORMAT_ * pFormat, void * pContext);
+HRESULT __stdcall D3DEnumTextureFormatsCallback(DirectX::DDPIXELFORMAT_ * pFormat, void * pContext);
 void LogD3DError(HRESULT hResult, const char * szText);
 HRESULT __stdcall D3D_EnumDisplayModeCallback(DirectX::DDSURFACEDESC2_ * pDesc, void * pContext);
 BOOL __stdcall sEnumerateD3DDevices(GUID * pGuid, char * szDriverDescription, char * szDriverName, void * pContext);

@@ -74,15 +74,15 @@ extern "C" OSStatus DSpShutdown(void);
 void fp_fatal(const char* szFormat, ...);
 namespace D2gfx::D2GFX {
 // 1.14d mac: 002b4d4f
-int D2GFX_GetRendererMode(void);
+int GetRendererMode(void);
 }
-using D2gfx::D2GFX::D2GFX_GetRendererMode;
+using D2gfx::D2GFX::GetRendererMode;
 // Option 10 reads back whether the renderer is busy; 2 and 3 take a pointer on the Mac.
 namespace D2gfx::D2GFX {
 // 1.14d mac: 002b4b3c
-void D2GFX_SetOption(int nOption, intptr_t nValue);
+void SetOption(int nOption, intptr_t nValue);
 }
-using D2gfx::D2GFX::D2GFX_SetOption;
+using D2gfx::D2GFX::SetOption;
 // 1.14d mac: 002b4b72
 int D2GFX_SwitchModule(int nVideoMode, int bFullScreen, int nStage);
 // 1.14d mac: 002b4d60
@@ -174,7 +174,7 @@ void FUN_0019c953(void) {
 // Switches D2gfx between windowed and full screen, unless it is already there; without a
 // renderer only the flag is recorded. Waits for the renderer to go idle first.
 int FUN_0019c96e(Boolean bFullScreen) {
-    int nRendererMode = D2GFX_GetRendererMode();
+    int nRendererMode = GetRendererMode();
     int nState = FUN_002b4d60();
     if (!nRendererMode) {
         if (bFullScreen) {
@@ -195,7 +195,7 @@ int FUN_0019c96e(Boolean bFullScreen) {
     if (!s_bSkipRendererIdleWait) {
         int bBusy = 0;
         do {
-            D2GFX_SetOption(10, (intptr_t)&bBusy);
+            SetOption(10, (intptr_t)&bBusy);
             if (!bBusy)
                 break;
             pthread_yield_np();
@@ -274,11 +274,11 @@ void MAC_ApplyDisplayModuleSettings(void) {
     default:
         fp_fatal("Unrecognized display module!");
     }
-    D2GFX_SetOption(5, nOption5);
-    D2GFX_SetOption(0, nOption0);
-    D2GFX_SetOption(2, (intptr_t)&tOption2);
-    D2GFX_SetOption(3, (intptr_t)&tOption3);
-    D2GFX_SetOption(4, nOption4);
+    SetOption(5, nOption5);
+    SetOption(0, nOption0);
+    SetOption(2, (intptr_t)&tOption2);
+    SetOption(3, (intptr_t)&tOption3);
+    SetOption(4, nOption4);
 }
 
 // 1.14d mac: 0019cc78

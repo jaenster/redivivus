@@ -247,8 +247,8 @@ BOOL __fastcall Draw(::D2WinList * pList) {
 
         int nCursorInset = nSizeX - pList->sEntriesControl.nMaxTextWidth >> 2;
         int nRightX = pList->sControl.dwPosX - nCursorInset + nSizeX - 0x19; // steer-ok: the original computes the right cursor x before drawing the left cursor
-        D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, pList->sControl.dwPosX + nCursorInset - 0x19, nCursorY, -1, DRAW_SOLID, nullptr);
-        D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nRightX, nCursorY, -1, DRAW_SOLID, nullptr);
+        D2gfx::D2GFX::DrawImage(&sGfxData, pList->sControl.dwPosX + nCursorInset - 0x19, nCursorY, -1, DRAW_SOLID, nullptr);
+        D2gfx::D2GFX::DrawImage(&sGfxData, nRightX, nCursorY, -1, DRAW_SOLID, nullptr);
       }
 
       D2WinFont::DRAW_text(pEntry->wszText, nTextX, nY, 0, 0);

@@ -153,7 +153,7 @@ void OGL_ScaleVertexColor(D2OGLVertexStrc * pVertex, BYTE nIntensity) {
     pVertex->nBlue = BVar1;
 }
 
-// Was named RENDERER_GLIDE_ApplyColorLighting after its Windows Glide counterpart (Game.exe 0050dc30); this is the OpenGL renderer's own copy.
+// Was named ApplyColorLighting after its Windows Glide counterpart (Game.exe 0050dc30); this is the OpenGL renderer's own copy.
 // 1.14d mac: 002e4940
 void OGL_ApplyColorLighting(D2OGLVertexStrc * pVertex, D2GfxLightStrc sLight) {
     uint8_t* pBVar1 = PTR_005eabe8;

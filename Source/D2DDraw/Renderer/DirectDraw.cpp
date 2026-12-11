@@ -81,18 +81,18 @@ static uint32_t g_bBinkDDrawVideoQuitRequested = 0; D2_STATIC_GUARD(g_bBinkDDraw
 
 namespace D2DDraw::Renderer::DirectDraw {
 
-void __fastcall DrawImageFast_Unref_0045f7a0(D2GfxDataStrc * pData, int32_t nPosX, int32_t nPosY, BYTE nPaletteIndex) {
+void __fastcall DrawImageFast(D2GfxDataStrc * pData, int32_t nPosX, int32_t nPosY, BYTE nPaletteIndex) {
 
 }
 
-void __fastcall PerspectiveScalePosition_Unref_005043d0(int32_t nPosX, int32_t nPosY, int32_t nAngle, int * pXAdjust, int * pYAdjust, BOOL bOrder) {
+void __fastcall PerspectiveScalePosition2(int32_t nPosX, int32_t nPosY, int32_t nAngle, int * pXAdjust, int * pYAdjust, BOOL bOrder) {
 
 }
 
-BOOL __fastcall Initialize(HINSTANCE hInstance) {
+BOOL __fastcall Init(HINSTANCE hInstance) {
     // Static local variables (originally global data)
-    static char gszRendererDeviceName[256] = {}; D2_STATIC_GUARD(gszRendererDeviceName, "D2DDraw::Renderer::DirectDraw::Initialize::gszRendererDeviceName");
-    static int g_bDDrawGammaInitialized; D2_STATIC_GUARD_BSS(g_bDDrawGammaInitialized, "D2DDraw::Renderer::DirectDraw::Initialize::g_bDDrawGammaInitialized");
+    static char gszRendererDeviceName[256] = {}; D2_STATIC_GUARD(gszRendererDeviceName, "D2DDraw::Renderer::DirectDraw::Init::gszRendererDeviceName");
+    static int g_bDDrawGammaInitialized; D2_STATIC_GUARD_BSS(g_bDDrawGammaInitialized, "D2DDraw::Renderer::DirectDraw::Init::g_bDDrawGammaInitialized");
 
     int bRegFlagsOk;
     char szRegKey[22];
@@ -364,10 +364,10 @@ void __fastcall DirectDrawErrorHandler(char * szContext, int32_t nErrorCode) {
     Fog::Src::LogManager::LOGFILE_WriteStringToFile("***** DirectDraw error: %s - %s (0x%x)", szContext, pszName, nErrorCode);
 }
 
-static BOOL InternalOpenWindow(int32_t nResolutionMode) {
+static BOOL sInternalOpenWindow(int32_t nResolutionMode) {
     // Static local variables (originally global data)
-    static uint32_t gdwDirectDrawPaletteSizes[4] = { 0x280, 0x320, 0x320, 0x0 }; D2_STATIC_GUARD(gdwDirectDrawPaletteSizes, "D2DDraw::Renderer::DirectDraw::InternalOpenWindow::gdwDirectDrawPaletteSizes");
-    static uint32_t gdwDirectDrawSurfaceWidths[4] = { 0x1e0, 0x258, 0x258, 0x0 }; D2_STATIC_GUARD(gdwDirectDrawSurfaceWidths, "D2DDraw::Renderer::DirectDraw::InternalOpenWindow::gdwDirectDrawSurfaceWidths");
+    static uint32_t gdwDirectDrawPaletteSizes[4] = { 0x280, 0x320, 0x320, 0x0 }; D2_STATIC_GUARD(gdwDirectDrawPaletteSizes, "D2DDraw::Renderer::DirectDraw::sInternalOpenWindow::gdwDirectDrawPaletteSizes");
+    static uint32_t gdwDirectDrawSurfaceWidths[4] = { 0x1e0, 0x258, 0x258, 0x0 }; D2_STATIC_GUARD(gdwDirectDrawSurfaceWidths, "D2DDraw::Renderer::DirectDraw::sInternalOpenWindow::gdwDirectDrawSurfaceWidths");
 
     char* szErrorMsg;
     DDSURFACEDESC ddSurfDesc;
@@ -388,7 +388,7 @@ static BOOL InternalOpenWindow(int32_t nResolutionMode) {
         RENDERER_nWindowHeight = 600;
       }
 
-      ddSprite::RENDERER_DDRAW_SetHorizontalBounds(nResolutionMode);
+      ddSprite::RendererSetHorizontalBounds(nResolutionMode);
       gnDDrawDisplayModeIndex = gdwDirectDrawPaletteSizes[nResolutionMode];
       gnDDrawSurfaceWidth = gdwDirectDrawSurfaceWidths[nResolutionMode];
       HVar1 = pWindowHandleBuffer->SetCooperativeLevel(gnGlideWindowHandle, 0x11);
@@ -521,7 +521,7 @@ fail:
     return 1;
 }
 
-BOOL __fastcall CreateWindow(HWND hWnd, int32_t nResolutionMode) {
+BOOL __fastcall RendererCreateWindow(HWND hWnd, int32_t nResolutionMode) {
     gnGlideWindowHandle = hWnd;
     HRESULT nHResult = pWindowHandleBuffer->SetCooperativeLevel(hWnd, 0x11);
     if (nHResult) {
@@ -536,7 +536,7 @@ BOOL __fastcall CreateWindow(HWND hWnd, int32_t nResolutionMode) {
       return 0;
     }
 
-    BOOL bOpened = InternalOpenWindow(nResolutionMode);
+    BOOL bOpened = sInternalOpenWindow(nResolutionMode);
     return bOpened;
 }
 
@@ -561,7 +561,7 @@ void __fastcall PlayCutScene(char * szFile, int32_t nResolutionMode, void * fpFr
       return;
     }
 
-    BINK_PlayVideoFile(szFile, nResolutionMode, (fnBinkFrameCallback)fpFrame);
+    BinkPlayVideoFile(szFile, nResolutionMode, (fnBinkFrameCallback)fpFrame);
     gnCutSceneActiveFlag = 0;
 }
 
@@ -730,7 +730,7 @@ BOOL __stdcall BeginCutScene() {
     return bResult;
 }
 
-BOOL __stdcall RENDERER_DDRAW_DestroyWindow() {
+BOOL __stdcall DirectDrawDestroyWindow() {
     InternalReleaseWindow();
     if (pDirectDrawPalette) {
       pDirectDrawPalette->Release();
@@ -745,7 +745,7 @@ BOOL __fastcall ResizeWindow(HWND hWnd, BOOL bForceResize) {
     if (!gnRenderState) {
       BOOL bSuccess;
       InternalReleaseWindow();
-      bSuccess = InternalOpenWindow(bForceResize);
+      bSuccess = sInternalOpenWindow(bForceResize);
       return bSuccess;
     }
 
@@ -779,7 +779,7 @@ BOOL Release() {
         RENDERER_SelectedRendererCore = 0;
       }
 
-      D2ddDebugFont_Free();
+      D2ddDebugFontFree();
       gnDDrawSurfaceHeight = 0;
     }
 
@@ -803,13 +803,13 @@ void __fastcall EndCutScene(HWND hWnd, int32_t nResolutionMode, int32_t nWindowS
       gnGlideWindowHandle = (HWND)0x0;
     } else {
       gnRenderState = 0;
-      DirectDraw::CreateWindow(hWnd, nResolutionMode);
+      DirectDraw::RendererCreateWindow(hWnd, nResolutionMode);
     }
     LeaveCriticalSection(&RENDERER_SelectedRendererCore->sLock);
 }
 
 // JMP thunk
-BOOL thunk_Release() {
+BOOL ReleaseThunk() {
     return ::D2DDraw::Renderer::DirectDraw::Release();
 }
 
@@ -818,7 +818,7 @@ BOOL __fastcall InitPerspective(D2GfxSettingsStrc * pSettings, ::D2GfxHelperStrc
     HRESULT nResult;
     pD2GFXRenderedDataStrc = pSettings;
     D2GfxRendereInitFunctionsStrc = pHelpers;
-    D2ddDebugFont_Alloc();
+    D2ddDebugFontAlloc();
     if (gdwDDrawInitFlags & Fog::BitBuffer::gadwBitMasks[0]) {
       nResult = DirectDrawCreate(0, &pWindowHandleBuffer, nullptr);
     } else {
@@ -829,7 +829,7 @@ BOOL __fastcall InitPerspective(D2GfxSettingsStrc * pSettings, ::D2GfxHelperStrc
       return 0;
     }
 
-    atexit((void (__cdecl *)())(BOOL (*)())DirectDraw::thunk_Release);
+    atexit((void (__cdecl *)())(BOOL (*)())DirectDraw::ReleaseThunk);
     gnDDrawSurfaceHeight = 1;
     RENDERER_SelectedRendererCore = D2_NEW_AT(D2RendererCoreStrc, ".\\Src\\ddCore.cpp", 0xf6);
     /* LPCRITICAL_SECTION lpCriticalSection for InitializeCriticalSection */ InitializeCriticalSection(&RENDERER_SelectedRendererCore->sLock);
@@ -858,7 +858,7 @@ BOOL __fastcall DrawShadowTile(D2TileLibraryEntryStrc * pTile, int32_t nPosX, in
         const int nSubtileY = pTile->pSubTiles[i].nOffsetY + nPosY;
         if (nSubtileX >= nClipLeft && nSubtileX < nClipRight && nSubtileY >= -0x20 && nSubtileY < nClipBottom) {
           bAnyDrawn = 1;
-          if (RENDERER_DDRAW_AreBlendedShadowsEnabled()) {
+          if (AreBlendedShadowsEnabled()) {
             D2GfxRendereInitFunctionsStrc->nfpDrawBlendedVisTile(pTile->pSubTiles[i].pPixelData, nSubtileX, nSubtileY, 0xc0);
           } else {
             D2GfxRendereInitFunctionsStrc->nfpDrawVisTile(pTile->pSubTiles[i].pPixelData, nSubtileX, nSubtileY);
@@ -972,7 +972,7 @@ void __fastcall CloseSmacker(D2SmackerContextStrc * pContext) {
 }
 
 // DirectDraw renderer internal helpers for sprite visibility testing, clip rect computation, debug font rendering, shadow quality query, pixel/line drawing primitives, and smacker video frame blitting.
-static void __stdcall RENDERER_DDRAW_BlitSmackerFrame(D2SmackerContextStrc * pDestRect, int32_t nWidth, int32_t nHeight)
+static void __stdcall sBlitSmackerFrame(D2SmackerContextStrc * pDestRect, int32_t nWidth, int32_t nHeight)
 {
     uint8_t* pPixelSrc;
     int32_t nPixelCount;
@@ -1099,18 +1099,18 @@ void __fastcall PlayerSmacker(D2SmackerContextStrc * pContext) {
           }
         }
         if (!gnRenderState && gbSmackerPaletteDirty) {
-          RENDERER_DDRAW_BlitSmackerFrame(pContext, (int32_t)((Smack*)nSmackHandle)->Width, (int32_t)((Smack*)nSmackHandle)->Height);
+          sBlitSmackerFrame(pContext, (int32_t)((Smack*)nSmackHandle)->Width, (int32_t)((Smack*)nSmackHandle)->Height);
         }
       }
     } else {
       if (!gnRenderState) {
-        RENDERER_DDRAW_BlitSmackerFrame(pContext, 0x1d4, 0x3c);
+        sBlitSmackerFrame(pContext, 0x1d4, 0x3c);
         return;
       }
     }
 }
 
-void __stdcall BINK_RenderVideoFrame() {
+void __stdcall BinkDrawVideoFrame() {
     DDSURFACEDESC nDDSurfDescSize;
     if (!gnGlideWindowHandle) {
       return;
@@ -1140,10 +1140,10 @@ void __stdcall BINK_RenderVideoFrame() {
     BinkNextFrame(gpBinkVideoDirectDraw);
 }
 
-void __fastcall BINK_PlayVideoFile(char * szFileName, int32_t nParam, fnBinkFrameCallback pfnFrameCallback) {
+void __fastcall BinkPlayVideoFile(char * szFileName, int32_t nParam, fnBinkFrameCallback pfnFrameCallback) {
     // Static local variables (originally global data)
-    static uint32_t gbBinkDDrawVideoExitRequested; D2_STATIC_GUARD_BSS(gbBinkDDrawVideoExitRequested, "D2DDraw::Renderer::DirectDraw::BINK_PlayVideoFile::gbBinkDDrawVideoExitRequested");
-    static unsigned int gdwBinkVideoLastClickTick; D2_STATIC_GUARD_BSS(gdwBinkVideoLastClickTick, "D2DDraw::Renderer::DirectDraw::BINK_PlayVideoFile::gdwBinkVideoLastClickTick");
+    static uint32_t gbBinkDDrawVideoExitRequested; D2_STATIC_GUARD_BSS(gbBinkDDrawVideoExitRequested, "D2DDraw::Renderer::DirectDraw::BinkPlayVideoFile::gbBinkDDrawVideoExitRequested");
+    static unsigned int gdwBinkVideoLastClickTick; D2_STATIC_GUARD_BSS(gdwBinkVideoLastClickTick, "D2DDraw::Renderer::DirectDraw::BinkPlayVideoFile::gdwBinkVideoLastClickTick");
 
     uint32_t nOpenFlags;
     tagMSG msgPeek;
@@ -1225,7 +1225,7 @@ void __fastcall BINK_PlayVideoFile(char * szFileName, int32_t nParam, fnBinkFram
             /* MSG * lpMsg for DispatchMessageA */ DispatchMessageA(&msgPeek);
           } else {
             if (!BinkWait(gpBinkVideoDirectDraw)) {
-              BINK_RenderVideoFrame();
+              BinkDrawVideoFrame();
             } else {
               /* DWORD dwMilliseconds for Sleep */ Sleep(1);
             }
@@ -1254,15 +1254,15 @@ void __fastcall BINK_PlayVideoFile(char * szFileName, int32_t nParam, fnBinkFram
     gpBinkVideoDirectDraw = 0;
 }
 
-BOOL __fastcall ActivateWindow_Unref_00513b80() {
+BOOL __fastcall ActivateWindow2() {
     return 0;
 }
 
-void __fastcall SetDefaultPerspectiveFactor_Unref_00514040() {
+void __fastcall SetDefaultPerspectiveFactor2() {
 
 }
 
-void __fastcall SetDefaultPerspectiveFactor_Unref_00514050() {
+void __fastcall SetDefaultPerspectiveFactor3() {
 
 }
 

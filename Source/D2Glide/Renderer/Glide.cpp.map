@@ -4,7 +4,7 @@
   "file": "Source/D2Glide/Renderer/Glide.cpp",
   "functions": [
     {
-      "name": "RENDERER_GLIDE_LoadLibrarySymbols",
+      "name": "LoadLibrarySymbols",
       "address": "00508970",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Glide::Renderer::Glide",
       "calledFunctions": [
-        "RENDERER_GLIDE_LoadLibrarySymbols",
+        "LoadLibrarySymbols",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -47,7 +47,7 @@
       ]
     },
     {
-      "name": "Initialize",
+      "name": "Init",
       "address": "00508f60",
       "lines": [
         {
@@ -57,8 +57,8 @@
       ],
       "namespace": "D2Glide::Renderer::Glide",
       "calledFunctions": [
-        "Initialize",
-        "RENDERER_GLIDE_LoadLibrarySymbols"
+        "Init",
+        "LoadLibrarySymbols"
       ],
       "dh": "d7c68735",
       "paramStorage": [
@@ -80,9 +80,9 @@
       "namespace": "D2Glide::Renderer::Glide",
       "calledFunctions": [
         "ClearCaches",
-        "GLFLOOR_Destroy",
-        "GLSUBTILE_Destroy",
-        "GLTEXCACHE_Destroy"
+        "Destroy",
+        "Destroy",
+        "GlTexCacheDestroy"
       ],
       "dh": "bff96495"
     },
@@ -126,7 +126,7 @@
       ]
     },
     {
-      "name": "GLIDE_SetPerspectiveMode",
+      "name": "SetPerspectiveMode",
       "address": "00509660",
       "lines": [
         {
@@ -136,7 +136,7 @@
       ],
       "namespace": "D2Glide::Renderer::Glide",
       "calledFunctions": [
-        "GLIDE_SetPerspectiveMode"
+        "SetPerspectiveMode"
       ],
       "dh": "2755333b",
       "paramStorage": [
@@ -147,7 +147,7 @@
       ]
     },
     {
-      "name": "RENDERER_GLIDE_DrawDebugChar",
+      "name": "sDrawDebugChar",
       "address": "0050bba0",
       "lines": [
         {
@@ -157,7 +157,7 @@
       ],
       "namespace": "D2Glide::Renderer::Glide",
       "calledFunctions": [
-        "RENDERER_GLIDE_DrawDebugChar"
+        "sDrawDebugChar"
       ],
       "usedTypes": [
         "LPINT",
@@ -191,11 +191,11 @@
       "namespace": "D2Glide::Renderer::Glide",
       "calledFunctions": [
         "DrawString",
-        "RENDERER_GLIDE_SetColorCombine",
-        "RENDERER_GLIDE_SetAlphaBlendMode",
-        "RENDERER_GLIDE_SetTextureFiltering",
-        "RENDERER_GLIDE_SetTextureMode",
-        "RENDERER_GLIDE_DrawDebugChar"
+        "SetColorCombine",
+        "SetAlphaBlendMode",
+        "SetTextureFiltering",
+        "SetTextureMode",
+        "sDrawDebugChar"
       ],
       "usedTypes": [
         "LPINT",
@@ -223,7 +223,7 @@
       ]
     },
     {
-      "name": "RENDERER_GLIDE_DrawLightRadialPoints",
+      "name": "sDrawLightRadialPoints",
       "address": "0050bd30",
       "lines": [
         {
@@ -233,7 +233,7 @@
       ],
       "namespace": "D2Glide::Renderer::Glide",
       "calledFunctions": [
-        "RENDERER_GLIDE_DrawLightRadialPoints"
+        "sDrawLightRadialPoints"
       ],
       "usedTypes": [
         "D2GlideVertexStrc",
@@ -257,7 +257,7 @@
       ]
     },
     {
-      "name": "RENDERER_GLIDE_DrawLightGradient",
+      "name": "DrawLightGradient",
       "address": "0050bd80",
       "lines": [
         {
@@ -267,8 +267,8 @@
       ],
       "namespace": "D2Glide::Renderer::Glide",
       "calledFunctions": [
-        "RENDERER_GLIDE_DrawLightGradient",
-        "RENDERER_GLIDE_DrawLightRadialPoints"
+        "DrawLightGradient",
+        "sDrawLightRadialPoints"
       ],
       "usedTypes": [
         "uint32_t"
@@ -276,7 +276,7 @@
       "dh": "56e6fe6a"
     },
     {
-      "name": "RENDERER_GLIDE_DrawLightMap",
+      "name": "DrawLightMap",
       "address": "0050be20",
       "lines": [
         {
@@ -286,8 +286,8 @@
       ],
       "namespace": "D2Glide::Renderer::Glide",
       "calledFunctions": [
-        "RENDERER_GLIDE_DrawLightMap",
-        "RENDERER_GLIDE_DrawLightRadialPoints"
+        "DrawLightMap",
+        "sDrawLightRadialPoints"
       ],
       "usedTypes": [
         "GrColor_t",
@@ -308,7 +308,7 @@
       "calledFunctions": [
         "DrawLight",
         "memcpy",
-        "RENDERER_GLIDE_DrawLightMap"
+        "DrawLightMap"
       ],
       "usedTypes": [
         "int32_t"
@@ -334,7 +334,7 @@
       ]
     },
     {
-      "name": "RENDERER_GLIDE_AreBlendedShadowsEnabled",
+      "name": "AreBlendedShadowsEnabled",
       "address": "0050bf40",
       "lines": [
         {
@@ -344,7 +344,7 @@
       ],
       "namespace": "D2Glide::Renderer::Glide",
       "calledFunctions": [
-        "RENDERER_GLIDE_AreBlendedShadowsEnabled"
+        "AreBlendedShadowsEnabled"
       ],
       "dh": "dbcde2e1"
     },
@@ -406,7 +406,7 @@
       ]
     },
     {
-      "name": "RENDERER_GLIDE_CalculateScreenBounds",
+      "name": "sCalcScreenBounds",
       "address": "0050c690",
       "lines": [
         {
@@ -416,7 +416,7 @@
       ],
       "namespace": "D2Glide::Renderer::Glide",
       "calledFunctions": [
-        "RENDERER_GLIDE_CalculateScreenBounds",
+        "sCalcScreenBounds",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -446,7 +446,7 @@
       ]
     },
     {
-      "name": "RENDERER_GLIDE_InitPerspectiveTables",
+      "name": "InitPerspectiveTables",
       "address": "0050c760",
       "lines": [
         {
@@ -456,7 +456,7 @@
       ],
       "namespace": "D2Glide::Renderer::Glide",
       "calledFunctions": [
-        "RENDERER_GLIDE_InitPerspectiveTables"
+        "InitPerspectiveTables"
       ],
       "usedTypes": [
         "uint32_t"
@@ -464,7 +464,7 @@
       "dh": "e3becf15"
     },
     {
-      "name": "RENDERER_GLIDE_DrawShadowTileSimple",
+      "name": "DrawShadowTileSimple",
       "address": "0050c890",
       "lines": [
         {
@@ -474,9 +474,9 @@
       ],
       "namespace": "D2Glide::Renderer::Glide",
       "calledFunctions": [
-        "RENDERER_GLIDE_DrawShadowTileSimple",
-        "GLBLOCKS_LoadWallSubtileTexture",
-        "RENDERER_GLIDE_ApplyShadowLighting"
+        "DrawShadowTileSimple",
+        "LoadWallSubtileTexture",
+        "ApplyShadowLighting"
       ],
       "usedTypes": [
         "D2TileLibraryEntryStrc",
@@ -509,7 +509,7 @@
       ]
     },
     {
-      "name": "RENDERER_GLIDE_DrawShadowTilePerspective",
+      "name": "DrawShadowTilePerspective",
       "address": "0050ca00",
       "lines": [
         {
@@ -519,11 +519,11 @@
       ],
       "namespace": "D2Glide::Renderer::Glide",
       "calledFunctions": [
-        "RENDERER_GLIDE_DrawShadowTilePerspective",
-        "RENDERER_GLIDE_CalculateScreenBounds",
+        "DrawShadowTilePerspective",
+        "sCalcScreenBounds",
         "AdjustPerspectivePosition",
-        "GLBLOCKS_LoadWallSubtileTexture",
-        "RENDERER_GLIDE_ApplyShadowLighting"
+        "LoadWallSubtileTexture",
+        "ApplyShadowLighting"
       ],
       "usedTypes": [
         "D2GlideVertexStrc",
@@ -569,13 +569,13 @@
       "calledFunctions": [
         "DrawShadowTile",
         "AllocEntry",
-        "RENDERER_GLIDE_SetColorCombine",
-        "RENDERER_GLIDE_AreBlendedShadowsEnabled",
-        "RENDERER_GLIDE_SetAlphaBlendMode",
-        "RENDERER_GLIDE_SetTextureFiltering",
-        "RENDERER_GLIDE_IsPerspectiveEnabled",
-        "RENDERER_GLIDE_DrawShadowTilePerspective",
-        "RENDERER_GLIDE_DrawShadowTileSimple"
+        "SetColorCombine",
+        "AreBlendedShadowsEnabled",
+        "SetAlphaBlendMode",
+        "SetTextureFiltering",
+        "IsPerspectiveEnabled",
+        "DrawShadowTilePerspective",
+        "DrawShadowTileSimple"
       ],
       "usedTypes": [
         "D2TileLibraryEntryStrc",
@@ -606,7 +606,7 @@
       ]
     },
     {
-      "name": "RENDERER_GLIDE_DrawWallTileSimple",
+      "name": "sDrawWallTileSimple",
       "address": "0050cdd0",
       "lines": [
         {
@@ -616,9 +616,9 @@
       ],
       "namespace": "D2Glide::Renderer::Glide",
       "calledFunctions": [
-        "RENDERER_GLIDE_DrawWallTileSimple",
-        "GLBLOCKS_LoadWallSubtileTexture",
-        "RENDERER_GLIDE_ApplyColorLighting"
+        "sDrawWallTileSimple",
+        "LoadWallSubtileTexture",
+        "ApplyColorLighting"
       ],
       "usedTypes": [
         "D2GfxLightStrc",
@@ -650,7 +650,7 @@
       ]
     },
     {
-      "name": "RENDERER_GLIDE_DrawWallTilePerspective",
+      "name": "DrawWallTilePerspective",
       "address": "0050cf70",
       "lines": [
         {
@@ -660,14 +660,14 @@
       ],
       "namespace": "D2Glide::Renderer::Glide",
       "calledFunctions": [
-        "RENDERER_GLIDE_DrawWallTilePerspective",
-        "RENDERER_GLIDE_CalculateScreenBounds",
+        "DrawWallTilePerspective",
+        "sCalcScreenBounds",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "AdjustPerspectivePosition",
-        "GLBLOCKS_LoadWallSubtileTexture",
-        "RENDERER_GLIDE_ApplyColorLighting"
+        "LoadWallSubtileTexture",
+        "ApplyColorLighting"
       ],
       "usedTypes": [
         "D2FloatIntUnion",
@@ -703,7 +703,7 @@
       ]
     },
     {
-      "name": "RENDERER_GLIDE_DrawTransparentWallTile",
+      "name": "sDrawTransparentWallTile",
       "address": "0050d410",
       "lines": [
         {
@@ -713,14 +713,14 @@
       ],
       "namespace": "D2Glide::Renderer::Glide",
       "calledFunctions": [
-        "RENDERER_GLIDE_DrawTransparentWallTile",
+        "sDrawTransparentWallTile",
         "AllocEntry",
-        "RENDERER_GLIDE_SetColorCombine",
-        "RENDERER_GLIDE_SetAlphaBlendMode",
-        "RENDERER_GLIDE_SetTextureFiltering",
-        "RENDERER_GLIDE_IsPerspectiveEnabled",
-        "RENDERER_GLIDE_DrawWallTilePerspective",
-        "RENDERER_GLIDE_DrawWallTileSimple"
+        "SetColorCombine",
+        "SetAlphaBlendMode",
+        "SetTextureFiltering",
+        "IsPerspectiveEnabled",
+        "DrawWallTilePerspective",
+        "sDrawWallTileSimple"
       ],
       "usedTypes": [
         "D2GfxLightStrc",
@@ -768,7 +768,7 @@
       "namespace": "D2Glide::Renderer::Glide",
       "calledFunctions": [
         "DrawTransWallTile",
-        "RENDERER_GLIDE_DrawTransparentWallTile"
+        "sDrawTransparentWallTile"
       ],
       "usedTypes": [
         "D2GfxLightStrc",
@@ -816,12 +816,12 @@
       "calledFunctions": [
         "DrawWallTile",
         "AllocEntry",
-        "RENDERER_GLIDE_SetColorCombine",
-        "RENDERER_GLIDE_SetAlphaBlendMode",
-        "RENDERER_GLIDE_SetTextureFiltering",
-        "RENDERER_GLIDE_IsPerspectiveEnabled",
-        "RENDERER_GLIDE_DrawWallTilePerspective",
-        "RENDERER_GLIDE_DrawWallTileSimple"
+        "SetColorCombine",
+        "SetAlphaBlendMode",
+        "SetTextureFiltering",
+        "IsPerspectiveEnabled",
+        "DrawWallTilePerspective",
+        "sDrawWallTileSimple"
       ],
       "usedTypes": [
         "D2GfxLightStrc",
@@ -853,7 +853,7 @@
       ]
     },
     {
-      "name": "RENDERER_GLIDE_InitGroundTileVertices",
+      "name": "InitGroundTileVertices",
       "address": "0050d540",
       "lines": [
         {
@@ -863,7 +863,7 @@
       ],
       "namespace": "D2Glide::Renderer::Glide",
       "calledFunctions": [
-        "RENDERER_GLIDE_InitGroundTileVertices"
+        "InitGroundTileVertices"
       ],
       "usedTypes": [
         "D2GlideVertexStrc",
@@ -883,10 +883,10 @@
       "namespace": "D2Glide::Renderer::Glide",
       "calledFunctions": [
         "DrawGroundTile",
-        "GLBLOCKS_LoadFloorTileTexture",
-        "RENDERER_GLIDE_SetColorCombine",
-        "RENDERER_GLIDE_SetAlphaBlendMode",
-        "RENDERER_GLIDE_SetTextureFiltering"
+        "LoadFloorTileTexture",
+        "SetColorCombine",
+        "SetAlphaBlendMode",
+        "SetTextureFiltering"
       ],
       "usedTypes": [
         "D2GfxLightExStrc",

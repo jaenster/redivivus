@@ -2722,7 +2722,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 0045f5f0	0045f60c	D2Client::GAME::SCmd::NET_D2GS_CLIENT_Incoming0xAE_WARDENDATA	Source/D2Client/Game/SCmd	sourcemap	9	9	0	1.000	MATCH	1 refs unverified	28	0
 0045f610	0045f728	D2Client::GAME::SCmd::STRUCT_CreateAndPreprareServerCmd	Source/D2Client/Game/SCmd	sourcemap	100	100	0	1.000	MATCH	8 refs unverified	280	0
 0045f730	0045f79c	D2Client::GAME::SCmd::NET_D2GS_CLIENT_PutIncomingBytesIntoServerCmdStructure	Source/D2Client/Game/SCmd	sourcemap	39	39	0	0.974	MATCH	3 refs unverified	108	0
-0045f7a0	0045f7a3	D2DDraw::Renderer::DirectDraw::DrawImageFast_Unref_0045f7a0	Source/D2DDraw/Renderer/DirectDraw	sourcemap	1	1	0	1.000	MATCH		3	0
+0045f7a0	0045f7a3	D2DDraw::Renderer::DirectDraw::DrawImageFast	Source/D2DDraw/Renderer/DirectDraw	sourcemap	1	1	0	1.000	MATCH		3	0
 0045f7b0	0045f9e2	D2Client::GAME::SCmd::NET_D2GS_CLIENT_PacketHandle_to0xAF	Source/D2Client/Game/SCmd	sourcemap	132	132	0	0.992	MATCH	7 refs unverified	404	0
 0045f9f0	0045fa34	D2Client::GAME::SCmd::FreeServerCmd	Source/D2Client/Game/SCmd	sourcemap	25	25	0	1.000	MATCH		68	0
 0045fa40	0045fb33	D2Client::GAME::SCmd::SCMD_ProcessIncomingPacketBuffer	Source/D2Client/Game/SCmd	sourcemap	80	80	0	0.988	MATCH	5 refs unverified	236	0
@@ -3345,7 +3345,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00477760	0047796f	D2Client::GAME::Rendering::DrawRenderStats	Source/D2Client/Game/Rendering	sourcemap	167	167	0	1.000	MATCH	13 refs unverified	527	0
 00477970	00477971	D2Client::UI::Chat::CHAT_InitEmpty_Unref_00477970	Source/D2Client/UI/Chat	sourcemap	1	1	0	1.000	MATCH		1	0
 00477980	00477bd8	D2Client::GAME::Rendering::DRAW_UI_FPSStats	Source/D2Client/Game/Rendering	sourcemap	164	164	0	1.000	MATCH	14 refs unverified	570	0
-00477be0	00477bf1	D2gfx::D2GFX::RENDERING_ToggleCurrentEngineFlags	Source/D2gfx/Src/D2GFX	sourcemap	5	5	0	1.000	MATCH	2 refs unverified	17	0
+00477be0	00477bf1	D2gfx::D2GFX::RenderingToggleCurrentEngineFlags	Source/D2gfx/Src/D2GFX	sourcemap	5	5	0	1.000	MATCH	2 refs unverified	17	0
 00477c00	00477c60	D2Client::GAME::Rendering::ResetStats	Source/D2Client/Game/Rendering	sourcemap	33	33	0	1.000	MATCH	3 refs unverified	96	0
 00477c60	00477c82	D2Client::GAME::Rendering::STATLIST_ResetIfNotUpdating	Source/D2Client/Game/Rendering	sourcemap	7	7	0	1.000	MATCH	3 refs unverified	34	0
 00477c90	00477c96	D2Client::GAME::Msg::RENDERING_GetEngineMode	Source/D2Client/Game/Msg	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
@@ -3553,10 +3553,10 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 0047d070	0047d093	D2Client::UI::EscMenu::UI_SLIDER_InitBlendedShadows	Source/D2Client/UI/EscMenu	sourcemap	12	12	0	1.000	MATCH		35	0
 0047d0a0	0047d0d1	D2Client::UI::EscMenu::UI_SLIDER_ApplyResolution	Source/D2Client/UI/EscMenu	sourcemap	14	14	0	1.000	MATCH		49	0
 0047d0e0	0047d115	D2Client::UI::EscMenu::UI_SLIDER_LoadAndApplyResolution	Source/D2Client/UI/EscMenu	sourcemap	16	16	0	1.000	MATCH		53	0
-0047d120	0047d125	D2gfx::D2GFX::D2GFX_GetPerspectiveCapable_ForPerspectiveItem	Source/D2gfx/Src/D2GFX	sourcemap	1	1	0	1.000	MATCH		5	0
+0047d120	0047d125	D2gfx::D2GFX::GetPerspectiveCapableForPerspectiveItem	Source/D2gfx/Src/D2GFX	sourcemap	1	1	0	1.000	MATCH		5	0
 0047d130	0047d175	D2Client::UI::EscMenu::UI_SLIDER_ApplyPerspective	Source/D2Client/UI/EscMenu	sourcemap	21	21	0	1.000	MATCH	3 refs unverified	69	0
 0047d180	0047d1e4	D2Client::UI::EscMenu::UI_SLIDER_LoadAndApplyPerspective	Source/D2Client/UI/EscMenu	sourcemap	32	32	0	1.000	MATCH	3 refs unverified	100	0
-0047d1f0	0047d1f5	D2gfx::D2GFX::D2GFX_CheckGamma_ForGammaItem	Source/D2gfx/Src/D2GFX	sourcemap	1	1	0	1.000	MATCH		5	0
+0047d1f0	0047d1f5	D2gfx::D2GFX::CheckGammaForGammaItem	Source/D2gfx/Src/D2GFX	sourcemap	1	1	0	1.000	MATCH		5	0
 0047d200	0047d22e	D2Client::UI::EscMenu::StoreGamma	Source/D2Client/UI/EscMenu	sourcemap	14	14	0	1.000	MATCH		46	0
 0047d230	0047d2a6	D2Client::UI::EscMenu::UI_SLIDER_InitGamma	Source/D2Client/UI/EscMenu	sourcemap	37	37	0	1.000	MATCH		118	0
 0047d2b0	0047d2eb	D2Client::UI::EscMenu::UI_SLIDER_ApplyContrast	Source/D2Client/UI/EscMenu	sourcemap	18	18	0	1.000	MATCH		59	0
@@ -5867,126 +5867,126 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 004f4f40	004f4fe4	D2Client::SKILLS::SKILLSCLT_CalcChargeSkillDuration	Source/D2Client/SKILLS	sourcemap	53	53	0	1.000	MATCH	1 refs unverified	137	0
 004f4ff0	004f5017	D2gfx::D2GFX::D2GFX_SelectRendererInline	Source/D2gfx/Src/D2GFX	exact	12	12	0	1.000	MATCH	2 refs unverified	39	0
 004f5020	004f5030	D2Win::Src::D2WinMain::D2WINMAIN_ClearCurrentRenderedFunctions	Source/D2Win/Src/D2WinMain	sourcemap	3	3	0	1.000	MATCH	1 refs unverified	16	0
-004f5030	004f5035	D2gfx::D2GFX::thunk_D2GFX_ResetViewport	Source/D2gfx/Src/D2GFX	sourcemap	1	1	0	1.000	MATCH		5	0
-004f5040	004f5045	D2gfx::D2GFX::Unreferenced_004f5040	Source/D2gfx/Src/D2GFX	sourcemap	2	2	0	1.000	MATCH		5	0
-004f5050	004f5134	D2gfx::D2GFX::D2GFX_Release	Source/D2gfx/Src/D2GFX	sourcemap	54	54	0	1.000	MATCH	6 refs unverified	203	0
-004f5140	004f5146	D2gfx::D2GFX::D2GFX_GetRendererMode	Source/D2gfx/Src/D2GFX	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
-004f5150	004f5156	D2gfx::D2GFX::D2GFX_GetWindowed	Source/D2gfx/Src/D2GFX	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
-004f5160	004f5166	D2gfx::D2GFX::D2GFX_GetResolutionMode	Source/D2gfx/Src/D2GFX	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
-004f5170	004f5176	D2gfx::D2GFX::D2GFX_GetPerspectiveCapable	Source/D2gfx/Src/D2GFX	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
-004f5180	004f5186	D2gfx::D2GFX::D2GFX_GetFixAspect	Source/D2gfx/Src/D2GFX	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
-004f5190	004f51b3	D2gfx::D2GFX::D2GFX_SetPerspectiveCapable	Source/D2gfx/Src/D2GFX	sourcemap	12	12	0	1.000	MATCH	3 refs unverified	35	0
+004f5030	004f5035	D2gfx::D2GFX::ResetViewportThunk	Source/D2gfx/Src/D2GFX	sourcemap	1	1	0	1.000	MATCH		5	0
+004f5040	004f5045	D2gfx::D2GFX::Unknown1	Source/D2gfx/Src/D2GFX	sourcemap	2	2	0	1.000	MATCH		5	0
+004f5050	004f5134	D2gfx::D2GFX::Release	Source/D2gfx/Src/D2GFX	sourcemap	54	54	0	1.000	MATCH	6 refs unverified	203	0
+004f5140	004f5146	D2gfx::D2GFX::GetRendererMode	Source/D2gfx/Src/D2GFX	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
+004f5150	004f5156	D2gfx::D2GFX::GetWindowed	Source/D2gfx/Src/D2GFX	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
+004f5160	004f5166	D2gfx::D2GFX::GetResolutionMode	Source/D2gfx/Src/D2GFX	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
+004f5170	004f5176	D2gfx::D2GFX::GetPerspectiveCapable	Source/D2gfx/Src/D2GFX	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
+004f5180	004f5186	D2gfx::D2GFX::GetFixAspect	Source/D2gfx/Src/D2GFX	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
+004f5190	004f51b3	D2gfx::D2GFX::SetPerspectiveCapable	Source/D2gfx/Src/D2GFX	sourcemap	12	12	0	1.000	MATCH	3 refs unverified	35	0
 004f51c0	004f51cd	D2gfx::D2GFX::IsWindowMode	Source/D2gfx/Src/D2GFX	sourcemap	4	4	0	1.000	MATCH	1 refs unverified	13	0
-004f51d0	004f51e0	D2gfx::D2GFX::D2GFX_IsPerspectiveActive	Source/D2gfx/Src/D2GFX	sourcemap	5	5	0	1.000	MATCH	2 refs unverified	16	0
-004f51e0	004f51ef	D2gfx::D2GFX::D2GFX_SetPerspective	Source/D2gfx/Src/D2GFX	sourcemap	6	6	0	1.000	MATCH	1 refs unverified	15	0
-004f51f0	004f51f6	D2gfx::D2GFX::D2GFX_GetBlendedShadows	Source/D2gfx/Src/D2GFX	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
-004f5200	004f520f	D2gfx::D2GFX::D2GFX_SetBlendedShadows	Source/D2gfx/Src/D2GFX	sourcemap	6	6	0	1.000	MATCH	1 refs unverified	15	0
-004f5210	004f5216	D2gfx::D2GFX::D2GFX_GetLowQuality	Source/D2gfx/Src/D2GFX	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
-004f5220	004f522f	D2gfx::D2GFX::D2GFX_SetLowQuality	Source/D2gfx/Src/D2GFX	sourcemap	6	6	0	1.000	MATCH	1 refs unverified	15	0
-004f5230	004f5253	D2gfx::D2GFX::D2GFX_SetGamma	Source/D2gfx/Src/D2GFX	sourcemap	12	12	0	1.000	MATCH	3 refs unverified	35	0
-004f5260	004f526a	D2gfx::D2GFX::D2GFX_CheckGamma	Source/D2gfx/Src/D2GFX	sourcemap	3	3	0	1.000	MATCH	1 refs unverified	10	0
-004f5270	004f527b	D2gfx::D2GFX::D2GFX_EnableVSync	Source/D2gfx/Src/D2GFX	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	11	0
-004f5280	004f528b	D2gfx::D2GFX::D2GFX_DisableFixAspect	Source/D2gfx/Src/D2GFX	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	11	0
-004f5290	004f529a	D2gfx::D2GFX::D2GFX_GetRenderStatistics	Source/D2gfx/Src/D2GFX	sourcemap	3	3	0	1.000	MATCH	1 refs unverified	10	0
-004f52a0	004f52a7	D2gfx::D2GFX::D2GFX_SetOverlayMode	Source/D2gfx/Src/D2GFX	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	7	0
-004f52b0	004f52ba	D2gfx::D2GFX::D2GFX_SetOption	Source/D2gfx/Src/D2GFX	sourcemap	3	3	0	1.000	MATCH	1 refs unverified	10	0
+004f51d0	004f51e0	D2gfx::D2GFX::IsPerspectiveActive	Source/D2gfx/Src/D2GFX	sourcemap	5	5	0	1.000	MATCH	2 refs unverified	16	0
+004f51e0	004f51ef	D2gfx::D2GFX::SetPerspective	Source/D2gfx/Src/D2GFX	sourcemap	6	6	0	1.000	MATCH	1 refs unverified	15	0
+004f51f0	004f51f6	D2gfx::D2GFX::GetBlendedShadows	Source/D2gfx/Src/D2GFX	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
+004f5200	004f520f	D2gfx::D2GFX::SetBlendedShadows	Source/D2gfx/Src/D2GFX	sourcemap	6	6	0	1.000	MATCH	1 refs unverified	15	0
+004f5210	004f5216	D2gfx::D2GFX::GetLowQuality	Source/D2gfx/Src/D2GFX	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
+004f5220	004f522f	D2gfx::D2GFX::SetLowQuality	Source/D2gfx/Src/D2GFX	sourcemap	6	6	0	1.000	MATCH	1 refs unverified	15	0
+004f5230	004f5253	D2gfx::D2GFX::SetGamma	Source/D2gfx/Src/D2GFX	sourcemap	12	12	0	1.000	MATCH	3 refs unverified	35	0
+004f5260	004f526a	D2gfx::D2GFX::CheckGamma	Source/D2gfx/Src/D2GFX	sourcemap	3	3	0	1.000	MATCH	1 refs unverified	10	0
+004f5270	004f527b	D2gfx::D2GFX::EnableVSync	Source/D2gfx/Src/D2GFX	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	11	0
+004f5280	004f528b	D2gfx::D2GFX::DisableFixAspect	Source/D2gfx/Src/D2GFX	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	11	0
+004f5290	004f529a	D2gfx::D2GFX::GetRenderStatistics	Source/D2gfx/Src/D2GFX	sourcemap	3	3	0	1.000	MATCH	1 refs unverified	10	0
+004f52a0	004f52a7	D2gfx::D2GFX::SetOverlayMode	Source/D2gfx/Src/D2GFX	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	7	0
+004f52b0	004f52ba	D2gfx::D2GFX::SetOption	Source/D2gfx/Src/D2GFX	sourcemap	3	3	0	1.000	MATCH	1 refs unverified	10	0
 004f52c0	004f52c1	D2Client::_Utils::ANIM_OnSkillCastStub_Unref_004f52c0	Source/D2Client/Utils	sourcemap	1	1	0	1.000	MATCH		1	0
 004f52d0	004f52d1	D2Client::_Utils::ANIM_OnSkillCastStub_Unref_004f52d0	Source/D2Client/Utils	sourcemap	1	1	0	1.000	MATCH		1	0
-004f52e0	004f54aa	D2gfx::D2GFX::D2GFX_Initialize	Source/D2gfx/Src/D2GFX	sourcemap	151	151	0	0.987	MATCH	21 refs unverified	458	0
-004f54b0	004f54c1	D2gfx::D2GFX::RENDERER_TogglePerspective	Source/D2gfx/Src/D2GFX	sourcemap	5	5	0	1.000	MATCH	2 refs unverified	17	0
-004f54d0	004f54e1	D2gfx::D2GFX::RENDERER_ToggleBlendedShadows	Source/D2gfx/Src/D2GFX	sourcemap	5	5	0	1.000	MATCH	2 refs unverified	17	0
-004f54f0	004f5501	D2gfx::D2GFX::D2GFX_ToggleLowQuality	Source/D2gfx/Src/D2GFX	sourcemap	5	5	0	1.000	MATCH	2 refs unverified	17	0
+004f52e0	004f54aa	D2gfx::D2GFX::Init	Source/D2gfx/Src/D2GFX	sourcemap	151	151	0	0.987	MATCH	21 refs unverified	458	0
+004f54b0	004f54c1	D2gfx::D2GFX::RendererTogglePerspective	Source/D2gfx/Src/D2GFX	sourcemap	5	5	0	1.000	MATCH	2 refs unverified	17	0
+004f54d0	004f54e1	D2gfx::D2GFX::RendererToggleBlendedShadows	Source/D2gfx/Src/D2GFX	sourcemap	5	5	0	1.000	MATCH	2 refs unverified	17	0
+004f54f0	004f5501	D2gfx::D2GFX::ToggleLowQuality	Source/D2gfx/Src/D2GFX	sourcemap	5	5	0	1.000	MATCH	2 refs unverified	17	0
 004f5510	004f5534	D2gfx::D2GFX::HideOSCursor	Source/D2gfx/Src/D2GFX	sourcemap	11	11	0	1.000	MATCH	2 refs unverified	36	0
 004f5540	004f5564	D2gfx::D2GFX::ShowOSCursor	Source/D2gfx/Src/D2GFX	sourcemap	11	11	0	1.000	MATCH	2 refs unverified	36	0
-004f5570	004f5604	D2gfx::D2GFX::D2GFX_GetWindowSizeByResolutionMode	Source/D2gfx/Src/D2GFX	sourcemap	37	37	0	0.973	MATCH	1 refs unverified	132	0
-004f5610	004f58f1	D2gfx::D2GFX::D2GFX_CreateWindow	Source/D2gfx/Src/D2GFX	sourcemap	224	224	0	0.996	MATCH	26 refs unverified	737	0
-004f5900	004f598c	D2gfx::D2GFX::D2GFX_DestroyWindow	Source/D2gfx/Src/D2GFX	sourcemap	44	44	0	0.977	MATCH	7 refs unverified	140	0
-004f5990	004f599f	D2gfx::D2GFX::D2GFX_OnActivationChange	Source/D2gfx/Src/D2GFX	sourcemap	6	6	0	1.000	MATCH	1 refs unverified	15	0
+004f5570	004f5604	D2gfx::D2GFX::GetWindowSizeByResolutionMode	Source/D2gfx/Src/D2GFX	sourcemap	37	37	0	0.973	MATCH	1 refs unverified	132	0
+004f5610	004f58f1	D2gfx::D2GFX::D2GfxCreateWindow	Source/D2gfx/Src/D2GFX	sourcemap	224	224	0	0.996	MATCH	26 refs unverified	737	0
+004f5900	004f598c	D2gfx::D2GFX::D2GfxDestroyWindow	Source/D2gfx/Src/D2GFX	sourcemap	44	44	0	0.977	MATCH	7 refs unverified	140	0
+004f5990	004f599f	D2gfx::D2GFX::OnActivationChange	Source/D2gfx/Src/D2GFX	sourcemap	6	6	0	1.000	MATCH	1 refs unverified	15	0
 004f59a0	004f59a6	D2gfx::D2GFX::GetHwnd	Source/D2gfx/Src/D2GFX	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
-004f59b0	004f59ea	D2gfx::D2GFX::D2GFX_GetScreenSize	Source/D2gfx/Src/D2GFX	sourcemap	19	19	0	0.947	MATCH	2 refs unverified	58	0
+004f59b0	004f59ea	D2gfx::D2GFX::GetScreenSize	Source/D2gfx/Src/D2GFX	sourcemap	19	19	0	0.947	MATCH	2 refs unverified	58	0
 004f59f0	004f5a28	D2gfx::D2GFX::UpdateOSCursorVisibilty	Source/D2gfx/Src/D2GFX	sourcemap	19	19	0	1.000	MATCH	2 refs unverified	56	0
 004f5a30	004f5a44	D2gfx::D2GFX::IsFullscreen	Source/D2gfx/Src/D2GFX	sourcemap	6	6	0	1.000	MATCH	2 refs unverified	20	0
-004f5a50	004f5a94	D2gfx::D2GFX::D2GFX_ActivateWindow	Source/D2gfx/Src/D2GFX	sourcemap	22	22	0	0.955	MATCH	3 refs unverified	68	0
-004f5aa0	004f5bb3	D2gfx::D2GFX::D2GFX_ResizeWindow	Source/D2gfx/Src/D2GFX	sourcemap	84	84	0	0.988	MATCH	9 refs unverified	275	0
-004f5bc0	004f5d4e	D2gfx::D2GFX::D2GFX_UpdateWindowSize	Source/D2gfx/Src/D2GFX	sourcemap	133	133	0	0.992	MATCH	12 refs unverified	398	0
-004f5d50	004f5d5d	D2gfx::D2GFX::D2GFX_ClearCaches	Source/D2gfx/Src/D2GFX	sourcemap	3	3	0	1.000	MATCH	1 refs unverified	13	0
-004f5d60	004f5d8d	D2gfx::D2GFX::D2GFX_BeginCutScene	Source/D2gfx/Src/D2GFX	sourcemap	13	13	0	0.923	MATCH	2 refs unverified	45	0
-004f5d90	004f5dce	D2gfx::D2GFX::D2GFX_PlayCutScene	Source/D2gfx/Src/D2GFX	sourcemap	21	21	0	0.952	MATCH	2 refs unverified	62	0
-004f5dd0	004f5dfd	D2gfx::D2GFX::D2GFX_CheckCutScene	Source/D2gfx/Src/D2GFX	sourcemap	13	13	0	0.923	MATCH	2 refs unverified	45	0
-004f5e00	004f5e3e	D2gfx::D2GFX::D2GFX_DecodeSmacker	Source/D2gfx/Src/D2GFX	sourcemap	21	21	0	0.952	MATCH	2 refs unverified	62	0
-004f5e40	004f5e77	D2gfx::D2GFX::D2GFX_PlayerSmacker	Source/D2gfx/Src/D2GFX	sourcemap	18	18	0	0.944	MATCH	2 refs unverified	55	0
-004f5e80	004f5eb7	D2gfx::D2GFX::D2GFX_CloseSmacker	Source/D2gfx/Src/D2GFX	sourcemap	18	18	0	0.944	MATCH	2 refs unverified	55	0
-004f5ec0	004f5f52	D2gfx::D2GFX::DRAW_HideTaskbarAppBars	Source/D2gfx/Src/D2GFX	sourcemap	52	52	0	1.000	MATCH	4 refs unverified	143	0
-004f5f60	004f5f91	D2gfx::D2GFX::D2GFX_ResetViewport	Source/D2gfx/Src/D2GFX	sourcemap	19	19	0	1.000	MATCH	3 refs unverified	49	0
-004f5fa0	004f6070	D2gfx::D2GFX::D2GFX_EndCutScene	Source/D2gfx/Src/D2GFX	sourcemap	59	59	0	0.983	MATCH	13 refs unverified	208	0
-004f6070	004f607b	D2gfx::D2GFX::D2GFX_EndCutSceneReturnSceneState	Source/D2gfx/Src/D2GFX	sourcemap	3	3	0	1.000	MATCH	1 refs unverified	11	0
+004f5a50	004f5a94	D2gfx::D2GFX::ActivateWindow	Source/D2gfx/Src/D2GFX	sourcemap	22	22	0	0.955	MATCH	3 refs unverified	68	0
+004f5aa0	004f5bb3	D2gfx::D2GFX::ResizeWindow	Source/D2gfx/Src/D2GFX	sourcemap	84	84	0	0.988	MATCH	9 refs unverified	275	0
+004f5bc0	004f5d4e	D2gfx::D2GFX::UpdateWindowSize	Source/D2gfx/Src/D2GFX	sourcemap	133	133	0	0.992	MATCH	12 refs unverified	398	0
+004f5d50	004f5d5d	D2gfx::D2GFX::ClearCaches	Source/D2gfx/Src/D2GFX	sourcemap	3	3	0	1.000	MATCH	1 refs unverified	13	0
+004f5d60	004f5d8d	D2gfx::D2GFX::BeginCutScene	Source/D2gfx/Src/D2GFX	sourcemap	13	13	0	0.923	MATCH	2 refs unverified	45	0
+004f5d90	004f5dce	D2gfx::D2GFX::PlayCutScene	Source/D2gfx/Src/D2GFX	sourcemap	21	21	0	0.952	MATCH	2 refs unverified	62	0
+004f5dd0	004f5dfd	D2gfx::D2GFX::CheckCutScene	Source/D2gfx/Src/D2GFX	sourcemap	13	13	0	0.923	MATCH	2 refs unverified	45	0
+004f5e00	004f5e3e	D2gfx::D2GFX::DecodeSmacker	Source/D2gfx/Src/D2GFX	sourcemap	21	21	0	0.952	MATCH	2 refs unverified	62	0
+004f5e40	004f5e77	D2gfx::D2GFX::PlayerSmacker	Source/D2gfx/Src/D2GFX	sourcemap	18	18	0	0.944	MATCH	2 refs unverified	55	0
+004f5e80	004f5eb7	D2gfx::D2GFX::CloseSmacker	Source/D2gfx/Src/D2GFX	sourcemap	18	18	0	0.944	MATCH	2 refs unverified	55	0
+004f5ec0	004f5f52	D2gfx::D2GFX::DrawHideTaskbarAppBars	Source/D2gfx/Src/D2GFX	sourcemap	52	52	0	1.000	MATCH	4 refs unverified	143	0
+004f5f60	004f5f91	D2gfx::D2GFX::ResetViewport	Source/D2gfx/Src/D2GFX	sourcemap	19	19	0	1.000	MATCH	3 refs unverified	49	0
+004f5fa0	004f6070	D2gfx::D2GFX::EndCutScene2	Source/D2gfx/Src/D2GFX	sourcemap	59	59	0	0.983	MATCH	13 refs unverified	208	0
+004f6070	004f607b	D2gfx::D2GFX::EndCutSceneReturnSceneState	Source/D2gfx/Src/D2GFX	sourcemap	3	3	0	1.000	MATCH	1 refs unverified	11	0
 004f6080	004f60f0	D2gfx::D2GFX::EndCutScene	Source/D2gfx/Src/D2GFX	sourcemap	33	33	0	0.970	MATCH	4 refs unverified	112	0
-004f60f0	004f610f	D2gfx::D2GFX::D2GFX_BeginScene	Source/D2gfx/Src/D2GFX	sourcemap	13	13	0	1.000	MATCH	1 refs unverified	31	0
-004f6110	004f6127	D2gfx::D2GFX::D2GFX_GetPerformanceFrequency	Source/D2gfx/Src/D2GFX	sourcemap	10	10	0	1.000	MATCH		23	0
-004f6130	004f6190	D2gfx::D2GFX::D2GFX_CalculateGammaRamp	Source/D2gfx/Src/D2GFX	sourcemap	30	30	0	1.000	MATCH	6 refs unverified	96	0
-004f6190	004f624e	D2gfx::D2GFX::D2GFX_EndScene	Source/D2gfx/Src/D2GFX	sourcemap	54	54	0	1.000	MATCH	14 refs unverified	190	0
-004f6250	004f6264	D2gfx::D2GFX::D2GFX_GetBackBuffer	Source/D2gfx/Src/D2GFX	sourcemap	8	8	0	1.000	MATCH	1 refs unverified	20	0
-004f6270	004f627d	D2gfx::D2GFX::D2GFX_IsWindowActive	Source/D2gfx/Src/D2GFX	sourcemap	4	4	0	1.000	MATCH	1 refs unverified	13	0
-004f6280	004f629a	D2gfx::D2GFX::D2GFX_DrawRect	Source/D2gfx/Src/D2GFX	sourcemap	9	9	0	1.000	MATCH	1 refs unverified	26	0
-004f62a0	004f62ba	D2gfx::D2GFX::D2GFX_DrawRectEx	Source/D2gfx/Src/D2GFX	sourcemap	9	9	0	1.000	MATCH	1 refs unverified	26	0
-004f62c0	004f62da	D2gfx::D2GFX::D2GFX_DrawSolidRect	Source/D2gfx/Src/D2GFX	sourcemap	9	9	0	1.000	MATCH	1 refs unverified	26	0
-004f62e0	004f62fe	D2gfx::D2GFX::D2GFX_DrawSolidSquare	Source/D2gfx/Src/D2GFX	sourcemap	11	11	0	1.000	MATCH	1 refs unverified	30	0
-004f6300	004f6336	D2gfx::D2GFX::D2GFX_DrawSolidRectEx	Source/D2gfx/Src/D2GFX	sourcemap	25	25	0	1.000	MATCH	1 refs unverified	54	0
-004f6340	004f6376	D2gfx::D2GFX::D2GFX_DrawSolidRectAlpha	Source/D2gfx/Src/D2GFX	sourcemap	25	25	0	1.000	MATCH	1 refs unverified	54	0
-004f6380	004f63aa	D2gfx::D2GFX::D2GFX_DrawLine	Source/D2gfx/Src/D2GFX	sourcemap	17	17	0	1.000	MATCH	1 refs unverified	42	0
-004f63b0	004f63c7	D2gfx::D2GFX::D2GFX_ClearScreen	Source/D2gfx/Src/D2GFX	sourcemap	8	8	0	1.000	MATCH	1 refs unverified	23	0
-004f63d0	004f640f	D2gfx::D2GFX::D2GFX_SetPalette	Source/D2gfx/Src/D2GFX	sourcemap	25	25	0	1.000	MATCH	4 refs unverified	63	0
-004f6410	004f642f	D2gfx::D2GFX::D2GFX_SetPaletteTable	Source/D2gfx/Src/D2GFX	sourcemap	13	13	0	1.000	MATCH	1 refs unverified	31	0
-004f6430	004f644b	D2gfx::D2GFX::D2GFX_SetGlobalLight	Source/D2gfx/Src/D2GFX	sourcemap	11	11	0	1.000	MATCH	1 refs unverified	27	0
-004f6450	004f647e	D2gfx::D2GFX::D2GFX_DrawPerspectiveImage	Source/D2gfx/Src/D2GFX	sourcemap	19	19	0	1.000	MATCH	1 refs unverified	46	0
-004f6480	004f64aa	D2gfx::D2GFX::D2GFX_DrawImage	Source/D2gfx/Src/D2GFX	sourcemap	17	17	0	1.000	MATCH	1 refs unverified	42	0
-004f64b0	004f64da	D2gfx::D2GFX::D2GFX_DrawShiftedImage	Source/D2gfx/Src/D2GFX	sourcemap	17	17	0	1.000	MATCH	1 refs unverified	42	0
-004f64e0	004f650e	D2gfx::D2GFX::D2GFX_DrawVerticalCropImage	Source/D2gfx/Src/D2GFX	sourcemap	19	19	0	1.000	MATCH	1 refs unverified	46	0
-004f6510	004f6536	D2gfx::D2GFX::D2GFX_DrawSprite6	Source/D2gfx/Src/D2GFX	sourcemap	15	15	0	1.000	MATCH	1 refs unverified	38	0
-004f6540	004f6561	D2gfx::D2GFX::D2GFX_DrawShadow	Source/D2gfx/Src/D2GFX	sourcemap	12	12	0	1.000	MATCH	1 refs unverified	33	0
-004f6570	004f6592	D2gfx::D2GFX::D2GFX_DrawImageColoredShape	Source/D2gfx/Src/D2GFX	sourcemap	13	13	0	1.000	MATCH	1 refs unverified	34	0
-004f65a0	004f65ba	D2gfx::D2GFX::D2GFX_DebugFillBackBuffer	Source/D2gfx/Src/D2GFX	sourcemap	9	9	0	1.000	MATCH	1 refs unverified	26	0
-004f65c0	004f65d6	D2gfx::D2GFX::D2GFX_UpdateScaleFactor	Source/D2gfx/Src/D2GFX	sourcemap	5	5	0	1.000	MATCH	3 refs unverified	22	0
-004f65e0	004f65e6	D2gfx::D2GFX::D2GFX_GetScaleFactor	Source/D2gfx/Src/D2GFX	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
-004f65f0	004f6605	D2gfx::D2GFX::D2GFX_SetDefaultScaleFactor	Source/D2gfx/Src/D2GFX	sourcemap	5	5	0	1.000	MATCH	2 refs unverified	21	0
-004f6610	004f6636	D2gfx::D2GFX::Unreferenced_004f6610	Source/D2gfx/Src/D2GFX	sourcemap	9	9	0	1.000	MATCH	3 refs unverified	38	0
-004f6640	004f6666	D2gfx::D2GFX::Unreferenced_004f6640	Source/D2gfx/Src/D2GFX	sourcemap	9	9	0	1.000	MATCH	3 refs unverified	38	0
-004f6670	004f66d5	D2gfx::D2GFX::D2GFX_SetPerspectiveScale	Source/D2gfx/Src/D2GFX	sourcemap	32	32	0	0.969	MATCH	6 refs unverified	101	0
-004f66e0	004f675c	D2gfx::D2GFX::D2GFX_IsInPerspectiveBounds	Source/D2gfx/Src/D2GFX	sourcemap	42	42	0	0.976	MATCH	5 refs unverified	124	0
-004f6760	004f67bb	D2gfx::D2GFX::D2GFX_AdjustPerspectivePosition	Source/D2gfx/Src/D2GFX	sourcemap	29	29	0	0.966	MATCH	4 refs unverified	91	0
-004f67c0	004f682d	D2gfx::D2GFX::D2GFX_PerspecitveScalePosition	Source/D2gfx/Src/D2GFX	sourcemap	37	37	0	0.973	MATCH	4 refs unverified	109	0
-004f6830	004f6882	D2gfx::D2GFX::D2GFX_SetDefaultPerspectiveFactor	Source/D2gfx/Src/D2GFX	sourcemap	24	24	0	0.958	MATCH	4 refs unverified	82	0
-004f6890	004f68b0	D2gfx::D2GFX::D2GFX_DrawString	Source/D2gfx/Src/D2GFX	sourcemap	13	13	0	1.000	MATCH	1 refs unverified	32	0
-004f68b0	004f68d2	D2gfx::D2GFX::D2GFX_DrawLight	Source/D2gfx/Src/D2GFX	sourcemap	13	13	0	1.000	MATCH	1 refs unverified	34	0
-004f68e0	004f6913	D2gfx::D2GFX::D2GFX_DrawGroundTile	Source/D2gfx/Src/D2GFX	sourcemap	23	23	0	1.000	MATCH	1 refs unverified	51	0
-004f6920	004f6946	D2gfx::D2GFX::D2GFX_DrawWallTile	Source/D2gfx/Src/D2GFX	sourcemap	15	15	0	1.000	MATCH	1 refs unverified	38	0
-004f6950	004f697a	D2gfx::D2GFX::D2GFX_DrawTransWallTile	Source/D2gfx/Src/D2GFX	sourcemap	17	17	0	1.000	MATCH	1 refs unverified	42	0
-004f6980	004f69a6	D2gfx::D2GFX::D2GFX_DrawShadowTile	Source/D2gfx/Src/D2GFX	sourcemap	15	15	0	1.000	MATCH	1 refs unverified	38	0
-004f69b0	004f6bad	D2gfx::D2GFX::D2GFX_DrawTileSimple	Source/D2gfx/Src/D2GFX	sourcemap	126	126	0	1.000	MATCH	4 refs unverified	442	0
-004f6bb0	004f6f59	D2gfx::D2GFX::D2GFX_DrawTileAdvanced	Source/D2gfx/Src/D2GFX	sourcemap	203	203	0	1.000	MATCH	37 refs unverified	871	0
-004f6f60	004f7198	D2gfx::D2GFX::D2GFX_DrawWallTileBasic	Source/D2gfx/Src/D2GFX	sourcemap	137	137	0	1.000	MATCH	1 refs unverified	438	0
-004f71a0	004f7574	D2gfx::D2GFX::D2GFX_DrawWallTileWithPerspective	Source/D2gfx/Src/D2GFX	sourcemap	224	224	0	1.000	MATCH	35 refs unverified	849	0
-004f7580	004f784c	D2gfx::D2GFX::D2GFX_DrawGroundTileBasic	Source/D2gfx/Src/D2GFX	sourcemap	185	185	0	1.000	MATCH	5 refs unverified	585	0
-004f7850	004f7cc0	D2gfx::D2GFX::D2GFX_DrawGroundTileWithPerspective	Source/D2gfx/Src/D2GFX	sourcemap	274	274	0	1.000	MATCH	39 refs unverified	1006	0
-004f7cc0	004f7d94	D2gfx::D2GFX::D2GFX_InitializeLineBuffer	Source/D2gfx/Src/D2GFX	sourcemap	72	72	0	0.986	MATCH	3 refs unverified	206	0
-004f7da0	004f7e62	D2gfx::D2GFX::D2GFX_FillYBufferFast	Source/D2gfx/Src/D2GFX	sourcemap	47	47	0	1.000	MATCH	21 refs unverified	194	0
-004f7e70	004f7e91	D2gfx::D2GFX_ClearYBuffer	Source/D2gfx/Src/D2GFX	sourcemap	11	11	0	1.000	MATCH	3 refs unverified	33	0
-004f7ea0	004f8044	D2gfx::fpDrawVisTile	Source/D2gfx/Src/D2GFX	sourcemap	141	141	0	0.993	MATCH	19 refs unverified	420	0
-004f8050	004f8111	D2gfx::DRAW_DrawWallTileWithLighting	Source/D2gfx/Src/D2GFX	sourcemap	60	60	0	0.983	MATCH	12 refs unverified	193	0
-004f8120	004f82c6	D2gfx::fpDrawWallTile	Source/D2gfx/Src/D2GFX	sourcemap	151	151	0	0.993	MATCH	14 refs unverified	422	0
-004f82d0	004f84e4	D2gfx::fpDrawBlendedVisTile	Source/D2gfx/Src/D2GFX	sourcemap	174	174	0	0.994	MATCH	20 refs unverified	529	0
-004f84f0	004f880c	D2gfx::fpDrawRoofTile	Source/D2gfx/Src/D2GFX	sourcemap	255	255	0	0.996	MATCH	25 refs unverified	796	0
-004f8810	004f8841	D2gfx::D2GFXHELPER_DrawGroundTileDispatch1	Source/D2gfx/Src/D2GFX	sourcemap	18	18	0	1.000	MATCH	1 refs unverified	49	0
-004f8850	004f88aa	D2gfx::D2GFXHELPER_DrawGroundTileDispatch2	Source/D2gfx/Src/D2GFX	sourcemap	46	46	0	1.000	MATCH		90	0
-004f88b0	004f89e3	D2gfx::D2GFXHELPER_DrawGroundTileWithLight	Source/D2gfx/Src/D2GFX	sourcemap	110	110	0	1.000	MATCH	10 refs unverified	304	0
-004f89f0	004f8b7a	D2gfx::D2GFXHELPER_DrawGroundTileWithPerspectiveLight	Source/D2gfx/Src/D2GFX	sourcemap	140	140	0	1.000	MATCH	11 refs unverified	386	0
-004f8b80	004f8db1	D2gfx::fpDrawGroundTile	Source/D2gfx/Src/D2GFX	sourcemap	171	176	0	0.242	OUR+5		150	283
-004f8dc0	004f8dd0	D2gfx::D2GFX_SetupRenderFunctions	Source/D2gfx/Src/D2GFX	sourcemap	3	3	0	1.000	MATCH	1 refs unverified	16	0
-004f8dd0	004f8dd1	D2gfx::Unreferenced_004f8dd0	Source/D2gfx/Src/D2GFX	sourcemap	1	1	0	1.000	MATCH		1	0
-004f8de0	004f8e3a	D2gfx::fpFillYBufferTable	Source/D2gfx/Src/D2GFX	sourcemap	26	26	0	1.000	MATCH	9 refs unverified	90	0
-004f8e40	004f8e82	D2gfx::D2GFX::PALETTE_InitColorLookupTables	Source/D2gfx/Src/D2GFX	sourcemap	20	20	0	1.000	MATCH	6 refs unverified	66	0
-004f8e90	004f8e9b	D2gfx::D2GFX::Unreferenced_004f8e90	Source/D2gfx/Src/D2GFX	sourcemap	3	3	0	1.000	MATCH	1 refs unverified	11	0
-004f8ea0	004f8f08	D2gfx::D2GFX::D2GFX_InitializeWindowSize	Source/D2gfx/Src/D2GFX	sourcemap	32	32	0	1.000	MATCH	2 refs unverified	104	0
+004f60f0	004f610f	D2gfx::D2GFX::BeginScene	Source/D2gfx/Src/D2GFX	sourcemap	13	13	0	1.000	MATCH	1 refs unverified	31	0
+004f6110	004f6127	D2gfx::D2GFX::GetPerformanceFrequency	Source/D2gfx/Src/D2GFX	sourcemap	10	10	0	1.000	MATCH		23	0
+004f6130	004f6190	D2gfx::D2GFX::CalcGammaRamp	Source/D2gfx/Src/D2GFX	sourcemap	30	30	0	1.000	MATCH	6 refs unverified	96	0
+004f6190	004f624e	D2gfx::D2GFX::EndScene	Source/D2gfx/Src/D2GFX	sourcemap	54	54	0	1.000	MATCH	14 refs unverified	190	0
+004f6250	004f6264	D2gfx::D2GFX::GetBackBuffer	Source/D2gfx/Src/D2GFX	sourcemap	8	8	0	1.000	MATCH	1 refs unverified	20	0
+004f6270	004f627d	D2gfx::D2GFX::IsWindowActive	Source/D2gfx/Src/D2GFX	sourcemap	4	4	0	1.000	MATCH	1 refs unverified	13	0
+004f6280	004f629a	D2gfx::D2GFX::DrawRect	Source/D2gfx/Src/D2GFX	sourcemap	9	9	0	1.000	MATCH	1 refs unverified	26	0
+004f62a0	004f62ba	D2gfx::D2GFX::DrawRectEx	Source/D2gfx/Src/D2GFX	sourcemap	9	9	0	1.000	MATCH	1 refs unverified	26	0
+004f62c0	004f62da	D2gfx::D2GFX::DrawSolidRect	Source/D2gfx/Src/D2GFX	sourcemap	9	9	0	1.000	MATCH	1 refs unverified	26	0
+004f62e0	004f62fe	D2gfx::D2GFX::DrawSolidSquare	Source/D2gfx/Src/D2GFX	sourcemap	11	11	0	1.000	MATCH	1 refs unverified	30	0
+004f6300	004f6336	D2gfx::D2GFX::DrawSolidRectEx	Source/D2gfx/Src/D2GFX	sourcemap	25	25	0	1.000	MATCH	1 refs unverified	54	0
+004f6340	004f6376	D2gfx::D2GFX::DrawSolidRectAlpha	Source/D2gfx/Src/D2GFX	sourcemap	25	25	0	1.000	MATCH	1 refs unverified	54	0
+004f6380	004f63aa	D2gfx::D2GFX::DrawLine	Source/D2gfx/Src/D2GFX	sourcemap	17	17	0	1.000	MATCH	1 refs unverified	42	0
+004f63b0	004f63c7	D2gfx::D2GFX::ClearScreen	Source/D2gfx/Src/D2GFX	sourcemap	8	8	0	1.000	MATCH	1 refs unverified	23	0
+004f63d0	004f640f	D2gfx::D2GFX::SetPalette	Source/D2gfx/Src/D2GFX	sourcemap	25	25	0	1.000	MATCH	4 refs unverified	63	0
+004f6410	004f642f	D2gfx::D2GFX::SetPaletteTable	Source/D2gfx/Src/D2GFX	sourcemap	13	13	0	1.000	MATCH	1 refs unverified	31	0
+004f6430	004f644b	D2gfx::D2GFX::SetGlobalLight	Source/D2gfx/Src/D2GFX	sourcemap	11	11	0	1.000	MATCH	1 refs unverified	27	0
+004f6450	004f647e	D2gfx::D2GFX::DrawPerspectiveImage	Source/D2gfx/Src/D2GFX	sourcemap	19	19	0	1.000	MATCH	1 refs unverified	46	0
+004f6480	004f64aa	D2gfx::D2GFX::DrawImage	Source/D2gfx/Src/D2GFX	sourcemap	17	17	0	1.000	MATCH	1 refs unverified	42	0
+004f64b0	004f64da	D2gfx::D2GFX::DrawShiftedImage	Source/D2gfx/Src/D2GFX	sourcemap	17	17	0	1.000	MATCH	1 refs unverified	42	0
+004f64e0	004f650e	D2gfx::D2GFX::DrawVerticalCropImage	Source/D2gfx/Src/D2GFX	sourcemap	19	19	0	1.000	MATCH	1 refs unverified	46	0
+004f6510	004f6536	D2gfx::D2GFX::DrawSprite6	Source/D2gfx/Src/D2GFX	sourcemap	15	15	0	1.000	MATCH	1 refs unverified	38	0
+004f6540	004f6561	D2gfx::D2GFX::DrawShadow	Source/D2gfx/Src/D2GFX	sourcemap	12	12	0	1.000	MATCH	1 refs unverified	33	0
+004f6570	004f6592	D2gfx::D2GFX::DrawImageColoredShape	Source/D2gfx/Src/D2GFX	sourcemap	13	13	0	1.000	MATCH	1 refs unverified	34	0
+004f65a0	004f65ba	D2gfx::D2GFX::DebugFillBackBuffer	Source/D2gfx/Src/D2GFX	sourcemap	9	9	0	1.000	MATCH	1 refs unverified	26	0
+004f65c0	004f65d6	D2gfx::D2GFX::UpdateScaleFactor	Source/D2gfx/Src/D2GFX	sourcemap	5	5	0	1.000	MATCH	3 refs unverified	22	0
+004f65e0	004f65e6	D2gfx::D2GFX::GetScaleFactor	Source/D2gfx/Src/D2GFX	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
+004f65f0	004f6605	D2gfx::D2GFX::SetDefaultScaleFactor	Source/D2gfx/Src/D2GFX	sourcemap	5	5	0	1.000	MATCH	2 refs unverified	21	0
+004f6610	004f6636	D2gfx::D2GFX::IncreaseScaleFactor	Source/D2gfx/Src/D2GFX	sourcemap	9	9	0	1.000	MATCH	3 refs unverified	38	0
+004f6640	004f6666	D2gfx::D2GFX::DecreaseScaleFactor	Source/D2gfx/Src/D2GFX	sourcemap	9	9	0	1.000	MATCH	3 refs unverified	38	0
+004f6670	004f66d5	D2gfx::D2GFX::SetPerspectiveScale	Source/D2gfx/Src/D2GFX	sourcemap	32	32	0	0.969	MATCH	6 refs unverified	101	0
+004f66e0	004f675c	D2gfx::D2GFX::IsInPerspectiveBounds	Source/D2gfx/Src/D2GFX	sourcemap	42	42	0	0.976	MATCH	5 refs unverified	124	0
+004f6760	004f67bb	D2gfx::D2GFX::AdjustPerspectivePosition	Source/D2gfx/Src/D2GFX	sourcemap	29	29	0	0.966	MATCH	4 refs unverified	91	0
+004f67c0	004f682d	D2gfx::D2GFX::PerspecitveScalePosition	Source/D2gfx/Src/D2GFX	sourcemap	37	37	0	0.973	MATCH	4 refs unverified	109	0
+004f6830	004f6882	D2gfx::D2GFX::SetDefaultPerspectiveFactor	Source/D2gfx/Src/D2GFX	sourcemap	24	24	0	0.958	MATCH	4 refs unverified	82	0
+004f6890	004f68b0	D2gfx::D2GFX::DrawString	Source/D2gfx/Src/D2GFX	sourcemap	13	13	0	1.000	MATCH	1 refs unverified	32	0
+004f68b0	004f68d2	D2gfx::D2GFX::DrawLight	Source/D2gfx/Src/D2GFX	sourcemap	13	13	0	1.000	MATCH	1 refs unverified	34	0
+004f68e0	004f6913	D2gfx::D2GFX::DrawGroundTile	Source/D2gfx/Src/D2GFX	sourcemap	23	23	0	1.000	MATCH	1 refs unverified	51	0
+004f6920	004f6946	D2gfx::D2GFX::DrawWallTile	Source/D2gfx/Src/D2GFX	sourcemap	15	15	0	1.000	MATCH	1 refs unverified	38	0
+004f6950	004f697a	D2gfx::D2GFX::DrawTransWallTile	Source/D2gfx/Src/D2GFX	sourcemap	17	17	0	1.000	MATCH	1 refs unverified	42	0
+004f6980	004f69a6	D2gfx::D2GFX::DrawShadowTile	Source/D2gfx/Src/D2GFX	sourcemap	15	15	0	1.000	MATCH	1 refs unverified	38	0
+004f69b0	004f6bad	D2gfx::D2GFX::DrawTileSimple	Source/D2gfx/Src/D2GFX	sourcemap	126	126	0	1.000	MATCH	4 refs unverified	442	0
+004f6bb0	004f6f59	D2gfx::D2GFX::DrawTileAdvanced	Source/D2gfx/Src/D2GFX	sourcemap	203	203	0	1.000	MATCH	37 refs unverified	871	0
+004f6f60	004f7198	D2gfx::D2GFX::DrawWallTileBasic	Source/D2gfx/Src/D2GFX	sourcemap	137	137	0	1.000	MATCH	1 refs unverified	438	0
+004f71a0	004f7574	D2gfx::D2GFX::DrawWallTileWithPerspective	Source/D2gfx/Src/D2GFX	sourcemap	224	224	0	1.000	MATCH	35 refs unverified	849	0
+004f7580	004f784c	D2gfx::D2GFX::DrawGroundTileBasic	Source/D2gfx/Src/D2GFX	sourcemap	185	185	0	1.000	MATCH	5 refs unverified	585	0
+004f7850	004f7cc0	D2gfx::D2GFX::DrawGroundTileWithPerspective	Source/D2gfx/Src/D2GFX	sourcemap	274	274	0	1.000	MATCH	39 refs unverified	1006	0
+004f7cc0	004f7d94	D2gfx::D2GFX::InitLineBuffer	Source/D2gfx/Src/D2GFX	sourcemap	72	72	0	0.986	MATCH	3 refs unverified	206	0
+004f7da0	004f7e62	D2gfx::D2GFX::FillYBufferFast	Source/D2gfx/Src/D2GFX	sourcemap	47	47	0	1.000	MATCH	21 refs unverified	194	0
+004f7e70	004f7e91	D2gfx::ClearYBuffer	Source/D2gfx/Src/D2GFX	sourcemap	11	11	0	1.000	MATCH	3 refs unverified	33	0
+004f7ea0	004f8044	D2gfx::DrawVisTile	Source/D2gfx/Src/D2GFX	sourcemap	141	141	0	0.993	MATCH	19 refs unverified	420	0
+004f8050	004f8111	D2gfx::DrawDrawWallTileWithLighting	Source/D2gfx/Src/D2GFX	sourcemap	60	60	0	0.983	MATCH	12 refs unverified	193	0
+004f8120	004f82c6	D2gfx::DrawWallTile	Source/D2gfx/Src/D2GFX	sourcemap	151	151	0	0.993	MATCH	14 refs unverified	422	0
+004f82d0	004f84e4	D2gfx::DrawBlendedVisTile	Source/D2gfx/Src/D2GFX	sourcemap	174	174	0	0.994	MATCH	20 refs unverified	529	0
+004f84f0	004f880c	D2gfx::DrawRoofTile	Source/D2gfx/Src/D2GFX	sourcemap	255	255	0	0.996	MATCH	25 refs unverified	796	0
+004f8810	004f8841	D2gfx::DrawGroundTileDispatch1	Source/D2gfx/Src/D2GFX	sourcemap	18	18	0	1.000	MATCH	1 refs unverified	49	0
+004f8850	004f88aa	D2gfx::DrawGroundTileDispatch2	Source/D2gfx/Src/D2GFX	sourcemap	46	46	0	1.000	MATCH		90	0
+004f88b0	004f89e3	D2gfx::DrawGroundTileWithLight	Source/D2gfx/Src/D2GFX	sourcemap	110	110	0	1.000	MATCH	10 refs unverified	304	0
+004f89f0	004f8b7a	D2gfx::DrawGroundTileWithPerspectiveLight	Source/D2gfx/Src/D2GFX	sourcemap	140	140	0	1.000	MATCH	11 refs unverified	386	0
+004f8b80	004f8db1	D2gfx::DrawGroundTile	Source/D2gfx/Src/D2GFX	sourcemap	171	176	0	0.242	OUR+5		150	283
+004f8dc0	004f8dd0	D2gfx::InitRenderFuncs	Source/D2gfx/Src/D2GFX	sourcemap	3	3	0	1.000	MATCH	1 refs unverified	16	0
+004f8dd0	004f8dd1	D2gfx::Unknown1	Source/D2gfx/Src/D2GFX	sourcemap	1	1	0	1.000	MATCH		1	0
+004f8de0	004f8e3a	D2gfx::FillYBufferTable	Source/D2gfx/Src/D2GFX	sourcemap	26	26	0	1.000	MATCH	9 refs unverified	90	0
+004f8e40	004f8e82	D2gfx::D2GFX::PaletteInitColorLookupTables	Source/D2gfx/Src/D2GFX	sourcemap	20	20	0	1.000	MATCH	6 refs unverified	66	0
+004f8e90	004f8e9b	D2gfx::D2GFX::SetBlendPaletteTable	Source/D2gfx/Src/D2GFX	sourcemap	3	3	0	1.000	MATCH	1 refs unverified	11	0
+004f8ea0	004f8f08	D2gfx::D2GFX::InitWindowSize	Source/D2gfx/Src/D2GFX	sourcemap	32	32	0	1.000	MATCH	2 refs unverified	104	0
 004f8f10	004f8fb2	D2Win::D2GFX::CreateWindowWithChecks	Source/D2Win/D2GFX	sourcemap	45	45	0	1.000	MATCH	16 refs unverified	162	0
 004f8fc0	004f8fd4	D2Win::D2GFX::INIT_SetWndProcBGlobalPointer	Source/D2Win/D2GFX	sourcemap	7	7	0	1.000	MATCH	1 refs unverified	20	0
 004f8fe0	004f902d	D2Win::D2GFX::UI_Init	Source/D2Win/D2GFX	sourcemap	16	16	0	1.000	MATCH	3 refs unverified	77	0
@@ -6258,7 +6258,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 005042f0	00504366	D2Win::Src::D2Comp::D2COMP_SetAnimationMode	Source/D2Win/Src/D2Comp	sourcemap	41	41	0	0.976	MATCH	1 refs unverified	118	0
 00504370	005043a3	D2Win::Src::D2Comp::D2COMP_GetWeaponClassCodeIndex	Source/D2Win/Src/D2Comp	sourcemap	18	18	0	0.944	MATCH	3 refs unverified	51	0
 005043b0	005043cd	D2Win::Src::D2Comp::D2COMP_FreeServerMemory	Source/D2Win/Src/D2Comp	sourcemap	10	10	0	1.000	MATCH		29	0
-005043d0	005043d3	D2DDraw::Renderer::DirectDraw::PerspectiveScalePosition_Unref_005043d0	Source/D2DDraw/Renderer/DirectDraw	sourcemap	1	1	0	1.000	MATCH		3	0
+005043d0	005043d3	D2DDraw::Renderer::DirectDraw::PerspectiveScalePosition2	Source/D2DDraw/Renderer/DirectDraw	sourcemap	1	1	0	1.000	MATCH		3	0
 005043e0	0050442d	D2Win::Src::D2Comp::D2COMP_LoadExcelTxtFile	Source/D2Win/Src/D2Comp	sourcemap	23	23	0	1.000	MATCH		77	0
 00504430	00504568	D2Win::Src::D2Comp::LoadTxt	Source/D2Win/Src/D2Comp	sourcemap	106	106	0	0.991	MATCH	3 refs unverified	312	0
 00504570	00504912	D2Win::Src::D2Comp::D2COMP_AllocTxt_Items	Source/D2Win/Src/D2Comp	sourcemap	211	211	0	1.000	MATCH	32 refs unverified	930	0
@@ -6348,8 +6348,8 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00508710	0050879a	D2Win::Src::D2WinPopup::DrawEx	Source/D2Win/Src/D2WinPopup	sourcemap	43	43	0	0.977	MATCH	5 refs unverified	138	0
 005087a0	005088b2	D2Win::Src::D2WinPopup::Draw	Source/D2Win/Src/D2WinPopup	sourcemap	98	98	0	0.990	MATCH	3 refs unverified	274	0
 005088c0	0050896a	D2Win::#0Src::D2WinPopup	Source/D2Win/Src/D2WinPopup	sourcemap	47	47	0	1.000	MATCH	8 refs unverified	170	0
-00508970	00508f57	D2Glide::Renderer::Glide::RENDERER_GLIDE_LoadLibrarySymbols	Source/D2Glide/Renderer/Glide	sourcemap	421	421	0	0.998	MATCH	91 refs unverified	1511	0
-00508f60	00508f85	D2Glide::Renderer::Glide::Initialize	Source/D2Glide/Renderer/Glide	sourcemap	12	12	0	1.000	MATCH	3 refs unverified	37	0
+00508970	00508f57	D2Glide::Renderer::Glide::LoadLibrarySymbols	Source/D2Glide/Renderer/Glide	sourcemap	421	421	0	0.998	MATCH	91 refs unverified	1511	0
+00508f60	00508f85	D2Glide::Renderer::Glide::Init	Source/D2Glide/Renderer/Glide	sourcemap	12	12	0	1.000	MATCH	3 refs unverified	37	0
 00508f90	00508fcc	D2Glide::Renderer::Glide::ClearCaches	Source/D2Glide/Renderer/Glide	sourcemap	15	15	0	1.000	MATCH	5 refs unverified	60	0
 00508fd0	00508fd6	D2Glide::Renderer::Glide::CheckCutScene	Source/D2Glide/Renderer/Glide	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
 00508fe0	0050909c	D2Glide::Renderer::Glide::BeginScene	Source/D2Glide/Src/glCore	sourcemap	55	55	0	0.982	MATCH	9 refs unverified	188	0
@@ -6361,60 +6361,60 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00509210	005092e3	D2Glide::Renderer::Glide::GetBackBuffer	Source/D2Glide/Src/glCore	sourcemap	78	78	0	1.000	MATCH	6 refs unverified	205	0
 005092f0	00509300	D2Glide::Renderer::Glide::GetScreenSize	Source/D2Glide/Src/glCore	sourcemap	5	5	0	1.000	MATCH	2 refs unverified	16	0
 00509300	005093e3	D2Glide::Renderer::Glide::SetPalette	Source/D2Glide/Src/glCore	sourcemap	68	68	0	1.000	MATCH	8 refs unverified	217	0
-005093f0	005093fb	D2Glide::Renderer::Glide::RENDERER_GLIDE_ScalePaletteValue	Source/D2Glide/Src/glCore	sourcemap	3	3	0	1.000	MATCH	1 refs unverified	11	0
+005093f0	005093fb	D2Glide::Renderer::Glide::ScalePaletteValue	Source/D2Glide/Src/glCore	sourcemap	3	3	0	1.000	MATCH	1 refs unverified	11	0
 00509400	0050941d	D2Glide::Renderer::Glide::SetPaletteTable	Source/D2Glide/Src/glCore	sourcemap	10	10	0	1.000	MATCH	3 refs unverified	29	0
 00509420	00509423	D2Glide::Renderer::Glide::ActivateWindow	Source/D2Glide/Src/glCore	sourcemap	2	2	0	1.000	MATCH		3	0
 00509430	00509456	D2Glide::Renderer::Glide::SetOption	Source/D2Glide/Src/glCore	sourcemap	13	13	0	1.000	MATCH	2 refs unverified	38	0
-00509460	005094a7	D2Glide::Renderer::Glide::RENDERER_GLIDE_SetTextureMode	Source/D2Glide/Src/glCore	sourcemap	30	30	0	1.000	MATCH	5 refs unverified	71	0
-005094b0	005094fa	D2Glide::Renderer::Glide::RENDERER_GLIDE_SetColorCombine	Source/D2Glide/Src/glCore	sourcemap	30	30	0	1.000	MATCH	5 refs unverified	74	0
-00509500	005095d0	D2Glide::Renderer::Glide::RENDERER_GLIDE_SetAlphaBlendMode	Source/D2Glide/Src/glCore	sourcemap	67	67	0	1.000	MATCH	13 refs unverified	191	0
-005095d0	0050963d	D2Glide::Renderer::Glide::RENDERER_GLIDE_SetTextureFiltering	Source/D2Glide/Src/glCore	sourcemap	38	38	0	1.000	MATCH	9 refs unverified	109	0
+00509460	005094a7	D2Glide::Renderer::Glide::SetTextureMode	Source/D2Glide/Src/glCore	sourcemap	30	30	0	1.000	MATCH	5 refs unverified	71	0
+005094b0	005094fa	D2Glide::Renderer::Glide::SetColorCombine	Source/D2Glide/Src/glCore	sourcemap	30	30	0	1.000	MATCH	5 refs unverified	74	0
+00509500	005095d0	D2Glide::Renderer::Glide::SetAlphaBlendMode	Source/D2Glide/Src/glCore	sourcemap	67	67	0	1.000	MATCH	13 refs unverified	191	0
+005095d0	0050963d	D2Glide::Renderer::Glide::SetTextureFiltering	Source/D2Glide/Src/glCore	sourcemap	38	38	0	1.000	MATCH	9 refs unverified	109	0
 00509640	00509646	D2Glide::Renderer::Glide::GetRenderStatistics	Source/D2Glide/Src/glCore	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
-00509650	00509656	D2Glide::Renderer::Glide::RENDERER_GLIDE_IsPerspectiveMode	Source/D2Glide/Src/glCore	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
-00509660	00509667	D2Glide::Renderer::Glide::GLIDE_SetPerspectiveMode	Source/D2Glide/Renderer/Glide	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	7	0
-00509670	00509a68	D2Glide::Renderer::Glide::RENDERER_GLIDE_InitTextureMemory	Source/D2Glide/Src/glCore	sourcemap	286	286	0	0.997	MATCH	64 refs unverified	1016	0
-00509a70	00509a99	D2Glide::Renderer::Glide::Unreferenced_00509a70	Source/D2Glide/Src/glCore	sourcemap	13	13	0	1.000	MATCH	4 refs unverified	41	0
-00509aa0	00509b51	D2Glide::Renderer::Glide::RENDERER_GLIDE_DestroyWindow	Source/D2Glide/Src/glCore	sourcemap	40	40	0	1.000	MATCH	12 refs unverified	177	0
+00509650	00509656	D2Glide::Renderer::Glide::IsPerspectiveMode	Source/D2Glide/Src/glCore	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
+00509660	00509667	D2Glide::Renderer::Glide::SetPerspectiveMode	Source/D2Glide/Renderer/Glide	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	7	0
+00509670	00509a68	D2Glide::Renderer::Glide::InitTextureMemory	Source/D2Glide/Src/glCore	sourcemap	286	286	0	0.997	MATCH	64 refs unverified	1016	0
+00509a70	00509a99	D2Glide::Renderer::Glide::ClearAndSwapBuffers	Source/D2Glide/Src/glCore	sourcemap	13	13	0	1.000	MATCH	4 refs unverified	41	0
+00509aa0	00509b51	D2Glide::Renderer::Glide::GlideDestroyWindow	Source/D2Glide/Src/glCore	sourcemap	40	40	0	1.000	MATCH	12 refs unverified	177	0
 00509b60	00509bbc	D2Glide::Renderer::Glide::PlayCutScene	Source/D2Glide/Src/glCore	sourcemap	30	30	0	1.000	MATCH	6 refs unverified	92	0
-00509bc0	00509e0d	D2Glide::Renderer::Glide::RENDERER_GLIDE_InitWindow	Source/D2Glide/Src/glCore	sourcemap	194	194	0	0.995	MATCH	48 refs unverified	589	0
+00509bc0	00509e0d	D2Glide::Renderer::Glide::sInitWindow	Source/D2Glide/Src/glCore	sourcemap	194	194	0	0.995	MATCH	48 refs unverified	589	0
 00509e10	00509e89	D2Glide::Renderer::Glide::Release	Source/D2Glide/Src/glCore	sourcemap	27	27	0	1.000	MATCH	7 refs unverified	121	0
-00509e90	00509edc	D2Glide::Renderer::Glide::CreateWindow	Source/D2Glide/Src/glCore	sourcemap	25	25	0	1.000	MATCH	5 refs unverified	76	0
+00509e90	00509edc	D2Glide::Renderer::Glide::RendererCreateWindow	Source/D2Glide/Src/glCore	sourcemap	25	25	0	1.000	MATCH	5 refs unverified	76	0
 00509ee0	00509f64	D2Glide::Renderer::Glide::EndCutScene	Source/D2Glide/Src/glCore	sourcemap	41	41	0	0.976	MATCH	6 refs unverified	132	0
 00509f70	00509fd0	D2Glide::Renderer::Glide::ResizeWindow	Source/D2Glide/Src/glCore	sourcemap	31	31	0	1.000	MATCH	7 refs unverified	96	0
-00509fd0	00509fd5	D2Glide::Renderer::Glide::thunk_Release	Source/D2Glide/Src/glCore	sourcemap	1	1	0	1.000	MATCH		5	0
+00509fd0	00509fd5	D2Glide::Renderer::Glide::ReleaseThunk	Source/D2Glide/Src/glCore	sourcemap	1	1	0	1.000	MATCH		5	0
 00509fe0	0050a00d	D2Glide::Renderer::Glide::BeginCutScene	Source/D2Glide/Src/glCore	sourcemap	13	13	0	1.000	MATCH	2 refs unverified	45	0
 0050a010	0050a0b9	D2Glide::Renderer::Glide::InitPerspective	Source/D2Glide/Src/glCore	sourcemap	37	37	0	0.973	MATCH	8 refs unverified	169	0
-0050a0c0	0050a105	D2Glide::Renderer::Glide::RENDERER_GLIDE_FreeSpriteBuffers	Source/D2Glide/Src/glSprite	sourcemap	17	17	0	1.000	MATCH	4 refs unverified	69	0
-0050a110	0050a1d7	D2Glide::Renderer::Glide::GLIDE_PixelDataFreeCallback_ClearCacheNodes	Source/D2Glide/Src/glSprite	sourcemap	61	61	0	1.000	MATCH	5 refs unverified	199	0
+0050a0c0	0050a105	D2Glide::Renderer::Glide::FreeSpriteBuffers	Source/D2Glide/Src/glSprite	sourcemap	17	17	0	1.000	MATCH	4 refs unverified	69	0
+0050a110	0050a1d7	D2Glide::Renderer::Glide::PixelDataFreeCallbackClearCacheNodes	Source/D2Glide/Src/glSprite	sourcemap	61	61	0	1.000	MATCH	5 refs unverified	199	0
 0050a1e0	0050a220	D2Glide::Renderer::Glide::RENDERER_GLIDE_RoundUpToTextureSize	Source/D2Glide/Src/glSprite	sourcemap	22	22	0	1.000	MATCH		64	0
-0050a220	0050a25e	D2Glide::Renderer::Glide::Unreferenced_0050a220	Source/D2Glide/Src/glSprite	sourcemap	22	22	0	1.000	MATCH		62	0
-0050a260	0050a2cc	D2Glide::Renderer::Glide::RENDERER_GLIDE_GetSpriteMetadata	Source/D2Glide/Src/glSprite	sourcemap	36	36	0	0.972	MATCH	1 refs unverified	108	0
-0050a2d0	0050a44b	D2Glide::Renderer::Glide::RENDERER_GLIDE_CalculateTextureSize	Source/D2Glide/Src/glSprite	sourcemap	129	129	0	1.000	MATCH	2 refs unverified	379	0
-0050a450	0050a7b0	D2Glide::Renderer::Glide::RENDERER_GLIDE_UploadTextureToCache	Source/D2Glide/Src/glSprite	sourcemap	277	277	0	0.996	MATCH	15 refs unverified	848	0
-0050a7b0	0050a99e	D2Glide::Renderer::Glide::RENDERER_GLIDE_DrawShadowQuad	Source/D2Glide/Src/glSprite	sourcemap	153	153	0	1.000	MATCH	32 refs unverified	494	0
-0050a9a0	0050abec	D2Glide::Renderer::Glide::RENDERER_GLIDE_DrawPalettedQuad	Source/D2Glide/Src/glSprite	sourcemap	178	178	0	1.000	MATCH	33 refs unverified	588	0
-0050abf0	0050ac84	D2Glide::Renderer::Glide::RENDERER_GLIDE_SetDrawMode	Source/D2Glide/Src/glSprite	sourcemap	34	34	0	1.000	MATCH	6 refs unverified	127	0
+0050a220	0050a25e	D2Glide::Renderer::Glide::CalcLodLog2	Source/D2Glide/Src/glSprite	sourcemap	22	22	0	1.000	MATCH		62	0
+0050a260	0050a2cc	D2Glide::Renderer::Glide::sGetSpriteMetadata	Source/D2Glide/Src/glSprite	sourcemap	36	36	0	0.972	MATCH	1 refs unverified	108	0
+0050a2d0	0050a44b	D2Glide::Renderer::Glide::sCalcTextureSize	Source/D2Glide/Src/glSprite	sourcemap	129	129	0	1.000	MATCH	2 refs unverified	379	0
+0050a450	0050a7b0	D2Glide::Renderer::Glide::sUploadTextureToCache	Source/D2Glide/Src/glSprite	sourcemap	277	277	0	0.996	MATCH	15 refs unverified	848	0
+0050a7b0	0050a99e	D2Glide::Renderer::Glide::sDrawShadowQuad	Source/D2Glide/Src/glSprite	sourcemap	153	153	0	1.000	MATCH	32 refs unverified	494	0
+0050a9a0	0050abec	D2Glide::Renderer::Glide::sDrawPalettedQuad	Source/D2Glide/Src/glSprite	sourcemap	178	178	0	1.000	MATCH	33 refs unverified	588	0
+0050abf0	0050ac84	D2Glide::Renderer::Glide::sSetDrawMode	Source/D2Glide/Src/glSprite	sourcemap	34	34	0	1.000	MATCH	6 refs unverified	127	0
 0050ac90	0050acbd	D2Glide::Renderer::Glide::RENDERER_GLIDE_IsSpriteOffscreen	Source/D2Glide/Src/glSprite	sourcemap	17	17	0	1.000	MATCH	2 refs unverified	45	0
 0050acc0	0050b0c3	D2Glide::Renderer::Glide::DrawPerspectiveImage	Source/D2Glide/Src/glSprite	sourcemap	324	324	0	1.000	MATCH	55 refs unverified	1027	0
 0050b0d0	0050b18e	D2Glide::Renderer::Glide::DrawImage	Source/D2Glide/Src/glSprite	sourcemap	80	80	0	1.000	MATCH	2 refs unverified	190	0
 0050b190	0050b227	D2Glide::Renderer::Glide::DrawShiftedImage	Source/D2Glide/Src/glSprite	sourcemap	62	62	0	1.000	MATCH	2 refs unverified	151	0
 0050b230	0050b385	D2Glide::Renderer::Glide::DrawVerticalCropImage	Source/D2Glide/Src/glSprite	sourcemap	125	125	0	1.000	MATCH	6 refs unverified	341	0
-0050b390	0050b4ff	D2Glide::Renderer::Glide::RENDERER_GLIDE_CalculateClipRect	Source/D2Glide/Src/glSprite	sourcemap	130	130	0	0.992	MATCH	3 refs unverified	367	0
+0050b390	0050b4ff	D2Glide::Renderer::Glide::sCalcClipRect	Source/D2Glide/Src/glSprite	sourcemap	130	130	0	0.992	MATCH	3 refs unverified	367	0
 0050b500	0050b68e	D2Glide::Renderer::Glide::DrawClippedImage	Source/D2Glide/Src/glSprite	sourcemap	153	153	0	1.000	MATCH		398	0
 0050b690	0050b713	D2Glide::Renderer::Glide::DrawShadow	Source/D2Glide/Src/glSprite	sourcemap	45	45	0	1.000	MATCH	1 refs unverified	131	0
 0050b720	0050b797	D2Glide::Renderer::Glide::DrawImageFast	Source/D2Glide/Src/glSprite	sourcemap	46	46	0	1.000	MATCH	2 refs unverified	119	0
 0050b7a0	0050b7a1	D2Glide::Renderer::Glide::DebugFillBackBuffer	Source/D2Glide/Src/glSprite	sourcemap	1	1	0	1.000	MATCH		1	0
-0050b7b0	0050b852	D2Glide::Renderer::Glide::RENDERER_GLIDE_InitSpriteCache	Source/D2Glide/Src/glSprite	sourcemap	41	41	0	0.976	MATCH	9 refs unverified	162	0
-0050b860	0050b9d3	D2Glide::Renderer::Glide::RENDERER_GLIDE_InitDebugFont	Source/D2Glide/Src/glDebugFont	sourcemap	103	103	0	1.000	MATCH	33 refs unverified	371	0
-0050b9e0	0050bb6d	D2Glide::Renderer::Glide::RENDERER_GLIDE_GenerateDebugFont	Source/D2Glide/Src/glDebugFont	sourcemap	139	139	0	0.993	MATCH	8 refs unverified	394	0
-0050bb70	0050bb96	D2Glide::Renderer::Glide::RENDERER_GLIDE_FreeDebugFont	Source/D2Glide/Src/glDebugFont	sourcemap	9	9	0	1.000	MATCH	2 refs unverified	38	0
-0050bba0	0050bc8e	D2Glide::Renderer::Glide::RENDERER_GLIDE_DrawDebugChar	Source/D2Glide/Src/glDebugFont	exact	73	73	0	1.000	MATCH	17 refs unverified	238	0
+0050b7b0	0050b852	D2Glide::Renderer::Glide::InitSpriteCache	Source/D2Glide/Src/glSprite	sourcemap	41	41	0	0.976	MATCH	9 refs unverified	162	0
+0050b860	0050b9d3	D2Glide::Renderer::Glide::InitDebugFont	Source/D2Glide/Src/glDebugFont	sourcemap	103	103	0	1.000	MATCH	33 refs unverified	371	0
+0050b9e0	0050bb6d	D2Glide::Renderer::Glide::GenerateDebugFont	Source/D2Glide/Src/glDebugFont	sourcemap	139	139	0	0.993	MATCH	8 refs unverified	394	0
+0050bb70	0050bb96	D2Glide::Renderer::Glide::FreeDebugFont	Source/D2Glide/Src/glDebugFont	sourcemap	9	9	0	1.000	MATCH	2 refs unverified	38	0
+0050bba0	0050bc8e	D2Glide::Renderer::Glide::sDrawDebugChar	Source/D2Glide/Src/glDebugFont	exact	73	73	0	1.000	MATCH	17 refs unverified	238	0
 0050bc90	0050bd21	D2Glide::Renderer::Glide::DrawString	Source/D2Glide/Src/glDebugFont	sourcemap	47	47	0	1.000	MATCH	1 refs unverified	142	0
-0050bd30	0050bd79	D2Glide::Renderer::Glide::RENDERER_GLIDE_DrawLightRadialPoints	Source/D2Glide/Renderer/Glide	sourcemap	27	27	0	1.000	MATCH	4 refs unverified	73	0
-0050bd80	0050be20	D2Glide::Renderer::Glide::RENDERER_GLIDE_DrawLightGradient	Source/D2Glide/Renderer/Glide	sourcemap	51	51	0	1.000	MATCH	6 refs unverified	154	0
-0050be20	0050beec	D2Glide::Renderer::Glide::RENDERER_GLIDE_DrawLightMap	Source/D2Glide/Renderer/Glide	sourcemap	72	72	0	1.000	MATCH	5 refs unverified	196	0
+0050bd30	0050bd79	D2Glide::Renderer::Glide::sDrawLightRadialPoints	Source/D2Glide/Renderer/Glide	sourcemap	27	27	0	1.000	MATCH	4 refs unverified	73	0
+0050bd80	0050be20	D2Glide::Renderer::Glide::DrawLightGradient	Source/D2Glide/Renderer/Glide	sourcemap	51	51	0	1.000	MATCH	6 refs unverified	154	0
+0050be20	0050beec	D2Glide::Renderer::Glide::DrawLightMap	Source/D2Glide/Renderer/Glide	sourcemap	72	72	0	1.000	MATCH	5 refs unverified	196	0
 0050bef0	0050bf37	D2Glide::Renderer::Glide::DrawLight	Source/D2Glide/Renderer/Glide	sourcemap	23	23	0	1.000	MATCH	6 refs unverified	71	0
-0050bf40	0050bf49	D2Glide::Renderer::Glide::RENDERER_GLIDE_AreBlendedShadowsEnabled	Source/D2Glide/Renderer/Glide	sourcemap	3	3	0	1.000	MATCH	1 refs unverified	9	0
+0050bf40	0050bf49	D2Glide::Renderer::Glide::AreBlendedShadowsEnabled	Source/D2Glide/Renderer/Glide	sourcemap	3	3	0	1.000	MATCH	1 refs unverified	9	0
 0050bf50	0050c0ee	D2Glide::Renderer::Glide::DrawSolidRectEx	Source/D2Glide/Src/glEngine	sourcemap	146	146	0	0.993	MATCH	7 refs unverified	414	0
 0050c0f0	0050c26a	D2Glide::Renderer::Glide::DrawSolidRectAlpha	Source/D2Glide/Src/glEngine	sourcemap	134	134	0	0.993	MATCH	7 refs unverified	378	0
 0050c270	0050c39c	D2Glide::Renderer::Glide::DrawLine	Source/D2Glide/Src/glEngine	sourcemap	102	102	0	1.000	MATCH	8 refs unverified	300	0
@@ -6423,87 +6423,87 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 0050c5e0	0050c62c	D2Glide::Renderer::Glide::DrawSolidRect	Source/D2Glide/Src/glEngine	sourcemap	30	30	0	0.967	MATCH	1 refs unverified	76	0
 0050c630	0050c680	D2Glide::Renderer::Glide::DrawSolidSquare	Source/D2Glide/Renderer/Glide	sourcemap	35	35	0	1.000	MATCH		80	0
 0050c680	0050c68d	D2Glide::Renderer::Glide::ClearScreen	Source/D2Glide/Renderer/Glide	sourcemap	5	5	0	1.000	MATCH	1 refs unverified	13	0
-0050c690	0050c751	D2Glide::Renderer::Glide::RENDERER_GLIDE_CalculateScreenBounds	Source/D2Glide/Renderer/Glide	sourcemap	68	68	0	0.985	MATCH	6 refs unverified	193	0
-0050c760	0050c88a	D2Glide::Renderer::Glide::RENDERER_GLIDE_InitPerspectiveTables	Source/D2Glide/Renderer/Glide	sourcemap	78	78	0	1.000	MATCH	27 refs unverified	298	0
-0050c890	0050c9f3	D2Glide::Renderer::Glide::RENDERER_GLIDE_DrawShadowTileSimple	Source/D2Glide/Renderer/Glide	sourcemap	107	107	0	1.000	MATCH	17 refs unverified	355	0
-0050ca00	0050cd3f	D2Glide::Renderer::Glide::RENDERER_GLIDE_DrawShadowTilePerspective	Source/D2Glide/Renderer/Glide	sourcemap	262	262	0	1.000	MATCH	22 refs unverified	831	0
+0050c690	0050c751	D2Glide::Renderer::Glide::sCalcScreenBounds	Source/D2Glide/Renderer/Glide	sourcemap	68	68	0	0.985	MATCH	6 refs unverified	193	0
+0050c760	0050c88a	D2Glide::Renderer::Glide::InitPerspectiveTables	Source/D2Glide/Renderer/Glide	sourcemap	78	78	0	1.000	MATCH	27 refs unverified	298	0
+0050c890	0050c9f3	D2Glide::Renderer::Glide::DrawShadowTileSimple	Source/D2Glide/Renderer/Glide	sourcemap	107	107	0	1.000	MATCH	17 refs unverified	355	0
+0050ca00	0050cd3f	D2Glide::Renderer::Glide::DrawShadowTilePerspective	Source/D2Glide/Renderer/Glide	sourcemap	262	262	0	1.000	MATCH	22 refs unverified	831	0
 0050cd40	0050cdcd	D2Glide::Renderer::Glide::DrawShadowTile	Source/D2Glide/Renderer/Glide	sourcemap	57	57	0	1.000	MATCH	1 refs unverified	141	0
-0050cdd0	0050cf63	D2Glide::Renderer::Glide::RENDERER_GLIDE_DrawWallTileSimple	Source/D2Glide/Renderer/Glide	sourcemap	125	125	0	1.000	MATCH	16 refs unverified	403	0
-0050cf70	0050d404	D2Glide::Renderer::Glide::RENDERER_GLIDE_DrawWallTilePerspective	Source/D2Glide/Renderer/Glide	sourcemap	384	384	0	0.997	MATCH	29 refs unverified	1162	0
-0050d410	0050d48f	D2Glide::Renderer::Glide::RENDERER_GLIDE_DrawTransparentWallTile	Source/D2Glide/Renderer/Glide	sourcemap	48	48	0	1.000	MATCH	1 refs unverified	127	0
+0050cdd0	0050cf63	D2Glide::Renderer::Glide::sDrawWallTileSimple	Source/D2Glide/Renderer/Glide	sourcemap	125	125	0	1.000	MATCH	16 refs unverified	403	0
+0050cf70	0050d404	D2Glide::Renderer::Glide::DrawWallTilePerspective	Source/D2Glide/Renderer/Glide	sourcemap	384	384	0	0.997	MATCH	29 refs unverified	1162	0
+0050d410	0050d48f	D2Glide::Renderer::Glide::sDrawTransparentWallTile	Source/D2Glide/Renderer/Glide	sourcemap	48	48	0	1.000	MATCH	1 refs unverified	127	0
 0050d490	0050d4b2	D2Glide::Renderer::Glide::DrawTransWallTile	Source/D2Glide/Renderer/Glide	sourcemap	18	18	0	1.000	MATCH		34	0
 0050d4c0	0050d535	D2Glide::Renderer::Glide::DrawWallTile	Source/D2Glide/Renderer/Glide	sourcemap	55	55	0	1.000	MATCH		117	0
-0050d540	0050d6a0	D2Glide::Renderer::Glide::RENDERER_GLIDE_InitGroundTileVertices	Source/D2Glide/Renderer/Glide	sourcemap	120	120	0	1.000	MATCH	11 refs unverified	352	0
+0050d540	0050d6a0	D2Glide::Renderer::Glide::InitGroundTileVertices	Source/D2Glide/Renderer/Glide	sourcemap	120	120	0	1.000	MATCH	11 refs unverified	352	0
 0050d6a0	0050db15	D2Glide::Renderer::Glide::DrawGroundTile	Source/D2Glide/Renderer/Glide	sourcemap	308	308	0	1.000	MATCH	22 refs unverified	1141	0
-0050db20	0050db39	D2Glide::Renderer::Glide::RENDERER_GLIDE_AllocLightingTable	Source/D2Glide/Src/glVertex	sourcemap	7	7	0	1.000	MATCH	1 refs unverified	25	0
-0050db40	0050db63	D2Glide::Renderer::Glide::RENDERER_GLIDE_FreeLightingTable	Source/D2Glide/Src/glVertex	sourcemap	9	9	0	1.000	MATCH	2 refs unverified	35	0
-0050db70	0050dbba	D2Glide::Renderer::Glide::RENDERER_GLIDE_BuildLightingTable	Source/D2Glide/Src/glVertex	sourcemap	30	30	0	1.000	MATCH	1 refs unverified	74	0
+0050db20	0050db39	D2Glide::Renderer::Glide::AllocLightingTable	Source/D2Glide/Src/glVertex	sourcemap	7	7	0	1.000	MATCH	1 refs unverified	25	0
+0050db40	0050db63	D2Glide::Renderer::Glide::FreeLightingTable	Source/D2Glide/Src/glVertex	sourcemap	9	9	0	1.000	MATCH	2 refs unverified	35	0
+0050db70	0050dbba	D2Glide::Renderer::Glide::BuildLightingTable	Source/D2Glide/Src/glVertex	sourcemap	30	30	0	1.000	MATCH	1 refs unverified	74	0
 0050dbc0	0050dbdb	D2Glide::Renderer::Glide::SetGlobalLight	Source/D2Glide/Src/glVertex	sourcemap	8	8	0	1.000	MATCH	3 refs unverified	27	0
-0050dbe0	0050dc23	D2Glide::Renderer::Glide::RENDERER_GLIDE_ApplyShadowLighting	Source/D2Glide/Src/glVertex	sourcemap	18	18	0	1.000	MATCH	4 refs unverified	67	0
-0050dc30	0050dc77	D2Glide::Renderer::Glide::RENDERER_GLIDE_ApplyColorLighting	Source/D2Glide/Src/glVertex	sourcemap	27	27	0	1.000	MATCH	1 refs unverified	71	0
-0050dc80	0050dc99	D2Glide::Renderer::Glide::RENDERER_GLIDE_AllocPerspectiveLUT	Source/D2Glide/Src/glPerspective	sourcemap	7	7	0	1.000	MATCH	1 refs unverified	25	0
-0050dca0	0050dcc3	D2Glide::Renderer::Glide::RENDERER_GLIDE_FreePerspectiveLUT	Source/D2Glide/Src/glPerspective	sourcemap	9	9	0	1.000	MATCH	2 refs unverified	35	0
-0050dcd0	0050dd2d	D2Glide::Renderer::Glide::RENDERER_GLIDE_BuildPerspectiveLUT	Source/D2Glide/Src/glPerspective	sourcemap	29	29	0	1.000	MATCH	2 refs unverified	93	0
-0050dd30	0050dd41	D2Glide::Renderer::Glide::RENDERER_GLIDE_IsPerspectiveEnabled	Source/D2Glide/Src/glPerspective	sourcemap	7	7	0	1.000	MATCH	1 refs unverified	17	0
+0050dbe0	0050dc23	D2Glide::Renderer::Glide::ApplyShadowLighting	Source/D2Glide/Src/glVertex	sourcemap	18	18	0	1.000	MATCH	4 refs unverified	67	0
+0050dc30	0050dc77	D2Glide::Renderer::Glide::ApplyColorLighting	Source/D2Glide/Src/glVertex	sourcemap	27	27	0	1.000	MATCH	1 refs unverified	71	0
+0050dc80	0050dc99	D2Glide::Renderer::Glide::AllocPerspectiveLUT	Source/D2Glide/Src/glPerspective	sourcemap	7	7	0	1.000	MATCH	1 refs unverified	25	0
+0050dca0	0050dcc3	D2Glide::Renderer::Glide::FreePerspectiveLUT	Source/D2Glide/Src/glPerspective	sourcemap	9	9	0	1.000	MATCH	2 refs unverified	35	0
+0050dcd0	0050dd2d	D2Glide::Renderer::Glide::BuildPerspectiveLUT	Source/D2Glide/Src/glPerspective	sourcemap	29	29	0	1.000	MATCH	2 refs unverified	93	0
+0050dd30	0050dd41	D2Glide::Renderer::Glide::IsPerspectiveEnabled	Source/D2Glide/Src/glPerspective	sourcemap	7	7	0	1.000	MATCH	1 refs unverified	17	0
 0050dd50	0050dd5d	D2Glide::Renderer::Glide::SetPerspectiveScale	Source/D2Glide/Src/glPerspective	sourcemap	3	3	0	1.000	MATCH	2 refs unverified	13	0
 0050dd60	0050de10	D2Glide::Renderer::Glide::AdjustPerspectivePosition	Source/D2Glide/Src/glPerspective	sourcemap	60	60	0	1.000	MATCH	5 refs unverified	176	0
 0050de10	0050defc	D2Glide::Renderer::Glide::PerspectiveScalePosition	Source/D2Glide/Src/glPerspective	sourcemap	76	76	0	1.000	MATCH	8 refs unverified	236	0
 0050df00	0050df0b	D2Glide::Renderer::Glide::SetDefaultPerspectiveFactor	Source/D2Glide/Src/glPerspective	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	11	0
-0050df10	0050df70	D2Glide::Renderer::Glide::GLSMACK_AllocBuffers	Source/D2Glide/Src/glSmack	sourcemap	24	24	0	1.000	MATCH	7 refs unverified	96	0
-0050df70	0050dfd7	D2Glide::Renderer::Glide::GLSMACK_FreeBuffers	Source/D2Glide/Src/glSmack	sourcemap	25	25	0	1.000	MATCH	6 refs unverified	103	0
-0050dfe0	0050e02e	D2Glide::Renderer::Glide::GLSMACK_AllocTextureMemory	Source/D2Glide/Src/glSmack	sourcemap	23	23	0	1.000	MATCH	6 refs unverified	78	0
-0050e030	0050e031	D2Glide::Renderer::Glide::GLSMACK_DestroyNoop	Source/D2Glide/Src/glSmack	sourcemap	1	1	0	1.000	MATCH		1	0
+0050df10	0050df70	D2Glide::Renderer::Glide::GlSmackAllocBuffers	Source/D2Glide/Src/glSmack	sourcemap	24	24	0	1.000	MATCH	7 refs unverified	96	0
+0050df70	0050dfd7	D2Glide::Renderer::Glide::GlSmackFreeBuffers	Source/D2Glide/Src/glSmack	sourcemap	25	25	0	1.000	MATCH	6 refs unverified	103	0
+0050dfe0	0050e02e	D2Glide::Renderer::Glide::GlSmackAllocTextureMemory	Source/D2Glide/Src/glSmack	sourcemap	23	23	0	1.000	MATCH	6 refs unverified	78	0
+0050e030	0050e031	D2Glide::Renderer::Glide::GlSmackFreeNoop	Source/D2Glide/Src/glSmack	sourcemap	1	1	0	1.000	MATCH		1	0
 0050e040	0050e062	D2Glide::Renderer::Glide::CloseSmacker	Source/D2Glide/Src/glSmack	sourcemap	13	13	0	1.000	MATCH		34	0
-0050e070	0050e325	D2Glide::Renderer::Glide::GLSMACK_ConvertPaletteToRGB565	Source/D2Glide/Src/glSmack	sourcemap	203	203	0	1.000	MATCH	3 refs unverified	693	0
-0050e330	0050e365	D2Glide::Renderer::Glide::GLSMACK_UploadTextures	Source/D2Glide/Src/glSmack	sourcemap	15	15	0	1.000	MATCH	8 refs unverified	53	0
-0050e370	0050e5cf	D2Glide::Renderer::Glide::GLSMACK_DrawSmackerQuad	Source/D2Glide/Src/glSmack	sourcemap	158	158	0	1.000	MATCH	55 refs unverified	607	0
+0050e070	0050e325	D2Glide::Renderer::Glide::GlSmackConvertPaletteToRGB565	Source/D2Glide/Src/glSmack	sourcemap	203	203	0	1.000	MATCH	3 refs unverified	693	0
+0050e330	0050e365	D2Glide::Renderer::Glide::GlSmackUploadTextures	Source/D2Glide/Src/glSmack	sourcemap	15	15	0	1.000	MATCH	8 refs unverified	53	0
+0050e370	0050e5cf	D2Glide::Renderer::Glide::sGlSmackDrawSmackerQuad	Source/D2Glide/Src/glSmack	sourcemap	158	158	0	1.000	MATCH	55 refs unverified	607	0
 0050e5d0	0050e7e4	D2Glide::Renderer::Glide::DecodeSmacker	Source/D2Glide/Src/glSmack	sourcemap	172	172	0	0.994	MATCH	9 refs unverified	525	0
 0050e7f0	0050e881	D2Glide::Renderer::Glide::PlayerSmacker	Source/D2Glide/Src/glSmack	sourcemap	48	48	0	1.000	MATCH	4 refs unverified	145	0
-0050e890	0050ea3e	D2Glide::glTextureCache::GLTEXCACHE_Initialize	Source/D2Glide/Src/glTextureCache	sourcemap	148	148	0	1.000	MATCH	1 refs unverified	430	0
-0050ea40	0050ea5d	D2Glide::glTextureCache::GLTEXCACHE_AppendNodeToTail	Source/D2Glide/Src/glTextureCache	sourcemap	11	11	0	1.000	MATCH		29	0
+0050e890	0050ea3e	D2Glide::glTextureCache::GlTexCacheInit	Source/D2Glide/Src/glTextureCache	sourcemap	148	148	0	1.000	MATCH	1 refs unverified	430	0
+0050ea40	0050ea5d	D2Glide::glTextureCache::sGlTexCacheAppendNodeToTail	Source/D2Glide/Src/glTextureCache	sourcemap	11	11	0	1.000	MATCH		29	0
 0050ea60	0050ea7d	D2Glide::glTextureCache::GLTEXCACHE_AppendNodeToFreeTail	Source/D2Glide/Src/glTextureCache	sourcemap	11	11	0	1.000	MATCH		29	0
 0050ea80	0050eaae	D2Glide::glTextureCache::GLTEXCACHE_PopActiveHead	Source/D2Glide/Src/glTextureCache	sourcemap	22	22	0	1.000	MATCH		46	0
 0050eab0	0050eade	D2Glide::glTextureCache::GLTEXCACHE_PopFreeHead	Source/D2Glide/Src/glTextureCache	sourcemap	22	22	0	1.000	MATCH		46	0
-0050eae0	0050eb59	D2Glide::glTextureCache::GLTEXCACHE_RemoveNodeByIndex	Source/D2Glide/Src/glTextureCache	sourcemap	52	52	0	1.000	MATCH		121	0
-0050eb60	0050ebdb	D2Glide::glTextureCache::GLTEXCACHE_AllocateNode	Source/D2Glide/Src/glTextureCache	sourcemap	45	45	0	0.978	MATCH	1 refs unverified	123	0
-0050ebe0	0050ec38	D2Glide::glTextureCache::GLTEXCACHE_PromoteNodeToMRU	Source/D2Glide/Src/glTextureCache	sourcemap	30	30	0	0.967	MATCH	1 refs unverified	88	0
-0050ec40	0050eca9	D2Glide::glTextureCache::GLTEXCACHE_EvictLRU	Source/D2Glide/Src/glTextureCache	sourcemap	42	42	0	1.000	MATCH		105	0
-0050ecb0	0050ed04	D2Glide::glTextureCache::GLTEXCACHE_Destroy	Source/D2Glide/Src/glTextureCache	sourcemap	30	30	0	1.000	MATCH		84	0
-0050ed10	0050ed8a	D2Glide::glTextureCache::GLTEXCACHE_EnsureCapacity	Source/D2Glide/Src/glTextureCache	sourcemap	48	48	0	1.000	MATCH		122	0
-0050ed90	0050ef37	D2Glide::glSubtileCache::GLSUBTILE_Initialize	Source/D2Glide/Src/glSubtileCache	sourcemap	149	149	0	0.993	MATCH	2 refs unverified	420	0
-0050ef40	0050ef5d	D2Glide::glSubtileCache::GLSUBTILE_AppendNodeToTail	Source/D2Glide/Src/glSubtileCache	sourcemap	11	11	0	1.000	MATCH		29	0
+0050eae0	0050eb59	D2Glide::glTextureCache::GlTexCacheRemoveNodeByIndex	Source/D2Glide/Src/glTextureCache	sourcemap	52	52	0	1.000	MATCH		121	0
+0050eb60	0050ebdb	D2Glide::glTextureCache::sGlTexCacheAllocNode	Source/D2Glide/Src/glTextureCache	sourcemap	45	45	0	0.978	MATCH	1 refs unverified	123	0
+0050ebe0	0050ec38	D2Glide::glTextureCache::GlTexCachePromoteNodeToMRU	Source/D2Glide/Src/glTextureCache	sourcemap	30	30	0	0.967	MATCH	1 refs unverified	88	0
+0050ec40	0050eca9	D2Glide::glTextureCache::GlTexCacheEvictLRU	Source/D2Glide/Src/glTextureCache	sourcemap	42	42	0	1.000	MATCH		105	0
+0050ecb0	0050ed04	D2Glide::glTextureCache::GlTexCacheDestroy	Source/D2Glide/Src/glTextureCache	sourcemap	30	30	0	1.000	MATCH		84	0
+0050ed10	0050ed8a	D2Glide::glTextureCache::GlTexCacheEnsureCapacity	Source/D2Glide/Src/glTextureCache	sourcemap	48	48	0	1.000	MATCH		122	0
+0050ed90	0050ef37	D2Glide::glSubtileCache::Init	Source/D2Glide/Src/glSubtileCache	sourcemap	149	149	0	0.993	MATCH	2 refs unverified	420	0
+0050ef40	0050ef5d	D2Glide::glSubtileCache::sAppendNodeToTail	Source/D2Glide/Src/glSubtileCache	sourcemap	11	11	0	1.000	MATCH		29	0
 0050ef60	0050ef7d	D2Glide::glSubtileCache::GLSUBTILE_AppendNodeToFreeTail	Source/D2Glide/Src/glSubtileCache	sourcemap	11	11	0	1.000	MATCH		29	0
-0050ef80	0050efae	D2Glide::glSubtileCache::GLSUBTILE_RemoveNodeFromHead	Source/D2Glide/Src/glSubtileCache	sourcemap	22	22	0	1.000	MATCH		46	0
+0050ef80	0050efae	D2Glide::glSubtileCache::RemoveNodeFromHead	Source/D2Glide/Src/glSubtileCache	sourcemap	22	22	0	1.000	MATCH		46	0
 0050efb0	0050efde	D2Glide::glSubtileCache::GLSUBTILE_PopFreeHead	Source/D2Glide/Src/glSubtileCache	sourcemap	22	22	0	1.000	MATCH		46	0
-0050efe0	0050f06a	D2Glide::glSubtileCache::GLSUBTILE_RemoveNodeByIndex	Source/D2Glide/Src/glSubtileCache	sourcemap	45	45	0	0.978	MATCH	1 refs unverified	138	0
-0050f070	0050f0eb	D2Glide::glSubtileCache::GLSUBTILE_AllocateNode	Source/D2Glide/Src/glSubtileCache	sourcemap	45	45	0	0.978	MATCH	1 refs unverified	123	0
-0050f0f0	0050f14a	D2Glide::glSubtileCache::GLSUBTILE_PromoteNodeToMRU	Source/D2Glide/Src/glSubtileCache	sourcemap	31	31	0	0.968	MATCH	1 refs unverified	90	0
+0050efe0	0050f06a	D2Glide::glSubtileCache::sRemoveNodeByIndex	Source/D2Glide/Src/glSubtileCache	sourcemap	45	45	0	0.978	MATCH	1 refs unverified	138	0
+0050f070	0050f0eb	D2Glide::glSubtileCache::sAllocNode	Source/D2Glide/Src/glSubtileCache	sourcemap	45	45	0	0.978	MATCH	1 refs unverified	123	0
+0050f0f0	0050f14a	D2Glide::glSubtileCache::PromoteNodeToMRU	Source/D2Glide/Src/glSubtileCache	sourcemap	31	31	0	0.968	MATCH	1 refs unverified	90	0
 0050f150	0050f1ab	D2Glide::glSubtileCache::GLSUBTILE_EvictLRUInline	Source/D2Glide/Src/glSubtileCache	sourcemap	36	36	0	1.000	MATCH		91	0
-0050f1b0	0050f201	D2Glide::glSubtileCache::GLSUBTILE_InvalidateByIndex	Source/D2Glide/Src/glSubtileCache	sourcemap	29	29	0	1.000	MATCH		81	0
-0050f210	0050f2a8	D2Glide::glSubtileCache::GLSUBTILE_Destroy	Source/D2Glide/Src/glSubtileCache	sourcemap	60	60	0	1.000	MATCH		152	0
-0050f2b0	0050f31e	D2Glide::glSubtileCache::GLSUBTILE_EnsureCapacity	Source/D2Glide/Src/glSubtileCache	sourcemap	44	44	0	1.000	MATCH		110	0
-0050f320	0050f4c7	D2Glide::glFloorCache::GLFLOOR_Initialize	Source/D2Glide/Src/glFloorCache	sourcemap	149	149	0	0.993	MATCH	2 refs unverified	420	0
-0050f4d0	0050f4ed	D2Glide::glFloorCache::GLFLOOR_AppendNodeToTail	Source/D2Glide/Src/glFloorCache	sourcemap	11	11	0	1.000	MATCH		29	0
+0050f1b0	0050f201	D2Glide::glSubtileCache::InvalidateByIndex	Source/D2Glide/Src/glSubtileCache	sourcemap	29	29	0	1.000	MATCH		81	0
+0050f210	0050f2a8	D2Glide::glSubtileCache::Destroy	Source/D2Glide/Src/glSubtileCache	sourcemap	60	60	0	1.000	MATCH		152	0
+0050f2b0	0050f31e	D2Glide::glSubtileCache::EnsureCapacity	Source/D2Glide/Src/glSubtileCache	sourcemap	44	44	0	1.000	MATCH		110	0
+0050f320	0050f4c7	D2Glide::glFloorCache::Init	Source/D2Glide/Src/glFloorCache	sourcemap	149	149	0	0.993	MATCH	2 refs unverified	420	0
+0050f4d0	0050f4ed	D2Glide::glFloorCache::sAppendNodeToTail	Source/D2Glide/Src/glFloorCache	sourcemap	11	11	0	1.000	MATCH		29	0
 0050f4f0	0050f50d	D2Glide::glFloorCache::GLFLOOR_AppendNodeToFreeTail	Source/D2Glide/Src/glFloorCache	sourcemap	11	11	0	1.000	MATCH		29	0
 0050f510	0050f53e	D2Glide::glFloorCache::GLFLOOR_PopActiveHead	Source/D2Glide/Src/glFloorCache	sourcemap	22	22	0	1.000	MATCH		46	0
 0050f540	0050f56e	D2Glide::glFloorCache::GLFLOOR_PopFreeHead	Source/D2Glide/Src/glFloorCache	sourcemap	22	22	0	1.000	MATCH		46	0
-0050f570	0050f5e3	D2Glide::glFloorCache::GLFLOOR_RemoveNodeByIndex	Source/D2Glide/Src/glFloorCache	sourcemap	51	51	0	1.000	MATCH		115	0
-0050f5f0	0050f66b	D2Glide::glFloorCache::GLFLOOR_AllocateNode	Source/D2Glide/Src/glFloorCache	sourcemap	45	45	0	0.978	MATCH	1 refs unverified	123	0
-0050f670	0050f6c8	D2Glide::glFloorCache::GLFLOOR_PromoteNodeToMRU	Source/D2Glide/Src/glFloorCache	sourcemap	30	30	0	0.967	MATCH	1 refs unverified	88	0
-0050f6d0	0050f74a	D2Glide::glFloorCache::GLFLOOR_EvictLRU	Source/D2Glide/Src/glFloorCache	sourcemap	44	44	0	0.977	MATCH	1 refs unverified	122	0
-0050f750	0050f7bc	D2Glide::glFloorCache::GLFLOOR_InvalidateByIndex	Source/D2Glide/Src/glFloorCache	sourcemap	35	35	0	0.971	MATCH	1 refs unverified	108	0
-0050f7c0	0050f814	D2Glide::glFloorCache::GLFLOOR_Destroy	Source/D2Glide/Src/glFloorCache	sourcemap	30	30	0	1.000	MATCH		84	0
-0050f820	0050f861	D2Glide::glFloorCache::GLFLOOR_EnsureCapacity	Source/D2Glide/Src/glFloorCache	sourcemap	22	22	0	0.955	MATCH	1 refs unverified	65	0
-0050f870	0050f8b2	D2Glide::glBlocks::GLBLOCKS_AllocBlockBuffers	Source/D2Glide/Src/glBlocks	sourcemap	16	16	0	1.000	MATCH	5 refs unverified	66	0
-0050f8c0	0050f905	D2Glide::glBlocks::GLBLOCKS_FreeBlockBuffers	Source/D2Glide/Src/glBlocks	sourcemap	17	17	0	1.000	MATCH	4 refs unverified	69	0
-0050f910	0050f97f	D2Glide::glBlocks::GLBLOCKS_DecodeRLEBlock	Source/D2Glide/Src/glBlocks	sourcemap	48	48	0	1.000	MATCH		111	0
-0050f980	0050fac3	D2Glide::glBlocks::GLBLOCKS_RenderTileSubBlocks	Source/D2Glide/Src/glBlocks	sourcemap	110	110	0	0.991	MATCH	2 refs unverified	323	0
-0050fad0	0050fbc8	D2Glide::glBlocks::GLBLOCKS_LoadFloorTileTexture	Source/D2Glide/Src/glBlocks	sourcemap	73	73	0	0.986	MATCH	15 refs unverified	248	0
-0050fbd0	0050fcaa	D2Glide::glBlocks::GLBLOCKS_LoadWallSubtileTexture	Source/D2Glide/Src/glBlocks	sourcemap	60	60	0	0.983	MATCH	15 refs unverified	218	0
-0050fcb0	0050fd0c	D2Glide::glBlocks::GLBLOCKS_ReleaseTileTextures	Source/D2Glide/Src/glBlocks	sourcemap	32	32	0	1.000	MATCH	2 refs unverified	85	0
-0050fd10	0050fded	D2Glide::glBlocks::GLBLOCKS_RenderBinkVideoFrame	Source/D2Glide/Src/glBlocks	sourcemap	71	71	0	0.986	MATCH	13 refs unverified	221	0
-0050fdf0	0051001a	D2Glide::glBlocks::GLBLOCKS_PlayBinkVideo	Source/D2Glide/Src/glBlocks	sourcemap	162	162	0	1.000	MATCH	20 refs unverified	554	0
-00510020	0051012e	D2DDraw::Renderer::DirectDraw::Initialize	Source/D2DDraw/Renderer/DirectDraw	sourcemap	80	80	0	0.988	MATCH	10 refs unverified	270	0
+0050f570	0050f5e3	D2Glide::glFloorCache::RemoveNodeByIndex	Source/D2Glide/Src/glFloorCache	sourcemap	51	51	0	1.000	MATCH		115	0
+0050f5f0	0050f66b	D2Glide::glFloorCache::sAllocNode	Source/D2Glide/Src/glFloorCache	sourcemap	45	45	0	0.978	MATCH	1 refs unverified	123	0
+0050f670	0050f6c8	D2Glide::glFloorCache::PromoteNodeToMRU	Source/D2Glide/Src/glFloorCache	sourcemap	30	30	0	0.967	MATCH	1 refs unverified	88	0
+0050f6d0	0050f74a	D2Glide::glFloorCache::EvictLRU	Source/D2Glide/Src/glFloorCache	sourcemap	44	44	0	0.977	MATCH	1 refs unverified	122	0
+0050f750	0050f7bc	D2Glide::glFloorCache::InvalidateByIndex	Source/D2Glide/Src/glFloorCache	sourcemap	35	35	0	0.971	MATCH	1 refs unverified	108	0
+0050f7c0	0050f814	D2Glide::glFloorCache::Destroy	Source/D2Glide/Src/glFloorCache	sourcemap	30	30	0	1.000	MATCH		84	0
+0050f820	0050f861	D2Glide::glFloorCache::EnsureCapacity	Source/D2Glide/Src/glFloorCache	sourcemap	22	22	0	0.955	MATCH	1 refs unverified	65	0
+0050f870	0050f8b2	D2Glide::glBlocks::AllocBlockBuffers	Source/D2Glide/Src/glBlocks	sourcemap	16	16	0	1.000	MATCH	5 refs unverified	66	0
+0050f8c0	0050f905	D2Glide::glBlocks::FreeBlockBuffers	Source/D2Glide/Src/glBlocks	sourcemap	17	17	0	1.000	MATCH	4 refs unverified	69	0
+0050f910	0050f97f	D2Glide::glBlocks::sDecodeRLEBlock	Source/D2Glide/Src/glBlocks	sourcemap	48	48	0	1.000	MATCH		111	0
+0050f980	0050fac3	D2Glide::glBlocks::DrawTileSubBlocks	Source/D2Glide/Src/glBlocks	sourcemap	110	110	0	0.991	MATCH	2 refs unverified	323	0
+0050fad0	0050fbc8	D2Glide::glBlocks::LoadFloorTileTexture	Source/D2Glide/Src/glBlocks	sourcemap	73	73	0	0.986	MATCH	15 refs unverified	248	0
+0050fbd0	0050fcaa	D2Glide::glBlocks::LoadWallSubtileTexture	Source/D2Glide/Src/glBlocks	sourcemap	60	60	0	0.983	MATCH	15 refs unverified	218	0
+0050fcb0	0050fd0c	D2Glide::glBlocks::ReleaseTileTextures	Source/D2Glide/Src/glBlocks	sourcemap	32	32	0	1.000	MATCH	2 refs unverified	85	0
+0050fd10	0050fded	D2Glide::glBlocks::DrawBinkVideoFrame	Source/D2Glide/Src/glBlocks	sourcemap	71	71	0	0.986	MATCH	13 refs unverified	221	0
+0050fdf0	0051001a	D2Glide::glBlocks::PlayBinkVideo	Source/D2Glide/Src/glBlocks	sourcemap	162	162	0	1.000	MATCH	20 refs unverified	554	0
+00510020	0051012e	D2DDraw::Renderer::DirectDraw::Init	Source/D2DDraw/Renderer/DirectDraw	sourcemap	80	80	0	0.988	MATCH	10 refs unverified	270	0
 00510130	00510131	D2DDraw::Renderer::DirectDraw::ClearCaches	Source/D2DDraw/Renderer/DirectDraw	sourcemap	1	1	0	1.000	MATCH		1	0
 00510140	00510146	D2DDraw::Renderer::DirectDraw::CheckCutScene	Source/D2DDraw/Renderer/DirectDraw	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
 00510150	00510160	D2DDraw::Renderer::DirectDraw::GetScreenSize	Source/D2DDraw/Renderer/DirectDraw	sourcemap	5	5	0	1.000	MATCH	2 refs unverified	16	0
@@ -6521,9 +6521,9 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00510380	00510383	D2DDraw::Renderer::DirectDraw::ActivateWindow	Source/D2DDraw/Renderer/DirectDraw	sourcemap	2	2	0	1.000	MATCH		3	0
 00510390	005103a4	D2DDraw::Renderer::DirectDraw::SetOption	Source/D2DDraw/Renderer/DirectDraw	sourcemap	7	7	0	0.857	MATCH	1 refs unverified	20	0
 005103b0	00511204	D2DDraw::Renderer::DirectDraw::DirectDrawErrorHandler	Source/D2DDraw/Renderer/DirectDraw	sourcemap	906	906	0	1.000	MATCH		2611	0
-00511210	005114c8	D2DDraw::Renderer::DirectDraw::InternalOpenWindow	Source/D2DDraw/Renderer/DirectDraw	sourcemap	216	216	0	0.995	MATCH	34 refs unverified	696	0
+00511210	005114c8	D2DDraw::Renderer::DirectDraw::sInternalOpenWindow	Source/D2DDraw/Renderer/DirectDraw	sourcemap	216	216	0	0.995	MATCH	34 refs unverified	696	0
 005114d0	005115d9	D2DDraw::Renderer::DirectDraw::InternalCutsceneWindow	Source/D2DDraw/Renderer/DirectDraw	sourcemap	82	82	0	0.988	MATCH	14 refs unverified	265	0
-005115e0	00511658	D2DDraw::Renderer::DirectDraw::CreateWindow	Source/D2DDraw/Renderer/DirectDraw	sourcemap	43	43	0	1.000	MATCH	6 refs unverified	120	0
+005115e0	00511658	D2DDraw::Renderer::DirectDraw::RendererCreateWindow	Source/D2DDraw/Renderer/DirectDraw	sourcemap	43	43	0	1.000	MATCH	6 refs unverified	120	0
 00511660	00511717	D2DDraw::Renderer::DirectDraw::PlayCutScene	Source/D2DDraw/Renderer/DirectDraw	sourcemap	60	60	0	0.983	MATCH	5 refs unverified	183	0
 00511720	005117ed	D2DDraw::Renderer::DirectDraw::BeginScene	Source/D2DDraw/Renderer/DirectDraw	sourcemap	63	63	0	0.984	MATCH	9 refs unverified	205	0
 005117f0	00511865	D2DDraw::Renderer::DirectDraw::EndScene1	Source/D2DDraw/Renderer/DirectDraw	sourcemap	36	36	0	0.972	MATCH	5 refs unverified	117	0
@@ -6531,16 +6531,16 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00511970	00511a7c	D2DDraw::Renderer::DirectDraw::GetBackBuffer	Source/D2DDraw/Renderer/DirectDraw	sourcemap	97	97	0	1.000	MATCH	8 refs unverified	268	0
 00511a80	00511b04	D2DDraw::Renderer::DirectDraw::InternalReleaseWindow	Source/D2DDraw/Renderer/DirectDraw	sourcemap	48	48	0	1.000	MATCH	10 refs unverified	132	0
 00511b10	00511b26	D2DDraw::Renderer::DirectDraw::BeginCutScene	Source/D2DDraw/Renderer/DirectDraw	sourcemap	6	6	0	1.000	MATCH	1 refs unverified	22	0
-00511b30	00511b60	D2DDraw::Renderer::DirectDraw::RENDERER_DDRAW_DestroyWindow	Source/D2DDraw/Renderer/DirectDraw	sourcemap	12	12	0	1.000	MATCH	3 refs unverified	48	0
+00511b30	00511b60	D2DDraw::Renderer::DirectDraw::DirectDrawDestroyWindow	Source/D2DDraw/Renderer/DirectDraw	sourcemap	12	12	0	1.000	MATCH	3 refs unverified	48	0
 00511b60	00511b80	D2DDraw::Renderer::DirectDraw::ResizeWindow	Source/D2DDraw/Renderer/DirectDraw	sourcemap	11	11	0	1.000	MATCH	1 refs unverified	32	0
 00511b80	00511c1d	D2DDraw::Renderer::DirectDraw::Release	Source/D2DDraw/Renderer/DirectDraw	sourcemap	46	46	0	1.000	MATCH	12 refs unverified	157	0
 00511c20	00511cc9	D2DDraw::Renderer::DirectDraw::EndCutScene	Source/D2DDraw/Renderer/DirectDraw	sourcemap	50	50	0	0.980	MATCH	9 refs unverified	169	0
-00511cd0	00511cd5	D2DDraw::Renderer::DirectDraw::thunk_Release	Source/D2DDraw/Renderer/DirectDraw	sourcemap	1	1	0	1.000	MATCH		5	0
+00511cd0	00511cd5	D2DDraw::Renderer::DirectDraw::ReleaseThunk	Source/D2DDraw/Renderer/DirectDraw	sourcemap	1	1	0	1.000	MATCH		5	0
 00511ce0	00511d65	D2DDraw::Renderer::DirectDraw::InitPerspective	Source/D2DDraw/Renderer/DirectDraw	sourcemap	33	33	0	1.000	MATCH	9 refs unverified	133	0
-00511d70	00511de8	D2DDraw::Renderer::DirectDraw::RENDERER_DIRECTDRAW_GetPalettePointer	Source/D2DDraw/Src/ddSprite	sourcemap	25	25	0	1.000	MATCH	7 refs unverified	90	0
-00511df0	00511e10	D2DDraw::ddSprite::RENDERER_DDRAW_SetHorizontalBounds	Source/D2DDraw/Src/ddSprite	sourcemap	7	7	0	1.000	MATCH	3 refs unverified	32	0
-00511e10	00511e73	D2DDraw::ddSprite::RENDERER_DDRAW_IsDC6OffScreen	Source/D2DDraw/Src/ddSprite	sourcemap	41	41	0	1.000	MATCH	2 refs unverified	99	0
-00511e80	00511fad	D2DDraw::ddSprite::RENDERER_DDRAW_ComputeDC6ClipRect	Source/D2DDraw/Src/ddSprite	sourcemap	111	111	0	0.991	MATCH	3 refs unverified	301	0
+00511d70	00511de8	D2DDraw::Renderer::DirectDraw::GetPalettePointer	Source/D2DDraw/Src/ddSprite	sourcemap	25	25	0	1.000	MATCH	7 refs unverified	90	0
+00511df0	00511e10	D2DDraw::ddSprite::RendererSetHorizontalBounds	Source/D2DDraw/Src/ddSprite	sourcemap	7	7	0	1.000	MATCH	3 refs unverified	32	0
+00511e10	00511e73	D2DDraw::ddSprite::sRendererIsDC6OffScreen	Source/D2DDraw/Src/ddSprite	sourcemap	41	41	0	1.000	MATCH	2 refs unverified	99	0
+00511e80	00511fad	D2DDraw::ddSprite::sRendererCalcDC6ClipRect	Source/D2DDraw/Src/ddSprite	sourcemap	111	111	0	0.991	MATCH	3 refs unverified	301	0
 00511fb0	00512098	D2DDraw::ddSprite::DrawImage	Source/D2DDraw/Src/ddSprite	sourcemap	89	89	0	1.000	MATCH	8 refs unverified	232	0
 005120a0	00512195	D2DDraw::ddSprite::DrawShiftedImage	Source/D2DDraw/Src/ddSprite	sourcemap	93	93	0	1.000	MATCH	8 refs unverified	245	0
 005121a0	0051224b	D2DDraw::ddSprite::DrawVerticalCropImage	Source/D2DDraw/Src/ddSprite	sourcemap	67	67	0	1.000	MATCH	6 refs unverified	171	0
@@ -6549,17 +6549,17 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 005123a0	005123a3	D2DDraw::ddSprite::DrawImageFast	Source/D2DDraw/Src/ddSprite	sourcemap	1	1	0	1.000	MATCH		3	0
 005123b0	0051240c	D2DDraw::ddSprite::DebugFillBackBuffer	Source/D2DDraw/Src/ddSprite	sourcemap	31	31	0	0.968	MATCH	4 refs unverified	92	0
 00512410	0051242c	D2DDraw::ddSprite::DrawPerspectiveImage	Source/D2DDraw/Src/ddSprite	sourcemap	13	13	0	1.000	MATCH		28	0
-00512430	005125aa	D2DDraw::Renderer::DirectDraw::D2ddDebugFont_Alloc	Source/D2DDraw/Src/ddDebugFont	sourcemap	133	133	0	1.000	MATCH	7 refs unverified	378	0
-005125b0	005125d3	D2DDraw::Renderer::DirectDraw::D2ddDebugFont_Free	Source/D2DDraw/Src/ddDebugFont	sourcemap	9	9	0	1.000	MATCH	2 refs unverified	35	0
-005125e0	00512679	D2DDraw::Renderer::DirectDraw::RENDERER_DDRAW_DrawDebugFontChar	Source/D2DDraw/Src/ddDebugFont	sourcemap	52	52	0	1.000	MATCH	8 refs unverified	150	0
+00512430	005125aa	D2DDraw::Renderer::DirectDraw::D2ddDebugFontAlloc	Source/D2DDraw/Src/ddDebugFont	sourcemap	133	133	0	1.000	MATCH	7 refs unverified	378	0
+005125b0	005125d3	D2DDraw::Renderer::DirectDraw::D2ddDebugFontFree	Source/D2DDraw/Src/ddDebugFont	sourcemap	9	9	0	1.000	MATCH	2 refs unverified	35	0
+005125e0	00512679	D2DDraw::Renderer::DirectDraw::sDrawDebugFontChar	Source/D2DDraw/Src/ddDebugFont	sourcemap	52	52	0	1.000	MATCH	8 refs unverified	150	0
 00512680	005126e3	D2DDraw::Renderer::DirectDraw::DrawString	Source/D2DDraw/Src/ddDebugFont	sourcemap	38	38	0	1.000	MATCH		99	0
 005126f0	005126f3	D2DDraw::Renderer::DirectDraw::DrawLight	Source/D2DDraw/Src/ddDebugFont	sourcemap	1	1	0	1.000	MATCH		3	0
-00512700	00512709	D2DDraw::Renderer::DirectDraw::RENDERER_DDRAW_AreBlendedShadowsEnabled	Source/D2DDraw/Src/ddDebugFont	sourcemap	3	3	0	1.000	MATCH	1 refs unverified	9	0
+00512700	00512709	D2DDraw::Renderer::DirectDraw::AreBlendedShadowsEnabled	Source/D2DDraw/Src/ddDebugFont	sourcemap	3	3	0	1.000	MATCH	1 refs unverified	9	0
 00512710	005128a8	D2DDraw::Renderer::DirectDraw::DrawSolidRectEx	Source/D2DDraw/Src/ddDebugFont	sourcemap	154	154	0	0.994	MATCH	8 refs unverified	405	0
 005128b0	005128f3	D2DDraw::Renderer::DirectDraw::DrawSolidRectAlpha	Source/D2DDraw/Src/ddDebugFont	sourcemap	28	28	0	1.000	MATCH		67	0
-00512900	0051292f	D2DDraw::Renderer::DirectDraw::RENDERER_DDRAW_DrawPixel	Source/D2DDraw/Src/ddDebugFont	sourcemap	17	17	0	1.000	MATCH	3 refs unverified	47	0
+00512900	0051292f	D2DDraw::Renderer::DirectDraw::DrawPixel	Source/D2DDraw/Src/ddDebugFont	sourcemap	17	17	0	1.000	MATCH	3 refs unverified	47	0
 00512930	00512a49	D2DDraw::Renderer::DirectDraw::DrawLine	Source/D2DDraw/Src/ddDebugFont	sourcemap	103	103	0	1.000	MATCH	9 refs unverified	281	0
-00512a50	00512c1f	D2DDraw::Renderer::DirectDraw::RENDERER_DDRAW_DrawLine	Source/D2DDraw/Src/ddDebugFont	sourcemap	153	153	0	1.000	MATCH	5 refs unverified	460	0
+00512a50	00512c1f	D2DDraw::Renderer::DirectDraw::DrawLine2	Source/D2DDraw/Src/ddDebugFont	sourcemap	153	153	0	1.000	MATCH	5 refs unverified	460	0
 00512c20	00512cd3	D2DDraw::Renderer::DirectDraw::DrawRect	Source/D2DDraw/Src/ddDebugFont	sourcemap	69	69	0	0.986	MATCH	1 refs unverified	179	0
 00512ce0	00512d83	D2DDraw::Renderer::DirectDraw::DrawRectEx	Source/D2DDraw/Src/ddDebugFont	sourcemap	62	62	0	0.984	MATCH	1 refs unverified	163	0
 00512d90	00512e78	D2DDraw::Renderer::DirectDraw::DrawSolidRect	Source/D2DDraw/Src/ddDebugFont	sourcemap	81	81	0	0.988	MATCH	8 refs unverified	232	0
@@ -6570,26 +6570,26 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 005131b0	005132b6	D2DDraw::Renderer::DirectDraw::DrawWallTile	Source/D2DDraw/Renderer/DirectDraw	sourcemap	97	97	0	1.000	MATCH	3 refs unverified	262	0
 005132c0	00513325	D2DDraw::Renderer::DirectDraw::DrawGroundTile	Source/D2DDraw/Renderer/DirectDraw	sourcemap	44	44	0	1.000	MATCH	3 refs unverified	101	0
 00513330	00513373	D2DDraw::Renderer::DirectDraw::CloseSmacker	Source/D2DDraw/Renderer/DirectDraw	sourcemap	20	20	0	1.000	MATCH	2 refs unverified	67	0
-00513380	005133f1	D2DDraw::Renderer::DirectDraw::RENDERER_DDRAW_BlitSmackerFrame	Source/D2DDraw/Renderer/DirectDraw	sourcemap	45	45	0	1.000	MATCH	5 refs unverified	113	0
+00513380	005133f1	D2DDraw::Renderer::DirectDraw::sBlitSmackerFrame	Source/D2DDraw/Renderer/DirectDraw	sourcemap	45	45	0	1.000	MATCH	5 refs unverified	113	0
 00513400	005135eb	D2DDraw::Renderer::DirectDraw::DecodeSmacker	Source/D2DDraw/Renderer/DirectDraw	sourcemap	160	160	0	1.000	MATCH	8 refs unverified	478	0
 005135f0	005136e6	D2DDraw::Renderer::DirectDraw::PlayerSmacker	Source/D2DDraw/Renderer/DirectDraw	sourcemap	78	78	0	1.000	MATCH	7 refs unverified	246	0
-005136f0	005137de	D2DDraw::Renderer::DirectDraw::BINK_RenderVideoFrame	Source/D2DDraw/Renderer/DirectDraw	sourcemap	77	77	0	0.987	MATCH	13 refs unverified	238	0
-005137e0	00513a1d	D2DDraw::Renderer::DirectDraw::BINK_PlayVideoFile	Source/D2DDraw/Renderer/DirectDraw	sourcemap	165	165	0	1.000	MATCH	23 refs unverified	573	0
+005136f0	005137de	D2DDraw::Renderer::DirectDraw::BinkDrawVideoFrame	Source/D2DDraw/Renderer/DirectDraw	sourcemap	77	77	0	0.987	MATCH	13 refs unverified	238	0
+005137e0	00513a1d	D2DDraw::Renderer::DirectDraw::BinkPlayVideoFile	Source/D2DDraw/Renderer/DirectDraw	sourcemap	165	165	0	1.000	MATCH	23 refs unverified	573	0
 00513a20	00513ad4	D2Sound::SOUND_DetectLegacySoundDrivers	Source/D2Sound/D2SoundRoot	sourcemap	55	55	0	1.000	MATCH	7 refs unverified	180	0
 00513ae0	00513ae6	D2Sound::SOUND_GetLanguageCode	Source/D2Sound/D2SoundRoot	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
 00513af0	00513b42	D2Sound::Sound::SOUND_ReleaseEAXInterfaces	Source/D2Sound/Sound	sourcemap	25	25	0	1.000	MATCH	6 refs unverified	82	0
 00513b50	00513b56	D2Sound::SOUND_GetDirectSoundDevice	Source/D2Sound/D2SoundRoot	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
 00513b60	00513b66	D2Sound::SOUND_GetPrimaryBufferModeFlag	Source/D2Sound/D2SoundRoot	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
 00513b70	00513b76	D2Sound::SOUND_GetSound3DFlag	Source/D2Sound/D2SoundRoot	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
-00513b80	00513b83	D2DDraw::Renderer::DirectDraw::ActivateWindow_Unref_00513b80	Source/D2DDraw/Renderer/DirectDraw	sourcemap	2	2	0	1.000	MATCH		3	0
+00513b80	00513b83	D2DDraw::Renderer::DirectDraw::ActivateWindow2	Source/D2DDraw/Renderer/DirectDraw	sourcemap	2	2	0	1.000	MATCH		3	0
 00513b90	00513b96	D2Sound::SOUND_GetSoundQualityFlag	Source/D2Sound/D2SoundRoot	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
 00513ba0	00513ba6	D2Sound::SOUND_GetEAXEnabledFlag	Source/D2Sound/D2SoundRoot	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
 00513bb0	00513bb6	D2Sound::SOUND_GetHardwareAccelerationFlag	Source/D2Sound/D2SoundRoot	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
 00513bc0	00513c47	D2Sound::SOUND_ToggleEAXEnvironmentPreset	Source/D2Sound/D2SoundRoot	sourcemap	54	54	0	1.000	MATCH	6 refs unverified	135	0
 00513c50	00513ec7	D2Sound::Sound::SOUND_ApplyEAXEnvironment	Source/D2Sound/Sound	sourcemap	241	241	0	1.000	MATCH	41 refs unverified	631	0
 00513ed0	00514033	D2Sound::SOUND_GetDirectSoundErrorString	Source/D2Sound/D2SoundRoot	sourcemap	69	69	0	1.000	MATCH		238	0
-00514040	00514041	D2DDraw::Renderer::DirectDraw::SetDefaultPerspectiveFactor_Unref_00514040	Source/D2DDraw/Renderer/DirectDraw	sourcemap	1	1	0	1.000	MATCH		1	0
-00514050	00514051	D2DDraw::Renderer::DirectDraw::SetDefaultPerspectiveFactor_Unref_00514050	Source/D2DDraw/Renderer/DirectDraw	sourcemap	1	1	0	1.000	MATCH		1	0
+00514040	00514041	D2DDraw::Renderer::DirectDraw::SetDefaultPerspectiveFactor2	Source/D2DDraw/Renderer/DirectDraw	sourcemap	1	1	0	1.000	MATCH		1	0
+00514050	00514051	D2DDraw::Renderer::DirectDraw::SetDefaultPerspectiveFactor3	Source/D2DDraw/Renderer/DirectDraw	sourcemap	1	1	0	1.000	MATCH		1	0
 00514060	005140c8	D2Sound::Sound::SOUND_ShutdownDirectSound	Source/D2Sound/Sound	sourcemap	31	31	0	1.000	MATCH	8 refs unverified	104	0
 005140d0	00514523	D2Sound::Sound::SOUND_InitDirectSound	Source/D2Sound/Sound	sourcemap	347	347	0	0.997	MATCH	52 refs unverified	1107	0
 00514530	0051470a	D2Sound::Sound::SOUND_Initialize	Source/D2Sound/Sound	sourcemap	131	131	0	0.992	MATCH	19 refs unverified	474	0
@@ -13107,11 +13107,11 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00645fb0	00645fec	D2Common::Skills::SKILLS_CheckSkillFlagBit1	Source/D2Common/Skills/Skills	sourcemap	19	19	0	1.000	MATCH	2 refs unverified	60	0
 00645ff0	00645ff5	D2Client::UI::ListBox::ListBoxImplementation::OnRightArrow_Unref_00645ff0	Source/D2Client/UI/ListBox/ListBoxImplementation	sourcemap	2	2	0	1.000	MATCH		5	0
 00646000	00646005	D2Client::UI::ListBox::ListBoxImplementation::OnRightArrow_Unref_00646000	Source/D2Client/UI/ListBox/ListBoxImplementation	sourcemap	2	2	0	1.000	MATCH		5	0
-00646010	00646013	D2Gdi::Renderer::Windowed::AdjustPerspectivePosition_Unref_00646010	Source/D2Gdi/Renderer/Windowed	sourcemap	1	1	0	1.000	MATCH		3	0
+00646010	00646013	D2Gdi::Renderer::Windowed::AdjustPerspectivePosition2	Source/D2Gdi/Renderer/Windowed	sourcemap	1	1	0	1.000	MATCH		3	0
 00646020	006460b0	D2Common::Skills::STATES_RemoveDisguiseStates	Source/D2Common/Skills/Skills	sourcemap	55	55	0	1.000	MATCH	2 refs unverified	141	0
 006460b0	006460b3	D2Common::Skills::Unreferenced_006460b0	Source/D2Common/Skills/Skills	sourcemap	1	1	0	1.000	MATCH		3	0
 006460c0	006460c3	D2Common::INVENTORY::Inventory::NullSub_Unref_006460c0	Source/D2Common/Inventory/Inventory	sourcemap	1	1	0	1.000	MATCH		3	0
-006460d0	006460d3	D2Gdi::Renderer::Windowed::AdjustPerspectivePosition_Unref_006460d0	Source/D2Gdi/Renderer/Windowed	sourcemap	1	1	0	1.000	MATCH		3	0
+006460d0	006460d3	D2Gdi::Renderer::Windowed::AdjustPerspectivePosition3	Source/D2Gdi/Renderer/Windowed	sourcemap	1	1	0	1.000	MATCH		3	0
 006460e0	006460e3	D2Common::INVENTORY::Inventory::NullSub_Unref_006460e0	Source/D2Common/Inventory/Inventory	sourcemap	1	1	0	1.000	MATCH		3	0
 006460f0	0064613c	D2Common::Skills::SKILLS_GetClassSkillByIndex	Source/D2Common/Skills/Skills	sourcemap	28	28	0	1.000	MATCH	1 refs unverified	76	0
 00646140	00646164	D2Common::Skills::AmountOfSkillsByClassId	Source/D2Common/Skills/Skills	sourcemap	13	13	0	1.000	MATCH	1 refs unverified	36	0
@@ -14935,7 +14935,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 006b1a90	006b1af5	ATL::CRegKey::Create	Source/D2Direct3D/Renderer/Direct3D	exact	43	43	0	1.000	MATCH		101	0
 006b1b00	006b1b1e	ATL::CRegKey::SetDWORDValue	Source/D2Direct3D/Renderer/Direct3D	exact	14	14	0	1.000	MATCH		30	0
 006b1b20	006b1b5d	ATL::CRegKey::SetStringValue	Source/D2Direct3D/Renderer/Direct3D	exact	27	27	0	1.000	MATCH		61	0
-006b1b60	006b1bc0	D2Direct3D::Renderer::D3D_EnumTextureFormatsCallback	Source/D2Direct3D/Renderer/Direct3D	sourcemap	29	29	0	0.966	MATCH	7 refs unverified	96	0
+006b1b60	006b1bc0	D2Direct3D::Renderer::D3DEnumTextureFormatsCallback	Source/D2Direct3D/Renderer/Direct3D	sourcemap	29	29	0	0.966	MATCH	7 refs unverified	96	0
 006b1bc0	006b1bfc	D2Direct3D::Renderer::ClearCaches	Source/D2Direct3D/Renderer/Direct3D	sourcemap	15	15	0	1.000	MATCH	5 refs unverified	60	0
 006b1c00	006b1c06	D2Direct3D::Renderer::CheckCutScene	Source/D2Direct3D/Renderer/Direct3D	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
 006b1c10	006b1c17	D2Direct3D::Renderer::UpdateScaleFactor	Source/D2Direct3D/Renderer/Direct3D	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	7	0
@@ -14943,77 +14943,77 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 006b1c30	006b1c5f	D2Direct3D::Renderer::EndScene2	Source/D2Direct3D/Renderer/Direct3D	sourcemap	18	18	0	1.000	MATCH	2 refs unverified	47	0
 006b1c60	006b1c70	D2Direct3D::Renderer::GetScreenSize	Source/D2Direct3D/Renderer/Direct3D	sourcemap	5	5	0	1.000	MATCH	2 refs unverified	16	0
 006b1c70	006b1d48	D2Direct3D::Renderer::SetPalette	Source/D2Direct3D/Renderer/Direct3D	sourcemap	73	73	0	1.000	MATCH	3 refs unverified	208	0
-006b1d50	006b1d58	D2Direct3D::Renderer::PALETTE_GetColorByIndex	Source/D2Direct3D/Renderer/Direct3D	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	8	0
+006b1d50	006b1d58	D2Direct3D::Renderer::PaletteGetColorByIndex	Source/D2Direct3D/Renderer/Direct3D	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	8	0
 006b1d60	006b1d7d	D2Direct3D::Renderer::SetPaletteTable	Source/D2Direct3D/Renderer/Direct3D	sourcemap	10	10	0	1.000	MATCH	3 refs unverified	29	0
 006b1d80	006b1db4	D2Client::Renderer::RENDERER_D3D_CopyPixelsWithStride	Source/D2Client/Renderer/Direct3D	sourcemap	26	26	0	1.000	MATCH	1 refs unverified	52	0
-006b1dc0	006b1e23	D2Direct3D::Renderer::RENDERER_D3D_ConvertPalettedTo16Bit	Source/D2Direct3D/Renderer/Direct3D	sourcemap	41	41	0	1.000	MATCH	1 refs unverified	96	0
-006b1e30	006b1e91	D2Direct3D::Renderer::RENDERER_D3D_ConvertPalettedTo32Bit	Source/D2Direct3D/Renderer/Direct3D	sourcemap	42	42	0	1.000	MATCH	1 refs unverified	97	0
-006b1ea0	006b1f31	D2Direct3D::Renderer::RENDERER_D3D_SetBlendMode	Source/D2Direct3D/Renderer/Direct3D	sourcemap	56	56	0	1.000	MATCH	7 refs unverified	145	0
+006b1dc0	006b1e23	D2Direct3D::Renderer::ConvertPalettedTo16Bit	Source/D2Direct3D/Renderer/Direct3D	sourcemap	41	41	0	1.000	MATCH	1 refs unverified	96	0
+006b1e30	006b1e91	D2Direct3D::Renderer::ConvertPalettedTo32Bit	Source/D2Direct3D/Renderer/Direct3D	sourcemap	42	42	0	1.000	MATCH	1 refs unverified	97	0
+006b1ea0	006b1f31	D2Direct3D::Renderer::SetBlendMode2	Source/D2Direct3D/Renderer/Direct3D	sourcemap	56	56	0	1.000	MATCH	7 refs unverified	145	0
 006b1f40	006b2024	D2Direct3D::Renderer::SetBlendMode	Source/D2Direct3D/Renderer/Direct3D	sourcemap	83	83	0	1.000	MATCH	11 refs unverified	212	0
-006b2030	006b209a	D2Direct3D::Renderer::RENDERER_D3D_SetTextureFilterMode	Source/D2Direct3D/Renderer/Direct3D	sourcemap	41	41	0	1.000	MATCH	5 refs unverified	106	0
+006b2030	006b209a	D2Direct3D::Renderer::SetTextureFilterMode	Source/D2Direct3D/Renderer/Direct3D	sourcemap	41	41	0	1.000	MATCH	5 refs unverified	106	0
 006b20a0	006b20a6	D2Direct3D::Renderer::GetRenderStatistics	Source/D2Direct3D/Renderer/Direct3D	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
 006b20b0	006b20b3	D2Direct3D::Renderer::ActivateWindow	Source/D2Direct3D/Renderer/Direct3D	sourcemap	2	2	0	1.000	MATCH		3	0
 006b20c0	006b20d4	D2Direct3D::Renderer::SetOption	Source/D2Direct3D/Renderer/Direct3D	sourcemap	7	7	0	0.857	MATCH	1 refs unverified	20	0
-006b20e0	006b2f1c	D2Direct3D::Renderer::DIRECTD3D_LogError	Source/D2Direct3D/Renderer/Direct3D	sourcemap	902	902	0	1.000	MATCH		2587	0
-006b2f20	006b2f26	D2Direct3D::Renderer::DIRECT3D_GetPerspectiveMode	Source/D2Direct3D/Renderer/Direct3D	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
-006b2f30	006b2f37	D2Direct3D::Renderer::DIRECT3D_SetPerspectiveMode	Source/D2Direct3D/Renderer/Direct3D	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	7	0
+006b20e0	006b2f1c	D2Direct3D::Renderer::DirectD3DLogError	Source/D2Direct3D/Renderer/Direct3D	sourcemap	902	902	0	1.000	MATCH		2587	0
+006b2f20	006b2f26	D2Direct3D::Renderer::GetPerspectiveMode	Source/D2Direct3D/Renderer/Direct3D	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
+006b2f30	006b2f37	D2Direct3D::Renderer::SetPerspectiveMode	Source/D2Direct3D/Renderer/Direct3D	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	7	0
 006b2f40	006b2f58	D2Client::Renderer::RENDERER_D3D_CloseRegistryKey	Source/D2Client/Renderer/Direct3D	sourcemap	10	10	0	1.000	MATCH		24	0
-006b2f60	006b3075	D2Direct3D::Renderer::RENDERER_D3D_SaveDeviceConfigToRegistry	Source/D2Direct3D/Renderer/Direct3D	sourcemap	95	95	0	1.000	MATCH	3 refs unverified	277	0
-006b3080	006b32ab	D2Direct3D::Renderer::RENDERER_D3D_AllocateTextureCaches	Source/D2Direct3D/Renderer/Direct3D	sourcemap	155	155	0	0.987	MATCH	35 refs unverified	555	0
-006b32b0	006b3315	D2Direct3D::Renderer::RENDERER_D3D_FreeTextureCaches	Source/D2Direct3D/Renderer/Direct3D	sourcemap	21	21	0	1.000	MATCH	6 refs unverified	101	0
-006b3320	006b3400	D2Direct3D::Renderer::RENDERER_D3D_ReleaseDevice	Source/D2Direct3D/Renderer/Direct3D	sourcemap	73	73	0	1.000	MATCH	17 refs unverified	224	0
-006b3400	006b3415	D2Direct3D::Renderer::RENDERER_D3D_DestroyWindow	Source/D2Direct3D/Renderer/Direct3D	sourcemap	4	4	0	1.000	MATCH	1 refs unverified	21	0
-006b3420	006b352c	D2Direct3D::Renderer::RENDERER_D3D_InitializeCutsceneMode	Source/D2Direct3D/Renderer/Direct3D	sourcemap	74	74	0	0.986	MATCH	12 refs unverified	268	0
+006b2f60	006b3075	D2Direct3D::Renderer::SaveDeviceConfigToRegistry	Source/D2Direct3D/Renderer/Direct3D	sourcemap	95	95	0	1.000	MATCH	3 refs unverified	277	0
+006b3080	006b32ab	D2Direct3D::Renderer::AllocTextureCaches	Source/D2Direct3D/Renderer/Direct3D	sourcemap	155	155	0	0.987	MATCH	35 refs unverified	555	0
+006b32b0	006b3315	D2Direct3D::Renderer::FreeTextureCaches	Source/D2Direct3D/Renderer/Direct3D	sourcemap	21	21	0	1.000	MATCH	6 refs unverified	101	0
+006b3320	006b3400	D2Direct3D::Renderer::ReleaseDevice	Source/D2Direct3D/Renderer/Direct3D	sourcemap	73	73	0	1.000	MATCH	17 refs unverified	224	0
+006b3400	006b3415	D2Direct3D::Renderer::RendererDestroyWindow	Source/D2Direct3D/Renderer/Direct3D	sourcemap	4	4	0	1.000	MATCH	1 refs unverified	21	0
+006b3420	006b352c	D2Direct3D::Renderer::InitCutsceneMode	Source/D2Direct3D/Renderer/Direct3D	sourcemap	74	74	0	0.986	MATCH	12 refs unverified	268	0
 006b3530	006b3561	D2Direct3D::Renderer::BeginCutScene	Source/D2Direct3D/Renderer/Direct3D	sourcemap	13	13	0	1.000	MATCH	4 refs unverified	49	0
 006b3570	006b3601	D2Direct3D::Renderer::SetGamma	Source/D2Direct3D/Renderer/Direct3D	sourcemap	44	44	0	0.977	MATCH	4 refs unverified	145	0
 006b3610	006b372f	D2Direct3D::Renderer::GetBackBuffer	Source/D2Direct3D/Renderer/Direct3D	sourcemap	104	104	0	1.000	MATCH	6 refs unverified	287	0
-006b3730	006b37f5	D2Direct3D::Renderer::RENDERER_D3D_CreateSystemMemoryTexture	Source/D2Direct3D/Renderer/Direct3D	sourcemap	78	78	0	0.987	MATCH	3 refs unverified	197	0
-006b3800	006b389f	D2Direct3D::Renderer::RENDERER_D3D_ClearBackbuffer	Source/D2Direct3D/Renderer/Direct3D	sourcemap	65	65	0	1.000	MATCH	3 refs unverified	159	0
-006b38a0	006b39ab	D2Direct3D::Renderer::RENDERER_D3D_CopySurfacePixels	Source/D2Direct3D/Renderer/Direct3D	sourcemap	95	95	0	1.000	MATCH	1 refs unverified	267	0
-006b39b0	006b3fc4	D2Direct3D::Renderer::RENDERER_DIRECT3D_ErrorLog	Source/D2Direct3D/Renderer/Direct3D	sourcemap	448	448	0	1.000	MATCH		1251	0
-006b3fd0	006b42eb	D2Direct3D::Renderer::RENDERER_D3D_EnumDisplayModeCallback	Source/D2Direct3D/Renderer/Direct3D	sourcemap	257	257	0	1.000	MATCH	17 refs unverified	795	0
+006b3730	006b37f5	D2Direct3D::Renderer::CreateSystemMemoryTexture	Source/D2Direct3D/Renderer/Direct3D	sourcemap	78	78	0	0.987	MATCH	3 refs unverified	197	0
+006b3800	006b389f	D2Direct3D::Renderer::ClearBackbuffer	Source/D2Direct3D/Renderer/Direct3D	sourcemap	65	65	0	1.000	MATCH	3 refs unverified	159	0
+006b38a0	006b39ab	D2Direct3D::Renderer::CopySurfacePixels	Source/D2Direct3D/Renderer/Direct3D	sourcemap	95	95	0	1.000	MATCH	1 refs unverified	267	0
+006b39b0	006b3fc4	D2Direct3D::Renderer::ErrorLog	Source/D2Direct3D/Renderer/Direct3D	sourcemap	448	448	0	1.000	MATCH		1251	0
+006b3fd0	006b42eb	D2Direct3D::Renderer::EnumDisplayModeCallback	Source/D2Direct3D/Renderer/Direct3D	sourcemap	257	257	0	1.000	MATCH	17 refs unverified	795	0
 006b42f0	006b4c86	D2Direct3D::Renderer::Direct3DCallBack	Source/D2Direct3D/Renderer/Direct3D	sourcemap	721	721	0	0.999	MATCH	77 refs unverified	2454	0
 006b4c90	006b4e76	D2Direct3D::Renderer::BootDirect3d	Source/D2Direct3D/Renderer/Direct3D	sourcemap	144	144	0	0.972	MATCH	11 refs unverified	479	0
-006b4e80	006b4fc6	D2Direct3D::Renderer::Initialize	Source/D2Direct3D/Renderer/Direct3D	sourcemap	101	101	0	0.990	MATCH	12 refs unverified	326	0
-006b4fd0	006b551f	D2Direct3D::Renderer::RENDERER_D3D_InitializeDevice	Source/D2Direct3D/Src/d3dCore	sourcemap	445	445	0	0.998	MATCH	73 refs unverified	1359	0
-006b5520	006b554a	D2Direct3D::Renderer::Unreferenced_006b5520	Source/D2Direct3D/Src/d3dCore	sourcemap	17	17	0	1.000	MATCH	2 refs unverified	42	0
+006b4e80	006b4fc6	D2Direct3D::Renderer::Init	Source/D2Direct3D/Renderer/Direct3D	sourcemap	101	101	0	0.990	MATCH	12 refs unverified	326	0
+006b4fd0	006b551f	D2Direct3D::Renderer::InitDevice	Source/D2Direct3D/Src/d3dCore	sourcemap	445	445	0	0.998	MATCH	73 refs unverified	1359	0
+006b5520	006b554a	D2Direct3D::Renderer::ClearAndFlip	Source/D2Direct3D/Src/d3dCore	sourcemap	17	17	0	1.000	MATCH	2 refs unverified	42	0
 006b5550	006b55d2	D2Direct3D::Renderer::Release	Source/D2Direct3D/Src/d3dCore	sourcemap	38	38	0	1.000	MATCH	10 refs unverified	130	0
-006b55e0	006b562d	D2Direct3D::Renderer::CreateWindow	Source/D2Direct3D/Src/d3dCore	sourcemap	29	29	0	1.000	MATCH	3 refs unverified	77	0
+006b55e0	006b562d	D2Direct3D::Renderer::RendererCreateWindow	Source/D2Direct3D/Src/d3dCore	sourcemap	29	29	0	1.000	MATCH	3 refs unverified	77	0
 006b5630	006b56be	D2Direct3D::Renderer::EndCutScene	Source/D2Direct3D/Src/d3dCore	sourcemap	42	42	0	0.976	MATCH	7 refs unverified	142	0
 006b56c0	006b571e	D2Direct3D::Renderer::PlayCutScene	Source/D2Direct3D/Src/d3dCore	sourcemap	32	32	0	1.000	MATCH	5 refs unverified	94	0
 006b5720	006b57c1	D2Direct3D::Renderer::BeginScene	Source/D2Direct3D/Src/d3dCore	sourcemap	44	44	0	0.977	MATCH	7 refs unverified	161	0
 006b57d0	006b5822	D2Direct3D::Renderer::EndScene1	Source/D2Direct3D/Src/d3dCore	sourcemap	25	25	0	0.960	MATCH	3 refs unverified	82	0
 006b5830	006b5894	D2Direct3D::Renderer::ResizeWindow	Source/D2Direct3D/Src/d3dCore	sourcemap	38	38	0	1.000	MATCH	4 refs unverified	100	0
-006b58a0	006b5982	D2Direct3D::Renderer::RENDERER_D3D_CreateSurfaceWithTexture	Source/D2Direct3D/Src/d3dCore	sourcemap	86	86	0	0.988	MATCH	4 refs unverified	226	0
-006b5990	006b5995	D2Direct3D::Renderer::thunk_Release	Source/D2Direct3D/Src/d3dCore	sourcemap	1	1	0	1.000	MATCH		5	0
+006b58a0	006b5982	D2Direct3D::Renderer::CreateSurfaceWithTexture	Source/D2Direct3D/Src/d3dCore	sourcemap	86	86	0	0.988	MATCH	4 refs unverified	226	0
+006b5990	006b5995	D2Direct3D::Renderer::ReleaseThunk	Source/D2Direct3D/Src/d3dCore	sourcemap	1	1	0	1.000	MATCH		5	0
 006b59a0	006b5b03	D2Direct3D::Renderer::InitPerspective	Source/D2Direct3D/Src/d3dCore	sourcemap	108	108	0	0.991	MATCH	16 refs unverified	355	0
-006b5b10	006b5bab	D2Direct3D::Renderer::RENDERER_D3D_ReleaseTexturePools	Source/D2Direct3D/Src/d3dSprite	sourcemap	51	51	0	1.000	MATCH	10 refs unverified	155	0
-006b5bb0	006b5c7c	D2Direct3D::Renderer::D3D_PixelDataFreeCallback_ClearCacheNodes	Source/D2Direct3D/Src/d3dSprite	sourcemap	61	61	0	1.000	MATCH	5 refs unverified	204	0
-006b5c80	006b5cec	D2Direct3D::Renderer::RENDERER_D3D_ExtractSpriteInfo	Source/D2Direct3D/Src/d3dSprite	sourcemap	40	40	0	1.000	MATCH		108	0
-006b5cf0	006b5d3e	D2Direct3D::Renderer::RENDERER_D3D_CalculateTextureSize	Source/D2Direct3D/Src/d3dSprite	sourcemap	28	28	0	1.000	MATCH		78	0
-006b5d40	006b61a0	D2Direct3D::Renderer::RENDERER_DIRECT3D_UploadTextureToCache	Source/D2Direct3D/Src/d3dSprite	sourcemap	362	362	0	0.997	MATCH	13 refs unverified	1100	0
-006b61a0	006b63e2	D2Direct3D::Renderer::RENDERER_D3D_DrawShadowQuad	Source/D2Direct3D/Src/d3dSprite	sourcemap	201	201	0	1.000	MATCH	14 refs unverified	578	0
-006b63f0	006b667a	D2Direct3D::Renderer::RENDERER_DIRECT3D_DrawPalettedQuad	Source/D2Direct3D/Src/d3dSprite	sourcemap	222	222	0	1.000	MATCH	15 refs unverified	650	0
+006b5b10	006b5bab	D2Direct3D::Renderer::ReleaseTexturePools	Source/D2Direct3D/Src/d3dSprite	sourcemap	51	51	0	1.000	MATCH	10 refs unverified	155	0
+006b5bb0	006b5c7c	D2Direct3D::Renderer::D3DPixelDataFreeCallbackClearCacheNodes	Source/D2Direct3D/Src/d3dSprite	sourcemap	61	61	0	1.000	MATCH	5 refs unverified	204	0
+006b5c80	006b5cec	D2Direct3D::Renderer::ExtractSpriteInfo	Source/D2Direct3D/Src/d3dSprite	sourcemap	40	40	0	1.000	MATCH		108	0
+006b5cf0	006b5d3e	D2Direct3D::Renderer::CalcTextureSize	Source/D2Direct3D/Src/d3dSprite	sourcemap	28	28	0	1.000	MATCH		78	0
+006b5d40	006b61a0	D2Direct3D::Renderer::UploadTextureToCache	Source/D2Direct3D/Src/d3dSprite	sourcemap	362	362	0	0.997	MATCH	13 refs unverified	1100	0
+006b61a0	006b63e2	D2Direct3D::Renderer::DrawShadowQuad	Source/D2Direct3D/Src/d3dSprite	sourcemap	201	201	0	1.000	MATCH	14 refs unverified	578	0
+006b63f0	006b667a	D2Direct3D::Renderer::DrawPalettedQuad	Source/D2Direct3D/Src/d3dSprite	sourcemap	222	222	0	1.000	MATCH	15 refs unverified	650	0
 006b6680	006b66f8	D2Direct3D::Renderer::SetDrawModeAndGetAlpha	Source/D2Direct3D/Src/d3dSprite	sourcemap	39	39	0	1.000	MATCH		99	0
 006b6700	006b672d	D2Direct3D::Renderer::RENDERER_D3D_IsSpriteOffscreen	Source/D2Direct3D/Src/d3dSprite	sourcemap	17	17	0	1.000	MATCH	2 refs unverified	45	0
 006b6730	006b6b40	D2Direct3D::Renderer::DrawPerspectiveImage	Source/D2Direct3D/Src/d3dSprite	sourcemap	343	343	0	1.000	MATCH	15 refs unverified	1040	0
 006b6b40	006b6be8	D2Direct3D::Renderer::DrawImage	Source/D2Direct3D/Src/d3dSprite	sourcemap	67	67	0	1.000	MATCH	2 refs unverified	168	0
 006b6bf0	006b6c8e	D2Direct3D::Renderer::DrawShiftedImage	Source/D2Direct3D/Src/d3dSprite	sourcemap	64	64	0	1.000	MATCH	2 refs unverified	158	0
 006b6c90	006b6d70	D2Direct3D::Renderer::DrawVerticalCropImage	Source/D2Direct3D/Src/d3dSprite	sourcemap	83	83	0	1.000	MATCH	3 refs unverified	224	0
-006b6d70	006b6edf	D2Direct3D::Renderer::RENDERER_D3D_ClipSpriteToRect	Source/D2Direct3D/Src/d3dSprite	sourcemap	130	130	0	0.992	MATCH	3 refs unverified	367	0
+006b6d70	006b6edf	D2Direct3D::Renderer::ClipSpriteToRect	Source/D2Direct3D/Src/d3dSprite	sourcemap	130	130	0	0.992	MATCH	3 refs unverified	367	0
 006b6ee0	006b6ff2	D2Direct3D::Renderer::DrawClippedImage	Source/D2Direct3D/Src/d3dSprite	sourcemap	105	105	0	1.000	MATCH		274	0
 006b7000	006b7089	D2Direct3D::Renderer::DrawShadow	Source/D2Direct3D/Src/d3dSprite	sourcemap	48	48	0	1.000	MATCH		137	0
 006b7090	006b70fe	D2Direct3D::Renderer::DrawImageFast	Source/D2Direct3D/Src/d3dSprite	sourcemap	44	44	0	1.000	MATCH		110	0
 006b7100	006b7101	D2Direct3D::Renderer::DebugFillBackBuffer	Source/D2Direct3D/Src/d3dSprite	sourcemap	1	1	0	1.000	MATCH		1	0
-006b7110	006b7248	D2Direct3D::Renderer::RENDERER_D3D_InitializeTexturePools	Source/D2Direct3D/Src/d3dSprite	sourcemap	88	88	0	0.989	MATCH	14 refs unverified	312	0
-006b7250	006b7294	D2Direct3D::Renderer::RENDERER_D3D_ReleaseFontTextures	Source/D2Direct3D/Renderer/Direct3D	sourcemap	26	26	0	1.000	MATCH	4 refs unverified	68	0
-006b72a0	006b74e8	D2Direct3D::Renderer::RENDERER_D3D_CreateFontTextures	Source/D2Direct3D/Src/d3dEngine	sourcemap	202	202	0	0.995	MATCH	9 refs unverified	584	0
-006b74f0	006b752f	D2Direct3D::Renderer::Unreferenced_006b74f0	Source/D2Direct3D/Src/d3dEngine	sourcemap	28	28	0	1.000	MATCH	2 refs unverified	63	0
-006b7530	006b7629	D2Direct3D::Renderer::RENDERER_D3D_DrawGlyph	Source/D2Direct3D/Src/d3dEngine	sourcemap	79	79	0	1.000	MATCH	15 refs unverified	249	0
+006b7110	006b7248	D2Direct3D::Renderer::InitTexturePools	Source/D2Direct3D/Src/d3dSprite	sourcemap	88	88	0	0.989	MATCH	14 refs unverified	312	0
+006b7250	006b7294	D2Direct3D::Renderer::ReleaseFontTextures	Source/D2Direct3D/Renderer/Direct3D	sourcemap	26	26	0	1.000	MATCH	4 refs unverified	68	0
+006b72a0	006b74e8	D2Direct3D::Renderer::CreateFontTextures	Source/D2Direct3D/Src/d3dEngine	sourcemap	202	202	0	0.995	MATCH	9 refs unverified	584	0
+006b74f0	006b752f	D2Direct3D::Renderer::SetFontTexturesPalette	Source/D2Direct3D/Src/d3dEngine	sourcemap	28	28	0	1.000	MATCH	2 refs unverified	63	0
+006b7530	006b7629	D2Direct3D::Renderer::DrawGlyph	Source/D2Direct3D/Src/d3dEngine	sourcemap	79	79	0	1.000	MATCH	15 refs unverified	249	0
 006b7630	006b76b1	D2Direct3D::Renderer::DrawString	Source/D2Direct3D/Src/d3dEngine	sourcemap	44	44	0	1.000	MATCH		129	0
 006b76c0	006b76c3	D2Direct3D::Renderer::DrawLight	Source/D2Direct3D/Renderer/Direct3D	sourcemap	1	1	0	1.000	MATCH		3	0
-006b76d0	006b7793	D2Direct3D::Renderer::RENDERER_D3D_InitializeFontSystem	Source/D2Direct3D/Src/d3dEngine	sourcemap	39	39	0	1.000	MATCH	29 refs unverified	195	0
-006b77a0	006b77a9	D2Direct3D::Renderer::RENDERER_D3D_IsShadowBlendingEnabled	Source/D2Direct3D/Src/d3dEngine	sourcemap	3	3	0	1.000	MATCH	1 refs unverified	9	0
+006b76d0	006b7793	D2Direct3D::Renderer::InitFontSystem	Source/D2Direct3D/Src/d3dEngine	sourcemap	39	39	0	1.000	MATCH	29 refs unverified	195	0
+006b77a0	006b77a9	D2Direct3D::Renderer::IsShadowBlendingEnabled	Source/D2Direct3D/Src/d3dEngine	sourcemap	3	3	0	1.000	MATCH	1 refs unverified	9	0
 006b77b0	006b7980	D2Direct3D::Renderer::DrawSolidRectEx	Source/D2Direct3D/Src/d3dEngine	sourcemap	159	159	0	0.994	MATCH	5 refs unverified	464	0
 006b7980	006b7b2d	D2Direct3D::Renderer::DrawSolidRectAlpha	Source/D2Direct3D/Src/d3dEngine	sourcemap	148	148	0	0.993	MATCH	5 refs unverified	429	0
 006b7b30	006b7c8a	D2Direct3D::Renderer::DrawLine	Source/D2Direct3D/Src/d3dEngine	sourcemap	121	121	0	1.000	MATCH	6 refs unverified	346	0
@@ -15022,87 +15022,87 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 006b7ed0	006b7f1c	D2Direct3D::Renderer::DrawSolidRect	Source/D2Direct3D/Src/d3dEngine	sourcemap	30	30	0	0.967	MATCH	1 refs unverified	76	0
 006b7f20	006b7f70	D2Direct3D::Renderer::DrawSolidSquare	Source/D2Direct3D/Src/d3dWall	sourcemap	35	35	0	1.000	MATCH		80	0
 006b7f70	006b7fca	D2Direct3D::Renderer::ClearScreen	Source/D2Direct3D/Src/d3dWall	sourcemap	34	34	0	1.000	MATCH	5 refs unverified	90	0
-006b7fd0	006b8095	D2Direct3D::Renderer::RENDERER_D3D_CalculateViewportRect	Source/D2Direct3D/Src/d3dWall	sourcemap	70	70	0	0.986	MATCH	6 refs unverified	197	0
-006b80a0	006b8211	D2Direct3D::Renderer::RENDERER_D3D_InitPerspectiveVertexBuffer	Source/D2Direct3D/Src/d3dWall	sourcemap	99	99	0	1.000	MATCH	33 refs unverified	369	0
-006b8220	006b8393	D2Direct3D::Renderer::RENDERER_D3D_BuildShadowTileVertices	Source/D2Direct3D/Src/d3dWall	sourcemap	114	114	0	1.000	MATCH	17 refs unverified	371	0
-006b83a0	006b86e9	D2Direct3D::Renderer::RENDERER_D3D_RenderShadowTileWithPerspective	Source/D2Direct3D/Src/d3dWall	sourcemap	268	268	0	1.000	MATCH	21 refs unverified	841	0
+006b7fd0	006b8095	D2Direct3D::Renderer::CalcViewportRect	Source/D2Direct3D/Src/d3dWall	sourcemap	70	70	0	0.986	MATCH	6 refs unverified	197	0
+006b80a0	006b8211	D2Direct3D::Renderer::InitPerspectiveVertexBuffer	Source/D2Direct3D/Src/d3dWall	sourcemap	99	99	0	1.000	MATCH	33 refs unverified	369	0
+006b8220	006b8393	D2Direct3D::Renderer::BuildShadowTileVertices	Source/D2Direct3D/Src/d3dWall	sourcemap	114	114	0	1.000	MATCH	17 refs unverified	371	0
+006b83a0	006b86e9	D2Direct3D::Renderer::DrawShadowTileWithPerspective	Source/D2Direct3D/Src/d3dWall	sourcemap	268	268	0	1.000	MATCH	21 refs unverified	841	0
 006b86f0	006b879d	D2Direct3D::Renderer::DrawShadowTile	Source/D2Direct3D/Src/d3dWall	sourcemap	73	73	0	1.000	MATCH		173	0
-006b87a0	006b894c	D2Direct3D::Renderer::RENDERER_D3D_BuildWallTileVerticesNoPerspective	Source/D2Direct3D/Src/d3dWall	sourcemap	131	131	0	1.000	MATCH	16 refs unverified	425	0
-006b8950	006b8dee	D2Direct3D::Renderer::RENDERER_D3D_RenderWallTileWithPerspective	Source/D2Direct3D/Src/d3dWall	sourcemap	390	390	0	0.997	MATCH	28 refs unverified	1173	0
-006b8df0	006b8e5c	D2Direct3D::Renderer::RENDERER_D3D_DrawTransparentWallTile	Source/D2Direct3D/Src/d3dWall	sourcemap	39	39	0	1.000	MATCH		108	0
+006b87a0	006b894c	D2Direct3D::Renderer::BuildWallTileVerticesNoPerspective	Source/D2Direct3D/Src/d3dWall	sourcemap	131	131	0	1.000	MATCH	16 refs unverified	425	0
+006b8950	006b8dee	D2Direct3D::Renderer::DrawWallTileWithPerspective	Source/D2Direct3D/Src/d3dWall	sourcemap	390	390	0	0.997	MATCH	28 refs unverified	1173	0
+006b8df0	006b8e5c	D2Direct3D::Renderer::DrawTransparentWallTile	Source/D2Direct3D/Src/d3dWall	sourcemap	39	39	0	1.000	MATCH		108	0
 006b8e60	006b8e83	D2Direct3D::Renderer::DrawTransWallTile	Source/D2Direct3D/Src/d3dWall	sourcemap	19	19	0	1.000	MATCH		35	0
 006b8e90	006b8f0a	D2Direct3D::Renderer::DrawWallTile	Source/D2Direct3D/Src/d3dWall	sourcemap	56	56	0	1.000	MATCH		122	0
-006b8f10	006b9150	D2Direct3D::Renderer::RENDERER_D3D_InitGroundTileCache	Source/D2Direct3D/Src/d3dWall	sourcemap	202	202	0	1.000	MATCH	13 refs unverified	574	0
-006b9150	006b916c	D2Direct3D::Renderer::RENDERER_D3D_ReleaseGroundTileCache	Source/D2Direct3D/Src/d3dWall	sourcemap	9	9	0	1.000	MATCH	2 refs unverified	28	0
+006b8f10	006b9150	D2Direct3D::Renderer::InitGroundTileCache	Source/D2Direct3D/Src/d3dWall	sourcemap	202	202	0	1.000	MATCH	13 refs unverified	574	0
+006b9150	006b916c	D2Direct3D::Renderer::ReleaseGroundTileCache	Source/D2Direct3D/Src/d3dWall	sourcemap	9	9	0	1.000	MATCH	2 refs unverified	28	0
 006b9170	006b96b5	D2Direct3D::Renderer::DrawGroundTile	Source/D2Direct3D/Src/d3dWall	sourcemap	405	405	0	1.000	MATCH	22 refs unverified	1349	0
-006b96c0	006b970c	D2Direct3D::Renderer::RENDERER_D3D_InitLightingTable	Source/D2Direct3D/Src/d3dVertex	sourcemap	28	28	0	1.000	MATCH	2 refs unverified	76	0
+006b96c0	006b970c	D2Direct3D::Renderer::InitLightingTable	Source/D2Direct3D/Src/d3dVertex	sourcemap	28	28	0	1.000	MATCH	2 refs unverified	76	0
 006b9710	006b972b	D2Direct3D::Renderer::SetGlobalLight	Source/D2Direct3D/Src/d3dVertex	sourcemap	8	8	0	1.000	MATCH	3 refs unverified	27	0
-006b9730	006b9775	D2Direct3D::Renderer::RENDERER_D3D_ApplyShadowTextureCoords	Source/D2Direct3D/Src/d3dVertex	sourcemap	21	21	0	1.000	MATCH	4 refs unverified	69	0
-006b9780	006b97c8	D2Direct3D::Renderer::RENDERER_D3D_SetTextureStageColor	Source/D2Direct3D/Src/d3dVertex	sourcemap	28	28	0	1.000	MATCH	1 refs unverified	72	0
-006b97d0	006b982c	D2Direct3D::Renderer::RENDERER_D3D_InitPerspectiveTransformTable	Source/D2Direct3D/Src/d3dPerspective	sourcemap	29	29	0	1.000	MATCH	2 refs unverified	92	0
-006b9830	006b9841	D2Direct3D::Renderer::RENDERER_D3D_IsPerspectiveEnabled	Source/D2Direct3D/Src/d3dPerspective	sourcemap	7	7	0	1.000	MATCH	1 refs unverified	17	0
+006b9730	006b9775	D2Direct3D::Renderer::ApplyShadowTextureCoords	Source/D2Direct3D/Src/d3dVertex	sourcemap	21	21	0	1.000	MATCH	4 refs unverified	69	0
+006b9780	006b97c8	D2Direct3D::Renderer::SetTextureStageColor	Source/D2Direct3D/Src/d3dVertex	sourcemap	28	28	0	1.000	MATCH	1 refs unverified	72	0
+006b97d0	006b982c	D2Direct3D::Renderer::InitPerspectiveTransformTable	Source/D2Direct3D/Src/d3dPerspective	sourcemap	29	29	0	1.000	MATCH	2 refs unverified	92	0
+006b9830	006b9841	D2Direct3D::Renderer::IsPerspectiveEnabled	Source/D2Direct3D/Src/d3dPerspective	sourcemap	7	7	0	1.000	MATCH	1 refs unverified	17	0
 006b9850	006b985d	D2Direct3D::Renderer::SetPerspectiveScale	Source/D2Direct3D/Src/d3dPerspective	sourcemap	3	3	0	1.000	MATCH	2 refs unverified	13	0
 006b9860	006b990e	D2Direct3D::Renderer::AdjustPerspectivePosition	Source/D2Direct3D/Src/d3dPerspective	sourcemap	59	59	0	1.000	MATCH	5 refs unverified	174	0
 006b9910	006b99f8	D2Direct3D::Renderer::PerspectiveScalePosition	Source/D2Direct3D/Src/d3dPerspective	sourcemap	74	74	0	1.000	MATCH	8 refs unverified	232	0
 006b9a00	006b9a0b	D2Direct3D::Renderer::SetDefaultPerspectiveFactor	Source/D2Direct3D/Src/d3dPerspective	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	11	0
-006b9a10	006b9a50	D2Direct3D::Renderer::RENDERER_D3D_InitSmackerVertexBuffer	Source/D2Direct3D/Src/d3dSmack	sourcemap	17	17	0	1.000	MATCH	5 refs unverified	64	0
-006b9a50	006b9af3	D2Direct3D::Renderer::RENDERER_D3D_CreateSmackerSurfaces	Source/D2Direct3D/Src/d3dSmack	sourcemap	60	60	0	0.983	MATCH	5 refs unverified	163	0
-006b9b00	006b9b23	D2Direct3D::Renderer::RENDERER_D3D_ReleaseSmackerBuffer	Source/D2Direct3D/Src/d3dSmack	sourcemap	9	9	0	1.000	MATCH	2 refs unverified	35	0
-006b9b30	006b9ba1	D2Direct3D::Renderer::RENDERER_D3D_ReleaseSmackerSurfaces	Source/D2Direct3D/Src/d3dSmack	sourcemap	42	42	0	1.000	MATCH	8 refs unverified	113	0
+006b9a10	006b9a50	D2Direct3D::Renderer::InitSmackerVertexBuffer	Source/D2Direct3D/Src/d3dSmack	sourcemap	17	17	0	1.000	MATCH	5 refs unverified	64	0
+006b9a50	006b9af3	D2Direct3D::Renderer::CreateSmackerSurfaces	Source/D2Direct3D/Src/d3dSmack	sourcemap	60	60	0	0.983	MATCH	5 refs unverified	163	0
+006b9b00	006b9b23	D2Direct3D::Renderer::ReleaseSmackerBuffer	Source/D2Direct3D/Src/d3dSmack	sourcemap	9	9	0	1.000	MATCH	2 refs unverified	35	0
+006b9b30	006b9ba1	D2Direct3D::Renderer::ReleaseSmackerSurfaces	Source/D2Direct3D/Src/d3dSmack	sourcemap	42	42	0	1.000	MATCH	8 refs unverified	113	0
 006b9bb0	006b9bce	D2Direct3D::Renderer::CloseSmacker	Source/D2Direct3D/Src/d3dSmack	sourcemap	12	12	0	1.000	MATCH		30	0
-006b9bd0	006b9c31	D2Direct3D::Renderer::RENDERER_D3D_ResetSmackerSurfaces	Source/D2Direct3D/Src/d3dSmack	sourcemap	29	29	0	1.000	MATCH	10 refs unverified	97	0
-006b9c40	006b9eb0	D2Direct3D::Renderer::RENDERER_D3D_BlitSmackerFrame	Source/D2Direct3D/Src/d3dSmack	sourcemap	162	162	0	1.000	MATCH	59 refs unverified	624	0
-006b9eb0	006b9efc	D2Direct3D::Renderer::RENDERER_D3D_CopySmackerRowWithAlpha	Source/D2Direct3D/Src/d3dSmack	sourcemap	30	30	0	1.000	MATCH		76	0
-006b9f00	006ba008	D2Direct3D::Renderer::RENDERER_D3D_PresentSmackerFrame	Source/D2Direct3D/Src/d3dSmack	sourcemap	88	88	0	0.989	MATCH	7 refs unverified	264	0
+006b9bd0	006b9c31	D2Direct3D::Renderer::ResetSmackerSurfaces	Source/D2Direct3D/Src/d3dSmack	sourcemap	29	29	0	1.000	MATCH	10 refs unverified	97	0
+006b9c40	006b9eb0	D2Direct3D::Renderer::BlitSmackerFrame	Source/D2Direct3D/Src/d3dSmack	sourcemap	162	162	0	1.000	MATCH	59 refs unverified	624	0
+006b9eb0	006b9efc	D2Direct3D::Renderer::CopySmackerRowWithAlpha	Source/D2Direct3D/Src/d3dSmack	sourcemap	30	30	0	1.000	MATCH		76	0
+006b9f00	006ba008	D2Direct3D::Renderer::PresentSmackerFrame	Source/D2Direct3D/Src/d3dSmack	sourcemap	88	88	0	0.989	MATCH	7 refs unverified	264	0
 006ba010	006ba38b	D2Direct3D::Renderer::DecodeSmacker	Source/D2Direct3D/Src/d3dSmack	sourcemap	245	245	0	0.996	MATCH	6 refs unverified	882	0
 006ba390	006ba41e	D2Direct3D::Renderer::PlayerSmacker	Source/D2Direct3D/Src/d3dSmack	sourcemap	48	48	0	1.000	MATCH	4 refs unverified	142	0
-006ba420	006ba544	D2Direct3D::d3dTextureCache::RENDERER_D3D_InitializeTextureCachePool	Source/D2Direct3D/Src/d3dTextureCache	sourcemap	108	108	0	0.991	MATCH	2 refs unverified	287	0
-006ba550	006ba5b7	D2Direct3D::d3dTextureCache::D3DTEXCACHE_SetPalette	Source/D2Direct3D/Src/d3dTextureCache	sourcemap	51	51	0	1.000	MATCH		103	0
-006ba5c0	006ba5dd	D2Direct3D::d3dTextureCache::D3DTEXCACHE_InsertNodeAtTail	Source/D2Direct3D/Src/d3dTextureCache	sourcemap	11	11	0	1.000	MATCH		29	0
+006ba420	006ba544	D2Direct3D::d3dTextureCache::RendererInitTextureCachePool	Source/D2Direct3D/Src/d3dTextureCache	sourcemap	108	108	0	0.991	MATCH	2 refs unverified	287	0
+006ba550	006ba5b7	D2Direct3D::d3dTextureCache::D3DTexCacheSetPalette	Source/D2Direct3D/Src/d3dTextureCache	sourcemap	51	51	0	1.000	MATCH		103	0
+006ba5c0	006ba5dd	D2Direct3D::d3dTextureCache::D3DTexCacheInsertNodeAtTail	Source/D2Direct3D/Src/d3dTextureCache	sourcemap	11	11	0	1.000	MATCH		29	0
 006ba5e0	006ba5fd	D2Direct3D::d3dTextureCache::D3DTEXCACHE_AppendNodeToFreeTail	Source/D2Direct3D/Src/d3dTextureCache	sourcemap	11	11	0	1.000	MATCH		29	0
 006ba600	006ba62e	D2Direct3D::d3dTextureCache::D3DTEXCACHE_PopUsedHead	Source/D2Direct3D/Src/d3dTextureCache	sourcemap	22	22	0	1.000	MATCH		46	0
 006ba630	006ba65e	D2Direct3D::d3dTextureCache::D3DTEXCACHE_PopFreeHeadInline	Source/D2Direct3D/Src/d3dTextureCache	sourcemap	22	22	0	1.000	MATCH		46	0
-006ba660	006ba6ce	D2Direct3D::d3dTextureCache::D3DTEXCACHE_RemoveNodeByIndex	Source/D2Direct3D/Src/d3dTextureCache	sourcemap	48	48	0	1.000	MATCH		110	0
-006ba6d0	006ba757	D2Direct3D::d3dTextureCache::D3DTEXCACHE_AllocateNodeFromFreeList	Source/D2Direct3D/Src/d3dTextureCache	sourcemap	50	50	0	0.980	MATCH	1 refs unverified	135	0
-006ba760	006ba7b7	D2Direct3D::d3dTextureCache::D3DTEXCACHE_InvalidateByIndex	Source/D2Direct3D/Src/d3dTextureCache	sourcemap	30	30	0	0.967	MATCH	1 refs unverified	87	0
-006ba7c0	006ba829	D2Direct3D::d3dTextureCache::D3DTEXCACHE_InvalidateByTilePtr	Source/D2Direct3D/Src/d3dTextureCache	sourcemap	42	42	0	1.000	MATCH		105	0
-006ba830	006ba91c	D2Direct3D::d3dTextureCache::D3DTEXCACHE_Free	Source/D2Direct3D/Src/d3dTextureCache	sourcemap	86	86	0	0.988	MATCH	1 refs unverified	236	0
-006ba920	006ba99a	D2Direct3D::d3dTextureCache::D3DTEXCACHE_EnsureAvailableNode	Source/D2Direct3D/Src/d3dTextureCache	sourcemap	48	48	0	1.000	MATCH		122	0
-006ba9a0	006baab6	D2Direct3D::d3dSubtileCache::D3DSUBTILE_Initialize	Source/D2Direct3D/Src/d3dSubtileCache	sourcemap	105	105	0	0.990	MATCH	1 refs unverified	276	0
-006baac0	006bab27	D2Direct3D::d3dSubtileCache::D3DSUBTILE_SetPalette	Source/D2Direct3D/Src/d3dSubtileCache	sourcemap	51	51	0	1.000	MATCH		103	0
-006bab30	006bab4d	D2Direct3D::d3dSubtileCache::D3DSUBTILE_InsertNodeAtTail	Source/D2Direct3D/Src/d3dSubtileCache	sourcemap	11	11	0	1.000	MATCH		29	0
+006ba660	006ba6ce	D2Direct3D::d3dTextureCache::D3DTexCacheRemoveNodeByIndex	Source/D2Direct3D/Src/d3dTextureCache	sourcemap	48	48	0	1.000	MATCH		110	0
+006ba6d0	006ba757	D2Direct3D::d3dTextureCache::D3DTexCacheAllocNodeFromFreeList	Source/D2Direct3D/Src/d3dTextureCache	sourcemap	50	50	0	0.980	MATCH	1 refs unverified	135	0
+006ba760	006ba7b7	D2Direct3D::d3dTextureCache::D3DTexCacheInvalidateByIndex	Source/D2Direct3D/Src/d3dTextureCache	sourcemap	30	30	0	0.967	MATCH	1 refs unverified	87	0
+006ba7c0	006ba829	D2Direct3D::d3dTextureCache::D3DTexCacheInvalidateByTilePtr	Source/D2Direct3D/Src/d3dTextureCache	sourcemap	42	42	0	1.000	MATCH		105	0
+006ba830	006ba91c	D2Direct3D::d3dTextureCache::D3DTexCacheFree	Source/D2Direct3D/Src/d3dTextureCache	sourcemap	86	86	0	0.988	MATCH	1 refs unverified	236	0
+006ba920	006ba99a	D2Direct3D::d3dTextureCache::D3DTexCacheEnsureAvailableNode	Source/D2Direct3D/Src/d3dTextureCache	sourcemap	48	48	0	1.000	MATCH		122	0
+006ba9a0	006baab6	D2Direct3D::d3dSubtileCache::Init	Source/D2Direct3D/Src/d3dSubtileCache	sourcemap	105	105	0	0.990	MATCH	1 refs unverified	276	0
+006baac0	006bab27	D2Direct3D::d3dSubtileCache::SetPalette	Source/D2Direct3D/Src/d3dSubtileCache	sourcemap	51	51	0	1.000	MATCH		103	0
+006bab30	006bab4d	D2Direct3D::d3dSubtileCache::InsertNodeAtTail	Source/D2Direct3D/Src/d3dSubtileCache	sourcemap	11	11	0	1.000	MATCH		29	0
 006bab50	006bab6d	D2Direct3D::d3dSubtileCache::D3DSUBTILE_AppendNodeToFreeTail	Source/D2Direct3D/Src/d3dSubtileCache	sourcemap	11	11	0	1.000	MATCH		29	0
 006bab70	006bab9e	D2Direct3D::d3dSubtileCache::D3DSUBTILE_PopUsedHead	Source/D2Direct3D/Src/d3dSubtileCache	sourcemap	22	22	0	1.000	MATCH		46	0
 006baba0	006babce	D2Direct3D::d3dSubtileCache::D3DSUBTILE_PopFreeHeadInline	Source/D2Direct3D/Src/d3dSubtileCache	sourcemap	22	22	0	1.000	MATCH		46	0
-006babd0	006bac43	D2Direct3D::d3dSubtileCache::D3DSUBTILE_RemoveNodeByIndex	Source/D2Direct3D/Src/d3dSubtileCache	sourcemap	51	51	0	1.000	MATCH		115	0
-006bac50	006bacaf	D2Direct3D::d3dSubtileCache::D3DSUBTILE_AllocateNodeFromFreeList	Source/D2Direct3D/Src/d3dSubtileCache	sourcemap	39	39	0	1.000	MATCH		95	0
-006bacb0	006bad07	D2Direct3D::d3dSubtileCache::D3DSUBTILE_PromoteNodeToMRU	Source/D2Direct3D/Src/d3dSubtileCache	sourcemap	30	30	0	0.967	MATCH	1 refs unverified	87	0
+006babd0	006bac43	D2Direct3D::d3dSubtileCache::RemoveNodeByIndex	Source/D2Direct3D/Src/d3dSubtileCache	sourcemap	51	51	0	1.000	MATCH		115	0
+006bac50	006bacaf	D2Direct3D::d3dSubtileCache::AllocNodeFromFreeList	Source/D2Direct3D/Src/d3dSubtileCache	sourcemap	39	39	0	1.000	MATCH		95	0
+006bacb0	006bad07	D2Direct3D::d3dSubtileCache::PromoteNodeToMRU	Source/D2Direct3D/Src/d3dSubtileCache	sourcemap	30	30	0	0.967	MATCH	1 refs unverified	87	0
 006bad10	006bad6b	D2Direct3D::d3dSubtileCache::D3DSUBTILE_EvictLRU	Source/D2Direct3D/Src/d3dSubtileCache	exact	36	36	0	1.000	MATCH		91	0
-006bad70	006badbd	D2Direct3D::d3dSubtileCache::D3DSUBTILE_InvalidateByIndex	Source/D2Direct3D/Src/d3dSubtileCache	sourcemap	27	27	0	1.000	MATCH		77	0
-006badc0	006baef8	D2Direct3D::d3dSubtileCache::D3DSUBTILE_Free	Source/D2Direct3D/Src/d3dSubtileCache	sourcemap	118	118	0	0.992	MATCH	1 refs unverified	312	0
-006baf00	006bafb7	D2Direct3D::d3dSubtileCache::D3DSUBTILE_EnsureAvailableNode	Source/D2Direct3D/Src/d3dSubtileCache	sourcemap	68	68	0	1.000	MATCH		183	0
-006bafc0	006bb0e0	D2Direct3D::d3dFloorCache::D3DFLOOR_Initialize	Source/D2Direct3D/Src/d3dFloorCache	sourcemap	107	107	0	0.991	MATCH	3 refs unverified	286	0
-006bb0e0	006bb147	D2Direct3D::d3dFloorCache::D3DFLOOR_SetPalette	Source/D2Direct3D/Src/d3dFloorCache	sourcemap	51	51	0	1.000	MATCH		103	0
-006bb150	006bb16d	D2Direct3D::d3dFloorCache::D3DFLOOR_InsertNodeAtTail	Source/D2Direct3D/Src/d3dFloorCache	sourcemap	11	11	0	1.000	MATCH		29	0
+006bad70	006badbd	D2Direct3D::d3dSubtileCache::InvalidateByIndex	Source/D2Direct3D/Src/d3dSubtileCache	sourcemap	27	27	0	1.000	MATCH		77	0
+006badc0	006baef8	D2Direct3D::d3dSubtileCache::Free	Source/D2Direct3D/Src/d3dSubtileCache	sourcemap	118	118	0	0.992	MATCH	1 refs unverified	312	0
+006baf00	006bafb7	D2Direct3D::d3dSubtileCache::EnsureAvailableNode	Source/D2Direct3D/Src/d3dSubtileCache	sourcemap	68	68	0	1.000	MATCH		183	0
+006bafc0	006bb0e0	D2Direct3D::d3dFloorCache::Init	Source/D2Direct3D/Src/d3dFloorCache	sourcemap	107	107	0	0.991	MATCH	3 refs unverified	286	0
+006bb0e0	006bb147	D2Direct3D::d3dFloorCache::SetPalette	Source/D2Direct3D/Src/d3dFloorCache	sourcemap	51	51	0	1.000	MATCH		103	0
+006bb150	006bb16d	D2Direct3D::d3dFloorCache::InsertNodeAtTail	Source/D2Direct3D/Src/d3dFloorCache	sourcemap	11	11	0	1.000	MATCH		29	0
 006bb170	006bb18d	D2Direct3D::d3dFloorCache::D3DFLOOR_AppendNodeToFreeTail	Source/D2Direct3D/Src/d3dFloorCache	sourcemap	11	11	0	1.000	MATCH		29	0
 006bb190	006bb1be	D2Direct3D::d3dFloorCache::D3DFLOOR_PopUsedHead	Source/D2Direct3D/Src/d3dFloorCache	sourcemap	22	22	0	1.000	MATCH		46	0
 006bb1c0	006bb1ee	D2Direct3D::d3dFloorCache::D3DFLOOR_PopFreeHeadInline	Source/D2Direct3D/Src/d3dFloorCache	sourcemap	22	22	0	1.000	MATCH		46	0
-006bb1f0	006bb263	D2Direct3D::d3dFloorCache::D3DFLOOR_RemoveNodeByIndex	Source/D2Direct3D/Src/d3dFloorCache	sourcemap	51	51	0	1.000	MATCH		115	0
-006bb270	006bb2cf	D2Direct3D::d3dFloorCache::D3DFLOOR_AllocateNodeFromFreeList	Source/D2Direct3D/Src/d3dFloorCache	sourcemap	39	39	0	1.000	MATCH		95	0
-006bb2d0	006bb327	D2Direct3D::d3dFloorCache::D3DFLOOR_PromoteNodeToMRU	Source/D2Direct3D/Src/d3dFloorCache	sourcemap	30	30	0	0.967	MATCH	1 refs unverified	87	0
-006bb330	006bb38b	D2Direct3D::d3dFloorCache::D3DFLOOR_EvictLRU	Source/D2Direct3D/Src/d3dFloorCache	sourcemap	36	36	0	1.000	MATCH		91	0
-006bb390	006bb3dd	D2Direct3D::d3dFloorCache::D3DFLOOR_InvalidateByIndex	Source/D2Direct3D/Src/d3dFloorCache	sourcemap	27	27	0	1.000	MATCH		77	0
-006bb3e0	006bb518	D2Direct3D::d3dFloorCache::D3DFLOOR_Free	Source/D2Direct3D/Src/d3dFloorCache	sourcemap	118	118	0	0.992	MATCH	1 refs unverified	312	0
-006bb520	006bb5d7	D2Direct3D::d3dFloorCache::D3DFLOOR_EnsureAvailableNode	Source/D2Direct3D/Src/d3dFloorCache	sourcemap	68	68	0	1.000	MATCH		183	0
-006bb5e0	006bb638	D2Direct3D::d3dFloorCache::D3D_CreateSystemMemoryTexturesForTiles	Source/D2Direct3D/Src/d3dBlocks	sourcemap	27	27	0	0.963	MATCH	7 refs unverified	88	0
-006bb640	006bb6a1	D2Direct3D::d3dFloorCache::D3D_FreeSystemMemoryTexturesForTiles	Source/D2Direct3D/Src/d3dBlocks	sourcemap	36	36	0	1.000	MATCH	8 refs unverified	97	0
-006bb6b0	006bb71f	D2Direct3D::d3dFloorCache::D3D_DecompressRLESubtileToBuffer	Source/D2Direct3D/Src/d3dBlocks	sourcemap	48	48	0	1.000	MATCH		111	0
-006bb720	006bb869	D2Direct3D::d3dFloorCache::D3D_RenderTileComponentsToPixelBuffer	Source/D2Direct3D/Src/d3dBlocks	sourcemap	114	114	0	1.000	MATCH	3 refs unverified	326	0
-006bb870	006bb9f3	D2Direct3D::d3dFloorCache::D3D_RenderFloorTileToTexture	Source/D2Direct3D/Src/d3dBlocks	sourcemap	126	126	0	0.992	MATCH	14 refs unverified	387	0
-006bba00	006bbb8e	D2Direct3D::d3dFloorCache::D3D_RenderSubtileToTexture	Source/D2Direct3D/Src/d3dBlocks	sourcemap	130	130	0	0.992	MATCH	16 refs unverified	398	0
-006bbb90	006bbbec	D2Direct3D::d3dFloorCache::D3D_InvalidateTileCachesForEntry	Source/D2Direct3D/Src/d3dFloorCache	sourcemap	32	32	0	1.000	MATCH	2 refs unverified	85	0
-006bbbf0	006bbcdf	D2Direct3D::d3dFloorCache::D3D_RenderBinkVideoFrame	Source/D2Direct3D/Src/d3dFloorCache	sourcemap	77	77	0	0.987	MATCH	13 refs unverified	239	0
-006bbce0	006bbf1d	D2Direct3D::d3dFloorCache::D3D_PlayBinkVideo	Source/D2Direct3D/Src/d3dFloorCache	sourcemap	165	165	0	1.000	MATCH	23 refs unverified	573	0
+006bb1f0	006bb263	D2Direct3D::d3dFloorCache::RemoveNodeByIndex	Source/D2Direct3D/Src/d3dFloorCache	sourcemap	51	51	0	1.000	MATCH		115	0
+006bb270	006bb2cf	D2Direct3D::d3dFloorCache::AllocNodeFromFreeList	Source/D2Direct3D/Src/d3dFloorCache	sourcemap	39	39	0	1.000	MATCH		95	0
+006bb2d0	006bb327	D2Direct3D::d3dFloorCache::PromoteNodeToMRU	Source/D2Direct3D/Src/d3dFloorCache	sourcemap	30	30	0	0.967	MATCH	1 refs unverified	87	0
+006bb330	006bb38b	D2Direct3D::d3dFloorCache::EvictLRU	Source/D2Direct3D/Src/d3dFloorCache	sourcemap	36	36	0	1.000	MATCH		91	0
+006bb390	006bb3dd	D2Direct3D::d3dFloorCache::InvalidateByIndex	Source/D2Direct3D/Src/d3dFloorCache	sourcemap	27	27	0	1.000	MATCH		77	0
+006bb3e0	006bb518	D2Direct3D::d3dFloorCache::Free	Source/D2Direct3D/Src/d3dFloorCache	sourcemap	118	118	0	0.992	MATCH	1 refs unverified	312	0
+006bb520	006bb5d7	D2Direct3D::d3dFloorCache::EnsureAvailableNode	Source/D2Direct3D/Src/d3dFloorCache	sourcemap	68	68	0	1.000	MATCH		183	0
+006bb5e0	006bb638	D2Direct3D::d3dFloorCache::CreateSystemMemoryTexturesForTiles	Source/D2Direct3D/Src/d3dBlocks	sourcemap	27	27	0	0.963	MATCH	7 refs unverified	88	0
+006bb640	006bb6a1	D2Direct3D::d3dFloorCache::FreeSystemMemoryTexturesForTiles	Source/D2Direct3D/Src/d3dBlocks	sourcemap	36	36	0	1.000	MATCH	8 refs unverified	97	0
+006bb6b0	006bb71f	D2Direct3D::d3dFloorCache::DecompressRLESubtileToBuffer	Source/D2Direct3D/Src/d3dBlocks	sourcemap	48	48	0	1.000	MATCH		111	0
+006bb720	006bb869	D2Direct3D::d3dFloorCache::DrawTileComponentsToPixelBuffer	Source/D2Direct3D/Src/d3dBlocks	sourcemap	114	114	0	1.000	MATCH	3 refs unverified	326	0
+006bb870	006bb9f3	D2Direct3D::d3dFloorCache::DrawFloorTileToTexture	Source/D2Direct3D/Src/d3dBlocks	sourcemap	126	126	0	0.992	MATCH	14 refs unverified	387	0
+006bba00	006bbb8e	D2Direct3D::d3dFloorCache::DrawSubtileToTexture	Source/D2Direct3D/Src/d3dBlocks	sourcemap	130	130	0	0.992	MATCH	16 refs unverified	398	0
+006bbb90	006bbbec	D2Direct3D::d3dFloorCache::InvalidateTileCachesForEntry	Source/D2Direct3D/Src/d3dFloorCache	sourcemap	32	32	0	1.000	MATCH	2 refs unverified	85	0
+006bbbf0	006bbcdf	D2Direct3D::d3dFloorCache::DrawBinkVideoFrame	Source/D2Direct3D/Src/d3dFloorCache	sourcemap	77	77	0	0.987	MATCH	13 refs unverified	239	0
+006bbce0	006bbf1d	D2Direct3D::d3dFloorCache::PlayBinkVideo	Source/D2Direct3D/Src/d3dFloorCache	sourcemap	165	165	0	1.000	MATCH	23 refs unverified	573	0
 006bbf20	006bbf3c	Fog::Save::ReadEncodedInt14Bit	Source/Fog/Save	sourcemap	11	11	0	1.000	MATCH		28	0
 006bbf40	006bbf5c	Fog::Save::WriteEncodedInt14Bit	Source/Fog/Save	sourcemap	12	12	0	1.000	MATCH		28	0
 006bbf60	006bbf96	Fog::Save::ReadEncodedInt32Bit	Source/Fog/Save	sourcemap	15	15	0	1.000	MATCH		54	0
@@ -15201,7 +15201,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 006bf170	006bf17f	Fog::Src::CloseAllConnections	Source/Fog/Src/QServer/QServer	sourcemap	4	4	0	1.000	MATCH		15	0
 006bf180	006bf1e4	Fog::Src::sIncrementPerIpConnCount	Source/Fog/Src/QServer/QServer	sourcemap	37	37	0	1.000	MATCH		100	0
 006bf1f0	006bf24e	Fog::Src::sQServerDecrementPerIpConnectionCount	Source/Fog/Src/QServer/QServer	sourcemap	37	37	0	1.000	MATCH		94	0
-006bf250	006bf253	D2Gdi::Renderer::Windowed::AdjustPerspectivePosition_Unref_006bf250	Source/D2Gdi/Renderer/Windowed	sourcemap	1	1	0	1.000	MATCH		3	0
+006bf250	006bf253	D2Gdi::Renderer::Windowed::AdjustPerspectivePosition4	Source/D2Gdi/Renderer/Windowed	sourcemap	1	1	0	1.000	MATCH		3	0
 006bf260	006bf311	Fog::Src::sPruneIpRateList	Source/Fog/Src/QServer/QServer	sourcemap	54	54	0	1.000	MATCH		177	0
 006bf320	006bf36e	Fog::Src::sFreeIpRateList	Source/Fog/Src/QServer/QServer	sourcemap	23	23	0	1.000	MATCH		78	0
 006bf370	006bf4d2	Fog::Src::QServerEnqueueClientPacket	Source/Fog/Src/QServer/QServer	sourcemap	114	114	0	1.000	MATCH	1 refs unverified	354	0
@@ -15364,17 +15364,17 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 006c7980	006c799e	Storm::Source::SSTR::TransTblLatin2ToUnicode	Source/Storm/Source/SSTR	sourcemap	13	13	0	1.000	MATCH	1 refs unverified	30	0
 006c79a0	006c79be	Storm::Source::SSTR::TransTblKoreanToUnicode	Source/Storm/Source/SSTR	sourcemap	13	13	0	1.000	MATCH	1 refs unverified	30	0
 006c79c0	006c7a55	Storm::_3rdparty::zlib::uncompr::uncompress	Source/Storm/3rdparty/zlib/uncompr	sourcemap	56	56	0	1.000	MATCH		149	0
-006c7a60	006c7a66	D2Gdi::Renderer::Windowed::Initialize	Source/D2Gdi/Renderer/Windowed	sourcemap	2	2	0	1.000	MATCH		6	0
+006c7a60	006c7a66	D2Gdi::Renderer::Windowed::Init	Source/D2Gdi/Renderer/Windowed	sourcemap	2	2	0	1.000	MATCH		6	0
 006c7a70	006c7aa1	D2Gdi::Renderer::Windowed::InitPerspective	Source/D2Gdi/Renderer/Windowed	sourcemap	12	12	0	1.000	MATCH	3 refs unverified	49	0
 006c7ab0	006c7ae4	D2Gdi::Renderer::Windowed::Release	Source/D2Gdi/Renderer/Windowed	sourcemap	13	13	0	1.000	MATCH	3 refs unverified	52	0
 006c7af0	006c7af1	D2Gdi::Renderer::Windowed::ClearCaches	Source/D2Gdi/Renderer/Windowed	sourcemap	1	1	0	1.000	MATCH		1	0
-006c7b00	006c7c06	D2Gdi::Renderer::Windowed::RENDERER_WINDOWED_AllocateDIBSection	Source/D2Gdi/Renderer/Windowed	sourcemap	70	70	0	0.986	MATCH	10 refs unverified	262	0
-006c7c10	006c7c8a	D2Gdi::Renderer::Windowed::CreateWindow	Source/D2Gdi/Renderer/Windowed	sourcemap	32	32	0	1.000	MATCH	3 refs unverified	122	0
-006c7c90	006c7cb8	D2Gdi::Renderer::Windowed::Unreferenced_006c7c90	Source/D2Gdi/Renderer/Windowed	sourcemap	12	12	0	1.000	MATCH	3 refs unverified	40	0
+006c7b00	006c7c06	D2Gdi::Renderer::Windowed::AllocDIBSection	Source/D2Gdi/Renderer/Windowed	sourcemap	70	70	0	0.986	MATCH	10 refs unverified	262	0
+006c7c10	006c7c8a	D2Gdi::Renderer::Windowed::RendererCreateWindow	Source/D2Gdi/Renderer/Windowed	sourcemap	32	32	0	1.000	MATCH	3 refs unverified	122	0
+006c7c90	006c7cb8	D2Gdi::Renderer::Windowed::FreeDIBSection	Source/D2Gdi/Renderer/Windowed	sourcemap	12	12	0	1.000	MATCH	3 refs unverified	40	0
 006c7cc0	006c7cc3	D2Gdi::Renderer::Windowed::BeginCutScene	Source/D2Gdi/Renderer/Windowed	sourcemap	2	2	0	1.000	MATCH		3	0
 006c7cd0	006c7cd3	D2Gdi::Renderer::Windowed::PlayCutScene	Source/D2Gdi/Renderer/Windowed	sourcemap	1	1	0	1.000	MATCH		3	0
 006c7ce0	006c7ce3	D2Gdi::Renderer::Windowed::CheckCutScene	Source/D2Gdi/Renderer/Windowed	sourcemap	2	2	0	1.000	MATCH		3	0
-006c7cf0	006c7d22	D2Gdi::Renderer::Windowed::RENDERER_WINDOWED_DestroyWindow	Source/D2Gdi/Renderer/Windowed	sourcemap	14	14	0	1.000	MATCH	3 refs unverified	50	0
+006c7cf0	006c7d22	D2Gdi::Renderer::Windowed::WindowedDestroyWindow	Source/D2Gdi/Renderer/Windowed	sourcemap	14	14	0	1.000	MATCH	3 refs unverified	50	0
 006c7d30	006c7d7b	D2Gdi::Renderer::Windowed::EndCutScene	Source/D2Gdi/Renderer/Windowed	sourcemap	22	22	0	0.955	MATCH	4 refs unverified	75	0
 006c7d80	006c7dec	D2Gdi::Renderer::Windowed::BeginScene	Source/D2Gdi/Renderer/Windowed	sourcemap	40	40	0	0.975	MATCH	3 refs unverified	108	0
 006c7df0	006c7e25	D2Gdi::Renderer::Windowed::EndScene1	Source/D2Gdi/Renderer/Windowed	sourcemap	15	15	0	0.933	MATCH	2 refs unverified	53	0
@@ -15383,7 +15383,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 006c7f90	006c7fa0	D2Gdi::Renderer::Windowed::GetScreenSize	Source/D2Gdi/Renderer/Windowed	sourcemap	5	5	0	1.000	MATCH	2 refs unverified	16	0
 006c7fa0	006c7ff4	D2Gdi::Renderer::Windowed::SetPalette	Source/D2Gdi/Renderer/Windowed	sourcemap	29	29	0	1.000	MATCH	4 refs unverified	84	0
 006c8000	006c801d	D2Gdi::Renderer::Windowed::SetPaletteTable	Source/D2Gdi/Renderer/Windowed	sourcemap	10	10	0	1.000	MATCH	3 refs unverified	29	0
-006c8020	006c8026	D2Gdi::Renderer::Windowed::RENDERER_WINDOWED_GetBitmapHandle	Source/D2Gdi/Renderer/Windowed	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
+006c8020	006c8026	D2Gdi::Renderer::Windowed::GetBitmapHandle	Source/D2Gdi/Renderer/Windowed	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
 006c8030	006c8031	D2Gdi::Renderer::Windowed::UpdateScaleFactor	Source/D2Gdi/Renderer/Windowed	sourcemap	1	1	0	1.000	MATCH		1	0
 006c8040	006c8041	D2Gdi::Renderer::Windowed::SetGamma	Source/D2Gdi/Renderer/Windowed	sourcemap	1	1	0	1.000	MATCH		1	0
 006c8050	006c8053	D2Gdi::Renderer::Windowed::CheckGamma	Source/D2Gdi/Renderer/Windowed	sourcemap	2	2	0	1.000	MATCH		3	0
@@ -15395,15 +15395,15 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 006c80b0	006c80ef	D2Gdi::Renderer::Windowed::ResizeWindow	Source/D2Gdi/Renderer/Windowed	sourcemap	20	20	0	1.000	MATCH	3 refs unverified	63	0
 006c80f0	006c80f3	D2Gdi::Renderer::Windowed::ActivateWindow	Source/D2Gdi/Renderer/Windowed	sourcemap	2	2	0	1.000	MATCH		3	0
 006c8100	006c8103	D2Gdi::Renderer::Windowed::SetOption	Source/D2Gdi/Renderer/Windowed	sourcemap	2	2	0	1.000	MATCH		3	0
-006c8110	006c8183	D2Gdi::Renderer::Windowed::RENDERER_WINDOWED_FindNearestPaletteIndex	Source/D2Gdi/Renderer/Windowed	sourcemap	42	42	0	1.000	MATCH	3 refs unverified	112	0
+006c8110	006c8183	D2Gdi::Renderer::Windowed::FindNearestPaletteIndex	Source/D2Gdi/Renderer/Windowed	sourcemap	42	42	0	1.000	MATCH	3 refs unverified	112	0
 006c8190	006c8193	D2Gdi::Renderer::Windowed::GetRendererStatistics	Source/D2Gdi/Renderer/Windowed	sourcemap	2	2	0	1.000	MATCH		3	0
-006c81a0	006c81dc	D2Gdi::Renderer::Windowed::RENDERER_WINDOWED_GetPalette	Source/D2Gdi/Renderer/Windowed	sourcemap	18	18	0	0.944	MATCH	3 refs unverified	60	0
-006c81e0	006c823d	D2Gdi::Renderer::Windowed::RENDERER_WINDOWED_GetFramebufferInfo	Source/D2Gdi/Renderer/Windowed	sourcemap	31	31	0	0.968	MATCH	4 refs unverified	93	0
-006c8240	006c8246	D2Gdi::Renderer::Windowed::RENDERER_WINDOWED_GetInitFunctionsStrc	Source/D2Gdi/Renderer/Windowed	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
-006c8250	006c82c8	D2Gdi::Renderer::Windowed::RENDERER_WINDOWED_GetPalettePointer	Source/D2Gdi/Src/gdiSprite	sourcemap	25	25	0	1.000	MATCH	7 refs unverified	90	0
-006c82d0	006c8301	D2Gdi::Renderer::Windowed::RENDERER_WINDOWED_UpdateScaleFactor	Source/D2Gdi/Src/gdiSprite	sourcemap	12	12	0	1.000	MATCH	4 refs unverified	49	0
-006c8310	006c8373	D2Gdi::Renderer::Windowed::RENDERER_WINDOWED_ValidateDC6Visibility	Source/D2Gdi/Src/gdiSprite	sourcemap	41	41	0	1.000	MATCH	2 refs unverified	99	0
-006c8380	006c84ad	D2Gdi::Renderer::Windowed::RENDERER_WINDOWED_CalculateCropRect	Source/D2Gdi/Src/gdiSprite	sourcemap	111	111	0	0.991	MATCH	3 refs unverified	301	0
+006c81a0	006c81dc	D2Gdi::Renderer::Windowed::GetPalette	Source/D2Gdi/Renderer/Windowed	sourcemap	18	18	0	0.944	MATCH	3 refs unverified	60	0
+006c81e0	006c823d	D2Gdi::Renderer::Windowed::GetFramebufferInfo	Source/D2Gdi/Renderer/Windowed	sourcemap	31	31	0	0.968	MATCH	4 refs unverified	93	0
+006c8240	006c8246	D2Gdi::Renderer::Windowed::GetInitFuncsStrc	Source/D2Gdi/Renderer/Windowed	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
+006c8250	006c82c8	D2Gdi::Renderer::Windowed::GetPalettePointer	Source/D2Gdi/Src/gdiSprite	sourcemap	25	25	0	1.000	MATCH	7 refs unverified	90	0
+006c82d0	006c8301	D2Gdi::Renderer::Windowed::UpdateScaleFactor2	Source/D2Gdi/Src/gdiSprite	sourcemap	12	12	0	1.000	MATCH	4 refs unverified	49	0
+006c8310	006c8373	D2Gdi::Renderer::Windowed::CheckDC6Visibility	Source/D2Gdi/Src/gdiSprite	sourcemap	41	41	0	1.000	MATCH	2 refs unverified	99	0
+006c8380	006c84ad	D2Gdi::Renderer::Windowed::CalcCropRect	Source/D2Gdi/Src/gdiSprite	sourcemap	111	111	0	0.991	MATCH	3 refs unverified	301	0
 006c84b0	006c8598	D2Gdi::Renderer::Windowed::DrawImage	Source/D2Gdi/Src/gdiSprite	sourcemap	89	89	0	1.000	MATCH	8 refs unverified	232	0
 006c85a0	006c8695	D2Gdi::Renderer::Windowed::DrawShiftedImage	Source/D2Gdi/Src/gdiSprite	sourcemap	93	93	0	1.000	MATCH	8 refs unverified	245	0
 006c86a0	006c874b	D2Gdi::Renderer::Windowed::DrawVerticalCropImage	Source/D2Gdi/Src/gdiSprite	sourcemap	67	67	0	1.000	MATCH	6 refs unverified	171	0
@@ -15412,30 +15412,30 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 006c88a0	006c88a3	D2Gdi::Renderer::Windowed::DrawImageFast	Source/D2Gdi/Src/gdiSprite	sourcemap	1	1	0	1.000	MATCH		3	0
 006c88b0	006c890c	D2Gdi::Renderer::Windowed::DebugFillBackBuffer	Source/D2Gdi/Src/gdiSprite	sourcemap	31	31	0	0.968	MATCH	4 refs unverified	92	0
 006c8910	006c892c	D2Gdi::Renderer::Windowed::DrawPerspectiveImage	Source/D2Gdi/Src/gdiSprite	sourcemap	13	13	0	1.000	MATCH		28	0
-006c8930	006c895e	D2Gdi::Renderer::Windowed::RENDERER_WINDOWED_CreateDebugFont	Source/D2Gdi/Src/gdiDebugFont	sourcemap	17	17	0	1.000	MATCH	1 refs unverified	46	0
-006c8960	006c896d	D2Gdi::Renderer::Windowed::RENDERER_WINDOWED_DestroyDebugFont	Source/D2Gdi/Src/gdiDebugFont	sourcemap	4	4	0	1.000	MATCH	1 refs unverified	13	0
+006c8930	006c895e	D2Gdi::Renderer::Windowed::CreateDebugFont	Source/D2Gdi/Src/gdiDebugFont	sourcemap	17	17	0	1.000	MATCH	1 refs unverified	46	0
+006c8960	006c896d	D2Gdi::Renderer::Windowed::FreeDebugFont	Source/D2Gdi/Src/gdiDebugFont	sourcemap	4	4	0	1.000	MATCH	1 refs unverified	13	0
 006c8970	006c8a37	D2Gdi::Renderer::Windowed::DrawString	Source/D2Gdi/Src/gdiDebugFont	sourcemap	71	71	0	1.000	MATCH	5 refs unverified	199	0
 006c8a40	006c8a43	D2Gdi::Renderer::Windowed::DrawLight	Source/D2Gdi/Src/gdiDebugFont	sourcemap	1	1	0	1.000	MATCH		3	0
-006c8a50	006c8a59	D2Gdi::Renderer::Windowed::RENDERER_WINDOWED_CheckBlendedShadowsEnabled	Source/D2Gdi/Src/gdiDebugFont	sourcemap	3	3	0	1.000	MATCH	1 refs unverified	9	0
+006c8a50	006c8a59	D2Gdi::Renderer::Windowed::CheckBlendedShadowsEnabled	Source/D2Gdi/Src/gdiDebugFont	sourcemap	3	3	0	1.000	MATCH	1 refs unverified	9	0
 006c8a60	006c8bf8	D2Gdi::Renderer::Windowed::DrawSolidRectEx	Source/D2Gdi/Src/gdiDebugFont	sourcemap	154	154	0	0.994	MATCH	8 refs unverified	405	0
 006c8c00	006c8c43	D2Gdi::Renderer::Windowed::DrawSolidRectAlpha	Source/D2Gdi/Src/gdiDebugFont	sourcemap	28	28	0	1.000	MATCH		67	0
-006c8c50	006c8c7f	D2Gdi::Renderer::Windowed::RENDERER_WINDOWED_DrawPixel	Source/D2Gdi/Src/gdiDebugFont	sourcemap	17	17	0	1.000	MATCH	3 refs unverified	47	0
+006c8c50	006c8c7f	D2Gdi::Renderer::Windowed::DrawPixel	Source/D2Gdi/Src/gdiDebugFont	sourcemap	17	17	0	1.000	MATCH	3 refs unverified	47	0
 006c8c80	006c8d99	D2Gdi::Renderer::Windowed::DrawLine	Source/D2Gdi/Src/gdiDebugFont	sourcemap	103	103	0	1.000	MATCH	9 refs unverified	281	0
-006c8da0	006c8f6f	D2Gdi::Renderer::Windowed::RENDERER_WINDOWED_DrawLineBresenham	Source/D2Gdi/Src/gdiDebugFont	sourcemap	153	153	0	1.000	MATCH	5 refs unverified	460	0
+006c8da0	006c8f6f	D2Gdi::Renderer::Windowed::DrawLineBresenham	Source/D2Gdi/Src/gdiDebugFont	sourcemap	153	153	0	1.000	MATCH	5 refs unverified	460	0
 006c8f70	006c9023	D2Gdi::Renderer::Windowed::DrawRect	Source/D2Gdi/Src/gdiDebugFont	sourcemap	69	69	0	0.986	MATCH	1 refs unverified	179	0
 006c9030	006c90d3	D2Gdi::Renderer::Windowed::DrawRectEx	Source/D2Gdi/Src/gdiDebugFont	sourcemap	62	62	0	0.984	MATCH	1 refs unverified	163	0
 006c90e0	006c91c8	D2Gdi::Renderer::Windowed::DrawSolidRect	Source/D2Gdi/Src/gdiDebugFont	sourcemap	81	81	0	0.988	MATCH	8 refs unverified	232	0
 006c91d0	006c9212	D2Gdi::Renderer::Windowed::DrawSolidSquare	Source/D2Gdi/Src/gdiDebugFont	sourcemap	28	28	0	1.000	MATCH		66	0
-006c9220	006c9270	D2Gdi::Renderer::Windowed::RENDERER_WINDOWED_ClearFramebuffer	Source/D2Gdi/Src/gdiDebugFont	sourcemap	25	25	0	1.000	MATCH	6 refs unverified	80	0
+006c9220	006c9270	D2Gdi::Renderer::Windowed::ClearFramebuffer	Source/D2Gdi/Src/gdiDebugFont	sourcemap	25	25	0	1.000	MATCH	6 refs unverified	80	0
 006c9270	006c9277	D2Gdi::Renderer::Windowed::ClearScreen	Source/D2Gdi/Src/gdiDebugFont	sourcemap	3	3	0	1.000	MATCH		7	0
-006c9280	006c9289	D2Gdi::Renderer::Windowed::RENDERER_WINDOWED_ClearScreen	Source/D2Gdi/Src/gdiDebugFont	sourcemap	3	3	0	1.000	MATCH		9	0
+006c9280	006c9289	D2Gdi::Renderer::Windowed::ClearScreen2	Source/D2Gdi/Src/gdiDebugFont	sourcemap	3	3	0	1.000	MATCH		9	0
 006c9290	006c93a0	D2Gdi::Renderer::Windowed::DrawShadowTile	Source/D2Gdi/Renderer/Windowed	sourcemap	99	99	0	1.000	MATCH	4 refs unverified	272	0
 006c93a0	006c94a5	D2Gdi::Renderer::Windowed::DrawTransWallTile	Source/D2Gdi/Renderer/Windowed	sourcemap	94	94	0	1.000	MATCH	3 refs unverified	261	0
 006c94b0	006c95b6	D2Gdi::Renderer::Windowed::DrawWallTile	Source/D2Gdi/Renderer/Windowed	sourcemap	97	97	0	1.000	MATCH	3 refs unverified	262	0
-006c95c0	006c95c1	D2Gdi::Renderer::Windowed::SetDefaultPerspectiveFactor_Unref_006c95c0	Source/D2Gdi/Renderer/Windowed	sourcemap	1	1	0	1.000	MATCH		1	0
+006c95c0	006c95c1	D2Gdi::Renderer::Windowed::SetDefaultPerspectiveFactor2	Source/D2Gdi/Renderer/Windowed	sourcemap	1	1	0	1.000	MATCH		1	0
 006c95d0	006c9635	D2Gdi::Renderer::Windowed::DrawGroundTile	Source/D2Gdi/Renderer/Windowed	sourcemap	44	44	0	1.000	MATCH	3 refs unverified	101	0
 006c9640	006c9681	D2Gdi::Renderer::Windowed::CloseSmacker	Source/D2Gdi/Renderer/Windowed	sourcemap	24	24	0	1.000	MATCH	2 refs unverified	65	0
-006c9690	006c9701	D2Gdi::Renderer::Windowed::RENDERER_WINDOWED_BlitSmackerFrame	Source/D2Gdi/Renderer/Windowed	sourcemap	43	43	0	1.000	MATCH	5 refs unverified	110	0
+006c9690	006c9701	D2Gdi::Renderer::Windowed::BlitSmackerFrame	Source/D2Gdi/Renderer/Windowed	sourcemap	43	43	0	1.000	MATCH	5 refs unverified	110	0
 006c9710	006c98ff	D2Gdi::Renderer::Windowed::DecodeSmacker	Source/D2Gdi/Renderer/Windowed	sourcemap	161	161	0	1.000	MATCH	8 refs unverified	482	0
 006c9900	006c99f6	D2Gdi::Renderer::Windowed::PlayerSmacker	Source/D2Gdi/Renderer/Windowed	sourcemap	78	78	0	1.000	MATCH	7 refs unverified	246	0
 006c99f6	006c9a38	D2Hell::CRC32_Calculate	Source/D2Hell/D2HellRoot	sourcemap	26	26	0	0.962	MATCH	2 refs unverified	66	0
@@ -15624,9 +15624,9 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 006cad80	006cadab	D2Client::UI::Trade::StaticInit_gwszTradePartnerName	Source/D2Client/UI/Trade	sourcemap	10	10	0	1.000	MATCH	8 refs unverified	43	0
 006cadb0	006cade0	D2Client::UI::ShowItems::StaticInit_gaGroundItemLabels	Source/D2Client/UI/ShowItems	sourcemap	16	16	0	1.000	MATCH	1 refs unverified	48	0
 006cade0	006cadec	D2Client::UI::ShowItems::StaticInit_6cade0	Source/D2Client/UI/ShowItems	sourcemap	4	4	0	1.000	MATCH		12	0
-006cadf0	006cadfb	D2gfx::D2GFX::StaticInit_gpszWindowClassName	Source/D2gfx/Src/D2GFX	sourcemap	3	3	0	1.000	MATCH	2 refs unverified	11	0
-006cae00	006cae0b	D2gfx::D2GFX::StaticInit_szWindowClassName	Source/D2gfx/Src/D2GFX	sourcemap	3	3	0	1.000	MATCH	2 refs unverified	11	0
-006cae10	006cae1b	D2gfx::D2GFX::StaticInit_gpszWindowTitle	Source/D2gfx/Src/D2GFX	sourcemap	3	3	0	1.000	MATCH	2 refs unverified	11	0
+006cadf0	006cadfb	D2gfx::D2GFX::StaticInitGpszWindowClassName	Source/D2gfx/Src/D2GFX	sourcemap	3	3	0	1.000	MATCH	2 refs unverified	11	0
+006cae00	006cae0b	D2gfx::D2GFX::StaticInitWindowClassName	Source/D2gfx/Src/D2GFX	sourcemap	3	3	0	1.000	MATCH	2 refs unverified	11	0
+006cae10	006cae1b	D2gfx::D2GFX::StaticInitGpszWindowTitle	Source/D2gfx/Src/D2GFX	sourcemap	3	3	0	1.000	MATCH	2 refs unverified	11	0
 006cae20	006cae31	D2Win::Src::D2WinFont::StaticInit_DisplayedTooltip	Source/D2Win/Src/D2WinFont	sourcemap	7	7	0	1.000	MATCH	1 refs unverified	17	0
 006cae40	006cae4f	D2Win::Src::D2WinFont::StaticInit_gwFontHeightDefault	Source/D2Win/Src/D2WinFont	sourcemap	4	4	0	1.000	MATCH	2 refs unverified	15	0
 006cae50	006cae5f	D2Win::Src::D2WinFont::StaticInit_gnFontTableCharWidthCache	Source/D2Win/Src/D2WinFont	sourcemap	4	4	0	1.000	MATCH	2 refs unverified	15	0

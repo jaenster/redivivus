@@ -4,7 +4,7 @@
   "file": "Source/D2DDraw/Src/ddSprite.cpp",
   "functions": [
     {
-      "name": "RENDERER_DIRECTDRAW_GetPalettePointer",
+      "name": "GetPalettePointer",
       "address": "00511d70",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2DDraw::Renderer::DirectDraw",
       "calledFunctions": [
-        "RENDERER_DIRECTDRAW_GetPalettePointer"
+        "GetPalettePointer"
       ],
       "usedTypes": [
         "int32_t"
@@ -32,7 +32,7 @@
       ]
     },
     {
-      "name": "RENDERER_DDRAW_SetHorizontalBounds",
+      "name": "RendererSetHorizontalBounds",
       "address": "00511df0",
       "lines": [
         {
@@ -42,7 +42,7 @@
       ],
       "namespace": "D2DDraw::ddSprite",
       "calledFunctions": [
-        "RENDERER_DDRAW_SetHorizontalBounds"
+        "RendererSetHorizontalBounds"
       ],
       "usedTypes": [
         "int32_t"
@@ -56,7 +56,7 @@
       ]
     },
     {
-      "name": "RENDERER_DDRAW_IsDC6OffScreen",
+      "name": "sRendererIsDC6OffScreen",
       "address": "00511e10",
       "lines": [
         {
@@ -66,7 +66,7 @@
       ],
       "namespace": "D2DDraw::ddSprite",
       "calledFunctions": [
-        "RENDERER_DDRAW_IsDC6OffScreen",
+        "sRendererIsDC6OffScreen",
         "GetDC6Width",
         "GetDC6Height",
         "GetDC6OffsetX",
@@ -97,7 +97,7 @@
       ]
     },
     {
-      "name": "RENDERER_DDRAW_ComputeDC6ClipRect",
+      "name": "sRendererCalcDC6ClipRect",
       "address": "00511e80",
       "lines": [
         {
@@ -107,7 +107,7 @@
       ],
       "namespace": "D2DDraw::ddSprite",
       "calledFunctions": [
-        "RENDERER_DDRAW_ComputeDC6ClipRect",
+        "sRendererCalcDC6ClipRect",
         "GetDC6Width",
         "GetDC6Height",
         "GetDC6OffsetX",
@@ -162,7 +162,7 @@
         "GetDC6Height",
         "GetDC6OffsetX",
         "GetDC6OffsetY",
-        "RENDERER_DIRECTDRAW_GetPalettePointer",
+        "GetPalettePointer",
         "DrawCelFrame"
       ],
       "usedTypes": [
@@ -216,7 +216,7 @@
         "GetDC6Height",
         "GetDC6OffsetX",
         "GetDC6OffsetY",
-        "RENDERER_DIRECTDRAW_GetPalettePointer",
+        "GetPalettePointer",
         "DrawCelFrame"
       ],
       "usedTypes": [
@@ -269,7 +269,7 @@
         "GetDC6Height",
         "GetDC6OffsetX",
         "GetDC6OffsetY",
-        "RENDERER_DIRECTDRAW_GetPalettePointer",
+        "GetPalettePointer",
         "DrawCelFrameFromGfxData"
       ],
       "usedTypes": [
@@ -318,8 +318,8 @@
       "calledFunctions": [
         "DrawClippedImage",
         "GetOrLoadSprite",
-        "RENDERER_DDRAW_ComputeDC6ClipRect",
-        "RENDERER_DIRECTDRAW_GetPalettePointer",
+        "sRendererCalcDC6ClipRect",
+        "GetPalettePointer",
         "DrawCelFrameFromGfxData"
       ],
       "usedTypes": [
@@ -368,7 +368,7 @@
         "GetDC6Height",
         "GetDC6OffsetX",
         "GetDC6OffsetY",
-        "RENDERER_DDRAW_AreBlendedShadowsEnabled",
+        "AreBlendedShadowsEnabled",
         "DrawCelFrameCentered"
       ],
       "usedTypes": [

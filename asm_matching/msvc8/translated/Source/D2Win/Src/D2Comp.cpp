@@ -2568,7 +2568,7 @@ void __fastcall D2COMP_DrawUnitShadow(D2CharSelCompStrc * pCompUnit) {
       D2GfxDataStrc sGfxData;
       memset(&sGfxData, 0, sizeof(sGfxData));
       D2COMP_InitComponentEntry((uint32_t)pCompUnit->nAnimSpeed, nFrame, pCompUnit, nComponent, &sGfxData, nullptr);
-      D2gfx::D2GFX::D2GFX_DrawShadow(&sGfxData, nPositionX, nPositionY);
+      D2gfx::D2GFX::DrawShadow(&sGfxData, nPositionX, nPositionY);
     }
 }
 
@@ -2599,7 +2599,7 @@ BOOL __fastcall D2COMP_DrawCompositeUnit(D2CharSelCompStrc * pCompUnit, int32_t 
       sGfxData.nFrameNumber = gnPentaSpinCursorFrame;
       sGfxData.pDC6 = pPentaSpinDC6;
       sGfxData.nDirection = 0;
-      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, pCompUnit->nScreenX + 5, pCompUnit->nScreenY - 5, -1, DRAW_LIGHTTRANSPARENT, nullptr);
+      D2gfx::D2GFX::DrawImage(&sGfxData, pCompUnit->nScreenX + 5, pCompUnit->nScreenY - 5, -1, DRAW_LIGHTTRANSPARENT, nullptr);
     }
 
     DC6* pEmblemDC6 = pCompUnit->pGuildEmblemImage;
@@ -2612,7 +2612,7 @@ BOOL __fastcall D2COMP_DrawCompositeUnit(D2CharSelCompStrc * pCompUnit, int32_t 
       sGfxData.nDirection = 0;
       sGfxData.nFrameNumber = 0;
       sGfxData.bLoaded = 1;
-      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, pCompUnit->nScreenX - 0x14, pCompUnit->nScreenY - 0x3c, -1, DRAW_SOLID, &sPalShift);
+      D2gfx::D2GFX::DrawImage(&sGfxData, pCompUnit->nScreenX - 0x14, pCompUnit->nScreenY - 0x3c, -1, DRAW_SOLID, &sPalShift);
     }
 
     if (!pCompUnit->ppCofCacheEntries) {
@@ -2666,7 +2666,7 @@ BOOL __fastcall D2COMP_DrawCompositeUnit(D2CharSelCompStrc * pCompUnit, int32_t 
         pPalette = (D2GamePalShiftGreenBloodStrc*)D2COMP_GetPaletteTransformTable(nTransform);
       }
 
-      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, pCompUnit->nScreenX, pCompUnit->nScreenY, nDrawColor, eDrawMode, pPalette);
+      D2gfx::D2GFX::DrawImage(&sGfxData, pCompUnit->nScreenX, pCompUnit->nScreenY, nDrawColor, eDrawMode, pPalette);
     }
 
     pCompUnit->nCurrentFrameFixed += pCompUnit->nFrameIncrement;
@@ -2699,7 +2699,7 @@ BOOL __fastcall D2COMP_DrawCompositeUnit(D2CharSelCompStrc * pCompUnit, int32_t 
       sGfxData.nFrameNumber = gnUniqueCursorFrame;
       sGfxData.pDC6 = pUniqueCursorDC6;
       sGfxData.nDirection = 0;
-      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, pCompUnit->nScreenX, pCompUnit->nScreenY + 10, -1, DRAW_LIGHTTRANSPARENT, nullptr);
+      D2gfx::D2GFX::DrawImage(&sGfxData, pCompUnit->nScreenX, pCompUnit->nScreenY + 10, -1, DRAW_LIGHTTRANSPARENT, nullptr);
     }
 
     return TRUE;
@@ -3999,7 +3999,7 @@ BOOL __fastcall DRAW_OOG_ChannelPlayers(D2CharSelCompStrc * pA3Q6Data) {
     }
 
     const int nTop = nYBottom - nBoxHeight;
-    D2gfx::D2GFX::D2GFX_DrawSolidRectEx(nLeft, nTop, nLeft + nMaxLineWidth, nYBottom, 0, DRAW_LESSTRANSPARENT);
+    D2gfx::D2GFX::DrawSolidRectEx(nLeft, nTop, nLeft + nMaxLineWidth, nYBottom, 0, DRAW_LESSTRANSPARENT);
     nXCenter += nShift;
 
     int nYPos = nTop + 3;

@@ -498,7 +498,7 @@
         "Draw",
         "memset",
         "GetBuySellBtnDC6",
-        "D2GFX_DrawImage",
+        "DrawImage",
         "GetMouseX",
         "GetMouseY",
         "SetAndReturnLastFont",

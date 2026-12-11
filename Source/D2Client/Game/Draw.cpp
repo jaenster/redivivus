@@ -359,14 +359,14 @@ static __forceinline int32_t * DRAW_GetIntensityTableForModeInline(int * pnTable
     return aIntensityTable_Mode0 + *pnIntensityMode * 0xc;
 }
 
-// Client-side render pass: iterates the under-floor wall-tile node list in a Wall2 cell, expires fade transitions whose timer has elapsed, then draws each visible tile (flag mask 0x1c000 set, 0x408 clear) via D2GFX_DrawWallTile or D2GFX_DrawTransWallTile depending on alpha. Samples DRAW_CoordIsInCoord for per-light RGBA values and fills a local D2GfxLightStrc array. Accounts for perspective vs. isometric screen-coordinate calculation.
+// Client-side render pass: iterates the under-floor wall-tile node list in a Wall2 cell, expires fade transitions whose timer has elapsed, then draws each visible tile (flag mask 0x1c000 set, 0x408 clear) via DrawWallTile or DrawTransWallTile depending on alpha. Samples DRAW_CoordIsInCoord for per-light RGBA values and fills a local D2GfxLightStrc array. Accounts for perspective vs. isometric screen-coordinate calculation.
 static void __stdcall WALL2_DrawUnderFloorTiles(D2GameViewStrc * pViewData, D2Wall2CellStrc * pWall2Cell) {
     if (!pWall2Cell->pUnderFloorList) {
       return;
     }
 
     const int nBorderType = UI::Path::DRAW_GetTypeOfBorder();
-    const int bPerspective = D2gfx::D2GFX::D2GFX_IsPerspectiveActive();
+    const int bPerspective = D2gfx::D2GFX::IsPerspectiveActive();
     const uint32_t dwTickCount = GetTickCount();
     for (D2Wall2DrawEntryStrc* pEntry = pWall2Cell->pUnderFloorList; pEntry; pEntry = pEntry->pNext) {
       D2DrlgTileDataStrc* pTileData = (D2DrlgTileDataStrc*)pEntry->pData;
@@ -407,9 +407,9 @@ static void __stdcall WALL2_DrawUnderFloorTiles(D2GameViewStrc * pViewData, D2Wa
       }
       BOOL bDrawn;
       if (nAlpha != 0xff) {
-        bDrawn = D2gfx::D2GFX::D2GFX_DrawTransWallTile(pTileData->pTileLibraryEntry, nScreenX, nScreenY, (D2GfxLightStrc*)&tLights, nBorderType, nAlpha);
+        bDrawn = D2gfx::D2GFX::DrawTransWallTile(pTileData->pTileLibraryEntry, nScreenX, nScreenY, (D2GfxLightStrc*)&tLights, nBorderType, nAlpha);
       } else {
-        bDrawn = D2gfx::D2GFX::D2GFX_DrawWallTile(pTileData->pTileLibraryEntry, nScreenX, nScreenY, (D2GfxLightStrc*)&tLights, nBorderType);
+        bDrawn = D2gfx::D2GFX::DrawWallTile(pTileData->pTileLibraryEntry, nScreenX, nScreenY, (D2GfxLightStrc*)&tLights, nBorderType);
       }
       if (bDrawn) {
         pTileData->nFlags |= 0x20000;
@@ -420,7 +420,7 @@ static void __stdcall WALL2_DrawUnderFloorTiles(D2GameViewStrc * pViewData, D2Wa
 // 1.14d mac: 00062b96
 D2_INLINE void __stdcall WALL2_DrawWallTilesWithAlpha(D2Wall2CellStrc * pWall2Cell, uint32_t eRenderPass, D2GameViewStrc * pCameraView) {
     const int nBorderType = UI::Path::DRAW_GetTypeOfBorder();
-    const int bPerspective = D2gfx::D2GFX::D2GFX_IsPerspectiveActive();
+    const int bPerspective = D2gfx::D2GFX::IsPerspectiveActive();
     const int nEngine = Rendering::GetCurrentEngine();
     const uint32_t dwTickCount = GetTickCount();
     const BOOL bIs3DEngine = nEngine >= 4;
@@ -496,9 +496,9 @@ D2_INLINE void __stdcall WALL2_DrawWallTilesWithAlpha(D2Wall2CellStrc * pWall2Ce
       }
       BOOL bDrawn;
       if (nAlpha != 0xff) {
-        bDrawn = D2gfx::D2GFX::D2GFX_DrawTransWallTile(pTileData->pTileLibraryEntry, nScreenX, nScreenY, (D2GfxLightStrc*)&tLights, nBorderType, nAlpha);
+        bDrawn = D2gfx::D2GFX::DrawTransWallTile(pTileData->pTileLibraryEntry, nScreenX, nScreenY, (D2GfxLightStrc*)&tLights, nBorderType, nAlpha);
       } else {
-        bDrawn = D2gfx::D2GFX::D2GFX_DrawWallTile(pTileData->pTileLibraryEntry, nScreenX, nScreenY, (D2GfxLightStrc*)&tLights, nBorderType);
+        bDrawn = D2gfx::D2GFX::DrawWallTile(pTileData->pTileLibraryEntry, nScreenX, nScreenY, (D2GfxLightStrc*)&tLights, nBorderType);
       }
       if (bDrawn) {
         pTileData->nFlags |= 0x20000;
@@ -506,7 +506,7 @@ D2_INLINE void __stdcall WALL2_DrawWallTilesWithAlpha(D2Wall2CellStrc * pWall2Ce
     }
 }
 
-// Per-frame world renderer for one game view: walks the Wall2 cell grid (nWall2GridDim^2 cells). For each cell it draws the wall-tile list, advancing each tile's fade animation (nCurrentAlpha interpolated between nAlphaStart/nAlphaEnd until nFadeEndTime, with the 3D-engine path), gathering per-tile light samples (DRAW_CoordIsInCoord into a D2GfxLightStrc[8]), computing screen coords (perspective vs ortho via the view center), and blitting via D2GFX_DrawWallTile or D2GFX_DrawTransWallTile depending on alpha. It then walks the cell's unit list and renders each unit through DRAW_WORLD_Unit with its sampled light color. Pure client draw; mutates only per-tile draw/state flags and alpha.
+// Per-frame world renderer for one game view: walks the Wall2 cell grid (nWall2GridDim^2 cells). For each cell it draws the wall-tile list, advancing each tile's fade animation (nCurrentAlpha interpolated between nAlphaStart/nAlphaEnd until nFadeEndTime, with the 3D-engine path), gathering per-tile light samples (DRAW_CoordIsInCoord into a D2GfxLightStrc[8]), computing screen coords (perspective vs ortho via the view center), and blitting via DrawWallTile or DrawTransWallTile depending on alpha. It then walks the cell's unit list and renders each unit through DRAW_WORLD_Unit with its sampled light color. Pure client draw; mutates only per-tile draw/state flags and alpha.
 void __fastcall dWallPass(D2GameViewStrc * pGameView) {
     uint8_t byIntensity;
     uint8_t byRed;
@@ -549,14 +549,14 @@ void __fastcall DRAW_WORLD_UnderFloor(D2GameViewStrc * pGameView) {
 
 // Draws a shadow-pass node that is not a unit: a wall tile's shadow, or a unit's shadows.
 static inline void DRAW_DrawShadowNode(D2GameViewStrc * pGameView, D2Wall2DrawEntryStrc * pShadowNode, uint32_t nScreenPanels) {
-    uint32_t bIsPerspective = D2gfx::D2GFX::D2GFX_IsPerspectiveActive();
+    uint32_t bIsPerspective = D2gfx::D2GFX::IsPerspectiveActive();
     if (pShadowNode->dwType & 1) {
       if (bIsPerspective) {
         D2DrlgTileDataStrc* pWallTileEntry = (D2DrlgTileDataStrc*)pShadowNode->pData;
-        D2gfx::D2GFX::D2GFX_DrawShadowTile(pWallTileEntry->pTileLibraryEntry, pShadowNode->nX, pShadowNode->nY, 4, nScreenPanels);
+        D2gfx::D2GFX::DrawShadowTile(pWallTileEntry->pTileLibraryEntry, pShadowNode->nX, pShadowNode->nY, 4, nScreenPanels);
       } else {
         D2DrlgTileDataStrc* pWallTileEntry = (D2DrlgTileDataStrc*)pShadowNode->pData;
-        D2gfx::D2GFX::D2GFX_DrawShadowTile(pWallTileEntry->pTileLibraryEntry, pGameView->pView.left - pGameView->nCenterX + pWallTileEntry->nScreenX, pWallTileEntry->nScreenY - pGameView->nCenterY + pGameView->pView.top, 4, nScreenPanels);
+        D2gfx::D2GFX::DrawShadowTile(pWallTileEntry->pTileLibraryEntry, pGameView->pView.left - pGameView->nCenterX + pWallTileEntry->nScreenX, pWallTileEntry->nScreenY - pGameView->nCenterY + pGameView->pView.top, 4, nScreenPanels);
       }
     } else if (pShadowNode->dwType & 2) {
       Engine::Gfx::DrawUnitShadows((D2UnitStrc*)pShadowNode->pData);
@@ -568,7 +568,7 @@ static inline void DRAW_DrawShadowNode(D2GameViewStrc * pGameView, D2Wall2DrawEn
 // call made with render pass constant 1 (dWallPass passes 0), guarded on the same cell slot. Cell
 // stride 0x24; grid loop is nWall2GridDim^2. In ViewDraw2 it is the call guarded by view flag bit 8.
 // @wasnamed DRAW_WORLD_Shadows
-// Iterates every Wall2 grid cell and renders all shadow-list nodes for that cell. For each node: if flags==0, samples lighting via DRAW_CoordIsInCoord and calls DRAW_WORLD_Unit; if flag bit 1 set, calls DrawUnitShadows; if flag bit 0 set and not perspective, calls D2GFX_DrawShadowTile with view-relative coords; if perspective, calls D2GFX_DrawShadowTile with raw node coords. After shadows, draws any alpha wall tiles for the cell.
+// Iterates every Wall2 grid cell and renders all shadow-list nodes for that cell. For each node: if flags==0, samples lighting via DRAW_CoordIsInCoord and calls DRAW_WORLD_Unit; if flag bit 1 set, calls DrawUnitShadows; if flag bit 0 set and not perspective, calls DrawShadowTile with view-relative coords; if perspective, calls DrawShadowTile with raw node coords. After shadows, draws any alpha wall tiles for the cell.
 void __fastcall dShadowPass(D2GameViewStrc * pGameView) {
     uint32_t nScreenPanels;
     D2Wall2CellStrc* pWall2Entry;

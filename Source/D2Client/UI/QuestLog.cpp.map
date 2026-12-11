@@ -546,7 +546,7 @@
       "calledFunctions": [
         "QUESTLOG_GetDrawPosition",
         "GetUIFlag",
-        "D2GFX_GetResolutionMode"
+        "GetResolutionMode"
       ],
       "usedTypes": [
         "int32_t",
@@ -641,7 +641,7 @@
         "GetLocaleString",
         "DRAW_text0",
         "DRAW_text",
-        "D2GFX_DrawImage",
+        "DrawImage",
         "GetMouseY",
         "GetMouseX",
         "QUESTLOG_IsPointInQuestLog"
@@ -1061,7 +1061,7 @@
         "CloseQuestLogWeird",
         "LoadQuestimages",
         "QUESTLOG_LoadQuestIconsForAct",
-        "D2GFX_DrawImage",
+        "DrawImage",
         "D2CheckExpansionGame",
         "CLIENT_CheckExpansion",
         "GetQuestInfo",
@@ -1108,7 +1108,7 @@
       "calledFunctions": [
         "QUESTLOG_OnMouseDown",
         "INV_GetItemDescDirtyFlag",
-        "D2GFX_GetResolutionMode",
+        "GetResolutionMode",
         "QUESTLOG_HitTestActTab",
         "QUESTLOG_HitTestQuestIcon",
         "QUESTLOG_HitTestOpenButton",
@@ -1276,7 +1276,7 @@
         "QUESTLOG_ShowQuestDescription",
         "QUESTLOG_HitTestQuestIcon",
         "QUESTLOG_ToggleQuestScreen",
-        "D2GFX_GetResolutionMode",
+        "GetResolutionMode",
         "GAMEDATA_ClearQueuedClicks",
         "SMsgBreakHandlerChain"
       ],

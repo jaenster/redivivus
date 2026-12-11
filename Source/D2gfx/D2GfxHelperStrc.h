@@ -22,24 +22,24 @@ struct D2TileLibraryEntryStrc;
 namespace D2gfx {
 
 // Function declarations
-void __fastcall fpDrawVisTile(uint8_t * pbTileData, int32_t nScreenX, int32_t nScreenY);
+void __fastcall DrawVisTile(uint8_t * pbTileData, int32_t nScreenX, int32_t nScreenY);
 // Stack-slot reuse: with perspective on, the low byte of the pCoords slot caches the first byte read through pCoords (tested against 0xf8).
-void __fastcall fpDrawWallTile(uint8_t * pTileData, int32_t nScreenX, int32_t nScreenY, int32_t * pnLightCorners);
-void __fastcall fpDrawBlendedVisTile(uint8_t * pTileData, int32_t nScreenX, int32_t nScreenY, uint8_t nAlpha);
-void __fastcall fpDrawRoofTile(uint8_t * pTileData, int32_t nScreenX, int32_t nScreenY, int * pCoords, uint8_t nAlpha);
+void __fastcall DrawWallTile(uint8_t * pTileData, int32_t nScreenX, int32_t nScreenY, int32_t * pnLightCorners);
+void __fastcall DrawBlendedVisTile(uint8_t * pTileData, int32_t nScreenX, int32_t nScreenY, uint8_t nAlpha);
+void __fastcall DrawRoofTile(uint8_t * pTileData, int32_t nScreenX, int32_t nScreenY, int * pCoords, uint8_t nAlpha);
 // Renders a single ground tile at isometric coordinates with perspective lighting. Checks collision bounds and dispatches to perspective or flat-shaded path based on RenderMode and quality settings.
-BOOL __fastcall fpDrawGroundTile(struct D2TileLibraryEntryStrc * nTileBlockPtr, int32_t nScreenX, int32_t nScreenY, struct D2GfxLightExStrc * nLightTablePtr);
-void __fastcall fpFillYBufferTable(void * ppvBits, int32_t nWidth, int32_t nHeight, int32_t a4);
+BOOL __fastcall DrawGroundTile(struct D2TileLibraryEntryStrc * nTileBlockPtr, int32_t nScreenX, int32_t nScreenY, struct D2GfxLightExStrc * nLightTablePtr);
+void __fastcall FillYBufferTable(void * ppvBits, int32_t nWidth, int32_t nHeight, int32_t a4);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2gfx)
-void __stdcall D2GFX_ClearYBuffer();
-void __fastcall DRAW_DrawWallTileWithLighting(uint8_t * nTileDataPtr, int32_t nScreenX, int32_t nScreenY, uint8_t nLightLevel);
-void __fastcall D2GFXHELPER_DrawGroundTileDispatch1(struct D2GroundSubTileStrc * pSubTile, uint8_t * pDst, uint8_t byLightVal);
-void __fastcall D2GFXHELPER_DrawGroundTileDispatch2(struct D2GroundSubTileStrc * nSubTilePtr, uint8_t * pDst, int * pLightCorners);
-void __fastcall D2GFXHELPER_DrawGroundTileWithLight(struct D2GroundSubTileStrc * pSubTile, int32_t nScreenX, int32_t nScreenY, uint8_t * pDstBase, uint8_t nLightVal);
-void __fastcall D2GFXHELPER_DrawGroundTileWithPerspectiveLight(struct D2GroundSubTileStrc * pSubTile, int32_t nScreenX, int32_t nScreenY, uint8_t * pDstBase, int * pLightCorners);
-void __stdcall D2GFX_SetupRenderFunctions();
-void Unreferenced_004f8dd0();
+void __stdcall ClearYBuffer();
+void __fastcall DrawDrawWallTileWithLighting(uint8_t * nTileDataPtr, int32_t nScreenX, int32_t nScreenY, uint8_t nLightLevel);
+void __fastcall DrawGroundTileDispatch1(struct D2GroundSubTileStrc * pSubTile, uint8_t * pDst, uint8_t byLightVal);
+void __fastcall DrawGroundTileDispatch2(struct D2GroundSubTileStrc * nSubTilePtr, uint8_t * pDst, int * pLightCorners);
+void __fastcall DrawGroundTileWithLight(struct D2GroundSubTileStrc * pSubTile, int32_t nScreenX, int32_t nScreenY, uint8_t * pDstBase, uint8_t nLightVal);
+void __fastcall DrawGroundTileWithPerspectiveLight(struct D2GroundSubTileStrc * pSubTile, int32_t nScreenX, int32_t nScreenY, uint8_t * pDstBase, int * pLightCorners);
+void __stdcall InitRenderFuncs();
+void Unknown1();
 #endif // D2_MODULE_D2gfx
 
 } // namespace D2gfx

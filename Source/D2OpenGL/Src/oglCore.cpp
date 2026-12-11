@@ -463,7 +463,7 @@ void OGL_SetPalette(BYTE * pPalette) {
     } while (iVar1 != 0x100);
 }
 
-// Was named RENDERER_GLIDE_ScalePaletteValue after its Windows Glide counterpart (Game.exe 005093f0); this is the OpenGL renderer's own copy.
+// Was named ScalePaletteValue after its Windows Glide counterpart (Game.exe 005093f0); this is the OpenGL renderer's own copy.
 // 1.14d mac: 002dfb94
 uint32_t OGL_ScalePaletteValue(int nIndex) {
     return UINT_ARRAY_005e9ee0[nIndex];
@@ -498,7 +498,7 @@ BOOL OGL_ResizeWindow(void * hWindow, int nResolutionMode) {
     return 1;
 }
 
-// Was named RENDERER_GLIDE_SetColorCombine after its Windows Glide counterpart (Game.exe 005094b0); this is the OpenGL renderer's own copy.
+// Was named SetColorCombine after its Windows Glide counterpart (Game.exe 005094b0); this is the OpenGL renderer's own copy.
 // 1.14d mac: 002dfc65
 void OGL_SetColorCombine(int nMode) {
     if (DAT_005525a0 == nMode) {

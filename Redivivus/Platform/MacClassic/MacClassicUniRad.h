@@ -32,7 +32,7 @@ struct BINK {
 };
 typedef BINK * HBINK;
 
-// BinkOpen flags D2Uni passes (the same values as Windows D2DDraw BINK_PlayVideoFile).
+// BinkOpen flags D2Uni passes (the same values as Windows D2DDraw BinkPlayVideoFile).
 enum {
     BINKFILEHANDLE = 0x00800000,
 };

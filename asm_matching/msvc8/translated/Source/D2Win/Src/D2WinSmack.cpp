@@ -88,8 +88,8 @@ BOOL __stdcall D2WINSMACK_LoadAndDecodeSmacker(::D2WinSmack * pSmack, char * szF
     }
 
     strncpy(pSmack->szFilePath, szFilePath, 0x100);
-    D2gfx::D2GFX::D2GFX_CloseSmacker(&pSmack->sSmackerCtx);
-    D2gfx::D2GFX::D2GFX_DecodeSmacker(pSmack->szFilePath, &pSmack->sSmackerCtx, nFlags);
+    D2gfx::D2GFX::CloseSmacker(&pSmack->sSmackerCtx);
+    D2gfx::D2GFX::DecodeSmacker(pSmack->szFilePath, &pSmack->sSmackerCtx, nFlags);
     strncpy(gpSmackerVideoBuffer, szFilePath, 0x104);
     gbSmackerVideoFlags = (uint8_t)nFlags;
     return 1;
@@ -103,7 +103,7 @@ BOOL __stdcall D2WINSMACK_CloseAndDeleteFile(::D2WinSmack * pSmack) {
       exit(-1);
     }
 
-    D2gfx::D2GFX::D2GFX_CloseSmacker(&pSmack->sSmackerCtx);
+    D2gfx::D2GFX::CloseSmacker(&pSmack->sSmackerCtx);
     if (!gbSmackerKeepTempFile) {
       /* LPCSTR lpFileName for DeleteFileA */ DeleteFileA(pSmack->szFilePath);
     }
@@ -158,7 +158,7 @@ BOOL __fastcall Draw(::D2WinSmack * pSmack) {
         gbSmackerKeepTempFile = 0;
       }
 
-      D2gfx::D2GFX::D2GFX_PlayerSmacker(&pSmack->sSmackerCtx);
+      D2gfx::D2GFX::PlayerSmacker(&pSmack->sSmackerCtx);
       return 1;
     }
 

@@ -1839,7 +1839,7 @@
         "dSceneTransitionDraw",
         "GetTickCount",
         "DRAW_GetTypeOfBorder",
-        "D2GFX_DrawSolidRectAlpha"
+        "DrawSolidRectAlpha"
       ],
       "usedTypes": [
         "int32_t",

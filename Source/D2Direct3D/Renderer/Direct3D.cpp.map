@@ -79,7 +79,7 @@
       "usedTypes": []
     },
     {
-      "name": "D3D_EnumTextureFormatsCallback",
+      "name": "D3DEnumTextureFormatsCallback",
       "address": "006b1b60",
       "lines": [
         {
@@ -89,7 +89,7 @@
       ],
       "namespace": "D2Direct3D::Renderer::Direct3D",
       "calledFunctions": [
-        "D3D_EnumTextureFormatsCallback"
+        "D3DEnumTextureFormatsCallback"
       ],
       "usedTypes": [
         "DDPIXELFORMAT"
@@ -118,9 +118,9 @@
       "namespace": "D2Direct3D::Renderer::Direct3D",
       "calledFunctions": [
         "ClearCaches",
-        "D3DFLOOR_Free",
-        "D3DSUBTILE_Free",
-        "D3DTEXCACHE_Free"
+        "Free",
+        "Free",
+        "D3DTexCacheFree"
       ],
       "dh": "e8910304"
     },
@@ -243,7 +243,7 @@
       ]
     },
     {
-      "name": "PALETTE_GetColorByIndex",
+      "name": "PaletteGetColorByIndex",
       "address": "006b1d50",
       "lines": [
         {
@@ -253,7 +253,7 @@
       ],
       "namespace": "D2Direct3D::Renderer::Direct3D",
       "calledFunctions": [
-        "PALETTE_GetColorByIndex"
+        "PaletteGetColorByIndex"
       ],
       "usedTypes": [
         "uint32_t"
@@ -291,7 +291,7 @@
       ]
     },
     {
-      "name": "RENDERER_D3D_ConvertPalettedTo16Bit",
+      "name": "ConvertPalettedTo16Bit",
       "address": "006b1dc0",
       "lines": [
         {
@@ -301,7 +301,7 @@
       ],
       "namespace": "D2Direct3D::Renderer::Direct3D",
       "calledFunctions": [
-        "RENDERER_D3D_ConvertPalettedTo16Bit"
+        "ConvertPalettedTo16Bit"
       ],
       "usedTypes": [
         "uint16_t",
@@ -336,7 +336,7 @@
       ]
     },
     {
-      "name": "RENDERER_D3D_ConvertPalettedTo32Bit",
+      "name": "ConvertPalettedTo32Bit",
       "address": "006b1e30",
       "lines": [
         {
@@ -346,7 +346,7 @@
       ],
       "namespace": "D2Direct3D::Renderer::Direct3D",
       "calledFunctions": [
-        "RENDERER_D3D_ConvertPalettedTo32Bit"
+        "ConvertPalettedTo32Bit"
       ],
       "usedTypes": [
         "uint32_t",
@@ -381,7 +381,7 @@
       ]
     },
     {
-      "name": "RENDERER_D3D_SetBlendMode",
+      "name": "SetBlendMode2",
       "address": "006b1ea0",
       "lines": [
         {
@@ -391,7 +391,7 @@
       ],
       "namespace": "D2Direct3D::Renderer::Direct3D",
       "calledFunctions": [
-        "RENDERER_D3D_SetBlendMode"
+        "SetBlendMode2"
       ],
       "dh": "24331e35",
       "paramStorage": [
@@ -426,7 +426,7 @@
       ]
     },
     {
-      "name": "RENDERER_D3D_SetTextureFilterMode",
+      "name": "SetTextureFilterMode",
       "address": "006b2030",
       "lines": [
         {
@@ -436,7 +436,7 @@
       ],
       "namespace": "D2Direct3D::Renderer::Direct3D",
       "calledFunctions": [
-        "RENDERER_D3D_SetTextureFilterMode"
+        "SetTextureFilterMode"
       ],
       "dh": "404cccd9",
       "paramStorage": [
@@ -502,7 +502,7 @@
       ]
     },
     {
-      "name": "DIRECTD3D_LogError",
+      "name": "DirectD3DLogError",
       "address": "006b20e0",
       "lines": [
         {
@@ -512,7 +512,7 @@
       ],
       "namespace": "D2Direct3D::Renderer::Direct3D",
       "calledFunctions": [
-        "DIRECTD3D_LogError",
+        "DirectD3DLogError",
         "LOGFILE_WriteStringToFile"
       ],
       "dh": "31f51c4e",
@@ -528,7 +528,7 @@
       ]
     },
     {
-      "name": "DIRECT3D_GetPerspectiveMode",
+      "name": "GetPerspectiveMode",
       "address": "006b2f20",
       "lines": [
         {
@@ -538,7 +538,7 @@
       ],
       "namespace": "D2Direct3D::Renderer::Direct3D",
       "calledFunctions": [
-        "DIRECT3D_GetPerspectiveMode"
+        "GetPerspectiveMode"
       ],
       "usedTypes": [
         "uint32_t"
@@ -546,7 +546,7 @@
       "dh": "ab647dfd"
     },
     {
-      "name": "DIRECT3D_SetPerspectiveMode",
+      "name": "SetPerspectiveMode",
       "address": "006b2f30",
       "lines": [
         {
@@ -556,7 +556,7 @@
       ],
       "namespace": "D2Direct3D::Renderer::Direct3D",
       "calledFunctions": [
-        "DIRECT3D_SetPerspectiveMode"
+        "SetPerspectiveMode"
       ],
       "dh": "101d47ab",
       "paramStorage": [
@@ -567,7 +567,7 @@
       ]
     },
     {
-      "name": "RENDERER_D3D_SaveDeviceConfigToRegistry",
+      "name": "SaveDeviceConfigToRegistry",
       "address": "006b2f60",
       "lines": [
         {
@@ -577,7 +577,7 @@
       ],
       "namespace": "D2Direct3D::Renderer::Direct3D",
       "calledFunctions": [
-        "RENDERER_D3D_SaveDeviceConfigToRegistry",
+        "SaveDeviceConfigToRegistry",
         "sprintf",
         "CRT_ReturnValue"
       ],
@@ -599,7 +599,7 @@
       ]
     },
     {
-      "name": "RENDERER_D3D_AllocateTextureCaches",
+      "name": "AllocTextureCaches",
       "address": "006b3080",
       "lines": [
         {
@@ -609,13 +609,13 @@
       ],
       "namespace": "D2Direct3D::Renderer::Direct3D",
       "calledFunctions": [
-        "RENDERER_D3D_AllocateTextureCaches",
-        "RENDERER_D3D_CreateSmackerSurfaces",
-        "RENDERER_D3D_InitializeTextureCachePool",
-        "RENDERER_D3D_InitializeFontSystem",
-        "D3DFLOOR_Initialize",
-        "D3DSUBTILE_Initialize",
-        "RENDERER_D3D_InitializeTexturePools",
+        "AllocTextureCaches",
+        "CreateSmackerSurfaces",
+        "RendererInitTextureCachePool",
+        "InitFontSystem",
+        "Init",
+        "Init",
+        "InitTexturePools",
         "GfxSetSpriteCacheFreeCallback"
       ],
       "usedTypes": [
@@ -624,7 +624,7 @@
       "dh": "c1d3fce9"
     },
     {
-      "name": "RENDERER_D3D_FreeTextureCaches",
+      "name": "FreeTextureCaches",
       "address": "006b32b0",
       "lines": [
         {
@@ -634,18 +634,18 @@
       ],
       "namespace": "D2Direct3D::Renderer::Direct3D",
       "calledFunctions": [
-        "RENDERER_D3D_FreeTextureCaches",
-        "RENDERER_D3D_ReleaseSmackerSurfaces",
-        "RENDERER_D3D_ReleaseFontTextures",
-        "D3DFLOOR_Free",
-        "D3DSUBTILE_Free",
-        "D3DTEXCACHE_Free",
-        "RENDERER_D3D_ReleaseTexturePools"
+        "FreeTextureCaches",
+        "ReleaseSmackerSurfaces",
+        "ReleaseFontTextures",
+        "Free",
+        "Free",
+        "D3DTexCacheFree",
+        "ReleaseTexturePools"
       ],
       "dh": "9c050f0c"
     },
     {
-      "name": "RENDERER_D3D_ReleaseDevice",
+      "name": "ReleaseDevice",
       "address": "006b3320",
       "lines": [
         {
@@ -655,16 +655,16 @@
       ],
       "namespace": "D2Direct3D::Renderer::Direct3D",
       "calledFunctions": [
-        "RENDERER_D3D_ReleaseDevice",
-        "RENDERER_D3D_ReleaseGroundTileCache",
-        "D3D_FreeSystemMemoryTexturesForTiles",
-        "RENDERER_D3D_FreeTextureCaches",
-        "DIRECTD3D_LogError"
+        "ReleaseDevice",
+        "ReleaseGroundTileCache",
+        "FreeSystemMemoryTexturesForTiles",
+        "FreeTextureCaches",
+        "DirectD3DLogError"
       ],
       "dh": "37a82f07"
     },
     {
-      "name": "RENDERER_D3D_DestroyWindow",
+      "name": "RendererDestroyWindow",
       "address": "006b3400",
       "lines": [
         {
@@ -674,13 +674,13 @@
       ],
       "namespace": "D2Direct3D::Renderer::Direct3D",
       "calledFunctions": [
-        "RENDERER_D3D_DestroyWindow",
-        "RENDERER_D3D_ReleaseDevice"
+        "RendererDestroyWindow",
+        "ReleaseDevice"
       ],
       "dh": "54a3bd11"
     },
     {
-      "name": "RENDERER_D3D_InitializeCutsceneMode",
+      "name": "InitCutsceneMode",
       "address": "006b3420",
       "lines": [
         {
@@ -690,12 +690,12 @@
       ],
       "namespace": "D2Direct3D::Renderer::Direct3D",
       "calledFunctions": [
-        "RENDERER_D3D_InitializeCutsceneMode",
+        "InitCutsceneMode",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "memset",
-        "DIRECTD3D_LogError",
+        "DirectD3DLogError",
         "LOGFILE_WriteStringToFile"
       ],
       "usedTypes": [
@@ -716,8 +716,8 @@
       "namespace": "D2Direct3D::Renderer::Direct3D",
       "calledFunctions": [
         "BeginCutScene",
-        "RENDERER_D3D_ReleaseDevice",
-        "RENDERER_D3D_InitializeCutsceneMode"
+        "ReleaseDevice",
+        "InitCutsceneMode"
       ],
       "dh": "626600da"
     },
@@ -734,7 +734,7 @@
       "calledFunctions": [
         "SetGamma",
         "FillArrayWithRandomInts",
-        "DIRECTD3D_LogError"
+        "DirectD3DLogError"
       ],
       "usedTypes": [
         "uint32_t"
@@ -760,7 +760,7 @@
       "calledFunctions": [
         "GetBackBuffer",
         "memset",
-        "DIRECTD3D_LogError"
+        "DirectD3DLogError"
       ],
       "usedTypes": [
         "DDSURFACEDESC",
@@ -775,7 +775,7 @@
       ]
     },
     {
-      "name": "RENDERER_D3D_CreateSystemMemoryTexture",
+      "name": "CreateSystemMemoryTexture",
       "address": "006b3730",
       "lines": [
         {
@@ -785,9 +785,9 @@
       ],
       "namespace": "D2Direct3D::Renderer::Direct3D",
       "calledFunctions": [
-        "RENDERER_D3D_CreateSystemMemoryTexture",
+        "CreateSystemMemoryTexture",
         "memset",
-        "DIRECTD3D_LogError"
+        "DirectD3DLogError"
       ],
       "usedTypes": [
         "DDSURFACEDESC",
@@ -817,7 +817,7 @@
       ]
     },
     {
-      "name": "RENDERER_D3D_ClearBackbuffer",
+      "name": "ClearBackbuffer",
       "address": "006b3800",
       "lines": [
         {
@@ -827,9 +827,9 @@
       ],
       "namespace": "D2Direct3D::Renderer::Direct3D",
       "calledFunctions": [
-        "RENDERER_D3D_ClearBackbuffer",
+        "ClearBackbuffer",
         "memset",
-        "DIRECTD3D_LogError"
+        "DirectD3DLogError"
       ],
       "usedTypes": [
         "DDSURFACEDESC",
@@ -838,7 +838,7 @@
       "dh": "833d8eb6"
     },
     {
-      "name": "RENDERER_D3D_CopySurfacePixels",
+      "name": "CopySurfacePixels",
       "address": "006b38a0",
       "lines": [
         {
@@ -848,10 +848,10 @@
       ],
       "namespace": "D2Direct3D::Renderer::Direct3D",
       "calledFunctions": [
-        "RENDERER_D3D_CopySurfacePixels",
+        "CopySurfacePixels",
         "memset",
         "memcpy",
-        "DIRECTD3D_LogError"
+        "DirectD3DLogError"
       ],
       "usedTypes": [
         "DDSURFACEDESC",
@@ -875,7 +875,7 @@
       ]
     },
     {
-      "name": "RENDERER_DIRECT3D_ErrorLog",
+      "name": "ErrorLog",
       "address": "006b39b0",
       "lines": [
         {
@@ -885,9 +885,9 @@
       ],
       "namespace": "D2Direct3D::Renderer::Direct3D",
       "calledFunctions": [
-        "RENDERER_DIRECT3D_ErrorLog",
+        "ErrorLog",
         "LOGFILE_WriteStringToFile",
-        "DIRECTD3D_LogError"
+        "DirectD3DLogError"
       ],
       "dh": "e64d6fd8",
       "paramStorage": [
@@ -902,7 +902,7 @@
       ]
     },
     {
-      "name": "RENDERER_D3D_EnumDisplayModeCallback",
+      "name": "EnumDisplayModeCallback",
       "address": "006b3fd0",
       "lines": [
         {
@@ -912,11 +912,11 @@
       ],
       "namespace": "D2Direct3D::Renderer::Direct3D",
       "calledFunctions": [
-        "RENDERER_D3D_EnumDisplayModeCallback",
+        "EnumDisplayModeCallback",
         "LOGFILE_WriteStringToFile",
         "memset",
-        "DIRECTD3D_LogError",
-        "RENDERER_DIRECT3D_ErrorLog"
+        "DirectD3DLogError",
+        "ErrorLog"
       ],
       "usedTypes": [
         "D2D3DDeviceSlotStrc",
@@ -954,8 +954,8 @@
         "GetGlobalPointer",
         "LOGFILE_WriteStringToFile",
         "strncpy",
-        "RENDERER_DIRECT3D_ErrorLog",
-        "DIRECTD3D_LogError"
+        "ErrorLog",
+        "DirectD3DLogError"
       ],
       "usedTypes": [
         "D2D3DDeviceSlotStrc",
@@ -1032,8 +1032,8 @@
         "BootDirect3d",
         "LOGFILE_WriteStringToFile",
         "FAULT_ShowFormattedErrorWithArgs",
-        "DIRECTD3D_LogError",
-        "RENDERER_D3D_SaveDeviceConfigToRegistry"
+        "DirectD3DLogError",
+        "SaveDeviceConfigToRegistry"
       ],
       "usedTypes": [
         "ATOM",
@@ -1062,7 +1062,7 @@
       "dh": "e0ce1468"
     },
     {
-      "name": "Initialize",
+      "name": "Init",
       "address": "006b4e80",
       "lines": [
         {
@@ -1072,7 +1072,7 @@
       ],
       "namespace": "D2Direct3D::Renderer::Direct3D",
       "calledFunctions": [
-        "Initialize",
+        "Init",
         "GetGlobalPointer",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -1096,7 +1096,7 @@
       ]
     },
     {
-      "name": "RENDERER_D3D_ReleaseFontTextures",
+      "name": "ReleaseFontTextures",
       "address": "006b7250",
       "lines": [
         {
@@ -1106,7 +1106,7 @@
       ],
       "namespace": "D2Direct3D::Renderer::Direct3D",
       "calledFunctions": [
-        "RENDERER_D3D_ReleaseFontTextures"
+        "ReleaseFontTextures"
       ],
       "usedTypes": [
         "IDirectDrawSurface7"

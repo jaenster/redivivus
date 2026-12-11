@@ -109,7 +109,7 @@ void OGL_DrawLight(DWORD * pLight, DWORD * pPlayerLight, int nX, int nY) {
 
 }
 
-// Was named RENDERER_GLIDE_AreBlendedShadowsEnabled after its Windows Glide counterpart (Game.exe 0050bf40); this is the OpenGL renderer's own copy.
+// Was named AreBlendedShadowsEnabled after its Windows Glide counterpart (Game.exe 0050bf40); this is the OpenGL renderer's own copy.
 // 1.14d mac: 002dfeff
 BOOL OGL_AreBlendedShadowsEnabled() {
     return PTR_005e9e14->bBlendedShadows;

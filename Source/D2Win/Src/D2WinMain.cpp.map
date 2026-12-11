@@ -512,7 +512,7 @@
       "calledFunctions": [
         "DrawCursorOOG",
         "memset",
-        "D2GFX_DrawImage"
+        "DrawImage"
       ],
       "usedTypes": [
         "D2GfxDataStrc"
@@ -555,16 +555,16 @@
       "namespace": "D2Win::Src::D2WinMain",
       "calledFunctions": [
         "RENDERER_DrawOutOfGameScene",
-        "D2GFX_EndCutSceneReturnSceneState",
-        "D2GFX_GetScreenSize",
-        "D2GFX_BeginScene",
-        "D2GFX_ClearScreen",
+        "EndCutSceneReturnSceneState",
+        "GetScreenSize",
+        "BeginScene",
+        "ClearScreen",
         "memset",
-        "D2GFX_DrawImage",
+        "DrawImage",
         "DRAW_UI_Sprites",
-        "D2GFX_DrawSolidRectAlpha",
+        "DrawSolidRectAlpha",
         "DrawCursorOOG",
-        "D2GFX_EndScene",
+        "EndScene",
         "D2WINMAIN_FreeLeadingFormControls"
       ],
       "usedTypes": [
@@ -756,10 +756,10 @@
         "D2WIN_HandleSystemCommand",
         "IsFullscreen",
         "GetHwnd",
-        "D2GFX_GetResolutionMode",
-        "D2GFX_GetWindowSizeByResolutionMode",
-        "D2GFX_GetFixAspect",
-        "D2GFX_UpdateWindowSize"
+        "GetResolutionMode",
+        "GetWindowSizeByResolutionMode",
+        "GetFixAspect",
+        "UpdateWindowSize"
       ],
       "usedTypes": [
         "D2UIMouseMsgStrc",
@@ -791,12 +791,12 @@
       "calledFunctions": [
         "D2WIN_HandleActivation",
         "SOUND_GetMusicVolume",
-        "D2GFX_OnActivationChange",
+        "OnActivationChange",
         "GetErrorState",
         "D2WINPALETTE_SetPaletteIndex",
         "SOUND_SetMusicVolume",
-        "D2GFX_CheckCutScene",
-        "D2GFX_EndCutSceneReturnSceneState"
+        "CheckCutScene",
+        "EndCutSceneReturnSceneState"
       ],
       "usedTypes": [
         "D2UIMouseMsgStrc",
@@ -865,9 +865,9 @@
       "calledFunctions": [
         "D2WIN_TakeThrottledScreenshot",
         "GetTickCount",
-        "D2GFX_GetScreenSize",
+        "GetScreenSize",
         "AllocClientMemory",
-        "D2GFX_GetBackBuffer",
+        "GetBackBuffer",
         "D2WIN_SaveScreenshotToFile",
         "FreeClientMemory"
       ],
@@ -1225,7 +1225,7 @@
       "calledFunctions": [
         "D2GFX_PreSetupBeforeCreatingWindow",
         "SetCompressedDataGlobalAndSaveItToRegistry",
-        "D2GFX_Initialize"
+        "Init"
       ],
       "usedTypes": [
         "eD2RendererMode"
@@ -1314,8 +1314,8 @@
       "calledFunctions": [
         "MOUSE_CaptureMousePosition",
         "UpdateOSCursorVisibilty",
-        "D2GFX_GetScreenSize",
-        "D2GFX_IsWindowActive"
+        "GetScreenSize",
+        "IsWindowActive"
       ],
       "usedTypes": [
         "D2UIMouseMsgStrc",
@@ -1371,9 +1371,9 @@
       "calledFunctions": [
         "TakeScreenshot",
         "GetTickCount",
-        "D2GFX_GetScreenSize",
+        "GetScreenSize",
         "AllocClientMemory",
-        "D2GFX_GetBackBuffer",
+        "GetBackBuffer",
         "D2WIN_SaveScreenshotToFile",
         "FreeClientMemory"
       ],

@@ -76,10 +76,10 @@ static int g_pFontTextureBuffer[96] = {}; D2_STATIC_GUARD(g_pFontTextureBuffer, 
 
 namespace D2Direct3D::Renderer {
 
-void __stdcall RENDERER_D3D_CreateFontTextures() {
+void __stdcall CreateFontTextures() {
     // Static local variables (originally global data)
-    static uint32_t gnD3DFontTextColor = 0xffffff; D2_STATIC_GUARD(gnD3DFontTextColor, "D2Direct3D::Renderer::RENDERER_D3D_CreateFontTextures::gnD3DFontTextColor");
-    static COLORREF gnD3DFontBkColor = 0; D2_STATIC_GUARD(gnD3DFontBkColor, "D2Direct3D::Renderer::RENDERER_D3D_CreateFontTextures::gnD3DFontBkColor");
+    static uint32_t gnD3DFontTextColor = 0xffffff; D2_STATIC_GUARD(gnD3DFontTextColor, "D2Direct3D::Renderer::CreateFontTextures::gnD3DFontTextColor");
+    static COLORREF gnD3DFontBkColor = 0; D2_STATIC_GUARD(gnD3DFontBkColor, "D2Direct3D::Renderer::CreateFontTextures::gnD3DFontBkColor");
 
     HDC hDC = CreateCompatibleDC(nullptr);
     HFONT hFont = CreateFontA(10, 0, 0, 0, FW_NORMAL, 0, 0, 0, ANSI_CHARSET, OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS, DEFAULT_QUALITY, FIXED_PITCH, "Courier");
@@ -94,7 +94,7 @@ void __stdcall RENDERER_D3D_CreateFontTextures() {
 
     IDirectDrawSurface7* pMemorySurface = nullptr;
     IDirect3DTexture2* pMemoryTexture = nullptr;
-    RENDERER_D3D_CreateSystemMemoryTexture(&pMemorySurface, &pMemoryTexture, 8, 0x10);
+    CreateSystemMemoryTexture(&pMemorySurface, &pMemoryTexture, 8, 0x10);
     for (int nChar = ' '; nChar <= 0x7f; ++nChar) {
       char chChar = (char)nChar;
       DrawTextA(hDC, &chChar, 1, &rectGlyph, 0);
@@ -103,7 +103,7 @@ void __stdcall RENDERER_D3D_CreateFontTextures() {
       memset(&ddsdSurface.dwFlags, 0, sizeof(ddsdSurface) - sizeof(ddsdSurface.dwSize));
       DWORD dwHResult = pMemorySurface->Lock(nullptr, &ddsdSurface, 0x21, nullptr);
       if (dwHResult) {
-        DIRECTD3D_LogError("Failed to lock memory surface", dwHResult);
+        DirectD3DLogError("Failed to lock memory surface", dwHResult);
       }
 
       uint16_t* pPixel = (uint16_t*)ddsdSurface.lpSurface;
@@ -119,16 +119,16 @@ void __stdcall RENDERER_D3D_CreateFontTextures() {
 
       dwHResult = pMemorySurface->Unlock(nullptr);
       if (dwHResult) {
-        DIRECTD3D_LogError("Failed to unlock memory surface", dwHResult);
+        DirectD3DLogError("Failed to unlock memory surface", dwHResult);
       }
 
-      if (!RENDERER_D3D_CreateSurfaceWithTexture((IDirectDrawSurface7**)&g_pFontTextureSurface[nChar - ' '], &g_pFontTextureHandle[nChar - ' '], 8, 0x10)) {
+      if (!CreateSurfaceWithTexture((IDirectDrawSurface7**)&g_pFontTextureSurface[nChar - ' '], &g_pFontTextureHandle[nChar - ' '], 8, 0x10)) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xbf);
         exit(-1);
       }
 
       if (gnD3DTextureCapFlags & Fog::BitBuffer::gadwBitMasks[10]) {
-        RENDERER_D3D_CopySurfacePixels((IDirectDrawSurface7*)g_pFontTextureSurface[nChar - ' '], pMemorySurface, 0x10);
+        CopySurfacePixels((IDirectDrawSurface7*)g_pFontTextureSurface[nChar - ' '], pMemorySurface, 0x10);
       } else {
         ((IDirect3DTexture2*)g_pFontTextureHandle[nChar - ' '])->Load(pMemoryTexture);
       }
@@ -142,7 +142,7 @@ void __stdcall RENDERER_D3D_CreateFontTextures() {
     DeleteDC(hDC);
 }
 
-void __fastcall Unreferenced_006b74f0(void * pPalette) {
+void __fastcall SetFontTexturesPalette(void * pPalette) {
     if (!pPalette) {
       return;
     }
@@ -152,14 +152,14 @@ void __fastcall Unreferenced_006b74f0(void * pPalette) {
       if (pSurface) {
         DWORD nResult = pSurface->SetPalette((IDirectDrawPalette*)pPalette);
         if (nResult) {
-          DIRECTD3D_LogError("SetPalette (debug font surface)", nResult);
+          DirectD3DLogError("SetPalette (debug font surface)", nResult);
           return;
         }
       }
     }
 }
 
-static int __stdcall RENDERER_D3D_DrawGlyph(char cGlyph, int nPosX, int nPosY) {
+static int __stdcall DrawGlyph(char cGlyph, int nPosX, int nPosY) {
     if (nPosX > 0x280) {
       return 0;
     }
@@ -191,12 +191,12 @@ void __fastcall DrawString(int nPosX, int nPosY, char * szFormat, va_list va) {
     char szText[512];
     int nCharCount = wvsprintfA(szText, szFormat, va);
     int nStartX = nPosX;
-    RENDERER_D3D_SetBlendMode(1);
+    SetBlendMode2(1);
     SetBlendMode(1);
-    RENDERER_D3D_SetTextureFilterMode(1);
+    SetTextureFilterMode(1);
     for (iChar = 0; iChar < nCharCount; iChar++) {
       int nGlyphAdvance;
-      nGlyphAdvance = RENDERER_D3D_DrawGlyph(szText[iChar], nPosX, nPosY);
+      nGlyphAdvance = DrawGlyph(szText[iChar], nPosX, nPosY);
       nPosX += nGlyphAdvance;
       if (szText[iChar] == '\n') {
         nPosY += 0xc;
@@ -205,8 +205,8 @@ void __fastcall DrawString(int nPosX, int nPosY, char * szFormat, va_list va) {
     }
 }
 
-int __fastcall RENDERER_D3D_InitializeFontSystem(int nBaseOffset) {
-    RENDERER_D3D_CreateFontTextures();
+int __fastcall InitFontSystem(int nBaseOffset) {
+    CreateFontTextures();
     gD3DFontVertex0[0].fX = 0.0;
     gD3DFontVertex0[0].fY = 0.0;
     gD3DFontVertex0[0].dwDiffuse = -1;
@@ -238,7 +238,7 @@ int __fastcall RENDERER_D3D_InitializeFontSystem(int nBaseOffset) {
     return nBaseOffset + 0x6000;
 }
 
-BOOL __stdcall RENDERER_D3D_IsShadowBlendingEnabled() {
+BOOL __stdcall IsShadowBlendingEnabled() {
     return pD2GFXRenderedDataStrc->bBlendedShadows;
 }
 
@@ -260,9 +260,9 @@ void __fastcall DrawSolidRectEx(int nXStart, int nYStart, int nXEnd, int nYEnd, 
       exit(-1);
     }
 
-    RENDERER_D3D_SetBlendMode(2);
+    SetBlendMode2(2);
     SetBlendMode(4);
-    RENDERER_D3D_SetTextureFilterMode(1);
+    SetTextureFilterMode(1);
     float fLeft = (float)nXStart;
     fV0x[0].fX = fLeft;
     float fTop = (float)nYStart;
@@ -291,7 +291,7 @@ void __fastcall DrawSolidRectEx(int nXStart, int nYStart, int nXEnd, int nYEnd, 
     fV0x[3].fU = 0.0;
     fV0x[3].fV = 0.0;
     fV0x[3].fY = fTop;
-    uint32_t dwPaletteColor = PALETTE_GetColorByIndex((uint32_t)dwColor) & 0xffffff;
+    uint32_t dwPaletteColor = PaletteGetColorByIndex((uint32_t)dwColor) & 0xffffff;
     switch (nDrawMode) {
       case 0:
         {
@@ -338,9 +338,9 @@ void __fastcall DrawSolidRectAlpha(int nXStart, int nYStart, int nXEnd, int nYEn
       exit(-1);
     }
 
-    RENDERER_D3D_SetBlendMode(2);
+    SetBlendMode2(2);
     SetBlendMode(4);
-    RENDERER_D3D_SetTextureFilterMode(1);
+    SetTextureFilterMode(1);
     float fLeft = (float)nXStart;
     fV0x[0].fX = fLeft;
     float fTop = (float)nYStart;
@@ -369,7 +369,7 @@ void __fastcall DrawSolidRectAlpha(int nXStart, int nYStart, int nXEnd, int nYEn
     fV0x[3].fU = 0.0;
     fV0x[3].fV = 0.0;
     fV0x[3].fY = fTop;
-    uint32_t dwPaletteColor = PALETTE_GetColorByIndex((uint8_t)dwColor);
+    uint32_t dwPaletteColor = PaletteGetColorByIndex((uint8_t)dwColor);
     fV0x[0].dwDiffuse = dwPaletteColor & 0xffffff | (uint32_t)nAlpha << 0x18;
     fV0x[1].dwDiffuse = fV0x[0].dwDiffuse;
     fV0x[2].dwDiffuse = fV0x[0].dwDiffuse;
@@ -383,8 +383,8 @@ void __fastcall DrawLine(int nXStart, int nYStart, int nXEnd, int nYEnd, BYTE dw
       return;
     }
 
-    uint32_t dwRGBColor = PALETTE_GetColorByIndex((uint32_t)dwColor);
-    RENDERER_D3D_SetBlendMode(2);
+    uint32_t dwRGBColor = PaletteGetColorByIndex((uint32_t)dwColor);
+    SetBlendMode2(2);
     if (nAlpha == 0xff) {
       SetBlendMode(1);
     } else {
@@ -392,7 +392,7 @@ void __fastcall DrawLine(int nXStart, int nYStart, int nXEnd, int nYEnd, BYTE dw
       dwRGBColor = dwRGBColor & 0xffffff | (uint32_t)nAlpha << 0x18;
     }
 
-    RENDERER_D3D_SetTextureFilterMode(1);
+    SetTextureFilterMode(1);
     if (nXStart == nXEnd && nYStart == nYEnd) {
       v1[1].dwDiffuse = dwRGBColor;
       v1[1].fX = (float)nXStart;

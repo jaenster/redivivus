@@ -4,7 +4,7 @@
   "file": "Source/D2Direct3D/Src/d3dCore.cpp",
   "functions": [
     {
-      "name": "RENDERER_D3D_InitializeDevice",
+      "name": "InitDevice",
       "address": "006b4fd0",
       "lines": [
         {
@@ -14,18 +14,18 @@
       ],
       "namespace": "D2Direct3D::Renderer::Direct3D",
       "calledFunctions": [
-        "RENDERER_D3D_InitializeDevice",
+        "InitDevice",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "DIRECTD3D_LogError",
-        "RENDERER_D3D_ReleaseDevice",
+        "DirectD3DLogError",
+        "ReleaseDevice",
         "memset",
-        "RENDERER_D3D_SetTextureFilterMode",
-        "RENDERER_D3D_AllocateTextureCaches",
-        "D3D_CreateSystemMemoryTexturesForTiles",
-        "RENDERER_D3D_InitGroundTileCache",
-        "RENDERER_DIRECT3D_ErrorLog"
+        "SetTextureFilterMode",
+        "AllocTextureCaches",
+        "CreateSystemMemoryTexturesForTiles",
+        "InitGroundTileCache",
+        "ErrorLog"
       ],
       "usedTypes": [
         "D3DVIEWPORT",
@@ -45,7 +45,7 @@
       ]
     },
     {
-      "name": "Unreferenced_006b5520",
+      "name": "ClearAndFlip",
       "address": "006b5520",
       "lines": [
         {
@@ -55,8 +55,8 @@
       ],
       "namespace": "D2Direct3D::Renderer::Direct3D",
       "calledFunctions": [
-        "Unreferenced_006b5520",
-        "RENDERER_D3D_ClearBackbuffer"
+        "ClearAndFlip",
+        "ClearBackbuffer"
       ],
       "dh": "607ad97e"
     },
@@ -72,14 +72,14 @@
       "namespace": "D2Direct3D::Renderer::Direct3D",
       "calledFunctions": [
         "Release",
-        "RENDERER_D3D_ReleaseSmackerBuffer",
-        "RENDERER_D3D_ReleaseDevice",
+        "ReleaseSmackerBuffer",
+        "ReleaseDevice",
         "FreeClientMemory"
       ],
       "dh": "b3b80d65"
     },
     {
-      "name": "CreateWindow",
+      "name": "RendererCreateWindow",
       "address": "006b55e0",
       "lines": [
         {
@@ -89,9 +89,9 @@
       ],
       "namespace": "D2Direct3D::Renderer::Direct3D",
       "calledFunctions": [
-        "CreateWindow",
-        "RENDERER_D3D_InitializeDevice",
-        "RENDERER_D3D_ClearBackbuffer"
+        "RendererCreateWindow",
+        "InitDevice",
+        "ClearBackbuffer"
       ],
       "dh": "45aba728",
       "paramStorage": [
@@ -120,8 +120,8 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "RENDERER_D3D_ReleaseDevice",
-        "CreateWindow"
+        "ReleaseDevice",
+        "RendererCreateWindow"
       ],
       "dh": "24a8b918",
       "paramStorage": [
@@ -151,8 +151,8 @@
       "namespace": "D2Direct3D::Renderer::Direct3D",
       "calledFunctions": [
         "PlayCutScene",
-        "RENDERER_D3D_ClearBackbuffer",
-        "D3D_PlayBinkVideo"
+        "ClearBackbuffer",
+        "PlayBinkVideo"
       ],
       "dh": "7f77fe6e",
       "paramStorage": [
@@ -187,7 +187,7 @@
         "exit",
         "ClearScreen",
         "SetGlobalLight",
-        "RENDERER_DIRECT3D_ErrorLog"
+        "ErrorLog"
       ],
       "dh": "8190ce3f",
       "paramStorage": [
@@ -221,7 +221,7 @@
       "namespace": "D2Direct3D::Renderer::Direct3D",
       "calledFunctions": [
         "EndScene1",
-        "RENDERER_DIRECT3D_ErrorLog",
+        "ErrorLog",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -240,9 +240,9 @@
       "namespace": "D2Direct3D::Renderer::Direct3D",
       "calledFunctions": [
         "ResizeWindow",
-        "RENDERER_D3D_ReleaseDevice",
-        "RENDERER_D3D_InitializeDevice",
-        "RENDERER_D3D_ClearBackbuffer"
+        "ReleaseDevice",
+        "InitDevice",
+        "ClearBackbuffer"
       ],
       "dh": "7607c7c1",
       "paramStorage": [
@@ -257,7 +257,7 @@
       ]
     },
     {
-      "name": "RENDERER_D3D_CreateSurfaceWithTexture",
+      "name": "CreateSurfaceWithTexture",
       "address": "006b58a0",
       "lines": [
         {
@@ -267,10 +267,10 @@
       ],
       "namespace": "D2Direct3D::Renderer::Direct3D",
       "calledFunctions": [
-        "RENDERER_D3D_CreateSurfaceWithTexture",
+        "CreateSurfaceWithTexture",
         "memset",
-        "DIRECTD3D_LogError",
-        "RENDERER_DIRECT3D_ErrorLog"
+        "DirectD3DLogError",
+        "ErrorLog"
       ],
       "usedTypes": [
         "DDSURFACEDESC",
@@ -299,7 +299,7 @@
       ]
     },
     {
-      "name": "thunk_Release",
+      "name": "ReleaseThunk",
       "address": "006b5990",
       "lines": [],
       "namespace": "D2Direct3D::Renderer::Direct3D",
@@ -322,12 +322,12 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "DIRECTD3D_LogError",
+        "DirectD3DLogError",
         "atexit",
-        "RENDERER_D3D_InitLightingTable",
-        "RENDERER_D3D_InitPerspectiveTransformTable",
-        "RENDERER_D3D_InitPerspectiveVertexBuffer",
-        "RENDERER_D3D_InitSmackerVertexBuffer",
+        "InitLightingTable",
+        "InitPerspectiveTransformTable",
+        "InitPerspectiveVertexBuffer",
+        "InitSmackerVertexBuffer",
         "AllocClientMemory"
       ],
       "usedTypes": [

@@ -120,11 +120,11 @@ BOOL OGL_EndScene2(); // 1.14d mac: 002df9b9
 BOOL OGL_GetBackBuffer(BYTE * pBuffer); // 1.14d mac: 002df9e2
 void OGL_GetScreenSize(int * pWidth, int * pHeight); // 1.14d mac: 002dfa7d
 void OGL_SetPalette(BYTE * pPalette); // 1.14d mac: 002dfa9e
-// Was named RENDERER_GLIDE_ScalePaletteValue after its Windows Glide counterpart (Game.exe 005093f0); this is the OpenGL renderer's own copy.
+// Was named ScalePaletteValue after its Windows Glide counterpart (Game.exe 005093f0); this is the OpenGL renderer's own copy.
 uint32_t OGL_ScalePaletteValue(int nIndex); // 1.14d mac: 002dfb94
 void OGL_SetPaletteTable(BYTE * * pPaletteTable); // 1.14d mac: 002dfbab
 BOOL OGL_ResizeWindow(void * hWindow, int nResolutionMode); // 1.14d mac: 002dfbe3
-// Was named RENDERER_GLIDE_SetColorCombine after its Windows Glide counterpart (Game.exe 005094b0); this is the OpenGL renderer's own copy.
+// Was named SetColorCombine after its Windows Glide counterpart (Game.exe 005094b0); this is the OpenGL renderer's own copy.
 void OGL_SetColorCombine(int nMode); // 1.14d mac: 002dfc65
 void OGL_SetBlendMode(int nBlendMode); // 1.14d mac: 002dfcf5
 // Sets GL min/mag filter to NEAREST (1) or LINEAR (2).

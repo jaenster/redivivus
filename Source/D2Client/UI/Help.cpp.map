@@ -56,7 +56,7 @@
       "namespace": "D2Client::UI::Help",
       "calledFunctions": [
         "LoadBorder",
-        "D2GFX_GetResolutionMode",
+        "GetResolutionMode",
         "DC6_FreeAndDelete",
         "ARCHIVE_LoadOverlayImageUsedInGame"
       ],
@@ -75,7 +75,7 @@
       "calledFunctions": [
         "DrawBorderClassic",
         "memset",
-        "D2GFX_DrawImage"
+        "DrawImage"
       ],
       "usedTypes": [
         "D2GfxDataStrc"
@@ -95,7 +95,7 @@
       "calledFunctions": [
         "DrawBorderXpac",
         "memset",
-        "D2GFX_DrawImage"
+        "DrawImage"
       ],
       "usedTypes": [
         "D2GfxDataStrc"
@@ -132,7 +132,7 @@
       "calledFunctions": [
         "DrawYellowBullet",
         "memset",
-        "D2GFX_DrawImage"
+        "DrawImage"
       ],
       "usedTypes": [
         "D2GfxDataStrc"
@@ -152,8 +152,8 @@
       "calledFunctions": [
         "DrawWhiteBulletClassic",
         "memset",
-        "D2GFX_DrawImage",
-        "D2GFX_DrawLine"
+        "DrawImage",
+        "DrawLine"
       ],
       "usedTypes": [
         "D2GfxDataStrc"
@@ -173,8 +173,8 @@
       "calledFunctions": [
         "DrawWhiteBulletXpac",
         "memset",
-        "D2GFX_DrawImage",
-        "D2GFX_DrawLine"
+        "DrawImage",
+        "DrawLine"
       ],
       "usedTypes": [
         "D2GfxDataStrc"
@@ -195,8 +195,8 @@
         "DrawSellBtn",
         "memset",
         "GetBuySellBtnDC6",
-        "D2GFX_GetResolutionMode",
-        "D2GFX_DrawImage"
+        "GetResolutionMode",
+        "DrawImage"
       ],
       "usedTypes": [
         "D2GfxDataStrc"
@@ -248,7 +248,7 @@
       "namespace": "D2Client::UI::Help",
       "calledFunctions": [
         "INPUT_HelpCloseButtonDown",
-        "D2GFX_GetResolutionMode",
+        "GetResolutionMode",
         "SMsgBreakHandlerChain",
         "GAMEDATA_ClearQueuedClicks"
       ],
@@ -387,7 +387,7 @@
         "GetSeenHelpMenuValue",
         "memset",
         "HELP_DrawHelpButtonTooltip",
-        "D2GFX_DrawImage",
+        "DrawImage",
         "SetUIFlag"
       ],
       "usedTypes": [
@@ -551,7 +551,7 @@
         "DrawBackgroundHelpMenu",
         "GetUIFlag",
         "SetUIFlag",
-        "D2GFX_GetResolutionMode",
+        "GetResolutionMode",
         "DrawBorderXpac",
         "DrawSellBtn",
         "DrawYellowBullet",
@@ -575,7 +575,7 @@
       "namespace": "D2Client::UI::Help",
       "calledFunctions": [
         "INPUT_HelpCloseButtonUp",
-        "D2GFX_GetResolutionMode",
+        "GetResolutionMode",
         "SetUIFlag",
         "HELP_HideMiniPanel",
         "GAMEDATA_ClearQueuedClicks",

@@ -113,7 +113,7 @@ static int32_t nWindowSizeY = 0; D2_STATIC_GUARD(nWindowSizeY, "nWindowSizeY");
 static D2GFXWindowPlacementStrc gaD2GFXWindowPlacements[4] = {0}; D2_STATIC_GUARD(gaD2GFXWindowPlacements, "gaD2GFXWindowPlacements");
 static uint32_t ghWndMain = 0; D2_STATIC_GUARD(ghWndMain, "ghWndMain");
 static uint32_t D2GFX_EndCutSceneCurrentState = 0; D2_STATIC_GUARD(D2GFX_EndCutSceneCurrentState, "D2GFX_EndCutSceneCurrentState");
-uint32_t D2GFX_EndCutScene = 0; D2_GLOBAL_GUARD(D2GFX_EndCutScene, "D2GFX_EndCutScene");
+uint32_t EndCutScene2 = 0; D2_GLOBAL_GUARD(EndCutScene2, "EndCutScene2");
 static LPCSTR szWindowClassName = 0; D2_STATIC_GUARD(szWindowClassName, "szWindowClassName");
 static LPCSTR gpszWindowTitle = 0; D2_STATIC_GUARD(gpszWindowTitle, "gpszWindowTitle");
 static int nD2GFX_PerspectiveScaleY = 0; D2_STATIC_GUARD(nD2GFX_PerspectiveScaleY, "nD2GFX_PerspectiveScaleY");
@@ -135,51 +135,51 @@ static int gnTileClipRight = 0; D2_STATIC_GUARD(gnTileClipRight, "D2gfx::gnTileC
 } // namespace D2gfx
 namespace D2gfx { namespace D2GFX {
 
-void __stdcall RENDERING_ToggleCurrentEngineFlags() {
+void __stdcall RenderingToggleCurrentEngineFlags() {
     // Static local variables (originally global data)
-    static uint32_t gnCurrentEngineFlags; D2_STATIC_GUARD_BSS(gnCurrentEngineFlags, "D2gfx::D2GFX::RENDERING_ToggleCurrentEngineFlags::gnCurrentEngineFlags");
+    static uint32_t gnCurrentEngineFlags; D2_STATIC_GUARD_BSS(gnCurrentEngineFlags, "D2gfx::D2GFX::RenderingToggleCurrentEngineFlags::gnCurrentEngineFlags");
 
     gnCurrentEngineFlags = (uint32_t)!gnCurrentEngineFlags;
 }
 
 // JMP thunk
 // 1.14d mac: 000dc320
-BOOL __stdcall D2GFX_GetPerspectiveCapable_ForPerspectiveItem() {
-    return ::D2gfx::D2GFX::D2GFX_GetPerspectiveCapable();
+BOOL __stdcall GetPerspectiveCapableForPerspectiveItem() {
+    return ::D2gfx::D2GFX::GetPerspectiveCapable();
 }
 
 // JMP thunk
 // 1.14d mac: 000dc40a
-BOOL __stdcall D2GFX_CheckGamma_ForGammaItem() {
-    return ::D2gfx::D2GFX::D2GFX_CheckGamma();
+BOOL __stdcall CheckGammaForGammaItem() {
+    return ::D2gfx::D2GFX::CheckGamma();
 }
 
 // JMP thunk
 #if D2_MAC_CARBON
 // 1.14d mac: 002b4b33
-void thunk_D2GFX_ResetViewport() {
+void ResetViewportThunk() {
     ::FUN_002b6035();
 }
 #else
-void thunk_D2GFX_ResetViewport() {
-    ::D2gfx::D2GFX::D2GFX_ResetViewport();
+void ResetViewportThunk() {
+    ::D2gfx::D2GFX::ResetViewport();
 }
 #endif
 
-int __stdcall Unreferenced_004f5040(int param_1, int param_2, int param_3) {
+int __stdcall Unknown1(int param_1, int param_2, int param_3) {
     return 0;
 }
 
 #if D2_MAC_CARBON
 // 1.14d mac: 002b4d0c
-BOOL __stdcall D2GFX_Release() {
+BOOL __stdcall Release() {
     RENDERER_CurrentRenderedFunctions->nfpRelease();
     UnregisterClass("Diablo II");
     RENDERER_CurrentRenderedFunctions = nullptr;
     return 1;
 }
 #else
-BOOL __stdcall D2GFX_Release() {
+BOOL __stdcall Release() {
     char szErrorMsg[256];
     char szCaption[256];
     RENDERER_CurrentRenderedFunctions->nfpRelease();
@@ -212,31 +212,31 @@ BOOL __stdcall D2GFX_Release() {
 }
 #endif
 
-eD2RendererMode __stdcall D2GFX_GetRendererMode() {
+eD2RendererMode __stdcall GetRendererMode() {
     return eRendererMode;
 }
 
-eD2RendererMode __stdcall D2GFX_GetWindowed() {
+eD2RendererMode __stdcall GetWindowed() {
     return bD2GFX_Windowed;
 }
 
 // 1.14d mac: 002b4d71
-DWORD __stdcall D2GFX_GetResolutionMode() {
+DWORD __stdcall GetResolutionMode() {
     return gnD2GFXResolutionMode;
 }
 
 // 1.14d mac: 002b4d82
-BOOL __stdcall D2GFX_GetPerspectiveCapable() {
+BOOL __stdcall GetPerspectiveCapable() {
     return D2GFXRenderedData.bPerspectiveCapable;
 }
 
-BOOL __stdcall D2GFX_GetFixAspect() {
+BOOL __stdcall GetFixAspect() {
     return bAspect;
 }
 
-// D2GFX_Initialize expands it on both builds; D2Client calls this out-of-line copy.
+// Init expands it on both builds; D2Client calls this out-of-line copy.
 // 1.14d mac: 002b4b51
-D2_INLINE void __stdcall D2GFX_SetPerspectiveCapable(BOOL bResult) {
+D2_INLINE void __stdcall SetPerspectiveCapable(BOOL bResult) {
     if (eRendererMode < 4) {
       bResult = FALSE;
     }
@@ -249,36 +249,36 @@ uint32_t __stdcall IsWindowMode() {
 }
 
 // 1.14d mac: 002b4dae
-uint32_t __stdcall D2GFX_IsPerspectiveActive() {
+uint32_t __stdcall IsPerspectiveActive() {
     return D2GFXRenderedData.bPerspectiveCapable ? D2GFXRenderedData.bPerspectiveEnabled : 0;
 }
 
 // 1.14d mac: 002b4cf8
-void __stdcall D2GFX_SetPerspective(BOOL bPerspective) {
+void __stdcall SetPerspective(BOOL bPerspective) {
     D2GFXRenderedData.bPerspectiveEnabled = bPerspective;
 }
 
-BOOL __stdcall D2GFX_GetBlendedShadows() {
+BOOL __stdcall GetBlendedShadows() {
     return D2GFXRenderedData.bBlendedShadows;
 }
 
 // 1.14d mac: 002b4dc8
-void __stdcall D2GFX_SetBlendedShadows(BOOL bResult) {
+void __stdcall SetBlendedShadows(BOOL bResult) {
     D2GFXRenderedData.bBlendedShadows = bResult;
 }
 
 // 1.14d mac: 002b4e11
-BOOL __stdcall D2GFX_GetLowQuality() {
+BOOL __stdcall GetLowQuality() {
     return D2GFXRenderedData.bLowQuality;
 }
 
 // 1.14d mac: 002b4dfd
-void __stdcall D2GFX_SetLowQuality(BOOL bResult) {
+void __stdcall SetLowQuality(BOOL bResult) {
     D2GFXRenderedData.bLowQuality = bResult;
 }
 
 // 1.14d mac: 002b4e22
-void __stdcall D2GFX_SetGamma(DWORD dwGamma) {
+void __stdcall SetGamma(DWORD dwGamma) {
     if (dwGamma) {
       D2GFXRenderedData.nGamma = dwGamma;
     }
@@ -287,31 +287,31 @@ void __stdcall D2GFX_SetGamma(DWORD dwGamma) {
 }
 
 // 1.14d mac: 002b4e54
-BOOL __stdcall D2GFX_CheckGamma() {
+BOOL __stdcall CheckGamma() {
     int bResult = RENDERER_CurrentRenderedFunctions->nfpCheckGamma();
     return bResult;
 }
 
 // 1.14d mac: 002b4e69
-void __stdcall D2GFX_EnableVSync() {
+void __stdcall EnableVSync() {
     D2GFXRenderedData.bVSync = 1;
 }
 
 // 1.14d mac: 002b4e7e
-void __stdcall D2GFX_DisableFixAspect() {
+void __stdcall DisableFixAspect() {
     bAspect = 0;
 }
 
-DWORD * __stdcall D2GFX_GetRenderStatistics() {
+DWORD * __stdcall GetRenderStatistics() {
     DWORD* pStats = (DWORD*)RENDERER_CurrentRenderedFunctions->nfpGetRenderStatistics();
     return pStats;
 }
 
-void __fastcall D2GFX_SetOverlayMode(DWORD dwMode) {
+void __fastcall SetOverlayMode(DWORD dwMode) {
     gnGfxOverlayMode = dwMode;
 }
 
-BOOL __fastcall D2GFX_SetOption(int32_t nOption, intptr_t nValue) {
+BOOL __fastcall SetOption(int32_t nOption, intptr_t nValue) {
     BOOL bResult = RENDERER_CurrentRenderedFunctions->nfpSetOption(nOption, nValue);
     return bResult;
 }
@@ -358,7 +358,7 @@ static D2RendererFunctionsStrc * RENDERER_RenderedFunctionsSelector[7] = { nullp
 #endif
 
 // The renderer selection: log and fail on an empty slot, else make it current. The original
-// expands it into D2GFX_Initialize and also keeps it as a __fastcall function of its own over the
+// expands it into Init and also keeps it as a __fastcall function of its own over the
 // file-scope table (004f4ff0, no callers). codegen-chosen: forced-inline __fastcall selection step
 static D2_FORCEINLINE BOOL __fastcall D2GFX_SelectRendererInline(eD2RendererMode eMode) {
     if (!RENDERER_RenderedFunctionsSelector[eMode]) {
@@ -370,18 +370,18 @@ static D2_FORCEINLINE BOOL __fastcall D2GFX_SelectRendererInline(eD2RendererMode
     return 1;
 }
 
-BOOL __stdcall D2GFX_Initialize(HINSTANCE hInstance, WNDPROC pfWndProc, eD2RendererMode eRenderedMode, BOOL bWindowed) {
+BOOL __stdcall Init(HINSTANCE hInstance, WNDPROC pfWndProc, eD2RendererMode eRenderedMode, BOOL bWindowed) {
     // Static local variables (originally global data)
     static ::D2GfxHelperStrc D2GfxHelperStrc_0072da60 = {
-    /* .nfpFillYBufferTable = */ (::fpFillYBufferTable)&D2gfx::fpFillYBufferTable,
-    /* .nfpDrawVisTile = */ &D2gfx::fpDrawVisTile,
-    /* .nfpDrawVisTileLit = */ (fpUnknown)&D2gfx::DRAW_DrawWallTileWithLighting,
-    /* .nfpDrawGroundTile = */ (::fpDrawGroundTile)&D2gfx::fpDrawGroundTile,
-    /* .nfpDrawWallTile = */ &D2gfx::fpDrawWallTile,
-    /* .nfpDrawBlendedVisTile = */ &D2gfx::fpDrawBlendedVisTile,
-    /* .nfpDrawRoofTile = */ &D2gfx::fpDrawRoofTile
-}; D2_STATIC_GUARD(D2GfxHelperStrc_0072da60, "D2gfx::D2GFX::D2GFX_Initialize::D2GfxHelperStrc_0072da60");
-    static WNDPROC gpfnWndProc; D2_STATIC_GUARD_BSS(gpfnWndProc, "D2gfx::D2GFX::D2GFX_Initialize::gpfnWndProc");
+    /* .nfpFillYBufferTable = */ (::fpFillYBufferTable)&D2gfx::FillYBufferTable,
+    /* .nfpDrawVisTile = */ &D2gfx::DrawVisTile,
+    /* .nfpDrawVisTileLit = */ (fpUnknown)&D2gfx::DrawDrawWallTileWithLighting,
+    /* .nfpDrawGroundTile = */ (::fpDrawGroundTile)&D2gfx::DrawGroundTile,
+    /* .nfpDrawWallTile = */ &D2gfx::DrawWallTile,
+    /* .nfpDrawBlendedVisTile = */ &D2gfx::DrawBlendedVisTile,
+    /* .nfpDrawRoofTile = */ &D2gfx::DrawRoofTile
+}; D2_STATIC_GUARD(D2GfxHelperStrc_0072da60, "D2gfx::D2GFX::Init::D2GfxHelperStrc_0072da60");
+    static WNDPROC gpfnWndProc; D2_STATIC_GUARD_BSS(gpfnWndProc, "D2gfx::D2GFX::Init::gpfnWndProc");
 
 #if D2_MAC_CARBON
     // 1.14d mac: 002b4975
@@ -426,8 +426,8 @@ BOOL __stdcall D2GFX_Initialize(HINSTANCE hInstance, WNDPROC pfWndProc, eD2Rende
     }
 #endif
 
-    D2GFX_SetupRenderFunctions();
-    atexit(thunk_D2GFX_ResetViewport);
+    InitRenderFuncs();
+    atexit(ResetViewportThunk);
     eRendererMode = eRenderedMode;
     bD2GFX_Windowed = bWindowed;
     if (!D2GFX_SelectRendererInline(eRenderedMode)) {
@@ -445,7 +445,7 @@ BOOL __stdcall D2GFX_Initialize(HINSTANCE hInstance, WNDPROC pfWndProc, eD2Rende
 #endif
     }
 
-    D2GFX_SetPerspectiveCapable(D2GFXRenderedData.bPerspectiveCapable);
+    SetPerspectiveCapable(D2GFXRenderedData.bPerspectiveCapable);
     BOOL bResult = RENDERER_CurrentRenderedFunctions->nfpInitPerspective(&D2GFXRenderedData, &D2GfxHelperStrc_0072da60);
     if (!bResult) {
       if (!RENDERER_CurrentRenderedFunctions->nfpInitialize(hInstance)) {
@@ -458,15 +458,15 @@ BOOL __stdcall D2GFX_Initialize(HINSTANCE hInstance, WNDPROC pfWndProc, eD2Rende
     return bResult;
 }
 
-void __stdcall RENDERER_TogglePerspective() {
+void __stdcall RendererTogglePerspective() {
     D2GFXRenderedData.bPerspectiveEnabled = (uint32_t)!D2GFXRenderedData.bPerspectiveEnabled;
 }
 
-void __stdcall RENDERER_ToggleBlendedShadows() {
+void __stdcall RendererToggleBlendedShadows() {
     D2GFXRenderedData.bBlendedShadows = (uint32_t)!D2GFXRenderedData.bBlendedShadows;
 }
 
-BOOL __stdcall D2GFX_ToggleLowQuality() {
+BOOL __stdcall ToggleLowQuality() {
     BOOL bNewLowQuality = (BOOL)!D2GFXRenderedData.bLowQuality;
     D2GFXRenderedData.bLowQuality = bNewLowQuality;
     return bNewLowQuality;
@@ -474,7 +474,7 @@ BOOL __stdcall D2GFX_ToggleLowQuality() {
 
 #if D2_OS_MAC
 // 1.14d mac: the Mac binary has no standalone cursor helpers. Their bodies are inlined into
-// D2GFX_CreateWindow 002b576b, D2GFX_DestroyWindow 002b5a1c and UpdateOSCursorVisibilty 002b5bc7.
+// D2GfxCreateWindow 002b576b, D2GfxDestroyWindow 002b5a1c and UpdateOSCursorVisibilty 002b5bc7.
 void __stdcall HideOSCursor() {
     if (!IsOSCursorHidden) {
       while (ShowCursor(0) >= 0) {
@@ -521,7 +521,7 @@ void __stdcall ShowOSCursor() {
 #endif
 
 // 1.14d mac: 002b56e7
-void __stdcall D2GFX_GetWindowSizeByResolutionMode(int32_t nResolutionMode, int * nWidth, int * nHeight) {
+void __stdcall GetWindowSizeByResolutionMode(int32_t nResolutionMode, int * nWidth, int * nHeight) {
     int32_t nLine;
     switch (nResolutionMode) {
       case 0:
@@ -549,7 +549,7 @@ void __stdcall D2GFX_GetWindowSizeByResolutionMode(int32_t nResolutionMode, int 
 
 #if D2_MAC_CARBON
 // 1.14d mac: 002b576b
-BOOL __stdcall D2GFX_CreateWindow(BOOL bWindowed, int32_t nResolution) {
+BOOL __stdcall D2GfxCreateWindow(BOOL bWindowed, int32_t nResolution) {
     tagRECT WindowRectangle;
     DWORD dwStyle;
     int nWindowWidth;
@@ -570,7 +570,7 @@ BOOL __stdcall D2GFX_CreateWindow(BOOL bWindowed, int32_t nResolution) {
     gnD2GFXResolutionMode = nResolution;
     WindowRectangle.left = 0;
     WindowRectangle.top = 0;
-    D2GFX_GetWindowSizeByResolutionMode(nResolution, (int*)&WindowRectangle.right, (int*)&WindowRectangle.bottom);
+    GetWindowSizeByResolutionMode(nResolution, (int*)&WindowRectangle.right, (int*)&WindowRectangle.bottom);
     nWindowSizeY = WindowRectangle.bottom;
     dwStyle = 0xcb0000;
     if (bD2GFX_Windowed != 1) {
@@ -620,11 +620,11 @@ BOOL __stdcall D2GFX_CreateWindow(BOOL bWindowed, int32_t nResolution) {
       }
     }
 
-    D2GFX_InitializeWindowSize();
+    InitWindowSize();
     return bResult;
 }
 #else
-BOOL __stdcall D2GFX_CreateWindow(BOOL bWindowed, int32_t nResolution) {
+BOOL __stdcall D2GfxCreateWindow(BOOL bWindowed, int32_t nResolution) {
     if (FindWindowA(szWindowClassName, nullptr)) {
       char szCaption[256];
       char szMessage[256];
@@ -648,7 +648,7 @@ BOOL __stdcall D2GFX_CreateWindow(BOOL bWindowed, int32_t nResolution) {
     tagRECT WindowRectangle;
     WindowRectangle.left = 0;
     WindowRectangle.top = 0;
-    D2GFX_GetWindowSizeByResolutionMode(nResolution, (int*)&WindowRectangle.right, (int*)&WindowRectangle.bottom);
+    GetWindowSizeByResolutionMode(nResolution, (int*)&WindowRectangle.right, (int*)&WindowRectangle.bottom);
     nWindowSizeY = WindowRectangle.bottom;
     DWORD dwStyle;
     if (bD2GFX_Windowed == 1) {
@@ -716,14 +716,14 @@ BOOL __stdcall D2GFX_CreateWindow(BOOL bWindowed, int32_t nResolution) {
       }
     }
 
-    D2GFX_InitializeWindowSize();
+    InitWindowSize();
     SetWindowPos(hwndD2GFX_Window, HWND_NOTOPMOST, 0, 0, nWindowWidth, nWindowHeight, 2 /* SWP_NOMOVE */);
     return bResult;
 }
 #endif
 
 // 1.14d mac: 002b5a1c
-BOOL __stdcall D2GFX_DestroyWindow() {
+BOOL __stdcall D2GfxDestroyWindow() {
     BOOL bSuccess = TRUE;
     if (!RENDERER_CurrentRenderedFunctions) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 300);
@@ -756,7 +756,7 @@ BOOL __stdcall D2GFX_DestroyWindow() {
     return bSuccess;
 }
 
-void __stdcall D2GFX_OnActivationChange(BOOL bActive) {
+void __stdcall OnActivationChange(BOOL bActive) {
     D2GFX_EndCutSceneCurrentState = bActive;
 }
 
@@ -764,7 +764,7 @@ HWND __stdcall GetHwnd() {
     return hwndD2GFX_Window;
 }
 
-int32_t __stdcall D2GFX_GetScreenSize(int * pWidth, int * pHeight) {
+int32_t __stdcall GetScreenSize(int * pWidth, int * pHeight) {
     if (!RENDERER_CurrentRenderedFunctions) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1a7);
       exit(-1);
@@ -808,7 +808,7 @@ uint32_t __stdcall IsFullscreen() {
     return bIsFullscreen;
 }
 
-BOOL __stdcall D2GFX_ActivateWindow(BOOL bActive) {
+BOOL __stdcall ActivateWindow(BOOL bActive) {
     if (!RENDERER_CurrentRenderedFunctions) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1d7);
       exit(-1);
@@ -821,7 +821,7 @@ BOOL __stdcall D2GFX_ActivateWindow(BOOL bActive) {
 
 #if D2_OS_MAC
 // 1.14d mac: 002b5c44
-BOOL __stdcall D2GFX_ResizeWindow(int32_t nResolution, BOOL bForceResize) {
+BOOL __stdcall ResizeWindow(int32_t nResolution, BOOL bForceResize) {
     tagRECT rcNewWindow;
     int nWindowWidth;
     int nWindowHeight;
@@ -840,24 +840,24 @@ BOOL __stdcall D2GFX_ResizeWindow(int32_t nResolution, BOOL bForceResize) {
         if (bD2GFX_Windowed == 1) {
           rcNewWindow.left = 0;
           rcNewWindow.top = 0;
-          D2GFX_GetWindowSizeByResolutionMode(nResolution, (int*)&rcNewWindow.right, (int*)&rcNewWindow.bottom);
+          GetWindowSizeByResolutionMode(nResolution, (int*)&rcNewWindow.right, (int*)&rcNewWindow.bottom);
           AdjustWindowRectEx(&rcNewWindow, 0xcb0000, 0, 0x40000);
           nWindowWidth = rcNewWindow.right - rcNewWindow.left;
           nWindowHeight = rcNewWindow.bottom - rcNewWindow.top;
         } else {
-          D2GFX_GetWindowSizeByResolutionMode(nResolution, &nWindowWidth, &nWindowHeight);
+          GetWindowSizeByResolutionMode(nResolution, &nWindowWidth, &nWindowHeight);
         }
 
         SetWindowPos(hwndD2GFX_Window, HWND_NOTOPMOST, 0, 0, nWindowWidth, nWindowHeight, 0x16);
         bResult = RENDERER_CurrentRenderedFunctions->nfpResizeWindow(hwndD2GFX_Window, nResolution);
-        D2GFX_InitializeWindowSize();
+        InitWindowSize();
       }
     }
 
     return bResult;
 }
 #else
-BOOL __stdcall D2GFX_ResizeWindow(int32_t nResolution, BOOL bForceResize) {
+BOOL __stdcall ResizeWindow(int32_t nResolution, BOOL bForceResize) {
     tagRECT rcNewWindow;
     if (!RENDERER_CurrentRenderedFunctions) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1e5);
@@ -874,21 +874,21 @@ BOOL __stdcall D2GFX_ResizeWindow(int32_t nResolution, BOOL bForceResize) {
       if (rcCurrentClient.right - rcCurrentClient.left <= 0x320 && rcCurrentClient.bottom - rcCurrentClient.top <= 0x258) {
         rcNewWindow.left = 0;
         rcNewWindow.top = 0;
-        D2GFX_GetWindowSizeByResolutionMode(nResolution, (int*)&rcNewWindow.right, (int*)&rcNewWindow.bottom);
+        GetWindowSizeByResolutionMode(nResolution, (int*)&rcNewWindow.right, (int*)&rcNewWindow.bottom);
         /* DWORD dwExStyle for AdjustWindowRectEx */ /* BOOL bMenu for AdjustWindowRectEx */ /* DWORD dwStyle for AdjustWindowRectEx */ /* LPRECT lpRect for AdjustWindowRectEx */ AdjustWindowRectEx(&rcNewWindow, 0xcb0000, 0, 0x40000);
         /* UINT uFlags for SetWindowPos */ /* int cy for SetWindowPos */ /* int cx for SetWindowPos */ /* int Y for SetWindowPos */ /* int X for SetWindowPos */ /* HWND hWndInsertAfter for SetWindowPos */ /* HWND hWnd for SetWindowPos */ SetWindowPos(hwndD2GFX_Window, HWND_NOTOPMOST, 0, 0, rcNewWindow.right - rcNewWindow.left, rcNewWindow.bottom - rcNewWindow.top, 0x16);
       }
     }
 
     BOOL bResult = RENDERER_CurrentRenderedFunctions->nfpResizeWindow(hwndD2GFX_Window, nResolution);
-    D2GFX_InitializeWindowSize();
+    InitWindowSize();
     return bResult;
 }
 #endif
 
 // Not in the 1.14d Mac binary: its window is moved by the window layer.
 #if !D2_MAC_CARBON
-BOOL __stdcall D2GFX_UpdateWindowSize(int32_t nResolutionMode) {
+BOOL __stdcall UpdateWindowSize(int32_t nResolutionMode) {
     if (!RENDERER_CurrentRenderedFunctions) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x232);
       exit(-1);
@@ -909,7 +909,7 @@ BOOL __stdcall D2GFX_UpdateWindowSize(int32_t nResolutionMode) {
         GetWindowRect(hWnd, &rcWindow);
 
         RECT rcNewWindow = { 0 };
-        D2GFX_GetWindowSizeByResolutionMode(nResolutionMode, (int*)&rcNewWindow.right, (int*)&rcNewWindow.bottom);
+        GetWindowSizeByResolutionMode(nResolutionMode, (int*)&rcNewWindow.right, (int*)&rcNewWindow.bottom);
         nWindowSizeY = rcNewWindow.bottom;
         AdjustWindowRectEx(&rcNewWindow, 0xcb0000, 0, 0x40000);
         const int nHeight = rcNewWindow.bottom - rcNewWindow.top;
@@ -927,7 +927,7 @@ BOOL __stdcall D2GFX_UpdateWindowSize(int32_t nResolutionMode) {
         }
 
         SetWindowPos(hwndD2GFX_Window, HWND_NOTOPMOST, nX, nY, nWidth, nHeight, 0x14);
-        D2GFX_GetWindowSizeByResolutionMode(nResolutionMode, (int*)&rInitialWindowRect.right, (int*)&rInitialWindowRect.bottom);
+        GetWindowSizeByResolutionMode(nResolutionMode, (int*)&rInitialWindowRect.right, (int*)&rInitialWindowRect.bottom);
         GetWindowRect(hWnd, &rInitialWindowRect);
       }
     }
@@ -936,12 +936,12 @@ BOOL __stdcall D2GFX_UpdateWindowSize(int32_t nResolutionMode) {
 }
 #endif
 
-void __stdcall D2GFX_ClearCaches() {
+void __stdcall ClearCaches() {
     RENDERER_CurrentRenderedFunctions->nfpClearCaches();
 }
 
 // 1.14d mac: 002b5e01
-BOOL __stdcall D2GFX_BeginCutScene() {
+BOOL __stdcall BeginCutScene() {
     if (!RENDERER_CurrentRenderedFunctions) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2ad);
       exit(-1);
@@ -952,7 +952,7 @@ BOOL __stdcall D2GFX_BeginCutScene() {
 }
 
 // 1.14d mac: 002b5ed7
-void __stdcall D2GFX_PlayCutScene(char * szFile, int32_t nResolution, void * pfFrame) {
+void __stdcall PlayCutScene(char * szFile, int32_t nResolution, void * pfFrame) {
     if (!RENDERER_CurrentRenderedFunctions) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2dc);
       exit(-1);
@@ -961,7 +961,7 @@ void __stdcall D2GFX_PlayCutScene(char * szFile, int32_t nResolution, void * pfF
     RENDERER_CurrentRenderedFunctions->nfpPlayCutScene(szFile, nResolution, (fnBinkFrameCallback)pfFrame);
 }
 
-BOOL __stdcall D2GFX_CheckCutScene() {
+BOOL __stdcall CheckCutScene() {
     if (!RENDERER_CurrentRenderedFunctions) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2f6);
       exit(-1);
@@ -971,7 +971,7 @@ BOOL __stdcall D2GFX_CheckCutScene() {
     return bResult;
 }
 
-void __stdcall D2GFX_DecodeSmacker(char * szSmacker, D2SmackerContextStrc * pBuffer, int32_t nVersion) {
+void __stdcall DecodeSmacker(char * szSmacker, D2SmackerContextStrc * pBuffer, int32_t nVersion) {
     if (!RENDERER_CurrentRenderedFunctions) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x302);
       exit(-1);
@@ -981,7 +981,7 @@ void __stdcall D2GFX_DecodeSmacker(char * szSmacker, D2SmackerContextStrc * pBuf
 }
 
 // 1.14d mac: 002b5fa9
-void __stdcall D2GFX_PlayerSmacker(D2SmackerContextStrc * pContext) {
+void __stdcall PlayerSmacker(D2SmackerContextStrc * pContext) {
     if (!RENDERER_CurrentRenderedFunctions) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x30e);
       exit(-1);
@@ -990,7 +990,7 @@ void __stdcall D2GFX_PlayerSmacker(D2SmackerContextStrc * pContext) {
     RENDERER_CurrentRenderedFunctions->nfpPlayerSmacker(pContext);
 }
 
-void __stdcall D2GFX_CloseSmacker(D2SmackerContextStrc * pContext) {
+void __stdcall CloseSmacker(D2SmackerContextStrc * pContext) {
     if (!RENDERER_CurrentRenderedFunctions) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x31a);
       exit(-1);
@@ -1001,7 +1001,7 @@ void __stdcall D2GFX_CloseSmacker(D2SmackerContextStrc * pContext) {
 
 // Not in the 1.14d Mac binary: the taskbar, the display-mode switch and the iconic state are Windows shell concepts.
 #if defined(_WIN32)
-void __stdcall DRAW_HideTaskbarAppBars() {
+void __stdcall DrawHideTaskbarAppBars() {
     if (bD2GFX_Windowed == 1) {
       return;
     }
@@ -1022,7 +1022,7 @@ void __stdcall DRAW_HideTaskbarAppBars() {
     }
 }
 
-void D2GFX_ResetViewport() {
+void ResetViewport() {
     if (bD2GFX_Windowed == 1) {
       return;
     }
@@ -1040,17 +1040,17 @@ void D2GFX_ResetViewport() {
 #endif
 #if !defined(_WIN32) && D2_BACKEND_POSIX
 // No taskbar or app bars off Windows: nothing to hide, nothing to restore.
-void __stdcall DRAW_HideTaskbarAppBars() {
+void __stdcall DrawHideTaskbarAppBars() {
 }
 
-void D2GFX_ResetViewport() {
+void ResetViewport() {
 }
 #endif
 #if !D2_MAC_CARBON
-void __stdcall D2GFX_EndCutScene() {
+void __stdcall EndCutScene2() {
     BOOL bIsIconic;
     int nCursorDisplayCount;
-    if (!(::D2GFX_EndCutScene != D2GFX_EndCutSceneCurrentState && hwndD2GFX_Window)) {
+    if (!(::EndCutScene2 != D2GFX_EndCutSceneCurrentState && hwndD2GFX_Window)) {
       return;
     }
     if (!RENDERER_CurrentRenderedFunctions) {
@@ -1061,34 +1061,34 @@ void __stdcall D2GFX_EndCutScene() {
       return;
     }
 
-    ::D2GFX_EndCutScene = D2GFX_EndCutSceneCurrentState;
+    ::EndCutScene2 = D2GFX_EndCutSceneCurrentState;
     if (D2GFX_EndCutSceneCurrentState) {
       /* int nCmdShow for ShowWindow */ /* HWND hWnd for ShowWindow */ ShowWindow(hwndD2GFX_Window, 6);
-      D2GFX_ResetViewport();
+      ResetViewport();
       do {
         /* BOOL bShow for ShowCursor */ nCursorDisplayCount = ShowCursor(1);
       } while (nCursorDisplayCount < 0);
     } else {
-      DRAW_HideTaskbarAppBars();
+      DrawHideTaskbarAppBars();
       do {
         /* BOOL bShow for ShowCursor */ nCursorDisplayCount = ShowCursor(0);
       } while (nCursorDisplayCount >= 0);
     }
 
-    RENDERER_CurrentRenderedFunctions->nfpEndCutScene(hwndD2GFX_Window, gnD2GFXResolutionMode, ::D2GFX_EndCutScene);
-    if (::D2GFX_EndCutScene) {
+    RENDERER_CurrentRenderedFunctions->nfpEndCutScene(hwndD2GFX_Window, gnD2GFXResolutionMode, ::EndCutScene2);
+    if (::EndCutScene2) {
       return;
     }
 
-    D2GFX_SetPalette((LPPALETTEENTRY)0x0);
-    D2GFX_InitializeWindowSize();
+    SetPalette((LPPALETTEENTRY)0x0);
+    InitWindowSize();
 }
 #endif
 
 #if D2_MAC_CARBON
 // 1.14d mac: 002b5aab
-int32_t __stdcall D2GFX_EndCutSceneReturnSceneState() {
-    if (::D2GFX_EndCutScene != D2GFX_EndCutSceneCurrentState && hwndD2GFX_Window) {
+int32_t __stdcall EndCutSceneReturnSceneState() {
+    if (::EndCutScene2 != D2GFX_EndCutSceneCurrentState && hwndD2GFX_Window) {
       if (!RENDERER_CurrentRenderedFunctions) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x169);
         exit(-1);
@@ -1096,16 +1096,16 @@ int32_t __stdcall D2GFX_EndCutSceneReturnSceneState() {
 
       // 1.14d mac: 00031564, the layer's IsIconic stub
       if (D2GFX_EndCutSceneCurrentState || Wnd_ReturnZero() == 0) {
-        ::D2GFX_EndCutScene = D2GFX_EndCutSceneCurrentState;
-        RENDERER_CurrentRenderedFunctions->nfpEndCutScene(hwndD2GFX_Window, gnD2GFXResolutionMode, ::D2GFX_EndCutScene);
-        if (!::D2GFX_EndCutScene) {
-          D2GFX_SetPalette((LPPALETTEENTRY)0x0);
-          D2GFX_InitializeWindowSize();
+        ::EndCutScene2 = D2GFX_EndCutSceneCurrentState;
+        RENDERER_CurrentRenderedFunctions->nfpEndCutScene(hwndD2GFX_Window, gnD2GFXResolutionMode, ::EndCutScene2);
+        if (!::EndCutScene2) {
+          SetPalette((LPPALETTEENTRY)0x0);
+          InitWindowSize();
         }
       }
     }
 
-    return ::D2GFX_EndCutScene;
+    return ::EndCutScene2;
 }
 
 // 1.14d mac: 002b5e47
@@ -1117,9 +1117,9 @@ void __stdcall EndCutScene(int32_t nResolution) {
       exit(-1);
     }
 
-    nSceneState = D2GFX_EndCutSceneReturnSceneState();
+    nSceneState = EndCutSceneReturnSceneState();
     if (!nSceneState) {
-      bResizeOk = D2GFX_ResizeWindow(nResolution, 0);
+      bResizeOk = ResizeWindow(nResolution, 0);
       if (!bResizeOk) {
         Fog::Src::LogManager::LOGFILE_WriteStringToFile("Failed to resize window after cutscenes... this is fatal!");
         exit(-1);
@@ -1128,12 +1128,12 @@ void __stdcall EndCutScene(int32_t nResolution) {
       gnD2GFXResolutionMode = nResolution;
     }
 
-    D2GFX_SetPalette((LPPALETTEENTRY)0x0);
+    SetPalette((LPPALETTEENTRY)0x0);
 }
 #else
-int32_t __stdcall D2GFX_EndCutSceneReturnSceneState() {
-    D2GFX_EndCutScene();
-    return ::D2GFX_EndCutScene;
+int32_t __stdcall EndCutSceneReturnSceneState() {
+    EndCutScene2();
+    return ::EndCutScene2;
 }
 
 void __stdcall EndCutScene(int32_t nResolution) {
@@ -1143,18 +1143,18 @@ void __stdcall EndCutScene(int32_t nResolution) {
       exit(-1);
     }
 
-    D2GFX_EndCutScene();
-    if (::D2GFX_EndCutScene) {
+    EndCutScene2();
+    if (::EndCutScene2) {
       gnD2GFXResolutionMode = nResolution;
     } else {
-      bResizeOk = D2GFX_ResizeWindow(nResolution, 1);
+      bResizeOk = ResizeWindow(nResolution, 1);
       if (!bResizeOk) {
         Fog::Src::LogManager::LOGFILE_WriteStringToFile("Failed to resize window after cutscenes... this is fatal!");
         exit(-1);
       }
     }
 
-    D2GFX_SetPalette((LPPALETTEENTRY)0x0);
+    SetPalette((LPPALETTEENTRY)0x0);
 }
 
 #endif
@@ -1162,23 +1162,23 @@ void __stdcall EndCutScene(int32_t nResolution) {
 // Start render frame. Dispatches to backend (Glide/D3D/OpenGL/Rave) via vtable.
 // bClear=1 clears backbuffer. RGB sets clear color (level-specific darkness).
 // 1.14d mac: 002b4ebc
-BOOL __stdcall D2GFX_BeginScene(BOOL bClear, DWORD nRed, DWORD nGreen, DWORD nBlue) {
+BOOL __stdcall BeginScene(BOOL bClear, DWORD nRed, DWORD nGreen, DWORD nBlue) {
     BOOL bResult = RENDERER_CurrentRenderedFunctions->nfpBeginScene(bClear, (uint8_t)nRed, (uint8_t)nGreen, (uint8_t)nBlue);
     return bResult;
 }
 
-double __stdcall D2GFX_GetPerformanceFrequency() {
+double __stdcall GetPerformanceFrequency() {
     LARGE_INTEGER liFrequency;
     /* LARGE_INTEGER * lpFrequency for QueryPerformanceFrequency */ QueryPerformanceFrequency(&liFrequency);
     return (double)liFrequency.QuadPart;
 }
 
 // 1.14d mac: 002b4fe1
-double D2GFX_CalculateGammaRamp() {
+double CalcGammaRamp() {
     // Static local variables (originally global data)
     // also labelled: lpPerformanceCount_007c9350, gdwPerfCounterInitHigh
-static LARGE_INTEGER gliPerfCounterStart = {0}; D2_STATIC_GUARD(gliPerfCounterStart, "D2gfx::D2GFX::D2GFX_CalculateGammaRamp::gliPerfCounterStart");
-    static unsigned int gbGammaRampInitialized; D2_STATIC_GUARD_BSS(gbGammaRampInitialized, "D2gfx::D2GFX::D2GFX_CalculateGammaRamp::gbGammaRampInitialized");
+static LARGE_INTEGER gliPerfCounterStart = {0}; D2_STATIC_GUARD(gliPerfCounterStart, "D2gfx::D2GFX::CalcGammaRamp::gliPerfCounterStart");
+    static unsigned int gbGammaRampInitialized; D2_STATIC_GUARD_BSS(gbGammaRampInitialized, "D2gfx::D2GFX::CalcGammaRamp::gbGammaRampInitialized");
 
     LARGE_INTEGER liFrequency;
     LARGE_INTEGER liElapsed;
@@ -1197,18 +1197,18 @@ static LARGE_INTEGER gliPerfCounterStart = {0}; D2_STATIC_GUARD(gliPerfCounterSt
 // End render frame. Dispatches EndScene1/2 to backend, then Sleep() for frame pacing.
 // 5ms frame budget enforced - if frame took <5ms, sleeps remainder to throttle FPS.
 // 1.14d mac: 002b4ed3
-BOOL __stdcall D2GFX_EndScene() {
+BOOL __stdcall EndScene() {
     // Static local variables (originally global data)
-    static double gdFrameSleepRemainder = 0; D2_STATIC_GUARD(gdFrameSleepRemainder, "D2gfx::D2GFX::D2GFX_EndScene::gdFrameSleepRemainder");
-    static double gdFrameStartTime = 0; D2_STATIC_GUARD(gdFrameStartTime, "D2gfx::D2GFX::D2GFX_EndScene::gdFrameStartTime");
-    static unsigned int gbGammaRampInitialized_b; D2_STATIC_GUARD_BSS(gbGammaRampInitialized_b, "D2gfx::D2GFX::D2GFX_EndScene::gbGammaRampInitialized_b");
+    static double gdFrameSleepRemainder = 0; D2_STATIC_GUARD(gdFrameSleepRemainder, "D2gfx::D2GFX::EndScene::gdFrameSleepRemainder");
+    static double gdFrameStartTime = 0; D2_STATIC_GUARD(gdFrameStartTime, "D2gfx::D2GFX::EndScene::gdFrameStartTime");
+    static unsigned int gbGammaRampInitialized_b; D2_STATIC_GUARD_BSS(gbGammaRampInitialized_b, "D2gfx::D2GFX::EndScene::gbGammaRampInitialized_b");
 
     if (!(gbGammaRampInitialized_b & 1)) {
       gbGammaRampInitialized_b |= 1;
-      gdFrameStartTime = D2GFX_CalculateGammaRamp();
+      gdFrameStartTime = CalcGammaRamp();
     }
 
-    double dFrameEndTime = D2GFX_CalculateGammaRamp();
+    double dFrameEndTime = CalcGammaRamp();
     if (dFrameEndTime - gdFrameStartTime <= 5.0) {
       double dSleepTime = 5.0 - (dFrameEndTime - gdFrameStartTime) + gdFrameSleepRemainder;
       int nMilliseconds = (int)dSleepTime;
@@ -1216,7 +1216,7 @@ BOOL __stdcall D2GFX_EndScene() {
       if (nMilliseconds > 0) {
         if (nMilliseconds <= 5) {
           Sleep(nMilliseconds);
-          gdFrameSleepRemainder -= D2GFX_CalculateGammaRamp() - dFrameEndTime - nMilliseconds;
+          gdFrameSleepRemainder -= CalcGammaRamp() - dFrameEndTime - nMilliseconds;
         } else {
           gdFrameSleepRemainder = 0.0;
         }
@@ -1225,40 +1225,40 @@ BOOL __stdcall D2GFX_EndScene() {
       }
     }
 
-    gdFrameStartTime = D2GFX_CalculateGammaRamp();
+    gdFrameStartTime = CalcGammaRamp();
     RENDERER_CurrentRenderedFunctions->fpEndScene1();
     RENDERER_CurrentRenderedFunctions->fpEndScene2();
     return 1;
 }
 
-BOOL __stdcall D2GFX_GetBackBuffer(BYTE * pBuffer) {
+BOOL __stdcall GetBackBuffer(BYTE * pBuffer) {
     BOOL BVar1 = RENDERER_CurrentRenderedFunctions->nfpGetBackBuffer(pBuffer);
     return BVar1;
 }
 
 // 1.14d mac: 002b50a7
-uint32_t __stdcall D2GFX_IsWindowActive() {
+uint32_t __stdcall IsWindowActive() {
     return (uint32_t)(eRendererMode >= 4);
 }
 
-void __stdcall D2GFX_DrawRect(RECT * pRect, BYTE nPaletteIndex) {
+void __stdcall DrawRect(RECT * pRect, BYTE nPaletteIndex) {
     RENDERER_CurrentRenderedFunctions->nfpDrawRect(pRect, nPaletteIndex);
 }
 
-void __stdcall D2GFX_DrawRectEx(RECT * pRect, BYTE nPaletteIndex) {
+void __stdcall DrawRectEx(RECT * pRect, BYTE nPaletteIndex) {
     RENDERER_CurrentRenderedFunctions->nfpDrawRectEx(pRect, nPaletteIndex);
 }
 
-void __stdcall D2GFX_DrawSolidRect(RECT * pRect, BYTE nPaletteIndex) {
+void __stdcall DrawSolidRect(RECT * pRect, BYTE nPaletteIndex) {
     RENDERER_CurrentRenderedFunctions->nfpDrawSolidRect(pRect, nPaletteIndex);
 }
 
-void __stdcall D2GFX_DrawSolidSquare(POINT * pPoint, BYTE nSize, BYTE nPaletteIndex) {
+void __stdcall DrawSolidSquare(POINT * pPoint, BYTE nSize, BYTE nPaletteIndex) {
     RENDERER_CurrentRenderedFunctions->nfpDrawSolidSquare(pPoint, nSize, nPaletteIndex);
 }
 
 // 1.14d mac: 002b50c2
-void __stdcall D2GFX_DrawSolidRectEx(int32_t nXStart, int32_t nYStart, int32_t nXEnd, int32_t nYEnd, BYTE nColor, DRAWMODE nDrawMode) {
+void __stdcall DrawSolidRectEx(int32_t nXStart, int32_t nYStart, int32_t nXEnd, int32_t nYEnd, BYTE nColor, DRAWMODE nDrawMode) {
     if (!(nXEnd >= nXStart && nYEnd >= nYStart)) {
       return;
     }
@@ -1267,7 +1267,7 @@ void __stdcall D2GFX_DrawSolidRectEx(int32_t nXStart, int32_t nYStart, int32_t n
 }
 
 // 1.14d mac: 002b50f2
-void __stdcall D2GFX_DrawSolidRectAlpha(int32_t nXStart, int32_t nYStart, int32_t nXEnd, int32_t nYEnd, DWORD dwColor, DWORD nAlpha) {
+void __stdcall DrawSolidRectAlpha(int32_t nXStart, int32_t nYStart, int32_t nXEnd, int32_t nYEnd, DWORD dwColor, DWORD nAlpha) {
     if (!(nXEnd >= nXStart && nYEnd >= nYStart)) {
       return;
     }
@@ -1275,18 +1275,18 @@ void __stdcall D2GFX_DrawSolidRectAlpha(int32_t nXStart, int32_t nYStart, int32_
     RENDERER_CurrentRenderedFunctions->nfpDrawSolidRectAlpha(nXStart, nYStart, nXEnd, nYEnd, dwColor, (uint8_t)nAlpha);
 }
 
-void __stdcall D2GFX_DrawLine(int32_t nXStart, int32_t nYStart, int32_t nXEnd, int32_t nYEnd, BYTE nColor, BYTE nAlpha) {
+void __stdcall DrawLine(int32_t nXStart, int32_t nYStart, int32_t nXEnd, int32_t nYEnd, BYTE nColor, BYTE nAlpha) {
     RENDERER_CurrentRenderedFunctions->nfpDrawLine(nXStart, nYStart, nXEnd, nYEnd, nColor, nAlpha);
 }
 
 // 1.14d mac: 002b513c
-void __stdcall D2GFX_ClearScreen(BOOL bPartial) {
+void __stdcall ClearScreen(BOOL bPartial) {
     RENDERER_CurrentRenderedFunctions->nfpClearScreen(bPartial);
 }
 
-void __stdcall D2GFX_SetPalette(LPPALETTEENTRY pPalette) {
+void __stdcall SetPalette(LPPALETTEENTRY pPalette) {
     // Static local variables (originally global data)
-    static tagPALETTEENTRY gaPaletteCurrentBuffer[256] = {0}; D2_STATIC_GUARD(gaPaletteCurrentBuffer, "D2gfx::D2GFX::D2GFX_SetPalette::gaPaletteCurrentBuffer");
+    static tagPALETTEENTRY gaPaletteCurrentBuffer[256] = {0}; D2_STATIC_GUARD(gaPaletteCurrentBuffer, "D2gfx::D2GFX::SetPalette::gaPaletteCurrentBuffer");
 
     if (pPalette) {
       memcpy(gaPaletteCurrentBuffer, pPalette, sizeof(gaPaletteCurrentBuffer));
@@ -1297,32 +1297,32 @@ void __stdcall D2GFX_SetPalette(LPPALETTEENTRY pPalette) {
     RENDERER_CurrentRenderedFunctions->nfpSetPalette(gaPaletteCurrentBuffer);
 }
 
-void __stdcall D2GFX_SetPaletteTable(BYTE * * ppPaletteTable) {
+void __stdcall SetPaletteTable(BYTE * * ppPaletteTable) {
     RENDERER_CurrentRenderedFunctions->nfpSetPaletteTable(ppPaletteTable);
-    PALETTE_InitColorLookupTables(ppPaletteTable);
+    PaletteInitColorLookupTables(ppPaletteTable);
 }
 
 // 1.14d mac: 002b51f3
-void __stdcall D2GFX_SetGlobalLight(int nRed, int nGreen, int nBlue) {
+void __stdcall SetGlobalLight(int nRed, int nGreen, int nBlue) {
     RENDERER_CurrentRenderedFunctions->nfpSetGlobalLight(nRed, nGreen, nBlue);
 }
 
-void __stdcall D2GFX_DrawPerspectiveImage(D2GfxDataStrc * pData, int32_t nPosX, int32_t nPosY, DWORD dwGamma, int32_t nDrawMode, int32_t nScreenMode, BYTE * pPalette) {
+void __stdcall DrawPerspectiveImage(D2GfxDataStrc * pData, int32_t nPosX, int32_t nPosY, DWORD dwGamma, int32_t nDrawMode, int32_t nScreenMode, BYTE * pPalette) {
     RENDERER_CurrentRenderedFunctions->nfpDrawPerspectiveImage(pData, nPosX, nPosY, dwGamma, nDrawMode, nScreenMode, pPalette);
 }
 
 // 1.14d mac: 002b55d8
-BOOL __stdcall D2GFX_DrawImage(D2GfxDataStrc * pGfxData, int32_t nPositionX, int32_t nPositionY, int32_t dwGamma, DRAWMODE eDrawMode, D2GamePalShiftGreenBloodStrc * pPalette) {
+BOOL __stdcall DrawImage(D2GfxDataStrc * pGfxData, int32_t nPositionX, int32_t nPositionY, int32_t dwGamma, DRAWMODE eDrawMode, D2GamePalShiftGreenBloodStrc * pPalette) {
     BOOL BVar1 = RENDERER_CurrentRenderedFunctions->nfpDrawImage(pGfxData, nPositionX, nPositionY, dwGamma, eDrawMode, pPalette->abyRemap);
     return BVar1;
 }
 
 // 1.14d mac: 002b55f2
-void __stdcall D2GFX_DrawShiftedImage(D2GfxDataStrc * pDC6Context, int32_t nPositionX, int32_t nPositionY, int32_t dwGamma, DRAWMODE eMode, GLOBALPALLETE nGlobalPaletteShift) {
+void __stdcall DrawShiftedImage(D2GfxDataStrc * pDC6Context, int32_t nPositionX, int32_t nPositionY, int32_t dwGamma, DRAWMODE eMode, GLOBALPALLETE nGlobalPaletteShift) {
     RENDERER_CurrentRenderedFunctions->nfpDrawShiftedImage(pDC6Context, nPositionX, nPositionY, dwGamma, eMode, nGlobalPaletteShift);
 }
 
-void __stdcall D2GFX_DrawVerticalCropImage(D2GfxDataStrc * pDC6Context, int32_t nPositionX, int32_t nPositionY, int32_t nPercentHideFromBottom, int32_t nPercentShowFromBottom, DRAWMODE nDrawMode) {
+void __stdcall DrawVerticalCropImage(D2GfxDataStrc * pDC6Context, int32_t nPositionX, int32_t nPositionY, int32_t nPercentHideFromBottom, int32_t nPercentShowFromBottom, DRAWMODE nDrawMode) {
     if (!nPercentShowFromBottom) {
       return;
     }
@@ -1330,39 +1330,39 @@ void __stdcall D2GFX_DrawVerticalCropImage(D2GfxDataStrc * pDC6Context, int32_t 
     RENDERER_CurrentRenderedFunctions->nfpDrawVerticalCropImage(pDC6Context, nPositionX, nPositionY, nPercentHideFromBottom, nPercentShowFromBottom, nDrawMode);
 }
 
-void __stdcall D2GFX_DrawSprite6(D2GfxDataStrc * pDC6Context, int32_t nPosX, int32_t nPosY, D2GfxTileRectStrc * pClipRect, int32_t nDrawMode) {
+void __stdcall DrawSprite6(D2GfxDataStrc * pDC6Context, int32_t nPosX, int32_t nPosY, D2GfxTileRectStrc * pClipRect, int32_t nDrawMode) {
     RENDERER_CurrentRenderedFunctions->nfpDrawClippedImage(pDC6Context, nPosX, nPosY, pClipRect, nDrawMode);
 }
 
 // 1.14d mac: 002b5649
-void __stdcall D2GFX_DrawShadow(D2GfxDataStrc * pDC6Context, int32_t nPositionX, int32_t nPositionY) {
+void __stdcall DrawShadow(D2GfxDataStrc * pDC6Context, int32_t nPositionX, int32_t nPositionY) {
     RENDERER_CurrentRenderedFunctions->nfpDrawShadow(pDC6Context, nPositionX + 2, nPositionY);
 }
 
 // 1.14d mac: 002b567f
-void __stdcall D2GFX_DrawImageColoredShape(D2GfxDataStrc * pDC6Context, int32_t nPositionX, int32_t nPositionY, BYTE nPaletteIndex) {
+void __stdcall DrawImageColoredShape(D2GfxDataStrc * pDC6Context, int32_t nPositionX, int32_t nPositionY, BYTE nPaletteIndex) {
     RENDERER_CurrentRenderedFunctions->nfpDrawImageFast(pDC6Context, nPositionX, nPositionY, nPaletteIndex);
 }
 
-void __stdcall D2GFX_DebugFillBackBuffer(int32_t nXpos, int32_t nYpos) {
+void __stdcall DebugFillBackBuffer(int32_t nXpos, int32_t nYpos) {
     RENDERER_CurrentRenderedFunctions->nfpDebugFillBackBuffer(nXpos, nYpos);
 }
 
-void __stdcall D2GFX_UpdateScaleFactor() {
+void __stdcall UpdateScaleFactor() {
     gnD2GFX_ActiveScaleFactor = gnD2GFX_RequestedScaleFactor;
     RENDERER_CurrentRenderedFunctions->nfpUpdateScaleFactor(gnD2GFX_RequestedScaleFactor);
 }
 
-int32_t __stdcall D2GFX_GetScaleFactor() {
+int32_t __stdcall GetScaleFactor() {
     return gnD2GFX_ActiveScaleFactor;
 }
 
-void __stdcall D2GFX_SetDefaultScaleFactor() {
+void __stdcall SetDefaultScaleFactor() {
     gnD2GFX_ActiveScaleFactor = 0x100;
     RENDERER_CurrentRenderedFunctions->nfpUpdateScaleFactor(0x100);
 }
 
-int Unreferenced_004f6610() {
+int IncreaseScaleFactor() {
     int iVar1 = gnD2GFX_RequestedScaleFactor;
     if (gnD2GFX_RequestedScaleFactor < 0x200) {
       iVar1 = gnD2GFX_RequestedScaleFactor + 0x20;
@@ -1375,7 +1375,7 @@ int Unreferenced_004f6610() {
     return iVar1;
 }
 
-int Unreferenced_004f6640() {
+int DecreaseScaleFactor() {
     if (gnD2GFX_RequestedScaleFactor > 0x100) {
       int nScale = gnD2GFX_RequestedScaleFactor -= 0x20;
       if (nScale < 0x100) {
@@ -1388,7 +1388,7 @@ int Unreferenced_004f6640() {
 }
 
 // 1.14d mac: 002b52cd
-void __stdcall D2GFX_SetPerspectiveScale(int32_t nXScale, int32_t nYScale) {
+void __stdcall SetPerspectiveScale(int32_t nXScale, int32_t nYScale) {
     if (!(eRendererMode == RENDERER_Glide || eRendererMode == RENDERED_Unused5 || eRendererMode == RENDERER_COUNT || eRendererMode == RENDERER_Direct3D)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x61);
       exit(-1);
@@ -1405,7 +1405,7 @@ void __stdcall D2GFX_SetPerspectiveScale(int32_t nXScale, int32_t nYScale) {
 }
 
 // 1.14d mac: 002b5366
-uint32_t __stdcall D2GFX_IsInPerspectiveBounds(int32_t nXpos, int32_t nYpos) {
+uint32_t __stdcall IsInPerspectiveBounds(int32_t nXpos, int32_t nYpos) {
     if (!(eRendererMode == RENDERER_Glide || eRendererMode == RENDERED_Unused5 || eRendererMode == RENDERER_COUNT || eRendererMode == RENDERER_Direct3D)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x74);
       exit(-1);
@@ -1436,7 +1436,7 @@ uint32_t __stdcall D2GFX_IsInPerspectiveBounds(int32_t nXpos, int32_t nYpos) {
 }
 
 // 1.14d mac: 002b5415
-void __stdcall D2GFX_AdjustPerspectivePosition(int32_t nXpos, int32_t nYpos, int32_t nBais, int * pXAdjust, int * pYAdjust) {
+void __stdcall AdjustPerspectivePosition(int32_t nXpos, int32_t nYpos, int32_t nBais, int * pXAdjust, int * pYAdjust) {
     if (eRendererMode < 4) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8b);
       exit(-1);
@@ -1452,7 +1452,7 @@ void __stdcall D2GFX_AdjustPerspectivePosition(int32_t nXpos, int32_t nYpos, int
 }
 
 // 1.14d mac: 002b548b
-void __stdcall D2GFX_PerspecitveScalePosition(int32_t nXpos, int32_t nYpos, int32_t nAngle, int * pXpos, int * pYpos, BOOL bOrder) {
+void __stdcall PerspecitveScalePosition(int32_t nXpos, int32_t nYpos, int32_t nAngle, int * pXpos, int * pYpos, BOOL bOrder) {
     if (!(eRendererMode == RENDERER_Glide || eRendererMode == RENDERED_Unused5 || eRendererMode == RENDERER_COUNT || eRendererMode == RENDERER_Direct3D)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x98);
       exit(-1);
@@ -1466,7 +1466,7 @@ void __stdcall D2GFX_PerspecitveScalePosition(int32_t nXpos, int32_t nYpos, int3
     return;
 }
 
-void __stdcall D2GFX_SetDefaultPerspectiveFactor() {
+void __stdcall SetDefaultPerspectiveFactor() {
     if (!(eRendererMode == RENDERER_Glide || eRendererMode == RENDERED_Unused5 || eRendererMode == RENDERER_COUNT || eRendererMode == RENDERER_Direct3D)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa8);
       exit(-1);
@@ -1481,38 +1481,38 @@ void __stdcall D2GFX_SetDefaultPerspectiveFactor() {
 }
 
 // 1.14d mac: 002b520d
-void D2GFX_DrawString(int32_t nProbablyX, int32_t nProbablyY, char * szFormatString, ...) {
+void DrawString(int32_t nProbablyX, int32_t nProbablyY, char * szFormatString, ...) {
     va_list __va;
     va_start(__va, szFormatString);
     RENDERER_CurrentRenderedFunctions->nfpDrawString(nProbablyX, nProbablyY, szFormatString, __va);
 }
 
 // 1.14d mac: 002b524a
-void __stdcall D2GFX_DrawLight(DWORD * pLight, DWORD * pPlayerLight, int32_t nXpos, int32_t nYpos) {
+void __stdcall DrawLight(DWORD * pLight, DWORD * pPlayerLight, int32_t nXpos, int32_t nYpos) {
     RENDERER_CurrentRenderedFunctions->nfpDrawLight(pLight, pPlayerLight, nXpos, nYpos);
 }
 
 // 1.14d mac: 002b5156
-void __stdcall D2GFX_DrawGroundTile(D2TileLibraryEntryStrc * pTile, D2GfxLightExStrc * pLight, int32_t nPosX, int32_t nPosY, int32_t nWorldXpos, int32_t nWorldYpos, BYTE nAlpha, int32_t nScreenPanels, void * pTileData) {
+void __stdcall DrawGroundTile(D2TileLibraryEntryStrc * pTile, D2GfxLightExStrc * pLight, int32_t nPosX, int32_t nPosY, int32_t nWorldXpos, int32_t nWorldYpos, BYTE nAlpha, int32_t nScreenPanels, void * pTileData) {
     RENDERER_CurrentRenderedFunctions->nfpDrawGroundTile(pTile, pLight, nPosX, nPosY, nWorldXpos, nWorldYpos, nAlpha, nScreenPanels, pTileData);
 }
 
-BOOL __stdcall D2GFX_DrawWallTile(D2TileLibraryEntryStrc * pTile, int32_t nPosX, int32_t nPosY, D2GfxLightStrc * pLight, int32_t nScreenPanels) {
+BOOL __stdcall DrawWallTile(D2TileLibraryEntryStrc * pTile, int32_t nPosX, int32_t nPosY, D2GfxLightStrc * pLight, int32_t nScreenPanels) {
     BOOL bResult = RENDERER_CurrentRenderedFunctions->nfpDrawWallTile(pTile, nPosX, nPosY, pLight, nScreenPanels);
     return bResult;
 }
 
-BOOL __stdcall D2GFX_DrawTransWallTile(D2TileLibraryEntryStrc * pTile, int32_t nPosX, int32_t nPosY, D2GfxLightStrc * pLight, int32_t nScreenPanels, BYTE nAlpha) {
+BOOL __stdcall DrawTransWallTile(D2TileLibraryEntryStrc * pTile, int32_t nPosX, int32_t nPosY, D2GfxLightStrc * pLight, int32_t nScreenPanels, BYTE nAlpha) {
     BOOL bResult = RENDERER_CurrentRenderedFunctions->nfpDrawTransWallTile(pTile, nPosX, nPosY, pLight, nScreenPanels, nAlpha);
     return bResult;
 }
 
-BOOL __stdcall D2GFX_DrawShadowTile(D2TileLibraryEntryStrc * pTile, int32_t nPosX, int32_t nPosY, int32_t nDrawMode, int32_t nScreenPanels) {
+BOOL __stdcall DrawShadowTile(D2TileLibraryEntryStrc * pTile, int32_t nPosX, int32_t nPosY, int32_t nDrawMode, int32_t nScreenPanels) {
     BOOL bResult = RENDERER_CurrentRenderedFunctions->nfpDrawShadowTile(pTile, nPosX, nPosY, nDrawMode, nScreenPanels);
     return bResult;
 }
 
-void __fastcall D2GFX_DrawTileSimple(uint8_t * pbSrcBase, uint8_t * pbDstBase, uint8_t * pbPaletteRow) {
+void __fastcall DrawTileSimple(uint8_t * pbSrcBase, uint8_t * pbDstBase, uint8_t * pbPaletteRow) {
     uint8_t* pbDstRow = pbDstBase;
     for (int iRow = 0; iRow < 15; iRow++) {
       uint8_t* pbDstPixel = &pbDstRow[gaGroundTileRowOffsets[iRow]];
@@ -1564,7 +1564,7 @@ void __fastcall D2GFX_DrawTileSimple(uint8_t * pbSrcBase, uint8_t * pbDstBase, u
     }
 }
 
-void __fastcall D2GFX_DrawTileAdvanced(uint8_t * pbSrcBase, uint8_t * pbDstBase, int32_t nLightAccumX, int32_t nLightStepX, int32_t nLightAccumY, int32_t nLightStepY) {
+void __fastcall DrawTileAdvanced(uint8_t * pbSrcBase, uint8_t * pbDstBase, int32_t nLightAccumX, int32_t nLightStepX, int32_t nLightAccumY, int32_t nLightStepY) {
     int nDstRowOffset;
     uint8_t* pbLightBufPixel;
     uint8_t* pbDstRow = pbDstBase;
@@ -1624,7 +1624,7 @@ void __fastcall D2GFX_DrawTileAdvanced(uint8_t * pbSrcBase, uint8_t * pbDstBase,
     } while (iRowOffset < 15);
 }
 
-void __fastcall D2GFX_DrawWallTileBasic(uint8_t * pbTileData, uint8_t * pbDstRow, uint8_t * pbPaletteRow, int32_t nRowsLeft) {
+void __fastcall DrawWallTileBasic(uint8_t * pbTileData, uint8_t * pbDstRow, uint8_t * pbPaletteRow, int32_t nRowsLeft) {
     uint8_t* pbDst = pbDstRow;
     while (nRowsLeft) {
       uint32_t nSkip = *pbTileData++;
@@ -1708,7 +1708,7 @@ void __fastcall D2GFX_DrawWallTileBasic(uint8_t * pbTileData, uint8_t * pbDstRow
     }
 }
 
-void __fastcall D2GFX_DrawWallTileWithPerspective(uint8_t * pbTileData, uint8_t * pbDstRow, int32_t nLightAccumX, int32_t nLightStepX, int32_t nLightAccumY, int32_t nLightStepY, int32_t nRowsLeft, int32_t byShift) {
+void __fastcall DrawWallTileWithPerspective(uint8_t * pbTileData, uint8_t * pbDstRow, int32_t nLightAccumX, int32_t nLightStepX, int32_t nLightAccumY, int32_t nLightStepY, int32_t nRowsLeft, int32_t byShift) {
     uint32_t nRunLength;
     uint32_t nSkipCount;
     uint8_t* pbDstWritePtr = pbDstRow;
@@ -1799,7 +1799,7 @@ void __fastcall D2GFX_DrawWallTileWithPerspective(uint8_t * pbTileData, uint8_t 
     }
 }
 
-void __fastcall D2GFX_DrawGroundTileBasic(int32_t nClipOriginX, int32_t nScreenYStart, uint8_t * pbTileData, uint8_t * pbDstRow, uint8_t * pbPaletteRow, int32_t nRowCount) {
+void __fastcall DrawGroundTileBasic(int32_t nClipOriginX, int32_t nScreenYStart, uint8_t * pbTileData, uint8_t * pbDstRow, uint8_t * pbPaletteRow, int32_t nRowCount) {
     uint8_t* pbDstPixel = pbDstRow;
     int iRow = 0;
     if (nRowCount <= 0) {
@@ -1912,7 +1912,7 @@ void __fastcall D2GFX_DrawGroundTileBasic(int32_t nClipOriginX, int32_t nScreenY
     } while (iRow < nRowCount);
 }
 
-void __fastcall D2GFX_DrawGroundTileWithPerspective(int32_t nClipOriginX, int32_t nScreenYStart, uint8_t * pbTileData, uint8_t * nDstRowBase, int32_t nLightAccumX, int32_t nLightStepX, int32_t nLightAccumY, int32_t nLightStepY, int32_t nRowCount, int32_t byShift) {
+void __fastcall DrawGroundTileWithPerspective(int32_t nClipOriginX, int32_t nScreenYStart, uint8_t * pbTileData, uint8_t * nDstRowBase, int32_t nLightAccumX, int32_t nLightStepX, int32_t nLightAccumY, int32_t nLightStepY, int32_t nRowCount, int32_t byShift) {
     uint8_t* pbDstPixel = nDstRowBase;
     uint8_t* pbLight = gpLineBufferTileArray[nLightAccumX >> D2_SHIFT_COUNT(byShift)][nLightAccumY >> D2_SHIFT_COUNT(byShift)];
     int iRow = 0;
@@ -2035,7 +2035,7 @@ void __fastcall D2GFX_DrawGroundTileWithPerspective(int32_t nClipOriginX, int32_
     } while (iRow < nRowCount);
 }
 
-void __stdcall D2GFX_InitializeLineBuffer() {
+void __stdcall InitLineBuffer() {
     for (int i = 0; i < 32; i++) {
       for (int j = 0; j < 32; j++) {
         int nValue = i << 0x18;
@@ -2058,7 +2058,7 @@ void __stdcall D2GFX_InitializeLineBuffer() {
     }
 }
 
-void __fastcall D2GFX_FillYBufferFast(int32_t nScreenWidth, int32_t nScreenHeight) {
+void __fastcall FillYBufferFast(int32_t nScreenWidth, int32_t nScreenHeight) {
     int nLeft = 0;
     int nRight = nScreenWidth;
     const int nBottom = nScreenHeight - 0x2f;
@@ -2094,7 +2094,7 @@ void __fastcall D2GFX_FillYBufferFast(int32_t nScreenWidth, int32_t nScreenHeigh
 
 namespace D2gfx {
 
-void __stdcall D2GFX_ClearYBuffer() {
+void __stdcall ClearYBuffer() {
     uint32_t nRowOffset = gRenderBufferPitch * -0x20;
     uint32_t* pRow = (uint32_t*)gaYBufferRowOffsets;
     do {
@@ -2105,7 +2105,7 @@ void __stdcall D2GFX_ClearYBuffer() {
     } while ((intptr_t)pRow < (intptr_t)((char*)&gaYBufferRowOffsets + sizeof(gaYBufferRowOffsets)));
 }
 
-void __fastcall fpDrawVisTile(uint8_t * pbTileData, int32_t nScreenX, int32_t nScreenY) {
+void __fastcall DrawVisTile(uint8_t * pbTileData, int32_t nScreenX, int32_t nScreenY) {
     if (nScreenY < gnMinTileDrawY || nScreenY >= gnTileClipYMin || nScreenX < gnTileInnerClipXMin || nScreenX >= gnTileInnerClipYMin) {
       return;
     }
@@ -2176,7 +2176,7 @@ void __fastcall fpDrawVisTile(uint8_t * pbTileData, int32_t nScreenX, int32_t nS
     }
 }
 
-void __fastcall DRAW_DrawWallTileWithLighting(uint8_t * nTileDataPtr, int32_t nScreenX, int32_t nScreenY, uint8_t nLightLevel) {
+void __fastcall DrawDrawWallTileWithLighting(uint8_t * nTileDataPtr, int32_t nScreenX, int32_t nScreenY, uint8_t nLightLevel) {
     if (!(nScreenY >= gnMinTileDrawY && nScreenY < gnTileClipYMin && nScreenX >= gnTileInnerClipXMin && nScreenX < gnTileInnerClipYMin)) {
       return;
     }
@@ -2188,23 +2188,23 @@ void __fastcall DRAW_DrawWallTileWithLighting(uint8_t * nTileDataPtr, int32_t nS
       exit(-1);
     }
     if (nScreenY >= gnTileInnerClipYMinRow && nScreenY < gnTileInnerClipYMax && nScreenX >= gnTileInnerClipXMax_b && nScreenX < gnTileClipXMax) {
-      D2GFX::D2GFX_DrawWallTileBasic(nTileDataPtr, pDst, pPaletteLUT, 0x20);
+      D2GFX::DrawWallTileBasic(nTileDataPtr, pDst, pPaletteLUT, 0x20);
       return;
     }
 
-    D2GFX::D2GFX_DrawGroundTileBasic(nScreenX, nScreenY, nTileDataPtr, pDst, pPaletteLUT, 0x20);
+    D2GFX::DrawGroundTileBasic(nScreenX, nScreenY, nTileDataPtr, pDst, pPaletteLUT, 0x20);
 }
 
 // Stack-slot reuse: with perspective on, the low byte of the pCoords slot caches the first byte read through pCoords (tested against 0xf8).
-void __fastcall fpDrawWallTile(uint8_t * pTileData, int32_t nScreenX, int32_t nScreenY, int32_t * pnLightCorners) {
+void __fastcall DrawWallTile(uint8_t * pTileData, int32_t nScreenX, int32_t nScreenY, int32_t * pnLightCorners) {
     if (gbPerspectiveRenderEnabled) {
       uint8_t nLight = (uint8_t)pnLightCorners[0];
       if ((nLight & 0xf8) == 0xf8) {
-        fpDrawVisTile(pTileData, nScreenX, nScreenY);
+        DrawVisTile(pTileData, nScreenX, nScreenY);
         return;
       }
 
-      DRAW_DrawWallTileWithLighting(pTileData, nScreenX, nScreenY, nLight);
+      DrawDrawWallTileWithLighting(pTileData, nScreenX, nScreenY, nLight);
       return;
     }
 
@@ -2228,23 +2228,23 @@ void __fastcall fpDrawWallTile(uint8_t * pTileData, int32_t nScreenX, int32_t nS
 
       uint8_t* pbDstRow = gaYBufferRowOffsets[nScreenY + 0x20] + pRenderSurfaceBuffer + nScreenX;
       if (nScreenY >= gnTileInnerClipYMinRow && nScreenY < gnTileInnerClipYMax && nScreenX >= gnTileInnerClipXMax_b && nScreenX < gnTileClipXMax) {
-        D2GFX::D2GFX_DrawWallTileWithPerspective(pTileData, pbDstRow, nLightX, nLightStepX, nLightY, nLightStepY, 0x20, 8);
+        D2GFX::DrawWallTileWithPerspective(pTileData, pbDstRow, nLightX, nLightStepX, nLightY, nLightStepY, 0x20, 8);
       } else {
-        D2GFX::D2GFX_DrawGroundTileWithPerspective(nScreenX, nScreenY, pTileData, pbDstRow, nLightX, nLightStepX, nLightY, nLightStepY, 0x20, 8);
+        D2GFX::DrawGroundTileWithPerspective(nScreenX, nScreenY, pTileData, pbDstRow, nLightX, nLightStepX, nLightY, nLightStepY, 0x20, 8);
       }
 
       return;
     }
 
     if ((nLightX >> 8) == 0x1f) {
-      fpDrawVisTile(pTileData, nScreenX, nScreenY);
+      DrawVisTile(pTileData, nScreenX, nScreenY);
       return;
     }
 
-    DRAW_DrawWallTileWithLighting(pTileData, nScreenX, nScreenY, (uint8_t)pnLightCorners[0]);
+    DrawDrawWallTileWithLighting(pTileData, nScreenX, nScreenY, (uint8_t)pnLightCorners[0]);
 }
 
-void __fastcall fpDrawBlendedVisTile(uint8_t * pTileData, int32_t nScreenX, int32_t nScreenY, uint8_t nAlpha) {
+void __fastcall DrawBlendedVisTile(uint8_t * pTileData, int32_t nScreenX, int32_t nScreenY, uint8_t nAlpha) {
     uint8_t* nBlendTableBase;
     if (nAlpha >= 0xc0) {
       nBlendTableBase = gpPaletteBlendLookupTable[0];
@@ -2339,7 +2339,7 @@ void __fastcall fpDrawBlendedVisTile(uint8_t * pTileData, int32_t nScreenX, int3
     }
 }
 
-void __fastcall fpDrawRoofTile(uint8_t * pTileData, int32_t nScreenX, int32_t nScreenY, int * pCoords, uint8_t nAlpha) {
+void __fastcall DrawRoofTile(uint8_t * pTileData, int32_t nScreenX, int32_t nScreenY, int * pCoords, uint8_t nAlpha) {
     uint8_t* pbBlendTable;
     if (nAlpha >= 0xc0) {
       pbBlendTable = gpPaletteBlendLookupTable[0];
@@ -2453,32 +2453,32 @@ void __fastcall fpDrawRoofTile(uint8_t * pTileData, int32_t nScreenX, int32_t nS
     }
 }
 
-void __fastcall D2GFXHELPER_DrawGroundTileDispatch1(D2GroundSubTileStrc * pSubTile, uint8_t * pDst, uint8_t byLightVal) {
+void __fastcall DrawGroundTileDispatch1(D2GroundSubTileStrc * pSubTile, uint8_t * pDst, uint8_t byLightVal) {
     if (pSubTile->wFormat & 4) {
-      D2GFX::D2GFX_DrawWallTileBasic(pSubTile->pPixelData, pDst, D2GFX::gaPaletteColorLUT[byLightVal >> 3], 0xf);
+      D2GFX::DrawWallTileBasic(pSubTile->pPixelData, pDst, D2GFX::gaPaletteColorLUT[byLightVal >> 3], 0xf);
       return;
     }
 
-    D2GFX::D2GFX_DrawTileSimple(pSubTile->pPixelData, pDst, D2GFX::gaPaletteColorLUT[byLightVal >> 3]);
+    D2GFX::DrawTileSimple(pSubTile->pPixelData, pDst, D2GFX::gaPaletteColorLUT[byLightVal >> 3]);
 }
 
-void __fastcall D2GFXHELPER_DrawGroundTileDispatch2(D2GroundSubTileStrc * nSubTilePtr, uint8_t * pDst, int * pLightCorners) {
+void __fastcall DrawGroundTileDispatch2(D2GroundSubTileStrc * nSubTilePtr, uint8_t * pDst, int * pLightCorners) {
     int nLightY = *pLightCorners << 4;
     int nDeltaX = pLightCorners[3] - *pLightCorners;
     int nLightX = pLightCorners[1] << 4;
     int nDeltaY = pLightCorners[2] - pLightCorners[1];
     if (nSubTilePtr->wFormat & 4) {
-      D2GFX::D2GFX_DrawWallTileWithPerspective(nSubTilePtr->pPixelData, pDst, nLightY, nDeltaX, nLightX, nDeltaY, 0xf, 7);
+      D2GFX::DrawWallTileWithPerspective(nSubTilePtr->pPixelData, pDst, nLightY, nDeltaX, nLightX, nDeltaY, 0xf, 7);
       return;
     }
 
-    D2GFX::D2GFX_DrawTileAdvanced(nSubTilePtr->pPixelData, pDst, nLightY, nDeltaX, nLightX, nDeltaY);
+    D2GFX::DrawTileAdvanced(nSubTilePtr->pPixelData, pDst, nLightY, nDeltaX, nLightX, nDeltaY);
 }
 
-void __fastcall D2GFXHELPER_DrawGroundTileWithLight(D2GroundSubTileStrc * pSubTile, int32_t nScreenX, int32_t nScreenY, uint8_t * pDstBase, uint8_t nLightVal) {
+void __fastcall DrawGroundTileWithLight(D2GroundSubTileStrc * pSubTile, int32_t nScreenX, int32_t nScreenY, uint8_t * pDstBase, uint8_t nLightVal) {
     uint8_t* pPalette = D2GFX::gaPaletteColorLUT[nLightVal >> 3];
     if (pSubTile->wFormat & 4) {
-      D2GFX::D2GFX_DrawGroundTileBasic(nScreenX, nScreenY, pSubTile->pPixelData, pDstBase, pPalette, 0xf);
+      D2GFX::DrawGroundTileBasic(nScreenX, nScreenY, pSubTile->pPixelData, pDstBase, pPalette, 0xf);
       return;
     }
 
@@ -2508,13 +2508,13 @@ void __fastcall D2GFXHELPER_DrawGroundTileWithLight(D2GroundSubTileStrc * pSubTi
     }
 }
 
-void __fastcall D2GFXHELPER_DrawGroundTileWithPerspectiveLight(D2GroundSubTileStrc * pSubTile, int32_t nScreenX, int32_t nScreenY, uint8_t * pDstBase, int * pLightCorners) {
+void __fastcall DrawGroundTileWithPerspectiveLight(D2GroundSubTileStrc * pSubTile, int32_t nScreenX, int32_t nScreenY, uint8_t * pDstBase, int * pLightCorners) {
     int nLightX = *pLightCorners << 4;
     int nDeltaX = pLightCorners[3] - *pLightCorners;
     int nLightY = pLightCorners[1] << 4;
     int nDeltaY = pLightCorners[2] - pLightCorners[1];
     if (pSubTile->wFormat & 4) {
-      D2GFX::D2GFX_DrawGroundTileWithPerspective(nScreenX, nScreenY, pSubTile->pPixelData, pDstBase, nLightX, nDeltaX, nLightY, nDeltaY, 0xf, 7);
+      D2GFX::DrawGroundTileWithPerspective(nScreenX, nScreenY, pSubTile->pPixelData, pDstBase, nLightX, nDeltaX, nLightY, nDeltaY, 0xf, 7);
       return;
     }
 
@@ -2553,7 +2553,7 @@ void __fastcall D2GFXHELPER_DrawGroundTileWithPerspectiveLight(D2GroundSubTileSt
 }
 
 // Renders a single ground tile at isometric coordinates with perspective lighting. Checks collision bounds and dispatches to perspective or flat-shaded path based on RenderMode and quality settings.
-BOOL __fastcall fpDrawGroundTile(D2TileLibraryEntryStrc * nTileBlockPtr, int32_t nScreenX, int32_t nScreenY, D2GfxLightExStrc * nLightTablePtr) {
+BOOL __fastcall DrawGroundTile(D2TileLibraryEntryStrc * nTileBlockPtr, int32_t nScreenX, int32_t nScreenY, D2GfxLightExStrc * nLightTablePtr) {
     uint8_t* pScreen = gRenderBufferPitch * nScreenY + pRenderSurfaceBuffer + nScreenX;
     int i;
     for (i = 0; i < nTileBlockPtr->nSubTiles; i++) {
@@ -2608,35 +2608,35 @@ BOOL __fastcall fpDrawGroundTile(D2TileLibraryEntryStrc * nTileBlockPtr, int32_t
 
       if (nSubTileY >= D2GFX::gnTileInnerClipZMin && nSubTileY < D2GFX::gnTileClipZMax && nSubTileX >= D2GFX::gnTileViewportXOffset && nSubTileX < D2GFX::gnTileInnerClipXMax) {
         if (bFlatShaded) {
-          D2GFXHELPER_DrawGroundTileDispatch1(pSubTile, pDst, nLight);
+          DrawGroundTileDispatch1(pSubTile, pDst, nLight);
         } else {
-          D2GFXHELPER_DrawGroundTileDispatch2(pSubTile, pDst, aLightCorners);
+          DrawGroundTileDispatch2(pSubTile, pDst, aLightCorners);
         }
       } else if (bFlatShaded) {
-        D2GFXHELPER_DrawGroundTileWithLight(pSubTile, nSubTileX, nSubTileY, pDst, nLight);
+        DrawGroundTileWithLight(pSubTile, nSubTileX, nSubTileY, pDst, nLight);
       } else {
-        D2GFXHELPER_DrawGroundTileWithPerspectiveLight(pSubTile, nSubTileX, nSubTileY, pDst, aLightCorners);
+        DrawGroundTileWithPerspectiveLight(pSubTile, nSubTileX, nSubTileY, pDst, aLightCorners);
       }
     }
 
     return i;
 }
 
-void __stdcall D2GFX_SetupRenderFunctions() {
-    D2GFX::D2GFX_InitializeLineBuffer();
+void __stdcall InitRenderFuncs() {
+    D2GFX::InitLineBuffer();
     pRenderSurfaceBuffer = 0;
 }
 
-void Unreferenced_004f8dd0() {
+void Unknown1() {
 
 }
 
-void __fastcall fpFillYBufferTable(void * ppvBits, int32_t nWidth, int32_t nHeight, int32_t a4) {
+void __fastcall FillYBufferTable(void * ppvBits, int32_t nWidth, int32_t nHeight, int32_t a4) {
     // Static local variables (originally global data)
-    static uint32_t fnFillYTableCookie = -0x1; D2_STATIC_GUARD(fnFillYTableCookie, "D2gfx::fpFillYBufferTable::fnFillYTableCookie");
-    static unsigned int gnRenderSurfaceHeight; D2_STATIC_GUARD_BSS(gnRenderSurfaceHeight, "D2gfx::fpFillYBufferTable::gnRenderSurfaceHeight");
-    static uint32_t gnFillYBufferCookie; D2_STATIC_GUARD_BSS(gnFillYBufferCookie, "D2gfx::fpFillYBufferTable::gnFillYBufferCookie");
-    static uint32_t gnLastRenderBufferWidth; D2_STATIC_GUARD_BSS(gnLastRenderBufferWidth, "D2gfx::fpFillYBufferTable::gnLastRenderBufferWidth");
+    static uint32_t fnFillYTableCookie = -0x1; D2_STATIC_GUARD(fnFillYTableCookie, "D2gfx::FillYBufferTable::fnFillYTableCookie");
+    static unsigned int gnRenderSurfaceHeight; D2_STATIC_GUARD_BSS(gnRenderSurfaceHeight, "D2gfx::FillYBufferTable::gnRenderSurfaceHeight");
+    static uint32_t gnFillYBufferCookie; D2_STATIC_GUARD_BSS(gnFillYBufferCookie, "D2gfx::FillYBufferTable::gnFillYBufferCookie");
+    static uint32_t gnLastRenderBufferWidth; D2_STATIC_GUARD_BSS(gnLastRenderBufferWidth, "D2gfx::FillYBufferTable::gnLastRenderBufferWidth");
 
     pRenderSurfaceBuffer = (uint8_t*)ppvBits;
     gRenderBufferPitch = nWidth;
@@ -2645,13 +2645,13 @@ void __fastcall fpFillYBufferTable(void * ppvBits, int32_t nWidth, int32_t nHeig
     if (nWidth != gnLastRenderBufferWidth) {
       gRenderBufferPitch = nWidth;
       gnLastRenderBufferWidth = nWidth;
-      D2GFX_ClearYBuffer();
+      ClearYBuffer();
     }
     if (D2GFX::gnGfxOverlayMode == fnFillYTableCookie) {
       return;
     }
 
-    D2GFX::D2GFX_FillYBufferFast(nWidth, nHeight);
+    D2GFX::FillYBufferFast(nWidth, nHeight);
 }
 
 } // namespace D2gfx
@@ -2659,7 +2659,7 @@ void __fastcall fpFillYBufferTable(void * ppvBits, int32_t nWidth, int32_t nHeig
 namespace D2gfx { namespace D2GFX {
 
 // Initializes color lookup tables for palette blending. Populates gPaletteBlendLookupTable (256x256 entries) by blending all combinations of source and destination palette indices. Used by rendering functions for alpha blending and color effects.
-void __fastcall PALETTE_InitColorLookupTables(BYTE * * ppPaletteTable) {
+void __fastcall PaletteInitColorLookupTables(BYTE * * ppPaletteTable) {
     memcpy(gaPaletteBlendEntries, ppPaletteTable, sizeof(gaPaletteBlendEntries));
     gpPaletteBlendLookupTable = gaPaletteBlendEntries;
     for (int i = 0; i < (int)_countof(gaPaletteColorLUT); i++) {
@@ -2667,11 +2667,11 @@ void __fastcall PALETTE_InitColorLookupTables(BYTE * * ppPaletteTable) {
     }
 }
 
-void Unreferenced_004f8e90() {
-    D2GFX_SetPaletteTable(gaPaletteBlendEntries);
+void SetBlendPaletteTable() {
+    SetPaletteTable(gaPaletteBlendEntries);
 }
 
-void __stdcall D2GFX_InitializeWindowSize() {
+void __stdcall InitWindowSize() {
     // Frame slots -12..-4 are ONE object: &dwGamma is passed out and the callee reaches the rest by byte offset.
     // Separate locals let the compiler reorder them, so the run is one struct.
     struct __frame0_t {
@@ -2682,25 +2682,25 @@ void __stdcall D2GFX_InitializeWindowSize() {
     __frame0_t __frame0;
     __frame0.nContrast = eRendererMode != RENDERER_Glide ? 100 : 0;
     Storm::Source::SReg::SRegLoadValue("Diablo II", "Contrast", 0, (int32_t*)&__frame0.nContrast);
-    D2GFX_SetOption(0xb, __frame0.nContrast);
+    SetOption(0xb, __frame0.nContrast);
     __frame0.dwGamma = 0x9b;
     Storm::Source::SReg::SRegLoadValue("Diablo II", "Gamma", 0, (int32_t*)&__frame0.dwGamma);
     D2GFXRenderedData.nGamma = __frame0.dwGamma;
-    D2GFX_SetGamma(__frame0.dwGamma);
+    SetGamma(__frame0.dwGamma);
 }
 
-void StaticInit_gpszWindowClassName() {
+void StaticInitGpszWindowClassName() {
     // Static local variables (originally global data)
-    static char * fnCursorVisibilityHook = (char*)"Diablo II"; D2_STATIC_GUARD(fnCursorVisibilityHook, "D2gfx::D2GFX::StaticInit_gpszWindowClassName::fnCursorVisibilityHook");
+    static char * fnCursorVisibilityHook = (char*)"Diablo II"; D2_STATIC_GUARD(fnCursorVisibilityHook, "D2gfx::D2GFX::StaticInitGpszWindowClassName::fnCursorVisibilityHook");
 
     gpszWindowClassName = fnCursorVisibilityHook;
 }
 
-void StaticInit_szWindowClassName() {
+void StaticInitWindowClassName() {
     szWindowClassName = gpszDiabloIIClassNameSource;
 }
 
-void StaticInit_gpszWindowTitle() {
+void StaticInitGpszWindowTitle() {
     gpszWindowTitle = gpszDiabloIIClassNameSource;
 }
 

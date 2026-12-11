@@ -8,7 +8,7 @@
 // screen AGL context, or its own Carbon window when windowed. None of that has a place here:
 // the Mac shell is not part of this build, so that table stays empty (which is why the Carbon
 // path, reached from here, asked for a 0x0 mode and failed), and the game window is D2gfx's,
-// sized by D2gfx for the resolution (D2GFX_CreateWindow, D2GFX_ResizeWindow).
+// sized by D2gfx for the resolution (D2GfxCreateWindow, ResizeWindow).
 //
 // Windowed (-w, SetOption 8 non-zero) the game window is a plain SDL window at 640x480 or
 // 800x600. Full screen (the default) the resolution is recorded as the display mode, as the

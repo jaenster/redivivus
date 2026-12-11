@@ -401,7 +401,7 @@
       "calledFunctions": [
         "UI_SLIDER_ApplyLightQuality",
         "SRegSaveValue",
-        "D2GFX_SetLowQuality",
+        "SetLowQuality",
         "LIGHTMAP_SetQualityLevel"
       ],
       "usedTypes": [
@@ -433,7 +433,7 @@
       "calledFunctions": [
         "UI_SLIDER_InitLightQuality",
         "SRegLoadValue",
-        "D2GFX_SetLowQuality",
+        "SetLowQuality",
         "LIGHTMAP_SetQualityLevel"
       ],
       "usedTypes": [
@@ -465,7 +465,7 @@
       "calledFunctions": [
         "UI_SLIDER_ApplyBlendedShadows",
         "SRegSaveValue",
-        "D2GFX_SetBlendedShadows"
+        "SetBlendedShadows"
       ],
       "usedTypes": [
         "D2EscMenuItemStrc",
@@ -496,7 +496,7 @@
       "calledFunctions": [
         "UI_SLIDER_InitBlendedShadows",
         "SRegLoadValue",
-        "D2GFX_SetBlendedShadows"
+        "SetBlendedShadows"
       ],
       "usedTypes": [
         "D2EscMenuItemStrc",
@@ -589,7 +589,7 @@
       "calledFunctions": [
         "UI_SLIDER_ApplyPerspective",
         "SRegSaveValue",
-        "D2GFX_SetPerspective",
+        "SetPerspective",
         "SetViewRectangleSize"
       ],
       "usedTypes": [
@@ -621,9 +621,9 @@
       "calledFunctions": [
         "UI_SLIDER_LoadAndApplyPerspective",
         "SRegLoadValue",
-        "D2GFX_GetPerspectiveCapable",
+        "GetPerspectiveCapable",
         "SRegSaveValue",
-        "D2GFX_SetPerspective",
+        "SetPerspective",
         "SetViewRectangleSize"
       ],
       "usedTypes": [
@@ -689,7 +689,7 @@
         "UI_SLIDER_InitGamma",
         "SRegLoadValue",
         "UI_SLIDER_GetValueFromPosition",
-        "D2GFX_CheckGamma",
+        "CheckGamma",
         "UI_SLIDER_GetPositionFromValue",
         "SRegSaveValue",
         "SetupGamma"
@@ -726,8 +726,8 @@
         "UI_SLIDER_ApplyContrast",
         "UI_SLIDER_GetPositionFromValue",
         "SRegSaveValue",
-        "D2GFX_SetOption",
-        "D2GFX_SetGamma"
+        "SetOption",
+        "SetGamma"
       ],
       "usedTypes": [
         "D2EscMenuItemStrc",
@@ -758,13 +758,13 @@
       "namespace": "D2Client::UI::EscMenu",
       "calledFunctions": [
         "UI_SLIDER_InitContrast",
-        "D2GFX_GetRendererMode",
+        "GetRendererMode",
         "SRegLoadValue",
         "UI_SLIDER_GetValueFromPosition",
         "UI_SLIDER_GetPositionFromValue",
         "SRegSaveValue",
-        "D2GFX_SetOption",
-        "D2GFX_SetGamma"
+        "SetOption",
+        "SetGamma"
       ],
       "usedTypes": [
         "D2EscMenuItemStrc",
@@ -1620,7 +1620,7 @@
         "D2GFX_DrawSolidRectExBySize",
         "IMAGE_DrawDC6ImageOnScreen",
         "memset",
-        "D2GFX_DrawImage"
+        "DrawImage"
       ],
       "usedTypes": [
         "D2EscMenuItemStrc",
@@ -1670,7 +1670,7 @@
         "ESCMENU_DrawProgressBar",
         "memset",
         "UI_GetCursorIconIndex",
-        "D2GFX_DrawImage",
+        "DrawImage",
         "DRAW_CheckTickRateLimiter",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",

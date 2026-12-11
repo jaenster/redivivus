@@ -234,11 +234,11 @@ typedef void (__stdcall *fnBinkFrameCallback)();
 
 namespace D2Glide { namespace Renderer { namespace Glide {
 
-void __stdcall RENDERER_GLIDE_AllocLightingTable() {
+void __stdcall AllocLightingTable() {
     gpGlideLightingTable = (uint8_t*)D2_ALLOC_AT(0x10000, ".\\Src\\glVertex.cpp", 0x17);
 }
 
-void __stdcall RENDERER_GLIDE_FreeLightingTable() {
+void __stdcall FreeLightingTable() {
     if (!gpGlideLightingTable) {
       return;
     }
@@ -248,7 +248,7 @@ void __stdcall RENDERER_GLIDE_FreeLightingTable() {
 }
 
 
-void __stdcall RENDERER_GLIDE_BuildLightingTable() {
+void __stdcall BuildLightingTable() {
     int nAccum;
     int nIntensity = 0;
     do {
@@ -272,12 +272,12 @@ void __fastcall SetGlobalLight(int nRed, int nGreen, int nBlue) {
     gbGlideGlobalLightBlue = (uint8_t)nBlue;
 }
 
-void __fastcall RENDERER_GLIDE_ApplyShadowLighting(D2GlideVertexStrc * pVertex, uint8_t nIntensity) {
+void __fastcall ApplyShadowLighting(D2GlideVertexStrc * pVertex, uint8_t nIntensity) {
     const uint8_t* pLightRow = &gpGlideLightingTable[nIntensity << 8];
     pVertex->dwColor = (((uint32_t)pLightRow[gbGlideGlobalLightRed] | 0xffffff00) << 8 | pLightRow[gbGlideGlobalLightGreen]) << 8 | pLightRow[gbGlideGlobalLightBlue];
 }
 
-void __fastcall RENDERER_GLIDE_ApplyColorLighting(D2GlideVertexStrc * pVertex, uint32_t dwPackedColor) {
+void __fastcall ApplyColorLighting(D2GlideVertexStrc * pVertex, uint32_t dwPackedColor) {
     uint8_t* pLightingRow = gpGlideLightingTable + (uint8_t)dwPackedColor * 0x100;
     pVertex->dwColor = ((pLightingRow[(uint8_t)(dwPackedColor >> 8)] | -256) << 8 | (uint32_t)pLightingRow[(uint8_t)(dwPackedColor >> 0x10)]) << 8 | (uint32_t)pLightingRow[dwPackedColor >> 0x18];
 }

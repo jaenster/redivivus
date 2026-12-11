@@ -37,4 +37,4 @@ extern BYTE * gpRenderBackBufferBits;
 // struct tagRECT rInitialWindowRect
 // lpRect parameter of GetWindowRect
 extern tagRECT rInitialWindowRect;
-extern uint32_t D2GFX_EndCutScene;
+extern uint32_t EndCutScene2;

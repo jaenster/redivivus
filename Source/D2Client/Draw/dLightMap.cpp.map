@@ -834,7 +834,7 @@
       "namespace": "D2Client::Draw::LightMap",
       "calledFunctions": [
         "LIGHTMAP_GetQualityLevel",
-        "D2GFX_GetLowQuality",
+        "GetLowQuality",
         "GAMEDATA_GetFpsDrawn",
         "GetTickCount"
       ],

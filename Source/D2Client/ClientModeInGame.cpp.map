@@ -84,7 +84,7 @@
       "namespace": "D2Client::ClientModeInGame",
       "calledFunctions": [
         "CLIENT_SetScreenResolution",
-        "D2GFX_GetResolutionMode",
+        "GetResolutionMode",
         "D2GFX_SetVideoMode",
         "DRAW_GetTypeOfBorder",
         "TypeOfUiOverlayOverWorld",
@@ -115,7 +115,7 @@
       "namespace": "D2Client::ClientModeInGame",
       "calledFunctions": [
         "CLIENTMODE_WaitForQServerConnection",
-        "D2GFX_EndCutSceneReturnSceneState",
+        "EndCutSceneReturnSceneState",
         "GetTickCount",
         "NET_CLIENT_IsConnected",
         "NET_D2GS_CLIENT_ExtractPacketSize_from0xAE",
@@ -194,7 +194,7 @@
       "namespace": "D2Client::ClientModeInGame",
       "calledFunctions": [
         "GameLoopFuncInitGame",
-        "D2GFX_EndCutSceneReturnSceneState",
+        "EndCutSceneReturnSceneState",
         "CreateThreadClientSocketOrSingleplayer",
         "CLIENT_ConnectionRefused"
       ],
@@ -276,7 +276,7 @@
       "namespace": "D2Client::ClientModeInGame",
       "calledFunctions": [
         "CLIENTMODE_WaitForServerShutdown",
-        "D2GFX_EndCutSceneReturnSceneState",
+        "EndCutSceneReturnSceneState",
         "NET_D2GS_SERVER_HandleAnyIncomingPacket",
         "NET_D2GS_CLIENT_ExtractPacketSize_from0xAE",
         "NET_D2GS_CLIENT_PacketHandle_from0xAF",

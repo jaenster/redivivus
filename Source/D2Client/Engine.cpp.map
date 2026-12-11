@@ -96,7 +96,7 @@
       "calledFunctions": [
         "DrawPopupOk",
         "memset",
-        "D2GFX_DrawImage"
+        "DrawImage"
       ],
       "usedTypes": [
         "D2GfxDataStrc",
@@ -146,7 +146,7 @@
       "calledFunctions": [
         "DrawOkCancel",
         "memset",
-        "D2GFX_DrawImage"
+        "DrawImage"
       ],
       "usedTypes": [
         "D2GfxDataStrc",
@@ -212,16 +212,16 @@
       "namespace": "D2Client::Engine",
       "calledFunctions": [
         "LOADER_DrawInsertDiscScreen",
-        "D2GFX_EndCutSceneReturnSceneState",
-        "D2GFX_BeginScene",
-        "D2GFX_ClearScreen",
+        "EndCutSceneReturnSceneState",
+        "BeginScene",
+        "ClearScreen",
         "DRAW_SetOrReloadPalleteMain",
         "DrawPopupOk",
         "LOADER_CheckForInsertedDiscs",
         "DrawOkCancel",
         "LOADER_DrawInsertDiscMessage",
         "DrawCursor",
-        "D2GFX_EndScene"
+        "EndScene"
       ],
       "usedTypes": [
         "int32_t"
@@ -377,7 +377,7 @@
       "calledFunctions": [
         "LOADER_DrawOkCancelButtons",
         "memset",
-        "D2GFX_DrawImage"
+        "DrawImage"
       ],
       "usedTypes": [
         "D2GfxDataStrc",
@@ -444,16 +444,16 @@
       "namespace": "D2Client::Engine",
       "calledFunctions": [
         "LOADER_DrawConnectionLostScreen",
-        "D2GFX_EndCutSceneReturnSceneState",
-        "D2GFX_BeginScene",
-        "D2GFX_ClearScreen",
+        "EndCutSceneReturnSceneState",
+        "BeginScene",
+        "ClearScreen",
         "DRAW_SetOrReloadPalleteMain",
         "DrawPopupOk",
         "LOADER_DrawConnectionLostMessage",
         "LOADER_DrawOkCancelButtons",
         "DRAW_UI_OkCancel",
         "DrawCursor",
-        "D2GFX_EndScene"
+        "EndScene"
       ],
       "usedTypes": [
         "int32_t"
@@ -625,16 +625,16 @@
         "MessageGameLoop",
         "fpGameLoopFunction",
         "NET_D2GS_CLIENT_Send_0x6D_PING",
-        "D2GFX_EndCutSceneReturnSceneState",
-        "D2GFX_BeginScene",
-        "D2GFX_ClearScreen",
+        "EndCutSceneReturnSceneState",
+        "BeginScene",
+        "ClearScreen",
         "DRAW_SetOrReloadPalleteMain",
         "DrawPopupOk",
         "LOADER_CheckForInsertedDiscs",
         "DrawOkCancel",
         "LOADER_DrawInsertDiscMessage",
         "DrawCursor",
-        "D2GFX_EndScene",
+        "EndScene",
         "DRAW_AfterDraw"
       ],
       "usedTypes": [

@@ -70,7 +70,7 @@ static void MINIPANEL_DrawBackground(int32_t nPanelSection) {
     switch (nPanelSection) {
       case 1:
         {
-          D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, ui::ScreenSizeX / 2 - 0xcd, Inv::ScreenSizeY - 0x2f, -1, DRAW_SOLID, nullptr);
+          D2gfx::D2GFX::DrawImage(&sGfxData, ui::ScreenSizeX / 2 - 0xcd, Inv::ScreenSizeY - 0x2f, -1, DRAW_SOLID, nullptr);
           break;
         }
       case 2:
@@ -81,7 +81,7 @@ static void MINIPANEL_DrawBackground(int32_t nPanelSection) {
             nXOffset = ui::ScreenSizeX / 2 - 0x54;
           }
 
-          D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nXOffset - 3, Inv::ScreenSizeY - 0x2f, -1, DRAW_SOLID, nullptr);
+          D2gfx::D2GFX::DrawImage(&sGfxData, nXOffset - 3, Inv::ScreenSizeY - 0x2f, -1, DRAW_SOLID, nullptr);
           return;
         }
       case 3:
@@ -92,7 +92,7 @@ static void MINIPANEL_DrawBackground(int32_t nPanelSection) {
             nXOffset = ui::ScreenSizeX / 2 + 0x23;
           }
 
-          D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nXOffset - 2, Inv::ScreenSizeY - 0x2f, -1, DRAW_SOLID, nullptr);
+          D2gfx::D2GFX::DrawImage(&sGfxData, nXOffset - 2, Inv::ScreenSizeY - 0x2f, -1, DRAW_SOLID, nullptr);
           return;
         }
     }
@@ -103,7 +103,7 @@ void __stdcall MINIPANEL_DrawButton(int32_t nFrameNumber, int32_t nPositionX, in
     memset(&sGfxData, 0, sizeof(sGfxData));
     sGfxData.pDC6 = gpMiniPanelButtonsDC6;
     sGfxData.nFrameNumber = nFrameNumber;
-    D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nPositionX, nPositionY, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, nPositionX, nPositionY, -1, DRAW_SOLID, nullptr);
 }
 
 // 1.14d mac: 000daf53
@@ -177,13 +177,13 @@ static void __stdcall MINIPANEL_DrawAllButtons(int32_t bVisible) {
         memset(&sGfxData, 0, sizeof(sGfxData));
         sGfxData.pDC6 = gpMiniPanelButtonsDC6;
         sGfxData.nFrameNumber = gnMiniPanelButtonState6[nButtonIndex] + 1;
-        D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gnMiniPanelButtonX[nButtonIndex], gnMiniPanelButtonY[nButtonIndex], -1, DRAW_SOLID, nullptr);
+        D2gfx::D2GFX::DrawImage(&sGfxData, gnMiniPanelButtonX[nButtonIndex], gnMiniPanelButtonY[nButtonIndex], -1, DRAW_SOLID, nullptr);
       } else {
         D2GfxDataStrc sGfxData;
         memset(&sGfxData, 0, sizeof(sGfxData));
         sGfxData.pDC6 = gpMiniPanelButtonsDC6;
         sGfxData.nFrameNumber = gnMiniPanelButtonState6[nButtonIndex];
-        D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, gnMiniPanelButtonX[nButtonIndex], gnMiniPanelButtonY[nButtonIndex], -1, DRAW_SOLID, nullptr);
+        D2gfx::D2GFX::DrawImage(&sGfxData, gnMiniPanelButtonX[nButtonIndex], gnMiniPanelButtonY[nButtonIndex], -1, DRAW_SOLID, nullptr);
       }
     }
 }
@@ -827,7 +827,7 @@ void __stdcall DRAW_UI_MiniPanel() {
         nButtonX = ui::ScreenSizeX / 2 + 0x23;
       }
 
-      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nButtonX - 2, Inv::ScreenSizeY - 0x2f, -1, DRAW_SOLID, nullptr);
+      D2gfx::D2GFX::DrawImage(&sGfxData, nButtonX - 2, Inv::ScreenSizeY - 0x2f, -1, DRAW_SOLID, nullptr);
       MINIPANEL_CalculateButtonPositions(3);
       MINIPANEL_DrawAllButtons(1);
       MINIPANEL_HandleMouseHover(3);
@@ -841,7 +841,7 @@ void __stdcall DRAW_UI_MiniPanel() {
         nButtonX = ui::ScreenSizeX / 2 - 0x54;
       }
 
-      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nButtonX - 3, Inv::ScreenSizeY - 0x2f, -1, DRAW_SOLID, nullptr);
+      D2gfx::D2GFX::DrawImage(&sGfxData, nButtonX - 3, Inv::ScreenSizeY - 0x2f, -1, DRAW_SOLID, nullptr);
       MINIPANEL_CalculateButtonPositions(2);
       MINIPANEL_DrawAllButtons(1);
       MINIPANEL_HandleMouseHover(2);
@@ -849,7 +849,7 @@ void __stdcall DRAW_UI_MiniPanel() {
     } else if (!bLeftOpen) {
       memset(&sGfxData, 0, sizeof(sGfxData));
       sGfxData.pDC6 = gpMiniPanelBackgroundDC6;
-      D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, ui::ScreenSizeX / 2 - 0xcd, Inv::ScreenSizeY - 0x2f, -1, DRAW_SOLID, nullptr);
+      D2gfx::D2GFX::DrawImage(&sGfxData, ui::ScreenSizeX / 2 - 0xcd, Inv::ScreenSizeY - 0x2f, -1, DRAW_SOLID, nullptr);
       MINIPANEL_CalculateButtonPositions(1);
       MINIPANEL_DrawAllButtons(1);
       MINIPANEL_HandleMouseHover(1);

@@ -18,9 +18,9 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "RENDERER_GLIDE_SetColorCombine",
-        "RENDERER_GLIDE_SetAlphaBlendMode",
-        "RENDERER_GLIDE_ScalePaletteValue"
+        "SetColorCombine",
+        "SetAlphaBlendMode",
+        "ScalePaletteValue"
       ],
       "usedTypes": [
         "D2GlideVertexStrc",
@@ -71,9 +71,9 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "RENDERER_GLIDE_SetColorCombine",
-        "RENDERER_GLIDE_SetAlphaBlendMode",
-        "RENDERER_GLIDE_ScalePaletteValue"
+        "SetColorCombine",
+        "SetAlphaBlendMode",
+        "ScalePaletteValue"
       ],
       "usedTypes": [
         "D2GlideVertexStrc",
@@ -120,9 +120,9 @@
       "namespace": "D2Glide::Renderer::Glide",
       "calledFunctions": [
         "DrawLine",
-        "RENDERER_GLIDE_ScalePaletteValue",
-        "RENDERER_GLIDE_SetColorCombine",
-        "RENDERER_GLIDE_SetAlphaBlendMode"
+        "ScalePaletteValue",
+        "SetColorCombine",
+        "SetAlphaBlendMode"
       ],
       "usedTypes": [
         "D2GlideVertexStrc",

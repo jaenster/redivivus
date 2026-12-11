@@ -392,7 +392,7 @@ void __fastcall WEATHER_InitBlizzardState(int nSpellId) {
 // Registers: pSeed (ECX) is passed by WeatherEffects but not read.
 // 1.14d mac: 0006cdfb
 void __fastcall WEATHER_UpdateSplashes(D2SeedStrc * pSeed) {
-    uint32_t bPerspective = D2gfx::D2GFX::D2GFX_IsPerspectiveActive();
+    uint32_t bPerspective = D2gfx::D2GFX::IsPerspectiveActive();
     D2DataArrayStrc* pSplashArray = pEnvironmentSplashes;
     short int* pSplashData = (short int*)pSplashArray->pData;
     int nIndex = 0;
@@ -426,7 +426,7 @@ void __fastcall WEATHER_UpdateSplashes(D2SeedStrc * pSeed) {
 // Registers: pSeed (ECX) is passed by WeatherEffects but not read.
 // 1.14d mac: 0006ceb6
 void __fastcall WEATHER_UpdateBubbles(D2SeedStrc * pSeed) {
-    uint32_t bPerspective = D2gfx::D2GFX::D2GFX_IsPerspectiveActive();
+    uint32_t bPerspective = D2gfx::D2GFX::IsPerspectiveActive();
     D2DataArrayStrc* pArray = pEnvironmentBubbles;
     short int* pBubbleData = (short int*)pArray->pData;
     int nIndex = 0;
@@ -475,7 +475,7 @@ void __fastcall WEATHER_SpawnSplash(int nScreenX, int nScreenY, int nWorldX, int
     }
 
     D2WeatherBubbleStrc* pSplash = (D2WeatherBubbleStrc*)pEnvironmentSplashes->pData + (short int)(nSlot >> 0x10);
-    uint32_t bIsPerspectiveActive = D2gfx::D2GFX::D2GFX_IsPerspectiveActive();
+    uint32_t bIsPerspectiveActive = D2gfx::D2GFX::IsPerspectiveActive();
     if (bIsPerspectiveActive) {
       nRoll = D2Game::Seed::RollBetweenMinAndMax(pSeed, 0, 5);
       pSplash->nPosX = nRoll * 0x10000 + nWorldX;
@@ -525,7 +525,7 @@ void __fastcall WEATHER_SpawnBubble(int nScreenX, int nScreenY, int nWorldX, int
     }
 
     D2WeatherBubbleStrc* pBubble = (D2WeatherBubbleStrc*)pEnvironmentBubbles->pData + (short int)(nSlot >> 0x10);
-    if (D2gfx::D2GFX::D2GFX_IsPerspectiveActive()) {
+    if (D2gfx::D2GFX::IsPerspectiveActive()) {
       pBubble->nPosX = (D2Game::Seed::RollBetweenMinAndMax(pSeed, 0, 5) - 2) * 0x10000 + nWorldX;
       nPosY = (D2Game::Seed::RollBetweenMinAndMax(pSeed, 0, 5) - 2) * 0x10000 + nWorldY;
     } else {
@@ -552,7 +552,7 @@ static void __stdcall WEATHER_GetLightingTint(int nIntensity, uint8_t * pOutTint
     static uint8_t gaWeatherLightTintData[7] = { 0xc8, 0x40, 0xa0, 0x20, 0x50, 0x40, 0xa0 }; D2_STATIC_GUARD(gaWeatherLightTintData, "D2Client::Draw::Weather::WEATHER_GetLightingTint::gaWeatherLightTintData");
 
     int bUseSoftwareRenderer;
-    eD2RendererMode eRenderer = D2gfx::D2GFX::D2GFX_GetRendererMode();
+    eD2RendererMode eRenderer = D2gfx::D2GFX::GetRendererMode();
     if (eRenderer <= 0 || eRenderer > 3 && eRenderer != RENDERER_Direct3D) {
       bUseSoftwareRenderer = 1;
     } else {
@@ -768,7 +768,7 @@ void __stdcall WEATHER_DrawParticles() {
     }
 }; D2_STATIC_GUARD(gaWeatherLineOffsets, "D2Client::Draw::Weather::WEATHER_DrawParticles::gaWeatherLineOffsets");
 
-    if (D2gfx::D2GFX::D2GFX_GetLowQuality()) {
+    if (D2gfx::D2GFX::GetLowQuality()) {
       return;
     }
 
@@ -793,13 +793,13 @@ void __stdcall WEATHER_DrawParticles() {
       if (nWeatherParticleCountAct5) {
         if (pParticleData->nPosX >= nClipLeft && pParticleData->nPosX < nClipRight && pParticleData->nPosY >= 0 && pParticleData->nPosY < nMaxY && pParticleData->nLineIndex < 8 && pParticleData->nLineIndex >= 0) {
           D2WeatherLineOffsetStrc* pLineOffset = &gaWeatherLineOffsets[pParticleData->nLineIndex];
-          D2gfx::D2GFX::D2GFX_DrawLine(pParticleData->nPosX + pLineOffset->nStartX, pParticleData->nPosY + pLineOffset->nStartY, pParticleData->nPosX + pLineOffset->nEndX, pParticleData->nPosY + pLineOffset->nEndY, pParticleData->nColor, pParticleData->nAlpha);
+          D2gfx::D2GFX::DrawLine(pParticleData->nPosX + pLineOffset->nStartX, pParticleData->nPosY + pLineOffset->nStartY, pParticleData->nPosX + pLineOffset->nEndX, pParticleData->nPosY + pLineOffset->nEndY, pParticleData->nColor, pParticleData->nAlpha);
           pLineOffset = &gaWeatherLineOffsets[pParticleData->nLineIndex + 1];
-          D2gfx::D2GFX::D2GFX_DrawLine(pParticleData->nPosX + pLineOffset->nStartX, pParticleData->nPosY + pLineOffset->nStartY, pParticleData->nPosX + pLineOffset->nEndX, pParticleData->nPosY + pLineOffset->nEndY, pParticleData->nColor, pParticleData->nAlpha);
+          D2gfx::D2GFX::DrawLine(pParticleData->nPosX + pLineOffset->nStartX, pParticleData->nPosY + pLineOffset->nStartY, pParticleData->nPosX + pLineOffset->nEndX, pParticleData->nPosY + pLineOffset->nEndY, pParticleData->nColor, pParticleData->nAlpha);
         }
       } else if (pParticleData->nDying) {
         if (pParticleData->nPosX >= nClipLeft && pParticleData->nPosX < nClipRight && pParticleData->nPosY >= 0 && pParticleData->nPosY < nMaxY) {
-          D2gfx::D2GFX::D2GFX_DrawLine(pParticleData->nPosX, pParticleData->nPosY, pParticleData->nPosX, pParticleData->nPosY, pParticleData->nColor, pParticleData->nAlpha);
+          D2gfx::D2GFX::DrawLine(pParticleData->nPosX, pParticleData->nPosY, pParticleData->nPosX, pParticleData->nPosY, pParticleData->nColor, pParticleData->nAlpha);
         }
       } else {
         int nDeltaX = (int)(Fog::MathSinTableF32GetOffset(gnWeatherParticleOffsetYModulo) * pParticleData->nLineIndex);
@@ -814,7 +814,7 @@ void __stdcall WEATHER_DrawParticles() {
         int nEndX = pParticleData->nPosX + nDeltaX;
         int nEndY = nStartY + nDeltaY;
         if (pParticleData->nPosX >= nClipLeft && pParticleData->nPosX < nClipRight && nStartY >= 0 && nStartY < nMaxY || nEndX >= nClipLeft && nEndX < nClipRight && nEndY >= 0 && nEndY < nMaxY) {
-          D2gfx::D2GFX::D2GFX_DrawLine(pParticleData->nPosX, nStartY, nEndX, nEndY, pParticleData->nColor, pParticleData->nAlpha);
+          D2gfx::D2GFX::DrawLine(pParticleData->nPosX, nStartY, nEndX, nEndY, pParticleData->nColor, pParticleData->nAlpha);
         }
       }
     }
@@ -835,7 +835,7 @@ static void WEATHER_DrawBlizzardWhiteout() {
         break;
     }
 
-    D2gfx::D2GFX::D2GFX_DrawSolidRectEx(nLeft, 0, nRight, nBottom, 0xff, DRAW_SOLID);
+    D2gfx::D2GFX::DrawSolidRectEx(nLeft, 0, nRight, nBottom, 0xff, DRAW_SOLID);
 }
 
 // WEATHER_GetLevelWeatherFlags (Mac 0006d327): the weather callers of this file expand it; the Mac calls it.
@@ -961,7 +961,7 @@ void __stdcall DRAW_Overlay_Weather() {
 
 // 1.14d mac: 0006de11
 void __fastcall WEATHER_DrawBubbles(D2DataArrayStrc * pBubbleArray, DC6 * * pDC6Table) {
-    uint32_t bPerspective = D2gfx::D2GFX::D2GFX_IsPerspectiveActive();
+    uint32_t bPerspective = D2gfx::D2GFX::IsPerspectiveActive();
     int nXOffset = 0;
     int nMinX = 0;
     int nMaxX = UI::ui::ScreenSizeX;
@@ -988,15 +988,15 @@ void __fastcall WEATHER_DrawBubbles(D2DataArrayStrc * pBubbleArray, DC6 * * pDC6
       }
 
       if (bPerspective) {
-        if (D2gfx::D2GFX::D2GFX_IsInPerspectiveBounds(pEntry->nPosX, pEntry->nPosY)) {
+        if (D2gfx::D2GFX::IsInPerspectiveBounds(pEntry->nPosX, pEntry->nPosY)) {
           int nScreenX;
           int nScreenY;
-          D2gfx::D2GFX::D2GFX_AdjustPerspectivePosition(pEntry->nPosX, pEntry->nPosY, 0, &nScreenX, &nScreenY);
+          D2gfx::D2GFX::AdjustPerspectivePosition(pEntry->nPosX, pEntry->nPosY, 0, &nScreenX, &nScreenY);
           nScreenX += nXOffset;
           if (nScreenX >= nMinX && nScreenX < nMaxX && nScreenY >= 0 && nScreenY < nMaxY) {
             sGfxData.pDC6 = pDC6Table[pEntry->nDC6Index];
             sGfxData.nFrameNumber = pEntry->nFrameNumber;
-            if (D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nScreenX, nScreenY, -1, DRAW_LIGHTTRANSPARENT, nullptr)) {
+            if (D2gfx::D2GFX::DrawImage(&sGfxData, nScreenX, nScreenY, -1, DRAW_LIGHTTRANSPARENT, nullptr)) {
               continue;
             }
           }
@@ -1008,7 +1008,7 @@ void __fastcall WEATHER_DrawBubbles(D2DataArrayStrc * pBubbleArray, DC6 * * pDC6
         if (nScreenX >= nMinX && nScreenX < nMaxX && nScreenY >= 0 && nScreenY < nMaxY) {
           sGfxData.pDC6 = pDC6Table[pEntry->nDC6Index];
           sGfxData.nFrameNumber = pEntry->nFrameNumber;
-          D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nScreenX, nScreenY, -1, DRAW_LIGHTTRANSPARENT, nullptr);
+          D2gfx::D2GFX::DrawImage(&sGfxData, nScreenX, nScreenY, -1, DRAW_LIGHTTRANSPARENT, nullptr);
         }
       }
     }

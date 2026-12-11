@@ -28,15 +28,15 @@ namespace D2Glide { namespace glBlocks {
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Glide)
 // @sourcefile .\Src\glBlocks.cpp
-void __stdcall GLBLOCKS_AllocBlockBuffers();
+void __stdcall AllocBlockBuffers();
 // @sourcefile .\Src\glBlocks.cpp
-void __stdcall GLBLOCKS_FreeBlockBuffers();
-void __stdcall GLBLOCKS_RenderTileSubBlocks(struct D2TileLibraryEntryStrc * pTileEntry, uint8_t * pbDstBuf);
-BOOL __fastcall GLBLOCKS_LoadFloorTileTexture(struct D2TileLibraryEntryStrc * pTileLibraryEntry);
-void __fastcall GLBLOCKS_LoadWallSubtileTexture(struct D2GroundSubTileStrc * pSubTile);
-void __fastcall GLBLOCKS_ReleaseTileTextures(struct D2TileLibraryEntryStrc * pTile);
-void __stdcall GLBLOCKS_RenderBinkVideoFrame();
-void __fastcall GLBLOCKS_PlayBinkVideo(char * szFileName, int32_t nAudioChannel, fnBinkFrameCallback pfnCallback);
+void __stdcall FreeBlockBuffers();
+void __stdcall DrawTileSubBlocks(struct D2TileLibraryEntryStrc * pTileEntry, uint8_t * pbDstBuf);
+BOOL __fastcall LoadFloorTileTexture(struct D2TileLibraryEntryStrc * pTileLibraryEntry);
+void __fastcall LoadWallSubtileTexture(struct D2GroundSubTileStrc * pSubTile);
+void __fastcall ReleaseTileTextures(struct D2TileLibraryEntryStrc * pTile);
+void __stdcall DrawBinkVideoFrame();
+void __fastcall PlayBinkVideo(char * szFileName, int32_t nAudioChannel, fnBinkFrameCallback pfnCallback);
 #endif // D2_MODULE_D2Glide
 // 1 internal function (defined in .cpp)
 

@@ -237,12 +237,12 @@ static int32_t * gpPerspectiveLookupTable = 0; D2_STATIC_GUARD(gpPerspectiveLook
 namespace D2Glide::Renderer::Glide {
 
 // @sourcefile .\Src\glPerspective.cpp
-void __stdcall RENDERER_GLIDE_AllocPerspectiveLUT() {
+void __stdcall AllocPerspectiveLUT() {
     gpPerspectiveLookupTable = (int32_t*)D2_ALLOC_AT(0x8000, ".\\Src\\glPerspective.cpp", 0x38);
 }
 
 // @sourcefile .\Src\glPerspective.cpp
-void __stdcall RENDERER_GLIDE_FreePerspectiveLUT() {
+void __stdcall FreePerspectiveLUT() {
     if (!gpPerspectiveLookupTable) {
       return;
     }
@@ -252,7 +252,7 @@ void __stdcall RENDERER_GLIDE_FreePerspectiveLUT() {
 }
 
 
-void __stdcall RENDERER_GLIDE_BuildPerspectiveLUT() {
+void __stdcall BuildPerspectiveLUT() {
     int32_t* pLutEntry = gpPerspectiveLookupTable;
     int nZ = -0x1000;
     for (int i = 0; i < 0x2000; i++) {
@@ -271,7 +271,7 @@ void __stdcall RENDERER_GLIDE_BuildPerspectiveLUT() {
     gnGlidePerspectiveScale = 0x100;
 }
 
-BOOL __stdcall RENDERER_GLIDE_IsPerspectiveEnabled() {
+BOOL __stdcall IsPerspectiveEnabled() {
     if (pD2GFXRenderedDataStrc->bPerspectiveCapable) {
       return pD2GFXRenderedDataStrc->bPerspectiveEnabled;
     }

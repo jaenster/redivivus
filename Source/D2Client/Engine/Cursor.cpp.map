@@ -420,7 +420,7 @@
       "calledFunctions": [
         "MOUSE_DrawCursorSprite",
         "memset",
-        "D2GFX_DrawImage",
+        "DrawImage",
         "UI_UpdateCursorAnimation"
       ],
       "usedTypes": [
@@ -442,7 +442,7 @@
       "calledFunctions": [
         "UI_DrawCursorIcon",
         "memset",
-        "D2GFX_DrawImage"
+        "DrawImage"
       ],
       "usedTypes": [
         "D2GfxDataStrc"
@@ -492,7 +492,7 @@
       "calledFunctions": [
         "UI_DrawCursorWithItem",
         "memset",
-        "D2GFX_DrawImage",
+        "DrawImage",
         "UI_UpdateCursorAnimation",
         "DC6_AssignParams",
         "GetOrLoadSprite",
@@ -631,7 +631,7 @@
       "namespace": "D2Client::Cursor",
       "calledFunctions": [
         "UI_HandleMousePositionUpdate",
-        "D2GFX_IsWindowActive",
+        "IsWindowActive",
         "GetErrorState",
         "UpdateOSCursorVisibilty",
         "GetTickCount",

@@ -39,7 +39,7 @@ static unsigned int gdwPaletteShiftStartTick = {}; D2_STATIC_GUARD(gdwPaletteShi
 
 namespace D2Win::Src::D2WinPalette {
 
-// Builds the 72-entry palette pointer table on the stack and hands it to D2GFX_SetPaletteTable. The table is one contiguous array: [0..2] the three act1 palette planes, [3..51] the 49 gamma/data palettes, [52..64] the 13 transpose palettes, [65..71] act2/act5/neutral/units/index-counter/menu-in-game palettes. GetPalettePointer indexes it at +0x00..+0x11c.
+// Builds the 72-entry palette pointer table on the stack and hands it to SetPaletteTable. The table is one contiguous array: [0..2] the three act1 palette planes, [3..51] the 49 gamma/data palettes, [52..64] the 13 transpose palettes, [65..71] act2/act5/neutral/units/index-counter/menu-in-game palettes. GetPalettePointer indexes it at +0x00..+0x11c.
 void __stdcall D2WINPALETTE_LoadPalettes() {
     void* aPaletteTable[72];
     aPaletteTable[0] = gPaletteAct1;
@@ -68,7 +68,7 @@ void __stdcall D2WINPALETTE_LoadPalettes() {
     aPaletteTable[0x45] = gnPaletteIndexCounter;
     aPaletteTable[0x46] = gPaletteMenuInGame;
     aPaletteTable[0x47] = gPaletteDataMenuInGame;
-    D2gfx::D2GFX::D2GFX_SetPaletteTable((BYTE**)aPaletteTable);
+    D2gfx::D2GFX::SetPaletteTable((BYTE**)aPaletteTable);
 }
 
 // 1.14d mac: 0004c266
@@ -99,7 +99,7 @@ void __stdcall DRAW_SetOrReloadPalleteMain() {
 
     gbPaletteGammaShiftEnabled = 0;
     apply_palette:
-    D2gfx::D2GFX::D2GFX_SetPalette(MostLikelyCurrentPalletePtr);
+    D2gfx::D2GFX::SetPalette(MostLikelyCurrentPalletePtr);
 }
 
 // 1.14d mac: 0004c2f5
@@ -114,7 +114,7 @@ void __fastcall D2WINPALETTE_SetPaletteIndex(int32_t bEnableGammaShift) {
       gbPaletteGammaShiftEnabled = 0;
     }
 
-    D2gfx::D2GFX::D2GFX_SetPalette(MostLikelyCurrentPalletePtr);
+    D2gfx::D2GFX::SetPalette(MostLikelyCurrentPalletePtr);
 }
 
 // 1.14d mac: 0004c3f8
@@ -123,7 +123,7 @@ D2_INLINE uint8_t __stdcall D2GFX_GetColorFromCurrentPallete(uint8_t nRed, uint8
 }
 
 void __stdcall Unreferenced_004fb1b0() {
-    D2gfx::D2GFX::D2GFX_SetPalette(MostLikelyCurrentPalletePtr);
+    D2gfx::D2GFX::SetPalette(MostLikelyCurrentPalletePtr);
 }
 
 // 1.14d mac: 0004c43a
@@ -175,7 +175,7 @@ BOOL __stdcall D2WINPAL_LoadPaletteFiles(char * szText1, char * szText2) {
     }
 
     D2WINPALETTE_LoadPalettes();
-    D2gfx::D2GFX::D2GFX_SetPalette(MostLikelyCurrentPalletePtr);
+    D2gfx::D2GFX::SetPalette(MostLikelyCurrentPalletePtr);
     D2_FREE_AT(pDatFile, ".\\Src\\D2WinPalette.cpp", 0x96);
     D2_FREE_AT(pTables, ".\\Src\\D2WinPalette.cpp", 0x99);
     return 1;
@@ -193,7 +193,7 @@ BOOL __fastcall D2WINPAL_LoadActPalette(uint8_t nAct) {
     sprintf(szDatPath, "%s\\palette\\act%d\\%s", "DATA\\GLOBAL", nActIndex, "pal.dat");
     sprintf(szPl2Path, "%s\\palette\\act%d\\%s", "DATA\\GLOBAL", nActIndex, "pal.pl2");
     BOOL nResult = D2WINPAL_LoadPaletteFiles(szDatPath, szPl2Path);
-    D2gfx::D2GFX::D2GFX_SetPalette(MostLikelyCurrentPalletePtr);
+    D2gfx::D2GFX::SetPalette(MostLikelyCurrentPalletePtr);
     return nResult;
 }
 

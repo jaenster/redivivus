@@ -901,7 +901,7 @@
         "memset",
         "D2GFX_DrawSolidRectExBySize",
         "DRAW_Direct_RectFrame",
-        "D2GFX_DrawImage",
+        "DrawImage",
         "SetAndReturnLastFont",
         "UI_GetCursorIconDC6",
         "DRAW_text",

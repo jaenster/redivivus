@@ -4,7 +4,7 @@
   "file": "Source/D2Gdi/Src/gdiDebugFont.cpp",
   "functions": [
     {
-      "name": "RENDERER_WINDOWED_CreateDebugFont",
+      "name": "CreateDebugFont",
       "address": "006c8930",
       "lines": [
         {
@@ -14,12 +14,12 @@
       ],
       "namespace": "D2Gdi::Renderer::Windowed",
       "calledFunctions": [
-        "RENDERER_WINDOWED_CreateDebugFont"
+        "CreateDebugFont"
       ],
       "dh": "c186ce9e"
     },
     {
-      "name": "RENDERER_WINDOWED_DestroyDebugFont",
+      "name": "FreeDebugFont",
       "address": "006c8960",
       "lines": [
         {
@@ -29,7 +29,7 @@
       ],
       "namespace": "D2Gdi::Renderer::Windowed",
       "calledFunctions": [
-        "RENDERER_WINDOWED_DestroyDebugFont"
+        "FreeDebugFont"
       ],
       "dh": "63307b57"
     },
@@ -45,7 +45,7 @@
       "namespace": "D2Gdi::Renderer::Windowed",
       "calledFunctions": [
         "DrawString",
-        "RENDERER_WINDOWED_GetBitmapHandle"
+        "GetBitmapHandle"
       ],
       "usedTypes": [
         "HBITMAP",
@@ -107,7 +107,7 @@
       ]
     },
     {
-      "name": "RENDERER_WINDOWED_CheckBlendedShadowsEnabled",
+      "name": "CheckBlendedShadowsEnabled",
       "address": "006c8a50",
       "lines": [
         {
@@ -117,7 +117,7 @@
       ],
       "namespace": "D2Gdi::Renderer::Windowed",
       "calledFunctions": [
-        "RENDERER_WINDOWED_CheckBlendedShadowsEnabled"
+        "CheckBlendedShadowsEnabled"
       ],
       "dh": "91871f38"
     },
@@ -133,7 +133,7 @@
       "namespace": "D2Gdi::Renderer::Windowed",
       "calledFunctions": [
         "DrawSolidRectEx",
-        "RENDERER_WINDOWED_GetPalettePointer",
+        "GetPalettePointer",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -214,7 +214,7 @@
       ]
     },
     {
-      "name": "RENDERER_WINDOWED_DrawPixel",
+      "name": "DrawPixel",
       "address": "006c8c50",
       "lines": [
         {
@@ -224,7 +224,7 @@
       ],
       "namespace": "D2Gdi::Renderer::Windowed",
       "calledFunctions": [
-        "RENDERER_WINDOWED_DrawPixel"
+        "DrawPixel"
       ],
       "dh": "96205cba",
       "paramStorage": [
@@ -284,7 +284,7 @@
       ]
     },
     {
-      "name": "RENDERER_WINDOWED_DrawLineBresenham",
+      "name": "DrawLineBresenham",
       "address": "006c8da0",
       "lines": [
         {
@@ -294,7 +294,7 @@
       ],
       "namespace": "D2Gdi::Renderer::Windowed",
       "calledFunctions": [
-        "RENDERER_WINDOWED_DrawLineBresenham"
+        "DrawLineBresenham"
       ],
       "usedTypes": [
         "POINT"
@@ -327,7 +327,7 @@
       "namespace": "D2Gdi::Renderer::Windowed",
       "calledFunctions": [
         "DrawRect",
-        "RENDERER_WINDOWED_DrawLineBresenham",
+        "DrawLineBresenham",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -361,7 +361,7 @@
       "namespace": "D2Gdi::Renderer::Windowed",
       "calledFunctions": [
         "DrawRectEx",
-        "RENDERER_WINDOWED_DrawLineBresenham",
+        "DrawLineBresenham",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -476,7 +476,7 @@
       ]
     },
     {
-      "name": "RENDERER_WINDOWED_ClearFramebuffer",
+      "name": "ClearFramebuffer",
       "address": "006c9220",
       "lines": [
         {
@@ -486,7 +486,7 @@
       ],
       "namespace": "D2Gdi::Renderer::Windowed",
       "calledFunctions": [
-        "RENDERER_WINDOWED_ClearFramebuffer",
+        "ClearFramebuffer",
         "memset"
       ],
       "dh": "52f26113",
@@ -509,7 +509,7 @@
       "namespace": "D2Gdi::Renderer::Windowed",
       "calledFunctions": [
         "ClearScreen",
-        "RENDERER_WINDOWED_ClearFramebuffer"
+        "ClearFramebuffer"
       ],
       "dh": "5d324021",
       "paramStorage": [
@@ -520,7 +520,7 @@
       ]
     },
     {
-      "name": "RENDERER_WINDOWED_ClearScreen",
+      "name": "ClearScreen2",
       "address": "006c9280",
       "lines": [
         {
@@ -530,8 +530,8 @@
       ],
       "namespace": "D2Gdi::Renderer::Windowed",
       "calledFunctions": [
-        "RENDERER_WINDOWED_ClearScreen",
-        "RENDERER_WINDOWED_ClearFramebuffer"
+        "ClearScreen2",
+        "ClearFramebuffer"
       ],
       "dh": "fd028c04",
       "paramStorage": [

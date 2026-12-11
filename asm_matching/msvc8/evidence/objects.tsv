@@ -103,7 +103,7 @@ start	name	tu	kind	live_in	foreign_callers	sourcefile	caller_sourcefiles
 004bfa70	D2Client::ITEM_ToggleHandState	D2Client/D2Client	object	esi	D2Client/UI/UseItem:1, D2Client/UI/ui:1		.\UI\UseItem.cpp
 004c0550	D2Client::UI::ui::UI_HandleHoradricCubePacket	D2Client/UI/ui	object	ebx	D2Client/GAME/SCmd:1		
 004db7b0	D2Client::Engine::GfxUtil::GFXUTIL_BuildCofParams	D2Client/Engine/GfxUtil	object	eax+ecx+edx	D2Client/D2Client:5	.\ENGINE\GfxUtil.cpp	
-004f5570	D2gfx::D2GFX::D2GFX_GetWindowSizeByResolutionMode	D2gfx/D2GFX	object	ebx+edi	D2Win/Src/D2WinMain:2		
+004f5570	D2gfx::D2GFX::GetWindowSizeByResolutionMode	D2gfx/D2GFX	object	ebx+edi	D2Win/Src/D2WinMain:2		
 00515950	D2Sound::Src::D2SoundSmp::SOUNDSMP_Set3DPosition	D2Sound/Src/D2SoundSmp	convention	ecx	D2Client/GAME/Sound:1		
 00517df5	D2FILE_CleanupCryptHandles	Storm/_unnamespaced	object	ebx	Bnclient/Bnclient:1		
 00517fd0	Bnclient::BNGatewayAccess::Nth	Bnclient/BNGatewayAccess	convention	ecx			
@@ -200,7 +200,7 @@ start	name	tu	kind	live_in	foreign_callers	sourcefile	caller_sourcefiles
 006724e0	D2Common::Drlg::Maze::ReplaceRoom	D2Common/Drlg/Maze	convention	edx			
 006793e0	D2Common::Drlg::Path::DRLGPATH_FindNonBlockedDirectionFromTriplet	D2Common/Drlg/Path	object	eax	D2Common/Drlg/Drlg:1		
 0067b9f0	D2Common::Drlg::Path::DRLGPATH_BuildBresenhamPointList	D2Common/Drlg/Path	object	esi	D2Common/Drlg/Drlg:1		
-006b87a0	D2Direct3D::Renderer::RENDERER_D3D_BuildWallTileVerticesNoPerspective	D2Direct3D/Renderer/Direct3D	convention	ecx			
+006b87a0	D2Direct3D::Renderer::BuildWallTileVerticesNoPerspective	D2Direct3D/Renderer/Direct3D	convention	ecx			
 006be510	Fog::Src::_unused_broken	Fog/Src/QServer/QServer	convention	ecx			
 006be980	Fog::Src::HacklCheckAndResetHacklistEntry	Fog/Src/QServer/QServer	convention	ecx	Fog/Src/QServer/QServerNT:1		
 006bf660	Fog::Src::MatchesGameTokenFilter	Fog/Src/QServer/QServer	convention	ecx	Fog/Src/QServer/QServerNT:1		

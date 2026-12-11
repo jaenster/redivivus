@@ -54,14 +54,14 @@ namespace D2Direct3D::d3dTextureCache {
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Direct3D)
 // Initializes a texture cache pool with doubly-linked free list. Allocates array of 32-byte cache entries (capped at 1024), creates surface+texture for each, links them via next/prev pointers. Returns updated memory usage.
 // @sourcefile .\Src\d3dTextureCache.cpp
-int __fastcall RENDERER_D3D_InitializeTextureCachePool(struct D3DTextureCacheStrc * pCache, int nBaseMemoryUsed, int nAvailableMemory, int nTextureWidth, int nTextureHeight);
-void __fastcall D3DTEXCACHE_SetPalette(struct D3DTextureCacheStrc * pCache, void * pPalette);
-struct D3DTextureCacheNodeStrc * __fastcall D3DTEXCACHE_RemoveNodeByIndex(struct D3DTextureCacheStrc * pCache, int nIndex);
-void __fastcall D3DTEXCACHE_InvalidateByIndex(struct D3DTextureCacheStrc * pCache, int nIndex);
-void __fastcall D3DTEXCACHE_InvalidateByTilePtr(struct D3DTextureCacheStrc * pCache);
+int __fastcall RendererInitTextureCachePool(struct D3DTextureCacheStrc * pCache, int nBaseMemoryUsed, int nAvailableMemory, int nTextureWidth, int nTextureHeight);
+void __fastcall D3DTexCacheSetPalette(struct D3DTextureCacheStrc * pCache, void * pPalette);
+struct D3DTextureCacheNodeStrc * __fastcall D3DTexCacheRemoveNodeByIndex(struct D3DTextureCacheStrc * pCache, int nIndex);
+void __fastcall D3DTexCacheInvalidateByIndex(struct D3DTextureCacheStrc * pCache, int nIndex);
+void __fastcall D3DTexCacheInvalidateByTilePtr(struct D3DTextureCacheStrc * pCache);
 // @sourcefile .\Src\d3dTextureCache.cpp
-void __fastcall D3DTEXCACHE_Free(struct D3DTextureCacheStrc * pCache, BOOL bInvalidateAll);
-int32_t __fastcall D3DTEXCACHE_EnsureAvailableNode(struct D3DTextureCacheStrc * pCache);
+void __fastcall D3DTexCacheFree(struct D3DTextureCacheStrc * pCache, BOOL bInvalidateAll);
+int32_t __fastcall D3DTexCacheEnsureAvailableNode(struct D3DTextureCacheStrc * pCache);
 #endif // D2_MODULE_D2Direct3D
 // 2 internal functions (defined in .cpp)
 

@@ -90,7 +90,7 @@ BOOL __fastcall GetBackBuffer(BYTE * pBuffer) {
     return OGL_GetBackBuffer(pBuffer);
 }
 
-// Win 11 / Mac 14. D2GFX_ActivateWindow stores !bActive in bD2GFX_Windowed right
+// Win 11 / Mac 14. ActivateWindow stores !bActive in bD2GFX_Windowed right
 // before the call, and IsFullscreen reads it back, so the argument itself is not needed.
 BOOL __fastcall ActivateWindow(BOOL bActive) {
     return OGL_ActivateWindow((BOOL)D2gfx::D2GFX::IsFullscreen());

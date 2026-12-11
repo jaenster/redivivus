@@ -1285,7 +1285,7 @@
         "AUTOMAP_GetFade",
         "GetPlayerUnit_UI",
         "HIREABLE_IsNotInMercPurchaseMode",
-        "D2GFX_DrawSprite6"
+        "DrawSprite6"
       ],
       "usedTypes": [
         "D2AutomapCellStrc",
@@ -1729,7 +1729,7 @@
       "namespace": "D2Client::UI::Automap",
       "calledFunctions": [
         "AUTOMAP_DrawXMarker",
-        "D2GFX_DrawLine"
+        "DrawLine"
       ],
       "usedTypes": [
         "int32_t",
@@ -1821,7 +1821,7 @@
         "GetActNoFromLevelNumber",
         "GetRosterPosition",
         "CoordsMapToScreen",
-        "D2GFX_DrawLine",
+        "DrawLine",
         "GetRosterName",
         "AUTOMAP_DrawTextCentered"
       ],

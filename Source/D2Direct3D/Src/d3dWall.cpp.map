@@ -50,7 +50,7 @@
       "namespace": "D2Direct3D::Renderer::Direct3D",
       "calledFunctions": [
         "ClearScreen",
-        "RENDERER_D3D_ClearBackbuffer"
+        "ClearBackbuffer"
       ],
       "usedTypes": [
         "RECT"
@@ -64,7 +64,7 @@
       ]
     },
     {
-      "name": "RENDERER_D3D_CalculateViewportRect",
+      "name": "CalcViewportRect",
       "address": "006b7fd0",
       "lines": [
         {
@@ -74,7 +74,7 @@
       ],
       "namespace": "D2Direct3D::Renderer::Direct3D",
       "calledFunctions": [
-        "RENDERER_D3D_CalculateViewportRect",
+        "CalcViewportRect",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -103,7 +103,7 @@
       ]
     },
     {
-      "name": "RENDERER_D3D_InitPerspectiveVertexBuffer",
+      "name": "InitPerspectiveVertexBuffer",
       "address": "006b80a0",
       "lines": [
         {
@@ -113,7 +113,7 @@
       ],
       "namespace": "D2Direct3D::Renderer::Direct3D",
       "calledFunctions": [
-        "RENDERER_D3D_InitPerspectiveVertexBuffer"
+        "InitPerspectiveVertexBuffer"
       ],
       "usedTypes": [
         "uint32_t"
@@ -121,7 +121,7 @@
       "dh": "1bad11a1"
     },
     {
-      "name": "RENDERER_D3D_BuildShadowTileVertices",
+      "name": "BuildShadowTileVertices",
       "address": "006b8220",
       "lines": [
         {
@@ -131,9 +131,9 @@
       ],
       "namespace": "D2Direct3D::Renderer::Direct3D",
       "calledFunctions": [
-        "RENDERER_D3D_BuildShadowTileVertices",
-        "D3D_RenderSubtileToTexture",
-        "RENDERER_D3D_ApplyShadowTextureCoords"
+        "BuildShadowTileVertices",
+        "DrawSubtileToTexture",
+        "ApplyShadowTextureCoords"
       ],
       "usedTypes": [
         "D2TileLibraryEntryStrc",
@@ -169,7 +169,7 @@
       ]
     },
     {
-      "name": "RENDERER_D3D_RenderShadowTileWithPerspective",
+      "name": "DrawShadowTileWithPerspective",
       "address": "006b83a0",
       "lines": [
         {
@@ -179,11 +179,11 @@
       ],
       "namespace": "D2Direct3D::Renderer::Direct3D",
       "calledFunctions": [
-        "RENDERER_D3D_RenderShadowTileWithPerspective",
-        "RENDERER_D3D_CalculateViewportRect",
+        "DrawShadowTileWithPerspective",
+        "CalcViewportRect",
         "AdjustPerspectivePosition",
-        "D3D_RenderSubtileToTexture",
-        "RENDERER_D3D_ApplyShadowTextureCoords"
+        "DrawSubtileToTexture",
+        "ApplyShadowTextureCoords"
       ],
       "usedTypes": [
         "D2D3DVertexStrc",
@@ -233,13 +233,13 @@
       "calledFunctions": [
         "DrawShadowTile",
         "AllocEntry",
-        "RENDERER_D3D_SetBlendMode",
-        "RENDERER_D3D_IsShadowBlendingEnabled",
+        "SetBlendMode2",
+        "IsShadowBlendingEnabled",
         "SetBlendMode",
-        "RENDERER_D3D_SetTextureFilterMode",
-        "RENDERER_D3D_IsPerspectiveEnabled",
-        "RENDERER_D3D_RenderShadowTileWithPerspective",
-        "RENDERER_D3D_BuildShadowTileVertices"
+        "SetTextureFilterMode",
+        "IsPerspectiveEnabled",
+        "DrawShadowTileWithPerspective",
+        "BuildShadowTileVertices"
       ],
       "usedTypes": [
         "D2TileLibraryEntryStrc",
@@ -270,7 +270,7 @@
       ]
     },
     {
-      "name": "RENDERER_D3D_BuildWallTileVerticesNoPerspective",
+      "name": "BuildWallTileVerticesNoPerspective",
       "address": "006b87a0",
       "lines": [
         {
@@ -280,9 +280,9 @@
       ],
       "namespace": "D2Direct3D::Renderer::Direct3D",
       "calledFunctions": [
-        "RENDERER_D3D_BuildWallTileVerticesNoPerspective",
-        "D3D_RenderSubtileToTexture",
-        "RENDERER_D3D_SetTextureStageColor"
+        "BuildWallTileVerticesNoPerspective",
+        "DrawSubtileToTexture",
+        "SetTextureStageColor"
       ],
       "usedTypes": [
         "D2GfxLightStrc",
@@ -319,7 +319,7 @@
       ]
     },
     {
-      "name": "RENDERER_D3D_RenderWallTileWithPerspective",
+      "name": "DrawWallTileWithPerspective",
       "address": "006b8950",
       "lines": [
         {
@@ -329,14 +329,14 @@
       ],
       "namespace": "D2Direct3D::Renderer::Direct3D",
       "calledFunctions": [
-        "RENDERER_D3D_RenderWallTileWithPerspective",
-        "RENDERER_D3D_CalculateViewportRect",
+        "DrawWallTileWithPerspective",
+        "CalcViewportRect",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "AdjustPerspectivePosition",
-        "D3D_RenderSubtileToTexture",
-        "RENDERER_D3D_SetTextureStageColor"
+        "DrawSubtileToTexture",
+        "SetTextureStageColor"
       ],
       "usedTypes": [
         "D2D3DVertexStrc",
@@ -376,7 +376,7 @@
       ]
     },
     {
-      "name": "RENDERER_D3D_DrawTransparentWallTile",
+      "name": "DrawTransparentWallTile",
       "address": "006b8df0",
       "lines": [
         {
@@ -386,14 +386,14 @@
       ],
       "namespace": "D2Direct3D::Renderer::Direct3D",
       "calledFunctions": [
-        "RENDERER_D3D_DrawTransparentWallTile",
+        "DrawTransparentWallTile",
         "AllocEntry",
-        "RENDERER_D3D_SetBlendMode",
+        "SetBlendMode2",
         "SetBlendMode",
-        "RENDERER_D3D_SetTextureFilterMode",
-        "RENDERER_D3D_IsPerspectiveEnabled",
-        "RENDERER_D3D_RenderWallTileWithPerspective",
-        "RENDERER_D3D_BuildWallTileVerticesNoPerspective"
+        "SetTextureFilterMode",
+        "IsPerspectiveEnabled",
+        "DrawWallTileWithPerspective",
+        "BuildWallTileVerticesNoPerspective"
       ],
       "usedTypes": [
         "D2GfxLightStrc",
@@ -440,7 +440,7 @@
       "namespace": "D2Direct3D::Renderer::Direct3D",
       "calledFunctions": [
         "DrawTransWallTile",
-        "RENDERER_D3D_DrawTransparentWallTile"
+        "DrawTransparentWallTile"
       ],
       "usedTypes": [
         "D2GfxLightStrc",
@@ -487,12 +487,12 @@
       "calledFunctions": [
         "DrawWallTile",
         "AllocEntry",
-        "RENDERER_D3D_SetBlendMode",
+        "SetBlendMode2",
         "SetBlendMode",
-        "RENDERER_D3D_SetTextureFilterMode",
-        "RENDERER_D3D_IsPerspectiveEnabled",
-        "RENDERER_D3D_RenderWallTileWithPerspective",
-        "RENDERER_D3D_BuildWallTileVerticesNoPerspective"
+        "SetTextureFilterMode",
+        "IsPerspectiveEnabled",
+        "DrawWallTileWithPerspective",
+        "BuildWallTileVerticesNoPerspective"
       ],
       "usedTypes": [
         "D2GfxLightStrc",
@@ -523,7 +523,7 @@
       ]
     },
     {
-      "name": "RENDERER_D3D_InitGroundTileCache",
+      "name": "InitGroundTileCache",
       "address": "006b8f10",
       "lines": [
         {
@@ -533,9 +533,9 @@
       ],
       "namespace": "D2Direct3D::Renderer::Direct3D",
       "calledFunctions": [
-        "RENDERER_D3D_InitGroundTileCache",
-        "RENDERER_DIRECT3D_ErrorLog",
-        "DIRECTD3D_LogError"
+        "InitGroundTileCache",
+        "ErrorLog",
+        "DirectD3DLogError"
       ],
       "usedTypes": [
         "D2FloatIntUnion",
@@ -545,7 +545,7 @@
       "dh": "cd3e5c56"
     },
     {
-      "name": "RENDERER_D3D_ReleaseGroundTileCache",
+      "name": "ReleaseGroundTileCache",
       "address": "006b9150",
       "lines": [
         {
@@ -555,7 +555,7 @@
       ],
       "namespace": "D2Direct3D::Renderer::Direct3D",
       "calledFunctions": [
-        "RENDERER_D3D_ReleaseGroundTileCache"
+        "ReleaseGroundTileCache"
       ],
       "dh": "324825fd"
     },
@@ -571,11 +571,11 @@
       "namespace": "D2Direct3D::Renderer::Direct3D",
       "calledFunctions": [
         "DrawGroundTile",
-        "D3D_RenderFloorTileToTexture",
-        "RENDERER_D3D_SetBlendMode",
+        "DrawFloorTileToTexture",
+        "SetBlendMode2",
         "SetBlendMode",
-        "RENDERER_D3D_SetTextureFilterMode",
-        "DIRECTD3D_LogError"
+        "SetTextureFilterMode",
+        "DirectD3DLogError"
       ],
       "usedTypes": [
         "D2GfxLightExStrc",

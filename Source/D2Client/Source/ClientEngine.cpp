@@ -2229,15 +2229,15 @@ DWORD __fastcall CLIENT_GetEffectiveClassId(D2UnitStrc * pUnit) {
 }
 
 void RENDERING_TogglePerspective_Thunk() {
-    D2gfx::D2GFX::RENDERER_TogglePerspective();
+    D2gfx::D2GFX::RendererTogglePerspective();
 }
 
 void RENDERING_ToggleBlendedShadows_Thunk() {
-    D2gfx::D2GFX::RENDERER_ToggleBlendedShadows();
+    D2gfx::D2GFX::RendererToggleBlendedShadows();
 }
 
 void RENDERING_ToggleLowQuality_Thunk() {
-    D2gfx::D2GFX::D2GFX_ToggleLowQuality();
+    D2gfx::D2GFX::ToggleLowQuality();
 }
 
 #if defined(_WIN32)

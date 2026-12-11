@@ -69,7 +69,7 @@
       "namespace": "D2Client::UI::Path",
       "calledFunctions": [
         "TypeOfUiOverlayOverWorld",
-        "D2GFX_SetOverlayMode",
+        "SetOverlayMode",
         "SetViewRectangleSize",
         "GAMEDATA_ClearQueuedClicks"
       ],
@@ -162,7 +162,7 @@
       "namespace": "D2Client::UI::Path",
       "calledFunctions": [
         "ConvertCoordToPerspectiveView",
-        "D2GFX_IsPerspectiveActive",
+        "IsPerspectiveActive",
         "DRLG_ScreenToWorldShift5"
       ],
       "usedTypes": [
@@ -195,8 +195,8 @@
         "DRLGROOM_GetAdjacentRoomsList",
         "GetScreenX",
         "GetScreenY",
-        "D2GFX_DrawSolidRectEx",
-        "D2GFX_DrawLine"
+        "DrawSolidRectEx",
+        "DrawLine"
       ],
       "usedTypes": [
         "D2GfxInfoStrc",
@@ -226,7 +226,7 @@
       "namespace": "D2Client::UI::Path",
       "calledFunctions": [
         "DEBUG_DrawRoomBoundsRect",
-        "D2GFX_DrawRect"
+        "DrawRect"
       ],
       "usedTypes": [
         "RECT",
@@ -265,8 +265,8 @@
         "GetXPos",
         "GetYPos",
         "CoordsMapToScreen",
-        "D2GFX_DrawLine",
-        "D2GFX_DrawRect"
+        "DrawLine",
+        "DrawRect"
       ],
       "usedTypes": [
         "D2LvlWarpTxt",
@@ -346,8 +346,8 @@
         "DRLGROOM_GetRoomCoordinates",
         "GetGridIndex",
         "CoordsMapToScreen",
-        "D2GFX_DrawRect",
-        "D2GFX_DrawString"
+        "DrawRect",
+        "DrawString"
       ],
       "usedTypes": [
         "D2DrlgRoomCoordsStrc",
@@ -383,12 +383,12 @@
         "CoordsMapToScreen",
         "TileProjectGetTileCount",
         "DEBUG_DrawRoomBoundsRect",
-        "D2GFX_DrawRect",
-        "D2GFX_DrawString",
+        "DrawRect",
+        "DrawString",
         "GetCurrentRoom",
         "GetCoordList",
         "CoordsMiniMapToScreen",
-        "D2GFX_DrawLine"
+        "DrawLine"
       ],
       "usedTypes": [
         "D2DrlgRoomCoordsStrc",
@@ -417,13 +417,13 @@
       "namespace": "D2Client::UI::Path",
       "calledFunctions": [
         "DEBUG_DrawLogicalRoomOverlay",
-        "D2GFX_GetRendererMode",
+        "GetRendererMode",
         "GetPlayerUnit_Net",
         "GetXPos",
         "GetYPos",
         "UNITS_GetRoom",
         "GetGridIndex",
-        "D2GFX_DrawString",
+        "DrawString",
         "DRAW_DrawRoomCollisionGrid",
         "DRAW_DrawRoomWallTiles"
       ],

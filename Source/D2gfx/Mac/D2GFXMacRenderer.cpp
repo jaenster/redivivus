@@ -15,15 +15,15 @@ void fp_fatal(const char* szFormat, ...);
 
 namespace D2gfx::D2GFX {
 // 1.14d mac: 002b19a2
-void D2GFX_InitializeWindowSize(void);
+void InitWindowSize(void);
 }
-using D2gfx::D2GFX::D2GFX_InitializeWindowSize;
+using D2gfx::D2GFX::InitWindowSize;
 struct tagPALETTEENTRY;
 namespace D2gfx::D2GFX {
 // 1.14d mac: 002b5170
-void D2GFX_SetPalette(tagPALETTEENTRY* pPalette);
+void SetPalette(tagPALETTEENTRY* pPalette);
 }
-using D2gfx::D2GFX::D2GFX_SetPalette;
+using D2gfx::D2GFX::SetPalette;
 void FUN_002b1983(void);
 
 // 1.14d mac: 005cbb80
@@ -77,8 +77,8 @@ MacRendererFunctions* g_apMacRenderers[8] = {0, 0, 0, 0, 0, (MacRendererFunction
 // 1.14d mac: 002b4b72
 // Step 2 creates the window; step 1 releases the renderer and loads the one of the given mode.
 // Either returns what the renderer's last call returned.
-// The binary has it in D2GFX.cpp's unit: it lies between D2GFX_Initialize (002b4975) and
-// D2GFX_Release (002b4d0c) and reads that unit's renderer selector (003c817c) and helper
+// The binary has it in D2GFX.cpp's unit: it lies between Init (002b4975) and
+// Release (002b4d0c) and reads that unit's renderer selector (003c817c) and helper
 // table (003c815c) directly, where this file can only reach them through pointer cells.
 int D2GFX_SwitchModule(int eMode, int bFullScreen, int nStep) {
     const char* szFormat;
@@ -86,8 +86,8 @@ int D2GFX_SwitchModule(int eMode, int bFullScreen, int nStep) {
     if (nStep == 2) {
         bResult = RENDERER_CurrentRenderedFunctions->pfnCreateWindow(g_nMacWindow, nResolutionMode);
         if (bResult != 0) {
-            D2GFX_InitializeWindowSize();
-            D2GFX_SetPalette(0);
+            InitWindowSize();
+            SetPalette(0);
             FUN_002b1983();
             return bResult;
         }

@@ -4,7 +4,7 @@
   "file": "Source/D2Direct3D/Src/d3dSubtileCache.cpp",
   "functions": [
     {
-      "name": "D3DSUBTILE_Initialize",
+      "name": "Init",
       "address": "006ba9a0",
       "lines": [
         {
@@ -14,13 +14,13 @@
       ],
       "namespace": "D2Direct3D::d3dSubtileCache",
       "calledFunctions": [
-        "D3DSUBTILE_Initialize",
+        "Init",
         "AllocClientMemory",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "memset",
-        "RENDERER_D3D_CreateSurfaceWithTexture"
+        "CreateSurfaceWithTexture"
       ],
       "usedTypes": [
         "D3DSubtileCacheNodeStrc",
@@ -48,7 +48,7 @@
       ]
     },
     {
-      "name": "D3DSUBTILE_SetPalette",
+      "name": "SetPalette",
       "address": "006baac0",
       "lines": [
         {
@@ -58,8 +58,8 @@
       ],
       "namespace": "D2Direct3D::d3dSubtileCache",
       "calledFunctions": [
-        "D3DSUBTILE_SetPalette",
-        "DIRECTD3D_LogError",
+        "SetPalette",
+        "DirectD3DLogError",
         "SetPalette"
       ],
       "usedTypes": [
@@ -79,7 +79,7 @@
       ]
     },
     {
-      "name": "D3DSUBTILE_InsertNodeAtTail",
+      "name": "InsertNodeAtTail",
       "address": "006bab30",
       "lines": [
         {
@@ -89,7 +89,7 @@
       ],
       "namespace": "D2Direct3D::d3dSubtileCache",
       "calledFunctions": [
-        "D3DSUBTILE_InsertNodeAtTail"
+        "InsertNodeAtTail"
       ],
       "usedTypes": [
         "D3DSubtileCacheNodeStrc",
@@ -175,7 +175,7 @@
       ]
     },
     {
-      "name": "D3DSUBTILE_RemoveNodeByIndex",
+      "name": "RemoveNodeByIndex",
       "address": "006babd0",
       "lines": [
         {
@@ -185,7 +185,7 @@
       ],
       "namespace": "D2Direct3D::d3dSubtileCache",
       "calledFunctions": [
-        "D3DSUBTILE_RemoveNodeByIndex"
+        "RemoveNodeByIndex"
       ],
       "usedTypes": [
         "D3DSubtileCacheNodeStrc",
@@ -204,7 +204,7 @@
       ]
     },
     {
-      "name": "D3DSUBTILE_AllocateNodeFromFreeList",
+      "name": "AllocNodeFromFreeList",
       "address": "006bac50",
       "lines": [
         {
@@ -214,7 +214,7 @@
       ],
       "namespace": "D2Direct3D::d3dSubtileCache",
       "calledFunctions": [
-        "D3DSUBTILE_AllocateNodeFromFreeList"
+        "AllocNodeFromFreeList"
       ],
       "usedTypes": [
         "D3DSubtileCacheNodeStrc",
@@ -229,7 +229,7 @@
       ]
     },
     {
-      "name": "D3DSUBTILE_PromoteNodeToMRU",
+      "name": "PromoteNodeToMRU",
       "address": "006bacb0",
       "lines": [
         {
@@ -239,10 +239,10 @@
       ],
       "namespace": "D2Direct3D::d3dSubtileCache",
       "calledFunctions": [
-        "D3DSUBTILE_RemoveNodeByIndex",
-        "GLSUBTILE_PromoteNodeToMRU",
-        "D3DSUBTILE_PromoteNodeToMRU",
-        "D3DSUBTILE_InsertNodeAtTail",
+        "RemoveNodeByIndex",
+        "PromoteNodeToMRU",
+        "PromoteNodeToMRU",
+        "InsertNodeAtTail",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -263,7 +263,7 @@
       ]
     },
     {
-      "name": "D3DSUBTILE_InvalidateByIndex",
+      "name": "InvalidateByIndex",
       "address": "006bad70",
       "lines": [
         {
@@ -273,9 +273,9 @@
       ],
       "namespace": "D2Direct3D::d3dSubtileCache",
       "calledFunctions": [
-        "GLSUBTILE_InvalidateByIndex",
-        "D3DSUBTILE_InvalidateByIndex",
-        "D3DSUBTILE_RemoveNodeByIndex"
+        "InvalidateByIndex",
+        "InvalidateByIndex",
+        "RemoveNodeByIndex"
       ],
       "usedTypes": [
         "D3DSubtileCacheStrc"
@@ -293,7 +293,7 @@
       ]
     },
     {
-      "name": "D3DSUBTILE_Free",
+      "name": "Free",
       "address": "006badc0",
       "lines": [
         {
@@ -303,7 +303,7 @@
       ],
       "namespace": "D2Direct3D::d3dSubtileCache",
       "calledFunctions": [
-        "D3DSUBTILE_Free",
+        "Free",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -327,7 +327,7 @@
       ]
     },
     {
-      "name": "D3DSUBTILE_EnsureAvailableNode",
+      "name": "EnsureAvailableNode",
       "address": "006baf00",
       "lines": [
         {
@@ -337,8 +337,8 @@
       ],
       "namespace": "D2Direct3D::d3dSubtileCache",
       "calledFunctions": [
-        "D3DSUBTILE_EnsureAvailableNode",
-        "D3DSUBTILE_AllocateNodeFromFreeList"
+        "EnsureAvailableNode",
+        "AllocNodeFromFreeList"
       ],
       "usedTypes": [
         "D3DSubtileCacheNodeStrc",
