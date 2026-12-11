@@ -4,7 +4,7 @@
   "file": "Source/Bnclient/Cache.cpp",
   "functions": [
     {
-      "name": "CACHE_ComputeCRC32",
+      "name": "sCalcCRC32",
       "address": "00518de0",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "Bnclient::Cache",
       "calledFunctions": [
-        "CACHE_ComputeCRC32",
+        "sCalcCRC32",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -38,7 +38,7 @@
       ]
     },
     {
-      "name": "CACHE_DecryptBlock",
+      "name": "sDecryptBlock",
       "address": "00518e60",
       "lines": [
         {
@@ -48,7 +48,7 @@
       ],
       "namespace": "Bnclient::Cache",
       "calledFunctions": [
-        "CACHE_DecryptBlock"
+        "sDecryptBlock"
       ],
       "usedTypes": [
         "uint32_t"
@@ -70,7 +70,7 @@
       ]
     },
     {
-      "name": "CACHE_EncryptBlock",
+      "name": "sEncryptBlock",
       "address": "00518ec0",
       "lines": [
         {
@@ -80,7 +80,7 @@
       ],
       "namespace": "Bnclient::Cache",
       "calledFunctions": [
-        "CACHE_EncryptBlock"
+        "sEncryptBlock"
       ],
       "usedTypes": [
         "uint32_t"
@@ -102,7 +102,7 @@
       ]
     },
     {
-      "name": "CACHE_GetFileTime",
+      "name": "sGetFileTime",
       "address": "00518f30",
       "lines": [
         {
@@ -112,7 +112,7 @@
       ],
       "namespace": "Bnclient::Cache",
       "calledFunctions": [
-        "CACHE_GetFileTime",
+        "sGetFileTime",
         "GetTickCount"
       ],
       "usedTypes": [
@@ -129,7 +129,7 @@
       ]
     },
     {
-      "name": "CACHE_HashString",
+      "name": "Hash",
       "address": "00518fa0",
       "lines": [
         {
@@ -139,7 +139,7 @@
       ],
       "namespace": "Bnclient::Cache",
       "calledFunctions": [
-        "CACHE_HashString",
+        "Hash",
         "toupper"
       ],
       "usedTypes": [
@@ -159,7 +159,7 @@
       ]
     },
     {
-      "name": "CACHE_InitCryptTable",
+      "name": "InitializeHashSource",
       "address": "00519000",
       "lines": [
         {
@@ -169,7 +169,7 @@
       ],
       "namespace": "Bnclient::Cache",
       "calledFunctions": [
-        "CACHE_InitCryptTable"
+        "InitializeHashSource"
       ],
       "usedTypes": [
         "uint32_t"
@@ -177,7 +177,7 @@
       "dh": "376f727b"
     },
     {
-      "name": "CACHE_FindHashEntry",
+      "name": "sFindHashEntry",
       "address": "00519110",
       "lines": [
         {
@@ -187,8 +187,8 @@
       ],
       "namespace": "Bnclient::Cache",
       "calledFunctions": [
-        "CACHE_FindHashEntry",
-        "CACHE_HashString"
+        "sFindHashEntry",
+        "Hash"
       ],
       "usedTypes": [
         "uint32_t"
@@ -206,7 +206,7 @@
       ]
     },
     {
-      "name": "CACHE_RemoveEntry",
+      "name": "sRemoveEntry",
       "address": "005191d0",
       "lines": [
         {
@@ -216,8 +216,8 @@
       ],
       "namespace": "Bnclient::Cache",
       "calledFunctions": [
-        "CACHE_RemoveEntry",
-        "CACHE_FindHashEntry"
+        "sRemoveEntry",
+        "sFindHashEntry"
       ],
       "usedTypes": [
         "D2BnCacheBlockEntryStrc",
@@ -232,7 +232,7 @@
       ]
     },
     {
-      "name": "CACHE_BuildFilePath",
+      "name": "sBuildFilePath",
       "address": "00519220",
       "lines": [
         {
@@ -242,7 +242,7 @@
       ],
       "namespace": "Bnclient::Cache",
       "calledFunctions": [
-        "CACHE_BuildFilePath",
+        "sBuildFilePath",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -260,7 +260,7 @@
       ]
     },
     {
-      "name": "CACHE_DeleteFile",
+      "name": "CacheDeleteFile",
       "address": "005192a0",
       "lines": [
         {
@@ -270,8 +270,8 @@
       ],
       "namespace": "Bnclient::Cache",
       "calledFunctions": [
-        "CACHE_DeleteFile",
-        "CACHE_BuildFilePath",
+        "CacheDeleteFile",
+        "sBuildFilePath",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -280,7 +280,7 @@
       "dh": "39757dd1"
     },
     {
-      "name": "CACHE_FreeAll",
+      "name": "FreeAll",
       "address": "00519300",
       "lines": [
         {
@@ -290,13 +290,13 @@
       ],
       "namespace": "Bnclient::Cache",
       "calledFunctions": [
-        "CACHE_FreeAll",
+        "FreeAll",
         "SMemFree"
       ],
       "dh": "2a1a34ac"
     },
     {
-      "name": "CACHE_FreeMem",
+      "name": "FreeMem",
       "address": "005193c0",
       "lines": [
         {
@@ -306,7 +306,7 @@
       ],
       "namespace": "Bnclient::Cache",
       "calledFunctions": [
-        "CACHE_FreeMem",
+        "FreeMem",
         "SMemFree"
       ],
       "usedTypes": [
@@ -325,7 +325,7 @@
       ]
     },
     {
-      "name": "CACHE_Open",
+      "name": "Open",
       "address": "005193e0",
       "lines": [
         {
@@ -335,19 +335,19 @@
       ],
       "namespace": "Bnclient::Cache",
       "calledFunctions": [
-        "CACHE_Open",
-        "CACHE_FreeAll",
-        "CACHE_BuildFilePath",
+        "Open",
+        "FreeAll",
+        "sBuildFilePath",
         "__security_check_cookie",
         "SMemAlloc",
-        "CACHE_InitCryptTable",
+        "InitializeHashSource",
         "SMemFree",
-        "CACHE_DeleteFile",
+        "CacheDeleteFile",
         "memset",
-        "BnetLog_WriteLine",
-        "CACHE_ComputeCRC32",
-        "CACHE_HashString",
-        "CACHE_DecryptBlock"
+        "WriteLine",
+        "sCalcCRC32",
+        "Hash",
+        "sDecryptBlock"
       ],
       "usedTypes": [
         "D2BnCacheFileHeaderStrc",
@@ -358,7 +358,7 @@
       "dh": "a7fb3c8d"
     },
     {
-      "name": "CACHE_Rebuild",
+      "name": "Rebuild",
       "address": "005198c0",
       "lines": [
         {
@@ -368,11 +368,11 @@
       ],
       "namespace": "Bnclient::Cache",
       "calledFunctions": [
-        "CACHE_Rebuild",
-        "CACHE_FreeAll",
-        "CACHE_DeleteFile",
-        "CACHE_BuildFilePath",
-        "CACHE_Open",
+        "Rebuild",
+        "FreeAll",
+        "CacheDeleteFile",
+        "sBuildFilePath",
+        "Open",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -381,7 +381,7 @@
       "dh": "34120738"
     },
     {
-      "name": "CACHE_ReadData",
+      "name": "ReadData",
       "address": "00519920",
       "lines": [
         {
@@ -391,16 +391,16 @@
       ],
       "namespace": "Bnclient::Cache",
       "calledFunctions": [
-        "CACHE_ReadData",
-        "CACHE_FindHashEntry",
+        "ReadData",
+        "sFindHashEntry",
         "memset",
         "_stricmp",
-        "BnetLog_WriteLine",
-        "CACHE_RemoveEntry",
-        "CACHE_GetFileTime",
+        "WriteLine",
+        "sRemoveEntry",
+        "sGetFileTime",
         "SMemAlloc",
-        "CACHE_ComputeCRC32",
-        "CACHE_Rebuild",
+        "sCalcCRC32",
+        "Rebuild",
         "SMemFree",
         "__security_check_cookie"
       ],
@@ -433,7 +433,7 @@
       ]
     },
     {
-      "name": "CACHE_WriteData",
+      "name": "WriteData",
       "address": "00519db0",
       "lines": [
         {
@@ -443,19 +443,19 @@
       ],
       "namespace": "Bnclient::Cache",
       "calledFunctions": [
-        "CACHE_WriteData",
+        "WriteData",
         "__security_check_cookie",
-        "CACHE_RemoveEntry",
+        "sRemoveEntry",
         "memset",
-        "CACHE_GetFileTime",
-        "CACHE_HashString",
-        "CACHE_ComputeCRC32",
+        "sGetFileTime",
+        "Hash",
+        "sCalcCRC32",
         "SMemAlloc",
         "memcpy",
-        "CACHE_EncryptBlock",
+        "sEncryptBlock",
         "SMemFree",
-        "BnetLog_WriteLine",
-        "CACHE_Rebuild"
+        "WriteLine",
+        "Rebuild"
       ],
       "usedTypes": [
         "D2BnCacheBlockEntryStrc",
@@ -495,7 +495,7 @@
       ]
     },
     {
-      "name": "StaticInit_CriticalSection_00881894",
+      "name": "StaticInitCacheCriticalSection",
       "address": "006caea0",
       "lines": [
         {
@@ -505,13 +505,13 @@
       ],
       "namespace": "Bnclient::Cache",
       "calledFunctions": [
-        "StaticInit_CriticalSection_00881894",
+        "StaticInitCacheCriticalSection",
         "atexit"
       ],
       "dh": "22a0149f"
     },
     {
-      "name": "StaticFini_CriticalSection_00881894",
+      "name": "StaticFiniCacheCriticalSection",
       "address": "006cb440",
       "lines": [
         {
@@ -521,7 +521,7 @@
       ],
       "namespace": "Bnclient::Cache",
       "calledFunctions": [
-        "StaticFini_CriticalSection_00881894"
+        "StaticFiniCacheCriticalSection"
       ],
       "dh": "930397cb"
     }

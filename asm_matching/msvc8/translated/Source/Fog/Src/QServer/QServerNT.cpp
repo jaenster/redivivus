@@ -296,7 +296,7 @@ DWORD __stdcall AcceptThreadMain(D2QServerWorkerThreadContextStrc * lpThreadPara
 
       SweepExpiredHackEntries(pQServer);
       if (!nWorkerIndex) {
-        Src::_NullSub();
+        Src::Unknown7();
       }
 
       fd_set fdsetReadable;

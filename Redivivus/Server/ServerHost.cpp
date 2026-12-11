@@ -49,15 +49,15 @@ int32_t __fastcall RunServerHost(D2IniConfigStrc * pIni) {
     }
 
     D2Game::GAME::Server::SetupAsBnetServer(BuildRealmTable());
-    // QSERVER_CreateAndInit, on the config's port and stream. The per-address limit is the one
-    // the engine's own host sets once the listener is up (NET_SetPlayersCount; Fog's game server
+    // QServerCreateAndInit, on the config's port and stream. The per-address limit is the one
+    // the engine's own host sets once the listener is up (SetPlayersCount; Fog's game server
     // starts at 1); it is left alone unless the config asks.
     const ListenerConfig & tListener = Listener();
     D2Net::Game::Server::QSERVER_CreateAndInitServer(CONNECTIONTYPE_SERVER, GAMETYPE_BNET, tListener.nPort, tListener.bRawStream ? 1 : 0);
     if (tListener.nConnectionsPerIp != 0) {
-        D2Net::Game::Server::NET_SetPlayersCount(tListener.nConnectionsPerIp);
+        D2Net::Game::Server::SetPlayersCount(tListener.nConnectionsPerIp);
     }
-    D2Net::Game::Server::NET_HACK_SetUseQServerHack(0);
+    D2Net::Game::Server::SetUseQServerHack(0);
     static int sInitState = 1;      // any non-null value; the engine only tests it
     D2Game::GAME::Server::QSERVER_SetGlobalInstance(&gServerGameTable, &sInitState);
     D2Game::GAME::Server::QSERVER_InitializeServerState();
@@ -112,7 +112,7 @@ int32_t __fastcall RunServerHost(D2IniConfigStrc * pIni) {
 
     D2Game::GAME::Server::QSERVER_ShutdownAllGames();
     D2Game::GAME::Server::QSERVER_DispatchAndCleanup(nullptr, 1);
-    D2Net::Game::Server::NET_QServer_FreeAndSend0xB0ToEveryone();
+    D2Net::Game::Server::QServerFreeAndSend0xB0ToEveryone();
     D2Game::GAME::Server::SetupAsBnetServer(nullptr);
     ServerData_Free();
     SetRunResult(RD_OK);

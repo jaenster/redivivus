@@ -94,7 +94,7 @@ void __fastcall NET_D2GS_SERVER_ProcessClientMessage_GameSetup(D2GSClientMsgEnve
           const int nReason = IsTokenFirstGame((uint32_t)((D2GSGameSetupMsgUnion*)pPacket)->sGameLogonMulti.nGameToken, ((D2GSGameSetupMsgUnion*)pPacket)->sGameLogonMulti.dwClientVersion, ((D2GSGameSetupMsgUnion*)pPacket)->sGameLogonMulti.szCharName);
           if (nReason) {
             Server::ServerCmd::NET_D2GS_SERVER_Send_0xB4_ConnectionRefused(nClientId, nReason);
-            D2Net::Game::Server::NET_HACK_AddClientToHackList(nClientId, ".\\GAME\\CCmd.cpp", 0x14b);
+            D2Net::Game::Server::AddClientToHackList(nClientId, ".\\GAME\\CCmd.cpp", 0x14b);
           }
         }
 

@@ -177,15 +177,15 @@ extern "C" __attribute__((constructor(200))) void D2RunCppStaticInitializers() {
     // to be carried across by hand.
     D2Hell::StaticInit_gFaultHandlerList();
     D2Trace("staticinit[51] 006cae80");
-    Bnclient::Bnet::StaticInit_6cae80();
+    Bnclient::Bnet::StaticInitBnetLogCriticalSection();
     D2Trace("staticinit[52] 006caea0");
-    Bnclient::Cache::StaticInit_CriticalSection_00881894();
+    Bnclient::Cache::StaticInitCacheCriticalSection();
     D2Trace("staticinit[53] 006caec0");
-    Bnclient::BnSend::StaticInit_gpBNetNewsCache();
+    Bnclient::BnSend::StaticInitGpBNetNewsCache();
     D2Trace("staticinit[54] 006caed0");
-    Bnclient::BnDownload::StaticInit_CriticalSection_00881f64();
+    Bnclient::BnDownload::StaticInitBnDownloadCriticalSection();
     D2Trace("staticinit[55] 006caef0");
-    Bnclient::SRP::SRP_GlobalInit();
+    Bnclient::SRP::GlobalInit();
     D2Trace("staticinit[56] 006caf10");
     D2Game::GAME::Server::StaticInit_Frames_TimeBetweenFrames();
     D2Trace("staticinit[57] 006caf30");

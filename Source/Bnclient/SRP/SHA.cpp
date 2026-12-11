@@ -28,7 +28,7 @@ namespace Bnclient::SHA {
 // Register params: pHashOut (ECX): uint8_t *, pWideStr (EDX): char *
 // @sourcefile .\SHA.cpp
 // 1.14d mac: 002f8a02
-uint8_t * __fastcall SHA1_HashWideString(uint8_t * pHashOut, char * pWideStr, int32_t nLength) {
+uint8_t * __fastcall HashWideString(uint8_t * pHashOut, char * pWideStr, int32_t nLength) {
     uint32_t i;
     uint32_t nHalfLen;
     uint8_t* pTmpBuf;
@@ -78,7 +78,7 @@ uint8_t * __fastcall SHA1_HashWideString(uint8_t * pHashOut, char * pWideStr, in
 }
 
 // 1.14d mac: 002f744e
-BigData * __fastcall SHA1_BigIntFromUnsigned(uint32_t nValue) {
+BigData * __fastcall BigIntFromUnsigned(uint32_t nValue) {
     BigData* pNewBigInt;
     Storm::Source::SBig::SBigNew(&pNewBigInt);
     Storm::Source::SBig::SBigFromUnsigned(pNewBigInt, nValue);
@@ -86,7 +86,7 @@ BigData * __fastcall SHA1_BigIntFromUnsigned(uint32_t nValue) {
 }
 
 // 1.14d mac: 002f7479
-BigData * __fastcall SHA1_FromBigIntBytes(void * pData, uint32_t nByteCount) {
+BigData * __fastcall FromBigIntBytes(void * pData, uint32_t nByteCount) {
     BigData* pNewBigInt;
     Storm::Source::SBig::SBigNew(&pNewBigInt);
     Storm::Source::SBig::SBigFromBinary(pNewBigInt, pData, nByteCount);
@@ -94,7 +94,7 @@ BigData * __fastcall SHA1_FromBigIntBytes(void * pData, uint32_t nByteCount) {
 }
 
 // 1.14d mac: 002f74ab
-uint32_t __fastcall SHA1_ToBigIntBytes(BigData * pBigNum, uint8_t * pOutBuf, uint32_t nBufSize) {
+uint32_t __fastcall ToBigIntBytes(BigData * pBigNum, uint8_t * pOutBuf, uint32_t nBufSize) {
     uint32_t nWritten;
     Storm::Source::SBig::SBigToBinaryBuffer(pBigNum, pOutBuf, nBufSize, &nWritten);
     if (nWritten < nBufSize) {
@@ -105,7 +105,7 @@ uint32_t __fastcall SHA1_ToBigIntBytes(BigData * pBigNum, uint8_t * pOutBuf, uin
 }
 
 // 1.14d mac: 002f74f9
-int32_t __fastcall SHA1_CompareBigInt(BigData * pBigA, BigData * pBigB) {
+int32_t __fastcall CompareBigInt(BigData * pBigA, BigData * pBigB) {
     int32_t nCmpResult = Storm::Source::SBig::CompareBigBuffersForSha1(pBigA, pBigB);
     return nCmpResult;
 }
@@ -113,7 +113,7 @@ int32_t __fastcall SHA1_CompareBigInt(BigData * pBigA, BigData * pBigB) {
 // Compares pBigInt with the unsigned dwValue: builds a temporary BigData from dwValue (SBigNew + SBigFromUnsigned), returns CompareBigBuffersForSha1(pBigInt, tmp) and frees the temporary.
 // Provenance: 1.14d asm 0052a2f0.
 // 1.14d mac: 002f7502
-int32_t __fastcall SHA1_BigIntCompareValue(BigData * pBigInt, uint32_t dwValue) {
+int32_t __fastcall BigIntCompareValue(BigData * pBigInt, uint32_t dwValue) {
     BigData* pTmpBigInt;
     Storm::Source::SBig::SBigNew(&pTmpBigInt);
     Storm::Source::SBig::SBigFromUnsigned(pTmpBigInt, dwValue);
@@ -125,18 +125,18 @@ int32_t __fastcall SHA1_BigIntCompareValue(BigData * pBigInt, uint32_t dwValue) 
 #if !D2_OS_MAC
 // Thin wrapper: SBigShl(pResult, pBigSrc, nShiftBits). No callers in 1.14d.
 // Provenance: 1.14d asm 0052a330 (single call to SBigShl).
-void __fastcall SHA1_BigIntShl(BigData * pResult, BigData * pBigSrc, uint32_t nShiftBits) {
+void __fastcall BigIntShl(BigData * pResult, BigData * pBigSrc, uint32_t nShiftBits) {
     Storm::Source::SBig::SBigShl(pResult, pBigSrc, nShiftBits);
 }
 #endif
 
 // 1.14d mac: 002f754d
-void __fastcall SHA1_BigIntAdd(BigData * pResult, BigData * pBigA, BigData * pBigB) {
+void __fastcall BigIntAdd(BigData * pResult, BigData * pBigA, BigData * pBigB) {
     Storm::Source::SBig::SBigAdd(pResult, pBigA, pBigB);
 }
 
 #if !D2_OS_MAC
-void __fastcall SHA1_BigIntAddValue(BigData * pResult, BigData * pBigA, uint32_t dwValue) {
+void __fastcall BigIntAddValue(BigData * pResult, BigData * pBigA, uint32_t dwValue) {
     BigData* pTmpBigInt;
     Storm::Source::SBig::SBigNew(&pTmpBigInt);
     Storm::Source::SBig::SBigFromUnsigned(pTmpBigInt, dwValue);
@@ -146,12 +146,12 @@ void __fastcall SHA1_BigIntAddValue(BigData * pResult, BigData * pBigA, uint32_t
 #endif
 
 // 1.14d mac: 002f7556
-void __fastcall SHA1_BigIntSub(BigData * pResult, BigData * pBigIntA, BigData * pBigIntB) {
+void __fastcall BigIntSub(BigData * pResult, BigData * pBigIntA, BigData * pBigIntB) {
     Storm::Source::SBig::SBigSub(pResult, pBigIntA, pBigIntB);
 }
 
 #if !D2_OS_MAC
-void __fastcall SHA1_BigIntSubValue(BigData * pResult, BigData * pBigA, uint32_t dwValue) {
+void __fastcall BigIntSubValue(BigData * pResult, BigData * pBigA, uint32_t dwValue) {
     BigData* pTmpBigInt;
     Storm::Source::SBig::SBigNew(&pTmpBigInt);
     Storm::Source::SBig::SBigFromUnsigned(pTmpBigInt, dwValue);
@@ -161,13 +161,13 @@ void __fastcall SHA1_BigIntSubValue(BigData * pResult, BigData * pBigA, uint32_t
 #endif
 
 #if !D2_OS_MAC
-void __fastcall SHA1_BigIntMul(BigData * pResult, BigData * pBigA, BigData * pBigB) {
+void __fastcall BigIntMul(BigData * pResult, BigData * pBigA, BigData * pBigB) {
     Storm::Source::SBig::SBigMul(pResult, pBigA, pBigB);
 }
 #endif
 
 // 1.14d mac: 002f755f
-void __fastcall SHA1_BigIntMulValue(BigData * pResult, BigData * pBigA, uint32_t dwValue) {
+void __fastcall BigIntMulValue(BigData * pResult, BigData * pBigA, uint32_t dwValue) {
     BigData* pTmpBigInt;
     Storm::Source::SBig::SBigNew(&pTmpBigInt);
     Storm::Source::SBig::SBigFromUnsigned(pTmpBigInt, dwValue);
@@ -177,7 +177,7 @@ void __fastcall SHA1_BigIntMulValue(BigData * pResult, BigData * pBigA, uint32_t
 
 #if !D2_OS_MAC
 // Divides pBigA by the unsigned dwDivisor into pResult (SBigFromUnsigned + SBigDiv at 0052a496); former name SHA1_BigIntSquare kept as a label.
-void __fastcall SHA1_BigIntDivValue(BigData * pResult, BigData * pBigA, uint32_t dwDivisor) {
+void __fastcall BigIntDivValue(BigData * pResult, BigData * pBigA, uint32_t dwDivisor) {
     BigData* pTmpBigInt;
     Storm::Source::SBig::SBigNew(&pTmpBigInt);
     Storm::Source::SBig::SBigFromUnsigned(pTmpBigInt, dwDivisor);
@@ -187,13 +187,13 @@ void __fastcall SHA1_BigIntDivValue(BigData * pResult, BigData * pBigA, uint32_t
 #endif
 
 #if !D2_OS_MAC
-void __fastcall SHA1_BigIntMod(BigData * pResult, BigData * pBigA, BigData * pModulus) {
+void __fastcall BigIntMod(BigData * pResult, BigData * pBigA, BigData * pModulus) {
     Storm::Source::SBig::SBigMod(pResult, pBigA, pModulus);
 }
 #endif
 
 #if !D2_OS_MAC
-uint32_t __fastcall SHA1_BigIntModToInt(BigData * pBigInt, uint32_t dwModulus) {
+uint32_t __fastcall BigIntModToInt(BigData * pBigInt, uint32_t dwModulus) {
     BigData* pModBigInt;
     BigData* pRemBigInt;
     Storm::Source::SBig::SBigNew(&pModBigInt);
@@ -210,19 +210,19 @@ uint32_t __fastcall SHA1_BigIntModToInt(BigData * pBigInt, uint32_t dwModulus) {
 #endif
 
 #if !D2_OS_MAC
-void __fastcall SHA1_BigIntMulMod(BigData * pResult, BigData * pBigA, BigData * pBigB, BigData * pModulus) {
+void __fastcall BigIntMulMod(BigData * pResult, BigData * pBigA, BigData * pBigB, BigData * pModulus) {
     Storm::Source::SBig::SBigMul(pResult, pBigA, pBigB);
     Storm::Source::SBig::SBigMod(pResult, pResult, pModulus);
 }
 #endif
 
 // 1.14d mac: 002f75ab
-void __fastcall SHA1_BigIntPowMod(BigData * pResult, BigData * pBase, BigData * pExponent, BigData * pModulus) {
+void __fastcall BigIntPowMod(BigData * pResult, BigData * pBase, BigData * pExponent, BigData * pModulus) {
     Storm::Source::SBig::SBigPowMod(pResult, pBase, pExponent, pModulus);
 }
 
 #if !D2_OS_MAC
-void __fastcall SHA1_BigIntPowModValue(BigData * pResult, BigData * pBase, uint32_t dwExponent, BigData * pModulus) {
+void __fastcall BigIntPowModValue(BigData * pResult, BigData * pBase, uint32_t dwExponent, BigData * pModulus) {
     BigData* pTmpBigInt;
     Storm::Source::SBig::SBigNew(&pTmpBigInt);
     Storm::Source::SBig::SBigFromUnsigned(pTmpBigInt, dwExponent);
@@ -232,13 +232,13 @@ void __fastcall SHA1_BigIntPowModValue(BigData * pResult, BigData * pBase, uint3
 #endif
 
 #if !D2_OS_MAC
-BOOL __fastcall Unreferenced_0052a5f0(void * pContext) {
+BOOL __fastcall BigIntIsPrime(void * pContext) {
     return Storm::Source::SBig::SBigIsPrime((BigData*)pContext);
 }
 #endif
 
 // 1.14d mac: 002f75b4
-void __fastcall SHA1_BigIntFree(BigData * pBigData) {
+void __fastcall BigIntFree(BigData * pBigData) {
     Storm::Source::SBig::SBigDel(pBigData);
 }
 

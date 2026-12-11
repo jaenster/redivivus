@@ -1951,7 +1951,7 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 006df210	12	12	.rdata	Bnclient	s_BNNews_D2DV_006df210			strlit	use	string	MATCH		-1	0	12	untyped string, 1 code and 1 data uses in the original; 2 of 2 uses agree
 006df21c	12	12	.rdata	Bnclient	s_BNNews_D2XP_006df21c			strlit	use	string	MATCH		-1	0	12	untyped string, 1 code and 0 data uses in the original; 1 of 1 uses agree
 006df228	13	13	.rdata	Bnclient	s___BNNews_cpp_006df228			strlit	use	string	MATCH		-1	0	13	untyped string, 3 code and 0 data uses in the original; 3 of 3 uses agree
-006df238	256	256	.rdata	Bnclient	gaCDKeyCharLookup	?gaCDKeyCharLookup@?1??BNSEND_CalculateCDKeyChecksum@BnSend@Bnclient@@YAXPADPAI@Z@4PAEA	Source/Bnclient/BnSend	data	name	byte[256]	MATCH		-1	0	256	
+006df238	256	256	.rdata	Bnclient	gaCDKeyCharLookup	?gaCDKeyCharLookup@?1??sCalcCDKeyChecksum@BnSend@Bnclient@@YAXPADPAI@Z@4PAEA	Source/Bnclient/BnSend	data	name	byte[256]	MATCH		-1	0	256	
 006df338	17	17	.rdata	Bnclient	s___BnDownload_cpp_006df338			strlit	use	TerminatedCString	MATCH		-1	0	17	untyped string, 22 code and 0 data uses in the original; 22 of 22 uses agree
 006df34c	5	5	.rdata	Bnclient	s__dll_006df34c			strlit	use	TerminatedCString	MATCH		-1	0	5	untyped string, 1 code and 0 data uses in the original; 1 of 1 uses agree
 006df354	28	28	.rdata	Bnclient	s_Failed_to_create_temp_file__006df354			strlit	use	TerminatedCString	MATCH		-1	0	28	untyped string, 1 code and 0 data uses in the original; 1 of 1 uses agree
@@ -2052,7 +2052,7 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 006dfedc	33	33	.rdata	Bnclient	s_INVALID__AuthAccountUpgradeProof_006dfedc			strlit	use	TerminatedCString	MATCH		-1	0	33	untyped string, 1 code and 0 data uses in the original; 1 of 1 uses agree
 006dff00	27	27	.rdata	Bnclient	s_GetSystemDefaultUILanguage_006dff00			strlit	use	TerminatedCString	MATCH		-1	0	27	untyped string, 2 code and 0 data uses in the original; 2 of 2 uses agree
 006dff20	480	480	.rdata	Bnclient	gaNetSidSubstitutionBox	?gaNetSidSubstitutionBox@_net_sid@Bnclient@@3PAEA	Source/globals/Bnclient	data	name	byte[480]	MATCH		-1	0	480	
-006e0100	256	256	.rdata	Bnclient	g_CdKeyCharToDigitTable	?g_CdKeyCharToDigitTable@?1??NET_SID_CLIENT_ExpandCdKeyToBase5@_net_sid@Bnclient@@YIXPADPAE@Z@4PAEA	Source/Bnclient/net_sid	data	name	uint8_t[256]	MATCH		-1	0	256	
+006e0100	256	256	.rdata	Bnclient	g_CdKeyCharToDigitTable	?g_CdKeyCharToDigitTable@?1??ExpandCdKeyToBase5@_net_sid@Bnclient@@YIXPADPAE@Z@4PAEA	Source/Bnclient/net_sid	data	name	uint8_t[256]	MATCH		-1	0	256	
 006e0200	11	0	.rdata	?	s___grid_cpp_006e0200			strlit	none	TerminatedCString	UNPAIRED		-1	0	0	untyped string, 9 code and 0 data uses in the original; 9 uses, none in code or data of ours that pairs
 006e020c	26	26	.rdata	Bnclient	s_vwaxdnirosucflbgt__mpyeh8_006e020c			strlit	use	TerminatedCString	MATCH		-1	0	26	untyped string, 1 code and 0 data uses in the original; 1 of 1 uses agree
 006e0228	10	10	.rdata	Bnclient	s__s__s_clh_006e0228			strlit	use	TerminatedCString	MATCH		-1	0	10	untyped string, 1 code and 0 data uses in the original; 1 of 1 uses agree
@@ -6432,7 +6432,7 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 0070ec1c	4	8	.data	D2Multi	gnCurrentChannelContextId	_gnCurrentChannelContextId	Source/D2Multi/Src/ComCallback	data	name	undefined4	MATCH		-1	0	4	
 0070ec20	96	96	.data	D2Multi	gaComCallbackDispatch	_gaComCallbackDispatch	Source/D2Multi/Src/ComCallback	data	name	pfnComCallback *[24]	MATCH		-1	0	96	
 0070ed00	104	104	.data	D2MCPClient	INCOMING	?INCOMING@?1??HandleIncomingPacket@McpConnect@D2MCPClient@@YIHPADI@Z@4PAP6IH0I@ZA	Source/D2MCPClient/Src/McpConnect	data	name	D2NET_CLIENT_MCPtoCLT *[26]	MATCH		-1	0	104	
-0070ed68	104	104	.data	D2MCPClient	gaMcpSocketCallbackHandlers	?gaMcpSocketCallbackHandlers@?1??MCPCONNECT_SocketCallback_Dispatch@McpConnect@D2MCPClient@@YIHPAEHPAX@Z@4PAP6IHPADI@ZA	Source/D2MCPClient/Src/McpConnect	data	name	D2NET_CLIENT_MCPtoCLT *[26]	MATCH		-1	0	104	
+0070ed68	104	104	.data	D2MCPClient	gaMcpSocketCallbackHandlers	?gaMcpSocketCallbackHandlers@?1??SocketCallbackDispatch@McpConnect@D2MCPClient@@YIHPAEHPAX@Z@4PAP6IHPADI@ZA	Source/D2MCPClient/Src/McpConnect	data	name	D2NET_CLIENT_MCPtoCLT *[26]	MATCH		-1	0	104	
 0070ee0c	4	4	.data	D2Client	gpfnClientAppModeRun	?gpfnClientAppModeRun@?1??AppModeClientInit@ClientModeInGame@D2Client@@YIPAP6IHPAUD2IniConfigStrc@@@ZPAUHINSTANCE__@@@Z@4P6IH0@ZA	Source/D2Client/ClientModeInGame	data	name	fnAppModeRun *	MATCH		-1	0	4	
 0070ee4c	4	4	.data	D2Client	gdwAppMode	?gdwAppMode@ClientModeInGame@D2Client@@3IA	Source/D2Client/ClientModeInGame	data	name	eD2ClientAppMode	MATCH		-1	0	4	
 0070ee50	4	4	.data	D2Client	gpszDiabloIICaption	?gpszDiabloIICaption@@3PADA	Source/D2Client/ClientModeInGame	data	name	char *	MATCH		-1	0	4	
@@ -7008,11 +7008,11 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 0072ff80	4	4	.data	Bnclient	szBnNewsChannelName	_szBnNewsChannelName	Source/Bnclient/BNNews	data	name	char *32	MATCH		-1	0	4	
 0072ff8c	24	24	.data	Bnclient	s_.?AUItem@NewsTable@@_0072ff8c	?s___AUItem_NewsTable___0072ff8c@BnSend@Bnclient@@3PADA	Source/Bnclient/BnSend	data	name-address	char[24]	MATCH		-1	0	24	
 0072ffa8	4	4	.data	Bnclient	g_nRealmLogonResult	_g_nRealmLogonResult	Source/Bnclient/net_sid	data	name	undefined4	MATCH		-1	0	4	
-0072ffb0	376	376	.data	Bnclient	NET_SID_CLIENT_INCOMING	?NET_SID_CLIENT_INCOMING@?1??NET_SID_CLIENT_IncomingPacketHandler@_net_sid@Bnclient@@YIHEPADI@Z@4PAP6IH0I@ZA	Source/Bnclient/net_sid	data	name	D2NET_CLIENT_SIDtoCLT *[94]	MATCH		-1	0	376	
-00730164	4	4	.data	Bnclient	gabSrpGeneratorG	?gabSrpGeneratorG@?1??NET_SID_CLIENT_InitializeSRP@_net_sid@Bnclient@@YGXXZ@4HA	Source/Bnclient/net_sid	data	name	int	MATCH		-1	0	4	
-00730168	4	4	.data	Bnclient	gnSrpGeneratorGLen	?gnSrpGeneratorGLen@?1??NET_SID_CLIENT_InitializeSRP@_net_sid@Bnclient@@YGXXZ@4IA	Source/Bnclient/net_sid	data	name	undefined4	MATCH		-1	0	4	
-0073016c	32	32	.data	Bnclient	gabSrpModulusN	?gabSrpModulusN@?1??NET_SID_CLIENT_InitializeSRP@_net_sid@Bnclient@@YGXXZ@4PAEA	Source/Bnclient/net_sid	data	name	byte[32]	MATCH		-1	0	32	
-0073018c	4	4	.data	Bnclient	gnSrpModulusNLen	?gnSrpModulusNLen@?1??NET_SID_CLIENT_InitializeSRP@_net_sid@Bnclient@@YGXXZ@4IA	Source/Bnclient/net_sid	data	name	undefined4	MATCH		-1	0	4	
+0072ffb0	376	376	.data	Bnclient	NET_SID_CLIENT_INCOMING	?NET_SID_CLIENT_INCOMING@?1??IncomingPacketHandler@_net_sid@Bnclient@@YIHEPADI@Z@4PAP6IH0I@ZA	Source/Bnclient/net_sid	data	name	D2NET_CLIENT_SIDtoCLT *[94]	MATCH		-1	0	376	
+00730164	4	4	.data	Bnclient	gabSrpGeneratorG	?gabSrpGeneratorG@?1??InitSRP@_net_sid@Bnclient@@YGXXZ@4HA	Source/Bnclient/net_sid	data	name	int	MATCH		-1	0	4	
+00730168	4	4	.data	Bnclient	gnSrpGeneratorGLen	?gnSrpGeneratorGLen@?1??InitSRP@_net_sid@Bnclient@@YGXXZ@4IA	Source/Bnclient/net_sid	data	name	undefined4	MATCH		-1	0	4	
+0073016c	32	32	.data	Bnclient	gabSrpModulusN	?gabSrpModulusN@?1??InitSRP@_net_sid@Bnclient@@YGXXZ@4PAEA	Source/Bnclient/net_sid	data	name	byte[32]	MATCH		-1	0	32	
+0073018c	4	4	.data	Bnclient	gnSrpModulusNLen	?gnSrpModulusNLen@?1??InitSRP@_net_sid@Bnclient@@YGXXZ@4IA	Source/Bnclient/net_sid	data	name	undefined4	MATCH		-1	0	4	
 00730190	4	4	.data	Bnclient	g_dwProductId	_g_dwProductId	Source/Bnclient/grid	data	name	undefined4	MATCH		-1	0	4	
 007301d8	512	512	.data	D2Lang	gwStrTableDefaultEncoding	_gwStrTableDefaultEncoding	Source/D2Lang/StrTable/strtable	data	name	ushort[256]	MATCH		-1	0	512	
 007303d8	312	312	.data	D2Lang	gaLanguageTable	_gaLanguageTable	Source/D2Lang/StrTable/strtable	data	name	D2LangTableEntryStrc[13]	MATCH		-1	0	312	
@@ -7024,10 +7024,10 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 00730578	512	512	.data	D2Lang	CharacterLookupTable	?CharacterLookupTable@UNISYS@Unicode@D2Lang@@3PAGA	Source/globals/D2Lang	data	name	WCHAR[256]	MATCH		-1	0	512	
 00730778	512	512	.data	D2Client	gnNpcMenuQuestIdTable	_gnNpcMenuQuestIdTable	Source/D2Client/UI/npcmenu	data	name	short[256]	MATCH		-1	0	512	
 007309b8	112	112	.data	D2Lang	gaUtf8DecodeTable	_gaUtf8DecodeTable	Source/D2Lang/D2LangRoot	data	name	D2Utf8DecodeRowStrc[7]	MATCH		-1	0	112	
-00730adc	4	4	.data	Bnclient	g_pColonSeparator	?g_pColonSeparator@?1??SRP_ComputePasswordHash@SRP@Bnclient@@YIXPAUD2Srp@@HPAXPAD2PAPAUBigData@@@Z@4PADA	Source/Bnclient/SRP/SRP	data	name	char *	MATCH		-1	0	4	
+00730adc	4	4	.data	Bnclient	g_pColonSeparator	?g_pColonSeparator@?1??CalcPasswordHash@SRP@Bnclient@@YIXPAUD2Srp@@HPAXPAD2PAPAUBigData@@@Z@4PADA	Source/Bnclient/SRP/SRP	data	name	char *	MATCH		-1	0	4	
 00730ae0	4	4	.data	D2Net	CLIENT_SocketToServer	?CLIENT_SocketToServer@Client@SRC@D2Net@@3IA	Source/globals/D2Net	data	name	undefined4	MATCH		-1	0	4	
 00730ae8	724	724	.data	D2Net	NET_D2GS_CLIENT_INCOMING_SIZE	?NET_D2GS_CLIENT_INCOMING_SIZE@@3PAHA	Source/D2Net/Src/Server	data	name	int[181]	MATCH		-1	0	724	
-00730dc0	452	452	.data	D2Net	NET_D2GS_CLIENT_OUTGOING_SIZE	?NET_D2GS_CLIENT_OUTGOING_SIZE@?1??NET_D2GS_CLIENT_GetOutgoingPacketSizeFromTableAndVariableSize@Server@Game@D2Net@@YIHPADIPAH@Z@4PAHA	Source/D2Net/Src/Server	data	name	int[113]	MATCH		-1	0	452	
+00730dc0	452	452	.data	D2Net	NET_D2GS_CLIENT_OUTGOING_SIZE	?NET_D2GS_CLIENT_OUTGOING_SIZE@?1??GetOutgoingPacketSizeFromTableAndVariableSize@Server@Game@D2Net@@YIHPADIPAH@Z@4PAHA	Source/D2Net/Src/Server	data	name	int[113]	MATCH		-1	0	452	
 00730ffc	4	4	.data	D2Game	gnClientTimeoutCheckInterval	?gnClientTimeoutCheckInterval@?1??CheckClientTimeouts@Server@GAME@D2Game@@YGXPAUSGAMEDATA@@PAH@Z@4IA	Source/D2Game/Game/Server	data	name	undefined4	MATCH		-1	0	4	
 00731000	2	4	.data	D2Game	QServerNextToken	_QServerNextToken	Source/D2Game/Game/Server	data	name	ushort	MATCH		-1	0	2	
 00731004	4	4	.data	D2Game	GameSeed	?GameSeed@@3IA	Source/D2Game/Game/Server	data	name	undefined4	MATCH		-1	0	4	
@@ -8059,8 +8059,8 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 00799300	4	4	.bss	D2MCPClient	g_pfnMCPGameListCallback	_g_pfnMCPGameListCallback	Source/D2MCPClient/Src/McpConnect	data	name	pfnMCPGameListEntry *	MATCH		-1	0	4	
 00799304	4	4	.bss	D2MCPClient	g_pfnMCPGameListCompleteCallback	_g_pfnMCPGameListCompleteCallback	Source/D2MCPClient/Src/McpConnect	data	name	pfnVoidNoArgCallback *	MATCH		-1	0	4	
 00799308	4	4	.bss	D2MCPClient	g_pfnMCPMessageCallback	_g_pfnMCPMessageCallback	Source/D2MCPClient/Src/McpConnect	data	name	pfnMCPMessage *	MATCH		-1	0	4	
-0079930c	4	4	.bss	D2MCPClient	gnMCPGameListWriteOffset	?gnMCPGameListWriteOffset@?1??NET_MCP_CLIENT_Incoming0x11@McpConnect@D2MCPClient@@YIHPADI@Z@4HA	Source/D2MCPClient/Src/McpConnect	data	name	int	MATCH		-1	0	4	
-00799310	4	4	.bss	D2MCPClient	gnMCPGameListBufferSize	?gnMCPGameListBufferSize@?1??NET_MCP_CLIENT_Incoming0x11@McpConnect@D2MCPClient@@YIHPADI@Z@4HA	Source/D2MCPClient/Src/McpConnect	data	name	uint	MATCH		-1	0	4	
+0079930c	4	4	.bss	D2MCPClient	gnMCPGameListWriteOffset	?gnMCPGameListWriteOffset@?1??ReceiveLadderData@McpConnect@D2MCPClient@@YIHPADI@Z@4HA	Source/D2MCPClient/Src/McpConnect	data	name	int	MATCH		-1	0	4	
+00799310	4	4	.bss	D2MCPClient	gnMCPGameListBufferSize	?gnMCPGameListBufferSize@?1??ReceiveLadderData@McpConnect@D2MCPClient@@YIHPADI@Z@4HA	Source/D2MCPClient/Src/McpConnect	data	name	uint	MATCH		-1	0	4	
 00799318	28680	28680	.bss	D2MCPClient	gMCPGameListBuffer	?gMCPGameListBuffer@@3PAEA	Source/D2MCPClient/Src/McpConnect	data	name	byte[28680]	MATCH		-1	0	28680	
 007a0320	260	260	.bss	D2Client	gszModuleFileName	?gszModuleFileName@?1??fAPPMODE_client_ReturnAppMode@ClientModeInGame@D2Client@@YGHPAUHINSTANCE__@@PAUD2IniConfigStrc@@@Z@4PADA	Source/D2Client/Core/WINMAIN	data	name	char[260]	MATCH		-1	0	260	
 007a0424	20	20	.bss	D2Client	gClientAppModeQueue	_gClientAppModeQueue	Source/D2Client/Core/WINMAIN	data	name	eD2ClientAppMode[5]	MATCH		-1	0	20	
@@ -9337,7 +9337,7 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 00881830	4	4	.bss	D2Hell	gbFaultHandlerListInitialized	_gbFaultHandlerListInitialized	Source/D2Hell/D2HellRoot	data	name	undefined4	MATCH		-1	0	4	
 00881834	4	4	.bss	D2Hell	g_pfnFaultErrorCallback	_g_pfnFaultErrorCallback	Source/D2Hell/D2HellRoot	data	name	pfnFaultError *	MATCH		-1	0	4	
 00881838	36	36	.bss	Bnclient	ActualRealmInfo	?ActualRealmInfo@BnSend@Bnclient@@3UD2BNetGatewayAccessStr@@A	Source/globals/Bnclient	data	name	D2BNetGatewayAccessStr	MATCH		-1	0	36	
-0088185c	4	4	.bss	Bnclient	g_nDebugLoggingFlag	?g_nDebugLoggingFlag@?1??DEBUG_SetLoggingFlag@Debug@Bnclient@@YIXPAUD2IniConfigStrc@@@Z@4PAU4@A	Source/Bnclient/Debug	data	name	D2IniConfigStrc *	MATCH		-1	0	4	
+0088185c	4	4	.bss	Bnclient	g_nDebugLoggingFlag	?g_nDebugLoggingFlag@?1??SetLoggingFlag@Debug@Bnclient@@YIXPAUD2IniConfigStrc@@@Z@4PAU4@A	Source/Bnclient/Debug	data	name	D2IniConfigStrc *	MATCH		-1	0	4	
 00881860	24	24	.bss	Bnclient	lpCriticalSection_00881860	_lpCriticalSection_00881860	Source/Bnclient/Bnet	data	name	_RTL_CRITICAL_SECTION	MATCH		-1	0	24	
 00881878	4	4	.bss	Bnclient	gnBnetLogFileHandle	?gnBnetLogFileHandle@Bnet@Bnclient@@3HA	Source/globals/Bnclient	data	name	int	MATCH		-1	0	4	
 0088187c	4	4	.bss	Bnclient	gbBnetLogInitialized	?gbBnetLogInitialized@Bnet@Bnclient@@3IA	Source/globals/Bnclient	data	name	uint	MATCH		-1	0	4	
@@ -9348,11 +9348,11 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 00881890	4	4	.bss	Bnclient	gbCacheIsOpen	_gbCacheIsOpen	Source/Bnclient/Cache	data	name	undefined4	MATCH		-1	0	4	
 00881894	24	24	.bss	Bnclient	lpCriticalSection_00881894	_lpCriticalSection_00881894	Source/Bnclient/Cache	data	name	_RTL_CRITICAL_SECTION	MATCH		-1	0	24	
 008818ac	8	8	.bss	Bnclient	lpFileTime_008818ac	?lpFileTime_008818ac@@3U_FILETIME@@A	Source/Bnclient/Cache	data	name	FILETIME	MATCH		-1	0	8	
-008818b4	4	4	.bss	Bnclient	gdwCacheLastTickCount	?gdwCacheLastTickCount@?1??CACHE_GetFileTime@Cache@Bnclient@@YAPAU_FILETIME@@I@Z@4IA	Source/Bnclient/Cache	data	name	undefined4	MATCH		-1	0	4	
-008818b8	4	4	.bss	Bnclient	gnCacheLastFileTimeParam	?gnCacheLastFileTimeParam@?1??CACHE_GetFileTime@Cache@Bnclient@@YAPAU_FILETIME@@I@Z@4IA	Source/Bnclient/Cache	data	name	undefined4	MATCH		-1	0	4	
+008818b4	4	4	.bss	Bnclient	gdwCacheLastTickCount	?gdwCacheLastTickCount@?1??sGetFileTime@Cache@Bnclient@@YAPAU_FILETIME@@I@Z@4IA	Source/Bnclient/Cache	data	name	undefined4	MATCH		-1	0	4	
+008818b8	4	4	.bss	Bnclient	gnCacheLastFileTimeParam	?gnCacheLastFileTimeParam@?1??sGetFileTime@Cache@Bnclient@@YAPAU_FILETIME@@I@Z@4IA	Source/Bnclient/Cache	data	name	undefined4	MATCH		-1	0	4	
 008818bc	4	4	.bss	Bnclient	g_nBNetServerToken	_g_nBNetServerToken	Source/Bnclient/BnSend	data	name	undefined4	MATCH		-1	0	4	
 008818c0	4	4	.bss	Bnclient	g_nBNetClientToken	_g_nBNetClientToken	Source/Bnclient/BnSend	data	name	undefined4	MATCH		-1	0	4	
-008818c4	4	4	.bss	Bnclient	gnBNetRealmClientToken	?gnBNetRealmClientToken@?1??NET_SID_CLIENT_Send_0x3E_LogonRealmEx@BnSend@Bnclient@@YIPAXPAD0@Z@4IA	Source/Bnclient/BnSend	data	name	undefined4	MATCH		-1	0	4	
+008818c4	4	4	.bss	Bnclient	gnBNetRealmClientToken	?gnBNetRealmClientToken@?1??SendLogonRealmEx@BnSend@Bnclient@@YIPAXPAD0@Z@4IA	Source/Bnclient/BnSend	data	name	undefined4	MATCH		-1	0	4	
 008818c8	4	4	.bss	Bnclient	g_pBNetChannelListData	_g_pBNetChannelListData	Source/Bnclient/BnSend	data	name	char *	MATCH		-1	0	4	
 008818cc	4	4	.bss	Bnclient	gpRealmQueryData	_gpRealmQueryData	Source/Bnclient/BnSend	data	name	void *	MATCH		-1	0	4	
 008818d0	4	4	.bss	Bnclient	g_pBNetGameListData	?g_pBNetGameListData@@3PAXA	Source/Bnclient/BnSend	data	name	void *	MATCH		-1	0	4	
@@ -9379,7 +9379,7 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 00881c30	16	16	.bss	Bnclient	g_nNewsMaxCacheSize	?g_nNewsMaxCacheSize@@3UD2BnNewsTableStrc@@A	Source/Bnclient/BnSend	data	name	D2BnNewsTableStrc	MATCH		-1	0	16	
 00881c40	4	4	.bss	Bnclient	g_nFirstUnreadNewsIndex	?g_nFirstUnreadNewsIndex@@3IA	Source/Bnclient/BnSend	data	name	undefined4	MATCH		-1	0	4	
 00881c44	4	4	.bss	Bnclient	g_dwNewsTimestamp	?g_dwNewsTimestamp@@3IA	Source/Bnclient/BnSend	data	name	undefined4	MATCH		-1	0	4	
-00881c48	4	4	.bss	Bnclient	gnBNetCDKeyHashSize	?gnBNetCDKeyHashSize@?1??NET_SID_CLIENT_Send_0x42_CDKey3@BnSend@Bnclient@@YGHXZ@4IA	Source/Bnclient/BnSend	data	name	undefined4	MATCH		-1	0	4	
+00881c48	4	4	.bss	Bnclient	gnBNetCDKeyHashSize	?gnBNetCDKeyHashSize@?1??SendCDKey3@BnSend@Bnclient@@YGHXZ@4IA	Source/Bnclient/BnSend	data	name	undefined4	MATCH		-1	0	4	
 00881c50	4	4	.bss	Bnclient	gnNetworkSendState	?gnNetworkSendState@BnDownload@Bnclient@@3IA	Source/globals/Bnclient	data	name	uint	MATCH		-1	0	4	
 00881c54	4	4	.bss	Bnclient	gbBnetDownloadCancelFlag	_gbBnetDownloadCancelFlag	Source/Bnclient/BnDownload	data	name	uint	MATCH		-1	0	4	
 00881c58	260	260	.bss	Bnclient	lpFileName_00881c58	_lpFileName_00881c58	Source/Bnclient/BnDownload	data	name	char[260]	MATCH		-1	0	260	
@@ -9398,11 +9398,11 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 008822a0	4	4	.bss	Bnclient	g_nSIDResponseCount1	_g_nSIDResponseCount1	Source/Bnclient/net_sid	data	name	undefined4	MATCH		-1	0	4	
 008822a4	4	4	.bss	Bnclient	g_nSIDResponseCount2	_g_nSIDResponseCount2	Source/Bnclient/net_sid	data	name	undefined4	MATCH		-1	0	4	
 008822a8	376	376	.bss	Bnclient	g_SIDPacketResponseFlags	_g_SIDPacketResponseFlags	Source/Bnclient/net_sid	data	name	uint32_t[94]	MATCH		-1	0	376	
-00882420	4	4	.bss	Bnclient	gnCDKey3ValidationResult	?gnCDKey3ValidationResult@?1??NET_SID_CLIENT_Incoming_CDKey3@_net_sid@Bnclient@@YIHPADI@Z@4IA	Source/Bnclient/net_sid	data	name	uint	MATCH		-1	0	4	
+00882420	4	4	.bss	Bnclient	gnCDKey3ValidationResult	?gnCDKey3ValidationResult@?1??IncomingCDKey3@_net_sid@Bnclient@@YIHPADI@Z@4IA	Source/Bnclient/net_sid	data	name	uint	MATCH		-1	0	4	
 00882428	256	256	.bss	Bnclient	gszCDKeyInUseByUsername	_gszCDKeyInUseByUsername	Source/Bnclient/net_sid	data	name	char[256]	MATCH		-1	0	256	
 00882528	4	4	.bss	Bnclient	g_bSIDProtocolReady	_g_bSIDProtocolReady	Source/Bnclient/net_sid	data	name	undefined4	MATCH		-1	0	4	
 0088252c	4	4	.bss	Bnclient	g_dwLastAdId	?g_dwLastAdId@@3IA	Source/Bnclient/net_sid	data	name	undefined4	MATCH		-1	0	4	
-00882530	4	4	.bss	Bnclient	g_dwCdKeyClientToken	?g_dwCdKeyClientToken@?1??NET_SID_CLIENT_Send_0x51_AuthCheck@_net_sid@Bnclient@@YGHXZ@4IA	Source/Bnclient/net_sid	data	name	undefined4	MATCH		-1	0	4	
+00882530	4	4	.bss	Bnclient	g_dwCdKeyClientToken	?g_dwCdKeyClientToken@?1??SendAuthCheck@_net_sid@Bnclient@@YGHXZ@4IA	Source/Bnclient/net_sid	data	name	undefined4	MATCH		-1	0	4	
 00882538	4	4	.bss	Bnclient	g_bSIDFlag2	_g_bSIDFlag2	Source/Bnclient/net_sid	data	name	undefined4	MATCH		-1	0	4	
 00882540	256	256	.bss	Bnclient	g_szStoredUsername	_g_szStoredUsername	Source/Bnclient/net_sid	data	name	char[256]	MATCH		-1	0	256	
 00882640	64	64	.bss	Bnclient	g_srpSaltVerifier	_g_srpSaltVerifier	Source/Bnclient/net_sid	data	name	D2SrpSaltVerifierStrc	MATCH		-1	0	64	
@@ -9444,7 +9444,7 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 00882b30	4	4	.bss	D2Net	lpThreadId_00882b30	?lpThreadId_00882b30@Client@SRC@D2Net@@3PAKA	Source/globals/D2Net	data	name	LPDWORD	MATCH		-1	0	4	
 00882b34	4	4	.bss	D2Net	pD2PacketsClientBuffer	_pD2PacketsClientBuffer	Source/D2Net/Src/Client	data	name	D2PacketsClientStrc *	MATCH		-1	0	4	
 00882b38	4	16	.bss	D2Net	name_00882b38	_gClientSockAddr	Source/D2Net/Src/Client	data	datamap	sockaddr *	MATCH		-1	0	4	
-00882b48	400	400	.bss	D2Net	gWSAData	?gWSAData@?1??CLIENT_ServerConnectionThread_lpStartAddress@Client@SRC@D2Net@@YGKPAX@Z@4UWSAData@@A	Source/D2Net/Src/Client	data	name	WSADATA	MATCH		-1	0	400	
+00882b48	400	400	.bss	D2Net	gWSAData	?gWSAData@?1??ServerConnectionThreadLpStartAddress@Client@SRC@D2Net@@YGKPAX@Z@4UWSAData@@A	Source/D2Net/Src/Client	data	name	WSADATA	MATCH		-1	0	400	
 00882cd8	4	4	.bss	D2Net	hClientConnectionThread	?hClientConnectionThread@@3PAXA	Source/D2Net/Src/Client	data	name	HANDLE	MATCH		-1	0	4	
 00882cdc	4	4	.bss	D2Net	pD2PacketClient_from_0xAF	_pD2PacketClient_from_0xAF	Source/D2Net/Src/Client	data	name	D2OnePacketClientStrc *	MATCH		-1	0	4	
 00882ce0	4	4	.bss	D2Net	SERVER_THREAD	?SERVER_THREAD@@3PAXA	Source/D2Net/Src/Client	data	name	HANDLE	MATCH		-1	0	4	

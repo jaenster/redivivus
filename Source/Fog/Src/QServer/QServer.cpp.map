@@ -1506,7 +1506,7 @@
       ]
     },
     {
-      "name": "_NullSubRet8",
+      "name": "Unknown6",
       "address": "006bf600",
       "lines": [
         {
@@ -1516,7 +1516,7 @@
       ],
       "namespace": "Fog::Src::QServer::QServer",
       "calledFunctions": [
-        "_NullSubRet8"
+        "Unknown6"
       ],
       "usedTypes": [
         "D2QServerStrc"
@@ -1673,7 +1673,7 @@
       "namespace": "Fog::Src"
     },
     {
-      "name": "_NullSub",
+      "name": "Unknown7",
       "address": "006bf750",
       "lines": [
         {
@@ -1683,7 +1683,7 @@
       ],
       "namespace": "Fog::Src::QServer::QServer",
       "calledFunctions": [
-        "_NullSub"
+        "Unknown7"
       ],
       "dh": "8357f95d"
     },

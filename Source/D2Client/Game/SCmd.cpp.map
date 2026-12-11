@@ -4111,7 +4111,7 @@
       "calledFunctions": [
         "NET_D2GS_CLIENT_PacketHandle_to0xAF",
         "GetTickCount",
-        "NET_D2GS_CLIENT_GetIncomingPacketSizeFromTableAndVariableSize",
+        "GetIncomingPacketSizeFromTableAndVariableSize",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -4185,7 +4185,7 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "NET_D2GS_CLIENT_GetIncomingPacketSizeFromTableAndVariableSize",
+        "GetIncomingPacketSizeFromTableAndVariableSize",
         "memset"
       ],
       "usedTypes": [

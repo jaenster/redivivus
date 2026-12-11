@@ -27,24 +27,24 @@ addr	class	win_addr	evidence
 0004d230	shared-unpaired	00506a40	FormsFreeD2WinSmack: halt line 0x8c, CloseAndDeleteFile, FormsFreeControl
 0004d278	shared-unpaired	00506a80	SetKeepTempFile: sets the keep flag
 0004f947	shared-unpaired	004fd820	Wrapper calling FormsFreeControl; win FormsFreeD2WinTimer (004fd820) same single call
-00051ce8	shared-unpaired	00521220	NET_SID_CLIENT_Incoming_AuthInfo: same string-count check inlined (null count of the tail)
-00054809	shared-unpaired	0051e5f0	recv loop until nLen bytes, 0 on error or close; win NET_RecvExact (0051e5f0) same loop
+00051ce8	shared-unpaired	00521220	IncomingAuthInfo: same string-count check inlined (null count of the tail)
+00054809	shared-unpaired	0051e5f0	recv loop until nLen bytes, 0 on error or close; win sReceiveExact (0051e5f0) same loop
 00054860	compiler		Static initialiser: CRITSECT_Init plus __cxa_atexit registration of CRITSECT_Destroy
-000557ec	shared-unpaired	005201e0	BNMESSQUEUE_Initialize: clears queue ptrs + conn state + InitializeCriticalSection
-00055829	shared-unpaired	00520200	BNMESSQUEUE_Shutdown: DeleteCriticalSection
-00058b50	compiler		Static initialiser: SRP_GlobalInit plus __cxa_atexit registration
+000557ec	shared-unpaired	005201e0	BNMessQueueInit: clears queue ptrs + conn state + InitializeCriticalSection
+00055829	shared-unpaired	00520200	BNMessQueueShutdown: DeleteCriticalSection
+00058b50	compiler		Static initialiser: GlobalInit plus __cxa_atexit registration
 0005aa90	compiler		Static initialiser: CRITSECT_Init plus __cxa_atexit registration
 0005ac81	compiler		Function-local static: __cxa_guard_acquire/release and __cxa_atexit destructor
-0005ad31	shared-unpaired	00518c00	Init queue then returns &sgBNetClientCallbacks; win BNCLIENT_GetCallbacks (00518c00) same getter
-0005ad4d	shared-unpaired	00520200	same-name Windows function 00520200 (BNMESSQUEUE_Shutdown); was: Wrapper calling DeleteCritSect; no verified win twin
+0005ad31	shared-unpaired	00518c00	Init queue then returns &sgBNetClientCallbacks; win GetCallbacks (00518c00) same getter
+0005ad4d	shared-unpaired	00520200	same-name Windows function 00520200 (BNMessQueueShutdown); was: Wrapper calling DeleteCritSect; no verified win twin
 0005ad60	compiler		Static initialiser: CRITSECT_Init plus __cxa_atexit registration
-0005b525	shared-unpaired	005242f0	Extended Euclid mod 0x10001 inverse; win NET_SID_CLIENT_IDEAMultInverse (005242f0) same algorithm
-0005b5ec	shared-unpaired	005243e0	Builds IDEA decrypt schedule via MulInverse and negation; win NET_SID_CLIENT_IDEAInvertKey same
-0005c2ca	shared-unpaired	0051dbf0	win NET_SID_CLIENT_Send_0x46_NewsInfo stores the callbacks, frees the table, loads the cached news, notifies and sends SID 0x46 with the timestamp
-0005c580	shared-unpaired	0051d510	Done callback then per-entry callbacks for unread news; win BNNEWS_InvokeCallbacks (0051d510) same
-0005c676	shared-unpaired	0051d860	SID 0x46 news parser: MOTD id 0 callback, sorted insert, cache save, callbacks; win NET_SID_CLIENT_Incoming0x46 same
-0005ca08	shared-unpaired	0051d590	BNNEWS_DestroyNewsTable: frees pEntries (atexit form of the same destructor)
-0005ca4a	shared-unpaired	0051d6d0	BNNEWS_EnsureCapacityWithGrowth: same reserve/round-up logic, RoundToPowerOfTwo+RoundUpToMultiple inlined
+0005b525	shared-unpaired	005242f0	Extended Euclid mod 0x10001 inverse; win IDEAMultInverse (005242f0) same algorithm
+0005b5ec	shared-unpaired	005243e0	Builds IDEA decrypt schedule via MulInverse and negation; win IDEAInvertKey same
+0005c2ca	shared-unpaired	0051dbf0	win SendNewsInfo stores the callbacks, frees the table, loads the cached news, notifies and sends SID 0x46 with the timestamp
+0005c580	shared-unpaired	0051d510	Done callback then per-entry callbacks for unread news; win BNNewsInvokeCallbacks (0051d510) same
+0005c676	shared-unpaired	0051d860	SID 0x46 news parser: MOTD id 0 callback, sorted insert, cache save, callbacks; win ReceiveNewsInfo same
+0005ca08	shared-unpaired	0051d590	BNNewsFreeNewsTable: frees pEntries (atexit form of the same destructor)
+0005ca4a	shared-unpaired	0051d6d0	BNNewsEnsureCapacityWithGrowth: same reserve/round-up logic, RoundToPowerOfTwo+RoundUpToMultiple inlined
 0005caba	shared-unpaired	004216e0	Same SMemReAlloc-with-alloc/copy/free fallback as win TSFixedArrayUiReallocData (004216e0); here element size 0x408
 0005cbb0	compiler		Static initialiser zeroing news array globals and __cxa_atexit registration
 0005d12d	shared-unpaired	0044b400	AppModeClientInit: IGNORELIST_Initialize + ServerInit_nullsub, stores module, returns app-mode table
@@ -656,7 +656,7 @@ addr	class	win_addr	evidence
 002b8570	shared-unpaired	005262a0	win Utf8GetStringLength: same table driven UTF-8 decoder count
 002b9950	compiler		returns 0, no body; placeholder stub
 002b9add	shared-unpaired	00525350	Win FormatNumber at 00525350 has the same name and args (dest, number, max length); win body 319 bytes vs Mac 365
-002ba4fc	shared-unpaired	0043b7a0	same-name Windows function 0043b7a0 (LAUNCHER_InitNetworkLobbyQueue); was: Mac body, no Windows twin per decompile; inits gpBNetCallbacks via Bnclient::BNCLIENT_GetCallbacks
+002ba4fc	shared-unpaired	0043b7a0	same-name Windows function 0043b7a0 (LAUNCHER_InitNetworkLobbyQueue); was: Mac body, no Windows twin per decompile; inits gpBNetCallbacks via Bnclient::GetCallbacks
 002ba568	shared-unpaired	0043b810	LAUNCHER_SetBusyFlag: sets the busy flag (passed by UIMENU_ConnectinToBattleNetWitProgressDots)
 002ba5e9	shared-unpaired	0043b890	same BNet pump body (pfnWaitForLogonResponse, IsSocketConnected, MAINMENU_GetGlobalValue2); win LAUNCHER_PollBNConnectionPump
 002ba636	shared-unpaired	0043b8e0	pfnWaitForCreateAccountResponse + pfnDisconnect, same flow; win LAUNCHER_HandleBnetConnect_1 identical shape
@@ -670,7 +670,7 @@ addr	class	win_addr	evidence
 002c1420	compiler	006ca940	StaticInit_pBetaRealmNames: clears the 0xe00-byte table (static initialiser table entry)
 002c1447	shared-unpaired	0042e590	AppModeLauncherInit: stores the module handle, returns the app mode table
 002c1461	compiler		empty void body
-002c4107	shared-unpaired	00432fe0	same MCP pump: NET_MCP_CLIENT_ReadAndParsePacket, MCPSTATE_GetCharLogonSuccess, HasPeerName; win MAINMENU_PollMCPCharLogonPump
+002c4107	shared-unpaired	00432fe0	same MCP pump: ReadAndParsePacket, MCPStateGetCharLogonSuccess, HasPeerName; win MAINMENU_PollMCPCharLogonPump
 002c56cd	shared-unpaired	0042fde0	win MAINMENU_ValidateCharNameChar rejects the same character set
 002c5747	shared-unpaired	00433be0	win EDITBOX_Cb_MAINMENU_ValidatePasswordChangeForm calls MAINMENU_ValidatePasswordChangeForm, returns 1
 002c7bf7	shared-unpaired	00430b00	same-name Windows function 00430b00 (MAINMENU_CompareRealmNames); was: strcmp of realm-name fields of two list entries; no verified win twin
@@ -683,14 +683,14 @@ addr	class	win_addr	evidence
 002cb34c	shared-unpaired	0042fce0	MAINMENU_CheckFileExists: SFileOpenFileEx probe used by MAINMENU_GetLocalizedFilePath
 002cb38e	shared-unpaired	0042e630	Unreferenced_0042e630: *pChar < 0x80 && isalpha
 002cbd10	compiler	006ca980	StaticInit_gbChatLobbyInitialize (with 006ca960): SStrHash of Game Time and Header at start-up
-002cc749	shared-unpaired	0044ab80	MCP_INCOMING_SetD2GSJoinResultAndSignal: sets the join result and signals the event
+002cc749	shared-unpaired	0044ab80	IncomingSetD2GSJoinResultAndSignal: sets the join result and signals the event
 002ccb4e	shared-unpaired	00449bc0	GetD2GSConnectIp: returns the address of a global block
 002ccb5f	shared-unpaired	00449bd0	GetD2GSRequestId: returns a 16-bit global
-002ccbcc	shared-unpaired	00449c30	same-name Windows function 00449c30 (MCPSTATE_GetCharLogonSuccess); was: returns g_bMCPCharLogonSuccess; accessor, no verified win twin
-002ccca9	shared-unpaired	00449d50	MCPCONNECT_GetCharSelectBuffer: returns the address of the 0x18c-byte block
-002cccba	shared-unpaired	00449d60	MCPCONNECT_ClearCharSelectBuffer: zeroes the 0x18c-byte block
-002ccd1d	shared-unpaired	00449de0	MCPCONNECT_GetD2GSGameHash: returns a 32-bit global
-002ccfd4	shared-unpaired	0044a1d0	NET_MCP_CLIENT_Send_0x01_StartUp: builds MCP packet 0x01 and sends it
+002ccbcc	shared-unpaired	00449c30	same-name Windows function 00449c30 (MCPStateGetCharLogonSuccess); was: returns g_bMCPCharLogonSuccess; accessor, no verified win twin
+002ccca9	shared-unpaired	00449d50	GetCharSelectBuffer: returns the address of the 0x18c-byte block
+002cccba	shared-unpaired	00449d60	ClearCharSelectBuffer: zeroes the 0x18c-byte block
+002ccd1d	shared-unpaired	00449de0	GetD2GSGameHash: returns a 32-bit global
+002ccfd4	shared-unpaired	0044a1d0	SendStartUp: builds MCP packet 0x01 and sends it
 002cfbd1	shared-unpaired	0043e570	win CHATDLG_EnqueueClearMessage queues the clear node
 002d098a	shared-unpaired	0043dbf0	OOG_PollMCPCharLogonPump: Mac tests bit 0 of the restore result where Windows tests the whole value (Mac block in the shared function)
 002d1dc6	shared-unpaired	0043e4c0	same-name Windows function 0043e4c0 (CHATDLG_DisplayTimestampedMessage); was: FileTime to local date via MAC_ConvertTextToUnicode and GetDateFormat; Mac text conversion; no verified win twin
@@ -715,8 +715,8 @@ addr	class	win_addr	evidence
 002d9db3	shared-unpaired	004456c0	EDITBOX_Cb_..._ForLevelRestriction: calls OOGUTIL_RefreshGameList, returns 1
 002dca5f	shared-unpaired	00449890	COMCALLBACK_RemoveUserFromList (the CD-key pair to hex writer called by COMCALLBACK_DetectCDKeyInMessage)
 002dcaeb	shared-unpaired	00449920	COMCALLBACK_DetectCDKeyInMessage inlines the toupper and xor of the key digit
-002de00a	shared-unpaired	0052b250	NET_SetPlayersCount: forwards to the QServer per-IP connection limit setter (SetPerIpConnectionLimit 006be4a0)
-002de030	shared-unpaired	0052b280	NET_HACK_SetUseQServerHack: forwards to QServer SetHackMode
+002de00a	shared-unpaired	0052b250	SetPlayersCount: forwards to the QServer per-IP connection limit setter (SetPerIpConnectionLimit 006be4a0)
+002de030	shared-unpaired	0052b280	SetUseQServerHack: forwards to QServer SetHackMode
 002e76d5	shared-unpaired	00513b90	Windows GetSoundQualityFlag exists at 00513b90 under the same name; 20-byte getter
 002e76e9	mac-only		returns DAT_00552e05 ^ 1; accessor, no verified win twin
 002e8f8c	shared-unpaired	00515890	Windows SetPan at 00515890 (named in pairer neighbours); dB pan conversion then buffer SetPan
@@ -762,7 +762,7 @@ addr	class	win_addr	evidence
 002f4400	shared-unpaired	006be700	win SweepExpiredHackEntries is the hacklist timer sweep
 002f471c	shared-unpaired	006bf660	win MatchesGameTokenFilter walks the same (addr, mask index) list against the mask table; Mac layout shifts the offsets by the pthread mutex size
 002f47d4	shared-unpaired	006be9f0	win IsPerIpLimitReached is the per-address connection count test
-002f5529	shared-unpaired	006bf4e0	QServer::SetHackMode: stores the flag at +0xc20 (its D2Net caller 0052b280 NET_HACK_SetUseQServerHack matches the Mac 002de030 caller)
+002f5529	shared-unpaired	006bf4e0	QServer::SetHackMode: stores the flag at +0xc20 (its D2Net caller 0052b280 SetUseQServerHack matches the Mac 002de030 caller)
 002f553b	shared-unpaired	006bf660	MatchesGameTokenFilter: address masked by the entry's mask table index equals the expected token
 002f557e	compiler		empty void body stub
 002f5f73	shared-unpaired	006c3410	SendToClientOnline (QServer98.cpp): send() on the client socket; Mac uses the BSD send

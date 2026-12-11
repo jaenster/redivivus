@@ -145,7 +145,7 @@ byte-identical to `libcmt.lib` / `libcpmt.lib`: `/MT`.
   plain compile cannot ([flags.md](flags.md), "/GL (LTCG) for Fog/Debug").
   The `Bnclient` tree has 12 translation units,
   a suggestive coincidence, but nothing more yet: its functions taking
-  arguments in registers (`CACHE_HashString` at 00518fa0: `mov ebx, eax`) do
+  arguments in registers (`Hash` at 00518fa0: `mov ebx, eax`) do
   not single it out, because VC8 gives a `static` function a custom register
   convention within one translation unit without `/GL` too (seen compiling a
   test unit: a static helper received its pointer in EAX).

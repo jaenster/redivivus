@@ -4,7 +4,7 @@
   "file": "Source/Bnclient/Bnet.cpp",
   "functions": [
     {
-      "name": "BNET_LogIndent",
+      "name": "LogIndent",
       "address": "00518c70",
       "lines": [
         {
@@ -14,11 +14,11 @@
       ],
       "namespace": "Bnclient::Bnet",
       "calledFunctions": [
-        "BNET_LogIndent",
+        "LogIndent",
         "SLogCreate",
         "atexit",
         "SLogClose",
-        "BNCLIENT_GetBnetLogFilestream",
+        "GetBnetLogFilestream",
         "SLogSetIndent"
       ],
       "usedTypes": [
@@ -38,7 +38,7 @@
       ]
     },
     {
-      "name": "BnetLog_WriteLine",
+      "name": "WriteLine",
       "address": "00518d40",
       "lines": [
         {
@@ -48,7 +48,7 @@
       ],
       "namespace": "Bnclient::Bnet",
       "calledFunctions": [
-        "BnetLog_WriteLine",
+        "WriteLine",
         "_vsnprintf",
         "SLogCreate",
         "atexit",
@@ -58,7 +58,7 @@
       "dh": "180665ca"
     },
     {
-      "name": "StaticInit_6cae80",
+      "name": "StaticInitBnetLogCriticalSection",
       "address": "006cae80",
       "lines": [
         {
@@ -68,13 +68,13 @@
       ],
       "namespace": "Bnclient::Bnet",
       "calledFunctions": [
-        "StaticInit_6cae80",
+        "StaticInitBnetLogCriticalSection",
         "atexit"
       ],
       "dh": "a330d764"
     },
     {
-      "name": "StaticFini_CriticalSection_00881860",
+      "name": "StaticFiniBnetLogCriticalSection",
       "address": "006cb420",
       "lines": [
         {
@@ -84,12 +84,12 @@
       ],
       "namespace": "Bnclient::Bnet",
       "calledFunctions": [
-        "StaticFini_CriticalSection_00881860"
+        "StaticFiniBnetLogCriticalSection"
       ],
       "dh": "cfd3a967"
     },
     {
-      "name": "StaticFini_gnBnetLogFileHandle",
+      "name": "StaticFiniGnBnetLogFileHandle",
       "address": "006cb430",
       "lines": [
         {
@@ -99,7 +99,7 @@
       ],
       "namespace": "Bnclient::Bnet",
       "calledFunctions": [
-        "StaticFini_gnBnetLogFileHandle",
+        "StaticFiniGnBnetLogFileHandle",
         "SLogClose"
       ],
       "dh": "5c68dec0"

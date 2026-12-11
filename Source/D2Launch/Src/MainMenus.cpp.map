@@ -2719,7 +2719,7 @@
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
         "MAINMENU_HandleNetworkPacket",
-        "NET_D2GS_CLIENT_ExtractPacketSize_from0xAE",
+        "ExtractPacketSizeFrom0xAE",
         "ClearMessageLoopFlag"
       ],
       "dh": "6e87acfa",
@@ -3223,7 +3223,7 @@
         "FreeMCP",
         "FORMS_DestroyList",
         "SStrCopy",
-        "MCPCONNECT_CreateThread",
+        "MCPConnectCreateThread",
         "MessagePump",
         "MAINMENU_PollMCPThreadStatus"
       ],
@@ -3349,10 +3349,10 @@
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
         "MAINMENU_PollMCPConnectionPump",
-        "NET_MCP_CLIENT_ReadAndParsePacket",
-        "MCPSTATE_GetConnectionEstablished",
+        "ReadAndParsePacket",
+        "MCPStateGetConnectionEstablished",
         "HasPeerName",
-        "MCPSTATE_SetConnectionEstablished",
+        "MCPStateSetConnectionEstablished",
         "ClearMessageLoopFlag"
       ],
       "usedTypes": [
@@ -3378,10 +3378,10 @@
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
         "MAINMENU_PollMCPCharLogonPump",
-        "NET_MCP_CLIENT_ReadAndParsePacket",
-        "MCPSTATE_GetCharLogonSuccess",
+        "ReadAndParsePacket",
+        "MCPStateGetCharLogonSuccess",
         "HasPeerName",
-        "MCPSTATE_SetCharLogonSuccess",
+        "MCPStateSetCharLogonSuccess",
         "ClearMessageLoopFlag"
       ],
       "usedTypes": [
@@ -3407,10 +3407,10 @@
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
         "MAINMENU_PollMCPJoinGamePump",
-        "NET_MCP_CLIENT_ReadAndParsePacket",
-        "MCPSTATE_GetJoinGameSuccess",
+        "ReadAndParsePacket",
+        "MCPStateGetJoinGameSuccess",
         "HasPeerName",
-        "MCPSTATE_SetJoinGameSuccess",
+        "MCPStateSetJoinGameSuccess",
         "ClearMessageLoopFlag"
       ],
       "usedTypes": [
@@ -3436,10 +3436,10 @@
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
         "MAINMENU_PollMCPCreateGamePump",
-        "NET_MCP_CLIENT_ReadAndParsePacket",
-        "MCPSTATE_GetCreateGameSuccess",
+        "ReadAndParsePacket",
+        "MCPStateGetCreateGameSuccess",
         "HasPeerName",
-        "MCPSTATE_SetCreateGameSuccess",
+        "MCPStateSetCreateGameSuccess",
         "ClearMessageLoopFlag"
       ],
       "usedTypes": [
@@ -4450,8 +4450,8 @@
         "SetTextFromAnsi",
         "UIMENU_PleaseWaitWithCancelButton",
         "MessagePump",
-        "NET_D2GS_ConnectToServer",
-        "NET_CLIENT_ShutdownConnection",
+        "ConnectToServer",
+        "ShutdownConnection",
         "FORMS_DestroyList",
         "GetLocaleString",
         "MAINMENU_ShowPopupDialog",
@@ -4487,7 +4487,7 @@
         "MAINMENU_ConnectToRealm",
         "FreeMCP",
         "UIMENU_PleaseWaitWithCancelButton",
-        "NET_MCP_CLIENT_Send_0x0A_CharDelete",
+        "SendCharDelete",
         "MessagePump"
       ],
       "usedTypes": [
@@ -4524,7 +4524,7 @@
         "MAINMENU_ConnectToRealm",
         "FreeMCP",
         "UIMENU_PleaseWaitWithCancelButton",
-        "NET_MCP_CLIENT_Send_0x18_CharUpgrade",
+        "SendCharUpgrade",
         "MessagePump",
         "GetD2GSJoinResult"
       ],
@@ -4564,7 +4564,7 @@
         "EnterEmailMessagePumper",
         "MAINMENU_ConnectToRealm",
         "GetD2GSJoinResult",
-        "thunk_NET_MCP_CLIENT_Send_0x07_CharLogon",
+        "SendCharLogonThunk",
         "UIMENU_PleaseWaitWithCancelButton",
         "MessagePump",
         "HasPeerName",
@@ -5180,7 +5180,7 @@
         "HasPeerName",
         "SMemCopy",
         "SMemZero",
-        "MCPCONNECT_SendCharCreate",
+        "SendCharCreate",
         "UIMENU_PleaseWaitWithCancelButton",
         "MessagePump",
         "FORMS_DestroyList",

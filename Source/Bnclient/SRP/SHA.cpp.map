@@ -28,7 +28,7 @@
       ]
     },
     {
-      "name": "SHA1_HashWideString",
+      "name": "HashWideString",
       "address": "0052a120",
       "lines": [
         {
@@ -38,7 +38,7 @@
       ],
       "namespace": "Bnclient::SHA",
       "calledFunctions": [
-        "SHA1_HashWideString",
+        "HashWideString",
         "SMemAlloc",
         "SHA1Init",
         "SHA1Update",
@@ -69,7 +69,7 @@
       ]
     },
     {
-      "name": "SHA1_BigIntFromUnsigned",
+      "name": "BigIntFromUnsigned",
       "address": "0052a240",
       "lines": [
         {
@@ -79,7 +79,7 @@
       ],
       "namespace": "Bnclient::SHA",
       "calledFunctions": [
-        "SHA1_BigIntFromUnsigned",
+        "BigIntFromUnsigned",
         "SBigNew",
         "SBigFromUnsigned"
       ],
@@ -96,7 +96,7 @@
       ]
     },
     {
-      "name": "SHA1_FromBigIntBytes",
+      "name": "FromBigIntBytes",
       "address": "0052a270",
       "lines": [
         {
@@ -106,7 +106,7 @@
       ],
       "namespace": "Bnclient::SHA",
       "calledFunctions": [
-        "SHA1_FromBigIntBytes",
+        "FromBigIntBytes",
         "SBigNew",
         "SBigFromBinary"
       ],
@@ -127,7 +127,7 @@
       ]
     },
     {
-      "name": "SHA1_ToBigIntBytes",
+      "name": "ToBigIntBytes",
       "address": "0052a2a0",
       "lines": [
         {
@@ -137,7 +137,7 @@
       ],
       "namespace": "Bnclient::SHA",
       "calledFunctions": [
-        "SHA1_ToBigIntBytes",
+        "ToBigIntBytes",
         "SBigToBinaryBuffer",
         "SMemZero"
       ],
@@ -163,7 +163,7 @@
       ]
     },
     {
-      "name": "SHA1_CompareBigInt",
+      "name": "CompareBigInt",
       "address": "0052a2e0",
       "lines": [
         {
@@ -173,7 +173,7 @@
       ],
       "namespace": "Bnclient::SHA",
       "calledFunctions": [
-        "SHA1_CompareBigInt",
+        "CompareBigInt",
         "CompareBigBuffersForSha1"
       ],
       "usedTypes": [
@@ -193,7 +193,7 @@
       ]
     },
     {
-      "name": "SHA1_BigIntCompareValue",
+      "name": "BigIntCompareValue",
       "address": "0052a2f0",
       "lines": [
         {
@@ -204,7 +204,7 @@
       "namespace": "Bnclient::SHA",
       "calledFunctions": [
         "CompareBigBuffersForSha1",
-        "SHA1_BigIntCompareValue",
+        "BigIntCompareValue",
         "SBigNew",
         "SBigFromUnsigned",
         "SBigDel"
@@ -227,7 +227,7 @@
       ]
     },
     {
-      "name": "SHA1_BigIntShl",
+      "name": "BigIntShl",
       "address": "0052a330",
       "lines": [
         {
@@ -238,7 +238,7 @@
       "namespace": "Bnclient::SHA",
       "calledFunctions": [
         "SBigShl",
-        "SHA1_BigIntShl"
+        "BigIntShl"
       ],
       "usedTypes": [
         "BigData",
@@ -261,7 +261,7 @@
       ]
     },
     {
-      "name": "SHA1_BigIntAdd",
+      "name": "BigIntAdd",
       "address": "0052a350",
       "lines": [
         {
@@ -271,7 +271,7 @@
       ],
       "namespace": "Bnclient::SHA",
       "calledFunctions": [
-        "SHA1_BigIntAdd",
+        "BigIntAdd",
         "SBigAdd"
       ],
       "usedTypes": [
@@ -294,7 +294,7 @@
       ]
     },
     {
-      "name": "SHA1_BigIntAddValue",
+      "name": "BigIntAddValue",
       "address": "0052a370",
       "lines": [
         {
@@ -304,7 +304,7 @@
       ],
       "namespace": "Bnclient::SHA",
       "calledFunctions": [
-        "SHA1_BigIntAddValue",
+        "BigIntAddValue",
         "SBigNew",
         "SBigFromUnsigned",
         "SBigAdd",
@@ -331,7 +331,7 @@
       ]
     },
     {
-      "name": "SHA1_BigIntSub",
+      "name": "BigIntSub",
       "address": "0052a3b0",
       "lines": [
         {
@@ -341,7 +341,7 @@
       ],
       "namespace": "Bnclient::SHA",
       "calledFunctions": [
-        "SHA1_BigIntSub",
+        "BigIntSub",
         "SBigSub"
       ],
       "usedTypes": [
@@ -364,7 +364,7 @@
       ]
     },
     {
-      "name": "SHA1_BigIntSubValue",
+      "name": "BigIntSubValue",
       "address": "0052a3d0",
       "lines": [
         {
@@ -374,7 +374,7 @@
       ],
       "namespace": "Bnclient::SHA",
       "calledFunctions": [
-        "SHA1_BigIntSubValue",
+        "BigIntSubValue",
         "SBigNew",
         "SBigFromUnsigned",
         "SBigSub",
@@ -401,7 +401,7 @@
       ]
     },
     {
-      "name": "SHA1_BigIntMul",
+      "name": "BigIntMul",
       "address": "0052a410",
       "lines": [
         {
@@ -411,7 +411,7 @@
       ],
       "namespace": "Bnclient::SHA",
       "calledFunctions": [
-        "SHA1_BigIntMul",
+        "BigIntMul",
         "SBigMul"
       ],
       "usedTypes": [
@@ -434,7 +434,7 @@
       ]
     },
     {
-      "name": "SHA1_BigIntMulValue",
+      "name": "BigIntMulValue",
       "address": "0052a430",
       "lines": [
         {
@@ -444,7 +444,7 @@
       ],
       "namespace": "Bnclient::SHA",
       "calledFunctions": [
-        "SHA1_BigIntMulValue",
+        "BigIntMulValue",
         "SBigNew",
         "SBigFromUnsigned",
         "SBigMul",
@@ -471,7 +471,7 @@
       ]
     },
     {
-      "name": "SHA1_BigIntDivValue",
+      "name": "BigIntDivValue",
       "address": "0052a470",
       "lines": [
         {
@@ -481,7 +481,7 @@
       ],
       "namespace": "Bnclient::SHA",
       "calledFunctions": [
-        "SHA1_BigIntDivValue",
+        "BigIntDivValue",
         "SBigNew",
         "SBigFromUnsigned",
         "SBigDiv",
@@ -508,7 +508,7 @@
       ]
     },
     {
-      "name": "SHA1_BigIntMod",
+      "name": "BigIntMod",
       "address": "0052a4b0",
       "lines": [
         {
@@ -518,7 +518,7 @@
       ],
       "namespace": "Bnclient::SHA",
       "calledFunctions": [
-        "SHA1_BigIntMod",
+        "BigIntMod",
         "SBigMod"
       ],
       "usedTypes": [
@@ -541,7 +541,7 @@
       ]
     },
     {
-      "name": "SHA1_BigIntModToInt",
+      "name": "BigIntModToInt",
       "address": "0052a4d0",
       "lines": [
         {
@@ -551,7 +551,7 @@
       ],
       "namespace": "Bnclient::SHA",
       "calledFunctions": [
-        "SHA1_BigIntModToInt",
+        "BigIntModToInt",
         "SBigNew",
         "SBigFromUnsigned",
         "SBigMod",
@@ -575,7 +575,7 @@
       ]
     },
     {
-      "name": "SHA1_BigIntMulMod",
+      "name": "BigIntMulMod",
       "address": "0052a560",
       "lines": [
         {
@@ -585,7 +585,7 @@
       ],
       "namespace": "Bnclient::SHA",
       "calledFunctions": [
-        "SHA1_BigIntMulMod",
+        "BigIntMulMod",
         "SBigMul",
         "SBigMod"
       ],
@@ -613,7 +613,7 @@
       ]
     },
     {
-      "name": "SHA1_BigIntPowMod",
+      "name": "BigIntPowMod",
       "address": "0052a590",
       "lines": [
         {
@@ -623,7 +623,7 @@
       ],
       "namespace": "Bnclient::SHA",
       "calledFunctions": [
-        "SHA1_BigIntPowMod",
+        "BigIntPowMod",
         "SBigPowMod"
       ],
       "usedTypes": [
@@ -650,7 +650,7 @@
       ]
     },
     {
-      "name": "SHA1_BigIntPowModValue",
+      "name": "BigIntPowModValue",
       "address": "0052a5b0",
       "lines": [
         {
@@ -660,7 +660,7 @@
       ],
       "namespace": "Bnclient::SHA",
       "calledFunctions": [
-        "SHA1_BigIntPowModValue",
+        "BigIntPowModValue",
         "SBigNew",
         "SBigFromUnsigned",
         "SBigPowMod",
@@ -691,7 +691,7 @@
       ]
     },
     {
-      "name": "Unreferenced_0052a5f0",
+      "name": "BigIntIsPrime",
       "address": "0052a5f0",
       "lines": [
         {
@@ -701,7 +701,7 @@
       ],
       "namespace": "Bnclient::SHA",
       "calledFunctions": [
-        "Unreferenced_0052a5f0",
+        "BigIntIsPrime",
         "SBigIsPrime"
       ],
       "dh": "47454a64",
@@ -713,7 +713,7 @@
       ]
     },
     {
-      "name": "SHA1_BigIntFree",
+      "name": "BigIntFree",
       "address": "0052a600",
       "lines": [
         {
@@ -723,7 +723,7 @@
       ],
       "namespace": "Bnclient::SHA",
       "calledFunctions": [
-        "SHA1_BigIntFree",
+        "BigIntFree",
         "SBigDel"
       ],
       "usedTypes": [

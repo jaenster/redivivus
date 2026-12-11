@@ -216,7 +216,7 @@
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
         "OOGMENU_RequestGameInfo",
-        "NET_MCP_CLIENT_Send_0x06_GameInfo"
+        "SendGameInfo"
       ],
       "dh": "5963d1d7"
     },
@@ -686,8 +686,8 @@
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
         "OOG_PollMCPJoinD2GSPump",
-        "NET_MCP_CLIENT_ReadAndParsePacket",
-        "getIsMPCJoinSuccesfull",
+        "ReadAndParsePacket",
+        "GetIsMPCJoinSuccesfull",
         "GetD2GSGameToken",
         "GetD2GSJoinResult",
         "ClearMessageLoopFlag"
@@ -1171,7 +1171,7 @@
       "calledFunctions": [
         "OOGUTIL_RequestGameListFromServer",
         "OOGMENU_RequestGameList",
-        "NET_MCP_CLIENT_Send_0x05_GameList"
+        "SendGameList"
       ],
       "usedTypes": [
         "uint16_t"
@@ -1332,7 +1332,7 @@
         "GetLocaleString",
         "SetTextW",
         "SetTextFromAnsi",
-        "MCPSTATE_GetJoinTimestamp",
+        "MCPStateGetJoinTimestamp",
         "sprintf",
         "toUnicode",
         "strcpy",
@@ -1501,7 +1501,7 @@
         "OOGMENU_CreateGame",
         "OOGUTIL_UpdateGameListFilter",
         "CHATDLG_CancelGameCreate",
-        "getIsMPCJoinSuccesfull",
+        "GetIsMPCJoinSuccesfull",
         "UIMENU_WaitInLine"
       ],
       "usedTypes": [
@@ -1667,7 +1667,7 @@
         "OOGUTIL_OpenCreateGameDialog",
         "GetLocaleString",
         "UIMENU_DrawSpecificJoinGameError",
-        "getIsMPCJoinSuccesfull",
+        "GetIsMPCJoinSuccesfull",
         "UIMENU_WaitInLine",
         "FormsCreateAnyForm",
         "SetTextW",

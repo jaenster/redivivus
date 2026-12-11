@@ -73,25 +73,25 @@ namespace Bnclient::BnDownload {
 // Function declarations
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Bnclient)
-void __stdcall BNDOWNLOAD_SetCancelFlag();
-uint32_t __stdcall BNDOWNLOAD_HasActiveDownloads();
-int32_t __fastcall BNDOWNLOAD_PerformCheckRevision(uint32_t * pdwVersionOut, uint32_t * pdwChecksumOut, uint8_t * pbResultOut);
-void __fastcall BNDOWNLOAD_UpdateProgressPercent(uint32_t dwUnused, int32_t nBytesDone, uint32_t nTotalSize);
-void __fastcall BNDOWNLOAD_ResetState(uint32_t nResetValue);
-int __stdcall BNDOWNLOAD_GetProgress();
-int __fastcall BNDOWNLOAD_SetPatchFilename(char * szText);
-uint32_t __stdcall BNDOWNLOAD_HasPatchFilename();
+void __stdcall SetCancelFlag();
+uint32_t __stdcall HasActiveDownloads();
+int32_t __fastcall PerformCheckRevision(uint32_t * pdwVersionOut, uint32_t * pdwChecksumOut, uint8_t * pbResultOut);
+void __fastcall UpdateProgressPercent(uint32_t dwUnused, int32_t nBytesDone, uint32_t nTotalSize);
+void __fastcall ResetState(uint32_t nResetValue);
+int __stdcall GetProgress();
+int __fastcall SetPatchFilename(char * szText);
+uint32_t __stdcall HasPatchFilename();
 // Processes BNet prepatch.lst from downloaded MPQ archive - executes patches, extracts files, launches updates
-int __fastcall BNDOWNLOAD_ProcessPrepatchList(int * pResultOut);
-int __fastcall BNDOWNLOAD_ApplyPrepatch(BOOL * pbPatcherLaunched);
-uint32_t __stdcall BnetDownloadFile_II(void * lpThreadParam);
-void __fastcall BNDOWNLOAD_InitiateFileDownload(int32_t pDownloadCtx, uint32_t dwDownloadFlags, uint32_t eFileType, uint32_t nOpcode, FILETIME * pFileTime, char * szText1, char * szText2);
+int __fastcall ProcessPrepatchList(int * pResultOut);
+int __fastcall ApplyPrepatch(BOOL * pbPatcherLaunched);
+uint32_t __stdcall BnetDownloadFileII(void * lpThreadParam);
+void __fastcall InitiateFileDownload(int32_t pDownloadCtx, uint32_t dwDownloadFlags, uint32_t eFileType, uint32_t nOpcode, FILETIME * pFileTime, char * szText1, char * szText2);
 // Processes downloaded BNFTP files: version info, cache files, ads, bnserver.ini, and ExtraWork DLLs. Handles extraction, loading, and cleanup.
 // EDX nDownloadFlags: download context +0x22c (file download) or 2 (patch download); not read here.
-void __fastcall NET_BNFTP_CLIENT_ProcessFile(int32_t nOpcode, uint32_t nDownloadFlags, uint32_t eFileType, uint32_t pModTime, LPCSTR szSourcePath, char * szDestPath, char * pPoolMgr, void * nSize, int32_t bDeleteSource, int32_t bIsExtraWork);
-uintptr_t __fastcall BNDOWNLOAD_InitiatePatchDownload(BYTE * pPatchList, uint32_t nSize);
-void StaticInit_CriticalSection_00881f64();
-void StaticFini_CriticalSection_00881f64();
+void __fastcall BNFTPProcessFile(int32_t nOpcode, uint32_t nDownloadFlags, uint32_t eFileType, uint32_t pModTime, LPCSTR szSourcePath, char * szDestPath, char * pPoolMgr, void * nSize, int32_t bDeleteSource, int32_t bIsExtraWork);
+uintptr_t __fastcall InitiatePatchDownload(BYTE * pPatchList, uint32_t nSize);
+void StaticInitBnDownloadCriticalSection();
+void StaticFiniBnDownloadCriticalSection();
 #endif // D2_MODULE_Bnclient
 // 7 internal functions (defined in .cpp)
 

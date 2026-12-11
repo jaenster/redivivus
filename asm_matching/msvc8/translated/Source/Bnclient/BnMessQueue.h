@@ -28,22 +28,22 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct BnMessQueue {
 namespace Bnclient {
 
 // Function declarations
-void __stdcall thunk_BNMESSQUEUE_Shutdown();
+void __stdcall BNMessQueueShutdownThunk();
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Bnclient)
 // Initializes Battle.net message queue. Resets global queue pointers (nLobbyChatCurrentMessage, nLobbyChatQueueMessages), connection state flag, and critical section for thread-safe queue access.
-void __stdcall BNMESSQUEUE_Initialize();
+void __stdcall BNMessQueueInit();
 // Shuts down Battle.net message queue. Deletes critical section at lpCriticalSection_00882004.
-void __stdcall BNMESSQUEUE_Shutdown();
-int __fastcall BNMESSQUEUE_EnqueueBytes(int32_t nEventType, char * pBytes, uint32_t nSize);
-BOOL __fastcall BNMESSQUEUE_EnqueueString(int32_t nEventType, char * szMessage);
+void __stdcall BNMessQueueShutdown();
+int __fastcall BNMessQueueEnqueueBytes(int32_t nEventType, char * pBytes, uint32_t nSize);
+BOOL __fastcall BNMessQueueEnqueueString(int32_t nEventType, char * szMessage);
 // Dequeues next Battle.net lobby chat message. Thread-safe dequeue from global linked list (nLobbyChatCurrentMessage). Copies message buffer to output, returns data size. Returns 0 if queue empty.
-uint32_t __fastcall BNMESSQUEUE_DequeueMessage(int * pMessageTypeOut, void * pBufferOut);
-int __stdcall BNMESSQUEUE_ClearAll();
-BOOL __fastcall BNMESSQUEUE_SetStateIfZero(int32_t nState);
-int __fastcall BNMESSQUEUE_SetStateWithString(int32_t nState, char * szMessage);
-BOOL __fastcall SID_SetStateFlag1(int32_t nState);
-int __fastcall SID_SetStateFlag2(uintptr_t nData);
+uint32_t __fastcall BNMessQueueDequeueMessage(int * pMessageTypeOut, void * pBufferOut);
+int __stdcall BNMessQueueClearAll();
+BOOL __fastcall BNMessQueueSetStateIfZero(int32_t nState);
+int __fastcall BNMessQueueSetStateWithString(int32_t nState, char * szMessage);
+BOOL __fastcall SIDSetStateFlag1(int32_t nState);
+int __fastcall SIDSetStateFlag2(uintptr_t nData);
 #endif // D2_MODULE_Bnclient
 
 } // namespace Bnclient

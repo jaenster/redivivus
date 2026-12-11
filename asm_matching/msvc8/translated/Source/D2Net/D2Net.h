@@ -34,41 +34,41 @@ struct D2PacketsClientStrc {
 // Functions
 namespace D2Net { namespace Game { namespace Server {
 int __stdcall CreateThreadClientSocketOrSingleplayer();
-void __stdcall NET_SetPlayersCount(int32_t nCount);
-void __stdcall NET_HACK_SetUseQServerHack(BOOL bResult);
-void NET_QServer_FreeAndSend0xB0ToEveryone();
-int __stdcall NET_D2GS_SERVER_DequeueModePacket_Mode1(char * pBytes, uint32_t nSize);
-int32_t __stdcall NET_D2GS_SERVER_DequeueModePacket_Mode0(char * pBytes, uint32_t nSize);
-int __stdcall NET_D2GS_SERVER_DequeueModePacket_Mode2(char * pBytes, uint32_t nSize);
-// Low-level server-to-client packet send. In single-player mode, loops the packet back via NET_D2GS_CLIENT_HandleIncomingBufferAndCreatePacket. In multiplayer: skips logging/compression for opcode 0xAF (handshake) or nMode==2; otherwise compresses the packet (up to 1032 bytes) and sends via QServer::SendPacketByClientId with a 1- or 2-byte length prefix. Halts if raw packet exceeds 0x204 bytes.
-int32_t __stdcall NET_D2GS_SERVER_SendPacketToClient(uint8_t nMode, int32_t nClientId, char * pBytes, uint32_t nSize);
-void __stdcall NET_QServer_FindIpAddressByClientIdForQServer(int32_t nClientId, char * szIpAddress, int32_t nBufferSize);
-void __stdcall NET_HACK_AddClientToHackList(int32_t nClientId, char * szText, int32_t nBanFlags);
+void __stdcall SetPlayersCount(int32_t nCount);
+void __stdcall SetUseQServerHack(BOOL bResult);
+void QServerFreeAndSend0xB0ToEveryone();
+int __stdcall DequeueModePacketMode1(char * pBytes, uint32_t nSize);
+int32_t __stdcall DequeueModePacketMode0(char * pBytes, uint32_t nSize);
+int __stdcall DequeueModePacketMode2(char * pBytes, uint32_t nSize);
+// Low-level server-to-client packet send. In single-player mode, loops the packet back via HandleIncomingBufferAndCreatePacket. In multiplayer: skips logging/compression for opcode 0xAF (handshake) or nMode==2; otherwise compresses the packet (up to 1032 bytes) and sends via QServer::SendPacketByClientId with a 1- or 2-byte length prefix. Halts if raw packet exceeds 0x204 bytes.
+int32_t __stdcall SendPacketToClient(uint8_t nMode, int32_t nClientId, char * pBytes, uint32_t nSize);
+void __stdcall QServerFindIpAddressByClientIdForQServer(int32_t nClientId, char * szIpAddress, int32_t nBufferSize);
+void __stdcall AddClientToHackList(int32_t nClientId, char * szText, int32_t nBanFlags);
 // @sourcefile .\SRC\Server.cpp
-void __stdcall QSERVER_KillConnection(int32_t nClientId);
-void __stdcall NET_SetQServerCallbackFunction(void * pfnCallback);
+void __stdcall QServerKillConnection(int32_t nClientId);
+void __stdcall SetQServerCallbackFunc(void * pfnCallback);
 void __stdcall AssignClientToToken(int32_t nClientId, uint32_t nToken);
-uint32_t __stdcall QSERVER_GetClientGameToken(uint32_t nClientId);
+uint32_t __stdcall QServerGetClientGameToken(uint32_t nClientId);
 // Wrapper that creates and stores the global QServer instance. Calls QSInit with port 4000, three packet modes (setup/in-game/system), and registers four callbacks: packet size classifier, client accepted (0xAF01), client freed (0x70), and single-player packet handler. Stores result in global pQServer variable.
-void __stdcall QSERVER_CreateAndInit(eD2GSConnectionType neD2GSConnectionType, eD2GSGameType eD2GameType);
+void __stdcall QServerCreateAndInit(eD2GSConnectionType neD2GSConnectionType, eD2GSGameType eD2GameType);
 #if D2_TARGET_SERVER
-// Redivivus: QSERVER_CreateAndInit with the listener's port, and with bRawStream the raw stream
+// Redivivus: QServerCreateAndInit with the listener's port, and with bRawStream the raw stream
 // (the 0xAF00 greeting, every packet uncompressed and unframed). The dedicated server's only.
 void __stdcall QSERVER_CreateAndInitServer(eD2GSConnectionType neD2GSConnectionType, eD2GSGameType eD2GameType, uint16_t nPort, BOOL bRawStream);
 #endif
 int __stdcall WSAGetLastError();
 // Determines the expected wire size of an inbound D2GS client packet. Reads opcode = pBytes[0]; if 0 bytes or opcode > 0xB4 returns 0 (invalid). Looks up NET_D2GS_CLIENT_INCOMING_SIZE[opcode] into *pExpectedSize: 0 = unknown (return 0), positive = fixed size (return 1). A negative (sentinel) table entry means variable-length: switches on opcode to compute the true size from header fields (e.g. 0x16/0x5b ushort@+1, 0x3e byte@+1, 0xae clamped ushort+3, 0xaf name-length, 0x94 (count+2)*3, 0x26 three SSTR string lengths). Returns 1 if the size was resolved (and the full packet is present in pBytesSize), 0 if truncated/invalid.
-size_t __fastcall NET_D2GS_CLIENT_GetIncomingPacketSizeFromTableAndVariableSize(char * pBytes, size_t pBytesSize, int * pExpectedSize);
+size_t __fastcall GetIncomingPacketSizeFromTableAndVariableSize(char * pBytes, size_t pBytesSize, int * pExpectedSize);
 }}} // namespace D2Net::Game::Server
 namespace D2Net { namespace SRC { namespace Client {
 // Gets client connection timeout value from gnNetConnectionTimeoutMs. Thread-safe read via critical section. Returns 1 for singleplayer, 0 if no packet buffer.
-int32_t __stdcall NET_CLIENT_IsConnected();
+int32_t __stdcall IsConnected();
 // @sourcefile .\SRC\Client.cpp
-void __stdcall NET_D2GS_ConnectToServer(eD2GSConnectionType neD2GSConnectionType, char * szIpAddress);
+void __stdcall ConnectToServer(eD2GSConnectionType neD2GSConnectionType, char * szIpAddress);
 // Shuts down client-server connection. Frees packet buffer, sets shutdown flag, waits for thread (6s timeout), frees both packet queues (0xAF/0xAE), deletes critical section, closes socket for non-singleplayer.
 // @sourcefile .\SRC\Client.cpp
-void __stdcall NET_CLIENT_ShutdownConnection();
-uint32_t __stdcall NET_D2GS_CLIENT_ExtractPacketSize_to0xAE(char * pBytes, uint32_t nSize);
-uint32_t __stdcall NET_D2GS_CLIENT_ExtractPacketSize_from0xAE(char * pBytes, uint32_t nSize);
-uint32_t __stdcall NET_D2GS_CLIENT_SendPacketAfterChecks(uint32_t nSize, int32_t Unused, char * pBytes);
+void __stdcall ShutdownConnection();
+uint32_t __stdcall ExtractPacketSizeTo0xAE(char * pBytes, uint32_t nSize);
+uint32_t __stdcall ExtractPacketSizeFrom0xAE(char * pBytes, uint32_t nSize);
+uint32_t __stdcall SendPacketAfterChecks(uint32_t nSize, int32_t Unused, char * pBytes);
 }}} // namespace D2Net::SRC::Client

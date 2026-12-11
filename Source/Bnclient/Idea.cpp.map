@@ -29,7 +29,7 @@
       ]
     },
     {
-      "name": "NET_SID_CLIENT_IDEAMultInverse",
+      "name": "IDEAMultInverse",
       "address": "005242f0",
       "lines": [
         {
@@ -39,7 +39,7 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "NET_SID_CLIENT_IDEAMultInverse"
+        "IDEAMultInverse"
       ],
       "usedTypes": [
         "uint32_t",
@@ -54,7 +54,7 @@
       ]
     },
     {
-      "name": "NET_SID_CLIENT_IDEAExpandKey",
+      "name": "IDEAExpandKey",
       "address": "00524360",
       "lines": [
         {
@@ -64,7 +64,7 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "NET_SID_CLIENT_IDEAExpandKey"
+        "IDEAExpandKey"
       ],
       "usedTypes": [
         "uint16_t",
@@ -83,7 +83,7 @@
       ]
     },
     {
-      "name": "NET_SID_CLIENT_IDEAInvertKey",
+      "name": "IDEAInvertKey",
       "address": "005243e0",
       "lines": [
         {
@@ -93,8 +93,8 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "NET_SID_CLIENT_IDEAInvertKey",
-        "NET_SID_CLIENT_IDEAMultInverse",
+        "IDEAInvertKey",
+        "IDEAMultInverse",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -114,7 +114,7 @@
       ]
     },
     {
-      "name": "NET_SID_CLIENT_IDEACrypt",
+      "name": "IDEACrypt",
       "address": "00524540",
       "lines": [
         {
@@ -124,7 +124,7 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "NET_SID_CLIENT_IDEACrypt"
+        "IDEACrypt"
       ],
       "usedTypes": [
         "uint16_t",
@@ -147,7 +147,7 @@
       ]
     },
     {
-      "name": "NET_SID_CLIENT_ClearIDEAContexts",
+      "name": "IdeaDestroy",
       "address": "00524740",
       "lines": [
         {
@@ -157,13 +157,13 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "NET_SID_CLIENT_ClearIDEAContexts",
+        "IdeaDestroy",
         "memset"
       ],
       "dh": "c04312dc"
     },
     {
-      "name": "NET_SID_CLIENT_IDEAEncryptDecrypt",
+      "name": "SIDIDEAEncryptDecrypt",
       "address": "00524760",
       "lines": [
         {
@@ -173,8 +173,8 @@
       ],
       "namespace": "Bnclient",
       "calledFunctions": [
-        "NET_SID_CLIENT_IDEAEncryptDecrypt",
-        "NET_SID_CLIENT_IDEACrypt"
+        "SIDIDEAEncryptDecrypt",
+        "IDEACrypt"
       ],
       "usedTypes": [
         "int32_t",
@@ -197,7 +197,7 @@
       ]
     },
     {
-      "name": "NET_SID_CLIENT_SetupIDEAKey",
+      "name": "IdeaInitialize",
       "address": "00524780",
       "lines": [
         {
@@ -207,10 +207,10 @@
       ],
       "namespace": "Bnclient",
       "calledFunctions": [
-        "NET_SID_CLIENT_SetupIDEAKey",
-        "NET_SID_CLIENT_IDEAExpandKey",
+        "IdeaInitialize",
+        "IDEAExpandKey",
         "__security_check_cookie",
-        "NET_SID_CLIENT_IDEAInvertKey"
+        "IDEAInvertKey"
       ],
       "usedTypes": [
         "int32_t",

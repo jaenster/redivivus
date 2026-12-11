@@ -4,7 +4,7 @@
   "file": "Source/Bnclient/BnclientRoot.cpp",
   "functions": [
     {
-      "name": "SRP_DestroyContext",
+      "name": "SrpFreeContext",
       "address": "00528530",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "Bnclient",
       "calledFunctions": [
-        "SRP_DestroyContext",
+        "SrpFreeContext",
         "SMemFree"
       ],
       "usedTypes": [

@@ -55,7 +55,7 @@ struct D2SrpCredentialsStrc {
 #endif // D2_DEFINED_D2SrpCredentialsStrc
 #ifndef D2_DEFINED_D2SrpServerSessionStrc
 #define D2_DEFINED_D2SrpServerSessionStrc
-// Server-side SRP session as SRP_ClientVerifyAndComputeKey and SRP_ComputeFinalProof address it.
+// Server-side SRP session as ClientCheckAndCalcKey and CalcFinalProof address it.
 struct D2SrpServerSessionStrc {
     /* 0x000 */ uint8_t aSalt_s[32];
     /* 0x020 */ uint8_t aVerifier_v[32];
@@ -72,10 +72,10 @@ struct D2SrpServerSessionStrc {
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Bnclient)
 D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SrpSeedEntropyStrc {
     /* 0x00 */ __time32_t tTime; // _time32() result
-    /* 0x04 */ uint32_t dwSeed; // copy of SRP_InitializeRandomState's dwSeed
+    /* 0x04 */ uint32_t dwSeed; // copy of InitRandomState's dwSeed
     /* 0x08 */ int32_t nRand; // rand() after srand(dwSeed)
 }; __pragma(pack(pop)) D2_PACKED_END
-static_assert(sizeof(D2SrpSeedEntropyStrc) == 0xC, "SRP_InitializeRandomState hashes the 12-byte seed run");
+static_assert(sizeof(D2SrpSeedEntropyStrc) == 0xC, "InitRandomState hashes the 12-byte seed run");
 
 #endif // D2_MODULE_Bnclient
 #ifndef D2_DEFINED_TSGrowableArray_Uc
@@ -96,44 +96,44 @@ namespace Bnclient { namespace SRP {
 // Function declarations
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Bnclient)
-// In-place constructor for the SRP context: zeroes bInitialized (+0) and nBytesAvailable (+0x48). It is MOV EAX,ECX / two stores / RET, i.e. the C++ ABI contract of returning `this` in EAX, and its sole caller SRP_CreateContext @005281c0 stores that return into *ppSrp. Typed void, the decompiler dropped EAX and emitted `*ppSrp = <uninitialised local>` - which put a stack address into the global g_pSrpContext and made the Battle.net teardown free garbage on the way into the main menu.
-struct D2Srp * __fastcall SRP_ConstructContext(struct D2Srp * pSrp);
+// In-place constructor for the SRP context: zeroes bInitialized (+0) and nBytesAvailable (+0x48). It is MOV EAX,ECX / two stores / RET, i.e. the C++ ABI contract of returning `this` in EAX, and its sole caller CreateContext @005281c0 stores that return into *ppSrp. Typed void, the decompiler dropped EAX and emitted `*ppSrp = <uninitialised local>` - which put a stack address into the global g_pSrpContext and made the Battle.net teardown free garbage on the way into the main menu.
+struct D2Srp * __fastcall ConstructContext(struct D2Srp * pSrp);
 // Seeds the SRP random pool. Fills a 12-byte frame run sSeedEntropy {_time32(), dwSeed, rand()} (D2SrpSeedEntropyStrc),
 // calls srand(dwSeed) then rand(), SHA1s those 12 bytes into aRandomPoolA (this+0xc), copies
 // the 20-byte digest to aRandomPoolB (this+0x20), and clears aOutputBuffer (20 bytes) and nBytesAvailable.
 // Provenance: 1.14d asm 00527dd0..00527e60 (SHA1_Update(ctx, &sSeedEntropy, 0xc) at 00527e0c..00527e14).
-void __fastcall SRP_InitializeRandomState(struct D2Srp * pThis, int, uint32_t dwSeed);
-void __fastcall SRP_ExtractSessionKeyBytes(struct D2Srp * * pThis, int, void * pDst, uint32_t nBytes);
+void __fastcall InitRandomState(struct D2Srp * pThis, int, uint32_t dwSeed);
+void __fastcall ExtractSessionKeyBytes(struct D2Srp * * pThis, int, void * pDst, uint32_t nBytes);
 // Registers: pSrp in ECX (__thiscall) is passed by the callers but not read.
-void __fastcall SRP_ComputePasswordHash(struct D2Srp * pSrp, int, void * pSalt, char * szText1, char * szText2, struct BigData * * ppPasswordHash);
-void __fastcall SRP_ComputeScramblingParam(struct D2Srp * pThis, int, struct BigData * * ppBase, struct BigData * * ppResult);
+void __fastcall CalcPasswordHash(struct D2Srp * pSrp, int, void * pSalt, char * szText1, char * szText2, struct BigData * * ppPasswordHash);
+void __fastcall CalcScramblingParam(struct D2Srp * pThis, int, struct BigData * * ppBase, struct BigData * * ppResult);
 // Registers: pSrp in ECX (__thiscall) is passed by the callers but not read.
-void __fastcall SRP_HashBigNumToU32(struct D2Srp * pSrp, int, struct BigData * * ppBigNum, uint32_t * pdwOut);
-int __fastcall SRP_ClientComputeSharedSecret(struct D2Srp * pSrp, int, struct BigData * * pPrivateKey, struct BigData * * ppServerPublic, struct BigData * * ppPasswordHash, struct BigData * * ppSharedSecret);
-int __fastcall SRP_ServerComputeSharedSecret(struct D2Srp * pThis, int, struct BigData * * ppClientPublic, int * ppServerPublic, struct BigData * * ppPrivateKey, struct BigData * * ppVerifier, struct BigData * * ppSharedSecret);
-void __fastcall SRP_ComputeClientProof(struct D2Srp * pThis, int, char * szUsername, void * pSalt, void * pClientPublic, void * pServerPublic, void * pSessionKey, uint8_t * pClientProofOut);
+void __fastcall HashBigNumToU32(struct D2Srp * pSrp, int, struct BigData * * ppBigNum, uint32_t * pdwOut);
+int __fastcall ClientCalcSharedSecret(struct D2Srp * pSrp, int, struct BigData * * pPrivateKey, struct BigData * * ppServerPublic, struct BigData * * ppPasswordHash, struct BigData * * ppSharedSecret);
+int __fastcall ServerCalcSharedSecret(struct D2Srp * pThis, int, struct BigData * * ppClientPublic, int * ppServerPublic, struct BigData * * ppPrivateKey, struct BigData * * ppVerifier, struct BigData * * ppSharedSecret);
+void __fastcall CalcClientProof(struct D2Srp * pThis, int, char * szUsername, void * pSalt, void * pClientPublic, void * pServerPublic, void * pSessionKey, uint8_t * pClientProofOut);
 // Registers: pSrp in ECX (__thiscall) is passed by the callers but not read.
-void __fastcall SRP_ComputeServerProof(struct D2Srp * pSrp, int, void * pClientPublic, void * pClientProof, void * pSessionKey, uint8_t * pHashOut);
-BOOL __fastcall SRP_IsContextInitialized(struct D2Srp * pSrp);
+void __fastcall CalcServerProof(struct D2Srp * pSrp, int, void * pClientPublic, void * pClientProof, void * pSessionKey, uint8_t * pHashOut);
+BOOL __fastcall IsContextInitialized(struct D2Srp * pSrp);
 // @sourcefile .\SRP.cpp
-struct D2Srp * * __fastcall SRP_CreateContext(struct D2Srp * * ppSrp);
-BOOL __fastcall SRP_ExportPublicValues(struct D2Srp * * ppSrp, int, uint32_t * pnGeneratorLen, void * pGeneratorOut, uint32_t * pnModulusLen, void * pModulusOut);
-BOOL __fastcall SRP_SetParameters(struct D2Srp * * ppSrp, int, uint32_t nGeneratorLen, uint8_t * pGeneratorBytes, uint32_t nModulusLen, uint8_t * pModulusBytes);
-// Seeds the SRP context's random state: loads *ppSrp and tail-jumps to SRP_InitializeRandomState(pSrp, dwSeed).
+struct D2Srp * * __fastcall CreateContext(struct D2Srp * * ppSrp);
+BOOL __fastcall ExportPublicValues(struct D2Srp * * ppSrp, int, uint32_t * pnGeneratorLen, void * pGeneratorOut, uint32_t * pnModulusLen, void * pModulusOut);
+BOOL __fastcall SetParameters(struct D2Srp * * ppSrp, int, uint32_t nGeneratorLen, uint8_t * pGeneratorBytes, uint32_t nModulusLen, uint8_t * pModulusBytes);
+// Seeds the SRP context's random state: loads *ppSrp and tail-jumps to InitRandomState(pSrp, dwSeed).
 // Provenance: 1.14d asm 00528620 MOV ECX,[ECX]; JMP 00527dd0.
-void __fastcall SRP_SeedRandom(struct D2Srp * * ppSrp, int, uint32_t dwSeed);
-void __fastcall SRP_FreeParameters(struct D2Srp * * ppSrp);
-void __fastcall SRP_ClientGenerateVerifier(void * pThis, int, char * szUsername, uint32_t * szPassword, uint32_t * pSaltOut, void * pVerifierOut);
-void __fastcall SRP_GenerateAccountCredentials(struct D2Srp * * pThis, int, struct D2SrpCredentialsStrc * pCreds, char * szUsername, char * szPassword);
-BOOL __fastcall SRP_ClientKeyExchange(struct D2Srp * * pThis, int, struct D2SrpCredentialsStrc * pContext, void * pSaltBytes, void * pServerPublicBytes);
-BOOL __fastcall SRP_ClientVerifyServerProof(struct D2Srp * * pThis, int, struct D2SrpCredentialsStrc * pSrpContext, uint8_t * pServerProof);
-uint32_t __stdcall SRP_ParseChallenge(uint32_t * pContext, char * szText, uint32_t * pModulusN, uint32_t * pGenerator, uint32_t * pServerPublicBBytes);
-void __fastcall SRP_ServerComputePublicB(struct D2Srp * * pThis, int, uint8_t * nContextBase);
-BOOL __fastcall SRP_ClientVerifyAndComputeKey(struct D2Srp * * pThis, int, struct D2SrpServerSessionStrc * pContext, uint32_t * pServerProof);
-// Registers: ppSrp in ECX (__thiscall); *ppSrp is forwarded to SRP_ComputeServerProof.
-void __fastcall SRP_ComputeFinalProof(struct D2Srp * * ppSrp, int, struct D2SrpServerSessionStrc * pContext);
-void __stdcall SRP_GlobalInit();
-void SRP_AtexitCleanup();
+void __fastcall SeedRandom(struct D2Srp * * ppSrp, int, uint32_t dwSeed);
+void __fastcall FreeParameters(struct D2Srp * * ppSrp);
+void __fastcall ClientGenerateVerifier(void * pThis, int, char * szUsername, uint32_t * szPassword, uint32_t * pSaltOut, void * pVerifierOut);
+void __fastcall GenerateAccountCredentials(struct D2Srp * * pThis, int, struct D2SrpCredentialsStrc * pCreds, char * szUsername, char * szPassword);
+BOOL __fastcall ClientKeyExchange(struct D2Srp * * pThis, int, struct D2SrpCredentialsStrc * pContext, void * pSaltBytes, void * pServerPublicBytes);
+BOOL __fastcall ClientVerifyServerProof(struct D2Srp * * pThis, int, struct D2SrpCredentialsStrc * pSrpContext, uint8_t * pServerProof);
+uint32_t __stdcall ParseChallenge(uint32_t * pContext, char * szText, uint32_t * pModulusN, uint32_t * pGenerator, uint32_t * pServerPublicBBytes);
+void __fastcall ServerCalcPublicB(struct D2Srp * * pThis, int, uint8_t * nContextBase);
+BOOL __fastcall ClientCheckAndCalcKey(struct D2Srp * * pThis, int, struct D2SrpServerSessionStrc * pContext, uint32_t * pServerProof);
+// Registers: ppSrp in ECX (__thiscall); *ppSrp is forwarded to CalcServerProof.
+void __fastcall CalcFinalProof(struct D2Srp * * ppSrp, int, struct D2SrpServerSessionStrc * pContext);
+void __stdcall GlobalInit();
+void AtexitCleanup();
 #endif // D2_MODULE_Bnclient
 // 1 internal function (defined in .cpp)
 

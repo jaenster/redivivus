@@ -4,7 +4,7 @@
   "file": "Source/Bnclient/BnDownload.cpp",
   "functions": [
     {
-      "name": "BNDOWNLOAD_WriteFileWithTimestamp",
+      "name": "sWriteFileWithTimestamp",
       "address": "0051e440",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "Bnclient::BnDownload",
       "calledFunctions": [
-        "BNDOWNLOAD_WriteFileWithTimestamp",
+        "sWriteFileWithTimestamp",
         "CreateFileAThunk",
         "WriteFileThunk",
         "Win32CloseHandle"
@@ -43,7 +43,7 @@
       ]
     },
     {
-      "name": "NET_CopyDllFromArchive",
+      "name": "sCopyDllFromArchive",
       "address": "0051e490",
       "lines": [
         {
@@ -53,7 +53,7 @@
       ],
       "namespace": "Bnclient::BnDownload",
       "calledFunctions": [
-        "NET_CopyDllFromArchive",
+        "sCopyDllFromArchive",
         "LOGFILE_WriteStringToFile",
         "SStrPack",
         "strrchr",
@@ -88,7 +88,7 @@
       ]
     },
     {
-      "name": "BNDOWNLOAD_SetCancelFlag",
+      "name": "SetCancelFlag",
       "address": "0051e5d0",
       "lines": [
         {
@@ -98,12 +98,12 @@
       ],
       "namespace": "Bnclient::BnDownload",
       "calledFunctions": [
-        "BNDOWNLOAD_SetCancelFlag"
+        "SetCancelFlag"
       ],
       "dh": "def98fce"
     },
     {
-      "name": "BNDOWNLOAD_HasActiveDownloads",
+      "name": "HasActiveDownloads",
       "address": "0051e5e0",
       "lines": [
         {
@@ -113,7 +113,7 @@
       ],
       "namespace": "Bnclient::BnDownload",
       "calledFunctions": [
-        "BNDOWNLOAD_HasActiveDownloads"
+        "HasActiveDownloads"
       ],
       "usedTypes": [
         "uint32_t"
@@ -121,7 +121,7 @@
       "dh": "914ee73d"
     },
     {
-      "name": "NET_RecvExact",
+      "name": "sReceiveExact",
       "address": "0051e5f0",
       "lines": [
         {
@@ -131,7 +131,7 @@
       ],
       "namespace": "Bnclient::BnDownload",
       "calledFunctions": [
-        "NET_RecvExact"
+        "sReceiveExact"
       ],
       "usedTypes": [
         "SOCKET",
@@ -154,7 +154,7 @@
       ]
     },
     {
-      "name": "BNDOWNLOAD_GetCachedFileSize",
+      "name": "sGetCachedFileSize",
       "address": "0051e640",
       "lines": [
         {
@@ -164,7 +164,7 @@
       ],
       "namespace": "Bnclient::BnDownload",
       "calledFunctions": [
-        "BNDOWNLOAD_GetCachedFileSize",
+        "sGetCachedFileSize",
         "CreateFileAThunk",
         "Win32CloseHandle"
       ],
@@ -186,7 +186,7 @@
       ]
     },
     {
-      "name": "BNDOWNLOAD_PerformCheckRevision",
+      "name": "PerformCheckRevision",
       "address": "0051e6d0",
       "lines": [
         {
@@ -196,13 +196,13 @@
       ],
       "namespace": "Bnclient::BnDownload",
       "calledFunctions": [
-        "BNDOWNLOAD_PerformCheckRevision",
+        "PerformCheckRevision",
         "memset",
         "GetTickCount",
         "SFileOpenArchive",
         "__security_check_cookie",
         "SFileAuthenticateArchive",
-        "NET_CopyDllFromArchive",
+        "sCopyDllFromArchive",
         "D2FILE_VerifyFileSignature",
         "SFileCloseArchive"
       ],
@@ -230,7 +230,7 @@
       ]
     },
     {
-      "name": "BNDOWNLOAD_ExtractFileFromArchive",
+      "name": "ExtractFileFromArchive",
       "address": "0051e920",
       "lines": [
         {
@@ -240,7 +240,7 @@
       ],
       "namespace": "Bnclient::BnDownload",
       "calledFunctions": [
-        "BNDOWNLOAD_ExtractFileFromArchive",
+        "ExtractFileFromArchive",
         "SFileOpenFileEx",
         "SFileGetFileSize",
         "SMemAlloc",
@@ -272,7 +272,7 @@
       ]
     },
     {
-      "name": "BNDOWNLOAD_LaunchVerifiedExecutables",
+      "name": "sLaunchVerifiedExecutables",
       "address": "0051e9d0",
       "lines": [
         {
@@ -282,7 +282,7 @@
       ],
       "namespace": "Bnclient::BnDownload",
       "calledFunctions": [
-        "BNDOWNLOAD_LaunchVerifiedExecutables",
+        "sLaunchVerifiedExecutables",
         "D2FILE_VerifyFileSignature",
         "SStrLen"
       ],
@@ -302,7 +302,7 @@
       ]
     },
     {
-      "name": "BNDOWNLOAD_UpdateProgressPercent",
+      "name": "UpdateProgressPercent",
       "address": "0051ea20",
       "lines": [
         {
@@ -312,7 +312,7 @@
       ],
       "namespace": "Bnclient::BnDownload",
       "calledFunctions": [
-        "BNDOWNLOAD_UpdateProgressPercent"
+        "UpdateProgressPercent"
       ],
       "usedTypes": [
         "int32_t",
@@ -335,7 +335,7 @@
       ]
     },
     {
-      "name": "BNDOWNLOAD_ResetState",
+      "name": "ResetState",
       "address": "0051ea40",
       "lines": [
         {
@@ -345,7 +345,7 @@
       ],
       "namespace": "Bnclient::BnDownload",
       "calledFunctions": [
-        "BNDOWNLOAD_ResetState"
+        "ResetState"
       ],
       "usedTypes": [
         "uint32_t"
@@ -359,7 +359,7 @@
       ]
     },
     {
-      "name": "BNDOWNLOAD_GetProgress",
+      "name": "GetProgress",
       "address": "0051ea70",
       "lines": [
         {
@@ -369,12 +369,12 @@
       ],
       "namespace": "Bnclient::BnDownload",
       "calledFunctions": [
-        "BNDOWNLOAD_GetProgress"
+        "GetProgress"
       ],
       "dh": "120e1bb0"
     },
     {
-      "name": "BNDOWNLOAD_SetPatchFilename",
+      "name": "SetPatchFilename",
       "address": "0051ea80",
       "lines": [
         {
@@ -384,7 +384,7 @@
       ],
       "namespace": "Bnclient::BnDownload",
       "calledFunctions": [
-        "BNDOWNLOAD_SetPatchFilename",
+        "SetPatchFilename",
         "SStrCopy"
       ],
       "dh": "6e996f7f",
@@ -396,7 +396,7 @@
       ]
     },
     {
-      "name": "BNDOWNLOAD_HasPatchFilename",
+      "name": "HasPatchFilename",
       "address": "0051eaa0",
       "lines": [
         {
@@ -406,7 +406,7 @@
       ],
       "namespace": "Bnclient::BnDownload",
       "calledFunctions": [
-        "BNDOWNLOAD_HasPatchFilename"
+        "HasPatchFilename"
       ],
       "usedTypes": [
         "uint32_t"
@@ -414,7 +414,7 @@
       "dh": "3eaf8509"
     },
     {
-      "name": "BnetDownloadFile",
+      "name": "sBnetDownloadFile",
       "address": "0051eab0",
       "lines": [
         {
@@ -424,12 +424,12 @@
       ],
       "namespace": "Bnclient::BnDownload",
       "calledFunctions": [
-        "BnetDownloadFile",
+        "sBnetDownloadFile",
         "SMemAlloc",
         "SMemFree",
-        "DEBUG_Trace",
-        "CACHE_WriteData",
-        "BNDOWNLOAD_WriteFileWithTimestamp"
+        "BnclientDebugTrace3",
+        "WriteData",
+        "sWriteFileWithTimestamp"
       ],
       "usedTypes": [
         "FILETIME",
@@ -472,7 +472,7 @@
       ]
     },
     {
-      "name": "BNDOWNLOAD_RecvFileFromSocket",
+      "name": "sReceiveFileFromSocket",
       "address": "0051ebb0",
       "lines": [
         {
@@ -482,7 +482,7 @@
       ],
       "namespace": "Bnclient::BnDownload",
       "calledFunctions": [
-        "BNDOWNLOAD_RecvFileFromSocket",
+        "sReceiveFileFromSocket",
         "CreateFileAThunk",
         "__security_check_cookie",
         "Win32SetFilePointer",
@@ -524,7 +524,7 @@
       ]
     },
     {
-      "name": "BNDOWNLOAD_ProcessPrepatchList",
+      "name": "ProcessPrepatchList",
       "address": "0051ed00",
       "lines": [
         {
@@ -534,7 +534,7 @@
       ],
       "namespace": "Bnclient::BnDownload",
       "calledFunctions": [
-        "BNDOWNLOAD_ProcessPrepatchList",
+        "ProcessPrepatchList",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -551,7 +551,7 @@
         "SFileReadFile",
         "SStrCopy",
         "_strnicmp",
-        "BNDOWNLOAD_ExtractFileFromArchive",
+        "ExtractFileFromArchive",
         "SMemFree",
         "SFileCloseFile",
         "SStrLen",
@@ -559,7 +559,7 @@
         "SRegSaveString",
         "D2CheckExpansionGame",
         "SaveAndUnload",
-        "BNDOWNLOAD_LaunchVerifiedExecutables"
+        "sLaunchVerifiedExecutables"
       ],
       "usedTypes": [
         "D2ArchiveStrc",
@@ -576,7 +576,7 @@
       ]
     },
     {
-      "name": "BNDOWNLOAD_ApplyPrepatch",
+      "name": "ApplyPrepatch",
       "address": "0051f2d0",
       "lines": [
         {
@@ -586,8 +586,8 @@
       ],
       "namespace": "Bnclient::BnDownload",
       "calledFunctions": [
-        "BNDOWNLOAD_ApplyPrepatch",
-        "BNDOWNLOAD_ProcessPrepatchList"
+        "ApplyPrepatch",
+        "ProcessPrepatchList"
       ],
       "dh": "ed515f8f",
       "paramStorage": [
@@ -598,7 +598,7 @@
       ]
     },
     {
-      "name": "BnetDownloadFile_II",
+      "name": "BnetDownloadFileII",
       "address": "0051f310",
       "lines": [
         {
@@ -608,8 +608,8 @@
       ],
       "namespace": "Bnclient::BnDownload",
       "calledFunctions": [
-        "BnetDownloadFile_II",
-        "BNCLIENT_GetSocketPeerName",
+        "BnetDownloadFileII",
+        "GetSocketPeerName",
         "GetBnetIp",
         "GetDnsRecordSync",
         "strtok",
@@ -620,12 +620,12 @@
         "UnrecoverableInternalErrorHalt",
         "exit",
         "SMemAlloc",
-        "NET_RecvExact",
-        "DEBUG_Trace",
-        "BNDOWNLOAD_GetCachedFileSize",
-        "BNDOWNLOAD_RecvFileFromSocket",
-        "NET_BNFTP_CLIENT_ProcessFile",
-        "BnetDownloadFile"
+        "sReceiveExact",
+        "BnclientDebugTrace3",
+        "sGetCachedFileSize",
+        "sReceiveFileFromSocket",
+        "BNFTPProcessFile",
+        "sBnetDownloadFile"
       ],
       "usedTypes": [
         "D2BnFtpFileHeaderStrc",
@@ -646,7 +646,7 @@
       ]
     },
     {
-      "name": "BNDOWNLOAD_InitiateFileDownload",
+      "name": "InitiateFileDownload",
       "address": "0051f910",
       "lines": [
         {
@@ -656,11 +656,11 @@
       ],
       "namespace": "Bnclient::BnDownload",
       "calledFunctions": [
-        "BNDOWNLOAD_InitiateFileDownload",
-        "CACHE_ReadData",
-        "BNDOWNLOAD_WriteFileWithTimestamp",
-        "NET_BNFTP_CLIENT_ProcessFile",
-        "CACHE_FreeMem",
+        "InitiateFileDownload",
+        "ReadData",
+        "sWriteFileWithTimestamp",
+        "BNFTPProcessFile",
+        "FreeMem",
         "SMemAlloc",
         "memset",
         "SStrCopy",
@@ -704,7 +704,7 @@
       ]
     },
     {
-      "name": "NET_BNFTP_CLIENT_ProcessFile",
+      "name": "BNFTPProcessFile",
       "address": "0051fab0",
       "lines": [
         {
@@ -714,32 +714,32 @@
       ],
       "namespace": "Bnclient::BnDownload",
       "calledFunctions": [
-        "NET_BNFTP_CLIENT_ProcessFile",
-        "DEBUG_Trace",
+        "BNFTPProcessFile",
+        "BnclientDebugTrace3",
         "__security_check_cookie",
         "_stricmp",
         "AllocClientMemory",
         "memcpy",
-        "NET_SID_CLIENT_Send_0x21_DisplayAd",
+        "SendDisplayAd",
         "sprintf",
-        "BNMESSQUEUE_EnqueueString",
-        "BNMESSQUEUE_EnqueueBytes",
+        "BNMessQueueEnqueueString",
+        "BNMessQueueEnqueueBytes",
         "SStrLen",
         "SMemAlloc",
         "SStrCopy",
         "UpdateGatewaysFromIni",
         "SMemFree",
         "SaveAndUnload",
-        "BNDOWNLOAD_InitiateFileDownload",
-        "BNDOWNLOAD_ResetState",
+        "InitiateFileDownload",
+        "ResetState",
         "memset",
         "SFileOpenArchive",
         "SFileAuthenticateArchive",
-        "NET_CopyDllFromArchive",
+        "sCopyDllFromArchive",
         "SFileOpenFile",
         "SFileReadFile",
         "SFileCloseFile",
-        "NET_SID_CLIENT_Send",
+        "SIDSend",
         "SFileCloseArchive"
       ],
       "usedTypes": [
@@ -796,7 +796,7 @@
       ]
     },
     {
-      "name": "BNDOWNLOAD_InitiatePatchDownload",
+      "name": "InitiatePatchDownload",
       "address": "00520020",
       "lines": [
         {
@@ -806,14 +806,14 @@
       ],
       "namespace": "Bnclient::BnDownload",
       "calledFunctions": [
-        "BNDOWNLOAD_InitiatePatchDownload",
+        "InitiatePatchDownload",
         "StartUp",
         "SMemCopy",
         "SRegSaveData",
-        "CACHE_ReadData",
-        "BNDOWNLOAD_WriteFileWithTimestamp",
-        "NET_BNFTP_CLIENT_ProcessFile",
-        "CACHE_FreeMem",
+        "ReadData",
+        "sWriteFileWithTimestamp",
+        "BNFTPProcessFile",
+        "FreeMem",
         "SMemAlloc",
         "memset",
         "SStrCopy",
@@ -838,7 +838,7 @@
       ]
     },
     {
-      "name": "StaticInit_CriticalSection_00881f64",
+      "name": "StaticInitBnDownloadCriticalSection",
       "address": "006caed0",
       "lines": [
         {
@@ -848,13 +848,13 @@
       ],
       "namespace": "Bnclient::BnDownload",
       "calledFunctions": [
-        "StaticInit_CriticalSection_00881f64",
+        "StaticInitBnDownloadCriticalSection",
         "atexit"
       ],
       "dh": "33c6baaf"
     },
     {
-      "name": "StaticFini_CriticalSection_00881f64",
+      "name": "StaticFiniBnDownloadCriticalSection",
       "address": "006cb470",
       "lines": [
         {
@@ -864,7 +864,7 @@
       ],
       "namespace": "Bnclient::BnDownload",
       "calledFunctions": [
-        "StaticFini_CriticalSection_00881f64"
+        "StaticFiniBnDownloadCriticalSection"
       ],
       "dh": "c2f51fb9"
     }

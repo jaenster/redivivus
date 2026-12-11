@@ -77,7 +77,7 @@ struct D2BnNewsTableStrc {
     /* 0x00 */ uint32_t nCapacity; // unsigned JBE compares
     /* 0x04 */ uint32_t nCount;
     /* 0x08 */ struct D2BnNewsEntryStrc * pEntries; // 0x408-byte entries (IMUL 0x408); entry layout not modelled
-    /* 0x0C */ uint32_t nGrowStep; // 0 -> BNNEWS_RoundToPowerOfTwo sets 8
+    /* 0x0C */ uint32_t nGrowStep; // 0 -> BNNewsRoundToPowerOfTwo sets 8
 };
 #endif // D2_DEFINED_D2BnNewsTableStrc
 #ifndef D2_DEFINED_D2BnReadUserDataStrc
@@ -131,18 +131,18 @@ struct TSGrowableArray_Uc {
 
 // Functions
 namespace Bnclient {
-// Initializes the BNet lobby chat message queue via BNMESSQUEUE_Initialize, then returns a pointer to the global sgBNetClientCallbacks structure used for lobby chat callbacks.
-struct D2BNetClientCallbacksStrc * __fastcall BNCLIENT_GetCallbacks();
-// Returns a pointer to the global sgBNetClientCallbacks structure (lobby chat message queue) without initialization; use BNCLIENT_GetCallbacks on first access.
-struct D2BNetClientCallbacksStrc * __stdcall BNCLIENT_GetCallbackTable();
-void __stdcall thunk_BNMESSQUEUE_Shutdown();
+// Initializes the BNet lobby chat message queue via BNMessQueueInit, then returns a pointer to the global sgBNetClientCallbacks structure used for lobby chat callbacks.
+struct D2BNetClientCallbacksStrc * __fastcall GetCallbacks();
+// Returns a pointer to the global sgBNetClientCallbacks structure (lobby chat message queue) without initialization; use GetCallbacks on first access.
+struct D2BNetClientCallbacksStrc * __stdcall GetCallbackTable();
+void __stdcall BNMessQueueShutdownThunk();
 } // namespace Bnclient
 namespace Bnclient { namespace _net_sid {
 // SHA-0 block transform (plain XOR schedule, no rotate). Every state rotate is SHL|SAR on a signed word, so for negative words it differs from both SHA-0 and SHA-1.
 // Name per redivivus issue #36 (asm-verified hash variant, 00523ba0..00523be3).
-void __stdcall SHA0_Transform(uint32_t * pShaCtx);
-void __stdcall NET_SID_CLIENT_ClearSHAContexts();
-void __stdcall NET_SID_CLIENT_ClearIDEAContexts();
+void __stdcall TransformHash(uint32_t * pShaCtx);
+void __stdcall ShaDestroy();
+void __stdcall IdeaDestroy();
 }} // namespace Bnclient::_net_sid
 namespace Bnclient { namespace BNGatewayAccess {
 // @sourcefile .\BNetGW.cpp

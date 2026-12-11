@@ -54,7 +54,7 @@ int * __fastcall Unreferenced_0053b180(D2UnitStrc * pUnit) {
 // codegen-chosen: a static the original never calls, kept by an unevaluated call so VC8 gives it its
 // register convention (client id in EDX, buffer in ECX, size in EAX), as the original has it
 static void thunk_NET_D2GS_SERVER_SendPacketToClient(int32_t nClientId, char * szText, uint32_t nSize) {
-    D2Net::Game::Server::NET_D2GS_SERVER_SendPacketToClient(0, nClientId, szText, nSize);
+    D2Net::Game::Server::SendPacketToClient(0, nClientId, szText, nSize);
 }
 static void * keep_0053b1a0 = (0 ? (thunk_NET_D2GS_SERVER_SendPacketToClient(*(int32_t *)0, *(char * *)0, *(uint32_t *)0), (void *)0) : (void *)0);
 
@@ -65,20 +65,20 @@ int __fastcall SERVERCMD_SendBufferToClient(int32_t nClientId, uint16_t wGuildFl
     sPacket.nPacketId = 0xb2;
     sPacket.nUniqueCode = wUniqueCode;
     Storm::Source::SSTR::SStrCopy(sPacket.szPlayerName, szPlayerName, 0x10);
-    int32_t nSendResult = D2Net::Game::Server::NET_D2GS_SERVER_SendPacketToClient('\0', nClientId, (char*)&sPacket, 0x35);
+    int32_t nSendResult = D2Net::Game::Server::SendPacketToClient('\0', nClientId, (char*)&sPacket, 0x35);
     return nSendResult;
 }
 
 // 1.14d mac: 001b03b8
 void __fastcall NET_D2GS_SERVER_Send_0xB0_ConnectionTerminated(int32_t nClientId) {
     uint8_t nPacketId = 0xb0;
-    D2Net::Game::Server::NET_D2GS_SERVER_SendPacketToClient('\0', nClientId, (char*)&nPacketId, 1);
+    D2Net::Game::Server::SendPacketToClient('\0', nClientId, (char*)&nPacketId, 1);
 }
 
 // 1.14d mac: 001b03e9
 void __fastcall SERVERCMD_SendSingleBytePacket(int32_t nClientId) {
     uint8_t nPacketId = 6;
-    D2Net::Game::Server::NET_D2GS_SERVER_SendPacketToClient('\x01', nClientId, (char*)&nPacketId, 1);
+    D2Net::Game::Server::SendPacketToClient('\x01', nClientId, (char*)&nPacketId, 1);
 }
 
 // 1.14d mac: 001b041a
@@ -86,7 +86,7 @@ void __fastcall NET_D2GS_SERVER_Send_0xB4_ConnectionRefused(int32_t nClientId, i
     D2GSPacketSrv0xB4 sPacket;
     sPacket.nPacketId = 0xb4;
     sPacket.nReason = nReason;
-    D2Net::Game::Server::NET_D2GS_SERVER_SendPacketToClient('\0', nClientId, (char*)&sPacket, 5);
+    D2Net::Game::Server::SendPacketToClient('\0', nClientId, (char*)&sPacket, 5);
 }
 
 } // namespace D2Game::GAME::Server::ServerCmd

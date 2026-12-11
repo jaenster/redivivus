@@ -22,13 +22,13 @@ namespace Bnclient::Debug {
 // Function declarations
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Bnclient)
-void DEBUG_Trace_Unref_00515ec0(char * str);
-void DEBUG_Trace_Unref_00515ed0(char * str);
-void __thiscall DEBUG_LogFormattedMessage(void * pThis, char * szMessage);
-void __fastcall DEBUG_SetLoggingFlag(struct D2IniConfigStrc * nLoggingFlag);
-void DEBUG_Trace(char * str, ...);
-void DEBUG_Trace_Unref_0051d2d0(char * str);
-void DEBUG_Trace_Unref_0051d2e0(char * str);
+void BnclientDebugTrace(char * str);
+void BnclientDebugTrace2(char * str);
+void __thiscall LogFormattedMessage(void * pThis, char * szMessage);
+void __fastcall SetLoggingFlag(struct D2IniConfigStrc * nLoggingFlag);
+void BnclientDebugTrace3(char * str, ...);
+void BnclientDebugTrace4(char * str);
+void BnclientDebugTrace5(char * str);
 #endif // D2_MODULE_Bnclient
 // 1 internal function (defined in .cpp)
 

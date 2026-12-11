@@ -36,7 +36,7 @@
       "namespace": "D2Client::_net_sid",
       "calledFunctions": [
         "SHA0_Update",
-        "SHA0_Transform"
+        "TransformHash"
       ],
       "usedTypes": [
         "uint32_t"

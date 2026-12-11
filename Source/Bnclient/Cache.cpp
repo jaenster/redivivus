@@ -282,8 +282,8 @@ FILETIME lpFileTime_008818ac = FILETIME(); D2_GLOBAL_GUARD(lpFileTime_008818ac, 
 namespace Bnclient::Cache {
 
 // 1.14d mac: 00059616
-// The bncache.dat CRC32 of nByteLen bytes at pbData, without CACHE_ComputeCRC32's argument checks.
-// Expanded inline by CACHE_ReadData for the entry header.
+// The bncache.dat CRC32 of nByteLen bytes at pbData, without sCalcCRC32's argument checks.
+// Expanded inline by ReadData for the entry header.
 static inline uint32_t CACHE_Crc32(uint8_t * pbData, uint32_t nByteLen) {
     uint32_t dwCrc = 0xffffffff;
     for (; nByteLen; --nByteLen, ++pbData) {
@@ -292,7 +292,7 @@ static inline uint32_t CACHE_Crc32(uint8_t * pbData, uint32_t nByteLen) {
     return ~dwCrc;
 }
 
-static uint32_t CACHE_ComputeCRC32(uint8_t * pbData, uint32_t nByteLen) {
+static uint32_t sCalcCRC32(uint8_t * pbData, uint32_t nByteLen) {
     D2_CHECKS_BEGIN;
     D2_CHECK(pbData || !nByteLen);
     if (!pbData && nByteLen) {
@@ -308,7 +308,7 @@ static uint32_t CACHE_ComputeCRC32(uint8_t * pbData, uint32_t nByteLen) {
     return ~dwCrc;
 }
 
-static void CACHE_DecryptBlock(uint32_t * pdwData, uint32_t nByteLen, uint32_t dwKey) {
+static void sDecryptBlock(uint32_t * pdwData, uint32_t nByteLen, uint32_t dwKey) {
     uint32_t nAdjust = 0xeeeeeeee;
     uint32_t nCount = nByteLen >> 2;
     while (nCount--) {
@@ -318,7 +318,7 @@ static void CACHE_DecryptBlock(uint32_t * pdwData, uint32_t nByteLen, uint32_t d
     }
 }
 
-static void CACHE_EncryptBlock(uint32_t * pdwData, uint32_t nByteLen, uint32_t dwKey) {
+static void sEncryptBlock(uint32_t * pdwData, uint32_t nByteLen, uint32_t dwKey) {
     uint32_t nSeed = 0xeeeeeeee;
     uint32_t nCount = nByteLen >> 2;
     if (nCount) {
@@ -336,10 +336,10 @@ static void CACHE_EncryptBlock(uint32_t * pdwData, uint32_t nByteLen, uint32_t d
 }
 
 // 1.14d mac: 00059da0
-static LPFILETIME CACHE_GetFileTime(uint32_t nSecondsFromNow) {
+static LPFILETIME sGetFileTime(uint32_t nSecondsFromNow) {
     // Static local variables (originally global data)
-    static uint32_t gdwCacheLastTickCount; D2_STATIC_GUARD_BSS(gdwCacheLastTickCount, "Bnclient::Cache::CACHE_GetFileTime::gdwCacheLastTickCount");
-    static uint32_t gnCacheLastFileTimeParam; D2_STATIC_GUARD_BSS(gnCacheLastFileTimeParam, "Bnclient::Cache::CACHE_GetFileTime::gnCacheLastFileTimeParam");
+    static uint32_t gdwCacheLastTickCount; D2_STATIC_GUARD_BSS(gdwCacheLastTickCount, "Bnclient::Cache::sGetFileTime::gdwCacheLastTickCount");
+    static uint32_t gnCacheLastFileTimeParam; D2_STATIC_GUARD_BSS(gnCacheLastFileTimeParam, "Bnclient::Cache::sGetFileTime::gnCacheLastFileTimeParam");
 
     _SYSTEMTIME sSystemTime;
     if (nSecondsFromNow == gnCacheLastFileTimeParam) {
@@ -358,7 +358,7 @@ static LPFILETIME CACHE_GetFileTime(uint32_t nSecondsFromNow) {
     return &lpFileTime_008818ac;
 }
 
-static uint32_t __stdcall CACHE_HashString(int32_t nHashType, char * szText) {
+static uint32_t __stdcall Hash(int32_t nHashType, char * szText) {
     uint32_t dwHash = 0x7fed7fed;
     int nHashSeed = -0x11111112;
     for (; szText && *szText != '\0';) {
@@ -371,7 +371,7 @@ static uint32_t __stdcall CACHE_HashString(int32_t nHashType, char * szText) {
     return dwHash;
 }
 
-void __stdcall CACHE_InitCryptTable() {
+void __stdcall InitializeHashSource() {
     uint32_t* pTable = g_pCacheCryptTable;
     if (!pTable) {
       return;
@@ -427,10 +427,10 @@ void __stdcall CACHE_InitCryptTable() {
     }
 }
 
-static uint32_t __stdcall CACHE_FindHashEntry(uint32_t nLocale, char * szText) {
-    uint32_t nHash = CACHE_HashString(0, szText);
-    uint32_t dwHashA = CACHE_HashString(1, szText);
-    uint32_t dwHashB = CACHE_HashString(2, szText);
+static uint32_t __stdcall sFindHashEntry(uint32_t nLocale, char * szText) {
+    uint32_t nHash = Hash(0, szText);
+    uint32_t dwHashA = Hash(1, szText);
+    uint32_t dwHashB = Hash(2, szText);
     uint32_t nHashTableSize = gpCacheFileHeader->nHashTableSize;
     uint32_t nHashSlot = nHash & (nHashTableSize - 1);
     D2BnCacheHashEntryStrc* pHashTable = (D2BnCacheHashEntryStrc*)gpCacheBufferPoolFirst;
@@ -458,9 +458,9 @@ static uint32_t __stdcall CACHE_FindHashEntry(uint32_t nLocale, char * szText) {
 }
 
 // 1.14d mac: 00059e8b
-static void CACHE_RemoveEntry(char * szText) {
+static void sRemoveEntry(char * szText) {
     uint32_t* pBlockIdxField;
-    uint32_t nHashSlot = CACHE_FindHashEntry(0, szText);
+    uint32_t nHashSlot = sFindHashEntry(0, szText);
     D2BnCacheBlockEntryStrc* pCacheBlockTable = gpCacheBlockTable;
     while (nHashSlot != -1) {
       uint32_t uVar1;
@@ -473,7 +473,7 @@ static void CACHE_RemoveEntry(char * szText) {
       }
 
       *pBlockIdxField = -2;
-      nHashSlot = CACHE_FindHashEntry(0, szText);
+      nHashSlot = sFindHashEntry(0, szText);
       pCacheBlockTable = gpCacheBlockTable;
     }
 
@@ -481,7 +481,7 @@ static void CACHE_RemoveEntry(char * szText) {
 }
 
 #if !defined(_WIN32) && (D2_MAC_CARBON || D2_BACKEND_POSIX)  // the non-Windows side runs on a Win32 layer: Win32Mac or Win32Posix
-static void CACHE_BuildFilePath(LPSTR szText) {
+static void sBuildFilePath(LPSTR szText) {
     HANDLE hModule = GetModuleHandle(nullptr);
     GetModuleFileName(hModule, szText, 0x104);
     char* pcSeparator = strchr(szText, 0x5c);
@@ -498,7 +498,7 @@ static void CACHE_BuildFilePath(LPSTR szText) {
     Storm::Source::SSTR::SStrPack(szText, "\\Battle.net Cache", 0x104);
 }
 #else
-static void CACHE_BuildFilePath(LPSTR szText) {
+static void sBuildFilePath(LPSTR szText) {
     int nHResult = SHGetFolderPathA(0, 0x23, 0, 0, szText);
     if (nHResult) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x112);
@@ -515,7 +515,7 @@ static void CACHE_BuildFilePath(LPSTR szText) {
 
 // Closes and deletes the Fog cache file. Closes ghCacheFileHandle if open, builds cache file path to %APPDATA%\Blizzard Entertainment\Diablo II\bncache.dat, and deletes it via DeleteFileA.
 // 1.14d mac: 0005967b
-void __stdcall CACHE_DeleteFile() {
+void __stdcall CacheDeleteFile() {
     char szFilePath[260];
     if (ghCacheFileHandle != (HANDLE)-1) {
       /* HANDLE hObject for CloseHandle */ CloseHandle(ghCacheFileHandle);
@@ -523,14 +523,14 @@ void __stdcall CACHE_DeleteFile() {
     }
 
     szFilePath[0] = '\0';
-    CACHE_BuildFilePath(szFilePath);
+    sBuildFilePath(szFilePath);
     /* LPCSTR lpFileName for DeleteFileA */ DeleteFileA(szFilePath);
 }
 
 // Frees all Fog cache resources. Closes ghCacheFileHandle if open (setting to INVALID_HANDLE_VALUE), frees global hash table if allocated, and resets all cache state.
 // @sourcefile .\CACHE.CPP
 // 1.14d mac: 00058b8f
-void __stdcall CACHE_FreeAll() {
+void __stdcall FreeAll() {
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_00881894);
     gbCacheIsOpen = 0;
     if (gpCacheBlockTable) {
@@ -560,7 +560,7 @@ void __stdcall CACHE_FreeAll() {
 // @sourcefile .\CACHE.CPP
 // EDX dwSize: callers pass the cached block's size; not read here.
 // 1.14d mac: 00058cb5
-int __fastcall CACHE_FreeMem(void * pMem, uint32_t dwSize) {
+int __fastcall FreeMem(void * pMem, uint32_t dwSize) {
     if (!pMem) {
       return 0;
     }
@@ -572,7 +572,7 @@ int __fastcall CACHE_FreeMem(void * pMem, uint32_t dwSize) {
 // Opens the Fog cache file for reading/writing. Creates %APPDATA%\Blizzard Entertainment\Diablo II\bncache.dat if missing, reads hash table header, validates magic/version, allocates hash table memory. Sets ghCacheFileHandle to opened file handle or INVALID_HANDLE_VALUE on error.
 // @sourcefile .\CACHE.CPP
 // 1.14d mac: 00058cf8
-int32_t __stdcall CACHE_Open() {
+int32_t __stdcall Open() {
     char szFilePath[260];
     DWORD nTableRead;
     DWORD nFileSize;
@@ -581,20 +581,20 @@ int32_t __stdcall CACHE_Open() {
 
     EnterCriticalSection(&lpCriticalSection_00881894);
     if (gbCacheIsOpen) {
-      CACHE_FreeAll();
+      FreeAll();
     }
 
     szFilePath[0] = '\0';
-    CACHE_BuildFilePath(szFilePath);
+    sBuildFilePath(szFilePath);
     ghCacheFileHandle = CreateFileA(szFilePath, 0xc0000000, 0, nullptr, 4, 0x80, nullptr);
     if (ghCacheFileHandle == INVALID_HANDLE_VALUE) {
-      CACHE_FreeAll();
+      FreeAll();
       LeaveCriticalSection(&lpCriticalSection_00881894);
       return 0;
     }
 
     g_pCacheCryptTable = (uint32_t*)Storm::Source::SMem::SMemAlloc(0x1400, ".\\CACHE.CPP", 0x193, 0);
-    CACHE_InitCryptTable();
+    InitializeHashSource();
     gpCacheFileHeader = (D2BnCacheFileHeaderStrc*)Storm::Source::SMem::SMemAlloc(sizeof(D2BnCacheFileHeaderStrc), ".\\CACHE.CPP", 0x197, 8);
     nFileSize = GetFileSize(ghCacheFileHandle, nullptr);
     if (nFileSize && nFileSize <= 0xa00000) {
@@ -666,12 +666,12 @@ int32_t __stdcall CACHE_Open() {
         goto invalid;
       }
 
-      if (gpCacheFileHeader->dwHashTableCrc32 != CACHE_ComputeCRC32(gpCacheBufferPoolFirst, nHashBytes)) {
+      if (gpCacheFileHeader->dwHashTableCrc32 != sCalcCRC32(gpCacheBufferPoolFirst, nHashBytes)) {
         nErrorCode = 9;
         goto invalid;
       }
 
-      CACHE_DecryptBlock((uint32_t*)gpCacheBufferPoolFirst, nHashBytes, CACHE_HashString(3, "(hash table)"));
+      sDecryptBlock((uint32_t*)gpCacheBufferPoolFirst, nHashBytes, Hash(3, "(hash table)"));
 
       nBlockBytes = gpCacheFileHeader->nBlockTableSize;
       if (nBlockBytes < 0x400) {
@@ -691,16 +691,16 @@ int32_t __stdcall CACHE_Open() {
         goto invalid;
       }
 
-      if (gpCacheFileHeader->dwBlockTableCrc32 != CACHE_ComputeCRC32((uint8_t*)gpCacheBlockTable, nBlockBytes)) {
+      if (gpCacheFileHeader->dwBlockTableCrc32 != sCalcCRC32((uint8_t*)gpCacheBlockTable, nBlockBytes)) {
         nErrorCode = 12;
         goto invalid;
       }
 
-      CACHE_DecryptBlock((uint32_t*)gpCacheBlockTable, nBlockBytes, CACHE_HashString(3, "(block table)"));
+      sDecryptBlock((uint32_t*)gpCacheBlockTable, nBlockBytes, Hash(3, "(block table)"));
       goto loaded;
 
 invalid:
-      Bnet::BnetLog_WriteLine("WARNING- cache file is invalid. Replacing with new cache file", nErrorCode);
+      Bnet::WriteLine("WARNING- cache file is invalid. Replacing with new cache file", nErrorCode);
     }
 
 create:
@@ -711,10 +711,10 @@ create:
       if (gpCacheBlockTable) {
         Storm::Source::SMem::SMemFree(gpCacheBlockTable, ".\\CACHE.CPP", 0x1fe, 0);
       }
-      CACHE_DeleteFile();
+      CacheDeleteFile();
       ghCacheFileHandle = CreateFileA(szFilePath, 0xc0000000, 0, nullptr, 4, 0x80, nullptr);
       if (ghCacheFileHandle == INVALID_HANDLE_VALUE) {
-        CACHE_FreeAll();
+        FreeAll();
         LeaveCriticalSection(&lpCriticalSection_00881894);
         return 0;
       }
@@ -743,23 +743,23 @@ loaded:
 }
 
 // 1.14d mac: 00059e25
-void __stdcall CACHE_Rebuild() {
+void __stdcall Rebuild() {
     char szFilePath[260];
     if (gbCacheIsOpen) {
-      CACHE_FreeAll();
-      CACHE_DeleteFile();
+      FreeAll();
+      CacheDeleteFile();
     }
 
     szFilePath[0] = '\0';
-    CACHE_BuildFilePath(szFilePath);
+    sBuildFilePath(szFilePath);
     /* LPCSTR lpFileName for DeleteFileA */ DeleteFileA(szFilePath);
-    CACHE_Open();
+    Open();
 }
 
 // Reads and checks the cache entry in block nBlock for szKey and returns its data. On failure it
 // stores why: *pnRebuildReason for damage to the archive itself (bncache.dat is rebuilt),
 // *pnCorruptReason for a bad entry (only the entry is deleted). The header is re-stamped with the
-// current time and written back before the data is read. Expanded inline by CACHE_ReadData.
+// current time and written back before the data is read. Expanded inline by ReadData.
 static D2_FORCEINLINE BOOL CACHE_ReadEntry(char * szKey, FILETIME * pFileTimeOut, uint32_t * * ppDataBuf, LPDWORD pDataSizeOut, uint32_t nBlock, int * pnRebuildReason, int * pnCorruptReason) {
     if (nBlock >= gpCacheFileHeader->nBlockTableSize) {
       *pnRebuildReason = 1;
@@ -801,7 +801,7 @@ static D2_FORCEINLINE BOOL CACHE_ReadEntry(char * szKey, FILETIME * pFileTimeOut
       *pnCorruptReason = 2;
       return FALSE;
     }
-    LPFILETIME pNow = CACHE_GetFileTime(0);
+    LPFILETIME pNow = sGetFileTime(0);
     if (CompareFileTime(pNow, &tEntryHeader.ftCacheExpiry) > 0) {
       *pnCorruptReason = 3;
       return FALSE;
@@ -814,7 +814,7 @@ static D2_FORCEINLINE BOOL CACHE_ReadEntry(char * szKey, FILETIME * pFileTimeOut
       *pFileTimeOut = tEntryHeader.ftFileTime;
     }
 
-    tEntryHeader.ftCurrent = *CACHE_GetFileTime(0);
+    tEntryHeader.ftCurrent = *sGetFileTime(0);
     SetFilePointer(ghCacheFileHandle, gpCacheBlockTable[nBlock].nFileOffset, NULL, FILE_BEGIN);
     tEntryHeader.dwHeaderCrc32 = 0;
     tEntryHeader.dwHeaderCrc32 = CACHE_Crc32((uint8_t*)&tEntryHeader, sizeof(tEntryHeader));
@@ -839,7 +839,7 @@ static D2_FORCEINLINE BOOL CACHE_ReadEntry(char * szKey, FILETIME * pFileTimeOut
       *pnRebuildReason = 7;
       return FALSE;
     }
-    if (tEntryHeader.dwDataCrc32 != CACHE_ComputeCRC32((uint8_t*)*ppDataBuf, *pDataSizeOut)) {
+    if (tEntryHeader.dwDataCrc32 != sCalcCRC32((uint8_t*)*ppDataBuf, *pDataSizeOut)) {
       *pnCorruptReason = 4;
       return FALSE;
     }
@@ -850,7 +850,7 @@ static D2_FORCEINLINE BOOL CACHE_ReadEntry(char * szKey, FILETIME * pFileTimeOut
 // Reads cached data from bncache.dat using key lookup, validates CRC32, and returns decrypted data buffer
 // @sourcefile .\CACHE.CPP
 // 1.14d mac: 000596e5
-BOOL __fastcall CACHE_ReadData(char * szKey, FILETIME * pFileTimeOut, uint32_t * * ppDataBuf, LPDWORD pDataSizeOut) {
+BOOL __fastcall ReadData(char * szKey, FILETIME * pFileTimeOut, uint32_t * * ppDataBuf, LPDWORD pDataSizeOut) {
     if (pFileTimeOut) {
       memset(pFileTimeOut, 0, sizeof(*pFileTimeOut));
     }
@@ -867,7 +867,7 @@ BOOL __fastcall CACHE_ReadData(char * szKey, FILETIME * pFileTimeOut, uint32_t *
     int nRebuildReason = 0;
     int nCorruptReason = 0;
     EnterCriticalSection(&lpCriticalSection_00881894);
-    uint32_t nHashSlot = CACHE_FindHashEntry(0, szKey);
+    uint32_t nHashSlot = sFindHashEntry(0, szKey);
     if (nHashSlot == (uint32_t)-1) {
       LeaveCriticalSection(&lpCriticalSection_00881894);
       return FALSE;
@@ -876,11 +876,11 @@ BOOL __fastcall CACHE_ReadData(char * szKey, FILETIME * pFileTimeOut, uint32_t *
     uint32_t nBlock = ((D2BnCacheHashEntryStrc*)gpCacheBufferPoolFirst)[nHashSlot].dwBlockIndex;
     if (!CACHE_ReadEntry(szKey, pFileTimeOut, ppDataBuf, pDataSizeOut, nBlock, &nRebuildReason, &nCorruptReason)) {
       if (nRebuildReason) {
-        Bnet::BnetLog_WriteLine("bncache.dat is corrupt (%d) - rebuilding archive", nRebuildReason);
-        CACHE_Rebuild();
+        Bnet::WriteLine("bncache.dat is corrupt (%d) - rebuilding archive", nRebuildReason);
+        Rebuild();
       } else {
-        Bnet::BnetLog_WriteLine("File: \'%s\' in bncache.dat is corrupt (%d) - deleting from cache", szKey, nCorruptReason);
-        CACHE_RemoveEntry(szKey);
+        Bnet::WriteLine("File: \'%s\' in bncache.dat is corrupt (%d) - deleting from cache", szKey, nCorruptReason);
+        sRemoveEntry(szKey);
       }
 
       if (*ppDataBuf) {
@@ -894,10 +894,10 @@ BOOL __fastcall CACHE_ReadData(char * szKey, FILETIME * pFileTimeOut, uint32_t *
     return !nCorruptReason && !nRebuildReason;
 }
 
-// Writes data to Fog cache file. Encrypts data using CACHE_EncryptBlock, computes CRC32, seeks to entry offset in ghCacheFileHandle, writes encrypted data. Updates hash table entry with file time, size, and offset.
+// Writes data to Fog cache file. Encrypts data using sEncryptBlock, computes CRC32, seeks to entry offset in ghCacheFileHandle, writes encrypted data. Updates hash table entry with file time, size, and offset.
 // @sourcefile .\CACHE.CPP
 // 1.14d mac: 0005a010
-BOOL __fastcall CACHE_WriteData(char * szCacheKey, LPCVOID pDataToWrite, uint32_t nDataSize, FILETIME * pFileTime, uint32_t nExpiryTime, int32_t nCacheExpiry) {
+BOOL __fastcall WriteData(char * szCacheKey, LPCVOID pDataToWrite, uint32_t nDataSize, FILETIME * pFileTime, uint32_t nExpiryTime, int32_t nCacheExpiry) {
     D2BnCacheEntryHeaderStrc tEntryHeader;
     D2BnCacheEntryHeaderStrc tOldHeader;
 
@@ -907,7 +907,7 @@ BOOL __fastcall CACHE_WriteData(char * szCacheKey, LPCVOID pDataToWrite, uint32_
 
     uint32_t nRebuildReason = 0;
     EnterCriticalSection(&lpCriticalSection_00881894);
-    CACHE_RemoveEntry(szCacheKey);
+    sRemoveEntry(szCacheKey);
 
     uint32_t nNeeded = nDataSize + sizeof(D2BnCacheEntryHeaderStrc);
     uint32_t nBlock = 0;
@@ -937,7 +937,7 @@ BOOL __fastcall CACHE_WriteData(char * szCacheKey, LPCVOID pDataToWrite, uint32_
           break;
         }
 
-        if (CompareFileTime(CACHE_GetFileTime(0), &tOldHeader.ftExpiry) > 0) {
+        if (CompareFileTime(sGetFileTime(0), &tOldHeader.ftExpiry) > 0) {
           break;
         }
       }
@@ -964,9 +964,9 @@ BOOL __fastcall CACHE_WriteData(char * szCacheKey, LPCVOID pDataToWrite, uint32_
     }
 
     {
-      uint32_t nHash0 = CACHE_HashString(0, szCacheKey);
-      uint32_t nHash1 = CACHE_HashString(1, szCacheKey);
-      uint32_t nHash2 = CACHE_HashString(2, szCacheKey);
+      uint32_t nHash0 = Hash(0, szCacheKey);
+      uint32_t nHash1 = Hash(1, szCacheKey);
+      uint32_t nHash2 = Hash(2, szCacheKey);
       uint32_t nSlot = nHash0 & (gpCacheFileHeader->nHashTableSize - 1);
       uint32_t nStartSlot = nSlot;
       D2BnCacheHashEntryStrc* pHashTable = (D2BnCacheHashEntryStrc*)gpCacheBufferPoolFirst;
@@ -999,23 +999,23 @@ BOOL __fastcall CACHE_WriteData(char * szCacheKey, LPCVOID pDataToWrite, uint32_
     memset(&tEntryHeader, 0, sizeof(tEntryHeader));
     tEntryHeader.dwHeaderSize = sizeof(D2BnCacheEntryHeaderStrc);
     {
-      LPFILETIME pNow = CACHE_GetFileTime(0);
+      LPFILETIME pNow = sGetFileTime(0);
       tEntryHeader.ftNow.dwLowDateTime = pNow->dwLowDateTime;
       tEntryHeader.ftNow.dwHighDateTime = pNow->dwHighDateTime;
       tEntryHeader.ftFileTime.dwLowDateTime = pFileTime->dwLowDateTime;
       tEntryHeader.ftFileTime.dwHighDateTime = pFileTime->dwHighDateTime;
-      LPFILETIME pExpiry = CACHE_GetFileTime(nExpiryTime);
+      LPFILETIME pExpiry = sGetFileTime(nExpiryTime);
       tEntryHeader.ftExpiry.dwLowDateTime = pExpiry->dwLowDateTime;
       tEntryHeader.ftExpiry.dwHighDateTime = pExpiry->dwHighDateTime;
-      LPFILETIME pCacheExpiry = CACHE_GetFileTime(nCacheExpiry);
+      LPFILETIME pCacheExpiry = sGetFileTime(nCacheExpiry);
       tEntryHeader.ftCacheExpiry.dwLowDateTime = pCacheExpiry->dwLowDateTime;
       tEntryHeader.ftCacheExpiry.dwHighDateTime = pCacheExpiry->dwHighDateTime;
-      LPFILETIME pCurrent = CACHE_GetFileTime(0);
+      LPFILETIME pCurrent = sGetFileTime(0);
       tEntryHeader.ftCurrent.dwLowDateTime = pCurrent->dwLowDateTime;
       tEntryHeader.ftCurrent.dwHighDateTime = pCurrent->dwHighDateTime;
     }
     strcpy(tEntryHeader.szKey, szCacheKey);
-    tEntryHeader.dwDataCrc32 = CACHE_ComputeCRC32((uint8_t*)pDataToWrite, nDataSize);
+    tEntryHeader.dwDataCrc32 = sCalcCRC32((uint8_t*)pDataToWrite, nDataSize);
     {
       uint32_t nLeft = sizeof(tEntryHeader);
       uint8_t* pByte = (uint8_t*)&tEntryHeader;
@@ -1054,8 +1054,8 @@ BOOL __fastcall CACHE_WriteData(char * szCacheKey, LPCVOID pDataToWrite, uint32_
       uint32_t* pBuffer = (uint32_t*)Storm::Source::SMem::SMemAlloc(nHashBytes > nBlockBytes ? nHashBytes : nBlockBytes, ".\\CACHE.CPP", 0x391, 0);
       SetFilePointer(ghCacheFileHandle, gpCacheFileHeader->dwHashTableOffset, nullptr, 0);
       memcpy(pBuffer, gpCacheBufferPoolFirst, nHashBytes);
-      CACHE_EncryptBlock(pBuffer, nHashBytes, CACHE_HashString(3, "(hash table)"));
-      gpCacheFileHeader->dwHashTableCrc32 = CACHE_ComputeCRC32((uint8_t*)pBuffer, nHashBytes);
+      sEncryptBlock(pBuffer, nHashBytes, Hash(3, "(hash table)"));
+      gpCacheFileHeader->dwHashTableCrc32 = sCalcCRC32((uint8_t*)pBuffer, nHashBytes);
       WriteFile(ghCacheFileHandle, pBuffer, nHashBytes, &nBytes, nullptr);
       if (nBytes != nHashBytes) {
         Storm::Source::SMem::SMemFree(pBuffer, ".\\CACHE.CPP", 0x39d, 0);
@@ -1065,8 +1065,8 @@ BOOL __fastcall CACHE_WriteData(char * szCacheKey, LPCVOID pDataToWrite, uint32_
 
       SetFilePointer(ghCacheFileHandle, gpCacheFileHeader->dwBlockTableOffset, nullptr, 0);
       memcpy(pBuffer, gpCacheBlockTable, nBlockBytes);
-      CACHE_EncryptBlock(pBuffer, nBlockBytes, CACHE_HashString(3, "(block table)"));
-      gpCacheFileHeader->dwBlockTableCrc32 = CACHE_ComputeCRC32((uint8_t*)pBuffer, nBlockBytes);
+      sEncryptBlock(pBuffer, nBlockBytes, Hash(3, "(block table)"));
+      gpCacheFileHeader->dwBlockTableCrc32 = sCalcCRC32((uint8_t*)pBuffer, nBlockBytes);
       WriteFile(ghCacheFileHandle, pBuffer, nBlockBytes, &nBytes, nullptr);
       Storm::Source::SMem::SMemFree(pBuffer, ".\\CACHE.CPP", 0x3ab, 0);
       if (nBytes != nBlockBytes) {
@@ -1097,19 +1097,19 @@ BOOL __fastcall CACHE_WriteData(char * szCacheKey, LPCVOID pDataToWrite, uint32_
     goto done;
 
 rebuild:
-    Bnet::BnetLog_WriteLine("bncache.dat is corrupt (%d) - rebuilding archive", nRebuildReason);
-    CACHE_Rebuild();
+    Bnet::WriteLine("bncache.dat is corrupt (%d) - rebuilding archive", nRebuildReason);
+    Rebuild();
 done:
     LeaveCriticalSection(&lpCriticalSection_00881894);
     return nRebuildReason == 0;
 }
 
-void StaticInit_CriticalSection_00881894() {
+void StaticInitCacheCriticalSection() {
     InitializeCriticalSection(&lpCriticalSection_00881894);
-    atexit(StaticFini_CriticalSection_00881894);
+    atexit(StaticFiniCacheCriticalSection);
 }
 
-void StaticFini_CriticalSection_00881894() {
+void StaticFiniCacheCriticalSection() {
     /* LPCRITICAL_SECTION lpCriticalSection for DeleteCriticalSection */ DeleteCriticalSection(&lpCriticalSection_00881894);
 }
 

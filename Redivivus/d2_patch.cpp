@@ -150,7 +150,7 @@ void CountClientPackets(char* pBytes, uint32_t nSize) {
         if (++g_anClientPktCount[byPacketId] <= 2)
             D2TraceFmt("SPKT %02X", (unsigned)byPacketId);
         int nVariableSize = 0;
-        if (!D2Net::Game::Server::NET_D2GS_CLIENT_GetIncomingPacketSizeFromTableAndVariableSize(pBytes, nSize, &nVariableSize))
+        if (!D2Net::Game::Server::GetIncomingPacketSizeFromTableAndVariableSize(pBytes, nSize, &nVariableSize))
             return;
         if (byPacketId >= 0xaf) return;
         uint16_t nStep = (uint16_t)nVariableSize;

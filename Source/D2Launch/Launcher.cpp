@@ -54,7 +54,7 @@ namespace D2Launch::Launcher {
 // 1.14d mac: 002ba4fc
 int __fastcall LAUNCHER_InitNetworkLobbyQueue(D2IniConfigStrc * pIniConfig) {
     if (!pIniConfig->pBNetClientCallbacks) {
-      gpBNetCallbacks = Bnclient::BNCLIENT_GetCallbacks();
+      gpBNetCallbacks = Bnclient::GetCallbacks();
       if (!gpBNetCallbacks) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x94);
         exit(-1);
@@ -69,7 +69,7 @@ int __fastcall LAUNCHER_InitNetworkLobbyQueue(D2IniConfigStrc * pIniConfig) {
 
 void __stdcall LAUNCHER_ClearBNetCallbacksAndShutdown() {
     gpBNetCallbacks = 0;
-    Bnclient::thunk_BNMESSQUEUE_Shutdown();
+    Bnclient::BNMessQueueShutdownThunk();
 }
 
 // 1.14d mac: 002ba568

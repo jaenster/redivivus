@@ -4,7 +4,7 @@
   "file": "Source/Bnclient/XSha1.cpp",
   "functions": [
     {
-      "name": "SHA0_Transform",
+      "name": "TransformHash",
       "address": "00523af0",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "SHA0_Transform"
+        "TransformHash"
       ],
       "usedTypes": [
         "uint32_t"
@@ -28,7 +28,7 @@
       ]
     },
     {
-      "name": "NET_SID_CLIENT_ClearSHAContexts",
+      "name": "ShaDestroy",
       "address": "005241a0",
       "lines": [
         {
@@ -38,13 +38,13 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "NET_SID_CLIENT_ClearSHAContexts",
+        "ShaDestroy",
         "memset"
       ],
       "dh": "63e60d1b"
     },
     {
-      "name": "NET_SID_CLIENT_GetSHAState",
+      "name": "ShaGetLastHash",
       "address": "005241c0",
       "lines": [
         {
@@ -54,7 +54,7 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "NET_SID_CLIENT_GetSHAState"
+        "ShaGetLastHash"
       ],
       "usedTypes": [
         "int32_t",
@@ -73,7 +73,7 @@
       ]
     },
     {
-      "name": "NET_SID_CLIENT_SHA1Compress",
+      "name": "ShaHash",
       "address": "00524200",
       "lines": [
         {
@@ -83,8 +83,8 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "NET_SID_CLIENT_SHA1Compress",
-        "SHA0_Transform"
+        "ShaHash",
+        "TransformHash"
       ],
       "usedTypes": [
         "int32_t",
@@ -107,7 +107,7 @@
       ]
     },
     {
-      "name": "NET_SID_CLIENT_InitSHAContext",
+      "name": "ShaInitialize",
       "address": "00524280",
       "lines": [
         {
@@ -117,7 +117,7 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "NET_SID_CLIENT_InitSHAContext"
+        "ShaInitialize"
       ],
       "usedTypes": [
         "int32_t",

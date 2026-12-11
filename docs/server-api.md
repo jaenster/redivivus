@@ -32,7 +32,7 @@ Three fields of `rd_server_config` shape what clients meet:
 **One connection per address is the engine's default**, and it is what drops joins when a host
 runs more than one game: Fog's game server (`QServer98::CreateSocketOnline`) starts with a limit
 of one connection per IP address, which the engine's own host raises through D2Net's
-`NET_SetPlayersCount` (the client hosting a TCP/IP game sets 8). Over the limit the accept loop
+`SetPlayersCount` (the client hosting a TCP/IP game sets 8). Over the limit the accept loop
 closes the new connection before the client's game logon is read (no `validate_join`, the client
 sees a closed socket), and it may disconnect the client already connected from that address with
 it; an address that reconnects more than `2 * limit + 3` times in 15 seconds is banned. Every
@@ -40,7 +40,7 @@ client behind one address - a proxy, a realm edge, a NAT, clients on the same ma
 that one connection. A host whose clients can share an address sets `connections_per_ip` to -1:
 no limit, and with it no reconnect ban (both are the engine's, keyed on the same number).
 
-**The raw stream** is the engine's own uncompressed path: `NET_D2GS_SERVER_SendPacketToClient`
+**The raw stream** is the engine's own uncompressed path: `SendPacketToClient`
 sends a mode-2 packet as it is, and `0xAF00` is the greeting a single-player connection gets,
 which puts a stock client in its unframed receive path. With `raw_stream` every packet takes
 that path and each accepted client is greeted with `0xAF00`. The default is the Battle.net

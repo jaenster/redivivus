@@ -19,11 +19,11 @@ namespace Bnclient::Bnet {
 // Function declarations
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Bnclient)
-int BNET_LogIndent(int32_t nIndentAction, int32_t nDelta);
-void BnetLog_WriteLine(char * Format, ...);
-void StaticInit_6cae80();
-void StaticFini_CriticalSection_00881860();
-void StaticFini_gnBnetLogFileHandle();
+int LogIndent(int32_t nIndentAction, int32_t nDelta);
+void WriteLine(char * Format, ...);
+void StaticInitBnetLogCriticalSection();
+void StaticFiniBnetLogCriticalSection();
+void StaticFiniGnBnetLogFileHandle();
 #endif // D2_MODULE_Bnclient
 
 } // namespace Bnclient::Bnet

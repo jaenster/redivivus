@@ -825,7 +825,7 @@
       "calledFunctions": [
         "WARDEN_Initialize",
         "WARDEN_Cleanup",
-        "BNCLIENT_GetCallbackTable",
+        "GetCallbackTable",
         "WARDEN_ResolveAndLoadModule",
         "WARDEN_ActivatePendingModule"
       ],

@@ -984,7 +984,7 @@ void __stdcall WARDEN_Cleanup() {
 BOOL __fastcall WARDEN_Initialize(uint32_t dwModuleParam) {
     WARDEN_Cleanup();
     gpWardenModuleParam = dwModuleParam;
-    sgpUnknownSequence = Bnclient::BNCLIENT_GetCallbackTable();
+    sgpUnknownSequence = Bnclient::GetCallbackTable();
     if (!sgpUnknownSequence) {
       return FALSE;
     }

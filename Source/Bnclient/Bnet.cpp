@@ -14,27 +14,27 @@ static _RTL_CRITICAL_SECTION lpCriticalSection_00881860 = {}; D2_STATIC_GUARD(lp
 namespace Bnclient::Bnet {
 
 // 1.14d mac: 0005ab96
-int BNET_LogIndent(int32_t nIndentAction, int32_t nDelta) {
+int LogIndent(int32_t nIndentAction, int32_t nDelta) {
     int nResult = 0;
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_00881860);
     if (nIndentAction == 1) {
       if (!(gbBnetLogInitialized & 1)) {
         gbBnetLogInitialized |= 1;
         Storm::Source::SLog::SLogCreate("BnetLog.txt", 0, &gnBnetLogFileHandle);
-        atexit(StaticFini_gnBnetLogFileHandle);
+        atexit(StaticFiniGnBnetLogFileHandle);
       }
 
       Storm::Source::SLog::SLogClose(gnBnetLogFileHandle);
       if (!(gbBnetLogInitialized & 1)) {
         gbBnetLogInitialized |= 1;
         Storm::Source::SLog::SLogCreate("BnetLog.txt", 0, &gnBnetLogFileHandle);
-        atexit(StaticFini_gnBnetLogFileHandle);
+        atexit(StaticFiniGnBnetLogFileHandle);
       }
 
       Storm::Source::SLog::SLogCreate("BnetLog.txt", 0, &gnBnetLogFileHandle);
       nResult = 1;
     } else if (nIndentAction == 2) {
-      Storm::Source::SLog::SLogSetIndent(*(uint32_t*)BNCLIENT_GetBnetLogFilestream(), nDelta);
+      Storm::Source::SLog::SLogSetIndent(*(uint32_t*)GetBnetLogFilestream(), nDelta);
     }
 
     /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_00881860);
@@ -42,7 +42,7 @@ int BNET_LogIndent(int32_t nIndentAction, int32_t nDelta) {
 }
 
 // 1.14d mac: 0005aae3
-void BnetLog_WriteLine(char * Format, ...) {
+void WriteLine(char * Format, ...) {
     va_list __va;
     va_start(__va, Format);
     char szBuf[512];
@@ -52,23 +52,23 @@ void BnetLog_WriteLine(char * Format, ...) {
     if (!(gbBnetLogInitialized & 1)) {
       gbBnetLogInitialized |= 1;
       Storm::Source::SLog::SLogCreate("BnetLog.txt", 0, &gnBnetLogFileHandle);
-      atexit(StaticFini_gnBnetLogFileHandle);
+      atexit(StaticFiniGnBnetLogFileHandle);
     }
 
     Storm::Source::SLog::SLogWrite(gnBnetLogFileHandle, szBuf);
     /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_00881860);
 }
 
-void StaticInit_6cae80() {
+void StaticInitBnetLogCriticalSection() {
     InitializeCriticalSection(&lpCriticalSection_00881860);
-    atexit(StaticFini_CriticalSection_00881860);
+    atexit(StaticFiniBnetLogCriticalSection);
 }
 
-void StaticFini_CriticalSection_00881860() {
+void StaticFiniBnetLogCriticalSection() {
     /* LPCRITICAL_SECTION lpCriticalSection for DeleteCriticalSection */ DeleteCriticalSection(&lpCriticalSection_00881860);
 }
 
-void StaticFini_gnBnetLogFileHandle() {
+void StaticFiniGnBnetLogFileHandle() {
     Storm::Source::SLog::SLogClose(gnBnetLogFileHandle);
 }
 

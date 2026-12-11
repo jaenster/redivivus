@@ -103,107 +103,107 @@ namespace D2MCPClient::McpConnect {
 HANDLE __stdcall GetMCPThread();
 void __stdcall FreeMCP();
 int32_t __stdcall HasPeerName();
-BOOL __stdcall NET_MCP_CLIENT_ReadAndParsePacket();
+BOOL __stdcall ReadAndParsePacket();
 char * __stdcall GetD2GSConnectIp();
 int16_t __stdcall GetD2GSRequestId();
 int32_t __stdcall GetD2GSGameToken();
 void __stdcall SetD2GSJoinResult(int32_t nResult);
 int32_t __stdcall GetD2GSJoinResult();
-BOOL __stdcall MCPSTATE_GetConnectionEstablished();
-void __stdcall MCPSTATE_SetConnectionEstablished(BOOL bEstablished);
-BOOL __stdcall MCPSTATE_GetCharLogonSuccess();
-void __stdcall MCPSTATE_SetCharLogonSuccess(BOOL bSuccess);
-BOOL __stdcall MCPSTATE_GetJoinGameSuccess();
-void __stdcall MCPSTATE_SetJoinGameSuccess(BOOL bSuccess);
-BOOL __stdcall MCPSTATE_GetCreateGameSuccess();
-void __stdcall MCPSTATE_SetCreateGameSuccess(BOOL bSuccess);
-struct D2McpGameInfoStrc * __stdcall MCPCONNECT_GetCharSelectBuffer();
-void __stdcall MCPCONNECT_ClearCharSelectBuffer();
-uint32_t __stdcall MCPCONNECT_GetD2GSGameHash();
-void __stdcall MCPCONNECT_SendCharCreate(char * szCharName, uint32_t dwArg1, uint32_t dwArg2);
-void __stdcall thunk_NET_MCP_CLIENT_Send_0x07_CharLogon(char * szText);
-uint32_t __stdcall MCPSTATE_GetJoinTimestamp();
-BOOL __stdcall getIsMPCJoinSuccesfull();
+BOOL __stdcall MCPStateGetConnectionEstablished();
+void __stdcall MCPStateSetConnectionEstablished(BOOL bEstablished);
+BOOL __stdcall MCPStateGetCharLogonSuccess();
+void __stdcall MCPStateSetCharLogonSuccess(BOOL bSuccess);
+BOOL __stdcall MCPStateGetJoinGameSuccess();
+void __stdcall MCPStateSetJoinGameSuccess(BOOL bSuccess);
+BOOL __stdcall MCPStateGetCreateGameSuccess();
+void __stdcall MCPStateSetCreateGameSuccess(BOOL bSuccess);
+struct D2McpGameInfoStrc * __stdcall GetCharSelectBuffer();
+void __stdcall ClearCharSelectBuffer();
+uint32_t __stdcall GetD2GSGameHash();
+void __stdcall SendCharCreate(char * szCharName, uint32_t dwArg1, uint32_t dwArg2);
+void __stdcall SendCharLogonThunk(char * szText);
+uint32_t __stdcall MCPStateGetJoinTimestamp();
+BOOL __stdcall GetIsMPCJoinSuccesfull();
 void __stdcall SetIsMPCJoinSuccesfull(BOOL bSuccess);
-void * __stdcall MCPCONNECT_GetCharListPacket();
+void * __stdcall GetCharListPacket();
 void __stdcall CopyCharListToGlobal(char * pBytes, uint32_t nSize);
-void __stdcall MCPCONNECT_CreateThread(uint32_t * pSrcState);
-void __fastcall NET_MCP_CLIENT_Send_0x03_CreateGame(mcp0x03data * pMcpData, int16_t nRequestId);
-void __fastcall NET_MCP_CLIENT_Send_0x04_JoinGame(char * szGameName, char * szGamePassword, uint16_t nRequestId);
-void __fastcall NET_MCP_CLIENT_Send_0x05_GameList(char * szText, uint16_t wRequestIdArg);
-void __fastcall NET_MCP_CLIENT_Send_0x06_GameInfo(char * szText, uint16_t wRequestIdArg);
-void __fastcall NET_MCP_CLIENT_Send_0x0A_CharDelete(char * szCharName, uint16_t wRequestIdArg);
-void __fastcall NET_MCP_CLIENT_Send_0x18_CharUpgrade(char * szCharName);
-void __fastcall NET_MCP_CLIENT_Send_0x11_RequestLadderData(uint8_t nLadderFilterMode, uint16_t wRequestId);
-void __stdcall NET_MCP_CLIENT_Send_0x12_MOTD();
-void __stdcall NET_MCP_CLIENT_Send_0x13_CancelGameCreate();
+void __stdcall MCPConnectCreateThread(uint32_t * pSrcState);
+void __fastcall SendCreateGame(mcp0x03data * pMcpData, int16_t nRequestId);
+void __fastcall SendJoinGame(char * szGameName, char * szGamePassword, uint16_t nRequestId);
+void __fastcall SendGameList(char * szText, uint16_t wRequestIdArg);
+void __fastcall SendGameInfo(char * szText, uint16_t wRequestIdArg);
+void __fastcall SendCharDelete(char * szCharName, uint16_t wRequestIdArg);
+void __fastcall SendCharUpgrade(char * szCharName);
+void __fastcall SendRequestLadderData(uint8_t nLadderFilterMode, uint16_t wRequestId);
+void __stdcall SendMotd();
+void __stdcall SendCancelGameCreate();
 // Tail-calls MCPSend and returns that BOOL in EAX; its only caller tests EAX to decide whether the realm character-list request failed. Typed void, that decision came from an uninitialised local.
-int __stdcall NET_MCP_CLIENT_Send_0x19_CharList2();
-void __fastcall NET_MCP_CLIENT_Send_0x16_CharRank(char * szText, uint32_t dwField1, uint32_t dwField2);
-void __fastcall MCPCONNECT_SetGameListCallbacks(pfnMCPGameListEntry pfnEntryCallback, pfnVoidNoArgCallback pfnCompleteCallback);
-void __fastcall MCPCONNECT_SetMessageCallback(pfnMCPMessage pfnCallback);
+int __stdcall SendCharList2();
+void __fastcall SendCharRank(char * szText, uint32_t dwField1, uint32_t dwField2);
+void __fastcall SetGameListCallbacks(pfnMCPGameListEntry pfnEntryCallback, pfnVoidNoArgCallback pfnCompleteCallback);
+void __fastcall SetMessageCallback(pfnMCPMessage pfnCallback);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2MCPClient)
-int16_t __stdcall SFILE_GetSearchLocale();
-BOOL __fastcall NET_MCP_CLIENT_IncomingReturn_Unref_0043f840(char * pBytes, uint32_t nSize);
-BOOL __fastcall NET_MCP_CLIENT_IncomingReturn_Unref_004473f0(char * pBytes, uint32_t nSize);
-BOOL __fastcall NET_MCP_CLIENT_IncomingReturn_Unref_004476f0(char * pBytes, uint32_t nSize);
-void __stdcall MCPSTATE_SetListGameSuccess(BOOL bSuccess);
-BOOL __stdcall MCPSTATE_GetListGameSuccess();
-BOOL __stdcall MCPSTATE_GetCharDeleteSuccess();
-void __stdcall MCPSTATE_SetCharDeleteSuccess(BOOL bSuccess);
-int32_t __stdcall MCPCONNECT_GetGameNameAndPassword(char * pGameNameOut, char * pPasswordOut);
-void __stdcall MCPCONNECT_SetGameNameAndPassword(int32_t nDifficulty, char * szGameName, char * szPassword);
-uint32_t __stdcall MCPSTATE_GetCharUpgradeSuccess();
-void __stdcall MCPSTATE_SetCharUpgradeSuccess(BOOL bSuccess);
-uint32_t __stdcall MCPSTATE_GetCharCreateSuccess();
-void __stdcall MCPSTATE_SetCharCreateSuccess(BOOL bSuccess);
-uint32_t __stdcall MCPCONNECT_GetD2GSConnectReady();
-void __stdcall MCPSTATE_SetD2GSConnectReady(BOOL bReady);
-void __stdcall MCPSTATE_SetJoinTimestamp(uint32_t nJoinTimestamp);
+int16_t __stdcall SFileGetSearchLocale();
+BOOL __fastcall IncomingReturn(char * pBytes, uint32_t nSize);
+BOOL __fastcall IncomingReturn2(char * pBytes, uint32_t nSize);
+BOOL __fastcall IncomingReturn3(char * pBytes, uint32_t nSize);
+void __stdcall MCPStateSetListGameSuccess(BOOL bSuccess);
+BOOL __stdcall MCPStateGetListGameSuccess();
+BOOL __stdcall MCPStateGetCharDeleteSuccess();
+void __stdcall MCPStateSetCharDeleteSuccess(BOOL bSuccess);
+int32_t __stdcall GetGameNameAndPassword(char * pGameNameOut, char * pPasswordOut);
+void __stdcall SetGameNameAndPassword(int32_t nDifficulty, char * szGameName, char * szPassword);
+uint32_t __stdcall MCPStateGetCharUpgradeSuccess();
+void __stdcall MCPStateSetCharUpgradeSuccess(BOOL bSuccess);
+uint32_t __stdcall MCPStateGetCharCreateSuccess();
+void __stdcall MCPStateSetCharCreateSuccess(BOOL bSuccess);
+uint32_t __stdcall GetD2GSConnectReady();
+void __stdcall MCPStateSetD2GSConnectReady(BOOL bReady);
+void __stdcall MCPStateSetJoinTimestamp(uint32_t nJoinTimestamp);
 void __stdcall McpConnectionLoop(int * pnParam);
 // lpStartAddress parameter of CreateThread
 uint32_t __stdcall ThreadHandler();
-int32_t __fastcall NET_MCP_CLIENT_Send_0x01_StartUp(int * pnStartupInfo);
-void __fastcall NET_MCP_CLIENT_Send_0x02_CharCreate(char * szCharName, DWORD dwCharClassFlags, WORD dwUnused);
-void __fastcall NET_MCP_CLIENT_Send_0x07_CharLogon(char * szText);
-void __fastcall NET_MCP_CLIENT_Send_0x08(char * szText, uint16_t wRequestIdArg);
-void __fastcall NET_MCP_CLIENT_Send_0x09(char * szText, uint16_t wRequestIdArg);
-void __fastcall NET_MCP_CLIENT_Send_0x0B(char * szText1, char * szText2);
-void __fastcall NET_MCP_CLIENT_Send_0x0C(char * szText);
-void __stdcall NET_MCP_CLIENT_Send_0x0D();
-void __stdcall NET_MCP_CLIENT_Send_0x0F();
-void __stdcall NET_MCP_CLIENT_Send_0x10();
-BOOL __fastcall NET_MCP_CLIENT_IncomingReturn(char * pBytes, uint32_t nSize);
-BOOL __fastcall MCP_INCOMING_SetD2GSJoinResultAndSignal(char * pPacket);
-BOOL __fastcall NET_MCP_CLIENT_Incoming0x02(char * pBytes, uint32_t nSize);
-BOOL __fastcall NET_MCP_CLIENT_Incoming0x07(char * pBytes, uint32_t nSize);
-BOOL __fastcall NET_MCP_CLIENT_Incoming0x03(char * pBytes, uint32_t nSize);
-BOOL __fastcall NET_MCP_CLIENT_Incoming0x04(struct MCPPacketSrv0x04 * pBytes, uint32_t nSize);
-BOOL __fastcall NET_MCP_CLIENT_Incoming0x06(char * pBytes, uint32_t nSize);
-BOOL __fastcall NET_MCP_CLIENT_Incoming0x08(char * pBytes, uint32_t nSize);
-BOOL __fastcall NET_MCP_CLIENT_Incoming0x09(char * pBytes, uint32_t nSize);
-BOOL __fastcall NET_MCP_CLIENT_Incoming0x0A(char * pBytes, uint32_t nSize);
-BOOL __fastcall NET_MCP_CLIENT_Incoming0x18(char * pBytes, uint32_t nSize);
-BOOL __fastcall NET_MCP_CLIENT_Incoming0x0B(char * pBytes, uint32_t nSize);
-BOOL __fastcall NET_MCP_CLIENT_Incoming0x0C(char * pBytes, uint32_t nSize);
+int32_t __fastcall SendStartUp(int * pnStartupInfo);
+void __fastcall SendCharCreate2(char * szCharName, DWORD dwCharClassFlags, WORD dwUnused);
+void __fastcall SendCharLogon(char * szText);
+void __fastcall SendUnknown1(char * szText, uint16_t wRequestIdArg);
+void __fastcall SendUnknown2(char * szText, uint16_t wRequestIdArg);
+void __fastcall SendUnknown3(char * szText1, char * szText2);
+void __fastcall SendUnknown4(char * szText);
+void __stdcall SendUnknown5();
+void __stdcall SendUnknown6();
+void __stdcall SendUnknown7();
+BOOL __fastcall IncomingReturn4(char * pBytes, uint32_t nSize);
+BOOL __fastcall IncomingSetD2GSJoinResultAndSignal(char * pPacket);
+BOOL __fastcall ReceiveCharCreate(char * pBytes, uint32_t nSize);
+BOOL __fastcall ReceiveCharLogon(char * pBytes, uint32_t nSize);
+BOOL __fastcall ReceiveCreateGame(char * pBytes, uint32_t nSize);
+BOOL __fastcall ReceiveJoinGame(struct MCPPacketSrv0x04 * pBytes, uint32_t nSize);
+BOOL __fastcall ReceiveGameInfo(char * pBytes, uint32_t nSize);
+BOOL __fastcall ReceiveUnknown1(char * pBytes, uint32_t nSize);
+BOOL __fastcall ReceiveUnknown2(char * pBytes, uint32_t nSize);
+BOOL __fastcall ReceiveCharDelete(char * pBytes, uint32_t nSize);
+BOOL __fastcall ReceiveCharUpgrade(char * pBytes, uint32_t nSize);
+BOOL __fastcall ReceiveUnknown3(char * pBytes, uint32_t nSize);
+BOOL __fastcall ReceiveUnknown4(char * pBytes, uint32_t nSize);
 // Handles incoming MCP packet 0x0E. Parses the null-terminated string starting at offset 1 of the packet data and forwards it with its computed length.
-BOOL __fastcall NET_MCP_CLIENT_Incoming0x0E(char * pBytes, uint32_t nSize);
-BOOL __fastcall NET_MCP_CLIENT_Incoming0x0D(char * pBytes, uint32_t nSize);
-BOOL __fastcall NET_MCP_CLIENT_Incoming0x0F(char * pBytes, uint32_t nSize);
-BOOL __fastcall NET_MCP_CLIENT_Incoming0x10(char * pBytes, uint32_t nSize);
-BOOL __fastcall NET_MCP_CLIENT_Incoming0x11(char * pBytes, uint32_t nSize);
-BOOL __fastcall NET_MCP_CLIENT_Incoming0x12(char * pBytes, uint32_t nSize);
-BOOL __fastcall NET_MCP_CLIENT_Incoming0x14(char * pBytes, uint32_t nSize);
-BOOL __fastcall NET_MCP_CLIENT_Incoming0x17(char * pBytes, uint32_t nSize);
-BOOL __fastcall NET_MCP_CLIENT_Incoming0x19(char * pBytes, uint32_t nSize);
+BOOL __fastcall ReceiveGameNameAndPassword(char * pBytes, uint32_t nSize);
+BOOL __fastcall ReceiveUnknown5(char * pBytes, uint32_t nSize);
+BOOL __fastcall ReceiveUnknown6(char * pBytes, uint32_t nSize);
+BOOL __fastcall ReceiveGameServerAddress(char * pBytes, uint32_t nSize);
+BOOL __fastcall ReceiveLadderData(char * pBytes, uint32_t nSize);
+BOOL __fastcall ReceiveMotd(char * pBytes, uint32_t nSize);
+BOOL __fastcall ReceiveCreateQueue(char * pBytes, uint32_t nSize);
+BOOL __fastcall ReceiveCharList(char * pBytes, uint32_t nSize);
+BOOL __fastcall ReceiveCharList2(char * pBytes, uint32_t nSize);
 // REALM (MCP) PACKET HANDLER
 // Table: Src::McpConnect::INCOMING at 0x0070ED00 (26 entries)
 // Packet format: Size(2, LE) | Data(...) - first byte of data is packet type
 // Validates *pBytes <= 0x19, calls handler from pointer table.
 BOOL __fastcall HandleIncomingPacket(char * pBytes, uint32_t nSize);
-BOOL __fastcall MCPCONNECT_SocketCallback_Dispatch(uint8_t * pPacketBuf, int nPacketSize, void * pContext);
-void __stdcall MCPCONNECT_SanitizeWideString(uint16_t * wszText);
+BOOL __fastcall SocketCallbackDispatch(uint8_t * pPacketBuf, int nPacketSize, void * pContext);
+void __stdcall SanitizeWideString(uint16_t * wszText);
 // MCP 0x05 reply handler = REALM GAMELIST entry (one game per packet) AND join-info.
 // Stores into g_CharSelectBuffer struct (base 0x799108); JoinOrCreateGame polls it and
 // calls OOGMENU_AddGameToCache per game, refreshing the JOIN-screen list.
@@ -221,7 +221,7 @@ void __stdcall MCPCONNECT_SanitizeWideString(uint16_t * wszText);
 // => realm game list = N per-game 0x05 packets + a final 0x05 packet with token=-2.
 // This is NOT one concatenated packet, and NOT BNCS SID_GETADVLISTEX (that path is TCP/IP
 // only, via OOGUTIL_RequestGameListFromServer / g_pBNetGameListData).
-BOOL __fastcall NET_MCP_CLIENT_Incoming0x05(char * pBytes, uint32_t nSize);
+BOOL __fastcall ReceiveGameList(char * pBytes, uint32_t nSize);
 #endif // D2_MODULE_D2MCPClient
 // 1 internal function (defined in .cpp)
 

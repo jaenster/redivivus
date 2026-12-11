@@ -27,7 +27,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) BigData {
 #define D2_DEFINED_D2Srp
 struct D2Srp {
     /* 0x00 */ int bInitialized; // 1 once N/g set
-    /* 0x04 */ struct BigData * pGenerator; // SRP generator g bignum (47; built from SRP_SetParameters p1/p2, PowMod base)
+    /* 0x04 */ struct BigData * pGenerator; // SRP generator g bignum (47; built from SetParameters p1/p2, PowMod base)
     /* 0x08 */ struct BigData * pModulusN; // SRP modulus N bignum (32 bytes; PowMod/MulMod modulus, B reduced by it)
     /* 0x0C */ uint8_t aRandomPoolA[20]; // SHA1 random pool seed/A
     /* 0x20 */ uint8_t aRandomPoolB[20]; // SHA1 random pool counter/B

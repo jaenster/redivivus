@@ -825,7 +825,7 @@ void __fastcall NET_D2GS_CLIENT_Incoming0xAE_WARDENDATA(struct D2GSPacketSrv0xAE
 void __fastcall NET_D2GS_CLIENT_PacketHandle_to0xAF(char * pBytes, uint32_t nSize);
 // @sourcefile .\GAME\SCmd.cpp
 void __fastcall FreeServerCmd(struct D2UnitStrc * pUnit);
-// Drains the per-unit incoming packet queue (D2ServerCmdStrc). For each buffered packet: determines its size via NET_D2GS_CLIENT_GetIncomingPacketSizeFromTableAndVariableSize, validates opcode (≤0xAE), checks the expected size from the dispatch table, asserts the handler pointer is non-null, then calls the handler (NET_D2GS_CLIENT_INCOMING[opcode].fpIncomingHandlerUnit). After all packets are dispatched, zeroes the buffer and resets nUsedBuffersCount.
+// Drains the per-unit incoming packet queue (D2ServerCmdStrc). For each buffered packet: determines its size via GetIncomingPacketSizeFromTableAndVariableSize, validates opcode (≤0xAE), checks the expected size from the dispatch table, asserts the handler pointer is non-null, then calls the handler (NET_D2GS_CLIENT_INCOMING[opcode].fpIncomingHandlerUnit). After all packets are dispatched, zeroes the buffer and resets nUsedBuffersCount.
 void __fastcall SCMD_ProcessIncomingPacketBuffer(struct D2UnitStrc * pUnit);
 #endif // D2_MODULE_D2Client
 // 9 internal functions (defined in .cpp)

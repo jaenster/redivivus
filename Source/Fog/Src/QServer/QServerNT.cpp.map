@@ -229,7 +229,7 @@
         "FreeClientMemory",
         "GetTickCount",
         "SweepExpiredHackEntries",
-        "_NullSub",
+        "Unknown7",
         "UnregisterThread",
         "__security_check_cookie"
       ],

@@ -1490,13 +1490,13 @@ addr	end	bytes	name	file_literal	win_twin	win_candidates	file_map
 0004fb84	0004fc98	276	D2Win::Forms::UnregisterWindowHandler		00506cf0		
 0004fca8	0004fd14	108	D2Win::Forms::RegisterWindowHandlerArray		00506da0		
 0004fd14	0004fd80	108	D2Win::Forms::UnregisterWindowHandlerArray		00506e00		
-0004fd80	0004fdb3	51	Bnclient::_net_sid::NET_SID_CLIENT_SetChannelName		00520630		
-0004fdb3	0004fdc4	17	Bnclient::_net_sid::NET_SID_CLIENT_GetChannelNamePtr		00520650		
-0004fdc4	0004fdee	42	Bnclient::_net_sid::NET_SID_CLIENT_Incoming_ChatEvent		00520660		
+0004fd80	0004fdb3	51	Bnclient::_net_sid::SetChannelName		00520630		
+0004fdb3	0004fdc4	17	Bnclient::_net_sid::GetChannelNamePtr		00520650		
+0004fdc4	0004fdee	42	Bnclient::_net_sid::IncomingChatEvent		00520660		
 0004fdee	0004fdf7	9	Bnclient::BnSend::D2CheckExpansionGame		0051bec0		
-0004fdf7	00050467	1648	Bnclient::BnSend::NET_SID_CLIENT_LogonSequence		0051ca90		
-00050467	00050692	555	Bnclient::BnSend::BnetReadFunction		0051c7e0		
-00050692	000506e9	87	Bnclient::BnSend::BNCLIENT_IsSocketConnected		0051ca30		
+0004fdf7	00050467	1648	Bnclient::BnSend::SIDLogonSequence		0051ca90		
+00050467	00050692	555	Bnclient::BnSend::BnetReadFunc		0051c7e0		
+00050692	000506e9	87	Bnclient::BnSend::IsSocketConnected		0051ca30		
 000506e9	00050736	77	Bnclient::BnDownload::BNCLIENT_GetBNetSocketPeerName		0051c9b0		
 00050736	000508f7	449	Bnclient::BnSend::GetDnsResults		0051bee0		
 000508f7	000509c5	206	Bnclient::BnSend::GetDnsRecordSync		0051c0e0		
@@ -1504,87 +1504,87 @@ addr	end	bytes	name	file_literal	win_twin	win_candidates	file_map
 000509e6	00050aa7	193	Bnclient::BnSend::GetBnetIp		0051c190		
 00050aa7	00050c0e	359	Bnclient::BnSend::BattleConnectFastest		0051d0a0		
 00050c0e	00050cee	224	Bnclient::BnSend::ConnectingToBattleNet		0051d1c0		
-00050cee	00050e36	328	Bnclient::BnSend::BNSEND_Disconnect		0051c470		
-00050e36	00050e4a	20	Bnclient::BnSend::BNSEND_SetGlobalFlag		0051ca80		
-00050e4a	00050e8d	67	Bnclient::BnSend::BNSEND_GetConnectionState		0051c210		
-00050e8d	00050ee8	91	Bnclient::BnSend::BNCLIENT_SendLogonRequest		0051c240		
-00050ee8	00050f2f	71	Bnclient::BnSend::BNCLIENT_WaitForLogonResponse		0051c290		
-00050f2f	00050f8a	91	Bnclient::BnSend::BNCLIENT_SendCreateAccountRequest		0051c2d0		
-00050f8a	00050fc6	60	Bnclient::BnSend::BNCLIENT_WaitForCreateAccountResponse		0051c320		
-00050fc6	0005102b	101	Bnclient::BnSend::BNCLIENT_SendChangePasswordRequest		0051c350		
-0005102b	00051067	60	Bnclient::BnSend::BNCLIENT_WaitForChangePasswordResponse		0051c3b0		
-00051067	000510fb	148	Bnclient::BnSend::BNCLIENT_EnterChatAndJoinChannel		0051c3e0		
-000510fb	00051110	21	Bnclient::BnSend::thunk_NET_SID_CLIENT_Send_0x10_LeaveChat		0051c460		
+00050cee	00050e36	328	Bnclient::BnSend::Disconnect		0051c470		
+00050e36	00050e4a	20	Bnclient::BnSend::SetGlobalFlag		0051ca80		
+00050e4a	00050e8d	67	Bnclient::BnSend::GetConnectionState		0051c210		
+00050e8d	00050ee8	91	Bnclient::BnSend::SendLogonRequest		0051c240		
+00050ee8	00050f2f	71	Bnclient::BnSend::WaitForLogonResponse		0051c290		
+00050f2f	00050f8a	91	Bnclient::BnSend::SendCreateAccountRequest		0051c2d0		
+00050f8a	00050fc6	60	Bnclient::BnSend::WaitForCreateAccountResponse		0051c320		
+00050fc6	0005102b	101	Bnclient::BnSend::SendChangePasswordRequest		0051c350		
+0005102b	00051067	60	Bnclient::BnSend::WaitForChangePasswordResponse		0051c3b0		
+00051067	000510fb	148	Bnclient::BnSend::EnterChatAndJoinChannel		0051c3e0		
+000510fb	00051110	21	Bnclient::BnSend::SendLeaveChatThunk		0051c460		
 00051110	00051203	243	BNSEND_SendSIDPacket		0051c5c0		
-00051203	00051273	112	Bnclient::BnSend::NET_SID_CLIENT_IncomingPacketHandlerLoop		0051c760		
+00051203	00051273	112	Bnclient::BnSend::SIDIncomingPacketHandlerLoop		0051c760		
 00051273	000512c0	77	BNCLIENT_GetSocketLocalAddress		0051c9e0		
-000512c0	000512ca	10	Bnclient::BnSend::GET_GameVersion		0051ca10		
-000512ca	000512d4	10	Bnclient::BnSend::BNCLIENT_GetProtocolVersionChar		0051ca20		
-000512d4	000512e5	17	Bnclient::BnSend::BNSEND_GetBNetThreadInitFlag		0051ca70		
-000512e8	000512ff	23	Bnclient::_net_sid::SID_SetReadyFlag		00520ad0		
-000512ff	00051311	18	Bnclient::_net_sid::SID_GetReadyFlag		00520ae0		
-00051313	00051324	17	Bnclient::_net_sid::NET_SID_CLIENT_GetResponseCount2		00520b10		
-00051324	00051335	17	Bnclient::_net_sid::NET_SID_CLIENT_GetResponseCount1		00520b20		
-00051335	00051396	97	Bnclient::_net_sid::SID_InitializeProtocolState		00520b30		
-00051396	00051418	130	Bnclient::_net_sid::NET_SID_CLIENT_WaitForPacketId		00520b70		
-00051418	0005142e	22	Bnclient::_net_sid::NET_SID_CLIENT_GetRequiredAnswer		00520bf0		
-0005142e	00051453	37	Bnclient::_net_sid::NET_SID_CLIENT_ResetRequireResponse		00520c00		
-00051453	00051469	22	Bnclient::_net_sid::SID_GetPacketResponseFlag		00520c20		
-0005146a	00051474	10	Bnclient::_net_sid::NET_SID_CLIENT_IncomingReturn		00520c40		
-00051474	0005148f	27	Bnclient::_net_sid::NET_SID_CLIENT_Incoming_CreateAccount		00520c50		
-0005148f	000514b4	37	Bnclient::_net_sid::NET_SID_CLIENT_Incoming_CreateAccount2		00520c60		
-000514b4	000514ef	59	Bnclient::_net_sid::NET_SID_CLIENT_Incoming_ChangePassword		00520c80		
-000514ef	000515f8	265	Bnclient::_net_sid::NET_SID_CLIENT_Incoming_ClientId		00520cb0		
-000515f8	00051615	29	Bnclient::_net_sid::NET_SID_CLIENT_Incoming_LogonChallenge		00520d50		
-00051615	00051637	34	Bnclient::_net_sid::NET_SID_CLIENT_Incoming_StartAdvEx3		00520d60		
-00051637	00051693	92	Bnclient::_net_sid::NET_SID_CLIENT_Incoming_LogonChallengeEx		00520d70		
-00051693	000516b5	34	Bnclient::_net_sid::NET_SID_CLIENT_Incoming_LogonResponse		00520da0		
-000516b5	00051720	107	Bnclient::_net_sid::NET_SID_CLIENT_Incoming_LogonResponse2		00520dc0		
-0005173c	00051884	328	Bnclient::_net_sid::NET_SID_CLIENT_Incoming_ReportVersion		00520e50		
-00051884	000518ec	104	Bnclient::_net_sid::NET_SID_CLIENT_Incoming_StartVersioning		00520f60		
-000518ec	00051916	42	Bnclient::_net_sid::NET_SID_CLIENT_Incoming_Ping		00520fc0		
-00051916	000519c3	173	Bnclient::_net_sid::NET_SID_CLIENT_Incoming_CDKey3		00520fe0		
-000519e0	00051a20	64	Bnclient::_net_sid::NET_SID_CLIENT_Incoming_ServerList		005210a0		
-00051a20	00051a42	34	Bnclient::_net_sid::NET_SID_CLIENT_Incoming_GetChannelList		005210c0		
-00051a42	00051a64	34	Bnclient::_net_sid::NET_SID_CLIENT_Incoming_GetAdvListEx		005210d0		
-00051a64	00051a6e	10	Bnclient::_net_sid::NET_SID_CLIENT_Incoming_Announcement		005210e0		
-00051a6e	00051a9b	45	Bnclient::_net_sid::NET_SID_CLIENT_Incoming_EnterChat		005210f0		
-00051a9b	00051b01	102	Bnclient::_net_sid::NET_SID_CLIENT_Incoming_GetFileTime		00521110		
-00051b01	00051b84	131	Bnclient::_net_sid::NET_SID_CLIENT_Incoming_CheckAd		00521150		
-00051b84	00051ba6	34	Bnclient::_net_sid::NET_SID_CLIENT_Incoming_QueryRealms2		005211d0		
-00051ba6	00051bc8	34	Bnclient::_net_sid::NET_SID_CLIENT_Incoming_QueryAdURL		005211e0		
-00051bc8	00051bea	34	Bnclient::_net_sid::NET_SID_CLIENT_Incoming_LogonRealmEx		005211f0		
-00051bea	00051c0c	34	Bnclient::_net_sid::NET_SID_CLIENT_Incoming_ReadUserData		00521200		
-00051c0c	00051c15	9	Bnclient::_net_sid::NET_SID_CLIENT_Incoming_NewsInfo		00521210		
-00051c15	00051ce8	211	Bnclient::_net_sid::NET_SID_CLIENT_Incoming_AuthInfo		00521220		
+000512c0	000512ca	10	Bnclient::BnSend::GetGameVersion		0051ca10		
+000512ca	000512d4	10	Bnclient::BnSend::GetProtocolVersionChar		0051ca20		
+000512d4	000512e5	17	Bnclient::BnSend::GetBNetThreadInitFlag		0051ca70		
+000512e8	000512ff	23	Bnclient::_net_sid::SIDSetReadyFlag		00520ad0		
+000512ff	00051311	18	Bnclient::_net_sid::SIDGetReadyFlag		00520ae0		
+00051313	00051324	17	Bnclient::_net_sid::GetResponseCount2		00520b10		
+00051324	00051335	17	Bnclient::_net_sid::GetResponseCount1		00520b20		
+00051335	00051396	97	Bnclient::_net_sid::SIDInitProtocolState		00520b30		
+00051396	00051418	130	Bnclient::_net_sid::WaitForPacketId		00520b70		
+00051418	0005142e	22	Bnclient::_net_sid::GetRequiredAnswer		00520bf0		
+0005142e	00051453	37	Bnclient::_net_sid::ResetRequireResponse		00520c00		
+00051453	00051469	22	Bnclient::_net_sid::SIDGetPacketResponseFlag		00520c20		
+0005146a	00051474	10	Bnclient::_net_sid::IncomingReturn		00520c40		
+00051474	0005148f	27	Bnclient::_net_sid::IncomingCreateAccount		00520c50		
+0005148f	000514b4	37	Bnclient::_net_sid::IncomingCreateAccount2		00520c60		
+000514b4	000514ef	59	Bnclient::_net_sid::IncomingChangePassword		00520c80		
+000514ef	000515f8	265	Bnclient::_net_sid::IncomingClientId		00520cb0		
+000515f8	00051615	29	Bnclient::_net_sid::IncomingLogonChallenge		00520d50		
+00051615	00051637	34	Bnclient::_net_sid::IncomingStartAdvEx3		00520d60		
+00051637	00051693	92	Bnclient::_net_sid::IncomingLogonChallengeEx		00520d70		
+00051693	000516b5	34	Bnclient::_net_sid::IncomingLogonResponse		00520da0		
+000516b5	00051720	107	Bnclient::_net_sid::IncomingLogonResponse2		00520dc0		
+0005173c	00051884	328	Bnclient::_net_sid::IncomingReportVersion		00520e50		
+00051884	000518ec	104	Bnclient::_net_sid::IncomingStartVersioning		00520f60		
+000518ec	00051916	42	Bnclient::_net_sid::IncomingPing		00520fc0		
+00051916	000519c3	173	Bnclient::_net_sid::IncomingCDKey3		00520fe0		
+000519e0	00051a20	64	Bnclient::_net_sid::IncomingServerList		005210a0		
+00051a20	00051a42	34	Bnclient::_net_sid::IncomingGetChannelList		005210c0		
+00051a42	00051a64	34	Bnclient::_net_sid::IncomingGetAdvListEx		005210d0		
+00051a64	00051a6e	10	Bnclient::_net_sid::IncomingAnnouncement		005210e0		
+00051a6e	00051a9b	45	Bnclient::_net_sid::IncomingEnterChat		005210f0		
+00051a9b	00051b01	102	Bnclient::_net_sid::IncomingGetFileTime		00521110		
+00051b01	00051b84	131	Bnclient::_net_sid::IncomingCheckAd		00521150		
+00051b84	00051ba6	34	Bnclient::_net_sid::IncomingQueryRealms2		005211d0		
+00051ba6	00051bc8	34	Bnclient::_net_sid::IncomingQueryAdURL		005211e0		
+00051bc8	00051bea	34	Bnclient::_net_sid::IncomingLogonRealmEx		005211f0		
+00051bea	00051c0c	34	Bnclient::_net_sid::IncomingReadUserData		00521200		
+00051c0c	00051c15	9	Bnclient::_net_sid::IncomingNewsInfo		00521210		
+00051c15	00051ce8	211	Bnclient::_net_sid::IncomingAuthInfo		00521220		
 00051ce8	00051d35	77	SID_ValidatePacketStrings			0	
-00051d35	00051fd3	670	Bnclient::_net_sid::NET_SID_CLIENT_Incoming_AuthCheck		005212d0		
-000520b0	00052146	150	Bnclient::_net_sid::NET_SID_CLIENT_Incoming_AuthAccountLogon		005216b0		
-00052146	000521be	120	Bnclient::_net_sid::NET_SID_CLIENT_Incoming_AuthAccountLogonProof		00521760		
-000521be	0005222b	109	Bnclient::_net_sid::NET_SID_CLIENT_Incoming_AuthAccountChange		00521800		
-0005222b	000522aa	127	Bnclient::_net_sid::NET_SID_CLIENT_Incoming_AuthAccountChangeProof		005218a0		
-000522aa	000522e7	61	Bnclient::_net_sid::NET_SID_CLIENT_Incoming_AuthAccountUpgrade		00521950		
-000522e7	00052399	178	Bnclient::_net_sid::NET_SID_CLIENT_Incoming_AuthAccountUpgradeProof		005219b0		
-00052399	000523b5	28	NET_SID_CLIENT_Incoming_SetEmail		00521ab0		
-000523b5	000523bf	10	Bnclient::_net_sid::NET_SID_CLIENT_Incoming_OptionalWork		00521ac0		
-000523bf	000523c9	10	Bnclient::_net_sid::NET_SID_CLIENT_Incoming_RequiredWork		00521ae0		
-000523c9	00052410	71	Bnclient::_net_sid::NET_SID_CLIENT_IncomingPacketHandler		00521b00		
-00052410	0005246a	90	Bnclient::BnSend::BNSEND_SendRawBytes		0051e370		
-0005246a	0005249d	51	Bnclient::BnSend::BNSEND_SendString		0051e3b0		
-0005249d	0005251f	130	Bnclient::BnSend::NET_SID_CLIENT_Send_0x33_GetFileTime		0051e3d0		
-0005251f	0005272f	528	Bnclient::BnDownload::BNDOWNLOAD_InitiateFileDownload	D2BNClient/BnDownload.cpp	0051f910		Bnclient/BnDownload.cpp
-0005272f	000527c1	146	Bnclient::BnDownload::BNDOWNLOAD_WriteFileWithTimestamp		0051e440		Bnclient/BnDownload.cpp
-000527c1	00052b70	943	Bnclient::BnDownload::NET_BNFTP_CLIENT_ProcessFile	D2BNClient/BnDownload.cpp	0051fab0		Bnclient/BnDownload.cpp
+00051d35	00051fd3	670	Bnclient::_net_sid::IncomingAuthCheck		005212d0		
+000520b0	00052146	150	Bnclient::_net_sid::IncomingAuthAccountLogon		005216b0		
+00052146	000521be	120	Bnclient::_net_sid::IncomingAuthAccountLogonProof		00521760		
+000521be	0005222b	109	Bnclient::_net_sid::IncomingAuthAccountChange		00521800		
+0005222b	000522aa	127	Bnclient::_net_sid::IncomingAuthAccountChangeProof		005218a0		
+000522aa	000522e7	61	Bnclient::_net_sid::IncomingAuthAccountUpgrade		00521950		
+000522e7	00052399	178	Bnclient::_net_sid::IncomingAuthAccountUpgradeProof		005219b0		
+00052399	000523b5	28	IncomingSetEmail		00521ab0		
+000523b5	000523bf	10	Bnclient::_net_sid::IncomingOptionalWork		00521ac0		
+000523bf	000523c9	10	Bnclient::_net_sid::IncomingRequiredWork		00521ae0		
+000523c9	00052410	71	Bnclient::_net_sid::IncomingPacketHandler		00521b00		
+00052410	0005246a	90	Bnclient::BnSend::SendRawBytes		0051e370		
+0005246a	0005249d	51	Bnclient::BnSend::SendString		0051e3b0		
+0005249d	0005251f	130	Bnclient::BnSend::SendGetFileTime		0051e3d0		
+0005251f	0005272f	528	Bnclient::BnDownload::InitiateFileDownload	D2BNClient/BnDownload.cpp	0051f910		Bnclient/BnDownload.cpp
+0005272f	000527c1	146	Bnclient::BnDownload::sWriteFileWithTimestamp		0051e440		Bnclient/BnDownload.cpp
+000527c1	00052b70	943	Bnclient::BnDownload::BNFTPProcessFile	D2BNClient/BnDownload.cpp	0051fab0		Bnclient/BnDownload.cpp
 00052b80	000536a3	2851	Bnclient::BnDownload::BNDOWNLOAD_DownloadFile	D2BNClient/BnDownload.cpp	0051f310		Bnclient/BnDownload.cpp
-000536a3	000536b5	18	Bnclient::BnDownload::BNDOWNLOAD_SetCancelFlag		0051e5d0		Bnclient/BnDownload.cpp
-000536b5	000536d0	27	Bnclient::BnDownload::BNDOWNLOAD_HasActiveDownloads		0051e5e0		Bnclient/BnDownload.cpp
-000536d0	00053b62	1170	Bnclient::BnDownload::BNDOWNLOAD_PerformCheckRevision	D2BNClient/BnDownload.cpp	0051e6d0		Bnclient/BnDownload.cpp
-00053b62	0005450d	2475	Bnclient::BnDownload::BNDOWNLOAD_ApplyPrepatch	D2BNClient/BnDownload.cpp	0051f2d0		Bnclient/BnDownload.cpp
-0005450f	00054551	66	Bnclient::BnDownload::BNDOWNLOAD_ResetState		0051ea40		Bnclient/BnDownload.cpp
-00054551	00054562	17	Bnclient::BnDownload::BNDOWNLOAD_GetProgress		0051ea70		Bnclient/BnDownload.cpp
-00054562	000547be	604	Bnclient::BnDownload::BNDOWNLOAD_InitiatePatchDownload	D2BNClient/BnDownload.cpp	00520020		Bnclient/BnDownload.cpp
-000547be	000547f1	51	Bnclient::BnDownload::BNDOWNLOAD_SetPatchFilename		0051ea80		Bnclient/BnDownload.cpp
-000547f1	00054809	24	Bnclient::BnDownload::BNDOWNLOAD_HasPatchFilename		0051eaa0		
+000536a3	000536b5	18	Bnclient::BnDownload::SetCancelFlag		0051e5d0		Bnclient/BnDownload.cpp
+000536b5	000536d0	27	Bnclient::BnDownload::HasActiveDownloads		0051e5e0		Bnclient/BnDownload.cpp
+000536d0	00053b62	1170	Bnclient::BnDownload::PerformCheckRevision	D2BNClient/BnDownload.cpp	0051e6d0		Bnclient/BnDownload.cpp
+00053b62	0005450d	2475	Bnclient::BnDownload::ApplyPrepatch	D2BNClient/BnDownload.cpp	0051f2d0		Bnclient/BnDownload.cpp
+0005450f	00054551	66	Bnclient::BnDownload::ResetState		0051ea40		Bnclient/BnDownload.cpp
+00054551	00054562	17	Bnclient::BnDownload::GetProgress		0051ea70		Bnclient/BnDownload.cpp
+00054562	000547be	604	Bnclient::BnDownload::InitiatePatchDownload	D2BNClient/BnDownload.cpp	00520020		Bnclient/BnDownload.cpp
+000547be	000547f1	51	Bnclient::BnDownload::SetPatchFilename		0051ea80		Bnclient/BnDownload.cpp
+000547f1	00054809	24	Bnclient::BnDownload::HasPatchFilename		0051eaa0		
 00054809	00054859	80	Bnclient::BnDownload::BNDOWNLOAD_RecvAll		0051e5f0		
 00054860	0005489f	63	Bnclient::BNDOWNLOAD_StaticInitCritSect				
 000548a0	00054a8d	493	Bnclient::BNGatewayAccess::Load		005186d0		Bnclient/BNetGW.cpp
@@ -1606,105 +1606,105 @@ addr	end	bytes	name	file_literal	win_twin	win_candidates	file_map
 00055762	000557ec	138	Bnclient::BNetGW::BNGATEWAY_FindIniKey		005184c0		
 000557ec	00055829	61	Bnclient::BNCLIENT_InitState		005201e0		
 00055829	00055848	31	Bnclient::BNMESSQUEUE_DeleteCritSect				
-00055848	0005594b	259	Bnclient::BnMessQueue::BNMESSQUEUE_EnqueueBytes	D2BNClient/BnMessQueue.cpp	00520210		Bnclient/BnMessQueue.cpp
-0005594b	00055a29	222	Bnclient::BnMessQueue::BNMESSQUEUE_EnqueueString	D2BNClient/BnMessQueue.cpp	005202f0		Bnclient/BnMessQueue.cpp
-00055a29	00055ac9	160	Bnclient::BnMessQueue::BNMESSQUEUE_DequeueMessage	D2BNClient/BnMessQueue.cpp	005203b0		Bnclient/BnMessQueue.cpp
-00055ac9	00055b3f	118	Bnclient::BnMessQueue::BNMESSQUEUE_ClearAll	D2BNClient/BnMessQueue.cpp	00520440		Bnclient/BnMessQueue.cpp
-00055b3f	00055b84	69	Bnclient::BnMessQueue::BNMESSQUEUE_SetStateIfZero		005204a0		
-00055b84	00055be6	98	Bnclient::BnMessQueue::BNMESSQUEUE_SetStateWithString		005204d0		Bnclient/BnMessQueue.cpp
-00055be6	00055c1f	57	Bnclient::BnMessQueue::SID_SetStateFlag1		00520520		
-00055c1f	00055c58	57	Bnclient::BnMessQueue::SID_SetStateFlag2		00520550		
-00055c58	00055ce0	136	Bnclient::_net_sid::NET_SID_CLIENT_GetStateAndClear		00520580		
-00055ce0	00055d39	89	Bnclient::_net_sid::SID_GetState		005205f0		
-00055d39	00055e50	279	Bnclient::BnSend::BNNEWS_DecodeCDKeys		0051e270		
-00055e50	000560a1	593	Bnclient::BnSend::BNSEND_DecodeCDKeyString		0051ddd0		
-000560a1	000560d4	51	Bnclient::BnSend::BNSEND_HashCDKeyByType		0051e340		
-000560d4	00056253	383	Bnclient::BnSend::BNSEND_PrepareCDKeyHash		0051dfc0		
-00056253	00056267	20	Bnclient::BnSend::BNSEND_SetServerToken		0051a540		
-00056267	00056278	17	Bnclient::BnSend::BNSEND_GetServerToken		0051a550		
-00056278	0005628c	20	Bnclient::BnSend::BNSEND_SetClientToken		0051a560		
-0005628c	0005629d	17	Bnclient::BnSend::BNCLIENT_GetBNetClientToken		0051a570		
-0005629d	000563c0	291	Bnclient::BnSend::NET_SID_CLIENT_Send_0x3A_LogonResponse2		0051a660		
-000563c0	00056476	182	Bnclient::BnSend::NET_SID_CLIENT_Send_0x3D_CreateAccount2		0051a740		
-00056476	000565d0	346	Bnclient::BnSend::NET_SID_CLIENT_Send_0x31_ChangePassword		0051a7d0		
-000565d0	00056628	88	Bnclient::BnSend::BNSEND_StoreRealmQueryData	D2BNClient/BnSend.cpp	0051bd60		Bnclient/BnSend.cpp
-00056628	00056671	73	Bnclient::BnSend::BNSEND_FreeRealmQueryData	D2BNClient/BnSend.cpp	0051ab80		Bnclient/BnSend.cpp
-00056671	000566f2	129	Bnclient::BnSend::BNSEND_StoreCDKeyHashData	D2BNClient/BnSend.cpp	0051ab30		Bnclient/BnSend.cpp
-000566f2	00056754	98	Bnclient::BnSend::NET_SID_CLIENT_Send_0x41_QueryAdURL		0051abb0		Bnclient/BnSend.cpp
-00056754	000567a9	85	Bnclient::BnSend::NET_SID_CLIENT_Send_0x40_QueryRealms2		0051abf0		Bnclient/BnSend.cpp
-000567a9	00056801	88	Bnclient::BnSend::BNSEND_StoreChannelListData	D2BNClient/BnSend.cpp	0051bdc0		Bnclient/BnSend.cpp
-00056801	0005684a	73	Bnclient::BnSend::BNSEND_FreeChannelListData	D2BNClient/BnSend.cpp	0051ac20		Bnclient/BnSend.cpp
-0005684a	000568b4	106	Bnclient::BnSend::NET_SID_CLIENT_Send_0x0B_GetChannelList		0051ac50		Bnclient/BnSend.cpp
-000568b4	0005698a	214	Bnclient::BnSend::NET_SID_CLIENT_Send_0x0C_JoinChannel		0051aca0		Bnclient/BnSend.cpp
-0005698a	00056a7a	240	Bnclient::BnSend::NET_SID_CLIENT_Send_0x0B_GetChannelList_0x0A_EnterChat		0051ae10		Bnclient/BnSend.cpp
-00056a7a	00056aa7	45	Bnclient::BnSend::NET_SID_CLIENT_Send_0x10_LeaveChat		0051af20		Bnclient/BnSend.cpp
-00056aa7	00056b83	220	Bnclient::BnSend::NET_SID_CLIENT_Send_0x0E_ChatCommand		0051af40		Bnclient/BnSend.cpp
-00056b83	00056bee	107	Bnclient::BnSend::NET_SID_CLIENT_Send_0x15_CheckAd		0051b010		Bnclient/BnSend.cpp
-00056bee	00056c83	149	Bnclient::BnSend::NET_SID_CLIENT_Send_0x21_DisplayAd		0051b060		Bnclient/BnSend.cpp
-00056c83	00056d9a	279	Bnclient::BnSend::NET_SID_CLIENT_Send_0x1C_StartAdVex3		0051b0e0		Bnclient/BnSend.cpp
-00056d9a	00056dc6	44	Bnclient::BnSend::BNCLIENT_SendKeepAlive		0051b1b0		Bnclient/BnSend.cpp
-00056dc6	00056dff	57	Bnclient::BnSend::NET_SID_CLIENT_Send_0x1F_LeaveGame		0051b1d0		Bnclient/BnSend.cpp
-00056dff	00056e27	40	Bnclient::BnSend::BNCLIENT_GetEnterChatResponseFlags		0051b1f0		Bnclient/BnSend.cpp
-00056e27	00056f2f	264	Bnclient::BnSend::BNSEND_StoreGameListData	D2BNClient/BnSend.cpp	0051be20		Bnclient/BnSend.cpp
-00056f2f	00056f78	73	Bnclient::BnSend::BNSEND_FreeGameListData	D2BNClient/BnSend.cpp	0051b210		Bnclient/BnSend.cpp
-00056f78	000570ab	307	Bnclient::BnSend::NET_SID_CLIENT_Send_0x09_GetAdvListEx		0051b240		Bnclient/BnSend.cpp
-000570ab	00057161	182	Bnclient::BnSend::NET_SID_CLIENT_Send_0x22_NotifyJoin		0051b320		Bnclient/BnSend.cpp
-00057161	000571aa	73	Bnclient::BnSend::BNSEND_FreeUserProfileData	D2BNClient/BnSend.cpp	0051b3b0		Bnclient/BnSend.cpp
-000571aa	00057223	121	Bnclient::BnSend::BNSEND_StoreUserProfileData	D2BNClient/BnSend.cpp	0051b3e0		Bnclient/BnSend.cpp
-00057223	0005732f	268	Bnclient::BnSend::NET_SID_CLIENT_Send_0x3E_LogonRealmEx		0051b460		Bnclient/BnSend.cpp
-0005732f	0005736d	62	Bnclient::BnSend::NET_SID_CLIENT_Send_0x16_ClickAd		0051b6c0		Bnclient/BnSend.cpp
-0005736d	000574d0	355	Bnclient::BnSend::NET_SID_CLIENT_Send_0x27_WriteUserData	D2BNClient/BnSend.cpp	0051b6f0		Bnclient/BnSend.cpp
-000574d0	00057551	129	Bnclient::BnSend::BNSEND_StoreReadUserData	D2BNClient/BnSend.cpp	0051b820		Bnclient/BnSend.cpp
-00057551	00057670	287	Bnclient::BnSend::NET_SID_CLIENT_Send_0x26_ReadUserData	D2BNClient/BnSend.cpp	0051b870		Bnclient/BnSend.cpp
-00057670	00057717	167	Bnclient::BnSend::BNSEND_GetStoredReadUserData		0051b960		Bnclient/BnSend.cpp
-00057717	00057800	233	Bnclient::BnSend::NET_SID_CLIENT_Send_0x59_SetEmail		0051ba00		Bnclient/BnSend.cpp
-00057800	00057996	406	Bnclient::BnSend::NET_SID_CLIENT_Send_0x5A_ResetPassword		0051baa0		Bnclient/BnSend.cpp
-00057996	00057bb3	541	Bnclient::BnSend::NET_SID_CLIENT_Send_0x5B_ChangeEmail		0051bb90		Bnclient/BnSend.cpp
-00057bb3	00057c2f	124	Bnclient::BnSend::NET_SID_CLIENT_Send_0x5D_ReportCrash		0051bcf0		Bnclient/BnSend.cpp
-00057c2f	00057c85	86	Bnclient::_net_sid::NET_SID_CLIENT_InitializeSRP		00521b50		
-00057c85	00057ca4	31	Bnclient::_net_sid::NET_SID_CLIENT_FreeSRP		00521b90		
-00057ca4	00057e96	498	Bnclient::_net_sid::NET_SID_CLIENT_Send_0x50_AuthInfo		00521bf0		
-00057e96	000580a7	529	Bnclient::_net_sid::NET_SID_CLIENT_Send_0x51_AuthCheck		00521dc0		
-000580a7	0005820c	357	Bnclient::_net_sid::NET_SID_CLIENT_Send_0x53_AuthAccountLogon		00521f60		
-0005820c	000582be	178	Bnclient::_net_sid::NET_SID_CLIENT_Resend_0x53_AuthAccountLogon		00522050		
-000582be	000583ab	237	Bnclient::_net_sid::NET_SID_CLIENT_Send_0x54_AuthAccountLogonProof		005220b0		
-000583ab	0005849e	243	Bnclient::_net_sid::NET_SID_CLIENT_Send_0x52_AuthAccountCreate		00522130		
-0005849e	00058639	411	Bnclient::_net_sid::NET_SID_CLIENT_Send_0x55_AuthAccountChange		005221f0		
-00058639	00058832	505	Bnclient::_net_sid::NET_SID_CLIENT_Send_0x56_AuthAccountChangeProof		00522310		
-00058832	000588b4	130	Bnclient::_net_sid::NET_SID_CLIENT_Send_0x57_AuthAccountUpgrade		005223a0		
-000588b4	00058ab2	510	Bnclient::_net_sid::NET_SID_CLIENT_Send_0x58_AuthAccountUpgradeProof		005223f0		
-00058ab2	00058ae2	48	Bnclient::_net_sid::NET_SID_CLIENT_VerifyServerProof		005224c0		
-00058ae2	00058af3	17	Bnclient::_net_sid::NET_SID_CLIENT_GetSIDFlag2		005224e0		
-00058af3	00058b4e	91	Bnclient::_net_sid::NET_SID_ClearSrpPassword		005224f0		
+00055848	0005594b	259	Bnclient::BnMessQueue::BNMessQueueEnqueueBytes	D2BNClient/BnMessQueue.cpp	00520210		Bnclient/BnMessQueue.cpp
+0005594b	00055a29	222	Bnclient::BnMessQueue::BNMessQueueEnqueueString	D2BNClient/BnMessQueue.cpp	005202f0		Bnclient/BnMessQueue.cpp
+00055a29	00055ac9	160	Bnclient::BnMessQueue::BNMessQueueDequeueMessage	D2BNClient/BnMessQueue.cpp	005203b0		Bnclient/BnMessQueue.cpp
+00055ac9	00055b3f	118	Bnclient::BnMessQueue::BNMessQueueClearAll	D2BNClient/BnMessQueue.cpp	00520440		Bnclient/BnMessQueue.cpp
+00055b3f	00055b84	69	Bnclient::BnMessQueue::BNMessQueueSetStateIfZero		005204a0		
+00055b84	00055be6	98	Bnclient::BnMessQueue::BNMessQueueSetStateWithString		005204d0		Bnclient/BnMessQueue.cpp
+00055be6	00055c1f	57	Bnclient::BnMessQueue::SIDSetStateFlag1		00520520		
+00055c1f	00055c58	57	Bnclient::BnMessQueue::SIDSetStateFlag2		00520550		
+00055c58	00055ce0	136	Bnclient::_net_sid::GetStateAndClear		00520580		
+00055ce0	00055d39	89	Bnclient::_net_sid::SIDGetState		005205f0		
+00055d39	00055e50	279	Bnclient::BnSend::BNNewsDecodeCDKeys		0051e270		
+00055e50	000560a1	593	Bnclient::BnSend::DecodeCDKeyString		0051ddd0		
+000560a1	000560d4	51	Bnclient::BnSend::HashCDKeyByType		0051e340		
+000560d4	00056253	383	Bnclient::BnSend::sPrepareCDKeyHash		0051dfc0		
+00056253	00056267	20	Bnclient::BnSend::SetServerToken		0051a540		
+00056267	00056278	17	Bnclient::BnSend::GetServerToken		0051a550		
+00056278	0005628c	20	Bnclient::BnSend::SetClientToken		0051a560		
+0005628c	0005629d	17	Bnclient::BnSend::GetBNetClientToken		0051a570		
+0005629d	000563c0	291	Bnclient::BnSend::SendLogonResponse2		0051a660		
+000563c0	00056476	182	Bnclient::BnSend::SendCreateAccount2		0051a740		
+00056476	000565d0	346	Bnclient::BnSend::SendChangePassword		0051a7d0		
+000565d0	00056628	88	Bnclient::BnSend::StoreRealmQueryData	D2BNClient/BnSend.cpp	0051bd60		Bnclient/BnSend.cpp
+00056628	00056671	73	Bnclient::BnSend::FreeRealmQueryData	D2BNClient/BnSend.cpp	0051ab80		Bnclient/BnSend.cpp
+00056671	000566f2	129	Bnclient::BnSend::StoreCDKeyHashData	D2BNClient/BnSend.cpp	0051ab30		Bnclient/BnSend.cpp
+000566f2	00056754	98	Bnclient::BnSend::SendQueryAdURL		0051abb0		Bnclient/BnSend.cpp
+00056754	000567a9	85	Bnclient::BnSend::SendQueryRealms2		0051abf0		Bnclient/BnSend.cpp
+000567a9	00056801	88	Bnclient::BnSend::StoreChannelListData	D2BNClient/BnSend.cpp	0051bdc0		Bnclient/BnSend.cpp
+00056801	0005684a	73	Bnclient::BnSend::FreeChannelListData	D2BNClient/BnSend.cpp	0051ac20		Bnclient/BnSend.cpp
+0005684a	000568b4	106	Bnclient::BnSend::SendGetChannelList		0051ac50		Bnclient/BnSend.cpp
+000568b4	0005698a	214	Bnclient::BnSend::SendJoinChannel		0051aca0		Bnclient/BnSend.cpp
+0005698a	00056a7a	240	Bnclient::BnSend::SendGetChannelList0x0AEnterChat		0051ae10		Bnclient/BnSend.cpp
+00056a7a	00056aa7	45	Bnclient::BnSend::SendLeaveChat		0051af20		Bnclient/BnSend.cpp
+00056aa7	00056b83	220	Bnclient::BnSend::SendChatCommand		0051af40		Bnclient/BnSend.cpp
+00056b83	00056bee	107	Bnclient::BnSend::SendCheckAd		0051b010		Bnclient/BnSend.cpp
+00056bee	00056c83	149	Bnclient::BnSend::SendDisplayAd		0051b060		Bnclient/BnSend.cpp
+00056c83	00056d9a	279	Bnclient::BnSend::SendStartAdVex3		0051b0e0		Bnclient/BnSend.cpp
+00056d9a	00056dc6	44	Bnclient::BnSend::SendKeepAlive		0051b1b0		Bnclient/BnSend.cpp
+00056dc6	00056dff	57	Bnclient::BnSend::SendLeaveGame		0051b1d0		Bnclient/BnSend.cpp
+00056dff	00056e27	40	Bnclient::BnSend::GetEnterChatResponseFlags		0051b1f0		Bnclient/BnSend.cpp
+00056e27	00056f2f	264	Bnclient::BnSend::StoreGameListData	D2BNClient/BnSend.cpp	0051be20		Bnclient/BnSend.cpp
+00056f2f	00056f78	73	Bnclient::BnSend::FreeGameListData	D2BNClient/BnSend.cpp	0051b210		Bnclient/BnSend.cpp
+00056f78	000570ab	307	Bnclient::BnSend::SendGetAdvListEx		0051b240		Bnclient/BnSend.cpp
+000570ab	00057161	182	Bnclient::BnSend::SendNotifyJoin		0051b320		Bnclient/BnSend.cpp
+00057161	000571aa	73	Bnclient::BnSend::BNSendFreeUserProfileData	D2BNClient/BnSend.cpp	0051b3b0		Bnclient/BnSend.cpp
+000571aa	00057223	121	Bnclient::BnSend::StoreUserProfileData	D2BNClient/BnSend.cpp	0051b3e0		Bnclient/BnSend.cpp
+00057223	0005732f	268	Bnclient::BnSend::SendLogonRealmEx		0051b460		Bnclient/BnSend.cpp
+0005732f	0005736d	62	Bnclient::BnSend::SendClickAd		0051b6c0		Bnclient/BnSend.cpp
+0005736d	000574d0	355	Bnclient::BnSend::SendWriteUserData	D2BNClient/BnSend.cpp	0051b6f0		Bnclient/BnSend.cpp
+000574d0	00057551	129	Bnclient::BnSend::StoreReadUserData	D2BNClient/BnSend.cpp	0051b820		Bnclient/BnSend.cpp
+00057551	00057670	287	Bnclient::BnSend::SendReadUserData	D2BNClient/BnSend.cpp	0051b870		Bnclient/BnSend.cpp
+00057670	00057717	167	Bnclient::BnSend::GetStoredReadUserData		0051b960		Bnclient/BnSend.cpp
+00057717	00057800	233	Bnclient::BnSend::SendSetEmail		0051ba00		Bnclient/BnSend.cpp
+00057800	00057996	406	Bnclient::BnSend::SendResetPassword		0051baa0		Bnclient/BnSend.cpp
+00057996	00057bb3	541	Bnclient::BnSend::SendChangeEmail		0051bb90		Bnclient/BnSend.cpp
+00057bb3	00057c2f	124	Bnclient::BnSend::SendReportCrash		0051bcf0		Bnclient/BnSend.cpp
+00057c2f	00057c85	86	Bnclient::_net_sid::InitSRP		00521b50		
+00057c85	00057ca4	31	Bnclient::_net_sid::FreeSRP		00521b90		
+00057ca4	00057e96	498	Bnclient::_net_sid::SendAuthInfo		00521bf0		
+00057e96	000580a7	529	Bnclient::_net_sid::SendAuthCheck		00521dc0		
+000580a7	0005820c	357	Bnclient::_net_sid::SendAuthAccountLogon		00521f60		
+0005820c	000582be	178	Bnclient::_net_sid::SendAuthAccountLogon2		00522050		
+000582be	000583ab	237	Bnclient::_net_sid::SendAuthAccountLogonProof		005220b0		
+000583ab	0005849e	243	Bnclient::_net_sid::SendAuthAccountCreate		00522130		
+0005849e	00058639	411	Bnclient::_net_sid::SendAuthAccountChange		005221f0		
+00058639	00058832	505	Bnclient::_net_sid::SendAuthAccountChangeProof		00522310		
+00058832	000588b4	130	Bnclient::_net_sid::SendAuthAccountUpgrade		005223a0		
+000588b4	00058ab2	510	Bnclient::_net_sid::SendAuthAccountUpgradeProof		005223f0		
+00058ab2	00058ae2	48	Bnclient::_net_sid::VerifyServerProof		005224c0		
+00058ae2	00058af3	17	Bnclient::_net_sid::GetSIDFlag2		005224e0		
+00058af3	00058b4e	91	Bnclient::_net_sid::ClearSrpPassword		005224f0		
 00058b50	00058b8f	63	Bnclient::BNCLIENT_StaticInitSRP			0	
-00058b8f	00058cb5	294	Bnclient::Cache::CACHE_FreeAll	D2BNClient/CACHE.CPP	00519300		Bnclient/CACHE.CPP
-00058cb5	00058cf8	67	Bnclient::Cache::CACHE_FreeMem	D2BNClient/CACHE.CPP	005193c0		Bnclient/CACHE.CPP
-00058cf8	00059593	2177	Bnclient::Cache::CACHE_Open	D2BNClient/CACHE.CPP	005193e0		Bnclient/CACHE.CPP
-00059593	00059616	131	Bnclient::CACHE_BuildFilePath		00519220		Bnclient/CACHE.CPP
-00059616	0005967b	101	Bnclient::CACHE_ComputeCRC32		00518de0		Bnclient/CACHE.CPP
-0005967b	000596e5	106	Bnclient::CACHE_DeleteFile		005192a0		Bnclient/CACHE.CPP
-000596e5	00059da0	1723	Bnclient::Cache::CACHE_ReadData	D2BNClient/CACHE.CPP	00519920		Bnclient/CACHE.CPP
-00059da0	00059e25	133	Bnclient::CACHE_GetFileTime		00518f30		Bnclient/CACHE.CPP
-00059e25	00059e8b	102	Bnclient::Cache::CACHE_Rebuild		005198c0		Bnclient/CACHE.CPP
-00059e8b	0005a010	389	Bnclient::CACHE_RemoveEntry		005191d0		
-0005a010	0005aa8a	2682	Bnclient::Cache::CACHE_WriteData	D2BNClient/CACHE.CPP	00519db0		
+00058b8f	00058cb5	294	Bnclient::Cache::FreeAll	D2BNClient/CACHE.CPP	00519300		Bnclient/CACHE.CPP
+00058cb5	00058cf8	67	Bnclient::Cache::FreeMem	D2BNClient/CACHE.CPP	005193c0		Bnclient/CACHE.CPP
+00058cf8	00059593	2177	Bnclient::Cache::Open	D2BNClient/CACHE.CPP	005193e0		Bnclient/CACHE.CPP
+00059593	00059616	131	Bnclient::sBuildFilePath		00519220		Bnclient/CACHE.CPP
+00059616	0005967b	101	Bnclient::sCalcCRC32		00518de0		Bnclient/CACHE.CPP
+0005967b	000596e5	106	Bnclient::CacheDeleteFile		005192a0		Bnclient/CACHE.CPP
+000596e5	00059da0	1723	Bnclient::Cache::ReadData	D2BNClient/CACHE.CPP	00519920		Bnclient/CACHE.CPP
+00059da0	00059e25	133	Bnclient::sGetFileTime		00518f30		Bnclient/CACHE.CPP
+00059e25	00059e8b	102	Bnclient::Cache::Rebuild		005198c0		Bnclient/CACHE.CPP
+00059e8b	0005a010	389	Bnclient::sRemoveEntry		005191d0		
+0005a010	0005aa8a	2682	Bnclient::Cache::WriteData	D2BNClient/CACHE.CPP	00519db0		
 0005aa90	0005aacf	63	Bnclient::CACHE_StaticInitCritSect				
-0005aacf	0005aae3	20	Bnclient::DEBUG_SetLoggingFlag		00518bc0		
-0005aae3	0005ab96	179	Bnclient::Bnet::BnetLog_WriteLine		00518d40		
-0005ab96	0005ac7c	230	Bnclient::Bnet::BNET_LogIndent		00518c70		
+0005aacf	0005aae3	20	Bnclient::SetLoggingFlag		00518bc0		
+0005aae3	0005ab96	179	Bnclient::Bnet::WriteLine		00518d40		
+0005ab96	0005ac7c	230	Bnclient::Bnet::LogIndent		00518c70		
 0005ac81	0005ad31	176	Bnclient::BNetGW::BNET_GetLog			3	
-0005ad31	0005ad4d	28	Bnclient::BNCLIENT_GetCallbacks		00518c00		
-0005ad4d	0005ad56	9	Bnclient::BNMESSQUEUE_Shutdown		00520200		
+0005ad31	0005ad4d	28	Bnclient::GetCallbacks		00518c00		
+0005ad4d	0005ad56	9	Bnclient::BNMessQueueShutdown		00520200		
 0005ad60	0005ad9f	63	Bnclient::BNET_StaticInitLogCritSect				
-0005ad9f	0005adf2	83	Bnclient::_net_sid::NET_SID_CLIENT_GenerateRandomString		00522bc0		
-0005adf2	0005b050	606	Bnclient::_net_sid::NET_SID_CLIENT_DecodeCDKeyHash		00522e10		
-0005b050	0005b1e3	403	Bnclient::_net_sid::NET_SID_CLIENT_EncodeCDKeyHash		00522c30		
+0005ad9f	0005adf2	83	Bnclient::_net_sid::GenerateRandomString		00522bc0		
+0005adf2	0005b050	606	Bnclient::_net_sid::DecodeFile		00522e10		
+0005b050	0005b1e3	403	Bnclient::_net_sid::InitializeKeys		00522c30		
 0005b1e3	0005b3a5	450	Bnclient::_net_sid::DecodeAndLoadKeys		005234d0		Bnclient/grid.cpp
-0005b3a5	0005b40c	103	Bnclient::_net_sid::NET_SID_CLIENT_LoadAndDecodeCDKeyFile		00523480		Bnclient/grid.cpp
+0005b3a5	0005b40c	103	Bnclient::_net_sid::sLoadAndDecodeCDKeyFile		00523480		Bnclient/grid.cpp
 0005b40c	0005b455	73	Bnclient::_net_sid::FreeKeys		005239c0		Bnclient/grid.cpp
-0005b455	0005b466	17	Bnclient::_net_sid::NET_SID_CLIENT_GetCdKeyOwner		00523aa0		Bnclient/grid.cpp
-0005b466	0005b486	32	Bnclient::_net_sid::NET_SID_CLIENT_GetCdKeyByType		00523ab0		
-0005b486	0005b525	159	Bnclient::_net_sid::NET_SID_CLIENT_DecodeAndValidateBuffer		005232b0		
+0005b455	0005b466	17	Bnclient::_net_sid::GetCdKeyOwner		00523aa0		Bnclient/grid.cpp
+0005b466	0005b486	32	Bnclient::_net_sid::GetCdKeyByType		00523ab0		
+0005b486	0005b525	159	Bnclient::_net_sid::sDecodeAndCheckBuffer		005232b0		
 0005b525	0005b583	94	Bnclient::IDEA_MulInverse		005242f0		
 0005b583	0005b5ec	105	Bnclient::IDEA_ExpandKey		00524360		
 0005b5ec	0005b707	283	Bnclient::IDEA_InvertKey		005243e0		
@@ -1718,17 +1718,17 @@ addr	end	bytes	name	file_literal	win_twin	win_candidates	file_map
 0005bde0	0005be0f	47	Bnclient::XSHA1_GetDigest		005241c0		
 0005be0f	0005c217	1032	Bnclient::XSHA1_ProcessBlock		00524200		
 0005c217	0005c273	92	Bnclient::XSHA1_Init		00524280		
-0005c273	0005c2ca	87	Bnclient::BnSend::BNNEWS_SetNewsChannel		0051d260		Bnclient/BNNews.cpp
+0005c273	0005c2ca	87	Bnclient::BnSend::BNNewsSetNewsChannel		0051d260		Bnclient/BNNews.cpp
 0005c2ca	0005c576	684	Bnclient::BNNews::BNNEWS_RequestNews	D2BNClient/BNNews.cpp	0051dbf0		Bnclient/BNNews.cpp
 0005c580	0005c5f4	116	Bnclient::BNNews::BNNEWS_NotifyCallbacks		0051d510		Bnclient/BNNews.cpp
-0005c5f4	0005c671	125	Bnclient::BnSend::BNNEWS_Shutdown		0051d750		Bnclient/BNNews.cpp
+0005c5f4	0005c671	125	Bnclient::BnSend::BNNewsShutdown		0051d750		Bnclient/BNNews.cpp
 0005c676	0005ca08	914	Bnclient::BNNews::BNNEWS_HandleNewsInfo	D2BNClient/BNNews.cpp	0051d860		Bnclient/BNNews.cpp
 0005ca08	0005ca45	61	TSGROWABLEARRAY_Destroy		0051d590		
 0005ca4a	0005caba	112	TSGROWABLEARRAY_Reserve		0051d6d0		
 0005caba	0005cbb0	246	TSGROWABLEARRAY_ReallocateData		004216e0		
 0005cbb0	0005cc0b	91	Bnclient::BNNews::BNNEWS_StaticInitNewsArray				
-0005cc0b	0005cc8d	130	Bnclient::_net_sid::NET_SID_CLIENT_ExpandCdKeyToBase5		00522650		
-0005cc8d	0005cf38	683	Bnclient::_net_sid::NET_SID_CLIENT_TransformCdKeyToken		00522ae0		
+0005cc0b	0005cc8d	130	Bnclient::_net_sid::ExpandCdKeyToBase5		00522650		
+0005cc8d	0005cf38	683	Bnclient::_net_sid::TransformCdKeyToken		00522ae0		
 0005cf38	0005cffd	197	D2Client::Core::Archive::IMAGE_LoadDC6Ex	D2Client/CORE/ARCHIVE.CPP	004788b0		D2Client/CORE/ARCHIVE.CPP
 0005cffd	0005d0c1	196	D2Client::Core::Archive::IMAGE_LoadWeatherDC6ToPointer	D2Client/CORE/ARCHIVE.CPP	00478950		D2Client/CORE/ARCHIVE.CPP
 0005d0c1	0005d107	70	D2Client::Core::Archive::DC6_FreeAndDelete	D2Client/CORE/ARCHIVE.CPP	00478a00		D2Client/CORE/ARCHIVE.CPP
@@ -10460,83 +10460,83 @@ addr	end	bytes	name	file_literal	win_twin	win_candidates	file_map
 002cbafd	002cbd0d	528	D2Launch::Launcher::UpdateSaveFileToExpansion		0043caa0		
 002cbd10	002cbd6b	91	FUN_002cbd10			13	
 002cbd6b	002cbdc7	92	D2Launch::Launcher::UIMENU_MainMenuWithoutMenuButWithDiabloLogo		0043c4f0		
-002cbdc7	002cbdd1	10	D2MCPClient::McpConnect::NET_MCP_CLIENT_IncomingReturn		0044ab70		
-002cbdd1	002cbdfb	42	D2MCPClient::McpConnect::NET_MCP_CLIENT_Incoming0x02		0044aba0		
-002cbdfb	002cbe25	42	D2MCPClient::McpConnect::NET_MCP_CLIENT_Incoming0x07		0044abc0		
-002cbe25	002cbe75	80	D2MCPClient::McpConnect::NET_MCP_CLIENT_Incoming0x03		0044abe0		
-002cbe75	002cbf10	155	D2MCPClient::McpConnect::NET_MCP_CLIENT_Incoming0x04		0044ac20		
-002cbf10	002cc12e	542	D2MCPClient::McpConnect::NET_MCP_CLIENT_Incoming0x05		0044b2d0		
-002cc12e	002cc23f	273	D2MCPClient::McpConnect::NET_MCP_CLIENT_Incoming0x06		0044aca0		
-002cc23f	002cc272	51	D2MCPClient::McpConnect::NET_MCP_CLIENT_Incoming0x08		0044adf0		
-002cc272	002cc2a5	51	D2MCPClient::McpConnect::NET_MCP_CLIENT_Incoming0x09		0044ae10		
-002cc2a5	002cc2e4	63	D2MCPClient::McpConnect::NET_MCP_CLIENT_Incoming0x0A		0044ae30		
-002cc2e4	002cc30e	42	D2MCPClient::McpConnect::NET_MCP_CLIENT_Incoming0x18		0044ae60		
-002cc30e	002cc338	42	D2MCPClient::McpConnect::NET_MCP_CLIENT_Incoming0x0B		0044ae80		
-002cc338	002cc362	42	D2MCPClient::McpConnect::NET_MCP_CLIENT_Incoming0x0C		0044aea0		
-002cc362	002cc39c	58	D2MCPClient::McpConnect::NET_MCP_CLIENT_Incoming0x0E		0044aec0		
-002cc39c	002cc3c6	42	D2MCPClient::McpConnect::NET_MCP_CLIENT_Incoming0x0D		0044aef0		
-002cc3c6	002cc3f0	42	D2MCPClient::McpConnect::NET_MCP_CLIENT_Incoming0x0F		0044af10		
-002cc3f0	002cc48d	157	D2MCPClient::McpConnect::NET_MCP_CLIENT_Incoming0x10		0044af30		
-002cc48d	002cc664	471	D2MCPClient::McpConnect::NET_MCP_CLIENT_Incoming0x11		0044afc0		
-002cc664	002cc6ae	74	D2MCPClient::McpConnect::NET_MCP_CLIENT_Incoming0x12		0044b120		
-002cc6ae	002cc6d8	42	D2MCPClient::McpConnect::NET_MCP_CLIENT_Incoming0x14		0044b150		
-002cc6d8	002cc6fa	34	D2MCPClient::McpConnect::NET_MCP_CLIENT_Incoming0x17		0044b170		
-002cc6fa	002cc71c	34	D2MCPClient::McpConnect::NET_MCP_CLIENT_Incoming0x19		0044b180		
+002cbdc7	002cbdd1	10	D2MCPClient::McpConnect::IncomingReturn4		0044ab70		
+002cbdd1	002cbdfb	42	D2MCPClient::McpConnect::ReceiveCharCreate		0044aba0		
+002cbdfb	002cbe25	42	D2MCPClient::McpConnect::ReceiveCharLogon		0044abc0		
+002cbe25	002cbe75	80	D2MCPClient::McpConnect::ReceiveCreateGame		0044abe0		
+002cbe75	002cbf10	155	D2MCPClient::McpConnect::ReceiveJoinGame		0044ac20		
+002cbf10	002cc12e	542	D2MCPClient::McpConnect::ReceiveGameList		0044b2d0		
+002cc12e	002cc23f	273	D2MCPClient::McpConnect::ReceiveGameInfo		0044aca0		
+002cc23f	002cc272	51	D2MCPClient::McpConnect::ReceiveUnknown1		0044adf0		
+002cc272	002cc2a5	51	D2MCPClient::McpConnect::ReceiveUnknown2		0044ae10		
+002cc2a5	002cc2e4	63	D2MCPClient::McpConnect::ReceiveCharDelete		0044ae30		
+002cc2e4	002cc30e	42	D2MCPClient::McpConnect::ReceiveCharUpgrade		0044ae60		
+002cc30e	002cc338	42	D2MCPClient::McpConnect::ReceiveUnknown3		0044ae80		
+002cc338	002cc362	42	D2MCPClient::McpConnect::ReceiveUnknown4		0044aea0		
+002cc362	002cc39c	58	D2MCPClient::McpConnect::ReceiveGameNameAndPassword		0044aec0		
+002cc39c	002cc3c6	42	D2MCPClient::McpConnect::ReceiveUnknown5		0044aef0		
+002cc3c6	002cc3f0	42	D2MCPClient::McpConnect::ReceiveUnknown6		0044af10		
+002cc3f0	002cc48d	157	D2MCPClient::McpConnect::ReceiveGameServerAddress		0044af30		
+002cc48d	002cc664	471	D2MCPClient::McpConnect::ReceiveLadderData		0044afc0		
+002cc664	002cc6ae	74	D2MCPClient::McpConnect::ReceiveMotd		0044b120		
+002cc6ae	002cc6d8	42	D2MCPClient::McpConnect::ReceiveCreateQueue		0044b150		
+002cc6d8	002cc6fa	34	D2MCPClient::McpConnect::ReceiveCharList		0044b170		
+002cc6fa	002cc71c	34	D2MCPClient::McpConnect::ReceiveCharList2		0044b180		
 002cc71c	002cc749	45	D2MCPClient::McpConnect::HandleIncomingPacket		0044b190		
-002cc749	002cc78c	67	D2MCPClient::McpConnect::MCP_INCOMING_SetD2GSJoinResultAndSignal		0044ab80		
-002cc78c	002cc7a9	29	D2Client::McpConnect::MCPCONNECT_SetGameListCallbacks		0044b210		
+002cc749	002cc78c	67	D2MCPClient::McpConnect::IncomingSetD2GSJoinResultAndSignal		0044ab80		
+002cc78c	002cc7a9	29	D2Client::McpConnect::SetGameListCallbacks		0044b210		
 002cc7a9	002cc7bd	20	MCP_SetMessageCallback		0044b220		
 002cc7bd	002cc7ce	17	D2Multi::McpConnect::GetMCPThread		00449ac0		
-002cc7ce	002cc84f	129	D2MCPClient::McpConnect::MCPCONNECT_CreateThread		0044a130		
+002cc7ce	002cc84f	129	D2MCPClient::McpConnect::MCPConnectCreateThread		0044a130		
 002cc84f	002cc9fd	430	D2MCPClient::McpConnect::ThreadHandler		0044a070		
 002cc9fd	002cca7a	125	D2MCPClient::McpConnect::FreeMCP		00449ad0		
 002cca7a	002ccad9	95	D2MCPClient::McpConnect::HasPeerName		00449b30		
-002ccad9	002ccb4e	117	D2MCPClient::McpConnect::NET_MCP_CLIENT_ReadAndParsePacket		00449b70		
+002ccad9	002ccb4e	117	D2MCPClient::McpConnect::ReadAndParsePacket		00449b70		
 002ccb4e	002ccb5f	17	D2MCPClient::McpConnect::GetD2GSConnectIp		00449bc0		
 002ccb5f	002ccb71	18	D2MCPClient::McpConnect::GetD2GSRequestId		00449bd0		
 002ccb71	002ccb82	17	D2MCPClient::McpConnect::GetD2GSGameToken		00449be0		
 002ccb82	002ccb96	20	D2MCPClient::McpConnect::SetD2GSJoinResult		00449bf0		
 002ccb96	002ccba7	17	D2MCPClient::McpConnect::GetD2GSJoinResult		00449c00		
-002ccba7	002ccbb8	17	D2MCPClient::McpConnect::MCPSTATE_GetConnectionEstablished		00449c10		
-002ccbb8	002ccbcc	20	D2MCPClient::McpConnect::MCPSTATE_SetConnectionEstablished		00449c20		
-002ccbcc	002ccbdd	17	MCPSTATE_GetCharLogonSuccess		00449c30		
-002ccbdd	002ccbf1	20	D2MCPClient::McpConnect::MCPSTATE_SetCharLogonSuccess		00449c40		
-002ccbf1	002ccc02	17	D2MCPClient::McpConnect::MCPSTATE_GetJoinGameSuccess		00449c50		
-002ccc02	002ccc16	20	D2MCPClient::McpConnect::MCPSTATE_SetJoinGameSuccess		00449c60		
-002ccc16	002ccc27	17	D2MCPClient::McpConnect::MCPSTATE_GetCreateGameSuccess		00449c70		
-002ccc27	002ccc3b	20	D2MCPClient::McpConnect::MCPSTATE_SetCreateGameSuccess		00449c80		
-002ccc3b	002ccc4f	20	D2MCPClient::McpConnect::MCPSTATE_SetListGameSuccess		00449c90		
-002ccc4f	002ccc63	20	D2MCPClient::McpConnect::MCPSTATE_SetCharDeleteSuccess		00449cc0		
-002ccc63	002ccca9	70	D2MCPClient::McpConnect::MCPCONNECT_SetGameNameAndPassword		00449d10		
-002ccca9	002cccba	17	D2MCPClient::McpConnect::MCPCONNECT_GetCharSelectBuffer		00449d50		
-002cccba	002ccce1	39	D2MCPClient::McpConnect::MCPCONNECT_ClearCharSelectBuffer		00449d60		
-002ccce1	002cccf5	20	D2MCPClient::McpConnect::MCPSTATE_SetCharUpgradeSuccess		00449d90		
-002cccf5	002ccd09	20	D2MCPClient::McpConnect::MCPSTATE_SetCharCreateSuccess		00449db0		
-002ccd09	002ccd1d	20	D2MCPClient::McpConnect::MCPSTATE_SetD2GSConnectReady		00449dd0		
-002ccd1d	002ccd2e	17	D2MCPClient::McpConnect::MCPCONNECT_GetD2GSGameHash		00449de0		
-002ccd2e	002ccd37	9	D2MCPClient::McpConnect::MCPCONNECT_SendCharCreate		00449df0		
-002ccd37	002ccd40	9	D2MCPClient::McpConnect::thunk_NET_MCP_CLIENT_Send_0x07_CharLogon		00449e10		
-002ccd40	002ccd51	17	D2MCPClient::McpConnect::MCPSTATE_GetJoinTimestamp		00449e20		
-002ccd51	002ccd65	20	D2MCPClient::McpConnect::MCPSTATE_SetJoinTimestamp		00449e30		
-002ccd65	002ccd76	17	D2MCPClient::McpConnect::getIsMPCJoinSuccesfull		00449e40		
+002ccba7	002ccbb8	17	D2MCPClient::McpConnect::MCPStateGetConnectionEstablished		00449c10		
+002ccbb8	002ccbcc	20	D2MCPClient::McpConnect::MCPStateSetConnectionEstablished		00449c20		
+002ccbcc	002ccbdd	17	MCPStateGetCharLogonSuccess		00449c30		
+002ccbdd	002ccbf1	20	D2MCPClient::McpConnect::MCPStateSetCharLogonSuccess		00449c40		
+002ccbf1	002ccc02	17	D2MCPClient::McpConnect::MCPStateGetJoinGameSuccess		00449c50		
+002ccc02	002ccc16	20	D2MCPClient::McpConnect::MCPStateSetJoinGameSuccess		00449c60		
+002ccc16	002ccc27	17	D2MCPClient::McpConnect::MCPStateGetCreateGameSuccess		00449c70		
+002ccc27	002ccc3b	20	D2MCPClient::McpConnect::MCPStateSetCreateGameSuccess		00449c80		
+002ccc3b	002ccc4f	20	D2MCPClient::McpConnect::MCPStateSetListGameSuccess		00449c90		
+002ccc4f	002ccc63	20	D2MCPClient::McpConnect::MCPStateSetCharDeleteSuccess		00449cc0		
+002ccc63	002ccca9	70	D2MCPClient::McpConnect::SetGameNameAndPassword		00449d10		
+002ccca9	002cccba	17	D2MCPClient::McpConnect::GetCharSelectBuffer		00449d50		
+002cccba	002ccce1	39	D2MCPClient::McpConnect::ClearCharSelectBuffer		00449d60		
+002ccce1	002cccf5	20	D2MCPClient::McpConnect::MCPStateSetCharUpgradeSuccess		00449d90		
+002cccf5	002ccd09	20	D2MCPClient::McpConnect::MCPStateSetCharCreateSuccess		00449db0		
+002ccd09	002ccd1d	20	D2MCPClient::McpConnect::MCPStateSetD2GSConnectReady		00449dd0		
+002ccd1d	002ccd2e	17	D2MCPClient::McpConnect::GetD2GSGameHash		00449de0		
+002ccd2e	002ccd37	9	D2MCPClient::McpConnect::SendCharCreate		00449df0		
+002ccd37	002ccd40	9	D2MCPClient::McpConnect::SendCharLogonThunk		00449e10		
+002ccd40	002ccd51	17	D2MCPClient::McpConnect::MCPStateGetJoinTimestamp		00449e20		
+002ccd51	002ccd65	20	D2MCPClient::McpConnect::MCPStateSetJoinTimestamp		00449e30		
+002ccd65	002ccd76	17	D2MCPClient::McpConnect::GetIsMPCJoinSuccesfull		00449e40		
 002ccd76	002ccd8a	20	D2MCPClient::McpConnect::SetIsMPCJoinSuccesfull		00449e50		
-002ccd8a	002ccd9b	17	D2MCPClient::McpConnect::MCPCONNECT_GetCharListPacket		00449e60		
+002ccd8a	002ccd9b	17	D2MCPClient::McpConnect::GetCharListPacket		00449e60		
 002ccd9b	002ccfd4	569	D2MCPClient::McpConnect::CopyCharListToGlobal	D2MCPClient/Src/McpConnect.cpp	00449e70		D2MCPClient/Src/McpConnect.cpp
 002ccfd4	002cd117	323	D2MCPClient::McpConnect::MCPCONNECT_SendStartup		0044a1d0		
-002cd117	002cd183	108	D2MCPClient::McpConnect::STRING_GetStringLength		0044a170		
-002cd183	002cd262	223	D2MCPClient::McpConnect::NET_MCP_CLIENT_Send_0x02_CharCreate		0044a2e0		D2MCPClient/Src/ToMCP.cpp
-002cd262	002cd31f	189	D2MCPClient::McpConnect::NET_MCP_CLIENT_Send_0x07_CharLogon		0044a380		
-002cd31f	002cd44c	301	D2MCPClient::McpConnect::NET_MCP_CLIENT_Send_0x03_CreateGame		0044a400		
-002cd44c	002cd52c	224	D2MCPClient::McpConnect::NET_MCP_CLIENT_Send_0x04_JoinGame		0044a4e0		
-002cd52c	002cd5d9	173	D2MCPClient::McpConnect::NET_MCP_CLIENT_Send_0x05_GameList		0044a590		D2MCPClient/Src/ToMCP.cpp
-002cd5d9	002cd67d	164	D2MCPClient::McpConnect::NET_MCP_CLIENT_Send_0x06_GameInfo		0044a610		D2MCPClient/Src/ToMCP.cpp
-002cd67d	002cd721	164	D2MCPClient::McpConnect::NET_MCP_CLIENT_Send_0x0A_CharDelete		0044a7a0		
-002cd721	002cd7b1	144	D2MCPClient::McpConnect::NET_MCP_CLIENT_Send_0x18_CharUpgrade		0044a810		
-002cd7b1	002cd801	80	D2MCPClient::McpConnect::NET_MCP_CLIENT_Send_0x11_RequestLadderData		0044aa10		D2MCPClient/Src/ToMCP.cpp
-002cd801	002cd843	66	D2MCPClient::McpConnect::NET_MCP_CLIENT_Send_0x12_MOTD		0044aa50		D2MCPClient/Src/ToMCP.cpp
-002cd843	002cd885	66	D2MCPClient::McpConnect::NET_MCP_CLIENT_Send_0x13_CancelGameCreate		0044aa80		
-002cd885	002cd8ce	73	D2MCPClient::McpConnect::NET_MCP_CLIENT_Send_0x19_CharList2		0044aab0		
-002cd8ce	002cd99f	209	D2MCPClient::McpConnect::NET_MCP_CLIENT_Send_0x16_CharRank		0044aae0		
+002cd117	002cd183	108	D2MCPClient::McpConnect::sStringGetStringLength		0044a170		
+002cd183	002cd262	223	D2MCPClient::McpConnect::SendCharCreate2		0044a2e0		D2MCPClient/Src/ToMCP.cpp
+002cd262	002cd31f	189	D2MCPClient::McpConnect::SendCharLogon		0044a380		
+002cd31f	002cd44c	301	D2MCPClient::McpConnect::SendCreateGame		0044a400		
+002cd44c	002cd52c	224	D2MCPClient::McpConnect::SendJoinGame		0044a4e0		
+002cd52c	002cd5d9	173	D2MCPClient::McpConnect::SendGameList		0044a590		D2MCPClient/Src/ToMCP.cpp
+002cd5d9	002cd67d	164	D2MCPClient::McpConnect::SendGameInfo		0044a610		D2MCPClient/Src/ToMCP.cpp
+002cd67d	002cd721	164	D2MCPClient::McpConnect::SendCharDelete		0044a7a0		
+002cd721	002cd7b1	144	D2MCPClient::McpConnect::SendCharUpgrade		0044a810		
+002cd7b1	002cd801	80	D2MCPClient::McpConnect::SendRequestLadderData		0044aa10		D2MCPClient/Src/ToMCP.cpp
+002cd801	002cd843	66	D2MCPClient::McpConnect::SendMotd		0044aa50		D2MCPClient/Src/ToMCP.cpp
+002cd843	002cd885	66	D2MCPClient::McpConnect::SendCancelGameCreate		0044aa80		
+002cd885	002cd8ce	73	D2MCPClient::McpConnect::SendCharList2		0044aab0		
+002cd8ce	002cd99f	209	D2MCPClient::McpConnect::SendCharRank		0044aae0		
 002cd9a0	002cdc4c	684	D2Multi::CHATDLG_DestroyFormsAndCreateTcpIpGameList		00442370		
 002cdc4c	002cdcb0	100	D2Multi::CHATDLG_DestroyFormsAndShowLadder		0043f970		
 002cdcb0	002cdcf3	67	D2Multi::CHATDLG_ShowGatewaySelectTitle		00440db0		
@@ -10748,42 +10748,42 @@ addr	end	bytes	name	file_literal	win_twin	win_candidates	file_map
 002dcaeb	002dcb35	74	CDKEY_Decode16XorDigit			4	
 002dcb35	002dcb74	63	D2Net::SRC::Client::NET_CLIENT_SetConnectionTimeout		0052a610		D2Net/SRC/Client.cpp
 002dcb74	002dcbc5	81	D2Net::SRC::Client::NET_CLIENT_GetConnectionTimeout		0052a640		D2Net/SRC/Client.cpp
-002dcbc5	002dccb0	235	D2Net::SRC::Client::CLIENT_ServerConnectionThread_lpStartAddress		0052a680		D2Net/SRC/Client.cpp
+002dcbc5	002dccb0	235	D2Net::SRC::Client::ServerConnectionThreadLpStartAddress		0052a680		D2Net/SRC/Client.cpp
 002dccb0	002dcd68	184	D2Net::Game::Server::CreateThreadClientSocketOrSingleplayer		0052b050		D2Net/SRC/Client.cpp
 002dcd68	002dd101	921	D2Net::SRC::Client::ThreadClientToServer		0052ab00		D2Net/SRC/Client.cpp
-002dd101	002dd1d7	214	D2Net::SRC::Client::NET_D2GS_ConnectToServer	D2Net/SRC/Client.cpp	0052a750		D2Net/SRC/Client.cpp
-002dd1d7	002dd2b2	219	D2Net::SRC::Client::NET_CLIENT_ShutdownConnection	D2Net/SRC/Client.cpp	0052a7e0		D2Net/SRC/Client.cpp
-002dd2b2	002dd2e9	55	D2Net::SRC::Client::NET_D2GS_CLIENT_ExtractPacketSize_to0xAE		0052a890		D2Net/SRC/Client.cpp
-002dd2e9	002dd320	55	D2Net::SRC::Client::NET_D2GS_CLIENT_ExtractPacketSize_from0xAE		0052a8b0		D2Net/SRC/Client.cpp
-002dd320	002dd549	553	D2Net::SRC::Client::NET_D2GS_CLIENT_ParseRecvBufferIntoPacketQueues	D2Net/SRC/Client.cpp	0052a8d0		D2Net/SRC/Client.cpp
-002dd549	002dd5e9	160	D2Net::SRC::Client::NET_D2GS_CLIENT_SendPacketAfterChecks		0052ae50		D2Net/SRC/Client.cpp
-002dd5e9	002dd79f	438	D2Net::SRC::Client::NET_D2GS_CLIENT_HandleIncomingBufferAndCreatePacket	D2Net/SRC/Client.cpp	0052aeb0		D2Net/SRC/Client.cpp
-002dd7a0	002dd7ba	26	D2Net::Game::Server::NET_D2GS_CLIENT_CheckIfConnectionTypeIsSinglePlayer		0052b7e0		
-002dd7bd	002dd7d1	20	D2Net::Game::Server::NET_D2GS_CLIENT_SetD2GSConnectionType		0052b810		
+002dd101	002dd1d7	214	D2Net::SRC::Client::ConnectToServer	D2Net/SRC/Client.cpp	0052a750		D2Net/SRC/Client.cpp
+002dd1d7	002dd2b2	219	D2Net::SRC::Client::ShutdownConnection	D2Net/SRC/Client.cpp	0052a7e0		D2Net/SRC/Client.cpp
+002dd2b2	002dd2e9	55	D2Net::SRC::Client::ExtractPacketSizeTo0xAE		0052a890		D2Net/SRC/Client.cpp
+002dd2e9	002dd320	55	D2Net::SRC::Client::ExtractPacketSizeFrom0xAE		0052a8b0		D2Net/SRC/Client.cpp
+002dd320	002dd549	553	D2Net::SRC::Client::ParseReceiveBufferIntoPacketQueues	D2Net/SRC/Client.cpp	0052a8d0		D2Net/SRC/Client.cpp
+002dd549	002dd5e9	160	D2Net::SRC::Client::SendPacketAfterChecks		0052ae50		D2Net/SRC/Client.cpp
+002dd5e9	002dd79f	438	D2Net::SRC::Client::HandleIncomingBufferAndCreatePacket	D2Net/SRC/Client.cpp	0052aeb0		D2Net/SRC/Client.cpp
+002dd7a0	002dd7ba	26	D2Net::Game::Server::CheckIfConnectionTypeIsSinglePlayer		0052b7e0		
+002dd7bd	002dd7d1	20	D2Net::Game::Server::SetD2GSConnectionType		0052b810		
 002dd7d1	002dd882	177	D2Net::SRC::D2Net::NET_D2GS_CLIENT_ExtractPacketSize	D2Net/SRC/D2Net.cpp	0052b820		D2Net/SRC/D2Net.cpp
 002dd882	002dd8ea	104	D2Net::SRC::D2Net::NET_D2GS_CLIENT_FreeAllClientD2Packets	D2Net/SRC/D2Net.cpp	0052b8b0		D2Net/SRC/D2Net.cpp
 002dd8ec	002dd8fe	18	D2Net::Game::Server::WSAGetLastError		0052b910		
-002dd8fe	002ddad9	475	D2Net::Game::Server::NET_D2GS_CLIENT_GetIncomingPacketSizeFromTableAndVariableSize		0052b920		
-002ddb14	002ddc40	300	D2Net::Game::Server::NET_D2GS_CLIENT_GetOutgoingPacketSizeFromTableAndVariableSize		0052bc20		
+002dd8fe	002ddad9	475	D2Net::Game::Server::GetIncomingPacketSizeFromTableAndVariableSize		0052b920		
+002ddb14	002ddc40	300	D2Net::Game::Server::GetOutgoingPacketSizeFromTableAndVariableSize		0052bc20		
 002ddc40	002ddc62	34	D2Net::Game::Server::HandleIncomingPacketBuffer		0052b0e0		
-002ddc62	002ddd40	222	D2Net::Game::Server::NET_D2GS_CLIENT_CheckIfPacketSizeIsCorrect		0052b100		
-002ddd40	002ddd78	56	D2Net::Game::Server::NET_D2GS_SERVER_Send_0xAF01		0052b720		
-002ddd78	002ddf35	445	D2Net::Game::Server::NET_D2GS_SERVER_SendPacketToClient		0052b330		
-002ddf35	002ddf73	62	D2Net::Game::Server::NET_D2GS_CLIENT_Send_0x70		0052b750		
-002ddf73	002ddfa7	52	D2Net::Game::Server::NET_D2GS_SERVER_Send_0xAF00		0052b780		
-002ddfa7	002de00a	99	D2Net::Game::Server::QSERVER_CreateAndInit		0052b7a0		
-002de00a	002de030	38	D2Net::Game::Server::NET_SetPlayersCount		0052b250		
-002de030	002de056	38	D2Net::Game::Server::NET_HACK_SetUseQServerHack		0052b280		
-002de056	002de094	62	D2Net::Game::Server::NET_QServer_FreeAndSend0xB0ToEveryone		0052b2a0		
-002de094	002de0c9	53	D2Net::Game::Server::NET_D2GS_SERVER_DequeueModePacket_Mode1		0052b2d0		
-002de0c9	002de0fe	53	D2Net::Game::Server::NET_D2GS_SERVER_DequeueModePacket_Mode0		0052b2f0		
-002de0fe	002de133	53	D2Net::Game::Server::NET_D2GS_SERVER_DequeueModePacket_Mode2		0052b310		
-002de133	002de167	52	D2Net::Game::Server::NET_QServer_FindIpAddressByClientIdForQServer		0052b490		
-002de167	002de19b	52	D2Net::Game::Server::NET_HACK_AddClientToHackList		0052b4f0		
-002de19b	002de1d3	56	D2Net::Game::Server::QSERVER_KillConnection	D2Net/SRC/Server.cpp	0052b570		D2Net/SRC/Server.cpp
-002de1d3	002de1f9	38	D2Net::Game::Server::NET_SetQServerCallbackFunction		0052b5c0		
+002ddc62	002ddd40	222	D2Net::Game::Server::CheckIfPacketSizeIsCorrect		0052b100		
+002ddd40	002ddd78	56	D2Net::Game::Server::SendStartLogonCompressed		0052b720		
+002ddd78	002ddf35	445	D2Net::Game::Server::SendPacketToClient		0052b330		
+002ddf35	002ddf73	62	D2Net::Game::Server::SendRemoveClient		0052b750		
+002ddf73	002ddfa7	52	D2Net::Game::Server::SendStartLogon		0052b780		
+002ddfa7	002de00a	99	D2Net::Game::Server::QServerCreateAndInit		0052b7a0		
+002de00a	002de030	38	D2Net::Game::Server::SetPlayersCount		0052b250		
+002de030	002de056	38	D2Net::Game::Server::SetUseQServerHack		0052b280		
+002de056	002de094	62	D2Net::Game::Server::QServerFreeAndSend0xB0ToEveryone		0052b2a0		
+002de094	002de0c9	53	D2Net::Game::Server::DequeueModePacketMode1		0052b2d0		
+002de0c9	002de0fe	53	D2Net::Game::Server::DequeueModePacketMode0		0052b2f0		
+002de0fe	002de133	53	D2Net::Game::Server::DequeueModePacketMode2		0052b310		
+002de133	002de167	52	D2Net::Game::Server::QServerFindIpAddressByClientIdForQServer		0052b490		
+002de167	002de19b	52	D2Net::Game::Server::AddClientToHackList		0052b4f0		
+002de19b	002de1d3	56	D2Net::Game::Server::QServerKillConnection	D2Net/SRC/Server.cpp	0052b570		D2Net/SRC/Server.cpp
+002de1d3	002de1f9	38	D2Net::Game::Server::SetQServerCallbackFunc		0052b5c0		
 002de1f9	002de232	57	D2Net::Game::Server::AssignClientToToken		0052b5e0		
-002de232	002de264	50	D2Net::Game::Server::QSERVER_GetClientGameToken		0052b610		
+002de232	002de264	50	D2Net::Game::Server::QServerGetClientGameToken		0052b610		
 002de264	002de2cf	107	D2Net::Game::Server::NET_SendPacketToClient		0052b690		
 002de2d0	002de2d9	9	D2OpenGL::COGLTextures::COGLTEXTURES_ConstructThunk				
 002de2da	002de362	136	D2OpenGL::COGLTextures::COGLTEXTURES_Construct				
@@ -11252,37 +11252,37 @@ addr	end	bytes	name	file_literal	win_twin	win_candidates	file_map
 002f7324	002f73f8	212	MACDISPLAY_SetGammaRamp				
 002f73f8	002f744e	86	MACDISPLAY_RestoreGammaRamp				
 002f744e	002f7479	43	Bnclient::SHA::SHA1_FromBigInt		0052a240		
-002f7479	002f74ab	50	Bnclient::SHA::SHA1_FromBigIntBytes		0052a270		
-002f74ab	002f74f9	78	Bnclient::SHA::SHA1_ToBigIntBytes		0052a2a0		
-002f74f9	002f7502	9	Bnclient::SHA::SHA1_CompareBigInt		0052a2e0		
+002f7479	002f74ab	50	Bnclient::SHA::FromBigIntBytes		0052a270		
+002f74ab	002f74f9	78	Bnclient::SHA::ToBigIntBytes		0052a2a0		
+002f74f9	002f7502	9	Bnclient::SHA::CompareBigInt		0052a2e0		
 002f7502	002f754d	75	Bnclient::SHA::SHA1_ApplyBigInt		0052a2f0		
-002f754d	002f7556	9	Bnclient::SHA::SHA1_BigIntAdd		0052a350		
-002f7556	002f755f	9	Bnclient::SHA::SHA1_BigIntSub		0052a3b0		
-002f755f	002f75ab	76	Bnclient::SHA::SHA1_BigIntMulValue		0052a430		
-002f75ab	002f75b4	9	Bnclient::SHA::SHA1_BigIntPowMod		0052a590		
-002f75b4	002f75bd	9	Bnclient::SHA::SHA1_BigIntFree		0052a600		
+002f754d	002f7556	9	Bnclient::SHA::BigIntAdd		0052a350		
+002f7556	002f755f	9	Bnclient::SHA::BigIntSub		0052a3b0		
+002f755f	002f75ab	76	Bnclient::SHA::BigIntMulValue		0052a430		
+002f75ab	002f75b4	9	Bnclient::SHA::BigIntPowMod		0052a590		
+002f75b4	002f75bd	9	Bnclient::SHA::BigIntFree		0052a600		
 002f75bd	002f75f5	56	Bnclient::SHA::SHA1_Init		00529f50		
 002f75f5	002f76bb	198	Bnclient::SHA::SHA1_Update		00529f80		
 002f76bb	002f8917	4700	Bnclient::SHA::SHA1_Transform		00528c90		
 002f8917	002f8a02	235	Bnclient::SHA::SHA1_Final		0052a040		
-002f8a02	002f8bc9	455	Bnclient::SHA::SHA1_HashWideString	SRP/SHA.cpp	0052a120		Bnclient/SRP/SHA.cpp
-002f8bca	002f8c94	202	Bnclient::SRP::SRP_InitializeRandomState		00527dd0		
-002f8c94	002f8dcf	315	Bnclient::SRP::SRP_ExtractSessionKeyBytes		00527e70		
-002f8dd0	002f8ed2	258	Bnclient::SRP::SRP_ComputePasswordHash		00527f40		
-002f8ed2	002f8f81	175	Bnclient::SRP::SRP_HashBigNumToU32		00528030		
-002f8f82	002f90f2	368	Bnclient::SRP::SRP_ClientComputeSharedSecret		005280c0		
-002f90f2	002f92a4	434	Bnclient::SRP::SRP_ComputeClientProof		005282a0		
-002f92a4	002f932f	139	Bnclient::SRP::SRP_ComputeServerProof		00528480		
-002f9330	002f9339	9	D2Net::SRP::SRP_GlobalInit		006caef0		
-002f933a	002f938b	81	Bnclient::SRP::SRP_CreateContext	SRP/SRP.cpp	00528500		Bnclient/SRP/SRP.cpp
+002f8a02	002f8bc9	455	Bnclient::SHA::HashWideString	SRP/SHA.cpp	0052a120		Bnclient/SRP/SHA.cpp
+002f8bca	002f8c94	202	Bnclient::SRP::InitRandomState		00527dd0		
+002f8c94	002f8dcf	315	Bnclient::SRP::ExtractSessionKeyBytes		00527e70		
+002f8dd0	002f8ed2	258	Bnclient::SRP::CalcPasswordHash		00527f40		
+002f8ed2	002f8f81	175	Bnclient::SRP::HashBigNumToU32		00528030		
+002f8f82	002f90f2	368	Bnclient::SRP::ClientCalcSharedSecret		005280c0		
+002f90f2	002f92a4	434	Bnclient::SRP::CalcClientProof		005282a0		
+002f92a4	002f932f	139	Bnclient::SRP::CalcServerProof		00528480		
+002f9330	002f9339	9	D2Net::SRP::GlobalInit		006caef0		
+002f933a	002f938b	81	Bnclient::SRP::CreateContext	SRP/SRP.cpp	00528500		Bnclient/SRP/SRP.cpp
 002f938c	002f93a8	28	FUN_002f938c			19	
-002f93a8	002f9416	110	Bnclient::SRP::SRP_SetParameters		005285a0		
-002f9416	002f9435	31	Bnclient::SRP::SRP_SeedRandom		00528620		
-002f9436	002f946b	53	Bnclient::SRP::SRP_FreeParameters		00528630		
-002f946c	002f9507	155	Bnclient::SRP::SRP_ClientGenerateVerifier		00528660		
-002f9508	002f95cd	197	Bnclient::SRP::SRP_GenerateAccountCredentials		005286d0		
-002f95ce	002f9747	377	Bnclient::SRP::SRP_ClientKeyExchange		00528760		
-002f9748	002f97bc	116	Bnclient::SRP::SRP_ClientVerifyServerProof		00528890		
+002f93a8	002f9416	110	Bnclient::SRP::SetParameters		005285a0		
+002f9416	002f9435	31	Bnclient::SRP::SeedRandom		00528620		
+002f9436	002f946b	53	Bnclient::SRP::FreeParameters		00528630		
+002f946c	002f9507	155	Bnclient::SRP::ClientGenerateVerifier		00528660		
+002f9508	002f95cd	197	Bnclient::SRP::GenerateAccountCredentials		005286d0		
+002f95ce	002f9747	377	Bnclient::SRP::ClientKeyExchange		00528760		
+002f9748	002f97bc	116	Bnclient::SRP::ClientVerifyServerProof		00528890		
 002f97bc	002f99d1	533	makewt				
 002f99d1	002f9ad2	257	makect				
 002f9ad2	002f9ccf	509	cftfsub				

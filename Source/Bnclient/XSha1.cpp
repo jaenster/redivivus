@@ -27,7 +27,7 @@ namespace Bnclient::_net_sid {
 
 // SHA-0 block transform (plain XOR schedule, no rotate). Every state rotate is SHL|SAR on a signed word, so for negative words it differs from both SHA-0 and SHA-1.
 // Name per redivivus issue #36 (asm-verified hash variant, 00523ba0..00523be3).
-void __stdcall SHA0_Transform(uint32_t * pShaCtx) {
+void __stdcall TransformHash(uint32_t * pShaCtx) {
     int W[80];
     int i;
     int a, b, c, d, e, t;
@@ -80,12 +80,12 @@ void __stdcall SHA0_Transform(uint32_t * pShaCtx) {
 }
 
 // 1.14d mac: 0005bdb9
-void __stdcall NET_SID_CLIENT_ClearSHAContexts() {
+void __stdcall ShaDestroy() {
     memset(g_SHA1Contexts, 0, sizeof(g_SHA1Contexts));
 }
 
 // 1.14d mac: 0005bde0
-void __fastcall NET_SID_CLIENT_GetSHAState(int32_t nCtxIndex, uint32_t * pdwStateOut) {
+void __fastcall ShaGetLastHash(int32_t nCtxIndex, uint32_t * pdwStateOut) {
     if (!pdwStateOut) {
       return;
     }
@@ -98,7 +98,7 @@ void __fastcall NET_SID_CLIENT_GetSHAState(int32_t nCtxIndex, uint32_t * pdwStat
 }
 
 // 1.14d mac: 0005be0f
-void __fastcall NET_SID_CLIENT_SHA1Compress(int32_t nCtxIndex, uint32_t * pdwBlock, uint32_t * pdwOutHash) {
+void __fastcall ShaHash(int32_t nCtxIndex, uint32_t * pdwBlock, uint32_t * pdwOutHash) {
     D2BnSha1ContextStrc* pCtx = &g_SHA1Contexts[nCtxIndex];
     int nBitCount = pCtx->nBitCountLow + 0x200;
     if (nBitCount < (int)pCtx->nBitCountLow) {
@@ -107,7 +107,7 @@ void __fastcall NET_SID_CLIENT_SHA1Compress(int32_t nCtxIndex, uint32_t * pdwBlo
 
     pCtx->nBitCountLow = nBitCount;
     memcpy(pCtx->abyBlock, pdwBlock, sizeof(pCtx->abyBlock));
-    SHA0_Transform(pCtx->aState);
+    TransformHash(pCtx->aState);
     if (!pdwOutHash) {
       return;
     }
@@ -118,7 +118,7 @@ void __fastcall NET_SID_CLIENT_SHA1Compress(int32_t nCtxIndex, uint32_t * pdwBlo
 }
 
 // 1.14d mac: 0005c217
-void __fastcall NET_SID_CLIENT_InitSHAContext(int32_t nCtxIndex) {
+void __fastcall ShaInitialize(int32_t nCtxIndex) {
     D2BnSha1ContextStrc* pCtx = &g_SHA1Contexts[nCtxIndex];
     pCtx->aState[0] = 0x67452301;
     pCtx->aState[1] = 0xefcdab89;

@@ -4,7 +4,7 @@
   "file": "Source/D2MCPClient/Src/ToMCP.cpp",
   "functions": [
     {
-      "name": "STRING_GetStringLength",
+      "name": "sStringGetStringLength",
       "address": "0044a170",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2MCPClient::McpConnect",
       "calledFunctions": [
-        "STRING_GetStringLength",
+        "sStringGetStringLength",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -44,7 +44,7 @@
       ]
     },
     {
-      "name": "NET_MCP_CLIENT_Send_0x01_StartUp",
+      "name": "SendStartUp",
       "address": "0044a1d0",
       "lines": [
         {
@@ -54,9 +54,9 @@
       ],
       "namespace": "D2MCPClient::McpConnect",
       "calledFunctions": [
-        "NET_MCP_CLIENT_Send_0x01_StartUp",
+        "SendStartUp",
         "SetD2GSJoinResult",
-        "STRING_GetStringLength",
+        "sStringGetStringLength",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -75,7 +75,7 @@
       ]
     },
     {
-      "name": "NET_MCP_CLIENT_Send_0x02_CharCreate",
+      "name": "SendCharCreate2",
       "address": "0044a2e0",
       "lines": [
         {
@@ -85,10 +85,10 @@
       ],
       "namespace": "D2MCPClient::McpConnect",
       "calledFunctions": [
-        "NET_MCP_CLIENT_Send_0x02_CharCreate",
+        "SendCharCreate2",
         "SetD2GSJoinResult",
-        "MCPSTATE_SetConnectionEstablished",
-        "STRING_GetStringLength",
+        "MCPStateSetConnectionEstablished",
+        "sStringGetStringLength",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -115,7 +115,7 @@
       ]
     },
     {
-      "name": "NET_MCP_CLIENT_Send_0x07_CharLogon",
+      "name": "SendCharLogon",
       "address": "0044a380",
       "lines": [
         {
@@ -125,9 +125,9 @@
       ],
       "namespace": "D2MCPClient::McpConnect",
       "calledFunctions": [
-        "NET_MCP_CLIENT_Send_0x07_CharLogon",
+        "SendCharLogon",
         "SetD2GSJoinResult",
-        "STRING_GetStringLength",
+        "sStringGetStringLength",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -145,7 +145,7 @@
       ]
     },
     {
-      "name": "NET_MCP_CLIENT_Send_0x03_CreateGame",
+      "name": "SendCreateGame",
       "address": "0044a400",
       "lines": [
         {
@@ -155,9 +155,9 @@
       ],
       "namespace": "D2MCPClient::McpConnect",
       "calledFunctions": [
-        "NET_MCP_CLIENT_Send_0x03_CreateGame",
+        "SendCreateGame",
         "SetD2GSJoinResult",
-        "STRING_GetStringLength",
+        "sStringGetStringLength",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -182,7 +182,7 @@
       ]
     },
     {
-      "name": "NET_MCP_CLIENT_Send_0x04_JoinGame",
+      "name": "SendJoinGame",
       "address": "0044a4e0",
       "lines": [
         {
@@ -192,9 +192,9 @@
       ],
       "namespace": "D2MCPClient::McpConnect",
       "calledFunctions": [
-        "NET_MCP_CLIENT_Send_0x04_JoinGame",
+        "SendJoinGame",
         "SetD2GSJoinResult",
-        "STRING_GetStringLength",
+        "sStringGetStringLength",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -222,7 +222,7 @@
       ]
     },
     {
-      "name": "NET_MCP_CLIENT_Send_0x05_GameList",
+      "name": "SendGameList",
       "address": "0044a590",
       "lines": [
         {
@@ -232,9 +232,9 @@
       ],
       "namespace": "D2MCPClient::McpConnect",
       "calledFunctions": [
-        "NET_MCP_CLIENT_Send_0x05_GameList",
+        "SendGameList",
         "SetD2GSJoinResult",
-        "STRING_GetStringLength",
+        "sStringGetStringLength",
         "MCPSend"
       ],
       "usedTypes": [
@@ -254,7 +254,7 @@
       ]
     },
     {
-      "name": "NET_MCP_CLIENT_Send_0x06_GameInfo",
+      "name": "SendGameInfo",
       "address": "0044a610",
       "lines": [
         {
@@ -264,9 +264,9 @@
       ],
       "namespace": "D2MCPClient::McpConnect",
       "calledFunctions": [
-        "NET_MCP_CLIENT_Send_0x06_GameInfo",
+        "SendGameInfo",
         "SetD2GSJoinResult",
-        "STRING_GetStringLength",
+        "sStringGetStringLength",
         "MCPSend"
       ],
       "usedTypes": [
@@ -286,7 +286,7 @@
       ]
     },
     {
-      "name": "NET_MCP_CLIENT_Send_0x08",
+      "name": "SendUnknown1",
       "address": "0044a680",
       "lines": [
         {
@@ -296,9 +296,9 @@
       ],
       "namespace": "D2MCPClient::McpConnect",
       "calledFunctions": [
-        "NET_MCP_CLIENT_Send_0x08",
+        "SendUnknown1",
         "SetD2GSJoinResult",
-        "STRING_GetStringLength",
+        "sStringGetStringLength",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -322,7 +322,7 @@
       ]
     },
     {
-      "name": "NET_MCP_CLIENT_Send_0x09",
+      "name": "SendUnknown2",
       "address": "0044a710",
       "lines": [
         {
@@ -332,9 +332,9 @@
       ],
       "namespace": "D2MCPClient::McpConnect",
       "calledFunctions": [
-        "NET_MCP_CLIENT_Send_0x09",
+        "SendUnknown2",
         "SetD2GSJoinResult",
-        "STRING_GetStringLength",
+        "sStringGetStringLength",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -358,7 +358,7 @@
       ]
     },
     {
-      "name": "NET_MCP_CLIENT_Send_0x0A_CharDelete",
+      "name": "SendCharDelete",
       "address": "0044a7a0",
       "lines": [
         {
@@ -368,7 +368,7 @@
       ],
       "namespace": "D2MCPClient::McpConnect",
       "calledFunctions": [
-        "NET_MCP_CLIENT_Send_0x0A_CharDelete",
+        "SendCharDelete",
         "SetD2GSJoinResult",
         "SStrCopy",
         "SStrLen",
@@ -392,7 +392,7 @@
       ]
     },
     {
-      "name": "NET_MCP_CLIENT_Send_0x18_CharUpgrade",
+      "name": "SendCharUpgrade",
       "address": "0044a810",
       "lines": [
         {
@@ -402,7 +402,7 @@
       ],
       "namespace": "D2MCPClient::McpConnect",
       "calledFunctions": [
-        "NET_MCP_CLIENT_Send_0x18_CharUpgrade",
+        "SendCharUpgrade",
         "SetD2GSJoinResult",
         "SStrCopy",
         "SStrLen",
@@ -420,7 +420,7 @@
       ]
     },
     {
-      "name": "NET_MCP_CLIENT_Send_0x0B",
+      "name": "SendUnknown3",
       "address": "0044a870",
       "lines": [
         {
@@ -430,9 +430,9 @@
       ],
       "namespace": "D2MCPClient::McpConnect",
       "calledFunctions": [
-        "NET_MCP_CLIENT_Send_0x0B",
+        "SendUnknown3",
         "SetD2GSJoinResult",
-        "STRING_GetStringLength",
+        "sStringGetStringLength",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -454,7 +454,7 @@
       ]
     },
     {
-      "name": "NET_MCP_CLIENT_Send_0x0C",
+      "name": "SendUnknown4",
       "address": "0044a900",
       "lines": [
         {
@@ -464,9 +464,9 @@
       ],
       "namespace": "D2MCPClient::McpConnect",
       "calledFunctions": [
-        "NET_MCP_CLIENT_Send_0x0C",
+        "SendUnknown4",
         "SetD2GSJoinResult",
-        "STRING_GetStringLength",
+        "sStringGetStringLength",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -484,7 +484,7 @@
       ]
     },
     {
-      "name": "NET_MCP_CLIENT_Send_0x0D",
+      "name": "SendUnknown5",
       "address": "0044a980",
       "lines": [
         {
@@ -494,7 +494,7 @@
       ],
       "namespace": "D2MCPClient::McpConnect",
       "calledFunctions": [
-        "NET_MCP_CLIENT_Send_0x0D",
+        "SendUnknown5",
         "SetD2GSJoinResult",
         "MCPSend"
       ],
@@ -504,7 +504,7 @@
       "dh": "f4de144d"
     },
     {
-      "name": "NET_MCP_CLIENT_Send_0x0F",
+      "name": "SendUnknown6",
       "address": "0044a9b0",
       "lines": [
         {
@@ -514,7 +514,7 @@
       ],
       "namespace": "D2MCPClient::McpConnect",
       "calledFunctions": [
-        "NET_MCP_CLIENT_Send_0x0F",
+        "SendUnknown6",
         "SetD2GSJoinResult",
         "MCPSend"
       ],
@@ -524,7 +524,7 @@
       "dh": "379e1388"
     },
     {
-      "name": "NET_MCP_CLIENT_Send_0x10",
+      "name": "SendUnknown7",
       "address": "0044a9e0",
       "lines": [
         {
@@ -534,7 +534,7 @@
       ],
       "namespace": "D2MCPClient::McpConnect",
       "calledFunctions": [
-        "NET_MCP_CLIENT_Send_0x10",
+        "SendUnknown7",
         "SetD2GSJoinResult",
         "MCPSend"
       ],
@@ -544,7 +544,7 @@
       "dh": "0557206f"
     },
     {
-      "name": "NET_MCP_CLIENT_Send_0x11_RequestLadderData",
+      "name": "SendRequestLadderData",
       "address": "0044aa10",
       "lines": [
         {
@@ -554,7 +554,7 @@
       ],
       "namespace": "D2MCPClient::McpConnect",
       "calledFunctions": [
-        "NET_MCP_CLIENT_Send_0x11_RequestLadderData",
+        "SendRequestLadderData",
         "SetD2GSJoinResult",
         "MCPSend"
       ],
@@ -575,7 +575,7 @@
       ]
     },
     {
-      "name": "NET_MCP_CLIENT_Send_0x12_MOTD",
+      "name": "SendMotd",
       "address": "0044aa50",
       "lines": [
         {
@@ -585,7 +585,7 @@
       ],
       "namespace": "D2MCPClient::McpConnect",
       "calledFunctions": [
-        "NET_MCP_CLIENT_Send_0x12_MOTD",
+        "SendMotd",
         "SetD2GSJoinResult",
         "MCPSend"
       ],
@@ -595,7 +595,7 @@
       "dh": "4f4d9cf5"
     },
     {
-      "name": "NET_MCP_CLIENT_Send_0x13_CancelGameCreate",
+      "name": "SendCancelGameCreate",
       "address": "0044aa80",
       "lines": [
         {
@@ -605,7 +605,7 @@
       ],
       "namespace": "D2MCPClient::McpConnect",
       "calledFunctions": [
-        "NET_MCP_CLIENT_Send_0x13_CancelGameCreate",
+        "SendCancelGameCreate",
         "SetD2GSJoinResult",
         "MCPSend"
       ],
@@ -615,7 +615,7 @@
       "dh": "aab2271a"
     },
     {
-      "name": "NET_MCP_CLIENT_Send_0x19_CharList2",
+      "name": "SendCharList2",
       "address": "0044aab0",
       "lines": [
         {
@@ -625,7 +625,7 @@
       ],
       "namespace": "D2MCPClient::McpConnect",
       "calledFunctions": [
-        "NET_MCP_CLIENT_Send_0x19_CharList2",
+        "SendCharList2",
         "SetD2GSJoinResult",
         "MCPSend"
       ],
@@ -636,7 +636,7 @@
       "dh": "90a18214"
     },
     {
-      "name": "NET_MCP_CLIENT_Send_0x16_CharRank",
+      "name": "SendCharRank",
       "address": "0044aae0",
       "lines": [
         {
@@ -646,9 +646,9 @@
       ],
       "namespace": "D2MCPClient::McpConnect",
       "calledFunctions": [
-        "NET_MCP_CLIENT_Send_0x16_CharRank",
+        "SendCharRank",
         "SetD2GSJoinResult",
-        "STRING_GetStringLength",
+        "sStringGetStringLength",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -676,7 +676,7 @@
       ]
     },
     {
-      "name": "NET_MCP_CLIENT_IncomingReturn",
+      "name": "IncomingReturn4",
       "address": "0044ab70",
       "lines": [
         {
@@ -686,7 +686,7 @@
       ],
       "namespace": "D2MCPClient::McpConnect",
       "calledFunctions": [
-        "NET_MCP_CLIENT_IncomingReturn"
+        "IncomingReturn4"
       ],
       "dh": "c7e7ef46",
       "paramStorage": [
@@ -701,7 +701,7 @@
       ]
     },
     {
-      "name": "MCP_INCOMING_SetD2GSJoinResultAndSignal",
+      "name": "IncomingSetD2GSJoinResultAndSignal",
       "address": "0044ab80",
       "lines": [
         {
@@ -711,7 +711,7 @@
       ],
       "namespace": "D2MCPClient::McpConnect",
       "calledFunctions": [
-        "MCP_INCOMING_SetD2GSJoinResultAndSignal",
+        "IncomingSetD2GSJoinResultAndSignal",
         "SetD2GSJoinResult",
         "SetEvent"
       ],
@@ -724,7 +724,7 @@
       ]
     },
     {
-      "name": "NET_MCP_CLIENT_Incoming0x02",
+      "name": "ReceiveCharCreate",
       "address": "0044aba0",
       "lines": [
         {
@@ -734,9 +734,9 @@
       ],
       "namespace": "D2MCPClient::McpConnect",
       "calledFunctions": [
-        "NET_MCP_CLIENT_Incoming0x02",
+        "ReceiveCharCreate",
         "SetD2GSJoinResult",
-        "MCPSTATE_SetConnectionEstablished"
+        "MCPStateSetConnectionEstablished"
       ],
       "dh": "0e9b737f",
       "paramStorage": [
@@ -751,7 +751,7 @@
       ]
     },
     {
-      "name": "NET_MCP_CLIENT_Incoming0x07",
+      "name": "ReceiveCharLogon",
       "address": "0044abc0",
       "lines": [
         {
@@ -761,9 +761,9 @@
       ],
       "namespace": "D2MCPClient::McpConnect",
       "calledFunctions": [
-        "NET_MCP_CLIENT_Incoming0x07",
+        "ReceiveCharLogon",
         "SetD2GSJoinResult",
-        "MCPSTATE_SetCharLogonSuccess"
+        "MCPStateSetCharLogonSuccess"
       ],
       "dh": "16ed914f",
       "paramStorage": [
@@ -778,7 +778,7 @@
       ]
     },
     {
-      "name": "NET_MCP_CLIENT_Incoming0x03",
+      "name": "ReceiveCreateGame",
       "address": "0044abe0",
       "lines": [
         {
@@ -788,7 +788,7 @@
       ],
       "namespace": "D2MCPClient::McpConnect",
       "calledFunctions": [
-        "NET_MCP_CLIENT_Incoming0x03",
+        "ReceiveCreateGame",
         "SetD2GSJoinResult"
       ],
       "dh": "c30d14c6",
@@ -804,7 +804,7 @@
       ]
     },
     {
-      "name": "NET_MCP_CLIENT_Incoming0x04",
+      "name": "ReceiveJoinGame",
       "address": "0044ac20",
       "lines": [
         {
@@ -814,7 +814,7 @@
       ],
       "namespace": "D2MCPClient::McpConnect",
       "calledFunctions": [
-        "NET_MCP_CLIENT_Incoming0x04",
+        "ReceiveJoinGame",
         "SetD2GSJoinResult",
         "MakeIPV4AddressHumanFriendly",
         "SStrCopy"
@@ -836,7 +836,7 @@
       ]
     },
     {
-      "name": "NET_MCP_CLIENT_Incoming0x06",
+      "name": "ReceiveGameInfo",
       "address": "0044aca0",
       "lines": [
         {
@@ -846,7 +846,7 @@
       ],
       "namespace": "D2MCPClient::McpConnect",
       "calledFunctions": [
-        "NET_MCP_CLIENT_Incoming0x06",
+        "ReceiveGameInfo",
         "SetD2GSJoinResult"
       ],
       "usedTypes": [
@@ -867,7 +867,7 @@
       ]
     },
     {
-      "name": "NET_MCP_CLIENT_Incoming0x08",
+      "name": "ReceiveUnknown1",
       "address": "0044adf0",
       "lines": [
         {
@@ -877,7 +877,7 @@
       ],
       "namespace": "D2MCPClient::McpConnect",
       "calledFunctions": [
-        "NET_MCP_CLIENT_Incoming0x08"
+        "ReceiveUnknown1"
       ],
       "dh": "a9a39a89",
       "paramStorage": [
@@ -892,7 +892,7 @@
       ]
     },
     {
-      "name": "NET_MCP_CLIENT_Incoming0x09",
+      "name": "ReceiveUnknown2",
       "address": "0044ae10",
       "lines": [
         {
@@ -902,7 +902,7 @@
       ],
       "namespace": "D2MCPClient::McpConnect",
       "calledFunctions": [
-        "NET_MCP_CLIENT_Incoming0x09"
+        "ReceiveUnknown2"
       ],
       "dh": "b9e0355a",
       "paramStorage": [
@@ -917,7 +917,7 @@
       ]
     },
     {
-      "name": "NET_MCP_CLIENT_Incoming0x0A",
+      "name": "ReceiveCharDelete",
       "address": "0044ae30",
       "lines": [
         {
@@ -927,9 +927,9 @@
       ],
       "namespace": "D2MCPClient::McpConnect",
       "calledFunctions": [
-        "NET_MCP_CLIENT_Incoming0x0A",
+        "ReceiveCharDelete",
         "SetD2GSJoinResult",
-        "MCPSTATE_SetJoinGameSuccess"
+        "MCPStateSetJoinGameSuccess"
       ],
       "dh": "37ef204b",
       "paramStorage": [
@@ -944,7 +944,7 @@
       ]
     },
     {
-      "name": "NET_MCP_CLIENT_Incoming0x18",
+      "name": "ReceiveCharUpgrade",
       "address": "0044ae60",
       "lines": [
         {
@@ -954,9 +954,9 @@
       ],
       "namespace": "D2MCPClient::McpConnect",
       "calledFunctions": [
-        "NET_MCP_CLIENT_Incoming0x18",
+        "ReceiveCharUpgrade",
         "SetD2GSJoinResult",
-        "MCPSTATE_SetCreateGameSuccess"
+        "MCPStateSetCreateGameSuccess"
       ],
       "dh": "0c0db84d",
       "paramStorage": [
@@ -971,7 +971,7 @@
       ]
     },
     {
-      "name": "NET_MCP_CLIENT_Incoming0x0B",
+      "name": "ReceiveUnknown3",
       "address": "0044ae80",
       "lines": [
         {
@@ -981,9 +981,9 @@
       ],
       "namespace": "D2MCPClient::McpConnect",
       "calledFunctions": [
-        "NET_MCP_CLIENT_Incoming0x0B",
+        "ReceiveUnknown3",
         "SetD2GSJoinResult",
-        "MCPSTATE_SetListGameSuccess"
+        "MCPStateSetListGameSuccess"
       ],
       "dh": "bad916ff",
       "paramStorage": [
@@ -998,7 +998,7 @@
       ]
     },
     {
-      "name": "NET_MCP_CLIENT_Incoming0x0C",
+      "name": "ReceiveUnknown4",
       "address": "0044aea0",
       "lines": [
         {
@@ -1008,9 +1008,9 @@
       ],
       "namespace": "D2MCPClient::McpConnect",
       "calledFunctions": [
-        "NET_MCP_CLIENT_Incoming0x0C",
+        "ReceiveUnknown4",
         "SetD2GSJoinResult",
-        "MCPSTATE_SetCharDeleteSuccess"
+        "MCPStateSetCharDeleteSuccess"
       ],
       "dh": "8532e346",
       "paramStorage": [
@@ -1025,7 +1025,7 @@
       ]
     },
     {
-      "name": "NET_MCP_CLIENT_Incoming0x0E",
+      "name": "ReceiveGameNameAndPassword",
       "address": "0044aec0",
       "lines": [
         {
@@ -1035,8 +1035,8 @@
       ],
       "namespace": "D2MCPClient::McpConnect",
       "calledFunctions": [
-        "NET_MCP_CLIENT_Incoming0x0E",
-        "MCPCONNECT_SetGameNameAndPassword"
+        "ReceiveGameNameAndPassword",
+        "SetGameNameAndPassword"
       ],
       "dh": "bc5b9144",
       "paramStorage": [
@@ -1051,7 +1051,7 @@
       ]
     },
     {
-      "name": "NET_MCP_CLIENT_Incoming0x0D",
+      "name": "ReceiveUnknown5",
       "address": "0044aef0",
       "lines": [
         {
@@ -1061,9 +1061,9 @@
       ],
       "namespace": "D2MCPClient::McpConnect",
       "calledFunctions": [
-        "NET_MCP_CLIENT_Incoming0x0D",
+        "ReceiveUnknown5",
         "SetD2GSJoinResult",
-        "MCPSTATE_SetCharUpgradeSuccess"
+        "MCPStateSetCharUpgradeSuccess"
       ],
       "dh": "ca6a35a7",
       "paramStorage": [
@@ -1078,7 +1078,7 @@
       ]
     },
     {
-      "name": "NET_MCP_CLIENT_Incoming0x0F",
+      "name": "ReceiveUnknown6",
       "address": "0044af10",
       "lines": [
         {
@@ -1088,9 +1088,9 @@
       ],
       "namespace": "D2MCPClient::McpConnect",
       "calledFunctions": [
-        "NET_MCP_CLIENT_Incoming0x0F",
+        "ReceiveUnknown6",
         "SetD2GSJoinResult",
-        "MCPSTATE_SetCharCreateSuccess"
+        "MCPStateSetCharCreateSuccess"
       ],
       "dh": "866d8e8b",
       "paramStorage": [
@@ -1105,7 +1105,7 @@
       ]
     },
     {
-      "name": "NET_MCP_CLIENT_Incoming0x10",
+      "name": "ReceiveGameServerAddress",
       "address": "0044af30",
       "lines": [
         {
@@ -1115,11 +1115,11 @@
       ],
       "namespace": "D2MCPClient::McpConnect",
       "calledFunctions": [
-        "NET_MCP_CLIENT_Incoming0x10",
+        "ReceiveGameServerAddress",
         "SetD2GSJoinResult",
         "MakeIPV4AddressHumanFriendly",
         "SStrCopy",
-        "MCPSTATE_SetD2GSConnectReady"
+        "MCPStateSetD2GSConnectReady"
       ],
       "usedTypes": [
         "int32_t"
@@ -1137,7 +1137,7 @@
       ]
     },
     {
-      "name": "NET_MCP_CLIENT_Incoming0x11",
+      "name": "ReceiveLadderData",
       "address": "0044afc0",
       "lines": [
         {
@@ -1147,7 +1147,7 @@
       ],
       "namespace": "D2MCPClient::McpConnect",
       "calledFunctions": [
-        "NET_MCP_CLIENT_Incoming0x11",
+        "ReceiveLadderData",
         "memcpy"
       ],
       "usedTypes": [
@@ -1167,7 +1167,7 @@
       ]
     },
     {
-      "name": "NET_MCP_CLIENT_Incoming0x12",
+      "name": "ReceiveMotd",
       "address": "0044b120",
       "lines": [
         {
@@ -1177,7 +1177,7 @@
       ],
       "namespace": "D2MCPClient::McpConnect",
       "calledFunctions": [
-        "NET_MCP_CLIENT_Incoming0x12"
+        "ReceiveMotd"
       ],
       "dh": "6a553f52",
       "paramStorage": [
@@ -1192,7 +1192,7 @@
       ]
     },
     {
-      "name": "NET_MCP_CLIENT_Incoming0x14",
+      "name": "ReceiveCreateQueue",
       "address": "0044b150",
       "lines": [
         {
@@ -1202,8 +1202,8 @@
       ],
       "namespace": "D2MCPClient::McpConnect",
       "calledFunctions": [
-        "NET_MCP_CLIENT_Incoming0x14",
-        "MCPSTATE_SetJoinTimestamp",
+        "ReceiveCreateQueue",
+        "MCPStateSetJoinTimestamp",
         "SetIsMPCJoinSuccesfull"
       ],
       "dh": "65c416d4",
@@ -1219,7 +1219,7 @@
       ]
     },
     {
-      "name": "NET_MCP_CLIENT_Incoming0x17",
+      "name": "ReceiveCharList",
       "address": "0044b170",
       "lines": [
         {
@@ -1229,7 +1229,7 @@
       ],
       "namespace": "D2MCPClient::McpConnect",
       "calledFunctions": [
-        "NET_MCP_CLIENT_Incoming0x17",
+        "ReceiveCharList",
         "CopyCharListToGlobal"
       ],
       "dh": "70e1c046",
@@ -1245,7 +1245,7 @@
       ]
     },
     {
-      "name": "NET_MCP_CLIENT_Incoming0x19",
+      "name": "ReceiveCharList2",
       "address": "0044b180",
       "lines": [
         {
@@ -1255,7 +1255,7 @@
       ],
       "namespace": "D2MCPClient::McpConnect",
       "calledFunctions": [
-        "NET_MCP_CLIENT_Incoming0x19",
+        "ReceiveCharList2",
         "CopyCharListToGlobal"
       ],
       "dh": "f74340f7",
@@ -1296,7 +1296,7 @@
       ]
     },
     {
-      "name": "MCPCONNECT_SocketCallback_Dispatch",
+      "name": "SocketCallbackDispatch",
       "address": "0044b1c0",
       "lines": [
         {
@@ -1306,7 +1306,7 @@
       ],
       "namespace": "D2MCPClient::McpConnect",
       "calledFunctions": [
-        "MCPCONNECT_SocketCallback_Dispatch"
+        "SocketCallbackDispatch"
       ],
       "usedTypes": [
         "uint8_t"
@@ -1328,7 +1328,7 @@
       ]
     },
     {
-      "name": "MCPCONNECT_SetGameListCallbacks",
+      "name": "SetGameListCallbacks",
       "address": "0044b210",
       "lines": [
         {
@@ -1338,7 +1338,7 @@
       ],
       "namespace": "D2MCPClient::McpConnect",
       "calledFunctions": [
-        "MCPCONNECT_SetGameListCallbacks"
+        "SetGameListCallbacks"
       ],
       "usedTypes": [
         "pfnMCPGameListEntry",
@@ -1357,7 +1357,7 @@
       ]
     },
     {
-      "name": "MCPCONNECT_SetMessageCallback",
+      "name": "SetMessageCallback",
       "address": "0044b220",
       "lines": [
         {
@@ -1367,7 +1367,7 @@
       ],
       "namespace": "D2MCPClient::McpConnect",
       "calledFunctions": [
-        "MCPCONNECT_SetMessageCallback"
+        "SetMessageCallback"
       ],
       "usedTypes": [
         "pfnMCPMessage"
@@ -1381,7 +1381,7 @@
       ]
     },
     {
-      "name": "MCPCONNECT_SanitizeWideString",
+      "name": "SanitizeWideString",
       "address": "0044b230",
       "lines": [
         {
@@ -1391,7 +1391,7 @@
       ],
       "namespace": "D2MCPClient::McpConnect",
       "calledFunctions": [
-        "MCPCONNECT_SanitizeWideString",
+        "SanitizeWideString",
         "strlen",
         "GetLocaleString",
         "strstr",
@@ -1413,7 +1413,7 @@
       ]
     },
     {
-      "name": "NET_MCP_CLIENT_Incoming0x05",
+      "name": "ReceiveGameList",
       "address": "0044b2d0",
       "lines": [
         {
@@ -1424,10 +1424,10 @@
       "namespace": "D2MCPClient::McpConnect",
       "calledFunctions": [
         "SetD2GSJoinResult",
-        "NET_MCP_CLIENT_Incoming0x05",
+        "ReceiveGameList",
         "CONTAINER_InitializeBuffer",
         "win2Unicode",
-        "MCPCONNECT_SanitizeWideString",
+        "SanitizeWideString",
         "WideToMultiByte",
         "SStrCopy"
       ],

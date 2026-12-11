@@ -510,10 +510,10 @@
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
         "OOG_PollMCPCharLogonPump",
-        "NET_MCP_CLIENT_ReadAndParsePacket",
-        "MCPSTATE_GetCharLogonSuccess",
+        "ReadAndParsePacket",
+        "MCPStateGetCharLogonSuccess",
         "HasPeerName",
-        "MCPSTATE_SetCharLogonSuccess",
+        "MCPStateSetCharLogonSuccess",
         "ClearMessageLoopFlag"
       ],
       "usedTypes": [
@@ -1449,7 +1449,7 @@
       "calledFunctions": [
         "CHATDLG_RequestLadderRank",
         "SStrCopy",
-        "NET_MCP_CLIENT_Send_0x16_CharRank",
+        "SendCharRank",
         "GetTickCount"
       ],
       "usedTypes": [
@@ -2128,7 +2128,7 @@
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
         "CHATDLG_CancelGameCreate",
-        "NET_MCP_CLIENT_Send_0x13_CancelGameCreate",
+        "SendCancelGameCreate",
         "SetIsMPCJoinSuccesfull"
       ],
       "dh": "be296c32"
@@ -2416,7 +2416,7 @@
         "CHATDLG_DestroyAllForms",
         "HasPeerName",
         "SetIsMPCJoinSuccesfull",
-        "NET_MCP_CLIENT_Send_0x03_CreateGame",
+        "SendCreateGame",
         "GetLocaleString",
         "UIMENU_DrawSpecificJoinGameError",
         "SetCursorDC6",
@@ -2458,7 +2458,7 @@
         "exit",
         "CHATDLG_DestroyAllForms",
         "HasPeerName",
-        "NET_MCP_CLIENT_Send_0x04_JoinGame",
+        "SendJoinGame",
         "SetControlActive",
         "GetLocaleString",
         "UIMENU_DrawSpecificJoinGameError",
@@ -2703,7 +2703,7 @@
         "CHATDLG_OnTimerRequestLadderData",
         "GetTickCount",
         "CHATDLG_UpdateChatRoomList",
-        "NET_MCP_CLIENT_Send_0x11_RequestLadderData"
+        "SendRequestLadderData"
       ],
       "usedTypes": [
         "D2ControlMsg"
@@ -2852,7 +2852,7 @@
         "FORMS_CreateAnyFormFromListEx",
         "SetTextW",
         "UIMENU_LadderBoard_PrintClassesAndTableHeaders",
-        "MCPCONNECT_SetGameListCallbacks"
+        "SetGameListCallbacks"
       ],
       "usedTypes": [
         "D2WinTextBox",
@@ -2879,7 +2879,7 @@
         "FORMS_CreateAnyFormFromListEx",
         "SetTextW",
         "UIMENU_LadderBoard_PrintClassesAndTableHeaders",
-        "MCPCONNECT_SetGameListCallbacks"
+        "SetGameListCallbacks"
       ],
       "usedTypes": [
         "D2WinTextBox",
@@ -2906,7 +2906,7 @@
         "FORMS_CreateAnyFormFromListEx",
         "SetTextW",
         "UIMENU_LadderBoard_PrintClassesAndTableHeaders",
-        "MCPCONNECT_SetGameListCallbacks"
+        "SetGameListCallbacks"
       ],
       "usedTypes": [
         "D2WinTextBox",
@@ -2933,7 +2933,7 @@
         "FORMS_CreateAnyFormFromListEx",
         "SetTextW",
         "UIMENU_LadderBoard_PrintClassesAndTableHeaders",
-        "MCPCONNECT_SetGameListCallbacks"
+        "SetGameListCallbacks"
       ],
       "usedTypes": [
         "D2WinTextBox",
@@ -3378,18 +3378,18 @@
         "GetLocaleString",
         "UIMENU_DrawSpecificJoinGameError",
         "COMCALLBACK_ValidateGameJoinability",
-        "NET_MCP_CLIENT_ReadAndParsePacket",
+        "ReadAndParsePacket",
         "HasPeerName",
         "GetD2GSRequestId",
         "GetD2GSJoinResult",
-        "NET_MCP_CLIENT_Send_0x04_JoinGame",
+        "SendJoinGame",
         "GetD2GSGameToken",
-        "MCPCONNECT_GetD2GSGameHash",
+        "GetD2GSGameHash",
         "GetD2GSConnectIp",
         "ClearMessageLoopFlag",
-        "MCPCONNECT_GetCharSelectBuffer",
+        "GetCharSelectBuffer",
         "OOGMENU_RefreshGameListDisplay",
-        "MCPCONNECT_ClearCharSelectBuffer",
+        "ClearCharSelectBuffer",
         "UIMENU_DestroyLobbyAndJoinGameForms",
         "AbleToJoinGameOrBanned",
         "OOGMENU_AddGameToCache",
@@ -3431,11 +3431,11 @@
         "HasPeerName",
         "GetLocaleString",
         "UIMENU_PrintSmallTitleOnCenterScreen",
-        "MCPCONNECT_CreateThread",
+        "MCPConnectCreateThread",
         "MessagePump",
         "FORMS_DestroyListEx",
         "GetD2GSJoinResult",
-        "thunk_NET_MCP_CLIENT_Send_0x07_CharLogon"
+        "SendCharLogonThunk"
       ],
       "usedTypes": [
         "WCHAR",
@@ -3482,8 +3482,8 @@
         "CHATDLG_ClearChatHistory",
         "CHATDLG_DestroyAllForms",
         "SetPressed",
-        "MCPCONNECT_SetMessageCallback",
-        "NET_MCP_CLIENT_Send_0x12_MOTD",
+        "SetMessageCallback",
+        "SendMotd",
         "CHATDLG_RefreshGameNameDisplay",
         "SetControlVisible",
         "ControlSetEscapeButton",
@@ -3496,8 +3496,8 @@
         "sprintf",
         "SetIsMPCJoinSuccesfull",
         "MessagePump",
-        "getIsMPCJoinSuccesfull",
-        "NET_MCP_CLIENT_Send_0x13_CancelGameCreate",
+        "GetIsMPCJoinSuccesfull",
+        "SendCancelGameCreate",
         "FreeMCP",
         "FreeSoundEffectBuffers",
         "COMCALLBACK_ClearAllChannelUsers",

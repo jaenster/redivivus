@@ -4,7 +4,7 @@
   "file": "Source/Bnclient/SHA1.cpp",
   "functions": [
     {
-      "name": "SHA1Transform",
+      "name": "sSHA1Transform",
       "address": "00528c90",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "Bnclient::SHA1",
       "calledFunctions": [
-        "SHA1Transform"
+        "sSHA1Transform"
       ],
       "usedTypes": [
         "uint32_t"
@@ -44,7 +44,7 @@
       "calledFunctions": [
         "SHA1Update",
         "memcpy",
-        "SHA1Transform"
+        "sSHA1Transform"
       ],
       "usedTypes": [
         "D2BnSha1ContextStrc",

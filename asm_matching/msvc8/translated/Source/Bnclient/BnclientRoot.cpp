@@ -23,7 +23,7 @@
 
 namespace Bnclient {
 
-void __fastcall SRP_DestroyContext(D2Srp * * ppContext) {
+void __fastcall SrpFreeContext(D2Srp * * ppContext) {
     if (!*ppContext) {
       return;
     }

@@ -149,10 +149,10 @@ uint32_t __stdcall CLIENTMODE_WaitForQServerConnection(uint32_t dwUnused) {
       D2GS_Connected = 0;
     } else {
       uint32_t nSize;
-      nState = D2Net::SRC::Client::NET_CLIENT_IsConnected();
+      nState = D2Net::SRC::Client::IsConnected();
       if (nState) {
         process_server_packets:
-        nSize = D2Net::SRC::Client::NET_D2GS_CLIENT_ExtractPacketSize_from0xAE((char*)packetBuffer, 0x200);
+        nSize = D2Net::SRC::Client::ExtractPacketSizeFrom0xAE((char*)packetBuffer, 0x200);
         GAME::SCmd::NET_D2GS_CLIENT_PacketHandle_from0xAF(packetBuffer, nSize);
         return (uint32_t)(D2GS_Connected != 0);
       }
@@ -204,7 +204,7 @@ BOOL __stdcall GameLoopFuncInitGame(uint32_t dwUnused) {
 
 
 int __fastcall Unreferenced_0044bc10(int param_1, char * param_2) {
-    D2Net::SRC::Client::NET_D2GS_ConnectToServer(param_1, param_2);
+    D2Net::SRC::Client::ConnectToServer(param_1, param_2);
     _Message::MessageGameLoop((::fpGameLoopFunction)GameLoopFuncInitGame);
     return 1;
 }
@@ -216,35 +216,35 @@ eD2ClientAppMode __stdcall NET_QServer_StartServer() {
 
     D2GS_Connected = 0;
     if (eD2GSGameType_007a0610 == GAMETYPE_SINGLEPLAYER) {
-      D2Net::Game::Server::QSERVER_CreateAndInit(CONNECTIONTYPE_SINGLEPLAYER, GAMETYPE_SINGLEPLAYER_UNCAPPED);
-      D2Net::SRC::Client::NET_D2GS_ConnectToServer(CONNECTIONTYPE_SINGLEPLAYER, nullptr);
+      D2Net::Game::Server::QServerCreateAndInit(CONNECTIONTYPE_SINGLEPLAYER, GAMETYPE_SINGLEPLAYER_UNCAPPED);
+      D2Net::SRC::Client::ConnectToServer(CONNECTIONTYPE_SINGLEPLAYER, nullptr);
       _Message::MessageGameLoop((::fpGameLoopFunction)GameLoopFuncInitGame);
-      D2Net::Game::Server::NET_HACK_SetUseQServerHack(0);
+      D2Net::Game::Server::SetUseQServerHack(0);
       D2Game::GAME::Server::QSERVER_SetGlobalInstance(&gQServerGameState, &gInterfaceConfig1);
       gbQServerRunning = 1;
       D2Game::GAME::Server::QSERVER_InitializeServerState();
     } else if (eD2GSGameType_007a0610 == GAMETYPE_SINGLEPLAYER_UNCAPPED) {
-      D2Net::Game::Server::QSERVER_CreateAndInit(CONNECTIONTYPE_SINGLEPLAYERUNCAPPED, GAMETYPE_SINGLEPLAYER_UNCAPPED);
-      D2Net::SRC::Client::NET_D2GS_ConnectToServer(CONNECTIONTYPE_SINGLEPLAYERUNCAPPED, nullptr);
+      D2Net::Game::Server::QServerCreateAndInit(CONNECTIONTYPE_SINGLEPLAYERUNCAPPED, GAMETYPE_SINGLEPLAYER_UNCAPPED);
+      D2Net::SRC::Client::ConnectToServer(CONNECTIONTYPE_SINGLEPLAYERUNCAPPED, nullptr);
       _Message::MessageGameLoop((::fpGameLoopFunction)GameLoopFuncInitGame);
-      D2Net::Game::Server::NET_HACK_SetUseQServerHack(0);
+      D2Net::Game::Server::SetUseQServerHack(0);
       D2Game::GAME::Server::QSERVER_SetGlobalInstance(&gQServerGameState, &gInterfaceConfig1);
       gbQServerRunning = 1;
       D2Game::GAME::Server::QSERVER_InitializeServerState();
     } else if (eD2GSGameType_007a0610 == GAMETYPE_BNET_INTERNAL) {
-      D2Net::SRC::Client::NET_D2GS_ConnectToServer(CONNECTIONTYPE_SERVER, string_IpaddressGameserverBattlenet);
+      D2Net::SRC::Client::ConnectToServer(CONNECTIONTYPE_SERVER, string_IpaddressGameserverBattlenet);
       _Message::MessageGameLoop((::fpGameLoopFunction)GameLoopFuncInitGame);
     } else if (eD2GSGameType_007a0610 == GAMETYPE_OBNET_HOST || eD2GSGameType_007a0610 == GAMETYPE_LAN_HOST) {
-      D2Net::Game::Server::QSERVER_CreateAndInit(CONNECTIONTYPE_SERVER, GAMETYPE_SINGLEPLAYER_UNCAPPED);
-      D2Net::Game::Server::NET_SetPlayersCount(8);
-      D2Net::Game::Server::NET_HACK_SetUseQServerHack(0);
-      D2Net::SRC::Client::NET_D2GS_ConnectToServer(CONNECTIONTYPE_SERVER, string_IpAddressTcpIp);
+      D2Net::Game::Server::QServerCreateAndInit(CONNECTIONTYPE_SERVER, GAMETYPE_SINGLEPLAYER_UNCAPPED);
+      D2Net::Game::Server::SetPlayersCount(8);
+      D2Net::Game::Server::SetUseQServerHack(0);
+      D2Net::SRC::Client::ConnectToServer(CONNECTIONTYPE_SERVER, string_IpAddressTcpIp);
       _Message::MessageGameLoop((::fpGameLoopFunction)GameLoopFuncInitGame);
       D2Game::GAME::Server::QSERVER_SetGlobalInstance(&gQServerGameState, &gInterfaceConfig1);
       gbQServerRunning = 1;
       D2Game::GAME::Server::QSERVER_InitializeServerState();
     } else {
-      D2Net::SRC::Client::NET_D2GS_ConnectToServer(CONNECTIONTYPE_SERVER, string_IpAddressTcpIp);
+      D2Net::SRC::Client::ConnectToServer(CONNECTIONTYPE_SERVER, string_IpAddressTcpIp);
       _Message::MessageGameLoop((::fpGameLoopFunction)GameLoopFuncInitGame);
     }
 
@@ -263,7 +263,7 @@ uint32_t __stdcall CLIENTMODE_WaitForServerShutdown(uint32_t dwUnused) {
       D2Game::GAME::Server::NET_D2GS_SERVER_HandleAnyIncomingPacket();
     }
 
-    uint32_t nSize = D2Net::SRC::Client::NET_D2GS_CLIENT_ExtractPacketSize_from0xAE((char*)packetBuffer, 0x200);
+    uint32_t nSize = D2Net::SRC::Client::ExtractPacketSizeFrom0xAE((char*)packetBuffer, 0x200);
     GAME::SCmd::NET_D2GS_CLIENT_PacketHandle_from0xAF(packetBuffer, nSize);
     DWORD dwNowTick = GetTickCount();
     if (dwNowTick - gdwLastPacketActivityTick > 10000) {
@@ -277,9 +277,9 @@ uint32_t __stdcall CLIENTMODE_WaitForServerShutdown(uint32_t dwUnused) {
 eD2ClientAppMode __stdcall NET_QServer_ShutdownServer() {
     gdwLastPacketActivityTick = GetTickCount();
     _Message::MessageGameLoop((::fpGameLoopFunction)CLIENTMODE_WaitForServerShutdown);
-    D2Net::SRC::Client::NET_CLIENT_ShutdownConnection();
+    D2Net::SRC::Client::ShutdownConnection();
     if (eD2GSGameType_007a0610 == GAMETYPE_SINGLEPLAYER || eD2GSGameType_007a0610 == GAMETYPE_SINGLEPLAYER_UNCAPPED || eD2GSGameType_007a0610 == GAMETYPE_OBNET_HOST || eD2GSGameType_007a0610 == GAMETYPE_LAN_HOST) {
-      D2Net::Game::Server::NET_QServer_FreeAndSend0xB0ToEveryone();
+      D2Net::Game::Server::QServerFreeAndSend0xB0ToEveryone();
     }
 
     eD2ClientAppMode eAppMode = CLIENTMODE_GetCurrentAppMode();

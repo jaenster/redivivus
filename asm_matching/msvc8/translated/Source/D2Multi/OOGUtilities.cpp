@@ -341,7 +341,7 @@ void __stdcall OOGMENU_RequestGameInfo() {
       return;
     }
 
-    D2MCPClient::McpConnect::NET_MCP_CLIENT_Send_0x06_GameInfo(gszOOGRequestedGameName, (uint16_t)gnPendingGameInfoCharIndex);
+    D2MCPClient::McpConnect::SendGameInfo(gszOOGRequestedGameName, (uint16_t)gnPendingGameInfoCharIndex);
     gwLastGameInfoRequestId = (uint16_t)gnPendingGameInfoCharIndex;
     gnPendingGameInfoCharIndex = -1;
 }
@@ -743,8 +743,8 @@ int __stdcall UIMENU_TitleClickCallback(void * pUnused) {
 
 // 1.14d mac: 002da3df
 int __stdcall OOG_PollMCPJoinD2GSPump(int nFrameIndex) {
-    D2MCPClient::McpConnect::NET_MCP_CLIENT_ReadAndParsePacket();
-    BOOL bMPCJoinSuccessful = D2MCPClient::McpConnect::getIsMPCJoinSuccesfull();
+    D2MCPClient::McpConnect::ReadAndParsePacket();
+    BOOL bMPCJoinSuccessful = D2MCPClient::McpConnect::GetIsMPCJoinSuccesfull();
     if (!bMPCJoinSuccessful) {
       int32_t nCheckResult;
       nCheckResult = D2MCPClient::McpConnect::GetD2GSGameToken();
@@ -1524,7 +1524,7 @@ void __stdcall OOGUTIL_RequestGameListFromServer() {
 // If nScreenToShow != 2 (TCP/IP/LAN): reads local provider cache via OOGUTIL_RequestGameListFromServer
 // (BNCS SID_GETADVLISTEX / g_pBNetGameListData, 32-byte-header format).
 // If nScreenToShow == 2 (REALM/Battle.net): sends MCP 0x05 GAMELIST request (reqid=CreateJoinGameRequestId)
-// over d2cs; server replies with one 0x05 packet per game + a token=-2 terminator (see NET_MCP_CLIENT_Incoming0x05).
+// over d2cs; server replies with one 0x05 packet per game + a token=-2 terminator (see ReceiveGameList).
 void __stdcall OOGMENU_RequestGameList() {
     uint32_t aRequestBuf[6];
     gpChatFormList = 0x3;
@@ -1539,7 +1539,7 @@ void __stdcall OOGMENU_RequestGameList() {
         CreateJoinGameRequestId++;
       } while (!CreateJoinGameRequestId);
 
-      D2MCPClient::McpConnect::NET_MCP_CLIENT_Send_0x05_GameList((char*)aRequestBuf, CreateJoinGameRequestId);
+      D2MCPClient::McpConnect::SendGameList((char*)aRequestBuf, CreateJoinGameRequestId);
       LastGameRequestId = CreateJoinGameRequestId;
       return;
     }
@@ -1731,7 +1731,7 @@ void __stdcall UIMENU_WaitInLine() {
       wszPositionString[nClearIter] = L'\0';
     }
 
-    uint32_t dwJoinTimestamp = D2MCPClient::McpConnect::MCPSTATE_GetJoinTimestamp();
+    uint32_t dwJoinTimestamp = D2MCPClient::McpConnect::MCPStateGetJoinTimestamp();
     sprintf(szTimestampBuffer, "%d ", dwJoinTimestamp);
     D2Lang::toUnicode(wszPositionString, szTimestampBuffer, 0x32);
     /* locale 11026 - Your position in line is: */ pwszClearCursor = D2Lang::StrTable::strtable::GetLocaleString(0x2b12);
@@ -1923,7 +1923,7 @@ BOOL __stdcall NET_MCP_CLIENT_PrepareGameCreatePacket(D2ControlStrc * pControl) 
         ChatDlg::CHATDLG_CancelGameCreate();
       }
       OOGUTIL_UpdateGameListFilter();
-      if (D2MCPClient::McpConnect::getIsMPCJoinSuccesfull()) {
+      if (D2MCPClient::McpConnect::GetIsMPCJoinSuccesfull()) {
         UIMENU_WaitInLine();
       }
     }
@@ -2212,7 +2212,7 @@ void __stdcall OOGUTIL_OpenCreateGameDialog() {
       return;
     }
 
-    BOOL BVar1 = D2MCPClient::McpConnect::getIsMPCJoinSuccesfull();
+    BOOL BVar1 = D2MCPClient::McpConnect::GetIsMPCJoinSuccesfull();
     if (BVar1) {
       UIMENU_WaitInLine();
       return;

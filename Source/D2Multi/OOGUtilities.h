@@ -189,7 +189,7 @@ void __stdcall OOGUTIL_RequestGameListFromServer();
 // If nScreenToShow != 2 (TCP/IP/LAN): reads local provider cache via OOGUTIL_RequestGameListFromServer
 // (BNCS SID_GETADVLISTEX / g_pBNetGameListData, 32-byte-header format).
 // If nScreenToShow == 2 (REALM/Battle.net): sends MCP 0x05 GAMELIST request (reqid=CreateJoinGameRequestId)
-// over d2cs; server replies with one 0x05 packet per game + a token=-2 terminator (see NET_MCP_CLIENT_Incoming0x05).
+// over d2cs; server replies with one 0x05 packet per game + a token=-2 terminator (see ReceiveGameList).
 void __stdcall OOGMENU_RequestGameList();
 BOOL __stdcall OOGUTIL_SendGamePassword(DWORD dwParam1, DWORD dwParam2, char * szText);
 int __stdcall EDITBOX_Cb_OOGUTIL_SetJoinGameError(void * pUnknown);

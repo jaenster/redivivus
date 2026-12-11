@@ -19,59 +19,59 @@ static_assert(sizeof(void*) != 4 || sizeof(_TIME_ZONE_INFORMATION) == 0xac, "_TI
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
 static D2BNetClientCallbacksStrc sgBNetClientCallbacks = {
-    /* .pfnSetLoggingFlag = */ &Bnclient::Debug::DEBUG_SetLoggingFlag,
+    /* .pfnSetLoggingFlag = */ &Bnclient::Debug::SetLoggingFlag,
     /* .pfnConnectToBattleNet = */ &Bnclient::BnSend::ConnectingToBattleNet,
-    /* .pfnSendLogonRequest = */ &Bnclient::BnSend::BNCLIENT_SendLogonRequest,
-    /* .pfnWaitForLogonResponse = */ &Bnclient::BnSend::BNCLIENT_WaitForLogonResponse,
-    /* .pfnDisconnect = */ &Bnclient::BnSend::BNSEND_Disconnect,
-    /* .pfnSendChatCommand = */ &Bnclient::BnSend::NET_SID_CLIENT_Send_0x0E_ChatCommand,
-    /* .pfnGetChannelNamePtr = */ &Bnclient::_net_sid::NET_SID_CLIENT_GetChannelNamePtr,
-    /* .pfnSendJoinChannel = */ &Bnclient::BnSend::NET_SID_CLIENT_Send_0x0C_JoinChannel,
-    /* .pfnSendGetChannelList = */ (fnSendGetChannelList)&Bnclient::BnSend::NET_SID_CLIENT_Send_0x0B_GetChannelList,
-    /* .pfnDequeueMessage = */ (fnDequeueMessage)&Bnclient::BNMESSQUEUE_DequeueMessage,
-    /* .pfnGetStateAndClear = */ &Bnclient::_net_sid::NET_SID_CLIENT_GetStateAndClear,
-    /* .pfnSendGetFileTime = */ (fnSendGetFileTime)&Bnclient::BnSend::NET_SID_CLIENT_Send_0x33_GetFileTime,
-    /* .pfnSendCheckAd = */ &Bnclient::BnSend::NET_SID_CLIENT_Send_0x15_CheckAd,
-    /* .pfnSendStartAdvEx3 = */ (fnSendStartAdvEx3)&Bnclient::BnSend::NET_SID_CLIENT_Send_0x1C_StartAdVex3,
-    /* .pfnSendGetAdvListEx = */ &Bnclient::BnSend::NET_SID_CLIENT_Send_0x09_GetAdvListEx,
-    /* .pfnSendNotifyJoin = */ &Bnclient::BnSend::NET_SID_CLIENT_Send_0x22_NotifyJoin,
-    /* .pfnSendQueryRealms2 = */ (fnSendQueryRealms2)&Bnclient::BnSend::NET_SID_CLIENT_Send_0x40_QueryRealms2,
-    /* .pfnSendLogonRealmEx = */ &Bnclient::BnSend::NET_SID_CLIENT_Send_0x3E_LogonRealmEx,
-    /* .pfnApplyPrepatch = */ (fnApplyPrepatch)&Bnclient::BnDownload::BNDOWNLOAD_ApplyPrepatch,
-    /* .pfnGetDownloadProgress = */ &Bnclient::BnDownload::BNDOWNLOAD_GetProgress,
-    /* .pfnInitiatePatchDownload = */ (fnInitiatePatchDownload)&Bnclient::BnDownload::BNDOWNLOAD_InitiatePatchDownload,
-    /* .pfnEnterChatAndJoinChannel = */ &Bnclient::BnSend::BNCLIENT_EnterChatAndJoinChannel,
-    /* .pfnSendLeaveChat = */ &Bnclient::BnSend::thunk_NET_SID_CLIENT_Send_0x10_LeaveChat,
-    /* .pfnGetGameVersion = */ (fnGetGameVersion)&Bnclient::BnSend::GET_GameVersion,
-    /* .pfnSendCreateAccountRequest = */ &Bnclient::BnSend::BNCLIENT_SendCreateAccountRequest,
-    /* .pfnWaitForCreateAccountResponse = */ &Bnclient::BnSend::BNCLIENT_WaitForCreateAccountResponse,
-    /* .pfnIsSocketConnected = */ &Bnclient::BnSend::BNCLIENT_IsSocketConnected,
-    /* .pfnSendClickAd = */ (fnSendClickAd)&Bnclient::BnSend::NET_SID_CLIENT_Send_0x16_ClickAd,
-    /* .pfnSetDownloadCancelFlag = */ &Bnclient::BnDownload::BNDOWNLOAD_SetCancelFlag,
-    /* .pfnSendWriteUserData = */ &Bnclient::BnSend::NET_SID_CLIENT_Send_0x27_WriteUserData,
-    /* .pfnSendReadUserData = */ &Bnclient::BnSend::NET_SID_CLIENT_Send_0x26_ReadUserData,
-    /* .pfnGetStoredReadUserData = */ (fnGetStoredReadUserData)&Bnclient::BnSend::BNSEND_GetStoredReadUserData,
-    /* .pfnGetConnectionState = */ (fnGetConnectionState)&Bnclient::BnSend::BNSEND_GetConnectionState,
-    /* .pfnLogWriteLine = */ &Bnclient::Bnet::BnetLog_WriteLine,
-    /* .pfnLogIndent = */ (fnLogIndent)&Bnclient::Bnet::BNET_LogIndent,
-    /* .pfnGetEnterChatResponseFlags = */ &Bnclient::BnSend::BNCLIENT_GetEnterChatResponseFlags,
-    /* .pfnSendKeepAlive = */ &Bnclient::BnSend::BNCLIENT_SendKeepAlive,
-    /* .pfnDecodeCDKeys = */ &Bnclient::BnSend::BNNEWS_DecodeCDKeys,
+    /* .pfnSendLogonRequest = */ &Bnclient::BnSend::SendLogonRequest,
+    /* .pfnWaitForLogonResponse = */ &Bnclient::BnSend::WaitForLogonResponse,
+    /* .pfnDisconnect = */ &Bnclient::BnSend::Disconnect,
+    /* .pfnSendChatCommand = */ &Bnclient::BnSend::SendChatCommand,
+    /* .pfnGetChannelNamePtr = */ &Bnclient::_net_sid::GetChannelNamePtr,
+    /* .pfnSendJoinChannel = */ &Bnclient::BnSend::SendJoinChannel,
+    /* .pfnSendGetChannelList = */ (fnSendGetChannelList)&Bnclient::BnSend::SendGetChannelList,
+    /* .pfnDequeueMessage = */ (fnDequeueMessage)&Bnclient::BNMessQueueDequeueMessage,
+    /* .pfnGetStateAndClear = */ &Bnclient::_net_sid::GetStateAndClear,
+    /* .pfnSendGetFileTime = */ (fnSendGetFileTime)&Bnclient::BnSend::SendGetFileTime,
+    /* .pfnSendCheckAd = */ &Bnclient::BnSend::SendCheckAd,
+    /* .pfnSendStartAdvEx3 = */ (fnSendStartAdvEx3)&Bnclient::BnSend::SendStartAdVex3,
+    /* .pfnSendGetAdvListEx = */ &Bnclient::BnSend::SendGetAdvListEx,
+    /* .pfnSendNotifyJoin = */ &Bnclient::BnSend::SendNotifyJoin,
+    /* .pfnSendQueryRealms2 = */ (fnSendQueryRealms2)&Bnclient::BnSend::SendQueryRealms2,
+    /* .pfnSendLogonRealmEx = */ &Bnclient::BnSend::SendLogonRealmEx,
+    /* .pfnApplyPrepatch = */ (fnApplyPrepatch)&Bnclient::BnDownload::ApplyPrepatch,
+    /* .pfnGetDownloadProgress = */ &Bnclient::BnDownload::GetProgress,
+    /* .pfnInitiatePatchDownload = */ (fnInitiatePatchDownload)&Bnclient::BnDownload::InitiatePatchDownload,
+    /* .pfnEnterChatAndJoinChannel = */ &Bnclient::BnSend::EnterChatAndJoinChannel,
+    /* .pfnSendLeaveChat = */ &Bnclient::BnSend::SendLeaveChatThunk,
+    /* .pfnGetGameVersion = */ (fnGetGameVersion)&Bnclient::BnSend::GetGameVersion,
+    /* .pfnSendCreateAccountRequest = */ &Bnclient::BnSend::SendCreateAccountRequest,
+    /* .pfnWaitForCreateAccountResponse = */ &Bnclient::BnSend::WaitForCreateAccountResponse,
+    /* .pfnIsSocketConnected = */ &Bnclient::BnSend::IsSocketConnected,
+    /* .pfnSendClickAd = */ (fnSendClickAd)&Bnclient::BnSend::SendClickAd,
+    /* .pfnSetDownloadCancelFlag = */ &Bnclient::BnDownload::SetCancelFlag,
+    /* .pfnSendWriteUserData = */ &Bnclient::BnSend::SendWriteUserData,
+    /* .pfnSendReadUserData = */ &Bnclient::BnSend::SendReadUserData,
+    /* .pfnGetStoredReadUserData = */ (fnGetStoredReadUserData)&Bnclient::BnSend::GetStoredReadUserData,
+    /* .pfnGetConnectionState = */ (fnGetConnectionState)&Bnclient::BnSend::GetConnectionState,
+    /* .pfnLogWriteLine = */ &Bnclient::Bnet::WriteLine,
+    /* .pfnLogIndent = */ (fnLogIndent)&Bnclient::Bnet::LogIndent,
+    /* .pfnGetEnterChatResponseFlags = */ &Bnclient::BnSend::GetEnterChatResponseFlags,
+    /* .pfnSendKeepAlive = */ &Bnclient::BnSend::SendKeepAlive,
+    /* .pfnDecodeCDKeys = */ &Bnclient::BnSend::BNNewsDecodeCDKeys,
     /* .pfnBnetLoadAndReturn = */ (fnBnetLoadAndReturn)&Bnclient::BnSend::BnetLoadAndReturn,
-    /* .pfnSendChangePasswordRequest = */ &Bnclient::BnSend::BNCLIENT_SendChangePasswordRequest,
-    /* .pfnWaitForChangePasswordResponse = */ &Bnclient::BnSend::BNCLIENT_WaitForChangePasswordResponse,
-    /* .pfnSendQueryAdURL = */ &Bnclient::BnSend::NET_SID_CLIENT_Send_0x41_QueryAdURL,
-    /* .pfnSendNewsInfo = */ &Bnclient::BnSend::NET_SID_CLIENT_Send_0x46_NewsInfo,
-    /* .pfnNewsShutdown = */ &Bnclient::BnSend::BNNEWS_Shutdown,
-    /* .pfnGetProtocolVersionChar = */ &Bnclient::BnSend::BNCLIENT_GetProtocolVersionChar,
-    /* .pfnIsEmailRequested = */ &Bnclient::BnSend::BNSEND_GetBNetThreadInitFlag,
-    /* .pfnSendSetEmail = */ &Bnclient::BnSend::NET_SID_CLIENT_Send_0x59_SetEmail,
-    /* .pfnSendResetPassword = */ &Bnclient::BnSend::NET_SID_CLIENT_Send_0x5A_ResetPassword,
-    /* .pfnSendChangeEmail = */ &Bnclient::BnSend::NET_SID_CLIENT_Send_0x5B_ChangeEmail,
-    /* .pfnSendLeaveGame = */ &Bnclient::BnSend::NET_SID_CLIENT_Send_0x1F_LeaveGame,
-    /* .pfnCacheFreeMem = */ (fnCacheFreeMem)&Bnclient::Cache::CACHE_FreeMem,
-    /* .pfnCacheReadData = */ (fnCacheReadData)&Bnclient::Cache::CACHE_ReadData,
-    /* .pfnCacheWriteData = */ (fnCacheWriteData)&Bnclient::Cache::CACHE_WriteData,
+    /* .pfnSendChangePasswordRequest = */ &Bnclient::BnSend::SendChangePasswordRequest,
+    /* .pfnWaitForChangePasswordResponse = */ &Bnclient::BnSend::WaitForChangePasswordResponse,
+    /* .pfnSendQueryAdURL = */ &Bnclient::BnSend::SendQueryAdURL,
+    /* .pfnSendNewsInfo = */ &Bnclient::BnSend::SendNewsInfo,
+    /* .pfnNewsShutdown = */ &Bnclient::BnSend::BNNewsShutdown,
+    /* .pfnGetProtocolVersionChar = */ &Bnclient::BnSend::GetProtocolVersionChar,
+    /* .pfnIsEmailRequested = */ &Bnclient::BnSend::GetBNetThreadInitFlag,
+    /* .pfnSendSetEmail = */ &Bnclient::BnSend::SendSetEmail,
+    /* .pfnSendResetPassword = */ &Bnclient::BnSend::SendResetPassword,
+    /* .pfnSendChangeEmail = */ &Bnclient::BnSend::SendChangeEmail,
+    /* .pfnSendLeaveGame = */ &Bnclient::BnSend::SendLeaveGame,
+    /* .pfnCacheFreeMem = */ (fnCacheFreeMem)&Bnclient::Cache::FreeMem,
+    /* .pfnCacheReadData = */ (fnCacheReadData)&Bnclient::Cache::ReadData,
+    /* .pfnCacheWriteData = */ (fnCacheWriteData)&Bnclient::Cache::WriteData,
     /* .pfnReserved = */ nullptr
 }; D2_STATIC_GUARD(sgBNetClientCallbacks, "sgBNetClientCallbacks");
 
@@ -96,7 +96,7 @@ int32_t __thiscall GetSystemTimeZone(D2BNetGatewayAccessStr * pGatewayAccess) {
 // 1.14d mac: 00054b4c
 void __stdcall SaveAndUnload(D2BNetGatewayAccessStr * pGatewayAccess) {
     if (pGatewayAccess->bDirty && pGatewayAccess->pGatewayData) {
-      Bnet::BnetLog_WriteLine("Recording gateway list selection");
+      Bnet::WriteLine("Recording gateway list selection");
       char* pIndexText = pGatewayAccess->pGatewayData;
       pIndexText += Storm::Source::SSTR::SStrLen(pIndexText) + 1;
       pIndexText[0] = (char)(pGatewayAccess->nCurGatewayIdx / 10) + '0';
@@ -308,7 +308,7 @@ static uint32_t * __stdcall WritingDefaultGatewayList(DWORD * pdwFileSize) {
 // 1.14d mac: 00054cac
 void __fastcall WriteDefaultGatewayList(char * szText) {
     char* szTextCopy;
-    /* 0x118360  23  ?WriteDefaultGatewayList@BNGatewayAccess@@AAEXXZ */ Bnet::BnetLog_WriteLine("Writing default gateway list");
+    /* 0x118360  23  ?WriteDefaultGatewayList@BNGatewayAccess@@AAEXXZ */ Bnet::WriteLine("Writing default gateway list");
     uint32_t* pFileData = WritingDefaultGatewayList((DWORD*)&szTextCopy);
     if (!pFileData) {
       return;
@@ -409,8 +409,8 @@ extern "C" void _ReadWriteBarrier(void);
 
 // 1.14d mac: 00054d3a
 void __thiscall PickClosestZone(D2BNetGatewayAccessStr * pThis, int32_t nGmtMinutes) {
-    /* 0x118580  15  ?PickClosestZone@BNGatewayAccess@@AAEXH@Z */ Bnet::BNET_LogIndent(2, 4);
-    Bnet::BnetLog_WriteLine("Find gateway closest to %02d.%02d", nGmtMinutes / 60, nGmtMinutes % 60);
+    /* 0x118580  15  ?PickClosestZone@BNGatewayAccess@@AAEXH@Z */ Bnet::LogIndent(2, 4);
+    Bnet::WriteLine("Find gateway closest to %02d.%02d", nGmtMinutes / 60, nGmtMinutes % 60);
     int nBestGatewayIdx = 1;
     int nBestDiff = 0x564;
     for (int nGatewayIdx = 1; nGatewayIdx <= pThis->nGatewayCount; ++nGatewayIdx) {
@@ -425,8 +425,8 @@ void __thiscall PickClosestZone(D2BNetGatewayAccessStr * pThis, int32_t nGmtMinu
     const char* szBestEntry = Nth(pThis, nBestGatewayIdx);
     // codegen-chosen: a compiler barrier keeps the name lookup ahead of the log call's arguments
     BNETGW_COMPILER_BARRIER();
-    Bnet::BnetLog_WriteLine("Gateway %d (%s at GMT %02d) is closest to %02d.%02d", nBestGatewayIdx, szBestEntry, nBestGmt, nGmtMinutes / 60, nGmtMinutes % 60);
-    Bnet::BNET_LogIndent(2, -4);
+    Bnet::WriteLine("Gateway %d (%s at GMT %02d) is closest to %02d.%02d", nBestGatewayIdx, szBestEntry, nBestGmt, nGmtMinutes / 60, nGmtMinutes % 60);
+    Bnet::LogIndent(2, -4);
     if (pThis->pGatewayData && nBestGatewayIdx >= 1 && nBestGatewayIdx <= pThis->nGatewayCount) {
       if (nBestGatewayIdx > 99) {
         nBestGatewayIdx = 99;
@@ -461,14 +461,14 @@ void __stdcall Load(D2BNetGatewayAccessStr * pGatewayAccess) {
     }
 
     if (pGatewayAccess->pGatewayData && pGatewayAccess->nFormatVersion < 1000) {
-      Bnet::BnetLog_WriteLine("Obsolete gateway list (%d) - autodeleting", pGatewayAccess->nFormatVersion);
+      Bnet::WriteLine("Obsolete gateway list (%d) - autodeleting", pGatewayAccess->nFormatVersion);
       pGatewayAccess->bDirty = 0;
       SaveAndUnload(pGatewayAccess);
       Storm::Source::SReg::SRegDeleteValue("Configuration", "Diablo II Battle.net gateways", 2);
     }
 
     if (!pGatewayAccess->pGatewayData) {
-      Bnet::BnetLog_WriteLine("Writing default gateway list");
+      Bnet::WriteLine("Writing default gateway list");
       DWORD dwFileSize;
       uint32_t* pFileData = WritingDefaultGatewayList(&dwFileSize);
       if (pFileData) {
@@ -504,14 +504,14 @@ void __stdcall Load(D2BNetGatewayAccessStr * pGatewayAccess) {
     pGatewayAccess->nCurGatewayIdx = nCurGateway;
     pGatewayAccess->bDirty = 0;
     if (nCurGateway < 1 || nCurGateway > pGatewayAccess->nGatewayCount) {
-      Bnet::BnetLog_WriteLine("Auto-picking gateway based on GMT");
+      Bnet::WriteLine("Auto-picking gateway based on GMT");
       PickClosestZone(pGatewayAccess, GetSystemTimeZone(pGatewayAccess));
     }
 }
 
 // UpdateGatewaysFromIni(this, szIni) __stdcall (both args on stack: [ebp+8]=this,
 // [ebp+0xc]=szIni), ret 8. Parses a gateway ini (default via WriteDefaultGatewayList, or
-// server-pushed via NET_BNFTP_CLIENT_ProcessFile) and writes the registry/struct. Asserts
+// server-pushed via BNFTPProcessFile) and writes the registry/struct. Asserts
 // (FindSection @0x5183f0 -> NULL -> BNetGW.cpp:0x277 at call site 0x5188a7 -> 0xc0000005)
 // on a bad/empty buffer — the crash the 2nd shared-wineprefix client hits via the BNFTP path.
 // @sourcefile .\BNetGW.cpp
@@ -551,7 +551,7 @@ void __stdcall UpdateGatewaysFromIni(D2BNetGatewayAccessStr * pClientSideData, c
         char* szGatewayName = 0;
         {
           int32_t nGmtMinutes = 0;
-          Bnet::BnetLog_WriteLine("Parsing new gateway list (version %d)", nIniVersion);
+          Bnet::WriteLine("Parsing new gateway list (version %d)", nIniVersion);
           if (pClientSideData->pGatewayData) {
             nGmtMinutes = GMT(pClientSideData, pClientSideData->nCurGatewayIdx) * 60;
           } else {
@@ -641,12 +641,12 @@ void __stdcall UpdateGatewaysFromIni(D2BNetGatewayAccessStr * pClientSideData, c
 
 namespace Bnclient {
 
-int * __thiscall BNCLIENT_InitFilestream(int * pStream, char * szFilePath) {
+int * __thiscall InitFilestream(int * pStream, char * szFilePath) {
     Storm::Source::SLog::SLogCreate(szFilePath, 0, pStream);
     return pStream;
 }
 
-void * __thiscall BNCLIENT_DestroyCompressor(void * pCompressor, uint8_t bFreeMemory) {
+void * __thiscall FreeCompressor(void * pCompressor, uint8_t bFreeMemory) {
     Storm::Source::SLog::SLogClose(*(uint32_t*)pCompressor);
     if (bFreeMemory & 1) {
       Storm::Source::SMem::SMemFree(pCompressor, "delete", -1, 0);
@@ -655,22 +655,22 @@ void * __thiscall BNCLIENT_DestroyCompressor(void * pCompressor, uint8_t bFreeMe
     return pCompressor;
 }
 
-// Initializes the BNet lobby chat message queue via BNMESSQUEUE_Initialize, then returns a pointer to the global sgBNetClientCallbacks structure used for lobby chat callbacks.
-D2BNetClientCallbacksStrc * __fastcall BNCLIENT_GetCallbacks() {
-    BNMESSQUEUE_Initialize();
+// Initializes the BNet lobby chat message queue via BNMessQueueInit, then returns a pointer to the global sgBNetClientCallbacks structure used for lobby chat callbacks.
+D2BNetClientCallbacksStrc * __fastcall GetCallbacks() {
+    BNMessQueueInit();
     return &sgBNetClientCallbacks;
 }
 
-// Returns a pointer to the global sgBNetClientCallbacks structure (lobby chat message queue) without initialization; use BNCLIENT_GetCallbacks on first access.
-D2BNetClientCallbacksStrc * __stdcall BNCLIENT_GetCallbackTable() {
+// Returns a pointer to the global sgBNetClientCallbacks structure (lobby chat message queue) without initialization; use GetCallbacks on first access.
+D2BNetClientCallbacksStrc * __stdcall GetCallbackTable() {
     return &sgBNetClientCallbacks;
 }
 
-void * __stdcall BNCLIENT_GetBnetLogFilestream() {
+void * __stdcall GetBnetLogFilestream() {
     if (!(Bnet::gbBnetLogInitialized & 1)) {
       Bnet::gbBnetLogInitialized |= 1;
       Storm::Source::SLog::SLogCreate("BnetLog.txt", 0, &Bnet::gnBnetLogFileHandle);
-      atexit(Bnet::StaticFini_gnBnetLogFileHandle);
+      atexit(Bnet::StaticFiniGnBnetLogFileHandle);
     }
 
     return &Bnet::gnBnetLogFileHandle;

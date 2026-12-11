@@ -553,7 +553,7 @@ void __fastcall LeaveHackPlayer(::SGAMEDATA * pGame, uint32_t nClientID, char * 
       }
     }
 
-    D2Net::Game::Server::NET_HACK_AddClientToHackList(nClientID, szPlayerName, nHackType);
+    D2Net::Game::Server::AddClientToHackList(nClientID, szPlayerName, nHackType);
 }
 
 // Validates a character/player name against the legal-name charset (custom regs: EDX=szText, EDI=nMaxLen). Walks up to nMaxLen chars; permits A-Z, a-z and the separators apostrophe/hyphen/underscore. Rejects (returns 0) any other character, an empty name, a separator that is the first char, two consecutive separators, a trailing separator, or a name reaching nMaxLen with no NUL. Returns 1 only when a non-empty all-valid name terminates with NUL. Used server-side to gate player names.
@@ -795,7 +795,7 @@ void __fastcall SaveAllPlayers(::SGAMEDATA * pGame) {
     }
 }
 
-// Gracefully disconnects a single client from a game. Broadcasts a 0x5A leave-game event message with char name and account name, calls CleanUpClient to remove the client from game state, sends 0xB0 ConnectionTerminated packet, then calls QSERVER_KillConnection to close the network connection. nDisconnectReason byte is embedded in the event packet.
+// Gracefully disconnects a single client from a game. Broadcasts a 0x5A leave-game event message with char name and account name, calls CleanUpClient to remove the client from game state, sends 0xB0 ConnectionTerminated packet, then calls QServerKillConnection to close the network connection. nDisconnectReason byte is embedded in the event packet.
 // 1.14d mac: 001ad34e
 void __fastcall SERVER_DisconnectClient(::SGAMEDATA * pGame, D2ClientStrc * pClient, uint8_t nDisconnectReason) {
     D2Packet0x5aEventStructure packet0x5a;
@@ -815,7 +815,7 @@ void __fastcall SERVER_DisconnectClient(::SGAMEDATA * pGame, D2ClientStrc * pCli
       PLAYER::PlayerMsg::BroadcastEventMessage(pGame, &packet0x5a);
       Clients::CleanUpClient(pGame, Clients::GetClientNo(pClient), 1);
       ServerCmd::NET_D2GS_SERVER_Send_0xB0_ConnectionTerminated(nClientId);
-      D2Net::Game::Server::QSERVER_KillConnection(nClientId);
+      D2Net::Game::Server::QServerKillConnection(nClientId);
     }
 }
 
@@ -828,7 +828,7 @@ BOOL __fastcall FindMe_6E_Handler(int32_t nClientId) {
 
 void __fastcall KillConnection(int32_t nClientId) {
     ServerCmd::NET_D2GS_SERVER_Send_0xB0_ConnectionTerminated(nClientId);
-    D2Net::Game::Server::QSERVER_KillConnection(nClientId);
+    D2Net::Game::Server::QServerKillConnection(nClientId);
 }
 
 // SYSTEM PACKET HANDLER - Server (Mode 2)
@@ -851,26 +851,26 @@ void __fastcall NET_D2GS_SERVER_ProcessClientMessage_System(uint8_t * pBytes, in
       if (!false) {
         switch (pBytes[5]) {
           case 0xfa:
-            D2Net::Game::Server::NET_QServer_FindIpAddressByClientIdForQServer(nClientId, szSendBuffer + 0x10, 0x10);
+            D2Net::Game::Server::QServerFindIpAddressByClientIdForQServer(nClientId, szSendBuffer + 0x10, 0x10);
           /* LONG * lpAddend for InterlockedIncrement */ InterlockedIncrement(&lpAddend_00883d64);
           nSize = 0x10;
           pSendBuffer = szSendBuffer;
           szSendBuffer[0] = -6;
-          D2Net::Game::Server::NET_D2GS_SERVER_SendPacketToClient('\x02', nClientId, pSendBuffer, nSize);
+          D2Net::Game::Server::SendPacketToClient('\x02', nClientId, pSendBuffer, nSize);
           break;
           case 0xfb:
-            D2Net::Game::Server::NET_QServer_FindIpAddressByClientIdForQServer(nClientId, szSendBuffer + 0x10, 0x10);
+            D2Net::Game::Server::QServerFindIpAddressByClientIdForQServer(nClientId, szSendBuffer + 0x10, 0x10);
           szSendBuffer[0] = -5;
-          D2Net::Game::Server::NET_D2GS_SERVER_SendPacketToClient('\x02', nClientId, szSendBuffer, 0x10);
-          D2Net::Game::Server::QSERVER_KillConnection(nClientId);
+          D2Net::Game::Server::SendPacketToClient('\x02', nClientId, szSendBuffer, 0x10);
+          D2Net::Game::Server::QServerKillConnection(nClientId);
           /* LONG * lpAddend for InterlockedDecrement */ InterlockedDecrement(&lpAddend_00883d64);
           return;
           case 0xfc:
-            D2Net::Game::Server::NET_QServer_FindIpAddressByClientIdForQServer(nClientId, szSendBuffer + 0x10, 0x10);
+            D2Net::Game::Server::QServerFindIpAddressByClientIdForQServer(nClientId, szSendBuffer + 0x10, 0x10);
           nSize = 0x10;
           pSendBuffer = szSendBuffer;
           szSendBuffer[0] = -4;
-          D2Net::Game::Server::NET_D2GS_SERVER_SendPacketToClient('\x02', nClientId, pSendBuffer, nSize);
+          D2Net::Game::Server::SendPacketToClient('\x02', nClientId, pSendBuffer, nSize);
           break;
           case '\x01':
 
@@ -922,7 +922,7 @@ void __fastcall NET_D2GS_SERVER_ProcessClientMessage_System(uint8_t * pBytes, in
               }
 
               pSendBuffer = (char*)&sPacketFF01;
-              D2Net::Game::Server::NET_D2GS_SERVER_SendPacketToClient('\x02', nClientId, pSendBuffer, nSize);
+              D2Net::Game::Server::SendPacketToClient('\x02', nClientId, pSendBuffer, nSize);
               break;
             }
           break;
@@ -944,21 +944,21 @@ void NET_D2GS_SERVER_HandleAnyIncomingPacket() {
     char pBytes[512];
     int32_t nSize;
     do {
-      nSize = D2Net::Game::Server::NET_D2GS_SERVER_DequeueModePacket_Mode0(pBytes, sizeof(pBytes));
+      nSize = D2Net::Game::Server::DequeueModePacketMode0(pBytes, sizeof(pBytes));
       if (nSize != -1) {
         CCmd::NET_D2GS_SERVER_ProcessClientMessage_GameSetup((D2GSClientMsgEnvelopeStrc*)pBytes, nSize);
       }
     } while (nSize != -1);
 
     do {
-      nSize = D2Net::Game::Server::NET_D2GS_SERVER_DequeueModePacket_Mode1(pBytes, sizeof(pBytes));
+      nSize = D2Net::Game::Server::DequeueModePacketMode1(pBytes, sizeof(pBytes));
       if (nSize != -1) {
         CCmd::NET_D2GS_SERVER_ProcessClientMessage_InGame(pBytes, nSize);
       }
     } while (nSize != -1);
 
     do {
-      nSize = D2Net::Game::Server::NET_D2GS_SERVER_DequeueModePacket_Mode2(pBytes, sizeof(pBytes));
+      nSize = D2Net::Game::Server::DequeueModePacketMode2(pBytes, sizeof(pBytes));
       if (nSize != -1) {
         NET_D2GS_SERVER_ProcessClientMessage_System((uint8_t*)pBytes, nSize);
       }
@@ -1760,7 +1760,7 @@ static void __stdcall NET_D2GS_SERVER_Send_0xB3_SendSaveFile(::SGAMEDATA * pGame
       } while (nBytesLeft);
     }
 
-    int32_t nSendResult = D2Net::Game::Server::NET_D2GS_SERVER_SendPacketToClient('\0', pClient->nClientNo, pBytes, nSendSize + 7);
+    int32_t nSendResult = D2Net::Game::Server::SendPacketToClient('\0', pClient->nClientNo, pBytes, nSendSize + 7);
     if (nSendResult) {
       pClient->nFileSize += nSendSize;
       if (pClient->nFileSize == pClient->nSaveOpenSize) {
@@ -1809,7 +1809,7 @@ void __fastcall SendSaveFileToClient(::SGAMEDATA * pGame) {
     }
 }
 
-// Flushes the server-side outbound packet queue for one client. If nParam != 0 and the client is connected (state 4), optionally sends nearby unit positions and player vital stats first. For OBNet/LAN games also sends the save-file packet (0xB3). Then drains the client's dispatch list by calling NET_D2GS_SERVER_SendPacketToClient in a loop; on send failure increments a retry counter and requeues the list, disconnecting the client after 3 consecutive failures. Halts with an internal error if pGame or pClient is NULL.
+// Flushes the server-side outbound packet queue for one client. If nParam != 0 and the client is connected (state 4), optionally sends nearby unit positions and player vital stats first. For OBNet/LAN games also sends the save-file packet (0xB3). Then drains the client's dispatch list by calling SendPacketToClient in a loop; on send failure increments a retry counter and requeues the list, disconnecting the client after 3 consecutive failures. Halts with an internal error if pGame or pClient is NULL.
 // 1.14d mac: 001ad6d3
 static void __stdcall FlushClientPackets(::SGAMEDATA * pGame, int32_t bSendStatusUpdates, D2ClientStrc * pClient) {
     BOOL bSendFailed;
@@ -1842,7 +1842,7 @@ static void __stdcall FlushClientPackets(::SGAMEDATA * pGame, int32_t bSendStatu
           return;
         }
 
-        nErrorLine = D2Net::Game::Server::NET_D2GS_SERVER_SendPacketToClient('\x01', pClient->nClientNo, pPacketList->pBytes, pPacketList->nSize);
+        nErrorLine = D2Net::Game::Server::SendPacketToClient('\x01', pClient->nClientNo, pPacketList->pBytes, pPacketList->nSize);
         if ((uint32_t)nErrorLine > 0) {
           bSendStatusUpdates++;
           pPacketList->nSize = 0;
@@ -2670,7 +2670,7 @@ void __fastcall NET_D2GS_SERVER_SrvJoinGame(int32_t nClientId, uint16_t nGameTok
 
       Server::Unlock(pGame);
       ServerCmd::NET_D2GS_SERVER_Send_0xB0_ConnectionTerminated(nClientId);
-      D2Net::Game::Server::QSERVER_KillConnection(nClientId);
+      D2Net::Game::Server::QServerKillConnection(nClientId);
       SRVLog(6, "[JOIN]  SrvJoinGame: ERROR adding Client to game - Game(%d), ClientID(%d), Player(%s)", nGameTokenLocal, nClientId, szPlayerName);
       return;
     }
@@ -2833,7 +2833,7 @@ int32_t __stdcall QSERVER_DispatchAndCleanup(uint32_t * pTokenCursor, int32_t bF
 
 // 1.14d mac: 001ac3a0
 D2_INLINE ::SGAMEDATA * __fastcall NET_SERVER_FindGameByClientId(int32_t nClientId) {
-    uint32_t nToken = D2Net::Game::Server::QSERVER_GetClientGameToken(nClientId);
+    uint32_t nToken = D2Net::Game::Server::QServerGetClientGameToken(nClientId);
     ::SGAMEDATA* pGame = QSERVER_FindAndLockGame(nToken);
     if (!pGame) {
       return nullptr;
@@ -2858,7 +2858,7 @@ void __stdcall QSERVER_ClientDisconnectCallback(int32_t nClientId, char * szFile
       UnlockInline(pGame);
     }
 
-    D2Net::Game::Server::NET_HACK_AddClientToHackList(nClientId, szFile, nLine);
+    D2Net::Game::Server::AddClientToHackList(nClientId, szFile, nLine);
 }
 
 // Server join handler: finds game by token, verifies client membership, calls CLIENT_LoadCharacterAndSendGameData (state 1), CLIENT_LoadActAndSetState2 (state 2), CLIENT_PlacePlayerInRoom (state 3). On validation failure sends 0xB4 ConnectionRefused and adds to hack list. Final log "[JOIN 5] Added to game".
@@ -2867,7 +2867,7 @@ void __stdcall QSERVER_ClientDisconnectCallback(int32_t nClientId, char * szFile
 void __fastcall NET_D2GS_SERVER_SrvJoinAct(int32_t nClientId) {
     D2ClientStrc* pClient;
     int32_t pDrlgActNull;
-    uint32_t nToken = D2Net::Game::Server::QSERVER_GetClientGameToken(nClientId);
+    uint32_t nToken = D2Net::Game::Server::QServerGetClientGameToken(nClientId);
     ::SGAMEDATA* pGame = QSERVER_FindAndLockGame(nToken);
     if (pGame) {
       BOOL bIsInGame;
@@ -2880,7 +2880,7 @@ void __fastcall NET_D2GS_SERVER_SrvJoinAct(int32_t nClientId) {
         if (pDrlgActNull) {
           ServerCmd::NET_D2GS_SERVER_Send_0xB4_ConnectionRefused(nClientId, pDrlgActNull);
           Clients::CleanUpClient(pGame, nClientId, 1);
-          D2Net::Game::Server::NET_HACK_AddClientToHackList(nClientId, ".\\GAME\\Game.cpp", 0x672);
+          D2Net::Game::Server::AddClientToHackList(nClientId, ".\\GAME\\Game.cpp", 0x672);
           Server::Unlock(pGame);
           return;
         }
@@ -2903,7 +2903,7 @@ void __fastcall QServer_AlternativeDisconnect(uint32_t nClientId, uint32_t nDisc
       return;
     }
 
-    uint32_t nToken = D2Net::Game::Server::QSERVER_GetClientGameToken(nClientId);
+    uint32_t nToken = D2Net::Game::Server::QServerGetClientGameToken(nClientId);
     ::SGAMEDATA* pGame = QSERVER_FindAndLockGame(nToken);
     if (!pGame) {
       return;
@@ -2940,7 +2940,7 @@ void __stdcall QSERVER_DisconnectClientFromGame(uint32_t nClientId) {
     D2Packet0x5aEventStructure byPacketType;
     int32_t nCopyLen;
     if (nClientId) {
-      nToken = D2Net::Game::Server::QSERVER_GetClientGameToken(nClientId);
+      nToken = D2Net::Game::Server::QServerGetClientGameToken(nClientId);
       pGame = QSERVER_FindAndLockGame(nToken);
       if (pGame) {
         if (!Clients::IsClientInGame(pGame, nClientId)) {
@@ -3015,7 +3015,7 @@ void __fastcall NET_D2GS_SERVER_LeaveServer(uint32_t nClientId, int32_t bBroadca
         /* DWORD dwMilliseconds for Sleep */ Sleep(100);
       }
 
-      D2Net::Game::Server::QSERVER_KillConnection(nClientId);
+      D2Net::Game::Server::QServerKillConnection(nClientId);
     }
 }
 
@@ -3049,7 +3049,7 @@ int __stdcall QSERVER_InitializeServerState() {
 
     InitializeCriticalSection(&gQServerGameListCs);
     Clients::QServerClearAll();
-    D2Net::Game::Server::NET_SetQServerCallbackFunction((void*)QSERVER_ClientDisconnectCallback);
+    D2Net::Game::Server::SetQServerCallbackFunc((void*)QSERVER_ClientDisconnectCallback);
     UNIT::sunitproxy::SUNITPROXY_InitAllNpcItemTables();
     return 1;
 }

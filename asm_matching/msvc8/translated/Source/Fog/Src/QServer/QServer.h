@@ -360,7 +360,7 @@ int __stdcall DequeueModePacket(struct D2QServerStrc * pQServer, int nMode, char
 // Variant of WaitForEmptyEvent 006be4e0 with the same parameter list (D2QServerStrc*, DWORD). It handles pQServer->bUseNtLocalMode by calling
 // QServerNT::PumpIoCompletionQueues(pQServer, dwParam) instead of bailing out, and it narrows
 // the result to BOOL - (WaitForSingleObject(hEmptyEvent, dwParam) == WAIT_OBJECT_0).
-// Sole caller is D2Game::Game::Server::NET_WaitForEmptyEvent @0052b6d0.
+// Sole caller is D2Game::Game::Server::WaitForEmptyEvent2 @0052b6d0.
 // 006be4e0 returns 0 outright in NT-local mode and passes the raw DWORD wait result through;
 // its caller is D2Game::Game::Server::WaitForEmptyEvent @0052b1f0.
 uint32_t __stdcall WaitForEmptyEventOrPumpIo(struct D2QServerStrc * pQServer, DWORD dwTimeoutMs);
@@ -376,14 +376,14 @@ uint32_t __stdcall GetClientServerTokenByClientId(struct D2QServerStrc * pQServe
 int __stdcall QServerEnqueueClientPacket(struct D2QServerStrc * pQServer, char * pBytes, int nSize, int nClientId);
 void __stdcall SetHackMode(struct D2QServerStrc * pQServer, BOOL bUseQServerHack);
 // The body here is RET 0x4 (bytes c2 04 00) - a __stdcall
-// no-op that pops one dword of arguments. Sole caller is D2Game::Game::Server::_NullSub
+// no-op that pops one dword of arguments. Sole caller is D2Game::Game::Server::Unknown7
 // @0052b6f0. The name states the stack cleanup, which is the only recoverable fact.
 void __stdcall Unknown3(struct D2QServerStrc * dwArg1);
 // The body here is RET 0x8 (bytes c2 08 00) - a __stdcall
-// no-op that pops two dwords of arguments. Sole caller is D2Game::Game::Server::_NullSub
+// no-op that pops two dwords of arguments. Sole caller is D2Game::Game::Server::Unknown7
 // @0052b700, itself the two-argument member of that (legal, arity-distinct) overload pair.
 // The name states the stack cleanup, which is the only recoverable fact.
-void __stdcall _NullSubRet8(struct D2QServerStrc * dwArg1, uint32_t dwArg2);
+void __stdcall Unknown6(struct D2QServerStrc * dwArg1, uint32_t dwArg2);
 // Adds a token-filter entry (expected masked token + mask-table index) to QServer's game-token filter table.
 void __fastcall AddGameTokenFilter(struct D2QServerStrc * pQServer, uint32_t nMaskTableIndex, uint32_t nExpectedMaskedToken);
 int __fastcall MatchesGameTokenFilterThunk(struct D2QServerStrc * pQServer, uint32_t nValue);
@@ -412,7 +412,7 @@ void __stdcall Unknown2(uint32_t dwArg1);
 // overlapped ptClient 0x%08X %d" from QServerNT::PumpIoCompletionQueueForWorker. That makes
 // this the stubbed-out varargs error-trace hook rather than a generic no-op.
 // 006bf750 - also a bare RET, but its single call site in QServerNT::AcceptThreadMain pushes
-// nothing - is _NullSub.
+// nothing - is Unknown7.
 void __cdecl TraceError(const char* szModule, const char* szFormat, ...);
 void QServerLog(char * szModul, char * szFormatString, ...);
 void __stdcall InitDefaultValues(int * pnQServerSettings);
@@ -448,7 +448,7 @@ int __stdcall CountAllQueuedPackets(struct D2QServerStrc * pQServer);
 // Checks whether a value matches any configured game-token filter entry.
 int __fastcall MatchesGameTokenFilter(struct D2QServerStrc * pQServer, int, uint32_t nValue);
 void __fastcall CopyWorkerTelemetrySnapshot(struct D2QServerStrc * pQServer, struct D2QServerWorkerTelemetryStrc * pOutTelemetry, int nWorkers);
-void __stdcall _NullSub();
+void __stdcall Unknown7();
 int __stdcall BroadcastToAllClients(struct D2QServerStrc * pQServer, char * pBytes, int nSize);
 // @sourcefile .\Src\QServer\QServer.cpp
 struct D2QServerClientContainerStrc * __fastcall QSrvAddClient(struct D2QServerStrc * pQServer, SOCKET pSock, uint32_t nIp);

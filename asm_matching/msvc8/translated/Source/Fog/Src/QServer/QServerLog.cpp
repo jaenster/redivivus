@@ -18,7 +18,7 @@ namespace Fog { namespace Src {
 // overlapped ptClient 0x%08X %d" from QServerNT::PumpIoCompletionQueueForWorker. That makes
 // this the stubbed-out varargs error-trace hook rather than a generic no-op.
 // 006bf750 - also a bare RET, but its single call site in QServerNT::AcceptThreadMain pushes
-// nothing - is _NullSub.
+// nothing - is Unknown7.
 void __cdecl TraceError(const char* szModule, const char* szFormat, ...) {
 
 }

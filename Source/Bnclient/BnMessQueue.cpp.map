@@ -4,16 +4,16 @@
   "file": "Source/Bnclient/BnMessQueue.cpp",
   "functions": [
     {
-      "name": "thunk_BNMESSQUEUE_Shutdown",
+      "name": "BNMessQueueShutdownThunk",
       "address": "00518c20",
       "lines": [],
       "namespace": "Bnclient::BnMessQueue",
       "calledFunctions": [
-        "BNMESSQUEUE_Shutdown"
+        "BNMessQueueShutdown"
       ]
     },
     {
-      "name": "BNMESSQUEUE_Initialize",
+      "name": "BNMessQueueInit",
       "address": "005201e0",
       "lines": [
         {
@@ -23,12 +23,12 @@
       ],
       "namespace": "Bnclient::BnMessQueue",
       "calledFunctions": [
-        "BNMESSQUEUE_Initialize"
+        "BNMessQueueInit"
       ],
       "dh": "a5f76fb5"
     },
     {
-      "name": "BNMESSQUEUE_Shutdown",
+      "name": "BNMessQueueShutdown",
       "address": "00520200",
       "lines": [
         {
@@ -38,12 +38,12 @@
       ],
       "namespace": "Bnclient::BnMessQueue",
       "calledFunctions": [
-        "BNMESSQUEUE_Shutdown"
+        "BNMessQueueShutdown"
       ],
       "dh": "69d2645a"
     },
     {
-      "name": "BNMESSQUEUE_EnqueueBytes",
+      "name": "BNMessQueueEnqueueBytes",
       "address": "00520210",
       "lines": [
         {
@@ -53,7 +53,7 @@
       ],
       "namespace": "Bnclient::BnMessQueue",
       "calledFunctions": [
-        "BNMESSQUEUE_EnqueueBytes",
+        "BNMessQueueEnqueueBytes",
         "AllocClientMemory",
         "memcpy",
         "GetInstructionPointer",
@@ -81,7 +81,7 @@
       ]
     },
     {
-      "name": "BNMESSQUEUE_EnqueueString",
+      "name": "BNMessQueueEnqueueString",
       "address": "005202f0",
       "lines": [
         {
@@ -91,7 +91,7 @@
       ],
       "namespace": "Bnclient::BnMessQueue",
       "calledFunctions": [
-        "BNMESSQUEUE_EnqueueString",
+        "BNMessQueueEnqueueString",
         "AllocClientMemory",
         "SStrCopy",
         "GetInstructionPointer",
@@ -115,7 +115,7 @@
       ]
     },
     {
-      "name": "BNMESSQUEUE_DequeueMessage",
+      "name": "BNMessQueueDequeueMessage",
       "address": "005203b0",
       "lines": [
         {
@@ -125,7 +125,7 @@
       ],
       "namespace": "Bnclient::BnMessQueue",
       "calledFunctions": [
-        "BNMESSQUEUE_DequeueMessage",
+        "BNMessQueueDequeueMessage",
         "memcpy",
         "FreeClientMemory"
       ],
@@ -145,7 +145,7 @@
       ]
     },
     {
-      "name": "BNMESSQUEUE_ClearAll",
+      "name": "BNMessQueueClearAll",
       "address": "00520440",
       "lines": [
         {
@@ -155,7 +155,7 @@
       ],
       "namespace": "Bnclient::BnMessQueue",
       "calledFunctions": [
-        "BNMESSQUEUE_ClearAll",
+        "BNMessQueueClearAll",
         "FreeClientMemory"
       ],
       "usedTypes": [
@@ -164,7 +164,7 @@
       "dh": "9ffb8898"
     },
     {
-      "name": "BNMESSQUEUE_SetStateIfZero",
+      "name": "BNMessQueueSetStateIfZero",
       "address": "005204a0",
       "lines": [
         {
@@ -174,7 +174,7 @@
       ],
       "namespace": "Bnclient::BnMessQueue",
       "calledFunctions": [
-        "BNMESSQUEUE_SetStateIfZero"
+        "BNMessQueueSetStateIfZero"
       ],
       "usedTypes": [
         "int32_t"
@@ -188,7 +188,7 @@
       ]
     },
     {
-      "name": "BNMESSQUEUE_SetStateWithString",
+      "name": "BNMessQueueSetStateWithString",
       "address": "005204d0",
       "lines": [
         {
@@ -198,7 +198,7 @@
       ],
       "namespace": "Bnclient::BnMessQueue",
       "calledFunctions": [
-        "BNMESSQUEUE_SetStateWithString",
+        "BNMessQueueSetStateWithString",
         "SStrCopy"
       ],
       "usedTypes": [
@@ -217,7 +217,7 @@
       ]
     },
     {
-      "name": "SID_SetStateFlag1",
+      "name": "SIDSetStateFlag1",
       "address": "00520520",
       "lines": [
         {
@@ -227,7 +227,7 @@
       ],
       "namespace": "Bnclient::BnMessQueue",
       "calledFunctions": [
-        "SID_SetStateFlag1"
+        "SIDSetStateFlag1"
       ],
       "usedTypes": [
         "int32_t"
@@ -241,7 +241,7 @@
       ]
     },
     {
-      "name": "SID_SetStateFlag2",
+      "name": "SIDSetStateFlag2",
       "address": "00520550",
       "lines": [
         {
@@ -251,7 +251,7 @@
       ],
       "namespace": "Bnclient::BnMessQueue",
       "calledFunctions": [
-        "SID_SetStateFlag2"
+        "SIDSetStateFlag2"
       ],
       "dh": "6dfaba92",
       "paramStorage": [
@@ -262,7 +262,7 @@
       ]
     },
     {
-      "name": "NET_SID_CLIENT_GetStateAndClear",
+      "name": "GetStateAndClear",
       "address": "00520580",
       "lines": [
         {
@@ -272,7 +272,7 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "NET_SID_CLIENT_GetStateAndClear",
+        "GetStateAndClear",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"

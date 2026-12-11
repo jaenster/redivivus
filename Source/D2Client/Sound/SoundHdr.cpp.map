@@ -1060,8 +1060,8 @@
       "namespace": "D2Client::Sound::SoundHdr",
       "calledFunctions": [
         "Cleanup_Unref_00522c20",
-        "NET_SID_CLIENT_ClearIDEAContexts",
-        "NET_SID_CLIENT_ClearSHAContexts"
+        "IdeaDestroy",
+        "ShaDestroy"
       ],
       "dh": "5c6dbd52"
     }

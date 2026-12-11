@@ -3620,7 +3620,7 @@ void __fastcall NET_D2GS_CLIENT_PacketHandle_to0xAF(char * pBytes, uint32_t nSiz
     while (nRemaining > 0) {
       const uint8_t nPacketId = *pPacket;
       int nPacketSize;
-      if (!D2Net::Game::Server::NET_D2GS_CLIENT_GetIncomingPacketSizeFromTableAndVariableSize(pPacket, nSize, &nPacketSize)) {
+      if (!D2Net::Game::Server::GetIncomingPacketSizeFromTableAndVariableSize(pPacket, nSize, &nPacketSize)) {
         return;
       }
 
@@ -3712,7 +3712,7 @@ void __fastcall FreeServerCmd(D2UnitStrc * pUnit) {
     UNIT::CUnit::SetServerCmd(pUnit, nullptr);
 }
 
-// Drains the per-unit incoming packet queue (D2ServerCmdStrc). For each buffered packet: determines its size via NET_D2GS_CLIENT_GetIncomingPacketSizeFromTableAndVariableSize, validates opcode (≤0xAE), checks the expected size from the dispatch table, asserts the handler pointer is non-null, then calls the handler (NET_D2GS_CLIENT_INCOMING[opcode].fpIncomingHandlerUnit). After all packets are dispatched, zeroes the buffer and resets nUsedBuffersCount.
+// Drains the per-unit incoming packet queue (D2ServerCmdStrc). For each buffered packet: determines its size via GetIncomingPacketSizeFromTableAndVariableSize, validates opcode (≤0xAE), checks the expected size from the dispatch table, asserts the handler pointer is non-null, then calls the handler (NET_D2GS_CLIENT_INCOMING[opcode].fpIncomingHandlerUnit). After all packets are dispatched, zeroes the buffer and resets nUsedBuffersCount.
 // 1.14d mac: 00077616
 void __fastcall SCMD_ProcessIncomingPacketBuffer(D2UnitStrc * pUnit) {
     size_t nPacketSize;
@@ -3731,7 +3731,7 @@ void __fastcall SCMD_ProcessIncomingPacketBuffer(D2UnitStrc * pUnit) {
     for (nBufferIndex = 0; nBufferIndex < pServerCmd->nUsedBuffersCount; nBufferIndex++) {
       uint8_t bVar1;
       pBytes = (uint8_t*)(pServerCmd->aBuffers + nD2PacketsClientBufferSize * nBufferIndex);
-      nPacketSize = D2Net::Game::Server::NET_D2GS_CLIENT_GetIncomingPacketSizeFromTableAndVariableSize((char*)pBytes, nD2PacketsClientBufferSize, (int*)nVariableSize);
+      nPacketSize = D2Net::Game::Server::GetIncomingPacketSizeFromTableAndVariableSize((char*)pBytes, nD2PacketsClientBufferSize, (int*)nVariableSize);
       if (!nPacketSize) {
         return;
       }

@@ -1031,9 +1031,9 @@
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
         "NET_D2GS_CLIENT_HandleAllNonVariableSizePackets",
-        "NET_D2GS_CLIENT_ExtractPacketSize_from0xAE",
+        "ExtractPacketSizeFrom0xAE",
         "NET_D2GS_CLIENT_PacketHandle_from0xAF",
-        "NET_D2GS_CLIENT_ExtractPacketSize_to0xAE",
+        "ExtractPacketSizeTo0xAE",
         "NET_D2GS_CLIENT_PacketHandle_to0xAF"
       ],
       "usedTypes": [
@@ -3872,7 +3872,7 @@
       "calledFunctions": [
         "Client_CheckConnectionTimeouts",
         "GetTickCount",
-        "NET_CLIENT_IsConnected",
+        "IsConnected",
         "CLIENT_ConnectionRefused"
       ],
       "usedTypes": [
@@ -3911,7 +3911,7 @@
         "QSERVER_DispatchAndCleanup",
         "NET_D2GS_CLIENT_HandleAllNonVariableSizePackets",
         "CHAT_ProcessBattleNetMessage",
-        "NET_MCP_CLIENT_ReadAndParsePacket",
+        "ReadAndParsePacket",
         "Client_CheckConnectionTimeouts",
         "ClientSideGameLoop",
         "ComputeFrameSkipLevel",

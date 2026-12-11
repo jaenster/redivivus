@@ -4,7 +4,7 @@
   "file": "Source/Bnclient/grid.cpp",
   "functions": [
     {
-      "name": "NET_SID_CLIENT_EncodeCDKeyHash",
+      "name": "InitializeKeys",
       "address": "00522c30",
       "lines": [
         {
@@ -14,17 +14,17 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "NET_SID_CLIENT_EncodeCDKeyHash",
+        "InitializeKeys",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "srand",
         "rand",
         "_time32",
-        "NET_SID_CLIENT_InitSHAContext",
-        "NET_SID_CLIENT_SHA1Compress",
-        "NET_SID_CLIENT_ClearSHAContexts",
-        "NET_SID_CLIENT_SetupIDEAKey",
+        "ShaInitialize",
+        "ShaHash",
+        "ShaDestroy",
+        "IdeaInitialize",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -45,7 +45,7 @@
       ]
     },
     {
-      "name": "NET_SID_CLIENT_DecodeCDKeyHash",
+      "name": "DecodeFile",
       "address": "00522e10",
       "lines": [
         {
@@ -55,14 +55,14 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "NET_SID_CLIENT_DecodeCDKeyHash",
-        "NET_SID_CLIENT_EncodeCDKeyHash",
+        "DecodeFile",
+        "InitializeKeys",
         "__security_check_cookie",
-        "NET_SID_CLIENT_GetSHAState",
-        "NET_SID_CLIENT_IDEAEncryptDecrypt",
-        "NET_SID_CLIENT_SHA1Compress",
-        "NET_SID_CLIENT_ClearIDEAContexts",
-        "NET_SID_CLIENT_ClearSHAContexts",
+        "ShaGetLastHash",
+        "SIDIDEAEncryptDecrypt",
+        "ShaHash",
+        "IdeaDestroy",
+        "ShaDestroy",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -89,7 +89,7 @@
       ]
     },
     {
-      "name": "NET_SID_CLIENT_CalculateAlignedBufferSize",
+      "name": "CalcEncodeDstBytes",
       "address": "00523020",
       "lines": [
         {
@@ -99,7 +99,7 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "NET_SID_CLIENT_CalculateAlignedBufferSize",
+        "CalcEncodeDstBytes",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -117,7 +117,7 @@
       ]
     },
     {
-      "name": "NET_SID_CLIENT_EncodeBuffer",
+      "name": "EncodeFile",
       "address": "00523060",
       "lines": [
         {
@@ -127,16 +127,16 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "NET_SID_CLIENT_EncodeBuffer",
-        "NET_SID_CLIENT_CalculateAlignedBufferSize",
-        "NET_SID_CLIENT_EncodeCDKeyHash",
+        "EncodeFile",
+        "CalcEncodeDstBytes",
+        "InitializeKeys",
         "memcpy",
         "memset",
-        "NET_SID_CLIENT_GetSHAState",
-        "NET_SID_CLIENT_SHA1Compress",
-        "NET_SID_CLIENT_IDEAEncryptDecrypt",
-        "NET_SID_CLIENT_ClearIDEAContexts",
-        "NET_SID_CLIENT_ClearSHAContexts",
+        "ShaGetLastHash",
+        "ShaHash",
+        "SIDIDEAEncryptDecrypt",
+        "IdeaDestroy",
+        "ShaDestroy",
         "__security_check_cookie",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -168,7 +168,7 @@
       ]
     },
     {
-      "name": "NET_SID_CLIENT_DecodeAndValidateBuffer",
+      "name": "sDecodeAndCheckBuffer",
       "address": "005232b0",
       "lines": [
         {
@@ -178,9 +178,9 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "NET_SID_CLIENT_DecodeAndValidateBuffer",
-        "NET_SID_CLIENT_GenerateRandomString",
-        "NET_SID_CLIENT_DecodeCDKeyHash",
+        "sDecodeAndCheckBuffer",
+        "GenerateRandomString",
+        "DecodeFile",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -225,7 +225,7 @@
       ]
     },
     {
-      "name": "NET_SID_CLIENT_LoadAndDecodeCDKeyFile",
+      "name": "sLoadAndDecodeCDKeyFile",
       "address": "00523480",
       "lines": [
         {
@@ -235,9 +235,9 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "NET_SID_CLIENT_LoadAndDecodeCDKeyFile",
+        "sLoadAndDecodeCDKeyFile",
         "SFileLoadFile",
-        "NET_SID_CLIENT_DecodeAndValidateBuffer",
+        "sDecodeAndCheckBuffer",
         "SFileUnloadFile"
       ],
       "usedTypes": [
@@ -272,9 +272,9 @@
         "UnrecoverableInternalErrorHalt",
         "exit",
         "sprintf",
-        "NET_SID_CLIENT_LoadAndDecodeCDKeyFile",
+        "sLoadAndDecodeCDKeyFile",
         "SFileLoadFile",
-        "NET_SID_CLIENT_DecodeAndValidateBuffer",
+        "sDecodeAndCheckBuffer",
         "SFileUnloadFile",
         "D2CheckExpansionGame",
         "__security_check_cookie"
@@ -303,7 +303,7 @@
       "dh": "460d5a93"
     },
     {
-      "name": "NET_SID_CLIENT_GetProductId",
+      "name": "GetProductId",
       "address": "00523a00",
       "lines": [
         {
@@ -313,7 +313,7 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "NET_SID_CLIENT_GetProductId"
+        "GetProductId"
       ],
       "usedTypes": [
         "uint32_t"
@@ -321,7 +321,7 @@
       "dh": "42b02e83"
     },
     {
-      "name": "NET_SID_CLIENT_GetCdKeyByType",
+      "name": "GetCdKeyByType",
       "address": "00523ab0",
       "lines": [
         {
@@ -331,7 +331,7 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "NET_SID_CLIENT_GetCdKeyByType"
+        "GetCdKeyByType"
       ],
       "usedTypes": [
         "int32_t"

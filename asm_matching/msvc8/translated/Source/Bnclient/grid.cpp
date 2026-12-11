@@ -28,7 +28,7 @@ static uint32_t g_dwCdKeyOwnerSize; D2_STATIC_GUARD_BSS(g_dwCdKeyOwnerSize, "Bnc
 static char * KeyExpansion = 0; D2_STATIC_GUARD(KeyExpansion, "Bnclient::_net_sid::KeyExpansion");
 static char * KeyOwner = 0; D2_STATIC_GUARD(KeyOwner, "Bnclient::_net_sid::KeyOwner");
 
-// The eight bytes NET_SID_CLIENT_EncodeBuffer appends after the last block.
+// The eight bytes EncodeFile appends after the last block.
 struct D2BnEncodedTrailerStrc {
     /* 0x00 */ uint32_t dwDigest;
     /* 0x04 */ uint8_t nReserved;
@@ -38,7 +38,7 @@ struct D2BnEncodedTrailerStrc {
 
 // 1.14d mac: 0005b050
 // codegen-chosen: the seed parameter volatile, so each key setup reads it from the frame as the original does
-void __fastcall NET_SID_CLIENT_EncodeCDKeyHash(char * pThis, int, volatile int32_t nSeed) {
+void __fastcall InitializeKeys(char * pThis, int, volatile int32_t nSeed) {
     uint8_t aRandom[0x70];
     uint8_t aBlock[0x40];
     uint8_t aDigest[20];
@@ -65,22 +65,22 @@ void __fastcall NET_SID_CLIENT_EncodeCDKeyHash(char * pThis, int, volatile int32
       ++nKeyIdx;
     }
 
-    NET_SID_CLIENT_InitSHAContext(0);
-    NET_SID_CLIENT_SHA1Compress(0, (uint32_t*)aBlock, (uint32_t*)aDigest);
-    NET_SID_CLIENT_ClearSHAContexts();
+    ShaInitialize(0);
+    ShaHash(0, (uint32_t*)aBlock, (uint32_t*)aDigest);
+    ShaDestroy();
     for (uint32_t i = 0; i < sizeof(aRandom); ++i) {
       aRandom[i] ^= aDigest[i % sizeof(aDigest)];
     }
 
     for (int i = 0; i < 3; ++i) {
-      NET_SID_CLIENT_SetupIDEAKey(i, nSeed, (uint32_t*)&aRandom[i * 16]);
-      NET_SID_CLIENT_InitSHAContext(i);
-      NET_SID_CLIENT_SHA1Compress(i, (uint32_t*)&aRandom[0x30], nullptr);
+      IdeaInitialize(i, nSeed, (uint32_t*)&aRandom[i * 16]);
+      ShaInitialize(i);
+      ShaHash(i, (uint32_t*)&aRandom[0x30], nullptr);
     }
 }
 
 // 1.14d mac: 0005adf2
-int32_t __fastcall NET_SID_CLIENT_DecodeCDKeyHash(int * pnData, uint32_t nDataSize, char * szCDKey) {
+int32_t __fastcall DecodeFile(int * pnData, uint32_t nDataSize, char * szCDKey) {
     uint8_t abBlocks[2][64];
     uint8_t abDigest[20];
     if (!pnData) {
@@ -92,7 +92,7 @@ int32_t __fastcall NET_SID_CLIENT_DecodeCDKeyHash(int * pnData, uint32_t nDataSi
       exit(-1);
     }
 
-    vc8_thiscall(NET_SID_CLIENT_EncodeCDKeyHash)(szCDKey, 0);
+    vc8_thiscall(InitializeKeys)(szCDKey, 0);
     if (nDataSize <= 8) {
       return 0;
     }
@@ -106,10 +106,10 @@ int32_t __fastcall NET_SID_CLIENT_DecodeCDKeyHash(int * pnData, uint32_t nDataSi
     uint32_t nBlock = 0;
     while (nRemaining) {
       memcpy(abBlocks[0], pnData, 0x40);
-      NET_SID_CLIENT_GetSHAState(0, (uint32_t*)abDigest);
+      ShaGetLastHash(0, (uint32_t*)abDigest);
       if (!(nBlock & 7)) {
         for (int i = 0; i < 0x40; i += 8) {
-          NET_SID_CLIENT_IDEAEncryptDecrypt(0, (uint16_t*)&abBlocks[0][i], (short*)&abBlocks[1][i]);
+          SIDIDEAEncryptDecrypt(0, (uint16_t*)&abBlocks[0][i], (short*)&abBlocks[1][i]);
         }
       } else {
         memcpy(abBlocks[1], abBlocks[0], 0x40);
@@ -120,7 +120,7 @@ int32_t __fastcall NET_SID_CLIENT_DecodeCDKeyHash(int * pnData, uint32_t nDataSi
       }
 
       if (!(nBlock & 0xf)) {
-        NET_SID_CLIENT_SHA1Compress(0, (uint32_t*)abBlocks[0], nullptr);
+        ShaHash(0, (uint32_t*)abBlocks[0], nullptr);
       }
 
       nBlock++;
@@ -131,26 +131,26 @@ int32_t __fastcall NET_SID_CLIENT_DecodeCDKeyHash(int * pnData, uint32_t nDataSi
 
     D2BnEncodedTrailerStrc* pTrailer = (D2BnEncodedTrailerStrc*)pnData;
     if (pTrailer->nReserved > 0) {
-      NET_SID_CLIENT_ClearIDEAContexts();
-      NET_SID_CLIENT_ClearSHAContexts();
+      IdeaDestroy();
+      ShaDestroy();
       return 0;
     }
 
-    NET_SID_CLIENT_GetSHAState(0, (uint32_t*)abDigest);
+    ShaGetLastHash(0, (uint32_t*)abDigest);
     if (pTrailer->dwDigest != *(uint32_t*)abDigest) {
-      NET_SID_CLIENT_ClearIDEAContexts();
-      NET_SID_CLIENT_ClearSHAContexts();
+      IdeaDestroy();
+      ShaDestroy();
       return 0;
     }
 
     nDataSize += pTrailer->nLastBlockSize;
     nDataSize -= 0x40;
-    NET_SID_CLIENT_ClearIDEAContexts();
-    NET_SID_CLIENT_ClearSHAContexts();
+    IdeaDestroy();
+    ShaDestroy();
     return nDataSize;
 }
 
-int32_t __fastcall NET_SID_CLIENT_CalculateAlignedBufferSize(uint32_t nDataSize) {
+int32_t __fastcall CalcEncodeDstBytes(uint32_t nDataSize) {
     if (!nDataSize) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf2);
       exit(-1);
@@ -162,7 +162,7 @@ int32_t __fastcall NET_SID_CLIENT_CalculateAlignedBufferSize(uint32_t nDataSize)
     return nDataSize + 8;
 }
 
-void __fastcall NET_SID_CLIENT_EncodeBuffer(uint32_t * pdwData, uint32_t nDataSize, int32_t nBufferAlignment, char * szCDKey) {
+void __fastcall EncodeFile(uint32_t * pdwData, uint32_t nDataSize, int32_t nBufferAlignment, char * szCDKey) {
     uint8_t abDigest[20];
     uint8_t abBlocks[2][64];
     uint8_t abFinalDigest[20];
@@ -174,12 +174,12 @@ void __fastcall NET_SID_CLIENT_EncodeBuffer(uint32_t * pdwData, uint32_t nDataSi
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x106);
       exit(-1);
     }
-    if (nBufferAlignment != NET_SID_CLIENT_CalculateAlignedBufferSize(nDataSize)) {
+    if (nBufferAlignment != CalcEncodeDstBytes(nDataSize)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x108);
       exit(-1);
     }
 
-    vc8_thiscall(NET_SID_CLIENT_EncodeCDKeyHash)(szCDKey, 1);
+    vc8_thiscall(InitializeKeys)(szCDKey, 1);
     uint32_t nBlock = 0;
     uint32_t nChunkSize = 0;
     while (nDataSize) {
@@ -193,9 +193,9 @@ void __fastcall NET_SID_CLIENT_EncodeBuffer(uint32_t * pdwData, uint32_t nDataSi
         memset(abBlocks[0] + nChunkSize, 0, 0x40 - nChunkSize);
       }
 
-      NET_SID_CLIENT_GetSHAState(0, (uint32_t*)abDigest);
+      ShaGetLastHash(0, (uint32_t*)abDigest);
       if (!(nBlock & 0xf)) {
-        NET_SID_CLIENT_SHA1Compress(0, (uint32_t*)abBlocks[0], nullptr);
+        ShaHash(0, (uint32_t*)abBlocks[0], nullptr);
       }
 
       for (int i = 0; i < 0x40; i++) {
@@ -204,7 +204,7 @@ void __fastcall NET_SID_CLIENT_EncodeBuffer(uint32_t * pdwData, uint32_t nDataSi
 
       if (!(nBlock & 7)) {
         for (int i = 0; i < 0x40; i += 8) {
-          NET_SID_CLIENT_IDEAEncryptDecrypt(0, (uint16_t*)&abBlocks[1][i], (short*)&abBlocks[0][i]);
+          SIDIDEAEncryptDecrypt(0, (uint16_t*)&abBlocks[1][i], (short*)&abBlocks[0][i]);
         }
       } else {
         memcpy(abBlocks[0], abBlocks[1], 0x40);
@@ -216,14 +216,14 @@ void __fastcall NET_SID_CLIENT_EncodeBuffer(uint32_t * pdwData, uint32_t nDataSi
       nBlock++;
     }
 
-    NET_SID_CLIENT_GetSHAState(0, (uint32_t*)abFinalDigest);
+    ShaGetLastHash(0, (uint32_t*)abFinalDigest);
     D2BnEncodedTrailerStrc* pTrailer = (D2BnEncodedTrailerStrc*)pdwData;
     pTrailer->dwDigest = *(uint32_t*)abFinalDigest;
     pTrailer->nReserved = 0;
     pTrailer->nLastBlockSize = (uint8_t)nChunkSize;
     pTrailer->wReserved = 0;
-    NET_SID_CLIENT_ClearIDEAContexts();
-    NET_SID_CLIENT_ClearSHAContexts();
+    IdeaDestroy();
+    ShaDestroy();
 }
 
 // Length of the NUL-terminated string at szText including its terminator, scanning at most
@@ -250,10 +250,10 @@ static inline uint32_t NET_SID_CLIENT_GetTerminatedLength(const char* szText, ui
 }
 
 // 1.14d mac: 0005b486
-static int32_t NET_SID_CLIENT_DecodeAndValidateBuffer(int * pnData, uint32_t nDataSize) {
+static int32_t sDecodeAndCheckBuffer(int * pnData, uint32_t nDataSize) {
     char szRandKey[20];
-    NET_SID_CLIENT_GenerateRandomString(szRandKey, sizeof(szRandKey));
-    uint32_t nDecodedLen = NET_SID_CLIENT_DecodeCDKeyHash(pnData, nDataSize, szRandKey);
+    GenerateRandomString(szRandKey, sizeof(szRandKey));
+    uint32_t nDecodedLen = DecodeFile(pnData, nDataSize, szRandKey);
     if (!nDecodedLen) {
       return 0;
     }
@@ -283,11 +283,11 @@ static inline void NET_SID_CLIENT_CopyKeys(char * * ppKeyClassic, char * * ppKey
       *ppKeyOwner = (char*)Storm::Source::SMem::SMemAlloc(g_dwCdKeyOwnerSize, ".\\grid.cpp", 0x19e, 0);
       memcpy(*ppKeyOwner, KeyOwner, g_dwCdKeyOwnerSize);
     }
-    if (ppKeyClassic && !NET_SID_CLIENT_DecodeAndValidateBuffer((int*)*ppKeyClassic, g_dwCdKeyClassicSize)) {
+    if (ppKeyClassic && !sDecodeAndCheckBuffer((int*)*ppKeyClassic, g_dwCdKeyClassicSize)) {
       Storm::Source::SMem::SMemFree(*ppKeyClassic, ".\\grid.cpp", 0x1a6, 0);
       *ppKeyClassic = nullptr;
     }
-    if (ppKeyOwner && !NET_SID_CLIENT_DecodeAndValidateBuffer((int*)*ppKeyOwner, g_dwCdKeyOwnerSize)) {
+    if (ppKeyOwner && !sDecodeAndCheckBuffer((int*)*ppKeyOwner, g_dwCdKeyOwnerSize)) {
       Storm::Source::SMem::SMemFree(*ppKeyOwner, ".\\grid.cpp", 0x1aa, 0);
       *ppKeyOwner = nullptr;
     }
@@ -307,7 +307,7 @@ static inline void NET_SID_CLIENT_FreeKeyStrings(char * szFirstKey, char * szSec
 }
 
 // 1.14d mac: 0005b3a5
-static uint32_t * NET_SID_CLIENT_LoadAndDecodeCDKeyFile(uint32_t * szFileName, DWORD * pdwFileSize) {
+static uint32_t * sLoadAndDecodeCDKeyFile(uint32_t * szFileName, DWORD * pdwFileSize) {
     *pdwFileSize = 0x400;
     uint32_t* pLoadedKeyBuf;
     Storm::Source::SFile::SFileLoadFile((char*)szFileName, (void**)&pLoadedKeyBuf, pdwFileSize, 1, (LPOVERLAPPED)0x0);
@@ -315,7 +315,7 @@ static uint32_t * NET_SID_CLIENT_LoadAndDecodeCDKeyFile(uint32_t * szFileName, D
       return nullptr;
     }
 
-    int32_t bDecodeResult = NET_SID_CLIENT_DecodeAndValidateBuffer((int*)pLoadedKeyBuf, *pdwFileSize);
+    int32_t bDecodeResult = sDecodeAndCheckBuffer((int*)pLoadedKeyBuf, *pdwFileSize);
     if (!bDecodeResult) {
       if (pLoadedKeyBuf) {
         Storm::Source::SFile::SFileUnloadFile(pLoadedKeyBuf);
@@ -342,7 +342,7 @@ void __stdcall DecodeAndLoadKeys() {
     }
 
     sprintf(szFileName, "%s\\%s.gid", "font", "font");
-    KeyClassic = (char*)NET_SID_CLIENT_LoadAndDecodeCDKeyFile((uint32_t*)szFileName, (DWORD*)&g_dwCdKeyClassicSize);
+    KeyClassic = (char*)sLoadAndDecodeCDKeyFile((uint32_t*)szFileName, (DWORD*)&g_dwCdKeyClassicSize);
     if (!KeyClassic) {
       char szAlpha[20] = "vwaxdnirosucflbgt\\.";
       char abIdx[35] = {4, 2, 16, 2, 17, 15, 13, 8, 14, 2, 13, 17, 9, 12, 3, 17, 11, 10, 7, 9, 8, 7, 17, 1, 2, 0, 6, 5, 4, 3, 18, 1, 2, 0, 19};
@@ -354,7 +354,7 @@ void __stdcall DecodeAndLoadKeys() {
       Storm::Source::SFile::SFileLoadFile(szFileName, (void**)&pFileBuf, (DWORD*)&g_dwCdKeyClassicSize, 1, (LPOVERLAPPED)0x0);
       if (!(pFileBuf && g_dwCdKeyClassicSize)) {
         pResult = nullptr;
-      } else if (!NET_SID_CLIENT_DecodeAndValidateBuffer(pFileBuf, g_dwCdKeyClassicSize)) {
+      } else if (!sDecodeAndCheckBuffer(pFileBuf, g_dwCdKeyClassicSize)) {
         if (pFileBuf) {
           Storm::Source::SFile::SFileUnloadFile(pFileBuf);
         }
@@ -370,7 +370,7 @@ void __stdcall DecodeAndLoadKeys() {
     Storm::Source::SFile::SFileLoadFile(szFileName, (void**)&pFileBuf, (DWORD*)&g_dwCdKeyOwnerSize, 1, (LPOVERLAPPED)0x0);
     if (!(pFileBuf && g_dwCdKeyOwnerSize)) {
       pResult = nullptr;
-    } else if (!NET_SID_CLIENT_DecodeAndValidateBuffer(pFileBuf, g_dwCdKeyOwnerSize)) {
+    } else if (!sDecodeAndCheckBuffer(pFileBuf, g_dwCdKeyOwnerSize)) {
       if (pFileBuf) {
         Storm::Source::SFile::SFileUnloadFile(pFileBuf);
       }
@@ -390,7 +390,7 @@ void __stdcall DecodeAndLoadKeys() {
       Storm::Source::SFile::SFileLoadFile(szFileName, (void**)&pFileBuf, (DWORD*)&g_dwCdKeyOwnerSize, 1, (LPOVERLAPPED)0x0);
       if (!(pFileBuf && g_dwCdKeyOwnerSize)) {
         pResult = nullptr;
-      } else if (!NET_SID_CLIENT_DecodeAndValidateBuffer(pFileBuf, g_dwCdKeyOwnerSize)) {
+      } else if (!sDecodeAndCheckBuffer(pFileBuf, g_dwCdKeyOwnerSize)) {
         if (pFileBuf) {
           Storm::Source::SFile::SFileUnloadFile(pFileBuf);
         }
@@ -412,7 +412,7 @@ void __stdcall DecodeAndLoadKeys() {
       Storm::Source::SFile::SFileLoadFile(szFileName, (void**)&pFileBuf, (DWORD*)&g_dwCdKeyExpansionSize, 1, (LPOVERLAPPED)0x0);
       if (!(pFileBuf && g_dwCdKeyExpansionSize)) {
         pResult = nullptr;
-      } else if (!NET_SID_CLIENT_DecodeAndValidateBuffer(pFileBuf, g_dwCdKeyExpansionSize)) {
+      } else if (!sDecodeAndCheckBuffer(pFileBuf, g_dwCdKeyExpansionSize)) {
         if (pFileBuf) {
           Storm::Source::SFile::SFileUnloadFile(pFileBuf);
         }
@@ -447,7 +447,7 @@ void __stdcall FreeKeys() {
     KeyOwner = 0;
 }
 
-uint32_t __stdcall NET_SID_CLIENT_GetProductId() {
+uint32_t __stdcall GetProductId() {
     return g_dwProductId;
 }
 
@@ -461,12 +461,12 @@ uint32_t __stdcall NET_SID_CLIENT_HashKeyClassic() {
 }
 
 // 1.14d mac: 0005b455
-char * __stdcall NET_SID_CLIENT_GetCdKeyOwner() {
+char * __stdcall GetCdKeyOwner() {
     return KeyOwner;
 }
 
 // 1.14d mac: 0005b466
-char * __fastcall NET_SID_CLIENT_GetCdKeyByType(int32_t nProductType) {
+char * __fastcall GetCdKeyByType(int32_t nProductType) {
     char* pKey = KeyExpansion;
     if (nProductType) {
       return pKey;

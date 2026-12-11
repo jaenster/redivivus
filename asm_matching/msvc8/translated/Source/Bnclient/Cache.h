@@ -51,8 +51,8 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2BnCacheEntryHeaderStrc {
 }; __pragma(pack(pop)) D2_PACKED_END
 
 struct D2BnCacheHashEntryStrc {
-    /* 0x00 */ uint32_t dwHashA; // CACHE_HashString type 1 of the key
-    /* 0x04 */ uint32_t dwHashB; // CACHE_HashString type 2 of the key
+    /* 0x00 */ uint32_t dwHashA; // Hash type 1 of the key
+    /* 0x04 */ uint32_t dwHashB; // Hash type 2 of the key
     /* 0x08 */ uint32_t dwLocale;
     /* 0x0C */ uint32_t dwBlockIndex; // index into the block table; -1 never used, -2 deleted
 };
@@ -80,27 +80,27 @@ namespace Bnclient { namespace Cache {
 // Function declarations
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Bnclient)
-void __stdcall CACHE_InitCryptTable();
+void __stdcall InitializeHashSource();
 // Closes and deletes the Fog cache file. Closes ghCacheFileHandle if open, builds cache file path to %APPDATA%\Blizzard Entertainment\Diablo II\bncache.dat, and deletes it via DeleteFileA.
-void __stdcall CACHE_DeleteFile();
+void __stdcall CacheDeleteFile();
 // Frees all Fog cache resources. Closes ghCacheFileHandle if open (setting to INVALID_HANDLE_VALUE), frees global hash table if allocated, and resets all cache state.
 // @sourcefile .\CACHE.CPP
-void __stdcall CACHE_FreeAll();
+void __stdcall FreeAll();
 // @sourcefile .\CACHE.CPP
 // EDX dwSize: callers pass the cached block's size; not read here.
-int __fastcall CACHE_FreeMem(void * pMem, uint32_t dwSize);
+int __fastcall FreeMem(void * pMem, uint32_t dwSize);
 // Opens the Fog cache file for reading/writing. Creates %APPDATA%\Blizzard Entertainment\Diablo II\bncache.dat if missing, reads hash table header, validates magic/version, allocates hash table memory. Sets ghCacheFileHandle to opened file handle or INVALID_HANDLE_VALUE on error.
 // @sourcefile .\CACHE.CPP
-int32_t __stdcall CACHE_Open();
-void __stdcall CACHE_Rebuild();
+int32_t __stdcall Open();
+void __stdcall Rebuild();
 // Reads cached data from bncache.dat using key lookup, validates CRC32, and returns decrypted data buffer
 // @sourcefile .\CACHE.CPP
-BOOL __fastcall CACHE_ReadData(char * szKey, FILETIME * pFileTimeOut, uint32_t * * ppDataBuf, LPDWORD pDataSizeOut);
-// Writes data to Fog cache file. Encrypts data using CACHE_EncryptBlock, computes CRC32, seeks to entry offset in ghCacheFileHandle, writes encrypted data. Updates hash table entry with file time, size, and offset.
+BOOL __fastcall ReadData(char * szKey, FILETIME * pFileTimeOut, uint32_t * * ppDataBuf, LPDWORD pDataSizeOut);
+// Writes data to Fog cache file. Encrypts data using sEncryptBlock, computes CRC32, seeks to entry offset in ghCacheFileHandle, writes encrypted data. Updates hash table entry with file time, size, and offset.
 // @sourcefile .\CACHE.CPP
-BOOL __fastcall CACHE_WriteData(char * szCacheKey, LPCVOID pDataToWrite, uint32_t nDataSize, FILETIME * pFileTime, uint32_t nExpiryTime, int32_t nCacheExpiry);
-void StaticInit_CriticalSection_00881894();
-void StaticFini_CriticalSection_00881894();
+BOOL __fastcall WriteData(char * szCacheKey, LPCVOID pDataToWrite, uint32_t nDataSize, FILETIME * pFileTime, uint32_t nExpiryTime, int32_t nCacheExpiry);
+void StaticInitCacheCriticalSection();
+void StaticFiniCacheCriticalSection();
 #endif // D2_MODULE_Bnclient
 // 8 internal functions (defined in .cpp)
 

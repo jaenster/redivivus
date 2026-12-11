@@ -117,8 +117,8 @@
         "CLIENTMODE_WaitForQServerConnection",
         "EndCutSceneReturnSceneState",
         "GetTickCount",
-        "NET_CLIENT_IsConnected",
-        "NET_D2GS_CLIENT_ExtractPacketSize_from0xAE",
+        "IsConnected",
+        "ExtractPacketSizeFrom0xAE",
         "NET_D2GS_CLIENT_PacketHandle_from0xAF",
         "CLIENT_ConnectionRefused"
       ],
@@ -221,7 +221,7 @@
       "namespace": "D2Client::ClientModeInGame",
       "calledFunctions": [
         "Unreferenced_0044bc10",
-        "NET_D2GS_ConnectToServer",
+        "ConnectToServer",
         "MessageGameLoop"
       ],
       "dh": "3a07f86b",
@@ -248,11 +248,11 @@
       "namespace": "D2Client::ClientModeInGame",
       "calledFunctions": [
         "NET_QServer_StartServer",
-        "QSERVER_CreateAndInit",
-        "NET_D2GS_ConnectToServer",
+        "QServerCreateAndInit",
+        "ConnectToServer",
         "MessageGameLoop",
-        "NET_HACK_SetUseQServerHack",
-        "NET_SetPlayersCount",
+        "SetUseQServerHack",
+        "SetPlayersCount",
         "QSERVER_SetGlobalInstance",
         "QSERVER_InitializeServerState",
         "GetTickCount",
@@ -278,7 +278,7 @@
         "CLIENTMODE_WaitForServerShutdown",
         "EndCutSceneReturnSceneState",
         "NET_D2GS_SERVER_HandleAnyIncomingPacket",
-        "NET_D2GS_CLIENT_ExtractPacketSize_from0xAE",
+        "ExtractPacketSizeFrom0xAE",
         "NET_D2GS_CLIENT_PacketHandle_from0xAF",
         "GetTickCount"
       ],
@@ -308,8 +308,8 @@
         "NET_QServer_ShutdownServer",
         "GetTickCount",
         "MessageGameLoop",
-        "NET_CLIENT_ShutdownConnection",
-        "NET_QServer_FreeAndSend0xB0ToEveryone",
+        "ShutdownConnection",
+        "QServerFreeAndSend0xB0ToEveryone",
         "CLIENTMODE_GetCurrentAppMode"
       ],
       "usedTypes": [

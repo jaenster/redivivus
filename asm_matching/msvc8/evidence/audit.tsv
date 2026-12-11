@@ -570,7 +570,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 004165a0	004166a6	Storm::Source::SFile::SFileSetFilePointer	Source/Storm/Source/SFile	sourcemap	88	88	0	1.000	MATCH	4 refs unverified	262	0
 004166b0	004166cd	Storm::Source::SFile::SFileSetIoErrorMode	Source/Storm/Source/SFile	sourcemap	9	9	0	1.000	MATCH	2 refs unverified	29	0
 004166d0	004166e1	Storm::Source::SFile::SFileSetLocale	Source/Storm/Source/SFile	sourcemap	6	6	0	1.000	MATCH	1 refs unverified	17	0
-004166f0	004166f7	D2MCPClient::McpConnect::SFILE_GetSearchLocale	Source/D2MCPClient/Src/McpConnect	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	7	0
+004166f0	004166f7	D2MCPClient::McpConnect::SFileGetSearchLocale	Source/D2MCPClient/Src/McpConnect	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	7	0
 00416700	0041670f	Storm::Source::SFile::SFileSetPlatform	Source/Storm/Source/SFile	sourcemap	6	6	0	1.000	MATCH	1 refs unverified	15	0
 00416710	00416746	Storm::Source::SFile::SFileUnloadFile	Source/Storm/Source/SFile	sourcemap	20	20	0	1.000	MATCH		54	0
 00416750	00416751	Fog::Src::LogManager::UnwindDestructorNoOp3	Source/Fog/Src/LogManager	sourcemap	1	1	0	1.000	MATCH		1	0
@@ -1712,7 +1712,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 0043f720	0043f72d	D2Multi::ChatDlg::CHATDLG_OnPressChatCommandsOK	Source/D2Multi/Src/ChatDlg	sourcemap	3	3	0	1.000	MATCH		13	0
 0043f730	0043f7f4	D2Multi::ChatDlg::CHATDLG_RefreshGameNameDisplay	Source/D2Multi/Src/ChatDlg	sourcemap	58	58	0	1.000	MATCH	4 refs unverified	196	0
 0043f800	0043f839	D2Multi::ChatDlg::CHATDLG_FreePlayerNameList	Source/D2Multi/Src/ChatDlg	sourcemap	16	16	0	1.000	MATCH	2 refs unverified	54	0
-0043f840	0043f846	D2MCPClient::McpConnect::NET_MCP_CLIENT_IncomingReturn_Unref_0043f840	Source/D2MCPClient/Src/McpConnect	sourcemap	2	2	0	1.000	MATCH		6	0
+0043f840	0043f846	D2MCPClient::McpConnect::IncomingReturn	Source/D2MCPClient/Src/McpConnect	sourcemap	2	2	0	1.000	MATCH		6	0
 0043f850	0043f862	D2Multi::ChatDlg::CHATDLG_CancelGameCreate	Source/D2Multi/Src/ChatDlg	sourcemap	5	5	0	1.000	MATCH		18	0
 0043f870	0043f898	D2Multi::ChatDlg::CHATDLG_ParseCommandArgument	Source/D2Multi/Src/ChatDlg	sourcemap	18	18	0	1.000	MATCH		40	0
 0043f8a0	0043f8b3	D2Multi::ChatDlg::SafeDefaultChannel	Source/D2Multi/Src/ChatDlg	sourcemap	6	6	0	1.000	MATCH		19	0
@@ -1851,10 +1851,10 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00446d90	004471a2	D2Multi::ComCallback::COMCALLBACK_CreateChannelUser	Source/D2Multi/Src/ComCallback	sourcemap	319	319	0	0.997	MATCH	1 refs unverified	1021	0
 004471b0	0044738e	D2Multi::ComCallback::COMCALLBACK_FormatChannelUserData	Source/D2Multi/Src/ComCallback	sourcemap	149	149	0	1.000	MATCH	1 refs unverified	478	0
 00447390	004473e9	D2Multi::ComCallback::COMCALLBACK_CompareAccountNames	Source/D2Multi/Src/ComCallback	exact	40	40	0	1.000	MATCH		89	0
-004473f0	004473f6	D2MCPClient::McpConnect::NET_MCP_CLIENT_IncomingReturn_Unref_004473f0	Source/D2MCPClient/Src/McpConnect	sourcemap	2	2	0	1.000	MATCH		6	0
+004473f0	004473f6	D2MCPClient::McpConnect::IncomingReturn2	Source/D2MCPClient/Src/McpConnect	sourcemap	2	2	0	1.000	MATCH		6	0
 00447400	00447556	D2Multi::ComCallback::COMCALLBACK_AddOrUpdateChannelUser	Source/D2Multi/Src/ComCallback	sourcemap	125	125	0	1.000	MATCH	8 refs unverified	339	0
 00447560	004476eb	D2Multi::ComCallback::COMCALLBACK_FormatChatMessage	Source/D2Multi/Src/ComCallback	sourcemap	151	151	0	0.993	MATCH	5 refs unverified	395	0
-004476f0	004476f6	D2MCPClient::McpConnect::NET_MCP_CLIENT_IncomingReturn_Unref_004476f0	Source/D2MCPClient/Src/McpConnect	sourcemap	2	2	0	1.000	MATCH		6	0
+004476f0	004476f6	D2MCPClient::McpConnect::IncomingReturn3	Source/D2MCPClient/Src/McpConnect	sourcemap	2	2	0	1.000	MATCH		6	0
 00447700	00447725	D2Multi::ComCallback::COMCALLBACK_HandleGameListError	Source/D2Multi/Src/ComCallback	sourcemap	12	12	0	1.000	MATCH	1 refs unverified	37	0
 00447730	00447735	D2Multi::ComCallback::COMCALLBACK_ReturnFalse	Source/D2Multi/Src/ComCallback	sourcemap	2	2	0	1.000	MATCH		5	0
 00447740	00447796	D2Multi::ComCallback::COMCALLBACK_CheckUserListFlags	Source/D2Multi/Src/ComCallback	sourcemap	38	38	0	0.974	MATCH	1 refs unverified	86	0
@@ -1906,98 +1906,98 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00449ac0	00449ac6	D2MCPClient::McpConnect::GetMCPThread	Source/D2MCPClient/Src/McpConnect	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
 00449ad0	00449b2c	D2MCPClient::McpConnect::FreeMCP	Source/D2MCPClient/Src/McpConnect	sourcemap	26	26	0	1.000	MATCH	7 refs unverified	92	0
 00449b30	00449b62	D2MCPClient::McpConnect::HasPeerName	Source/D2MCPClient/Src/McpConnect	sourcemap	20	20	0	1.000	MATCH	1 refs unverified	50	0
-00449b70	00449bb7	D2MCPClient::McpConnect::NET_MCP_CLIENT_ReadAndParsePacket	Source/D2MCPClient/Src/McpConnect	sourcemap	24	24	0	1.000	MATCH	1 refs unverified	71	0
+00449b70	00449bb7	D2MCPClient::McpConnect::ReadAndParsePacket	Source/D2MCPClient/Src/McpConnect	sourcemap	24	24	0	1.000	MATCH	1 refs unverified	71	0
 00449bc0	00449bc6	D2MCPClient::McpConnect::GetD2GSConnectIp	Source/D2MCPClient/Src/McpConnect	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
 00449bd0	00449bd7	D2MCPClient::McpConnect::GetD2GSRequestId	Source/D2MCPClient/Src/McpConnect	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	7	0
 00449be0	00449be6	D2MCPClient::McpConnect::GetD2GSGameToken	Source/D2MCPClient/Src/McpConnect	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
 00449bf0	00449bff	D2MCPClient::McpConnect::SetD2GSJoinResult	Source/D2MCPClient/Src/McpConnect	sourcemap	6	6	0	1.000	MATCH	1 refs unverified	15	0
 00449c00	00449c06	D2MCPClient::McpConnect::GetD2GSJoinResult	Source/D2MCPClient/Src/McpConnect	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
-00449c10	00449c16	D2MCPClient::McpConnect::MCPSTATE_GetConnectionEstablished	Source/D2MCPClient/Src/McpConnect	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
-00449c20	00449c2f	D2MCPClient::McpConnect::MCPSTATE_SetConnectionEstablished	Source/D2MCPClient/Src/McpConnect	sourcemap	6	6	0	1.000	MATCH	1 refs unverified	15	0
-00449c30	00449c36	D2MCPClient::McpConnect::MCPSTATE_GetCharLogonSuccess	Source/D2MCPClient/Src/McpConnect	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
-00449c40	00449c4f	D2MCPClient::McpConnect::MCPSTATE_SetCharLogonSuccess	Source/D2MCPClient/Src/McpConnect	sourcemap	6	6	0	1.000	MATCH	1 refs unverified	15	0
-00449c50	00449c56	D2MCPClient::McpConnect::MCPSTATE_GetJoinGameSuccess	Source/D2MCPClient/Src/McpConnect	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
-00449c60	00449c6f	D2MCPClient::McpConnect::MCPSTATE_SetJoinGameSuccess	Source/D2MCPClient/Src/McpConnect	sourcemap	6	6	0	1.000	MATCH	1 refs unverified	15	0
-00449c70	00449c76	D2MCPClient::McpConnect::MCPSTATE_GetCreateGameSuccess	Source/D2MCPClient/Src/McpConnect	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
-00449c80	00449c8f	D2MCPClient::McpConnect::MCPSTATE_SetCreateGameSuccess	Source/D2MCPClient/Src/McpConnect	sourcemap	6	6	0	1.000	MATCH	1 refs unverified	15	0
-00449c90	00449c9f	D2MCPClient::McpConnect::MCPSTATE_SetListGameSuccess	Source/D2MCPClient/Src/McpConnect	sourcemap	6	6	0	1.000	MATCH	1 refs unverified	15	0
-00449ca0	00449ca6	D2MCPClient::McpConnect::MCPSTATE_GetListGameSuccess	Source/D2MCPClient/Src/McpConnect	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
-00449cb0	00449cb6	D2MCPClient::McpConnect::MCPSTATE_GetCharDeleteSuccess	Source/D2MCPClient/Src/McpConnect	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
-00449cc0	00449ccf	D2MCPClient::McpConnect::MCPSTATE_SetCharDeleteSuccess	Source/D2MCPClient/Src/McpConnect	sourcemap	6	6	0	1.000	MATCH	1 refs unverified	15	0
-00449cd0	00449d0b	D2MCPClient::McpConnect::MCPCONNECT_GetGameNameAndPassword	Source/D2MCPClient/Src/McpConnect	sourcemap	22	22	0	1.000	MATCH	3 refs unverified	59	0
-00449d10	00449d4e	D2MCPClient::McpConnect::MCPCONNECT_SetGameNameAndPassword	Source/D2MCPClient/Src/McpConnect	sourcemap	23	23	0	1.000	MATCH	3 refs unverified	62	0
-00449d50	00449d56	D2MCPClient::McpConnect::MCPCONNECT_GetCharSelectBuffer	Source/D2MCPClient/Src/McpConnect	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
-00449d60	00449d75	D2MCPClient::McpConnect::MCPCONNECT_ClearCharSelectBuffer	Source/D2MCPClient/Src/McpConnect	sourcemap	6	6	0	1.000	MATCH	1 refs unverified	21	0
-00449d80	00449d86	D2MCPClient::McpConnect::MCPSTATE_GetCharUpgradeSuccess	Source/D2MCPClient/Src/McpConnect	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
-00449d90	00449d9f	D2MCPClient::McpConnect::MCPSTATE_SetCharUpgradeSuccess	Source/D2MCPClient/Src/McpConnect	sourcemap	6	6	0	1.000	MATCH	1 refs unverified	15	0
-00449da0	00449da6	D2MCPClient::McpConnect::MCPSTATE_GetCharCreateSuccess	Source/D2MCPClient/Src/McpConnect	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
-00449db0	00449dbf	D2MCPClient::McpConnect::MCPSTATE_SetCharCreateSuccess	Source/D2MCPClient/Src/McpConnect	sourcemap	6	6	0	1.000	MATCH	1 refs unverified	15	0
-00449dc0	00449dc6	D2MCPClient::McpConnect::MCPCONNECT_GetD2GSConnectReady	Source/D2MCPClient/Src/McpConnect	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
-00449dd0	00449ddf	D2MCPClient::McpConnect::MCPSTATE_SetD2GSConnectReady	Source/D2MCPClient/Src/McpConnect	sourcemap	6	6	0	1.000	MATCH	1 refs unverified	15	0
-00449de0	00449de6	D2MCPClient::McpConnect::MCPCONNECT_GetD2GSGameHash	Source/D2MCPClient/Src/McpConnect	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
-00449df0	00449e06	D2MCPClient::McpConnect::MCPCONNECT_SendCharCreate	Source/D2MCPClient/Src/McpConnect	sourcemap	9	9	0	1.000	MATCH		22	0
-00449e10	00449e1f	D2MCPClient::McpConnect::thunk_NET_MCP_CLIENT_Send_0x07_CharLogon	Source/D2MCPClient/Src/McpConnect	sourcemap	6	6	0	1.000	MATCH		15	0
-00449e20	00449e26	D2MCPClient::McpConnect::MCPSTATE_GetJoinTimestamp	Source/D2MCPClient/Src/McpConnect	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
-00449e30	00449e3f	D2MCPClient::McpConnect::MCPSTATE_SetJoinTimestamp	Source/D2MCPClient/Src/McpConnect	sourcemap	6	6	0	1.000	MATCH	1 refs unverified	15	0
-00449e40	00449e46	D2MCPClient::McpConnect::getIsMPCJoinSuccesfull	Source/D2MCPClient/Src/McpConnect	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
+00449c10	00449c16	D2MCPClient::McpConnect::MCPStateGetConnectionEstablished	Source/D2MCPClient/Src/McpConnect	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
+00449c20	00449c2f	D2MCPClient::McpConnect::MCPStateSetConnectionEstablished	Source/D2MCPClient/Src/McpConnect	sourcemap	6	6	0	1.000	MATCH	1 refs unverified	15	0
+00449c30	00449c36	D2MCPClient::McpConnect::MCPStateGetCharLogonSuccess	Source/D2MCPClient/Src/McpConnect	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
+00449c40	00449c4f	D2MCPClient::McpConnect::MCPStateSetCharLogonSuccess	Source/D2MCPClient/Src/McpConnect	sourcemap	6	6	0	1.000	MATCH	1 refs unverified	15	0
+00449c50	00449c56	D2MCPClient::McpConnect::MCPStateGetJoinGameSuccess	Source/D2MCPClient/Src/McpConnect	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
+00449c60	00449c6f	D2MCPClient::McpConnect::MCPStateSetJoinGameSuccess	Source/D2MCPClient/Src/McpConnect	sourcemap	6	6	0	1.000	MATCH	1 refs unverified	15	0
+00449c70	00449c76	D2MCPClient::McpConnect::MCPStateGetCreateGameSuccess	Source/D2MCPClient/Src/McpConnect	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
+00449c80	00449c8f	D2MCPClient::McpConnect::MCPStateSetCreateGameSuccess	Source/D2MCPClient/Src/McpConnect	sourcemap	6	6	0	1.000	MATCH	1 refs unverified	15	0
+00449c90	00449c9f	D2MCPClient::McpConnect::MCPStateSetListGameSuccess	Source/D2MCPClient/Src/McpConnect	sourcemap	6	6	0	1.000	MATCH	1 refs unverified	15	0
+00449ca0	00449ca6	D2MCPClient::McpConnect::MCPStateGetListGameSuccess	Source/D2MCPClient/Src/McpConnect	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
+00449cb0	00449cb6	D2MCPClient::McpConnect::MCPStateGetCharDeleteSuccess	Source/D2MCPClient/Src/McpConnect	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
+00449cc0	00449ccf	D2MCPClient::McpConnect::MCPStateSetCharDeleteSuccess	Source/D2MCPClient/Src/McpConnect	sourcemap	6	6	0	1.000	MATCH	1 refs unverified	15	0
+00449cd0	00449d0b	D2MCPClient::McpConnect::GetGameNameAndPassword	Source/D2MCPClient/Src/McpConnect	sourcemap	22	22	0	1.000	MATCH	3 refs unverified	59	0
+00449d10	00449d4e	D2MCPClient::McpConnect::SetGameNameAndPassword	Source/D2MCPClient/Src/McpConnect	sourcemap	23	23	0	1.000	MATCH	3 refs unverified	62	0
+00449d50	00449d56	D2MCPClient::McpConnect::GetCharSelectBuffer	Source/D2MCPClient/Src/McpConnect	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
+00449d60	00449d75	D2MCPClient::McpConnect::ClearCharSelectBuffer	Source/D2MCPClient/Src/McpConnect	sourcemap	6	6	0	1.000	MATCH	1 refs unverified	21	0
+00449d80	00449d86	D2MCPClient::McpConnect::MCPStateGetCharUpgradeSuccess	Source/D2MCPClient/Src/McpConnect	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
+00449d90	00449d9f	D2MCPClient::McpConnect::MCPStateSetCharUpgradeSuccess	Source/D2MCPClient/Src/McpConnect	sourcemap	6	6	0	1.000	MATCH	1 refs unverified	15	0
+00449da0	00449da6	D2MCPClient::McpConnect::MCPStateGetCharCreateSuccess	Source/D2MCPClient/Src/McpConnect	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
+00449db0	00449dbf	D2MCPClient::McpConnect::MCPStateSetCharCreateSuccess	Source/D2MCPClient/Src/McpConnect	sourcemap	6	6	0	1.000	MATCH	1 refs unverified	15	0
+00449dc0	00449dc6	D2MCPClient::McpConnect::GetD2GSConnectReady	Source/D2MCPClient/Src/McpConnect	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
+00449dd0	00449ddf	D2MCPClient::McpConnect::MCPStateSetD2GSConnectReady	Source/D2MCPClient/Src/McpConnect	sourcemap	6	6	0	1.000	MATCH	1 refs unverified	15	0
+00449de0	00449de6	D2MCPClient::McpConnect::GetD2GSGameHash	Source/D2MCPClient/Src/McpConnect	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
+00449df0	00449e06	D2MCPClient::McpConnect::SendCharCreate	Source/D2MCPClient/Src/McpConnect	sourcemap	9	9	0	1.000	MATCH		22	0
+00449e10	00449e1f	D2MCPClient::McpConnect::SendCharLogonThunk	Source/D2MCPClient/Src/McpConnect	sourcemap	6	6	0	1.000	MATCH		15	0
+00449e20	00449e26	D2MCPClient::McpConnect::MCPStateGetJoinTimestamp	Source/D2MCPClient/Src/McpConnect	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
+00449e30	00449e3f	D2MCPClient::McpConnect::MCPStateSetJoinTimestamp	Source/D2MCPClient/Src/McpConnect	sourcemap	6	6	0	1.000	MATCH	1 refs unverified	15	0
+00449e40	00449e46	D2MCPClient::McpConnect::GetIsMPCJoinSuccesfull	Source/D2MCPClient/Src/McpConnect	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
 00449e50	00449e5f	D2MCPClient::McpConnect::SetIsMPCJoinSuccesfull	Source/D2MCPClient/Src/McpConnect	sourcemap	6	6	0	1.000	MATCH	1 refs unverified	15	0
-00449e60	00449e66	D2MCPClient::McpConnect::MCPCONNECT_GetCharListPacket	Source/D2MCPClient/Src/McpConnect	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
+00449e60	00449e66	D2MCPClient::McpConnect::GetCharListPacket	Source/D2MCPClient/Src/McpConnect	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
 00449e70	00449fad	D2MCPClient::McpConnect::CopyCharListToGlobal	Source/D2MCPClient/Src/McpConnect	sourcemap	96	96	0	0.990	MATCH	7 refs unverified	314	0
 00449fb0	0044a069	D2MCPClient::McpConnect::McpConnectionLoop	Source/D2MCPClient/Src/McpConnect	sourcemap	58	58	0	1.000	MATCH	6 refs unverified	185	0
 0044a070	0044a12e	D2MCPClient::McpConnect::ThreadHandler	Source/D2MCPClient/Src/McpConnect	sourcemap	62	62	0	0.984	MATCH	9 refs unverified	190	0
-0044a130	0044a16f	D2MCPClient::McpConnect::MCPCONNECT_CreateThread	Source/D2MCPClient/Src/McpConnect	sourcemap	23	23	0	1.000	MATCH	3 refs unverified	63	0
-0044a170	0044a1cd	D2MCPClient::McpConnect::STRING_GetStringLength	Source/D2MCPClient/Src/ToMCP	sourcemap	37	37	0	0.973	MATCH	1 refs unverified	93	0
-0044a1d0	0044a2da	D2MCPClient::McpConnect::NET_MCP_CLIENT_Send_0x01_StartUp	Source/D2MCPClient/Src/ToMCP	sourcemap	70	70	0	0.986	MATCH	2 refs unverified	266	0
-0044a2e0	0044a376	D2MCPClient::McpConnect::NET_MCP_CLIENT_Send_0x02_CharCreate	Source/D2MCPClient/Src/ToMCP	sourcemap	44	44	0	0.977	MATCH	2 refs unverified	150	0
-0044a380	0044a3fd	D2MCPClient::McpConnect::NET_MCP_CLIENT_Send_0x07_CharLogon	Source/D2MCPClient/Src/ToMCP	sourcemap	38	38	0	0.974	MATCH	2 refs unverified	125	0
-0044a400	0044a4e0	D2MCPClient::McpConnect::NET_MCP_CLIENT_Send_0x03_CreateGame	Source/D2MCPClient/Src/ToMCP	sourcemap	60	60	0	0.983	MATCH	4 refs unverified	224	0
-0044a4e0	0044a583	D2MCPClient::McpConnect::NET_MCP_CLIENT_Send_0x04_JoinGame	Source/D2MCPClient/Src/ToMCP	sourcemap	47	47	0	0.979	MATCH	3 refs unverified	163	0
-0044a590	0044a601	D2MCPClient::McpConnect::NET_MCP_CLIENT_Send_0x05_GameList	Source/D2MCPClient/Src/ToMCP	sourcemap	33	33	0	1.000	MATCH	2 refs unverified	113	0
-0044a610	0044a678	D2MCPClient::McpConnect::NET_MCP_CLIENT_Send_0x06_GameInfo	Source/D2MCPClient/Src/ToMCP	sourcemap	31	31	0	1.000	MATCH	2 refs unverified	104	0
-0044a680	0044a70e	D2MCPClient::McpConnect::NET_MCP_CLIENT_Send_0x08	Source/D2MCPClient/Src/ToMCP	sourcemap	41	41	0	0.976	MATCH	3 refs unverified	142	0
-0044a710	0044a79e	D2MCPClient::McpConnect::NET_MCP_CLIENT_Send_0x09	Source/D2MCPClient/Src/ToMCP	sourcemap	41	41	0	0.976	MATCH	3 refs unverified	142	0
-0044a7a0	0044a806	D2MCPClient::McpConnect::NET_MCP_CLIENT_Send_0x0A_CharDelete	Source/D2MCPClient/Src/ToMCP	sourcemap	32	32	0	1.000	MATCH	2 refs unverified	102	0
-0044a810	0044a863	D2MCPClient::McpConnect::NET_MCP_CLIENT_Send_0x18_CharUpgrade	Source/D2MCPClient/Src/ToMCP	sourcemap	27	27	0	1.000	MATCH	1 refs unverified	83	0
-0044a870	0044a900	D2MCPClient::McpConnect::NET_MCP_CLIENT_Send_0x0B	Source/D2MCPClient/Src/ToMCP	sourcemap	44	44	0	0.977	MATCH	2 refs unverified	144	0
-0044a900	0044a97d	D2MCPClient::McpConnect::NET_MCP_CLIENT_Send_0x0C	Source/D2MCPClient/Src/ToMCP	sourcemap	38	38	0	0.974	MATCH	2 refs unverified	125	0
-0044a980	0044a9a5	D2MCPClient::McpConnect::NET_MCP_CLIENT_Send_0x0D	Source/D2MCPClient/Src/ToMCP	sourcemap	15	15	0	1.000	MATCH	1 refs unverified	37	0
-0044a9b0	0044a9d5	D2MCPClient::McpConnect::NET_MCP_CLIENT_Send_0x0F	Source/D2MCPClient/Src/ToMCP	sourcemap	15	15	0	1.000	MATCH	1 refs unverified	37	0
-0044a9e0	0044aa05	D2MCPClient::McpConnect::NET_MCP_CLIENT_Send_0x10	Source/D2MCPClient/Src/ToMCP	sourcemap	15	15	0	1.000	MATCH	1 refs unverified	37	0
-0044aa10	0044aa45	D2MCPClient::McpConnect::NET_MCP_CLIENT_Send_0x11_RequestLadderData	Source/D2MCPClient/Src/ToMCP	sourcemap	23	23	0	1.000	MATCH	1 refs unverified	53	0
-0044aa50	0044aa75	D2MCPClient::McpConnect::NET_MCP_CLIENT_Send_0x12_MOTD	Source/D2MCPClient/Src/ToMCP	sourcemap	15	15	0	1.000	MATCH	1 refs unverified	37	0
-0044aa80	0044aaa5	D2MCPClient::McpConnect::NET_MCP_CLIENT_Send_0x13_CancelGameCreate	Source/D2MCPClient/Src/ToMCP	sourcemap	15	15	0	1.000	MATCH	1 refs unverified	37	0
-0044aab0	0044aade	D2MCPClient::McpConnect::NET_MCP_CLIENT_Send_0x19_CharList2	Source/D2MCPClient/Src/ToMCP	sourcemap	16	16	0	1.000	MATCH	1 refs unverified	46	0
-0044aae0	0044ab70	D2MCPClient::McpConnect::NET_MCP_CLIENT_Send_0x16_CharRank	Source/D2MCPClient/Src/ToMCP	sourcemap	42	42	0	0.976	MATCH	2 refs unverified	144	0
-0044ab70	0044ab76	D2MCPClient::McpConnect::NET_MCP_CLIENT_IncomingReturn	Source/D2MCPClient/Src/ToMCP	sourcemap	2	2	0	1.000	MATCH		6	0
-0044ab80	0044ab9c	D2MCPClient::McpConnect::MCP_INCOMING_SetD2GSJoinResultAndSignal	Source/D2MCPClient/Src/ToMCP	sourcemap	8	8	0	1.000	MATCH	1 refs unverified	28	0
-0044aba0	0044abb6	D2MCPClient::McpConnect::NET_MCP_CLIENT_Incoming0x02	Source/D2MCPClient/Src/ToMCP	sourcemap	7	7	0	1.000	MATCH		22	0
-0044abc0	0044abd6	D2MCPClient::McpConnect::NET_MCP_CLIENT_Incoming0x07	Source/D2MCPClient/Src/ToMCP	sourcemap	7	7	0	1.000	MATCH		22	0
-0044abe0	0044ac15	D2MCPClient::McpConnect::NET_MCP_CLIENT_Incoming0x03	Source/D2MCPClient/Src/ToMCP	sourcemap	14	14	0	1.000	MATCH	4 refs unverified	53	0
-0044ac20	0044ac93	D2MCPClient::McpConnect::NET_MCP_CLIENT_Incoming0x04	Source/D2MCPClient/Src/ToMCP	sourcemap	42	42	0	1.000	MATCH	5 refs unverified	115	0
-0044aca0	0044ade8	D2MCPClient::McpConnect::NET_MCP_CLIENT_Incoming0x06	Source/D2MCPClient/Src/ToMCP	sourcemap	111	111	0	1.000	MATCH	11 refs unverified	328	0
-0044adf0	0044ae08	D2MCPClient::McpConnect::NET_MCP_CLIENT_Incoming0x08	Source/D2MCPClient/Src/ToMCP	sourcemap	8	8	0	1.000	MATCH	1 refs unverified	24	0
-0044ae10	0044ae28	D2MCPClient::McpConnect::NET_MCP_CLIENT_Incoming0x09	Source/D2MCPClient/Src/ToMCP	sourcemap	8	8	0	1.000	MATCH	1 refs unverified	24	0
-0044ae30	0044ae53	D2MCPClient::McpConnect::NET_MCP_CLIENT_Incoming0x0A	Source/D2MCPClient/Src/ToMCP	sourcemap	10	10	0	1.000	MATCH	1 refs unverified	35	0
-0044ae60	0044ae76	D2MCPClient::McpConnect::NET_MCP_CLIENT_Incoming0x18	Source/D2MCPClient/Src/ToMCP	sourcemap	7	7	0	1.000	MATCH		22	0
-0044ae80	0044ae96	D2MCPClient::McpConnect::NET_MCP_CLIENT_Incoming0x0B	Source/D2MCPClient/Src/ToMCP	sourcemap	7	7	0	1.000	MATCH		22	0
-0044aea0	0044aeb6	D2MCPClient::McpConnect::NET_MCP_CLIENT_Incoming0x0C	Source/D2MCPClient/Src/ToMCP	sourcemap	7	7	0	1.000	MATCH		22	0
-0044aec0	0044aeef	D2MCPClient::McpConnect::NET_MCP_CLIENT_Incoming0x0E	Source/D2MCPClient/Src/ToMCP	sourcemap	18	18	0	1.000	MATCH		47	0
-0044aef0	0044af06	D2MCPClient::McpConnect::NET_MCP_CLIENT_Incoming0x0D	Source/D2MCPClient/Src/ToMCP	sourcemap	7	7	0	1.000	MATCH		22	0
-0044af10	0044af26	D2MCPClient::McpConnect::NET_MCP_CLIENT_Incoming0x0F	Source/D2MCPClient/Src/ToMCP	sourcemap	7	7	0	1.000	MATCH		22	0
-0044af30	0044afbb	D2MCPClient::McpConnect::NET_MCP_CLIENT_Incoming0x10	Source/D2MCPClient/Src/ToMCP	sourcemap	57	57	0	1.000	MATCH	3 refs unverified	139	0
-0044afc0	0044b113	D2MCPClient::McpConnect::NET_MCP_CLIENT_Incoming0x11	Source/D2MCPClient/Src/ToMCP	sourcemap	125	125	0	1.000	MATCH	17 refs unverified	339	0
-0044b120	0044b146	D2MCPClient::McpConnect::NET_MCP_CLIENT_Incoming0x12	Source/D2MCPClient/Src/ToMCP	sourcemap	16	16	0	1.000	MATCH	1 refs unverified	38	0
-0044b150	0044b166	D2MCPClient::McpConnect::NET_MCP_CLIENT_Incoming0x14	Source/D2MCPClient/Src/ToMCP	sourcemap	7	7	0	1.000	MATCH		22	0
-0044b170	0044b17d	D2MCPClient::McpConnect::NET_MCP_CLIENT_Incoming0x17	Source/D2MCPClient/Src/ToMCP	sourcemap	5	5	0	1.000	MATCH		13	0
-0044b180	0044b18d	D2MCPClient::McpConnect::NET_MCP_CLIENT_Incoming0x19	Source/D2MCPClient/Src/ToMCP	sourcemap	5	5	0	1.000	MATCH		13	0
+0044a130	0044a16f	D2MCPClient::McpConnect::MCPConnectCreateThread	Source/D2MCPClient/Src/McpConnect	sourcemap	23	23	0	1.000	MATCH	3 refs unverified	63	0
+0044a170	0044a1cd	D2MCPClient::McpConnect::sStringGetStringLength	Source/D2MCPClient/Src/ToMCP	sourcemap	37	37	0	0.973	MATCH	1 refs unverified	93	0
+0044a1d0	0044a2da	D2MCPClient::McpConnect::SendStartUp	Source/D2MCPClient/Src/ToMCP	sourcemap	70	70	0	0.986	MATCH	2 refs unverified	266	0
+0044a2e0	0044a376	D2MCPClient::McpConnect::SendCharCreate2	Source/D2MCPClient/Src/ToMCP	sourcemap	44	44	0	0.977	MATCH	2 refs unverified	150	0
+0044a380	0044a3fd	D2MCPClient::McpConnect::SendCharLogon	Source/D2MCPClient/Src/ToMCP	sourcemap	38	38	0	0.974	MATCH	2 refs unverified	125	0
+0044a400	0044a4e0	D2MCPClient::McpConnect::SendCreateGame	Source/D2MCPClient/Src/ToMCP	sourcemap	60	60	0	0.983	MATCH	4 refs unverified	224	0
+0044a4e0	0044a583	D2MCPClient::McpConnect::SendJoinGame	Source/D2MCPClient/Src/ToMCP	sourcemap	47	47	0	0.979	MATCH	3 refs unverified	163	0
+0044a590	0044a601	D2MCPClient::McpConnect::SendGameList	Source/D2MCPClient/Src/ToMCP	sourcemap	33	33	0	1.000	MATCH	2 refs unverified	113	0
+0044a610	0044a678	D2MCPClient::McpConnect::SendGameInfo	Source/D2MCPClient/Src/ToMCP	sourcemap	31	31	0	1.000	MATCH	2 refs unverified	104	0
+0044a680	0044a70e	D2MCPClient::McpConnect::SendUnknown1	Source/D2MCPClient/Src/ToMCP	sourcemap	41	41	0	0.976	MATCH	3 refs unverified	142	0
+0044a710	0044a79e	D2MCPClient::McpConnect::SendUnknown2	Source/D2MCPClient/Src/ToMCP	sourcemap	41	41	0	0.976	MATCH	3 refs unverified	142	0
+0044a7a0	0044a806	D2MCPClient::McpConnect::SendCharDelete	Source/D2MCPClient/Src/ToMCP	sourcemap	32	32	0	1.000	MATCH	2 refs unverified	102	0
+0044a810	0044a863	D2MCPClient::McpConnect::SendCharUpgrade	Source/D2MCPClient/Src/ToMCP	sourcemap	27	27	0	1.000	MATCH	1 refs unverified	83	0
+0044a870	0044a900	D2MCPClient::McpConnect::SendUnknown3	Source/D2MCPClient/Src/ToMCP	sourcemap	44	44	0	0.977	MATCH	2 refs unverified	144	0
+0044a900	0044a97d	D2MCPClient::McpConnect::SendUnknown4	Source/D2MCPClient/Src/ToMCP	sourcemap	38	38	0	0.974	MATCH	2 refs unverified	125	0
+0044a980	0044a9a5	D2MCPClient::McpConnect::SendUnknown5	Source/D2MCPClient/Src/ToMCP	sourcemap	15	15	0	1.000	MATCH	1 refs unverified	37	0
+0044a9b0	0044a9d5	D2MCPClient::McpConnect::SendUnknown6	Source/D2MCPClient/Src/ToMCP	sourcemap	15	15	0	1.000	MATCH	1 refs unverified	37	0
+0044a9e0	0044aa05	D2MCPClient::McpConnect::SendUnknown7	Source/D2MCPClient/Src/ToMCP	sourcemap	15	15	0	1.000	MATCH	1 refs unverified	37	0
+0044aa10	0044aa45	D2MCPClient::McpConnect::SendRequestLadderData	Source/D2MCPClient/Src/ToMCP	sourcemap	23	23	0	1.000	MATCH	1 refs unverified	53	0
+0044aa50	0044aa75	D2MCPClient::McpConnect::SendMotd	Source/D2MCPClient/Src/ToMCP	sourcemap	15	15	0	1.000	MATCH	1 refs unverified	37	0
+0044aa80	0044aaa5	D2MCPClient::McpConnect::SendCancelGameCreate	Source/D2MCPClient/Src/ToMCP	sourcemap	15	15	0	1.000	MATCH	1 refs unverified	37	0
+0044aab0	0044aade	D2MCPClient::McpConnect::SendCharList2	Source/D2MCPClient/Src/ToMCP	sourcemap	16	16	0	1.000	MATCH	1 refs unverified	46	0
+0044aae0	0044ab70	D2MCPClient::McpConnect::SendCharRank	Source/D2MCPClient/Src/ToMCP	sourcemap	42	42	0	0.976	MATCH	2 refs unverified	144	0
+0044ab70	0044ab76	D2MCPClient::McpConnect::IncomingReturn4	Source/D2MCPClient/Src/ToMCP	sourcemap	2	2	0	1.000	MATCH		6	0
+0044ab80	0044ab9c	D2MCPClient::McpConnect::IncomingSetD2GSJoinResultAndSignal	Source/D2MCPClient/Src/ToMCP	sourcemap	8	8	0	1.000	MATCH	1 refs unverified	28	0
+0044aba0	0044abb6	D2MCPClient::McpConnect::ReceiveCharCreate	Source/D2MCPClient/Src/ToMCP	sourcemap	7	7	0	1.000	MATCH		22	0
+0044abc0	0044abd6	D2MCPClient::McpConnect::ReceiveCharLogon	Source/D2MCPClient/Src/ToMCP	sourcemap	7	7	0	1.000	MATCH		22	0
+0044abe0	0044ac15	D2MCPClient::McpConnect::ReceiveCreateGame	Source/D2MCPClient/Src/ToMCP	sourcemap	14	14	0	1.000	MATCH	4 refs unverified	53	0
+0044ac20	0044ac93	D2MCPClient::McpConnect::ReceiveJoinGame	Source/D2MCPClient/Src/ToMCP	sourcemap	42	42	0	1.000	MATCH	5 refs unverified	115	0
+0044aca0	0044ade8	D2MCPClient::McpConnect::ReceiveGameInfo	Source/D2MCPClient/Src/ToMCP	sourcemap	111	111	0	1.000	MATCH	11 refs unverified	328	0
+0044adf0	0044ae08	D2MCPClient::McpConnect::ReceiveUnknown1	Source/D2MCPClient/Src/ToMCP	sourcemap	8	8	0	1.000	MATCH	1 refs unverified	24	0
+0044ae10	0044ae28	D2MCPClient::McpConnect::ReceiveUnknown2	Source/D2MCPClient/Src/ToMCP	sourcemap	8	8	0	1.000	MATCH	1 refs unverified	24	0
+0044ae30	0044ae53	D2MCPClient::McpConnect::ReceiveCharDelete	Source/D2MCPClient/Src/ToMCP	sourcemap	10	10	0	1.000	MATCH	1 refs unverified	35	0
+0044ae60	0044ae76	D2MCPClient::McpConnect::ReceiveCharUpgrade	Source/D2MCPClient/Src/ToMCP	sourcemap	7	7	0	1.000	MATCH		22	0
+0044ae80	0044ae96	D2MCPClient::McpConnect::ReceiveUnknown3	Source/D2MCPClient/Src/ToMCP	sourcemap	7	7	0	1.000	MATCH		22	0
+0044aea0	0044aeb6	D2MCPClient::McpConnect::ReceiveUnknown4	Source/D2MCPClient/Src/ToMCP	sourcemap	7	7	0	1.000	MATCH		22	0
+0044aec0	0044aeef	D2MCPClient::McpConnect::ReceiveGameNameAndPassword	Source/D2MCPClient/Src/ToMCP	sourcemap	18	18	0	1.000	MATCH		47	0
+0044aef0	0044af06	D2MCPClient::McpConnect::ReceiveUnknown5	Source/D2MCPClient/Src/ToMCP	sourcemap	7	7	0	1.000	MATCH		22	0
+0044af10	0044af26	D2MCPClient::McpConnect::ReceiveUnknown6	Source/D2MCPClient/Src/ToMCP	sourcemap	7	7	0	1.000	MATCH		22	0
+0044af30	0044afbb	D2MCPClient::McpConnect::ReceiveGameServerAddress	Source/D2MCPClient/Src/ToMCP	sourcemap	57	57	0	1.000	MATCH	3 refs unverified	139	0
+0044afc0	0044b113	D2MCPClient::McpConnect::ReceiveLadderData	Source/D2MCPClient/Src/ToMCP	sourcemap	125	125	0	1.000	MATCH	17 refs unverified	339	0
+0044b120	0044b146	D2MCPClient::McpConnect::ReceiveMotd	Source/D2MCPClient/Src/ToMCP	sourcemap	16	16	0	1.000	MATCH	1 refs unverified	38	0
+0044b150	0044b166	D2MCPClient::McpConnect::ReceiveCreateQueue	Source/D2MCPClient/Src/ToMCP	sourcemap	7	7	0	1.000	MATCH		22	0
+0044b170	0044b17d	D2MCPClient::McpConnect::ReceiveCharList	Source/D2MCPClient/Src/ToMCP	sourcemap	5	5	0	1.000	MATCH		13	0
+0044b180	0044b18d	D2MCPClient::McpConnect::ReceiveCharList2	Source/D2MCPClient/Src/ToMCP	sourcemap	5	5	0	1.000	MATCH		13	0
 0044b190	0044b1b7	D2MCPClient::McpConnect::HandleIncomingPacket	Source/D2MCPClient/Src/ToMCP	sourcemap	20	20	0	1.000	MATCH	1 refs unverified	39	0
-0044b1c0	0044b1ed	D2MCPClient::McpConnect::MCPCONNECT_SocketCallback_Dispatch	Source/D2MCPClient/Src/ToMCP	sourcemap	20	20	0	1.000	MATCH	1 refs unverified	45	0
+0044b1c0	0044b1ed	D2MCPClient::McpConnect::SocketCallbackDispatch	Source/D2MCPClient/Src/ToMCP	sourcemap	20	20	0	1.000	MATCH	1 refs unverified	45	0
 0044b1f0	0044b1f7	D2Client::McpConnect::MCPCONNECT_SetMCPCallback1	Source/D2Client/McpConnect	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	7	0
 0044b200	0044b207	D2Client::McpConnect::MCPCONNECT_SetMCPCallback2	Source/D2Client/McpConnect	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	7	0
-0044b210	0044b21d	D2MCPClient::McpConnect::MCPCONNECT_SetGameListCallbacks	Source/D2MCPClient/Src/ToMCP	sourcemap	3	3	0	1.000	MATCH	2 refs unverified	13	0
-0044b220	0044b227	D2MCPClient::McpConnect::MCPCONNECT_SetMessageCallback	Source/D2MCPClient/Src/ToMCP	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	7	0
-0044b230	0044b2c8	D2MCPClient::McpConnect::MCPCONNECT_SanitizeWideString	Source/D2MCPClient/Src/ToMCP	sourcemap	54	54	0	0.981	MATCH	2 refs unverified	152	0
-0044b2d0	0044b3fc	D2MCPClient::McpConnect::NET_MCP_CLIENT_Incoming0x05	Source/D2MCPClient/Src/ToMCP	sourcemap	94	94	0	1.000	MATCH	8 refs unverified	297	0
+0044b210	0044b21d	D2MCPClient::McpConnect::SetGameListCallbacks	Source/D2MCPClient/Src/ToMCP	sourcemap	3	3	0	1.000	MATCH	2 refs unverified	13	0
+0044b220	0044b227	D2MCPClient::McpConnect::SetMessageCallback	Source/D2MCPClient/Src/ToMCP	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	7	0
+0044b230	0044b2c8	D2MCPClient::McpConnect::SanitizeWideString	Source/D2MCPClient/Src/ToMCP	sourcemap	54	54	0	0.981	MATCH	2 refs unverified	152	0
+0044b2d0	0044b3fc	D2MCPClient::McpConnect::ReceiveGameList	Source/D2MCPClient/Src/ToMCP	sourcemap	94	94	0	1.000	MATCH	8 refs unverified	297	0
 0044b400	0044b41a	D2Client::ClientModeInGame::AppModeClientInit	Source/D2Client/ClientModeInGame	sourcemap	8	8	0	1.000	MATCH	2 refs unverified	26	0
 0044b420	0044b42a	D2Client::ClientModeInGame::AppModeClientShutdown	Source/D2Client/ClientModeInGame	sourcemap	2	2	0	1.000	MATCH		10	0
 0044b430	0044b43d	D2Client::ClientModeInGame::fAPPMODE_client_ReturnAppMode_Caller	Source/D2Client/ClientModeInGame	sourcemap	5	5	0	1.000	MATCH	1 refs unverified	13	0
@@ -6650,8 +6650,8 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00515d60	00515d70	D2Sound::Src::D2SoundSmp::GetEffectiveVolume	Source/D2Sound/Src/D2SoundSmp	sourcemap	5	5	0	1.000	MATCH	1 refs unverified	16	0
 00515d70	00515e32	D2Sound::Src::D2SoundSmp::OpenAndStreamFile	Source/D2Sound/Src/D2SoundSmp	sourcemap	62	62	0	0.984	MATCH	4 refs unverified	194	0
 00515e40	00515eb1	D2Sound::Src::D2SoundSmp::CancelStream	Source/D2Sound/Src/D2SoundSmp	sourcemap	35	35	0	0.971	MATCH	3 refs unverified	113	0
-00515ec0	00515ec1	Bnclient::Debug::DEBUG_Trace_Unref_00515ec0	Source/Bnclient/Debug	sourcemap	1	1	0	1.000	MATCH		1	0
-00515ed0	00515ed1	Bnclient::Debug::DEBUG_Trace_Unref_00515ed0	Source/Bnclient/Debug	sourcemap	1	1	0	1.000	MATCH		1	0
+00515ec0	00515ec1	Bnclient::Debug::BnclientDebugTrace	Source/Bnclient/Debug	sourcemap	1	1	0	1.000	MATCH		1	0
+00515ed0	00515ed1	Bnclient::Debug::BnclientDebugTrace2	Source/Bnclient/Debug	sourcemap	1	1	0	1.000	MATCH		1	0
 00515ee0	00515f42	D2Sound::Src::D2SoundSmp::Stop	Source/D2Sound/Src/D2SoundSmp	sourcemap	31	31	0	0.968	MATCH	3 refs unverified	98	0
 00515f50	00515fcd	D2Sound::Src::D2SoundSmp::FreeSoundBuffer	Source/D2Sound/Src/D2SoundSmp	sourcemap	48	48	0	0.979	MATCH	2 refs unverified	125	0
 00515fd0	0051606f	D2Sound::Src::D2SoundSmp::CheckBufferLost	Source/D2Sound/Src/D2SoundSmp	sourcemap	59	59	0	0.983	MATCH	4 refs unverified	159	0
@@ -6734,313 +6734,313 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00518580	005186c6	Bnclient::BNGatewayAccess::PickClosestZone	Source/Bnclient/BNetGW	sourcemap	123	123	0	1.000	MATCH		326	0
 005186d0	00518850	Bnclient::BNGatewayAccess::Load	Source/Bnclient/BNetGW	sourcemap	126	126	0	0.992	MATCH	1 refs unverified	384	0
 00518850	00518b59	Bnclient::BNGatewayAccess::UpdateGatewaysFromIni	Source/Bnclient/BNetGW	sourcemap	272	272	0	0.996	MATCH	2 refs unverified	774	0
-00518b60	00518b79	Bnclient::BNCLIENT_InitFilestream	Source/Bnclient/BNetGW	sourcemap	13	13	0	1.000	MATCH		25	0
+00518b60	00518b79	Bnclient::InitFilestream	Source/Bnclient/BNetGW	sourcemap	13	13	0	1.000	MATCH		25	0
 00518b80	00518b89	Storm::Source::SSignature::FreeBigNum2	Source/Storm/Source/SSignature	sourcemap	4	4	0	1.000	MATCH		9	0
 00518b90	00518b93	D2Game::Monster::AI::ReturnFirstArgument_Unref_00518b90	Source/D2Game/Monster/Ai/AiThink	sourcemap	2	2	0	1.000	MATCH		3	0
-00518ba0	00518bb6	Bnclient::Debug::DEBUG_LogFormattedMessage	Source/Bnclient/Debug	sourcemap	10	10	0	1.000	MATCH		22	0
-00518bc0	00518bc7	Bnclient::Debug::DEBUG_SetLoggingFlag	Source/Bnclient/Debug	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	7	0
-00518bd0	00518bfa	Bnclient::BNCLIENT_DestroyCompressor	Source/Bnclient/BNetGW	sourcemap	18	18	0	1.000	MATCH		42	0
-00518c00	00518c0b	Bnclient::BNCLIENT_GetCallbacks	Source/Bnclient/BNetGW	sourcemap	3	3	0	1.000	MATCH	1 refs unverified	11	0
-00518c10	00518c16	Bnclient::BNCLIENT_GetCallbackTable	Source/Bnclient/BNetGW	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
-00518c20	00518c25	Bnclient::thunk_BNMESSQUEUE_Shutdown	Source/Bnclient/BnMessQueue	sourcemap	1	1	0	1.000	MATCH		5	0
-00518c30	00518c67	Bnclient::BNCLIENT_GetBnetLogFilestream	Source/Bnclient/BNetGW	sourcemap	13	13	0	0.923	MATCH	5 refs unverified	55	0
-00518c70	00518d3f	Bnclient::Bnet::BNET_LogIndent	Source/Bnclient/Bnet	sourcemap	61	61	0	1.000	MATCH	11 refs unverified	207	0
-00518d40	00518dde	Bnclient::Bnet::BnetLog_WriteLine	Source/Bnclient/Bnet	sourcemap	43	43	0	1.000	MATCH	7 refs unverified	158	0
-00518de0	00518e53	Bnclient::Cache::CACHE_ComputeCRC32	Source/Bnclient/Cache	sourcemap	42	42	0	0.976	MATCH	2 refs unverified	112	0
-00518e60	00518eb7	Bnclient::Cache::CACHE_DecryptBlock	Source/Bnclient/Cache	sourcemap	33	33	0	1.000	MATCH	1 refs unverified	87	0
-00518ec0	00518f2c	Bnclient::Cache::CACHE_EncryptBlock	Source/Bnclient/Cache	sourcemap	41	41	0	1.000	MATCH	1 refs unverified	108	0
-00518f30	00518f94	Bnclient::Cache::CACHE_GetFileTime	Source/Bnclient/Cache	sourcemap	30	30	0	1.000	MATCH	8 refs unverified	100	0
-00518fa0	00518ffb	Bnclient::Cache::CACHE_HashString	Source/Bnclient/Cache	sourcemap	38	38	0	1.000	MATCH	1 refs unverified	91	0
-00519000	0051910c	Bnclient::Cache::CACHE_InitCryptTable	Source/Bnclient/Cache	sourcemap	97	97	0	1.000	MATCH	1 refs unverified	268	0
-00519110	005191c4	Bnclient::Cache::CACHE_FindHashEntry	Source/Bnclient/Cache	sourcemap	71	71	0	1.000	MATCH	2 refs unverified	177	0
-005191d0	00519220	Bnclient::Cache::CACHE_RemoveEntry	Source/Bnclient/Cache	sourcemap	27	27	0	1.000	MATCH	3 refs unverified	80	0
-00519220	00519295	Bnclient::Cache::CACHE_BuildFilePath	Source/Bnclient/Cache	sourcemap	38	38	0	0.974	MATCH	1 refs unverified	117	0
-005192a0	005192f9	Bnclient::Cache::CACHE_DeleteFile	Source/Bnclient/Cache	sourcemap	26	26	0	1.000	MATCH	3 refs unverified	89	0
-00519300	005193bc	Bnclient::Cache::CACHE_FreeAll	Source/Bnclient/Cache	sourcemap	51	51	0	1.000	MATCH	13 refs unverified	188	0
-005193c0	005193df	Bnclient::Cache::CACHE_FreeMem	Source/Bnclient/Cache	sourcemap	11	11	0	1.000	MATCH		31	0
-005193e0	005198b3	Bnclient::Cache::CACHE_Open	Source/Bnclient/Cache	sourcemap	334	334	0	1.000	MATCH	41 refs unverified	1223	0
-005198c0	00519916	Bnclient::Cache::CACHE_Rebuild	Source/Bnclient/Cache	sourcemap	25	25	0	1.000	MATCH	2 refs unverified	86	0
-00519920	00519da2	Bnclient::Cache::CACHE_ReadData	Source/Bnclient/Cache	sourcemap	299	299	0	1.000	MATCH	23 refs unverified	1147	0
-00519db0	0051a46d	Bnclient::Cache::CACHE_WriteData	Source/Bnclient/Cache	sourcemap	475	475	0	1.000	MATCH	40 refs unverified	1725	0
-0051a470	0051a47a	Bnclient::Debug::DEBUG_GetTime32	Source/Bnclient/Debug	sourcemap	4	4	0	1.000	MATCH		10	0
-0051a480	0051a481	Bnclient::Debug::DEBUG_Trace	Source/Bnclient/Debug	sourcemap	1	1	0	1.000	MATCH		1	0
-0051a490	0051a53d	Bnclient::BnSend::NET_SID_CLIENT_Send_0x1E_ClientId2	Source/Bnclient/Debug	sourcemap	45	45	0	1.000	MATCH	1 refs unverified	173	0
-0051a540	0051a547	Bnclient::BnSend::BNSEND_SetServerToken	Source/Bnclient/Debug	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	7	0
-0051a550	0051a556	Bnclient::BnSend::BNSEND_GetServerToken	Source/Bnclient/Debug	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
-0051a560	0051a567	Bnclient::BnSend::BNSEND_SetClientToken	Source/Bnclient/Debug	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	7	0
-0051a570	0051a576	Bnclient::BnSend::BNCLIENT_GetBNetClientToken	Source/Bnclient/Debug	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
-0051a580	0051a65a	Bnclient::BnSend::NET_SID_CLIENT_Send_0x29_LogonResponse	Source/Bnclient/BnSend	sourcemap	60	60	0	1.000	MATCH	2 refs unverified	218	0
-0051a660	0051a73a	Bnclient::BnSend::NET_SID_CLIENT_Send_0x3A_LogonResponse2	Source/Bnclient/BnSend	sourcemap	60	60	0	1.000	MATCH	2 refs unverified	218	0
-0051a740	0051a7cf	Bnclient::BnSend::NET_SID_CLIENT_Send_0x3D_CreateAccount2	Source/Bnclient/BnSend	sourcemap	45	45	0	1.000	MATCH	1 refs unverified	143	0
-0051a7d0	0051a8e8	Bnclient::BnSend::NET_SID_CLIENT_Send_0x31_ChangePassword	Source/Bnclient/BnSend	sourcemap	77	77	0	1.000	MATCH	2 refs unverified	280	0
-0051a8f0	0051a9b5	Bnclient::BnSend::NET_SID_CLIENT_Send_0x07_ReportVersion	Source/Bnclient/BnSend	sourcemap	59	59	0	1.000	MATCH	1 refs unverified	197	0
-0051a9c0	0051ab29	Bnclient::BnSend::NET_SID_CLIENT_Send_0x06_StartVersioning	Source/Bnclient/BnSend	sourcemap	97	97	0	0.990	MATCH	3 refs unverified	361	0
-0051ab30	0051ab76	Bnclient::BnSend::BNSEND_StoreCDKeyHashData	Source/Bnclient/BnSend	sourcemap	26	26	0	1.000	MATCH	3 refs unverified	70	0
-0051ab80	0051aba6	Bnclient::BnSend::BNSEND_FreeRealmQueryData	Source/Bnclient/BnSend	sourcemap	9	9	0	1.000	MATCH	2 refs unverified	38	0
-0051abb0	0051abeb	Bnclient::BnSend::NET_SID_CLIENT_Send_0x41_QueryAdURL	Source/Bnclient/BnSend	sourcemap	25	25	0	1.000	MATCH	1 refs unverified	59	0
-0051abf0	0051ac16	Bnclient::BnSend::NET_SID_CLIENT_Send_0x40_QueryRealms2	Source/Bnclient/BnSend	sourcemap	14	14	0	1.000	MATCH	1 refs unverified	38	0
-0051ac20	0051ac46	Bnclient::BnSend::BNSEND_FreeChannelListData	Source/Bnclient/BnSend	sourcemap	9	9	0	1.000	MATCH	2 refs unverified	38	0
-0051ac50	0051ac93	Bnclient::BnSend::NET_SID_CLIENT_Send_0x0B_GetChannelList	Source/Bnclient/BnSend	sourcemap	25	25	0	1.000	MATCH	1 refs unverified	67	0
-0051aca0	0051ad66	Bnclient::BnSend::NET_SID_CLIENT_Send_0x0C_JoinChannel	Source/Bnclient/BnSend	sourcemap	62	62	0	1.000	MATCH	1 refs unverified	198	0
-0051ad70	0051ae05	Bnclient::BnSend::BNSEND_EncodePacketEscape	Source/Bnclient/BnSend	sourcemap	63	63	0	1.000	MATCH		149	0
-0051ae10	0051af1d	Bnclient::BnSend::NET_SID_CLIENT_Send_0x0B_GetChannelList_0x0A_EnterChat	Source/Bnclient/BnSend	sourcemap	84	84	0	1.000	MATCH	1 refs unverified	266	0
-0051af20	0051af35	Bnclient::BnSend::NET_SID_CLIENT_Send_0x10_LeaveChat	Source/Bnclient/BnSend	sourcemap	9	9	0	1.000	MATCH		21	0
-0051af40	0051b008	Bnclient::BnSend::NET_SID_CLIENT_Send_0x0E_ChatCommand	Source/Bnclient/BnSend	sourcemap	63	63	0	1.000	MATCH	1 refs unverified	200	0
-0051b010	0051b05d	Bnclient::BnSend::NET_SID_CLIENT_Send_0x15_CheckAd	Source/Bnclient/BnSend	sourcemap	24	24	0	1.000	MATCH	1 refs unverified	77	0
-0051b060	0051b0d1	Bnclient::BnSend::NET_SID_CLIENT_Send_0x21_DisplayAd	Source/Bnclient/BnSend	sourcemap	29	29	0	1.000	MATCH	2 refs unverified	113	0
-0051b0e0	0051b1ae	Bnclient::BnSend::NET_SID_CLIENT_Send_0x1C_StartAdVex3	Source/Bnclient/BnSend	sourcemap	62	62	0	0.952	MATCH	4 refs unverified	206	0
-0051b1b0	0051b1c1	Bnclient::BnSend::BNCLIENT_SendKeepAlive	Source/Bnclient/BnSend	sourcemap	6	6	0	1.000	MATCH		17	0
-0051b1d0	0051b1ef	Bnclient::BnSend::NET_SID_CLIENT_Send_0x1F_LeaveGame	Source/Bnclient/BnSend	sourcemap	11	11	0	1.000	MATCH		31	0
-0051b1f0	0051b204	Bnclient::BnSend::BNCLIENT_GetEnterChatResponseFlags	Source/Bnclient/BnSend	sourcemap	8	8	0	1.000	MATCH		20	0
-0051b210	0051b236	Bnclient::BnSend::BNSEND_FreeGameListData	Source/Bnclient/BnSend	sourcemap	9	9	0	1.000	MATCH	2 refs unverified	38	0
-0051b240	0051b316	Bnclient::BnSend::NET_SID_CLIENT_Send_0x09_GetAdvListEx	Source/Bnclient/BnSend	sourcemap	59	59	0	0.949	MATCH	5 refs unverified	214	0
-0051b320	0051b3b0	Bnclient::BnSend::NET_SID_CLIENT_Send_0x22_NotifyJoin	Source/Bnclient/BnSend	sourcemap	43	43	0	1.000	MATCH	1 refs unverified	144	0
-0051b3b0	0051b3d6	Bnclient::BNSEND_FreeUserProfileData	Source/Bnclient/BnSend	sourcemap	9	9	0	1.000	MATCH	2 refs unverified	38	0
-0051b3e0	0051b45e	Bnclient::BnSend::BNSEND_StoreUserProfileData	Source/Bnclient/BnSend	sourcemap	40	40	0	1.000	MATCH	7 refs unverified	126	0
-0051b460	0051b533	Bnclient::BnSend::NET_SID_CLIENT_Send_0x3E_LogonRealmEx	Source/Bnclient/BnSend	sourcemap	69	69	0	1.000	MATCH	6 refs unverified	211	0
-0051b540	0051b6b5	Bnclient::BnSend::NET_SID_CLIENT_Send_0x12_LocaleInfo	Source/Bnclient/BnSend	sourcemap	113	113	0	1.000	MATCH	1 refs unverified	373	0
-0051b6c0	0051b6e8	Bnclient::BnSend::NET_SID_CLIENT_Send_0x16_ClickAd	Source/Bnclient/BnSend	sourcemap	16	16	0	1.000	MATCH		40	0
-0051b6f0	0051b816	Bnclient::BnSend::NET_SID_CLIENT_Send_0x27_WriteUserData	Source/Bnclient/BnSend	sourcemap	102	102	0	1.000	MATCH		291	0
-0051b820	0051b867	Bnclient::BnSend::BNSEND_StoreReadUserData	Source/Bnclient/BnSend	sourcemap	25	25	0	1.000	MATCH	3 refs unverified	71	0
-0051b870	0051b955	Bnclient::BnSend::NET_SID_CLIENT_Send_0x26_ReadUserData	Source/Bnclient/BnSend	sourcemap	83	83	0	1.000	MATCH		229	0
-0051b960	0051b9ff	Bnclient::BnSend::BNSEND_GetStoredReadUserData	Source/Bnclient/BnSend	sourcemap	70	70	0	1.000	MATCH	1 refs unverified	159	0
-0051ba00	0051ba94	Bnclient::BnSend::NET_SID_CLIENT_Send_0x59_SetEmail	Source/Bnclient/BnSend	sourcemap	50	50	0	0.980	MATCH	3 refs unverified	148	0
-0051baa0	0051bb8d	Bnclient::BnSend::NET_SID_CLIENT_Send_0x5A_ResetPassword	Source/Bnclient/BnSend	sourcemap	84	84	0	0.988	MATCH	4 refs unverified	237	0
-0051bb90	0051bcee	Bnclient::BnSend::NET_SID_CLIENT_Send_0x5B_ChangeEmail	Source/Bnclient/BnSend	sourcemap	111	111	0	0.991	MATCH	5 refs unverified	350	0
-0051bcf0	0051bd5b	Bnclient::BnSend::NET_SID_CLIENT_Send_0x5D_ReportCrash	Source/Bnclient/BnSend	sourcemap	33	33	0	1.000	MATCH	1 refs unverified	107	0
-0051bd60	0051bdb1	Bnclient::BnSend::BNSEND_StoreRealmQueryData	Source/Bnclient/BnSend	sourcemap	26	26	0	1.000	MATCH	4 refs unverified	81	0
-0051bdc0	0051be11	Bnclient::BnSend::BNSEND_StoreChannelListData	Source/Bnclient/BnSend	sourcemap	26	26	0	1.000	MATCH	4 refs unverified	81	0
-0051be20	0051be71	Bnclient::BnSend::BNSEND_StoreGameListData	Source/Bnclient/BnSend	sourcemap	26	26	0	1.000	MATCH	4 refs unverified	81	0
-0051be80	0051be97	Bnclient::BnSend::BNCLIENT_InterlockedCompareExchange	Source/Bnclient/BnSend	sourcemap	11	11	0	1.000	MATCH		23	0
-0051bea0	0051beb0	Bnclient::BnSend::Unreferenced_0051bea0	Source/Bnclient/BnSend	sourcemap	5	5	0	1.000	MATCH	1 refs unverified	16	0
-0051beb0	0051bebe	Bnclient::BnSend::Unreferenced_0051beb0	Source/Bnclient/BnSend	sourcemap	5	5	0	1.000	MATCH	1 refs unverified	14	0
+00518ba0	00518bb6	Bnclient::Debug::LogFormattedMessage	Source/Bnclient/Debug	sourcemap	10	10	0	1.000	MATCH		22	0
+00518bc0	00518bc7	Bnclient::Debug::SetLoggingFlag	Source/Bnclient/Debug	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	7	0
+00518bd0	00518bfa	Bnclient::FreeCompressor	Source/Bnclient/BNetGW	sourcemap	18	18	0	1.000	MATCH		42	0
+00518c00	00518c0b	Bnclient::GetCallbacks	Source/Bnclient/BNetGW	sourcemap	3	3	0	1.000	MATCH	1 refs unverified	11	0
+00518c10	00518c16	Bnclient::GetCallbackTable	Source/Bnclient/BNetGW	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
+00518c20	00518c25	Bnclient::BNMessQueueShutdownThunk	Source/Bnclient/BnMessQueue	sourcemap	1	1	0	1.000	MATCH		5	0
+00518c30	00518c67	Bnclient::GetBnetLogFilestream	Source/Bnclient/BNetGW	sourcemap	13	13	0	0.923	MATCH	5 refs unverified	55	0
+00518c70	00518d3f	Bnclient::Bnet::LogIndent	Source/Bnclient/Bnet	sourcemap	61	61	0	1.000	MATCH	11 refs unverified	207	0
+00518d40	00518dde	Bnclient::Bnet::WriteLine	Source/Bnclient/Bnet	sourcemap	43	43	0	1.000	MATCH	7 refs unverified	158	0
+00518de0	00518e53	Bnclient::Cache::sCalcCRC32	Source/Bnclient/Cache	sourcemap	42	42	0	0.976	MATCH	2 refs unverified	112	0
+00518e60	00518eb7	Bnclient::Cache::sDecryptBlock	Source/Bnclient/Cache	sourcemap	33	33	0	1.000	MATCH	1 refs unverified	87	0
+00518ec0	00518f2c	Bnclient::Cache::sEncryptBlock	Source/Bnclient/Cache	sourcemap	41	41	0	1.000	MATCH	1 refs unverified	108	0
+00518f30	00518f94	Bnclient::Cache::sGetFileTime	Source/Bnclient/Cache	sourcemap	30	30	0	1.000	MATCH	8 refs unverified	100	0
+00518fa0	00518ffb	Bnclient::Cache::Hash	Source/Bnclient/Cache	sourcemap	38	38	0	1.000	MATCH	1 refs unverified	91	0
+00519000	0051910c	Bnclient::Cache::InitializeHashSource	Source/Bnclient/Cache	sourcemap	97	97	0	1.000	MATCH	1 refs unverified	268	0
+00519110	005191c4	Bnclient::Cache::sFindHashEntry	Source/Bnclient/Cache	sourcemap	71	71	0	1.000	MATCH	2 refs unverified	177	0
+005191d0	00519220	Bnclient::Cache::sRemoveEntry	Source/Bnclient/Cache	sourcemap	27	27	0	1.000	MATCH	3 refs unverified	80	0
+00519220	00519295	Bnclient::Cache::sBuildFilePath	Source/Bnclient/Cache	sourcemap	38	38	0	0.974	MATCH	1 refs unverified	117	0
+005192a0	005192f9	Bnclient::Cache::CacheDeleteFile	Source/Bnclient/Cache	sourcemap	26	26	0	1.000	MATCH	3 refs unverified	89	0
+00519300	005193bc	Bnclient::Cache::FreeAll	Source/Bnclient/Cache	sourcemap	51	51	0	1.000	MATCH	13 refs unverified	188	0
+005193c0	005193df	Bnclient::Cache::FreeMem	Source/Bnclient/Cache	sourcemap	11	11	0	1.000	MATCH		31	0
+005193e0	005198b3	Bnclient::Cache::Open	Source/Bnclient/Cache	sourcemap	334	334	0	1.000	MATCH	41 refs unverified	1223	0
+005198c0	00519916	Bnclient::Cache::Rebuild	Source/Bnclient/Cache	sourcemap	25	25	0	1.000	MATCH	2 refs unverified	86	0
+00519920	00519da2	Bnclient::Cache::ReadData	Source/Bnclient/Cache	sourcemap	299	299	0	1.000	MATCH	23 refs unverified	1147	0
+00519db0	0051a46d	Bnclient::Cache::WriteData	Source/Bnclient/Cache	sourcemap	475	475	0	1.000	MATCH	40 refs unverified	1725	0
+0051a470	0051a47a	Bnclient::Debug::GetTime32	Source/Bnclient/Debug	sourcemap	4	4	0	1.000	MATCH		10	0
+0051a480	0051a481	Bnclient::Debug::BnclientDebugTrace3	Source/Bnclient/Debug	sourcemap	1	1	0	1.000	MATCH		1	0
+0051a490	0051a53d	Bnclient::BnSend::SendClientId2	Source/Bnclient/Debug	sourcemap	45	45	0	1.000	MATCH	1 refs unverified	173	0
+0051a540	0051a547	Bnclient::BnSend::SetServerToken	Source/Bnclient/Debug	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	7	0
+0051a550	0051a556	Bnclient::BnSend::GetServerToken	Source/Bnclient/Debug	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
+0051a560	0051a567	Bnclient::BnSend::SetClientToken	Source/Bnclient/Debug	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	7	0
+0051a570	0051a576	Bnclient::BnSend::GetBNetClientToken	Source/Bnclient/Debug	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
+0051a580	0051a65a	Bnclient::BnSend::SendLogonResponse	Source/Bnclient/BnSend	sourcemap	60	60	0	1.000	MATCH	2 refs unverified	218	0
+0051a660	0051a73a	Bnclient::BnSend::SendLogonResponse2	Source/Bnclient/BnSend	sourcemap	60	60	0	1.000	MATCH	2 refs unverified	218	0
+0051a740	0051a7cf	Bnclient::BnSend::SendCreateAccount2	Source/Bnclient/BnSend	sourcemap	45	45	0	1.000	MATCH	1 refs unverified	143	0
+0051a7d0	0051a8e8	Bnclient::BnSend::SendChangePassword	Source/Bnclient/BnSend	sourcemap	77	77	0	1.000	MATCH	2 refs unverified	280	0
+0051a8f0	0051a9b5	Bnclient::BnSend::SendReportVersion	Source/Bnclient/BnSend	sourcemap	59	59	0	1.000	MATCH	1 refs unverified	197	0
+0051a9c0	0051ab29	Bnclient::BnSend::SendStartVersioning	Source/Bnclient/BnSend	sourcemap	97	97	0	0.990	MATCH	3 refs unverified	361	0
+0051ab30	0051ab76	Bnclient::BnSend::StoreCDKeyHashData	Source/Bnclient/BnSend	sourcemap	26	26	0	1.000	MATCH	3 refs unverified	70	0
+0051ab80	0051aba6	Bnclient::BnSend::FreeRealmQueryData	Source/Bnclient/BnSend	sourcemap	9	9	0	1.000	MATCH	2 refs unverified	38	0
+0051abb0	0051abeb	Bnclient::BnSend::SendQueryAdURL	Source/Bnclient/BnSend	sourcemap	25	25	0	1.000	MATCH	1 refs unverified	59	0
+0051abf0	0051ac16	Bnclient::BnSend::SendQueryRealms2	Source/Bnclient/BnSend	sourcemap	14	14	0	1.000	MATCH	1 refs unverified	38	0
+0051ac20	0051ac46	Bnclient::BnSend::FreeChannelListData	Source/Bnclient/BnSend	sourcemap	9	9	0	1.000	MATCH	2 refs unverified	38	0
+0051ac50	0051ac93	Bnclient::BnSend::SendGetChannelList	Source/Bnclient/BnSend	sourcemap	25	25	0	1.000	MATCH	1 refs unverified	67	0
+0051aca0	0051ad66	Bnclient::BnSend::SendJoinChannel	Source/Bnclient/BnSend	sourcemap	62	62	0	1.000	MATCH	1 refs unverified	198	0
+0051ad70	0051ae05	Bnclient::BnSend::EncodePacketEscape	Source/Bnclient/BnSend	sourcemap	63	63	0	1.000	MATCH		149	0
+0051ae10	0051af1d	Bnclient::BnSend::SendGetChannelList0x0AEnterChat	Source/Bnclient/BnSend	sourcemap	84	84	0	1.000	MATCH	1 refs unverified	266	0
+0051af20	0051af35	Bnclient::BnSend::SendLeaveChat	Source/Bnclient/BnSend	sourcemap	9	9	0	1.000	MATCH		21	0
+0051af40	0051b008	Bnclient::BnSend::SendChatCommand	Source/Bnclient/BnSend	sourcemap	63	63	0	1.000	MATCH	1 refs unverified	200	0
+0051b010	0051b05d	Bnclient::BnSend::SendCheckAd	Source/Bnclient/BnSend	sourcemap	24	24	0	1.000	MATCH	1 refs unverified	77	0
+0051b060	0051b0d1	Bnclient::BnSend::SendDisplayAd	Source/Bnclient/BnSend	sourcemap	29	29	0	1.000	MATCH	2 refs unverified	113	0
+0051b0e0	0051b1ae	Bnclient::BnSend::SendStartAdVex3	Source/Bnclient/BnSend	sourcemap	62	62	0	0.952	MATCH	4 refs unverified	206	0
+0051b1b0	0051b1c1	Bnclient::BnSend::SendKeepAlive	Source/Bnclient/BnSend	sourcemap	6	6	0	1.000	MATCH		17	0
+0051b1d0	0051b1ef	Bnclient::BnSend::SendLeaveGame	Source/Bnclient/BnSend	sourcemap	11	11	0	1.000	MATCH		31	0
+0051b1f0	0051b204	Bnclient::BnSend::GetEnterChatResponseFlags	Source/Bnclient/BnSend	sourcemap	8	8	0	1.000	MATCH		20	0
+0051b210	0051b236	Bnclient::BnSend::FreeGameListData	Source/Bnclient/BnSend	sourcemap	9	9	0	1.000	MATCH	2 refs unverified	38	0
+0051b240	0051b316	Bnclient::BnSend::SendGetAdvListEx	Source/Bnclient/BnSend	sourcemap	59	59	0	0.949	MATCH	5 refs unverified	214	0
+0051b320	0051b3b0	Bnclient::BnSend::SendNotifyJoin	Source/Bnclient/BnSend	sourcemap	43	43	0	1.000	MATCH	1 refs unverified	144	0
+0051b3b0	0051b3d6	Bnclient::BNSendFreeUserProfileData	Source/Bnclient/BnSend	sourcemap	9	9	0	1.000	MATCH	2 refs unverified	38	0
+0051b3e0	0051b45e	Bnclient::BnSend::StoreUserProfileData	Source/Bnclient/BnSend	sourcemap	40	40	0	1.000	MATCH	7 refs unverified	126	0
+0051b460	0051b533	Bnclient::BnSend::SendLogonRealmEx	Source/Bnclient/BnSend	sourcemap	69	69	0	1.000	MATCH	6 refs unverified	211	0
+0051b540	0051b6b5	Bnclient::BnSend::SendLocaleInfo	Source/Bnclient/BnSend	sourcemap	113	113	0	1.000	MATCH	1 refs unverified	373	0
+0051b6c0	0051b6e8	Bnclient::BnSend::SendClickAd	Source/Bnclient/BnSend	sourcemap	16	16	0	1.000	MATCH		40	0
+0051b6f0	0051b816	Bnclient::BnSend::SendWriteUserData	Source/Bnclient/BnSend	sourcemap	102	102	0	1.000	MATCH		291	0
+0051b820	0051b867	Bnclient::BnSend::StoreReadUserData	Source/Bnclient/BnSend	sourcemap	25	25	0	1.000	MATCH	3 refs unverified	71	0
+0051b870	0051b955	Bnclient::BnSend::SendReadUserData	Source/Bnclient/BnSend	sourcemap	83	83	0	1.000	MATCH		229	0
+0051b960	0051b9ff	Bnclient::BnSend::GetStoredReadUserData	Source/Bnclient/BnSend	sourcemap	70	70	0	1.000	MATCH	1 refs unverified	159	0
+0051ba00	0051ba94	Bnclient::BnSend::SendSetEmail	Source/Bnclient/BnSend	sourcemap	50	50	0	0.980	MATCH	3 refs unverified	148	0
+0051baa0	0051bb8d	Bnclient::BnSend::SendResetPassword	Source/Bnclient/BnSend	sourcemap	84	84	0	0.988	MATCH	4 refs unverified	237	0
+0051bb90	0051bcee	Bnclient::BnSend::SendChangeEmail	Source/Bnclient/BnSend	sourcemap	111	111	0	0.991	MATCH	5 refs unverified	350	0
+0051bcf0	0051bd5b	Bnclient::BnSend::SendReportCrash	Source/Bnclient/BnSend	sourcemap	33	33	0	1.000	MATCH	1 refs unverified	107	0
+0051bd60	0051bdb1	Bnclient::BnSend::StoreRealmQueryData	Source/Bnclient/BnSend	sourcemap	26	26	0	1.000	MATCH	4 refs unverified	81	0
+0051bdc0	0051be11	Bnclient::BnSend::StoreChannelListData	Source/Bnclient/BnSend	sourcemap	26	26	0	1.000	MATCH	4 refs unverified	81	0
+0051be20	0051be71	Bnclient::BnSend::StoreGameListData	Source/Bnclient/BnSend	sourcemap	26	26	0	1.000	MATCH	4 refs unverified	81	0
+0051be80	0051be97	Bnclient::BnSend::BNSendInterlockedCompareExchange	Source/Bnclient/BnSend	sourcemap	11	11	0	1.000	MATCH		23	0
+0051bea0	0051beb0	Bnclient::BnSend::GetSocketData	Source/Bnclient/BnSend	sourcemap	5	5	0	1.000	MATCH	1 refs unverified	16	0
+0051beb0	0051bebe	Bnclient::BnSend::CompareExchangeSocketData	Source/Bnclient/BnSend	sourcemap	5	5	0	1.000	MATCH	1 refs unverified	14	0
 0051bec0	0051bec5	Bnclient::BnSend::D2CheckExpansionGame	Source/Bnclient/BnSend	sourcemap	1	1	0	1.000	MATCH		5	0
-0051bed0	0051bedf	Bnclient::BnSend::Unreferenced_0051bed0	Source/Bnclient/BnSend	sourcemap	4	4	0	1.000	MATCH	1 refs unverified	15	0
+0051bed0	0051bedf	Bnclient::BnSend::SetConnectionState	Source/Bnclient/BnSend	sourcemap	4	4	0	1.000	MATCH	1 refs unverified	15	0
 0051bee0	0051c0d4	Bnclient::BnSend::GetDnsResults	Source/Bnclient/BnSend	sourcemap	160	160	0	0.975	MATCH	17 refs unverified	500	0
 0051c0e0	0051c16d	Bnclient::BnSend::GetDnsRecordSync	Source/Bnclient/BnSend	sourcemap	51	51	0	1.000	MATCH	6 refs unverified	141	0
-0051c170	0051c17f	Bnclient::BnSend::Unreferenced_0051c170	Source/Bnclient/BnSend	sourcemap	3	3	0	1.000	MATCH		15	0
+0051c170	0051c17f	Bnclient::BnSend::SendBnserverIniFileTimeRequest	Source/Bnclient/BnSend	sourcemap	3	3	0	1.000	MATCH		15	0
 0051c180	0051c190	Bnclient::BnSend::BnetLoadAndReturn	Source/Bnclient/BnSend	sourcemap	4	4	0	1.000	MATCH	2 refs unverified	16	0
 0051c190	0051c20d	Bnclient::BnSend::GetBnetIp	Source/Bnclient/BnSend	sourcemap	43	43	0	1.000	MATCH	4 refs unverified	125	0
-0051c210	0051c23b	Bnclient::BnSend::BNSEND_GetConnectionState	Source/Bnclient/BnSend	sourcemap	13	13	0	0.923	MATCH	2 refs unverified	43	0
-0051c240	0051c284	Bnclient::BnSend::BNCLIENT_SendLogonRequest	Source/Bnclient/BnSend	sourcemap	29	29	0	1.000	MATCH		68	0
-0051c290	0051c2c3	Bnclient::BnSend::BNCLIENT_WaitForLogonResponse	Source/Bnclient/BnSend	sourcemap	16	16	0	1.000	MATCH		51	0
-0051c2d0	0051c314	Bnclient::BnSend::BNCLIENT_SendCreateAccountRequest	Source/Bnclient/BnSend	sourcemap	29	29	0	1.000	MATCH		68	0
-0051c320	0051c34b	Bnclient::BnSend::BNCLIENT_WaitForCreateAccountResponse	Source/Bnclient/BnSend	sourcemap	16	16	0	1.000	MATCH		43	0
-0051c350	0051c3a9	Bnclient::BnSend::BNCLIENT_SendChangePasswordRequest	Source/Bnclient/BnSend	sourcemap	39	39	0	1.000	MATCH		89	0
-0051c3b0	0051c3db	Bnclient::BnSend::BNCLIENT_WaitForChangePasswordResponse	Source/Bnclient/BnSend	sourcemap	16	16	0	1.000	MATCH		43	0
-0051c3e0	0051c455	Bnclient::BnSend::BNCLIENT_EnterChatAndJoinChannel	Source/Bnclient/BnSend	sourcemap	42	42	0	1.000	MATCH		117	0
-0051c460	0051c46b	Bnclient::BnSend::thunk_NET_SID_CLIENT_Send_0x10_LeaveChat	Source/Bnclient/BnSend	sourcemap	3	3	0	1.000	MATCH		11	0
-0051c470	0051c56e	Bnclient::BnSend::BNSEND_Disconnect	Source/Bnclient/BnSend	sourcemap	95	95	0	1.000	MATCH	9 refs unverified	254	0
-0051c570	0051c5bb	Bnclient::BnSend::Unreferenced_0051c570	Source/Bnclient/BnSend	sourcemap	28	28	0	1.000	MATCH	1 refs unverified	75	0
-0051c5c0	0051c6a1	Bnclient::BnSend::NET_SID_CLIENT_Send	Source/Bnclient/BnSend	sourcemap	74	74	0	1.000	MATCH	3 refs unverified	225	0
-0051c6b0	0051c6bc	Bnclient::BnSend::Unreferenced_0051c6b0	Source/Bnclient/BnSend	sourcemap	3	3	0	1.000	MATCH		12	0
-0051c6c0	0051c758	Bnclient::BnSend::BNCLIENT_ParseAndEnqueueChatMessages	Source/Bnclient/BnSend	sourcemap	53	53	0	1.000	MATCH	2 refs unverified	152	0
-0051c760	0051c7d5	Bnclient::BnSend::NET_SID_CLIENT_IncomingPacketHandlerLoop	Source/Bnclient/BnSend	sourcemap	53	53	0	1.000	MATCH	1 refs unverified	117	0
-0051c7e0	0051c9a3	Bnclient::BnSend::BnetReadFunction	Source/Bnclient/BnSend	sourcemap	128	128	0	1.000	MATCH	12 refs unverified	445	0
-0051c9b0	0051c9db	Bnclient::BnSend::BNCLIENT_GetSocketPeerName	Source/Bnclient/BnSend	sourcemap	21	21	0	1.000	MATCH	1 refs unverified	43	0
-0051c9e0	0051ca0b	Bnclient::BnSend::BNSEND_GetSocketAddress	Source/Bnclient/BnSend	sourcemap	21	21	0	1.000	MATCH	1 refs unverified	43	0
-0051ca10	0051ca16	Bnclient::BnSend::GET_GameVersion	Source/Bnclient/BnSend	sourcemap	2	2	0	1.000	MATCH		6	0
-0051ca20	0051ca23	Bnclient::BnSend::BNCLIENT_GetProtocolVersionChar	Source/Bnclient/BnSend	sourcemap	2	2	0	1.000	MATCH		3	0
-0051ca30	0051ca6c	Bnclient::BnSend::BNCLIENT_IsSocketConnected	Source/Bnclient/BnSend	sourcemap	24	24	0	1.000	MATCH	1 refs unverified	60	0
-0051ca70	0051ca76	Bnclient::BnSend::BNSEND_GetBNetThreadInitFlag	Source/Bnclient/BnSend	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
-0051ca80	0051ca87	Bnclient::BnSend::BNSEND_SetGlobalFlag	Source/Bnclient/BnSend	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	7	0
-0051ca90	0051d093	Bnclient::BnSend::NET_SID_CLIENT_LogonSequence	Source/Bnclient/BnSend	sourcemap	432	432	0	1.000	MATCH	19 refs unverified	1539	0
+0051c210	0051c23b	Bnclient::BnSend::GetConnectionState	Source/Bnclient/BnSend	sourcemap	13	13	0	0.923	MATCH	2 refs unverified	43	0
+0051c240	0051c284	Bnclient::BnSend::SendLogonRequest	Source/Bnclient/BnSend	sourcemap	29	29	0	1.000	MATCH		68	0
+0051c290	0051c2c3	Bnclient::BnSend::WaitForLogonResponse	Source/Bnclient/BnSend	sourcemap	16	16	0	1.000	MATCH		51	0
+0051c2d0	0051c314	Bnclient::BnSend::SendCreateAccountRequest	Source/Bnclient/BnSend	sourcemap	29	29	0	1.000	MATCH		68	0
+0051c320	0051c34b	Bnclient::BnSend::WaitForCreateAccountResponse	Source/Bnclient/BnSend	sourcemap	16	16	0	1.000	MATCH		43	0
+0051c350	0051c3a9	Bnclient::BnSend::SendChangePasswordRequest	Source/Bnclient/BnSend	sourcemap	39	39	0	1.000	MATCH		89	0
+0051c3b0	0051c3db	Bnclient::BnSend::WaitForChangePasswordResponse	Source/Bnclient/BnSend	sourcemap	16	16	0	1.000	MATCH		43	0
+0051c3e0	0051c455	Bnclient::BnSend::EnterChatAndJoinChannel	Source/Bnclient/BnSend	sourcemap	42	42	0	1.000	MATCH		117	0
+0051c460	0051c46b	Bnclient::BnSend::SendLeaveChatThunk	Source/Bnclient/BnSend	sourcemap	3	3	0	1.000	MATCH		11	0
+0051c470	0051c56e	Bnclient::BnSend::Disconnect	Source/Bnclient/BnSend	sourcemap	95	95	0	1.000	MATCH	9 refs unverified	254	0
+0051c570	0051c5bb	Bnclient::BnSend::SendTextLine	Source/Bnclient/BnSend	sourcemap	28	28	0	1.000	MATCH	1 refs unverified	75	0
+0051c5c0	0051c6a1	Bnclient::BnSend::SIDSend	Source/Bnclient/BnSend	sourcemap	74	74	0	1.000	MATCH	3 refs unverified	225	0
+0051c6b0	0051c6bc	Bnclient::BnSend::EnqueueMessage	Source/Bnclient/BnSend	sourcemap	3	3	0	1.000	MATCH		12	0
+0051c6c0	0051c758	Bnclient::BnSend::ParseAndEnqueueChatMessages	Source/Bnclient/BnSend	sourcemap	53	53	0	1.000	MATCH	2 refs unverified	152	0
+0051c760	0051c7d5	Bnclient::BnSend::SIDIncomingPacketHandlerLoop	Source/Bnclient/BnSend	sourcemap	53	53	0	1.000	MATCH	1 refs unverified	117	0
+0051c7e0	0051c9a3	Bnclient::BnSend::BnetReadFunc	Source/Bnclient/BnSend	sourcemap	128	128	0	1.000	MATCH	12 refs unverified	445	0
+0051c9b0	0051c9db	Bnclient::BnSend::GetSocketPeerName	Source/Bnclient/BnSend	sourcemap	21	21	0	1.000	MATCH	1 refs unverified	43	0
+0051c9e0	0051ca0b	Bnclient::BnSend::GetSocketAddress	Source/Bnclient/BnSend	sourcemap	21	21	0	1.000	MATCH	1 refs unverified	43	0
+0051ca10	0051ca16	Bnclient::BnSend::GetGameVersion	Source/Bnclient/BnSend	sourcemap	2	2	0	1.000	MATCH		6	0
+0051ca20	0051ca23	Bnclient::BnSend::GetProtocolVersionChar	Source/Bnclient/BnSend	sourcemap	2	2	0	1.000	MATCH		3	0
+0051ca30	0051ca6c	Bnclient::BnSend::IsSocketConnected	Source/Bnclient/BnSend	sourcemap	24	24	0	1.000	MATCH	1 refs unverified	60	0
+0051ca70	0051ca76	Bnclient::BnSend::GetBNetThreadInitFlag	Source/Bnclient/BnSend	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
+0051ca80	0051ca87	Bnclient::BnSend::SetGlobalFlag	Source/Bnclient/BnSend	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	7	0
+0051ca90	0051d093	Bnclient::BnSend::SIDLogonSequence	Source/Bnclient/BnSend	sourcemap	432	432	0	1.000	MATCH	19 refs unverified	1539	0
 0051d0a0	0051d1be	Bnclient::BnSend::BattleConnectFastest	Source/Bnclient/BnSend	sourcemap	76	76	0	1.000	MATCH	14 refs unverified	286	0
 0051d1c0	0051d253	Bnclient::BnSend::ConnectingToBattleNet	Source/Bnclient/BnSend	sourcemap	43	43	0	1.000	MATCH	4 refs unverified	147	0
-0051d260	0051d29e	Bnclient::BnSend::BNNEWS_SetNewsChannel	Source/Bnclient/BNNews	sourcemap	15	15	0	0.933	MATCH	4 refs unverified	62	0
-0051d2a0	0051d2b3	Bnclient::BnSend::BNNEWS_GetNewsEntryByIndex	Source/Bnclient/BNNews	sourcemap	7	7	0	1.000	MATCH		19	0
+0051d260	0051d29e	Bnclient::BnSend::BNNewsSetNewsChannel	Source/Bnclient/BNNews	sourcemap	15	15	0	0.933	MATCH	4 refs unverified	62	0
+0051d2a0	0051d2b3	Bnclient::BnSend::BNNewsGetNewsEntryByIndex	Source/Bnclient/BNNews	sourcemap	7	7	0	1.000	MATCH		19	0
 0051d2c0	0051d2cd	Storm::Source::SBig::TSBaseArrayUcAltConstructor5	Source/Storm/Source/SBig	sourcemap	6	6	0	1.000	MATCH		13	0
-0051d2d0	0051d2d1	Bnclient::Debug::DEBUG_Trace_Unref_0051d2d0	Source/Bnclient/Debug	sourcemap	1	1	0	1.000	MATCH		1	0
-0051d2e0	0051d2e1	Bnclient::Debug::DEBUG_Trace_Unref_0051d2e0	Source/Bnclient/Debug	sourcemap	1	1	0	1.000	MATCH		1	0
-0051d2f0	0051d329	Bnclient::BnSend::BNNEWS_RoundToPowerOfTwo	Source/Bnclient/BNNews	sourcemap	21	21	0	1.000	MATCH		57	0
-0051d330	0051d34f	Bnclient::BnSend::BNNEWS_RoundUpToMultiple	Source/Bnclient/BNNews	sourcemap	16	16	0	1.000	MATCH		31	0
-0051d350	0051d364	Bnclient::BnSend::Unreferenced_0051d350	Source/Bnclient/BNNews	sourcemap	11	11	0	1.000	MATCH		20	0
-0051d370	0051d50e	Bnclient::BnSend::BNNEWS_SaveToCache	Source/Bnclient/BNNews	sourcemap	138	138	0	0.993	MATCH	8 refs unverified	405	0
-0051d510	0051d567	Bnclient::BnSend::BNNEWS_InvokeCallbacks	Source/Bnclient/BNNews	sourcemap	25	25	0	1.000	MATCH	6 refs unverified	87	0
-0051d570	0051d587	Bnclient::BnSend::TSFixedArray_Ui_Destructor_Unref_0051d570	Source/Bnclient/BNNews	sourcemap	9	9	0	0.889	MATCH	1 refs unverified	23	0
-0051d590	0051d5c8	Bnclient::BnSend::BNNEWS_DestroyNewsTable	Source/Bnclient/BNNews	sourcemap	23	23	0	0.957	MATCH	1 refs unverified	56	0
-0051d5d0	0051d66a	Bnclient::BnSend::BNNEWS_ReallocateNewsTable	Source/Bnclient/BNNews	sourcemap	61	61	0	0.951	MATCH	3 refs unverified	151	0
-0051d670	0051d687	Bnclient::BnSend::TSFixedArray_Ui_Destructor_Unref_0051d670	Source/Bnclient/BNNews	sourcemap	9	9	0	0.889	MATCH	1 refs unverified	23	0
-0051d690	0051d6a0	Bnclient::BnSend::Unreferenced_0051d690	Source/Bnclient/BNNews	sourcemap	7	7	0	1.000	MATCH		16	0
-0051d6a0	0051d6cf	Bnclient::BnSend::BNNEWS_ClearNewsTable	Source/Bnclient/BNNews	sourcemap	15	15	0	0.933	MATCH	1 refs unverified	47	0
-0051d6d0	0051d716	Bnclient::BnSend::BNNEWS_EnsureCapacityWithGrowth	Source/Bnclient/BNNews	sourcemap	33	33	0	1.000	MATCH		70	0
-0051d720	0051d730	Bnclient::BnSend::Unreferenced_0051d720	Source/Bnclient/BNNews	sourcemap	7	7	0	1.000	MATCH		16	0
-0051d730	0051d747	Bnclient::BnSend::Unreferenced_0051d730	Source/Bnclient/BNNews	sourcemap	9	9	0	0.889	MATCH	1 refs unverified	23	0
-0051d750	0051d795	Bnclient::BnSend::BNNEWS_Shutdown	Source/Bnclient/BNNews	sourcemap	19	19	0	0.947	MATCH	8 refs unverified	69	0
-0051d7a0	0051d7ee	Bnclient::BnSend::BNNEWS_AllocateNewsEntry	Source/Bnclient/BNNews	sourcemap	34	34	0	1.000	MATCH		78	0
-0051d7f0	0051d807	Bnclient::BnSend::BNNEWS_EnsureCapacity	Source/Bnclient/BNNews	sourcemap	10	10	0	1.000	MATCH		23	0
-0051d810	0051d859	Bnclient::BnSend::BNNEWS_SetNewsEntryCount	Source/Bnclient/BNNews	sourcemap	36	36	0	1.000	MATCH		73	0
-0051d860	0051da2b	Bnclient::BnSend::NET_SID_CLIENT_Incoming0x46	Source/Bnclient/BNNews	sourcemap	141	141	0	0.993	MATCH	16 refs unverified	456	0
-0051da30	0051dbed	Bnclient::BnSend::BNNEWS_LoadCachedNews	Source/Bnclient/BNNews	sourcemap	144	144	0	0.993	MATCH	22 refs unverified	441	0
-0051dbf0	0051dc6e	Bnclient::BnSend::NET_SID_CLIENT_Send_0x46_NewsInfo	Source/Bnclient/BnSend	sourcemap	36	36	0	0.972	MATCH	11 refs unverified	126	0
-0051dc70	0051dc7a	Bnclient::BnSend::BNSEND_GetTime32	Source/Bnclient/BnSend	sourcemap	4	4	0	1.000	MATCH		10	0
-0051dc80	0051dcc6	Bnclient::BnSend::BNSEND_HashCDKeyData	Source/Bnclient/BnSend	sourcemap	28	28	0	1.000	MATCH	1 refs unverified	70	0
-0051dcd0	0051dd0a	Bnclient::BnSend::BNNEWS_TransformCDKeyCharacter	Source/Bnclient/BnSend	sourcemap	27	27	0	1.000	MATCH		58	0
+0051d2d0	0051d2d1	Bnclient::Debug::BnclientDebugTrace4	Source/Bnclient/Debug	sourcemap	1	1	0	1.000	MATCH		1	0
+0051d2e0	0051d2e1	Bnclient::Debug::BnclientDebugTrace5	Source/Bnclient/Debug	sourcemap	1	1	0	1.000	MATCH		1	0
+0051d2f0	0051d329	Bnclient::BnSend::BNNewsRoundToPowerOfTwo	Source/Bnclient/BNNews	sourcemap	21	21	0	1.000	MATCH		57	0
+0051d330	0051d34f	Bnclient::BnSend::BNNewsRoundUpToMultiple	Source/Bnclient/BNNews	sourcemap	16	16	0	1.000	MATCH		31	0
+0051d350	0051d364	Bnclient::BnSend::CopyNewsEntry	Source/Bnclient/BNNews	sourcemap	11	11	0	1.000	MATCH		20	0
+0051d370	0051d50e	Bnclient::BnSend::BNNewsSaveToCache	Source/Bnclient/BNNews	sourcemap	138	138	0	0.993	MATCH	8 refs unverified	405	0
+0051d510	0051d567	Bnclient::BnSend::BNNewsInvokeCallbacks	Source/Bnclient/BNNews	sourcemap	25	25	0	1.000	MATCH	6 refs unverified	87	0
+0051d570	0051d587	Bnclient::BnSend::TSFixedArrayUiDestructor	Source/Bnclient/BNNews	sourcemap	9	9	0	0.889	MATCH	1 refs unverified	23	0
+0051d590	0051d5c8	Bnclient::BnSend::BNNewsFreeNewsTable	Source/Bnclient/BNNews	sourcemap	23	23	0	0.957	MATCH	1 refs unverified	56	0
+0051d5d0	0051d66a	Bnclient::BnSend::BNNewsReallocateNewsTable	Source/Bnclient/BNNews	sourcemap	61	61	0	0.951	MATCH	3 refs unverified	151	0
+0051d670	0051d687	Bnclient::BnSend::TSFixedArrayUiDestructor2	Source/Bnclient/BNNews	sourcemap	9	9	0	0.889	MATCH	1 refs unverified	23	0
+0051d690	0051d6a0	Bnclient::BnSend::Unknown1	Source/Bnclient/BNNews	sourcemap	7	7	0	1.000	MATCH		16	0
+0051d6a0	0051d6cf	Bnclient::BnSend::BNNewsClearNewsTable	Source/Bnclient/BNNews	sourcemap	15	15	0	0.933	MATCH	1 refs unverified	47	0
+0051d6d0	0051d716	Bnclient::BnSend::BNNewsEnsureCapacityWithGrowth	Source/Bnclient/BNNews	sourcemap	33	33	0	1.000	MATCH		70	0
+0051d720	0051d730	Bnclient::BnSend::Unknown2	Source/Bnclient/BNNews	sourcemap	7	7	0	1.000	MATCH		16	0
+0051d730	0051d747	Bnclient::BnSend::FreeNewsTableBuffer	Source/Bnclient/BNNews	sourcemap	9	9	0	0.889	MATCH	1 refs unverified	23	0
+0051d750	0051d795	Bnclient::BnSend::BNNewsShutdown	Source/Bnclient/BNNews	sourcemap	19	19	0	0.947	MATCH	8 refs unverified	69	0
+0051d7a0	0051d7ee	Bnclient::BnSend::BNNewsAllocNewsEntry	Source/Bnclient/BNNews	sourcemap	34	34	0	1.000	MATCH		78	0
+0051d7f0	0051d807	Bnclient::BnSend::BNNewsEnsureCapacity	Source/Bnclient/BNNews	sourcemap	10	10	0	1.000	MATCH		23	0
+0051d810	0051d859	Bnclient::BnSend::BNNewsSetNewsEntryCount	Source/Bnclient/BNNews	sourcemap	36	36	0	1.000	MATCH		73	0
+0051d860	0051da2b	Bnclient::BnSend::ReceiveNewsInfo	Source/Bnclient/BNNews	sourcemap	141	141	0	0.993	MATCH	16 refs unverified	456	0
+0051da30	0051dbed	Bnclient::BnSend::BNNewsLoadCachedNews	Source/Bnclient/BNNews	sourcemap	144	144	0	0.993	MATCH	22 refs unverified	441	0
+0051dbf0	0051dc6e	Bnclient::BnSend::SendNewsInfo	Source/Bnclient/BnSend	sourcemap	36	36	0	0.972	MATCH	11 refs unverified	126	0
+0051dc70	0051dc7a	Bnclient::BnSend::GetTime32	Source/Bnclient/BnSend	sourcemap	4	4	0	1.000	MATCH		10	0
+0051dc80	0051dcc6	Bnclient::BnSend::HashCDKeyData	Source/Bnclient/BnSend	sourcemap	28	28	0	1.000	MATCH	1 refs unverified	70	0
+0051dcd0	0051dd0a	Bnclient::BnSend::sBNNewsTransformCDKeyCharacter	Source/Bnclient/BnSend	sourcemap	27	27	0	1.000	MATCH		58	0
 0051dd10	0051dd20	Bnclient::BnSend::BNSEND_NibbleToHexDigit	Source/Bnclient/BnSend	sourcemap	7	7	0	1.000	MATCH		16	0
-0051dd20	0051dd3b	Bnclient::BnSend::Unreferenced_0051dd20	Source/Bnclient/BnSend	sourcemap	11	11	0	1.000	MATCH		27	0
+0051dd20	0051dd3b	Bnclient::BnSend::HexDigitToNibble	Source/Bnclient/BnSend	sourcemap	11	11	0	1.000	MATCH		27	0
 0051dd40	0051dd4b	Bnclient::BnSend::BNSEND_LookupCDKeyChar	Source/Bnclient/BnSend	sourcemap	3	3	0	1.000	MATCH	1 refs unverified	11	0
-0051dd50	0051ddc2	Bnclient::BnSend::BNSEND_CalculateCDKeyChecksum	Source/Bnclient/BnSend	sourcemap	39	39	0	1.000	MATCH	2 refs unverified	114	0
-0051ddd0	0051df8e	Bnclient::BnSend::BNSEND_DecodeCDKeyString	Source/Bnclient/BnSend	sourcemap	157	157	0	1.000	MATCH	1 refs unverified	430	0
-0051df90	0051dfb3	Bnclient::BnSend::BNNEWS_DecodeCDKey26Char	Source/Bnclient/BnSend	sourcemap	15	15	0	1.000	MATCH		35	0
-0051dfc0	0051e0a7	Bnclient::BnSend::BNSEND_PrepareCDKeyHash	Source/Bnclient/BnSend	sourcemap	80	80	0	1.000	MATCH	1 refs unverified	231	0
-0051e0b0	0051e233	Bnclient::BnSend::NET_SID_CLIENT_Send_0x42_CDKey3	Source/Bnclient/BnSend	sourcemap	105	105	0	1.000	MATCH	8 refs unverified	387	0
-0051e240	0051e262	Bnclient::BnSend::Unreferenced_0051e240	Source/Bnclient/BnSend	sourcemap	12	12	0	1.000	MATCH		34	0
-0051e270	0051e340	Bnclient::BnSend::BNNEWS_DecodeCDKeys	Source/Bnclient/BnSend	sourcemap	78	78	0	1.000	MATCH	1 refs unverified	208	0
-0051e340	0051e368	Bnclient::BnSend::BNSEND_HashCDKeyByType	Source/Bnclient/BnSend	sourcemap	19	19	0	1.000	MATCH		40	0
-0051e370	0051e3aa	Bnclient::BnSend::BNSEND_SendRawBytes	Source/Bnclient/BnSend	sourcemap	17	17	0	1.000	MATCH	4 refs unverified	58	0
-0051e3b0	0051e3c6	Bnclient::BnSend::BNSEND_SendString	Source/Bnclient/BnSend	sourcemap	6	6	0	1.000	MATCH	1 refs unverified	22	0
-0051e3d0	0051e431	Bnclient::BnSend::NET_SID_CLIENT_Send_0x33_GetFileTime	Source/Bnclient/BnSend	sourcemap	27	27	0	1.000	MATCH	1 refs unverified	97	0
-0051e440	0051e48f	Bnclient::BnDownload::BNDOWNLOAD_WriteFileWithTimestamp	Source/Bnclient/BnDownload	sourcemap	33	33	0	1.000	MATCH		79	0
-0051e490	0051e5c7	Bnclient::BnDownload::NET_CopyDllFromArchive	Source/Bnclient/BnDownload	sourcemap	114	114	0	1.000	MATCH		311	0
-0051e5d0	0051e5db	Bnclient::BnDownload::BNDOWNLOAD_SetCancelFlag	Source/Bnclient/BnDownload	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	11	0
-0051e5e0	0051e5ec	Bnclient::BnDownload::BNDOWNLOAD_HasActiveDownloads	Source/Bnclient/BnDownload	sourcemap	4	4	0	1.000	MATCH	1 refs unverified	12	0
-0051e5f0	0051e634	Bnclient::BnDownload::NET_RecvExact	Source/Bnclient/BnDownload	sourcemap	31	31	0	1.000	MATCH	1 refs unverified	68	0
-0051e640	0051e6c7	Bnclient::BnDownload::BNDOWNLOAD_GetCachedFileSize	Source/Bnclient/BnDownload	sourcemap	58	58	0	1.000	MATCH		135	0
-0051e6d0	0051e914	Bnclient::BnDownload::BNDOWNLOAD_PerformCheckRevision	Source/Bnclient/BnDownload	sourcemap	171	171	0	1.000	MATCH	6 refs unverified	580	0
-0051e920	0051e9cc	Bnclient::BnDownload::BNDOWNLOAD_ExtractFileFromArchive	Source/Bnclient/BnDownload	sourcemap	68	68	0	1.000	MATCH		172	0
-0051e9d0	0051ea1a	Bnclient::BnDownload::BNDOWNLOAD_LaunchVerifiedExecutables	Source/Bnclient/BnDownload	sourcemap	33	33	0	1.000	MATCH		74	0
-0051ea20	0051ea36	Bnclient::BnDownload::BNDOWNLOAD_UpdateProgressPercent	Source/Bnclient/BnDownload	sourcemap	9	9	0	1.000	MATCH	1 refs unverified	22	0
-0051ea40	0051ea6d	Bnclient::BnDownload::BNDOWNLOAD_ResetState	Source/Bnclient/BnDownload	sourcemap	12	12	0	1.000	MATCH	5 refs unverified	45	0
-0051ea70	0051ea76	Bnclient::BnDownload::BNDOWNLOAD_GetProgress	Source/Bnclient/BnDownload	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
-0051ea80	0051ea96	Bnclient::BnDownload::BNDOWNLOAD_SetPatchFilename	Source/Bnclient/BnDownload	sourcemap	6	6	0	1.000	MATCH	1 refs unverified	22	0
-0051eaa0	0051eaac	Bnclient::BnDownload::BNDOWNLOAD_HasPatchFilename	Source/Bnclient/BnDownload	sourcemap	4	4	0	1.000	MATCH	1 refs unverified	12	0
-0051eab0	0051eba2	Bnclient::BnDownload::BnetDownloadFile	Source/Bnclient/BnDownload	sourcemap	90	90	0	1.000	MATCH	3 refs unverified	242	0
-0051ebb0	0051ecf5	Bnclient::BnDownload::BNDOWNLOAD_RecvFileFromSocket	Source/Bnclient/BnDownload	sourcemap	112	112	0	1.000	MATCH	5 refs unverified	322	0
-0051ed00	0051f2c4	Bnclient::BnDownload::BNDOWNLOAD_ProcessPrepatchList	Source/Bnclient/BnDownload	sourcemap	423	423	0	0.998	MATCH	3 refs unverified	1465	0
-0051f2d0	0051f308	Bnclient::BnDownload::BNDOWNLOAD_ApplyPrepatch	Source/Bnclient/BnDownload	sourcemap	25	25	0	1.000	MATCH		56	0
-0051f310	0051f904	Bnclient::BnDownload::BnetDownloadFile_II	Source/Bnclient/BnDownload	sourcemap	377	377	0	0.997	MATCH	27 refs unverified	1518	0
-0051f910	0051faa4	Bnclient::BnDownload::BNDOWNLOAD_InitiateFileDownload	Source/Bnclient/BnDownload	sourcemap	138	138	0	0.993	MATCH	2 refs unverified	404	0
-0051fab0	0052001c	Bnclient::BnDownload::NET_BNFTP_CLIENT_ProcessFile	Source/Bnclient/BnDownload	sourcemap	418	418	0	1.000	MATCH	9 refs unverified	1363	0
-00520020	005201db	Bnclient::BnDownload::BNDOWNLOAD_InitiatePatchDownload	Source/Bnclient/BnDownload	sourcemap	153	153	0	0.993	MATCH	7 refs unverified	443	0
-005201e0	005201fd	Bnclient::BNMESSQUEUE_Initialize	Source/Bnclient/BnMessQueue	sourcemap	7	7	0	1.000	MATCH	4 refs unverified	29	0
-00520200	0052020c	Bnclient::BNMESSQUEUE_Shutdown	Source/Bnclient/BnMessQueue	sourcemap	3	3	0	1.000	MATCH	1 refs unverified	12	0
-00520210	005202e9	Bnclient::BNMESSQUEUE_EnqueueBytes	Source/Bnclient/BnMessQueue	sourcemap	67	67	0	0.985	MATCH	9 refs unverified	217	0
-005202f0	005203b0	Bnclient::BNMESSQUEUE_EnqueueString	Source/Bnclient/BnMessQueue	sourcemap	59	59	0	0.983	MATCH	7 refs unverified	192	0
-005203b0	00520431	Bnclient::BNMESSQUEUE_DequeueMessage	Source/Bnclient/BnMessQueue	sourcemap	42	42	0	1.000	MATCH	7 refs unverified	129	0
-00520440	00520495	Bnclient::BNMESSQUEUE_ClearAll	Source/Bnclient/BnMessQueue	sourcemap	22	22	0	1.000	MATCH	4 refs unverified	79	0
-005204a0	005204cf	Bnclient::BNMESSQUEUE_SetStateIfZero	Source/Bnclient/BnMessQueue	sourcemap	12	12	0	1.000	MATCH	4 refs unverified	47	0
-005204d0	00520513	Bnclient::BNMESSQUEUE_SetStateWithString	Source/Bnclient/BnMessQueue	sourcemap	19	19	0	1.000	MATCH	5 refs unverified	67	0
-00520520	00520546	Bnclient::SID_SetStateFlag1	Source/Bnclient/BnMessQueue	sourcemap	10	10	0	1.000	MATCH	3 refs unverified	38	0
-00520550	00520576	Bnclient::SID_SetStateFlag2	Source/Bnclient/BnMessQueue	sourcemap	10	10	0	1.000	MATCH	3 refs unverified	38	0
-00520580	005205ed	Bnclient::_net_sid::NET_SID_CLIENT_GetStateAndClear	Source/Bnclient/BnMessQueue	sourcemap	27	27	0	0.963	MATCH	8 refs unverified	109	0
-005205f0	00520630	Bnclient::_net_sid::SID_GetState	Source/Bnclient/net_sid	sourcemap	16	16	0	1.000	MATCH	6 refs unverified	64	0
-00520630	00520646	Bnclient::_net_sid::NET_SID_CLIENT_SetChannelName	Source/Bnclient/net_sid	sourcemap	6	6	0	1.000	MATCH	1 refs unverified	22	0
-00520650	00520656	Bnclient::_net_sid::NET_SID_CLIENT_GetChannelNamePtr	Source/Bnclient/net_sid	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
-00520660	00520672	Bnclient::_net_sid::NET_SID_CLIENT_Incoming_ChatEvent	Source/Bnclient/net_sid	sourcemap	7	7	0	1.000	MATCH		18	0
-00520680	005206a3	Bnclient::_net_sid::Unreferenced_00520680	Source/Bnclient/net_sid	sourcemap	6	6	0	1.000	MATCH		35	0
-005206b0	005209c8	Bnclient::_net_sid::XSHA1_Transform	Source/Bnclient/net_sid	sourcemap	250	250	0	1.000	MATCH		786	0
+0051dd50	0051ddc2	Bnclient::BnSend::sCalcCDKeyChecksum	Source/Bnclient/BnSend	sourcemap	39	39	0	1.000	MATCH	2 refs unverified	114	0
+0051ddd0	0051df8e	Bnclient::BnSend::DecodeCDKeyString	Source/Bnclient/BnSend	sourcemap	157	157	0	1.000	MATCH	1 refs unverified	430	0
+0051df90	0051dfb3	Bnclient::BnSend::BNNewsDecodeCDKey26Char	Source/Bnclient/BnSend	sourcemap	15	15	0	1.000	MATCH		35	0
+0051dfc0	0051e0a7	Bnclient::BnSend::sPrepareCDKeyHash	Source/Bnclient/BnSend	sourcemap	80	80	0	1.000	MATCH	1 refs unverified	231	0
+0051e0b0	0051e233	Bnclient::BnSend::SendCDKey3	Source/Bnclient/BnSend	sourcemap	105	105	0	1.000	MATCH	8 refs unverified	387	0
+0051e240	0051e262	Bnclient::BnSend::DecodeAndSendCDKey3	Source/Bnclient/BnSend	sourcemap	12	12	0	1.000	MATCH		34	0
+0051e270	0051e340	Bnclient::BnSend::BNNewsDecodeCDKeys	Source/Bnclient/BnSend	sourcemap	78	78	0	1.000	MATCH	1 refs unverified	208	0
+0051e340	0051e368	Bnclient::BnSend::HashCDKeyByType	Source/Bnclient/BnSend	sourcemap	19	19	0	1.000	MATCH		40	0
+0051e370	0051e3aa	Bnclient::BnSend::SendRawBytes	Source/Bnclient/BnSend	sourcemap	17	17	0	1.000	MATCH	4 refs unverified	58	0
+0051e3b0	0051e3c6	Bnclient::BnSend::SendString	Source/Bnclient/BnSend	sourcemap	6	6	0	1.000	MATCH	1 refs unverified	22	0
+0051e3d0	0051e431	Bnclient::BnSend::SendGetFileTime	Source/Bnclient/BnSend	sourcemap	27	27	0	1.000	MATCH	1 refs unverified	97	0
+0051e440	0051e48f	Bnclient::BnDownload::sWriteFileWithTimestamp	Source/Bnclient/BnDownload	sourcemap	33	33	0	1.000	MATCH		79	0
+0051e490	0051e5c7	Bnclient::BnDownload::sCopyDllFromArchive	Source/Bnclient/BnDownload	sourcemap	114	114	0	1.000	MATCH		311	0
+0051e5d0	0051e5db	Bnclient::BnDownload::SetCancelFlag	Source/Bnclient/BnDownload	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	11	0
+0051e5e0	0051e5ec	Bnclient::BnDownload::HasActiveDownloads	Source/Bnclient/BnDownload	sourcemap	4	4	0	1.000	MATCH	1 refs unverified	12	0
+0051e5f0	0051e634	Bnclient::BnDownload::sReceiveExact	Source/Bnclient/BnDownload	sourcemap	31	31	0	1.000	MATCH	1 refs unverified	68	0
+0051e640	0051e6c7	Bnclient::BnDownload::sGetCachedFileSize	Source/Bnclient/BnDownload	sourcemap	58	58	0	1.000	MATCH		135	0
+0051e6d0	0051e914	Bnclient::BnDownload::PerformCheckRevision	Source/Bnclient/BnDownload	sourcemap	171	171	0	1.000	MATCH	6 refs unverified	580	0
+0051e920	0051e9cc	Bnclient::BnDownload::ExtractFileFromArchive	Source/Bnclient/BnDownload	sourcemap	68	68	0	1.000	MATCH		172	0
+0051e9d0	0051ea1a	Bnclient::BnDownload::sLaunchVerifiedExecutables	Source/Bnclient/BnDownload	sourcemap	33	33	0	1.000	MATCH		74	0
+0051ea20	0051ea36	Bnclient::BnDownload::UpdateProgressPercent	Source/Bnclient/BnDownload	sourcemap	9	9	0	1.000	MATCH	1 refs unverified	22	0
+0051ea40	0051ea6d	Bnclient::BnDownload::ResetState	Source/Bnclient/BnDownload	sourcemap	12	12	0	1.000	MATCH	5 refs unverified	45	0
+0051ea70	0051ea76	Bnclient::BnDownload::GetProgress	Source/Bnclient/BnDownload	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
+0051ea80	0051ea96	Bnclient::BnDownload::SetPatchFilename	Source/Bnclient/BnDownload	sourcemap	6	6	0	1.000	MATCH	1 refs unverified	22	0
+0051eaa0	0051eaac	Bnclient::BnDownload::HasPatchFilename	Source/Bnclient/BnDownload	sourcemap	4	4	0	1.000	MATCH	1 refs unverified	12	0
+0051eab0	0051eba2	Bnclient::BnDownload::sBnetDownloadFile	Source/Bnclient/BnDownload	sourcemap	90	90	0	1.000	MATCH	3 refs unverified	242	0
+0051ebb0	0051ecf5	Bnclient::BnDownload::sReceiveFileFromSocket	Source/Bnclient/BnDownload	sourcemap	112	112	0	1.000	MATCH	5 refs unverified	322	0
+0051ed00	0051f2c4	Bnclient::BnDownload::ProcessPrepatchList	Source/Bnclient/BnDownload	sourcemap	423	423	0	0.998	MATCH	3 refs unverified	1465	0
+0051f2d0	0051f308	Bnclient::BnDownload::ApplyPrepatch	Source/Bnclient/BnDownload	sourcemap	25	25	0	1.000	MATCH		56	0
+0051f310	0051f904	Bnclient::BnDownload::BnetDownloadFileII	Source/Bnclient/BnDownload	sourcemap	377	377	0	0.997	MATCH	27 refs unverified	1518	0
+0051f910	0051faa4	Bnclient::BnDownload::InitiateFileDownload	Source/Bnclient/BnDownload	sourcemap	138	138	0	0.993	MATCH	2 refs unverified	404	0
+0051fab0	0052001c	Bnclient::BnDownload::BNFTPProcessFile	Source/Bnclient/BnDownload	sourcemap	418	418	0	1.000	MATCH	9 refs unverified	1363	0
+00520020	005201db	Bnclient::BnDownload::InitiatePatchDownload	Source/Bnclient/BnDownload	sourcemap	153	153	0	0.993	MATCH	7 refs unverified	443	0
+005201e0	005201fd	Bnclient::BNMessQueueInit	Source/Bnclient/BnMessQueue	sourcemap	7	7	0	1.000	MATCH	4 refs unverified	29	0
+00520200	0052020c	Bnclient::BNMessQueueShutdown	Source/Bnclient/BnMessQueue	sourcemap	3	3	0	1.000	MATCH	1 refs unverified	12	0
+00520210	005202e9	Bnclient::BNMessQueueEnqueueBytes	Source/Bnclient/BnMessQueue	sourcemap	67	67	0	0.985	MATCH	9 refs unverified	217	0
+005202f0	005203b0	Bnclient::BNMessQueueEnqueueString	Source/Bnclient/BnMessQueue	sourcemap	59	59	0	0.983	MATCH	7 refs unverified	192	0
+005203b0	00520431	Bnclient::BNMessQueueDequeueMessage	Source/Bnclient/BnMessQueue	sourcemap	42	42	0	1.000	MATCH	7 refs unverified	129	0
+00520440	00520495	Bnclient::BNMessQueueClearAll	Source/Bnclient/BnMessQueue	sourcemap	22	22	0	1.000	MATCH	4 refs unverified	79	0
+005204a0	005204cf	Bnclient::BNMessQueueSetStateIfZero	Source/Bnclient/BnMessQueue	sourcemap	12	12	0	1.000	MATCH	4 refs unverified	47	0
+005204d0	00520513	Bnclient::BNMessQueueSetStateWithString	Source/Bnclient/BnMessQueue	sourcemap	19	19	0	1.000	MATCH	5 refs unverified	67	0
+00520520	00520546	Bnclient::SIDSetStateFlag1	Source/Bnclient/BnMessQueue	sourcemap	10	10	0	1.000	MATCH	3 refs unverified	38	0
+00520550	00520576	Bnclient::SIDSetStateFlag2	Source/Bnclient/BnMessQueue	sourcemap	10	10	0	1.000	MATCH	3 refs unverified	38	0
+00520580	005205ed	Bnclient::_net_sid::GetStateAndClear	Source/Bnclient/BnMessQueue	sourcemap	27	27	0	0.963	MATCH	8 refs unverified	109	0
+005205f0	00520630	Bnclient::_net_sid::SIDGetState	Source/Bnclient/net_sid	sourcemap	16	16	0	1.000	MATCH	6 refs unverified	64	0
+00520630	00520646	Bnclient::_net_sid::SetChannelName	Source/Bnclient/net_sid	sourcemap	6	6	0	1.000	MATCH	1 refs unverified	22	0
+00520650	00520656	Bnclient::_net_sid::GetChannelNamePtr	Source/Bnclient/net_sid	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
+00520660	00520672	Bnclient::_net_sid::IncomingChatEvent	Source/Bnclient/net_sid	sourcemap	7	7	0	1.000	MATCH		18	0
+00520680	005206a3	Bnclient::_net_sid::XSHA1Init	Source/Bnclient/net_sid	sourcemap	6	6	0	1.000	MATCH		35	0
+005206b0	005209c8	Bnclient::_net_sid::XSHA1Transform	Source/Bnclient/net_sid	sourcemap	250	250	0	1.000	MATCH		786	0
 005209d0	00520a7a	Bnclient::_net_sid::XSHA1	Source/Bnclient/net_sid	sourcemap	59	59	0	1.000	MATCH	1 refs unverified	170	0
 00520a80	00520ac3	Bnclient::_net_sid::NET_SID_CLIENT_IsValidStringTail	Source/Bnclient/net_sid	sourcemap	31	31	0	1.000	MATCH		67	0
-00520ad0	00520adb	Bnclient::_net_sid::SID_SetReadyFlag	Source/Bnclient/net_sid	sourcemap	3	3	0	1.000	MATCH	1 refs unverified	11	0
-00520ae0	00520ae6	Bnclient::_net_sid::SID_GetReadyFlag	Source/Bnclient/net_sid	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
-00520af0	00520af6	Bnclient::_net_sid::SID_GetRealmLogonResult	Source/Bnclient/net_sid	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
-00520b00	00520b06	Bnclient::_net_sid::NET_SID_CLIENT_GetCDKeyInUseByUsernamePtr	Source/Bnclient/net_sid	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
-00520b10	00520b16	Bnclient::_net_sid::NET_SID_CLIENT_GetResponseCount2	Source/Bnclient/net_sid	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
-00520b20	00520b26	Bnclient::_net_sid::NET_SID_CLIENT_GetResponseCount1	Source/Bnclient/net_sid	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
-00520b30	00520b68	Bnclient::_net_sid::SID_InitializeProtocolState	Source/Bnclient/net_sid	sourcemap	15	15	0	1.000	MATCH	4 refs unverified	56	0
-00520b70	00520bec	Bnclient::_net_sid::NET_SID_CLIENT_WaitForPacketId	Source/Bnclient/net_sid	sourcemap	49	49	0	1.000	MATCH	3 refs unverified	124	0
-00520bf0	00520bfb	Bnclient::_net_sid::NET_SID_CLIENT_GetRequiredAnswer	Source/Bnclient/net_sid	sourcemap	3	3	0	1.000	MATCH	1 refs unverified	11	0
-00520c00	00520c16	Bnclient::_net_sid::NET_SID_CLIENT_ResetRequireResponse	Source/Bnclient/net_sid	sourcemap	7	7	0	1.000	MATCH	2 refs unverified	22	0
-00520c20	00520c2b	Bnclient::_net_sid::SID_GetPacketResponseFlag	Source/Bnclient/net_sid	sourcemap	3	3	0	1.000	MATCH	1 refs unverified	11	0
-00520c30	00520c3b	Bnclient::_net_sid::Unreferenced_00520c30	Source/Bnclient/net_sid	sourcemap	3	3	0	1.000	MATCH	1 refs unverified	11	0
-00520c40	00520c46	Bnclient::_net_sid::NET_SID_CLIENT_IncomingReturn	Source/Bnclient/net_sid	sourcemap	2	2	0	1.000	MATCH		6	0
-00520c50	00520c5d	Bnclient::_net_sid::NET_SID_CLIENT_Incoming_CreateAccount	Source/Bnclient/net_sid	sourcemap	4	4	0	1.000	MATCH	1 refs unverified	13	0
-00520c60	00520c72	Bnclient::_net_sid::NET_SID_CLIENT_Incoming_CreateAccount2	Source/Bnclient/net_sid	sourcemap	5	5	0	1.000	MATCH	2 refs unverified	18	0
-00520c80	00520ca6	Bnclient::_net_sid::NET_SID_CLIENT_Incoming_ChangePassword	Source/Bnclient/net_sid	sourcemap	9	9	0	1.000	MATCH	2 refs unverified	38	0
-00520cb0	00520d4b	Bnclient::_net_sid::NET_SID_CLIENT_Incoming_ClientId	Source/Bnclient/net_sid	sourcemap	50	50	0	1.000	MATCH		155	0
-00520d50	00520d5d	Bnclient::_net_sid::NET_SID_CLIENT_Incoming_LogonChallenge	Source/Bnclient/net_sid	sourcemap	4	4	0	1.000	MATCH		13	0
-00520d60	00520d70	Bnclient::_net_sid::NET_SID_CLIENT_Incoming_StartAdvEx3	Source/Bnclient/net_sid	sourcemap	5	5	0	1.000	MATCH	1 refs unverified	16	0
-00520d70	00520d9d	Bnclient::_net_sid::NET_SID_CLIENT_Incoming_LogonChallengeEx	Source/Bnclient/net_sid	sourcemap	13	13	0	1.000	MATCH		45	0
-00520da0	00520db2	Bnclient::_net_sid::NET_SID_CLIENT_Incoming_LogonResponse	Source/Bnclient/net_sid	sourcemap	6	6	0	1.000	MATCH	1 refs unverified	18	0
-00520dc0	00520e44	Bnclient::_net_sid::NET_SID_CLIENT_Incoming_LogonResponse2	Source/Bnclient/net_sid	sourcemap	26	26	0	1.000	MATCH	1 refs unverified	102	0
-00520e50	00520f56	Bnclient::_net_sid::NET_SID_CLIENT_Incoming_ReportVersion	Source/Bnclient/net_sid	sourcemap	94	94	0	0.989	MATCH	4 refs unverified	262	0
-00520f60	00520fbb	Bnclient::_net_sid::NET_SID_CLIENT_Incoming_StartVersioning	Source/Bnclient/net_sid	sourcemap	38	38	0	1.000	MATCH		91	0
-00520fc0	00520fd2	Bnclient::_net_sid::NET_SID_CLIENT_Incoming_Ping	Source/Bnclient/net_sid	sourcemap	7	7	0	1.000	MATCH		18	0
-00520fe0	00521094	Bnclient::_net_sid::NET_SID_CLIENT_Incoming_CDKey3	Source/Bnclient/net_sid	sourcemap	41	41	0	1.000	MATCH	6 refs unverified	150	0
-005210a0	005210bb	Bnclient::_net_sid::NET_SID_CLIENT_Incoming_ServerList	Source/Bnclient/net_sid	sourcemap	8	8	0	1.000	MATCH		27	0
-005210c0	005210cb	Bnclient::_net_sid::NET_SID_CLIENT_Incoming_GetChannelList	Source/Bnclient/net_sid	sourcemap	3	3	0	1.000	MATCH		11	0
-005210d0	005210db	Bnclient::_net_sid::NET_SID_CLIENT_Incoming_GetAdvListEx	Source/Bnclient/net_sid	sourcemap	3	3	0	1.000	MATCH		11	0
-005210e0	005210e6	Bnclient::_net_sid::NET_SID_CLIENT_Incoming_Announcement	Source/Bnclient/net_sid	sourcemap	2	2	0	1.000	MATCH		6	0
-005210f0	0052110d	Bnclient::_net_sid::NET_SID_CLIENT_Incoming_EnterChat	Source/Bnclient/net_sid	sourcemap	10	10	0	1.000	MATCH		29	0
-00521110	0052114a	Bnclient::_net_sid::NET_SID_CLIENT_Incoming_GetFileTime	Source/Bnclient/net_sid	sourcemap	21	21	0	1.000	MATCH		58	0
-00521150	005211c8	Bnclient::_net_sid::NET_SID_CLIENT_Incoming_CheckAd	Source/Bnclient/net_sid	sourcemap	49	49	0	1.000	MATCH	2 refs unverified	120	0
-005211d0	005211db	Bnclient::_net_sid::NET_SID_CLIENT_Incoming_QueryRealms2	Source/Bnclient/net_sid	sourcemap	3	3	0	1.000	MATCH		11	0
-005211e0	005211eb	Bnclient::_net_sid::NET_SID_CLIENT_Incoming_QueryAdURL	Source/Bnclient/net_sid	sourcemap	3	3	0	1.000	MATCH		11	0
-005211f0	005211fb	Bnclient::_net_sid::NET_SID_CLIENT_Incoming_LogonRealmEx	Source/Bnclient/net_sid	sourcemap	3	3	0	1.000	MATCH		11	0
-00521200	0052120b	Bnclient::_net_sid::NET_SID_CLIENT_Incoming_ReadUserData	Source/Bnclient/net_sid	sourcemap	3	3	0	1.000	MATCH		11	0
-00521210	00521215	Bnclient::_net_sid::NET_SID_CLIENT_Incoming_NewsInfo	Source/Bnclient/net_sid	sourcemap	1	1	0	1.000	MATCH		5	0
-00521220	005212c6	Bnclient::_net_sid::NET_SID_CLIENT_Incoming_AuthInfo	Source/Bnclient/net_sid	sourcemap	63	63	0	0.984	MATCH	1 refs unverified	166	0
-005212d0	005215af	Bnclient::_net_sid::NET_SID_CLIENT_Incoming_AuthCheck	Source/Bnclient/net_sid	sourcemap	197	197	0	0.995	MATCH	12 refs unverified	735	0
-005215b0	005216b0	Bnclient::_net_sid::NET_SID_CLIENT_Incoming_AuthAccountCreate	Source/Bnclient/net_sid	sourcemap	41	41	0	1.000	MATCH	9 refs unverified	204	0
-005216b0	0052175d	Bnclient::_net_sid::NET_SID_CLIENT_Incoming_AuthAccountLogon	Source/Bnclient/net_sid	sourcemap	53	53	0	1.000	MATCH	1 refs unverified	173	0
-00521760	005217f2	Bnclient::_net_sid::NET_SID_CLIENT_Incoming_AuthAccountLogonProof	Source/Bnclient/net_sid	sourcemap	39	39	0	1.000	MATCH	2 refs unverified	146	0
-00521800	00521891	Bnclient::_net_sid::NET_SID_CLIENT_Incoming_AuthAccountChange	Source/Bnclient/net_sid	sourcemap	46	46	0	1.000	MATCH		145	0
-005218a0	00521942	Bnclient::_net_sid::NET_SID_CLIENT_Incoming_AuthAccountChangeProof	Source/Bnclient/net_sid	sourcemap	49	49	0	1.000	MATCH	2 refs unverified	162	0
-00521950	005219a4	Bnclient::_net_sid::NET_SID_CLIENT_Incoming_AuthAccountUpgrade	Source/Bnclient/net_sid	sourcemap	27	27	0	1.000	MATCH		84	0
-005219b0	00521aa1	Bnclient::_net_sid::NET_SID_CLIENT_Incoming_AuthAccountUpgradeProof	Source/Bnclient/net_sid	sourcemap	56	56	0	1.000	MATCH	5 refs unverified	241	0
-00521ab0	00521ac0	Bnclient::_net_sid::NET_SID_CLIENT_Incoming_SetEmail	Source/Bnclient/net_sid	sourcemap	4	4	0	1.000	MATCH		16	0
-00521ac0	00521add	Bnclient::_net_sid::NET_SID_CLIENT_Incoming_OptionalWork	Source/Bnclient/net_sid	sourcemap	10	10	0	1.000	MATCH		29	0
-00521ae0	00521afd	Bnclient::_net_sid::NET_SID_CLIENT_Incoming_RequiredWork	Source/Bnclient/net_sid	sourcemap	10	10	0	1.000	MATCH		29	0
-00521b00	00521b38	Bnclient::_net_sid::NET_SID_CLIENT_IncomingPacketHandler	Source/Bnclient/net_sid	sourcemap	24	24	0	1.000	MATCH	2 refs unverified	56	0
-00521b40	00521b4a	Bnclient::_net_sid::NET_SID_GetTime32_00521b40	Source/Bnclient/net_sid	sourcemap	4	4	0	1.000	MATCH		10	0
-00521b50	00521b83	Bnclient::_net_sid::NET_SID_CLIENT_InitializeSRP	Source/Bnclient/net_sid	sourcemap	13	13	0	0.846	MATCH	6 refs unverified	51	0
-00521b90	00521b9a	Bnclient::_net_sid::NET_SID_CLIENT_FreeSRP	Source/Bnclient/net_sid	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	10	0
-00521ba0	00521be7	Bnclient::_net_sid::Unreferenced_00521ba0	Source/Bnclient/net_sid	sourcemap	26	26	0	1.000	MATCH		71	0
-00521bf0	00521db1	Bnclient::_net_sid::NET_SID_CLIENT_Send_0x50_AuthInfo	Source/Bnclient/net_sid	sourcemap	118	118	0	1.000	MATCH	1 refs unverified	449	0
-00521dc0	00521f54	Bnclient::_net_sid::NET_SID_CLIENT_Send_0x51_AuthCheck	Source/Bnclient/net_sid	sourcemap	110	110	0	1.000	MATCH	6 refs unverified	404	0
-00521f60	00522046	Bnclient::_net_sid::NET_SID_CLIENT_Send_0x53_AuthAccountLogon	Source/Bnclient/net_sid	sourcemap	65	65	0	1.000	MATCH	7 refs unverified	230	0
-00522050	005220b0	Bnclient::_net_sid::NET_SID_CLIENT_Resend_0x53_AuthAccountLogon	Source/Bnclient/net_sid	sourcemap	28	28	0	1.000	MATCH	3 refs unverified	96	0
-005220b0	00522124	Bnclient::_net_sid::NET_SID_CLIENT_Send_0x54_AuthAccountLogonProof	Source/Bnclient/net_sid	sourcemap	42	42	0	1.000	MATCH	5 refs unverified	116	0
-00522130	005221e3	Bnclient::_net_sid::NET_SID_CLIENT_Send_0x52_AuthAccountCreate	Source/Bnclient/net_sid	sourcemap	55	55	0	1.000	MATCH	2 refs unverified	179	0
-005221f0	0052230a	Bnclient::_net_sid::NET_SID_CLIENT_Send_0x55_AuthAccountChange	Source/Bnclient/net_sid	sourcemap	80	80	0	1.000	MATCH	9 refs unverified	282	0
-00522310	005223a0	Bnclient::_net_sid::NET_SID_CLIENT_Send_0x56_AuthAccountChangeProof	Source/Bnclient/net_sid	sourcemap	50	50	0	1.000	MATCH	7 refs unverified	144	0
-005223a0	005223e8	Bnclient::_net_sid::NET_SID_CLIENT_Send_0x57_AuthAccountUpgrade	Source/Bnclient/net_sid	sourcemap	21	21	0	1.000	MATCH	7 refs unverified	72	0
-005223f0	005224b8	Bnclient::_net_sid::NET_SID_CLIENT_Send_0x58_AuthAccountUpgradeProof	Source/Bnclient/net_sid	sourcemap	53	53	0	1.000	MATCH	4 refs unverified	200	0
-005224c0	005224d1	Bnclient::_net_sid::NET_SID_CLIENT_VerifyServerProof	Source/Bnclient/net_sid	sourcemap	5	5	0	1.000	MATCH	2 refs unverified	17	0
-005224e0	005224e6	Bnclient::_net_sid::NET_SID_CLIENT_GetSIDFlag2	Source/Bnclient/net_sid	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
-005224f0	005224fd	Bnclient::_net_sid::NET_SID_ClearSrpPassword	Source/Bnclient/net_sid	sourcemap	4	4	0	1.000	MATCH	1 refs unverified	13	0
-00522500	00522526	Bnclient::_net_sid::NET_SID_CLIENT_ExtractCDKeyNibble	Source/Bnclient/net_sid	sourcemap	16	16	0	1.000	MATCH		38	0
-00522530	0052256a	Bnclient::_net_sid::NET_SID_CLIENT_SetCDKeyNibble	Source/Bnclient/net_sid	sourcemap	25	25	0	1.000	MATCH		58	0
-00522570	00522592	Bnclient::_net_sid::Unreferenced_00522570	Source/Bnclient/net_sid	sourcemap	14	14	0	1.000	MATCH		34	0
-005225a0	005225d6	Bnclient::_net_sid::NET_SID_CLIENT_SetCDKeyBit	Source/Bnclient/net_sid	sourcemap	23	23	0	1.000	MATCH		54	0
-005225e0	00522642	Bnclient::_net_sid::NET_SID_CLIENT_BigNumMultiplyAccumulate	Source/Bnclient/net_sid	sourcemap	47	47	0	1.000	MATCH		98	0
-00522650	005226c1	Bnclient::_net_sid::NET_SID_CLIENT_ExpandCdKeyToBase5	Source/Bnclient/net_sid	sourcemap	39	39	0	1.000	MATCH	1 refs unverified	105	0
-005226d0	00522976	Bnclient::_net_sid::NET_SID_CLIENT_PermuteBitsLFSR	Source/Bnclient/net_sid	sourcemap	254	254	0	1.000	MATCH		678	0
-00522980	00522add	Bnclient::_net_sid::NET_SID_CLIENT_SubstitutionBoxShuffle	Source/Bnclient/net_sid	sourcemap	118	118	0	1.000	MATCH	5 refs unverified	346	0
-00522ae0	00522baa	Bnclient::_net_sid::NET_SID_CLIENT_TransformCdKeyToken	Source/Bnclient/net_sid	sourcemap	71	71	0	1.000	MATCH	1 refs unverified	202	0
-00522bb0	00522bba	Bnclient::_net_sid::NET_SID_GetTime32_00522bb0	Source/Bnclient/net_sid	sourcemap	4	4	0	1.000	MATCH		10	0
-00522bc0	00522c16	Bnclient::_net_sid::NET_SID_CLIENT_GenerateRandomString	Source/Bnclient/net_sid	sourcemap	36	36	0	1.000	MATCH		86	0
+00520ad0	00520adb	Bnclient::_net_sid::SIDSetReadyFlag	Source/Bnclient/net_sid	sourcemap	3	3	0	1.000	MATCH	1 refs unverified	11	0
+00520ae0	00520ae6	Bnclient::_net_sid::SIDGetReadyFlag	Source/Bnclient/net_sid	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
+00520af0	00520af6	Bnclient::_net_sid::SIDGetRealmLogonResult	Source/Bnclient/net_sid	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
+00520b00	00520b06	Bnclient::_net_sid::GetCDKeyInUseByUsernamePtr	Source/Bnclient/net_sid	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
+00520b10	00520b16	Bnclient::_net_sid::GetResponseCount2	Source/Bnclient/net_sid	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
+00520b20	00520b26	Bnclient::_net_sid::GetResponseCount1	Source/Bnclient/net_sid	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
+00520b30	00520b68	Bnclient::_net_sid::SIDInitProtocolState	Source/Bnclient/net_sid	sourcemap	15	15	0	1.000	MATCH	4 refs unverified	56	0
+00520b70	00520bec	Bnclient::_net_sid::WaitForPacketId	Source/Bnclient/net_sid	sourcemap	49	49	0	1.000	MATCH	3 refs unverified	124	0
+00520bf0	00520bfb	Bnclient::_net_sid::GetRequiredAnswer	Source/Bnclient/net_sid	sourcemap	3	3	0	1.000	MATCH	1 refs unverified	11	0
+00520c00	00520c16	Bnclient::_net_sid::ResetRequireResponse	Source/Bnclient/net_sid	sourcemap	7	7	0	1.000	MATCH	2 refs unverified	22	0
+00520c20	00520c2b	Bnclient::_net_sid::SIDGetPacketResponseFlag	Source/Bnclient/net_sid	sourcemap	3	3	0	1.000	MATCH	1 refs unverified	11	0
+00520c30	00520c3b	Bnclient::_net_sid::SetPacketResponseFlag	Source/Bnclient/net_sid	sourcemap	3	3	0	1.000	MATCH	1 refs unverified	11	0
+00520c40	00520c46	Bnclient::_net_sid::IncomingReturn	Source/Bnclient/net_sid	sourcemap	2	2	0	1.000	MATCH		6	0
+00520c50	00520c5d	Bnclient::_net_sid::IncomingCreateAccount	Source/Bnclient/net_sid	sourcemap	4	4	0	1.000	MATCH	1 refs unverified	13	0
+00520c60	00520c72	Bnclient::_net_sid::IncomingCreateAccount2	Source/Bnclient/net_sid	sourcemap	5	5	0	1.000	MATCH	2 refs unverified	18	0
+00520c80	00520ca6	Bnclient::_net_sid::IncomingChangePassword	Source/Bnclient/net_sid	sourcemap	9	9	0	1.000	MATCH	2 refs unverified	38	0
+00520cb0	00520d4b	Bnclient::_net_sid::IncomingClientId	Source/Bnclient/net_sid	sourcemap	50	50	0	1.000	MATCH		155	0
+00520d50	00520d5d	Bnclient::_net_sid::IncomingLogonChallenge	Source/Bnclient/net_sid	sourcemap	4	4	0	1.000	MATCH		13	0
+00520d60	00520d70	Bnclient::_net_sid::IncomingStartAdvEx3	Source/Bnclient/net_sid	sourcemap	5	5	0	1.000	MATCH	1 refs unverified	16	0
+00520d70	00520d9d	Bnclient::_net_sid::IncomingLogonChallengeEx	Source/Bnclient/net_sid	sourcemap	13	13	0	1.000	MATCH		45	0
+00520da0	00520db2	Bnclient::_net_sid::IncomingLogonResponse	Source/Bnclient/net_sid	sourcemap	6	6	0	1.000	MATCH	1 refs unverified	18	0
+00520dc0	00520e44	Bnclient::_net_sid::IncomingLogonResponse2	Source/Bnclient/net_sid	sourcemap	26	26	0	1.000	MATCH	1 refs unverified	102	0
+00520e50	00520f56	Bnclient::_net_sid::IncomingReportVersion	Source/Bnclient/net_sid	sourcemap	94	94	0	0.989	MATCH	4 refs unverified	262	0
+00520f60	00520fbb	Bnclient::_net_sid::IncomingStartVersioning	Source/Bnclient/net_sid	sourcemap	38	38	0	1.000	MATCH		91	0
+00520fc0	00520fd2	Bnclient::_net_sid::IncomingPing	Source/Bnclient/net_sid	sourcemap	7	7	0	1.000	MATCH		18	0
+00520fe0	00521094	Bnclient::_net_sid::IncomingCDKey3	Source/Bnclient/net_sid	sourcemap	41	41	0	1.000	MATCH	6 refs unverified	150	0
+005210a0	005210bb	Bnclient::_net_sid::IncomingServerList	Source/Bnclient/net_sid	sourcemap	8	8	0	1.000	MATCH		27	0
+005210c0	005210cb	Bnclient::_net_sid::IncomingGetChannelList	Source/Bnclient/net_sid	sourcemap	3	3	0	1.000	MATCH		11	0
+005210d0	005210db	Bnclient::_net_sid::IncomingGetAdvListEx	Source/Bnclient/net_sid	sourcemap	3	3	0	1.000	MATCH		11	0
+005210e0	005210e6	Bnclient::_net_sid::IncomingAnnouncement	Source/Bnclient/net_sid	sourcemap	2	2	0	1.000	MATCH		6	0
+005210f0	0052110d	Bnclient::_net_sid::IncomingEnterChat	Source/Bnclient/net_sid	sourcemap	10	10	0	1.000	MATCH		29	0
+00521110	0052114a	Bnclient::_net_sid::IncomingGetFileTime	Source/Bnclient/net_sid	sourcemap	21	21	0	1.000	MATCH		58	0
+00521150	005211c8	Bnclient::_net_sid::IncomingCheckAd	Source/Bnclient/net_sid	sourcemap	49	49	0	1.000	MATCH	2 refs unverified	120	0
+005211d0	005211db	Bnclient::_net_sid::IncomingQueryRealms2	Source/Bnclient/net_sid	sourcemap	3	3	0	1.000	MATCH		11	0
+005211e0	005211eb	Bnclient::_net_sid::IncomingQueryAdURL	Source/Bnclient/net_sid	sourcemap	3	3	0	1.000	MATCH		11	0
+005211f0	005211fb	Bnclient::_net_sid::IncomingLogonRealmEx	Source/Bnclient/net_sid	sourcemap	3	3	0	1.000	MATCH		11	0
+00521200	0052120b	Bnclient::_net_sid::IncomingReadUserData	Source/Bnclient/net_sid	sourcemap	3	3	0	1.000	MATCH		11	0
+00521210	00521215	Bnclient::_net_sid::IncomingNewsInfo	Source/Bnclient/net_sid	sourcemap	1	1	0	1.000	MATCH		5	0
+00521220	005212c6	Bnclient::_net_sid::IncomingAuthInfo	Source/Bnclient/net_sid	sourcemap	63	63	0	0.984	MATCH	1 refs unverified	166	0
+005212d0	005215af	Bnclient::_net_sid::IncomingAuthCheck	Source/Bnclient/net_sid	sourcemap	197	197	0	0.995	MATCH	12 refs unverified	735	0
+005215b0	005216b0	Bnclient::_net_sid::IncomingAuthAccountCreate	Source/Bnclient/net_sid	sourcemap	41	41	0	1.000	MATCH	9 refs unverified	204	0
+005216b0	0052175d	Bnclient::_net_sid::IncomingAuthAccountLogon	Source/Bnclient/net_sid	sourcemap	53	53	0	1.000	MATCH	1 refs unverified	173	0
+00521760	005217f2	Bnclient::_net_sid::IncomingAuthAccountLogonProof	Source/Bnclient/net_sid	sourcemap	39	39	0	1.000	MATCH	2 refs unverified	146	0
+00521800	00521891	Bnclient::_net_sid::IncomingAuthAccountChange	Source/Bnclient/net_sid	sourcemap	46	46	0	1.000	MATCH		145	0
+005218a0	00521942	Bnclient::_net_sid::IncomingAuthAccountChangeProof	Source/Bnclient/net_sid	sourcemap	49	49	0	1.000	MATCH	2 refs unverified	162	0
+00521950	005219a4	Bnclient::_net_sid::IncomingAuthAccountUpgrade	Source/Bnclient/net_sid	sourcemap	27	27	0	1.000	MATCH		84	0
+005219b0	00521aa1	Bnclient::_net_sid::IncomingAuthAccountUpgradeProof	Source/Bnclient/net_sid	sourcemap	56	56	0	1.000	MATCH	5 refs unverified	241	0
+00521ab0	00521ac0	Bnclient::_net_sid::IncomingSetEmail	Source/Bnclient/net_sid	sourcemap	4	4	0	1.000	MATCH		16	0
+00521ac0	00521add	Bnclient::_net_sid::IncomingOptionalWork	Source/Bnclient/net_sid	sourcemap	10	10	0	1.000	MATCH		29	0
+00521ae0	00521afd	Bnclient::_net_sid::IncomingRequiredWork	Source/Bnclient/net_sid	sourcemap	10	10	0	1.000	MATCH		29	0
+00521b00	00521b38	Bnclient::_net_sid::IncomingPacketHandler	Source/Bnclient/net_sid	sourcemap	24	24	0	1.000	MATCH	2 refs unverified	56	0
+00521b40	00521b4a	Bnclient::_net_sid::GetTime32	Source/Bnclient/net_sid	sourcemap	4	4	0	1.000	MATCH		10	0
+00521b50	00521b83	Bnclient::_net_sid::InitSRP	Source/Bnclient/net_sid	sourcemap	13	13	0	0.846	MATCH	6 refs unverified	51	0
+00521b90	00521b9a	Bnclient::_net_sid::FreeSRP	Source/Bnclient/net_sid	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	10	0
+00521ba0	00521be7	Bnclient::_net_sid::GetSystemUILanguage	Source/Bnclient/net_sid	sourcemap	26	26	0	1.000	MATCH		71	0
+00521bf0	00521db1	Bnclient::_net_sid::SendAuthInfo	Source/Bnclient/net_sid	sourcemap	118	118	0	1.000	MATCH	1 refs unverified	449	0
+00521dc0	00521f54	Bnclient::_net_sid::SendAuthCheck	Source/Bnclient/net_sid	sourcemap	110	110	0	1.000	MATCH	6 refs unverified	404	0
+00521f60	00522046	Bnclient::_net_sid::SendAuthAccountLogon	Source/Bnclient/net_sid	sourcemap	65	65	0	1.000	MATCH	7 refs unverified	230	0
+00522050	005220b0	Bnclient::_net_sid::SendAuthAccountLogon2	Source/Bnclient/net_sid	sourcemap	28	28	0	1.000	MATCH	3 refs unverified	96	0
+005220b0	00522124	Bnclient::_net_sid::SendAuthAccountLogonProof	Source/Bnclient/net_sid	sourcemap	42	42	0	1.000	MATCH	5 refs unverified	116	0
+00522130	005221e3	Bnclient::_net_sid::SendAuthAccountCreate	Source/Bnclient/net_sid	sourcemap	55	55	0	1.000	MATCH	2 refs unverified	179	0
+005221f0	0052230a	Bnclient::_net_sid::SendAuthAccountChange	Source/Bnclient/net_sid	sourcemap	80	80	0	1.000	MATCH	9 refs unverified	282	0
+00522310	005223a0	Bnclient::_net_sid::SendAuthAccountChangeProof	Source/Bnclient/net_sid	sourcemap	50	50	0	1.000	MATCH	7 refs unverified	144	0
+005223a0	005223e8	Bnclient::_net_sid::SendAuthAccountUpgrade	Source/Bnclient/net_sid	sourcemap	21	21	0	1.000	MATCH	7 refs unverified	72	0
+005223f0	005224b8	Bnclient::_net_sid::SendAuthAccountUpgradeProof	Source/Bnclient/net_sid	sourcemap	53	53	0	1.000	MATCH	4 refs unverified	200	0
+005224c0	005224d1	Bnclient::_net_sid::VerifyServerProof	Source/Bnclient/net_sid	sourcemap	5	5	0	1.000	MATCH	2 refs unverified	17	0
+005224e0	005224e6	Bnclient::_net_sid::GetSIDFlag2	Source/Bnclient/net_sid	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
+005224f0	005224fd	Bnclient::_net_sid::ClearSrpPassword	Source/Bnclient/net_sid	sourcemap	4	4	0	1.000	MATCH	1 refs unverified	13	0
+00522500	00522526	Bnclient::_net_sid::ExtractCDKeyNibble	Source/Bnclient/net_sid	sourcemap	16	16	0	1.000	MATCH		38	0
+00522530	0052256a	Bnclient::_net_sid::SetCDKeyNibble	Source/Bnclient/net_sid	sourcemap	25	25	0	1.000	MATCH		58	0
+00522570	00522592	Bnclient::_net_sid::GetCDKeyBit	Source/Bnclient/net_sid	sourcemap	14	14	0	1.000	MATCH		34	0
+005225a0	005225d6	Bnclient::_net_sid::SetCDKeyBit	Source/Bnclient/net_sid	sourcemap	23	23	0	1.000	MATCH		54	0
+005225e0	00522642	Bnclient::_net_sid::BigNumMultiplyAccumulate	Source/Bnclient/net_sid	sourcemap	47	47	0	1.000	MATCH		98	0
+00522650	005226c1	Bnclient::_net_sid::ExpandCdKeyToBase5	Source/Bnclient/net_sid	sourcemap	39	39	0	1.000	MATCH	1 refs unverified	105	0
+005226d0	00522976	Bnclient::_net_sid::PermuteBitsLFSR	Source/Bnclient/net_sid	sourcemap	254	254	0	1.000	MATCH		678	0
+00522980	00522add	Bnclient::_net_sid::SubstitutionBoxShuffle	Source/Bnclient/net_sid	sourcemap	118	118	0	1.000	MATCH	5 refs unverified	346	0
+00522ae0	00522baa	Bnclient::_net_sid::TransformCdKeyToken	Source/Bnclient/net_sid	sourcemap	71	71	0	1.000	MATCH	1 refs unverified	202	0
+00522bb0	00522bba	Bnclient::_net_sid::GetTime32B	Source/Bnclient/net_sid	sourcemap	4	4	0	1.000	MATCH		10	0
+00522bc0	00522c16	Bnclient::_net_sid::GenerateRandomString	Source/Bnclient/net_sid	sourcemap	36	36	0	1.000	MATCH		86	0
 00522c20	00522c2a	D2Client::Sound::SoundHdr::Cleanup_Unref_00522c20	Source/D2Client/Sound/SoundHdr	sourcemap	2	2	0	1.000	MATCH		10	0
-00522c30	00522e0e	Bnclient::_net_sid::NET_SID_CLIENT_EncodeCDKeyHash	Source/Bnclient/grid	sourcemap	157	157	0	0.994	MATCH	2 refs unverified	478	0
-00522e10	00523018	Bnclient::_net_sid::NET_SID_CLIENT_DecodeCDKeyHash	Source/Bnclient/grid	sourcemap	153	153	0	0.993	MATCH	2 refs unverified	520	0
-00523020	00523057	Bnclient::_net_sid::NET_SID_CLIENT_CalculateAlignedBufferSize	Source/Bnclient/grid	sourcemap	18	18	0	0.944	MATCH	1 refs unverified	55	0
-00523060	00523279	Bnclient::_net_sid::NET_SID_CLIENT_EncodeBuffer	Source/Bnclient/grid	sourcemap	153	153	0	0.993	MATCH	3 refs unverified	534	0
+00522c30	00522e0e	Bnclient::_net_sid::InitializeKeys	Source/Bnclient/grid	sourcemap	157	157	0	0.994	MATCH	2 refs unverified	478	0
+00522e10	00523018	Bnclient::_net_sid::DecodeFile	Source/Bnclient/grid	sourcemap	153	153	0	0.993	MATCH	2 refs unverified	520	0
+00523020	00523057	Bnclient::_net_sid::CalcEncodeDstBytes	Source/Bnclient/grid	sourcemap	18	18	0	0.944	MATCH	1 refs unverified	55	0
+00523060	00523279	Bnclient::_net_sid::EncodeFile	Source/Bnclient/grid	sourcemap	153	153	0	0.993	MATCH	3 refs unverified	534	0
 00523280	005232ab	Bnclient::_net_sid::NET_SID_CLIENT_GetTerminatedLength	Source/Bnclient/grid	exact	22	22	0	1.000	MATCH		43	0
-005232b0	0052334c	Bnclient::_net_sid::NET_SID_CLIENT_DecodeAndValidateBuffer	Source/Bnclient/grid	sourcemap	64	64	0	1.000	MATCH	1 refs unverified	156	0
+005232b0	0052334c	Bnclient::_net_sid::sDecodeAndCheckBuffer	Source/Bnclient/grid	sourcemap	64	64	0	1.000	MATCH	1 refs unverified	156	0
 00523350	00523417	Bnclient::_net_sid::NET_SID_CLIENT_CopyKeys	Source/Bnclient/grid	exact	63	63	0	1.000	MATCH	10 refs unverified	199	0
 00523420	00523471	Bnclient::_net_sid::NET_SID_CLIENT_FreeKeyStrings	Source/Bnclient/grid	sourcemap	29	29	0	1.000	MATCH		81	0
-00523480	005234ca	Bnclient::_net_sid::NET_SID_CLIENT_LoadAndDecodeCDKeyFile	Source/Bnclient/grid	sourcemap	35	35	0	1.000	MATCH		74	0
+00523480	005234ca	Bnclient::_net_sid::sLoadAndDecodeCDKeyFile	Source/Bnclient/grid	sourcemap	35	35	0	1.000	MATCH		74	0
 005234d0	005239b9	Bnclient::_net_sid::DecodeAndLoadKeys	Source/Bnclient/grid	sourcemap	334	334	0	0.997	MATCH	23 refs unverified	1254	0
 005239c0	005239f3	Bnclient::_net_sid::FreeKeys	Source/Bnclient/grid	sourcemap	13	13	0	1.000	MATCH	4 refs unverified	51	0
-00523a00	00523a06	Bnclient::_net_sid::NET_SID_CLIENT_GetProductId	Source/Bnclient/grid	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
+00523a00	00523a06	Bnclient::_net_sid::GetProductId	Source/Bnclient/grid	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
 00523a10	00523a9f	Bnclient::_net_sid::NET_SID_CLIENT_HashKeyClassic	Source/Bnclient/grid	exact	50	50	0	1.000	MATCH	5 refs unverified	143	0
-00523aa0	00523aa6	Bnclient::_net_sid::NET_SID_CLIENT_GetCdKeyOwner	Source/Bnclient/grid	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
-00523ab0	00523abf	Bnclient::_net_sid::NET_SID_CLIENT_GetCdKeyByType	Source/Bnclient/grid	sourcemap	5	5	0	1.000	MATCH	2 refs unverified	15	0
+00523aa0	00523aa6	Bnclient::_net_sid::GetCdKeyOwner	Source/Bnclient/grid	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
+00523ab0	00523abf	Bnclient::_net_sid::GetCdKeyByType	Source/Bnclient/grid	sourcemap	5	5	0	1.000	MATCH	2 refs unverified	15	0
 00523ac0	00523aeb	D2Client::_net_sid::NET_SID_CLIENT_SHA1Init	Source/D2Client/net_sid	sourcemap	9	9	0	1.000	MATCH		43	0
-00523af0	00524131	Bnclient::_net_sid::SHA0_Transform	Source/Bnclient/XSha1	sourcemap	529	529	0	1.000	MATCH		1601	0
+00523af0	00524131	Bnclient::_net_sid::TransformHash	Source/Bnclient/XSha1	sourcemap	529	529	0	1.000	MATCH		1601	0
 00524140	00524195	D2Client::_net_sid::SHA0_Update	Source/D2Client/net_sid	sourcemap	33	33	0	1.000	MATCH		85	0
-005241a0	005241b5	Bnclient::_net_sid::NET_SID_CLIENT_ClearSHAContexts	Source/Bnclient/XSha1	sourcemap	6	6	0	1.000	MATCH	1 refs unverified	21	0
-005241c0	005241f6	Bnclient::_net_sid::NET_SID_CLIENT_GetSHAState	Source/Bnclient/XSha1	sourcemap	15	15	0	1.000	MATCH	5 refs unverified	54	0
-00524200	00524277	Bnclient::_net_sid::NET_SID_CLIENT_SHA1Compress	Source/Bnclient/XSha1	sourcemap	41	41	0	1.000	MATCH	6 refs unverified	119	0
-00524280	005242b5	Bnclient::_net_sid::NET_SID_CLIENT_InitSHAContext	Source/Bnclient/XSha1	sourcemap	12	12	0	1.000	MATCH	1 refs unverified	53	0
+005241a0	005241b5	Bnclient::_net_sid::ShaDestroy	Source/Bnclient/XSha1	sourcemap	6	6	0	1.000	MATCH	1 refs unverified	21	0
+005241c0	005241f6	Bnclient::_net_sid::ShaGetLastHash	Source/Bnclient/XSha1	sourcemap	15	15	0	1.000	MATCH	5 refs unverified	54	0
+00524200	00524277	Bnclient::_net_sid::ShaHash	Source/Bnclient/XSha1	sourcemap	41	41	0	1.000	MATCH	6 refs unverified	119	0
+00524280	005242b5	Bnclient::_net_sid::ShaInitialize	Source/Bnclient/XSha1	sourcemap	12	12	0	1.000	MATCH	1 refs unverified	53	0
 005242c0	005242f0	Bnclient::_net_sid::NET_SID_CLIENT_IDEAMul	Source/Bnclient/Idea	sourcemap	21	21	0	1.000	MATCH		48	0
-005242f0	00524357	Bnclient::_net_sid::NET_SID_CLIENT_IDEAMultInverse	Source/Bnclient/Idea	sourcemap	50	50	0	1.000	MATCH		103	0
-00524360	005243dd	Bnclient::_net_sid::NET_SID_CLIENT_IDEAExpandKey	Source/Bnclient/Idea	sourcemap	41	41	0	1.000	MATCH		125	0
-005243e0	0052453d	Bnclient::_net_sid::NET_SID_CLIENT_IDEAInvertKey	Source/Bnclient/Idea	sourcemap	113	113	0	1.000	MATCH	1 refs unverified	349	0
-00524540	0052473a	Bnclient::_net_sid::NET_SID_CLIENT_IDEACrypt	Source/Bnclient/Idea	sourcemap	192	192	0	1.000	MATCH		505	0
-00524740	00524755	Bnclient::_net_sid::NET_SID_CLIENT_ClearIDEAContexts	Source/Bnclient/Idea	sourcemap	6	6	0	1.000	MATCH	1 refs unverified	21	0
-00524760	0052477d	Bnclient::NET_SID_CLIENT_IDEAEncryptDecrypt	Source/Bnclient/Idea	sourcemap	11	11	0	1.000	MATCH	1 refs unverified	29	0
-00524780	00524801	Bnclient::NET_SID_CLIENT_SetupIDEAKey	Source/Bnclient/Idea	sourcemap	45	45	0	1.000	MATCH	3 refs unverified	129	0
+005242f0	00524357	Bnclient::_net_sid::IDEAMultInverse	Source/Bnclient/Idea	sourcemap	50	50	0	1.000	MATCH		103	0
+00524360	005243dd	Bnclient::_net_sid::IDEAExpandKey	Source/Bnclient/Idea	sourcemap	41	41	0	1.000	MATCH		125	0
+005243e0	0052453d	Bnclient::_net_sid::IDEAInvertKey	Source/Bnclient/Idea	sourcemap	113	113	0	1.000	MATCH	1 refs unverified	349	0
+00524540	0052473a	Bnclient::_net_sid::IDEACrypt	Source/Bnclient/Idea	sourcemap	192	192	0	1.000	MATCH		505	0
+00524740	00524755	Bnclient::_net_sid::IdeaDestroy	Source/Bnclient/Idea	sourcemap	6	6	0	1.000	MATCH	1 refs unverified	21	0
+00524760	0052477d	Bnclient::SIDIDEAEncryptDecrypt	Source/Bnclient/Idea	sourcemap	11	11	0	1.000	MATCH	1 refs unverified	29	0
+00524780	00524801	Bnclient::IdeaInitialize	Source/Bnclient/Idea	sourcemap	45	45	0	1.000	MATCH	3 refs unverified	129	0
 00524810	005248d7	D2Lang::StrTable::strtable::ArchiveLoadMPQFiles	Source/D2Lang/StrTable/strtable	sourcemap	49	49	0	0.980	MATCH	11 refs unverified	199	0
 005248e0	0052492c	D2Lang::StrTable::strtable::FreeMpqFiles	Source/D2Lang/StrTable/strtable	sourcemap	16	16	0	1.000	MATCH	6 refs unverified	76	0
 00524930	005249b4	D2Lang::StrTable::strtable::GetStringByIndex	Source/D2Lang/StrTable/strtable	sourcemap	46	46	0	0.978	MATCH	1 refs unverified	132	0
@@ -7113,119 +7113,119 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00527be0	00527c9f	D2Lang::Unicode::UNISYS::ConvertWideToMultiByte	Source/D2Lang/Unicode/UNISYS	sourcemap	73	73	0	1.000	MATCH	3 refs unverified	191	0
 00527ca0	00527d44	D2Lang::Unicode::UNISYS::GetMultiByteLength	Source/D2Lang/Unicode/UNISYS	sourcemap	63	63	0	1.000	MATCH	3 refs unverified	164	0
 00527d50	00527daf	D2Lang::Unicode::UNISYS::unicodeWidth	Source/D2Lang/Unicode/UNISYS	sourcemap	46	46	0	1.000	MATCH	1 refs unverified	95	0
-00527db0	00527dba	Bnclient::SRP::SRP_GetTime32	Source/Bnclient/SRP/SRP	sourcemap	4	4	0	1.000	MATCH		10	0
-00527dc0	00527dd0	Bnclient::SRP::SRP_ConstructContext	Source/Bnclient/SRP/SRP	sourcemap	4	4	0	1.000	MATCH		16	0
-00527dd0	00527e69	Bnclient::SRP::SRP_InitializeRandomState	Source/Bnclient/SRP/SRP	sourcemap	54	54	0	1.000	MATCH	1 refs unverified	153	0
-00527e70	00527f3e	Bnclient::SRP::SRP_ExtractSessionKeyBytes	Source/Bnclient/SRP/SRP	sourcemap	79	79	0	1.000	MATCH	3 refs unverified	206	0
-00527f40	00528003	Bnclient::SRP::SRP_ComputePasswordHash	Source/Bnclient/SRP/SRP	sourcemap	65	65	0	1.000	MATCH	3 refs unverified	195	0
-00528010	0052802e	Bnclient::SRP::SRP_ComputeScramblingParam	Source/Bnclient/SRP/SRP	sourcemap	13	13	0	1.000	MATCH		30	0
-00528030	005280b2	Bnclient::SRP::SRP_HashBigNumToU32	Source/Bnclient/SRP/SRP	sourcemap	43	43	0	1.000	MATCH	1 refs unverified	130	0
-005280c0	005281cb	Bnclient::SRP::SRP_ClientComputeSharedSecret	Source/Bnclient/SRP/SRP	sourcemap	101	101	0	1.000	MATCH		267	0
-005281d0	00528298	Bnclient::SRP::SRP_ServerComputeSharedSecret	Source/Bnclient/SRP/SRP	sourcemap	82	82	0	1.000	MATCH		200	0
-005282a0	00528471	Bnclient::SRP::SRP_ComputeClientProof	Source/Bnclient/SRP/SRP	sourcemap	118	118	0	1.000	MATCH	1 refs unverified	459	0
-00528480	005284ec	Bnclient::SRP::SRP_ComputeServerProof	Source/Bnclient/SRP/SRP	sourcemap	40	40	0	1.000	MATCH	1 refs unverified	108	0
-005284f0	005284f8	Bnclient::SRP::SRP_IsContextInitialized	Source/Bnclient/SRP/SRP	sourcemap	4	4	0	1.000	MATCH		8	0
-00528500	0052852f	Bnclient::SRP::SRP_CreateContext	Source/Bnclient/SRP/SRP	sourcemap	20	20	0	1.000	MATCH		47	0
-00528530	00528546	Bnclient::SRP_DestroyContext	Source/Bnclient/BnclientRoot	sourcemap	9	9	0	1.000	MATCH		22	0
-00528550	00528594	Bnclient::SRP::SRP_ExportPublicValues	Source/Bnclient/SRP/SRP	sourcemap	28	28	0	1.000	MATCH		68	0
-005285a0	0052861c	Bnclient::SRP::SRP_SetParameters	Source/Bnclient/SRP/SRP	sourcemap	44	44	0	1.000	MATCH		124	0
-00528620	0052862b	Bnclient::SRP::SRP_SeedRandom	Source/Bnclient/SRP/SRP	sourcemap	5	5	0	1.000	MATCH		11	0
-00528630	00528660	Bnclient::SRP::SRP_FreeParameters	Source/Bnclient/SRP/SRP	sourcemap	18	18	0	1.000	MATCH		48	0
-00528660	005286c2	Bnclient::SRP::SRP_ClientGenerateVerifier	Source/Bnclient/SRP/SRP	sourcemap	40	40	0	1.000	MATCH		98	0
-005286d0	00528756	Bnclient::SRP::SRP_GenerateAccountCredentials	Source/Bnclient/SRP/SRP	sourcemap	51	51	0	1.000	MATCH		134	0
-00528760	00528882	Bnclient::SRP::SRP_ClientKeyExchange	Source/Bnclient/SRP/SRP	sourcemap	105	105	0	1.000	MATCH	1 refs unverified	290	0
-00528890	00528962	Bnclient::SRP::SRP_ClientVerifyServerProof	Source/Bnclient/SRP/SRP	sourcemap	82	82	0	1.000	MATCH	1 refs unverified	210	0
-00528970	005289e2	Bnclient::SRP::SRP_ParseChallenge	Source/Bnclient/SRP/SRP	sourcemap	43	43	0	1.000	MATCH		114	0
-005289f0	00528ab3	Bnclient::SRP::SRP_ServerComputePublicB	Source/Bnclient/SRP/SRP	sourcemap	71	71	0	1.000	MATCH		195	0
-00528ac0	00528c53	Bnclient::SRP::SRP_ClientVerifyAndComputeKey	Source/Bnclient/SRP/SRP	sourcemap	141	141	0	1.000	MATCH	1 refs unverified	403	0
-00528c60	00528c8a	Bnclient::SRP::SRP_ComputeFinalProof	Source/Bnclient/SRP/SRP	sourcemap	15	15	0	1.000	MATCH		42	0
-00528c90	00529f4e	Bnclient::SHA1::SHA1Transform	Source/Bnclient/SHA1	sourcemap	1608	1608	0	1.000	MATCH		4798	0
+00527db0	00527dba	Bnclient::SRP::GetTime32	Source/Bnclient/SRP/SRP	sourcemap	4	4	0	1.000	MATCH		10	0
+00527dc0	00527dd0	Bnclient::SRP::ConstructContext	Source/Bnclient/SRP/SRP	sourcemap	4	4	0	1.000	MATCH		16	0
+00527dd0	00527e69	Bnclient::SRP::InitRandomState	Source/Bnclient/SRP/SRP	sourcemap	54	54	0	1.000	MATCH	1 refs unverified	153	0
+00527e70	00527f3e	Bnclient::SRP::ExtractSessionKeyBytes	Source/Bnclient/SRP/SRP	sourcemap	79	79	0	1.000	MATCH	3 refs unverified	206	0
+00527f40	00528003	Bnclient::SRP::CalcPasswordHash	Source/Bnclient/SRP/SRP	sourcemap	65	65	0	1.000	MATCH	3 refs unverified	195	0
+00528010	0052802e	Bnclient::SRP::CalcScramblingParam	Source/Bnclient/SRP/SRP	sourcemap	13	13	0	1.000	MATCH		30	0
+00528030	005280b2	Bnclient::SRP::HashBigNumToU32	Source/Bnclient/SRP/SRP	sourcemap	43	43	0	1.000	MATCH	1 refs unverified	130	0
+005280c0	005281cb	Bnclient::SRP::ClientCalcSharedSecret	Source/Bnclient/SRP/SRP	sourcemap	101	101	0	1.000	MATCH		267	0
+005281d0	00528298	Bnclient::SRP::ServerCalcSharedSecret	Source/Bnclient/SRP/SRP	sourcemap	82	82	0	1.000	MATCH		200	0
+005282a0	00528471	Bnclient::SRP::CalcClientProof	Source/Bnclient/SRP/SRP	sourcemap	118	118	0	1.000	MATCH	1 refs unverified	459	0
+00528480	005284ec	Bnclient::SRP::CalcServerProof	Source/Bnclient/SRP/SRP	sourcemap	40	40	0	1.000	MATCH	1 refs unverified	108	0
+005284f0	005284f8	Bnclient::SRP::IsContextInitialized	Source/Bnclient/SRP/SRP	sourcemap	4	4	0	1.000	MATCH		8	0
+00528500	0052852f	Bnclient::SRP::CreateContext	Source/Bnclient/SRP/SRP	sourcemap	20	20	0	1.000	MATCH		47	0
+00528530	00528546	Bnclient::SrpFreeContext	Source/Bnclient/BnclientRoot	sourcemap	9	9	0	1.000	MATCH		22	0
+00528550	00528594	Bnclient::SRP::ExportPublicValues	Source/Bnclient/SRP/SRP	sourcemap	28	28	0	1.000	MATCH		68	0
+005285a0	0052861c	Bnclient::SRP::SetParameters	Source/Bnclient/SRP/SRP	sourcemap	44	44	0	1.000	MATCH		124	0
+00528620	0052862b	Bnclient::SRP::SeedRandom	Source/Bnclient/SRP/SRP	sourcemap	5	5	0	1.000	MATCH		11	0
+00528630	00528660	Bnclient::SRP::FreeParameters	Source/Bnclient/SRP/SRP	sourcemap	18	18	0	1.000	MATCH		48	0
+00528660	005286c2	Bnclient::SRP::ClientGenerateVerifier	Source/Bnclient/SRP/SRP	sourcemap	40	40	0	1.000	MATCH		98	0
+005286d0	00528756	Bnclient::SRP::GenerateAccountCredentials	Source/Bnclient/SRP/SRP	sourcemap	51	51	0	1.000	MATCH		134	0
+00528760	00528882	Bnclient::SRP::ClientKeyExchange	Source/Bnclient/SRP/SRP	sourcemap	105	105	0	1.000	MATCH	1 refs unverified	290	0
+00528890	00528962	Bnclient::SRP::ClientVerifyServerProof	Source/Bnclient/SRP/SRP	sourcemap	82	82	0	1.000	MATCH	1 refs unverified	210	0
+00528970	005289e2	Bnclient::SRP::ParseChallenge	Source/Bnclient/SRP/SRP	sourcemap	43	43	0	1.000	MATCH		114	0
+005289f0	00528ab3	Bnclient::SRP::ServerCalcPublicB	Source/Bnclient/SRP/SRP	sourcemap	71	71	0	1.000	MATCH		195	0
+00528ac0	00528c53	Bnclient::SRP::ClientCheckAndCalcKey	Source/Bnclient/SRP/SRP	sourcemap	141	141	0	1.000	MATCH	1 refs unverified	403	0
+00528c60	00528c8a	Bnclient::SRP::CalcFinalProof	Source/Bnclient/SRP/SRP	sourcemap	15	15	0	1.000	MATCH		42	0
+00528c90	00529f4e	Bnclient::SHA1::sSHA1Transform	Source/Bnclient/SHA1	sourcemap	1608	1608	0	1.000	MATCH		4798	0
 00529f50	00529f7b	Bnclient::SHA1::SHA1Init	Source/Bnclient/SRP/SHA	sourcemap	9	9	0	1.000	MATCH		43	0
 00529f80	0052a036	Bnclient::SHA1::SHA1Update	Source/Bnclient/SHA1	sourcemap	70	70	0	1.000	MATCH	2 refs unverified	182	0
 0052a040	0052a118	Bnclient::SHA1::SHA1Final	Source/Bnclient/SHA1	sourcemap	78	78	0	0.974	MATCH	3 refs unverified	216	0
-0052a120	0052a23a	Bnclient::SHA::SHA1_HashWideString	Source/Bnclient/SRP/SHA	sourcemap	100	100	0	1.000	MATCH	1 refs unverified	276	0
-0052a240	0052a262	Bnclient::SHA::SHA1_BigIntFromUnsigned	Source/Bnclient/SRP/SHA	sourcemap	17	17	0	1.000	MATCH		34	0
-0052a270	0052a297	Bnclient::SHA::SHA1_FromBigIntBytes	Source/Bnclient/SRP/SHA	sourcemap	21	21	0	1.000	MATCH		39	0
-0052a2a0	0052a2d1	Bnclient::SHA::SHA1_ToBigIntBytes	Source/Bnclient/SRP/SHA	sourcemap	25	25	0	1.000	MATCH		49	0
-0052a2e0	0052a2e8	Bnclient::SHA::SHA1_CompareBigInt	Source/Bnclient/SRP/SHA	sourcemap	4	4	0	1.000	MATCH		8	0
-0052a2f0	0052a32a	Bnclient::SHA::SHA1_BigIntCompareValue	Source/Bnclient/SRP/SHA	sourcemap	28	28	0	1.000	MATCH		58	0
-0052a330	0052a342	Bnclient::SHA::SHA1_BigIntShl	Source/Bnclient/SRP/SHA	sourcemap	9	9	0	1.000	MATCH		18	0
-0052a350	0052a362	Bnclient::SHA::SHA1_BigIntAdd	Source/Bnclient/SRP/SHA	sourcemap	9	9	0	1.000	MATCH		18	0
-0052a370	0052a3ac	Bnclient::SHA::SHA1_BigIntAddValue	Source/Bnclient/SRP/SHA	sourcemap	28	28	0	1.000	MATCH		60	0
-0052a3b0	0052a3c2	Bnclient::SHA::SHA1_BigIntSub	Source/Bnclient/SRP/SHA	sourcemap	9	9	0	1.000	MATCH		18	0
-0052a3d0	0052a40c	Bnclient::SHA::SHA1_BigIntSubValue	Source/Bnclient/SRP/SHA	sourcemap	28	28	0	1.000	MATCH		60	0
-0052a410	0052a422	Bnclient::SHA::SHA1_BigIntMul	Source/Bnclient/SRP/SHA	sourcemap	9	9	0	1.000	MATCH		18	0
-0052a430	0052a46c	Bnclient::SHA::SHA1_BigIntMulValue	Source/Bnclient/SRP/SHA	sourcemap	28	28	0	1.000	MATCH		60	0
-0052a470	0052a4ac	Bnclient::SHA::SHA1_BigIntDivValue	Source/Bnclient/SRP/SHA	sourcemap	28	28	0	1.000	MATCH		60	0
-0052a4b0	0052a4c2	Bnclient::SHA::SHA1_BigIntMod	Source/Bnclient/SRP/SHA	sourcemap	9	9	0	1.000	MATCH		18	0
-0052a4d0	0052a55b	Bnclient::SHA::SHA1_BigIntModToInt	Source/Bnclient/SRP/SHA	sourcemap	56	56	0	1.000	MATCH		139	0
-0052a560	0052a581	Bnclient::SHA::SHA1_BigIntMulMod	Source/Bnclient/SRP/SHA	sourcemap	17	17	0	1.000	MATCH		33	0
-0052a590	0052a5a6	Bnclient::SHA::SHA1_BigIntPowMod	Source/Bnclient/SRP/SHA	sourcemap	11	11	0	1.000	MATCH		22	0
-0052a5b0	0052a5f0	Bnclient::SHA::SHA1_BigIntPowModValue	Source/Bnclient/SRP/SHA	sourcemap	30	30	0	1.000	MATCH		64	0
-0052a5f0	0052a5f7	Bnclient::SHA::Unreferenced_0052a5f0	Source/Bnclient/SRP/SHA	sourcemap	3	3	0	1.000	MATCH		7	0
-0052a600	0052a607	Bnclient::SHA::SHA1_BigIntFree	Source/Bnclient/SRP/SHA	sourcemap	3	3	0	1.000	MATCH		7	0
-0052a610	0052a63a	D2Net::SRC::Client::NET_CLIENT_SetConnected	Source/D2Net/Src/Client	sourcemap	12	12	0	1.000	MATCH	3 refs unverified	42	0
-0052a640	0052a67c	D2Net::SRC::Client::NET_CLIENT_IsConnected	Source/D2Net/Src/Client	sourcemap	18	18	0	1.000	MATCH	4 refs unverified	60	0
-0052a680	0052a722	D2Net::SRC::Client::CLIENT_ServerConnectionThread_lpStartAddress	Source/D2Net/Src/Client	sourcemap	39	39	0	1.000	MATCH	19 refs unverified	162	0
-0052a730	0052a74d	D2Net::SRC::Client::NET_CLIENT_CreateServerConnectionThread	Source/D2Net/Src/Client	sourcemap	9	9	0	1.000	MATCH	2 refs unverified	29	0
-0052a750	0052a7da	D2Net::SRC::Client::NET_D2GS_ConnectToServer	Source/D2Net/Src/Client	sourcemap	36	36	0	1.000	MATCH	6 refs unverified	138	0
-0052a7e0	0052a888	D2Net::SRC::Client::NET_CLIENT_ShutdownConnection	Source/D2Net/Src/Client	sourcemap	35	35	0	1.000	MATCH	14 refs unverified	168	0
-0052a890	0052a8a3	D2Net::SRC::Client::NET_D2GS_CLIENT_ExtractPacketSize_to0xAE	Source/D2Net/Src/Client	sourcemap	6	6	0	1.000	MATCH	2 refs unverified	19	0
-0052a8b0	0052a8c3	D2Net::SRC::Client::NET_D2GS_CLIENT_ExtractPacketSize_from0xAE	Source/D2Net/Src/Client	sourcemap	6	6	0	1.000	MATCH	2 refs unverified	19	0
-0052a8d0	0052aa92	D2Net::SRC::Client::NET_D2GS_CLIENT_ParseRecvBufferIntoPacketQueues	Source/D2Net/Src/Client	sourcemap	129	129	0	0.992	MATCH	8 refs unverified	447	0
-0052aaa0	0052aacf	D2Net::SRC::Client::Unreferenced_0052aaa0	Source/D2Net/Src/Client	sourcemap	10	10	0	1.000	MATCH	4 refs unverified	47	0
-0052aad0	0052aafa	D2Net::SRC::Client::Unreferenced_0052aad0	Source/D2Net/Src/Client	sourcemap	9	9	0	1.000	MATCH	3 refs unverified	42	0
+0052a120	0052a23a	Bnclient::SHA::HashWideString	Source/Bnclient/SRP/SHA	sourcemap	100	100	0	1.000	MATCH	1 refs unverified	276	0
+0052a240	0052a262	Bnclient::SHA::BigIntFromUnsigned	Source/Bnclient/SRP/SHA	sourcemap	17	17	0	1.000	MATCH		34	0
+0052a270	0052a297	Bnclient::SHA::FromBigIntBytes	Source/Bnclient/SRP/SHA	sourcemap	21	21	0	1.000	MATCH		39	0
+0052a2a0	0052a2d1	Bnclient::SHA::ToBigIntBytes	Source/Bnclient/SRP/SHA	sourcemap	25	25	0	1.000	MATCH		49	0
+0052a2e0	0052a2e8	Bnclient::SHA::CompareBigInt	Source/Bnclient/SRP/SHA	sourcemap	4	4	0	1.000	MATCH		8	0
+0052a2f0	0052a32a	Bnclient::SHA::BigIntCompareValue	Source/Bnclient/SRP/SHA	sourcemap	28	28	0	1.000	MATCH		58	0
+0052a330	0052a342	Bnclient::SHA::BigIntShl	Source/Bnclient/SRP/SHA	sourcemap	9	9	0	1.000	MATCH		18	0
+0052a350	0052a362	Bnclient::SHA::BigIntAdd	Source/Bnclient/SRP/SHA	sourcemap	9	9	0	1.000	MATCH		18	0
+0052a370	0052a3ac	Bnclient::SHA::BigIntAddValue	Source/Bnclient/SRP/SHA	sourcemap	28	28	0	1.000	MATCH		60	0
+0052a3b0	0052a3c2	Bnclient::SHA::BigIntSub	Source/Bnclient/SRP/SHA	sourcemap	9	9	0	1.000	MATCH		18	0
+0052a3d0	0052a40c	Bnclient::SHA::BigIntSubValue	Source/Bnclient/SRP/SHA	sourcemap	28	28	0	1.000	MATCH		60	0
+0052a410	0052a422	Bnclient::SHA::BigIntMul	Source/Bnclient/SRP/SHA	sourcemap	9	9	0	1.000	MATCH		18	0
+0052a430	0052a46c	Bnclient::SHA::BigIntMulValue	Source/Bnclient/SRP/SHA	sourcemap	28	28	0	1.000	MATCH		60	0
+0052a470	0052a4ac	Bnclient::SHA::BigIntDivValue	Source/Bnclient/SRP/SHA	sourcemap	28	28	0	1.000	MATCH		60	0
+0052a4b0	0052a4c2	Bnclient::SHA::BigIntMod	Source/Bnclient/SRP/SHA	sourcemap	9	9	0	1.000	MATCH		18	0
+0052a4d0	0052a55b	Bnclient::SHA::BigIntModToInt	Source/Bnclient/SRP/SHA	sourcemap	56	56	0	1.000	MATCH		139	0
+0052a560	0052a581	Bnclient::SHA::BigIntMulMod	Source/Bnclient/SRP/SHA	sourcemap	17	17	0	1.000	MATCH		33	0
+0052a590	0052a5a6	Bnclient::SHA::BigIntPowMod	Source/Bnclient/SRP/SHA	sourcemap	11	11	0	1.000	MATCH		22	0
+0052a5b0	0052a5f0	Bnclient::SHA::BigIntPowModValue	Source/Bnclient/SRP/SHA	sourcemap	30	30	0	1.000	MATCH		64	0
+0052a5f0	0052a5f7	Bnclient::SHA::BigIntIsPrime	Source/Bnclient/SRP/SHA	sourcemap	3	3	0	1.000	MATCH		7	0
+0052a600	0052a607	Bnclient::SHA::BigIntFree	Source/Bnclient/SRP/SHA	sourcemap	3	3	0	1.000	MATCH		7	0
+0052a610	0052a63a	D2Net::SRC::Client::SetConnected	Source/D2Net/Src/Client	sourcemap	12	12	0	1.000	MATCH	3 refs unverified	42	0
+0052a640	0052a67c	D2Net::SRC::Client::IsConnected	Source/D2Net/Src/Client	sourcemap	18	18	0	1.000	MATCH	4 refs unverified	60	0
+0052a680	0052a722	D2Net::SRC::Client::ServerConnectionThreadLpStartAddress	Source/D2Net/Src/Client	sourcemap	39	39	0	1.000	MATCH	19 refs unverified	162	0
+0052a730	0052a74d	D2Net::SRC::Client::CreateServerConnectionThread	Source/D2Net/Src/Client	sourcemap	9	9	0	1.000	MATCH	2 refs unverified	29	0
+0052a750	0052a7da	D2Net::SRC::Client::ConnectToServer	Source/D2Net/Src/Client	sourcemap	36	36	0	1.000	MATCH	6 refs unverified	138	0
+0052a7e0	0052a888	D2Net::SRC::Client::ShutdownConnection	Source/D2Net/Src/Client	sourcemap	35	35	0	1.000	MATCH	14 refs unverified	168	0
+0052a890	0052a8a3	D2Net::SRC::Client::ExtractPacketSizeTo0xAE	Source/D2Net/Src/Client	sourcemap	6	6	0	1.000	MATCH	2 refs unverified	19	0
+0052a8b0	0052a8c3	D2Net::SRC::Client::ExtractPacketSizeFrom0xAE	Source/D2Net/Src/Client	sourcemap	6	6	0	1.000	MATCH	2 refs unverified	19	0
+0052a8d0	0052aa92	D2Net::SRC::Client::ParseReceiveBufferIntoPacketQueues	Source/D2Net/Src/Client	sourcemap	129	129	0	0.992	MATCH	8 refs unverified	447	0
+0052aaa0	0052aacf	D2Net::SRC::Client::ClearClientConnectedOnSocketError	Source/D2Net/Src/Client	sourcemap	10	10	0	1.000	MATCH	4 refs unverified	47	0
+0052aad0	0052aafa	D2Net::SRC::Client::ClearClientConnected	Source/D2Net/Src/Client	sourcemap	9	9	0	1.000	MATCH	3 refs unverified	42	0
 0052ab00	0052adb3	D2Net::SRC::Client::ThreadClientToServer	Source/D2Net/Src/Client	sourcemap	179	179	0	1.000	MATCH	30 refs unverified	691	0
-0052adc0	0052adf5	D2Net::SRC::Client::NET_CLIENT_SendPacketToServer	Source/D2Net/Src/Client	sourcemap	16	16	0	0.938	MATCH	1 refs unverified	53	0
-0052ae00	0052ae46	D2Net::SRC::Client::NET_SendPacketToD2GSOnline	Source/D2Net/Src/Client	sourcemap	19	19	0	1.000	MATCH	6 refs unverified	70	0
-0052ae50	0052aeaf	D2Net::SRC::Client::NET_D2GS_CLIENT_SendPacketAfterChecks	Source/D2Net/Src/Client	sourcemap	30	30	0	0.967	MATCH	2 refs unverified	95	0
-0052aeb0	0052afdf	D2Net::SRC::Client::NET_D2GS_CLIENT_HandleIncomingBufferAndCreatePacket	Source/D2Net/Src/Client	sourcemap	88	88	0	0.989	MATCH	6 refs unverified	292	0
+0052adc0	0052adf5	D2Net::SRC::Client::SendPacketToServer	Source/D2Net/Src/Client	sourcemap	16	16	0	0.938	MATCH	1 refs unverified	53	0
+0052ae00	0052ae46	D2Net::SRC::Client::sSendPacketToD2GSOnline	Source/D2Net/Src/Client	sourcemap	19	19	0	1.000	MATCH	6 refs unverified	70	0
+0052ae50	0052aeaf	D2Net::SRC::Client::SendPacketAfterChecks	Source/D2Net/Src/Client	sourcemap	30	30	0	0.967	MATCH	2 refs unverified	95	0
+0052aeb0	0052afdf	D2Net::SRC::Client::HandleIncomingBufferAndCreatePacket	Source/D2Net/Src/Client	sourcemap	88	88	0	0.989	MATCH	6 refs unverified	292	0
 0052afe0	0052b043	YGXPAD::#1::SRC::D2Net::NET_GetLocalIPAddressString	Source/D2Net/Src/D2Net	sourcemap	35	35	0	1.000	MATCH	4 refs unverified	99	0
 0052b050	0052b0d2	D2Net::Game::Server::CreateThreadClientSocketOrSingleplayer	Source/D2Net/Src/Server	sourcemap	36	36	0	0.972	MATCH	8 refs unverified	130	0
 0052b0e0	0052b0f6	D2Net::Game::Server::HandleIncomingPacketBuffer	Source/D2Net/Src/Server	sourcemap	8	8	0	1.000	MATCH		22	0
-0052b100	0052b1eb	D2Net::Game::Server::NET_D2GS_CLIENT_CheckIfPacketSizeIsCorrect	Source/D2Net/Src/Server	sourcemap	90	90	0	1.000	MATCH	1 refs unverified	235	0
+0052b100	0052b1eb	D2Net::Game::Server::CheckIfPacketSizeIsCorrect	Source/D2Net/Src/Server	sourcemap	90	90	0	1.000	MATCH	1 refs unverified	235	0
 0052b1f0	0052b207	D2Net::Game::Server::WaitForEmptyEvent	Source/D2Net/Src/Server	sourcemap	9	9	0	1.000	MATCH	1 refs unverified	23	0
-0052b210	0052b22b	D2Net::Game::Server::NET_Thunk_QServerSwapWorkerSlotValue	Source/D2Net/Src/Server	sourcemap	11	11	0	1.000	MATCH	1 refs unverified	27	0
-0052b230	0052b249	D2Net::Game::Server::NET_Thunk_QServerAddGameTokenFilter	Source/D2Net/Src/Server	sourcemap	9	9	0	1.000	MATCH	1 refs unverified	25	0
-0052b250	0052b267	D2Net::Game::Server::NET_SetPlayersCount	Source/D2Net/Src/Server	sourcemap	9	9	0	1.000	MATCH	1 refs unverified	23	0
-0052b270	0052b27c	D2Net::Game::Server::QSERVER_GetConnectedClients	Source/D2Net/Src/Server	sourcemap	4	4	0	1.000	MATCH	1 refs unverified	12	0
-0052b280	0052b297	D2Net::Game::Server::NET_HACK_SetUseQServerHack	Source/D2Net/Src/Server	sourcemap	9	9	0	1.000	MATCH	1 refs unverified	23	0
-0052b2a0	0052b2c8	D2Net::Game::Server::NET_QServer_FreeAndSend0xB0ToEveryone	Source/D2Net/Src/Server	sourcemap	14	14	0	1.000	MATCH	2 refs unverified	40	0
-0052b2d0	0052b2ed	D2Net::Game::Server::NET_D2GS_SERVER_DequeueModePacket_Mode1	Source/D2Net/Src/Server	sourcemap	12	12	0	1.000	MATCH	1 refs unverified	29	0
-0052b2f0	0052b30d	D2Net::Game::Server::NET_D2GS_SERVER_DequeueModePacket_Mode0	Source/D2Net/Src/Server	sourcemap	12	12	0	1.000	MATCH	1 refs unverified	29	0
-0052b310	0052b32d	D2Net::Game::Server::NET_D2GS_SERVER_DequeueModePacket_Mode2	Source/D2Net/Src/Server	sourcemap	12	12	0	1.000	MATCH	1 refs unverified	29	0
-0052b330	0052b487	D2Net::Game::Server::NET_D2GS_SERVER_SendPacketToClient	Source/D2Net/Src/Server	sourcemap	122	122	0	0.992	MATCH	4 refs unverified	343	0
-0052b490	0052b4ae	D2Net::Game::Server::NET_QServer_FindIpAddressByClientIdForQServer	Source/D2Net/Src/Server	sourcemap	13	13	0	1.000	MATCH	1 refs unverified	30	0
+0052b210	0052b22b	D2Net::Game::Server::QServerSwapWorkerSlotValueThunk	Source/D2Net/Src/Server	sourcemap	11	11	0	1.000	MATCH	1 refs unverified	27	0
+0052b230	0052b249	D2Net::Game::Server::QServerAddGameTokenFilterThunk	Source/D2Net/Src/Server	sourcemap	9	9	0	1.000	MATCH	1 refs unverified	25	0
+0052b250	0052b267	D2Net::Game::Server::SetPlayersCount	Source/D2Net/Src/Server	sourcemap	9	9	0	1.000	MATCH	1 refs unverified	23	0
+0052b270	0052b27c	D2Net::Game::Server::QServerGetConnectedClients	Source/D2Net/Src/Server	sourcemap	4	4	0	1.000	MATCH	1 refs unverified	12	0
+0052b280	0052b297	D2Net::Game::Server::SetUseQServerHack	Source/D2Net/Src/Server	sourcemap	9	9	0	1.000	MATCH	1 refs unverified	23	0
+0052b2a0	0052b2c8	D2Net::Game::Server::QServerFreeAndSend0xB0ToEveryone	Source/D2Net/Src/Server	sourcemap	14	14	0	1.000	MATCH	2 refs unverified	40	0
+0052b2d0	0052b2ed	D2Net::Game::Server::DequeueModePacketMode1	Source/D2Net/Src/Server	sourcemap	12	12	0	1.000	MATCH	1 refs unverified	29	0
+0052b2f0	0052b30d	D2Net::Game::Server::DequeueModePacketMode0	Source/D2Net/Src/Server	sourcemap	12	12	0	1.000	MATCH	1 refs unverified	29	0
+0052b310	0052b32d	D2Net::Game::Server::DequeueModePacketMode2	Source/D2Net/Src/Server	sourcemap	12	12	0	1.000	MATCH	1 refs unverified	29	0
+0052b330	0052b487	D2Net::Game::Server::SendPacketToClient	Source/D2Net/Src/Server	sourcemap	122	122	0	0.992	MATCH	4 refs unverified	343	0
+0052b490	0052b4ae	D2Net::Game::Server::QServerFindIpAddressByClientIdForQServer	Source/D2Net/Src/Server	sourcemap	13	13	0	1.000	MATCH	1 refs unverified	30	0
 0052b4b0	0052b4c7	D2Net::Game::Server::GetIpFromToken	Source/D2Net/Src/Server	sourcemap	9	9	0	1.000	MATCH	1 refs unverified	23	0
-0052b4d0	0052b4e7	D2Net::Game::Server::SERVER_GetClientSocketByToken	Source/D2Net/Src/Server	sourcemap	9	9	0	1.000	MATCH	1 refs unverified	23	0
-0052b4f0	0052b50e	D2Net::Game::Server::NET_HACK_AddClientToHackList	Source/D2Net/Src/Server	sourcemap	13	13	0	1.000	MATCH	1 refs unverified	30	0
-0052b510	0052b52e	D2Net::Game::Server::NET_HACK_CloseAndBanHackerIP	Source/D2Net/Src/Server	sourcemap	13	13	0	1.000	MATCH	1 refs unverified	30	0
-0052b530	0052b54e	D2Net::Game::Server::NET_HACK_UnlistIP	Source/D2Net/Src/Server	sourcemap	13	13	0	1.000	MATCH	1 refs unverified	30	0
-0052b550	0052b56e	D2Net::Game::Server::NET_DisconnectIP	Source/D2Net/Src/Server	sourcemap	13	13	0	1.000	MATCH	1 refs unverified	30	0
-0052b570	0052b591	D2Net::Game::Server::QSERVER_KillConnection	Source/D2Net/Src/Server	sourcemap	11	11	0	1.000	MATCH	1 refs unverified	33	0
-0052b5a0	0052b5ba	D2Net::Game::Server::NET_Thunk_QServerSetHacklistAddLineHook	Source/D2Net/Src/Server	sourcemap	11	11	0	1.000	MATCH	1 refs unverified	26	0
-0052b5c0	0052b5d7	D2Net::Game::Server::NET_SetQServerCallbackFunction	Source/D2Net/Src/Server	sourcemap	9	9	0	1.000	MATCH	1 refs unverified	23	0
+0052b4d0	0052b4e7	D2Net::Game::Server::GetClientSocketByToken	Source/D2Net/Src/Server	sourcemap	9	9	0	1.000	MATCH	1 refs unverified	23	0
+0052b4f0	0052b50e	D2Net::Game::Server::AddClientToHackList	Source/D2Net/Src/Server	sourcemap	13	13	0	1.000	MATCH	1 refs unverified	30	0
+0052b510	0052b52e	D2Net::Game::Server::CloseAndBanHackerIP	Source/D2Net/Src/Server	sourcemap	13	13	0	1.000	MATCH	1 refs unverified	30	0
+0052b530	0052b54e	D2Net::Game::Server::UnlistIP	Source/D2Net/Src/Server	sourcemap	13	13	0	1.000	MATCH	1 refs unverified	30	0
+0052b550	0052b56e	D2Net::Game::Server::DisconnectIP	Source/D2Net/Src/Server	sourcemap	13	13	0	1.000	MATCH	1 refs unverified	30	0
+0052b570	0052b591	D2Net::Game::Server::QServerKillConnection	Source/D2Net/Src/Server	sourcemap	11	11	0	1.000	MATCH	1 refs unverified	33	0
+0052b5a0	0052b5ba	D2Net::Game::Server::QServerSetHacklistAddLineHookThunk	Source/D2Net/Src/Server	sourcemap	11	11	0	1.000	MATCH	1 refs unverified	26	0
+0052b5c0	0052b5d7	D2Net::Game::Server::SetQServerCallbackFunc	Source/D2Net/Src/Server	sourcemap	9	9	0	1.000	MATCH	1 refs unverified	23	0
 0052b5e0	0052b60b	D2Net::Game::Server::AssignClientToToken	Source/D2Net/Src/Server	sourcemap	17	17	0	1.000	MATCH	2 refs unverified	43	0
-0052b610	0052b633	D2Net::Game::Server::QSERVER_GetClientGameToken	Source/D2Net/Src/Server	sourcemap	14	14	0	1.000	MATCH	2 refs unverified	35	0
-0052b640	0052b681	D2Net::Game::Server::NET_EnqueueClientPacket	Source/D2Net/Src/Server	sourcemap	22	22	0	0.955	MATCH	2 refs unverified	65	0
-0052b690	0052b6d0	D2Net::Game::Server::NET_EnqueueLocalClientPacket	Source/D2Net/Src/Server	sourcemap	21	21	0	0.952	MATCH	2 refs unverified	64	0
-0052b6d0	0052b6e7	D2Net::Game::Server::NET_WaitForEmptyEvent	Source/D2Net/Src/Server	sourcemap	9	9	0	1.000	MATCH	1 refs unverified	23	0
-0052b6f0	0052b6fc	D2Net::Game::Server::_NullSub	Source/D2Net/Src/Server	sourcemap	4	4	0	1.000	MATCH	1 refs unverified	12	0
-0052b700	0052b717	D2Net::Game::Server::_NullSubRet8	Source/D2Net/Src/Server	sourcemap	9	9	0	1.000	MATCH	1 refs unverified	23	0
-0052b720	0052b745	D2Net::Game::Server::NET_D2GS_SERVER_Send_0xAF01	Source/D2Net/Src/Server	sourcemap	15	15	0	1.000	MATCH		37	0
-0052b750	0052b776	D2Net::Game::Server::NET_D2GS_CLIENT_Send_0x70	Source/D2Net/Src/Server	sourcemap	15	15	0	1.000	MATCH	1 refs unverified	38	0
-0052b780	0052b79f	D2Net::Game::Server::NET_D2GS_SERVER_Send_0xAF00	Source/D2Net/Src/Server	sourcemap	14	14	0	1.000	MATCH		31	0
-0052b7a0	0052b7d4	D2Net::Game::Server::QSERVER_CreateAndInit	Source/D2Net/Src/Server	sourcemap	16	16	0	1.000	MATCH	1 refs unverified	52	0
-0052b7e0	0052b7f6	D2Net::Game::Server::NET_D2GS_CLIENT_CheckIfConnectionTypeIsSinglePlayer	Source/D2Net/Src/Server	sourcemap	9	9	0	1.000	MATCH	1 refs unverified	22	0
-0052b800	0052b80d	D2Net::Game::Server::Unreferenced_0052b800	Source/D2Net/Src/Server	sourcemap	4	4	0	1.000	MATCH	1 refs unverified	13	0
-0052b810	0052b817	D2Net::Game::Server::NET_D2GS_CLIENT_SetD2GSConnectionType	Source/D2Net/Src/Server	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	7	0
+0052b610	0052b633	D2Net::Game::Server::QServerGetClientGameToken	Source/D2Net/Src/Server	sourcemap	14	14	0	1.000	MATCH	2 refs unverified	35	0
+0052b640	0052b681	D2Net::Game::Server::EnqueueClientPacket	Source/D2Net/Src/Server	sourcemap	22	22	0	0.955	MATCH	2 refs unverified	65	0
+0052b690	0052b6d0	D2Net::Game::Server::EnqueueLocalClientPacket	Source/D2Net/Src/Server	sourcemap	21	21	0	0.952	MATCH	2 refs unverified	64	0
+0052b6d0	0052b6e7	D2Net::Game::Server::WaitForEmptyEvent2	Source/D2Net/Src/Server	sourcemap	9	9	0	1.000	MATCH	1 refs unverified	23	0
+0052b6f0	0052b6fc	D2Net::Game::Server::Unknown7	Source/D2Net/Src/Server	sourcemap	4	4	0	1.000	MATCH	1 refs unverified	12	0
+0052b700	0052b717	D2Net::Game::Server::Unknown6	Source/D2Net/Src/Server	sourcemap	9	9	0	1.000	MATCH	1 refs unverified	23	0
+0052b720	0052b745	D2Net::Game::Server::SendStartLogonCompressed	Source/D2Net/Src/Server	sourcemap	15	15	0	1.000	MATCH		37	0
+0052b750	0052b776	D2Net::Game::Server::SendRemoveClient	Source/D2Net/Src/Server	sourcemap	15	15	0	1.000	MATCH	1 refs unverified	38	0
+0052b780	0052b79f	D2Net::Game::Server::SendStartLogon	Source/D2Net/Src/Server	sourcemap	14	14	0	1.000	MATCH		31	0
+0052b7a0	0052b7d4	D2Net::Game::Server::QServerCreateAndInit	Source/D2Net/Src/Server	sourcemap	16	16	0	1.000	MATCH	1 refs unverified	52	0
+0052b7e0	0052b7f6	D2Net::Game::Server::CheckIfConnectionTypeIsSinglePlayer	Source/D2Net/Src/Server	sourcemap	9	9	0	1.000	MATCH	1 refs unverified	22	0
+0052b800	0052b80d	D2Net::Game::Server::IsSinglePlayerUncapped	Source/D2Net/Src/Server	sourcemap	4	4	0	1.000	MATCH	1 refs unverified	13	0
+0052b810	0052b817	D2Net::Game::Server::SetD2GSConnectionType	Source/D2Net/Src/Server	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	7	0
 0052b820	0052b8aa	YIIPAPAU_RTL_CRITICAL_SECTION::#1::SRC::D2Net::NET_D2GS_CLIENT_ExtractPacketSize	Source/D2Net/Src/D2Net	sourcemap	49	49	0	1.000	MATCH	2 refs unverified	138	0
 0052b8b0	0052b8ee	YIHPAU_RTL_CRITICAL_SECTION::#1::SRC::D2Net::NET_D2GS_CLIENT_FreeAllClientD2Packets	Source/D2Net/Src/D2Net	sourcemap	23	23	0	1.000	MATCH		62	0
 0052b8f0	0052b8f1	D2Game::GAME::Server::ServerInit_nullsub_Unref_0052b8f0	Source/D2Game/Game/Server	sourcemap	1	1	0	1.000	MATCH		1	0
 0052b900	0052b901	D2Game::GAME::Server::ServerInit_nullsub_Unref_0052b900	Source/D2Game/Game/Server	sourcemap	1	1	0	1.000	MATCH		1	0
 0052b910	0052b915	D2Net::Game::Server::WSAGetLastError	Source/D2Net/Src/Server	sourcemap	1	1	0	1.000	MATCH	1 refs unverified	5	0
-0052b920	0052bc1e	D2Net::Game::Server::NET_D2GS_CLIENT_GetIncomingPacketSizeFromTableAndVariableSize	Source/D2Net/Src/Server	sourcemap	214	214	0	1.000	MATCH	1 refs unverified	547	0
-0052bc20	0052bd99	D2Net::Game::Server::NET_D2GS_CLIENT_GetOutgoingPacketSizeFromTableAndVariableSize	Source/D2Net/Src/Server	sourcemap	111	111	0	1.000	MATCH	1 refs unverified	271	0
+0052b920	0052bc1e	D2Net::Game::Server::GetIncomingPacketSizeFromTableAndVariableSize	Source/D2Net/Src/Server	sourcemap	214	214	0	1.000	MATCH	1 refs unverified	547	0
+0052bc20	0052bd99	D2Net::Game::Server::GetOutgoingPacketSizeFromTableAndVariableSize	Source/D2Net/Src/Server	sourcemap	111	111	0	1.000	MATCH	1 refs unverified	271	0
 0052bda0	0052bda1	D2Game::GAME::Server::ServerInit_nullsub	Source/D2Game/Game/Server	sourcemap	1	1	0	1.000	MATCH		1	0
 0052bdb0	0052bdb1	D2Game::GAME::Server::ServerClose_nullsub	Source/D2Game/Game/Server	sourcemap	1	1	0	1.000	MATCH		1	0
 0052bdc0	0052bdc6	D2Game::GAME::Server::GAME_GetQServerListenSocket	Source/D2Game/Game/Server	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
@@ -15210,13 +15210,13 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 006bf520	006bf576	Fog::Src::sListen98Nt	Source/Fog/Src/QServer/QServer	sourcemap	30	30	0	1.000	MATCH	2 refs unverified	86	0
 006bf580	006bf5e5	Fog::Src::CountAllQueuedPackets	Source/Fog/Src/QServer/QServer	sourcemap	41	41	0	1.000	MATCH		101	0
 006bf5f0	006bf5f3	Fog::Src::Unknown3	Source/Fog/Src/QServer/QServer	sourcemap	1	1	0	1.000	MATCH		3	0
-006bf600	006bf603	Fog::Src::_NullSubRet8	Source/Fog/Src/QServer/QServer	sourcemap	1	1	0	1.000	MATCH		3	0
+006bf600	006bf603	Fog::Src::Unknown6	Source/Fog/Src/QServer/QServer	sourcemap	1	1	0	1.000	MATCH		3	0
 006bf610	006bf65a	Fog::Src::AddGameTokenFilter	Source/Fog/Src/QServer/QServer	sourcemap	28	28	0	1.000	MATCH		74	0
 006bf660	006bf6b1	Fog::Src::MatchesGameTokenFilter	Source/Fog/Src/QServer/QServer	sourcemap	34	34	0	1.000	MATCH	1 refs unverified	75	0
 006bf6c0	006bf6c7	Fog::Src::MatchesGameTokenFilterThunk	Source/Fog/Src/QServer/QServer	sourcemap	3	3	0	1.000	MATCH		7	0
 006bf6d0	006bf73b	Fog::Src::CopyWorkerTelemetrySnapshot	Source/Fog/Src/QServer/QServer	sourcemap	38	38	0	1.000	MATCH	1 refs unverified	107	0
 006bf740	006bf741	Fog::Src::_NullSub_Unref_006bf740	Source/Fog/Src/QServer/QServer	sourcemap	1	1	0	1.000	MATCH		1	0
-006bf750	006bf751	Fog::Src::_NullSub	Source/Fog/Src/QServer/QServer	sourcemap	1	1	0	1.000	MATCH		1	0
+006bf750	006bf751	Fog::Src::Unknown7	Source/Fog/Src/QServer/QServer	sourcemap	1	1	0	1.000	MATCH		1	0
 006bf760	006bfaca	Fog::Src::QSInit	Source/Fog/Src/QServer/QServer	sourcemap	232	232	0	1.000	MATCH	14 refs unverified	869	0
 006bfad0	006bfb68	Fog::Src::BroadcastToAllClients	Source/Fog/Src/QServer/QServer	sourcemap	60	60	0	1.000	MATCH		152	0
 006bfb70	006bfcd0	Fog::Src::QSrvAddClient	Source/Fog/Src/QServer/QServer	sourcemap	109	109	0	1.000	MATCH	1 refs unverified	352	0
@@ -15631,11 +15631,11 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 006cae40	006cae4f	D2Win::Src::D2WinFont::StaticInitGwFontHeightDefault	Source/D2Win/Src/D2WinFont	sourcemap	4	4	0	1.000	MATCH	2 refs unverified	15	0
 006cae50	006cae5f	D2Win::Src::D2WinFont::StaticInitGnFontTableCharWidthCache	Source/D2Win/Src/D2WinFont	sourcemap	4	4	0	1.000	MATCH	2 refs unverified	15	0
 006cae5f	006cae77	D2Hell::StaticInit_gFaultHandlerList	Source/D2Hell/D2HellRoot	sourcemap	7	7	0	1.000	MATCH	2 refs unverified	24	0
-006cae80	006cae97	Bnclient::Bnet::StaticInit_6cae80	Source/Bnclient/Bnet	sourcemap	6	6	0	1.000	MATCH	1 refs unverified	23	0
-006caea0	006caeb7	Bnclient::Cache::StaticInit_CriticalSection_00881894	Source/Bnclient/Cache	sourcemap	6	6	0	1.000	MATCH	1 refs unverified	23	0
-006caec0	006caecc	Bnclient::BnSend::StaticInit_gpBNetNewsCache	Source/Bnclient/BnSend	sourcemap	4	4	0	1.000	MATCH		12	0
-006caed0	006caee7	Bnclient::BnDownload::StaticInit_CriticalSection_00881f64	Source/Bnclient/BnDownload	sourcemap	6	6	0	1.000	MATCH	1 refs unverified	23	0
-006caef0	006caf06	Bnclient::SRP::SRP_GlobalInit	Source/Bnclient/SRP/SRP	sourcemap	6	6	0	1.000	MATCH	1 refs unverified	22	0
+006cae80	006cae97	Bnclient::Bnet::StaticInitBnetLogCriticalSection	Source/Bnclient/Bnet	sourcemap	6	6	0	1.000	MATCH	1 refs unverified	23	0
+006caea0	006caeb7	Bnclient::Cache::StaticInitCacheCriticalSection	Source/Bnclient/Cache	sourcemap	6	6	0	1.000	MATCH	1 refs unverified	23	0
+006caec0	006caecc	Bnclient::BnSend::StaticInitGpBNetNewsCache	Source/Bnclient/BnSend	sourcemap	4	4	0	1.000	MATCH		12	0
+006caed0	006caee7	Bnclient::BnDownload::StaticInitBnDownloadCriticalSection	Source/Bnclient/BnDownload	sourcemap	6	6	0	1.000	MATCH	1 refs unverified	23	0
+006caef0	006caf06	Bnclient::SRP::GlobalInit	Source/Bnclient/SRP/SRP	sourcemap	6	6	0	1.000	MATCH	1 refs unverified	22	0
 006caf10	006caf22	D2Game::GAME::Server::StaticInit_Frames_TimeBetweenFrames	Source/D2Game/Game/Server	sourcemap	5	5	0	1.000	MATCH	2 refs unverified	18	0
 006caf30	006caf5d	D2Game::Objects::StaticInit_gaObjectSpawnOffsetTables	Source/D2Game/Objects/Objects	sourcemap	9	9	0	1.000	MATCH	8 refs unverified	45	0
 006caf60	006caf6c	D2Game::UNIT::SUnit::StaticInit_gnSeedCounter	Source/D2Game/Unit/SUnit	sourcemap	3	3	0	1.000	MATCH	1 refs unverified	12	0
@@ -15663,12 +15663,12 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 006cb3e0	006cb3f5	`dynamic atexit destructor for 'gQServerGameState'`	Source/D2Client/ClientModeInGame	sourcemap	4	4	0	1.000	MATCH	2 refs unverified	21	0
 006cb400	006cb401	D2Client::UI::ShowItems::StaticFini_Empty_6cb400	Source/D2Client/UI/ShowItems	sourcemap	1	1	0	1.000	MATCH		1	0
 006cb401	006cb415	D2Hell::StaticFini_gFaultHandlerList	Source/D2Hell/D2HellRoot	sourcemap	4	4	0	1.000	MATCH	2 refs unverified	20	0
-006cb420	006cb42c	Bnclient::Bnet::StaticFini_CriticalSection_00881860	Source/Bnclient/Bnet	sourcemap	3	3	0	1.000	MATCH	1 refs unverified	12	0
-006cb430	006cb43c	Bnclient::Bnet::StaticFini_gnBnetLogFileHandle	Source/Bnclient/Bnet	sourcemap	4	4	0	1.000	MATCH	1 refs unverified	12	0
-006cb440	006cb44c	Bnclient::Cache::StaticFini_CriticalSection_00881894	Source/Bnclient/Cache	sourcemap	3	3	0	1.000	MATCH	1 refs unverified	12	0
-006cb450	006cb469	Bnclient::BnSend::StaticFini_gpBNetNewsCache	Source/Bnclient/BnSend	sourcemap	9	9	0	0.889	MATCH	2 refs unverified	25	0
-006cb470	006cb47c	Bnclient::BnDownload::StaticFini_CriticalSection_00881f64	Source/Bnclient/BnDownload	sourcemap	3	3	0	1.000	MATCH	1 refs unverified	12	0
-006cb480	006cb48a	Bnclient::SRP::SRP_AtexitCleanup	Source/Bnclient/SRP/SRP	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	10	0
+006cb420	006cb42c	Bnclient::Bnet::StaticFiniBnetLogCriticalSection	Source/Bnclient/Bnet	sourcemap	3	3	0	1.000	MATCH	1 refs unverified	12	0
+006cb430	006cb43c	Bnclient::Bnet::StaticFiniGnBnetLogFileHandle	Source/Bnclient/Bnet	sourcemap	4	4	0	1.000	MATCH	1 refs unverified	12	0
+006cb440	006cb44c	Bnclient::Cache::StaticFiniCacheCriticalSection	Source/Bnclient/Cache	sourcemap	3	3	0	1.000	MATCH	1 refs unverified	12	0
+006cb450	006cb469	Bnclient::BnSend::StaticFiniGpBNetNewsCache	Source/Bnclient/BnSend	sourcemap	9	9	0	0.889	MATCH	2 refs unverified	25	0
+006cb470	006cb47c	Bnclient::BnDownload::StaticFiniBnDownloadCriticalSection	Source/Bnclient/BnDownload	sourcemap	3	3	0	1.000	MATCH	1 refs unverified	12	0
+006cb480	006cb48a	Bnclient::SRP::AtexitCleanup	Source/Bnclient/SRP/SRP	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	10	0
 006cb490	006cb49c	D2Game::GAME::Task::StaticFini_CriticalSection_0088caa8	Source/D2Game/Game/Task	sourcemap	3	3	0	1.000	MATCH	1 refs unverified	12	0
 006cb4a0	006cb4b4	D2Game::GAME::Task::StaticFini_aTaskQueueCriticalSections	Source/D2Game/Game/Task	sourcemap	6	6	0	0.833	MATCH	3 refs unverified	20	0
 006cb4c0	006cb4d5	D2CMP::SRC::CelCmp::`dynamic atexit destructor for 'gCelCmpCacheHandler'`	Source/D2CMP/Src/CelCmp	sourcemap	4	4	0	1.000	MATCH	2 refs unverified	21	0

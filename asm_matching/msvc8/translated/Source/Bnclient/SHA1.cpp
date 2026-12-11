@@ -24,7 +24,7 @@ namespace Bnclient { namespace SHA1 {
 
 // SHA-1 compression round over one 512-bit block. blockWords points to 16 32-bit words, stateWords points to 5-word hash state.
 // 1.14d mac: 002f76bb
-static void SHA1Transform(uint32_t * state, uint32_t * buffer) {
+static void sSHA1Transform(uint32_t * state, uint32_t * buffer) {
     uint32_t a, b, c, d, e;
     typedef union {
       uint8_t c[64];
@@ -78,9 +78,9 @@ void __fastcall SHA1Update(D2BnSha1ContextStrc * context, void * data, uint32_t 
     context->nBitCountHigh += (len >> 29);
     if ((j + len) > 63) {
         memcpy(&context->abyBlock[j], data, (i = 64 - j));
-        SHA1Transform(context->aState, (uint32_t *)context->abyBlock);
+        sSHA1Transform(context->aState, (uint32_t *)context->abyBlock);
         for (; i + 63 < len; i += 64) {
-            SHA1Transform(context->aState, (uint32_t *)&((unsigned char *)data)[i]);
+            sSHA1Transform(context->aState, (uint32_t *)&((unsigned char *)data)[i]);
         }
         j = 0;
     } else

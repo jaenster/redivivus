@@ -1188,8 +1188,8 @@ uint8_t __stdcall INV_GetItemDescDirtyFlag() {
 namespace D2Client { namespace Sound { namespace SoundHdr {
 
 void __stdcall Cleanup_Unref_00522c20() {
-    Bnclient::_net_sid::NET_SID_CLIENT_ClearIDEAContexts();
-    Bnclient::_net_sid::NET_SID_CLIENT_ClearSHAContexts();
+    Bnclient::_net_sid::IdeaDestroy();
+    Bnclient::_net_sid::ShaDestroy();
 }
 
 static void * keep_00482c70 = (0 ? (SOUNDHDR_GetVersionFlag(*(uint8_t *)0), (void *)0) : (void *)0);

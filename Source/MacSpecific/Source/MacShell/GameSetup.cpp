@@ -60,9 +60,9 @@ int FPMessageBox(const char* szText, const char* szCaption, uint32_t dwType);
 void BINK_SetMemory(void* (*pfnAlloc)(size_t), void (*pfnFree)(void*)) __asm__("_BinkSetMemory");
 namespace Bnclient {
 // 1.14d mac: 0005ad4d
-void BNMESSQUEUE_Shutdown(void);
+void BNMessQueueShutdown(void);
 }
-using Bnclient::BNMESSQUEUE_Shutdown;
+using Bnclient::BNMessQueueShutdown;
 // The Battle.net client's callback table; only the two slots GAMESETUP calls are laid out.
 struct BNetClientCallbacks {
     void (*pfnSetLoggingFlag)(void* pFlag);
@@ -71,9 +71,9 @@ struct BNetClientCallbacks {
 };
 namespace Bnclient {
 // 1.14d mac: 0005ad31
-BNetClientCallbacks* BNCLIENT_GetCallbacks(void);
+BNetClientCallbacks* GetCallbacks(void);
 }
-using Bnclient::BNCLIENT_GetCallbacks;
+using Bnclient::GetCallbacks;
 // 1.14d mac: 0019ced5
 void MAC_DisableMenus(void);
 extern "C" OSStatus DSpStartup(void);
@@ -217,14 +217,14 @@ Boolean FUN_0019bed3(void) {
         }
         SFileOpenArchive("Diablo II Patch", 0, 0, &hPatch);
         SFileOpenArchive("Diablo II Game Data", 0, 0, &hGameData);
-        BNetClientCallbacks* pCallbacks = BNCLIENT_GetCallbacks();
+        BNetClientCallbacks* pCallbacks = GetCallbacks();
         *(BOOL*)&g_tMacDisplayState = bExpansion;
         pCallbacks->pfnSetLoggingFlag(&g_tMacDisplayState);
         if (!pCallbacks->pfnDecodeCDKeys()) {
             szReason = "invalid or missing CD-key";
             goto fail;
         }
-        BNMESSQUEUE_Shutdown();
+        BNMessQueueShutdown();
         SFileCloseArchive(hSounds);
         if (hExpansion != NULL) {
             SFileCloseArchive(hExpansion);

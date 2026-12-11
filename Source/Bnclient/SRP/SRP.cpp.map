@@ -4,7 +4,7 @@
   "file": "Source/Bnclient/SRP/SRP.cpp",
   "functions": [
     {
-      "name": "SRP_GetTime32",
+      "name": "GetTime32",
       "address": "00527db0",
       "lines": [
         {
@@ -15,7 +15,7 @@
       "namespace": "Bnclient::SRP",
       "calledFunctions": [
         "_time32",
-        "SRP_GetTime32"
+        "GetTime32"
       ],
       "usedTypes": [
         "__time32_t"
@@ -29,7 +29,7 @@
       ]
     },
     {
-      "name": "SRP_ConstructContext",
+      "name": "ConstructContext",
       "address": "00527dc0",
       "lines": [
         {
@@ -39,7 +39,7 @@
       ],
       "namespace": "Bnclient::SRP",
       "calledFunctions": [
-        "SRP_ConstructContext"
+        "ConstructContext"
       ],
       "usedTypes": [
         "D2Srp"
@@ -53,7 +53,7 @@
       ]
     },
     {
-      "name": "SRP_InitializeRandomState",
+      "name": "InitRandomState",
       "address": "00527dd0",
       "lines": [
         {
@@ -66,7 +66,7 @@
         "_time32",
         "rand",
         "srand",
-        "SRP_InitializeRandomState",
+        "InitRandomState",
         "SHA1Init",
         "SHA1Update",
         "SHA1Final",
@@ -91,7 +91,7 @@
       ]
     },
     {
-      "name": "SRP_ExtractSessionKeyBytes",
+      "name": "ExtractSessionKeyBytes",
       "address": "00527e70",
       "lines": [
         {
@@ -101,7 +101,7 @@
       ],
       "namespace": "Bnclient::SRP",
       "calledFunctions": [
-        "SRP_ExtractSessionKeyBytes",
+        "ExtractSessionKeyBytes",
         "memcpy",
         "SHA1Init",
         "SHA1Update",
@@ -131,7 +131,7 @@
       ]
     },
     {
-      "name": "SRP_ComputePasswordHash",
+      "name": "CalcPasswordHash",
       "address": "00527f40",
       "lines": [
         {
@@ -141,12 +141,12 @@
       ],
       "namespace": "Bnclient::SRP",
       "calledFunctions": [
-        "SRP_ComputePasswordHash",
+        "CalcPasswordHash",
         "SHA1Init",
         "SStrLen",
         "SHA1Update",
         "SHA1Final",
-        "SHA1_FromBigIntBytes",
+        "FromBigIntBytes",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -182,7 +182,7 @@
       ]
     },
     {
-      "name": "SRP_ComputeScramblingParam",
+      "name": "CalcScramblingParam",
       "address": "00528010",
       "lines": [
         {
@@ -192,8 +192,8 @@
       ],
       "namespace": "Bnclient::SRP",
       "calledFunctions": [
-        "SRP_ComputeScramblingParam",
-        "SHA1_BigIntPowMod"
+        "CalcScramblingParam",
+        "BigIntPowMod"
       ],
       "usedTypes": [
         "BigData *",
@@ -216,7 +216,7 @@
       ]
     },
     {
-      "name": "SRP_HashBigNumToU32",
+      "name": "HashBigNumToU32",
       "address": "00528030",
       "lines": [
         {
@@ -226,8 +226,8 @@
       ],
       "namespace": "Bnclient::SRP",
       "calledFunctions": [
-        "SRP_HashBigNumToU32",
-        "SHA1_ToBigIntBytes",
+        "HashBigNumToU32",
+        "ToBigIntBytes",
         "SHA1Init",
         "SHA1Update",
         "SHA1Final",
@@ -257,7 +257,7 @@
       ]
     },
     {
-      "name": "SRP_ClientComputeSharedSecret",
+      "name": "ClientCalcSharedSecret",
       "address": "005280c0",
       "lines": [
         {
@@ -267,17 +267,17 @@
       ],
       "namespace": "Bnclient::SRP",
       "calledFunctions": [
-        "SRP_ClientComputeSharedSecret",
-        "SHA1_CompareBigInt",
-        "SHA1_BigIntCompareValue",
-        "SRP_HashBigNumToU32",
-        "SHA1_BigIntFromUnsigned",
-        "SRP_ComputeScramblingParam",
-        "SHA1_BigIntAdd",
-        "SHA1_BigIntSub",
-        "SHA1_BigIntMulValue",
-        "SHA1_BigIntPowMod",
-        "SHA1_BigIntFree"
+        "ClientCalcSharedSecret",
+        "CompareBigInt",
+        "BigIntCompareValue",
+        "HashBigNumToU32",
+        "BigIntFromUnsigned",
+        "CalcScramblingParam",
+        "BigIntAdd",
+        "BigIntSub",
+        "BigIntMulValue",
+        "BigIntPowMod",
+        "BigIntFree"
       ],
       "usedTypes": [
         "BigData",
@@ -311,7 +311,7 @@
       ]
     },
     {
-      "name": "SRP_ServerComputeSharedSecret",
+      "name": "ServerCalcSharedSecret",
       "address": "005281d0",
       "lines": [
         {
@@ -321,16 +321,16 @@
       ],
       "namespace": "Bnclient::SRP",
       "calledFunctions": [
-        "SRP_ServerComputeSharedSecret",
-        "SRP_HashBigNumToU32",
-        "SHA1_BigIntFromUnsigned",
-        "SHA1_BigIntPowModValue",
-        "SHA1_BigIntMulMod",
-        "SHA1_BigIntCompareValue",
-        "SHA1_BigIntAddValue",
-        "SHA1_CompareBigInt",
-        "SHA1_BigIntFree",
-        "SHA1_BigIntPowMod"
+        "ServerCalcSharedSecret",
+        "HashBigNumToU32",
+        "BigIntFromUnsigned",
+        "BigIntPowModValue",
+        "BigIntMulMod",
+        "BigIntCompareValue",
+        "BigIntAddValue",
+        "CompareBigInt",
+        "BigIntFree",
+        "BigIntPowMod"
       ],
       "usedTypes": [
         "BigData",
@@ -367,7 +367,7 @@
       ]
     },
     {
-      "name": "SRP_ComputeClientProof",
+      "name": "CalcClientProof",
       "address": "005282a0",
       "lines": [
         {
@@ -377,8 +377,8 @@
       ],
       "namespace": "Bnclient::SRP",
       "calledFunctions": [
-        "SRP_ComputeClientProof",
-        "SHA1_ToBigIntBytes",
+        "CalcClientProof",
+        "ToBigIntBytes",
         "SHA1Init",
         "SHA1Update",
         "SHA1Final",
@@ -424,7 +424,7 @@
       ]
     },
     {
-      "name": "SRP_ComputeServerProof",
+      "name": "CalcServerProof",
       "address": "00528480",
       "lines": [
         {
@@ -434,7 +434,7 @@
       ],
       "namespace": "Bnclient::SRP",
       "calledFunctions": [
-        "SRP_ComputeServerProof",
+        "CalcServerProof",
         "SHA1Init",
         "SHA1Update",
         "SHA1Final",
@@ -470,7 +470,7 @@
       ]
     },
     {
-      "name": "SRP_IsContextInitialized",
+      "name": "IsContextInitialized",
       "address": "005284f0",
       "lines": [
         {
@@ -480,7 +480,7 @@
       ],
       "namespace": "Bnclient::SRP",
       "calledFunctions": [
-        "SRP_IsContextInitialized"
+        "IsContextInitialized"
       ],
       "usedTypes": [
         "D2Srp"
@@ -494,7 +494,7 @@
       ]
     },
     {
-      "name": "SRP_CreateContext",
+      "name": "CreateContext",
       "address": "00528500",
       "lines": [
         {
@@ -504,9 +504,9 @@
       ],
       "namespace": "Bnclient::SRP",
       "calledFunctions": [
-        "SRP_CreateContext",
+        "CreateContext",
         "SMemAlloc",
-        "SRP_ConstructContext"
+        "ConstructContext"
       ],
       "usedTypes": [
         "D2Srp",
@@ -521,7 +521,7 @@
       ]
     },
     {
-      "name": "SRP_ExportPublicValues",
+      "name": "ExportPublicValues",
       "address": "00528550",
       "lines": [
         {
@@ -531,8 +531,8 @@
       ],
       "namespace": "Bnclient::SRP",
       "calledFunctions": [
-        "SRP_ExportPublicValues",
-        "SHA1_ToBigIntBytes"
+        "ExportPublicValues",
+        "ToBigIntBytes"
       ],
       "usedTypes": [
         "D2Srp *",
@@ -563,7 +563,7 @@
       ]
     },
     {
-      "name": "SRP_SetParameters",
+      "name": "SetParameters",
       "address": "005285a0",
       "lines": [
         {
@@ -573,10 +573,10 @@
       ],
       "namespace": "Bnclient::SRP",
       "calledFunctions": [
-        "SRP_SetParameters",
-        "SHA1_BigIntFree",
-        "SHA1_FromBigIntBytes",
-        "SRP_IsContextInitialized"
+        "SetParameters",
+        "BigIntFree",
+        "FromBigIntBytes",
+        "IsContextInitialized"
       ],
       "usedTypes": [
         "BigData",
@@ -609,7 +609,7 @@
       ]
     },
     {
-      "name": "SRP_SeedRandom",
+      "name": "SeedRandom",
       "address": "00528620",
       "lines": [
         {
@@ -619,8 +619,8 @@
       ],
       "namespace": "Bnclient::SRP",
       "calledFunctions": [
-        "SRP_InitializeRandomState",
-        "SRP_SeedRandom"
+        "InitRandomState",
+        "SeedRandom"
       ],
       "usedTypes": [
         "D2Srp *",
@@ -639,7 +639,7 @@
       ]
     },
     {
-      "name": "SRP_FreeParameters",
+      "name": "FreeParameters",
       "address": "00528630",
       "lines": [
         {
@@ -649,8 +649,8 @@
       ],
       "namespace": "Bnclient::SRP",
       "calledFunctions": [
-        "SRP_FreeParameters",
-        "SHA1_BigIntFree"
+        "FreeParameters",
+        "BigIntFree"
       ],
       "usedTypes": [
         "D2Srp *"
@@ -664,7 +664,7 @@
       ]
     },
     {
-      "name": "SRP_ClientGenerateVerifier",
+      "name": "ClientGenerateVerifier",
       "address": "00528660",
       "lines": [
         {
@@ -674,13 +674,13 @@
       ],
       "namespace": "Bnclient::SRP",
       "calledFunctions": [
-        "SRP_ClientGenerateVerifier",
-        "SRP_ExtractSessionKeyBytes",
-        "SRP_ComputePasswordHash",
-        "SHA1_BigIntFromUnsigned",
-        "SRP_ComputeScramblingParam",
-        "SHA1_ToBigIntBytes",
-        "SHA1_BigIntFree"
+        "ClientGenerateVerifier",
+        "ExtractSessionKeyBytes",
+        "CalcPasswordHash",
+        "BigIntFromUnsigned",
+        "CalcScramblingParam",
+        "ToBigIntBytes",
+        "BigIntFree"
       ],
       "usedTypes": [
         "BigData",
@@ -711,7 +711,7 @@
       ]
     },
     {
-      "name": "SRP_GenerateAccountCredentials",
+      "name": "GenerateAccountCredentials",
       "address": "005286d0",
       "lines": [
         {
@@ -721,14 +721,14 @@
       ],
       "namespace": "Bnclient::SRP",
       "calledFunctions": [
-        "SRP_GenerateAccountCredentials",
+        "GenerateAccountCredentials",
         "SStrCopy",
-        "SRP_ExtractSessionKeyBytes",
-        "SHA1_FromBigIntBytes",
-        "SHA1_BigIntFromUnsigned",
-        "SHA1_BigIntPowMod",
-        "SHA1_BigIntFree",
-        "SHA1_ToBigIntBytes"
+        "ExtractSessionKeyBytes",
+        "FromBigIntBytes",
+        "BigIntFromUnsigned",
+        "BigIntPowMod",
+        "BigIntFree",
+        "ToBigIntBytes"
       ],
       "usedTypes": [
         "BigData",
@@ -755,7 +755,7 @@
       ]
     },
     {
-      "name": "SRP_ClientKeyExchange",
+      "name": "ClientKeyExchange",
       "address": "00528760",
       "lines": [
         {
@@ -765,16 +765,16 @@
       ],
       "namespace": "Bnclient::SRP",
       "calledFunctions": [
-        "SRP_ClientKeyExchange",
-        "SHA1_FromBigIntBytes",
-        "SHA1_BigIntCompareValue",
-        "SRP_ComputePasswordHash",
-        "SHA1_BigIntFromUnsigned",
-        "SRP_ClientComputeSharedSecret",
-        "SHA1_BigIntFree",
-        "SHA1_ToBigIntBytes",
-        "SHA1_HashWideString",
-        "SRP_ComputeClientProof",
+        "ClientKeyExchange",
+        "FromBigIntBytes",
+        "BigIntCompareValue",
+        "CalcPasswordHash",
+        "BigIntFromUnsigned",
+        "ClientCalcSharedSecret",
+        "BigIntFree",
+        "ToBigIntBytes",
+        "HashWideString",
+        "CalcClientProof",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -806,7 +806,7 @@
       ]
     },
     {
-      "name": "SRP_ClientVerifyServerProof",
+      "name": "ClientVerifyServerProof",
       "address": "00528890",
       "lines": [
         {
@@ -816,8 +816,8 @@
       ],
       "namespace": "Bnclient::SRP",
       "calledFunctions": [
-        "SRP_ClientVerifyServerProof",
-        "SRP_ComputeServerProof",
+        "ClientVerifyServerProof",
+        "CalcServerProof",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -842,7 +842,7 @@
       ]
     },
     {
-      "name": "SRP_ParseChallenge",
+      "name": "ParseChallenge",
       "address": "00528970",
       "lines": [
         {
@@ -852,11 +852,11 @@
       ],
       "namespace": "Bnclient::SRP",
       "calledFunctions": [
-        "SRP_ParseChallenge",
+        "ParseChallenge",
         "SStrCopy",
-        "SHA1_FromBigIntBytes",
-        "SHA1_BigIntCompareValue",
-        "SHA1_BigIntFree"
+        "FromBigIntBytes",
+        "BigIntCompareValue",
+        "BigIntFree"
       ],
       "usedTypes": [
         "BigData",
@@ -888,7 +888,7 @@
       ]
     },
     {
-      "name": "SRP_ServerComputePublicB",
+      "name": "ServerCalcPublicB",
       "address": "005289f0",
       "lines": [
         {
@@ -898,16 +898,16 @@
       ],
       "namespace": "Bnclient::SRP",
       "calledFunctions": [
-        "SRP_ServerComputePublicB",
-        "SHA1_FromBigIntBytes",
-        "SRP_ExtractSessionKeyBytes",
-        "SHA1_BigIntFromUnsigned",
-        "SHA1_BigIntPowMod",
-        "SHA1_BigIntAdd",
-        "SHA1_CompareBigInt",
-        "SHA1_BigIntSub",
-        "SHA1_BigIntFree",
-        "SHA1_ToBigIntBytes"
+        "ServerCalcPublicB",
+        "FromBigIntBytes",
+        "ExtractSessionKeyBytes",
+        "BigIntFromUnsigned",
+        "BigIntPowMod",
+        "BigIntAdd",
+        "CompareBigInt",
+        "BigIntSub",
+        "BigIntFree",
+        "ToBigIntBytes"
       ],
       "usedTypes": [
         "BigData",
@@ -927,7 +927,7 @@
       ]
     },
     {
-      "name": "SRP_ClientVerifyAndComputeKey",
+      "name": "ClientCheckAndCalcKey",
       "address": "00528ac0",
       "lines": [
         {
@@ -937,14 +937,14 @@
       ],
       "namespace": "Bnclient::SRP",
       "calledFunctions": [
-        "SRP_ClientVerifyAndComputeKey",
-        "SHA1_BigIntFromUnsigned",
-        "SHA1_FromBigIntBytes",
-        "SRP_ServerComputeSharedSecret",
-        "SHA1_BigIntFree",
-        "SHA1_ToBigIntBytes",
-        "SHA1_HashWideString",
-        "SRP_ComputeClientProof",
+        "ClientCheckAndCalcKey",
+        "BigIntFromUnsigned",
+        "FromBigIntBytes",
+        "ServerCalcSharedSecret",
+        "BigIntFree",
+        "ToBigIntBytes",
+        "HashWideString",
+        "CalcClientProof",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -969,7 +969,7 @@
       ]
     },
     {
-      "name": "SRP_ComputeFinalProof",
+      "name": "CalcFinalProof",
       "address": "00528c60",
       "lines": [
         {
@@ -979,8 +979,8 @@
       ],
       "namespace": "Bnclient::SRP",
       "calledFunctions": [
-        "SRP_ComputeFinalProof",
-        "SRP_ComputeServerProof"
+        "CalcFinalProof",
+        "CalcServerProof"
       ],
       "usedTypes": [
         "D2Srp *",
@@ -999,7 +999,7 @@
       ]
     },
     {
-      "name": "SRP_GlobalInit",
+      "name": "GlobalInit",
       "address": "006caef0",
       "lines": [
         {
@@ -1009,14 +1009,14 @@
       ],
       "namespace": "Bnclient::SRP",
       "calledFunctions": [
-        "SRP_GlobalInit",
-        "SRP_CreateContext",
+        "GlobalInit",
+        "CreateContext",
         "atexit"
       ],
       "dh": "a67a0793"
     },
     {
-      "name": "SRP_AtexitCleanup",
+      "name": "AtexitCleanup",
       "address": "006cb480",
       "lines": [
         {
@@ -1026,8 +1026,8 @@
       ],
       "namespace": "Bnclient::SRP",
       "calledFunctions": [
-        "SRP_AtexitCleanup",
-        "SRP_DestroyContext"
+        "AtexitCleanup",
+        "SrpFreeContext"
       ],
       "dh": "f566996c"
     }

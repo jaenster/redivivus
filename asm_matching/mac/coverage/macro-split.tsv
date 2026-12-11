@@ -14,18 +14,18 @@ Source/Bnclient/BnSend.cpp	956	NOTWIN	Mac: ERRORMANAGER_ReturnFalse (portable st
 Source/Bnclient/BnSend.cpp	1146	CARBON	Mac: Win32Mac 7-arg CreateThread(..., "sGetServersList") (Win32MacKernel.h); Win: standard CreateThread
 Source/Bnclient/BnSend.cpp	2023	CARBON	Mac: Win32Mac 7-arg CreateThread with thread name (Win32MacKernel.h); Win: standard CreateThread
 Source/Bnclient/Cache.cpp	488	NOTWIN	Win: SHGetFolderPathA(CSIDL_APPDATA) + CreateDirectoryA; Mac: GetModuleHandle/GetModuleFileName beside app LAYER
-Source/Bnclient/SRP/SHA.cpp	129	MAC	SHA1_BigIntShl absent from 1.14d Mac binary; calls only Storm SBig* (portable)
-Source/Bnclient/SRP/SHA.cpp	142	MAC	SHA1_BigIntAddValue absent from 1.14d Mac binary; calls only Storm SBig* (portable)
-Source/Bnclient/SRP/SHA.cpp	157	MAC	SHA1_BigIntSubValue absent from 1.14d Mac binary; calls only Storm SBig* (portable)
-Source/Bnclient/SRP/SHA.cpp	167	MAC	SHA1_BigIntMul absent from 1.14d Mac binary; calls only Storm SBig* (portable)
-Source/Bnclient/SRP/SHA.cpp	182	MAC	SHA1_BigIntDivValue absent from 1.14d Mac binary; calls only Storm SBig* (portable)
-Source/Bnclient/SRP/SHA.cpp	193	MAC	SHA1_BigIntMod absent from 1.14d Mac binary; calls only Storm SBig* (portable)
-Source/Bnclient/SRP/SHA.cpp	199	MAC	SHA1_BigIntModToInt absent from 1.14d Mac binary; calls only Storm SBig* (portable)
-Source/Bnclient/SRP/SHA.cpp	215	MAC	SHA1_BigIntMulMod absent from 1.14d Mac binary; calls only Storm SBig* (portable)
-Source/Bnclient/SRP/SHA.cpp	227	MAC	SHA1_BigIntPowModValue absent from 1.14d Mac binary; calls only Storm SBig* (portable)
-Source/Bnclient/SRP/SHA.cpp	237	MAC	Unreferenced_0052a5f0 absent from 1.14d Mac binary; calls only Storm SBig* (portable)
-Source/Bnclient/SRP/SRP.cpp	165	MAC	SRP_ServerComputeSharedSecret absent from Mac binary; calls only SHA1_BigInt* wrappers (portable)
-Source/Bnclient/SRP/SRP.cpp	447	MAC	SRP_ClientVerifyAndComputeKey absent from Mac binary; calls only SHA1_* helpers (portable)
+Source/Bnclient/SRP/SHA.cpp	129	MAC	BigIntShl absent from 1.14d Mac binary; calls only Storm SBig* (portable)
+Source/Bnclient/SRP/SHA.cpp	142	MAC	BigIntAddValue absent from 1.14d Mac binary; calls only Storm SBig* (portable)
+Source/Bnclient/SRP/SHA.cpp	157	MAC	BigIntSubValue absent from 1.14d Mac binary; calls only Storm SBig* (portable)
+Source/Bnclient/SRP/SHA.cpp	167	MAC	BigIntMul absent from 1.14d Mac binary; calls only Storm SBig* (portable)
+Source/Bnclient/SRP/SHA.cpp	182	MAC	BigIntDivValue absent from 1.14d Mac binary; calls only Storm SBig* (portable)
+Source/Bnclient/SRP/SHA.cpp	193	MAC	BigIntMod absent from 1.14d Mac binary; calls only Storm SBig* (portable)
+Source/Bnclient/SRP/SHA.cpp	199	MAC	BigIntModToInt absent from 1.14d Mac binary; calls only Storm SBig* (portable)
+Source/Bnclient/SRP/SHA.cpp	215	MAC	BigIntMulMod absent from 1.14d Mac binary; calls only Storm SBig* (portable)
+Source/Bnclient/SRP/SHA.cpp	227	MAC	BigIntPowModValue absent from 1.14d Mac binary; calls only Storm SBig* (portable)
+Source/Bnclient/SRP/SHA.cpp	237	MAC	BigIntIsPrime absent from 1.14d Mac binary; calls only Storm SBig* (portable)
+Source/Bnclient/SRP/SRP.cpp	165	MAC	ServerCalcSharedSecret absent from Mac binary; calls only SHA1_BigInt* wrappers (portable)
+Source/Bnclient/SRP/SRP.cpp	447	MAC	ClientCheckAndCalcKey absent from Mac binary; calls only SHA1_* helpers (portable)
 Source/Bnclient/net_sid.cpp	38	NOTWIN	Win: typedef pfnGetSystemDefaultUILanguage for kernel32 runtime lookup (OS version query)
 Source/Bnclient/net_sid.cpp	1340	NOTWIN	Win: LoadLibraryA("kernel32.dll")+GetProcAddress GetSystemDefaultUILanguage (OS query); unreferenced
 Source/Bnclient/net_sid.cpp	1387	MAC	Battle.net platform id: Mac "CAMX" vs Win "68XI" via memcpy
@@ -206,9 +206,9 @@ Source/D2Multi/Src/ChatDlg.cpp	2521	CARBON	Mac: GetDateFormat (Win32MacKernel.h)
 Source/D2Multi/Src/ChatDlg.cpp	2564	NOTWIN	Win: _allmul MSVC helper for FILETIME; Mac: portable uint64 arithmetic
 Source/D2Multi/Src/ChatDlg.cpp	4580	MAC	Mac: extra pfnSendJoinChannel(szChannelName,0,0); 1.14d Mac behaviour
 Source/D2Multi/Src/ComCallback.cpp	2475	MAC	Mac: COMCALLBACK_CompareUserNames strchr/strcmp
-Source/D2Net/Src/Client.cpp	99	MAC	NET_CLIENT_CreateServerConnectionThread (CreateThread) absent from 1.14d Mac binary; nothing Carbon
+Source/D2Net/Src/Client.cpp	99	MAC	CreateServerConnectionThread (CreateThread) absent from 1.14d Mac binary; nothing Carbon
 Source/D2Net/Src/Client.cpp	123	CARBON	Mac: Win32Mac 7-arg CreateThread(..., "ConnectThread"); Win: standard CreateThread
-Source/D2Net/Src/Client.cpp	509	MAC	keep_ reference to NET_CLIENT_CreateServerConnectionThread, absent from Mac binary
+Source/D2Net/Src/Client.cpp	509	MAC	keep_ reference to CreateServerConnectionThread, absent from Mac binary
 Source/D2Net/Src/Server.cpp	224	CARBON	Mac: Win32Mac 7-arg CreateThread(..., "ClientThread"); Win: standard CreateThread
 Source/D2OpenGL/Src/MacSdkOnWin32.h	20	CARBON	Mac side: the 10.7 SDK - Carbon/Carbon.h, AGL/agl.h, QuickDrawMac.h. Carbon confirmed: the modern SDK has no AGL; the modern build takes the second branch, as Windows does, with the system GL headers in place of windows.h
 Source/D2OpenGL/Src/globals.cpp	52	CARBON	OpenGLFunctionTable for the Carbon Mac D2gfx mode-5 slot (g_apMacRenderers, Mac slot order); the modern build takes D2gfxRenderer.cpp's table, as Windows does

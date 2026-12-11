@@ -6292,7 +6292,7 @@ void __fastcall Unreferenced_00431c60(uint8_t * pPacket, int nSize) {
 int __stdcall MAINMENU_HandleNetworkPacket(int nFrameIndex) {
     char szPacketBuffer[512];
     uint32_t nPacketSize;
-    nPacketSize = D2Net::SRC::Client::NET_D2GS_CLIENT_ExtractPacketSize_from0xAE(szPacketBuffer, 0x200);
+    nPacketSize = D2Net::SRC::Client::ExtractPacketSizeFrom0xAE(szPacketBuffer, 0x200);
     if (nPacketSize != -1) {
       switch ((uint8_t)szPacketBuffer[0]) {
         case 0xaf:
@@ -6660,7 +6660,7 @@ uint32_t __fastcall MAINMENU_ConnectToRealm(uint8_t * pszRealmName, int32_t bSil
 
     Storm::Source::SSTR::SStrCopy(D2IniData_launcher->szCharacterRealm, (char*)pszRealmName, 0x100);
     Storm::Source::SSTR::SStrCopy(D2IniData_launcher->szREALM, (char*)pszRealmName, 0x100);
-    D2MCPClient::McpConnect::MCPCONNECT_CreateThread((uint32_t*)(pnLogonResult + 1));
+    D2MCPClient::McpConnect::MCPConnectCreateThread((uint32_t*)(pnLogonResult + 1));
     nResult = 3;
     if (!bSilent) {
       D2Win::Src::D2WinMain::MessagePump(MAINMENU_PollMCPThreadStatusPump);
@@ -6849,8 +6849,8 @@ void __stdcall MAINMENU_AdjustFormsForKorean() {
 
 // 1.14d mac: 002c40ae
 int __stdcall MAINMENU_PollMCPConnectionPump(int nFrameIndex) {
-    D2MCPClient::McpConnect::NET_MCP_CLIENT_ReadAndParsePacket();
-    BOOL bConnectionEstablished = D2MCPClient::McpConnect::MCPSTATE_GetConnectionEstablished();
+    D2MCPClient::McpConnect::ReadAndParsePacket();
+    BOOL bConnectionEstablished = D2MCPClient::McpConnect::MCPStateGetConnectionEstablished();
     if (!bConnectionEstablished) {
       int32_t bHasPeerName;
       bHasPeerName = D2MCPClient::McpConnect::HasPeerName();
@@ -6859,15 +6859,15 @@ int __stdcall MAINMENU_PollMCPConnectionPump(int nFrameIndex) {
       }
     }
 
-    D2MCPClient::McpConnect::MCPSTATE_SetConnectionEstablished(0);
+    D2MCPClient::McpConnect::MCPStateSetConnectionEstablished(0);
     D2Win::Src::D2WinMain::ClearMessageLoopFlag();
     return 1;
 }
 
 // 1.14d mac: 002c4107
 int __stdcall MAINMENU_PollMCPCharLogonPump(int nFrameIndex) {
-    D2MCPClient::McpConnect::NET_MCP_CLIENT_ReadAndParsePacket();
-    BOOL bCharLogonSuccess = D2MCPClient::McpConnect::MCPSTATE_GetCharLogonSuccess();
+    D2MCPClient::McpConnect::ReadAndParsePacket();
+    BOOL bCharLogonSuccess = D2MCPClient::McpConnect::MCPStateGetCharLogonSuccess();
     if (!bCharLogonSuccess) {
       int32_t bHasPeerName;
       bHasPeerName = D2MCPClient::McpConnect::HasPeerName();
@@ -6876,14 +6876,14 @@ int __stdcall MAINMENU_PollMCPCharLogonPump(int nFrameIndex) {
       }
     }
 
-    D2MCPClient::McpConnect::MCPSTATE_SetCharLogonSuccess(0);
+    D2MCPClient::McpConnect::MCPStateSetCharLogonSuccess(0);
     D2Win::Src::D2WinMain::ClearMessageLoopFlag();
     return 1;
 }
 
 int __stdcall MAINMENU_PollMCPJoinGamePump(int nFrameIndex) {
-    D2MCPClient::McpConnect::NET_MCP_CLIENT_ReadAndParsePacket();
-    BOOL bJoinGameSuccess = D2MCPClient::McpConnect::MCPSTATE_GetJoinGameSuccess();
+    D2MCPClient::McpConnect::ReadAndParsePacket();
+    BOOL bJoinGameSuccess = D2MCPClient::McpConnect::MCPStateGetJoinGameSuccess();
     if (!bJoinGameSuccess) {
       int32_t bHasPeerName;
       bHasPeerName = D2MCPClient::McpConnect::HasPeerName();
@@ -6892,14 +6892,14 @@ int __stdcall MAINMENU_PollMCPJoinGamePump(int nFrameIndex) {
       }
     }
 
-    D2MCPClient::McpConnect::MCPSTATE_SetJoinGameSuccess(0);
+    D2MCPClient::McpConnect::MCPStateSetJoinGameSuccess(0);
     D2Win::Src::D2WinMain::ClearMessageLoopFlag();
     return 1;
 }
 
 int __stdcall MAINMENU_PollMCPCreateGamePump(int nFrameIndex) {
-    D2MCPClient::McpConnect::NET_MCP_CLIENT_ReadAndParsePacket();
-    BOOL bCreateGameSuccess = D2MCPClient::McpConnect::MCPSTATE_GetCreateGameSuccess();
+    D2MCPClient::McpConnect::ReadAndParsePacket();
+    BOOL bCreateGameSuccess = D2MCPClient::McpConnect::MCPStateGetCreateGameSuccess();
     if (!bCreateGameSuccess) {
       int32_t bHasPeerName;
       bHasPeerName = D2MCPClient::McpConnect::HasPeerName();
@@ -6908,7 +6908,7 @@ int __stdcall MAINMENU_PollMCPCreateGamePump(int nFrameIndex) {
       }
     }
 
-    D2MCPClient::McpConnect::MCPSTATE_SetCreateGameSuccess(0);
+    D2MCPClient::McpConnect::MCPStateSetCreateGameSuccess(0);
     D2Win::Src::D2WinMain::ClearMessageLoopFlag();
     return 1;
 }
@@ -7804,10 +7804,10 @@ BOOL __stdcall UIMENU_ConnectToServerCallback(D2ControlStrc * pUnusedArg) {
     UIMENU_PleaseWaitWithCancelButton();
     D2Win::Src::D2WinMain::MessagePump(MAINMENU_ClearLoopFlagPump);
     gnTcpIpConnectionSuccessFlag = 0;
-    D2Net::SRC::Client::NET_D2GS_ConnectToServer(CONNECTIONTYPE_SERVER, acStack_414);
+    D2Net::SRC::Client::ConnectToServer(CONNECTIONTYPE_SERVER, acStack_414);
     D2Win::Src::D2WinMain::MessagePump(MAINMENU_CreateGameServerThreadPump);
     if (!gnTcpIpConnectionSuccessFlag) {
-      D2Net::SRC::Client::NET_CLIENT_ShutdownConnection();
+      D2Net::SRC::Client::ShutdownConnection();
       FORMS_DestroyList();
       pszEditValue = D2Lang::StrTable::strtable::GetLocaleString(0x145b);
       MAINMENU_ShowPopupDialog(pszEditValue, UIMENU_TCPIPOptions, 1);
@@ -7817,7 +7817,7 @@ BOOL __stdcall UIMENU_ConnectToServerCallback(D2ControlStrc * pUnusedArg) {
     FORMS_DestroyList();
     UIMENU_PleaseWaitWithCancelButton();
     D2Win::Src::D2WinMain::MessagePump(MAINMENU_HandleNetworkPacket);
-    D2Net::SRC::Client::NET_CLIENT_ShutdownConnection();
+    D2Net::SRC::Client::ShutdownConnection();
     FORMS_DestroyList();
     if (!gnMainMenuConnectFlag) {
       OogCurrentCharSelectionMode = CHAR_SELECTION_TCP_IP;
@@ -7843,7 +7843,7 @@ BOOL __fastcall MAINMENU_DeleteCharacterOnRealm(D2CharSelStrc * pCharSel, uint8_
     }
 
     UIMENU_PleaseWaitWithCancelButton();
-    D2MCPClient::McpConnect::NET_MCP_CLIENT_Send_0x0A_CharDelete(pCharSel->szCharname, 0);
+    D2MCPClient::McpConnect::SendCharDelete(pCharSel->szCharname, 0);
     D2Win::Src::D2WinMain::MessagePump(MAINMENU_PollMCPJoinGamePump);
     return 1;
 }
@@ -7860,7 +7860,7 @@ uint32_t __fastcall MAINMENU_UpgradeCharacterToExpansion(D2CharSelStrc * pCharSe
     }
 
     UIMENU_PleaseWaitWithCancelButton();
-    D2MCPClient::McpConnect::NET_MCP_CLIENT_Send_0x18_CharUpgrade(pCharSel->szCharname);
+    D2MCPClient::McpConnect::SendCharUpgrade(pCharSel->szCharname);
     D2Win::Src::D2WinMain::MessagePump(MAINMENU_PollMCPCreateGamePump);
     bHasPeer = D2MCPClient::McpConnect::GetD2GSJoinResult();
     return (uint32_t)!bHasPeer;
@@ -7946,7 +7946,7 @@ int __fastcall SelectedCharBnetSingleTcpIp(D2CharSelStrc * charName, eD2PlayerSt
         return 1;
       }
 
-      D2MCPClient::McpConnect::thunk_NET_MCP_CLIENT_Send_0x07_CharLogon(D2IniData_launcher->szNAME);
+      D2MCPClient::McpConnect::SendCharLogonThunk(D2IniData_launcher->szNAME);
       UIMENU_PleaseWaitWithCancelButton();
       D2Win::Src::D2WinMain::MessagePump(MAINMENU_PollMCPCharLogonPump);
       const int nJoinResult = D2MCPClient::McpConnect::GetD2GSJoinResult();
@@ -8638,7 +8638,7 @@ void __stdcall NET_MCP_CLIENT_HandleCharCreation() {
           Storm::Source::SMem::SMemZero(D2IniData_launcher->abSelCharEquip2, sizeof(D2IniData_launcher->abSelCharEquip2));
           D2IniData_launcher->isLadder = (bool)((uint8_t)(char)D2IniData_launcher->eCTEMP_eD2PlayerStatus >> 6 & 1);
           D2IniData_launcher->neD2PlayerStatus = D2IniData_launcher->eCTEMP_eD2PlayerStatus;
-          D2MCPClient::McpConnect::MCPCONNECT_SendCharCreate(D2IniData_launcher->szNAME, (uint32_t)D2IniData_launcher->eCTEMP_eD2PlayerClassID, (uint32_t)D2IniData_launcher->eCTEMP_eD2PlayerStatus);
+          D2MCPClient::McpConnect::SendCharCreate(D2IniData_launcher->szNAME, (uint32_t)D2IniData_launcher->eCTEMP_eD2PlayerClassID, (uint32_t)D2IniData_launcher->eCTEMP_eD2PlayerStatus);
           UIMENU_PleaseWaitWithCancelButton();
           D2Win::Src::D2WinMain::MessagePump(MAINMENU_PollMCPConnectionPump);
           if (gnMainMenuConnectFlag) {

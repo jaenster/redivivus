@@ -41,7 +41,7 @@ typedef void (__fastcall *pfnMCPMessage)(uint32_t nMessageId, uint32_t nDataLeng
 namespace D2MCPClient { namespace McpConnect {
 
 // 1.14d mac: 002cd117
-static char * __stdcall STRING_GetStringLength(char * szDest, char * szText, uint32_t * pnLength, uint32_t nMaxLength) {
+static char * __stdcall sStringGetStringLength(char * szDest, char * szText, uint32_t * pnLength, uint32_t nMaxLength) {
     int nCopyDelta;
     char byChar;
     char* pszScan;
@@ -58,7 +58,7 @@ static char * __stdcall STRING_GetStringLength(char * szDest, char * szText, uin
 }
 
 // 1.14d mac: 002ccfd4
-int32_t __fastcall NET_MCP_CLIENT_Send_0x01_StartUp(int * pnStartupInfo) {
+int32_t __fastcall SendStartUp(int * pnStartupInfo) {
     MCPPacketClt0x01 mcp0x01;
     int32_t nLine;
     SetD2GSJoinResult(0);
@@ -80,7 +80,7 @@ int32_t __fastcall NET_MCP_CLIENT_Send_0x01_StartUp(int * pnStartupInfo) {
     uint32_t pStrLen = 0;
     mcp0x01.nPacketId = '\x01';
     mcp0x01.MCPChunk2[11] = pnStartupInfo[0x11];
-    STRING_GetStringLength(mcp0x01.BnetName, (char*)(pnStartupInfo + 0x12), &pStrLen, 0x400);
+    sStringGetStringLength(mcp0x01.BnetName, (char*)(pnStartupInfo + 0x12), &pStrLen, 0x400);
     uint32_t nPacketSize = pStrLen + 0x41;
     if (nPacketSize >= 0xffff) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5c);
@@ -92,15 +92,15 @@ int32_t __fastcall NET_MCP_CLIENT_Send_0x01_StartUp(int * pnStartupInfo) {
 }
 
 // 1.14d mac: 002cd183
-void __fastcall NET_MCP_CLIENT_Send_0x02_CharCreate(char * szCharName, DWORD dwCharClassFlags, WORD dwUnused) {
+void __fastcall SendCharCreate2(char * szCharName, DWORD dwCharClassFlags, WORD dwUnused) {
     MCP_CHARCREATE mcp0x02;
     SetD2GSJoinResult(0);
-    MCPSTATE_SetConnectionEstablished(0);
+    MCPStateSetConnectionEstablished(0);
     uint32_t pStrLen = 0;
     mcp0x02.nPacketId = '\x02';
     mcp0x02.dwCharClass = dwCharClassFlags;
     mcp0x02.wCharFlags = dwUnused;
-    STRING_GetStringLength(mcp0x02.szCharName, szCharName, &pStrLen, 0x400);
+    sStringGetStringLength(mcp0x02.szCharName, szCharName, &pStrLen, 0x400);
     uint32_t nPacketSize = pStrLen + 7;
     if (nPacketSize >= 0xffff) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (char*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x7e);
@@ -111,12 +111,12 @@ void __fastcall NET_MCP_CLIENT_Send_0x02_CharCreate(char * szCharName, DWORD dwC
 }
 
 // 1.14d mac: 002cd262
-void __fastcall NET_MCP_CLIENT_Send_0x07_CharLogon(char * szText) {
+void __fastcall SendCharLogon(char * szText) {
     char byPacketId[1028];
     SetD2GSJoinResult(0);
     uint32_t pStrLen = 0;
     byPacketId[0] = '\a';
-    STRING_GetStringLength(byPacketId + 1, szText, &pStrLen, 0x400);
+    sStringGetStringLength(byPacketId + 1, szText, &pStrLen, 0x400);
     uint32_t nPacketSize = pStrLen + 1;
     if (nPacketSize >= 0xffff) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x9a);
@@ -126,7 +126,7 @@ void __fastcall NET_MCP_CLIENT_Send_0x07_CharLogon(char * szText) {
     Fog::Src::D2QSSocket::MCPSend(MCPD2QSSocket, byPacketId, (uint16_t)nPacketSize);
 }
 
-void __fastcall NET_MCP_CLIENT_Send_0x03_CreateGame(mcp0x03data * pMcpData, int16_t nRequestId) {
+void __fastcall SendCreateGame(mcp0x03data * pMcpData, int16_t nRequestId) {
     MCP_CREATEGAME sPacket;
     SetD2GSJoinResult(0);
     sPacket.nGameFlags = pMcpData->nGameFlags;
@@ -137,9 +137,9 @@ void __fastcall NET_MCP_CLIENT_Send_0x03_CreateGame(mcp0x03data * pMcpData, int1
     sPacket.nPacketId = '\x03';
     sPacket.nMaxPlayers = pMcpData->nMaxPlayers;
     nMcpPacketSequence = nRequestId;
-    char* pszBufCursor = STRING_GetStringLength(sPacket.szStrings, pMcpData->szGameName, &pStrLen, 0x400);
-    pszBufCursor = STRING_GetStringLength(pszBufCursor, pMcpData->szGamePassword, &pStrLen, 0x400);
-    STRING_GetStringLength(pszBufCursor, pMcpData->szGameDescription, &pStrLen, 0x400);
+    char* pszBufCursor = sStringGetStringLength(sPacket.szStrings, pMcpData->szGameName, &pStrLen, 0x400);
+    pszBufCursor = sStringGetStringLength(pszBufCursor, pMcpData->szGamePassword, &pStrLen, 0x400);
+    sStringGetStringLength(pszBufCursor, pMcpData->szGameDescription, &pStrLen, 0x400);
     uint32_t nPacketSize = pStrLen + 10;
     if (nPacketSize >= 0xffff) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xc1);
@@ -151,15 +151,15 @@ void __fastcall NET_MCP_CLIENT_Send_0x03_CreateGame(mcp0x03data * pMcpData, int1
 }
 
 // 1.14d mac: 002cd44c
-void __fastcall NET_MCP_CLIENT_Send_0x04_JoinGame(char * szGameName, char * szGamePassword, uint16_t nRequestId) {
+void __fastcall SendJoinGame(char * szGameName, char * szGamePassword, uint16_t nRequestId) {
     MCPPacketCltStr byPacketId;
     SetD2GSJoinResult(0);
     uint32_t pStrLen = 0;
     byPacketId.nPacketId = 4;
     byPacketId.wRequestId = nRequestId;
     nMcpPacketSequence = nRequestId;
-    char* pszBufCursor = STRING_GetStringLength(byPacketId.szData, szGameName, &pStrLen, 0x400);
-    STRING_GetStringLength(pszBufCursor, szGamePassword, &pStrLen, 0x400);
+    char* pszBufCursor = sStringGetStringLength(byPacketId.szData, szGameName, &pStrLen, 0x400);
+    sStringGetStringLength(pszBufCursor, szGamePassword, &pStrLen, 0x400);
     uint32_t nPacketSize = pStrLen + 3;
     if (nPacketSize >= 0xffff) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe9);
@@ -170,7 +170,7 @@ void __fastcall NET_MCP_CLIENT_Send_0x04_JoinGame(char * szGameName, char * szGa
 }
 
 // 1.14d mac: 002cd52c
-void __fastcall NET_MCP_CLIENT_Send_0x05_GameList(char * szText, uint16_t wRequestIdArg) {
+void __fastcall SendGameList(char * szText, uint16_t wRequestIdArg) {
     MCPPacketClt0x05 sPacket;
     SetD2GSJoinResult(0);
     uint32_t pStrLen = 0;
@@ -178,31 +178,31 @@ void __fastcall NET_MCP_CLIENT_Send_0x05_GameList(char * szText, uint16_t wReque
     sPacket.wRequestId = wRequestIdArg;
     sPacket.dwGameField = *(uint32_t*)(szText + 0x14);
     nMcpPacketSequence = wRequestIdArg;
-    STRING_GetStringLength(sPacket.szData, szText, &pStrLen, 0x400);
+    sStringGetStringLength(sPacket.szData, szText, &pStrLen, 0x400);
     pStrLen += 7;
     Fog::Src::D2QSSocket::MCPSend(MCPD2QSSocket, (char*)&sPacket, (short int)pStrLen);
 }
 
 // 1.14d mac: 002cd5d9
-void __fastcall NET_MCP_CLIENT_Send_0x06_GameInfo(char * szText, uint16_t wRequestIdArg) {
+void __fastcall SendGameInfo(char * szText, uint16_t wRequestIdArg) {
     MCPPacketCltStr byPacketId;
     SetD2GSJoinResult(0);
     uint32_t pStrLen = 0;
     byPacketId.nPacketId = 6;
     byPacketId.wRequestId = wRequestIdArg;
     nMcpPacketSequence = wRequestIdArg;
-    STRING_GetStringLength(byPacketId.szData, szText, &pStrLen, 0x400);
+    sStringGetStringLength(byPacketId.szData, szText, &pStrLen, 0x400);
     pStrLen += 3;
     Fog::Src::D2QSSocket::MCPSend(MCPD2QSSocket, (char*)&byPacketId, (short int)pStrLen);
 }
 
-void __fastcall NET_MCP_CLIENT_Send_0x08(char * szText, uint16_t wRequestIdArg) {
+void __fastcall SendUnknown1(char * szText, uint16_t wRequestIdArg) {
     MCPPacketCltStr byPacketId;
     SetD2GSJoinResult(0);
     uint32_t pStrLen = 0;
     byPacketId.nPacketId = 8;
     byPacketId.wRequestId = wRequestIdArg;
-    STRING_GetStringLength(byPacketId.szData, szText, &pStrLen, 0x400);
+    sStringGetStringLength(byPacketId.szData, szText, &pStrLen, 0x400);
     uint32_t nPacketSize = pStrLen + 3;
     if (nPacketSize >= 0xffff) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x148);
@@ -213,13 +213,13 @@ void __fastcall NET_MCP_CLIENT_Send_0x08(char * szText, uint16_t wRequestIdArg) 
     Fog::Src::D2QSSocket::MCPSend(MCPD2QSSocket, (char*)&byPacketId, (uint16_t)nPacketSize);
 }
 
-void __fastcall NET_MCP_CLIENT_Send_0x09(char * szText, uint16_t wRequestIdArg) {
+void __fastcall SendUnknown2(char * szText, uint16_t wRequestIdArg) {
     MCPPacketCltStr byPacketId;
     SetD2GSJoinResult(0);
     uint32_t pStrLen = 0;
     byPacketId.nPacketId = 9;
     byPacketId.wRequestId = wRequestIdArg;
-    STRING_GetStringLength(byPacketId.szData, szText, &pStrLen, 0x400);
+    sStringGetStringLength(byPacketId.szData, szText, &pStrLen, 0x400);
     uint32_t nPacketSize = pStrLen + 3;
     if (nPacketSize >= 0xffff) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x169);
@@ -230,7 +230,7 @@ void __fastcall NET_MCP_CLIENT_Send_0x09(char * szText, uint16_t wRequestIdArg) 
     Fog::Src::D2QSSocket::MCPSend(MCPD2QSSocket, (char*)&byPacketId, (uint16_t)nPacketSize);
 }
 
-void __fastcall NET_MCP_CLIENT_Send_0x0A_CharDelete(char * szCharName, uint16_t wRequestIdArg) {
+void __fastcall SendCharDelete(char * szCharName, uint16_t wRequestIdArg) {
     MCPPacketCltStr byPacketId;
     SetD2GSJoinResult(0);
     nMcpPacketSequence = wRequestIdArg;
@@ -241,7 +241,7 @@ void __fastcall NET_MCP_CLIENT_Send_0x0A_CharDelete(char * szCharName, uint16_t 
     Fog::Src::D2QSSocket::MCPSend(MCPD2QSSocket, (char*)&byPacketId, (short int)pStrLen + 4);
 }
 
-void __fastcall NET_MCP_CLIENT_Send_0x18_CharUpgrade(char * szCharName) {
+void __fastcall SendCharUpgrade(char * szCharName) {
     char byPacketId[1028];
     SetD2GSJoinResult(0);
     byPacketId[0] = '\x18';
@@ -250,13 +250,13 @@ void __fastcall NET_MCP_CLIENT_Send_0x18_CharUpgrade(char * szCharName) {
     Fog::Src::D2QSSocket::MCPSend(MCPD2QSSocket, byPacketId, (short int)pStrLen + 2);
 }
 
-void __fastcall NET_MCP_CLIENT_Send_0x0B(char * szText1, char * szText2) {
+void __fastcall SendUnknown3(char * szText1, char * szText2) {
     char byPacketId[1028];
     SetD2GSJoinResult(0);
     uint32_t pStrLen = 0;
     byPacketId[0] = '\v';
-    char* pszBufCursor = STRING_GetStringLength(byPacketId + 1, szText1, &pStrLen, 0x400);
-    STRING_GetStringLength(pszBufCursor, szText2, &pStrLen, 0x400);
+    char* pszBufCursor = sStringGetStringLength(byPacketId + 1, szText1, &pStrLen, 0x400);
+    sStringGetStringLength(pszBufCursor, szText2, &pStrLen, 0x400);
     uint32_t nPacketSize = pStrLen + 1;
     if (nPacketSize >= 0xffff) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1c2);
@@ -266,7 +266,7 @@ void __fastcall NET_MCP_CLIENT_Send_0x0B(char * szText1, char * szText2) {
     Fog::Src::D2QSSocket::MCPSend(MCPD2QSSocket, byPacketId, (uint16_t)nPacketSize);
 }
 
-void __fastcall NET_MCP_CLIENT_Send_0x0C(char * szText) {
+void __fastcall SendUnknown4(char * szText) {
     // Frame slots -1036..-4 are ONE object: &byPacketId is passed out and the callee reaches the rest by byte offset.
     // Separate locals let the compiler reorder them, so the run is one struct.
     struct __frame0_t {
@@ -279,7 +279,7 @@ void __fastcall NET_MCP_CLIENT_Send_0x0C(char * szText) {
     SetD2GSJoinResult(0);
     __frame0.pStrLen = 0;
     __frame0.byPacketId = '\f';
-    STRING_GetStringLength(__frame0.payloadBuffer, szText, &__frame0.pStrLen, 0x400);
+    sStringGetStringLength(__frame0.payloadBuffer, szText, &__frame0.pStrLen, 0x400);
     uint32_t nPacketSize = __frame0.pStrLen + 1;
     if (nPacketSize >= 0xffff) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1de);
@@ -289,21 +289,21 @@ void __fastcall NET_MCP_CLIENT_Send_0x0C(char * szText) {
     Fog::Src::D2QSSocket::MCPSend(MCPD2QSSocket, &__frame0.byPacketId, (uint16_t)nPacketSize);
 }
 
-void __stdcall NET_MCP_CLIENT_Send_0x0D() {
+void __stdcall SendUnknown5() {
     uint8_t dwPacketBuf[4];
     SetD2GSJoinResult(0);
     dwPacketBuf[3] = 0xd;
     Fog::Src::D2QSSocket::MCPSend(MCPD2QSSocket, (char*)(dwPacketBuf + 3), 1);
 }
 
-void __stdcall NET_MCP_CLIENT_Send_0x0F() {
+void __stdcall SendUnknown6() {
     uint8_t dwPacketBuf[4];
     SetD2GSJoinResult(0);
     dwPacketBuf[3] = 0xf;
     Fog::Src::D2QSSocket::MCPSend(MCPD2QSSocket, (char*)(dwPacketBuf + 3), 1);
 }
 
-void __stdcall NET_MCP_CLIENT_Send_0x10() {
+void __stdcall SendUnknown7() {
     uint8_t dwPacketBuf[4];
     SetD2GSJoinResult(0);
     dwPacketBuf[3] = 0x10;
@@ -311,7 +311,7 @@ void __stdcall NET_MCP_CLIENT_Send_0x10() {
 }
 
 // 1.14d mac: 002cd7b1
-void __fastcall NET_MCP_CLIENT_Send_0x11_RequestLadderData(uint8_t nLadderFilterMode, uint16_t wRequestId) {
+void __fastcall SendRequestLadderData(uint8_t nLadderFilterMode, uint16_t wRequestId) {
     uint8_t aPacketFrame[4];
     SetD2GSJoinResult(0);
     aPacketFrame[0] = 0x11;
@@ -321,7 +321,7 @@ void __fastcall NET_MCP_CLIENT_Send_0x11_RequestLadderData(uint8_t nLadderFilter
 }
 
 // 1.14d mac: 002cd801
-void __stdcall NET_MCP_CLIENT_Send_0x12_MOTD() {
+void __stdcall SendMotd() {
     uint8_t dwPacketBuf[4];
     SetD2GSJoinResult(0);
     dwPacketBuf[3] = 0x12;
@@ -329,7 +329,7 @@ void __stdcall NET_MCP_CLIENT_Send_0x12_MOTD() {
 }
 
 // 1.14d mac: 002cd843
-void __stdcall NET_MCP_CLIENT_Send_0x13_CancelGameCreate() {
+void __stdcall SendCancelGameCreate() {
     uint8_t dwPacketBuf[4];
     SetD2GSJoinResult(0);
     dwPacketBuf[3] = 0x13;
@@ -338,7 +338,7 @@ void __stdcall NET_MCP_CLIENT_Send_0x13_CancelGameCreate() {
 
 // Tail-calls MCPSend and returns that BOOL in EAX; its only caller tests EAX to decide whether the realm character-list request failed. Typed void, that decision came from an uninitialised local.
 // 1.14d mac: 002cd885
-int __stdcall NET_MCP_CLIENT_Send_0x19_CharList2() {
+int __stdcall SendCharList2() {
     MCPPacketClt0x19 tPacket;
     SetD2GSJoinResult(0);
     tPacket.nPacketId = '\x19';
@@ -347,14 +347,14 @@ int __stdcall NET_MCP_CLIENT_Send_0x19_CharList2() {
     return nSendResult;
 }
 
-void __fastcall NET_MCP_CLIENT_Send_0x16_CharRank(char * szText, uint32_t dwField1, uint32_t dwField2) {
+void __fastcall SendCharRank(char * szText, uint32_t dwField1, uint32_t dwField2) {
     MCPPacketClt0x16 sPacket;
     SetD2GSJoinResult(0);
     uint32_t nTextLength = 0;
     sPacket.nPacketId = 0x16;
     sPacket.dwField1 = dwField1;
     sPacket.dwField2 = dwField2;
-    STRING_GetStringLength(sPacket.szData, szText, &nTextLength, 0x400);
+    sStringGetStringLength(sPacket.szData, szText, &nTextLength, 0x400);
     uint32_t nPacketSize = nTextLength + 9;
     if (nPacketSize >= 0xffff) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x27b);
@@ -365,33 +365,33 @@ void __fastcall NET_MCP_CLIENT_Send_0x16_CharRank(char * szText, uint32_t dwFiel
 }
 
 // 1.14d mac: 002cbdc7
-BOOL __fastcall NET_MCP_CLIENT_IncomingReturn(char * pBytes, uint32_t nSize) {
+BOOL __fastcall IncomingReturn4(char * pBytes, uint32_t nSize) {
     return 1;
 }
 
 // 1.14d mac: 002cc749
-BOOL __fastcall MCP_INCOMING_SetD2GSJoinResultAndSignal(char * pPacket) {
+BOOL __fastcall IncomingSetD2GSJoinResultAndSignal(char * pPacket) {
     SetD2GSJoinResult(*(int32_t*)(pPacket + 1));
     /* HANDLE hEvent for SetEvent */ SetEvent(pMCPEventHandle);
     return 1;
 }
 
 // 1.14d mac: 002cbdd1
-BOOL __fastcall NET_MCP_CLIENT_Incoming0x02(char * pBytes, uint32_t nSize) {
+BOOL __fastcall ReceiveCharCreate(char * pBytes, uint32_t nSize) {
     SetD2GSJoinResult(*(int32_t*)(pBytes + 1));
-    MCPSTATE_SetConnectionEstablished(1);
+    MCPStateSetConnectionEstablished(1);
     return 1;
 }
 
 // 1.14d mac: 002cbdfb
-BOOL __fastcall NET_MCP_CLIENT_Incoming0x07(char * pBytes, uint32_t nSize) {
+BOOL __fastcall ReceiveCharLogon(char * pBytes, uint32_t nSize) {
     SetD2GSJoinResult(*(int32_t*)(pBytes + 1));
-    MCPSTATE_SetCharLogonSuccess(1);
+    MCPStateSetCharLogonSuccess(1);
     return 1;
 }
 
 // 1.14d mac: 002cbe25
-BOOL __fastcall NET_MCP_CLIENT_Incoming0x03(char * pBytes, uint32_t nSize) {
+BOOL __fastcall ReceiveCreateGame(char * pBytes, uint32_t nSize) {
     uint32_t dwGameToken = *(uint32_t*)(pBytes + 3);
     if (*(uint16_t*)(pBytes + 1) == nMcpPacketSequence) {
       SetD2GSJoinResult(*(int32_t*)(pBytes + 7));
@@ -403,7 +403,7 @@ BOOL __fastcall NET_MCP_CLIENT_Incoming0x03(char * pBytes, uint32_t nSize) {
 }
 
 // 1.14d mac: 002cbe75
-BOOL __fastcall NET_MCP_CLIENT_Incoming0x04(MCPPacketSrv0x04 * pBytes, uint32_t nSize) {
+BOOL __fastcall ReceiveJoinGame(MCPPacketSrv0x04 * pBytes, uint32_t nSize) {
     int nGameToken = pBytes->nGameToken; // steer-ok: packet fields are read together on entry, before the request-id test
     int nGameIp = pBytes->nGameIp; // steer-ok: packet fields are read together on entry, before the request-id test
     int nGameHash = pBytes->nGameHash; // steer-ok: packet fields are read together on entry, before the request-id test
@@ -429,7 +429,7 @@ BOOL __fastcall NET_MCP_CLIENT_Incoming0x04(MCPPacketSrv0x04 * pBytes, uint32_t 
 }
 
 // 1.14d mac: 002cc12e
-BOOL __fastcall NET_MCP_CLIENT_Incoming0x06(char * pBytes, uint32_t nSize) {
+BOOL __fastcall ReceiveGameInfo(char * pBytes, uint32_t nSize) {
     int nGameToken = *(int*)(pBytes + 3);
     uint32_t dwElapsedSeconds = *(uint32_t*)(pBytes + 7);
     if (*(uint16_t*)(pBytes + 1) != nMcpPacketSequence) {
@@ -468,7 +468,7 @@ BOOL __fastcall NET_MCP_CLIENT_Incoming0x06(char * pBytes, uint32_t nSize) {
 }
 
 // 1.14d mac: 002cc23f
-BOOL __fastcall NET_MCP_CLIENT_Incoming0x08(char * pBytes, uint32_t nSize) {
+BOOL __fastcall ReceiveUnknown1(char * pBytes, uint32_t nSize) {
     if (g_pfnMCPCallback1) {
       (*g_pfnMCPCallback1)(*(uint16_t*)(pBytes + 1), pBytes + 3);
     }
@@ -477,7 +477,7 @@ BOOL __fastcall NET_MCP_CLIENT_Incoming0x08(char * pBytes, uint32_t nSize) {
 }
 
 // 1.14d mac: 002cc272
-BOOL __fastcall NET_MCP_CLIENT_Incoming0x09(char * pBytes, uint32_t nSize) {
+BOOL __fastcall ReceiveUnknown2(char * pBytes, uint32_t nSize) {
     if (g_pfnMCPCallback2) {
       (*g_pfnMCPCallback2)(*(uint16_t*)(pBytes + 1), pBytes + 4);
     }
@@ -486,60 +486,60 @@ BOOL __fastcall NET_MCP_CLIENT_Incoming0x09(char * pBytes, uint32_t nSize) {
 }
 
 // 1.14d mac: 002cc2a5
-BOOL __fastcall NET_MCP_CLIENT_Incoming0x0A(char * pBytes, uint32_t nSize) {
+BOOL __fastcall ReceiveCharDelete(char * pBytes, uint32_t nSize) {
     if (*(uint16_t*)(pBytes + 1) == nMcpPacketSequence) {
       SetD2GSJoinResult(*(int32_t*)(pBytes + 3));
-      MCPSTATE_SetJoinGameSuccess(1);
+      MCPStateSetJoinGameSuccess(1);
     }
 
     return 1;
 }
 
 // 1.14d mac: 002cc2e4
-BOOL __fastcall NET_MCP_CLIENT_Incoming0x18(char * pBytes, uint32_t nSize) {
+BOOL __fastcall ReceiveCharUpgrade(char * pBytes, uint32_t nSize) {
     SetD2GSJoinResult(*(int32_t*)(pBytes + 1));
-    MCPSTATE_SetCreateGameSuccess(1);
+    MCPStateSetCreateGameSuccess(1);
     return 1;
 }
 
 // 1.14d mac: 002cc30e
-BOOL __fastcall NET_MCP_CLIENT_Incoming0x0B(char * pBytes, uint32_t nSize) {
+BOOL __fastcall ReceiveUnknown3(char * pBytes, uint32_t nSize) {
     SetD2GSJoinResult(*(int32_t*)(pBytes + 1));
-    MCPSTATE_SetListGameSuccess(1);
+    MCPStateSetListGameSuccess(1);
     return 1;
 }
 
 // 1.14d mac: 002cc338
-BOOL __fastcall NET_MCP_CLIENT_Incoming0x0C(char * pBytes, uint32_t nSize) {
+BOOL __fastcall ReceiveUnknown4(char * pBytes, uint32_t nSize) {
     SetD2GSJoinResult(*(int32_t*)(pBytes + 1));
-    MCPSTATE_SetCharDeleteSuccess(1);
+    MCPStateSetCharDeleteSuccess(1);
     return 1;
 }
 
 // Handles incoming MCP packet 0x0E. Parses the null-terminated string starting at offset 1 of the packet data and forwards it with its computed length.
 // 1.14d mac: 002cc362
-BOOL __fastcall NET_MCP_CLIENT_Incoming0x0E(char * pBytes, uint32_t nSize) {
+BOOL __fastcall ReceiveGameNameAndPassword(char * pBytes, uint32_t nSize) {
     char* szGameName = pBytes + 1;
-    MCPCONNECT_SetGameNameAndPassword(1, szGameName, szGameName + strlen(szGameName) + 1);
+    SetGameNameAndPassword(1, szGameName, szGameName + strlen(szGameName) + 1);
     return TRUE;
 }
 
 // 1.14d mac: 002cc39c
-BOOL __fastcall NET_MCP_CLIENT_Incoming0x0D(char * pBytes, uint32_t nSize) {
+BOOL __fastcall ReceiveUnknown5(char * pBytes, uint32_t nSize) {
     SetD2GSJoinResult(*(int32_t*)(pBytes + 1));
-    MCPSTATE_SetCharUpgradeSuccess(1);
+    MCPStateSetCharUpgradeSuccess(1);
     return 1;
 }
 
 // 1.14d mac: 002cc3c6
-BOOL __fastcall NET_MCP_CLIENT_Incoming0x0F(char * pBytes, uint32_t nSize) {
+BOOL __fastcall ReceiveUnknown6(char * pBytes, uint32_t nSize) {
     SetD2GSJoinResult(*(int32_t*)(pBytes + 1));
-    MCPSTATE_SetCharCreateSuccess(1);
+    MCPStateSetCharCreateSuccess(1);
     return 1;
 }
 
 // 1.14d mac: 002cc3f0
-BOOL __fastcall NET_MCP_CLIENT_Incoming0x10(char * pBytes, uint32_t nSize) {
+BOOL __fastcall ReceiveGameServerAddress(char * pBytes, uint32_t nSize) {
     uint32_t dwGameToken = *(uint32_t*)(pBytes + 1); // steer-ok: generated form, kept as emitted
     uint32_t dwGameHash = *(uint32_t*)(pBytes + 5); // steer-ok: generated form, kept as emitted
     int nResult = *(int*)(pBytes + 0xd);
@@ -550,25 +550,25 @@ BOOL __fastcall NET_MCP_CLIENT_Incoming0x10(char * pBytes, uint32_t nSize) {
     if (!sAddr) {
       if (nResult) {
         SetD2GSJoinResult(nResult);
-        MCPSTATE_SetD2GSConnectReady(1);
+        MCPStateSetD2GSConnectReady(1);
         return 1;
       }
 
       SetD2GSJoinResult(0x28);
-      MCPSTATE_SetD2GSConnectReady(1);
+      MCPStateSetD2GSConnectReady(1);
       return 1;
     }
 
     Storm::Source::SSTR::SStrCopy(D2GSConnectIp, Fog::Src::Safesock::MakeIPV4AddressHumanFriendly(sAddr), 0x12);
-    MCPSTATE_SetD2GSConnectReady(1);
+    MCPStateSetD2GSConnectReady(1);
     return 1;
 }
 
 // 1.14d mac: 002cc48d
-BOOL __fastcall NET_MCP_CLIENT_Incoming0x11(char * pBytes, uint32_t nSize) {
+BOOL __fastcall ReceiveLadderData(char * pBytes, uint32_t nSize) {
     // Static local variables (originally global data)
-    static int gnMCPGameListWriteOffset; D2_STATIC_GUARD_BSS(gnMCPGameListWriteOffset, "D2MCPClient::McpConnect::NET_MCP_CLIENT_Incoming0x11::gnMCPGameListWriteOffset");
-    static int gnMCPGameListBufferSize; D2_STATIC_GUARD_BSS(gnMCPGameListBufferSize, "D2MCPClient::McpConnect::NET_MCP_CLIENT_Incoming0x11::gnMCPGameListBufferSize");
+    static int gnMCPGameListWriteOffset; D2_STATIC_GUARD_BSS(gnMCPGameListWriteOffset, "D2MCPClient::McpConnect::ReceiveLadderData::gnMCPGameListWriteOffset");
+    static int gnMCPGameListBufferSize; D2_STATIC_GUARD_BSS(gnMCPGameListBufferSize, "D2MCPClient::McpConnect::ReceiveLadderData::gnMCPGameListBufferSize");
 
     uint8_t* pEntry = gMCPGameListBuffer;
     if (nSize < 8) {
@@ -634,7 +634,7 @@ BOOL __fastcall NET_MCP_CLIENT_Incoming0x11(char * pBytes, uint32_t nSize) {
 }
 
 // 1.14d mac: 002cc664
-BOOL __fastcall NET_MCP_CLIENT_Incoming0x12(char * pBytes, uint32_t nSize) {
+BOOL __fastcall ReceiveMotd(char * pBytes, uint32_t nSize) {
     if (nSize < 2) {
       return 0;
     }
@@ -646,20 +646,20 @@ BOOL __fastcall NET_MCP_CLIENT_Incoming0x12(char * pBytes, uint32_t nSize) {
 }
 
 // 1.14d mac: 002cc6ae
-BOOL __fastcall NET_MCP_CLIENT_Incoming0x14(char * pBytes, uint32_t nSize) {
-    MCPSTATE_SetJoinTimestamp(*(uint32_t*)(pBytes + 1));
+BOOL __fastcall ReceiveCreateQueue(char * pBytes, uint32_t nSize) {
+    MCPStateSetJoinTimestamp(*(uint32_t*)(pBytes + 1));
     SetIsMPCJoinSuccesfull(1);
     return 1;
 }
 
 // 1.14d mac: 002cc6d8
-BOOL __fastcall NET_MCP_CLIENT_Incoming0x17(char * pBytes, uint32_t nSize) {
+BOOL __fastcall ReceiveCharList(char * pBytes, uint32_t nSize) {
     CopyCharListToGlobal(pBytes, nSize);
     return 1;
 }
 
 // 1.14d mac: 002cc6fa
-BOOL __fastcall NET_MCP_CLIENT_Incoming0x19(char * pBytes, uint32_t nSize) {
+BOOL __fastcall ReceiveCharList2(char * pBytes, uint32_t nSize) {
     CopyCharListToGlobal(pBytes, nSize);
     return 1;
 }
@@ -672,32 +672,32 @@ BOOL __fastcall NET_MCP_CLIENT_Incoming0x19(char * pBytes, uint32_t nSize) {
 BOOL __fastcall HandleIncomingPacket(char * pBytes, uint32_t nSize) {
     // Static local variables (originally global data)
     static D2NET_CLIENT_MCPtoCLT INCOMING[26] = {
-    &D2MCPClient::McpConnect::NET_MCP_CLIENT_IncomingReturn,
+    &D2MCPClient::McpConnect::IncomingReturn4,
     nullptr,
-    &D2MCPClient::McpConnect::NET_MCP_CLIENT_Incoming0x02,
-    &D2MCPClient::McpConnect::NET_MCP_CLIENT_Incoming0x03,
-    (D2NET_CLIENT_MCPtoCLT)&D2MCPClient::McpConnect::NET_MCP_CLIENT_Incoming0x04,
-    &D2MCPClient::McpConnect::NET_MCP_CLIENT_Incoming0x05,
-    &D2MCPClient::McpConnect::NET_MCP_CLIENT_Incoming0x06,
-    &D2MCPClient::McpConnect::NET_MCP_CLIENT_Incoming0x07,
-    &D2MCPClient::McpConnect::NET_MCP_CLIENT_Incoming0x08,
-    &D2MCPClient::McpConnect::NET_MCP_CLIENT_Incoming0x09,
-    &D2MCPClient::McpConnect::NET_MCP_CLIENT_Incoming0x0A,
-    &D2MCPClient::McpConnect::NET_MCP_CLIENT_Incoming0x0B,
-    &D2MCPClient::McpConnect::NET_MCP_CLIENT_Incoming0x0C,
-    &D2MCPClient::McpConnect::NET_MCP_CLIENT_Incoming0x0D,
-    &D2MCPClient::McpConnect::NET_MCP_CLIENT_Incoming0x0E,
-    &D2MCPClient::McpConnect::NET_MCP_CLIENT_Incoming0x0F,
-    &D2MCPClient::McpConnect::NET_MCP_CLIENT_Incoming0x10,
-    &D2MCPClient::McpConnect::NET_MCP_CLIENT_Incoming0x11,
-    &D2MCPClient::McpConnect::NET_MCP_CLIENT_Incoming0x12,
+    &D2MCPClient::McpConnect::ReceiveCharCreate,
+    &D2MCPClient::McpConnect::ReceiveCreateGame,
+    (D2NET_CLIENT_MCPtoCLT)&D2MCPClient::McpConnect::ReceiveJoinGame,
+    &D2MCPClient::McpConnect::ReceiveGameList,
+    &D2MCPClient::McpConnect::ReceiveGameInfo,
+    &D2MCPClient::McpConnect::ReceiveCharLogon,
+    &D2MCPClient::McpConnect::ReceiveUnknown1,
+    &D2MCPClient::McpConnect::ReceiveUnknown2,
+    &D2MCPClient::McpConnect::ReceiveCharDelete,
+    &D2MCPClient::McpConnect::ReceiveUnknown3,
+    &D2MCPClient::McpConnect::ReceiveUnknown4,
+    &D2MCPClient::McpConnect::ReceiveUnknown5,
+    &D2MCPClient::McpConnect::ReceiveGameNameAndPassword,
+    &D2MCPClient::McpConnect::ReceiveUnknown6,
+    &D2MCPClient::McpConnect::ReceiveGameServerAddress,
+    &D2MCPClient::McpConnect::ReceiveLadderData,
+    &D2MCPClient::McpConnect::ReceiveMotd,
     nullptr,
-    &D2MCPClient::McpConnect::NET_MCP_CLIENT_Incoming0x14,
+    &D2MCPClient::McpConnect::ReceiveCreateQueue,
     nullptr,
     nullptr,
-    &D2MCPClient::McpConnect::NET_MCP_CLIENT_Incoming0x17,
-    &D2MCPClient::McpConnect::NET_MCP_CLIENT_Incoming0x18,
-    &D2MCPClient::McpConnect::NET_MCP_CLIENT_Incoming0x19
+    &D2MCPClient::McpConnect::ReceiveCharList,
+    &D2MCPClient::McpConnect::ReceiveCharUpgrade,
+    &D2MCPClient::McpConnect::ReceiveCharList2
 }; D2_STATIC_GUARD(INCOMING, "D2MCPClient::McpConnect::HandleIncomingPacket::INCOMING");
 
     BOOL bResult = 0;
@@ -714,11 +714,11 @@ BOOL __fastcall HandleIncomingPacket(char * pBytes, uint32_t nSize) {
     return bResult;
 }
 
-BOOL __fastcall MCPCONNECT_SocketCallback_Dispatch(uint8_t * pPacketBuf, int nPacketSize, void * pContext) {
+BOOL __fastcall SocketCallbackDispatch(uint8_t * pPacketBuf, int nPacketSize, void * pContext) {
     // Static local variables (originally global data)
     static D2NET_CLIENT_MCPtoCLT gaMcpSocketCallbackHandlers[26] = {
     nullptr,
-    (D2NET_CLIENT_MCPtoCLT)&D2MCPClient::McpConnect::MCP_INCOMING_SetD2GSJoinResultAndSignal,
+    (D2NET_CLIENT_MCPtoCLT)&D2MCPClient::McpConnect::IncomingSetD2GSJoinResultAndSignal,
     nullptr,
     nullptr,
     nullptr,
@@ -743,7 +743,7 @@ BOOL __fastcall MCPCONNECT_SocketCallback_Dispatch(uint8_t * pPacketBuf, int nPa
     nullptr,
     nullptr,
     nullptr
-}; D2_STATIC_GUARD(gaMcpSocketCallbackHandlers, "D2MCPClient::McpConnect::MCPCONNECT_SocketCallback_Dispatch::gaMcpSocketCallbackHandlers");
+}; D2_STATIC_GUARD(gaMcpSocketCallbackHandlers, "D2MCPClient::McpConnect::SocketCallbackDispatch::gaMcpSocketCallbackHandlers");
 
     BOOL BVar1 = 0;
     if ((uint32_t)nPacketSize <= 0) {
@@ -760,17 +760,17 @@ BOOL __fastcall MCPCONNECT_SocketCallback_Dispatch(uint8_t * pPacketBuf, int nPa
 }
 
 // 1.14d mac: 002cc78c
-void __fastcall MCPCONNECT_SetGameListCallbacks(pfnMCPGameListEntry pfnEntryCallback, pfnVoidNoArgCallback pfnCompleteCallback) {
+void __fastcall SetGameListCallbacks(pfnMCPGameListEntry pfnEntryCallback, pfnVoidNoArgCallback pfnCompleteCallback) {
     g_pfnMCPGameListCallback = pfnEntryCallback;
     g_pfnMCPGameListCompleteCallback = pfnCompleteCallback;
 }
 
 // 1.14d mac: 002cc7a9
-void __fastcall MCPCONNECT_SetMessageCallback(pfnMCPMessage pfnCallback) {
+void __fastcall SetMessageCallback(pfnMCPMessage pfnCallback) {
     g_pfnMCPMessageCallback = pfnCallback;
 }
 
-void __stdcall MCPCONNECT_SanitizeWideString(uint16_t * wszText) {
+void __stdcall SanitizeWideString(uint16_t * wszText) {
     uint16_t* wszMatch;
     int32_t nTotalLen;
     int32_t nLen = D2Lang::Unicode::UNISYS::strlen(wszText);
@@ -812,7 +812,7 @@ void __stdcall MCPCONNECT_SanitizeWideString(uint16_t * wszText) {
 // This is NOT one concatenated packet, and NOT BNCS SID_GETADVLISTEX (that path is TCP/IP
 // only, via OOGUTIL_RequestGameListFromServer / g_pBNetGameListData).
 // 1.14d mac: 002cbf10
-BOOL __fastcall NET_MCP_CLIENT_Incoming0x05(char * pBytes, uint32_t nSize) {
+BOOL __fastcall ReceiveGameList(char * pBytes, uint32_t nSize) {
     char szServerName[1024];
     uint16_t wszServerName[576];
     uint32_t dwGameId = *(uint32_t*)(pBytes + 3);
@@ -841,7 +841,7 @@ BOOL __fastcall NET_MCP_CLIENT_Incoming0x05(char * pBytes, uint32_t nSize) {
     pCursor += strlen(pCursor) + 1;
     Fog::File::CONTAINER_InitializeBuffer(wszServerName, 2, 0x240, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
     D2Lang::Unicode::UNISYS::win2Unicode(wszServerName, pGameName, 0x240);
-    MCPCONNECT_SanitizeWideString(wszServerName);
+    SanitizeWideString(wszServerName);
     D2Lang::Unicode::UNISYS::WideToMultiByte(szServerName, wszServerName, 0x400);
     Storm::Source::SSTR::SStrCopy(g_CharSelectBuffer.szGameName, szServerName, 0x10);
     Storm::Source::SSTR::SStrCopy(g_CharSelectBuffer.szGameDescription, pGameDescription, 0x10);

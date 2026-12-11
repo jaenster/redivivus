@@ -19,7 +19,7 @@ static void __stdcall NET_SID_CLIENT_SHA1Init(uint32_t * pSha1Context) {
     pSha1Context[6] = 0;
 }
 
-// SHA-0 update: adds to the bit count with signed carry, copies each 64-byte block to ctx+0x1c and calls SHA0_Transform.
+// SHA-0 update: adds to the bit count with signed carry, copies each 64-byte block to ctx+0x1c and calls TransformHash.
 // Name per redivivus issue #36 (asm-verified hash variant).
 static void __stdcall SHA0_Update(uint32_t * pnData, uint32_t nLength, uint32_t * pnContext) {
     uint32_t nBlocksRemaining;
@@ -37,7 +37,7 @@ static void __stdcall SHA0_Update(uint32_t * pnData, uint32_t nLength, uint32_t 
     nBlocksRemaining = nLength >> 6;
     do {
       memcpy(pnContext + 7, pnData, 0x40);
-      Bnclient::_net_sid::SHA0_Transform(pnContext);
+      Bnclient::_net_sid::TransformHash(pnContext);
       pnData += 0x10;
       nBlocksRemaining--;
     } while (nBlocksRemaining);

@@ -37,7 +37,7 @@ D2_INLINE uint32_t __fastcall NET_SID_CLIENT_IDEAMul(uint32_t nA, uint32_t nB) {
 }
 
 // 1.14d mac: 0005b525
-uint32_t __fastcall NET_SID_CLIENT_IDEAMultInverse(uint32_t x) {
+uint32_t __fastcall IDEAMultInverse(uint32_t x) {
     uint32_t t0, t1, q, y;
     if (x <= 1) {
       return x;
@@ -66,7 +66,7 @@ uint32_t __fastcall NET_SID_CLIENT_IDEAMultInverse(uint32_t x) {
     return (1 - t1) & 0xffff;
 }
 
-void __fastcall NET_SID_CLIENT_IDEAExpandKey(uint16_t * pUserKey, uint16_t * pExpandedSubkeys) {
+void __fastcall IDEAExpandKey(uint16_t * pUserKey, uint16_t * pExpandedSubkeys) {
     *pExpandedSubkeys = *pUserKey;
     pExpandedSubkeys[1] = pUserKey[1];
     pExpandedSubkeys[2] = pUserKey[2];
@@ -86,14 +86,14 @@ void __fastcall NET_SID_CLIENT_IDEAExpandKey(uint16_t * pUserKey, uint16_t * pEx
 }
 
 // 1.14d mac: 0005b5ec
-void __fastcall NET_SID_CLIENT_IDEAInvertKey(uint16_t * pEncryptKey, uint16_t * pDecryptKey) {
+void __fastcall IDEAInvertKey(uint16_t * pEncryptKey, uint16_t * pDecryptKey) {
     uint32_t t1, t2, t3;
     uint16_t aTemp[52];
     uint16_t* p = aTemp + 52;
-    t1 = NET_SID_CLIENT_IDEAMultInverse(*pEncryptKey++);
+    t1 = IDEAMultInverse(*pEncryptKey++);
     t2 = -*pEncryptKey++;
     t3 = -*pEncryptKey++;
-    *--p = NET_SID_CLIENT_IDEAMultInverse(*pEncryptKey++);
+    *--p = IDEAMultInverse(*pEncryptKey++);
     *--p = t3;
     *--p = t2;
     *--p = t1;
@@ -101,10 +101,10 @@ void __fastcall NET_SID_CLIENT_IDEAInvertKey(uint16_t * pEncryptKey, uint16_t * 
       t1 = *pEncryptKey++;
       *--p = *pEncryptKey++;
       *--p = t1;
-      t1 = NET_SID_CLIENT_IDEAMultInverse(*pEncryptKey++);
+      t1 = IDEAMultInverse(*pEncryptKey++);
       t2 = -*pEncryptKey++;
       t3 = -*pEncryptKey++;
-      *--p = NET_SID_CLIENT_IDEAMultInverse(*pEncryptKey++);
+      *--p = IDEAMultInverse(*pEncryptKey++);
       *--p = t2;
       *--p = t3;
       *--p = t1;
@@ -113,10 +113,10 @@ void __fastcall NET_SID_CLIENT_IDEAInvertKey(uint16_t * pEncryptKey, uint16_t * 
     t1 = *pEncryptKey++;
     *--p = *pEncryptKey++;
     *--p = t1;
-    t1 = NET_SID_CLIENT_IDEAMultInverse(*pEncryptKey++);
+    t1 = IDEAMultInverse(*pEncryptKey++);
     t2 = -*pEncryptKey++;
     t3 = -*pEncryptKey++;
-    *--p = NET_SID_CLIENT_IDEAMultInverse(*pEncryptKey++);
+    *--p = IDEAMultInverse(*pEncryptKey++);
     *--p = t3;
     *--p = t2;
     *--p = t1;
@@ -128,7 +128,7 @@ void __fastcall NET_SID_CLIENT_IDEAInvertKey(uint16_t * pEncryptKey, uint16_t * 
 }
 
 // 1.14d mac: 0005b707
-void __fastcall NET_SID_CLIENT_IDEACrypt(uint16_t * pPlaintext, short * pCiphertext, uint16_t * pSubkeys) {
+void __fastcall IDEACrypt(uint16_t * pPlaintext, short * pCiphertext, uint16_t * pSubkeys) {
     uint32_t x1 = *pPlaintext++;
     uint32_t x2 = *pPlaintext++;
     uint32_t x3 = *pPlaintext++;
@@ -162,7 +162,7 @@ void __fastcall NET_SID_CLIENT_IDEACrypt(uint16_t * pPlaintext, short * pCiphert
 }
 
 // 1.14d mac: 0005b8ec
-void __stdcall NET_SID_CLIENT_ClearIDEAContexts() {
+void __stdcall IdeaDestroy() {
     memset(g_IDEAKeySchedules, 0, sizeof(g_IDEAKeySchedules));
 }
 
@@ -170,15 +170,15 @@ void __stdcall NET_SID_CLIENT_ClearIDEAContexts() {
 
 namespace Bnclient {
 
-// IDEA cipher encrypt/decrypt dispatch: selects the key schedule at index nKeyScheduleIdx from g_IDEAKeySchedules (stride 0x68) and calls NET_SID_CLIENT_IDEACrypt on pPlaintext→pCiphertext. Used for SID/BNCS session encryption.
+// IDEA cipher encrypt/decrypt dispatch: selects the key schedule at index nKeyScheduleIdx from g_IDEAKeySchedules (stride 0x68) and calls IDEACrypt on pPlaintext→pCiphertext. Used for SID/BNCS session encryption.
 // 1.14d mac: 0005b913
-void __fastcall NET_SID_CLIENT_IDEAEncryptDecrypt(int32_t nKeyScheduleIdx, uint16_t * pPlaintext, short * pCiphertext) {
-    _net_sid::NET_SID_CLIENT_IDEACrypt(pPlaintext, pCiphertext, (uint16_t*)(g_IDEAKeySchedules + nKeyScheduleIdx * 0x68));
+void __fastcall SIDIDEAEncryptDecrypt(int32_t nKeyScheduleIdx, uint16_t * pPlaintext, short * pCiphertext) {
+    _net_sid::IDEACrypt(pPlaintext, pCiphertext, (uint16_t*)(g_IDEAKeySchedules + nKeyScheduleIdx * 0x68));
 }
 
 // Initializes an IDEA key schedule from a 128-bit key (4 dwords at pdwKeyMaterial) into slot nKeyScheduleIdx of g_IDEAKeySchedules. bEncryptMode!=0: expand key directly (encrypt schedule); ==0: expand then invert (decrypt schedule). Stack-cookie guarded.
 // 1.14d mac: 0005b945
-void __fastcall NET_SID_CLIENT_SetupIDEAKey(int32_t nKeyScheduleIdx, int32_t bEncryptMode, uint32_t * pdwKeyMaterial) {
+void __fastcall IdeaInitialize(int32_t nKeyScheduleIdx, int32_t bEncryptMode, uint32_t * pdwKeyMaterial) {
     uint16_t aKeyScheduleBuf[52];
     uint16_t aUserKey[8];
     *(uint32_t*)(char*)&aUserKey = *pdwKeyMaterial;
@@ -186,12 +186,12 @@ void __fastcall NET_SID_CLIENT_SetupIDEAKey(int32_t nKeyScheduleIdx, int32_t bEn
     *(uint32_t*)((char*)&aUserKey + 8) = pdwKeyMaterial[2];
     *(uint32_t*)((char*)&aUserKey + 12) = pdwKeyMaterial[3];
     if (bEncryptMode) {
-      _net_sid::NET_SID_CLIENT_IDEAExpandKey(aUserKey, (uint16_t*)(g_IDEAKeySchedules + nKeyScheduleIdx * 0x68));
+      _net_sid::IDEAExpandKey(aUserKey, (uint16_t*)(g_IDEAKeySchedules + nKeyScheduleIdx * 0x68));
       return;
     }
 
-    _net_sid::NET_SID_CLIENT_IDEAExpandKey(aUserKey, aKeyScheduleBuf);
-    _net_sid::NET_SID_CLIENT_IDEAInvertKey(aKeyScheduleBuf, (uint16_t*)(g_IDEAKeySchedules + nKeyScheduleIdx * 0x68));
+    _net_sid::IDEAExpandKey(aUserKey, aKeyScheduleBuf);
+    _net_sid::IDEAInvertKey(aKeyScheduleBuf, (uint16_t*)(g_IDEAKeySchedules + nKeyScheduleIdx * 0x68));
 }
 
 } // namespace Bnclient

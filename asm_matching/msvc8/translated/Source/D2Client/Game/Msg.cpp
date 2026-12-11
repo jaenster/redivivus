@@ -46,7 +46,7 @@ int __stdcall RENDERING_GetEngineMode() {
     return gnEngineMode;
 }
 
-// Client-side sender for opcode 0x67 (game join/create handshake). Fills D2GSPacketClt0x67 with game name, game type (SP/open-bnet/LAN/open), char class (or arena default), language code, arena flags (initialising to ClientUpdate|Expansion if zero), difficulty, and saved character name, then dispatches via NET_D2GS_CLIENT_SendPacketAfterChecks.
+// Client-side sender for opcode 0x67 (game join/create handshake). Fills D2GSPacketClt0x67 with game name, game type (SP/open-bnet/LAN/open), char class (or arena default), language code, arena flags (initialising to ClientUpdate|Expansion if zero), difficulty, and saved character name, then dispatches via SendPacketAfterChecks.
 // 1.14d mac: 00072e2f
 void __fastcall NET_D2GS_CLIENT_Send_0x67(char * szGameName, uint32_t nArenaFlags) {
     D2GSPacketClt0x67 packet;
@@ -97,7 +97,7 @@ void __fastcall NET_D2GS_CLIENT_Send_0x67(char * szGameName, uint32_t nArenaFlag
     packet.nUnused2C = ClientModeInGame::D2IniData_client->nArenaReserved2;
     packet.nDifficulty = ClientModeInGame::D2IniData_client->nDifficulty;
     Storm::Source::SSTR::SStrCopy(packet.szCharName, D2Game::Save::szSaveCharacterName, 0x7fffffff);
-    D2Net::SRC::Client::NET_D2GS_CLIENT_SendPacketAfterChecks(0x2e, 0, (char*)&packet);
+    D2Net::SRC::Client::SendPacketAfterChecks(0x2e, 0, (char*)&packet);
     gnD2GSBytesSentTotal += 0x2e;
     gnD2GSPacketsSentTotal++;
 }
@@ -105,7 +105,7 @@ void __fastcall NET_D2GS_CLIENT_Send_0x67(char * szGameName, uint32_t nArenaFlag
 // 1.14d mac: 00072f67
 void __stdcall NET_D2GS_CLIENT_Send_0x6B() {
     char nOpcode = 0x6b;
-    D2Net::SRC::Client::NET_D2GS_CLIENT_SendPacketAfterChecks(sizeof(nOpcode), 0, &nOpcode);
+    D2Net::SRC::Client::SendPacketAfterChecks(sizeof(nOpcode), 0, &nOpcode);
     gnD2GSBytesSentTotal++;
     gnD2GSPacketsSentTotal++;
 }
@@ -158,7 +158,7 @@ void __stdcall NET_D2GS_CLIENT_Send_0x6D_PING() {
 #else
     packet.nWardenOrZero = nWardenChecksum * -0x49bf21bf;
 #endif
-    D2Net::SRC::Client::NET_D2GS_CLIENT_SendPacketAfterChecks(0xd, 0, (char*)&packet);
+    D2Net::SRC::Client::SendPacketAfterChecks(0xd, 0, (char*)&packet);
     gnD2GSBytesSentTotal += 0xd;
     gnD2GSPacketsSentTotal++;
 }
@@ -169,7 +169,7 @@ void __stdcall NET_D2GS_CLIENT_Send_0x6D_PING() {
 void __stdcall NET_D2GS_CLIENT_Send_0x69() {
     D2BNetClientCallbacksStrc* pCallbacks;
     char nOpcode = 0x69;
-    D2Net::SRC::Client::NET_D2GS_CLIENT_SendPacketAfterChecks(sizeof(nOpcode), 0, &nOpcode);
+    D2Net::SRC::Client::SendPacketAfterChecks(sizeof(nOpcode), 0, &nOpcode);
     gnD2GSBytesSentTotal++;
     gnD2GSPacketsSentTotal++;
     if (eD2GSGameType_007a0610 != GAMETYPE_SINGLEPLAYER && eD2GSGameType_007a0610 != GAMETYPE_SINGLEPLAYER_UNCAPPED) {
@@ -218,14 +218,14 @@ void __fastcall NET_D2GS_CLIENT_Send_0x68(int16_t nGameToken, int32_t nGameHash)
     }
 
     Storm::Source::SSTR::SStrCopy(packet.szCharName, D2Game::Save::szSaveCharacterName, 0x7fffffff);
-    D2Net::SRC::Client::NET_D2GS_CLIENT_SendPacketAfterChecks(0x25, 0, (char*)&packet);
+    D2Net::SRC::Client::SendPacketAfterChecks(0x25, 0, (char*)&packet);
     gnD2GSBytesSentTotal += 0x25;
     gnD2GSPacketsSentTotal++;
 }
 
 void __stdcall NET_D2GS_CLIENT_Send_0x6A() {
     char nOpcode = 0x6a;
-    D2Net::SRC::Client::NET_D2GS_CLIENT_SendPacketAfterChecks(sizeof(nOpcode), 0, &nOpcode);
+    D2Net::SRC::Client::SendPacketAfterChecks(sizeof(nOpcode), 0, &nOpcode);
     gnD2GSBytesSentTotal++;
     gnD2GSPacketsSentTotal++;
 }
@@ -321,7 +321,7 @@ void __fastcall NET_D2GS_CLIENT_Send_0x6C(int32_t bAnimate) {
         sPacket.aData[i] = *pSrcByte++;
       }
 
-      D2Net::SRC::Client::NET_D2GS_CLIENT_SendPacketAfterChecks(0x106, 0, (char*)&sPacket);
+      D2Net::SRC::Client::SendPacketAfterChecks(0x106, 0, (char*)&sPacket);
       gnD2GSBytesSentTotal += 0x106;
       gnD2GSPacketsSentTotal++;
       if (bAnimate) {
@@ -338,7 +338,7 @@ void __fastcall NET_D2GS_CLIENT_Send_0x6C(int32_t bAnimate) {
     }
 
     const int nPacketSize = nTailBytes + 7;
-    D2Net::SRC::Client::NET_D2GS_CLIENT_SendPacketAfterChecks(nPacketSize, 0, (char*)&sPacket);
+    D2Net::SRC::Client::SendPacketAfterChecks(nPacketSize, 0, (char*)&sPacket);
     gnD2GSBytesSentTotal += nPacketSize;
     gnD2GSPacketsSentTotal++;
     D2_FREE_AT(pReadPtr, ".\\GAME\\Msg.cpp", 0x262);
@@ -349,7 +349,7 @@ void __fastcall NET_D2GS_CLIENT_Send_0x6C(int32_t bAnimate) {
     }
 }
 
-// Client-side outbound D2GS packet sender. Asserts size < 0x200, copies up to 512 bytes to a stack buffer and forwards via NET_D2GS_CLIENT_SendPacketAfterChecks. Performs a duplicate-suppression throttle keyed on the packet opcode (*pBytes): movement-ish opcodes 5-0x11 are dropped if identical to the last sent packet within 0x32ms; other opcodes within 0xC8ms; opcode 0x3a always sends. On send, caches the packet in gpLastSentPacketBuffer + gdwLastPacketSendTick and bumps gnPacketSendCount_0x69 / network sync flag. Inputs: pBytes (raw packet), nSize (length).
+// Client-side outbound D2GS packet sender. Asserts size < 0x200, copies up to 512 bytes to a stack buffer and forwards via SendPacketAfterChecks. Performs a duplicate-suppression throttle keyed on the packet opcode (*pBytes): movement-ish opcodes 5-0x11 are dropped if identical to the last sent packet within 0x32ms; other opcodes within 0xC8ms; opcode 0x3a always sends. On send, caches the packet in gpLastSentPacketBuffer + gdwLastPacketSendTick and bumps gnPacketSendCount_0x69 / network sync flag. Inputs: pBytes (raw packet), nSize (length).
 // 1.14d mac: 000735bc
 static void __stdcall NET_D2GS_CLIENT_Send(uint8_t * pBytes, int32_t nSize) {
     // Static local variables (originally global data)
@@ -394,7 +394,7 @@ static void __stdcall NET_D2GS_CLIENT_Send(uint8_t * pBytes, int32_t nSize) {
     gdwLastPacketSendTick = dwTick;
     char aSendBuffer[512];
     memcpy(aSendBuffer, pBytes, nSize);
-    if (D2Net::SRC::Client::NET_D2GS_CLIENT_SendPacketAfterChecks(nSize, 1, aSendBuffer)) {
+    if (D2Net::SRC::Client::SendPacketAfterChecks(nSize, 1, aSendBuffer)) {
       gnD2GSBytesSentTotal += nSize;
       gnD2GSPacketsSentTotal++;
     }

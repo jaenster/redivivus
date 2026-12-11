@@ -39,8 +39,8 @@ namespace D2Net { namespace SRC { namespace Client {
 
 // Sets client connection timeout value in gnNetConnectionTimeoutMs. Thread-safe update via critical section. Only applies to non-singleplayer modes.
 // 1.14d mac: 002dcb35
-void __fastcall NET_CLIENT_SetConnected(int32_t bConnected) {
-    BOOL BVar1 = ::D2Net::Game::Server::NET_D2GS_CLIENT_CheckIfConnectionTypeIsSinglePlayer();
+void __fastcall SetConnected(int32_t bConnected) {
+    BOOL BVar1 = ::D2Net::Game::Server::CheckIfConnectionTypeIsSinglePlayer();
     if (BVar1) {
       return;
     }
@@ -52,8 +52,8 @@ void __fastcall NET_CLIENT_SetConnected(int32_t bConnected) {
 
 // Gets client connection timeout value from gnNetConnectionTimeoutMs. Thread-safe read via critical section. Returns 1 for singleplayer, 0 if no packet buffer.
 // 1.14d mac: 002dcb74
-int32_t __stdcall NET_CLIENT_IsConnected() {
-    BOOL BVar1 = ::D2Net::Game::Server::NET_D2GS_CLIENT_CheckIfConnectionTypeIsSinglePlayer();
+int32_t __stdcall IsConnected() {
+    BOOL BVar1 = ::D2Net::Game::Server::CheckIfConnectionTypeIsSinglePlayer();
     if (BVar1) {
       return 1;
     }
@@ -68,12 +68,12 @@ int32_t __stdcall NET_CLIENT_IsConnected() {
 }
 
 // lpStartAddress parameter of CreateThread
-static sockaddr_in gClientSockAddr; D2_STATIC_GUARD_BSS(gClientSockAddr, "D2Net::SRC::Client::CLIENT_ServerConnectionThread_lpStartAddress::gClientSockAddr");
+static sockaddr_in gClientSockAddr; D2_STATIC_GUARD_BSS(gClientSockAddr, "D2Net::SRC::Client::ServerConnectionThreadLpStartAddress::gClientSockAddr");
 // 1.14d mac: 002dcbc5
-DWORD __stdcall CLIENT_ServerConnectionThread_lpStartAddress(void * lpThreadParam) {
+DWORD __stdcall ServerConnectionThreadLpStartAddress(void * lpThreadParam) {
     // Static local variables (originally global data)
     // also labelled: sockaddr_in
-    static WSADATA gWSAData; D2_STATIC_GUARD_BSS(gWSAData, "D2Net::SRC::Client::CLIENT_ServerConnectionThread_lpStartAddress::gWSAData");
+    static WSADATA gWSAData; D2_STATIC_GUARD_BSS(gWSAData, "D2Net::SRC::Client::ServerConnectionThreadLpStartAddress::gWSAData");
 
     /* LPWSADATA lpWSAData for WSAStartup */ /* WORD wVersionRequired for WSAStartup */ gbClientConnectionShutdown = 0;
     WSAStartup(0x101, &gWSAData);
@@ -97,40 +97,40 @@ DWORD __stdcall CLIENT_ServerConnectionThread_lpStartAddress(void * lpThreadPara
 }
 
 #if !D2_OS_MAC
-// Not in the 1.14d Mac binary; NET_D2GS_ConnectToServer (002dd101) starts the thread itself.
-// Creates server connection thread. Spawns thread via CreateThread with CLIENT_ServerConnectionThread_lpStartAddress entry point, stores handle in SERVER_THREAD.
-static HANDLE __stdcall NET_CLIENT_CreateServerConnectionThread(void * pThreadParam) {
-    /* LPDWORD lpThreadId for CreateThread */ /* DWORD dwCreationFlags for CreateThread */ /* LPVOID lpParameter for CreateThread */ /* LPTHREAD_START_ROUTINE lpStartAddress for CreateThread */ /* SIZE_T dwStackSize for CreateThread */ /* LPSECURITY_ATTRIBUTES lpThreadAttributes for CreateThread */ SERVER_THREAD = CreateThread((LPSECURITY_ATTRIBUTES)0x0, 0, (LPTHREAD_START_ROUTINE)CLIENT_ServerConnectionThread_lpStartAddress, pThreadParam, 0, (LPDWORD)&::D2Net::SRC::Client::lpThreadId_00882b30);
+// Not in the 1.14d Mac binary; ConnectToServer (002dd101) starts the thread itself.
+// Creates server connection thread. Spawns thread via CreateThread with ServerConnectionThreadLpStartAddress entry point, stores handle in SERVER_THREAD.
+static HANDLE __stdcall CreateServerConnectionThread(void * pThreadParam) {
+    /* LPDWORD lpThreadId for CreateThread */ /* DWORD dwCreationFlags for CreateThread */ /* LPVOID lpParameter for CreateThread */ /* LPTHREAD_START_ROUTINE lpStartAddress for CreateThread */ /* SIZE_T dwStackSize for CreateThread */ /* LPSECURITY_ATTRIBUTES lpThreadAttributes for CreateThread */ SERVER_THREAD = CreateThread((LPSECURITY_ATTRIBUTES)0x0, 0, (LPTHREAD_START_ROUTINE)ServerConnectionThreadLpStartAddress, pThreadParam, 0, (LPDWORD)&::D2Net::SRC::Client::lpThreadId_00882b30);
     return SERVER_THREAD;
 }
 #endif
 
 // @sourcefile .\SRC\Client.cpp
 // 1.14d mac: 002dd101
-void __stdcall NET_D2GS_ConnectToServer(eD2GSConnectionType neD2GSConnectionType, char * szIpAddress) {
+void __stdcall ConnectToServer(eD2GSConnectionType neD2GSConnectionType, char * szIpAddress) {
     /* LPCRITICAL_SECTION lpCriticalSection for InitializeCriticalSection */ pD2PacketClient_to_0xAE = 0;
     pD2PacketClient_from_0xAF = 0;
     InitializeCriticalSection(&lpCriticalSection_00882ce8);
     pD2PacketsClientBuffer = D2_NEW_AT(D2PacketsClientStrc, ".\\SRC\\Client.cpp", 200);
     memset(pD2PacketsClientBuffer, 0, sizeof(D2PacketsClientStrc));
-    ::D2Net::Game::Server::NET_D2GS_CLIENT_SetD2GSConnectionType(neD2GSConnectionType);
-    BOOL BVar1 = ::D2Net::Game::Server::NET_D2GS_CLIENT_CheckIfConnectionTypeIsSinglePlayer();
+    ::D2Net::Game::Server::SetD2GSConnectionType(neD2GSConnectionType);
+    BOOL BVar1 = ::D2Net::Game::Server::CheckIfConnectionTypeIsSinglePlayer();
     if (BVar1) {
-      ::D2Net::Game::Server::NET_D2GS_SERVER_Send_0xAF00();
+      ::D2Net::Game::Server::SendStartLogon();
       return;
     }
 
 #if !defined(_WIN32) && D2_MAC_CARBON
-    SERVER_THREAD = CreateThread((LPSECURITY_ATTRIBUTES)0x0, 0, (LPTHREAD_START_ROUTINE)CLIENT_ServerConnectionThread_lpStartAddress, szIpAddress, 0, (LPDWORD)&::D2Net::SRC::Client::lpThreadId_00882b30, "ConnectThread");
+    SERVER_THREAD = CreateThread((LPSECURITY_ATTRIBUTES)0x0, 0, (LPTHREAD_START_ROUTINE)ServerConnectionThreadLpStartAddress, szIpAddress, 0, (LPDWORD)&::D2Net::SRC::Client::lpThreadId_00882b30, "ConnectThread");
 #else
-    /* LPDWORD lpThreadId for CreateThread */ /* DWORD dwCreationFlags for CreateThread */ /* LPVOID lpParameter for CreateThread */ /* LPTHREAD_START_ROUTINE lpStartAddress for CreateThread */ /* SIZE_T dwStackSize for CreateThread */ /* LPSECURITY_ATTRIBUTES lpThreadAttributes for CreateThread */ SERVER_THREAD = CreateThread((LPSECURITY_ATTRIBUTES)0x0, 0, (LPTHREAD_START_ROUTINE)CLIENT_ServerConnectionThread_lpStartAddress, szIpAddress, 0, (LPDWORD)&::D2Net::SRC::Client::lpThreadId_00882b30);
+    /* LPDWORD lpThreadId for CreateThread */ /* DWORD dwCreationFlags for CreateThread */ /* LPVOID lpParameter for CreateThread */ /* LPTHREAD_START_ROUTINE lpStartAddress for CreateThread */ /* SIZE_T dwStackSize for CreateThread */ /* LPSECURITY_ATTRIBUTES lpThreadAttributes for CreateThread */ SERVER_THREAD = CreateThread((LPSECURITY_ATTRIBUTES)0x0, 0, (LPTHREAD_START_ROUTINE)ServerConnectionThreadLpStartAddress, szIpAddress, 0, (LPDWORD)&::D2Net::SRC::Client::lpThreadId_00882b30);
 #endif
 }
 
 // Shuts down client-server connection. Frees packet buffer, sets shutdown flag, waits for thread (6s timeout), frees both packet queues (0xAF/0xAE), deletes critical section, closes socket for non-singleplayer.
 // @sourcefile .\SRC\Client.cpp
 // 1.14d mac: 002dd1d7
-void __stdcall NET_CLIENT_ShutdownConnection() {
+void __stdcall ShutdownConnection() {
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_00882ce8);
     if (pD2PacketsClientBuffer) {
       D2_FREE_AT(pD2PacketsClientBuffer, ".\\SRC\\Client.cpp", 0xda);
@@ -143,7 +143,7 @@ void __stdcall NET_CLIENT_ShutdownConnection() {
     ::D2Net::SRC::D2Net::NET_D2GS_CLIENT_FreeAllClientD2Packets(&lpCriticalSection_00882ce8, &pD2PacketClient_from_0xAF);
     ::D2Net::SRC::D2Net::NET_D2GS_CLIENT_FreeAllClientD2Packets(&lpCriticalSection_00882ce8, &pD2PacketClient_to_0xAE);
     /* LPCRITICAL_SECTION lpCriticalSection for DeleteCriticalSection */ DeleteCriticalSection(&lpCriticalSection_00882ce8);
-    BOOL BVar1 = ::D2Net::Game::Server::NET_D2GS_CLIENT_CheckIfConnectionTypeIsSinglePlayer();
+    BOOL BVar1 = ::D2Net::Game::Server::CheckIfConnectionTypeIsSinglePlayer();
     if (BVar1) {
       return;
     }
@@ -157,27 +157,27 @@ void __stdcall NET_CLIENT_ShutdownConnection() {
     WSAGetLastError();
 }
 
-uint32_t __stdcall NET_D2GS_CLIENT_ExtractPacketSize_to0xAE(char * pBytes, uint32_t nSize) {
+uint32_t __stdcall ExtractPacketSizeTo0xAE(char * pBytes, uint32_t nSize) {
     uint32_t nPacketSize = ::D2Net::SRC::D2Net::NET_D2GS_CLIENT_ExtractPacketSize((LPCRITICAL_SECTION*)&lpCriticalSection_00882ce8, &pD2PacketClient_to_0xAE, pBytes, nSize);
     return nPacketSize;
 }
 
 // 1.14d mac: 002dd2e9
-uint32_t __stdcall NET_D2GS_CLIENT_ExtractPacketSize_from0xAE(char * pBytes, uint32_t nSize) {
+uint32_t __stdcall ExtractPacketSizeFrom0xAE(char * pBytes, uint32_t nSize) {
     uint32_t nPacketSize = ::D2Net::SRC::D2Net::NET_D2GS_CLIENT_ExtractPacketSize((LPCRITICAL_SECTION*)&lpCriticalSection_00882ce8, &pD2PacketClient_from_0xAF, pBytes, nSize);
     return nPacketSize;
 }
 
 // @sourcefile .\SRC\Client.cpp
 // 1.14d mac: 002dd320
-int __stdcall NET_D2GS_CLIENT_ParseRecvBufferIntoPacketQueues() {
+int __stdcall ParseReceiveBufferIntoPacketQueues() {
     uint32_t nRemaining = pD2PacketsClientBuffer->nCount;
     char* pCursor = pD2PacketsClientBuffer->pBytes;
     int bHasCompressionPacket = 0;
     while (nRemaining >= 1) {
       int nPacketSize;
       D2OnePacketClientStrc* pNewPacket;
-      if (!::D2Net::Game::Server::NET_D2GS_CLIENT_GetIncomingPacketSizeFromTableAndVariableSize(pCursor, nRemaining, &nPacketSize)) {
+      if (!::D2Net::Game::Server::GetIncomingPacketSizeFromTableAndVariableSize(pCursor, nRemaining, &nPacketSize)) {
         break;
       }
       if (nPacketSize > sizeof(pNewPacket->pBytes)) {
@@ -234,9 +234,9 @@ int __stdcall NET_D2GS_CLIENT_ParseRecvBufferIntoPacketQueues() {
     return bHasCompressionPacket;
 }
 
-void Unreferenced_0052aaa0() {
+void ClearClientConnectedOnSocketError() {
     WSAGetLastError();
-    BOOL BVar1 = ::D2Net::Game::Server::NET_D2GS_CLIENT_CheckIfConnectionTypeIsSinglePlayer();
+    BOOL BVar1 = ::D2Net::Game::Server::CheckIfConnectionTypeIsSinglePlayer();
     if (BVar1) {
       return;
     }
@@ -246,8 +246,8 @@ void Unreferenced_0052aaa0() {
     LeaveCriticalSection(&lpCriticalSection_00882ce8);
 }
 
-void Unreferenced_0052aad0() {
-    BOOL BVar1 = ::D2Net::Game::Server::NET_D2GS_CLIENT_CheckIfConnectionTypeIsSinglePlayer();
+void ClearClientConnected() {
+    BOOL BVar1 = ::D2Net::Game::Server::CheckIfConnectionTypeIsSinglePlayer();
     if (BVar1) {
       return;
     }
@@ -280,7 +280,7 @@ DWORD __stdcall ThreadClientToServer(void * lpThreadParam) {
       if (nResult) {
         if (nResult == -1) {
           WSAGetLastError();
-          if (!::D2Net::Game::Server::NET_D2GS_CLIENT_CheckIfConnectionTypeIsSinglePlayer()) {
+          if (!::D2Net::Game::Server::CheckIfConnectionTypeIsSinglePlayer()) {
             EnterCriticalSection(&lpCriticalSection_00882ce8);
             ::D2Net::SRC::Client::gbClientConnected = 0;
             LeaveCriticalSection(&lpCriticalSection_00882ce8);
@@ -316,7 +316,7 @@ DWORD __stdcall ThreadClientToServer(void * lpThreadParam) {
                 nOffset += nPacketSize;
                 if (nResult > 0) {
                   pD2PacketsClientBuffer->nCount += nResult;
-                  NET_D2GS_CLIENT_ParseRecvBufferIntoPacketQueues();
+                  ParseReceiveBufferIntoPacketQueues();
                 }
               }
               if (nBuffered && nOffset) {
@@ -327,14 +327,14 @@ DWORD __stdcall ThreadClientToServer(void * lpThreadParam) {
             nResult = recv(::D2Net::SRC::Client::CLIENT_SocketToServer, &pD2PacketsClientBuffer->pBytes[pD2PacketsClientBuffer->nCount], 1460, 0);
             if (nResult > 0) {
               pD2PacketsClientBuffer->nCount += nResult;
-              bCompressedMode = NET_D2GS_CLIENT_ParseRecvBufferIntoPacketQueues();
+              bCompressedMode = ParseReceiveBufferIntoPacketQueues();
             }
           }
           LeaveCriticalSection(&lpCriticalSection_00882ce8);
 
           if (nResult == -1) {
             WSAGetLastError();
-            if (!::D2Net::Game::Server::NET_D2GS_CLIENT_CheckIfConnectionTypeIsSinglePlayer()) {
+            if (!::D2Net::Game::Server::CheckIfConnectionTypeIsSinglePlayer()) {
               EnterCriticalSection(&lpCriticalSection_00882ce8);
               ::D2Net::SRC::Client::gbClientConnected = 0;
               LeaveCriticalSection(&lpCriticalSection_00882ce8);
@@ -343,7 +343,7 @@ DWORD __stdcall ThreadClientToServer(void * lpThreadParam) {
             return 0;
           }
           if (!nResult) {
-            if (!::D2Net::Game::Server::NET_D2GS_CLIENT_CheckIfConnectionTypeIsSinglePlayer()) {
+            if (!::D2Net::Game::Server::CheckIfConnectionTypeIsSinglePlayer()) {
               EnterCriticalSection(&lpCriticalSection_00882ce8);
               ::D2Net::SRC::Client::gbClientConnected = 0;
               LeaveCriticalSection(&lpCriticalSection_00882ce8);
@@ -357,21 +357,21 @@ DWORD __stdcall ThreadClientToServer(void * lpThreadParam) {
 }
 
 // Sends packet to server. Validates packet size <= 0x204 bytes, forwards to NET_SendPacketToClient (misnomer in callee name).
-void __fastcall NET_CLIENT_SendPacketToServer(void * pUnused, uint16_t nPacketSize, char * pPacket) {
+void __fastcall SendPacketToServer(void * pUnused, uint16_t nPacketSize, char * pPacket) {
     if (nPacketSize > 0x204) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1c6);
       exit(-1);
     }
 
-    ::D2Net::Game::Server::NET_EnqueueLocalClientPacket(pPacket, nPacketSize);
+    ::D2Net::Game::Server::EnqueueLocalClientPacket(pPacket, nPacketSize);
 }
 
-static int32_t NET_SendPacketToD2GSOnline(char * pBytes, uint32_t nSize) {
+static int32_t sSendPacketToD2GSOnline(char * pBytes, uint32_t nSize) {
     int32_t nSendResult = send(::D2Net::SRC::Client::CLIENT_SocketToServer, pBytes, nSize, 0);
     if (nSendResult == -1) {
       BOOL BVar1;
       WSAGetLastError();
-      BVar1 = ::D2Net::Game::Server::NET_D2GS_CLIENT_CheckIfConnectionTypeIsSinglePlayer();
+      BVar1 = ::D2Net::Game::Server::CheckIfConnectionTypeIsSinglePlayer();
       if (!BVar1) {
         /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_00882ce8);
         /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ ::D2Net::SRC::Client::gbClientConnected = 0;
@@ -385,34 +385,34 @@ static int32_t NET_SendPacketToD2GSOnline(char * pBytes, uint32_t nSize) {
 }
 
 // 1.14d mac: 002dd549
-uint32_t __stdcall NET_D2GS_CLIENT_SendPacketAfterChecks(uint32_t nSize, int32_t Unused, char * pBytes) {
+uint32_t __stdcall SendPacketAfterChecks(uint32_t nSize, int32_t Unused, char * pBytes) {
     uint32_t nSendResult;
     if (!pD2PacketsClientBuffer) {
       return 0;
     }
 
-    BOOL BVar1 = ::D2Net::Game::Server::NET_D2GS_CLIENT_CheckIfConnectionTypeIsSinglePlayer();
+    BOOL BVar1 = ::D2Net::Game::Server::CheckIfConnectionTypeIsSinglePlayer();
     if (BVar1) {
       if ((uint16_t)nSize > 0x204) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1c6);
         exit(-1);
       }
 
-      nSendResult = ::D2Net::Game::Server::NET_EnqueueLocalClientPacket(pBytes, (uint16_t)nSize);
+      nSendResult = ::D2Net::Game::Server::EnqueueLocalClientPacket(pBytes, (uint16_t)nSize);
       return nSendResult;
     }
 
-    nSendResult = NET_SendPacketToD2GSOnline(pBytes, nSize);
+    nSendResult = sSendPacketToD2GSOnline(pBytes, nSize);
     return nSendResult;
 }
 
 // @sourcefile .\SRC\Client.cpp
 // 1.14d mac: 002dd5e9
-void __fastcall NET_D2GS_CLIENT_HandleIncomingBufferAndCreatePacket(char * pBytes, size_t pBytesSize) {
+void __fastcall HandleIncomingBufferAndCreatePacket(char * pBytes, size_t pBytesSize) {
     while ((int)pBytesSize > 0) {
       D2OnePacketClientStrc* pNewPacket = D2_NEW_AT(D2OnePacketClientStrc, ".\\SRC\\Client.cpp", 0x1fd);
       int nPacketSize;
-      if (!::D2Net::Game::Server::NET_D2GS_CLIENT_GetIncomingPacketSizeFromTableAndVariableSize(pBytes, pBytesSize, &nPacketSize)) {
+      if (!::D2Net::Game::Server::GetIncomingPacketSizeFromTableAndVariableSize(pBytes, pBytesSize, &nPacketSize)) {
         break;
       }
       if (nPacketSize > sizeof(pNewPacket->pBytes)) {
@@ -462,7 +462,7 @@ void __fastcall NET_D2GS_CLIENT_HandleIncomingBufferAndCreatePacket(char * pByte
 }
 
 #if !D2_OS_MAC
-static void * keep_0052a730 = (0 ? (NET_CLIENT_CreateServerConnectionThread(*(void * *)0), (void *)0) : (void *)0);
+static void * keep_0052a730 = (0 ? (CreateServerConnectionThread(*(void * *)0), (void *)0) : (void *)0);
 #endif
 
 }}} // namespace D2Net::SRC::Client

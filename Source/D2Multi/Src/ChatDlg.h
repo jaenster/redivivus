@@ -299,7 +299,7 @@ BOOL __stdcall CHATDLG_OnPressLadderExpansionHardcore(struct D2ControlMsg * pCon
 // Reads szAccount's profile\sex, profile\location and profile\description keys (gaszChatDlgProfileKeys) through pfnSendReadUserData into szSex, szLocation and szDescription (destinations kept in gapszProfileReadBuffers), shows a wait title and pumps messages with CHATDLG_PollUserProfileReply until the reply is stored or the title is cancelled. Returns TRUE when the read completed, FALSE when cancelled (gbChatOptionButtonState set by CHATDLG_PrintCallback_SetFlag).
 // Provenance: asm 00440ca0..00440d01; key strings at 006d4ee0, 006d4ecc, 006d4eb8.
 uint32_t __fastcall CHATDLG_ReadUserProfile(char * szAccount, char * szSex, char * szLocation, char * szDescription);
-// Registered through MCPCONNECT_SetMessageCallback, so its ABI is fixed by the dispatch at
+// Registered through SetMessageCallback, so its ABI is fixed by the dispatch at
 // 0044b13d: 'call eax' with exactly ONE push (0044b139), ECX = byte [pBytes+1] and
 // EDX = nSize-2. That is __fastcall(ECX, EDX, one stack dword), which this function's own
 // RET 4 agrees with. The middle EDX argument is declared although the body never reads it -

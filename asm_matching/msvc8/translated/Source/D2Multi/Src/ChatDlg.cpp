@@ -2237,8 +2237,8 @@ int __stdcall OOG_WaitMCPThreadDonePump(int nFrameIndex) {
 
 // 1.14d mac: 002d098a
 int __stdcall OOG_PollMCPCharLogonPump(int nFrameIndex) {
-    D2MCPClient::McpConnect::NET_MCP_CLIENT_ReadAndParsePacket();
-    BOOL bCharLogonSuccess = D2MCPClient::McpConnect::MCPSTATE_GetCharLogonSuccess();
+    D2MCPClient::McpConnect::ReadAndParsePacket();
+    BOOL bCharLogonSuccess = D2MCPClient::McpConnect::MCPStateGetCharLogonSuccess();
 #if !defined(_WIN32) && D2_OS_MAC
     // The Mac build tests only bit 0 of the restore result.
     if (!bCharLogonSuccess && D2MCPClient::McpConnect::HasPeerName() && !(gnMCPConnectionRestoreResult & 1)) {
@@ -2254,7 +2254,7 @@ int __stdcall OOG_PollMCPCharLogonPump(int nFrameIndex) {
     }
 #endif
 
-    D2MCPClient::McpConnect::MCPSTATE_SetCharLogonSuccess(0);
+    D2MCPClient::McpConnect::MCPStateSetCharLogonSuccess(0);
     D2Win::Src::D2WinMain::ClearMessageLoopFlag();
     return 1;
 }
@@ -2972,7 +2972,7 @@ void __fastcall CHATDLG_RequestLadderRank(char * szText, int32_t bHardcore, int3
     gnLadderCurrentFilterMode = g_nLadderFilterMode;
     gnLadderBoardSelectedRank = -1;
     gnLadderRequestedCharIndex = -1;
-    D2MCPClient::McpConnect::NET_MCP_CLIENT_Send_0x16_CharRank(szText, bHardcore, nLadderRequestMode);
+    D2MCPClient::McpConnect::SendCharRank(szText, bHardcore, nLadderRequestMode);
     DWORD dwTickCount = GetTickCount();
     gdwLadderRankRequestTimeout = dwTickCount + 1000;
 }
@@ -3434,7 +3434,7 @@ void __stdcall CHATDLG_FreePlayerNameList() {
 
 // 1.14d mac: 002d1f3f
 int __stdcall CHATDLG_CancelGameCreate() {
-    D2MCPClient::McpConnect::NET_MCP_CLIENT_Send_0x13_CancelGameCreate();
+    D2MCPClient::McpConnect::SendCancelGameCreate();
     D2MCPClient::McpConnect::SetIsMPCJoinSuccesfull(0);
     return 1;
 }
@@ -3659,7 +3659,7 @@ uint32_t __fastcall OOGMENU_CreateGame(mcp0x03data * pMcpData, char * szServerIp
           CreateJoinGameRequestId++;
         } while (!CreateJoinGameRequestId);
         D2MCPClient::McpConnect::SetIsMPCJoinSuccesfull(0);
-        D2MCPClient::McpConnect::NET_MCP_CLIENT_Send_0x03_CreateGame(pMcpData, (int16_t)CreateJoinGameRequestId);
+        D2MCPClient::McpConnect::SendCreateGame(pMcpData, (int16_t)CreateJoinGameRequestId);
         OOGUtilities::LastGameRequestId = CreateJoinGameRequestId;
         return 1;
       }
@@ -3693,7 +3693,7 @@ BOOL __fastcall OOGMENU_JoinGame(int16_t nJoinId, char * szGameName, char * szPa
           CreateJoinGameRequestId++;
         } while (!CreateJoinGameRequestId);
 
-        D2MCPClient::McpConnect::NET_MCP_CLIENT_Send_0x04_JoinGame(szGameName, szPassword, CreateJoinGameRequestId);
+        D2MCPClient::McpConnect::SendJoinGame(szGameName, szPassword, CreateJoinGameRequestId);
         OOGUtilities::LastGameRequestId = CreateJoinGameRequestId;
         D2Win::Src::D2WinMain::SetControlActive(&pGameListCache->sControl, 1);
         return TRUE;
@@ -3817,7 +3817,7 @@ BOOL __stdcall CHATDLG_OnTimerRequestLadderData(D2ControlMsg * pControlMsg) {
       if ((BVar2 || gbLadderFilterPending) && (gnLadderScrollPos != gnLadderBoardSelectedRank || gnChatRoomListSelectedBase != gnChatRoomListPrevSelectedBase)) {
         gnLadderCurrentFilterMode = g_nLadderFilterMode;
         gnLadderRequestedCharIndex = gnLadderBoardSelectedRank;
-        D2MCPClient::McpConnect::NET_MCP_CLIENT_Send_0x11_RequestLadderData(g_nLadderFilterMode, (uint16_t)gnChatRoomListSelectedBase);
+        D2MCPClient::McpConnect::SendRequestLadderData(g_nLadderFilterMode, (uint16_t)gnChatRoomListSelectedBase);
         DVar1 = GetTickCount();
         gdwLadderRankRequestTimeout = DVar1 + 1000;
         gnLadderScrollPos = gnLadderRequestedCharIndex;
@@ -4012,7 +4012,7 @@ void __stdcall CHATDLG_OpenLadderClassicSoftcore() {
     gnLadderCurrentFilterMode = 0x23;
     gnLadderScrollPageSize = 0x10;
     gnLadderEntryTotal = 1000;
-    D2MCPClient::McpConnect::MCPCONNECT_SetGameListCallbacks((pfnMCPGameListEntry)CHATDLG_HandleChatListClick, OOG::ChatDlg::CHATDLG_GameListCallback_Noop);
+    D2MCPClient::McpConnect::SetGameListCallbacks((pfnMCPGameListEntry)CHATDLG_HandleChatListClick, OOG::ChatDlg::CHATDLG_GameListCallback_Noop);
 }
 
 // 1.14d mac: 002d3b5d
@@ -4048,7 +4048,7 @@ void __stdcall CHATDLG_OpenLadderClassicHardcore() {
     gnLadderCurrentFilterMode = 0x23;
     gnLadderScrollPageSize = 0x10;
     gnLadderEntryTotal = 1000;
-    D2MCPClient::McpConnect::MCPCONNECT_SetGameListCallbacks((pfnMCPGameListEntry)CHATDLG_HandleChatListClick, OOG::ChatDlg::CHATDLG_GameListCallback_Noop);
+    D2MCPClient::McpConnect::SetGameListCallbacks((pfnMCPGameListEntry)CHATDLG_HandleChatListClick, OOG::ChatDlg::CHATDLG_GameListCallback_Noop);
 }
 
 // 1.14d mac: 002d3c7d
@@ -4084,7 +4084,7 @@ void __stdcall CHATDLG_OpenLadderExpansionSoftcore() {
     gnLadderCurrentFilterMode = 0x23;
     gnLadderScrollPageSize = 0x10;
     gnLadderEntryTotal = 1000;
-    D2MCPClient::McpConnect::MCPCONNECT_SetGameListCallbacks((pfnMCPGameListEntry)CHATDLG_HandleChatListClick, OOG::ChatDlg::CHATDLG_GameListCallback_Noop);
+    D2MCPClient::McpConnect::SetGameListCallbacks((pfnMCPGameListEntry)CHATDLG_HandleChatListClick, OOG::ChatDlg::CHATDLG_GameListCallback_Noop);
 }
 
 // 1.14d mac: 002d3d9d
@@ -4120,7 +4120,7 @@ void __stdcall CHATDLG_OpenLadderExpansionHardcore() {
     gnLadderCurrentFilterMode = 0x23;
     gnLadderScrollPageSize = 0x10;
     gnLadderEntryTotal = 1000;
-    D2MCPClient::McpConnect::MCPCONNECT_SetGameListCallbacks((pfnMCPGameListEntry)CHATDLG_HandleChatListClick, OOG::ChatDlg::CHATDLG_GameListCallback_Noop);
+    D2MCPClient::McpConnect::SetGameListCallbacks((pfnMCPGameListEntry)CHATDLG_HandleChatListClick, OOG::ChatDlg::CHATDLG_GameListCallback_Noop);
 }
 
 // OnPress handler of a ladder-board button: destroys the chat forms (CHATDLG_DestroyAllForms), opens the ladder with CHATDLG_OpenLadderClassicSoftcore, sets the ladder type byte g_nLadderFilterMode (0070cd62) = 9 and gnLadderBoardSelectedRank = 0; returns 1.
@@ -4172,7 +4172,7 @@ uint32_t __fastcall CHATDLG_ReadUserProfile(char * szAccount, char * szSex, char
     return (uint32_t)!gbChatOptionButtonState;
 }
 
-// Registered through MCPCONNECT_SetMessageCallback, so its ABI is fixed by the dispatch at
+// Registered through SetMessageCallback, so its ABI is fixed by the dispatch at
 // 0044b13d: 'call eax' with exactly ONE push (0044b139), ECX = byte [pBytes+1] and
 // EDX = nSize-2. That is __fastcall(ECX, EDX, one stack dword), which this function's own
 // RET 4 agrees with. The middle EDX argument is declared although the body never reads it -
@@ -4542,35 +4542,35 @@ int __stdcall JoinOrCreateGame(DWORD dwUnused) {
 
     uint32_t nLoopActivity;
     do {
-      nLoopActivity = ComCallback::COMCALLBACK_ValidateGameJoinability() | D2MCPClient::McpConnect::NET_MCP_CLIENT_ReadAndParsePacket();
+      nLoopActivity = ComCallback::COMCALLBACK_ValidateGameJoinability() | D2MCPClient::McpConnect::ReadAndParsePacket();
 
       switch (gpChatFormList) {
         case 3:
           if (D2MCPClient::McpConnect::HasPeerName()) {
-            D2McpGameInfoStrc* pMcpCharBuf = D2MCPClient::McpConnect::MCPCONNECT_GetCharSelectBuffer();
+            D2McpGameInfoStrc* pMcpCharBuf = D2MCPClient::McpConnect::GetCharSelectBuffer();
             const uint16_t nGSRequestId = pMcpCharBuf->wRequestId;
             if (nGSRequestId) {
               if (nGSRequestId == LastGameRequestId) {
                 const int32_t nResult = D2MCPClient::McpConnect::GetD2GSJoinResult();
                 if (nResult == 0x33) {
                   OOGMENU_RefreshGameListDisplay();
-                  D2MCPClient::McpConnect::MCPCONNECT_ClearCharSelectBuffer();
+                  D2MCPClient::McpConnect::ClearCharSelectBuffer();
                 } else if (nResult == 0x32) {
                   UIMENU_DestroyLobbyAndJoinGameForms();
                   AbleToJoinGameOrBanned(1);
-                  D2MCPClient::McpConnect::MCPCONNECT_ClearCharSelectBuffer();
+                  D2MCPClient::McpConnect::ClearCharSelectBuffer();
                 } else if (pMcpCharBuf->nHasMoreData) {
                   OOGMENU_RefreshGameListDisplay();
-                  D2MCPClient::McpConnect::MCPCONNECT_ClearCharSelectBuffer();
+                  D2MCPClient::McpConnect::ClearCharSelectBuffer();
                 } else {
                   OOGMENU_AddGameToCache(pMcpCharBuf);
-                  D2MCPClient::McpConnect::MCPCONNECT_ClearCharSelectBuffer();
+                  D2MCPClient::McpConnect::ClearCharSelectBuffer();
                 }
               } else {
                 if (nGSRequestId == gwLastGameInfoRequestId) {
                   OOGMENU_DisplayGameDetails(pMcpCharBuf);
                 }
-                D2MCPClient::McpConnect::MCPCONNECT_ClearCharSelectBuffer();
+                D2MCPClient::McpConnect::ClearCharSelectBuffer();
               }
             }
           }
@@ -4584,7 +4584,7 @@ int __stdcall JoinOrCreateGame(DWORD dwUnused) {
                 case 0: {
                   D2IniData_multiplayer->nGAMETYPE = GAMETYPE_BNET;
                   D2IniData_multiplayer->nJOINID = (short int)D2MCPClient::McpConnect::GetD2GSGameToken();
-                  D2IniData_multiplayer->nCOMINT = D2MCPClient::McpConnect::MCPCONNECT_GetD2GSGameHash();
+                  D2IniData_multiplayer->nCOMINT = D2MCPClient::McpConnect::GetD2GSGameHash();
                   const char* pszGsIp = D2MCPClient::McpConnect::GetD2GSConnectIp();
                   char* pszServerIpDst = D2IniData_multiplayer->szSERVERIP;
                   char cIpChar;
@@ -4687,7 +4687,7 @@ int __stdcall JoinOrCreateGame(DWORD dwUnused) {
                     CreateJoinGameRequestId++;
                   } while (!CreateJoinGameRequestId);
 
-                  D2MCPClient::McpConnect::NET_MCP_CLIENT_Send_0x04_JoinGame(D2IniData_multiplayer->szGAMENAME, D2IniData_multiplayer->szGamePassword, CreateJoinGameRequestId);
+                  D2MCPClient::McpConnect::SendJoinGame(D2IniData_multiplayer->szGAMENAME, D2IniData_multiplayer->szGamePassword, CreateJoinGameRequestId);
                   LastGameRequestId = CreateJoinGameRequestId;
                   pNetworkUnknown->pfnSendStartAdvEx3(D2IniData_multiplayer->szGAMENAME, D2IniData_multiplayer->szGamePassword, "", 0);
                   break;
@@ -4783,7 +4783,7 @@ uint32_t __stdcall OOGMENU_RestoreMCPConnection() {
       return 0;
     }
 
-    D2MCPClient::McpConnect::MCPCONNECT_CreateThread(pPeerData + 1);
+    D2MCPClient::McpConnect::MCPConnectCreateThread(pPeerData + 1);
     D2Win::Src::D2WinMain::MessagePump(OOG_WaitMCPThreadDonePump);
     ChatDlg::FORMS_DestroyListEx();
     if (!gnMCPConnectionRestoreResult) {
@@ -4791,7 +4791,7 @@ uint32_t __stdcall OOGMENU_RestoreMCPConnection() {
       if (nResult) {
         nResult = D2MCPClient::McpConnect::GetD2GSJoinResult();
         if (!nResult) {
-          D2MCPClient::McpConnect::thunk_NET_MCP_CLIENT_Send_0x07_CharLogon(D2IniData_multiplayer->szNAME);
+          D2MCPClient::McpConnect::SendCharLogonThunk(D2IniData_multiplayer->szNAME);
           D2Win::Src::D2WinMain::MessagePump(OOG_PollMCPCharLogonPump);
           ChatDlg::FORMS_DestroyListEx();
           nResult = D2MCPClient::McpConnect::GetD2GSJoinResult();
@@ -4902,8 +4902,8 @@ int __fastcall CHATDLG_RunChatLobbyScreen(D2IniConfigStrc * pD2IniConfig) {
     D2ControlStrc* pGameListForm = D2Win::Src::D2WinMain::FormsCreateAnyForm(OOGUtilities::gaPredefinedForms_b + 0x18);
     ghWndGameNameEditBox = D2Win::Src::D2WinMain::FormsCreateAnyForm(OOGUtilities::gaPredefinedForms_b + 0x19);
     pGameListCache = (::D2WinTextBox*)D2Win::Src::D2WinMain::FormsCreateAnyForm(OOGUtilities::gaPredefinedForms_b + 0x1a);
-    D2MCPClient::McpConnect::MCPCONNECT_SetMessageCallback(CHATDLG_StorePlayerName);
-    D2MCPClient::McpConnect::NET_MCP_CLIENT_Send_0x12_MOTD();
+    D2MCPClient::McpConnect::SetMessageCallback(CHATDLG_StorePlayerName);
+    D2MCPClient::McpConnect::SendMotd();
     CHATDLG_RefreshGameNameDisplay();
     D2ControlStrc* pGameInfoForm = D2Win::Src::D2WinMain::FormsCreateAnyForm(OOGUtilities::gaPredefinedForms_b + 0x1b);
     if (OOGUtilities::D2IniData_multiplayer->eCTEMP_eD2PlayerStatus & PLAYERSTATUS_Died && OOGUtilities::D2IniData_multiplayer->eCTEMP_eD2PlayerStatus & PLAYERSTATUS_Hardcore) {
@@ -4949,8 +4949,8 @@ int __fastcall CHATDLG_RunChatLobbyScreen(D2IniConfigStrc * pD2IniConfig) {
       }
 
       /* Wait until game is either created or failed */ D2Win::Src::D2WinMain::MessagePump((pfnFramePump)OOGUtilities::JoinOrCreateGame);
-      if (D2MCPClient::McpConnect::getIsMPCJoinSuccesfull()) {
-        D2MCPClient::McpConnect::NET_MCP_CLIENT_Send_0x13_CancelGameCreate();
+      if (D2MCPClient::McpConnect::GetIsMPCJoinSuccesfull()) {
+        D2MCPClient::McpConnect::SendCancelGameCreate();
         D2MCPClient::McpConnect::SetIsMPCJoinSuccesfull(0);
       }
       if (!OOGUtilities::D2IniData_multiplayer->szChannel[0]) {

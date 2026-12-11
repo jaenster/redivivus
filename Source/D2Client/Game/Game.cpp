@@ -726,13 +726,13 @@ void __stdcall NET_D2GS_CLIENT_HandleAllNonVariableSizePackets() {
     uint32_t iSize;
     uint8_t pBytes[512];
     do {
-      iSize = D2Net::SRC::Client::NET_D2GS_CLIENT_ExtractPacketSize_from0xAE((char*)pBytes, 0x200);
+      iSize = D2Net::SRC::Client::ExtractPacketSizeFrom0xAE((char*)pBytes, 0x200);
       SCmd::NET_D2GS_CLIENT_PacketHandle_from0xAF(pBytes, iSize);
       /* DWORD dwMilliseconds for Sleep */ Sleep(0);
     } while (iSize != -1);
 
     do {
-      iSize = D2Net::SRC::Client::NET_D2GS_CLIENT_ExtractPacketSize_to0xAE((char*)pBytes, 0x200);
+      iSize = D2Net::SRC::Client::ExtractPacketSizeTo0xAE((char*)pBytes, 0x200);
       SCmd::NET_D2GS_CLIENT_PacketHandle_to0xAF((char*)pBytes, iSize);
       /* DWORD dwMilliseconds for Sleep */ Sleep(0);
     } while (iSize != -1);
@@ -2510,7 +2510,7 @@ void __stdcall Client_CheckConnectionTimeouts() {
     }
 
     DWORD nowTick = GetTickCount();
-    int32_t connectOk = D2Net::SRC::Client::NET_CLIENT_IsConnected();
+    int32_t connectOk = D2Net::SRC::Client::IsConnected();
     if (!connectOk && !D2CLIENT_ExitVar3 && ServerLoadingComplete) {
       CLIENT_ConnectionRefused(7);
     }
@@ -2628,7 +2628,7 @@ uint32_t __stdcall CLIENT_GameLoopFrame(uint32_t dwUnused) {
     // Client side packet receiving and processing.
     NET_D2GS_CLIENT_HandleAllNonVariableSizePackets();
     UI::Chat::CHAT_ProcessBattleNetMessage();
-    D2MCPClient::McpConnect::NET_MCP_CLIENT_ReadAndParsePacket();
+    D2MCPClient::McpConnect::ReadAndParsePacket();
     Client_CheckConnectionTimeouts();
     if (ServerLoadingComplete) {
       if (eD2GSGameType_007a0610 != GAMETYPE_SINGLEPLAYER && eD2GSGameType_007a0610 != GAMETYPE_SINGLEPLAYER_UNCAPPED) {

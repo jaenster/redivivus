@@ -4,7 +4,7 @@
   "file": "Source/Bnclient/net_sid.cpp",
   "functions": [
     {
-      "name": "SID_GetState",
+      "name": "SIDGetState",
       "address": "005205f0",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "SID_GetState"
+        "SIDGetState"
       ],
       "dh": "b94531d0",
       "paramStorage": [
@@ -25,7 +25,7 @@
       ]
     },
     {
-      "name": "NET_SID_CLIENT_SetChannelName",
+      "name": "SetChannelName",
       "address": "00520630",
       "lines": [
         {
@@ -35,7 +35,7 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "NET_SID_CLIENT_SetChannelName",
+        "SetChannelName",
         "SStrCopy"
       ],
       "dh": "095cfe99",
@@ -47,7 +47,7 @@
       ]
     },
     {
-      "name": "NET_SID_CLIENT_GetChannelNamePtr",
+      "name": "GetChannelNamePtr",
       "address": "00520650",
       "lines": [
         {
@@ -57,12 +57,12 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "NET_SID_CLIENT_GetChannelNamePtr"
+        "GetChannelNamePtr"
       ],
       "dh": "f6220d0b"
     },
     {
-      "name": "NET_SID_CLIENT_Incoming_ChatEvent",
+      "name": "IncomingChatEvent",
       "address": "00520660",
       "lines": [
         {
@@ -72,8 +72,8 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "NET_SID_CLIENT_Incoming_ChatEvent",
-        "BNMESSQUEUE_EnqueueBytes"
+        "IncomingChatEvent",
+        "BNMessQueueEnqueueBytes"
       ],
       "dh": "0bc1c1f8",
       "paramStorage": [
@@ -88,7 +88,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00520680",
+      "name": "XSHA1Init",
       "address": "00520680",
       "lines": [
         {
@@ -98,7 +98,7 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "Unreferenced_00520680"
+        "XSHA1Init"
       ],
       "usedTypes": [
         "D2XSHA1Strc"
@@ -112,7 +112,7 @@
       ]
     },
     {
-      "name": "XSHA1_Transform",
+      "name": "XSHA1Transform",
       "address": "005206b0",
       "lines": [
         {
@@ -122,7 +122,7 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "XSHA1_Transform"
+        "XSHA1Transform"
       ],
       "usedTypes": [
         "D2XSHA1ContextStrc",
@@ -151,7 +151,7 @@
         "XSHA1",
         "memcpy",
         "memset",
-        "XSHA1_Transform"
+        "XSHA1Transform"
       ],
       "usedTypes": [
         "D2XSHA1ContextStrc",
@@ -207,7 +207,7 @@
       ]
     },
     {
-      "name": "SID_SetReadyFlag",
+      "name": "SIDSetReadyFlag",
       "address": "00520ad0",
       "lines": [
         {
@@ -217,12 +217,12 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "SID_SetReadyFlag"
+        "SIDSetReadyFlag"
       ],
       "dh": "ff7e7ecd"
     },
     {
-      "name": "SID_GetReadyFlag",
+      "name": "SIDGetReadyFlag",
       "address": "00520ae0",
       "lines": [
         {
@@ -232,12 +232,12 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "SID_GetReadyFlag"
+        "SIDGetReadyFlag"
       ],
       "dh": "4b3a2a33"
     },
     {
-      "name": "SID_GetRealmLogonResult",
+      "name": "SIDGetRealmLogonResult",
       "address": "00520af0",
       "lines": [
         {
@@ -247,12 +247,12 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "SID_GetRealmLogonResult"
+        "SIDGetRealmLogonResult"
       ],
       "dh": "b34d2c67"
     },
     {
-      "name": "NET_SID_CLIENT_GetCDKeyInUseByUsernamePtr",
+      "name": "GetCDKeyInUseByUsernamePtr",
       "address": "00520b00",
       "lines": [
         {
@@ -262,12 +262,12 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "NET_SID_CLIENT_GetCDKeyInUseByUsernamePtr"
+        "GetCDKeyInUseByUsernamePtr"
       ],
       "dh": "693143f2"
     },
     {
-      "name": "NET_SID_CLIENT_GetResponseCount2",
+      "name": "GetResponseCount2",
       "address": "00520b10",
       "lines": [
         {
@@ -277,7 +277,7 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "NET_SID_CLIENT_GetResponseCount2"
+        "GetResponseCount2"
       ],
       "usedTypes": [
         "uint32_t"
@@ -285,7 +285,7 @@
       "dh": "ddc25512"
     },
     {
-      "name": "NET_SID_CLIENT_GetResponseCount1",
+      "name": "GetResponseCount1",
       "address": "00520b20",
       "lines": [
         {
@@ -295,7 +295,7 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "NET_SID_CLIENT_GetResponseCount1"
+        "GetResponseCount1"
       ],
       "usedTypes": [
         "uint32_t"
@@ -303,7 +303,7 @@
       "dh": "a1db55c8"
     },
     {
-      "name": "SID_InitializeProtocolState",
+      "name": "SIDInitProtocolState",
       "address": "00520b30",
       "lines": [
         {
@@ -313,8 +313,8 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "SID_InitializeProtocolState",
-        "SID_SetStateFlag1"
+        "SIDInitProtocolState",
+        "SIDSetStateFlag1"
       ],
       "usedTypes": [
         "uint32_t"
@@ -322,7 +322,7 @@
       "dh": "0f8c6ed9"
     },
     {
-      "name": "NET_SID_CLIENT_WaitForPacketId",
+      "name": "WaitForPacketId",
       "address": "00520b70",
       "lines": [
         {
@@ -332,9 +332,9 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "NET_SID_CLIENT_WaitForPacketId",
+        "WaitForPacketId",
         "GetTickCount",
-        "BNMESSQUEUE_SetStateIfZero"
+        "BNMessQueueSetStateIfZero"
       ],
       "usedTypes": [
         "uint8_t"
@@ -348,7 +348,7 @@
       ]
     },
     {
-      "name": "NET_SID_CLIENT_GetRequiredAnswer",
+      "name": "GetRequiredAnswer",
       "address": "00520bf0",
       "lines": [
         {
@@ -358,7 +358,7 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "NET_SID_CLIENT_GetRequiredAnswer"
+        "GetRequiredAnswer"
       ],
       "usedTypes": [
         "uint8_t"
@@ -372,7 +372,7 @@
       ]
     },
     {
-      "name": "NET_SID_CLIENT_ResetRequireResponse",
+      "name": "ResetRequireResponse",
       "address": "00520c00",
       "lines": [
         {
@@ -382,7 +382,7 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "NET_SID_CLIENT_ResetRequireResponse"
+        "ResetRequireResponse"
       ],
       "usedTypes": [
         "uint8_t"
@@ -396,7 +396,7 @@
       ]
     },
     {
-      "name": "SID_GetPacketResponseFlag",
+      "name": "SIDGetPacketResponseFlag",
       "address": "00520c20",
       "lines": [
         {
@@ -406,7 +406,7 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "SID_GetPacketResponseFlag"
+        "SIDGetPacketResponseFlag"
       ],
       "usedTypes": [
         "uint32_t",
@@ -421,7 +421,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00520c30",
+      "name": "SetPacketResponseFlag",
       "address": "00520c30",
       "lines": [
         {
@@ -431,7 +431,7 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "Unreferenced_00520c30"
+        "SetPacketResponseFlag"
       ],
       "usedTypes": [
         "uint8_t"
@@ -449,7 +449,7 @@
       ]
     },
     {
-      "name": "NET_SID_CLIENT_IncomingReturn",
+      "name": "IncomingReturn",
       "address": "00520c40",
       "lines": [
         {
@@ -459,7 +459,7 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "NET_SID_CLIENT_IncomingReturn"
+        "IncomingReturn"
       ],
       "dh": "1d4f81b2",
       "paramStorage": [
@@ -474,7 +474,7 @@
       ]
     },
     {
-      "name": "NET_SID_CLIENT_Incoming_CreateAccount",
+      "name": "IncomingCreateAccount",
       "address": "00520c50",
       "lines": [
         {
@@ -484,7 +484,7 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "NET_SID_CLIENT_Incoming_CreateAccount"
+        "IncomingCreateAccount"
       ],
       "dh": "c3da86ac",
       "paramStorage": [
@@ -499,7 +499,7 @@
       ]
     },
     {
-      "name": "NET_SID_CLIENT_Incoming_CreateAccount2",
+      "name": "IncomingCreateAccount2",
       "address": "00520c60",
       "lines": [
         {
@@ -509,7 +509,7 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "NET_SID_CLIENT_Incoming_CreateAccount2"
+        "IncomingCreateAccount2"
       ],
       "dh": "0fe141ca",
       "paramStorage": [
@@ -524,7 +524,7 @@
       ]
     },
     {
-      "name": "NET_SID_CLIENT_Incoming_ChangePassword",
+      "name": "IncomingChangePassword",
       "address": "00520c80",
       "lines": [
         {
@@ -534,8 +534,8 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "NET_SID_CLIENT_Incoming_ChangePassword",
-        "BNMESSQUEUE_SetStateIfZero"
+        "IncomingChangePassword",
+        "BNMessQueueSetStateIfZero"
       ],
       "dh": "aed5637f",
       "paramStorage": [
@@ -550,7 +550,7 @@
       ]
     },
     {
-      "name": "NET_SID_CLIENT_Incoming_ClientId",
+      "name": "IncomingClientId",
       "address": "00520cb0",
       "lines": [
         {
@@ -560,10 +560,10 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "NET_SID_CLIENT_Incoming_ClientId",
+        "IncomingClientId",
         "SRegSaveValue",
-        "BNET_LogIndent",
-        "BnetLog_WriteLine"
+        "LogIndent",
+        "WriteLine"
       ],
       "usedTypes": [
         "int32_t"
@@ -581,7 +581,7 @@
       ]
     },
     {
-      "name": "NET_SID_CLIENT_Incoming_LogonChallenge",
+      "name": "IncomingLogonChallenge",
       "address": "00520d50",
       "lines": [
         {
@@ -591,8 +591,8 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "NET_SID_CLIENT_Incoming_LogonChallenge",
-        "BNSEND_SetServerToken"
+        "IncomingLogonChallenge",
+        "SetServerToken"
       ],
       "dh": "f5cb9c85",
       "paramStorage": [
@@ -607,7 +607,7 @@
       ]
     },
     {
-      "name": "NET_SID_CLIENT_Incoming_StartAdvEx3",
+      "name": "IncomingStartAdvEx3",
       "address": "00520d60",
       "lines": [
         {
@@ -617,7 +617,7 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "NET_SID_CLIENT_Incoming_StartAdvEx3"
+        "IncomingStartAdvEx3"
       ],
       "dh": "6c927c14",
       "paramStorage": [
@@ -632,7 +632,7 @@
       ]
     },
     {
-      "name": "NET_SID_CLIENT_Incoming_LogonChallengeEx",
+      "name": "IncomingLogonChallengeEx",
       "address": "00520d70",
       "lines": [
         {
@@ -642,10 +642,10 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "NET_SID_CLIENT_Incoming_LogonChallengeEx",
-        "BNSEND_SetServerToken",
-        "BNET_LogIndent",
-        "BnetLog_WriteLine"
+        "IncomingLogonChallengeEx",
+        "SetServerToken",
+        "LogIndent",
+        "WriteLine"
       ],
       "dh": "30098a39",
       "paramStorage": [
@@ -660,7 +660,7 @@
       ]
     },
     {
-      "name": "NET_SID_CLIENT_Incoming_LogonResponse",
+      "name": "IncomingLogonResponse",
       "address": "00520da0",
       "lines": [
         {
@@ -670,7 +670,7 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "NET_SID_CLIENT_Incoming_LogonResponse"
+        "IncomingLogonResponse"
       ],
       "dh": "76dabcfa",
       "paramStorage": [
@@ -685,7 +685,7 @@
       ]
     },
     {
-      "name": "NET_SID_CLIENT_Incoming_LogonResponse2",
+      "name": "IncomingLogonResponse2",
       "address": "00520dc0",
       "lines": [
         {
@@ -695,9 +695,9 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "NET_SID_CLIENT_Incoming_LogonResponse2",
-        "BNMESSQUEUE_SetStateIfZero",
-        "BNMESSQUEUE_SetStateWithString"
+        "IncomingLogonResponse2",
+        "BNMessQueueSetStateIfZero",
+        "BNMessQueueSetStateWithString"
       ],
       "dh": "e0e88f7e",
       "paramStorage": [
@@ -712,7 +712,7 @@
       ]
     },
     {
-      "name": "NET_SID_CLIENT_Incoming_ReportVersion",
+      "name": "IncomingReportVersion",
       "address": "00520e50",
       "lines": [
         {
@@ -722,13 +722,13 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "NET_SID_CLIENT_Incoming_ReportVersion",
-        "NET_SID_CLIENT_Send_0x5D_ReportCrash",
+        "IncomingReportVersion",
+        "SendReportCrash",
         "SRegSaveData",
-        "BNSEND_SendRawBytes",
-        "BNDOWNLOAD_InitiateFileDownload",
-        "BnetLog_WriteLine",
-        "BNMESSQUEUE_SetStateIfZero"
+        "SendRawBytes",
+        "InitiateFileDownload",
+        "WriteLine",
+        "BNMessQueueSetStateIfZero"
       ],
       "usedTypes": [
         "FILETIME",
@@ -747,7 +747,7 @@
       ]
     },
     {
-      "name": "NET_SID_CLIENT_Incoming_StartVersioning",
+      "name": "IncomingStartVersioning",
       "address": "00520f60",
       "lines": [
         {
@@ -757,9 +757,9 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "NET_SID_CLIENT_Incoming_StartVersioning",
-        "BNSEND_SendString",
-        "BNDOWNLOAD_InitiateFileDownload"
+        "IncomingStartVersioning",
+        "SendString",
+        "InitiateFileDownload"
       ],
       "dh": "42a2376b",
       "paramStorage": [
@@ -774,7 +774,7 @@
       ]
     },
     {
-      "name": "NET_SID_CLIENT_Incoming_Ping",
+      "name": "IncomingPing",
       "address": "00520fc0",
       "lines": [
         {
@@ -784,8 +784,8 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "NET_SID_CLIENT_Incoming_Ping",
-        "NET_SID_CLIENT_Send"
+        "IncomingPing",
+        "SIDSend"
       ],
       "dh": "71ac0d38",
       "paramStorage": [
@@ -800,7 +800,7 @@
       ]
     },
     {
-      "name": "NET_SID_CLIENT_Incoming_CDKey3",
+      "name": "IncomingCDKey3",
       "address": "00520fe0",
       "lines": [
         {
@@ -810,10 +810,10 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "NET_SID_CLIENT_Incoming_CDKey3",
-        "SID_SetStateFlag1",
+        "IncomingCDKey3",
+        "SIDSetStateFlag1",
         "SStrCopy",
-        "SID_SetStateFlag2"
+        "SIDSetStateFlag2"
       ],
       "dh": "5c8e78b5",
       "paramStorage": [
@@ -828,7 +828,7 @@
       ]
     },
     {
-      "name": "NET_SID_CLIENT_Incoming_ServerList",
+      "name": "IncomingServerList",
       "address": "005210a0",
       "lines": [
         {
@@ -838,7 +838,7 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "NET_SID_CLIENT_Incoming_ServerList",
+        "IncomingServerList",
         "SRegSaveString"
       ],
       "dh": "904a9324",
@@ -854,7 +854,7 @@
       ]
     },
     {
-      "name": "NET_SID_CLIENT_Incoming_GetChannelList",
+      "name": "IncomingGetChannelList",
       "address": "005210c0",
       "lines": [
         {
@@ -864,8 +864,8 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "NET_SID_CLIENT_Incoming_GetChannelList",
-        "BNSEND_StoreChannelListData"
+        "IncomingGetChannelList",
+        "StoreChannelListData"
       ],
       "dh": "ad759d56",
       "paramStorage": [
@@ -880,7 +880,7 @@
       ]
     },
     {
-      "name": "NET_SID_CLIENT_Incoming_GetAdvListEx",
+      "name": "IncomingGetAdvListEx",
       "address": "005210d0",
       "lines": [
         {
@@ -890,8 +890,8 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "NET_SID_CLIENT_Incoming_GetAdvListEx",
-        "BNSEND_StoreGameListData"
+        "IncomingGetAdvListEx",
+        "StoreGameListData"
       ],
       "dh": "5977b01d",
       "paramStorage": [
@@ -906,7 +906,7 @@
       ]
     },
     {
-      "name": "NET_SID_CLIENT_Incoming_Announcement",
+      "name": "IncomingAnnouncement",
       "address": "005210e0",
       "lines": [
         {
@@ -916,7 +916,7 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "NET_SID_CLIENT_Incoming_Announcement"
+        "IncomingAnnouncement"
       ],
       "dh": "b4445cce",
       "paramStorage": [
@@ -931,7 +931,7 @@
       ]
     },
     {
-      "name": "NET_SID_CLIENT_Incoming_EnterChat",
+      "name": "IncomingEnterChat",
       "address": "005210f0",
       "lines": [
         {
@@ -941,9 +941,9 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "NET_SID_CLIENT_Incoming_EnterChat",
-        "BNMESSQUEUE_EnqueueString",
-        "NET_SID_CLIENT_SetChannelName"
+        "IncomingEnterChat",
+        "BNMessQueueEnqueueString",
+        "SetChannelName"
       ],
       "dh": "756bfbaf",
       "paramStorage": [
@@ -958,7 +958,7 @@
       ]
     },
     {
-      "name": "NET_SID_CLIENT_Incoming_GetFileTime",
+      "name": "IncomingGetFileTime",
       "address": "00521110",
       "lines": [
         {
@@ -968,8 +968,8 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "NET_SID_CLIENT_Incoming_GetFileTime",
-        "BNDOWNLOAD_InitiateFileDownload"
+        "IncomingGetFileTime",
+        "InitiateFileDownload"
       ],
       "usedTypes": [
         "uint32_t"
@@ -987,7 +987,7 @@
       ]
     },
     {
-      "name": "NET_SID_CLIENT_Incoming_CheckAd",
+      "name": "IncomingCheckAd",
       "address": "00521150",
       "lines": [
         {
@@ -997,8 +997,8 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "NET_SID_CLIENT_Incoming_CheckAd",
-        "BNDOWNLOAD_InitiateFileDownload"
+        "IncomingCheckAd",
+        "InitiateFileDownload"
       ],
       "usedTypes": [
         "uint32_t"
@@ -1016,7 +1016,7 @@
       ]
     },
     {
-      "name": "NET_SID_CLIENT_Incoming_QueryRealms2",
+      "name": "IncomingQueryRealms2",
       "address": "005211d0",
       "lines": [
         {
@@ -1026,8 +1026,8 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "NET_SID_CLIENT_Incoming_QueryRealms2",
-        "BNSEND_StoreRealmQueryData"
+        "IncomingQueryRealms2",
+        "StoreRealmQueryData"
       ],
       "dh": "317ae22b",
       "paramStorage": [
@@ -1042,7 +1042,7 @@
       ]
     },
     {
-      "name": "NET_SID_CLIENT_Incoming_QueryAdURL",
+      "name": "IncomingQueryAdURL",
       "address": "005211e0",
       "lines": [
         {
@@ -1052,8 +1052,8 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "NET_SID_CLIENT_Incoming_QueryAdURL",
-        "BNSEND_StoreCDKeyHashData"
+        "IncomingQueryAdURL",
+        "StoreCDKeyHashData"
       ],
       "dh": "45833bc3",
       "paramStorage": [
@@ -1068,7 +1068,7 @@
       ]
     },
     {
-      "name": "NET_SID_CLIENT_Incoming_LogonRealmEx",
+      "name": "IncomingLogonRealmEx",
       "address": "005211f0",
       "lines": [
         {
@@ -1078,8 +1078,8 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "NET_SID_CLIENT_Incoming_LogonRealmEx",
-        "BNSEND_StoreUserProfileData"
+        "IncomingLogonRealmEx",
+        "StoreUserProfileData"
       ],
       "dh": "28307ee8",
       "paramStorage": [
@@ -1094,7 +1094,7 @@
       ]
     },
     {
-      "name": "NET_SID_CLIENT_Incoming_ReadUserData",
+      "name": "IncomingReadUserData",
       "address": "00521200",
       "lines": [
         {
@@ -1104,8 +1104,8 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "NET_SID_CLIENT_Incoming_ReadUserData",
-        "BNSEND_StoreReadUserData"
+        "IncomingReadUserData",
+        "StoreReadUserData"
       ],
       "dh": "de448c42",
       "paramStorage": [
@@ -1120,12 +1120,12 @@
       ]
     },
     {
-      "name": "NET_SID_CLIENT_Incoming_NewsInfo",
+      "name": "IncomingNewsInfo",
       "address": "00521210",
       "lines": [],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "NET_SID_CLIENT_Incoming0x46"
+        "ReceiveNewsInfo"
       ],
       "paramStorage": [
         [
@@ -1139,7 +1139,7 @@
       ]
     },
     {
-      "name": "NET_SID_CLIENT_Incoming_AuthInfo",
+      "name": "IncomingAuthInfo",
       "address": "00521220",
       "lines": [
         {
@@ -1149,13 +1149,13 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "NET_SID_CLIENT_Incoming_AuthInfo",
+        "IncomingAuthInfo",
         "SStrLen",
-        "BNSEND_SetServerToken",
-        "BNSEND_SetClientToken",
-        "BNSEND_SendString",
-        "BNDOWNLOAD_SetPatchFilename",
-        "BNDOWNLOAD_InitiateFileDownload"
+        "SetServerToken",
+        "SetClientToken",
+        "SendString",
+        "SetPatchFilename",
+        "InitiateFileDownload"
       ],
       "usedTypes": [
         "FILETIME",
@@ -1175,7 +1175,7 @@
       ]
     },
     {
-      "name": "NET_SID_CLIENT_Incoming_AuthCheck",
+      "name": "IncomingAuthCheck",
       "address": "005212d0",
       "lines": [
         {
@@ -1185,16 +1185,16 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "NET_SID_CLIENT_Incoming_AuthCheck",
-        "NET_SID_CLIENT_Send_0x5D_ReportCrash",
+        "IncomingAuthCheck",
+        "SendReportCrash",
         "SRegSaveData",
-        "SID_SetStateFlag1",
-        "DEBUG_Trace",
-        "BNMESSQUEUE_SetStateIfZero",
+        "SIDSetStateFlag1",
+        "BnclientDebugTrace3",
+        "BNMessQueueSetStateIfZero",
         "SStrCopy",
-        "BNSEND_SendRawBytes",
-        "BNDOWNLOAD_InitiateFileDownload",
-        "SID_SetStateFlag2",
+        "SendRawBytes",
+        "InitiateFileDownload",
+        "SIDSetStateFlag2",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -1215,7 +1215,7 @@
       ]
     },
     {
-      "name": "NET_SID_CLIENT_Incoming_AuthAccountCreate",
+      "name": "IncomingAuthAccountCreate",
       "address": "005215b0",
       "lines": [
         {
@@ -1225,8 +1225,8 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "NET_SID_CLIENT_Incoming_AuthAccountCreate",
-        "DEBUG_Trace"
+        "IncomingAuthAccountCreate",
+        "BnclientDebugTrace3"
       ],
       "dh": "855c95c6",
       "paramStorage": [
@@ -1241,7 +1241,7 @@
       ]
     },
     {
-      "name": "NET_SID_CLIENT_Incoming_AuthAccountLogon",
+      "name": "IncomingAuthAccountLogon",
       "address": "005216b0",
       "lines": [
         {
@@ -1251,11 +1251,11 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "NET_SID_CLIENT_Incoming_AuthAccountLogon",
-        "DEBUG_Trace",
-        "NET_SID_CLIENT_Send_0x54_AuthAccountLogonProof",
-        "BNMESSQUEUE_SetStateIfZero",
-        "NET_SID_CLIENT_Send_0x57_AuthAccountUpgrade"
+        "IncomingAuthAccountLogon",
+        "BnclientDebugTrace3",
+        "SendAuthAccountLogonProof",
+        "BNMessQueueSetStateIfZero",
+        "SendAuthAccountUpgrade"
       ],
       "dh": "4d683372",
       "paramStorage": [
@@ -1270,7 +1270,7 @@
       ]
     },
     {
-      "name": "NET_SID_CLIENT_Incoming_AuthAccountLogonProof",
+      "name": "IncomingAuthAccountLogonProof",
       "address": "00521760",
       "lines": [
         {
@@ -1280,10 +1280,10 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "NET_SID_CLIENT_Incoming_AuthAccountLogonProof",
-        "DEBUG_Trace",
-        "NET_SID_CLIENT_VerifyServerProof",
-        "BNMESSQUEUE_SetStateIfZero"
+        "IncomingAuthAccountLogonProof",
+        "BnclientDebugTrace3",
+        "VerifyServerProof",
+        "BNMessQueueSetStateIfZero"
       ],
       "usedTypes": [
         "int32_t"
@@ -1301,7 +1301,7 @@
       ]
     },
     {
-      "name": "NET_SID_CLIENT_Incoming_AuthAccountChange",
+      "name": "IncomingAuthAccountChange",
       "address": "00521800",
       "lines": [
         {
@@ -1311,11 +1311,11 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "NET_SID_CLIENT_Incoming_AuthAccountChange",
-        "DEBUG_Trace",
-        "NET_SID_CLIENT_Send_0x56_AuthAccountChangeProof",
-        "BNMESSQUEUE_SetStateIfZero",
-        "NET_SID_CLIENT_Send_0x57_AuthAccountUpgrade"
+        "IncomingAuthAccountChange",
+        "BnclientDebugTrace3",
+        "SendAuthAccountChangeProof",
+        "BNMessQueueSetStateIfZero",
+        "SendAuthAccountUpgrade"
       ],
       "dh": "c39b0fb4",
       "paramStorage": [
@@ -1330,7 +1330,7 @@
       ]
     },
     {
-      "name": "NET_SID_CLIENT_Incoming_AuthAccountChangeProof",
+      "name": "IncomingAuthAccountChangeProof",
       "address": "005218a0",
       "lines": [
         {
@@ -1340,11 +1340,11 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "NET_SID_CLIENT_Incoming_AuthAccountChangeProof",
-        "DEBUG_Trace",
-        "NET_SID_ClearSrpPassword",
-        "NET_SID_CLIENT_VerifyServerProof",
-        "BNMESSQUEUE_SetStateIfZero"
+        "IncomingAuthAccountChangeProof",
+        "BnclientDebugTrace3",
+        "ClearSrpPassword",
+        "VerifyServerProof",
+        "BNMessQueueSetStateIfZero"
       ],
       "usedTypes": [
         "int32_t"
@@ -1362,7 +1362,7 @@
       ]
     },
     {
-      "name": "NET_SID_CLIENT_Incoming_AuthAccountUpgrade",
+      "name": "IncomingAuthAccountUpgrade",
       "address": "00521950",
       "lines": [
         {
@@ -1372,10 +1372,10 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "NET_SID_CLIENT_Incoming_AuthAccountUpgrade",
-        "DEBUG_Trace",
-        "BNMESSQUEUE_SetStateIfZero",
-        "NET_SID_CLIENT_Send_0x58_AuthAccountUpgradeProof"
+        "IncomingAuthAccountUpgrade",
+        "BnclientDebugTrace3",
+        "BNMessQueueSetStateIfZero",
+        "SendAuthAccountUpgradeProof"
       ],
       "dh": "1c781c6d",
       "paramStorage": [
@@ -1390,7 +1390,7 @@
       ]
     },
     {
-      "name": "NET_SID_CLIENT_Incoming_AuthAccountUpgradeProof",
+      "name": "IncomingAuthAccountUpgradeProof",
       "address": "005219b0",
       "lines": [
         {
@@ -1400,12 +1400,12 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "NET_SID_CLIENT_Incoming_AuthAccountUpgradeProof",
-        "DEBUG_Trace",
-        "NET_SID_CLIENT_GetSIDFlag2",
-        "NET_SID_CLIENT_Resend_0x53_AuthAccountLogon",
-        "NET_SID_ClearSrpPassword",
-        "BNMESSQUEUE_SetStateIfZero"
+        "IncomingAuthAccountUpgradeProof",
+        "BnclientDebugTrace3",
+        "GetSIDFlag2",
+        "SendAuthAccountLogon2",
+        "ClearSrpPassword",
+        "BNMessQueueSetStateIfZero"
       ],
       "dh": "e0070caf",
       "paramStorage": [
@@ -1420,7 +1420,7 @@
       ]
     },
     {
-      "name": "NET_SID_CLIENT_Incoming_SetEmail",
+      "name": "IncomingSetEmail",
       "address": "00521ab0",
       "lines": [
         {
@@ -1430,8 +1430,8 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "NET_SID_CLIENT_Incoming_SetEmail",
-        "BNSEND_SetGlobalFlag"
+        "IncomingSetEmail",
+        "SetGlobalFlag"
       ],
       "dh": "863f2132",
       "paramStorage": [
@@ -1446,7 +1446,7 @@
       ]
     },
     {
-      "name": "NET_SID_CLIENT_Incoming_OptionalWork",
+      "name": "IncomingOptionalWork",
       "address": "00521ac0",
       "lines": [
         {
@@ -1456,8 +1456,8 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "NET_SID_CLIENT_Incoming_OptionalWork",
-        "NET_SID_CLIENT_Send_0x33_GetFileTime"
+        "IncomingOptionalWork",
+        "SendGetFileTime"
       ],
       "dh": "61306b36",
       "paramStorage": [
@@ -1472,7 +1472,7 @@
       ]
     },
     {
-      "name": "NET_SID_CLIENT_Incoming_RequiredWork",
+      "name": "IncomingRequiredWork",
       "address": "00521ae0",
       "lines": [
         {
@@ -1482,8 +1482,8 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "NET_SID_CLIENT_Incoming_RequiredWork",
-        "NET_SID_CLIENT_Send_0x33_GetFileTime"
+        "IncomingRequiredWork",
+        "SendGetFileTime"
       ],
       "dh": "f92e31bb",
       "paramStorage": [
@@ -1498,7 +1498,7 @@
       ]
     },
     {
-      "name": "NET_SID_CLIENT_IncomingPacketHandler",
+      "name": "IncomingPacketHandler",
       "address": "00521b00",
       "lines": [
         {
@@ -1508,7 +1508,7 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "NET_SID_CLIENT_IncomingPacketHandler"
+        "IncomingPacketHandler"
       ],
       "usedTypes": [
         "uint8_t"
@@ -1530,7 +1530,7 @@
       ]
     },
     {
-      "name": "NET_SID_GetTime32_00521b40",
+      "name": "GetTime32",
       "address": "00521b40",
       "lines": [
         {
@@ -1541,7 +1541,7 @@
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
         "_time32",
-        "NET_SID_GetTime32_00521b40"
+        "GetTime32"
       ],
       "usedTypes": [
         "__time32_t"
@@ -1555,7 +1555,7 @@
       ]
     },
     {
-      "name": "NET_SID_CLIENT_InitializeSRP",
+      "name": "InitSRP",
       "address": "00521b50",
       "lines": [
         {
@@ -1566,14 +1566,14 @@
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
         "GetTickCount",
-        "NET_SID_CLIENT_InitializeSRP",
-        "SRP_SetParameters",
-        "SRP_SeedRandom"
+        "InitSRP",
+        "SetParameters",
+        "SeedRandom"
       ],
       "dh": "622fa941"
     },
     {
-      "name": "NET_SID_CLIENT_FreeSRP",
+      "name": "FreeSRP",
       "address": "00521b90",
       "lines": [
         {
@@ -1583,13 +1583,13 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "NET_SID_CLIENT_FreeSRP",
-        "SRP_FreeParameters"
+        "FreeSRP",
+        "FreeParameters"
       ],
       "dh": "b635efd4"
     },
     {
-      "name": "Unreferenced_00521ba0",
+      "name": "GetSystemUILanguage",
       "address": "00521ba0",
       "lines": [
         {
@@ -1599,12 +1599,12 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "Unreferenced_00521ba0"
+        "GetSystemUILanguage"
       ],
       "dh": "99127402"
     },
     {
-      "name": "NET_SID_CLIENT_Send_0x50_AuthInfo",
+      "name": "SendAuthInfo",
       "address": "00521bf0",
       "lines": [
         {
@@ -1614,14 +1614,14 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "NET_SID_CLIENT_Send_0x50_AuthInfo",
+        "SendAuthInfo",
         "memset",
         "D2CheckExpansionGame",
         "TablesGetLangAbbreviation",
-        "BNSEND_GetSocketAddress",
+        "GetSocketAddress",
         "_alldiv",
         "SStrLen",
-        "NET_SID_CLIENT_Send",
+        "SIDSend",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -1637,7 +1637,7 @@
       "dh": "bd795cc7"
     },
     {
-      "name": "NET_SID_CLIENT_Send_0x51_AuthCheck",
+      "name": "SendAuthCheck",
       "address": "00521dc0",
       "lines": [
         {
@@ -1647,23 +1647,23 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "NET_SID_CLIENT_Send_0x51_AuthCheck",
+        "SendAuthCheck",
         "memset",
         "_time32",
         "GetTickCount",
-        "BNDOWNLOAD_HasPatchFilename",
-        "SID_GetReadyFlag",
-        "BNDOWNLOAD_PerformCheckRevision",
+        "HasPatchFilename",
+        "SIDGetReadyFlag",
+        "PerformCheckRevision",
         "DecodeAndLoadKeys",
         "D2CheckExpansionGame",
         "SStrCopy",
-        "BNSEND_HashCDKeyByType",
-        "NET_SID_CLIENT_GetCdKeyOwner",
+        "HashCDKeyByType",
+        "GetCdKeyOwner",
         "FreeKeys",
         "SStrLen",
-        "NET_SID_CLIENT_Send",
+        "SIDSend",
         "__security_check_cookie",
-        "BNMESSQUEUE_SetStateIfZero"
+        "BNMessQueueSetStateIfZero"
       ],
       "usedTypes": [
         "D2SidAuthCheckPacketStrc",
@@ -1674,7 +1674,7 @@
       "dh": "57656453"
     },
     {
-      "name": "NET_SID_CLIENT_Send_0x53_AuthAccountLogon",
+      "name": "SendAuthAccountLogon",
       "address": "00521f60",
       "lines": [
         {
@@ -1684,13 +1684,13 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "NET_SID_CLIENT_Send_0x53_AuthAccountLogon",
+        "SendAuthAccountLogon",
         "SStrCopy",
         "SMemZero",
         "SStrUpper",
-        "SRP_GenerateAccountCredentials",
+        "GenerateAccountCredentials",
         "SMemCopy",
-        "NET_SID_CLIENT_Send",
+        "SIDSend",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -1710,7 +1710,7 @@
       ]
     },
     {
-      "name": "NET_SID_CLIENT_Resend_0x53_AuthAccountLogon",
+      "name": "SendAuthAccountLogon2",
       "address": "00522050",
       "lines": [
         {
@@ -1720,10 +1720,10 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "NET_SID_CLIENT_Resend_0x53_AuthAccountLogon",
+        "SendAuthAccountLogon2",
         "SMemCopy",
         "SStrCopy",
-        "NET_SID_CLIENT_Send",
+        "SIDSend",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -1734,7 +1734,7 @@
       "dh": "93703ae1"
     },
     {
-      "name": "NET_SID_CLIENT_Send_0x54_AuthAccountLogonProof",
+      "name": "SendAuthAccountLogonProof",
       "address": "005220b0",
       "lines": [
         {
@@ -1744,11 +1744,11 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "NET_SID_CLIENT_Send_0x54_AuthAccountLogonProof",
-        "SRP_ClientKeyExchange",
+        "SendAuthAccountLogonProof",
+        "ClientKeyExchange",
         "SMemZero",
         "SMemCopy",
-        "NET_SID_CLIENT_Send",
+        "SIDSend",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -1768,7 +1768,7 @@
       ]
     },
     {
-      "name": "NET_SID_CLIENT_Send_0x52_AuthAccountCreate",
+      "name": "SendAuthAccountCreate",
       "address": "00522130",
       "lines": [
         {
@@ -1778,11 +1778,11 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "NET_SID_CLIENT_Send_0x52_AuthAccountCreate",
+        "SendAuthAccountCreate",
         "SStrCopy",
         "SStrUpper",
-        "SRP_ClientGenerateVerifier",
-        "NET_SID_CLIENT_Send",
+        "ClientGenerateVerifier",
+        "SIDSend",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -1802,7 +1802,7 @@
       ]
     },
     {
-      "name": "NET_SID_CLIENT_Send_0x55_AuthAccountChange",
+      "name": "SendAuthAccountChange",
       "address": "005221f0",
       "lines": [
         {
@@ -1812,14 +1812,14 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "NET_SID_CLIENT_Send_0x55_AuthAccountChange",
+        "SendAuthAccountChange",
         "SMemZero",
         "SStrCopy",
         "SStrUpper",
-        "SRP_ClientGenerateVerifier",
-        "SRP_GenerateAccountCredentials",
+        "ClientGenerateVerifier",
+        "GenerateAccountCredentials",
         "SMemCopy",
-        "NET_SID_CLIENT_Send",
+        "SIDSend",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -1843,7 +1843,7 @@
       ]
     },
     {
-      "name": "NET_SID_CLIENT_Send_0x56_AuthAccountChangeProof",
+      "name": "SendAuthAccountChangeProof",
       "address": "00522310",
       "lines": [
         {
@@ -1853,11 +1853,11 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "NET_SID_CLIENT_Send_0x56_AuthAccountChangeProof",
-        "SRP_ClientKeyExchange",
+        "SendAuthAccountChangeProof",
+        "ClientKeyExchange",
         "SMemZero",
         "SMemCopy",
-        "NET_SID_CLIENT_Send",
+        "SIDSend",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -1877,7 +1877,7 @@
       ]
     },
     {
-      "name": "NET_SID_CLIENT_Send_0x57_AuthAccountUpgrade",
+      "name": "SendAuthAccountUpgrade",
       "address": "005223a0",
       "lines": [
         {
@@ -1887,9 +1887,9 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "NET_SID_CLIENT_Send_0x57_AuthAccountUpgrade",
-        "SRP_ClientGenerateVerifier",
-        "NET_SID_CLIENT_Send"
+        "SendAuthAccountUpgrade",
+        "ClientGenerateVerifier",
+        "SIDSend"
       ],
       "usedTypes": [
         "int32_t"
@@ -1903,7 +1903,7 @@
       ]
     },
     {
-      "name": "NET_SID_CLIENT_Send_0x58_AuthAccountUpgradeProof",
+      "name": "SendAuthAccountUpgradeProof",
       "address": "005223f0",
       "lines": [
         {
@@ -1913,14 +1913,14 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "NET_SID_CLIENT_Send_0x58_AuthAccountUpgradeProof",
+        "SendAuthAccountUpgradeProof",
         "GetTickCount",
         "SStrCopy",
         "SStrLen",
         "XSHA1",
         "SMemCopy",
         "SMemZero",
-        "NET_SID_CLIENT_Send",
+        "SIDSend",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -1936,7 +1936,7 @@
       ]
     },
     {
-      "name": "NET_SID_CLIENT_VerifyServerProof",
+      "name": "VerifyServerProof",
       "address": "005224c0",
       "lines": [
         {
@@ -1946,8 +1946,8 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "NET_SID_CLIENT_VerifyServerProof",
-        "SRP_ClientVerifyServerProof"
+        "VerifyServerProof",
+        "ClientVerifyServerProof"
       ],
       "usedTypes": [
         "int32_t"
@@ -1961,7 +1961,7 @@
       ]
     },
     {
-      "name": "NET_SID_CLIENT_GetSIDFlag2",
+      "name": "GetSIDFlag2",
       "address": "005224e0",
       "lines": [
         {
@@ -1971,12 +1971,12 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "NET_SID_CLIENT_GetSIDFlag2"
+        "GetSIDFlag2"
       ],
       "dh": "cddfefeb"
     },
     {
-      "name": "NET_SID_ClearSrpPassword",
+      "name": "ClearSrpPassword",
       "address": "005224f0",
       "lines": [
         {
@@ -1986,13 +1986,13 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "NET_SID_ClearSrpPassword",
+        "ClearSrpPassword",
         "SMemZero"
       ],
       "dh": "3133aebf"
     },
     {
-      "name": "NET_SID_CLIENT_ExtractCDKeyNibble",
+      "name": "ExtractCDKeyNibble",
       "address": "00522500",
       "lines": [
         {
@@ -2002,7 +2002,7 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "NET_SID_CLIENT_ExtractCDKeyNibble"
+        "ExtractCDKeyNibble"
       ],
       "usedTypes": [
         "int8_t",
@@ -2021,7 +2021,7 @@
       ]
     },
     {
-      "name": "NET_SID_CLIENT_SetCDKeyNibble",
+      "name": "SetCDKeyNibble",
       "address": "00522530",
       "lines": [
         {
@@ -2031,7 +2031,7 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "NET_SID_CLIENT_SetCDKeyNibble"
+        "SetCDKeyNibble"
       ],
       "usedTypes": [
         "int8_t",
@@ -2055,7 +2055,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00522570",
+      "name": "GetCDKeyBit",
       "address": "00522570",
       "lines": [
         {
@@ -2065,7 +2065,7 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "Unreferenced_00522570"
+        "GetCDKeyBit"
       ],
       "usedTypes": [
         "uint32_t"
@@ -2083,7 +2083,7 @@
       ]
     },
     {
-      "name": "NET_SID_CLIENT_SetCDKeyBit",
+      "name": "SetCDKeyBit",
       "address": "005225a0",
       "lines": [
         {
@@ -2093,7 +2093,7 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "NET_SID_CLIENT_SetCDKeyBit"
+        "SetCDKeyBit"
       ],
       "usedTypes": [
         "uint32_t",
@@ -2116,7 +2116,7 @@
       ]
     },
     {
-      "name": "NET_SID_CLIENT_BigNumMultiplyAccumulate",
+      "name": "BigNumMultiplyAccumulate",
       "address": "005225e0",
       "lines": [
         {
@@ -2126,7 +2126,7 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "NET_SID_CLIENT_BigNumMultiplyAccumulate",
+        "BigNumMultiplyAccumulate",
         "_allmul"
       ],
       "usedTypes": [
@@ -2160,7 +2160,7 @@
       ]
     },
     {
-      "name": "NET_SID_CLIENT_ExpandCdKeyToBase5",
+      "name": "ExpandCdKeyToBase5",
       "address": "00522650",
       "lines": [
         {
@@ -2170,7 +2170,7 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "NET_SID_CLIENT_ExpandCdKeyToBase5"
+        "ExpandCdKeyToBase5"
       ],
       "usedTypes": [
         "uint32_t",
@@ -2189,7 +2189,7 @@
       ]
     },
     {
-      "name": "NET_SID_CLIENT_PermuteBitsLFSR",
+      "name": "PermuteBitsLFSR",
       "address": "005226d0",
       "lines": [
         {
@@ -2199,7 +2199,7 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "NET_SID_CLIENT_PermuteBitsLFSR"
+        "PermuteBitsLFSR"
       ],
       "usedTypes": [
         "uint32_t"
@@ -2213,7 +2213,7 @@
       ]
     },
     {
-      "name": "NET_SID_CLIENT_SubstitutionBoxShuffle",
+      "name": "SubstitutionBoxShuffle",
       "address": "00522980",
       "lines": [
         {
@@ -2223,7 +2223,7 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "NET_SID_CLIENT_SubstitutionBoxShuffle"
+        "SubstitutionBoxShuffle"
       ],
       "usedTypes": [
         "int8_t",
@@ -2238,7 +2238,7 @@
       ]
     },
     {
-      "name": "NET_SID_CLIENT_TransformCdKeyToken",
+      "name": "TransformCdKeyToken",
       "address": "00522ae0",
       "lines": [
         {
@@ -2248,11 +2248,11 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "NET_SID_CLIENT_TransformCdKeyToken",
-        "NET_SID_CLIENT_ExpandCdKeyToBase5",
-        "NET_SID_CLIENT_BigNumMultiplyAccumulate",
-        "NET_SID_CLIENT_SubstitutionBoxShuffle",
-        "NET_SID_CLIENT_PermuteBitsLFSR",
+        "TransformCdKeyToken",
+        "ExpandCdKeyToBase5",
+        "BigNumMultiplyAccumulate",
+        "SubstitutionBoxShuffle",
+        "PermuteBitsLFSR",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -2280,7 +2280,7 @@
       ]
     },
     {
-      "name": "NET_SID_GetTime32_00522bb0",
+      "name": "GetTime32B",
       "address": "00522bb0",
       "lines": [
         {
@@ -2291,7 +2291,7 @@
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
         "_time32",
-        "NET_SID_GetTime32_00522bb0"
+        "GetTime32B"
       ],
       "usedTypes": [
         "__time32_t"
@@ -2305,7 +2305,7 @@
       ]
     },
     {
-      "name": "NET_SID_CLIENT_GenerateRandomString",
+      "name": "GenerateRandomString",
       "address": "00522bc0",
       "lines": [
         {
@@ -2315,7 +2315,7 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "NET_SID_CLIENT_GenerateRandomString",
+        "GenerateRandomString",
         "srand",
         "rand",
         "_time32"
@@ -2336,7 +2336,7 @@
       ]
     },
     {
-      "name": "NET_SID_CLIENT_GetCdKeyOwner",
+      "name": "GetCdKeyOwner",
       "address": "00523aa0",
       "lines": [
         {
@@ -2346,7 +2346,7 @@
       ],
       "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "NET_SID_CLIENT_GetCdKeyOwner"
+        "GetCdKeyOwner"
       ],
       "dh": "818207ec"
     }

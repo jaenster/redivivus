@@ -45,7 +45,7 @@
       "namespace": "Bnclient::BNGatewayAccess",
       "calledFunctions": [
         "SaveAndUnload",
-        "BnetLog_WriteLine",
+        "WriteLine",
         "SStrLen",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -382,7 +382,7 @@
       "namespace": "Bnclient::BNGatewayAccess",
       "calledFunctions": [
         "WriteDefaultGatewayList",
-        "BnetLog_WriteLine",
+        "WriteLine",
         "WritingDefaultGatewayList",
         "UpdateGatewaysFromIni"
       ],
@@ -545,8 +545,8 @@
       "namespace": "Bnclient::BNGatewayAccess",
       "calledFunctions": [
         "PickClosestZone",
-        "BNET_LogIndent",
-        "BnetLog_WriteLine",
+        "LogIndent",
+        "WriteLine",
         "Nth",
         "SStrLen",
         "strtol"
@@ -581,7 +581,7 @@
         "Load",
         "GetBattlenetRealmsList",
         "GetGatewayList",
-        "BnetLog_WriteLine",
+        "WriteLine",
         "SaveAndUnload",
         "SRegDeleteValue",
         "WritingDefaultGatewayList",
@@ -623,7 +623,7 @@
         "FindKey",
         "strtoul",
         "__security_check_cookie",
-        "BnetLog_WriteLine",
+        "WriteLine",
         "GetSystemTimeZone",
         "GMT",
         "SaveAndUnload",
@@ -657,7 +657,7 @@
       ]
     },
     {
-      "name": "BNCLIENT_InitFilestream",
+      "name": "InitFilestream",
       "address": "00518b60",
       "lines": [
         {
@@ -667,7 +667,7 @@
       ],
       "namespace": "Bnclient",
       "calledFunctions": [
-        "BNCLIENT_InitFilestream",
+        "InitFilestream",
         "SLogCreate"
       ],
       "dh": "8236a2aa",
@@ -683,7 +683,7 @@
       ]
     },
     {
-      "name": "BNCLIENT_DestroyCompressor",
+      "name": "FreeCompressor",
       "address": "00518bd0",
       "lines": [
         {
@@ -693,7 +693,7 @@
       ],
       "namespace": "Bnclient",
       "calledFunctions": [
-        "BNCLIENT_DestroyCompressor",
+        "FreeCompressor",
         "SLogClose",
         "SMemFree"
       ],
@@ -713,7 +713,7 @@
       ]
     },
     {
-      "name": "BNCLIENT_GetCallbacks",
+      "name": "GetCallbacks",
       "address": "00518c00",
       "lines": [
         {
@@ -723,8 +723,8 @@
       ],
       "namespace": "Bnclient",
       "calledFunctions": [
-        "BNCLIENT_GetCallbacks",
-        "BNMESSQUEUE_Initialize"
+        "GetCallbacks",
+        "BNMessQueueInit"
       ],
       "usedTypes": [
         "D2BNetClientCallbacksStrc"
@@ -732,7 +732,7 @@
       "dh": "c74b1799"
     },
     {
-      "name": "BNCLIENT_GetCallbackTable",
+      "name": "GetCallbackTable",
       "address": "00518c10",
       "lines": [
         {
@@ -742,7 +742,7 @@
       ],
       "namespace": "Bnclient",
       "calledFunctions": [
-        "BNCLIENT_GetCallbackTable"
+        "GetCallbackTable"
       ],
       "usedTypes": [
         "D2BNetClientCallbacksStrc"
@@ -750,7 +750,7 @@
       "dh": "a4e5874c"
     },
     {
-      "name": "BNCLIENT_GetBnetLogFilestream",
+      "name": "GetBnetLogFilestream",
       "address": "00518c30",
       "lines": [
         {
@@ -760,7 +760,7 @@
       ],
       "namespace": "Bnclient",
       "calledFunctions": [
-        "BNCLIENT_GetBnetLogFilestream",
+        "GetBnetLogFilestream",
         "SLogCreate",
         "atexit"
       ],

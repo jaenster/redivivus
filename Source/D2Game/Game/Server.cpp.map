@@ -1473,7 +1473,7 @@
         "LeaveHackPlayer",
         "IsClientInGame",
         "CleanUpClient",
-        "NET_HACK_AddClientToHackList"
+        "AddClientToHackList"
       ],
       "usedTypes": [
         "SGAMEDATA",
@@ -1799,7 +1799,7 @@
         "BroadcastEventMessage",
         "CleanUpClient",
         "NET_D2GS_SERVER_Send_0xB0_ConnectionTerminated",
-        "QSERVER_KillConnection",
+        "QServerKillConnection",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -1866,7 +1866,7 @@
       "calledFunctions": [
         "KillConnection",
         "NET_D2GS_SERVER_Send_0xB0_ConnectionTerminated",
-        "QSERVER_KillConnection"
+        "QServerKillConnection"
       ],
       "usedTypes": [
         "int32_t"
@@ -1893,9 +1893,9 @@
         "NET_D2GS_SERVER_ProcessClientMessage_System",
         "SStrCopy",
         "memset",
-        "NET_QServer_FindIpAddressByClientIdForQServer",
-        "NET_D2GS_SERVER_SendPacketToClient",
-        "QSERVER_KillConnection",
+        "QServerFindIpAddressByClientIdForQServer",
+        "SendPacketToClient",
+        "QServerKillConnection",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -1928,11 +1928,11 @@
       "namespace": "D2Game::GAME::Server",
       "calledFunctions": [
         "NET_D2GS_SERVER_HandleAnyIncomingPacket",
-        "NET_D2GS_SERVER_DequeueModePacket_Mode0",
+        "DequeueModePacketMode0",
         "NET_D2GS_SERVER_ProcessClientMessage_GameSetup",
-        "NET_D2GS_SERVER_DequeueModePacket_Mode1",
+        "DequeueModePacketMode1",
         "NET_D2GS_SERVER_ProcessClientMessage_InGame",
-        "NET_D2GS_SERVER_DequeueModePacket_Mode2",
+        "DequeueModePacketMode2",
         "NET_D2GS_SERVER_ProcessClientMessage_System",
         "__security_check_cookie"
       ],
@@ -3193,7 +3193,7 @@
         "NET_D2GS_SERVER_Send_0xB3_SendSaveFile",
         "CLIENT_HasSaveData",
         "AllocServerMemory",
-        "NET_D2GS_SERVER_SendPacketToClient",
+        "SendPacketToClient",
         "DeleteCurrentSave",
         "FreeServerMemory",
         "SERVER_DisconnectClient"
@@ -3286,7 +3286,7 @@
         "GAME_SendPlayerVitalStats",
         "NET_D2GS_SERVER_Send_0xB3_SendSaveFile",
         "CLIENT_ClearDispatchList",
-        "NET_D2GS_SERVER_SendPacketToClient",
+        "SendPacketToClient",
         "WSAGetLastError",
         "CLIENT_SetPacketList",
         "SERVER_DisconnectClient",
@@ -4216,7 +4216,7 @@
         "CreateClient",
         "Unlock",
         "NET_D2GS_SERVER_Send_0xB0_ConnectionTerminated",
-        "QSERVER_KillConnection",
+        "QServerKillConnection",
         "CLIENT_SendGameFlagsAndSetState1",
         "ClientSetDwSaveTo1",
         "GetInstructionPointer",
@@ -4370,7 +4370,7 @@
       "namespace": "D2Game::GAME::Server",
       "calledFunctions": [
         "NET_SERVER_FindGameByClientId",
-        "QSERVER_GetClientGameToken",
+        "QServerGetClientGameToken",
         "QSERVER_FindAndLockGame",
         "IsClientInGame",
         "Unlock"
@@ -4400,11 +4400,11 @@
       "namespace": "D2Game::GAME::Server",
       "calledFunctions": [
         "QSERVER_ClientDisconnectCallback",
-        "QSERVER_GetClientGameToken",
+        "QServerGetClientGameToken",
         "QSERVER_FindAndLockGame",
         "IsClientInGame",
         "Unlock",
-        "NET_HACK_AddClientToHackList",
+        "AddClientToHackList",
         "CleanUpClient",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -4446,13 +4446,13 @@
         "CLIENT_LoadActAndSetState2",
         "CLIENT_PlacePlayerInRoom",
         "NET_D2GS_SERVER_SrvJoinAct",
-        "QSERVER_GetClientGameToken",
+        "QServerGetClientGameToken",
         "QSERVER_FindAndLockGame",
         "IsClientInGame",
         "SERVER_GetClientFromGmeByClientId",
         "NET_D2GS_SERVER_Send_0xB4_ConnectionRefused",
         "CleanUpClient",
-        "NET_HACK_AddClientToHackList",
+        "AddClientToHackList",
         "Unlock",
         "CLIENTS_GetControlUnit",
         "CLIENT_SetConnectionState",
@@ -4486,7 +4486,7 @@
       "namespace": "D2Game::GAME::Server",
       "calledFunctions": [
         "QServer_AlternativeDisconnect",
-        "QSERVER_GetClientGameToken",
+        "QServerGetClientGameToken",
         "QSERVER_FindAndLockGame",
         "IsClientInGame",
         "SERVER_GetClientFromGmeByClientId",
@@ -4552,7 +4552,7 @@
       "namespace": "D2Game::GAME::Server",
       "calledFunctions": [
         "QSERVER_DisconnectClientFromGame",
-        "QSERVER_GetClientGameToken",
+        "QServerGetClientGameToken",
         "QSERVER_FindAndLockGame",
         "IsClientInGame",
         "SERVER_GetClientFromGmeByClientId",
@@ -4591,7 +4591,7 @@
       "namespace": "D2Game::GAME::Server",
       "calledFunctions": [
         "NET_D2GS_SERVER_LeaveServer",
-        "QSERVER_GetClientGameToken",
+        "QServerGetClientGameToken",
         "QSERVER_FindAndLockGame",
         "IsClientInGame",
         "Unlock",
@@ -4614,7 +4614,7 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "QSERVER_KillConnection"
+        "QServerKillConnection"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -4682,7 +4682,7 @@
         "QSERVER_InitializeServerState",
         "SRegLoadValue",
         "QServerClearAll",
-        "NET_SetQServerCallbackFunction",
+        "SetQServerCallbackFunc",
         "SUNITPROXY_InitAllNpcItemTables"
       ],
       "dh": "7fb8ce99"

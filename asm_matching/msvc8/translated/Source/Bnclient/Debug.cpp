@@ -11,54 +11,54 @@
 
 namespace Bnclient { namespace Debug {
 
-void DEBUG_Trace_Unref_00515ec0(char * str) {
+void BnclientDebugTrace(char * str) {
 
 }
 
-void DEBUG_Trace_Unref_00515ed0(char * str) {
+void BnclientDebugTrace2(char * str) {
 
 }
 
-void __fastcall DEBUG_LogFormattedMessage(void * pThis, int, char * szMessage) {
+void __fastcall LogFormattedMessage(void * pThis, int, char * szMessage) {
     Storm::Source::SLog::SLogWrite(*(uint32_t*)pThis, szMessage);
 }
 
 // 1.14d mac: 0005aacf
-void __fastcall DEBUG_SetLoggingFlag(D2IniConfigStrc * nLoggingFlag) {
+void __fastcall SetLoggingFlag(D2IniConfigStrc * nLoggingFlag) {
     // Static local variables (originally global data)
-    static D2IniConfigStrc * g_nDebugLoggingFlag; D2_STATIC_GUARD_BSS(g_nDebugLoggingFlag, "Bnclient::Debug::DEBUG_SetLoggingFlag::g_nDebugLoggingFlag");
+    static D2IniConfigStrc * g_nDebugLoggingFlag; D2_STATIC_GUARD_BSS(g_nDebugLoggingFlag, "Bnclient::Debug::SetLoggingFlag::g_nDebugLoggingFlag");
 
     g_nDebugLoggingFlag = nLoggingFlag;
 }
 
 // Returns _time32(pTime) with pTime passed in EAX (CRT inline time() copy).
 // Provenance: asm 0051a470..0051a479; unreferenced in 1.14d.
-static __time32_t __stdcall DEBUG_GetTime32(__time32_t * pTime) {
+static __time32_t __stdcall GetTime32(__time32_t * pTime) {
     __time32_t _Var1 = _time32(pTime);
     return _Var1;
 }
 
-void DEBUG_Trace(char * str, ...) {
+void BnclientDebugTrace3(char * str, ...) {
 
 }
 
-void DEBUG_Trace_Unref_0051d2d0(char * str) {
+void BnclientDebugTrace4(char * str) {
 
 }
 
-void DEBUG_Trace_Unref_0051d2e0(char * str) {
+void BnclientDebugTrace5(char * str) {
 
 }
 
-static void * keep_0051a470 = (0 ? (DEBUG_GetTime32(*(__time32_t * *)0), (void *)0) : (void *)0);
+static void * keep_0051a470 = (0 ? (GetTime32(*(__time32_t * *)0), (void *)0) : (void *)0);
 
 }} // namespace Bnclient::Debug
 
 // The SID_CLIENTID2 sender and the token accessors sit in this object, not in BnSend's: BnSend's
-// callers of BNSEND_GetServerToken reload their globals and keep no register live across it.
+// callers of GetServerToken reload their globals and keep no register live across it.
 namespace Bnclient { namespace BnSend {
 
-int __stdcall NET_SID_CLIENT_Send_0x1E_ClientId2() {
+int __stdcall SendClientId2() {
     SID_C2S_ClientId2 abPacketBuf;
     Storm::Source::SReg::SRegLoadValue("Configuration", "Registration Version", 2, (int32_t*)&abPacketBuf.dwRegVersion);
     Storm::Source::SReg::SRegLoadValue("Configuration", "Registration Authority", 2, (int32_t*)&abPacketBuf.dwRegAuthority);
@@ -67,27 +67,27 @@ int __stdcall NET_SID_CLIENT_Send_0x1E_ClientId2() {
     abPacketBuf.dwServerVersion = 1;
     abPacketBuf.szComputerName[0] = '\0';
     abPacketBuf.szUserName[0] = '\0';
-    NET_SID_CLIENT_Send(0x1e, (char*)&abPacketBuf, 0x16);
+    SIDSend(0x1e, (char*)&abPacketBuf, 0x16);
     return 1;
 }
 
 // 1.14d mac: 00056253
-void __fastcall BNSEND_SetServerToken(uint32_t nServerToken) {
+void __fastcall SetServerToken(uint32_t nServerToken) {
     g_nBNetServerToken = nServerToken;
 }
 
 // Returns cached Battle.net server token (g_nBNetServerToken) received from SID_AUTH_INFO. Used during CD key authentication.
-uint32_t __stdcall BNSEND_GetServerToken() {
+uint32_t __stdcall GetServerToken() {
     return g_nBNetServerToken;
 }
 
 // 1.14d mac: 00056278
-void __fastcall BNSEND_SetClientToken(DWORD nClientToken) {
+void __fastcall SetClientToken(DWORD nClientToken) {
     g_nBNetClientToken = nClientToken;
 }
 
 // 1.14d mac: 0005628c
-DWORD __stdcall BNCLIENT_GetBNetClientToken() {
+DWORD __stdcall GetBNetClientToken() {
     return g_nBNetClientToken;
 }
 

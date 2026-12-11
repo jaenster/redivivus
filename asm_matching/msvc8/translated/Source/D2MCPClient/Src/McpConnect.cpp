@@ -86,19 +86,19 @@ uint8_t gMCPGameListBuffer[28680] = {0}; D2_GLOBAL_GUARD(gMCPGameListBuffer, "gM
 
 namespace D2MCPClient { namespace McpConnect {
 
-int16_t __stdcall SFILE_GetSearchLocale() {
+int16_t __stdcall SFileGetSearchLocale() {
     return gnSFileSearchLocale;
 }
 
-BOOL __fastcall NET_MCP_CLIENT_IncomingReturn_Unref_0043f840(char * pBytes, uint32_t nSize) {
+BOOL __fastcall IncomingReturn(char * pBytes, uint32_t nSize) {
     return 1;
 }
 
-BOOL __fastcall NET_MCP_CLIENT_IncomingReturn_Unref_004473f0(char * pBytes, uint32_t nSize) {
+BOOL __fastcall IncomingReturn2(char * pBytes, uint32_t nSize) {
     return 1;
 }
 
-BOOL __fastcall NET_MCP_CLIENT_IncomingReturn_Unref_004476f0(char * pBytes, uint32_t nSize) {
+BOOL __fastcall IncomingReturn3(char * pBytes, uint32_t nSize) {
     return 1;
 }
 
@@ -137,7 +137,7 @@ D2_INLINE int32_t __stdcall HasPeerName() {
     return Fog::Src::Safesock::GetPeerNameDoesReturn(pNetData, &sPeerAddr, &nAddrLen);
 }
 
-BOOL __stdcall NET_MCP_CLIENT_ReadAndParsePacket() {
+BOOL __stdcall ReadAndParsePacket() {
     uint16_t nSize;
     char szPacketBuf[1024];
     if (!MCPD2QSSocket) {
@@ -178,64 +178,64 @@ int32_t __stdcall GetD2GSJoinResult() {
 }
 
 // 1.14d mac: 002ccba7
-BOOL __stdcall MCPSTATE_GetConnectionEstablished() {
+BOOL __stdcall MCPStateGetConnectionEstablished() {
     return g_bMCPConnectionEstablished;
 }
 
 // 1.14d mac: 002ccbb8
-void __stdcall MCPSTATE_SetConnectionEstablished(BOOL bEstablished) {
+void __stdcall MCPStateSetConnectionEstablished(BOOL bEstablished) {
     g_bMCPConnectionEstablished = bEstablished;
 }
 
 // 1.14d mac: 002ccbcc
-BOOL __stdcall MCPSTATE_GetCharLogonSuccess() {
+BOOL __stdcall MCPStateGetCharLogonSuccess() {
     return g_bMCPCharLogonSuccess;
 }
 
 // 1.14d mac: 002ccbdd
-void __stdcall MCPSTATE_SetCharLogonSuccess(BOOL bSuccess) {
+void __stdcall MCPStateSetCharLogonSuccess(BOOL bSuccess) {
     g_bMCPCharLogonSuccess = bSuccess;
 }
 
 // 1.14d mac: 002ccbf1
-BOOL __stdcall MCPSTATE_GetJoinGameSuccess() {
+BOOL __stdcall MCPStateGetJoinGameSuccess() {
     return g_bMCPJoinGameSuccess;
 }
 
 // 1.14d mac: 002ccc02
-void __stdcall MCPSTATE_SetJoinGameSuccess(BOOL bSuccess) {
+void __stdcall MCPStateSetJoinGameSuccess(BOOL bSuccess) {
     g_bMCPJoinGameSuccess = bSuccess;
 }
 
 // 1.14d mac: 002ccc16
-BOOL __stdcall MCPSTATE_GetCreateGameSuccess() {
+BOOL __stdcall MCPStateGetCreateGameSuccess() {
     return g_bMCPCreateGameSuccess;
 }
 
 // 1.14d mac: 002ccc27
-void __stdcall MCPSTATE_SetCreateGameSuccess(BOOL bSuccess) {
+void __stdcall MCPStateSetCreateGameSuccess(BOOL bSuccess) {
     g_bMCPCreateGameSuccess = bSuccess;
 }
 
 // 1.14d mac: 002ccc3b
-void __stdcall MCPSTATE_SetListGameSuccess(BOOL bSuccess) {
+void __stdcall MCPStateSetListGameSuccess(BOOL bSuccess) {
     g_bMCPListGameSuccess = bSuccess;
 }
 
-BOOL __stdcall MCPSTATE_GetListGameSuccess() {
+BOOL __stdcall MCPStateGetListGameSuccess() {
     return g_bMCPListGameSuccess;
 }
 
-BOOL __stdcall MCPSTATE_GetCharDeleteSuccess() {
+BOOL __stdcall MCPStateGetCharDeleteSuccess() {
     return g_bMCPCharDeleteSuccess;
 }
 
 // 1.14d mac: 002ccc4f
-void __stdcall MCPSTATE_SetCharDeleteSuccess(BOOL bSuccess) {
+void __stdcall MCPStateSetCharDeleteSuccess(BOOL bSuccess) {
     g_bMCPCharDeleteSuccess = bSuccess;
 }
 
-int32_t __stdcall MCPCONNECT_GetGameNameAndPassword(char * pGameNameOut, char * pPasswordOut) {
+int32_t __stdcall GetGameNameAndPassword(char * pGameNameOut, char * pPasswordOut) {
     char ch;
     char* pSrc = g_szMCPGameName;
     do {
@@ -255,7 +255,7 @@ int32_t __stdcall MCPCONNECT_GetGameNameAndPassword(char * pGameNameOut, char * 
 }
 
 // 1.14d mac: 002ccc63
-void __stdcall MCPCONNECT_SetGameNameAndPassword(int32_t nDifficulty, char * szGameName, char * szPassword) {
+void __stdcall SetGameNameAndPassword(int32_t nDifficulty, char * szGameName, char * szPassword) {
     char ch;
     int nCopyDelta;
     strcpy((char*)g_szMCPGameName, szGameName);
@@ -264,67 +264,67 @@ void __stdcall MCPCONNECT_SetGameNameAndPassword(int32_t nDifficulty, char * szG
 }
 
 // 1.14d mac: 002ccca9
-D2McpGameInfoStrc * __stdcall MCPCONNECT_GetCharSelectBuffer() {
+D2McpGameInfoStrc * __stdcall GetCharSelectBuffer() {
     return &g_CharSelectBuffer;
 }
 
 // 1.14d mac: 002cccba
-void __stdcall MCPCONNECT_ClearCharSelectBuffer() {
+void __stdcall ClearCharSelectBuffer() {
     memset(&g_CharSelectBuffer, 0, sizeof(D2McpGameInfoStrc));
 }
 
-uint32_t __stdcall MCPSTATE_GetCharUpgradeSuccess() {
+uint32_t __stdcall MCPStateGetCharUpgradeSuccess() {
     return g_bMCPCharUpgradeSuccess;
 }
 
 // 1.14d mac: 002ccce1
-void __stdcall MCPSTATE_SetCharUpgradeSuccess(BOOL bSuccess) {
+void __stdcall MCPStateSetCharUpgradeSuccess(BOOL bSuccess) {
     g_bMCPCharUpgradeSuccess = bSuccess;
 }
 
-uint32_t __stdcall MCPSTATE_GetCharCreateSuccess() {
+uint32_t __stdcall MCPStateGetCharCreateSuccess() {
     return g_bMCPCharCreateSuccess;
 }
 
 // 1.14d mac: 002cccf5
-void __stdcall MCPSTATE_SetCharCreateSuccess(BOOL bSuccess) {
+void __stdcall MCPStateSetCharCreateSuccess(BOOL bSuccess) {
     g_bMCPCharCreateSuccess = bSuccess;
 }
 
-uint32_t __stdcall MCPCONNECT_GetD2GSConnectReady() {
+uint32_t __stdcall GetD2GSConnectReady() {
     return g_bMCPD2GSConnectReady;
 }
 
-void __stdcall MCPSTATE_SetD2GSConnectReady(BOOL bReady) {
+void __stdcall MCPStateSetD2GSConnectReady(BOOL bReady) {
     g_bMCPD2GSConnectReady = bReady;
 }
 
 // 1.14d mac: 002ccd1d
-uint32_t __stdcall MCPCONNECT_GetD2GSGameHash() {
+uint32_t __stdcall GetD2GSGameHash() {
     return D2GSGameHash;
 }
 
 // 1.14d mac: 002ccd2e
-void __stdcall MCPCONNECT_SendCharCreate(char * szCharName, uint32_t dwArg1, uint32_t dwArg2) {
-    NET_MCP_CLIENT_Send_0x02_CharCreate(szCharName, dwArg1, (WORD)dwArg2);
+void __stdcall SendCharCreate(char * szCharName, uint32_t dwArg1, uint32_t dwArg2) {
+    SendCharCreate2(szCharName, dwArg1, (WORD)dwArg2);
 }
 
 // 1.14d mac: 002ccd37
-void __stdcall thunk_NET_MCP_CLIENT_Send_0x07_CharLogon(char * szText) {
-    NET_MCP_CLIENT_Send_0x07_CharLogon(szText);
+void __stdcall SendCharLogonThunk(char * szText) {
+    SendCharLogon(szText);
 }
 
-uint32_t __stdcall MCPSTATE_GetJoinTimestamp() {
+uint32_t __stdcall MCPStateGetJoinTimestamp() {
     return g_nMCPJoinTimestamp;
 }
 
 // 1.14d mac: 002ccd51
-void __stdcall MCPSTATE_SetJoinTimestamp(uint32_t nJoinTimestamp) {
+void __stdcall MCPStateSetJoinTimestamp(uint32_t nJoinTimestamp) {
     g_nMCPJoinTimestamp = nJoinTimestamp;
 }
 
 // 1.14d mac: 002ccd65
-BOOL __stdcall getIsMPCJoinSuccesfull() {
+BOOL __stdcall GetIsMPCJoinSuccesfull() {
     return IsMcpGameJoinSuccesful;
 }
 
@@ -334,7 +334,7 @@ void __stdcall SetIsMPCJoinSuccesfull(BOOL bSuccess) {
 }
 
 // 1.14d mac: 002ccd8a
-void * __stdcall MCPCONNECT_GetCharListPacket() {
+void * __stdcall GetCharListPacket() {
     return CharListPacket;
 }
 
@@ -410,7 +410,7 @@ void __stdcall McpConnectionLoop(int * pnParam) {
       pMCPEventHandle = CreateEventA((LPSECURITY_ATTRIBUTES)0x0, 0, 0, (LPCSTR)0x0);
     }
 
-    if (NET_MCP_CLIENT_Send_0x01_StartUp(pnParam) == -1) {
+    if (SendStartUp(pnParam) == -1) {
       D2GSJoinResult = 0xb;
       return;
     }
@@ -446,7 +446,7 @@ uint32_t __stdcall ThreadHandler() {
     D2GSJoinResult = 0;
     D2QSSocketStrc* NET_MCP_CLIENT_D2QSSocket = Fog::Src::D2QSSocket::D2QSSocketInit(szIpAddress, gMCPConnectionState[5], "clt->mcp");
     MCPD2QSSocket = NET_MCP_CLIENT_D2QSSocket;
-    Fog::Src::D2QSSocket::SetCallbackHandler1(NET_MCP_CLIENT_D2QSSocket, (void*)MCPCONNECT_SocketCallback_Dispatch, nullptr);
+    Fog::Src::D2QSSocket::SetCallbackHandler1(NET_MCP_CLIENT_D2QSSocket, (void*)SocketCallbackDispatch, nullptr);
     Fog::Src::D2QSSocket::MCPCreateConnectionThread(NET_MCP_CLIENT_D2QSSocket);
     int nSocketStatus = 0;
     D2NetDataStrc* pNetData = Fog::Src::D2QSSocket::D2QSocketGetSafesock(NET_MCP_CLIENT_D2QSSocket);
@@ -471,7 +471,7 @@ uint32_t __stdcall ThreadHandler() {
 }
 
 // 1.14d mac: 002cc7ce
-void __stdcall MCPCONNECT_CreateThread(uint32_t * pSrcState) {
+void __stdcall MCPConnectCreateThread(uint32_t * pSrcState) {
     if (MCPThread) {
       return;
     }

@@ -1574,11 +1574,11 @@
         "CHARSEL_ShowWaitTimeout",
         "MAINMENU_PollMCPThreadStatus",
         "CopyCharListToGlobal",
-        "NET_MCP_CLIENT_Send_0x19_CharList2",
+        "SendCharList2",
         "GetD2GSJoinResult",
         "CHARSEL_SetStatusMessage",
-        "NET_MCP_CLIENT_ReadAndParsePacket",
-        "MCPCONNECT_GetCharListPacket",
+        "ReadAndParsePacket",
+        "GetCharListPacket",
         "CHARSEL_ParseRealmCharList"
       ],
       "usedTypes": [

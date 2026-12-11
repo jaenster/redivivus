@@ -301,7 +301,7 @@ typedef struct rd_server_config {
      * header ignores them: a host that depends on one checks rd_server_config_size(). */
 
     /* Connections the engine accepts from one IP address at once (Fog's per-address limit,
-     * which the engine's host sets through D2Net's NET_SetPlayersCount). 0: the engine's own
+     * which the engine's host sets through D2Net's SetPlayersCount). 0: the engine's own
      * default for a game server, 1. A positive number: that many. Negative: no limit.
      * Over the limit the engine closes the new connection without a word, and drops the
      * client already connected from that address with it; it also bans an address that

@@ -63,7 +63,7 @@
         "SRVLog",
         "IsTokenFirstGame",
         "NET_D2GS_SERVER_Send_0xB4_ConnectionRefused",
-        "NET_HACK_AddClientToHackList",
+        "AddClientToHackList",
         "NET_D2GS_SERVER_IsValidChecks",
         "NET_D2GS_SERVER_SrvJoinGame",
         "NET_IsClientAllowedToLeave",

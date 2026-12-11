@@ -4,7 +4,7 @@
   "file": "Source/Bnclient/Debug.cpp",
   "functions": [
     {
-      "name": "DEBUG_Trace_Unref_00515ec0",
+      "name": "BnclientDebugTrace",
       "address": "00515ec0",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "Bnclient::Debug",
       "calledFunctions": [
-        "DEBUG_Trace_Unref_00515ec0"
+        "BnclientDebugTrace"
       ],
       "dh": "504e6e82",
       "paramStorage": [
@@ -25,7 +25,7 @@
       ]
     },
     {
-      "name": "DEBUG_Trace_Unref_00515ed0",
+      "name": "BnclientDebugTrace2",
       "address": "00515ed0",
       "lines": [
         {
@@ -35,7 +35,7 @@
       ],
       "namespace": "Bnclient::Debug",
       "calledFunctions": [
-        "DEBUG_Trace_Unref_00515ed0"
+        "BnclientDebugTrace2"
       ],
       "dh": "3845054b",
       "paramStorage": [
@@ -46,7 +46,7 @@
       ]
     },
     {
-      "name": "DEBUG_LogFormattedMessage",
+      "name": "LogFormattedMessage",
       "address": "00518ba0",
       "lines": [
         {
@@ -56,7 +56,7 @@
       ],
       "namespace": "Bnclient::Debug",
       "calledFunctions": [
-        "DEBUG_LogFormattedMessage",
+        "LogFormattedMessage",
         "SLogWrite"
       ],
       "dh": "5732fd85",
@@ -72,7 +72,7 @@
       ]
     },
     {
-      "name": "DEBUG_SetLoggingFlag",
+      "name": "SetLoggingFlag",
       "address": "00518bc0",
       "lines": [
         {
@@ -82,7 +82,7 @@
       ],
       "namespace": "Bnclient::Debug",
       "calledFunctions": [
-        "DEBUG_SetLoggingFlag"
+        "SetLoggingFlag"
       ],
       "usedTypes": [
         "D2IniConfigStrc"
@@ -96,7 +96,7 @@
       ]
     },
     {
-      "name": "DEBUG_GetTime32",
+      "name": "GetTime32",
       "address": "0051a470",
       "lines": [
         {
@@ -107,7 +107,7 @@
       "namespace": "Bnclient::Debug",
       "calledFunctions": [
         "_time32",
-        "DEBUG_GetTime32"
+        "GetTime32"
       ],
       "usedTypes": [
         "__time32_t"
@@ -121,7 +121,7 @@
       ]
     },
     {
-      "name": "DEBUG_Trace",
+      "name": "BnclientDebugTrace3",
       "address": "0051a480",
       "lines": [
         {
@@ -131,12 +131,12 @@
       ],
       "namespace": "Bnclient::Debug",
       "calledFunctions": [
-        "DEBUG_Trace"
+        "BnclientDebugTrace3"
       ],
       "dh": "a863fce5"
     },
     {
-      "name": "DEBUG_Trace_Unref_0051d2d0",
+      "name": "BnclientDebugTrace4",
       "address": "0051d2d0",
       "lines": [
         {
@@ -146,7 +146,7 @@
       ],
       "namespace": "Bnclient::Debug",
       "calledFunctions": [
-        "DEBUG_Trace_Unref_0051d2d0"
+        "BnclientDebugTrace4"
       ],
       "dh": "62771703",
       "paramStorage": [
@@ -157,7 +157,7 @@
       ]
     },
     {
-      "name": "DEBUG_Trace_Unref_0051d2e0",
+      "name": "BnclientDebugTrace5",
       "address": "0051d2e0",
       "lines": [
         {
@@ -167,7 +167,7 @@
       ],
       "namespace": "Bnclient::Debug",
       "calledFunctions": [
-        "DEBUG_Trace_Unref_0051d2e0"
+        "BnclientDebugTrace5"
       ],
       "dh": "3848a875",
       "paramStorage": [
@@ -178,7 +178,7 @@
       ]
     },
     {
-      "name": "NET_SID_CLIENT_Send_0x1E_ClientId2",
+      "name": "SendClientId2",
       "address": "0051a490",
       "lines": [
         {
@@ -188,9 +188,9 @@
       ],
       "namespace": "Bnclient::BnSend",
       "calledFunctions": [
-        "NET_SID_CLIENT_Send_0x1E_ClientId2",
+        "SendClientId2",
         "SRegLoadValue",
-        "NET_SID_CLIENT_Send",
+        "SIDSend",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -199,7 +199,7 @@
       "dh": "cd3b775c"
     },
     {
-      "name": "BNSEND_SetServerToken",
+      "name": "SetServerToken",
       "address": "0051a540",
       "lines": [
         {
@@ -209,7 +209,7 @@
       ],
       "namespace": "Bnclient::BnSend",
       "calledFunctions": [
-        "BNSEND_SetServerToken"
+        "SetServerToken"
       ],
       "usedTypes": [
         "uint32_t"
@@ -223,7 +223,7 @@
       ]
     },
     {
-      "name": "BNSEND_GetServerToken",
+      "name": "GetServerToken",
       "address": "0051a550",
       "lines": [
         {
@@ -233,7 +233,7 @@
       ],
       "namespace": "Bnclient::BnSend",
       "calledFunctions": [
-        "BNSEND_GetServerToken"
+        "GetServerToken"
       ],
       "usedTypes": [
         "uint32_t"
@@ -241,7 +241,7 @@
       "dh": "e9847f4a"
     },
     {
-      "name": "BNSEND_SetClientToken",
+      "name": "SetClientToken",
       "address": "0051a560",
       "lines": [
         {
@@ -251,7 +251,7 @@
       ],
       "namespace": "Bnclient::BnSend",
       "calledFunctions": [
-        "BNSEND_SetClientToken"
+        "SetClientToken"
       ],
       "dh": "51bfd8f4",
       "paramStorage": [
@@ -262,7 +262,7 @@
       ]
     },
     {
-      "name": "BNCLIENT_GetBNetClientToken",
+      "name": "GetBNetClientToken",
       "address": "0051a570",
       "lines": [
         {
@@ -272,7 +272,7 @@
       ],
       "namespace": "Bnclient::BnSend",
       "calledFunctions": [
-        "BNCLIENT_GetBNetClientToken"
+        "GetBNetClientToken"
       ],
       "dh": "147e3a0c"
     }

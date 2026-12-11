@@ -35,7 +35,7 @@
 00474080 other  Weather::WEATHER_ApproximateDistance
 00475aa0 other  View::DRAW_CoordIsInCoord
 00517abb other  D2MEM_FindLowestSetBit
-0051d2f0 other  BnSend::BNNEWS_RoundToPowerOfTwo
+0051d2f0 other  BnSend::BNNewsRoundToPowerOfTwo
 005249e0 other  strtable::HashString
 00526540 other  UNISYS::CompareWideStringsN
 00526610 other  UNISYS::CompareWideStringsNNoCase

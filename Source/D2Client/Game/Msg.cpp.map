@@ -50,7 +50,7 @@
         "CLIENT_IsArenaMode",
         "CLIENT_GetDefaultCharClass",
         "GetLanguageCode",
-        "NET_D2GS_CLIENT_SendPacketAfterChecks"
+        "SendPacketAfterChecks"
       ],
       "usedTypes": [
         "D2GSPacketClt0x",
@@ -77,7 +77,7 @@
       "namespace": "D2Client::GAME::Msg",
       "calledFunctions": [
         "NET_D2GS_CLIENT_Send_0x6B",
-        "NET_D2GS_CLIENT_SendPacketAfterChecks"
+        "SendPacketAfterChecks"
       ],
       "usedTypes": [
         "uint8_t"
@@ -98,7 +98,7 @@
         "NET_D2GS_CLIENT_Send_0x6D_PING",
         "GetTickCount",
         "GAME_GetAveragePing",
-        "NET_D2GS_CLIENT_SendPacketAfterChecks"
+        "SendPacketAfterChecks"
       ],
       "usedTypes": [
         "D2GSPacketClt0x6D",
@@ -120,7 +120,7 @@
       "namespace": "D2Client::GAME::Msg",
       "calledFunctions": [
         "NET_D2GS_CLIENT_Send_0x69",
-        "NET_D2GS_CLIENT_SendPacketAfterChecks",
+        "SendPacketAfterChecks",
         "CLIENT_GetBNetClientCallbacks"
       ],
       "usedTypes": [
@@ -147,7 +147,7 @@
         "CLIENT_IsArenaMode",
         "CLIENT_GetDefaultCharClass",
         "SStrCopy",
-        "NET_D2GS_CLIENT_SendPacketAfterChecks"
+        "SendPacketAfterChecks"
       ],
       "usedTypes": [
         "D2BNetClientCallbacksStrc",
@@ -181,7 +181,7 @@
       "namespace": "D2Client::GAME::Msg",
       "calledFunctions": [
         "NET_D2GS_CLIENT_Send_0x6A",
-        "NET_D2GS_CLIENT_SendPacketAfterChecks"
+        "SendPacketAfterChecks"
       ],
       "usedTypes": [
         "uint8_t"
@@ -314,7 +314,7 @@
         "UnrecoverableInternalErrorHalt",
         "exit",
         "LOADING_AnimateProgressBar",
-        "NET_D2GS_CLIENT_SendPacketAfterChecks",
+        "SendPacketAfterChecks",
         "FreeClientMemory"
       ],
       "usedTypes": [
@@ -347,7 +347,7 @@
         "exit",
         "GetTickCount",
         "memcpy",
-        "NET_D2GS_CLIENT_SendPacketAfterChecks"
+        "SendPacketAfterChecks"
       ],
       "usedTypes": [
         "int32_t",

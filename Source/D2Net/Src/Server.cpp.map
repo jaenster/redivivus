@@ -15,7 +15,7 @@
       "namespace": "D2Net::Game::Server",
       "calledFunctions": [
         "CreateThreadClientSocketOrSingleplayer",
-        "NET_D2GS_CLIENT_CheckIfConnectionTypeIsSinglePlayer"
+        "CheckIfConnectionTypeIsSinglePlayer"
       ],
       "dh": "2e4b1b35"
     },
@@ -31,7 +31,7 @@
       "namespace": "D2Net::Game::Server",
       "calledFunctions": [
         "HandleIncomingPacketBuffer",
-        "NET_D2GS_CLIENT_HandleIncomingBufferAndCreatePacket"
+        "HandleIncomingBufferAndCreatePacket"
       ],
       "usedTypes": [
         "D2QServerStrc",
@@ -54,7 +54,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_CLIENT_CheckIfPacketSizeIsCorrect",
+      "name": "CheckIfPacketSizeIsCorrect",
       "address": "0052b100",
       "lines": [
         {
@@ -64,8 +64,8 @@
       ],
       "namespace": "D2Net::Game::Server",
       "calledFunctions": [
-        "NET_D2GS_CLIENT_CheckIfPacketSizeIsCorrect",
-        "NET_D2GS_CLIENT_GetOutgoingPacketSizeFromTableAndVariableSize",
+        "CheckIfPacketSizeIsCorrect",
+        "GetOutgoingPacketSizeFromTableAndVariableSize",
         "MatchesGameTokenFilterThunk"
       ],
       "usedTypes": [
@@ -135,7 +135,7 @@
       ]
     },
     {
-      "name": "NET_Thunk_QServerSwapWorkerSlotValue",
+      "name": "QServerSwapWorkerSlotValueThunk",
       "address": "0052b210",
       "lines": [
         {
@@ -145,7 +145,7 @@
       ],
       "namespace": "D2Net::Game::Server",
       "calledFunctions": [
-        "NET_Thunk_QServerSwapWorkerSlotValue",
+        "QServerSwapWorkerSlotValueThunk",
         "SwapWorkerSlotValue"
       ],
       "dh": "27e7bda7",
@@ -161,7 +161,7 @@
       ]
     },
     {
-      "name": "NET_Thunk_QServerAddGameTokenFilter",
+      "name": "QServerAddGameTokenFilterThunk",
       "address": "0052b230",
       "lines": [
         {
@@ -171,7 +171,7 @@
       ],
       "namespace": "D2Net::Game::Server",
       "calledFunctions": [
-        "NET_Thunk_QServerAddGameTokenFilter",
+        "QServerAddGameTokenFilterThunk",
         "AddGameTokenFilter"
       ],
       "usedTypes": [
@@ -190,7 +190,7 @@
       ]
     },
     {
-      "name": "NET_SetPlayersCount",
+      "name": "SetPlayersCount",
       "address": "0052b250",
       "lines": [
         {
@@ -200,7 +200,7 @@
       ],
       "namespace": "D2Net::Game::Server",
       "calledFunctions": [
-        "NET_SetPlayersCount",
+        "SetPlayersCount",
         "SetPerIpConnectionLimit"
       ],
       "usedTypes": [
@@ -215,7 +215,7 @@
       ]
     },
     {
-      "name": "QSERVER_GetConnectedClients",
+      "name": "QServerGetConnectedClients",
       "address": "0052b270",
       "lines": [
         {
@@ -225,13 +225,13 @@
       ],
       "namespace": "D2Net::Game::Server",
       "calledFunctions": [
-        "QSERVER_GetConnectedClients",
+        "QServerGetConnectedClients",
         "GetConnectedClients"
       ],
       "dh": "008a5dfa"
     },
     {
-      "name": "NET_HACK_SetUseQServerHack",
+      "name": "SetUseQServerHack",
       "address": "0052b280",
       "lines": [
         {
@@ -241,7 +241,7 @@
       ],
       "namespace": "D2Net::Game::Server",
       "calledFunctions": [
-        "NET_HACK_SetUseQServerHack",
+        "SetUseQServerHack",
         "SetHackMode"
       ],
       "dh": "844ffb2b",
@@ -253,7 +253,7 @@
       ]
     },
     {
-      "name": "NET_QServer_FreeAndSend0xB0ToEveryone",
+      "name": "QServerFreeAndSend0xB0ToEveryone",
       "address": "0052b2a0",
       "lines": [
         {
@@ -263,7 +263,7 @@
       ],
       "namespace": "D2Net::Game::Server",
       "calledFunctions": [
-        "NET_QServer_FreeAndSend0xB0ToEveryone",
+        "QServerFreeAndSend0xB0ToEveryone",
         "Shutdown"
       ],
       "usedTypes": [
@@ -272,7 +272,7 @@
       "dh": "68362783"
     },
     {
-      "name": "NET_D2GS_SERVER_DequeueModePacket_Mode1",
+      "name": "DequeueModePacketMode1",
       "address": "0052b2d0",
       "lines": [
         {
@@ -282,7 +282,7 @@
       ],
       "namespace": "D2Net::Game::Server",
       "calledFunctions": [
-        "NET_D2GS_SERVER_DequeueModePacket_Mode1",
+        "DequeueModePacketMode1",
         "DequeueModePacket"
       ],
       "dh": "f4ffa37c",
@@ -298,7 +298,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_DequeueModePacket_Mode0",
+      "name": "DequeueModePacketMode0",
       "address": "0052b2f0",
       "lines": [
         {
@@ -308,7 +308,7 @@
       ],
       "namespace": "D2Net::Game::Server",
       "calledFunctions": [
-        "NET_D2GS_SERVER_DequeueModePacket_Mode0",
+        "DequeueModePacketMode0",
         "DequeueModePacket"
       ],
       "usedTypes": [
@@ -327,7 +327,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_DequeueModePacket_Mode2",
+      "name": "DequeueModePacketMode2",
       "address": "0052b310",
       "lines": [
         {
@@ -337,7 +337,7 @@
       ],
       "namespace": "D2Net::Game::Server",
       "calledFunctions": [
-        "NET_D2GS_SERVER_DequeueModePacket_Mode2",
+        "DequeueModePacketMode2",
         "DequeueModePacket"
       ],
       "dh": "d9d1abfb",
@@ -353,7 +353,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_SendPacketToClient",
+      "name": "SendPacketToClient",
       "address": "0052b330",
       "lines": [
         {
@@ -363,12 +363,12 @@
       ],
       "namespace": "D2Net::Game::Server",
       "calledFunctions": [
-        "NET_D2GS_SERVER_SendPacketToClient",
+        "SendPacketToClient",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "NET_D2GS_CLIENT_CheckIfConnectionTypeIsSinglePlayer",
-        "NET_D2GS_CLIENT_HandleIncomingBufferAndCreatePacket",
+        "CheckIfConnectionTypeIsSinglePlayer",
+        "HandleIncomingBufferAndCreatePacket",
         "__security_check_cookie",
         "LogSentPacket",
         "CompressPacket",
@@ -399,7 +399,7 @@
       ]
     },
     {
-      "name": "NET_QServer_FindIpAddressByClientIdForQServer",
+      "name": "QServerFindIpAddressByClientIdForQServer",
       "address": "0052b490",
       "lines": [
         {
@@ -409,7 +409,7 @@
       ],
       "namespace": "D2Net::Game::Server",
       "calledFunctions": [
-        "NET_QServer_FindIpAddressByClientIdForQServer",
+        "QServerFindIpAddressByClientIdForQServer",
         "GetClientIpStringByClientId"
       ],
       "usedTypes": [
@@ -457,7 +457,7 @@
       ]
     },
     {
-      "name": "SERVER_GetClientSocketByToken",
+      "name": "GetClientSocketByToken",
       "address": "0052b4d0",
       "lines": [
         {
@@ -467,7 +467,7 @@
       ],
       "namespace": "D2Net::Game::Server",
       "calledFunctions": [
-        "SERVER_GetClientSocketByToken",
+        "GetClientSocketByToken",
         "GetClientSocketByToken"
       ],
       "usedTypes": [
@@ -482,7 +482,7 @@
       ]
     },
     {
-      "name": "NET_HACK_AddClientToHackList",
+      "name": "AddClientToHackList",
       "address": "0052b4f0",
       "lines": [
         {
@@ -492,7 +492,7 @@
       ],
       "namespace": "D2Net::Game::Server",
       "calledFunctions": [
-        "NET_HACK_AddClientToHackList",
+        "AddClientToHackList",
         "QSHackList"
       ],
       "usedTypes": [
@@ -515,7 +515,7 @@
       ]
     },
     {
-      "name": "NET_HACK_CloseAndBanHackerIP",
+      "name": "CloseAndBanHackerIP",
       "address": "0052b510",
       "lines": [
         {
@@ -525,7 +525,7 @@
       ],
       "namespace": "D2Net::Game::Server",
       "calledFunctions": [
-        "NET_HACK_CloseAndBanHackerIP",
+        "CloseAndBanHackerIP",
         "QSHackListIP"
       ],
       "usedTypes": [
@@ -549,7 +549,7 @@
       ]
     },
     {
-      "name": "NET_HACK_UnlistIP",
+      "name": "UnlistIP",
       "address": "0052b530",
       "lines": [
         {
@@ -559,7 +559,7 @@
       ],
       "namespace": "D2Net::Game::Server",
       "calledFunctions": [
-        "NET_HACK_UnlistIP",
+        "UnlistIP",
         "QSHackUnlistIP"
       ],
       "usedTypes": [
@@ -583,7 +583,7 @@
       ]
     },
     {
-      "name": "NET_DisconnectIP",
+      "name": "DisconnectIP",
       "address": "0052b550",
       "lines": [
         {
@@ -593,7 +593,7 @@
       ],
       "namespace": "D2Net::Game::Server",
       "calledFunctions": [
-        "NET_DisconnectIP",
+        "DisconnectIP",
         "QSDisconnectIP"
       ],
       "usedTypes": [
@@ -617,7 +617,7 @@
       ]
     },
     {
-      "name": "QSERVER_KillConnection",
+      "name": "QServerKillConnection",
       "address": "0052b570",
       "lines": [
         {
@@ -627,7 +627,7 @@
       ],
       "namespace": "D2Net::Game::Server",
       "calledFunctions": [
-        "QSERVER_KillConnection",
+        "QServerKillConnection",
         "CloseRemoteConnectionThunk"
       ],
       "usedTypes": [
@@ -642,7 +642,7 @@
       ]
     },
     {
-      "name": "NET_Thunk_QServerSetHacklistAddLineHook",
+      "name": "QServerSetHacklistAddLineHookThunk",
       "address": "0052b5a0",
       "lines": [
         {
@@ -652,7 +652,7 @@
       ],
       "namespace": "D2Net::Game::Server",
       "calledFunctions": [
-        "NET_Thunk_QServerSetHacklistAddLineHook",
+        "QServerSetHacklistAddLineHookThunk",
         "SetHacklistLineHook"
       ],
       "usedTypes": [
@@ -667,7 +667,7 @@
       ]
     },
     {
-      "name": "NET_SetQServerCallbackFunction",
+      "name": "SetQServerCallbackFunc",
       "address": "0052b5c0",
       "lines": [
         {
@@ -677,7 +677,7 @@
       ],
       "namespace": "D2Net::Game::Server",
       "calledFunctions": [
-        "NET_SetQServerCallbackFunction",
+        "SetQServerCallbackFunc",
         "SetReservedHook"
       ],
       "dh": "a7f0c5df",
@@ -719,7 +719,7 @@
       ]
     },
     {
-      "name": "QSERVER_GetClientGameToken",
+      "name": "QServerGetClientGameToken",
       "address": "0052b610",
       "lines": [
         {
@@ -729,7 +729,7 @@
       ],
       "namespace": "D2Net::Game::Server",
       "calledFunctions": [
-        "QSERVER_GetClientGameToken",
+        "QServerGetClientGameToken",
         "GetClientServerTokenByClientId"
       ],
       "usedTypes": [
@@ -744,7 +744,7 @@
       ]
     },
     {
-      "name": "NET_EnqueueClientPacket",
+      "name": "EnqueueClientPacket",
       "address": "0052b640",
       "lines": [
         {
@@ -754,7 +754,7 @@
       ],
       "namespace": "D2Net::Game::Server",
       "calledFunctions": [
-        "NET_EnqueueClientPacket",
+        "EnqueueClientPacket",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -781,7 +781,7 @@
       ]
     },
     {
-      "name": "NET_EnqueueLocalClientPacket",
+      "name": "EnqueueLocalClientPacket",
       "address": "0052b690",
       "lines": [
         {
@@ -791,7 +791,7 @@
       ],
       "namespace": "D2Net::Game::Server",
       "calledFunctions": [
-        "NET_EnqueueLocalClientPacket",
+        "EnqueueLocalClientPacket",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -815,7 +815,7 @@
       ]
     },
     {
-      "name": "NET_WaitForEmptyEvent",
+      "name": "WaitForEmptyEvent2",
       "address": "0052b6d0",
       "lines": [
         {
@@ -825,7 +825,7 @@
       ],
       "namespace": "D2Net::Game::Server",
       "calledFunctions": [
-        "NET_WaitForEmptyEvent",
+        "WaitForEmptyEvent2",
         "WaitForEmptyEventOrPumpIo"
       ],
       "dh": "86a63b6e",
@@ -837,7 +837,7 @@
       ]
     },
     {
-      "name": "_NullSub",
+      "name": "Unknown7",
       "address": "0052b6f0",
       "lines": [
         {
@@ -847,13 +847,13 @@
       ],
       "namespace": "D2Net::Game::Server",
       "calledFunctions": [
-        "_NullSub",
+        "Unknown7",
         "Unknown3"
       ],
       "dh": "a03b07c8"
     },
     {
-      "name": "_NullSubRet8",
+      "name": "Unknown6",
       "address": "0052b700",
       "lines": [
         {
@@ -863,7 +863,7 @@
       ],
       "namespace": "D2Net::Game::Server",
       "calledFunctions": [
-        "_NullSubRet8",
+        "Unknown6",
         "Unknown3"
       ],
       "dh": "6ede9989",
@@ -875,7 +875,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0xAF01",
+      "name": "SendStartLogonCompressed",
       "address": "0052b720",
       "lines": [
         {
@@ -885,8 +885,8 @@
       ],
       "namespace": "D2Net::Game::Server",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0xAF01",
-        "NET_D2GS_SERVER_SendPacketToClient"
+        "SendStartLogonCompressed",
+        "SendPacketToClient"
       ],
       "usedTypes": [
         "D2QServerStrc",
@@ -915,7 +915,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_CLIENT_Send_0x70",
+      "name": "SendRemoveClient",
       "address": "0052b750",
       "lines": [
         {
@@ -925,7 +925,7 @@
       ],
       "namespace": "D2Net::Game::Server",
       "calledFunctions": [
-        "NET_D2GS_CLIENT_Send_0x70",
+        "SendRemoveClient",
         "QServerEnqueueClientPacket"
       ],
       "usedTypes": [
@@ -955,7 +955,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0xAF00",
+      "name": "SendStartLogon",
       "address": "0052b780",
       "lines": [
         {
@@ -965,8 +965,8 @@
       ],
       "namespace": "D2Net::Game::Server",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0xAF00",
-        "NET_D2GS_SERVER_SendPacketToClient"
+        "SendStartLogon",
+        "SendPacketToClient"
       ],
       "usedTypes": [
         "uint8_t"
@@ -974,7 +974,7 @@
       "dh": "2656b0cf"
     },
     {
-      "name": "QSERVER_CreateAndInit",
+      "name": "QServerCreateAndInit",
       "address": "0052b7a0",
       "lines": [
         {
@@ -984,7 +984,7 @@
       ],
       "namespace": "D2Net::Game::Server",
       "calledFunctions": [
-        "QSERVER_CreateAndInit",
+        "QServerCreateAndInit",
         "QSInit"
       ],
       "usedTypes": [
@@ -1004,7 +1004,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_CLIENT_CheckIfConnectionTypeIsSinglePlayer",
+      "name": "CheckIfConnectionTypeIsSinglePlayer",
       "address": "0052b7e0",
       "lines": [
         {
@@ -1014,12 +1014,12 @@
       ],
       "namespace": "D2Net::Game::Server",
       "calledFunctions": [
-        "NET_D2GS_CLIENT_CheckIfConnectionTypeIsSinglePlayer"
+        "CheckIfConnectionTypeIsSinglePlayer"
       ],
       "dh": "2d28e862"
     },
     {
-      "name": "Unreferenced_0052b800",
+      "name": "IsSinglePlayerUncapped",
       "address": "0052b800",
       "lines": [
         {
@@ -1029,12 +1029,12 @@
       ],
       "namespace": "D2Net::Game::Server",
       "calledFunctions": [
-        "Unreferenced_0052b800"
+        "IsSinglePlayerUncapped"
       ],
       "dh": "04ba4924"
     },
     {
-      "name": "NET_D2GS_CLIENT_SetD2GSConnectionType",
+      "name": "SetD2GSConnectionType",
       "address": "0052b810",
       "lines": [
         {
@@ -1044,7 +1044,7 @@
       ],
       "namespace": "D2Net::Game::Server",
       "calledFunctions": [
-        "NET_D2GS_CLIENT_SetD2GSConnectionType"
+        "SetD2GSConnectionType"
       ],
       "usedTypes": [
         "eD2GSConnectionType"
@@ -1064,7 +1064,7 @@
       "namespace": "D2Net::Game::Server"
     },
     {
-      "name": "NET_D2GS_CLIENT_GetIncomingPacketSizeFromTableAndVariableSize",
+      "name": "GetIncomingPacketSizeFromTableAndVariableSize",
       "address": "0052b920",
       "lines": [
         {
@@ -1074,7 +1074,7 @@
       ],
       "namespace": "D2Net::Game::Server",
       "calledFunctions": [
-        "NET_D2GS_CLIENT_GetIncomingPacketSizeFromTableAndVariableSize",
+        "GetIncomingPacketSizeFromTableAndVariableSize",
         "SStrLen"
       ],
       "usedTypes": [
@@ -1099,7 +1099,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_CLIENT_GetOutgoingPacketSizeFromTableAndVariableSize",
+      "name": "GetOutgoingPacketSizeFromTableAndVariableSize",
       "address": "0052bc20",
       "lines": [
         {
@@ -1109,7 +1109,7 @@
       ],
       "namespace": "D2Net::Game::Server",
       "calledFunctions": [
-        "NET_D2GS_CLIENT_GetOutgoingPacketSizeFromTableAndVariableSize",
+        "GetOutgoingPacketSizeFromTableAndVariableSize",
         "SStrLen"
       ],
       "usedTypes": [

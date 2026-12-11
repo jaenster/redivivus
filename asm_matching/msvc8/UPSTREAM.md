@@ -53,7 +53,7 @@ a function in the file of its Ghidra namespace, and so splits some of
 Blizzard's objects: a function the original passes arguments in registers of
 VC8's choosing was compiled in one object with every caller - only a static
 function of its callers' TU gets such a convention. The CACHE_ functions of
-the `Bnclient` namespace, CACHE_ComputeCRC32 (00518de0) the first, take their
+the `Bnclient` namespace, sCalcCRC32 (00518de0) the first, take their
 arguments in EAX, ECX, EDX and ESI from Bnclient/Cache and lie right ahead of
 its functions in the original, in the object CACHE.CPP made; the GfxInfo
 functions annotated `.\ENGINE\Gfx.cpp` lie among Gfx's. The rule: file a
@@ -176,7 +176,7 @@ from functions the tree inlines them into.
 **Return values the signatures dropped** (`fix_return.py`). A function the
 database types `void` whose original loads EAX with a constant before it
 returns (`mov eax, 1` ahead of the epilogue:
-NET_SID_CLIENT_Send_0x3D_CreateAccount2, 0051a740) returned that value; where
+SendCreateAccount2, 0051a740) returned that value; where
 it is one constant on every path the fixer restores it. A setter whose EAX holds the
 same argument at every return (AUTOMAP_SetFade) returns that parameter. Functions that return
 different values on different paths are left for the database: which `return`
@@ -202,7 +202,7 @@ one parameter, and the decompiler dropped the room computed for it (a bare
 GFX_LoadUnitModeCof (00470610) is the same: its callers load EDX with 0
 (STATES_ResetUnitGfxAndMode with 1), and the tree now passes it. Where
 callers set ECX or EDX right before calling a function that does not read
-them, the database is missing a parameter; CACHE_FreeMem (005193c0),
+them, the database is missing a parameter; FreeMem (005193c0),
 LoadStringTableFile (00525920), ITEM_CltRecalcAllEquippedItems
 (004c1bc0) and NET_D2GS_SERVER_Send_0x8F_HEARTBEAT_PING (0053e020) still
 lack theirs.
@@ -263,7 +263,7 @@ no member at all. A local typed by what the function reads of it, `uint8_t
 byFlags`, is loaded into AL and stored as a byte, where the original
 zero-extends the load and stores a dword: it was an int (DestroyHeap,
 00411f00; `fix_localtype.py`). A packet built on the stack can also come apart:
-NET_SID_CLIENT_Send_0x52_AuthAccountCreate (00522130) fills a salt, a
+SendAuthAccountCreate (00522130) fills a salt, a
 verifier and the user name and then sends `nUsernameLen + 0x41` bytes from
 the salt - one packet struct in the original, three arrays in the tree, which
 works only while a compiler happens to lay them out back to back. Char

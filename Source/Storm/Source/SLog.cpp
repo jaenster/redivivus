@@ -317,7 +317,7 @@ int32_t __stdcall SLogSetAbsIndent(uint32_t nHandle, int32_t nIndent) {
 }
 
 // Adds nDelta to the log's indent (D2SLogStrc.nIndent) and returns the previous indent; 0 if nHandle has no log.
-// Provenance: 1.14d asm 00420120 (LockLog, [ctx+0x14] += delta); caller BNET_LogIndent.
+// Provenance: 1.14d asm 00420120 (LockLog, [ctx+0x14] += delta); caller LogIndent.
 int32_t __stdcall SLogSetIndent(uint32_t nHandle, int32_t nDelta) {
     D2SLogStrc* pContext = LockLog(&nHandle, 0, nHandle);
     if (!pContext) {

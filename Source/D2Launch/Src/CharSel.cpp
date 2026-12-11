@@ -1834,7 +1834,7 @@ BOOL __stdcall CHARSEL_OnPressPumpRealmCharListLoad(D2ControlMsg * pControlMsg) 
           case 0:
             D2MCPClient::McpConnect::CopyCharListToGlobal(nullptr, 0);
             gnCharSelBNetLoadState = 3;
-            if (!D2MCPClient::McpConnect::NET_MCP_CLIENT_Send_0x19_CharList2()) {
+            if (!D2MCPClient::McpConnect::SendCharList2()) {
               CHARSEL_SetStatusMessage(D2MCPClient::McpConnect::GetD2GSJoinResult());
             }
             break;
@@ -1845,8 +1845,8 @@ BOOL __stdcall CHARSEL_OnPressPumpRealmCharListLoad(D2ControlMsg * pControlMsg) 
         break;
       case 3:
         CHARSEL_ShowWaitTimeout();
-        D2MCPClient::McpConnect::NET_MCP_CLIENT_ReadAndParsePacket();
-        szText = (char*)D2MCPClient::McpConnect::MCPCONNECT_GetCharListPacket();
+        D2MCPClient::McpConnect::ReadAndParsePacket();
+        szText = (char*)D2MCPClient::McpConnect::GetCharListPacket();
         if (szText) {
           gnCharSelBNetLoadState = 0;
           CHARSEL_ResetRealmLineColors();

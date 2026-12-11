@@ -99,7 +99,7 @@
       "namespace": "D2Game::GAME::Server::ServerCmd",
       "calledFunctions": [
         "thunk_NET_D2GS_SERVER_SendPacketToClient",
-        "NET_D2GS_SERVER_SendPacketToClient"
+        "SendPacketToClient"
       ],
       "usedTypes": [
         "int32_t"
@@ -129,7 +129,7 @@
       "calledFunctions": [
         "SERVERCMD_SendBufferToClient",
         "SStrCopy",
-        "NET_D2GS_SERVER_SendPacketToClient",
+        "SendPacketToClient",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -169,7 +169,7 @@
       "namespace": "D2Game::GAME::Server::ServerCmd",
       "calledFunctions": [
         "NET_D2GS_SERVER_Send_0xB0_ConnectionTerminated",
-        "NET_D2GS_SERVER_SendPacketToClient"
+        "SendPacketToClient"
       ],
       "usedTypes": [
         "int32_t",
@@ -195,7 +195,7 @@
       "namespace": "D2Game::GAME::Server::ServerCmd",
       "calledFunctions": [
         "SERVERCMD_SendSingleBytePacket",
-        "NET_D2GS_SERVER_SendPacketToClient"
+        "SendPacketToClient"
       ],
       "usedTypes": [
         "int32_t",
@@ -221,7 +221,7 @@
       "namespace": "D2Game::GAME::Server::ServerCmd",
       "calledFunctions": [
         "NET_D2GS_SERVER_Send_0xB4_ConnectionRefused",
-        "NET_D2GS_SERVER_SendPacketToClient"
+        "SendPacketToClient"
       ],
       "usedTypes": [
         "D2GSPacketSrv0xB",
