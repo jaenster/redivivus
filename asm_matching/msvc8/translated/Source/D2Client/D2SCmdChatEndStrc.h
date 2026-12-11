@@ -15,14 +15,12 @@
 #include "Source/D2Headers/d2_platform.h"
 
 // Data types
-#ifndef D2_DEFINED_D2GSPacketSrv0x28
-#define D2_DEFINED_D2GSPacketSrv0x28
-D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x28 {
+#ifndef D2_DEFINED_D2SCmdChatEndStrc
+#define D2_DEFINED_D2SCmdChatEndStrc
+D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SCmdChatEndStrc {
     /* 0x00 */ uint8_t nPacketId;
-    /* 0x01 */ uint8_t nUpdateType;
-    /* 0x02 */ int nUnitGUID;
-    /* 0x06 */ uint8_t nActionType;
-    /* 0x07 */ uint8_t szQuestBits[96];
+    /* 0x01 */ uint8_t nUnitType;
+    /* 0x02 */ uint32_t nUnitGUID;
 }; __pragma(pack(pop)) D2_PACKED_END
 
-#endif // D2_DEFINED_D2GSPacketSrv0x28
+#endif // D2_DEFINED_D2SCmdChatEndStrc

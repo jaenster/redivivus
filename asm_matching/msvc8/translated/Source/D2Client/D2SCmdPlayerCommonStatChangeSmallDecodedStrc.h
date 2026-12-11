@@ -15,13 +15,15 @@
 #include "Source/D2Headers/d2_platform.h"
 
 // Data types
-#ifndef D2_DEFINED_D2GSPacketSrv0x5D
-#define D2_DEFINED_D2GSPacketSrv0x5D
-struct D2GSPacketSrv0x5D {
-    /* 0x00 */ uint8_t nPacketId; // 0x5D
-    /* 0x01 */ uint8_t nQuestId;
-    /* 0x02 */ uint8_t nAlertFlags;
-    /* 0x03 */ uint8_t nFilterStatus;
-    /* 0x04 */ int16_t nExtra;
-};
-#endif // D2_DEFINED_D2GSPacketSrv0x5D
+#ifndef D2_DEFINED_D2SCmdPlayerCommonStatChangeSmallDecodedStrc
+#define D2_DEFINED_D2SCmdPlayerCommonStatChangeSmallDecodedStrc
+D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SCmdPlayerCommonStatChangeSmallDecodedStrc {
+    /* 0x00 */ uint8_t nPacketId;
+    /* 0x01 */ uint16_t nStamina;
+    /* 0x03 */ uint16_t nX;
+    /* 0x05 */ uint16_t nY;
+    /* 0x07 */ uint8_t dX;
+    /* 0x08 */ uint8_t dY;
+}; __pragma(pack(pop)) D2_PACKED_END
+
+#endif // D2_DEFINED_D2SCmdPlayerCommonStatChangeSmallDecodedStrc

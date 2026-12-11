@@ -970,7 +970,7 @@ symbol	address	uses	other_addresses
 ?gaWeatherLightTintData@?1??sGetLightingTint@Weather@Draw@D2Client@@YGXHPAE0@Z@4PAEA	006d6e41	1	
 ?gaWeatherLineOffsets@?1??DrawParticles@Weather@Draw@D2Client@@YGXXZ@4PAUD2WeatherLineOffsetStrc@@A	006d6e78	2	
 ?gaWildernessLevelSeedOffsets@@3PAHA	006f1258	2	
-?gaaCursorAutoOpenInventoryTypes@?1??HandleItemCursorAssign@UNIT@D2Client@@YIXPAUD2GSPacketSrv0x3F@@@Z@4PAIA	00727a40	2	
+?gaaCursorAutoOpenInventoryTypes@?1??HandleItemCursorAssign@UNIT@D2Client@@YIXPAUD2SCmdSetSpellIconStrc@@@Z@4PAIA	00727a40	2	
 ?gabHuffmanCodeLengths@SSComp@Source@Fog@@3PAEA	007076c0	7	
 ?gabHuffmanNextTable@SSComp@Source@Fog@@3PAEA	0075b6a0	6	
 ?gabSrpModulusN@?1??InitSRP@_net_sid@Bnclient@@YGXXZ@4PAEA	0073016c	1	
@@ -1276,7 +1276,7 @@ symbol	address	uses	other_addresses
 ?gnCurrentEaxEnvironmentId@?1??SetEaxEnvironment@Sound@GAME@D2Client@@YIXH@Z@4IA	0072ade4	2	
 ?gnCurrentEngineFlags@?1??RenderingToggleCurrentEngineFlags@D2GFX@D2gfx@@YGXXZ@4IA	007bb3a8	2	
 ?gnCurrentEngineIndex@Rendering@GAME@D2Client@@3IA	007bb38c	3	
-?gnCursorAutoOpenInventoryTypeCount@?1??HandleItemCursorAssign@UNIT@D2Client@@YIXPAUD2GSPacketSrv0x3F@@@Z@4IA	00727a48	4	
+?gnCursorAutoOpenInventoryTypeCount@?1??HandleItemCursorAssign@UNIT@D2Client@@YIXPAUD2SCmdSetSpellIconStrc@@@Z@4IA	00727a48	4	
 ?gnCursorClipHeight@?1??UIDrawCursorWithItem@Cursor@D2Client@@YGXXZ@4IA	007a6aa8	1	
 ?gnCursorDC6FrameNumber@D2GFX@D2Win@@3IA	007d55a0	2	
 ?gnCursorDrawPosX@?1??DrawCursorOOG@D2WinMain@Src@D2Win@@YGXXZ@4HA	007d5598	1	
@@ -2348,8 +2348,12 @@ __ehfuncinfo$?DumpLog@ErrorManager@Src@Fog@@YIHPAUD2CrashReportStrc@@PAX@Z	00700
 __ehfuncinfo$?GetIgnorelist@Ignorelist@Chat@D2Common@@YGPAVIgnoreList@@XZ	007013e4	1	
 __ehfuncinfo$?InitIgnorelist@Ignorelist@Chat@D2Common@@YGXXZ	007013b8	1	
 __ehfuncinfo$?LogWriterThreadProc@LogManager@Src@Fog@@YGKPAX@Z	00700c74	1	
+__ehfuncinfo$?New2@?$TSHashTable@UMappingEntryNode@@VHASHKEY_STRI@@@@QAEPAUMappingEntryNode@@PADII@Z	00701348	1	
+__ehfuncinfo$?New2@?$TSHashTable@UStringEntryNode@@VHASHKEY_STRI@@@@QAEPAUStringEntryNode@@PADII@Z	0070131c	1	
 __ehfuncinfo$?NewNode@?$LogList@ULogMessage@LogManager@Src@Fog@@@LogManager@Src@Fog@@QAEPAULogMessage@234@HHI@Z	00700c48	1	
 __ehfuncinfo$?OpenMessageLogDialog@Text@UI@D2Client@@YGXXZ	00700ec8	1	
+__ehfuncinfo$?Ptr2@?$TSHashTable@UMappingEntryNode@@VHASHKEY_STRI@@@@QAEPAUMappingEntryNode@@PAD@Z	00701218	1	
+__ehfuncinfo$?Ptr2@?$TSHashTable@UStringEntryNode@@VHASHKEY_STRI@@@@QAEPAUStringEntryNode@@PAD@Z	00701244	1	
 __ehfuncinfo$?QSrvCloseRemoteConnection@Src@Fog@@YIXPAUD2QServerStrc@@HPADH@Z	007021e4	1	
 __ehfuncinfo$?SBigNew@SBig@Source@Storm@@YGXPAPAUBigData@@@Z	00700df0	1	
 __ehfuncinfo$?ShowGoldTransactionDialog@ui@UI@D2Client@@YIXH@Z	00700e9c	1	

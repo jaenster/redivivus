@@ -15,18 +15,14 @@
 #include "Source/D2Headers/d2_platform.h"
 
 // Data types
-#ifndef D2_DEFINED_D2GSPacketSrv0x2A
-#define D2_DEFINED_D2GSPacketSrv0x2A
-D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x2A {
+#ifndef D2_DEFINED_D2SCmdNewActStrc
+#define D2_DEFINED_D2SCmdNewActStrc
+D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SCmdNewActStrc {
     /* 0x00 */ uint8_t nPacketId;
-    /* 0x01 */ uint8_t nTradeType;
-    /* 0x02 */ uint8_t nResult;
-    /* 0x03 */ uint8_t field_0x3;
-    /* 0x04 */ uint8_t field_0x4;
-    /* 0x05 */ uint8_t field_0x5;
-    /* 0x06 */ uint8_t field_0x6;
-    /* 0x07 */ int nUnitGUID;
-    /* 0x0B */ int nGold;
+    /* 0x01 */ uint8_t nAct;
+    /* 0x02 */ int nMapSeed;
+    /* 0x06 */ short nArea;
+    /* 0x08 */ int nAutomap;
 }; __pragma(pack(pop)) D2_PACKED_END
 
-#endif // D2_DEFINED_D2GSPacketSrv0x2A
+#endif // D2_DEFINED_D2SCmdNewActStrc

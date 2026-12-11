@@ -22,50 +22,50 @@ typedef int32_t (__fastcall *pfnTextMessageCompare)(uint16_t * pnCodeA, uint16_t
 #endif
 
 // Data types
-#ifndef D2_DEFINED_D2GSPacketSrv0x27_EntryStrc
-#define D2_DEFINED_D2GSPacketSrv0x27_EntryStrc
-struct D2GSPacketSrv0x27_EntryStrc {
+#ifndef D2_DEFINED_D2SCmdPresetTalkMessageStrc
+#define D2_DEFINED_D2SCmdPresetTalkMessageStrc
+struct D2SCmdPresetTalkMessageStrc {
     /* 0x00 */ short nMessage;
     /* 0x02 */ uint8_t field_0x2;
     /* 0x03 */ uint8_t field_0x3;
     /* 0x04 */ int nType;
-    /* 0x08 */ struct D2GSPacketSrv0x27_EntryStrc * pPrev;
+    /* 0x08 */ struct D2SCmdPresetTalkMessageStrc * pPrev;
 };
 
-#endif // D2_DEFINED_D2GSPacketSrv0x27_EntryStrc
-#ifndef D2_DEFINED_D2GSPacketSrv0x27_TextStrc
-#define D2_DEFINED_D2GSPacketSrv0x27_TextStrc
-struct D2GSPacketSrv0x27_TextStrc {
+#endif // D2_DEFINED_D2SCmdPresetTalkMessageStrc
+#ifndef D2_DEFINED_D2SCmdPresetTalkMessageListStrc
+#define D2_DEFINED_D2SCmdPresetTalkMessageListStrc
+struct D2SCmdPresetTalkMessageListStrc {
     /* 0x00 */ struct D2PoolManagerStrc * pMemory;
     /* 0x04 */ uint16_t nCount;
     /* 0x06 */ uint8_t field_0x6;
     /* 0x07 */ uint8_t field_0x7;
-    /* 0x08 */ struct D2GSPacketSrv0x27_EntryStrc * pMessage;
+    /* 0x08 */ struct D2SCmdPresetTalkMessageStrc * pMessage;
 };
 
-#endif // D2_DEFINED_D2GSPacketSrv0x27_TextStrc
+#endif // D2_DEFINED_D2SCmdPresetTalkMessageListStrc
 namespace D2Common { namespace Text {
 
 // Function declarations
 // @sourcefile .\Text\Text.cpp
-struct D2GSPacketSrv0x27_TextStrc * __stdcall AllocTxtMessageForPacket0x27(struct D2PoolManagerStrc * pMemory);
+struct D2SCmdPresetTalkMessageListStrc * __stdcall AllocTxtMessageForPacket0x27(struct D2PoolManagerStrc * pMemory);
 // @sourcefile .\Text\Text.cpp
-void __stdcall FreeTxtMessageForPacket0x27(struct D2GSPacketSrv0x27_TextStrc * pGSPacketSrv0x27_Text);
+void __stdcall FreeTxtMessageForPacket0x27(struct D2SCmdPresetTalkMessageListStrc * pGSPacketSrv0x27_Text);
 // @sourcefile .\Text\Text.cpp
-void __stdcall AddNewGossipText(struct D2GSPacketSrv0x27_TextStrc * pGossipText, int32_t nStringIndex, int32_t bMenu);
-int32_t __stdcall CountMessagesOfType2(struct D2GSPacketSrv0x27_TextStrc * pMsgList);
-uint16_t __stdcall GetMessageByIndex(struct D2GSPacketSrv0x27_TextStrc * pMsgList, int32_t nTargetIndex);
-uint16_t __stdcall OverheadGetMessageType0(struct D2GSPacketSrv0x27_TextStrc * pGSPacketSrv0x27_Text, int32_t nIndex);
-uint16_t __stdcall OverheadGetMessageType1(struct D2GSPacketSrv0x27_TextStrc * pGSPacketSrv0x27_Text, int32_t nTargetIndex);
-void __stdcall BuildPacket0x27Messages(struct D2GSPacketSrv0x27_TextStrc * pTxtMsg, uint8_t * pOutMessageData);
+void __stdcall AddNewGossipText(struct D2SCmdPresetTalkMessageListStrc * pGossipText, int32_t nStringIndex, int32_t bMenu);
+int32_t __stdcall CountMessagesOfType2(struct D2SCmdPresetTalkMessageListStrc * pMsgList);
+uint16_t __stdcall GetMessageByIndex(struct D2SCmdPresetTalkMessageListStrc * pMsgList, int32_t nTargetIndex);
+uint16_t __stdcall OverheadGetMessageType0(struct D2SCmdPresetTalkMessageListStrc * pGSPacketSrv0x27_Text, int32_t nIndex);
+uint16_t __stdcall OverheadGetMessageType1(struct D2SCmdPresetTalkMessageListStrc * pGSPacketSrv0x27_Text, int32_t nTargetIndex);
+void __stdcall BuildPacket0x27Messages(struct D2SCmdPresetTalkMessageListStrc * pTxtMsg, uint8_t * pOutMessageData);
 // @sourcefile .\Text\Text.cpp
-void __stdcall StoreMessages(struct D2GSPacketSrv0x27_TextStrc * pGSPacketSrv0x27_Text, uint8_t * pPacketData);
+void __stdcall StoreMessages(struct D2SCmdPresetTalkMessageListStrc * pGSPacketSrv0x27_Text, uint8_t * pPacketData);
 // @sourcefile .\Text\Text.cpp
-void __stdcall SortMessageList(struct D2GSPacketSrv0x27_TextStrc * pGSPacketSrv0x27_Text);
+void __stdcall SortMessageList(struct D2SCmdPresetTalkMessageListStrc * pGSPacketSrv0x27_Text);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Common)
 // @sourcefile .\Text\Text.cpp
-void __stdcall RemoveMessageById(struct D2GSPacketSrv0x27_TextStrc * ppPoolManager, int16_t nMessageId);
+void __stdcall RemoveMessageById(struct D2SCmdPresetTalkMessageListStrc * ppPoolManager, int16_t nMessageId);
 int32_t __fastcall CompareMessagesByCode(uint16_t * pnCodeA, uint16_t * pnCodeB);
 void __fastcall SortMessages(uint16_t nCount, int, uint16_t * pEntries, pfnTextMessageCompare pfnCompare);
 #endif // D2_MODULE_D2Common

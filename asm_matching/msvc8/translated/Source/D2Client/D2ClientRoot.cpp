@@ -988,7 +988,7 @@ void __stdcall ShopFreeAssets() {
     UI::ui::CloseTradeWindow(0);
 }
 
-void __fastcall SCmdQuestSpecial(D2GSPacketSrv0x50 * pPacket) {
+void __fastcall SCmdQuestSpecial(D2SCmdQuestDataStrc * pPacket) {
     switch (pPacket->nMessageType) {
       case 0x24:
         UI::QuestLog::SetZooSpawnFlag((uint32_t)pPacket->aPayload[0]);

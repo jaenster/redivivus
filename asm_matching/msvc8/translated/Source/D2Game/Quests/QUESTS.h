@@ -17,8 +17,8 @@
 // Forward declarations
 struct D2BitBufferStrc;
 struct D2ClientStrc;
-struct D2GSPacketSrv0x27_TextStrc;
-struct D2GSPacketSrv0x91;
+struct D2SCmdPresetTalkMessageListStrc;
+struct D2SCmdWelcomeBackStrc;
 struct D2InventoryStrc;
 struct D2MapAIStrc;
 struct D2ObjectInitFnArg;
@@ -55,16 +55,16 @@ typedef BOOL (__fastcall *fpExecuteOnUnitFunction)(::SGAMEDATA * pGame, struct D
 typedef void (__fastcall *QUESTCALLBACKFN)(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);
 
 #endif // D2_DEFINED_QUESTCALLBACKFN
-#ifndef D2_DEFINED_D2GSPacketClt0x89
-#define D2_DEFINED_D2GSPacketClt0x89
-struct D2GSPacketClt0x89 {
+#ifndef D2_DEFINED_D2SCmdQuestEventTriggerStrc
+#define D2_DEFINED_D2SCmdQuestEventTriggerStrc
+struct D2SCmdQuestEventTriggerStrc {
     operator uint16_t() const { return *reinterpret_cast<const uint16_t*>(this); }
 
     /* 0x00 */ uint8_t nPacketId;
     /* 0x01 */ uint8_t nEventType;
 };
 
-#endif // D2_DEFINED_D2GSPacketClt0x89
+#endif // D2_DEFINED_D2SCmdQuestEventTriggerStrc
 #ifndef D2_DEFINED_D2NPCMessageStrc
 #define D2_DEFINED_D2NPCMessageStrc
 struct D2NPCMessageStrc {
@@ -78,7 +78,7 @@ struct D2NPCMessageStrc {
 #ifndef D2_DEFINED_D2QuestArgStrcUnion1
 #define D2_DEFINED_D2QuestArgStrcUnion1
 struct D2QuestArgStrcUnion1 {
-    /* 0x00 */ struct D2GSPacketSrv0x27_TextStrc * pTextControl;
+    /* 0x00 */ struct D2SCmdPresetTalkMessageListStrc * pTextControl;
     /* 0x04 */ int nIndex;
 };
 
@@ -143,7 +143,7 @@ struct D2UnitQuestDataListStrc {
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
 union D2QuestJoinFrameSlotUnion {
     /* 0x00 */ struct SGAMEDATA * pGameSaved; // pGame kept across the join handlers
-    /* 0x00 */ D2GSPacketClt0x89 sPacket0x89; // the 0x89 packet built in the same slot at the end
+    /* 0x00 */ D2SCmdQuestEventTriggerStrc sPacket0x89; // the 0x89 packet built in the same slot at the end
 };
 
 #endif // D2_MODULE_D2Game
@@ -191,7 +191,7 @@ struct D2QuestDataStrc * __fastcall GetQuestDataByQuestNoInternal(::SGAMEDATA * 
 int * __fastcall Unknown1(intptr_t param_1, int param_2);
 // Looks up quest data by internal quest ID and attaches it to a unit. For QUESTINT_TheSearchForCain attaches to the cage object (classId 0x3d) and calls SetRescueTrigger; for QUESTINT_RadamentsLair attaches to Radament (0xe5); for QUESTINT_TheSummoner runs Q14 join noop on the Summoner (0xfa). Falls through to sAttachToUnit for all others.
 BOOL __fastcall AttachToUnitByQuestId(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, eD2QuestsInternal nQuestNoInternal);
-void __fastcall AddGossipMessageOnMonster(struct D2QuestDataStrc * pQuestData, struct D2GSPacketSrv0x27_TextStrc * sTextMessage, int32_t nMonStatsId, int32_t nMessageIndexMaybe);
+void __fastcall AddGossipMessageOnMonster(struct D2QuestDataStrc * pQuestData, struct D2SCmdPresetTalkMessageListStrc * sTextMessage, int32_t nMonStatsId, int32_t nMessageIndexMaybe);
 // @sourcefile .\QUESTS\QUESTS.CPP
 void __fastcall FreeQuestControl(::SGAMEDATA * pGame);
 struct D2SeedStrc * __fastcall GetQuestControlSeed(::SGAMEDATA * pGame);
@@ -202,7 +202,7 @@ void __fastcall OnPlayerEnteredArea(::SGAMEDATA * pGame, int32_t ePreviousLevelI
 void __fastcall OnPlayerDisconnect(::SGAMEDATA * pGame, struct D2UnitStrc * pPlayer);
 void __fastcall OnUnitInteraction(::SGAMEDATA * pGame, struct D2UnitStrc * pPlayer, struct D2UnitStrc * pUnit);
 // NOTE: Register param types inferred (medium confidence): pClient (ECX): D2ClientStrc *, pUnitStrc (EDX): D2UnitStrc *
-void __fastcall OnNpcInteraction(struct D2ClientStrc * pClient, struct D2UnitStrc * pUnitStrc, struct D2UnitStrc * pUnit, struct D2GSPacketSrv0x27_TextStrc * pGSPacketSrv0x27_Text);
+void __fastcall OnNpcInteraction(struct D2ClientStrc * pClient, struct D2UnitStrc * pUnitStrc, struct D2UnitStrc * pUnit, struct D2SCmdPresetTalkMessageListStrc * pGSPacketSrv0x27_Text);
 // Takes THREE arguments and the entire 0x1c-byte frame (SUB ESP,0x1c) is ONE D2QuestArgStrc, which is also 28 bytes. The body fills it and hands it to sDispatchBroadcast in EDI:
 //   MOV [EBP-0x1c],ECX  -> questArg.pGame   (ECX)
 //   MOV [EBP-0x18],2    -> questArg.nEvent  (constant 2)

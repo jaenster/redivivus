@@ -1,6 +1,6 @@
 #include "Source/D2Game/Quests/QUESTS.h"
-#include "Source/D2Client/D2GSPacketSrv0x27.h"
-#include "Source/D2Client/D2GSPacketSrv0x91.h"
+#include "Source/D2Client/D2SCmdPresetTalkStrc.h"
+#include "Source/D2Client/D2SCmdWelcomeBackStrc.h"
 #include "Source/D2Client/Game/SCmd.h"
 #include "Source/D2Game/Ai/AiGeneral.h"
 #include "Source/D2Game/Game/Clients.h"

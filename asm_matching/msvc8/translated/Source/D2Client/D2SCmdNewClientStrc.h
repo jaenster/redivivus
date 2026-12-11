@@ -15,17 +15,20 @@
 #include "Source/D2Headers/d2_platform.h"
 
 // Data types
-#ifndef D2_DEFINED_D2GSPacket0x95Decoded
-#define D2_DEFINED_D2GSPacket0x95Decoded
-D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacket0x95Decoded {
+#ifndef D2_DEFINED_D2SCmdNewClientStrc
+#define D2_DEFINED_D2SCmdNewClientStrc
+D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SCmdNewClientStrc {
     /* 0x00 */ uint8_t nPacketId;
-    /* 0x01 */ uint16_t nHP;
-    /* 0x03 */ uint16_t nMP;
-    /* 0x05 */ uint16_t nStamina;
-    /* 0x07 */ uint16_t nX;
-    /* 0x09 */ uint16_t nY;
-    /* 0x0B */ uint8_t dX;
-    /* 0x0C */ uint8_t dY;
+    /* 0x01 */ short nPacketLength;
+    /* 0x03 */ int nPlayerGUID;
+    /* 0x07 */ uint8_t nCharType;
+    /* 0x08 */ char szPlayerName[16];
+    /* 0x18 */ short nPlayerLevel;
+    /* 0x1A */ uint16_t nPartyId;
+    /* 0x1C */ short nUnused;
+    /* 0x1E */ short bInParty;
+    /* 0x20 */ short nGuildFlags;
+    /* 0x22 */ char szGuildTag[256]; // 0x22..0x121 is ONE 0x100-byte buffer holding TWO null-terminated strings: the guild tag, then the guild name at 0x23 + strlen(tag) + 1. 0053ca55 hands SendPacket_Helper the buffer at EBP-0x128 and 0053ca4e writes the length two bytes in, so the packet is 0x122 bytes.
 }; __pragma(pack(pop)) D2_PACKED_END
 
-#endif // D2_DEFINED_D2GSPacket0x95Decoded
+#endif // D2_DEFINED_D2SCmdNewClientStrc

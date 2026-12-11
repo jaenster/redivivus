@@ -27,9 +27,9 @@ struct D2UnitStrc;
 struct SGAMEDATA;
 
 // Data types
-#ifndef D2_DEFINED_D2GSPacketSrv0x5D
-#define D2_DEFINED_D2GSPacketSrv0x5D
-struct D2GSPacketSrv0x5D {
+#ifndef D2_DEFINED_D2SCmdQuestAlertStrc
+#define D2_DEFINED_D2SCmdQuestAlertStrc
+struct D2SCmdQuestAlertStrc {
     /* 0x00 */ uint8_t nPacketId; // 0x5D
     /* 0x01 */ uint8_t nQuestId;
     /* 0x02 */ uint8_t nAlertFlags;
@@ -37,7 +37,7 @@ struct D2GSPacketSrv0x5D {
     /* 0x04 */ int16_t nExtra;
 };
 
-#endif // D2_DEFINED_D2GSPacketSrv0x5D
+#endif // D2_DEFINED_D2SCmdQuestAlertStrc
 namespace D2Game { namespace Quests { namespace QUESTS { namespace A4Q2 {
 
 // Function declarations

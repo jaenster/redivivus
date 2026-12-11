@@ -184,7 +184,7 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
         D2Common::QuestRecord::UnsetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_RewardAwaits);
         D2Common::QuestRecord::UnsetQuestStepStates(pBitBuffer, pQuestData->nQuestIdReal);
         AddPlayerToList(&pQuestData->sQuestGUID, !pQuestArgs->pPlayer ? -1 : UnitGetId(pQuestArgs->pPlayer));
-        D2GSPacketSrv0x5D sPacket;
+        D2SCmdQuestAlertStrc sPacket;
         memset(&sPacket, 0, sizeof(sPacket));
         sPacket.nPacketId = ']';
         sPacket.nQuestId = ' ';

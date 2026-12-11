@@ -1,4 +1,4 @@
-libcmt.lib + libcpmt.lib functions (sp1): 8540, of which our image links 0 (no linker map: /Users/jaenster/code/re/diablo2/oracle/lanes/r24/wt-names/asm_matching/msvc8/build-exe/d2recon-vc8.map)
+libcmt.lib + libcpmt.lib functions (sp1): 8540, of which our image links 0 (no linker map: /Users/jaenster/code/re/diablo2/oracle/lanes/r24/wt-packets/asm_matching/msvc8/build-exe/d2recon-vc8.map)
 original functions the funcmap leaves unpaired: 875 (146094 bytes)
 paired with a library function: 632 (127333 bytes), of which our image links 0
   lib-exact     512

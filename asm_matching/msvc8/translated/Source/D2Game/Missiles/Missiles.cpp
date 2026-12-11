@@ -2,7 +2,7 @@
 
 #include "Source/D2Game/Missiles/Missiles.h"
 #include "Source/D2Game/Monster/Monsters.h"
-#include "Source/D2Client/D2GSPacketSrv0x73.h"
+#include "Source/D2Client/D2SCmdCreateMissileStrc.h"
 #include "Source/D2Client/Game/Game/SGAMEDATA.h"
 #include "Source/D2Client/Unit/Missile.h"
 #include "Source/D2Common/D2Common.h"
@@ -344,7 +344,7 @@ void __fastcall SendMissilePacket(D2ClientStrc * pClient, ::SGAMEDATA * pGame, D
       return;
     }
 
-    D2GSPacketSrv0x73 sPacket;
+    D2SCmdCreateMissileStrc sPacket;
     memset(&sPacket, 0, sizeof(sPacket));
     sPacket.nPacketId = 0x73;
     sPacket.nMissileClassId = D2Common::Units::Missile::GetClassId(pUnit);

@@ -15,16 +15,12 @@
 #include "Source/D2Headers/d2_platform.h"
 
 // Data types
-#ifndef D2_DEFINED_D2GSPacketSrv0x48
-#define D2_DEFINED_D2GSPacketSrv0x48
-D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x48 {
+#ifndef D2_DEFINED_D2SCmdWelcomeBackStrc
+#define D2_DEFINED_D2SCmdWelcomeBackStrc
+struct D2SCmdWelcomeBackStrc {
     /* 0x00 */ uint8_t nPacketId;
-    /* 0x01 */ uint8_t eUnitType;
-    /* 0x02 */ uint8_t byActionByte; // Action byte set by sender (byActionByte param in Send_0x48)
-    /* 0x03 */ uint32_t nUnitGUID;
-    /* 0x07 */ uint8_t byPad0; // Zeroed padding byte
-    /* 0x08 */ uint16_t wPad1; // Zeroed padding word
-    /* 0x0A */ uint8_t byPad2; // Zeroed padding byte
-}; __pragma(pack(pop)) D2_PACKED_END
+    /* 0x01 */ uint8_t nAct;
+    /* 0x02 */ uint16_t nNpcID[12];
+};
 
-#endif // D2_DEFINED_D2GSPacketSrv0x48
+#endif // D2_DEFINED_D2SCmdWelcomeBackStrc

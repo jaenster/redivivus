@@ -18,15 +18,15 @@
 // Forward declarations
 struct D2BitBufferStrc;
 struct D2ClientStrc;
-struct D2GSPacketClt0x89;
-struct D2GSPacketSrv0x26;
-struct D2GSPacketSrv0x27;
-struct D2GSPacketSrv0x4E;
-struct D2GSPacketSrv0x50;
-struct D2GSPacketSrv0x5D;
-struct D2GSPacketSrv0x73;
-struct D2GSPacketSrv0x91;
-struct D2Packet0x5aEventStructure;
+struct D2SCmdQuestEventTriggerStrc;
+struct D2SCmdChatStartStrc;
+struct D2SCmdPresetTalkStrc;
+struct D2SCmdAddToMercenaryListStrc;
+struct D2SCmdQuestDataStrc;
+struct D2SCmdQuestAlertStrc;
+struct D2SCmdCreateMissileStrc;
+struct D2SCmdWelcomeBackStrc;
+struct D2SCmdSystemMsgStrc;
 struct D2PartyDataStrc;
 struct D2UnitStrc;
 struct SGAMEDATA;
@@ -36,7 +36,7 @@ typedef uint32_t eD2UnitType;
 
 // Data types
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x07 {
+D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SCmdNewRoomStrc {
     /* 0x00 */ uint8_t nPacketId;
     /* 0x01 */ uint16_t nTileX;
     /* 0x03 */ uint16_t nTileY;
@@ -45,7 +45,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x07 {
 
 #endif // D2_MODULE_D2Game
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x08 {
+D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SCmdRemoveRoomStrc {
     /* 0x00 */ uint8_t nPacketId;
     /* 0x01 */ uint16_t nTileX;
     /* 0x03 */ uint16_t nTileY;
@@ -54,23 +54,23 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x08 {
 
 #endif // D2_MODULE_D2Game
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x1C {
+D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SCmdStatChangeControlExpDwordStrc {
     /* 0x00 */ uint8_t nPacketId;
     /* 0x01 */ uint32_t dwExpDelta;
 }; __pragma(pack(pop)) D2_PACKED_END
 
 #endif // D2_MODULE_D2Game
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x1F {
+D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SCmdStatChangeControlDwordStrc {
     /* 0x00 */ uint8_t nPacketId;
     /* 0x01 */ uint8_t nStatId;
     /* 0x02 */ uint32_t dwValue;
 }; __pragma(pack(pop)) D2_PACKED_END
 
 #endif // D2_MODULE_D2Game
-#ifndef D2_DEFINED_D2GSPacketSrv0x22_0x23
-#define D2_DEFINED_D2GSPacketSrv0x22_0x23
-D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x22_0x23 {
+#ifndef D2_DEFINED_D2SCmdSetSkillItemRefsStrc
+#define D2_DEFINED_D2SCmdSetSkillItemRefsStrc
+D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SCmdSetSkillItemRefsStrc {
     /* 0x00 */ uint8_t packetId;
     /* 0x01 */ uint8_t unitType;
     /* 0x02 */ uint8_t bRemove;
@@ -81,14 +81,14 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x22_0x23 {
     /* 0x0B */ uint8_t bBody;
 }; __pragma(pack(pop)) D2_PACKED_END
 
-#endif // D2_DEFINED_D2GSPacketSrv0x22_0x23
-#ifndef D2_DEFINED_D2GSPacketSrv0x2C
-#define D2_DEFINED_D2GSPacketSrv0x2C
-D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x2C {
-    D2GSPacketSrv0x2C() {}
-    D2GSPacketSrv0x2C(uint64_t v) { *reinterpret_cast<uint64_t*>(this) = v; }
+#endif // D2_DEFINED_D2SCmdSetSkillItemRefsStrc
+#ifndef D2_DEFINED_D2SCmdPlaySoundStrc
+#define D2_DEFINED_D2SCmdPlaySoundStrc
+D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SCmdPlaySoundStrc {
+    D2SCmdPlaySoundStrc() {}
+    D2SCmdPlaySoundStrc(uint64_t v) { *reinterpret_cast<uint64_t*>(this) = v; }
     operator uint64_t() const { return *reinterpret_cast<const uint64_t*>(this); }
-    D2GSPacketSrv0x2C(uint8_t a0, uint8_t a1, int32_t a2, uint16_t a3) : nPacketId(a0), nUnitType(a1), nUnitGUID(a2), nSoundId(a3) {}
+    D2SCmdPlaySoundStrc(uint8_t a0, uint8_t a1, int32_t a2, uint16_t a3) : nPacketId(a0), nUnitType(a1), nUnitGUID(a2), nSoundId(a3) {}
 
     /* 0x00 */ uint8_t nPacketId; // 0x2C
     /* 0x01 */ uint8_t nUnitType; // [pUnit]
@@ -96,10 +96,10 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x2C {
     /* 0x06 */ uint16_t nSoundId; // word [pUnit+0x6e]
 }; __pragma(pack(pop)) D2_PACKED_END
 
-#endif // D2_DEFINED_D2GSPacketSrv0x2C
-#ifndef D2_DEFINED_D2GSPacketSrv0x4C
-#define D2_DEFINED_D2GSPacketSrv0x4C
-D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x4C {
+#endif // D2_DEFINED_D2SCmdPlaySoundStrc
+#ifndef D2_DEFINED_D2SCmdSkillIDStrc
+#define D2_DEFINED_D2SCmdSkillIDStrc
+D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SCmdSkillIDStrc {
     /* 0x00 */ uint8_t nPacketId;
     /* 0x01 */ uint8_t nUnitType;
     /* 0x02 */ uint32_t dwUnitGUID;
@@ -110,10 +110,10 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x4C {
     /* 0x0E */ uint16_t wUnused;
 }; __pragma(pack(pop)) D2_PACKED_END
 
-#endif // D2_DEFINED_D2GSPacketSrv0x4C
-#ifndef D2_DEFINED_D2GSPacketSrv0x4D
-#define D2_DEFINED_D2GSPacketSrv0x4D
-D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x4D {
+#endif // D2_DEFINED_D2SCmdSkillIDStrc
+#ifndef D2_DEFINED_D2SCmdSkillXYStrc
+#define D2_DEFINED_D2SCmdSkillXYStrc
+D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SCmdSkillXYStrc {
     /* 0x00 */ uint8_t nPacketId;
     /* 0x01 */ uint8_t nUnitType;
     /* 0x02 */ uint32_t dwUnitGUID;
@@ -124,19 +124,19 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x4D {
     /* 0x0F */ uint16_t wUnused;
 }; __pragma(pack(pop)) D2_PACKED_END
 
-#endif // D2_DEFINED_D2GSPacketSrv0x4D
-#ifndef D2_DEFINED_D2GSPacketSrv0x53
-#define D2_DEFINED_D2GSPacketSrv0x53
-D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x53 {
+#endif // D2_DEFINED_D2SCmdSkillXYStrc
+#ifndef D2_DEFINED_D2SCmdActTimeOfDayStrc
+#define D2_DEFINED_D2SCmdActTimeOfDayStrc
+D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SCmdActTimeOfDayStrc {
     /* 0x00 */ uint8_t nHeader; // 0x53
     /* 0x01 */ int32_t nCycleIndex; // day/night time index, 0-5
     /* 0x05 */ int32_t nTicks; // ticks into the current cycle
     /* 0x09 */ uint8_t bEclipse; // eclipse flag
 }; __pragma(pack(pop)) D2_PACKED_END
 
-#endif // D2_DEFINED_D2GSPacketSrv0x53
+#endif // D2_DEFINED_D2SCmdActTimeOfDayStrc
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x58 {
+D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SCmdItemAcceptStrc {
     /* 0x00 */ uint8_t nPacketId; // 0x58
     /* 0x01 */ uint32_t nUnitGUID;
     /* 0x05 */ uint8_t nUIType;
@@ -145,14 +145,14 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x58 {
 
 #endif // D2_MODULE_D2Game
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-struct D2GSPacketSrv0x5E {
+struct D2SCmdQuestPicksStrc {
     /* 0x00 */ uint8_t nPacketId;
     /* 0x01 */ uint8_t nAvailableQuest[37];
 };
 
 #endif // D2_MODULE_D2Game
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x60 {
+D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SCmdSetWarpDestStrc {
     /* 0x00 */ uint8_t nPacketId;
     /* 0x01 */ uint8_t nPortalFlags;
     /* 0x02 */ uint8_t nParam2;
@@ -161,11 +161,11 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x60 {
 
 #endif // D2_MODULE_D2Game
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-struct D2GSPacketSrv0x61 {
-    D2GSPacketSrv0x61() {}
-    D2GSPacketSrv0x61(uint16_t v) { *reinterpret_cast<uint16_t*>(this) = v; }
+struct D2SCmdVideoPlayStrc {
+    D2SCmdVideoPlayStrc() {}
+    D2SCmdVideoPlayStrc(uint16_t v) { *reinterpret_cast<uint16_t*>(this) = v; }
     operator uint16_t() const { return *reinterpret_cast<const uint16_t*>(this); }
-    D2GSPacketSrv0x61(uint8_t a0, uint8_t a1) : nId(a0), nAct(a1) {}
+    D2SCmdVideoPlayStrc(uint8_t a0, uint8_t a1) : nId(a0), nAct(a1) {}
 
     /* 0x00 */ uint8_t nId;
     /* 0x01 */ uint8_t nAct;
@@ -173,16 +173,16 @@ struct D2GSPacketSrv0x61 {
 
 #endif // D2_MODULE_D2Game
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x63 {
+D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SCmdWaypointListStrc {
     /* 0x00 */ uint8_t nPacketId; // 0x63
     /* 0x01 */ int32_t nUnitGUID;
     /* 0x05 */ D2WaypointStrc sWaypoints;
 }; __pragma(pack(pop)) D2_PACKED_END
 
 #endif // D2_MODULE_D2Game
-#ifndef D2_DEFINED_D2GSPacketSrv0x67
-#define D2_DEFINED_D2GSPacketSrv0x67
-D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x67 {
+#ifndef D2_DEFINED_D2SCmdUnitChangeMonsterXYPathStrc
+#define D2_DEFINED_D2SCmdUnitChangeMonsterXYPathStrc
+D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SCmdUnitChangeMonsterXYPathStrc {
     /* 0x00 */ uint8_t nPacketId;
     /* 0x01 */ uint32_t dwMonsterGUID;
     /* 0x05 */ uint8_t nMoveType;
@@ -195,10 +195,10 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x67 {
     /* 0x0F */ uint8_t nParam4;
 }; __pragma(pack(pop)) D2_PACKED_END
 
-#endif // D2_DEFINED_D2GSPacketSrv0x67
-#ifndef D2_DEFINED_D2GSPacketSrv0x68
-#define D2_DEFINED_D2GSPacketSrv0x68
-D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x68 {
+#endif // D2_DEFINED_D2SCmdUnitChangeMonsterXYPathStrc
+#ifndef D2_DEFINED_D2SCmdUnitChangeMonsterIDPathStrc
+#define D2_DEFINED_D2SCmdUnitChangeMonsterIDPathStrc
+D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SCmdUnitChangeMonsterIDPathStrc {
     /* 0x00 */ uint8_t nPacketId;
     /* 0x01 */ uint32_t dwMonsterGUID;
     /* 0x05 */ uint8_t nMode;
@@ -213,9 +213,9 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x68 {
     /* 0x14 */ uint8_t nParam3;
 }; __pragma(pack(pop)) D2_PACKED_END
 
-#endif // D2_DEFINED_D2GSPacketSrv0x68
+#endif // D2_DEFINED_D2SCmdUnitChangeMonsterIDPathStrc
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x6A {
+D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SCmdUnitChangeMonsterIDNoPathStrc {
     /* 0x00 */ uint8_t nPacketId;
     /* 0x01 */ uint32_t dwMonsterGUID;
     /* 0x05 */ uint8_t nExtraData;
@@ -226,7 +226,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x6A {
 
 #endif // D2_MODULE_D2Game
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x75 {
+D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SCmdUpdateRosterStrc {
     /* 0x00 */ uint8_t nPacketId;
     /* 0x01 */ uint32_t dwUnitGUID;
     /* 0x05 */ uint16_t nPartyId;
@@ -237,16 +237,16 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x75 {
 
 #endif // D2_MODULE_D2Game
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x78 {
+D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SCmdTradeNameStrc {
     /* 0x00 */ uint8_t nPacketId; // 0x78
     /* 0x01 */ char szName[16];
     /* 0x11 */ int32_t nUnitGUID;
 }; __pragma(pack(pop)) D2_PACKED_END
 
 #endif // D2_MODULE_D2Game
-#ifndef D2_DEFINED_D2GSPacketSrv0x7F
-#define D2_DEFINED_D2GSPacketSrv0x7F
-D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x7F {
+#ifndef D2_DEFINED_D2SCmdPartyStatUpdateStrc
+#define D2_DEFINED_D2SCmdPartyStatUpdateStrc
+D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SCmdPartyStatUpdateStrc {
     /* 0x00 */ uint8_t nPacketId;
     /* 0x01 */ uint8_t nUnitType;
     /* 0x02 */ uint16_t nUnitLife;
@@ -254,66 +254,66 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x7F {
     /* 0x08 */ short nAreaID;
 }; __pragma(pack(pop)) D2_PACKED_END
 
-#endif // D2_DEFINED_D2GSPacketSrv0x7F
+#endif // D2_DEFINED_D2SCmdPartyStatUpdateStrc
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-struct D2GSPacketSrv0x84 {
+struct D2SCmdFlagDataStrc {
     /* 0x00 */ uint8_t nPacketId; // 0x84
     /* 0x01 */ uint8_t nFlag; // DL
     /* 0x02 */ uint8_t aData[402];
 };
 
 #endif // D2_MODULE_D2Game
-#ifndef D2_DEFINED_D2GSPacketSrv0x8A
-#define D2_DEFINED_D2GSPacketSrv0x8A
-D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x8A {
+#ifndef D2_DEFINED_D2SCmdNpcHailStartStrc
+#define D2_DEFINED_D2SCmdNpcHailStartStrc
+D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SCmdNpcHailStartStrc {
     /* 0x00 */ uint8_t nPacketId; // 0x8A
     /* 0x01 */ uint8_t nUnitType; // 1
     /* 0x02 */ uint32_t nUnitGUID; // unaligned
 }; __pragma(pack(pop)) D2_PACKED_END
 
-#endif // D2_DEFINED_D2GSPacketSrv0x8A
-#ifndef D2_DEFINED_D2GSPacketSrv0x8C
-#define D2_DEFINED_D2GSPacketSrv0x8C
-D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x8C {
+#endif // D2_DEFINED_D2SCmdNpcHailStartStrc
+#ifndef D2_DEFINED_D2SCmdPlayerFlagsStrc
+#define D2_DEFINED_D2SCmdPlayerFlagsStrc
+D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SCmdPlayerFlagsStrc {
     /* 0x00 */ uint8_t nPacketId; // Packet opcode (0x8C)
     /* 0x01 */ uint32_t nUnitGUID; // GUID of the player whose relationship list entry this is
     /* 0x05 */ uint32_t nOtherUnitGUID; // GUID of the player the entry refers to
     /* 0x09 */ uint16_t wRelationFlags; // D2UnitPlayerListStrc.nRelationshipFlags (low word)
 }; __pragma(pack(pop)) D2_PACKED_END
 
-#endif // D2_DEFINED_D2GSPacketSrv0x8C
-#ifndef D2_DEFINED_D2GSPacketSrv0x8D
-#define D2_DEFINED_D2GSPacketSrv0x8D
-D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x8D {
+#endif // D2_DEFINED_D2SCmdPlayerFlagsStrc
+#ifndef D2_DEFINED_D2SCmdPlayerPartyStrc
+#define D2_DEFINED_D2SCmdPlayerPartyStrc
+D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SCmdPlayerPartyStrc {
     /* 0x00 */ uint8_t nPacketId; // 0x8D
     /* 0x01 */ int32_t nUnitGUID; // [pUnit+0xc] or -1
     /* 0x05 */ int16_t nPartyId;
 }; __pragma(pack(pop)) D2_PACKED_END
 
-#endif // D2_DEFINED_D2GSPacketSrv0x8D
+#endif // D2_DEFINED_D2SCmdPlayerPartyStrc
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x8F {
+D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SCmdHeartbeatPingStrc {
     /* 0x00 */ uint8_t nPacketId;
     /* 0x01 */ uint32_t adwZero[8];
 }; __pragma(pack(pop)) D2_PACKED_END
 
 #endif // D2_MODULE_D2Game
-#ifndef D2_DEFINED_D2GSPacketSrv0x90
-#define D2_DEFINED_D2GSPacketSrv0x90
-D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x90 {
+#ifndef D2_DEFINED_D2SCmdPartyLocUpdateStrc
+#define D2_DEFINED_D2SCmdPartyLocUpdateStrc
+D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SCmdPartyLocUpdateStrc {
     /* 0x00 */ uint8_t nPacketId; // Packet opcode (0x90)
     /* 0x01 */ uint32_t nPlayerGUID; // GUID of player whose roster position changed
     /* 0x05 */ int32_t nPlayerX; // X-coordinate sent by server for roster update
     /* 0x09 */ int32_t nPlayerY; // Y-coordinate sent by server for roster update
 }; __pragma(pack(pop)) D2_PACKED_END
 
-#endif // D2_DEFINED_D2GSPacketSrv0x90
+#endif // D2_DEFINED_D2SCmdPartyLocUpdateStrc
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x93 {
-    D2GSPacketSrv0x93() {}
-    D2GSPacketSrv0x93(uint64_t v) { *reinterpret_cast<uint64_t*>(this) = v; }
+D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SCmdDeltaAllSkillsStrc {
+    D2SCmdDeltaAllSkillsStrc() {}
+    D2SCmdDeltaAllSkillsStrc(uint64_t v) { *reinterpret_cast<uint64_t*>(this) = v; }
     operator uint64_t() const { return *reinterpret_cast<const uint64_t*>(this); }
-    D2GSPacketSrv0x93(uint8_t a0, uint32_t a1, int8_t a2, uint8_t a3, uint8_t a4) : nPacketId(a0), dwUnitGUID(a1), nBonusDelta(a2), nSkillElemType(a3), nSkillPage(a4) {}
+    D2SCmdDeltaAllSkillsStrc(uint8_t a0, uint32_t a1, int8_t a2, uint8_t a3, uint8_t a4) : nPacketId(a0), dwUnitGUID(a1), nBonusDelta(a2), nSkillElemType(a3), nSkillPage(a4) {}
 
     /* 0x00 */ uint8_t nPacketId;
     /* 0x01 */ uint32_t dwUnitGUID;
@@ -324,7 +324,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x93 {
 
 #endif // D2_MODULE_D2Game
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-struct D2GSPacketSrv0x9C {
+struct D2SCmdItemExStrc {
     /* 0x00 */ uint8_t nPacketId;
     /* 0x01 */ uint8_t nAction;
     /* 0x02 */ uint8_t nFullPacketSize;
@@ -335,7 +335,7 @@ struct D2GSPacketSrv0x9C {
 
 #endif // D2_MODULE_D2Game
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x9D {
+D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SCmdItemUnitExStrc {
     /* 0x00 */ uint8_t nPacketId; // 0x9D
     /* 0x01 */ uint8_t nAction; // byte stack arg
     /* 0x02 */ uint8_t nPacketSize;
@@ -348,7 +348,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x9D {
 
 #endif // D2_MODULE_D2Game
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-union D2GSPacketSrv0x9E_0x9F_0xA0_Value {
+union D2SCmdStatChangeMonsterValueUnion {
     /* 0x00 */ uint8_t nValue8;
     /* 0x00 */ uint16_t nValue16;
     /* 0x00 */ uint32_t nValue32;
@@ -364,7 +364,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv_CMD_BYTE_INT {
 
 #endif // D2_MODULE_D2Game
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrvTextData {
+D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SCmdTextDataStrc {
     /* 0x00 */ uint8_t nPacketId; // 0x83 or 0x88
     /* 0x01 */ char szText[4]; // unbounded strcpy in the original
     /* 0x05 */ uint16_t nFlag;
@@ -375,37 +375,37 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrvTextData {
 
 #endif // D2_MODULE_D2Game
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-union D2GSPacketSrv0x4C_0x4D {
-    /* 0x00 */ D2GSPacketSrv0x4C p4C;
-    /* 0x00 */ D2GSPacketSrv0x4D p4D;
+union D2SCmdSkillUnion {
+    /* 0x00 */ D2SCmdSkillIDStrc p4C;
+    /* 0x00 */ D2SCmdSkillXYStrc p4D;
 };
 
 #endif // D2_MODULE_D2Game
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-union D2GSPacketSrv0x7F_0x90 {
-    /* 0x00 */ D2GSPacketSrv0x7F p7F;
-    /* 0x00 */ D2GSPacketSrv0x90 p90;
+union D2SCmdPartyStatUnion {
+    /* 0x00 */ D2SCmdPartyStatUpdateStrc p7F;
+    /* 0x00 */ D2SCmdPartyLocUpdateStrc p90;
 };
 
 #endif // D2_MODULE_D2Game
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x9E_0x9F_0xA0 {
+D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SCmdStatChangeMonsterStrc {
     /* 0x00 */ uint8_t nPacketId;
     /* 0x01 */ uint8_t nStatId;
     /* 0x02 */ uint32_t dwMercGUID;
-    /* 0x06 */ D2GSPacketSrv0x9E_0x9F_0xA0_Value uValue;
+    /* 0x06 */ D2SCmdStatChangeMonsterValueUnion uValue;
 }; __pragma(pack(pop)) D2_PACKED_END
 
 #endif // D2_MODULE_D2Game
-#ifndef D2_DEFINED_D2GSPacketSrv0x40
-#define D2_DEFINED_D2GSPacketSrv0x40
-D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x40 {
+#ifndef D2_DEFINED_D2SCmdItemSetFlagStrc
+#define D2_DEFINED_D2SCmdItemSetFlagStrc
+D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SCmdItemSetFlagStrc {
     /* 0x00 */ uint8_t nPacketId;
     /* 0x01 */ uint32_t dwItemGUID;
     /* 0x05 */ eD2ItemFlag eItemFlag;
     /* 0x09 */ BOOL bSet;
 }; __pragma(pack(pop)) D2_PACKED_END
-#endif // D2_DEFINED_D2GSPacketSrv0x40
+#endif // D2_DEFINED_D2SCmdItemSetFlagStrc
 
 namespace D2Game { namespace GAME { namespace SCmd {
 
@@ -497,16 +497,16 @@ void __fastcall SendSetAllSkills(struct D2ClientStrc * pClient, struct D2UnitStr
 // Builds and sends S2C packet 0x93 (8 bytes) to adjust skill level bonuses filtered by element type and skill tree page. Used for item mods like "+1 to Fire Skills" or "+2 to [class] Skill Tab". If bAllPages is 0, nSkillPage is overridden to 4 (all pages). Appears to be dead code in 1.14d — zero callers, superseded by packet 0x94 bulk skill sync.
 void __fastcall SendSkillTabBonusDelta(struct D2ClientStrc * pClient, uint32_t dwPlayerGUID, int8_t nBonusDelta, uint8_t neSkillEType, int32_t bAllPages, uint8_t nSkillPage);
 void __stdcall Unknown1(int32_t nUnused1, int32_t nUnused2, int32_t nUnused3);
-void __fastcall SendChatStart(struct D2ClientStrc * pClient, struct D2GSPacketSrv0x26 * pPacket);
-void __fastcall SendSystemMsg(struct D2ClientStrc * pClient, struct D2Packet0x5aEventStructure * pEventPacket);
-void __fastcall SendNpcInfo(struct D2ClientStrc * pClient, struct D2GSPacketSrv0x27 * pPacket);
-void __fastcall SendActTimeOfDay(struct D2ClientStrc * pClient, struct D2GSPacketSrv0x53 * pPacketData);
+void __fastcall SendChatStart(struct D2ClientStrc * pClient, struct D2SCmdChatStartStrc * pPacket);
+void __fastcall SendSystemMsg(struct D2ClientStrc * pClient, struct D2SCmdSystemMsgStrc * pEventPacket);
+void __fastcall SendNpcInfo(struct D2ClientStrc * pClient, struct D2SCmdPresetTalkStrc * pPacket);
+void __fastcall SendActTimeOfDay(struct D2ClientStrc * pClient, struct D2SCmdActTimeOfDayStrc * pPacketData);
 void __fastcall QueueThreeBytePacket(struct D2ClientStrc * pClient, uint8_t * pPacket);
-// Sends opcode 0x5B player-join packet to pClient describing pUnit. Fills D2GSPacketSrv0x5B with GUID, class, level, party ID, guild flags, character name, guild tag, and guild name from pOtherClient. After the join packet, also sends the pet list if pUnit is a player unit.
+// Sends opcode 0x5B player-join packet to pClient describing pUnit. Fills D2SCmdNewClientStrc with GUID, class, level, party ID, guild flags, character name, guild tag, and guild name from pOtherClient. After the join packet, also sends the pet list if pUnit is a player unit.
 void __fastcall SendPlayerJoin(struct D2ClientStrc * pClient, struct D2UnitStrc * pUnit, struct D2ClientStrc * pOtherClient);
 void __fastcall SendRemoveClient(struct D2ClientStrc * pClient, uint32_t dwLeavingPlayerGUID);
 void __fastcall SendTradeRequest(struct D2ClientStrc * pClient, uint8_t byTradeAction);
-void __fastcall SendTradeName(struct D2ClientStrc * pClient, struct D2GSPacketSrv0x78 * pPacketData);
+void __fastcall SendTradeName(struct D2ClientStrc * pClient, struct D2SCmdTradeNameStrc * pPacketData);
 // Server-to-client summon log update. Opcode 0x7A.
 void __fastcall SendUpdatePet(struct D2ClientStrc * pClient, uint8_t nAction, int32_t nPetType, uint32_t dwGUID, uint32_t dwMercGUID, uint16_t wClassId);
 // DL bUnused: both callers set DL=1 (as for 0x7A); overwritten here before any read.
@@ -551,12 +551,12 @@ void __fastcall SendUnitCastSkillTarget0x4DUnitCastSkillXY(struct D2ClientStrc *
 void __fastcall SendPlayerQuestInfo(struct D2ClientStrc * pClient, uint8_t nPacketId, uint8_t nUpdateType, uint32_t nUnitGUID, struct D2BitBufferStrc * pBitBuffer, uint8_t nActionType);
 void __fastcall SendInteractionStop(struct D2ClientStrc * pClient, uint8_t nPacketId, char eUnitType, int32_t nMonsterGUID, uint32_t dwParam5);
 void __fastcall SendGameQuestRecord(struct D2ClientStrc * pClient, uint8_t * pPacket);
-void __fastcall SendQuestState(struct D2ClientStrc * pClient, struct D2GSPacketSrv0x5D * pPacket);
+void __fastcall SendQuestState(struct D2ClientStrc * pClient, struct D2SCmdQuestAlertStrc * pPacket);
 void __fastcall SendNpcTransaction(struct D2ClientStrc * pClient, uint8_t nPacketid, uint8_t nResult, int32_t nGold, int32_t nUnitGUID, uint8_t nTradeType);
-void __fastcall SendPlaySound(struct D2ClientStrc * pClient, struct D2GSPacketSrv0x2C * pPacket);
-void __fastcall SendAddToMercenaryList(struct D2ClientStrc * pClient, struct D2GSPacketSrv0x4E * pPacket);
-void __fastcall SendQuestSpecial(struct D2ClientStrc * pClient, struct D2GSPacketSrv0x50 * pPacket);
-void __fastcall SendQuestPickS(struct D2ClientStrc * pClient, struct D2GSPacketSrv0x5E * pPacket0x5E);
+void __fastcall SendPlaySound(struct D2ClientStrc * pClient, struct D2SCmdPlaySoundStrc * pPacket);
+void __fastcall SendAddToMercenaryList(struct D2ClientStrc * pClient, struct D2SCmdAddToMercenaryListStrc * pPacket);
+void __fastcall SendQuestSpecial(struct D2ClientStrc * pClient, struct D2SCmdQuestDataStrc * pPacket);
+void __fastcall SendQuestPickS(struct D2ClientStrc * pClient, struct D2SCmdQuestPicksStrc * pPacket0x5E);
 void __fastcall SendPlayerQuestLog(struct D2ClientStrc * pClient, uint8_t * pPacket);
 // Blizzard packet name SCMD_UNIT_DOOVERLAY. This function's only two callers are both
 // PlayerSendOverlayToClient (005715e0, 005715f1), and the handler it feeds
@@ -566,15 +566,15 @@ void __fastcall SendPlayerQuestLog(struct D2ClientStrc * pClient, uint8_t * pPac
 // duration; not established.
 void __fastcall SendUnitDoOverlay(struct D2ClientStrc * pClient, uint8_t byKillFlags, uint32_t dwKilledUnitGUID_in, uint16_t wKillParam);
 void __fastcall SendChangeMonsterUnit(struct D2ClientStrc * pClient, uint32_t dwUnitGUID, uint8_t byNpcClassOrType, uint16_t wNpcCodeParam, uint16_t wUMods01, uint16_t wUMod2, uint16_t wIsChampion);
-void __fastcall SendItemAccept(struct D2ClientStrc * pClient, struct D2GSPacketSrv0x58 * pPacket);
+void __fastcall SendItemAccept(struct D2ClientStrc * pClient, struct D2SCmdItemAcceptStrc * pPacket);
 void __fastcall SendSetWarpDest(struct D2ClientStrc * pClient, struct D2UnitStrc * pUnit);
 void __fastcall SendCanGoToAct(struct D2ClientStrc * pClient, uint8_t nAct);
-void __fastcall SendWaypointList(struct D2ClientStrc * pClient, struct D2GSPacketSrv0x63 * pWaypointData);
+void __fastcall SendWaypointList(struct D2ClientStrc * pClient, struct D2SCmdWaypointListStrc * pWaypointData);
 void __fastcall SendScoreUpdate(struct D2ClientStrc * pClient, uint32_t nUnitGUID, uint16_t wKillCountArg);
 // Body is only the halt at line 2740.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 void __stdcall Unknown2();
-void __fastcall SendMissileData(struct D2ClientStrc * pClient, struct D2GSPacketSrv0x73 * pMissileData);
+void __fastcall SendMissileData(struct D2ClientStrc * pClient, struct D2SCmdCreateMissileStrc * pMissileData);
 void __fastcall SendSynchDeadBody(struct D2ClientStrc * pClient, struct D2UnitStrc * pOwnerUnit, struct D2UnitStrc * pCorpseUnit, uint8_t byCorpseFlagArg);
 // @sourcefile .\GAME\SCmd.cpp
 void __fastcall SendUpdateRoster(struct D2UnitStrc * pUnit, struct D2UnitStrc * pTargetUnit);
@@ -586,7 +586,7 @@ void __fastcall SendUnknown2(struct D2ClientStrc * pClient, uint8_t byFlag, uint
 void __fastcall SendUnknown3(struct D2ClientStrc * pClient, char * szText, uint16_t wDataLen, uint16_t wExtraFlag, uint16_t wParam, void * pData);
 void __fastcall SendPlayerRelationship(struct D2ClientStrc * pClient, uint32_t dwTargetArg, uint8_t byTypeArg);
 // @sourcefile .\GAME\SCmd.cpp
-void __fastcall SendPlayerFlagsArgument(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2GSPacketSrv0x8C * pPacket);
+void __fastcall SendPlayerFlagsArgument(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2SCmdPlayerFlagsStrc * pPacket);
 void __fastcall SendRelationshipUpdateSender(::SGAMEDATA * pGame, uint32_t nUnitGUID, uint32_t nOtherUnitGUID, uint16_t wRelationFlags);
 // @sourcefile .\GAME\SCmd.cpp
 void __fastcall SendPlayerFlags(struct D2UnitStrc * pUnit, uint32_t nUnitGUID, uint32_t nOtherUnitGUID, uint16_t wRelationFlags);
@@ -599,10 +599,10 @@ void __fastcall SendPlayerParty(struct D2UnitStrc * pUnit, struct D2UnitStrc * p
 void __fastcall SendLinkDeadBodyArgument(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint8_t * pPacketBuf);
 void __fastcall SendCorpseAssignSender(::SGAMEDATA * pGame, int32_t nUnitGUID, int32_t nCorpseGUID, bool byCorpseFlagArg);
 void __fastcall SendCorpseAssign(struct D2ClientStrc * pClient, uint32_t dwUnitGUID_param, uint32_t dwCorpseGUIDArg, bool byCorpseFlagArg);
-void __fastcall SendQuestEventTrigger(struct D2ClientStrc * pClient, struct D2GSPacketClt0x89 * pPacket0x89);
-void __fastcall SendNpcWantsInteract(struct D2ClientStrc * pClient, struct D2GSPacketSrv0x8A * pPacket);
+void __fastcall SendQuestEventTrigger(struct D2ClientStrc * pClient, struct D2SCmdQuestEventTriggerStrc * pPacket0x89);
+void __fastcall SendNpcWantsInteract(struct D2ClientStrc * pClient, struct D2SCmdNpcHailStartStrc * pPacket);
 void __fastcall SendHeartbeatPing(struct D2ClientStrc * pClient, int32_t dwSendTick);
-void __fastcall SendWelcomeBack(struct D2ClientStrc * pClient, struct D2GSPacketSrv0x91 * pD2GSPacketSrv0x91);
+void __fastcall SendWelcomeBack(struct D2ClientStrc * pClient, struct D2SCmdWelcomeBackStrc * pD2GSPacketSrv0x91);
 void __fastcall SendSetSpawnerMonster(struct D2ClientStrc * pClient, uint32_t nUnitGUID, uint16_t wSpawnClassId);
 void __fastcall SendMercReviveCost(struct D2ClientStrc * pClient, uint16_t wMercNameId, uint32_t dwReviveCost);
 void __fastcall SendWeaponSwitch(struct D2ClientStrc * pClient);
@@ -634,7 +634,7 @@ void __fastcall SendStatChangeControlGoldByteDelta(struct D2ClientStrc * pClient
 // @evidence Loops GetFirstItem/GetNextItem plus GetCarriedItem, sets
 // server flag 8 and sends one 0x9D per item. 0053d330 sends exactly one.
 BOOL __fastcall SendAllSocketedItems(struct D2ClientStrc * pClient, struct D2UnitStrc * pUnit, uint32_t eItemFlags);
-// Sends opcode 0x9C item-world packet to pClient. Fills D2GSPacketSrv0x9C with action, item GUID, container slot (relative to the client's player unit), then serialises the item into the bitstream with eItemFlag temporarily applied. Sends socketed children via Send0x9DItemInSocket. Halts if player unit is null or serialised size >= 0xFD.
+// Sends opcode 0x9C item-world packet to pClient. Fills D2SCmdItemExStrc with action, item GUID, container slot (relative to the client's player unit), then serialises the item into the bitstream with eItemFlag temporarily applied. Sends socketed children via Send0x9DItemInSocket. Halts if player unit is null or serialised size >= 0xFD.
 void __fastcall SendItemEx(struct D2ClientStrc * pClient, struct D2UnitStrc * pUnit, uint8_t nItemAction, eD2ItemFlag eItemFlag, uint32_t bIsCrude);
 void __fastcall SendItemAddToGround(struct D2ClientStrc * pClient, struct D2UnitStrc * pUnit, eD2ItemFlag eItemFlag);
 // @sourcefile .\GAME\SCmd.cpp
@@ -661,7 +661,7 @@ void __fastcall SendItemToCursor(struct D2ClientStrc * pClient, struct D2UnitStr
 // EDX pPlayer: callers pass the item's owner; overwritten here before any read.
 void __fastcall SendItemHandleInShop(struct D2ClientStrc * pClient, struct D2UnitStrc * pPlayer, struct D2UnitStrc * pUnit, uint8_t cParam);
 BOOL __fastcall StringCheckIfStringLengthDoNotExceedSize(char * szText, int32_t nMaxLength);
-void __fastcall SendEventMessagesThunk(struct D2ClientStrc * pClient, struct D2Packet0x5aEventStructure * pEventPacket);
+void __fastcall SendEventMessagesThunk(struct D2ClientStrc * pClient, struct D2SCmdSystemMsgStrc * pEventPacket);
 #endif // D2_MODULE_D2Game
 // 5 internal functions (defined in .cpp)
 

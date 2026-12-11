@@ -15,12 +15,14 @@
 #include "Source/D2Headers/d2_platform.h"
 
 // Data types
-#ifndef D2_DEFINED_D2GSPacketSrv0x91
-#define D2_DEFINED_D2GSPacketSrv0x91
-struct D2GSPacketSrv0x91 {
-    /* 0x00 */ uint8_t nPacketId;
-    /* 0x01 */ uint8_t nAct;
-    /* 0x02 */ uint16_t nNpcID[12];
-};
+#ifndef D2_DEFINED_D2SCmdLinkTownPortalStrc
+#define D2_DEFINED_D2SCmdLinkTownPortalStrc
+D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SCmdLinkTownPortalStrc {
+    /* 0x00 */ uint8_t nPacketId; // Packet opcode (always 0x82)
+    /* 0x01 */ uint32_t nOwnerGUID; // GUID of the roster entry/player
+    /* 0x05 */ char szOwnerName[16]; // Null-terminated owner display name
+    /* 0x15 */ uint32_t nSourceObjectGUID; // GUID of the portal or object being updated
+    /* 0x19 */ uint32_t nPortalDestinationGUID; // GUID of the portal destination/level object
+}; __pragma(pack(pop)) D2_PACKED_END
 
-#endif // D2_DEFINED_D2GSPacketSrv0x91
+#endif // D2_DEFINED_D2SCmdLinkTownPortalStrc

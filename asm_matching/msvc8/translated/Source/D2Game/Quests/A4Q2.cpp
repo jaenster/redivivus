@@ -354,7 +354,7 @@ BOOL __fastcall PlayerCheckCompletionSendState(::SGAMEDATA * pGame, D2UnitStrc *
     if (bJustCompleted) {
       D2ClientStrc* pClient;
       pClient = UNIT::SUnit::UnitGetClient(pUnit, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a4q2.cpp", 0x1a4);
-      D2GSPacketSrv0x5D aQuestStatePacket;
+      D2SCmdQuestAlertStrc aQuestStatePacket;
       memset(&aQuestStatePacket, 0, sizeof(aQuestStatePacket));
       aQuestStatePacket.nPacketId = ']';
       aQuestStatePacket.nQuestId = '\x17';
@@ -371,7 +371,7 @@ BOOL __fastcall PlayerCheckCompletionSendState(::SGAMEDATA * pGame, D2UnitStrc *
 static void __fastcall InitPandemoniumAndSendState(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     GAME::Level::InitLevel(pGame, pUnit, LEVEL_ThePandemoniumFortress, 0);
     D2ClientStrc* pClient = UNIT::SUnit::UnitGetClient(pUnit, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a4q2.cpp", 0x1b8);
-    D2GSPacketSrv0x5D aQuestStatePacket;
+    D2SCmdQuestAlertStrc aQuestStatePacket;
     memset(&aQuestStatePacket, 0, sizeof(aQuestStatePacket));
     aQuestStatePacket.nPacketId = ']';
     aQuestStatePacket.nQuestId = '\x17';
@@ -384,7 +384,7 @@ static void __fastcall InitPandemoniumAndSendState(::SGAMEDATA * pGame, D2UnitSt
 // 1.14d mac: 00239457
 BOOL __fastcall PlayerEnterGame(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     D2ClientStrc* pClient;
-    D2GSPacketSrv0x50 sPacket50;
+    D2SCmdQuestDataStrc sPacket50;
     PLAYER::Player::CancelInteraction(pGame, pUnit);
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
     pPlayerData->bCutscenePending = 1;
@@ -394,7 +394,7 @@ BOOL __fastcall PlayerEnterGame(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * 
     if (bJustCompleted) {
       GAME::Level::InitLevel(pGame, pUnit, LEVEL_ThePandemoniumFortress, 0);
       pClient = UNIT::SUnit::UnitGetClient(pUnit, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a4q2.cpp", 0x1b8);
-      D2GSPacketSrv0x5D sPacket5D;
+      D2SCmdQuestAlertStrc sPacket5D;
       memset(&sPacket5D, 0, sizeof(sPacket5D));
       sPacket5D.nPacketId = ']';
       sPacket5D.nQuestId = '\x17';
@@ -1180,7 +1180,7 @@ BOOL __fastcall OperateFuncPandemoniumFortressGate(D2ObjectOperateFnArg * pOpera
         if (!nTradeTick) {
           UNIT::SUnit::ClearInteractInfo(pOperation->pAttacker);
           pPlayerData->bCutscenePending = 1;
-          D2GSPacketSrv0x5D aQuestStatePacket;
+          D2SCmdQuestAlertStrc aQuestStatePacket;
           memset(&aQuestStatePacket, 0, sizeof(aQuestStatePacket));
           aQuestStatePacket.nPacketId = ']';
           aQuestStatePacket.nQuestId = '\x17';

@@ -414,7 +414,7 @@ void __fastcall PlayerSendStateListToClient(D2UnitStrc * pUnit, D2ClientStrc * p
     int* pStateFlags = D2Common::DATATBLS::ItemStats::UnitGetStateListStateFlagsThunk(pUnit);
     const int nFlagWordCount = GetStateFlagWordCount();
     memcpy(aStateFlags, pStateFlags, nFlagWordCount * sizeof(aStateFlags[0]));
-    D2GSPacketSrv0xAA sPacket;
+    D2SCmdUnitStateAllExStrc sPacket;
     sPacket.nPacketId = 0xaa;
     sPacket.nUnitType = D2Common::Units::GetTypeInline(pUnit);
     sPacket.nUnitGUID = UnitGetId(pUnit);
@@ -508,7 +508,7 @@ void __fastcall PlayerSendStateDeltaToClient(D2UnitStrc * pUnit, D2ClientStrc * 
               D2StatStrc aStats[16];
               const int nStatCount = D2Common::Stats::StatsEx::CopyStatsToBuffer(pStatList, aStats, 16);
               if (nStatCount > 0) {
-                D2GSPacketSrv0xA8 sPacket;
+                D2SCmdUnitStateOnValExStrc sPacket;
                 D2BitBufferStrc sBitBuffer;
                 sPacket.nPacketId = 0xa8;
                 sPacket.nUnitType = (uint8_t)eUnitType;
@@ -596,7 +596,7 @@ void __fastcall PlayerSendHoverTextToClient(D2UnitStrc * pUnit, D2ClientStrc * p
         }
       }
 
-      D2GSPacketSrv0x26 sPacket;
+      D2SCmdChatStartStrc sPacket;
       sPacket.nUnitGUID = D2Common::Units::GetGUIDInline(pUnit);
       const eD2UnitType eUnitType = D2Common::Units::GetTypeInline(pUnit);
       sPacket.nPacketId = 0x26;
@@ -615,7 +615,7 @@ void __fastcall PlayerSendHoverTextToClient(D2UnitStrc * pUnit, D2ClientStrc * p
 using ::D2Common::Units::GetTypeInline;
 
 void __fastcall SendSoundPacketToClient(D2UnitStrc * pUnit, D2ClientStrc * pClient) {
-    D2GSPacketSrv0x2C sPacket;
+    D2SCmdPlaySoundStrc sPacket;
     D2UnitStrc* pUpdateUnit = pUnit->uSideData.pServerSide.pUpdateUnit;
     if (pUpdateUnit) {
       D2UnitStrc* pPlayerUnit_lcl;

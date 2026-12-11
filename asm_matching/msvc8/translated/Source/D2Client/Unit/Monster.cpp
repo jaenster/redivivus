@@ -93,7 +93,7 @@
 #include "Source/D2Client/Engine/Cursor.h"
 #include "Source/D2Client/D2BNetGatewayAccessStr.h"
 #include "Source/D2Client/D2Client.globals.h"
-#include "Source/D2Client/D2GSPacketSrv0x2A.h"
+#include "Source/D2Client/D2SCmdTransactionResultsStrc.h"
 #include "Source/D2Client/D2GfxMemoryStrc.h"
 #include "Source/D2Client/D2GfxSettingsStrc.h"
 #include "Source/D2Client/D2IniConfigStrc.h"
@@ -2415,7 +2415,7 @@ int __fastcall CanBeConverted(D2UnitStrc * pUnit) {
     return 1;
 }
 
-void __fastcall CMonstersSetSpawnerMonsterClass(D2GSPacketSrv0x98 * pPacket) {
+void __fastcall CMonstersSetSpawnerMonsterClass(D2SCmdSetSpawnerMonsterStrc * pPacket) {
     uint32_t nNecroPetGUID;
     D2UnitStrc* pMonsterUnit = CUnit::UnitGetFromId(pPacket->nUnitGUID, UNIT_MONSTER);
     if (!pMonsterUnit) {

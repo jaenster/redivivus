@@ -358,7 +358,7 @@ void __fastcall RemoveFromAdjacentRooms(D2RoomStrc * pRoom, D2ClientStrc * nClie
 
 void __fastcall TellClientToLoadAct(::SGAMEDATA * pGame, D2ClientStrc * pClient) {
     uint32_t _byActNoArg;
-    D2GSPacketSrv0x53 sPacket;
+    D2SCmdActTimeOfDayStrc sPacket;
     uint8_t bEclipseOut[4];
     int32_t nTicksOut;
     int32_t nCycleOut;

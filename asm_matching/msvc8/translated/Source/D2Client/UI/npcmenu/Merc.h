@@ -16,8 +16,8 @@
 
 // Forward declarations
 struct D2BitBufferStrc;
-struct D2GSPacketSrv0x4E;
-struct D2GSPacketSrv0x8A;
+struct D2SCmdAddToMercenaryListStrc;
+struct D2SCmdNpcHailStartStrc;
 struct D2UnitStrc;
 
 // Data types
@@ -102,12 +102,12 @@ namespace D2Client { namespace UI { namespace npcmenu { namespace Merc {
 // Function declarations
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
-void __fastcall AddMercForHireToGlobalList(struct D2GSPacketSrv0x4E * pPacket);
+void __fastcall AddMercForHireToGlobalList(struct D2SCmdAddToMercenaryListStrc * pPacket);
 void __fastcall SCmdInitMercenaryList(char * pBytes);
 struct D2BitBufferStrc * __stdcall GetGameQuestRecord();
 void __fastcall SetSelectedMercIndex(uint16_t wMercNameId);
 void __fastcall MercItemFoundCallback(struct D2UnitStrc * pUnit);
-void __fastcall HandleMercListPacket(struct D2GSPacketSrv0x8A * pPacket);
+void __fastcall HandleMercListPacket(struct D2SCmdNpcHailStartStrc * pPacket);
 void __stdcall ResurrectMerc();
 int __stdcall ShowMercResurrectDialog();
 void __fastcall ClearHireInventory(struct D2UnitStrc * pUnit);

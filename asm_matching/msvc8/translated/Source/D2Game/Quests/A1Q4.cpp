@@ -383,7 +383,7 @@ static void __stdcall QuestStartDebugNotify(D2QuestDataStrc * pQuestData) {
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a1q4.cpp
 // 1.14d mac: 0022121f
 void __fastcall SendQuestStatePacket(D2UnitStrc * pUnit) {
-    D2GSPacketSrv0x5D abyPacketBuf;
+    D2SCmdQuestAlertStrc abyPacketBuf;
     memset(&abyPacketBuf, 0, sizeof(abyPacketBuf));
     abyPacketBuf.nPacketId = ']';
     abyPacketBuf.nAlertFlags = '\x01';
@@ -1371,7 +1371,7 @@ BOOL __fastcall OperateFuncActivateInifussTree(D2ObjectOperateFnArg * pOperation
 // 1.14d mac: 0021b979
 void __fastcall SendStonesOrderToClient(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     int i;
-    D2GSPacketSrv0x50 sPacket;
+    D2SCmdQuestDataStrc sPacket;
     D2QuestDataA1Q4SubStrc* pSubData;
     D2QuestDataA1Q4Strc* pQuestSpecificData = (D2QuestDataA1Q4Strc*)GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheSearchForCain);
     if (pQuestSpecificData) {

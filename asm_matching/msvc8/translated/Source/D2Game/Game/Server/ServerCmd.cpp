@@ -60,7 +60,7 @@ static void * keep_0053b1a0 = (0 ? (SendPacketToClientThunk(*(int32_t *)0, *(cha
 
 // 1.14d mac: 001b033e
 int __fastcall SendBufferToClient(int32_t nClientId, uint16_t wGuildFlags, uint16_t wUniqueCode, char * szPlayerName) {
-    D2GSPacketSrv0xB2 sPacket;
+    D2SrvSysJoinEntryStrc sPacket;
     sPacket.nGuildFlags = wGuildFlags;
     sPacket.nPacketId = 0xb2;
     sPacket.nUniqueCode = wUniqueCode;
@@ -83,7 +83,7 @@ void __fastcall SendSingleBytePacket(int32_t nClientId) {
 
 // 1.14d mac: 001b041a
 void __fastcall SendConnectionRefused(int32_t nClientId, int32_t nReason) {
-    D2GSPacketSrv0xB4 sPacket;
+    D2SrvSysErrorStrc sPacket;
     sPacket.nPacketId = 0xb4;
     sPacket.nReason = nReason;
     D2Net::Game::Server::SendPacketToClient('\0', nClientId, (char*)&sPacket, 5);

@@ -160,15 +160,15 @@ void __fastcall IncrementObjectTypeCount(::SGAMEDATA * pGame, uint32_t nObjectTy
 }
 
 void __fastcall SendChat(D2ClientStrc * pClient, char * * ppMessage) {
-    GAME::SCmd::SendChatStart(pClient, (D2GSPacketSrv0x26*)*ppMessage);
+    GAME::SCmd::SendChatStart(pClient, (D2SCmdChatStartStrc*)*ppMessage);
 }
 
 void __fastcall SendDebugMessageToEveryone(::SGAMEDATA * pThis, int, char * pMessage) {
     // Frame slots -296..-8 are ONE object: &pPacket is passed out and the callee reaches the rest by byte offset.
     // Separate locals let the compiler reorder them, so the run is one struct.
     struct __frame0_t {
-      D2GSPacketSrv0x26* pPacket;
-      D2GSPacketSrv0x26 sPacket;
+      D2SCmdChatStartStrc* pPacket;
+      D2SCmdChatStartStrc sPacket;
     };
     static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 288, "frame group __frame0_t must reproduce the Ghidra frame layout");
     __frame0_t __frame0;

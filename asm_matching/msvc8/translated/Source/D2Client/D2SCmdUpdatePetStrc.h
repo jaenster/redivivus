@@ -15,19 +15,15 @@
 #include "Source/D2Headers/d2_platform.h"
 
 // Data types
-#ifndef D2_DEFINED_D2GSPacket0x18Decoded
-#define D2_DEFINED_D2GSPacket0x18Decoded
-D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacket0x18Decoded {
+#ifndef D2_DEFINED_D2SCmdUpdatePetStrc
+#define D2_DEFINED_D2SCmdUpdatePetStrc
+D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SCmdUpdatePetStrc {
     /* 0x00 */ uint8_t nPacketId;
-    /* 0x01 */ uint16_t nHP;
-    /* 0x03 */ uint16_t nMP;
-    /* 0x05 */ uint16_t nStamina;
-    /* 0x07 */ uint8_t nHPRegen;
-    /* 0x08 */ uint8_t nMPRegen;
-    /* 0x09 */ uint16_t nX;
-    /* 0x0B */ uint16_t nY;
-    /* 0x0D */ uint8_t dX;
-    /* 0x0E */ uint8_t dY;
+    /* 0x01 */ uint8_t nAction;
+    /* 0x02 */ uint8_t nPetType;
+    /* 0x03 */ short wClassId;
+    /* 0x05 */ int nPlayerGUID;
+    /* 0x09 */ int nSummonGUID;
 }; __pragma(pack(pop)) D2_PACKED_END
 
-#endif // D2_DEFINED_D2GSPacket0x18Decoded
+#endif // D2_DEFINED_D2SCmdUpdatePetStrc

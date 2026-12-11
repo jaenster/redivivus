@@ -15,12 +15,21 @@
 #include "Source/D2Headers/d2_platform.h"
 
 // Data types
-#ifndef D2_DEFINED_D2GSPacketSrv0x8B
-#define D2_DEFINED_D2GSPacketSrv0x8B
-D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x8B {
-    /* 0x00 */ uint8_t nPacketId; // Packet opcode (0x8B)
-    /* 0x01 */ uint32_t nUnitGUID; // GUID of the roster unit whose party flag changed
-    /* 0x05 */ uint8_t bInParty; // Nonzero when unit is in player's party
+#ifndef D2_DEFINED_D2SCmdCreateMissileStrc
+#define D2_DEFINED_D2SCmdCreateMissileStrc
+D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SCmdCreateMissileStrc {
+    /* 0x00 */ uint8_t nPacketId;
+    /* 0x01 */ int nUnused;
+    /* 0x05 */ short nMissileClassId;
+    /* 0x07 */ int nMissileX;
+    /* 0x0B */ int nMissileY;
+    /* 0x0F */ int nTargetX;
+    /* 0x13 */ int nTargetY;
+    /* 0x17 */ short nCurrentFrame;
+    /* 0x19 */ uint8_t nOwnerType;
+    /* 0x1A */ int nOwnerGUID;
+    /* 0x1E */ uint8_t nSkillLevel;
+    /* 0x1F */ uint8_t nPierceIdxValue;
 }; __pragma(pack(pop)) D2_PACKED_END
 
-#endif // D2_DEFINED_D2GSPacketSrv0x8B
+#endif // D2_DEFINED_D2SCmdCreateMissileStrc

@@ -15,16 +15,13 @@
 #include "Source/D2Headers/d2_platform.h"
 
 // Data types
-#ifndef D2_DEFINED_D2GSPacketSrv0x81
-#define D2_DEFINED_D2GSPacketSrv0x81
-struct D2GSPacketSrv0x81 {
-    /* 0x00 */ uint8_t nPacketId;
-    /* 0x01 */ uint8_t nSkillId;
-    /* 0x02 */ short nRosterType;
-    /* 0x04 */ int nOwnerGUID;
-    /* 0x08 */ int nMercGUID;
-    /* 0x0C */ int nSeed2;
-    /* 0x10 */ int nInitSeed;
+#ifndef D2_DEFINED_D2SCmdQuestAlertStrc
+#define D2_DEFINED_D2SCmdQuestAlertStrc
+struct D2SCmdQuestAlertStrc {
+    /* 0x00 */ uint8_t nPacketId; // 0x5D
+    /* 0x01 */ uint8_t nQuestId;
+    /* 0x02 */ uint8_t nAlertFlags;
+    /* 0x03 */ uint8_t nFilterStatus;
+    /* 0x04 */ int16_t nExtra;
 };
-
-#endif // D2_DEFINED_D2GSPacketSrv0x81
+#endif // D2_DEFINED_D2SCmdQuestAlertStrc

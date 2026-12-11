@@ -39,7 +39,7 @@ struct D2ControlStrc;
 struct D2DialogStringData;
 struct D2DialogSubStrc;
 struct D2DrlgRoomCoordsStrc;
-struct D2GSPacketSrv0x27_Entry;
+struct D2SCmdPresetTalkEntryStrc;
 struct D2GameNpcArrayStrc;
 struct D2GameRecordEntryStrc;
 struct D2GameViewStrc;
@@ -1272,9 +1272,9 @@ struct D2GroundItemLabelStrc {
     /* 0x11C */ int nTextColor;
 };
 #endif // D2_DEFINED_D2GroundItemLabelStrc
-#ifndef D2_DEFINED_D2GSPacket0x18Decoded
-#define D2_DEFINED_D2GSPacket0x18Decoded
-D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacket0x18Decoded {
+#ifndef D2_DEFINED_D2SCmdPlayerCommonStatChangeBigDecodedStrc
+#define D2_DEFINED_D2SCmdPlayerCommonStatChangeBigDecodedStrc
+D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SCmdPlayerCommonStatChangeBigDecodedStrc {
     /* 0x00 */ uint8_t nPacketId;
     /* 0x01 */ uint16_t nHP;
     /* 0x03 */ uint16_t nMP;
@@ -1286,10 +1286,10 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacket0x18Decoded {
     /* 0x0D */ uint8_t dX;
     /* 0x0E */ uint8_t dY;
 }; __pragma(pack(pop)) D2_PACKED_END
-#endif // D2_DEFINED_D2GSPacket0x18Decoded
-#ifndef D2_DEFINED_D2GSPacket0x95Decoded
-#define D2_DEFINED_D2GSPacket0x95Decoded
-D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacket0x95Decoded {
+#endif // D2_DEFINED_D2SCmdPlayerCommonStatChangeBigDecodedStrc
+#ifndef D2_DEFINED_D2SCmdPlayerCommonStatChangeMediumDecodedStrc
+#define D2_DEFINED_D2SCmdPlayerCommonStatChangeMediumDecodedStrc
+D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SCmdPlayerCommonStatChangeMediumDecodedStrc {
     /* 0x00 */ uint8_t nPacketId;
     /* 0x01 */ uint16_t nHP;
     /* 0x03 */ uint16_t nMP;
@@ -1299,10 +1299,10 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacket0x95Decoded {
     /* 0x0B */ uint8_t dX;
     /* 0x0C */ uint8_t dY;
 }; __pragma(pack(pop)) D2_PACKED_END
-#endif // D2_DEFINED_D2GSPacket0x95Decoded
-#ifndef D2_DEFINED_D2GSPacket0x96Decoded
-#define D2_DEFINED_D2GSPacket0x96Decoded
-D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacket0x96Decoded {
+#endif // D2_DEFINED_D2SCmdPlayerCommonStatChangeMediumDecodedStrc
+#ifndef D2_DEFINED_D2SCmdPlayerCommonStatChangeSmallDecodedStrc
+#define D2_DEFINED_D2SCmdPlayerCommonStatChangeSmallDecodedStrc
+D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SCmdPlayerCommonStatChangeSmallDecodedStrc {
     /* 0x00 */ uint8_t nPacketId;
     /* 0x01 */ uint16_t nStamina;
     /* 0x03 */ uint16_t nX;
@@ -1310,23 +1310,23 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacket0x96Decoded {
     /* 0x07 */ uint8_t dX;
     /* 0x08 */ uint8_t dY;
 }; __pragma(pack(pop)) D2_PACKED_END
-#endif // D2_DEFINED_D2GSPacket0x96Decoded
-#ifndef D2_DEFINED_D2GSPacketClt0x5D
-#define D2_DEFINED_D2GSPacketClt0x5D
-D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketClt0x5D {
+#endif // D2_DEFINED_D2SCmdPlayerCommonStatChangeSmallDecodedStrc
+#ifndef D2_DEFINED_D2CCmdPartyParamSendStrc
+#define D2_DEFINED_D2CCmdPartyParamSendStrc
+D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2CCmdPartyParamSendStrc {
     /* 0x00 */ uint8_t nId;
     /* 0x01 */ uint8_t nActionType;
     /* 0x02 */ uint8_t bToggle;
     /* 0x03 */ int nPlayerGUID;
 }; __pragma(pack(pop)) D2_PACKED_END
-#endif // D2_DEFINED_D2GSPacketClt0x5D
-#ifndef D2_DEFINED_D2GSPacketSrv0x01
-#define D2_DEFINED_D2GSPacketSrv0x01
-D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x01 {
-    D2GSPacketSrv0x01() {}
-    D2GSPacketSrv0x01(uint64_t v) { *reinterpret_cast<uint64_t*>(this) = v; }
+#endif // D2_DEFINED_D2CCmdPartyParamSendStrc
+#ifndef D2_DEFINED_D2SCmdNewGameStrc
+#define D2_DEFINED_D2SCmdNewGameStrc
+D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SCmdNewGameStrc {
+    D2SCmdNewGameStrc() {}
+    D2SCmdNewGameStrc(uint64_t v) { *reinterpret_cast<uint64_t*>(this) = v; }
     operator uint64_t() const { return *reinterpret_cast<const uint64_t*>(this); }
-    D2GSPacketSrv0x01(uint8_t a0, uint8_t a1, uint32_t a2, uint8_t a3, uint8_t a4) : nPacketId(a0), nDifficulty(a1), dwArenaFlags(a2), nExpansion(a3), nLadder(a4) {}
+    D2SCmdNewGameStrc(uint8_t a0, uint8_t a1, uint32_t a2, uint8_t a3, uint8_t a4) : nPacketId(a0), nDifficulty(a1), dwArenaFlags(a2), nExpansion(a3), nLadder(a4) {}
 
     /* 0x00 */ uint8_t nPacketId;
     /* 0x01 */ uint8_t nDifficulty;
@@ -1334,20 +1334,20 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x01 {
     /* 0x06 */ uint8_t nExpansion;
     /* 0x07 */ uint8_t nLadder;
 }; __pragma(pack(pop)) D2_PACKED_END
-#endif // D2_DEFINED_D2GSPacketSrv0x01
-#ifndef D2_DEFINED_D2GSPacketSrv0x03
-#define D2_DEFINED_D2GSPacketSrv0x03
-D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x03 {
+#endif // D2_DEFINED_D2SCmdNewGameStrc
+#ifndef D2_DEFINED_D2SCmdNewActStrc
+#define D2_DEFINED_D2SCmdNewActStrc
+D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SCmdNewActStrc {
     /* 0x00 */ uint8_t nPacketId;
     /* 0x01 */ uint8_t nAct;
     /* 0x02 */ int nMapSeed;
     /* 0x06 */ short nArea;
     /* 0x08 */ int nAutomap;
 }; __pragma(pack(pop)) D2_PACKED_END
-#endif // D2_DEFINED_D2GSPacketSrv0x03
-#ifndef D2_DEFINED_D2GSPacketSrv0x09
-#define D2_DEFINED_D2GSPacketSrv0x09
-D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x09 {
+#endif // D2_DEFINED_D2SCmdNewActStrc
+#ifndef D2_DEFINED_D2SCmdNewUnitStrc
+#define D2_DEFINED_D2SCmdNewUnitStrc
+D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SCmdNewUnitStrc {
     /* 0x00 */ uint8_t nPacketId;
     /* 0x01 */ uint8_t nUnitType;
     /* 0x02 */ uint32_t dwUnitGUID;
@@ -1355,18 +1355,18 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x09 {
     /* 0x07 */ uint16_t wX;
     /* 0x09 */ uint16_t wY;
 }; __pragma(pack(pop)) D2_PACKED_END
-#endif // D2_DEFINED_D2GSPacketSrv0x09
-#ifndef D2_DEFINED_D2GSPacketSrv0x0A
-#define D2_DEFINED_D2GSPacketSrv0x0A
-D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x0A {
+#endif // D2_DEFINED_D2SCmdNewUnitStrc
+#ifndef D2_DEFINED_D2SCmdRemoveUnitStrc
+#define D2_DEFINED_D2SCmdRemoveUnitStrc
+D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SCmdRemoveUnitStrc {
     /* 0x00 */ uint8_t nPacketId;
     /* 0x01 */ uint8_t nUnitType;
     /* 0x02 */ uint32_t dwUnitGUID;
 }; __pragma(pack(pop)) D2_PACKED_END
-#endif // D2_DEFINED_D2GSPacketSrv0x0A
-#ifndef D2_DEFINED_D2GSPacketSrv0x0C
-#define D2_DEFINED_D2GSPacketSrv0x0C
-D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x0C {
+#endif // D2_DEFINED_D2SCmdRemoveUnitStrc
+#ifndef D2_DEFINED_D2SCmdUnitChangeStrc
+#define D2_DEFINED_D2SCmdUnitChangeStrc
+D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SCmdUnitChangeStrc {
     /* 0x00 */ uint8_t nPacketId;
     /* 0x01 */ uint8_t nUnitType;
     /* 0x02 */ uint32_t dwUnitGUID;
@@ -1374,10 +1374,10 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x0C {
     /* 0x07 */ uint8_t nHitClass;
     /* 0x08 */ uint8_t nHpPercent;
 }; __pragma(pack(pop)) D2_PACKED_END
-#endif // D2_DEFINED_D2GSPacketSrv0x0C
-#ifndef D2_DEFINED_D2GSPacketSrv0x0D
-#define D2_DEFINED_D2GSPacketSrv0x0D
-D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x0D {
+#endif // D2_DEFINED_D2SCmdUnitChangeStrc
+#ifndef D2_DEFINED_D2SCmdUnitChangeXYStrc
+#define D2_DEFINED_D2SCmdUnitChangeXYStrc
+D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SCmdUnitChangeXYStrc {
     /* 0x00 */ uint8_t nPacketId;
     /* 0x01 */ uint8_t nUnitType;
     /* 0x02 */ uint32_t dwUnitGUID;
@@ -1387,10 +1387,10 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x0D {
     /* 0x0B */ uint8_t nHitClass;
     /* 0x0C */ uint8_t nHpPercent;
 }; __pragma(pack(pop)) D2_PACKED_END
-#endif // D2_DEFINED_D2GSPacketSrv0x0D
-#ifndef D2_DEFINED_D2GSPacketSrv0x0E
-#define D2_DEFINED_D2GSPacketSrv0x0E
-D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x0E {
+#endif // D2_DEFINED_D2SCmdUnitChangeXYStrc
+#ifndef D2_DEFINED_D2SCmdUnitChangeIDStrc
+#define D2_DEFINED_D2SCmdUnitChangeIDStrc
+D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SCmdUnitChangeIDStrc {
     /* 0x00 */ uint8_t nPacketId;
     /* 0x01 */ uint8_t nUnitType;
     /* 0x02 */ uint32_t dwUnitGUID;
@@ -1398,10 +1398,10 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x0E {
     /* 0x07 */ uint8_t nParam2;
     /* 0x08 */ uint32_t dwParam;
 }; __pragma(pack(pop)) D2_PACKED_END
-#endif // D2_DEFINED_D2GSPacketSrv0x0E
-#ifndef D2_DEFINED_D2GSPacketSrv0x0F
-#define D2_DEFINED_D2GSPacketSrv0x0F
-D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x0F {
+#endif // D2_DEFINED_D2SCmdUnitChangeIDStrc
+#ifndef D2_DEFINED_D2SCmdUnitChangeXYPosStrc
+#define D2_DEFINED_D2SCmdUnitChangeXYPosStrc
+D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SCmdUnitChangeXYPosStrc {
     /* 0x00 */ uint8_t nPacketId;
     /* 0x01 */ uint8_t nUnitType;
     /* 0x02 */ uint32_t dwUnitGUID;
@@ -1412,10 +1412,10 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x0F {
     /* 0x0C */ uint16_t wX2;
     /* 0x0E */ uint16_t wY2;
 }; __pragma(pack(pop)) D2_PACKED_END
-#endif // D2_DEFINED_D2GSPacketSrv0x0F
-#ifndef D2_DEFINED_D2GSPacketSrv0x10
-#define D2_DEFINED_D2GSPacketSrv0x10
-D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x10 {
+#endif // D2_DEFINED_D2SCmdUnitChangeXYPosStrc
+#ifndef D2_DEFINED_D2SCmdUnitChangeIDPosStrc
+#define D2_DEFINED_D2SCmdUnitChangeIDPosStrc
+D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SCmdUnitChangeIDPosStrc {
     /* 0x00 */ uint8_t nPacketId;
     /* 0x01 */ uint8_t nUnitType;
     /* 0x02 */ uint32_t dwUnitGUID;
@@ -1425,24 +1425,24 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x10 {
     /* 0x0C */ uint16_t wX;
     /* 0x0E */ uint16_t wY;
 }; __pragma(pack(pop)) D2_PACKED_END
-#endif // D2_DEFINED_D2GSPacketSrv0x10
-#ifndef D2_DEFINED_D2GSPacketSrv0x11
-#define D2_DEFINED_D2GSPacketSrv0x11
-D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x11 {
-    D2GSPacketSrv0x11() {}
-    D2GSPacketSrv0x11(uint64_t v) { *reinterpret_cast<uint64_t*>(this) = v; }
+#endif // D2_DEFINED_D2SCmdUnitChangeIDPosStrc
+#ifndef D2_DEFINED_D2SCmdUnitDoOverlayStrc
+#define D2_DEFINED_D2SCmdUnitDoOverlayStrc
+D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SCmdUnitDoOverlayStrc {
+    D2SCmdUnitDoOverlayStrc() {}
+    D2SCmdUnitDoOverlayStrc(uint64_t v) { *reinterpret_cast<uint64_t*>(this) = v; }
     operator uint64_t() const { return *reinterpret_cast<const uint64_t*>(this); }
-    D2GSPacketSrv0x11(uint8_t a0, uint8_t a1, uint32_t a2, uint16_t a3) : nPacketId(a0), nUnitType(a1), dwUnitGUID(a2), wParam(a3) {}
+    D2SCmdUnitDoOverlayStrc(uint8_t a0, uint8_t a1, uint32_t a2, uint16_t a3) : nPacketId(a0), nUnitType(a1), dwUnitGUID(a2), wParam(a3) {}
 
     /* 0x00 */ uint8_t nPacketId;
     /* 0x01 */ uint8_t nUnitType;
     /* 0x02 */ uint32_t dwUnitGUID;
     /* 0x06 */ uint16_t wParam;
 }; __pragma(pack(pop)) D2_PACKED_END
-#endif // D2_DEFINED_D2GSPacketSrv0x11
-#ifndef D2_DEFINED_D2GSPacketSrv0x15
-#define D2_DEFINED_D2GSPacketSrv0x15
-D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x15 {
+#endif // D2_DEFINED_D2SCmdUnitDoOverlayStrc
+#ifndef D2_DEFINED_D2SCmdWarpXYStrc
+#define D2_DEFINED_D2SCmdWarpXYStrc
+D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SCmdWarpXYStrc {
     /* 0x00 */ uint8_t nPacketId;
     /* 0x01 */ uint8_t nUnitType;
     /* 0x02 */ uint32_t dwUnitGUID;
@@ -1450,19 +1450,19 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x15 {
     /* 0x08 */ uint16_t wY;
     /* 0x0A */ uint8_t bWarpFade;
 }; __pragma(pack(pop)) D2_PACKED_END
-#endif // D2_DEFINED_D2GSPacketSrv0x15
-#ifndef D2_DEFINED_D2GSPacketSrv0x20
-#define D2_DEFINED_D2GSPacketSrv0x20
-D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x20 {
+#endif // D2_DEFINED_D2SCmdWarpXYStrc
+#ifndef D2_DEFINED_D2SCmdStatChangePlayerStrc
+#define D2_DEFINED_D2SCmdStatChangePlayerStrc
+D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SCmdStatChangePlayerStrc {
     /* 0x00 */ uint8_t nPacketId;
     /* 0x01 */ uint32_t dwUnitGUID;
     /* 0x05 */ uint8_t nAttributeId;
     /* 0x06 */ uint32_t dwValue;
 }; __pragma(pack(pop)) D2_PACKED_END
-#endif // D2_DEFINED_D2GSPacketSrv0x20
-#ifndef D2_DEFINED_D2GSPacketSrv0x23
-#define D2_DEFINED_D2GSPacketSrv0x23
-D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x23 {
+#endif // D2_DEFINED_D2SCmdStatChangePlayerStrc
+#ifndef D2_DEFINED_D2SCmdSetSkillStrc
+#define D2_DEFINED_D2SCmdSetSkillStrc
+D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SCmdSetSkillStrc {
     /* 0x00 */ uint8_t nPacketId;
     /* 0x01 */ uint8_t nUnitType;
     /* 0x02 */ uint32_t dwUnitGUID;
@@ -1470,48 +1470,48 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x23 {
     /* 0x07 */ uint16_t wSkillId;
     /* 0x09 */ uint32_t dwSkillOwnerGUID;
 }; __pragma(pack(pop)) D2_PACKED_END
-#endif // D2_DEFINED_D2GSPacketSrv0x23
-#ifndef D2_DEFINED_D2GSPacketSrv0x27_Entry
-#define D2_DEFINED_D2GSPacketSrv0x27_Entry
-struct D2GSPacketSrv0x27_Entry {
+#endif // D2_DEFINED_D2SCmdSetSkillStrc
+#ifndef D2_DEFINED_D2SCmdPresetTalkEntryStrc
+#define D2_DEFINED_D2SCmdPresetTalkEntryStrc
+struct D2SCmdPresetTalkEntryStrc {
     operator uint32_t() const { return *reinterpret_cast<const uint32_t*>(this); }
 
     /* 0x00 */ uint8_t bShow;
     /* 0x01 */ uint8_t nColor; // Color/type byte for NPC chat message
     /* 0x02 */ short nMessage;
 };
-#endif // D2_DEFINED_D2GSPacketSrv0x27_Entry
-#ifndef D2_DEFINED_D2GSPacketSrv0x27
-#define D2_DEFINED_D2GSPacketSrv0x27
-D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x27 {
+#endif // D2_DEFINED_D2SCmdPresetTalkEntryStrc
+#ifndef D2_DEFINED_D2SCmdPresetTalkStrc
+#define D2_DEFINED_D2SCmdPresetTalkStrc
+D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SCmdPresetTalkStrc {
     /* 0x00 */ uint8_t nId;
     /* 0x01 */ uint8_t eUnitType;
     /* 0x02 */ int nUnitGUID;
     /* 0x06 */ uint8_t nMessageCount;
     /* 0x07 */ uint8_t field_0x7;
-    /* 0x08 */ D2GSPacketSrv0x27_Entry aMessages[8];
+    /* 0x08 */ D2SCmdPresetTalkEntryStrc aMessages[8];
 }; __pragma(pack(pop)) D2_PACKED_END
-#endif // D2_DEFINED_D2GSPacketSrv0x27
-#ifndef D2_DEFINED_D2GSPacketSrv0x28
-#define D2_DEFINED_D2GSPacketSrv0x28
-D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x28 {
+#endif // D2_DEFINED_D2SCmdPresetTalkStrc
+#ifndef D2_DEFINED_D2SCmdInteractionEnableStrc
+#define D2_DEFINED_D2SCmdInteractionEnableStrc
+D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SCmdInteractionEnableStrc {
     /* 0x00 */ uint8_t nPacketId;
     /* 0x01 */ uint8_t nUpdateType;
     /* 0x02 */ int nUnitGUID;
     /* 0x06 */ uint8_t nActionType;
     /* 0x07 */ uint8_t szQuestBits[96];
 }; __pragma(pack(pop)) D2_PACKED_END
-#endif // D2_DEFINED_D2GSPacketSrv0x28
-#ifndef D2_DEFINED_D2GSPacketSrv0x29
-#define D2_DEFINED_D2GSPacketSrv0x29
-struct D2GSPacketSrv0x29 {
+#endif // D2_DEFINED_D2SCmdInteractionEnableStrc
+#ifndef D2_DEFINED_D2SCmdGameQuestRecordStrc
+#define D2_DEFINED_D2SCmdGameQuestRecordStrc
+struct D2SCmdGameQuestRecordStrc {
     /* 0x00 */ uint8_t nPacketId;
     /* 0x01 */ uint8_t szQuestBits[96]; // game quest record, raw copy of pQuestControl->pQuestFlags
 };
-#endif // D2_DEFINED_D2GSPacketSrv0x29
-#ifndef D2_DEFINED_D2GSPacketSrv0x2A
-#define D2_DEFINED_D2GSPacketSrv0x2A
-D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x2A {
+#endif // D2_DEFINED_D2SCmdGameQuestRecordStrc
+#ifndef D2_DEFINED_D2SCmdTransactionResultsStrc
+#define D2_DEFINED_D2SCmdTransactionResultsStrc
+D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SCmdTransactionResultsStrc {
     /* 0x00 */ uint8_t nPacketId;
     /* 0x01 */ uint8_t nTradeType;
     /* 0x02 */ uint8_t nResult;
@@ -1522,41 +1522,41 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x2A {
     /* 0x07 */ int nUnitGUID;
     /* 0x0B */ int nGold;
 }; __pragma(pack(pop)) D2_PACKED_END
-#endif // D2_DEFINED_D2GSPacketSrv0x2A
-#ifndef D2_DEFINED_D2GSPacketSrv0x3F
-#define D2_DEFINED_D2GSPacketSrv0x3F
-D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x3F {
-    D2GSPacketSrv0x3F() {}
-    D2GSPacketSrv0x3F(uint64_t v) { *reinterpret_cast<uint64_t*>(this) = v; }
+#endif // D2_DEFINED_D2SCmdTransactionResultsStrc
+#ifndef D2_DEFINED_D2SCmdSetSpellIconStrc
+#define D2_DEFINED_D2SCmdSetSpellIconStrc
+D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SCmdSetSpellIconStrc {
+    D2SCmdSetSpellIconStrc() {}
+    D2SCmdSetSpellIconStrc(uint64_t v) { *reinterpret_cast<uint64_t*>(this) = v; }
     operator uint64_t() const { return *reinterpret_cast<const uint64_t*>(this); }
-    D2GSPacketSrv0x3F(uint8_t a0, uint8_t a1, uint32_t a2, uint16_t a3) : nPacketId(a0), nItemSlot(a1), nUnitGUID(a2), nSkillId(a3) {}
+    D2SCmdSetSpellIconStrc(uint8_t a0, uint8_t a1, uint32_t a2, uint16_t a3) : nPacketId(a0), nItemSlot(a1), nUnitGUID(a2), nSkillId(a3) {}
 
     /* 0x00 */ uint8_t nPacketId;
     /* 0x01 */ uint8_t nItemSlot; // 0xff when the unit GUID is used
     /* 0x02 */ uint32_t nUnitGUID;
     /* 0x06 */ uint16_t nSkillId;
 }; __pragma(pack(pop)) D2_PACKED_END
-#endif // D2_DEFINED_D2GSPacketSrv0x3F
-#ifndef D2_DEFINED_D2GSPacketSrv0x40
-#define D2_DEFINED_D2GSPacketSrv0x40
-D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x40 {
+#endif // D2_DEFINED_D2SCmdSetSpellIconStrc
+#ifndef D2_DEFINED_D2SCmdItemSetFlagStrc
+#define D2_DEFINED_D2SCmdItemSetFlagStrc
+D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SCmdItemSetFlagStrc {
     /* 0x00 */ uint8_t nPacketId;
     /* 0x01 */ uint32_t dwItemGUID;
     /* 0x05 */ eD2ItemFlag eItemFlag;
     /* 0x09 */ BOOL bSet;
 }; __pragma(pack(pop)) D2_PACKED_END
-#endif // D2_DEFINED_D2GSPacketSrv0x40
-#ifndef D2_DEFINED_D2GSPacketSrv0x42
-#define D2_DEFINED_D2GSPacketSrv0x42
-D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x42 {
+#endif // D2_DEFINED_D2SCmdItemSetFlagStrc
+#ifndef D2_DEFINED_D2SCmdDestroyHandItemStrc
+#define D2_DEFINED_D2SCmdDestroyHandItemStrc
+D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SCmdDestroyHandItemStrc {
     /* 0x00 */ uint8_t nPacketId;
     /* 0x01 */ uint8_t nUnitType;
     /* 0x02 */ uint32_t dwUnitGUID;
 }; __pragma(pack(pop)) D2_PACKED_END
-#endif // D2_DEFINED_D2GSPacketSrv0x42
-#ifndef D2_DEFINED_D2GSPacketSrv0x47
-#define D2_DEFINED_D2GSPacketSrv0x47
-D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x47 {
+#endif // D2_DEFINED_D2SCmdDestroyHandItemStrc
+#ifndef D2_DEFINED_D2SCmdItemUpdateModifiersStrc
+#define D2_DEFINED_D2SCmdItemUpdateModifiersStrc
+D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SCmdItemUpdateModifiersStrc {
     /* 0x00 */ uint8_t nPacketId; // Packet identifier (0x47)
     /* 0x01 */ uint8_t eUnitType; // Client-side unit type
     /* 0x02 */ uint8_t nActionByte; // Incoming flag/opcode
@@ -1565,10 +1565,10 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x47 {
     /* 0x08 */ uint16_t wPad1; // Observed flags from packet stream
     /* 0x0A */ uint8_t byPad2; // Trailing payload byte
 }; __pragma(pack(pop)) D2_PACKED_END
-#endif // D2_DEFINED_D2GSPacketSrv0x47
-#ifndef D2_DEFINED_D2GSPacketSrv0x48
-#define D2_DEFINED_D2GSPacketSrv0x48
-D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x48 {
+#endif // D2_DEFINED_D2SCmdItemUpdateModifiersStrc
+#ifndef D2_DEFINED_D2SCmdItemUpdateRequirementsMetStrc
+#define D2_DEFINED_D2SCmdItemUpdateRequirementsMetStrc
+D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SCmdItemUpdateRequirementsMetStrc {
     /* 0x00 */ uint8_t nPacketId;
     /* 0x01 */ uint8_t eUnitType;
     /* 0x02 */ uint8_t byActionByte; // Action byte set by sender (byActionByte param in Send_0x48)
@@ -1577,26 +1577,26 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x48 {
     /* 0x08 */ uint16_t wPad1; // Zeroed padding word
     /* 0x0A */ uint8_t byPad2; // Zeroed padding byte
 }; __pragma(pack(pop)) D2_PACKED_END
-#endif // D2_DEFINED_D2GSPacketSrv0x48
-#ifndef D2_DEFINED_D2GSPacketSrv0x4E
-#define D2_DEFINED_D2GSPacketSrv0x4E
-D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x4E {
+#endif // D2_DEFINED_D2SCmdItemUpdateRequirementsMetStrc
+#ifndef D2_DEFINED_D2SCmdAddToMercenaryListStrc
+#define D2_DEFINED_D2SCmdAddToMercenaryListStrc
+D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SCmdAddToMercenaryListStrc {
     /* 0x00 */ uint8_t nPacketId;
     /* 0x01 */ short nNameStringID;
     /* 0x03 */ int nSeed;
 }; __pragma(pack(pop)) D2_PACKED_END
-#endif // D2_DEFINED_D2GSPacketSrv0x4E
-#ifndef D2_DEFINED_D2GSPacketSrv0x50
-#define D2_DEFINED_D2GSPacketSrv0x50
-D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x50 {
+#endif // D2_DEFINED_D2SCmdAddToMercenaryListStrc
+#ifndef D2_DEFINED_D2SCmdQuestDataStrc
+#define D2_DEFINED_D2SCmdQuestDataStrc
+D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SCmdQuestDataStrc {
     /* 0x00 */ uint8_t nPacketId; // 0x50
     /* 0x01 */ uint16_t nMessageType; // 1/2/4/0xd/0x17 or quest id (Q36)
     /* 0x03 */ uint16_t aPayload[6]; // word stores at +3,+5,+7; stone-order word loop from +3
 }; __pragma(pack(pop)) D2_PACKED_END
-#endif // D2_DEFINED_D2GSPacketSrv0x50
-#ifndef D2_DEFINED_D2GSPacketSrv0x51
-#define D2_DEFINED_D2GSPacketSrv0x51
-D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x51 {
+#endif // D2_DEFINED_D2SCmdQuestDataStrc
+#ifndef D2_DEFINED_D2SCmdNewObjectStrc
+#define D2_DEFINED_D2SCmdNewObjectStrc
+D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SCmdNewObjectStrc {
     /* 0x00 */ uint8_t nPacketId;
     /* 0x01 */ uint8_t nObjectType;
     /* 0x02 */ uint32_t dwObjectGUID;
@@ -1606,10 +1606,10 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x51 {
     /* 0x0C */ uint8_t nState;
     /* 0x0D */ uint8_t nInteraction;
 }; __pragma(pack(pop)) D2_PACKED_END
-#endif // D2_DEFINED_D2GSPacketSrv0x51
-#ifndef D2_DEFINED_D2GSPacketSrv0x57
-#define D2_DEFINED_D2GSPacketSrv0x57
-D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x57 {
+#endif // D2_DEFINED_D2SCmdNewObjectStrc
+#ifndef D2_DEFINED_D2SCmdChangeMonsterUnitStrc
+#define D2_DEFINED_D2SCmdChangeMonsterUnitStrc
+D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SCmdChangeMonsterUnitStrc {
     /* 0x00 */ uint8_t nPacketId;
     /* 0x01 */ uint32_t dwUnitGUID;
     /* 0x05 */ uint8_t nParam5;
@@ -1618,10 +1618,10 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x57 {
     /* 0x0A */ uint16_t wParam10;
     /* 0x0C */ uint16_t wParam12;
 }; __pragma(pack(pop)) D2_PACKED_END
-#endif // D2_DEFINED_D2GSPacketSrv0x57
-#ifndef D2_DEFINED_D2GSPacketSrv0x5B
-#define D2_DEFINED_D2GSPacketSrv0x5B
-D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x5B {
+#endif // D2_DEFINED_D2SCmdChangeMonsterUnitStrc
+#ifndef D2_DEFINED_D2SCmdNewClientStrc
+#define D2_DEFINED_D2SCmdNewClientStrc
+D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SCmdNewClientStrc {
     /* 0x00 */ uint8_t nPacketId;
     /* 0x01 */ short nPacketLength;
     /* 0x03 */ int nPlayerGUID;
@@ -1634,41 +1634,41 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x5B {
     /* 0x20 */ short nGuildFlags;
     /* 0x22 */ char szGuildTag[256]; // 0x22..0x121 is ONE 0x100-byte buffer holding TWO null-terminated strings: the guild tag, then the guild name at 0x23 + strlen(tag) + 1. 0053ca55 hands SendPacket_Helper the buffer at EBP-0x128 and 0053ca4e writes the length two bytes in, so the packet is 0x122 bytes.
 }; __pragma(pack(pop)) D2_PACKED_END
-#endif // D2_DEFINED_D2GSPacketSrv0x5B
-#ifndef D2_DEFINED_D2GSPacketSrv0x5C
-#define D2_DEFINED_D2GSPacketSrv0x5C
-D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x5C {
+#endif // D2_DEFINED_D2SCmdNewClientStrc
+#ifndef D2_DEFINED_D2SCmdRemoveClientStrc
+#define D2_DEFINED_D2SCmdRemoveClientStrc
+D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SCmdRemoveClientStrc {
     /* 0x00 */ uint8_t nPacketId;
     /* 0x01 */ uint32_t dwPlayerGUID;
 }; __pragma(pack(pop)) D2_PACKED_END
-#endif // D2_DEFINED_D2GSPacketSrv0x5C
-#ifndef D2_DEFINED_D2GSPacketSrv0x5F
-#define D2_DEFINED_D2GSPacketSrv0x5F
-D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x5F {
+#endif // D2_DEFINED_D2SCmdRemoveClientStrc
+#ifndef D2_DEFINED_D2SCmdPortalFlagsStrc
+#define D2_DEFINED_D2SCmdPortalFlagsStrc
+D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SCmdPortalFlagsStrc {
     /* 0x00 */ uint8_t nPacketId;
     /* 0x01 */ uint32_t dwFlags;
 }; __pragma(pack(pop)) D2_PACKED_END
-#endif // D2_DEFINED_D2GSPacketSrv0x5F
-#ifndef D2_DEFINED_D2GSPacketSrv0x62
-#define D2_DEFINED_D2GSPacketSrv0x62
-D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x62 {
+#endif // D2_DEFINED_D2SCmdPortalFlagsStrc
+#ifndef D2_DEFINED_D2SCmdInteractionStopStrc
+#define D2_DEFINED_D2SCmdInteractionStopStrc
+D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SCmdInteractionStopStrc {
     /* 0x00 */ uint8_t nPacketId;
     /* 0x01 */ uint8_t nUnitType;
     /* 0x02 */ uint32_t dwUnitGUID;
     /* 0x06 */ uint8_t nUnused;
 }; __pragma(pack(pop)) D2_PACKED_END
-#endif // D2_DEFINED_D2GSPacketSrv0x62
-#ifndef D2_DEFINED_D2GSPacketSrv0x65
-#define D2_DEFINED_D2GSPacketSrv0x65
-D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x65 {
+#endif // D2_DEFINED_D2SCmdInteractionStopStrc
+#ifndef D2_DEFINED_D2SCmdScoreUpdateStrc
+#define D2_DEFINED_D2SCmdScoreUpdateStrc
+D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SCmdScoreUpdateStrc {
     /* 0x00 */ uint8_t nPacketId;
     /* 0x01 */ uint32_t dwUnitGUID;
     /* 0x05 */ uint16_t wKillCount;
 }; __pragma(pack(pop)) D2_PACKED_END
-#endif // D2_DEFINED_D2GSPacketSrv0x65
-#ifndef D2_DEFINED_D2GSPacketSrv0x69
-#define D2_DEFINED_D2GSPacketSrv0x69
-D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x69 {
+#endif // D2_DEFINED_D2SCmdScoreUpdateStrc
+#ifndef D2_DEFINED_D2SCmdUnitChangeMonsterXYNoPathStrc
+#define D2_DEFINED_D2SCmdUnitChangeMonsterXYNoPathStrc
+D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SCmdUnitChangeMonsterXYNoPathStrc {
     /* 0x00 */ uint8_t nPacketId;
     /* 0x01 */ uint32_t dwMonsterGUID;
     /* 0x05 */ uint8_t nState;
@@ -1677,10 +1677,10 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x69 {
     /* 0x0A */ uint8_t nParam1;
     /* 0x0B */ uint8_t nParam2;
 }; __pragma(pack(pop)) D2_PACKED_END
-#endif // D2_DEFINED_D2GSPacketSrv0x69
-#ifndef D2_DEFINED_D2GSPacketSrv0x6B
-#define D2_DEFINED_D2GSPacketSrv0x6B
-D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x6B {
+#endif // D2_DEFINED_D2SCmdUnitChangeMonsterXYNoPathStrc
+#ifndef D2_DEFINED_D2SCmdUnitChangeMonsterXYPositionStrc
+#define D2_DEFINED_D2SCmdUnitChangeMonsterXYPositionStrc
+D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SCmdUnitChangeMonsterXYPositionStrc {
     /* 0x00 */ uint8_t nPacketId;
     /* 0x01 */ uint32_t dwMonsterGUID;
     /* 0x05 */ uint8_t nAction;
@@ -1691,10 +1691,10 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x6B {
     /* 0x0C */ uint16_t wX2;
     /* 0x0E */ uint16_t wY2;
 }; __pragma(pack(pop)) D2_PACKED_END
-#endif // D2_DEFINED_D2GSPacketSrv0x6B
-#ifndef D2_DEFINED_D2GSPacketSrv0x6C
-#define D2_DEFINED_D2GSPacketSrv0x6C
-D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x6C {
+#endif // D2_DEFINED_D2SCmdUnitChangeMonsterXYPositionStrc
+#ifndef D2_DEFINED_D2SCmdUnitChangeMonsterIDPositionStrc
+#define D2_DEFINED_D2SCmdUnitChangeMonsterIDPositionStrc
+D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SCmdUnitChangeMonsterIDPositionStrc {
     /* 0x00 */ uint8_t nPacketId;
     /* 0x01 */ uint32_t dwMonsterGUID;
     /* 0x05 */ uint8_t nAttackType;
@@ -1704,20 +1704,20 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x6C {
     /* 0x0C */ uint16_t wX;
     /* 0x0E */ uint16_t wY;
 }; __pragma(pack(pop)) D2_PACKED_END
-#endif // D2_DEFINED_D2GSPacketSrv0x6C
-#ifndef D2_DEFINED_D2GSPacketSrv0x6D
-#define D2_DEFINED_D2GSPacketSrv0x6D
-D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x6D {
+#endif // D2_DEFINED_D2SCmdUnitChangeMonsterIDPositionStrc
+#ifndef D2_DEFINED_D2SCmdUnitChangeMonsterNeutralStrc
+#define D2_DEFINED_D2SCmdUnitChangeMonsterNeutralStrc
+D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SCmdUnitChangeMonsterNeutralStrc {
     /* 0x00 */ uint8_t nPacketId;
     /* 0x01 */ uint32_t dwMonsterGUID;
     /* 0x05 */ uint16_t wX;
     /* 0x07 */ uint16_t wY;
     /* 0x09 */ uint8_t nHpPercent128;
 }; __pragma(pack(pop)) D2_PACKED_END
-#endif // D2_DEFINED_D2GSPacketSrv0x6D
-#ifndef D2_DEFINED_D2GSPacketSrv0x73
-#define D2_DEFINED_D2GSPacketSrv0x73
-D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x73 {
+#endif // D2_DEFINED_D2SCmdUnitChangeMonsterNeutralStrc
+#ifndef D2_DEFINED_D2SCmdCreateMissileStrc
+#define D2_DEFINED_D2SCmdCreateMissileStrc
+D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SCmdCreateMissileStrc {
     /* 0x00 */ uint8_t nPacketId;
     /* 0x01 */ int nUnused;
     /* 0x05 */ short nMissileClassId;
@@ -1731,35 +1731,35 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x73 {
     /* 0x1E */ uint8_t nSkillLevel;
     /* 0x1F */ uint8_t nPierceIdxValue;
 }; __pragma(pack(pop)) D2_PACKED_END
-#endif // D2_DEFINED_D2GSPacketSrv0x73
-#ifndef D2_DEFINED_D2GSPacketSrv0x74
-#define D2_DEFINED_D2GSPacketSrv0x74
-D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x74 {
+#endif // D2_DEFINED_D2SCmdCreateMissileStrc
+#ifndef D2_DEFINED_D2SCmdSynchDeadBodyStrc
+#define D2_DEFINED_D2SCmdSynchDeadBodyStrc
+D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SCmdSynchDeadBodyStrc {
     /* 0x00 */ uint8_t nPacketId;
     /* 0x01 */ uint8_t bAssign;
     /* 0x02 */ uint32_t dwPlayerGUID;
     /* 0x06 */ uint32_t dwCorpseGUID;
 }; __pragma(pack(pop)) D2_PACKED_END
-#endif // D2_DEFINED_D2GSPacketSrv0x74
-#ifndef D2_DEFINED_D2GSPacketSrv0x76
-#define D2_DEFINED_D2GSPacketSrv0x76
-D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x76 {
+#endif // D2_DEFINED_D2SCmdSynchDeadBodyStrc
+#ifndef D2_DEFINED_D2SCmdChatEndStrc
+#define D2_DEFINED_D2SCmdChatEndStrc
+D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SCmdChatEndStrc {
     /* 0x00 */ uint8_t nPacketId;
     /* 0x01 */ uint8_t nUnitType;
     /* 0x02 */ uint32_t nUnitGUID;
 }; __pragma(pack(pop)) D2_PACKED_END
-#endif // D2_DEFINED_D2GSPacketSrv0x76
-#ifndef D2_DEFINED_D2GSPacketSrv0x79
-#define D2_DEFINED_D2GSPacketSrv0x79
-D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x79 {
+#endif // D2_DEFINED_D2SCmdChatEndStrc
+#ifndef D2_DEFINED_D2SCmdTradeGoldStrc
+#define D2_DEFINED_D2SCmdTradeGoldStrc
+D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SCmdTradeGoldStrc {
     /* 0x00 */ uint8_t nPacketId;
     /* 0x01 */ uint8_t nTradeId;
     /* 0x02 */ uint32_t dwGold;
 }; __pragma(pack(pop)) D2_PACKED_END
-#endif // D2_DEFINED_D2GSPacketSrv0x79
-#ifndef D2_DEFINED_D2GSPacketSrv0x7A
-#define D2_DEFINED_D2GSPacketSrv0x7A
-D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x7A {
+#endif // D2_DEFINED_D2SCmdTradeGoldStrc
+#ifndef D2_DEFINED_D2SCmdUpdatePetStrc
+#define D2_DEFINED_D2SCmdUpdatePetStrc
+D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SCmdUpdatePetStrc {
     /* 0x00 */ uint8_t nPacketId;
     /* 0x01 */ uint8_t nAction;
     /* 0x02 */ uint8_t nPetType;
@@ -1767,24 +1767,24 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x7A {
     /* 0x05 */ int nPlayerGUID;
     /* 0x09 */ int nSummonGUID;
 }; __pragma(pack(pop)) D2_PACKED_END
-#endif // D2_DEFINED_D2GSPacketSrv0x7A
-#ifndef D2_DEFINED_D2GSPacketSrv0x7B
-#define D2_DEFINED_D2GSPacketSrv0x7B
-struct D2GSPacketSrv0x7B {
-    D2GSPacketSrv0x7B() {}
-    D2GSPacketSrv0x7B(uint64_t v) { *reinterpret_cast<uint64_t*>(this) = v; }
+#endif // D2_DEFINED_D2SCmdUpdatePetStrc
+#ifndef D2_DEFINED_D2SCmdSyncHotkeysStrc
+#define D2_DEFINED_D2SCmdSyncHotkeysStrc
+struct D2SCmdSyncHotkeysStrc {
+    D2SCmdSyncHotkeysStrc() {}
+    D2SCmdSyncHotkeysStrc(uint64_t v) { *reinterpret_cast<uint64_t*>(this) = v; }
     operator uint64_t() const { return *reinterpret_cast<const uint64_t*>(this); }
-    D2GSPacketSrv0x7B(uint8_t a0, uint8_t a1, uint16_t a2, uint32_t a3) : nPacketId(a0), nHotkeySlot(a1), wSkillId(a2), dwHotkeyArg(a3) {}
+    D2SCmdSyncHotkeysStrc(uint8_t a0, uint8_t a1, uint16_t a2, uint32_t a3) : nPacketId(a0), nHotkeySlot(a1), wSkillId(a2), dwHotkeyArg(a3) {}
 
     /* 0x00 */ uint8_t nPacketId; // 0x7B
     /* 0x01 */ uint8_t nHotkeySlot;
     /* 0x02 */ uint16_t wSkillId; // skill id in the low 12 bits, 0x8000 = left-hand skill
     /* 0x04 */ uint32_t dwHotkeyArg;
 };
-#endif // D2_DEFINED_D2GSPacketSrv0x7B
-#ifndef D2_DEFINED_D2GSPacketSrv0x7D
-#define D2_DEFINED_D2GSPacketSrv0x7D
-D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x7D {
+#endif // D2_DEFINED_D2SCmdSyncHotkeysStrc
+#ifndef D2_DEFINED_D2SCmdSetItemBrokenStrc
+#define D2_DEFINED_D2SCmdSetItemBrokenStrc
+D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SCmdSetItemBrokenStrc {
     /* 0x00 */ uint8_t nPacketId;
     /* 0x01 */ uint8_t nOwnerUnitType;
     /* 0x02 */ uint32_t dwOwnerGUID;
@@ -1792,17 +1792,17 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x7D {
     /* 0x0A */ uint32_t dwItemState; // 0x100 broke, 0x200 repaired
     /* 0x0E */ uint32_t dwBrokenFlag;
 }; __pragma(pack(pop)) D2_PACKED_END
-#endif // D2_DEFINED_D2GSPacketSrv0x7D
-#ifndef D2_DEFINED_D2GSPacketSrv0x7E
-#define D2_DEFINED_D2GSPacketSrv0x7E
-D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x7E {
+#endif // D2_DEFINED_D2SCmdSetItemBrokenStrc
+#ifndef D2_DEFINED_D2SCmdLoadMonsterCofsStrc
+#define D2_DEFINED_D2SCmdLoadMonsterCofsStrc
+D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SCmdLoadMonsterCofsStrc {
     /* 0x00 */ uint8_t nPacketId;
     /* 0x01 */ uint32_t dwUnused;
 }; __pragma(pack(pop)) D2_PACKED_END
-#endif // D2_DEFINED_D2GSPacketSrv0x7E
-#ifndef D2_DEFINED_D2GSPacketSrv0x81
-#define D2_DEFINED_D2GSPacketSrv0x81
-struct D2GSPacketSrv0x81 {
+#endif // D2_DEFINED_D2SCmdLoadMonsterCofsStrc
+#ifndef D2_DEFINED_D2SCmdUpdatePetParamsStrc
+#define D2_DEFINED_D2SCmdUpdatePetParamsStrc
+struct D2SCmdUpdatePetParamsStrc {
     /* 0x00 */ uint8_t nPacketId;
     /* 0x01 */ uint8_t nSkillId;
     /* 0x02 */ short nRosterType;
@@ -1811,61 +1811,61 @@ struct D2GSPacketSrv0x81 {
     /* 0x0C */ int nSeed2;
     /* 0x10 */ int nInitSeed;
 };
-#endif // D2_DEFINED_D2GSPacketSrv0x81
-#ifndef D2_DEFINED_D2GSPacketSrv0x82
-#define D2_DEFINED_D2GSPacketSrv0x82
-D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x82 {
+#endif // D2_DEFINED_D2SCmdUpdatePetParamsStrc
+#ifndef D2_DEFINED_D2SCmdLinkTownPortalStrc
+#define D2_DEFINED_D2SCmdLinkTownPortalStrc
+D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SCmdLinkTownPortalStrc {
     /* 0x00 */ uint8_t nPacketId; // Packet opcode (always 0x82)
     /* 0x01 */ uint32_t nOwnerGUID; // GUID of the roster entry/player
     /* 0x05 */ char szOwnerName[16]; // Null-terminated owner display name
     /* 0x15 */ uint32_t nSourceObjectGUID; // GUID of the portal or object being updated
     /* 0x19 */ uint32_t nPortalDestinationGUID; // GUID of the portal destination/level object
 }; __pragma(pack(pop)) D2_PACKED_END
-#endif // D2_DEFINED_D2GSPacketSrv0x82
-#ifndef D2_DEFINED_D2GSPacketSrv0x8B
-#define D2_DEFINED_D2GSPacketSrv0x8B
-D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x8B {
+#endif // D2_DEFINED_D2SCmdLinkTownPortalStrc
+#ifndef D2_DEFINED_D2SCmdPlayerButtonStrc
+#define D2_DEFINED_D2SCmdPlayerButtonStrc
+D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SCmdPlayerButtonStrc {
     /* 0x00 */ uint8_t nPacketId; // Packet opcode (0x8B)
     /* 0x01 */ uint32_t nUnitGUID; // GUID of the roster unit whose party flag changed
     /* 0x05 */ uint8_t bInParty; // Nonzero when unit is in player's party
 }; __pragma(pack(pop)) D2_PACKED_END
-#endif // D2_DEFINED_D2GSPacketSrv0x8B
-#ifndef D2_DEFINED_D2GSPacketSrv0x8E
-#define D2_DEFINED_D2GSPacketSrv0x8E
-D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x8E {
+#endif // D2_DEFINED_D2SCmdPlayerButtonStrc
+#ifndef D2_DEFINED_D2SCmdLinkDeadBodyStrc
+#define D2_DEFINED_D2SCmdLinkDeadBodyStrc
+D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SCmdLinkDeadBodyStrc {
     /* 0x00 */ uint8_t nPacketId;
     /* 0x01 */ bool nAssign;
     /* 0x02 */ int nOwnerGUID;
     /* 0x06 */ int nCorpseGUID;
 }; __pragma(pack(pop)) D2_PACKED_END
-#endif // D2_DEFINED_D2GSPacketSrv0x8E
-#ifndef D2_DEFINED_D2GSPacketSrv0x91
-#define D2_DEFINED_D2GSPacketSrv0x91
-struct D2GSPacketSrv0x91 {
+#endif // D2_DEFINED_D2SCmdLinkDeadBodyStrc
+#ifndef D2_DEFINED_D2SCmdWelcomeBackStrc
+#define D2_DEFINED_D2SCmdWelcomeBackStrc
+struct D2SCmdWelcomeBackStrc {
     /* 0x00 */ uint8_t nPacketId;
     /* 0x01 */ uint8_t nAct;
     /* 0x02 */ uint16_t nNpcID[12];
 };
-#endif // D2_DEFINED_D2GSPacketSrv0x91
-#ifndef D2_DEFINED_D2GSPacketSrv0x98
-#define D2_DEFINED_D2GSPacketSrv0x98
-D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x98 {
+#endif // D2_DEFINED_D2SCmdWelcomeBackStrc
+#ifndef D2_DEFINED_D2SCmdSetSpawnerMonsterStrc
+#define D2_DEFINED_D2SCmdSetSpawnerMonsterStrc
+D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SCmdSetSpawnerMonsterStrc {
     /* 0x00 */ uint8_t nPacketId;
     /* 0x01 */ uint32_t nUnitGUID;
     /* 0x05 */ uint16_t wValue;
 }; __pragma(pack(pop)) D2_PACKED_END
-#endif // D2_DEFINED_D2GSPacketSrv0x98
-#ifndef D2_DEFINED_D2GSPacketSrv0x9B
-#define D2_DEFINED_D2GSPacketSrv0x9B
-D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x9B {
+#endif // D2_DEFINED_D2SCmdSetSpawnerMonsterStrc
+#ifndef D2_DEFINED_D2SCmdDeadHirelingStrc
+#define D2_DEFINED_D2SCmdDeadHirelingStrc
+D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SCmdDeadHirelingStrc {
     /* 0x00 */ uint8_t nPacketId;
     /* 0x01 */ uint16_t wMercNameId;
     /* 0x03 */ uint32_t dwReviveCost;
 }; __pragma(pack(pop)) D2_PACKED_END
-#endif // D2_DEFINED_D2GSPacketSrv0x9B
-#ifndef D2_DEFINED_D2GSPacketSrv0xA3
-#define D2_DEFINED_D2GSPacketSrv0xA3
-D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0xA3 {
+#endif // D2_DEFINED_D2SCmdDeadHirelingStrc
+#ifndef D2_DEFINED_D2SCmdProgressiveSkillStrc
+#define D2_DEFINED_D2SCmdProgressiveSkillStrc
+D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SCmdProgressiveSkillStrc {
     /* 0x00 */ uint8_t nPacketId;
     /* 0x01 */ uint8_t nParam2;
     /* 0x02 */ uint16_t wSkillId;
@@ -1877,33 +1877,33 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0xA3 {
     /* 0x10 */ uint32_t dwValue3;
     /* 0x14 */ uint32_t dwValue4;
 }; __pragma(pack(pop)) D2_PACKED_END
-#endif // D2_DEFINED_D2GSPacketSrv0xA3
-#ifndef D2_DEFINED_D2GSPacketSrv0xA5
-#define D2_DEFINED_D2GSPacketSrv0xA5
-D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0xA5 {
-    D2GSPacketSrv0xA5() {}
-    D2GSPacketSrv0xA5(uint64_t v) { *reinterpret_cast<uint64_t*>(this) = v; }
+#endif // D2_DEFINED_D2SCmdProgressiveSkillStrc
+#ifndef D2_DEFINED_D2SCmdForceStopSkillStrc
+#define D2_DEFINED_D2SCmdForceStopSkillStrc
+D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SCmdForceStopSkillStrc {
+    D2SCmdForceStopSkillStrc() {}
+    D2SCmdForceStopSkillStrc(uint64_t v) { *reinterpret_cast<uint64_t*>(this) = v; }
     operator uint64_t() const { return *reinterpret_cast<const uint64_t*>(this); }
-    D2GSPacketSrv0xA5(uint8_t a0, uint8_t a1, uint32_t a2, uint16_t a3) : nPacketId(a0), nUnitType(a1), dwUnitGUID(a2), wSkillId(a3) {}
+    D2SCmdForceStopSkillStrc(uint8_t a0, uint8_t a1, uint32_t a2, uint16_t a3) : nPacketId(a0), nUnitType(a1), dwUnitGUID(a2), wSkillId(a3) {}
 
     /* 0x00 */ uint8_t nPacketId;
     /* 0x01 */ uint8_t nUnitType;
     /* 0x02 */ uint32_t dwUnitGUID;
     /* 0x06 */ uint16_t wSkillId;
 }; __pragma(pack(pop)) D2_PACKED_END
-#endif // D2_DEFINED_D2GSPacketSrv0xA5
-#ifndef D2_DEFINED_D2GSPacketSrv0xA7
-#define D2_DEFINED_D2GSPacketSrv0xA7
-D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0xA7 {
+#endif // D2_DEFINED_D2SCmdForceStopSkillStrc
+#ifndef D2_DEFINED_D2SCmdUnitStateOnExStrc
+#define D2_DEFINED_D2SCmdUnitStateOnExStrc
+D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SCmdUnitStateOnExStrc {
     /* 0x00 */ uint8_t nPacketId;
     /* 0x01 */ uint8_t nUnitType;
     /* 0x02 */ uint32_t dwUnitGUID;
     /* 0x06 */ uint8_t nStateId;
 }; __pragma(pack(pop)) D2_PACKED_END
-#endif // D2_DEFINED_D2GSPacketSrv0xA7
-#ifndef D2_DEFINED_D2GSPacketSrv0xA8
-#define D2_DEFINED_D2GSPacketSrv0xA8
-D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0xA8 {
+#endif // D2_DEFINED_D2SCmdUnitStateOnExStrc
+#ifndef D2_DEFINED_D2SCmdUnitStateOnValExStrc
+#define D2_DEFINED_D2SCmdUnitStateOnValExStrc
+D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SCmdUnitStateOnValExStrc {
     /* 0x00 */ uint8_t nPacketId; // 0xA8
     /* 0x01 */ uint8_t nUnitType;
     /* 0x02 */ int32_t nUnitGUID;
@@ -1911,43 +1911,43 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0xA8 {
     /* 0x07 */ uint8_t nStateId;
     /* 0x08 */ uint8_t aBitStream[244];
 }; __pragma(pack(pop)) D2_PACKED_END
-#endif // D2_DEFINED_D2GSPacketSrv0xA8
-#ifndef D2_DEFINED_D2GSPacketSrv0xA9
-#define D2_DEFINED_D2GSPacketSrv0xA9
-D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0xA9 {
+#endif // D2_DEFINED_D2SCmdUnitStateOnValExStrc
+#ifndef D2_DEFINED_D2SCmdUnitStateOffExStrc
+#define D2_DEFINED_D2SCmdUnitStateOffExStrc
+D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SCmdUnitStateOffExStrc {
     /* 0x00 */ uint8_t nPacketId;
     /* 0x01 */ uint8_t nUnitType;
     /* 0x02 */ uint32_t dwUnitGUID;
     /* 0x06 */ uint8_t nStateId;
 }; __pragma(pack(pop)) D2_PACKED_END
-#endif // D2_DEFINED_D2GSPacketSrv0xA9
-#ifndef D2_DEFINED_D2GSPacketSrv0xAA
-#define D2_DEFINED_D2GSPacketSrv0xAA
-D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0xAA {
+#endif // D2_DEFINED_D2SCmdUnitStateOffExStrc
+#ifndef D2_DEFINED_D2SCmdUnitStateAllExStrc
+#define D2_DEFINED_D2SCmdUnitStateAllExStrc
+D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SCmdUnitStateAllExStrc {
     /* 0x00 */ uint8_t nPacketId; // 0xAA
     /* 0x01 */ uint8_t nUnitType;
     /* 0x02 */ int32_t nUnitGUID;
     /* 0x06 */ uint8_t nPacketSize;
     /* 0x07 */ uint8_t aBitStream[244];
 }; __pragma(pack(pop)) D2_PACKED_END
-#endif // D2_DEFINED_D2GSPacketSrv0xAA
-#ifndef D2_DEFINED_D2GSPacketSrv0xAB
-#define D2_DEFINED_D2GSPacketSrv0xAB
-D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0xAB {
+#endif // D2_DEFINED_D2SCmdUnitStateAllExStrc
+#ifndef D2_DEFINED_D2SCmdHealthUpdateStrc
+#define D2_DEFINED_D2SCmdHealthUpdateStrc
+D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SCmdHealthUpdateStrc {
     /* 0x00 */ uint8_t nPacketId;
     /* 0x01 */ uint8_t nUnitType;
     /* 0x02 */ uint32_t dwUnitGUID;
     /* 0x06 */ uint8_t nHpPercent128;
 }; __pragma(pack(pop)) D2_PACKED_END
-#endif // D2_DEFINED_D2GSPacketSrv0xAB
-#ifndef D2_DEFINED_D2GSPacketSrv0xAE
-#define D2_DEFINED_D2GSPacketSrv0xAE
-D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0xAE {
+#endif // D2_DEFINED_D2SCmdHealthUpdateStrc
+#ifndef D2_DEFINED_D2SCmdWardenDataStrc
+#define D2_DEFINED_D2SCmdWardenDataStrc
+D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SCmdWardenDataStrc {
     /* 0x00 */ uint8_t nPacketId; // 0xAE
     /* 0x01 */ uint16_t nDataSize; // word SI
     /* 0x03 */ uint8_t aData[509];
 }; __pragma(pack(pop)) D2_PACKED_END
-#endif // D2_DEFINED_D2GSPacketSrv0xAE
+#endif // D2_DEFINED_D2SCmdWardenDataStrc
 #ifndef D2_DEFINED_D2HireablesListStrc
 #define D2_DEFINED_D2HireablesListStrc
 struct D2HireablesListStrc {

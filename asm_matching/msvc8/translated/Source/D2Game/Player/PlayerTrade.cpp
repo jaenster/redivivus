@@ -1408,7 +1408,7 @@ void __fastcall TradeRestoreInventoryFromBackup(::SGAMEDATA * pGame, D2UnitStrc 
 // 1.14d mac: 0020fb90
 void __fastcall SendEventMsg(D2UnitStrc * pUnit, uint8_t nMessageType, char * szName) {
     int nReturnValue;
-    D2Packet0x5aEventStructure sEventPacket;
+    D2SCmdSystemMsgStrc sEventPacket;
     memset(&sEventPacket, 0, sizeof(sEventPacket));
     sEventPacket.nPacketId = 'Z';
     sEventPacket.nMessageType = nMessageType;
@@ -2158,7 +2158,7 @@ eD2ServerIncomingStatus __fastcall ClickButton(::SGAMEDATA * pGame, D2UnitStrc *
               return SERVERSTATUS_OK;
             }
 
-            D2GSPacketSrv0x78 sPacket;
+            D2SCmdTradeNameStrc sPacket;
             sPacket.nPacketId = 0x78;
             memcpy(sPacket.szName, GAME::Clients::GetCharName(UNIT::SUnit::UnitGetClient(pTradePartner, ".\\PLAYER\\PlrTrade.cpp", 0xb76)), sizeof(sPacket.szName));
             sPacket.szName[15] = '\0';

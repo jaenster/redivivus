@@ -5105,7 +5105,7 @@ void __stdcall FreeItemGfxCache() {
 // EDI is not an argument: the body never reads it.
 // 1.14d mac: 000b9dbc
 void HandleGambleMessage() {
-    D2Packet0x5aEventStructure byMsgType;
+    D2SCmdSystemMsgStrc byMsgType;
     g_nCurrentInventoryPage = 1;
     D2UnitStrc* pCursorItem_lcl = UNIT::Player::GetPlayerUnitUI();
     pCursorItem_lcl = D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pCursorItem_lcl->pInventory);

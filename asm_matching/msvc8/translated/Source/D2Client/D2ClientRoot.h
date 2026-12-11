@@ -17,7 +17,7 @@
 // Forward declarations
 struct CMDPARAMS;
 struct D2EscMenuItemStrc;
-struct D2GSPacketSrv0x50;
+struct D2SCmdQuestDataStrc;
 struct D2RC4StateStrc;
 struct D2StatListExStrc;
 struct D2UIMouseMsgStrc;
@@ -158,7 +158,7 @@ int __stdcall GetTradePlayerGoldAmount();
 void __fastcall TradeSendGoldToPartner(uint32_t nGoldAmount);
 int __stdcall TradeIsTradeThrottled();
 void __stdcall ShopFreeAssets();
-void __fastcall SCmdQuestSpecial(struct D2GSPacketSrv0x50 * pPacket);
+void __fastcall SCmdQuestSpecial(struct D2SCmdQuestDataStrc * pPacket);
 // Handles GS→client packet 0x5E (quest availability update): copies 37 bytes (9 dwords + 1 byte) from packet payload into aQuestAvailabilityPacket global buffer, then sets bReceivedQuestAvailabilityPacket=1.
 void __fastcall SCmdQuestPickS(char * pBytes);
 int __stdcall HasReceivedQuestAvailability(int param_1);

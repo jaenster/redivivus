@@ -16,9 +16,9 @@
 
 // Forward declarations
 struct D2BitBufferStrc;
-struct D2GSPacketSrv0x2A;
-struct D2GSPacketSrv0x50;
-struct D2GSPacketSrv0x91;
+struct D2SCmdTransactionResultsStrc;
+struct D2SCmdQuestDataStrc;
+struct D2SCmdWelcomeBackStrc;
 struct D2UnitStrc;
 struct EHExceptionRecord;
 struct EHRegistrationNode;
@@ -137,7 +137,7 @@ void __fastcall SubmitItem(DWORD dwItemId);
 void __fastcall CheckNpcForShop(struct D2UnitStrc * pUnit);
 void __stdcall Init();
 void __stdcall Shutdown();
-void __fastcall SetTransactionMode(struct D2GSPacketSrv0x50 * pMsg);
+void __fastcall SetTransactionMode(struct D2SCmdQuestDataStrc * pMsg);
 void __fastcall ReadGameQuestRecord(uint8_t * pQuestBits);
 void __fastcall SetInventoryNeedsRefreshThunk(struct D2UnitStrc * pNpcUnit);
 void __stdcall ExecuteShopTransaction(int32_t bSkipConfirm, uint8_t byMode);
@@ -168,7 +168,7 @@ int __stdcall IsAnyNpcDialogOpen();
 int __stdcall GetCurrentShopMode();
 // Packet S->C 0x91 body, called by SCmdWelcomeBack.
 // Reads 12 word NPC class ids from the packet at +2. For each id below the MonStats count, sets bUpdated = 1 on every D2NPCSpeech entry with that nNpcID. Nothing in it is about trade or money.
-void __fastcall MarkNpcSpeechesUpdated(struct D2GSPacketSrv0x91 * pBytes);
+void __fastcall MarkNpcSpeechesUpdated(struct D2SCmdWelcomeBackStrc * pBytes);
 uint8_t * __fastcall Unknown1(uint8_t * pData);
 // Shared callback of the Imbue (Charsi, string 4017), Add Sockets (Larzuk, 22748) and Personalize (Anya, 22749) menu options: frees the NPC dialog, closes UI_NPCMENU, resets the cursor and hover state, sets the NPC UI state to 7 and gnNpcMenuTransactionType to 0, then opens the cube-style item panel for the current NPC (OpenHoradricCubeWithNpcInteraction(nCurrentInteractedNpcGUID)). Returns 1.
 // Evidence: the only 3 references are the NPCMENU_Enable{CharsiImbue,LarzukSocket,AnyaPersonalize}Option stores; which service runs is chosen by the NPC, not here.
@@ -263,7 +263,7 @@ int __stdcall ReopenTalkDialog();
 int __stdcall ShowAkaraRespecConfirm();
 int __stdcall MercListDrawCallback();
 int __stdcall BuildMercHireMenu();
-void __fastcall HandleTradePacket(struct D2GSPacketSrv0x2A * pPacket);
+void __fastcall HandleTradePacket(struct D2SCmdTransactionResultsStrc * pPacket);
 // Kashya (monstats 150) menu row 11: adds option string 3397 (NPCMenuHire, "Hire") with callback BuildMercHireMenu (count 2->3). Returns 1.
 // Called from the NPC quest table (entry 2: quest 2, state flag 0, Sisters' Burial Grounds) and from sHandleMenuSelection when the player level is 8 or more.
 int __stdcall EnableKashyaHireOption();

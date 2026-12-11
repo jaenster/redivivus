@@ -70,9 +70,9 @@ struct D2Game_Line0x13af {
 };
 
 #endif // D2_MODULE_D2Game
-#ifndef D2_DEFINED_D2Packet0x5aEventStructure
-#define D2_DEFINED_D2Packet0x5aEventStructure
-D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2Packet0x5aEventStructure {
+#ifndef D2_DEFINED_D2SCmdSystemMsgStrc
+#define D2_DEFINED_D2SCmdSystemMsgStrc
+D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SCmdSystemMsgStrc {
     /* 0x00 */ uint8_t nPacketId;
     /* 0x01 */ uint8_t nMessageType;
     /* 0x02 */ uint8_t nColor;
@@ -82,7 +82,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2Packet0x5aEventStructure {
     /* 0x18 */ char szName2[16];
 }; __pragma(pack(pop)) D2_PACKED_END
 
-#endif // D2_DEFINED_D2Packet0x5aEventStructure
+#endif // D2_DEFINED_D2SCmdSystemMsgStrc
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
 D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2PacketD2GS_SC_0xFFFD {
     /* 0x00 */ uint8_t nPacketSubType;

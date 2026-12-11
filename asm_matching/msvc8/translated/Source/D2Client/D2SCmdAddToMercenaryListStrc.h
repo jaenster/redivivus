@@ -15,12 +15,12 @@
 #include "Source/D2Headers/d2_platform.h"
 
 // Data types
-#ifndef D2_DEFINED_D2GSPacketSrv0x4E
-#define D2_DEFINED_D2GSPacketSrv0x4E
-D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketSrv0x4E {
+#ifndef D2_DEFINED_D2SCmdAddToMercenaryListStrc
+#define D2_DEFINED_D2SCmdAddToMercenaryListStrc
+D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SCmdAddToMercenaryListStrc {
     /* 0x00 */ uint8_t nPacketId;
     /* 0x01 */ short nNameStringID;
     /* 0x03 */ int nSeed;
 }; __pragma(pack(pop)) D2_PACKED_END
 
-#endif // D2_DEFINED_D2GSPacketSrv0x4E
+#endif // D2_DEFINED_D2SCmdAddToMercenaryListStrc
