@@ -948,7 +948,7 @@ uint32_t __fastcall SkillCheckAuraRange(D2SkillStrc * pSkill, D2UnitStrc * pUnit
     return 0;
 }
 
-// Client-side aura movement handler: checks SkillCheckAuraRange for the active aura skill; if the caster is in range, records last skill hits for unk1 and unk3|Poison aura types, then interpolates the caster's position along the remaining steps toward the target and calls sMovePlayerToPosition. Falls back to sExecuteModeBasedAction if the caster has left range.
+// Client-side aura movement handler: checks SkillCheckAuraRange for the active aura skill; if the caster is in range, records last skill hits for LifeDrain and StaminaDrain|Poison aura types, then interpolates the caster's position along the remaining steps toward the target and calls sMovePlayerToPosition. Falls back to sExecuteModeBasedAction if the caster has left range.
 static int sExecuteSkillWithAura(D2UnderMouseStrc * pUnderMouse, eD2UnitType eTargetUnitType, int32_t nTargetGUID) {
     int32_t nSrcXPos;
     int32_t nDstX;
@@ -976,10 +976,10 @@ static int sExecuteSkillWithAura(D2UnderMouseStrc * pUnderMouse, eD2UnitType eTa
         return 1;
       }
       if (*(uint8_t*)&pUnderMouse->flags & 1) {
-        D2Common::Skills::StoreLastSkillHit(unk1, pUnderMouse->pPlayer, eTargetUnitType, nTargetGUID);
+        D2Common::Skills::StoreLastSkillHit(LifeDrain, pUnderMouse->pPlayer, eTargetUnitType, nTargetGUID);
       }
       if (*(uint8_t*)&pUnderMouse->flags & 2) {
-        D2Common::Skills::StoreLastSkillHit(unk3 | Poison, pUnderMouse->pPlayer, eTargetUnitType, nTargetGUID);
+        D2Common::Skills::StoreLastSkillHit(StaminaDrain | Poison, pUnderMouse->pPlayer, eTargetUnitType, nTargetGUID);
       }
 
       nStepsRemaining = nTotalDist - nCurDist;
@@ -1041,10 +1041,10 @@ static void __stdcall sExecuteSkillAtUnit(eD2UnitType eTargetUnitType, int32_t n
         if (!(*(uint8_t*)&pUnderMouse->flags & 0x20)) {
           UnitMode::ExecuteSkillAction(pUnderMouse->nAttackActionType, pUnderMouse->pPlayer, eTargetUnitType, nTargetGUID, 0);
           if (*(uint8_t*)&pUnderMouse->flags & 1) {
-            D2Common::Skills::StoreLastSkillHit(unk1, pUnderMouse->pPlayer, eTargetUnitType, nTargetGUID);
+            D2Common::Skills::StoreLastSkillHit(LifeDrain, pUnderMouse->pPlayer, eTargetUnitType, nTargetGUID);
           }
           if (*(uint8_t*)&pUnderMouse->flags & 2) {
-            D2Common::Skills::StoreLastSkillHit(unk3 | Poison, pUnderMouse->pPlayer, eTargetUnitType, nTargetGUID);
+            D2Common::Skills::StoreLastSkillHit(StaminaDrain | Poison, pUnderMouse->pPlayer, eTargetUnitType, nTargetGUID);
           }
           return;
         }
