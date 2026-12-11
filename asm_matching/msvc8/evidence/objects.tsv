@@ -32,10 +32,10 @@ start	name	tu	kind	live_in	foreign_callers	sourcefile	caller_sourcefiles
 00447fd0	D2Multi::ComCallback::sAddUserToChannelList	D2Multi/ComCallback	convention	ecx+edx			
 004481f0	D2Multi::ComCallback::BroadcastChatMessage	D2Multi/ComCallback	convention	ecx	D2Multi/OOGUtilities:1		
 0044f820	TSHashObject<>::Destructor	D2Client/GAME/stpl_SGAMEDATA	convention	ecx	D2Client/GAME/Game/stpl_SGAMEDATA:2, D2Game/GAME/stpl_SGAMEDATA:1		
-0044f890	UnlinkNode_Unreferenced	D2Client/GAME/stpl_SGAMEDATA	convention	ecx			
+0044f890	UnlinkNode2	D2Client/GAME/stpl_SGAMEDATA	convention	ecx			
 0044f930	USGAMEDATA::TSExplicitList<>::UnlinkAll	D2Client/GAME/stpl_SGAMEDATA	convention	ecx	D2Client/GAME/Game/stpl_SGAMEDATA:1		
 0044fa00	TSHashTable<>::InternalClear	D2Client/GAME/stpl_SGAMEDATA	convention	ecx	D2Client/GAME/Game/stpl_SGAMEDATA:2		
-0044fdd0	Destructor_Unreferenced2	D2Client/GAME/Game/stpl_SGAMEDATA	convention	ecx			
+0044fdd0	Destructor3	D2Client/GAME/Game/stpl_SGAMEDATA	convention	ecx			
 004500a0	TSHashObjectChunk<>::ScalarDeletingDestructor	D2Client/GAME/Game/stpl_SGAMEDATA	convention	ecx			
 00450210	TSHashTable<>::Destructor	D2Client/GAME/Game/stpl_SGAMEDATA	convention	ecx			
 00450520	TSHashTable<>::Destroy	D2Client/GAME/Game/stpl_SGAMEDATA	convention	ecx			
@@ -165,7 +165,7 @@ start	name	tu	kind	live_in	foreign_callers	sourcefile	caller_sourcefiles
 0060df10	D2Common::Chat::Ignorelist::IgnoreList::AppendLineToFile	D2Common/Chat/Ignorelist/IgnoreList	convention	ecx			
 0060dff0	D2Common::Chat::Ignorelist::ParsePattern	D2Common/Chat/Ignorelist	convention	ecx			
 0060e7a0	TSHashTable<>::Delete	D2Common/Chat/stpl_StringEntryNode	convention	ecx			
-0060e9e0	CopyConstructor_Unreferenced	D2Common/Chat/stpl_StringEntryNode	convention	ecx			
+0060e9e0	CopyConstructor2	D2Common/Chat/stpl_StringEntryNode	convention	ecx			
 0060eaa0	TSHashTable<>::Next	D2Common/Chat/stpl_StringEntryNode	convention	ecx	D2Common/Chat/Ignorelist/IgnoreList:1		
 0060eae0	TSHashObject<>::Destructor	D2Common/Chat/stpl_StringEntryNode	convention	ecx	D2Common/Chat/Ignorelist/stpl_StringEntryNode:1		
 0060eb70	TSHashTable<>::InternalClear	D2Common/Chat/stpl_StringEntryNode	convention	ecx	D2Common/Chat/Ignorelist/stpl_StringEntryNode:2		

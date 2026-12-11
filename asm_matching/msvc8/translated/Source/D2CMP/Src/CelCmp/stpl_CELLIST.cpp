@@ -20,7 +20,7 @@ typedef _EXCEPTION_DISPOSITION (*pfnEHHandlerRoutine)(EHExceptionRecord * pExcep
 template void TSExplicitList<CELLIST, -572662307>::Destructor();
 
 // stpl-orphan: a COMDAT copy in TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, 16> that no member owns
-void __fastcall Destructor_Unreferenced(TSExplicitList<TSHashObjectChunk<::CELLIST, HASHKEY_NONE>, 16>* pThis, int) {
+void __fastcall Destructor2(TSExplicitList<TSHashObjectChunk<::CELLIST, HASHKEY_NONE>, 16>* pThis, int) {
     TSLink<TSHashObjectChunk<::CELLIST, HASHKEY_NONE>>** pBackLink;
     pThis->UnlinkAll();
     TSLink<TSHashObjectChunk<::CELLIST, HASHKEY_NONE>>* pTVar1 = &pThis->m_terminator;
@@ -55,7 +55,7 @@ template<> TSExplicitList<::CELLIST, -572662307>* TSExplicitList<CELLIST, -57266
 }
 
 // stpl-orphan: a COMDAT copy in TSExplicitList<CELLIST, -572662307> that no member owns
-void __fastcall Destructor_Unreferenced2(TSExplicitList<::CELLIST, -572662307>* pThis, int) {
+void __fastcall Destructor3(TSExplicitList<::CELLIST, -572662307>* pThis, int) {
     TSLink<::CELLIST>** pBackLink;
     pThis->UnlinkAll();
     TSLink<::CELLIST>* pTVar1 = &pThis->m_terminator;
@@ -87,7 +87,7 @@ template<> ::CELLIST * TSExplicitList<CELLIST, -572662307>::DeleteNode(::CELLIST
 }
 
 // stpl-orphan: a COMDAT copy in D2CMP::SRC::CelCmp::CELLIST that no member owns
-void __fastcall Destructor_Unreferenced(::CELLIST * pThis, int) {
+void __fastcall Destructor2(::CELLIST * pThis, int) {
     pThis->Destructor();
 }
 
@@ -181,7 +181,7 @@ template<> void TSGrowableArray<TSExplicitList<CELLIST, -572662307>>::Reserve(ui
 
 // stpl-orphan: a COMDAT copy in TSGrowableArray<TSExplicitList<CELLIST, -572662307>> that no member owns
 // JMP thunk
-void __fastcall Destructor_UnwindThunk(TSGrowableArray<TSExplicitList<CELLIST, -572662307>> * pThis, int) {
+void __fastcall DestructorUnwindThunk(TSGrowableArray<TSExplicitList<CELLIST, -572662307>> * pThis, int) {
     pThis->Destructor();
 }
 
@@ -190,7 +190,7 @@ template<> ::CELLIST * TSExportTableSimple<CELLIST, HCELLIST__*, 0>::Ptr(uint32_
     return pCVar1;
 }
 
-template<> void TSGrowableArray<TSExplicitList<CELLIST, -572662307>>::Destructor_UnwindThunk_Unref_00603270() {
+template<> void TSGrowableArray<TSExplicitList<CELLIST, -572662307>>::DestructorUnwindThunk4() {
     ((TSGrowableArray<::CELLIST>*)this)->Destructor();
 }
 
@@ -355,7 +355,7 @@ template<> TSHashObjectChunk<::CELLIST, HASHKEY_NONE>* TSHashObjectChunk<CELLIST
 }
 
 // stpl-orphan: a COMDAT copy in TSGrowableArray<TSExplicitList<CELLIST, -572662307>> that no member owns
-void __fastcall SetCount_Unreferenced(TSGrowableArray<TSExplicitList<CELLIST, -572662307>> * pThis, int, uint32_t nCount) {
+void __fastcall SetCount2(TSGrowableArray<TSExplicitList<CELLIST, -572662307>> * pThis, int, uint32_t nCount) {
     pThis->SetCount(nCount);
 }
 
@@ -459,7 +459,7 @@ template<> void TSGrowableArray<CELLIST>::ReserveNoRound(uint32_t nCount) {
     this->ReallocData(nRequiredCapacity);
 }
 
-template<> void TSGrowableArray<TSExplicitList<CELLIST, -572662307>>::Destructor_UnwindThunk_Unref_00604460() {
+template<> void TSGrowableArray<TSExplicitList<CELLIST, -572662307>>::DestructorUnwindThunk5() {
     ((TSGrowableArray<::CELLIST>*)this)->New();
 }
 
@@ -596,7 +596,7 @@ template<> __declspec(noinline) inline ::CELLIST * TSHashTable<CELLIST, HASHKEY_
     return pNewEntry;
 }
 
-template<> void TSGrowableArray<TSExplicitList<CELLIST, -572662307>>::Destructor_UnwindThunk_Unref_00604800() {
+template<> void TSGrowableArray<TSExplicitList<CELLIST, -572662307>>::DestructorUnwindThunk6() {
     ((TSHashTableReuse<::CELLIST, HASHKEY_NONE, 0>*)this)->TSHashTableReuse<::CELLIST, HASHKEY_NONE, 0>::~TSHashTableReuse();
 }
 

@@ -26,7 +26,7 @@
       "dh": "ed1e8824"
     },
     {
-      "name": "Destructor_Unreferenced",
+      "name": "Destructor2",
       "address": "0044fc20",
       "lines": [
         {
@@ -36,7 +36,7 @@
       ],
       "namespace": "TSExplicitList<TSHashObjectChunk<SGAMEDATA, HASHKEY_NONE>, 16>",
       "calledFunctions": [
-        "Destructor_Unreferenced",
+        "Destructor2",
         "UnlinkAll"
       ],
       "usedTypes": [
@@ -107,7 +107,7 @@
       ]
     },
     {
-      "name": "Unreferenced_0044fd50",
+      "name": "HashObjectDestructorThunk2",
       "address": "0044fd50",
       "lines": [
         {
@@ -117,7 +117,7 @@
       ],
       "namespace": "TSExplicitList<SGAMEDATA, -572662307>",
       "calledFunctions": [
-        "Unreferenced_0044fd50",
+        "HashObjectDestructorThunk2",
         "Destructor"
       ],
       "usedTypes": [
@@ -157,7 +157,7 @@
       "dh": "279626ed"
     },
     {
-      "name": "Destructor_Unreferenced2",
+      "name": "Destructor3",
       "address": "0044fdd0",
       "lines": [
         {
@@ -167,7 +167,7 @@
       ],
       "namespace": "TSExplicitList<SGAMEDATA, -572662307>",
       "calledFunctions": [
-        "Destructor_Unreferenced2",
+        "Destructor3",
         "UnlinkAll"
       ],
       "usedTypes": [
@@ -241,7 +241,7 @@
       "dh": "5105c2cb"
     },
     {
-      "name": "Unreferenced_0044ffe0",
+      "name": "GrowableArrayDestructorThunk",
       "address": "0044ffe0",
       "lines": [
         {
@@ -251,7 +251,7 @@
       ],
       "namespace": "TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>>",
       "calledFunctions": [
-        "Unreferenced_0044ffe0",
+        "GrowableArrayDestructorThunk",
         "Destructor"
       ],
       "usedTypes": [
@@ -260,7 +260,7 @@
       "dh": "1b108c2d"
     },
     {
-      "name": "Unreferenced_0044fff0",
+      "name": "UnlinkAndDestroy",
       "address": "0044fff0",
       "lines": [
         {
@@ -270,7 +270,7 @@
       ],
       "namespace": "TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>>",
       "calledFunctions": [
-        "Unreferenced_0044fff0",
+        "UnlinkAndDestroy",
         "Destructor"
       ],
       "usedTypes": [
@@ -285,7 +285,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00450030",
+      "name": "Constructor2",
       "address": "00450030",
       "lines": [
         {
@@ -295,7 +295,7 @@
       ],
       "namespace": "TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>>",
       "calledFunctions": [
-        "Unreferenced_00450030"
+        "Constructor2"
       ],
       "usedTypes": [
         "TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>>"
@@ -341,7 +341,7 @@
       ]
     },
     {
-      "name": "Destructor_UnwindThunk",
+      "name": "DestructorUnwindThunk",
       "address": "00450090",
       "lines": [],
       "namespace": "TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>>",
@@ -480,7 +480,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00450350",
+      "name": "Unknown1",
       "address": "00450350",
       "lines": [
         {
@@ -490,7 +490,7 @@
       ],
       "namespace": "TSExplicitList<SGAMEDATA, -572662307>",
       "calledFunctions": [
-        "Unreferenced_00450350"
+        "Unknown1"
       ],
       "usedTypes": [
         "uint32_t"
@@ -504,7 +504,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00450370",
+      "name": "Unknown2",
       "address": "00450370",
       "lines": [
         {
@@ -514,7 +514,7 @@
       ],
       "namespace": "TSExplicitList<SGAMEDATA, -572662307>",
       "calledFunctions": [
-        "Unreferenced_00450370"
+        "Unknown2"
       ],
       "usedTypes": [
         "uint32_t"
@@ -765,7 +765,7 @@
       "dh": "42b90399"
     },
     {
-      "name": "SetCount_Unreferenced",
+      "name": "SetCount2",
       "address": "00450680",
       "lines": [
         {
@@ -775,7 +775,7 @@
       ],
       "namespace": "TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>>",
       "calledFunctions": [
-        "SetCount_Unreferenced",
+        "SetCount2",
         "SetCount"
       ],
       "usedTypes": [

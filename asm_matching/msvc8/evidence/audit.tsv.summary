@@ -1,4 +1,4 @@
-tree 0a36eec61-dirty; compiler sp1; flags /O2 /Oy- /Ob1 /EHsc /GS /MT /W1 /D WIN32 /D NDEBUG /D _WINDOWS /D D2_OS_WIN=1 /D D2_ARCH_X86=1 /D D2_TARGET_CLIENT=1; D2Client /GS-; D2DDraw /GS-; D2Direct3D /GS-; D2Gdi /GS-; D2Glide /GS-; D2Launch /GS-; D2MCPClient /GS-; D2Multi /GS-; D2Sound /GS-; D2Win /GS-; D2gfx /GS-; Fog /EHa; D2Hell /Y- /O1 /Oy- /Ob1; crashy /Y- /GL /DWINSOCK_API_LINKAGE=DECLSPEC_IMPORT; zlib /Y- /Ob2; 6 units with flags of their own; 1 units in /LTCG links of their own
+tree 14d8d7004-dirty; compiler sp1; flags /O2 /Oy- /Ob1 /EHsc /GS /MT /W1 /D WIN32 /D NDEBUG /D _WINDOWS /D D2_OS_WIN=1 /D D2_ARCH_X86=1 /D D2_TARGET_CLIENT=1; D2Client /GS-; D2DDraw /GS-; D2Direct3D /GS-; D2Gdi /GS-; D2Glide /GS-; D2Launch /GS-; D2MCPClient /GS-; D2Multi /GS-; D2Sound /GS-; D2Win /GS-; D2gfx /GS-; Fog /EHa; D2Hell /Y- /O1 /Oy- /Ob1; crashy /Y- /GL /DWINSOCK_API_LINKAGE=DECLSPEC_IMPORT; zlib /Y- /Ob2; 6 units with flags of their own; 1 units in /LTCG links of their own
 Without the C runtime: 14871 of 14887 functions MATCH (99.89%), 2597789 of 2612819 bytes (99.42%)
   runtime left out: 868 functions (146015 bytes): libmap pairs, the library run 00681a48..006b00b3, import thunks, runtime.tsv
   prebuilt library left out: 16 functions (4397 bytes): byte-identical to the prebuilt library objects in prebuilt.tsv
@@ -22,6 +22,6 @@ mapped and compared: 15676
   MISSING                0
 matched code: 2702878 bytes (97.74% of the original)
   of which the statically linked runtime (libmap.tsv): 632 compared (127333 bytes), 573 MATCH (102923 bytes)
-pairings by funcmap tier: sourcemap 14837, lib-exact 512, exact 111, lib-order 81, name 75, lib-similar 39, bracket 11, votes 7, calls 3
-globals seen at aligned instructions: 3784, of which consistent 3750 (datamap.tsv)
-self-check, names carrying their own address: 955 agree, 0 elsewhere
+pairings by funcmap tier: sourcemap 14912, lib-exact 512, exact 111, lib-order 81, lib-similar 39, bracket 11, votes 7, calls 3
+globals seen at aligned instructions: 3783, of which consistent 3749 (datamap.tsv)
+self-check, names carrying their own address: 221 agree, 0 elsewhere

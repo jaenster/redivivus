@@ -40,7 +40,7 @@
       "namespace": ""
     },
     {
-      "name": "LINKEDLIST_UnlinkSelf_Unref_0044ddd0",
+      "name": "LinkedListUnlinkSelf",
       "address": "0044ddd0",
       "lines": [
         {
@@ -50,7 +50,7 @@
       ],
       "namespace": "TSLink<SGAMEDATA>",
       "calledFunctions": [
-        "LINKEDLIST_UnlinkSelf_Unref_0044ddd0"
+        "LinkedListUnlinkSelf"
       ],
       "usedTypes": [
         "StormLinkStrc"
@@ -101,7 +101,7 @@
       "namespace": ""
     },
     {
-      "name": "Unreferenced_0044de40",
+      "name": "Unknown1",
       "address": "0044de40",
       "lines": [
         {
@@ -111,12 +111,12 @@
       ],
       "namespace": "TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>>",
       "calledFunctions": [
-        "Unreferenced_0044de40"
+        "Unknown1"
       ],
       "dh": "0a82b77a"
     },
     {
-      "name": "NextLink_Unreferenced",
+      "name": "NextLink2",
       "address": "0044de60",
       "lines": [
         {
@@ -126,7 +126,7 @@
       ],
       "namespace": "TSLink<SGAMEDATA>",
       "calledFunctions": [
-        "NextLink_Unreferenced"
+        "NextLink2"
       ],
       "usedTypes": [
         "TSLink<SGAMEDATA>",
@@ -293,7 +293,7 @@
       ]
     },
     {
-      "name": "Unreferenced_0044ed40",
+      "name": "TSLinkConstructor",
       "address": "0044ed40",
       "lines": [
         {
@@ -303,7 +303,7 @@
       ],
       "namespace": "TSExplicitList<SGAMEDATA, -572662307>",
       "calledFunctions": [
-        "Unreferenced_0044ed40"
+        "TSLinkConstructor"
       ],
       "usedTypes": [
         "uint32_t"
@@ -317,7 +317,7 @@
       ]
     },
     {
-      "name": "LINKEDLIST_UnlinkSelf_Unref_0044ed50",
+      "name": "LinkedListUnlinkSelf",
       "address": "0044ed50",
       "lines": [
         {
@@ -327,7 +327,7 @@
       ],
       "namespace": "TSExplicitList<SGAMEDATA, -572662307>",
       "calledFunctions": [
-        "LINKEDLIST_UnlinkSelf_Unref_0044ed50"
+        "LinkedListUnlinkSelf"
       ],
       "usedTypes": [
         "StormLinkStrc"
@@ -341,7 +341,7 @@
       ]
     },
     {
-      "name": "Unreferenced_0044ed90",
+      "name": "TSLinkConstructor2",
       "address": "0044ed90",
       "lines": [
         {
@@ -351,7 +351,7 @@
       ],
       "namespace": "TSExplicitList<SGAMEDATA, -572662307>",
       "calledFunctions": [
-        "Unreferenced_0044ed90"
+        "TSLinkConstructor2"
       ],
       "usedTypes": [
         "uint32_t"
@@ -365,7 +365,7 @@
       ]
     },
     {
-      "name": "Link_Unreferenced",
+      "name": "Link2",
       "address": "0044eda0",
       "lines": [
         {
@@ -375,7 +375,7 @@
       ],
       "namespace": "TSExplicitList<SGAMEDATA, -572662307>",
       "calledFunctions": [
-        "Link_Unreferenced"
+        "Link2"
       ],
       "usedTypes": [
         "SGAMEDATA",
@@ -448,7 +448,7 @@
       ]
     },
     {
-      "name": "SetLinkOffset_Unreferenced",
+      "name": "SetLinkOffset2",
       "address": "0044ee30",
       "lines": [
         {
@@ -458,7 +458,7 @@
       ],
       "namespace": "TSExplicitList<SGAMEDATA, -572662307>",
       "calledFunctions": [
-        "SetLinkOffset_Unreferenced"
+        "SetLinkOffset2"
       ],
       "usedTypes": [
         "TSExplicitList<SGAMEDATA, -572662307>",
@@ -522,7 +522,7 @@
       "dh": "70ebca02"
     },
     {
-      "name": "UnlinkNode_Unreferenced",
+      "name": "UnlinkNode2",
       "address": "0044f890",
       "lines": [
         {
@@ -532,7 +532,7 @@
       ],
       "namespace": "TSExplicitList<SGAMEDATA, -572662307>",
       "calledFunctions": [
-        "UnlinkNode_Unreferenced"
+        "UnlinkNode2"
       ],
       "usedTypes": [
         "SGAMEDATA",
@@ -633,7 +633,7 @@
       "namespace": ""
     },
     {
-      "name": "Unreferenced_0044f9d0",
+      "name": "TSListConstructor",
       "address": "0044f9d0",
       "lines": [
         {
@@ -643,7 +643,7 @@
       ],
       "namespace": "TSExplicitList<SGAMEDATA, -572662307>",
       "calledFunctions": [
-        "Unreferenced_0044f9d0"
+        "TSListConstructor"
       ],
       "usedTypes": [
         "StormLinkedListStrc"
@@ -657,7 +657,7 @@
       ]
     },
     {
-      "name": "Unreferenced_0044f9f0",
+      "name": "HashObjectDestructorThunk",
       "address": "0044f9f0",
       "lines": [
         {
@@ -667,7 +667,7 @@
       ],
       "namespace": "TSExplicitList<SGAMEDATA, -572662307>",
       "calledFunctions": [
-        "Unreferenced_0044f9f0",
+        "HashObjectDestructorThunk",
         "Destructor"
       ],
       "usedTypes": [
@@ -705,7 +705,7 @@
       ]
     },
     {
-      "name": "Destructor_Unreferenced",
+      "name": "Destructor2",
       "address": "0044fa90",
       "lines": [
         {
@@ -715,7 +715,7 @@
       ],
       "namespace": "TSExplicitList<SGAMEDATA, -572662307>",
       "calledFunctions": [
-        "Destructor_Unreferenced",
+        "Destructor2",
         "UnlinkAll"
       ],
       "usedTypes": [
@@ -784,7 +784,7 @@
       "dh": "15076fa2"
     },
     {
-      "name": "Unreferenced_0044fb50",
+      "name": "PlacementConstructor",
       "address": "0044fb50",
       "lines": [
         {
@@ -794,7 +794,7 @@
       ],
       "namespace": "TSExplicitList<SGAMEDATA, -572662307>",
       "calledFunctions": [
-        "Unreferenced_0044fb50"
+        "PlacementConstructor"
       ],
       "usedTypes": [
         "TSExplicitList<SGAMEDATA, -572662307>"
@@ -802,7 +802,7 @@
       "dh": "c89180a5"
     },
     {
-      "name": "CopyConstructor_Unreferenced",
+      "name": "CopyConstructor2",
       "address": "0044fb80",
       "lines": [
         {
@@ -812,7 +812,7 @@
       ],
       "namespace": "TSExplicitList<SGAMEDATA, -572662307>",
       "calledFunctions": [
-        "CopyConstructor_Unreferenced"
+        "CopyConstructor2"
       ],
       "usedTypes": [
         "TSExplicitList<SGAMEDATA, -572662307>"
@@ -983,7 +983,7 @@
       ]
     },
     {
-      "name": "Destructor_UnwindThunk_Unref_00450f70",
+      "name": "DestructorUnwindThunk2",
       "address": "00450f70",
       "lines": [
         {
@@ -993,7 +993,7 @@
       ],
       "namespace": "TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>>",
       "calledFunctions": [
-        "Destructor_UnwindThunk_Unref_00450f70",
+        "DestructorUnwindThunk2",
         "New"
       ],
       "usedTypes": [
@@ -1170,7 +1170,7 @@
       "dh": "9d100710"
     },
     {
-      "name": "Unreferenced_00451160",
+      "name": "DestructorThunk",
       "address": "00451160",
       "lines": [],
       "namespace": "TSHashTableReuse<SGAMEDATA, HASHKEY_NONE, 0>",

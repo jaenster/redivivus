@@ -7,6 +7,6 @@
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
 
-template<> void TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>>::Destructor_UnwindThunk_Unref_004545a0() {
+template<> void TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>>::DestructorUnwindThunk3() {
     D2Client::UI::ui::CloseCurrentDialog();
 }

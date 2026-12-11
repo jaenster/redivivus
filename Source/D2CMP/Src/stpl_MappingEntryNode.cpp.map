@@ -4,7 +4,7 @@
   "file": "Source/D2CMP/Src/stpl_MappingEntryNode.cpp",
   "functions": [
     {
-      "name": "Clear_Unref_00604070",
+      "name": "Clear2",
       "address": "00604070",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "TSHashTable<MappingEntryNode, HASHKEY_STRI>",
       "calledFunctions": [
-        "Clear_Unref_00604070",
+        "Clear2",
         "InternalClear"
       ],
       "usedTypes": [

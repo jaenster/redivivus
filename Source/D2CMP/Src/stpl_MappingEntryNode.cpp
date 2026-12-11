@@ -7,7 +7,7 @@
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
 
-template<> void TSHashTable<MappingEntryNode, HASHKEY_STRI>::Clear_Unref_00604070() {
+template<> void TSHashTable<MappingEntryNode, HASHKEY_STRI>::Clear2() {
     ((TSHashTable<::CELLIST, HASHKEY_NONE>*)this)->InternalClear(0);
 }
 

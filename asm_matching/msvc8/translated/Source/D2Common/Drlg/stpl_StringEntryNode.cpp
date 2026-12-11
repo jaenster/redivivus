@@ -167,7 +167,7 @@ StormLinkedListStrc * __fastcall Unreferenced_0060e870(StormLinkedListStrc * pLi
 template TSExplicitList<::StringEntryNode, -572662307>* TSExplicitList<StringEntryNode, -572662307>::CopyConstructor(TSExplicitList<::StringEntryNode, -572662307>* pSource);
 
 // stpl-orphan: a COMDAT copy in TSExplicitList<StringEntryNode, -572662307> that no member owns
-TSExplicitList<::StringEntryNode, -572662307>* __fastcall CopyConstructor_Unreferenced(TSExplicitList<::StringEntryNode, -572662307>* pThis, int, TSExplicitList<::StringEntryNode, -572662307>* pSource) {
+TSExplicitList<::StringEntryNode, -572662307>* __fastcall CopyConstructor2(TSExplicitList<::StringEntryNode, -572662307>* pThis, int, TSExplicitList<::StringEntryNode, -572662307>* pSource) {
     TSLink<::StringEntryNode>* pSentinelHead = &pThis->m_terminator;
     pSentinelHead->m_prevlink = 0;
     pSentinelHead->m_next = 0;
@@ -242,7 +242,7 @@ template<> void TSHashTable<StringEntryNode, HASHKEY_STRI>::InternalClear(int32_
 }
 
 // stpl-orphan: a COMDAT copy in TSExplicitList<StringEntryNode, -572662307> that no member owns
-void __fastcall Destructor_Unreferenced(TSExplicitList<::StringEntryNode, -572662307>* pThis, int) {
+void __fastcall Destructor2(TSExplicitList<::StringEntryNode, -572662307>* pThis, int) {
     TSLink<::StringEntryNode>** pPrevLink;
     pThis->UnlinkAll();
     TSLink<::StringEntryNode>* pTVar1 = &pThis->m_terminator;

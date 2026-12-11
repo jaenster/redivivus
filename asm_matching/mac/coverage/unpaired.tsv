@@ -393,9 +393,9 @@ addr	class	win_addr	evidence
 0012bdac	shared-unpaired	00601a30	win SetPixelDataFreeCallback stores the same callback global
 0012bdc0	shared-unpaired	00601a50	getter of gpCelPixelDataFreeCallback; win reads the global inline (DeleteCellFile)
 0012bdd1	shared-unpaired	00601b10	win GetDC6BlockPixelData: same null halt line 0x62a, returns the +0x18 field
-0012be44	shared-unpaired	00601c70	win TSLink unlink (LINKEDLIST_UnlinkSelf_Unref_00601c70) same body
+0012be44	shared-unpaired	00601c70	win TSLink unlink (LinkedListUnlinkSelf2) same body
 0012be84	shared-unpaired	00601c70	win inlines D2_StormNextLink into the unlink
-0012beba	shared-unpaired	00602140	win TSLink unlink (LINKEDLIST_UnlinkSelf_Unref_00602140) same body
+0012beba	shared-unpaired	00602140	win TSLink unlink (LinkedListUnlinkSelf2) same body
 0012befa	shared-unpaired	00602140	win inlines D2_StormNextLink into the unlink
 0012bf78	compiler		TSExplicitList<CELLIST>::LinkNode template instantiation boilerplate
 0012c136	compiler		deleting destructor of TSHashTableReuse<CELLIST>; calls _pthread_mutex_destroy and operator_delete

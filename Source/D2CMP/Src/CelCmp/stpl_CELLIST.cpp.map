@@ -26,7 +26,7 @@
       "dh": "90d973db"
     },
     {
-      "name": "Destructor_Unreferenced",
+      "name": "Destructor2",
       "address": "00602ae0",
       "lines": [
         {
@@ -36,7 +36,7 @@
       ],
       "namespace": "TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, 16>",
       "calledFunctions": [
-        "Destructor_Unreferenced",
+        "Destructor2",
         "UnlinkAll"
       ],
       "usedTypes": [
@@ -84,7 +84,7 @@
       ]
     },
     {
-      "name": "Destructor_Unreferenced2",
+      "name": "Destructor3",
       "address": "00602df0",
       "lines": [
         {
@@ -94,7 +94,7 @@
       ],
       "namespace": "TSExplicitList<CELLIST, -572662307>",
       "calledFunctions": [
-        "Destructor_Unreferenced2",
+        "Destructor3",
         "UnlinkAll"
       ],
       "usedTypes": [
@@ -145,7 +145,7 @@
       ]
     },
     {
-      "name": "Destructor_Unreferenced",
+      "name": "Destructor2",
       "address": "00602ec0",
       "lines": [
         {
@@ -155,7 +155,7 @@
       ],
       "namespace": "D2CMP::SRC::CelCmp::CELLIST",
       "calledFunctions": [
-        "Destructor_Unreferenced",
+        "Destructor2",
         "UnlinkAll",
         "Destructor"
       ],
@@ -273,7 +273,7 @@
       ]
     },
     {
-      "name": "Destructor_UnwindThunk",
+      "name": "DestructorUnwindThunk",
       "address": "00603240",
       "lines": [],
       "namespace": "TSGrowableArray<TSExplicitList<CELLIST, -572662307>>",
@@ -317,7 +317,7 @@
       ]
     },
     {
-      "name": "Destructor_UnwindThunk_Unref_00603270",
+      "name": "DestructorUnwindThunk4",
       "address": "00603270",
       "lines": [
         {
@@ -327,7 +327,7 @@
       ],
       "namespace": "TSGrowableArray<TSExplicitList<CELLIST, -572662307>>",
       "calledFunctions": [
-        "Destructor_UnwindThunk_Unref_00603270",
+        "DestructorUnwindThunk4",
         "Destructor"
       ],
       "usedTypes": [
@@ -684,7 +684,7 @@
       ]
     },
     {
-      "name": "SetCount_Unreferenced",
+      "name": "SetCount2",
       "address": "00603850",
       "lines": [
         {
@@ -694,7 +694,7 @@
       ],
       "namespace": "TSGrowableArray<TSExplicitList<CELLIST, -572662307>>",
       "calledFunctions": [
-        "SetCount_Unreferenced",
+        "SetCount2",
         "SetCount"
       ],
       "usedTypes": [
@@ -873,7 +873,7 @@
       ]
     },
     {
-      "name": "Destructor_UnwindThunk_Unref_00604460",
+      "name": "DestructorUnwindThunk5",
       "address": "00604460",
       "lines": [
         {
@@ -883,7 +883,7 @@
       ],
       "namespace": "TSGrowableArray<TSExplicitList<CELLIST, -572662307>>",
       "calledFunctions": [
-        "Destructor_UnwindThunk_Unref_00604460",
+        "DestructorUnwindThunk5",
         "New"
       ],
       "usedTypes": [
@@ -1128,7 +1128,7 @@
       ]
     },
     {
-      "name": "Destructor_UnwindThunk_Unref_00604800",
+      "name": "DestructorUnwindThunk6",
       "address": "00604800",
       "lines": [
         {
@@ -1138,7 +1138,7 @@
       ],
       "namespace": "TSGrowableArray<TSExplicitList<CELLIST, -572662307>>",
       "calledFunctions": [
-        "Destructor_UnwindThunk_Unref_00604800",
+        "DestructorUnwindThunk6",
         "Destructor"
       ],
       "usedTypes": [

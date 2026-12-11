@@ -413,7 +413,7 @@
       ]
     },
     {
-      "name": "Destructor_Unreferenced",
+      "name": "Destructor2",
       "address": "0060eef0",
       "lines": [
         {
@@ -423,7 +423,7 @@
       ],
       "namespace": "TSExplicitList<MappingEntryNode, -572662307>",
       "calledFunctions": [
-        "Destructor_Unreferenced",
+        "Destructor2",
         "UnlinkAll"
       ],
       "usedTypes": [
@@ -526,7 +526,7 @@
       ]
     },
     {
-      "name": "Unreferenced_0060f020",
+      "name": "Constructor2",
       "address": "0060f020",
       "lines": [
         {
@@ -536,7 +536,7 @@
       ],
       "namespace": "TSExplicitList<StringEntryNode, -572662307>",
       "calledFunctions": [
-        "Unreferenced_0060f020"
+        "Constructor2"
       ],
       "usedTypes": [
         "TSExplicitList<StringEntryNode, -572662307>"
@@ -544,7 +544,7 @@
       "dh": "c40c41ce"
     },
     {
-      "name": "CopyConstructor_Unreferenced",
+      "name": "CopyConstructor2",
       "address": "0060f070",
       "lines": [
         {
@@ -554,7 +554,7 @@
       ],
       "namespace": "TSExplicitList<MappingEntryNode, -572662307>",
       "calledFunctions": [
-        "CopyConstructor_Unreferenced"
+        "CopyConstructor2"
       ],
       "usedTypes": [
         "TSExplicitList<MappingEntryNode, -572662307>",
@@ -708,7 +708,7 @@
       ]
     },
     {
-      "name": "Destructor_UnreferencedCopy",
+      "name": "Destructor4",
       "address": "0060f2c0",
       "lines": [
         {
@@ -718,7 +718,7 @@
       ],
       "namespace": "TSExplicitList<StringEntryNode, -572662307>",
       "calledFunctions": [
-        "Destructor_UnreferencedCopy",
+        "Destructor4",
         "UnlinkAll"
       ],
       "usedTypes": [
@@ -766,7 +766,7 @@
       ]
     },
     {
-      "name": "Unreferenced_0060f360",
+      "name": "Constructor3",
       "address": "0060f360",
       "lines": [
         {
@@ -776,7 +776,7 @@
       ],
       "namespace": "TSExplicitList<MappingEntryNode, -572662307>",
       "calledFunctions": [
-        "Unreferenced_0060f360"
+        "Constructor3"
       ],
       "usedTypes": [
         "TSExplicitList<MappingEntryNode, -572662307>"
@@ -930,7 +930,7 @@
       "dh": "64ba549b"
     },
     {
-      "name": "Destructor_UnreferencedCopy",
+      "name": "Destructor4",
       "address": "0060f690",
       "lines": [
         {
@@ -940,7 +940,7 @@
       ],
       "namespace": "TSExplicitList<MappingEntryNode, -572662307>",
       "calledFunctions": [
-        "Destructor_UnreferencedCopy",
+        "Destructor4",
         "UnlinkAll"
       ],
       "usedTypes": [
@@ -1093,7 +1093,7 @@
       ]
     },
     {
-      "name": "thunk_Destructor",
+      "name": "DestructorThunk",
       "address": "0060f930",
       "lines": [],
       "namespace": "TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>>",
@@ -1594,7 +1594,7 @@
       ]
     },
     {
-      "name": "thunk_Destructor",
+      "name": "DestructorThunk",
       "address": "00610080",
       "lines": [],
       "namespace": "TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>>",
@@ -1612,7 +1612,7 @@
       ]
     },
     {
-      "name": "SetCount_Unreferenced",
+      "name": "SetCount2",
       "address": "00610090",
       "lines": [
         {
@@ -1622,7 +1622,7 @@
       ],
       "namespace": "TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>>",
       "calledFunctions": [
-        "SetCount_Unreferenced",
+        "SetCount2",
         "SetCount"
       ],
       "usedTypes": [
@@ -1991,7 +1991,7 @@
       ]
     },
     {
-      "name": "SetCount_Unreferenced",
+      "name": "SetCount2",
       "address": "00610830",
       "lines": [
         {
@@ -2001,7 +2001,7 @@
       ],
       "namespace": "TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>>",
       "calledFunctions": [
-        "SetCount_Unreferenced",
+        "SetCount2",
         "SetCount"
       ],
       "usedTypes": [

@@ -4,7 +4,7 @@
   "file": "Source/D2Client/UI/stpl_SGAMEDATA.cpp",
   "functions": [
     {
-      "name": "Destructor_UnwindThunk_Unref_004545a0",
+      "name": "DestructorUnwindThunk3",
       "address": "004545a0",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>>",
       "calledFunctions": [
-        "Destructor_UnwindThunk_Unref_004545a0",
+        "DestructorUnwindThunk3",
         "CloseCurrentDialog"
       ],
       "usedTypes": [

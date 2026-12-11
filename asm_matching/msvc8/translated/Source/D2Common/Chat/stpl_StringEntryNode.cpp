@@ -13,7 +13,7 @@ template<> TSExplicitList<::StringEntryNode, -572662307>* TSGrowableArray<TSExpl
     return this->m_data + nIndex;
 }
 
-// Returns 4; same code as TSGrowableArray<TSExplicitList<SGAMEDATA>>::Unreferenced_0044de40.
+// Returns 4; same code as TSGrowableArray<TSExplicitList<SGAMEDATA>>::Unknown1.
 // 0060e0d0 and 0060e100 are out-of-line COMDAT copies with no callers.
 int __fastcall Unreferenced_0060e0d0() {
     return 4;

@@ -10,13 +10,13 @@
 // Unreferenced copy of the constructor: SStrDup's szKey into the key; returns this.
 // Same code as HASHKEY_STRI::Constructor 0060dd00 (it could equally be an unproven HASHKEY_STR copy).
 // stpl-orphan: a COMDAT copy in HASHKEY_STRI that no member owns
-::HASHKEY_STRI * __fastcall Constructor_Unreferenced(::HASHKEY_STRI * pThis, int, char * szKey) {
+::HASHKEY_STRI * __fastcall Constructor2(::HASHKEY_STRI * pThis, int, char * szKey) {
     char* pszDup = Storm::Source::SSTR::SStrDup(szKey);
     pThis->szString = pszDup;
     return pThis;
 }
 
-void HASHKEY_STRI::Destructor_Unref_0060dc90() {
+void HASHKEY_STRI::Destructor() {
     if (!this->szString) {
       return;
     }
@@ -27,7 +27,7 @@ void HASHKEY_STRI::Destructor_Unref_0060dc90() {
 // Unreferenced copy of operator=: frees the old string (stpl.h line 1513), SStrDup's pSource's; returns this.
 // Same code as HASHKEY_STRI::Assign 0060e130 (it could equally be an unproven HASHKEY_STR copy).
 // stpl-orphan: a COMDAT copy in HASHKEY_STRI that no member owns
-::HASHKEY_STRI * __fastcall Assign_Unreferenced(::HASHKEY_STRI * pThis, int, ::HASHKEY_STRI * pSource) {
+::HASHKEY_STRI * __fastcall Assign2(::HASHKEY_STRI * pThis, int, ::HASHKEY_STRI * pSource) {
     if (pThis->szString) {
       Storm::Source::SMem::SMemFree(pThis->szString, "d:\\diablo2\\Diablo2\\3rdparty\\storm\\h\\stpl.h", 0x5e9, 0);
     }

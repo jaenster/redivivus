@@ -208,7 +208,7 @@ template<> __declspec(noinline) inline void TSHashTable<MappingEntryNode, HASHKE
 }
 
 // stpl-orphan: a COMDAT copy in TSExplicitList<MappingEntryNode, -572662307> that no member owns
-void __fastcall Destructor_Unreferenced(TSExplicitList<::MappingEntryNode, -572662307>* pThis, int) {
+void __fastcall Destructor2(TSExplicitList<::MappingEntryNode, -572662307>* pThis, int) {
     TSLink<::MappingEntryNode>** pPrevLink;
     pThis->UnlinkAll();
     TSLink<::MappingEntryNode>* pTVar1 = &pThis->m_terminator;
@@ -251,7 +251,7 @@ template<> TSExplicitList<::StringEntryNode, -572662307>* TSExplicitList<StringE
     return this;
 }
 
-template<> void TSExplicitList<StringEntryNode, -572662307>::Unreferenced_0060f020() {
+template<> void TSExplicitList<StringEntryNode, -572662307>::Constructor2() {
     if (!this) {
       return;
     }
@@ -267,7 +267,7 @@ template<> void TSExplicitList<StringEntryNode, -572662307>::Unreferenced_0060f0
 template void __fastcall TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>>::CopyConstructElement(TSExplicitList<::StringEntryNode, -572662307>* pElement, TSExplicitList<::StringEntryNode, -572662307>* pSource);
 
 // stpl-orphan: a COMDAT copy in TSExplicitList<MappingEntryNode, -572662307> that no member owns
-TSExplicitList<::MappingEntryNode, -572662307>* __fastcall CopyConstructor_Unreferenced(TSExplicitList<::MappingEntryNode, -572662307>* pThis, int, TSExplicitList<::MappingEntryNode, -572662307>* pSource) {
+TSExplicitList<::MappingEntryNode, -572662307>* __fastcall CopyConstructor2(TSExplicitList<::MappingEntryNode, -572662307>* pThis, int, TSExplicitList<::MappingEntryNode, -572662307>* pSource) {
     TSLink<::MappingEntryNode>* pHead = &pThis->m_terminator;
     pHead->m_prevlink = 0;
     pHead->m_next = 0;
@@ -361,7 +361,7 @@ template<> ::StringEntryNode * TSExplicitList<StringEntryNode, -572662307>::Dele
 }
 
 // stpl-orphan: a COMDAT copy in TSExplicitList<StringEntryNode, -572662307> that no member owns
-void __fastcall Destructor_UnreferencedCopy(TSExplicitList<::StringEntryNode, -572662307>* pThis, int) {
+void __fastcall Destructor4(TSExplicitList<::StringEntryNode, -572662307>* pThis, int) {
     TSLink<::StringEntryNode>** pListHead;
     pThis->UnlinkAll();
     TSLink<::StringEntryNode>* pTVar1 = &pThis->m_terminator;
@@ -389,7 +389,7 @@ template<> TSExplicitList<::MappingEntryNode, -572662307>* TSExplicitList<Mappin
     return this;
 }
 
-template<> void TSExplicitList<MappingEntryNode, -572662307>::Unreferenced_0060f360() {
+template<> void TSExplicitList<MappingEntryNode, -572662307>::Constructor3() {
     if (!this) {
       return;
     }
@@ -488,7 +488,7 @@ template<> __declspec(noinline) inline void TSGrowableArray<TSExplicitList<Strin
 }
 
 // stpl-orphan: a COMDAT copy in TSExplicitList<MappingEntryNode, -572662307> that no member owns
-void __fastcall Destructor_UnreferencedCopy(TSExplicitList<::MappingEntryNode, -572662307>* pThis, int) {
+void __fastcall Destructor4(TSExplicitList<::MappingEntryNode, -572662307>* pThis, int) {
     TSLink<::MappingEntryNode>** pListHead;
     pThis->UnlinkAll();
     TSLink<::MappingEntryNode>* pTVar1 = &pThis->m_terminator;
@@ -564,7 +564,7 @@ template<> ::StringEntryNode * TSHashTable<StringEntryNode, HASHKEY_STRI>::Ptr(c
 
 // stpl-orphan: a COMDAT copy in TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>> that no member owns
 // JMP thunk
-void __fastcall thunk_Destructor(TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>> * pThis, int) {
+void __fastcall DestructorThunk(TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>> * pThis, int) {
     pThis->Destructor();
 }
 
@@ -885,12 +885,12 @@ template<> void TSHashTable<StringEntryNode, HASHKEY_STRI>::Destroy() {
 
 // stpl-orphan: a COMDAT copy in TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>> that no member owns
 // JMP thunk
-void __fastcall thunk_Destructor(TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>> * pThis, int) {
+void __fastcall DestructorThunk(TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>> * pThis, int) {
     pThis->Destructor();
 }
 
 // stpl-orphan: a COMDAT copy in TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>> that no member owns
-void __fastcall SetCount_Unreferenced(TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>> * pThis, int, uint32_t nCount) {
+void __fastcall SetCount2(TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>> * pThis, int, uint32_t nCount) {
     pThis->SetCount(nCount);
 }
 
@@ -1136,7 +1136,7 @@ template<> void TSHashTable<MappingEntryNode, HASHKEY_STRI>::Destroy() {
 }
 
 // stpl-orphan: a COMDAT copy in TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>> that no member owns
-void __fastcall SetCount_Unreferenced(TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>> * pThis, int, uint32_t nCount) {
+void __fastcall SetCount2(TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>> * pThis, int, uint32_t nCount) {
     pThis->SetCount(nCount);
 }
 

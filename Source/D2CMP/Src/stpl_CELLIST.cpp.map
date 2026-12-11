@@ -58,7 +58,7 @@
       ]
     },
     {
-      "name": "NextLink_Unreferenced",
+      "name": "NextLink2",
       "address": "00601c30",
       "lines": [
         {
@@ -68,7 +68,7 @@
       ],
       "namespace": "TSLink<CELLIST>",
       "calledFunctions": [
-        "NextLink_Unreferenced"
+        "NextLink2"
       ],
       "usedTypes": [
         "TSLink<CELLIST>",
@@ -98,7 +98,7 @@
       "namespace": ""
     },
     {
-      "name": "LINKEDLIST_UnlinkSelf_Unref_00601c70",
+      "name": "LinkedListUnlinkSelf2",
       "address": "00601c70",
       "lines": [
         {
@@ -108,7 +108,7 @@
       ],
       "namespace": "TSLink<CELLIST>",
       "calledFunctions": [
-        "LINKEDLIST_UnlinkSelf_Unref_00601c70"
+        "LinkedListUnlinkSelf2"
       ],
       "usedTypes": [
         "StormLinkStrc"
@@ -184,7 +184,7 @@
       "namespace": ""
     },
     {
-      "name": "Unreferenced_00601cf0",
+      "name": "Unknown2",
       "address": "00601cf0",
       "lines": [
         {
@@ -194,7 +194,7 @@
       ],
       "namespace": "TSGrowableArray<TSExplicitList<CELLIST, -572662307>>",
       "calledFunctions": [
-        "Unreferenced_00601cf0"
+        "Unknown2"
       ],
       "usedTypes": [
         "TSGrowableArray<TSExplicitList<CELLIST, -572662307>>"
@@ -238,7 +238,7 @@
       "namespace": ""
     },
     {
-      "name": "NextLink_Unreferenced2",
+      "name": "NextLink3",
       "address": "00601d30",
       "lines": [
         {
@@ -248,7 +248,7 @@
       ],
       "namespace": "TSLink<CELLIST>",
       "calledFunctions": [
-        "NextLink_Unreferenced2"
+        "NextLink3"
       ],
       "usedTypes": [
         "TSLink<CELLIST>",
@@ -423,7 +423,7 @@
       "namespace": ""
     },
     {
-      "name": "LINKEDLIST_UnlinkSelf_Unref_00602140",
+      "name": "LinkedListUnlinkSelf2",
       "address": "00602140",
       "lines": [
         {
@@ -433,7 +433,7 @@
       ],
       "namespace": "TSExplicitList<CELLIST, -572662307>",
       "calledFunctions": [
-        "LINKEDLIST_UnlinkSelf_Unref_00602140"
+        "LinkedListUnlinkSelf2"
       ],
       "usedTypes": [
         "StormLinkStrc"
@@ -511,7 +511,7 @@
       ]
     },
     {
-      "name": "Link_Unreferenced",
+      "name": "Link2",
       "address": "00602280",
       "lines": [
         {
@@ -521,7 +521,7 @@
       ],
       "namespace": "TSExplicitList<CELLIST, -572662307>",
       "calledFunctions": [
-        "Link_Unreferenced"
+        "Link2"
       ],
       "usedTypes": [
         "CELLIST",
@@ -621,7 +621,7 @@
       ]
     },
     {
-      "name": "SetLinkOffset_Unreferenced",
+      "name": "SetLinkOffset2",
       "address": "00602350",
       "lines": [
         {
@@ -631,7 +631,7 @@
       ],
       "namespace": "TSExplicitList<CELLIST, -572662307>",
       "calledFunctions": [
-        "SetLinkOffset_Unreferenced"
+        "SetLinkOffset2"
       ],
       "usedTypes": [
         "TSExplicitList<CELLIST, -572662307>",
@@ -770,7 +770,7 @@
       ]
     },
     {
-      "name": "UnlinkNode_Unreferenced",
+      "name": "UnlinkNode2",
       "address": "00602590",
       "lines": [
         {
@@ -780,7 +780,7 @@
       ],
       "namespace": "TSExplicitList<CELLIST, -572662307>",
       "calledFunctions": [
-        "UnlinkNode_Unreferenced"
+        "UnlinkNode2"
       ],
       "usedTypes": [
         "CELLIST",
@@ -928,7 +928,7 @@
       "namespace": ""
     },
     {
-      "name": "Unreferenced_00602730",
+      "name": "InitList",
       "address": "00602730",
       "lines": [
         {
@@ -938,7 +938,7 @@
       ],
       "namespace": "TSExplicitList<CELLIST, -572662307>",
       "calledFunctions": [
-        "Unreferenced_00602730"
+        "InitList"
       ],
       "usedTypes": [
         "StormLinkedListStrc"
@@ -952,7 +952,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00602750",
+      "name": "InitLink",
       "address": "00602750",
       "lines": [
         {
@@ -962,7 +962,7 @@
       ],
       "namespace": "TSExplicitList<CELLIST, -572662307>",
       "calledFunctions": [
-        "Unreferenced_00602750"
+        "InitLink"
       ],
       "usedTypes": [
         "uint32_t"
@@ -976,7 +976,7 @@
       ]
     },
     {
-      "name": "LINKEDLIST_UnlinkSelf_Unref_00602760",
+      "name": "LinkedListUnlinkSelf3",
       "address": "00602760",
       "lines": [
         {
@@ -986,7 +986,7 @@
       ],
       "namespace": "TSExplicitList<CELLIST, -572662307>",
       "calledFunctions": [
-        "LINKEDLIST_UnlinkSelf_Unref_00602760"
+        "LinkedListUnlinkSelf3"
       ],
       "usedTypes": [
         "StormLinkStrc"
@@ -1056,7 +1056,7 @@
       ]
     },
     {
-      "name": "Destructor_Unreferenced",
+      "name": "Destructor2",
       "address": "00602890",
       "lines": [
         {
@@ -1066,7 +1066,7 @@
       ],
       "namespace": "TSExplicitList<CELLIST, -572662307>",
       "calledFunctions": [
-        "Destructor_Unreferenced",
+        "Destructor2",
         "UnlinkAll"
       ],
       "usedTypes": [
@@ -1141,7 +1141,7 @@
       "dh": "e35bd970"
     },
     {
-      "name": "Unreferenced_00602950",
+      "name": "ConstructInPlace",
       "address": "00602950",
       "lines": [
         {
@@ -1151,7 +1151,7 @@
       ],
       "namespace": "TSExplicitList<CELLIST, -572662307>",
       "calledFunctions": [
-        "Unreferenced_00602950"
+        "ConstructInPlace"
       ],
       "usedTypes": [
         "TSExplicitList<CELLIST, -572662307>"
@@ -1430,7 +1430,7 @@
       "dh": "0d44a700"
     },
     {
-      "name": "Unreferenced_00603ed0",
+      "name": "Unknown1",
       "address": "00603ed0",
       "lines": [
         {
@@ -1440,7 +1440,7 @@
       ],
       "namespace": "TSHashTableReuse<CELLIST, HASHKEY_NONE, 0>",
       "calledFunctions": [
-        "Unreferenced_00603ed0"
+        "Unknown1"
       ],
       "dh": "eb7cb826"
     },
@@ -1494,7 +1494,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00603f70",
+      "name": "Unknown3",
       "address": "00603f70",
       "lines": [
         {
@@ -1504,7 +1504,7 @@
       ],
       "namespace": "TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, 16>",
       "calledFunctions": [
-        "Unreferenced_00603f70"
+        "Unknown3"
       ],
       "dh": "ccd222df",
       "paramStorage": [

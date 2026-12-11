@@ -22,7 +22,7 @@ template void TSExplicitList<SGAMEDATA, -572662307>::Destructor();
 // Unreferenced copy of the destructor: unlinks every chunk, then the terminator.
 // Same code as TSExplicitList<TSHashObjectChunk<CELLIST,..>,16>::Destructor 006028d0; T from its call to UnlinkAll 0044f930.
 // stpl-orphan: a COMDAT copy in TSExplicitList<TSHashObjectChunk<SGAMEDATA, HASHKEY_NONE>, 16> that no member owns
-void __fastcall Destructor_Unreferenced(TSExplicitList<TSHashObjectChunk<::SGAMEDATA, HASHKEY_NONE>, 16>* pThis, int) {
+void __fastcall Destructor2(TSExplicitList<TSHashObjectChunk<::SGAMEDATA, HASHKEY_NONE>, 16>* pThis, int) {
     TSLink<TSHashObjectChunk<::SGAMEDATA, HASHKEY_NONE>>** pPrevLink;
     pThis->UnlinkAll();
     TSLink<TSHashObjectChunk<::SGAMEDATA, HASHKEY_NONE>>* pTVar1 = &pThis->m_terminator;
@@ -58,7 +58,7 @@ template<> TSExplicitList<::SGAMEDATA, -572662307>* TSExplicitList<SGAMEDATA, -5
     return this;
 }
 
-template<> void TSExplicitList<SGAMEDATA, -572662307>::Unreferenced_0044fd50() {
+template<> void TSExplicitList<SGAMEDATA, -572662307>::HashObjectDestructorThunk2() {
     ((TSHashObject<::SGAMEDATA, HASHKEY_NONE>*)this)->Destructor();
 }
 
@@ -97,7 +97,7 @@ template<> __declspec(noinline) inline void TSGrowableArray<SGAMEDATA>::Destruct
 // Unreferenced copy of the destructor: unlinks every node, then the terminator.
 // Same code as TSExplicitList<CELLIST,..>::Destructor 00602aa0; T from its call to UnlinkAll 0044f8e0.
 // stpl-orphan: a COMDAT copy in TSExplicitList<SGAMEDATA, -572662307> that no member owns
-void __fastcall Destructor_Unreferenced2(TSExplicitList<::SGAMEDATA, -572662307>* pThis, int) {
+void __fastcall Destructor3(TSExplicitList<::SGAMEDATA, -572662307>* pThis, int) {
     TSLink<::SGAMEDATA>** pPrevLink;
     pThis->UnlinkAll();
     TSLink<::SGAMEDATA>* pTVar1 = &pThis->m_terminator;
@@ -113,11 +113,11 @@ void __fastcall Destructor_Unreferenced2(TSExplicitList<::SGAMEDATA, -572662307>
     pTVar1->m_next = 0;
 }
 
-template<> void TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>>::Unreferenced_0044ffe0() {
+template<> void TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>>::GrowableArrayDestructorThunk() {
     ((TSGrowableArray<::SGAMEDATA>*)this)->Destructor();
 }
 
-template<> void __fastcall TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>>::Unreferenced_0044fff0(TSGrowableArray<::SGAMEDATA>* pArray) {
+template<> void __fastcall TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>>::UnlinkAndDestroy(TSGrowableArray<::SGAMEDATA>* pArray) {
     TSLink<::SGAMEDATA>* pTVar1 = (TSLink<::SGAMEDATA>*)(pArray + 1);
     if (pTVar1->m_prevlink) {
       *(TSLink<::SGAMEDATA>**)D2_StormNextLink(pTVar1, -1) = pTVar1->m_prevlink;
@@ -129,13 +129,13 @@ template<> void __fastcall TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>
     pArray->Destructor();
 }
 
-// The first field less the second; same code as TSHashTableReuse<CELLIST>::Unreferenced_00603ed0.
+// The first field less the second; same code as TSHashTableReuse<CELLIST>::Unknown1.
 // 00450800 is an out-of-line COMDAT copy with no callers.
 int32_t __fastcall Unreferenced_00450800(const int32_t * pFields) {
     return pFields[0] - pFields[1];
 }
 
-// Zeroes the four words after the first; same code as TSExplicitList<CELLIST>::Unreferenced_00603f70.
+// Zeroes the four words after the first; same code as TSExplicitList<CELLIST>::Unknown3.
 // 00450880 is an out-of-line COMDAT copy with no callers.
 void* __fastcall Unreferenced_00450880(void* param_1, int param_2, int param_3) {
     uint32_t* pWords = (uint32_t*)param_1;
@@ -146,7 +146,7 @@ void* __fastcall Unreferenced_00450880(void* param_1, int param_2, int param_3) 
     return param_1;
 }
 
-template<> TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>> * __fastcall TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>>::Unreferenced_00450030(TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>> * param_1) {
+template<> TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>> * __fastcall TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>>::Constructor2(TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>> * param_1) {
     memset(param_1, 0, sizeof(*param_1));
     return param_1;
 }
@@ -179,7 +179,7 @@ template<> void TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>>::Reserve(
 
 // stpl-orphan: a COMDAT copy in TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>> that no member owns
 // JMP thunk
-void __fastcall Destructor_UnwindThunk(TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>> * pThis, int) {
+void __fastcall DestructorUnwindThunk(TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>> * pThis, int) {
     pThis->Destructor();
 }
 
@@ -254,12 +254,12 @@ template<> __declspec(noinline) inline void TSExplicitList<SGAMEDATA, -572662307
     }
 }
 
-template<> uint32_t * __fastcall TSExplicitList<SGAMEDATA, -572662307>::Unreferenced_00450350(uint32_t * param_1) {
+template<> uint32_t * __fastcall TSExplicitList<SGAMEDATA, -572662307>::Unknown1(uint32_t * param_1) {
     memset(param_1 + 1, 0, 4 * sizeof(param_1[0]));
     return param_1;
 }
 
-template<> uint32_t * __fastcall TSExplicitList<SGAMEDATA, -572662307>::Unreferenced_00450370(uint32_t * param_1) {
+template<> uint32_t * __fastcall TSExplicitList<SGAMEDATA, -572662307>::Unknown2(uint32_t * param_1) {
     memset(param_1 + 1, 0, 4 * sizeof(param_1[0]));
     return param_1;
 }
@@ -300,9 +300,9 @@ template<> void TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>>::Clear() 
 }
 
 // Unreferenced stub that tail-jumps to SetCount 00450110.
-// Same code as TSGrowableArray<TSExplicitList<CELLIST,..>>::SetCount_Unreferenced 00603850.
+// Same code as TSGrowableArray<TSExplicitList<CELLIST,..>>::SetCount2 00603850.
 // stpl-orphan: a COMDAT copy in TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>> that no member owns
-void __fastcall SetCount_Unreferenced(TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>> * pThis, int, uint32_t nCount) {
+void __fastcall SetCount2(TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>> * pThis, int, uint32_t nCount) {
     pThis->SetCount(nCount);
 }
 
@@ -387,7 +387,7 @@ template<> void TSHashTable<SGAMEDATA, HASHKEY_NONE>::Clear() {
     this->InternalClear(0);
 }
 
-// Zeroes the four words after the first when given an object; the null-checked form of Unreferenced_00450350.
+// Zeroes the four words after the first when given an object; the null-checked form of Unknown1.
 // 00450d30 is an out-of-line COMDAT copy with no callers.
 void __fastcall Unreferenced_00450d30(uint32_t * param_1) {
     if (param_1) {

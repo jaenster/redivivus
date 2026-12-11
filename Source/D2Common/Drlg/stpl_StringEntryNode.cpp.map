@@ -374,7 +374,7 @@
       ]
     },
     {
-      "name": "CopyConstructor_Unreferenced",
+      "name": "CopyConstructor2",
       "address": "0060e9e0",
       "lines": [
         {
@@ -384,7 +384,7 @@
       ],
       "namespace": "TSExplicitList<StringEntryNode, -572662307>",
       "calledFunctions": [
-        "CopyConstructor_Unreferenced"
+        "CopyConstructor2"
       ],
       "usedTypes": [
         "TSExplicitList<StringEntryNode, -572662307>",
@@ -482,7 +482,7 @@
       ]
     },
     {
-      "name": "Destructor_Unreferenced",
+      "name": "Destructor2",
       "address": "0060ec40",
       "lines": [
         {
@@ -492,7 +492,7 @@
       ],
       "namespace": "TSExplicitList<StringEntryNode, -572662307>",
       "calledFunctions": [
-        "Destructor_Unreferenced",
+        "Destructor2",
         "UnlinkAll"
       ],
       "usedTypes": [

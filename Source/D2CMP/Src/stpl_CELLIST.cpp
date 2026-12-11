@@ -32,7 +32,7 @@ template<> TSLink<::CELLIST>* TSLink<CELLIST>::NextLink(intptr_t nLinkOffset) {
 }
 
 // stpl-orphan: a COMDAT copy in TSLink<CELLIST> that no member owns
-TSLink<::CELLIST>* __thiscall NextLink_Unreferenced(TSLink<::CELLIST>* pThis, intptr_t nLinkOffset) {
+TSLink<::CELLIST>* __thiscall NextLink2(TSLink<::CELLIST>* pThis, intptr_t nLinkOffset) {
     intptr_t nOffsetOrRef = pThis->m_next;
     if (nOffsetOrRef < 0) {
       return (TSLink<::CELLIST>*)~nOffsetOrRef;
@@ -50,7 +50,7 @@ TSLink<::CELLIST>* __thiscall NextLink_Unreferenced(TSLink<::CELLIST>* pThis, in
     return pLink->m_next <= 0 ? 0 : (::CELLIST*)pLink->m_next;
 }
 
-template<> void __fastcall TSLink<CELLIST>::LINKEDLIST_UnlinkSelf_Unref_00601c70(StormLinkStrc * pNode) {
+template<> void __fastcall TSLink<CELLIST>::LinkedListUnlinkSelf2(StormLinkStrc * pNode) {
     StormLinkStrc** piVar3;
     StormLinkStrc* pSVar1 = pNode->pPrevLink;
     if (!pSVar1) {
@@ -78,7 +78,7 @@ template<> TSExplicitList<::CELLIST, -572662307>* TSGrowableArray<TSExplicitList
     return pLink->m_next <= 0 ? 0 : (::CELLIST*)pLink->m_next;
 }
 
-template<> TSGrowableArray<TSExplicitList<CELLIST, -572662307>> * TSGrowableArray<TSExplicitList<CELLIST, -572662307>>::Unreferenced_00601cf0() {
+template<> TSGrowableArray<TSExplicitList<CELLIST, -572662307>> * TSGrowableArray<TSExplicitList<CELLIST, -572662307>>::Unknown2() {
     return this;
 }
 
@@ -92,7 +92,7 @@ int Unreferenced_00601d10() {
 }
 
 // stpl-orphan: a COMDAT copy in TSLink<CELLIST> that no member owns
-TSLink<::CELLIST>* __thiscall NextLink_Unreferenced2(TSLink<::CELLIST>* pThis, intptr_t nLinkOffset) {
+TSLink<::CELLIST>* __thiscall NextLink3(TSLink<::CELLIST>* pThis, intptr_t nLinkOffset) {
     intptr_t nOffsetOrRef = pThis->m_next;
     if (nOffsetOrRef < 0) {
       return (TSLink<::CELLIST>*)~nOffsetOrRef;
@@ -181,7 +181,7 @@ uint32_t * __fastcall Unreferenced_00602130(uint32_t * pData) {
     return pData;
 }
 
-template<> void __fastcall TSExplicitList<CELLIST, -572662307>::LINKEDLIST_UnlinkSelf_Unref_00602140(StormLinkStrc * pNode) {
+template<> void __fastcall TSExplicitList<CELLIST, -572662307>::LinkedListUnlinkSelf2(StormLinkStrc * pNode) {
     StormLinkStrc** piVar3;
     StormLinkStrc* pSVar1 = pNode->pPrevLink;
     if (!pSVar1) {
@@ -233,7 +233,7 @@ template<> ::CELLIST * TSExplicitList<CELLIST, -572662307>::RawNext(::CELLIST * 
 }
 
 // stpl-orphan: a COMDAT copy in TSExplicitList<CELLIST, -572662307> that no member owns
-TSLink<::CELLIST>* __thiscall Link_Unreferenced(TSExplicitList<::CELLIST, -572662307>* pThis, ::CELLIST * ptr) {
+TSLink<::CELLIST>* __thiscall Link2(TSExplicitList<::CELLIST, -572662307>* pThis, ::CELLIST * ptr) {
     if (ptr) {
       return (TSLink<::CELLIST>*)((intptr_t)&ptr->m_hashval + pThis->m_linkoffset);
     }
@@ -271,7 +271,7 @@ template<> ::CELLIST * TSExplicitList<CELLIST, -572662307>::Next(::CELLIST * pNo
 }
 
 // stpl-orphan: a COMDAT copy in TSExplicitList<CELLIST, -572662307> that no member owns
-void __thiscall SetLinkOffset_Unreferenced(TSExplicitList<::CELLIST, -572662307>* pThis, int32_t nLinkOffset) {
+void __thiscall SetLinkOffset2(TSExplicitList<::CELLIST, -572662307>* pThis, int32_t nLinkOffset) {
     pThis->m_linkoffset = nLinkOffset;
     TSLink<::CELLIST>* pLink = &pThis->m_terminator;
     pLink->m_prevlink = pLink;
@@ -368,7 +368,7 @@ template<> void TSExplicitList<CELLIST, -572662307>::LinkNode(::CELLIST * pNode,
 }
 
 // stpl-orphan: a COMDAT copy in TSExplicitList<CELLIST, -572662307> that no member owns
-void __thiscall UnlinkNode_Unreferenced(TSExplicitList<::CELLIST, -572662307>* pThis, ::CELLIST * ptr) {
+void __thiscall UnlinkNode2(TSExplicitList<::CELLIST, -572662307>* pThis, ::CELLIST * ptr) {
     TSLink<::CELLIST>* pSlot;
     TSLink<::CELLIST>** pBackLink;
     if (ptr) {
@@ -446,7 +446,7 @@ StormLinkedListStrc * __fastcall Unreferenced_00602710(StormLinkedListStrc * pLi
     return pList;
 }
 
-template<> StormLinkedListStrc * __fastcall TSExplicitList<CELLIST, -572662307>::Unreferenced_00602730(StormLinkedListStrc * pList) {
+template<> StormLinkedListStrc * __fastcall TSExplicitList<CELLIST, -572662307>::InitList(StormLinkedListStrc * pList) {
     StormLinkStrc* pSVar1 = &pList->head;
     pSVar1->pPrevLink = 0;
     pSVar1->pNext = 0;
@@ -456,13 +456,13 @@ template<> StormLinkedListStrc * __fastcall TSExplicitList<CELLIST, -572662307>:
     return pList;
 }
 
-template<> uint32_t * __fastcall TSExplicitList<CELLIST, -572662307>::Unreferenced_00602750(uint32_t * pData) {
+template<> uint32_t * __fastcall TSExplicitList<CELLIST, -572662307>::InitLink(uint32_t * pData) {
     *pData = 0;
     pData[1] = 0;
     return pData;
 }
 
-template<> void __fastcall TSExplicitList<CELLIST, -572662307>::LINKEDLIST_UnlinkSelf_Unref_00602760(StormLinkStrc * pNode) {
+template<> void __fastcall TSExplicitList<CELLIST, -572662307>::LinkedListUnlinkSelf3(StormLinkStrc * pNode) {
     StormLinkStrc** piVar3;
     StormLinkStrc* pSVar1 = pNode->pPrevLink;
     if (!pSVar1) {
@@ -510,7 +510,7 @@ template<> void TSHashTable<CELLIST, HASHKEY_NONE>::InternalClear(int32_t bUnlin
 }
 
 // stpl-orphan: a COMDAT copy in TSExplicitList<CELLIST, -572662307> that no member owns
-void __thiscall Destructor_Unreferenced(TSExplicitList<::CELLIST, -572662307>* pThis) {
+void __thiscall Destructor2(TSExplicitList<::CELLIST, -572662307>* pThis) {
     TSLink<::CELLIST>** pBackLink;
     pThis->UnlinkAll();
     TSLink<::CELLIST>* pTVar1 = &pThis->m_terminator;
@@ -532,7 +532,7 @@ template TSExplicitList<::CELLIST, -572662307>* TSExplicitList<CELLIST, -5726623
 
 template TSExplicitList<TSHashObjectChunk<::CELLIST, HASHKEY_NONE>, 16>* TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, 16>::Constructor();
 
-template<> void TSExplicitList<CELLIST, -572662307>::Unreferenced_00602950() {
+template<> void TSExplicitList<CELLIST, -572662307>::ConstructInPlace() {
     if (!this) {
       return;
     }
@@ -824,7 +824,7 @@ template<> TSHashTableReuse<CELLIST, HASHKEY_NONE, 0>::~TSHashTableReuse() {
     this->tReuseList.Clear();
 }
 
-template<> uint8_t TSHashTableReuse<CELLIST, HASHKEY_NONE, 0>::Unreferenced_00603ed0() {
+template<> uint8_t TSHashTableReuse<CELLIST, HASHKEY_NONE, 0>::Unknown1() {
     const int* pFields = (const int*)this;
     return (uint8_t)(pFields[0] - pFields[1]);
 }
@@ -856,7 +856,7 @@ template<> void TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, 16>::As
     this->m_terminator.m_next = ~(uintptr_t)pTVar1;
 }
 
-template<> void* __fastcall TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, 16>::Unreferenced_00603f70(void* param_1, int param_2, int param_3) {
+template<> void* __fastcall TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, 16>::Unknown3(void* param_1, int param_2, int param_3) {
     uint32_t* pWords = (uint32_t*)param_1;
     pWords[1] = 0;
     pWords[2] = 0;
@@ -865,7 +865,7 @@ template<> void* __fastcall TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NO
     return param_1;
 }
 
-// Zeroes the four words after the first; same code as TSExplicitList<SGAMEDATA>::Unreferenced_00450350.
+// Zeroes the four words after the first; same code as TSExplicitList<SGAMEDATA>::Unknown1.
 // 00603530 is an out-of-line COMDAT copy with no callers.
 uint32_t * __fastcall Unreferenced_00603530(uint32_t * param_1) {
     memset(param_1 + 1, 0, sizeof(uint32_t[4]));

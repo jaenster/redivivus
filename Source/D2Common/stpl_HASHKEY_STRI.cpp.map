@@ -4,7 +4,7 @@
   "file": "Source/D2Common/stpl_HASHKEY_STRI.cpp",
   "functions": [
     {
-      "name": "Constructor_Unreferenced",
+      "name": "Constructor2",
       "address": "0060dc70",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "HASHKEY_STRI",
       "calledFunctions": [
-        "Constructor_Unreferenced",
+        "Constructor2",
         "SStrDup"
       ],
       "usedTypes": [
@@ -33,7 +33,7 @@
       ]
     },
     {
-      "name": "Destructor_Unref_0060dc90",
+      "name": "Destructor",
       "address": "0060dc90",
       "lines": [
         {
@@ -43,7 +43,7 @@
       ],
       "namespace": "HASHKEY_STRI",
       "calledFunctions": [
-        "Destructor_Unref_0060dc90",
+        "Destructor",
         "SMemFree"
       ],
       "usedTypes": [
@@ -52,7 +52,7 @@
       "dh": "3c153dfa"
     },
     {
-      "name": "Assign_Unreferenced",
+      "name": "Assign2",
       "address": "0060dcb0",
       "lines": [
         {
@@ -62,7 +62,7 @@
       ],
       "namespace": "HASHKEY_STRI",
       "calledFunctions": [
-        "Assign_Unreferenced",
+        "Assign2",
         "SMemFree",
         "SStrDup"
       ],
