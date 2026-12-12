@@ -6218,7 +6218,7 @@ start	end	name	tu	symbol	method	detail
 005023b0	0050247f	D2Win::Src::D2WinFont::DrawTextWithBackgroundRect	Source/D2Win/Src/D2WinFont	?DrawTextWithBackgroundRect@D2WinFont@Src@D2Win@@YIXPAGIHKII@Z	sourcemap	sourcemap D2WinFont.cpp.map
 00502480	0050251b	D2Win::Src::D2WinFont::DrawTextWithSimpleBackground	Source/D2Win/Src/D2WinFont	?DrawTextWithSimpleBackground@D2WinFont@Src@D2Win@@YIXPAGHHKII@Z	sourcemap	sourcemap D2WinFont.cpp.map
 00502520	00502542	D2Win::Src::D2WinFont::TextCalcTextDimensions	Source/D2Win/Src/D2WinFont	?TextCalcTextDimensions@D2WinFont@Src@D2Win@@YIXPAGPAH1@Z	sourcemap	sourcemap D2WinFont.cpp.map
-00502550	005025b9	D2Win::Src::D2WinFont::IsFontCharacterValid	Source/D2Win/Src/D2WinFont	?IsFontCharacterValid@D2WinFont@Src@D2Win@@YIHE@Z	sourcemap	sourcemap D2WinFont.cpp.map
+00502550	005025b9	D2Win::Src::D2WinFont::IsFontCharacterValid	Source/D2Win/Src/D2WinFont	?IsFontCharacterValid@D2WinFont@Src@D2Win@@YIHD@Z	sourcemap	sourcemap D2WinFont.cpp.map
 005025c0	0050267a	D2Win::Src::D2WinFont::DrawTextWithOffsetBackground	Source/D2Win/Src/D2WinFont	?DrawTextWithOffsetBackground@D2WinFont@Src@D2Win@@YIXPAGHHHKII@Z	sourcemap	sourcemap D2WinFont.cpp.map
 00502680	00502748	D2Win::Src::D2WinFont::ImageDrawDC6ImageOnScreen	Source/D2Win/Src/D2WinFont	?ImageDrawDC6ImageOnScreen@D2WinFont@Src@D2Win@@YIXPAUDC6@@HHHII@Z	sourcemap	sourcemap D2WinFont.cpp.map
 00502750	00502894	D2Win::Src::D2WinFont::DrawTextWithProgressBar	Source/D2Win/Src/D2WinFont	?DrawTextWithProgressBar@D2WinFont@Src@D2Win@@YIXPAGHHIIH@Z	sourcemap	sourcemap D2WinFont.cpp.map
@@ -11022,7 +11022,7 @@ start	end	name	tu	symbol	method	detail
 005ded40	005ded8d	D2Game::Monster::AI::CommandWalkToUnitPathType13	Source/D2Game/Monster/Ai/AiTactics	?CommandWalkToUnitPathType13@AI@Monster@D2Game@@YIHPAUSGAMEDATA@@PAUD2UnitStrc@@1G@Z	sourcemap	sourcemap AiTactics.cpp.map
 005ded90	005dedd3	D2Game::Monster::AI::WalkToCoords	Source/D2Game/Monster/Ai/AiTactics	?WalkToCoords@AI@Monster@D2Game@@YIHPAUSGAMEDATA@@PAUD2UnitStrc@@HH@Z	sourcemap	sourcemap AiTactics.cpp.map
 005dede0	005dee41	D2Game::Monster::AI::CommandMoveToCoords	Source/D2Game/Monster/Ai/AiTactics	?CommandMoveToCoords@AI@Monster@D2Game@@YIHPAUSGAMEDATA@@PAUD2UnitStrc@@HH@Z	sourcemap	sourcemap AiTactics.cpp.map
-005dee50	005deea9	D2Game::Monster::AI::CommandWalkToCoords	Source/D2Game/Monster/Ai/AiTactics	?CommandWalkToCoords@AI@Monster@D2Game@@YIHPAUSGAMEDATA@@PAUD2UnitStrc@@HH@Z	sourcemap	sourcemap AiTactics.cpp.map
+005dee50	005deea9	D2Game::Monster::AI::CommandWalkToCoords	Source/D2Game/Monster/Ai/AiTactics	?CommandWalkToCoords@AI@Monster@D2Game@@YIHPAUSGAMEDATA@@PAUD2UnitStrc@@II@Z	sourcemap	sourcemap AiTactics.cpp.map
 005deeb0	005def25	D2Game::Monster::AI::CommandMoveToCoordsRetry	Source/D2Game/Monster/Ai/AiTactics	?CommandMoveToCoordsRetry@AI@Monster@D2Game@@YIHPAUSGAMEDATA@@PAUD2UnitStrc@@HH@Z	sourcemap	sourcemap AiTactics.cpp.map
 005def30	005def73	D2Game::Monster::AI::CommandWalkToCoordsImmediate	Source/D2Game/Monster/Ai/AiTactics	?CommandWalkToCoordsImmediate@AI@Monster@D2Game@@YIHPAUSGAMEDATA@@PAUD2UnitStrc@@HH@Z	sourcemap	sourcemap AiTactics.cpp.map
 005def80	005defa6	D2Game::Monster::AI::CommandWalkToUnitMinStep	Source/D2Game/Monster/Ai/AiTactics	?CommandWalkToUnitMinStep@AI@Monster@D2Game@@YIHPAUSGAMEDATA@@PAUD2UnitStrc@@1E@Z	sourcemap	sourcemap AiTactics.cpp.map
@@ -13603,7 +13603,7 @@ start	end	name	tu	symbol	method	detail
 0065e8e0	0065e9a7	D2Common::ITEMS::ItemMods::RollGemRuneType	Source/D2Common/Items/ItemMods	?RollGemRuneType@ItemMods@ITEMS@D2Common@@YGXPAUD2UnitStrc@@@Z	sourcemap	sourcemap ItemMods.cpp.map
 0065e9b0	0065e9db	D2Common::ITEMS::ItemMods::GetItemsTxtLineWithFallback	Source/D2Common/Items/ItemMods	?GetItemsTxtLineWithFallback@ItemMods@ITEMS@D2Common@@YIPAUD2ItemsTxt@@PAUD2UnitStrc@@0@Z	sourcemap	sourcemap ItemMods.cpp.map
 0065e9e0	0065ea42	D2Common::ITEMS::ItemMods::RollRandomValue	Source/D2Common/Items/ItemMods	?RollRandomValue@ItemMods@ITEMS@D2Common@@YIHPAUD2UnitStrc@@HH@Z	sourcemap	sourcemap ItemMods.cpp.map
-0065ea50	0065eb2f	D2Common::ITEMS::ItemMods::AddStatToItem	Source/D2Common/Items/ItemMods	?AddStatToItem@ItemMods@ITEMS@D2Common@@YIHPAUD2UnitStrc@@I0PAUD2SetsTxtFStrc@@HFIHH@Z	sourcemap	sourcemap ItemMods.cpp.map
+0065ea50	0065eb2f	D2Common::ITEMS::ItemMods::AddStatToItem	Source/D2Common/Items/ItemMods	?AddStatToItem@ItemMods@ITEMS@D2Common@@YIHPAUD2UnitStrc@@I0PAUD2SetsTxtFStrc@@HFFHH@Z	sourcemap	sourcemap ItemMods.cpp.map
 0065eb30	0065eb99	D2Common::ITEMS::ItemMods::AddStatEnhancedIfItem	Source/D2Common/Items/ItemMods	?AddStatEnhancedIfItem@ItemMods@ITEMS@D2Common@@YIIHPAUD2UnitStrc@@0PAUD2SetsTxtFStrc@@HHIHHI0@Z	sourcemap	sourcemap ItemMods.cpp.map
 0065eba0	0065ec04	D2Common::ITEMS::ItemMods::AddStatEnhancedAlways	Source/D2Common/Items/ItemMods	?AddStatEnhancedAlways@ItemMods@ITEMS@D2Common@@YIIIPAUD2UnitStrc@@0PAUD2SetsTxtFStrc@@HHIHHI0@Z	sourcemap	sourcemap ItemMods.cpp.map
 0065ec10	0065ec80	D2Common::ITEMS::ItemMods::AddStatPreserveRolledValueEnhancedIfItem	Source/D2Common/Items/ItemMods	?AddStatPreserveRolledValueEnhancedIfItem@ItemMods@ITEMS@D2Common@@YIIHPAUD2UnitStrc@@0PAUD2SetsTxtFStrc@@HHIHHI0@Z	sourcemap	sourcemap ItemMods.cpp.map

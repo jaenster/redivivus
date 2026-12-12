@@ -96,8 +96,8 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00404890	004048b1	Fog::_3rdparty::crashy::CopySignature	3rdparty/crashy/src/win/Module	exact	11	11	0	1.000	MATCH		33	0
 004048c0	004048fc	Fog::_3rdparty::crashy::GetDebugInfo	3rdparty/crashy/src/win/Module	sourcemap	28	28	0	1.000	MATCH		60	0
 00404900	00404996	Fog::_3rdparty::crashy::GetFirstDebugInfo	3rdparty/crashy/src/win/Module	sourcemap	61	61	0	1.000	MATCH		150	0
-004049a0	00404aa9	Fog::_3rdparty::crashy::GetModuleDebugInfo	3rdparty/crashy/src/win/Module	sourcemap	104	104	26	0.798	INSN_COUNT_MATCH		237	21
-00404ab0	00404c53	Fog::_3rdparty::crashy::DEBUG_ModuleImage::ExecuteEnumCallback	3rdparty/crashy/src/win/Module	sourcemap	132	139	0	0.664	OUR+7		241	148
+004049a0	00404aa9	Fog::_3rdparty::crashy::GetModuleDebugInfo	3rdparty/crashy/src/win/Module	sourcemap	104	104	0	1.000	MATCH		265	0
+00404ab0	00404c53	Fog::_3rdparty::crashy::DEBUG_ModuleImage::ExecuteEnumCallback	3rdparty/crashy/src/win/Module	sourcemap	132	132	8	0.939	INSN_MATCH	1 refs unverified	399	20
 00404c60	00404dbe	Fog::_3rdparty::crashy::EnumModuleDebugInfo_PSAPI	3rdparty/crashy/src/win/Logging_ModuleDump	sourcemap	109	109	0	1.000	MATCH	4 refs unverified	342	0
 00404dc0	00404e5f	Fog::_3rdparty::crashy::EnumModuleDebugInfo_TH32	3rdparty/crashy/src/win/Logging_ModuleDump	sourcemap	54	54	0	1.000	MATCH	4 refs unverified	159	0
 00404e60	00404f15	Fog::_3rdparty::crashy::EnumModuleDebugInfo_Undocumented	3rdparty/crashy/src/win/Module	sourcemap	67	67	0	0.985	MATCH	3 refs unverified	181	0
@@ -4242,7 +4242,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 004a4a10	004a4a77	D2Client::UI::ui::sIsControlConfigCellClickable	Source/D2Client/UI/CtrlConfig	sourcemap	40	40	0	1.000	MATCH	3 refs unverified	103	0
 004a4a80	004a4aa0	D2Client::UI::ui::IsMouseOverActiveControlConfigButton	Source/D2Client/UI/CtrlConfig	sourcemap	13	13	0	1.000	MATCH	1 refs unverified	32	0
 004a4aa0	004a4ac1	D2Client::UI::ui::AreOtherControlConfigRegionsIdle	Source/D2Client/UI/CtrlConfig	sourcemap	12	12	0	1.000	MATCH	1 refs unverified	33	0
-004a4ad0	004a4fa0	D2Client::UI::ui::UpdateConfigControlsState	Source/D2Client/UI/CtrlConfig	sourcemap	349	345	0	0.654	OUR-4		894	248
+004a4ad0	004a4fa0	D2Client::UI::ui::UpdateConfigControlsState	Source/D2Client/UI/CtrlConfig	sourcemap	349	349	0	0.997	MATCH	86 refs unverified	1232	0
 004a4fa0	004a500e	D2Client::UI::ui::sGetConfigControlTextColor	Source/D2Client/UI/CtrlConfig	sourcemap	35	35	0	0.914	MATCH	6 refs unverified	110	0
 004a5010	004a5017	D2Client::UI::ui::UIActionResetKeyBindingsToDefaults	Source/D2Client/UI/CtrlConfig	sourcemap	2	2	0	1.000	MATCH		7	0
 004a5020	004a503e	D2Client::UI::ui::ControlConfigSaveAndCancel	Source/D2Client/UI/CtrlConfig	sourcemap	7	7	0	1.000	MATCH		30	0
@@ -6218,7 +6218,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 005023b0	0050247f	D2Win::Src::D2WinFont::DrawTextWithBackgroundRect	Source/D2Win/Src/D2WinFont	sourcemap	86	86	0	1.000	MATCH	2 refs unverified	207	0
 00502480	0050251b	D2Win::Src::D2WinFont::DrawTextWithSimpleBackground	Source/D2Win/Src/D2WinFont	sourcemap	66	66	0	1.000	MATCH	2 refs unverified	155	0
 00502520	00502542	D2Win::Src::D2WinFont::TextCalcTextDimensions	Source/D2Win/Src/D2WinFont	sourcemap	16	16	0	1.000	MATCH		34	0
-00502550	005025b9	D2Win::Src::D2WinFont::IsFontCharacterValid	Source/D2Win/Src/D2WinFont	sourcemap	35	33	0	0.765	OUR-2		84	12
+00502550	005025b9	D2Win::Src::D2WinFont::IsFontCharacterValid	Source/D2Win/Src/D2WinFont	sourcemap	35	35	0	0.971	MATCH	2 refs unverified	105	0
 005025c0	0050267a	D2Win::Src::D2WinFont::DrawTextWithOffsetBackground	Source/D2Win/Src/D2WinFont	sourcemap	77	77	0	1.000	MATCH	2 refs unverified	186	0
 00502680	00502748	D2Win::Src::D2WinFont::ImageDrawDC6ImageOnScreen	Source/D2Win/Src/D2WinFont	sourcemap	85	85	0	1.000	MATCH		197	0
 00502750	00502894	D2Win::Src::D2WinFont::DrawTextWithProgressBar	Source/D2Win/Src/D2WinFont	sourcemap	130	130	0	1.000	MATCH	4 refs unverified	324	0
@@ -10989,7 +10989,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 005dd480	005dd503	D2Game::Monster::AI::CanSwitchAi2	Source/D2Game/Monster/Ai/AiUtil	sourcemap	53	53	0	1.000	MATCH		131	0
 005dd510	005dd604	D2Game::Monster::AI::sCheckSwitchTarget	Source/D2Game/Monster/Ai/AiUtil	sourcemap	95	95	0	1.000	MATCH		244	0
 005dd610	005dd7e8	D2Game::Monster::AI::sFindSwitchAiTarget	Source/D2Game/Monster/Ai/AiUtil	sourcemap	167	167	0	1.000	MATCH		454	0
-005dd7f0	005ddc2c	D2Game::Monster::AI::FindBestTarget	Source/D2Game/Monster/Ai/AiUtil	sourcemap	375	371	0	0.775	OUR-4		874	78
+005dd7f0	005ddc2c	D2Game::Monster::AI::FindBestTarget	Source/D2Game/Monster/Ai/AiUtil	sourcemap	375	375	0	0.997	MATCH	1 refs unverified	1081	0
 005ddc30	005ddcf8	D2Game::Monster::AI::FindTargetAndDistance	Source/D2Game/Monster/Ai/AiUtil	sourcemap	89	89	0	1.000	MATCH		200	0
 005ddd00	005dde44	D2Game::Monster::AI::ApplyTerrorToMonster	Source/D2Game/Monster/Ai/AiUtil	sourcemap	106	106	0	1.000	MATCH		324	0
 005dde50	005dde77	D2Game::Monster::AI::FindTargetInRange	Source/D2Game/Monster/Ai/AiTactics	sourcemap	19	19	0	1.000	MATCH		39	0
@@ -11181,7 +11181,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 005ed9e0	005edbfa	D2Game::Monster::AI::ThinkTotem	Source/D2Game/Monster/Ai/AiThink4	sourcemap	214	214	0	1.000	MATCH		538	0
 005edc00	005edc36	D2Game::Monster::AI::SetStoredPosition	Source/D2Game/Monster/Ai/AiThink4	sourcemap	18	18	0	0.944	MATCH	1 refs unverified	54	0
 005edc40	005edc43	D2Game::Monster::AI::InitNpcBarb	Source/D2Game/Monster/Ai/AiThink4	sourcemap	1	1	0	1.000	MATCH		3	0
-005edc50	005edf67	D2Game::Monster::AI::ThinkNpcBarb	Source/D2Game/Monster/Ai/AiThink4	sourcemap	298	295	0	0.641	OUR-3		499	56
+005edc50	005edf67	D2Game::Monster::AI::ThinkNpcBarb	Source/D2Game/Monster/Ai/AiThink4	sourcemap	298	298	0	1.000	MATCH		791	0
 005edf70	005ee03a	D2Game::Monster::AI::FindDeadMonsterNearby	Source/D2Game/Monster/Ai/AiThink4	sourcemap	81	81	0	0.988	MATCH	1 refs unverified	202	0
 005ee040	005ee260	D2Game::Monster::AI::ThinkCatapultSpotter	Source/D2Game/Monster/Ai/AiThink4	sourcemap	194	194	0	1.000	MATCH	1 refs unverified	544	0
 005ee260	005ee3b6	D2Game::Monster::AI::ThinkDeathMauler	Source/D2Game/Monster/Ai/AiThink4	sourcemap	129	129	0	1.000	MATCH		342	0
@@ -12628,7 +12628,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 0062b450	0062b4c7	D2Common::ITEMS::Items::sSumSocketedItemStats	Source/D2Common/Items/Items	sourcemap	48	48	0	1.000	MATCH		119	0
 0062b4d0	0062b55a	D2Common::ITEMS::Items::CheckIfUpgradeable	Source/D2Common/Items/Items	sourcemap	49	49	0	0.980	MATCH	1 refs unverified	138	0
 0062b560	0062b5a2	D2Common::ITEMS::Items::CheckAndGetClass	Source/D2Common/Items/Items	sourcemap	22	22	0	0.955	MATCH	1 refs unverified	66	0
-0062b5b0	0062ba58	D2Common::ITEMS::Items::CalcRequiredLevel	Source/D2Common/Items/Items	sourcemap	413	418	0	0.412	OUR+5	5 table entries differ	560	434
+0062b5b0	0062ba58	D2Common::ITEMS::Items::CalcRequiredLevel	Source/D2Common/Items/Items	sourcemap	413	412	0	0.526	OUR-1	5 table entries differ	708	375
 0062ba60	0062ba72	D2Common::ITEMS::Items::GetRequiredLevel	Source/D2Common/Items/Items	sourcemap	7	7	0	1.000	MATCH		18	0
 0062ba80	0062bac5	D2Common::ITEMS::Items::GetTxtItemTypesThrowable	Source/D2Common/Items/Items	sourcemap	24	24	0	1.000	MATCH	1 refs unverified	69	0
 0062bad0	0062bb15	D2Common::ITEMS::Items::GetTxtItemTypesBeltable	Source/D2Common/Items/Items	sourcemap	24	24	0	1.000	MATCH	1 refs unverified	69	0
@@ -13615,7 +13615,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 0065f310	0065f382	D2Common::ITEMS::ItemMods::AddSkillBonus	Source/D2Common/Items/ItemMods	sourcemap	55	55	0	1.000	MATCH	1 refs unverified	114	0
 0065f390	0065f3e3	D2Common::ITEMS::ItemMods::AddStatWithLayerFromParam4	Source/D2Common/Items/ItemMods	sourcemap	42	42	0	1.000	MATCH		83	0
 0065f3f0	0065f464	D2Common::ITEMS::ItemMods::AddSkillTabBonus	Source/D2Common/Items/ItemMods	sourcemap	57	57	0	1.000	MATCH		116	0
-0065f470	0065f590	D2Common::ITEMS::ItemMods::AddSkillOnEvent	Source/D2Common/Items/ItemMods	sourcemap	113	113	50	0.602	INSN_COUNT_MATCH	1 refs unverified	183	90
+0065f470	0065f590	D2Common::ITEMS::ItemMods::AddSkillOnEvent	Source/D2Common/Items/ItemMods	sourcemap	113	113	0	1.000	MATCH	1 refs unverified	288	0
 0065f590	0065f691	D2Common::ITEMS::ItemMods::SetSockets	Source/D2Common/Items/ItemMods	sourcemap	104	104	0	1.000	MATCH		257	0
 0065f6a0	0065f86e	D2Common::ITEMS::ItemMods::AddSkillCharges	Source/D2Common/Items/ItemMods	sourcemap	173	173	0	1.000	MATCH	2 refs unverified	462	0
 0065f870	0065f955	D2Common::ITEMS::ItemMods::AddTimedStat	Source/D2Common/Items/ItemMods	sourcemap	88	88	0	1.000	MATCH	1 refs unverified	229	0
@@ -14106,7 +14106,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00679720	00679a5b	D2Common::Drlg::Path::sRaycastBresenhamLine	Source/D2Common/Drlg/PathMisc	sourcemap	322	322	0	1.000	MATCH		827	0
 00679a60	00679b24	D2Common::Drlg::Path::sCheckTargetReachable	Source/D2Common/Drlg/PathMisc	sourcemap	68	68	0	0.985	MATCH	1 refs unverified	196	0
 00679b30	00679c79	D2Common::Drlg::Path::SmoothPathPoints	Source/D2Common/Drlg/PathMisc	sourcemap	103	103	0	1.000	MATCH	2 refs unverified	322	0
-00679c80	00679e42	D2Common::Drlg::Path::FindPathToward	Source/D2Common/Drlg/PathMisc	sourcemap	152	155	0	0.528	OUR+3		251	150
+00679c80	00679e42	D2Common::Drlg::Path::FindPathToward	Source/D2Common/Drlg/PathMisc	sourcemap	152	152	0	1.000	MATCH	2 refs unverified	450	0
 00679e50	00679e5f	D2Common::Drlg::Path::FindPathTowardFromStart	Source/D2Common/Drlg/PathMisc	sourcemap	3	3	0	1.000	MATCH		15	0
 00679e60	00679ec3	D2Common::Drlg::Path::FindPathSmoothed	Source/D2Common/Drlg/PathMisc	sourcemap	31	31	0	1.000	MATCH		99	0
 00679ed0	00679f6c	D2Common::Drlg::Path::FindPathTowardWithAStarFallback	Source/D2Common/Drlg/PathMisc	sourcemap	63	63	0	1.000	MATCH		156	0
@@ -15148,7 +15148,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 006bd0b0	006bd125	Fog::Src::Excel::FreeTxtLink	Source/Fog/Src/Excel/Excel	sourcemap	42	42	0	1.000	MATCH		117	0
 006bd130	006bd17b	Fog::Src::Excel::GetClassIdFromName	Source/Fog/Src/Excel/Excel	sourcemap	39	39	0	1.000	MATCH		75	0
 006bd180	006bd230	Fog::Src::Excel::GetTxtLinkRecord	Source/Fog/Src/Excel/Excel	sourcemap	75	75	0	1.000	MATCH		176	0
-006bd230	006bd326	Fog::Src::Excel::AddTxtLinkRecord	Source/Fog/Src/Excel/Excel	sourcemap	94	92	0	0.602	OUR-2		164	70
+006bd230	006bd326	Fog::Src::Excel::AddTxtLinkRecord	Source/Fog/Src/Excel/Excel	sourcemap	94	92	0	0.925	OUR-2		241	0
 006bd330	006bd37b	Fog::Src::Excel::GetRecordField	Source/Fog/Src/Excel/Excel	sourcemap	36	36	0	1.000	MATCH	2 refs unverified	75	0
 006bd380	006bd3c0	Fog::Src::Excel::ParseIntField	Source/Fog/Src/Excel/Excel	sourcemap	25	25	0	1.000	MATCH	2 refs unverified	64	0
 006bd3c0	006bd484	Fog::Src::Excel::GetLinkNodeIndex	Source/Fog/Src/Excel/Excel	sourcemap	75	75	0	0.987	MATCH	2 refs unverified	196	0

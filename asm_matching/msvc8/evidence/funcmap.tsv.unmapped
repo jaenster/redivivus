@@ -539,7 +539,6 @@ Source/D2Common/Drlg/PathMisc	D2Common::Units::GetXPosFromDynamicPathUnitInline	
 Source/D2Common/Drlg/PathMisc	D2Common::Units::GetYPosFromDynamicPathUnitInline	18 insns
 Source/D2Common/Drlg/PathMisc	D2Common::Units::GetTypeInline	6 insns
 Source/D2Common/Drlg/PathMisc	UD2SeedStrc::$D2_SeedRoll::operator?	14 insns
-Source/D2Common/Drlg/PathMisc	UD2PathPointStrc::$d2_bits_of::operator?	2 insns
 Source/D2Common/Drlg/Preset	D2Common::Drlg::Preset::DRLGPRESET_HasSubstGroups	7 insns
 Source/D2Common/Drlg/Preset	D2Common::Drlg::Preset::CreatePresetObjectInline	16 insns
 Source/D2Common/Drlg/Preset	D2Common::Drlg::Preset::DRLGPRESET_IsTileInsideCoords	11 insns
@@ -833,6 +832,7 @@ Source/D2Game/Monster/Ai/AiUtil	D2Common::Units::GetGUIDInline	6 insns
 Source/D2Game/Monster/Ai/AiUtil	D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline	10 insns
 Source/D2Game/Monster/Ai/AiUtil	D2Game::Monster::AI::FlagBit_D2UnitStrc_eUnitFlags_2	7 insns
 Source/D2Game/Monster/Ai/AiUtil	D2Game::Monster::AI::FlagBit_D2UnitStrc_eUnitFlags_1	7 insns
+Source/D2Game/Monster/Ai/AiUtil	D2Game::Monster::AI::sIsUnitType	18 insns
 Source/D2Game/Monster/Ai/AiUtil	D2Game::Monster::AI::MONSTERAI_IsLiveTargetInline	18 insns
 Source/D2Game/Monster/Ai/AiUtil	UD2SeedStrc::$D2_SeedRoll::operator?	14 insns
 Source/D2Game/Monster/Ai/Baal	D2Common::Units::GetXPosFromDynamicPathUnitInline	18 insns
