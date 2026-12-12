@@ -1,0 +1,155 @@
+// Redivivus' own code, not recovered from any Blizzard binary.
+//
+// The SkillsServer helpers under the skill handlers: target filtering (CheckTargetFlags), spending and
+// refunding skill points, the mana deduction, the stun and the item drop, on units of the shared game.
+#include "Redivivus/Server/test/engine/d2game_skills/skills_fixture.h"
+
+#include "Source/D2Common/DataTbls/ItemTbls.h"
+
+using namespace d2game_skills;
+
+namespace {
+
+constexpr int kSkeleton = 0;   // monstats skeleton1: undead
+constexpr int kQuillRat = 63;  // quillrat1: an animal
+constexpr int kFireBolt = 36;
+constexpr int kWarmth = 37;
+
+void SetStat(D2UnitStrc * pUnit, eD2UnitStat eStat, int32_t nValue) {
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, eStat, nValue, 0);
+}
+
+int BaseLevel(D2UnitStrc * pUnit, int nSkill) {
+    D2SkillStrc * pSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, (eD2Skills)nSkill, -1);
+    return pSkill ? D2Common::Skills::GetSkillLevel(pUnit, pSkill, 0) : 0;
+}
+
+}  // namespace
+
+TEST_CASE("skills: CheckTargetFlags filters by unit type, life, undead and town") {
+    SKILLS_TEST_REQUIRE_WORLD();
+    FieldPlayer tPlayer(0, "SkillFlags");
+    REQUIRE(tPlayer.Ok());
+    d2game_units::UnitScope tScope;
+    D2UnitStrc * pUnit = tPlayer.Unit();
+    D2UnitStrc * pSkeleton = SpawnNear(pUnit, kSkeleton, 3, 0);
+    D2UnitStrc * pRat = SpawnNear(pUnit, kQuillRat, 0, 3);
+    D2UnitStrc * pCorpse = SpawnCorpse(pUnit, pUnit, kQuillRat, -3, 0);
+    D2UnitStrc * pItem = DropNear(pUnit, "hax", 0, -3);
+    REQUIRE(pSkeleton != nullptr);
+    REQUIRE(pRat != nullptr);
+    REQUIRE(pCorpse != nullptr);
+    REQUIRE(pItem != nullptr);
+    D2GamePlayersTest::TestPlayer tTown(1, "SkillFlagsTown");
+    REQUIRE(tTown.Ok());
+    // CheckTargetFlags (SkillsServer): bit 1 players, 2 monsters, 0x20 items; 0x1000 asks for a corpse
+    // (dead mode) and otherwise a dead or dying unit fails; 4 keeps the undead; 0x100 refuses a unit
+    // standing in town.
+    CHECK(SkSrv::CheckTargetFlags(pUnit, pSkeleton, 2) == 1);
+    CHECK(SkSrv::CheckTargetFlags(pUnit, pSkeleton, 1) == 0);
+    CHECK(SkSrv::CheckTargetFlags(pUnit, pSkeleton, 2 | 4) == 1);
+    CHECK(SkSrv::CheckTargetFlags(pUnit, pRat, 2 | 4) == 0);
+    CHECK(SkSrv::CheckTargetFlags(pUnit, pSkeleton, 2 | 0x1000) == 0);
+    CHECK(SkSrv::CheckTargetFlags(pUnit, pCorpse, 2) == 0);
+    CHECK(SkSrv::CheckTargetFlags(pUnit, pCorpse, 2 | 0x1000) == 1);
+    CHECK(SkSrv::CheckTargetFlags(pUnit, pItem, 0x20) == 1);
+    CHECK(SkSrv::CheckTargetFlags(pUnit, pItem, 2) == 0);
+    CHECK(SkSrv::CheckTargetFlags(pSkeleton, pUnit, 1) == 1);
+    CHECK(SkSrv::CheckTargetFlags(pSkeleton, pUnit, 1 | 0x100) == 1);
+    CHECK(SkSrv::CheckTargetFlags(pSkeleton, tTown.pUnit, 1) == 1);
+    CHECK(SkSrv::CheckTargetFlags(pSkeleton, tTown.pUnit, 1 | 0x100) == 0);
+    // 0x8000: the caster must be able to attack it; a monster can attack the player.
+    CHECK(SkSrv::CheckTargetFlags(pSkeleton, pUnit, 1 | 0x8000) == 1);
+}
+
+TEST_CASE("skills: a skill point buys one skill level and a reset refunds every level") {
+    SKILLS_TEST_REQUIRE_WORLD();
+    D2GamePlayersTest::TestPlayer tPlayer(1, "SkillPoints");
+    REQUIRE(tPlayer.Ok());
+    D2UnitStrc * pUnit = tPlayer.pUnit;
+    REQUIRE(BaseLevel(pUnit, kFireBolt) == 0);
+    // A level costs one point (skills.txt skpoints is empty for every class skill: AllocSkillPoint's
+    // default cost of 1).
+    SetStat(pUnit, UNITSTAT_newskills, 3);
+    CHECK(SkSrv::AllocSkillPoint(pUnit, (eD2Skills)kFireBolt));
+    CHECK(BaseLevel(pUnit, kFireBolt) == 1);
+    CHECK(Stat(pUnit, UNITSTAT_newskills) == 2);
+    CHECK(SkSrv::AllocSkillPoint(pUnit, (eD2Skills)kFireBolt));
+    CHECK(SkSrv::AllocSkillPoint(pUnit, (eD2Skills)kWarmth));
+    CHECK(BaseLevel(pUnit, kFireBolt) == 2);
+    CHECK(BaseLevel(pUnit, kWarmth) == 1);
+    CHECK(Stat(pUnit, UNITSTAT_newskills) == 0);
+    // No points left: refused, nothing changes.
+    CHECK_FALSE(SkSrv::AllocSkillPoint(pUnit, (eD2Skills)kFireBolt));
+    CHECK(BaseLevel(pUnit, kFireBolt) == 2);
+    CHECK_FALSE(SkSrv::AllocSkillPoint(pUnit, (eD2Skills)-1));
+    // Warmth is a passive: its passivestate goes on with the first point (AllocSkillPoint).
+    if (SkillTxt(kWarmth)->passivestate > 0) {
+        CHECK(HasState(pUnit, SkillTxt(kWarmth)->passivestate));
+    }
+    // ClearSkills refunds the three levels and zeroes both skills.
+    SkSrv::ClearSkills(Game(), pUnit);
+    CHECK(Stat(pUnit, UNITSTAT_newskills) == 3);
+    CHECK(BaseLevel(pUnit, kFireBolt) == 0);
+    CHECK(BaseLevel(pUnit, kWarmth) == 0);
+    SetStat(pUnit, UNITSTAT_newskills, 0);
+}
+
+TEST_CASE("skills: DeductManaCost takes the cost from a player who has it and spares monsters") {
+    SKILLS_TEST_REQUIRE_WORLD();
+    FieldPlayer tPlayer(1, "SkillMana");
+    REQUIRE(tPlayer.Ok());
+    d2game_units::UnitScope tScope;
+    D2UnitStrc * pUnit = tPlayer.Unit();
+    SetStat(pUnit, UNITSTAT_maxmana, 100 << 8);
+    SetStat(pUnit, UNITSTAT_mana, 10 << 8);
+    CHECK(SkSrv::DeductManaCost(pUnit, 4 << 8));
+    CHECK(Stat(pUnit, UNITSTAT_mana) == 6 << 8);
+    CHECK_FALSE(SkSrv::DeductManaCost(pUnit, 7 << 8));
+    CHECK(Stat(pUnit, UNITSTAT_mana) == 6 << 8);
+    CHECK(SkSrv::DeductManaCost(pUnit, 6 << 8));
+    CHECK(Stat(pUnit, UNITSTAT_mana) == 0);
+    // Anything but a player always pays.
+    D2UnitStrc * pSkeleton = SpawnNear(pUnit, kSkeleton, 3, 0);
+    REQUIRE(pSkeleton != nullptr);
+    CHECK(SkSrv::DeductManaCost(pSkeleton, 1000 << 8));
+    CHECK(SkSrv::DeductManaCost(nullptr, 1));
+    tPlayer.Reset();
+}
+
+TEST_CASE("skills: ApplyStunState stuns a plain monster and leaves a player alone") {
+    SKILLS_TEST_REQUIRE_WORLD();
+    FieldPlayer tPlayer(4, "SkillStun");
+    REQUIRE(tPlayer.Ok());
+    d2game_units::UnitScope tScope;
+    D2UnitStrc * pUnit = tPlayer.Unit();
+    D2UnitStrc * pSkeleton = SpawnNear(pUnit, kSkeleton, 2, 0);
+    REQUIRE(pSkeleton != nullptr);
+    // ApplyStunState: a monster that is no boss gets STATE_stunned for 100 frames and is put in
+    // Neutral (mode 1).
+    SkSrv::ApplyStunState(Game(), pUnit, pSkeleton, STATE_stunned);
+    CHECK(HasState(pSkeleton, STATE_stunned));
+    CHECK(pSkeleton->eAnimMode.eMonsterMode == eD2MonsterAnimMode_ns::Neutral);
+    d2game_units::Tick(102);
+    CHECK_FALSE(HasState(pSkeleton, STATE_stunned));
+    SkSrv::ApplyStunState(Game(), pSkeleton, pUnit, STATE_stunned);
+    CHECK_FALSE(HasState(pUnit, STATE_stunned));
+}
+
+TEST_CASE("skills: DropItemByCode drops an item of the code beside the unit") {
+    SKILLS_TEST_REQUIRE_WORLD();
+    FieldPlayer tPlayer(4, "SkillDrop");
+    REQUIRE(tPlayer.Ok());
+    d2game_units::UnitScope tScope;
+    D2UnitStrc * pUnit = tPlayer.Unit();
+    // The code as the game packs it: four characters, little-endian ("hp1 ").
+    const uint32_t nCode = (uint32_t)'h' | ((uint32_t)'p' << 8) | ((uint32_t)'1' << 16) | ((uint32_t)' ' << 24);
+    int nClass = -1;
+    REQUIRE(D2Common::DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(nCode, &nClass) != nullptr);
+    D2UnitStrc * pItem = SkSrv::DropItemByCode(Game(), pUnit, nCode, QUALITY_NORMAL);
+    REQUIRE(pItem != nullptr);
+    CHECK(pItem->eUnitType == UNIT_ITEM);
+    CHECK((int)pItem->nClassId == nClass);
+    CHECK(abs(X(pItem) - X(pUnit)) <= 3);
+    CHECK(abs(Y(pItem) - Y(pUnit)) <= 3);
+}
