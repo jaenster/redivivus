@@ -153,3 +153,38 @@ TEST_CASE("skills: DropItemByCode drops an item of the code beside the unit") {
     CHECK(abs(X(pItem) - X(pUnit)) <= 3);
     CHECK(abs(Y(pItem) - Y(pUnit)) <= 3);
 }
+
+TEST_CASE("skills: a skill cast from an item's charges spends one charge instead of mana") {
+    SKILLS_TEST_REQUIRE_WORLD();
+    FieldPlayer tPlayer(1, "SkillCharges");
+    REQUIRE(tPlayer.Ok());
+    D2UnitStrc * pUnit = tPlayer.Unit();
+    D2UnitStrc * pWand = d2game_items::NewItem("wnd");
+    REQUIRE(pWand != nullptr);
+    // The charged-skill stat (204) sits on an item-mod list (flag 0x40, where FindChargedSkill looks),
+    // layer level | skill << nChargedSkillLevelBits (6), value charges | max << 8: 3 of 5 at level 4.
+    constexpr int kChargeLevel = 4;
+    const uint16_t nLayer = (uint16_t)(kChargeLevel + (kFireBolt << 6));
+    D2StatListExStrc * pMods = (D2StatListExStrc *)D2Common::Stats::StatsEx::AllocStatList(Game()->pMemoryPool, 0x40, 0, UNIT_ITEM, (int32_t)pWand->nUnitGUID);
+    REQUIRE(pMods != nullptr);
+    D2Common::Stats::StatsEx::SetStatValue(pMods, UNITSTAT_item_charged_skill, 3 | (5 << 8), nLayer);
+    D2Common::Stats::StatsEx::AttachStatListToUnit(pWand, pMods, 1);
+    D2Common::Skills::AddOrRemoveItemSkill(pUnit, (int32_t)pWand->nUnitGUID, (eD2Skills)kFireBolt, kChargeLevel, 3, 0);
+    D2SkillStrc * pSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, (eD2Skills)kFireBolt, (int32_t)pWand->nUnitGUID);
+    REQUIRE(pSkill != nullptr);
+    D2Common::Units::SetCurrentSkill(pUnit, pSkill);
+    SetStat(pUnit, UNITSTAT_mana, 0);
+    // CalcManaUse: the current skill has an owner item, so sUseChargedSkillCharge takes one charge
+    // (max kept in the high byte) and no mana is needed.
+    for (int nLeft : {2, 1, 0}) {
+        CAPTURE(nLeft);
+        CHECK(SkSrv::CalcManaUse(Game(), pUnit, (eD2Skills)kFireBolt, kChargeLevel));
+        CHECK(D2Common::Stats::StatsEx::GetBaseStatValue(pMods, UNITSTAT_item_charged_skill, nLayer) == (nLeft | (5 << 8)));
+    }
+    // No charge left: refused.
+    CHECK_FALSE(SkSrv::CalcManaUse(Game(), pUnit, (eD2Skills)kFireBolt, kChargeLevel));
+    D2Common::Skills::AddOrRemoveItemSkill(pUnit, (int32_t)pWand->nUnitGUID, (eD2Skills)kFireBolt, kChargeLevel, 0, 1);
+    D2Common::Units::SetCurrentSkill(pUnit, nullptr);
+    d2game_items::FreeItem(pWand);
+    tPlayer.Reset();
+}

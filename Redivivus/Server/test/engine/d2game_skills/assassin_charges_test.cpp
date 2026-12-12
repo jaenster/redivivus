@@ -141,6 +141,30 @@ TEST_CASE("skills: Dragon Talon, Claw and Tail release the charges of every char
     }
 }
 
+TEST_CASE("skills: one and two charges release too, each count with its own srvprgfunc") {
+    SKILLS_TEST_REQUIRE_WORLD();
+    // skills.txt srvprgfunc1..3: the release does what the charge count names (Phoenix Strike: meteor,
+    // chain lightning, chaos ice). A release at one or two charges spends them all the same.
+    for (int nCount : {1, 2}) {
+        for (int nSkill : {kTigerStrike, kFistsOfFire, kCobraStrike, kClawsOfThunder, kBladesOfIce, kPhoenixStrike}) {
+            CAPTURE(nCount);
+            CAPTURE(nSkill);
+            Dojo t;
+            REQUIRE(t.Ok());
+            bool bBuilt = false;
+            for (int i = 0; i < 30 && !bBuilt; i++) {
+                t.Hit(nSkill);
+                bBuilt = Charges(t.Unit(), nSkill) == nCount;
+            }
+            REQUIRE(bBuilt);
+            CHECK(t.Release(kDragonClaw, nSkill));
+            CHECK(Charges(t.Unit(), nSkill) == 0);
+            // What the release launched plays out.
+            d2game_units::Tick(40);
+        }
+    }
+}
+
 TEST_CASE("skills: charges of two skills stack side by side and one finisher releases both") {
     SKILLS_TEST_REQUIRE_WORLD();
     Dojo t;
