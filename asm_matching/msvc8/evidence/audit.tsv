@@ -97,8 +97,8 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 004048c0	004048fc	Fog::_3rdparty::crashy::GetDebugInfo	3rdparty/crashy/src/win/Module	sourcemap	28	28	0	1.000	MATCH		60	0
 00404900	00404996	Fog::_3rdparty::crashy::GetFirstDebugInfo	3rdparty/crashy/src/win/Module	sourcemap	61	61	0	1.000	MATCH		150	0
 004049a0	00404aa9	Fog::_3rdparty::crashy::GetModuleDebugInfo	3rdparty/crashy/src/win/Module	sourcemap	104	104	0	1.000	MATCH		265	0
-00404ab0	00404c53	Fog::_3rdparty::crashy::DEBUG_ModuleImage::ExecuteEnumCallback	3rdparty/crashy/src/win/Module	sourcemap	132	132	8	0.939	INSN_MATCH	1 refs unverified	399	20
-00404c60	00404dbe	Fog::_3rdparty::crashy::EnumModuleDebugInfo_PSAPI	3rdparty/crashy/src/win/Logging_ModuleInfo	sourcemap	109	109	0	1.000	MATCH	4 refs unverified	342	0
+00404ab0	00404c53	Fog::_3rdparty::crashy::ExecuteEnumCallback	3rdparty/crashy/src/win/Module	sourcemap	132	132	0	1.000	MATCH	1 refs unverified	419	0
+00404c60	00404dbe	Fog::_3rdparty::crashy::EnumModuleDebugInfo_PSAPI	3rdparty/crashy/src/win/Logging_ModuleDump	sourcemap	109	109	0	1.000	MATCH	4 refs unverified	342	0
 00404dc0	00404e5f	Fog::_3rdparty::crashy::EnumModuleDebugInfo_TH32	3rdparty/crashy/src/win/Logging_ModuleDump	sourcemap	54	54	0	1.000	MATCH	4 refs unverified	159	0
 00404e60	00404f15	Fog::_3rdparty::crashy::EnumModuleDebugInfo_Undocumented	3rdparty/crashy/src/win/Module	sourcemap	67	67	0	0.985	MATCH	3 refs unverified	181	0
 00404f20	00404f40	Fog::_3rdparty::crashy::EnumerateModules	3rdparty/crashy/src/win/Logging_ModuleDump	sourcemap	14	14	0	1.000	MATCH		32	0
@@ -12628,7 +12628,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 0062b450	0062b4c7	D2Common::ITEMS::Items::sSumSocketedItemStats	Source/D2Common/Items/Items	sourcemap	48	48	0	1.000	MATCH		119	0
 0062b4d0	0062b55a	D2Common::ITEMS::Items::CheckIfUpgradeable	Source/D2Common/Items/Items	sourcemap	49	49	0	0.980	MATCH	1 refs unverified	138	0
 0062b560	0062b5a2	D2Common::ITEMS::Items::CheckAndGetClass	Source/D2Common/Items/Items	sourcemap	22	22	0	0.955	MATCH	1 refs unverified	66	0
-0062b5b0	0062ba58	D2Common::ITEMS::Items::CalcRequiredLevel	Source/D2Common/Items/Items	sourcemap	413	412	0	0.936	OUR-1	1 table entries differ	1108	44
+0062b5b0	0062ba58	D2Common::ITEMS::Items::CalcRequiredLevel	Source/D2Common/Items/Items	sourcemap	413	413	0	1.000	MATCH	2 refs unverified	1163	0
 0062ba60	0062ba72	D2Common::ITEMS::Items::GetRequiredLevel	Source/D2Common/Items/Items	sourcemap	7	7	0	1.000	MATCH		18	0
 0062ba80	0062bac5	D2Common::ITEMS::Items::GetTxtItemTypesThrowable	Source/D2Common/Items/Items	sourcemap	24	24	0	1.000	MATCH	1 refs unverified	69	0
 0062bad0	0062bb15	D2Common::ITEMS::Items::GetTxtItemTypesBeltable	Source/D2Common/Items/Items	sourcemap	24	24	0	1.000	MATCH	1 refs unverified	69	0
@@ -15148,7 +15148,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 006bd0b0	006bd125	Fog::Src::Excel::FreeTxtLink	Source/Fog/Src/Excel/Excel	sourcemap	42	42	0	1.000	MATCH		117	0
 006bd130	006bd17b	Fog::Src::Excel::GetClassIdFromName	Source/Fog/Src/Excel/Excel	sourcemap	39	39	0	1.000	MATCH		75	0
 006bd180	006bd230	Fog::Src::Excel::GetTxtLinkRecord	Source/Fog/Src/Excel/Excel	sourcemap	75	75	0	1.000	MATCH		176	0
-006bd230	006bd326	Fog::Src::Excel::AddTxtLinkRecord	Source/Fog/Src/Excel/Excel	sourcemap	94	92	0	0.925	OUR-2		241	0
+006bd230	006bd326	Fog::Src::Excel::AddTxtLinkRecord	Source/Fog/Src/Excel/Excel	sourcemap	94	94	0	0.989	MATCH	2 refs unverified	246	0
 006bd330	006bd37b	Fog::Src::Excel::GetRecordField	Source/Fog/Src/Excel/Excel	sourcemap	36	36	0	1.000	MATCH	2 refs unverified	75	0
 006bd380	006bd3c0	Fog::Src::Excel::ParseIntField	Source/Fog/Src/Excel/Excel	sourcemap	25	25	0	1.000	MATCH	2 refs unverified	64	0
 006bd3c0	006bd484	Fog::Src::Excel::GetLinkNodeIndex	Source/Fog/Src/Excel/Excel	sourcemap	75	75	0	0.987	MATCH	2 refs unverified	196	0
