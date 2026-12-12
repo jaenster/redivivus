@@ -764,21 +764,27 @@ void __fastcall TextCalcTextDimensions(uint16_t * szBuffer, int * nSizeX, int * 
 
 // Validates character code against font character set bitmask. Uses table at aFontNames[14+]. Returns 1 if character is valid in current font, 0 otherwise. 0xFF always returns 0 (reserved for color codes).
 // 1.14d mac: 0004885c
-BOOL __fastcall IsFontCharacterValid(uint8_t nCharCode) {
+BOOL __fastcall IsFontCharacterValid(char nCharCode) {
     // Static local variables (originally global data)
     static uint32_t gaFontCharValidBits[8] = { 0x0, 0xffffffff, 0xffffffff, 0x7fffffff, 0x60000, 0xffffffff, 0xffffffff, 0xffffffff }; D2_STATIC_GUARD(gaFontCharValidBits, "D2Win::Src::D2WinFont::IsFontCharacterValid::gaFontCharValidBits");
 
-    if (UnicodeChar(nCharCode).isPipe()) {
+    if (UnicodeChar((uint8_t)nCharCode).isPipe()) {
       return 0;
     }
 
-    uint32_t nWord = nCharCode >> 5 & 7;
+    // The character is a signed char. Its word index is taken from the sign-extended value, so the
+    // mask is what brings it into the table, and the original keeps that `and` after the shift.
+    uint32_t nWord = (uint32_t)nCharCode >> 5 & 7;
     if (nWord >= 8) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4d8);
       exit(-1);
     }
 
-    return (uint8_t)(gaFontCharValidBits[nWord] >> (nCharCode % 32)) & 1;
+    if (gaFontCharValidBits[nWord] >> ((uint8_t)nCharCode % 32) & 1) {
+      return 1;
+    }
+
+    return 0;
 }
 
 // Draws text with background rect offset by -4px horizontally. Calculates text height, clamps to screen, draws inset rectangle, renders text. Used for UI tooltips with padding.
