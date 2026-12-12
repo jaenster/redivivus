@@ -331,7 +331,7 @@ void __stdcall RefreshGameListDisplay() {
 }
 
 void __fastcall SetPendingJoinGame(char * szText, uint16_t wRequestId) {
-    strncpy(gszOOGRequestedGameName, szText, 0x100);
+    strncpy(gszOOGRequestedGameName, szText, sizeof(gszOOGRequestedGameName));
     gnPendingGameInfoCharIndex = (uint32_t)wRequestId;
 }
 
@@ -1651,7 +1651,7 @@ void __stdcall LoadLevelRestrictionSetting() {
     if (nLevelRestriction == 0x29a) {
       D2Win::Src::D2WinButton::SetPressed(gUIGameListLevelRestrictionCheckbox, 0);
     } else {
-      Storm::Source::SSTR::SStrPrintf(szLevelBuf, 4, "%d", nLevelRestriction);
+      Storm::Source::SSTR::SStrPrintf(szLevelBuf, sizeof(szLevelBuf), "%d", nLevelRestriction);
       D2Win::Src::D2WinEditBox::SetTextFromAnsi(gUILevelRestrictionEditBox, szLevelBuf);
       D2Win::Src::D2WinButton::SetPressed(gUIGameListLevelRestrictionCheckbox, 1);
     }
@@ -1742,7 +1742,7 @@ void __stdcall UIMenuWaitInLine() {
     wszSingleChar[1] = L'\0';
     wszSingleChar[2] = L'\0';
     wsprintfA(szNumberBuffer, "%d", 0);
-    D2Lang::Unicode::UNISYS::win2Unicode(wszSingleChar, szNumberBuffer, 2);
+    D2Lang::Unicode::UNISYS::win2Unicode(wszSingleChar, szNumberBuffer, _countof(wszSingleChar) - 1);
     D2Lang::Unicode::UNISYS::toUnicode(wszMessageBuffer, wszSingleChar);
     D2Lang::Unicode::UNISYS::toUnicode(wszMessageBuffer, wszPositionString);
     D2Win::Src::D2WinImage::SetTextW(gpCtlGameNameLabelOrQueueStatus, wszMessageBuffer);
@@ -2524,7 +2524,7 @@ int __fastcall CheckStringFilter(DWORD dwUnused, char * szText) {
       wszNewsText[nClearCount] = L'\0';
     }
 
-    D2Lang::Unicode::UNISYS::win2Unicode(wszNewsText, szText, 0x240);
+    D2Lang::Unicode::UNISYS::win2Unicode(wszNewsText, szText, _countof(wszNewsText));
     ChatDlg::FormsDisplayBattleNetNews(wszNewsText);
     return 1;
 }
