@@ -63,7 +63,7 @@ int32_t ListCount(D2UnitStrc * pUnit, int32_t nType) {
     return pData->pPets ? pData->pPets->pPetList[nType].nPets2 : -1;
 }
 
-void CountPet(::SGAMEDATA *, D2UnitStrc *, D2UnitStrc *, void * pArg) {
+void __fastcall CountPet(::SGAMEDATA *, D2UnitStrc *, D2UnitStrc *, void * pArg) {
     ++*(int *)pArg;
 }
 
@@ -91,7 +91,7 @@ TEST_CASE("d2game player: new pet lists take each type's PetType.txt basemax") {
     CHECK(Pets::PetsHasMercenary(tPlayer.pGame, pUnit) == 0);
     // A sorceress has no summoning skill: recalculating keeps every base.
     Pets::PetsRecalculateAllPetLimits(tPlayer.pGame, pUnit);
-    CHECK(Pets::GetPetTypeMaxCount(pUnit, kHireable) == PetType(kHireable)->basemax);
+    CHECK(Pets::GetPetTypeMaxCount(pUnit, kHireable) == (int)PetType(kHireable)->basemax);
 }
 
 TEST_CASE("d2game player: the necromancer's skeleton cap comes from Raise Skeleton's petmax") {
@@ -296,7 +296,7 @@ TEST_CASE("d2game player: managing pets by type warps, prunes far ones or frees 
     Pets::PetsFreeAllPetsByType(pGame, pUnit);
     CHECK(ListCount(pUnit, nWarp) == 0);
     CHECK(Pets::PetsGetTotalPetCount(pUnit) == 0);
-    CHECK(Pets::GetPetTypeMaxCount(pUnit, nNone) == PetType(nNone)->basemax);
+    CHECK(Pets::GetPetTypeMaxCount(pUnit, nNone) == (int)PetType(nNone)->basemax);
 }
 
 TEST_CASE("d2game player: the carry-one flag is read from a unique's UniqueItems.txt row") {

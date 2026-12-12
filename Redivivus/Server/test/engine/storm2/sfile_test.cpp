@@ -144,7 +144,7 @@ TEST_CASE("storm: SFile reads encrypted fix-key files from d2sfx.mpq") {
         CAPTURE(e.szName);
         D2MPQFileStrc * h = Open(a.p, e.szName);
         REQUIRE(h != nullptr);
-        uint32_t nHigh = 7;
+        DWORD nHigh = 7;
         CHECK(F::SFileGetFileSize(h, &nHigh) == e.nSize);
         CHECK(nHigh == 0);
         CHECK((uint32_t)F::SFileGetFileCompressedSize(h, &nHigh) == e.nPacked);

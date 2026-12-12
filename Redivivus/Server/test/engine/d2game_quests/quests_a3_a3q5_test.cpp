@@ -240,9 +240,9 @@ TEST_CASE("quests: A3Q5 Ormus's charge, the deactivate broadcast and the docks e
     pQuest->bIsNotIntroduction = 1;
     pQuest->nStateFlag = 0;
     pQuest->nStateFlagPrev = 0;
-    for (auto & fp : pQuest->sStateFunctions.fpQuestStateHandler) {
-        if (fp == A3Q5::NpcDeactivateCallback) {
-            fp = nullptr;
+    for (size_t i = 0; i < _countof(pQuest->sStateFunctions.fpQuestStateHandler); i++) {
+        if (pQuest->sStateFunctions.fpQuestStateHandler[i] == A3Q5::NpcDeactivateCallback) {
+            pQuest->sStateFunctions.fpQuestStateHandler[i] = nullptr;
         }
     }
 

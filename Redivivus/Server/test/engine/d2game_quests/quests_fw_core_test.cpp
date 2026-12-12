@@ -229,7 +229,7 @@ TEST_CASE("quests: framework AllocQuestControl builds the 37 table quests and 4 
     }
     for (int i = 36; i >= 0; i--) {
         REQUIRE(p != nullptr);
-        CHECK(p->nQuestNoInternal == Q::aQuestInitDataExtended[i].nQuestNoInternal);
+        CHECK(p->nQuestNoInternal == (int)Q::aQuestInitDataExtended[i].nQuestNoInternal);
         CHECK(p->nAct == Q::aQuestInitDataExtended[i].nAct);
         CHECK(p->pGame == pGame);
         CHECK(p->sQuestGUID.nPlayerCount == 0);

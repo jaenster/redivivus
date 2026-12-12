@@ -482,7 +482,7 @@ TEST_CASE("quests: A5Q2 kills count the guards, the losses and the freed prisone
     // Breaking the barricade frees every live prisoner within 15 and records their GUIDs.
     A5Q2::MonsterKilledCallback(pQuest, &tBreak);
     CHECK(pBlock->nPrisonersFreed >= 2);
-    CHECK(pBlock->nWussieMonsterCount == pBlock->nPrisonersFreed);
+    CHECK((int)pBlock->nWussieMonsterCount == (int)pBlock->nPrisonersFreed);
     bool bP1 = false;
     for (int i = 0; i < pBlock->nWussieMonsterCount; i++) {
         bP1 = bP1 || pBlock->anWussieMonsterGUIDs[i] == (int)UnitGetId(pP1);
@@ -601,13 +601,13 @@ TEST_CASE("quests: A5Q2 a broken barricade opens the escape portal and grades th
     // GUIDs: the stranger is whichever player's GUID is in neither GUID list.
     auto InLists = [&](D2UnitStrc * p) {
         const int32_t n = (int32_t)UnitGetId(p);
-        for (int32_t v : pBlock->anBarricadeGUIDs) {
-            if (v == n) {
+        for (size_t i = 0; i < _countof(pBlock->anBarricadeGUIDs); i++) {
+            if (pBlock->anBarricadeGUIDs[i] == n) {
                 return true;
             }
         }
-        for (int32_t v : pBlock->anBarricadePortalGUID) {
-            if (v == n) {
+        for (size_t i = 0; i < _countof(pBlock->anBarricadePortalGUID); i++) {
+            if (pBlock->anBarricadePortalGUID[i] == n) {
                 return true;
             }
         }

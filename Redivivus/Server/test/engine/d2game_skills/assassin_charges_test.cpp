@@ -201,7 +201,7 @@ TEST_CASE("skills: a charge skill's missile and calc follow the charge count") {
     REQUIRE(t.Charge(kFistsOfFire));
     CHECK(SkAss::GetChargeUpMissile(t.Unit(), kFistsOfFire) == pTxt->srvmissile[3]);
     // A skill without the charge-up flag answers srvmissile[1] whatever the unit holds.
-    CHECK(SkAss::GetChargeUpMissile(t.Unit(), kDragonTalon) == SkillTxt(kDragonTalon)->srvmissile[1]);
+    CHECK(SkAss::GetChargeUpMissile(t.Unit(), kDragonTalon) == (int)SkillTxt(kDragonTalon)->srvmissile[1]);
     CHECK(SkAss::GetChargeUpMissile(t.Unit(), -1) == -1);
     CHECK(SkAss::GetChargeUpMissile(t.Unit(), SkillCount()) == -1);
     CHECK(SkAss::GetChargeUpCalcValue(t.Unit(), (eD2Skills)-1, 1) == 0);

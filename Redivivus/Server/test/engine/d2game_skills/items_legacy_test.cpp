@@ -82,7 +82,7 @@ TEST_CASE("skills: the legacy set pick names a set item of the base and doubles 
     CHECK(Base(pPlate, UNITSTAT_maxdurability) == (2 * nMaxDur >= 255 ? 255 : 2 * nMaxDur));
     const int nIndex = D2Common::ITEMS::Items::GetItemDataFileIndex(pPlate);
     REQUIRE(nIndex >= 0);
-    REQUIRE(nIndex < pTables->nTxtSetItemsSize);
+    REQUIRE(nIndex < (int)pTables->nTxtSetItemsSize);
     CHECK(pTables->pTxtSetItems[nIndex].dwItemCode == D2Common::DATATBLS::ItemTbls::ItemsGetLine(pPlate->nClassId)->dwCode);
     d2game_items::FreeItem(pPlate);
     // An orb (an expansion base) is in no classic set.
