@@ -51,6 +51,7 @@
 2	Redivivus/Server/test/engine/d2game_unitgame/inactive_test.cpp
 1	Redivivus/Server/test/engine/d2game_unitgame/join_test.cpp
 1	Redivivus/Server/test/engine/d2game_unitgame/task_test.cpp
+1	Redivivus/Server/test/engine/d2game_units/inactive_item_test.cpp
 1	Redivivus/Server/test/engine/d2game_units/object_test.cpp
 7	Redivivus/Server/test/engine/d2game_units/units_world.h
 2	Redivivus/Server/test/engine/d2lang/d2lang_strtable_test.cpp
