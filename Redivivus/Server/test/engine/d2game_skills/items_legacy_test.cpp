@@ -126,3 +126,49 @@ TEST_CASE("skills: the classic staff mods give up to three class skills of level
     // 70% of the rolls give skills: a dozen staves see some.
     CHECK(nWithSkills > 0);
 }
+
+TEST_CASE("skills: version-0 items roll rare names and affixes the legacy way") {
+    SKILLS_TEST_REQUIRE_WORLD();
+    D2ItemGenContextStrc tCtx;
+    memset(&tCtx, 0, sizeof(tCtx));
+    tCtx.pGame = Game();
+    tCtx.nItemLevel = 40;
+    int nRare = 0;
+    int nAffixes = 0;
+    for (const char * szCode : {"hax", "cap", "lsd", "rin", "amu"}) {
+        for (int nSeed = 0; nSeed < 8; nSeed++) {
+            CAPTURE(szCode);
+            CAPTURE(nSeed);
+            D2UnitStrc * pItem = Make(szCode, nSeed);
+            REQUIRE(pItem != nullptr);
+            // An item from a pre-expansion save: version 0 (RollRareAffixes then takes sRollPrefixes,
+            // RollMagicAffixVersioned takes RollMagicAffixLegacy).
+            D2Common::ITEMS::Items::SetItemDataItemVersion(pItem, 0);
+            if (GItems::RollRareAffixes(pItem, &tCtx)) {
+                // A rare name from rareprefix/raresuffix and at least one affix.
+                CHECK(D2Common::ITEMS::Items::GetRarePrefix(pItem) != 0);
+                CHECK(D2Common::ITEMS::Items::GetRareSuffix(pItem) != 0);
+                bool bAffix = false;
+                for (int i = 0; i < 3; i++) {
+                    bAffix = bAffix || D2Common::ITEMS::Items::GetMagicPrefix(pItem, i) != 0 || D2Common::ITEMS::Items::GetMagicSuffix(pItem, i) != 0;
+                }
+                CHECK(bAffix);
+                nRare++;
+            }
+            d2game_items::FreeItem(pItem);
+            // The uniform legacy pick: a prefix or suffix row the base can take, or none.
+            pItem = Make(szCode, nSeed);
+            REQUIRE(pItem != nullptr);
+            D2Common::ITEMS::Items::SetItemDataItemVersion(pItem, 0);
+            for (int bPrefix : {1, 0}) {
+                const int nAffix = GItems::RollMagicAffixLegacy(pItem, 1, 1, 1, bPrefix, 0);
+                nAffixes += nAffix != 0 ? 1 : 0;
+                CHECK(nAffix >= 0);
+                CHECK(nAffix <= D2Common::DATATBLS::ItemTbls::MagicAffixesGetTableInfo()->nSize);
+            }
+            d2game_items::FreeItem(pItem);
+        }
+    }
+    CHECK(nRare > 0);
+    CHECK(nAffixes > 0);
+}
