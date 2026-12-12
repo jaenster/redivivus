@@ -316,13 +316,13 @@ bool DEBUG_ModuleImage::ExecuteEnumCallback(int * pModuleList, LPCWSTR szModuleP
     aModuleInfo.dwTimestamp = 0;
     aModuleInfo.szModuleName[0] = '\0';
     aModuleInfo.szImagePath[0] = '\0';
-    uint32_t nMbLen = WideCharToMultiByte(0xfde9, 0, szModulePath, nPathLength, aModuleInfo.szModuleName, 0x100, (LPCSTR)0x0, (LPBOOL)0x0);
-    if ((int)nMbLen < 0) {
+    nPathLength = WideCharToMultiByte(0xfde9, 0, szModulePath, nPathLength, aModuleInfo.szModuleName, 0x100, (LPCSTR)0x0, (LPBOOL)0x0);
+    if (nPathLength < 0) {
       aModuleInfo.szModuleName[0] = '\0';
-    } else if (nMbLen > 0xff) {
+    } else if ((uint32_t)nPathLength > 0xff) {
       aModuleInfo.szModuleName[0xff] = '\0';
     } else {
-      aModuleInfo.szModuleName[nMbLen] = '\0';
+      aModuleInfo.szModuleName[nPathLength] = '\0';
     }
 
     char* pBasename = 0;
