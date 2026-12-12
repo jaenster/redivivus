@@ -1201,8 +1201,8 @@ void __stdcall InitPerspectiveTables() {
     }
 
     if (!gbGlidePerspectiveTablesInitialized) {
-      for (int nShape = 0; nShape < 10; nShape++) {
-        for (int nCorner = 0; nCorner < 6; nCorner++) {
+      for (int nShape = 0; nShape < (int)_countof(gaGlideWallCornerTable); nShape++) {
+        for (int nCorner = 0; nCorner < (int)_countof(gaGlideWallCornerTable[0]); nCorner++) {
           D2GlideWallCornerStrc* pCorner = &gaGlideWallCornerTable[nShape][nCorner];
           pCorner->nX <<= 16;
           pCorner->nY <<= 16;
@@ -1464,7 +1464,7 @@ static int32_t __stdcall DrawWallTilePerspective(D2TileLibraryEntryStrc * pTile,
                 AdjustPerspectivePosition(nMidX, nMidY, nMidZ - nDepth, &nScreenX, &nScreenY);
                 gaGlidePerspectiveVertices[nRow * 3 + 1].fX = (float)nScreenX;
                 gaGlidePerspectiveVertices[nRow * 3 + 1].fY = (float)nScreenY;
-                for (int nCorner = 0; nCorner < 3; ++nCorner) {
+                for (int nCorner = 0; nCorner < (int)_countof(aColors); ++nCorner) {
                     D2GlideVertexStrc* pVertex = &gaGlidePerspectiveVertices[nRow * 3 + nCorner];
                     pVertex->fX = pVertex->fX + fXOffset;
                     ApplyColorLighting(pVertex, aColors[nCorner]);

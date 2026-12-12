@@ -116,9 +116,9 @@ char __fastcall D2FileVerifyFileSignature(LPCSTR szText) {
       return 0;
     }
 
-    bool bIsSigned = D2FileGetSignerOrganization(szText, szSignerOrg, 0x200);
+    bool bIsSigned = D2FileGetSignerOrganization(szText, szSignerOrg, sizeof(szSignerOrg));
     if (bIsSigned) {
-      bIsSigned = _strnicmp(szSignerOrg, gnFileSignatureResult, 0x200) == 0;
+      bIsSigned = _strnicmp(szSignerOrg, gnFileSignatureResult, sizeof(szSignerOrg)) == 0;
     }
 
     return bIsSigned;

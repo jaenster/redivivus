@@ -519,8 +519,8 @@ void __stdcall InitPerspectiveVertexBuffer() {
       }
     }
 
-    for (int nShape = 0; nShape < 10; ++nShape) {
-      for (int nCorner = 0; nCorner < 6; ++nCorner) {
+    for (int nShape = 0; nShape < (int)_countof(gaD3DWallCornerTable); ++nShape) {
+      for (int nCorner = 0; nCorner < (int)_countof(gaD3DWallCornerTable[0]); ++nCorner) {
         D2D3DTileCornerStrc* pCorner = &gaD3DWallCornerTable[nShape][nCorner];
         pCorner->nX <<= 16;
         pCorner->nY <<= 16;
@@ -804,7 +804,7 @@ static BOOL __stdcall DrawWallTileWithPerspective(D2TileLibraryEntryStrc * pTile
                 Renderer::AdjustPerspectivePosition(nMidX, nMidY, nMidZ - nDepth, &nScreenX, &nScreenY);
                 gaD3DPerspectiveStripVertices[nRow * 3 + 1].fX = (float)nScreenX;
                 gaD3DPerspectiveStripVertices[nRow * 3 + 1].fY = (float)nScreenY;
-                for (int nCorner = 0; nCorner < 3; ++nCorner) {
+                for (int nCorner = 0; nCorner < (int)_countof(aColors); ++nCorner) {
                     D2D3DVertexStrc* pVertex = &gaD3DPerspectiveStripVertices[nRow * 3 + nCorner];
                     pVertex->fX = pVertex->fX + (float)nScreenXOffset;
                     SetTextureStageColor(pVertex, aColors[nCorner], nAlpha);
@@ -922,7 +922,7 @@ void __stdcall InitGroundTileCache() {
     }
 
     uint16_t aStripIndices[5][12];
-    for (int nRow = 0; nRow < 5; nRow++) {
+    for (int nRow = 0; nRow < (int)_countof(aStripIndices); nRow++) {
       for (int nCol = 0; nCol < 6; nCol++) {
         // codegen-chosen: pointers to both slots first, then the stores; the strips copied as six dwords
         uint16_t* pTop = &aStripIndices[nRow][nCol * 2];
@@ -933,7 +933,7 @@ void __stdcall InitGroundTileCache() {
     }
 
     uint16_t* pStrip = gpD3DGroundTileVertexBuffer;
-    for (int nRow = 0; nRow < 5; ++nRow) {
+    for (int nRow = 0; nRow < (int)_countof(aStripIndices); ++nRow) {
       const uint16_t* pSrcIndices = aStripIndices[nRow];
       for (int i = 0; i < 6; ++i) {
         ((uint32_t*)pStrip)[i] = ((const uint32_t*)pSrcIndices)[i];

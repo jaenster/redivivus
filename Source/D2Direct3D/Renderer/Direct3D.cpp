@@ -275,7 +275,7 @@ int __fastcall GetScreenSize(int * pWidth, int * pHeight) {
 }
 
 void __fastcall SetPalette(LPPALETTEENTRY pPalette) {
-    for (int i = 0; i < 256; ++i) {
+    for (int i = 0; i < (int)_countof(g_Palette32Bit); ++i) {
       g_Palette32Bit[i] = 0xff000000 | (pPalette[i].peRed << 16) | (pPalette[i].peGreen << 8) | pPalette[i].peBlue;
       int nRed = pPalette[i].peRed >> 3;
       int nBlue = pPalette[i].peBlue >> 3;
@@ -1272,9 +1272,9 @@ BOOL __stdcall Direct3DCallBack(GUID * lpGUID, char * lpDriverDescription, char 
         DDDEVICEIDENTIFIER2& sDeviceIdentifier = uDeviceIdentifier.sIdentifier;
         hResult = g_pDirectDraw7->GetDeviceIdentifier(&sDeviceIdentifier, 0);
         if (!hResult) {
-            strncpy(pDevice->szName, sDeviceIdentifier.szDescription, 0x100);
+            strncpy(pDevice->szName, sDeviceIdentifier.szDescription, sizeof(pDevice->szName));
         } else {
-            strncpy(pDevice->szName, lpDriverName, 0x100);
+            strncpy(pDevice->szName, lpDriverName, sizeof(pDevice->szName));
         }
         Fog::Src::LogManager::LogFileWriteStringToFile("\tChecking capabilities of %s...", pDevice->szName);
         if (!hResult) {
