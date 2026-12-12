@@ -38,7 +38,8 @@ std::string HostPath(const char * szPath);
 
 // One process holds at most RD_ENGINE_MAX_GAMES (7) games and a test game is never closed, so
 // cases that only need some game share this one: normal, expansion, init seed 1, created on first
-// use. A case that changes it (units it spawned, quest state, seeds) undoes that before it ends.
+// use, with its quest set picked as a brand-new first joiner picks it (OnPlayerJoinGame). A case that
+// changes it (units it spawned, quest state, seeds) undoes that before it ends.
 ::SGAMEDATA * SharedGame();
 
 }  // namespace EngineTest

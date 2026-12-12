@@ -13,6 +13,8 @@
 #include "Source/globals/globals.h"
 #include "Source/D2Client/Game/Game/SGAMEDATA.h"
 #include "Source/D2Common/Seed.h"
+#include "Source/D2Game/D2QuestDataStrc.h"
+#include "Source/D2Game/Quests/QUESTS.h"
 #include "Source/D2Game/Game/Server.h"
 #include "redivivus/server.h"
 
@@ -154,8 +156,36 @@ std::string HostPath(const char * szPath) {
     return pGame;
 }
 
+namespace {
+
+// The quest set a brand-new character picks as the game's first joiner (OnPlayerJoinGame @00546270
+// with nExperienceFrame 1): bPickedSet is set, the close pass and event 13 are skipped, and the five
+// act-head sequence filters run (Den of Evil, Radament's Lair, The Golden Bird, The Fallen Angel,
+// Siege on Haggorath). The rest of that function only sends the joiner its packets.
+void PickQuestSet(::SGAMEDATA * pGame) {
+    pGame->pQuestControl->bPickedSet = 1;
+    static const eD2QuestsInternal aHeads[] = {QUESTINT_DenOfEvil, QUESTINT_RadamentsLair, QUESTINT_TheGoldenBird,
+                                               QUESTINT_TheFallenAngel, QUESTINT_SiegeOnHaggorath};
+    for (eD2QuestsInternal nQuest : aHeads) {
+        D2QuestDataStrc * pQuest = D2Game::Quests::QUESTS::GetQuestDataByQuestNoInternal(pGame, nQuest);
+        if (pQuest && pQuest->fpSequenceFilter) {
+            pQuest->fpSequenceFilter(pQuest);
+        }
+    }
+}
+
+::SGAMEDATA * CreateSharedGame() {
+    ::SGAMEDATA * pGame = CreateGame("shared", 0, true, 1);
+    if (pGame) {
+        PickQuestSet(pGame);
+    }
+    return pGame;
+}
+
+}  // namespace
+
 ::SGAMEDATA * SharedGame() {
-    static ::SGAMEDATA * pGame = CreateGame("shared", 0, true, 1);
+    static ::SGAMEDATA * pGame = CreateSharedGame();
     return pGame;
 }
 
