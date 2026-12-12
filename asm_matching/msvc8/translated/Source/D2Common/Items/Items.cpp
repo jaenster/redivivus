@@ -2781,11 +2781,9 @@ static uint16_t ITEMS_GetMagicSuffixLocalInline(D2UnitStrc * pUnit, int nIndex);
 // Computes the effective required character level to use an item (pUnit), optionally relative to a player (pUnit2) for class-specific affix requirements. Takes the max over: the item-quality contribution (magic prefix/suffix/automagic, set/unique/crafted lvlReq, rare affix level requirements using classlevelreq when the affix is class-restricted and matches the player class), the base Items.txt level requirement, the requirements of all socketed/contained items (recursive), the reqlevel of any +skill stats on the item (stat 0x6b) and +skilltab stats (stat 0x61, +6 unless the tab matches the player's class), plus the item_levelreq stat bonus. Returns the clamped (>=0) result. __fastcall, recursive over inventory contents.
 // 1.14d mac: 00170f69
 uint32_t __fastcall CalcRequiredLevel(D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
-    D2StatStrc anSkillOnItemBuf[64];
-    int nMaxLvlReq;
-    int nQuality = ITEMS_GetItemQuality(pUnit);
-    nMaxLvlReq = 0;
-    switch (nQuality) {
+    const eD2ItemQuality eQuality = ITEMS_GetItemQuality(pUnit);
+    int nMaxLvlReq = 0;
+    switch (eQuality) {
       case QUALITY_MAGIC: {
         D2MagicAffixTxt* pPrefixTxt = DATATBLS::ItemTbls::MagicaffixesGetLine(GetMagicPrefix(pUnit, 0));
         D2MagicAffixTxt* pSuffixTxt = DATATBLS::ItemTbls::MagicaffixesGetLine(GetMagicSuffix(pUnit, 0));
@@ -2829,19 +2827,32 @@ uint32_t __fastcall CalcRequiredLevel(D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
         }
         break;
       }
-      case QUALITY_UNIQUE:
-        if (GetItemDataFileIndex(pUnit) >= 0) {
-          D2UniqueItemsTxt* pUniqueTxt = DATATBLS::ItemTbls::InvGetUniqueItemsTxtLine(GetItemDataFileIndex(pUnit));
-          if (pUniqueTxt) {
-            if (!pUnit2 || Units::CheckFlagWithMask(pUnit2, 0x2000000) || GetItemDataItemVersion(pUnit) >= 1) {
-              int nLvlReq = pUniqueTxt->lvlReq;
-              if (nLvlReq >= 0) {
-                nMaxLvlReq = nLvlReq;
-              }
-            }
+      case QUALITY_UNIQUE: {
+        if (GetItemDataFileIndex(pUnit) < 0) {
+          break;
+        }
+
+        D2UniqueItemsTxt* pUniqueTxt = DATATBLS::ItemTbls::InvGetUniqueItemsTxtLine(GetItemDataFileIndex(pUnit));
+        if (!pUniqueTxt) {
+          break;
+        }
+
+        if (!pUnit2) {
+          int nLvlReq = pUniqueTxt->lvlReq;
+          if (nLvlReq >= 0) {
+            nMaxLvlReq = nLvlReq;
+          }
+          break;
+        }
+
+        if (Units::CheckFlagWithMask(pUnit2, UNITFLAGEX_ISEXPANSION) || GetItemDataItemVersion(pUnit) >= 1) {
+          int nLvlReq = pUniqueTxt->lvlReq;
+          if (nLvlReq >= 0) {
+            nMaxLvlReq = nLvlReq;
           }
         }
         break;
+      }
       case QUALITY_SET: {
         D2SetItemsTxt* pSetItemTxt = DATATBLS::ItemTbls::GetSetItemsLine(GetItemDataFileIndex(pUnit));
         if (pSetItemTxt) {
@@ -2876,26 +2887,32 @@ uint32_t __fastcall CalcRequiredLevel(D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
       }
     }
 
-    int nCount = Stats::StatsEx::GetItemStatBonusValues(pUnit, 0x6b, anSkillOnItemBuf, 0x40);
-    for (int i = 0; i < nCount; i++) {
-      int nSkillId = anSkillOnItemBuf[i].uKey.sKey.wSubIndex;
-      D2SkillsTxt* pSkillsTxt = nSkillId >= 0 && nSkillId < sgptDataTable->nTxtSkillsCount ? sgptDataTable->pTxtSkills + nSkillId : nullptr;
+    D2StatStrc aStats[64];
+    const int nSingleSkillCount = Stats::StatsEx::GetItemStatBonusValues(pUnit, UNITSTAT_item_singleskill, aStats, _countof(aStats));
+    for (int i = 0; i < nSingleSkillCount; i++) {
+      D2SkillsTxt* pSkillsTxt = Skills::TXT_Skills_GetLineInline(aStats[i].uKey.sKey.wSubIndex);
       if (pSkillsTxt && pSkillsTxt->reqlevel > nMaxLvlReq) {
         nMaxLvlReq = pSkillsTxt->reqlevel;
       }
     }
 
-    nCount = Stats::StatsEx::GetItemStatBonusValues(pUnit, 0x61, anSkillOnItemBuf, 0x40);
-    for (int i = 0; i < nCount; i++) {
-      int nSkillId = anSkillOnItemBuf[i].uKey.sKey.wSubIndex;
-      D2SkillsTxt* pSkillsTxt = nSkillId >= 0 && nSkillId < sgptDataTable->nTxtSkillsCount ? sgptDataTable->pTxtSkills + nSkillId : nullptr;
-      if (pSkillsTxt) {
-        if (pUnit2 && Units::GetType(pUnit2) == UNIT_PLAYER && pSkillsTxt->charclass >= 0 && pSkillsTxt->charclass < 7 && (uint8_t)Units::GetClassId(pUnit2) == pSkillsTxt->charclass) {
-          if (pSkillsTxt->reqlevel > nMaxLvlReq) {
-            nMaxLvlReq = pSkillsTxt->reqlevel;
-          }
-        } else if (pSkillsTxt->reqlevel + 6 > nMaxLvlReq) {
-          nMaxLvlReq = pSkillsTxt->reqlevel + 6;
+    const int nNonClassSkillCount = Stats::StatsEx::GetItemStatBonusValues(pUnit, UNITSTAT_item_nonclassskill, aStats, _countof(aStats));
+    for (int i = 0; i < nNonClassSkillCount; i++) {
+      D2SkillsTxt* pSkillsTxt = Skills::TXT_Skills_GetLineInline(aStats[i].uKey.sKey.wSubIndex);
+      if (!pSkillsTxt) {
+        continue;
+      }
+
+      const char& nSkillClass = pSkillsTxt->charclass;
+      const short& nSkillLvlReq = pSkillsTxt->reqlevel;
+      if (pUnit2 && Units::GetType(pUnit2) == UNIT_PLAYER && nSkillClass >= 0 && nSkillClass < CLASS_COUNT && (uint8_t)Units::GetClassId(pUnit2) == nSkillClass) {
+        if (nSkillLvlReq > nMaxLvlReq) {
+          nMaxLvlReq = nSkillLvlReq;
+        }
+      } else {
+        const int nNonClassLvlReq = nSkillLvlReq + 6;
+        if (nNonClassLvlReq > nMaxLvlReq) {
+          nMaxLvlReq = nNonClassLvlReq;
         }
       }
     }

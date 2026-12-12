@@ -300,8 +300,7 @@ static uint8_t __stdcall GetModuleDebugInfo(D2FogDebugModuleEntryStrc * ppModule
 }
 
 // Adds a loaded module to the crash dump module list by parsing PE headers
-bool DEBUG_ModuleImage::ExecuteEnumCallback(int * pModuleList, LPCWSTR szModulePath, int32_t nPathLength) {
-    short * pModuleBase = (short *)this;
+bool __stdcall ExecuteEnumCallback(int * pModuleList, short * pModuleBase, LPCWSTR szModulePath, int32_t nPathLength) {
     D2FogDebugModuleEntryStrc aModuleInfo;
     aModuleInfo.pImageBase = 0;
     aModuleInfo.nImageSize = 0;
@@ -316,13 +315,13 @@ bool DEBUG_ModuleImage::ExecuteEnumCallback(int * pModuleList, LPCWSTR szModuleP
     aModuleInfo.dwTimestamp = 0;
     aModuleInfo.szModuleName[0] = '\0';
     aModuleInfo.szImagePath[0] = '\0';
-    nPathLength = WideCharToMultiByte(0xfde9, 0, szModulePath, nPathLength, aModuleInfo.szModuleName, 0x100, (LPCSTR)0x0, (LPBOOL)0x0);
-    if (nPathLength < 0) {
+    int nConverted = WideCharToMultiByte(0xfde9, 0, szModulePath, nPathLength, aModuleInfo.szModuleName, 0x100, (LPCSTR)0x0, (LPBOOL)0x0);
+    if (nConverted < 0) {
       aModuleInfo.szModuleName[0] = '\0';
-    } else if ((uint32_t)nPathLength > 0xff) {
+    } else if ((uint32_t)nConverted > 0xff) {
       aModuleInfo.szModuleName[0xff] = '\0';
     } else {
-      aModuleInfo.szModuleName[nPathLength] = '\0';
+      aModuleInfo.szModuleName[nConverted] = '\0';
     }
 
     char* pBasename = 0;
@@ -454,7 +453,7 @@ bool __fastcall EnumModuleDebugInfo_Undocumented(int * pModuleList) {
       LIST_ENTRY* pListHead = &pLdr->tInMemoryOrderModuleList;
       for (LIST_ENTRY* pLink = pListHead->Flink; pLink != pListHead; pLink = pLink->Flink) {
         D2LdrMemOrderEntryStrc* pEntry = (D2LdrMemOrderEntryStrc*)pLink;
-        if (!((DEBUG_ModuleImage *)pEntry->pDllBase)->ExecuteEnumCallback(pModuleList, pEntry->tFullDllName.wszBuffer, (uint32_t)pEntry->tFullDllName.nLength)) {
+        if (!ExecuteEnumCallback(pModuleList, (short *)pEntry->pDllBase, pEntry->tFullDllName.wszBuffer, (uint32_t)pEntry->tFullDllName.nLength)) {
           break;
         }
       }

@@ -289,34 +289,37 @@ uint32_t __stdcall AddTxtLinkRecord(D2TxtLinkStrc * pTxtLink, uint32_t nItemCode
 
     if (pTxtLink->nCapacity <= pTxtLink->nRecords) {
       int nNewCapacity = pTxtLink->nCapacity + 0x40;
-      D2TxtLinkSub0x08Strc* pNewTxtLinkSub0x08 = (D2TxtLinkSub0x08Strc*)D2_REALLOC_POOL_AT(nullptr, pTxtLink->pTxtLinkSub0x08, nNewCapacity * 8, ".\\Src\\Excel\\Excel.cpp", 0x3df);
-      pTxtLink->pTxtLinkSub0x08 = pNewTxtLinkSub0x08;
-      memset(pNewTxtLinkSub0x08 + pTxtLink->nCapacity, 0, 0x200);
+      D2TxtLinkSub0x08Strc* pNewEntries = (D2TxtLinkSub0x08Strc*)D2_REALLOC_POOL_AT(nullptr, pTxtLink->pTxtLinkSub0x08, nNewCapacity * sizeof(D2TxtLinkSub0x08Strc), ".\\Src\\Excel\\Excel.cpp", 0x3df);
+      pTxtLink->pTxtLinkSub0x08 = pNewEntries;
+      memset(pNewEntries + pTxtLink->nCapacity, 0, 0x40 * sizeof(*pNewEntries));
       pTxtLink->nCapacity = nNewCapacity;
     }
 
     D2TxtLinkSub0x08Strc* pEntries = pTxtLink->pTxtLinkSub0x08;
     while (true) {
+      D2TxtLinkSub0x08Strc newEntry;
+      *(uint32_t*)newEntry.szItemCode = nItemCode;
+
       int nLowIndex = 0;
       int nHighIndex = pTxtLink->nRecords;
       while (true) {
         if (nLowIndex >= nHighIndex) {
           if (nLowIndex < pTxtLink->nRecords) {
-            memmove(pEntries + nLowIndex + 1, pEntries + nLowIndex, (pTxtLink->nRecords - nLowIndex) * 8);
+            memmove(pEntries + nLowIndex + 1, pEntries + nLowIndex, (pTxtLink->nRecords - nLowIndex) * sizeof(*pEntries));
           }
 
-          *(uint32_t*)pTxtLink->pTxtLinkSub0x08[nLowIndex].szItemCode = nItemCode;
+          *(uint32_t*)pTxtLink->pTxtLinkSub0x08[nLowIndex].szItemCode = *(uint32_t*)newEntry.szItemCode;
           pTxtLink->pTxtLinkSub0x08[nLowIndex].nRecords = pTxtLink->nRecords;
-          uint32_t nNewRecordIndex = pTxtLink->pTxtLinkSub0x08[nLowIndex].nRecords;
+          newEntry.nRecords = pTxtLink->pTxtLinkSub0x08[nLowIndex].nRecords;
           pTxtLink->nRecords++;
-          return nNewRecordIndex;
+          return newEntry.nRecords;
         }
 
         int nMidIndex = (nHighIndex - nLowIndex) / 2 + nLowIndex;
         uint32_t nMidItemCode = *(uint32_t*)pEntries[nMidIndex].szItemCode;
-        if (nItemCode > nMidItemCode) {
+        if (*(uint32_t*)newEntry.szItemCode > nMidItemCode) {
           nLowIndex = nMidIndex + 1;
-        } else if (nItemCode < nMidItemCode) {
+        } else if (*(uint32_t*)newEntry.szItemCode < nMidItemCode) {
           nHighIndex = nMidIndex;
         } else {
           break;
