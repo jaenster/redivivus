@@ -971,7 +971,17 @@ static int32_t sTcExtractNextIntModifier(char * * ppCursor, char cSeparator) {
     return atoi(TcSplitNextToken(cSeparator, ppCursor));
 }
 
-// Parses one TreasureClasses.txt drop entry (item code + probability) into a parsed-TC node and appends it to pParsedTC. Strips quotes, splits the field on ',', and resolves the code: a <5-char item code becomes an item-class entry (tagging TC_Expansion by items.txt version); otherwise it tries the monster-TC, unique-items, then set-items link tables (tagging TC_Monster/TC_Unique/TC_Set and the link node id). Calls AddOneParsedTCEntry then AdjustRarities with the probability and expansion flag. After the base entry it parses optional trailing modifiers ("mul","cu","cs","cr","cm","ce","cg","ma","mg") via _atol / sTcExtractNextIntModifier, storing them into the entry's nUniqueMod/nSetMod/nRareMod/nMagicMod/etc fields. Returns 1 on success, 0 if prob<1 or no code resolves. Custom convention: szItemCode in EAX, pParsedTC/nProb on stack.
+// Index of each entry modifier in D2ParsedTreasureClassEntriesStrc::aQualityMods, in the order of the tags cm, cr, cs, cu, ce, cg.
+enum eD2TCQualityMod {
+    TCMOD_MAGIC,
+    TCMOD_RARE,
+    TCMOD_SET,
+    TCMOD_UNIQUE,
+    TCMOD_CE,
+    TCMOD_CG
+};
+
+// Parses one TreasureClasses.txt drop entry (item code + probability) into a parsed-TC node and appends it to pParsedTC. Strips quotes, splits the field on ',', and resolves the code: a <5-char item code becomes an item-class entry (tagging TC_Expansion by items.txt version); otherwise it tries the monster-TC, unique-items, then set-items link tables (tagging TC_Monster/TC_Unique/TC_Set and the link node id). Calls AddOneParsedTCEntry then AdjustRarities with the probability and expansion flag. After the base entry it parses optional trailing modifiers ("mul","cu","cs","cr","cm","ce","cg","ma","mg") via _atol / sTcExtractNextIntModifier, storing each quality modifier in the entry's aQualityMods array. Returns 1 on success, 0 if prob<1 or no code resolves. Custom convention: szItemCode in EAX, pParsedTC/nProb on stack.
 static int32_t __stdcall sTcParseTreasureClassEntry(D2ParsedTreasureClassStrc * pParsedTC, int32_t nProb, char * szItemCode) {
     D2ParsedTreasureClassEntriesStrc* pTCEntry;
     if (nProb <= 0) {
@@ -1078,7 +1088,7 @@ ParseModifiers:
           ++pCursor;
         }
 
-        pTCEntry->nUniqueMod = (int16_t)atoi(szValue);
+        pTCEntry->aQualityMods[TCMOD_UNIQUE] = (uint16_t)atoi(szValue);
       } else if (!strcmp(szKey, "cs")) {
         char* szValue = pCursor;
         pCursor = strchr(szValue, ',');
@@ -1087,15 +1097,15 @@ ParseModifiers:
           ++pCursor;
         }
 
-        pTCEntry->nSetMod = (int16_t)atoi(szValue);
+        pTCEntry->aQualityMods[TCMOD_SET] = (uint16_t)atoi(szValue);
       } else if (!strcmp(szKey, "cr")) {
-        pTCEntry->nRareMod = (int16_t)sTcExtractNextIntModifier(&pCursor, ',');
+        pTCEntry->aQualityMods[TCMOD_RARE] = (uint16_t)sTcExtractNextIntModifier(&pCursor, ',');
       } else if (!strcmp(szKey, "cm")) {
-        pTCEntry->nMagicMod = (int16_t)sTcExtractNextIntModifier(&pCursor, ',');
+        pTCEntry->aQualityMods[TCMOD_MAGIC] = (uint16_t)sTcExtractNextIntModifier(&pCursor, ',');
       } else if (!strcmp(szKey, "ce")) {
-        pTCEntry->nFromTC0x30Mod = (int16_t)sTcExtractNextIntModifier(&pCursor, ',');
+        pTCEntry->aQualityMods[TCMOD_CE] = (uint16_t)sTcExtractNextIntModifier(&pCursor, ',');
       } else if (!strcmp(szKey, "cg")) {
-        pTCEntry->nFromTC0x32Mod = (int16_t)sTcExtractNextIntModifier(&pCursor, ',');
+        pTCEntry->aQualityMods[TCMOD_CG] = (uint16_t)sTcExtractNextIntModifier(&pCursor, ',');
       } else if (!strcmp(szKey, "ma") || !strcmp(szKey, "mg")) {
         pTCEntry->nItemLinkNodeId = (int16_t)sTcExtractNextIntModifier(&pCursor, ',');
       } else {
