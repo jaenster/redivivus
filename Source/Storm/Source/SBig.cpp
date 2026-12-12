@@ -1767,7 +1767,7 @@ static void __stdcall BigBufferSubUi(BigBuffer * pResult, BigBuffer * pSrc, uint
           TSFixedArrayUiReallocData(pResult, nAlignedCount);
         }
 
-        SMem::SMemZero(pResult->pData + pResult->nCount, (nDstIndex - pResult->nCount) * 4 + 4);
+        SMem::SMemZero(pResult->pData + pResult->nCount, (nDstIndex - pResult->nCount) * sizeof(*pResult->pData) + sizeof(*pResult->pData));
         pResult->nCount = nNewCount;
       }
 
@@ -2740,13 +2740,13 @@ void __stdcall BigBufferRand(BigBuffer * pnResult, BigBuffer * pnModulus, BigBuf
     BOOL bReseed = BigBuffer_Count(&tWork) < 2;
     SBigSetCountChunked(&tWork, 2);
     if (bReseed) {
-      for (uint32_t i = 0; i < 8; i++) {
+      for (uint32_t i = 0; i < _countof(gbSBigMontgomeryConstant1); i++) {
         ((uint8_t*)&SBigRef(&tWork, 0))[i] = gbSBigMontgomeryConstant1[i];
       }
     }
 
     SBigSetCountChunked(pnMul, 2);
-    for (uint32_t i = 0; i < 8; i++) {
+    for (uint32_t i = 0; i < _countof(gbSBigMontgomeryConstant2); i++) {
       ((uint8_t*)&SBigAtExpanded(pnMul, 0))[i] = gbSBigMontgomeryConstant2[i];
     }
 

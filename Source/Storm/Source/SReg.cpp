@@ -121,7 +121,7 @@ static BOOL __stdcall InternalLoadEntry(char * pszSubKey, LPCSTR szValueName, ui
       SRegGetBaseKey(byFlags, szKeyPath, 0x104);
     }
 
-    SSTR::SStrPack(szKeyPath, pszSubKey, 0x104);
+    SSTR::SStrPack(szKeyPath, pszSubKey, sizeof(szKeyPath));
     if (!(byFlags & 4)) {
       dwErrCode = RegOpenKeyExA(HKEY_CURRENT_USER, szKeyPath, 0, 0x20019, &hKey);
       if (!dwErrCode) {
@@ -163,7 +163,7 @@ static int __stdcall InternalSaveEntry(char * pszSubKey, LPCSTR szValueName, uin
       SRegGetBaseKey((uint8_t)dwFlags, szKeyPath, 0x104);
     }
 
-    SSTR::SStrPack(szKeyPath, pszSubKey, 0x104);
+    SSTR::SStrPack(szKeyPath, pszSubKey, sizeof(szKeyPath));
     DWORD dwErrCode;
     dwErrCode = RegCreateKeyExA((dwFlags & 4) != 0 ? HKEY_LOCAL_MACHINE : HKEY_CURRENT_USER, szKeyPath, 0, (LPSTR)0x0, 0, 0x20006, (LPSECURITY_ATTRIBUTES)0x0, &hKey, &dwDisposition);
     if (!dwErrCode) {

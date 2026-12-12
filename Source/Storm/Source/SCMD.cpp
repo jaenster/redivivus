@@ -167,17 +167,17 @@ static void __stdcall GenerateError(uint32_t errorCode, pfnSCmdErrorCallback pfn
       }
       char szMsgBuf[256];
       szMsgBuf[0] = '\0';
-      LoadStringA(SSystem::GetInstance(), uID, szMsgBuf, 0x100);
+      LoadStringA(SSystem::GetInstance(), uID, szMsgBuf, _countof(szMsgBuf));
       if (!szMsgBuf[0]) {
-        SSTR::SStrCopy(szMsgBuf, gaSCMD_FallbackMessages[nMsgIdx], 0x100);
+        SSTR::SStrCopy(szMsgBuf, gaSCMD_FallbackMessages[nMsgIdx], sizeof(szMsgBuf));
       }
       if (strstr(szMsgBuf, "%s")) {
         wsprintfA(szFmtBuf, szMsgBuf, szItem);
       } else {
-        SSTR::SStrCopy(szFmtBuf, szMsgBuf, 0x100);
+        SSTR::SStrCopy(szFmtBuf, szMsgBuf, sizeof(szFmtBuf));
       }
       if (szFmtBuf[0]) {
-        SSTR::SStrPack(szFmtBuf, "\n", 0x100);
+        SSTR::SStrPack(szFmtBuf, "\n", sizeof(szFmtBuf));
       }
     }
 
@@ -436,7 +436,7 @@ BOOL __stdcall SCmdRegisterArgument(uint32_t dwFlags, uint32_t dwId, char * szTe
       gStormCmdListHeadBackslash.head.pPrevLink = (StormLinkStrc*)ppBackslashCmdNode;
     }
 
-    SSTR::SStrCopy(pPrevLink->szName, szText, 0x10);
+    SSTR::SStrCopy(pPrevLink->szName, szText, sizeof(pPrevLink->szName));
     pPrevLink->nCmdGroupId = dwId;
     pPrevLink->nTextLen = nTextLen;
     pPrevLink->nArgTypeFlags = dwFlags;

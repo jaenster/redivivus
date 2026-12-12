@@ -804,9 +804,9 @@ void __stdcall SErrReportNamedResourceLeak(char * szMessage, char * szText) {
     if (gnDebugMemoryInitFlag) {
       char szDebugOutput[200];
       if (!szText || *szText == '\0') {
-        SSTR::SStrPrintf(szFormatted, 0x100, "%s", szMessage);
+        SSTR::SStrPrintf(szFormatted, sizeof(szFormatted), "%s", szMessage);
       } else {
-        SSTR::SStrPrintf(szFormatted, 0x100, "%s (%s)", szMessage, szText);
+        SSTR::SStrPrintf(szFormatted, sizeof(szFormatted), "%s (%s)", szMessage, szText);
       }
       if (!gnSSystemOption1) {
         SErrDisplayError(0x8510007f, szFormatted, -3, nullptr, 1, 1);
