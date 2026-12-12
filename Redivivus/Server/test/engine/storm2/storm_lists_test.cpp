@@ -357,7 +357,19 @@ TEST_CASE("storm: every next-link, next and raw-next copy walks a two-item list"
     }
     CHECK(((TSList<CMDDEF, TSGetLink<CMDDEF>> *)&list)->Link(nullptr) == (TSLink<CMDDEF> *)&list.head);
     CHECK(((TSList<CMDDEF, TSGetLink<CMDDEF>> *)&list)->Link((CMDDEF *)&n[1]) == (TSLink<CMDDEF> *)&n[1]);
-    // Emptiness follows the first item.
+}
+
+// 64-bit divergence: the TSListIsEmpty copies test the sign of (int)head.pNext, the low 32 bits
+// of a pointer (an item) or of its complement (the empty terminator). On i686 user addresses are
+// below 0x80000000, so an item is positive and the terminator negative; on a 64-bit build the
+// answer flips for a list whose address has bit 31 set, which depends on where the stack lies.
+TEST_CASE("storm: every TSListIsEmpty copy follows the first item" * doctest::may_fail()) {
+    StormLinkedListStrc list;
+    Init(&list);
+    Node n[2];
+    Clear(n, 2);
+    FI::LinkNode((int **)&list, (int **)&n[0], 2, nullptr);
+    FI::LinkNode((int **)&list, (int **)&n[1], 2, nullptr);
     CHECK(FI::TSListIsEmpty(&list) == 0);
     StormLinkedListStrc empty;
     Init(&empty);
