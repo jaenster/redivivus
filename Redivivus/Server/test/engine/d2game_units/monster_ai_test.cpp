@@ -118,6 +118,10 @@ TEST_CASE("units: a skeleton beside a hostile target attacks and wounds it") {
     ResetSeed(7);
     Duel t = MakeDuel(0, 2);
     REQUIRE(t.pTarget != nullptr);
+    // A unit spawned without a parent seed seeds from gnSeedCounter, which starts at GetTickCount
+    // (SUnit.cpp), so the to-hit and damage rolls would differ per run: seed both units fixed.
+    D2Common::Seed::InitSeedParam666(&t.pMonster->sSeed, 0x2007);
+    D2Common::Seed::InitSeedParam666(&t.pTarget->sSeed, 0x2008);
     const int nFullHp = Stat(t.pTarget, UNITSTAT_maxhp);
     bool bWounded = false;
     for (int i = 0; i < 400 && !bWounded; i++) {

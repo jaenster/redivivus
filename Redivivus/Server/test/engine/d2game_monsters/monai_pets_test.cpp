@@ -255,14 +255,35 @@ TEST_CASE("monai: each fighting summon attacks a hostile monster beside its owne
         Arena tArena(5, "PetFighter");
         REQUIRE(tArena.Ok());
         ResetSeed(0x8200 + t.nSkill);
+        // The pets and the foe are set down on a free spot found by stepping with the room's own
+        // seed, which the cases before advance: seed it too, and give its state back afterwards.
+        D2RoomStrc * pRoom = D2Common::Units::UnitGetRoom(tArena.Player());
+        struct RoomSeedKeep {
+            D2RoomStrc * pRoom;
+            D2SeedStrc tSeed;
+            ~RoomSeedKeep() { pRoom->sSeed = tSeed; }
+        } tRoomSeed{pRoom, pRoom->sSeed};
+        D2Common::Seed::InitSeedParam666(&pRoom->sSeed, (int32_t)(0x8a00 + t.nSkill));
         AimAt(tArena.Player(), 2);
         Learn(tArena.Player(), t.nSkill, 10);
         REQUIRE(t.pfnDo(GetWorld()->pGame, tArena.Player(), (eD2Skills)t.nSkill, 10));
         const POINT tAt = Coords(tArena.Player());
         // monstats.txt row 2, zombie1: a slow melee monster of the Blood Moor.
-        D2UnitStrc * pFoe = D2Game::Monsters::Spawn::SpawnMonster(GetWorld()->pGame, D2Common::Units::UnitGetRoom(tArena.Player()), 2, tAt.x - 3, tAt.y, 1);
+        D2UnitStrc * pFoe = D2Game::Monsters::Spawn::SpawnMonster(GetWorld()->pGame, pRoom, 2, tAt.x - 3, tAt.y, 1);
         REQUIRE(pFoe != nullptr);
         MakeSturdy(pFoe);
+        // Units without a parent seed draw theirs from gnSeedCounter (GetTickCount at start): seed
+        // the owner, the foe and the pets fixed so the rolls do not change per run. A level 1 pet
+        // against a level 7 zombie with 35 defense hits about one swing in twenty (the to-hit
+        // formula 2*AR/(AR+DEF) * alvl/(alvl+dlvl), floored at 5%), so 400 frames could still miss:
+        // a level 1 foe without defense is hit at the 95% cap.
+        D2Common::Stats::StatsEx::SetUnitStat(pFoe, UNITSTAT_level, 1, 0);
+        D2Common::Stats::StatsEx::SetUnitStat(pFoe, UNITSTAT_armorclass, 0, 0);
+        D2Common::Seed::InitSeedParam666(&tArena.Player()->sSeed, (int32_t)(0x8700 + t.nSkill));
+        D2Common::Seed::InitSeedParam666(&pFoe->sSeed, (int32_t)(0x8800 + t.nSkill));
+        for (D2UnitStrc * p : PetsOf(tArena.Player())) {
+            D2Common::Seed::InitSeedParam666(&p->sSeed, (int32_t)(0x8900 + t.nSkill));
+        }
         const uint32_t nFoe = pFoe->nUnitGUID;
         int nLost = 0;
         for (int i = 0; i < 400; i++) {
