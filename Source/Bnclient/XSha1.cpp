@@ -112,7 +112,7 @@ void __fastcall ShaHash(int32_t nCtxIndex, uint32_t * pdwBlock, uint32_t * pdwOu
       return;
     }
 
-    for (int i = 0; i < 5; i++) {
+    for (int i = 0; i < (int)_countof(g_SHA1Contexts[nCtxIndex].aState); i++) {
       pdwOutHash[i] = g_SHA1Contexts[nCtxIndex].aState[i];
     }
 }

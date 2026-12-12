@@ -47,7 +47,7 @@ void WriteLine(char * Format, ...) {
     va_start(__va, Format);
     char szBuf[512];
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gBnetLogCritSect);
-    vsnprintf(szBuf, 0x200, Format, __va);
+    vsnprintf(szBuf, sizeof(szBuf), Format, __va);
     szBuf[0x1ff] = '\0';
     if (!(gbBnetLogInitialized & 1)) {
       gbBnetLogInitialized |= 1;

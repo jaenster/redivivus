@@ -80,7 +80,7 @@ int __fastcall EnqueueBytes(int32_t nEventType, char * pBytes, uint32_t nSize) {
 // 1.14d mac: 0005594b
 BOOL __fastcall EnqueueString(int32_t nEventType, char * szMessage) {
     ::BnMessQueue* pNewMessage = D2_NEW_AT(::BnMessQueue, ".\\BnMessQueue.cpp", 0x5c);
-    Storm::Source::SSTR::SStrCopy(pNewMessage->bBuffer, szMessage, 0x120);
+    Storm::Source::SSTR::SStrCopy(pNewMessage->bBuffer, szMessage, sizeof(pNewMessage->bBuffer));
     size_t nDataSize = strlen(pNewMessage->bBuffer) + 1;
     pNewMessage->nDataSize = (uint32_t)nDataSize;
     pNewMessage->nZero = nEventType;

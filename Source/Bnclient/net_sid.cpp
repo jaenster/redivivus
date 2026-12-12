@@ -57,7 +57,7 @@ int __fastcall GetState(intptr_t * pOutState) {
 
 // 1.14d mac: 0004fd80
 int __fastcall SetChannelName(char * szChannelName) {
-    Storm::Source::SSTR::SStrCopy(g_szCurrentChannelName, szChannelName, 0x100);
+    Storm::Source::SSTR::SStrCopy(g_szCurrentChannelName, szChannelName, sizeof(g_szCurrentChannelName));
     return 1;
 }
 
@@ -87,7 +87,7 @@ void __fastcall XSHA1Init(D2XSHA1Strc * pSha1) {
 void __fastcall XSHA1Transform(D2XSHA1ContextStrc * pShaCtx) {
     uint32_t aW[80];
     int nWord;
-    for (nWord = 0; nWord < 16; nWord++) {
+    for (nWord = 0; nWord < (int)_countof(pShaCtx->aBlock); nWord++) {
       aW[nWord] = pShaCtx->aBlock[nWord];
     }
 
@@ -132,7 +132,7 @@ void __fastcall XSHA1Transform(D2XSHA1ContextStrc * pShaCtx) {
       nA = nTemp;
     }
 
-    for (; nRound < 80; nRound++) {
+    for (; nRound < _countof(aW); nRound++) {
       nTemp = ((nA << 5) | (nA >> 27)) + (nD ^ nC ^ nB) + aW[nRound] + nE + 0xca62c1d6;
       nE = nD;
       nD = nC;
@@ -169,7 +169,7 @@ void __fastcall XSHA1(D2XSHA1Strc * pOutput, char * szInput, uint32_t nInputSize
 
         memcpy(state.aBlock, szInput, nChunkSize);
         if (nChunkSize < 0x40) {
-          memset((void*)((char*)state.aBlock + nChunkSize), 0, 0x40 - nChunkSize);
+          memset((void*)((char*)state.aBlock + nChunkSize), 0, sizeof(state.aBlock) - nChunkSize);
         }
 
         XSHA1Transform(&state);
@@ -510,7 +510,7 @@ BOOL __fastcall IncomingCDKey3(char * pBytes, uint32_t nSize) {
       return 1;
       case 4:
         SetStateFlag1(6);
-      Storm::Source::SSTR::SStrCopy(gszCDKeyInUseByUsername, pBytes + 4, 0x100);
+      Storm::Source::SSTR::SStrCopy(gszCDKeyInUseByUsername, pBytes + 4, sizeof(gszCDKeyInUseByUsername));
       SetStateFlag2((uintptr_t)gszCDKeyInUseByUsername);
       break;
     }
@@ -735,7 +735,7 @@ BOOL __fastcall IncomingAuthCheck(SID_S2C_AuthCheck * pPacketData, uint32_t nPac
         break;
       case 0x201:
         SetStateFlag1((dwResult >> 4) & 0xf ? 10 : 6);
-        Storm::Source::SSTR::SStrCopy(gszCDKeyInUseByUsername, szInfo, 0x100);
+        Storm::Source::SSTR::SStrCopy(gszCDKeyInUseByUsername, szInfo, sizeof(gszCDKeyInUseByUsername));
         SetStateFlag2((uintptr_t)gszCDKeyInUseByUsername);
         Debug::BnclientDebugTrace3("CD Key is in use by %s (%ld)", gszCDKeyInUseByUsername, (dwResult >> 4) & 0xf);
         break;
@@ -1423,15 +1423,15 @@ int __fastcall SendAuthAccountLogon(char * pUsername, char * pPassword) {
     char passwordUpper[256];
     char usernameUpper[256];
     g_bSIDFlag2 = 0;
-    Storm::Source::SSTR::SStrCopy(g_szStoredUsername, pUsername, 0x100);
+    Storm::Source::SSTR::SStrCopy(g_szStoredUsername, pUsername, sizeof(g_szStoredUsername));
     Storm::Source::SMem::SMemZero(&g_srpCredentials, sizeof(D2SrpCredentialsStrc));
-    Storm::Source::SSTR::SStrCopy(usernameUpper, pUsername, 0x100);
+    Storm::Source::SSTR::SStrCopy(usernameUpper, pUsername, sizeof(usernameUpper));
     Storm::Source::SSTR::SStrUpper(usernameUpper);
-    Storm::Source::SSTR::SStrCopy(passwordUpper, pPassword, 0x100);
+    Storm::Source::SSTR::SStrCopy(passwordUpper, pPassword, sizeof(passwordUpper));
     Storm::Source::SSTR::SStrUpper(passwordUpper);
     SRP::GenerateAccountCredentials(&g_pSrpContext, &g_srpCredentials, usernameUpper, passwordUpper);
     Storm::Source::SMem::SMemCopy(&packet, g_srpCredentials.aClientPublicKey_A, sizeof(g_srpCredentials.aClientPublicKey_A));
-    uint32_t nUsernameLen = Storm::Source::SSTR::SStrCopy(packet.szUsername, pUsername, 0x100);
+    uint32_t nUsernameLen = Storm::Source::SSTR::SStrCopy(packet.szUsername, pUsername, sizeof(packet.szUsername));
     nUsernameLen += 0x21;
     BnSend::Send(0x53, (char*)&packet, nUsernameLen);
     return 1;
@@ -1441,7 +1441,7 @@ int __fastcall SendAuthAccountLogon(char * pUsername, char * pPassword) {
 int32_t __stdcall SendAuthAccountLogon2() {
     SID_C2S_AuthAccountLogon packet;
     Storm::Source::SMem::SMemCopy(&packet, g_srpCredentials.aClientPublicKey_A, sizeof(g_srpCredentials.aClientPublicKey_A));
-    uint32_t nUsernameLen = Storm::Source::SSTR::SStrCopy(packet.szUsername, g_szStoredUsername, 0x100);
+    uint32_t nUsernameLen = Storm::Source::SSTR::SStrCopy(packet.szUsername, g_szStoredUsername, sizeof(packet.szUsername));
     nUsernameLen += 0x21;
     BnSend::Send(0x53, (char*)&packet, nUsernameLen);
     return 1;
@@ -1467,9 +1467,9 @@ int __fastcall SendAuthAccountCreate(char * pUsername, char * pPassword) {
     SID_C2S_AuthAccountCreate packet;
     char passwordUpper[256];
     char usernameUpper[256];
-    Storm::Source::SSTR::SStrCopy(usernameUpper, pUsername, 0x100);
+    Storm::Source::SSTR::SStrCopy(usernameUpper, pUsername, sizeof(usernameUpper));
     Storm::Source::SSTR::SStrUpper(usernameUpper);
-    Storm::Source::SSTR::SStrCopy(passwordUpper, pPassword, 0x100);
+    Storm::Source::SSTR::SStrCopy(passwordUpper, pPassword, sizeof(passwordUpper));
     Storm::Source::SSTR::SStrUpper(passwordUpper);
     SRP::ClientGenerateVerifier(&g_pSrpContext, usernameUpper, (uint32_t*)passwordUpper, (uint32_t*)&packet, packet.aVerifier);
     uint32_t nUsernameLen = Storm::Source::SSTR::SStrCopy(packet.szUsername, pUsername, 0x7fffffff);
@@ -1487,16 +1487,16 @@ int __fastcall SendAuthAccountChange(char * pUsername, char * pOldPassword, char
     char usernameUpper[256];
     g_bSIDFlag2 = 0;
     Storm::Source::SMem::SMemZero(&g_srpCredentials, sizeof(D2SrpCredentialsStrc));
-    Storm::Source::SSTR::SStrCopy(usernameUpper, pUsername, 0x100);
+    Storm::Source::SSTR::SStrCopy(usernameUpper, pUsername, sizeof(usernameUpper));
     Storm::Source::SSTR::SStrUpper(usernameUpper);
-    Storm::Source::SSTR::SStrCopy(oldPasswordUpper, pOldPassword, 0x100);
+    Storm::Source::SSTR::SStrCopy(oldPasswordUpper, pOldPassword, sizeof(oldPasswordUpper));
     Storm::Source::SSTR::SStrUpper(oldPasswordUpper);
-    Storm::Source::SSTR::SStrCopy(newPasswordUpperBuf, pNewPassword, 0x100);
+    Storm::Source::SSTR::SStrCopy(newPasswordUpperBuf, pNewPassword, sizeof(newPasswordUpperBuf));
     Storm::Source::SSTR::SStrUpper(newPasswordUpperBuf);
     SRP::ClientGenerateVerifier(&g_pSrpContext, usernameUpper, (uint32_t*)newPasswordUpperBuf, (uint32_t*)&g_srpSaltVerifier, g_srpSaltVerifier.aVerifier);
     SRP::GenerateAccountCredentials(&g_pSrpContext, &g_srpCredentials, usernameUpper, oldPasswordUpper);
     Storm::Source::SMem::SMemCopy(&packet, g_srpCredentials.aClientPublicKey_A, sizeof(g_srpCredentials.aClientPublicKey_A));
-    uint32_t nUsernameLen = Storm::Source::SSTR::SStrCopy(packet.szUsername, pUsername, 0x100);
+    uint32_t nUsernameLen = Storm::Source::SSTR::SStrCopy(packet.szUsername, pUsername, sizeof(packet.szUsername));
     nUsernameLen += 0x21;
     BnSend::Send(0x55, (char*)&packet, nUsernameLen);
     return 0;
@@ -1538,7 +1538,7 @@ int __fastcall SendAuthAccountUpgradeProof(uint32_t nServerToken) {
     char szPasswordLower[256];
     sProofInput.dwClientToken = GetTickCount();
     sProofInput.dwServerToken = nServerToken;
-    uint32_t nLen = Storm::Source::SSTR::SStrCopy(szPasswordLower, g_srpCredentials.szPassword, 0x100);
+    uint32_t nLen = Storm::Source::SSTR::SStrCopy(szPasswordLower, g_srpCredentials.szPassword, sizeof(szPasswordLower));
     CharLowerBuffA(szPasswordLower, nLen);
     XSHA1((D2XSHA1Strc*)sProofInput.abPasswordHash, szPasswordLower, Storm::Source::SSTR::SStrLen(szPasswordLower));
     sPacket.dwClientToken = sProofInput.dwClientToken;

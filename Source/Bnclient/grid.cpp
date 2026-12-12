@@ -105,17 +105,17 @@ int32_t __fastcall DecodeFile(int * pnData, uint32_t nDataSize, char * szCDKey) 
     uint32_t nRemaining = nDataSize;
     uint32_t nBlock = 0;
     while (nRemaining) {
-      memcpy(abBlocks[0], pnData, 0x40);
+      memcpy(abBlocks[0], pnData, sizeof(abBlocks[0]));
       ShaGetLastHash(0, (uint32_t*)abDigest);
       if (!(nBlock & 7)) {
-        for (int i = 0; i < 0x40; i += 8) {
+        for (int i = 0; i < (int)_countof(abBlocks[0]); i += 8) {
           IDEAEncryptDecrypt(0, (uint16_t*)&abBlocks[0][i], (short*)&abBlocks[1][i]);
         }
       } else {
-        memcpy(abBlocks[1], abBlocks[0], 0x40);
+        memcpy(abBlocks[1], abBlocks[0], sizeof(abBlocks[0]));
       }
 
-      for (int i = 0; i < 0x40; i++) {
+      for (int i = 0; i < (int)_countof(abBlocks[0]); i++) {
         abBlocks[0][i] = abBlocks[1][i] - abDigest[(0x3f - i) % 0x14];
       }
 
@@ -124,7 +124,7 @@ int32_t __fastcall DecodeFile(int * pnData, uint32_t nDataSize, char * szCDKey) 
       }
 
       nBlock++;
-      memcpy(pnData, abBlocks[0], 0x40);
+      memcpy(pnData, abBlocks[0], sizeof(abBlocks[0]));
       nRemaining -= 0x40;
       pnData += 0x10;
     }
@@ -190,7 +190,7 @@ void __fastcall EncodeFile(uint32_t * pdwData, uint32_t nDataSize, int32_t nBuff
 
       memcpy(abBlocks[0], pdwData, nChunkSize);
       if (nChunkSize < 0x40) {
-        memset(abBlocks[0] + nChunkSize, 0, 0x40 - nChunkSize);
+        memset(abBlocks[0] + nChunkSize, 0, sizeof(abBlocks[0]) - nChunkSize);
       }
 
       ShaGetLastHash(0, (uint32_t*)abDigest);
@@ -198,19 +198,19 @@ void __fastcall EncodeFile(uint32_t * pdwData, uint32_t nDataSize, int32_t nBuff
         ShaHash(0, (uint32_t*)abBlocks[0], nullptr);
       }
 
-      for (int i = 0; i < 0x40; i++) {
+      for (int i = 0; i < (int)_countof(abBlocks[0]); i++) {
         abBlocks[1][i] = abDigest[(0x3fU - i) % sizeof(abDigest)] + abBlocks[0][i];
       }
 
       if (!(nBlock & 7)) {
-        for (int i = 0; i < 0x40; i += 8) {
+        for (int i = 0; i < (int)_countof(abBlocks[0]); i += 8) {
           IDEAEncryptDecrypt(0, (uint16_t*)&abBlocks[1][i], (short*)&abBlocks[0][i]);
         }
       } else {
-        memcpy(abBlocks[0], abBlocks[1], 0x40);
+        memcpy(abBlocks[0], abBlocks[1], sizeof(abBlocks[0]));
       }
 
-      memcpy(pdwData, abBlocks[0], 0x40);
+      memcpy(pdwData, abBlocks[0], sizeof(abBlocks[0]));
       nDataSize -= nChunkSize;
       pdwData += 0x10;
       nBlock++;

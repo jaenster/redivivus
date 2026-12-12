@@ -593,7 +593,7 @@ int32_t __stdcall Open() {
       return 0;
     }
 
-    g_pCacheCryptTable = (uint32_t*)Storm::Source::SMem::SMemAlloc(0x1400, ".\\CACHE.CPP", 0x193, 0);
+    g_pCacheCryptTable = (uint32_t*)Storm::Source::SMem::SMemAlloc(0x500 * sizeof(uint32_t), ".\\CACHE.CPP", 0x193, 0);
     InitializeHashSource();
     gpCacheFileHeader = (D2BnCacheFileHeaderStrc*)Storm::Source::SMem::SMemAlloc(sizeof(D2BnCacheFileHeaderStrc), ".\\CACHE.CPP", 0x197, 8);
     nFileSize = GetFileSize(ghCacheFileHandle, nullptr);

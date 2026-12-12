@@ -94,7 +94,7 @@ void __fastcall CopyNewsEntry(uint32_t * pDst, uint32_t * pSrc) {
       return;
     }
 
-    memcpy(pDst, pSrc, 0x102 * sizeof(uint32_t));
+    memcpy(pDst, pSrc, sizeof(D2BnNewsEntryStrc));
 }
 
 // @sourcefile .\BNNews.cpp
@@ -418,7 +418,7 @@ BOOL __fastcall ReceiveNewsInfo(char * pBytes, uint32_t nSize) {
 
         g_nNewsMaxCacheSize.pEntries[nIndex].dwFlags = 0;
         g_nNewsMaxCacheSize.pEntries[nIndex].dwTimestamp = dwEntryId;
-        strncpy(g_nNewsMaxCacheSize.pEntries[nIndex].szText, szMessage, 0x400);
+        strncpy(g_nNewsMaxCacheSize.pEntries[nIndex].szText, szMessage, sizeof(g_nNewsMaxCacheSize.pEntries[nIndex].szText));
       } else if (g_pfnMotdCallback) {
         (*g_pfnMotdCallback)(0, (char*)szMessage);
       }

@@ -45,7 +45,7 @@ void __thiscall InitRandomState(D2Srp * pThis, uint32_t dwSeed) {
     SHA1::SHA1Update(&aShaCtx, &sSeedEntropy, sizeof(sSeedEntropy));
     SHA1::SHA1Final(pThis->aRandomPoolA, &aShaCtx);
     memcpy(pThis->aRandomPoolB, pThis->aRandomPoolA, sizeof(pThis->aRandomPoolB));
-    memset(pThis->aOutputBuffer, 0, 20 * sizeof(pThis->aOutputBuffer[0]));
+    memset(pThis->aOutputBuffer, 0, sizeof(pThis->aOutputBuffer));
     pThis->nBytesAvailable = 0;
 }
 
