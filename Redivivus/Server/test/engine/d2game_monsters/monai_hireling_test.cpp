@@ -83,7 +83,7 @@ TEST_CASE("monai: hireling.txt has the four mercenary classes and each hires as 
         const int nLevel = pRow->level + 5;
         D2UnitStrc * pMerc = Hire(tArena, pRow, nLevel);
         REQUIRE(pMerc != nullptr);
-        CHECK(pMerc->nClassId == pRow->classId);
+        CHECK(pMerc->nClassId == (int)pRow->classId);
         CHECK(D2Game::Ai::AiGeneral::GetOwnerUnit(pMerc) == tArena.Player());
         // MercApplyLevelStats (0x001d850e mac): base column plus per-level column times the levels
         // above the row's, strength and dexterity per-level in eighths and at least 10, hit points

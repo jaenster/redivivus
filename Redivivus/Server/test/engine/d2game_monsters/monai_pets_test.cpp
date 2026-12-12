@@ -116,7 +116,7 @@ TEST_CASE("monai: each summon skill makes its skills.txt monster as the caster's
         }
         REQUIRE(tNew.size() >= 1);
         // skills.txt summon names the monster; the owner's pet list files it under the skill's pettype.
-        CHECK(tNew[0]->nClassId == SkillTxt(t.nSkill)->summon);
+        CHECK(tNew[0]->nClassId == (int)SkillTxt(t.nSkill)->summon);
         CHECK(D2Game::PLAYER::PlayerPets::GetOwnersPetType(tArena.Player(), (int32_t)tNew[0]->nUnitGUID) == SkillTxt(t.nSkill)->pettype);
     }
 }
@@ -178,7 +178,7 @@ TEST_CASE("monai: a second summon of a one-pet type replaces the first") {
     for (D2UnitStrc * p : PetsOf(tArena.Player())) {
         if (Alive(p)) {
             nLive++;
-            CHECK(p->nClassId == SkillTxt(94)->summon);
+            CHECK(p->nClassId == (int)SkillTxt(94)->summon);
         }
     }
     CHECK(nLive == 1);
