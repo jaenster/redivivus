@@ -1074,7 +1074,7 @@ void __fastcall SetBlankBorderGridCells(D2DrlgLevelStrc * pLevel) {
       { 0, 1, 1, -1 },
       { 1, 1, -1, -1 },
     };
-    for (int nCorner = 0; nCorner < 4; ++nCorner) {
+    for (int nCorner = 0; nCorner < (int)_countof(aCorners); ++nCorner) {
       int nX = aCorners[nCorner][0];
       if (nX) {
         nX = pLevelData->nGridCoordsWidth - 1;
@@ -2134,7 +2134,7 @@ static void __stdcall sParseLevelData(D2DrlgLevelDataList * pLevelData, fpLevelD
     D2DrlgLevelStrc* pDrlgLevel;
     int nNode;
 
-    for (int i = 0; i < 15; ++i) {
+    for (int i = 0; i < (int)_countof(tPlacement.aStepCounter); ++i) {
       tPlacement.aStepCounter[i] = -1;
       tPlacement.aFlipState[i] = -1;
       tPlacement.aCurrentDir[i] = -1;
@@ -2439,7 +2439,7 @@ retry:
     memset(pExitMap, 0, nSize);
     memset(pFlagMap, 0, nSize);
 
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < (int)_countof(aSubLevels); i++) {
         int nGridX = (aSubLevels[i].sCoords.WorldPosition.x - nMinX) / 32 + 1;
         int nGridY = (aSubLevels[i].sCoords.WorldPosition.y - nMinY) / 32 + 1;
         aSubLevels[i].nGridX = nGridX;
@@ -2769,7 +2769,7 @@ retry:
         }
     }
 
-    for (int nSub = 0; nSub < 3; nSub++) {
+    for (int nSub = 0; nSub < (int)_countof(aSubLevels); nSub++) {
         int nCell = 0;
         for (y = 0; y < nCellsY; y++) {
             for (x = 0; x < nCellsX; x++) {
@@ -2797,7 +2797,7 @@ retry:
         }
     } while (bSwapped);
 
-    for (int nSub = 0; nSub < 3; nSub++) {
+    for (int nSub = 0; nSub < (int)_countof(aSubLevels); nSub++) {
         pSubLevel = GetLevelAndAlloc(pDrlg, nSub + 0x4c);
         pSubLevel->pAutomapEx = aSubLevels[nSub].pCellMap;
         pSubLevel->nSpecialPresetCellCount = aSubLevels[nSub].nSpecialPresetCellCount;

@@ -891,7 +891,7 @@ void __stdcall TcGenerateAutoItemTypeTreasureClasses() {
           do {
             nTCLinkIdx = Fog::Src::Excel::GetTxtLinkRecord(sgtDataTable.pTxtItemTypesLink, nRecordId, szTCLinkCode);
             if (nTCLinkIdx) {
-              Storm::Source::SSTR::SStrPrintf(szTCName, 0x20, "%s%d", szTCLinkCode, nLevelStep);
+              Storm::Source::SSTR::SStrPrintf(szTCName, sizeof(szTCName), "%s%d", szTCLinkCode, nLevelStep);
               pNewTC = TcExtendTreasureClassSize(szTCName);
               if (pNewTC) {
                 pNewTC->nProb = 1;
@@ -2561,9 +2561,9 @@ void __stdcall AllocParsedTreasureClassDiffActChestABC() {
 
     char szTCName[256];
     for (int nDifficulty = 0; nDifficulty < (int)_countof(gapTreasureClassChestParsedData); nDifficulty++) {
-      for (int nAct = 0; nAct < 5; nAct++) {
+      for (int nAct = 0; nAct < (int)_countof(sgtDataTable.pParsedTreasureClassDiffActChestABC.Difficulty[nDifficulty].Act); nAct++) {
         for (int nChest = 0; nChest < (int)_countof(gaszTreasureClassChestColumnNames); nChest++) {
-          Storm::Source::SSTR::SStrPrintf(szTCName, 0x100, "Act %d%s Chest %s", nAct + 1, gapTreasureClassChestParsedData[nDifficulty], gaszTreasureClassChestColumnNames[nChest]);
+          Storm::Source::SSTR::SStrPrintf(szTCName, sizeof(szTCName), "Act %d%s Chest %s", nAct + 1, gapTreasureClassChestParsedData[nDifficulty], gaszTreasureClassChestColumnNames[nChest]);
           int nTCIdx = Fog::Src::Excel::GetLinkNodeIndex(sgtDataTable.pTxtMonsterTblsLink, szTCName, 0);
           sgtDataTable.pParsedTreasureClassDiffActChestABC.Difficulty[nDifficulty].Act[nAct].Chest[nChest] = nTCIdx >= 0 ? &sgtDataTable.pParsedTreasureClass[nTCIdx] : NULL;
         }

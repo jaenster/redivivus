@@ -787,7 +787,7 @@ void __fastcall ParsePresetsOfDrlgFile(D2DrlgFileStrc * pFile, D2PoolManagerStrc
           case 4:
             if (nVersion > 4) {
               char szCode[4];
-              strncpy(szCode, (&gpD2DrlgFileBuffer)[nIndex], 4);
+              strncpy(szCode, (&gpD2DrlgFileBuffer)[nIndex], sizeof(szCode));
               szCode[3] = '\0';
               for (int j = 0; j < 3; ++j) {
                 szCode[j] = (char)tolower(szCode[j]);
@@ -1242,7 +1242,7 @@ static void sAllocRoomExDataWorldPointsBurialGrounds(D2PoolManagerStrc * pMemory
       return;
     }
 
-    pRoomExData->pNavigationPoints = (POINT*)D2_ALLOC_POOL_AT(pMemory, 0x30, ".\\DRLG\\Preset.cpp", 0x7ac);
+    pRoomExData->pNavigationPoints = (POINT*)D2_ALLOC_POOL_AT(pMemory, 6 * sizeof(POINT), ".\\DRLG\\Preset.cpp", 0x7ac);
     for (int nOffsetY = 0; nOffsetY < pRoomEx->sCoords.WorldSize.y; nOffsetY++) {
       for (int nOffsetX = 0; nOffsetX < pRoomEx->sCoords.WorldSize.x; nOffsetX++) {
         /* Is sub 0x10 is a POINT ? Maybe ? Seems like it is but i cant be sure so leave

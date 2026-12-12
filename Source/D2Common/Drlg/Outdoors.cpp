@@ -613,7 +613,7 @@ BOOL __fastcall SpawnRandomOutdoorDS1(D2DrlgLevelStrc * pLevel, int32_t nLvlPres
       int nX = aCells[i].nX + 1;
       int nY = aCells[i].nY + 1;
       if (DrlgGrid::GetGridFlags(&pOutdoors->sGridOutdoor, nX, nY) & 0x80) {
-        for (int j = 0; j < 8; ++j) {
+        for (int j = 0; j < (int)_countof(gaOutdoorsGridWidthByLevel_0); ++j) {
           int nTestX = nX + gaOutdoorsGridWidthByLevel_0[j];
           int nTestY = nY + gaOutdoorsGridWidthByLevel_2[j];
           if (TestOutdoorLevelPreset(pLevel, nTestX, nTestY, nLvlPrestId, 0, 0xf)) {

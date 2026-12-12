@@ -983,7 +983,7 @@ void __fastcall LoadLvlTypeTileLibraries(D2PoolManagerStrc * pMemory) {
     D2LvlTypeTileLibrariesStrc* pExpLvlTblsRow = gpLvlTypeTileLibraries;
     BOOL bIsExpansion = Fog::D2CheckExpansionGame();
     for (int i = 0; i < nTxtLvlTypesSize; i++) {
-      for (int k = 0; k < 0x20; k++) {
+      for (int k = 0; k < (int)_countof(pTxtLvlTypes[i].File); k++) {
         if (!strcmp(pTxtLvlTypes[i].File[k], "0")) {
           break;
         }
@@ -1661,7 +1661,7 @@ static int32_t sGetAutomapLevelId(char * szLevelName) {
 }; D2_STATIC_GUARD(gaAutomapLevelNames, "D2Common::DATATBLS::LvlTbls::sGetAutomapLevelId::gaAutomapLevelNames");
 
     if (szLevelName[0] != '0') {
-      for (int nLevelId = 0; nLevelId < 36; nLevelId++) {
+      for (int nLevelId = 0; nLevelId < (int)_countof(gaAutomapLevelNames); nLevelId++) {
         if (!strcmp(szLevelName, gaAutomapLevelNames[nLevelId])) {
           return nLevelId;
         }

@@ -820,7 +820,7 @@ D2DrlgActWarpsInfoStrc * __fastcall AllocWarpsInfo(D2DrlgStrc * pDrlg, eD2LevelI
 // Sets a warp connection in the warps info structure. First searches for existing entry matching eLevel, then finds an empty slot if nWarpInfoIndex is -1. Empty slot = nTargetArea[i]==0 && nWarpId[i]==-1.
 // 1.14d mac: 0014d5ce
 D2DrlgActWarpsInfoStrc * __fastcall SetWarpConnection(D2DrlgActWarpsInfoStrc * pDrlgActWarpsInfo, eD2LevelId eLevel, int32_t nWarpId, int32_t nWarpInfoIndex) {
-    for (int i = 0; i < 8; ++i) {
+    for (int i = 0; i < (int)_countof(pDrlgActWarpsInfo->nTargetArea); ++i) {
       if (pDrlgActWarpsInfo->nTargetArea[i] == eLevel) {
         pDrlgActWarpsInfo->nWarpId[i] = nWarpId;
         return pDrlgActWarpsInfo;
@@ -1764,7 +1764,7 @@ void __stdcall CalcExitTargetPositions(D2DrlgLevelStrc * pLevel) {
               break;
             }
 
-            for (int k = 0; k < 4; ++k) {
+            for (int k = 0; k < (int)_countof(gaExitSpiralOffsetX); ++k) {
               nX = nPosX + j * gaExitSpiralOffsetX[k];
               nY = nPosY + j * gaExitSpiralOffsetY[k];
               if (nX >= 0 && nX < pOutdoors->nGridCoordsWidth && nY >= 0 && nY < pOutdoors->nGridCoordsHeight) {

@@ -46,7 +46,7 @@ static void __fastcall StoreLogging(FILE * pFile, uint32_t nThreadId, uint32_t n
 
     if (bLOGFILE_ENABLED) {
       /* LPSYSTEMTIME lpSystemTime for GetLocalTime */ GetLocalTime(&sLocalTime);
-      nLen = Storm::Source::SSTR::SStrPrintf(szLogLineBuf, 500, "%02u:%02u:%02u.%03u\t", (uint32_t)sLocalTime.wHour, (uint32_t)sLocalTime.wMinute, (uint32_t)sLocalTime.wSecond, (uint32_t)sLocalTime.wMilliseconds);
+      nLen = Storm::Source::SSTR::SStrPrintf(szLogLineBuf, sizeof(szLogLineBuf), "%02u:%02u:%02u.%03u\t", (uint32_t)sLocalTime.wHour, (uint32_t)sLocalTime.wMinute, (uint32_t)sLocalTime.wSecond, (uint32_t)sLocalTime.wMilliseconds);
       pszWrite = szLogLineBuf + nLen;
       nRemaining = 500 - nLen;
       nLen = Storm::Source::SSTR::SStrPrintf(pszWrite, nRemaining, "%01lu\t%01lu\t%01lu\t%02lu\t%.50s\t%.5lu\t", nThreadId, nLogLevel, nComponent, nSubsystem, szContext, nSequence);
@@ -89,7 +89,7 @@ void StoreGameLogging(int32_t nGame, int32_t nFrame, int32_t nClient, int32_t nL
     char szLogLine[500];
     if (pLOGFILE && bLOGFILE_ENABLED) {
       EnterCriticalSection(&gLoggingCritSect);
-      Storm::Source::SSTR::SStrPrintf(szLogLine, 500, "Game:%02d\tFrame:%d\tClient:%02d\t", nGame, nFrame, nClient);
+      Storm::Source::SSTR::SStrPrintf(szLogLine, sizeof(szLogLine), "Game:%02d\tFrame:%d\tClient:%02d\t", nGame, nFrame, nClient);
       if (nLogType == 1) {
         strcat(szLogLine, "Type:System\t");
       } else {

@@ -1473,7 +1473,7 @@ void __fastcall AllocTxtItemstatcost(D2PoolManagerStrc * pMemory) {
 
     D2ItemStatCostTxt* pItemStatCostTxt = MonsterTbls::sgtDataTable.pTxtItemStatCost;
     for (int nStat = 0; nStat < MonsterTbls::sgtDataTable.nTxtItemStatCostSize; nStat++) {
-      for (int nDependent = 0; nDependent < 64; nDependent++) {
+      for (int nDependent = 0; nDependent < (int)_countof(pItemStatCostTxt[nStat].aOpBaseDependents); nDependent++) {
         pItemStatCostTxt[nStat].aOpBaseDependents[nDependent] = -1;
       }
     }
@@ -1485,7 +1485,7 @@ void __fastcall AllocTxtItemstatcost(D2PoolManagerStrc * pMemory) {
           D2ItemStatCostTxt* pOpBase = &MonsterTbls::sgtDataTable.pTxtItemStatCost[pItemStatCost->opBase];
           int nDependent = 0;
           pOpBase->bHasOpBaseDependencies = 1;
-          for (nDependent = 0; nDependent < 64; nDependent++) {
+          for (nDependent = 0; nDependent < (int)_countof(pOpBase->aOpBaseDependents); nDependent++) {
             if ((uint16_t)pOpBase->aOpBaseDependents[nDependent] >= MonsterTbls::sgtDataTable.nTxtItemStatCostSize) {
               break;
             }
@@ -1509,7 +1509,7 @@ void __fastcall AllocTxtItemstatcost(D2PoolManagerStrc * pMemory) {
           pItemStatCost->bHasOpBaseDependencies = 1;
 
           int nRelation = 0;
-          for (nRelation = 0; nRelation < 16; nRelation++) {
+          for (nRelation = 0; nRelation < (int)_countof(MonsterTbls::sgtDataTable.pTxtItemStatCost[nOpStatId].aOpRelations); nRelation++) {
             if (!MonsterTbls::sgtDataTable.pTxtItemStatCost[nOpStatId].aOpRelations[nRelation].nSourceOp) {
               break;
             }
@@ -1670,7 +1670,7 @@ void __fastcall AllocTxtGamble(D2PoolManagerStrc * pMemory) {
     }
 
     nTxtGambleSize.anLevelLimit[0] = 2;
-    for (int nLevel = 1; nLevel < 100; nLevel++) {
+    for (int nLevel = 1; nLevel < (int)_countof(nTxtGambleSize.anLevelLimit); nLevel++) {
       nTxtGambleSize.anLevelLimit[nLevel] = nTxtGambleSize.nSize;
       for (int nEntry = 0; nEntry < nTxtGambleSize.nSize; nEntry++) {
         if (nLevel < pTxtGamble[nEntry].nLevel) {

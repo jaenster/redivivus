@@ -194,7 +194,7 @@ void __fastcall AllocTxtObjects(D2PoolManagerStrc * pMemory) {
       D2ObjectsTxt* pObjRow;
       pObjRow = &sgpTxtObjects[nObjIdx];
       memset(pObjRow->NameWideString, 0, sizeof(pObjRow->NameWideString));
-      D2Lang::Unicode::UNISYS::strncpy(pObjRow->NameWideString, D2Lang::StrTable::strtable::GetStringByKey((uint8_t*)pObjRow->Name), 0x40);
+      D2Lang::Unicode::UNISYS::strncpy(pObjRow->NameWideString, D2Lang::StrTable::strtable::GetStringByKey((uint8_t*)pObjRow->Name), _countof(pObjRow->NameWideString));
       pObjRow->FrameCnt[0] <<= 8;
       pObjRow->FrameCnt[1] <<= 8;
       pObjRow->FrameCnt[2] <<= 8;
