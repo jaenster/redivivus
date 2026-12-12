@@ -17,7 +17,12 @@
 #include "Source/D2Headers/D2UnitAccess.h"
 #include "Redivivus/Server/test/engine/engine_test.h"
 
+#include <stdint.h>
 #include <string.h>
+#if !defined(_WIN32)
+#include <sys/mman.h>
+#include <unistd.h>
+#endif
 
 #include <string>
 
@@ -151,14 +156,40 @@ TEST_CASE("d2game players: an overhead message sets the hover text and its unit 
     TestPlayer tA(1, "Overhead");
     REQUIRE(tA.Ok());
     // [0x14][unknown][language][message\0][sender\0]; ReceiveOverheadMessage takes sizes 4..0x113.
-    // The message is three characters or more: the handler finds the sender at
-    // pPacket[1].szMsg + (uint32_t)(len - 3), which wraps on i686 but runs 4 GB past the packet on a
-    // 64-bit build for a one- or two-character message (not a case here: it would crash the run).
     std::vector<uint8_t> aPacket = {0x14, 0x00, 0x00, 'h', 'e', 'y', 0, 0, 0};
     CHECK(SendRaw(tA, std::vector<uint8_t>(aPacket.begin(), aPacket.begin() + 3)) == 3);
     CHECK(SendRaw(tA, aPacket) == 0);
     CHECK(tA.pUnit->pHoverText != nullptr);
     CHECK((tA.pUnit->eUnitFlags & UNITFLAG_HASTXTMSG) != 0);
+}
+
+// The sender name follows the message's terminator (1.14d 0054a315: lea eax, [packet + len + 4]).
+// Written as pPacket[1].szMsg + (uint32_t)(len - 3), a one- or two-character message made the
+// offset wrap: harmless with 32-bit pointers, 4 GB past the packet on a 64-bit build.
+TEST_CASE("d2game players: a one- or two-character overhead message is shown") {
+    ENGINE_TEST_REQUIRE_DATA();
+    TestPlayer tA(1, "OverheadShort");
+    REQUIRE(tA.Ok());
+    CHECK(SendRaw(tA, std::vector<uint8_t>{0x14, 0x00, 0x00, 'k', 0, 0}) == 0);
+    REQUIRE(tA.pUnit->pHoverText != nullptr);
+    CHECK((tA.pUnit->eUnitFlags & UNITFLAG_HASTXTMSG) != 0);
+    CHECK(SendRaw(tA, std::vector<uint8_t>{0x14, 0x00, 0x00, 'o', 'k', 0, 'A', 0}) == 0);
+    CHECK(tA.pUnit->pHoverText != nullptr);
+#if !defined(_WIN32) && UINTPTR_MAX > 0xffffffffu
+    // Whatever lies 4 GB past a heap packet may be mapped, so the reads above need not fault. Here the
+    // packet ends the one readable page of a reserved 4 GB range: the rest, the page the wrapped
+    // offset names included, is unreadable.
+    const size_t nPage = (size_t)sysconf(_SC_PAGESIZE);
+    const size_t nRange = (size_t)0x100000000ull + 2 * nPage;
+    char * pRange = (char *)mmap(nullptr, nRange, PROT_NONE, MAP_PRIVATE | MAP_ANON, -1, 0);
+    REQUIRE(pRange != (char *)MAP_FAILED);
+    REQUIRE(mprotect(pRange, nPage, PROT_READ | PROT_WRITE) == 0);
+    const uint8_t aShort[] = {0x14, 0x00, 0x00, 'k', 0, 0};
+    char * pPacket = pRange + nPage - sizeof(aShort);
+    memcpy(pPacket, aShort, sizeof(aShort));
+    CHECK(D2Game::PLAYER::PlayerMsg::HandleIncomingPacketAfterClientCheck(tA.pGame, tA.pUnit, pPacket, sizeof(aShort)) == 0);
+    munmap(pRange, nRange);
+#endif
 }
 
 TEST_CASE("d2game players: an invite and its acceptance put two players in one party") {

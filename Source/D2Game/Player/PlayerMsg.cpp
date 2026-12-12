@@ -2286,7 +2286,7 @@ eD2ServerIncomingStatus __fastcall ReceiveOverheadMessage(::SGAMEDATA * pGame, D
           return SERVERSTATUS_BAD_DATA;
         }
 
-        Storm::Source::SSTR::SStrCopy(szSenderName, pPacket[1].szMsg + (szMsgFiltered - 3), sizeof(szSenderName));
+        Storm::Source::SSTR::SStrCopy(szSenderName, pPacket->szMsg + szMsgFiltered + 1, sizeof(szSenderName));
         pEscapeChar = Storm::Source::SSTR::SStrChr(szMessage, -1);
         if (!pEscapeChar) {
           if (pUnit && pUnit->pHoverText) {
