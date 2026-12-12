@@ -248,10 +248,16 @@ TEST_CASE("d2common: collision between units and to a point sees monsters in the
     D2UnitStrc * pB = nullptr;
     D2UnitStrc * pC = nullptr;
     bool bRow = false;
+    std::vector<D2UnitStrc *> aEarlier;
     for (int nTry = 0; !bRow && nTry < kRowTries; nTry++) {
         int nX = 0;
         int nY = 0;
         REQUIRE(D2cClearSpot(13, 1, &nX, &nY));
+        if (pA) {
+            aEarlier.push_back(pA);
+            aEarlier.push_back(pB);
+            aEarlier.push_back(pC);
+        }
         pA = D2cSpawnMonsterAt(kSkeleton, nX, nY);
         pB = D2cSpawnMonsterAt(kFallen, nX + 4, nY);
         pC = D2cSpawnMonsterAt(kFallen, nX + 8, nY);
@@ -259,6 +265,10 @@ TEST_CASE("d2common: collision between units and to a point sees monsters in the
         REQUIRE(pB != nullptr);
         REQUIRE(pC != nullptr);
         bRow = D2cY(pA) == D2cY(pB) && D2cY(pB) == D2cY(pC) && D2cX(pA) + 1 < D2cX(pB) && D2cX(pB) + 1 < D2cX(pC);
+        // A monster of an earlier try next to the row would lie in the way of the tests below.
+        for (D2UnitStrc * p : aEarlier) {
+            bRow = bRow && !(abs(D2cY(p) - D2cY(pA)) <= 3 && D2cX(p) >= D2cX(pA) - 3 && D2cX(p) <= D2cX(pC) + 3);
+        }
     }
     REQUIRE(bRow);
     const int nAx = D2cX(pA);
