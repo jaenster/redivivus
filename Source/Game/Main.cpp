@@ -1019,7 +1019,7 @@ void __stdcall SystemSurveyWriteProductLanugageToLocaleFile() {
     int bAppDataPathOk = Fog::Source::SFile::GetBlizzardAppDataPath(szLocaleFilePath, 0x104);
 #endif
     if (bAppDataPathOk) {
-      Storm::Source::SSTR::SStrPack(szLocaleFilePath, "System Survey\\ProductData\\", 0x104);
+      Storm::Source::SSTR::SStrPack(szLocaleFilePath, "System Survey\\ProductData\\", sizeof(szLocaleFilePath));
       szBufferOutput = szLocaleFilePath + Storm::Source::SSTR::SStrLen(szLocaleFilePath);
       const int32_t nRemaining = (int32_t)(szLocaleFilePath + sizeof(szLocaleFilePath) - szBufferOutput);
       Storm::Source::SSTR::SStrCopy(szBufferOutput, "D2DV\\locale", nRemaining);
@@ -1065,7 +1065,7 @@ void __stdcall SystemSurveyWriteProductLanugageToLocaleFile() {
     }
 #else
     Fog::Source::SFile::GetExecutableDirectory(szExePathBuf, 0x400);
-    Storm::Source::SSTR::SStrPack(szExePathBuf, "SystemSurvey.exe", 0x400);
+    Storm::Source::SSTR::SStrPack(szExePathBuf, "SystemSurvey.exe", sizeof(szExePathBuf));
     char bSignatureValid = D2Hell::D2FileVerifyFileSignature(szExePathBuf);
     if (bSignatureValid != '\0') {
       D2Hell::D2FileCreateProcess(szExePathBuf);
@@ -1804,7 +1804,7 @@ void __fastcall PreInitApplication(int32_t argc, char * * argv) {
       szRawCommandLine = argv[argc - 1];
     }
 
-    Storm::Source::SSTR::SStrPrintf(szVersionString, 0x104, "v%d.%02d", 1, 0xe);
+    Storm::Source::SSTR::SStrPrintf(szVersionString, sizeof(szVersionString), "v%d.%02d", 1, 0xe);
     Fog::Source::SFile::FileToolsSetLogFilePathWithoutDateAndExtension2("D2");
     Fog::Src::ErrorManager::InitErrorManager("Diablo II", szVersionString, 1);
 #if defined(_WIN32)
