@@ -73,6 +73,17 @@ bool StartWalk(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t nModeIndex, POI
     return false;
 }
 
+// The first nSize-byte packet nOpcode about the unit: [opcode][type][guid]. The stream is not framed,
+// so a GUID byte equal to the opcode (GUID 0x20d against 0x0d) is passed over by the header.
+std::vector<uint8_t> FindUnitPacket(const std::vector<uint8_t> & aStream, uint8_t nOpcode, size_t nSize, D2UnitStrc * pUnit) {
+    for (size_t i = 0; i + nSize <= aStream.size(); i++) {
+        if (aStream[i] == nOpcode && aStream[i + 1] == (uint8_t)UnitGetType(pUnit) && ReadU32(&aStream[i + 2]) == UnitGetId(pUnit)) {
+            return std::vector<uint8_t>(aStream.begin() + (ptrdiff_t)i, aStream.begin() + (ptrdiff_t)(i + nSize));
+        }
+    }
+    return std::vector<uint8_t>();
+}
+
 }  // namespace D2GamePlayer2ModesMove
 
 using namespace D2GamePlayer2ModesMove;
@@ -347,7 +358,7 @@ TEST_CASE("d2game player: the packet flush sends the warp and life-class packets
     Modes::PacketUpdateForClient(pGame, pUnit, tPlayer.pClient, 0);
     pUnit->eUnitFlagsEx = (eD2UnitFlagsEx)(pUnit->eUnitFlagsEx & ~(1u << 16));
     std::vector<uint8_t> aStream = tPlayer.Drain();
-    std::vector<uint8_t> aWarp = FindPacket(aStream, 0x15, 11);
+    std::vector<uint8_t> aWarp = FindUnitPacket(aStream, 0x15, 11, pUnit);
     REQUIRE(aWarp.size() == 11);
     CHECK(aWarp[1] == UNIT_PLAYER);
     CHECK(ReadU32(&aWarp[2]) == UnitGetId(pUnit));
@@ -359,7 +370,7 @@ TEST_CASE("d2game player: the packet flush sends the warp and life-class packets
     Modes::PacketUpdateForClient(pGame, pUnit, tPlayer.pClient, 0);
     pUnit->eUnitFlags = (eD2UnitFlags)(pUnit->eUnitFlags & ~(1u << 15));
     aStream = tPlayer.Drain();
-    std::vector<uint8_t> aLife = FindPacket(aStream, 0x0d, 13);
+    std::vector<uint8_t> aLife = FindUnitPacket(aStream, 0x0d, 13, pUnit);
     REQUIRE(aLife.size() == 13);
     CHECK(ReadU32(&aLife[2]) == UnitGetId(pUnit));
     CHECK(aLife[6] == 0x13);
