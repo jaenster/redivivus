@@ -2315,7 +2315,7 @@ static void ActMiscInitAct2(D2DrlgStrc * pDrlg) {
 }
 
 // Calculates placement coordinates for a sub-level within the outdoor grid, writing results to pOutCoords.
-static void __stdcall sCalcSubLevelPlacement(int nHeight, int nWidth, D2DrlgSubLevelPlaceStrc * pOutCoords, D2DrlgSubLevelPlaceStrc * pBasePlace, int32_t nDirection) {
+static inline void __stdcall sCalcSubLevelPlacement(int nHeight, int nWidth, D2DrlgSubLevelPlaceStrc * pOutCoords, D2DrlgCoordsStrc * pBaseCoords, int32_t nDirection) {
     int nOffsetX = 0;
     int nOffsetY = 0;
     switch (nDirection) {
@@ -2341,8 +2341,8 @@ static void __stdcall sCalcSubLevelPlacement(int nHeight, int nWidth, D2DrlgSubL
         break;
     }
 
-    pOutCoords->sCoords.WorldPosition.x = pBasePlace->sCoords.WorldPosition.x + nOffsetX;
-    pOutCoords->sCoords.WorldPosition.y = pBasePlace->sCoords.WorldPosition.y + nOffsetY;
+    pOutCoords->sCoords.WorldPosition.x = pBaseCoords->WorldPosition.x + nOffsetX;
+    pOutCoords->sCoords.WorldPosition.y = pBaseCoords->WorldPosition.y + nOffsetY;
     pOutCoords->sCoords.WorldSize.x = nWidth;
     pOutCoords->sCoords.WorldSize.y = nHeight;
     pOutCoords->nDirection = nDirection;
@@ -2356,37 +2356,33 @@ static BOOL __stdcall Unknown1(void * pFirst, void * pSecond) {
 static D2DrlgLevelStrc * sFixDrlgLevelForSpiderForest(D2DrlgLevelStrc * pLevel) {
     D2DrlgSubLevelPlaceStrc aSubLevels[3];
     D2DrlgSubLevelPlaceStrc sSwap;
-    D2SeedStrc sSeed;
     D2DrlgLevelStrc* pSubLevel;
+    int nBest;
     int i;
-    int x;
-    int y;
+    int x = 0;
+    int y = 0;
     int j;
 
     D2LevelDefsTxt* pLevelDefs = DATATBLS::LvlTbls::LevelDefsGetLine(LEVEL_SpiderForest);
+    int nPlaced = 1;
     D2DrlgStrc* pDrlg = pLevel->pDrlg;
-    int nSizeY = pLevelDefs->SizeY[pDrlg->nDifficulty];
     D2PoolManagerStrc* pMemPool = pDrlg->pMemoryPool;
     int nSizeX = pLevelDefs->SizeX[pDrlg->nDifficulty];
+    int nSizeY = pLevelDefs->SizeY[pDrlg->nDifficulty];
     int nCellsX = nSizeX / 32;
     int nCellsY = nSizeY / 32;
     int nMinX = pLevel->sCoordinatesAndSize.WorldPosition.x;
-    int nMaxX = pLevel->sCoordinatesAndSize.WorldPosition.x + nSizeX;
     int nMaxY = pLevel->sCoordinatesAndSize.WorldPosition.y;
+    int nMaxX = pLevel->sCoordinatesAndSize.WorldPosition.x + nSizeX;
     int nMinY = pLevel->sCoordinatesAndSize.WorldPosition.y - nSizeY;
-    int nPlaced = 1;
 
     memset(aSubLevels, 0, sizeof(aSubLevels));
-    aSubLevels[0].sCoords.WorldPosition.x = pLevel->sCoordinatesAndSize.WorldPosition.x;
-    aSubLevels[0].sCoords.WorldPosition.y = pLevel->sCoordinatesAndSize.WorldPosition.y - nSizeY;
-    aSubLevels[0].sCoords.WorldSize.x = nSizeX;
-    aSubLevels[0].sCoords.WorldSize.y = nSizeY;
-    aSubLevels[0].nDirection = 0;
+    sCalcSubLevelPlacement(nSizeY, nSizeX, &aSubLevels[0], &pLevel->sCoordinatesAndSize, 0);
 
     D2DrlgSubLevelPlaceStrc* pNew = &aSubLevels[1];
     while (nPlaced < 3) {
         int nParent = D2_SeedRollLimited(&pDrlg->nSeed, nPlaced);
-        sCalcSubLevelPlacement(nSizeY, nSizeX, pNew, &aSubLevels[nParent], D2_SeedRoll(&pDrlg->nSeed) % 5);
+        sCalcSubLevelPlacement(nSizeY, nSizeX, pNew, &aSubLevels[nParent].sCoords, D2_SeedRoll(&pDrlg->nSeed) % 5);
 
         for (i = 0; i < nPlaced; i++) {
             if (!DrlgRoom::CoordsWithinDistance(&aSubLevels[i].sCoords, &pNew->sCoords, 0)) {
@@ -2457,7 +2453,6 @@ retry:
             bRight = aSubLevels[i].nDirection % 2 == 1;
         }
 
-        int nBottom = nGridY + nCellsY - 1;
         int nExits;
         do {
             for (y = 0; y < nCellsY; y++) {
@@ -2470,9 +2465,10 @@ retry:
             }
 
             x = nGridX + bRight;
+            y = nGridY + nCellsY - 1;
             if (i != 0) {
-                pExitMap[nGridW * nBottom + x] = 1;
-                pExitMap[(bRight ? -1 : 1) + nGridW * nBottom + x] = 2;
+                pExitMap[nGridW * y + x] = 1;
+                pExitMap[(bRight ? -1 : 1) + nGridW * y + x] = 2;
             }
 
             for (j = 0; j < aSubLevels[i].nLinkCount; j++) {
@@ -2498,7 +2494,6 @@ retry:
             nExits = i != 0;
             int nRun = 0;
             int nStep = 0;
-            y = nBottom;
             while (y >= nGridY) {
                 pOrderMap[x + y * nGridW] = (i + 1) * 100 + nStep;
                 nStep++;
@@ -2530,8 +2525,8 @@ retry:
             int nSeen = 0;
             int bRemoved = 0;
             for (y = 0; y < nCellsY && !bRemoved; y++) {
-                int nRow = (nGridY + y) * nGridW + nGridX;
                 for (x = 0; x < nCellsX && !bRemoved; x++) {
+                    int nRow = (nGridY + y) * nGridW + nGridX;
                     if (pExitMap[nRow + x] == 2) {
                         if (nPick == nSeen) {
                             pExitMap[nRow + x] = 0;
@@ -2548,8 +2543,8 @@ retry:
     for (y = 0; y < nGridH; y++) {
         for (x = 0; x < nGridW; x++) {
             int nRegion = pRegionMap[y * nGridW + x];
+            nBest = 0x7fffffff;
             int nBits = 0;
-            int nBest = 0x7fffffff;
             if (pExitMap[y * nGridW + x] == 1) {
                 if (pOrderMap[(y - 1) * nGridW + x] && pOrderMap[(y - 1) * nGridW + x] < nBest && pRegionMap[(y - 1) * nGridW + x] == nRegion) {
                     nBits = 8;
@@ -2594,34 +2589,21 @@ retry:
                 }
             }
 
-            int nOrder = pOrderMap[y * nGridW + x];
-            if (nOrder) {
-                int nDiff = nOrder - pOrderMap[(y - 1) * nGridW + x];
-                if (nDiff < 0) {
-                    nDiff = -nDiff;
-                }
-                if (nDiff == 1) {
+            if (pOrderMap[y * nGridW + x]) {
+                int nDiff = pOrderMap[y * nGridW + x] - pOrderMap[(y - 1) * nGridW + x];
+                if ((nDiff < 0 ? -nDiff : nDiff) == 1) {
                     nBits |= 8;
                 }
-                nDiff = nOrder - pOrderMap[(y + 1) * nGridW + x];
-                if (nDiff < 0) {
-                    nDiff = -nDiff;
-                }
-                if (nDiff == 1) {
+                nDiff = pOrderMap[y * nGridW + x] - pOrderMap[(y + 1) * nGridW + x];
+                if ((nDiff < 0 ? -nDiff : nDiff) == 1) {
                     nBits |= 4;
                 }
-                nDiff = nOrder - pOrderMap[y * nGridW + x + 1];
-                if (nDiff < 0) {
-                    nDiff = -nDiff;
-                }
-                if (nDiff == 1) {
+                nDiff = pOrderMap[y * nGridW + x] - pOrderMap[y * nGridW + x + 1];
+                if ((nDiff < 0 ? -nDiff : nDiff) == 1) {
                     nBits |= 2;
                 }
-                nOrder -= pOrderMap[y * nGridW + x - 1];
-                if (nOrder < 0) {
-                    nOrder = -nOrder;
-                }
-                if (nOrder == 1) {
+                nDiff = pOrderMap[y * nGridW + x] - pOrderMap[y * nGridW + x - 1];
+                if ((nDiff < 0 ? -nDiff : nDiff) == 1) {
                     nBits |= 1;
                 }
             }
@@ -2632,15 +2614,13 @@ retry:
 
     for (y = 0; y < nGridH; y++) {
         for (x = 0; x < nGridW; x++) {
-            int nBits = pFlagMap[y * nGridW + x];
             int nRegion = pRegionMap[y * nGridW + x];
-            sSeed = D2_SEED_NEXT(pDrlg->nSeed);
-            pDrlg->nSeed = sSeed;
-            int nStart = sSeed.nSeedLow & 3;
+            int nBits = pFlagMap[y * nGridW + x];
+            int nStart = D2_SeedRoll(&pDrlg->nSeed) & 3;
             int bTryLink = nBits == 0;
             if (pExitMap[y * nGridW + x] == 2) {
-                int bSearching = 1;
-                for (i = 0; i < 4 && bSearching; i++) {
+                int bSearching;
+                for (i = 0, bSearching = 1; i < 4 && bSearching; i++) {
                     switch ((i + nStart) % 4) {
                     case 0:
                         if (pRegionMap[(y - 1) * nGridW + x] == nRegion && pFlagMap[(y - 1) * nGridW + x] && pFlagMap[(y - 1) * nGridW + x] < 15) {
@@ -2674,8 +2654,7 @@ retry:
                 }
 
                 if (bTryLink) {
-                    bSearching = 1;
-                    for (i = 0; i < 4 && bSearching; i++) {
+                    for (i = 0, bSearching = 1; i < 4 && bSearching; i++) {
                         switch ((i + nStart) % 4) {
                         case 0:
                             if (pRegionMap[(y - 1) * nGridW + x] != nRegion && pExitMap[(y - 1) * nGridW + x] == 2) {
@@ -2704,36 +2683,32 @@ retry:
                         }
                     }
 
-                    sSeed = D2_SEED_NEXT(sSeed);
-                    pDrlg->nSeed = sSeed;
-                    bTryLink = (sSeed.nSeedLow & 1) && bSearching;
-                    sSeed = D2_SEED_NEXT(sSeed);
-                    pDrlg->nSeed = sSeed;
-                    nStart = sSeed.nSeedLow & 3;
-                    for (i = 0; i < 4 && bTryLink; i++) {
+                    bSearching = (D2_SeedRoll(&pDrlg->nSeed) & 1) && bSearching;
+                    nStart = D2_SeedRoll(&pDrlg->nSeed) & 3;
+                    for (i = 0; i < 4 && bSearching; i++) {
                         switch ((nStart + i) % 4) {
                         case 0:
                             if (pFlagMap[(y - 1) * nGridW + x] && pFlagMap[(y - 1) * nGridW + x] < 15 && !(nBits & 0x80)) {
                                 nBits |= 0x80;
-                                bTryLink = 0;
+                                bSearching = 0;
                             }
                             break;
                         case 1:
                             if (pFlagMap[(y + 1) * nGridW + x] && pFlagMap[(y + 1) * nGridW + x] < 15 && !(nBits & 0x40)) {
                                 nBits |= 0x40;
-                                bTryLink = 0;
+                                bSearching = 0;
                             }
                             break;
                         case 2:
                             if (pFlagMap[y * nGridW + x + 1] && pFlagMap[y * nGridW + x + 1] < 15 && !(nBits & 0x20)) {
                                 nBits |= 0x20;
-                                bTryLink = 0;
+                                bSearching = 0;
                             }
                             break;
                         case 3:
                             if (pFlagMap[y * nGridW + x - 1] && pFlagMap[y * nGridW + x - 1] < 15 && !(nBits & 0x10)) {
                                 nBits |= 0x10;
-                                bTryLink = 0;
+                                bSearching = 0;
                             }
                             break;
                         }
@@ -2761,20 +2736,19 @@ retry:
 
     for (y = 0; y < nGridH; y++) {
         for (x = 0; x < nGridW; x++) {
-            int nBits = pFlagMap[y * nGridW + x];
-            int nTile = nBits % 16;
+            int nTile = pFlagMap[y * nGridW + x] % 16;
             if (nTile) {
-                if (nBits >= 0x10) {
-                    if (nBits & 0x10) {
+                if (pFlagMap[y * nGridW + x] >= 0x10) {
+                    if (pFlagMap[y * nGridW + x] & 0x10) {
                         nTile = gaWildernessLevelSeedOffsets[nTile * 4 + 0x66];
                     }
-                    if (nBits & 0x20) {
+                    if (pFlagMap[y * nGridW + x] & 0x20) {
                         nTile = gaWildernessLevelSeedOffsets[nTile * 4 + 0x67];
                     }
-                    if (nBits & 0x40) {
+                    if (pFlagMap[y * nGridW + x] & 0x40) {
                         nTile = gaWildernessLevelSeedOffsets[nTile * 4 + 0x68];
                     }
-                    if (nBits & 0x80) {
+                    if (pFlagMap[y * nGridW + x] & 0x80) {
                         nTile = gaWildernessLevelSeedOffsets[nTile * 4 + 0x69];
                     }
                     if (!nTile) {
@@ -2782,10 +2756,10 @@ retry:
                         exit(-1);
                     }
                 } else {
-                    nTile += 0x211;
+                    nTile = pFlagMap[y * nGridW + x] % 16 + 0x211;
                 }
-            } else if (nBits >= 0x10) {
-                nTile = gaWildernessLevelSeedOffsets[(nBits >> 4) + 0x59];
+            } else if (pFlagMap[y * nGridW + x] >= 0x10) {
+                nTile = gaWildernessLevelSeedOffsets[(pFlagMap[y * nGridW + x] >> 4) + 0x59];
                 if (!nTile) {
                     Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x799);
                     exit(-1);
@@ -2801,7 +2775,7 @@ retry:
             for (x = 0; x < nCellsX; x++) {
                 aSubLevels[nSub].pCellMap[nCell] = pFlagMap[(aSubLevels[nSub].nGridY + y) * nGridW + x + aSubLevels[nSub].nGridX];
                 if (aSubLevels[nSub].pCellMap[nCell] > 0x23e) {
-                    (*(int32_t*)&aSubLevels[nSub].nSpecialPresetCellCount)++;
+                    aSubLevels[nSub].nSpecialPresetCellCount++;
                 }
                 nCell++;
             }
@@ -2813,10 +2787,11 @@ retry:
         bSwapped = 0;
         for (i = 0; i < 2; i++) {
             if (aSubLevels[i + 1].sCoords.WorldPosition.y > aSubLevels[i].sCoords.WorldPosition.y) {
-                // codegen-chosen: the swap through memcpy keeps VC8 from unrolling the pass loop, as in the original
-                memcpy(&sSwap, &aSubLevels[i + 1], sizeof(sSwap));
+                // codegen-chosen: the swap through memcpy keeps VC8 from unrolling the pass loop, as in the original; the outer copies go through the record's address and the middle one through the array
+                D2DrlgSubLevelPlaceStrc* pRecord = &aSubLevels[i];
+                memcpy(&sSwap, pRecord + 1, sizeof(sSwap));
                 memcpy(&aSubLevels[i + 1], &aSubLevels[i], sizeof(sSwap));
-                memcpy(&aSubLevels[i], &sSwap, sizeof(sSwap));
+                memcpy(pRecord, &sSwap, sizeof(sSwap));
                 bSwapped = 1;
             }
         }
@@ -2825,7 +2800,7 @@ retry:
     for (int nSub = 0; nSub < 3; nSub++) {
         pSubLevel = GetLevelAndAlloc(pDrlg, nSub + 0x4c);
         pSubLevel->pAutomapEx = aSubLevels[nSub].pCellMap;
-        pSubLevel->nSpecialPresetCellCount = *(uint32_t*)&aSubLevels[nSub].nSpecialPresetCellCount;
+        pSubLevel->nSpecialPresetCellCount = aSubLevels[nSub].nSpecialPresetCellCount;
         pSubLevel->sCoordinatesAndSize.WorldPosition.x = aSubLevels[nSub].sCoords.WorldPosition.x;
         pSubLevel->sCoordinatesAndSize.WorldPosition.y = aSubLevels[nSub].sCoords.WorldPosition.y;
         pSubLevel->sCoordinatesAndSize.WorldSize.x = aSubLevels[nSub].sCoords.WorldSize.x;
