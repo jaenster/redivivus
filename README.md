@@ -49,7 +49,7 @@ There is no mod system in this tree.
 |Windows, Visual Studio 2022 / 2026|game, server|for stepping through the source in the debugger|builds x86 and x64 debug|
 |macOS arm64|`Diablo II.app`, server|reaches Act 1, saves and loads; some 64-bit bugs left|builds, runs the tests|
 |Linux x86_64 and arm64 (clang)|game, server, server library|builds; the server starts in a slim container|builds, runs the tests, packs a tarball|
-|Windows 64-bit (mingw)|game, server|an experiment, not a release: the server runs under Wine, the game is not playable yet|links the server|
+|Windows 64-bit (mingw)|game, server|an experiment, not a release: the game plays under Wine, not yet tested on Windows|links the server|
 |Visual C++ 2005 SP1|objects only|the byte-matching measurement, see below|compiles every file, compares on `main`|
 |Original Mac i386 compiler|objects only|compares the Mac-only code with the Mac release|none|
 
