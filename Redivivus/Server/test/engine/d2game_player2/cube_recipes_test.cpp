@@ -11,6 +11,8 @@
 #include "Source/D2Common/D2Common.h"
 #include "Source/D2Game/Player/PlayerTrade.h"
 
+#include <string.h>
+
 #include <utility>
 #include <vector>
 
@@ -327,6 +329,17 @@ TEST_CASE("d2game player: cube Tal Thul and a perfect topaz socket a normal armo
 // ubercode 9ha) becomes the exceptional Hatchet, still unique.
 TEST_CASE("d2game player: cube a basic unique weapon is upgraded to its exceptional base") {
     ITEMS_TEST_REQUIRE_TOWN();
+    // A unique spawns once per game (Drop.cpp marks fUniqueSpawn), and other cases may already have
+    // made The Gnasher: start from a new game's empty marks (Server.cpp clears them) and give the
+    // shared game's back afterwards.
+    ::SGAMEDATA * pGame = Town().pGame;
+    std::vector<uint32_t> aSpawned(pGame->fUniqueSpawn, pGame->fUniqueSpawn + 128);
+    memset(pGame->fUniqueSpawn, 0, sizeof(pGame->fUniqueSpawn));
+    struct Restore {
+        ::SGAMEDATA * pGame;
+        const std::vector<uint32_t> & a;
+        ~Restore() { memcpy(pGame->fUniqueSpawn, a.data(), sizeof(pGame->fUniqueSpawn)); }
+    } tRestore{pGame, aSpawned};
     Cube c;
     REQUIRE(c.Ok());
     D2UnitStrc * pAxe = c.Put("hax", QUALITY_UNIQUE);
