@@ -221,15 +221,15 @@ int __stdcall CreateThreadClientSocketOrSingleplayer() {
       if (SRC::Client::CLIENT_SocketToServer != -1) {
         BVar1 = CheckIfConnectionTypeIsSinglePlayer();
         if (!BVar1) {
-          /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_00882ce8);
+          /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gNetClientCritSect);
           /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ SRC::Client::gbClientConnected = 1;
-          LeaveCriticalSection(&lpCriticalSection_00882ce8);
+          LeaveCriticalSection(&gNetClientCritSect);
         }
 
 #if !defined(_WIN32) && D2_MAC_CARBON
-        hClientConnectionThread = CreateThread((LPSECURITY_ATTRIBUTES)0x0, 0, (LPTHREAD_START_ROUTINE)SRC::Client::ThreadClientToServer, (LPVOID)0x0, 0, (LPDWORD)&SRC::Client::lpThreadId_00882b30, "ClientThread");
+        hClientConnectionThread = CreateThread((LPSECURITY_ATTRIBUTES)0x0, 0, (LPTHREAD_START_ROUTINE)SRC::Client::ThreadClientToServer, (LPVOID)0x0, 0, (LPDWORD)&SRC::Client::gdwNetThreadId, "ClientThread");
 #else
-        /* LPDWORD lpThreadId for CreateThread */ /* DWORD dwCreationFlags for CreateThread */ /* LPVOID lpParameter for CreateThread */ /* LPTHREAD_START_ROUTINE lpStartAddress for CreateThread */ /* SIZE_T dwStackSize for CreateThread */ /* LPSECURITY_ATTRIBUTES lpThreadAttributes for CreateThread */ hClientConnectionThread = CreateThread((LPSECURITY_ATTRIBUTES)0x0, 0, (LPTHREAD_START_ROUTINE)SRC::Client::ThreadClientToServer, (LPVOID)0x0, 0, (LPDWORD)&SRC::Client::lpThreadId_00882b30);
+        /* LPDWORD lpThreadId for CreateThread */ /* DWORD dwCreationFlags for CreateThread */ /* LPVOID lpParameter for CreateThread */ /* LPTHREAD_START_ROUTINE lpStartAddress for CreateThread */ /* SIZE_T dwStackSize for CreateThread */ /* LPSECURITY_ATTRIBUTES lpThreadAttributes for CreateThread */ hClientConnectionThread = CreateThread((LPSECURITY_ATTRIBUTES)0x0, 0, (LPTHREAD_START_ROUTINE)SRC::Client::ThreadClientToServer, (LPVOID)0x0, 0, (LPDWORD)&SRC::Client::gdwNetThreadId);
 #endif
         /* int nPriority for SetThreadPriority */ /* HANDLE hThread for SetThreadPriority */ SetThreadPriority(hClientConnectionThread, 1);
         return 2;

@@ -210,7 +210,7 @@ extern uint32_t gnLastLightmapUpdateFrame;
 namespace D2Client::Lng {
 extern HMODULE ghLngLibrary;
 // lpLibFileName parameter of LoadLibraryExA
-extern char lpLibFileName_007a0710[260];
+extern char gszLngFileName[260];
 } // namespace D2Client::Lng
 namespace D2Client::Merc {
 extern int nMercReviveCost;
@@ -221,7 +221,7 @@ extern int D2NpcMenuOptionsCount;
 namespace D2Client::Sound {
 extern int nSoundVolumeLeftChannel;
 extern int nSoundVolumeRightChannel;
-extern int32_t int32_t_007c8c7c;
+extern int32_t gnAmbienceLevelId;
 extern uint32_t gnActiveSoundChannelCount;
 } // namespace D2Client::Sound
 namespace D2Client::UI {

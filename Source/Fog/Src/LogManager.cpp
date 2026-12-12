@@ -304,7 +304,7 @@ static char gszLogFilePath[260] = {
     '\x00',
     '\x00'
 }; D2_STATIC_GUARD(gszLogFilePath, "gszLogFilePath");
-static char s___AUMessage_LogManager___00708124[28] = {
+static char gszTypeNameLogManagerMessage[28] = {
     '.',
     '?',
     'A',
@@ -333,7 +333,7 @@ static char s___AUMessage_LogManager___00708124[28] = {
     '\x00',
     '\x00',
     '\x00'
-}; D2_STATIC_GUARD(s___AUMessage_LogManager___00708124, "s___AUMessage_LogManager___00708124");
+}; D2_STATIC_GUARD(gszTypeNameLogManagerMessage, "gszTypeNameLogManagerMessage");
 int gLogMessageQueueCount = 0; D2_GLOBAL_GUARD(gLogMessageQueueCount, "gLogMessageQueueCount");
 static int gLogMessageQueueTotalBytes = 0; D2_STATIC_GUARD(gLogMessageQueueTotalBytes, "gLogMessageQueueTotalBytes");
 static char gLogFileNameArray[20][16] = {}; D2_STATIC_GUARD(gLogFileNameArray, "gLogFileNameArray");
@@ -1345,13 +1345,13 @@ void LogList<T>::Clear() {
       }
 
       pMessage->~T();
-      Storm::Source::SMem::SMemFree(pMessage, s___AUMessage_LogManager___00708124, -2, 0);
+      Storm::Source::SMem::SMemFree(pMessage, gszTypeNameLogManagerMessage, -2, 0);
     }
 }
 
 template<class T>
 T* LogList<T>::NewNode(int32_t nLocation, int32_t nExtraBytes, uint32_t dwFlags) {
-    T* pNode = ::new (Storm::Source::SMem::SMemAlloc(sizeof(T) + nExtraBytes, s___AUMessage_LogManager___00708124, -2, dwFlags | 8)) T;
+    T* pNode = ::new (Storm::Source::SMem::SMemAlloc(sizeof(T) + nExtraBytes, gszTypeNameLogManagerMessage, -2, dwFlags | 8)) T;
     if (nLocation) {
       InsertListNode((intptr_t**)this, (intptr_t**)pNode, nLocation, nullptr);
     }

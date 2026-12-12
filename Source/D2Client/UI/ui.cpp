@@ -2835,7 +2835,7 @@ namespace D2Client::UI::ui {
 uint32_t gnGoldDialogTransactionMode = 0; D2_GLOBAL_GUARD(gnGoldDialogTransactionMode, "D2Client::UI::ui::gnGoldDialogTransactionMode");
 } // namespace D2Client::UI::ui
 static uint32_t gnImmunityText2Color = 0; D2_STATIC_GUARD(gnImmunityText2Color, "gnImmunityText2Color");
-static uint16_t UNICODE_007a2c80[80] = {}; D2_STATIC_GUARD(UNICODE_007a2c80, "UNICODE_007a2c80");
+static uint16_t gwszStoredTooltipText[80] = {}; D2_STATIC_GUARD(gwszStoredTooltipText, "gwszStoredTooltipText");
 static uint32_t gnTooltipScreenX = 0; D2_STATIC_GUARD(gnTooltipScreenX, "gnTooltipScreenX");
 static uint32_t gnTooltipScreenY = 0; D2_STATIC_GUARD(gnTooltipScreenY, "gnTooltipScreenY");
 static int gnTooltipHpBarValue = 0; D2_STATIC_GUARD(gnTooltipHpBarValue, "gnTooltipHpBarValue");
@@ -3089,12 +3089,12 @@ uint16_t * __fastcall WrapStringWithColorCodes(uint16_t * wszText, int nStartCol
 }
 
 void __fastcall StoreGlobalTooltipText(uint16_t * wszText, int32_t nScreenX, int32_t nScreenY, int32_t nHpBarValue) {
-    UNICODE_007a2c80[0] = L'\0';
+    gwszStoredTooltipText[0] = L'\0';
     if (!wszText) {
       return;
     }
 
-    D2Lang::Unicode::UNISYS::strcpy(UNICODE_007a2c80, wszText);
+    D2Lang::Unicode::UNISYS::strcpy(gwszStoredTooltipText, wszText);
     gnTooltipScreenX = nScreenX;
     gnTooltipScreenY = nScreenY;
     gnTooltipHpBarValue = nHpBarValue;
@@ -3426,9 +3426,9 @@ static void __stdcall sShowMonsterNameBar(D2UnitStrc * pUnit, int32_t bStoreMode
     const int nScreenX = nHealthBarScreenX;
     uint16_t* pwszMonsterName = UNIT::CUnit::GetName(pUnit);
     if (bStoreMode) {
-      UNICODE_007a2c80[0] = L'\0';
+      gwszStoredTooltipText[0] = L'\0';
       if (pwszMonsterName) {
-        D2Lang::Unicode::UNISYS::strcpy(UNICODE_007a2c80, pwszMonsterName);
+        D2Lang::Unicode::UNISYS::strcpy(gwszStoredTooltipText, pwszMonsterName);
         gnTooltipScreenY = nScreenY;
         gnTooltipScreenX = nScreenX;
         gnTooltipHpBarValue = anGuidAndHpBar[1];
@@ -3568,12 +3568,12 @@ void __fastcall DrawDirectRectFrame(RECT * pRect) {
 
 // 1.14d mac: 000f7403
 void __stdcall DrawStoredTooltip() {
-    const int32_t nTextLength = D2Lang::Unicode::UNISYS::strlen(UNICODE_007a2c80);
+    const int32_t nTextLength = D2Lang::Unicode::UNISYS::strlen(gwszStoredTooltipText);
     if (!nTextLength) {
       return;
     }
 
-    const int nWidth = D2Win::Src::D2WinFont::DrawText0(UNICODE_007a2c80) + 8;
+    const int nWidth = D2Win::Src::D2WinFont::DrawText0(gwszStoredTooltipText) + 8;
     const int nMinY = D2Win::Src::D2WinFont::GetCurrentFontHeight() + 7;
     int nDrawX = gnTooltipScreenX - (nWidth >> 1);
     int nDrawY = gnTooltipScreenY + 2;
@@ -3592,8 +3592,8 @@ void __stdcall DrawStoredTooltip() {
       nDrawY = nMaxY;
     }
 
-    D2Win::Src::D2WinFont::D2WinFontDrawText(UNICODE_007a2c80, nDrawX, nDrawY - 2, 0, 1);
-    memset(UNICODE_007a2c80, 0, 0xa0);
+    D2Win::Src::D2WinFont::D2WinFontDrawText(gwszStoredTooltipText, nDrawX, nDrawY - 2, 0, 1);
+    memset(gwszStoredTooltipText, 0, 0xa0);
 }
 
 void __stdcall DrawDeathMessage() {
@@ -4931,7 +4931,7 @@ void __fastcall DrawUnitUnderMouse(D2UnitStrc * pUnit) {
           uint16_t wszPortalOwner[0x80];
           Fog::File::CONTAINER_InitializeBuffer(wszPortalOwner, 2, 0x80, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
           D2Lang::Unicode::UNISYS::strcpy(wszText, GetLevelNameByLevelId((eD2LevelId)pUnit->pUnitData.pUnitDataObject->nShrineId));
-          if (eD2GSGameType_007a0610 != GAMETYPE_SINGLEPLAYER && eD2GSGameType_007a0610 != GAMETYPE_SINGLEPLAYER_UNCAPPED) {
+          if (geGameType != GAMETYPE_SINGLEPLAYER && geGameType != GAMETYPE_SINGLEPLAYER_UNCAPPED) {
             char szOwner[0x80];
             char* pszOwnerName = GAME::Roster::GetPortalOwnerName(UnitGetId(pUnit));
             if (pszOwnerName) {
@@ -6438,7 +6438,7 @@ void StaticInitUnknown1() {
     int nCount;
     uint16_t* pwszBuf;
     for (nCount = 0; nCount < 0x50; nCount++) {
-      UNICODE_007a2c80[nCount] = L'\0';
+      gwszStoredTooltipText[nCount] = L'\0';
     }
 }
 

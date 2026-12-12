@@ -106,11 +106,11 @@ extern D2DataTableTxtStrc * sgptDataTable;
 
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Common)
 namespace D2Common {
-extern char s___AV__TSExplicitList_UStringEntr_0074366c[56];
+extern char gszTypeNameExplicitListStringEntryNode[56];
 extern int gpsPresetObjectTable[750];
 } // namespace D2Common
 namespace D2Common::Chat::Ignorelist {
-extern char s___AV__TSExplicitList_UMappingEnt_007436ac[56];
+extern char gszTypeNameExplicitListMappingEntryNode[56];
 } // namespace D2Common::Chat::Ignorelist
 namespace D2Common::Chat::Ignorelist::ChatIgnoreList {
 // const ChatIgnoreList::vftable
@@ -121,10 +121,10 @@ namespace D2Common::Chat::Ignorelist::IgnoreList {
 extern void * vftable[12];
 } // namespace D2Common::Chat::Ignorelist::IgnoreList
 namespace D2Common::Chat::Ignorelist::MappingEntryNode {
-extern char s___AUMappingEntryNode___0074362c[24];
+extern char gszTypeNameMappingEntryNode[24];
 } // namespace D2Common::Chat::Ignorelist::MappingEntryNode
 namespace D2Common::Chat::Ignorelist::StringEntryNode {
-extern char s___AUStringEntryNode___0074364c[24];
+extern char gszTypeNameStringEntryNode[24];
 } // namespace D2Common::Chat::Ignorelist::StringEntryNode
 namespace D2Common::DATATBLS::BeltsTbls {
 extern D2BeltsTxt * pTxtBelts;
@@ -185,34 +185,34 @@ namespace D2Common::Logging {
 // lpCriticalSection parameter of EnterCriticalSection
 // lpCriticalSection parameter of DeleteCriticalSection
 // lpCriticalSection parameter of InitializeCriticalSection
-extern _RTL_CRITICAL_SECTION lpCriticalSection_0096ca30;
+extern _RTL_CRITICAL_SECTION gLoggingCritSect;
 extern FILE * pLOGFILE;
 extern BOOL bLOGFILE_ENABLED;
 } // namespace D2Common::Logging
 namespace D2Common::Merc {
-extern D2MonSeqMonsterTbls D2MonSeqMonsterTbls_ARRAY_007468a0[14];
+extern D2MonSeqMonsterTbls gaPlayerSeqTblsJab[14];
 extern D2MonSeqMonsterTbls D2MonSeqMonsterTbls_ARRAY_00746978[14];
 extern D2MonSeqMonsterTbls D2MonSeqMonsterTbls_ARRAY_00746a80[14];
-extern D2MonSeqMonsterTbls D2MonSeqMonsterTbls_ARRAY_00746b88[14];
+extern D2MonSeqMonsterTbls gaPlayerSeqTblsCharge[14];
 extern D2MonSeqMonsterTbls D2MonSeqMonsterTbls_ARRAY_00746c58[14];
 extern D2MonSeqMonsterTbls gaMonSeqMonsterTblData[14];
 extern D2MonSeqMonsterTbls gaMonSeqMonsterTblsExtra[14];
-extern D2MonSeqMonsterTbls D2MonSeqMonsterTbls_ARRAY_00747088[14];
-extern D2MonSeqMonsterTbls D2MonSeqMonsterTbls_ARRAY_007471f0[14];
-extern D2MonSeqMonsterTbls D2MonSeqMonsterTbls_ARRAY_007472c8[14];
-extern D2MonSeqMonsterTbls D2MonSeqMonsterTbls_ARRAY_007473d8[14];
-extern D2MonSeqMonsterTbls D2MonSeqMonsterTbls_ARRAY_007474f8[14];
+extern D2MonSeqMonsterTbls gaPlayerSeqTblsImpale[14];
+extern D2MonSeqMonsterTbls gaPlayerSeqTblsFend[14];
+extern D2MonSeqMonsterTbls gaPlayerSeqTblsWhirlwind[14];
+extern D2MonSeqMonsterTbls gaPlayerSeqTblsDoubleSwing[14];
+extern D2MonSeqMonsterTbls gaPlayerSeqTblsLightning[14];
 extern D2MonSeqMonsterTbls gaMonSeqMonsterTbls[14];
-extern D2MonSeqMonsterTbls D2MonSeqMonsterTbls_ARRAY_00747918[14];
-extern D2MonSeqMonsterTbls D2MonSeqMonsterTbls_ARRAY_00747a08[14];
+extern D2MonSeqMonsterTbls gaPlayerSeqTblsLeapAttack[14];
+extern D2MonSeqMonsterTbls gaPlayerSeqTblsDoubleThrow[14];
 extern D2MonSeqMonsterTbls D2MonSeqMonsterTbls_ARRAY_00747b58[14];
 extern D2MonSeqMonsterTbls D2MonSeqMonsterTbls_ARRAY_00747c78[14];
-extern D2MonSeqMonsterTbls D2MonSeqMonsterTbls_ARRAY_00747d98[14];
-extern D2MonSeqMonsterTbls D2MonSeqMonsterTbls_ARRAY_00747ea0[14];
+extern D2MonSeqMonsterTbls gaPlayerSeqTblsDragonTalon[14];
+extern D2MonSeqMonsterTbls gaPlayerSeqTblsArcticBlast[14];
 extern D2MonSeqMonsterTbls D2MonSeqMonsterTbls_ARRAY_00747fb0[14];
-extern D2MonSeqMonsterTbls D2MonSeqMonsterTbls_ARRAY_007480e8[14];
-extern D2MonSeqMonsterTbls D2MonSeqMonsterTbls_ARRAY_007481f0[14];
-extern D2MonSeqMonsterTbls D2MonSeqMonsterTbls_ARRAY_00748310[14];
+extern D2MonSeqMonsterTbls gaPlayerSeqTblsDragonFlight[14];
+extern D2MonSeqMonsterTbls gaPlayerSeqTblsShapeshift[14];
+extern D2MonSeqMonsterTbls gaPlayerSeqTblsBladeFury[14];
 } // namespace D2Common::Merc
 namespace D2Common::Txt::Cube {
 extern int nTxtCubeMainSize;

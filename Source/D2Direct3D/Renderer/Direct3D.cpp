@@ -1550,14 +1550,14 @@ static int __stdcall BootDirect3d(HINSTANCE hInstance) {
       wndclass.hIcon = 0;
       wndclass.hbrBackground = (HBRUSH)GetStockObject(NULL_BRUSH);
       wndclass.lpszMenuName = 0;
-      wndclass.lpszClassName = s_Enumeration_Class_0074c044;
+      wndclass.lpszClassName = gszD3DEnumWindowClass;
       if (!RegisterClassA(&wndclass)) {
         D2Hell::FaultShowFormattedErrorWithArgs(GetLastError());
         return 0;
       }
 
       SetLastError(0);
-      ghD3DEnumWindowHandle = CreateWindowExA(WS_EX_APPWINDOW, s_Enumeration_Class_0074c044, s_Direct3D_Enumeration_0074c058, WS_POPUP | WS_MINIMIZE, 0, 0, 640, 480, 0, 0, hInstance, 0);
+      ghD3DEnumWindowHandle = CreateWindowExA(WS_EX_APPWINDOW, gszD3DEnumWindowClass, gszD3DEnumWindowTitle, WS_POPUP | WS_MINIMIZE, 0, 0, 640, 480, 0, 0, hInstance, 0);
       if (!ghD3DEnumWindowHandle) {
         Fog::Src::LogManager::LogFileWriteStringToFile("***** Failed to create window for D3D enumeration= %d", GetLastError());
         return 0;
@@ -1585,7 +1585,7 @@ static int __stdcall BootDirect3d(HINSTANCE hInstance) {
     } catch (...) {
     }
 
-    UnregisterClassA(s_Enumeration_Class_0074c044, hInstance);
+    UnregisterClassA(gszD3DEnumWindowClass, hInstance);
     if (gdwD3DDeviceFlags[2].nBytesPerPixel == 2) {
       SaveDeviceConfigToRegistry(1, 2);
       return 2;

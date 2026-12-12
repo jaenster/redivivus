@@ -129,7 +129,7 @@ int32_t __fastcall MessageGameLoop(::fpGameLoopFunction nfpGameLoopFunction) {
             return nCallbackResult;
           }
         }
-        if (!gnLastMouseButtonEventType && eD2GSGameType_007a0610 != GAMETYPE_OBNET_HOST && eD2GSGameType_007a0610 != GAMETYPE_LAN_HOST) {
+        if (!gnLastMouseButtonEventType && geGameType != GAMETYPE_OBNET_HOST && geGameType != GAMETYPE_LAN_HOST) {
           /* DWORD dwMilliseconds for Sleep */ Sleep(10);
         }
       }

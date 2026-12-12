@@ -30,7 +30,7 @@ typedef BOOL (__stdcall *pfnSErrDisplayCallback)(uint32_t dwErrorCode, char * sz
 static SErrAppFatalContextStrc gpSSystemThreadContextCallback = {}; D2_STATIC_GUARD(gpSSystemThreadContextCallback, "gpSSystemThreadContextCallback");
 // Users of the SErr critical section; -1 while it is not initialised. SErrDestroy deletes it and resets this.
 static int gnSErrCriticalSectionInitGuard = -1; D2_STATIC_GUARD(gnSErrCriticalSectionInitGuard, "gnSErrCriticalSectionInitGuard");
-static _RTL_CRITICAL_SECTION lpCriticalSection_007790cc = {}; D2_STATIC_GUARD(lpCriticalSection_007790cc, "lpCriticalSection_007790cc");
+static _RTL_CRITICAL_SECTION gSErrCritSect = {}; D2_STATIC_GUARD(gSErrCritSect, "gSErrCritSect");
 BOOL gbSSystemErrorDialogActive = 0; D2_GLOBAL_GUARD(gbSSystemErrorDialogActive, "gbSSystemErrorDialogActive");
 static D2SErrMessageSourceStrc * gpErrorModuleList = 0; D2_STATIC_GUARD(gpErrorModuleList, "gpErrorModuleList");
 static uint32_t gbFormatErrorModulesInitialized = 0; D2_STATIC_GUARD(gbFormatErrorModulesInitialized, "gbFormatErrorModulesInitialized");
@@ -139,12 +139,12 @@ static LPSTR * GetString(int32_t nErrorIndex) {
 void __stdcall InternalEnterCriticalSection() {
     LONG nRefCount = InterlockedIncrement((LONG*)&gnSErrCriticalSectionInitGuard);
     if (!nRefCount) {
-      /* LPCRITICAL_SECTION lpCriticalSection for InitializeCriticalSection */ InitializeCriticalSection(&lpCriticalSection_007790cc);
+      /* LPCRITICAL_SECTION lpCriticalSection for InitializeCriticalSection */ InitializeCriticalSection(&gSErrCritSect);
     } else {
       /* LONG * lpAddend for InterlockedDecrement */ InterlockedDecrement((LONG*)&gnSErrCriticalSectionInitGuard);
     }
 
-    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_007790cc);
+    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gSErrCritSect);
 }
 
 // Leaves the SErr critical section.
@@ -152,7 +152,7 @@ void __stdcall InternalEnterCriticalSection() {
 // @module Internal to SErr.cpp. Same 7 callers as SERR_EnterCriticalSection 0041c1a0.
 // @blizzard InternalLeaveCriticalSection (SERR.CPP)
 void __stdcall InternalLeaveCriticalSection() {
-    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_007790cc);
+    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gSErrCritSect);
 }
 
 // Takes 3 arguments and calls SStrLen, strpbrk, SStrCopy, SStrPack. Used by SErrDisplayError 0041caf0 while building the stack-trace text.
@@ -614,7 +614,7 @@ BOOL __stdcall SErrDestroy() {
     }
 
     if (gnSErrCriticalSectionInitGuard != -1) {
-      DeleteCriticalSection(&lpCriticalSection_007790cc);
+      DeleteCriticalSection(&gSErrCritSect);
       gnSErrCriticalSectionInitGuard = -1;
     }
 

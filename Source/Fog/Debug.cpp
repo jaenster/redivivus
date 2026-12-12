@@ -275,7 +275,7 @@ typedef DWORD (__stdcall *pfnUnDecorateSymbolName)(char * DecoratedName, char * 
 #endif
 
 // The crash handler, stack walker and dump writer are Windows machinery (SEH, dbghelp, ToolHelp, the PE image): the 1.14d Mac binary has none of it, its crash handler is a Mach exception server. That code is under `#if defined(_WIN32)`.
-static _RTL_CRITICAL_SECTION lpCriticalSection_0075cfbc = {}; D2_STATIC_GUARD(lpCriticalSection_0075cfbc, "lpCriticalSection_0075cfbc");
+static _RTL_CRITICAL_SECTION gStackCrawlDbgHelpCritSect = {}; D2_STATIC_GUARD(gStackCrawlDbgHelpCritSect, "gStackCrawlDbgHelpCritSect");
 static uint32_t gnDbgSymInitRefcount = 0; D2_STATIC_GUARD(gnDbgSymInitRefcount, "gnDbgSymInitRefcount");
 namespace Fog::Debug {
 HMODULE pDbgHelpOrImageHlp = 0; D2_GLOBAL_GUARD(pDbgHelpOrImageHlp, "Fog::Debug::pDbgHelpOrImageHlp");
@@ -304,7 +304,7 @@ int __stdcall UnloadStackCrawlDbgHelp() {
       pDbgHelpOrImageHlp = (HMODULE)0x0;
     }
 
-    /* LPCRITICAL_SECTION lpCriticalSection for DeleteCriticalSection */ DeleteCriticalSection(&lpCriticalSection_0075cfbc);
+    /* LPCRITICAL_SECTION lpCriticalSection for DeleteCriticalSection */ DeleteCriticalSection(&gStackCrawlDbgHelpCritSect);
     return 1;
 }
 
@@ -821,7 +821,7 @@ int __stdcall s_DoSymInitialize() {
     D2FogModuleNodeStrc* pModuleNode;
     D2FogModuleNodeStrc* pNextModule;
     int bResult = 0;
-    EnterCriticalSection(&lpCriticalSection_0075cfbc);
+    EnterCriticalSection(&gStackCrawlDbgHelpCritSect);
     if (bBetterStackCrawls) {
       bResult = 1;
       if (static_cast<int32_t>(gnDbgSymInitRefcount++) <= 0) {
@@ -855,7 +855,7 @@ int __stdcall s_DoSymInitialize() {
     }
 
   done:
-    LeaveCriticalSection(&lpCriticalSection_0075cfbc);
+    LeaveCriticalSection(&gStackCrawlDbgHelpCritSect);
     return bResult;
 }
 #endif
@@ -866,7 +866,7 @@ int __fastcall FreeSymbolsWithRefcount(int32_t bForceCleanup) {
       return 0;
     }
 
-    EnterCriticalSection(&lpCriticalSection_0075cfbc);
+    EnterCriticalSection(&gStackCrawlDbgHelpCritSect);
     do {
       if (!gnDbgSymInitRefcount) {
         break;
@@ -883,7 +883,7 @@ int __fastcall FreeSymbolsWithRefcount(int32_t bForceCleanup) {
       }
     } while (gnDbgSymInitRefcount);
 
-    LeaveCriticalSection(&lpCriticalSection_0075cfbc);
+    LeaveCriticalSection(&gStackCrawlDbgHelpCritSect);
     return bResult;
 }
 
@@ -1281,7 +1281,7 @@ BOOL __stdcall LoadStackCrawlDbgHelp() {
       return 1;
     }
 
-    /* LPCRITICAL_SECTION lpCriticalSection for InitializeCriticalSection */ InitializeCriticalSection(&lpCriticalSection_0075cfbc);
+    /* LPCRITICAL_SECTION lpCriticalSection for InitializeCriticalSection */ InitializeCriticalSection(&gStackCrawlDbgHelpCritSect);
     _set_se_translator((void*)ExceptionHandler);
     /* LPCSTR lpLibFileName for LoadLibraryA */ pDbgHelpOrImageHlp = LoadLibraryA(".\\dbghelp.dll");
     if (!pDbgHelpOrImageHlp) {

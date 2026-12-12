@@ -23,7 +23,7 @@ extern eD2GSConnectionType nD2GSConnectionType;
 namespace D2Net::SRC::Client {
 extern SOCKET CLIENT_SocketToServer;
 // lpThreadId parameter of CreateThread
-extern LPDWORD lpThreadId_00882b30;
+extern LPDWORD gdwNetThreadId;
 extern int gbClientConnected;
 } // namespace D2Net::SRC::Client
 #endif // D2_MODULE_D2Net

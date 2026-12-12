@@ -8,7 +8,7 @@
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
 
-static char s___AUTALLOCREC___00711480[16] = {
+static char gszTypeNameTALLOCREC[16] = {
     '.',
     '?',
     'A',
@@ -25,7 +25,7 @@ static char s___AUTALLOCREC___00711480[16] = {
     '@',
     '@',
     '\x00'
-}; D2_STATIC_GUARD(s___AUTALLOCREC___00711480, "s___AUTALLOCREC___00711480");
+}; D2_STATIC_GUARD(gszTypeNameTALLOCREC, "gszTypeNameTALLOCREC");
 
 namespace D2Client::Archive {
 
@@ -248,7 +248,7 @@ void __fastcall LinkedListUnlinkSelf3(StormLinkStrc * pNode) {
 }
 
 StormLinkStrc * __thiscall AllocNode(StormLinkedListStrc * pList, int32_t nLinkMode, int32_t nSize, uint32_t dwAllocFlags) {
-    StormLinkStrc* pNodeNew = (StormLinkStrc*)Storm::Source::SMem::SMemAlloc(nSize + sizeof(TALLOCREC), s___AUTALLOCREC___00711480, -2, dwAllocFlags | 8);
+    StormLinkStrc* pNodeNew = (StormLinkStrc*)Storm::Source::SMem::SMemAlloc(nSize + sizeof(TALLOCREC), gszTypeNameTALLOCREC, -2, dwAllocFlags | 8);
     StormLinkStrc* pNode;
     if (pNodeNew) {
       pNodeNew->pPrevLink = 0;
@@ -294,7 +294,7 @@ uintptr_t __thiscall RemoveNode(StormLinkedListStrc * pThis, StormLinkStrc * pNo
       pNode->pNext = 0;
     }
 
-    Storm::Source::SMem::SMemFree(pNode, s___AUTALLOCREC___00711480, -2, 0);
+    Storm::Source::SMem::SMemFree(pNode, gszTypeNameTALLOCREC, -2, 0);
     return nValue;
 }
 
@@ -342,7 +342,7 @@ void WriteMemoryCheckReport() {
     HSHEAP nHeapId = 0;
     sHeapDetails.dwSize = sizeof(sHeapDetails);
     while (Storm::Source::SMem::SMemFindNextHeap(nHeapId, &nHeapId, &sHeapDetails)) {
-      TALLOCREC* pNewRec = (TALLOCREC*)Storm::Source::SMem::SMemAlloc(sizeof(TALLOCREC), s___AUTALLOCREC___00711480, -2, 8);
+      TALLOCREC* pNewRec = (TALLOCREC*)Storm::Source::SMem::SMemAlloc(sizeof(TALLOCREC), gszTypeNameTALLOCREC, -2, 8);
       if (pNewRec) {
         pNewRec->m_link.m_prevlink = 0;
         pNewRec->m_link.m_next = 0;

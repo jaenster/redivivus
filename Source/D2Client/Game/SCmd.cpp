@@ -1482,14 +1482,14 @@ void __fastcall SCmdUnloadComplete(char * pBytes) {
 
 // 1.14d mac: 000778b3
 void __fastcall SCmdEndGame(char * pBytes) {
-    if (eD2GSGameType_007a0610 == GAMETYPE_OBNET_JOIN || eD2GSGameType_007a0610 == GAMETYPE_LAN_JOIN) {
+    if (geGameType == GAMETYPE_OBNET_JOIN || geGameType == GAMETYPE_LAN_JOIN) {
       BOOL bExitFlag;
       bExitFlag = Game::GetExitFlag2();
       if (!bExitFlag) {
         Game::ConnectionRefused(8);
       }
     }
-    if ((eD2GSGameType_007a0610 == GAMETYPE_BNET_BETA || eD2GSGameType_007a0610 == GAMETYPE_BNET) && Game::ServerLoadingComplete) {
+    if ((geGameType == GAMETYPE_BNET_BETA || geGameType == GAMETYPE_BNET) && Game::ServerLoadingComplete) {
       Game::ConnectionRefused(7);
     }
 
@@ -3538,7 +3538,7 @@ void __fastcall sSCmd_NewMonsterEx(char * pPacketData) {
 
 // 1.14d mac: 0007aacc
 void __fastcall SCmdWardenData(D2SCmdWardenDataStrc * pBytes) {
-    if (eD2GSGameType_007a0610 != GAMETYPE_BNET_BETA && eD2GSGameType_007a0610 != GAMETYPE_BNET) {
+    if (geGameType != GAMETYPE_BNET_BETA && geGameType != GAMETYPE_BNET) {
       return;
     }
 

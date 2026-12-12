@@ -485,9 +485,9 @@ uint32_t __stdcall SFileCalcFileCrc(LPCSTR szFileName);
 // @wasnamed SFILE_SetFileOpenCallback
 // @basis behaviour-confirmed. Stores a (procedure, user-parameter) pair into fpSFileOpenCallback / gpSFileOpenCallbackParam. That pair is invoked from exactly one site, at the tail of SFILE_OpenFileEx and only when the open succeeded - i.e. it is a notification fired after a file is loaded. SFileRegisterLoadNotifyProc is the only registration entry point in the SFile API and the only one taking a proc plus an opaque parameter.
 void __stdcall SFileRegisterLoadNotifyProc(pfnSFileOpenCallback pfnCallback, void * pUserParam);
-// Sets archive priority by modifying the refcount at offset 0x258. Validates archive handle, then increments refcount if param2==0, decrements if param2!=0. Thread-safe via lpCriticalSection_00779068. Returns 1 on success, 0 on invalid handle.
+// Sets archive priority by modifying the refcount at offset 0x258. Validates archive handle, then increments refcount if param2==0, decrements if param2!=0. Thread-safe via gSFileCritSect. Returns 1 on success, 0 on invalid handle.
 int __stdcall SetArchivePriority(struct D2ArchiveStrc * pArchive, int32_t bDecrement);
-// Retrieves archive type and priority flag. Validates archive handle, then reads type from offset 0x118 into *param2 and priority flag (archive[0x110] == 3) into *param3. Thread-safe via lpCriticalSection_00779068. Returns 1 on success, 0 on invalid handle.
+// Retrieves archive type and priority flag. Validates archive handle, then reads type from offset 0x118 into *param2 and priority flag (archive[0x110] == 3) into *param3. Thread-safe via gSFileCritSect. Returns 1 on success, 0 on invalid handle.
 // @blizzard SFileGetArchiveInfo (SFILE.CPP)
 int __stdcall SFileGetArchiveInfo(struct D2ArchiveStrc * pArchive, int * pnArchiveType, uint32_t * pnIsPriority);
 // @oracle PPC Mac Storm 1.10b export table: SFileGetArchiveName

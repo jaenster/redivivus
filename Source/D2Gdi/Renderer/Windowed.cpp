@@ -39,7 +39,7 @@ static_assert(sizeof(void*) != 4 || sizeof(::D2RendererCoreStrc) == 0x18, "D2_NE
 #endif
 
 
-RGBQUAD prgbq_00989c40[256] = {}; D2_GLOBAL_GUARD(prgbq_00989c40, "prgbq_00989c40");
+RGBQUAD gaWindowedPalette[256] = {}; D2_GLOBAL_GUARD(gaWindowedPalette, "gaWindowedPalette");
 static BYTE * gpGlidePaletteTableData[72] = {}; D2_STATIC_GUARD(gpGlidePaletteTableData, "gpGlidePaletteTableData");
 HPALETTE RENDERER_WINDOWED_hPalette = 0; D2_GLOBAL_GUARD(RENDERER_WINDOWED_hPalette, "RENDERER_WINDOWED_hPalette");
 static HBITMAP RENDERER_WINDOWED_hDIBitmap = 0; D2_STATIC_GUARD(RENDERER_WINDOWED_hDIBitmap, "RENDERER_WINDOWED_hDIBitmap");
@@ -208,7 +208,7 @@ BOOL __fastcall EndScene2() {
     HDC hdc = GetDC(gnGlideWindowHandle);
     HDC hdc_00 = CreateCompatibleDC(hdc);
     /* HGDIOBJ h for SelectObject */ /* HDC hdc for SelectObject */ SelectObject(hdc_00, RENDERER_WINDOWED_hDIBitmap);
-    /* RGBQUAD * prgbq for SetDIBColorTable */ /* UINT cEntries for SetDIBColorTable */ /* UINT iStart for SetDIBColorTable */ /* HDC hdc for SetDIBColorTable */ SetDIBColorTable(hdc_00, 0, 0x100, prgbq_00989c40);
+    /* RGBQUAD * prgbq for SetDIBColorTable */ /* UINT cEntries for SetDIBColorTable */ /* UINT iStart for SetDIBColorTable */ /* HDC hdc for SetDIBColorTable */ SetDIBColorTable(hdc_00, 0, 0x100, gaWindowedPalette);
     /* BOOL bForceBkgd for SelectPalette */ /* HPALETTE hPal for SelectPalette */ /* HDC hdc for SelectPalette */ SelectPalette(hdc, RENDERER_WINDOWED_hPalette, 0);
     /* HDC hdc for RealizePalette */ RealizePalette(hdc);
     tagRECT* lpRect = &sClientRect;
@@ -226,7 +226,7 @@ BOOL __fastcall GetBackBuffer(BYTE * pBuffer) {
       uint8_t* pSrc = pSrcRow;
       BYTE* pDst = pBuffer;
       for (int nCol = 0; nCol < RENDERER_nWindowWidth; nCol++) {
-        RGBQUAD* pColor = &prgbq_00989c40[*pSrc++];
+        RGBQUAD* pColor = &gaWindowedPalette[*pSrc++];
         *pDst++ = pColor->rgbRed;
         *pDst++ = pColor->rgbGreen;
         *pDst++ = pColor->rgbBlue;
@@ -248,14 +248,14 @@ int __fastcall GetScreenSize(int * pWidth, int * pHeight) {
 
 void __fastcall SetPalette(LPPALETTEENTRY pPalette) {
     LPPALETTEENTRY pSource = pPalette;
-    RGBQUAD *pDestination = prgbq_00989c40;
+    RGBQUAD *pDestination = gaWindowedPalette;
     do {
       pDestination->rgbRed = pSource->peRed;
       pDestination->rgbGreen = pSource->peGreen;
       pDestination->rgbBlue = pSource->peBlue;
       ++pSource;
       ++pDestination;
-    } while ((intptr_t)pDestination < (intptr_t)(prgbq_00989c40 + 256));
+    } while ((intptr_t)pDestination < (intptr_t)(gaWindowedPalette + 256));
 
     /* PALETTEENTRY * pPalEntries for SetPaletteEntries */ /* UINT cEntries for SetPaletteEntries */ /* UINT iStart for SetPaletteEntries */ /* HPALETTE hpal for SetPaletteEntries */ SetPaletteEntries(RENDERER_WINDOWED_hPalette, 0, 0x100, pPalette);
     memcpy(gaDirectDrawDitherPaletteRemap, pPalette, sizeof(gaDirectDrawDitherPaletteRemap));
@@ -326,15 +326,15 @@ static inline int RENDERER_WINDOWED_AbsDelta(int nValue, int nTarget) {
     return nDelta < 0 ? -nDelta : nDelta;
 }
 
-// Palette quantization via brute-force nearest-neighbor search. Iterates all 256 palette entries (prgbq_00989c40), calculates Manhattan distance (|R1-R2| + |G1-G2| + |B1-B2|) in RGB space, returns index of closest match. Classic indexed color dithering support for 8-bit framebuffer.
+// Palette quantization via brute-force nearest-neighbor search. Iterates all 256 palette entries (gaWindowedPalette), calculates Manhattan distance (|R1-R2| + |G1-G2| + |B1-B2|) in RGB space, returns index of closest match. Classic indexed color dithering support for 8-bit framebuffer.
 uint8_t __fastcall FindNearestPaletteIndex(int nRed, int nBlue, int nGreen) {
     uint8_t nBestIdx = 0;
     int nBestDist = 10000;
     int nPaletteIdx = 1;
     do {
-      int nRedDelta = RENDERER_WINDOWED_AbsDelta(prgbq_00989c40[nPaletteIdx].rgbRed, nRed);
-      int nGreenDelta = RENDERER_WINDOWED_AbsDelta(prgbq_00989c40[nPaletteIdx].rgbGreen, nGreen);
-      int nBlueDelta = RENDERER_WINDOWED_AbsDelta(prgbq_00989c40[nPaletteIdx].rgbBlue, nBlue);
+      int nRedDelta = RENDERER_WINDOWED_AbsDelta(gaWindowedPalette[nPaletteIdx].rgbRed, nRed);
+      int nGreenDelta = RENDERER_WINDOWED_AbsDelta(gaWindowedPalette[nPaletteIdx].rgbGreen, nGreen);
+      int nBlueDelta = RENDERER_WINDOWED_AbsDelta(gaWindowedPalette[nPaletteIdx].rgbBlue, nBlue);
 
       int nDist = nBlueDelta + nGreenDelta + nRedDelta;
       if (nDist < nBestDist) {
@@ -365,7 +365,7 @@ void __fastcall GetPalette(HPALETTE * phPalette, RGBQUAD * * ppRgbQuad) {
       }
 
       *phPalette = RENDERER_WINDOWED_hPalette;
-      *ppRgbQuad = prgbq_00989c40;
+      *ppRgbQuad = gaWindowedPalette;
       return;
     }
 }

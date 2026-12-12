@@ -2476,7 +2476,7 @@ void __stdcall AddCelFrameToCache(uint32_t nCelListKey, uint32_t * pSrcPixels, u
         bCriticalLocked = 0;
       }
 
-      pNewFrame = (::TCELENTRY*)Storm::Source::SMem::SMemAlloc(sizeof(::TCELENTRY), s___AUTCELENTRY___00741f14, -2, 8);
+      pNewFrame = (::TCELENTRY*)Storm::Source::SMem::SMemAlloc(sizeof(::TCELENTRY), gszTypeNameTCELENTRY, -2, 8);
       if (pNewFrame) {
         pNewFrame->m_link.m_prevlink = 0;
         pNewFrame->m_link.m_next = 0;
@@ -2649,7 +2649,7 @@ void __stdcall GfxInitGlobalCriticalSection() {
       return;
     }
 
-    /* LPCRITICAL_SECTION lpCriticalSection for InitializeCriticalSection */ InitializeCriticalSection(&lpCriticalSection_008f03cc);
+    /* LPCRITICAL_SECTION lpCriticalSection for InitializeCriticalSection */ InitializeCriticalSection(&gCelDecompressCritSect);
 }
 
 void __stdcall GfxFreeGlobalCriticalSection() {
@@ -2658,7 +2658,7 @@ void __stdcall GfxFreeGlobalCriticalSection() {
       return;
     }
 
-    /* LPCRITICAL_SECTION lpCriticalSection for DeleteCriticalSection */ DeleteCriticalSection(&lpCriticalSection_008f03cc);
+    /* LPCRITICAL_SECTION lpCriticalSection for DeleteCriticalSection */ DeleteCriticalSection(&gCelDecompressCritSect);
 }
 
 void __fastcall ApplyColorKeyToAllPixels(void * pFrameData, pfnTilecmpPixelCallback pfnPixelCallback, uint32_t dwColorKey) {

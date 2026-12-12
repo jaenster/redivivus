@@ -933,7 +933,7 @@ extern char gszCrashLogTempDir[1024];
 // lpCriticalSection parameter of InitializeCriticalSection
 // lpCriticalSection parameter of LeaveCriticalSection
 // lpCriticalSection parameter of EnterCriticalSection
-extern _RTL_CRITICAL_SECTION lpCriticalSection_0098a6f0;
+extern _RTL_CRITICAL_SECTION gDbgHelpCritSect;
 namespace Fog::BitBuffer {
 // Bit masks 1<<n for n=0..31 (0x1..0x80000000); 622 references, used with OR to set a bit and TEST/AND to test one (e.g. SetControlVisible 004f96f8); InitErrorManager checks every entry against 1<<n at startup (00408e58).
 extern uint32_t gadwBitMasks[32];

@@ -25,7 +25,7 @@ namespace Bnclient {
 // lpCriticalSection parameter of LeaveCriticalSection
 // lpCriticalSection parameter of EnterCriticalSection
 // lpCriticalSection parameter of DeleteCriticalSection
-extern _RTL_CRITICAL_SECTION lpCriticalSection_00882004;
+extern _RTL_CRITICAL_SECTION gBnMessQueueCritSect;
 extern uint32_t g_nBattleNetConnectionState;
 extern uint8_t g_IDEAKeySchedules[312];
 } // namespace Bnclient
@@ -40,7 +40,7 @@ extern char gbBnetFtpFileTransferActive[256];
 extern char gszBNetChatInputBuffer[260];
 // lpCriticalSection parameter of LeaveCriticalSection
 // lpCriticalSection parameter of EnterCriticalSection
-extern _RTL_CRITICAL_SECTION lpCriticalSection_00881f64;
+extern _RTL_CRITICAL_SECTION gBnDownloadCritSect;
 } // namespace Bnclient::BnDownload
 namespace Bnclient::Bnet {
 extern int gnBnetLogFileHandle;

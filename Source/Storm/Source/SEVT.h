@@ -172,7 +172,7 @@ int * __thiscall LinkedListUnlinkAndFree(struct StormLinkStrc * pNode, uint8_t b
 // Requests that the handler chain currently being dispatched for a given pData be abandoned. Under SEvt's critical section it allocates a 0xc-byte node tagged __AUBREAKCMD__, links it into the break-command list and stores the caller's pData at node[2].
 // @oracle SEvtBreakHandlerChain
 // @oracle-source PEF traceback-table function name .SEvtBreakHandlerChain @10018360 in Mac PPC 1.10b Storm. Internal (not in the 337-name export table), but a first-party compiler-emitted symbol.
-// @rename-basis Behaviour, and the two halves are in this binary. This is the only producer of the break-command queue that SEvtDispatch 00426f90 consumes: SEvtDispatch scans that same list for an entry whose node[2] equals its own pData argument and, on a hit, unlinks it and stops walking the handler chain. Both sides take the same lock, lpCriticalSection_0077930c, which is SEvt's - not the input or window system's.
+// @rename-basis Behaviour, and the two halves are in this binary. This is the only producer of the break-command queue that SEvtDispatch 00426f90 consumes: SEvtDispatch scans that same list for an entry whose node[2] equals its own pData argument and, on a hit, unlinks it and stops walking the handler chain. Both sides take the same lock, gSevtCritSect, which is SEvt's - not the input or window system's.
 // @former-name INPUT_AllocAndEnqueueCommand (invented, and in the wrong module - it has nothing to do with input)
 // @namespace-fix moved Global -> Storm::Source::SEVT
 // @todo the list head it writes is still labelled gnUnnamedMessageBoxType; it is the SEvt break-command list head at 007088e8.

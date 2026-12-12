@@ -347,7 +347,7 @@ BOOL __fastcall LoadPaletteFromPCX(LPCSTR szFilePath) {
 
 BOOL __stdcall InitPalette(LPCSTR szPaletteFile, int nStartIndex, int nEndIndex) {
     // Static local variables (originally global data)
-    static uint8_t lpBuffer_008e8d28[768] = {}; D2_STATIC_GUARD(lpBuffer_008e8d28, "D2CMP::Draw::InitPalette::lpBuffer_008e8d28");
+    static uint8_t aPaletteFileRgb[768] = {}; D2_STATIC_GUARD(aPaletteFileRgb, "D2CMP::Draw::InitPalette::aPaletteFileRgb");
 
     uint8_t byPaletteValue;
     int nDelta;
@@ -393,13 +393,13 @@ BOOL __stdcall InitPalette(LPCSTR szPaletteFile, int nStartIndex, int nEndIndex)
         /* LPDWORD lpFileSizeHigh for GetFileSize */ /* HANDLE hFile for GetFileSize */ DVar1 = GetFileSize(hFile, (LPDWORD)&nStartIndex);
         if (DVar1 == 0x300) {
           /* LPOVERLAPPED lpOverlapped for ReadFile */ /* LPDWORD lpNumberOfBytesRead for ReadFile */ /* DWORD nNumberOfBytesToRead for ReadFile */ /* LPVOID lpBuffer for ReadFile */ /* HANDLE hFile for ReadFile */ szPaletteFile = (LPCSTR)0x0;
-          ReadFile(hFile, lpBuffer_008e8d28, 0x300, (LPDWORD)&szPaletteFile, (LPOVERLAPPED)0x0);
+          ReadFile(hFile, aPaletteFileRgb, 0x300, (LPDWORD)&szPaletteFile, (LPOVERLAPPED)0x0);
           if (szPaletteFile == (LPCSTR)0x300) {
             nPaletteIndex = 0;
             do {
-              gaGlobalPaletteRed[nPaletteIndex].b = lpBuffer_008e8d28[nPaletteIndex * 3];
-              gaGlobalPaletteRed[nPaletteIndex].g = lpBuffer_008e8d28[nPaletteIndex * 3 + 1];
-              gaGlobalPaletteRed[nPaletteIndex].r = lpBuffer_008e8d28[nPaletteIndex * 3 + 2];
+              gaGlobalPaletteRed[nPaletteIndex].b = aPaletteFileRgb[nPaletteIndex * 3];
+              gaGlobalPaletteRed[nPaletteIndex].g = aPaletteFileRgb[nPaletteIndex * 3 + 1];
+              gaGlobalPaletteRed[nPaletteIndex].r = aPaletteFileRgb[nPaletteIndex * 3 + 2];
               nPaletteIndex++;
             } while (nPaletteIndex < 0x100);
 

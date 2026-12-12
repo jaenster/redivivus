@@ -281,16 +281,16 @@ int32_t aIntensityTable_Mode1[120] = {
 namespace D2Client::GAME::Draw {
 
 // A wrapper whose only statement is a call to the floor worker with (global floor-state struct, view):
-// DrawFloorByViewAndFloor(pGameView, &D2DrawFloorStrc_007c8a28). In ViewDraw2 it is the call between the underfloor guard and the rain overlay.
+// DrawFloorByViewAndFloor(pGameView, &tFloorDraw). In ViewDraw2 it is the call between the underfloor guard and the rain overlay.
 // @wasnamed DRAW_WORLD_Floor
 // Floor draw pass entry point. Delegates to DrawFloorByViewAndFloor with the module-global
 // D2DrawFloorStrc scratch state.
 // 1.14d mac: 0005f4ae
 void __fastcall DFloorDraw(D2GameViewStrc * pGameView) {
     // Static local variables (originally global data)
-    static D2DrawFloorStrc D2DrawFloorStrc_007c8a28 = {}; D2_STATIC_GUARD(D2DrawFloorStrc_007c8a28, "D2Client::GAME::Draw::DFloorDraw::D2DrawFloorStrc_007c8a28");
+    static D2DrawFloorStrc tFloorDraw = {}; D2_STATIC_GUARD(tFloorDraw, "D2Client::GAME::Draw::DFloorDraw::tFloorDraw");
 
-    DrawFloorByViewAndFloor(&D2DrawFloorStrc_007c8a28, pGameView);
+    DrawFloorByViewAndFloor(&tFloorDraw, pGameView);
 }
 
 // Fetches the act's light RGB into

@@ -61,7 +61,7 @@ extern D2CrashDumpRequestStrc * pCrashDumpInfo;
 // lpCriticalSection parameter of InitializeCriticalSection
 // lpCriticalSection parameter of LeaveCriticalSection
 // lpCriticalSection parameter of EnterCriticalSection
-extern _RTL_CRITICAL_SECTION lpCriticalSection_0098a6f0;
+extern _RTL_CRITICAL_SECTION gDbgHelpCritSect;
 extern char szCustomSymbolSearchPath[32768];
 extern char gszCrashLogTempDir[1024];
 

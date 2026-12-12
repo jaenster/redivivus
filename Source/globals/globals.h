@@ -2043,9 +2043,9 @@ namespace D2Client::UNIT::CUnit {
 // Ghidra names for untyped data (the address is in the name)
 extern char s_207_82_87_133_0070f130[];
 extern char s_BLIZZARDKEY_006cef6c[];
-extern char s_DIABLO2SRV_007065dc[];
-extern char s_Direct3D_Enumeration_0074c058[];
-extern char s_Enumeration_Class_0074c044[];
+extern char gszServiceName[];
+extern char gszD3DEnumWindowTitle[];
+extern char gszD3DEnumWindowClass[];
 extern char s_Error_1__Diablo_II_is_unable_to_p_0072daa8[];
 extern char s_Error_1__Diablo_II_is_unable_to_p_0072daf0[];
 extern char s_PKWARE_Data_Compression_Library_f_0074be60[];

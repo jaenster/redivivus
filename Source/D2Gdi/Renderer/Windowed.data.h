@@ -17,5 +17,5 @@
 struct D2SmackerGlideBufferStrc;
 
 // prgbq parameter of SetDIBColorTable
-extern RGBQUAD prgbq_00989c40[256];
+extern RGBQUAD gaWindowedPalette[256];
 extern HPALETTE RENDERER_WINDOWED_hPalette;

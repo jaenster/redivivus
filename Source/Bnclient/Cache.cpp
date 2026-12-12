@@ -276,8 +276,8 @@ static D2BnCacheBlockEntryStrc * gpCacheBlockTable = 0; D2_STATIC_GUARD(gpCacheB
 uint32_t * g_pCacheCryptTable = 0; D2_GLOBAL_GUARD(g_pCacheCryptTable, "g_pCacheCryptTable");
 static uint8_t * gpCacheBufferPoolFirst = 0; D2_STATIC_GUARD(gpCacheBufferPoolFirst, "gpCacheBufferPoolFirst");
 static uint32_t gbCacheIsOpen = 0; D2_STATIC_GUARD(gbCacheIsOpen, "gbCacheIsOpen");
-static _RTL_CRITICAL_SECTION lpCriticalSection_00881894 = {}; D2_STATIC_GUARD(lpCriticalSection_00881894, "lpCriticalSection_00881894");
-FILETIME lpFileTime_008818ac = FILETIME(); D2_GLOBAL_GUARD(lpFileTime_008818ac, "lpFileTime_008818ac");
+static _RTL_CRITICAL_SECTION gBnCacheCritSect = {}; D2_STATIC_GUARD(gBnCacheCritSect, "gBnCacheCritSect");
+FILETIME gtCacheFileTime = FILETIME(); D2_GLOBAL_GUARD(gtCacheFileTime, "gtCacheFileTime");
 
 namespace Bnclient::Cache {
 
@@ -346,16 +346,16 @@ static LPFILETIME sGetFileTime(uint32_t nSecondsFromNow) {
       DWORD dwCurTick;
       dwCurTick = GetTickCount();
       if (dwCurTick == gdwCacheLastTickCount) {
-        return &lpFileTime_008818ac;
+        return &gtCacheFileTime;
       }
     }
 
     /* LPSYSTEMTIME lpSystemTime for GetSystemTime */ GetSystemTime(&sSystemTime);
-    /* LPFILETIME lpFileTime for SystemTimeToFileTime */ /* SYSTEMTIME * lpSystemTime for SystemTimeToFileTime */ SystemTimeToFileTime(&sSystemTime, &lpFileTime_008818ac);
-    *(uint64_t*)&lpFileTime_008818ac += (uint64_t)nSecondsFromNow * 10000000;
+    /* LPFILETIME lpFileTime for SystemTimeToFileTime */ /* SYSTEMTIME * lpSystemTime for SystemTimeToFileTime */ SystemTimeToFileTime(&sSystemTime, &gtCacheFileTime);
+    *(uint64_t*)&gtCacheFileTime += (uint64_t)nSecondsFromNow * 10000000;
     gnCacheLastFileTimeParam = nSecondsFromNow;
     gdwCacheLastTickCount = GetTickCount();
-    return &lpFileTime_008818ac;
+    return &gtCacheFileTime;
 }
 
 static uint32_t __stdcall Hash(int32_t nHashType, char * szText) {
@@ -531,7 +531,7 @@ void __stdcall CacheDeleteFile() {
 // @sourcefile .\CACHE.CPP
 // 1.14d mac: 00058b8f
 void __stdcall FreeAll() {
-    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_00881894);
+    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gBnCacheCritSect);
     gbCacheIsOpen = 0;
     if (gpCacheBlockTable) {
       Storm::Source::SMem::SMemFree(gpCacheBlockTable, ".\\CACHE.CPP", 0x155, 0);
@@ -554,7 +554,7 @@ void __stdcall FreeAll() {
       g_pCacheCryptTable = 0;
     }
 
-    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_00881894);
+    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gBnCacheCritSect);
 }
 
 // @sourcefile .\CACHE.CPP
@@ -579,7 +579,7 @@ int32_t __stdcall Open() {
     DWORD nHeaderRead;
     D2BnCacheFileHeaderStrc* pHeader;
 
-    EnterCriticalSection(&lpCriticalSection_00881894);
+    EnterCriticalSection(&gBnCacheCritSect);
     if (gbCacheIsOpen) {
       FreeAll();
     }
@@ -589,7 +589,7 @@ int32_t __stdcall Open() {
     ghCacheFileHandle = CreateFileA(szFilePath, 0xc0000000, 0, nullptr, 4, 0x80, nullptr);
     if (ghCacheFileHandle == INVALID_HANDLE_VALUE) {
       FreeAll();
-      LeaveCriticalSection(&lpCriticalSection_00881894);
+      LeaveCriticalSection(&gBnCacheCritSect);
       return 0;
     }
 
@@ -715,7 +715,7 @@ create:
       ghCacheFileHandle = CreateFileA(szFilePath, 0xc0000000, 0, nullptr, 4, 0x80, nullptr);
       if (ghCacheFileHandle == INVALID_HANDLE_VALUE) {
         FreeAll();
-        LeaveCriticalSection(&lpCriticalSection_00881894);
+        LeaveCriticalSection(&gBnCacheCritSect);
         return 0;
       }
 
@@ -738,7 +738,7 @@ loaded:
       gbCacheIsOpen = 1;
     }
 
-    LeaveCriticalSection(&lpCriticalSection_00881894);
+    LeaveCriticalSection(&gBnCacheCritSect);
     return 1;
 }
 
@@ -866,10 +866,10 @@ BOOL __fastcall ReadData(char * szKey, FILETIME * pFileTimeOut, uint32_t * * ppD
 
     int nRebuildReason = 0;
     int nCorruptReason = 0;
-    EnterCriticalSection(&lpCriticalSection_00881894);
+    EnterCriticalSection(&gBnCacheCritSect);
     uint32_t nHashSlot = sFindHashEntry(0, szKey);
     if (nHashSlot == (uint32_t)-1) {
-      LeaveCriticalSection(&lpCriticalSection_00881894);
+      LeaveCriticalSection(&gBnCacheCritSect);
       return FALSE;
     }
 
@@ -890,7 +890,7 @@ BOOL __fastcall ReadData(char * szKey, FILETIME * pFileTimeOut, uint32_t * * ppD
       *pDataSizeOut = 0;
     }
 
-    LeaveCriticalSection(&lpCriticalSection_00881894);
+    LeaveCriticalSection(&gBnCacheCritSect);
     return !nCorruptReason && !nRebuildReason;
 }
 
@@ -906,7 +906,7 @@ BOOL __fastcall WriteData(char * szCacheKey, LPCVOID pDataToWrite, uint32_t nDat
     }
 
     uint32_t nRebuildReason = 0;
-    EnterCriticalSection(&lpCriticalSection_00881894);
+    EnterCriticalSection(&gBnCacheCritSect);
     sRemoveEntry(szCacheKey);
 
     uint32_t nNeeded = nDataSize + sizeof(D2BnCacheEntryHeaderStrc);
@@ -1100,17 +1100,17 @@ rebuild:
     Bnet::WriteLine("bncache.dat is corrupt (%d) - rebuilding archive", nRebuildReason);
     Rebuild();
 done:
-    LeaveCriticalSection(&lpCriticalSection_00881894);
+    LeaveCriticalSection(&gBnCacheCritSect);
     return nRebuildReason == 0;
 }
 
 void StaticInitCacheCriticalSection() {
-    InitializeCriticalSection(&lpCriticalSection_00881894);
+    InitializeCriticalSection(&gBnCacheCritSect);
     atexit(StaticFiniCacheCriticalSection);
 }
 
 void StaticFiniCacheCriticalSection() {
-    /* LPCRITICAL_SECTION lpCriticalSection for DeleteCriticalSection */ DeleteCriticalSection(&lpCriticalSection_00881894);
+    /* LPCRITICAL_SECTION lpCriticalSection for DeleteCriticalSection */ DeleteCriticalSection(&gBnCacheCritSect);
 }
 
 } // namespace Bnclient::Cache

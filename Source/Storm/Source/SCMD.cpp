@@ -385,7 +385,7 @@ BOOL __stdcall SCmdRegisterArgument(uint32_t dwFlags, uint32_t dwId, char * szTe
 
     if (!(dwFlags & 0x3000000)) {
       CMDDEF* pNewNode;
-      pNewNode = (CMDDEF*)SMem::SMemAlloc(sizeof(CMDDEF), s___AUCMDDEF___0074c47c, -2, 8);
+      pNewNode = (CMDDEF*)SMem::SMemAlloc(sizeof(CMDDEF), gszTypeNameCMDDEF, -2, 8);
       if (pNewNode) {
         pNewNode->pPrev = 0;
         pNewNode->pNext = 0;
@@ -410,7 +410,7 @@ BOOL __stdcall SCmdRegisterArgument(uint32_t dwFlags, uint32_t dwId, char * szTe
       pTail->pNext = (intptr_t)pPrevLink;
       gStormCmdListHeadSlash.head.pPrevLink = (StormLinkStrc*)pNewNode;
     } else {
-      ppBackslashCmdNode = (CMDDEF*)SMem::SMemAlloc(sizeof(CMDDEF), s___AUCMDDEF___0074c47c, -2, 8);
+      ppBackslashCmdNode = (CMDDEF*)SMem::SMemAlloc(sizeof(CMDDEF), gszTypeNameCMDDEF, -2, 8);
       if (ppBackslashCmdNode) {
         ppBackslashCmdNode->pPrev = 0;
         ppBackslashCmdNode->pNext = 0;

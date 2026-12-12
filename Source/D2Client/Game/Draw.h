@@ -106,7 +106,7 @@ void __thiscall DrawFloorByViewAndFloor(struct D2DrawFloorStrc * pDrawFloor, str
 // Renders roof tiles for current game view with lighting intensity flags and alpha blending
 void __fastcall DRoofDraw(struct D2GameViewStrc * pGameView);
 // A wrapper whose only statement is a call to the floor worker with (global floor-state struct, view):
-// DrawFloorByViewAndFloor(pGameView, &D2DrawFloorStrc_007c8a28). In ViewDraw2 it is the call between the underfloor guard and the rain overlay.
+// DrawFloorByViewAndFloor(pGameView, &tFloorDraw). In ViewDraw2 it is the call between the underfloor guard and the rain overlay.
 // @wasnamed DRAW_WORLD_Floor
 // Floor draw pass entry point. Delegates to DrawFloorByViewAndFloor with the module-global
 // D2DrawFloorStrc scratch state.

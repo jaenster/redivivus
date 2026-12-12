@@ -52,7 +52,7 @@ void __fastcall SendCreateGame(char * szGameName, uint32_t nArenaFlags) {
     D2CltSysNewGameStrc packet;
     packet.nId = 0x67;
     Storm::Source::SSTR::SStrCopy(packet.szGameName, szGameName, 0x7fffffff);
-    switch (eD2GSGameType_007a0610) {
+    switch (geGameType) {
       case GAMETYPE_SINGLEPLAYER:
         {
           packet.nGameType = 3;
@@ -172,17 +172,17 @@ void __stdcall SendLeaveGame() {
     D2Net::SRC::Client::SendPacketAfterChecks(sizeof(nOpcode), 0, &nOpcode);
     gnD2GSBytesSentTotal++;
     gnD2GSPacketsSentTotal++;
-    if (eD2GSGameType_007a0610 != GAMETYPE_SINGLEPLAYER && eD2GSGameType_007a0610 != GAMETYPE_SINGLEPLAYER_UNCAPPED) {
-      if (eD2GSGameType_007a0610 == GAMETYPE_OBNET_HOST) {
+    if (geGameType != GAMETYPE_SINGLEPLAYER && geGameType != GAMETYPE_SINGLEPLAYER_UNCAPPED) {
+      if (geGameType == GAMETYPE_OBNET_HOST) {
         goto send_keepalive;
       }
-      if (eD2GSGameType_007a0610 != GAMETYPE_OBNET_JOIN && eD2GSGameType_007a0610 != GAMETYPE_LAN_HOST && eD2GSGameType_007a0610 != GAMETYPE_LAN_JOIN) {
+      if (geGameType != GAMETYPE_OBNET_JOIN && geGameType != GAMETYPE_LAN_HOST && geGameType != GAMETYPE_LAN_JOIN) {
         D2CLIENT_ExitVar3 = 1;
         Game::ServerLoadingComplete = 0;
         D2GS_Connected = 0;
       }
     }
-    if (eD2GSGameType_007a0610 != GAMETYPE_OBNET_HOST && eD2GSGameType_007a0610 != GAMETYPE_OBNET_JOIN) {
+    if (geGameType != GAMETYPE_OBNET_HOST && geGameType != GAMETYPE_OBNET_JOIN) {
       return;
     }
 

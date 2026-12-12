@@ -23,7 +23,7 @@ struct D2WinListEntry;
 #define D2_DEFINED_D2WinListEntries
 struct D2WinListEntries {
     /* 0x00 */ int32_t nFontId; // font for the entries: SetAndReturnLastFont(nFontId) in Draw/AddListItem; set from *pnFontType in the ctor (005075e0); was neD2FormType
-    /* 0x04 */ int nFontHeight; // INT_ARRAY_006dd024[nFontId] (8/16/30/42); row pitch is nFontHeight + 2 * nRowPadding (Draw 005072b1, ctor); was pDC6
+    /* 0x04 */ int nFontHeight; // anFontHeights[nFontId] (8/16/30/42); row pitch is nFontHeight + 2 * nRowPadding (Draw 005072b1, ctor); was pDC6
     /* 0x08 */ int nRowPadding; // nFontHeight >> 2 (ctor); was dwState
     /* 0x0C */ int nTopIndex; // index of the first visible entry: Draw skips this many, Key scrolls it to keep nSelectedIndex in view; was dwPosX
     /* 0x10 */ int nItemCount; // entry count, incremented per added entry (ctor, AddListItem); GetItemCount returns it; was dwPosY

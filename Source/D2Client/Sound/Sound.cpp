@@ -28,13 +28,13 @@
 #endif
 
 
-static LONG lpAddend_007c8a74 = 0; D2_STATIC_GUARD(lpAddend_007c8a74, "lpAddend_007c8a74");
+static LONG gnSoundMixerBusy = 0; D2_STATIC_GUARD(gnSoundMixerBusy, "gnSoundMixerBusy");
 int pAudioDeviceContext = 0; D2_GLOBAL_GUARD(pAudioDeviceContext, "pAudioDeviceContext");
 static uint32_t gnSoundChannelIndex = 0; D2_STATIC_GUARD(gnSoundChannelIndex, "gnSoundChannelIndex");
 static uint32_t gnSoundChannelPlaybackState = 0; D2_STATIC_GUARD(gnSoundChannelPlaybackState, "gnSoundChannelPlaybackState");
-static int32_t int32_t_007c8c90 = 0; D2_STATIC_GUARD(int32_t_007c8c90, "int32_t_007c8c90");
-static unsigned int UINT_007c8c94 = {}; D2_STATIC_GUARD(UINT_007c8c94, "UINT_007c8c94");
-int32_t int32_t_007c8c98 = 0; D2_GLOBAL_GUARD(int32_t_007c8c98, "int32_t_007c8c98");
+static int32_t gnAmbientEventSoundId = 0; D2_STATIC_GUARD(gnAmbientEventSoundId, "gnAmbientEventSoundId");
+static unsigned int gnAmbientEventDelay = {}; D2_STATIC_GUARD(gnAmbientEventDelay, "gnAmbientEventDelay");
+int32_t gnAmbientEventLastTick = 0; D2_GLOBAL_GUARD(gnAmbientEventLastTick, "gnAmbientEventLastTick");
 
 namespace D2Client::Sound {
 
@@ -87,11 +87,11 @@ void __stdcall SoundChaosDebug() {
 
 // 1.14d mac: 00094630
 int32_t __fastcall ToggleSoundMixerBinary() {
-    if (!GAME::Sound::pAudioMixerInterface || lpAddend_007c8a74) {
+    if (!GAME::Sound::pAudioMixerInterface || gnSoundMixerBusy) {
       return 0;
     }
 
-    InterlockedIncrement(&lpAddend_007c8a74);
+    InterlockedIncrement(&gnSoundMixerBusy);
     int32_t nMixer = D2Sound::Src::D2SoundFast::GetSoundMixer();
     int32_t nNewMixer;
     if (!nMixer) {
@@ -106,17 +106,17 @@ int32_t __fastcall ToggleSoundMixerBinary() {
     }
 
     D2Sound::Src::D2SoundSmp::SetGlobalVolume(0xff);
-    InterlockedDecrement(&lpAddend_007c8a74);
+    InterlockedDecrement(&gnSoundMixerBusy);
     return bResult;
 }
 
 // 1.14d mac: 000946b8
 int32_t __fastcall CycleSoundMixerMode() {
-    if (!GAME::Sound::pAudioMixerInterface || lpAddend_007c8a74) {
+    if (!GAME::Sound::pAudioMixerInterface || gnSoundMixerBusy) {
       return 0;
     }
 
-    InterlockedIncrement(&lpAddend_007c8a74);
+    InterlockedIncrement(&gnSoundMixerBusy);
     int32_t nMixer = D2Sound::Src::D2SoundFast::GetSoundMixer();
     int32_t nNewMixer;
     if (nMixer == 2) {
@@ -131,7 +131,7 @@ int32_t __fastcall CycleSoundMixerMode() {
     }
 
     D2Sound::Src::D2SoundSmp::SetGlobalVolume(0xff);
-    InterlockedDecrement(&lpAddend_007c8a74);
+    InterlockedDecrement(&gnSoundMixerBusy);
     return bResult;
 }
 
@@ -193,10 +193,10 @@ static void sSetVolumeForChannel(int32_t nChannelIndex) {
 }
 
 void __stdcall TogglePauseAll() {
-    int32_t_007c8c7c = 0;
-    int32_t_007c8c90 = 0;
-    UINT_007c8c94 = 0;
-    int32_t_007c8c98 = 0;
+    gnAmbienceLevelId = 0;
+    gnAmbientEventSoundId = 0;
+    gnAmbientEventDelay = 0;
+    gnAmbientEventLastTick = 0;
     if (gnActiveSoundChannelCount) {
       StopById(gnActiveSoundChannelCount);
       gnActiveSoundChannelCount = 0;
@@ -322,26 +322,26 @@ void __fastcall UpdateEnvironmentAmbience(int32_t nTick) {
 
     GAME::Sound::SetEaxEnvironment(nSoundEnvIndex);
     if (nEventSoundId) {
-      if (nEventSoundId != int32_t_007c8c90) {
-        UINT_007c8c94 = _Utils::RollRandomNumberTimesTwo((uint32_t)pSoundEnvLine->Event_Delay / 3) + pSoundEnvLine->Event_Delay;
-        int32_t_007c8c98 = nTick - _Utils::RollRandomNumerUpToArgument(UINT_007c8c94);
-        int32_t_007c8c90 = nEventSoundId;
+      if (nEventSoundId != gnAmbientEventSoundId) {
+        gnAmbientEventDelay = _Utils::RollRandomNumberTimesTwo((uint32_t)pSoundEnvLine->Event_Delay / 3) + pSoundEnvLine->Event_Delay;
+        gnAmbientEventLastTick = nTick - _Utils::RollRandomNumerUpToArgument(gnAmbientEventDelay);
+        gnAmbientEventSoundId = nEventSoundId;
       }
 
-      if ((uint32_t)(nTick - int32_t_007c8c98) >= UINT_007c8c94) {
-        int nSoundHandle = SoundPlaySound(int32_t_007c8c90, nullptr, 0, 0, 0);
+      if ((uint32_t)(nTick - gnAmbientEventLastTick) >= gnAmbientEventDelay) {
+        int nSoundHandle = SoundPlaySound(gnAmbientEventSoundId, nullptr, 0, 0, 0);
         if (nSoundHandle) {
           int nSign = _Utils::RollRandomNumerUpToArgument(2) ? 1 : -1;
           int nPanX = _Utils::RollRandomNumber(0x1c2, 0x2ee) * nSign;
           int nPanY = _Utils::RollRandomNumberTimesTwo(100);
           PlayEnvironmentSound(nSoundHandle, nPanX, nPanY, 0);
-          int32_t_007c8c98 = nTick;
-          UINT_007c8c94 = _Utils::RollRandomNumberTimesTwo((uint32_t)pSoundEnvLine->Event_Delay / 3) + pSoundEnvLine->Event_Delay;
+          gnAmbientEventLastTick = nTick;
+          gnAmbientEventDelay = _Utils::RollRandomNumberTimesTwo((uint32_t)pSoundEnvLine->Event_Delay / 3) + pSoundEnvLine->Event_Delay;
         }
       }
     }
 
-    if (eLevelId != int32_t_007c8c7c) {
+    if (eLevelId != gnAmbienceLevelId) {
       int nMaterial1 = pSoundEnvLine->Material_1;
       int nMaterial2 = pSoundEnvLine->Material_2;
       for (int nSound = SOUND_ALKOR_ACT3_Q5_EARLY_VA; nSound < 0xb3d; nSound += 4) {
@@ -356,7 +356,7 @@ void __fastcall UpdateEnvironmentAmbience(int32_t nTick) {
         sSetVolumeForChannel(nMaterial2);
       }
 
-      int32_t_007c8c7c = eLevelId;
+      gnAmbienceLevelId = eLevelId;
     }
 }
 

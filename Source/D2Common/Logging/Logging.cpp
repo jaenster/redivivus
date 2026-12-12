@@ -73,9 +73,9 @@ void LogLine(int32_t nGame, int32_t nFrame, int32_t nClient, int32_t nLogType, c
       return;
     }
 
-    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_0096ca30);
+    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gLoggingCritSect);
     StoreLogging(pLOGFILE, nGame, nFrame, nClient, nLogType, szFilename, nLine, szFormatString, __va);
-    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_0096ca30);
+    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gLoggingCritSect);
 }
 
 // @wasnamed StoreLogging - one name on two different functions.
@@ -88,7 +88,7 @@ void StoreGameLogging(int32_t nGame, int32_t nFrame, int32_t nClient, int32_t nL
     va_start(__va, szFormat);
     char szLogLine[500];
     if (pLOGFILE && bLOGFILE_ENABLED) {
-      EnterCriticalSection(&lpCriticalSection_0096ca30);
+      EnterCriticalSection(&gLoggingCritSect);
       Storm::Source::SSTR::SStrPrintf(szLogLine, 500, "Game:%02d\tFrame:%d\tClient:%02d\t", nGame, nFrame, nClient);
       if (nLogType == 1) {
         strcat(szLogLine, "Type:System\t");
@@ -106,7 +106,7 @@ void StoreGameLogging(int32_t nGame, int32_t nFrame, int32_t nClient, int32_t nL
       strcat(pszBody, "\n\n");
       fwrite(szLogLine, strlen(szLogLine), 1, pLOGFILE);
       fflush(pLOGFILE);
-      LeaveCriticalSection(&lpCriticalSection_0096ca30);
+      LeaveCriticalSection(&gLoggingCritSect);
     }
 }
 
@@ -121,7 +121,7 @@ int32_t __fastcall OpenLogFile(char * szLogFileName) {
       return 0;
     }
 
-    /* LPCRITICAL_SECTION lpCriticalSection for InitializeCriticalSection */ InitializeCriticalSection(&lpCriticalSection_0096ca30);
+    /* LPCRITICAL_SECTION lpCriticalSection for InitializeCriticalSection */ InitializeCriticalSection(&gLoggingCritSect);
     LogLine(1, 8, 2, 0x80000, ".\\Logging\\Logging.cpp", 0xf9, "Log Started");
     return 1;
 }
@@ -132,7 +132,7 @@ void __stdcall CloseLogging() {
     }
 
     CloseFile(pLOGFILE);
-    /* LPCRITICAL_SECTION lpCriticalSection for DeleteCriticalSection */ DeleteCriticalSection(&lpCriticalSection_0096ca30);
+    /* LPCRITICAL_SECTION lpCriticalSection for DeleteCriticalSection */ DeleteCriticalSection(&gLoggingCritSect);
     pLOGFILE = 0;
 }
 

@@ -92,7 +92,7 @@ void __stdcall FreeAllSlots();
 void __fastcall Unknown1(struct D2UnitStrc * pItem);
 // @sourcefile .\GAME\Task.cpp
 uint32_t __stdcall AllocTaskQueue();
-// Enqueues a game task: stamps pTaskNode->dwTimestamp with GetTimestamp(), stores dwCallbackId and dwUserData, then, under lpCriticalSection_0088caa8, links pTaskNode->sLink at the tail of the last slot in the gsTaskQueueListHead ring, under that slot's critical section, bumps the slot's nTaskCount and gnTaskQueueTailIndex, and moves the slot link to the ring tail. Returns 1 when queued, 0 when the ring was uninitialised (it only self-links the head) or empty. Halts on NULL links (lines 0x77, 0x78, 0x6c).
+// Enqueues a game task: stamps pTaskNode->dwTimestamp with GetTimestamp(), stores dwCallbackId and dwUserData, then, under gTaskQueueListCritSect, links pTaskNode->sLink at the tail of the last slot in the gsTaskQueueListHead ring, under that slot's critical section, bumps the slot's nTaskCount and gnTaskQueueTailIndex, and moves the slot link to the ring tail. Returns 1 when queued, 0 when the ring was uninitialised (it only self-links the head) or empty. Halts on NULL links (lines 0x77, 0x78, 0x6c).
 // Provenance: asm 00564a00..00564b1b, EDI is the result (00564a49, 00564b15); RET 4.
 BOOL __fastcall EnqueueGameTask(struct D2TaskNodeStrc * pTaskNode, uint32_t dwCallbackId, uint32_t dwUserData);
 // Body continues at 00564bbe, the JC target of 00564b9d - a branch, not a call. Ghidra had a CALL_RETURN flow override there and a separate function named 'TASK_LeaveCriticalSection'; that made EBP look like a parameter and turned this frame's locals into wild pointers.

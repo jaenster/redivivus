@@ -23,7 +23,7 @@ typedef int (__stdcall *pfnStormMsgIdleCallback)(int nIdleIteration);
 typedef void (__stdcall *pfnSEvtHandler)(void * pData);
 #endif
 
-static char s___AUWNDREC___00708850[16] = {
+static char gszTypeNameWNDREC[16] = {
     '.',
     '?',
     'A',
@@ -40,7 +40,7 @@ static char s___AUWNDREC___00708850[16] = {
     '\x00',
     '\x00',
     '\x00'
-}; D2_STATIC_GUARD(s___AUWNDREC___00708850, "s___AUWNDREC___00708850");
+}; D2_STATIC_GUARD(gszTypeNameWNDREC, "gszTypeNameWNDREC");
 StormLinkedListStrc gpWndTrackingListHead = {
     /* .nLinkOffset = */ 0x0,
     /* .head = */ {
@@ -344,7 +344,7 @@ void __fastcall LinkedListUnlinkSelf3(StormLinkStrc * pNode) {
 }
 
 int * * __thiscall WndAllocRecord(int * * ppList, int32_t nMode, int32_t nSize, uint32_t dwFlags) {
-    int** ppRecordNew = (int**)Source::SMem::SMemAlloc(nSize + (uint32_t)sizeof(StormWndRecStrc), s___AUWNDREC___00708850, -2, dwFlags | 8);
+    int** ppRecordNew = (int**)Source::SMem::SMemAlloc(nSize + (uint32_t)sizeof(StormWndRecStrc), gszTypeNameWNDREC, -2, dwFlags | 8);
     int** ppRecord;
     if (ppRecordNew) {
       *ppRecordNew = 0;
@@ -380,7 +380,7 @@ StormWndRecStrc * __thiscall WndUnlinkAndFreeRecord(StormWndRecStrc * pRecord, u
 // @blizzard AddWindow (SMSG.CPP)
 void __stdcall AddWindow(HWND hWnd) {
     StormWndRecStrc* pEntry;
-    StormWndRecStrc* pRecord = (StormWndRecStrc*)Source::SMem::SMemAlloc(sizeof(StormWndRecStrc), s___AUWNDREC___00708850, -2, 8);
+    StormWndRecStrc* pRecord = (StormWndRecStrc*)Source::SMem::SMemAlloc(sizeof(StormWndRecStrc), gszTypeNameWNDREC, -2, 8);
     if (pRecord) {
       pRecord->link.pPrevLink = 0;
       pRecord->link.pNext = 0;
@@ -421,7 +421,7 @@ uintptr_t __thiscall WndRemoveAndFreeRecord(StormLinkedListStrc * pListHead, Sto
       pRecord->link.pNext = 0;
     }
 
-    Source::SMem::SMemFree(pRecord, s___AUWNDREC___00708850, -2, 0);
+    Source::SMem::SMemFree(pRecord, gszTypeNameWNDREC, -2, 0);
     return nNextRec;
 }
 

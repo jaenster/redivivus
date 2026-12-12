@@ -98,7 +98,7 @@ template void TSList<TCELENTRY, TSGetLink<TCELENTRY>>::Destructor();
 template TSList<::TCELENTRY, TSGetLink<TCELENTRY>>* TSList<TCELENTRY, TSGetLink<TCELENTRY>>::CopyConstructor(TSList<::TCELENTRY, TSGetLink<TCELENTRY>>* pSource);
 
 template<> ::TCELENTRY * TSList<TCELENTRY, TSGetLink<TCELENTRY>>::NewNode(uint32_t nLinkType, uint32_t nExtraBytes, uint32_t dwFlags) {
-    ::TCELENTRY* pNewEntryNew = (::TCELENTRY*)Storm::Source::SMem::SMemAlloc(nExtraBytes + sizeof(::TCELENTRY), D2CMP::SRC::CelCmp::s___AUTCELENTRY___00741f14, -2, dwFlags | 8);
+    ::TCELENTRY* pNewEntryNew = (::TCELENTRY*)Storm::Source::SMem::SMemAlloc(nExtraBytes + sizeof(::TCELENTRY), D2CMP::SRC::CelCmp::gszTypeNameTCELENTRY, -2, dwFlags | 8);
     ::TCELENTRY* pNewEntry;
     if (pNewEntryNew) {
       pNewEntryNew->m_link.m_prevlink = 0;

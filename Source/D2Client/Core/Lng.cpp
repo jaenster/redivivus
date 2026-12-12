@@ -27,15 +27,15 @@ BOOL __stdcall FormatErrorMessageWithFallback(DWORD dwErrorCode, char * szBuffer
 }
 
 BOOL __stdcall LoadLNG() {
-    if (lpLibFileName_007a0710[0] != '\0') {
-      /* DWORD dwFlags for LoadLibraryExA */ /* HANDLE hFile for LoadLibraryExA */ /* LPCSTR lpLibFileName for LoadLibraryExA */ ghLngLibrary = LoadLibraryExA(lpLibFileName_007a0710, (HANDLE)0x0, 2);
-      Storm::Source::SReg::SRegSaveString("Diablo II", "LNG File", 0, lpLibFileName_007a0710);
+    if (gszLngFileName[0] != '\0') {
+      /* DWORD dwFlags for LoadLibraryExA */ /* HANDLE hFile for LoadLibraryExA */ /* LPCSTR lpLibFileName for LoadLibraryExA */ ghLngLibrary = LoadLibraryExA(gszLngFileName, (HANDLE)0x0, 2);
+      Storm::Source::SReg::SRegSaveString("Diablo II", "LNG File", 0, gszLngFileName);
     }
     if (!ghLngLibrary) {
       int32_t bRegRead;
-      bRegRead = Storm::Source::SReg::SRegLoadString("Diablo II", "LNG File", 0, lpLibFileName_007a0710, 0x104);
+      bRegRead = Storm::Source::SReg::SRegLoadString("Diablo II", "LNG File", 0, gszLngFileName, 0x104);
       if (bRegRead) {
-        /* DWORD dwFlags for LoadLibraryExA */ /* HANDLE hFile for LoadLibraryExA */ /* LPCSTR lpLibFileName for LoadLibraryExA */ ghLngLibrary = LoadLibraryExA(lpLibFileName_007a0710, (HANDLE)0x0, 2);
+        /* DWORD dwFlags for LoadLibraryExA */ /* HANDLE hFile for LoadLibraryExA */ /* LPCSTR lpLibFileName for LoadLibraryExA */ ghLngLibrary = LoadLibraryExA(gszLngFileName, (HANDLE)0x0, 2);
       }
       /* DWORD dwFlags for LoadLibraryExA */ /* HANDLE hFile for LoadLibraryExA */ /* LPCSTR lpLibFileName for LoadLibraryExA */ if (!ghLngLibrary) {
         ghLngLibrary = LoadLibraryExA("D2.LNG", (HANDLE)0x0, 2);

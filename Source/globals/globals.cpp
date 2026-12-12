@@ -17,9 +17,9 @@
 
 char s_207_82_87_133_0070f130[] = "207.82.87.133"; D2_GLOBAL_GUARD(s_207_82_87_133_0070f130, "s_207_82_87_133_0070f130");
 char s_BLIZZARDKEY_006cef6c[] = "BLIZZARDKEY"; D2_GLOBAL_GUARD(s_BLIZZARDKEY_006cef6c, "s_BLIZZARDKEY_006cef6c");
-char s_DIABLO2SRV_007065dc[] = "DIABLO2SRV"; D2_GLOBAL_GUARD(s_DIABLO2SRV_007065dc, "s_DIABLO2SRV_007065dc");
-char s_Direct3D_Enumeration_0074c058[] = "Direct3D Enumeration"; D2_GLOBAL_GUARD(s_Direct3D_Enumeration_0074c058, "s_Direct3D_Enumeration_0074c058");
-char s_Enumeration_Class_0074c044[] = "Enumeration Class"; D2_GLOBAL_GUARD(s_Enumeration_Class_0074c044, "s_Enumeration_Class_0074c044");
+char gszServiceName[] = "DIABLO2SRV"; D2_GLOBAL_GUARD(gszServiceName, "gszServiceName");
+char gszD3DEnumWindowTitle[] = "Direct3D Enumeration"; D2_GLOBAL_GUARD(gszD3DEnumWindowTitle, "gszD3DEnumWindowTitle");
+char gszD3DEnumWindowClass[] = "Enumeration Class"; D2_GLOBAL_GUARD(gszD3DEnumWindowClass, "gszD3DEnumWindowClass");
 char s_Error_1__Diablo_II_is_unable_to_p_0072daa8[] = "Error 1: Diablo II is unable to proceed.  Unsupported graphics mode."; D2_GLOBAL_GUARD(s_Error_1__Diablo_II_is_unable_to_p_0072daa8, "s_Error_1__Diablo_II_is_unable_to_p_0072daa8");
 char s_Error_1__Diablo_II_is_unable_to_p_0072daf0[] = "Error 1: Diablo II is unable to proceed.  Unsupported graphics mode."; D2_GLOBAL_GUARD(s_Error_1__Diablo_II_is_unable_to_p_0072daf0, "s_Error_1__Diablo_II_is_unable_to_p_0072daf0");
 char s_PKWARE_Data_Compression_Library_f_0074be60[] = "PKWARE Data Compression Library for Win32\015\012Copyright 1989-1995 PKWARE Inc.  All Rights Reserved\015\012Patent No. 5,051,745\015\012PKWARE Data Compression Library Reg. U.S. Pat. and Tm. Off.\015\012Version 1.11"; D2_GLOBAL_GUARD(s_PKWARE_Data_Compression_Library_f_0074be60, "s_PKWARE_Data_Compression_Library_f_0074be60");

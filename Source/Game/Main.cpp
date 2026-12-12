@@ -649,7 +649,7 @@ D2IniConfigValuesStrc D2IniConfigValues[58] = {
     }
 }; D2_GLOBAL_GUARD(D2IniConfigValues, "Game::Main::D2IniConfigValues");
 #if defined(_WIN32)
-_SERVICE_STATUS lpServiceStatus_007065fc = {
+_SERVICE_STATUS gServiceStatus = {
     /* .dwServiceType = */ 0x10,
     /* .dwCurrentState = */ 0x4,
     /* .dwControlsAccepted = */ 0x5,
@@ -657,7 +657,7 @@ _SERVICE_STATUS lpServiceStatus_007065fc = {
     /* .dwServiceSpecificExitCode = */ 0x0,
     /* .dwCheckPoint = */ 0x0,
     /* .dwWaitHint = */ 0x0
-}; D2_GLOBAL_GUARD(lpServiceStatus_007065fc, "Game::Main::lpServiceStatus_007065fc");
+}; D2_GLOBAL_GUARD(gServiceStatus, "Game::Main::gServiceStatus");
 #endif
 } // namespace Game::Main
 #if defined(_WIN32)
@@ -1756,7 +1756,7 @@ void __stdcall ErrorManagerServiceControlHandler(int32_t nServiceControl) {
     switch (nServiceControl) {
       case 4:
         {
-          /* LPSERVICE_STATUS lpServiceStatus for SetServiceStatus */ /* SERVICE_STATUS_HANDLE hServiceStatus for SetServiceStatus */ SetServiceStatus(ghServiceCtrlHandler, &lpServiceStatus_007065fc);
+          /* LPSERVICE_STATUS lpServiceStatus for SetServiceStatus */ /* SERVICE_STATUS_HANDLE hServiceStatus for SetServiceStatus */ SetServiceStatus(ghServiceCtrlHandler, &gServiceStatus);
           return;
         }
       default:
@@ -1766,8 +1766,8 @@ void __stdcall ErrorManagerServiceControlHandler(int32_t nServiceControl) {
       case 1:
         case 5:
           {
-            /* LPSERVICE_STATUS lpServiceStatus for SetServiceStatus */ /* SERVICE_STATUS_HANDLE hServiceStatus for SetServiceStatus */ lpServiceStatus_007065fc.dwCurrentState = 3;
-            SetServiceStatus(ghServiceCtrlHandler, &lpServiceStatus_007065fc);
+            /* LPSERVICE_STATUS lpServiceStatus for SetServiceStatus */ /* SERVICE_STATUS_HANDLE hServiceStatus for SetServiceStatus */ gServiceStatus.dwCurrentState = 3;
+            SetServiceStatus(ghServiceCtrlHandler, &gServiceStatus);
             gbApplicationModeCommandLineArgumentFound = 1;
             return;
           }
@@ -1788,7 +1788,7 @@ static BOOL OpenDiablo2Service(SC_HANDLE * phSCManager, SC_HANDLE * phService) {
       return 0;
     }
 
-    pSVar2 = OpenServiceA(pSVar2, s_DIABLO2SRV_007065dc, 0xf01ff);
+    pSVar2 = OpenServiceA(pSVar2, gszServiceName, 0xf01ff);
     *phService = pSVar2;
     return 1;
 }
@@ -1853,11 +1853,11 @@ void __fastcall PreInitApplication(int32_t argc, char * * argv) {
 // lpServiceProc in StartDiablo2ServerAsService, so it is an LPSERVICE_MAIN_FUNCTIONA.
 void __stdcall ServiceMainCallback(DWORD dwNumServicesArgs, LPSTR * lpServiceArgVectors) {
     /* LPHANDLER_FUNCTION lpHandlerProc for RegisterServiceCtrlHandlerA */ /* LPCSTR lpServiceName for RegisterServiceCtrlHandlerA */ gnServiceRunning = 1;
-    ghServiceCtrlHandler = RegisterServiceCtrlHandlerA(s_DIABLO2SRV_007065dc, (LPHANDLER_FUNCTION)ErrorManagerServiceControlHandler);
-    /* LPSERVICE_STATUS lpServiceStatus for SetServiceStatus */ /* SERVICE_STATUS_HANDLE hServiceStatus for SetServiceStatus */ SetServiceStatus(ghServiceCtrlHandler, &lpServiceStatus_007065fc);
+    ghServiceCtrlHandler = RegisterServiceCtrlHandlerA(gszServiceName, (LPHANDLER_FUNCTION)ErrorManagerServiceControlHandler);
+    /* LPSERVICE_STATUS lpServiceStatus for SetServiceStatus */ /* SERVICE_STATUS_HANDLE hServiceStatus for SetServiceStatus */ SetServiceStatus(ghServiceCtrlHandler, &gServiceStatus);
     PreInitApplication(dwNumServicesArgs, lpServiceArgVectors);
-    /* LPSERVICE_STATUS lpServiceStatus for SetServiceStatus */ /* SERVICE_STATUS_HANDLE hServiceStatus for SetServiceStatus */ lpServiceStatus_007065fc.dwCurrentState = 1;
-    SetServiceStatus(ghServiceCtrlHandler, &lpServiceStatus_007065fc);
+    /* LPSERVICE_STATUS lpServiceStatus for SetServiceStatus */ /* SERVICE_STATUS_HANDLE hServiceStatus for SetServiceStatus */ gServiceStatus.dwCurrentState = 1;
+    SetServiceStatus(ghServiceCtrlHandler, &gServiceStatus);
     gnServiceRunning = 0;
 }
 
@@ -1866,7 +1866,7 @@ BOOL StartDiablo2ServerAsService() {
     if (!(GetVersion() & 0x80000000)) {
       SC_HANDLE hSCManager = OpenSCManagerA((LPCSTR)0x0, (LPCSTR)0x0, 0xf003f);
       if (hSCManager) {
-        SC_HANDLE hSCObject = OpenServiceA(hSCManager, s_DIABLO2SRV_007065dc, 0xf01ff);
+        SC_HANDLE hSCObject = OpenServiceA(hSCManager, gszServiceName, 0xf01ff);
         if (hSCObject) {
           CloseServiceHandle(hSCObject);
         }
@@ -1875,7 +1875,7 @@ BOOL StartDiablo2ServerAsService() {
         if (hSCObject) {
           aServiceTable[1].lpServiceName = (LPSTR)0x0;
           aServiceTable[1].lpServiceProc = (LPSERVICE_MAIN_FUNCTIONA)0x0;
-          aServiceTable[0].lpServiceName = s_DIABLO2SRV_007065dc;
+          aServiceTable[0].lpServiceName = gszServiceName;
           aServiceTable[0].lpServiceProc = (LPSERVICE_MAIN_FUNCTIONA)ServiceMainCallback;
           return StartServiceCtrlDispatcherA(aServiceTable) != 0;
         }

@@ -1266,10 +1266,10 @@ static void sPopulateQuestEntry(D2QuestLogEntryStrc * pEntry) {
       if ((!bCompleted && !bJustCompleted && !D2Common::QuestRecord::GetQuestState(pQuestInfo, gaQuestInfoTable[nIndex].nQuestId, QUESTSTATE_RewardAwaits)
           && pQuestHistory && D2Common::QuestRecord::GetQuestState(pQuestHistory, gaQuestInfoTable[nIndex].nQuestId, QUESTSTATE_JustCompleted) && pEntry->eQuestId != QUEST_BladeOfTheOldReligion)
           || D2Common::QuestRecord::GetQuestState(pQuestInfo, gaQuestInfoTable[nIndex].nQuestId, QUESTSTATE_CannotCompleteQuestInGame)) {
-        nStringId = eD2GSGameType_007a0610 != GAMETYPE_SINGLEPLAYER ? 0xe92 : 0xe91;
+        nStringId = geGameType != GAMETYPE_SINGLEPLAYER ? 0xe92 : 0xe91;
       } else {
         nStringId = pTexts[nStep * 2 + 1];
-        if ((uint16_t)nStringId == 0xe8f && eD2GSGameType_007a0610 == GAMETYPE_SINGLEPLAYER) {
+        if ((uint16_t)nStringId == 0xe8f && geGameType == GAMETYPE_SINGLEPLAYER) {
           nStringId = 0xe91;
         }
       }
@@ -1310,7 +1310,7 @@ static void sPopulateQuestEntry(D2QuestLogEntryStrc * pEntry) {
 
       if (!bJustCompleted && !D2Common::QuestRecord::GetQuestState(pQuestInfo, gaQuestInfoTable[nIndex].nQuestId, QUESTSTATE_RewardAwaits)) {
         uint16_t nNoneStringId = 0xe92;
-        if (eD2GSGameType_007a0610 == GAMETYPE_SINGLEPLAYER) {
+        if (geGameType == GAMETYPE_SINGLEPLAYER) {
           nNoneStringId = 0xe91;
         }
 
@@ -1324,7 +1324,7 @@ static void sPopulateQuestEntry(D2QuestLogEntryStrc * pEntry) {
     } else if (D2Common::QuestRecord::GetQuestState(pQuestHistory, gaQuestInfoTable[nIndex].nQuestId, QUESTSTATE_FinishedInPreviousGame) && !bJustCompleted
         && !D2Common::QuestRecord::GetQuestState(pQuestInfo, gaQuestInfoTable[nIndex].nQuestId, QUESTSTATE_RewardAwaits)) {
       nStringId = 0xe92;
-      if (eD2GSGameType_007a0610 == GAMETYPE_SINGLEPLAYER) {
+      if (geGameType == GAMETYPE_SINGLEPLAYER) {
         nStringId = 0xe91;
       }
 PrintNoneText:

@@ -190,7 +190,7 @@ static BOOL gCongratzOkClicked = 0; D2_STATIC_GUARD(gCongratzOkClicked, "gCongra
 static uint8_t CLIENT_nDifficulty = 0; D2_STATIC_GUARD(CLIENT_nDifficulty, "CLIENT_nDifficulty");
 uint8_t gBetaScreenIndex = 0; D2_GLOBAL_GUARD(gBetaScreenIndex, "gBetaScreenIndex");
 static uint8_t gbActInitExpansionFlag = 0; D2_STATIC_GUARD(gbActInitExpansionFlag, "gbActInitExpansionFlag");
-eD2GSGameType eD2GSGameType_007a0610 = 0; D2_GLOBAL_GUARD(eD2GSGameType_007a0610, "eD2GSGameType_007a0610");
+eD2GSGameType geGameType = 0; D2_GLOBAL_GUARD(geGameType, "geGameType");
 int D2GS_Connected = 0; D2_GLOBAL_GUARD(D2GS_Connected, "D2GS_Connected");
 namespace D2Client::GAME::Game {
 int ServerLoadingComplete = 0; D2_GLOBAL_GUARD(ServerLoadingComplete, "D2Client::GAME::Game::ServerLoadingComplete");
@@ -1499,7 +1499,7 @@ void __fastcall JoinTcpIpServer(D2IniConfigStrc * pIniConfig) {
     }
 
     Storm::Source::SSTR::SStrCopy(CLIENT_GameName, pIniConfig->szGAMENAME, 0x7fffffff);
-    eD2GSGameType_007a0610 = pIniConfig->nGAMETYPE;
+    geGameType = pIniConfig->nGAMETYPE;
     gnTcpIpJoinId = pIniConfig->nJOINID;
     gnTcpIpComInt = pIniConfig->nCOMINT;
 }
@@ -1947,7 +1947,7 @@ D2PoolManagerStrc * __stdcall GetClientPoolManager() {
 
 // 1.14d mac: 00071637
 eD2GSGameType __stdcall GetD2GSGameType() {
-    return eD2GSGameType_007a0610;
+    return geGameType;
 }
 
 // 1.14d mac: 0006e8b7
@@ -2029,7 +2029,7 @@ void __fastcall SetLadder(BOOL bLadder) {
 // 1.14d mac: 00071696
 uint32_t __stdcall GetLadderOrGameType() {
     uint32_t bResult = gClientGameData.CLIENT_bLadder;
-    if (!((uint32_t)(eD2GSGameType_007a0610 - GAMETYPE_BNET_BETA) > 1)) {
+    if (!((uint32_t)(geGameType - GAMETYPE_BNET_BETA) > 1)) {
       return bResult;
     }
 
@@ -2182,7 +2182,7 @@ void __stdcall InitClientSide() {
     UI::MiniPanel::InitMiniPanel();
     UI::Draw::LoadingsScreen();
     UI::Draw::LoadGame(1);
-    if (eD2GSGameType_007a0610 == GAMETYPE_OBNET_JOIN || eD2GSGameType_007a0610 == GAMETYPE_LAN_JOIN || eD2GSGameType_007a0610 == GAMETYPE_OBNET_HOST || eD2GSGameType_007a0610 == GAMETYPE_LAN_HOST) {
+    if (geGameType == GAMETYPE_OBNET_JOIN || geGameType == GAMETYPE_LAN_JOIN || geGameType == GAMETYPE_OBNET_HOST || geGameType == GAMETYPE_LAN_HOST) {
       Msg::SendSaveFile(1);
     }
 
@@ -2501,7 +2501,7 @@ void __fastcall TSIntrusiveListClear9(StormLinkedListStrc * pListHead) {
 
 // Client network timeout checks; triggers ConnectionRefused on long waits or failed connects.
 void __stdcall CheckConnectionTimeouts() {
-    if (!(eD2GSGameType_007a0610 != GAMETYPE_SINGLEPLAYER && eD2GSGameType_007a0610 != GAMETYPE_SINGLEPLAYER_UNCAPPED)) {
+    if (!(geGameType != GAMETYPE_SINGLEPLAYER && geGameType != GAMETYPE_SINGLEPLAYER_UNCAPPED)) {
       return;
     }
 
@@ -2516,7 +2516,7 @@ void __stdcall CheckConnectionTimeouts() {
     if (nowTick - gConnectShortTimeoutStartTick > 30000 && !ServerLoadingComplete && !D2CLIENT_ExitVar3 && !gLevelLoadInProgress) {
       ConnectionRefused(6);
     }
-    if (!(!D2GS_Connected && !ServerLoadingComplete && !D2CLIENT_ExitVar3 && !gLevelLoadInProgress && (eD2GSGameType_007a0610 == GAMETYPE_LAN_JOIN || eD2GSGameType_007a0610 == GAMETYPE_OBNET_JOIN))) {
+    if (!(!D2GS_Connected && !ServerLoadingComplete && !D2CLIENT_ExitVar3 && !gLevelLoadInProgress && (geGameType == GAMETYPE_LAN_JOIN || geGameType == GAMETYPE_OBNET_JOIN))) {
       return;
     }
 
@@ -2536,7 +2536,7 @@ uint32_t __stdcall GameLoopFrame(uint32_t dwUnused) {
     int32_t didTick = 0;
     int32_t didClientLoop = 0;
     D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
-    if (eD2GSGameType_007a0610 == GAMETYPE_SINGLEPLAYER || eD2GSGameType_007a0610 == GAMETYPE_SINGLEPLAYER_UNCAPPED) {
+    if (geGameType == GAMETYPE_SINGLEPLAYER || geGameType == GAMETYPE_SINGLEPLAYER_UNCAPPED) {
       if (D2gfx::D2GFX::EndCutSceneReturnSceneState()) {
         gClientGameData.uGlobalElapsed = GetTickCount();
         return 0;
@@ -2609,13 +2609,13 @@ uint32_t __stdcall GameLoopFrame(uint32_t dwUnused) {
     // In single player (not TCP/IP) the game server runs as part of the drawing process, which is why
     // single player is capped hard at 25 frames: the server side has to run at 25 ticks per second.
     int32_t serverTickResult = 0;
-    if (eD2GSGameType_007a0610 == GAMETYPE_SINGLEPLAYER) {
+    if (geGameType == GAMETYPE_SINGLEPLAYER) {
       D2Game::GAME::Server::HandleAnyIncomingPacket();
       serverTickResult = D2Game::GAME::Server::SrvProcessAllGames(1);
       if (serverTickResult) {
         D2Game::GAME::Server::QServerDispatchAndCleanup((uint32_t*)0x1, 0);
       }
-    } else if (eD2GSGameType_007a0610 == GAMETYPE_SINGLEPLAYER_UNCAPPED) {
+    } else if (geGameType == GAMETYPE_SINGLEPLAYER_UNCAPPED) {
       D2Game::GAME::Server::HandleAnyIncomingPacket();
       serverTickResult = D2Game::GAME::Server::SrvProcessAllGames(1);
       D2Game::GAME::Server::QServerDispatchAndCleanup(0, 0);
@@ -2627,7 +2627,7 @@ uint32_t __stdcall GameLoopFrame(uint32_t dwUnused) {
     D2MCPClient::McpConnect::ReadAndParsePacket();
     CheckConnectionTimeouts();
     if (ServerLoadingComplete) {
-      if (eD2GSGameType_007a0610 != GAMETYPE_SINGLEPLAYER && eD2GSGameType_007a0610 != GAMETYPE_SINGLEPLAYER_UNCAPPED) {
+      if (geGameType != GAMETYPE_SINGLEPLAYER && geGameType != GAMETYPE_SINGLEPLAYER_UNCAPPED) {
         if (didTick) {
           ClientSideGameLoop();
           gClientGameData.uGlobalElapsed += uGlobalTickCountB - frameElapsed;
@@ -2694,11 +2694,11 @@ uint32_t __stdcall GameLoopFrame(uint32_t dwUnused) {
     Warden::Shutdown();
     D2Win::Src::D2WinPalette::LoadActPalette(0);
     UI::ui::CloseActivePanels(1, 0);
-    if (eD2GSGameType_007a0610 == GAMETYPE_SINGLEPLAYER || eD2GSGameType_007a0610 == GAMETYPE_SINGLEPLAYER_UNCAPPED) {
+    if (geGameType == GAMETYPE_SINGLEPLAYER || geGameType == GAMETYPE_SINGLEPLAYER_UNCAPPED) {
       D2Game::GAME::Server::QServerShutdownAllGames();
     }
 
-    if (eD2GSGameType_007a0610 == GAMETYPE_OBNET_HOST || eD2GSGameType_007a0610 == GAMETYPE_LAN_HOST) {
+    if (geGameType == GAMETYPE_OBNET_HOST || geGameType == GAMETYPE_LAN_HOST) {
       EnterCriticalSection(&gHostGameStateCs);
       ExitingGame = 1;
       LeaveCriticalSection(&gHostGameStateCs);
@@ -2882,14 +2882,14 @@ static uint32_t gdwHostGameThreadId; D2_STATIC_GUARD_BSS(gdwHostGameThreadId, "D
     _Message::RegisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), &g_UIFlagInitGameDataPanel1, 1);
     _Message::RegisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), g_UIFlagInitGameDataPanel2, 2);
     _Message::RegisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), g_UIFlagInitGameDataPanel3, 2);
-    if (eD2GSGameType_007a0610 == GAMETYPE_BNET || eD2GSGameType_007a0610 == GAMETYPE_OBNET_JOIN || eD2GSGameType_007a0610 == GAMETYPE_LAN_JOIN) {
+    if (geGameType == GAMETYPE_BNET || geGameType == GAMETYPE_OBNET_JOIN || geGameType == GAMETYPE_LAN_JOIN) {
       Msg::SendGameLogon((int16_t)gnTcpIpJoinId, gnTcpIpComInt);
-      if (eD2GSGameType_007a0610 == GAMETYPE_BNET_BETA || eD2GSGameType_007a0610 == GAMETYPE_BNET) {
+      if (geGameType == GAMETYPE_BNET_BETA || geGameType == GAMETYPE_BNET) {
         Warden::Init(gnTcpIpComInt);
       }
     } else {
       Msg::SendCreateGame(CLIENT_GameName, GetArenaFlags());
-      if (eD2GSGameType_007a0610 == GAMETYPE_OBNET_HOST || eD2GSGameType_007a0610 == GAMETYPE_LAN_HOST) {
+      if (geGameType == GAMETYPE_OBNET_HOST || geGameType == GAMETYPE_LAN_HOST) {
         /* LPCRITICAL_SECTION lpCriticalSection for InitializeCriticalSection */ ExitingGame = 0;
         EnteringGame = 0;
         InitializeCriticalSection(&gHostGameStateCs);
@@ -2924,7 +2924,7 @@ static uint32_t gdwHostGameThreadId; D2_STATIC_GUARD_BSS(gdwHostGameThreadId, "D
     }
 
     Fog::Memory::SetPoolIdForMemoryManager(nullptr, 0);
-    if (eD2GSGameType_007a0610 == GAMETYPE_OBNET_HOST || eD2GSGameType_007a0610 == GAMETYPE_LAN_HOST) {
+    if (geGameType == GAMETYPE_OBNET_HOST || geGameType == GAMETYPE_LAN_HOST) {
       /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gHostGameStateCs);
       /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ EnteringGame = 1;
       LeaveCriticalSection(&gHostGameStateCs);
@@ -3026,7 +3026,7 @@ static uint32_t gdwHostGameThreadId; D2_STATIC_GUARD_BSS(gdwHostGameThreadId, "D
         }
       }
     }
-    if ((eD2GSGameType_007a0610 == GAMETYPE_BNET_BETA || eD2GSGameType_007a0610 == GAMETYPE_OBNET_HOST || eD2GSGameType_007a0610 == GAMETYPE_BNET || eD2GSGameType_007a0610 == GAMETYPE_OBNET_JOIN) && gpBNetClientCallbacks) {
+    if ((geGameType == GAMETYPE_BNET_BETA || geGameType == GAMETYPE_OBNET_HOST || geGameType == GAMETYPE_BNET || geGameType == GAMETYPE_OBNET_JOIN) && gpBNetClientCallbacks) {
       gpBNetClientCallbacks->pfnSendLeaveGame();
     }
 
@@ -3043,7 +3043,7 @@ void __fastcall TryCopyFrom(::SGAMEDATA * pGame, ::SGAMEDATA * pGame2) {
 
 // Register -lng command-line option handler (language file) via SCMD::SCmdRegisterArgument.
 BOOL __stdcall RegisterCmdLineLngOption() {
-    Storm::Source::SCmdRegisterArgument(0x20000, -1, "lng", Lng::lpLibFileName_007a0710, 0x104, 0, 0, nullptr);
+    Storm::Source::SCmdRegisterArgument(0x20000, -1, "lng", Lng::gszLngFileName, 0x104, 0, 0, nullptr);
     return 1;
 }
 

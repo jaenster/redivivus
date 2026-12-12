@@ -191,7 +191,7 @@ void __fastcall SetDefaultPerspectiveFactor();
 BOOL __fastcall ResizeWindow(HWND hWnd, BOOL bForceResize);
 BOOL __fastcall ActivateWindow();
 BOOL __fastcall SetOption(int nOption, intptr_t nValue);
-// Palette quantization via brute-force nearest-neighbor search. Iterates all 256 palette entries (prgbq_00989c40), calculates Manhattan distance (|R1-R2| + |G1-G2| + |B1-B2|) in RGB space, returns index of closest match. Classic indexed color dithering support for 8-bit framebuffer.
+// Palette quantization via brute-force nearest-neighbor search. Iterates all 256 palette entries (gaWindowedPalette), calculates Manhattan distance (|R1-R2| + |G1-G2| + |B1-B2|) in RGB space, returns index of closest match. Classic indexed color dithering support for 8-bit framebuffer.
 uint8_t __fastcall FindNearestPaletteIndex(int nRed, int nBlue, int nGreen);
 int * __fastcall GetRendererStatistics();
 // Stores RENDERER_WINDOWED_hPalette in *phPalette and the RGBQUAD table at 0x989c40 in *ppRgbQuad; halts (lines 546/547) on a NULL out-pointer.

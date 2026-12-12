@@ -19,21 +19,21 @@
 
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2CMP)
 namespace D2CMP {
-extern char s___AV__TSExplicitList_UCELLIST____00741f44[48];
+extern char gszTypeNameExplicitListCELLIST[48];
 } // namespace D2CMP
 namespace D2CMP::Draw {
-extern char s___AV__TSHashObjectChunk_UCELLIST_00741fb4[52];
+extern char gszTypeNameHashObjectChunkCELLIST[52];
 } // namespace D2CMP::Draw
 namespace D2CMP::SRC::CelCmp {
-extern char s___AUTCELENTRY___00741f14[16];
+extern char gszTypeNameTCELENTRY[16];
 extern TSExportTableSync<::CELLIST, HCELLIST__*, HLOCKEDCELLIST__*, CCritSect, 0> gCelCmpCacheHandler;
 // lpCriticalSection parameter of DeleteCriticalSection
 // lpCriticalSection parameter of InitializeCriticalSection
 // lpCriticalSection parameter of LeaveCriticalSection
 // lpCriticalSection parameter of EnterCriticalSection
-extern _RTL_CRITICAL_SECTION lpCriticalSection_008f03cc;
+extern _RTL_CRITICAL_SECTION gCelDecompressCritSect;
 } // namespace D2CMP::SRC::CelCmp
 namespace D2CMP::SRC::CelCmp::CELLIST {
-extern char s___AUCELLIST___00741f2c[16];
+extern char gszTypeNameCELLIST[16];
 } // namespace D2CMP::SRC::CelCmp::CELLIST
 #endif // D2_MODULE_D2CMP

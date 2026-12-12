@@ -374,7 +374,7 @@ uint32_t gaCelCmpDataBlock_006e36a0[224] = {
     0x1f
 }; D2_GLOBAL_GUARD(gaCelCmpDataBlock_006e36a0, "D2CMP::SRC::CelCmp::gaCelCmpDataBlock_006e36a0");
 
-char s___AUTCELENTRY___00741f14[16] = {
+char gszTypeNameTCELENTRY[16] = {
     '.',
     '?',
     'A',
@@ -391,9 +391,9 @@ char s___AUTCELENTRY___00741f14[16] = {
     '@',
     '@',
     '\x00'
-}; D2_GLOBAL_GUARD(s___AUTCELENTRY___00741f14, "D2CMP::SRC::CelCmp::s___AUTCELENTRY___00741f14");
+}; D2_GLOBAL_GUARD(gszTypeNameTCELENTRY, "D2CMP::SRC::CelCmp::gszTypeNameTCELENTRY");
 
-_RTL_CRITICAL_SECTION lpCriticalSection_008f03cc = {}; D2_GLOBAL_GUARD(lpCriticalSection_008f03cc, "D2CMP::SRC::CelCmp::lpCriticalSection_008f03cc");
+_RTL_CRITICAL_SECTION gCelDecompressCritSect = {}; D2_GLOBAL_GUARD(gCelDecompressCritSect, "D2CMP::SRC::CelCmp::gCelDecompressCritSect");
 
 } // namespace D2CMP::SRC::CelCmp
 
@@ -727,7 +727,7 @@ namespace D2CMP::SRC::CelCmp::CELLIST {
 // Initialized data (arrays, structs, tables)
 // =============================================================================
 
-char s___AUCELLIST___00741f2c[16] = {
+char gszTypeNameCELLIST[16] = {
     '.',
     '?',
     'A',
@@ -744,7 +744,7 @@ char s___AUCELLIST___00741f2c[16] = {
     '\x00',
     '\x00',
     '\x00'
-}; D2_GLOBAL_GUARD(s___AUCELLIST___00741f2c, "D2CMP::SRC::CelCmp::CELLIST::s___AUCELLIST___00741f2c");
+}; D2_GLOBAL_GUARD(gszTypeNameCELLIST, "D2CMP::SRC::CelCmp::CELLIST::gszTypeNameCELLIST");
 
 } // namespace D2CMP::SRC::CelCmp::CELLIST
 
@@ -754,7 +754,7 @@ namespace D2CMP {
 // Initialized data (arrays, structs, tables)
 // =============================================================================
 
-char s___AV__TSExplicitList_UCELLIST____00741f44[48] = {
+char gszTypeNameExplicitListCELLIST[48] = {
     '.',
     '?',
     'A',
@@ -803,7 +803,7 @@ char s___AV__TSExplicitList_UCELLIST____00741f44[48] = {
     '\x00',
     '\x00',
     '\x00'
-}; D2_GLOBAL_GUARD(s___AV__TSExplicitList_UCELLIST____00741f44, "D2CMP::s___AV__TSExplicitList_UCELLIST____00741f44");
+}; D2_GLOBAL_GUARD(gszTypeNameExplicitListCELLIST, "D2CMP::gszTypeNameExplicitListCELLIST");
 
 } // namespace D2CMP
 
@@ -813,7 +813,7 @@ namespace D2CMP::Draw {
 // Initialized data (arrays, structs, tables)
 // =============================================================================
 
-char s___AV__TSHashObjectChunk_UCELLIST_00741fb4[52] = {
+char gszTypeNameHashObjectChunkCELLIST[52] = {
     '.',
     '?',
     'A',
@@ -866,7 +866,7 @@ char s___AV__TSHashObjectChunk_UCELLIST_00741fb4[52] = {
     '@',
     '@',
     '\x00'
-}; D2_GLOBAL_GUARD(s___AV__TSHashObjectChunk_UCELLIST_00741fb4, "D2CMP::Draw::s___AV__TSHashObjectChunk_UCELLIST_00741fb4");
+}; D2_GLOBAL_GUARD(gszTypeNameHashObjectChunkCELLIST, "D2CMP::Draw::gszTypeNameHashObjectChunkCELLIST");
 
 } // namespace D2CMP::Draw
 

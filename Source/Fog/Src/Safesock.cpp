@@ -37,7 +37,7 @@ static_assert(sizeof(void*) != 4 || sizeof(::D2NetDataStrc) == 0x78, "D2_NEW_AT(
 #endif
 
 
-static char cp_0075d040[256] = {}; D2_STATIC_GUARD(cp_0075d040, "cp_0075d040");
+static char gszLocalIp[256] = {}; D2_STATIC_GUARD(gszLocalIp, "gszLocalIp");
 
 namespace Fog::Src::Safesock {
 
@@ -131,14 +131,14 @@ D2NetDataStrc * __fastcall Create(char * szHostName, u_short nPort, LPTHREAD_STA
       pSafesockStrc->bConnected = 1;
       pSafesockStrc->bInit = 0;
     }
-    if (cp_0075d040[0] == '\0' || !inet_addr(cp_0075d040)) {
+    if (gszLocalIp[0] == '\0' || !inet_addr(gszLocalIp)) {
       sockaddr_in sockName;
       int nSockNameLen = sizeof(sockName);
       nResult = getsockname(hSocket, (sockaddr*)&sockName, &nSockNameLen);
       if (nResult != SOCKET_ERROR) {
         char* pSrcIp;
         pSrcIp = inet_ntoa(sockName.sin_addr);
-        strcpy(cp_0075d040, pSrcIp);
+        strcpy(gszLocalIp, pSrcIp);
       }
     }
     if (pThreadProc) {
@@ -345,9 +345,9 @@ char * __stdcall GetLocalIp() {
     }
 
     char* szIpAddress = inet_ntoa((in_addr)sLocalSockAddr.sin_addr);
-    sprintf(cp_0075d040, "%s", szIpAddress);
+    sprintf(gszLocalIp, "%s", szIpAddress);
     ::WSACleanup();
-    return cp_0075d040;
+    return gszLocalIp;
 }
 
 // 1.14d mac: 002f31e5
@@ -397,7 +397,7 @@ char * __fastcall InetNameToIp(char * szText) {
       char* pSrcIp;
       copy_resolved_ip:
       /* in_addr in for inet_ntoa */ pSrcIp = inet_ntoa((in_addr)((_union_1226*)*pHostEnt->h_addr_list)->S_un_b);
-      pDstIp = cp_0075d040;
+      pDstIp = gszLocalIp;
       do {
         cChar = *pSrcIp;
         *pDstIp = cChar;
@@ -409,7 +409,7 @@ char * __fastcall InetNameToIp(char * szText) {
         ::WSACleanup();
       }
 
-      return cp_0075d040;
+      return gszLocalIp;
     }
 
     nResult = WSAGetLastError();

@@ -44,14 +44,14 @@ namespace Bnclient::_net_sid {
 
 // 1.14d mac: 00055ce0
 int __fastcall GetState(intptr_t * pOutState) {
-    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_00882004);
+    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gBnMessQueueCritSect);
     *pOutState = g_nBattleNetConnectionState;
     pOutState[1] = (intptr_t)g_nBattleNetConnectionData;
     if (g_nBattleNetConnectionState == 0x1b) {
       pOutState[1] = (intptr_t)g_szBnetConnectionStateString;
     }
 
-    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_00882004);
+    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gBnMessQueueCritSect);
     return 1;
 }
 

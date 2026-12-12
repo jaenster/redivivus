@@ -82,7 +82,7 @@ template<> ::CELLIST * TSExplicitList<CELLIST, -572662307>::DeleteNode(::CELLIST
     intptr_t uReturnLink = pLinkField->m_next;
     ::CELLIST* pNextNode = (::CELLIST*)(uReturnLink <= 0 ? 0 : uReturnLink); // steer-ok: the asm computes the returned node before UnlinkAll and keeps it in ebx
     pNode->Destructor();
-    Storm::Source::SMem::SMemFree(pNode, D2CMP::SRC::CelCmp::CELLIST::s___AUCELLIST___00741f2c, -2, 0);
+    Storm::Source::SMem::SMemFree(pNode, D2CMP::SRC::CelCmp::CELLIST::gszTypeNameCELLIST, -2, 0);
     return pNextNode;
 }
 
@@ -116,7 +116,7 @@ template<> __attribute__((noinline)) inline void TSGrowableArray<TSExplicitList<
       return;
     }
 
-    Storm::Source::SMem::SMemFree(this->m_data, D2CMP::s___AV__TSExplicitList_UCELLIST____00741f44, -2, 0);
+    Storm::Source::SMem::SMemFree(this->m_data, D2CMP::gszTypeNameExplicitListCELLIST, -2, 0);
 }
 
 // codegen-chosen: a compiler barrier ahead of each node test, so the slot is re-read every step and
@@ -256,7 +256,7 @@ intptr_t __fastcall InitTerminator5(StormLinkedListStrc * pList) {
 }
 
 template<> ::CELLIST * TSExplicitList<CELLIST, -572662307>::NewNode(uint32_t nLocation, uint32_t nExtraBytes, uint32_t dwFlags) {
-    ::CELLIST* pAlloc = (::CELLIST*)Storm::Source::SMem::SMemAlloc(nExtraBytes + sizeof(::CELLIST), D2CMP::SRC::CelCmp::CELLIST::s___AUCELLIST___00741f2c, -2, dwFlags | 8);
+    ::CELLIST* pAlloc = (::CELLIST*)Storm::Source::SMem::SMemAlloc(nExtraBytes + sizeof(::CELLIST), D2CMP::SRC::CelCmp::CELLIST::gszTypeNameCELLIST, -2, dwFlags | 8);
     ::CELLIST* pNewEntry;
     if (pAlloc) {
       pAlloc->m_linktoslot.m_prevlink = 0;
@@ -283,7 +283,7 @@ template<> ::CELLIST * TSExplicitList<CELLIST, -572662307>::NewNode(uint32_t nLo
 
 // @blizzard TSHashTable<CELLIST,HASHKEY_NONE>::InternalNew (STORM.H)
 template<> ::CELLIST * TSHashTable<CELLIST, HASHKEY_NONE>::InternalNew(TSExplicitList<::CELLIST, -572662307>* pList, uint32_t nExtraBytes, uint32_t dwFlags) {
-    ::CELLIST* pAlloc = (::CELLIST*)Storm::Source::SMem::SMemAlloc(nExtraBytes + sizeof(::CELLIST), D2CMP::SRC::CelCmp::CELLIST::s___AUCELLIST___00741f2c, -2, dwFlags | 8);
+    ::CELLIST* pAlloc = (::CELLIST*)Storm::Source::SMem::SMemAlloc(nExtraBytes + sizeof(::CELLIST), D2CMP::SRC::CelCmp::CELLIST::gszTypeNameCELLIST, -2, dwFlags | 8);
     ::CELLIST* pNewEntry;
     if (pAlloc) {
       pAlloc->Constructor();
@@ -305,7 +305,7 @@ template<> ::CELLIST * TSHashTable<CELLIST, HASHKEY_NONE>::InternalNew(TSExplici
 // @blizzard TSHashTable<CELLIST,HASHKEY_NONE>::InternalDelete (STORM.H)
 template<> void TSHashTable<CELLIST, HASHKEY_NONE>::InternalDelete(::CELLIST * pNode) {
     pNode->Destructor();
-    Storm::Source::SMem::SMemFree(pNode, D2CMP::SRC::CelCmp::CELLIST::s___AUCELLIST___00741f2c, -2, 0);
+    Storm::Source::SMem::SMemFree(pNode, D2CMP::SRC::CelCmp::CELLIST::gszTypeNameCELLIST, -2, 0);
 }
 
 template<> TSGrowableArray<TSExplicitList<CELLIST, -572662307>> * TSGrowableArray<TSExplicitList<CELLIST, -572662307>>::ScalarDeletingDestructor(uint32_t dwFlags) {
@@ -368,7 +368,7 @@ template void __fastcall TSGrowableArray<CELLIST>::CopyConstructElement(::CELLIS
 // @blizzard TSHashTableReuse<CELLIST,HASHKEY_NONE,0>::InternalDelete (STORM.H)
 template<> void TSHashTableReuse<CELLIST, HASHKEY_NONE, 0>::InternalDelete(::CELLIST * pNode) {
     pNode->Destructor();
-    Storm::Source::SMem::SMemFree(pNode, D2CMP::SRC::CelCmp::CELLIST::s___AUCELLIST___00741f2c, -2, 0);
+    Storm::Source::SMem::SMemFree(pNode, D2CMP::SRC::CelCmp::CELLIST::gszTypeNameCELLIST, -2, 0);
 }
 
 // Resize the pool block array to nNewCapacity slots; realloc or alloc+copy; re-init moved nodes
@@ -379,9 +379,9 @@ template<> __attribute__((noinline)) inline void TSGrowableArray<CELLIST>::Reall
     }
 
     this->m_alloc = nAlloc;
-    this->m_data = (::CELLIST*)Storm::Source::SMem::SMemReAlloc((uint32_t*)pOldData, nAlloc * sizeof(::CELLIST), D2CMP::SRC::CelCmp::CELLIST::s___AUCELLIST___00741f2c, -2, 0x10);
+    this->m_data = (::CELLIST*)Storm::Source::SMem::SMemReAlloc((uint32_t*)pOldData, nAlloc * sizeof(::CELLIST), D2CMP::SRC::CelCmp::CELLIST::gszTypeNameCELLIST, -2, 0x10);
     if (!this->m_data) {
-      this->m_data = (::CELLIST*)Storm::Source::SMem::SMemAlloc(nAlloc * sizeof(::CELLIST), D2CMP::SRC::CelCmp::CELLIST::s___AUCELLIST___00741f2c, -2, 0);
+      this->m_data = (::CELLIST*)Storm::Source::SMem::SMemAlloc(nAlloc * sizeof(::CELLIST), D2CMP::SRC::CelCmp::CELLIST::gszTypeNameCELLIST, -2, 0);
       if (pOldData) {
         uint32_t nCount = nAlloc >= this->m_count ? this->m_count : nAlloc;
         for (uint32_t i = 0; i < nCount; i++) {
@@ -389,7 +389,7 @@ template<> __attribute__((noinline)) inline void TSGrowableArray<CELLIST>::Reall
           pOldData[i].Destructor();
         }
 
-        Storm::Source::SMem::SMemFree(pOldData, D2CMP::SRC::CelCmp::CELLIST::s___AUCELLIST___00741f2c, -2, 0);
+        Storm::Source::SMem::SMemFree(pOldData, D2CMP::SRC::CelCmp::CELLIST::gszTypeNameCELLIST, -2, 0);
       }
     }
 }
@@ -471,7 +471,7 @@ TSHashObjectChunk<::CELLIST, HASHKEY_NONE> * __fastcall Unknown10(TSHashObjectCh
 }
 
 template<> TSHashObjectChunk<::CELLIST, HASHKEY_NONE>* TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, 16>::NewNode(uint32_t nLocation, uint32_t nExtraBytes, uint32_t dwFlags) {
-    TSHashObjectChunk<::CELLIST, HASHKEY_NONE>* pNewChunkNew = (TSHashObjectChunk<::CELLIST, HASHKEY_NONE>*)Storm::Source::SMem::SMemAlloc(nExtraBytes + sizeof(TSHashObjectChunk<::CELLIST, HASHKEY_NONE>), D2CMP::Draw::s___AV__TSHashObjectChunk_UCELLIST_00741fb4, -2, dwFlags | 8);
+    TSHashObjectChunk<::CELLIST, HASHKEY_NONE>* pNewChunkNew = (TSHashObjectChunk<::CELLIST, HASHKEY_NONE>*)Storm::Source::SMem::SMemAlloc(nExtraBytes + sizeof(TSHashObjectChunk<::CELLIST, HASHKEY_NONE>), D2CMP::Draw::gszTypeNameHashObjectChunkCELLIST, -2, dwFlags | 8);
     TSHashObjectChunk<::CELLIST, HASHKEY_NONE>* pNewChunk;
     if (pNewChunkNew) {
       pNewChunkNew->nArrayAlloc = 0;
@@ -493,7 +493,7 @@ template<> TSHashObjectChunk<::CELLIST, HASHKEY_NONE>* TSExplicitList<TSHashObje
 
 // @blizzard TSHashTableReuse<CELLIST,HASHKEY_NONE,0>::InternalNew (STORM.H)
 template<> ::CELLIST * TSHashTableReuse<CELLIST, HASHKEY_NONE, 0>::InternalNew(TSExplicitList<::CELLIST, -572662307>* pList, uint32_t nExtraBytes, uint32_t dwFlags) {
-    ::CELLIST* pAlloc = (::CELLIST*)Storm::Source::SMem::SMemAlloc(nExtraBytes + sizeof(::CELLIST), D2CMP::SRC::CelCmp::CELLIST::s___AUCELLIST___00741f2c, -2, dwFlags | 8);
+    ::CELLIST* pAlloc = (::CELLIST*)Storm::Source::SMem::SMemAlloc(nExtraBytes + sizeof(::CELLIST), D2CMP::SRC::CelCmp::CELLIST::gszTypeNameCELLIST, -2, dwFlags | 8);
     ::CELLIST* pNewEntry;
     if (pAlloc) {
       pAlloc->Constructor();

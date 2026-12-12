@@ -32,7 +32,7 @@ HANDLE hClientConnectionThread = 0; D2_GLOBAL_GUARD(hClientConnectionThread, "hC
 static D2OnePacketClientStrc * pD2PacketClient_from_0xAF = 0; D2_STATIC_GUARD(pD2PacketClient_from_0xAF, "pD2PacketClient_from_0xAF");
 HANDLE SERVER_THREAD = 0; D2_GLOBAL_GUARD(SERVER_THREAD, "SERVER_THREAD");
 static D2OnePacketClientStrc * pD2PacketClient_to_0xAE = 0; D2_STATIC_GUARD(pD2PacketClient_to_0xAE, "pD2PacketClient_to_0xAE");
-_RTL_CRITICAL_SECTION lpCriticalSection_00882ce8 = {}; D2_GLOBAL_GUARD(lpCriticalSection_00882ce8, "lpCriticalSection_00882ce8");
+_RTL_CRITICAL_SECTION gNetClientCritSect = {}; D2_GLOBAL_GUARD(gNetClientCritSect, "gNetClientCritSect");
 static uint32_t gbClientConnectionShutdown = 0; D2_STATIC_GUARD(gbClientConnectionShutdown, "gbClientConnectionShutdown");
 
 namespace D2Net::SRC::Client {
@@ -45,9 +45,9 @@ void __fastcall SetConnected(int32_t bConnected) {
       return;
     }
 
-    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_00882ce8);
+    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gNetClientCritSect);
     ::D2Net::SRC::Client::gbClientConnected = bConnected;
-    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_00882ce8);
+    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gNetClientCritSect);
 }
 
 // Gets client connection timeout value from gnNetConnectionTimeoutMs. Thread-safe read via critical section. Returns 1 for singleplayer, 0 if no packet buffer.
@@ -61,9 +61,9 @@ int32_t __stdcall IsConnected() {
       return 0;
     }
 
-    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_00882ce8);
+    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gNetClientCritSect);
     int nTimeoutMs = ::D2Net::SRC::Client::gbClientConnected;
-    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_00882ce8);
+    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gNetClientCritSect);
     return nTimeoutMs;
 }
 
@@ -100,7 +100,7 @@ DWORD __stdcall ServerConnectionThreadLpStartAddress(void * lpThreadParam) {
 // Not in the 1.14d Mac binary; ConnectToServer (002dd101) starts the thread itself.
 // Creates server connection thread. Spawns thread via CreateThread with ServerConnectionThreadLpStartAddress entry point, stores handle in SERVER_THREAD.
 static HANDLE __stdcall CreateServerConnectionThread(void * pThreadParam) {
-    /* LPDWORD lpThreadId for CreateThread */ /* DWORD dwCreationFlags for CreateThread */ /* LPVOID lpParameter for CreateThread */ /* LPTHREAD_START_ROUTINE lpStartAddress for CreateThread */ /* SIZE_T dwStackSize for CreateThread */ /* LPSECURITY_ATTRIBUTES lpThreadAttributes for CreateThread */ SERVER_THREAD = CreateThread((LPSECURITY_ATTRIBUTES)0x0, 0, (LPTHREAD_START_ROUTINE)ServerConnectionThreadLpStartAddress, pThreadParam, 0, (LPDWORD)&::D2Net::SRC::Client::lpThreadId_00882b30);
+    /* LPDWORD lpThreadId for CreateThread */ /* DWORD dwCreationFlags for CreateThread */ /* LPVOID lpParameter for CreateThread */ /* LPTHREAD_START_ROUTINE lpStartAddress for CreateThread */ /* SIZE_T dwStackSize for CreateThread */ /* LPSECURITY_ATTRIBUTES lpThreadAttributes for CreateThread */ SERVER_THREAD = CreateThread((LPSECURITY_ATTRIBUTES)0x0, 0, (LPTHREAD_START_ROUTINE)ServerConnectionThreadLpStartAddress, pThreadParam, 0, (LPDWORD)&::D2Net::SRC::Client::gdwNetThreadId);
     return SERVER_THREAD;
 }
 #endif
@@ -110,7 +110,7 @@ static HANDLE __stdcall CreateServerConnectionThread(void * pThreadParam) {
 void __stdcall ConnectToServer(eD2GSConnectionType neD2GSConnectionType, char * szIpAddress) {
     /* LPCRITICAL_SECTION lpCriticalSection for InitializeCriticalSection */ pD2PacketClient_to_0xAE = 0;
     pD2PacketClient_from_0xAF = 0;
-    InitializeCriticalSection(&lpCriticalSection_00882ce8);
+    InitializeCriticalSection(&gNetClientCritSect);
     pD2PacketsClientBuffer = D2_NEW_AT(D2PacketsClientStrc, ".\\SRC\\Client.cpp", 200);
     memset(pD2PacketsClientBuffer, 0, sizeof(D2PacketsClientStrc));
     ::D2Net::Game::Server::SetD2GSConnectionType(neD2GSConnectionType);
@@ -121,9 +121,9 @@ void __stdcall ConnectToServer(eD2GSConnectionType neD2GSConnectionType, char * 
     }
 
 #if !defined(_WIN32) && D2_MAC_CARBON
-    SERVER_THREAD = CreateThread((LPSECURITY_ATTRIBUTES)0x0, 0, (LPTHREAD_START_ROUTINE)ServerConnectionThreadLpStartAddress, szIpAddress, 0, (LPDWORD)&::D2Net::SRC::Client::lpThreadId_00882b30, "ConnectThread");
+    SERVER_THREAD = CreateThread((LPSECURITY_ATTRIBUTES)0x0, 0, (LPTHREAD_START_ROUTINE)ServerConnectionThreadLpStartAddress, szIpAddress, 0, (LPDWORD)&::D2Net::SRC::Client::gdwNetThreadId, "ConnectThread");
 #else
-    /* LPDWORD lpThreadId for CreateThread */ /* DWORD dwCreationFlags for CreateThread */ /* LPVOID lpParameter for CreateThread */ /* LPTHREAD_START_ROUTINE lpStartAddress for CreateThread */ /* SIZE_T dwStackSize for CreateThread */ /* LPSECURITY_ATTRIBUTES lpThreadAttributes for CreateThread */ SERVER_THREAD = CreateThread((LPSECURITY_ATTRIBUTES)0x0, 0, (LPTHREAD_START_ROUTINE)ServerConnectionThreadLpStartAddress, szIpAddress, 0, (LPDWORD)&::D2Net::SRC::Client::lpThreadId_00882b30);
+    /* LPDWORD lpThreadId for CreateThread */ /* DWORD dwCreationFlags for CreateThread */ /* LPVOID lpParameter for CreateThread */ /* LPTHREAD_START_ROUTINE lpStartAddress for CreateThread */ /* SIZE_T dwStackSize for CreateThread */ /* LPSECURITY_ATTRIBUTES lpThreadAttributes for CreateThread */ SERVER_THREAD = CreateThread((LPSECURITY_ATTRIBUTES)0x0, 0, (LPTHREAD_START_ROUTINE)ServerConnectionThreadLpStartAddress, szIpAddress, 0, (LPDWORD)&::D2Net::SRC::Client::gdwNetThreadId);
 #endif
 }
 
@@ -131,18 +131,18 @@ void __stdcall ConnectToServer(eD2GSConnectionType neD2GSConnectionType, char * 
 // @sourcefile .\SRC\Client.cpp
 // 1.14d mac: 002dd1d7
 void __stdcall ShutdownConnection() {
-    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_00882ce8);
+    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gNetClientCritSect);
     if (pD2PacketsClientBuffer) {
       D2_FREE_AT(pD2PacketsClientBuffer, ".\\SRC\\Client.cpp", 0xda);
     }
 
     /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ pD2PacketsClientBuffer = 0;
     gbClientConnectionShutdown = 1;
-    LeaveCriticalSection(&lpCriticalSection_00882ce8);
+    LeaveCriticalSection(&gNetClientCritSect);
     /* DWORD dwMilliseconds for WaitForSingleObject */ /* HANDLE hHandle for WaitForSingleObject */ WaitForSingleObject(hClientConnectionThread, 6000);
-    ::D2Net::SRC::D2Net::FreeAllClientD2Packets(&lpCriticalSection_00882ce8, &pD2PacketClient_from_0xAF);
-    ::D2Net::SRC::D2Net::FreeAllClientD2Packets(&lpCriticalSection_00882ce8, &pD2PacketClient_to_0xAE);
-    /* LPCRITICAL_SECTION lpCriticalSection for DeleteCriticalSection */ DeleteCriticalSection(&lpCriticalSection_00882ce8);
+    ::D2Net::SRC::D2Net::FreeAllClientD2Packets(&gNetClientCritSect, &pD2PacketClient_from_0xAF);
+    ::D2Net::SRC::D2Net::FreeAllClientD2Packets(&gNetClientCritSect, &pD2PacketClient_to_0xAE);
+    /* LPCRITICAL_SECTION lpCriticalSection for DeleteCriticalSection */ DeleteCriticalSection(&gNetClientCritSect);
     BOOL BVar1 = ::D2Net::Game::Server::CheckIfConnectionTypeIsSinglePlayer();
     if (BVar1) {
       return;
@@ -158,13 +158,13 @@ void __stdcall ShutdownConnection() {
 }
 
 uint32_t __stdcall ExtractPacketSizeTo0xAE(char * pBytes, uint32_t nSize) {
-    uint32_t nPacketSize = ::D2Net::SRC::D2Net::ExtractPacketSize((LPCRITICAL_SECTION*)&lpCriticalSection_00882ce8, &pD2PacketClient_to_0xAE, pBytes, nSize);
+    uint32_t nPacketSize = ::D2Net::SRC::D2Net::ExtractPacketSize((LPCRITICAL_SECTION*)&gNetClientCritSect, &pD2PacketClient_to_0xAE, pBytes, nSize);
     return nPacketSize;
 }
 
 // 1.14d mac: 002dd2e9
 uint32_t __stdcall ExtractPacketSizeFrom0xAE(char * pBytes, uint32_t nSize) {
-    uint32_t nPacketSize = ::D2Net::SRC::D2Net::ExtractPacketSize((LPCRITICAL_SECTION*)&lpCriticalSection_00882ce8, &pD2PacketClient_from_0xAF, pBytes, nSize);
+    uint32_t nPacketSize = ::D2Net::SRC::D2Net::ExtractPacketSize((LPCRITICAL_SECTION*)&gNetClientCritSect, &pD2PacketClient_from_0xAF, pBytes, nSize);
     return nPacketSize;
 }
 
@@ -241,9 +241,9 @@ void ClearClientConnectedOnSocketError() {
       return;
     }
 
-    EnterCriticalSection(&lpCriticalSection_00882ce8);
+    EnterCriticalSection(&gNetClientCritSect);
     ::D2Net::SRC::Client::gbClientConnected = 0;
-    LeaveCriticalSection(&lpCriticalSection_00882ce8);
+    LeaveCriticalSection(&gNetClientCritSect);
 }
 
 void ClearClientConnected() {
@@ -252,9 +252,9 @@ void ClearClientConnected() {
       return;
     }
 
-    EnterCriticalSection(&lpCriticalSection_00882ce8);
+    EnterCriticalSection(&gNetClientCritSect);
     ::D2Net::SRC::Client::gbClientConnected = 0;
-    LeaveCriticalSection(&lpCriticalSection_00882ce8);
+    LeaveCriticalSection(&gNetClientCritSect);
 }
 
 // lpStartAddress parameter of CreateThread
@@ -281,9 +281,9 @@ DWORD __stdcall ThreadClientToServer(void * lpThreadParam) {
         if (nResult == -1) {
           WSAGetLastError();
           if (!::D2Net::Game::Server::CheckIfConnectionTypeIsSinglePlayer()) {
-            EnterCriticalSection(&lpCriticalSection_00882ce8);
+            EnterCriticalSection(&gNetClientCritSect);
             ::D2Net::SRC::Client::gbClientConnected = 0;
-            LeaveCriticalSection(&lpCriticalSection_00882ce8);
+            LeaveCriticalSection(&gNetClientCritSect);
           }
         } else if (__WSAFDIsSet(::D2Net::SRC::Client::CLIENT_SocketToServer, &fdSetRead)) {
           if (gbClientConnectionShutdown) {
@@ -291,7 +291,7 @@ DWORD __stdcall ThreadClientToServer(void * lpThreadParam) {
             return 0;
           }
 
-          EnterCriticalSection(&lpCriticalSection_00882ce8);
+          EnterCriticalSection(&gNetClientCritSect);
           if (bCompressedMode) {
             nResult = recv(::D2Net::SRC::Client::CLIENT_SocketToServer, (char*)&aCompressedBuf[nBuffered], 1460, 0);
             if (nResult > 0) {
@@ -330,23 +330,23 @@ DWORD __stdcall ThreadClientToServer(void * lpThreadParam) {
               bCompressedMode = ParseReceiveBufferIntoPacketQueues();
             }
           }
-          LeaveCriticalSection(&lpCriticalSection_00882ce8);
+          LeaveCriticalSection(&gNetClientCritSect);
 
           if (nResult == -1) {
             WSAGetLastError();
             if (!::D2Net::Game::Server::CheckIfConnectionTypeIsSinglePlayer()) {
-              EnterCriticalSection(&lpCriticalSection_00882ce8);
+              EnterCriticalSection(&gNetClientCritSect);
               ::D2Net::SRC::Client::gbClientConnected = 0;
-              LeaveCriticalSection(&lpCriticalSection_00882ce8);
+              LeaveCriticalSection(&gNetClientCritSect);
             }
             OutputDebugStringA("Client thread close #5\n");
             return 0;
           }
           if (!nResult) {
             if (!::D2Net::Game::Server::CheckIfConnectionTypeIsSinglePlayer()) {
-              EnterCriticalSection(&lpCriticalSection_00882ce8);
+              EnterCriticalSection(&gNetClientCritSect);
               ::D2Net::SRC::Client::gbClientConnected = 0;
-              LeaveCriticalSection(&lpCriticalSection_00882ce8);
+              LeaveCriticalSection(&gNetClientCritSect);
             }
             OutputDebugStringA("Client thread close #6\n");
             return 0;
@@ -373,9 +373,9 @@ static int32_t sSendPacketToD2GSOnline(char * pBytes, uint32_t nSize) {
       WSAGetLastError();
       BVar1 = ::D2Net::Game::Server::CheckIfConnectionTypeIsSinglePlayer();
       if (!BVar1) {
-        /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_00882ce8);
+        /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gNetClientCritSect);
         /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ ::D2Net::SRC::Client::gbClientConnected = 0;
-        LeaveCriticalSection(&lpCriticalSection_00882ce8);
+        LeaveCriticalSection(&gNetClientCritSect);
       }
 
       nSendResult = 0;

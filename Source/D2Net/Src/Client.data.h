@@ -19,4 +19,4 @@ extern HANDLE SERVER_THREAD;
 // lpCriticalSection parameter of InitializeCriticalSection
 // lpCriticalSection parameter of LeaveCriticalSection
 // lpCriticalSection parameter of EnterCriticalSection
-extern _RTL_CRITICAL_SECTION lpCriticalSection_00882ce8;
+extern _RTL_CRITICAL_SECTION gNetClientCritSect;

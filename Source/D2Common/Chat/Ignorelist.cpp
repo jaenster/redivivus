@@ -235,7 +235,7 @@ template<> ::MappingEntryNode * TSExplicitList<MappingEntryNode, -572662307>::De
     }
 
     pNode->Destructor();
-    Storm::Source::SMem::SMemFree(pNode, D2Common::Chat::Ignorelist::MappingEntryNode::s___AUMappingEntryNode___0074362c, -2, 0);
+    Storm::Source::SMem::SMemFree(pNode, D2Common::Chat::Ignorelist::MappingEntryNode::gszTypeNameMappingEntryNode, -2, 0);
     return pNextNode;
 }
 
@@ -356,7 +356,7 @@ template<> ::StringEntryNode * TSExplicitList<StringEntryNode, -572662307>::Dele
     TSLink<::StringEntryNode>* pLink = pNode ? (TSLink<::StringEntryNode>*)((intptr_t)&pNode->m_hashval + this->m_linkoffset) : &this->m_terminator;
     ::StringEntryNode* pNextNode = (::StringEntryNode*)(pLink->m_next <= 0 ? 0 : pLink->m_next);
     pNode->Destructor();
-    Storm::Source::SMem::SMemFree(pNode, D2Common::Chat::Ignorelist::StringEntryNode::s___AUStringEntryNode___0074364c, -2, 0);
+    Storm::Source::SMem::SMemFree(pNode, D2Common::Chat::Ignorelist::StringEntryNode::gszTypeNameStringEntryNode, -2, 0);
     return pNextNode;
 }
 
@@ -409,9 +409,9 @@ template<> __attribute__((noinline)) inline void TSGrowableArray<TSExplicitList<
     }
 
     this->m_alloc = nAlloc;
-    this->m_data = (TSExplicitList<::StringEntryNode, -572662307>*)Storm::Source::SMem::SMemReAlloc((uint32_t*)pOldData, nAlloc * sizeof(TSExplicitList<::StringEntryNode, -572662307>), D2Common::s___AV__TSExplicitList_UStringEntr_0074366c, -2, 0x10);
+    this->m_data = (TSExplicitList<::StringEntryNode, -572662307>*)Storm::Source::SMem::SMemReAlloc((uint32_t*)pOldData, nAlloc * sizeof(TSExplicitList<::StringEntryNode, -572662307>), D2Common::gszTypeNameExplicitListStringEntryNode, -2, 0x10);
     if (!this->m_data) {
-      this->m_data = (TSExplicitList<::StringEntryNode, -572662307>*)Storm::Source::SMem::SMemAlloc(nAlloc * sizeof(TSExplicitList<::StringEntryNode, -572662307>), D2Common::s___AV__TSExplicitList_UStringEntr_0074366c, -2, 0);
+      this->m_data = (TSExplicitList<::StringEntryNode, -572662307>*)Storm::Source::SMem::SMemAlloc(nAlloc * sizeof(TSExplicitList<::StringEntryNode, -572662307>), D2Common::gszTypeNameExplicitListStringEntryNode, -2, 0);
       if (pOldData) {
         uint32_t nCount = nAlloc >= this->m_count ? this->m_count : nAlloc;
         for (uint32_t i = 0; i < nCount; i++) {
@@ -419,7 +419,7 @@ template<> __attribute__((noinline)) inline void TSGrowableArray<TSExplicitList<
           pOldData[i].Destructor();
         }
 
-        Storm::Source::SMem::SMemFree(pOldData, D2Common::s___AV__TSExplicitList_UStringEntr_0074366c, -2, 0);
+        Storm::Source::SMem::SMemFree(pOldData, D2Common::gszTypeNameExplicitListStringEntryNode, -2, 0);
       }
     }
 }
@@ -484,7 +484,7 @@ template<> __attribute__((noinline)) inline void TSGrowableArray<TSExplicitList<
       return;
     }
 
-    Storm::Source::SMem::SMemFree(this->m_data, D2Common::s___AV__TSExplicitList_UStringEntr_0074366c, -2, 0);
+    Storm::Source::SMem::SMemFree(this->m_data, D2Common::gszTypeNameExplicitListStringEntryNode, -2, 0);
 }
 
 // stpl-orphan: a COMDAT copy in TSExplicitList<MappingEntryNode, -572662307> that no member owns
@@ -529,9 +529,9 @@ template<> __attribute__((noinline)) inline void TSGrowableArray<TSExplicitList<
     }
 
     this->m_alloc = nAlloc;
-    this->m_data = (TSExplicitList<::MappingEntryNode, -572662307>*)Storm::Source::SMem::SMemReAlloc((uint32_t*)pOldData, nAlloc * sizeof(TSExplicitList<::MappingEntryNode, -572662307>), D2Common::Chat::Ignorelist::s___AV__TSExplicitList_UMappingEnt_007436ac, -2, 0x10);
+    this->m_data = (TSExplicitList<::MappingEntryNode, -572662307>*)Storm::Source::SMem::SMemReAlloc((uint32_t*)pOldData, nAlloc * sizeof(TSExplicitList<::MappingEntryNode, -572662307>), D2Common::Chat::Ignorelist::gszTypeNameExplicitListMappingEntryNode, -2, 0x10);
     if (!this->m_data) {
-      this->m_data = (TSExplicitList<::MappingEntryNode, -572662307>*)Storm::Source::SMem::SMemAlloc(nAlloc * sizeof(TSExplicitList<::MappingEntryNode, -572662307>), D2Common::Chat::Ignorelist::s___AV__TSExplicitList_UMappingEnt_007436ac, -2, 0);
+      this->m_data = (TSExplicitList<::MappingEntryNode, -572662307>*)Storm::Source::SMem::SMemAlloc(nAlloc * sizeof(TSExplicitList<::MappingEntryNode, -572662307>), D2Common::Chat::Ignorelist::gszTypeNameExplicitListMappingEntryNode, -2, 0);
       if (pOldData) {
         uint32_t nCount = nAlloc >= this->m_count ? this->m_count : nAlloc;
         for (uint32_t i = 0; i < nCount; i++) {
@@ -539,7 +539,7 @@ template<> __attribute__((noinline)) inline void TSGrowableArray<TSExplicitList<
           pOldData[i].Destructor();
         }
 
-        Storm::Source::SMem::SMemFree(pOldData, D2Common::Chat::Ignorelist::s___AV__TSExplicitList_UMappingEnt_007436ac, -2, 0);
+        Storm::Source::SMem::SMemFree(pOldData, D2Common::Chat::Ignorelist::gszTypeNameExplicitListMappingEntryNode, -2, 0);
       }
     }
 }
@@ -595,7 +595,7 @@ template<> __attribute__((noinline)) inline void TSGrowableArray<TSExplicitList<
       return;
     }
 
-    Storm::Source::SMem::SMemFree(this->m_data, D2Common::Chat::Ignorelist::s___AV__TSExplicitList_UMappingEnt_007436ac, -2, 0);
+    Storm::Source::SMem::SMemFree(this->m_data, D2Common::Chat::Ignorelist::gszTypeNameExplicitListMappingEntryNode, -2, 0);
 }
 
 template<> __attribute__((noinline)) inline void TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>>::SetCount(uint32_t nCount) {
@@ -804,7 +804,7 @@ template<> TSHashTable<StringEntryNode, HASHKEY_STRI>::~TSHashTable() {
 template TSHashObject<::StringEntryNode, ::HASHKEY_STRI>* TSHashObject<StringEntryNode, HASHKEY_STRI>::Constructor();
 
 template<> ::StringEntryNode * TSExplicitList<StringEntryNode, -572662307>::NewNode(uint32_t nLocation, uint32_t nExtraBytes, uint32_t dwFlags) {
-    ::StringEntryNode* pNodeNew = (::StringEntryNode*)Storm::Source::SMem::SMemAlloc(nExtraBytes + sizeof(::StringEntryNode), D2Common::Chat::Ignorelist::StringEntryNode::s___AUStringEntryNode___0074364c, -2, dwFlags | 8);
+    ::StringEntryNode* pNodeNew = (::StringEntryNode*)Storm::Source::SMem::SMemAlloc(nExtraBytes + sizeof(::StringEntryNode), D2Common::Chat::Ignorelist::StringEntryNode::gszTypeNameStringEntryNode, -2, dwFlags | 8);
     ::StringEntryNode* pNode;
     if (pNodeNew) {
       pNodeNew->m_linktoslot.m_prevlink = 0;
@@ -825,7 +825,7 @@ template<> ::StringEntryNode * TSExplicitList<StringEntryNode, -572662307>::NewN
 
 // @blizzard TSHashTable<StringEntryNode,HASHKEY_STRI>::InternalNew (STORM.H)
 template<> ::StringEntryNode * TSHashTable<StringEntryNode, HASHKEY_STRI>::InternalNew(TSExplicitList<::StringEntryNode, -572662307>* pList, uint32_t nExtraBytes, uint32_t dwFlags) {
-    ::StringEntryNode* pAlloc = (::StringEntryNode*)Storm::Source::SMem::SMemAlloc(nExtraBytes + sizeof(StringEntryNode), D2Common::Chat::Ignorelist::StringEntryNode::s___AUStringEntryNode___0074364c, -2, dwFlags | 8);
+    ::StringEntryNode* pAlloc = (::StringEntryNode*)Storm::Source::SMem::SMemAlloc(nExtraBytes + sizeof(StringEntryNode), D2Common::Chat::Ignorelist::StringEntryNode::gszTypeNameStringEntryNode, -2, dwFlags | 8);
     ::StringEntryNode* pNewEntry;
     if (pAlloc) {
       pAlloc->m_linktoslot.m_prevlink = 0;
@@ -852,7 +852,7 @@ template<> ::StringEntryNode * TSHashTable<StringEntryNode, HASHKEY_STRI>::Inter
 // @blizzard TSHashTable<StringEntryNode,HASHKEY_STRI>::InternalDelete (STORM.H)
 template<> void TSHashTable<StringEntryNode, HASHKEY_STRI>::InternalDelete(::StringEntryNode * pNode) {
     pNode->Destructor();
-    Storm::Source::SMem::SMemFree(pNode, D2Common::Chat::Ignorelist::StringEntryNode::s___AUStringEntryNode___0074364c, -2, 0);
+    Storm::Source::SMem::SMemFree(pNode, D2Common::Chat::Ignorelist::StringEntryNode::gszTypeNameStringEntryNode, -2, 0);
 }
 
 template<> TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>> * TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>>::ScalarDeletingDestructor(uint32_t dwFlags) {
@@ -1049,7 +1049,7 @@ template<> TSHashTable<MappingEntryNode, HASHKEY_STRI>::~TSHashTable() {
 template TSHashObject<::MappingEntryNode, ::HASHKEY_STRI>* TSHashObject<MappingEntryNode, HASHKEY_STRI>::Constructor();
 
 template<> ::MappingEntryNode * TSExplicitList<MappingEntryNode, -572662307>::NewNode(uint32_t nLocation, uint32_t nExtraBytes, uint32_t dwFlags) {
-    ::MappingEntryNode* pNodeNew = (::MappingEntryNode*)Storm::Source::SMem::SMemAlloc(nExtraBytes + sizeof(::MappingEntryNode), D2Common::Chat::Ignorelist::MappingEntryNode::s___AUMappingEntryNode___0074362c, -2, dwFlags | 8);
+    ::MappingEntryNode* pNodeNew = (::MappingEntryNode*)Storm::Source::SMem::SMemAlloc(nExtraBytes + sizeof(::MappingEntryNode), D2Common::Chat::Ignorelist::MappingEntryNode::gszTypeNameMappingEntryNode, -2, dwFlags | 8);
     ::MappingEntryNode* pNode;
     if (pNodeNew) {
       pNodeNew->m_linktoslot.m_prevlink = 0;
@@ -1077,12 +1077,12 @@ template<> void TSHashTable<MappingEntryNode, HASHKEY_STRI>::InternalDelete(::Ma
     }
 
     pNode->Destructor();
-    Storm::Source::SMem::SMemFree(pNode, D2Common::Chat::Ignorelist::MappingEntryNode::s___AUMappingEntryNode___0074362c, -2, 0);
+    Storm::Source::SMem::SMemFree(pNode, D2Common::Chat::Ignorelist::MappingEntryNode::gszTypeNameMappingEntryNode, -2, 0);
 }
 
 // @blizzard TSHashTable<MappingEntryNode,HASHKEY_STRI>::InternalNew (STORM.H)
 template<> ::MappingEntryNode * TSHashTable<MappingEntryNode, HASHKEY_STRI>::InternalNew(TSExplicitList<::MappingEntryNode, -572662307>* pList, uint32_t nExtraBytes, uint32_t dwFlags) {
-    ::MappingEntryNode* pAlloc = (::MappingEntryNode*)Storm::Source::SMem::SMemAlloc(nExtraBytes + sizeof(::MappingEntryNode), D2Common::Chat::Ignorelist::MappingEntryNode::s___AUMappingEntryNode___0074362c, -2, dwFlags | 8);
+    ::MappingEntryNode* pAlloc = (::MappingEntryNode*)Storm::Source::SMem::SMemAlloc(nExtraBytes + sizeof(::MappingEntryNode), D2Common::Chat::Ignorelist::MappingEntryNode::gszTypeNameMappingEntryNode, -2, dwFlags | 8);
     ::MappingEntryNode* pNewEntry;
     if (pAlloc) {
       pAlloc->m_linktoslot.m_prevlink = 0;

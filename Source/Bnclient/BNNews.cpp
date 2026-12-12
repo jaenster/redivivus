@@ -184,13 +184,13 @@ void __fastcall TSFixedArrayUiDestructor(D2BnNewsTableStrc * pArray) {
       return;
     }
 
-    Storm::Source::SMem::SMemFree(pArray->pEntries, s___AUItem_NewsTable___0072ff8c, -2, 0);
+    Storm::Source::SMem::SMemFree(pArray->pEntries, gszTypeNameNewsTableItem, -2, 0);
 }
 
 // 1.14d mac: 0005ca08
 void * __thiscall NewsFreeNewsTable(D2BnNewsTableStrc * pNewsTable, uint8_t bFreeMemory) {
     if (pNewsTable->pEntries) {
-      Storm::Source::SMem::SMemFree(pNewsTable->pEntries, s___AUItem_NewsTable___0072ff8c, -2, 0);
+      Storm::Source::SMem::SMemFree(pNewsTable->pEntries, gszTypeNameNewsTableItem, -2, 0);
     }
     if (bFreeMemory & 1) {
       Storm::Source::SMem::SMemFree(pNewsTable, "delete", -1, 0);
@@ -202,13 +202,13 @@ void * __thiscall NewsFreeNewsTable(D2BnNewsTableStrc * pNewsTable, uint8_t bFre
 void __thiscall NewsReallocateNewsTable(D2BnNewsTableStrc * pNewsTable, uint32_t dwNewCapacity) {
     D2BnNewsEntryStrc* pBlock = pNewsTable->pEntries;
     pNewsTable->nCapacity = dwNewCapacity;
-    D2BnNewsEntryStrc* pFallbackAlloc = (D2BnNewsEntryStrc*)Storm::Source::SMem::SMemReAlloc(&pBlock->dwFlags, dwNewCapacity * sizeof(D2BnNewsEntryStrc), s___AUItem_NewsTable___0072ff8c, -2, 0x10);
+    D2BnNewsEntryStrc* pFallbackAlloc = (D2BnNewsEntryStrc*)Storm::Source::SMem::SMemReAlloc(&pBlock->dwFlags, dwNewCapacity * sizeof(D2BnNewsEntryStrc), gszTypeNameNewsTableItem, -2, 0x10);
     pNewsTable->pEntries = pFallbackAlloc;
     if (pFallbackAlloc) {
       return;
     }
 
-    pFallbackAlloc = (D2BnNewsEntryStrc*)Storm::Source::SMem::SMemAlloc(dwNewCapacity * sizeof(D2BnNewsEntryStrc), s___AUItem_NewsTable___0072ff8c, -2, 0);
+    pFallbackAlloc = (D2BnNewsEntryStrc*)Storm::Source::SMem::SMemAlloc(dwNewCapacity * sizeof(D2BnNewsEntryStrc), gszTypeNameNewsTableItem, -2, 0);
     pNewsTable->pEntries = pFallbackAlloc;
     if (!pBlock) {
       return;
@@ -226,7 +226,7 @@ void __thiscall NewsReallocateNewsTable(D2BnNewsTableStrc * pNewsTable, uint32_t
       }
     }
 
-    Storm::Source::SMem::SMemFree(pBlock, s___AUItem_NewsTable___0072ff8c, -2, 0);
+    Storm::Source::SMem::SMemFree(pBlock, gszTypeNameNewsTableItem, -2, 0);
 }
 
 void __fastcall TSFixedArrayUiDestructor2(D2BnNewsTableStrc * pArray) {
@@ -234,7 +234,7 @@ void __fastcall TSFixedArrayUiDestructor2(D2BnNewsTableStrc * pArray) {
       return;
     }
 
-    Storm::Source::SMem::SMemFree(pArray->pEntries, s___AUItem_NewsTable___0072ff8c, -2, 0);
+    Storm::Source::SMem::SMemFree(pArray->pEntries, gszTypeNameNewsTableItem, -2, 0);
 }
 
 D2BnNewsTableStrc * __fastcall NewsInitNewsTable(D2BnNewsTableStrc * pData) {
@@ -247,7 +247,7 @@ D2BnNewsTableStrc * __fastcall NewsInitNewsTable(D2BnNewsTableStrc * pData) {
 
 void __fastcall NewsClearNewsTable(D2BnNewsTableStrc * pNewsTable) {
     if (pNewsTable->pEntries) {
-      Storm::Source::SMem::SMemFree(pNewsTable->pEntries, s___AUItem_NewsTable___0072ff8c, -2, 0);
+      Storm::Source::SMem::SMemFree(pNewsTable->pEntries, gszTypeNameNewsTableItem, -2, 0);
     }
 
     pNewsTable->nCapacity = 0;
@@ -295,7 +295,7 @@ void __fastcall FreeNewsTableBuffer(D2BnNewsTableStrc * pArray) {
       return;
     }
 
-    Storm::Source::SMem::SMemFree(pArray->pEntries, s___AUItem_NewsTable___0072ff8c, -2, 0);
+    Storm::Source::SMem::SMemFree(pArray->pEntries, gszTypeNameNewsTableItem, -2, 0);
 }
 
 // 1.14d mac: 0005c5f4
@@ -303,7 +303,7 @@ BOOL __stdcall NewsShutdown() {
     g_pfnMotdCallback = 0;
     g_pfnNewsCallback = 0;
     if (g_nNewsMaxCacheSize.pEntries) {
-      Storm::Source::SMem::SMemFree(g_nNewsMaxCacheSize.pEntries, s___AUItem_NewsTable___0072ff8c, -2, 0);
+      Storm::Source::SMem::SMemFree(g_nNewsMaxCacheSize.pEntries, gszTypeNameNewsTableItem, -2, 0);
     }
 
     g_nNewsMaxCacheSize.nCapacity = 0;
@@ -497,7 +497,7 @@ BOOL __stdcall NewsLoadCachedNews() {
 
     reset_news_table:
     if (g_nNewsMaxCacheSize.pEntries) {
-      Storm::Source::SMem::SMemFree(g_nNewsMaxCacheSize.pEntries, s___AUItem_NewsTable___0072ff8c, -2, 0);
+      Storm::Source::SMem::SMemFree(g_nNewsMaxCacheSize.pEntries, gszTypeNameNewsTableItem, -2, 0);
     }
     g_nNewsMaxCacheSize.nCapacity = 0;
     g_nNewsMaxCacheSize.nCount = 0;

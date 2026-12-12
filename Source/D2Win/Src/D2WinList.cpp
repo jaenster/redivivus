@@ -429,7 +429,7 @@ static_assert(sizeof(void*) != 4 || sizeof(D2WinListItemDefStrc) == 0x10, "list 
 // 1.14d mac: 000497e3
 ::D2WinList * __fastcall D2WinList(int32_t nPosX, int32_t nPosY, int32_t nSizeX, int32_t nSizeY, int * pnItemArray, int * pnFontType) {
     // Static local variables (originally global data)
-    static int INT_ARRAY_006dd024[14] = {
+    static int anFontHeights[14] = {
     0x8,
     0x10,
     0x1e,
@@ -444,7 +444,7 @@ static_assert(sizeof(void*) != 4 || sizeof(D2WinListItemDefStrc) == 0x10, "list 
     0x0,
     0x0,
     0x0
-}; D2_STATIC_GUARD(INT_ARRAY_006dd024, "D2Win::Src::D2WinList::D2WinList::INT_ARRAY_006dd024");
+}; D2_STATIC_GUARD(anFontHeights, "D2Win::Src::D2WinList::D2WinList::anFontHeights");
 
 
     ::D2WinList* pList = D2_NEW_AT(::D2WinList, ".\\Src\\D2WinList.cpp", 0x2e);
@@ -467,8 +467,8 @@ static_assert(sizeof(void*) != 4 || sizeof(D2WinListItemDefStrc) == 0x10, "list 
     pList->sEntriesControl.nCursorFrame = 0;
     pList->sEntriesControl.pFirstEntry = 0;
     pList->sEntriesControl.nFontId = *pnFontType;
-    pList->sEntriesControl.nFontHeight = INT_ARRAY_006dd024[pList->sEntriesControl.nFontId];
-    pList->sEntriesControl.nRowPadding = INT_ARRAY_006dd024[pList->sEntriesControl.nFontId] >> 2;
+    pList->sEntriesControl.nFontHeight = anFontHeights[pList->sEntriesControl.nFontId];
+    pList->sEntriesControl.nRowPadding = anFontHeights[pList->sEntriesControl.nFontId] >> 2;
     pList->sEntriesControl.nMaxTextWidth = 0;
     pList->sEntriesControl.nTopIndex = 0;
     pList->sEntriesControl.nItemCount = 0;

@@ -4890,7 +4890,7 @@ void __fastcall CltDoFuncBasicMissile(D2UnitStrc * pUnit) {
     }
 
     BOOL bIsLocalPlayer = 0;
-    switch (eD2GSGameType_007a0610) {
+    switch (geGameType) {
       case GAMETYPE_SINGLEPLAYER:
       case GAMETYPE_SINGLEPLAYER_UNCAPPED:
       case GAMETYPE_OBNET_HOST:
