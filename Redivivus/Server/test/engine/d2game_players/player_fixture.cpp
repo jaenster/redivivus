@@ -104,6 +104,11 @@ void TestPlayer::Join(const uint8_t * pSave, uint32_t nSize, uint8_t nClass, con
 TestPlayer::~TestPlayer() {
     if (pClient) {
         Drain();
+        // The player's collision, its corpse's too, stays in the room after CleanUpClient: out
+        // first, so a later case finds the tiles it stood on free.
+        if (pUnit && D2Common::Units::UnitGetRoom(pUnit)) {
+            D2Common::Units::RemoveCollisionVector(pUnit);
+        }
         Clients::CleanUpClient(pGame, nClientId, 0);
     }
 }
