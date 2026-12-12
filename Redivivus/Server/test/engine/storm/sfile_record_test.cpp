@@ -49,14 +49,15 @@ using namespace storm_sfile_record;
 // after the two list links (+8 in 1.14d).
 TEST_CASE("storm: SFileGetArchiveName and SFileGetFileName copy the record's name") {
     ENGINE_TEST_REQUIRE_DATA();
-    const std::string sPath = DataPath("d2sfx.mpq");
+    // Patch_D2.mpq is byte for byte the same in the full and the trimmed (CI) data set.
+    const std::string sPath = DataPath("Patch_D2.mpq");
     Archive a(sPath);
     REQUIRE(a.p != nullptr);
     char szName[MAX_PATH];
     CHECK(F::SFileGetArchiveName(a.p, szName, sizeof(szName)));
     CHECK(strcmp(szName, sPath.c_str()) == 0);
     void * h = nullptr;
-    const char * szFile = "data\\global\\sfx\\cursor\\button.wav";
+    const char * szFile = "data\\global\\sfx\\Item\\gem.wav";
     REQUIRE(F::SFileOpenFileEx(a.p, (char *)szFile, 0, &h));
     CHECK(F::SFileGetFileName((D2MPQFileStrc *)h, szName, sizeof(szName)));
     CHECK(strcmp(szName, szFile) == 0);
@@ -67,7 +68,7 @@ TEST_CASE("storm: SFileGetArchiveName and SFileGetFileName copy the record's nam
 // nArchiveType (+0x110) is 3, the CD-ROM type.
 TEST_CASE("storm: SFileGetArchiveInfo reports the open priority and the CD-ROM type") {
     ENGINE_TEST_REQUIRE_DATA();
-    Archive a(DataPath("d2sfx.mpq"));
+    Archive a(DataPath("Patch_D2.mpq"));
     REQUIRE(a.p != nullptr);
     int nPriority = -1;
     uint32_t nIsCdRom = 9;
