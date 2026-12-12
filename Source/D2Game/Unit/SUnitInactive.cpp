@@ -284,7 +284,7 @@ static void __stdcall sSerializeAndDeactivateItem(::SGAMEDATA * pGame, D2UnitStr
     int32_t nSerializedLen = D2Common::ITEMS::Items::SerializeItem(pUnit, sRecord.itemData, 0x400, (D2StatListExStrc*)0x1, 1, 0);
     sRecord.nItemDataSize = (int16_t)nSerializedLen;
     sRecord.nDespawnTimer = ITEMS::Items::Drop::CalcDespawnTimer(pGame, pUnit);
-    const uint32_t nRecordSize = (uint16_t)sRecord.nItemDataSize + 0xf;
+    const uint32_t nRecordSize = (uint16_t)sRecord.nItemDataSize + sizeof(D2InactiveItemRecordStrc);
     D2InactiveItemRecordStrc* pNewInactiveRecord = (D2InactiveItemRecordStrc*)D2_ALLOC_POOL_AT(pGame->pMemoryPool, nRecordSize, ".\\UNIT\\SUnitInactive.cpp", 0x1e2);
     memcpy(pNewInactiveRecord, &sRecord, nRecordSize);
     int32_t iVar1 = D2Common::ITEMS::Items::GetItemsTxtHasInv(pUnit);
