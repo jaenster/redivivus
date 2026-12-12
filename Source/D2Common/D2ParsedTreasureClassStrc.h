@@ -27,12 +27,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2ParsedTreasureClassEntriesStrc 
     /* 0x0A */ int16_t nItemLinkNodeId; // Multiplier for gold/quiver quantity
     /* 0x0C */ eTCFlags nFlags; // 0x01=gold, 0x02=quiver, 0x04=nested TC, 0x80=expansion
     /* 0x0D */ uint8_t pad13; // padding
-    /* 0x0E */ int16_t nMagicMod; // Magic quality modifier from entry
-    /* 0x10 */ int16_t nRareMod; // Rare quality modifier from entry
-    /* 0x12 */ int16_t nSetMod; // Set quality modifier from entry
-    /* 0x14 */ int16_t nUniqueMod; // Unique quality modifier from entry
-    /* 0x16 */ int16_t nFromTC0x30Mod; // nFromTCOffset0x30 modifier from entry
-    /* 0x18 */ int16_t nFromTC0x32Mod; // nFromTCOffset0x32 modifier from entry
+    /* 0x0E */ uint16_t aQualityMods[6]; // Quality modifiers of the entry: cm (magic), cr (rare), cs (set), cu (unique), ce, cg
     /* 0x1A */ uint8_t pad26[2]; // padding to 28 bytes
 }; D2_PACKED_END
 
