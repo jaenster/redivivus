@@ -35,17 +35,37 @@
 
 namespace {
 
+// stb_image_write hands the encoder's output over one byte at a time (stbiw__putc),
+// and a WriteFile per byte turns a 640x480 screenshot into hundreds of thousands of
+// system calls - seconds of a frozen game thread. The sink collects the bytes and
+// writes them in large blocks.
 struct FileSink {
     HANDLE hFile;
     bool bFailed;
+    DWORD nUsed;
+    uint8_t aBuffer[64 * 1024];
 };
+
+void FlushSink(FileSink* pSink) {
+    DWORD nWritten = 0;
+    if (!pSink->bFailed && pSink->nUsed &&
+        (!WriteFile(pSink->hFile, pSink->aBuffer, pSink->nUsed, &nWritten, nullptr) || nWritten != pSink->nUsed)) {
+        pSink->bFailed = true;
+    }
+    pSink->nUsed = 0;
+}
 
 void WriteToFile(void* pContext, void* pData, int nSize) {
     FileSink* pSink = (FileSink*)pContext;
-    DWORD nWritten = 0;
-    if (pSink->bFailed || nSize <= 0) return;
-    if (!WriteFile(pSink->hFile, pData, (DWORD)nSize, &nWritten, nullptr) || (int)nWritten != nSize) {
-        pSink->bFailed = true;
+    const uint8_t* pBytes = (const uint8_t*)pData;
+    while (!pSink->bFailed && nSize > 0) {
+        DWORD nRoom = (DWORD)sizeof(pSink->aBuffer) - pSink->nUsed;
+        DWORD nTake = (DWORD)nSize < nRoom ? (DWORD)nSize : nRoom;
+        memcpy(pSink->aBuffer + pSink->nUsed, pBytes, nTake);
+        pSink->nUsed += nTake;
+        pBytes += nTake;
+        nSize -= (int)nTake;
+        if (pSink->nUsed == sizeof(pSink->aBuffer)) FlushSink(pSink);
     }
 }
 
@@ -110,17 +130,26 @@ int32_t __stdcall ijlWrite(void* pJpegCoreProps, int32_t nWriteOption) {
     if (nQuality < 1) nQuality = 1;
     if (nQuality > 100) nQuality = 100;
 
-    FileSink sink;
-    sink.hFile = CreateFileA(p->JPGFile, GENERIC_WRITE, 0, nullptr, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, nullptr);
-    sink.bFailed = false;
-    if (sink.hFile == INVALID_HANDLE_VALUE) {
+    FileSink* pSink = (FileSink*)malloc(sizeof(FileSink));
+    if (!pSink) {
+        free(pPacked);
+        return IJL_INVALID_JPEG_PROPERTIES;
+    }
+    pSink->hFile = CreateFileA(p->JPGFile, GENERIC_WRITE, 0, nullptr, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, nullptr);
+    pSink->bFailed = false;
+    pSink->nUsed = 0;
+    if (pSink->hFile == INVALID_HANDLE_VALUE) {
+        free(pSink);
         free(pPacked);
         return IJL_ERR_FILECREATE;
     }
-    int nOk = stbi_write_jpg_to_func(WriteToFile, &sink, (int)nWidth, (int)nHeight, (int)nChannels, pPixels, nQuality);
-    CloseHandle(sink.hFile);
+    int nOk = stbi_write_jpg_to_func(WriteToFile, pSink, (int)nWidth, (int)nHeight, (int)nChannels, pPixels, nQuality);
+    FlushSink(pSink);
+    bool bFailed = pSink->bFailed;
+    CloseHandle(pSink->hFile);
+    free(pSink);
     free(pPacked);
-    if (!nOk || sink.bFailed) {
+    if (!nOk || bFailed) {
         DeleteFileA(p->JPGFile);
         return IJL_ERR_FILECREATE;
     }
