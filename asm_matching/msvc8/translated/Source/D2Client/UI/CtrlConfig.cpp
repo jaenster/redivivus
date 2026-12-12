@@ -787,39 +787,45 @@ void __stdcall UpdateConfigControlsState(int32_t nMouseXStack, int32_t nMouseYSt
           ScrollConfigListHorizontal(1);
         }
 
-        int nPrevColumn = nConfigControlSelected;
         int nPrevRow = g_ControlConfigUIState;
+        int nPrevColumn = nConfigControlSelected;
         int nRow = sGetControlConfigRowAtY(nMouseYStack);
         g_ControlConfigUIState = nRow;
         nConfigControlSelected = IsMouseInRightColumn(nMouseXStack);
         if (gpStatDescriptorTable[nRow].nCmdIndex == 0x39) {
-          nConfigControlSelected = nPrevColumn;
           g_ControlConfigUIState = nPrevRow;
+          nConfigControlSelected = nPrevColumn;
         }
       }
     }
 
     if (AreOtherControlConfigRegionsIdle(1) && bOnUpArrow) {
       gaControlConfigRegionMouseState[1] = gnUICtrlConfigMouseButtonState;
-      if (gnUICtrlConfigMouseButtonState && GetTickCount() > gbUICtrlConfigPendingKey + 0x32U) {
-        gbUICtrlConfigPendingKey = GetTickCount();
-        ScrollConfigListVertical(-1);
+      if (gnUICtrlConfigMouseButtonState) {
+        if (GetTickCount() > gbUICtrlConfigPendingKey + 0x32U) {
+          gbUICtrlConfigPendingKey = GetTickCount();
+          ScrollConfigListVertical(-1);
+        }
       }
     }
 
     if (AreOtherControlConfigRegionsIdle(2) && bOnDownArrow) {
       gaControlConfigRegionMouseState[2] = gnUICtrlConfigMouseButtonState;
-      if (gnUICtrlConfigMouseButtonState && GetTickCount() > gbUICtrlConfigPendingKey + 0x32U) {
-        gbUICtrlConfigPendingKey = GetTickCount();
-        ScrollConfigListVertical(1);
+      if (gnUICtrlConfigMouseButtonState) {
+        if (GetTickCount() > gbUICtrlConfigPendingKey + 0x32U) {
+          gbUICtrlConfigPendingKey = GetTickCount();
+          ScrollConfigListVertical(1);
+        }
       }
     }
 
     if (AreOtherControlConfigRegionsIdle(3) && bAboveThumb) {
       gaControlConfigRegionMouseState[3] = gnUICtrlConfigMouseButtonState;
-      if (gnUICtrlConfigMouseButtonState && GetTickCount() > gbUICtrlConfigPendingKey + 0x32U) {
-        gbUICtrlConfigPendingKey = GetTickCount();
-        ScrollConfigListVertical(1 - UI_CTRLCFG_VISIBLE_LINES());
+      if (gnUICtrlConfigMouseButtonState) {
+        if (GetTickCount() > gbUICtrlConfigPendingKey + 0x32U) {
+          gbUICtrlConfigPendingKey = GetTickCount();
+          ScrollConfigListVertical(1 - UI_CTRLCFG_VISIBLE_LINES());
+        }
       }
     }
 
@@ -837,9 +843,11 @@ void __stdcall UpdateConfigControlsState(int32_t nMouseXStack, int32_t nMouseYSt
 
     if (AreOtherControlConfigRegionsIdle(5) && bBelowThumb) {
       gaControlConfigRegionMouseState[5] = gnUICtrlConfigMouseButtonState;
-      if (gnUICtrlConfigMouseButtonState && GetTickCount() > gbUICtrlConfigPendingKey + 0x32U) {
-        gbUICtrlConfigPendingKey = GetTickCount();
-        ScrollConfigListVertical(UI_CTRLCFG_VISIBLE_LINES() - 1);
+      if (gnUICtrlConfigMouseButtonState) {
+        if (GetTickCount() > gbUICtrlConfigPendingKey + 0x32U) {
+          gbUICtrlConfigPendingKey = GetTickCount();
+          ScrollConfigListVertical(UI_CTRLCFG_VISIBLE_LINES() - 1);
+        }
       }
     }
 
