@@ -16,15 +16,26 @@
 //      a 32-bit integer: (T*)(uintptr_t)*(uint32_t*)(...) or (T*)*(DWORD*)(...). On 32-bit these
 //      are the same bytes; on 64-bit the address is cut to 32 bits. The fix is the real pointer
 //      type for the variable or the field it was loaded from.
+//  (e) a buffer size passed as a literal to a string/IO call where the buffer argument is an array
+//      declared with that length (or that length - 1): strncpy(sz, s, 0x400) on char sz[0x400],
+//      win2Unicode(wsz, sz, 0x80) on uint16_t wsz[0x80]. The fix is _countof(sz) / sizeof(sz)
+//      (minus one where the call keeps room for the terminator).
+//  (f) a loop bound written as a literal that equals the declared length of an array the loop
+//      indexes with its counter: for (i = 0; i < 0x10; i++) a[i] ... on T a[0x10]. The fix is
+//      _countof(a).
+//  Array lengths come from declarations with a literal (or #define'd literal) length anywhere in the
+//  scanned tree; a name this file declares itself is judged by this file's declarations only.
 //
 // usage (from the repository root):
-//   node asm_matching/lint/literal-sizes.mjs [root] [--verbose] [--class a|b|c|d]
+//   node asm_matching/lint/literal-sizes.mjs [root] [--verbose] [--class a|b|c|d|e|f]
 //   node asm_matching/lint/literal-sizes.mjs --baseline asm_matching/lint/literal-sizes.baseline.tsv
 //       the gate: exit 1 if any file's count went above its baseline row (a file with no row
 //       has a baseline of 0), so the total can only go down
 //   node asm_matching/lint/literal-sizes.mjs --write-baseline asm_matching/lint/literal-sizes.baseline.tsv
 //       after a change that lowered counts, so the lower numbers become the new ceiling
-// root defaults to the current directory; scans root/Source and root/Redivivus, skipping 3rdparty.
+// root defaults to the current directory; scans root/Source, root/Redivivus and root/3rdparty
+// (the vendored code the oracle compiles: crashy, zlib, blast, Storm's PKWARE; not test or
+// tooling libraries such as doctest, stb, libbacktrace).
 // The fix for a hit: sizeof(T), offsetof(T, field), the real field, array indexing or _countof, with
 // static_assert(sizeof(void*) != 4 || sizeof(T) == 0xNN) next to the type. A byte offset into a raw
 // buffer (packet, file image) that really is one stays and keeps its row in the baseline.
@@ -48,7 +59,7 @@ function walk(dir, acc) {
   try { ents = fs.readdirSync(dir, { withFileTypes: true }); } catch { return acc; }
   for (const e of ents) {
     const p = path.join(dir, e.name);
-    if (e.isDirectory()) { if (!/^(3rdparty|crt|CRT|vc6)$/.test(e.name)) walk(p, acc); }
+    if (e.isDirectory()) { if (!/^(crt|CRT|vc6|doctest|stb|libbacktrace|implibs)$/.test(e.name)) walk(p, acc); }
     else if (/\.(cpp|h|hpp|inl|c)$/.test(e.name)) acc.push(p);
   }
   return acc;
@@ -71,6 +82,14 @@ function strip(src) {
   let cont = false;
   for (let k = 0; k < lines.length; k++) if (cont || /^\s*#/.test(lines[k])) { cont = /\\\s*$/.test(lines[k]); lines[k] = ' '.repeat(lines[k].length); }
   return lines.join('\n');
+}
+
+// #define NAME <literal>, for array lengths spelled with a macro
+const DEFINES = new Map([['MAX_PATH', 260], ['_MAX_PATH', 260]]);
+function collectDefines(raw) {
+  const re = /^\s*#\s*define\s+([A-Za-z_]\w*)\s+\(?\s*(0[xX][0-9a-fA-F]+|[0-9]+)[uUlL]*\s*\)?\s*$/gm;
+  let m;
+  while ((m = re.exec(raw))) if (!DEFINES.has(m[1])) DEFINES.set(m[1], /^0[xX]/.test(m[2]) ? parseInt(m[2], 16) : parseInt(m[2], 10));
 }
 
 const LIT = '(?:0[xX][0-9a-fA-F]+|[0-9]+)(?:[uU]?[lL]{0,2}|[lL]{1,2}[uU]?)?';
@@ -137,8 +156,7 @@ const SIZE_ARG = {
   D2_ALLOC_AT: 0, D2_ALLOC_POOL_AT: 1, D2_REALLOC_POOL_AT: 2, AllocClientMemory: 0, AllocServerMemory: 1, ReAllocServerMemory: 2,
 };
 
-function lintFile(raw) {
-  const s = strip(raw);
+function lintFile(s, localDims) {
   const hits = [];
   const starts = [0];
   for (let k = 0; k < s.length; k++) if (s[k] === '\n') starts.push(k + 1);
@@ -253,23 +271,137 @@ function lintFile(raw) {
     const tre = new RegExp(`\\(\\s*(?:const\\s+)?(?:struct\\s+|class\\s+)?[A-Za-z_][\\w:<>]*\\s*\\*+\\s*\\)\\s*(?:\\(\\s*(?:uintptr_t|intptr_t|size_t|DWORD_PTR|ULONG_PTR|UINT_PTR|INT_PTR|LONG_PTR)\\s*\\)\\s*)?\\*\\s*\\(\\s*(?:const\\s+)?(?:uint32_t|int32_t|DWORD|int|unsigned\\s+int|UINT|ULONG|uint|undefined4)\\s*\\*\\s*\\)`, 'g');
     while ((m = tre.exec(s))) hit('d', m.index, '-', 'pointer loaded through a 32-bit integer');
   }
+  // (e) buffer-size literal in string/IO calls
+  {
+    const re = new RegExp(`(?<![\\w.])(${Object.keys(STRIO).join('|')})\\s*\\(`, 'g');
+    let m;
+    while ((m = re.exec(s))) {
+      const open = m.index + m[0].length - 1;
+      const close = matchParen(s, open);
+      if (close < 0) continue;
+      const args = splitArgs(s, open, close);
+      const [bufIdx, sizeIdx] = STRIO[m[1]];
+      if (args.length <= Math.max(...bufIdx, sizeIdx)) continue;
+      const lm = new RegExp(`^\\s*\\(?\\s*(${LIT})\\s*\\)?\\s*$`).exec(args[sizeIdx]);
+      if (!lm) continue;
+      const v = litVal(lm[1]);
+      if (v < 2) continue;
+      for (const bi of bufIdx) {
+        const dims = bufferDims(args[bi], localDims);
+        if (dims && (dims.has(v) || dims.has(v + 1))) { hit('e', m.index, lm[1], `${m[1]} on a [${dims.has(v) ? v : v + 1}] buffer`); break; }
+      }
+    }
+  }
+  // (f) loop bound literal equal to the length of an array indexed by the counter
+  {
+    const re = new RegExp(`\\b(for\\s*\\([^;()]*(?:\\([^;()]*\\)[^;()]*)*;|while\\s*\\()\\s*([A-Za-z_]\\w*)\\s*(<=?)\\s*(${LIT})(?![\\w.])\\s*[;)]`, 'g');
+    let m;
+    while ((m = re.exec(s))) {
+      const iv = m[2];
+      const n = litVal(m[4]) + (m[3] === '<=' ? 1 : 0);
+      if (n < 2) continue;
+      const hdrOpen = s.indexOf('(', m.index);
+      const hdrClose = matchParen(s, hdrOpen);
+      if (hdrClose < 0) continue;
+      let k = hdrClose + 1;
+      while (/\s/.test(s[k])) k++;
+      let bodyEnd;
+      if (s[k] === '{') bodyEnd = matchParen(s, k);
+      else { bodyEnd = s.indexOf(';', k); }
+      if (bodyEnd < 0) continue;
+      const body = s.slice(k, bodyEnd + 1);
+      const are = new RegExp(`([A-Za-z_]\\w*)((?:\\s*\\[[^\\[\\]]*\\])*)\\s*\\[\\s*${iv}\\s*\\]`, 'g');
+      let a;
+      while ((a = are.exec(body))) {
+        const depth = (a[2].match(/\[/g) || []).length;
+        const d = arrayDims(a[1], depth, localDims);
+        if (d && d.has(n)) { hit('f', m.index, m[4], `${iv} < ${m[4]} indexes ${a[1]}[${n}]`); break; }
+      }
+    }
+  }
   return onlyCls ? hits.filter((h) => h.cls === onlyCls) : hits;
 }
 
-const files = walk(path.join(root, 'Source'), []).concat(walk(path.join(root, 'Redivivus'), [])).sort();
+// (e) the calls, with [buffer argument indexes] and the size argument index
+const STRIO = {
+  strncpy: [[0], 2], strncat: [[0], 2], wcsncpy: [[0], 2], strncmp: [[0, 1], 2], _strnicmp: [[0, 1], 2], strnicmp: [[0, 1], 2],
+  _snprintf: [[0], 1], snprintf: [[0], 1], _vsnprintf: [[0], 1], vsnprintf: [[0], 1], _snwprintf: [[0], 1],
+  lstrcpyn: [[0], 2], lstrcpynA: [[0], 2], lstrcpynW: [[0], 2], memcmp: [[0, 1], 2], fgets: [[0], 1],
+  GetModuleFileName: [[1], 2], GetModuleFileNameA: [[1], 2], GetWindowText: [[1], 2], GetWindowTextA: [[1], 2],
+  GetClassNameA: [[1], 2], GetCurrentDirectoryA: [[1], 0], GetTempPathA: [[1], 0], GetWindowsDirectoryA: [[0], 1],
+  GetSystemDirectoryA: [[0], 1], GetPrivateProfileStringA: [[3], 4], LoadStringA: [[2], 3], GetDlgItemTextA: [[2], 3],
+  ReadFile: [[1], 2], WriteFile: [[1], 2], recv: [[1], 2], send: [[1], 2],
+  SStrCopy: [[0], 2], SStrPack: [[0], 2], SStrNCat: [[0], 2], SStrCmp: [[0, 1], 2], SStrCmpI: [[0, 1], 2],
+  SStrPrintf: [[0], 1], SStrVPrintf: [[0], 1], SRegLoadString: [[3], 4], SRegLoadData: [[3], 4], SFileReadFile: [[1], 2],
+  toUnicode: [[0], 2], win2Unicode: [[0], 2], unicode2Win: [[0], 2], Utf8ToUnicode: [[0], 2],
+};
+
+// the array a buffer argument names: (char*)&p->szName[0] -> szName, with the indexing depth
+function bufferDims(arg, localDims) {
+  let e = arg.trim();
+  for (;;) {
+    const c = /^\(\s*(?:const\s+)?(?:struct\s+)?[A-Za-z_][\w:]*\s*\**\s*\)\s*/.exec(e);
+    if (c) { e = e.slice(c[0].length); continue; }
+    if (/^\(.*\)$/s.test(e) && matchParen(e, 0) === e.length - 1) { e = e.slice(1, -1).trim(); continue; }
+    break;
+  }
+  let addr = false;
+  if (e[0] === '&') { addr = true; e = e.slice(1).trim(); }
+  if (/[+\-*\/?:]/.test(e.replace(/->/g, '.'))) return null;
+  const m = /([A-Za-z_]\w*)((?:\s*\[[^\[\]]*\])*)\s*$/.exec(e);
+  if (!m) return null;
+  let depth = (m[2].match(/\[/g) || []).length;
+  if (addr) { if (depth === 0) return null; depth--; if (!/\[\s*0\s*\]\s*$/.test(m[2])) return null; }
+  return arrayDims(m[1], depth, localDims);
+}
+function arrayDims(name, depth, localDims) {
+  const key = depth ? `${name}#${depth}` : name;
+  if (localDims.has(name)) return localDims.get(key) || null;
+  return GLOBAL_DIMS.get(key) || null;
+}
+// declarations T name[N][M]... with literal or #define'd lengths
+function collectDims(s, into) {
+  const DIM = `\\[\\s*(?:(${LIT})|([A-Za-z_]\\w*))\\s*\\]`;
+  const re = new RegExp(`([A-Za-z_]\\w*)\\s*((?:${DIM}\\s*)+)(?=[;=,)])`, 'g');
+  let m;
+  while ((m = re.exec(s))) {
+    // a declaration: the name follows a type (T name[N], T *name[N], struct S name[N])
+    const pre = s.slice(Math.max(0, m.index - 60), m.index);
+    const t = /([A-Za-z_][\w:<>]*)(\s*[*&]+\s*|\s+)$/.exec(pre);
+    if (!t || /^(?:return|case|delete|sizeof|new|goto|else|do|throw)$/.test(t[1])) continue;
+    const dre = new RegExp(DIM, 'g');
+    let d, depth = 0;
+    while ((d = dre.exec(m[2]))) {
+      const v = d[1] ? litVal(d[1]) : DEFINES.get(d[2]);
+      if (v === undefined) { depth++; continue; }
+      const key = depth ? `${m[1]}#${depth}` : m[1];
+      if (!into.has(key)) into.set(key, new Set());
+      into.get(key).add(v);
+      if (!into.has(m[1])) into.set(m[1], new Set());
+      depth++;
+    }
+  }
+}
+let GLOBAL_DIMS = new Map();
+
+const files = walk(path.join(root, 'Source'), []).concat(walk(path.join(root, 'Redivivus'), []), walk(path.join(root, '3rdparty'), [])).sort();
 const counts = {};
-const tot = { a: 0, b: 0, c: 0, d: 0 };
+const tot = { a: 0, b: 0, c: 0, d: 0, e: 0, f: 0 };
+const stripped = new Map();
+for (const f of files) { const raw = fs.readFileSync(f, 'utf8'); collectDefines(raw); stripped.set(f, strip(raw)); }
+const localOf = new Map();
+for (const f of files) { const l = new Map(); collectDims(stripped.get(f), l); localOf.set(f, l); for (const [k, v] of l) { if (!GLOBAL_DIMS.has(k)) GLOBAL_DIMS.set(k, new Set()); for (const x of v) GLOBAL_DIMS.get(k).add(x); } }
 for (const f of files) {
   const rel = path.relative(root, f);
-  const hits = lintFile(fs.readFileSync(f, 'utf8'));
+  const hits = lintFile(stripped.get(f), localOf.get(f));
   if (!hits.length) continue;
   counts[rel] = hits.length;
   for (const h of hits) tot[h.cls]++;
   if (verbose) for (const h of hits) console.log(`${rel}:${h.line}\t${h.cls}\t${h.lit}\t${h.what}`);
 }
-const total = tot.a + tot.b + tot.c + tot.d;
+const total = tot.a + tot.b + tot.c + tot.d + tot.e + tot.f;
 if (!verbose && !baseline) for (const [f, n] of Object.entries(counts).sort((x, y) => y[1] - x[1])) console.log(`${n}\t${f}`);
-console.log(`TOTAL\t${total}\ta=${tot.a}\tb=${tot.b}\tc=${tot.c}\td=${tot.d}\tfiles=${Object.keys(counts).length}`);
+console.log(`TOTAL\t${total}\ta=${tot.a}\tb=${tot.b}\tc=${tot.c}\td=${tot.d}\te=${tot.e}\tf=${tot.f}\tfiles=${Object.keys(counts).length}`);
 
 if (writeBaseline) {
   fs.writeFileSync(writeBaseline, Object.entries(counts).sort().map(([f, n]) => `${n}\t${f}`).join('\n') + '\n');
