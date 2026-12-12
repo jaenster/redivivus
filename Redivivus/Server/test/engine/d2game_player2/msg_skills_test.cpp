@@ -10,6 +10,8 @@
 #include "Source/D2Common/DataTbls/ItemStats.h"
 #include "Source/D2Game/Monsters/Spawn.h"
 
+#include <stdlib.h>
+
 using namespace D2GamePlayer2Msg;
 
 namespace D2GamePlayer2Msg {
@@ -144,19 +146,25 @@ TEST_CASE("d2game player: outside town 0x06 goes to a monster and attacks it") {
     D2UnitStrc * pUnit = tPlayer.pUnit;
     D2Common::Units::ChangeAnimMode(pUnit, 1);
     const POINT tAt = At(pUnit);
-    D2UnitStrc * pMonster = D2Game::Monsters::Spawn::SpawnMonster(tPlayer.pGame, D2Common::Units::UnitGetRoom(pUnit), 0, tAt.x + 1, tAt.y, 1);
+    // Far enough that the target is out of melee reach on whatever spot SpawnMonster settles it:
+    // IsInMeleeRange (mac 0019242c) reaches GetMeleeRange + 2 past both units' sizes, a few subtiles.
+    D2UnitStrc * pMonster = nullptr;
+    const int aOff[4][2] = {{12, 0}, {-12, 0}, {0, 12}, {0, -12}};
+    for (int k = 0; k < 4 && !pMonster; k++) {
+        pMonster = D2Game::Monsters::Spawn::SpawnMonster(tPlayer.pGame, D2Common::Units::UnitGetRoom(pUnit), 0, tAt.x + aOff[k][0], tAt.y + aOff[k][1], 1);
+        if (pMonster && abs(At(pMonster).x - tAt.x) < 8 && abs(At(pMonster).y - tAt.y) < 8) {
+            D2Game::UNIT::SUnit::FreeServerUnit(tPlayer.pGame, pMonster);
+            pMonster = nullptr;
+        }
+    }
     REQUIRE(pMonster != nullptr);
     CHECK(Send(tPlayer, Target(0x06, UNIT_MONSTER, UnitGetId(pMonster))) == kOk);
     // sProcessSkillOnEntity: out of melee range the player first goes to the target (walk 2 or run 3,
     // sStartModeID), and the attack starts once it is in range.
-    const POINT tMon = At(pMonster);
-    const bool bInRange = tMon.x - tAt.x <= 1 && tMon.x - tAt.x >= -1 && tMon.y - tAt.y <= 1 && tMon.y - tAt.y >= -1;
     uint32_t eMode = UnitGetMode(pUnit);
-    if (!bInRange) {
-        CHECK((eMode == 2 || eMode == 3));
-    }
+    CHECK((eMode == 2 || eMode == 3));
     bool bAttacked = eMode == kModeAttack1 || eMode == kModeAttack2;
-    for (int i = 0; i < 60 && !bAttacked; i++) {
+    for (int i = 0; i < 150 && !bAttacked; i++) {
         d2game_units::Tick(1);
         eMode = UnitGetMode(pUnit);
         bAttacked = eMode == kModeAttack1 || eMode == kModeAttack2;
