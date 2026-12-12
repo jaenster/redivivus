@@ -664,7 +664,7 @@ void __stdcall UpdateParticles(D2SeedStrc * pSeed) {
         fDepthFactor = 0.25;
       }
     } else {
-      fDepthFactor = gnWeatherTransitionInitialized * 0.15 + 0.85;
+      fDepthFactor = gnWeatherTransitionInitialized * 0.15f + 0.85f;
     }
 
     D2WeatherParticleStrc* pParticleData = (D2WeatherParticleStrc*)pEnvironmentParticles->pData;
