@@ -295,7 +295,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 0040c520	0040c617	Fog::Debug::sGetLogicalAddress	Source/Fog/Debug	sourcemap	101	101	0	1.000	MATCH		247	0
 0040c620	0040c712	Fog::Debug::s_DoSymInitialize	Source/Fog/Debug	sourcemap	69	69	0	0.986	MATCH	16 refs unverified	242	0
 0040c720	0040c795	Fog::Debug::FreeSymbolsWithRefcount	Source/Fog/Debug	sourcemap	43	43	0	1.000	MATCH	8 refs unverified	117	0
-0040c7a0	0040cc10	Fog::Debug::QuickStackWalk	Source/Fog/Debug	sourcemap	290	289	0	0.363	OUR-1		344	313
+0040c7a0	0040cc10	Fog::Debug::QuickStackWalk	Source/Fog/Debug	sourcemap	290	290	0	1.000	MATCH	10 refs unverified	1136	0
 0040cc10	0040d1bc	Fog::Debug::sShowStack	Source/Fog/Debug	sourcemap	380	380	0	0.947	MATCH	32 refs unverified	1446	0
 0040d1c0	0040d28f	Fog::Debug::WriteCrashDump	Source/Fog/Debug	sourcemap	61	61	0	1.000	MATCH	1 refs unverified	207	0
 0040d290	0040d528	Fog::Debug::LoadPreviousCrashDump	Source/Fog/Debug	sourcemap	191	191	0	1.000	MATCH	1 refs unverified	664	0
@@ -8445,7 +8445,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 0055a200	0055a292	D2Game::ITEMS::Items::Drop::DropEarOnPvpDeath	Source/D2Game/Items/Items/Drop	sourcemap	67	67	0	1.000	MATCH		146	0
 0055a2a0	0055a54d	D2Game::ITEMS::Items::Drop::DuplicateFromSerializedData	Source/D2Game/Items/Items/Drop	sourcemap	221	221	0	0.995	MATCH	2 refs unverified	685	0
 0055a550	0055a6c6	D2Game::ITEMS::Items::Drop::sCreateItemFromClassIdAndQuality	Source/D2Game/Items/Items/Drop	sourcemap	125	125	0	1.000	MATCH	1 refs unverified	374	0
-0055a6d0	0055af9d	D2Game::ITEMS::Items::Drop::RollItemToDrop	Source/D2Game/Items/Items/Drop	sourcemap	607	609	0	0.421	OUR+2		879	799
+0055a6d0	0055af9d	D2Game::ITEMS::Items::Drop::RollItemToDrop	Source/D2Game/Items/Items/Drop	sourcemap	607	607	0	0.998	MATCH	3 refs unverified	2234	0
 0055afa0	0055b025	D2Game::ITEMS::Items::Drop::RollItemAndGetTreasureClass	Source/D2Game/Items/Items/Drop	sourcemap	59	59	0	0.983	MATCH	2 refs unverified	133	0
 0055b030	0055b052	D2Game::ITEMS::Items::Drop::SpawnGoldOnGround	Source/D2Game/Items/Items/Drop	sourcemap	14	14	0	1.000	MATCH		34	0
 0055b060	0055b102	D2Game::ITEMS::Items::Drop::GiveGoldOrDrop	Source/D2Game/Items/Items/Drop	sourcemap	70	70	0	1.000	MATCH		162	0
@@ -12628,7 +12628,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 0062b450	0062b4c7	D2Common::ITEMS::Items::sSumSocketedItemStats	Source/D2Common/Items/Items	sourcemap	48	48	0	1.000	MATCH		119	0
 0062b4d0	0062b55a	D2Common::ITEMS::Items::CheckIfUpgradeable	Source/D2Common/Items/Items	sourcemap	49	49	0	0.980	MATCH	1 refs unverified	138	0
 0062b560	0062b5a2	D2Common::ITEMS::Items::CheckAndGetClass	Source/D2Common/Items/Items	sourcemap	22	22	0	0.955	MATCH	1 refs unverified	66	0
-0062b5b0	0062ba58	D2Common::ITEMS::Items::CalcRequiredLevel	Source/D2Common/Items/Items	sourcemap	413	412	0	0.526	OUR-1	5 table entries differ	708	375
+0062b5b0	0062ba58	D2Common::ITEMS::Items::CalcRequiredLevel	Source/D2Common/Items/Items	sourcemap	413	412	0	0.936	OUR-1	1 table entries differ	1108	44
 0062ba60	0062ba72	D2Common::ITEMS::Items::GetRequiredLevel	Source/D2Common/Items/Items	sourcemap	7	7	0	1.000	MATCH		18	0
 0062ba80	0062bac5	D2Common::ITEMS::Items::GetTxtItemTypesThrowable	Source/D2Common/Items/Items	sourcemap	24	24	0	1.000	MATCH	1 refs unverified	69	0
 0062bad0	0062bb15	D2Common::ITEMS::Items::GetTxtItemTypesBeltable	Source/D2Common/Items/Items	sourcemap	24	24	0	1.000	MATCH	1 refs unverified	69	0
@@ -14077,7 +14077,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00677790	006777c4	D2Common::Drlg::OutPlace::ActMiscInitAct2	Source/D2Common/Drlg/OutPlace	sourcemap	16	16	0	1.000	MATCH	2 refs unverified	52	0
 006777d0	00677870	D2Common::Drlg::OutPlace::sCalcSubLevelPlacement	Source/D2Common/Drlg/OutPlace	sourcemap	55	55	0	1.000	MATCH		137	0
 00677870	0067787c	D2Common::Drlg::OutPlace::Unknown1	Source/D2Common/Drlg/OutPlace	sourcemap	5	5	0	1.000	MATCH		12	0
-00677880	00678908	D2Common::Drlg::OutPlace::sFixDrlgLevelForSpiderForest	Source/D2Common/Drlg/OutPlace	sourcemap	1360	1350	0	0.511	OUR-10	21 table entries differ	2352	1360
+00677880	00678908	D2Common::Drlg::OutPlace::sFixDrlgLevelForSpiderForest	Source/D2Common/Drlg/OutPlace	sourcemap	1360	1360	0	0.999	MATCH	6 refs unverified	4132	0
 00678910	006789a2	D2Common::Drlg::OutPlace::FixDrlgLevelForLowerKurast	Source/D2Common/Drlg/OutPlace	sourcemap	53	53	0	1.000	MATCH		146	0
 006789b0	00678a16	D2Common::Drlg::OutPlace::sActMiscInitAct3	Source/D2Common/Drlg/OutPlace	sourcemap	33	33	0	1.000	MATCH		102	0
 00678a20	00678a67	D2Common::Drlg::OutPlace::ActMiscInitAct4	Source/D2Common/Drlg/OutPlace	sourcemap	22	22	0	1.000	MATCH	3 refs unverified	71	0

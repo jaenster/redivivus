@@ -745,7 +745,6 @@ Source/D2Game/Items/ItemMode	UD2SeedStrc::$D2_SeedRollLimited::operator?	36 insn
 Source/D2Game/Items/Items/Drop	D2Common::Units::GetGUIDInline	6 insns
 Source/D2Game/Items/Items/Drop	D2Common::ITEMS::Items::ItemTypes_GetLineInline	10 insns
 Source/D2Game/Items/Items/Drop	D2Game::ITEMS::Items::Drop::GetLevelInline	40 insns
-Source/D2Game/Items/Items/Drop	D2Game::ITEMS::Items::Drop::RollItemToDrop_InheritRatio	7 insns
 Source/D2Game/Items/Items/Drop	UD2SeedStrc::$D2_SeedRoll::operator?	14 insns
 Source/D2Game/Items/Items/Drop	UD2SeedStrc::$D2_SeedRollLimited::operator?	36 insns
 Source/D2Game/Items/Items/Drop	TuD2UnitMode::$d2_bits_of::operator?	2 insns

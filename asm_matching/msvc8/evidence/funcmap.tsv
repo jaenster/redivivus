@@ -8423,7 +8423,7 @@ start	end	name	tu	symbol	method	detail
 00558580	005585cd	D2Game::ITEMS::Items::Drop::RefreshQuantity	Source/D2Game/Items/Items/Drop	?RefreshQuantity@Drop@Items@ITEMS@D2Game@@YIXPAUSGAMEDATA@@PAUD2UnitStrc@@@Z	sourcemap	sourcemap Drop.cpp.map
 005585d0	00558604	D2Game::ITEMS::Items::Drop::sGetTotalMagicFind	Source/D2Game/Items/Items/Drop	?sGetTotalMagicFind@Drop@Items@ITEMS@D2Game@@YAHPAUD2UnitStrc@@@Z	sourcemap	sourcemap Drop.cpp.map
 00558610	00558633	D2Game::ITEMS::Items::Drop::AdjustDrop	Source/D2Game/Items/Items/Drop	?AdjustDrop@Drop@Items@ITEMS@D2Game@@YIHHHH@Z	sourcemap	sourcemap Drop.cpp.map
-00558640	00558989	D2Game::ITEMS::Items::Drop::sGetItemQuality	Source/D2Game/Items/Items/Drop	?sGetItemQuality@Drop@Items@ITEMS@D2Game@@YGHPAUSGAMEDATA@@PAUD2UnitStrc@@1PAGHI@Z	sourcemap	sourcemap Drop.cpp.map
+00558640	00558989	D2Game::ITEMS::Items::Drop::sGetItemQuality	Source/D2Game/Items/Items/Drop	?sGetItemQuality@Drop@Items@ITEMS@D2Game@@YGHPAUSGAMEDATA@@PAUD2UnitStrc@@1HIPAG@Z	sourcemap	sourcemap Drop.cpp.map
 00558990	00558991	D2Game::ITEMS::ItemMode::Unknown1	Source/D2Game/Items/ItemMode	?Unknown1@ItemMode@ITEMS@D2Game@@YIXPAUSGAMEDATA@@PAUD2UnitStrc@@@Z	sourcemap	sourcemap ItemMode.cpp.map
 005589a0	00558a09	D2Game::ITEMS::Items::Drop::sApplyGoldBonus	Source/D2Game/Items/Items/Drop	?sApplyGoldBonus@Drop@Items@ITEMS@D2Game@@YAXPAUD2UnitStrc@@0@Z	sourcemap	sourcemap Drop.cpp.map
 00558a10	00558a96	D2Game::ITEMS::Items::Drop::CalcDespawnTimer	Source/D2Game/Items/Items/Drop	?CalcDespawnTimer@Drop@Items@ITEMS@D2Game@@YIHPAUSGAMEDATA@@PAUD2UnitStrc@@@Z	sourcemap	sourcemap Drop.cpp.map
@@ -14075,7 +14075,7 @@ start	end	name	tu	symbol	method	detail
 00677680	00677741	D2Common::Drlg::OutPlace::sAllocDrlgLevelFromLevelIdToLevelId	Source/D2Common/Drlg/OutPlace	?sAllocDrlgLevelFromLevelIdToLevelId@OutPlace@Drlg@D2Common@@YGXPAUD2DrlgStrc@@II@Z	sourcemap	sourcemap OutPlace.cpp.map
 00677750	0067778a	D2Common::Drlg::OutPlace::ActMiscInitAct1	Source/D2Common/Drlg/OutPlace	?ActMiscInitAct1@OutPlace@Drlg@D2Common@@YAXPAUD2DrlgStrc@@@Z	sourcemap	sourcemap OutPlace.cpp.map
 00677790	006777c4	D2Common::Drlg::OutPlace::ActMiscInitAct2	Source/D2Common/Drlg/OutPlace	?ActMiscInitAct2@OutPlace@Drlg@D2Common@@YAXPAUD2DrlgStrc@@@Z	sourcemap	sourcemap OutPlace.cpp.map
-006777d0	00677870	D2Common::Drlg::OutPlace::sCalcSubLevelPlacement	Source/D2Common/Drlg/OutPlace	?sCalcSubLevelPlacement@OutPlace@Drlg@D2Common@@YGXHHPAUD2DrlgSubLevelPlaceStrc@@0H@Z	sourcemap	sourcemap OutPlace.cpp.map
+006777d0	00677870	D2Common::Drlg::OutPlace::sCalcSubLevelPlacement	Source/D2Common/Drlg/OutPlace	?sCalcSubLevelPlacement@OutPlace@Drlg@D2Common@@YGXHHPAUD2DrlgSubLevelPlaceStrc@@PAUD2DrlgCoordsStrc@@H@Z	sourcemap	sourcemap OutPlace.cpp.map
 00677870	0067787c	D2Common::Drlg::OutPlace::Unknown1	Source/D2Common/Drlg/OutPlace	?Unknown1@OutPlace@Drlg@D2Common@@YGHPAX0@Z	sourcemap	sourcemap OutPlace.cpp.map
 00677880	00678908	D2Common::Drlg::OutPlace::sFixDrlgLevelForSpiderForest	Source/D2Common/Drlg/OutPlace	?sFixDrlgLevelForSpiderForest@OutPlace@Drlg@D2Common@@YAPAUD2DrlgLevelStrc@@PAU4@@Z	sourcemap	sourcemap OutPlace.cpp.map
 00678910	006789a2	D2Common::Drlg::OutPlace::FixDrlgLevelForLowerKurast	Source/D2Common/Drlg/OutPlace	?FixDrlgLevelForLowerKurast@OutPlace@Drlg@D2Common@@YGPAUD2DrlgLevelStrc@@PAU4@@Z	sourcemap	sourcemap OutPlace.cpp.map
