@@ -107,6 +107,8 @@ struct LoadedNeighbours {
     D2DrlgActStrc * pAct;
     std::vector<D2RoomStrc *> tBefore;
     std::vector<D2RoomStrc *> tAdded;
+    // Every neighbour cell's room after loading, whether this or an earlier case loaded it.
+    std::vector<D2RoomStrc *> tNeighbours;
     explicit LoadedNeighbours(D2RoomStrc * pRoom) : pAct(pRoom->pDrlgAct), tBefore(ActRooms(pRoom->pDrlgAct)) {
         D2DrlgLevelStrc * pLevel = pRoom->pRoomEx->pLevel;
         const int nLX = pLevel->sCoordinatesAndSize.WorldPosition.x;
@@ -121,12 +123,14 @@ struct LoadedNeighbours {
                 if ((dx == 0 && dy == 0) || nTX < nLX || nTX >= nLX + nLW || nTY < nLY || nTY >= nLY + nLH) {
                     continue;
                 }
-                if (Dun::FindRoomByTileCoordinates(pAct, nTX, nTY)) {
+                if (D2RoomStrc * pOld = Dun::FindRoomByTileCoordinates(pAct, nTX, nTY)) {
+                    tNeighbours.push_back(pOld);
                     continue;
                 }
                 D2RoomStrc * pNew = Dun::DrlgRoomGetRoomFromActAndCoord(pAct, nTX, nTY);
                 if (pNew) {
                     tAdded.push_back(pNew);
+                    tNeighbours.push_back(pNew);
                 }
             }
         }
@@ -502,8 +506,16 @@ TEST_CASE("d2common: the shared game's Act I and its Blood Moor rooms") {
 
     LoadedNeighbours tNear(w->pRoom);
     D2RoomStrc * pRoom = w->pRoom;
-    CHECK(tNear.tAdded.size() > 0);
-    CHECK(pRoom->nRoomListCount >= 1 + tNear.tAdded.size());
+    // Other cases may have loaded some neighbours already; either way the spawn room has some, and
+    // each is a loaded room of its own that FindRoomByTileCoordinates now finds.
+    CHECK(tNear.tNeighbours.size() > 0);
+    for (size_t i = 0; i < tNear.tNeighbours.size(); ++i) {
+        CHECK(tNear.tNeighbours[i] != pRoom);
+        for (size_t j = 0; j < i; ++j) {
+            CHECK(tNear.tNeighbours[i] != tNear.tNeighbours[j]);
+        }
+    }
+    CHECK(pRoom->nRoomListCount >= 1 + tNear.tNeighbours.size());
     // The Blood Moor has more rooms than the ones loaded around the spawn.
     const int nLevelRooms = Dun::GetNumberOfPopulatedRoomsInLevel(pAct, LEVEL_BloodMoor);
     CHECK(nLevelRooms >= (int)pRoom->nRoomListCount);
@@ -546,15 +558,26 @@ TEST_CASE("d2common: the shared game's Act I and its Blood Moor rooms") {
         CHECK_FALSE(Dun::HasWaypoint(p));
         CHECK(Dun::GetWarpCoordinatesFromRoom(p) == &p->pRoomEx->pLevel->sWarpCoordinates);
         CHECK(Dun::DrlgRoomGetLevelIdFromRoom(p) == p->pRoomEx->pLevel->eD2LevelId);
-        // A room is in its own near list, and every near room touches it.
+        // A room is in its own near list, and every near room touches it, except the room behind a
+        // warp (the Den of Evil's, once a case has loaded it): sLinkNearRoomByDirection (mac 00150620)
+        // adds that one to the near list together with a warp tile node naming it.
         bool bSelf = false;
         for (uint32_t k = 0; k < p->nRoomListCount; ++k) {
             D2RoomStrc * q = p->ppRoomList[k];
             bSelf = bSelf || q == p;
-            CHECK(Dun::DoRoomsTouchOrOverlap(p, q) == 1);
-            CHECK(Dun::DoRoomsTouchOrOverlap(q, p) == 1);
             // GetAdjacentRoomByCoordinates finds each near room by one of its tiles.
             CHECK(Dun::GetAdjacentRoomByCoordinates(p, q->sCoords.sTileRect.left + 2, q->sCoords.sTileRect.top + 2) == q);
+            bool bWarpLinked = false;
+            for (D2DrlgRoomExRoomTileNodeStrc * t = p->pRoomEx->pRoomTileNodes; t; t = t->pRoomTileNext) {
+                bWarpLinked = bWarpLinked || t->pRoomEx == q->pRoomEx;
+            }
+            if (bWarpLinked) {
+                CHECK(q->pRoomEx->pLevel->eD2LevelId != LEVEL_BloodMoor);
+                CHECK(Dun::DoRoomsTouchOrOverlap(p, q) == 0);
+                continue;
+            }
+            CHECK(Dun::DoRoomsTouchOrOverlap(p, q) == 1);
+            CHECK(Dun::DoRoomsTouchOrOverlap(q, p) == 1);
         }
         CHECK(bSelf);
         CHECK(Dun::GetAdjacentRoomByCoordinates(p, nTX + 3 * nTW, nTY) == nullptr);
@@ -565,7 +588,7 @@ TEST_CASE("d2common: the shared game's Act I and its Blood Moor rooms") {
         CHECK(Dun::GetGridIndex(p, p->sCoords.dwXStart + 1, p->sCoords.dwYStart + 1) >= 0);
         CHECK(Dun::GetGridIndex(p, -100, -100) == 0);
     }
-    CHECK(nBloodMoorRooms >= 1 + tNear.tAdded.size());
+    CHECK(nBloodMoorRooms >= 1 + tNear.tNeighbours.size());
     // "All near rooms active" needs every listed room to carry bit 0.
     bool bAllFlagged = true;
     for (uint32_t k = 0; k < pRoom->nRoomListCount; ++k) {
