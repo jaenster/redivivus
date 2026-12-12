@@ -18,6 +18,7 @@
 #include "Source/D2Headers/D2UnitAccess.h"
 #include "Source/D2Game/Game/Server.h"
 #include "Source/D2Game/Player/PlayerSave2.h"
+#include "Source/D2Net/Src/Server.h"
 #include "Redivivus/Server/test/engine/engine_test.h"
 
 #include <string.h>
@@ -187,6 +188,35 @@ std::vector<uint8_t> FindPacket(const std::vector<uint8_t> & aStream, uint8_t nO
     for (size_t i = nFrom; i + nSize <= aStream.size(); i++) {
         if (aStream[i] == nOpcode) {
             return std::vector<uint8_t>(aStream.begin() + (ptrdiff_t)i, aStream.begin() + (ptrdiff_t)(i + nSize));
+        }
+    }
+    return std::vector<uint8_t>();
+}
+
+std::vector<std::vector<uint8_t>> SplitPackets(const std::vector<uint8_t> & aStream) {
+    std::vector<std::vector<uint8_t>> aPackets;
+    size_t i = 0;
+    while (i < aStream.size()) {
+        std::vector<uint8_t> aRest(aStream.begin() + (ptrdiff_t)i, aStream.end());
+        int nExpected = 0;
+        // Nonzero when the opcode has a size, which it writes to nExpected.
+        if (D2Net::Game::Server::GetIncomingPacketSizeFromTableAndVariableSize((char *)aRest.data(), aRest.size(), &nExpected) == 0) {
+            break;
+        }
+        const size_t nSize = (size_t)nExpected;
+        if (nExpected <= 0 || nSize > aRest.size()) {
+            break;
+        }
+        aPackets.emplace_back(aRest.begin(), aRest.begin() + (ptrdiff_t)nSize);
+        i += nSize;
+    }
+    return aPackets;
+}
+
+std::vector<uint8_t> FindFramedPacket(const std::vector<uint8_t> & aStream, uint8_t nOpcode, size_t nSize) {
+    for (const std::vector<uint8_t> & a : SplitPackets(aStream)) {
+        if (a.size() == nSize && a[0] == nOpcode) {
+            return a;
         }
     }
     return std::vector<uint8_t>();

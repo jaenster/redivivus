@@ -20,15 +20,10 @@ using D2GamePlayersTest::ReadU32;
 
 namespace {
 
-// The 0x61 packet (CanGoToAct) is two bytes, the act 0..4. The stream is not framed, so a 0x61 byte
-// inside another packet (a GUID, an item code) is passed over by its second byte being no act.
+// The 0x61 packet (CanGoToAct), two bytes [0x61][act], looked for in the framed stream: scanning
+// the joined bytes took a 0x61 inside another packet (a GUID, an item code) for it.
 std::vector<uint8_t> FindGoToAct(const std::vector<uint8_t> & aStream) {
-    for (size_t i = 0; i + 2 <= aStream.size(); i++) {
-        if (aStream[i] == 0x61 && aStream[i + 1] < 5) {
-            return std::vector<uint8_t>(aStream.begin() + (ptrdiff_t)i, aStream.begin() + (ptrdiff_t)(i + 2));
-        }
-    }
-    return std::vector<uint8_t>();
+    return D2GamePlayersTest::FindFramedPacket(aStream, 0x61, 2);
 }
 
 namespace QR = D2Common::QuestRecord;

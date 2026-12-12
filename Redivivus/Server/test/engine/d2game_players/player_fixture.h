@@ -49,6 +49,12 @@ private:
 // (the stream is not framed); empty when none.
 std::vector<uint8_t> FindPacket(const std::vector<uint8_t> & aStream, uint8_t nOpcode, size_t nSize, size_t nFrom = 0);
 
+// The stream cut into packets by the client's own size rule (GetIncomingPacketSizeFromTableAndVariableSize),
+// up to the first opcode it has no size for.
+std::vector<std::vector<uint8_t>> SplitPackets(const std::vector<uint8_t> & aStream);
+// The first packet of SplitPackets with opcode nOpcode and exactly nSize bytes; empty when none.
+std::vector<uint8_t> FindFramedPacket(const std::vector<uint8_t> & aStream, uint8_t nOpcode, size_t nSize);
+
 // The GUIDs of every unit of type nType in the game's unit table.
 std::vector<uint32_t> UnitGuids(::SGAMEDATA * pGame, int32_t nType);
 // Removes the items lying in a room whose GUID is not in aKeep (what a case dropped on the ground),
