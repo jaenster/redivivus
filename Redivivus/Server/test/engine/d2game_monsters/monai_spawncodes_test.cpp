@@ -6,6 +6,7 @@
 // and 3 roll from the room's monster region, which a room the test game never populated lacks.
 #include "Redivivus/Server/test/engine/d2game_monsters/monai_world.h"
 
+#include "Source/D2Common/Collision.h"
 #include "Source/D2Common/D2MonStatsTxt.h"
 #include "Source/D2Common/DataTbls/MonsterTbls.h"
 #include "Source/D2Game/Monster/Monsters.h"
@@ -19,16 +20,58 @@ int Base(int nClass) {
     return D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(nClass)->BaseId;
 }
 
+// A spot beside the player whose 7x7 subtiles, all in the player's room, carry none of the bits the
+// spawner tests (0x3c01, Monster/Create.cpp's default spawn mask): other cases leave units and
+// their collision about this room, and a code spawned with no search radius needs its spot free.
+POINT FreeSpotBeside(D2RoomStrc * pRoom, POINT tAt) {
+    for (int nY = tAt.y; nY <= tAt.y + 8; nY++) {
+        for (int nX = tAt.x + 4; nX <= tAt.x + 12; nX++) {
+            bool bFree = true;
+            for (int dy = -3; dy <= 3 && bFree; dy++) {
+                for (int dx = -3; dx <= 3 && bFree; dx++) {
+                    D2RoomStrc * p = D2Common::Collision::DungeonFindRoomGame(pRoom, nX + dx, nY + dy);
+                    bFree = p == pRoom && D2Common::Collision::CheckCollisionBlockAllWidth(p, nX + dx, nY + dy, COLLISION_UNIT_SIZE_POINT, 0x3c01) == COLLIDE_NONE;
+                }
+            }
+            if (bFree) {
+                POINT t;
+                t.x = nX;
+                t.y = nY;
+                return t;
+            }
+        }
+    }
+    POINT t;
+    t.x = tAt.x + 4;
+    t.y = tAt.y;
+    return t;
+}
+
 struct Code {
     Arena tArena;
     UnitScope tScope;
+    D2RoomStrc * pRoom = nullptr;
+    D2SeedStrc tRoomSeed;
     D2UnitStrc * pMon = nullptr;
-    explicit Code(int nCode, int nSeed) : tArena(1, "SpawnCode") {
+    explicit Code(int nCode, int nSeed) : tArena(1, "SpawnCode"), pRoom(tArena.Ok() ? D2Common::Units::UnitGetRoom(tArena.Player()) : nullptr) {
         ResetSeed(nSeed);
+        // The spawner's spot search steps by the room's own seed (Monster/Create.cpp), which every
+        // case using this room advances: seed it too, and give its state back when done.
+        if (pRoom) {
+            tRoomSeed = pRoom->sSeed;
+            D2Common::Seed::InitSeedParam666(&pRoom->sSeed, nSeed);
+        }
         const int nFirst = D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize + D2Common::DATATBLS::MonsterTbls::GetSuperUniquesTxtCount();
-        const POINT tAt = Coords(tArena.Player());
-        pMon = D2Game::Monsters::Spawn::SpawnMonster(GetWorld()->pGame, D2Common::Units::UnitGetRoom(tArena.Player()), nFirst + nCode, tAt.x + 4, tAt.y, 1);
+        const POINT tAt = pRoom ? FreeSpotBeside(pRoom, Coords(tArena.Player())) : POINT();
+        pMon = D2Game::Monsters::Spawn::SpawnMonster(GetWorld()->pGame, pRoom, nFirst + nCode, tAt.x, tAt.y, 1);
     }
+    ~Code() {
+        if (pRoom) {
+            pRoom->sSeed = tRoomSeed;
+        }
+    }
+    Code(const Code &) = delete;
+    Code & operator=(const Code &) = delete;
     int NewMonsters() {
         int n = 0;
         for (D2UnitStrc * p : UnitsOfType(UNIT_MONSTER)) {
