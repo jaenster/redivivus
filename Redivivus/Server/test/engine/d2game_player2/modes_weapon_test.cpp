@@ -1,0 +1,368 @@
+// Redivivus' own code, not recovered from any Blizzard binary.
+//
+// The weapon upkeep of player modes and the weapon helpers of Player.cpp: thrown stacks running out
+// (PlrModesCheckWeaponQuantityAndDurability), weapons breaking at zero durability, the weapon a skill
+// uses (GetActiveWeaponForSkill) and switching a weapon's stat list on and off, and casting a skill
+// through the mode table until the animation ends.
+#include "Redivivus/Server/test/engine/d2game_players/player_fixture.h"
+#include "Redivivus/Server/test/engine/d2game_units/units_world.h"
+#include "Redivivus/Server/test/engine/d2game_items/items_fixture.h"
+
+#include "Source/globals/globals.h"
+#include "Source/D2Client/D2ClientStrc.h"
+#include "Source/D2Client/Game/Game/SGAMEDATA.h"
+#include "Source/D2Common/D2SkillsTxt.h"
+#include "Source/D2Common/D2StatListExStrc.h"
+#include "Source/D2Common/D2UnitStrc.h"
+#include "Source/D2Common/D2CharStatsTxt.h"
+#include "Source/D2Common/DataTbls/ItemTbls.h"
+#include "Source/D2Common/Dungeon/Dungeon.h"
+#include "Source/D2Common/Inventory/Inventory.h"
+#include "Source/D2Common/Items/Items.h"
+#include "Source/D2Common/Skills/Skills.h"
+#include "Source/D2Common/Stats/StatsEx.h"
+#include "Source/D2Common/Units/Units.h"
+#include "Source/D2Game/Player/Player.h"
+#include "Source/D2Game/Player/PlayerModes.h"
+#include "Source/D2Game/Skills/SkillsServer.h"
+#include "Source/D2Game/Unit/SUnit.h"
+#include "Source/D2Headers/D2UnitAccess.h"
+#include "Redivivus/Server/test/engine/engine_test.h"
+
+#include <string.h>
+
+using namespace D2GamePlayersTest;
+
+namespace D2GamePlayer2Weapon {
+
+namespace StatsEx = D2Common::Stats::StatsEx;
+namespace Inv = D2Common::INVENTORY::Inventory;
+namespace Modes = D2Game::PLAYER::PlayerModes;
+namespace Player = D2Game::PLAYER::Player;
+
+constexpr int kRightArm = 4;
+constexpr int kLeftArm = 5;
+
+int32_t ClassOf(const char * szCode) {
+    uint32_t nTag = 0x20202020;
+    memcpy(&nTag, szCode, strlen(szCode));
+    return D2Common::DATATBLS::ItemTbls::ItemsConvertItemCodeToItemClassId(nTag);
+}
+
+bool Broken(D2UnitStrc * pItem) {
+    char szFile[] = "modes_weapon_test";
+    return D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEMFLAG_BROKEN, 0, szFile) != 0;
+}
+
+// The stat list's "no bonus" bit (0x40000000): set while an item's stats do not count for its owner.
+bool StatsInactive(D2UnitStrc * pItem) {
+    return pItem->pStatsEx && (pItem->pStatsEx->sStatList.nFlags & 0x40000000u) != 0;
+}
+
+// Moves the player out of town into the units world's Blood Moor room (RelocateUnit, as the
+// sorceress's Teleport does). Casting is refused in town.
+bool LeaveTown(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+    d2game_units::World * pWorld = d2game_units::GetWorld();
+    if (!pWorld || pWorld->eLevel != LEVEL_BloodMoor) {
+        return false;
+    }
+    D2Game::UNIT::SUnit::RelocateUnit(pGame, pUnit, pWorld->pRoom, pWorld->nX, pWorld->nY, 0, 0);
+    D2RoomStrc * pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    return pRoom && !D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom);
+}
+
+}  // namespace D2GamePlayer2Weapon
+
+using namespace D2GamePlayer2Weapon;
+
+TEST_CASE("d2game player: an empty javelin stack is taken from the hand") {
+    ENGINE_TEST_REQUIRE_DATA();
+    TestPlayer tPlayer(0, "TestP2Javelin");
+    REQUIRE(tPlayer.Ok());
+    ::SGAMEDATA * pGame = tPlayer.pGame;
+    D2UnitStrc * pUnit = tPlayer.pUnit;
+    // CharStats.txt: the amazon starts with javelins ("jav") in the right hand.
+    D2UnitStrc * pJav = Inv::GetItemByGridOffset(pUnit->pInventory, kRightArm);
+    REQUIRE(pJav != nullptr);
+    REQUIRE((int32_t)UnitGetClass(pJav) == ClassOf("jav"));
+    // With some left nothing happens.
+    REQUIRE(StatsEx::GetUnitStat(pJav, UNITSTAT_quantity, 0) > 0);
+    Modes::PlrModesCheckWeaponQuantityAndDurability(pGame, pUnit);
+    CHECK(Inv::GetItemByGridOffset(pUnit->pInventory, kRightArm) == pJav);
+    // The right skill is Kick (skill 1, ownerless): whatever taking the stack off does to the
+    // skill slots, sPlrModesRestoreSwappedSkill selects the saved one again.
+    D2Game::SKILLS::SkillsServer::SelectSkill(pUnit, 0, (eD2Skills)1, 0xffffffffu);
+    REQUIRE(D2Common::Units::GetRightSkill(pUnit) != nullptr);
+    char szFile[] = "modes_weapon_test";
+    REQUIRE(D2Common::Skills::GetSkillId(D2Common::Units::GetRightSkill(pUnit), szFile, 0) == 1);
+    // At 0 the normal-quality stack is taken off the body (no reload stack is carried) and the
+    // owner put to mode 1.
+    StatsEx::SetUnitStat(pJav, UNITSTAT_quantity, 0, 0);
+    D2Common::Units::ChangeAnimMode(pUnit, 11);
+    Modes::PlrModesOnModeComplete(pGame, pUnit, 0, 0);
+    CHECK(Inv::GetItemByGridOffset(pUnit->pInventory, kRightArm) == nullptr);
+    CHECK(UnitGetMode(pUnit) == 5);
+    REQUIRE(D2Common::Units::GetRightSkill(pUnit) != nullptr);
+    CHECK(D2Common::Skills::GetSkillId(D2Common::Units::GetRightSkill(pUnit), szFile, 0) == 1);
+    // Not a player: nothing.
+    Modes::PlrModesCheckWeaponQuantityAndDurability(pGame, nullptr);
+    Modes::PlrModesBreakZeroDurabilityWeapons(pGame, nullptr);
+}
+
+TEST_CASE("d2game player: a worn weapon at zero durability breaks once") {
+    ENGINE_TEST_REQUIRE_DATA();
+    TestPlayer tPlayer(1, "TestP2Break");
+    REQUIRE(tPlayer.Ok());
+    ::SGAMEDATA * pGame = tPlayer.pGame;
+    D2UnitStrc * pUnit = tPlayer.pUnit;
+    // The sorceress's short staff ("sst").
+    D2UnitStrc * pStaff = Inv::GetItemByGridOffset(pUnit->pInventory, kRightArm);
+    REQUIRE(pStaff != nullptr);
+    REQUIRE((int32_t)UnitGetClass(pStaff) == ClassOf("sst"));
+    Modes::PlrModesBreakZeroDurabilityWeapons(pGame, pUnit);
+    CHECK_FALSE(Broken(pStaff));
+    StatsEx::SetUnitStat(pStaff, UNITSTAT_durability, 0, 0);
+    D2Common::Units::ChangeAnimMode(pUnit, 5);
+    Modes::PlrModesBreakZeroDurabilityWeapons(pGame, pUnit);
+    CHECK(Broken(pStaff));
+    // The first break puts the owner to mode 1.
+    CHECK(UnitGetMode(pUnit) == 1);
+    D2Common::Units::ChangeAnimMode(pUnit, 5);
+    Modes::PlrModesBreakZeroDurabilityWeapons(pGame, pUnit);
+    CHECK(UnitGetMode(pUnit) == 5);
+    CHECK(Inv::GetItemByGridOffset(pUnit->pInventory, kRightArm) == pStaff);
+}
+
+TEST_CASE("d2game player: the weapon a skill uses follows Skills.txt weapsel") {
+    ENGINE_TEST_REQUIRE_DATA();
+    TestPlayer tPlayer(4, "TestP2Weapsel");
+    REQUIRE(tPlayer.Ok());
+    D2UnitStrc * pUnit = tPlayer.pUnit;
+    REQUIRE(D2Common::Units::CanDualWield(pUnit));
+    // CharStats.txt: the barbarian's hand axe ("hax") in the right hand, a buckler in the left.
+    D2UnitStrc * pAxe = Inv::GetItemByGridOffset(pUnit->pInventory, kRightArm);
+    REQUIRE(pAxe != nullptr);
+    REQUIRE((int32_t)UnitGetClass(pAxe) == ClassOf("hax"));
+    D2Common::Units::SetCurrentSkill(pUnit, nullptr);
+    CHECK(Player::GetActiveWeaponForSkill(pUnit) == pAxe);
+    CHECK(Player::GetActiveWeaponForSkill(nullptr) == nullptr);
+    // Every barbarian skill (126..155): weapsel 4 uses no weapon; any other choice falls back to
+    // the one weapon worn, the buckler not being a weapon.
+    char szFile[] = "modes_weapon_test";
+    int aSeen[5] = {0, 0, 0, 0, 0};
+    for (int nSkill = 126; nSkill <= 155; nSkill++) {
+        D2Common::Skills::AddSkill(pUnit, (eD2Skills)nSkill, 1, 0, szFile, 0);
+        D2SkillStrc * pSkill = D2Common::Skills::GetSkillByEnum(pUnit, (eD2Skills)nSkill);
+        REQUIRE(pSkill != nullptr);
+        const int nWeapsel = D2Common::Skills::GetSkillsTxt(pSkill)->weapsel;
+        D2Common::Units::SetCurrentSkill(pUnit, pSkill);
+        INFO("skill " << nSkill << " weapsel " << nWeapsel);
+        CHECK(Player::GetActiveWeaponForSkill(pUnit) == (nWeapsel == 4 ? nullptr : pAxe));
+        if (nWeapsel >= 0 && nWeapsel < 5) {
+            aSeen[nWeapsel]++;
+        }
+        Player::EquipmentRecalcDualWieldWeaponStats(pUnit, 1);
+        D2Common::Units::SetCurrentSkill(pUnit, nullptr);
+    }
+    CHECK(aSeen[0] > 0);
+    D2Common::Units::SetCurrentSkill(pUnit, nullptr);
+}
+
+TEST_CASE("d2game player: the weapon stat helpers switch the hand axe's stat list back on") {
+    ENGINE_TEST_REQUIRE_DATA();
+    TestPlayer tPlayer(4, "TestP2WeapStat");
+    REQUIRE(tPlayer.Ok());
+    D2UnitStrc * pUnit = tPlayer.pUnit;
+    D2UnitStrc * pAxe = Inv::GetItemByGridOffset(pUnit->pInventory, kRightArm);
+    REQUIRE(pAxe != nullptr);
+    REQUIRE(pAxe->pStatsEx != nullptr);
+    REQUIRE_FALSE(StatsInactive(pAxe));
+    // WeaponApplyEquippedWeaponStats(.., 0) does nothing; with 1 it activates the equipped weapon.
+    StatsEx::SetItemStatActive(pUnit, pAxe, 0);
+    REQUIRE(StatsInactive(pAxe));
+    Player::WeaponApplyEquippedWeaponStats(pUnit, 0);
+    CHECK(StatsInactive(pAxe));
+    Player::WeaponApplyEquippedWeaponStats(pUnit, 1);
+    CHECK_FALSE(StatsInactive(pAxe));
+    // The dual-wield recalculation: the skill's weapon (no skill: the equipped one) ends up active.
+    StatsEx::SetItemStatActive(pUnit, pAxe, 0);
+    D2Common::Units::SetCurrentSkill(pUnit, nullptr);
+    Player::EquipmentRecalcDualWieldWeaponStats(pUnit, 0);
+    CHECK_FALSE(StatsInactive(pAxe));
+    Player::EquipmentRecalcDualWieldWeaponStats(pUnit, 1);
+    CHECK_FALSE(StatsInactive(pAxe));
+    // The buckler is not a weapon and is left alone.
+    D2UnitStrc * pShield = Inv::GetItemByGridOffset(pUnit->pInventory, kLeftArm);
+    REQUIRE(pShield != nullptr);
+    CHECK_FALSE(StatsInactive(pShield));
+    // A sorceress cannot dual wield: only the reset part runs, which deactivates the staff.
+    TestPlayer tSorc(1, "TestP2WeapSorc");
+    REQUIRE(tSorc.Ok());
+    D2UnitStrc * pStaff = Inv::GetItemByGridOffset(tSorc.pUnit->pInventory, kRightArm);
+    REQUIRE(pStaff != nullptr);
+    REQUIRE_FALSE(D2Common::Units::CanDualWield(tSorc.pUnit));
+    Player::EquipmentRecalcDualWieldWeaponStats(tSorc.pUnit, 1);
+    CHECK(StatsInactive(pStaff));
+    Player::WeaponApplyEquippedWeaponStats(tSorc.pUnit, 1);
+    CHECK_FALSE(StatsInactive(pStaff));
+    CHECK(Player::GetActiveWeaponForSkill(tSorc.pUnit) == pStaff);
+}
+
+TEST_CASE("d2game player: casting Fire Bolt at a monster runs the cast mode to its end") {
+    UNITS_TEST_REQUIRE_WORLD();
+    TestPlayer tPlayer(1, "TestP2Cast");
+    REQUIRE(tPlayer.Ok());
+    d2game_units::UnitScope tScope;
+    ::SGAMEDATA * pGame = tPlayer.pGame;
+    D2UnitStrc * pUnit = tPlayer.pUnit;
+    REQUIRE(LeaveTown(pGame, pUnit));
+    POINT tAt;
+    D2Common::Units::GetCoords(pUnit, &tAt);
+    D2UnitStrc * pTarget = D2Game::Monsters::Spawn::SpawnMonster(pGame, D2Common::Units::UnitGetRoom(pUnit), 0, tAt.x + 4, tAt.y, 1);
+    REQUIRE(pTarget != nullptr);
+    D2SkillStrc * pFireBolt = D2Common::Skills::GetSkillByEnum(pUnit, (eD2Skills)36);
+    REQUIRE(pFireBolt != nullptr);
+    const int32_t nMode = D2Common::Skills::GetSkillMode(pUnit, pFireBolt);
+    // PlrMode.txt: Fire Bolt casts in mode 10 (SC).
+    CHECK(nMode == 10);
+    Modes::PlrModesSetIdleMode(pGame, pUnit, 1, 0, 0);
+    Modes::StartModeID(pGame, pUnit, pFireBolt, nMode, UNIT_MONSTER, UnitGetId(pTarget), 0);
+    CHECK(UnitGetMode(pUnit) == (uint32_t)nMode);
+    CHECK(D2Common::Units::GetCurrentSkill(pUnit) == pFireBolt);
+    // The per-frame callback of a cast keeps going until the animation's end event.
+    CHECK(Modes::PlrModesModeCallbackAttackSkill(pGame, pUnit, 0, 0) == 1);
+    int nFrames = 0;
+    while (UnitGetMode(pUnit) == (uint32_t)nMode && nFrames < 200) {
+        d2game_units::Tick(1);
+        Modes::PlrModesProcessPlayerMode(pGame, pUnit, 0, 0);
+        nFrames++;
+    }
+    CHECK(nFrames < 200);
+    // Out of town the idle mode is Neutral (1).
+    CHECK(UnitGetMode(pUnit) == 1);
+    // The same at a point (PlrModesStartCastAtPosition).
+    Modes::PlrModesMoveToLocation(pGame, pUnit, pFireBolt, nMode, tAt.x + 4, tAt.y + 1, 0);
+    CHECK(UnitGetMode(pUnit) == (uint32_t)nMode);
+    nFrames = 0;
+    while (UnitGetMode(pUnit) == (uint32_t)nMode && nFrames < 200) {
+        d2game_units::Tick(1);
+        nFrames++;
+    }
+    Modes::PlrModesSetIdleMode(pGame, pUnit, 1, 0, 0);
+    CHECK(UnitGetMode(pUnit) == 1);
+    // No current skill: the callback reports the mode done (2).
+    D2Common::Units::SetCurrentSkill(pUnit, nullptr);
+    CHECK(Modes::PlrModesModeCallbackAttackSkill(pGame, pUnit, 0, 0) == 2);
+}
+
+TEST_CASE("d2game player: running outside town drains twice CharStats.txt RunDrain per frame") {
+    UNITS_TEST_REQUIRE_WORLD();
+    TestPlayer tPlayer(1, "TestP2RunOut");
+    REQUIRE(tPlayer.Ok());
+    ::SGAMEDATA * pGame = tPlayer.pGame;
+    D2UnitStrc * pUnit = tPlayer.pUnit;
+    REQUIRE(LeaveTown(pGame, pUnit));
+    // No body armour worn, so the armour speed factor stays 1 (sPlrModesDrainStamina).
+    REQUIRE(Inv::GetItemByGridOffset(pUnit->pInventory, 3) == nullptr);
+    const int32_t nDrain = 2 * (int32_t)(D2Common::ITEMS::Items::sgptDataTable->pTxtCharStats + 1)->RunDrain;
+    Modes::PlrModesSetIdleMode(pGame, pUnit, 1, 0, 0);
+    REQUIRE(UnitGetMode(pUnit) == 1);
+    POINT tAt;
+    D2Common::Units::GetCoords(pUnit, &tAt);
+    bool bRunning = false;
+    static const int aOffsets[][2] = {{5, 0}, {0, 5}, {-5, 0}, {0, -5}, {4, 4}, {-4, -4}};
+    for (const auto & o : aOffsets) {
+        Modes::PlrModesMoveToLocation(pGame, pUnit, nullptr, 3, tAt.x + o[0], tAt.y + o[1], 0);
+        if (UnitGetMode(pUnit) == 3) {
+            bRunning = true;
+            break;
+        }
+    }
+    REQUIRE(bRunning);
+    const int32_t nStamina = StatsEx::GetUnitStat(pUnit, UNITSTAT_stamina, 0);
+    REQUIRE(nStamina > 2 * nDrain);
+    Modes::PlrModesProcessPlayerMode(pGame, pUnit, 0, 0);
+    CHECK(StatsEx::GetUnitStat(pUnit, UNITSTAT_stamina, 0) == nStamina - nDrain);
+    // The item_staminadrainpct stat cuts the drain: -50% halves it.
+    if (UnitGetMode(pUnit) == 3) {
+        StatsEx::SetUnitStat(pUnit, UNITSTAT_item_staminadrainpct, 50, 0);
+        Modes::PlrModesProcessPlayerMode(pGame, pUnit, 0, 0);
+        CHECK(StatsEx::GetUnitStat(pUnit, UNITSTAT_stamina, 0) == nStamina - nDrain - (nDrain - nDrain / 2));
+        // -100% or more still drains 1.
+        const int32_t nBefore = StatsEx::GetUnitStat(pUnit, UNITSTAT_stamina, 0);
+        StatsEx::SetUnitStat(pUnit, UNITSTAT_item_staminadrainpct, 200, 0);
+        Modes::PlrModesProcessPlayerMode(pGame, pUnit, 0, 0);
+        CHECK(StatsEx::GetUnitStat(pUnit, UNITSTAT_stamina, 0) == nBefore - 1);
+        StatsEx::SetUnitStat(pUnit, UNITSTAT_item_staminadrainpct, 0, 0);
+    }
+    // Body armour multiplies the drain by its Items.txt speed / 10 + 1 (plate mail).
+    if (UnitGetMode(pUnit) == 3) {
+        const D2ItemsTxt * pPlate = d2game_items::ItemsTxt("plt");
+        REQUIRE(pPlate != nullptr);
+        REQUIRE(d2game_items::WearItem(pUnit, "plt", BODYLOC_TORSO) != nullptr);
+        const int32_t nBefore = StatsEx::GetUnitStat(pUnit, UNITSTAT_stamina, 0);
+        Modes::PlrModesProcessPlayerMode(pGame, pUnit, 0, 0);
+        CHECK(StatsEx::GetUnitStat(pUnit, UNITSTAT_stamina, 0) == nBefore - nDrain * (int32_t)(pPlate->dwSpeed / 10 + 1));
+    }
+    // Running dry ends at 0 stamina and in a walk (mode 2, out of town).
+    if (UnitGetMode(pUnit) == 3) {
+        StatsEx::SetUnitStat(pUnit, UNITSTAT_stamina, 1, 0);
+        Modes::PlrModesProcessPlayerMode(pGame, pUnit, 0, 0);
+        CHECK(StatsEx::GetUnitStat(pUnit, UNITSTAT_stamina, 0) == 0);
+        CHECK((UnitGetMode(pUnit) == 2 || UnitGetMode(pUnit) == 1));
+    }
+    Modes::PlrModesSetIdleMode(pGame, pUnit, 1, 0, 0);
+}
+
+TEST_CASE("d2game player: with two hand axes the skill's weapon is chosen and only its stats count") {
+    ENGINE_TEST_REQUIRE_DATA();
+    TestPlayer tPlayer(4, "TestP2Dual");
+    REQUIRE(tPlayer.Ok());
+    ::SGAMEDATA * pGame = tPlayer.pGame;
+    D2UnitStrc * pUnit = tPlayer.pUnit;
+    // The buckler goes to the grid, a second hand axe into the left hand.
+    uint32_t nBad = 0;
+    D2UnitStrc * pShield = Inv::GetItemByGridOffset(pUnit->pInventory, kLeftArm);
+    REQUIRE(pShield != nullptr);
+    REQUIRE(D2Game::ITEMS::ItemMode::TakeItemFromBodyLoc(pGame, pUnit, kLeftArm, 0, &nBad));
+    REQUIRE(d2game_items::ToGrid(pUnit, pShield, 0, 0, true));
+    REQUIRE(d2game_items::WearItem(pUnit, "hax", BODYLOC_L_ARM) != nullptr);
+    D2UnitStrc * pPrimary = Inv::GetEquipedWeapon(pUnit->pInventory);
+    REQUIRE(pPrimary != nullptr);
+    D2UnitStrc * pRight = Inv::GetItemByGridOffset(pUnit->pInventory, kRightArm);
+    D2UnitStrc * pLeft = Inv::GetItemByGridOffset(pUnit->pInventory, kLeftArm);
+    REQUIRE(pRight != nullptr);
+    REQUIRE(pLeft != nullptr);
+    D2UnitStrc * pOther = pPrimary == pRight ? pLeft : pRight;
+    // GetActiveWeaponForSkill by Skills.txt weapsel: 4 none, 1 the other hand (FindWornItemByType 6),
+    // 2 the primary unless the skill has the left-hand flag 0x2000, 3 alternating on the sequence
+    // frame, anything else the primary (type 5). EquipmentRecalcDualWieldWeaponStats then leaves
+    // only that weapon's (no weapon: the primary's) stat list active.
+    char szFile[] = "modes_weapon_test";
+    for (int nSkill = 126; nSkill <= 155; nSkill++) {
+        D2Common::Skills::AddSkill(pUnit, (eD2Skills)nSkill, 1, 0, szFile, 0);
+        D2SkillStrc * pSkill = D2Common::Skills::GetSkillByEnum(pUnit, (eD2Skills)nSkill);
+        REQUIRE(pSkill != nullptr);
+        const int nWeapsel = D2Common::Skills::GetSkillsTxt(pSkill)->weapsel;
+        D2Common::Units::SetCurrentSkill(pUnit, pSkill);
+        D2UnitStrc * pExpect = pPrimary;
+        if (nWeapsel == 4) {
+            pExpect = nullptr;
+        } else if (nWeapsel == 1) {
+            pExpect = pOther;
+        } else if (nWeapsel == 2) {
+            pExpect = (D2Common::Skills::GetFlags(pSkill) & 0x2000) ? pOther : pPrimary;
+        } else if (nWeapsel == 3) {
+            pExpect = ((pUnit->nSeqFrame >> 8) % 2) ? pOther : pPrimary;
+        }
+        INFO("skill " << nSkill << " weapsel " << nWeapsel);
+        CHECK(Player::GetActiveWeaponForSkill(pUnit) == pExpect);
+        Player::EquipmentRecalcDualWieldWeaponStats(pUnit, 1);
+        D2UnitStrc * pActive = pExpect ? pExpect : pPrimary;
+        CHECK_FALSE(StatsInactive(pActive));
+        CHECK(StatsInactive(pActive == pRight ? pLeft : pRight));
+    }
+    D2Common::Units::SetCurrentSkill(pUnit, nullptr);
+    Player::EquipmentRecalcDualWieldWeaponStats(pUnit, 1);
+    CHECK_FALSE(StatsInactive(pPrimary));
+}
