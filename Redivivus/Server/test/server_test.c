@@ -19,6 +19,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <time.h>
 
 #include "redivivus/server.h"
 
@@ -292,11 +293,21 @@ static void SendGameLogon(void) {
 }
 #endif
 
+/* Seconds since *pStart, which the first call sets. The run limits count wall time, not ticks: a
+ * server that falls behind under load runs its missed ticks back to back, so ticks outrun the clock. */
+static double ElapsedSeconds(time_t * pStart) {
+    if (*pStart == 0) {
+        *pStart = time(NULL);
+    }
+    return difftime(time(NULL), *pStart);
+}
+
 static int32_t RD_CALL OnTick(void * pUser) {
+    static time_t tStart = 0;
     FakeRealm * r = (FakeRealm *)pUser;
     r->nTicks++;
     gnStepTicks++;
-    if (r->nTicks > 25 * 120) {
+    if (ElapsedSeconds(&tStart) > 120) {
         fprintf(stderr, "FAIL: the run took too long (stuck at step %d)\n", (int)geStep);
         gnFailures++;
         return 1;
@@ -947,8 +958,9 @@ static void ScnStepClient(TestClient * c, int nIndex) {
 static int32_t RD_CALL ScnTick(void * pUser) {
     int i, bDone = 1;
     (void)pUser;
+    static time_t tStart = 0;
     gnScnTicks++;
-    if (gnScnTicks > 25 * 240) {
+    if (ElapsedSeconds(&tStart) > 240) {
         fprintf(stderr, "FAIL [%s] the run took too long\n", gpScn->szName);
         for (i = 0; i < gpScn->nClients; i++) {
             fprintf(stderr, "  %s: state %d round %d game %d, %d validate %d load %d enter %d leave\n", gaClients[i].szName,
