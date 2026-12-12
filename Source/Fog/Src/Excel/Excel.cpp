@@ -295,13 +295,14 @@ uint32_t __stdcall AddTxtLinkRecord(D2TxtLinkStrc * pTxtLink, uint32_t nItemCode
       pTxtLink->nCapacity = nNewCapacity;
     }
 
+    D2TxtLinkSub0x08Strc* pEntries = pTxtLink->pTxtLinkSub0x08;
     while (true) {
       int nLowIndex = 0;
       int nHighIndex = pTxtLink->nRecords;
       while (true) {
         if (nLowIndex >= nHighIndex) {
           if (nLowIndex < pTxtLink->nRecords) {
-            memmove(pTxtLink->pTxtLinkSub0x08 + nLowIndex + 1, pTxtLink->pTxtLinkSub0x08 + nLowIndex, (pTxtLink->nRecords - nLowIndex) * 8);
+            memmove(pEntries + nLowIndex + 1, pEntries + nLowIndex, (pTxtLink->nRecords - nLowIndex) * 8);
           }
 
           *(uint32_t*)pTxtLink->pTxtLinkSub0x08[nLowIndex].szItemCode = nItemCode;
@@ -312,7 +313,7 @@ uint32_t __stdcall AddTxtLinkRecord(D2TxtLinkStrc * pTxtLink, uint32_t nItemCode
         }
 
         int nMidIndex = (nHighIndex - nLowIndex) / 2 + nLowIndex;
-        uint32_t nMidItemCode = *(uint32_t*)pTxtLink->pTxtLinkSub0x08[nMidIndex].szItemCode;
+        uint32_t nMidItemCode = *(uint32_t*)pEntries[nMidIndex].szItemCode;
         if (nItemCode > nMidItemCode) {
           nLowIndex = nMidIndex + 1;
         } else if (nItemCode < nMidItemCode) {
