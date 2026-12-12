@@ -273,15 +273,13 @@ static uint8_t __stdcall GetModuleDebugInfo(D2FogDebugModuleEntryStrc * ppModule
       return 0;
     }
 
-    uint32_t bIsValidImage;
     ppModuleBase->nImageSize = pNtHeader->OptionalHeader.SizeOfImage;
     ppModuleBase->dwImageTimeDateStamp = pNtHeader->FileHeader.TimeDateStamp;
     if (pModuleBase[0x1c] == -0x48b1 && pModuleBase[0x1d] == 0x2d98) {
       // codegen-chosen: the two 16-bit halves read apart and joined, as the original loads them
-      bIsValidImage = ((uint32_t)(uint16_t)pModuleBase[0x1b] << 16) + (uint16_t)pModuleBase[0x1a];
-      ppModuleBase->dwTimestamp = bIsValidImage;
-      if (bIsValidImage) {
-        ppModuleBase->dwTimestamp = bIsValidImage * -0x2358a45;
+      ppModuleBase->dwTimestamp = ((uint32_t)(uint16_t)pModuleBase[0x1b] << 16) + (uint16_t)pModuleBase[0x1a];
+      if (ppModuleBase->dwTimestamp) {
+        ppModuleBase->dwTimestamp *= -0x2358a45;
       }
     }
 
