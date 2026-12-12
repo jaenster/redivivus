@@ -500,9 +500,8 @@ void __fastcall SetDefaultPerspectiveFactor2() {
 
 }
 
-BOOL __fastcall DrawGroundTile(D2TileLibraryEntryStrc * pTile, D2GfxLightExStrc * pLight, int nPosX, int nPosY, int nWorldXpos, int nWorldYpos, BYTE nAlpha, int nScreenPanels, void * pTileData) {
-    BOOL bDrawResult = D2CMP::SRC::SpriteCache::AllocEntry(pTile, 1, 0);
-    if (bDrawResult) {
+void __fastcall DrawGroundTile(D2TileLibraryEntryStrc * pTile, D2GfxLightExStrc * pLight, int nPosX, int nPosY, int nWorldXpos, int nWorldYpos, BYTE nAlpha, int nScreenPanels, void * pTileData) {
+    if (D2CMP::SRC::SpriteCache::AllocEntry(pTile, 1, 0)) {
       nPosX -= 0x50;
       switch (nScreenPanels) {
         case 1:
@@ -513,10 +512,8 @@ BOOL __fastcall DrawGroundTile(D2TileLibraryEntryStrc * pTile, D2GfxLightExStrc 
           break;
       }
 
-      bDrawResult = D2GfxRendereInitFunctionsStrc->nfpDrawGroundTile(pTile, nPosX, nPosY, pLight);
+      D2GfxRendereInitFunctionsStrc->nfpDrawGroundTile(pTile, nPosX, nPosY, pLight);
     }
-
-    return bDrawResult;
 }
 
 // @sourcefile .\Src\gdiSmack.cpp

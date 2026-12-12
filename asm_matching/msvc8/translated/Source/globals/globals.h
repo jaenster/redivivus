@@ -386,7 +386,7 @@ typedef BOOL (__fastcall *fnSendResetPassword)(char * szAcct, char * szEmail);
 typedef BOOL (__fastcall *fnSendSetEmail)(char * szEmail);
 typedef BOOL (__fastcall *fnWaitForChangePassword)(uint32_t * pOut);
 typedef BOOL (__fastcall *fnWaitForCreateAccount)(uint32_t * pOut);
-typedef BOOL (__fastcall *fpDrawGroundTile)(D2TileLibraryEntryStrc * a1, int a2, int a3, D2GfxLightExStrc * a4);
+typedef void (__fastcall *fpDrawGroundTile)(D2TileLibraryEntryStrc * a1, int a2, int a3, D2GfxLightExStrc * a4);
 typedef BOOL (__fastcall *fpLevelDataEntry)(D2DrlgLevelPlacementStrc * pLevelPlacement);
 typedef BOOL (__fastcall *fpLoadAllMediaMpqFiles)(::fpRequiredUserAction fpInsertPlayCd, ::fpRequiredUserAction fpInsertExpansionCd, int32_t nZero, D2IniConfigStrc * D2IniData);
 typedef BOOL (__fastcall *fpLoadVideoMpqFiles)(::fpRequiredUserAction fpRequiredUserAction, int32_t nZero, BOOL bExpansion);
