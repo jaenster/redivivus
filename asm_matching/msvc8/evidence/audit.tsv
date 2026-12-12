@@ -5980,7 +5980,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 004f8850	004f88aa	D2gfx::DrawGroundTileDispatch2	Source/D2gfx/Src/D2GFX	sourcemap	46	46	0	1.000	MATCH		90	0
 004f88b0	004f89e3	D2gfx::DrawGroundTileWithLight	Source/D2gfx/Src/D2GFX	sourcemap	110	110	0	1.000	MATCH	10 refs unverified	304	0
 004f89f0	004f8b7a	D2gfx::DrawGroundTileWithPerspectiveLight	Source/D2gfx/Src/D2GFX	sourcemap	140	140	0	1.000	MATCH	11 refs unverified	386	0
-004f8b80	004f8db1	D2gfx::DrawGroundTile	Source/D2gfx/Src/D2GFX	sourcemap	171	176	0	0.242	OUR+5		150	283
+004f8b80	004f8db1	D2gfx::DrawGroundTile	Source/D2gfx/Src/D2GFX	sourcemap	171	171	0	1.000	MATCH	13 refs unverified	561	0
 004f8dc0	004f8dd0	D2gfx::InitRenderFuncs	Source/D2gfx/Src/D2GFX	sourcemap	3	3	0	1.000	MATCH	1 refs unverified	16	0
 004f8dd0	004f8dd1	D2gfx::Unknown1	Source/D2gfx/Src/D2GFX	sourcemap	1	1	0	1.000	MATCH		1	0
 004f8de0	004f8e3a	D2gfx::FillYBufferTable	Source/D2gfx/Src/D2GFX	sourcemap	26	26	0	1.000	MATCH	9 refs unverified	90	0

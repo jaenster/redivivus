@@ -1268,6 +1268,7 @@ Source/D2Win/Src/D2Comp	D2Win::Src::D2Comp::D2COMP_LookupWeaponClassCodeIndex	14
 Source/D2Win/Src/D2WinButton	TD2UIMsgLParamUnion::$d2_bits_as::operator?	2 insns
 Source/D2Win/Src/D2WinFont	UnicodeChar::isPipe	10 insns
 Source/D2Win/Src/D2WinFont	D2Win::Src::D2WinFont::D2WINFONT_AllocWordWrapNodeInl	45 insns
+Source/D2gfx/Src/D2GFX	D2gfx::D2GFX_AbsLightDelta	7 insns
 Source/Fog/Debug	_set_se_translator	4 insns
 Source/Fog/Source/SFile	Fog::Source::SFile::FOG_AppendBackslash	19 insns
 Source/Fog/Src/AsyncData	Fog::Src::AsyncData::HaltSetPriorityAtLine	12 insns

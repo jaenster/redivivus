@@ -5980,7 +5980,7 @@ start	end	name	tu	symbol	method	detail
 004f8850	004f88aa	D2gfx::DrawGroundTileDispatch2	Source/D2gfx/Src/D2GFX	?DrawGroundTileDispatch2@D2gfx@@YIXPAUD2GroundSubTileStrc@@PAEPAH@Z	sourcemap	sourcemap D2GFX.cpp.map (bare name)
 004f88b0	004f89e3	D2gfx::DrawGroundTileWithLight	Source/D2gfx/Src/D2GFX	?DrawGroundTileWithLight@D2gfx@@YIXPAUD2GroundSubTileStrc@@HHPAEE@Z	sourcemap	sourcemap D2GFX.cpp.map (bare name)
 004f89f0	004f8b7a	D2gfx::DrawGroundTileWithPerspectiveLight	Source/D2gfx/Src/D2GFX	?DrawGroundTileWithPerspectiveLight@D2gfx@@YIXPAUD2GroundSubTileStrc@@HHPAEPAH@Z	sourcemap	sourcemap D2GFX.cpp.map (bare name)
-004f8b80	004f8db1	D2gfx::DrawGroundTile	Source/D2gfx/Src/D2GFX	?DrawGroundTile@D2gfx@@YIHPAUD2TileLibraryEntryStrc@@HHPAUD2GfxLightExStrc@@@Z	sourcemap	sourcemap D2GFX.cpp.map (the copy the link keeps, Source/D2gfx/Src/D2GFX)
+004f8b80	004f8db1	D2gfx::DrawGroundTile	Source/D2gfx/Src/D2GFX	?DrawGroundTile@D2gfx@@YIXPAUD2TileLibraryEntryStrc@@HHPAUD2GfxLightExStrc@@@Z	sourcemap	sourcemap D2GFX.cpp.map (the copy the link keeps, Source/D2gfx/Src/D2GFX)
 004f8dc0	004f8dd0	D2gfx::InitRenderFuncs	Source/D2gfx/Src/D2GFX	?InitRenderFuncs@D2gfx@@YGXXZ	sourcemap	sourcemap D2GFX.cpp.map (bare name)
 004f8dd0	004f8dd1	D2gfx::Unknown1	Source/D2gfx/Src/D2GFX	?Unknown1@D2gfx@@YAXXZ	sourcemap	sourcemap D2GFX.cpp.map (the copy the link keeps, Source/D2gfx/Src/D2GFX)
 004f8de0	004f8e3a	D2gfx::FillYBufferTable	Source/D2gfx/Src/D2GFX	?FillYBufferTable@D2gfx@@YIXPAXHHH@Z	sourcemap	sourcemap D2GFX.cpp.map (bare name)
@@ -6568,7 +6568,7 @@ start	end	name	tu	symbol	method	detail
 00512f90	005130a0	D2DDraw::Renderer::DirectDraw::DrawShadowTile	Source/D2DDraw/Renderer/DirectDraw	?DrawShadowTile@DirectDraw@Renderer@D2DDraw@@YIHPAUD2TileLibraryEntryStrc@@HHHH@Z	sourcemap	sourcemap DirectDraw.cpp.map
 005130a0	005131a5	D2DDraw::Renderer::DirectDraw::DrawTransWallTile	Source/D2DDraw/Renderer/DirectDraw	?DrawTransWallTile@DirectDraw@Renderer@D2DDraw@@YIHPAUD2TileLibraryEntryStrc@@HHPAUD2GfxLightStrc@@HH@Z	sourcemap	sourcemap DirectDraw.cpp.map
 005131b0	005132b6	D2DDraw::Renderer::DirectDraw::DrawWallTile	Source/D2DDraw/Renderer/DirectDraw	?DrawWallTile@DirectDraw@Renderer@D2DDraw@@YIHPAUD2TileLibraryEntryStrc@@HHPAUD2GfxLightStrc@@H@Z	sourcemap	sourcemap DirectDraw.cpp.map
-005132c0	00513325	D2DDraw::Renderer::DirectDraw::DrawGroundTile	Source/D2DDraw/Renderer/DirectDraw	?DrawGroundTile@DirectDraw@Renderer@D2DDraw@@YIHPAUD2TileLibraryEntryStrc@@PAUD2GfxLightExStrc@@HHHHEHPAX@Z	sourcemap	sourcemap DirectDraw.cpp.map
+005132c0	00513325	D2DDraw::Renderer::DirectDraw::DrawGroundTile	Source/D2DDraw/Renderer/DirectDraw	?DrawGroundTile@DirectDraw@Renderer@D2DDraw@@YIXPAUD2TileLibraryEntryStrc@@PAUD2GfxLightExStrc@@HHHHEHPAX@Z	sourcemap	sourcemap DirectDraw.cpp.map
 00513330	00513373	D2DDraw::Renderer::DirectDraw::CloseSmacker	Source/D2DDraw/Renderer/DirectDraw	?CloseSmacker@DirectDraw@Renderer@D2DDraw@@YIXPAUD2SmackerContextStrc@@@Z	sourcemap	sourcemap DirectDraw.cpp.map
 00513380	005133f1	D2DDraw::Renderer::DirectDraw::sBlitSmackerFrame	Source/D2DDraw/Renderer/DirectDraw	?sBlitSmackerFrame@DirectDraw@Renderer@D2DDraw@@YGXPAUD2SmackerContextStrc@@HH@Z	sourcemap	sourcemap DirectDraw.cpp.map
 00513400	005135eb	D2DDraw::Renderer::DirectDraw::DecodeSmacker	Source/D2DDraw/Renderer/DirectDraw	?DecodeSmacker@DirectDraw@Renderer@D2DDraw@@YIXPADPAUD2SmackerContextStrc@@H@Z	sourcemap	sourcemap DirectDraw.cpp.map
@@ -14801,7 +14801,7 @@ start	end	name	tu	symbol	method	detail
 006c93a0	006c94a5	D2Gdi::Renderer::Windowed::DrawTransWallTile	Source/D2Gdi/Renderer/Windowed	?DrawTransWallTile@Windowed@Renderer@D2Gdi@@YIHPAUD2TileLibraryEntryStrc@@HHPAUD2GfxLightStrc@@HE@Z	sourcemap	sourcemap Windowed.cpp.map
 006c94b0	006c95b6	D2Gdi::Renderer::Windowed::DrawWallTile	Source/D2Gdi/Renderer/Windowed	?DrawWallTile@Windowed@Renderer@D2Gdi@@YIHPAUD2TileLibraryEntryStrc@@HHPAUD2GfxLightStrc@@H@Z	sourcemap	sourcemap Windowed.cpp.map
 006c95c0	006c95c1	D2Gdi::Renderer::Windowed::SetDefaultPerspectiveFactor2	Source/D2Gdi/Renderer/Windowed	?SetDefaultPerspectiveFactor2@Windowed@Renderer@D2Gdi@@YIXXZ	sourcemap	sourcemap Windowed.cpp.map
-006c95d0	006c9635	D2Gdi::Renderer::Windowed::DrawGroundTile	Source/D2Gdi/Renderer/Windowed	?DrawGroundTile@Windowed@Renderer@D2Gdi@@YIHPAUD2TileLibraryEntryStrc@@PAUD2GfxLightExStrc@@HHHHEHPAX@Z	sourcemap	sourcemap Windowed.cpp.map
+006c95d0	006c9635	D2Gdi::Renderer::Windowed::DrawGroundTile	Source/D2Gdi/Renderer/Windowed	?DrawGroundTile@Windowed@Renderer@D2Gdi@@YIXPAUD2TileLibraryEntryStrc@@PAUD2GfxLightExStrc@@HHHHEHPAX@Z	sourcemap	sourcemap Windowed.cpp.map
 006c9640	006c9681	D2Gdi::Renderer::Windowed::CloseSmacker	Source/D2Gdi/Renderer/Windowed	?CloseSmacker@Windowed@Renderer@D2Gdi@@YIXPAUD2SmackerContextStrc@@@Z	sourcemap	sourcemap Windowed.cpp.map
 006c9690	006c9701	D2Gdi::Renderer::Windowed::BlitSmackerFrame	Source/D2Gdi/Renderer/Windowed	?BlitSmackerFrame@Windowed@Renderer@D2Gdi@@YGXHPAUD2SmackerContextStrc@@H@Z	sourcemap	sourcemap Windowed.cpp.map
 006c9710	006c98ff	D2Gdi::Renderer::Windowed::DecodeSmacker	Source/D2Gdi/Renderer/Windowed	?DecodeSmacker@Windowed@Renderer@D2Gdi@@YIXPADPAUD2SmackerContextStrc@@H@Z	sourcemap	sourcemap Windowed.cpp.map
