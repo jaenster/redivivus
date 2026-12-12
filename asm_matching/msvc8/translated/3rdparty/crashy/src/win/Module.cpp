@@ -347,9 +347,20 @@ bool DEBUG_ModuleImage::ExecuteEnumCallback(int * pModuleList, LPCWSTR szModuleP
     }
 
     // The whole 0x100-byte name moves down to the basename, as the original's rep movsd does. The
-    // basename lies at or after the start of the same buffer, so the forward copy reads each dword
-    // before it overwrites it.
+    // basename lies at or after the start of the same buffer, so the two ranges overlap and the
+    // copy has to run forward: each dword is read before it is overwritten.
+#if defined(_MSC_VER) && _MSC_VER < 1800
+    // codegen-chosen: VC8 expands this memcpy in place as the forward rep movsd
     memcpy(aModuleInfo.szModuleName, pBasename, sizeof(aModuleInfo.szModuleName));
+#else
+    // memcpy between overlapping ranges is undefined, so other compilers get the forward loop.
+    pDst = aModuleInfo.szModuleName;
+    for (int nCopyCount = sizeof(aModuleInfo.szModuleName) / sizeof(uint32_t); nCopyCount; nCopyCount--) {
+      *(uint32_t*)pDst = *(uint32_t*)pBasename;
+      pBasename += sizeof(uint32_t);
+      pDst += sizeof(uint32_t);
+    }
+#endif
 
     uint8_t bVar1 = GetModuleDebugInfo(&aModuleInfo, pModuleBase);
     if (!bVar1) {
