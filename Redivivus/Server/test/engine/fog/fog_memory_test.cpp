@@ -11,6 +11,7 @@
 #include "Source/Fog/D2PoolManagerStrc.h"
 #include "Source/Fog/D2DataArrayStrc.h"
 #include "Source/Fog/Src/DataArrays.h"
+#include "Redivivus/Server/test/engine/fog/fog_fixtures.h"
 #include "Redivivus/Server/test/engine/engine_test.h"
 
 #include <stdint.h>
@@ -28,25 +29,6 @@ const uint32_t kSlot16 = 16;
 const uint32_t kClientBytes = 24;
 const uint32_t kServerBytes = 100;
 const uint32_t kServerGrownBytes = 200;
-
-// The global pool system is made by the first allocation; the cases' own needs it first.
-void EnsureGlobalPoolSystem() {
-    if (!Memory::pGlobalPoolSystem.bInit) {
-        void * p = Memory::AllocClientMemory(kSlot16, gszFile, __LINE__, 0);
-        Memory::FreeClientMemory(p, gszFile, __LINE__, 0);
-    }
-}
-
-// A pool system of the cases' own, or null when all 8 are taken.
-D2PoolManagerStrc * NewPoolSystem(int32_t nMaxBlockSize) {
-    EnsureGlobalPoolSystem();
-    if (Memory::pGlobalPoolSystem.nManagers >= 8 && !Memory::pGlobalPoolSystem.nFreeManagerIndex) {
-        return nullptr;
-    }
-    D2PoolManagerStrc * pManager = nullptr;
-    Memory::InitPoolSystem(&pManager, (char *)"fog test pool", nMaxBlockSize, 0);
-    return pManager;
-}
 
 // The link word ahead of a tracked block: a pointer, padded to 16 bytes on 64-bit targets.
 size_t OverflowHeaderSize() {
@@ -97,7 +79,7 @@ uint32_t BlockCost(const D2PoolStrc & tPool) {
 }  // namespace
 
 TEST_CASE("fog: a pool system has one pool per size class up to its largest block") {
-    D2PoolManagerStrc * pManager = NewPoolSystem(0x1000);
+    D2PoolManagerStrc * pManager = FogNewPoolSystem("fog test pool", 0x1000);
     REQUIRE(pManager != nullptr);
     // 0x1000 is class 8: 16, 32, ... 4096.
     CHECK(pManager->nPools == 9u);
@@ -116,7 +98,7 @@ TEST_CASE("fog: a pool system has one pool per size class up to its largest bloc
 }
 
 TEST_CASE("fog: pool allocations take aligned slots of their size class in scan order") {
-    D2PoolManagerStrc * pManager = NewPoolSystem(0x1000);
+    D2PoolManagerStrc * pManager = FogNewPoolSystem("fog test pool", 0x1000);
     REQUIRE(pManager != nullptr);
 
     uint8_t * pA = (uint8_t *)Memory::Alloc(pManager, 10, gszFile, __LINE__);
@@ -157,7 +139,7 @@ TEST_CASE("fog: pool allocations take aligned slots of their size class in scan 
 }
 
 TEST_CASE("fog: pool realloc keeps the slot when it fits and copies when it grows") {
-    D2PoolManagerStrc * pManager = NewPoolSystem(0x1000);
+    D2PoolManagerStrc * pManager = FogNewPoolSystem("fog test pool", 0x1000);
     REQUIRE(pManager != nullptr);
 
     uint8_t * pA = (uint8_t *)Memory::Alloc(pManager, 16, gszFile, __LINE__);
@@ -189,7 +171,7 @@ TEST_CASE("fog: pool realloc keeps the slot when it fits and copies when it grow
 }
 
 TEST_CASE("fog: requests past the largest class are tracked blocks") {
-    D2PoolManagerStrc * pManager = NewPoolSystem(0x1000);
+    D2PoolManagerStrc * pManager = FogNewPoolSystem("fog test pool", 0x1000);
     REQUIRE(pManager != nullptr);
 
     uint8_t * pBig = (uint8_t *)Memory::Alloc(pManager, 0x2000, gszFile, __LINE__);
@@ -226,7 +208,7 @@ TEST_CASE("fog: requests past the largest class are tracked blocks") {
 }
 
 TEST_CASE("fog: a full region chains a new one and a freed slot in a full region is reused first") {
-    D2PoolManagerStrc * pManager = NewPoolSystem(0x1000);
+    D2PoolManagerStrc * pManager = FogNewPoolSystem("fog test pool", 0x1000);
     REQUIRE(pManager != nullptr);
 
     // 4096-byte slots, 128 per region: 257 requests fill two regions and start a third.
@@ -277,7 +259,7 @@ TEST_CASE("fog: a full region chains a new one and a freed slot in a full region
 // so every region given back takes 20 more bytes off dwMemory than it added, and GetMemory wraps
 // below zero.
 TEST_CASE("fog: giving back every region returns the memory count to zero" * doctest::may_fail()) {
-    D2PoolManagerStrc * pManager = NewPoolSystem(0x1000);
+    D2PoolManagerStrc * pManager = FogNewPoolSystem("fog test pool", 0x1000);
     REQUIRE(pManager != nullptr);
     void * p = Memory::Alloc(pManager, 64, gszFile, __LINE__);
     CHECK(Memory::GetMemory(pManager) == BlockCost(pManager->pPools[2]));
@@ -305,7 +287,7 @@ TEST_CASE("fog: client memory allocates, grows and frees through the global pool
 }
 
 TEST_CASE("fog: server memory uses the pool system given") {
-    D2PoolManagerStrc * pManager = NewPoolSystem(0x1000);
+    D2PoolManagerStrc * pManager = FogNewPoolSystem("fog test pool", 0x1000);
     REQUIRE(pManager != nullptr);
     // gpServerMemHeap is non-null from the start (1), so the given pool system is used.
     REQUIRE(Memory::gpServerMemHeap != nullptr);

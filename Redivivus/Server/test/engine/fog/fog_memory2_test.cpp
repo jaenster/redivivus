@@ -7,6 +7,7 @@
 #include "Source/Fog/Memory.data.h"
 #include "Source/Fog/D2MemoryManagerStrc.h"
 #include "Source/Fog/D2PoolManagerStrc.h"
+#include "Redivivus/Server/test/engine/fog/fog_fixtures.h"
 #include "Redivivus/Server/test/engine/engine_test.h"
 
 #include <stdint.h>
@@ -23,19 +24,6 @@ const uint32_t kSlot16 = 16;
 // as 0x80000 / 0x40000 (InitPoolSystem).
 const uint32_t kBigSlot = 0x40000;
 
-D2PoolManagerStrc * NewPoolSystem(int32_t nMaxBlockSize) {
-    if (!Memory::pGlobalPoolSystem.bInit) {
-        void * p = Memory::AllocClientMemory(kSlot16, gszFile, __LINE__, 0);
-        Memory::FreeClientMemory(p, gszFile, __LINE__, 0);
-    }
-    if (Memory::pGlobalPoolSystem.nManagers >= 8 && !Memory::pGlobalPoolSystem.nFreeManagerIndex) {
-        return nullptr;
-    }
-    D2PoolManagerStrc * pManager = nullptr;
-    Memory::InitPoolSystem(&pManager, (char *)"fog test pool 2", nMaxBlockSize, 0);
-    return pManager;
-}
-
 // The packed fields, read by value (doctest binds its operands by reference).
 uint32_t Regions(const D2PoolManagerStrc * pManager) { return pManager->nBlocks; }
 uint32_t RegionSlots(const D2PoolManagerStrc * pManager) { return pManager->nTotalBlocks; }
@@ -48,7 +36,7 @@ void FreeIn(D2PoolManagerStrc * pManager, void * p) {
 }  // namespace
 
 TEST_CASE("fog: a 16-byte region scans its usage words eight at a time") {
-    D2PoolManagerStrc * pManager = NewPoolSystem(kSlot16);
+    D2PoolManagerStrc * pManager = FogNewPoolSystem("fog test pool 2", kSlot16);
     REQUIRE(pManager != nullptr);
     // 0x10000 / 16 = 4096 slots, 128 usage words.
     const uint32_t nSlots = pManager->pPools[0].nBlocks;
@@ -85,7 +73,7 @@ TEST_CASE("fog: a 16-byte region scans its usage words eight at a time") {
 }
 
 TEST_CASE("fog: a two-slot region fills its partial usage word") {
-    D2PoolManagerStrc * pManager = NewPoolSystem(kBigSlot);
+    D2PoolManagerStrc * pManager = FogNewPoolSystem("fog test pool 2", kBigSlot);
     REQUIRE(pManager != nullptr);
     REQUIRE(Pools(pManager) == 15u);
     const uint32_t nSlots = pManager->pPools[14].nBlocks;
@@ -121,7 +109,7 @@ TEST_CASE("fog: a two-slot region fills its partial usage word") {
 }
 
 TEST_CASE("fog: the region array grows by 32 entries and shrinks when 64 are spare") {
-    D2PoolManagerStrc * pManager = NewPoolSystem(kBigSlot);
+    D2PoolManagerStrc * pManager = FogNewPoolSystem("fog test pool 2", kBigSlot);
     REQUIRE(pManager != nullptr);
     // 65 regions of two slots: the array grows at regions 1, 33 and 65 (sAllocPoolBlock).
     const int nCount = 130;
