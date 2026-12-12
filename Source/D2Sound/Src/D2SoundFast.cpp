@@ -582,7 +582,7 @@ void __fastcall PlaySoundEffect(uint8_t * szSoundFile) {
     for (D2SoundWavCacheEntryStrc* pEntry = gpWavFileCacheListHead; pEntry; pEntry = pEntry->pNext) {
       if (!strcmp(pEntry->szFileName, (char*)szSoundFile)) {
         int i;
-        for (i = 0; i < 8; i++) {
+        for (i = 0; i < (int)_countof(gpaSoundEffectBuffers); i++) {
           if (gpaSoundEffectBuffers[i]->dwFlags == pEntry->bStereo && !D2SoundSmp::IsPlaying(gpaSoundEffectBuffers[i])) {
             break;
           }
