@@ -12,6 +12,7 @@
 #include "Source/D2Common/Items/Items.h"
 #include "Source/D2Common/Stats/StatsEx.h"
 #include "Source/D2Common/DataTbls/ItemTbls.h"
+#include "Redivivus/Server/test/engine/d2common/d2common_fixtures.h"
 #include "Redivivus/Server/test/engine/engine_test.h"
 
 #include <stdlib.h>
@@ -82,17 +83,13 @@ void SetQuantity(D2UnitStrc * pItem, int32_t nQuantity) {
 }
 
 D2UnitStrc * NewPlayer(int32_t nClass, int32_t nGuid) {
-    D2UnitStrc * p = (D2UnitStrc *)calloc(1, sizeof(D2UnitStrc));
-    p->eUnitType = UNIT_PLAYER;
-    p->nClassId = nClass;
-    p->nUnitGUID = nGuid;
+    D2UnitStrc * p = &D2cMakeUnit(UNIT_PLAYER, nClass, (uint32_t)nGuid)->u;
     Inv::CreatePlayerInventory(nullptr, p);
     return p;
 }
 
 void FreePlayer(D2UnitStrc * p) {
-    Inv::FreeInventory(p->pInventory);
-    free(p);
+    D2cFreeUnit(p);
 }
 
 // Worn at a body location, in equipment mode, as the game records it.
