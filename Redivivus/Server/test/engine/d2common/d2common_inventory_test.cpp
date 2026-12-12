@@ -9,6 +9,7 @@
 #include "Source/D2Common/D2UnitStrc.h"
 #include "Source/D2Common/Inventory/Inventory.h"
 #include "Source/D2Common/DataTbls/ItemTbls.h"
+#include "Redivivus/Server/test/engine/d2common/d2common_fixtures.h"
 #include "Redivivus/Server/test/engine/engine_test.h"
 
 #include <stdlib.h>
@@ -48,11 +49,7 @@ TestItem * MakeItemByCode(uint32_t nCode, int32_t nGuid) {
 }
 
 D2UnitStrc * MakePlayer(int32_t nClass, int32_t nGuid) {
-    D2UnitStrc * p = (D2UnitStrc *)calloc(1, sizeof(D2UnitStrc));
-    p->eUnitType = UNIT_PLAYER;
-    p->nClassId = nClass;
-    p->nUnitGUID = nGuid;
-    return p;
+    return &D2cMakeUnit(UNIT_PLAYER, nClass, (uint32_t)nGuid)->u;
 }
 
 D2ItemInventoryNodeStrc & Node(TestItem * t) {
