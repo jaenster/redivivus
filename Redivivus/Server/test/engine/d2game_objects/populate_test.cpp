@@ -51,7 +51,7 @@ struct PopulateGuard {
 
 // Up to two active rooms of each Act I wilderness level that take population: rooms beside a town
 // carry RoomEx flag 0x800000, for which GetLevelIdFromPopulatedRoom answers LEVEL_None.
-std::vector<D2RoomStrc *> WildRooms() {
+std::vector<D2RoomStrc *> WildRooms(int nPerLevel = 2) {
     std::vector<D2RoomStrc *> tRooms;
     ::SGAMEDATA * pGame = Town().pGame;
     const eD2LevelId aLevels[] = {LEVEL_BloodMoor, LEVEL_ColdPlains, LEVEL_StonyField, LEVEL_DarkWood, LEVEL_BlackMarsh};
@@ -62,7 +62,7 @@ std::vector<D2RoomStrc *> WildRooms() {
     }
     for (eD2LevelId eLevel : aLevels) {
         int nTaken = 0;
-        for (D2RoomStrc * pRoom = pGame->pAct[0]->pRoom; pRoom && nTaken < 2; pRoom = pRoom->pDrlgRoomNext) {
+        for (D2RoomStrc * pRoom = pGame->pAct[0]->pRoom; pRoom && nTaken < nPerLevel; pRoom = pRoom->pDrlgRoomNext) {
             if (Dungeon::GetLevelIdFromPopulatedRoom(pRoom) == eLevel) {
                 tRooms.push_back(pRoom);
                 nTaken++;
@@ -124,7 +124,7 @@ TEST_CASE("d2game objects: every PopulateFn row spawns only objects inside the r
 TEST_CASE("d2game objects: a populated well records its position as a level exclusion point") {
     OBJECTS_TEST_REQUIRE_TOWN();
     ::SGAMEDATA * pGame = Town().pGame;
-    const std::vector<D2RoomStrc *> tRooms = WildRooms();
+    const std::vector<D2RoomStrc *> tRooms = WildRooms(64);
     REQUIRE_FALSE(tRooms.empty());
     const int nWell = FirstWithOperateFn(22);
     REQUIRE(nWell >= 0);
@@ -132,26 +132,32 @@ TEST_CASE("d2game objects: a populated well records its position as a level excl
     int nPlaced = 0;
     for (D2RoomStrc * pRoom : tRooms) {
         const eD2LevelId eLevel = Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
-        PopulateGuard tGuard(pGame, pRoom);
-        UnitScope tScope;
-        D2ObjectRngStrc * pRng = Rgn::GetObjectLevelRng(pGame, eLevel);
-        pRng->nPointsSize2 = 0;
-        // PopulateFuncWell with nChancePercent 100 always tries; a placed well's position goes to
-        // AddPointsToLevelRngPoints2.
-        D2UnitStrc * pUnit = D2Game::Objects::PopulateFuncWell(pGame, pRoom, 0, nWell, 100);
-        if (!pUnit) {
-            continue;
+        // PlaceWithCallback tries five seeded spots of the room; each attempt here starts the room
+        // seed afresh (the guard puts the original back).
+        for (int nTry = 0; nTry < 16; nTry++) {
+            PopulateGuard tGuard(pGame, pRoom);
+            UnitScope tScope;
+            D2Common::Seed::InitSeedParam666(&pRoom->sSeed, 0x900 + nTry);
+            D2ObjectRngStrc * pRng = Rgn::GetObjectLevelRng(pGame, eLevel);
+            pRng->nPointsSize2 = 0;
+            // PopulateFuncWell with nChancePercent 100 always tries; a placed well's position goes
+            // to AddPointsToLevelRngPoints2.
+            D2UnitStrc * pUnit = D2Game::Objects::PopulateFuncWell(pGame, pRoom, 0, nWell, 100);
+            if (!pUnit) {
+                continue;
+            }
+            nPlaced++;
+            CHECK(pUnit->nClassId == nWell);
+            CHECK(pRng->nPointsSize2 == 1);
+            CHECK(pRng->aPoints2[0].x == D2Common::Units::GetXPosFromDynamicPathUnit(pUnit));
+            CHECK(pRng->aPoints2[0].y == D2Common::Units::GetYPosFromDynamicPathUnit(pUnit));
+            // objects.txt Selectable0 decides the targetable flag of the placed well.
+            CHECK(((pUnit->eUnitFlags & UNITFLAG_TARGETABLE) != 0) == ObjTxt(nWell)->Selectable[0]);
+            // With all four exclusion points used CheckPoints2Capacity refuses another well.
+            pRng->nPointsSize2 = 4;
+            CHECK(D2Game::Objects::PopulateFuncWell(pGame, pRoom, 0, nWell, 100) == nullptr);
+            break;
         }
-        nPlaced++;
-        CHECK(pUnit->nClassId == nWell);
-        CHECK(pRng->nPointsSize2 == 1);
-        CHECK(pRng->aPoints2[0].x == D2Common::Units::GetXPosFromDynamicPathUnit(pUnit));
-        CHECK(pRng->aPoints2[0].y == D2Common::Units::GetYPosFromDynamicPathUnit(pUnit));
-        // objects.txt Selectable0 decides the targetable flag of the placed well.
-        CHECK(((pUnit->eUnitFlags & UNITFLAG_TARGETABLE) != 0) == ObjTxt(nWell)->Selectable[0]);
-        // With all four exclusion points used, CheckPoints2Capacity refuses another well.
-        pRng->nPointsSize2 = 4;
-        CHECK(D2Game::Objects::PopulateFuncWell(pGame, pRoom, 0, nWell, 100) == nullptr);
     }
     CHECK(nPlaced > 0);
 }
