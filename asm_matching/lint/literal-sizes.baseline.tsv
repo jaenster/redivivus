@@ -140,7 +140,7 @@
 1	Source/Fog/Src/AsyncData.cpp
 1	Source/Fog/Src/D2QSSocket.cpp
 1	Source/Fog/Src/DataArrays.cpp
-3	Source/Fog/Src/Excel/Excel.cpp
+1	Source/Fog/Src/Excel/Excel.cpp
 1	Source/Fog/Src/QServer/QServer.cpp
 1	Source/Fog/Src/QServer/QServerNT.cpp
 7	Source/MacSpecific/Source/CD2Textures/CD2Textures.cpp
