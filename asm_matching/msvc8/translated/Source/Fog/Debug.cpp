@@ -910,15 +910,19 @@ BOOL __fastcall QuickStackWalk(char * szLogPrefix, HANDLE hThread, CONTEXT * pCo
 
     gnStackWalkInProgress++;
     // Cycle counts per phase: the stack walk, the symbol lookup, the module lookup and the setup.
-    int64_t aCycleTotals[4] = {0};
-    int64_t aCycleStart[4] = {0};
-    int64_t aCycleEnd[4] = {0};
+    int64_t aCycleTotals[4];
+    LARGE_INTEGER tCycleStart;
+    LARGE_INTEGER tCycleEnd;
+    memset(aCycleTotals, 0, sizeof(aCycleTotals));
+    memset(&tCycleStart, 0, sizeof(tCycleStart));
+    memset(&tCycleEnd, 0, sizeof(tCycleEnd));
+
     HANDLE hCurrentProcess = GetCurrentProcess();
     if (!s_DoSymInitialize()) {
       gnStackWalkInProgress--;
       return FALSE;
     }
-    aCycleTotals[3] += aCycleEnd[3] - aCycleStart[3];
+    aCycleTotals[3] += tCycleEnd.QuadPart - tCycleStart.QuadPart;
 
     STACKFRAME tStackFrame;
     memset(&tStackFrame, 0, sizeof(tStackFrame));
@@ -942,10 +946,10 @@ BOOL __fastcall QuickStackWalk(char * szLogPrefix, HANDLE hThread, CONTEXT * pCo
       }
 
       if (!pStackWalk(FOG_DBGHELP_MACHINE, hCurrentProcess, hThread, &tStackFrame, pContext, nullptr, pSymFunctionTableAccess, pSymGetModuleBase, nullptr)) {
-        aCycleTotals[0] += aCycleEnd[0] - aCycleStart[0];
+        aCycleTotals[0] += tCycleEnd.QuadPart - tCycleStart.QuadPart;
         break;
       }
-      aCycleTotals[0] += aCycleEnd[0] - aCycleStart[0];
+      aCycleTotals[0] += tCycleEnd.QuadPart - tCycleStart.QuadPart;
 
       if (nFrameIdx >= 1) {
         aStackTrace[nFrameIdx] = tStackFrame.AddrPC.Offset;
@@ -964,7 +968,7 @@ BOOL __fastcall QuickStackWalk(char * szLogPrefix, HANDLE hThread, CONTEXT * pCo
           nSymLookupFails++;
           szSymbolName = "unknown";
         }
-        aCycleTotals[1] += aCycleEnd[1] - aCycleStart[1];
+        aCycleTotals[1] += tCycleEnd.QuadPart - tCycleStart.QuadPart;
 
         IMAGEHLP_MODULE tModuleInfo;
         memset(&tModuleInfo, 0, sizeof(tModuleInfo));
@@ -973,7 +977,7 @@ BOOL __fastcall QuickStackWalk(char * szLogPrefix, HANDLE hThread, CONTEXT * pCo
           GetLastError();
           tModuleInfo.ModuleName[0] = '\0';
         }
-        aCycleTotals[2] += aCycleEnd[2] - aCycleStart[2];
+        aCycleTotals[2] += tCycleEnd.QuadPart - tCycleStart.QuadPart;
 
         if (tLine.LineNumber) {
           char* szFileName = Src::ErrorManager::StripPathPrefixToRelative(tLine.FileName);
