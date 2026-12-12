@@ -423,7 +423,9 @@ says whether code or data of ours references the symbol: a wrong copy nothing
 references is dead weight, not a fault.
 
 The headline counts the initialised game data: items no symbol of ours pairs with
-count as uncompared when a game function reads them; items only the runtime reads,
+count as uncompared when a game function reads them (a reader is matched to the
+funcmap by the original's address, which `oracle data extents` records beside each
+Ghidra name, since the tree renames functions); items only the runtime reads,
 import slots and compiler EH/RTTI data are left out, as the function figure leaves
 the runtime out. Never quote its counts in prose; read the file.
 

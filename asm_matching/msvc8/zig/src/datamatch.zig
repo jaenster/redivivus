@@ -29,7 +29,7 @@ const EH_TYPES = [_]Str{
     "RTTICompleteObjectLocator",     "RTTIClassHierarchyDescriptor", "RTTIBaseClassDescriptor", "RTTIBaseClassArray",  "TypeDescriptor",
     "IMAGE_LOAD_CONFIG_DIRECTORY32", "IMAGE_IMPORT_DESCRIPTOR",      "IMAGE_THUNK_DATA32",
 };
-const EXT_HEADER = "address\tsize\textent\tname\taliases\tscope\tnamespace\towner\ttype\tkind\treferencing";
+const EXT_HEADER = "address\tsize\textent\tname\taliases\tscope\tnamespace\towner\ttype\tkind\treferencing\treferencing_at";
 const DS_HEADER = "address\tlength\tencoding\tlabel";
 const AUDIT_HEADER = "address\tsize\tours_size\tsection\tmodule\tname\tsymbol\ttu\tkind\tmethod\ttype" ++
     "\tstatus\tflags\tfirst_diff\tdiff_bytes\tmatched_bytes\tnotes";
@@ -380,9 +380,27 @@ fn extentsMain(snap: Str, out_path: Str) !void {
             try g.value_ptr.append(gpa, .{ .r = r, .name = name, .label = label });
         }
     }
+    // A referencing function's address, by the full name Ghidra writes into
+    // referencingFunctions: the tree renames functions, so the audit pairs a reference
+    // with our function by address, not by name.
+    var fn_at: std.StringHashMapUnmanaged(std.ArrayList(u32)) = .empty;
+    if (try util.readFileOpt(try util.join(snap, "functions.ndjson"))) |fdata| {
+        var fit = util.Lines{ .data = fdata };
+        while (fit.next()) |line| {
+            if (util.strip(line).len == 0) continue;
+            const r = try parseLine(line);
+            const fa = try util.hex((jget(r, "address") orelse continue).string);
+            const nm = try pyStr(jget(r, "name"));
+            const ns = try orEmpty(r, "namespace");
+            const full = if (ns.len > 0 and !eql(ns, "Global")) try fmt("{s}::{s}", .{ ns, nm }) else nm;
+            const g = try fn_at.getOrPut(gpa, full);
+            if (!g.found_existing) g.value_ptr.* = .empty;
+            try g.value_ptr.append(gpa, fa);
+        }
+    }
     const addrs = try gpa.dupe(u32, by_addr.keys());
     std.mem.sort(u32, addrs, {}, std.sort.asc(u32));
-    const ERow = struct { a: u32, size: i64, extent: i64, name: Str, aliases: Str, scope: Str, ns: Str, owner: Str, typ: Str, kind: Str, refs: Str };
+    const ERow = struct { a: u32, size: i64, extent: i64, name: Str, aliases: Str, scope: Str, ns: Str, owner: Str, typ: Str, kind: Str, refs: Str, ref_at: Str };
     var out: std.ArrayList(ERow) = .empty;
     var container: ?struct { a: u32, end: i64, size: i64, typ: Str } = null;
     for (addrs) |a| {
@@ -419,15 +437,20 @@ fn extentsMain(snap: Str, out_path: Str) !void {
             kind = "import";
         } else if (eqlAny(base_t, &EH_TYPES)) kind = "compiler";
         var refs: std.ArrayList(Str) = .empty;
-        if (truthy(jget(h.r, "referencingFunctions"))) for (jget(h.r, "referencingFunctions").?.array.items) |v| try refs.append(gpa, try pyStr(v));
-        try out.append(gpa, .{ .a = a, .size = size, .extent = extent, .name = h.name, .aliases = try join(al.items, ","), .scope = try orEmpty(h.r, "scope"), .ns = try orEmpty(h.r, "namespace"), .owner = try orEmpty(h.r, "ownerFunction"), .typ = typ, .kind = kind, .refs = try join(refs.items, ",") });
+        var ref_at: std.ArrayList(Str) = .empty;
+        if (truthy(jget(h.r, "referencingFunctions"))) for (jget(h.r, "referencingFunctions").?.array.items) |v| {
+            const rn = try pyStr(v);
+            try refs.append(gpa, rn);
+            if (fn_at.get(rn)) |l| for (l.items) |fa| try ref_at.append(gpa, try fmt("{x:0>8}", .{fa}));
+        };
+        try out.append(gpa, .{ .a = a, .size = size, .extent = extent, .name = h.name, .aliases = try join(al.items, ","), .scope = try orEmpty(h.r, "scope"), .ns = try orEmpty(h.r, "namespace"), .owner = try orEmpty(h.r, "ownerFunction"), .typ = typ, .kind = kind, .refs = try join(refs.items, ","), .ref_at = try join(ref_at.items, ",") });
     }
     var o: std.ArrayList(u8) = .empty;
     try o.print(gpa, "# Ghidra {s} v{s}, snapshot written {s}\n", .{ try getStrOr(prov, "programPath", "?"), try getStrOr(prov, "programVersion", "?"), try getStrOr(prov, "writtenAt", "?") });
     try o.appendSlice(gpa, EXT_HEADER ++ "\n");
     var interior: usize = 0;
     for (out.items) |r| {
-        try o.print(gpa, "{x:0>8}\t{d}\t{d}\t{s}\t{s}\t{s}\t{s}\t{s}\t{s}\t{s}\t{s}\n", .{ r.a, r.size, r.extent, r.name, r.aliases, r.scope, r.ns, r.owner, r.typ, r.kind, r.refs });
+        try o.print(gpa, "{x:0>8}\t{d}\t{d}\t{s}\t{s}\t{s}\t{s}\t{s}\t{s}\t{s}\t{s}\t{s}\n", .{ r.a, r.size, r.extent, r.name, r.aliases, r.scope, r.ns, r.owner, r.typ, r.kind, r.refs, r.ref_at });
         if (eql(r.kind, "interior")) interior += 1;
     }
     try util.writeFile(out_path, o.items);
@@ -446,6 +469,9 @@ pub const Item = struct {
     typ: Str,
     kind: Str,
     refs: []const Str,
+    /// The referencing functions' addresses (empty in an extents file written before
+    /// the column existed: then `refs` pairs by name).
+    ref_at: []const u32 = &.{},
     parent: ?*Item = null,
 };
 
@@ -476,8 +502,13 @@ fn loadExtents(path: Str) !struct { items: []*Item, version: Str } {
         var refs: std.ArrayList(Str) = .empty;
         var rit = std.mem.splitScalar(u8, col[10], ',');
         while (rit.next()) |x| if (x.len > 0) try refs.append(gpa, x);
+        var ref_at: std.ArrayList(u32) = .empty;
+        if (col.len > 11) {
+            var ait = std.mem.splitScalar(u8, col[11], ',');
+            while (ait.next()) |x| if (x.len > 0) try ref_at.append(gpa, try util.hex(x));
+        }
         const item = try gpa.create(Item);
-        item.* = .{ .addr = try util.hex(col[0]), .size = try std.fmt.parseInt(i64, col[1], 10), .extent = try std.fmt.parseInt(i64, col[2], 10), .name = col[3], .aliases = col[4], .scope = col[5], .ns = col[6], .owner = col[7], .typ = col[8], .kind = col[9], .refs = refs.items };
+        item.* = .{ .addr = try util.hex(col[0]), .size = try std.fmt.parseInt(i64, col[1], 10), .extent = try std.fmt.parseInt(i64, col[2], 10), .name = col[3], .aliases = col[4], .scope = col[5], .ns = col[6], .owner = col[7], .typ = col[8], .kind = col[9], .refs = refs.items, .ref_at = ref_at.items };
         try items.append(gpa, item);
     }
     // An interior label's container: the item before it whose extent covers it.
@@ -564,6 +595,13 @@ fn globObjs(root: Str, rel: Str, out: *std.ArrayList(Str)) !void {
     }
 }
 
+/// A `$` the compiler puts in a name of its own (`$SG1234`, `__ehfuncinfo$...`), not the
+/// `?$` that opens a template name (`??_7?$TSHashTable@...`: a template's vftable or data).
+fn compilerDollar(name: Str) bool {
+    for (name, 0..) |ch, i| if (ch == '$' and (i == 0 or name[i - 1] != '?')) return true;
+    return false;
+}
+
 fn loadOurs(objdirs: []const ObjDir) !struct { ours: OursMap, dups: usize, objs: ObjMap } {
     var out: OursMap = .empty;
     var dups: std.StringHashMapUnmanaged(void) = .empty;
@@ -611,7 +649,7 @@ fn loadOurs(objdirs: []const ObjDir) !struct { ours: OursMap, dups: usize, objs:
                     }.ord);
                     const end: u32 = if (k < offs.items.len) offs.items[k] else sec.size;
                     const at = std.mem.indexOfScalar(u8, s.name, '@') orelse s.name.len;
-                    if (startsWith(s.name, "$") or (at > 1 and std.mem.indexOfScalar(u8, s.name[1..at], '$') != null)) continue;
+                    if (startsWith(s.name, "$") or (at > 1 and compilerDollar(s.name[1..at]))) continue;
                     const u = try gpa.create(Ours);
                     u.* = .{ .uid = try ourUid(tu, s), .symbol = s.name, .tu = tu, .obj = obj, .sec = sec, .off = s.value, .extent = @as(i64, end) - s.value, .alignment = @min(secAlign(sec.flags), lowbit(s.value, 16)), .next_align = if (k < offs.items.len) lowbit(end, 16) else secAlign(sec.flags), .bss = startsWith(sec.name, ".bss") or (sec.flags & 0x40) == 0, .common = false };
                     const g = try obj.data_index.getOrPut(gpa, secnum);
@@ -1210,9 +1248,34 @@ const NameSet = std.StringArrayHashMapUnmanaged(void);
 
 /// Our function symbol -> original start (funcmap, then libmap), as audit.sym_map; and
 /// game function name -> the TUs of ours that define it.
-fn loadFuncsyms(evidence: Str) !struct { syms: std.StringHashMapUnmanaged(u32), names: std.StringArrayHashMapUnmanaged(NameSet) } {
+/// The game's own functions (the funcmap less the runtime), by our name and by the
+/// original's address, each with the TUs of ours that define it.
+const GameFns = struct {
+    names: std.StringArrayHashMapUnmanaged(NameSet) = .empty,
+    at: std.AutoHashMapUnmanaged(u32, NameSet) = .empty,
+
+    /// Adds the TUs of the game functions that reference `it` to `tus`; whether any does.
+    /// A reference pairs by the original's address where the extents carry it (the tree
+    /// renames functions), else by name.
+    fn tusOf(self: *const GameFns, it: *const Item, tus: ?*NameSet) !bool {
+        var hit = false;
+        for (it.ref_at) |a| if (self.at.get(a)) |set| {
+            hit = true;
+            if (tus) |t| for (set.keys()) |k| try t.put(gpa, k, {});
+        };
+        for (it.refs) |r| if (self.names.get(r)) |set| {
+            hit = true;
+            if (tus) |t| for (set.keys()) |k| try t.put(gpa, k, {});
+        };
+        return hit;
+    }
+};
+
+fn loadFuncsyms(evidence: Str) !struct { syms: std.StringHashMapUnmanaged(u32), names: std.StringArrayHashMapUnmanaged(NameSet), at: std.AutoHashMapUnmanaged(u32, NameSet), at_name: std.AutoHashMapUnmanaged(u32, Str) } {
     var seen: std.StringArrayHashMapUnmanaged(std.AutoArrayHashMapUnmanaged(u32, void)) = .empty;
     var names: std.StringArrayHashMapUnmanaged(NameSet) = .empty;
+    var at: std.AutoHashMapUnmanaged(u32, NameSet) = .empty;
+    var at_name: std.AutoHashMapUnmanaged(u32, Str) = .empty;
     for ([_]Str{ "funcmap.tsv", "libmap.tsv" }) |f| {
         const data = (try util.readFileOpt(try util.join(evidence, f))) orelse continue;
         var it = util.Lines{ .data = data };
@@ -1226,12 +1289,17 @@ fn loadFuncsyms(evidence: Str) !struct { syms: std.StringHashMapUnmanaged(u32), 
                 const h = try names.getOrPut(gpa, col[2]);
                 if (!h.found_existing) h.value_ptr.* = .empty;
                 try h.value_ptr.put(gpa, col[3], {});
+                const fa = try util.hex(col[0]);
+                const ha = try at.getOrPut(gpa, fa);
+                if (!ha.found_existing) ha.value_ptr.* = .empty;
+                try ha.value_ptr.put(gpa, col[3], {});
+                try at_name.put(gpa, fa, col[2]);
             }
         }
     }
     var out: std.StringHashMapUnmanaged(u32) = .empty;
     for (seen.keys(), seen.values()) |k, v| if (v.count() == 1) try out.put(gpa, k, v.keys()[0]);
-    return .{ .syms = out, .names = names };
+    return .{ .syms = out, .names = names, .at = at, .at_name = at_name };
 }
 
 /// Whether our object initialises the symbol at run time.
@@ -1312,7 +1380,7 @@ fn unpackFloat(b: Str) f64 {
     return @as(f32, @bitCast(std.mem.readInt(u32, b[0..4], .little)));
 }
 
-fn floatConstants(img: *const pe_mod.Image, items: []const *Item, paired_addr: *const std.AutoArrayHashMapUnmanaged(u32, i64), objs: *const ObjMap, game_fns: *const std.StringArrayHashMapUnmanaged(NameSet), dead: *const std.AutoHashMapUnmanaged(u32, Str)) ![]Row {
+fn floatConstants(img: *const pe_mod.Image, items: []const *Item, paired_addr: *const std.AutoArrayHashMapUnmanaged(u32, i64), objs: *const ObjMap, game_fns: *const GameFns, dead: *const std.AutoHashMapUnmanaged(u32, Str)) ![]Row {
     var lits: std.StringHashMapUnmanaged(BSet) = .empty;
     for (objs.keys(), objs.values()) |tu, o| {
         for (o.o.symbols) |sp| if (sp) |s| if (startsWith(s.name, "__real@")) {
@@ -1328,7 +1396,7 @@ fn floatConstants(img: *const pe_mod.Image, items: []const *Item, paired_addr: *
         if (paired_addr.contains(it.addr) or !eql(it.kind, "data") or !eql(sectionOf(img, it.addr), ".rdata")) continue;
         if (!isFloatType(it.typ) or (it.extent != 4 and it.extent != 8)) continue;
         var tus: NameSet = .empty;
-        for (it.refs) |r| if (game_fns.get(r)) |set| for (set.keys()) |t| try tus.put(gpa, t, {});
+        _ = try game_fns.tusOf(it, &tus);
         var tl: std.ArrayList(Str) = .empty;
         for (tus.keys()) |t| if (objs.contains(t)) try tl.append(gpa, t);
         if (tl.items.len == 0) continue;
@@ -1963,8 +2031,13 @@ fn auditMain(cfg: *const audit.Config, args: AuditArgs) !void {
         var rn = try runtimeNames(evidence);
         var it = rn.keyIterator();
         while (it.next()) |n| _ = fs.names.orderedRemove(n.*);
+        var ait = fs.at_name.iterator();
+        while (ait.next()) |e| if (rn.contains(e.value_ptr.*)) {
+            _ = fs.at.remove(e.key_ptr.*);
+        };
     }
-    const game_fns = &fs.names;
+    const game_fns_v: GameFns = .{ .names = fs.names, .at = fs.at };
+    const game_fns = &game_fns_v;
     var res = try Resolver.init(img, &pairs, &fs.syms);
 
     var rows: std.ArrayList(Row) = .empty;
@@ -2078,11 +2151,7 @@ fn auditMain(cfg: *const audit.Config, args: AuditArgs) !void {
             continue;
         }
         if (eql(it.kind, "interior")) continue; // its bytes are its container's
-        var game = false;
-        for (it.refs) |r| if (game_fns.contains(r)) {
-            game = true;
-        };
-        if (game) try uncompared.append(gpa, it) else try runtime_items.append(gpa, it);
+        if (try game_fns.tusOf(it, null)) try uncompared.append(gpa, it) else try runtime_items.append(gpa, it);
     }
     var named: std.ArrayList(Row) = .empty;
     var interior: std.ArrayList(Row) = .empty;
