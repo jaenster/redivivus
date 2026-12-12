@@ -78,3 +78,36 @@ TEST_CASE("monai: every super unique spawns as superuniques.txt says and fights 
     }
     CHECK(nSpawned >= 60);
 }
+
+TEST_CASE("monai: the act bosses fight a player at close and middle range") {
+    UNITS_TEST_REQUIRE_WORLD();
+    // monstats.txt hcIdx: andariel 156, duriel 211, mephisto 242, diablo 243. Each attacks a player
+    // it can reach: Andariel's poison melee and nova, Duriel's melee, Mephisto's bolts and nova,
+    // Diablo's melee, fire and lightning (ThinkAndariel, ThinkDuriel, ThinkMephisto, ThinkDiablo).
+    const int kBosses[4] = {156, 211, 242, 243};
+    for (int nClass : kBosses) {
+        for (int nRange : {3, 9}) {
+            CAPTURE(nClass);
+            CAPTURE(nRange);
+            UnitScope tScope;
+            Arena tArena(1, "BossFight");
+            REQUIRE(tArena.Ok());
+            ResetSeed(0xb100 + nClass + nRange);
+            const POINT tAt = Coords(tArena.Player());
+            D2UnitStrc * pBoss = D2Game::Monsters::Spawn::SpawnMonster(GetWorld()->pGame, D2Common::Units::UnitGetRoom(tArena.Player()), nClass, tAt.x + nRange, tAt.y, 1);
+            REQUIRE(pBoss != nullptr);
+            const uint32_t nBoss = pBoss->nUnitGUID;
+            int nHurt = 0;
+            for (int i = 0; i < 500; i++) {
+                D2UnitStrc * p = FindMonsterOrNull(nBoss);
+                REQUIRE(p != nullptr);
+                MakeSturdy(p);
+                Tick();
+                nHurt += Stat(tArena.Player(), UNITSTAT_hitpoints) < kSturdyHp ? 1 : 0;
+                tArena.UpdateClient();
+                MakeSturdy(tArena.Player());
+            }
+            CHECK(nHurt > 0);
+        }
+    }
+}

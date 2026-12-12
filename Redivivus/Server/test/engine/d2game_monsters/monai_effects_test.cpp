@@ -102,3 +102,20 @@ TEST_CASE("monai: the amplify damage curse puts the skills.txt target state on t
     tArena.Run(750);
     CHECK(!D2Common::DATATBLS::ItemStats::StatsGetState(tArena.Player(), STATE_amplifydamage));
 }
+
+TEST_CASE("monai: a corpse explosion beside a player burns it with physical and fire damage") {
+    UNITS_TEST_REQUIRE_WORLD();
+    UnitScope tScope;
+    Arena tArena;
+    REQUIRE(tArena.Ok());
+    ResetSeed(0xc005);
+    D2UnitStrc * pMon = Skeleton(tArena);
+    REQUIRE(pMon != nullptr);
+    const int nBefore = Stat(tArena.Player(), UNITSTAT_hitpoints);
+    // CorpseExplode (1.14d mac 0x001e6e99): a Monstercorpseexplode missile at the corpse, then area
+    // damage of radius difficulty + 4 rolled from 60..100% of the scaled max hp (less a quarter on
+    // normal), as both physical and fire. The player stands three tiles away.
+    D2Game::Monsters::CorpseExplode(GetWorld()->pGame, pMon, 0, 0);
+    CHECK(MissilesOf(pMon, MISSILE_Monstercorpseexplode) == 1);
+    CHECK(Stat(tArena.Player(), UNITSTAT_hitpoints) < nBefore);
+}

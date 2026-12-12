@@ -246,8 +246,6 @@ TEST_CASE("monai: summons left behind walk back to their owner") {
 
 TEST_CASE("monai: each fighting summon attacks a hostile monster beside its owner") {
     UNITS_TEST_REQUIRE_WORLD();
-    const int kSentries[6] = {257, 261, 262, 271, 272, 276};
-    (void)kSentries;
     for (const Summon & t : kSummons) {
         if (!t.bFighter) {
             continue;
@@ -279,6 +277,45 @@ TEST_CASE("monai: each fighting summon attacks a hostile monster beside its owne
         }
         // Wolves, bear, golems, raven, valkyrie and shadows take the nearest hostile of their owner as
         // their target and hit it.
+        CHECK(nLost > 0);
+    }
+}
+
+TEST_CASE("monai: each assassin trap set beside a hostile monster damages it") {
+    UNITS_TEST_REQUIRE_WORLD();
+    // skills.txt: Blade Sentinel (257) and the sentries Charged Bolt (261), Wake of Fire (262),
+    // Lightning (271), Wake of Inferno (272), Death (276) summon a trap monster where the cursor is.
+    const Summon kTraps[] = {
+        {257, &D2Game::SKILLS::SkillAss::SrvDoFuncSummonBladeSentinel, true},
+        {261, &D2Game::SKILLS::SkillAss::SrvDoFuncSummonTrapSentry, true},
+        {262, &D2Game::SKILLS::SkillAss::SrvDoFuncSummonTrapSentry, true},
+        {271, &D2Game::SKILLS::SkillAss::SrvDoFuncSummonTrapSentry, true},
+        {272, &D2Game::SKILLS::SkillAss::SrvDoFuncSummonTrapSentry, true},
+    };
+    for (const Summon & t : kTraps) {
+        CAPTURE(t.nSkill);
+        UnitScope tScope;
+        Arena tArena(6, "TrapSetter");
+        REQUIRE(tArena.Ok());
+        ResetSeed(0x8300 + t.nSkill);
+        const POINT tAt = Coords(tArena.Player());
+        D2UnitStrc * pFoe = D2Game::Monsters::Spawn::SpawnMonster(GetWorld()->pGame, D2Common::Units::UnitGetRoom(tArena.Player()), 2, tAt.x + 4, tAt.y, 1);
+        REQUIRE(pFoe != nullptr);
+        MakeSturdy(pFoe);
+        const uint32_t nFoe = pFoe->nUnitGUID;
+        // The blade sentinel bounces between its caster and the cursor, so the cursor lies past the foe.
+        AimAt(tArena.Player(), 6);
+        Learn(tArena.Player(), t.nSkill, 10);
+        REQUIRE(t.pfnDo(GetWorld()->pGame, tArena.Player(), (eD2Skills)t.nSkill, 10));
+        REQUIRE(!PetsOf(tArena.Player()).empty());
+        int nLost = 0;
+        for (int i = 0; i < 250; i++) {
+            tArena.Run(1);
+            D2UnitStrc * p = FindMonsterOrNull(nFoe);
+            REQUIRE(p != nullptr);
+            nLost += kSturdyHp - Stat(p, UNITSTAT_hitpoints);
+            MakeSturdy(p);
+        }
         CHECK(nLost > 0);
     }
 }
