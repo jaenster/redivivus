@@ -305,19 +305,19 @@
           "EDX:4"
         ],
         [
-          "dwParam1",
+          "pDefender",
           "Stack[0x4]:4"
         ],
         [
-          "dwParam2",
+          "nChance",
           "Stack[0x8]:4"
         ],
         [
-          "dwParam3",
+          "nRoll",
           "Stack[0xc]:4"
         ],
         [
-          "dwParam4",
+          "szAction",
           "Stack[0x10]:4"
         ]
       ]
@@ -345,23 +345,23 @@
           "Stack[0x4]:4"
         ],
         [
-          "dwParam2",
+          "nPrevDamage",
           "Stack[0x8]:4"
         ],
         [
-          "dwParam3",
+          "nResist",
           "Stack[0xc]:4"
         ],
         [
-          "dwParam4",
+          "nDamageReduction",
           "Stack[0x10]:4"
         ],
         [
-          "dwParam5",
+          "nDamage",
           "Stack[0x14]:4"
         ],
         [
-          "dwParam6",
+          "szElementName",
           "Stack[0x18]:4"
         ],
         [
@@ -393,11 +393,11 @@
           "Stack[0x4]:4"
         ],
         [
-          "dwParam2",
+          "nAbsorbedDamage",
           "Stack[0x8]:4"
         ],
         [
-          "dwParam3",
+          "szElementName",
           "Stack[0xc]:4"
         ]
       ]
@@ -583,11 +583,11 @@
           "EDX:4"
         ],
         [
-          "dwParam1",
+          "nUModId",
           "Stack[0x4]:4"
         ],
         [
-          "nParam2",
+          "bUnique",
           "Stack[0x8]:4"
         ]
       ]

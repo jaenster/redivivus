@@ -1982,11 +1982,11 @@
           "EDX:4"
         ],
         [
-          "dwParam1",
+          "nUModId",
           "Stack[0x4]:4"
         ],
         [
-          "dwParam2",
+          "bUnique",
           "Stack[0x8]:4"
         ]
       ]
@@ -2201,11 +2201,11 @@
           "EDX:4"
         ],
         [
-          "dwParam1",
+          "nUModId",
           "Stack[0x4]:4"
         ],
         [
-          "dwParam2",
+          "bUnique",
           "Stack[0x8]:4"
         ]
       ]
@@ -3210,7 +3210,7 @@
           "Stack[0x4]:4"
         ],
         [
-          "nParam2",
+          "bUnique",
           "Stack[0x8]:4"
         ]
       ]

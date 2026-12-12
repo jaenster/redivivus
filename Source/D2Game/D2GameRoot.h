@@ -47,17 +47,17 @@ void __fastcall DebugTraceHitRoll(::SGAMEDATA * pGame, struct D2UnitStrc * pAtta
 // @wasnamed nullsub - one name on two different functions.
 // @evidence RET 0x10 (c2 10 00) - four dword arguments.
 // Registers: pGame (ECX) and pUnit (EDX) are passed by the callers but not read.
-void __fastcall SunitDmgDebugTraceAvoidRoll(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * dwParam1, uint32_t dwParam2, uint32_t dwParam3, char * dwParam4);
+void __fastcall SunitDmgDebugTraceAvoidRoll(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pDefender, uint32_t nChance, uint32_t nRoll, char * szAction);
 // @wasnamed nullsub - one name on two different functions.
 // @evidence RET 0x1C (c2 1c 00) - seven dword arguments.
-void __fastcall DebugTraceElementalResist(::SGAMEDATA * pGame, struct D2UnitStrc * pAttacker, struct D2UnitStrc * pUnit, uint32_t dwParam2, uint32_t dwParam3, uint32_t dwParam4, uint32_t dwParam5, char * dwParam6, uint32_t dwParam7);
+void __fastcall DebugTraceElementalResist(::SGAMEDATA * pGame, struct D2UnitStrc * pAttacker, struct D2UnitStrc * pUnit, uint32_t nPrevDamage, uint32_t nResist, uint32_t nDamageReduction, uint32_t nDamage, char * szElementName, uint32_t dwParam7);
 // One of four empty stubs at 005347b0/c0/d0/e0. 005347b0 and this one are both RET 0xC
 // (bytes c2 0c 00). The two 0xC stubs are byte-identical empty hooks with no recoverable semantics -
 // 005347b0 is called from D2Common::Unit::SUnitDmg::DamageRollAttackHit, this one from
 // D2Common::Unit::SUnitDmg::sDamageApplyElementalDamageWithResist, both __fastcall shaped
 // (ECX and EDX loaded, three dwords pushed). The _B suffix is a disambiguator, not a claim
 // about behaviour.
-void __fastcall DebugTraceElementalAbsorb(::SGAMEDATA * pGame, struct D2UnitStrc * pAttacker, struct D2UnitStrc * pUnit, uint32_t dwParam2, char * dwParam3);
+void __fastcall DebugTraceElementalAbsorb(::SGAMEDATA * pGame, struct D2UnitStrc * pAttacker, struct D2UnitStrc * pUnit, uint32_t nAbsorbedDamage, char * szElementName);
 int __stdcall QServerCountClientsWithStatusFlag0x20();
 void __fastcall QuestsSetDebugPrint(BOOL bResult);
 // Clears the global gbQuestReconnectMode flag (sets to 0), disabling quest-reconnect mode. Called during game teardown or after reconnect handling is complete.
@@ -72,11 +72,11 @@ void __fastcall AutoCompleteIfHighLevel(::SGAMEDATA * pGame, struct D2UnitStrc *
 void __fastcall SetTaintedSunRewardOnPartyMember(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
 uint8_t __fastcall OnEndCallback(::SGAMEDATA * pGame, struct D2QuestDataStrc * pQuestData);
 void __fastcall SetArcaneCompleteOnPartyMember(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
-void __fastcall MonsterScheduleEventOnGetHitOrDeath(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint32_t dwParam1, int32_t nParam2);
+void __fastcall MonsterScheduleEventOnGetHitOrDeath(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint32_t nUModId, int32_t bUnique);
 BOOL __fastcall PartyMemberSetAbleGoToAct4(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
 void __fastcall SkillsSorStatExpireCallbackClearStateSetFlag(struct D2UnitStrc * pUnit, eD2States eState, struct D2StatListExStrc * pStatList);
 void __fastcall SkillsAssStatExpireCallbackClearState2(struct D2UnitStrc * pUnit, eD2States eState, struct D2StatListExStrc * pStatList);
-void __fastcall MonsterAiFlagIfDeadOrNull(struct D2UnitStrc * pUnit, uint32_t * pdwDeadFlag, uint32_t dwArg1);
+void __fastcall MonsterAiFlagIfDeadOrNull(struct D2UnitStrc * pUnit, uint32_t * pdwDeadFlag, uint32_t dwArgument);
 #endif // D2_MODULE_D2Game
 
 } // namespace D2Game

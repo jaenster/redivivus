@@ -528,11 +528,11 @@
           "Stack[0x8]:4"
         ],
         [
-          "bParam1",
+          "bUseTradeCopy",
           "Stack[0xc]:4"
         ],
         [
-          "bParam2",
+          "bCheckCanSave",
           "Stack[0x10]:4"
         ],
         [
@@ -943,7 +943,7 @@
           "EBX:4"
         ],
         [
-          "dwArg1",
+          "ppUnit",
           "Stack[0x4]:4"
         ]
       ]
@@ -1863,15 +1863,15 @@
           "Stack[0xc]:4"
         ],
         [
-          "dwParam6",
+          "pRoom",
           "Stack[0x10]:4"
         ],
         [
-          "dwParam7",
+          "nSpawnX",
           "Stack[0x14]:4"
         ],
         [
-          "dwParam8",
+          "nSpawnY",
           "Stack[0x18]:4"
         ]
       ]

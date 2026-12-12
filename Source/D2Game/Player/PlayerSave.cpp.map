@@ -318,15 +318,15 @@
           "Stack[0xc]:4"
         ],
         [
-          "nParam1",
+          "bUseTradeCopy",
           "Stack[0x10]:4"
         ],
         [
-          "nParam2",
+          "bCheckCanSave",
           "Stack[0x14]:4"
         ],
         [
-          "nParam3",
+          "bSizingPass",
           "Stack[0x18]:4"
         ]
       ]
@@ -419,15 +419,15 @@
           "Stack[0xc]:4"
         ],
         [
-          "nParam2",
+          "bUseTradeCopy",
           "Stack[0x10]:4"
         ],
         [
-          "nParam3",
+          "bCheckCanSave",
           "Stack[0x14]:4"
         ],
         [
-          "nParam4",
+          "bSizingPass",
           "Stack[0x18]:4"
         ]
       ]
@@ -471,15 +471,15 @@
           "Stack[0x8]:4"
         ],
         [
-          "bParam1",
+          "bUseTradeCopy",
           "Stack[0xc]:4"
         ],
         [
-          "bParam2",
+          "bCheckCanSave",
           "Stack[0x10]:4"
         ],
         [
-          "bParam3",
+          "bSizingPass",
           "Stack[0x14]:4"
         ]
       ]
@@ -1986,15 +1986,15 @@
           "Stack[0xc]:4"
         ],
         [
-          "dwParam6",
+          "pRoom",
           "Stack[0x10]:4"
         ],
         [
-          "dwParam7",
+          "nSpawnX",
           "Stack[0x14]:4"
         ],
         [
-          "dwParam8",
+          "nSpawnY",
           "Stack[0x18]:4"
         ]
       ]

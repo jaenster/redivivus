@@ -812,11 +812,11 @@
       "dh": "e60c5946",
       "paramStorage": [
         [
-          "nParam1",
+          "nExpectedSize",
           "Stack[0x4]:4"
         ],
         [
-          "nParam2",
+          "nSize",
           "EAX:4"
         ]
       ]

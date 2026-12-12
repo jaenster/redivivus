@@ -1574,7 +1574,7 @@
           "ECX:4"
         ],
         [
-          "bParam1",
+          "nProgressParam",
           "DL:1"
         ],
         [

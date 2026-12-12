@@ -114,7 +114,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2QuestInitDataExtended {
     /* 0x04 */ uint8_t nAct; // read as a byte (cmp byte ptr, movzx)
     /* 0x05 */ uint8_t _pad05[3];
     /* 0x08 */ int field2_0x8;
-    /* 0x0C */ uint8_t field3_0xc; // read as a byte (cmp byte ptr)
+    /* 0x0C */ uint8_t bNoSetState; // read as a byte (cmp byte ptr)
     /* 0x0D */ uint8_t _pad0D[3];
     /* 0x10 */ eD2QuestsInternal nQuestNoInternal;
     /* 0x14 */ eD2Quests nQuestIdReal;

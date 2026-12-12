@@ -473,7 +473,7 @@ void __fastcall SendMercAttribute(struct D2ClientStrc * pClient, struct D2UnitSt
 // Server-to-client merc experience update. Opcodes 0xA1, 0xA2, 0xA0.
 void __fastcall SendMercExperience(struct D2ClientStrc * pClient, struct D2UnitStrc * pUnit, uint16_t nExp, uint32_t nMercGUID, uint32_t nMaxExp);
 // Server-to-client skill event: skill id, skill level, caster type+GUID, target type+GUID, two params. Opcode 0xA3.
-void __fastcall SendProgressiveSkill(struct D2ClientStrc * pClient, uint8_t bParam1, uint16_t nSkillId, uint16_t nSkillLevel, int32_t nCasterType, uint32_t dwValue1, int32_t nTargetType, uint32_t dwValue2, uint32_t dwValue3, uint32_t dwValue4);
+void __fastcall SendProgressiveSkill(struct D2ClientStrc * pClient, uint8_t nProgressParam, uint16_t nSkillId, uint16_t nSkillLevel, int32_t nCasterType, uint32_t dwValue1, int32_t nTargetType, uint32_t dwValue2, uint32_t dwValue3, uint32_t dwValue4);
 // Server-to-client NPC heal message. Opcode 0xAB.
 void __fastcall SendHealthUpdate(struct D2ClientStrc * pClient, uint8_t nUnitType, uint32_t dwUnitGUID, uint8_t nHpPercent128);
 // Server-to-client state skill move. Opcode 0xA5.

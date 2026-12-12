@@ -176,19 +176,19 @@ void SrvLog(int32_t nLogCategory, char * szText, ...) {
 
 }
 
-void __stdcall CloseGameCallback(uint32_t dwArg1, uint32_t dwArg2) {
+void __stdcall CloseGameCallback(uint32_t nTotalEnter, uint32_t nGameLifeSeconds) {
 
 }
 
-void __stdcall LeaveGameCallback(uint32_t dwArg1, uint32_t dwArg2, uint32_t dwArg3, uint32_t dwArg4, uint32_t dwArg5, uint32_t dwArg6, uint32_t dwArg7, uint32_t dwArg8, uint32_t dwArg9, uint32_t dwArg10, uint32_t dwArg11, uint32_t dwArg12, uint32_t dwArg13, uint32_t dwArg14, uint32_t dwArg15, uint32_t dwArg16, uint32_t dwArg17, uint32_t dwArg18) {
+void __stdcall LeaveGameCallback(uint32_t nCharClass, uint32_t nCharLevel, uint32_t dwExpLow, uint32_t dwExpHigh, uint32_t nCharStatus, uint32_t szCharName, uint32_t pCharPortrait, uint32_t bUnlock, uint32_t dwArg9, uint32_t dwArg10, uint32_t szAccountName, uint32_t dwPlayerData, uint32_t dwPlayerMark, uint32_t dwArg14, uint32_t dwArg15, uint32_t dwArg16, uint32_t dwArg17, uint32_t pFileTime) {
 
 }
 
-void __stdcall GetDatabaseCharacterCallback(uint32_t dwArg1, uint32_t dwArg2) {
+void __stdcall GetDatabaseCharacterCallback(uint32_t nClientId, uint32_t szAccountName) {
 
 }
 
-void __stdcall SaveDatabaseCharacterCallback(uint32_t dwArg1, uint32_t dwArg2, uint32_t dwArg3, uint32_t dwArg4) {
+void __stdcall SaveDatabaseCharacterCallback(uint32_t szAccountName, uint32_t pSaveData, uint32_t nSaveSize, uint32_t dwPlayerData) {
 
 }
 
@@ -196,11 +196,11 @@ void __stdcall LogMessageCallback() {
 
 }
 
-void __stdcall EnterGameCallback(uint32_t dwArg1, uint32_t dwArg2, uint32_t dwArg3) {
+void __stdcall EnterGameCallback(uint32_t nCharClass, uint32_t nCharLevel, uint32_t nCharStatus) {
 
 }
 
-uint32_t __stdcall FindPlayerTokenCallback(uint32_t dwArg1, uint32_t dwArg2, uint32_t dwArg3, uint32_t dwArg4, uint32_t dwArg5, uint32_t dwArg6, uint32_t dwArg7) {
+uint32_t __stdcall FindPlayerTokenCallback(uint32_t nGameToken, uint32_t szAccountName, uint32_t pPlayerData, uint32_t dwArg4, uint32_t dwArg5, uint32_t dwArg6, uint32_t dwArg7) {
     return 0;
 }
 
@@ -208,7 +208,7 @@ void __stdcall SaveDatabaseGuildCallback(uint32_t dwArg1) {
 
 }
 
-void __stdcall UnlockDatabaseCharacterCallback(uint32_t dwArg1) {
+void __stdcall UnlockDatabaseCharacterCallback(uint32_t szAccountName) {
 
 }
 
@@ -216,11 +216,11 @@ void __stdcall Unknown7(uint32_t dwArg1, uint32_t dwArg2) {
 
 }
 
-void __stdcall UpdateCharacterLadderCallback(uint32_t dwArg1, uint32_t dwArg2, uint32_t dwArg3, uint32_t dwArg4, uint32_t dwArg5) {
+void __stdcall UpdateCharacterLadderCallback(uint32_t nCharLevel, uint32_t dwCharExpLow, uint32_t dwCharExpHigh, uint32_t nCharStatus, uint32_t dwPlayerMark) {
 
 }
 
-void __stdcall UpdateGameInformationCallback(uint32_t dwArg1, uint32_t dwArg2) {
+void __stdcall UpdateGameInformationCallback(uint32_t nCharClass, uint32_t nCharLevel) {
 
 }
 
@@ -232,7 +232,7 @@ uint32_t __stdcall SetGameDataCallback() {
     return 0;
 }
 
-void __stdcall RelockDatabaseCharacterCallback(uint32_t dwArg1) {
+void __stdcall RelockDatabaseCharacterCallback(uint32_t szAccountName) {
 
 }
 
@@ -3193,7 +3193,7 @@ uint32_t __stdcall CreateBattleNetGame(char * szGameName, char * szGamePassword,
 // Already-documented — existing description accurately covers SP/LAN game creation: allocates SGAMEDATA in hash map with generated token, initializes critical section and five unit-type lists, rolls seed, allocates Event/Arena/Party/MonsterRegion/ObjectControl/NpcControl/QuestControl subsystems, creates local D2ClientStrc, sends 0x01 GameFlags and state packets, and enqueues the game-loop task.
 // @sourcefile .\GAME\Game.cpp
 // 1.14d mac: 001ac3f3
-void __fastcall CreateSingleplayerGame(int32_t nClientId, char * szGameName, eD2HostGameType neD2HostGameType, eD2PlayerClassID ePlayerClass, char * szCharName, int32_t nArena, eD2ArenaFlags eArenaFlags, uint8_t nTemplate, uint8_t Unknown6, uint8_t Unknown7, uint8_t nDifficulty, uint8_t nLanguageCode, uint32_t arg11, uint32_t arg12) {
+void __fastcall CreateSingleplayerGame(int32_t nClientId, char * szGameName, eD2HostGameType neD2HostGameType, eD2PlayerClassID ePlayerClass, char * szCharName, int32_t nArena, eD2ArenaFlags eArenaFlags, uint8_t nTemplate, uint8_t nArenaReserved1, uint8_t nArenaReserved2, uint8_t nDifficulty, uint8_t nLanguageCode, uint32_t arg11, uint32_t arg12) {
     if (!gpQServerGameState) {
       return;
     }

@@ -374,7 +374,7 @@ BOOL __fastcall SetCannotComplete(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void 
 
 // FindBarricadeGroup (A5Q2 Rescue on Mount Arreat) -- pure lookup, no quest-state.
 // There are 3 barricade groups, each holding up to 5 caged barbarian-prisoner unit GUIDs (a 3x5 table at
-// A5Q2-data+0xb0). Given a prisoner/barricade unit (nParam2, GUID at [0xc]), returns the group index 0..2
+// A5Q2-data+0xb0). Given a prisoner/barricade unit (pUnit, GUID at [0xc]), returns the group index 0..2
 // that contains its GUID, or -1 if not found. Used everywhere to map a unit back to its barricade group.
 // 1.14d mac: 0023b1e9
 int32_t __fastcall FindBarricadeGroup(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit) {

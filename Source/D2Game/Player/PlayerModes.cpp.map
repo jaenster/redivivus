@@ -1061,11 +1061,11 @@
           "Stack[0x4]:4"
         ],
         [
-          "dwParam2",
+          "nPosX",
           "Stack[0x8]:4"
         ],
         [
-          "dwParam3",
+          "nPosY",
           "Stack[0xc]:4"
         ]
       ]
@@ -1199,11 +1199,11 @@
           "Stack[0x4]:4"
         ],
         [
-          "dwParam1",
+          "nPosX",
           "Stack[0x8]:4"
         ],
         [
-          "dwParam2",
+          "nPosY",
           "Stack[0xc]:4"
         ]
       ]

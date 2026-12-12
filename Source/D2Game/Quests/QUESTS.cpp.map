@@ -3564,11 +3564,11 @@
           "EDX:4"
         ],
         [
-          "nParam1",
+          "bForReward",
           "Stack[0x4]:4"
         ],
         [
-          "nParam2",
+          "pQuestDataEx",
           "EAX:4"
         ]
       ]

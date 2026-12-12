@@ -330,11 +330,11 @@
       "dh": "ad86946f",
       "paramStorage": [
         [
-          "dwArg1",
+          "nTotalEnter",
           "Stack[0x4]:4"
         ],
         [
-          "dwArg2",
+          "nGameLifeSeconds",
           "Stack[0x8]:4"
         ]
       ]
@@ -355,35 +355,35 @@
       "dh": "87779db2",
       "paramStorage": [
         [
-          "dwArg1",
+          "nCharClass",
           "Stack[0x4]:4"
         ],
         [
-          "dwArg2",
+          "nCharLevel",
           "Stack[0x8]:4"
         ],
         [
-          "dwArg3",
+          "dwExpLow",
           "Stack[0xc]:4"
         ],
         [
-          "dwArg4",
+          "dwExpHigh",
           "Stack[0x10]:4"
         ],
         [
-          "dwArg5",
+          "nCharStatus",
           "Stack[0x14]:4"
         ],
         [
-          "dwArg6",
+          "szCharName",
           "Stack[0x18]:4"
         ],
         [
-          "dwArg7",
+          "pCharPortrait",
           "Stack[0x1c]:4"
         ],
         [
-          "dwArg8",
+          "bUnlock",
           "Stack[0x20]:4"
         ],
         [
@@ -395,15 +395,15 @@
           "Stack[0x28]:4"
         ],
         [
-          "dwArg11",
+          "szAccountName",
           "Stack[0x2c]:4"
         ],
         [
-          "dwArg12",
+          "dwPlayerData",
           "Stack[0x30]:4"
         ],
         [
-          "dwArg13",
+          "dwPlayerMark",
           "Stack[0x34]:4"
         ],
         [
@@ -423,7 +423,7 @@
           "Stack[0x44]:4"
         ],
         [
-          "dwArg18",
+          "pFileTime",
           "Stack[0x48]:4"
         ]
       ]
@@ -444,11 +444,11 @@
       "dh": "9076245b",
       "paramStorage": [
         [
-          "dwArg1",
+          "nClientId",
           "Stack[0x4]:4"
         ],
         [
-          "dwArg2",
+          "szAccountName",
           "Stack[0x8]:4"
         ]
       ]
@@ -469,19 +469,19 @@
       "dh": "59d5fb8b",
       "paramStorage": [
         [
-          "dwArg1",
+          "szAccountName",
           "Stack[0x4]:4"
         ],
         [
-          "dwArg2",
+          "pSaveData",
           "Stack[0x8]:4"
         ],
         [
-          "dwArg3",
+          "nSaveSize",
           "Stack[0xc]:4"
         ],
         [
-          "dwArg4",
+          "dwPlayerData",
           "Stack[0x10]:4"
         ]
       ]
@@ -517,15 +517,15 @@
       "dh": "8dae6dff",
       "paramStorage": [
         [
-          "dwArg1",
+          "nCharClass",
           "Stack[0x4]:4"
         ],
         [
-          "dwArg2",
+          "nCharLevel",
           "Stack[0x8]:4"
         ],
         [
-          "dwArg3",
+          "nCharStatus",
           "Stack[0xc]:4"
         ]
       ]
@@ -546,15 +546,15 @@
       "dh": "b9254f2d",
       "paramStorage": [
         [
-          "dwArg1",
+          "nGameToken",
           "Stack[0x4]:4"
         ],
         [
-          "dwArg2",
+          "szAccountName",
           "Stack[0x8]:4"
         ],
         [
-          "dwArg3",
+          "pPlayerData",
           "Stack[0xc]:4"
         ],
         [
@@ -612,7 +612,7 @@
       "dh": "98b5c0cd",
       "paramStorage": [
         [
-          "dwArg1",
+          "szAccountName",
           "Stack[0x4]:4"
         ]
       ]
@@ -658,23 +658,23 @@
       "dh": "6286c052",
       "paramStorage": [
         [
-          "dwArg1",
+          "nCharLevel",
           "Stack[0x4]:4"
         ],
         [
-          "dwArg2",
+          "dwCharExpLow",
           "Stack[0x8]:4"
         ],
         [
-          "dwArg3",
+          "dwCharExpHigh",
           "Stack[0xc]:4"
         ],
         [
-          "dwArg4",
+          "nCharStatus",
           "Stack[0x10]:4"
         ],
         [
-          "dwArg5",
+          "dwPlayerMark",
           "Stack[0x14]:4"
         ]
       ]
@@ -695,11 +695,11 @@
       "dh": "3d135c4f",
       "paramStorage": [
         [
-          "dwArg1",
+          "nCharClass",
           "Stack[0x4]:4"
         ],
         [
-          "dwArg2",
+          "nCharLevel",
           "Stack[0x8]:4"
         ]
       ]
@@ -750,7 +750,7 @@
       "dh": "e723bd48",
       "paramStorage": [
         [
-          "dwArg1",
+          "szAccountName",
           "Stack[0x4]:4"
         ]
       ]
@@ -4923,11 +4923,11 @@
           "Stack[0x18]:1"
         ],
         [
-          "Unknown6",
+          "nArenaReserved1",
           "Stack[0x1c]:1"
         ],
         [
-          "Unknown7",
+          "nArenaReserved2",
           "Stack[0x20]:1"
         ],
         [

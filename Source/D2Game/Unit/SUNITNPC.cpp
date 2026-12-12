@@ -465,7 +465,7 @@ D2UnitStrc * __fastcall GenerateNpcItems(D2UnitStrc * pUnit, uint32_t dwItemCode
 
 using ::D2Common::Units::GetGUIDInline;
 // 1.14d mac: 00285bc9
-void __fastcall RefreshNpcItem(D2UnitStrc * pPlayerUnit, D2UnitStrc * pUnit, D2UnitStrc * pItem, ::SGAMEDATA * pGame, int32_t nParam2) {
+void __fastcall RefreshNpcItem(D2UnitStrc * pPlayerUnit, D2UnitStrc * pUnit, D2UnitStrc * pItem, ::SGAMEDATA * pGame, int32_t bQueueDelete) {
     D2UnitStrc* pItemSlot;
     if (!(pItem && pUnit)) {
       return;
@@ -477,7 +477,7 @@ void __fastcall RefreshNpcItem(D2UnitStrc * pPlayerUnit, D2UnitStrc * pUnit, D2U
     }
 
     ITEMS::ItemMode::TakeItemToCursor(pGame, pUnit, GetGUIDInline(pItem), (uint32_t*)&pItemSlot, 0, 0, pInventory, 0);
-    if (nParam2) {
+    if (bQueueDelete) {
       pItem->eUnitFlagsEx |= UNITFLAGEX_ITEMINIT;
       D2Common::Units::RefreshInventory(pUnit, 1);
       D2Common::INVENTORY::Inventory::UpsertToUpdateList(pInventory, pItem);

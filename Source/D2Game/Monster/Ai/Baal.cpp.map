@@ -379,7 +379,7 @@
           "Stack[0x4]:4"
         ],
         [
-          "nParam1",
+          "pAiGeneral",
           "Stack[0x8]:4"
         ],
         [
@@ -399,7 +399,7 @@
           "Stack[0x18]:4"
         ],
         [
-          "nParam5",
+          "bInThroneRoom",
           "Stack[0x1c]:4"
         ],
         [

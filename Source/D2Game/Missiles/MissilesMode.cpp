@@ -5347,10 +5347,10 @@ int __fastcall SrvDoFuncLightningTrailingJavelin(::SGAMEDATA * pGame, D2UnitStrc
     int32_t nPosX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
     int32_t nPosY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
     if (D2Common::Units::Missile::GetRemainingFrames(pUnit) < 2) {
-      const int nParam1 = D2Common::PATH::DynamicPath::GetXSP1(pUnit->pPath.pDynamicPath) - nPosX;
-      const int nParam2 = D2Common::PATH::DynamicPath::GetYSP1(pUnit->pPath.pDynamicPath) - nPosY;
-      D2Common::Units::Missile::SetTargetX(pUnit, -nParam2);
-      D2Common::Units::Missile::SetTargetY(pUnit, nParam1);
+      const int nDeltaX = D2Common::PATH::DynamicPath::GetXSP1(pUnit->pPath.pDynamicPath) - nPosX;
+      const int nDeltaY = D2Common::PATH::DynamicPath::GetYSP1(pUnit->pPath.pDynamicPath) - nPosY;
+      D2Common::Units::Missile::SetTargetX(pUnit, -nDeltaY);
+      D2Common::Units::Missile::SetTargetY(pUnit, nDeltaX);
     }
 
     if (D2Common::PATH::Path::Get8FlagsFromDynamicPath(pDynamicPath)) {

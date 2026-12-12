@@ -1395,11 +1395,11 @@
           "Stack[0x8]:4"
         ],
         [
-          "nParam1",
+          "pSecondaryTarget",
           "Stack[0xc]:4"
         ],
         [
-          "nParam2",
+          "nSecondaryDistance",
           "Stack[0x10]:4"
         ],
         [

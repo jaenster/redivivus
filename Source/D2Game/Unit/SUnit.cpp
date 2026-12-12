@@ -2357,7 +2357,7 @@ void __fastcall FreeWarpUnits(::SGAMEDATA * pGame) {
     pGame->pWarpTileList = 0;
 }
 
-D2UnitStrc * __fastcall SpawnUnitByType(::SGAMEDATA * pGame, D2RoomStrc * pRoom, eD2UnitType eUnitType, int nClassId, int32_t nX, int32_t nY, int32_t bInitItem, uint32_t dwParam8) {
+D2UnitStrc * __fastcall SpawnUnitByType(::SGAMEDATA * pGame, D2RoomStrc * pRoom, eD2UnitType eUnitType, int nClassId, int32_t nX, int32_t nY, int32_t bInitItem, uint32_t dwUnitFlags) {
     D2UnitStrc* pUnit = nullptr;
     switch (eUnitType) {
       case UNIT_OBJECT:

@@ -982,8 +982,8 @@ BOOL __fastcall SrvDoFuncWhirlwind(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2S
 
     int nCount = sCreatePlagueJavelinClouds(pGame, pSkill, pUnit);
     for (int i = 0; i < nCount; ++i) {
-      const uint32_t nParam3 = D2Common::Skills::GetParam3(pSkill);
-      D2UnitStrc* pHitTarget = SkillsServer::FindNextUnitInAreaByGUID(pGame, pUnit, 0, 0, 5, 3, nParam3, nullptr);
+      const uint32_t nLastHitGUID = D2Common::Skills::GetParam3(pSkill);
+      D2UnitStrc* pHitTarget = SkillsServer::FindNextUnitInAreaByGUID(pGame, pUnit, 0, 0, 5, 3, nLastHitGUID, nullptr);
       if (!pHitTarget) {
         D2Common::Skills::SetParam3(pSkill, -1);
         nCount = 0;

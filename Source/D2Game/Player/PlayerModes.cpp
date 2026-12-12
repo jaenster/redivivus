@@ -859,7 +859,7 @@ static D2_FORCEINLINE BOOL PlrModesIsPvpKill(D2UnitStrc * pVictim, D2UnitStrc * 
 // Server-side handler executed when a player's death animation completes. Creates the dead-body unit at the player's current position, frees all pets, sets the client's dead flag (bit 3), and saves the game (ladder games only). Then: forces anim mode 0x11 (dead), resets HP to 0, recalculates stats, filters active states, detaches unit type from client, enables corpse collision, and cancels all periodic skill/stat timer events.
 // @sourcefile .\PLAYER\PlrModes.cpp
 // 1.14d mac: 001fe1b1
-void __fastcall PlrModesHandlePlayerDeath(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD nModeIndex, int32_t dwParam2, int32_t dwParam3) {
+void __fastcall PlrModesHandlePlayerDeath(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD nModeIndex, int32_t nPosX, int32_t nPosY) {
     int nDeathX;
     int32_t nDeathY;
     eD2UnitType eUnitType;
@@ -926,7 +926,7 @@ int32_t __fastcall PlrModesModeCallbackGetHitCast(::SGAMEDATA * pGame, D2UnitStr
 }
 
 // 1.14d mac: 001fea8b
-void __fastcall PlrModesChangeAnimModeAndResetSkill(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD nAnimMode, int32_t dwParam1, int32_t dwParam2) {
+void __fastcall PlrModesChangeAnimModeAndResetSkill(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD nAnimMode, int32_t nPosX, int32_t nPosY) {
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x470);
       exit(-1);

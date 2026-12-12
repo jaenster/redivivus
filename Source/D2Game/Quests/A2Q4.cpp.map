@@ -580,11 +580,11 @@
       "dh": "a4395a80",
       "paramStorage": [
         [
-          "dwArg1",
+          "nX",
           "Stack[0x4]:4"
         ],
         [
-          "dwArg2",
+          "nY",
           "Stack[0x8]:4"
         ]
       ]
@@ -605,11 +605,11 @@
       "dh": "45e69b40",
       "paramStorage": [
         [
-          "dwArg1",
+          "nX",
           "Stack[0x4]:4"
         ],
         [
-          "dwArg2",
+          "nY",
           "Stack[0x8]:4"
         ]
       ]

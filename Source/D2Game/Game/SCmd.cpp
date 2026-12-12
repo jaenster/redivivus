@@ -807,11 +807,11 @@ void __fastcall SendMercExperience(D2ClientStrc * pClient, D2UnitStrc * pUnit, u
 
 // Server-to-client skill event: skill id, skill level, caster type+GUID, target type+GUID, two params. Opcode 0xA3.
 // 1.14d mac: 001b14b4
-void __fastcall SendProgressiveSkill(D2ClientStrc * pClient, uint8_t bParam1, uint16_t nSkillId, uint16_t nSkillLevel, int32_t nCasterType, uint32_t dwValue1, int32_t nTargetType, uint32_t dwValue2, uint32_t dwValue3, uint32_t dwValue4) {
+void __fastcall SendProgressiveSkill(D2ClientStrc * pClient, uint8_t nProgressParam, uint16_t nSkillId, uint16_t nSkillLevel, int32_t nCasterType, uint32_t dwValue1, int32_t nTargetType, uint32_t dwValue2, uint32_t dwValue3, uint32_t dwValue4) {
     D2SCmdProgressiveSkillStrc byOpcode;
     memset(&byOpcode, 0, sizeof(byOpcode));
     byOpcode.wSkillId = nSkillId;
-    byOpcode.nParam2 = bParam1;
+    byOpcode.nParam2 = nProgressParam;
     byOpcode.wSkillLevel = nSkillLevel;
     byOpcode.nCasterType = nCasterType;
     byOpcode.dwValue1 = dwValue1;

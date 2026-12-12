@@ -714,7 +714,7 @@ uint32_t __fastcall CheckReviveTarget(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
 }
 
 // 1.14d mac: 00267c99
-void __fastcall OnConvertExpire(D2UnitStrc * pUnit, eD2States eState, D2StatListExStrc * dwArg1) {
+void __fastcall OnConvertExpire(D2UnitStrc * pUnit, eD2States eState, D2StatListExStrc * pStatList) {
     UNIT::SUnit::SetAlignment(pUnit, '\0', 1);
     D2Common::DATATBLS::ItemStats::SetState(pUnit, eState, 0);
     ::SGAMEDATA* pGame = UNIT::SUnit::GetGamePointer(pUnit);

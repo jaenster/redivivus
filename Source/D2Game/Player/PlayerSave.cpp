@@ -482,10 +482,10 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_15(D2UnitStrc * p
 }
 
 // Registers: pGame (ECX) and pUnit (EDX) are passed by the callers but not read.
-int32_t __fastcall SaveSerializeItemIfValid(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pItem, char * szText, size_t nSize, int32_t nParam1, int32_t nParam2, int32_t nParam3) {
+int32_t __fastcall SaveSerializeItemIfValid(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pItem, char * szText, size_t nSize, int32_t bUseTradeCopy, int32_t bCheckCanSave, int32_t bSizingPass) {
     BOOL bTaskResult;
     int32_t nSerializeResult;
-    if (!pItem || FlagBit_D2UnitStrc_eUnitFlagsEx_15(pItem) || !nParam1 && nParam2 && !nParam3 && (bTaskResult = GAME::Task::CanSaveItem(pItem) , !bTaskResult)) {
+    if (!pItem || FlagBit_D2UnitStrc_eUnitFlagsEx_15(pItem) || !bUseTradeCopy && bCheckCanSave && !bSizingPass && (bTaskResult = GAME::Task::CanSaveItem(pItem) , !bTaskResult)) {
       nSerializeResult = 0;
     } else {
       nSerializeResult = D2Common::ITEMS::Items::SerializeItem(pItem, (uint8_t*)szText, nSize, (D2StatListExStrc*)0x1, 1, 0);
@@ -522,7 +522,7 @@ static uint16_t sGetCarriedItemsCount(D2InventoryStrc * pInventory) {
 
 // Serializes a player's inventory into the save buffer pData (cap nBufSize). Writes magic 'JM' (0x4d4a), then a 16-bit carried-item count (GetCarriedItemsCount), then each item via SerializeItem/SaveSerializeItemIfValid into an 8KB scratch buffer. Handles equipped weapons and L/R-arm items specially (weapon-swap aware), skips arm items already counted in the equipped set, then iterates all carried items and finally the cursor item (only if UNIT_ITEM). Decrements the count for items that serialize to 0 bytes. Returns the total bytes written via the GuardStack tail (stdcall frame). Out: pBuffer filled; the count field is back-patched at the end.
 // Registers: pGame (ECX) and pUnit (EDX) are forwarded to SaveSerializeItemIfValid.
-int __fastcall SaveSerializeInventoryItems(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2InventoryStrc * pInventory, uint8_t * pData, int32_t nBufSize, int32_t nParam2, int32_t nParam3, int32_t nParam4) {
+int __fastcall SaveSerializeInventoryItems(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2InventoryStrc * pInventory, uint8_t * pData, int32_t nBufSize, int32_t bUseTradeCopy, int32_t bCheckCanSave, int32_t bSizingPass) {
     uint8_t aSerialBuf[8192];
     uint8_t* pStart = pData;
     if (nBufSize < 2) {
@@ -576,7 +576,7 @@ int __fastcall SaveSerializeInventoryItems(::SGAMEDATA * pGame, D2UnitStrc * pUn
         D2UnitStrc* pItem = D2Common::INVENTORY::Inventory::GetCarriedItem(pNode);
         const eD2BodyLoc eBodyLoc = D2Common::ITEMS::Items::GetBodyLocation(pItem);
         if (D2Common::INVENTORY::Inventory::ItemGetItemDataD2InventoryGridType(pNode) != INVENTORY_GRID_TYPE_BODYLOC || eBodyLoc != BODYLOC_R_ARM && eBodyLoc != BODYLOC_L_ARM) {
-          const int32_t nSize = SaveSerializeItemIfValid(pGame, pUnit, pItem, (char*)pData, nBufSize - (pData - pStart), nParam2, nParam3, nParam4);
+          const int32_t nSize = SaveSerializeItemIfValid(pGame, pUnit, pItem, (char*)pData, nBufSize - (pData - pStart), bUseTradeCopy, bCheckCanSave, bSizingPass);
           if (nSize < 0) {
             return -1;
           }
@@ -589,7 +589,7 @@ int __fastcall SaveSerializeInventoryItems(::SGAMEDATA * pGame, D2UnitStrc * pUn
 
       if (pWeapon) {
         if (pRightArmItem == pWeapon) {
-          const int32_t nSize = SaveSerializeItemIfValid(pGame, pUnit, pRightArmItem, (char*)pData, nBufSize - (pData - pStart), nParam2, nParam3, nParam4);
+          const int32_t nSize = SaveSerializeItemIfValid(pGame, pUnit, pRightArmItem, (char*)pData, nBufSize - (pData - pStart), bUseTradeCopy, bCheckCanSave, bSizingPass);
           if (nSize < 0) {
             return -1;
           }
@@ -598,7 +598,7 @@ int __fastcall SaveSerializeInventoryItems(::SGAMEDATA * pGame, D2UnitStrc * pUn
             --nItemCount;
           }
           if (pLeftArmItem) {
-            const int32_t nLeftArmSize = SaveSerializeItemIfValid(pGame, pUnit, pLeftArmItem, (char*)pData, nBufSize - (pData - pStart), nParam2, nParam3, nParam4);
+            const int32_t nLeftArmSize = SaveSerializeItemIfValid(pGame, pUnit, pLeftArmItem, (char*)pData, nBufSize - (pData - pStart), bUseTradeCopy, bCheckCanSave, bSizingPass);
             if (nLeftArmSize < 0) {
               return -1;
             }
@@ -608,7 +608,7 @@ int __fastcall SaveSerializeInventoryItems(::SGAMEDATA * pGame, D2UnitStrc * pUn
             }
           }
         } else {
-          const int32_t nSize = SaveSerializeItemIfValid(pGame, pUnit, pLeftArmItem, (char*)pData, nBufSize - (pData - pStart), nParam2, nParam3, nParam4);
+          const int32_t nSize = SaveSerializeItemIfValid(pGame, pUnit, pLeftArmItem, (char*)pData, nBufSize - (pData - pStart), bUseTradeCopy, bCheckCanSave, bSizingPass);
           if (nSize < 0) {
             return -1;
           }
@@ -617,7 +617,7 @@ int __fastcall SaveSerializeInventoryItems(::SGAMEDATA * pGame, D2UnitStrc * pUn
             --nItemCount;
           }
           if (pRightArmItem) {
-            const int32_t nRightArmSize = SaveSerializeItemIfValid(pGame, pUnit, pRightArmItem, (char*)pData, nBufSize - (pData - pStart), nParam2, nParam3, nParam4);
+            const int32_t nRightArmSize = SaveSerializeItemIfValid(pGame, pUnit, pRightArmItem, (char*)pData, nBufSize - (pData - pStart), bUseTradeCopy, bCheckCanSave, bSizingPass);
             if (nRightArmSize < 0) {
               return -1;
             }
@@ -629,7 +629,7 @@ int __fastcall SaveSerializeInventoryItems(::SGAMEDATA * pGame, D2UnitStrc * pUn
         }
       } else {
         if (pRightArmItem) {
-          const int32_t nSize = SaveSerializeItemIfValid(pGame, pUnit, pRightArmItem, (char*)pData, nBufSize - (pData - pStart), nParam2, nParam3, nParam4);
+          const int32_t nSize = SaveSerializeItemIfValid(pGame, pUnit, pRightArmItem, (char*)pData, nBufSize - (pData - pStart), bUseTradeCopy, bCheckCanSave, bSizingPass);
           if (nSize < 0) {
             return -1;
           }
@@ -639,7 +639,7 @@ int __fastcall SaveSerializeInventoryItems(::SGAMEDATA * pGame, D2UnitStrc * pUn
           }
         }
         if (pLeftArmItem) {
-          const int32_t nSize = SaveSerializeItemIfValid(pGame, pUnit, pLeftArmItem, (char*)pData, nBufSize - (pData - pStart), nParam2, nParam3, nParam4);
+          const int32_t nSize = SaveSerializeItemIfValid(pGame, pUnit, pLeftArmItem, (char*)pData, nBufSize - (pData - pStart), bUseTradeCopy, bCheckCanSave, bSizingPass);
           if (nSize < 0) {
             return -1;
           }
@@ -650,7 +650,7 @@ int __fastcall SaveSerializeInventoryItems(::SGAMEDATA * pGame, D2UnitStrc * pUn
         }
       }
       if (pCursorItem && UnitGetType(pCursorItem) == UNIT_ITEM) {
-        const int32_t nSize = SaveSerializeItemIfValid(pGame, pUnit, pCursorItem, (char*)pData, nBufSize - (pData - pStart), nParam2, nParam3, nParam4);
+        const int32_t nSize = SaveSerializeItemIfValid(pGame, pUnit, pCursorItem, (char*)pData, nBufSize - (pData - pStart), bUseTradeCopy, bCheckCanSave, bSizingPass);
         if (nSize < 0) {
           return -1;
         }
@@ -667,8 +667,8 @@ int __fastcall SaveSerializeInventoryItems(::SGAMEDATA * pGame, D2UnitStrc * pUn
 }
 
 // 1.14d mac: 00207f3e
-int32_t __fastcall GetCopyInventory(::SGAMEDATA * pGameStrc, D2UnitStrc * pUnit, uint16_t * pBuffer, int32_t nBufSize, int32_t bParam1, int32_t bParam2, int32_t bParam3) {
-    if (bParam1 && pUnit && UnitGetType(pUnit) == UNIT_PLAYER) {
+int32_t __fastcall GetCopyInventory(::SGAMEDATA * pGameStrc, D2UnitStrc * pUnit, uint16_t * pBuffer, int32_t nBufSize, int32_t bUseTradeCopy, int32_t bCheckCanSave, int32_t bSizingPass) {
+    if (bUseTradeCopy && pUnit && UnitGetType(pUnit) == UNIT_PLAYER) {
       int32_t pCopiedInventory;
       pCopiedInventory = PlayerTrade::CopyInventory(pUnit, (uint8_t*)pBuffer, nBufSize);
       if (pCopiedInventory) {
@@ -677,7 +677,7 @@ int32_t __fastcall GetCopyInventory(::SGAMEDATA * pGameStrc, D2UnitStrc * pUnit,
     }
 
     struct D2InventoryStrc* t2_c1 = pUnit->pInventory;
-    int iVar1 = SaveSerializeInventoryItems(pGameStrc, pUnit, t2_c1, (uint8_t*)pBuffer, nBufSize, bParam1, bParam2, bParam3);
+    int iVar1 = SaveSerializeInventoryItems(pGameStrc, pUnit, t2_c1, (uint8_t*)pBuffer, nBufSize, bUseTradeCopy, bCheckCanSave, bSizingPass);
     return iVar1;
 }
 
@@ -2120,7 +2120,7 @@ int __stdcall OldSaveGameLoadingPart9(D2UnitStrc * pUnit, uint8_t * pbParam, uin
 
 // Loads a player from a legacy/old-format save file (D2SaveFileHeaderStrc) and creates/restores the player unit. Validates min size (0x82), parses the header via OldSaveGameLoadingPart, then walks the file sequentially through OldSaveGameLoadingPart2..9 (stats, then skills, items, corpse, waypoints), advancing a cursor by the byte count each part writes back through ppUnit. Clamps gold/goldbank to inventory/stash limits, restores hp/mana and re-selects left/right skills, recomputes next-level exp (TXT_Experience), and sends a weapon-switch packet (0x97) if the client had weapons swapped. Out: *ppUnit = the loaded D2UnitStrc. Returns 0 on success or a nonzero error code. NOTE: nLoadResult/nNewCharFlags are read before assignment in the decompile — likely set via the out-params of OldSaveGameLoadingPart (stale-snapshot artifact).
 // 1.14d mac: 00209d77
-int32_t __fastcall SeverLoadFromOldSavegame(::SGAMEDATA * pGame, D2ClientStrc * pClient, D2SaveFileHeaderStrc * pSavefile, uint32_t nSavefileSize, D2UnitStrc * * ppUnit, D2RoomStrc * dwParam6, uint32_t dwParam7, uint32_t dwParam8) {
+int32_t __fastcall SeverLoadFromOldSavegame(::SGAMEDATA * pGame, D2ClientStrc * pClient, D2SaveFileHeaderStrc * pSavefile, uint32_t nSavefileSize, D2UnitStrc * * ppUnit, D2RoomStrc * pRoom, uint32_t nSpawnX, uint32_t nSpawnY) {
     D2UnitStrc* pLoadedUnit = nullptr;
     *ppUnit = nullptr;
     if (nSavefileSize < 0x82) {

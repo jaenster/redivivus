@@ -407,10 +407,10 @@ int __fastcall SaveSkills(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint8_t * * p
     return 0;
 }
 
-int __fastcall SaveItems(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint8_t * * pnOffset, uint8_t * byPage, uint32_t bParam1, uint32_t bParam2, uint32_t param_1) {
+int __fastcall SaveItems(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint8_t * * pnOffset, uint8_t * byPage, uint32_t bUseTradeCopy, uint32_t bCheckCanSave, uint32_t param_1) {
     uint8_t* pWritePos;
     uint8_t* pBuffer = *pnOffset;
-    int32_t pInventory = PlayerSave::GetCopyInventory(pGame, pUnit, (uint16_t*)pBuffer, (int32_t)((intptr_t)byPage - (intptr_t)pBuffer), bParam1, bParam2, param_1);
+    int32_t pInventory = PlayerSave::GetCopyInventory(pGame, pUnit, (uint16_t*)pBuffer, (int32_t)((intptr_t)byPage - (intptr_t)pBuffer), bUseTradeCopy, bCheckCanSave, param_1);
     if (pInventory < 0) {
       return 3;
     }
@@ -685,7 +685,7 @@ void __fastcall LinkPlayerToUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Clie
 }
 
 // Bootstraps a brand-new player unit for a connecting client: creates the unit, links it to the client, sends the init packet, places starting items, sets default left/right skills to Attack, then selects the class-specific start skill from CharStats.txt if present. Fires OnPlayerJoinGame for act-0 quests. Outputs the created unit pointer.
-static int32_t __stdcall sCreateNewCharacter(::SGAMEDATA * pGameStrc, D2ClientStrc * pSaveContext, D2UnitStrc * * dwArg1) {
+static int32_t __stdcall sCreateNewCharacter(::SGAMEDATA * pGameStrc, D2ClientStrc * pSaveContext, D2UnitStrc * * ppUnit) {
     D2SkillStrc* pDVar1;
     uint32_t nActId;
     int32_t nClassIdx;
@@ -714,7 +714,7 @@ static int32_t __stdcall sCreateNewCharacter(::SGAMEDATA * pGameStrc, D2ClientSt
     }
 
     Quests::QUESTS::OnPlayerJoinGame(pGameStrc, pUnit, 1);
-    *dwArg1 = pUnit;
+    *ppUnit = pUnit;
     return 0;
 }
 
@@ -934,7 +934,7 @@ int __fastcall ReadStatsLong(::SGAMEDATA * pGame, D2UnitStrc * pUnit, short * * 
     return 0;
 }
 
-// Deserialises a bitmask-encoded stat block from the save buffer into the unit's stat list. Reads a presence bitmask (bParam2 stats wide) followed by packed 32-bit values for set stats only; delegates to ReadStatsLong for stat counts above 0x5e. Returns 0 on success, 0x12 on format/bounds error.
+// Deserialises a bitmask-encoded stat block from the save buffer into the unit's stat list. Reads a presence bitmask (nStatCount stats wide) followed by packed 32-bit values for set stats only; delegates to ReadStatsLong for stat counts above 0x5e. Returns 0 on success, 0x12 on format/bounds error.
 int __fastcall ReadStats(::SGAMEDATA * pGameStrc, D2UnitStrc * pUnit, short * * ppReadPos, short * pEndBuf, uint32_t nFormat, int nStatCount) {
     if (nFormat > 0x5e) {
       return ReadStatsLong(pGameStrc, pUnit, ppReadPos, pEndBuf, nFormat);
@@ -1497,7 +1497,7 @@ void __fastcall SetStatsAndHotkeys(::SGAMEDATA * pGameStrc, D2UnitStrc * pUnit, 
 
 // Loads a player from a modern .d2s save buffer into a live server unit (fastcall pGame,pClient,pSaveHeader,nSaveDataOffset,ppUnit). Parses the header and creates the unit (ParseHeaderAndCreateUnit), then sequentially reads quests, waypoints, intro/NPC-greeting flags, stats, hard skills, items, corpse, mercenary, and golem from the buffer, threading a moving read pointer between pSaveHeader and the buffer end. Records pre-load HP/mana and restores them via SetStatsAndHotkeys on success. On parse error 2 at end-of-buffer it creates a fresh character. On any failure it frees the partially-built unit (and its DRLG room) and unlinks it from the client; returns gdwPlayerSaveVersion[errorCode] (0 = success). Writes the loaded unit to *ppUnit.
 // 1.14d mac: 0020d707
-int32_t __fastcall LoadModernFormat(::SGAMEDATA * pGame, D2ClientStrc * pClient, D2SaveFileHeaderStrc * pSaveHeader, int32_t nSaveDataOffset, D2UnitStrc * * ppUnit, D2RoomStrc * dwParam6, uint32_t dwParam7, uint32_t dwParam8) {
+int32_t __fastcall LoadModernFormat(::SGAMEDATA * pGame, D2ClientStrc * pClient, D2SaveFileHeaderStrc * pSaveHeader, int32_t nSaveDataOffset, D2UnitStrc * * ppUnit, D2RoomStrc * pRoom, uint32_t nSpawnX, uint32_t nSpawnY) {
     // Static local variables (originally global data)
     static uint32_t gdwPlayerSaveVersion[27] = {
     0x0,

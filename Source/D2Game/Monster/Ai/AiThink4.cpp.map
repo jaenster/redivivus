@@ -1766,7 +1766,7 @@
           "Stack[0x8]:4"
         ],
         [
-          "nParam1",
+          "bEngaged",
           "Stack[0xc]:4"
         ],
         [
@@ -2201,7 +2201,7 @@
           "EDX:4"
         ],
         [
-          "dwArg1",
+          "dwArgument",
           "Stack[0x4]:4"
         ]
       ]
