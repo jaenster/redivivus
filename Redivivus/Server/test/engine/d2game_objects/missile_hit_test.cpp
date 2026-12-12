@@ -6,6 +6,7 @@
 // already-hit guard the decompiled Hits gives; then the rows without a hit function made to hit
 // nothing. Everything spawned is freed.
 #include "Redivivus/Server/test/engine/d2game_units/units_world.h"
+#include "Redivivus/Server/test/engine/d2game_players/player_fixture.h"
 
 #include "Source/D2Common/D2MissilesTxt.h"
 #include "Source/D2Common/Items/Items.h"
@@ -134,4 +135,46 @@ TEST_CASE("d2game objects: a missile with no hit function forced to hit nothing 
         Tick(10);
     }
     CHECK(nChecked > 100);
+}
+
+TEST_CASE("d2game objects: every missile a player owns, forced onto a monster, returns a Hits code") {
+    UNITS_TEST_REQUIRE_WORLD();
+    World * pWorld = GetWorld();
+    D2GamePlayersTest::TestPlayer tPlayer(1, "MisOwner");
+    REQUIRE(tPlayer.Ok());
+    D2UnitStrc * pPlayer = tPlayer.pUnit;
+    D2RoomStrc * pRoom = D2Common::Units::UnitGetRoom(pPlayer);
+    REQUIRE(pRoom != nullptr);
+    const int nX = D2Common::Units::GetXPosFromDynamicPathUnit(pPlayer);
+    const int nY = D2Common::Units::GetYPosFromDynamicPathUnit(pPlayer);
+    const int nRows = D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize;
+    int nCreated = 0;
+    for (int nMissile = 0; nMissile < nRows; nMissile++) {
+        if (NeedsQuests(nMissile)) {
+            continue;
+        }
+        CAPTURE(nMissile);
+        UnitScope tScope;
+        ResetSeed(0x7800 + nMissile);
+        D2UnitStrc * pTarget = D2Game::Monsters::Spawn::SpawnMonster(pWorld->pGame, pRoom, 0, nX + 3, nY, 1);
+        if (!pTarget) {
+            continue;
+        }
+        const int nLevel = 1 + nMissile % 9;
+        D2UnitStrc * pMissile = D2Game::SKILLS::SkillsServer::CreateMissileFromUnit(
+            pWorld->pGame, nMissile, pPlayer, 0, nLevel, 0, 0, nX + 3, nY, 0);
+        if (!pMissile) {
+            continue;
+        }
+        nCreated++;
+        CHECK(pMissile->eOwnerType == UNIT_PLAYER);
+        CHECK(pMissile->nOwnerGUID == pPlayer->nUnitGUID);
+        const int nResult = D2Game::MISSILES::MissilesMode::Hits(pWorld->pGame, pMissile, pTarget, 1);
+        CHECK((nResult == 1 || nResult == 2));
+        Tick(30);
+        // The player's own missiles never take the owner below 0 life or above its maximum.
+        CHECK(Stat(pPlayer, UNITSTAT_hitpoints) >= 0);
+        CHECK(Stat(pPlayer, UNITSTAT_hitpoints) <= Stat(pPlayer, UNITSTAT_maxhp));
+    }
+    CHECK(nCreated > 600);
 }

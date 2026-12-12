@@ -171,3 +171,48 @@ TEST_CASE("d2game objects: a door opens, then closes again once its debounce has
     Operate(tPlayer.pUnit, pDoor);
     CHECK(ModeOf(pDoor) == 0u);
 }
+
+TEST_CASE("d2game objects: every object's state goes to a client as a 12-byte SCMD 0x0E") {
+    OBJECTS_TEST_REQUIRE_TOWN();
+    TestPlayer tPlayer(0, "ObjState");
+    REQUIRE(tPlayer.Ok());
+    const int nRows = D2Common::DATATBLS::ObjectTbls::nTxtObjectsSize;
+    int nSent = 0;
+    for (int nClass = 0; nClass < nRows; nClass++) {
+        if (InitNeedsQuests(nClass)) {
+            continue;
+        }
+        CAPTURE(nClass);
+        UnitScope tScope;
+        d2game_units::ResetSeed(0x5800 + nClass);
+        D2UnitStrc * pObject = SpawnObject(tPlayer.pUnit, nClass);
+        if (!pObject) {
+            continue;
+        }
+        tPlayer.Drain();
+        D2Game::Objects::ObjectsMode::SendStateToClient(pObject, tPlayer.pClient);
+        const std::vector<uint8_t> a = tPlayer.Drain();
+        // SendStateToClient: SendUnitChangeID(0x0e, type 2, GUID, message 3, targetable, mode),
+        // 12 bytes (docs/packets/scmd-world.md); a portal subclass (bit 4) adds its warp packet.
+        REQUIRE(a.size() >= 12);
+        nSent++;
+        CHECK(a[0] == 0x0e);
+        CHECK(a[1] == UNIT_OBJECT);
+        CHECK(D2GamePlayersTest::ReadU32(&a[2]) == pObject->nUnitGUID);
+        CHECK(a[6] == 3);
+        CHECK(a[7] == ((pObject->eUnitFlags & UNITFLAG_TARGETABLE) ? 1 : 0));
+        CHECK(D2GamePlayersTest::ReadU32(&a[8]) == ModeOf(pObject));
+        if (!(ObjTxt(nClass)->SubClass & 4)) {
+            CHECK(a.size() == 12);
+        }
+        // PacketUpdateForClient sends the same state for an object with the update flag.
+        pObject->eUnitFlags |= UNITFLAG_DOUPDATE;
+        D2Game::Objects::ObjectsMode::PacketUpdateForClient(Town().pGame, pObject, tPlayer.pClient);
+        const std::vector<uint8_t> b = tPlayer.Drain();
+        CHECK(b.size() >= 12);
+        if (b.size() >= 12) {
+            CHECK(b[0] == 0x0e);
+        }
+    }
+    CHECK(nSent > 400);
+}

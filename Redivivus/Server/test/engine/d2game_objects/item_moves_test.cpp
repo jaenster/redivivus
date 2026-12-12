@@ -6,6 +6,7 @@
 // item into a cube (PlaceItemInCube). Expected values come from the decompiled branches and the
 // items.txt stack columns.
 #include "Redivivus/Server/test/engine/d2game_items/items_fixture.h"
+#include "Redivivus/Server/test/engine/d2game_players/player_fixture.h"
 
 using namespace d2game_items;
 
@@ -163,4 +164,46 @@ TEST_CASE("d2game objects: a cursor item dropped onto the cube goes into the cub
     CHECK(CursorOf(tHero.pPlayer) == nullptr);
     CHECK(ModeOf(pGem) == eD2ItemAnimMode_ns::Container);
     CHECK(CItems::GetContainingInventoryPage(pGem) == INVPAGE_CUBE);
+}
+
+TEST_CASE("d2game objects: a bow put on the shield arm sends the weapon to the pack and the shield to the cursor") {
+    ITEMS_TEST_REQUIRE_TOWN();
+    // A joined amazon, so the short bow's dexterity requirement is met (charstats.txt: dex 25).
+    D2GamePlayersTest::TestPlayer tPlayer(0, "BowOnShield");
+    REQUIRE(tPlayer.Ok());
+    struct {
+        D2UnitStrc * pPlayer;
+    } tHero = {tPlayer.pUnit};
+    D2InventoryStrc * pInv = InvOf(tHero.pPlayer);
+    // The amazon's starting kit (charstats.txt) holds javelins in the right arm and a buckler in the
+    // left; a sword and buckler are worn when a slot is empty.
+    D2UnitStrc * pSword = Inv::GetItemByGridOffset(pInv, BODYLOC_R_ARM);
+    if (!pSword) {
+        pSword = WearItem(tHero.pPlayer, "ssd", BODYLOC_R_ARM);
+    }
+    D2UnitStrc * pShield = Inv::GetItemByGridOffset(pInv, BODYLOC_L_ARM);
+    if (!pShield) {
+        pShield = WearItem(tHero.pPlayer, "buc", BODYLOC_L_ARM);
+    }
+    REQUIRE(pSword != nullptr);
+    REQUIRE(pShield != nullptr);
+    D2UnitStrc * pBow = GroundItem("sbw");
+    REQUIRE(pBow != nullptr);
+    REQUIRE(PickUp(tHero.pPlayer, pBow));
+    // sGetEquipSwapAction: the target arm is taken, the bow and the shield do not stack, an amazon
+    // does not dual-wield, and the right-arm weapon fits the pack: action 7.
+    REQUIRE(Inv::GetEquipActionForBodySlot(tHero.pPlayer, BODYLOC_L_ARM, pBow, 1) == 7);
+    int nToken = 0;
+    const BOOL bDone = IMode::EquipItemToBodyLoc2(Town().pGame, tHero.pPlayer, UnitGetId(pBow), BODYLOC_L_ARM, &nToken);
+    REQUIRE(bDone);
+    CHECK(nToken == 0);
+    // The other arm's weapon goes to the inventory grid (AutoPlaceItemInGrid), the new item takes the
+    // target arm, the item that was there ends on the cursor.
+    CHECK(Inv::GetItemByGridOffset(pInv, BODYLOC_L_ARM) == pBow);
+    CHECK(Inv::GetItemByGridOffset(pInv, BODYLOC_R_ARM) == nullptr);
+    CHECK(ModeOf(pSword) == eD2ItemAnimMode_ns::Container);
+    CHECK(CItems::GetContainingInventoryPage(pSword) == INVPAGE_INVENTORY);
+    CHECK(CursorOf(tHero.pPlayer) == pShield);
+    Inv::SetCursorItem(pInv, nullptr);
+    FreeItem(pShield);
 }

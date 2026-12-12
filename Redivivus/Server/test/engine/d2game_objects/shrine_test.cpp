@@ -6,6 +6,7 @@
 #include "Redivivus/Server/test/engine/d2game_objects/objects_fixture.h"
 
 #include "Source/D2Common/Units/Units.h"
+#include "Source/D2Game/Monsters/Spawn.h"
 
 using namespace d2game_objects;
 
@@ -301,4 +302,54 @@ TEST_CASE("d2game objects: a shrine reset event returns it to mode 0 after nRese
     // Refill: reset time 2 minutes = 2 * 0x4b0 frames + 1 (OperateFuncActivateShrine's event 5).
     Tick(2 * 0x4b0 + 2);
     CHECK(pShrine->pUnitData.pUnitDataObject->nActivatingPlayerGUID == 0);
+}
+
+TEST_CASE("d2game objects: CanTargetMonster accepts only a hostile living monster standing or walking") {
+    OBJECTS_TEST_REQUIRE_TOWN();
+    TestPlayer tPlayer(0, "ObjTarget");
+    REQUIRE(tPlayer.Ok());
+    D2UnitStrc * p = tPlayer.pUnit;
+    UnitScope tScope;
+    const int nX = D2Common::Units::GetXPosFromDynamicPathUnit(p);
+    const int nY = D2Common::Units::GetYPosFromDynamicPathUnit(p);
+    D2UnitStrc * pMon = D2Game::Monsters::Spawn::SpawnMonster(Town().pGame, D2Common::Units::UnitGetRoom(p), 0, nX + 2, nY, 1);
+    REQUIRE(pMon != nullptr);
+    using D2Game::Objects::ObjectsMode::CanTargetMonster;
+    // The checks in order: not itself, a monster, not an ally, alignment 0, alive, mode 0 or 2.
+    CHECK(CanTargetMonster(pMon, pMon) == 0u);
+    CHECK(CanTargetMonster(p, pMon) == 0u);
+    const uint32_t nBase = CanTargetMonster(pMon, p);
+    // monstats fallen (row 0): a plain hostile monster, so every check passes.
+    CHECK(nBase == 1u);
+    D2Common::Units::ChangeAnimMode(pMon, 4);
+    CHECK(CanTargetMonster(pMon, p) == 0u);
+    D2Common::Units::ChangeAnimMode(pMon, 2);
+    CHECK(CanTargetMonster(pMon, p) == nBase);
+    D2Common::Units::ChangeAnimMode(pMon, 1);
+    D2Game::UNIT::SUnit::SetAlignment(pMon, 2, 0);
+    CHECK(CanTargetMonster(pMon, p) == 0u);
+}
+
+TEST_CASE("d2game objects: the monster shrine makes the nearest hostile monster unique") {
+    OBJECTS_TEST_REQUIRE_TOWN();
+    TestPlayer tPlayer(0, "ObjMonShrine");
+    REQUIRE(tPlayer.Ok());
+    D2UnitStrc * p = tPlayer.pUnit;
+    UnitScope tScope;
+    const int nX = D2Common::Units::GetXPosFromDynamicPathUnit(p);
+    const int nY = D2Common::Units::GetYPosFromDynamicPathUnit(p);
+    D2UnitStrc * pMon = D2Game::Monsters::Spawn::SpawnMonster(Town().pGame, D2Common::Units::UnitGetRoom(p), 0, nX + 2, nY + 1, 1);
+    REQUIRE(pMon != nullptr);
+    REQUIRE(D2Game::Objects::ObjectsMode::CanTargetMonster(pMon, p) == 1u);
+    REQUIRE((pMon->pUnitData.pUnitDataMonster->eMonsterType & 1) == 0);
+    // OBJECTSHRINEFUNCTION[20] is ShrinesWarpingShrineFunc (shrines.txt Monster shrine).
+    D2UnitStrc * pShrine = SpawnShrine(p, 20);
+    REQUIRE(pShrine != nullptr);
+    Operate(p, pShrine);
+    // GetNearestTestedUnit with CanTargetMonster finds it; PromoteToUnique sets the unique type bit
+    // (eMonsterType |= 1) and the summoner flag.
+    CHECK((pMon->pUnitData.pUnitDataMonster->eMonsterType & 1) != 0);
+    CHECK((pMon->eUnitFlags & UNITFLAG_SUMMONER) != 0);
+    // A unique is a boss now, which CanTargetMonster turns away.
+    CHECK(D2Game::Objects::ObjectsMode::CanTargetMonster(pMon, p) == 0u);
 }
