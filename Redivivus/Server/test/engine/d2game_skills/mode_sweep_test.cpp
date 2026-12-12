@@ -138,7 +138,39 @@ std::vector<ModeRow> ModeSweep(int nClass) {
         // takes a unit target here; StartModeID aims at the unit's position.
         // Leap ends only on its destination tile (sUpdateLeap), so it goes to a free point, not onto
         // the skeleton's tile; the client sends it at a point too.
+        // Two more skeletons beside the target for the area and multi-target skills.
+        std::vector<D2UnitStrc *> aCrowd;
+        if (pTarget && pTarget->eUnitType == UNIT_MONSTER && !UnitIsDead(pTarget)) {
+            aCrowd.push_back(pTarget);
+            for (int d : {1, -1}) {
+                D2UnitStrc * p = SpawnNear(pTarget, 0, 1, d);
+                if (p) {
+                    Toughen(p);
+                    aCrowd.push_back(p);
+                }
+            }
+        }
         ModeRow t = nSkill == kLeap ? Drive(pUnit, nSkill, nullptr, true) : Drive(pUnit, nSkill, pTarget, false);
+        // A summon cast twice more meets its pet limit (the oldest goes, or the cast is refused). The
+        // corpse summons used their corpse up.
+        if (pTxt->summon >= 0 && t.bEnded && !SkillFlag(pTxt, kFlagTargetCorpse)) {
+            for (int i = 0; i < 2; i++) {
+                const ModeRow tAgain = Drive(pUnit, nSkill, pTarget, false);
+                CAPTURE(nSkill);
+                CAPTURE(tAgain.bStarted);
+                CHECK(tAgain.bEnded);
+            }
+        }
+        // What the cast left behind (missiles, auras, summons) runs on for a second.
+        for (int i = 0; i < 25; i++) {
+            for (D2UnitStrc * p : aCrowd) {
+                if (D2Game::UNIT::SUnit::FindUnitFromTable(Game(), UNIT_MONSTER, p->nUnitGUID) == p && !UnitIsDead(p)) {
+                    Toughen(p);
+                }
+            }
+            d2game_units::Tick(1);
+            Modes::PlrModesProcessPlayerMode(Game(), pUnit, 0, 0);
+        }
         if (nSkill == kLeap) {
             // Drive's point is four tiles east of the start: Leap lands there.
             CHECK(t.nMovedX == 4);

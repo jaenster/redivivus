@@ -172,3 +172,39 @@ TEST_CASE("skills: an identify scroll identifies an unidentified item the player
     CHECK_FALSE(SkItem::IdentifyScrollSpell(Game(), tHero.pPlayer, pScroll, pItem, 0, 0, (eD2Skills)0));
     d2game_items::FreeItem(pScroll);
 }
+
+TEST_CASE("skills: the plain consumable spell adds a potion's stats flat, without the critical double") {
+    SKILLS_TEST_REQUIRE_WORLD();
+    FieldPlayer tPlayer(0, "SkillPotion");
+    REQUIRE(tPlayer.Ok());
+    D2UnitStrc * pUnit = tPlayer.Unit();
+    SetStat(pUnit, UNITSTAT_maxhp, 1000 << 8);
+    SetStat(pUnit, UNITSTAT_maxmana, 1000 << 8);
+    SetStat(pUnit, UNITSTAT_hitpoints, 100 << 8);
+    SetStat(pUnit, UNITSTAT_mana, 100 << 8);
+    // ItemApplyConsumableEffectsSimple (mac 0025b6ab) on misc.txt rvs (hitpoints 35, mana 35, no
+    // len): each value shifted by its itemstatcost ValShift (8 for both) and added at once.
+    D2UnitStrc * pItem = d2game_items::NewItem("rvs");
+    REQUIRE(pItem != nullptr);
+    CHECK(SkItem::ItemApplyConsumableEffectsSimple(Game(), pUnit, pItem, pItem, 0, 0, (eD2Skills)0));
+    CHECK(Stat(pUnit, UNITSTAT_hitpoints) == (135 << 8));
+    CHECK(Stat(pUnit, UNITSTAT_mana) == (135 << 8));
+    // Near the maximum it tops up to the maximum.
+    SetStat(pUnit, UNITSTAT_hitpoints, 990 << 8);
+    CHECK(SkItem::ItemApplyConsumableEffectsSimple(Game(), pUnit, pItem, pItem, 0, 0, (eD2Skills)0));
+    CHECK(Stat(pUnit, UNITSTAT_hitpoints) == (1000 << 8));
+    d2game_items::FreeItem(pItem);
+    // hp1 (state healthpot, len 192, hpregen 30): a timed list under the state, nothing at once.
+    pItem = d2game_items::NewItem("hp1");
+    REQUIRE(pItem != nullptr);
+    SetStat(pUnit, UNITSTAT_hitpoints, 100 << 8);
+    CHECK(SkItem::ItemApplyConsumableEffectsSimple(Game(), pUnit, pItem, pItem, 0, 0, (eD2Skills)0));
+    CHECK(HasState(pUnit, STATE_healthpot));
+    CHECK(StateStat(pUnit, STATE_healthpot, UNITSTAT_hpregen) > 0);
+    CHECK(Stat(pUnit, UNITSTAT_hitpoints) == (100 << 8));
+    d2game_items::FreeItem(pItem);
+    d2game_units::Tick(194);
+    CHECK_FALSE(HasState(pUnit, STATE_healthpot));
+    SetStat(pUnit, UNITSTAT_maxhp, 50000 << 8);
+    tPlayer.Reset();
+}
