@@ -117,10 +117,13 @@ TEST_CASE("skills: the charging skills cross the distance and end beside their t
         int nRuns = 0;
         const int nX0 = X(pUnit);
         const int nY0 = Y(pUnit);
-        for (int nRun = 0; nRun < 4; nRun++) {
+        // Four runs, each at a spot in another direction (a spawn finding no room there lands beside
+        // the player and is skipped).
+        const int aDirs[][2] = {{1, 0}, {0, 1}, {-1, 0}, {0, -1}, {1, 1}, {-1, -1}, {1, -1}, {-1, 1}};
+        for (int nTry = 0; nTry < 8 && nRuns < 4; nTry++) {
             d2game_units::UnitScope tRun;
             D2Game::UNIT::SUnit::RelocateUnit(Game(), pUnit, D2Common::Units::UnitGetRoom(pUnit), nX0, nY0, 1, 0);
-            D2UnitStrc * pTarget = SpawnNear(pUnit, 0, kAway, 0);
+            D2UnitStrc * pTarget = SpawnNear(pUnit, 0, kAway * aDirs[nTry][0], kAway * aDirs[nTry][1]);
             REQUIRE(pTarget != nullptr);
             Toughen(pTarget);
             SkSrv::ApplyStunState(Game(), pUnit, pTarget, STATE_stunned);
