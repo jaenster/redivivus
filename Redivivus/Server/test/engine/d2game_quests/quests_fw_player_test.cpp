@@ -20,6 +20,17 @@ using D2GamePlayersTest::ReadU32;
 
 namespace {
 
+// The 0x61 packet (CanGoToAct) is two bytes, the act 0..4. The stream is not framed, so a 0x61 byte
+// inside another packet (a GUID, an item code) is passed over by its second byte being no act.
+std::vector<uint8_t> FindGoToAct(const std::vector<uint8_t> & aStream) {
+    for (size_t i = 0; i + 2 <= aStream.size(); i++) {
+        if (aStream[i] == 0x61 && aStream[i + 1] < 5) {
+            return std::vector<uint8_t>(aStream.begin() + (ptrdiff_t)i, aStream.begin() + (ptrdiff_t)(i + 2));
+        }
+    }
+    return std::vector<uint8_t>();
+}
+
 namespace QR = D2Common::QuestRecord;
 namespace Intro = D2Game::PLAYER::PlayerIntro;
 
@@ -502,7 +513,7 @@ TEST_CASE("quests: framework Meshif completes the Horadric Staff and opens Act I
     CHECK(D2Game::ITEMS::Items::Drop::HasQuestItem(pGame, tPlayer.pUnit, 0x20706976) == nullptr);
     CHECK(d2game_items::CountItems(tPlayer.pUnit) == nItems - 1);
     std::vector<uint8_t> a = tPlayer.Drain();
-    std::vector<uint8_t> aGo = FindPacket(a, 0x61, 2);
+    std::vector<uint8_t> aGo = FindGoToAct(a);
     REQUIRE(aGo.size() == 2);
     CHECK(aGo[1] == 3);
     CHECK(pData->bCutscenePending == 1);
@@ -523,7 +534,7 @@ TEST_CASE("quests: framework Meshif completes the Horadric Staff and opens Act I
     CHECK(Has(pRecord, QUEST_AbleGoToAct3, QUESTSTATE_Completed));
     CHECK(!Has(pRecord, QUEST_TheHoradricStaff, QUESTSTATE_JustCompleted));
     a = tPlayer.Drain();
-    CHECK(FindPacket(a, 0x61, 2).empty());  // bCutscenePending already set
+    CHECK(FindGoToAct(a).empty());  // bCutscenePending already set
     CHECK(FindPacket(a, 0x28, 0x67).size() == 0x67);
 
     // Tyrael in an expansion game: Able to go to Act V, then 0x28, 0x5D {0x17, flags 2} and
@@ -583,7 +594,7 @@ TEST_CASE("quests: framework the Durance portal completes Khalim's Will, takes h
     }
     CHECK(d2game_items::CountItems(tPlayer.pUnit) == nItems - 3);
     std::vector<uint8_t> a = tPlayer.Drain();
-    std::vector<uint8_t> aGo = FindPacket(a, 0x61, 2);
+    std::vector<uint8_t> aGo = FindGoToAct(a);
     REQUIRE(aGo.size() == 2);
     CHECK(aGo[1] == 4);
     CHECK(FindPacket(a, 0x28, 0x67).size() == 0x67);
@@ -604,7 +615,7 @@ TEST_CASE("quests: framework the Durance portal completes Khalim's Will, takes h
     CHECK(Has(pRecord, QUEST_AbleGoToAct4, QUESTSTATE_Completed));
     CHECK(!Has(pRecord, QUEST_KhalimsWill, QUESTSTATE_JustCompleted));
     a = tPlayer.Drain();
-    CHECK(FindPacket(a, 0x61, 2).empty());
+    CHECK(FindGoToAct(a).empty());
 
     // Any other level goes to A3Q7::HandleKhalimsWillCompletion: The Guardian's Mephisto modes to 2.
     D2QuestDataA3Q6Strc * pA3Q6 = Quest(pGame, QUESTINT_TheGuardian)->pQuestSpecificData.pA3Q6;
