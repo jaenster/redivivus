@@ -276,7 +276,7 @@ TEST_CASE("d2game player: an old save's corpse record makes an empty corpse") {
         CHECK(UnitGetClass(pCorpse) == 0);
         CHECK((pCorpse->eUnitFlags & UNITFLAG_CANBEATTACKED) == 0);
         CHECK(D2Common::INVENTORY::Inventory::ItemItemsInItem(pCorpse->pInventory) == 0);
-        const std::vector<uint8_t> a8e = FindPacket(tLoaded.Drain(), 0x8e, 10);
+        const std::vector<uint8_t> a8e = FindCorpseAssign(tLoaded.Drain(), UnitGetId(tLoaded.pUnit));
         REQUIRE(a8e.size() == 10);
         CHECK(ReadU32(&a8e[2]) == UnitGetId(tLoaded.pUnit));
         CHECK(ReadU32(&a8e[6]) == UnitGetId(pCorpse));
@@ -308,7 +308,7 @@ TEST_CASE("d2game player: an old save's corpse record makes an empty corpse") {
         CHECK(UnitGetClass(pCorpse) == 0);
         CHECK((pCorpse->eUnitFlags & UNITFLAG_CANBEATTACKED) == 0);
         CHECK(D2Common::INVENTORY::Inventory::ItemItemsInItem(pCorpse->pInventory) == 0);
-        const std::vector<uint8_t> a8e = FindPacket(tLoaded.Drain(), 0x8e, 10);
+        const std::vector<uint8_t> a8e = FindCorpseAssign(tLoaded.Drain(), UnitGetId(tLoaded.pUnit));
         REQUIRE(a8e.size() == 10);
         CHECK(ReadU32(&a8e[2]) == UnitGetId(tLoaded.pUnit));
         CHECK(ReadU32(&a8e[6]) == UnitGetId(pCorpse));

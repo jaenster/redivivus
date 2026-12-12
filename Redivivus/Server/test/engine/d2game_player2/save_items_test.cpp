@@ -230,7 +230,7 @@ TEST_CASE("d2game player: a saved corpse loads with every item of its list") {
         CHECK(CountMode(pCorpse, 2, false) > 0);
         // The 0x8e corpse-assign packet went out: [8e][assign 1][player guid][corpse guid].
         const std::vector<uint8_t> aStream = tLoaded.Drain();
-        const std::vector<uint8_t> a8e = FindPacket(aStream, 0x8e, 10);
+        const std::vector<uint8_t> a8e = FindCorpseAssign(aStream, UnitGetId(tLoaded.pUnit));
         REQUIRE(a8e.size() == 10);
         CHECK(a8e[1] == 1);
         CHECK(ReadU32(&a8e[2]) == UnitGetId(tLoaded.pUnit));

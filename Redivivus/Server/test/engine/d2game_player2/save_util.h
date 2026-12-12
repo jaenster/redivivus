@@ -109,4 +109,16 @@ inline int32_t FreeNew(::SGAMEDATA * pGame, int32_t nType, const std::vector<uin
     return (int32_t)aNew.size();
 }
 
+// The 0x8e corpse-assign packet [8e][assign][player guid][corpse guid] naming nPlayerGuid, or
+// nothing. A bare scan for the opcode byte can stop inside an earlier packet whose GUID or
+// coordinate holds 0x8e, so the player GUID anchors the match.
+inline std::vector<uint8_t> FindCorpseAssign(const std::vector<uint8_t> & aStream, uint32_t nPlayerGuid) {
+    for (size_t i = 0; i + 10 <= aStream.size(); i++) {
+        if (aStream[i] == 0x8e && D2GamePlayersTest::ReadU32(&aStream[i + 2]) == nPlayerGuid) {
+            return std::vector<uint8_t>(aStream.begin() + (ptrdiff_t)i, aStream.begin() + (ptrdiff_t)(i + 10));
+        }
+    }
+    return std::vector<uint8_t>();
+}
+
 }  // namespace D2GamePlayer2Save
