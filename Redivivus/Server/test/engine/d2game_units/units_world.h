@@ -157,6 +157,11 @@ struct UnitScope {
             }
             for (const auto & k : tNew) {
                 D2UnitStrc * p = D2Game::UNIT::SUnit::FindUnitFromTable(GetWorld()->pGame, (eD2UnitType)k.first, k.second);
+                // A ground item leaves its collision in the room unless it goes as the despawn takes
+                // it: collision out first, then the unit (FreeServerUnit does not clear it).
+                if (p && k.first == UNIT_ITEM && D2Common::Units::UnitGetRoom(p)) {
+                    D2Common::Units::RemoveCollisionVector(p);
+                }
                 if (p) {
                     FreeUnit(p);
                 }

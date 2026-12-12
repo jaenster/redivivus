@@ -170,6 +170,8 @@ int32_t RemoveGroundItemsExcept(::SGAMEDATA * pGame, const std::vector<uint32_t>
         }
     }
     for (D2UnitStrc * pUnit : aRemove) {
+        // Out of the room as the despawn takes it: its collision first (FreeServerUnit leaves it).
+        D2Common::Units::RemoveCollisionVector(pUnit);
         D2Common::DUNGEON::Dungeon::AllocDrlgDelete(D2Common::Units::UnitGetRoom(pUnit), UNIT_ITEM, UnitGetId(pUnit));
         D2Game::UNIT::SUnit::FreeServerUnit(pGame, pUnit);
     }
