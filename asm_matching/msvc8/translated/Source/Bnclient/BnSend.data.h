@@ -20,7 +20,7 @@ extern void * gpBNetWriteUserData;
 extern uint32_t g_dwNewsTimestamp;
 
 namespace Bnclient { namespace BnSend {
-extern char s___AUItem_NewsTable___0072ff8c[24];
+extern char gszTypeNameNewsTableItem[24];
 }} // namespace Bnclient::BnSend
 extern uint32_t g_pfnNewsChannelCallback;
 extern pfnNewsEntryCallback g_pfnMotdCallback;

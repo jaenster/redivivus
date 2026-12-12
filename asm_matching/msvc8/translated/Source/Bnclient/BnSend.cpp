@@ -44,7 +44,7 @@ typedef void (__stdcall *pfnVoidNoArgCallback)();
 #endif
 
 namespace Bnclient { namespace BnSend {
-char s___AUItem_NewsTable___0072ff8c[24] = {
+char gszTypeNameNewsTableItem[24] = {
     '.',
     '?',
     'A',
@@ -69,7 +69,7 @@ char s___AUItem_NewsTable___0072ff8c[24] = {
     '\x00',
     '\x00',
     '\x00'
-}; D2_GLOBAL_GUARD(s___AUItem_NewsTable___0072ff8c, "Bnclient::BnSend::s___AUItem_NewsTable___0072ff8c");
+}; D2_GLOBAL_GUARD(gszTypeNameNewsTableItem, "Bnclient::BnSend::gszTypeNameNewsTableItem");
 }} // namespace Bnclient::BnSend
 uint32_t g_nBNetServerToken = 0; D2_GLOBAL_GUARD(g_nBNetServerToken, "g_nBNetServerToken");
 uint32_t g_nBNetClientToken = 0; D2_GLOBAL_GUARD(g_nBNetClientToken, "g_nBNetClientToken");
@@ -82,11 +82,11 @@ static void * g_pBNetCDKeyHashData = 0; D2_STATIC_GUARD(g_pBNetCDKeyHashData, "g
 static uint32_t g_nBNetConnectionState = 0; D2_STATIC_GUARD(g_nBNetConnectionState, "g_nBNetConnectionState");
 static D2NetDataStrc * g_pBNetSocketData = 0; D2_STATIC_GUARD(g_pBNetSocketData, "g_pBNetSocketData");
 // also labelled: lpAddend_00881bf4
-static LONG Destination_00881bf4 = 0; D2_STATIC_GUARD(Destination_00881bf4, "Destination_00881bf4");
+static LONG gnBnetReadInProgress = 0; D2_STATIC_GUARD(gnBnetReadInProgress, "gnBnetReadInProgress");
 static uint32_t gbBNetSocketConnected = 0; D2_STATIC_GUARD(gbBNetSocketConnected, "gbBNetSocketConnected");
-static LONG Target_00881bfc = 0; D2_STATIC_GUARD(Target_00881bfc, "Target_00881bfc");
+static LONG gbBnetDisconnectRequested = 0; D2_STATIC_GUARD(gbBnetDisconnectRequested, "gbBnetDisconnectRequested");
 // also labelled: lpAddend_00881c00
-static LONG Destination_00881c00 = 0; D2_STATIC_GUARD(Destination_00881c00, "Destination_00881c00");
+static LONG gnBnetConnectInProgress = 0; D2_STATIC_GUARD(gnBnetConnectInProgress, "gnBnetConnectInProgress");
 static uint32_t g_nBNetThreadInitFlag = 0; D2_STATIC_GUARD(g_nBNetThreadInitFlag, "g_nBNetThreadInitFlag");
 uint32_t g_pfnNewsChannelCallback = 0; D2_GLOBAL_GUARD(g_pfnNewsChannelCallback, "g_pfnNewsChannelCallback");
 pfnNewsEntryCallback g_pfnMotdCallback = (pfnNewsEntryCallback)0; D2_GLOBAL_GUARD(g_pfnMotdCallback, "g_pfnMotdCallback");
@@ -1056,21 +1056,21 @@ DWORD __stdcall GetDnsResults(void * lpThreadParam) {
 // 1.14d mac: 000508f7
 void __fastcall GetDnsRecordSync(char * * ppszDnsOutput, char * nDnsThreadParam2) {
     // Static local variables (originally global data)
-    static D2DnsThreadParamStrc lpParameter_00881be8 = {0}; D2_STATIC_GUARD(lpParameter_00881be8, "Bnclient::BnSend::GetDnsRecordSync::lpParameter_00881be8");
+    static D2DnsThreadParamStrc tDnsThreadParam = {0}; D2_STATIC_GUARD(tDnsThreadParam, "Bnclient::BnSend::GetDnsRecordSync::tDnsThreadParam");
 
     /* DWORD dwMilliseconds for Sleep */ g_nBNetConnectionState = 1;
     Sleep(10);
     /* LPDWORD lpThreadId for CreateThread */ /* DWORD dwCreationFlags for CreateThread */ /* LPVOID lpParameter for CreateThread */ /* LPTHREAD_START_ROUTINE lpStartAddress for CreateThread */ /* SIZE_T dwStackSize for CreateThread */ *(uint8_t*)ppszDnsOutput = 0;
     DWORD dwThreadId = 0;
-    lpParameter_00881be8.pszOut = (char*)ppszDnsOutput;
-    lpParameter_00881be8.pszHost = nDnsThreadParam2;
+    tDnsThreadParam.pszOut = (char*)ppszDnsOutput;
+    tDnsThreadParam.pszHost = nDnsThreadParam2;
 #if !defined(_WIN32) && D2_MAC_CARBON
     // The Mac layer's CreateThread names the thread (1.14d mac 00050973).
-    HANDLE hThread = CreateThread((LPSECURITY_ATTRIBUTES)0x0, 0, (LPTHREAD_START_ROUTINE)GetDnsResults, &lpParameter_00881be8, 0, &dwThreadId, "sGetServersList");
+    HANDLE hThread = CreateThread((LPSECURITY_ATTRIBUTES)0x0, 0, (LPTHREAD_START_ROUTINE)GetDnsResults, &tDnsThreadParam, 0, &dwThreadId, "sGetServersList");
 #else
-    HANDLE hThread = CreateThread((LPSECURITY_ATTRIBUTES)0x0, 0, (LPTHREAD_START_ROUTINE)GetDnsResults, &lpParameter_00881be8, 0, &dwThreadId);
+    HANDLE hThread = CreateThread((LPSECURITY_ATTRIBUTES)0x0, 0, (LPTHREAD_START_ROUTINE)GetDnsResults, &tDnsThreadParam, 0, &dwThreadId);
 #endif
-    int nCancelFlag = InterlockedCompareExchange(&Target_00881bfc, 0, 0);
+    int nCancelFlag = InterlockedCompareExchange(&gbBnetDisconnectRequested, 0, 0);
     /* DWORD dwMilliseconds for WaitForSingleObject */ /* HANDLE hHandle for WaitForSingleObject */ while (true) {
       DWORD dwWaitResult;
       if (nCancelFlag) {
@@ -1083,7 +1083,7 @@ void __fastcall GetDnsRecordSync(char * * ppszDnsOutput, char * nDnsThreadParam2
       }
 
       /* DWORD dwMilliseconds for Sleep */ Sleep(10);
-      /* LONG Comperand for InterlockedCompareExchange */ /* LONG Exchange for InterlockedCompareExchange */ /* LONG * Destination for InterlockedCompareExchange */ nCancelFlag = InterlockedCompareExchange(&Target_00881bfc, 0, 0);
+      /* LONG Comperand for InterlockedCompareExchange */ /* LONG Exchange for InterlockedCompareExchange */ /* LONG * Destination for InterlockedCompareExchange */ nCancelFlag = InterlockedCompareExchange(&gbBnetDisconnectRequested, 0, 0);
     }
 }
 
@@ -1291,21 +1291,21 @@ BOOL __stdcall Disconnect() {
     Cache::FreeAll();
     ClearAll();
     _net_sid::FreeSRP();
-    /* LONG Value for InterlockedExchange */ /* LONG * Target for InterlockedExchange */ InterlockedExchange(&Target_00881bfc, 1);
-    int nAtomicVal = InterlockedCompareExchange(&Destination_00881bf4, 0, 0);
+    /* LONG Value for InterlockedExchange */ /* LONG * Target for InterlockedExchange */ InterlockedExchange(&gbBnetDisconnectRequested, 1);
+    int nAtomicVal = InterlockedCompareExchange(&gnBnetReadInProgress, 0, 0);
     while (nAtomicVal) {
       /* DWORD dwMilliseconds for Sleep */ Sleep(10);
-      /* LONG Comperand for InterlockedCompareExchange */ /* LONG Exchange for InterlockedCompareExchange */ /* LONG * Destination for InterlockedCompareExchange */ nAtomicVal = InterlockedCompareExchange(&Destination_00881bf4, 0, 0);
+      /* LONG Comperand for InterlockedCompareExchange */ /* LONG Exchange for InterlockedCompareExchange */ /* LONG * Destination for InterlockedCompareExchange */ nAtomicVal = InterlockedCompareExchange(&gnBnetReadInProgress, 0, 0);
     }
 
     D2NetDataStrc* pNetData = (D2NetDataStrc*)InterlockedCompareExchangePointer((PVOID*)&g_pBNetSocketData, 0, 0); // steer-ok: winbase.h InterlockedCompareExchangePointer
     if (pNetData) {
       D2NetDataStrc* pOldNetData;
       _net_sid::SetReadyFlag();
-      /* LONG Comperand for InterlockedCompareExchange */ /* LONG Exchange for InterlockedCompareExchange */ /* LONG * Destination for InterlockedCompareExchange */ nAtomicVal = InterlockedCompareExchange(&Destination_00881c00, 0, 0);
+      /* LONG Comperand for InterlockedCompareExchange */ /* LONG Exchange for InterlockedCompareExchange */ /* LONG * Destination for InterlockedCompareExchange */ nAtomicVal = InterlockedCompareExchange(&gnBnetConnectInProgress, 0, 0);
       while (nAtomicVal) {
         /* DWORD dwMilliseconds for Sleep */ Sleep(10);
-        /* LONG Comperand for InterlockedCompareExchange */ /* LONG Exchange for InterlockedCompareExchange */ /* LONG * Destination for InterlockedCompareExchange */ nAtomicVal = InterlockedCompareExchange(&Destination_00881c00, 0, 0);
+        /* LONG Comperand for InterlockedCompareExchange */ /* LONG Exchange for InterlockedCompareExchange */ /* LONG * Destination for InterlockedCompareExchange */ nAtomicVal = InterlockedCompareExchange(&gnBnetConnectInProgress, 0, 0);
       }
 
       /* LONG Comperand for InterlockedCompareExchange */ /* LONG Exchange for InterlockedCompareExchange */ /* LONG * Destination for InterlockedCompareExchange */ pOldNetData = (D2NetDataStrc*)InterlockedCompareExchangePointer((PVOID*)&g_pBNetSocketData, 0, pNetData); // steer-ok: winbase.h InterlockedCompareExchangePointer
@@ -1321,7 +1321,7 @@ BOOL __stdcall Disconnect() {
       bHasActiveDownloads = BnDownload::HasActiveDownloads();
     }
 
-    LONG nReceiveThreadFlag = InterlockedCompareExchange(&Destination_00881c00, 0, 0);
+    LONG nReceiveThreadFlag = InterlockedCompareExchange(&gnBnetConnectInProgress, 0, 0);
     if (!nReceiveThreadFlag) {
       return 1;
     }
@@ -1334,7 +1334,7 @@ BOOL __stdcall Disconnect() {
         return 0;
       }
 
-      /* LONG Comperand for InterlockedCompareExchange */ /* LONG Exchange for InterlockedCompareExchange */ /* LONG * Destination for InterlockedCompareExchange */ nReceiveThreadFlag = InterlockedCompareExchange(&Destination_00881c00, 0, 0);
+      /* LONG Comperand for InterlockedCompareExchange */ /* LONG Exchange for InterlockedCompareExchange */ /* LONG * Destination for InterlockedCompareExchange */ nReceiveThreadFlag = InterlockedCompareExchange(&gnBnetConnectInProgress, 0, 0);
     } while (nReceiveThreadFlag);
 
     return 1;
@@ -1362,7 +1362,7 @@ int32_t __fastcall Send(uint8_t nPacketId, char * pBytes, uint32_t nSizeNoHeader
     D2NetDataStrc* pSafesock = (D2NetDataStrc*)InterlockedCompareExchangePointer((PVOID*)&g_pBNetSocketData, 0, 0); // steer-ok: winbase.h InterlockedCompareExchangePointer
     if (pSafesock) {
       LONG lInterlockedReadyFlag;
-      /* LONG Comperand for InterlockedCompareExchange */ /* LONG Exchange for InterlockedCompareExchange */ /* LONG * Destination for InterlockedCompareExchange */ lInterlockedReadyFlag = InterlockedCompareExchange(&Target_00881bfc, 0, 0);
+      /* LONG Comperand for InterlockedCompareExchange */ /* LONG Exchange for InterlockedCompareExchange */ /* LONG * Destination for InterlockedCompareExchange */ lInterlockedReadyFlag = InterlockedCompareExchange(&gbBnetDisconnectRequested, 0, 0);
       if (!lInterlockedReadyFlag) {
         if (!pBytes) {
           nSizeNoHeader = 0;
@@ -1442,16 +1442,16 @@ DWORD __stdcall BnetReadFunc(uint32_t dwThreadParam) {
     int32_t nBytesRead;
     DWORD dwCurrentTick;
     char chRecvBuf[8196];
-    LONG lInterlockedResult = InterlockedIncrement(&Destination_00881bf4);
+    LONG lInterlockedResult = InterlockedIncrement(&gnBnetReadInProgress);
     if (lInterlockedResult > 1) {
-      /* LONG * lpAddend for InterlockedDecrement */ InterlockedDecrement(&Destination_00881bf4);
+      /* LONG * lpAddend for InterlockedDecrement */ InterlockedDecrement(&gnBnetReadInProgress);
       return 1;
     }
 
-    int nPollResult = InterlockedCompareExchange(&Target_00881bfc, 0, 0);
+    int nPollResult = InterlockedCompareExchange(&gbBnetDisconnectRequested, 0, 0);
     while (!nPollResult && !gbBNetSocketConnected) {
       /* DWORD dwMilliseconds for Sleep */ Sleep(10);
-      /* LONG Comperand for InterlockedCompareExchange */ /* LONG Exchange for InterlockedCompareExchange */ /* LONG * Destination for InterlockedCompareExchange */ nPollResult = InterlockedCompareExchange(&Target_00881bfc, 0, 0);
+      /* LONG Comperand for InterlockedCompareExchange */ /* LONG Exchange for InterlockedCompareExchange */ /* LONG * Destination for InterlockedCompareExchange */ nPollResult = InterlockedCompareExchange(&gbBnetDisconnectRequested, 0, 0);
     }
 
     DWORD dwLastKeepaliveTick = GetTickCount();
@@ -1465,7 +1465,7 @@ DWORD __stdcall BnetReadFunc(uint32_t dwThreadParam) {
         break;
       }
 
-      lInterlockedResult = InterlockedCompareExchange(&Target_00881bfc, 0, 0);
+      lInterlockedResult = InterlockedCompareExchange(&gbBnetDisconnectRequested, 0, 0);
       if (lInterlockedResult) {
         break;
       }
@@ -1479,7 +1479,7 @@ DWORD __stdcall BnetReadFunc(uint32_t dwThreadParam) {
         break;
       }
 
-      lInterlockedResult = InterlockedCompareExchange(&Target_00881bfc, 0, 0);
+      lInterlockedResult = InterlockedCompareExchange(&gbBnetDisconnectRequested, 0, 0);
       if (lInterlockedResult) {
         break;
       }
@@ -1503,7 +1503,7 @@ DWORD __stdcall BnetReadFunc(uint32_t dwThreadParam) {
       /* LONG Comperand for InterlockedCompareExchange */ /* LONG Exchange for InterlockedCompareExchange */ /* LONG * Destination for InterlockedCompareExchange */ pSafesock = (D2NetDataStrc*)InterlockedCompareExchangePointer((PVOID*)&g_pBNetSocketData, 0, 0); // steer-ok: winbase.h InterlockedCompareExchangePointer
     } while (true);
 
-    /* LONG * lpAddend for InterlockedDecrement */ InterlockedDecrement(&Destination_00881bf4);
+    /* LONG * lpAddend for InterlockedDecrement */ InterlockedDecrement(&gnBnetReadInProgress);
     return dwResult;
 }
 
@@ -1604,7 +1604,7 @@ BOOL __stdcall LogonSequence(char * szServerList) {
     if (!pWinner) {
       D2BnServerCandidateStrc* pNextCandidate = aCandidates;
       do {
-        if (InterlockedCompareExchange(&Target_00881bfc, 0, 0)) {
+        if (InterlockedCompareExchange(&gbBnetDisconnectRequested, 0, 0)) {
           break;
         }
 
@@ -1752,9 +1752,9 @@ int __stdcall BattleConnectFastest() {
     static char EntireDnsRecordOfServers[512] = {0}; D2_STATIC_GUARD(EntireDnsRecordOfServers, "Bnclient::BnSend::BattleConnectFastest::EntireDnsRecordOfServers");
 
     Debug::BnclientDebugTrace3("BattleConnectFastest()");
-    LONG lInterlockedResult = InterlockedIncrement(&Destination_00881c00);
+    LONG lInterlockedResult = InterlockedIncrement(&gnBnetConnectInProgress);
     if (lInterlockedResult > 1) {
-      /* LONG * lpAddend for InterlockedDecrement */ InterlockedDecrement(&Destination_00881c00);
+      /* LONG * lpAddend for InterlockedDecrement */ InterlockedDecrement(&gnBnetConnectInProgress);
       return 0;
     }
 
@@ -1769,7 +1769,7 @@ int __stdcall BattleConnectFastest() {
       GetDnsRecordSync((char**)EntireDnsRecordOfServers, RealmDNS);
     }
     if (EntireDnsRecordOfServers[0] == '\0') {
-      /* LONG * lpAddend for InterlockedDecrement */ InterlockedDecrement(&Destination_00881c00);
+      /* LONG * lpAddend for InterlockedDecrement */ InterlockedDecrement(&gnBnetConnectInProgress);
       SetStateFlag1(0xc);
       Debug::BnclientDebugTrace3("   failed to get server list");
       Bnet::LogIndent(2, -4);
@@ -1781,13 +1781,13 @@ int __stdcall BattleConnectFastest() {
     Bnet::LogIndent(2, -4);
     /* LONG Comperand for InterlockedCompareExchange */ /* LONG Exchange for InterlockedCompareExchange */ /* LONG * Destination for InterlockedCompareExchange */ D2NetDataStrc* pSocketResult = CompareExchangeSocketData(0, 0);
     if (!pSocketResult) {
-      /* LONG Comperand for InterlockedCompareExchange */ /* LONG Exchange for InterlockedCompareExchange */ /* LONG * Destination for InterlockedCompareExchange */ lInterlockedResult = InterlockedCompareExchange(&Target_00881bfc, 0, 0);
+      /* LONG Comperand for InterlockedCompareExchange */ /* LONG Exchange for InterlockedCompareExchange */ /* LONG * Destination for InterlockedCompareExchange */ lInterlockedResult = InterlockedCompareExchange(&gbBnetDisconnectRequested, 0, 0);
       if (!lInterlockedResult) {
         SetStateFlag1(0xc);
       }
     }
 
-    /* LONG * lpAddend for InterlockedDecrement */ InterlockedDecrement(&Destination_00881c00);
+    /* LONG * lpAddend for InterlockedDecrement */ InterlockedDecrement(&gnBnetConnectInProgress);
     return 1;
 }
 
@@ -1803,7 +1803,7 @@ HANDLE __fastcall ConnectingToBattleNet() {
       BOOL bDisconnected;
       bDisconnected = Disconnect();
       if (bDisconnected) {
-        /* LONG Value for InterlockedExchange */ /* LONG * Target for InterlockedExchange */ InterlockedExchange(&Target_00881bfc, 0);
+        /* LONG Value for InterlockedExchange */ /* LONG * Target for InterlockedExchange */ InterlockedExchange(&gbBnetDisconnectRequested, 0);
         /* DWORD dwMilliseconds for Sleep */ g_nBNetConnectionState = 0;
         Sleep(10);
         Cache::Open();
@@ -1829,7 +1829,7 @@ int __fastcall SendNewsInfo(pfnNewsEntryCallback pfnMotdCallback, pfnVoidNoArgCa
     g_pfnMotdCallback = pfnMotdCallback;
     g_pfnNewsCallback = pfnNewsCallback;
     if (g_nNewsMaxCacheSize.pEntries) {
-      Storm::Source::SMem::SMemFree(g_nNewsMaxCacheSize.pEntries, s___AUItem_NewsTable___0072ff8c, -2, 0);
+      Storm::Source::SMem::SMemFree(g_nNewsMaxCacheSize.pEntries, gszTypeNameNewsTableItem, -2, 0);
     }
 
     g_nNewsMaxCacheSize.nCapacity = 0;
@@ -2413,10 +2413,10 @@ void __fastcall HashCDKeyByType(D2CDKeyHashStrc * pOutHash, uint32_t nToken, int
 
 // 1.14d mac: 00052410
 int __fastcall SendRawBytes(void * pBytes, uint32_t nSize) {
-    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&BnDownload::lpCriticalSection_00881f64);
+    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&BnDownload::gBnDownloadCritSect);
     Storm::Source::SMem::SMemCopy(BnDownload::gbBnetFtpFileTransferActive, pBytes, nSize);
     /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ BnDownload::gnNetworkSendState = 0;
-    LeaveCriticalSection(&BnDownload::lpCriticalSection_00881f64);
+    LeaveCriticalSection(&BnDownload::gBnDownloadCritSect);
     return 1;
 }
 
@@ -2445,7 +2445,7 @@ void StaticFiniGpBNetNewsCache() {
       return;
     }
 
-    Storm::Source::SMem::SMemFree(g_nNewsMaxCacheSize.pEntries, s___AUItem_NewsTable___0072ff8c, -2, 0);
+    Storm::Source::SMem::SMemFree(g_nNewsMaxCacheSize.pEntries, gszTypeNameNewsTableItem, -2, 0);
 }
 
 static void * keep_0051dc70 = (0 ? (GetTime32(*(__time32_t * *)0), (void *)0) : (void *)0);

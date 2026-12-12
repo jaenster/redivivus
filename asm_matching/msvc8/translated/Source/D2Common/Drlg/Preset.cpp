@@ -569,17 +569,17 @@ D2DrlgFileCacheNodeStrc * DRLGPRESET_GetFileCacheHead() {
     return gpDrlgFileCache;
 }
 #endif
-_RTL_CRITICAL_SECTION lpCriticalSection_0096d610 = {0}; D2_GLOBAL_GUARD(lpCriticalSection_0096d610, "D2Common::Drlg::Preset::lpCriticalSection_0096d610");
+_RTL_CRITICAL_SECTION gDrlgFileCritSect = {0}; D2_GLOBAL_GUARD(gDrlgFileCritSect, "D2Common::Drlg::Preset::gDrlgFileCritSect");
 }}} // namespace D2Common::Drlg::Preset
 
 namespace D2Common { namespace Drlg { namespace Preset {
 
 void PresetEnterCriticalSection() {
-    EnterCriticalSection(&lpCriticalSection_0096d610);
+    EnterCriticalSection(&gDrlgFileCritSect);
 }
 
 void PresetLeaveCriticalSection() {
-    LeaveCriticalSection(&lpCriticalSection_0096d610);
+    LeaveCriticalSection(&gDrlgFileCritSect);
 }
 
 static inline void PadItemCode(char * pCode, const char * szText) {
@@ -880,14 +880,14 @@ void __fastcall ParsePresetsOfDrlgFile(D2DrlgFileStrc * pFile, D2PoolManagerStrc
 // @sourcefile .\DRLG\Preset.cpp
 // 1.14d mac: 0015e910
 void __fastcall AllocDrlgFile(D2DrlgFileStrc * * ppDrlgFile, D2PoolManagerStrc * pMemory, char * szFile) {
-    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_0096d610);
+    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gDrlgFileCritSect);
     D2DrlgFileCacheNodeStrc* pCacheNode = gpDrlgFileCache;
     if (gpDrlgFileCache) {
       do {
       if (!strcmp(pCacheNode->szName, szFile)) {
         /* LONG * lpAddend for InterlockedIncrement */ InterlockedIncrement((LONG*)&pCacheNode->nRefCount);
         *ppDrlgFile = pCacheNode->pDrlgFile;
-        /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_0096d610);
+        /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gDrlgFileCritSect);
         return;
       }
 
@@ -906,7 +906,7 @@ void __fastcall AllocDrlgFile(D2DrlgFileStrc * * ppDrlgFile, D2PoolManagerStrc *
     D2DrlgFileStrc* pDrlgFile = *ppDrlgFile;
     gpDrlgFileCache = pCacheNode;
     ParsePresetsOfDrlgFile(pDrlgFile, pMemory, szFile);
-    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_0096d610);
+    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gDrlgFileCritSect);
 }
 
 // Finds the file cache's node of a loaded preset file, and the node before it (nullptr when it is the first).
@@ -2137,7 +2137,7 @@ void __fastcall ReleaseDrlgFile(D2DrlgFileStrc * * ppDrlgFile) {
       return;
     }
 
-    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_0096d610);
+    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gDrlgFileCritSect);
     D2DrlgFileCacheNodeStrc* pPrev;
     D2DrlgFileCacheNodeStrc* pCacheEntry;
     FindCachedFile(ppDrlgFile, &pPrev, &pCacheEntry);
@@ -2149,14 +2149,14 @@ void __fastcall ReleaseDrlgFile(D2DrlgFileStrc * * ppDrlgFile) {
         gpDrlgFileCache = pCacheEntry->pNext;
       }
 
-      /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_0096d610);
+      /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gDrlgFileCritSect);
       FreeDrlgFile(*ppDrlgFile);
       D2_FREE_POOL_AT(nullptr, pCacheEntry, ".\\DRLG\\Preset.cpp", 0x538);
       *ppDrlgFile = 0;
       return;
     }
 
-    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_0096d610);
+    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gDrlgFileCritSect);
 }
 
 // Walks the entire D2DrlgMapStrc linked list (pDrlgMap->pNext) and frees every allocation: grid (FreeGrid), vertices (FreeVertices), DS1 file ref (ReleaseDrlgFile), all preset units (including their path coordinate arrays), and the POPS placement arrays (pPopsIndex/SubIndex/Orientation/PosLocation). Finally frees each map node itself.
@@ -2222,12 +2222,12 @@ int32_t __stdcall FindPresetTypeIndex(int32_t nLevelType, uint32_t nOrientationF
 }
 
 void StaticInitDrlgFileCriticalSection() {
-    InitializeCriticalSection(&lpCriticalSection_0096d610);
+    InitializeCriticalSection(&gDrlgFileCritSect);
     atexit(StaticFiniDrlgFileCriticalSection);
 }
 
 void StaticFiniDrlgFileCriticalSection() {
-    DeleteCriticalSection(&lpCriticalSection_0096d610);
+    DeleteCriticalSection(&gDrlgFileCritSect);
 }
 
 static void * keep_00665900 = (0 ? (MapTileTypes(*(int * *)0, *(int *)0), (void *)0) : (void *)0);

@@ -333,7 +333,7 @@ static pfnComCallback gaComCallbackDispatch[24] = {
 }; D2_STATIC_GUARD(gaComCallbackDispatch, "gaComCallbackDispatch");
 // also labelled: gszChannelUserCountFormat
 char gszCurrentChannelName[256] = {0}; D2_GLOBAL_GUARD(gszCurrentChannelName, "gszCurrentChannelName");
-static char lpFileName_00798e30[260] = {0}; D2_STATIC_GUARD(lpFileName_00798e30, "lpFileName_00798e30");
+static char gszBannerAdFileName[260] = {0}; D2_STATIC_GUARD(gszBannerAdFileName, "gszBannerAdFileName");
 static D2ChannelUserStrc * gpChannelUserListHead = 0; D2_STATIC_GUARD(gpChannelUserListHead, "gpChannelUserListHead");
 static D2ChannelUserNameNodeStrc * gpChannelUserLinkedListHead = 0; D2_STATIC_GUARD(gpChannelUserLinkedListHead, "gpChannelUserLinkedListHead");
 static int gnChannelUserTotalCount = 0; D2_STATIC_GUARD(gnChannelUserTotalCount, "gnChannelUserTotalCount");
@@ -359,7 +359,7 @@ static int sHandleBannerAdFile(D2BnBannerAdMsgStrc * pBannerAdData) {
     UINT nTempFileResult = GetTempFileNameA(szTempPath, "BNetAd", 0, szTempFileName);
     if (nTempFileResult > 0) {
       HANDLE hFile;
-      /* LPCSTR lpFileName for DeleteFileA */ DeleteFileA(lpFileName_00798e30);
+      /* LPCSTR lpFileName for DeleteFileA */ DeleteFileA(gszBannerAdFileName);
       hFile = Fog::Source::SFile::CreateFileAThunk(szTempFileName, 0x40000000, 0, (LPSECURITY_ATTRIBUTES)0x0, 4, 0x8000000, (HANDLE)0x0);
       if (hFile != (HANDLE)-1) {
         Fog::Source::SFile::WriteFileThunk(hFile, pBannerAdData->pFileData, pBannerAdData->dwFileSize, &dwBytesWritten, (LPOVERLAPPED)0x0);
@@ -369,7 +369,7 @@ static int sHandleBannerAdFile(D2BnBannerAdMsgStrc * pBannerAdData) {
       pszExtension = strrchr(pBannerAdData->szFileName, '.') + 1;
       nExtChar = tolower(*pszExtension);
       D2Win::Src::D2WinSmack::LoadAndDecodeSmacker(gpLobbyForm0.pCtlLobbyLadderMode, szTempFileName, nExtChar);
-      strcpy(lpFileName_00798e30, szTempFileName);
+      strcpy(gszBannerAdFileName, szTempFileName);
     }
 
     ghBannerAdProcess = pBannerAdData->dwBannerId;
@@ -379,12 +379,12 @@ static int sHandleBannerAdFile(D2BnBannerAdMsgStrc * pBannerAdData) {
 }
 
 int LoadBannerAdFile() {
-    if (lpFileName_00798e30[0] == '\0') {
+    if (gszBannerAdFileName[0] == '\0') {
       return 0;
     }
-    if (GetFileAttributesA(lpFileName_00798e30) != -1) {
-      char* pExtension = strrchr(lpFileName_00798e30, 0x2e) + 1;
-      D2Win::Src::D2WinSmack::LoadAndDecodeSmacker(gpLobbyForm0.pCtlLobbyLadderMode, lpFileName_00798e30, tolower((int)*pExtension));
+    if (GetFileAttributesA(gszBannerAdFileName) != -1) {
+      char* pExtension = strrchr(gszBannerAdFileName, 0x2e) + 1;
+      D2Win::Src::D2WinSmack::LoadAndDecodeSmacker(gpLobbyForm0.pCtlLobbyLadderMode, gszBannerAdFileName, tolower((int)*pExtension));
       return 1;
     }
 

@@ -136,5 +136,5 @@ extern FORMS_AnimFrameStrc gaMultiLogoAnimFrames[5];
 // lpCriticalSection parameter of InitializeCriticalSection
 // lpCriticalSection parameter of LeaveCriticalSection
 // lpCriticalSection parameter of EnterCriticalSection
-extern _RTL_CRITICAL_SECTION lpCriticalSection_0077ae28;
+extern _RTL_CRITICAL_SECTION gChatDlgCritSect;
 }} // namespace D2Multi::ChatDlg

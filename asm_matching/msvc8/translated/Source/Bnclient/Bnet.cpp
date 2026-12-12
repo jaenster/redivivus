@@ -9,14 +9,14 @@
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
 
-static _RTL_CRITICAL_SECTION lpCriticalSection_00881860 = {0}; D2_STATIC_GUARD(lpCriticalSection_00881860, "lpCriticalSection_00881860");
+static _RTL_CRITICAL_SECTION gBnetLogCritSect = {0}; D2_STATIC_GUARD(gBnetLogCritSect, "gBnetLogCritSect");
 
 namespace Bnclient { namespace Bnet {
 
 // 1.14d mac: 0005ab96
 int LogIndent(int32_t nIndentAction, int32_t nDelta) {
     int nResult = 0;
-    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_00881860);
+    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gBnetLogCritSect);
     if (nIndentAction == 1) {
       if (!(gbBnetLogInitialized & 1)) {
         gbBnetLogInitialized |= 1;
@@ -37,7 +37,7 @@ int LogIndent(int32_t nIndentAction, int32_t nDelta) {
       Storm::Source::SLog::SLogSetIndent(*(uint32_t*)GetBnetLogFilestream(), nDelta);
     }
 
-    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_00881860);
+    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gBnetLogCritSect);
     return nResult;
 }
 
@@ -46,7 +46,7 @@ void WriteLine(char * Format, ...) {
     va_list __va;
     va_start(__va, Format);
     char szBuf[512];
-    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_00881860);
+    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gBnetLogCritSect);
     vsnprintf(szBuf, 0x200, Format, __va);
     szBuf[0x1ff] = '\0';
     if (!(gbBnetLogInitialized & 1)) {
@@ -56,16 +56,16 @@ void WriteLine(char * Format, ...) {
     }
 
     Storm::Source::SLog::SLogWrite(gnBnetLogFileHandle, szBuf);
-    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_00881860);
+    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gBnetLogCritSect);
 }
 
 void StaticInitBnetLogCriticalSection() {
-    InitializeCriticalSection(&lpCriticalSection_00881860);
+    InitializeCriticalSection(&gBnetLogCritSect);
     atexit(StaticFiniBnetLogCriticalSection);
 }
 
 void StaticFiniBnetLogCriticalSection() {
-    /* LPCRITICAL_SECTION lpCriticalSection for DeleteCriticalSection */ DeleteCriticalSection(&lpCriticalSection_00881860);
+    /* LPCRITICAL_SECTION lpCriticalSection for DeleteCriticalSection */ DeleteCriticalSection(&gBnetLogCritSect);
 }
 
 void StaticFiniGnBnetLogFileHandle() {

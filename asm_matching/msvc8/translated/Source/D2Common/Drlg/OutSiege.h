@@ -50,7 +50,7 @@ void __stdcall PlaceAct5OuterWalls(struct D2DrlgLevelStrc * pLevel);
 // Halts with an unrecoverable error if no match found.
 int32_t __fastcall GetSecondaryBorderPresetFromLvlSub(struct D2DrlgLevelStrc * pLevel, int32_t nBorderType, int32_t nPresetIndex);
 // Validates whether a secondary border preset can be placed at a grid cell.
-// Used as a callback (field9_0x24) in D2UnkOutdoorStrc for AddSecondaryBorder.
+// Used as a callback (pfnValidateBorderCell) in D2UnkOutdoorStrc for AddSecondaryBorder.
 // First resolves the LvlSub preset ID via GetSecondaryBorderPresetFromLvlSub,
 // then checks if the cell is preset-free via IsGridCellPresetFree.
 // Returns 1 if level type is -5 (special), or if preset matches and cell is free.

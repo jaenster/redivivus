@@ -1126,7 +1126,7 @@ namespace D2Client { namespace Sound {
 
 int nSoundVolumeLeftChannel = 0x64; D2_GLOBAL_GUARD(nSoundVolumeLeftChannel, "D2Client::Sound::nSoundVolumeLeftChannel");
 int nSoundVolumeRightChannel = 0x64; D2_GLOBAL_GUARD(nSoundVolumeRightChannel, "D2Client::Sound::nSoundVolumeRightChannel");
-int32_t int32_t_007c8c7c = 0; D2_GLOBAL_GUARD(int32_t_007c8c7c, "D2Client::Sound::int32_t_007c8c7c");
+int32_t gnAmbienceLevelId = 0; D2_GLOBAL_GUARD(gnAmbienceLevelId, "D2Client::Sound::gnAmbienceLevelId");
 uint32_t gnActiveSoundChannelCount = 0; D2_GLOBAL_GUARD(gnActiveSoundChannelCount, "D2Client::Sound::gnActiveSoundChannelCount");
 
 }} // namespace D2Client::Sound
@@ -1570,7 +1570,7 @@ namespace D2Client { namespace Lng {
 // Initialized data (arrays, structs, tables)
 // =============================================================================
 
-char lpLibFileName_007a0710[260] = {0}; D2_GLOBAL_GUARD(lpLibFileName_007a0710, "D2Client::Lng::lpLibFileName_007a0710");
+char gszLngFileName[260] = {0}; D2_GLOBAL_GUARD(gszLngFileName, "D2Client::Lng::gszLngFileName");
 
 // =============================================================================
 // Initialized scalars

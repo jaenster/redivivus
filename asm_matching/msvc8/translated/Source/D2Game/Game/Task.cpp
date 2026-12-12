@@ -40,7 +40,7 @@ static uint32_t gnTaskQueueSlotCounter = 0; D2_STATIC_GUARD(gnTaskQueueSlotCount
 static uint32_t gnTaskQueueTailIndex = 0; D2_STATIC_GUARD(gnTaskQueueTailIndex, "gnTaskQueueTailIndex");
 uint32_t gbPerformanceCounterAvailable = 0; D2_GLOBAL_GUARD(gbPerformanceCounterAvailable, "gbPerformanceCounterAvailable");
 CRITICAL_SECTION aTaskQueueCriticalSections[32] = {0}; D2_GLOBAL_GUARD(aTaskQueueCriticalSections, "aTaskQueueCriticalSections");
-static _RTL_CRITICAL_SECTION lpCriticalSection_0088caa8 = {0}; D2_STATIC_GUARD(lpCriticalSection_0088caa8, "lpCriticalSection_0088caa8");
+static _RTL_CRITICAL_SECTION gTaskQueueListCritSect = {0}; D2_STATIC_GUARD(gTaskQueueListCritSect, "gTaskQueueListCritSect");
 
 namespace D2Game { namespace GAME { namespace Task {
 
@@ -367,7 +367,7 @@ io_timeout:
 
     Server::Unlock(pGame);
     Server::QServerDestroyGameByToken(nToken);
-    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_0088caa8);
+    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gTaskQueueListCritSect);
     // codegen-chosen: the slot's count is read once, and both arms hand one link to a shared relink, as the original lays it out
     pDVar1 = gaTaskQueueHeadArray[nParam & 0x1f];
     if (pDVar1) {
@@ -407,7 +407,7 @@ io_timeout:
     }
 
     gnTaskQueueTailIndex--;
-    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_0088caa8);
+    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gTaskQueueListCritSect);
 }
 
 void __stdcall QueryPerformanceFrequencyBThunk() {
@@ -418,7 +418,7 @@ void __stdcall QueryPerformanceFrequencyBThunk() {
 // 1.14d mac: 001b4c2b
 void __stdcall FreeAllSlots() {
     D2LinkNodeStrc* pSlotLink;
-    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_0088caa8);
+    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gTaskQueueListCritSect);
     CRITICAL_SECTION* lpCriticalSection = aTaskQueueCriticalSections;
     uint32_t nSlotOffset = 0;
     do {
@@ -445,7 +445,7 @@ void __stdcall FreeAllSlots() {
 
     /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ gnTaskQueueSlotCounter = 0;
     gnTaskQueueTailIndex = 0;
-    LeaveCriticalSection(&lpCriticalSection_0088caa8);
+    LeaveCriticalSection(&gTaskQueueListCritSect);
 }
 
 void __fastcall Unknown1(D2UnitStrc * pItem) {
@@ -460,7 +460,7 @@ void __fastcall Unknown2(void * pUnused, uint32_t * pValue) {
 // @sourcefile .\GAME\Task.cpp
 uint32_t __stdcall AllocTaskQueue() {
     D2TaskQueueSlotStrc* pNewSlot;
-    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_0088caa8);
+    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gTaskQueueListCritSect);
     if (!gsTaskQueueListHead.pNext) {
       gsTaskQueueListHead.pNext = &gsTaskQueueListHead;
       gsTaskQueueListHead.pPrev = &gsTaskQueueListHead;
@@ -482,11 +482,11 @@ uint32_t __stdcall AllocTaskQueue() {
     }
 
     /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(aTaskQueueCriticalSections + nSlotIndex);
-    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_0088caa8);
+    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gTaskQueueListCritSect);
     return nSlotIndex;
 }
 
-// Enqueues a game task: stamps pTaskNode->dwTimestamp with GetTimestamp(), stores dwCallbackId and dwUserData, then, under lpCriticalSection_0088caa8, links pTaskNode->sLink at the tail of the last slot in the gsTaskQueueListHead ring, under that slot's critical section, bumps the slot's nTaskCount and gnTaskQueueTailIndex, and moves the slot link to the ring tail. Returns 1 when queued, 0 when the ring was uninitialised (it only self-links the head) or empty. Halts on NULL links (lines 0x77, 0x78, 0x6c).
+// Enqueues a game task: stamps pTaskNode->dwTimestamp with GetTimestamp(), stores dwCallbackId and dwUserData, then, under gTaskQueueListCritSect, links pTaskNode->sLink at the tail of the last slot in the gsTaskQueueListHead ring, under that slot's critical section, bumps the slot's nTaskCount and gnTaskQueueTailIndex, and moves the slot link to the ring tail. Returns 1 when queued, 0 when the ring was uninitialised (it only self-links the head) or empty. Halts on NULL links (lines 0x77, 0x78, 0x6c).
 // Provenance: asm 00564a00..00564b1b, EDI is the result (00564a49, 00564b15); RET 4.
 // 1.14d mac: 001b4d2b
 BOOL __fastcall EnqueueGameTask(D2TaskNodeStrc * pTaskNode, uint32_t dwCallbackId, uint32_t dwUserData) {
@@ -494,7 +494,7 @@ BOOL __fastcall EnqueueGameTask(D2TaskNodeStrc * pTaskNode, uint32_t dwCallbackI
     pTaskNode->dwTimestamp = GetTimestamp();
     pTaskNode->dwCallbackId = dwCallbackId;
     pTaskNode->dwUserData = dwUserData;
-    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_0088caa8);
+    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gTaskQueueListCritSect);
     if (!gsTaskQueueListHead.pNext) {
       gsTaskQueueListHead.pNext = &gsTaskQueueListHead;
       gsTaskQueueListHead.pPrev = &gsTaskQueueListHead;
@@ -537,7 +537,7 @@ BOOL __fastcall EnqueueGameTask(D2TaskNodeStrc * pTaskNode, uint32_t dwCallbackI
       bSuccess = 1;
     }
 
-    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_0088caa8);
+    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gTaskQueueListCritSect);
     return bSuccess;
 }
 
@@ -610,7 +610,7 @@ void __fastcall Unknown3(D2UnitStrc * pItem) {
 }
 
 void StaticInitGameTaskCriticalSection() {
-    InitializeCriticalSection(&lpCriticalSection_0088caa8);
+    InitializeCriticalSection(&gTaskQueueListCritSect);
     atexit(StaticFiniGameTaskCriticalSection);
 }
 
@@ -623,7 +623,7 @@ void StaticInitTaskQueueCriticalSections() {
 #endif
 
 void StaticFiniGameTaskCriticalSection() {
-    DeleteCriticalSection(&lpCriticalSection_0088caa8);
+    DeleteCriticalSection(&gTaskQueueListCritSect);
 }
 
 #if !D2_MAC_CARBON

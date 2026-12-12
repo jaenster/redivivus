@@ -647,7 +647,7 @@ BOOL __fastcall TownPortalScrollSpell(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
     BOOL bInTown;
     D2UnitStrc* pPrevPortalOwner;
     uint32_t nPortalGUID;
-    eD2UnitType nArg1;
+    eD2UnitType eUnitType;
     D2UnitStrc* pNewPortal;
     uint8_t byItemUnitType;
     int nItemGUID;
@@ -695,8 +695,8 @@ BOOL __fastcall TownPortalScrollSpell(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
         }
         if (pItem) {
           nItemGUID = UnitGetId(pItem);
-          nArg1 = UnitGetType(pItem);
-          GAME::SCmd::SendCmdByteInt(UNIT::SUnit::UnitGetClient(pUnit, ".\\SKILLS\\SkillItem.cpp", 0xda), 0x7c, nArg1, nItemGUID);
+          eUnitType = UnitGetType(pItem);
+          GAME::SCmd::SendCmdByteInt(UNIT::SUnit::UnitGetClient(pUnit, ".\\SKILLS\\SkillItem.cpp", 0xda), 0x7c, eUnitType, nItemGUID);
         }
 
         return bInTown;

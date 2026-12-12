@@ -601,7 +601,7 @@ int __fastcall GetPlayerQueuedSkill(D2UnitStrc * pUnit) {
     return 0;
 }
 
-int __fastcall Unknown1(D2UnitStrc * pUnit) {
+int __fastcall GetPlayerPendingInteract(D2UnitStrc * pUnit) {
     if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer) {
       return pUnit->pUnitData.pUnitDataPlayer->bHasPendingInteract;
     }

@@ -129,7 +129,7 @@ template<> __declspec(noinline) inline void TSList<CMDDEF, TSGetLink<CMDDEF>>::U
 template void TSList<CMDDEF, TSGetLink<CMDDEF>>::Destructor();
 
 template<> CMDDEF * TSList<CMDDEF, TSGetLink<CMDDEF>>::NewNode(uint32_t nLinkType, uint32_t nExtraBytes, uint32_t dwFlags) {
-    CMDDEF* pNewNodeNew = (CMDDEF*)Storm::Source::SMem::SMemAlloc(nExtraBytes + (uint32_t)sizeof(CMDDEF), s___AUCMDDEF___0074c47c, -2, dwFlags | 8);
+    CMDDEF* pNewNodeNew = (CMDDEF*)Storm::Source::SMem::SMemAlloc(nExtraBytes + (uint32_t)sizeof(CMDDEF), gszTypeNameCMDDEF, -2, dwFlags | 8);
     CMDDEF* pNewNode;
     if (pNewNodeNew) {
       pNewNodeNew->pPrev = 0;
@@ -164,7 +164,7 @@ template<> void TSList<CMDDEF, TSGetLink<CMDDEF>>::Clear() {
         pObject->pNext = nullptr;
       }
 
-      Storm::Source::SMem::SMemFree(pObject, s___AUCMDDEF___0074c47c, -2, 0);
+      Storm::Source::SMem::SMemFree(pObject, gszTypeNameCMDDEF, -2, 0);
     }
 }
 
@@ -182,6 +182,6 @@ template<> CMDDEF * TSList<CMDDEF, TSGetLink<CMDDEF>>::DeleteNode(CMDDEF * ptr) 
       ptr->pNext = 0;
     }
 
-    Storm::Source::SMem::SMemFree(ptr, s___AUCMDDEF___0074c47c, -2, 0);
+    Storm::Source::SMem::SMemFree(ptr, gszTypeNameCMDDEF, -2, 0);
     return pNextDef;
 }

@@ -1141,7 +1141,7 @@ char gbBnetFtpFileTransferActive[256] = {0}; D2_GLOBAL_GUARD(gbBnetFtpFileTransf
 
 char gszBNetChatInputBuffer[260] = {0}; D2_GLOBAL_GUARD(gszBNetChatInputBuffer, "Bnclient::BnDownload::gszBNetChatInputBuffer");
 
-_RTL_CRITICAL_SECTION lpCriticalSection_00881f64 = {0}; D2_GLOBAL_GUARD(lpCriticalSection_00881f64, "Bnclient::BnDownload::lpCriticalSection_00881f64");
+_RTL_CRITICAL_SECTION gBnDownloadCritSect = {0}; D2_GLOBAL_GUARD(gBnDownloadCritSect, "Bnclient::BnDownload::gBnDownloadCritSect");
 
 // =============================================================================
 // Initialized scalars
@@ -1157,7 +1157,7 @@ namespace Bnclient {
 // Initialized data (arrays, structs, tables)
 // =============================================================================
 
-_RTL_CRITICAL_SECTION lpCriticalSection_00882004 = {0}; D2_GLOBAL_GUARD(lpCriticalSection_00882004, "Bnclient::lpCriticalSection_00882004");
+_RTL_CRITICAL_SECTION gBnMessQueueCritSect = {0}; D2_GLOBAL_GUARD(gBnMessQueueCritSect, "Bnclient::gBnMessQueueCritSect");
 
 uint8_t g_IDEAKeySchedules[312] = {0}; D2_GLOBAL_GUARD(g_IDEAKeySchedules, "Bnclient::g_IDEAKeySchedules");
 

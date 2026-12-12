@@ -21,5 +21,5 @@ extern D2DrlgPresetTypeTablesStrc gPresetTypeTables;
 namespace D2Common { namespace Drlg { namespace Preset {
 // lpCriticalSection parameter of LeaveCriticalSection
 // lpCriticalSection parameter of EnterCriticalSection
-extern _RTL_CRITICAL_SECTION lpCriticalSection_0096d610;
+extern _RTL_CRITICAL_SECTION gDrlgFileCritSect;
 }}} // namespace D2Common::Drlg::Preset

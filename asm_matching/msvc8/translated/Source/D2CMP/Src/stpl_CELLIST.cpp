@@ -587,7 +587,7 @@ template<> __declspec(noinline) inline void TSGrowableArray<CELLIST>::Destructor
       return;
     }
 
-    Storm::Source::SMem::SMemFree(this->m_data, D2CMP::SRC::CelCmp::CELLIST::s___AUCELLIST___00741f2c, -2, 0);
+    Storm::Source::SMem::SMemFree(this->m_data, D2CMP::SRC::CelCmp::CELLIST::gszTypeNameCELLIST, -2, 0);
 }
 
 template<> __declspec(noinline) inline void TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, 16>::Clear() {
@@ -601,7 +601,7 @@ template<> __declspec(noinline) inline void TSExplicitList<TSHashObjectChunk<CEL
       }
 
       ((TSGrowableArray<::CELLIST>*)pObject)->Destructor();
-      Storm::Source::SMem::SMemFree(pObject, D2CMP::Draw::s___AV__TSHashObjectChunk_UCELLIST_00741fb4, -2, 0);
+      Storm::Source::SMem::SMemFree(pObject, D2CMP::Draw::gszTypeNameHashObjectChunkCELLIST, -2, 0);
     }
 }
 
@@ -641,7 +641,7 @@ template<> __declspec(noinline) inline void TSExplicitList<CELLIST, -572662307>:
         pLink->m_next = 0;
       }
 
-      Storm::Source::SMem::SMemFree(pObject, D2CMP::SRC::CelCmp::CELLIST::s___AUCELLIST___00741f2c, -2, 0);
+      Storm::Source::SMem::SMemFree(pObject, D2CMP::SRC::CelCmp::CELLIST::gszTypeNameCELLIST, -2, 0);
     }
 }
 
@@ -652,9 +652,9 @@ template<> __declspec(noinline) inline void TSGrowableArray<TSExplicitList<CELLI
     }
 
     this->m_alloc = nAlloc;
-    this->m_data = (TSExplicitList<::CELLIST, -572662307>*)Storm::Source::SMem::SMemReAlloc((uint32_t*)pOldData, nAlloc * sizeof(TSExplicitList<::CELLIST, -572662307>), D2CMP::s___AV__TSExplicitList_UCELLIST____00741f44, -2, 0x10);
+    this->m_data = (TSExplicitList<::CELLIST, -572662307>*)Storm::Source::SMem::SMemReAlloc((uint32_t*)pOldData, nAlloc * sizeof(TSExplicitList<::CELLIST, -572662307>), D2CMP::gszTypeNameExplicitListCELLIST, -2, 0x10);
     if (!this->m_data) {
-      this->m_data = (TSExplicitList<::CELLIST, -572662307>*)Storm::Source::SMem::SMemAlloc(nAlloc * sizeof(TSExplicitList<::CELLIST, -572662307>), D2CMP::s___AV__TSExplicitList_UCELLIST____00741f44, -2, 0);
+      this->m_data = (TSExplicitList<::CELLIST, -572662307>*)Storm::Source::SMem::SMemAlloc(nAlloc * sizeof(TSExplicitList<::CELLIST, -572662307>), D2CMP::gszTypeNameExplicitListCELLIST, -2, 0);
       if (pOldData) {
         uint32_t nCount = nAlloc >= this->m_count ? this->m_count : nAlloc;
         for (uint32_t i = 0; i < nCount; i++) {
@@ -662,7 +662,7 @@ template<> __declspec(noinline) inline void TSGrowableArray<TSExplicitList<CELLI
           pOldData[i].Destructor();
         }
 
-        Storm::Source::SMem::SMemFree(pOldData, D2CMP::s___AV__TSExplicitList_UCELLIST____00741f44, -2, 0);
+        Storm::Source::SMem::SMemFree(pOldData, D2CMP::gszTypeNameExplicitListCELLIST, -2, 0);
       }
     }
 }

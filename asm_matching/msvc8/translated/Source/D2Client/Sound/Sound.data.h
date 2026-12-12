@@ -17,4 +17,4 @@
 struct D2SoundChannelNodeStrc;
 
 extern int pAudioDeviceContext;
-extern int32_t int32_t_007c8c98;
+extern int32_t gnAmbientEventLastTick;

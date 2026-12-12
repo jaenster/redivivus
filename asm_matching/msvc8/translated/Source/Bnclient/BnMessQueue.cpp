@@ -37,12 +37,12 @@ void __stdcall Init() {
     /* LPCRITICAL_SECTION lpCriticalSection for InitializeCriticalSection */ nLobbyChatCurrentMessage = 0;
     nLobbyChatQueueMessages = 0;
     g_nBattleNetConnectionState = 0;
-    InitializeCriticalSection(&lpCriticalSection_00882004);
+    InitializeCriticalSection(&gBnMessQueueCritSect);
 }
 
-// Shuts down Battle.net message queue. Deletes critical section at lpCriticalSection_00882004.
+// Shuts down Battle.net message queue. Deletes critical section at gBnMessQueueCritSect.
 void __stdcall Shutdown() {
-    /* LPCRITICAL_SECTION lpCriticalSection for DeleteCriticalSection */ DeleteCriticalSection(&lpCriticalSection_00882004);
+    /* LPCRITICAL_SECTION lpCriticalSection for DeleteCriticalSection */ DeleteCriticalSection(&gBnMessQueueCritSect);
 }
 
 // 1.14d mac: 00055848
@@ -65,7 +65,7 @@ int __fastcall EnqueueBytes(int32_t nEventType, char * pBytes, uint32_t nSize) {
       exit(-1);
     }
 
-    EnterCriticalSection(&lpCriticalSection_00882004);
+    EnterCriticalSection(&gBnMessQueueCritSect);
     if (!nLobbyChatCurrentMessage) {
       nLobbyChatCurrentMessage = pNewMessage;
     } else {
@@ -73,7 +73,7 @@ int __fastcall EnqueueBytes(int32_t nEventType, char * pBytes, uint32_t nSize) {
     }
 
     nLobbyChatQueueMessages = pNewMessage;
-    LeaveCriticalSection(&lpCriticalSection_00882004);
+    LeaveCriticalSection(&gBnMessQueueCritSect);
     return 1;
 }
 
@@ -90,7 +90,7 @@ BOOL __fastcall EnqueueString(int32_t nEventType, char * szMessage) {
       exit(-1);
     }
 
-    EnterCriticalSection(&lpCriticalSection_00882004);
+    EnterCriticalSection(&gBnMessQueueCritSect);
     if (!nLobbyChatCurrentMessage) {
       nLobbyChatCurrentMessage = pNewMessage;
     } else {
@@ -98,7 +98,7 @@ BOOL __fastcall EnqueueString(int32_t nEventType, char * szMessage) {
     }
 
     nLobbyChatQueueMessages = pNewMessage;
-    LeaveCriticalSection(&lpCriticalSection_00882004);
+    LeaveCriticalSection(&gBnMessQueueCritSect);
     return 1;
 }
 
@@ -106,7 +106,7 @@ BOOL __fastcall EnqueueString(int32_t nEventType, char * szMessage) {
 // 1.14d mac: 00055a29
 uint32_t __fastcall DequeueMessage(int * pMessageTypeOut, void * pBufferOut) {
     uint32_t nMessageSize;
-    EnterCriticalSection(&lpCriticalSection_00882004);
+    EnterCriticalSection(&gBnMessQueueCritSect);
     ::BnMessQueue* pMessage = nLobbyChatCurrentMessage;
     if (pMessage) {
       memcpy(pBufferOut, pMessage->bBuffer, pMessage->nDataSize);
@@ -119,13 +119,13 @@ uint32_t __fastcall DequeueMessage(int * pMessageTypeOut, void * pBufferOut) {
       nMessageSize = 0;
     }
 
-    LeaveCriticalSection(&lpCriticalSection_00882004);
+    LeaveCriticalSection(&gBnMessQueueCritSect);
     return nMessageSize;
 }
 
 // 1.14d mac: 00055ac9
 int __stdcall ClearAll() {
-    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_00882004);
+    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gBnMessQueueCritSect);
     ::BnMessQueue* pBVar1 = nLobbyChatCurrentMessage;
     while (nLobbyChatCurrentMessage) {
       pBVar1 = pBVar1->pNext;
@@ -133,44 +133,44 @@ int __stdcall ClearAll() {
       nLobbyChatCurrentMessage = pBVar1;
     }
 
-    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_00882004);
+    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gBnMessQueueCritSect);
     return 1;
 }
 
 BOOL __fastcall SetStateIfZero(int32_t nState) {
-    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_00882004);
+    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gBnMessQueueCritSect);
     if (!g_nBattleNetConnectionState) {
       g_nBattleNetConnectionState = nState;
     }
 
-    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_00882004);
+    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gBnMessQueueCritSect);
     return 1;
 }
 
 // 1.14d mac: 00055b84
 int __fastcall SetStateWithString(int32_t nState, char * szMessage) {
-    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_00882004);
+    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gBnMessQueueCritSect);
     if (!g_nBattleNetConnectionState) {
       g_nBattleNetConnectionState = nState;
       Storm::Source::SSTR::SStrCopy(_net_sid::g_szBnetConnectionStateString, szMessage, 0x80);
     }
 
-    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_00882004);
+    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gBnMessQueueCritSect);
     return 1;
 }
 
 BOOL __fastcall SetStateFlag1(int32_t nState) {
-    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_00882004);
+    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gBnMessQueueCritSect);
     g_nBattleNetConnectionState = nState;
-    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_00882004);
+    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gBnMessQueueCritSect);
     return 1;
 }
 
 // 1.14d mac: 00055c1f
 int __fastcall SetStateFlag2(uintptr_t nData) {
-    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_00882004);
+    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gBnMessQueueCritSect);
     _net_sid::g_nBattleNetConnectionData = nData;
-    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_00882004);
+    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gBnMessQueueCritSect);
     return 1;
 }
 
@@ -185,7 +185,7 @@ int __fastcall GetStateAndClear(intptr_t * pOutState) {
       exit(-1);
     }
 
-    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_00882004);
+    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gBnMessQueueCritSect);
     *pOutState = g_nBattleNetConnectionState;
     pOutState[1] = (intptr_t)g_nBattleNetConnectionData;
     if (g_nBattleNetConnectionState == 0x1b) {
@@ -193,7 +193,7 @@ int __fastcall GetStateAndClear(intptr_t * pOutState) {
     }
 
     /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ g_nBattleNetConnectionState = 0;
-    LeaveCriticalSection(&lpCriticalSection_00882004);
+    LeaveCriticalSection(&gBnMessQueueCritSect);
     return 1;
 }
 

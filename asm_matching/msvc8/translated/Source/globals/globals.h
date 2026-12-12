@@ -387,7 +387,7 @@ typedef BOOL (__fastcall *fnSendSetEmail)(char * szEmail);
 typedef BOOL (__fastcall *fnWaitForChangePassword)(uint32_t * pOut);
 typedef BOOL (__fastcall *fnWaitForCreateAccount)(uint32_t * pOut);
 typedef BOOL (__fastcall *fpDrawGroundTile)(D2TileLibraryEntryStrc * a1, int a2, int a3, D2GfxLightExStrc * a4);
-typedef BOOL (__fastcall *fpLevelDataEntry)(D2DrlgLevelPlacementStrc * pLevelUnknown);
+typedef BOOL (__fastcall *fpLevelDataEntry)(D2DrlgLevelPlacementStrc * pLevelPlacement);
 typedef BOOL (__fastcall *fpLoadAllMediaMpqFiles)(::fpRequiredUserAction fpInsertPlayCd, ::fpRequiredUserAction fpInsertExpansionCd, int32_t nZero, D2IniConfigStrc * D2IniData);
 typedef BOOL (__fastcall *fpLoadVideoMpqFiles)(::fpRequiredUserAction fpRequiredUserAction, int32_t nZero, BOOL bExpansion);
 typedef BOOL (__fastcall *pfnComCallback)(uint32_t dwCbArg1, uint32_t dwCbArg2, char * szText1, char * szText2);
@@ -547,7 +547,7 @@ typedef void (__fastcall *fpDrawRoofTile)(uint8_t * a1, int a2, int a3, int * a4
 typedef void (__fastcall *fpDrawVisTile)(uint8_t * pbTileData, int32_t nScreenX, int32_t nScreenY);
 typedef void (__fastcall *fpDrawWallTile)(uint8_t * a1, int a2, int a3, int32_t * a4);
 typedef void (__fastcall *fpFillYBufferTable)(void * ppvBits, int nWidth, int nHeight, int a4);
-typedef void (__fastcall *fpMonsterUModHandler)(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t dwParam1, int32_t nParam2);
+typedef void (__fastcall *fpMonsterUModHandler)(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t nUModId, int32_t bUnique);
 typedef void (__fastcall *fpServerInitFunctions)(D2IniConfigStrc * pIni);
 typedef void (__fastcall *fpTimerFunctionEx)(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int nArg1, int nArg2);
 typedef void (__fastcall *fpUmodInit)(D2UnitStrc * pUnit, int32_t nIndex, BOOL bUnknown);
@@ -2043,9 +2043,9 @@ namespace D2Client { namespace UNIT { namespace CUnit {
 // Ghidra names for untyped data (the address is in the name)
 extern char s_207_82_87_133_0070f130[];
 extern char s_BLIZZARDKEY_006cef6c[];
-extern char s_DIABLO2SRV_007065dc[];
-extern char s_Direct3D_Enumeration_0074c058[];
-extern char s_Enumeration_Class_0074c044[];
+extern char gszServiceName[];
+extern char gszD3DEnumWindowTitle[];
+extern char gszD3DEnumWindowClass[];
 extern char s_Error_1__Diablo_II_is_unable_to_p_0072daa8[];
 extern char s_Error_1__Diablo_II_is_unable_to_p_0072daf0[];
 extern char s_PKWARE_Data_Compression_Library_f_0074be60[];

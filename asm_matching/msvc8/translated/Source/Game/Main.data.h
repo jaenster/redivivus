@@ -22,7 +22,7 @@ namespace Game { namespace Main {
 extern D2IniConfigValuesStrc D2IniConfigValues[58];
 // lpServiceStatus parameter of SetServiceStatus
 #if defined(_WIN32)
-extern _SERVICE_STATUS lpServiceStatus_007065fc;
+extern _SERVICE_STATUS gServiceStatus;
 #endif
 extern fnAppModeRun * CurrentApplication;
 extern eD2ApplicationMode geModState;

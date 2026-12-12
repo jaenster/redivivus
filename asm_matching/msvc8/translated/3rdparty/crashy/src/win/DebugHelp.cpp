@@ -41,7 +41,7 @@ static HANDLE hCrashDumpCompleteEvent = 0; D2_STATIC_GUARD(hCrashDumpCompleteEve
 
 static HANDLE hCrashDumpRequestEvent = 0; D2_STATIC_GUARD(hCrashDumpRequestEvent, "hCrashDumpRequestEvent");
 
-static _RTL_CRITICAL_SECTION lpCriticalSection_0098a6c4 = {0}; D2_STATIC_GUARD(lpCriticalSection_0098a6c4, "lpCriticalSection_0098a6c4");
+static _RTL_CRITICAL_SECTION gMiniDumpCritSect = {0}; D2_STATIC_GUARD(gMiniDumpCritSect, "gMiniDumpCritSect");
 
 static pfnSymLoadModule64 pSymLoadModule64 = (pfnSymLoadModule64)0; D2_STATIC_GUARD(pSymLoadModule64, "pSymLoadModule64");
 
@@ -53,7 +53,7 @@ pfnSymGetLineFromAddr64 pSymGetLineFromAddr64 = (pfnSymGetLineFromAddr64)0; D2_G
 
 static pfnSymFindFileInPath pSymFindFileInPath = (pfnSymFindFileInPath)0; D2_STATIC_GUARD(pSymFindFileInPath, "pSymFindFileInPath");
 
-_RTL_CRITICAL_SECTION lpCriticalSection_0098a6f0 = {0}; D2_GLOBAL_GUARD(lpCriticalSection_0098a6f0, "lpCriticalSection_0098a6f0");
+_RTL_CRITICAL_SECTION gDbgHelpCritSect = {0}; D2_GLOBAL_GUARD(gDbgHelpCritSect, "gDbgHelpCritSect");
 
 char szCustomSymbolSearchPath[32768] = {0}; D2_GLOBAL_GUARD(szCustomSymbolSearchPath, "szCustomSymbolSearchPath");
 
@@ -71,12 +71,12 @@ namespace Fog { namespace _3rdparty { namespace crashy {
 // generator's, so the image holds the plain overload with its frame and tail jump.
 
 LPCRITICAL_SECTION __stdcall SYSTEM_EnterCriticalSection(LPCRITICAL_SECTION lpCriticalSection) {
-    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_0098a6f0);
+    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gDbgHelpCritSect);
     return lpCriticalSection;
 }
 
 void __stdcall LeaveCriticalSection_System() {
-    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_0098a6f0);
+    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gDbgHelpCritSect);
 }
 
 }}} // namespace Fog::_3rdparty::crashy
@@ -295,8 +295,8 @@ namespace Fog { namespace _3rdparty { namespace crashy { namespace NDebugHelp {
 // destructor (00402280 and its siblings: state 0 once EnterCriticalSection returns).
 class CDbgHelpLock {
   public:
-    CDbgHelpLock() { EnterCriticalSection(&lpCriticalSection_0098a6f0); }
-    ~CDbgHelpLock() { LeaveCriticalSection(&lpCriticalSection_0098a6f0); }
+    CDbgHelpLock() { EnterCriticalSection(&gDbgHelpCritSect); }
+    ~CDbgHelpLock() { LeaveCriticalSection(&gDbgHelpCritSect); }
 };
 
 }}}} // namespace Fog::_3rdparty::crashy::NDebugHelp
@@ -514,12 +514,12 @@ bool __fastcall WriteMiniDump(LPCSTR szDumpPath, char * szComment, _EXCEPTION_PO
       return false;
     }
 
-    EnterCriticalSection(&lpCriticalSection_0098a6f0);
+    EnterCriticalSection(&gDbgHelpCritSect);
     if (!Debug::hDbgHelpDll && !LoadLibrary()) {
-      LeaveCriticalSection(&lpCriticalSection_0098a6f0);
+      LeaveCriticalSection(&gDbgHelpCritSect);
       return false;
     }
-    LeaveCriticalSection(&lpCriticalSection_0098a6f0);
+    LeaveCriticalSection(&gDbgHelpCritSect);
 
     if (MultiByteToWideChar(CP_UTF8, 0, szDumpPath, -1, wszDumpPath, MAX_PATH) <= 0) {
       return false;
@@ -530,7 +530,7 @@ bool __fastcall WriteMiniDump(LPCSTR szDumpPath, char * szComment, _EXCEPTION_PO
       return false;
     }
 
-    EnterCriticalSection(&lpCriticalSection_0098a6c4);
+    EnterCriticalSection(&gMiniDumpCritSect);
     D2CrashDumpRequestStrc sDumpRequest;
     sDumpRequest.hFile = hFile;
     sDumpRequest.dwThreadId = dwThreadId ? dwThreadId : ::GetCurrentThreadId();
@@ -541,14 +541,14 @@ bool __fastcall WriteMiniDump(LPCSTR szDumpPath, char * szComment, _EXCEPTION_PO
     SetEvent(hCrashDumpRequestEvent);
     WaitForSingleObject(hCrashDumpCompleteEvent, INFINITE);
     pCrashDumpInfo = 0;
-    LeaveCriticalSection(&lpCriticalSection_0098a6c4);
+    LeaveCriticalSection(&gMiniDumpCritSect);
     CloseHandle(hFile);
     return sDumpRequest.bSuccess;
 }
 
 void __stdcall Initialize() {
-    /* LPCRITICAL_SECTION lpCriticalSection for InitializeCriticalSection */ InitializeCriticalSection(&lpCriticalSection_0098a6f0);
-    /* LPCRITICAL_SECTION lpCriticalSection for InitializeCriticalSection */ InitializeCriticalSection(&lpCriticalSection_0098a6c4);
+    /* LPCRITICAL_SECTION lpCriticalSection for InitializeCriticalSection */ InitializeCriticalSection(&gDbgHelpCritSect);
+    /* LPCRITICAL_SECTION lpCriticalSection for InitializeCriticalSection */ InitializeCriticalSection(&gMiniDumpCritSect);
     /* LPCWSTR lpName for CreateEventW */ /* BOOL bInitialState for CreateEventW */ /* BOOL bManualReset for CreateEventW */ /* LPSECURITY_ATTRIBUTES lpEventAttributes for CreateEventW */ hCrashDumpRequestEvent = CreateEventW((LPSECURITY_ATTRIBUTES)0x0, 0, 0, (LPCWSTR)0x0);
     /* LPCWSTR lpName for CreateEventW */ /* BOOL bInitialState for CreateEventW */ /* BOOL bManualReset for CreateEventW */ /* LPSECURITY_ATTRIBUTES lpEventAttributes for CreateEventW */ hCrashDumpCompleteEvent = CreateEventW((LPSECURITY_ATTRIBUTES)0x0, 0, 0, (LPCWSTR)0x0);
     /* LPDWORD lpThreadId for CreateThread */ /* DWORD dwCreationFlags for CreateThread */ /* LPVOID lpParameter for CreateThread */ /* LPTHREAD_START_ROUTINE lpStartAddress for CreateThread */ /* SIZE_T dwStackSize for CreateThread */ /* LPSECURITY_ATTRIBUTES lpThreadAttributes for CreateThread */ hDebugThread = CreateThread((LPSECURITY_ATTRIBUTES)0x0, 0x40000, (LPTHREAD_START_ROUTINE)MiniDumpThreadProc, (LPVOID)0x0, 0x10000, &dwDebugThreadId);
@@ -566,8 +566,8 @@ void __stdcall Terminate() {
     dwDebugThreadId = 0;
     CloseHandle(hCrashDumpCompleteEvent);
     CloseHandle(hCrashDumpRequestEvent);
-    DeleteCriticalSection(&lpCriticalSection_0098a6c4);
-    DeleteCriticalSection(&lpCriticalSection_0098a6f0);
+    DeleteCriticalSection(&gMiniDumpCritSect);
+    DeleteCriticalSection(&gDbgHelpCritSect);
     if (bDebugSymbolsInitialized) {
       (*pSymCleanupApi)(ghCurrentProcessHandle);
       bDebugSymbolsInitialized = 0;

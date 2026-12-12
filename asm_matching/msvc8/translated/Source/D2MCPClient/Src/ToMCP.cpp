@@ -131,7 +131,7 @@ void __fastcall SendCreateGame(mcp0x03data * pMcpData, int16_t nRequestId) {
     SetD2GSJoinResult(0);
     sPacket.nGameFlags = pMcpData->nGameFlags;
     sPacket.RequestId = nRequestId;
-    sPacket.nAlways1 = pMcpData->field_0x44;
+    sPacket.nAlways1 = pMcpData->nAlways1;
     sPacket.nDifference = pMcpData->nDifference;
     uint32_t pStrLen = 0;
     sPacket.nPacketId = '\x03';

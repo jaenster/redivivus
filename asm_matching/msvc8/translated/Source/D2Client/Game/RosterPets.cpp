@@ -169,7 +169,7 @@ void __fastcall AddRosterPetMerc(DWORD nRosterGUID, int32_t nOwnerGUID, int32_t 
     D2Common::Units::ChangeAnimMode(pUnit, 1);
 }
 
-// Removes a pet/merc entry from the global roster pet list by nRosterGUID. For skillID 7 (merc) owned by the local player, sets a deferred-removal flag (field8_0x20=1) instead of freeing immediately. Otherwise unlinks and frees the D2RosterPetStrc via FreeClientMemory.
+// Removes a pet/merc entry from the global roster pet list by nRosterGUID. For skillID 7 (merc) owned by the local player, sets a deferred-removal flag (bRemoved=1) instead of freeing immediately. Otherwise unlinks and frees the D2RosterPetStrc via FreeClientMemory.
 // @sourcefile .\GAME\RosterPets.cpp
 // 1.14d mac: 000765ab
 void __fastcall RemoveRosterPet(int32_t nRosterGUID) {

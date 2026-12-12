@@ -94,15 +94,15 @@ static_assert(sizeof(void*) != 4 || sizeof(::D2UntranslatedStringCacheNodeStrc) 
 
 char gaLangAbbreviation_ChineseTraditional[4] = { 'R', 'U', 'S', '\x00' }; D2_GLOBAL_GUARD(gaLangAbbreviation_ChineseTraditional, "gaLangAbbreviation_ChineseTraditional");
 char gaLangAbbreviation_Japanese[4] = { 'P', 'O', 'L', '\x00' }; D2_GLOBAL_GUARD(gaLangAbbreviation_Japanese, "gaLangAbbreviation_Japanese");
-char s_SIN_006e0264[4] = { 'S', 'I', 'N', '\x00' }; D2_GLOBAL_GUARD(s_SIN_006e0264, "s_SIN_006e0264");
-char s_HAN_006e0268[4] = { 'H', 'A', 'N', '\x00' }; D2_GLOBAL_GUARD(s_HAN_006e0268, "s_HAN_006e0268");
+char gszLangCodeSIN[4] = { 'S', 'I', 'N', '\x00' }; D2_GLOBAL_GUARD(gszLangCodeSIN, "gszLangCodeSIN");
+char gszLangCodeHAN[4] = { 'H', 'A', 'N', '\x00' }; D2_GLOBAL_GUARD(gszLangCodeHAN, "gszLangCodeHAN");
 char gaLangAbbreviation_Korean[4] = { 'K', 'O', 'R', '\x00' }; D2_GLOBAL_GUARD(gaLangAbbreviation_Korean, "gaLangAbbreviation_Korean");
 char gaLangAbbreviation_Cyrillic[4] = { 'J', 'P', 'N', '\x00' }; D2_GLOBAL_GUARD(gaLangAbbreviation_Cyrillic, "gaLangAbbreviation_Cyrillic");
-char s_ITA_006e0274[4] = { 'I', 'T', 'A', '\x00' }; D2_GLOBAL_GUARD(s_ITA_006e0274, "s_ITA_006e0274");
-char s_BRA_006e0278[4] = { 'B', 'R', 'A', '\x00' }; D2_GLOBAL_GUARD(s_BRA_006e0278, "s_BRA_006e0278");
-char s_POR_006e027c[4] = { 'P', 'O', 'R', '\x00' }; D2_GLOBAL_GUARD(s_POR_006e027c, "s_POR_006e027c");
-char s_FRA_006e0280[4] = { 'F', 'R', 'A', '\x00' }; D2_GLOBAL_GUARD(s_FRA_006e0280, "s_FRA_006e0280");
-char s_DEU_006e0284[4] = { 'D', 'E', 'U', '\x00' }; D2_GLOBAL_GUARD(s_DEU_006e0284, "s_DEU_006e0284");
+char gszLangCodeITA[4] = { 'I', 'T', 'A', '\x00' }; D2_GLOBAL_GUARD(gszLangCodeITA, "gszLangCodeITA");
+char gszLangCodeBRA[4] = { 'B', 'R', 'A', '\x00' }; D2_GLOBAL_GUARD(gszLangCodeBRA, "gszLangCodeBRA");
+char gszLangCodePOR[4] = { 'P', 'O', 'R', '\x00' }; D2_GLOBAL_GUARD(gszLangCodePOR, "gszLangCodePOR");
+char gszLangCodeFRA[4] = { 'F', 'R', 'A', '\x00' }; D2_GLOBAL_GUARD(gszLangCodeFRA, "gszLangCodeFRA");
+char gszLangCodeDEU[4] = { 'D', 'E', 'U', '\x00' }; D2_GLOBAL_GUARD(gszLangCodeDEU, "gszLangCodeDEU");
 char gaLangNameFormat_Nominative[4] = { 'U', 'S', 'A', '\x00' }; D2_GLOBAL_GUARD(gaLangNameFormat_Nominative, "gaLangNameFormat_Nominative");
 static uint16_t gwStrTableDefaultEncoding[256] = {
     0x0,
@@ -380,34 +380,34 @@ static D2LangTableEntryStrc gaLanguageTable[13] = {
         /* .dwLangId = */ 0x1
     },
     {
-        /* .pszLangCode = */ s_DEU_006e0284,
-        /* .pszLangCodeNormalized = */ s_DEU_006e0284,
-        /* .pszLangNameEng = */ s_DEU_006e0284,
-        /* .pszLangAbbrev = */ s_DEU_006e0284,
+        /* .pszLangCode = */ gszLangCodeDEU,
+        /* .pszLangCodeNormalized = */ gszLangCodeDEU,
+        /* .pszLangNameEng = */ gszLangCodeDEU,
+        /* .pszLangAbbrev = */ gszLangCodeDEU,
         /* .szLangTag = */ { 'E', 'D', 'e', 'd' },
         /* .dwLangId = */ 0x2
     },
     {
-        /* .pszLangCode = */ s_FRA_006e0280,
-        /* .pszLangCodeNormalized = */ s_FRA_006e0280,
-        /* .pszLangNameEng = */ s_FRA_006e0280,
-        /* .pszLangAbbrev = */ s_FRA_006e0280,
+        /* .pszLangCode = */ gszLangCodeFRA,
+        /* .pszLangCodeNormalized = */ gszLangCodeFRA,
+        /* .pszLangNameEng = */ gszLangCodeFRA,
+        /* .pszLangAbbrev = */ gszLangCodeFRA,
         /* .szLangTag = */ { 'R', 'F', 'r', 'f' },
         /* .dwLangId = */ 0x3
     },
     {
-        /* .pszLangCode = */ s_POR_006e027c,
-        /* .pszLangCodeNormalized = */ s_POR_006e027c,
-        /* .pszLangNameEng = */ s_POR_006e027c,
-        /* .pszLangAbbrev = */ s_BRA_006e0278,
+        /* .pszLangCode = */ gszLangCodePOR,
+        /* .pszLangCodeNormalized = */ gszLangCodePOR,
+        /* .pszLangNameEng = */ gszLangCodePOR,
+        /* .pszLangAbbrev = */ gszLangCodeBRA,
         /* .szLangTag = */ { 'R', 'B', 't', 'p' },
         /* .dwLangId = */ 0x4
     },
     {
-        /* .pszLangCode = */ s_ITA_006e0274,
-        /* .pszLangCodeNormalized = */ s_ITA_006e0274,
-        /* .pszLangNameEng = */ s_ITA_006e0274,
-        /* .pszLangAbbrev = */ s_ITA_006e0274,
+        /* .pszLangCode = */ gszLangCodeITA,
+        /* .pszLangCodeNormalized = */ gszLangCodeITA,
+        /* .pszLangNameEng = */ gszLangCodeITA,
+        /* .pszLangAbbrev = */ gszLangCodeITA,
         /* .szLangTag = */ { 'T', 'I', 't', 'i' },
         /* .dwLangId = */ 0x5
     },
@@ -423,15 +423,15 @@ static D2LangTableEntryStrc gaLanguageTable[13] = {
         /* .pszLangCode = */ gaLangAbbreviation_Korean,
         /* .pszLangCodeNormalized = */ gaLangAbbreviation_Korean,
         /* .pszLangNameEng = */ (char*)"ENG",
-        /* .pszLangAbbrev = */ s_HAN_006e0268,
+        /* .pszLangAbbrev = */ gszLangCodeHAN,
         /* .szLangTag = */ { 'R', 'K', 'o', 'k' },
         /* .dwLangId = */ 0x7
     },
     {
-        /* .pszLangCode = */ s_SIN_006e0264,
-        /* .pszLangCodeNormalized = */ s_SIN_006e0264,
+        /* .pszLangCode = */ gszLangCodeSIN,
+        /* .pszLangCodeNormalized = */ gszLangCodeSIN,
         /* .pszLangNameEng = */ (char*)"ENG",
-        /* .pszLangAbbrev = */ s_SIN_006e0264,
+        /* .pszLangAbbrev = */ gszLangCodeSIN,
         /* .szLangTag = */ { 'N', 'C', 'h', 'z' },
         /* .dwLangId = */ 0x8
     },
@@ -463,7 +463,7 @@ static D2LangTableEntryStrc gaLanguageTable[13] = {
         /* .pszLangCode = */ (char*)"ENU",
         /* .pszLangCodeNormalized = */ (char*)"ENG",
         /* .pszLangNameEng = */ (char*)"ENG",
-        /* .pszLangAbbrev = */ s_HAN_006e0268,
+        /* .pszLangAbbrev = */ gszLangCodeHAN,
         /* .szLangTag = */ { 'R', 'K', 'o', 'k' },
         /* .dwLangId = */ 0xc
     }

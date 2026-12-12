@@ -13,7 +13,7 @@
 // Initialized data (arrays, structs, tables)
 // =============================================================================
 
-char s___AUCMDDEF___0074c47c[16] = {
+char gszTypeNameCMDDEF[16] = {
     '.',
     '?',
     'A',
@@ -30,7 +30,7 @@ char s___AUCMDDEF___0074c47c[16] = {
     '\x00',
     '\x00',
     '\x00'
-}; D2_GLOBAL_GUARD(s___AUCMDDEF___0074c47c, "s___AUCMDDEF___0074c47c");
+}; D2_GLOBAL_GUARD(gszTypeNameCMDDEF, "gszTypeNameCMDDEF");
 
 // =============================================================================
 // Initialized scalars

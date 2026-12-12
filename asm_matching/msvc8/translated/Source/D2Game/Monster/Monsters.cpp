@@ -174,7 +174,7 @@ typedef void (__fastcall *fnSkillUnitProc)(::SGAMEDATA * pGame, D2UnitStrc * pUn
 #endif
 #ifndef RECON_FPTD_fpMonsterUModHandler
 #define RECON_FPTD_fpMonsterUModHandler
-typedef void (__fastcall *fpMonsterUModHandler)(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t dwParam1, int32_t nParam2);
+typedef void (__fastcall *fpMonsterUModHandler)(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t nUModId, int32_t bUnique);
 #endif
 #ifndef RECON_FPTD_fpUmodInit
 #define RECON_FPTD_fpUmodInit
@@ -2256,7 +2256,7 @@ void __fastcall CorpseExplode(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t 
 }
 
 // 1.14d mac: 001e8935
-void __fastcall CorpseExplodeFixed(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t dwParam1, int32_t dwParam2) {
+void __fastcall CorpseExplodeFixed(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t nUModId, int32_t bUnique) {
     int nPosX;
     int nPosY;
     D2DamageStrc sDamage;
@@ -2455,7 +2455,7 @@ void __fastcall DeathMissileRing(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32
 }
 
 // 1.14d mac: 001e727f
-void __fastcall DeathPoisonCloud(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t dwParam1, int32_t dwParam2) {
+void __fastcall DeathPoisonCloud(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t nUModId, int32_t bUnique) {
     int nPosY;
     int32_t nPosX;
     int32_t nLevel = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0);
@@ -3204,7 +3204,7 @@ void __fastcall SuicideExplosion(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32
 
 // MonUMod handler, only reached through g_MonsterUModHandlerTable row 40. On death (or no unit) spawns monster 0x227 and sets STATE_corpse_nodraw.
 // 1.14d mac: 001e9405
-void __fastcall SpawnWormOnDeath(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t nUModId, int32_t nParam2) {
+void __fastcall SpawnWormOnDeath(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t nUModId, int32_t bUnique) {
     if (!(!pUnit || UnitGetMode(pUnit) == Death)) {
       return;
     }

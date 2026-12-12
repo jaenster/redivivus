@@ -207,7 +207,7 @@
 typedef void (__fastcall *fpStatListExChangeCb)(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pItemOwner, eD2Skills eSkill, int32_t nOldValue, int32_t nNewValue);
 #endif
 
-static BOOL BOOL_007a5260 = 0; D2_STATIC_GUARD(BOOL_007a5260, "BOOL_007a5260");
+static BOOL gbPlayerInTown = 0; D2_STATIC_GUARD(gbPlayerInTown, "gbPlayerInTown");
 static BOOL bRecursionClick = 0; D2_STATIC_GUARD(bRecursionClick, "bRecursionClick");
 
 namespace D2Client { namespace UNIT { namespace Player {
@@ -319,7 +319,7 @@ void __fastcall JoinRoomSetup(D2UnitStrc * pUnit, D2RoomStrc * pRoom, int32_t nX
     D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_attackrate, 100, 0);
     D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_velocitypercent, 100, 0);
     D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_other_animrate, 100, 0);
-    BOOL_007a5260 = D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom);
+    gbPlayerInTown = D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom);
     D2Common::Units::ChangeAnimMode(pUnit, 5);
     pUnit->eUnitFlags = pUnit->eUnitFlags & ~UNITFLAG_DRAWSHADOW | UNITFLAG_ISVALIDTARGET | UNITFLAG_CANBEATTACKED | UNITFLAG_TARGETABLE;
     if (UnitGetMode(pUnit) == eD2PlayerAnimMode_ns::Dead || UnitGetMode(pUnit) == Death) {
@@ -405,11 +405,11 @@ static void sOnPlayerEnterRoom(D2UnitStrc * pUnit) {
     D2Common::DUNGEON::Dungeon::InitRoomTileAnimation(GAME::Game::sgpDrlgAct, D2Common::PATH::DynamicPath::GetNextRoom(pUnit->pPath.pDynamicPath), pCurrentRoom);
     BOOL bIsInTown = D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom);
     uint32_t bInTownUint = (uint32_t)(bIsInTown != 0);
-    if (BOOL_007a5260 != bInTownUint && !bInTownUint) {
+    if (gbPlayerInTown != bInTownUint && !bInTownUint) {
       UI::npcmenu::HandlePlayerInteractionEnd(pUnit);
     }
 
-    BOOL_007a5260 = bInTownUint;
+    gbPlayerInTown = bInTownUint;
     uint32_t dwLOSDraw = D2Common::DUNGEON::Dungeon::DrlgRoomCheckLOSDraw(pRoom);
     Draw::Weather::SetGlobalFlag(dwLOSDraw);
     Source::ClientEngine::CheckWorldstoneShake(pRoom);

@@ -262,7 +262,7 @@ typedef void (__stdcall *fTownAutoMap)(eD2LevelId eD2LevelId, int FileIndex, int
 #endif
 #ifndef RECON_FPTD_fpLevelDataEntry
 #define RECON_FPTD_fpLevelDataEntry
-typedef BOOL (__fastcall *fpLevelDataEntry)(struct D2DrlgLevelPlacementStrc * pLevelUnknown);
+typedef BOOL (__fastcall *fpLevelDataEntry)(struct D2DrlgLevelPlacementStrc * pLevelPlacement);
 #endif
 #ifndef RECON_FPTD_fpMissileSrvDoFuncData
 #define RECON_FPTD_fpMissileSrvDoFuncData
@@ -4533,8 +4533,8 @@ int32_t __stdcall LevelDefsGetSaveMonsters(eD2LevelId eLevel);
 int32_t __stdcall LevelDefsGetLOSDraw(eD2LevelId eLevel);
 // Iterates all substitution groups in a DRLG level-sub file and attempts to place each group's tile pattern on the outdoor room grid. Act 1: sweeps interior grid positions, applies overlap-checked tiles directly. Act 2: matches tile types and applies a randomly selected variant (using pSubTxt probability and the room seed) at each matching grid cell. Writes tile data via ApplyLvlSubTileData.
 void __stdcall CheckAll(struct D2DrlgWallLayerGridsStrc * pWallLayerGrids, struct D2LvlSubTxt * pSubTxt);
-// DRLG level-placement iterator: for the current node in pLevelUnknown, seeds or advances a directional-rotation state (8 compass directions, mod-8 wraparound) then computes the node's world-space position relative to its predecessor entry. Returns 0 when all 8 directions have been exhausted for this node (backtrack signal), 1 on a valid placement.
-BOOL __fastcall LevelDataEntry(struct D2DrlgLevelPlacementStrc * pLevelUnknown);
+// DRLG level-placement iterator: for the current node in pLevelPlacement, seeds or advances a directional-rotation state (8 compass directions, mod-8 wraparound) then computes the node's world-space position relative to its predecessor entry. Returns 0 when all 8 directions have been exhausted for this node (backtrack signal), 1 on a valid placement.
+BOOL __fastcall LevelDataEntry(struct D2DrlgLevelPlacementStrc * pLevelPlacement);
 }} // namespace D2Common::Drlg
 namespace D2Common { namespace Drlg { namespace Preset {
 // @sourcefile .\DRLG\Preset.cpp
@@ -4703,7 +4703,7 @@ BOOL __stdcall GetItemAtBodyLoc(struct D2InventoryStrc * pInventory, struct D2Un
 struct D2UnitStrc * __stdcall GetItemByGridOffset(struct D2InventoryStrc * pInventory, int32_t nGridOffset);
 // @wasnamed NullSub - one name on two different functions.
 // @evidence Bare RET, 2 parameters. 0063bd00 is a bare RET with 1 parameter.
-void __stdcall Unknown5(struct D2InventoryStrc * pInventory, uint32_t dwParam2);
+void __stdcall Unknown5(struct D2InventoryStrc * pInventory, uint32_t nBodyLoc);
 struct D2UnitStrc * __stdcall GetEquipedWeapon(struct D2InventoryStrc * pInventory);
 struct D2UnitStrc * __stdcall GetPrimaryWeapon(struct D2InventoryStrc * pInventory);
 // Searches all equipped body slots (11 slots, stride 4) for an item matching nItemType. For weapon-animation-class items (anim 2, 3, or 0xC), type 6 returns the non-primary weapon and type 5 returns the primary weapon. For other items, matches via GetItemsTxtComponent against nItemType. Returns the first matching D2UnitStrc* or NULL. Used to locate worn items by visual/functional category (e.g. right-arm vs left-arm weapon).

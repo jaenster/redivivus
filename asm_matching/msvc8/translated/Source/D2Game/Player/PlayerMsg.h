@@ -476,7 +476,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2CCmdRepairTransactionStrc {
     /* 0x05 */ uint32_t dwItemGUID; // gamble item GUID
     /* 0x09 */ uint16_t wParam1; // gamble param1 (item type/index)
     /* 0x0B */ uint16_t wPad; // padding
-    /* 0x0D */ uint32_t dwParam2; // gamble param2 (cost/seed)
+    /* 0x0D */ uint32_t dwRepairFlags; // ProcessRepair nRepairFlags: bit 31 = repair all
 }; __pragma(pack(pop)) D2_PACKED_END
 
 #endif // D2_MODULE_D2Game

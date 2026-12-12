@@ -33,7 +33,7 @@ void __stdcall ShutdownThunk();
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Bnclient)
 // Initializes Battle.net message queue. Resets global queue pointers (nLobbyChatCurrentMessage, nLobbyChatQueueMessages), connection state flag, and critical section for thread-safe queue access.
 void __stdcall Init();
-// Shuts down Battle.net message queue. Deletes critical section at lpCriticalSection_00882004.
+// Shuts down Battle.net message queue. Deletes critical section at gBnMessQueueCritSect.
 void __stdcall Shutdown();
 int __fastcall EnqueueBytes(int32_t nEventType, char * pBytes, uint32_t nSize);
 BOOL __fastcall EnqueueString(int32_t nEventType, char * szMessage);

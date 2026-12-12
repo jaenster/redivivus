@@ -766,20 +766,20 @@ void __fastcall DumpLog(D2CrashReportStrc * pCrashInfo, void * pUserContext) {
 // and both early exits return false (xor al,al).
 bool __fastcall CrashFillupCrashTxt(char * szSummary, char * szReason, char * * ppszAttachPaths, uint32_t nAttachPathCount, uint32_t nLineNumber, bool bSilentFlag) {
     // Static local variables (originally global data)
-    static int32_t lpAddend_007076bc = -0x1; D2_STATIC_GUARD(lpAddend_007076bc, "Fog::Src::ErrorManager::CrashFillupCrashTxt::lpAddend_007076bc");
+    static int32_t nCrashTxtReentryCount = -0x1; D2_STATIC_GUARD(nCrashTxtReentryCount, "Fog::Src::ErrorManager::CrashFillupCrashTxt::nCrashTxtReentryCount");
 
     ::Fog::_3rdparty::crashy::Report crashFile;
-    LONG nRecursionGuard = InterlockedIncrement((LONG*)&lpAddend_007076bc);
+    LONG nRecursionGuard = InterlockedIncrement((LONG*)&nCrashTxtReentryCount);
     if (nRecursionGuard != 0) {
       g_dwErrorState = 0;
-      InterlockedDecrement((LONG*)&lpAddend_007076bc);
+      InterlockedDecrement((LONG*)&nCrashTxtReentryCount);
       return false;
     }
 
     g_dwErrorState = 1;
     if (!crashFile.open("Crash.txt")) {
       g_dwErrorState = 0;
-      InterlockedDecrement((LONG*)&lpAddend_007076bc);
+      InterlockedDecrement((LONG*)&nCrashTxtReentryCount);
       return false;
     }
 
@@ -818,7 +818,7 @@ bool __fastcall CrashFillupCrashTxt(char * szSummary, char * szReason, char * * 
 
     bool bLaunched = _3rdparty::crashy::SubmitReport(crashFile.szFilePath, &errorArg);
     g_dwErrorState = 0;
-    InterlockedDecrement((LONG*)&lpAddend_007076bc);
+    InterlockedDecrement((LONG*)&nCrashTxtReentryCount);
     return bLaunched;
 }
 #endif

@@ -26,7 +26,7 @@ extern int gConnectLongTimeoutStartTick;
 extern BOOL gShowEndGameCongrats;
 // Beta screen slideshow index (page).
 extern uint8_t gBetaScreenIndex;
-extern eD2GSGameType eD2GSGameType_007a0610;
+extern eD2GSGameType geGameType;
 extern int D2GS_Connected;
 extern BOOL D2CLIENT_ExitVar3;
 // Level load in-progress flag: set on unload complete, cleared on load complete.

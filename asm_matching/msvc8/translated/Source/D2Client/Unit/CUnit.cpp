@@ -1348,7 +1348,7 @@ uint32_t __fastcall SkillIsTargetAlliedUnit(D2UnitStrc * pUnit, D2UnitStrc * pTa
 // Single-player only (halts otherwise): copies an incoming server-authoritative dynamic path snapshot onto the corresponding local client unit's path. Resolves the local unit by type/GUID via QServerFindUnitInFirstActiveGame, then bulk-copies coords, screen pos, path points, target/prev/saved targets, velocity/acceleration, distance, direction vectors and the 0x20 path flags from the local path into the server-path buffer (pServerPath), fixing up the room via DungeonFindRoomGame + GetCollisionTypeAt if the tile changed. Then reconciles animation mode (Neutral/Walk/Run/Town* transitions, town-awareness) and skill-cast flags between the two paths and triggers a unit update. Clears the path's 0x2000 flag on exit. Effectively the SP-loopback bridge keeping client and 'server' unit paths in sync.
 // 1.14d mac: 000fe176
 void __fastcall SyncPathFromServer(D2UnitStrc * pUnit) {
-    if (eD2GSGameType_007a0610 != GAMETYPE_SINGLEPLAYER) {
+    if (geGameType != GAMETYPE_SINGLEPLAYER) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xbaa);
       exit(-1);
     }
@@ -1917,7 +1917,7 @@ void __stdcall UpdateUnitGfxState() {
     sIterateHashTableWithCallback(ClientSideUnitHashTables[1], (fnUnitIterCallback)ClearChangedStatFlagsThunk);
     sIterateHashTableWithCallback(ServerSideUnitHashTables[4], (fnUnitIterCallback)ClearChangedStatFlagsThunk);
     sIterateHashTableWithCallback(ServerSideUnitHashTables[0], (fnUnitIterCallback)ClearChangedStatFlagsThunk);
-    if (eD2GSGameType_007a0610 != GAMETYPE_SINGLEPLAYER) {
+    if (geGameType != GAMETYPE_SINGLEPLAYER) {
       return;
     }
 

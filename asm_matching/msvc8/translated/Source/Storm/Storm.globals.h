@@ -21,7 +21,7 @@ struct StormLinkedListStrc;
 extern void * ExceptionList;
 
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Storm)
-extern char s___AUCMDDEF___0074c47c[16];
+extern char gszTypeNameCMDDEF[16];
 namespace Storm { namespace _3rdparty { namespace zlib { namespace deflate {
 extern char * z_errmsg[10];
 }}}} // namespace Storm::_3rdparty::zlib::deflate

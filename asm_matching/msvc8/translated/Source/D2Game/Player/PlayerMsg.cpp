@@ -1251,8 +1251,8 @@ eD2ServerIncomingStatus __fastcall InteractOrPick(D2UnitStrc * pUnit, eD2UnitTyp
     return SERVERSTATUS_BAD_TARGET;
 }
 
-static inline uint8_t __stdcall sGetMessageType(int32_t nParam1, int32_t nParam2) {
-    return nParam2 != nParam1 ? 3 : 0;
+static inline uint8_t __stdcall sGetMessageType(int32_t nExpectedSize, int32_t nSize) {
+    return nSize != nExpectedSize ? 3 : 0;
 }
 
 int32_t __stdcall GetMessagePriority(uint32_t nParam) {
@@ -3519,7 +3519,7 @@ eD2ServerIncomingStatus __fastcall ReceiveNpcRepair(::SGAMEDATA * pGame, D2UnitS
       return SERVERSTATUS_BAD_PARAMS;
     }
 
-    UNIT::SUNITNPC::ProcessRepair(pGame, pUnit, pPacket->dwNpcGUID, pPacket->dwItemGUID, (uint32_t)pPacket->wParam1, pPacket->dwParam2);
+    UNIT::SUNITNPC::ProcessRepair(pGame, pUnit, pPacket->dwNpcGUID, pPacket->dwItemGUID, (uint32_t)pPacket->wParam1, pPacket->dwRepairFlags);
     return SERVERSTATUS_OK;
 }
 

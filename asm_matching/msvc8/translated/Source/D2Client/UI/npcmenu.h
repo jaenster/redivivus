@@ -86,7 +86,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2NPCSpeechStrc {
     /* 0x05 */ struct D2SpeechBankStrc * pBank;
     /* 0x09 */ int nCount;
     /* 0x0D */ int nGossip;
-    /* 0x11 */ bool field5_0x11;
+    /* 0x11 */ bool bSpoken;
     /* 0x12 */ uint8_t bUpdated;
     /* 0x13 */ bool bActPortal; // npc is a 'act portal'
     /* 0x14 */ bool bNoIntro; // npc doesnt have an introduction

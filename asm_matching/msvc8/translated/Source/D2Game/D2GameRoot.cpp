@@ -131,13 +131,13 @@ void __fastcall DebugTraceHitRoll(::SGAMEDATA * pGame, D2UnitStrc * pAttacker, D
 // @evidence RET 0x10 (c2 10 00) - four dword arguments.
 // Registers: pGame (ECX) and pUnit (EDX) are passed by the callers but not read.
 // 1.14d mac: 001a6f5b
-void __fastcall SunitDmgDebugTraceAvoidRoll(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * dwParam1, uint32_t dwParam2, uint32_t dwParam3, char * dwParam4) {
+void __fastcall SunitDmgDebugTraceAvoidRoll(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pDefender, uint32_t nChance, uint32_t nRoll, char * szAction) {
 
 }
 
 // @wasnamed nullsub - one name on two different functions.
 // @evidence RET 0x1C (c2 1c 00) - seven dword arguments; its one caller also loads ECX (pGame) and EDX (pAttacker).
-void __fastcall DebugTraceElementalResist(::SGAMEDATA * pGame, D2UnitStrc * pAttacker, D2UnitStrc * pUnit, uint32_t dwParam2, uint32_t dwParam3, uint32_t dwParam4, uint32_t dwParam5, char * dwParam6, uint32_t dwParam7) {
+void __fastcall DebugTraceElementalResist(::SGAMEDATA * pGame, D2UnitStrc * pAttacker, D2UnitStrc * pUnit, uint32_t nPrevDamage, uint32_t nResist, uint32_t nDamageReduction, uint32_t nDamage, char * szElementName, uint32_t dwParam7) {
 
 }
 
@@ -147,7 +147,7 @@ void __fastcall DebugTraceElementalResist(::SGAMEDATA * pGame, D2UnitStrc * pAtt
 // D2Common::Unit::SUnitDmg::sDamageApplyElementalDamageWithResist, both __fastcall shaped
 // (ECX and EDX loaded, three dwords pushed). The _B suffix is a disambiguator, not a claim
 // about behaviour.
-void __fastcall DebugTraceElementalAbsorb(::SGAMEDATA * pGame, D2UnitStrc * pAttacker, D2UnitStrc * pUnit, uint32_t dwParam2, char * dwParam3) {
+void __fastcall DebugTraceElementalAbsorb(::SGAMEDATA * pGame, D2UnitStrc * pAttacker, D2UnitStrc * pUnit, uint32_t nAbsorbedDamage, char * szElementName) {
 
 }
 
@@ -255,7 +255,7 @@ void __fastcall SetTaintedSunRewardOnPartyMember(::SGAMEDATA * pGame, D2UnitStrc
 }
 
 // 1.14d mac: 001e7c44
-void __fastcall MonsterScheduleEventOnGetHitOrDeath(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t dwParam1, int32_t nParam2) {
+void __fastcall MonsterScheduleEventOnGetHitOrDeath(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t nUModId, int32_t bUnique) {
     if (!(!pUnit || UnitGetMode(pUnit) == eD2PlayerAnimMode_ns::Run || UnitGetMode(pUnit) == Death)) {
       return;
     }

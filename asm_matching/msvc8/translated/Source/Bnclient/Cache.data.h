@@ -16,4 +16,4 @@
 extern uint32_t * g_pCacheCryptTable;
 // lpFileTime parameter of SystemTimeToFileTime
 // Former interior labels: gnCacheFileTimeHigh=+0x4
-extern FILETIME lpFileTime_008818ac;
+extern FILETIME gtCacheFileTime;

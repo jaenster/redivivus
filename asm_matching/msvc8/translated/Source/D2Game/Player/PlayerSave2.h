@@ -67,7 +67,7 @@ BOOL __fastcall SaveStats(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint8_
 // Serialises hard skill point allocations for the player's class to the save buffer (magic header 0x6669, then one byte per class skill). Iterates all class skills via GetClassSkillByIndex and writes the base (hard) level only. Returns 0 on success, 1 if buffer too small, 2 if class ID invalid.
 // @sourcefile .\PLAYER\PlrSave2.cpp
 int __fastcall SaveSkills(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint8_t * * pStartAddress, uint8_t * pEndAddress);
-int __fastcall SaveItems(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint8_t * * pnOffset, uint8_t * byPage, uint32_t bParam1, uint32_t bParam2, uint32_t param_1);
+int __fastcall SaveItems(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint8_t * * pnOffset, uint8_t * byPage, uint32_t bUseTradeCopy, uint32_t bCheckCanSave, uint32_t param_1);
 // Serializes the player's best corpse and its items into the .d2s save buffer. Iterates all corpse records in the player's inventory, picks the one with the highest total item value (ignoring gold), then writes the JM header (0x4A 0x4D), corpse count, position, and item list via SaveItems. Returns 0 on success, 1 if buffer too small, 2 if no inventory, 4 if SaveItems fails.
 int __fastcall SaveCorpseItems(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint8_t * * ppWritePos, uint8_t * pEndAddress, uint32_t bPage1, uint32_t bPage2);
 int __fastcall SaveMercItems(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint8_t * * ppWritePos, uint8_t * nEndOffset, int32_t bCheckCanSave, int32_t bSizingPass);
@@ -87,7 +87,7 @@ int __fastcall PlrSaveReadQuestsFromBuffer(::SGAMEDATA * pGame, struct D2UnitStr
 int __fastcall ReadWaypoints(::SGAMEDATA * pGameStrc, struct D2UnitStrc * pUnit, short * * ppReadPos, short * pEndBuf, uint32_t dwParam);
 // NOTE: Register param types inferred (medium confidence): pGameStrc (ECX): SGAMEDATA *, pUnit (EDX): D2UnitStrc *
 int __fastcall LoadPlayerIntro(::SGAMEDATA * pGameStrc, struct D2UnitStrc * pUnit, short * * ppReadPos, short * pEndBuf, uint32_t dwParam);
-// Deserialises a bitmask-encoded stat block from the save buffer into the unit's stat list. Reads a presence bitmask (bParam2 stats wide) followed by packed 32-bit values for set stats only; delegates to ReadStatsLong for stat counts above 0x5e. Returns 0 on success, 0x12 on format/bounds error.
+// Deserialises a bitmask-encoded stat block from the save buffer into the unit's stat list. Reads a presence bitmask (nStatCount stats wide) followed by packed 32-bit values for set stats only; delegates to ReadStatsLong for stat counts above 0x5e. Returns 0 on success, 0x12 on format/bounds error.
 int __fastcall ReadStats(::SGAMEDATA * pGameStrc, struct D2UnitStrc * pUnit, short * * ppReadPos, short * pEndBuf, uint32_t nFormat, int nStatCount);
 void __fastcall PlrSaveSetSkillIfNonZero(uint32_t dwParam, struct D2UnitStrc * pUnit, eD2Skills eSkill, uint8_t nSkillLevel);
 // Deserialises hard skill allocations (magic 0x6669) from the save buffer and applies them to the unit via SetSkill for each non-zero entry. After loading, sends the 0x94 skills-list packet to the client and recomputes all passive and pet bonuses. Returns 0x13 on header mismatch or missing client.
@@ -114,7 +114,7 @@ int32_t __fastcall HotkeyGetAssignedItemGUID(::SGAMEDATA * pGame, struct D2UnitS
 // @sourcefile .\PLAYER\PlrSave2.cpp
 void __fastcall SetStatsAndHotkeys(::SGAMEDATA * pGameStrc, struct D2UnitStrc * pUnit, int32_t nHitpoints, int32_t nMana);
 // Loads a player from a modern .d2s save buffer into a live server unit (fastcall pGame,pClient,pSaveHeader,nSaveDataOffset,ppUnit). Parses the header and creates the unit (ParseHeaderAndCreateUnit), then sequentially reads quests, waypoints, intro/NPC-greeting flags, stats, hard skills, items, corpse, mercenary, and golem from the buffer, threading a moving read pointer between pSaveHeader and the buffer end. Records pre-load HP/mana and restores them via SetStatsAndHotkeys on success. On parse error 2 at end-of-buffer it creates a fresh character. On any failure it frees the partially-built unit (and its DRLG room) and unlinks it from the client; returns gdwPlayerSaveVersion[errorCode] (0 = success). Writes the loaded unit to *ppUnit.
-int32_t __fastcall LoadModernFormat(::SGAMEDATA * pGame, struct D2ClientStrc * pClient, struct D2SaveFileHeaderStrc * pSaveHeader, int32_t nSaveDataOffset, struct D2UnitStrc * * ppUnit, struct D2RoomStrc * dwParam6, uint32_t dwParam7, uint32_t dwParam8);
+int32_t __fastcall LoadModernFormat(::SGAMEDATA * pGame, struct D2ClientStrc * pClient, struct D2SaveFileHeaderStrc * pSaveHeader, int32_t nSaveDataOffset, struct D2UnitStrc * * ppUnit, struct D2RoomStrc * pRoom, uint32_t nSpawnX, uint32_t nSpawnY);
 #endif // D2_MODULE_D2Game
 // 3 internal functions (defined in .cpp)
 

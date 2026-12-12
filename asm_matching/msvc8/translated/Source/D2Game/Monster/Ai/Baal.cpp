@@ -418,7 +418,7 @@ static int32_t __stdcall sThroneRoomChooseAction(::SGAMEDATA * pGame, D2UnitStrc
 }
 
 // Baal AI decision: builds a 16-entry weight table for Baal's possible actions and returns the chosen action index via weighted RNG roll. Initializes base weights (skills, summons, teleport, etc.), with difficulty adjustment (normal lowers some), distance-to-target tweaks (GetDistance: >0x23 and >0x19 thresholds shift melee/ranged weights), a life-based weight (anWeights[1] = base + (100 - target life%)), and context flags (nParam2 phase count, nParam6, level-difficulty scaling, sHasPowerfulSkill, nParam3/4/5). Sums all weights, rolls target's seed modulo total (power-of-two fast path), then walks the table accumulating until the roll is exceeded and returns that index (fallback 1).
-static int32_t __stdcall sSelectActionWeighted(::SGAMEDATA * pGame, D2AiGeneralStrc * nParam1, D2UnitStrc * pUnit, int32_t nCandidateCount, int32_t bVeryFarFromAnchor, int32_t bBeyondAnchorLimit, int32_t nParam5, int32_t nBestScore, D2UnitStrc * pUnit2) {
+static int32_t __stdcall sSelectActionWeighted(::SGAMEDATA * pGame, D2AiGeneralStrc * pAiGeneral, D2UnitStrc * pUnit, int32_t nCandidateCount, int32_t bVeryFarFromAnchor, int32_t bBeyondAnchorLimit, int32_t bInThroneRoom, int32_t nBestScore, D2UnitStrc * pUnit2) {
     int anWeights[16];
     anWeights[0] = 0;
     anWeights[1] = 100;
@@ -440,7 +440,7 @@ static int32_t __stdcall sSelectActionWeighted(::SGAMEDATA * pGame, D2AiGeneralS
       anWeights[0xd] = 0x28;
     }
 
-    anWeights[0xf] = (2 - nParam1->nArgs[1]) * 10;
+    anWeights[0xf] = (2 - pAiGeneral->nArgs[1]) * 10;
     if (anWeights[0xf] < 0) {
       anWeights[0xf] = 0;
     }
@@ -485,7 +485,7 @@ static int32_t __stdcall sSelectActionWeighted(::SGAMEDATA * pGame, D2AiGeneralS
     if (bBeyondAnchorLimit) {
       anWeights[5] = 0x3c;
     }
-    if (nParam5) {
+    if (bInThroneRoom) {
       anWeights[7] = 0;
     }
 

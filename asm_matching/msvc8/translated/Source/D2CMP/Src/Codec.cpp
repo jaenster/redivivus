@@ -726,7 +726,7 @@ void * __fastcall DecompressAllFrames(uint32_t * pdwCompressedData, D2PoolManage
     D2CodecPaletteMapStrc sInversePalette;
 
     D2CelFileCacheEntryStrc* pCelEntry = (D2CelFileCacheEntryStrc*)pCelHeader;
-    EnterCriticalSection(&CelCmp::lpCriticalSection_008f03cc);
+    EnterCriticalSection(&CelCmp::gCelDecompressCritSect);
 
     aFrameHeaderInfo[0] = pCelEntry->dwVersion;
     aFrameHeaderInfo[2] = pCelEntry->nDirections;
@@ -896,7 +896,7 @@ void * __fastcall DecompressAllFrames(uint32_t * pdwCompressedData, D2PoolManage
       CODEC_AlignBitStateToByte(&sBitState);
     }
 
-    LeaveCriticalSection(&CelCmp::lpCriticalSection_008f03cc);
+    LeaveCriticalSection(&CelCmp::gCelDecompressCritSect);
     return pOutBuffer;
 }
 

@@ -34,7 +34,7 @@ typedef BOOL (__stdcall *pfnStormErrorHandler)(DWORD dwErrorCode, char * szBuffe
 #endif
 
 static LPCSTR lpCaption_006cc848 = (LPCSTR)(char*)"Diablo 2.EXE"; D2_STATIC_GUARD(lpCaption_006cc848, "lpCaption_006cc848");
-static char s___AUTMESSAGESOURCE___0072f9fc[24] = {
+static char gszTypeNameTMESSAGESOURCE[24] = {
     '.',
     '?',
     'A',
@@ -59,7 +59,7 @@ static char s___AUTMESSAGESOURCE___0072f9fc[24] = {
     '\x00',
     '\x00',
     '\x00'
-}; D2_STATIC_GUARD(s___AUTMESSAGESOURCE___0072f9fc, "s___AUTMESSAGESOURCE___0072f9fc");
+}; D2_STATIC_GUARD(gszTypeNameTMESSAGESOURCE, "gszTypeNameTMESSAGESOURCE");
 StormLinkedListStrc gFaultHandlerList = {
     /* .nLinkOffset = */ 0x0,
     /* .head = */ {
@@ -578,7 +578,7 @@ void __fastcall TSListTMessageSourceDestructor(StormLinkedListStrc * pList) {
 }
 
 void * __fastcall LinkedListAllocAndInsertNode(StormLinkedListStrc * pList, int, int32_t nInsertMode, int32_t nExtraSize, uint32_t dwFlags) {
-    uint32_t* pNewNodeNew = (uint32_t*)Storm::Source::SMem::SMemAlloc(nExtraSize + sizeof(StormFaultHandlerNodeStrc), s___AUTMESSAGESOURCE___0072f9fc, -2, dwFlags | 8);
+    uint32_t* pNewNodeNew = (uint32_t*)Storm::Source::SMem::SMemAlloc(nExtraSize + sizeof(StormFaultHandlerNodeStrc), gszTypeNameTMESSAGESOURCE, -2, dwFlags | 8);
     uint32_t* pNewNode;
     if (pNewNodeNew) {
       *pNewNodeNew = 0;
@@ -620,14 +620,14 @@ void __fastcall TSListTMessageSourceClear(StormLinkedListStrc * pListHead) {
       }
 
       vc8_thiscall(LinkedListDetachNode)(pObject, 0);
-      Storm::Source::SMem::SMemFree(pObject, s___AUTMESSAGESOURCE___0072f9fc, -2, 0);
+      Storm::Source::SMem::SMemFree(pObject, gszTypeNameTMESSAGESOURCE, -2, 0);
     }
 }
 
 intptr_t __fastcall LinkedListFindNode(int * pList, int, void * pNode) {
     intptr_t nNodeValue = vc8_thiscall(LinkedListGetNodeAt)(pList, pNode);
     vc8_thiscall(LinkedListDetachNode)((FILE*)pNode, 0);
-    Storm::Source::SMem::SMemFree(pNode, s___AUTMESSAGESOURCE___0072f9fc, -2, 0);
+    Storm::Source::SMem::SMemFree(pNode, gszTypeNameTMESSAGESOURCE, -2, 0);
     return nNodeValue;
 }
 

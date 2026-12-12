@@ -76,7 +76,7 @@ static uint32_t g_nSoundMusicVolume = 0; D2_STATIC_GUARD(g_nSoundMusicVolume, "g
 static uint32_t g_nSoundPositionalBias = 0; D2_STATIC_GUARD(g_nSoundPositionalBias, "g_nSoundPositionalBias");
 static uint32_t g_nSoundNpcSpeech = 0; D2_STATIC_GUARD(g_nSoundNpcSpeech, "g_nSoundNpcSpeech");
 static uint32_t g_nSoundOptionsMusic = 0; D2_STATIC_GUARD(g_nSoundOptionsMusic, "g_nSoundOptionsMusic");
-static _RTL_CRITICAL_SECTION lpCriticalSection_008817c4 = {0}; D2_STATIC_GUARD(lpCriticalSection_008817c4, "lpCriticalSection_008817c4");
+static _RTL_CRITICAL_SECTION gSoundEffectCritSect = {0}; D2_STATIC_GUARD(gSoundEffectCritSect, "gSoundEffectCritSect");
 static D2SoundSmpStrc * gpaSoundEffectBuffers[8] = {0}; D2_STATIC_GUARD(gpaSoundEffectBuffers, "gpaSoundEffectBuffers");
 static D2SoundSmpStrc * nSoundEffectIndexValue[8] = { 0 }; D2_STATIC_GUARD(nSoundEffectIndexValue, "nSoundEffectIndexValue");
 static uint32_t gnSoundEffectSampleCount = 0; D2_STATIC_GUARD(gnSoundEffectSampleCount, "gnSoundEffectSampleCount");
@@ -530,7 +530,7 @@ void __stdcall InitSoundEffectBuffers() {
       return;
     }
 
-    /* LPCRITICAL_SECTION lpCriticalSection for InitializeCriticalSection */ InitializeCriticalSection(&lpCriticalSection_008817c4);
+    /* LPCRITICAL_SECTION lpCriticalSection for InitializeCriticalSection */ InitializeCriticalSection(&gSoundEffectCritSect);
     D2SoundSmp::SetGlobalVolume(0xff);
     int nBufferIdx = 0;
     do {
@@ -578,7 +578,7 @@ void __fastcall PlaySoundEffect(uint8_t * szSoundFile) {
       return;
     }
 
-    EnterCriticalSection(&lpCriticalSection_008817c4);
+    EnterCriticalSection(&gSoundEffectCritSect);
     for (D2SoundWavCacheEntryStrc* pEntry = gpWavFileCacheListHead; pEntry; pEntry = pEntry->pNext) {
       if (!strcmp(pEntry->szFileName, (char*)szSoundFile)) {
         int i;
@@ -600,7 +600,7 @@ void __fastcall PlaySoundEffect(uint8_t * szSoundFile) {
       }
     }
 
-    LeaveCriticalSection(&lpCriticalSection_008817c4);
+    LeaveCriticalSection(&gSoundEffectCritSect);
 }
 
 BOOL __stdcall IsAnySoundEffectPlaying() {
@@ -688,7 +688,7 @@ void __stdcall FreeSoundEffectBuffers() {
     }
 
     /* LPCRITICAL_SECTION lpCriticalSection for DeleteCriticalSection */ gnSoundEffectSampleCount = 0;
-    DeleteCriticalSection(&lpCriticalSection_008817c4);
+    DeleteCriticalSection(&gSoundEffectCritSect);
 }
 
 void Unknown1() {

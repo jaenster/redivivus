@@ -22,7 +22,7 @@ void __fastcall LoggingEnableLogFile(BOOL bEnable) {
     }
 
     fclose(Logging::pLOGFILE);
-    /* LPCRITICAL_SECTION lpCriticalSection for DeleteCriticalSection */ DeleteCriticalSection(&Logging::lpCriticalSection_0096ca30);
+    /* LPCRITICAL_SECTION lpCriticalSection for DeleteCriticalSection */ DeleteCriticalSection(&Logging::gLoggingCritSect);
     Logging::pLOGFILE = 0;
 }
 

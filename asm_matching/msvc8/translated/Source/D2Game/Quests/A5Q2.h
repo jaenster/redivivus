@@ -79,7 +79,7 @@ void __fastcall PlayerLeavesGameCallback(struct D2QuestDataStrc * pQuestData, st
 BOOL __fastcall SetCannotComplete(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
 // FindBarricadeGroup (A5Q2 Rescue on Mount Arreat) -- pure lookup, no quest-state.
 // There are 3 barricade groups, each holding up to 5 caged barbarian-prisoner unit GUIDs (a 3x5 table at
-// A5Q2-data+0xb0). Given a prisoner/barricade unit (nParam2, GUID at [0xc]), returns the group index 0..2
+// A5Q2-data+0xb0). Given a prisoner/barricade unit (pUnit, GUID at [0xc]), returns the group index 0..2
 // that contains its GUID, or -1 if not found. Used everywhere to map a unit back to its barricade group.
 int32_t __fastcall FindBarricadeGroup(struct D2QuestDataStrc * pQuestData, struct D2UnitStrc * pUnit);
 // Q32_Callback_08 (A5Q2 Rescue on Mount Arreat) -- state-handler slot[8], death/kill bookkeeping.

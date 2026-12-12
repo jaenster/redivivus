@@ -29,8 +29,8 @@ typedef int (__stdcall *pfnCheckRevision)(LPCSTR szFile1, LPCSTR szFile2, LPCSTR
 #endif
 
 static unsigned int gbBnetDownloadCancelFlag = {0}; D2_STATIC_GUARD(gbBnetDownloadCancelFlag, "gbBnetDownloadCancelFlag");
-static char lpFileName_00881c58[260] = {0}; D2_STATIC_GUARD(lpFileName_00881c58, "lpFileName_00881c58");
-static LONG lpAddend_00881d5c = 0; D2_STATIC_GUARD(lpAddend_00881d5c, "lpAddend_00881d5c");
+static char gszPatchFileName[260] = {0}; D2_STATIC_GUARD(gszPatchFileName, "gszPatchFileName");
+static LONG gnActiveDownloadCount = 0; D2_STATIC_GUARD(gnActiveDownloadCount, "gnActiveDownloadCount");
 
 #if !defined(_WIN32) && D2_MAC_CARBON
 #include <CoreServices/CoreServices.h>
@@ -141,7 +141,7 @@ void __stdcall SetCancelFlag() {
 }
 
 uint32_t __stdcall HasActiveDownloads() {
-    return (uint32_t)((intptr_t)lpAddend_00881d5c > 0);
+    return (uint32_t)((intptr_t)gnActiveDownloadCount > 0);
 }
 
 // 1.14d mac: 00054809
@@ -200,15 +200,15 @@ int32_t __fastcall PerformCheckRevision(uint32_t * pdwVersionOut, uint32_t * pdw
     int32_t nCheckResult = 0;
     const DWORD dwStartTick = GetTickCount();
     do {
-      if (lpFileName_00881c58[0] != '\0') {
-        if (!Storm::Source::SFile::SFileOpenArchive(lpFileName_00881c58, 0, 0, &pArchive)) {
+      if (gszPatchFileName[0] != '\0') {
+        if (!Storm::Source::SFile::SFileOpenArchive(gszPatchFileName, 0, 0, &pArchive)) {
           return 0;
         }
 
         uint32_t dwAuthResult;
         Storm::Source::SFile::SFileAuthenticateArchive(pArchive, &dwAuthResult);
         if (!dwAuthResult || dwAuthResult >= 5) {
-          if (sCopyDllFromArchive(pArchive, szDllPath, lpFileName_00881c58) &&
+          if (sCopyDllFromArchive(pArchive, szDllPath, gszPatchFileName) &&
 #if D2_MAC_CARBON
               BNDOWNLOAD_IsCheckRevisionLibraryTrusted(szDllPath)
 #else
@@ -236,7 +236,7 @@ int32_t __fastcall PerformCheckRevision(uint32_t * pdwVersionOut, uint32_t * pdw
         }
 
         Sleep(50);
-        DeleteFileA(lpFileName_00881c58);
+        DeleteFileA(gszPatchFileName);
         if (szDllPath[0] != '\0') {
           DeleteFileA(szDllPath);
         }
@@ -294,11 +294,11 @@ void __fastcall UpdateProgressPercent(uint32_t dwUnused, int32_t nBytesDone, uin
 
 // 1.14d mac: 0005450f
 void __fastcall ResetState(uint32_t nResetValue) {
-    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_00881f64);
+    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gBnDownloadCritSect);
     /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ gbBnetFtpFileTransferActive[0] = '\0';
     gbBnetFtpFileTransferActive[1] = '\0';
     gnNetworkSendState = nResetValue;
-    LeaveCriticalSection(&lpCriticalSection_00881f64);
+    LeaveCriticalSection(&gBnDownloadCritSect);
 }
 
 // 1.14d mac: 00054551
@@ -308,13 +308,13 @@ int __stdcall GetProgress() {
 
 // 1.14d mac: 000547be
 int __fastcall SetPatchFilename(char * szText) {
-    Storm::Source::SSTR::SStrCopy(lpFileName_00881c58, szText, 0x7fffffff);
+    Storm::Source::SSTR::SStrCopy(gszPatchFileName, szText, 0x7fffffff);
     return 1;
 }
 
 // 1.14d mac: 000547f1
 uint32_t __stdcall HasPatchFilename() {
-    return (uint32_t)(lpFileName_00881c58[0] != '\0');
+    return (uint32_t)(gszPatchFileName[0] != '\0');
 }
 
 static BOOL __stdcall sBnetDownloadFile(SOCKET hSocket, char * szText, FILETIME * pTimestamp, int32_t nProgressMode, uint32_t bWriteFlags, uint8_t * * ppOutBuffer, uint32_t nFileSize) {
@@ -916,14 +916,14 @@ uint32_t __stdcall BnetDownloadFileII(void * lpThreadParam) {
 
     Storm::Source::SMem::SMemFree(pDownloadCtx, ".\\BnDownload.cpp", 0x368, 0);
     if (nRequestId == -0x7ffffffe && gnNetworkSendState < 100) {
-      EnterCriticalSection(&lpCriticalSection_00881f64);
+      EnterCriticalSection(&gBnDownloadCritSect);
       gbBnetFtpFileTransferActive[0] = '\0';
       gbBnetFtpFileTransferActive[1] = '\0';
       gnNetworkSendState = 0x65;
-      LeaveCriticalSection(&lpCriticalSection_00881f64);
+      LeaveCriticalSection(&gBnDownloadCritSect);
     }
 
-    InterlockedDecrement(&lpAddend_00881d5c);
+    InterlockedDecrement(&gnActiveDownloadCount);
     return 0;
 }
 
@@ -983,7 +983,7 @@ void __fastcall InitiateFileDownload(int32_t pDownloadCtx, uint32_t dwDownloadFl
     pThreadCtx->ftFileTime.dwHighDateTime = pFileTime->dwHighDateTime;
     Storm::Source::SSTR::SStrCopy(pThreadCtx->szFileName, szBufferInput, 0x104);
     Storm::Source::SSTR::SStrCopy(pThreadCtx->szOutputPath, szText2, 0x104);
-    /* LONG * lpAddend for InterlockedIncrement */ InterlockedIncrement(&lpAddend_00881d5c);
+    /* LONG * lpAddend for InterlockedIncrement */ InterlockedIncrement(&gnActiveDownloadCount);
 #if !defined(_WIN32) && D2_MAC_CARBON
     HANDLE hObject = (HANDLE)_beginthreadex(nullptr, 0, BnetDownloadFileII, pThreadCtx, 0, &nThreadId, "DownloadThreadProc");
 #else
@@ -1038,7 +1038,7 @@ void __fastcall ProcessFile(int32_t nOpcode, uint32_t nDownloadFlags, uint32_t e
         break;
       }
       case -0x7ffffffe: {
-        EnterCriticalSection(&lpCriticalSection_00881f64);
+        EnterCriticalSection(&gBnDownloadCritSect);
         char* pEntry = gbBnetFtpFileTransferActive;
         while (*pEntry) {
           if (!_stricmp(pEntry, szDestPath)) {
@@ -1053,12 +1053,12 @@ void __fastcall ProcessFile(int32_t nOpcode, uint32_t nDownloadFlags, uint32_t e
           FILETIME sFileTime = { 0, 0 };
           InitiateFileDownload(-0x7ffffffe, 2, 0, 0, &sFileTime, szNextFile, nullptr);
         }
-        LeaveCriticalSection(&lpCriticalSection_00881f64);
+        LeaveCriticalSection(&gBnDownloadCritSect);
         break;
       }
       case -0x7fffffff:
         Debug::BnclientDebugTrace3("Processing Version file");
-        strcpy(lpFileName_00881c58, szDestPath);
+        strcpy(gszPatchFileName, szDestPath);
         break;
       case -0x7ffffffb:
         if (bIsExtraWork) {
@@ -1150,10 +1150,10 @@ uintptr_t __fastcall InitiatePatchDownload(BYTE * pPatchList, uint32_t nSize) {
     }
 
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ gnNetworkSendState = 0;
-    EnterCriticalSection(&lpCriticalSection_00881f64);
+    EnterCriticalSection(&gBnDownloadCritSect);
     Storm::Source::SMem::SMemCopy(gbBnetFtpFileTransferActive, pPatchList, nSize);
     /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ gnNetworkSendState = 0;
-    LeaveCriticalSection(&lpCriticalSection_00881f64);
+    LeaveCriticalSection(&gBnDownloadCritSect);
     Storm::Source::SReg::SRegSaveData("Patch", "Patches", 0x82, pPatchList, nSize + 1);
     ftZero.dwLowDateTime = 0;
     ftZero.dwHighDateTime = 0;
@@ -1201,7 +1201,7 @@ uintptr_t __fastcall InitiatePatchDownload(BYTE * pPatchList, uint32_t nSize) {
     pThreadCtx->ftFileTime.dwHighDateTime = ftZero.dwHighDateTime;
     Storm::Source::SSTR::SStrCopy(pThreadCtx->szFileName, (char*)pPatchList, 0x104);
     Storm::Source::SSTR::SStrCopy(pThreadCtx->szOutputPath, "", 0x104);
-    /* LONG * lpAddend for InterlockedIncrement */ InterlockedIncrement(&lpAddend_00881d5c);
+    /* LONG * lpAddend for InterlockedIncrement */ InterlockedIncrement(&gnActiveDownloadCount);
 #if !defined(_WIN32) && D2_MAC_CARBON
     uintptr_t nThreadHandle = _beginthreadex(nullptr, 0, BnetDownloadFileII, pThreadCtx, 0, &nThreadId, "DownloadThreadProc");
 #else
@@ -1211,12 +1211,12 @@ uintptr_t __fastcall InitiatePatchDownload(BYTE * pPatchList, uint32_t nSize) {
 }
 
 void StaticInitBnDownloadCriticalSection() {
-    InitializeCriticalSection(&lpCriticalSection_00881f64);
+    InitializeCriticalSection(&gBnDownloadCritSect);
     atexit(StaticFiniBnDownloadCriticalSection);
 }
 
 void StaticFiniBnDownloadCriticalSection() {
-    DeleteCriticalSection(&lpCriticalSection_00881f64);
+    DeleteCriticalSection(&gBnDownloadCritSect);
 }
 
 }} // namespace Bnclient::BnDownload

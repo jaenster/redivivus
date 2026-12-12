@@ -49,7 +49,7 @@ typedef BOOL (__stdcall *pfnStackTraceGetModuleInfo)(HANDLE hProcess, uint64_t q
 typedef BOOL (__stdcall *pfnStackTraceGetSymFromAddr)(HANDLE hProcess, uint64_t qwAddr, uint64_t * pqwDisplacement, void * pSymbol);
 extern HANDLE ghCurrentProcessHandle;
 extern uint8_t bDebugSymbolsInitialized;
-extern _RTL_CRITICAL_SECTION lpCriticalSection_0098a6f0;
+extern _RTL_CRITICAL_SECTION gDbgHelpCritSect;
 
 // Names of this unit for objects of src/win/DebugHelp.cpp. Two of them name an object a second time,
 // because the original enters the lock and calls the module-info entry through an address the
@@ -65,7 +65,7 @@ extern _RTL_CRITICAL_SECTION lpStackTraceLockEnter;
 #pragma comment(linker, "/alternatename:?pStackTraceGetModuleInfo@@3P6GHPAX_K0@ZA=?pSymGetModuleInfo64@@3P6GHPAXKK0@ZA")
 #pragma comment(linker, "/alternatename:?pStackTraceGetModuleInfoCall@@3P6GHPAX_K0@ZA=?pSymGetModuleInfo64@@3P6GHPAXKK0@ZA")
 #pragma comment(linker, "/alternatename:?pStackTraceGetSymFromAddr@@3P6GHPAX_KPA_K0@ZA=?pSymGetSymFromAddr64@@3P6GHPAXKK00@ZA")
-#pragma comment(linker, "/alternatename:?lpStackTraceLockEnter@@3U_RTL_CRITICAL_SECTION@@A=?lpCriticalSection_0098a6f0@@3U_RTL_CRITICAL_SECTION@@A")
+#pragma comment(linker, "/alternatename:?lpStackTraceLockEnter@@3U_RTL_CRITICAL_SECTION@@A=?gDbgHelpCritSect@@3U_RTL_CRITICAL_SECTION@@A")
 #else
 // src/win/WinUtils.h's own types for them (x86 passes the address as two DWORDs, the same stack).
 #if D2_ARCH_X86
@@ -84,7 +84,7 @@ static pfnStackTraceGetLine & pStackTraceGetLine = *(pfnStackTraceGetLine *)&pSy
 static pfnStackTraceGetModuleInfo & pStackTraceGetModuleInfo = *(pfnStackTraceGetModuleInfo *)&pSymGetModuleInfo64;
 static pfnStackTraceGetModuleInfo & pStackTraceGetModuleInfoCall = *(pfnStackTraceGetModuleInfo *)&pSymGetModuleInfo64;
 static pfnStackTraceGetSymFromAddr & pStackTraceGetSymFromAddr = *(pfnStackTraceGetSymFromAddr *)&pSymGetSymFromAddr64;
-static _RTL_CRITICAL_SECTION & lpStackTraceLockEnter = lpCriticalSection_0098a6f0;
+static _RTL_CRITICAL_SECTION & lpStackTraceLockEnter = gDbgHelpCritSect;
 #endif
 
 namespace Fog { namespace _3rdparty { namespace crashy { namespace NDebugHelp {
@@ -92,9 +92,9 @@ namespace Fog { namespace _3rdparty { namespace crashy { namespace NDebugHelp {
 namespace {
 class CStackTraceLock {
   public:
-    CStackTraceLock() { EnterCriticalSection(&lpCriticalSection_0098a6f0); }
+    CStackTraceLock() { EnterCriticalSection(&gDbgHelpCritSect); }
     explicit CStackTraceLock(LPCRITICAL_SECTION pLock) { EnterCriticalSection(pLock); }
-    ~CStackTraceLock() { LeaveCriticalSection(&lpCriticalSection_0098a6f0); }
+    ~CStackTraceLock() { LeaveCriticalSection(&gDbgHelpCritSect); }
 };
 } // namespace
 

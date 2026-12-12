@@ -27,7 +27,7 @@ template<> void TSList<TCELENTRY, TSGetLink<TCELENTRY>>::Clear() {
         pObject->m_next = 0;
       }
 
-      Storm::Source::SMem::SMemFree(pObject, D2CMP::SRC::CelCmp::s___AUTCELENTRY___00741f14, -2, 0);
+      Storm::Source::SMem::SMemFree(pObject, D2CMP::SRC::CelCmp::gszTypeNameTCELENTRY, -2, 0);
     }
 }
 
@@ -44,6 +44,6 @@ template<> ::TCELENTRY * TSList<TCELENTRY, TSGetLink<TCELENTRY>>::DeleteNode(::T
       ptr->m_link.m_next = 0;
     }
 
-    Storm::Source::SMem::SMemFree(ptr, D2CMP::SRC::CelCmp::s___AUTCELENTRY___00741f14, -2, 0);
+    Storm::Source::SMem::SMemFree(ptr, D2CMP::SRC::CelCmp::gszTypeNameTCELENTRY, -2, 0);
     return (::TCELENTRY*)uReturnLink;
 }

@@ -317,7 +317,7 @@ static inline int DRLGLOGIC_IsPlainWallTileInline(D2DrlgTileDataStrc * pTileData
     return ~((uint32_t)pTileData->nFlags >> 0xb) & 1;
 }
 
-int __fastcall Unknown1(D2DrlgTileDataStrc * pTileData) {
+int __fastcall IsPlainWallTile(D2DrlgTileDataStrc * pTileData) {
     return DRLGLOGIC_IsPlainWallTileInline(pTileData);
 }
 

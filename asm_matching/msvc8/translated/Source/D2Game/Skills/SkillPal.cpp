@@ -231,7 +231,7 @@ BOOL __fastcall SrvDoFuncSmite(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skill
 }
 
 // 1.14d mac: 00276505
-void __fastcall OnAuraExpire(D2UnitStrc * pUnit, eD2States eState, D2StatListExStrc * dwArg1) {
+void __fastcall OnAuraExpire(D2UnitStrc * pUnit, eD2States eState, D2StatListExStrc * pStatList) {
     D2Common::DATATBLS::ItemStats::SetState(pUnit, eState, 0);
     BOOL eNoManaRegenState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_nomanaregen);
     if (eNoManaRegenState) {

@@ -76,7 +76,7 @@ typedef void (__stdcall *fTownAutoMap)(eD2LevelId eD2LevelId, int FileIndex, int
 #endif
 #ifndef RECON_FPTD_fpLevelDataFn1
 #define RECON_FPTD_fpLevelDataFn1
-typedef int (__fastcall *fpLevelDataFn1)(D2DrlgLevelPlacementStrc * pLevelUnknown, int nIndexMax);
+typedef int (__fastcall *fpLevelDataFn1)(D2DrlgLevelPlacementStrc * pLevelPlacement, int nIndexMax);
 #endif
 #ifndef RECON_FPTD_fpLevelDataFn2
 #define RECON_FPTD_fpLevelDataFn2
@@ -1361,80 +1361,80 @@ static void __stdcall sInitRoomCoordsFromTable(D2DrlgCoordsStrc * pOutCoords, D2
 }
 
 // 1.14d mac: 0015c30a
-BOOL __fastcall OrientedFixedOffset(D2DrlgLevelPlacementStrc * pLevelUnknown) {
+BOOL __fastcall OrientedFixedOffset(D2DrlgLevelPlacementStrc * pLevelPlacement) {
     // codegen-chosen: the level data is read through a reference bound before the roll
-    D2DrlgLevelDataList* const& pLevelData = pLevelUnknown->pLevelData;
-    uint32_t tNextSeed = D2_SeedRoll(&pLevelUnknown->sSeed);
+    D2DrlgLevelDataList* const& pLevelData = pLevelPlacement->pLevelData;
+    uint32_t tNextSeed = D2_SeedRoll(&pLevelPlacement->sSeed);
     uint32_t nOrientation = tNextSeed & 1;
-    pLevelUnknown->aCurrentDir[pLevelUnknown->nCurrentNode] = nOrientation;
-    pLevelUnknown->aInitialDir[pLevelUnknown->nCurrentNode] = nOrientation;
-    D2DrlgCoordsStrc* pCurNode = pLevelUnknown->aCoordsAndSize + pLevelUnknown->nCurrentNode;
+    pLevelPlacement->aCurrentDir[pLevelPlacement->nCurrentNode] = nOrientation;
+    pLevelPlacement->aInitialDir[pLevelPlacement->nCurrentNode] = nOrientation;
+    D2DrlgCoordsStrc* pCurNode = pLevelPlacement->aCoordsAndSize + pLevelPlacement->nCurrentNode;
     SetOrientedSizeInline(pCurNode, nOrientation);
 
-    D2DrlgCoordsStrc* pPrevNode = &pLevelUnknown->aCoordsAndSize[pLevelData->aEntry[pLevelUnknown->nCurrentNode].nNodeLevelEntryIdPrev];
+    D2DrlgCoordsStrc* pPrevNode = &pLevelPlacement->aCoordsAndSize[pLevelData->aEntry[pLevelPlacement->nCurrentNode].nNodeLevelEntryIdPrev];
     pCurNode->WorldPosition.x = pPrevNode->WorldPosition.x - pCurNode->WorldSize.x;
     pCurNode->WorldPosition.y = pPrevNode->WorldSize.y - pCurNode->WorldSize.y - 0x10 + pPrevNode->WorldPosition.y;
     return 1;
 }
 
 // 1.14d mac: 0015c3d3
-BOOL __fastcall OrientedAbsolutePos(D2DrlgLevelPlacementStrc * pLevelUnknown) {
-    uint32_t DVar1 = D2_SeedRoll(&pLevelUnknown->sSeed);
+BOOL __fastcall OrientedAbsolutePos(D2DrlgLevelPlacementStrc * pLevelPlacement) {
+    uint32_t DVar1 = D2_SeedRoll(&pLevelPlacement->sSeed);
     uint32_t nOrientDir = DVar1 & 1;
-    pLevelUnknown->aCurrentDir[pLevelUnknown->nCurrentNode] = nOrientDir;
-    pLevelUnknown->aInitialDir[pLevelUnknown->nCurrentNode] = nOrientDir;
-    D2DrlgCoordsStrc* pCurrentNode = pLevelUnknown->aCoordsAndSize + pLevelUnknown->nCurrentNode;
+    pLevelPlacement->aCurrentDir[pLevelPlacement->nCurrentNode] = nOrientDir;
+    pLevelPlacement->aInitialDir[pLevelPlacement->nCurrentNode] = nOrientDir;
+    D2DrlgCoordsStrc* pCurrentNode = pLevelPlacement->aCoordsAndSize + pLevelPlacement->nCurrentNode;
     SetOrientedSizeInline(pCurrentNode, nOrientDir);
 
-    D2LevelDefsTxt* pLevelDefs = DATATBLS::LvlTbls::LevelDefsGetLine(pLevelUnknown->neD2LevelId);
-    pLevelUnknown->aCoordsAndSize[pLevelUnknown->nCurrentNode].WorldPosition.x = pLevelDefs->OffsetX;
-    pLevelUnknown->aCoordsAndSize[pLevelUnknown->nCurrentNode].WorldPosition.y = pLevelDefs->OffsetY;
+    D2LevelDefsTxt* pLevelDefs = DATATBLS::LvlTbls::LevelDefsGetLine(pLevelPlacement->neD2LevelId);
+    pLevelPlacement->aCoordsAndSize[pLevelPlacement->nCurrentNode].WorldPosition.x = pLevelDefs->OffsetX;
+    pLevelPlacement->aCoordsAndSize[pLevelPlacement->nCurrentNode].WorldPosition.y = pLevelDefs->OffsetY;
     return 1;
 }
 
 // Chooses a binary orientation (0=vertical 0x40×0xA0, 1=horizontal 0xA0×0x40) for the current placement node, cycling through both on successive calls (returns FALSE when both tried). Positions the node relative to its predecessor using a 4-entry offset table indexed by (curDir*2 + prevDir), from gnDrlgLevelGenerationState/Flags globals.
 // 1.14d mac: 0015c472
-BOOL __fastcall OrientedTableLookup(D2DrlgLevelPlacementStrc * pLevelUnknown) {
+BOOL __fastcall OrientedTableLookup(D2DrlgLevelPlacementStrc * pLevelPlacement) {
     uint32_t tNextSeed;
-    int nCurDir = pLevelUnknown->nCurrentNode;
-    if (pLevelUnknown->aInitialDir[nCurDir] == -1) {
-      tNextSeed = D2_SeedRoll(&pLevelUnknown->sSeed);
-      pLevelUnknown->aInitialDir[nCurDir] = tNextSeed & 1;
-      pLevelUnknown->aCurrentDir[pLevelUnknown->nCurrentNode] = pLevelUnknown->aInitialDir[pLevelUnknown->nCurrentNode];
+    int nCurDir = pLevelPlacement->nCurrentNode;
+    if (pLevelPlacement->aInitialDir[nCurDir] == -1) {
+      tNextSeed = D2_SeedRoll(&pLevelPlacement->sSeed);
+      pLevelPlacement->aInitialDir[nCurDir] = tNextSeed & 1;
+      pLevelPlacement->aCurrentDir[pLevelPlacement->nCurrentNode] = pLevelPlacement->aInitialDir[pLevelPlacement->nCurrentNode];
     } else {
       uint32_t nNextDir;
-      nNextDir = (uint32_t)!pLevelUnknown->aCurrentDir[nCurDir];
-      if (nNextDir == pLevelUnknown->aInitialDir[nCurDir]) {
+      nNextDir = (uint32_t)!pLevelPlacement->aCurrentDir[nCurDir];
+      if (nNextDir == pLevelPlacement->aInitialDir[nCurDir]) {
         return 0;
       }
 
-      pLevelUnknown->aCurrentDir[nCurDir] = nNextDir;
+      pLevelPlacement->aCurrentDir[nCurDir] = nNextDir;
     }
 
-    int nNodeIdx = pLevelUnknown->nCurrentNode;
-    int nPrevNodeIdx = pLevelUnknown->pLevelData->aEntry[nNodeIdx].nNodeLevelEntryIdPrev;
-    nCurDir = pLevelUnknown->aCurrentDir[nNodeIdx];
+    int nNodeIdx = pLevelPlacement->nCurrentNode;
+    int nPrevNodeIdx = pLevelPlacement->pLevelData->aEntry[nNodeIdx].nNodeLevelEntryIdPrev;
+    nCurDir = pLevelPlacement->aCurrentDir[nNodeIdx];
     // steer-ok: aCurrentDir[prev] is loaded before the switch stores into aCoordsAndSize of the same struct (possible alias), as the asm shows
-    int nPrevDir = pLevelUnknown->aCurrentDir[nPrevNodeIdx];
-    D2DrlgCoordsStrc* pPrevCoords = &pLevelUnknown->aCoordsAndSize[nPrevNodeIdx];
+    int nPrevDir = pLevelPlacement->aCurrentDir[nPrevNodeIdx];
+    D2DrlgCoordsStrc* pPrevCoords = &pLevelPlacement->aCoordsAndSize[nPrevNodeIdx];
     switch (nCurDir) {
       case 0:
         {
-          pLevelUnknown->aCoordsAndSize[nNodeIdx].WorldSize.x = 0x40;
-          pLevelUnknown->aCoordsAndSize[nNodeIdx].WorldSize.y = 0xa0;
+          pLevelPlacement->aCoordsAndSize[nNodeIdx].WorldSize.x = 0x40;
+          pLevelPlacement->aCoordsAndSize[nNodeIdx].WorldSize.y = 0xa0;
           break;
         }
       case 1:
         {
-          pLevelUnknown->aCoordsAndSize[nNodeIdx].WorldSize.x = 0xa0;
-          pLevelUnknown->aCoordsAndSize[nNodeIdx].WorldSize.y = 0x40;
+          pLevelPlacement->aCoordsAndSize[nNodeIdx].WorldSize.x = 0xa0;
+          pLevelPlacement->aCoordsAndSize[nNodeIdx].WorldSize.y = 0x40;
           break;
         }
     }
 
     nCurDir += nPrevDir * 2;
-    pLevelUnknown->aCoordsAndSize[nNodeIdx].WorldPosition.x = gnDrlgLevelGenerationState[nCurDir * 2] + pPrevCoords->WorldPosition.x;
-    pLevelUnknown->aCoordsAndSize[nNodeIdx].WorldPosition.y = gnDrlgLevelGenerationState[nCurDir * 2 + 1] + pPrevCoords->WorldPosition.y;
+    pLevelPlacement->aCoordsAndSize[nNodeIdx].WorldPosition.x = gnDrlgLevelGenerationState[nCurDir * 2] + pPrevCoords->WorldPosition.x;
+    pLevelPlacement->aCoordsAndSize[nNodeIdx].WorldPosition.y = gnDrlgLevelGenerationState[nCurDir * 2 + 1] + pPrevCoords->WorldPosition.y;
     return 1;
 }
 

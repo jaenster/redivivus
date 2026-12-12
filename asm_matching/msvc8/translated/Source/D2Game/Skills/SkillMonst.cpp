@@ -613,10 +613,10 @@ BOOL __fastcall SrvDoFuncChargeLeapAttack(::SGAMEDATA * pGame, D2UnitStrc * pUni
       }
     } else {
       uint32_t nSkillFlags = D2Common::Skills::GetFlags(pSkill);
-      int32_t nParam1 = D2Common::Skills::GetParam1(pSkill);
-      int32_t nParam2 = D2Common::Skills::GetParam2(pSkill);
+      int32_t nLeapX = D2Common::Skills::GetParam1(pSkill);
+      int32_t nLeapY = D2Common::Skills::GetParam2(pSkill);
       if (nSkillFlags & 0x100) {
-        if (D2Common::Units::GetXPosFromDynamicPathUnit(pUnit) != nParam1 || D2Common::Units::GetYPosFromDynamicPathUnit(pUnit) != nParam2) {
+        if (D2Common::Units::GetXPosFromDynamicPathUnit(pUnit) != nLeapX || D2Common::Units::GetYPosFromDynamicPathUnit(pUnit) != nLeapY) {
           int32_t nFrame = 0;
           if (D2Common::DATATBLS::MonsterTbls::CheckClassId(D2Common::DATATBLS::MonsterTbls::MonStatsGetBaseId(pUnit)) == 0x4e) {
             nFrame = 8;
@@ -629,7 +629,7 @@ BOOL __fastcall SrvDoFuncChargeLeapAttack(::SGAMEDATA * pGame, D2UnitStrc * pUni
 
         D2Common::Skills::SetFlags(pSkill, 0);
         UNIT::SUnit::SetUninterruptableState(pUnit, 0);
-        D2Common::Collision::RemoveCollisionType(D2Common::Units::UnitGetRoom(pUnit), nParam1, nParam2, D2Common::PATH::DynamicPath::GetUnitCollisionPattern(pUnit), 0x100);
+        D2Common::Collision::RemoveCollisionType(D2Common::Units::UnitGetRoom(pUnit), nLeapX, nLeapY, D2Common::PATH::DynamicPath::GetUnitCollisionPattern(pUnit), 0x100);
         D2Common::PATH::DynamicPath::ChangeCollisionType(pDynamicPath, 0x100);
         D2Common::PATH::DynamicPath::SetMoveTestCollisionMask(pDynamicPath, 0x3c01);
         D2Common::PATH::DynamicPath::SetPathType(pDynamicPath, 0x65);
@@ -649,8 +649,8 @@ BOOL __fastcall SrvDoFuncChargeLeapAttack(::SGAMEDATA * pGame, D2UnitStrc * pUni
         D2Common::PATH::DynamicPath::OverwriteDistanceAndMaxDistance(pDynamicPath, 5);
         D2Common::PATH::DynamicPath::SetStepNum(pDynamicPath, 1);
         D2Common::PATH::DynamicPath::SetTarget(pDynamicPath, nullptr);
-        int32_t nDestX = nParam1 * 3 + D2Common::Units::GetXPosFromDynamicPathUnit(pTargetUnit) * -2;
-        int32_t nDestY = nParam2 * 3 + D2Common::Units::GetYPosFromDynamicPathUnit(pTargetUnit) * -2;
+        int32_t nDestX = nLeapX * 3 + D2Common::Units::GetXPosFromDynamicPathUnit(pTargetUnit) * -2;
+        int32_t nDestY = nLeapY * 3 + D2Common::Units::GetYPosFromDynamicPathUnit(pTargetUnit) * -2;
         D2Common::PATH::DynamicPath::SetSP1(pDynamicPath, nDestX, nDestY);
         D2Common::PATH::DynamicPath::SetPathType(pDynamicPath, 8);
         D2Common::PATH::DynamicPath::SetDistance(pDynamicPath, 5);
@@ -661,7 +661,7 @@ BOOL __fastcall SrvDoFuncChargeLeapAttack(::SGAMEDATA * pGame, D2UnitStrc * pUni
         D2Common::Skills::SetFlags(pSkill, 0x101);
         D2Common::PATH::DynamicPath::SetMoveTestCollisionMask(pDynamicPath, 0);
         D2Common::PATH::DynamicPath::ChangeCollisionType(pDynamicPath, 0);
-        D2Common::PATH::DynamicPath::SetSP1(pDynamicPath, nParam1, nParam2);
+        D2Common::PATH::DynamicPath::SetSP1(pDynamicPath, nLeapX, nLeapY);
         D2Common::PATH::DynamicPath::SetPathType(pDynamicPath, 9);
         D2Common::PATH::DynamicPath::SetVelocities(pDynamicPath, SkillsServer::GetUnitWalkVelocity(pUnit), ".\\SKILLS\\SkillMonst.cpp", 0x282);
         D2Common::PATH::DynamicPath::CalcPath(pDynamicPath, pUnit, 0);

@@ -157,29 +157,29 @@ struct D2MonSeqTxt {
 namespace D2Common { namespace Merc {
 
 extern D2MonSeqTxt D2MonSeqTxt_ARRAY_007466dc[7];
-extern D2MonSeqTxt D2MonSeqTxt_ARRAY_00746820[21];
+extern D2MonSeqTxt gaPlayerSeqJab[21];
 extern D2MonSeqTxt D2MonSeqTxt_ARRAY_00746948[8];
 extern D2MonSeqTxt D2MonSeqTxt_ARRAY_00746a20[16];
-extern D2MonSeqTxt D2MonSeqTxt_ARRAY_00746b28[16];
+extern D2MonSeqTxt gaPlayerSeqCharge[16];
 extern D2MonSeqTxt D2MonSeqTxt_ARRAY_00746c30[6];
-extern D2MonSeqTxt D2MonSeqTxt_ARRAY_00746d00[16];
+extern D2MonSeqTxt gaPlayerSeqInferno[16];
 extern D2MonSeqTxt D2MonSeqTxt_ARRAY_00746e08[33];
-extern D2MonSeqTxt D2MonSeqTxt_ARRAY_00746f78[45];
-extern D2MonSeqTxt D2MonSeqTxt_ARRAY_00747130[32];
-extern D2MonSeqTxt D2MonSeqTxt_ARRAY_00747298[8];
-extern D2MonSeqTxt D2MonSeqTxt_ARRAY_00747370[17];
-extern D2MonSeqTxt D2MonSeqTxt_ARRAY_00747480[20];
-extern D2MonSeqTxt D2MonSeqTxt_ARRAY_007475a0[16];
-extern D2MonSeqTxt D2MonSeqTxt_ARRAY_007476a8[104];
-extern D2MonSeqTxt D2MonSeqTxt_ARRAY_007479c0[12];
+extern D2MonSeqTxt gaPlayerSeqImpale[45];
+extern D2MonSeqTxt gaPlayerSeqFend[32];
+extern D2MonSeqTxt gaPlayerSeqWhirlwind[8];
+extern D2MonSeqTxt gaPlayerSeqDoubleSwing[17];
+extern D2MonSeqTxt gaPlayerSeqLightning[20];
+extern D2MonSeqTxt gaPlayerSeqLeap[16];
+extern D2MonSeqTxt gaPlayerSeqLeapAttack[104];
+extern D2MonSeqTxt gaPlayerSeqDoubleThrow[12];
 extern D2MonSeqTxt D2MonSeqTxt_ARRAY_00747ab0[28];
 extern D2MonSeqTxt D2MonSeqTxt_ARRAY_00747c00[20];
-extern D2MonSeqTxt D2MonSeqTxt_ARRAY_00747d20[20];
-extern D2MonSeqTxt D2MonSeqTxt_ARRAY_00747e40[16];
+extern D2MonSeqTxt gaPlayerSeqDragonTalon[20];
+extern D2MonSeqTxt gaPlayerSeqArcticBlast[16];
 extern D2MonSeqTxt D2MonSeqTxt_ARRAY_00747f48[17];
-extern D2MonSeqTxt D2MonSeqTxt_ARRAY_00748058[24];
-extern D2MonSeqTxt D2MonSeqTxt_ARRAY_00748190[16];
-extern D2MonSeqTxt D2MonSeqTxt_ARRAY_00748298[20];
+extern D2MonSeqTxt gaPlayerSeqDragonFlight[24];
+extern D2MonSeqTxt gaPlayerSeqShapeshift[16];
+extern D2MonSeqTxt gaPlayerSeqBladeFury[20];
 
 }} // namespace D2Common::Merc
 

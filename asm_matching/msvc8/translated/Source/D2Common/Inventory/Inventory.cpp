@@ -1155,7 +1155,7 @@ D2_INLINE D2UnitStrc * __stdcall GetItemByGridOffset(D2InventoryStrc * pInventor
 // @wasnamed NullSub - one name on two different functions.
 // @evidence Bare RET, 2 parameters. 0063bd00 is a bare RET with 1 parameter.
 // 1.14d mac: 0016849b
-void __stdcall Unknown5(D2InventoryStrc * pInventory, uint32_t dwParam2) {
+void __stdcall Unknown5(D2InventoryStrc * pInventory, uint32_t nBodyLoc) {
 
 }
 

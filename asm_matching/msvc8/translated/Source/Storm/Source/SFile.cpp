@@ -107,7 +107,7 @@ static pfnSFileReadError pfnSFileReadErrorHandler = (pfnSFileReadError)0; D2_STA
 static HANDLE ghAsyncIOThread = 0; D2_STATIC_GUARD(ghAsyncIOThread, "ghAsyncIOThread");
 static uint32_t gnSFileWaveStreamBufferSize = 0; D2_STATIC_GUARD(gnSFileWaveStreamBufferSize, "gnSFileWaveStreamBufferSize");
 static void * gpSFileExplodeWorkBuffer = 0; D2_STATIC_GUARD(gpSFileExplodeWorkBuffer, "gpSFileExplodeWorkBuffer");
-static uint32_t lpThreadId_00779040 = 0; D2_STATIC_GUARD(lpThreadId_00779040, "lpThreadId_00779040");
+static uint32_t gdwCdThreadId = 0; D2_STATIC_GUARD(gdwCdThreadId, "gdwCdThreadId");
 static uint32_t gbSFileAsyncIOShutdown = 0; D2_STATIC_GUARD(gbSFileAsyncIOShutdown, "gbSFileAsyncIOShutdown");
 static uint32_t * g_pStormMpqCryptTable = 0; D2_STATIC_GUARD(g_pStormMpqCryptTable, "g_pStormMpqCryptTable");
 static uint32_t gnSFileAsyncBudgetBytesPerSec = 0; D2_STATIC_GUARD(gnSFileAsyncBudgetBytesPerSec, "gnSFileAsyncBudgetBytesPerSec");
@@ -118,8 +118,8 @@ uint16_t gnSFileSearchLocale = 0; D2_GLOBAL_GUARD(gnSFileSearchLocale, "gnSFileS
 static uint8_t gnSFileSearchHashOffset = 0; D2_STATIC_GUARD(gnSFileSearchHashOffset, "gnSFileSearchHashOffset");
 static pfnSFileOpenCallback fpSFileOpenCallback = (pfnSFileOpenCallback)0; D2_STATIC_GUARD(fpSFileOpenCallback, "fpSFileOpenCallback");
 static void * gpSFileOpenCallbackParam = 0; D2_STATIC_GUARD(gpSFileOpenCallbackParam, "gpSFileOpenCallbackParam");
-static _RTL_CRITICAL_SECTION lpCriticalSection_00779068 = {0}; D2_STATIC_GUARD(lpCriticalSection_00779068, "lpCriticalSection_00779068");
-static _RTL_CRITICAL_SECTION lpCriticalSection_00779080 = {0}; D2_STATIC_GUARD(lpCriticalSection_00779080, "lpCriticalSection_00779080");
+static _RTL_CRITICAL_SECTION gSFileCritSect = {0}; D2_STATIC_GUARD(gSFileCritSect, "gSFileCritSect");
+static _RTL_CRITICAL_SECTION gSFileExplodeCritSect = {0}; D2_STATIC_GUARD(gSFileExplodeCritSect, "gSFileExplodeCritSect");
 uint32_t gnSSystemOption3 = 0; D2_GLOBAL_GUARD(gnSSystemOption3, "gnSSystemOption3");
 uint32_t gnSSystemOption1 = 0; D2_GLOBAL_GUARD(gnSSystemOption1, "gnSSystemOption1");
 uint32_t gnSSystemWaveBufferSize = 0; D2_GLOBAL_GUARD(gnSSystemWaveBufferSize, "gnSSystemWaveBufferSize");
@@ -146,7 +146,7 @@ uint32_t * __fastcall CopyStreamBuffer4(uint32_t * pDest, int, uint32_t * pSrc) 
     return pDest;
 }
 
-int __fastcall Unknown1(intptr_t param_1) {
+int __fastcall CheckArchiveDontCloseHandle(intptr_t param_1) {
     if (param_1 && ((D2ArchiveStrc*)param_1)->bDontCloseHandle) {
       return 1;
     }
@@ -154,7 +154,7 @@ int __fastcall Unknown1(intptr_t param_1) {
     return 0;
 }
 
-int __fastcall Unknown2(intptr_t param_1) {
+int __fastcall CheckArchiveHasBaseArchive(intptr_t param_1) {
     if (param_1 && ((D2ArchiveStrc*)param_1)->pBaseArchive) {
       return 1;
     }
@@ -190,7 +190,7 @@ void DecompressLzw_BufferWrite(void * pSrc, uint32_t * pnBytes, D2LzwBufferState
 // @blizzard DecompressLzw (SFILE.CPP)
 int32_t __stdcall DecompressLzw(uint8_t * pDstData, uint8_t * pSrcData, int32_t nSrcSize) {
     D2LzwBufferStateStrc sBufState;
-    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_00779080);
+    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gSFileExplodeCritSect);
     if (!gpSFileExplodeWorkBuffer) {
       gpSFileExplodeWorkBuffer = SMem::SMemAlloc(sizeof(TDcmpStruct), ".\\SOURCE\\SFILE.CPP", 0x2c9, 0);
     }
@@ -201,7 +201,7 @@ int32_t __stdcall DecompressLzw(uint8_t * pDstData, uint8_t * pSrcData, int32_t 
     sBufState.nDstPos = 0;
     sBufState.nSrcSize = nSrcSize;
     _3rdparty::PKWARE::explode::explode((pfnPkwareRead)DecompressLzw_BufferRead, (pfnPkwareWrite)DecompressLzw_BufferWrite, (TDcmpStruct*)gpSFileExplodeWorkBuffer, &sBufState);
-    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_00779080);
+    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gSFileExplodeCritSect);
     return 1;
 }
 
@@ -458,14 +458,14 @@ static int32_t GetStreamPosition(D2StormAudioStreamRec * pStream) {
 }
 
 static void HandleAsyncReadError(D2StormAsyncOpStrc * pAsyncOp) {
-    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_00779068);
+    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gSFileCritSect);
     // codegen-chosen: assumed range facts the original's code relies on, and an early leave on a failed lock
     D2_ASSUME(pAsyncOp->pParentStream->nBufferSize - pAsyncOp->nStreamPos >= gnSFileWaveStreamBufferSize);
     DWORD nBytesRead;
     void** const ppLockedBuffer = &pAsyncOp->pChunkWritePtr;
     if (pAsyncOp->pStream->Lock(pAsyncOp->nStreamPos, gnSFileWaveStreamBufferSize, ppLockedBuffer, &nBytesRead, nullptr, nullptr, 0) < 0
         || nBytesRead != gnSFileWaveStreamBufferSize) {
-      LeaveCriticalSection(&lpCriticalSection_00779068);
+      LeaveCriticalSection(&gSFileCritSect);
       return;
     }
 
@@ -499,7 +499,7 @@ static void HandleAsyncReadError(D2StormAsyncOpStrc * pAsyncOp) {
       }
     }
 
-    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_00779068);
+    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gSFileCritSect);
 }
 
 // @blizzard BuildDefaultBasePath (SFILE.CPP)
@@ -913,7 +913,7 @@ uint32_t __stdcall AuthenticateArchiveEx(D2ArchiveStrc * pArchive, uint32_t * pd
     D2SsigContextStrc* pSsigContext;
     pSsigContext = 0;
     SSignature::VerifyStreamBegin(&pSsigContext, nModulusLen, nExponentLen);
-    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_00779068);
+    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gSFileCritSect);
     uint8_t* pReadBuffer;
     pReadBuffer = (uint8_t*)SMem::SMemAlloc(0x10000, ".\\SOURCE\\SFILE.CPP", 0xb33, 0);
     D2ArchiveStrc* pDVar1;
@@ -944,7 +944,7 @@ uint32_t __stdcall AuthenticateArchiveEx(D2ArchiveStrc * pArchive, uint32_t * pd
 
     cleanup:
     SMem::SMemFree(pReadBuffer, ".\\SOURCE\\SFILE.CPP", 0xb59, 0);
-    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_00779068);
+    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gSFileCritSect);
     nCallResult = SSignature::VerifyStreamFinish(pSsigContext, pModulusBytes, pExponentBytes);
     iVar3 = 1 + (nCallResult ? 4 : 0);
     *pdwAuthResult = iVar3;
@@ -962,10 +962,10 @@ uint32_t __stdcall SFileCalcFileCrc(LPCSTR szFileName) {
     D2_CHECK(*szFileName != '\0');
     D2_CHECKS_ASSUME_(*szFileName != '\0');
     D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
-    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_00779068);
+    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gSFileCritSect);
     HANDLE hFileResult = CreateFileA(szFileNameLocal, 0x80000000, 1, (LPSECURITY_ATTRIBUTES)0x0, 3, 0x8000000, (HANDLE)0x0);
     if (hFileResult == (HANDLE)-1) {
-      /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_00779068);
+      /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gSFileCritSect);
       return 0;
     }
 
@@ -988,7 +988,7 @@ uint32_t __stdcall SFileCalcFileCrc(LPCSTR szFileName) {
           }
 
           /* HANDLE hObject for CloseHandle */ CloseHandle(hFileResult);
-          /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_00779068);
+          /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gSFileCritSect);
           return 0;
         }
 
@@ -1002,7 +1002,7 @@ uint32_t __stdcall SFileCalcFileCrc(LPCSTR szFileName) {
     }
 
     /* HANDLE hObject for CloseHandle */ CloseHandle(hFileResult);
-    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_00779068);
+    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gSFileCritSect);
     return nFileName;
 }
 
@@ -1023,17 +1023,17 @@ BOOL __stdcall SFileDdaInitialize(IDirectSound * lpDS) {
     return 1;
 }
 
-// Sets archive priority by modifying the refcount at offset 0x258. Validates archive handle, then increments refcount if param2==0, decrements if param2!=0. Thread-safe via lpCriticalSection_00779068. Returns 1 on success, 0 on invalid handle.
+// Sets archive priority by modifying the refcount at offset 0x258. Validates archive handle, then increments refcount if param2==0, decrements if param2!=0. Thread-safe via gSFileCritSect. Returns 1 on success, 0 on invalid handle.
 int __stdcall SetArchivePriority(D2ArchiveStrc * pArchive, int32_t bDecrement) {
-    EnterCriticalSection(&lpCriticalSection_00779068);
+    EnterCriticalSection(&gSFileCritSect);
     int bValid = CheckArchiveHandle(pArchive, &pArchive);
     if (!bValid) {
-      LeaveCriticalSection(&lpCriticalSection_00779068);
+      LeaveCriticalSection(&gSFileCritSect);
       return 0;
     }
 
     pArchive->nPriority += bDecrement ? -1 : 1;
-    LeaveCriticalSection(&lpCriticalSection_00779068);
+    LeaveCriticalSection(&gSFileCritSect);
     return 1;
 }
 
@@ -1070,7 +1070,7 @@ void __stdcall SFileEnableSeekOptimization(BOOL bEnable) {
     gbSFileSeekOptimization = bEnable;
 }
 
-// Retrieves archive type and priority flag. Validates archive handle, then reads type from offset 0x118 into *param2 and priority flag (archive[0x110] == 3) into *param3. Thread-safe via lpCriticalSection_00779068. Returns 1 on success, 0 on invalid handle.
+// Retrieves archive type and priority flag. Validates archive handle, then reads type from offset 0x118 into *param2 and priority flag (archive[0x110] == 3) into *param3. Thread-safe via gSFileCritSect. Returns 1 on success, 0 on invalid handle.
 // @blizzard SFileGetArchiveInfo (SFILE.CPP)
 int __stdcall SFileGetArchiveInfo(D2ArchiveStrc * pArchive, int * pnArchiveType, uint32_t * pnIsPriority) {
     uint32_t* pnIsPrioritySaved = pnIsPriority;
@@ -1082,10 +1082,10 @@ int __stdcall SFileGetArchiveInfo(D2ArchiveStrc * pArchive, int * pnArchiveType,
       *pnIsPriority = 0;
     }
 
-    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_00779068);
+    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gSFileCritSect);
     int bValid = CheckArchiveHandle(pArchive, (D2ArchiveStrc**)&pnArchiveTypeSlot);
     if (!bValid) {
-      /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_00779068);
+      /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gSFileCritSect);
       return 0;
     }
     if (pnArchiveType) {
@@ -1095,7 +1095,7 @@ int __stdcall SFileGetArchiveInfo(D2ArchiveStrc * pArchive, int * pnArchiveType,
       *pnIsPrioritySaved = (uint32_t)(pnArchiveTypeSlot[0x44] == 3);
     }
 
-    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_00779068);
+    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gSFileCritSect);
     return 1;
 }
 
@@ -1113,15 +1113,15 @@ int __stdcall SFileGetArchiveName(D2ArchiveStrc * pArchive, char * szOutBuffer, 
     D2_CHECKS_BEGIN;
     D2_CHECK_BLANK(szOutBuffer, *szOutBuffer = '\0');
     D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
-    EnterCriticalSection(&lpCriticalSection_00779068);
+    EnterCriticalSection(&gSFileCritSect);
     int bValid = CheckArchiveHandle(pArchive, (D2ArchiveStrc**)&szOutBufferSlot);
     if (!bValid) {
-      /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_00779068);
+      /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gSFileCritSect);
       return 0;
     }
 
     SSTR::SStrCopy(szOutBuffer, szOutBufferSlot + 8, nBufferSize);
-    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_00779068);
+    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gSFileCritSect);
     return 1;
 }
 
@@ -1129,13 +1129,13 @@ int __stdcall SFileGetArchiveName(D2ArchiveStrc * pArchive, char * szOutBuffer, 
 // @wasnamed SFILE_GetFileName
 // @basis behaviour-confirmed, and a hard contradiction of the old name. Signature is (char *buffer, size_t size) - there is NO file handle anywhere in the body. It lazily initialises the global base-path buffer lpFilename_00778f28 via SFILE_InitBaseDirectory and copies it into the caller's buffer. The real SFileGetFileName takes a HANDLE and yields the name of an OPEN FILE; this function cannot be it. Same global is written by SFileSetBasePath (004164b0) and consumed by SFILE_BuildFullPath.
 int32_t __stdcall SFileGetBasePath(char * szText, int32_t nMaxLength) {
-    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_00779068);
+    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gSFileCritSect);
     if (szSFileBasePath[0] == '\0') {
       BuildDefaultBasePath();
     }
 
     SSTR::SStrCopy(szText, szSFileBasePath, nMaxLength);
-    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_00779068);
+    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gSFileCritSect);
     return 1;
 }
 
@@ -1144,49 +1144,49 @@ int32_t __stdcall SFileGetFileTime(D2MPQFileStrc * pArchive, void * pFileTime) {
     D2_CHECKS_BEGIN;
     D2_CHECK_BLANK(pFileTime, *(D2ArchiveStrc**)pFileTime = 0);
     D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
-    EnterCriticalSection(&lpCriticalSection_00779068);
+    EnterCriticalSection(&gSFileCritSect);
     int bIsValidHandle = CheckFileHandle(pArchive, &pFileTimeSlot);
     /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ if (!bIsValidHandle) {
-      LeaveCriticalSection(&lpCriticalSection_00779068);
+      LeaveCriticalSection(&gSFileCritSect);
       return 0;
     }
 
     *(D2ArchiveStrc**)pFileTime = pFileTimeSlot->pArchive;
-    LeaveCriticalSection(&lpCriticalSection_00779068);
+    LeaveCriticalSection(&gSFileCritSect);
     return 1;
 }
 
 // @blizzard GetFileCrc (D2R Storm\Archive\src\MPQ\SFile.cpp trace "GetFileCrc()")
 // Returns the open MPQ file's (attributes) CRC32, 0 for a bad handle or a file read from disk.
 int32_t __stdcall GetFileCrc(D2MPQFileStrc * hFile) {
-    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_00779068);
+    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gSFileCritSect);
     int bIsValidHandle = CheckFileHandle(hFile, &hFile);
     if (!bIsValidHandle) {
-      /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_00779068);
+      /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gSFileCritSect);
       return 0;
     }
     if (hFile->hFile != INVALID_HANDLE_VALUE) {
-      LeaveCriticalSection(&lpCriticalSection_00779068);
+      LeaveCriticalSection(&gSFileCritSect);
       return 0;
     }
 
     int32_t dwCrc;
     dwCrc = (int32_t)hFile->pBlockEntry->dwCRC32;
-    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_00779068);
+    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gSFileCritSect);
     return dwCrc;
 }
 
 // @blizzard GetFileMD5 (D2R Storm\Archive\src\MPQ\SFile.cpp trace "GetFileMD5()")
 // Copies the open MPQ file's 16-byte (attributes) MD5 to pMD5Out; 0 for a bad handle or a file read from disk.
 int __stdcall GetFileMD5(D2MPQFileStrc * hFile, uint32_t * pMD5Out) {
-    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_00779068);
+    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gSFileCritSect);
     int bIsValidHandle = CheckFileHandle(hFile, &hFile);
     /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ if (!bIsValidHandle) {
-      LeaveCriticalSection(&lpCriticalSection_00779068);
+      LeaveCriticalSection(&gSFileCritSect);
       return 0;
     }
     if (hFile->hFile != INVALID_HANDLE_VALUE) {
-      LeaveCriticalSection(&lpCriticalSection_00779068);
+      LeaveCriticalSection(&gSFileCritSect);
       return 0;
     }
 
@@ -1195,7 +1195,7 @@ int __stdcall GetFileMD5(D2MPQFileStrc * hFile, uint32_t * pMD5Out) {
     pMD5Out[1] = pMD5[1];
     pMD5Out[2] = pMD5[2];
     pMD5Out[3] = pMD5[3];
-    LeaveCriticalSection(&lpCriticalSection_00779068);
+    LeaveCriticalSection(&gSFileCritSect);
     return 1;
 }
 
@@ -1219,15 +1219,15 @@ int __stdcall SFileGetFileName(D2MPQFileStrc * pFile, char * szText, int32_t nBu
     D2_CHECKS_BEGIN;
     D2_CHECK_BLANK(szText, *szText = '\0');
     D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
-    EnterCriticalSection(&lpCriticalSection_00779068);
+    EnterCriticalSection(&gSFileCritSect);
     int bIsValidHandle = CheckFileHandle(pFile, (D2MPQFileStrc**)&szTextSlot);
     if (!bIsValidHandle) {
-      /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_00779068);
+      /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gSFileCritSect);
       return 0;
     }
 
     SSTR::SStrCopy(szText, szTextSlot + 8, nBufferSize);
-    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_00779068);
+    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gSFileCritSect);
     return 1;
 }
 
@@ -1246,10 +1246,10 @@ int __stdcall CopyFileRecordNameOrAlias(D2MPQFileStrc * pArchive, char * szOutNa
     D2_CHECKS_BEGIN;
     D2_CHECK_BLANK(szOutName, *szOutName = '\0');
     D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
-    EnterCriticalSection(&lpCriticalSection_00779068);
+    EnterCriticalSection(&gSFileCritSect);
     int bIsValidHandle = CheckFileHandle(pArchive, (D2MPQFileStrc**)&szOutNameSlot);
     if (!bIsValidHandle) {
-      /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_00779068);
+      /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gSFileCritSect);
       return 0;
     }
     if (((D2MPQFileStrc*)szOutNameSlot)->szFilePath) {
@@ -1259,7 +1259,7 @@ int __stdcall CopyFileRecordNameOrAlias(D2MPQFileStrc * pArchive, char * szOutNa
     }
 
     SSTR::SStrCopy(szOutName, szBufferInput, nBufferOutputLength);
-    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_00779068);
+    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gSFileCritSect);
     return 1;
 }
 
@@ -1279,14 +1279,14 @@ int __stdcall SFileGetFileCompressedSize(D2MPQFileStrc * pArchive, void * pdwSiz
       *(uint32_t*)pdwSizeHigh = 0;
     }
 
-    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_00779068);
+    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gSFileCritSect);
     D2MPQFileStrc * pFileSlot;
     int bIsValidHandle = CheckFileHandle(pArchive, &pFileSlot);
     if (bIsValidHandle && (intptr_t)pFileSlot->hFile == -1) {
       pArchiveName = pFileSlot->pBlockEntry->dwCompressedSize;
     }
 
-    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_00779068);
+    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gSFileCritSect);
     return pArchiveName;
 }
 
@@ -1299,20 +1299,20 @@ DWORD __stdcall SFileGetFileSize(D2MPQFileStrc * pMPQFile, LPDWORD pdwFileSizeHi
       *pdwFileSizeHigh = 0;
     }
 
-    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_00779068);
+    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gSFileCritSect);
     int bIsValidHandle = CheckFileHandle(pMPQFile, &pFileSlot);
     if (!bIsValidHandle) {
-      /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_00779068);
+      /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gSFileCritSect);
       return -1;
     }
     /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ if ((intptr_t)pFileSlot->hFile != -1) {
-      LeaveCriticalSection(&lpCriticalSection_00779068);
+      LeaveCriticalSection(&gSFileCritSect);
       /* LPDWORD lpFileSizeHigh for GetFileSize */ /* HANDLE hFile for GetFileSize */ dwFileSize = GetFileSize(pFileSlot->hFile, pdwFileSizeHigh);
       return dwFileSize;
     }
 
     dwFileSize = pFileSlot->pBlockEntry->dwFileSize;
-    LeaveCriticalSection(&lpCriticalSection_00779068);
+    LeaveCriticalSection(&gSFileCritSect);
     return dwFileSize;
 }
 
@@ -1321,15 +1321,15 @@ int __stdcall GetFileTimestamp(D2MPQFileStrc * pArchive, LPFILETIME pFileTime) {
     D2_CHECKS_BEGIN;
     D2_CHECK(pFileTime);
     D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
-    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_00779068);
+    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gSFileCritSect);
     int bIsValidHandle = CheckFileHandle(pArchive, &pFileSlot);
     if (!bIsValidHandle) {
-      /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_00779068);
+      /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gSFileCritSect);
       return 0;
     }
     /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ if ((intptr_t)pFileSlot->hFile != -1) {
       BOOL bGotFileTime;
-      LeaveCriticalSection(&lpCriticalSection_00779068);
+      LeaveCriticalSection(&gSFileCritSect);
       /* LPFILETIME lpLastWriteTime for GetFileTime */ /* LPFILETIME lpLastAccessTime for GetFileTime */ /* LPFILETIME lpCreationTime for GetFileTime */ /* HANDLE hFile for GetFileTime */ bGotFileTime = GetFileTime(pFileSlot->hFile, (LPFILETIME)0x0, (LPFILETIME)0x0, pFileTime);
       return bGotFileTime;
     }
@@ -1337,7 +1337,7 @@ int __stdcall GetFileTimestamp(D2MPQFileStrc * pArchive, LPFILETIME pFileTime) {
     D2MPQBlockEntryStrc * pBlockEntry = pFileSlot->pBlockEntry;
     pFileTime->dwLowDateTime = pBlockEntry->ftFileTime.dwLowDateTime;
     pFileTime->dwHighDateTime = pBlockEntry->ftFileTime.dwHighDateTime;
-    LeaveCriticalSection(&lpCriticalSection_00779068);
+    LeaveCriticalSection(&gSFileCritSect);
     return 1;
 }
 
@@ -1373,13 +1373,13 @@ int32_t __stdcall SFileSetBasePath(char * szText) {
         return 0;
       }
 
-      EnterCriticalSection(&lpCriticalSection_00779068);
+      EnterCriticalSection(&gSFileCritSect);
       SSTR::SStrCopy(szSFileBasePath, szText, 0x104);
       if (!bHasBackslash) {
         SSTR::SStrPack(szSFileBasePath, "\\", 0x104);
       }
 
-      LeaveCriticalSection(&lpCriticalSection_00779068);
+      LeaveCriticalSection(&gSFileCritSect);
     }
 
     return 1;
@@ -1406,14 +1406,14 @@ DWORD __stdcall SFileSetFilePointer(D2MPQFileStrc * pMPQFile, int32_t nDistanceT
       return -1;
     }
 
-    EnterCriticalSection(&lpCriticalSection_00779068);
+    EnterCriticalSection(&gSFileCritSect);
     D2MPQFileStrc * pFileSlot;
     if (!CheckFileHandle(pMPQFile, &pFileSlot)) {
-      LeaveCriticalSection(&lpCriticalSection_00779068);
+      LeaveCriticalSection(&gSFileCritSect);
       return -1;
     }
     if ((intptr_t)pFileSlot->hFile != -1) {
-      LeaveCriticalSection(&lpCriticalSection_00779068);
+      LeaveCriticalSection(&gSFileCritSect);
       return SetFilePointer(pFileSlot->hFile, nDistanceToMove, nullptr, dwMoveMethod);
     }
 
@@ -1440,7 +1440,7 @@ DWORD __stdcall SFileSetFilePointer(D2MPQFileStrc * pMPQFile, int32_t nDistanceT
     pFileSlot->nBytesRead = 0;
     pFileSlot->nBufferSize = 0;
     DWORD dwResult = pFileSlot->nFilePos;
-    LeaveCriticalSection(&lpCriticalSection_00779068);
+    LeaveCriticalSection(&gSFileCritSect);
     return dwResult;
 }
 
@@ -1626,7 +1626,7 @@ void __fastcall TSListInitTerminator5(StormLinkedListStrc * pList) {
     pList->head.pNext = ~(uintptr_t)pSVar1;
 }
 
-int __fastcall Unknown4(intptr_t param_1) {
+int __fastcall CheckArchiveHasBaseArchive2(intptr_t param_1) {
     if (param_1 && ((D2ArchiveStrc*)param_1)->pBaseArchive) {
       return 1;
     }
@@ -1634,7 +1634,7 @@ int __fastcall Unknown4(intptr_t param_1) {
     return 0;
 }
 
-int __fastcall Unknown5(intptr_t param_1) {
+int __fastcall CheckArchiveDontCloseHandle2(intptr_t param_1) {
     if (param_1 && ((D2ArchiveStrc*)param_1)->bDontCloseHandle) {
       return 1;
     }
@@ -2496,7 +2496,7 @@ BOOL __stdcall SFileDdaGetPos(D2MPQFileStrc * pFile, uint32_t * pdwCurrentPos, u
     BOOL nResult = 0;
     uint32_t nPosition = 0;
     uint32_t nSize = 0;
-    EnterCriticalSection(&lpCriticalSection_00779068);
+    EnterCriticalSection(&gSFileCritSect);
     if (CheckFileHandle(pFile, &pFile)) {
       D2StormAudioStreamRec* pStream;
       for (pStream = (D2StormAudioStreamRec*)STORMLIST_Head(&gSFileStreamRecordList); pStream; pStream = (intptr_t)pStream->pNext > 0 ? pStream->pNext : nullptr) {
@@ -2529,7 +2529,7 @@ BOOL __stdcall SFileDdaGetPos(D2MPQFileStrc * pFile, uint32_t * pdwCurrentPos, u
       *pdwEndPos = nSize;
     }
 
-    LeaveCriticalSection(&lpCriticalSection_00779068);
+    LeaveCriticalSection(&gSFileCritSect);
     return nResult;
 }
 
@@ -2541,10 +2541,10 @@ BOOL __stdcall SFileDdaGetVolume(D2MPQFileStrc * hFile, int32_t * plVolume, int3
       *plPan = 0;
     }
 
-    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_00779068);
+    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gSFileCritSect);
     int pRecord = CheckFileHandle(hFile, &hFile);
     if (!pRecord) {
-      /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_00779068);
+      /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gSFileCritSect);
       return 0;
     }
 
@@ -2566,7 +2566,7 @@ BOOL __stdcall SFileDdaGetVolume(D2MPQFileStrc * hFile, int32_t * plVolume, int3
             *plPan = pStream->lPan;
           }
 
-          /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_00779068);
+          /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gSFileCritSect);
           return 1;
         }
 
@@ -2575,15 +2575,15 @@ BOOL __stdcall SFileDdaGetVolume(D2MPQFileStrc * hFile, int32_t * plVolume, int3
     }
 
     SErr::SErrSetLastError(0x85100072);
-    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_00779068);
+    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gSFileCritSect);
     return 0;
 }
 
 BOOL __stdcall SFileDdaSetVolume(D2MPQFileStrc * hFile, int32_t lVolume, int32_t lPan) {
-    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_00779068);
+    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gSFileCritSect);
     int pRecord = CheckFileHandle(hFile, &hFile);
     if (!pRecord) {
-      /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_00779068);
+      /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gSFileCritSect);
       return 0;
     }
 
@@ -2600,7 +2600,7 @@ BOOL __stdcall SFileDdaSetVolume(D2MPQFileStrc * hFile, int32_t lVolume, int32_t
             pStream->pStream->SetPan(lPan);
           }
 
-          /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_00779068);
+          /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gSFileCritSect);
           return 1;
         }
 
@@ -2608,7 +2608,7 @@ BOOL __stdcall SFileDdaSetVolume(D2MPQFileStrc * hFile, int32_t lVolume, int32_t
       } while ((intptr_t)pStream > 0 && pStream);
     }
 
-    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_00779068);
+    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gSFileCritSect);
     SErr::SErrSetLastError(0x85100072);
     return 0;
 }
@@ -2620,10 +2620,10 @@ int __stdcall SFileFileExistsEx(D2ArchiveStrc * pArchive, char * szFileName, uin
     D2_CHECK(*szFileName != '\0');
     D2_CHECKS_ASSUME_(*szFileName != '\0');
     D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
-    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_00779068);
+    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gSFileCritSect);
     Initialize();
     int nResult = GetFileBlockEntry(pArchive, szFileName, dwSearchFlags, nullptr, nullptr, nullptr);
-    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_00779068);
+    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gSFileCritSect);
     return nResult;
 }
 
@@ -3590,11 +3590,11 @@ int __stdcall EnumFilesInternal(D2ArchiveStrc * pArchive, char * szText, int nPr
       return 0;
     }
 
-    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_00779068);
+    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gSFileCritSect);
     Initialize();
     if (!pArchive) {
       SErr::SErrSetLastError(0x57);
-      /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_00779068);
+      /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gSFileCritSect);
       return 0;
     }
 
@@ -3618,7 +3618,7 @@ int __stdcall EnumFilesInternal(D2ArchiveStrc * pArchive, char * szText, int nPr
 
     SFILE_LinkArchiveBefore(pArchiveRecord, pExisting);
     /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ *ppArchive = pArchiveRecord;
-    LeaveCriticalSection(&lpCriticalSection_00779068);
+    LeaveCriticalSection(&gSFileCritSect);
     return 1;
 }
 
@@ -3663,7 +3663,7 @@ int __stdcall SFileOpenFileEx(D2ArchiveStrc * pArchive, char * szFileName, uint3
     D2_CHECKS_ASSUME_(*szFileName != '\0');
     D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
 
-    EnterCriticalSection(&lpCriticalSection_00779068);
+    EnterCriticalSection(&gSFileCritSect);
     Initialize();
 
     D2MPQBlockEntryStrc* pBlockEntry;
@@ -3726,7 +3726,7 @@ int __stdcall SFileOpenFileEx(D2ArchiveStrc * pArchive, char * szFileName, uint3
       }
     }
 
-    LeaveCriticalSection(&lpCriticalSection_00779068);
+    LeaveCriticalSection(&gSFileCritSect);
     if (nResult && fpSFileOpenCallback) {
       fpSFileOpenCallback(szFileName, gpSFileOpenCallbackParam);
     }
@@ -3802,7 +3802,7 @@ static D2StormAsyncOpStrc * __stdcall IssueRequest(D2MPQFileStrc * pMPQFile, uin
     D2_CHECKS_END(SErr::SErrSetLastError(0x57), nullptr);
     D2StormAsyncOpStrc* pRequest;
 
-    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_00779068);
+    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gSFileCritSect);
     D2StormAsyncOpStrc* pNewNode = (D2StormAsyncOpStrc*)SMem::SMemAlloc(sizeof(D2StormAsyncOpStrc), sRTTI_REQUEST_AllocTag, -2, 8);
     if (pNewNode) {
       pNewNode->pPrevLink = 0;
@@ -3852,7 +3852,7 @@ static D2StormAsyncOpStrc * __stdcall IssueRequest(D2MPQFileStrc * pMPQFile, uin
       pParentStream->nRefCount++;
     }
 
-    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_00779068);
+    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gSFileCritSect);
     if (bIsLastChunk) {
       /* HANDLE hEvent for SetEvent */ SetEvent(ghAsyncIOEvent);
     }
@@ -3864,11 +3864,11 @@ static D2StormAsyncOpStrc * __stdcall IssueRequest(D2MPQFileStrc * pMPQFile, uin
 // 1.14d mac: 00012401
 int __stdcall SFileCloseFile(D2MPQFileStrc * pMPQFile) {
     uint32_t* pRefCount;
-    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_00779068);
+    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gSFileCritSect);
     int nValid = CheckFileHandle(pMPQFile, &pMPQFile);
     D2MPQFileStrc* pObject = pMPQFile;
     if (!nValid) {
-      /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_00779068);
+      /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gSFileCritSect);
       return 0;
     }
 
@@ -3895,7 +3895,7 @@ int __stdcall SFileCloseFile(D2MPQFileStrc * pMPQFile) {
       }
     }
 
-    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_00779068);
+    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gSFileCritSect);
     return 1;
 }
 
@@ -3937,10 +3937,10 @@ D2StormAudioStreamRec * __fastcall DeleteAudioStream(D2StormAudioStreamRec * pAu
 
 // @blizzard SFileCloseArchive (SFILE.CPP)
 int __stdcall SFileCloseArchive(D2ArchiveStrc * pArchive) {
-    EnterCriticalSection(&lpCriticalSection_00779068);
+    EnterCriticalSection(&gSFileCritSect);
     D2ArchiveStrc* pObject;
     if (!CheckArchiveHandle(pArchive, &pObject)) {
-      LeaveCriticalSection(&lpCriticalSection_00779068);
+      LeaveCriticalSection(&gSFileCritSect);
       return 0;
     }
     if (pArchive) {
@@ -3977,7 +3977,7 @@ int __stdcall SFileCloseArchive(D2ArchiveStrc * pArchive) {
       SMem::SMemFree(pObject, "delete", -1, 0);
     }
 
-    LeaveCriticalSection(&lpCriticalSection_00779068);
+    LeaveCriticalSection(&gSFileCritSect);
     return 1;
 }
 
@@ -4123,16 +4123,16 @@ void __stdcall CheckAudioStreams() {
 // Shuts down async I/O subsystem by setting gbSFileAsyncIOShutdown shutdown flag, waiting for gpCurrentAsyncIORequest to finish (10ms polling, timeout when worker thread dies), then iterating gSFileStreamRecordList.pNext linked list to unlink, decrement refcount, and free all pending async file requests. Frees file record data when refcount hits zero.
 // 1.14d mac: 000131d7
 BOOL __stdcall SFileDdaDestroy() {
-    EnterCriticalSection(&lpCriticalSection_00779068);
+    EnterCriticalSection(&gSFileCritSect);
     gbSFileAsyncIOShutdown = 1;
-    LeaveCriticalSection(&lpCriticalSection_00779068);
+    LeaveCriticalSection(&gSFileCritSect);
     while (ghAsyncIOThread && (gpCurrentAsyncIORequest || STORMLIST_GetHead(&gSFileAsyncReqQueue))) {
       if (WaitForSingleObject(ghAsyncIOThread, 10) != WAIT_TIMEOUT) {
         break;
       }
     }
 
-    EnterCriticalSection(&lpCriticalSection_00779068);
+    EnterCriticalSection(&gSFileCritSect);
     AUDIOSTREAM* pStream = (AUDIOSTREAM*)gSFileStreamRecordList.head.pNext;
     if ((intptr_t)pStream > 0) {
       do {
@@ -4147,7 +4147,7 @@ BOOL __stdcall SFileDdaDestroy() {
 
     g_pDirectSound = nullptr;
     gbSFileAsyncIOShutdown = 0;
-    LeaveCriticalSection(&lpCriticalSection_00779068);
+    LeaveCriticalSection(&gSFileCritSect);
     return 1;
 }
 
@@ -4274,7 +4274,7 @@ int __stdcall CancelRequest(void * hFileHandle, D2MPQFileStrc * pMPQFile) {
       return 0;
     }
 
-    EnterCriticalSection(&lpCriticalSection_00779068);
+    EnterCriticalSection(&gSFileCritSect);
     int nCancelled = 0;
     REQUEST* pRequest = gSFileAsyncReqQueue.head.pNext <= 0 ? nullptr : (REQUEST*)gSFileAsyncReqQueue.head.pNext;
     while ((intptr_t)pRequest > 0) {
@@ -4293,7 +4293,7 @@ int __stdcall CancelRequest(void * hFileHandle, D2MPQFileStrc * pMPQFile) {
       }
     }
 
-    LeaveCriticalSection(&lpCriticalSection_00779068);
+    LeaveCriticalSection(&gSFileCritSect);
     return nCancelled;
 }
 
@@ -4369,7 +4369,7 @@ DWORD __stdcall CdThreadProc(void * lpThreadParam) {
         nThrottleDelay = gnSFileDataChunkSize * 1000 / gnSFileAsyncBudgetBytesPerSec;
       }
 
-      EnterCriticalSection(&lpCriticalSection_00779068);
+      EnterCriticalSection(&gSFileCritSect);
       for (StormEventRecStrc* pEvent = gSFileAudioStreamList.head.pNext <= 0 ? nullptr : (StormEventRecStrc*)gSFileAudioStreamList.head.pNext; (intptr_t)pEvent > 0; ) {
         SetEvent(pEvent->hEvent);
         pEvent = vc8_thiscall(RemoveAsyncRequestFromQueue)(&gSFileAudioStreamList, pEvent);
@@ -4384,7 +4384,7 @@ DWORD __stdcall CdThreadProc(void * lpThreadParam) {
       if (!pRequest || nWaitTime > 1000) {
         D2StormAsyncOpStrc* pReady = pPriorityRequest;
         if (!pReady || dwNow - dwLastTick < nThrottleDelay) {
-          LeaveCriticalSection(&lpCriticalSection_00779068);
+          LeaveCriticalSection(&gSFileCritSect);
           WaitForSingleObject(ghAsyncIOEvent, pReady ? nThrottleDelay - dwNow + dwLastTick : 250);
           continue;
         }
@@ -4396,7 +4396,7 @@ DWORD __stdcall CdThreadProc(void * lpThreadParam) {
       pLastArchive = pRequest->pFile->pArchive;
       nLastSeekPos = pRequest->nSeekFilePos;
       STORMLINK_Unlink((StormLinkStrc*)pRequest);
-      LeaveCriticalSection(&lpCriticalSection_00779068);
+      LeaveCriticalSection(&gSFileCritSect);
       uint8_t* pReadBuffer = (uint8_t*)gpCurrentAsyncIORequest->pChunkWritePtr;
       if (gpCurrentAsyncIORequest->pStream) {
         pReadBuffer = (uint8_t*)ghAsyncIOCompletionPort;
@@ -4433,12 +4433,12 @@ DWORD __stdcall CdThreadProc(void * lpThreadParam) {
       }
 
       HANDLE hEvent = gpCurrentAsyncIORequest->hCompletionEvent;
-      EnterCriticalSection(&lpCriticalSection_00779068);
+      EnterCriticalSection(&gSFileCritSect);
       if (gpCurrentAsyncIORequest->bAutoFree) {
         delete (REQUEST*)gpCurrentAsyncIORequest;
       }
       gpCurrentAsyncIORequest = nullptr;
-      LeaveCriticalSection(&lpCriticalSection_00779068);
+      LeaveCriticalSection(&gSFileCritSect);
       if (hEvent) {
         SetEvent(hEvent);
       }
@@ -4456,15 +4456,15 @@ void __stdcall CreateCdThread() {
     }
 
     /* LPCSTR lpName for CreateEventA */ /* BOOL bInitialState for CreateEventA */ /* BOOL bManualReset for CreateEventA */ /* LPSECURITY_ATTRIBUTES lpEventAttributes for CreateEventA */ ghAsyncIOEvent = CreateEventA((LPSECURITY_ATTRIBUTES)0x0, 0, 0, (LPCSTR)0x0);
-    /* LPDWORD lpThreadId for CreateThread */ /* DWORD dwCreationFlags for CreateThread */ /* LPVOID lpParameter for CreateThread */ /* LPTHREAD_START_ROUTINE lpStartAddress for CreateThread */ /* SIZE_T dwStackSize for CreateThread */ /* LPSECURITY_ATTRIBUTES lpThreadAttributes for CreateThread */ ghAsyncIOThread = CreateThread((LPSECURITY_ATTRIBUTES)0x0, 0, (LPTHREAD_START_ROUTINE)CdThreadProc, (LPVOID)0x0, 0, (LPDWORD)&lpThreadId_00779040);
+    /* LPDWORD lpThreadId for CreateThread */ /* DWORD dwCreationFlags for CreateThread */ /* LPVOID lpParameter for CreateThread */ /* LPTHREAD_START_ROUTINE lpStartAddress for CreateThread */ /* SIZE_T dwStackSize for CreateThread */ /* LPSECURITY_ATTRIBUTES lpThreadAttributes for CreateThread */ ghAsyncIOThread = CreateThread((LPSECURITY_ATTRIBUTES)0x0, 0, (LPTHREAD_START_ROUTINE)CdThreadProc, (LPVOID)0x0, 0, (LPDWORD)&gdwCdThreadId);
     /* int nPriority for SetThreadPriority */ /* HANDLE hThread for SetThreadPriority */ SetThreadPriority(ghAsyncIOThread, 1);
 }
 
 int __fastcall GetCdThread(DWORD * pThreadId, HANDLE * pThreadHandle) {
     CreateCdThread();
     HANDLE pvVar1 = ghAsyncIOThread;
-    DWORD DVar2 = lpThreadId_00779040;
-    *pThreadId = lpThreadId_00779040;
+    DWORD DVar2 = gdwCdThreadId;
+    *pThreadId = gdwCdThreadId;
     *pThreadHandle = pvVar1;
     return DVar2;
 }
@@ -4476,7 +4476,7 @@ static void SetRequestUrgentByBuffer(void * pReadBuffer, BOOL bUrgent) {
       return;
     }
 
-    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_00779068);
+    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gSFileCritSect);
     D2StormAsyncOpStrc* iterate_delete;
     // ITERATELIST: the macro's second loop variable iterate_delete is never set here.
     for (pAsyncRequest = (D2StormAsyncOpStrc*)STORMLIST_Head(&gSFileAsyncReqQueue), iterate_delete = nullptr; (intptr_t)pAsyncRequest > 0; iterate_delete ? (pAsyncRequest = nullptr, iterate_delete = nullptr, pAsyncRequest) : pAsyncRequest = pAsyncRequest->pNext) {
@@ -4485,7 +4485,7 @@ static void SetRequestUrgentByBuffer(void * pReadBuffer, BOOL bUrgent) {
       }
     }
 
-    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_00779068);
+    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gSFileCritSect);
 }
 
 // Cancels async request without returning status. Validates handle (sets 0x57 if zero), then calls SFILE_CancelAsyncRequest(param1, 0). Called by Free to silently cancel pending I/O during cleanup.
@@ -4513,10 +4513,10 @@ BOOL __stdcall SFileDdaEnd(D2MPQFileStrc * hFile) {
     D2StormAudioStreamRec* pCurrentRequest;
     uint32_t* pRefCount;
     D2StormAudioStreamRec* pUnlinkNext;
-    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_00779068);
+    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gSFileCritSect);
     int bValidHandle = CheckFileHandle(hFile, &hFile);
     if (!bValidHandle) {
-      /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_00779068);
+      /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gSFileCritSect);
       return 0;
     }
 
@@ -4553,7 +4553,7 @@ BOOL __stdcall SFileDdaEnd(D2MPQFileStrc * hFile) {
     }
 
     /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ hFile->bStreamActive = 0;
-    LeaveCriticalSection(&lpCriticalSection_00779068);
+    LeaveCriticalSection(&gSFileCritSect);
     return 1;
 }
 
@@ -4582,10 +4582,10 @@ int __stdcall SFileReadFileEx2(D2MPQFileStrc * pFileHandle, void * pOutputBuffer
     D2_CHECK(pOutputBuffer);
     D2_CHECKS_ASSUME_(pOutputBuffer);
     D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
-    EnterCriticalSection(&lpCriticalSection_00779068);
+    EnterCriticalSection(&gSFileCritSect);
     D2MPQFileStrc* pFile;
     if (!CheckFileHandle(pFileHandle, &pFile)) {
-      LeaveCriticalSection(&lpCriticalSection_00779068);
+      LeaveCriticalSection(&gSFileCritSect);
       return 0;
     }
     if (!nBytesToRead) {
@@ -4593,12 +4593,12 @@ int __stdcall SFileReadFileEx2(D2MPQFileStrc * pFileHandle, void * pOutputBuffer
         SetEvent(lpOverlapped->hEvent);
       }
 
-      LeaveCriticalSection(&lpCriticalSection_00779068);
+      LeaveCriticalSection(&gSFileCritSect);
       return 1;
     }
     if (pFile->hFile != INVALID_HANDLE_VALUE && !lpOverlapped) {
       int nResult = SyncReadFile(pOutputBuffer, nBytesToRead, pBytesRead, pFile, -1);
-      LeaveCriticalSection(&lpCriticalSection_00779068);
+      LeaveCriticalSection(&gSFileCritSect);
       return nResult;
     }
 
@@ -4618,7 +4618,7 @@ int __stdcall SFileReadFileEx2(D2MPQFileStrc * pFileHandle, void * pOutputBuffer
           SErr::SErrDisplayError(0x85100083, pFile->szFileName, -4, nullptr, 0, 1);
         }
 
-        LeaveCriticalSection(&lpCriticalSection_00779068);
+        LeaveCriticalSection(&gSFileCritSect);
         return 1;
       }
     }
@@ -4638,7 +4638,7 @@ int __stdcall SFileReadFileEx2(D2MPQFileStrc * pFileHandle, void * pOutputBuffer
         SetEvent(lpOverlapped->hEvent);
       }
 
-      LeaveCriticalSection(&lpCriticalSection_00779068);
+      LeaveCriticalSection(&gSFileCritSect);
       return 1;
     }
 
@@ -4669,13 +4669,13 @@ int __stdcall SFileReadFileEx2(D2MPQFileStrc * pFileHandle, void * pOutputBuffer
         }
       }
 
-      LeaveCriticalSection(&lpCriticalSection_00779068);
+      LeaveCriticalSection(&gSFileCritSect);
       if (lpOverlapped) {
         return 1;
       }
 
       WaitForSingleObject(hEvent, INFINITE);
-      EnterCriticalSection(&lpCriticalSection_00779068);
+      EnterCriticalSection(&gSFileCritSect);
       CloseHandle(hEvent);
       nBytesAvail += pRequest->nChunkBytesRead;
       ((REQUEST*)pRequest)->~REQUEST();
@@ -4699,12 +4699,12 @@ int __stdcall SFileReadFileEx2(D2MPQFileStrc * pFileHandle, void * pOutputBuffer
         SErr::SErrDisplayError(0x85100083, pFile->szFileName, -4, nullptr, 0, 1);
       }
 
-      LeaveCriticalSection(&lpCriticalSection_00779068);
+      LeaveCriticalSection(&gSFileCritSect);
       return 1;
     }
 
     SErr::SErrSetLastError(0x26);
-    LeaveCriticalSection(&lpCriticalSection_00779068);
+    LeaveCriticalSection(&gSFileCritSect);
     return 0;
 }
 
@@ -4874,10 +4874,10 @@ BOOL __stdcall SFileDdaBeginEx(D2MPQFileStrc * hFile, uint32_t dwBufferBytes, ui
       return 0;
     }
 
-    EnterCriticalSection(&lpCriticalSection_00779068);
+    EnterCriticalSection(&gSFileCritSect);
     D2MPQFileStrc* pValidatedFile;
     if (!CheckFileHandle(hFile, &pValidatedFile)) {
-      LeaveCriticalSection(&lpCriticalSection_00779068);
+      LeaveCriticalSection(&gSFileCritSect);
       return 0;
     }
     if (pValidatedFile->bStreamActive) {
@@ -4885,7 +4885,7 @@ BOOL __stdcall SFileDdaBeginEx(D2MPQFileStrc * hFile, uint32_t dwBufferBytes, ui
     }
     if (!((gnSFileDirectAccessFlags | dwFlags) & 1) && (pValidatedFile->hFile != INVALID_HANDLE_VALUE || !pValidatedFile->pArchive)) {
       SErr::SErrSetLastError(0x8510006f);
-      LeaveCriticalSection(&lpCriticalSection_00779068);
+      LeaveCriticalSection(&gSFileCritSect);
       return 0;
     }
     if (!gnSSystemWaveBufferSize) {
@@ -4900,7 +4900,7 @@ BOOL __stdcall SFileDdaBeginEx(D2MPQFileStrc * hFile, uint32_t dwBufferBytes, ui
         pValidatedFile->pArchive->nArchiveType = 2;
       }
     }
-    LeaveCriticalSection(&lpCriticalSection_00779068);
+    LeaveCriticalSection(&gSFileCritSect);
 
     uint32_t nAlignRemainder = (gnSFileWaveStreamBufferSize - 1) & dwBufferBytes;
     if (nAlignRemainder) {
@@ -4967,7 +4967,7 @@ BOOL __stdcall SFileDdaBeginEx(D2MPQFileStrc * hFile, uint32_t dwBufferBytes, ui
             lpDSB->SetPan(lPan);
           }
 
-          EnterCriticalSection(&lpCriticalSection_00779068);
+          EnterCriticalSection(&gSFileCritSect);
           D2StormAudioStreamRec* pAudioStreamRec = (D2StormAudioStreamRec*)vc8_thiscall(AllocFileRecord4)((int**)&gSFileStreamRecordList, 2, 0, 0);
           pAudioStreamRec->pMpqFile = pValidatedFile;
           pAudioStreamRec->nBufferSize = dwBufferBytes;
@@ -4988,7 +4988,7 @@ BOOL __stdcall SFileDdaBeginEx(D2MPQFileStrc * hFile, uint32_t dwBufferBytes, ui
           pValidatedFile->nRefCount++;
           lpDSB->SetCurrentPosition(0);
           pValidatedFile->bStreamActive = 1;
-          LeaveCriticalSection(&lpCriticalSection_00779068);
+          LeaveCriticalSection(&gSFileCritSect);
           CreateCdThread();
           SetEvent(ghAsyncIOEvent);
           return 1;
@@ -5084,9 +5084,9 @@ int __fastcall OpenArchive(D2ArchiveStrc * ppArchive, uint32_t nFlags, int32_t b
     }
 
     *ppArchiveOut = ppArchive;
-    LeaveCriticalSection(&lpCriticalSection_00779068);
+    LeaveCriticalSection(&gSFileCritSect);
     ReadAdditionalAttributes(ppArchive, ppArchive->pBlockTable, ppArchive->pMpqHeader->dwBlockTableSize);
-    EnterCriticalSection(&lpCriticalSection_00779068);
+    EnterCriticalSection(&gSFileCritSect);
     return 1;
 }
 
@@ -5114,7 +5114,7 @@ int __stdcall SFileOpenArchive(char * szArchiveName, uint32_t nPriority, uint32_
     D2_CHECKS_ASSUME_(*szArchiveName != '\0');
     D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
 
-    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_00779068);
+    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gSFileCritSect);
     Initialize();
     SSTR::SStrCopy(szFullPath, szArchiveName, 0x104);
     szFullPath[0x103] = '\0';
@@ -5169,14 +5169,14 @@ int __stdcall SFileOpenArchive(char * szArchiveName, uint32_t nPriority, uint32_
         pArchive->nArchiveFileSize = DVar1;
         pArchive->nPriority = 0;
         bOpened = OpenArchive(pArchive, nFlags, bIsCdrom, ppArchive);
-        /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_00779068);
+        /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gSFileCritSect);
         return bOpened;
       }
     } else {
       SErr::SErrSetLastError(0xf);
     }
 
-    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_00779068);
+    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gSFileCritSect);
     return 0;
 }
 
@@ -5189,12 +5189,12 @@ int __stdcall SFileOpenFileAsArchive(D2ArchiveStrc * pParentArchive, char * szFi
       return 0;
     }
 
-    EnterCriticalSection(&lpCriticalSection_00779068);
+    EnterCriticalSection(&gSFileCritSect);
     D2MPQFileStrc* pFile;
     CheckFileHandle(hFile, &pFile);
     if (pFile->hFile != INVALID_HANDLE_VALUE) {
       SFileCloseFile(hFile);
-      LeaveCriticalSection(&lpCriticalSection_00779068);
+      LeaveCriticalSection(&gSFileCritSect);
       char szDiskPath[MAX_PATH];
       CheckFileExistsOnDisk(BuildDefaultOpenFlags(), szFileName, szDiskPath);
       return SFileOpenArchive(szFileName, nPriority, nFlags, ppArchive);
@@ -5221,13 +5221,13 @@ int __stdcall SFileOpenFileAsArchive(D2ArchiveStrc * pParentArchive, char * szFi
       pArchive->nArchiveOffset = pFile->pBlockEntry->dwFilePos;
       pArchive->nArchiveFileSize = pFile->pBlockEntry->dwFileSize + pFile->pBlockEntry->dwFilePos;
       OpenArchive(pArchive, nFlags, pArchive->nArchiveType, ppArchive);
-      LeaveCriticalSection(&lpCriticalSection_00779068);
+      LeaveCriticalSection(&gSFileCritSect);
       return 1;
     }
 
     SFileCloseFile(hFile);
     SErr::SErrSetLastError(0x3ee);
-    LeaveCriticalSection(&lpCriticalSection_00779068);
+    LeaveCriticalSection(&gSFileCritSect);
     return 0;
 }
 
@@ -5242,7 +5242,7 @@ void StaticInitGSFileAsyncReqQueue() {
 }
 
 void StaticInitSFileCriticalSection() {
-    InitializeCriticalSection(&lpCriticalSection_00779068);
+    InitializeCriticalSection(&gSFileCritSect);
     atexit(StaticFiniSFileCriticalSection);
 }
 
@@ -5262,16 +5262,16 @@ void StaticInitGSFileStreamRecordList() {
 }
 
 void StaticInitLzwCriticalSection() {
-    InitializeCriticalSection(&lpCriticalSection_00779080);
+    InitializeCriticalSection(&gSFileExplodeCritSect);
     atexit(StaticFiniLzwCriticalSection);
 }
 
 void StaticFiniSFileCriticalSection() {
-    DeleteCriticalSection(&lpCriticalSection_00779068);
+    DeleteCriticalSection(&gSFileCritSect);
 }
 
 void StaticFiniLzwCriticalSection() {
-    DeleteCriticalSection(&lpCriticalSection_00779080);
+    DeleteCriticalSection(&gSFileExplodeCritSect);
 }
 
 // Runs at exit: removes every element from the open MPQ archive list gMpqArchiveList, then unlinks the list head itself.

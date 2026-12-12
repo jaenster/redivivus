@@ -1570,7 +1570,7 @@ static int32_t gnLadderListRowCount = 0; D2_STATIC_GUARD(gnLadderListRowCount, "
 uint32_t gbChatOptionButtonState = 0; D2_GLOBAL_GUARD(gbChatOptionButtonState, "gbChatOptionButtonState");
 static D2ControlStrc * FORMS_pListEx[32] = {0}; D2_STATIC_GUARD(FORMS_pListEx, "FORMS_pListEx");
 namespace D2Multi { namespace ChatDlg {
-_RTL_CRITICAL_SECTION lpCriticalSection_0077ae28 = {0}; D2_GLOBAL_GUARD(lpCriticalSection_0077ae28, "D2Multi::ChatDlg::lpCriticalSection_0077ae28");
+_RTL_CRITICAL_SECTION gChatDlgCritSect = {0}; D2_GLOBAL_GUARD(gChatDlgCritSect, "D2Multi::ChatDlg::gChatDlgCritSect");
 }} // namespace D2Multi::ChatDlg
 namespace D2Multi { namespace OOGUtilities {
 char gszOogChatInputBuffer[512] = {0}; D2_GLOBAL_GUARD(gszOogChatInputBuffer, "D2Multi::OOGUtilities::gszOogChatInputBuffer");
@@ -2477,11 +2477,11 @@ static void __stdcall sAddMultiLineText(::D2WinTextBox * pTextBox, int32_t bAddB
 }
 
 void __stdcall ChatDlgInitializeCriticalSection() {
-    InitializeCriticalSection(&lpCriticalSection_0077ae28);
+    InitializeCriticalSection(&gChatDlgCritSect);
 }
 
 void __stdcall ChatDlgDeleteCriticalSection() {
-    DeleteCriticalSection(&lpCriticalSection_0077ae28);
+    DeleteCriticalSection(&gChatDlgCritSect);
 }
 
 // @sourcefile .\Src\ChatDlg.cpp
@@ -2526,7 +2526,7 @@ static void sStoreData(char * szText, int32_t nColor, int32_t nLength) {
       return;
     }
 
-    EnterCriticalSection(&lpCriticalSection_0077ae28);
+    EnterCriticalSection(&gChatDlgCritSect);
     if (gpChatMessageQueueHead) {
       gpChatMessageQueueTail->pNext = pChatNode;
     } else {
@@ -2534,18 +2534,18 @@ static void sStoreData(char * szText, int32_t nColor, int32_t nLength) {
     }
 
     gpChatMessageQueueTail = pChatNode;
-    LeaveCriticalSection(&lpCriticalSection_0077ae28);
+    LeaveCriticalSection(&gChatDlgCritSect);
 }
 
 D2ChatDlgUnknown_0x10 * PopChatMessage() {
     D2ChatDlgUnknown_0x10* pDVar1 = 0;
-    EnterCriticalSection(&lpCriticalSection_0077ae28);
+    EnterCriticalSection(&gChatDlgCritSect);
     if (gpChatMessageQueueHead) {
       pDVar1 = gpChatMessageQueueHead;
       gpChatMessageQueueHead = gpChatMessageQueueHead->pNext;
     }
 
-    LeaveCriticalSection(&lpCriticalSection_0077ae28);
+    LeaveCriticalSection(&gChatDlgCritSect);
     return pDVar1;
 }
 
@@ -2554,13 +2554,13 @@ void __stdcall ProcessPendingMessages() {
     while (true) {
       D2ChatDlgUnknown_0x10* pMemoryToFree;
       pMemoryToFree = 0;
-      /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_0077ae28);
+      /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gChatDlgCritSect);
       if (gpChatMessageQueueHead) {
         pMemoryToFree = gpChatMessageQueueHead;
         gpChatMessageQueueHead = gpChatMessageQueueHead->pNext;
       }
 
-      /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_0077ae28);
+      /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gChatDlgCritSect);
       if (!pMemoryToFree) {
         break;
       }
@@ -2641,7 +2641,7 @@ int __stdcall EnqueueClearMessage() {
       pNode->pszText = 0;
       pNode->nColor = 0;
       pNode->nLength = 1;
-      EnterCriticalSection(&lpCriticalSection_0077ae28);
+      EnterCriticalSection(&gChatDlgCritSect);
       if (gpChatMessageQueueHead) {
         gpChatMessageQueueTail->pNext = pNode;
       } else {
@@ -2649,7 +2649,7 @@ int __stdcall EnqueueClearMessage() {
       }
 
       gpChatMessageQueueTail = pNode;
-      LeaveCriticalSection(&lpCriticalSection_0077ae28);
+      LeaveCriticalSection(&gChatDlgCritSect);
     }
 
     return 1;
@@ -4940,7 +4940,7 @@ int __fastcall RunChatLobbyScreen(D2IniConfigStrc * pD2IniConfig) {
 
     if (pNetworkUnknown->pfnIsSocketConnected()) {
       D2MCPClient::McpConnect::SetIsMPCJoinSuccesfull(0);
-      /* LPCRITICAL_SECTION lpCriticalSection for InitializeCriticalSection */ InitializeCriticalSection(&lpCriticalSection_0077ae28);
+      /* LPCRITICAL_SECTION lpCriticalSection for InitializeCriticalSection */ InitializeCriticalSection(&gChatDlgCritSect);
       if (!OOGUtilities::D2IniData_multiplayer->szChannel[0]) {
         // Both callbacks return int here; the news sender takes void-returning ones and ignores the result.
         typedef void (__fastcall *fnNewsEntryCallback)(uint32_t, char *);
@@ -4957,7 +4957,7 @@ int __fastcall RunChatLobbyScreen(D2IniConfigStrc * pD2IniConfig) {
         pNetworkUnknown->pfnNewsShutdown();
       }
 
-      /* LPCRITICAL_SECTION lpCriticalSection for DeleteCriticalSection */ DeleteCriticalSection(&lpCriticalSection_0077ae28);
+      /* LPCRITICAL_SECTION lpCriticalSection for DeleteCriticalSection */ DeleteCriticalSection(&gChatDlgCritSect);
       pNetworkUnknown->pfnSendLeaveChat();
       if (gnOpenBNetMode != 4) {
         D2MCPClient::McpConnect::FreeMCP();

@@ -193,7 +193,7 @@ static const SCompCodecEntryStrc paSCompDecompressCodecTable[5] = {
 }; D2_STATIC_GUARD(paSCompDecompressCodecTable, "paSCompDecompressCodecTable");
 static void * gpScompTempBuffer = 0; D2_STATIC_GUARD(gpScompTempBuffer, "gpScompTempBuffer");
 static uint32_t gnScompTempBufferOwnerThreadId = 0; D2_STATIC_GUARD(gnScompTempBufferOwnerThreadId, "gnScompTempBufferOwnerThreadId");
-static _RTL_CRITICAL_SECTION lpCriticalSection_00779214 = {0}; D2_STATIC_GUARD(lpCriticalSection_00779214, "lpCriticalSection_00779214");
+static _RTL_CRITICAL_SECTION gSCompBufferCritSect = {0}; D2_STATIC_GUARD(gSCompBufferCritSect, "gSCompBufferCritSect");
 
 namespace Storm { namespace Source { namespace SComp {
 
@@ -776,7 +776,7 @@ static uint32_t * AllocDecompressBuffer(uint32_t nSize, int32_t * pbShared) {
     static uint32_t gnScompTempBufferCapacity; D2_STATIC_GUARD_BSS(gnScompTempBufferCapacity, "Storm::Source::SComp::AllocDecompressBuffer::gnScompTempBufferCapacity");
 
     uint32_t* pBuf;
-    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_00779214);
+    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gSCompBufferCritSect);
     DWORD nThreadId = GetCurrentThreadId();
     if (!gpScompTempBuffer) {
       gnScompTempBufferCapacity = nSize;
@@ -785,7 +785,7 @@ static uint32_t * AllocDecompressBuffer(uint32_t nSize, int32_t * pbShared) {
     } else if (gnScompTempBufferOwnerThreadId) {
       pBuf = (uint32_t*)SMem::SMemAlloc(nSize, ".\\SOURCE\\SCOMP.CPP", 0x626, 0);
       /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ *pbShared = 0;
-      LeaveCriticalSection(&lpCriticalSection_00779214);
+      LeaveCriticalSection(&gSCompBufferCritSect);
       return pBuf;
     }
     if (gnScompTempBufferCapacity < nSize) {
@@ -797,7 +797,7 @@ static uint32_t * AllocDecompressBuffer(uint32_t nSize, int32_t * pbShared) {
     void* pSharedBuffer = gpScompTempBuffer;
     *pbShared = 1;
     gnScompTempBufferOwnerThreadId = nThreadId;
-    LeaveCriticalSection(&lpCriticalSection_00779214);
+    LeaveCriticalSection(&gSCompBufferCritSect);
     return (uint32_t*)pSharedBuffer;
 }
 
@@ -808,15 +808,15 @@ static void __stdcall ReleaseTempBuffer(int32_t bShared, void * pBuf) {
       return;
     }
 
-    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_00779214);
+    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gSCompBufferCritSect);
     if (bShared) {
       /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ gnScompTempBufferOwnerThreadId = 0;
-      LeaveCriticalSection(&lpCriticalSection_00779214);
+      LeaveCriticalSection(&gSCompBufferCritSect);
       return;
     }
 
     SMem::SMemFree(pBuf, ".\\SOURCE\\SCOMP.CPP", 0x647, 0);
-    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_00779214);
+    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gSCompBufferCritSect);
 }
 
 // Two byte ranges of the same length overlap.
@@ -1005,7 +1005,7 @@ BOOL __stdcall FreeTempBuffer() {
     return 1;
 }
 
-void __fastcall Unknown1(StormLinkStrc * pLink) {
+void __fastcall TSLinkConstructor(StormLinkStrc * pLink) {
     pLink->pPrevLink = 0;
     pLink->pNext = 0;
 }
@@ -4026,12 +4026,12 @@ void __fastcall LinkedListNodeDestructor6(StormLinkStrc * pNode) {
 }
 
 void StaticInitSCompCriticalSection() {
-    InitializeCriticalSection(&lpCriticalSection_00779214);
+    InitializeCriticalSection(&gSCompBufferCritSect);
     atexit(StaticFiniSCompCriticalSection);
 }
 
 void StaticFiniSCompCriticalSection() {
-    DeleteCriticalSection(&lpCriticalSection_00779214);
+    DeleteCriticalSection(&gSCompBufferCritSect);
 }
 
 }}} // namespace Storm::Source::SComp

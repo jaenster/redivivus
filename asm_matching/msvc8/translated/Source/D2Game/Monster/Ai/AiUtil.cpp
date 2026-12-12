@@ -1318,9 +1318,9 @@ BOOL __fastcall CanSwitchAi2(D2UnitStrc * pUnit, int32_t nAiSpecialState) {
     return 1;
 }
 
-// Validates and optionally replaces a candidate switch-target (*ppUnit). Returns 0 (keep candidate) if pUnit is a player or nParam1==0. If nParam2 &lt; 6, probes a path to the candidate; if unreachable (zero path points), runs a ForEach scan for an alternative unit within distance 0x13 and updates *ppUnit and *pDistance accordingly. Returns 1 to signal the caller should use the secondary (LOS) target instead.
+// Validates and optionally replaces a candidate switch-target (*ppUnit). Returns 0 (keep candidate) if pUnit is a player or pSecondaryTarget==0. If nSecondaryDistance &lt; 6, probes a path to the candidate; if unreachable (zero path points), runs a ForEach scan for an alternative unit within distance 0x13 and updates *ppUnit and *pDistance accordingly. Returns 1 to signal the caller should use the secondary (LOS) target instead.
 // 1.14d mac: 001a66c0
-static BOOL __stdcall sCheckSwitchTarget(D2UnitStrc * * ppUnit, int * pDistance, D2UnitStrc * nParam1, int32_t nParam2, D2UnitStrc * pUnit) {
+static BOOL __stdcall sCheckSwitchTarget(D2UnitStrc * * ppUnit, int * pDistance, D2UnitStrc * pSecondaryTarget, int32_t nSecondaryDistance, D2UnitStrc * pUnit) {
     uint32_t nPathSP1Y;
     D2MonsterAiParameterStruct sAiParams;
     int32_t nSavedPathType;
@@ -1331,13 +1331,13 @@ static BOOL __stdcall sCheckSwitchTarget(D2UnitStrc * * ppUnit, int * pDistance,
     if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER) {
       return 0;
     }
-    if (!nParam1) {
+    if (!pSecondaryTarget) {
       return 0;
     }
 
     D2UnitStrc* pSwitchTarget = *ppUnit;
     if (pSwitchTarget) {
-      if (nParam2 <= 5) {
+      if (nSecondaryDistance <= 5) {
         D2UnitStrc* pPrevTarget;
         pDynamicPath = pUnit->pPath.pDynamicPath;
         nSavedPathType = D2Common::PATH::DynamicPath::GetPathType(pDynamicPath);
