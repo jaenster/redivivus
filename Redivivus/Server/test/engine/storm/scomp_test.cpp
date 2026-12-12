@@ -81,12 +81,38 @@ TEST_CASE("storm: SCompCompress zlib round trips and writes a zlib stream") {
     for (uint32_t nLevel : {0u, 1u, 2u}) {
         CHECK(StormTestRoundTrip(vSrc, 0x02, nLevel, 0) == 0x02);
     }
-    std::vector<uint8_t> vPacked(vSrc.size());
+    // One spare byte: a destination exactly vSrc.size() long can end where vSrc starts, and then
+    // zlib is handed no output buffer and the text is stored raw (hunt ST-1, see the case below).
+    std::vector<uint8_t> vPacked(vSrc.size() + 1);
     uint32_t nPacked = (uint32_t)vPacked.size();
     REQUIRE(StormCompress(vPacked, &nPacked, vSrc.data(), (uint32_t)vSrc.size(), 0x02, 0, 0));
     // RFC 1950: CMF 0x78 is deflate with a 32K window, and CMF*256+FLG is a multiple of 31.
     CHECK(vPacked[1] == 0x78);
     CHECK(((vPacked[1] << 8) | vPacked[2]) % 31 == 0);
+}
+
+// 1.14d 0041e570 asks for its scratch buffer only when [pDst, pDst+n) overlaps the source, but a
+// pass writes from pDst+1, so a source starting exactly n bytes after pDst overlaps the pass
+// output without having got a buffer. The pass output becomes the null scratch pointer; zlib
+// refuses a null next_out with Z_STREAM_ERROR, the pass is dropped and the source is stored raw,
+// with no method byte. Two heap blocks of n bytes can sit like this by chance.
+TEST_CASE("storm: SCompCompress zlib stores the source raw when it starts right after the destination") {
+    std::vector<uint8_t> vSrc = StormTestText(4096);
+    const uint32_t n = (uint32_t)vSrc.size();
+    std::vector<uint8_t> vBuf(2 * n, 0xcd);
+    memcpy(vBuf.data() + n, vSrc.data(), n);
+    uint32_t nPacked = n;
+    REQUIRE(C::SCompCompress(vBuf.data(), &nPacked, (uint32_t *)(vBuf.data() + n), n, 0x02, 0, 0) == 1);
+    CHECK(nPacked == n);
+    CHECK(memcmp(vBuf.data(), vSrc.data(), n) == 0);
+    // One byte of room between them and zlib gets its output buffer again.
+    std::vector<uint8_t> vBuf2(2 * n + 1, 0xcd);
+    memcpy(vBuf2.data() + n + 1, vSrc.data(), n);
+    nPacked = n;
+    REQUIRE(C::SCompCompress(vBuf2.data(), &nPacked, (uint32_t *)(vBuf2.data() + n + 1), n, 0x02, 0, 0) == 1);
+    CHECK(nPacked < n);
+    CHECK(vBuf2[0] == 0x02);
+    CHECK(vBuf2[1] == 0x78);
 }
 
 TEST_CASE("storm: SCompCompress PKWARE implode round trips binary and ASCII modes") {
