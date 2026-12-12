@@ -1,26 +1,35 @@
-// The module dump (00402c60, 00402ee0, 00402fe0) with the Toolhelp walker it calls (00404dc0):
-// crashy code built as an ordinary object, outside crashy's /LTCG link (asm_matching/msvc8/flags.tsv).
-// The Toolhelp walker takes the module table in EDI, a convention VC8 gives a static function
-// of the caller's own unit. So the unit holds functions of src/win/Logging.cpp (the dump) and of
-// src/win/Module.cpp (the walkers 00404c60, 00404dc0, 00404f20).
+// Keep the PSAPI walker in Logging_ModuleInfo.cpp so VC8 only realigns the Toolhelp frame in this link.
 
-#include "3rdparty/crashy/src/Utils.h"
 #include "3rdparty/crashy/src/win/WinUtils.h"
-#include "Source/Fog/Fog.h"
-#include "Source/D2Headers/d2_platform.h"
-#include "3rdparty/crashy/include/crashy/crashy.h"
-#include "Source/Fog/Debug.h"
-#include "Source/Fog/Engine/Application.h"
-#include "Source/Fog/File.h"
-#include "Source/D2Common/D2Common.h"
 
 #if defined(_WIN32)
-namespace Fog { namespace _3rdparty { namespace crashy { namespace EnumModuleData {
-static D2FogDebugModuleTableStrc * EnumModuleData(D2FogDebugModuleTableStrc * pTable);
-}}}} // namespace Fog::_3rdparty::crashy::EnumModuleData
-
 namespace Fog { namespace _3rdparty { namespace crashy {
 static bool EnumModuleDebugInfo_TH32(int * pModuleList);
+
+namespace {
+struct EnumModuleData : D2FogDebugModuleTableStrc {
+  EnumModuleData() {
+    D2FogDebugModuleEntryStrc* pEntry = aEntries;
+    for (int i = _countof(aEntries) - 1; i >= 0; i--) {
+      pEntry->pImageBase = nullptr;
+      pEntry->nImageSize = 0;
+      pEntry->dwPdbSignature = 0;
+      // codegen-chosen: the GUID cleared through its own pointer, which gives the loop the original's second cursor
+      ::GUID* const pGuid = &pEntry->guidPdb;
+      pGuid->Data1 = 0;
+      pGuid->Data2 = 0;
+      pGuid->Data3 = 0;
+      memset(pGuid->Data4, 0, sizeof(pGuid->Data4));
+      pEntry->dwPdbAge = 0;
+      pEntry->dwImageTimeDateStamp = 0;
+      pEntry->dwTimestamp = 0;
+      pEntry->szModuleName[0] = '\0';
+      pEntry->szImagePath[0] = '\0';
+      pEntry++;
+    }
+  }
+};
+} // namespace
 
 static void FormatModuleDebugInfo(char * szText, D2FogDebugModuleEntryStrc * pModule) {
     char szGuidStr[40];
@@ -36,14 +45,12 @@ static void FormatModuleDebugInfo(char * szText, D2FogDebugModuleEntryStrc * pMo
 }
 
 void __fastcall LogModules(fnCrashOutputLine pOutputCallback, ::Fog::_3rdparty::crashy::Report * pReport) {
-    D2FogDebugModuleTableStrc sModuleTable;
+    EnumModuleData sModuleTable;
     char szLine[1024];
-    EnumModuleData::EnumModuleData(&sModuleTable);
     sModuleTable.nCount = 0;
-    if (!EnumModuleDebugInfo_PSAPI((int*)&sModuleTable)) {
-      if (!EnumModuleDebugInfo_TH32((int*)&sModuleTable)) {
-        EnumModuleDebugInfo_Undocumented((int*)&sModuleTable);
-      }
+    int* pModuleList = (int*)&sModuleTable;
+    if (!EnumModuleDebugInfo_PSAPI(pModuleList) && !EnumModuleDebugInfo_TH32(pModuleList)) {
+      EnumModuleDebugInfo_Undocumented(pModuleList);
     }
 
     qsort(sModuleTable.aEntries, sModuleTable.nCount, sizeof(D2FogDebugModuleEntryStrc), sModuleCompareProc);
@@ -61,84 +68,6 @@ void __fastcall LogModules(fnCrashOutputLine pOutputCallback, ::Fog::_3rdparty::
       pOutputCallback(pReport, szLine);
     }
 }
-
-}}} // namespace Fog::_3rdparty::crashy
-
-// EnumModuleData's constructor, built as a free function in a namespace named after the class.
-namespace Fog { namespace _3rdparty { namespace crashy { namespace EnumModuleData {
-
-// codegen-chosen: the table handed back, as the original leaves it in eax
-static D2FogDebugModuleTableStrc * EnumModuleData(D2FogDebugModuleTableStrc * pTable) {
-    D2FogDebugModuleEntryStrc* pEntryBase = pTable->aEntries;
-    int nRemaining = 0xff;
-    do {
-      pEntryBase->pImageBase = 0;
-      pEntryBase->nImageSize = 0;
-      pEntryBase->dwPdbSignature = 0;
-      // codegen-chosen: the GUID cleared through its own pointer, which gives the loop the original's second cursor
-      ::GUID* const pGuid = &pEntryBase->guidPdb;
-      pGuid->Data1 = 0;
-      pGuid->Data2 = 0;
-      pGuid->Data3 = 0;
-      *(uint32_t*)&pGuid->Data4[0] = 0;
-      *(uint32_t*)&pGuid->Data4[4] = 0;
-      pEntryBase->dwPdbAge = 0;
-      pEntryBase->dwImageTimeDateStamp = 0;
-      pEntryBase->dwTimestamp = 0;
-      pEntryBase->szModuleName[0] = 0;
-      pEntryBase->szImagePath[0] = 0;
-      pEntryBase++;
-      nRemaining--;
-    } while (nRemaining >= 0);
-    return pTable;
-}
-}}}} // namespace Fog::_3rdparty::crashy::EnumModuleData
-
-namespace Fog { namespace _3rdparty { namespace crashy {
-// The psapi walk: every module handle EnumProcessModules lists, with its base and base name.
-// codegen-chosen: no frame pointer, as the original's psapi walker
-D2_VC8_OPTIMIZE("y", on)
-bool __stdcall EnumModuleDebugInfo_PSAPI(int * pModuleList) {
-    struct ModuleInfo {
-      DEBUG_ModuleImage * pBase;
-      DWORD nSize;
-      void * pEntry;
-    };
-    HANDLE hProcess = GetCurrentProcess();
-    HMODULE hPsapi = LoadLibraryW(L"psapi.dll");
-    if (!hPsapi) {
-      return false;
-    }
-
-    pfnEnumProcessModules pEnumProcessModules = (pfnEnumProcessModules)GetProcAddress(hPsapi, "EnumProcessModules");
-    pfnGetModuleInformation pGetModuleInformation = (pfnGetModuleInformation)GetProcAddress(hPsapi, "GetModuleInformation");
-    pfnGetModuleBaseNameW pGetModuleBaseNameW = (pfnGetModuleBaseNameW)GetProcAddress(hPsapi, "GetModuleBaseNameW");
-    if (pEnumProcessModules && pGetModuleInformation && pGetModuleBaseNameW) {
-      DWORD nBytesNeeded;
-      if ((*pEnumProcessModules)(hProcess, gaEnumProcessModuleHandles, sizeof(gaEnumProcessModuleHandles), &nBytesNeeded)) {
-        const uint32_t nModuleCount = nBytesNeeded / sizeof(HMODULE);
-        for (uint32_t nIndex = 0; nIndex < nModuleCount; nIndex++) {
-          ModuleInfo tInfo;
-          if ((*pGetModuleInformation)(hProcess, gaEnumProcessModuleHandles[nIndex], &tInfo, sizeof(tInfo))) {
-            D2_ALIGN8 wchar_t wszName[0x104]; // codegen-chosen: the original realigns this frame to 8
-            if (!(*pGetModuleBaseNameW)(hProcess, gaEnumProcessModuleHandles[nIndex], (LPWSTR)wszName, 0x104)) {
-              wszName[0] = L'\0';
-            }
-            if (!tInfo.pBase->ExecuteEnumCallback(pModuleList, (LPCWSTR)wszName, -1)) {
-              break;
-            }
-          }
-        }
-
-        FreeLibrary(hPsapi);
-        return true;
-      }
-    }
-
-    FreeLibrary(hPsapi);
-    return false;
-}
-D2_VC8_OPTIMIZE_END
 
 D2_VC8_OPTIMIZE("y", on) // codegen-chosen: no frame pointer, as the original's Toolhelp walker
 static bool EnumModuleDebugInfo_TH32(int * pModuleList) {
