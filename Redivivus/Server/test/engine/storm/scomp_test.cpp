@@ -37,11 +37,27 @@ std::vector<uint8_t> StormTestNoise(size_t nSize, uint32_t nState) {
     return v;
 }
 
+// SCompCompress (0041e570, MATCH) decides on its scratch buffer by testing the destination against the
+// source, but its pass loop tests the destination plus its method byte: a source that starts exactly
+// nSrcLen bytes after the destination gets no scratch buffer, and the codec writes through null. The
+// game's callers never lay their buffers out that way; two vectors can, depending on the heap. So the
+// cases compress from a copy kept in one allocation with the output, apart from it.
+int StormCompress(std::vector<uint8_t> & vPacked, uint32_t * pnPacked, const uint8_t * pSrc, uint32_t nSrc, uint32_t nMethods,
+    uint32_t nLevel, uint32_t dwUser) {
+    const size_t nGap = 64;
+    std::vector<uint8_t> vWork(vPacked.size() + nGap + nSrc);
+    uint8_t * pCopy = vWork.data() + vPacked.size() + nGap;
+    memcpy(pCopy, pSrc, nSrc);
+    const int nResult = C::SCompCompress(vWork.data(), pnPacked, (uint32_t *)pCopy, nSrc, nMethods, nLevel, dwUser);
+    memcpy(vPacked.data(), vWork.data(), vPacked.size());
+    return nResult;
+}
+
 // Compresses with the methods, checks the method byte, decompresses and compares.
 uint32_t StormTestRoundTrip(const std::vector<uint8_t> & vSrc, uint32_t nMethods, uint32_t nLevel, uint32_t dwUser) {
     std::vector<uint8_t> vPacked(vSrc.size() + 64);
     uint32_t nPacked = (uint32_t)vPacked.size();
-    REQUIRE(C::SCompCompress(vPacked.data(), &nPacked, (uint32_t *)vSrc.data(), (uint32_t)vSrc.size(), nMethods, nLevel, dwUser) == 1);
+    REQUIRE(StormCompress(vPacked, &nPacked, vSrc.data(), (uint32_t)vSrc.size(), nMethods, nLevel, dwUser) == 1);
     CHECK(nPacked < vSrc.size());
     CHECK((vPacked[0] & ~nMethods) == 0);
     std::vector<uint8_t> vOut(vSrc.size() + 16, 0xcd);
@@ -67,7 +83,7 @@ TEST_CASE("storm: SCompCompress zlib round trips and writes a zlib stream") {
     }
     std::vector<uint8_t> vPacked(vSrc.size());
     uint32_t nPacked = (uint32_t)vPacked.size();
-    REQUIRE(C::SCompCompress(vPacked.data(), &nPacked, (uint32_t *)vSrc.data(), (uint32_t)vSrc.size(), 0x02, 0, 0));
+    REQUIRE(StormCompress(vPacked, &nPacked, vSrc.data(), (uint32_t)vSrc.size(), 0x02, 0, 0));
     // RFC 1950: CMF 0x78 is deflate with a 32K window, and CMF*256+FLG is a multiple of 31.
     CHECK(vPacked[1] == 0x78);
     CHECK(((vPacked[1] << 8) | vPacked[2]) % 31 == 0);
@@ -101,7 +117,7 @@ TEST_CASE("storm: incompressible data is stored without a method byte") {
     std::vector<uint8_t> vSrc = StormTestNoise(512, 0x12345678);
     std::vector<uint8_t> vPacked(vSrc.size());
     uint32_t nPacked = (uint32_t)vPacked.size();
-    REQUIRE(C::SCompCompress(vPacked.data(), &nPacked, (uint32_t *)vSrc.data(), (uint32_t)vSrc.size(), 0x02, 0, 0));
+    REQUIRE(StormCompress(vPacked, &nPacked, vSrc.data(), (uint32_t)vSrc.size(), 0x02, 0, 0));
     CHECK(nPacked == vSrc.size());
     CHECK(memcmp(vPacked.data(), vSrc.data(), vSrc.size()) == 0);
     // Equal sizes are the stored case: decompress copies.
@@ -115,10 +131,10 @@ TEST_CASE("storm: SCompCompress and SCompDecompress refuse unknown methods and b
     std::vector<uint8_t> vSrc = StormTestText(256);
     std::vector<uint8_t> vPacked(vSrc.size());
     uint32_t nPacked = (uint32_t)vPacked.size();
-    CHECK(C::SCompCompress(vPacked.data(), &nPacked, (uint32_t *)vSrc.data(), (uint32_t)vSrc.size(), 0x04, 0, 0) == 0);
+    CHECK(StormCompress(vPacked, &nPacked, vSrc.data(), (uint32_t)vSrc.size(), 0x04, 0, 0) == 0);
     CHECK(C::SCompCompress(nullptr, &nPacked, (uint32_t *)vSrc.data(), (uint32_t)vSrc.size(), 0x02, 0, 0) == 0);
     nPacked = 10;
-    CHECK(C::SCompCompress(vPacked.data(), &nPacked, (uint32_t *)vSrc.data(), (uint32_t)vSrc.size(), 0x02, 0, 0) == 0);
+    CHECK(StormCompress(vPacked, &nPacked, vSrc.data(), (uint32_t)vSrc.size(), 0x02, 0, 0) == 0);
     // Method byte 0x04 (no codec in this build) is refused.
     uint8_t aBad[] = {0x04, 1, 2, 3};
     uint8_t aOut[16];
@@ -136,7 +152,7 @@ TEST_CASE("storm: ADPCM keeps silence near silent and tracks a sine within a few
         std::vector<uint8_t> vSrc((uint8_t *)vPcm.data(), (uint8_t *)(vPcm.data() + nSamples));
         std::vector<uint8_t> vPacked(vSrc.size());
         uint32_t nPacked = (uint32_t)vPacked.size();
-        REQUIRE(C::SCompCompress(vPacked.data(), &nPacked, (uint32_t *)vSrc.data(), (uint32_t)vSrc.size(), nMethod, 0, 1));
+        REQUIRE(StormCompress(vPacked, &nPacked, vSrc.data(), (uint32_t)vSrc.size(), nMethod, 0, 1));
         CHECK(nPacked < vSrc.size() * 3 / 4);  // one byte per 16-bit sample plus a header
         std::vector<int16_t> vOut(nSamples + 8, 0x5555);
         uint32_t nOut = (uint32_t)vSrc.size();
@@ -156,7 +172,7 @@ TEST_CASE("storm: ADPCM keeps silence near silent and tracks a sine within a few
         }
         memcpy(vSrc.data(), vPcm.data(), vSrc.size());
         nPacked = (uint32_t)vPacked.size();
-        REQUIRE(C::SCompCompress(vPacked.data(), &nPacked, (uint32_t *)vSrc.data(), (uint32_t)vSrc.size(), nMethod, 0, 1));
+        REQUIRE(StormCompress(vPacked, &nPacked, vSrc.data(), (uint32_t)vSrc.size(), nMethod, 0, 1));
         CHECK(nPacked < vSrc.size() * 3 / 4);
         nOut = (uint32_t)vSrc.size();
         REQUIRE(C::SCompDecompress((uint32_t *)vOut.data(), &nOut, (uint32_t *)vPacked.data(), nPacked, nullptr));
@@ -178,7 +194,7 @@ TEST_CASE("storm: ADPCM then Huffman, the MPQ WAVE method pair, round trips with
     }
     std::vector<uint8_t> vPacked(nSamples * 2);
     uint32_t nPacked = (uint32_t)vPacked.size();
-    REQUIRE(C::SCompCompress(vPacked.data(), &nPacked, (uint32_t *)vPcm.data(), (uint32_t)(nSamples * 2), 0x41, 0, 1));
+    REQUIRE(StormCompress(vPacked, &nPacked, (const uint8_t *)vPcm.data(), (uint32_t)(nSamples * 2), 0x41, 0, 1));
     CHECK((vPacked[0] & 0x40) != 0);
     std::vector<int16_t> vOut(nSamples);
     uint32_t nOut = (uint32_t)(nSamples * 2);
