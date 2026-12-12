@@ -75,7 +75,7 @@ void __stdcall InvokeFormatSpecificCleanup(struct DC6 * pDC6, BYTE * pPaletteRem
 BOOL __stdcall CopyCelDataToBuffer(struct DC6 * pDC6, int32_t nDirection, int32_t nFrame, void * pDstBuffer);
 uint32_t __stdcall CheckGfxDataIndexInRange(struct D2GfxDataStrc * pGfxData);
 intptr_t __stdcall GetDC6BlockDataPointer(intptr_t pFrameBlock);
-int32_t __stdcall GetDC6DirectionCount(int * pDC6File);
+int32_t __stdcall GetDC6DirectionCount(struct DC6 * pDC6);
 pfnCelPixelDataFree __fastcall GetPixelDataFreeCallback(void * pUnusedEcx);
 void Unknown1();
 uint32_t __stdcall RoundUpToMultiple(uint32_t nValue, uint32_t nMultiple);

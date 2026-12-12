@@ -1074,7 +1074,7 @@ void __stdcall SFileEnableSeekOptimization(BOOL bEnable) {
 // @blizzard SFileGetArchiveInfo (SFILE.CPP)
 int __stdcall SFileGetArchiveInfo(D2ArchiveStrc * pArchive, int * pnArchiveType, uint32_t * pnIsPriority) {
     uint32_t* pnIsPrioritySaved = pnIsPriority;
-    int* pnArchiveTypeSlot;
+    D2ArchiveStrc* pArchiveRecord;
     if (pnArchiveType) {
       *pnArchiveType = 0;
     }
@@ -1083,16 +1083,16 @@ int __stdcall SFileGetArchiveInfo(D2ArchiveStrc * pArchive, int * pnArchiveType,
     }
 
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gSFileCritSect);
-    int bValid = CheckArchiveHandle(pArchive, (D2ArchiveStrc**)&pnArchiveTypeSlot);
+    int bValid = CheckArchiveHandle(pArchive, &pArchiveRecord);
     if (!bValid) {
       /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gSFileCritSect);
       return 0;
     }
     if (pnArchiveType) {
-      *pnArchiveType = pnArchiveTypeSlot[0x46];
+      *pnArchiveType = pArchiveRecord->nArchivePriority;
     }
     if (pnIsPrioritySaved) {
-      *pnIsPrioritySaved = (uint32_t)(pnArchiveTypeSlot[0x44] == 3);
+      *pnIsPrioritySaved = (uint32_t)(pArchiveRecord->nArchiveType == 3);
     }
 
     /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gSFileCritSect);
@@ -1109,18 +1109,18 @@ int __stdcall SFileGetArchiveInfo(D2ArchiveStrc * pArchive, int * pnArchiveType,
 // @wasnamed SFILE_GetFileInfo
 // Copies an open archive's name into the caller's buffer, bounded by nBufferSize.
 int __stdcall SFileGetArchiveName(D2ArchiveStrc * pArchive, char * szOutBuffer, int32_t nBufferSize) {
-    char* szOutBufferSlot;
+    D2ArchiveStrc* pArchiveRecord;
     D2_CHECKS_BEGIN;
     D2_CHECK_BLANK(szOutBuffer, *szOutBuffer = '\0');
     D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
     EnterCriticalSection(&gSFileCritSect);
-    int bValid = CheckArchiveHandle(pArchive, (D2ArchiveStrc**)&szOutBufferSlot);
+    int bValid = CheckArchiveHandle(pArchive, &pArchiveRecord);
     if (!bValid) {
       /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gSFileCritSect);
       return 0;
     }
 
-    SSTR::SStrCopy(szOutBuffer, szOutBufferSlot + 8, nBufferSize);
+    SSTR::SStrCopy(szOutBuffer, pArchiveRecord->szArchivePath, nBufferSize);
     /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gSFileCritSect);
     return 1;
 }
@@ -1215,18 +1215,18 @@ int __stdcall GetFileMD5(D2MPQFileStrc * hFile, uint32_t * pMD5Out) {
 // @oracle-note Real Storm export name, present in the 337-name TVector export table at 100cbc34-100ce064.
 // 1.14d mac: 00013adb
 int __stdcall SFileGetFileName(D2MPQFileStrc * pFile, char * szText, int32_t nBufferSize) {
-    char* szTextSlot;
+    D2MPQFileStrc* pFileRecord;
     D2_CHECKS_BEGIN;
     D2_CHECK_BLANK(szText, *szText = '\0');
     D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
     EnterCriticalSection(&gSFileCritSect);
-    int bIsValidHandle = CheckFileHandle(pFile, (D2MPQFileStrc**)&szTextSlot);
+    int bIsValidHandle = CheckFileHandle(pFile, &pFileRecord);
     if (!bIsValidHandle) {
       /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gSFileCritSect);
       return 0;
     }
 
-    SSTR::SStrCopy(szText, szTextSlot + 8, nBufferSize);
+    SSTR::SStrCopy(szText, pFileRecord->szFileName, nBufferSize);
     /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gSFileCritSect);
     return 1;
 }
