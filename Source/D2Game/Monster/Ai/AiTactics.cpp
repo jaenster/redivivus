@@ -884,7 +884,7 @@ int32_t __fastcall CommandMoveToCoords(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
 }
 
 // 1.14d mac: 001a30ab
-int32_t __fastcall CommandWalkToCoords(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nX, int32_t nY) {
+int32_t __fastcall CommandWalkToCoords(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t nX, uint32_t nY) {
     D2ModeChangeStrc sKillInfo;
     D2Common::PATH::DynamicPath::SetStepNum(pUnit->pPath.pDynamicPath, 1);
     MonsterMode::MonmodeInitModeChange(pUnit, Walk, &sKillInfo);
