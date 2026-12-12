@@ -27,32 +27,11 @@ const uint32_t kQuilted = 0x20697571;  // "qui ", 2x3
 const uint32_t kHandAxe = 0x20786168;  // "hax ", 1x3
 const uint32_t kCube = 0x20786f62;     // "box ", the Horadric Cube, 2x2
 
-struct TestItem {
-    D2UnitStrc u;
-    D2UnitDataItemStrc data;
-    D2StaticPathStrc path;
-};
-
-TestItem * MakeItem(int32_t nClassId, int32_t nGuid) {
-    TestItem * t = (TestItem *)calloc(1, sizeof(TestItem));
-    t->u.eUnitType = UNIT_ITEM;
-    t->u.nClassId = nClassId;
-    t->u.nUnitGUID = nGuid;
-    t->u.pUnitData.pUnitDataItem = &t->data;
-    t->u.pPath.pStaticPath = &t->path;
-    t->data.nPlayerGUID = 12345;
-    return t;
-}
-
-TestItem * MakeItemByCode(uint32_t nCode, int32_t nGuid) {
-    return MakeItem(D2Common::DATATBLS::ItemTbls::ItemsConvertItemCodeToItemClassId(nCode), nGuid);
-}
-
 D2UnitStrc * MakePlayer(int32_t nClass, int32_t nGuid) {
     return &D2cMakeUnit(UNIT_PLAYER, nClass, (uint32_t)nGuid)->u;
 }
 
-D2ItemInventoryNodeStrc & Node(TestItem * t) {
+D2ItemInventoryNodeStrc & Node(D2cTestItem * t) {
     return t->data.sInvNode;
 }
 
@@ -150,8 +129,8 @@ TEST_CASE("d2common: corpses are kept in order and only non-players are counted"
 
 TEST_CASE("d2common: the update list holds each item GUID once, in order") {
     D2InventoryStrc * inv = Inv::CreatePlayerInventory(nullptr, nullptr);
-    TestItem * a = MakeItem(0, 101);
-    TestItem * b = MakeItem(0, 202);
+    D2cTestItem * a = D2cMakeItem(0, 101);
+    D2cTestItem * b = D2cMakeItem(0, 202);
     CHECK(Inv::GetUpdates(inv) == nullptr);
     Inv::UpsertToUpdateList(inv, &a->u);
     Inv::UpsertToUpdateList(inv, &b->u);
@@ -189,7 +168,7 @@ TEST_CASE("d2common: the update list holds each item GUID once, in order") {
 TEST_CASE("d2common: the cursor item belongs to the inventory until it is let go") {
     D2InventoryStrc * inv = Inv::CreatePlayerInventory(nullptr, nullptr);
     D2InventoryStrc * other = Inv::CreatePlayerInventory(nullptr, nullptr);
-    TestItem * it = MakeItem(0, 55);
+    D2cTestItem * it = D2cMakeItem(0, 55);
     CHECK(Inv::CheckDoItemBelongToInventory(inv, &it->u) == 0);
     Inv::SetCursorItem(inv, &it->u);
     CHECK(Inv::INVENTORYGetHandItem(inv) == &it->u);
@@ -224,8 +203,8 @@ TEST_CASE("d2common: the cursor item belongs to the inventory until it is let go
 
 TEST_CASE("d2common: the primary weapon GUID follows SetOrClearCursorItem") {
     D2InventoryStrc * inv = Inv::CreatePlayerInventory(nullptr, nullptr);
-    TestItem * a = MakeItem(0, 31);
-    TestItem * b = MakeItem(0, 32);
+    D2cTestItem * a = D2cMakeItem(0, 31);
+    D2cTestItem * b = D2cMakeItem(0, 32);
     Inv::SetOrClearCursorItem(inv, &a->u, TRUE);
     CHECK(inv->dwPrimaryWeaponGUID == 31);
     Inv::SetOrClearCursorItem(inv, &b->u, FALSE);   // not the primary: unchanged
@@ -241,11 +220,11 @@ TEST_CASE("d2common: the primary weapon GUID follows SetOrClearCursorItem") {
 
 // PutItemInInventory only lists items in an item's own inventory (sockets): x is the slot number.
 TEST_CASE("d2common: items put into an item's inventory are chained in order") {
-    TestItem * host = MakeItem(0, 1);
+    D2cTestItem * host = D2cMakeItem(0, 1);
     D2InventoryStrc * inv = Inv::CreatePlayerInventory(nullptr, &host->u);
-    TestItem * r1 = MakeItem(0, 2);
-    TestItem * r2 = MakeItem(0, 3);
-    TestItem * r3 = MakeItem(0, 4);
+    D2cTestItem * r1 = D2cMakeItem(0, 2);
+    D2cTestItem * r2 = D2cMakeItem(0, 3);
+    D2cTestItem * r3 = D2cMakeItem(0, 4);
     CHECK(Inv::PutItemInInventory(inv, &r1->u, 0) == 1);
     CHECK(Inv::PutItemInInventory(inv, &r2->u, 0) == 1);
     CHECK(Inv::PutItemInInventory(inv, &r3->u, 0) == 1);
@@ -310,7 +289,7 @@ TEST_CASE("d2common: items put into an item's inventory are chained in order") {
 }
 
 TEST_CASE("d2common: small item helpers on inventories") {
-    TestItem * it = MakeItem(0, 66);
+    D2cTestItem * it = D2cMakeItem(0, 66);
     D2UnitStrc * pl = MakePlayer(0, 1);
     CHECK(Inv::IsUnitItem(&it->u) == 1);
     CHECK(Inv::IsUnitItem(pl) == 0);
@@ -352,9 +331,9 @@ TEST_CASE("d2common: a player's backpack places items by neighbour score") {
     ENGINE_TEST_REQUIRE_DATA();
     D2UnitStrc * pl = MakePlayer(0, 500);
     D2InventoryStrc * inv = Inv::CreatePlayerInventory(nullptr, pl);
-    TestItem * r1 = MakeItemByCode(kRing, 1);
-    TestItem * r2 = MakeItemByCode(kRing, 2);
-    TestItem * cap = MakeItemByCode(kCap, 3);
+    D2cTestItem * r1 = D2cMakeItemByCode(kRing, 1);
+    D2cTestItem * r2 = D2cMakeItemByCode(kRing, 2);
+    D2cTestItem * cap = D2cMakeItemByCode(kCap, 3);
 
     int nX = -1;
     int nY = -1;
@@ -406,8 +385,8 @@ TEST_CASE("d2common: a player's backpack places items by neighbour score") {
 TEST_CASE("d2common: an ownerless grid takes the first free slot until it is full") {
     ENGINE_TEST_REQUIRE_DATA();
     D2InventoryStrc * inv = Inv::CreatePlayerInventory(nullptr, nullptr);
-    TestItem * ring = MakeItemByCode(kRing, 1);
-    TestItem * axe = MakeItemByCode(kHandAxe, 2);
+    D2cTestItem * ring = D2cMakeItemByCode(kRing, 1);
+    D2cTestItem * axe = D2cMakeItemByCode(kHandAxe, 2);
     int nX = -1;
     int nY = -1;
     // Height 1: from the right column, top down: (9,0).
@@ -421,9 +400,9 @@ TEST_CASE("d2common: an ownerless grid takes the first free slot until it is ful
     CHECK(Node(ring).pInventory == nullptr);   // finding places nothing
 
     // Ten caps (2x2) fill the 10x4 page column by column.
-    TestItem * aCaps[10];
+    D2cTestItem * aCaps[10];
     for (int i = 0; i < 10; ++i) {
-        aCaps[i] = MakeItemByCode(kCap, 10 + i);
+        aCaps[i] = D2cMakeItemByCode(kCap, 10 + i);
         REQUIRE(Inv::AutoPlaceItemInGrid(inv, &aCaps[i]->u, 0, 0, 0, nullptr, 0) == 1);
         CHECK(aCaps[i]->path.nPosX == (i / 2) * 2);
         CHECK(aCaps[i]->path.nPosY == (i % 2) * 2);
@@ -444,10 +423,10 @@ TEST_CASE("d2common: an ownerless grid takes the first free slot until it is ful
 TEST_CASE("d2common: placing at coordinates checks bounds and overlap") {
     ENGINE_TEST_REQUIRE_DATA();
     D2InventoryStrc * inv = Inv::CreatePlayerInventory(nullptr, nullptr);
-    TestItem * cap = MakeItemByCode(kCap, 1);
-    TestItem * cap2 = MakeItemByCode(kCap, 2);
-    TestItem * quilt = MakeItemByCode(kQuilted, 3);
-    TestItem * cube = MakeItemByCode(kCube, 4);
+    D2cTestItem * cap = D2cMakeItemByCode(kCap, 1);
+    D2cTestItem * cap2 = D2cMakeItemByCode(kCap, 2);
+    D2cTestItem * quilt = D2cMakeItemByCode(kQuilted, 3);
+    D2cTestItem * cube = D2cMakeItemByCode(kCube, 4);
 
     CHECK(Inv::PlaceItemAtCoords(inv, &cap->u, 9, 3, 0, 0, 0) == 0);    // past the edge
     CHECK(Inv::PlaceItemAtCoords(inv, &cap->u, -1, 0, 0, 0, 0) == 0);
@@ -500,9 +479,9 @@ TEST_CASE("d2common: placing at coordinates checks bounds and overlap") {
 TEST_CASE("d2common: body-location slots take one item each and mark swap slots") {
     ENGINE_TEST_REQUIRE_DATA();
     D2InventoryStrc * inv = Inv::CreatePlayerInventory(nullptr, nullptr);
-    TestItem * ring = MakeItemByCode(kRing, 1);
-    TestItem * ring2 = MakeItemByCode(kRing, 2);
-    TestItem * axe = MakeItemByCode(kHandAxe, 3);
+    D2cTestItem * ring = D2cMakeItemByCode(kRing, 1);
+    D2cTestItem * ring2 = D2cMakeItemByCode(kRing, 2);
+    D2cTestItem * axe = D2cMakeItemByCode(kHandAxe, 3);
     REQUIRE(Inv::GetItemAtBodyLoc(inv, &ring->u, 6) == 1);
     CHECK(Inv::GetItemByGridOffset(inv, 6) == &ring->u);
     CHECK(Node(ring).eInventoryGrid == INVENTORY_GRID_BODYLOC + 1);
@@ -525,11 +504,11 @@ TEST_CASE("d2common: body-location slots take one item each and mark swap slots"
 TEST_CASE("d2common: potions go into the belt's free slots") {
     ENGINE_TEST_REQUIRE_DATA();
     D2InventoryStrc * inv = Inv::CreatePlayerInventory(nullptr, nullptr);
-    TestItem * aPots[5];
+    D2cTestItem * aPots[5];
     for (int i = 0; i < 5; ++i) {
-        aPots[i] = MakeItemByCode(kHealing1, i + 1);
+        aPots[i] = D2cMakeItemByCode(kHealing1, i + 1);
     }
-    TestItem * cap = MakeItemByCode(kCap, 9);
+    D2cTestItem * cap = D2cMakeItemByCode(kCap, 9);
     CHECK(Inv::CanPlaceItemInBelt(inv, &cap->u, 0) == 0);   // not beltable
     REQUIRE(Inv::CanPlaceItemInBelt(inv, &aPots[0]->u, 0) == 1);
     CHECK(Inv::GetItemInBeltSlot(inv, 0) == &aPots[0]->u);

@@ -28,30 +28,6 @@ const uint32_t kMinorHeal = 0x31706268; // "hp1 ", a 1x1 potion
 
 const uint32_t kSignature = 0x1020304;
 
-struct Item {
-    D2UnitStrc u;
-    D2StaticPathStrc path;
-};
-
-D2UnitStrc * NewItem(uint32_t nCode, int32_t nGuid) {
-    Item * t = (Item *)calloc(1, sizeof(Item));
-    t->u.eUnitType = UNIT_ITEM;
-    t->u.nClassId = D2Common::DATATBLS::ItemTbls::ItemsConvertItemCodeToItemClassId(nCode);
-    t->u.nUnitGUID = nGuid;
-    t->u.pPath.pStaticPath = &t->path;
-    CItems::CreateDataItem(nullptr, &t->u);
-    CItems::SetItemQuality(&t->u, QUALITY_NORMAL);
-    return &t->u;
-}
-
-void FreeItem(D2UnitStrc * pItem) {
-    if (pItem->pStatsEx) {
-        SE::FreeStatListMemory(pItem);
-    }
-    CItems::Free(nullptr, pItem);
-    free(pItem);
-}
-
 D2UnitStrc * NewPlayer(int32_t nClass, int32_t nGuid) {
     D2UnitStrc * p = &D2cMakeUnit(UNIT_PLAYER, nClass, (uint32_t)nGuid)->u;
     Inv::CreatePlayerInventory(nullptr, p);
@@ -110,8 +86,8 @@ void CheckTurnedAway(D2InventoryStrc * pInv, D2UnitStrc * pItem, D2UnitStrc * pO
 TEST_CASE("d2common: inventory calls turn away a missing or unsigned inventory") {
     ENGINE_TEST_REQUIRE_DATA();
     D2UnitStrc * pl = NewPlayer(0, 1);
-    D2UnitStrc * knife = NewItem(kKnife, 10);
-    D2UnitStrc * potion = NewItem(kMinorHeal, 11);
+    D2UnitStrc * knife = D2cNewItemByCode(kKnife, 10);
+    D2UnitStrc * potion = D2cNewItemByCode(kMinorHeal, 11);
     D2InventoryStrc * pInv = pl->pInventory;
     REQUIRE(pInv != nullptr);
 
@@ -146,7 +122,7 @@ TEST_CASE("d2common: inventory calls turn away a missing or unsigned inventory")
     CHECK(Inv::INVENTORYGetHandItem(pInv) == nullptr);
     CHECK(Inv::CheckDoItemBelongToInventory(pInv, knife) == 0);
 
-    FreeItem(potion);
-    FreeItem(knife);
+    D2cFreeItem(potion);
+    D2cFreeItem(knife);
     D2cFreeUnit(pl);
 }

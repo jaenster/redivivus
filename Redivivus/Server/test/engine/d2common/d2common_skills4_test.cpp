@@ -49,36 +49,6 @@ const eD2Skills kLeftHandThrow = 4;    // itypea1 thro
 const eD2Skills kLeftHandSwing = 5;    // itypea1 weap, etypea1 38
 const eD2Skills kFrozenOrb = 64;       // delay 25 frames
 
-struct Item {
-    D2UnitStrc u;
-    D2StaticPathStrc path;
-};
-
-D2UnitStrc * NewItem(uint32_t nCode, int32_t nGuid) {
-    Item * t = (Item *)calloc(1, sizeof(Item));
-    t->u.eUnitType = UNIT_ITEM;
-    t->u.nClassId = D2Common::DATATBLS::ItemTbls::ItemsConvertItemCodeToItemClassId(nCode);
-    t->u.nUnitGUID = nGuid;
-    t->u.pPath.pStaticPath = &t->path;
-    CItems::CreateDataItem(nullptr, &t->u);
-    CItems::SetItemQuality(&t->u, QUALITY_NORMAL);
-    return &t->u;
-}
-
-void FreeItem(D2UnitStrc * pItem) {
-    if (pItem->pStatsEx) {
-        SE::FreeStatListMemory(pItem);
-    }
-    CItems::Free(nullptr, pItem);
-    free(pItem);
-}
-
-void Wear(D2UnitStrc * pUnit, D2UnitStrc * pItem, int nLoc) {
-    pItem->pUnitData.pUnitDataItem->eBodyLoc = (eD2BodyLoc)nLoc;
-    pItem->eAnimMode.ePlayerMode = (eD2PlayerAnimMode)1;   // itemmodes: equip
-    REQUIRE(Inv::GetItemAtBodyLoc(pUnit->pInventory, pItem, nLoc) == 1);
-}
-
 D2SkillStrc * Learn(D2UnitStrc * pUnit, eD2Skills eSkill, int nLevel) {
     SK::AddSkill(pUnit, eSkill, nLevel, 0, nullptr, 0);
     return SK::GetSkillByIdAndOwner(pUnit, eSkill, -1);
@@ -93,22 +63,22 @@ struct Hands {
     Hands(int nClass, uint32_t nRight, uint32_t nLeft, int32_t nPrimary) {
         pUnit = D2cNewUnit(UNIT_PLAYER, nClass, 1, kD2cSkills | kD2cInventory);
         SE::SetUnitStat(pUnit, UNITSTAT_mana, 500 << 8, 0);
-        pRight = nRight ? NewItem(nRight, 20) : nullptr;
-        pLeft = nLeft ? NewItem(nLeft, 21) : nullptr;
+        pRight = nRight ? D2cNewItemByCode(nRight, 20) : nullptr;
+        pLeft = nLeft ? D2cNewItemByCode(nLeft, 21) : nullptr;
         if (pRight) {
-            Wear(pUnit, pRight, kRightArm);
+            D2cWear(pUnit, pRight, kRightArm);
         }
         if (pLeft) {
-            Wear(pUnit, pLeft, kLeftArm);
+            D2cWear(pUnit, pLeft, kLeftArm);
         }
         pUnit->pInventory->dwPrimaryWeaponGUID = nPrimary;
     }
     ~Hands() {
         if (pLeft) {
-            FreeItem(pLeft);
+            D2cFreeItem(pLeft);
         }
         if (pRight) {
-            FreeItem(pRight);
+            D2cFreeItem(pRight);
         }
         D2cFreeUnit(pUnit);
     }

@@ -48,48 +48,17 @@ const int kLeftArm = 5;
 const int kAssassin = 6;
 const int kBarbarian = 4;
 
-struct Item {
-    D2UnitStrc u;
-    D2StaticPathStrc path;
-};
-
-D2UnitStrc * NewItem(uint32_t nCode, int32_t nGuid) {
-    Item * t = (Item *)calloc(1, sizeof(Item));
-    t->u.eUnitType = UNIT_ITEM;
-    t->u.nClassId = D2Common::DATATBLS::ItemTbls::ItemsConvertItemCodeToItemClassId(nCode);
-    t->u.nUnitGUID = nGuid;
-    t->u.pPath.pStaticPath = &t->path;
-    CItems::CreateDataItem(nullptr, &t->u);
-    CItems::SetItemQuality(&t->u, QUALITY_NORMAL);
-    return &t->u;
-}
-
-void FreeItem(D2UnitStrc * pItem) {
-    if (pItem->pStatsEx) {
-        SE::FreeStatListMemory(pItem);
-    }
-    CItems::Free(nullptr, pItem);
-    free(pItem);
-}
-
-// Worn at a body location, in equipment mode, as the game records it.
-void Wear(D2UnitStrc * pPlayer, D2UnitStrc * pItem, int nLoc) {
-    pItem->pUnitData.pUnitDataItem->eBodyLoc = (eD2BodyLoc)nLoc;
-    pItem->eAnimMode.ePlayerMode = (eD2PlayerAnimMode)1;
-    REQUIRE(Inv::GetItemAtBodyLoc(pPlayer->pInventory, pItem, nLoc) == 1);
-}
-
 // The weapon class of a player of class nClass holding a and b, in neutral mode (1).
 uint32_t DualClass(int nClass, uint32_t nCodeA, uint32_t nCodeB, uint32_t * pIndex) {
     D2UnitStrc * pl = D2cNewUnit(UNIT_PLAYER, nClass, 700, kD2cInventory);
-    D2UnitStrc * a = NewItem(nCodeA, 701);
-    D2UnitStrc * b = NewItem(nCodeB, 702);
-    Wear(pl, a, kRightArm);
-    Wear(pl, b, kLeftArm);
+    D2UnitStrc * a = D2cNewItemByCode(nCodeA, 701);
+    D2UnitStrc * b = D2cNewItemByCode(nCodeB, 702);
+    D2cWear(pl, a, kRightArm);
+    D2cWear(pl, b, kLeftArm);
     *pIndex = 0xffff;
     const uint32_t n = Comp::GetWeaponClassWithTransform(pl, pl->pInventory, pIndex, 1, 0);
-    FreeItem(a);
-    FreeItem(b);
+    D2cFreeItem(a);
+    D2cFreeItem(b);
     D2cFreeUnit(pl);
     return n;
 }
@@ -135,10 +104,10 @@ TEST_CASE("d2common: dual-wielding Assassins and Barbarians get the paired weapo
 
     // Death (0) and dead (0x11) modes take the class's base weapon class (charstats BaseWClass).
     D2UnitStrc * pl = D2cNewUnit(UNIT_PLAYER, kAssassin, 703, kD2cInventory);
-    D2UnitStrc * a = NewItem(kKatar, 704);
-    D2UnitStrc * b = NewItem(kKatar, 705);
-    Wear(pl, a, kRightArm);
-    Wear(pl, b, kLeftArm);
+    D2UnitStrc * a = D2cNewItemByCode(kKatar, 704);
+    D2UnitStrc * b = D2cNewItemByCode(kKatar, 705);
+    D2cWear(pl, a, kRightArm);
+    D2cWear(pl, b, kLeftArm);
     const D2CharStatsTxt * pCs = CItems::sgptDataTable->pTxtCharStats + kAssassin;
     uint32_t nBase = 0;
     memcpy(&nBase, pCs->basewclass, sizeof(nBase));
@@ -149,8 +118,8 @@ TEST_CASE("d2common: dual-wielding Assassins and Barbarians get the paired weapo
     CHECK(Comp::GetWeaponClassWithTransform(pl, pl->pInventory, &nIndex, 1, 0) == kHt2);
     CHECK(Comp::GetWeaponClassWithTransform(pl, pl->pInventory, &nIndex, 1, 1) == kHt2);
     CHECK(Comp::HasWeaponDrawn(pl) == 0);
-    FreeItem(a);
-    FreeItem(b);
+    D2cFreeItem(a);
+    D2cFreeItem(b);
     D2cFreeUnit(pl);
 }
 
