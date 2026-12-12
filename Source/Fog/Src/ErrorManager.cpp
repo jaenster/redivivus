@@ -515,7 +515,7 @@ static void __stdcall sFormatDebugOutput(int bFlags, char * szText, va_list vaAr
     if (bFlags & 4) {
       SYSTEMTIME sLocalTime;
       /* LPSYSTEMTIME lpSystemTime for GetLocalTime */ GetLocalTime(&sLocalTime);
-      snprintf(szOutputBuffer, 0x1000, "%02d:%02d:%02d.%03d    ", (uint32_t)sLocalTime.wHour, (uint32_t)sLocalTime.wMinute, (uint32_t)sLocalTime.wSecond, (uint32_t)sLocalTime.wMilliseconds);
+      snprintf(szOutputBuffer, sizeof(szOutputBuffer), "%02d:%02d:%02d.%03d    ", (uint32_t)sLocalTime.wHour, (uint32_t)sLocalTime.wMinute, (uint32_t)sLocalTime.wSecond, (uint32_t)sLocalTime.wMilliseconds);
     }
 
     int nLen = (int)strlen(szOutputBuffer);
@@ -632,8 +632,8 @@ int __fastcall DumpLog(D2CrashReportStrc * pCrashInfo, void * pUserContext) {
         }
 
         crashFile.printf("DBG-OPTIONS<>\n");
-        Storm::Source::SSTR::SStrCopy(gszCrashReportProcessPath, crashFile.szReportDir, 0x800);
-        Storm::Source::SSTR::SStrPack(gszCrashReportProcessPath, "/Minidump.dmp", 0x800);
+        Storm::Source::SSTR::SStrCopy(gszCrashReportProcessPath, crashFile.szReportDir, sizeof(gszCrashReportProcessPath));
+        Storm::Source::SSTR::SStrPack(gszCrashReportProcessPath, "/Minidump.dmp", sizeof(gszCrashReportProcessPath));
         if (_3rdparty::crashy::NDebugHelp::WriteMiniDump(gszCrashReportProcessPath, "", pCrashInfo->pExceptionPointers, 0)) {
           crashFile.add_attachment(gszCrashReportProcessPath, '\0');
         }
@@ -972,10 +972,10 @@ void ErrorHandler(eFOG_ErrorType eErrorType, char * szFile, int32_t nLine, char 
 
       bDebuggerPresent = _3rdparty::crashy::IsDebuggerPresent();
       if ((char)bDebuggerPresent == '\0') {
-        Storm::Source::SSTR::SStrPrintf(szFormattedReasonBuffer, 0x1000, szReasonFormat, __va);
+        Storm::Source::SSTR::SStrPrintf(szFormattedReasonBuffer, sizeof(szFormattedReasonBuffer), szReasonFormat, __va);
         nLineSaved = nLine; // steer-ok: the original saves nLine before the StripPathPrefixToRelative call
         szRelativeFile = StripPathPrefixToRelative(szFile);
-        Storm::Source::SSTR::SStrPrintf(szErrorMessageBuffer, 0x1000, "[%s] (%s) failed at %s(%i)", gaErrorTypeNames[eErrorType], szFormattedReasonBuffer, szRelativeFile, nLineSaved);
+        Storm::Source::SSTR::SStrPrintf(szErrorMessageBuffer, sizeof(szErrorMessageBuffer), "[%s] (%s) failed at %s(%i)", gaErrorTypeNames[eErrorType], szFormattedReasonBuffer, szRelativeFile, nLineSaved);
         CrashFillupCrashTxt(szErrorMessageBuffer, szFormattedReasonBuffer, nullptr, 0, nLine, false);
       }
       if (!bIsFatalErrorType) {
@@ -5194,7 +5194,7 @@ void __fastcall InitErrorManager(char * dwUnused1, char * szText, BOOL bLogGameS
       g_szPrimaryAssignment = ".ClassicErrorReporter";
       g_szAssignments = ".ClassicErrorReporter";
       if (szText) {
-        Storm::Source::SSTR::SStrCopy(gszFogCrashReportCustomMessage, szText, 0x1000);
+        Storm::Source::SSTR::SStrCopy(gszFogCrashReportCustomMessage, szText, sizeof(gszFogCrashReportCustomMessage));
       }
 
       gbFogErrorManagerPadding = LogManager::IsWindowsNT();
@@ -5339,7 +5339,7 @@ void FOG_InitErrorManager(void* pUnused, char* szText, int bStoreStartupInfo) {
     LogManager::InitHighResTimer();
     Memory::InitPoolSystem(nullptr, "Global Pool System", 0x40000, 0x8000);
     SMem::InitPerfCounters();
-    for (int nBit = 0; nBit < 0x20; nBit++) {
+    for (int nBit = 0; nBit < (int)_countof(BitBuffer::gadwBitMasks); nBit++) {
       uint32_t nMask = 1u << nBit;
       if (BitBuffer::gadwBitMasks[nBit] != nMask || BitBuffer::gadwInvBitMasks[nBit] != ~nMask) {
         return;
@@ -5418,7 +5418,7 @@ void __fastcall InitErrorManager(char * dwUnused1, char * szText, BOOL bLogGameS
     LogManager::InitHighResTimer();
     Memory::InitPoolSystem(nullptr, (char*)"Global Pool System", 0x40000, 0x8000);
     SMem::InitPerfCounters();
-    for (int nBit = 0; nBit < 0x20; nBit++) {
+    for (int nBit = 0; nBit < (int)_countof(BitBuffer::gadwBitMasks); nBit++) {
       uint32_t nMask = 1u << nBit;
       if (BitBuffer::gadwBitMasks[nBit] != nMask || BitBuffer::gadwInvBitMasks[nBit] != ~nMask) {
         return;

@@ -372,7 +372,7 @@ D2FogModuleNodeStrc * __stdcall EnumModulesToolhelp32(uint32_t dwProcessId) {
     aszLibNames[0] = "kernel32.dll";
     aszLibNames[1] = "tlhelp32.dll";
 
-    for (int nLibTryIndex = 0; nLibTryIndex < 2; nLibTryIndex++) {
+    for (int nLibTryIndex = 0; nLibTryIndex < (int)_countof(aszLibNames); nLibTryIndex++) {
       hLibModule = LoadLibraryA(aszLibNames[nLibTryIndex]);
       if (hLibModule) {
         pfnCreateSnapshot = (pfnCreateToolhelp32Snapshot)GetProcAddress(hLibModule, "CreateToolhelp32Snapshot");
@@ -718,7 +718,7 @@ static char * sBuildSymbolSearchPath(char * szSearchPath) {
     }
 
     DWORD nLen;
-    nLen = GetCurrentDirectoryA(0x200, szCurrentDir);
+    nLen = GetCurrentDirectoryA(sizeof(szCurrentDir), szCurrentDir);
     if (nLen) {
       if (szComponent[0] != '\0') {
         nResult = _stricmp(szComponent, szCurrentDir);
@@ -1149,7 +1149,7 @@ void __fastcall WriteCrashDump(uint32_t dwHeader0, uint32_t dwHeader1, uint32_t 
     D2CrashDumpRecordStrc sRecord;
     char szDumpPath[260];
     Src::LogManager::FileToolsGetUserMyDocumentsDiabloIIGameLogsFolder(szDumpPath, 0x104);
-    Storm::Source::SSTR::SStrPack(szDumpPath, "Crashdump", 0x104);
+    Storm::Source::SSTR::SStrPack(szDumpPath, "Crashdump", sizeof(szDumpPath));
     FILE* _File = fopen(szDumpPath, "ab");
     if (_File) {
       sRecord.dwHeader1 = dwHeader1;

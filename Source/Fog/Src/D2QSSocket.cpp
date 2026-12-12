@@ -354,14 +354,14 @@ D2QSSocketStrc * __stdcall D2QSSocketInit(char * szIpAddress, int nPort, char * 
       pD2QSSocket = D2_NEW_AT(D2QSSocketStrc, ".\\Src\\D2QSSocket.cpp", 0x245);
       if (pD2QSSocket) {
         memset(pD2QSSocket, 0, sizeof(*pD2QSSocket));
-        Storm::Source::SSTR::SStrCopy(pD2QSSocket->szIpAddress, szIpAddress, 0x104);
+        Storm::Source::SSTR::SStrCopy(pD2QSSocket->szIpAddress, szIpAddress, sizeof(pD2QSSocket->szIpAddress));
         if (szName) {
           dwErrorCode = 4;
           Storm::Source::SSTR::SStrCopy(pD2QSSocket->szName, szName, 4);
         } else {
           dwErrorCode = 0x40;
           szName = "UNKNOWN";
-          Storm::Source::SSTR::SStrCopy(pD2QSSocket->szName, szName, 0x40);
+          Storm::Source::SSTR::SStrCopy(pD2QSSocket->szName, szName, sizeof(pD2QSSocket->szName));
         }
 
         pD2QSSocket->nPort = nPort;

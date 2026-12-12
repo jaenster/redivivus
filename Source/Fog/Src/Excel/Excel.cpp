@@ -376,7 +376,7 @@ int32_t __stdcall GetLinkNodeIndex(D2TxtLinkStrc * pLink, char * szItemCode, uin
     int nCmpResult;
     int32_t iVar1;
     uint8_t szUpperItemCode[32];
-    Storm::Source::SSTR::SStrCopy((char*)szUpperItemCode, szItemCode, 0x20);
+    Storm::Source::SSTR::SStrCopy((char*)szUpperItemCode, szItemCode, sizeof(szUpperItemCode));
     String::FogString::SMemStringToUppercase((char*)szUpperItemCode, 0x20);
     D2TxtLinkNodeStrc* pCurNode = pLink->pTxtLinkNode;
     if (pLink->nRecords) {

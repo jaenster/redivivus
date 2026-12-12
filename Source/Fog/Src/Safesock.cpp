@@ -71,9 +71,9 @@ D2NetDataStrc * __fastcall Create(char * szHostName, u_short nPort, LPTHREAD_STA
     D2NetDataStrc* pSafesockStrc = D2_NEW_AT(D2NetDataStrc, ".\\Src\\Safesock.cpp", 0xcc);
     memset(pSafesockStrc, 0, sizeof(*pSafesockStrc));
     if (szConnectionAlias) {
-      Storm::Source::SSTR::SStrCopy(pSafesockStrc->szHost, szConnectionAlias, 0x40);
+      Storm::Source::SSTR::SStrCopy(pSafesockStrc->szHost, szConnectionAlias, sizeof(pSafesockStrc->szHost));
     } else {
-      Storm::Source::SSTR::SStrCopy(pSafesockStrc->szHost, "UNKNOWN", 0x40);
+      Storm::Source::SSTR::SStrCopy(pSafesockStrc->szHost, "UNKNOWN", sizeof(pSafesockStrc->szHost));
     }
 
     InitializeCriticalSection(&pSafesockStrc->pSync);

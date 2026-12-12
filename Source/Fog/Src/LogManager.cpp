@@ -750,7 +750,7 @@ FILE * __fastcall OpenLogFileWithTimestamp(char * szFilePrefix, LPSYSTEMTIME pSy
     FILE* pFile;
     char szLogFilePath[260];
     /* LPSYSTEMTIME lpSystemTime for GetLocalTime */ GetLocalTime(pSystemTime);
-    Storm::Source::SSTR::SStrPrintf(szLogFilePath, 0x104, "%s%s%02d%02d%02d.txt", gszLogFilePath, szFilePrefix, (uint32_t)(pSystemTime->wYear % 100), (uint32_t)pSystemTime->wMonth, (uint32_t)pSystemTime->wDay);
+    Storm::Source::SSTR::SStrPrintf(szLogFilePath, sizeof(szLogFilePath), "%s%s%02d%02d%02d.txt", gszLogFilePath, szFilePrefix, (uint32_t)(pSystemTime->wYear % 100), (uint32_t)pSystemTime->wMonth, (uint32_t)pSystemTime->wDay);
     if (szOutPath) {
       Storm::Source::SSTR::SStrCopy(szOutPath, szLogFilePath, nOutPathLen);
     }
@@ -811,7 +811,7 @@ FILE * __fastcall FindOrOpenLogFileSlot(uint8_t * szFileName, uint32_t * pnSlotI
 
     int nScan = szFileName[0] != '\0';
     nLruSlot = 1;
-    for (; nScan < 20; nScan++) {
+    for (; nScan < (int)_countof(gLogFileNameArray); nScan++) {
       if (!strcmp(gLogFileNameArray[nScan], (char*)szFileName)) {
         nSlot = nScan;
         pLogFile = globalOpenFileHandleArray[nScan];
@@ -986,7 +986,7 @@ void __stdcall CloseStaleLogFileHandles() {
     BOOL bTrace = FALSE;
     szMessage[0] = '\0';
     DWORD dwNow = GetTickCount();
-    for (int nSlot = 0; nSlot < 20; nSlot++) {
+    for (int nSlot = 0; nSlot < (int)_countof(globalOpenFileHandleArray); nSlot++) {
       if (globalOpenFileHandleArray[nSlot]) {
         if (dwNow - gLogFileLastWriteTimeArray[nSlot] > 15000 || dwNow - gLogFileLastAccessTimeArray[nSlot] > 5000) {
           if (bTrace) {
@@ -1094,7 +1094,7 @@ intptr_t __fastcall TSListInitTerminator(StormLinkedListStrc * pList) {
 void __fastcall FileToolsSetLogFilePathWithoutDateAndExtension2(char * szSuffix) {
     char szLogsFolder[260];
     FileToolsGetUserMyDocumentsDiabloIIGameLogsFolder(szLogsFolder, 0x104);
-    Storm::Source::SSTR::SStrPrintf(gszLogFilePath, 0x104, "%s%s", szLogsFolder, szSuffix);
+    Storm::Source::SSTR::SStrPrintf(gszLogFilePath, sizeof(gszLogFilePath), "%s%s", szLogsFolder, szSuffix);
 }
 
 long __fastcall GetLogFileSize(uint8_t * szFileName) {
@@ -1243,11 +1243,11 @@ void __stdcall DeleteOldLogFiles() {
       /* LPSYSTEMTIME lpSystemTime for GetLocalTime */ GetLocalTime(&localSystemTime);
       /* LPFILETIME lpFileTime for SystemTimeToFileTime */ /* SYSTEMTIME * lpSystemTime for SystemTimeToFileTime */ SystemTimeToFileTime(&localSystemTime, &ftCurrentTime);
       FileToolsGetUserMyDocumentsDiabloIIGameLogsFolder(szLogsFolder, 0x104);
-      Storm::Source::SSTR::SStrPrintf(szSearchPattern, 0x104, "%sd2*.txt", szLogsFolder);
+      Storm::Source::SSTR::SStrPrintf(szSearchPattern, sizeof(szSearchPattern), "%sd2*.txt", szLogsFolder);
       /* LPWIN32_FIND_DATAA lpFindFileData for FindFirstFileA */ /* LPCSTR lpFileName for FindFirstFileA */ hFindFile = FindFirstFileA(szSearchPattern, &findData);
       if (hFindFile != (HANDLE)-1) {
         do {
-          Storm::Source::SSTR::SStrPrintf(szFilePath, 0x104, "%s%s", szLogsFolder, findData.cFileName);
+          Storm::Source::SSTR::SStrPrintf(szFilePath, sizeof(szFilePath), "%s%s", szLogsFolder, findData.cFileName);
           DeleteOldLogFile(&ftCurrentTime, szFilePath);
           /* LPWIN32_FIND_DATAA lpFindFileData for FindNextFileA */ /* HANDLE hFindFile for FindNextFileA */ bFound = FindNextFileA(hFindFile, &findData);
         } while (bFound);
