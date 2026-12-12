@@ -15,6 +15,7 @@
 #include "Source/D2Common/Skills/Skills.h"
 #include "Source/D2Common/Stats/StatsEx.h"
 #include "Source/D2Common/DataTbls/ItemStats.h"
+#include "Redivivus/Server/test/engine/d2common/d2common_fixtures.h"
 #include "Redivivus/Server/test/engine/engine_test.h"
 
 #include <stdlib.h>
@@ -25,30 +26,6 @@ namespace SE = D2Common::Stats::StatsEx;
 namespace IS = D2Common::DATATBLS::ItemStats;
 
 namespace {
-
-// A unit with a root stat list, an empty skill list and a dynamic path of its own.
-struct TestUnit {
-    D2UnitStrc u;
-    D2DynamicPathStrc dyn;
-};
-
-D2UnitStrc * NewUnit(eD2UnitType eType, int nClass) {
-    TestUnit * t = (TestUnit *)calloc(1, sizeof(TestUnit));
-    t->u.eUnitType = eType;
-    t->u.nClassId = nClass;
-    t->u.nUnitGUID = 1;
-    t->u.pPath.pDynamicPath = &t->dyn;
-    t->dyn.pOwner = &t->u;
-    SE::AllocStatListEx(&t->u, 0, nullptr, nullptr);
-    t->u.pSkillsList = SK::CreateSkillsList(nullptr);
-    return &t->u;
-}
-
-void FreeUnit(D2UnitStrc * pUnit) {
-    SK::FreeSkillList(pUnit);
-    SE::FreeStatListMemory(pUnit);
-    free(pUnit);
-}
 
 D2SkillStrc * Learn(D2UnitStrc * pUnit, eD2Skills eSkill, int nLevel) {
     SK::AddSkill(pUnit, eSkill, nLevel, 0, nullptr, 0);
@@ -247,23 +224,23 @@ TEST_CASE("d2common: elemental length by level tier and with a synergy") {
     CHECK(SK::GetElementalLength(nullptr, SKILL_IceBolt, 20, 0) == 150 + 19 * 35);
     CHECK(SK::GetElementalLength(nullptr, (eD2Skills)100000, 3, 0) == 0);
     // Ice Blast (45): ELen 75, ELevLen1 5, ELenSymPerCalc Glacial Spike blvl * par7 (10).
-    D2UnitStrc * pUnit = NewUnit(UNIT_PLAYER, kSorceress);
+    D2UnitStrc * pUnit = D2cNewUnit(UNIT_PLAYER, kSorceress, 1, kD2cSkills);
     CHECK(SK::GetElementalLength(pUnit, SKILL_IceBlast, 3, 0) == 85);
     Learn(pUnit, SKILL_GlacialSpike, 2);
     CHECK(SK::GetElementalLength(pUnit, SKILL_IceBlast, 3, 0) == 85 + 85 * 20 / 100);
-    FreeUnit(pUnit);
+    D2cFreeUnit(pUnit);
 }
 
 TEST_CASE("d2common: required attributes, shifted mana cost, class and flags of a skill") {
     ENGINE_TEST_REQUIRE_DATA();
     // Inferno (41): reqlevel 6, no stat requirements.
-    D2UnitStrc * pUnit = NewUnit(UNIT_PLAYER, kSorceress);
+    D2UnitStrc * pUnit = D2cNewUnit(UNIT_PLAYER, kSorceress, 1, kD2cSkills);
     SE::SetUnitStat(pUnit, UNITSTAT_level, 5, 0);
     CHECK(SK::CheckRequiredAttributes(pUnit, SKILL_Inferno) == 0);
     SE::SetUnitStat(pUnit, UNITSTAT_level, 6, 0);
     CHECK(SK::CheckRequiredAttributes(pUnit, SKILL_Inferno) == 1);
     CHECK(SK::CheckRequiredAttributes(pUnit, (eD2Skills)100000) == 0);
-    FreeUnit(pUnit);
+    D2cFreeUnit(pUnit);
     // Teleport (54): mana 24, lvlmana -1, manashift 8: 24, 15 at 10, and never below 0.
     CHECK(SK::CalcManaCostShifted(SKILL_Teleport, 1) == 24);
     CHECK(SK::CalcManaCostShifted(SKILL_Teleport, 10) == 15);
@@ -299,7 +276,7 @@ TEST_CASE("d2common: the missile calc op reads missiles.txt params") {
 
 TEST_CASE("d2common: CanUseSkill refuses passives, auras, missing scrolls and weapons") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc * pUnit = NewUnit(UNIT_PLAYER, kSorceress);
+    D2UnitStrc * pUnit = D2cNewUnit(UNIT_PLAYER, kSorceress, 1, kD2cSkills);
     SE::SetUnitStat(pUnit, UNITSTAT_mana, 100 << 8, 0);
     // skills.txt flags: Fire Mastery passive (5), Holy Freeze aura (6); a skill without its
     // record is not usable (3).
@@ -316,13 +293,13 @@ TEST_CASE("d2common: CanUseSkill refuses passives, auras, missing scrolls and we
     CHECK(SK::CanUseSkill(pUnit, Learn(pUnit, SKILL_LeftHandSwing, 1)) == 2);
     // Teleport needs nothing else.
     CHECK(SK::CanUseSkill(pUnit, Learn(pUnit, SKILL_Teleport, 1)) == 0);
-    FreeUnit(pUnit);
+    D2cFreeUnit(pUnit);
 }
 
 TEST_CASE("d2common: Inferno needs its start mana, Fire Bolt can be paid in blood") {
     ENGINE_TEST_REQUIRE_DATA();
     // Inferno (41): mana 36 << manashift 2 = 144 a frame, startmana 6 (1536 in 1/256).
-    D2UnitStrc * pUnit = NewUnit(UNIT_PLAYER, kSorceress);
+    D2UnitStrc * pUnit = D2cNewUnit(UNIT_PLAYER, kSorceress, 1, kD2cSkills);
     D2SkillStrc * pInferno = Learn(pUnit, SKILL_Inferno, 1);
     REQUIRE(pInferno != nullptr);
     SE::SetUnitStat(pUnit, UNITSTAT_mana, 143, 0);
@@ -344,13 +321,13 @@ TEST_CASE("d2common: Inferno needs its start mana, Fire Bolt can be paid in bloo
     SE::SetUnitStat(pUnit, UNITSTAT_hitpoints, 639, 0);
     CHECK(SK::CanUseSkill(pUnit, pBolt) == 1);
     IS::SetState(pUnit, STATE_blood_mana, 0);
-    FreeUnit(pUnit);
+    D2cFreeUnit(pUnit);
 }
 
 TEST_CASE("d2common: Feral Rage and Hunger need a shape and one of their states") {
     ENGINE_TEST_REQUIRE_DATA();
     // skills.txt restrict 2: Feral Rage (232) State1 wolf; Hunger (242) State1 wolf, State2 bear.
-    D2UnitStrc * pUnit = NewUnit(UNIT_PLAYER, kDruid);
+    D2UnitStrc * pUnit = D2cNewUnit(UNIT_PLAYER, kDruid, 1, kD2cSkills);
     SE::SetUnitStat(pUnit, UNITSTAT_mana, 100 << 8, 0);
     D2SkillStrc * pRage = Learn(pUnit, SKILL_FeralRage, 1);
     D2SkillStrc * pHunger = Learn(pUnit, SKILL_Hunger, 1);
@@ -364,12 +341,12 @@ TEST_CASE("d2common: Feral Rage and Hunger need a shape and one of their states"
     CHECK(SK::CanUseSkill(pUnit, pRage) == 0);
     CHECK(SK::CanUseSkill(pUnit, pHunger) == 0);
     IS::SetState(pUnit, STATE_wolf, 0);
-    FreeUnit(pUnit);
+    D2cFreeUnit(pUnit);
 }
 
 TEST_CASE("d2common: kick damage without boots is the kick damage stat") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc * pUnit = NewUnit(UNIT_PLAYER, 6);
+    D2UnitStrc * pUnit = D2cNewUnit(UNIT_PLAYER, 6, 1, kD2cSkills);
     int nMin = 3;
     int nMax = 4;
     int nPct = 5;
@@ -383,34 +360,34 @@ TEST_CASE("d2common: kick damage without boots is the kick damage stat") {
     CHECK(nPct == 5);   // no inventory: no boots, no damage percent
     SK::CalcKickDamage(nullptr, &nMin, &nMax, &nPct);
     CHECK(nMin == 23);
-    FreeUnit(pUnit);
+    D2cFreeUnit(pUnit);
 }
 
 TEST_CASE("d2common: a player's sequence comes from skills.txt seqnum, a monster's from monstats") {
     ENGINE_TEST_REQUIRE_DATA();
     // skills.txt seqnum: Inferno 6, Whirlwind 10, Dragon Talon 19, Fire Bolt none.
-    D2UnitStrc * pUnit = NewUnit(UNIT_PLAYER, kSorceress);
+    D2UnitStrc * pUnit = D2cNewUnit(UNIT_PLAYER, kSorceress, 1, kD2cSkills);
     CHECK(SK::GetSequenceId(pUnit, Learn(pUnit, SKILL_Inferno, 1)) == 6);
     CHECK(SK::GetSequenceId(pUnit, Learn(pUnit, SKILL_Whirlwind, 1)) == 10);
     CHECK(SK::GetSequenceId(pUnit, Learn(pUnit, SKILL_DragonTalon, 1)) == 19);
     CHECK(SK::GetSequenceId(pUnit, Learn(pUnit, SKILL_FireBolt, 1)) == 0);
     CHECK(SK::GetSequenceId(nullptr, SK::GetSkillByEnum(pUnit, SKILL_FireBolt)) == 0);
     CHECK(SK::GetSequenceId(pUnit, nullptr) == 0);
-    FreeUnit(pUnit);
+    D2cFreeUnit(pUnit);
     // monstats.txt Andariel (156): Skill1 AndrialSpray with Sk1mode seq_andarielspray, a sequence.
     // Diablo's Prison is special-cased to none; a skill missing from the row has none.
-    D2UnitStrc * pAndy = NewUnit(UNIT_MONSTER, 156);
+    D2UnitStrc * pAndy = D2cNewUnit(UNIT_MONSTER, 156, 1, kD2cSkills);
     CHECK(SK::GetSequenceId(pAndy, Learn(pAndy, SKILL_AndrialSpray, 1)) != 0);
     CHECK(SK::GetSequenceId(pAndy, Learn(pAndy, SKILL_DiabPrison, 1)) == 0);
     CHECK(SK::GetSequenceId(pAndy, Learn(pAndy, SKILL_FireBolt, 1)) == 0);
-    FreeUnit(pAndy);
+    D2cFreeUnit(pAndy);
 }
 
 TEST_CASE("d2common: InitSkillSequence seeds from the unit and steps by 7") {
     ENGINE_TEST_REQUIRE_DATA();
     // InitSkillSequence: a player's seed is (type << 16) + guid; a repeat call with
     // the same seed adds 7. The unit seed becomes (low = par2, high = 666).
-    D2UnitStrc * pUnit = NewUnit(UNIT_PLAYER, kSorceress);
+    D2UnitStrc * pUnit = D2cNewUnit(UNIT_PLAYER, kSorceress, 1, kD2cSkills);
     pUnit->nUnitGUID = 5;
     D2SkillStrc * pSkill = Learn(pUnit, SKILL_Whirlwind, 1);
     SK::InitSkillSequence(pUnit, 1, SKILL_Whirlwind);
@@ -423,13 +400,13 @@ TEST_CASE("d2common: InitSkillSequence seeds from the unit and steps by 7") {
     CHECK(pSkill->nPar2 == 12);
     CHECK(pUnit->sSeed.nSeedLow == 12);
     // Otherwise the seed is the path target x + 3y.
-    TestUnit * t = (TestUnit *)pUnit;
+    D2cTestUnit * t = D2cTestUnitOf(pUnit);
     t->dyn.tTargetCoord.nX = 10;
     t->dyn.tTargetCoord.nY = 20;
     SK::InitSkillSequence(pUnit, 0, SKILL_Whirlwind);
     CHECK(pSkill->nPar1 == 70);
     CHECK(pSkill->nPar2 == 70);
-    FreeUnit(pUnit);
+    D2cFreeUnit(pUnit);
 }
 
 TEST_CASE("d2common: a monster falls back to a mode it has") {
@@ -458,7 +435,7 @@ TEST_CASE("d2common: shapeshift states give the unit another type and class for 
     ENGINE_TEST_REQUIRE_DATA();
     // states.txt wolf (139): gfxtype 1 (monster), gfxclass 430. shadowwarrior (119): gfxtype 2
     // (player), gfxclass 6.
-    D2UnitStrc * pUnit = NewUnit(UNIT_PLAYER, kDruid);
+    D2UnitStrc * pUnit = D2cNewUnit(UNIT_PLAYER, kDruid, 1, kD2cSkills);
     eD2UnitType eType = UNIT_PLAYER;
     int nClass = kDruid;
     int nMode = 3;
@@ -473,9 +450,9 @@ TEST_CASE("d2common: shapeshift states give the unit another type and class for 
     CHECK(nClass == 430);
     CHECK(nMode == 15);            // RN, which the werewolf has
     IS::SetState(pUnit, STATE_wolf, 0);
-    FreeUnit(pUnit);
+    D2cFreeUnit(pUnit);
 
-    D2UnitStrc * pMon = NewUnit(UNIT_MONSTER, 0);
+    D2UnitStrc * pMon = D2cNewUnit(UNIT_MONSTER, 0, 1, kD2cSkills);
     IS::SetState(pMon, STATE_shadowwarrior, 1);
     eType = UNIT_MONSTER;
     nClass = 0;
@@ -488,13 +465,13 @@ TEST_CASE("d2common: shapeshift states give the unit another type and class for 
     SK::GetStateTransformGfx(pMon, &eType, &nClass, &nMode, nullptr, 0);
     CHECK(nMode == 12);
     IS::SetState(pMon, STATE_shadowwarrior, 0);
-    FreeUnit(pMon);
+    D2cFreeUnit(pMon);
 }
 
 TEST_CASE("d2common: a skill's weapon class is its range, or melee and ranged by the weapon") {
     ENGINE_TEST_REQUIRE_DATA();
     // skills.txt range: Kick h2h (1), Inferno rng (2), Teleport none (0), Attack both (3).
-    D2UnitStrc * pUnit = NewUnit(UNIT_PLAYER, kSorceress);
+    D2UnitStrc * pUnit = D2cNewUnit(UNIT_PLAYER, kSorceress, 1, kD2cSkills);
     pUnit->eAnimMode.field_1c = 1;
     CHECK(SK::GetSkillWeaponClass(pUnit, Learn(pUnit, SKILL_Kick, 1)) == 1);
     CHECK(SK::GetSkillWeaponClass(pUnit, Learn(pUnit, SKILL_Inferno, 1)) == 2);
@@ -502,15 +479,15 @@ TEST_CASE("d2common: a skill's weapon class is its range, or melee and ranged by
     // Bare hands (charstats basewclass hth) are melee.
     CHECK(SK::GetSkillWeaponClass(pUnit, Learn(pUnit, SKILL_Attack, 1)) == 1);
     CHECK(SK::GetSkillWeaponClass(pUnit, nullptr) == 0);
-    FreeUnit(pUnit);
+    D2cFreeUnit(pUnit);
     // monstats2.txt BaseW: the Corrupted Archer (cr_archer1, 160) carries a bow, the skeleton
     // (0) a one-handed swing.
-    D2UnitStrc * pArcher = NewUnit(UNIT_MONSTER, 160);
+    D2UnitStrc * pArcher = D2cNewUnit(UNIT_MONSTER, 160, 1, kD2cSkills);
     pArcher->eAnimMode.field_1c = 1;
     CHECK(SK::GetSkillWeaponClass(pArcher, Learn(pArcher, SKILL_Attack, 1)) == 2);
-    FreeUnit(pArcher);
-    D2UnitStrc * pSkel = NewUnit(UNIT_MONSTER, 0);
+    D2cFreeUnit(pArcher);
+    D2UnitStrc * pSkel = D2cNewUnit(UNIT_MONSTER, 0, 1, kD2cSkills);
     pSkel->eAnimMode.field_1c = 1;
     CHECK(SK::GetSkillWeaponClass(pSkel, Learn(pSkel, SKILL_Attack, 1)) == 1);
-    FreeUnit(pSkel);
+    D2cFreeUnit(pSkel);
 }

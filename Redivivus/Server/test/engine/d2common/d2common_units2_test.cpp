@@ -17,6 +17,7 @@
 #include "Source/D2Common/Skills/Skills.h"
 #include "Source/D2Common/Stats/StatsEx.h"
 #include "Source/D2Common/Units/Units.h"
+#include "Redivivus/Server/test/engine/d2common/d2common_fixtures.h"
 #include "Redivivus/Server/test/engine/engine_test.h"
 
 #include <stdlib.h>
@@ -29,59 +30,20 @@ namespace IS = D2Common::DATATBLS::ItemStats;
 
 namespace {
 
-// A unit of any type with everything it may point to: a dynamic path for players, monsters and
-// missiles and a static one otherwise, player data, object data with an objects.txt line of its
-// own, and an anim data record. Everything is zeroed.
-struct TestUnit {
-    D2UnitStrc u;
-    D2DynamicPathStrc dyn;
-    D2StaticPathStrc stat;
-    D2UnitDataPlayerStrc player;
-    D2UnitDataObjectStrc obj;
-    D2ObjectsTxt objTxt;
-    D2AnimDataRecordStrc anim;
-};
-
-TestUnit * MakeUnit(eD2UnitType eType, int nClass) {
-    TestUnit * t = (TestUnit *)calloc(1, sizeof(TestUnit));
-    t->u.eUnitType = eType;
-    t->u.nClassId = nClass;
-    t->u.nUnitGUID = 1;
-    if (eType == UNIT_PLAYER || eType == UNIT_MONSTER || eType == UNIT_MISSILE) {
-        t->u.pPath.pDynamicPath = &t->dyn;
-        t->dyn.pOwner = &t->u;
-    } else {
-        t->u.pPath.pStaticPath = &t->stat;
-    }
-    if (eType == UNIT_PLAYER) {
-        t->u.pUnitData.pUnitDataPlayer = &t->player;
-    }
-    if (eType == UNIT_OBJECT) {
-        t->u.pUnitData.pUnitDataObject = &t->obj;
-        t->obj.pTxtObjectsLine = &t->objTxt;
-    }
-    return t;
-}
-
 // The same with a root stat list and an empty skill list (these need the tables).
-TestUnit * MakeStatUnit(eD2UnitType eType, int nClass) {
-    TestUnit * t = MakeUnit(eType, nClass);
-    SE::AllocStatListEx(&t->u, 0, nullptr, nullptr);
-    t->u.pSkillsList = SK::CreateSkillsList(nullptr);
-    return t;
+D2cTestUnit * MakeStatUnit(eD2UnitType eType, int nClass) {
+    return D2cTestUnitOf(D2cNewUnit(eType, nClass, 1, kD2cSkills));
 }
 
-void FreeStatUnit(TestUnit * t) {
-    SK::FreeSkillList(&t->u);
-    SE::FreeStatListMemory(&t->u);
-    free(t);
+void FreeStatUnit(D2cTestUnit * t) {
+    D2cFreeUnit(&t->u);
 }
 
-void SetMode(TestUnit * t, int nMode) {
+void SetMode(D2cTestUnit * t, int nMode) {
     t->u.eAnimMode.field_1c = nMode;
 }
 
-int32_t Stat(TestUnit * t, eD2UnitStat eStat) {
+int32_t Stat(D2cTestUnit * t, eD2UnitStat eStat) {
     return SE::StatsGetCurrentStat(&t->u, eStat, 0);
 }
 
@@ -97,7 +59,7 @@ constexpr int kBarbarian = 4;
 // ---------------------------------------------------------------------------------------
 
 TEST_CASE("d2common: player name, portal flags and weapon guid live in the player data") {
-    TestUnit * pl = MakeUnit(UNIT_PLAYER, kSorceress);
+    D2cTestUnit * pl = D2cMakeUnit(UNIT_PLAYER, kSorceress, 1);
     char szName[] = "Tyrael";
     Units::SetNameInPlayerData(&pl->u, szName);
     CHECK(strcmp(Units::GetPlayerName(&pl->u), "Tyrael") == 0);
@@ -108,14 +70,14 @@ TEST_CASE("d2common: player name, portal flags and weapon guid live in the playe
     int32_t nFlags = pl->player.nPortalFlags;
     CHECK(nFlags == 0x15);
     // SetWeaponGUID takes the item's guid, or 0 for none.
-    TestUnit * it = MakeUnit(UNIT_ITEM, 0);
+    D2cTestUnit * it = D2cMakeUnit(UNIT_ITEM, 0, 1);
     it->u.nUnitGUID = 0x4242;
     Units::SetWeaponGUID(&pl->u, &it->u);
     CHECK(Units::GetWeaponGUID(&pl->u) == 0x4242);
     Units::SetWeaponGUID(&pl->u, nullptr);
     CHECK(Units::GetWeaponGUID(&pl->u) == 0);
     // Not a player: ignored.
-    TestUnit * mo = MakeUnit(UNIT_MONSTER, 0);
+    D2cTestUnit * mo = D2cMakeUnit(UNIT_MONSTER, 0, 1);
     Units::SetWeaponGUID(&mo->u, &it->u);
     Units::SetWeaponGUID(nullptr, &it->u);
     free(pl);
@@ -124,7 +86,7 @@ TEST_CASE("d2common: player name, portal flags and weapon guid live in the playe
 }
 
 TEST_CASE("d2common: the switch skills swap in and reset the hands") {
-    TestUnit * pl = MakeUnit(UNIT_PLAYER, kSorceress);
+    D2cTestUnit * pl = D2cMakeUnit(UNIT_PLAYER, kSorceress, 1);
     eD2Skills eSkill = 0;
     int nOwner = 0;
     Units::SetShiftLeftSkillData(&pl->u, SKILL_FireBolt, 7);
@@ -166,7 +128,7 @@ TEST_CASE("d2common: the switch skills swap in and reset the hands") {
     CHECK(nRightOwner == -1);
     CHECK(eAux == SKILL_Attack);
     // Anything but a player reads Attack with no owner, and writes nothing.
-    TestUnit * mo = MakeUnit(UNIT_MONSTER, 0);
+    D2cTestUnit * mo = D2cMakeUnit(UNIT_MONSTER, 0, 1);
     typedef void(__stdcall * GetFn)(D2UnitStrc *, eD2Skills *, int *);
     const GetFn aGet[6] = { Units::GetLeftSkillData, Units::GetRightSkillData,
                             Units::GetShiftLeftSkillData, Units::GetShiftRightSkillData,
@@ -190,7 +152,7 @@ TEST_CASE("d2common: the switch skills swap in and reset the hands") {
 }
 
 TEST_CASE("d2common: the player data copies the hands' skills and owners") {
-    TestUnit * pl = MakeUnit(UNIT_PLAYER, kSorceress);
+    D2cTestUnit * pl = D2cMakeUnit(UNIT_PLAYER, kSorceress, 1);
     pl->u.pSkillsList = SK::CreateSkillsList(nullptr);
     D2SkillsTxt aTxt[2];
     memset(aTxt, 0, sizeof(aTxt));
@@ -227,7 +189,7 @@ TEST_CASE("d2common: the player data copies the hands' skills and owners") {
     CHECK(eSkill == SKILL_Teleport);
     CHECK(nOwner == 77);
     // Not a player: nothing to copy into.
-    TestUnit * mo = MakeUnit(UNIT_MONSTER, 0);
+    D2cTestUnit * mo = D2cMakeUnit(UNIT_MONSTER, 0, 1);
     Units::InitLeftSkill(&mo->u);
     Units::InitRightSkill(&mo->u);
     Units::InitSwitchLeftSkill(nullptr);
@@ -245,7 +207,7 @@ TEST_CASE("d2common: the player data copies the hands' skills and owners") {
 // ---------------------------------------------------------------------------------------
 
 TEST_CASE("d2common: frame counters advance by the anim speed and wrap at the frame count") {
-    TestUnit * mo = MakeUnit(UNIT_MONSTER, 0);
+    D2cTestUnit * mo = D2cMakeUnit(UNIT_MONSTER, 0, 1);
     // UpdateFrame (00190533): add the speed, subtract the count once past it.
     mo->u.nFrameCount = 10 << 8;
     mo->u.nAnimSpeed = 0x180;
@@ -285,7 +247,7 @@ TEST_CASE("d2common: frame counters advance by the anim speed and wrap at the fr
 }
 
 TEST_CASE("d2common: frame metrics, shifted or raw, and objects' frame counts per mode") {
-    TestUnit * mo = MakeUnit(UNIT_MONSTER, 0);
+    D2cTestUnit * mo = D2cMakeUnit(UNIT_MONSTER, 0, 1);
     mo->u.nGfxCurrentFrame = 0x345;
     mo->u.nFrameCount = 0x1200;
     int nCur = -1;
@@ -300,7 +262,7 @@ TEST_CASE("d2common: frame metrics, shifted or raw, and objects' frame counts pe
     CHECK(nCur == 0);
     CHECK(nCount == 0);
     // An object reads its frame count from its objects.txt line for its mode.
-    TestUnit * ob = MakeUnit(UNIT_OBJECT, 0);
+    D2cTestUnit * ob = D2cMakeUnit(UNIT_OBJECT, 0, 1);
     ob->objTxt.FrameCnt[2] = 0x1500;
     ob->u.nGfxCurrentFrame = 0x234;
     SetMode(ob, 2);
@@ -315,7 +277,7 @@ TEST_CASE("d2common: frame metrics, shifted or raw, and objects' frame counts pe
 }
 
 TEST_CASE("d2common: action frames come from the anim data's frame flags") {
-    TestUnit * pl = MakeUnit(UNIT_PLAYER, kAmazon);
+    D2cTestUnit * pl = D2cMakeUnit(UNIT_PLAYER, kAmazon, 1);
     Units::SetAnimActionFrame(&pl->u, 3);   // no anim data: nothing
     CHECK(pl->u.nActionFrame == 0);
     Units::SetAnimActionFrame(nullptr, 3);
@@ -340,7 +302,7 @@ TEST_CASE("d2common: action frames come from the anim data's frame flags") {
     CHECK(Units::GetEventFrameInfo(&pl->u, 20) == 2);
     CHECK(Units::GetEventFrameInfo(&pl->u, 60) == 7);
     CHECK(Units::GetEventFrameInfo(&pl->u, 0x90) == 0);
-    TestUnit * it = MakeUnit(UNIT_ITEM, 0);
+    D2cTestUnit * it = D2cMakeUnit(UNIT_ITEM, 0, 1);
     it->u.pAnimData = &pl->anim;
     CHECK(Units::GetEventFrameInfo(&it->u, 40) == 4);
     free(pl);
@@ -349,7 +311,7 @@ TEST_CASE("d2common: action frames come from the anim data's frame flags") {
 
 TEST_CASE("d2common: AdvanceAnimFrame steps, wraps and picks up the action frames crossed") {
     // A monster outside a sequence: frame bonus 0 (GetFrameBonus is for players).
-    TestUnit * mo = MakeUnit(UNIT_MONSTER, 0);
+    D2cTestUnit * mo = D2cMakeUnit(UNIT_MONSTER, 0, 1);
     mo->u.pAnimData = &mo->anim;
     mo->anim.pFrameFlags[2] = 1;
     mo->anim.pFrameFlags[5] = 3;
@@ -384,7 +346,7 @@ TEST_CASE("d2common: AdvanceAnimFrame steps, wraps and picks up the action frame
 TEST_CASE("d2common: an item's anim mode sets its drop and ground frames") {
     // InitAnimMode (0018f4a4) for items: mode 3 (on the ground) is still at frame 16 of 17,
     // mode 5 (dropping) plays at full speed.
-    TestUnit * it = MakeUnit(UNIT_ITEM, 0);
+    D2cTestUnit * it = D2cMakeUnit(UNIT_ITEM, 0, 1);
     SetMode(it, 3);
     CHECK(Units::InitAnimMode(&it->u) == 1);
     int32_t nCount = it->u.nFrameCount;
@@ -408,7 +370,7 @@ TEST_CASE("d2common: an item's anim mode sets its drop and ground frames") {
 TEST_CASE("d2common: the frame bonus is for bare-handed amazons and sorceresses attacking") {
     // GetFrameBonus (0018f770): gaClassWeaponFrameBonus[weapon anim class * 7 + class]; without
     // an inventory the anim class is 0 (hand to hand), whose row is 1, 1, 0, 0, 0, 0, 0.
-    TestUnit * pl = MakeUnit(UNIT_PLAYER, kAmazon);
+    D2cTestUnit * pl = D2cMakeUnit(UNIT_PLAYER, kAmazon, 1);
     const uint32_t aHth[7] = { 1, 1, 0, 0, 0, 0, 0 };
     for (int nClass = 0; nClass < 7; ++nClass) {
         pl->u.nClassId = nClass;
@@ -424,14 +386,14 @@ TEST_CASE("d2common: the frame bonus is for bare-handed amazons and sorceresses 
     pl->u.nClassId = kSorceress;
     SetMode(pl, 15);
     CHECK(Units::GetFrameBonus(&pl->u) == 0);
-    TestUnit * mo = MakeUnit(UNIT_MONSTER, 0);
+    D2cTestUnit * mo = D2cMakeUnit(UNIT_MONSTER, 0, 1);
     SetMode(mo, 7);
     CHECK(Units::GetFrameBonus(&mo->u) == 0);
     // No weapon without an inventory: hit class 1 for a player, weapon class 0.
     CHECK(Units::GetHitClassForPlayerOrMonster(&pl->u) == 1);
     CHECK(Units::GetWeaponClass(&pl->u) == 0);
     CHECK(Units::GetHitClassForPlayerOrMonster(nullptr) == 0);
-    TestUnit * it = MakeUnit(UNIT_ITEM, 0);
+    D2cTestUnit * it = D2cMakeUnit(UNIT_ITEM, 0, 1);
     CHECK(Units::GetHitClassForPlayerOrMonster(&it->u) == 0);
     CHECK(Units::GetEquippedWeapon(&mo->u) == nullptr);
     CHECK(Units::GetEquippedWeapon(&pl->u) == nullptr);
@@ -443,7 +405,7 @@ TEST_CASE("d2common: the frame bonus is for bare-handed amazons and sorceresses 
 }
 
 TEST_CASE("d2common: sequence mode, direction and moving checks") {
-    TestUnit * pl = MakeUnit(UNIT_PLAYER, kSorceress);
+    D2cTestUnit * pl = D2cMakeUnit(UNIT_PLAYER, kSorceress, 1);
     // With an animation sequence the mode read and written is the sequence's.
     pl->u.pAnimSeq = (D2MonSeqTxt *)&pl->stat;
     SetMode(pl, 1);
@@ -456,7 +418,7 @@ TEST_CASE("d2common: sequence mode, direction and moving checks") {
     pl->u.pAnimSeq = nullptr;
     CHECK(Units::GetAnimOrSeqMode(&pl->u) == 1);
     // An object's direction is its static path's.
-    TestUnit * ob = MakeUnit(UNIT_OBJECT, 0);
+    D2cTestUnit * ob = D2cMakeUnit(UNIT_OBJECT, 0, 1);
     ob->stat.nDirection = 5;
     CHECK(Units::GetDirection(&ob->u) == 5);
     // The collision of anything but an object is on.
@@ -485,7 +447,7 @@ TEST_CASE("d2common: sequence mode, direction and moving checks") {
 
 TEST_CASE("d2common: AllocPlayerData gives three acts of quests and waypoints, FreePlayerData frees them") {
     ENGINE_TEST_REQUIRE_DATA();
-    TestUnit * pl = MakeUnit(UNIT_PLAYER, kSorceress);
+    D2cTestUnit * pl = D2cMakeUnit(UNIT_PLAYER, kSorceress, 1);
     pl->u.pUnitData.pUnitDataPlayer = nullptr;
     Units::AllocPlayerData(&pl->u);
     D2UnitDataPlayerStrc * pData = pl->u.pUnitData.pUnitDataPlayer;
@@ -510,7 +472,7 @@ TEST_CASE("d2common: attack rating is 5 per dexterity above 7 plus the class's t
     const int aClass[3] = { kAmazon, kSorceress, kPaladin };
     const int aFactor[3] = { 5, -15, 20 };
     for (int i = 0; i < 3; ++i) {
-        TestUnit * pl = MakeStatUnit(UNIT_PLAYER, aClass[i]);
+        D2cTestUnit * pl = MakeStatUnit(UNIT_PLAYER, aClass[i]);
         SE::SetUnitStat(&pl->u, UNITSTAT_dexterity, 25, 0);
         CAPTURE(i);
         CHECK(Units::GetAttackRate(&pl->u) == 5 * 18 + aFactor[i]);
@@ -530,7 +492,7 @@ TEST_CASE("d2common: defense adds a quarter of dexterity, then the armor percent
     ENGINE_TEST_REQUIRE_DATA();
     // GetDefense (00191715): (armorclass + dex/4) * (100 + skill% + item%) / 100, then
     // armor_override_percent on top.
-    TestUnit * pl = MakeStatUnit(UNIT_PLAYER, kAmazon);
+    D2cTestUnit * pl = MakeStatUnit(UNIT_PLAYER, kAmazon);
     CHECK(Units::GetDefense(&pl->u) == 0);
     SE::SetUnitStat(&pl->u, UNITSTAT_armorclass, 100, 0);
     SE::SetUnitStat(&pl->u, UNITSTAT_dexterity, 41, 0);
@@ -550,7 +512,7 @@ TEST_CASE("d2common: defense adds a quarter of dexterity, then the armor percent
 
 TEST_CASE("d2common: life percent, healing cost and gold limit from the stats") {
     ENGINE_TEST_REQUIRE_DATA();
-    TestUnit * pl = MakeStatUnit(UNIT_PLAYER, kPaladin);
+    D2cTestUnit * pl = MakeStatUnit(UNIT_PLAYER, kPaladin);
     CHECK(Units::GetCurrentLifePercentage(&pl->u) == 0);   // no max life
     SE::SetUnitStat(&pl->u, UNITSTAT_maxhp, 200 << 8, 0);
     SE::SetUnitStat(&pl->u, UNITSTAT_hitpoints, 50 << 8, 0);
@@ -580,7 +542,7 @@ TEST_CASE("d2common: monsters' overlay height, melee range, hit class and softne
     const uint32_t aHit[6] = { 3, 12, 3, 3, 12, 3 };
     const BOOL aSoft[6] = { 0, 1, 1, 1, 1, 0 };
     for (int i = 0; i < 6; ++i) {
-        TestUnit * mo = MakeUnit(UNIT_MONSTER, aId[i]);
+        D2cTestUnit * mo = D2cMakeUnit(UNIT_MONSTER, aId[i], 1);
         CAPTURE(aId[i]);
         CHECK(Units::GetOverlayHeight(&mo->u) == aOverlay[i] - 1);
         CHECK(Units::GetMeleeRange(&mo->u) == aMelee[i]);
@@ -588,7 +550,7 @@ TEST_CASE("d2common: monsters' overlay height, melee range, hit class and softne
         CHECK(Units::IsSoftMonster(&mo->u) == aSoft[i]);
         free(mo);
     }
-    TestUnit * pl = MakeUnit(UNIT_PLAYER, kSorceress);
+    D2cTestUnit * pl = D2cMakeUnit(UNIT_PLAYER, kSorceress, 1);
     CHECK(Units::IsSoftMonster(&pl->u) == 0);
     CHECK(Units::GetMeleeRange(&pl->u) == 0);   // no weapon
     free(pl);
@@ -599,21 +561,21 @@ TEST_CASE("d2common: monsters' overlay height, melee range, hit class and softne
 TEST_CASE("d2common: block rate is capped at 75 and needs a shield or NoShldBlock") {
     ENGINE_TEST_REQUIRE_DATA();
     // HasShield (00191a17): Diablo always, the first wolf never.
-    TestUnit * pDiablo = MakeUnit(UNIT_MONSTER, MonsterUnitDiablo);
+    D2cTestUnit * pDiablo = D2cMakeUnit(UNIT_MONSTER, MonsterUnitDiablo, 1);
     CHECK(Units::HasShield(&pDiablo->u) == 1);
     free(pDiablo);
-    TestUnit * pWolf = MakeUnit(UNIT_MONSTER, MonsterUnitWolf1);
+    D2cTestUnit * pWolf = D2cMakeUnit(UNIT_MONSTER, MonsterUnitWolf1, 1);
     CHECK(Units::HasShield(&pWolf->u) == 0);
     free(pWolf);
     // monstats.txt NoShldBlock: Andariel (156) blocks without a shield.
-    TestUnit * pAndy = MakeStatUnit(UNIT_MONSTER, 156);
+    D2cTestUnit * pAndy = MakeStatUnit(UNIT_MONSTER, 156);
     SE::SetUnitStat(&pAndy->u, UNITSTAT_toblock, 30, 0);
     CHECK(Units::GetBlockRate(&pAndy->u, 1) == 30);
     SE::SetUnitStat(&pAndy->u, UNITSTAT_toblock, 90, 0);
     CHECK(Units::GetBlockRate(&pAndy->u, 0) == 75);
     FreeStatUnit(pAndy);
     // A player without a shield does not block; nor does anything else.
-    TestUnit * pl = MakeStatUnit(UNIT_PLAYER, kPaladin);
+    D2cTestUnit * pl = MakeStatUnit(UNIT_PLAYER, kPaladin);
     SE::SetUnitStat(&pl->u, UNITSTAT_toblock, 30, 0);
     CHECK(Units::GetBlockRate(&pl->u, 1) == 0);
     FreeStatUnit(pl);
@@ -622,7 +584,7 @@ TEST_CASE("d2common: block rate is capped at 75 and needs a shield or NoShldBloc
 
 TEST_CASE("d2common: a unit finds its skill by id in its own list") {
     ENGINE_TEST_REQUIRE_DATA();
-    TestUnit * pl = MakeStatUnit(UNIT_PLAYER, kSorceress);
+    D2cTestUnit * pl = MakeStatUnit(UNIT_PLAYER, kSorceress);
     CHECK(Units::GetSkillFromSkillId(&pl->u, SKILL_FireBolt) == nullptr);
     D2SkillStrc * pBolt = SK::AllocSkill(&pl->u, SKILL_FireBolt);
     D2SkillStrc * pTele = SK::AllocSkill(&pl->u, SKILL_Teleport);
@@ -636,7 +598,7 @@ TEST_CASE("d2common: a unit finds its skill by id in its own list") {
 TEST_CASE("d2common: missiles and objects take their anim speed from their txt line") {
     ENGINE_TEST_REQUIRE_DATA();
     // missiles.txt frozenorb (260): animrate 1024 (of 1024: full speed), AnimLen 16.
-    TestUnit * mi = MakeUnit(UNIT_MISSILE, 260);
+    D2cTestUnit * mi = D2cMakeUnit(UNIT_MISSILE, 260, 1);
     CHECK(Units::InitAnimMode(&mi->u) == 1);
     int32_t nCount = mi->u.nFrameCount;
     CHECK(mi->u.nAnimSpeed == 0x100);
@@ -645,7 +607,7 @@ TEST_CASE("d2common: missiles and objects take their anim speed from their txt l
     CHECK(Units::InitAnimMode(&mi->u) == 0);
     free(mi);
     // objects.txt Shrine (2), mode 1: FrameCnt1 21, FrameDelta1 128, Start1 0, Sync 1.
-    TestUnit * ob = MakeUnit(UNIT_OBJECT, 2);
+    D2cTestUnit * ob = D2cMakeUnit(UNIT_OBJECT, 2, 1);
     SetMode(ob, 1);
     ob->u.nGfxCurrentFrame = 0x777;
     CHECK(Units::InitAnimMode(&ob->u) == 1);
@@ -661,7 +623,7 @@ TEST_CASE("d2common: a player's anim speed by mode: cast, hit recovery, block, w
     ENGINE_TEST_REQUIRE_DATA();
     // UpdateAnimSpeed (0018f95b). The base is the AnimData record's speed for the mode.
     // The faster-rate stats are diminished: 120 * x / (120 + x) (150 for movement).
-    TestUnit * pl = MakeStatUnit(UNIT_PLAYER, kSorceress);
+    D2cTestUnit * pl = MakeStatUnit(UNIT_PLAYER, kSorceress);
     SetMode(pl, 10);   // SC: 100 + faster cast rate, at most 175
     Units::UpdateAnimSpeed(&pl->u, nullptr, 0);
     REQUIRE(pl->u.pAnimData != nullptr);
@@ -733,7 +695,7 @@ TEST_CASE("d2common: a player's anim speed by mode: cast, hit recovery, block, w
     Units::UpdateAnimSpeed(&pl->u, nullptr, 0);
     CHECK(pl->u.nAnimSpeed == 0xd5);
     // Items and warps are skipped.
-    TestUnit * it = MakeUnit(UNIT_ITEM, 0);
+    D2cTestUnit * it = D2cMakeUnit(UNIT_ITEM, 0, 1);
     it->u.nAnimSpeed = 3;
     Units::UpdateAnimSpeed(&it->u, nullptr, 0);
     Units::UpdateAnimSpeed(nullptr, nullptr, 0);

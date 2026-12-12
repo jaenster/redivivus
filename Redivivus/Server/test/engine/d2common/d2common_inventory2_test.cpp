@@ -10,6 +10,7 @@
 #include "Source/D2Common/D2UnitStrc.h"
 #include "Source/D2Common/Inventory/Inventory.h"
 #include "Source/D2Common/DataTbls/ItemTbls.h"
+#include "Redivivus/Server/test/engine/d2common/d2common_fixtures.h"
 #include "Redivivus/Server/test/engine/engine_test.h"
 
 #include <stdlib.h>
@@ -61,10 +62,7 @@ void Equip(D2InventoryStrc * inv, TestItem * t, int nLoc) {
 }
 
 D2UnitStrc * MakePlayer(int32_t nClass) {
-    D2UnitStrc * p = (D2UnitStrc *)calloc(1, sizeof(D2UnitStrc));
-    p->eUnitType = UNIT_PLAYER;
-    p->nClassId = nClass;
-    return p;
+    return &D2cMakeUnit(UNIT_PLAYER, nClass)->u;
 }
 
 }  // namespace

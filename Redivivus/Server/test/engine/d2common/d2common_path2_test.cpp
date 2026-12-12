@@ -13,6 +13,7 @@
 #include "Source/D2Common/DataTbls/MonsterTbls.h"
 #include "Source/D2Common/Path/Path.h"
 #include "Source/D2Common/Path/DynamicPath.h"
+#include "Redivivus/Server/test/engine/d2common/d2common_fixtures.h"
 #include "Redivivus/Server/test/engine/engine_test.h"
 
 #include <stdlib.h>
@@ -25,28 +26,12 @@ namespace {
 
 const int kZombie1 = 7;   // monstats.txt hcIdx
 
-// A unit of the given type that owns a zeroed dynamic path at tile (nX, nY).
-struct TestUnit {
-    D2UnitStrc u;
-    D2DynamicPathStrc path;
-};
-
-TestUnit * MakeUnit(eD2UnitType eType, int nX, int nY) {
-    TestUnit * t = (TestUnit *)calloc(1, sizeof(TestUnit));
-    t->u.eUnitType = eType;
-    t->u.pPath.pDynamicPath = &t->path;
-    t->path.pOwner = &t->u;
-    t->path.Coords.tFixed.x = (nX << 16) | 0x8000;
-    t->path.Coords.tFixed.y = (nY << 16) | 0x8000;
-    return t;
-}
-
 }  // namespace
 
 // The interact sizes (Path.cpp gaUnitTypeInteractSizes, 1.14d data): size class 0 is 0, 1 and
 // 2 are 1, 3 is 2; anything outside 0..3 is 1. A monster that can't stand in town keeps them.
 TEST_CASE("d2common: interact sizes by size class") {
-    TestUnit * t = MakeUnit(UNIT_PLAYER, 0, 0);
+    D2cTestUnit * t = D2cMakeUnitAt(UNIT_PLAYER, 0, 0);
     const int aExpected[4] = { 0, 1, 1, 2 };
     for (int n = 0; n < 4; ++n) {
         CAPTURE(n);
@@ -61,7 +46,7 @@ TEST_CASE("d2common: interact sizes by size class") {
 
 TEST_CASE("d2common: a monster outside town keeps its plain interact size") {
     ENGINE_TEST_REQUIRE_DATA();
-    TestUnit * t = MakeUnit(UNIT_MONSTER, 0, 0);
+    D2cTestUnit * t = D2cMakeUnitAt(UNIT_MONSTER, 0, 0);
     t->u.nClassId = kZombie1;
     CHECK(Dyn::GetInteractSize(&t->u, 1) == 1);
     CHECK(Dyn::GetInteractSize(&t->u, 3) == 2);
@@ -98,29 +83,29 @@ TEST_CASE("d2common: the monster path size field stays among the interact sizes"
 // >> 11 in screen axes, x' = (x - y) >> 1, y' = (x + y) >> 2 (MapWorldToScreenCoords).
 // Walk (2) moves a monster without reading any table.
 TEST_CASE("d2common: screen velocity of a walking monster") {
-    TestUnit * t = MakeUnit(UNIT_MONSTER, 10, 10);
+    D2cTestUnit * t = D2cMakeUnitAt(UNIT_MONSTER, 10, 10);
     t->u.eAnimMode.field_1c = 2;   // Walk
-    t->path.dwPathPoints = 1;
-    t->path.nVelocityX = 6 << 11;
-    t->path.nVelocityY = 2 << 11;
+    t->dyn.dwPathPoints = 1;
+    t->dyn.nVelocityX = 6 << 11;
+    t->dyn.nVelocityY = 2 << 11;
     int nX = 99;
     int nY = 99;
     Path::GetScreenVelocity(&t->u, &nX, &nY);
     CHECK(nX == 2);   // (6 - 2) >> 1
     CHECK(nY == 2);   // (6 + 2) >> 2
-    t->path.nVelocityX = -(8 << 11);
-    t->path.nVelocityY = 0;
+    t->dyn.nVelocityX = -(8 << 11);
+    t->dyn.nVelocityY = 0;
     Path::GetScreenVelocity(&t->u, &nX, &nY);
     CHECK(nX == -4);
     CHECK(nY == -2);
 
     // No path points, not moving, or no unit: zero.
-    t->path.dwPathPoints = 0;
+    t->dyn.dwPathPoints = 0;
     nX = nY = 99;
     Path::GetScreenVelocity(&t->u, &nX, &nY);
     CHECK(nX == 0);
     CHECK(nY == 0);
-    t->path.dwPathPoints = 1;
+    t->dyn.dwPathPoints = 1;
     t->u.eAnimMode.field_1c = 1;   // Neutral
     nX = nY = 99;
     Path::GetScreenVelocity(&t->u, &nX, &nY);
@@ -135,13 +120,13 @@ TEST_CASE("d2common: screen velocity of a walking monster") {
 
 // SetSP1Shifted: screen to world without shift (x' = 2y + x, y' = 2y - x), then >> 11.
 TEST_CASE("d2common: a shifted screen target lands on its world tile") {
-    TestUnit * t = MakeUnit(UNIT_MONSTER, 0, 0);
-    Dyn::SetSP1Shifted(&t->path, 0x800, 0x1000);
-    D2PathPointStrc tTarget = t->path.tTargetCoord;
+    D2cTestUnit * t = D2cMakeUnitAt(UNIT_MONSTER, 0, 0);
+    Dyn::SetSP1Shifted(&t->dyn, 0x800, 0x1000);
+    D2PathPointStrc tTarget = t->dyn.tTargetCoord;
     CHECK(tTarget.nX == 5);   // 0x2000 + 0x800
     CHECK(tTarget.nY == 3);   // 0x2000 - 0x800
-    Dyn::SetSP1Shifted(&t->path, 0, 0x8000);
-    tTarget = t->path.tTargetCoord;
+    Dyn::SetSP1Shifted(&t->dyn, 0, 0x8000);
+    tTarget = t->dyn.tTargetCoord;
     CHECK(tTarget.nX == 32);
     CHECK(tTarget.nY == 32);
     free(t);
@@ -151,16 +136,16 @@ TEST_CASE("d2common: a shifted screen target lands on its world tile") {
 // axis case). Immediately both the direction and the new direction take it; otherwise an
 // ownerless path only sets its new direction.
 TEST_CASE("d2common: facing a target tile") {
-    TestUnit * t = MakeUnit(UNIT_MONSTER, 100, 100);
-    t->path.pOwner = nullptr;
-    Dyn::SetDirectionToTarget(&t->path, 105, 100, 1);
-    uint8_t nDir = t->path.nDirection;
-    uint8_t nNew = t->path.nNewDirection;
+    D2cTestUnit * t = D2cMakeUnitAt(UNIT_MONSTER, 100, 100);
+    t->dyn.pOwner = nullptr;
+    Dyn::SetDirectionToTarget(&t->dyn, 105, 100, 1);
+    uint8_t nDir = t->dyn.nDirection;
+    uint8_t nNew = t->dyn.nNewDirection;
     CHECK(nDir == 56);
     CHECK(nNew == 56);
-    Dyn::SetDirectionToTarget(&t->path, 100, 105, 0);
-    nDir = t->path.nDirection;
-    nNew = t->path.nNewDirection;
+    Dyn::SetDirectionToTarget(&t->dyn, 100, 105, 0);
+    nDir = t->dyn.nDirection;
+    nNew = t->dyn.nNewDirection;
     CHECK(nDir == 56);
     CHECK(nNew == 7);
     Dyn::SetDirectionToTarget(nullptr, 1, 1, 1);
@@ -175,37 +160,37 @@ TEST_CASE("d2common: path points are checked against the room bounds") {
     pRoom->sCoords.dwYStart = 200;
     pRoom->sCoords.dwXSize = 10;
     pRoom->sCoords.dwYSize = 20;
-    TestUnit * t = MakeUnit(UNIT_MONSTER, 0, 0);
-    t->path.pRoom = pRoom;
-    t->path.nFlags = 0x101;
-    t->path.dwPathPoints = 3;
-    t->path.PathPoints[0].nX = 100;
-    t->path.PathPoints[0].nY = 200;
-    t->path.PathPoints[1].nX = 109;
-    t->path.PathPoints[1].nY = 219;
-    t->path.PathPoints[2].nX = 105;
-    t->path.PathPoints[2].nY = 210;
-    Path::CheckPathPointsInRoom(&t->path);
-    CHECK(t->path.nFlags == 0x100);
+    D2cTestUnit * t = D2cMakeUnitAt(UNIT_MONSTER, 0, 0);
+    t->dyn.pRoom = pRoom;
+    t->dyn.nFlags = 0x101;
+    t->dyn.dwPathPoints = 3;
+    t->dyn.PathPoints[0].nX = 100;
+    t->dyn.PathPoints[0].nY = 200;
+    t->dyn.PathPoints[1].nX = 109;
+    t->dyn.PathPoints[1].nY = 219;
+    t->dyn.PathPoints[2].nX = 105;
+    t->dyn.PathPoints[2].nY = 210;
+    Path::CheckPathPointsInRoom(&t->dyn);
+    CHECK(t->dyn.nFlags == 0x100);
 
-    t->path.PathPoints[1].nX = 110;   // one past the right edge
-    Path::CheckPathPointsInRoom(&t->path);
-    CHECK(t->path.nFlags == 0x101);
-    t->path.PathPoints[1].nX = 109;
-    t->path.PathPoints[2].nY = 199;   // one above the top
-    Path::CheckPathPointsInRoom(&t->path);
-    CHECK(t->path.nFlags == 0x101);
-    t->path.PathPoints[2].nY = 220;   // one below the bottom
-    Path::CheckPathPointsInRoom(&t->path);
-    CHECK(t->path.nFlags == 0x101);
+    t->dyn.PathPoints[1].nX = 110;   // one past the right edge
+    Path::CheckPathPointsInRoom(&t->dyn);
+    CHECK(t->dyn.nFlags == 0x101);
+    t->dyn.PathPoints[1].nX = 109;
+    t->dyn.PathPoints[2].nY = 199;   // one above the top
+    Path::CheckPathPointsInRoom(&t->dyn);
+    CHECK(t->dyn.nFlags == 0x101);
+    t->dyn.PathPoints[2].nY = 220;   // one below the bottom
+    Path::CheckPathPointsInRoom(&t->dyn);
+    CHECK(t->dyn.nFlags == 0x101);
 
-    t->path.pRoom = nullptr;
-    t->path.PathPoints[2].nY = 210;
-    Path::CheckPathPointsInRoom(&t->path);
-    CHECK(t->path.nFlags == 0x101);
-    t->path.dwPathPoints = 0;          // no points: only the clear
-    Path::CheckPathPointsInRoom(&t->path);
-    CHECK(t->path.nFlags == 0x100);
+    t->dyn.pRoom = nullptr;
+    t->dyn.PathPoints[2].nY = 210;
+    Path::CheckPathPointsInRoom(&t->dyn);
+    CHECK(t->dyn.nFlags == 0x101);
+    t->dyn.dwPathPoints = 0;          // no points: only the clear
+    Path::CheckPathPointsInRoom(&t->dyn);
+    CHECK(t->dyn.nFlags == 0x100);
     free(t);
     free(pRoom);
 }
@@ -214,7 +199,7 @@ TEST_CASE("d2common: path points are checked against the room bounds") {
 // whether it applied. Living players and monsters always do; the dead (player
 // Dead 17 / Death 0, monster Dead 12 / Death 0) only when forced.
 TEST_CASE("d2common: removing collision outside a room reports whether it applies") {
-    TestUnit * t = MakeUnit(UNIT_MONSTER, 3, 4);
+    D2cTestUnit * t = D2cMakeUnitAt(UNIT_MONSTER, 3, 4);
     t->u.eAnimMode.field_1c = 1;   // Neutral
     CHECK(Dyn::RemoveUnitCollision(&t->u, 0) == 1);
     t->u.eAnimMode.field_1c = 0;   // Death
@@ -294,22 +279,22 @@ TEST_CASE("d2common: a freshly allocated path sits at the centre of its tile") {
 // GetMovingDynamicPath: a path counts as moving with flag 0x20, path points and a velocity; it
 // always drops flag 8, and a path that isn't moving is reset to its tile centre.
 TEST_CASE("d2common: only an active path with points and speed is moving") {
-    TestUnit * t = MakeUnit(UNIT_MONSTER, 7, 8);
-    t->path.nFlags = 0x28;
-    t->path.dwPathPoints = 2;
-    t->path.dwVelocity = 0x800;
-    CHECK(Path::Get8FlagsFromDynamicPath(&t->path) == 8u);
-    CHECK(Path::GetMovingDynamicPath(&t->u) == &t->path);
-    CHECK(Path::Get8FlagsFromDynamicPath(&t->path) == 0u);
-    CHECK(t->path.nFlags == 0x20);
+    D2cTestUnit * t = D2cMakeUnitAt(UNIT_MONSTER, 7, 8);
+    t->dyn.nFlags = 0x28;
+    t->dyn.dwPathPoints = 2;
+    t->dyn.dwVelocity = 0x800;
+    CHECK(Path::Get8FlagsFromDynamicPath(&t->dyn) == 8u);
+    CHECK(Path::GetMovingDynamicPath(&t->u) == &t->dyn);
+    CHECK(Path::Get8FlagsFromDynamicPath(&t->dyn) == 0u);
+    CHECK(t->dyn.nFlags == 0x20);
     CHECK(Path::Get8FlagsFromDynamicPath(nullptr) == 0u);
 
-    t->path.dwVelocity = 0;
-    t->path.Coords.tFixed.x = (7 << 16) | 0x1234;
+    t->dyn.dwVelocity = 0;
+    t->dyn.Coords.tFixed.x = (7 << 16) | 0x1234;
     CHECK(Path::GetMovingDynamicPath(&t->u) == nullptr);
-    CHECK(t->path.dwPathPoints == 0);
-    CHECK((t->path.nFlags & 0x20) == 0);
-    const uint32_t nX = t->path.Coords.tFixed.x;
+    CHECK(t->dyn.dwPathPoints == 0);
+    CHECK((t->dyn.nFlags & 0x20) == 0);
+    const uint32_t nX = t->dyn.Coords.tFixed.x;
     CHECK(nX == ((7u << 16) | 0x8000u));
 
     t->u.pPath.pDynamicPath = nullptr;
@@ -320,8 +305,8 @@ TEST_CASE("d2common: only an active path with points and speed is moving") {
 // IsAllyOf: a unit is its own ally; units without stats have alignment 0 (StatsGetAlignment)
 // and so are allies; a missing unit is no ally.
 TEST_CASE("d2common: units without alignment are allies") {
-    TestUnit * a = MakeUnit(UNIT_MONSTER, 0, 0);
-    TestUnit * b = MakeUnit(UNIT_PLAYER, 0, 0);
+    D2cTestUnit * a = D2cMakeUnitAt(UNIT_MONSTER, 0, 0);
+    D2cTestUnit * b = D2cMakeUnitAt(UNIT_PLAYER, 0, 0);
     CHECK(Path::IsAllyOf(&a->u, &a->u) == 1);
     CHECK(Path::IsAllyOf(&a->u, &b->u) == 1);
     CHECK(Path::IsAllyOf(&b->u, &a->u) == 1);
