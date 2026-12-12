@@ -57,6 +57,13 @@ namespace {
 // magic find). Made by the first case that needs it, kept for the rest.
 // ---------------------------------------------------------------------------------------
 
+// A room's collision cells as the fixture left them.
+struct FloorGrid {
+    D2RoomStrc * pRoom = nullptr;
+    D2RoomCollisionGridStrc * pGrid = nullptr;
+    std::vector<eCollisionFlags> aCells;
+};
+
 struct ItemFixture {
     ::SGAMEDATA * pGame = nullptr;
     D2RoomStrc * pRoom = nullptr;
@@ -64,6 +71,7 @@ struct ItemFixture {
     D2UnitStrc * pAttacker = nullptr;
     int nX = 0;
     int nY = 0;
+    std::vector<FloorGrid> aFloor;
 };
 
 ItemFixture gEngine;
@@ -81,6 +89,26 @@ void ResetGameRolls(uint32_t nSeed, uint8_t nDifficulty) {
     pGame->nDifficulty = nDifficulty;
     D2Common::Seed::InitSeedParam666(&pGame->pGameSeed, (int32_t)nSeed);
     memset(pGame->fUniqueSpawn, 0, sizeof(pGame->fUniqueSpawn));
+}
+
+// A treasure class drop lands on the ground (DropItem blocks its cell) and FreeServerUnit, like the
+// original, leaves that collision bit behind, so each drop of a run finds the floor the drops before it
+// left. The golden file is one run from the fixture's floor: every run of the matrix puts it back first.
+void KeepFloor() {
+    gEngine.aFloor.clear();
+    for (D2RoomStrc * p = gEngine.pRoom->pDrlgAct->pRoom; p; p = p->pDrlgRoomNext) {
+        if (D2RoomCollisionGridStrc * g = p->pCollisionGrid) {
+            const eCollisionFlags * a = g->pMapStart;
+            gEngine.aFloor.push_back(FloorGrid{p, g, std::vector<eCollisionFlags>(a, a + (size_t)g->sCoords.dwXSize * g->sCoords.dwYSize)});
+        }
+    }
+}
+
+void RestoreFloor() {
+    for (const FloorGrid & t : gEngine.aFloor) {
+        REQUIRE(t.pRoom->pCollisionGrid == t.pGrid);
+        memcpy(t.pGrid->pMapStart, t.aCells.data(), t.aCells.size() * sizeof(eCollisionFlags));
+    }
 }
 
 bool ItemGame() {
@@ -116,6 +144,7 @@ bool ItemGame() {
         gEngine.pVictim = nullptr;
         return false;
     }
+    KeepFloor();
     return true;
 }
 
@@ -712,6 +741,7 @@ void RunCase(const ItemCase & c, std::vector<std::string> & lines) {
 }
 
 std::vector<std::string> RunAllCases(const std::vector<ItemCase> & cases) {
+    RestoreFloor();
     std::vector<std::string> lines;
     for (const ItemCase & c : cases) {
         RunCase(c, lines);
