@@ -74,7 +74,7 @@ D2IniConfigValuesStrc D2IniConfigValues[58] = {
         /* .nType = */ 0x0,
         /* .field4_0x52 = */ 0x0,
         /* .field5_0x53 = */ 0x0,
-        /* .nOffset = */ 0x4,
+        /* .nOffset = */ offsetof(D2IniConfigStrc, bCRASHAPP),
         /* .nDefaultValue = */ 0x0
     },
     {
@@ -84,7 +84,7 @@ D2IniConfigValuesStrc D2IniConfigValues[58] = {
         /* .nType = */ 0x0,
         /* .field4_0x52 = */ 0x0,
         /* .field5_0x53 = */ 0x0,
-        /* .nOffset = */ 0x8,
+        /* .nOffset = */ offsetof(D2IniConfigStrc, bWINDOW),
         /* .nDefaultValue = */ 0x0
     },
     {
@@ -94,7 +94,7 @@ D2IniConfigValuesStrc D2IniConfigValues[58] = {
         /* .nType = */ 0x0,
         /* .field4_0x52 = */ 0x0,
         /* .field5_0x53 = */ 0x0,
-        /* .nOffset = */ 0x8,
+        /* .nOffset = */ offsetof(D2IniConfigStrc, bWINDOW),
         /* .nDefaultValue = */ 0x0
     },
     {
@@ -104,7 +104,7 @@ D2IniConfigValuesStrc D2IniConfigValues[58] = {
         /* .nType = */ 0x0,
         /* .field4_0x52 = */ 0x0,
         /* .field5_0x53 = */ 0x0,
-        /* .nOffset = */ 0x8,
+        /* .nOffset = */ offsetof(D2IniConfigStrc, bWINDOW),
         /* .nDefaultValue = */ 0x0
     },
     {
@@ -114,7 +114,7 @@ D2IniConfigValuesStrc D2IniConfigValues[58] = {
         /* .nType = */ 0x0,
         /* .field4_0x52 = */ 0x0,
         /* .field5_0x53 = */ 0x0,
-        /* .nOffset = */ 0x9,
+        /* .nOffset = */ offsetof(D2IniConfigStrc, bASPECT),
         /* .nDefaultValue = */ 0x0
     },
     {
@@ -124,7 +124,7 @@ D2IniConfigValuesStrc D2IniConfigValues[58] = {
         /* .nType = */ 0x0,
         /* .field4_0x52 = */ 0x0,
         /* .field5_0x53 = */ 0x0,
-        /* .nOffset = */ 0xa,
+        /* .nOffset = */ offsetof(D2IniConfigStrc, b3DFX),
         /* .nDefaultValue = */ 0x0
     },
     {
@@ -134,7 +134,7 @@ D2IniConfigValuesStrc D2IniConfigValues[58] = {
         /* .nType = */ 0x0,
         /* .field4_0x52 = */ 0x0,
         /* .field5_0x53 = */ 0x0,
-        /* .nOffset = */ 0xb,
+        /* .nOffset = */ offsetof(D2IniConfigStrc, bOPENGL),
         /* .nDefaultValue = */ 0x0
     },
     {
@@ -144,7 +144,7 @@ D2IniConfigValuesStrc D2IniConfigValues[58] = {
         /* .nType = */ 0x0,
         /* .field4_0x52 = */ 0x0,
         /* .field5_0x53 = */ 0x0,
-        /* .nOffset = */ 0xd,
+        /* .nOffset = */ offsetof(D2IniConfigStrc, bD3D),
         /* .nDefaultValue = */ 0x0
     },
     {
@@ -154,7 +154,7 @@ D2IniConfigValuesStrc D2IniConfigValues[58] = {
         /* .nType = */ 0x0,
         /* .field4_0x52 = */ 0x0,
         /* .field5_0x53 = */ 0x0,
-        /* .nOffset = */ 0xc,
+        /* .nOffset = */ offsetof(D2IniConfigStrc, bRAVE),
         /* .nDefaultValue = */ 0x0
     },
     {
@@ -164,7 +164,7 @@ D2IniConfigValuesStrc D2IniConfigValues[58] = {
         /* .nType = */ 0x0,
         /* .field4_0x52 = */ 0x0,
         /* .field5_0x53 = */ 0x0,
-        /* .nOffset = */ 0xe,
+        /* .nOffset = */ offsetof(D2IniConfigStrc, bPERSPECTIVE),
         /* .nDefaultValue = */ 0x0
     },
     {
@@ -174,7 +174,7 @@ D2IniConfigValuesStrc D2IniConfigValues[58] = {
         /* .nType = */ 0x0,
         /* .field4_0x52 = */ 0x0,
         /* .field5_0x53 = */ 0x0,
-        /* .nOffset = */ 0xf,
+        /* .nOffset = */ offsetof(D2IniConfigStrc, bQUALITY),
         /* .nDefaultValue = */ 0x0
     },
     {
@@ -184,7 +184,7 @@ D2IniConfigValuesStrc D2IniConfigValues[58] = {
         /* .nType = */ 0x1,
         /* .field4_0x52 = */ 0x0,
         /* .field5_0x53 = */ 0x0,
-        /* .nOffset = */ 0x10,
+        /* .nOffset = */ offsetof(D2IniConfigStrc, nGAMMA),
         /* .nDefaultValue = */ 0x0
     },
     {
@@ -194,7 +194,7 @@ D2IniConfigValuesStrc D2IniConfigValues[58] = {
         /* .nType = */ 0x0,
         /* .field4_0x52 = */ 0x0,
         /* .field5_0x53 = */ 0x0,
-        /* .nOffset = */ 0x14,
+        /* .nOffset = */ offsetof(D2IniConfigStrc, bVSYNC),
         /* .nDefaultValue = */ 0x0
     },
     {
@@ -204,7 +204,7 @@ D2IniConfigValuesStrc D2IniConfigValues[58] = {
         /* .nType = */ 0x1,
         /* .field4_0x52 = */ 0x0,
         /* .field5_0x53 = */ 0x0,
-        /* .nOffset = */ 0x15,
+        /* .nOffset = */ offsetof(D2IniConfigStrc, nFRAMERATE),
         /* .nDefaultValue = */ 0x0
     },
     {
@@ -214,7 +214,7 @@ D2IniConfigValuesStrc D2IniConfigValues[58] = {
         /* .nType = */ 0x2,
         /* .field4_0x52 = */ 0x0,
         /* .field5_0x53 = */ 0x0,
-        /* .nOffset = */ 0x37,
+        /* .nOffset = */ offsetof(D2IniConfigStrc, szSERVERIP),
         /* .nDefaultValue = */ 0x0
     },
     {
@@ -224,7 +224,7 @@ D2IniConfigValuesStrc D2IniConfigValues[58] = {
         /* .nType = */ 0x1,
         /* .field4_0x52 = */ 0x0,
         /* .field5_0x53 = */ 0x0,
-        /* .nOffset = */ 0x19,
+        /* .nOffset = */ offsetof(D2IniConfigStrc, nGAMETYPE),
         /* .nDefaultValue = */ 0x0
     },
     {
@@ -234,7 +234,7 @@ D2IniConfigValuesStrc D2IniConfigValues[58] = {
         /* .nType = */ 0x1,
         /* .field4_0x52 = */ 0x0,
         /* .field5_0x53 = */ 0x0,
-        /* .nOffset = */ 0x207,
+        /* .nOffset = */ offsetof(D2IniConfigStrc, wArenaReserved),
         /* .nDefaultValue = */ 0x0
     },
     {
@@ -244,7 +244,7 @@ D2IniConfigValuesStrc D2IniConfigValues[58] = {
         /* .nType = */ 0x1,
         /* .field4_0x52 = */ 0x0,
         /* .field5_0x53 = */ 0x0,
-        /* .nOffset = */ 0x1d,
+        /* .nOffset = */ offsetof(D2IniConfigStrc, nJOINID),
         /* .nDefaultValue = */ 0x0
     },
     {
@@ -254,7 +254,7 @@ D2IniConfigValuesStrc D2IniConfigValues[58] = {
         /* .nType = */ 0x2,
         /* .field4_0x52 = */ 0x0,
         /* .field5_0x53 = */ 0x0,
-        /* .nOffset = */ 0x1f,
+        /* .nOffset = */ offsetof(D2IniConfigStrc, szGAMENAME),
         /* .nDefaultValue = */ 0x0
     },
     {
@@ -264,7 +264,7 @@ D2IniConfigValuesStrc D2IniConfigValues[58] = {
         /* .nType = */ 0x2,
         /* .field4_0x52 = */ 0x0,
         /* .field5_0x53 = */ 0x0,
-        /* .nOffset = */ 0x4f,
+        /* .nOffset = */ offsetof(D2IniConfigStrc, szBATTLENETIP),
         /* .nDefaultValue = */ 0x0
     },
     {
@@ -274,7 +274,7 @@ D2IniConfigValuesStrc D2IniConfigValues[58] = {
         /* .nType = */ 0x2,
         /* .field4_0x52 = */ 0x0,
         /* .field5_0x53 = */ 0x0,
-        /* .nOffset = */ 0x67,
+        /* .nOffset = */ offsetof(D2IniConfigStrc, szMCPIP),
         /* .nDefaultValue = */ 0x0
     },
     {
@@ -284,7 +284,7 @@ D2IniConfigValuesStrc D2IniConfigValues[58] = {
         /* .nType = */ 0x0,
         /* .field4_0x52 = */ 0x0,
         /* .field5_0x53 = */ 0x0,
-        /* .nOffset = */ 0x85,
+        /* .nOffset = */ offsetof(D2IniConfigStrc, bAMAZON),
         /* .nDefaultValue = */ 0x1
     },
     {
@@ -294,7 +294,7 @@ D2IniConfigValuesStrc D2IniConfigValues[58] = {
         /* .nType = */ 0x0,
         /* .field4_0x52 = */ 0x0,
         /* .field5_0x53 = */ 0x0,
-        /* .nOffset = */ 0x86,
+        /* .nOffset = */ offsetof(D2IniConfigStrc, bPALADIN),
         /* .nDefaultValue = */ 0x0
     },
     {
@@ -304,7 +304,7 @@ D2IniConfigValuesStrc D2IniConfigValues[58] = {
         /* .nType = */ 0x0,
         /* .field4_0x52 = */ 0x0,
         /* .field5_0x53 = */ 0x0,
-        /* .nOffset = */ 0x87,
+        /* .nOffset = */ offsetof(D2IniConfigStrc, bSORCERESS),
         /* .nDefaultValue = */ 0x0
     },
     {
@@ -314,7 +314,7 @@ D2IniConfigValuesStrc D2IniConfigValues[58] = {
         /* .nType = */ 0x0,
         /* .field4_0x52 = */ 0x0,
         /* .field5_0x53 = */ 0x0,
-        /* .nOffset = */ 0x88,
+        /* .nOffset = */ offsetof(D2IniConfigStrc, bNECROMANCER),
         /* .nDefaultValue = */ 0x0
     },
     {
@@ -324,7 +324,7 @@ D2IniConfigValuesStrc D2IniConfigValues[58] = {
         /* .nType = */ 0x0,
         /* .field4_0x52 = */ 0x0,
         /* .field5_0x53 = */ 0x0,
-        /* .nOffset = */ 0x89,
+        /* .nOffset = */ offsetof(D2IniConfigStrc, bBARBARIAN),
         /* .nDefaultValue = */ 0x0
     },
     {
@@ -334,7 +334,7 @@ D2IniConfigValuesStrc D2IniConfigValues[58] = {
         /* .nType = */ 0x0,
         /* .field4_0x52 = */ 0x0,
         /* .field5_0x53 = */ 0x0,
-        /* .nOffset = */ 0x8c,
+        /* .nOffset = */ offsetof(D2IniConfigStrc, bINVINCIBLE),
         /* .nDefaultValue = */ 0x0
     },
     {
@@ -344,7 +344,7 @@ D2IniConfigValuesStrc D2IniConfigValues[58] = {
         /* .nType = */ 0x2,
         /* .field4_0x52 = */ 0x0,
         /* .field5_0x53 = */ 0x0,
-        /* .nOffset = */ 0xbd,
+        /* .nOffset = */ offsetof(D2IniConfigStrc, szNAME),
         /* .nDefaultValue = */ 0x0
     },
     {
@@ -354,7 +354,7 @@ D2IniConfigValuesStrc D2IniConfigValues[58] = {
         /* .nType = */ 0x2,
         /* .field4_0x52 = */ 0x0,
         /* .field5_0x53 = */ 0x0,
-        /* .nOffset = */ 0xd5,
+        /* .nOffset = */ offsetof(D2IniConfigStrc, szREALM),
         /* .nDefaultValue = */ 0x0
     },
     {
@@ -364,7 +364,7 @@ D2IniConfigValuesStrc D2IniConfigValues[58] = {
         /* .nType = */ 0x1,
         /* .field4_0x52 = */ 0x0,
         /* .field5_0x53 = */ 0x0,
-        /* .nOffset = */ 0x1ed,
+        /* .nOffset = */ offsetof(D2IniConfigStrc, nCTEMP_MaybePlayerClass),
         /* .nDefaultValue = */ 0x0
     },
     {
@@ -374,7 +374,7 @@ D2IniConfigValuesStrc D2IniConfigValues[58] = {
         /* .nType = */ 0x0,
         /* .field4_0x52 = */ 0x0,
         /* .field5_0x53 = */ 0x0,
-        /* .nOffset = */ 0x1f1,
+        /* .nOffset = */ offsetof(D2IniConfigStrc, bNOMONSTERS),
         /* .nDefaultValue = */ 0x0
     },
     {
@@ -384,7 +384,7 @@ D2IniConfigValuesStrc D2IniConfigValues[58] = {
         /* .nType = */ 0x1,
         /* .field4_0x52 = */ 0x0,
         /* .field5_0x53 = */ 0x0,
-        /* .nOffset = */ 0x1f2,
+        /* .nOffset = */ offsetof(D2IniConfigStrc, nMONSTERCLASS),
         /* .nDefaultValue = */ 0x0
     },
     {
@@ -394,7 +394,7 @@ D2IniConfigValuesStrc D2IniConfigValues[58] = {
         /* .nType = */ 0x0,
         /* .field4_0x52 = */ 0x0,
         /* .field5_0x53 = */ 0x0,
-        /* .nOffset = */ 0x1f6,
+        /* .nOffset = */ offsetof(D2IniConfigStrc, bMONSTERINFO),
         /* .nDefaultValue = */ 0x0
     },
     {
@@ -404,7 +404,7 @@ D2IniConfigValuesStrc D2IniConfigValues[58] = {
         /* .nType = */ 0x1,
         /* .field4_0x52 = */ 0x0,
         /* .field5_0x53 = */ 0x0,
-        /* .nOffset = */ 0x1f7,
+        /* .nOffset = */ offsetof(D2IniConfigStrc, nMONSTERDEBUG),
         /* .nDefaultValue = */ 0x0
     },
     {
@@ -414,7 +414,7 @@ D2IniConfigValuesStrc D2IniConfigValues[58] = {
         /* .nType = */ 0x0,
         /* .field4_0x52 = */ 0x0,
         /* .field5_0x53 = */ 0x0,
-        /* .nOffset = */ 0x1fb,
+        /* .nOffset = */ offsetof(D2IniConfigStrc, bRARE),
         /* .nDefaultValue = */ 0x0
     },
     {
@@ -424,7 +424,7 @@ D2IniConfigValuesStrc D2IniConfigValues[58] = {
         /* .nType = */ 0x0,
         /* .field4_0x52 = */ 0x0,
         /* .field5_0x53 = */ 0x0,
-        /* .nOffset = */ 0x1fc,
+        /* .nOffset = */ offsetof(D2IniConfigStrc, bUNIQUE),
         /* .nDefaultValue = */ 0x0
     },
     {
@@ -434,7 +434,7 @@ D2IniConfigValuesStrc D2IniConfigValues[58] = {
         /* .nType = */ 0x1,
         /* .field4_0x52 = */ 0x0,
         /* .field5_0x53 = */ 0x0,
-        /* .nOffset = */ 0x1ff,
+        /* .nOffset = */ offsetof(D2IniConfigStrc, nACT),
         /* .nDefaultValue = */ 0x1
     },
     {
@@ -444,7 +444,7 @@ D2IniConfigValuesStrc D2IniConfigValues[58] = {
         /* .nType = */ 0x0,
         /* .field4_0x52 = */ 0x0,
         /* .field5_0x53 = */ 0x0,
-        /* .nOffset = */ 0x216,
+        /* .nOffset = */ offsetof(D2IniConfigStrc, bLOG),
         /* .nDefaultValue = */ 0x0
     },
     {
@@ -454,7 +454,7 @@ D2IniConfigValuesStrc D2IniConfigValues[58] = {
         /* .nType = */ 0x0,
         /* .field4_0x52 = */ 0x0,
         /* .field5_0x53 = */ 0x0,
-        /* .nOffset = */ 0x217,
+        /* .nOffset = */ offsetof(D2IniConfigStrc, bMSGLOG),
         /* .nDefaultValue = */ 0x0
     },
     {
@@ -464,7 +464,7 @@ D2IniConfigValuesStrc D2IniConfigValues[58] = {
         /* .nType = */ 0x0,
         /* .field4_0x52 = */ 0x0,
         /* .field5_0x53 = */ 0x0,
-        /* .nOffset = */ 0x218,
+        /* .nOffset = */ offsetof(D2IniConfigStrc, bSAFEMODE),
         /* .nDefaultValue = */ 0x0
     },
     {
@@ -474,7 +474,7 @@ D2IniConfigValuesStrc D2IniConfigValues[58] = {
         /* .nType = */ 0x0,
         /* .field4_0x52 = */ 0x0,
         /* .field5_0x53 = */ 0x0,
-        /* .nOffset = */ 0x219,
+        /* .nOffset = */ offsetof(D2IniConfigStrc, bNOSAVE),
         /* .nDefaultValue = */ 0x0
     },
     {
@@ -484,7 +484,7 @@ D2IniConfigValuesStrc D2IniConfigValues[58] = {
         /* .nType = */ 0x1,
         /* .field4_0x52 = */ 0x0,
         /* .field5_0x53 = */ 0x0,
-        /* .nOffset = */ 0x21a,
+        /* .nOffset = */ offsetof(D2IniConfigStrc, nSEED),
         /* .nDefaultValue = */ 0x0
     },
     {
@@ -494,7 +494,7 @@ D2IniConfigValuesStrc D2IniConfigValues[58] = {
         /* .nType = */ 0x0,
         /* .field4_0x52 = */ 0x0,
         /* .field5_0x53 = */ 0x0,
-        /* .nOffset = */ 0x83,
+        /* .nOffset = */ offsetof(D2IniConfigStrc, bNOPK),
         /* .nDefaultValue = */ 0x0
     },
     {
@@ -504,7 +504,7 @@ D2IniConfigValuesStrc D2IniConfigValues[58] = {
         /* .nType = */ 0x0,
         /* .field4_0x52 = */ 0x0,
         /* .field5_0x53 = */ 0x0,
-        /* .nOffset = */ 0x21e,
+        /* .nOffset = */ offsetof(D2IniConfigStrc, bCHEATS),
         /* .nDefaultValue = */ 0x0
     },
     {
@@ -514,7 +514,7 @@ D2IniConfigValuesStrc D2IniConfigValues[58] = {
         /* .nType = */ 0x0,
         /* .field4_0x52 = */ 0x0,
         /* .field5_0x53 = */ 0x0,
-        /* .nOffset = */ 0x21f,
+        /* .nOffset = */ offsetof(D2IniConfigStrc, bTEEN),
         /* .nDefaultValue = */ 0x0
     },
     {
@@ -524,7 +524,7 @@ D2IniConfigValuesStrc D2IniConfigValues[58] = {
         /* .nType = */ 0x0,
         /* .field4_0x52 = */ 0x0,
         /* .field5_0x53 = */ 0x0,
-        /* .nOffset = */ 0x220,
+        /* .nOffset = */ offsetof(D2IniConfigStrc, bNOSOUND),
         /* .nDefaultValue = */ 0x0
     },
     {
@@ -534,7 +534,7 @@ D2IniConfigValuesStrc D2IniConfigValues[58] = {
         /* .nType = */ 0x0,
         /* .field4_0x52 = */ 0x0,
         /* .field5_0x53 = */ 0x0,
-        /* .nOffset = */ 0x203,
+        /* .nOffset = */ offsetof(D2IniConfigStrc, bNOPREDLOAD),
         /* .nDefaultValue = */ 0x0
     },
     {
@@ -544,7 +544,7 @@ D2IniConfigValuesStrc D2IniConfigValues[58] = {
         /* .nType = */ 0x0,
         /* .field4_0x52 = */ 0x0,
         /* .field5_0x53 = */ 0x0,
-        /* .nOffset = */ 0x204,
+        /* .nOffset = */ offsetof(D2IniConfigStrc, bDIRECT),
         /* .nDefaultValue = */ 0x0
     },
     {
@@ -554,7 +554,7 @@ D2IniConfigValuesStrc D2IniConfigValues[58] = {
         /* .nType = */ 0x0,
         /* .field4_0x52 = */ 0x0,
         /* .field5_0x53 = */ 0x0,
-        /* .nOffset = */ 0x205,
+        /* .nOffset = */ offsetof(D2IniConfigStrc, bLOWEND),
         /* .nDefaultValue = */ 0x0
     },
     {
@@ -564,7 +564,7 @@ D2IniConfigValuesStrc D2IniConfigValues[58] = {
         /* .nType = */ 0x0,
         /* .field4_0x52 = */ 0x0,
         /* .field5_0x53 = */ 0x0,
-        /* .nOffset = */ 0x221,
+        /* .nOffset = */ offsetof(D2IniConfigStrc, bQuEsTs),
         /* .nDefaultValue = */ 0x0
     },
     {
@@ -574,7 +574,7 @@ D2IniConfigValuesStrc D2IniConfigValues[58] = {
         /* .nType = */ 0x1,
         /* .field4_0x52 = */ 0x0,
         /* .field5_0x53 = */ 0x0,
-        /* .nOffset = */ 0x225,
+        /* .nOffset = */ offsetof(D2IniConfigStrc, pBNetClientCallbacks),
         /* .nDefaultValue = */ 0x0
     },
     {
@@ -584,7 +584,7 @@ D2IniConfigValuesStrc D2IniConfigValues[58] = {
         /* .nType = */ 0x0,
         /* .field4_0x52 = */ 0x0,
         /* .field5_0x53 = */ 0x0,
-        /* .nOffset = */ 0x35d,
+        /* .nOffset = */ offsetof(D2IniConfigStrc, bSKIPTOBNET),
         /* .nDefaultValue = */ 0x0
     },
     {
@@ -594,7 +594,7 @@ D2IniConfigValuesStrc D2IniConfigValues[58] = {
         /* .nType = */ 0x0,
         /* .field4_0x52 = */ 0x0,
         /* .field5_0x53 = */ 0x0,
-        /* .nOffset = */ 0x84,
+        /* .nOffset = */ offsetof(D2IniConfigStrc, bOPENC),
         /* .nDefaultValue = */ 0x0
     },
     {
@@ -604,7 +604,7 @@ D2IniConfigValuesStrc D2IniConfigValues[58] = {
         /* .nType = */ 0x0,
         /* .field4_0x52 = */ 0x0,
         /* .field5_0x53 = */ 0x0,
-        /* .nOffset = */ 0x206,
+        /* .nOffset = */ offsetof(D2IniConfigStrc, bNOCOMPRESS),
         /* .nDefaultValue = */ 0x0
     },
     {
@@ -614,7 +614,7 @@ D2IniConfigValuesStrc D2IniConfigValues[58] = {
         /* .nType = */ 0x0,
         /* .field4_0x52 = */ 0x0,
         /* .field5_0x53 = */ 0x0,
-        /* .nOffset = */ 0x215,
+        /* .nOffset = */ offsetof(D2IniConfigStrc, bTXT),
         /* .nDefaultValue = */ 0x0
     },
     {
@@ -624,7 +624,7 @@ D2IniConfigValuesStrc D2IniConfigValues[58] = {
         /* .nType = */ 0x0,
         /* .field4_0x52 = */ 0x0,
         /* .field5_0x53 = */ 0x0,
-        /* .nOffset = */ 0x223,
+        /* .nOffset = */ offsetof(D2IniConfigStrc, bBUILD),
         /* .nDefaultValue = */ 0x0
     },
     {
@@ -634,7 +634,7 @@ D2IniConfigValuesStrc D2IniConfigValues[58] = {
         /* .nType = */ 0x0,
         /* .field4_0x52 = */ 0x0,
         /* .field5_0x53 = */ 0x0,
-        /* .nOffset = */ 0x220,
+        /* .nOffset = */ offsetof(D2IniConfigStrc, bNOSOUND),
         /* .nDefaultValue = */ 0x0
     },
     {
@@ -644,7 +644,7 @@ D2IniConfigValuesStrc D2IniConfigValues[58] = {
         /* .nType = */ 0x0,
         /* .field4_0x52 = */ 0x0,
         /* .field5_0x53 = */ 0x0,
-        /* .nOffset = */ 0x224,
+        /* .nOffset = */ offsetof(D2IniConfigStrc, bSOUNDBKG),
         /* .nDefaultValue = */ 0x0
     }
 }; D2_GLOBAL_GUARD(D2IniConfigValues, "Game::Main::D2IniConfigValues");
