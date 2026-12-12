@@ -639,7 +639,7 @@ TEST_CASE("d2common: gamble price weighs the base, exceptional and elite costs b
     D2UnitStrc * pItem = NewItem("hax");
     CItems::SetItemDataItemVersion(pItem, 1);
     const int aLevels[] = {1, 5, 12, 30};
-    for (int i = 0; i < 4; ++i) {
+    for (int i = 0; i < (int)_countof(aLevels); ++i) {
         D2UnitStrc * pPlayer = NewPlayer(0, aLevels[i], 10, 10);
         const int32_t nWant = Expect::Of(aLevels[i], nAxeCost, nAxeLevel, nMinStack, nMaxStack, nUberLevel, nUberCost,
                                          nUltraLevel, nUltraCost);

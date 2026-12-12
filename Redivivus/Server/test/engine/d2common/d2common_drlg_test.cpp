@@ -262,7 +262,7 @@ TEST_CASE("d2common: the Blood Moor's cave warp leads to the Den of Evil and bac
     // node's lvlwarp id and the room carries that column's vis bit (0x10 << column).
     D2LevelDefsTxt * pDefs = D2Common::DATATBLS::LvlTbls::LevelDefsGetLine(LEVEL_BloodMoor);
     int nColumn = -1;
-    for (int i = 0; i < 8; ++i) {
+    for (int i = 0; i < (int)_countof(pDefs->Vis); ++i) {
         if (pDefs->Vis[i] == LEVEL_DenOfEvil) {
             nColumn = i;
         }
@@ -285,7 +285,7 @@ TEST_CASE("d2common: the Blood Moor's cave warp leads to the Den of Evil and bac
     CHECK(pBack->Id == nBackId);
     D2LevelDefsTxt * pDenDefs = D2Common::DATATBLS::LvlTbls::LevelDefsGetLine(LEVEL_DenOfEvil);
     bool bBackColumn = false;
-    for (int i = 0; i < 8; ++i) {
+    for (int i = 0; i < (int)_countof(pDenDefs->Vis); ++i) {
         bBackColumn = bBackColumn || (pDenDefs->Vis[i] == LEVEL_BloodMoor && pDenDefs->Warp[i] == nBackId);
     }
     CHECK(bBackColumn);
@@ -385,7 +385,7 @@ TEST_CASE("d2common: every warp node of a crypt room matches the levels.txt vis 
     D2cScope tScope;
     const eD2LevelId aLevels[2] = {LEVEL_Crypt, LEVEL_BurialGrounds};
     int nNodes = 0;
-    for (int l = 0; l < 2; ++l) {
+    for (int l = 0; l < (int)_countof(aLevels); ++l) {
         CAPTURE(l);
         D2DrlgLevelStrc * pLevel = GetLevel(aLevels[l]);
         REQUIRE(pLevel != nullptr);
@@ -399,7 +399,7 @@ TEST_CASE("d2common: every warp node of a crypt room matches the levels.txt vis 
                 const int nDest = n->pRoomEx->pLevel->eD2LevelId;
                 CAPTURE(nDest);
                 bool bColumn = false;
-                for (int i = 0; i < 8; ++i) {
+                for (int i = 0; i < (int)_countof(pDefs->Vis); ++i) {
                     if (pDefs->Vis[i] == nDest && pDefs->Warp[i] == n->pLvlWarpTxt->Id) {
                         bColumn = true;
                         CHECK((p->eRoomExFlags & (0x10 << i)) != 0);
@@ -462,7 +462,7 @@ TEST_CASE("d2common: loaded rooms report their rects and minimap corners and the
     D2C_REQUIRE_WORLD();
     D2cScope tScope;
     const eD2LevelId aLevels[3] = {LEVEL_Crypt, LEVEL_DenOfEvil, LEVEL_BurialGrounds};
-    for (int l = 0; l < 3; ++l) {
+    for (int l = 0; l < (int)_countof(aLevels); ++l) {
         CAPTURE(l);
         D2DrlgLevelStrc * pLevel = GetLevel(aLevels[l]);
         REQUIRE(pLevel != nullptr);
@@ -606,7 +606,7 @@ TEST_CASE("d2common: adding and removing room data leaves the activation counts 
     std::map<D2RoomExStrc *, std::vector<int> > tBefore;
     for (D2RoomExStrc * p = pLevel->pRoomExFirst; p; p = p->pRoomExNext) {
         std::vector<int> v;
-        for (int i = 0; i < 4; ++i) {
+        for (int i = 0; i < (int)_countof(p->awRoomsInList); ++i) {
             v.push_back(p->awRoomsInList[i]);
         }
         tBefore[p] = v;
@@ -621,7 +621,7 @@ TEST_CASE("d2common: adding and removing room data leaves the activation counts 
     Dun::RemoveRoomData(pAct, LEVEL_Crypt, nTX, nTY, pRoom);
     if (!nHeld) {
         for (D2RoomExStrc * p = pLevel->pRoomExFirst; p; p = p->pRoomExNext) {
-            for (int i = 0; i < 4; ++i) {
+            for (int i = 0; i < (int)_countof(p->awRoomsInList); ++i) {
                 CHECK(p->awRoomsInList[i] == tBefore[p][i]);
             }
         }
@@ -634,7 +634,7 @@ TEST_CASE("d2common: spawn locations land in their level and at the waypoint whe
     D2cScope tScope;
     D2DrlgStrc * pDrlg = WorldAct()->pDrlg;
     const eD2LevelId aLevels[3] = {LEVEL_ColdPlains, LEVEL_Crypt, LEVEL_DenOfEvil};
-    for (int l = 0; l < 3; ++l) {
+    for (int l = 0; l < (int)_countof(aLevels); ++l) {
         CAPTURE(l);
         D2DrlgLevelStrc * pLevel = GetLevel(aLevels[l]);
         REQUIRE(pLevel != nullptr);
@@ -677,7 +677,7 @@ TEST_CASE("d2common: spawn locations land in their level and at the waypoint whe
     LevelSeedGuard tTownGuard(pTown);
     const D2DrlgCoordsStrc tTown = pTown->sCoordinatesAndSize;
     const int aModes[2] = {0xd, 0};
-    for (int m = 0; m < 2; ++m) {
+    for (int m = 0; m < (int)_countof(aModes); ++m) {
         CAPTURE(m);
         int nX = 0;
         int nY = 0;
@@ -715,7 +715,7 @@ TEST_CASE("d2common: Act I levels.txt and lvltypes.txt getters") {
     CHECK(Drlg::LvlTypesGetActFromLvlTypeId(Drlg::LevelDefsGetLevelType(LEVEL_LutGholein)) == nAct1 + 1);
     // The flag getters read their levels.txt columns.
     const eD2LevelId aLevels[4] = {LEVEL_RogueEncampment, LEVEL_BloodMoor, LEVEL_DenOfEvil, LEVEL_Crypt};
-    for (int i = 0; i < 4; ++i) {
+    for (int i = 0; i < (int)_countof(aLevels); ++i) {
         D2LevelDefsTxt * pDefs = D2Common::DATATBLS::LvlTbls::LevelDefsGetLine(aLevels[i]);
         const int nSave = pDefs->SaveMonsters;
         const int nLOS = pDefs->LOSDraw;

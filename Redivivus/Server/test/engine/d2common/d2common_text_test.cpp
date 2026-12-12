@@ -194,14 +194,14 @@ TEST_CASE("d2common: talk messages sort by their code as an unsigned word") {
     D2SCmdPresetTalkMessageStrc arr[6];
     memset(arr, 0, sizeof(arr));
     const int16_t codes[6] = {5, 1, -1, 4, 1, 2};
-    for (int i = 0; i < 6; ++i) {
+    for (int i = 0; i < (int)_countof(arr); ++i) {
         arr[i].nMessage = codes[i];
         arr[i].nType = i;
     }
     Txt::SortMessages(6, (uint16_t *)arr, Txt::CompareMessagesByCode);
     const int16_t sorted[6] = {1, 1, 2, 4, 5, -1};  // -1 is 0xffff
     const int types[6] = {1, 4, 5, 3, 0, 2};
-    for (int i = 0; i < 6; ++i) {
+    for (int i = 0; i < (int)_countof(arr); ++i) {
         CAPTURE(i);
         const int16_t nMessage = arr[i].nMessage;
         const int nType = arr[i].nType;
