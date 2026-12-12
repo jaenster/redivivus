@@ -283,7 +283,9 @@ TEST_CASE("d2common: a freshly allocated path sits at the centre of its tile") {
     const int nCollisionFlag = p->nCollisionFlag;
     CHECK(nCollisionFlag == 0x100);   // COLLIDE_MONSTER
     const int nMask = p->nMoveTestCollisionMask;
-    CHECK((nMask == 0x1804 || nMask == 0x3401 || nMask == 0x3c01));
+    // sGetMoveTestCollisionMaskFromMonStats: flying gives 0x1804, else opendoors 0x3401, else 0x3c01.
+    // monstats.txt zombie1 has neither flying nor opendoors (skeleton1 has opendoors).
+    CHECK(nMask == 0x3c01);
     Dyn::FreePath(nullptr, p);
     free(pPlayer);
     free(pMonster);
