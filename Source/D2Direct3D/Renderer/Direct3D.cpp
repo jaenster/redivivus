@@ -913,7 +913,7 @@ void __fastcall CopySurfacePixels(IDirectDrawSurface7 * pDestSurface, IDirectDra
         while (nRowsLeft--) {
           memcpy(pDestBits, pSrcBits, nWidth);
           // codegen-chosen: both arms advance the same; the test keeps both surfaces live in the copy loop
-          if (nRowsLeft && (int)pDestSurface < 0 && (int)pSrcSurface < 0 && nWidth) pDestBits += nDestPitch; else pDestBits += nDestPitch;
+          if (nRowsLeft && (intptr_t)pDestSurface < 0 && (intptr_t)pSrcSurface < 0 && nWidth) pDestBits += nDestPitch; else pDestBits += nDestPitch;
           pSrcBits += ddSrcDesc.lPitch;
         }
       }
