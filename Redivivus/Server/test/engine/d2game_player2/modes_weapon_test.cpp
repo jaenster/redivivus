@@ -267,50 +267,57 @@ TEST_CASE("d2game player: running outside town drains twice CharStats.txt RunDra
     const int32_t nDrain = 2 * (int32_t)(D2Common::ITEMS::Items::sgptDataTable->pTxtCharStats + 1)->RunDrain;
     Modes::PlrModesSetIdleMode(pGame, pUnit, 1, 0, 0);
     REQUIRE(UnitGetMode(pUnit) == 1);
-    POINT tAt;
-    D2Common::Units::GetCoords(pUnit, &tAt);
-    bool bRunning = false;
-    static const int aOffsets[][2] = {{5, 0}, {0, 5}, {-5, 0}, {0, -5}, {4, 4}, {-4, -4}};
-    for (const auto & o : aOffsets) {
-        Modes::PlrModesMoveToLocation(pGame, pUnit, nullptr, 3, tAt.x + o[0], tAt.y + o[1], 0);
+    // Starts a run, again whenever the last one ended: a short path can end early or be cut by
+    // what other cases left on the ground, and only a running player drains.
+    auto Run = [&]() {
         if (UnitGetMode(pUnit) == 3) {
-            bRunning = true;
-            break;
+            return true;
         }
-    }
-    REQUIRE(bRunning);
+        POINT tAt;
+        D2Common::Units::GetCoords(pUnit, &tAt);
+        static const int aOffsets[][2] = {{8, 0}, {0, 8}, {-8, 0}, {0, -8}, {6, 6}, {-6, -6}, {5, 0}, {0, 5}, {-5, 0}, {0, -5}};
+        for (const auto & o : aOffsets) {
+            Modes::PlrModesMoveToLocation(pGame, pUnit, nullptr, 3, tAt.x + o[0], tAt.y + o[1], 0);
+            if (UnitGetMode(pUnit) == 3) {
+                return true;
+            }
+        }
+        return false;
+    };
+    REQUIRE(Run());
     const int32_t nStamina = StatsEx::GetUnitStat(pUnit, UNITSTAT_stamina, 0);
     REQUIRE(nStamina > 2 * nDrain);
     Modes::PlrModesProcessPlayerMode(pGame, pUnit, 0, 0);
     CHECK(StatsEx::GetUnitStat(pUnit, UNITSTAT_stamina, 0) == nStamina - nDrain);
     // The item_staminadrainpct stat cuts the drain: -50% halves it.
-    if (UnitGetMode(pUnit) == 3) {
-        StatsEx::SetUnitStat(pUnit, UNITSTAT_item_staminadrainpct, 50, 0);
-        Modes::PlrModesProcessPlayerMode(pGame, pUnit, 0, 0);
-        CHECK(StatsEx::GetUnitStat(pUnit, UNITSTAT_stamina, 0) == nStamina - nDrain - (nDrain - nDrain / 2));
-        // -100% or more still drains 1.
-        const int32_t nBefore = StatsEx::GetUnitStat(pUnit, UNITSTAT_stamina, 0);
-        StatsEx::SetUnitStat(pUnit, UNITSTAT_item_staminadrainpct, 200, 0);
-        Modes::PlrModesProcessPlayerMode(pGame, pUnit, 0, 0);
-        CHECK(StatsEx::GetUnitStat(pUnit, UNITSTAT_stamina, 0) == nBefore - 1);
-        StatsEx::SetUnitStat(pUnit, UNITSTAT_item_staminadrainpct, 0, 0);
-    }
+    REQUIRE(Run());
+    StatsEx::SetUnitStat(pUnit, UNITSTAT_item_staminadrainpct, 50, 0);
+    int32_t nBefore = StatsEx::GetUnitStat(pUnit, UNITSTAT_stamina, 0);
+    Modes::PlrModesProcessPlayerMode(pGame, pUnit, 0, 0);
+    CHECK(StatsEx::GetUnitStat(pUnit, UNITSTAT_stamina, 0) == nBefore - (nDrain - nDrain / 2));
+    // -100% or more still drains 1.
+    REQUIRE(Run());
+    nBefore = StatsEx::GetUnitStat(pUnit, UNITSTAT_stamina, 0);
+    StatsEx::SetUnitStat(pUnit, UNITSTAT_item_staminadrainpct, 200, 0);
+    Modes::PlrModesProcessPlayerMode(pGame, pUnit, 0, 0);
+    CHECK(StatsEx::GetUnitStat(pUnit, UNITSTAT_stamina, 0) == nBefore - 1);
+    StatsEx::SetUnitStat(pUnit, UNITSTAT_item_staminadrainpct, 0, 0);
     // Body armour multiplies the drain by its Items.txt speed / 10 + 1 (plate mail).
-    if (UnitGetMode(pUnit) == 3) {
+    {
         const D2ItemsTxt * pPlate = d2game_items::ItemsTxt("plt");
         REQUIRE(pPlate != nullptr);
         REQUIRE(d2game_items::WearItem(pUnit, "plt", BODYLOC_TORSO) != nullptr);
-        const int32_t nBefore = StatsEx::GetUnitStat(pUnit, UNITSTAT_stamina, 0);
+        REQUIRE(Run());
+        nBefore = StatsEx::GetUnitStat(pUnit, UNITSTAT_stamina, 0);
         Modes::PlrModesProcessPlayerMode(pGame, pUnit, 0, 0);
         CHECK(StatsEx::GetUnitStat(pUnit, UNITSTAT_stamina, 0) == nBefore - nDrain * (int32_t)(pPlate->dwSpeed / 10 + 1));
     }
     // Running dry ends at 0 stamina and in a walk (mode 2, out of town).
-    if (UnitGetMode(pUnit) == 3) {
-        StatsEx::SetUnitStat(pUnit, UNITSTAT_stamina, 1, 0);
-        Modes::PlrModesProcessPlayerMode(pGame, pUnit, 0, 0);
-        CHECK(StatsEx::GetUnitStat(pUnit, UNITSTAT_stamina, 0) == 0);
-        CHECK((UnitGetMode(pUnit) == 2 || UnitGetMode(pUnit) == 1));
-    }
+    REQUIRE(Run());
+    StatsEx::SetUnitStat(pUnit, UNITSTAT_stamina, 1, 0);
+    Modes::PlrModesProcessPlayerMode(pGame, pUnit, 0, 0);
+    CHECK(StatsEx::GetUnitStat(pUnit, UNITSTAT_stamina, 0) == 0);
+    CHECK((UnitGetMode(pUnit) == 2 || UnitGetMode(pUnit) == 1));
     Modes::PlrModesSetIdleMode(pGame, pUnit, 1, 0, 0);
 }
 
