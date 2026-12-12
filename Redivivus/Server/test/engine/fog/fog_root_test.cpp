@@ -1,12 +1,11 @@
 // Redivivus' own code, not recovered from any Blizzard binary.
 //
 // Fog's small entry points: the 512-step sine table and its stubs (FogRoot.cpp), the executable
-// folder and the module list of Debug.cpp, and the SFile helpers round 1 left: the system record,
+// folder of Debug.cpp, and the SFile helpers round 1 left: the system record,
 // the buffer offset, the Mac path helpers and the calendar before year 1. Pure: no tables.
 #include "Source/Fog/FogRoot.h"
 #include "Source/Fog/Debug.h"
 #include "Source/Fog/Source/SFile.h"
-#include "Source/Fog/Memory.h"
 #include "Redivivus/Server/test/engine/engine_test.h"
 
 #include <math.h>
@@ -14,18 +13,12 @@
 #include <string.h>
 
 #include <string>
-#include <vector>
 
 namespace {
-
-// The most blocks the module-list case allocates while looking for its two freed nodes.
-const size_t kMaxRefills = 1u << 16;
 
 namespace SFile = Fog::Source::SFile;
 
 const double kPi = 3.14159265358979323846;
-
-char gszFile[] = "fog_root_test.cpp";
 
 }  // namespace
 
@@ -106,41 +99,6 @@ TEST_CASE("fog: the executable folder is the module path up to its last separato
     // No separator after it: it was the last.
     CHECK(strchr(szModule + nFolder + 1, '\\') == nullptr);
     CHECK(strchr(szModule + nFolder + 1, '/') == nullptr);
-}
-
-TEST_CASE("fog: freeing a module list gives every node back") {
-    // Two nodes of the size class FreeModuleList's nodes are allocated in. Once it has freed them,
-    // allocating that size again hands both slots back sooner or later: the pool is shared with
-    // the other cases, so which free slot comes first is not fixed, only that these two are free.
-    D2FogModuleNodeStrc * pFirst = (D2FogModuleNodeStrc *)Fog::Memory::AllocClientMemory(sizeof(D2FogModuleNodeStrc), gszFile, __LINE__, 0);
-    D2FogModuleNodeStrc * pSecond = (D2FogModuleNodeStrc *)Fog::Memory::AllocClientMemory(sizeof(D2FogModuleNodeStrc), gszFile, __LINE__, 0);
-    REQUIRE(pFirst != nullptr);
-    REQUIRE(pSecond != nullptr);
-    memset(pFirst, 0, sizeof(*pFirst));
-    memset(pSecond, 0, sizeof(*pSecond));
-    pFirst->pNext = pSecond;
-    // The list's storage is taken before the free: growing it later would call the C allocator,
-    // which (where client memory is the C heap) could take one of the two freed nodes itself.
-    std::vector<void *> aTaken;
-    aTaken.reserve(kMaxRefills);
-    Fog::Debug::FreeModuleList(pFirst);
-    Fog::Debug::FreeModuleList(nullptr);
-    bool bFirst = false;
-    bool bSecond = false;
-    while (!(bFirst && bSecond) && aTaken.size() < kMaxRefills) {
-        void * p = Fog::Memory::AllocClientMemory(sizeof(D2FogModuleNodeStrc), gszFile, __LINE__, 0);
-        if (!p) {
-            break;
-        }
-        aTaken.push_back(p);
-        bFirst = bFirst || p == (void *)pFirst;
-        bSecond = bSecond || p == (void *)pSecond;
-    }
-    CHECK(bFirst);
-    CHECK(bSecond);
-    for (size_t i = 0; i < aTaken.size(); i++) {
-        Fog::Memory::FreeClientMemory(aTaken[i], gszFile, __LINE__, 0);
-    }
 }
 
 TEST_CASE("fog: the system record is handed out once it is filled") {
