@@ -78,10 +78,12 @@ namespace D2Common::Drlg::Preset { D2DrlgFileCacheNodeStrc * DRLGPRESET_GetFileC
 
 // One line in, one line out, on TCP 7777. Commands:
 //   state                -> a JSON line describing where the game actually is
-//   units [type]         -> client-side units with their CLIENT-SPACE screen position,
+//   units [type [class]] -> client-side units with their CLIENT-SPACE screen position
+//                           (class -2: only the units on screen),
 //                           so a test can click an NPC instead of guessing pixels
 //   move <x> <y>         -> game-space cursor move (800x600 client)
 //   click <x> <y>        -> move, press, release three frames later
+//   rclick <x> <y>       -> the same with the right button
 //   key <vk>             -> WM_KEYDOWN/WM_KEYUP
 //   text <chars>         -> one WM_CHAR per character
 //   enter <name>         -> drive the out-of-game menus to load that character
@@ -116,6 +118,10 @@ static int g_qHead = 0, g_qTail = 0;
 static volatile long g_frames = 0;
 static volatile long g_started = 0;
 static char g_state[512] = "{}";
+// The game window, published by the pump so the socket thread can wake a game thread that
+// sits in GetMessage: a menu with no input arriving (an unfocused window) blocks there, and
+// the queued action that would end the wait is only ever applied by the pump.
+static HWND volatile g_hWakeWnd = 0;
 
 // Shop inspection and purchase, serviced on the game thread from D2CONTROL_Pump.
 static volatile long g_reqShopList = 0;
@@ -152,7 +158,7 @@ static void Enqueue(UINT msg, WPARAM wp, LPARAM lp, int delayFrames, int setPos,
     LeaveCriticalSection(&g_cs);
 }
 
-static int UnitsReply(char* out, int outMax, int nWantType);
+static int UnitsReply(char* out, int outMax, int nWantType, int nWantClass);
 
 static volatile long g_walkOn = 0;
 static int  g_walkTX = 0, g_walkTY = 0;      // world tile target
@@ -1367,10 +1373,10 @@ static void HandleLine(char* line, char* reply, int replyMax) {
         lstrcpynA(reply, "{\"ok\":\"clickunit\"}", replyMax); return;
     }
     if (!strncmp(line, "units", 5)) {
-        int nWantType = -1;
-        sscanf(line, "units %d", &nWantType);
+        int nWantType = -1, nWantClass = -1;
+        sscanf(line, "units %d %d", &nWantType, &nWantClass);
         static char unitsOut[8192];
-        UnitsReply(unitsOut, (int)sizeof(unitsOut), nWantType);
+        UnitsReply(unitsOut, (int)sizeof(unitsOut), nWantType, nWantClass);
         lstrcpynA(reply, unitsOut, replyMax);
         return;
     }
@@ -1675,6 +1681,14 @@ static void HandleLine(char* line, char* reply, int replyMax) {
         Enqueue(WM_LBUTTONDOWN, 1, lp, 1, 1, x, y);
         Enqueue(WM_LBUTTONUP,   0, lp, 4, 1, x, y);
         lstrcpynA(reply, "{\"ok\":\"click\"}", replyMax); return;
+    }
+    // The right button casts the right-hand skill and buys or sells in a shop.
+    if (sscanf(line, "rclick %d %d", &x, &y) == 2) {
+        LPARAM lp = (LPARAM)((y << 16) | (x & 0xFFFF));
+        Enqueue(WM_MOUSEMOVE,   0, lp, 0, 1, x, y);
+        Enqueue(WM_RBUTTONDOWN, 2, lp, 1, 1, x, y);
+        Enqueue(WM_RBUTTONUP,   0, lp, 4, 1, x, y);
+        lstrcpynA(reply, "{\"ok\":\"rclick\"}", replyMax); return;
     }
     // A click is DOWN then UP three frames later. The in-game left button is not an event
     // the game acts on directly - InputFormMouseHandler only sets gnWinMainState, and the
@@ -2236,6 +2250,7 @@ static DWORD WINAPI ServerThread(LPVOID) {
                 // list, and a truncated JSON line is worse than none.
                 static char reply[8192];
                 HandleLine(buf, reply, (int)sizeof(reply) - 2);
+                if (g_hWakeWnd) PostMessageA(g_hWakeWnd, WM_NULL, 0, 0);
                 lstrcatA(reply, "\n");
                 send(c, reply, (int)lstrlenA(reply), 0);
                 int rest = used - (int)(nl - buf) - 1;
@@ -2400,7 +2415,7 @@ static void DumpAllThreads(void) {
 // Perspective mode needs AdjustPerspectivePosition instead; it is off in the
 // windowed test configuration, and `persp` in the reply says so rather than silently
 // reporting coordinates that are 40 pixels out.
-static int UnitsReply(char* out, int outMax, int nWantType) {
+static int UnitsReply(char* out, int outMax, int nWantType, int nWantClass) {
     const int nOffX = D2Client::UI::Path::DrawGetWorldOffsetX();
     const int nOffY = D2Client::UI::Path::DrawGetWorldOffsetY();
     const int bPersp = (int)D2gfx::D2GFX::IsPerspectiveActive();
@@ -2418,9 +2433,13 @@ static int UnitsReply(char* out, int outMax, int nWantType) {
         D2UnitStrc** ppTable = apTables[nTable][nType];
         for (int nBucket = 0; nBucket < 128; nBucket++) {
             for (D2UnitStrc* pUnit = ppTable[nBucket]; pUnit; pUnit = pUnit->pListNext) {
-                if (used > outMax - 260) { nFound++; continue; }
+                if (nWantClass >= 0 && (int)pUnit->nClassId != nWantClass) continue;
                 const int nX = D2Common::Units::GetScreenX(pUnit) - nOffX;
                 const int nY = D2Common::Units::GetScreenY(pUnit) - nOffY;
+                // Class -2: only what is on the 800x600 screen, so the reply is not filled
+                // with units left behind in rooms far away.
+                if (nWantClass == -2 && (nX < 0 || nX >= 800 || nY < 0 || nY >= 600)) continue;
+                if (used > outMax - 260) { nFound++; continue; }
                 // For a monster, the MonStats row says whether it is a shopkeeper. `interact`
                 // is the bit that decides whether a click opens a menu at all, so it is the
                 // one a "can I buy something" test has to see.
@@ -2606,6 +2625,7 @@ extern "C" void D2CONTROL_Pump(void) {
     // as one. Arm it deliberately from a `watch <hexaddr>` command when hunting a wild store,
     // never on a normal run.
     HWND hWnd = D2gfx::D2GFX::GetHwnd();
+    g_hWakeWnd = hWnd;
 
     // Which level the player is standing in. "the town looks wrong" and "the town IS the
     // wrong town" are different bugs and the level id is what separates them.

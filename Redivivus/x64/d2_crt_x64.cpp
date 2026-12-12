@@ -47,3 +47,35 @@ static __time32_t __cdecl d2_time32(__time32_t* pTime) {
 }
 extern "C" __time32_t(__cdecl* __imp__time32)(__time32_t*) = d2_time32;
 #endif
+
+#if !defined(_MSC_VER)
+// D2_RESERVE_LOW4G=1: reserve every free range below 4 GiB before
+// any game code runs, so each later VirtualAlloc - Storm's and Fog's heaps, the game's
+// pools - lands above it. Windows with high-entropy ASLR hands out such addresses on its
+// own; Wine and a fresh process often do not, and a pointer the code still truncates to
+// 32 bits then survives by luck. With the low range taken it faults at the truncation.
+// The inverse of REDIVIVUS_X64_LOWMEM_SMOKE; never set for play.
+__attribute__((constructor(101))) static void D2ReserveLow4G(void) {
+    char szFlag[8];
+    if (!GetEnvironmentVariableA("D2_RESERVE_LOW4G", szFlag, sizeof(szFlag)) || szFlag[0] != '1') return;
+    unsigned long long nReserved = 0;
+    for (unsigned long long nAddr = 0x10000; nAddr < 0x100000000ull;) {
+        MEMORY_BASIC_INFORMATION sInfo;
+        if (!VirtualQuery((LPCVOID)nAddr, &sInfo, sizeof(sInfo))) break;
+        unsigned long long nBase = (unsigned long long)sInfo.BaseAddress;
+        unsigned long long nEnd = nBase + sInfo.RegionSize;
+        if (nEnd > 0x100000000ull) nEnd = 0x100000000ull;
+        if (sInfo.State == MEM_FREE) {
+            // Reservations are 64 KiB granular; the free range's own base already is.
+            unsigned long long nStart = (nAddr + 0xFFFF) & ~0xFFFFull;
+            if (nEnd > nStart && VirtualAlloc((LPVOID)nStart, nEnd - nStart, MEM_RESERVE, PAGE_NOACCESS)) {
+                nReserved += nEnd - nStart;
+            }
+        }
+        nAddr = nEnd > nAddr ? nEnd : nAddr + 0x10000;
+    }
+    char szLine[96];
+    wsprintfA(szLine, "D2_RESERVE_LOW4G: reserved %lu MiB below 4 GiB\n", (unsigned long)(nReserved >> 20));
+    OutputDebugStringA(szLine);
+}
+#endif
