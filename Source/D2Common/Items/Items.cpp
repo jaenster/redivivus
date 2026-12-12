@@ -2852,8 +2852,11 @@ uint32_t __fastcall CalcRequiredLevel(D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
     }
 
     D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::ItemsGetLine(!pUnit ? -1 : UnitGetClass(pUnit));
-    if (pItemsTxt && (int)pItemsTxt->bLevelReq > nMaxLvlReq) {
-      nMaxLvlReq = pItemsTxt->bLevelReq;
+    if (pItemsTxt) {
+      const int nBaseLevel = (uint8_t)pItemsTxt->bLevelReq;
+      if (nBaseLevel > nMaxLvlReq) {
+        nMaxLvlReq = nBaseLevel;
+      }
     }
 
     if (pUnit->pInventory) {
