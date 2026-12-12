@@ -393,7 +393,7 @@ BOOL __stdcall InitPalette(LPCSTR szPaletteFile, int nStartIndex, int nEndIndex)
         /* LPDWORD lpFileSizeHigh for GetFileSize */ /* HANDLE hFile for GetFileSize */ DVar1 = GetFileSize(hFile, (LPDWORD)&nStartIndex);
         if (DVar1 == 0x300) {
           /* LPOVERLAPPED lpOverlapped for ReadFile */ /* LPDWORD lpNumberOfBytesRead for ReadFile */ /* DWORD nNumberOfBytesToRead for ReadFile */ /* LPVOID lpBuffer for ReadFile */ /* HANDLE hFile for ReadFile */ szPaletteFile = (LPCSTR)0x0;
-          ReadFile(hFile, aPaletteFileRgb, 0x300, (LPDWORD)&szPaletteFile, (LPOVERLAPPED)0x0);
+          ReadFile(hFile, aPaletteFileRgb, sizeof(aPaletteFileRgb), (LPDWORD)&szPaletteFile, (LPOVERLAPPED)0x0);
           if (szPaletteFile == (LPCSTR)0x300) {
             nPaletteIndex = 0;
             do {
@@ -637,7 +637,7 @@ void __stdcall BuildHSLTransformTables(LPPALETTEENTRY pPalette, D2HSLColorStrc *
 
     for (nShift = 0; nShift < 24; nShift++) {
       const double dHueShift = (float)nShift * 15.0;
-      for (nColor = 0; nColor < 0x100; nColor++) {
+      for (nColor = 0; nColor < _countof(aHSLBuffer); nColor++) {
         aHSLBuffer[nColor] = pHSLPalette[nColor];
         aHSLBuffer[nColor].dHue += dHueShift;
         if (aHSLBuffer[nColor].dHue > 360.0) {
@@ -645,14 +645,14 @@ void __stdcall BuildHSLTransformTables(LPPALETTEENTRY pPalette, D2HSLColorStrc *
         }
       }
       sConvertPaletteHSLtoRGB(aHSLBuffer, &aRGBBuffer[0].peRed);
-      for (nColor = 0; nColor < 0x100; nColor++) {
+      for (nColor = 0; nColor < _countof(aRGBBuffer); nColor++) {
         ((uint8_t*)pPalette)[0x53500 + 0x100 * nShift + nColor] = FindNearestPaletteIndex(pPalette, 0x100, aRGBBuffer[nColor].peRed, aRGBBuffer[nColor].peGreen, aRGBBuffer[nColor].peBlue);
       }
     }
 
     for (nShift = 0; nShift < 24; nShift++) {
       const double dHueShift = (float)nShift * 15.0;
-      for (nColor = 0; nColor < 0x100; nColor++) {
+      for (nColor = 0; nColor < _countof(aHSLBuffer); nColor++) {
         aHSLBuffer[nColor] = pHSLPalette[nColor];
         aHSLBuffer[nColor].dHue += dHueShift;
         if (aHSLBuffer[nColor].dHue > 360.0) {
@@ -665,14 +665,14 @@ void __stdcall BuildHSLTransformTables(LPPALETTEENTRY pPalette, D2HSLColorStrc *
         }
       }
       sConvertPaletteHSLtoRGB(aHSLBuffer, &aRGBBuffer[0].peRed);
-      for (nIndex = 0; nIndex < 0x100; nIndex++) {
+      for (nIndex = 0; nIndex < _countof(aRGBBuffer); nIndex++) {
         ((uint8_t*)pPalette)[0x54d00 + 0x100 * nShift + nIndex] = FindNearestPaletteIndex(pPalette, 0x100, aRGBBuffer[nIndex].peRed, aRGBBuffer[nIndex].peGreen, aRGBBuffer[nIndex].peBlue);
       }
     }
 
     for (nShift = 0; nShift < 24; nShift++) {
       const double dHueShift = (float)nShift * 15.0;
-      for (nColor = 0; nColor < 0x100; nColor++) {
+      for (nColor = 0; nColor < _countof(aHSLBuffer); nColor++) {
         aHSLBuffer[nColor] = pHSLPalette[nColor];
         aHSLBuffer[nColor].dHue += dHueShift;
         if (aHSLBuffer[nColor].dHue > 360.0) {
@@ -685,33 +685,33 @@ void __stdcall BuildHSLTransformTables(LPPALETTEENTRY pPalette, D2HSLColorStrc *
         }
       }
       sConvertPaletteHSLtoRGB(aHSLBuffer, &aRGBBuffer[0].peRed);
-      for (nColor = 0; nColor < 0x100; nColor++) {
+      for (nColor = 0; nColor < _countof(aRGBBuffer); nColor++) {
         ((uint8_t*)pPalette)[0x56500 + 0x100 * nShift + nColor] = FindNearestPaletteIndex(pPalette, 0x100, aRGBBuffer[nColor].peRed, aRGBBuffer[nColor].peGreen, aRGBBuffer[nColor].peBlue);
       }
     }
 
-    for (nColor = 0; nColor < 0x100; nColor++) {
+    for (nColor = 0; nColor < _countof(aHSLBuffer); nColor++) {
       aHSLBuffer[nColor] = pHSLPalette[nColor];
       aHSLBuffer[nColor].dSaturation = 0.0;
       aHSLBuffer[nColor].dLightness *= 0.5;
     }
     sConvertPaletteHSLtoRGB(aHSLBuffer, &aRGBBuffer[0].peRed);
-    for (nColor = 0; nColor < 0x100; nColor++) {
+    for (nColor = 0; nColor < _countof(aRGBBuffer); nColor++) {
       ((uint8_t*)pPalette)[0x57d00 + nColor] = FindNearestPaletteIndex(pPalette, 0x100, aRGBBuffer[nColor].peRed, aRGBBuffer[nColor].peGreen, aRGBBuffer[nColor].peBlue);
     }
 
-    for (nColor = 0; nColor < 0x100; nColor++) {
+    for (nColor = 0; nColor < _countof(aHSLBuffer); nColor++) {
       aHSLBuffer[nColor] = pHSLPalette[nColor];
       aHSLBuffer[nColor].dSaturation = 0.0;
       aHSLBuffer[nColor].dLightness = (aHSLBuffer[nColor].dLightness + 0.2f) / 1.2f;
     }
     sConvertPaletteHSLtoRGB(aHSLBuffer, &aRGBBuffer[0].peRed);
-    for (nColor = 0; nColor < 0x100; nColor++) {
+    for (nColor = 0; nColor < _countof(aRGBBuffer); nColor++) {
       ((uint8_t*)pPalette)[0x57e00 + nColor] = FindNearestPaletteIndex(pPalette, 0x100, aRGBBuffer[nColor].peRed, aRGBBuffer[nColor].peGreen, aRGBBuffer[nColor].peBlue);
     }
 
     for (nShift = 0; nShift < 24; nShift++) {
-      for (nColor = 0; nColor < 0x100; nColor++) {
+      for (nColor = 0; nColor < _countof(aHSLBuffer); nColor++) {
         if (pHSLPalette[nColor].dHue > 45.0 && pHSLPalette[nColor].dHue < 315.0) {
           aHSLBuffer[nColor] = pHSLPalette[nColor];
           aHSLBuffer[nColor].dHue += (float)nShift * 15.0;
@@ -721,20 +721,20 @@ void __stdcall BuildHSLTransformTables(LPPALETTEENTRY pPalette, D2HSLColorStrc *
         }
       }
       sConvertPaletteHSLtoRGB(aHSLBuffer, &aRGBBuffer[0].peRed);
-      for (nColor = 0; nColor < 0x100; nColor++) {
+      for (nColor = 0; nColor < _countof(aRGBBuffer); nColor++) {
         ((uint8_t*)pPalette)[0x57f00 + 0x100 * nShift + nColor] = FindNearestPaletteIndex(pPalette, 0x100, aRGBBuffer[nColor].peRed, aRGBBuffer[nColor].peGreen, aRGBBuffer[nColor].peBlue);
       }
     }
 
     for (nShift = 0; nShift < 12; nShift++) {
       const double dHue = (float)nShift * 30.0;
-      for (nColor = 0; nColor < 0x100; nColor++) {
+      for (nColor = 0; nColor < _countof(aHSLBuffer); nColor++) {
         aHSLBuffer[nColor] = pHSLPalette[nColor];
         aHSLBuffer[nColor].dHue = dHue;
         aHSLBuffer[nColor].dSaturation = 1.0;
       }
       sConvertPaletteHSLtoRGB(aHSLBuffer, &aRGBBuffer[0].peRed);
-      for (nColor = 0; nColor < 0x100; nColor++) {
+      for (nColor = 0; nColor < _countof(aRGBBuffer); nColor++) {
         ((uint8_t*)pPalette)[0x59800 + 0x100 * nShift + nColor] = FindNearestPaletteIndex(pPalette, 0x100, aRGBBuffer[nColor].peRed, aRGBBuffer[nColor].peGreen, aRGBBuffer[nColor].peBlue);
       }
     }

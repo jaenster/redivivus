@@ -761,7 +761,7 @@ void __fastcall GfxAllocSpriteCache(D2GfxMemoryStrc * pGfxMemory, D2PoolManagerS
     pGfxMemory->pSpriteCache = pSpriteCache;
     memset(pSpriteCache, 0, sizeof(D2SpriteCache));
     // One free list through all 0x1400 entries (1.14d runs this loop five entries per pass).
-    for (int i = 0; i < 0x1400; i++) {
+    for (int i = 0; i < (int)_countof(pGfxMemory->pSpriteCache->aEntries); i++) {
       D2SpriteCacheEntryStrc* pCacheSlot = &pGfxMemory->pSpriteCache->aEntries[i];
       if (i < 0x13ff) {
         pCacheSlot->pNext = &pGfxMemory->pSpriteCache->aEntries[i + 1];
