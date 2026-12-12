@@ -58,8 +58,8 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00402c30	00402c5f	Fog::_3rdparty::crashy::CollectModulesCallback	3rdparty/crashy/src/win/Logging_CollectModulesCallback	sourcemap	20	20	0	1.000	MATCH		47	0
 00402c60	00402d52	Fog::_3rdparty::crashy::FormatModuleDebugInfo	3rdparty/crashy/src/win/Logging_ModuleDump	sourcemap	77	77	0	1.000	MATCH	4 refs unverified	242	0
 00402d60	00402ed5	Fog::_3rdparty::crashy::FormatFunctionInfo	3rdparty/crashy/src/win/Logging_StackTrace	sourcemap	137	137	0	1.000	MATCH	8 refs unverified	373	0
-00402ee0	00402fdf	Fog::_3rdparty::crashy::LogModules	3rdparty/crashy/src/win/Logging_ModuleDump	sourcemap	71	70	0	0.936	OUR-1		244	2
-00402fe0	00403036	Fog::_3rdparty::#0crashy::EnumModuleData	3rdparty/crashy/src/win/Logging_ModuleDump	sourcemap	26	26	0	1.000	MATCH		86	0
+00402ee0	00402fdf	Fog::_3rdparty::crashy::LogModules	3rdparty/crashy/src/win/Logging_ModuleDump	sourcemap	71	71	0	0.986	MATCH	2 refs unverified	255	0
+00402fe0	00403036	Fog::_3rdparty::crashy::?A0x861c54b3::EnumModuleData::EnumModuleData	3rdparty/crashy/src/win/Logging_ModuleDump	sourcemap	26	26	0	1.000	MATCH		86	0
 00403040	00403067	Fog::File::CONTAINER_InitializeBuffer	3rdparty/crashy/src/win/Logging	sourcemap	20	20	0	1.000	MATCH		39	0
 00403070	004030fe	Fog::_3rdparty::crashy::LogStackTrace	3rdparty/crashy/src/win/Logging	sourcemap	55	55	0	1.000	MATCH		142	0
 00403100	004032e4	Fog::_3rdparty::crashy::LogStackFrames	3rdparty/crashy/src/win/Logging_StackTrace	sourcemap	140	140	0	1.000	MATCH	7 refs unverified	481	0
@@ -98,7 +98,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00404900	00404996	Fog::_3rdparty::crashy::GetFirstDebugInfo	3rdparty/crashy/src/win/Module	sourcemap	61	61	0	1.000	MATCH		150	0
 004049a0	00404aa9	Fog::_3rdparty::crashy::GetModuleDebugInfo	3rdparty/crashy/src/win/Module	sourcemap	104	104	0	1.000	MATCH		265	0
 00404ab0	00404c53	Fog::_3rdparty::crashy::DEBUG_ModuleImage::ExecuteEnumCallback	3rdparty/crashy/src/win/Module	sourcemap	132	132	8	0.939	INSN_MATCH	1 refs unverified	399	20
-00404c60	00404dbe	Fog::_3rdparty::crashy::EnumModuleDebugInfo_PSAPI	3rdparty/crashy/src/win/Logging_ModuleDump	sourcemap	109	109	0	1.000	MATCH	4 refs unverified	342	0
+00404c60	00404dbe	Fog::_3rdparty::crashy::EnumModuleDebugInfo_PSAPI	3rdparty/crashy/src/win/Logging_ModuleInfo	sourcemap	109	109	0	1.000	MATCH	4 refs unverified	342	0
 00404dc0	00404e5f	Fog::_3rdparty::crashy::EnumModuleDebugInfo_TH32	3rdparty/crashy/src/win/Logging_ModuleDump	sourcemap	54	54	0	1.000	MATCH	4 refs unverified	159	0
 00404e60	00404f15	Fog::_3rdparty::crashy::EnumModuleDebugInfo_Undocumented	3rdparty/crashy/src/win/Module	sourcemap	67	67	0	0.985	MATCH	3 refs unverified	181	0
 00404f20	00404f40	Fog::_3rdparty::crashy::EnumerateModules	3rdparty/crashy/src/win/Logging_ModuleDump	sourcemap	14	14	0	1.000	MATCH		32	0
