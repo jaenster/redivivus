@@ -236,7 +236,7 @@ void __fastcall SendCharDelete(char * szCharName, uint16_t wRequestIdArg) {
     nMcpPacketSequence = wRequestIdArg;
     byPacketId.nPacketId = 10;
     byPacketId.wRequestId = wRequestIdArg;
-    Storm::Source::SSTR::SStrCopy(byPacketId.szData, szCharName, 0x400);
+    Storm::Source::SSTR::SStrCopy(byPacketId.szData, szCharName, sizeof(byPacketId.szData) - 1);
     uint32_t pStrLen = Storm::Source::SSTR::SStrLen(byPacketId.szData);
     Fog::Src::D2QSSocket::MCPSend(MCPD2QSSocket, (char*)&byPacketId, (short int)pStrLen + 4);
 }
@@ -422,7 +422,7 @@ BOOL __fastcall ReceiveJoinGame(MCPPacketSrv0x04 * pBytes, uint32_t nSize) {
         SetD2GSJoinResult(0x28);
       }
     } else {
-      Storm::Source::SSTR::SStrCopy(D2GSConnectIp, Fog::Src::Safesock::MakeIPV4AddressHumanFriendly(nGameIp), 0x12);
+      Storm::Source::SSTR::SStrCopy(D2GSConnectIp, Fog::Src::Safesock::MakeIPV4AddressHumanFriendly(nGameIp), sizeof(D2GSConnectIp));
     }
 
     return 1;
@@ -559,7 +559,7 @@ BOOL __fastcall ReceiveGameServerAddress(char * pBytes, uint32_t nSize) {
       return 1;
     }
 
-    Storm::Source::SSTR::SStrCopy(D2GSConnectIp, Fog::Src::Safesock::MakeIPV4AddressHumanFriendly(sAddr), 0x12);
+    Storm::Source::SSTR::SStrCopy(D2GSConnectIp, Fog::Src::Safesock::MakeIPV4AddressHumanFriendly(sAddr), sizeof(D2GSConnectIp));
     SetD2GSConnectReady(1);
     return 1;
 }
@@ -840,10 +840,10 @@ BOOL __fastcall ReceiveGameList(char * pBytes, uint32_t nSize) {
     char* pGameDescription = pCursor;
     pCursor += strlen(pCursor) + 1;
     Fog::File::CONTAINER_InitializeBuffer(wszServerName, 2, 0x240, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
-    D2Lang::Unicode::UNISYS::win2Unicode(wszServerName, pGameName, 0x240);
+    D2Lang::Unicode::UNISYS::win2Unicode(wszServerName, pGameName, _countof(wszServerName));
     SanitizeWideString(wszServerName);
     D2Lang::Unicode::UNISYS::WideToMultiByte(szServerName, wszServerName, 0x400);
-    Storm::Source::SSTR::SStrCopy(g_CharSelectBuffer.szGameName, szServerName, 0x10);
+    Storm::Source::SSTR::SStrCopy(g_CharSelectBuffer.szGameName, szServerName, sizeof(g_CharSelectBuffer.szGameName));
     Storm::Source::SSTR::SStrCopy(g_CharSelectBuffer.szGameDescription, pGameDescription, 0x10);
     g_CharSelectBuffer.nHasMoreData = (uint32_t)(pCursor - pBytes) < nSize;
     return 1;
