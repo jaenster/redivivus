@@ -136,7 +136,20 @@ function postfixEnd(s, i) {
   return k;
 }
 function sizeHasLiteral(expr) {
-  let e = expr;
+  // N * sizeof(T) and sizeof(T) * N spell what the size means: a count of elements
+  let e = expr.replace(new RegExp(`(?<![\\w.])${LIT}\\s*\\*\\s*(?=sizeof\\b)`, 'g'), (t) => ' '.repeat(t.length));
+  e = e.replace(/\bsizeof\s*\(/g, (t) => t);
+  {
+    const re = /\bsizeof\s*\(/g;
+    let m, out = e;
+    while ((m = re.exec(e))) {
+      const c = matchParen(e, m.index + m[0].length - 1);
+      if (c < 0) break;
+      const r = new RegExp(`^\\s*\\*\\s*${LIT}(?![\\w.])`).exec(e.slice(c + 1));
+      if (r) out = out.slice(0, c + 1) + ' '.repeat(r[0].length) + out.slice(c + 1 + r[0].length);
+    }
+    e = out;
+  }
   for (;;) {
     const m = /\bsizeof\s*\(/.exec(e);
     if (!m) break;
@@ -359,8 +372,14 @@ function arrayDims(name, depth, localDims) {
   if (localDims.has(name)) return localDims.get(key) || null;
   return GLOBAL_DIMS.get(key) || null;
 }
-// declarations T name[N][M]... with literal or #define'd lengths
+// declarations T name[N][M]... with literal or #define'd lengths; a name this file declares as a
+// pointer (T *name) gets an empty entry, so a same-named array elsewhere does not lend it a length
 function collectDims(s, into) {
+  {
+    const pre = /\b[A-Za-z_][\w:<>]*\s*\*+\s*(?:const\s+)?([A-Za-z_]\w*)\s*(?=[=;,)])/g;
+    let p;
+    while ((p = pre.exec(s))) if (!into.has(p[1])) into.set(p[1], new Set());
+  }
   const DIM = `\\[\\s*(?:(${LIT})|([A-Za-z_]\\w*))\\s*\\]`;
   const re = new RegExp(`([A-Za-z_]\\w*)\\s*((?:${DIM}\\s*)+)(?=[;=,)])`, 'g');
   let m;
