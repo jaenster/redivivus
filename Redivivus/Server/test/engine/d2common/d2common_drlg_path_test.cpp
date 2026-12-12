@@ -105,7 +105,7 @@ TEST_CASE("d2common: the four drlg directions point along the larger move") {
             uint32_t aPacked[3] = {9, 9, 9};
             DPath::GetDirectionTripletPacked(aPacked, Pack(50, 50), Pack(50 + dx, 50 + dy));
             CHECK(aTriplet[0] == nDir);
-            for (int i = 0; i < 3; ++i) {
+            for (int i = 0; i < (int)_countof(aPacked); ++i) {
                 CHECK(aPacked[i] == aTriplet[i]);
             }
             // The first choice is an even direction that gets closer; the alternates (0xff
@@ -116,7 +116,7 @@ TEST_CASE("d2common: the four drlg directions point along the larger move") {
             int sy = 0;
             Step4(nDir, &sx, &sy);
             CHECK(sx * dx + sy * dy > 0);
-            for (int i = 1; i < 3; ++i) {
+            for (int i = 1; i < (int)_countof(aTriplet); ++i) {
                 if (aTriplet[i] == 0xff) {
                     continue;
                 }
@@ -161,7 +161,7 @@ TEST_CASE("d2common: the eight drlg path directions point at the move and agree 
             int sy = 0;
             Step8(nDir, &sx, &sy);
             CHECK(sx * dx + sy * dy > 0);
-            for (int i = 0; i < 3; ++i) {
+            for (int i = 0; i < (int)_countof(aPacked); ++i) {
                 CHECK(aPacked[i] == aTriplet[i]);
                 CHECK(aTriplet[i] >= 0);
                 CHECK(aTriplet[i] < 8);

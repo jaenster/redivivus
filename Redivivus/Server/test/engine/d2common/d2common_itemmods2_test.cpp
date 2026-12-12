@@ -274,7 +274,7 @@ TEST_CASE("d2common: classic enhanced damage maximizes the base and writes both 
 TEST_CASE("d2common: classic all-resist handlers write the four elements") {
     ENGINE_TEST_REQUIRE_DATA();
     const int aVersions[2] = {kClassic, kExpansion};
-    for (int v = 0; v < 2; v++) {
+    for (int v = 0; v < (int)_countof(aVersions); v++) {
         CAPTURE(aVersions[v]);
         D2UnitStrc * cap = NewItem(kCap, 7112, aVersions[v]);
         Classic(IM::PropertyFuncAllResistances, cap, Prop(41, 0, 15, 15), (eD2UnitStat)-1);
@@ -367,7 +367,7 @@ TEST_CASE("d2common: classic skill bonuses are keyed by skill, element and class
     CHECK(Mod(axe, UNITSTAT_item_elemskill, 1) == 0);
 
     const eD2UnitStat aCodes[7] = {83, 84, 85, 86, 87, 179, 180};
-    for (int i = 0; i < 7; i++) {
+    for (int i = 0; i < (int)_countof(aCodes); i++) {
         CAPTURE(i);
         CHECK(Classic(IM::PropertyFuncClassSkillsBonus, axe, Prop(67, 0, 1, 1), aCodes[i]) == 1);
         CHECK(Mod(axe, UNITSTAT_item_addclassskills, i) == 1);
@@ -496,7 +496,7 @@ TEST_CASE("d2common: affix mods apply until the first empty one") {
     pAffix->mod[1].max = 10;
     pAffix->mod[2].code = -1;
     const int aVersions[2] = {kClassic, kExpansion};
-    for (int v = 0; v < 2; v++) {
+    for (int v = 0; v < (int)_countof(aVersions); v++) {
         CAPTURE(aVersions[v]);
         D2UnitStrc * axe = NewItem(kHandAxe, 7124, aVersions[v]);
         IM::ApplyRuneAndGemStats(0, nullptr, axe, pAffix, 0, 0);
@@ -520,7 +520,7 @@ TEST_CASE("d2common: a gem's mods depend on what it is socketed into") {
     D2GemsTxt * pGem = Tbl::GemsGetLine(0);
     REQUIRE(pGem != nullptr);
     const int aVersions[2] = {kClassic, kExpansion};
-    for (int v = 0; v < 2; v++) {
+    for (int v = 0; v < (int)_countof(aVersions); v++) {
         CAPTURE(aVersions[v]);
         D2UnitStrc * a = NewItem(kHandAxe, 7126, aVersions[v]);
         IM::ApplyRuneAndGemStats(2, nullptr, a, (D2MagicAffixTxt *)pGem, 0, 0);

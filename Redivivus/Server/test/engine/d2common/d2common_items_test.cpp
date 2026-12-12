@@ -221,7 +221,7 @@ TEST_CASE("d2common: item flags set, clear and read back through every flag gett
 TEST_CASE("d2common: item quality magic or better means qualities 4 through 9") {
     D2UnitStrc * pItem = NewItemOfClass(-1);
     const int aExpect[11] = {0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 0};
-    for (int q = 0; q <= 10; ++q) {
+    for (int q = 0; q < (int)_countof(aExpect); ++q) {
         CItems::SetItemQuality(pItem, (eD2ItemQuality)q);
         CAPTURE(q);
         CHECK(CItems::CheckItemDataItemQualityIsMagicOrBetter(pItem) == aExpect[q]);
@@ -237,7 +237,7 @@ TEST_CASE("d2common: item quality magic or better means qualities 4 through 9") 
 TEST_CASE("d2common: item data getters give their defaults for a non-item or a null unit") {
     D2UnitStrc * pMon = NewMonster();
     D2UnitStrc * aUnits[2] = {pMon, nullptr};
-    for (int i = 0; i < 2; ++i) {
+    for (int i = 0; i < (int)_countof(aUnits); ++i) {
         D2UnitStrc * p = aUnits[i];
         CAPTURE(i);
         CHECK(CItems::GetBodyLocation(p) == BODYLOC_NONE);
@@ -322,7 +322,7 @@ TEST_CASE("d2common: class life and mana bonuses scale the value by the class's 
     // 1x mana; Sorceress, Necromancer and Druid 1x life, 2x mana. A non-player doubles life only.
     const int aLife[7] = {15, 10, 10, 15, 20, 10, 15};
     const int aMana[7] = {15, 20, 20, 15, 10, 20, 15};
-    for (int nClass = 0; nClass < 7; ++nClass) {
+    for (int nClass = 0; nClass < (int)_countof(aLife); ++nClass) {
         D2cTestUnit * t = D2cMakeUnit(UNIT_PLAYER, nClass, 1);
         CAPTURE(nClass);
         CHECK(CItems::GetBonusLifeBasedOnClass(&t->u, 10) == aLife[nClass]);
@@ -844,7 +844,7 @@ TEST_CASE("d2common: socket counts are capped by item level, size and quality") 
     D2UnitStrc * pAxe = NewItem("gix");
     const int aLevel[5] = {1, 25, 26, 40, 41};
     const int aMax[5] = {4, 4, 5, 5, 6};
-    for (int i = 0; i < 5; ++i) {
+    for (int i = 0; i < (int)_countof(aLevel); ++i) {
         CItems::SetItemDataItemLevel(pAxe, aLevel[i]);
         CAPTURE(aLevel[i]);
         CHECK(CItems::GetMaxSockCount(pAxe) == aMax[i]);
@@ -934,7 +934,7 @@ TEST_CASE("d2common: imbue, naming and upgrade eligibility of an item") {
     D2UnitStrc * pAxe = NewItem("hax");
     CHECK(CItems::IsValidImbumeItem(pAxe) == 1);
     const eD2ItemQuality aNo[6] = {QUALITY_MAGIC, QUALITY_SET, QUALITY_RARE, QUALITY_UNIQUE, QUALITY_CRAFTED, QUALITY_TAMPERED};
-    for (int i = 0; i < 6; ++i) {
+    for (int i = 0; i < (int)_countof(aNo); ++i) {
         CItems::SetItemQuality(pAxe, aNo[i]);
         CAPTURE((int)aNo[i]);
         CHECK(CItems::IsValidImbumeItem(pAxe) == 0);
