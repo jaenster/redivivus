@@ -1084,7 +1084,7 @@ void __fastcall SendChatStart(D2ClientStrc * pClient, D2SCmdChatStartStrc * pPac
     sPacket.nUnitGUID = pPacket->nUnitGUID;
     sPacket.nMessageColor = pPacket->nMessageColor;
     sPacket.nColor = pPacket->nColor;
-    uint32_t nNameLen = Storm::Source::SSTR::SStrCopy(sPacket.szName, pPacket->szName, 0x10);
+    uint32_t nNameLen = Storm::Source::SSTR::SStrCopy(sPacket.szName, pPacket->szName, sizeof(sPacket.szName));
     char* const pPacketBytes = reinterpret_cast<char*>(&sPacket);
     char* const pMessage = pPacketBytes + offsetof(D2SCmdChatStartStrc, szName) + nNameLen + 1;
     const uint32_t nMsgLen = Storm::Source::SSTR::SStrCopy(pMessage, pPacket->szMessage, 0x100);

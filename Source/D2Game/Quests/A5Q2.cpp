@@ -974,7 +974,7 @@ void __fastcall PrisonerTimerCallback(D2QuestDataStrc * pQuestData, D2UnitStrc *
     int nUnitGUID = GetGUIDInline(pUnit);
     int nPrisonerGroupIdx = 0;
     D2QuestDataA5Q2Strc* pA5Q2Data = pQuestData->pQuestSpecificData.pA5Q2;
-    for (; nPrisonerGroupIdx < 3; ++nPrisonerGroupIdx) {
+    for (; nPrisonerGroupIdx < (int)_countof(pA5Q2Data->anBarricadePortalGUID); ++nPrisonerGroupIdx) {
       if (nUnitGUID == pA5Q2Data->anBarricadePortalGUID[nPrisonerGroupIdx]) {
         switch (GetAnimModeInline(pUnit)) {
           case eD2MonsterAnimMode_ns::Neutral:

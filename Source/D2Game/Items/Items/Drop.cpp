@@ -886,7 +886,7 @@ uint32_t __stdcall RollItemQuality(D2UnitStrc * pUnit, D2ItemGenContextStrc * pI
 
     eD2ItemQuality eQuality = QUALITY_LOW;
     if (D2Common::ITEMS::Items::GetItemDataItemVersion(pUnit) >= 1) {
-      for (uint32_t i = 0; i < 6; ++i) {
+      for (uint32_t i = 0; i < _countof(gaItemQualityTierTable); ++i) {
         switch (gaItemQualityTierTable[i]) {
           case QUALITY_UNIQUE:
             nChance = pQualityRatioRow->Unique - nItemLevel / pQualityRatioRow->UniqueDivisor;
@@ -919,7 +919,7 @@ uint32_t __stdcall RollItemQuality(D2UnitStrc * pUnit, D2ItemGenContextStrc * pI
         }
       }
     } else {
-      for (uint32_t i = 0; i < 6; ++i) {
+      for (uint32_t i = 0; i < _countof(gaItemQualityTierTable); ++i) {
         switch (gaItemQualityTierTable[i]) {
           case QUALITY_UNIQUE:
             nChance = pQualityRatioRow->Unique - nItemLevel;
@@ -3152,7 +3152,7 @@ void __fastcall RollItemToDrop(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitSt
               }
               aTCStack[nTCStackDepth].nPicks = nPicks;
 
-              for (int i = 0; i < 6; ++i) {
+              for (int i = 0; i < (int)_countof(aTCStack[nTCStackDepth].aQualityRatios); ++i) {
                 if (aTCStack[nParentDepth].aQualityRatios[i] == 0) {
                   aTCStack[nTCStackDepth].aQualityRatios[i] = ((const uint16_t*)&pNestedTC->nMagic)[i];
                 } else if (((const uint16_t*)&pNestedTC->nMagic)[i] > aTCStack[nParentDepth].aQualityRatios[i]) {
@@ -3178,7 +3178,7 @@ void __fastcall RollItemToDrop(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitSt
                 continue;
               }
 
-              for (int i = 0; i < 6; ++i) {
+              for (int i = 0; i < (int)_countof(pTC->pEntries[nIndex].aQualityMods); ++i) {
                 if (pTC->pEntries[nIndex].aQualityMods[i] > aTCStack[nTCStackDepth].aQualityRatios[i]) {
                   aTCStack[nTCStackDepth].aQualityRatios[i] = pTC->pEntries[nIndex].aQualityMods[i];
                 }

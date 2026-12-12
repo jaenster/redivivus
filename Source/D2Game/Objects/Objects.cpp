@@ -2050,7 +2050,7 @@ void __fastcall PopulateRoomObjects(::SGAMEDATA * pGame, D2RoomStrc * pRoom) {
     }
 
     D2SeedStrc* pRoomSeed = pRoom ? &pRoom->sSeed : nullptr;
-    for (int i = 0; i < 8; ++i) {
+    for (int i = 0; i < (int)_countof(pLevelsTxt->ObjGrp); ++i) {
       const int nObjGrpId = (uint8_t)pLevelsTxt->ObjGrp[i];
       int nProbability = D2_SeedRoll(pRoomSeed) % 100;
 
@@ -2068,7 +2068,7 @@ void __fastcall PopulateRoomObjects(::SGAMEDATA * pGame, D2RoomStrc * pRoom) {
 
         const int nRoll = D2_SeedRoll(pRoomSeed) % 100;
         int nProbAccum = 0;
-        for (int j = 0; j < 8; ++j) {
+        for (int j = 0; j < (int)_countof(pObjGroupTxt->dwId); ++j) {
           const uint32_t nObjClassId = pObjGroupTxt->dwId[j];
           if (!nObjClassId) {
             break;
@@ -2143,7 +2143,7 @@ void __fastcall PopulateFromObjGroup(::SGAMEDATA * pGame, D2RoomStrc * pRoom, in
 
     const int nProbability = (int)(D2_SeedRoll(pCtrlSeed) % 100);
     int nProbAccum = 0;
-    for (int i = 0; i < 8; ++i) {
+    for (int i = 0; i < (int)_countof(pObjGroupTxt->dwId); ++i) {
       const int nObjClassId = pObjGroupTxt->dwId[i];
       if (!nObjClassId) {
         return;

@@ -888,7 +888,7 @@ void __fastcall ProcessClientMessageSystem(uint8_t * pBytes, int32_t iSize) {
               *(uint32_t*)((char*)&sPacketFF01.sHead + 29) = sSystemInfo.adwHeader[7];
               *(uint32_t*)((char*)&sPacketFF01.sHead + 33) = sSystemInfo.adwHeader[8];
               *(uint32_t*)((char*)&sPacketFF01.sHead + 37) = sSystemInfo.adwHeader[9];
-              Storm::Source::SSTR::SStrCopy(sPacketFF01.sHead.szCompilationData, sSystemInfo.szCompilationData, 0x80);
+              Storm::Source::SSTR::SStrCopy(sPacketFF01.sHead.szCompilationData, sSystemInfo.szCompilationData, sizeof(sPacketFF01.sHead.szCompilationData));
               *(uint32_t*)((char*)&sPacketFF01.sHead + 169) = sSystemInfo.dw0xA8;
               *(uint32_t*)((char*)&sPacketFF01 + 267) = sSystemInfo.dw0xAC;
               *(uint32_t*)((char*)&sPacketFF01 + 271) = sSystemInfo.dw0xB0;
@@ -2151,15 +2151,15 @@ BOOL __stdcall QServerExportGameStats(uint16_t nServerId, D2QServerGameStatsStrc
       }
     }
 
-    Storm::Source::SSTR::SStrCopy(pStats->szGameName, pGame->szGameName, 0x10);
+    Storm::Source::SSTR::SStrCopy(pStats->szGameName, pGame->szGameName, sizeof(pStats->szGameName));
     pStats->nUptimeMinutes = (GetTickCount() - pGame->dwStatsTick) / 1000 / 60;
     pStats->nGameFrameDiv100 = pGame->dwGameFrame / 100;
     pStats->dwCycleLastSecond = pGame->dwCycleLastSecond;
     pStats->nTemplateLevel = pGame->nTemplateLevel;
     pStats->nReserved = pGame->nReserved;
     pStats->nLadder = pGame->nLadder;
-    Storm::Source::SSTR::SStrCopy(pStats->szPassword, pGame->szGamePassword, 0x10);
-    Storm::Source::SSTR::SStrCopy(pStats->szDescription, pGame->szGameDescription, 0x20);
+    Storm::Source::SSTR::SStrCopy(pStats->szPassword, pGame->szGamePassword, sizeof(pStats->szPassword));
+    Storm::Source::SSTR::SStrCopy(pStats->szDescription, pGame->szGameDescription, sizeof(pStats->szDescription));
     eD2ArenaFlags eArenaFlags = Arena::GetFlags(pGame);
     pStats->eArenaFlags = eArenaFlags;
     pStats->pMemoryPool = pGame->pMemoryPool;
@@ -2430,7 +2430,7 @@ void __stdcall QServerBroadcastPlayerMessage(int32_t nMsgType, uint32_t dwEventP
             {
               int nLen = (int)strlen(pszMessage);
               if ((uint32_t)nLen > 0xff) {
-                strncpy(szMessage, pszMessage, 0xff);
+                strncpy(szMessage, pszMessage, sizeof(szMessage) - 1);
                 szMessage[0xff] = '\0';
                 PLAYER::PlayerMsg::ChatBroadcastMessageToAllClients(pGame, (uint32_t*)szMessage, 1);
               } else {
@@ -2508,7 +2508,7 @@ void __fastcall CreatePlayerMessageThread(int32_t nGameToken, int32_t nClientId,
 
     lpParameter->nGameToken = nGameToken;
     lpParameter->nClientId = nClientId;
-    strncpy(lpParameter->szMessage, szMessageBuffer, 0xff);
+    strncpy(lpParameter->szMessage, szMessageBuffer, sizeof(lpParameter->szMessage) - 1);
     /* LPDWORD lpThreadId for CreateThread */ /* DWORD dwCreationFlags for CreateThread */ /* LPVOID lpParameter for CreateThread */ /* LPTHREAD_START_ROUTINE lpStartAddress for CreateThread */ /* SIZE_T dwStackSize for CreateThread */ /* LPSECURITY_ATTRIBUTES lpThreadAttributes for CreateThread */ lpParameter->szMessage[0xff] = '\0';
     CreateThread((LPSECURITY_ATTRIBUTES)0x0, 0, (LPTHREAD_START_ROUTINE)QServerPlayerMessageThread, lpParameter, 0, &dwThreadId);
 }
@@ -2572,7 +2572,7 @@ BOOL __fastcall CheckIfGameNameExistsSafely(char * szGameName) {
       if (nToken && nToken != 0xffffffff) {
         pFoundGame = QServerFindAndLockGame(nToken);
         if (pFoundGame) {
-          nCmpResult = Storm::Source::SSTR::SStrCmpI(szGameName, pFoundGame->szGameName, 0x10);
+          nCmpResult = Storm::Source::SSTR::SStrCmpI(szGameName, pFoundGame->szGameName, sizeof(pFoundGame->szGameName));
           if (!nCmpResult) {
             UnlockInline(pFoundGame);
             return 0;
@@ -2730,7 +2730,7 @@ int32_t __stdcall SrvProcessAllGames(int32_t bLimitFrameSkip) {
     }
 
     LastUpdateTick = nNow - nLate;
-    for (int i = 0; i < 1024; ++i) {
+    for (int i = 0; i < (int)_countof(gaQServerGameTokens); ++i) {
       uint32_t nToken = gaQServerGameTokens[i];
       if (nToken && nToken != 0xffffffff) {
         ::SGAMEDATA* pGame = QServerFindAndLockGame(nToken);
@@ -3137,8 +3137,8 @@ uint32_t __stdcall CreateBattleNetGame(char * szGameName, char * szGamePassword,
     pGame->nServerToken = (uint16_t)nQServerToken;
     pGame->bGameIsSetup = 1;
     SetGameName(pGame, szGameName, 0);
-    Storm::Source::SSTR::SStrCopy(pGame->szGamePassword, szGamePassword, 0x10);
-    Storm::Source::SSTR::SStrCopy(pGame->szGameDescription, szGameDescription, 0x20);
+    Storm::Source::SSTR::SStrCopy(pGame->szGamePassword, szGamePassword, sizeof(pGame->szGamePassword));
+    Storm::Source::SSTR::SStrCopy(pGame->szGameDescription, szGameDescription, sizeof(pGame->szGameDescription));
     pGame->nTemplateLevel = bTemplate;
     pGame->nReserved = bReserved;
     pGame->nLadder = bLadder;

@@ -672,7 +672,7 @@ static void __stdcall sDeactivateMonster(::SGAMEDATA * pGame, D2UnitStrc * pUnit
     pInactiveRec->eLevelId = D2Game::Monster::GetMonsterArea(pUnit);
     uint8_t* pbyUModList = Monsters::GetMonUModList(pUnit);
     if (pbyUModList) {
-      for (int i = 0; i < 9; ++i) {
+      for (int i = 0; i < (int)_countof(pInactiveRec->nMonUMods); ++i) {
         pInactiveRec->nMonUMods[i] = pbyUModList[i];
       }
     }

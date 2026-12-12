@@ -1162,7 +1162,7 @@ BOOL __fastcall GetPlayerNameByClientId(int32_t nClientId, char * szPlayerName) 
     while (pClient && _bNotFound) {
       if (pClient->nClientNo == nClientId) {
         if (szPlayerName) {
-          Storm::Source::SSTR::SStrCopy(szPlayerName, pClient->szCharName, 0x10);
+          Storm::Source::SSTR::SStrCopy(szPlayerName, pClient->szCharName, sizeof(pClient->szCharName));
         }
 
         _bNotFound = 0;
@@ -1182,7 +1182,7 @@ int32_t __fastcall GetClientId(char * szCharName) {
     D2ClientStrc* pClient = QServerClientBucketByName[nBucket];
     while (pClient && !nFoundClientId) {
       int32_t nCmpResult;
-      nCmpResult = Storm::Source::SSTR::SStrCmpI(pClient->szCharName, szCharName, 0x10);
+      nCmpResult = Storm::Source::SSTR::SStrCmpI(pClient->szCharName, szCharName, sizeof(pClient->szCharName));
       if (!nCmpResult) {
         nFoundClientId = pClient->nClientNo;
       }
@@ -1200,7 +1200,7 @@ BOOL __fastcall IsCharacterNameFree(char * szCharName, char * szCharNameOut) {
     int nBucket = (uint16_t)Fog::SMem::HashForName(szCharName) & 0xff;
     EnterCriticalSection(&gQServerClientByNameCs);
     for (D2ClientStrc* pClient = QServerClientBucketByName[nBucket]; pClient; pClient = pClient->pNextInListByName) {
-      if (!Storm::Source::SSTR::SStrCmpI(pClient->szCharName, szCharName, 0x10)) {
+      if (!Storm::Source::SSTR::SStrCmpI(pClient->szCharName, szCharName, sizeof(pClient->szCharName))) {
         if (szCharNameOut) {
           Storm::Source::SSTR::SStrCopy(szCharNameOut, pClient->szCharName, 0x10);
         }
@@ -1555,7 +1555,7 @@ void __fastcall RecordSyncWarpTimestamp(::SGAMEDATA * pGame, D2UnitStrc * pUnit)
       exit(-1);
     }
 
-    for (int i = 0; i < 5; i++) {
+    for (int i = 0; i < (int)_countof(pClient->dwLastWarpFrame); i++) {
       if (!pClient->dwLastWarpFrame[i] || (uint32_t)(pGame->dwGameFrame - pClient->dwLastWarpFrame[i]) > 0x8ca) {
         pClient->dwLastWarpFrame[i] = pGame->dwGameFrame;
         return;
@@ -1577,7 +1577,7 @@ BOOL __fastcall CheckSyncWarpRateExceeded(::SGAMEDATA * pGame, D2UnitStrc * pUni
       exit(-1);
     }
 
-    for (int i = 0; i < 5; i++) {
+    for (int i = 0; i < (int)_countof(pClient->dwLastWarpFrame); i++) {
       if (!pClient->dwLastWarpFrame[i] || (uint32_t)(pGame->dwGameFrame - pClient->dwLastWarpFrame[i]) > 0x8ca) {
         return 0;
       }
@@ -1889,17 +1889,17 @@ void __fastcall FillCharacterPreviewInfo(D2ClientStrc * pClient, uint8_t * pPrev
 
       memset(aComponents, 0xff, sizeof(aComponents));
       D2Common::INVENTORY::Inventory::SaveCharAppearance(pUnit, aComponents, aGfx);
-      Storm::Source::SMem::SMemCopy(pRecord->aComponents, aComponents, 0xb);
+      Storm::Source::SMem::SMemCopy(pRecord->aComponents, aComponents, sizeof(pRecord->aComponents));
       pRecord->nClass = (uint8_t)nClassId < 7 ? (uint8_t)nClassId + 1 : 1;
 
       memset(aColors, 0xff, sizeof(aColors));
       D2Common::INVENTORY::Inventory::SaveCharAppearance(pUnit, aGfx, aColors);
-      for (int i = 0; i < 16; ++i) {
+      for (int i = 0; i < (int)_countof(aColors); ++i) {
         if (!aColors[i]) {
           aColors[i] = -1;
         }
       }
-      Storm::Source::SMem::SMemCopy(pRecord->aComponentColors, aColors, 0xb);
+      Storm::Source::SMem::SMemCopy(pRecord->aComponentColors, aColors, sizeof(pRecord->aComponentColors));
 
       const uint8_t nLevelIndex = nLevel - 1;
       pRecord->nLevel = nLevelIndex <= 0x62 ? nLevel : 1;
@@ -2013,7 +2013,7 @@ void __fastcall CleanUpClient(::SGAMEDATA * pGame, uint32_t nClientId, int32_t b
       const int nNameBucket = Fog::SMem::HashForName(szCharName) & 0xff;
       EnterCriticalSection(&gQServerClientByNameCs);
       if (QServerClientBucketByName[nNameBucket]) {
-        if (!Storm::Source::SSTR::SStrCmpI(QServerClientBucketByName[nNameBucket]->szCharName, szCharName, 0x10)) {
+        if (!Storm::Source::SSTR::SStrCmpI(QServerClientBucketByName[nNameBucket]->szCharName, szCharName, sizeof(QServerClientBucketByName[nNameBucket]->szCharName))) {
           QServerClientBucketByName[nNameBucket] = QServerClientBucketByName[nNameBucket]->pNextInListByName;
         } else {
           D2ClientStrc* pNamed = QServerClientBucketByName[nNameBucket];
@@ -2021,7 +2021,7 @@ void __fastcall CleanUpClient(::SGAMEDATA * pGame, uint32_t nClientId, int32_t b
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x526);
             exit(-1);
           }
-          while (Storm::Source::SSTR::SStrCmpI(pNamed->pNextInListByName->szCharName, szCharName, 0x10)) {
+          while (Storm::Source::SSTR::SStrCmpI(pNamed->pNextInListByName->szCharName, szCharName, sizeof(pNamed->pNextInListByName->szCharName))) {
             pNamed = pNamed->pNextInListByName;
             if (!pNamed->pNextInListByName) {
               break;
