@@ -121,7 +121,10 @@ TEST_CASE("storm: SErrGetErrorStr asks the system for plain codes and refuses ba
     char szText[256];
     // ERROR_FILE_NOT_FOUND has no facility: the system message table answers.
     CHECK(E::SErrGetErrorStr(2, szText, sizeof(szText)) == 1);
-    CHECK(strncmp(szText, "The system cannot find the file specified.", 42) == 0);
+    // The text is the system's own (Windows and Wine word it differently), so ask the system.
+    char szExpected[256];
+    REQUIRE(FormatMessageA(0x1000, nullptr, 2, 0x400, szExpected, sizeof(szExpected), nullptr) != 0);
+    CHECK(strcmp(szText, szExpected) == 0);
     // Storm's own facility (0x510) is looked up in Storm's module, which has no message table.
     strcpy(szText, "junk");
     CHECK(E::SErrGetErrorStr(0x8510007f, szText, sizeof(szText)) == 0);
