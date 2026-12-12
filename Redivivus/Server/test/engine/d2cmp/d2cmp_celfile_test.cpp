@@ -197,10 +197,10 @@ TEST_CASE("d2cmp: a cel file built from pixels draws back the same pixels") {
     FreeBuiltCelFile(pDC6);
 }
 
-// GetDC6DirectionCount (006019b0) reads the cel file as int[] and returns [4], the
-// 1.14d offset of nDirections. On 64-bit targets DC6's +0x0c slot is a union with a pointer, which
-// moves nDirections to +0x14, so [4] reads the pointer's high half: a 64-bit divergence.
-TEST_CASE("d2cmp: GetDC6DirectionCount returns the cel file's direction count" * doctest::may_fail()) {
+// GetDC6DirectionCount (006019b0) returns nDirections (+0x10 in 1.14d). On 64-bit targets DC6's +0x0c
+// slot is a union with a pointer, which moves nDirections to +0x14: reading it at a fixed offset
+// gets the pointer's high half.
+TEST_CASE("d2cmp: GetDC6DirectionCount returns the cel file's direction count") {
     uint32_t nKey = D2CMP::CelCmpAllocCelListKey(0, 4, nullptr, 0);
     std::vector<uint8_t> aFrame = MakeFrame(5, 5, 0);
     for (int32_t i = 0; i < 4; i++) {
@@ -210,7 +210,7 @@ TEST_CASE("d2cmp: GetDC6DirectionCount returns the cel file's direction count" *
     REQUIRE(CelCmp::CreateCelFileFromCache(nKey, &pDC6) == 0);
     CelCmp::FreeCachedCelFrame(nKey);
     CHECK(pDC6->nDirections == 4);
-    CHECK(CelCmp::GetDC6DirectionCount((int *)pDC6) == 4);
+    CHECK(CelCmp::GetDC6DirectionCount(pDC6) == 4);
     FreeBuiltCelFile(pDC6);
 }
 

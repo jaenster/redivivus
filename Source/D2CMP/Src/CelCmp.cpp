@@ -2346,13 +2346,13 @@ intptr_t __stdcall GetDC6BlockDataPointer(intptr_t pFrameBlock) {
     return pFrameBlock + sizeof(DC6Block);
 }
 
-int32_t __stdcall GetDC6DirectionCount(int * pDC6File) {
-    if (*pDC6File != 6) {
+int32_t __stdcall GetDC6DirectionCount(DC6 * pDC6) {
+    if (pDC6->nVersion != 6) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5c2);
       exit(-1);
     }
 
-    return pDC6File[4];
+    return pDC6->nDirections;
 }
 
 int32_t __stdcall ImageGetFramesCount(DC6 * pDC6) {
