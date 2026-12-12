@@ -236,7 +236,7 @@ static void __stdcall sInsertBlockIntoSortedArray(D2PoolBlockStrc * pBlock, D2Po
       }
     }
 
-    nManager->dwMemory = nManager->dwMemory + pBlock->pPool->nSize + 0x18 + ((pBlock->pPool->nBlocks + 0x1f) >> 5) * 4;
+    nManager->dwMemory = nManager->dwMemory + pBlock->pPool->nSize + sizeof(D2PoolBlockStrc) + ((pBlock->pPool->nBlocks + 0x1f) >> 5) * 4;
     nHi = nManager->nBlocks;
     pSortedArray = nManager->pBlocks;
     BYTE* pCommit = pBlock->pCommit;

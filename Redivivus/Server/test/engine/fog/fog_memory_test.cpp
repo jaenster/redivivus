@@ -70,10 +70,10 @@ int ExpectedSlot(int k, int nSlots) {
     return 1 + nLeft;
 }
 
-// The usage-bitmap bytes and the 0x18-byte header InitPoolSystem's block counts with
+// The usage-bitmap bytes and the region header (0x18 bytes on i686) InitPoolSystem's block counts with
 // (sInsertBlockIntoSortedArray): dwMemory grows by this for each pool region.
 uint32_t BlockCost(const D2PoolStrc & tPool) {
-    return tPool.nSize + 0x18 + ((tPool.nBlocks + 0x1f) >> 5) * 4;
+    return tPool.nSize + (uint32_t)sizeof(D2PoolBlockStrc) + ((tPool.nBlocks + 0x1f) >> 5) * 4;
 }
 
 }  // namespace
@@ -112,7 +112,7 @@ TEST_CASE("fog: pool allocations take aligned slots of their size class in scan 
     CHECK(pManager->nBlocks == 1u);
     // One 16-byte region: 64 KB, its header and a 4096-bit usage map.
     CHECK(Memory::GetMemory(pManager) == BlockCost(pManager->pPools[0]));
-    CHECK(Memory::GetMemory(pManager) == 0x10000u + 0x18u + 512u);
+    CHECK(Memory::GetMemory(pManager) == 0x10000u + (uint32_t)sizeof(D2PoolBlockStrc) + 512u);
 
     // 17 bytes is the 32-byte class: a second region.
     uint8_t * pC = (uint8_t *)Memory::Alloc(pManager, 17, gszFile, __LINE__);
@@ -254,11 +254,10 @@ TEST_CASE("fog: a full region chains a new one and a freed slot in a full region
     Memory::FreeMemoryPool(pManager);
 }
 
-// sRemoveBlockFromSortedArray subtracts sizeof(D2PoolBlockStrc) where sInsertBlockIntoSortedArray
-// added the literal 0x18. They agree on i686 (0x18); on a 64-bit target the packed header is 0x2c,
-// so every region given back takes 20 more bytes off dwMemory than it added, and GetMemory wraps
-// below zero.
-TEST_CASE("fog: giving back every region returns the memory count to zero" * doctest::may_fail()) {
+// sInsertBlockIntoSortedArray adds and sRemoveBlockFromSortedArray subtracts a region's header
+// (sizeof(D2PoolBlockStrc): 0x18 on i686, 0x2c packed on 64-bit) and usage table, so giving back
+// every region returns dwMemory to zero on every target.
+TEST_CASE("fog: giving back every region returns the memory count to zero") {
     D2PoolManagerStrc * pManager = FogNewPoolSystem("fog test pool", 0x1000);
     REQUIRE(pManager != nullptr);
     void * p = Memory::Alloc(pManager, 64, gszFile, __LINE__);
