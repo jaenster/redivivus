@@ -4913,7 +4913,7 @@ BOOL __stdcall GetPatchDownloadFlag() {
 // Reads "Aux Battle.net" registry key from "Diablo II" hive. If key exists, returns 1. Otherwise, formats default IP "216.148.246.34" into buffer with embedded color codes, writes it to registry via REGISTRY_SaveStringKey, and returns 0. Ensures Battle.net IP is always present in registry.
 BOOL __stdcall ReadBattleNetRegistry() {
     char szBuffer[100];
-    int32_t nReadResult = Storm::Source::SReg::SRegLoadString("Diablo II", "Aux Battle.net", 0, szBuffer, 100);
+    int32_t nReadResult = Storm::Source::SReg::SRegLoadString("Diablo II", "Aux Battle.net", 0, szBuffer, sizeof(szBuffer));
     if (nReadResult) {
       return 1;
     }
@@ -4929,7 +4929,7 @@ uint32_t __stdcall CheckBattleNetIPFlag() {
     long int nOctet1;
     long int nOctet2;
     long int nOctet3;
-    int32_t nReadResult = Storm::Source::SReg::SRegLoadString("Diablo II", "Aux Battle.net", 0, szIPBuffer, 100);
+    int32_t nReadResult = Storm::Source::SReg::SRegLoadString("Diablo II", "Aux Battle.net", 0, szIPBuffer, sizeof(szIPBuffer));
     if (!nReadResult) {
       return 0;
     }
@@ -4981,7 +4981,7 @@ void __stdcall UIMenuMainScreenBeforeMenu() {
       Storm::Source::SSTR::SStrCopy(szFound + Storm::Source::SSTR::SStrLen("2000 - 2016"), szTempBuffer, 0x7fffffff);
     }
 
-    D2Lang::toUnicode(wszWideBuffer, szUTF8Buffer, 0x200);
+    D2Lang::toUnicode(wszWideBuffer, szUTF8Buffer, _countof(wszWideBuffer));
     D2Win::Src::D2WinTextBox::SetText(pTextControl, wszWideBuffer, 4, false, 0);
     D2Win::Src::D2WinTextBox::SetText(pTextControl, D2Lang::StrTable::strtable::GetLocaleString(0x13f1), 4, false, 0);
     D2Win::Src::D2WinMain::SetCursorVisible(0);
@@ -6006,7 +6006,7 @@ BOOL __stdcall ShowCinematicsMenu(D2ControlMsg * pControlMsg) {
     D2Sound::Src::D2SoundFast::StopMusic();
     D2Sound::Src::D2SoundSmp::SetGlobalVolume(0xff);
     Launcher::UIMenuMainMenuWithoutMenuButWithDiabloLogo();
-    if (Storm::Source::SReg::SRegLoadString("Diablo II", "Aux Battle.net", 0, szRegVersion, 100)) {
+    if (Storm::Source::SReg::SRegLoadString("Diablo II", "Aux Battle.net", 0, szRegVersion, sizeof(szRegVersion))) {
       long int nVerMajor;
       long int nVerMinor;
       long int nVerBuild;
@@ -6236,13 +6236,13 @@ void __stdcall UIMenuShowRealmNameOnButton() {
     char szGateway[256];
     // codegen-chosen: the gateway index read into a local ahead of the copy
     const int nGatewayIdx = pGateway->nCurGatewayIdx;
-    Storm::Source::SSTR::SStrCopy(szGateway, Bnclient::BNGatewayAccess::Name(pGateway, nGatewayIdx), 0x100);
+    Storm::Source::SSTR::SStrCopy(szGateway, Bnclient::BNGatewayAccess::Name(pGateway, nGatewayIdx), sizeof(szGateway));
 
     uint16_t awGatewayW[256];
     for (int i = 0; i < (int)_countof(awGatewayW); i++) {
       awGatewayW[i] = L'\0';
     }
-    D2Lang::toUnicode(awGatewayW, szGateway, 0x100);
+    D2Lang::toUnicode(awGatewayW, szGateway, _countof(awGatewayW));
 
     uint16_t awFormat[256];
     for (int i = 0; i < (int)_countof(awFormat); i++) {
@@ -6332,7 +6332,7 @@ BOOL __stdcall UIMenuTCPIPAddressInput(D2ControlMsg * pControlMsg) {
     D2Win::Src::D2WinImage::SetTextW(pTextBox, wszText);
     gpMainMenuFormPtrs = (::D2WinEditBox*)FormsCreateAnyFormFromList(0x10d);
     if (gszLastTcpIpAddress[0] == '\0') {
-      Storm::Source::SReg::SRegLoadString("Diablo II", "LastTcpIp", 0, gszLastTcpIpAddress, 0x100);
+      Storm::Source::SReg::SRegLoadString("Diablo II", "LastTcpIp", 0, gszLastTcpIpAddress, sizeof(gszLastTcpIpAddress));
     }
 
     D2Win::Src::D2WinEditBox::SetTextFromAnsi(gpMainMenuFormPtrs, gszLastTcpIpAddress);
@@ -6920,7 +6920,7 @@ static int __stdcall sSetMultilineText(uint16_t * wszText, ::D2WinTextBox * pTex
       wszBuffer[nClearCount] = L'\0';
     }
 
-    D2Lang::Unicode::UNISYS::strncpy(wszBuffer, wszText, 0x400);
+    D2Lang::Unicode::UNISYS::strncpy(wszBuffer, wszText, _countof(wszBuffer));
     uint16_t* pwszCursor = wszBuffer;
     uint16_t* pwszLineStart = pwszCursor;
     while (*pwszCursor) {
@@ -7091,7 +7091,7 @@ void __stdcall PlayExpansionIntro() {
     }
 
     D2gfx::D2GFX::PlayCutScene(szVideoPath, nCutSceneFlags, nullptr);
-    nCutSceneFlags = Storm::Source::SReg::SRegLoadString("Diablo II", "Aux Battle.net", 0, szRegValue, 100);
+    nCutSceneFlags = Storm::Source::SReg::SRegLoadString("Diablo II", "Aux Battle.net", 0, szRegValue, sizeof(szRegValue));
     if (nCutSceneFlags) {
       long int nVerA;
       sscanf(szRegValue, "%ld.%ld.%ld.%ld", &nVerA, &nVerB, &nVerC, &nVerD);
@@ -7153,7 +7153,7 @@ void __stdcall UIMenuMainMenu() {
     FormsCreateAnyFormFromListExEx(0xe);
     FormsCreateAnyFormFromListExEx(0xf);
     ::D2WinTextBox* pCtlVersionText = (::D2WinTextBox*)FormsCreateAnyFormFromListExEx(0x115);
-    uint32_t nVersionLen = Storm::Source::SSTR::SStrPrintf(szVersionText, 0x40, "v %d.%d%c", 1, 0xe, 'd');
+    uint32_t nVersionLen = Storm::Source::SSTR::SStrPrintf(szVersionText, sizeof(szVersionText), "v %d.%d%c", 1, 0xe, 'd');
     if (D2IniData_launcher->bBUILD) {
       Storm::Source::SSTR::SStrPrintf(szVersionText + nVersionLen, 0x40 - nVersionLen, " %d", 0x47);
     }
@@ -7784,7 +7784,7 @@ BOOL __stdcall UIMenuConnectToServerCallback(D2ControlStrc * pUnusedArg) {
       return 1;
     }
 
-    strncpy(gszLastTcpIpAddress, acStack_414, 0xff);
+    strncpy(gszLastTcpIpAddress, acStack_414, sizeof(gszLastTcpIpAddress) - 1);
     gszLastTcpIpAddress[0xff] = '\0';
     Storm::Source::SReg::SRegSaveString("Diablo II", "LastTcpIp", 0, gszLastTcpIpAddress);
     int nParsed = sscanf(acStack_414, "%d.%d.%d.%d", &nOctet1, &nOctet2, &nOctet3, &nOctet4);
@@ -7962,7 +7962,7 @@ int __fastcall SelectedCharBnetSingleTcpIp(D2CharSelStrc * charName, eD2PlayerSt
         uint16_t wszCharName[256];
         Fog::File::CONTAINER_InitializeBuffer(wszPopupMsg, 2, 0x100, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
         Fog::File::CONTAINER_InitializeBuffer(wszCharName, 2, 0x100, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
-        D2Lang::Unicode::UNISYS::win2Unicode(wszCharName, D2IniData_launcher->szNAME, 0x100);
+        D2Lang::Unicode::UNISYS::win2Unicode(wszCharName, D2IniData_launcher->szNAME, _countof(wszCharName));
         D2MCPClient::McpConnect::FreeMCP();
         D2Lang::Unicode::UNISYS::sprintf(0x100, wszPopupMsg, D2Lang::StrTable::strtable::GetLocaleString(0x2b89), wszCharName);
         FormsFreeList();
@@ -8311,7 +8311,7 @@ void __stdcall UIMenuMainMenuAgain() {
     D2Win::Src::D2WinEditBox::SetMaxLength(gpBnetPasswordEditBox, 0xd);
     D2Win::Src::D2WinEditBox::SetChangeCallback(gpBnetPasswordEditBox, EditboxCallbackMainMenuValidatePasswordChangeForm);
     D2Win::Src::D2WinEditBox::SetFilterCallback(gpBnetPasswordEditBox, EditBoxFilterLoginPassword);
-    if (Storm::Source::SReg::SRegLoadString("Diablo II", "Last BNet", 0, szLastBnetAccount, 0x400)) {
+    if (Storm::Source::SReg::SRegLoadString("Diablo II", "Last BNet", 0, szLastBnetAccount, sizeof(szLastBnetAccount))) {
       D2Win::Src::D2WinEditBox::SetTextFromAnsi(gpBnetAccountEditBox, szLastBnetAccount);
       D2Win::Src::D2WinMain::SetFocusedControl(&gpBnetPasswordEditBox->sControl);
     } else {
@@ -8660,7 +8660,7 @@ void __stdcall MCPHandleCharCreation() {
               wszMessage = D2Lang::StrTable::strtable::GetLocaleString(0x145f);
               D2Lang::Unicode::UNISYS::strcpy(wszErrorSuffix, wszMessage);
               sprintf(szCharName, "%s", D2IniData_launcher->szNAME);
-              D2Lang::toUnicode(wszCharNameW, szCharName, 100);
+              D2Lang::toUnicode(wszCharNameW, szCharName, _countof(wszCharNameW));
               D2Lang::Unicode::UNISYS::toUnicode(wszErrorMsg, wszCharNameW);
               D2Lang::Unicode::UNISYS::toUnicode(wszErrorMsg, wszErrorSuffix);
               ShowPopupDialog(wszErrorMsg, UIMenuCreateHeroSinglePlayer, 1);
@@ -8670,7 +8670,7 @@ void __stdcall MCPHandleCharCreation() {
             D2MCPClient::McpConnect::FreeMCP();
             Fog::File::CONTAINER_InitializeBuffer(wszPopupText, 2, 0x100, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
             Fog::File::CONTAINER_InitializeBuffer(wszCharNameForMsg, 2, 0x100, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
-            D2Lang::Unicode::UNISYS::win2Unicode(wszCharNameForMsg, D2IniData_launcher->szNAME, 0x100);
+            D2Lang::Unicode::UNISYS::win2Unicode(wszCharNameForMsg, D2IniData_launcher->szNAME, _countof(wszCharNameForMsg));
             D2Lang::Unicode::UNISYS::sprintf(0x100, wszPopupText, D2Lang::StrTable::strtable::GetLocaleString(0x2b33), wszCharNameForMsg);
             ShowPopupDialog(wszPopupText, UIMenuCreateHeroSinglePlayer, 1);
             return;
