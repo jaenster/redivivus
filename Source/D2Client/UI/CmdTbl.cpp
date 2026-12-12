@@ -1018,23 +1018,23 @@ static HANDLE sGetKeyFileHandle(DWORD dwDesiredAccess, DWORD dwCreationDispositi
     char szRealmDir[260];
     char szKeyFilePath[260];
     szPath[0] = '\0';
-    memset(szPath + 1, 0, 0x103);
+    memset(szPath + 1, 0, sizeof(szPath) - 1);
     szKeyFilePath[0] = '\0';
-    memset(szKeyFilePath + 1, 0, 0x103);
+    memset(szKeyFilePath + 1, 0, sizeof(szKeyFilePath) - 1);
     szRealmDir[0] = '\0';
-    memset(szRealmDir + 1, 0, 0x103);
+    memset(szRealmDir + 1, 0, sizeof(szRealmDir) - 1);
     Fog::Source::SFile::GetAndCreateSavePath(szPath, 0x104);
     if (RealmName[0] != '\0') {
-      Storm::Source::SSTR::SStrPrintf(szRealmDir, 0x104, "%s%s\\", szPath, RealmName);
+      Storm::Source::SSTR::SStrPrintf(szRealmDir, sizeof(szRealmDir), "%s%s\\", szPath, RealmName);
       Fog::Source::SFile::SafeCreateDirectoryTree(szRealmDir);
-      Storm::Source::SSTR::SStrPrintf(szKeyFilePath, 0x104, "%s%s.key", szRealmDir, D2Game::Save::szSaveCharacterName);
+      Storm::Source::SSTR::SStrPrintf(szKeyFilePath, sizeof(szKeyFilePath), "%s%s.key", szRealmDir, D2Game::Save::szSaveCharacterName);
       hFile = Fog::Source::SFile::CreateFileAThunk(szKeyFilePath, dwDesiredAccess, 0, (LPSECURITY_ATTRIBUTES)0x0, dwCreationDisposition, 0x80, (HANDLE)0x0);
       if (hFile != (HANDLE)-1) {
         return hFile;
       }
     }
 
-    Storm::Source::SSTR::SStrPrintf(szKeyFilePath, 0x104, "%s%s.key", szPath, D2Game::Save::szSaveCharacterName);
+    Storm::Source::SSTR::SStrPrintf(szKeyFilePath, sizeof(szKeyFilePath), "%s%s.key", szPath, D2Game::Save::szSaveCharacterName);
     hFile = Fog::Source::SFile::CreateFileAThunk(szKeyFilePath, dwDesiredAccess, 0, (LPSECURITY_ATTRIBUTES)0x0, dwCreationDisposition, 0x80, (HANDLE)0x0);
     return hFile;
 }
@@ -1050,14 +1050,14 @@ void __stdcall WriteKeyFile() {
       return;
     }
 
-    memset(sKeyFile.aBindings, 0, 0x474);
+    memset(sKeyFile.aBindings, 0, sizeof(sKeyFile.aBindings));
     DWORD nWritten = 0;
     sKeyFile.wVersion = 0x25;
-    for (int i = 0; i < 0x72; i++) {
+    for (int i = 0; i < (int)_countof(sKeyFile.aBindings); i++) {
       sKeyFile.aBindings[i].wKeyCode = 0xffff;
     }
 
-    memcpy(sKeyFile.aBindings, g_KeyBindingsTable, 0x474);
+    memcpy(sKeyFile.aBindings, g_KeyBindingsTable, sizeof(sKeyFile.aBindings));
     Fog::Source::SFile::WriteFileThunk(hFile, &sKeyFile, 0x476, &nWritten, nullptr);
     Fog::Source::SFile::Win32CloseHandle(hFile);
     Fog::Source::SFile::GetInstallPath(szInstallPath, 0xdc);
@@ -1101,7 +1101,7 @@ void __stdcall LoadDefaultKeyBindings(DWORD bUseInstallDir) {
         Fog::Source::SFile::Win32CloseHandle(hFile);
         if (bUseInstallDir == 0x47a) {
           pKeyData = D2_NEW_POOL_AT(nullptr, D2CmdTbl_Line0x50f, ".\\UI\\CmdTbl.cpp", 0x50f);
-          memcpy(pKeyData, aKeyBindFileBuf, 0x47a);
+          memcpy(pKeyData, aKeyBindFileBuf, sizeof(D2CmdTbl_Line0x50f));
           goto apply_key_data;
         }
       }
@@ -1142,7 +1142,7 @@ void __fastcall ResetKeyBindingsToDefaults(DWORD bUseInstallDir) {
 
     int* pSrcDefault = gaKeyBindingsDefault;
     D2KeyBindStrc* pDstBinding = g_KeyBindingsTable;
-    memcpy(pDstBinding, pSrcDefault, 0x474);
+    memcpy(pDstBinding, pSrcDefault, sizeof(g_KeyBindingsTable));
     RebuildDerivedBindings();
 }
 
@@ -1150,7 +1150,7 @@ void __fastcall ResetKeyBindingsToDefaults(DWORD bUseInstallDir) {
 uint16_t __fastcall GetKeyForCommand(int32_t nCmdIndex, int32_t nSlot) {
     int nIndex = 0;
     PD2KeyBindSlot pBinding = &g_KeyBindingsTable[0].nSlot;
-    while (((D2KeyBindStrc*)((char*)pBinding - 0x6))->nCmdIndex != nCmdIndex || ((D2KeyBindStrc*)((char*)pBinding - 0x6))->nSlot != nSlot) {
+    while (((D2KeyBindStrc*)((char*)pBinding - offsetof(D2KeyBindStrc, nSlot)))->nCmdIndex != nCmdIndex || ((D2KeyBindStrc*)((char*)pBinding - offsetof(D2KeyBindStrc, nSlot)))->nSlot != nSlot) {
       pBinding = (PD2KeyBindSlot)((char*)pBinding + 10);
       nIndex++;
       if ((intptr_t)pBinding >= (intptr_t)((char*)&g_KeyBindingsTable + sizeof(g_KeyBindingsTable) + 6)) {
@@ -1418,7 +1418,7 @@ void __stdcall AcceptKeyBindings() {
     int nCount;
     D2KeyBindStrc* pSrc = g_KeyBindingsTable;
     D2KeyBindStrc* pDst = gaKeyBindingsBackup;
-    memcpy(pDst, pSrc, 0x474);
+    memcpy(pDst, pSrc, sizeof(gaKeyBindingsBackup));
     RebuildDerivedBindings();
 }
 
@@ -1433,7 +1433,7 @@ void __stdcall RevertKeyBindings() {
     int nCount;
     uint32_t* pSrc = (uint32_t*)gaKeyBindingsBackup;
     uint32_t* pDst = (uint32_t*)g_KeyBindingsTable;
-    memcpy(pDst, pSrc, 0x474);
+    memcpy(pDst, pSrc, sizeof(g_KeyBindingsTable));
     RebuildDerivedBindings();
 }
 
@@ -1441,8 +1441,8 @@ void __stdcall RevertKeyBindings() {
 void __fastcall UnbindCommand(int32_t nCmdIndex, int32_t nSlot) {
     PD2KeyBindSlot pBinding = &g_KeyBindingsTable[0].nSlot;
     do {
-      if (nCmdIndex == ((D2KeyBindStrc*)((char*)pBinding - 0x6))->nCmdIndex && nSlot == ((D2KeyBindStrc*)((char*)pBinding - 0x6))->nSlot) {
-        ((D2KeyBindStrc*)((char*)pBinding - 0x6))->wKeyCode = 0xffff;
+      if (nCmdIndex == ((D2KeyBindStrc*)((char*)pBinding - offsetof(D2KeyBindStrc, nSlot)))->nCmdIndex && nSlot == ((D2KeyBindStrc*)((char*)pBinding - offsetof(D2KeyBindStrc, nSlot)))->nSlot) {
+        ((D2KeyBindStrc*)((char*)pBinding - offsetof(D2KeyBindStrc, nSlot)))->wKeyCode = 0xffff;
       }
 
       pBinding = (PD2KeyBindSlot)((char*)pBinding + 10);
@@ -1472,7 +1472,7 @@ uint16_t * __fastcall GetKeyNameForCommand(int32_t nCmdIndex, int32_t nSlot) {
     uint16_t* pName;
     int nIndex = 0;
     PD2KeyBindSlot pBinding = &g_KeyBindingsTable[0].nSlot;
-    while (((D2KeyBindStrc*)((char*)pBinding - 0x6))->nCmdIndex != nCmdIndex || ((D2KeyBindStrc*)((char*)pBinding - 0x6))->nSlot != nSlot) {
+    while (((D2KeyBindStrc*)((char*)pBinding - offsetof(D2KeyBindStrc, nSlot)))->nCmdIndex != nCmdIndex || ((D2KeyBindStrc*)((char*)pBinding - offsetof(D2KeyBindStrc, nSlot)))->nSlot != nSlot) {
       pBinding = (PD2KeyBindSlot)((char*)pBinding + 10);
       nIndex++;
       if ((intptr_t)pBinding >= (intptr_t)((char*)&g_KeyBindingsTable + sizeof(g_KeyBindingsTable) + 6)) {
@@ -1804,7 +1804,7 @@ uint16_t * __fastcall GetKeyDescForCommand(int32_t nCmdIndex, int32_t nSlot) {
     nIndex = 0;
     PD2KeyBindSlot pBinding;
     pBinding = &g_KeyBindingsTable[0].nSlot;
-    while (((D2KeyBindStrc*)((char*)pBinding - 0x6))->nCmdIndex != nCmdIndex || ((D2KeyBindStrc*)((char*)pBinding - 0x6))->nSlot != nSlot) {
+    while (((D2KeyBindStrc*)((char*)pBinding - offsetof(D2KeyBindStrc, nSlot)))->nCmdIndex != nCmdIndex || ((D2KeyBindStrc*)((char*)pBinding - offsetof(D2KeyBindStrc, nSlot)))->nSlot != nSlot) {
       pBinding = (PD2KeyBindSlot)((char*)pBinding + 10);
       nIndex++;
       if ((intptr_t)pBinding >= (intptr_t)((char*)&g_KeyBindingsTable + sizeof(g_KeyBindingsTable) + 6)) {
@@ -2040,7 +2040,7 @@ void __stdcall LoadUserKeyBindings() {
     if (hFile != (HANDLE)-1) {
       int nCmdIndex;
       wFileMagic.wVersion = 0;
-      memset(wFileMagic.aBindings, 0, 0x474);
+      memset(wFileMagic.aBindings, 0, sizeof(wFileMagic.aBindings));
       dwBytesRead = 0;
       Fog::Source::SFile::ReadFileThunk(hFile, &wFileMagic, 0x476, &dwBytesRead, (LPOVERLAPPED)0x0);
       Fog::Source::SFile::Win32CloseHandle(hFile);
@@ -2092,7 +2092,7 @@ void __stdcall LoadUserKeyBindings() {
 
                 pBindingRow = wFileMagic.aBindings;
                 pDstCopy = g_KeyBindingsTable;
-                memcpy(pDstCopy, pBindingRow, 0x474);
+                memcpy(pDstCopy, pBindingRow, sizeof(g_KeyBindingsTable));
                 RebuildDerivedBindings();
                 return;
               }
@@ -2111,7 +2111,7 @@ void __stdcall LoadUserKeyBindings() {
     } while ((intptr_t)pDstTable < (intptr_t)&g_KeyBindingsTable + 1144);
 
     pBindingRow = g_KeyBindingsTable;
-    memcpy(pBindingRow, gaKeyBindingsDefault, 0x474);
+    memcpy(pBindingRow, gaKeyBindingsDefault, sizeof(g_KeyBindingsTable));
     RebuildDerivedBindings();
     WriteKeyFile();
 }

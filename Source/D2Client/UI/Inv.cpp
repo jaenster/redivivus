@@ -1241,7 +1241,7 @@ void __fastcall InitInventory() {
     D2InventoryStrc* pInventory = pPlayer->pInventory;
     D2Common::Units::GetInventoryRecordId(pPlayer, 0, GAME::Game::CheckExpansion());
     InitializeiInventoryPages();
-    for (nBodyLoc = 0; nBodyLoc < 11; nBodyLoc++) {
+    for (nBodyLoc = 0; nBodyLoc < (int)_countof(gaPlayerBodySlotScreenCoords); nBodyLoc++) {
       pOtherHandItem = nullptr;
       pSlotItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, nBodyLoc);
       if (!pSlotItem) {
@@ -1361,22 +1361,22 @@ static void __stdcall sFormatEtherealSocketedText(D2UnitStrc * pUnit, uint16_t *
     uint16_t wszCount[10];
     char szSocketCount[12];
     BOOL bIsEthereal = 0;
-    for (int i = 0; i < 16; i++) {
+    for (int i = 0; i < (int)_countof(wszTmp); i++) {
       wszTmp[i] = 0;
     }
 
     uint16_t* pwSuffixStr = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
-    D2Lang::Unicode::UNISYS::win2Unicode(wszTmp, "", 0xf);
+    D2Lang::Unicode::UNISYS::win2Unicode(wszTmp, "", _countof(wszTmp) - 1);
     D2Lang::Unicode::UNISYS::strcpy(wszText, wszTmp);
     if (D2Common::ITEMS::Items::CheckItemFlag(pUnit, ITEMFLAG_ETHEREAL, 0x6c1, ".\\UI\\inv.cpp")) {
-      D2Lang::Unicode::UNISYS::win2Unicode(wszTmp, "Ethereal", 0xf);
+      D2Lang::Unicode::UNISYS::win2Unicode(wszTmp, "Ethereal", _countof(wszTmp) - 1);
       D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::GetLocaleString(0x58d9));
       bIsEthereal = 1;
     }
 
     if (D2Common::ITEMS::Items::CheckItemFlag(pUnit, ITEMFLAG_SOCKETED, 0x6c9, ".\\UI\\inv.cpp")) {
       if (bIsEthereal) {
-        D2Lang::Unicode::UNISYS::win2Unicode(wszTmp, ", ", 0xf);
+        D2Lang::Unicode::UNISYS::win2Unicode(wszTmp, ", ", _countof(wszTmp) - 1);
         D2Lang::Unicode::UNISYS::toUnicode(wszText, wszTmp);
       }
 
@@ -1393,7 +1393,7 @@ static void __stdcall sFormatEtherealSocketedText(D2UnitStrc * pUnit, uint16_t *
       wszCount[9] = 0;
       uint16_t* pwSpace = D2Lang::StrTable::strtable::GetLocaleString(0xf9b);
       Storm::Source::SSTR::SStrPrintf(szSocketCount, 10, "(%i)", (uint8_t)D2Common::ITEMS::Items::GetSocketsCount(pUnit));
-      D2Lang::Unicode::UNISYS::win2Unicode(wszCount, szSocketCount, 9);
+      D2Lang::Unicode::UNISYS::win2Unicode(wszCount, szSocketCount, _countof(wszCount) - 1);
       D2Lang::Unicode::UNISYS::toUnicode(wszText, pwSpace);
       D2Lang::Unicode::UNISYS::toUnicode(wszText, wszCount);
       D2Lang::Unicode::UNISYS::toUnicode(wszText, pwSuffixStr);
@@ -1415,12 +1415,12 @@ static BOOL sFormatPlayerNameOnItem(D2UnitStrc * pUnit, uint16_t * wszText) {
         return 0;
       }
 
-      for (nQuality = 0; nQuality < 0x200; nQuality++) {
+      for (nQuality = 0; nQuality < (int)_countof(wszPlayerNameBuffer); nQuality++) {
         wszPlayerNameBuffer[nQuality] = L'\0';
       }
 
       int32_t nMaxCharsToCopy = 0x20;
-      for (nQuality = 0; nQuality < 0x200; nQuality++) {
+      for (nQuality = 0; nQuality < (int)_countof(wszPossessiveBuffer); nQuality++) {
         wszPossessiveBuffer[nQuality] = L'\0';
       }
 
@@ -1444,7 +1444,7 @@ static BOOL __stdcall sFormatPlayerNameWithBase(D2UnitStrc * pUnit, uint16_t * w
     if (bHasPlayerName) {
       uint32_t nLanguageCode;
       nSize = 0x20;
-      for (i = 0; i < 0x200; i++) {
+      for (i = 0; i < (int)_countof(wszPlayerNameBuffer); i++) {
         wszPlayerNameBuffer[i] = L'\0';
       }
 
@@ -1481,7 +1481,7 @@ static void __stdcall sFormatQuantityText(D2ItemsTxt * pQualityRecord, uint16_t 
     D2Lang::Unicode::UNISYS::strcpy(wszText, pwLocaleStr);
     nQuantity = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_quantity, 0);
     Storm::Source::SSTR::SStrPrintf(szNumBuffer, 10, "%ld", nQuantity);
-    D2Lang::Unicode::UNISYS::win2Unicode(wszNumBuffer, szNumBuffer, 9);
+    D2Lang::Unicode::UNISYS::win2Unicode(wszNumBuffer, szNumBuffer, _countof(wszNumBuffer) - 1);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, pwColorPrefix);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, wszNumBuffer);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, pwColorSuffix);
@@ -1529,7 +1529,7 @@ static void sFormatDurabilityText(uint16_t * wszText, D2UnitStrc * pUnit) {
     int nCurDurability = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_durability, 0);
     Storm::Source::SSTR::SStrPrintf(szNumBuffer, 10, "%i", nCurDurability);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, pwColorPrefix);
-    D2Lang::Unicode::UNISYS::win2Unicode(wszNumBuf, szNumBuffer, 9);
+    D2Lang::Unicode::UNISYS::win2Unicode(wszNumBuf, szNumBuffer, _countof(wszNumBuf) - 1);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, wszNumBuf);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, pwColorPrefix);
     pwLabelStr = D2Lang::StrTable::strtable::GetLocaleString(0xd87);
@@ -1537,7 +1537,7 @@ static void sFormatDurabilityText(uint16_t * wszText, D2UnitStrc * pUnit) {
     D2Lang::Unicode::UNISYS::toUnicode(wszText, pwColorPrefix);
     nDurabilityBonus = D2Common::Stats::StatsEx::GetMaxDurabilityFromUnit(pUnit);
     Storm::Source::SSTR::SStrPrintf(szNumBuffer, 10, "%i", nDurabilityBonus);
-    D2Lang::Unicode::UNISYS::win2Unicode(wszNumBuf, szNumBuffer, 9);
+    D2Lang::Unicode::UNISYS::win2Unicode(wszNumBuf, szNumBuffer, _countof(wszNumBuf) - 1);
     if (bHasDurabilityBonus) {
       ui::AppendAsWideChar(wszNumBuf, 3);
     }
@@ -1565,7 +1565,7 @@ static void __stdcall sFormatStackCountText(int32_t nStackCount, uint16_t * wszT
     uint16_t* pwLabelStr = D2Lang::StrTable::strtable::GetLocaleString(0xd8d);
     D2Lang::Unicode::UNISYS::strcpy(wszText, pwLabelStr);
     Storm::Source::SSTR::SStrPrintf(szNumBuffer, 10, "%i", nStackCount);
-    D2Lang::Unicode::UNISYS::win2Unicode(wszNumBuffer, szNumBuffer, 9);
+    D2Lang::Unicode::UNISYS::win2Unicode(wszNumBuffer, szNumBuffer, _countof(wszNumBuffer) - 1);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, pwColorPrefix);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, wszNumBuffer);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, pwColorSuffix);
@@ -1597,7 +1597,7 @@ static void __stdcall sFormatReqStrText(D2ItemsTxt * pItemsTxt, int32_t nReqAdju
     uint16_t* pwLabelStr = D2Lang::StrTable::strtable::GetLocaleString(0xd82);
     D2Lang::Unicode::UNISYS::strcpy(wszText, pwLabelStr);
     Storm::Source::SSTR::SStrPrintf(szNumBuffer, 10, "%i", nReqStr);
-    D2Lang::Unicode::UNISYS::win2Unicode(wszNumBuffer, szNumBuffer, 9);
+    D2Lang::Unicode::UNISYS::win2Unicode(wszNumBuffer, szNumBuffer, _countof(wszNumBuffer) - 1);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, pwColorPrefix);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, wszNumBuffer);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, pwColorSuffix);
@@ -1629,7 +1629,7 @@ static void __stdcall sFormatReqDexText(D2ItemsTxt * pItemsTxt, int32_t nReqAdju
     uint16_t* pwLabelStr = D2Lang::StrTable::strtable::GetLocaleString(0xd83);
     D2Lang::Unicode::UNISYS::strcpy(wszText, pwLabelStr);
     Storm::Source::SSTR::SStrPrintf(szNumBuffer, 10, "%i", nReqDex);
-    D2Lang::Unicode::UNISYS::win2Unicode(wszNumBuffer, szNumBuffer, 9);
+    D2Lang::Unicode::UNISYS::win2Unicode(wszNumBuffer, szNumBuffer, _countof(wszNumBuffer) - 1);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, pwColorPrefix);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, wszNumBuffer);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, pwColorSuffix);
@@ -1703,7 +1703,7 @@ void __stdcall PrintfBuffer(D2UnitStrc * pUnit, uint16_t * wszText) {
     int nMaxDamage;
     int nMinDamage;
 
-    for (int i = 0; i < 256; i++) {
+    for (int i = 0; i < (int)_countof(wszValue); i++) {
       wszValue[i] = L'\0';
     }
 
@@ -1714,7 +1714,7 @@ void __stdcall PrintfBuffer(D2UnitStrc * pUnit, uint16_t * wszText) {
     if (D2Common::ITEMS::Items::ITEMSIsA(pUnit, ITEMTYPE_MissilePotion)) {
       nMinDamage = D2Common::ITEMS::Items::GetItemsTxtMissileType(pUnit);
       uint16_t wszLine[256];
-      for (int i = 0; i < 256; i++) {
+      for (int i = 0; i < (int)_countof(wszLine); i++) {
         wszLine[i] = L'\0';
       }
 
@@ -1781,7 +1781,7 @@ void __stdcall PrintfBuffer(D2UnitStrc * pUnit, uint16_t * wszText) {
       uint16_t wszOneHand[128];
 
       sCalcWeaponDamageRange(pPlayer, UNITSTAT_secondary_mindamage, UNITSTAT_secondary_maxdamage, &nMinDamage, &nMaxDamage, &bModified, pUnit);
-      for (int i = 0; i < 128; i++) {
+      for (int i = 0; i < (int)_countof(wszTwoHand); i++) {
         wszTwoHand[i] = L'\0';
       }
 
@@ -1803,7 +1803,7 @@ void __stdcall PrintfBuffer(D2UnitStrc * pUnit, uint16_t * wszText) {
       D2Lang::Unicode::UNISYS::toUnicode(wszTwoHand, pwszNewLine);
 
       sCalcWeaponDamageRange(pPlayer, UNITSTAT_mindamage, UNITSTAT_maxdamage, &nMinDamage, &nMaxDamage, &bModified, pUnit);
-      for (int i = 0; i < 128; i++) {
+      for (int i = 0; i < (int)_countof(wszOneHand); i++) {
         wszOneHand[i] = L'\0';
       }
 
@@ -1869,7 +1869,7 @@ void __stdcall PrintfBuffer(D2UnitStrc * pUnit, uint16_t * wszText) {
 
     if (D2Common::ITEMS::Items::GetTxtItemTypesThrowable(pUnit)) {
       uint16_t wszLine[256];
-      for (int i = 0; i < 256; i++) {
+      for (int i = 0; i < (int)_countof(wszLine); i++) {
         wszLine[i] = L'\0';
       }
 
@@ -1936,16 +1936,16 @@ static void __stdcall sFormatBlockChanceText(uint16_t * wszText, D2ItemsTxt * pI
     }
 
     format_block_chance:
-    for (int iFill = 0; iFill < 32; iFill++) {
+    for (int iFill = 0; iFill < (int)_countof(wszNumBuffer); iFill++) {
       wszNumBuffer[iFill] = L'\0';
     }
 
-    for (nClassIdOrLevel = 0; nClassIdOrLevel < 0x100; nClassIdOrLevel++) {
+    for (nClassIdOrLevel = 0; nClassIdOrLevel < (int)_countof(wszLineBuffer); nClassIdOrLevel++) {
       wszLineBuffer[nClassIdOrLevel] = L'\0';
     }
 
-    Storm::Source::SSTR::SStrPrintf(szNumBuffer, 0x20, "%d%%\n", nBlockChance);
-    D2Lang::Unicode::UNISYS::win2Unicode(wszNumBuffer, szNumBuffer, 0x20);
+    Storm::Source::SSTR::SStrPrintf(szNumBuffer, sizeof(szNumBuffer), "%d%%\n", nBlockChance);
+    D2Lang::Unicode::UNISYS::win2Unicode(wszNumBuffer, szNumBuffer, _countof(wszNumBuffer));
     if (nBlockChance > (int)(uint32_t)pItemsTxt->bBlock) {
       ui::AppendAsWideChar(wszNumBuffer, 3);
     }
@@ -1994,13 +1994,13 @@ static void __stdcall sFormatDefenseRangeText(D2UnitStrc * pUnit, D2ItemsTxt * p
 
     D2Lang::Unicode::UNISYS::strcpy(wszText, D2Lang::StrTable::strtable::GetLocaleString(nStringId));
     Storm::Source::SSTR::SStrPrintf(szNumber, 10, "%i", nMinDefense);
-    D2Lang::Unicode::UNISYS::win2Unicode(wszNumber, szNumber, 9);
+    D2Lang::Unicode::UNISYS::win2Unicode(wszNumber, szNumber, _countof(wszNumber) - 1);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, pwSeparator);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, wszNumber);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, pwSeparator);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xd88));
     Storm::Source::SSTR::SStrPrintf(szNumber, 10, "%i", nMaxDefense);
-    D2Lang::Unicode::UNISYS::win2Unicode(wszNumber, szNumber, 9);
+    D2Lang::Unicode::UNISYS::win2Unicode(wszNumber, szNumber, _countof(wszNumber) - 1);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, pwSeparator);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, wszNumber);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, pwColorSuffix);
@@ -2071,7 +2071,7 @@ void __stdcall FormatArmorClassText(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, uin
     D2Lang::Unicode::UNISYS::strcpy(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xd85));
     D2Lang::Unicode::UNISYS::toUnicode(wszText, pwColorPrefix);
     Storm::Source::SSTR::SStrPrintf(szNumBuffer, 10, "%i", nArmorClass);
-    D2Lang::Unicode::UNISYS::win2Unicode(wszArmorValue, szNumBuffer, 9);
+    D2Lang::Unicode::UNISYS::win2Unicode(wszArmorValue, szNumBuffer, _countof(wszArmorValue) - 1);
     if (bIsModified) {
       ui::AppendAsWideChar(wszArmorValue, 3);
     }
@@ -2107,7 +2107,7 @@ static void sAppendQuanity(uint16_t * wszText, D2UnitStrc * pUnit) {
     D2Lang::Unicode::UNISYS::strcpy(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xd86));
     nQuantity = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_quantity, 0);
     Storm::Source::SSTR::SStrPrintf(PrintfBuffer, 10, "%ld", nQuantity);
-    D2Lang::Unicode::UNISYS::win2Unicode(wszTempBuffer, PrintfBuffer, 9);
+    D2Lang::Unicode::UNISYS::win2Unicode(wszTempBuffer, PrintfBuffer, _countof(wszTempBuffer) - 1);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, pwColorPrefix);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, wszTempBuffer);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, wszText2);
@@ -2329,7 +2329,7 @@ static void __stdcall sFormatAttackSpeedText(uint16_t * wszText, D2UnitStrc * pU
       nSpeedClass = gnInventoryCursorX[nWeaponSpeed * 5 - 0x32 + gnInventoryCursorX[bIsRanged + (!pPlayer ? -1 : UnitGetClass(pPlayer)) * 2 + 0x5a]];
     }
 
-    for (i = 0; i < 15; i++) {
+    for (i = 0; i < (int)_countof(gnAttackSpeedBoostDisplayValue); i++) {
       if (D2Common::ITEMS::Items::ITEMSIsA(pUnit, gnAttackSpeedBoostDisplayValue[i].nKey)) {
         if (i >= 0) {
           D2Lang::Unicode::UNISYS::strcpy(wszText, D2Lang::StrTable::strtable::GetLocaleString(gnAttackSpeedBoostDisplayValue[i].wStringId));
@@ -2341,7 +2341,7 @@ static void __stdcall sFormatAttackSpeedText(uint16_t * wszText, D2UnitStrc * pU
       }
     }
 
-    for (i = 0; i < 0x100; i++) {
+    for (i = 0; i < (int)_countof(wszSpeedLabel); i++) {
       wszSpeedLabel[i] = 0;
     }
 
@@ -2390,7 +2390,7 @@ static void __stdcall sFormatItemSpellDescText(D2UnitStrc * pItem, D2ItemsTxt * 
 
         D2Lang::Unicode::UNISYS::strcpy(wszText, D2Lang::StrTable::strtable::GetLocaleString(pItemsTxt->wSpellDescStr));
         Storm::Source::SSTR::SStrPrintf(szValueAscii, 10, "%ld", nValue);
-        D2Lang::Unicode::UNISYS::win2Unicode(wszValueBuf, szValueAscii, 9);
+        D2Lang::Unicode::UNISYS::win2Unicode(wszValueBuf, szValueAscii, _countof(wszValueBuf) - 1);
         D2Lang::Unicode::UNISYS::toUnicode(wszText, pwszSpace);
         D2Lang::Unicode::UNISYS::toUnicode(wszText, wszValueBuf);
         D2Lang::Unicode::UNISYS::toUnicode(wszText, pwszNewline);
@@ -2401,7 +2401,7 @@ static void __stdcall sFormatItemSpellDescText(D2UnitStrc * pItem, D2ItemsTxt * 
         int32_t nValue = (int32_t)D2Common::ITEMS::Items::EvaluateItemFormula(pPlayer, pItem, pItemsTxt->dwCalc[0]);
         D2Lang::Unicode::UNISYS::strcpy(wszText, D2Lang::StrTable::strtable::GetLocaleString(pItemsTxt->wSpellDescStr));
         Storm::Source::SSTR::SStrPrintf(szValueAscii, 10, "%ld", nValue);
-        D2Lang::Unicode::UNISYS::win2Unicode(wszValueBuf, szValueAscii, 9);
+        D2Lang::Unicode::UNISYS::win2Unicode(wszValueBuf, szValueAscii, _countof(wszValueBuf) - 1);
         D2Lang::Unicode::UNISYS::toUnicode(wszText, pwszSpace);
         D2Lang::Unicode::UNISYS::toUnicode(wszText, wszValueBuf);
         D2Lang::Unicode::UNISYS::toUnicode(wszText, pwszNewline);
@@ -2483,7 +2483,7 @@ static void __stdcall sFormatRunewordName(uint16_t * wszText, D2UnitStrc * pItem
               D2Lang::Unicode::UNISYS::toUnicode(wszText, pwszLabel);
             }
 
-            D2Lang::toUnicode(wszRuneLetter, pGemsTxt->letter, 6);
+            D2Lang::toUnicode(wszRuneLetter, pGemsTxt->letter, _countof(wszRuneLetter));
             D2Lang::Unicode::UNISYS::toUnicode(wszText, wszRuneLetter);
           }
         }
@@ -2496,7 +2496,7 @@ static void __stdcall sFormatRunewordName(uint16_t * wszText, D2UnitStrc * pItem
       return;
     }
 
-    D2Lang::toUnicode(wszRuneLetter, "\'", 5);
+    D2Lang::toUnicode(wszRuneLetter, "\'", _countof(wszRuneLetter) - 1);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, wszRuneLetter);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, pwszNewline);
 }
@@ -3084,7 +3084,7 @@ void __stdcall HandleMouseMove(D2UIMouseMsgStrc * pMsg) {
         gnItemDescTitleMaxWidth = 1;
         return;
       }
-      for (; nBodyLoc < 11; ++nBodyLoc) {
+      for (; nBodyLoc < (int)_countof(gaPlayerBodySlotScreenCoords); ++nBodyLoc) {
         if (nX >= gaPlayerBodySlotScreenCoords[nBodyLoc].nLeft && nX <= gaPlayerBodySlotScreenCoords[nBodyLoc].nRight && nY >= gaPlayerBodySlotScreenCoords[nBodyLoc].nTop && nY <= gaPlayerBodySlotScreenCoords[nBodyLoc].nBottom) {
           sUpdateBodySlotUnderCursor(nBodyLoc, pPlayer, pInventory);
           gnItemDescTitleMaxWidth = 1;
@@ -3672,12 +3672,12 @@ void __fastcall DrawGold(int32_t nGoldPanelMode) {
 
     if (nGoldPanelMode != 3) {
       uint16_t wszGoldText[20];
-      for (int i = 0; i < 20; i++) {
+      for (int i = 0; i < (int)_countof(wszGoldText); i++) {
         wszGoldText[i] = 0;
       }
       char szGoldAmountBuffer[20];
-      Storm::Source::SSTR::SStrPrintf(szGoldAmountBuffer, 0x14, "%d", nGoldAmount);
-      D2Lang::Unicode::UNISYS::win2Unicode(wszGoldText, szGoldAmountBuffer, 0x13);
+      Storm::Source::SSTR::SStrPrintf(szGoldAmountBuffer, sizeof(szGoldAmountBuffer), "%d", nGoldAmount);
+      D2Lang::Unicode::UNISYS::win2Unicode(wszGoldText, szGoldAmountBuffer, _countof(wszGoldText) - 1);
       if (nGoldPanelMode == 2) {
         nTextX = gnPanelOffsetX - D2Win::Src::D2WinFont::DrawText0(wszGoldText) + 0xc6;
       }
@@ -4146,11 +4146,11 @@ BOOL __fastcall HandleInventoryLeftDown(D2UIMouseMsgStrc * pMsg) {
 void __stdcall LoadShopTabImages() {
     char szPathBuffer[260];
     if (!UI_GFX) {
-      Storm::Source::SSTR::SStrPrintf(szPathBuffer, 0x104, "%s\\ui\\panel\\buyselltabs", "DATA\\GLOBAL");
+      Storm::Source::SSTR::SStrPrintf(szPathBuffer, sizeof(szPathBuffer), "%s\\ui\\panel\\buyselltabs", "DATA\\GLOBAL");
       UI_GFX = Core::Archive::ImageLoadDC6Ex(szPathBuffer, 0);
     }
     if (!gpInvShopTab1Image) {
-      Storm::Source::SSTR::SStrPrintf(szPathBuffer, 0x104, "%s\\ui\\panel\\miniconvert", "DATA\\GLOBAL");
+      Storm::Source::SSTR::SStrPrintf(szPathBuffer, sizeof(szPathBuffer), "%s\\ui\\panel\\miniconvert", "DATA\\GLOBAL");
       gpInvShopTab1Image = Core::Archive::ImageLoadDC6Ex(szPathBuffer, 0);
     }
     if (gpInvShopTab2Image) {
@@ -4167,7 +4167,7 @@ void __stdcall LoadShopTabImages() {
       return;
     }
 
-    Storm::Source::SSTR::SStrPrintf(szPathBuffer, 0x104, "%s\\ui\\panel\\invchar6tab", "DATA\\GLOBAL");
+    Storm::Source::SSTR::SStrPrintf(szPathBuffer, sizeof(szPathBuffer), "%s\\ui\\panel\\invchar6tab", "DATA\\GLOBAL");
     gpInvShopTab2Image = Core::Archive::ImageLoadDC6Ex(szPathBuffer, 0);
 }
 
@@ -4211,7 +4211,7 @@ void __fastcall InitTradeMode(int32_t nTradeMode) {
       g_nCurrentInventoryPage = 0xb;
       Path::TypeOfUiOverlayOverWorld(3);
       if (!gpInvShopTabImage) {
-        Storm::Source::SSTR::SStrPrintf(szPathBuf, 0x104, "%s\\ui\\panel\\trade", "DATA\\GLOBAL");
+        Storm::Source::SSTR::SStrPrintf(szPathBuf, sizeof(szPathBuf), "%s\\ui\\panel\\trade", "DATA\\GLOBAL");
         gpInvShopTabImage = Core::Archive::ImageLoadDC6Ex(szPathBuf, 0);
       }
     } else {
@@ -4746,14 +4746,14 @@ void __stdcall LoadStashImages() {
       return;
     }
 
-    Storm::Source::SSTR::SStrPrintf(szPathBuffer, 0x104, "%s\\ui\\panel\\bank", "DATA\\GLOBAL");
+    Storm::Source::SSTR::SStrPrintf(szPathBuffer, sizeof(szPathBuffer), "%s\\ui\\panel\\bank", "DATA\\GLOBAL");
     gpInvStashImage1 = Core::Archive::ImageLoadDC6Ex(szPathBuffer, 0);
     BOOL bIsExpansion = Fog::D2CheckExpansionGame();
     if (!bIsExpansion) {
       return;
     }
 
-    Storm::Source::SSTR::SStrPrintf(szPathBuffer, 0x104, "%s\\ui\\panel\\TradeStash", "DATA\\GLOBAL");
+    Storm::Source::SSTR::SStrPrintf(szPathBuffer, sizeof(szPathBuffer), "%s\\ui\\panel\\TradeStash", "DATA\\GLOBAL");
     gpInvStashImage2 = Core::Archive::ImageLoadDC6Ex(szPathBuffer, 0);
 }
 
@@ -5435,8 +5435,8 @@ static void sDrawHirelingStats(D2UnitStrc * pUnit) {
             nLife = 1;
           }
 
-          Storm::Source::SSTR::SStrPrintf(szStatText, 0x80, "%d / %d", nLife, nMaxLife);
-          D2Lang::toUnicode(wszStatText, szStatText, 0x80);
+          Storm::Source::SSTR::SStrPrintf(szStatText, sizeof(szStatText), "%d / %d", nLife, nMaxLife);
+          D2Lang::toUnicode(wszStatText, szStatText, _countof(wszStatText));
           if (D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_maxhp, 0) >> 8 < nMaxLife) {
             nColor = 3;
           }
@@ -5531,8 +5531,8 @@ static void sDrawHirelingStats(D2UnitStrc * pUnit) {
             nMax += nLength * nFlatDamage >> 8;
           }
 
-          Storm::Source::SSTR::SStrPrintf(szStatText, 0x80, "%d-%d", nMin, nMax);
-          D2Lang::toUnicode(wszStatText, szStatText, 0x80);
+          Storm::Source::SSTR::SStrPrintf(szStatText, sizeof(szStatText), "%d-%d", nMin, nMax);
+          D2Lang::toUnicode(wszStatText, szStatText, _countof(wszStatText));
           break;
         }
         case UNITSTAT_armorclass: {
@@ -5766,7 +5766,7 @@ void __fastcall DrawHirelingCursorHighlight(D2UnitStrc * pUnit) {
       return;
     }
 
-    for (int i = 0; i < 11; i++) {
+    for (int i = 0; i < (int)_countof(gaHirelingBodySlotScreenCoords); i++) {
       if (gaHirelingBodySlotScreenCoords[i].nLeft > 0 && IsMouseInRectLTRB(gaHirelingBodySlotScreenCoords[i].nLeft, gaHirelingBodySlotScreenCoords[i].nTop, gaHirelingBodySlotScreenCoords[i].nRight, gaHirelingBodySlotScreenCoords[i].nBottom)) {
         char nWidth;
         char nHeight;
@@ -5789,7 +5789,7 @@ static void sDrawHirelingEquippedItems(D2UnitStrc * pMercUnit) {
       return;
     }
 
-    for (int i = 0; i < 11; i++) {
+    for (int i = 0; i < (int)_countof(gaHirelingBodySlotScreenCoords); i++) {
       D2UnitStrc* pItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, i);
       if (pItem) {
         D2Common::ITEMS::Items::GetItemsTxtWidthAndHeight(pItem, (char*)&byItemWidth, (char*)&byItemHeight, "d:\\diablo2\\Diablo2\\Source\\D2Common/CmnItems.h", 0x6dc);
@@ -5869,7 +5869,7 @@ void __stdcall HandleMercInvLeftClick(D2UIMouseMsgStrc * pMsg) {
     }
 
     D2UnitStrc* pCursorItem = D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(UNIT::Player::GetPlayerUnitUI()->pInventory);
-    for (int i = 0; i < 11; i++) {
+    for (int i = 0; i < (int)_countof(gaHirelingBodySlotScreenCoords); i++) {
       if (gaHirelingBodySlotScreenCoords[i].nLeft > 0 && IsMouseInRectLTRB(gaHirelingBodySlotScreenCoords[i].nLeft, gaHirelingBodySlotScreenCoords[i].nTop, gaHirelingBodySlotScreenCoords[i].nRight, gaHirelingBodySlotScreenCoords[i].nBottom)) {
         if (pCursorItem) {
           int32_t bSlotMatch = 0;
@@ -5934,7 +5934,7 @@ void __stdcall HandleMercInvMouseMove(D2UIMouseMsgStrc * pMsg) {
       return;
     }
 
-    for (int i = 0; i < 11; i++) {
+    for (int i = 0; i < (int)_countof(gaHirelingBodySlotScreenCoords); i++) {
       if ((int)gaHirelingBodySlotScreenCoords[i].nLeft > 0 && IsMouseInRectLTRB(gaHirelingBodySlotScreenCoords[i].nLeft, gaHirelingBodySlotScreenCoords[i].nTop, gaHirelingBodySlotScreenCoords[i].nRight, gaHirelingBodySlotScreenCoords[i].nBottom)) {
         D2UnitStrc* pItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, i);
         if (pItem) {
@@ -6016,7 +6016,7 @@ void __stdcall PanelKey2(D2UIMouseMsgStrc * pMsg) {
 void __fastcall ExtractTextBetweenBrackets(uint16_t * wszText, short * wszDelimStart) {
     uint16_t wszExtracted[100];
     uint16_t wszCloseDelim[2] = {0x5b, 0};
-    for (int i = 0; i < 100; i++) {
+    for (int i = 0; i < (int)_countof(wszExtracted); i++) {
       wszExtracted[i] = 0;
     }
 
@@ -6095,7 +6095,7 @@ void FormatWideString(uint16_t * wszDest, uint16_t * wszFormat, ...) {
             uint16_t wszToken[5];
             Fog::File::CONTAINER_InitializeBuffer(wszToken, sizeof(wszToken[0]), _countof(wszToken), D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
             if (awszArgs[nArgIdxN][0] == L'[') {
-              D2Lang::Unicode::UNISYS::strncpy(wszToken, awszArgs[nArgIdxN], 4);
+              D2Lang::Unicode::UNISYS::strncpy(wszToken, awszArgs[nArgIdxN], _countof(wszToken) - 1);
               D2Lang::Unicode::UNISYS::strcpy(awszArgs[nArgIdxN], &awszArgs[nArgIdxN][4]);
             } else {
               D2Lang::Unicode::UNISYS::strcpy(wszToken, wszMsToken);
@@ -6138,13 +6138,13 @@ void __fastcall GetItemName(D2UnitStrc * pUnit, uint16_t * wBuffer, int nSize) {
     uint16_t wszPrefix[0x200];
     uint16_t wszSuffix[0x200];
     uint16_t wszLine[0x200];
-    for (int32_t i = 0; i < 0x200; i++) {
+    for (int32_t i = 0; i < (int32_t)_countof(wszPrefix); i++) {
       wszPrefix[i] = L'\0';
     }
-    for (int32_t i = 0; i < 0x200; i++) {
+    for (int32_t i = 0; i < (int32_t)_countof(wszSuffix); i++) {
       wszSuffix[i] = L'\0';
     }
-    for (int32_t i = 0; i < 0x200; i++) {
+    for (int32_t i = 0; i < (int32_t)_countof(wszLine); i++) {
       wszLine[i] = L'\0';
     }
 
@@ -6192,7 +6192,7 @@ void __fastcall GetItemName(D2UnitStrc * pUnit, uint16_t * wBuffer, int nSize) {
               uint16_t wszLevel[3];
               Fog::File::CONTAINER_InitializeBuffer(wszLevel, sizeof(wszLevel[0]), _countof(wszLevel), D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
               Storm::Source::SSTR::SStrPrintf(szLevel, 3, "%d", D2Common::ITEMS::Items::GetItemDataEarLevel(pUnit));
-              D2Lang::Unicode::UNISYS::win2Unicode(wszLevel, szLevel, 3);
+              D2Lang::Unicode::UNISYS::win2Unicode(wszLevel, szLevel, _countof(wszLevel));
               uint16_t wszUnused[0x100];
               Fog::File::CONTAINER_InitializeBuffer(wszUnused, sizeof(wszUnused[0]), _countof(wszUnused), D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
               char szOwnerName[20];
@@ -6473,7 +6473,7 @@ static void __stdcall sFormatItemTooltipWithCost(uint16_t * wszSrc, uint16_t * w
     uint32_t nCostOutSlot;
     uint16_t wszCostText[64];
     wszCostText[0] = L'\0';
-    for (int i = 1; i < 64; i++) {
+    for (int i = 1; i < (int)_countof(wszCostText); i++) {
       wszCostText[i] = L'\0';
     }
     uint16_t* pwSeparator = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
@@ -6482,7 +6482,7 @@ static void __stdcall sFormatItemTooltipWithCost(uint16_t * wszSrc, uint16_t * w
       bIsEthereal = D2Common::ITEMS::Items::CheckItemFlag(pItemToDescribe, ITEMFLAG_ETHEREAL, 0xccc, ".\\UI\\inv.cpp");
       if (bIsEthereal) {
         uint16_t wszTooltipLineBuf[128];
-        for (int i = 0; i < 128; i++) {
+        for (int i = 0; i < (int)_countof(wszTooltipLineBuf); i++) {
           wszTooltipLineBuf[i] = L'\0';
         }
         pwLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(0x58da);
@@ -6504,7 +6504,7 @@ static void __stdcall sFormatItemTooltipWithCost(uint16_t * wszSrc, uint16_t * w
     }
     if (g_nCurrentInventoryPage != 4) {
       uint16_t wszSellText[64];
-      for (int i = 0; i < 64; i++) {
+      for (int i = 0; i < (int)_countof(wszSellText); i++) {
         wszSellText[i] = L'\0';
       }
       pwLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(0xd05);
@@ -6525,7 +6525,7 @@ void __stdcall ShowBookTooltip() {
     uint16_t wszItemName[128];
     int nTextWidth;
     int nTooltipHeight;
-    for (nZeroCount = 0; nZeroCount < 0x400; nZeroCount++) {
+    for (nZeroCount = 0; nZeroCount < (int)_countof(wszDescription); nZeroCount++) {
       wszDescription[nZeroCount] = L'\0';
     }
 
@@ -6596,61 +6596,61 @@ void __fastcall ItemBuildSetItemTooltip(D2UnitStrc * pUnit) {
     uint16_t wszItemBuffs[512];
     uint16_t wszSetStateBuffs[512];
     uint16_t wszClassReq[256];
-    for (int i = 0; i < 1024; i++) {
+    for (int i = 0; i < (int)_countof(wszText); i++) {
       wszText[i] = L'\0';
     }
-    for (int i = 0; i < 2048; i++) {
+    for (int i = 0; i < (int)_countof(wszTooltip); i++) {
       wszTooltip[i] = L'\0';
     }
-    for (int i = 0; i < 256; i++) {
+    for (int i = 0; i < (int)_countof(wszItemName); i++) {
       wszItemName[i] = L'\0';
     }
-    for (int i = 0; i < 256; i++) {
+    for (int i = 0; i < (int)_countof(wszSetName); i++) {
       wszSetName[i] = L'\0';
     }
-    for (int i = 0; i < 256; i++) {
+    for (int i = 0; i < (int)_countof(wszDurability); i++) {
       wszDurability[i] = L'\0';
     }
-    for (int i = 0; i < 256; i++) {
+    for (int i = 0; i < (int)_countof(wszReqLevel); i++) {
       wszReqLevel[i] = L'\0';
     }
-    for (int i = 0; i < 256; i++) {
+    for (int i = 0; i < (int)_countof(wszReqStr); i++) {
       wszReqStr[i] = L'\0';
     }
-    for (int i = 0; i < 256; i++) {
+    for (int i = 0; i < (int)_countof(wszReqDex); i++) {
       wszReqDex[i] = L'\0';
     }
-    for (int i = 0; i < 256; i++) {
+    for (int i = 0; i < (int)_countof(wszWeaponDamage); i++) {
       wszWeaponDamage[i] = L'\0';
     }
-    for (int i = 0; i < 256; i++) {
+    for (int i = 0; i < (int)_countof(wszBlockChance); i++) {
       wszBlockChance[i] = L'\0';
     }
-    for (int i = 0; i < 256; i++) {
+    for (int i = 0; i < (int)_countof(wszDefenseRange); i++) {
       wszDefenseRange[i] = L'\0';
     }
-    for (int i = 0; i < 256; i++) {
+    for (int i = 0; i < (int)_countof(wszArmorClass); i++) {
       wszArmorClass[i] = L'\0';
     }
-    for (int i = 0; i < 1024; i++) {
+    for (int i = 0; i < (int)_countof(wszStatsBlock); i++) {
       wszStatsBlock[i] = L'\0';
     }
-    for (int i = 0; i < 256; i++) {
+    for (int i = 0; i < (int)_countof(wszAttackSpeed); i++) {
       wszAttackSpeed[i] = L'\0';
     }
-    for (int i = 0; i < 512; i++) {
+    for (int i = 0; i < (int)_countof(wszSetItemList); i++) {
       wszSetItemList[i] = L'\0';
     }
-    for (int i = 0; i < 1024; i++) {
+    for (int i = 0; i < (int)_countof(wszStatBuffs); i++) {
       wszStatBuffs[i] = L'\0';
     }
-    for (int i = 0; i < 512; i++) {
+    for (int i = 0; i < (int)_countof(wszItemBuffs); i++) {
       wszItemBuffs[i] = L'\0';
     }
-    for (int i = 0; i < 512; i++) {
+    for (int i = 0; i < (int)_countof(wszSetStateBuffs); i++) {
       wszSetStateBuffs[i] = L'\0';
     }
-    for (int i = 0; i < 256; i++) {
+    for (int i = 0; i < (int)_countof(wszClassReq); i++) {
       wszClassReq[i] = L'\0';
     }
 
@@ -6916,7 +6916,7 @@ void __stdcall ShowTransmogrifyTooltip() {
     int iLoopCounter;
     uint16_t* pwZeroCursor;
     int aTextHeight[2];
-    for (iLoopCounter = 0; iLoopCounter < 0x400; iLoopCounter++) {
+    for (iLoopCounter = 0; iLoopCounter < (int)_countof(__frame0.wszTextBuffer); iLoopCounter++) {
       __frame0.wszTextBuffer[iLoopCounter] = L'\0';
     }
 
@@ -6985,103 +6985,103 @@ void __stdcall LoadItemDesc(D2UnitStrc * pUnit, int32_t bUsePlayer) {
     // One index for every buffer-clearing loop below. codegen-chosen: shared loop index
     int i;
     uint16_t wszWorkBuf[1024];
-    for (i = 0; i < 1024; i++) {
+    for (i = 0; i < (int)_countof(wszWorkBuf); i++) {
       wszWorkBuf[i] = L'\0';
     }
 
     uint16_t szItemDescription[1024];
-    for (i = 0; i < 1024; i++) {
+    for (i = 0; i < (int)_countof(szItemDescription); i++) {
       szItemDescription[i] = L'\0';
     }
 
     uint16_t wszSocketFiller[512];
-    for (i = 0; i < 512; i++) {
+    for (i = 0; i < (int)_countof(wszSocketFiller); i++) {
       wszSocketFiller[i] = L'\0';
     }
 
     uint16_t wszCharmDesc[256];
-    for (i = 0; i < 256; i++) {
+    for (i = 0; i < (int)_countof(wszCharmDesc); i++) {
       wszCharmDesc[i] = L'\0';
     }
 
     uint16_t wszRunewordName[256];
-    for (i = 0; i < 256; i++) {
+    for (i = 0; i < (int)_countof(wszRunewordName); i++) {
       wszRunewordName[i] = L'\0';
     }
 
     uint16_t wszDurability[256];
-    for (i = 0; i < 256; i++) {
+    for (i = 0; i < (int)_countof(wszDurability); i++) {
       wszDurability[i] = L'\0';
     }
 
     uint16_t wszStackCount[256];
-    for (i = 0; i < 256; i++) {
+    for (i = 0; i < (int)_countof(wszStackCount); i++) {
       wszStackCount[i] = L'\0';
     }
 
     uint16_t wszReqStr[256];
-    for (i = 0; i < 256; i++) {
+    for (i = 0; i < (int)_countof(wszReqStr); i++) {
       wszReqStr[i] = L'\0';
     }
 
     uint16_t wszReqDex[256];
-    for (i = 0; i < 256; i++) {
+    for (i = 0; i < (int)_countof(wszReqDex); i++) {
       wszReqDex[i] = L'\0';
     }
 
     uint16_t wszWeaponDamage[256];
-    for (i = 0; i < 256; i++) {
+    for (i = 0; i < (int)_countof(wszWeaponDamage); i++) {
       wszWeaponDamage[i] = L'\0';
     }
 
     uint16_t wszBlockChance[256];
-    for (i = 0; i < 256; i++) {
+    for (i = 0; i < (int)_countof(wszBlockChance); i++) {
       wszBlockChance[i] = L'\0';
     }
 
     uint16_t wszDefenseRange[256];
-    for (i = 0; i < 256; i++) {
+    for (i = 0; i < (int)_countof(wszDefenseRange); i++) {
       wszDefenseRange[i] = L'\0';
     }
 
     uint16_t wszArmorClass[256];
-    for (i = 0; i < 256; i++) {
+    for (i = 0; i < (int)_countof(wszArmorClass); i++) {
       wszArmorClass[i] = L'\0';
     }
 
     uint16_t wszUnidentified[256];
-    for (i = 0; i < 256; i++) {
+    for (i = 0; i < (int)_countof(wszUnidentified); i++) {
       wszUnidentified[i] = L'\0';
     }
 
     uint16_t wszClassReq[256];
-    for (i = 0; i < 256; i++) {
+    for (i = 0; i < (int)_countof(wszClassReq); i++) {
       wszClassReq[i] = L'\0';
     }
 
     uint16_t wszEtherealSock[256];
-    for (i = 0; i < 256; i++) {
+    for (i = 0; i < (int)_countof(wszEtherealSock); i++) {
       wszEtherealSock[i] = L'\0';
     }
 
     uint16_t wszStatCost[256];
-    for (i = 0; i < 256; i++) {
+    for (i = 0; i < (int)_countof(wszStatCost); i++) {
       wszStatCost[i] = L'\0';
     }
 
     uint16_t wszAttackSpeed[1024];
-    for (i = 0; i < 1024; i++) {
+    for (i = 0; i < (int)_countof(wszAttackSpeed); i++) {
       wszAttackSpeed[i] = L'\0';
     }
 
     int nTooltipArg = 0;
     uint16_t szItemName[1024];
-    for (i = 0; i < 1024; i++) {
+    for (i = 0; i < (int)_countof(szItemName); i++) {
       szItemName[i] = L'\0';
     }
 
     uint16_t wszStatBuffs[4096];
-    for (i = 0; i < 4096; i++) {
+    for (i = 0; i < (int)_countof(wszStatBuffs); i++) {
       wszStatBuffs[i] = L'\0';
     }
 
@@ -7756,7 +7756,7 @@ void __stdcall DrawInventory() {
       if (pLocalPlayer) {
         char* pszName = GAME::Roster::GetPlayerRosterName(pLocalPlayer);
         if (pszName) {
-          D2Lang::Unicode::UNISYS::win2Unicode(wszPlayerName, pszName, 0x17);
+          D2Lang::Unicode::UNISYS::win2Unicode(wszPlayerName, pszName, _countof(wszPlayerName));
         }
       }
 
@@ -7783,14 +7783,14 @@ void __stdcall DrawInventory() {
       uint16_t wszGold[0xf];
       Fog::File::CONTAINER_InitializeBuffer(wszGold, 2, 0xf, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
       char szGold[16];
-      Storm::Source::SSTR::SStrPrintf(szGold, 0xf, "%d", GetTradeAcceptedFlags());
-      D2Lang::Unicode::UNISYS::win2Unicode(wszGold, szGold, 0xf);
+      Storm::Source::SSTR::SStrPrintf(szGold, sizeof(szGold) - 1, "%d", GetTradeAcceptedFlags());
+      D2Lang::Unicode::UNISYS::win2Unicode(wszGold, szGold, _countof(wszGold));
       D2Win::Src::D2WinFont::D2WinFontDrawText(wszGold, gnPanelOffsetX - D2Win::Src::D2WinFont::DrawText0(wszGold) + 0x124, 0x1b - gnPanelOffsetY, 0, 0);
 
       D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0x8a7), gnPanelOffsetX - D2Win::Src::D2WinFont::DrawText0(D2Lang::StrTable::strtable::GetLocaleString(0x8a7)) / 2 + 0xbb, 0xf2 - gnPanelOffsetY, 0, 0);
 
-      Storm::Source::SSTR::SStrPrintf(szGold, 0xf, "%d", GetTradePlayerGoldAmount());
-      D2Lang::Unicode::UNISYS::win2Unicode(wszGold, szGold, 0xf);
+      Storm::Source::SSTR::SStrPrintf(szGold, sizeof(szGold) - 1, "%d", GetTradePlayerGoldAmount());
+      D2Lang::Unicode::UNISYS::win2Unicode(wszGold, szGold, _countof(wszGold));
       D2Win::Src::D2WinFont::D2WinFontDrawText(wszGold, gnPanelOffsetX - D2Win::Src::D2WinFont::DrawText0(wszGold) + 0x124, 0xf2 - gnPanelOffsetY, 0, 0);
     }
 
@@ -8419,7 +8419,7 @@ void __stdcall ClickItemHandler(D2UIMouseMsgStrc * pMsg) {
       nClickResult = sClickItemLeft(pUnit, pInventory, nMouseX, nMouseY, (DWORD)pMsg->nWParam, (D2InventoryLayout*)&pInventoryGridScreenCoordinated, '\0');
       bHandled = TRUE;
     } else {
-      for (int nBodySlot = 0; nBodySlot < 11; ++nBodySlot) {
+      for (int nBodySlot = 0; nBodySlot < (int)_countof(gaPlayerBodySlotScreenCoords); ++nBodySlot) {
         if (nMouseX >= (int)gaPlayerBodySlotScreenCoords[nBodySlot].nLeft && nMouseX <= (int)gaPlayerBodySlotScreenCoords[nBodySlot].nRight && nMouseY >= (int)gaPlayerBodySlotScreenCoords[nBodySlot].nTop && nMouseY <= (int)gaPlayerBodySlotScreenCoords[nBodySlot].nBottom) {
           D2UnitStrc* pCursorItem = D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pInventory);
           if (Cursor::GetItemType() != 6 && Cursor::GetItemType() != 8) {
@@ -9247,7 +9247,7 @@ void __stdcall DrawMercInventory() {
 }
 
 void StaticInitGpInvRecipeScrollImage() {
-    for (int nIndex = 0; nIndex < 0x1000; nIndex++) {
+    for (int nIndex = 0; nIndex < (int)_countof(gpInvRecipeScrollImage); nIndex++) {
       gpInvRecipeScrollImage[nIndex] = 0;
     }
 }

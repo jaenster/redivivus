@@ -120,7 +120,7 @@ static int32_t sGetActIndexFromMouse(int32_t nMouseX, int32_t nMouseY) {
 }
 
 static int32_t sGetWaypointIndexFromMouse(int32_t nMouseX, int32_t nMouseY) {
-    for (int nIndex = 0; nIndex < 9; nIndex++) {
+    for (int nIndex = 0; nIndex < (int)_countof(gaWaypointListEntries); nIndex++) {
       if (gaWaypointListEntries[nIndex].bActivated && nMouseX > gaWaypointRowLayout[nIndex].nHitX && nMouseX < gaWaypointRowLayout[nIndex].nHitX + 0x118 && nMouseY > gaWaypointRowLayout[nIndex].nHitY && nMouseY < gaWaypointRowLayout[nIndex].nHitY + 0x1e) {
         return nIndex;
       }
@@ -291,7 +291,7 @@ void __stdcall PopulateList() {
     MaximumAmountOfWaypointInSelectedAct = 0;
     NoOtherWaypointAvailableBool = 0;
     eD2LevelId eCurrentLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(D2Common::Units::UnitGetRoom(UNIT::Player::GetPlayerUnitUI()));
-    for (int i = 0; i < 9; ++i) {
+    for (int i = 0; i < (int)_countof(gaWaypointListEntries); ++i) {
       gaWaypointListEntries[i].eLevelId = LEVEL_None;
       gaWaypointListEntries[i].bActivated = 0;
     }

@@ -3106,14 +3106,14 @@ static inline void SwapBytes(uint8_t * pA, uint8_t * pB) {
 void __thiscall WardenRC4Init(D2RC4StateStrc * pRc4State, uint8_t * pKey, uint32_t nKeyLength) {
     uint8_t nKeyIdx = 0;
     uint32_t i;
-    for (i = 0; i < 0x100; i++) {
+    for (i = 0; i < _countof(pRc4State->sbox); i++) {
       pRc4State->sbox[i] = (uint8_t)i;
     }
 
     uint8_t nSwapIdx = 0;
     pRc4State->nIndexI = 0;
     pRc4State->nIndexJ = 0;
-    for (i = 0; i < 0x100; i++) {
+    for (i = 0; i < _countof(pRc4State->sbox); i++) {
       nSwapIdx += pKey[nKeyIdx] + pRc4State->sbox[i];
       SwapBytes(&pRc4State->sbox[i], &pRc4State->sbox[nSwapIdx]);
       nKeyIdx = (nKeyIdx + 1) % nKeyLength;

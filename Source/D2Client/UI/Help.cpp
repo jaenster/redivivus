@@ -325,11 +325,11 @@ void __stdcall DrawHelpButtonTooltip() {
     int i;
     uint16_t wszTooltip[200];
     uint16_t wszKeyLine[30];
-    for (i = 0; i < 200; i++) {
+    for (i = 0; i < (int)_countof(wszTooltip); i++) {
       wszTooltip[i] = L'\0';
     }
 
-    for (int iFill = 0; iFill < 30; iFill++) {
+    for (int iFill = 0; iFill < (int)_countof(wszKeyLine); iFill++) {
       wszKeyLine[iFill] = L'\0';
     }
 
@@ -337,7 +337,7 @@ void __stdcall DrawHelpButtonTooltip() {
     D2Lang::Unicode::UNISYS::strcpy(wszTooltip, pKeyDescPrimary);
     uint16_t uVar1 = CmdTbl::GetKeyForCommand(6, 1);
     if (uVar1 != 0xffff) {
-      memset(wszKeyLine, 0, 0x3c);
+      memset(wszKeyLine, 0, sizeof(wszKeyLine));
       pKeyDescPrimary = CmdTbl::GetKeyDescForCommand(6, 1);
       D2Lang::Unicode::UNISYS::sprintf(0x1e, wszKeyLine, D2Lang::StrTable::strtable::GetLocaleString(0x1052), pKeyDescPrimary);
       D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, wszKeyLine);
@@ -345,7 +345,7 @@ void __stdcall DrawHelpButtonTooltip() {
 
     uVar1 = CmdTbl::GetKeyForCommand(6, 0);
     if (uVar1 != 0xffff) {
-      memset(wszKeyLine, 0, 0x3c);
+      memset(wszKeyLine, 0, sizeof(wszKeyLine));
       pKeyDescPrimary = CmdTbl::GetKeyDescForCommand(6, 0);
       D2Lang::Unicode::UNISYS::sprintf(0x1e, wszKeyLine, D2Lang::StrTable::strtable::GetLocaleString(0x1052), pKeyDescPrimary);
       D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, wszKeyLine);
@@ -428,7 +428,7 @@ void __stdcall InputHelpScrollButtonUp(D2UIMouseMsgStrc * pMsg) {
 int32_t __fastcall CenterTextAndGetX(uint16_t nStringId, int32_t nCenterX) {
     int i;
     uint16_t wszText[100];
-    for (i = 0; i < 0x64; i++) {
+    for (i = 0; i < (int)_countof(wszText); i++) {
       wszText[i] = L'\0';
     }
 
@@ -446,7 +446,7 @@ void __stdcall DrawHelpXpac() {
     uint16_t wszBuf2[100];
     uint16_t wszBuf1[100];
     uint16_t wszBuf[100];
-    for (i = 0; i < 0x64; i++) {
+    for (i = 0; i < (int)_countof(wszBuf); i++) {
       wszBuf[i] = L'\0';
     }
 
@@ -454,7 +454,7 @@ void __stdcall DrawHelpXpac() {
     D2Lang::Unicode::UNISYS::strcpy(wszBuf, pStr);
     int32_t nPrevFont = D2Win::Src::D2WinFont::DrawText0(wszBuf);
     D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0x1066), 0x17c - nPrevFont / 2, 0x11, 0, 0);
-    for (i = 0; i < 0x64; i++) {
+    for (i = 0; i < (int)_countof(wszBuf); i++) {
       wszBuf[i] = L'\0';
     }
 
@@ -463,28 +463,28 @@ void __stdcall DrawHelpXpac() {
     nPrevFont = D2Win::Src::D2WinFont::DrawText0(wszBuf);
     D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0x1030), 0x2bd - nPrevFont / 2, 0x49, 0, 0);
     nPrevFont = D2Win::Src::D2WinFont::SetAndReturnLastFont(5);
-    for (i = 0; i < 0x64; i++) {
+    for (i = 0; i < (int)_countof(wszBuf4); i++) {
       wszBuf4[i] = L'\0';
     }
 
     pStr = CmdTbl::GetKeyNameForCommand(0x22, 1);
     D2Lang::Unicode::UNISYS::sprintf(100, wszBuf4, D2Lang::StrTable::strtable::GetLocaleString(0x1067), pStr);
     D2Win::Src::D2WinFont::D2WinFontDrawText(wszBuf4, 0x75, 0x4e, 0, 0);
-    for (i = 0; i < 0x64; i++) {
+    for (i = 0; i < (int)_countof(wszBuf1); i++) {
       wszBuf1[i] = L'\0';
     }
 
     pStr = CmdTbl::GetKeyNameForCommand(0x25, 1);
     D2Lang::Unicode::UNISYS::sprintf(100, wszBuf1, D2Lang::StrTable::strtable::GetLocaleString(0x1068), pStr);
     D2Win::Src::D2WinFont::D2WinFontDrawText(wszBuf1, 0x75, 0x62, 0, 0);
-    for (i = 0; i < 0x64; i++) {
+    for (i = 0; i < (int)_countof(wszBuf2); i++) {
       wszBuf2[i] = L'\0';
     }
 
     pStr = CmdTbl::GetKeyNameForCommand(0x24, 1);
     D2Lang::Unicode::UNISYS::sprintf(100, wszBuf2, D2Lang::StrTable::strtable::GetLocaleString(0x1069), pStr);
     D2Win::Src::D2WinFont::D2WinFontDrawText(wszBuf2, 0x75, 0x76, 0, 0);
-    for (i = 0; i < 0x64; i++) {
+    for (i = 0; i < (int)_countof(wszBuf3); i++) {
       wszBuf3[i] = L'\0';
     }
 
@@ -494,14 +494,14 @@ void __stdcall DrawHelpXpac() {
     D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0x106b), 0x75, 0x9e, 0, 0);
     D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0x106c), 0x75, 0xb2, 0, 0);
     D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0x106d), 0x75, 0xc6, 0, 0);
-    for (i = 0; i < 0x64; i++) {
+    for (i = 0; i < (int)_countof(wszBuf5); i++) {
       wszBuf5[i] = L'\0';
     }
 
     pStr = CmdTbl::GetKeyNameForCommand(6, 1);
     D2Lang::Unicode::UNISYS::sprintf(100, wszBuf5, D2Lang::StrTable::strtable::GetLocaleString(0x106e), pStr);
     D2Win::Src::D2WinFont::D2WinFontDrawText(wszBuf5, 0x75, 0xda, 0, 0);
-    for (i = 0; i < 0x64; i++) {
+    for (i = 0; i < (int)_countof(wszBuf); i++) {
       wszBuf[i] = L'\0';
     }
 
@@ -509,7 +509,7 @@ void __stdcall DrawHelpXpac() {
     D2Lang::Unicode::UNISYS::strcpy(wszBuf, pStr);
     int32_t nLabelWidth = D2Win::Src::D2WinFont::DrawText0(wszBuf);
     D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0x106f), 0x3b - nLabelWidth / 2, 0x1e1, 0, 0);
-    for (i = 0; i < 0x64; i++) {
+    for (i = 0; i < (int)_countof(wszBuf); i++) {
       wszBuf[i] = L'\0';
     }
 
@@ -517,7 +517,7 @@ void __stdcall DrawHelpXpac() {
     D2Lang::Unicode::UNISYS::strcpy(wszBuf, pStr);
     nLabelWidth = D2Win::Src::D2WinFont::DrawText0(wszBuf);
     D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0x1070), 0x86 - nLabelWidth / 2, 0x19a, 0, 0);
-    for (i = 0; i < 0x64; i++) {
+    for (i = 0; i < (int)_countof(wszBuf); i++) {
       wszBuf[i] = L'\0';
     }
 
@@ -525,7 +525,7 @@ void __stdcall DrawHelpXpac() {
     D2Lang::Unicode::UNISYS::strcpy(wszBuf, pStr);
     nLabelWidth = D2Win::Src::D2WinFont::DrawText0(wszBuf);
     D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0x1071), 0x86 - nLabelWidth / 2, 0x1a9, 0, 0);
-    for (i = 0; i < 0x64; i++) {
+    for (i = 0; i < (int)_countof(wszBuf); i++) {
       wszBuf[i] = L'\0';
     }
 
@@ -533,7 +533,7 @@ void __stdcall DrawHelpXpac() {
     D2Lang::Unicode::UNISYS::strcpy(wszBuf, pStr);
     nLabelWidth = D2Win::Src::D2WinFont::DrawText0(wszBuf);
     D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0x1072), 0x86 - nLabelWidth / 2, 0x1b8, 0, 0);
-    for (i = 0; i < 0x64; i++) {
+    for (i = 0; i < (int)_countof(wszBuf); i++) {
       wszBuf[i] = L'\0';
     }
 
@@ -541,7 +541,7 @@ void __stdcall DrawHelpXpac() {
     D2Lang::Unicode::UNISYS::strcpy(wszBuf, pStr);
     nLabelWidth = D2Win::Src::D2WinFont::DrawText0(wszBuf);
     D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0xf92), 0xde - nLabelWidth / 2, 0x177, 0, 0);
-    for (i = 0; i < 0x64; i++) {
+    for (i = 0; i < (int)_countof(wszBuf); i++) {
       wszBuf[i] = L'\0';
     }
 
@@ -549,7 +549,7 @@ void __stdcall DrawHelpXpac() {
     D2Lang::Unicode::UNISYS::strcpy(wszBuf, pStr);
     nLabelWidth = D2Win::Src::D2WinFont::DrawText0(wszBuf) / 2;
     D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0x1074), 0x108 - nLabelWidth, 0x1fa, 0, 0);
-    for (i = 0; i < 0x64; i++) {
+    for (i = 0; i < (int)_countof(wszBuf); i++) {
       wszBuf[i] = L'\0';
     }
 
@@ -557,7 +557,7 @@ void __stdcall DrawHelpXpac() {
     D2Lang::Unicode::UNISYS::strcpy(wszBuf, pStr);
     nLabelWidth = D2Win::Src::D2WinFont::DrawText0(wszBuf);
     D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0x1075), 0x108 - nLabelWidth / 2, 0x209, 0, 0);
-    for (i = 0; i < 0x64; i++) {
+    for (i = 0; i < (int)_countof(wszBuf); i++) {
       wszBuf[i] = L'\0';
     }
 
@@ -565,7 +565,7 @@ void __stdcall DrawHelpXpac() {
     D2Lang::Unicode::UNISYS::strcpy(wszBuf, pStr);
     nLabelWidth = D2Win::Src::D2WinFont::DrawText0(wszBuf);
     D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0x1076), 0x13a - nLabelWidth / 2, 0x1e1, 0, 0);
-    for (i = 0; i < 0x64; i++) {
+    for (i = 0; i < (int)_countof(wszBuf); i++) {
       wszBuf[i] = L'\0';
     }
 
@@ -573,7 +573,7 @@ void __stdcall DrawHelpXpac() {
     D2Lang::Unicode::UNISYS::strcpy(wszBuf, pStr);
     nLabelWidth = D2Win::Src::D2WinFont::DrawText0(wszBuf);
     D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0x1077), 0x171 - nLabelWidth / 2, 0x1f9, 0, 0);
-    for (i = 0; i < 0x64; i++) {
+    for (i = 0; i < (int)_countof(wszBuf); i++) {
       wszBuf[i] = L'\0';
     }
 
@@ -581,7 +581,7 @@ void __stdcall DrawHelpXpac() {
     D2Lang::Unicode::UNISYS::strcpy(wszBuf, pStr);
     nLabelWidth = D2Win::Src::D2WinFont::DrawText0(wszBuf);
     D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0x1078), 0x171 - nLabelWidth / 2, 0x208, 0, 0);
-    for (i = 0; i < 0x64; i++) {
+    for (i = 0; i < (int)_countof(wszBuf); i++) {
       wszBuf[i] = L'\0';
     }
 
@@ -589,7 +589,7 @@ void __stdcall DrawHelpXpac() {
     D2Lang::Unicode::UNISYS::strcpy(wszBuf, pStr);
     nLabelWidth = D2Win::Src::D2WinFont::DrawText0(wszBuf);
     D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0x1079), 0x1c1 - nLabelWidth / 2, 0x191, 0, 0);
-    for (i = 0; i < 0x64; i++) {
+    for (i = 0; i < (int)_countof(wszBuf); i++) {
       wszBuf[i] = L'\0';
     }
 
@@ -597,7 +597,7 @@ void __stdcall DrawHelpXpac() {
     D2Lang::Unicode::UNISYS::strcpy(wszBuf, pStr);
     nLabelWidth = D2Win::Src::D2WinFont::DrawText0(wszBuf);
     D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0x107a), 0x1c1 - nLabelWidth / 2, 0x1a0, 0, 0);
-    for (i = 0; i < 0x64; i++) {
+    for (i = 0; i < (int)_countof(wszBuf); i++) {
       wszBuf[i] = L'\0';
     }
 
@@ -605,7 +605,7 @@ void __stdcall DrawHelpXpac() {
     D2Lang::Unicode::UNISYS::strcpy(wszBuf, pStr);
     nLabelWidth = D2Win::Src::D2WinFont::DrawText0(wszBuf);
     D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0x107b), 0x1c1 - nLabelWidth / 2, 0x1af, 0, 0);
-    for (i = 0; i < 0x64; i++) {
+    for (i = 0; i < (int)_countof(wszBuf); i++) {
       wszBuf[i] = L'\0';
     }
 
@@ -613,7 +613,7 @@ void __stdcall DrawHelpXpac() {
     D2Lang::Unicode::UNISYS::strcpy(wszBuf, pStr);
     nLabelWidth = D2Win::Src::D2WinFont::DrawText0(wszBuf);
     D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0x107c), 0x1c1 - nLabelWidth / 2, 0x1be, 0, 0);
-    for (i = 0; i < 0x64; i++) {
+    for (i = 0; i < (int)_countof(wszBuf); i++) {
       wszBuf[i] = L'\0';
     }
 
@@ -621,7 +621,7 @@ void __stdcall DrawHelpXpac() {
     D2Lang::Unicode::UNISYS::strcpy(wszBuf, pStr);
     nLabelWidth = D2Win::Src::D2WinFont::DrawText0(wszBuf);
     D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0x107d), 0x216 - nLabelWidth / 2, 0x208, 0, 0);
-    for (i = 0; i < 0x64; i++) {
+    for (i = 0; i < (int)_countof(wszBuf); i++) {
       wszBuf[i] = L'\0';
     }
 
@@ -629,7 +629,7 @@ void __stdcall DrawHelpXpac() {
     D2Lang::Unicode::UNISYS::strcpy(wszBuf, pStr);
     nLabelWidth = D2Win::Src::D2WinFont::DrawText0(wszBuf) / 2;
     D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0xf93), 0x23c - nLabelWidth, 0x177, 0, 0);
-    for (i = 0; i < 0x64; i++) {
+    for (i = 0; i < (int)_countof(wszBuf); i++) {
       wszBuf[i] = L'\0';
     }
 
@@ -637,7 +637,7 @@ void __stdcall DrawHelpXpac() {
     D2Lang::Unicode::UNISYS::strcpy(wszBuf, pStr);
     nLabelWidth = D2Win::Src::D2WinFont::DrawText0(wszBuf);
     D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0x1073), 0x2a2 - nLabelWidth / 2, 0x19a, 0, 0);
-    for (i = 0; i < 0x64; i++) {
+    for (i = 0; i < (int)_countof(wszBuf); i++) {
       wszBuf[i] = L'\0';
     }
 
@@ -645,7 +645,7 @@ void __stdcall DrawHelpXpac() {
     D2Lang::Unicode::UNISYS::strcpy(wszBuf, pStr);
     nLabelWidth = D2Win::Src::D2WinFont::DrawText0(wszBuf);
     D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0x1071), 0x2a2 - nLabelWidth / 2, 0x1a9, 0, 0);
-    for (i = 0; i < 0x64; i++) {
+    for (i = 0; i < (int)_countof(wszBuf); i++) {
       wszBuf[i] = L'\0';
     }
 
@@ -653,7 +653,7 @@ void __stdcall DrawHelpXpac() {
     D2Lang::Unicode::UNISYS::strcpy(wszBuf, pStr);
     nLabelWidth = D2Win::Src::D2WinFont::DrawText0(wszBuf);
     D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0x1072), 0x2a2 - nLabelWidth / 2, 0x1b8, 0, 0);
-    for (i = 0; i < 0x64; i++) {
+    for (i = 0; i < (int)_countof(wszBuf); i++) {
       wszBuf[i] = L'\0';
     }
 
@@ -672,7 +672,7 @@ void __stdcall DrawHelpClassic() {
     uint16_t wszBuf2[100];
     uint16_t wszBuf1[100];
     uint16_t wszBuf[100];
-    for (i = 0; i < 0x64; i++) {
+    for (i = 0; i < (int)_countof(wszBuf); i++) {
       wszBuf[i] = L'\0';
     }
 
@@ -680,7 +680,7 @@ void __stdcall DrawHelpClassic() {
     D2Lang::Unicode::UNISYS::strcpy(wszBuf, pDst);
     int32_t nPrevFont = D2Win::Src::D2WinFont::DrawText0(wszBuf);
     D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0x1066), 0x131 - nPrevFont / 2, 0x11, 0, 0);
-    for (i = 0; i < 0x64; i++) {
+    for (i = 0; i < (int)_countof(wszBuf); i++) {
       wszBuf[i] = L'\0';
     }
 
@@ -689,28 +689,28 @@ void __stdcall DrawHelpClassic() {
     nPrevFont = D2Win::Src::D2WinFont::DrawText0(wszBuf);
     D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0x1030), 0x21d - nPrevFont / 2, 0x49, 0, 0);
     nPrevFont = D2Win::Src::D2WinFont::SetAndReturnLastFont(5);
-    for (i = 0; i < 0x64; i++) {
+    for (i = 0; i < (int)_countof(wszBuf4); i++) {
       wszBuf4[i] = L'\0';
     }
 
     pDst = CmdTbl::GetKeyNameForCommand(0x22, 1);
     D2Lang::Unicode::UNISYS::sprintf(100, wszBuf4, D2Lang::StrTable::strtable::GetLocaleString(0x1067), pDst);
     D2Win::Src::D2WinFont::D2WinFontDrawText(wszBuf4, 0x75, 0x4e, 0, 0);
-    for (i = 0; i < 0x64; i++) {
+    for (i = 0; i < (int)_countof(wszBuf1); i++) {
       wszBuf1[i] = L'\0';
     }
 
     pDst = CmdTbl::GetKeyNameForCommand(0x25, 1);
     D2Lang::Unicode::UNISYS::sprintf(100, wszBuf1, D2Lang::StrTable::strtable::GetLocaleString(0x1068), pDst);
     D2Win::Src::D2WinFont::D2WinFontDrawText(wszBuf1, 0x75, 0x62, 0, 0);
-    for (i = 0; i < 0x64; i++) {
+    for (i = 0; i < (int)_countof(wszBuf2); i++) {
       wszBuf2[i] = L'\0';
     }
 
     pDst = CmdTbl::GetKeyNameForCommand(0x24, 1);
     D2Lang::Unicode::UNISYS::sprintf(100, wszBuf2, D2Lang::StrTable::strtable::GetLocaleString(0x1069), pDst);
     D2Win::Src::D2WinFont::D2WinFontDrawText(wszBuf2, 0x75, 0x76, 0, 0);
-    for (i = 0; i < 0x64; i++) {
+    for (i = 0; i < (int)_countof(wszBuf3); i++) {
       wszBuf3[i] = L'\0';
     }
 
@@ -720,14 +720,14 @@ void __stdcall DrawHelpClassic() {
     D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0x106b), 0x75, 0x9e, 0, 0);
     D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0x106c), 0x75, 0xb2, 0, 0);
     D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0x106d), 0x75, 0xc6, 0, 0);
-    for (i = 0; i < 0x64; i++) {
+    for (i = 0; i < (int)_countof(wszBuf5); i++) {
       wszBuf5[i] = L'\0';
     }
 
     pDst = CmdTbl::GetKeyNameForCommand(6, 1);
     D2Lang::Unicode::UNISYS::sprintf(100, wszBuf5, D2Lang::StrTable::strtable::GetLocaleString(0x106e), pDst);
     D2Win::Src::D2WinFont::D2WinFontDrawText(wszBuf5, 0x75, 0xda, 0, 0);
-    for (i = 0; i < 0x64; i++) {
+    for (i = 0; i < (int)_countof(wszBuf); i++) {
       wszBuf[i] = L'\0';
     }
 
@@ -735,7 +735,7 @@ void __stdcall DrawHelpClassic() {
     D2Lang::Unicode::UNISYS::strcpy(wszBuf, pDst);
     int32_t nTextWidth = D2Win::Src::D2WinFont::DrawText0(wszBuf);
     D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0x106f), 0x37 - nTextWidth / 2, 0x168, 0, 0);
-    for (i = 0; i < 0x64; i++) {
+    for (i = 0; i < (int)_countof(wszBuf); i++) {
       wszBuf[i] = L'\0';
     }
 
@@ -743,7 +743,7 @@ void __stdcall DrawHelpClassic() {
     D2Lang::Unicode::UNISYS::strcpy(wszBuf, pDst);
     nTextWidth = D2Win::Src::D2WinFont::DrawText0(wszBuf);
     D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0x1070), 0x83 - nTextWidth / 2, 0x122, 0, 0);
-    for (i = 0; i < 0x64; i++) {
+    for (i = 0; i < (int)_countof(wszBuf); i++) {
       wszBuf[i] = L'\0';
     }
 
@@ -751,7 +751,7 @@ void __stdcall DrawHelpClassic() {
     D2Lang::Unicode::UNISYS::strcpy(wszBuf, pDst);
     nTextWidth = D2Win::Src::D2WinFont::DrawText0(wszBuf);
     D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0x1071), 0x83 - nTextWidth / 2, 0x131, 0, 0);
-    for (i = 0; i < 0x64; i++) {
+    for (i = 0; i < (int)_countof(wszBuf); i++) {
       wszBuf[i] = L'\0';
     }
 
@@ -759,7 +759,7 @@ void __stdcall DrawHelpClassic() {
     D2Lang::Unicode::UNISYS::strcpy(wszBuf, pDst);
     nTextWidth = D2Win::Src::D2WinFont::DrawText0(wszBuf);
     D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0x1072), 0x83 - nTextWidth / 2, 0x140, 0, 0);
-    for (i = 0; i < 0x64; i++) {
+    for (i = 0; i < (int)_countof(wszBuf); i++) {
       wszBuf[i] = L'\0';
     }
 
@@ -767,7 +767,7 @@ void __stdcall DrawHelpClassic() {
     D2Lang::Unicode::UNISYS::strcpy(wszBuf, pDst);
     nTextWidth = D2Win::Src::D2WinFont::DrawText0(wszBuf);
     D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0x1074), 0xb6 - nTextWidth / 2, 0x181, 0, 0);
-    for (i = 0; i < 0x64; i++) {
+    for (i = 0; i < (int)_countof(wszBuf); i++) {
       wszBuf[i] = L'\0';
     }
 
@@ -775,7 +775,7 @@ void __stdcall DrawHelpClassic() {
     D2Lang::Unicode::UNISYS::strcpy(wszBuf, pDst);
     nTextWidth = D2Win::Src::D2WinFont::DrawText0(wszBuf) / 2;
     D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0x1075), 0xb6 - nTextWidth, 400, 0, 0);
-    for (i = 0; i < 0x64; i++) {
+    for (i = 0; i < (int)_countof(wszBuf); i++) {
       wszBuf[i] = L'\0';
     }
 
@@ -783,7 +783,7 @@ void __stdcall DrawHelpClassic() {
     D2Lang::Unicode::UNISYS::strcpy(wszBuf, pDst);
     nTextWidth = D2Win::Src::D2WinFont::DrawText0(wszBuf);
     D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0x1076), 0xe7 - nTextWidth / 2, 0x168, 0, 0);
-    for (i = 0; i < 0x64; i++) {
+    for (i = 0; i < (int)_countof(wszBuf); i++) {
       wszBuf[i] = L'\0';
     }
 
@@ -791,7 +791,7 @@ void __stdcall DrawHelpClassic() {
     D2Lang::Unicode::UNISYS::strcpy(wszBuf, pDst);
     nTextWidth = D2Win::Src::D2WinFont::DrawText0(wszBuf);
     D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0x1077), 0x120 - nTextWidth / 2, 0x181, 0, 0);
-    for (i = 0; i < 0x64; i++) {
+    for (i = 0; i < (int)_countof(wszBuf); i++) {
       wszBuf[i] = L'\0';
     }
 
@@ -799,7 +799,7 @@ void __stdcall DrawHelpClassic() {
     D2Lang::Unicode::UNISYS::strcpy(wszBuf, pDst);
     nTextWidth = D2Win::Src::D2WinFont::DrawText0(wszBuf);
     D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0x1078), 0x120 - nTextWidth / 2, 400, 0, 0);
-    for (i = 0; i < 0x64; i++) {
+    for (i = 0; i < (int)_countof(wszBuf); i++) {
       wszBuf[i] = L'\0';
     }
 
@@ -807,7 +807,7 @@ void __stdcall DrawHelpClassic() {
     D2Lang::Unicode::UNISYS::strcpy(wszBuf, pDst);
     nTextWidth = D2Win::Src::D2WinFont::DrawText0(wszBuf);
     D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0x1079), 0x162 - nTextWidth / 2, 0x113, 0, 0);
-    for (i = 0; i < 0x64; i++) {
+    for (i = 0; i < (int)_countof(wszBuf); i++) {
       wszBuf[i] = L'\0';
     }
 
@@ -815,7 +815,7 @@ void __stdcall DrawHelpClassic() {
     D2Lang::Unicode::UNISYS::strcpy(wszBuf, pDst);
     nTextWidth = D2Win::Src::D2WinFont::DrawText0(wszBuf);
     D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0x107a), 0x162 - nTextWidth / 2, 0x122, 0, 0);
-    for (i = 0; i < 0x64; i++) {
+    for (i = 0; i < (int)_countof(wszBuf); i++) {
       wszBuf[i] = L'\0';
     }
 
@@ -823,7 +823,7 @@ void __stdcall DrawHelpClassic() {
     D2Lang::Unicode::UNISYS::strcpy(wszBuf, pDst);
     nTextWidth = D2Win::Src::D2WinFont::DrawText0(wszBuf);
     D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0x107b), 0x162 - nTextWidth / 2, 0x131, 0, 0);
-    for (i = 0; i < 0x64; i++) {
+    for (i = 0; i < (int)_countof(wszBuf); i++) {
       wszBuf[i] = L'\0';
     }
 
@@ -831,7 +831,7 @@ void __stdcall DrawHelpClassic() {
     D2Lang::Unicode::UNISYS::strcpy(wszBuf, pDst);
     nTextWidth = D2Win::Src::D2WinFont::DrawText0(wszBuf);
     D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0x107c), 0x162 - nTextWidth / 2, 0x140, 0, 0);
-    for (i = 0; i < 0x64; i++) {
+    for (i = 0; i < (int)_countof(wszBuf); i++) {
       wszBuf[i] = L'\0';
     }
 
@@ -839,7 +839,7 @@ void __stdcall DrawHelpClassic() {
     D2Lang::Unicode::UNISYS::strcpy(wszBuf, pDst);
     nTextWidth = D2Win::Src::D2WinFont::DrawText0(wszBuf);
     D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0x107d), 0x1c1 - nTextWidth / 2, 400, 0, 0);
-    for (i = 0; i < 0x64; i++) {
+    for (i = 0; i < (int)_countof(wszBuf); i++) {
       wszBuf[i] = L'\0';
     }
 
@@ -847,7 +847,7 @@ void __stdcall DrawHelpClassic() {
     D2Lang::Unicode::UNISYS::strcpy(wszBuf, pDst);
     nTextWidth = D2Win::Src::D2WinFont::DrawText0(wszBuf);
     D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0x1073), 0x1fb - nTextWidth / 2, 0x122, 0, 0);
-    for (i = 0; i < 0x64; i++) {
+    for (i = 0; i < (int)_countof(wszBuf); i++) {
       wszBuf[i] = L'\0';
     }
 
@@ -855,7 +855,7 @@ void __stdcall DrawHelpClassic() {
     D2Lang::Unicode::UNISYS::strcpy(wszBuf, pDst);
     nTextWidth = D2Win::Src::D2WinFont::DrawText0(wszBuf) / 2;
     D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0x1071), 0x1fb - nTextWidth, 0x131, 0, 0);
-    for (i = 0; i < 0x64; i++) {
+    for (i = 0; i < (int)_countof(wszBuf); i++) {
       wszBuf[i] = L'\0';
     }
 
@@ -863,7 +863,7 @@ void __stdcall DrawHelpClassic() {
     D2Lang::Unicode::UNISYS::strcpy(wszBuf, pDst);
     nTextWidth = D2Win::Src::D2WinFont::DrawText0(wszBuf);
     D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0x1072), 0x1fb - nTextWidth / 2, 0x140, 0, 0);
-    for (i = 0; i < 0x64; i++) {
+    for (i = 0; i < (int)_countof(wszBuf); i++) {
       wszBuf[i] = L'\0';
     }
 

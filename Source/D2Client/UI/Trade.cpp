@@ -415,9 +415,9 @@ void __fastcall SCmdTradeRequest(uint8_t * pBytes) {
 // 1.14d mac: 000f4678
 void __fastcall HandleTradeGoldUpdate(uint8_t * pPacket) {
     char szTraderName[16];
-    memcpy(szTraderName, pPacket + 1, 0x10);
+    memcpy(szTraderName, pPacket + 1, sizeof(szTraderName));
     szTraderName[15] = 0;
-    D2Lang::Unicode::UNISYS::win2Unicode((uint16_t*)gwszTradePartnerName, szTraderName, 0x10);
+    D2Lang::Unicode::UNISYS::win2Unicode((uint16_t*)gwszTradePartnerName, szTraderName, _countof(gwszTradePartnerName));
     gnTradeGoldUpdateBuffer = *(uint32_t*)(pPacket + 0x11);
 }
 
@@ -440,7 +440,7 @@ void __stdcall CancelTrade() {
 }
 
 void StaticInitGwszTradePartnerName() {
-    memset(gwszTradePartnerName, 0, 16 * sizeof(gwszTradePartnerName[0]));
+    memset(gwszTradePartnerName, 0, sizeof(gwszTradePartnerName));
 }
 
 } // namespace D2Client::UI::Trade

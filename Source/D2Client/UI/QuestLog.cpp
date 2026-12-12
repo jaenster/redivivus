@@ -1041,7 +1041,7 @@ void __stdcall ResetQuestSelections() {
 }
 
 static int32_t __fastcall FindQuestIndexById(int32_t nQuestId) {
-    for (int nIndex = 0; nIndex < 41; nIndex++) {
+    for (int nIndex = 0; nIndex < (int)_countof(gaQuestInfoTable); nIndex++) {
       if (gaQuestInfoTable[nIndex].nStringIndex == nQuestId) {
         return nIndex;
       }
@@ -1052,7 +1052,7 @@ static int32_t __fastcall FindQuestIndexById(int32_t nQuestId) {
 
 // The quest table row of a quest, or -1.
 static inline int32_t FindQuestIndexByQuestId(int32_t nQuestId) {
-    for (int nIndex = 0; nIndex < 41; nIndex++) {
+    for (int nIndex = 0; nIndex < (int)_countof(gaQuestInfoTable); nIndex++) {
       if (gaQuestInfoTable[nIndex].nQuestId == nQuestId) {
         return nIndex;
       }
@@ -1108,7 +1108,7 @@ static void sPopulateQuestEntry(D2QuestLogEntryStrc * pEntry) {
     } else if (pTexts == gaQuestDescData_SevenTombs && !bCompleted && !bJustCompleted
         && (D2Common::QuestRecord::GetQuestState(pQuestInfo, QUEST_TheArcaneSanctuary, QUESTSTATE_Completed) || D2Common::QuestRecord::GetQuestState(pQuestInfo, QUEST_TheArcaneSanctuary, QUESTSTATE_JustCompleted)) && nStep == 1) {
         pEntry->wTitleStringId = pTexts[0];
-        D2Lang::Unicode::UNISYS::strncpy(pEntry->wszDescription, D2Lang::StrTable::strtable::GetLocaleString(pTexts[7 * 2 + 1]), 300);
+        D2Lang::Unicode::UNISYS::strncpy(pEntry->wszDescription, D2Lang::StrTable::strtable::GetLocaleString(pTexts[7 * 2 + 1]), (sizeof(pEntry->wszDescription) / sizeof(pEntry->wszDescription[0])));
         pEntry->wszDescription[299] = L'\0';
         nStep = 7;
         gQuestLog.anQuestStepArray2[nIndex] = nStep;
@@ -1119,7 +1119,7 @@ static void sPopulateQuestEntry(D2QuestLogEntryStrc * pEntry) {
         return;
     } else if (pTexts == gaQuestDescData_SevenTombs && !bCompleted && !bJustCompleted && D2Common::QuestRecord::GetQuestState(pQuestInfo, QUEST_TheSevenTombs, QUESTSTATE_Step0x03) == 1) {
         pEntry->wTitleStringId = pTexts[0];
-        D2Lang::Unicode::UNISYS::strncpy(pEntry->wszDescription, D2Lang::StrTable::strtable::GetLocaleString(pTexts[5 * 2 + 1]), 300);
+        D2Lang::Unicode::UNISYS::strncpy(pEntry->wszDescription, D2Lang::StrTable::strtable::GetLocaleString(pTexts[5 * 2 + 1]), (sizeof(pEntry->wszDescription) / sizeof(pEntry->wszDescription[0])));
         pEntry->wszDescription[299] = L'\0';
         nStep = 5;
         gQuestLog.anQuestStepArray2[nIndex] = nStep;
@@ -1130,7 +1130,7 @@ static void sPopulateQuestEntry(D2QuestLogEntryStrc * pEntry) {
         return;
     } else if (pTexts == gaQuestDescData_SevenTombs && !bCompleted && !bJustCompleted && D2Common::QuestRecord::GetQuestState(pQuestInfo, QUEST_TheSevenTombs, QUESTSTATE_Step0x04) == 1) {
         pEntry->wTitleStringId = pTexts[0];
-        D2Lang::Unicode::UNISYS::strncpy(pEntry->wszDescription, D2Lang::StrTable::strtable::GetLocaleString(pTexts[6 * 2 + 1]), 300);
+        D2Lang::Unicode::UNISYS::strncpy(pEntry->wszDescription, D2Lang::StrTable::strtable::GetLocaleString(pTexts[6 * 2 + 1]), (sizeof(pEntry->wszDescription) / sizeof(pEntry->wszDescription[0])));
         pEntry->wszDescription[299] = L'\0';
         nStep = 6;
         gQuestLog.anQuestStepArray2[nIndex] = nStep;
@@ -1143,7 +1143,7 @@ static void sPopulateQuestEntry(D2QuestLogEntryStrc * pEntry) {
       nStep = (uint8_t)pTexts[2] + 1;
       pEntry->wTitleStringId = pTexts[0];
       uint16_t* pStepIds = &pTexts[nStep * 2];
-      D2Lang::Unicode::UNISYS::strncpy(pEntry->wszDescription, D2Lang::StrTable::strtable::GetLocaleString(pStepIds[1]), 300);
+      D2Lang::Unicode::UNISYS::strncpy(pEntry->wszDescription, D2Lang::StrTable::strtable::GetLocaleString(pStepIds[1]), (sizeof(pEntry->wszDescription) / sizeof(pEntry->wszDescription[0])));
       pEntry->wszDescription[299] = L'\0';
       pEntry->bStepAdvanced = nStep != gQuestLog.anQuestStepArray2[nIndex];
       uint16_t wDescStringId = pStepIds[2];
@@ -1170,7 +1170,7 @@ static void sPopulateQuestEntry(D2QuestLogEntryStrc * pEntry) {
       }
 
       pEntry->wTitleStringId = pTexts[0];
-      D2Lang::Unicode::UNISYS::strncpy(pEntry->wszDescription, D2Lang::StrTable::strtable::GetLocaleString(nStringId), 300);
+      D2Lang::Unicode::UNISYS::strncpy(pEntry->wszDescription, D2Lang::StrTable::strtable::GetLocaleString(nStringId), (sizeof(pEntry->wszDescription) / sizeof(pEntry->wszDescription[0])));
       pEntry->wszDescription[299] = L'\0';
       pEntry->wDescStringId = pTexts[1];
       gQuestLog.anQuestStepArray2[nIndex] = nStep;
@@ -1203,7 +1203,7 @@ static void sPopulateQuestEntry(D2QuestLogEntryStrc * pEntry) {
       }
 
       pEntry->wTitleStringId = pTexts[0];
-      D2Lang::Unicode::UNISYS::strncpy(pEntry->wszDescription, D2Lang::StrTable::strtable::GetLocaleString(pStepIds[1]), 300);
+      D2Lang::Unicode::UNISYS::strncpy(pEntry->wszDescription, D2Lang::StrTable::strtable::GetLocaleString(pStepIds[1]), (sizeof(pEntry->wszDescription) / sizeof(pEntry->wszDescription[0])));
       pEntry->wszDescription[299] = L'\0';
       pEntry->wDescStringId = pStepIds[2];
       gQuestLog.anQuestStepArray2[nIndex] = nNewStep;
@@ -1223,14 +1223,14 @@ static void sPopulateQuestEntry(D2QuestLogEntryStrc * pEntry) {
         uint16_t* pwszStep = D2Lang::StrTable::strtable::GetLocaleString(pTexts[nStepIndex * 2 + 1]);
         // codegen-chosen: the two counted steps tested as an if on the step less one, not a switch
         if (nStepIndex - 1 != 2 && nStepIndex - 1 != 3) {
-          D2Lang::Unicode::UNISYS::strncpy(pEntry->wszDescription, pwszStep, 300);
+          D2Lang::Unicode::UNISYS::strncpy(pEntry->wszDescription, pwszStep, (sizeof(pEntry->wszDescription) / sizeof(pEntry->wszDescription[0])));
           pEntry->wszDescription[299] = L'\0';
         } else if (pTexts[0] == 0xe82 && gQuestLog.MonstersleftInDenOfEvil > 1) {
           uint16_t wszNumber[10];
           Fog::File::CONTAINER_InitializeBuffer(wszNumber, 2, 10, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
           char szNumber[6];
           sprintf(szNumber, "%d", QUESTLOG_GetDenMonstersLeft(pTexts));
-          D2Lang::toUnicode(wszNumber, szNumber, 9);
+          D2Lang::toUnicode(wszNumber, szNumber, _countof(wszNumber) - 1);
           D2Lang::Unicode::UNISYS::strcpy(pEntry->wszDescription, pwszStep);
           if (D2Lang::Unicode::UNISYS::strlen(pwszStep) >= 0x118) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4fa);
@@ -1240,7 +1240,7 @@ static void sPopulateQuestEntry(D2QuestLogEntryStrc * pEntry) {
           D2Lang::Unicode::UNISYS::toUnicode(pEntry->wszDescription, wszNumber);
         } else {
           pwszStep = D2Lang::StrTable::strtable::GetLocaleString(0xe9b);
-          D2Lang::Unicode::UNISYS::strncpy(pEntry->wszDescription, pwszStep, 300);
+          D2Lang::Unicode::UNISYS::strncpy(pEntry->wszDescription, pwszStep, (sizeof(pEntry->wszDescription) / sizeof(pEntry->wszDescription[0])));
           pEntry->wszDescription[299] = L'\0';
         }
 
@@ -1274,10 +1274,10 @@ static void sPopulateQuestEntry(D2QuestLogEntryStrc * pEntry) {
         }
       }
 
-      D2Lang::Unicode::UNISYS::strncpy(pEntry->wszDescription, D2Lang::StrTable::strtable::GetLocaleString(nStringId), 300);
+      D2Lang::Unicode::UNISYS::strncpy(pEntry->wszDescription, D2Lang::StrTable::strtable::GetLocaleString(nStringId), (sizeof(pEntry->wszDescription) / sizeof(pEntry->wszDescription[0])));
       if (pTexts[0] == 0x585e && (uint16_t)nStringId == 0x5860) {
         if (!gQuestLog.pQuestLogData) {
-          D2Lang::Unicode::UNISYS::strncpy(pEntry->wszDescription, D2Lang::StrTable::strtable::GetLocaleString(0xe91), 300);
+          D2Lang::Unicode::UNISYS::strncpy(pEntry->wszDescription, D2Lang::StrTable::strtable::GetLocaleString(0xe91), (sizeof(pEntry->wszDescription) / sizeof(pEntry->wszDescription[0])));
         } else {
           D2Lang::Unicode::UNISYS::sprintf(300, pEntry->wszDescription, D2Lang::StrTable::strtable::GetLocaleString(0x5860), gQuestLog.pQuestLogData);
         }
@@ -1314,7 +1314,7 @@ static void sPopulateQuestEntry(D2QuestLogEntryStrc * pEntry) {
           nNoneStringId = 0xe91;
         }
 
-        D2Lang::Unicode::UNISYS::strncpy(pEntry->wszDescription, D2Lang::StrTable::strtable::GetLocaleString(nNoneStringId), 300);
+        D2Lang::Unicode::UNISYS::strncpy(pEntry->wszDescription, D2Lang::StrTable::strtable::GetLocaleString(nNoneStringId), (sizeof(pEntry->wszDescription) / sizeof(pEntry->wszDescription[0])));
         pEntry->wszDescription[299] = L'\0';
         pEntry->wDescStringId = 0xe8d;
         pEntry->bHasDescription = 1;
@@ -1328,7 +1328,7 @@ static void sPopulateQuestEntry(D2QuestLogEntryStrc * pEntry) {
         nStringId = 0xe91;
       }
 PrintNoneText:
-      D2Lang::Unicode::UNISYS::strncpy(pEntry->wszDescription, D2Lang::StrTable::strtable::GetLocaleString(nStringId), 300);
+      D2Lang::Unicode::UNISYS::strncpy(pEntry->wszDescription, D2Lang::StrTable::strtable::GetLocaleString(nStringId), (sizeof(pEntry->wszDescription) / sizeof(pEntry->wszDescription[0])));
       pEntry->wszDescription[299] = L'\0';
       pEntry->wDescStringId = 0xe8d;
       pEntry->bHasDescription = 1;
@@ -1367,7 +1367,7 @@ static void sSetActiveAct(int32_t nActIndex) {
 
     gQuestLog.nQuestLogActiveAct = -1;
     gQuestLog.nQuestLogSelectedIcon = -1;
-    for (int i = 0; i < 6; i++) {
+    for (int i = 0; i < (int)(sizeof(gQuestLog.aQuestLogIconLastTick) / sizeof(gQuestLog.aQuestLogIconLastTick[0])); i++) {
       gQuestLog.aQuestLogIconLastTick[i] = gQuestLog.aQuestLogIconFrame[i] = 0;
     }
     gQuestLog.nQuestLogActiveAct_b = nAct;
@@ -1634,7 +1634,7 @@ static void sShowQuestDescription(uint32_t nActIndex) {
     uint8_t* pQuestEntry = &gQuestLog.aQuestLogEntries[0].nQuestTableIndex;
     while (*pQuestEntry != nActIndex) {
       nIndex++;
-      pQuestEntry += 0x26a;
+      pQuestEntry += sizeof(D2QuestLogEntryStrc);
       if (nIndex < gQuestLog.nQuestLogQuestCount) {
         continue;
       }
@@ -2064,7 +2064,7 @@ void __stdcall ResetQuestSelections2() {
 
 // The quest behind a quest-log icon, or QUEST_ActIntroduced for none.
 static eD2Quests GetQuestIdByIcon(int32_t nQuestIconIndex) {
-    for (uint32_t i = 0; i < 0x29; ++i) {
+    for (uint32_t i = 0; i < _countof(gaQuestInfoTable); ++i) {
       if (gaQuestInfoTable[i].nStringIndex == nQuestIconIndex) {
         return (eD2Quests)gaQuestInfoTable[i].nQuestId;
       }
@@ -2153,7 +2153,7 @@ uint8_t * __fastcall Unknown1(uint8_t * pData) {
     uint8_t* puVar2 = pData + 7;
     for (iVar1 = 0x96; iVar1; iVar1--) {
       *(uint32_t*)puVar2 = 0;
-      puVar2 += 4;
+      puVar2 += sizeof(uint32_t);
     }
 
     return pData;
@@ -2752,7 +2752,7 @@ BOOL __fastcall IsQuestAvailableForInteraction(int32_t nQuestIconIndex) {
       return 0;
     }
 
-    for (uint32_t i = 0; i < 0x29; ++i) {
+    for (uint32_t i = 0; i < _countof(gaQuestInfoTable); ++i) {
       if (gaQuestInfoTable[i].nStringIndex == nQuestIconIndex) {
         eD2Quests eQuestId = gaQuestInfoTable[i].nQuestId;
         if (eQuestId == QUEST_ActIntroduced) {

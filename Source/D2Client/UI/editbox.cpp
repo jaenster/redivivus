@@ -204,7 +204,7 @@ void __thiscall Draw(::EditBoxImplementation * pThis) {
     D2Win::Src::D2WinFont::SetAndReturnLastFont(pThis->nFont);
 
     uint16_t szLineBuf[200];
-    for (int i = 0; i < 200; i++) {
+    for (int i = 0; i < (int)_countof(szLineBuf); i++) {
       szLineBuf[i] = L'\0';
     }
     uint16_t szCursorWchar[2];
@@ -213,7 +213,7 @@ void __thiscall Draw(::EditBoxImplementation * pThis) {
     char szCursorChar[2];
     szCursorChar[1] = '\0';
     szCursorChar[0] = '_';
-    D2Lang::Unicode::UNISYS::win2Unicode(szCursorWchar, szCursorChar, 2);
+    D2Lang::Unicode::UNISYS::win2Unicode(szCursorWchar, szCursorChar, _countof(szCursorWchar));
 
     if ((pThis->bCursorVisible && pThis->nBlinkTick % 20 == 0) || (!pThis->bCursorVisible && pThis->nBlinkTick % 10 == 0)) {
       pThis->bCursorVisible = !pThis->bCursorVisible;
@@ -458,7 +458,7 @@ int __thiscall OnChar(::EditBoxImplementation * pThis, D2UIMouseMsgStrc * pMsg) 
               nTextLen = atoi(szUtf8Buf);
               if (nTextLen > nLimit) {
                 sprintf(szUtf8Buf, "%d", nLimit);
-                memset(pThis->wszString, 0, (uint32_t)pThis->nMaxLength * 2);
+                memset(pThis->wszString, 0, (uint32_t)pThis->nMaxLength * sizeof(*pThis->wszString));
                 D2Lang::Unicode::UNISYS::win2Unicode(pThis->wszString, szUtf8Buf, (uint32_t)pThis->nMaxLength);
                 nWideLen = D2Lang::Unicode::UNISYS::strlen(pThis->wszString);
                 pThis->nCursorPos = nWideLen;

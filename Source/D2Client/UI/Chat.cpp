@@ -152,7 +152,7 @@ void __stdcall InputHandleIMEComposition(D2UIMouseMsgStrc * pMsg) {
     HIMC hImc = ImmGetContext(D2gfx::D2GFX::GetHwnd());
     if (hImc) {
       uint16_t wszWide[32];
-      for (int nChar = 0; nChar < 32; ++nChar) {
+      for (int nChar = 0; nChar < (int)_countof(wszWide); ++nChar) {
         wszWide[nChar] = L'\0';
       }
 
@@ -201,7 +201,7 @@ void __stdcall InputHandleIMEComposition(D2UIMouseMsgStrc * pMsg) {
             }
 
             if (nCompLen >= 32) {
-              D2Lang::Unicode::UNISYS::strncpy(gwcIMECompositionString, wszWide, 31);
+              D2Lang::Unicode::UNISYS::strncpy(gwcIMECompositionString, wszWide, _countof(gwcIMECompositionString) - 1);
               gwcIMECompositionString[31] = L'\0';
               Sound::SoundPlaySound(SOUND_CURSOR_PASS, nullptr, 0, 0, 0);
             } else {
@@ -765,10 +765,10 @@ void __stdcall DrawChatInput() {
     int32_t nCursorLineIdx = 0;
     if (D2Lang::Unicode::UNISYS::strlen(gwszChatInputText) > 0) {
       uint16_t wszInputCopy[257];
-      for (int32_t i = 0; i < 257; ++i) {
+      for (int32_t i = 0; i < (int32_t)_countof(wszInputCopy); ++i) {
         wszInputCopy[i] = 0;
       }
-      D2Lang::Unicode::UNISYS::strncpy(wszInputCopy, gwszChatInputText, 0x100);
+      D2Lang::Unicode::UNISYS::strncpy(wszInputCopy, gwszChatInputText, _countof(wszInputCopy) - 1);
 
       int nLineCount;
       D2TextLineStrc* pWrapList = D2Win::Src::D2WinFont::WordWrapString(wszInputCopy, &nLineCount, ui::ScreenSizeX - 0x109);
@@ -875,9 +875,9 @@ BOOL __stdcall ParseCommand(char * * ppszText, uint8_t * pbCommandType, char * s
     char szToken[0x104];
     char* pszCursor = szInputCopy;
     *szOutParam = '\0';
-    strncpy(szInputCopy, *ppszText, 0x100);
+    strncpy(szInputCopy, *ppszText, sizeof(szInputCopy));
     int nInputLen = Storm::Source::SSTR::SStrLen(pszCursor);
-    for (int i = 0; i < 3; i++) {
+    for (int i = 0; i < (int)_countof(gaChatCommandTable); i++) {
       int nCmdLen = Storm::Source::SSTR::SStrLen(gaChatCommandTable[i].pszCommand);
       if (!gaChatCommandTable[i].bAllowedInSinglePlayer && GAME::Game::GetD2GSGameType() == GAMETYPE_SINGLEPLAYER) {
         continue;
@@ -1018,7 +1018,7 @@ static void sExtractWhisperPrefix(char * szInput, char * szOutPrefix) {
 
 // 1.14d mac: 0009fd63
 void __stdcall ClearInput() {
-    memset(gwszChatInputText, 0, 0x202);
+    memset(gwszChatInputText, 0, sizeof(gwszChatInputText));
     gnChatInputTextCursorPosition = 0;
     gnChatInputTextLength = 0;
 }
@@ -1145,7 +1145,7 @@ static BOOL sHandleResignCommand(char * szInput, char * szCommandName) {
       sprintf(szUsageMessage, "<BattleNet>: Correct usage is: %s", szCommandName);
       pScan = szUsageMessage;
       char* pdwMsgDst = MStack_124.message;
-      memcpy(pdwMsgDst, pScan, 0x100);
+      memcpy(pdwMsgDst, pScan, sizeof(MStack_124.message));
       Text::ProcessChatMessage(&MStack_124);
       return 1;
     }
@@ -1208,7 +1208,7 @@ static BOOL __stdcall sHandleWhisperCommand(int32_t bInGame, char * szInput, cha
       sprintf(sWhisperPacket.szMsg + 0xd, "<BattleNet>: Correct usage is: %s (name) (message)", szCommandName);
       pScan = sWhisperPacket.szMsg + 0xd;
       char* pdwMsgDst = MStack_334.message;
-      memcpy(pdwMsgDst, pScan, 0x100);
+      memcpy(pdwMsgDst, pScan, sizeof(MStack_334.message));
       Text::ProcessChatMessage(&MStack_334);
       return 1;
     }
@@ -1217,7 +1217,7 @@ static BOOL __stdcall sHandleWhisperCommand(int32_t bInGame, char * szInput, cha
       for (pRoster = GAME::Roster::GetNextRosterPlayer(nullptr); pRoster; pRoster = GAME::Roster::GetNextRosterPlayer(pRoster)) {
         nTokenCount = _stricmp(GAME::Roster::GetRosterName(pRoster), szTargetName);
         if (!nTokenCount) {
-          strncpy(sWhisperPacket.szMsg, szMessageText, 0xff);
+          strncpy(sWhisperPacket.szMsg, szMessageText, sizeof(sWhisperPacket.szMsg) - 1);
           sWhisperPacket.szMsg[0xff] = '\0';
           nTokenCount = 0;
           do {
@@ -1304,7 +1304,7 @@ static void __thiscall ChatCommandProcessor(uint16_t * pwInputMessage, char * ps
         D2Common::Chat::Ignorelist::GetIgnorelist()->SavePersistentSetting(!pIgnoreList->GetPersistentSetting());
         uint16_t wszText[0x104];
         Fog::File::CONTAINER_InitializeBuffer(wszText, 2, 0x104, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
-        D2Lang::toUnicode(wszText, "<BattleNet>: ", 0x208);
+        D2Lang::toUnicode(wszText, "<BattleNet>: ", sizeof(wszText));
         pIgnoreList = D2Common::Chat::Ignorelist::GetIgnorelist();
         if (pIgnoreList->GetPersistentSetting()) {
           D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::GetLocaleString(0x2ba1));
@@ -1323,8 +1323,8 @@ static void __thiscall ChatCommandProcessor(uint16_t * pwInputMessage, char * ps
         char szName[0x11];
         sExtractCommandParameter(sizeof(szName), pszInput, szName);
         if (Storm::Source::SSTR::SStrCmpI(&szName[1], ClientModeInGame::D2IniData_client->szLastBnetAccount, 0x7fffffff)) {
-          D2Lang::toUnicode(wszLine, "<BattleNet>: ", 0x208);
-          D2Lang::toUnicode(wszName, szName, 0x22);
+          D2Lang::toUnicode(wszLine, "<BattleNet>: ", _countof(wszLine));
+          D2Lang::toUnicode(wszName, szName, _countof(wszName));
           ::IgnoreList* pIgnoreList = D2Common::Chat::Ignorelist::GetIgnorelist();
           if (pIgnoreList->AddByPattern(szName)) {
             D2Lang::Unicode::UNISYS::sprintf(0x208, wszText, D2Lang::StrTable::strtable::GetLocaleString(0x2ba3), wszName);
@@ -1345,8 +1345,8 @@ static void __thiscall ChatCommandProcessor(uint16_t * pwInputMessage, char * ps
         Fog::File::CONTAINER_InitializeBuffer(wszName, 2, 0x22, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
         char szName[0x11];
         sExtractCommandParameter(sizeof(szName), pszInput, szName);
-        D2Lang::toUnicode(wszLine, "<BattleNet>: ", 0x208);
-        D2Lang::toUnicode(wszName, szName, 0x22);
+        D2Lang::toUnicode(wszLine, "<BattleNet>: ", _countof(wszLine));
+        D2Lang::toUnicode(wszName, szName, _countof(wszName));
         ::IgnoreList* pIgnoreList = D2Common::Chat::Ignorelist::GetIgnorelist();
         if (pIgnoreList->RemoveByPattern(szName)) {
           D2Lang::Unicode::UNISYS::sprintf(0x208, wszText, D2Lang::StrTable::strtable::GetLocaleString(0x2ba5), wszName);
@@ -1361,7 +1361,7 @@ static void __thiscall ChatCommandProcessor(uint16_t * pwInputMessage, char * ps
         Fog::File::CONTAINER_InitializeBuffer(wszText, 2, 0x208, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
         char szFilter[0x104];
         sExtractCommandParameter(sizeof(szFilter), pszInput, szFilter);
-        D2Lang::toUnicode(wszText, "<BattleNet>: ", 0x208);
+        D2Lang::toUnicode(wszText, "<BattleNet>: ", _countof(wszText));
         ::IgnoreList* pIgnoreList = D2Common::Chat::Ignorelist::GetIgnorelist();
         if (pIgnoreList->AddByAccountName(szFilter)) {
           D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::GetLocaleString(0x2ba7));
@@ -1375,7 +1375,7 @@ static void __thiscall ChatCommandProcessor(uint16_t * pwInputMessage, char * ps
         Fog::File::CONTAINER_InitializeBuffer(wszText, 2, 0x104, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
         char szFilter[0x104];
         sExtractCommandParameter(sizeof(szFilter), pszInput, szFilter);
-        D2Lang::toUnicode(wszText, "<BattleNet>: ", 0x208);
+        D2Lang::toUnicode(wszText, "<BattleNet>: ", sizeof(wszText));
         ::IgnoreList* pIgnoreList = D2Common::Chat::Ignorelist::GetIgnorelist();
         if (pIgnoreList->RemoveByAccountName(szFilter)) {
           D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::GetLocaleString(0x2ba9));
@@ -1506,21 +1506,21 @@ void StaticInitGwszChatInputText() {
 }
 
 void StaticInitGaChatHistoryBuffer() {
-    for (int nEntry = 0; nEntry < 8; nEntry++) {
-      for (int nChar = 0; nChar < 0x101; nChar++) {
+    for (int nEntry = 0; nEntry < (int)_countof(gaChatHistoryBuffer); nEntry++) {
+      for (int nChar = 0; nChar < (int)_countof(gaChatHistoryBuffer[0]); nChar++) {
         gaChatHistoryBuffer[nEntry][nChar] = 0;
       }
     }
 }
 
 void StaticInitGwcIMECompositionString() {
-    for (int iFill = 0; iFill < 32; iFill++) {
+    for (int iFill = 0; iFill < (int)_countof(gwcIMECompositionString); iFill++) {
       gwcIMECompositionString[iFill] = L'\0';
     }
 }
 
 void StaticInitGwcImeCompositionBuffer() {
-    for (int iFill = 0; iFill < 32; iFill++) {
+    for (int iFill = 0; iFill < (int)_countof(gwcImeCompositionBuffer); iFill++) {
       gwcImeCompositionBuffer[iFill] = L'\0';
     }
 }

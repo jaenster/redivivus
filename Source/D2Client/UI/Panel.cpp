@@ -166,7 +166,7 @@ void __stdcall LoadPanelImages() {
     skillpoints = ui::ArchiveLoadOverlayImageUsedInGame("Panel\\skillpoints");
     runbutton = ui::ArchiveLoadOverlayImageUsedInGame("Panel\\runbutton");
     hostilepic = ui::ArchiveLoadOverlayImageUsedInGame("Panel\\hostilepic");
-    memset(gaPanelImageLoadFlags, 0, 0x30);
+    memset(gaPanelImageLoadFlags, 0, sizeof(gaPanelImageLoadFlags));
     Storm::Source::SReg::SRegLoadValue("Diablo II", "Show HP Text", 0, &bShowHpText);
     Storm::Source::SReg::SRegLoadValue("Diablo II", "Show MP Text", 0, &bShowmpText);
 }
@@ -241,7 +241,7 @@ void __stdcall FreePanelImages() {
       hostilepic = 0;
     }
 
-    memset(gaPanelImageLoadFlags, 0, 0x30);
+    memset(gaPanelImageLoadFlags, 0, sizeof(gaPanelImageLoadFlags));
 }
 
 void __stdcall DrawHostileIndicator() {
@@ -588,11 +588,11 @@ void __stdcall ShowRunButtonTooltip() {
     int nClearCount;
     uint16_t wszTooltip[200];
     uint16_t wszKeyLine[30];
-    for (nClearCount = 0; nClearCount < 200; nClearCount++) {
+    for (nClearCount = 0; nClearCount < (int)_countof(wszTooltip); nClearCount++) {
       wszTooltip[nClearCount] = L'\0';
     }
 
-    for (int iFill = 0; iFill < 30; iFill++) {
+    for (int iFill = 0; iFill < (int)_countof(wszKeyLine); iFill++) {
       wszKeyLine[iFill] = L'\0';
     }
 
@@ -600,7 +600,7 @@ void __stdcall ShowRunButtonTooltip() {
     D2Lang::Unicode::UNISYS::strcpy(wszTooltip, pwszCursor);
     uint16_t uVar1 = CmdTbl::GetKeyForCommand(0x23, 1);
     if (uVar1 != 0xffff) {
-      memset(wszKeyLine, 0, 0x3c);
+      memset(wszKeyLine, 0, sizeof(wszKeyLine));
       pwszCursor = CmdTbl::GetKeyDescForCommand(0x23, 1);
       D2Lang::Unicode::UNISYS::sprintf(0x1e, wszKeyLine, D2Lang::StrTable::strtable::GetLocaleString(0x1052), pwszCursor);
       D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, wszKeyLine);
@@ -608,7 +608,7 @@ void __stdcall ShowRunButtonTooltip() {
 
     uVar1 = CmdTbl::GetKeyForCommand(0x23, 0);
     if (uVar1 != 0xffff) {
-      memset(wszKeyLine, 0, 0x3c);
+      memset(wszKeyLine, 0, sizeof(wszKeyLine));
       pwszCursor = CmdTbl::GetKeyDescForCommand(0x23, 0);
       D2Lang::Unicode::UNISYS::sprintf(0x1e, wszKeyLine, D2Lang::StrTable::strtable::GetLocaleString(0x1052), pwszCursor);
       D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, wszKeyLine);
@@ -706,7 +706,7 @@ void __stdcall DrawStaminaBar() {
     nCurStaminaUnits = nMaxStaminaUnits;
     nCurStamina = 3;
     show_stamina_tooltip:
-    for (nClearCount = 0; nClearCount < 0x64; nClearCount++) {
+    for (nClearCount = 0; nClearCount < (int)_countof(wszTooltip); nClearCount++) {
       wszTooltip[nClearCount] = L'\0';
     }
     if (!(nMouseX >= ui::ScreenSizeX / 2 - 0x7f && nMouseX <= ui::ScreenSizeX / 2 - 0x19 && nMouseY >= Inv::ScreenSizeY - 0x1b && nMouseY <= Inv::ScreenSizeY - 9)) {
@@ -845,17 +845,17 @@ void __stdcall DrawExperienceBar() {
     uint16_t wszTooltip[384];
     uint16_t wszItemName[128];
     wszStatText[0] = L'\0';
-    for (iTmp = 1; iTmp < 256; iTmp++) {
+    for (iTmp = 1; iTmp < (int)_countof(wszStatText); iTmp++) {
       wszStatText[iTmp] = L'\0';
     }
 
     wszItemName[0] = L'\0';
-    for (iTmp = 1; iTmp < 128; iTmp++) {
+    for (iTmp = 1; iTmp < (int)_countof(wszItemName); iTmp++) {
       wszItemName[iTmp] = L'\0';
     }
 
     wszTooltip[0] = L'\0';
-    for (iTmp = 1; iTmp < 384; iTmp++) {
+    for (iTmp = 1; iTmp < (int)_countof(wszTooltip); iTmp++) {
       wszTooltip[iTmp] = L'\0';
     }
 
@@ -1026,7 +1026,7 @@ void __stdcall DrawEquipmentNeedArrows() {
     int nStackQuantity;
     uint32_t nSlotIndex;
     uint32_t nWarningItemIndex;
-    memset(gaPanelBeltArrowsNeeded, 0, 6 * sizeof(gaPanelBeltArrowsNeeded[0]));
+    memset(gaPanelBeltArrowsNeeded, 0, sizeof(gaPanelBeltArrowsNeeded));
     D2UnitStrc* pItem;
     pItem = UNIT::Player::GetPlayerUnitUI();
     D2InventoryStrc* pInventory;
@@ -1167,19 +1167,19 @@ void __stdcall DrawPanelLayout() {
     int nMouseX = Cursor::GetMouseX();
     int nMouseY = Cursor::GetMouseY();
     uint16_t wszHpText[100];
-    for (int i = 0; i < 100; i++) {
+    for (int i = 0; i < (int)_countof(wszHpText); i++) {
       wszHpText[i] = L'\0';
     }
     uint16_t wszMpText[100];
-    for (int i = 0; i < 100; i++) {
+    for (int i = 0; i < (int)_countof(wszMpText); i++) {
       wszMpText[i] = L'\0';
     }
     uint16_t wszHpFormatted[100];
-    for (int i = 0; i < 100; i++) {
+    for (int i = 0; i < (int)_countof(wszHpFormatted); i++) {
       wszHpFormatted[i] = L'\0';
     }
     uint16_t wszMpFormatted[100];
-    for (int i = 0; i < 100; i++) {
+    for (int i = 0; i < (int)_countof(wszMpFormatted); i++) {
       wszMpFormatted[i] = L'\0';
     }
 
@@ -1653,7 +1653,7 @@ void __stdcall DrawGoldAmount() {
 
     int nMouseX = Cursor::GetMouseX();
     int nMouseY = Cursor::GetMouseY();
-    for (nClassOrX = 0; nClassOrX < 0x64; nClassOrX++) {
+    for (nClassOrX = 0; nClassOrX < (int)_countof(awsTooltip); nClassOrX++) {
       awsTooltip[nClassOrX] = L'\0';
     }
 
@@ -1822,7 +1822,7 @@ void __stdcall DrawBottomPanel() {
           if (nSlotIndex < 4) {
             nRectXorLen = D2Common::ITEMS::Items::IsUseable(pItem);
             if (nRectXorLen) {
-              for (nBeltState = 0; nBeltState < 0x64; nBeltState++) {
+              for (nBeltState = 0; nBeltState < (int)_countof(awsHotkeyText); nBeltState++) {
                 awsHotkeyText[nBeltState] = L'\0';
               }
 

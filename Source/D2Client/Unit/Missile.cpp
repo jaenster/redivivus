@@ -3976,7 +3976,7 @@ static void __stdcall sCreateCircularRing(D2UnitStrc * pUnit, int32_t nTargetX) 
     sSkillArg.pMissile = pUnit;
     sSkillArg.eSkillNo = D2Common::Units::Missile::GetSkillId(pUnit);
     sSkillArg.nSkillLevel = D2Common::Units::Missile::GetLevel(pUnit);
-    for (int i = 0; i < 14; i++) {
+    for (int i = 0; i < (int)_countof(aRingOffsetX); i++) {
       int nOffsetX = aRingOffsetX[i];
       int nOffsetY = aRingOffsetY[i];
       sSkillArg.nUnitX = nOffsetX;
@@ -7230,7 +7230,7 @@ void __fastcall CltDoFuncHoradricStaff(D2UnitStrc * pUnit) {
       GAME::View::SetShake(0x19, 0, 4000, 0);
     }
 
-    for (int i = 0; i < 7; i++) {
+    for (int i = 0; i < (int)_countof(gaMissile031SpreadRangeData); i++) {
       const D2Missile031SpreadStrc* pSpread = &gaMissile031SpreadRangeData[i];
       const int nSpreadFrame = 0x145 - 0x19 * i;
       if (nCurrentFrame > nSpreadFrame) {

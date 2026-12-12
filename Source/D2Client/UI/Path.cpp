@@ -320,7 +320,7 @@ void __stdcall DrawDrawRoomWallTiles(D2RoomStrc * pRoom) {
         anX[2] = anX[3] = pRoomCoordList->pBox.right;
         anY[0] = anY[2] = pRoomCoordList->pBox.top;
         anY[1] = anY[3] = pRoomCoordList->pBox.bottom;
-        for (int j = 0; j < 4; ++j) {
+        for (int j = 0; j < (int)_countof(anX); ++j) {
           D2Common::Drlg::Transform::CoordsMiniMapToScreen(&anX[j], &anY[j]);
           anX[j] -= MouseXOffset;
           anY[j] -= MouseYOffset;

@@ -752,7 +752,7 @@ static void __stdcall sShowTooltip(int32_t nX, int32_t nY, int32_t nButtonFrame)
         return;
     }
 
-    for (i = 0; i < 200; i++) {
+    for (i = 0; i < (int)_countof(wszTooltip); i++) {
       wszTooltip[i] = L'\0';
     }
 
@@ -763,7 +763,7 @@ static void __stdcall sShowTooltip(int32_t nX, int32_t nY, int32_t nButtonFrame)
       Fog::File::CONTAINER_InitializeBuffer(wszKeyText, 2, 0x1e, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
       nStringIndex = CmdTbl::GetKeyForCommand(nCommandId, 1);
       if (nStringIndex != 0xffff) {
-        memset(wszKeyText, 0, 0x3c);
+        memset(wszKeyText, 0, sizeof(wszKeyText));
         pLocaleStr = CmdTbl::GetKeyNameForCommand(nCommandId, 1);
         D2Lang::Unicode::UNISYS::sprintf(0x1e, wszKeyText, D2Lang::StrTable::strtable::GetLocaleString(0x1052), pLocaleStr);
         D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, wszKeyText);
@@ -771,7 +771,7 @@ static void __stdcall sShowTooltip(int32_t nX, int32_t nY, int32_t nButtonFrame)
 
       nStringIndex = CmdTbl::GetKeyForCommand(nCommandId, 0);
       if (nStringIndex != 0xffff) {
-        memset(wszKeyText, 0, 0x3c);
+        memset(wszKeyText, 0, sizeof(wszKeyText));
         pLocaleStr = CmdTbl::GetKeyNameForCommand(nCommandId, 0);
         D2Lang::Unicode::UNISYS::sprintf(0x1e, wszKeyText, D2Lang::StrTable::strtable::GetLocaleString(0x1052), pLocaleStr);
         D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, wszKeyText);

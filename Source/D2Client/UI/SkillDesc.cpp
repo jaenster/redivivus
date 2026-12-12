@@ -535,7 +535,7 @@ static void __stdcall FormatDecimalRange(uint16_t * wszText, int32_t bPrefixSign
 static BOOL __stdcall sFormatRangeWithStrings(uint16_t * wszText, uint16_t nStatNameId, int32_t nBonusRatio, int32_t nBonusValue) {
     uint16_t wszNumBuf[32];
     char szBuf[32];
-    for (int iFill = 0; iFill < 32; iFill++) {
+    for (int iFill = 0; iFill < (int)_countof(wszNumBuf); iFill++) {
       wszNumBuf[iFill] = L'\0';
     }
 
@@ -565,7 +565,7 @@ static BOOL __stdcall sFormatRangeWithStrings(uint16_t * wszText, uint16_t nStat
 
     /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szBuf, "%d.%d-%d.%d", nRatioInt, nRatioFrac, nValueInt, nValueFrac);
     append_range_line:
-    D2Lang::toUnicode(wszNumBuf, szBuf, 0x20);
+    D2Lang::toUnicode(wszNumBuf, szBuf, _countof(wszNumBuf));
     uint16_t* pWszLabel = D2Lang::StrTable::strtable::GetLocaleString(nStatNameId);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, pWszLabel);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, wszNumBuf);
@@ -581,7 +581,7 @@ static int __stdcall sFormatRangeDivided(uint16_t * wszText, uint16_t nMinLabel,
     uint16_t* pWszLabel;
     uint16_t wszNumBuf[32];
     char szBuf[32];
-    for (int iFill = 0; iFill < 32; iFill++) {
+    for (int iFill = 0; iFill < (int)_countof(wszNumBuf); iFill++) {
       wszNumBuf[iFill] = L'\0';
     }
 
@@ -607,7 +607,7 @@ static int __stdcall sFormatRangeDivided(uint16_t * wszText, uint16_t nMinLabel,
 
     /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szBuf, "%d.%d-%d.%d", nMaxInt, nMaxFrac, nMinInt, nMinFrac);
     append_range_line:
-    D2Lang::toUnicode(wszNumBuf, szBuf, 0x20);
+    D2Lang::toUnicode(wszNumBuf, szBuf, _countof(wszNumBuf));
     if (nMinLabel != 0x1506) {
       pWszLabel = D2Lang::StrTable::strtable::GetLocaleString(nMinLabel);
       D2Lang::Unicode::UNISYS::toUnicode(wszText, pWszLabel);
@@ -634,7 +634,7 @@ static int AppendStringLine(uint16_t nStringId, uint16_t * wszText) {
 static int __stdcall sFormatStringWithCalc(uint16_t * wszText, int pStatValues, uint16_t nFormatStringId) {
     int nClearCount;
     uint16_t wszResultBuf[256];
-    for (nClearCount = 0; nClearCount < 0x100; nClearCount++) {
+    for (nClearCount = 0; nClearCount < (int)_countof(wszResultBuf); nClearCount++) {
       wszResultBuf[nClearCount] = L'\0';
     }
 
@@ -654,7 +654,7 @@ static int __stdcall sFormatStringWithCalc(uint16_t * wszText, int pStatValues, 
 // codegen-chosen: parameter order text, label, value, sign (the file-local register convention)
 static BOOL __stdcall sFormatSignedValue(uint16_t * wszText, uint16_t nStatLabelId, int32_t nSignedValue, int32_t nValue) {
     uint16_t wszNumBuf[32];
-    for (int iFill = 0; iFill < 32; iFill++) {
+    for (int iFill = 0; iFill < (int)_countof(wszNumBuf); iFill++) {
       wszNumBuf[iFill] = L'\0';
     }
 
@@ -674,7 +674,7 @@ static BOOL __stdcall sFormatSignedValue(uint16_t * wszText, uint16_t nStatLabel
 static BOOL __stdcall sFormatDecimalWithStrings(uint16_t * wszText, int32_t bPrefixSign, uint32_t nRawValue, uint16_t nPrefixLabelId, uint16_t nSuffixLabelId, int32_t nDivisor) {
     uint16_t wszNumBuf[32];
     int iFill = 0;
-    while (iFill < 32) {
+    while (iFill < (int)_countof(wszNumBuf)) {
       wszNumBuf[iFill] = L'\0';
       iFill++;
     }
@@ -704,7 +704,7 @@ static BOOL __stdcall sFormatDecimalWithStrings(uint16_t * wszText, int32_t bPre
 static BOOL __stdcall sFormatDecimalWithLabel(uint16_t nLabelId, uint16_t * wszText, int32_t bPrefixSign, int32_t nIntPart, int32_t nDecimalPart) {
     uint16_t wszNumBuf[32];
     int iFill = 0;
-    while (iFill < 32) {
+    while (iFill < (int)_countof(wszNumBuf)) {
       wszNumBuf[iFill] = L'\0';
       iFill++;
     }
@@ -723,7 +723,7 @@ static BOOL __stdcall sFormatDecimalWithLabel(uint16_t nLabelId, uint16_t * wszT
 // 1.14d mac: 000e07c5
 static int __stdcall sFormatValuePercentage(uint16_t * wszText, uint16_t nSuffixLabelId, int32_t nValue, int32_t bPrefixSign) {
     uint16_t wszNumBuf[32];
-    for (int iFill = 0; iFill < 32; iFill++) {
+    for (int iFill = 0; iFill < (int)_countof(wszNumBuf); iFill++) {
       wszNumBuf[iFill] = L'\0';
     }
 
@@ -742,7 +742,7 @@ static int __stdcall sFormatValuePercentage(uint16_t * wszText, uint16_t nSuffix
 static BOOL __stdcall sFormatValueTwoStrings(uint16_t * wszText, uint16_t nLabel1Id, uint16_t nLabel2Id, int32_t bPrefixSign, int32_t nValue) {
     uint16_t wszNumBuf[32];
     char szBuf[32];
-    for (int iFill = 0; iFill < 32; iFill++) {
+    for (int iFill = 0; iFill < (int)_countof(wszNumBuf); iFill++) {
       wszNumBuf[iFill] = L'\0';
     }
 
@@ -755,7 +755,7 @@ static BOOL __stdcall sFormatValueTwoStrings(uint16_t * wszText, uint16_t nLabel
       wsprintfA(szBuf, "+%d", nValue);
     }
 
-    D2Lang::toUnicode(wszNumBuf, szBuf, 0x20);
+    D2Lang::toUnicode(wszNumBuf, szBuf, _countof(wszNumBuf));
     D2Lang::Unicode::UNISYS::toUnicode(wszText, wszNumBuf);
     uint16_t* pWszLabel = D2Lang::StrTable::strtable::GetLocaleString(nLabel1Id);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, pWszLabel);
@@ -769,7 +769,7 @@ static BOOL __stdcall sFormatValueTwoStrings(uint16_t * wszText, uint16_t nLabel
 static BOOL __stdcall sFormatTwoValuesSigned(uint16_t * wszText, int32_t nValue, int32_t nSingularLabelId, int32_t nPluralLabelId, int32_t bPrefixSign) {
     uint16_t wszNumBuf[32];
     char szBuf[32];
-    for (int iFill = 0; iFill < 32; iFill++) {
+    for (int iFill = 0; iFill < (int)_countof(wszNumBuf); iFill++) {
       wszNumBuf[iFill] = L'\0';
     }
 
@@ -782,7 +782,7 @@ static BOOL __stdcall sFormatTwoValuesSigned(uint16_t * wszText, int32_t nValue,
       wsprintfA(szBuf, "+%d", nValue);
     }
 
-    D2Lang::toUnicode(wszNumBuf, szBuf, 0x20);
+    D2Lang::toUnicode(wszNumBuf, szBuf, _countof(wszNumBuf));
     D2Lang::Unicode::UNISYS::toUnicode(wszText, wszNumBuf);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::GetLocaleString(nValue == 1 ? nSingularLabelId : nPluralLabelId));
     D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
@@ -792,7 +792,7 @@ static BOOL __stdcall sFormatTwoValuesSigned(uint16_t * wszText, int32_t nValue,
 // 1.14d mac: 000e065c
 static BOOL __stdcall sFormatSignedRangeOrValue(uint16_t * wszText, uint16_t nPrefixLabelId, uint16_t nSuffixLabelId, int32_t bPrefixSign, int32_t nValue) {
     uint16_t wszNumBuf[32];
-    for (int iFill = 0; iFill < 32; iFill++) {
+    for (int iFill = 0; iFill < (int)_countof(wszNumBuf); iFill++) {
       wszNumBuf[iFill] = L'\0';
     }
 
@@ -821,7 +821,7 @@ static BOOL __stdcall sFormatMinMaxRange(uint16_t nPrefixLabelId, uint16_t nSuff
       return nFmtResult;
     }
 
-    for (int iFill = 0; iFill < 32; iFill++) {
+    for (int iFill = 0; iFill < (int)_countof(wszRangeStr); iFill++) {
       wszRangeStr[iFill] = L'\0';
     }
 
@@ -831,7 +831,7 @@ static BOOL __stdcall sFormatMinMaxRange(uint16_t nPrefixLabelId, uint16_t nSuff
       /* LPCSTR param_2 for wsprintfA */ wsprintfA(szBuf, "%d-%d", nMinVal, nMaxVal);
     }
 
-    D2Lang::toUnicode(wszRangeStr, szBuf, 0x20);
+    D2Lang::toUnicode(wszRangeStr, szBuf, _countof(wszRangeStr));
     if (nPrefixLabelId != 0x1506) {
       pWszLabel = D2Lang::StrTable::strtable::GetLocaleString(nPrefixLabelId);
       D2Lang::Unicode::UNISYS::toUnicode(wszText, pWszLabel);
@@ -858,7 +858,7 @@ static BOOL __stdcall sFormatMinMaxRangeLabelsFirst(uint16_t nPrefixLabelId, uin
       return nFmtResult;
     }
 
-    for (int iFill = 0; iFill < 32; iFill++) {
+    for (int iFill = 0; iFill < (int)_countof(wszRangeStr); iFill++) {
       wszRangeStr[iFill] = L'\0';
     }
 
@@ -868,7 +868,7 @@ static BOOL __stdcall sFormatMinMaxRangeLabelsFirst(uint16_t nPrefixLabelId, uin
       /* LPCSTR param_2 for wsprintfA */ wsprintfA(szBuf, "%d-%d", nMinVal, nMaxVal);
     }
 
-    D2Lang::toUnicode(wszRangeStr, szBuf, 0x20);
+    D2Lang::toUnicode(wszRangeStr, szBuf, _countof(wszRangeStr));
     uint16_t* pWszLabel = D2Lang::StrTable::strtable::GetLocaleString(nPrefixLabelId);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, pWszLabel);
     pWszLabel = D2Lang::StrTable::strtable::GetLocaleString(nSuffixLabelId);
@@ -889,7 +889,7 @@ static int __stdcall sFormatDamageMinMax(uint16_t nLabelId, uint16_t * wszText, 
       return nResult;
     }
 
-    for (int iFill = 0; iFill < 32; iFill++) {
+    for (int iFill = 0; iFill < (int)_countof(wszMinMaxW); iFill++) {
       wszMinMaxW[iFill] = L'\0';
     }
 
@@ -899,7 +899,7 @@ static int __stdcall sFormatDamageMinMax(uint16_t nLabelId, uint16_t * wszText, 
       /* LPCSTR param_2 for wsprintfA */ wsprintfA(szMinMaxA, "%d-%d", nMinDmg, nMaxDmg);
     }
 
-    D2Lang::toUnicode(wszMinMaxW, szMinMaxA, 0x20);
+    D2Lang::toUnicode(wszMinMaxW, szMinMaxA, _countof(wszMinMaxW));
     uint16_t* pWszLabel = D2Lang::StrTable::strtable::GetLocaleString(nLabelId);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, pWszLabel);
     if (bShowLabel) {
@@ -916,7 +916,7 @@ static int __stdcall sFormatDamageMinMax(uint16_t nLabelId, uint16_t * wszText, 
 // 1.14d mac: 000e0f66
 static BOOL __stdcall sFormatThreeValues(uint16_t * wszText, uint16_t nLabel1Id, uint16_t nLabel2Id, uint16_t nLabel3Id, int32_t bPrefixSign, int32_t pThis) {
     uint16_t wszValueW[32];
-    for (int iFill = 0; iFill < 32; iFill++) {
+    for (int iFill = 0; iFill < (int)_countof(wszValueW); iFill++) {
       wszValueW[iFill] = L'\0';
     }
 
@@ -941,7 +941,7 @@ static int __stdcall sFormatDecimalSigned(uint16_t * wszText, uint16_t nLabelId,
     uint16_t* pWszLabel;
     uint16_t wszDecW[32];
     char szDecA[32];
-    for (int iFill = 0; iFill < 32; iFill++) {
+    for (int iFill = 0; iFill < (int)_countof(wszDecW); iFill++) {
       wszDecW[iFill] = L'\0';
     }
     int nScaled = nValue * 0x14 / 3;
@@ -956,7 +956,7 @@ static int __stdcall sFormatDecimalSigned(uint16_t * wszText, uint16_t nLabelId,
       } else {
         wsprintfA(szDecA, "%d", nDecInt);
       }
-      D2Lang::toUnicode(wszDecW, szDecA, 0x20);
+      D2Lang::toUnicode(wszDecW, szDecA, _countof(wszDecW));
     }
     pWszLabel = D2Lang::StrTable::strtable::GetLocaleString(nLabelId);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, pWszLabel);
@@ -983,7 +983,7 @@ static int __stdcall sDistanceToYardsText(uint16_t * wszText, uint16_t nLabelId,
     uint16_t* pszLocale;
     uint16_t wszYardsW16[32];
     char szYardsA[32];
-    for (int iFill = 0; iFill < 32; iFill++) {
+    for (int iFill = 0; iFill < (int)_countof(wszYardsW16); iFill++) {
       wszYardsW16[iFill] = L'\0';
     }
 
@@ -999,7 +999,7 @@ static int __stdcall sDistanceToYardsText(uint16_t * wszText, uint16_t nLabelId,
       } else {
         wsprintfA(szYardsA, "%d", nYardsInt);
       }
-      D2Lang::toUnicode(wszYardsW16, szYardsA, 0x20);
+      D2Lang::toUnicode(wszYardsW16, szYardsA, _countof(wszYardsW16));
     }
     pszLocale = D2Lang::StrTable::strtable::GetLocaleString(nLabelId);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, pszLocale);
@@ -1022,7 +1022,7 @@ static int __stdcall sFormatSkillCalcValue(int32_t nCalcValue, uint16_t * wszTex
     uint16_t* pszStrOpen = D2Lang::StrTable::strtable::GetLocaleString(0x5304);
     uint16_t* pszStrClose = D2Lang::StrTable::strtable::GetLocaleString(0x5305);
     uint16_t* pszStrSeparator = D2Lang::StrTable::strtable::GetLocaleString(0xf9b);
-    memset(wszValueW, 0, 16 * sizeof(wszValueW[0]));
+    memset(wszValueW, 0, sizeof(wszValueW));
     /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szValueA, "%d", nCalcValue);
     D2Lang::toUnicode(wszValueW, szValueA, 0x20);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, pszStrOpen);
@@ -1736,7 +1736,7 @@ static void __stdcall sDrawDamageNumbers(int32_t nMinDamage, int32_t nMaxDamage,
       nMaxDamage = nMinDamage + 1;
     }
 
-    for (int iFill = 0; iFill < 32; iFill++) {
+    for (int iFill = 0; iFill < (int)_countof(wszDmgTextW16); iFill++) {
       wszDmgTextW16[iFill] = L'\0';
     }
 
@@ -1786,12 +1786,12 @@ void __fastcall DrawTwoLineText(uint16_t * wszText1, uint16_t * wszText2, int32_
 static void __stdcall sDrawSingleNumber(int32_t nColorIdx, int32_t nScreenX, int32_t nScreenY, int32_t nScreenZ, int32_t nValue) {
     uint16_t wszNumTextW16[32];
     char szNumTextA[32];
-    for (int iFill = 0; iFill < 32; iFill++) {
+    for (int iFill = 0; iFill < (int)_countof(wszNumTextW16); iFill++) {
       wszNumTextW16[iFill] = L'\0';
     }
 
     /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szNumTextA, "%d", nValue);
-    D2Lang::toUnicode(wszNumTextW16, szNumTextA, 0x20);
+    D2Lang::toUnicode(wszNumTextW16, szNumTextA, _countof(wszNumTextW16));
     if (nValue < 1000) {
       D2Win::Src::D2WinFont::SetAndReturnLastFont(1);
     } else {
@@ -2819,7 +2819,7 @@ static void __stdcall sDescLineDAppendDuration(uint16_t * wszText, int32_t nMonS
 static inline BOOL __stdcall sDamgeTypeToText(uint16_t * wszText, int32_t nMinDamage, uint16_t wDmgTypeStringId, int32_t nMaxDamage, int32_t eDamageType) {
     uint16_t wszNumBuf[32];
     char szFormattedA[32];
-    for (int iFill = 0; iFill < 32; iFill++) {
+    for (int iFill = 0; iFill < (int)_countof(wszNumBuf); iFill++) {
       wszNumBuf[iFill] = L'\0';
     }
 
@@ -2835,7 +2835,7 @@ static inline BOOL __stdcall sDamgeTypeToText(uint16_t * wszText, int32_t nMinDa
       /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szFormattedA, "%d", nMinDamage);
     }
 
-    D2Lang::toUnicode(wszNumBuf, szFormattedA, 0x20);
+    D2Lang::toUnicode(wszNumBuf, szFormattedA, _countof(wszNumBuf));
     uint16_t* pLocalStr = D2Lang::StrTable::strtable::GetLocaleString(wDmgTypeStringId);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, pLocalStr);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, wszNumBuf);
@@ -2869,7 +2869,7 @@ static BOOL __stdcall sDescLineMissileDamage(D2UnitStrc * pUnit, uint16_t * wszT
 // 1.14d mac: 000e08a8
 static BOOL __stdcall sDescLineElemDamage(D2UnitStrc * pUnit, uint16_t * wszText, int32_t eSkill, int32_t nFlatBonus, int32_t nSkillLevel, uint32_t nPercentBonus) {
     uint16_t wszNumBuf[32];
-    for (int iFill = 0; iFill < 32; iFill++) {
+    for (int iFill = 0; iFill < (int)_countof(wszNumBuf); iFill++) {
       wszNumBuf[iFill] = L'\0';
     }
 
@@ -2890,7 +2890,7 @@ static BOOL __stdcall sDescLineElemDamage(D2UnitStrc * pUnit, uint16_t * wszText
       wsprintfA(szFormattedA, "%d", nMin);
     }
 
-    D2Lang::toUnicode(wszNumBuf, szFormattedA, 0x20);
+    D2Lang::toUnicode(wszNumBuf, szFormattedA, _countof(wszNumBuf));
     D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::GetLocaleString(0x10a0));
     D2Lang::Unicode::UNISYS::toUnicode(wszText, wszNumBuf);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
@@ -2913,7 +2913,7 @@ static D2_INLINE BOOL sDescLineAppendToHit(uint16_t * wszText, D2UnitStrc * pUni
 static int __stdcall sFormatMissileDamage(uint16_t wDmgTypeStringId, uint16_t * wszText, int32_t nMinDamage, int32_t nMaxDamage) {
     uint16_t wszNumBuf[32];
     char szFormattedA[32];
-    for (int iFill = 0; iFill < 32; iFill++) {
+    for (int iFill = 0; iFill < (int)_countof(wszNumBuf); iFill++) {
       wszNumBuf[iFill] = L'\0';
     }
 
@@ -2928,7 +2928,7 @@ static int __stdcall sFormatMissileDamage(uint16_t wDmgTypeStringId, uint16_t * 
 
     /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szFormattedA, "%d-%d", nMinDamage, nMaxDamage);
     append_damage_line:
-    D2Lang::toUnicode(wszNumBuf, szFormattedA, 0x20);
+    D2Lang::toUnicode(wszNumBuf, szFormattedA, _countof(wszNumBuf));
     uint16_t* pLocalStr = D2Lang::StrTable::strtable::GetLocaleString(0x10e2);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, pLocalStr);
     pLocalStr = D2Lang::StrTable::strtable::GetLocaleString(wDmgTypeStringId);
@@ -3030,7 +3030,7 @@ static BOOL __stdcall sDescLine3FSignedPctRange(uint16_t * wszText, uint16_t wLa
     BOOL uResult = 0;
     if (nValue) {
       uint16_t* pLocalStr;
-      for (int iFill = 0; iFill < 32; iFill++) {
+      for (int iFill = 0; iFill < (int)_countof(wszValueStr); iFill++) {
         wszValueStr[iFill] = L'\0';
       }
 
@@ -3071,7 +3071,7 @@ static int __stdcall sDescLine2ADecimalRange(uint16_t * wszText, uint16_t wLabel
       return 0;
     }
 
-    for (int iFill = 0; iFill < 32; iFill++) {
+    for (int iFill = 0; iFill < (int)_countof(wszValueText); iFill++) {
       wszValueText[iFill] = L'\0';
     }
 
@@ -3114,7 +3114,7 @@ static BOOL __stdcall sDescLineDecimalLabel(uint16_t * wszText, uint16_t wLabelS
       pLocalStr = D2Lang::StrTable::strtable::GetLocaleString(4000);
       D2Lang::Unicode::UNISYS::toUnicode(wszText, pLocalStr);
       /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szNumBuf, "%d", nSecondValue);
-      D2Lang::toUnicode(wszNumBuf, szNumBuf, 0x20);
+      D2Lang::toUnicode(wszNumBuf, szNumBuf, _countof(wszNumBuf));
       D2Lang::Unicode::UNISYS::toUnicode(wszText, wszNumBuf);
       pLocalStr = D2Lang::StrTable::strtable::GetLocaleString(0xf9b);
       D2Lang::Unicode::UNISYS::toUnicode(wszText, pLocalStr);
@@ -3157,7 +3157,7 @@ static int __stdcall sDescLineDecimalLabel2(uint16_t * wszText, uint16_t wLabelS
     }
 
     int iFill = 0;
-    while (iFill < 32) {
+    while (iFill < (int)_countof(wszValueText)) {
       wszValueText[iFill] = L'\0';
       iFill++;
     }
@@ -3189,7 +3189,7 @@ static int __stdcall sDescLineCalcByIndex(uint16_t * wszText, int pSkillDescShor
     int nInitLoop = 0;
     if (wFormatStringId != 0x1506) {
       uint16_t* pLocalStr;
-      for (int i = 0; i < 0x100; i++) {
+      for (int i = 0; i < (int)_countof(wszFormattedW); i++) {
         wszFormattedW[i] = 0;
       }
 
@@ -3216,13 +3216,13 @@ static BOOL __stdcall sDescLineSkillElemCalc(D2UnitStrc * pUnit, uint16_t * pOut
     int nMin = sMonStats.nA1MinD;
     int nMax = sMonStats.nA1MaxD;
     int nPercent = 0;
-    for (int i = 0; i < 6; i++) {
+    for (int i = 0; i < (int)_countof(pSkillsTxt->aurastat); i++) {
       if (pSkillsTxt->aurastat[i] == 0x19) {
         nPercent += D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->aurastatcalc[i], eSkill, nCalcInputA);
       }
     }
 
-    for (int i = 0; i < 5; i++) {
+    for (int i = 0; i < (int)_countof(pSkillsTxt->passivestat); i++) {
       if (pSkillsTxt->passivestat[i] == 0x19) {
         nPercent += D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->passivecalc[i], eSkill, nCalcInputA);
       }
@@ -3294,7 +3294,7 @@ static BOOL __stdcall DescLineSkillSynergies(D2UnitStrc * pUnit, uint16_t * wszT
     int nMinDamage = sMonStats.nA1MinD;
     int nMaxDamage = sMonStats.nA1MaxD;
     int nPercent = 0;
-    for (int i = 0; i < 6; i++) {
+    for (int i = 0; i < (int)_countof(pSkillsTxt->aurastat); i++) {
       if (pSkillsTxt->aurastat[i] == 0x19) {
         nPercent += D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->aurastatcalc[i], eSkill, nSkillLevel);
       }
@@ -3305,7 +3305,7 @@ static BOOL __stdcall DescLineSkillSynergies(D2UnitStrc * pUnit, uint16_t * wszT
       }
     }
 
-    for (int i = 0; i < 5; i++) {
+    for (int i = 0; i < (int)_countof(pSkillsTxt->passivestat); i++) {
       if (pSkillsTxt->passivestat[i] == 0x19) {
         nPercent += D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->passivecalc[i], eSkill, nSkillLevel);
       }
@@ -3332,7 +3332,7 @@ static BOOL __stdcall DescLineSkillSynergies(D2UnitStrc * pUnit, uint16_t * wszT
 void __stdcall DescLineBonusList(int nChargedSkill, uint16_t wLabelStringId) {
     int nInitLoop;
     uint16_t wszBonusText[100];
-    for (nInitLoop = 0; nInitLoop < 0x64; nInitLoop++) {
+    for (nInitLoop = 0; nInitLoop < (int)_countof(wszBonusText); nInitLoop++) {
       wszBonusText[nInitLoop] = L'\0';
     }
 
@@ -3465,9 +3465,9 @@ void __fastcall DrawSkillInfo(D2UnitStrc * pPlayerUnit, D2SkillStrc * pActiveSki
       Fog::File::CONTAINER_InitializeBuffer(wszMaxDamage, 2, 0x20, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
       char szNumberBuffer[32];
       wsprintfA(szNumberBuffer, "%d", nMinDamageValue);
-      D2Lang::toUnicode(wszMinDamage, szNumberBuffer, 0x20);
+      D2Lang::toUnicode(wszMinDamage, szNumberBuffer, _countof(wszMinDamage));
       wsprintfA(szNumberBuffer, "%d", nMaxDamageValue);
-      D2Lang::toUnicode(wszMaxDamage, szNumberBuffer, 0x20);
+      D2Lang::toUnicode(wszMaxDamage, szNumberBuffer, _countof(wszMaxDamage));
       DrawTwoLineText(wszMinDamage, wszMaxDamage, gaSkillDescLayoutPositions[nIndex].nLeft, gaSkillDescLayoutPositions[nIndex].nY, gaSkillDescLayoutPositions[nIndex].nRight, nMinDamageColor, nMaxDamageColor);
     } else if (nMinDamageValue) {
       sDrawSingleNumber(nMinDamageColor, gaSkillDescLayoutPositions[nIndex].nLeft, gaSkillDescLayoutPositions[nIndex].nY, gaSkillDescLayoutPositions[nIndex].nRight, nMinDamageValue);
@@ -3552,7 +3552,7 @@ static uint32_t __stdcall sFormatValueWithSign(uint16_t * wszText, uint16_t wStr
     uint16_t wStringId;
     uint16_t wszValueStr[32];
     int iFill = 0;
-    while (iFill < 32) {
+    while (iFill < (int)_countof(wszValueStr)) {
       wszValueStr[iFill] = L'\0';
       iFill++;
     }
@@ -3904,7 +3904,7 @@ BOOL __fastcall ProcessDescLine(D2UnitStrc * pUnit, uint16_t * pwszOutput, D2Ski
         D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
         Fog::File::CONTAINER_InitializeBuffer(wszNumber, 2, 0x20, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
         wsprintfA(szNumber, "%d-%d", nCalcA, nCalcB);
-        D2Lang::toUnicode(wszNumber, szNumber, 0x20);
+        D2Lang::toUnicode(wszNumber, szNumber, _countof(wszNumber));
         D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, wszNumber);
         D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
         break;
@@ -4087,7 +4087,7 @@ BOOL __fastcall ProcessDescLine(D2UnitStrc * pUnit, uint16_t * pwszOutput, D2Ski
         D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, wszNumber);
         D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(0xfa0));
         wsprintfA(szNumber, "%d", nCalcB);
-        D2Lang::toUnicode(wszNumber, szNumber, 0x20);
+        D2Lang::toUnicode(wszNumber, szNumber, _countof(wszNumber));
         D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, wszNumber);
         D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
         D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(nTextA));
@@ -4103,11 +4103,11 @@ BOOL __fastcall ProcessDescLine(D2UnitStrc * pUnit, uint16_t * pwszOutput, D2Ski
 
         Fog::File::CONTAINER_InitializeBuffer(wszNumber, 2, 0x20, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
         wsprintfA(szNumber, "%d", nCalcA);
-        D2Lang::toUnicode(wszNumber, szNumber, 0x20);
+        D2Lang::toUnicode(wszNumber, szNumber, _countof(wszNumber));
         D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, wszNumber);
         D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(0xfa0));
         wsprintfA(szNumber, "%d", nCalcB);
-        D2Lang::toUnicode(wszNumber, szNumber, 0x20);
+        D2Lang::toUnicode(wszNumber, szNumber, _countof(wszNumber));
         D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, wszNumber);
         D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
         D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(nTextA));
@@ -4168,12 +4168,12 @@ void __fastcall BuildSkillTooltip(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t 
     }
 
     uint16_t wszTooltip[1024];
-    for (int i = 0; i < 1024; i++) {
+    for (int i = 0; i < (int)_countof(wszTooltip); i++) {
       wszTooltip[i] = L'\0';
     }
 
     uint16_t wszNumber[32];
-    for (int i = 0; i < 32; i++) {
+    for (int i = 0; i < (int)_countof(wszNumber); i++) {
       wszNumber[i] = L'\0';
     }
 
@@ -4227,7 +4227,7 @@ void __fastcall BuildSkillTooltip(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t 
 
       if (bCurrentLine) {
         wsprintfA(szNumber, "%d", nSkillLevel);
-        D2Lang::toUnicode(wszNumber, szNumber, 32);
+        D2Lang::toUnicode(wszNumber, szNumber, _countof(wszNumber));
         D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, D2Lang::StrTable::strtable::GetLocaleString(0x109e));
         D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, wszNumber);
         if (bBonusOnly) {
@@ -4256,7 +4256,7 @@ void __fastcall BuildSkillTooltip(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t 
     D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, D2Lang::StrTable::strtable::GetLocaleString(!pSkillDescTxt ? 0x1506 : pSkillDescTxt->strLong));
     D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
     uint16_t wszSkillName[1024];
-    for (int i = 0; i < 1024; i++) {
+    for (int i = 0; i < (int)_countof(wszSkillName); i++) {
       wszSkillName[i] = L'\0';
     }
 
@@ -4341,12 +4341,12 @@ void __fastcall BuildSkillTooltipNoMaxLevelCheck(D2UnitStrc * pUnit, eD2Skills e
     }
 
     uint16_t wszTooltip[1024];
-    for (int i = 0; i < 1024; i++) {
+    for (int i = 0; i < (int)_countof(wszTooltip); i++) {
       wszTooltip[i] = L'\0';
     }
 
     uint16_t wszNumber[32];
-    for (int i = 0; i < 32; i++) {
+    for (int i = 0; i < (int)_countof(wszNumber); i++) {
       wszNumber[i] = L'\0';
     }
 
@@ -4374,7 +4374,7 @@ void __fastcall BuildSkillTooltipNoMaxLevelCheck(D2UnitStrc * pUnit, eD2Skills e
         D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, D2Lang::StrTable::strtable::GetLocaleString(0x10ad));
       } else {
         wsprintfA(szNumber, "%d", nSkillLevel);
-        D2Lang::toUnicode(wszNumber, szNumber, 32);
+        D2Lang::toUnicode(wszNumber, szNumber, _countof(wszNumber));
         D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, D2Lang::StrTable::strtable::GetLocaleString(0x109e));
         D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, wszNumber);
       }
@@ -4404,13 +4404,13 @@ void __fastcall BuildSkillTooltipNoMaxLevelCheck(D2UnitStrc * pUnit, eD2Skills e
     } else {
       int nRequiredLevel = pSkillsTxt->reqlevel + nSkillLevel;
       uint16_t wszRequiredLevel[32];
-      for (int i = 0; i < 32; i++) {
+      for (int i = 0; i < (int)_countof(wszRequiredLevel); i++) {
         wszRequiredLevel[i] = L'\0';
       }
 
       if (nRequiredLevel) {
         wsprintfA(szNumber, "%d", nRequiredLevel);
-        D2Lang::toUnicode(wszRequiredLevel, szNumber, 32);
+        D2Lang::toUnicode(wszRequiredLevel, szNumber, _countof(wszRequiredLevel));
         D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, D2Lang::StrTable::strtable::GetLocaleString(0x105b));
         D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, wszRequiredLevel);
         D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
@@ -4421,7 +4421,7 @@ void __fastcall BuildSkillTooltipNoMaxLevelCheck(D2UnitStrc * pUnit, eD2Skills e
     D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, D2Lang::StrTable::strtable::GetLocaleString(!pSkillDescTxt ? 0x1506 : pSkillDescTxt->strLong));
     D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
     uint16_t wszSkillName[256];
-    for (int i = 0; i < 256; i++) {
+    for (int i = 0; i < (int)_countof(wszSkillName); i++) {
       wszSkillName[i] = L'\0';
     }
 
@@ -4461,11 +4461,11 @@ void __fastcall BuildSkillShortTooltip(D2UnitStrc * pUnit, eD2Skills eSkill, int
       return;
     }
 
-    for (int i = 0; i < 0x400; i++) {
+    for (int i = 0; i < (int)_countof(wszTooltipBuf); i++) {
       wszTooltipBuf[i] = L'\0';
     }
 
-    for (int i = 0; i < 32; i++) {
+    for (int i = 0; i < (int)_countof(wszLevelBuf); i++) {
       wszLevelBuf[i] = L'\0';
     }
 
@@ -4480,7 +4480,7 @@ void __fastcall BuildSkillShortTooltip(D2UnitStrc * pUnit, eD2Skills eSkill, int
 
     if (bAnyDescLine) {
       wsprintfA(szLevelBuf, "%d", nSkillLevel);
-      D2Lang::toUnicode(wszLevelBuf, szLevelBuf, 0x20);
+      D2Lang::toUnicode(wszLevelBuf, szLevelBuf, _countof(wszLevelBuf));
       pWszLocale = D2Lang::StrTable::strtable::GetLocaleString(0x109e);
       D2Lang::Unicode::UNISYS::toUnicode(wszTooltipBuf, pWszLocale);
       D2Lang::Unicode::UNISYS::toUnicode(wszTooltipBuf, wszLevelBuf);

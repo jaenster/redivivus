@@ -197,14 +197,14 @@ static void __fastcall DrawPartyMemberName(char * szPlayerName, int32_t nScreenY
     uint16_t wszName[100];
     char szEllipsisUtf8[5];
     uint16_t wszEllipsis[5];
-    for (i = 0; i < 0x64; i++) {
+    for (i = 0; i < (int)_countof(wszName); i++) {
       wszName[i] = L'\0';
     }
 
-    D2Lang::toUnicode(wszName, szPlayerName, 100);
+    D2Lang::toUnicode(wszName, szPlayerName, _countof(wszName));
     uint16_t* pTruncate;
     pTruncate = wszName + 99;
-    memcpy(szEllipsisUtf8, "...", 4);
+    memcpy(szEllipsisUtf8, "...", sizeof("..."));
     szEllipsisUtf8[4] = '\0';
     wszEllipsis[0] = L'\0';
     wszEllipsis[1] = L'\0';
@@ -237,7 +237,7 @@ static void __fastcall DrawPartyMemberName(char * szPlayerName, int32_t nScreenY
       }
     }
 
-    D2Lang::toUnicode(wszEllipsis, szEllipsisUtf8, 5);
+    D2Lang::toUnicode(wszEllipsis, szEllipsisUtf8, _countof(wszEllipsis));
     D2Lang::Unicode::UNISYS::toUnicode(wszName, wszEllipsis);
     draw_name:
     D2Win::Src::D2WinFont::D2WinFontDrawText(wszName, Inv::gnPanelOffsetX + 0x24, nScreenY - Inv::gnPanelOffsetY - 2, nColor, 0);
@@ -354,7 +354,7 @@ void __stdcall DrawPlayerNameInParty() {
       }
     }
 
-    uint16_t* wszMessage = (uint16_t*)D2_ALLOC_AT(nLenPlus1 * 2, ".\\UI\\Party.cpp", 0x211);
+    uint16_t* wszMessage = (uint16_t*)D2_ALLOC_AT(nLenPlus1 * sizeof(uint16_t), ".\\UI\\Party.cpp", 0x211);
     D2Lang::toUnicode(wszMessage, pszName, nLenPlus1);
     ui::DrawTextCentered(Inv::gnPanelOffsetX + 0x14, 0x1f - Inv::gnPanelOffsetY, Inv::gnPanelOffsetX + 0xbe, wszMessage, 0);
     D2Win::Src::D2WinFont::SetAndReturnLastFont(0);
@@ -380,7 +380,7 @@ void __stdcall DrawPartyButtons(D2UiPartyStrc * pUiParty) {
     D2GfxDataStrc sGfxData;
     memset(&sGfxData, 0, sizeof(sGfxData));
     sGfxData.nDirection = 0;
-    for (int i = 0; i < 5; ++i) {
+    for (int i = 0; i < (int)_countof(pUiParty->pPartyButtons); ++i) {
       if (pUiParty->pPartyButtons[i].nButtonType || pUiParty->pPartyButtons[i].bIsActive != 1) {
         sGfxData.pDC6 = pUiParty->pPartyButtons[i].pDC6;
         uint32_t nFrame = pUiParty->pPartyButtons[i].nIndexDC6;
@@ -442,7 +442,7 @@ void __stdcall DrawPartyButtons(D2UiPartyStrc * pUiParty) {
 
 static void __stdcall sDrawPartyMemberLevelName(D2UiPartyStrc * pUiParty, int32_t nColor, int32_t nScreenY) {
     uint16_t wszLevelName[255];
-    for (int i = 0; i < 255; i++) {
+    for (int i = 0; i < (int)_countof(wszLevelName); i++) {
       wszLevelName[i] = L'\0';
     }
 
@@ -458,7 +458,7 @@ static void __stdcall sDrawPartyMemberLevelName(D2UiPartyStrc * pUiParty, int32_
       wszEllipsis[2] = L'\0';
       wszEllipsis[3] = L'\0';
       wszEllipsis[4] = L'\0';
-      D2Lang::toUnicode(wszEllipsis, szEllipsis, 5);
+      D2Lang::toUnicode(wszEllipsis, szEllipsis, _countof(wszEllipsis));
       wszEllipsis[3] = wLastChar.wChar;
       int nMaxWidth = 0x8b - D2Win::Src::D2WinFont::DrawText0(wszEllipsis);
       while (D2Win::Src::D2WinFont::DrawText0(wszLevelName) > nMaxWidth) {
@@ -533,7 +533,7 @@ BOOL __stdcall CheckMouseInRectangle(int32_t nX, int32_t nY, int32_t nWidth, int
 int32_t __fastcall CalcCenteredTextXPosition(uint16_t nLocaleId, int32_t nCenterX) {
     int i;
     uint16_t wszText[100];
-    for (i = 0; i < 0x64; i++) {
+    for (i = 0; i < (int)_countof(wszText); i++) {
       wszText[i] = L'\0';
     }
 
@@ -547,7 +547,7 @@ int32_t __fastcall CalcCenteredTextXPosition(uint16_t nLocaleId, int32_t nCenter
 static void __stdcall sShowToolTipOnPartyButtons(int16_t nLocaleIdLine1, int16_t nLocaleIdLine2, int32_t nOffsetX, int32_t bIsTwoLiner) {
     int nBoxY;
     uint16_t wszLine1[100];
-    for (nBoxY = 0; nBoxY < 0x64; nBoxY++) {
+    for (nBoxY = 0; nBoxY < (int)_countof(wszLine1); nBoxY++) {
       wszLine1[nBoxY] = L'\0';
     }
 
@@ -557,7 +557,7 @@ static void __stdcall sShowToolTipOnPartyButtons(int16_t nLocaleIdLine1, int16_t
     int32_t nWidth2 = 0;
     if (nLocaleIdLine2) {
       uint16_t wszLine2[100];
-      for (nBoxY = 0; nBoxY < 0x64; nBoxY++) {
+      for (nBoxY = 0; nBoxY < (int)_countof(wszLine2); nBoxY++) {
         wszLine2[nBoxY] = L'\0';
       }
 
@@ -604,7 +604,7 @@ void __stdcall DrawPartyWindowII() {
           if (pRow->pPartyButtons[0].bIsActive == 0) {
             sShowToolTipOnPartyButtons(0x1004, 0x1005, 0xda, 1);
             uint16_t wszLine1[100];
-            for (int i = 0; i < 0x64; i++) {
+            for (int i = 0; i < (int)_countof(wszLine1); i++) {
               wszLine1[i] = L'\0';
             }
 
@@ -612,7 +612,7 @@ void __stdcall DrawPartyWindowII() {
             int nHalfWidth = D2Win::Src::D2WinFont::DrawText0(wszLine1) / 2;
             D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0x1004), Inv::gnPanelOffsetX - nHalfWidth + 0xda, 0x32 - Inv::gnPanelOffsetY, 0, 0);
             uint16_t wszLine2[100];
-            for (int i = 0; i < 0x64; i++) {
+            for (int i = 0; i < (int)_countof(wszLine2); i++) {
               wszLine2[i] = L'\0';
             }
 
@@ -674,25 +674,25 @@ static void sRosterDrawPlayerTooltip(D2RosterStrc * pRoster) {
     int32_t nColorLine1 = 0;
     int32_t nColorLine2 = 0;
     int32_t nBoxHeight = 0x10;
-    for (bOutHostile = 0; bOutHostile < 0x80; bOutHostile++) {
+    for (bOutHostile = 0; bOutHostile < (int)_countof(wszLine1); bOutHostile++) {
       wszLine1[bOutHostile] = L'\0';
     }
 
-    for (bOutHostile = 0; bOutHostile < 0x80; bOutHostile++) {
+    for (bOutHostile = 0; bOutHostile < (int)_countof(wszLine2); bOutHostile++) {
       wszLine2[bOutHostile] = L'\0';
     }
 
-    for (bOutHostile = 0; bOutHostile < 0x80; bOutHostile++) {
+    for (bOutHostile = 0; bOutHostile < (int)_countof(wszName); bOutHostile++) {
       wszName[bOutHostile] = L'\0';
     }
 
     char* pszName = GAME::Roster::GetRosterName(pRoster);
     /* ERROR PLAYER NAME */ if (!pszName) {
-      memcpy(szErrName, "ERROR PLAYER NAME", 0x12);
+      memcpy(szErrName, "ERROR PLAYER NAME", sizeof("ERROR PLAYER NAME"));
       pszName = szErrName;
     }
 
-    D2Lang::toUnicode(wszName, pszName, 0x80);
+    D2Lang::toUnicode(wszName, pszName, _countof(wszName));
     BOOL BVar1 = GAME::Roster::HasOutgoingHostile(pRoster);
     BOOL bOutLoot = GAME::Roster::HasOutgoingLoot(pRoster);
     BOOL bInHostile = GAME::Roster::HasIncomingHostile(pRoster);
@@ -778,7 +778,7 @@ void __stdcall HandlePartyButtonTooltips() {
       if (nMouseX >= Inv::gnPanelOffsetX + 0x24 && nMouseX <= Inv::gnPanelOffsetX + 0x8c && nMouseY >= nRowY - Inv::gnPanelOffsetY - 0x1a && nMouseY <= nRowY - Inv::gnPanelOffsetY) {
         sRosterDrawPlayerTooltip(pRosterPlayer);
       } else {
-        for (int nButton = 1; nButton < 5; nButton++) {
+        for (int nButton = 1; nButton < (int)_countof(pRow->pPartyButtons); nButton++) {
           int nButtonY = pRow->pPartyButtons[nButton].nY;
           int nButtonX = pRow->pPartyButtons[nButton].nX;
           int nX = Cursor::GetMouseX();
@@ -818,7 +818,7 @@ void __stdcall HandlePartyButtonTooltips() {
               sShowToolTipOnPartyButtons(0x101a, 0x101b, 0xa0, 1);
               {
                 uint16_t wszText[100];
-                for (int i = 0; i < 100; i++) {
+                for (int i = 0; i < (int)_countof(wszText); i++) {
                   wszText[i] = L'\0';
                 }
 
@@ -828,7 +828,7 @@ void __stdcall HandlePartyButtonTooltips() {
               }
               {
                 uint16_t wszText[100];
-                for (int i = 0; i < 100; i++) {
+                for (int i = 0; i < (int)_countof(wszText); i++) {
                   wszText[i] = L'\0';
                 }
 
@@ -1007,7 +1007,7 @@ void __stdcall InputPartyScreenLeftClick(D2UIMouseMsgStrc * pMsg) {
     if (nMouseX < ui::ScreenSizeX / 2) {
       if (pRow) {
         do {
-          for (int i = 0; i < 5; ++i) {
+          for (int i = 0; i < (int)_countof(pRow->pPartyButtons); ++i) {
             if (!pRow->pPartyButtons[i].bIsPartyButton) {
               int nButtonX = pRow->pPartyButtons[i].nX;
               int nButtonY = pRow->pPartyButtons[i].nY;
@@ -1104,7 +1104,7 @@ void __stdcall InputPartyScreenMouseUp(D2UIMouseMsgStrc * pMsg) {
               break;
             }
 
-            for (int nButtonIndex = 0; nButtonIndex < 5; nButtonIndex++) {
+            for (int nButtonIndex = 0; nButtonIndex < (int)_countof(pUiParty->pPartyButtons); nButtonIndex++) {
               D2UiPartyBoxStrc* pButtonField = &pUiParty->pPartyButtons[nButtonIndex];
               if (!pButtonField->bIsPartyButton) {
                 const int nButtonX = pButtonField->nX;
@@ -1154,7 +1154,7 @@ void __stdcall InputPartyScreenMouseUp(D2UIMouseMsgStrc * pMsg) {
         gpWaypointButtonHover = 0;
       } else {
         for (; pUiParty; pUiParty = pUiParty->pNext) {
-          for (int nButtonIndex = 0; nButtonIndex < 5; nButtonIndex++) {
+          for (int nButtonIndex = 0; nButtonIndex < (int)_countof(pUiParty->pPartyButtons); nButtonIndex++) {
             if (pUiParty->pPartyButtons[nButtonIndex].bIsPressed) {
               pUiParty->pPartyButtons[nButtonIndex].nIndexDC6--;
               pUiParty->pPartyButtons[nButtonIndex].bIsPressed = 0;
@@ -1216,7 +1216,7 @@ static void __stdcall sDrawPartyMemberLevel(uint32_t nCharLevel, int32_t dwColor
     char szLevel[100];
     uint16_t wszLine[100];
     uint16_t wszLevel[10];
-    for (i = 0; i < 0x64; i++) {
+    for (i = 0; i < (int)_countof(wszLine); i++) {
       wszLine[i] = L'\0';
     }
 
@@ -1237,7 +1237,7 @@ static void __stdcall sDrawPartyMemberLevel(uint32_t nCharLevel, int32_t dwColor
     pwszCur = D2Lang::StrTable::strtable::GetLocaleString(0xf9b);
     D2Lang::Unicode::UNISYS::toUnicode(wszLine, pwszCur);
     /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szLevel, "%2u", nCharLevel);
-    D2Lang::Unicode::UNISYS::win2Unicode(wszLevel, szLevel, 9);
+    D2Lang::Unicode::UNISYS::win2Unicode(wszLevel, szLevel, _countof(wszLevel) - 1);
     D2Lang::Unicode::UNISYS::toUnicode(wszLine, wszLevel);
     D2Win::Src::D2WinFont::D2WinFontDrawText(wszLine, Inv::gnPanelOffsetX + 0x10a, nY - Inv::gnPanelOffsetY, dwColor, 0);
 }

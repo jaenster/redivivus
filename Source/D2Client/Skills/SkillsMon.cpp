@@ -892,7 +892,7 @@ BOOL __fastcall CltDoFuncMonRingMissileSpray(D2UnitStrc * pUnit, eD2Skills eSkil
         nStep = 1;
       }
 
-      for (int i = 0; i < 16; i += 2) {
+      for (int i = 0; i < (int)_countof(gaSkillRingMissileSpreadConstY); i += 2) {
         sSkillArg.nUnitX = gaSkillRingMissileSpreadConstY[i];
         sSkillArg.nUnitY = gaSkillRingMissileSpreadConstZ[i];
         UNIT::Missile::CreateMissile(&sSkillArg);

@@ -1429,7 +1429,7 @@ char * __fastcall GetOwnerName(D2UnitStrc * pUnit) {
 
 // 1.14d mac: 0011ff65
 void __fastcall SetObjectDataOwnerName(D2UnitStrc * pUnit, char * szOwnerName) {
-    Storm::Source::SSTR::SStrCopy(pUnit->pUnitData.pUnitDataObject->szOwnerName, szOwnerName, 0x10);
+    Storm::Source::SSTR::SStrCopy(pUnit->pUnitData.pUnitDataObject->szOwnerName, szOwnerName, sizeof(pUnit->pUnitData.pUnitDataObject->szOwnerName));
 }
 
 void __fastcall UpdateAndExecuteClient(D2UnitStrc * pUnit) {

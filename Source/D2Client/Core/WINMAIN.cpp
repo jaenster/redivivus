@@ -278,7 +278,7 @@ BOOL __stdcall LoadDataForGameAndInitServer(D2IniConfigStrc * D2IniData) {
       return 0;
     }
 
-    int32_t bRegReadOk = Storm::Source::SReg::SRegLoadString("Diablo II", "Default Command Line", 0, defaultCmdLine, 0x104);
+    int32_t bRegReadOk = Storm::Source::SReg::SRegLoadString("Diablo II", "Default Command Line", 0, defaultCmdLine, sizeof(defaultCmdLine));
     if (bRegReadOk) {
       Storm::Source::SCmdProcess(defaultCmdLine, 0, (pfnSCmdUnknownArgCallback)CmdLineShowHelpCallback, (pfnSCmdErrorCallback)CmdLineCallbackShowHelp);
     }
@@ -390,7 +390,7 @@ int32_t __stdcall AppModeClientReturnAppMode(HMODULE hModule, D2IniConfigStrc * 
     Fog::Memory::InitMemoryManagers(nullptr);
     Fog::Memory::SetPoolIdForMemoryManager(nullptr, 1);
     /* DWORD nSize for GetModuleFileNameA */ /* LPSTR lpFilename for GetModuleFileNameA */ /* HMODULE hModule for GetModuleFileNameA */ HMODULE_007a043c = hModule;
-    GetModuleFileNameA(hModule, gszModuleFileName, 0x104);
+    GetModuleFileNameA(hModule, gszModuleFileName, sizeof(gszModuleFileName));
     BOOL bIsExpansion = LoadDataForGameAndInitServer(pIniData);
     if (!bIsExpansion) {
       return 0;

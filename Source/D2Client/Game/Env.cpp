@@ -300,7 +300,7 @@ void __fastcall PrepareWeatherOverlay(eD2LevelId eLevel) {
     int nGradientIndex = 0;
     int nDayGradient = 0;
     int nMudGradient = 0;
-    for (; nGradientIndex < 12; ++nGradientIndex) {
+    for (; nGradientIndex < (int)_countof(gWeatherPaletteDayColors); ++nGradientIndex) {
       int nDayStep = nDayGradient / 12;
       nColor = 0x62 - nDayStep;
       gWeatherPaletteDayColors[nGradientIndex] = D2Win::Src::D2WinPalette::GetColorFromCurrentPallete(nColor, nColor + 0x19, nColor);
@@ -326,7 +326,7 @@ void __fastcall PrepareWeatherOverlay(eD2LevelId eLevel) {
     DC6_UncompOverlays_Rain[2] = Core::Archive::ImageLoadWeatherDC6ToPointer(szPath, &nDC6Size, FALSE);
     wsprintfA(szPath, "%s\\UncompOverlays\\Rain4", "DATA\\GLOBAL");
     DC6_UncompOverlays_Rain[3] = Core::Archive::ImageLoadWeatherDC6ToPointer(szPath, &nDC6Size, FALSE);
-    for (int i = 0; i < 4; ++i) {
+    for (int i = 0; i < (int)_countof(DC6_UncompOverlays_Rain_FrameCount); ++i) {
       DC6_UncompOverlays_Rain_FrameCount[i] = D2CMP::SRC::CelCmp::ImageGetFramesCount(DC6_UncompOverlays_Rain[i]);
     }
 
@@ -338,7 +338,7 @@ void __fastcall PrepareWeatherOverlay(eD2LevelId eLevel) {
     DC6_UncompOverlays_bubble[2] = Core::Archive::ImageLoadWeatherDC6ToPointer(szPath, &nDC6Size, FALSE);
     wsprintfA(szPath, "%s\\UncompOverlays\\bubble4", "DATA\\GLOBAL");
     DC6_UncompOverlays_bubble[3] = Core::Archive::ImageLoadWeatherDC6ToPointer(szPath, &nDC6Size, FALSE);
-    for (int i = 0; i < 4; ++i) {
+    for (int i = 0; i < (int)_countof(DC6_UncompOverlays_bubble_FrameCount); ++i) {
       DC6_UncompOverlays_bubble_FrameCount[i] = D2CMP::SRC::CelCmp::ImageGetFramesCount(DC6_UncompOverlays_bubble[i]);
     }
 

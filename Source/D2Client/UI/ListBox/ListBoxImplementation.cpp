@@ -180,7 +180,7 @@ void __thiscall DrawTruncatedText(::ListBoxImplementation * pThis, uint16_t * ws
     int i;
     uint16_t* pWcharClear;
     uint16_t wszWorkBuffer[1024];
-    for (i = 0; i < 0x400; i++) {
+    for (i = 0; i < (int)_countof(wszWorkBuffer); i++) {
       wszWorkBuffer[i] = L'\0';
     }
 
@@ -220,27 +220,27 @@ void __thiscall AddItem(::ListBoxImplementation * pThis, uint16_t * wszLine0, ui
       pThis->nTotalLineCount++;
     }
     if (wszLine1) {
-      D2Lang::Unicode::UNISYS::strncpy(pThis->aItems[pThis->nItemCount].wszText[1], wszLine1, 0x3ff);
+      D2Lang::Unicode::UNISYS::strncpy(pThis->aItems[pThis->nItemCount].wszText[1], wszLine1, (sizeof(pThis->aItems[pThis->nItemCount].wszText[1]) / sizeof(pThis->aItems[pThis->nItemCount].wszText[1][0])) - 1);
       pThis->aItems[pThis->nItemCount].wszText[1][0x3ff] = L'\0';
       pThis->nTotalLineCount++;
     }
     if (wszLine2) {
-      D2Lang::Unicode::UNISYS::strncpy(pThis->aItems[pThis->nItemCount].wszText[2], wszLine2, 0x3ff);
+      D2Lang::Unicode::UNISYS::strncpy(pThis->aItems[pThis->nItemCount].wszText[2], wszLine2, (sizeof(pThis->aItems[pThis->nItemCount].wszText[2]) / sizeof(pThis->aItems[pThis->nItemCount].wszText[2][0])) - 1);
       pThis->aItems[pThis->nItemCount].wszText[2][0x3ff] = L'\0';
       pThis->nTotalLineCount++;
     }
     if (wszLine3) {
-      D2Lang::Unicode::UNISYS::strncpy(pThis->aItems[pThis->nItemCount].wszText[3], wszLine3, 0x3ff);
+      D2Lang::Unicode::UNISYS::strncpy(pThis->aItems[pThis->nItemCount].wszText[3], wszLine3, (sizeof(pThis->aItems[pThis->nItemCount].wszText[3]) / sizeof(pThis->aItems[pThis->nItemCount].wszText[3][0])) - 1);
       pThis->aItems[pThis->nItemCount].wszText[3][0x3ff] = L'\0';
       pThis->nTotalLineCount++;
     }
     if (wszLine4) {
-      D2Lang::Unicode::UNISYS::strncpy(pThis->aItems[pThis->nItemCount].wszText[4], wszLine4, 0x3ff);
+      D2Lang::Unicode::UNISYS::strncpy(pThis->aItems[pThis->nItemCount].wszText[4], wszLine4, (sizeof(pThis->aItems[pThis->nItemCount].wszText[4]) / sizeof(pThis->aItems[pThis->nItemCount].wszText[4][0])) - 1);
       pThis->aItems[pThis->nItemCount].wszText[4][0x3ff] = L'\0';
       pThis->nTotalLineCount++;
     }
     if (wszLine5) {
-      D2Lang::Unicode::UNISYS::strncpy(pThis->aItems[pThis->nItemCount].wszText[5], wszLine5, 0x3ff);
+      D2Lang::Unicode::UNISYS::strncpy(pThis->aItems[pThis->nItemCount].wszText[5], wszLine5, (sizeof(pThis->aItems[pThis->nItemCount].wszText[5]) / sizeof(pThis->aItems[pThis->nItemCount].wszText[5][0])) - 1);
       pThis->aItems[pThis->nItemCount].wszText[5][0x3ff] = L'\0';
       pThis->nTotalLineCount++;
     }
