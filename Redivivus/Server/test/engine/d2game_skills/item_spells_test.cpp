@@ -71,11 +71,13 @@ TEST_CASE("skills: healing and mana potions regenerate over their length under t
     CHECK(Use(pUnit, "mp1"));
     CHECK(HasState(pUnit, STATE_manapot));
     CHECK(StateStat(pUnit, STATE_manapot, UNITSTAT_manarecovery) > 0);
-    // The second healing potion stacks onto the first's list: same state, a per-frame rate no lower.
-    const int32_t nRate = StateStat(pUnit, STATE_healthpot, UNITSTAT_hpregen);
+    // The second healing potion goes onto the first's list (ItemApplyConsumableEffects: rate =
+    // (rate * remaining + value) / (remaining + len)). Either potion may roll the vitality double, so
+    // the new rate is not ordered against the old one.
     CHECK(Use(pUnit, "hp1"));
-    CHECK(StateStat(pUnit, STATE_healthpot, UNITSTAT_hpregen) >= nRate);
-    // The state ends with its length (the remove-state event at the expire frame).
+    CHECK(HasState(pUnit, STATE_healthpot));
+    CHECK(StateStat(pUnit, STATE_healthpot, UNITSTAT_hpregen) > 0);
+    // The states end within the stacked length (the remove-state event at the expire frame).
     d2game_units::Tick(2 * 192 + 2);
     CHECK_FALSE(HasState(pUnit, STATE_healthpot));
     CHECK_FALSE(HasState(pUnit, STATE_manapot));
