@@ -18,7 +18,7 @@
 #include "Source/D2Common/DataTbls/ItemTbls.h"
 #include "Source/D2Common/DataTbls/ItemStats.h"
 #include "Source/Fog/BitBuffer.h"
-#include "Redivivus/Server/test/engine/d2common/d2common_fixtures.h"
+#include "Redivivus/Server/test/engine/d2common/d2common_items.h"
 #include "Redivivus/Server/test/engine/engine_test.h"
 
 #include <stdint.h>
@@ -36,55 +36,6 @@ namespace {
 const uint32_t kVersion = 0x60;
 // SerializeItem's pStatListEx: any non-null value means "save form" (the 0x4d4a header, the seed).
 D2StatListExStrc * const kSaveForm = reinterpret_cast<D2StatListExStrc *>(static_cast<uintptr_t>(1));
-
-uint32_t Code(const char * sz) {
-    uint32_t n = 0x20202020;
-    for (int i = 0; i < 4 && sz[i]; ++i) {
-        n &= ~(0xffu << (8 * i));
-        n |= (uint32_t)(uint8_t)sz[i] << (8 * i);
-    }
-    return n;
-}
-
-int32_t ClassOf(const char * sz) {
-    return ItemTbls::ItemsConvertItemCodeToItemClassId(Code(sz));
-}
-
-const D2ItemsTxt * Txt(const char * sz) {
-    return ItemTbls::ItemsGetLine((uint32_t)ClassOf(sz));
-}
-
-D2DataTableTxtStrc * Tables() {
-    return CItems::sgptDataTable;
-}
-
-// An item with item data and a root stat list, as every game item has.
-D2UnitStrc * NewItemOfClass(int32_t nClass, eD2ItemQuality eQuality = QUALITY_NORMAL) {
-    REQUIRE(nClass >= 0);
-    D2cTestUnit * t = D2cMakeUnit(UNIT_ITEM, nClass, 1);
-    CItems::CreateDataItem(nullptr, &t->u);
-    CItems::SetItemQuality(&t->u, eQuality);
-    SE::AllocStatListEx(&t->u, 0, nullptr, nullptr);
-    return &t->u;
-}
-
-D2UnitStrc * NewItem(const char * szCode, eD2ItemQuality eQuality = QUALITY_NORMAL) {
-    return NewItemOfClass(ClassOf(szCode), eQuality);
-}
-
-void FreeItem(D2UnitStrc * pItem) {
-    if (pItem->pInventory) {
-        Inv::FreeInventory(pItem->pInventory);
-        pItem->pInventory = nullptr;
-    }
-    SE::FreeStatListMemory(pItem);
-    CItems::Free(nullptr, pItem);
-    free(D2cTestUnitOf(pItem));
-}
-
-void Flag(D2UnitStrc * pItem, eD2ItemFlag eFlag, bool bSet = true) {
-    CItems::EditItemDataItemFlag(pItem, eFlag, bSet ? TRUE : FALSE);
-}
 
 int Base(D2UnitStrc * pItem, eD2UnitStat eStat, uint16_t nLayer = 0) {
     return SE::GetUnitStat(pItem, eStat, nLayer);
@@ -139,7 +90,7 @@ D2UnitStrc * Load(uint8_t * pBytes, int32_t nSize, int32_t * pnBytes = nullptr, 
     memset(&tDetails, 0, sizeof(tDetails));
     REQUIRE(CItems::ITEMSReadInfoFromStreamVersioned(pBytes, (size_t)nSize, TRUE, &tDetails, (int32_t)nVersion) == 1);
     const int32_t nClass = (int32_t)tDetails.classId;
-    D2UnitStrc * pItem = NewItemOfClass(nClass);
+    D2UnitStrc * pItem = D2cNewItemOfClass(nClass);
     pItem->eAnimMode.ePlayerMode = (eD2PlayerAnimMode)tDetails.nAnimMode;
     int nError = -1;
     const int32_t n = CItems::LoadFromSaveData(pItem, pBytes, (size_t)nSize, 1, pnSockets, nVersion, &nError);
@@ -212,7 +163,7 @@ void OldHeader(Writer & w, uint32_t nFlags, const char * szCode, uint32_t nLevel
     w.Put(0, 4);          // x
     w.Put(0, 4);          // y
     w.Put(1, 3);          // page + 1
-    w.Put(Code(szCode), 32);
+    w.Put(D2cItemCode(szCode), 32);
     w.Put(0, 3);          // socketed items
     w.Put(0x1234, 32);    // seed
     w.Put(nLevel, 7);
@@ -244,8 +195,8 @@ void OldSingle(Writer & w, eD2UnitStat eStat, int32_t nValue, int nBits, int32_t
 TEST_CASE("d2common: a magic weapon with paired damage and skill stats survives a save and load") {
     ENGINE_TEST_REQUIRE_DATA();
     // weapons.txt hax: type axe (a weapon), mindam 3, maxdam 6, no 2-hand or missile damage.
-    D2UnitStrc * pAxe = NewItem("hax", QUALITY_MAGIC);
-    Flag(pAxe, ITEMFLAG_IDENTIFIED);
+    D2UnitStrc * pAxe = D2cNewItemOfCode("hax", QUALITY_MAGIC);
+    D2cItemFlag(pAxe, ITEMFLAG_IDENTIFIED);
     CItems::SetItemDataItemVersion(pAxe, 101);
     CItems::SetItemDataItemLevel(pAxe, 30);
     pAxe->nInitSeed = 0x01234567;
@@ -298,7 +249,7 @@ TEST_CASE("d2common: a magic weapon with paired damage and skill stats survives 
     CHECK(Base(pCopy, UNITSTAT_maxdurability) == 28);
     CHECK(Base(pCopy, UNITSTAT_durability) == 20);
     // The weapon's base damage and speed come from its weapons.txt row, not the stream.
-    const D2ItemsTxt * pTxt = Txt("hax");
+    const D2ItemsTxt * pTxt = D2cItemTxt("hax");
     CHECK(Base(pCopy, UNITSTAT_mindamage) == pTxt->nMinDam);
     CHECK(Base(pCopy, UNITSTAT_maxdamage) == pTxt->nMaxDam);
     CHECK(Base(pCopy, UNITSTAT_attackrate) == -(int)pTxt->dwSpeed);
@@ -319,16 +270,16 @@ TEST_CASE("d2common: a magic weapon with paired damage and skill stats survives 
     CHECK(ModOf(pCopy, UNITSTAT_item_skillonhit, (uint16_t)((44 << 6) | 2)) == 10);
     CHECK(ModOf(pCopy, UNITSTAT_item_charged_skill, (uint16_t)((54 << 6) | 6)) == ((20 << 8) | 13));
     CHECK(ModOf(pCopy, UNITSTAT_item_goldbonus) == 25);
-    FreeItem(pCopy);
-    FreeItem(pAxe);
+    D2cFreeItem(pCopy);
+    D2cFreeItem(pAxe);
 }
 
 TEST_CASE("d2common: a personalized rare shield keeps its names, affixes, realm data and armor") {
     ENGINE_TEST_REQUIRE_DATA();
     // armor.txt buc (Buckler): type shie, an armor; its block and speed columns are set on load.
-    D2UnitStrc * pShield = NewItem("buc", QUALITY_RARE);
-    Flag(pShield, ITEMFLAG_IDENTIFIED);
-    Flag(pShield, ITEMFLAG_PLAYERNAME);
+    D2UnitStrc * pShield = D2cNewItemOfCode("buc", QUALITY_RARE);
+    D2cItemFlag(pShield, ITEMFLAG_IDENTIFIED);
+    D2cItemFlag(pShield, ITEMFLAG_PLAYERNAME);
     char szName[] = "Gheed";
     CItems::SetPlayerName(pShield, szName);
     CItems::SetUnknown1(pShield, 0x11223344, 0x55667788);
@@ -361,48 +312,48 @@ TEST_CASE("d2common: a personalized rare shield keeps its names, affixes, realm 
     CItems::GetUnknown1(pCopy, &n0, &n1);
     CHECK(n0 == 0x11223344);
     CHECK(n1 == 0x55667788);
-    const D2ItemsTxt * pTxt = Txt("buc");
+    const D2ItemsTxt * pTxt = D2cItemTxt("buc");
     CHECK(Base(pCopy, UNITSTAT_armorclass) == 5);
     CHECK(Base(pCopy, UNITSTAT_toblock) == pTxt->bBlock);
     CHECK(Base(pCopy, UNITSTAT_velocitypercent) == -(int)pTxt->dwSpeed);
     CHECK(Base(pCopy, UNITSTAT_maxdurability) == 12);
     CHECK(ModOf(pCopy, UNITSTAT_fireresist) == 15);
-    FreeItem(pCopy);
+    D2cFreeItem(pCopy);
 
     // Crafted takes the rare layout; tampered only the two name ids.
     CItems::SetItemQuality(pShield, QUALITY_CRAFTED);
     pCopy = RoundTrip(pShield, b);
     CHECK(CItems::GetItemQuality(pCopy) == QUALITY_CRAFTED);
     CHECK(CItems::GetMagicSuffix(pCopy, 2) == 11);
-    FreeItem(pCopy);
+    D2cFreeItem(pCopy);
     CItems::SetItemQuality(pShield, QUALITY_TAMPERED);
     pCopy = RoundTrip(pShield, b);
     CHECK(CItems::GetItemQuality(pCopy) == QUALITY_TAMPERED);
     CHECK(CItems::GetRarePrefix(pCopy) == 12);
     CHECK(CItems::GetRareSuffix(pCopy) == 34);
     CHECK(CItems::GetMagicSuffix(pCopy, 0) == 0);
-    FreeItem(pCopy);
-    FreeItem(pShield);
+    D2cFreeItem(pCopy);
+    D2cFreeItem(pShield);
 }
 
 TEST_CASE("d2common: unique, set, superior and low quality items keep their file index") {
     ENGINE_TEST_REQUIRE_DATA();
     Blob b;
     // A unique: the 12-bit uniqueitems.txt row.
-    D2UnitStrc * pUnique = NewItem("hax", QUALITY_UNIQUE);
-    Flag(pUnique, ITEMFLAG_IDENTIFIED);
+    D2UnitStrc * pUnique = D2cNewItemOfCode("hax", QUALITY_UNIQUE);
+    D2cItemFlag(pUnique, ITEMFLAG_IDENTIFIED);
     CItems::SetItemDataFileIndex(pUnique, 3);
     D2UnitStrc * pCopy = RoundTrip(pUnique, b);
     CHECK(CItems::GetItemQuality(pCopy) == QUALITY_UNIQUE);
     CHECK(CItems::GetItemDataFileIndex(pCopy) == 3);
-    FreeItem(pCopy);
-    FreeItem(pUnique);
+    D2cFreeItem(pCopy);
+    D2cFreeItem(pUnique);
 
     // A set item with two of its five set-bonus lists (inactive lists of states itemset1..5): a
     // 5-bit mask, then one stat list per set bit.
-    const D2SetItemsTxt * pSetItem = Tables()->pTxtSetItems;
-    D2UnitStrc * pSet = NewItemOfClass(ItemTbls::ItemsConvertItemCodeToItemClassId(pSetItem->dwItemCode), QUALITY_SET);
-    Flag(pSet, ITEMFLAG_IDENTIFIED);
+    const D2SetItemsTxt * pSetItem = D2cTables()->pTxtSetItems;
+    D2UnitStrc * pSet = D2cNewItemOfClass(ItemTbls::ItemsConvertItemCodeToItemClassId(pSetItem->dwItemCode), QUALITY_SET);
+    D2cItemFlag(pSet, ITEMFLAG_IDENTIFIED);
     CItems::SetItemDataFileIndex(pSet, 0);
     D2StatListExStrc * pBonus1 = (D2StatListExStrc *)SE::AllocStatList(nullptr, 0x2040, 0, UNIT_ITEM, 1);
     SE::AttachStatListToUnit(pSet, pBonus1, 1);
@@ -420,16 +371,16 @@ TEST_CASE("d2common: unique, set, superior and low quality items keep their file
     CHECK(ModOf(pCopy, UNITSTAT_strength, 0, STATE_itemset1, 0x2040) == 7);
     CHECK(ModOf(pCopy, UNITSTAT_dexterity, 0, STATE_itemset3, 0x2040) == 9);
     CHECK(SE::GetStatList(pCopy, STATE_itemset2, 0x2040) == nullptr);
-    FreeItem(pCopy);
-    FreeItem(pSet);
+    D2cFreeItem(pCopy);
+    D2cFreeItem(pSet);
 
     // Superior and low quality: a 3-bit file index (the qualityitems / lowqualityitems row).
-    D2UnitStrc * pSup = NewItem("hax", QUALITY_SUPERIOR);
+    D2UnitStrc * pSup = D2cNewItemOfCode("hax", QUALITY_SUPERIOR);
     CItems::SetItemDataFileIndex(pSup, 5);
     pCopy = RoundTrip(pSup, b);
     CHECK(CItems::GetItemDataFileIndex(pCopy) == 5);
-    FreeItem(pCopy);
-    FreeItem(pSup);
+    D2cFreeItem(pCopy);
+    D2cFreeItem(pSup);
 }
 
 TEST_CASE("d2common: loading a low quality or ethereal weapon scales its base damage") {
@@ -438,17 +389,17 @@ TEST_CASE("d2common: loading a low quality or ethereal weapon scales its base da
     // 1 min, 2 max); ethereal is 3/2 of it. weapons.txt 2hs (Two-Handed Sword) has one- and
     // two-handed damage; jav (Javelin) has missile damage.
     Blob b;
-    const D2ItemsTxt * p2hs = Txt("2hs");
-    D2UnitStrc * pLow = NewItem("2hs", QUALITY_LOW);
+    const D2ItemsTxt * p2hs = D2cItemTxt("2hs");
+    D2UnitStrc * pLow = D2cNewItemOfCode("2hs", QUALITY_LOW);
     D2UnitStrc * pCopy = RoundTrip(pLow, b);
     CHECK(Base(pCopy, UNITSTAT_mindamage) == (p2hs->nMinDam * 3 / 4 < 1 ? 1 : p2hs->nMinDam * 3 / 4));
     CHECK(Base(pCopy, UNITSTAT_maxdamage) == (p2hs->nMaxDam * 3 / 4 < 2 ? 2 : p2hs->nMaxDam * 3 / 4));
     CHECK(Base(pCopy, UNITSTAT_secondary_mindamage) == p2hs->n2HandMinDam * 3 / 4);
     CHECK(Base(pCopy, UNITSTAT_secondary_maxdamage) == p2hs->n2HandMaxDam * 3 / 4);
-    FreeItem(pCopy);
+    D2cFreeItem(pCopy);
 
     // An enhanced-damage mod restores the weapons.txt damage before the percent applies.
-    Flag(pLow, ITEMFLAG_IDENTIFIED);
+    D2cItemFlag(pLow, ITEMFLAG_IDENTIFIED);
     Mod(pLow, UNITSTAT_item_maxdamage_percent, 30);
     Mod(pLow, UNITSTAT_item_mindamage_percent, 30);
     pCopy = RoundTrip(pLow, b);
@@ -456,44 +407,44 @@ TEST_CASE("d2common: loading a low quality or ethereal weapon scales its base da
     CHECK(Base(pCopy, UNITSTAT_maxdamage) == p2hs->nMaxDam);
     CHECK(Base(pCopy, UNITSTAT_secondary_mindamage) == p2hs->n2HandMinDam);
     CHECK(Base(pCopy, UNITSTAT_secondary_maxdamage) == p2hs->n2HandMaxDam);
-    FreeItem(pCopy);
-    FreeItem(pLow);
+    D2cFreeItem(pCopy);
+    D2cFreeItem(pLow);
 
-    const D2ItemsTxt * pJavTxt = Txt("jav");
+    const D2ItemsTxt * pJavTxt = D2cItemTxt("jav");
     REQUIRE(pJavTxt->nMaxMisDam != 0);
-    D2UnitStrc * pJav = NewItem("jav", QUALITY_LOW);
+    D2UnitStrc * pJav = D2cNewItemOfCode("jav", QUALITY_LOW);
     SE::SetUnitStat(pJav, UNITSTAT_quantity, 40, 0);
     pCopy = RoundTrip(pJav, b);
     CHECK(Base(pCopy, UNITSTAT_quantity) == 40);
     CHECK(Base(pCopy, UNITSTAT_item_throw_mindamage) == (pJavTxt->nMinMisDam * 3 / 4 < 1 ? 1 : pJavTxt->nMinMisDam * 3 / 4));
     CHECK(Base(pCopy, UNITSTAT_item_throw_maxdamage) == (pJavTxt->nMaxMisDam * 3 / 4 < 2 ? 2 : pJavTxt->nMaxMisDam * 3 / 4));
-    FreeItem(pCopy);
+    D2cFreeItem(pCopy);
     // A low quality javelin with enhanced damage gets its missile damage back too.
-    Flag(pJav, ITEMFLAG_IDENTIFIED);
+    D2cItemFlag(pJav, ITEMFLAG_IDENTIFIED);
     Mod(pJav, UNITSTAT_item_maxdamage_percent, 20);
     Mod(pJav, UNITSTAT_item_mindamage_percent, 20);
     pCopy = RoundTrip(pJav, b);
     CHECK(Base(pCopy, UNITSTAT_item_throw_mindamage) == pJavTxt->nMinMisDam);
     CHECK(Base(pCopy, UNITSTAT_item_throw_maxdamage) == pJavTxt->nMaxMisDam);
-    FreeItem(pCopy);
+    D2cFreeItem(pCopy);
     // Normal quality: the plain missile damage.
     CItems::SetItemQuality(pJav, QUALITY_NORMAL);
     pCopy = RoundTrip(pJav, b);
     CHECK(Base(pCopy, UNITSTAT_item_throw_mindamage) == pJavTxt->nMinMisDam);
     CHECK(Base(pCopy, UNITSTAT_item_throw_maxdamage) == pJavTxt->nMaxMisDam);
-    FreeItem(pCopy);
-    FreeItem(pJav);
+    D2cFreeItem(pCopy);
+    D2cFreeItem(pJav);
 
     // Ethereal: half as much again.
-    D2UnitStrc * pEth = NewItem("2hs");
-    Flag(pEth, ITEMFLAG_ETHEREAL);
+    D2UnitStrc * pEth = D2cNewItemOfCode("2hs");
+    D2cItemFlag(pEth, ITEMFLAG_ETHEREAL);
     pCopy = RoundTrip(pEth, b);
     CHECK(Base(pCopy, UNITSTAT_mindamage) == p2hs->nMinDam * 3 / 2);
     CHECK(Base(pCopy, UNITSTAT_maxdamage) == p2hs->nMaxDam * 3 / 2);
     CHECK(Base(pCopy, UNITSTAT_secondary_maxdamage) == p2hs->n2HandMaxDam * 3 / 2);
     CHECK(CItems::GetItemDataD2ItemFlagIsEthereal(pCopy) != 0u);
-    FreeItem(pCopy);
-    FreeItem(pEth);
+    D2cFreeItem(pCopy);
+    D2cFreeItem(pEth);
 }
 
 TEST_CASE("d2common: a normal charm saves one affix and a bad quality saves as normal without stats") {
@@ -502,51 +453,51 @@ TEST_CASE("d2common: a normal charm saves one affix and a bad quality saves as n
     D2MagicAffixTableStrc * pAffixes = ItemTbls::MagicAffixesGetTableInfo();
     const int nPrefixOffset = (int)(pAffixes->pPrefixStart - pAffixes->pTable);
     // A normal-quality charm writes a 1-bit "prefix" flag and one 11-bit affix.
-    D2UnitStrc * pCharm = NewItem("cm1");
-    Flag(pCharm, ITEMFLAG_IDENTIFIED);
+    D2UnitStrc * pCharm = D2cNewItemOfCode("cm1");
+    D2cItemFlag(pCharm, ITEMFLAG_IDENTIFIED);
     CItems::SetMagixPrefix(pCharm, (int16_t)(nPrefixOffset + 2), 0);
     D2UnitStrc * pCopy = RoundTrip(pCharm, b);
     CHECK(CItems::GetMagicPrefix(pCopy, 0) == nPrefixOffset + 2);
     CHECK(CItems::GetMagicSuffix(pCopy, 0) == 0);
-    FreeItem(pCopy);
+    D2cFreeItem(pCopy);
     CItems::SetMagixPrefix(pCharm, 0, 0);
     CItems::SetMagicSuffix(pCharm, 6, 0);
     pCopy = RoundTrip(pCharm, b);
     CHECK(CItems::GetMagicPrefix(pCopy, 0) == 0);
     CHECK(CItems::GetMagicSuffix(pCopy, 0) == 6);
-    FreeItem(pCopy);
-    FreeItem(pCharm);
+    D2cFreeItem(pCopy);
+    D2cFreeItem(pCharm);
 
     // Quality 0 is none of the known ones. SerializeComplexItem (0017963c) has already written the
     // 0 when it resets the item to normal, and then leaves its stat list out (only the end marker).
     // The reader refuses quality 0 (DeserializeFromBitBuffer's default case).
-    D2UnitStrc * pOdd = NewItem("hax", QUALITY_INVALID);
+    D2UnitStrc * pOdd = D2cNewItemOfCode("hax", QUALITY_INVALID);
     Mod(pOdd, UNITSTAT_strength, 5);
     Save(pOdd, b);
     CHECK(CItems::GetItemQuality(pOdd) == QUALITY_NORMAL);
     Blob bNormal;
     Save(pOdd, bNormal);        // now normal: the strength mod is written
     CHECK(bNormal.n > b.n);
-    D2UnitStrc * pBad = NewItem("hax");
+    D2UnitStrc * pBad = D2cNewItemOfCode("hax");
     int nError = 0;
     CHECK(CItems::LoadFromSaveData(pBad, b.a, (size_t)b.n, 1, nullptr, kVersion, &nError) == b.n);
     CHECK(nError == 1);
     CHECK(CItems::GetItemQuality(pBad) == QUALITY_INVALID);
-    FreeItem(pBad);
-    FreeItem(pOdd);
+    D2cFreeItem(pBad);
+    D2cFreeItem(pOdd);
 }
 
 TEST_CASE("d2common: a runeword saves its socketed runes after it and its runeword stat list") {
     ENGINE_TEST_REQUIRE_DATA();
     // runes.txt Steel: Tir El (r03 r01) in an axe. With bAllItems the socketed runes follow the
     // axe, each from a byte boundary; the axe stores 2 as its count of socketed items.
-    D2UnitStrc * pAxe = NewItem("hax");
-    Flag(pAxe, ITEMFLAG_IDENTIFIED);
-    Flag(pAxe, ITEMFLAG_SOCKETED);
-    Flag(pAxe, ITEMFLAG_RUNEWORD);
+    D2UnitStrc * pAxe = D2cNewItemOfCode("hax");
+    D2cItemFlag(pAxe, ITEMFLAG_IDENTIFIED);
+    D2cItemFlag(pAxe, ITEMFLAG_SOCKETED);
+    D2cItemFlag(pAxe, ITEMFLAG_RUNEWORD);
     SE::SetUnitStat(pAxe, UNITSTAT_item_numsockets, 2, 0);
-    D2UnitStrc * pTir = NewItem("r03");
-    D2UnitStrc * pEl = NewItem("r01");
+    D2UnitStrc * pTir = D2cNewItemOfCode("r03");
+    D2UnitStrc * pEl = D2cNewItemOfCode("r01");
     REQUIRE(Inv::CreatePlayerInventory(nullptr, pAxe) != nullptr);
     REQUIRE(Inv::PutItemInInventory(pAxe->pInventory, pTir, 1) == 1);
     REQUIRE(Inv::PutItemInInventory(pAxe->pInventory, pEl, 1) == 1);
@@ -580,8 +531,8 @@ TEST_CASE("d2common: a runeword saves its socketed runes after it and its runewo
     int32_t n2 = 0;
     D2UnitStrc * pRune2 = Load(b.a + nAt, b.n - nAt, &n2);
     CHECK(nAt + n2 == b.n);
-    CHECK(pRune1->nClassId == ClassOf("r03"));
-    CHECK(pRune2->nClassId == ClassOf("r01"));
+    CHECK(pRune1->nClassId == D2cItemClassOf("r03"));
+    CHECK(pRune2->nClassId == D2cItemClassOf("r01"));
     // Socketed again, the copy writes the same bytes.
     REQUIRE(Inv::CreatePlayerInventory(nullptr, pCopy) != nullptr);
     REQUIRE(Inv::PutItemInInventory(pCopy->pInventory, pRune1, 1) == 1);
@@ -591,22 +542,22 @@ TEST_CASE("d2common: a runeword saves its socketed runes after it and its runewo
     CHECK(b2.n == b.n);
     CHECK(memcmp(b.a, b2.a, sizeof(b.a)) == 0);
 
-    FreeItem(pRune2);
-    FreeItem(pRune1);
-    FreeItem(pCopy);
-    FreeItem(pEl);
-    FreeItem(pTir);
-    FreeItem(pAxe);
+    D2cFreeItem(pRune2);
+    D2cFreeItem(pRune1);
+    D2cFreeItem(pCopy);
+    D2cFreeItem(pEl);
+    D2cFreeItem(pTir);
+    D2cFreeItem(pAxe);
 }
 
 TEST_CASE("d2common: compact items save an ear's owner, gold and a scroll's kind") {
     ENGINE_TEST_REQUIRE_DATA();
     Blob b;
     // misc.txt ear: compact. An ear stores its owner's class (3 bits), level (7) and name, no code.
-    D2UnitStrc * pEar = NewItem("ear");
-    REQUIRE(Txt("ear")->bCompactSave != 0);
-    Flag(pEar, ITEMFLAG_BODYPART);
-    Flag(pEar, ITEMFLAG_IDENTIFIED);
+    D2UnitStrc * pEar = D2cNewItemOfCode("ear");
+    REQUIRE(D2cItemTxt("ear")->bCompactSave != 0);
+    D2cItemFlag(pEar, ITEMFLAG_BODYPART);
+    D2cItemFlag(pEar, ITEMFLAG_IDENTIFIED);
     CItems::SetItemDataFileIndex(pEar, 4);
     CItems::SetItemDataEarLevel(pEar, 87);
     char szName[] = "Natalya";
@@ -617,49 +568,49 @@ TEST_CASE("d2common: compact items save an ear's owner, gold and a scroll's kind
     CItems::ExtractItemDetails(b.a, (size_t)b.n, TRUE, &tDetails);
     const uint32_t nEarClass = tDetails.classId;
     const uint32_t nEarFlags = (uint32_t)tDetails.flags;
-    CHECK(nEarClass == (uint32_t)ClassOf("ear"));
+    CHECK(nEarClass == (uint32_t)D2cItemClassOf("ear"));
     CHECK((nEarFlags & (uint32_t)ITEMFLAG_COMPACT) != 0u);
     CHECK((nEarFlags & (uint32_t)ITEMFLAG_SAVED) != 0u);   // the writer marks every item saved
     D2UnitStrc * pCopy = RoundTrip(pEar, b);
     CHECK(CItems::GetItemDataFileIndex(pCopy) == 4);
     CHECK(CItems::GetItemDataEarLevel(pCopy) == 87);
     CHECK(strcmp(CItems::GetItemDataPlayerName(pCopy), "Natalya") == 0);
-    FreeItem(pCopy);
-    FreeItem(pEar);
+    D2cFreeItem(pCopy);
+    D2cFreeItem(pEar);
 
     // misc.txt gld: 12 bits up to 4095, then a flag and 32 bits.
-    D2UnitStrc * pGold = NewItem("gld");
+    D2UnitStrc * pGold = D2cNewItemOfCode("gld");
     SE::SetUnitStat(pGold, UNITSTAT_gold, 4095, 0);
     Blob bSmall;
     pCopy = RoundTrip(pGold, bSmall);
     CHECK(Base(pCopy, UNITSTAT_gold) == 4095);
-    FreeItem(pCopy);
+    D2cFreeItem(pCopy);
     SE::SetUnitStat(pGold, UNITSTAT_gold, 250000, 0);
     pCopy = RoundTrip(pGold, b);
     CHECK(Base(pCopy, UNITSTAT_gold) == 250000);
     CHECK(b.n > bSmall.n);
-    FreeItem(pCopy);
-    FreeItem(pGold);
+    D2cFreeItem(pCopy);
+    D2cFreeItem(pGold);
 
     // misc.txt tsc / isc: a loaded compact scroll gets its kind (0 town portal, 1 identify) as
     // its first suffix (sDeserializeItemHeader).
-    D2UnitStrc * pTsc = NewItem("tsc");
+    D2UnitStrc * pTsc = D2cNewItemOfCode("tsc");
     pCopy = RoundTrip(pTsc, b);
     CHECK(CItems::GetMagicSuffix(pCopy, 0) == 0);
-    FreeItem(pCopy);
-    FreeItem(pTsc);
-    D2UnitStrc * pIsc = NewItem("isc");
+    D2cFreeItem(pCopy);
+    D2cFreeItem(pTsc);
+    D2UnitStrc * pIsc = D2cNewItemOfCode("isc");
     pCopy = RoundTrip(pIsc, b);
     CHECK(CItems::GetMagicSuffix(pCopy, 0) == 1);
-    FreeItem(pCopy);
-    FreeItem(pIsc);
+    D2cFreeItem(pCopy);
+    D2cFreeItem(pIsc);
 }
 
 TEST_CASE("d2common: a compact item keeps its realm data and quest difficulty") {
     ENGINE_TEST_REQUIRE_DATA();
     Blob b;
-    D2UnitStrc * pGem = NewItem("gcv");   // misc.txt Chipped Amethyst: compact
-    REQUIRE(Txt("gcv")->bCompactSave != 0);
+    D2UnitStrc * pGem = D2cNewItemOfCode("gcv");   // misc.txt Chipped Amethyst: compact
+    REQUIRE(D2cItemTxt("gcv")->bCompactSave != 0);
     CItems::SetUnknown1(pGem, 7, 9);
     D2UnitStrc * pCopy = RoundTrip(pGem, b);
     int n0 = 0;
@@ -667,18 +618,18 @@ TEST_CASE("d2common: a compact item keeps its realm data and quest difficulty") 
     CItems::GetUnknown1(pCopy, &n0, &n1);
     CHECK(n0 == 7);
     CHECK(n1 == 9);
-    FreeItem(pCopy);
-    FreeItem(pGem);
+    D2cFreeItem(pCopy);
+    D2cFreeItem(pGem);
 
     // A quest item with questdiffcheck stores the difficulty it was found in.
     const int32_t nQuest = FindItem([](const D2ItemsTxt & t) { return t.bQuest && t.bQuestDiffCheck && t.bCompactSave; });
     REQUIRE(nQuest >= 0);
-    D2UnitStrc * pQuest = NewItemOfClass(nQuest);
+    D2UnitStrc * pQuest = D2cNewItemOfClass(nQuest);
     SE::SetUnitStat(pQuest, UNITSTAT_questitemdifficulty, 2, 0);
     pCopy = RoundTrip(pQuest, b);
     CHECK(SE::StatsGetCurrentStat(pCopy, UNITSTAT_questitemdifficulty, 0) == 2);
-    FreeItem(pCopy);
-    FreeItem(pQuest);
+    D2cFreeItem(pCopy);
+    D2cFreeItem(pQuest);
 }
 
 TEST_CASE("d2common: an item on the ground saves its 16-bit world position") {
@@ -688,7 +639,7 @@ TEST_CASE("d2common: an item on the ground saves its 16-bit world position") {
     const char * aCodes[2] = {"hax", "gcv"};   // complex and compact
     for (int i = 0; i < (int)_countof(aCodes); ++i) {
         CAPTURE(aCodes[i]);
-        D2UnitStrc * pItem = NewItem(aCodes[i]);
+        D2UnitStrc * pItem = D2cNewItemOfCode(aCodes[i]);
         pItem->eAnimMode.ePlayerMode = (eD2PlayerAnimMode)3;   // itemmodes.txt: on ground
         D2cTestUnitOf(pItem)->stat.nPosX = 5123;
         D2cTestUnitOf(pItem)->stat.nPosY = 4001;
@@ -706,12 +657,12 @@ TEST_CASE("d2common: an item on the ground saves its 16-bit world position") {
         const int nCopyY = D2cTestUnitOf(pCopy)->stat.nPosY;
         CHECK(nCopyX == 5123);
         CHECK(nCopyY == 4001);
-        FreeItem(pCopy);
-        FreeItem(pItem);
+        D2cFreeItem(pCopy);
+        D2cFreeItem(pItem);
     }
 
     // Stored: body location, cell and page (+1) instead.
-    D2UnitStrc * pItem = NewItem("hax");
+    D2UnitStrc * pItem = D2cNewItemOfCode("hax");
     CItems::SetBodyLoc(pItem, BODYLOC_R_ARM);
     D2cTestUnitOf(pItem)->stat.nPosX = 3;
     D2cTestUnitOf(pItem)->stat.nPosY = 2;
@@ -730,15 +681,15 @@ TEST_CASE("d2common: an item on the ground saves its 16-bit world position") {
     D2UnitStrc * pCopy = RoundTrip(pItem, b);
     CHECK(CItems::GetBodyLocation(pCopy) == BODYLOC_R_ARM);
     CHECK(CItems::GetContainingInventoryPage(pCopy) == INVPAGE_CUBE);
-    FreeItem(pCopy);
-    FreeItem(pItem);
+    D2cFreeItem(pCopy);
+    D2cFreeItem(pItem);
 }
 
 TEST_CASE("d2common: a crude item saves only its normal-grade code and loads as low quality") {
     ENGINE_TEST_REQUIRE_DATA();
     // armor.txt xap (War Hat): normcode cap. The crude form drops ethereal and marks itself crude.
-    D2UnitStrc * pHat = NewItem("xap", QUALITY_MAGIC);
-    Flag(pHat, ITEMFLAG_ETHEREAL);
+    D2UnitStrc * pHat = D2cNewItemOfCode("xap", QUALITY_MAGIC);
+    D2cItemFlag(pHat, ITEMFLAG_ETHEREAL);
     CItems::SetItemDataItemLevel(pHat, 40);
     Blob b;
     Save(pHat, b, FALSE, TRUE);
@@ -749,16 +700,16 @@ TEST_CASE("d2common: a crude item saves only its normal-grade code and loads as 
     const uint32_t nClass = tDetails.classId;
     CHECK((nFlags & (uint32_t)ITEMFLAG_CRUDE) != 0u);
     CHECK((nFlags & (uint32_t)ITEMFLAG_ETHEREAL) == 0u);
-    CHECK(nClass == (uint32_t)ClassOf("cap"));
+    CHECK(nClass == (uint32_t)D2cItemClassOf("cap"));
     int32_t nRead = 0;
     D2UnitStrc * pCopy = Load(b.a, b.n, &nRead);
     CHECK(nRead == b.n);
-    CHECK(pCopy->nClassId == ClassOf("cap"));
+    CHECK(pCopy->nClassId == D2cItemClassOf("cap"));
     CHECK(CItems::GetItemQuality(pCopy) == QUALITY_LOW);
     CHECK(CItems::GetItemDataItemLevel(pCopy) == 1);
     CHECK(CItems::CheckItemFlag(pCopy, ITEMFLAG_CRUDE, 0, nullptr) == 0);   // the loader strips it
-    FreeItem(pCopy);
-    FreeItem(pHat);
+    D2cFreeItem(pCopy);
+    D2cFreeItem(pHat);
 }
 
 TEST_CASE("d2common: a stream without the item header is refused") {
@@ -770,11 +721,11 @@ TEST_CASE("d2common: a stream without the item header is refused") {
     D2UnitDataItemDetailsStrc tDetails;
     memset(&tDetails, 0, sizeof(tDetails));
     CHECK(CItems::ITEMSReadInfoFromStreamVersioned(aBytes, sizeof(aBytes), TRUE, &tDetails, (int32_t)kVersion) == 0);
-    D2UnitStrc * pItem = NewItem("hax");
+    D2UnitStrc * pItem = D2cNewItemOfCode("hax");
     int nError = 0;
     CHECK(CItems::LoadFromSaveData(pItem, aBytes, sizeof(aBytes), 1, nullptr, kVersion, &nError) == 0);
     CHECK(nError == 1);
-    FreeItem(pItem);
+    D2cFreeItem(pItem);
 }
 
 TEST_CASE("d2common: a version 0x5c stream maps the old class-skill and skill stats") {
@@ -825,7 +776,7 @@ TEST_CASE("d2common: a version 0x5c stream maps the old class-skill and skill st
     int32_t nRead = 0;
     D2UnitStrc * pItem = Load(w.a, nSize, &nRead, nullptr, nOld);
     CHECK(nRead == nSize);
-    CHECK(pItem->nClassId == ClassOf("hax"));
+    CHECK(pItem->nClassId == D2cItemClassOf("hax"));
     CHECK(pItem->nInitSeed == 0x1234u);
     CHECK(CItems::GetItemDataItemLevel(pItem) == 20);
     CHECK(CItems::GetAutoMagic(pItem) == 5 + nAutoOffset);
@@ -848,10 +799,10 @@ TEST_CASE("d2common: a version 0x5c stream maps the old class-skill and skill st
     CHECK(ModOf(pItem, UNITSTAT_item_skillonattack, (uint16_t)((44 << 6) | 2)) == 6);
     CHECK(ModOf(pItem, UNITSTAT_item_skillonhit, (uint16_t)((48 << 6) | 4)) == 9);
     CHECK(ModOf(pItem, UNITSTAT_item_skillongethit, (uint16_t)((54 << 6) | 1)) == 12);
-    const int nLevelBits = Tables()->nChargedSkillLevelBits;
+    const int nLevelBits = D2cTables()->nChargedSkillLevelBits;
     CHECK(ModOf(pItem, UNITSTAT_item_charged_skill, (uint16_t)((42 << nLevelBits) | 5)) == ((15 << 8) | 7));
     CHECK(ModOf(pItem, UNITSTAT_item_addskill_tab, 1 + 1 * 8) == 7);
-    FreeItem(pItem);
+    D2cFreeItem(pItem);
 }
 
 TEST_CASE("d2common: a version 0x5c stream keeps class skills that differ by class") {
@@ -880,7 +831,7 @@ TEST_CASE("d2common: a version 0x5c stream keeps class skills that differ by cla
     CHECK(ModOf(pItem, UNITSTAT_item_allskills) == 0);
     CHECK(ModOf(pItem, UNITSTAT_item_singleskill, 36) == 0);
     CHECK(Base(pItem, UNITSTAT_maxdurability) == 0);
-    FreeItem(pItem);
+    D2cFreeItem(pItem);
 }
 
 TEST_CASE("d2common: a version 0x50 stream reads the narrow pre-1.07 damage and stack fields") {
@@ -891,7 +842,7 @@ TEST_CASE("d2common: a version 0x50 stream reads the narrow pre-1.07 damage and 
     // count as 1 (<= 0x59); hpregen is 5 bits less 10 (<= 0x59).
     D2MagicAffixTableStrc * pAffixes = ItemTbls::MagicAffixesGetTableInfo();
     const int nPrefixOffset = (int)(pAffixes->pPrefixStart - pAffixes->pTable);
-    REQUIRE(Txt("jav")->bStackable);
+    REQUIRE(D2cItemTxt("jav")->bStackable);
     Writer w;
     OldHeader(w, ITEMFLAG_IDENTIFIED, "jav", 12, QUALITY_MAGIC);
     w.Put(1, 1);
@@ -946,7 +897,7 @@ TEST_CASE("d2common: a version 0x50 stream reads the narrow pre-1.07 damage and 
     CHECK(ModOf(pItem, UNITSTAT_poisonlength) == 50);
     CHECK(ModOf(pItem, UNITSTAT_poison_count) == 1);
     CHECK(ModOf(pItem, UNITSTAT_item_freeze) == 1);
-    FreeItem(pItem);
+    D2cFreeItem(pItem);
 }
 
 TEST_CASE("d2common: an old item header turns a nec code into neg") {
@@ -958,11 +909,11 @@ TEST_CASE("d2common: an old item header turns a nec code into neg") {
     memset(&tDetails, 0, sizeof(tDetails));
     REQUIRE(CItems::ITEMSReadInfoFromStreamVersioned(w.a, (size_t)w.Size(), TRUE, &tDetails, 0x5c) == 1);
     const int32_t nOld = (int32_t)tDetails.classId;
-    CHECK(nOld == ClassOf("neg"));
+    CHECK(nOld == D2cItemClassOf("neg"));
     memset(&tDetails, 0, sizeof(tDetails));
     REQUIRE(CItems::ITEMSReadInfoFromStreamVersioned(w.a, (size_t)w.Size(), TRUE, &tDetails, 0x60) == 1);
     const int32_t nNew = (int32_t)tDetails.classId;
-    CHECK(nNew == ClassOf("nec"));
+    CHECK(nNew == D2cItemClassOf("nec"));
     CHECK(nOld >= 0);
     CHECK(nOld != nNew);
 }
@@ -1034,7 +985,7 @@ TEST_CASE("d2common: a version 0x57 rare stream adds one to its affix ids and re
         CHECK(ModOf(pItem, aNew[i]) == (5 + i) << StatCost(aOld[i])->valshift);
         CHECK(ModOf(pItem, aOld[i]) == 0);
     }
-    FreeItem(pItem);
+    D2cFreeItem(pItem);
 }
 
 TEST_CASE("d2common: a version 0x58 set stream finds its set item by set and code") {
@@ -1042,7 +993,7 @@ TEST_CASE("d2common: a version 0x58 set stream finds its set item by set and cod
     // Up to 0x5c a set item stores its sets.txt row, and the reader looks the setitems.txt row up
     // among that set's items by item code; a code not in the set is an error. 0x58 moves prefixes
     // by 0x2d9 and automagic by 0x5a0 (dropped anyway); set items past 0x54 have a 5-bit list mask.
-    const D2SetItemsTxt * pRow = Tables()->pTxtSetItems;
+    const D2SetItemsTxt * pRow = D2cTables()->pTxtSetItems;
     const int nSetId = pRow->set;
     const D2SetsTxt * pSet = ItemTbls::GetSetsLine(nSetId);
     REQUIRE(pSet != nullptr);
@@ -1095,7 +1046,7 @@ TEST_CASE("d2common: a version 0x58 set stream finds its set item by set and cod
         w.Put(0x1ff, 9);
         const int32_t nSize = w.Size();
 
-        D2UnitStrc * pItem = NewItemOfClass(nClass);
+        D2UnitStrc * pItem = D2cNewItemOfClass(nClass);
         int nError = -1;
         CHECK(CItems::LoadFromSaveData(pItem, w.a, (size_t)nSize, 1, nullptr, 0x58, &nError) == nSize);
         if (nPass == 0) {
@@ -1105,7 +1056,7 @@ TEST_CASE("d2common: a version 0x58 set stream finds its set item by set and cod
         } else {
             CHECK(nError == 1);
         }
-        FreeItem(pItem);
+        D2cFreeItem(pItem);
     }
 }
 
@@ -1124,7 +1075,7 @@ TEST_CASE("d2common: a version 0x59 stream adds one to its automagic id") {
     D2UnitStrc * pItem = Load(w.a, w.Size(), &nRead, nullptr, 0x59);
     CHECK(nRead == w.Size());
     CHECK(CItems::GetAutoMagic(pItem) == 6 + 1 + nAutoOffset);
-    FreeItem(pItem);
+    D2cFreeItem(pItem);
 }
 
 TEST_CASE("d2common: the full item layout also reads gold and an ear's owner") {
@@ -1142,7 +1093,7 @@ TEST_CASE("d2common: the full item layout also reads gold and an ear's owner") {
         w.Put(0, 4);
         w.Put(0, 4);
         w.Put(1, 3);
-        w.Put(Code("gld"), 32);
+        w.Put(D2cItemCode("gld"), 32);
         w.Put(0, 3);
         w.Put(0x55, 32);
         w.Put(1, 7);
@@ -1152,7 +1103,7 @@ TEST_CASE("d2common: the full item layout also reads gold and an ear's owner") {
         w.Put(0, 1);          // no realm data
         w.Put((uint32_t)nBig, 1);
         w.Put(nBig ? 123456u : 999u, nBig ? 32 : 12);
-        if (Txt("gld")->bStackable) {
+        if (D2cItemTxt("gld")->bStackable) {
             w.Put(0, 9);
         }
         w.Put(0x1ff, 9);
@@ -1160,7 +1111,7 @@ TEST_CASE("d2common: the full item layout also reads gold and an ear's owner") {
         D2UnitStrc * pGold = Load(w.a, w.Size(), &nRead);
         CHECK(nRead == w.Size());
         CHECK(Base(pGold, UNITSTAT_gold) == (nBig ? 123456 : 999));
-        FreeItem(pGold);
+        D2cFreeItem(pGold);
     }
 
     Writer w;
@@ -1172,7 +1123,7 @@ TEST_CASE("d2common: the full item layout also reads gold and an ear's owner") {
     w.Put(0, 4);
     w.Put(0, 4);
     w.Put(1, 3);
-    w.Put(Code("ear"), 32);
+    w.Put(D2cItemCode("ear"), 32);
     w.Put(0, 3);
     w.Put(0x55, 32);
     w.Put(1, 7);
@@ -1186,7 +1137,7 @@ TEST_CASE("d2common: the full item layout also reads gold and an ear's owner") {
         w.Put((uint8_t)szName[i], 7);
     }
     w.Put(0, 1);          // no realm data
-    if (Txt("ear")->bStackable) {
+    if (D2cItemTxt("ear")->bStackable) {
         w.Put(0, 9);
     }
     w.Put(0x1ff, 9);
@@ -1196,7 +1147,7 @@ TEST_CASE("d2common: the full item layout also reads gold and an ear's owner") {
     CHECK(CItems::GetItemDataFileIndex(pEar) == 6);
     CHECK(CItems::GetItemDataEarLevel(pEar) == 42);
     CHECK(strcmp(CItems::GetItemDataPlayerName(pEar), "Kashya") == 0);
-    FreeItem(pEar);
+    D2cFreeItem(pEar);
 }
 
 TEST_CASE("d2common: books and monster parts keep their normal-quality extras") {
@@ -1204,15 +1155,15 @@ TEST_CASE("d2common: books and monster parts keep their normal-quality extras") 
     // A normal book or scroll writes its 5-bit kind (first suffix); a body part that is not a
     // player's writes its 10-bit monster (file index).
     Blob b;
-    REQUIRE(Txt("tbk")->bCompactSave == 0);
-    D2UnitStrc * pBook = NewItem("tbk");
+    REQUIRE(D2cItemTxt("tbk")->bCompactSave == 0);
+    D2UnitStrc * pBook = D2cNewItemOfCode("tbk");
     CItems::SetMagicSuffix(pBook, 1, 0);
     SE::SetUnitStat(pBook, UNITSTAT_quantity, 12, 0);
     D2UnitStrc * pCopy = RoundTrip(pBook, b);
     CHECK(CItems::GetMagicSuffix(pCopy, 0) == 1);
     CHECK(Base(pCopy, UNITSTAT_quantity) == 12);
-    FreeItem(pCopy);
-    FreeItem(pBook);
+    D2cFreeItem(pCopy);
+    D2cFreeItem(pBook);
 
     const int32_t nPart = FindItem([](const D2ItemsTxt & t) {
         return !t.bCompactSave && t.wType >= 0 &&
@@ -1220,10 +1171,10 @@ TEST_CASE("d2common: books and monster parts keep their normal-quality extras") 
                CItems::CheckItemTypeEquivalence((eD2ItemTypes)t.wType, ITEMTYPE_PlayerBodyPart) == 0u;
     });
     REQUIRE(nPart >= 0);
-    D2UnitStrc * pHeart = NewItemOfClass(nPart);
+    D2UnitStrc * pHeart = D2cNewItemOfClass(nPart);
     CItems::SetItemDataFileIndex(pHeart, 300);
     pCopy = RoundTrip(pHeart, b);
     CHECK(CItems::GetItemDataFileIndex(pCopy) == 300);
-    FreeItem(pCopy);
-    FreeItem(pHeart);
+    D2cFreeItem(pCopy);
+    D2cFreeItem(pHeart);
 }

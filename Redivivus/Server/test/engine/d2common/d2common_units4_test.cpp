@@ -46,36 +46,6 @@ const eD2Skills kBash = 126;           // weapsel 0: the primary, else the other
 const eD2Skills kDoubleSwing = 133;    // weapsel 3: by animation frame
 const eD2Skills kWhirlwind = 151;      // weapsel 2: the primary, or the other by skill flag 0x2000
 
-struct Item {
-    D2UnitStrc u;
-    D2StaticPathStrc path;
-};
-
-D2UnitStrc * NewItem(uint32_t nCode, int32_t nGuid) {
-    Item * t = (Item *)calloc(1, sizeof(Item));
-    t->u.eUnitType = UNIT_ITEM;
-    t->u.nClassId = D2Common::DATATBLS::ItemTbls::ItemsConvertItemCodeToItemClassId(nCode);
-    t->u.nUnitGUID = nGuid;
-    t->u.pPath.pStaticPath = &t->path;
-    CItems::CreateDataItem(nullptr, &t->u);
-    CItems::SetItemQuality(&t->u, QUALITY_NORMAL);
-    return &t->u;
-}
-
-void FreeItem(D2UnitStrc * pItem) {
-    if (pItem->pStatsEx) {
-        SE::FreeStatListMemory(pItem);
-    }
-    CItems::Free(nullptr, pItem);
-    free(pItem);
-}
-
-void Wear(D2UnitStrc * pUnit, D2UnitStrc * pItem, int nLoc) {
-    pItem->pUnitData.pUnitDataItem->eBodyLoc = (eD2BodyLoc)nLoc;
-    pItem->eAnimMode.ePlayerMode = (eD2PlayerAnimMode)1;   // itemmodes: equip
-    REQUIRE(Inv::GetItemAtBodyLoc(pUnit->pInventory, pItem, nLoc) == 1);
-}
-
 // A player of this class with a skill list and an inventory, holding pRight (GUID 20) and pLeft
 // (GUID 21), either of which may be absent, with the primary weapon GUID nPrimary.
 struct Hands {
@@ -84,22 +54,22 @@ struct Hands {
     D2UnitStrc * pLeft;
     Hands(int nClass, uint32_t nRight, uint32_t nLeft, int32_t nPrimary) {
         pUnit = D2cNewUnit(UNIT_PLAYER, nClass, 1, kD2cSkills | kD2cInventory);
-        pRight = nRight ? NewItem(nRight, 20) : nullptr;
-        pLeft = nLeft ? NewItem(nLeft, 21) : nullptr;
+        pRight = nRight ? D2cNewItemByCode(nRight, 20) : nullptr;
+        pLeft = nLeft ? D2cNewItemByCode(nLeft, 21) : nullptr;
         if (pRight) {
-            Wear(pUnit, pRight, kRightArm);
+            D2cWear(pUnit, pRight, kRightArm);
         }
         if (pLeft) {
-            Wear(pUnit, pLeft, kLeftArm);
+            D2cWear(pUnit, pLeft, kLeftArm);
         }
         pUnit->pInventory->dwPrimaryWeaponGUID = nPrimary;
     }
     ~Hands() {
         if (pLeft) {
-            FreeItem(pLeft);
+            D2cFreeItem(pLeft);
         }
         if (pRight) {
-            FreeItem(pRight);
+            D2cFreeItem(pRight);
         }
         D2cFreeUnit(pUnit);
     }

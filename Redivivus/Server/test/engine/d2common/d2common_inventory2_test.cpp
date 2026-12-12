@@ -38,25 +38,8 @@ const int kRightRing = 6;
 const int kLeftRing = 7;
 const int kSwapRight = 11;
 
-struct TestItem {
-    D2UnitStrc u;
-    D2UnitDataItemStrc data;
-    D2StaticPathStrc path;
-};
-
-TestItem * MakeItemByCode(uint32_t nCode, int32_t nGuid) {
-    TestItem * t = (TestItem *)calloc(1, sizeof(TestItem));
-    t->u.eUnitType = UNIT_ITEM;
-    t->u.nClassId = D2Common::DATATBLS::ItemTbls::ItemsConvertItemCodeToItemClassId(nCode);
-    t->u.nUnitGUID = nGuid;
-    t->u.pUnitData.pUnitDataItem = &t->data;
-    t->u.pPath.pStaticPath = &t->path;
-    t->data.nPlayerGUID = 12345;
-    return t;
-}
-
 // Equip at a body location, also recording it in the item data as the game does.
-void Equip(D2InventoryStrc * inv, TestItem * t, int nLoc) {
+void Equip(D2InventoryStrc * inv, D2cTestItem * t, int nLoc) {
     t->data.eBodyLoc = (eD2BodyLoc)nLoc;
     REQUIRE(Inv::GetItemAtBodyLoc(inv, &t->u, nLoc) == 1);
 }
@@ -72,8 +55,8 @@ D2UnitStrc * MakePlayer(int32_t nClass) {
 TEST_CASE("d2common: the equipped weapon and shield are read from the arms") {
     ENGINE_TEST_REQUIRE_DATA();
     D2InventoryStrc * inv = Inv::CreatePlayerInventory(nullptr, nullptr);
-    TestItem * axe = MakeItemByCode(kHandAxe, 1);
-    TestItem * buckler = MakeItemByCode(kBuckler, 2);
+    D2cTestItem * axe = D2cMakeItemByCode(kHandAxe, 1);
+    D2cTestItem * buckler = D2cMakeItemByCode(kBuckler, 2);
 
     D2UnitStrc * pShield = &axe->u;
     CHECK(Inv::GetEquippedShield(inv, &pShield) == 0);
@@ -124,8 +107,8 @@ TEST_CASE("d2common: the equipped weapon and shield are read from the arms") {
 TEST_CASE("d2common: with two weapons the primary weapon getter returns the other hand") {
     ENGINE_TEST_REQUIRE_DATA();
     D2InventoryStrc * inv = Inv::CreatePlayerInventory(nullptr, nullptr);
-    TestItem * right = MakeItemByCode(kHandAxe, 10);
-    TestItem * left = MakeItemByCode(kHandAxe, 11);
+    D2cTestItem * right = D2cMakeItemByCode(kHandAxe, 10);
+    D2cTestItem * left = D2cMakeItemByCode(kHandAxe, 11);
     Equip(inv, right, kRightArm);
     Equip(inv, left, kLeftArm);
     inv->dwPrimaryWeaponGUID = 10;
@@ -157,9 +140,9 @@ TEST_CASE("d2common: with two weapons the primary weapon getter returns the othe
 TEST_CASE("d2common: an equipped weapon claims the primary role when it is free") {
     ENGINE_TEST_REQUIRE_DATA();
     D2InventoryStrc * inv = Inv::CreatePlayerInventory(nullptr, nullptr);
-    TestItem * axe = MakeItemByCode(kHandAxe, 21);
-    TestItem * other = MakeItemByCode(kHandAxe, 22);
-    TestItem * cap = MakeItemByCode(kCap, 23);
+    D2cTestItem * axe = D2cMakeItemByCode(kHandAxe, 21);
+    D2cTestItem * other = D2cMakeItemByCode(kHandAxe, 22);
+    D2cTestItem * cap = D2cMakeItemByCode(kCap, 23);
     Equip(inv, axe, kRightArm);
     inv->dwPrimaryWeaponGUID = -1;
     Inv::UpdatePrimaryWeapon(inv, &axe->u);
@@ -193,9 +176,9 @@ TEST_CASE("d2common: a two-handed weapon makes the hands two-handed") {
     ENGINE_TEST_REQUIRE_DATA();
     D2UnitStrc * pAmazon = MakePlayer(0);
     D2InventoryStrc * inv = Inv::CreatePlayerInventory(nullptr, nullptr);
-    TestItem * sword = MakeItemByCode(kTwoHander, 31);
-    TestItem * axe = MakeItemByCode(kHandAxe, 32);
-    TestItem * buckler = MakeItemByCode(kBuckler, 33);
+    D2cTestItem * sword = D2cMakeItemByCode(kTwoHander, 31);
+    D2cTestItem * axe = D2cMakeItemByCode(kHandAxe, 32);
+    D2cTestItem * buckler = D2cMakeItemByCode(kBuckler, 33);
     CHECK(Inv::GetWeaponHandedness(pAmazon, inv) == -1);
     Equip(inv, sword, kRightArm);
     CHECK(Inv::GetWeaponHandedness(pAmazon, inv) == 2);
@@ -219,8 +202,8 @@ TEST_CASE("d2common: a two-handed weapon makes the hands two-handed") {
 TEST_CASE("d2common: armor is equipped only with body armor on the torso") {
     ENGINE_TEST_REQUIRE_DATA();
     D2InventoryStrc * inv = Inv::CreatePlayerInventory(nullptr, nullptr);
-    TestItem * cap = MakeItemByCode(kCap, 41);
-    TestItem * quilted = MakeItemByCode(kQuilted, 42);
+    D2cTestItem * cap = D2cMakeItemByCode(kCap, 41);
+    D2cTestItem * quilted = D2cMakeItemByCode(kQuilted, 42);
     CHECK(Inv::CheckHasArmorEquipped(inv) == 0);
     Equip(inv, cap, kHead);
     CHECK(Inv::CheckHasArmorEquipped(inv) == 0);
@@ -237,10 +220,10 @@ TEST_CASE("d2common: armor is equipped only with body armor on the torso") {
 TEST_CASE("d2common: worn items are found by item type and by code") {
     ENGINE_TEST_REQUIRE_DATA();
     D2InventoryStrc * inv = Inv::CreatePlayerInventory(nullptr, nullptr);
-    TestItem * swapAxe = MakeItemByCode(kHandAxe, 50);
-    TestItem * ring1 = MakeItemByCode(kRing, 51);
-    TestItem * cap = MakeItemByCode(kCap, 52);
-    TestItem * ring2 = MakeItemByCode(kRing, 53);
+    D2cTestItem * swapAxe = D2cMakeItemByCode(kHandAxe, 50);
+    D2cTestItem * ring1 = D2cMakeItemByCode(kRing, 51);
+    D2cTestItem * cap = D2cMakeItemByCode(kCap, 52);
+    D2cTestItem * ring2 = D2cMakeItemByCode(kRing, 53);
     Equip(inv, swapAxe, kSwapRight);
     Equip(inv, ring1, kRightRing);
     Equip(inv, cap, kHead);
@@ -276,11 +259,11 @@ TEST_CASE("d2common: worn items are found by item type and by code") {
 TEST_CASE("d2common: worn set items are counted by set item index") {
     ENGINE_TEST_REQUIRE_DATA();
     D2InventoryStrc * inv = Inv::CreatePlayerInventory(nullptr, nullptr);
-    TestItem * ring1 = MakeItemByCode(kRing, 61);
-    TestItem * ring2 = MakeItemByCode(kRing, 62);
-    TestItem * cap = MakeItemByCode(kCap, 63);
-    TestItem * swapAxe = MakeItemByCode(kHandAxe, 64);
-    TestItem * aSet[3] = { ring1, ring2, swapAxe };
+    D2cTestItem * ring1 = D2cMakeItemByCode(kRing, 61);
+    D2cTestItem * ring2 = D2cMakeItemByCode(kRing, 62);
+    D2cTestItem * cap = D2cMakeItemByCode(kCap, 63);
+    D2cTestItem * swapAxe = D2cMakeItemByCode(kHandAxe, 64);
+    D2cTestItem * aSet[3] = { ring1, ring2, swapAxe };
     for (int i = 0; i < 3; ++i) {
         aSet[i]->data.eQuality = (eD2ItemQuality)5;
         aSet[i]->data.nFileIndex = 7;
