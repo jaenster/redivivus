@@ -11423,7 +11423,7 @@ start	end	name	tu	symbol	method	detail
 00601920	00601950	D2CMP::SRC::CelCmp::GetDC6OffsetX	Source/D2CMP/Src/CelCmp	?GetDC6OffsetX@CelCmp@SRC@D2CMP@@YGHPAUDC6Block@@@Z	sourcemap	sourcemap CelCmp.cpp.map
 00601950	00601980	D2CMP::SRC::CelCmp::GetDC6OffsetY	Source/D2CMP/Src/CelCmp	?GetDC6OffsetY@CelCmp@SRC@D2CMP@@YGHPAUDC6Block@@@Z	sourcemap	sourcemap CelCmp.cpp.map
 00601980	006019b0	D2CMP::SRC::CelCmp::GetDC6BlockDataPointer	Source/D2CMP/Src/CelCmp	?GetDC6BlockDataPointer@CelCmp@SRC@D2CMP@@YGHH@Z	sourcemap	sourcemap CelCmp.cpp.map
-006019b0	006019e1	D2CMP::SRC::CelCmp::GetDC6DirectionCount	Source/D2CMP/Src/CelCmp	?GetDC6DirectionCount@CelCmp@SRC@D2CMP@@YGHPAH@Z	sourcemap	sourcemap CelCmp.cpp.map
+006019b0	006019e1	D2CMP::SRC::CelCmp::GetDC6DirectionCount	Source/D2CMP/Src/CelCmp	?GetDC6DirectionCount@CelCmp@SRC@D2CMP@@YGHPAUDC6@@@Z	sourcemap	sourcemap CelCmp.cpp.map
 006019f0	00601a21	D2CMP::SRC::CelCmp::ImageGetFramesCount	Source/D2CMP/Src/CelCmp	?ImageGetFramesCount@CelCmp@SRC@D2CMP@@YGHPAUDC6@@@Z	sourcemap	sourcemap CelCmp.cpp.map
 00601a30	00601a3f	D2CMP::SRC::CelCmp::SetPixelDataFreeCallback	Source/D2CMP/Src/CelCmp	?SetPixelDataFreeCallback@CelCmp@SRC@D2CMP@@YGXP6IXPAH@Z@Z	sourcemap	sourcemap CelCmp.cpp.map
 00601a40	00601a46	D2CMP::SRC::CelCmp::GetPixelDataFreeCallback	Source/D2CMP/Src/CelCmp	?GetPixelDataFreeCallback@CelCmp@SRC@D2CMP@@YIP6IXPAH@ZPAX@Z	sourcemap	sourcemap CelCmp.cpp.map
