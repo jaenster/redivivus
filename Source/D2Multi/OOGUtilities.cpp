@@ -1833,7 +1833,7 @@ BOOL __stdcall MCPPrepareGameCreatePacket(D2ControlStrc * pControl) {
       uint16_t* pwszDescription = D2Win::Src::D2WinEditBox::FormsTextInputGetValue(&gUIGameListGamePasswordEditBox->sControl);
       if (D2MCPClient::McpConnect::HasPeerName()) {
         uint16_t* pwszMaxPlayers = D2Win::Src::D2WinEditBox::FormsTextInputGetValue(&gUIGameListMaxPlayersEditBox->sControl);
-        sGameCreatePacket.field_0x44 = 1;
+        sGameCreatePacket.nAlways1 = 1;
         if (D2Win::Src::D2WinButton::IsPressed(gUIGameListLevelRestrictionCheckbox)) {
           uint16_t* pwszLevelRestriction = D2Win::Src::D2WinEditBox::FormsTextInputGetValue(&gUILevelRestrictionEditBox->sControl);
           D2Lang::Unicode::UNISYS::WideToMultiByte(szNumberBuffer, pwszLevelRestriction, 3);

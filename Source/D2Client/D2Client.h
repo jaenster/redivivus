@@ -2614,7 +2614,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2NPCSpeechStrc {
     /* 0x05 */ struct D2SpeechBankStrc * pBank;
     /* 0x09 */ int nCount;
     /* 0x0D */ int nGossip;
-    /* 0x11 */ bool field5_0x11;
+    /* 0x11 */ bool bSpoken;
     /* 0x12 */ uint8_t bUpdated;
     /* 0x13 */ bool bActPortal; // npc is a 'act portal'
     /* 0x14 */ bool bNoIntro; // npc doesnt have an introduction
@@ -3598,7 +3598,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) mcp0x03data {
     /* 0x10 */ char szGamePassword[16];
     /* 0x20 */ char szGameDescription[32];
     /* 0x40 */ int nGameFlags;
-    /* 0x44 */ uint8_t field_0x44;
+    /* 0x44 */ uint8_t nAlways1;
     /* 0x45 */ char nDifference;
     /* 0x46 */ char nMaxPlayers;
 }; D2_PACKED_END
