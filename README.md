@@ -5,7 +5,6 @@
 
 [![Functions identical to 1.14d](https://img.shields.io/badge/functions%20identical-100.00%25-2e7d32?style=for-the-badge)](BYTE-MATCHING.md)
 [![Code bytes identical](https://img.shields.io/badge/code%20bytes%20identical-100.00%25-1565c0?style=for-the-badge)](BYTE-MATCHING.md)
-[![Data bytes identical](https://img.shields.io/badge/data%20bytes%20identical-99.17%25-6a1b9a?style=for-the-badge)](BYTE-MATCHING.md)
 
 Redivivus is Diablo II: Lord of Destruction 1.14d recovered as C++ source that builds. It is
 not a remake or a lookalike engine: it is the shipped 1.14d program, reverse-engineered function
@@ -25,7 +24,6 @@ At this commit (Ghidra database v2139):
 - Single player works. A full playthrough has been completed on the Visual C++ 2005 build.
 - Functions whose machine code is identical to 1.14d, compiled with Visual C++ 2005 SP1: 14,887 of 14,887 (100.00%), of which 3,205 hand-written.
 - Code bytes identical: 2,612,819 of 2,612,819 (100.00%).
-- Initialised data identical (tables, globals, initialisers): 342,236 of 345,098 bytes (99.17%), 1,716 of 1,951 symbols.
 - A 64-bit build links (mingw x86-64, strict); its dedicated server loads the game data and shuts down cleanly under Wine. 7 pointer-width casts left, from 7,955.
 - The game server is also a library with a C API (`redivivus_server`, [docs/server-api.md](docs/server-api.md)): a host brings its own realm through callbacks. Built for Linux, macOS and Windows (mingw); the Linux tarball ships the header, the libraries and a pkg-config file.
 
