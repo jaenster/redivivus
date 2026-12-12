@@ -425,10 +425,8 @@ extern HMODULE gaEnumProcessModuleHandles[1024];
 #endif
 
 namespace Fog::_3rdparty::crashy {
-// A loaded module's image, as the walkers hand it to ExecuteEnumCallback: the image base travels in
-// ECX and the rest on the stack, the original's convention for 00404ab0.
-// codegen-chosen: a member function, the declared convention that puts the image base in ECX
-struct DEBUG_ModuleImage {
-  bool ExecuteEnumCallback(int * pModuleList, LPCWSTR szModulePath, int32_t nPathLength);
-};
+// Adds one loaded module to a walker's table (00404ab0). Only crashy's own /LTCG code calls it, so
+// VC8 picks its convention: the image base in ECX, the other three on the stack, ret 0xc.
+// codegen-chosen: __stdcall with the table before the image base, the declaration that link turns into it
+bool __stdcall ExecuteEnumCallback(int * pModuleList, short * pModuleBase, LPCWSTR szModulePath, int32_t nPathLength);
 } // namespace Fog::_3rdparty::crashy

@@ -1,4 +1,5 @@
-// Keep the PSAPI walker in Logging_ModuleInfo.cpp so VC8 only realigns the Toolhelp frame in this link.
+// The module dump of src/win/Logging.cpp (00402c60, 00402ee0, 00402fe0) with the module enumeration
+// code of src/win/Module.cpp (00404c60, 00404dc0, 00404f20).
 
 #include "3rdparty/crashy/src/win/WinUtils.h"
 
@@ -69,10 +70,51 @@ void __fastcall LogModules(fnCrashOutputLine pOutputCallback, ::Fog::_3rdparty::
     }
 }
 
-D2_VC8_OPTIMIZE("y", on) // codegen-chosen: no frame pointer, as the original's Toolhelp walker
+// The psapi walk: every module handle EnumProcessModules lists, with its base and base name.
+bool __stdcall EnumModuleDebugInfo_PSAPI(int * pModuleList) {
+    struct ModuleInfo {
+      short * pBase;
+      DWORD nSize;
+      void * pEntry;
+    };
+    HANDLE hProcess = GetCurrentProcess();
+    HMODULE hPsapi = LoadLibraryW(L"psapi.dll");
+    if (!hPsapi) {
+      return false;
+    }
+
+    pfnEnumProcessModules pEnumProcessModules = (pfnEnumProcessModules)GetProcAddress(hPsapi, "EnumProcessModules");
+    pfnGetModuleInformation pGetModuleInformation = (pfnGetModuleInformation)GetProcAddress(hPsapi, "GetModuleInformation");
+    pfnGetModuleBaseNameW pGetModuleBaseNameW = (pfnGetModuleBaseNameW)GetProcAddress(hPsapi, "GetModuleBaseNameW");
+    if (pEnumProcessModules && pGetModuleInformation && pGetModuleBaseNameW) {
+      DWORD nBytesNeeded;
+      if ((*pEnumProcessModules)(hProcess, gaEnumProcessModuleHandles, sizeof(gaEnumProcessModuleHandles), &nBytesNeeded)) {
+        const uint32_t nModuleCount = nBytesNeeded / sizeof(HMODULE);
+        for (uint32_t nIndex = 0; nIndex < nModuleCount; nIndex++) {
+          ModuleInfo tInfo;
+          if ((*pGetModuleInformation)(hProcess, gaEnumProcessModuleHandles[nIndex], &tInfo, sizeof(tInfo))) {
+            wchar_t wszName[0x104];
+            if (!(*pGetModuleBaseNameW)(hProcess, gaEnumProcessModuleHandles[nIndex], (LPWSTR)wszName, 0x104)) {
+              wszName[0] = L'\0';
+            }
+            if (!ExecuteEnumCallback(pModuleList, tInfo.pBase, (LPCWSTR)wszName, -1)) {
+              break;
+            }
+          }
+        }
+
+        FreeLibrary(hPsapi);
+        return true;
+      }
+    }
+
+    FreeLibrary(hPsapi);
+    return false;
+}
+
 static bool EnumModuleDebugInfo_TH32(int * pModuleList) {
     int bHasModule;
-    D2_ALIGN8 MODULEENTRY32W moduleEntry; // codegen-chosen: the original realigns this frame to 8
+    MODULEENTRY32W moduleEntry;
     HANDLE hSnapshot = (HANDLE)CreateToolhelp32Snapshot(8, 0);
     if (hSnapshot == (HANDLE)-1) {
       return false;
@@ -86,7 +128,7 @@ static bool EnumModuleDebugInfo_TH32(int * pModuleList) {
         break;
       }
 
-      bAddOk = ((DEBUG_ModuleImage *)moduleEntry.modBaseAddr)->ExecuteEnumCallback(pModuleList, (LPCWSTR)moduleEntry.szModule, -1);
+      bAddOk = ExecuteEnumCallback(pModuleList, (short *)moduleEntry.modBaseAddr, (LPCWSTR)moduleEntry.szModule, -1);
       if (!bAddOk) {
         break;
       }
@@ -98,7 +140,6 @@ static bool EnumModuleDebugInfo_TH32(int * pModuleList) {
     /* HANDLE hObject for CloseHandle */ CloseHandle(hSnapshot);
     return true;
 }
-D2_VC8_OPTIMIZE_END
 
 // Enumerates loaded modules into pModuleList: tries EnumModuleDebugInfo_PSAPI, then ...ViaToolhelp32, then tail-jumps to ...ViaPEB; returns the first success in AL.
 // Provenance: asm 00404f20..00404f3f; unreferenced in 1.14d (LogModules inlines the same chain at 00402f1f).
