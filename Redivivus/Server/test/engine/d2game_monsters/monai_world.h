@@ -36,13 +36,14 @@ inline POINT Coords(D2UnitStrc * pUnit) {
 struct Arena {
     D2GamePlayersTest::TestPlayer tPlayer;
     bool bMoved = false;
-    explicit Arena(uint8_t nClass = 1, const char * szName = "MonAi")
+    // bInTown keeps the player at its Rogue Encampment spawn instead.
+    explicit Arena(uint8_t nClass = 1, const char * szName = "MonAi", bool bInTown = false)
         : tPlayer(nClass, szName) {
         World * pWorld = GetWorld();
         if (!pWorld || !tPlayer.Ok()) {
             return;
         }
-        bMoved = D2Game::UNIT::SUnit::RelocateUnit(pWorld->pGame, tPlayer.pUnit, pWorld->pRoom, pWorld->nX, pWorld->nY, 0, 0) != 0;
+        bMoved = bInTown || D2Game::UNIT::SUnit::RelocateUnit(pWorld->pGame, tPlayer.pUnit, pWorld->pRoom, pWorld->nX, pWorld->nY, 0, 0) != 0;
         MakeSturdy(tPlayer.pUnit);
         UpdateClient();
     }

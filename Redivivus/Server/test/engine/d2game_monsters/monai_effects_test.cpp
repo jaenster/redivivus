@@ -1,0 +1,104 @@
+// Redivivus' own code, not recovered from any Blizzard binary.
+//
+// The unique-monster and death effects of Monster/Monsters: lightning-enchanted bolts, the bug
+// lightning and cold death rings, the amplify-damage curse, each run on a monster beside a player in
+// the Blood Moor and checked against the decompiled loops and skills.txt.
+#include "Redivivus/Server/test/engine/d2game_monsters/monai_world.h"
+
+#include "Source/D2Common/D2SkillsTxt.h"
+#include "Source/D2Common/DataTbls/ItemStats.h"
+#include "Source/D2Game/Monster/Monsters.h"
+
+using namespace d2game_monsters;
+using namespace d2game_units;
+
+namespace {
+
+int MissilesOf(D2UnitStrc * pOwner, int nMissile) {
+    int n = 0;
+    for (D2UnitStrc * p : UnitsOfType(UNIT_MISSILE)) {
+        if (p->eOwnerType == UNIT_MONSTER && p->nOwnerGUID == pOwner->nUnitGUID && p->nClassId == nMissile) {
+            n++;
+        }
+    }
+    return n;
+}
+
+// monstats.txt row 0, skeleton1, three tiles east of the arena's player.
+D2UnitStrc * Skeleton(Arena & tArena) {
+    const POINT tAt = Coords(tArena.Player());
+    return D2Game::Monsters::Spawn::SpawnMonster(GetWorld()->pGame, D2Common::Units::UnitGetRoom(tArena.Player()), 0, tAt.x + 3, tAt.y, 1);
+}
+
+}  // namespace
+
+TEST_CASE("monai: a lightning-enchanted burst fires eight bolts at most once in ten frames") {
+    UNITS_TEST_REQUIRE_WORLD();
+    UnitScope tScope;
+    Arena tArena;
+    REQUIRE(tArena.Ok());
+    ResetSeed(0xc001);
+    tArena.Run(12);
+    D2UnitStrc * pMon = Skeleton(tArena);
+    REQUIRE(pMon != nullptr);
+    ::SGAMEDATA * pGame = GetWorld()->pGame;
+    // CastLightningUniqueBolts (1.14d mac 0x001e777a): nothing without the trigger.
+    D2Game::Monsters::CastLightningUniqueBolts(pGame, pMon, 0, 0);
+    CHECK(MissilesOf(pMon, MISSILE_Lightunique) == 0);
+    // With it, ten or more frames after the last burst: two charged bolts for each of four directions,
+    // and the burst flag 0x100 of the monster type set.
+    D2Game::Monsters::CastLightningUniqueBolts(pGame, pMon, 0, 1);
+    CHECK(MissilesOf(pMon, MISSILE_Lightunique) == 8);
+    CHECK((pMon->pUnitData.pUnitDataMonster->eMonsterType & 0x100) != 0);
+    // Again in the same frame: no bolts, the flag cleared.
+    D2Game::Monsters::CastLightningUniqueBolts(pGame, pMon, 0, 1);
+    CHECK(MissilesOf(pMon, MISSILE_Lightunique) == 8);
+    CHECK((pMon->pUnitData.pUnitDataMonster->eMonsterType & 0x100) == 0);
+}
+
+TEST_CASE("monai: the bug lightning death burst fires two bolts in each of four directions") {
+    UNITS_TEST_REQUIRE_WORLD();
+    UnitScope tScope;
+    Arena tArena;
+    REQUIRE(tArena.Ok());
+    ResetSeed(0xc002);
+    D2UnitStrc * pMon = Skeleton(tArena);
+    REQUIRE(pMon != nullptr);
+    // BugLightningDeathBolts (1.14d mac 0x001e7c96): MISSILE_Buglightning, 4 x 2.
+    D2Game::Monsters::BugLightningDeathBolts(GetWorld()->pGame, pMon, 0, 0);
+    CHECK(MissilesOf(pMon, MISSILE_Buglightning) == 8);
+}
+
+TEST_CASE("monai: the cold death ring is a ring of cold unique missiles only when triggered") {
+    UNITS_TEST_REQUIRE_WORLD();
+    UnitScope tScope;
+    Arena tArena;
+    REQUIRE(tArena.Ok());
+    ResetSeed(0xc003);
+    D2UnitStrc * pMon = Skeleton(tArena);
+    REQUIRE(pMon != nullptr);
+    D2Game::Monsters::DeathMissileRing(GetWorld()->pGame, pMon, 0, 0);
+    CHECK(MissilesOf(pMon, MISSILE_Coldunique) == 0);
+    D2Game::Monsters::DeathMissileRing(GetWorld()->pGame, pMon, 0, 1);
+    // CreateMissileRing: one missile per direction of the ring.
+    CHECK(MissilesOf(pMon, MISSILE_Coldunique) > 1);
+}
+
+TEST_CASE("monai: the amplify damage curse puts the skills.txt target state on the player") {
+    UNITS_TEST_REQUIRE_WORLD();
+    UnitScope tScope;
+    Arena tArena;
+    REQUIRE(tArena.Ok());
+    ResetSeed(0xc004);
+    D2UnitStrc * pMon = Skeleton(tArena);
+    REQUIRE(pMon != nullptr);
+    D2SkillsTxt * pSkill = D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + SKILL_AmplifyDamage;
+    // skills.txt Amplify Damage: auratargetstate amplifydamage.
+    REQUIRE(pSkill->auratargetstate == STATE_amplifydamage);
+    CHECK(!D2Common::DATATBLS::ItemStats::StatsGetState(tArena.Player(), STATE_amplifydamage));
+    D2Game::Monsters::ApplyAmplifyDamageCurse(GetWorld()->pGame, pMon, tArena.Player(), 3);
+    CHECK(D2Common::DATATBLS::ItemStats::StatsGetState(tArena.Player(), STATE_amplifydamage));
+    // The state ends after its skills.txt duration (auralencalc frames): long gone after 30 s.
+    tArena.Run(750);
+    CHECK(!D2Common::DATATBLS::ItemStats::StatsGetState(tArena.Player(), STATE_amplifydamage));
+}

@@ -50,6 +50,7 @@ SweepResult Sweep(Arena & tArena, int nDistance, int nLifePercent, int nFrames, 
     SweepResult tResult;
     const int nRows = D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize;
     const POINT tAt = Coords(tArena.Player());
+    const eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(D2Common::Units::UnitGetRoom(tArena.Player()));
     for (int nClass = 0; nClass < nRows; nClass++) {
         if (SweepSkips(nClass)) {
             continue;
@@ -86,7 +87,7 @@ SweepResult Sweep(Arena & tArena, int nDistance, int nLifePercent, int nFrames, 
             MakeSturdy(tArena.Player());
         }
         // The player is never moved by a monster out of the level it stands in.
-        CHECK(D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(D2Common::Units::UnitGetRoom(tArena.Player())) == GetWorld()->eLevel);
+        CHECK(D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(D2Common::Units::UnitGetRoom(tArena.Player())) == eLevel);
         tResult.nActed += bActed ? 1 : 0;
         tResult.nHurtPlayer += bHurt ? 1 : 0;
     }
@@ -126,4 +127,16 @@ TEST_CASE("monai: every monster wounded beside a player flees, heals or fights o
     const SweepResult t = Sweep(tArena, 3, 12, 160, 0x7000);
     CHECK(t.nSpawned > 600);
     CHECK(t.nActed > t.nSpawned / 2);
+}
+
+TEST_CASE("monai: no monster beside a player in town hurts it") {
+    UNITS_TEST_REQUIRE_WORLD();
+    Arena tArena(1, "MonAiTown", true);
+    REQUIRE(tArena.Ok());
+    REQUIRE(D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(D2Common::Units::UnitGetRoom(tArena.Player())));
+    // The AI's target check refuses a target standing in a town room (sCanTargetUnit, AiUtil), and
+    // the town NPCs run their town AIs (ThinkNpc, ThinkTowner, ThinkTownRogue ...).
+    const SweepResult t = Sweep(tArena, 3, 100, 120, 0x7800);
+    CHECK(t.nSpawned > 400);
+    CHECK(t.nHurtPlayer == 0);
 }
