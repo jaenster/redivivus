@@ -1059,7 +1059,7 @@ struct D2GfxHelperStrc {
     /* 0x00 */ void (__fastcall *nfpFillYBufferTable)(void *, int, int, int);
     /* 0x04 */ void (__fastcall *nfpDrawVisTile)(uint8_t *, int32_t, int32_t);
     /* 0x08 */ void (__fastcall *nfpDrawVisTileLit)(int, int, int, int);
-    /* 0x0C */ BOOL (__fastcall *nfpDrawGroundTile)(struct D2TileLibraryEntryStrc *, int, int, struct D2GfxLightExStrc *);
+    /* 0x0C */ void (__fastcall *nfpDrawGroundTile)(struct D2TileLibraryEntryStrc *, int, int, struct D2GfxLightExStrc *);
     /* 0x10 */ void (__fastcall *nfpDrawWallTile)(uint8_t *, int, int, int32_t *);
     /* 0x14 */ void (__fastcall *nfpDrawBlendedVisTile)(uint8_t *, int, int, uint8_t);
     /* 0x18 */ void (__fastcall *nfpDrawRoofTile)(uint8_t *, int, int, int *, uint8_t);

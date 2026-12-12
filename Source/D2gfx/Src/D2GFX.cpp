@@ -2552,18 +2552,23 @@ void __fastcall DrawGroundTileWithPerspectiveLight(D2GroundSubTileStrc * pSubTil
     }
 }
 
+static inline int D2GFX_AbsLightDelta(int nLight, int nOther) {
+    const int nDelta = nLight - nOther;
+    return nDelta < 0 ? -nDelta : nDelta;
+}
+
 // Renders a single ground tile at isometric coordinates with perspective lighting. Checks collision bounds and dispatches to perspective or flat-shaded path based on RenderMode and quality settings.
-BOOL __fastcall DrawGroundTile(D2TileLibraryEntryStrc * nTileBlockPtr, int32_t nScreenX, int32_t nScreenY, D2GfxLightExStrc * nLightTablePtr) {
+void __fastcall DrawGroundTile(D2TileLibraryEntryStrc * nTileBlockPtr, int32_t nScreenX, int32_t nScreenY, D2GfxLightExStrc * nLightTablePtr) {
+    int nSubTileX = 0;
     uint8_t* pScreen = gRenderBufferPitch * nScreenY + pRenderSurfaceBuffer + nScreenX;
-    int i;
-    for (i = 0; i < nTileBlockPtr->nSubTiles; i++) {
+    for (int i = 0; i < nTileBlockPtr->nSubTiles; i++) {
       D2GroundSubTileStrc* pSubTile = &nTileBlockPtr->pSubTiles[i];
       uint8_t* pDst = pSubTile->nOffsetY * gRenderBufferPitch + pSubTile->nOffsetX + pScreen;
       if (!(pSubTile->wFormat & 1)) {
         continue;
       }
 
-      const int nSubTileX = pSubTile->nOffsetX + nScreenX;
+      nSubTileX = pSubTile->nOffsetX + nScreenX;
       const int nSubTileY = nScreenY + pSubTile->nOffsetY;
       if (nSubTileY < D2GFX::gnTileClipZMin || nSubTileY >= D2GFX::gnTileClipBottom || nSubTileX < D2GFX::gnTileClipXMin || nSubTileX >= D2GFX::gnTileInnerXMax) {
         continue;
@@ -2573,36 +2578,43 @@ BOOL __fastcall DrawGroundTile(D2TileLibraryEntryStrc * nTileBlockPtr, int32_t n
       BOOL bFlatShaded = FALSE;
       uint8_t nLight = 0;
       if (gbPerspectiveRenderEnabled) {
-        nLight = nLightTablePtr[(pSubTile->nSubIdxHi + 1) * 8 + pSubTile->nSubIdxLo + 1].sLight.nIntensity;
         bFlatShaded = TRUE;
+        nLight = nLightTablePtr[(pSubTile->nSubIdxHi + 1) * 8 + pSubTile->nSubIdxLo + 1].sLight.nIntensity;
       } else {
-        D2GfxLightExStrc* pCell = &nLightTablePtr[pSubTile->nSubIdxHi * 8 + pSubTile->nSubIdxLo];
-        const int nLight22 = pCell[18].sLight.nIntensity;
-        const int nLight21 = pCell[10].sLight.nIntensity;
+        const D2GfxLightExStrc* pCell = &nLightTablePtr[pSubTile->nSubIdxHi * 8 + pSubTile->nSubIdxLo];
+        // nLightXY is the intensity at (X, Y) relative to pCell, with eight cells per row.
+        D2GfxLightStrc tLeft = pCell[8].sLight;
+        const int nLight01 = tLeft.nIntensity;
         const int nLight12 = pCell[17].sLight.nIntensity;
         const int nLight11 = pCell[9].sLight.nIntensity;
-        int nDiff1 = nLight21 - nLight11;
-        if (nDiff1 < 0) {
-          nDiff1 = -nDiff1;
-        }
+        const int nLight21 = pCell[10].sLight.nIntensity;
+        const int nLight22 = pCell[18].sLight.nIntensity;
 
-        int nDiff2 = nLight12 - nLight11;
-        if (nDiff2 < 0) {
-          nDiff2 = -nDiff2;
-        }
-
-        int nDiff3 = nLight22 - nLight21;
-        if (nDiff3 < 0) {
-          nDiff3 = -nDiff3;
-        }
+        const int nDiff1 = D2GFX_AbsLightDelta(nLight21, nLight11);
+        const int nDiff2 = D2GFX_AbsLightDelta(nLight12, nLight11);
+        const int nDiff3 = D2GFX_AbsLightDelta(nLight22, nLight21);
         if (D2GFXRenderedData.bLowQuality || nDiff3 + nDiff2 + nDiff1 < 10) {
           nLight = nLight11;
           bFlatShaded = TRUE;
         } else {
-          aLightCorners[0] = (nLight12 + pCell[16].sLight.nIntensity + nLight11 + pCell[8].sLight.nIntensity) >> 2;
-          aLightCorners[1] = (pCell[1].sLight.nIntensity + pCell[2].sLight.nIntensity + nLight21 + nLight11) >> 2;
-          aLightCorners[2] = (pCell[19].sLight.nIntensity + nLight12 + pCell[11].sLight.nIntensity + nLight21) >> 2;
-          aLightCorners[3] = (pCell[25].sLight.nIntensity + pCell[26].sLight.nIntensity + nLight22 + nLight12) >> 2;
+          // steer-ok: bind the promoted samples and sums so the four center lights stay live
+          // across the quality test, as in the corner averages at 004f8cb2.
+          tLeft = pCell[16].sLight;
+          const int& nLight02 = tLeft.nIntensity;
+          const int& nLight31 = pCell[11].sLight.nIntensity;
+          const int& nLight32 = pCell[19].sLight.nIntensity;
+
+          aLightCorners[0] = (nLight02 + pCell[17].sLight.nIntensity + nLight11 + nLight01) >> 2;
+          aLightCorners[1] = (pCell[2].sLight.nIntensity + nLight21 + nLight11 + pCell[1].sLight.nIntensity) >> 2;
+
+          // The right corner shares cell (1, 2) with the left and bottom corners.
+          const int& nRightPair = nLight32 + nLight12;
+          const int& nRightSum = nRightPair + nLight31 + nLight21;
+          aLightCorners[2] = nRightSum >> 2;
+
+          const int& nBottomPartial = pCell[26].sLight.nIntensity + nLight22 + pCell[25].sLight.nIntensity;
+          const int& nBottomSum = nBottomPartial + nLight12;
+          aLightCorners[3] = nBottomSum >> 2;
         }
       }
 
@@ -2618,8 +2630,6 @@ BOOL __fastcall DrawGroundTile(D2TileLibraryEntryStrc * nTileBlockPtr, int32_t n
         DrawGroundTileWithPerspectiveLight(pSubTile, nSubTileX, nSubTileY, pDst, aLightCorners);
       }
     }
-
-    return i;
 }
 
 void __stdcall InitRenderFuncs() {
