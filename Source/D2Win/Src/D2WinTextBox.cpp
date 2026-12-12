@@ -1201,7 +1201,7 @@ BOOL __fastcall SetText(::D2WinTextBox * pTextBox, uint16_t * szText, int32_t nL
     }
 
     uint16_t wszWorkBuf[1024];
-    for (int i = 0; i < 1024; i++) {
+    for (int i = 0; i < (int)_countof(wszWorkBuf); i++) {
       wszWorkBuf[i] = 0;
     }
     D2Lang::Unicode::UNISYS::strcpy(wszWorkBuf, szText);
@@ -1336,7 +1336,7 @@ void __fastcall SetLineCellTextA(::D2WinTextBox * pTextBox, char * szText, int32
       wszWorkBuf[nClearCount] = L'\0';
     }
 
-    D2Lang::Unicode::UNISYS::win2Unicode(wszWorkBuf, szText, 0x400);
+    D2Lang::Unicode::UNISYS::win2Unicode(wszWorkBuf, szText, _countof(wszWorkBuf));
     SetLineCellTextW(pTextBox, wszWorkBuf, nRowIndex, nColIndex);
 }
 
@@ -1364,7 +1364,7 @@ BOOL __fastcall WordWrapAndSetText(::D2WinTextBox * pTextBox, uint16_t * wszText
       nMaxPixelWidth -= D2WinFont::DrawText0(wszIndentBuf);
     }
 
-    uint16_t* pWorkBuf = (uint16_t*)Storm::Source::SMem::SMemAlloc(0x800, ".\\Src\\D2WinTextBox.cpp", 0x497, 0);
+    uint16_t* pWorkBuf = (uint16_t*)Storm::Source::SMem::SMemAlloc(0x400 * sizeof(uint16_t), ".\\Src\\D2WinTextBox.cpp", 0x497, 0);
     D2Lang::Unicode::UNISYS::strcpy(pWorkBuf, wszText);
 
     int32_t nSplit = 0;
@@ -1389,8 +1389,8 @@ BOOL __fastcall WordWrapAndSetText(::D2WinTextBox * pTextBox, uint16_t * wszText
       ++nSplit;
     }
 
-    uint16_t* pFirstLine = (uint16_t*)Storm::Source::SMem::SMemAlloc(0x800, ".\\Src\\D2WinTextBox.cpp", 0x4b7, 0);
-    uint16_t* pSecondLine = (uint16_t*)Storm::Source::SMem::SMemAlloc(0x800, ".\\Src\\D2WinTextBox.cpp", 0x4b8, 0);
+    uint16_t* pFirstLine = (uint16_t*)Storm::Source::SMem::SMemAlloc(0x400 * sizeof(uint16_t), ".\\Src\\D2WinTextBox.cpp", 0x4b7, 0);
+    uint16_t* pSecondLine = (uint16_t*)Storm::Source::SMem::SMemAlloc(0x400 * sizeof(uint16_t), ".\\Src\\D2WinTextBox.cpp", 0x4b8, 0);
     D2Lang::Unicode::UNISYS::strncpy(pFirstLine, pWorkBuf, nSplit);
     pFirstLine[nSplit] = L'\0';
     D2Lang::Unicode::UNISYS::strncpy(pSecondLine, pCharCursor, nTotalLen - nSplit);
@@ -1419,7 +1419,7 @@ void __fastcall SetTextFromAnsiSimple(::D2WinTextBox * pTextBox, char * szText) 
       wszWorkBuf[nClearCount] = L'\0';
     }
 
-    D2Lang::Unicode::UNISYS::win2Unicode(wszWorkBuf, szText, 0x400);
+    D2Lang::Unicode::UNISYS::win2Unicode(wszWorkBuf, szText, _countof(wszWorkBuf));
     D2WinTextBox::SetText(pTextBox, wszWorkBuf, 4, false, 0);
 }
 

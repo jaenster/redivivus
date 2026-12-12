@@ -114,13 +114,13 @@ D2PoolManagerStrc * __stdcall GetMemoryPool() {
 uint32_t __stdcall GetArchiveHandle() {
     char szInstallPath[260];
     Fog::Source::SFile::GetInstallPath(szInstallPath, 0x104);
-    Storm::Source::SSTR::SStrPack(szInstallPath, "d2char.mpq", 0x104);
+    Storm::Source::SSTR::SStrPack(szInstallPath, "d2char.mpq", sizeof(szInstallPath));
     DWORD dwAttribs = GetFileAttributesA(szInstallPath);
     if (dwAttribs != -1) {
       return 0;
     }
 
-    Storm::Source::SSTR::SStrCopy(szInstallPath, "d2char.mpq", 0x104);
+    Storm::Source::SSTR::SStrCopy(szInstallPath, "d2char.mpq", sizeof(szInstallPath));
     /* LPCSTR lpFileName for GetFileAttributesA */ dwAttribs = GetFileAttributesA(szInstallPath);
     if (dwAttribs != -1) {
       return 0;

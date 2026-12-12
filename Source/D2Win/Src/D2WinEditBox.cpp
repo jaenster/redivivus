@@ -216,7 +216,7 @@ char * __stdcall GetClipboardText() {
       char* pszClipText;
       /* HGLOBAL hMem for GlobalLock */ pszClipText = (char*)GlobalLock(hClipboardData);
       if (pszClipText) {
-        strncpy(gszClipboardTextBuffer, pszClipText, 0x200);
+        strncpy(gszClipboardTextBuffer, pszClipText, sizeof(gszClipboardTextBuffer));
         /* HGLOBAL hMem for GlobalUnlock */ GlobalUnlock(hClipboardData);
       }
     }
@@ -410,7 +410,7 @@ static int32_t __stdcall sGetTextHeight(::D2WinEditBox * pEditBox, short * wszTe
     char szCursorChar[2] = "_";
     wszCursorChar[0] = L'\0';
     wszCursorChar[1] = L'\0';
-    D2Lang::Unicode::UNISYS::win2Unicode(wszCursorChar, szCursorChar, 2);
+    D2Lang::Unicode::UNISYS::win2Unicode(wszCursorChar, szCursorChar, _countof(wszCursorChar));
     int nCursorWidth = D2WinFont::GetStringPixelWidth(wszCursorChar, 2);
     for (int i = 0; i < (int)_countof(wszLineBuffer); i++) {
       wszLineBuffer[i] = L'\0';
@@ -429,7 +429,7 @@ static int32_t __stdcall sGetTextHeight(::D2WinEditBox * pEditBox, short * wszTe
         memset(szLineBuffer, 0, sizeof(szLineBuffer));
         while (*pszCurChar != '\0' && *pszCurChar != '\r' && *pszCurChar != '\n') {
           szLineBuffer[nCharCount] = *pszCurChar;
-          D2Lang::Unicode::UNISYS::win2Unicode(wszLineBuffer, szLineBuffer, 0x100);
+          D2Lang::Unicode::UNISYS::win2Unicode(wszLineBuffer, szLineBuffer, _countof(wszLineBuffer));
           if (D2WinFont::GetStringPixelWidth(wszLineBuffer, nCharCount) + nCursorWidth > nMaxWidth) {
             bLineWrapped = TRUE;
             break;
@@ -439,7 +439,7 @@ static int32_t __stdcall sGetTextHeight(::D2WinEditBox * pEditBox, short * wszTe
           nCharCount++;
         }
 
-        D2Lang::Unicode::UNISYS::win2Unicode(wszLineBuffer, szLineBuffer, 0x100);
+        D2Lang::Unicode::UNISYS::win2Unicode(wszLineBuffer, szLineBuffer, _countof(wszLineBuffer));
         if (bLineWrapped) {
           nY += nFontHeight;
         }
@@ -481,7 +481,7 @@ static void __stdcall sGetCaretPosition(::D2WinEditBox * pEditBox, int * pX, int
     }
 
     uint16_t wszEditText[300];
-    for (int i = 0; i < 300; ++i) {
+    for (int i = 0; i < (int)_countof(wszEditText); ++i) {
       wszEditText[i] = 0;
     }
     uint16_t wszCursorChar[2];
@@ -492,10 +492,10 @@ static void __stdcall sGetCaretPosition(::D2WinEditBox * pEditBox, int * pX, int
     char szCursorChar[] = "_";
     wszCursorChar[0] = 0;
     wszCursorChar[1] = 0;
-    D2Lang::Unicode::UNISYS::win2Unicode(wszCursorChar, szCursorChar, 2);
+    D2Lang::Unicode::UNISYS::win2Unicode(wszCursorChar, szCursorChar, _countof(wszCursorChar));
     const int nCursorWidth = D2WinFont::GetStringPixelWidth(wszCursorChar, 2);
     uint16_t wszLine[256];
-    for (int i = 0; i < 256; ++i) {
+    for (int i = 0; i < (int)_countof(wszLine); ++i) {
       wszLine[i] = 0;
     }
     char szEditText[256];
@@ -518,7 +518,7 @@ static void __stdcall sGetCaretPosition(::D2WinEditBox * pEditBox, int * pX, int
       memset(szLine, 0, sizeof(szLine));
       while (*pChar && *pChar != '\r' && *pChar != '\n') {
         szLine[nPos] = *pChar;
-        D2Lang::Unicode::UNISYS::win2Unicode(wszLine, szLine, 256);
+        D2Lang::Unicode::UNISYS::win2Unicode(wszLine, szLine, _countof(wszLine));
         if (D2WinFont::GetStringPixelWidth(wszLine, nPos) + nCursorWidth > nMaxWidth) {
           bWrapped = TRUE;
           break;
@@ -530,7 +530,7 @@ static void __stdcall sGetCaretPosition(::D2WinEditBox * pEditBox, int * pX, int
       if (*pX == -1 && nCaret >= 0 && nCaret <= nPos) {
         int nX = nStartX;
         if (nCaret) {
-          D2Lang::Unicode::UNISYS::win2Unicode(wszLine, szLine, 256);
+          D2Lang::Unicode::UNISYS::win2Unicode(wszLine, szLine, _countof(wszLine));
           nX += D2WinFont::GetStringPixelWidth(wszLine, nCaret);
         }
         *pX = nX;
@@ -629,7 +629,7 @@ BOOL __stdcall PlaceCaretAtPoint(D2ControlMsg * pMsg, int nX, int nY) {
       char szCursorChar[] = "_";
       uint16_t wszCursorChar[2];
       Fog::File::CONTAINER_InitializeBuffer(wszCursorChar, 2, 2, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
-      D2Lang::Unicode::UNISYS::win2Unicode(wszCursorChar, szCursorChar, 2);
+      D2Lang::Unicode::UNISYS::win2Unicode(wszCursorChar, szCursorChar, _countof(wszCursorChar));
       const int nCursorWidth = D2WinFont::DrawText0(wszCursorChar);
       char szEditText[256];
       D2Lang::Unicode::UNISYS::WideToMultiByte(szEditText, (uint16_t*)pEditBox->wszText, 256);
@@ -649,7 +649,7 @@ BOOL __stdcall PlaceCaretAtPoint(D2ControlMsg * pMsg, int nX, int nY) {
         memset(szLine, 0, sizeof(szLine));
         while (*pChar && *pChar != '\r' && *pChar != '\n') {
           szLine[nPos] = *pChar;
-          D2Lang::Unicode::UNISYS::win2Unicode(wszLine, szLine, 256);
+          D2Lang::Unicode::UNISYS::win2Unicode(wszLine, szLine, _countof(wszLine));
           if (D2WinFont::GetStringPixelWidth(wszLine, nPos) + nCursorWidth > nMaxWidth) {
             bWrapped = TRUE;
             break;
@@ -661,7 +661,7 @@ BOOL __stdcall PlaceCaretAtPoint(D2ControlMsg * pMsg, int nX, int nY) {
         const int nNextLineY = nLineY + nLineHeight;
         if (nY >= nLineY && nY < nNextLineY) {
           int nChars = 1;
-          D2Lang::Unicode::UNISYS::win2Unicode(wszLine, szLine, 256);
+          D2Lang::Unicode::UNISYS::win2Unicode(wszLine, szLine, _countof(wszLine));
           while (nX > D2WinFont::GetStringPixelWidth(wszLine, nChars)) {
             if (nChars > nPos) {
               break;
@@ -754,7 +754,7 @@ static void sUpdateCursorPosition(::D2WinEditBox * pEditBox) {
     int nMaxWidth = pEditBox->sControl.dwSizeX - 2 * pEditBox->nInsetX;
     const int nTextLen = D2Lang::Unicode::UNISYS::strlen(pEditBox->wszText);
     uint16_t wszDisplayText[300];
-    for (int i = 0; i < 300; ++i) {
+    for (int i = 0; i < (int)_countof(wszDisplayText); ++i) {
       wszDisplayText[i] = 0;
     }
     if (pEditBox->nFlags & 1) {
@@ -762,7 +762,7 @@ static void sUpdateCursorPosition(::D2WinEditBox * pEditBox) {
       uint16_t wszMaskChar[2];
       wszMaskChar[0] = 0;
       wszMaskChar[1] = 0;
-      D2Lang::Unicode::UNISYS::win2Unicode(wszMaskChar, szMaskChar, 2);
+      D2Lang::Unicode::UNISYS::win2Unicode(wszMaskChar, szMaskChar, _countof(wszMaskChar));
       if (nTextLen > 0) {
         for (int i = 0; i < nTextLen; ++i) {
           wszDisplayText[i] = wszMaskChar[0];
@@ -776,7 +776,7 @@ static void sUpdateCursorPosition(::D2WinEditBox * pEditBox) {
     uint16_t wszCursorChar[2];
     wszCursorChar[0] = 0;
     wszCursorChar[1] = 0;
-    D2Lang::Unicode::UNISYS::win2Unicode(wszCursorChar, szCursorChar, 2);
+    D2Lang::Unicode::UNISYS::win2Unicode(wszCursorChar, szCursorChar, _countof(wszCursorChar));
     const int nCursorWidth = D2WinFont::DrawText0(wszCursorChar);
     const int nWidth = pEditBox->nCursorIndex == nTextLen ? nTextWidth + nCursorWidth : nTextWidth;
     if (nWidth > nMaxWidth) {
@@ -1323,7 +1323,7 @@ BOOL __fastcall Draw(::D2WinEditBox * pEditBox) {
       char szCursorChar[] = "_";
       uint16_t wszCursorChar[2];
       Fog::File::CONTAINER_InitializeBuffer(wszCursorChar, 2, 2, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
-      D2Lang::Unicode::UNISYS::win2Unicode(wszCursorChar, szCursorChar, 2);
+      D2Lang::Unicode::UNISYS::win2Unicode(wszCursorChar, szCursorChar, _countof(wszCursorChar));
       const int nCursorWidth = D2WinFont::GetStringPixelWidth(wszCursorChar, 2);
 
       BOOL bCursorVisible;
@@ -1360,7 +1360,7 @@ BOOL __fastcall Draw(::D2WinEditBox * pEditBox) {
         memset(szLine, 0, sizeof(szLine));
         while (*pCur && *pCur != '\r' && *pCur != '\n') {
           szLine[nLineLen] = *pCur;
-          D2Lang::Unicode::UNISYS::win2Unicode(wszLine, szLine, 0x100);
+          D2Lang::Unicode::UNISYS::win2Unicode(wszLine, szLine, _countof(wszLine));
           if (D2WinFont::GetStringPixelWidth(wszLine, nLineLen) + nCursorWidth > nMaxWidth) {
             bWrapped = TRUE;
             break;
@@ -1384,7 +1384,7 @@ BOOL __fastcall Draw(::D2WinEditBox * pEditBox) {
           if (nSelMin < nLineBegin && nSelMax >= nLineEnd) {
             strncpy(szLine, pLineStart, nLineLen);
             szLine[pCur - pLineStart] = 0;
-            D2Lang::Unicode::UNISYS::win2Unicode(wszLine, szLine, 0x100);
+            D2Lang::Unicode::UNISYS::win2Unicode(wszLine, szLine, _countof(wszLine));
             D2WinFont::TextCalcTextDimensions(wszLine, &nSelWidth, &nSelHeight);
             D2gfx::D2GFX::DrawSolidRectEx(nSelX, nY - nLineHeight, nSelX + nSelWidth, nY, nSelColor, DRAW_SOLID);
           } else if (nSelMin >= nLineBegin && nSelMin < nLineEnd || nSelMax >= nLineBegin && nSelMax < nLineEnd) {
@@ -1394,14 +1394,14 @@ BOOL __fastcall Draw(::D2WinEditBox * pEditBox) {
             if (nSkip) {
               strncpy(szLine, pLineStart, nSkip);
               szLine[nSkip] = 0;
-              D2Lang::Unicode::UNISYS::win2Unicode(wszLine, szLine, 0x100);
+              D2Lang::Unicode::UNISYS::win2Unicode(wszLine, szLine, _countof(wszLine));
               D2WinFont::TextCalcTextDimensions(wszLine, &nSelWidth, &nSelHeight);
               nSelX = nSelWidth + nX;
             }
             const int nSelLen = nTo - nFrom;
             strncpy(szLine, pLineStart + nSkip, nSelLen);
             szLine[nSelLen] = 0;
-            D2Lang::Unicode::UNISYS::win2Unicode(wszLine, szLine, 0x100);
+            D2Lang::Unicode::UNISYS::win2Unicode(wszLine, szLine, _countof(wszLine));
             D2WinFont::TextCalcTextDimensions(wszLine, &nSelWidth, &nSelHeight);
             D2gfx::D2GFX::DrawSolidRectEx(nSelX, nY - nLineHeight, nSelX + nSelWidth, nY, nSelColor, DRAW_SOLID);
           }
@@ -1409,7 +1409,7 @@ BOOL __fastcall Draw(::D2WinEditBox * pEditBox) {
 
         strncpy(szLine, pLineStart, nLineLen);
         szLine[pCur - pLineStart] = 0;
-        D2Lang::Unicode::UNISYS::win2Unicode(wszLine, szLine, 0x100);
+        D2Lang::Unicode::UNISYS::win2Unicode(wszLine, szLine, _countof(wszLine));
         D2WinFont::D2WinFontDrawText(wszLine, nX, nY, pEditBox->nMaxValue, 0);
 
         if (bCursorVisible && !bCursorDrawn) {
@@ -1543,7 +1543,7 @@ void __fastcall SetTextFromAnsi(::D2WinEditBox * pEditBox, char * szText) {
       wszText[nZeroCount] = L'\0';
     }
 
-    D2Lang::Unicode::UNISYS::win2Unicode(wszText, szText, 0x100);
+    D2Lang::Unicode::UNISYS::win2Unicode(wszText, szText, _countof(wszText));
     SetTextWide(pEditBox, wszText);
 }
 
@@ -1593,7 +1593,7 @@ BOOL __fastcall DrawFlag0x8(::D2WinEditBox * pEditBox) {
       char szMaskChar[2] = "*";
       uint16_t wszMaskChar[2];
       Fog::File::CONTAINER_InitializeBuffer(wszMaskChar, 2, 2, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
-      D2Lang::Unicode::UNISYS::win2Unicode(wszMaskChar, szMaskChar, 2);
+      D2Lang::Unicode::UNISYS::win2Unicode(wszMaskChar, szMaskChar, _countof(wszMaskChar));
       for (int i = 0; i < nTextLen; i++) {
         awszDisplayText[i] = wszMaskChar[0];
       }
@@ -1630,7 +1630,7 @@ BOOL __fastcall DrawFlag0x8(::D2WinEditBox * pEditBox) {
       char szCursorChar[2] = "_";
       uint16_t wszCursorChar[2];
       Fog::File::CONTAINER_InitializeBuffer(wszCursorChar, 2, 2, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
-      D2Lang::Unicode::UNISYS::win2Unicode(wszCursorChar, szCursorChar, 2);
+      D2Lang::Unicode::UNISYS::win2Unicode(wszCursorChar, szCursorChar, _countof(wszCursorChar));
       int nCursorOffset = pEditBox->nCursorIndex - pEditBox->nScrollStart;
       if (nCursorOffset) {
         nTextX += D2WinFont::GetStringPixelWidth(awszDisplayText, nCursorOffset);

@@ -87,10 +87,10 @@ BOOL __stdcall LoadAndDecodeSmacker(::D2WinSmack * pSmack, char * szFilePath, in
       exit(-1);
     }
 
-    strncpy(pSmack->szFilePath, szFilePath, 0x100);
+    strncpy(pSmack->szFilePath, szFilePath, sizeof(pSmack->szFilePath));
     D2gfx::D2GFX::CloseSmacker(&pSmack->sSmackerCtx);
     D2gfx::D2GFX::DecodeSmacker(pSmack->szFilePath, &pSmack->sSmackerCtx, nFlags);
-    strncpy(gpSmackerVideoBuffer, szFilePath, 0x104);
+    strncpy(gpSmackerVideoBuffer, szFilePath, sizeof(gpSmackerVideoBuffer));
     gbSmackerVideoFlags = (uint8_t)nFlags;
     return 1;
 }

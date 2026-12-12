@@ -128,7 +128,7 @@ void __stdcall ApplyCurrentPalette() {
 
 // 1.14d mac: 0004c43a
 void __fastcall CopyPalette(void * pDest) {
-    memcpy(pDest, gPaletteDataBase, 0x3100);
+    memcpy(pDest, gPaletteDataBase, sizeof(gPaletteDataBase));
 }
 
 // @sourcefile .\Src\D2WinPalette.cpp
@@ -137,7 +137,7 @@ BOOL __stdcall LoadPaletteFiles(char * szText1, char * szText2) {
     PALETTEENTRY aPalette[256];
     uint8_t* pDatFile = (uint8_t*)D2Hell::D2FileAllocAndLoadD2File(D2WinArchive::GetMemoryPool(), szText1, 0, ".\\Src\\D2WinPalette.cpp", 99);
     uint8_t* pColor = pDatFile;
-    for (uint32_t i = 0; i < 256; ++i) {
+    for (uint32_t i = 0; i < _countof(aPalette); ++i) {
       aPalette[i].peRed = *pColor++;
       aPalette[i].peGreen = *pColor++;
       aPalette[i].peBlue = *pColor++;
@@ -158,12 +158,12 @@ BOOL __stdcall LoadPaletteFiles(char * szText1, char * szText2) {
     memcpy(gnPaletteIndexCounter, pTables + 0x6b600, sizeof(gnPaletteIndexCounter));
     memcpy(gPaletteTransposeBase, pTables + 0x6b627, sizeof(gPaletteTransposeBase));
 
-    for (uint32_t i = 0; i < 256; ++i) {
+    for (uint32_t i = 0; i < _countof(MostLikelyCurrentPalletePtr); ++i) {
       MostLikelyCurrentPalletePtr[i].peFlags = 5;
     }
 
     PALETTEENTRY* pEntry = MostLikelyCurrentPalletePtr;
-    for (uint32_t i = 0; i < 256; ++i) {
+    for (uint32_t i = 0; i < _countof(gPaletteMenuInGame); ++i) {
       int nScaledRed = 170 * pEntry->peRed / 100;
       int nRed = D2_MIN(255, nScaledRed);
       int nScaledGreen = 170 * pEntry->peGreen / 100;

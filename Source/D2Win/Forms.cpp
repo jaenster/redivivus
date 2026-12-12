@@ -125,7 +125,7 @@ void __fastcall AddListItemFromCharName(::D2WinList * pList, char * szCharName, 
       wszCharName[nStrLen] = L'\0';
     }
 
-    D2Lang::Unicode::UNISYS::win2Unicode(wszCharName, szCharName, 0x100);
+    D2Lang::Unicode::UNISYS::win2Unicode(wszCharName, szCharName, _countof(wszCharName));
     Src::D2WinList::AddListItem(pList, wszCharName, nItemData, bItemFlags, nUserData, bPrepend, bSelect);
 }
 
