@@ -62,6 +62,12 @@ ModeRow Drive(D2UnitStrc * pUnit, int nSkill, D2UnitStrc * pTarget, bool bAtPoin
         Modes::StartModeID(pGame, pUnit, pSkill, nMode, (eD2UnitType)pTarget->eUnitType, pTarget->nUnitGUID, 0);
     }
     t.bStarted = UnitGetMode(pUnit) != (uint32_t)kNeutral;
+    // A start function that rolls to hit refuses the start on a miss (SrvStFuncDragonTail returns 0
+    // without result flag 1); the hit roll is at most 95%, so a few tries.
+    for (int i = 0; i < 8 && !t.bStarted && !bAtPoint && pTarget; i++) {
+        Modes::StartModeID(pGame, pUnit, pSkill, nMode, (eD2UnitType)pTarget->eUnitType, pTarget->nUnitGUID, 0);
+        t.bStarted = UnitGetMode(pUnit) != (uint32_t)kNeutral;
+    }
     // Self and summon skills refuse a unit target (a client sends them at a point).
     if (!t.bStarted && !bAtPoint && pTarget) {
         Modes::PlrModesMoveToLocation(pGame, pUnit, pSkill, nMode, X(pTarget), Y(pTarget) + 1, 0);

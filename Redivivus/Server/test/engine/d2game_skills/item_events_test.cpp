@@ -6,7 +6,10 @@
 // the stat), against a monster in the Blood Moor, and its effect checked against the handler's asm.
 #include "Redivivus/Server/test/engine/d2game_skills/skills_fixture.h"
 
+#include "Source/D2Common/D2MissilesTxt.h"
+#include "Source/D2Common/D2SkillArgStrc.h"
 #include "Source/D2Game/D2DamageStrc.h"
+#include "Source/D2Game/Missiles/Missiles.h"
 #include "Source/D2Game/Skills/SkillItem.h"
 #include "Source/D2Game/Skills/SkillNec.h"
 
@@ -380,4 +383,90 @@ TEST_CASE("skills: the skill-damage item events hit with the skill's damage and 
     REQUIRE(pAxe != nullptr);
     CHECK_FALSE(SkItem::ItemEventApplyFreezeDamage(Game(), kEventAttack, t.Attacker(), pAxe, nullptr, SKILL_GlacialSpike, 5));
     CHECK_FALSE(SkItem::ItemEventApplyHitDamage(Game(), kEventAttack, t.Attacker(), pAxe, nullptr, SKILL_FireBolt, 5));
+}
+
+TEST_CASE("skills: reanimate raises a monster of the stat's class from the corpse as the killer's pet") {
+    SKILLS_TEST_REQUIRE_WORLD();
+    FieldPlayer tPlayer(2, "SkillReanimate");
+    REQUIRE(tPlayer.Ok());
+    d2game_units::UnitScope tScope;
+    D2UnitStrc * pUnit = tPlayer.Unit();
+    D2UnitStrc * pCorpse = SpawnCorpse(pUnit, pUnit, kQuillRat, 3, 0);
+    REQUIRE(pCorpse != nullptr);
+    // item_reanimate (stat 155): value the chance, layer the monstats row it raises (fallen1).
+    SetStat(pUnit, UNITSTAT_item_reanimate, 100, kFallen);
+    // ItemEventReviveMonster (mac 0025ad22): a sure chance on a plain monster's corpse schedules
+    // the reanimation for the killing player; no chance, no event.
+    CHECK(SkItem::ItemEventReviveMonster(Game(), kEventAttack, pUnit, pCorpse, nullptr, StatArg(UNITSTAT_item_reanimate, kFallen), 0));
+    CHECK_FALSE(SkItem::ItemEventReviveMonster(Game(), kEventAttack, pUnit, pCorpse, nullptr, StatArg(UNITSTAT_item_reanimate, kSkeleton), 0));
+    CHECK_FALSE(SkItem::ItemEventReviveMonster(Game(), kEventAttack, pUnit, pUnit, nullptr, StatArg(UNITSTAT_item_reanimate, kFallen), 0));
+    // ReanimateMonsterCallback: the raised monster stands on the corpse, good-aligned, revived, and
+    // the corpse is spent.
+    const std::set<std::pair<int, uint32_t>> tBefore = d2game_units::AllUnits();
+    CHECK(SkItem::ReanimateMonsterCallback(Game(), 0, pCorpse, nullptr, nullptr, kFallen, (int32_t)pUnit->nUnitGUID));
+    D2UnitStrc * pRaised = nullptr;
+    for (D2UnitStrc * p : d2game_units::UnitsOfType(UNIT_MONSTER)) {
+        if (!tBefore.count(std::make_pair((int)UNIT_MONSTER, p->nUnitGUID))) {
+            pRaised = p;
+        }
+    }
+    REQUIRE(pRaised != nullptr);
+    CHECK((int)pRaised->nClassId == kFallen);
+    CHECK(HasState(pRaised, STATE_revive));
+    CHECK(HasState(pCorpse, STATE_corpseexp));
+    CHECK(abs(X(pRaised) - X(pCorpse)) <= 2);
+    CHECK(abs(Y(pRaised) - Y(pCorpse)) <= 2);
+    // A spent corpse raises nothing more; nor does an unknown class.
+    CHECK_FALSE(SkItem::ReanimateMonsterCallback(Game(), 0, pCorpse, nullptr, nullptr, kFallen, (int32_t)pUnit->nUnitGUID));
+    SetStat(pUnit, UNITSTAT_item_reanimate, 0, kFallen);
+}
+
+TEST_CASE("skills: Chilling Armor answers a retaliable missile with a bolt at the shooter") {
+    SKILLS_TEST_REQUIRE_WORLD();
+    Duel t(kSkeleton);
+    REQUIRE(t.Ok());
+    D2DataTableTxtStrc * pTables = D2Common::ITEMS::Items::sgptDataTable;
+    // missiles.txt rows with and without the flag ItemEventLaunchMissileOnOwner (mac 00271e68) tests
+    // (the second flag byte, bit 1).
+    int nRetaliable = -1;
+    int nOther = -1;
+    for (int m = 1; m < pTables->nTxtMissilesSize && (nRetaliable < 0 || nOther < 0); m++) {
+        const bool bFlag = (pTables->pTxtMissiles[m].aFlagBytes[1] & 2) != 0;
+        if (bFlag && nRetaliable < 0) {
+            nRetaliable = m;
+        } else if (!bFlag && nOther < 0) {
+            nOther = m;
+        }
+    }
+    REQUIRE(nRetaliable > 0);
+    REQUIRE(nOther > 0);
+    auto Shoot = [&](int nMissile) {
+        D2SkillArgStrc tArg;
+        memset(&tArg, 0, sizeof(tArg));
+        tArg.pOwner = t.pTarget;
+        tArg.pMissile = t.pTarget;
+        tArg.nMissileTxtNo = (eMissilesId)nMissile;
+        tArg.nUnitX = X(t.Attacker());
+        tArg.nUnitY = Y(t.Attacker());
+        tArg.nSkillLevel = 1;
+        return D2Game::MISSILES::Missiles::CreatingMissile(Game(), &tArg);
+    };
+    constexpr int kChillingArmor = 60;
+    const int nBolt = SkillTxt(kChillingArmor)->srvmissile[1];
+    REQUIRE(nBolt >= 0);
+    D2UnitStrc * pIncoming = Shoot(nRetaliable);
+    REQUIRE(pIncoming != nullptr);
+    // The bolt is skills.txt Chilling Armor srvmissilea, launched from the armoured player.
+    const std::set<std::pair<int, uint32_t>> tBefore = d2game_units::AllUnits();
+    CHECK(SkItem::ItemEventLaunchMissileOnOwner(Game(), 0, t.Attacker(), pIncoming, nullptr, (eD2Skills)kChillingArmor, 5));
+    int nBolts = 0;
+    for (D2UnitStrc * p : d2game_units::UnitsOfType(UNIT_MISSILE)) {
+        if (!tBefore.count(std::make_pair((int)UNIT_MISSILE, p->nUnitGUID)) && (int)p->nClassId == nBolt) {
+            nBolts++;
+        }
+    }
+    CHECK(nBolts == 1);
+    D2UnitStrc * pPlain = Shoot(nOther);
+    REQUIRE(pPlain != nullptr);
+    CHECK_FALSE(SkItem::ItemEventLaunchMissileOnOwner(Game(), 0, t.Attacker(), pPlain, nullptr, (eD2Skills)kChillingArmor, 5));
 }
