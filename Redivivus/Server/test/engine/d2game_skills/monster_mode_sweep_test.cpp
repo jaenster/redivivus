@@ -102,7 +102,7 @@ void MonsterModeSweep(int nDistance) {
         const D2SkillsTxt * pTxt = SkillTxt(t.nSkill);
         // ImpFireball (283): the first monster with it is minionspawner8 (monstats row 492), a spawner
         // whose cast mode makes no missile here; the direct sweep checks the missile.
-        if (nDistance <= 2 && pTxt->srvmissile[0] >= 0 && pTxt->srvmissile[0] < MissileCount() && t.nSkill != 283) {
+        if (nDistance == 2 && pTxt->srvmissile[0] >= 0 && pTxt->srvmissile[0] < MissileCount() && t.nSkill != 283) {
             CHECK(Contains(t.aMissiles, pTxt->srvmissile[0]));
         }
     }
@@ -114,6 +114,12 @@ void MonsterModeSweep(int nDistance) {
 TEST_CASE("skills: every monster skill cast through its monster mode ends that mode") {
     SKILLS_TEST_REQUIRE_WORLD();
     MonsterModeSweep(2);
+}
+
+TEST_CASE("skills: every monster skill cast at a player in melee reach ends its mode") {
+    SKILLS_TEST_REQUIRE_WORLD();
+    // Adjacent, the melee monster skills (leech bites, multi-hits, grabs) land their strikes.
+    MonsterModeSweep(1);
 }
 
 TEST_CASE("skills: every monster skill cast from across the room ends its mode") {

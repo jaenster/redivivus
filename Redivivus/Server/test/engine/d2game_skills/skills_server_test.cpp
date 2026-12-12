@@ -4,7 +4,12 @@
 // refunding skill points, the mana deduction, the stun and the item drop, on units of the shared game.
 #include "Redivivus/Server/test/engine/d2game_skills/skills_fixture.h"
 
+#include "Source/D2Common/D2SkillArgStrc.h"
 #include "Source/D2Common/DataTbls/ItemTbls.h"
+#include "Source/D2Game/Missiles/Missiles.h"
+
+#include <stdlib.h>
+#include <string.h>
 
 using namespace d2game_skills;
 
@@ -60,6 +65,58 @@ TEST_CASE("skills: CheckTargetFlags filters by unit type, life, undead and town"
     CHECK(SkSrv::CheckTargetFlags(pSkeleton, tTown.pUnit, 1 | 0x100) == 0);
     // 0x8000: the caster must be able to attack it; a monster can attack the player.
     CHECK(SkSrv::CheckTargetFlags(pSkeleton, pUnit, 1 | 0x8000) == 1);
+}
+
+TEST_CASE("skills: CheckTargetFlags filters by reach, the hit state, allies and a missile's owner") {
+    SKILLS_TEST_REQUIRE_WORLD();
+    FieldPlayer tPlayer(0, "SkillFlags2");
+    REQUIRE(tPlayer.Ok());
+    d2game_units::UnitScope tScope;
+    D2UnitStrc * pUnit = tPlayer.Unit();
+    D2UnitStrc * pNear = SpawnNear(pUnit, kSkeleton, 1, 0);
+    D2UnitStrc * pFar = SpawnNear(pUnit, kSkeleton, 12, 0);
+    REQUIRE(pNear != nullptr);
+    REQUIRE(pFar != nullptr);
+    D2Game::UNIT::SUnit::RelocateUnit(Game(), pUnit, D2Common::Units::UnitGetRoom(pNear), X(pNear) - 1, Y(pNear), 1, 0);
+    CAPTURE(D2Common::Collision::GetDistanceBetweenUnits(pUnit, pFar));
+    CAPTURE(D2Common::Units::GetMeleeRange(pUnit));
+    REQUIRE(abs(X(pFar) - X(pUnit)) + abs(Y(pFar) - Y(pUnit)) > 6);
+    // 0x1000 asks for a corpse: a living player fails it.
+    CHECK(SkSrv::CheckTargetFlags(pNear, pUnit, 1 | 0x1000) == 0);
+    // 0x4000 leaves out bosses: a plain skeleton passes.
+    CHECK(SkSrv::CheckTargetFlags(pUnit, pNear, 2 | 0x4000) == 1);
+    // 0x20000: within melee reach (IsInMeleeRange).
+    CHECK(SkSrv::CheckTargetFlags(pUnit, pNear, 2 | 0x20000) == 1);
+    CHECK(SkSrv::CheckTargetFlags(pUnit, pFar, 2 | 0x20000) == 0);
+    // 0x80000 refuses a unit under STATE_justhit.
+    CHECK(SkSrv::CheckTargetFlags(pUnit, pNear, 2 | 0x80000) == 1);
+    D2Common::DATATBLS::ItemStats::SetState(pNear, STATE_justhit, 1);
+    CHECK(SkSrv::CheckTargetFlags(pUnit, pNear, 2 | 0x80000) == 0);
+    D2Common::DATATBLS::ItemStats::SetState(pNear, STATE_justhit, 0);
+    // 0x200: a clear line of sight to the skeleton beside the player.
+    CHECK(SkSrv::CheckTargetFlags(pUnit, pNear, 2 | 0x200) == 1);
+    // 0x10000: an ally. Monsters are allies of each other, not of the player; the player of itself.
+    CHECK(SkSrv::CheckTargetFlags(pNear, pFar, 2 | 0x10000) == 1);
+    CHECK(SkSrv::CheckTargetFlags(pUnit, pNear, 2 | 0x10000) == 0);
+    CHECK(SkSrv::CheckTargetFlags(pUnit, pUnit, 1 | 0x10000) == 1);
+    // A missile caster answers for its owner: the player's missile may hit the skeleton.
+    D2SkillArgStrc tArg;
+    memset(&tArg, 0, sizeof(tArg));
+    tArg.pOwner = pUnit;
+    tArg.pMissile = pUnit;
+    tArg.nMissileTxtNo = (eMissilesId)SkillTxt(kFireBolt)->srvmissile[0];
+    tArg.nUnitX = X(pFar);
+    tArg.nUnitY = Y(pFar);
+    tArg.eSkillNo = (eD2Skills)kFireBolt;
+    tArg.nSkillLevel = 1;
+    D2UnitStrc * pMissile = D2Game::MISSILES::Missiles::CreatingMissile(Game(), &tArg);
+    REQUIRE(pMissile != nullptr);
+    CHECK(SkSrv::CheckTargetFlags(pMissile, pNear, 2 | 0x8000) == 1);
+    CHECK(SkSrv::CheckTargetFlags(pMissile, pUnit, 1 | 0x8000) == 0);
+    CHECK(SkSrv::CheckTargetFlags(pMissile, pNear, 2 | 0x20000) == 1);
+    CHECK(SkSrv::CheckTargetFlags(pMissile, pUnit, 1 | 0x10000) == 1);
+    // A missile as the candidate needs bit 8.
+    CHECK(SkSrv::CheckTargetFlags(pUnit, pMissile, 2) == 0);
 }
 
 TEST_CASE("skills: a skill point buys one skill level and a reset refunds every level") {
