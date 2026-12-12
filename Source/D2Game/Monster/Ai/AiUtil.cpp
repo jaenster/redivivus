@@ -247,10 +247,22 @@ using ::D2Common::Units::GetXPosFromDynamicPathUnitInline;
 using ::D2Common::Units::GetYPosFromDynamicPathUnitInline;
 using ::D2Common::Units::GetAnimModeInline;
 
+static inline BOOL sIsUnitType(D2UnitStrc* pUnit, eD2UnitType eType) {
+    if (GetTypeInline(pUnit) == eType) {
+      return TRUE;
+    }
+
+    return FALSE;
+}
+
 // The spawn room's coord list MonsterSetSpawnCoordList stored on a monster, or null.
 // 005dc360 is the out-of-line copy, with no callers; FindBestTarget expands it.
 D2_INLINE D2RoomCoordListStrc * __fastcall GetSpawnCoordList(D2UnitStrc * pUnit) {
-    if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
+    if (!sIsUnitType(pUnit, UNIT_MONSTER)) {
+      return nullptr;
+    }
+
+    if (pUnit->pUnitData.pUnitDataMonster) {
       return (D2RoomCoordListStrc*)pUnit->pUnitData.pUnitDataMonster->pVision;
     }
 
@@ -1121,8 +1133,12 @@ uint32_t __fastcall CountNearbyMinionsByClass(uint32_t nUnused, D2UnitStrc * pUn
 }
 
 // 1.14d mac: 001a63c6
-uint32_t __fastcall GetFlagBit(D2AiGeneralStrc * pAiGeneral, uint16_t nFlags) {
-    return (uint32_t)(((uint16_t)pAiGeneral->nAiFlags & nFlags) != 0);
+D2_INLINE uint32_t __fastcall GetFlagBit(D2AiGeneralStrc * pAiGeneral, uint16_t nFlags) {
+    if ((uint16_t)pAiGeneral->nAiFlags & nFlags) {
+      return 1;
+    }
+
+    return 0;
 }
 
 // 1.14d mac: 001a63dc
@@ -1474,7 +1490,7 @@ static BOOL __stdcall sFindSwitchAiTarget(int32_t bNeedLOS, int32_t bRequireLOS,
 // 2. Scan all players in act, filter by:
 //    - not in town
 //    - within 55 yard radius
-//    - LOS check if AI flag 0x8 set
+//    - LOS check if forced by flag 0x40 or required by the room and AI state
 //    - alive
 // 3. Pick closest valid target
 // 4. Update last attacker tracking
@@ -1489,21 +1505,24 @@ D2UnitStrc * __fastcall FindBestTarget(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
     D2RoomCoordListStrc* pSpawnCoords = nullptr;
     BOOL bRoomActive = FALSE;
     BOOL bNeedLOS;
-    const uint16_t wAiFlags = (uint16_t)pMonsterAiGeneral->nAiFlags;
-    if (wAiFlags & 0x40) {
+    const BOOL bForceLOS = GetFlagBit(pMonsterAiGeneral, 0x40);
+    if (bForceLOS) {
       bNeedLOS = TRUE;
-      *(uint16_t*)&pMonsterAiGeneral->nAiFlags = wAiFlags & ~0x40;
     } else if (D2Common::DUNGEON::Dungeon::DrlgRoomCheckLOSDraw(pRoom)) {
       bNeedLOS = FALSE;
     } else {
-      bNeedLOS = ((uint8_t)pMonsterAiGeneral->nAiFlags >> 3 & 1) == 0;
-      if (GetTypeInline(pUnit) == UNIT_MONSTER) {
+      bNeedLOS = !GetFlagBit(pMonsterAiGeneral, 8);
+      if (sIsUnitType(pUnit, UNIT_MONSTER)) {
         pSpawnCoords = GetSpawnCoordList(pUnit);
         if (bNeedLOS && pSpawnCoords) {
           bRoomActive = pSpawnCoords->nRoomActive;
           bNeedLOS = !bRoomActive;
         }
       }
+    }
+
+    if (bForceLOS) {
+      *(uint16_t*)&pMonsterAiGeneral->nAiFlags &= ~0x40;
     }
 
     D2UnitStrc* pBestTarget = nullptr;
@@ -1516,7 +1535,7 @@ D2UnitStrc * __fastcall FindBestTarget(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
         D2UnitNodeStrc* pNode = *ppNodeList;
         pBestTarget = nullptr;
         nBestDist = 35;
-        if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
+        if (sIsUnitType(pUnit, UNIT_MONSTER) && pUnit->pUnitData.pUnitDataMonster) {
           D2MonStatsTxt* pMonStatsTxt = pUnit->pUnitData.pUnitDataMonster->pMonStatsTxt;
           if (pMonStatsTxt) {
             const uint8_t nAiDist = pMonStatsTxt->aidist[pGame->nDifficulty];
@@ -1532,7 +1551,7 @@ D2UnitStrc * __fastcall FindBestTarget(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
         for (int32_t i = 0; i < 8; i++) {
           if (pNode) {
             D2UnitStrc* pPlayer = pNode->pUnit;
-            if (!pPlayer || UnitGetType(pPlayer) != UNIT_PLAYER) {
+            if (!sIsUnitType(pPlayer, UNIT_PLAYER)) {
               Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5f6);
               exit(-1);
             }
