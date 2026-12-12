@@ -55,6 +55,12 @@ std::vector<std::vector<uint8_t>> SplitPackets(const std::vector<uint8_t> & aStr
 // The first packet of SplitPackets with opcode nOpcode and exactly nSize bytes; empty when none.
 std::vector<uint8_t> FindFramedPacket(const std::vector<uint8_t> & aStream, uint8_t nOpcode, size_t nSize);
 
+// Takes a player's or monster's collision out of its room as the game takes it when the unit goes:
+// a dying or dead one's corpse (RemoveCollisionType COLLIDE_CORPSE over its pattern, as
+// sReviveCorpse does), else its own collision (RemoveCollisionVector). FreeServerUnit and
+// CleanUpClient leave it behind.
+void ClearUnitCollision(D2UnitStrc * pUnit);
+
 // The GUIDs of every unit of type nType in the game's unit table.
 std::vector<uint32_t> UnitGuids(::SGAMEDATA * pGame, int32_t nType);
 // Removes the items lying in a room whose GUID is not in aKeep (what a case dropped on the ground),

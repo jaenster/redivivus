@@ -19,6 +19,7 @@
 #include "Source/D2Game/Monsters/Spawn.h"
 #include "Source/D2Game/Unit/SUnit.h"
 #include "Redivivus/Server/test/engine/engine_test.h"
+#include "Redivivus/Server/test/engine/d2game_players/player_fixture.h"
 
 #include <stdio.h>
 #include <string.h>
@@ -260,9 +261,13 @@ struct UnitScope {
                 D2UnitStrc * p = D2Game::UNIT::SUnit::FindUnitFromTable(GetWorld()->pGame, (eD2UnitType)k.first, k.second);
                 // A ground item or a monster (alive or a corpse) leaves its collision in the room
                 // unless it goes the way the game removes it: collision out first, then the unit
-                // (FreeServerUnit does not clear it).
-                if (p && (k.first == UNIT_ITEM || k.first == UNIT_MONSTER) && D2Common::Units::UnitGetRoom(p)) {
+                // (FreeServerUnit does not clear it). A dying monster's grid holds its corpse
+                // while its collision type is still COLLIDE_MONSTER.
+                if (p && k.first == UNIT_ITEM && D2Common::Units::UnitGetRoom(p)) {
                     D2Common::Units::RemoveCollisionVector(p);
+                }
+                if (p && k.first == UNIT_MONSTER) {
+                    D2GamePlayersTest::ClearUnitCollision(p);
                 }
                 if (p) {
                     FreeUnit(p);

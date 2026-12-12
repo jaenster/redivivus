@@ -19,6 +19,8 @@
 #include "Source/D2Game/Game/Server.h"
 #include "Source/D2Game/Player/PlayerSave2.h"
 #include "Source/D2Net/Src/Server.h"
+#include "Source/D2Common/Collision.h"
+#include "Source/D2Common/Path/DynamicPath.h"
 #include "Redivivus/Server/test/engine/engine_test.h"
 
 #include <string.h>
@@ -107,9 +109,7 @@ TestPlayer::~TestPlayer() {
         Drain();
         // The player's collision, its corpse's too, stays in the room after CleanUpClient: out
         // first, so a later case finds the tiles it stood on free.
-        if (pUnit && D2Common::Units::UnitGetRoom(pUnit)) {
-            D2Common::Units::RemoveCollisionVector(pUnit);
-        }
+        ClearUnitCollision(pUnit);
         Clients::CleanUpClient(pGame, nClientId, 0);
     }
 }
@@ -191,6 +191,23 @@ std::vector<uint8_t> FindPacket(const std::vector<uint8_t> & aStream, uint8_t nO
         }
     }
     return std::vector<uint8_t>();
+}
+
+void ClearUnitCollision(D2UnitStrc * pUnit) {
+    D2RoomStrc * pRoom = pUnit ? D2Common::Units::UnitGetRoom(pUnit) : nullptr;
+    if (!pRoom) {
+        return;
+    }
+    const eD2UnitType eType = UnitGetType(pUnit);
+    const uint32_t eMode = pUnit->eAnimMode.eMonsterMode;
+    // PlrMode.txt DT 0 / DD 17, MonMode.txt DT 0 / DD 12.
+    const bool bCorpse = (eType == UNIT_PLAYER && (eMode == 0 || eMode == 17)) || (eType == UNIT_MONSTER && (eMode == 0 || eMode == 12));
+    if (bCorpse && pUnit->pPath.pDynamicPath) {
+        POINT tAt;
+        D2Common::Units::GetCoords(pUnit, &tAt);
+        D2Common::Collision::RemoveCollisionType(pRoom, tAt.x, tAt.y, (eD2CollisionShapeType)D2Common::PATH::DynamicPath::GetUnitCollisionPattern(pUnit), COLLIDE_CORPSE);
+    }
+    D2Common::Units::RemoveCollisionVector(pUnit);
 }
 
 std::vector<std::vector<uint8_t>> SplitPackets(const std::vector<uint8_t> & aStream) {
