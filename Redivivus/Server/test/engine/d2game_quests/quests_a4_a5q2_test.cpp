@@ -596,11 +596,46 @@ TEST_CASE("quests: A5Q2 a broken barricade opens the escape portal and grades th
     CHECK(Has(pRecord, QUEST_RescueOnMountArreat, QUESTSTATE_Step0x04));
     CHECK(pQuest->nStateFlagPrev == 2);
     CHECK(pBlock->bQualKehkActivated == 0);
-    // FindBarricadePortal: a group member finds it; another unit does not.
+    // FindBarricadePortal: a group member finds it; another unit does not. FindBarricadeGroup and
+    // PrisonerTimerCallback match the GUID alone, not the unit type, and each type numbers its own
+    // GUIDs: the stranger is whichever player's GUID is in neither GUID list.
+    auto InLists = [&](D2UnitStrc * p) {
+        const int32_t n = (int32_t)UnitGetId(p);
+        for (int32_t v : pBlock->anBarricadeGUIDs) {
+            if (v == n) {
+                return true;
+            }
+        }
+        for (int32_t v : pBlock->anBarricadePortalGUID) {
+            if (v == n) {
+                return true;
+            }
+        }
+        return false;
+    };
+    // In a fresh game the two players hold GUIDs 1 and 2, the same numbers as the first objects and
+    // monsters; then a spawned monster past them is the stranger.
+    auto Stranger = [&]() -> D2UnitStrc * {
+        if (!InLists(tPlayer.pUnit)) {
+            return tPlayer.pUnit;
+        }
+        if (!InLists(tMate.pUnit)) {
+            return tMate.pUnit;
+        }
+        for (int i = 0; i < 8; i++) {
+            D2UnitStrc * p = SpawnNear(pGame, tPlayer.pUnit, kPrisoner, 3 + i, 3);
+            if (p != nullptr && !InLists(p)) {
+                return p;
+            }
+        }
+        return nullptr;
+    };
+    D2UnitStrc * pStranger = Stranger();
+    REQUIRE(pStranger != nullptr);
     D2UnitStrc * pFound = nullptr;
     CHECK(A5Q2::FindBarricadePortal(pGame, pBarricade, &pFound) == 1);
     CHECK(pFound == aPortals[0]);
-    CHECK(A5Q2::FindBarricadePortal(pGame, tPlayer.pUnit, &pFound) == 0);
+    CHECK(A5Q2::FindBarricadePortal(pGame, pStranger, &pFound) == 0);
     pBlock->anBarricadePortalGUID[0] = -7;
     CHECK(A5Q2::FindBarricadePortal(pGame, pBarricade, &pFound) == 0);
     pBlock->anBarricadePortalGUID[0] = (int)UnitGetId(aPortals[0]);
@@ -628,8 +663,11 @@ TEST_CASE("quests: A5Q2 a broken barricade opens the escape portal and grades th
     CHECK(UnitGetMode(pWalker) == 4);
     Event::RemoveUnitTimersByType(pGame, pWalker, 7, 0);
     // A unit that is no group's portal: no timer.
-    A5Q2::PrisonerTimerCallback(pQuest, tPlayer.pUnit);
-    CHECK(Event::GetTimerFrame(pGame, tPlayer.pUnit, 7) == 0);
+    pStranger = Stranger();
+    REQUIRE(pStranger != nullptr);
+    REQUIRE(Event::GetTimerFrame(pGame, pStranger, 7) == 0);
+    A5Q2::PrisonerTimerCallback(pQuest, pStranger);
+    CHECK(Event::GetTimerFrame(pGame, pStranger, 7) == 0);
 
     // The last group: all fifteen accounted for. Twelve or more freed: journal 3, the player credited
     // with the tier step (15 -> Step0x05), the party mate too, the Act I player locked out.
