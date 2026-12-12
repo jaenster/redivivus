@@ -38,6 +38,21 @@ void CheckMonsterSound(D2UnitStrc * pUnit) {
     }
 }
 
+// The player back on tAt, in the room that holds it (RelocateUnit, the engine's teleport).
+void PutBack(Arena & tArena, const POINT & tAt) {
+    const POINT tNow = Coords(tArena.Player());
+    if (tNow.x == tAt.x && tNow.y == tAt.y) {
+        return;
+    }
+    World * pWorld = GetWorld();
+    D2RoomStrc * pRoom = D2Common::Collision::DungeonFindRoomGame(pWorld->pRoom, tAt.x, tAt.y);
+    REQUIRE(D2Game::UNIT::SUnit::RelocateUnit(pWorld->pGame, tArena.Player(), pRoom, tAt.x, tAt.y, 0, 0) != 0);
+    tArena.UpdateClient();
+    const POINT tBack = Coords(tArena.Player());
+    REQUIRE(tBack.x == tAt.x);
+    REQUIRE(tBack.y == tAt.y);
+}
+
 struct SweepResult {
     int nSpawned = 0;
     int nActed = 0;    // left neutral mode at least once
@@ -56,6 +71,10 @@ SweepResult Sweep(Arena & tArena, int nDistance, int nLifePercent, int nFrames, 
             continue;
         }
         CAPTURE(nClass);
+        // A row before this one may have knocked the player off its spot, into another room (the
+        // blunderbores' knockback has carried it 21 tiles); every row spawns from the spot the
+        // sweep measures its distance from, in the room that holds it.
+        PutBack(tArena, tAt);
         UnitScope tScope;
         ResetSeed(nSeedBase + (uint32_t)nClass);
         D2UnitStrc * pMon = D2Game::Monsters::Spawn::SpawnMonster(GetWorld()->pGame, D2Common::Units::UnitGetRoom(tArena.Player()), nClass,
