@@ -84,6 +84,41 @@ TEST_CASE("d2game items: a vendor's stock stays within the store level and quali
     }
 }
 
+// Opening Charsi's trade window used to crash the 64-bit build: FillNpcStore rolls superior items,
+// and the QualityItems.txt mods are read as &mod[nNumber - 2] of an affix line with an unsigned
+// nNumber, which wraps back to the row only with 32-bit pointers (56e0f5277). A QualityItems.txt
+// mod a superior item keeps as a stat stays inside its row's range.
+TEST_CASE("d2game items: Charsi's superior stock carries its QualityItems.txt mods") {
+    ITEMS_TEST_REQUIRE_TOWN();
+    int nSuperior = 0;
+    for (int nFill = 0; nFill < 8 && nSuperior == 0; nFill++) {
+        Hero tHero(0);
+        Prepare(tHero, 0);
+        Npc tNpc(kCharsi);
+        REQUIRE(tNpc.pNpc != nullptr);
+        tNpc.Talk(tHero.pPlayer);
+        tNpc.Menu(tHero.pPlayer, 1);
+        for (D2UnitStrc * pItem = Inv::GetFirstItem(InvOf(tNpc.pNpc)); pItem; pItem = Inv::GetNextItem(pItem)) {
+            if (CItems::GetItemQuality(pItem) != QUALITY_SUPERIOR) {
+                continue;
+            }
+            nSuperior++;
+            // qualityitems.txt: att 1-3, dmg% 5-15, ac% 5-15, dur% 10-15.
+            const int32_t nToHit = Stat(pItem, UNITSTAT_tohit);
+            const int32_t nDamage = Stat(pItem, UNITSTAT_item_maxdamage_percent);
+            const int32_t nArmor = Stat(pItem, UNITSTAT_item_armor_percent);
+            const int32_t nDurability = Stat(pItem, UNITSTAT_item_maxdurability_percent);
+            INFO("item class " << pItem->nClassId);
+            CHECK((nToHit == 0 || (nToHit >= 1 && nToHit <= 3)));
+            CHECK((nDamage == 0 || (nDamage >= 5 && nDamage <= 15)));
+            CHECK((nArmor == 0 || (nArmor >= 5 && nArmor <= 15)));
+            CHECK((nDurability == 0 || (nDurability >= 10 && nDurability <= 15)));
+        }
+        tNpc.Close(tHero.pPlayer);
+    }
+    CHECK(nSuperior > 0);
+}
+
 TEST_CASE("d2game items: Akara always stocks the potions and scrolls of her trade list") {
     ITEMS_TEST_REQUIRE_TOWN();
     Hero tHero(0);

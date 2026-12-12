@@ -161,5 +161,6 @@ CI builds the `msvc-x86-debug` and `msvc-x64-debug` presets.
 - **Run:** `-w` windowed, `-opengl` the D2OpenGL renderer; Cmd-F toggles full screen.
 - **For:** playing and testing on a current Mac.
 - **Status:** arm64 only for now (Homebrew's SDL3 is arm64). Reaches the main menu, Act 1, save and
-  load; Charsi's trade window crashes (64-bit pointer bug). D2OpenGL links but its first frame is
-  not verified. CI job `macos-arm64` builds the bundle and runs the tests.
+  load. The trade window crash at Charsi (superior item mods read through a wrapping index) is
+  fixed and covered by the engine test, not yet re-checked in game. D2OpenGL links but its first
+  frame is not verified. CI job `macos-arm64` builds the bundle and runs the tests.
