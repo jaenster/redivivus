@@ -520,8 +520,8 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 004150e0	00415133	Storm::Source::SReg::SRegSaveValue	Source/Storm/Source/SReg	sourcemap	39	39	0	1.000	MATCH		83	0
 00415140	00415160	Storm::Source::SFile::SetStreamBuffer4	Source/Storm/Source/SFile	sourcemap	13	13	0	1.000	MATCH		32	0
 00415160	00415182	Storm::Source::SFile::CopyStreamBuffer4	Source/Storm/Source/SFile	sourcemap	14	14	0	1.000	MATCH		34	0
-00415190	004151a6	Storm::Source::SFile::Unknown1	Source/Storm/Source/SFile	sourcemap	8	8	0	1.000	MATCH		22	0
-004151b0	004151c6	Storm::Source::SFile::Unknown2	Source/Storm/Source/SFile	sourcemap	8	8	0	1.000	MATCH		22	0
+00415190	004151a6	Storm::Source::SFile::CheckArchiveDontCloseHandle	Source/Storm/Source/SFile	sourcemap	8	8	0	1.000	MATCH		22	0
+004151b0	004151c6	Storm::Source::SFile::CheckArchiveHasBaseArchive	Source/Storm/Source/SFile	sourcemap	8	8	0	1.000	MATCH		22	0
 004151d0	00415203	Storm::Source::SFile::DecompressLzw_BufferRead	Source/Storm/Source/SFile	sourcemap	26	26	0	1.000	MATCH		51	0
 00415210	00415237	Storm::Source::SFile::DecompressLzw_BufferWrite	Source/Storm/Source/SFile	sourcemap	20	20	0	1.000	MATCH		39	0
 00415240	004152c1	Storm::Source::SFile::DecompressLzw	Source/Storm/Source/SFile	sourcemap	35	35	0	1.000	MATCH	4 refs unverified	129	0
@@ -608,8 +608,8 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00416a60	00416a63	D2Client::UI::ui::MoveArgumentToEAX7	Source/D2Client/UI/ui	sourcemap	2	2	0	1.000	MATCH		3	0
 00416a70	00416a73	D2Client::UI::ui::MoveArgumentToEAX8	Source/D2Client/UI/ui	sourcemap	2	2	0	1.000	MATCH		3	0
 00416a80	00416a83	D2Client::UI::ui::MoveArgumentToEAX9	Source/D2Client/UI/ui	sourcemap	2	2	0	1.000	MATCH		3	0
-00416a90	00416aa6	Storm::Source::SFile::Unknown4	Source/Storm/Source/SFile	sourcemap	8	8	0	1.000	MATCH		22	0
-00416ab0	00416ac6	Storm::Source::SFile::Unknown5	Source/Storm/Source/SFile	sourcemap	8	8	0	1.000	MATCH		22	0
+00416a90	00416aa6	Storm::Source::SFile::CheckArchiveHasBaseArchive2	Source/Storm/Source/SFile	sourcemap	8	8	0	1.000	MATCH		22	0
+00416ab0	00416ac6	Storm::Source::SFile::CheckArchiveDontCloseHandle2	Source/Storm/Source/SFile	sourcemap	8	8	0	1.000	MATCH		22	0
 00416ad0	00416fb0	Storm::Source::SFile::InternalReadAligned	Source/Storm/Source/SFile	sourcemap	365	365	0	1.000	MATCH		1237	0
 00416fb0	0041703a	Storm::Source::SFile::InternalReadAlignedSector	Source/Storm/Source/SFile	sourcemap	37	37	0	1.000	MATCH		138	0
 00417040	004172ef	Storm::Source::SFile::InternalReadUnaligned	Source/Storm/Source/SFile	sourcemap	219	219	0	1.000	MATCH		687	0
@@ -869,7 +869,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 0041e570	0041e717	Storm::Source::SComp::SCompCompress	Source/Storm/Source/SComp	sourcemap	167	167	0	0.988	MATCH	2 refs unverified	423	0
 0041e720	0041e8c0	Storm::Source::SComp::SCompDecompress	Source/Storm/Source/SComp	sourcemap	162	162	0	1.000	MATCH	2 refs unverified	416	0
 0041e8c0	0041e8eb	Storm::Source::SComp::FreeTempBuffer	Source/Storm/Source/SComp	sourcemap	11	11	0	1.000	MATCH	2 refs unverified	43	0
-0041e8f0	0041e8fe	Storm::Source::SComp::Unknown1	Source/Storm/Source/SComp	sourcemap	3	3	0	1.000	MATCH		14	0
+0041e8f0	0041e8fe	Storm::Source::SComp::TSLinkConstructor	Source/Storm/Source/SComp	sourcemap	3	3	0	1.000	MATCH		14	0
 0041e900	0041e924	Storm::Source::SComp::HuffmanGetDecodedOffset	Source/Storm/Source/SComp	sourcemap	17	17	0	1.000	MATCH		36	0
 0041e930	0041e940	Storm::Source::SComp::TSLinkNext	Source/Storm/Source/SComp	sourcemap	7	7	0	1.000	MATCH		16	0
 0041e940	0041e954	Storm::Source::SComp::Unknown2	Source/Storm/Source/SComp	sourcemap	9	9	0	1.000	MATCH		20	0
@@ -994,9 +994,9 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00420e10	00420e39	Storm::WindowHandle::WndEntryArrayAllocOrReuse	Source/Storm/WindowHandle	sourcemap	14	14	0	1.000	MATCH		41	0
 00420e40	00420e43	D2Client::UI::ui::MoveArgumentToEAX14	Source/D2Client/UI/ui	sourcemap	2	2	0	1.000	MATCH		3	0
 00420e50	00420e53	D2Client::UI::ui::MoveArgumentToEAX15	Source/D2Client/UI/ui	sourcemap	2	2	0	1.000	MATCH		3	0
-00420e60	00420e64	Storm::Source::SBig::Unknown1	Source/Storm/Source/SBig	sourcemap	2	2	0	1.000	MATCH		4	0
-00420e70	00420e74	Storm::Source::SBig::Unknown2	Source/Storm/Source/SBig	sourcemap	2	2	0	1.000	MATCH		4	0
-00420e80	00420e87	Storm::Source::SBig::Unknown3	Source/Storm/Source/SBig	sourcemap	2	2	0	1.000	MATCH		7	0
+00420e60	00420e64	Storm::Source::SBig::GetBigDataStack	Source/Storm/Source/SBig	sourcemap	2	2	0	1.000	MATCH		4	0
+00420e70	00420e74	Storm::Source::SBig::GetBigDataStack2	Source/Storm/Source/SBig	sourcemap	2	2	0	1.000	MATCH		4	0
+00420e80	00420e87	Storm::Source::SBig::GetBigDataOutBuffer	Source/Storm/Source/SBig	sourcemap	2	2	0	1.000	MATCH		7	0
 00420e90	00420ea8	Storm::Source::SBig::ExtractLowPart	Source/Storm/Source/SBig	exact	11	11	0	1.000	MATCH		24	0
 00420eb0	00420ef4	Storm::Source::SBig::AccumulatorAddWithCarry	Source/Storm/Source/SBig	sourcemap	31	31	0	1.000	MATCH		68	0
 00420f00	00420f2c	Storm::Source::SBig::ExtractLowPartSigned	Source/Storm/Source/SBig	sourcemap	17	17	0	1.000	MATCH		44	0
@@ -3652,7 +3652,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00480320	0048033c	D2Client::Warden::Update	Source/D2Client/Warden/WardenClient	sourcemap	11	11	0	1.000	MATCH	1 refs unverified	28	0
 00480340	004803b9	D2Client::Warden::Shutdown	Source/D2Client/Warden/WardenClient	sourcemap	34	34	0	1.000	MATCH	8 refs unverified	121	0
 004803c0	004803fa	D2Client::Warden::Init	Source/D2Client/Warden/WardenClient	sourcemap	18	18	0	1.000	MATCH	4 refs unverified	58	0
-00480400	0048041a	D2Client::Engine::Unknown1	Source/D2Client/Engine	sourcemap	11	11	0	1.000	MATCH		26	0
+00480400	0048041a	D2Client::Engine::GetPlayerPendingInteract	Source/D2Client/Engine	sourcemap	11	11	0	1.000	MATCH		26	0
 00480420	00480490	D2Client::UNIT::Path::ConfirmTarget	Source/D2Client/Unit/Path	sourcemap	46	46	0	0.978	MATCH	1 refs unverified	112	0
 00480490	0048049a	D2Client::UNIT::Path::SnapPositionToTileThunk	Source/D2Client/Unit/Path	sourcemap	4	4	0	1.000	MATCH		10	0
 004804a0	004804cf	D2Client::UNIT::Path::SetTargetAndCalc	Source/D2Client/Unit/Path	sourcemap	22	22	0	1.000	MATCH		47	0
@@ -6861,10 +6861,10 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 0051d590	0051d5c8	Bnclient::BnSend::NewsFreeNewsTable	Source/Bnclient/BNNews	sourcemap	23	23	0	0.957	MATCH	1 refs unverified	56	0
 0051d5d0	0051d66a	Bnclient::BnSend::NewsReallocateNewsTable	Source/Bnclient/BNNews	sourcemap	61	61	0	0.951	MATCH	3 refs unverified	151	0
 0051d670	0051d687	Bnclient::BnSend::TSFixedArrayUiDestructor2	Source/Bnclient/BNNews	sourcemap	9	9	0	0.889	MATCH	1 refs unverified	23	0
-0051d690	0051d6a0	Bnclient::BnSend::Unknown1	Source/Bnclient/BNNews	sourcemap	7	7	0	1.000	MATCH		16	0
+0051d690	0051d6a0	Bnclient::BnSend::NewsInitNewsTable	Source/Bnclient/BNNews	sourcemap	7	7	0	1.000	MATCH		16	0
 0051d6a0	0051d6cf	Bnclient::BnSend::NewsClearNewsTable	Source/Bnclient/BNNews	sourcemap	15	15	0	0.933	MATCH	1 refs unverified	47	0
 0051d6d0	0051d716	Bnclient::BnSend::NewsEnsureCapacityWithGrowth	Source/Bnclient/BNNews	sourcemap	33	33	0	1.000	MATCH		70	0
-0051d720	0051d730	Bnclient::BnSend::Unknown2	Source/Bnclient/BNNews	sourcemap	7	7	0	1.000	MATCH		16	0
+0051d720	0051d730	Bnclient::BnSend::NewsInitNewsTable2	Source/Bnclient/BNNews	sourcemap	7	7	0	1.000	MATCH		16	0
 0051d730	0051d747	Bnclient::BnSend::FreeNewsTableBuffer	Source/Bnclient/BNNews	sourcemap	9	9	0	0.889	MATCH	1 refs unverified	23	0
 0051d750	0051d795	Bnclient::BnSend::NewsShutdown	Source/Bnclient/BNNews	sourcemap	19	19	0	0.947	MATCH	8 refs unverified	69	0
 0051d7a0	0051d7ee	Bnclient::BnSend::NewsAllocNewsEntry	Source/Bnclient/BNNews	sourcemap	34	34	0	1.000	MATCH		78	0
@@ -13895,7 +13895,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 0066c6e0	0066c764	D2Common::Drlg::DrlgLogic::FreeDrlgCoordList	Source/D2Common/Drlg/DrlgLogic	sourcemap	48	48	0	1.000	MATCH		132	0
 0066c770	0066c7ef	D2Common::Drlg::DrlgLogic::InitDrlgCoordList	Source/D2Common/Drlg/DrlgLogic	sourcemap	53	53	0	1.000	MATCH		127	0
 0066c7f0	0066c83f	D2Common::Drlg::DrlgLogic::sSetGridDoorFlags	Source/D2Common/Drlg/DrlgLogic	sourcemap	34	34	0	1.000	MATCH		79	0
-0066c840	0066c865	D2Common::Drlg::DrlgLogic::Unknown1	Source/D2Common/Drlg/DrlgLogic	sourcemap	13	13	0	1.000	MATCH		37	0
+0066c840	0066c865	D2Common::Drlg::DrlgLogic::IsPlainWallTile	Source/D2Common/Drlg/DrlgLogic	sourcemap	13	13	0	1.000	MATCH		37	0
 0066c870	0066c9b4	D2Common::Drlg::DrlgLogic::SetGridWallFlags	Source/D2Common/Drlg/DrlgLogic	sourcemap	115	115	0	1.000	MATCH		321	0
 0066c9c0	0066ca4a	D2Common::Drlg::DrlgLogic::FillTileGridFlags	Source/D2Common/Drlg/DrlgLogic	sourcemap	55	55	0	1.000	MATCH		138	0
 0066ca50	0066cca8	D2Common::Drlg::DrlgLogic::BuildCoordRegions	Source/D2Common/Drlg/DrlgLogic	sourcemap	209	209	0	1.000	MATCH		600	0

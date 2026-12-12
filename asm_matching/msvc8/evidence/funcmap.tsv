@@ -520,8 +520,8 @@ start	end	name	tu	symbol	method	detail
 004150e0	00415133	Storm::Source::SReg::SRegSaveValue	Source/Storm/Source/SReg	?SRegSaveValue@SReg@Source@Storm@@YGHPADPBDHH@Z	sourcemap	sourcemap SReg.cpp.map
 00415140	00415160	Storm::Source::SFile::SetStreamBuffer4	Source/Storm/Source/SFile	?SetStreamBuffer4@SFile@Source@Storm@@YIPAIPAIHIIII@Z	sourcemap	sourcemap SFile.cpp.map
 00415160	00415182	Storm::Source::SFile::CopyStreamBuffer4	Source/Storm/Source/SFile	?CopyStreamBuffer4@SFile@Source@Storm@@YIPAIPAIH0@Z	sourcemap	sourcemap SFile.cpp.map
-00415190	004151a6	Storm::Source::SFile::Unknown1	Source/Storm/Source/SFile	?Unknown1@SFile@Source@Storm@@YIHH@Z	sourcemap	sourcemap SFile.cpp.map
-004151b0	004151c6	Storm::Source::SFile::Unknown2	Source/Storm/Source/SFile	?Unknown2@SFile@Source@Storm@@YIHH@Z	sourcemap	sourcemap SFile.cpp.map
+00415190	004151a6	Storm::Source::SFile::CheckArchiveDontCloseHandle	Source/Storm/Source/SFile	?CheckArchiveDontCloseHandle@SFile@Source@Storm@@YIHH@Z	sourcemap	sourcemap SFile.cpp.map
+004151b0	004151c6	Storm::Source::SFile::CheckArchiveHasBaseArchive	Source/Storm/Source/SFile	?CheckArchiveHasBaseArchive@SFile@Source@Storm@@YIHH@Z	sourcemap	sourcemap SFile.cpp.map
 004151d0	00415203	Storm::Source::SFile::DecompressLzw_BufferRead	Source/Storm/Source/SFile	?DecompressLzw_BufferRead@SFile@Source@Storm@@YAIPAXPAIPAUD2LzwBufferStateStrc@@@Z	sourcemap	sourcemap SFile.cpp.map
 00415210	00415237	Storm::Source::SFile::DecompressLzw_BufferWrite	Source/Storm/Source/SFile	?DecompressLzw_BufferWrite@SFile@Source@Storm@@YAXPAXPAIPAUD2LzwBufferStateStrc@@@Z	sourcemap	sourcemap SFile.cpp.map
 00415240	004152c1	Storm::Source::SFile::DecompressLzw	Source/Storm/Source/SFile	?DecompressLzw@SFile@Source@Storm@@YGHPAE0H@Z	sourcemap	sourcemap SFile.cpp.map
@@ -608,8 +608,8 @@ start	end	name	tu	symbol	method	detail
 00416a60	00416a63	D2Client::UI::ui::MoveArgumentToEAX7	Source/D2Client/UI/ui	?MoveArgumentToEAX7@ui@UI@D2Client@@YIPAXPAX@Z	sourcemap	sourcemap ui.cpp.map
 00416a70	00416a73	D2Client::UI::ui::MoveArgumentToEAX8	Source/D2Client/UI/ui	?MoveArgumentToEAX8@ui@UI@D2Client@@YIPAXPAX@Z	sourcemap	sourcemap ui.cpp.map
 00416a80	00416a83	D2Client::UI::ui::MoveArgumentToEAX9	Source/D2Client/UI/ui	?MoveArgumentToEAX9@ui@UI@D2Client@@YIPAXPAX@Z	sourcemap	sourcemap ui.cpp.map
-00416a90	00416aa6	Storm::Source::SFile::Unknown4	Source/Storm/Source/SFile	?Unknown4@SFile@Source@Storm@@YIHH@Z	sourcemap	sourcemap SFile.cpp.map
-00416ab0	00416ac6	Storm::Source::SFile::Unknown5	Source/Storm/Source/SFile	?Unknown5@SFile@Source@Storm@@YIHH@Z	sourcemap	sourcemap SFile.cpp.map
+00416a90	00416aa6	Storm::Source::SFile::CheckArchiveHasBaseArchive2	Source/Storm/Source/SFile	?CheckArchiveHasBaseArchive2@SFile@Source@Storm@@YIHH@Z	sourcemap	sourcemap SFile.cpp.map
+00416ab0	00416ac6	Storm::Source::SFile::CheckArchiveDontCloseHandle2	Source/Storm/Source/SFile	?CheckArchiveDontCloseHandle2@SFile@Source@Storm@@YIHH@Z	sourcemap	sourcemap SFile.cpp.map
 00416ad0	00416fb0	Storm::Source::SFile::InternalReadAligned	Source/Storm/Source/SFile	?InternalReadAligned@SFile@Source@Storm@@YGIPAUD2MPQFileStrc@@IPAII@Z	sourcemap	sourcemap SFile.cpp.map
 00416fb0	0041703a	Storm::Source::SFile::InternalReadAlignedSector	Source/Storm/Source/SFile	?InternalReadAlignedSector@SFile@Source@Storm@@YAIIPAUD2MPQFileStrc@@@Z	sourcemap	sourcemap SFile.cpp.map
 00417040	004172ef	Storm::Source::SFile::InternalReadUnaligned	Source/Storm/Source/SFile	?InternalReadUnaligned@SFile@Source@Storm@@YGIPAUD2MPQFileStrc@@PAEII@Z	sourcemap	sourcemap SFile.cpp.map
@@ -869,7 +869,7 @@ start	end	name	tu	symbol	method	detail
 0041e570	0041e717	Storm::Source::SComp::SCompCompress	Source/Storm/Source/SComp	?SCompCompress@SComp@Source@Storm@@YGHPAEPAI1IIII@Z	sourcemap	sourcemap SComp.cpp.map
 0041e720	0041e8c0	Storm::Source::SComp::SCompDecompress	Source/Storm/Source/SComp	?SCompDecompress@SComp@Source@Storm@@YGHPAI00IPAX@Z	sourcemap	sourcemap SComp.cpp.map
 0041e8c0	0041e8eb	Storm::Source::SComp::FreeTempBuffer	Source/Storm/Source/SComp	?FreeTempBuffer@SComp@Source@Storm@@YGHXZ	sourcemap	sourcemap SComp.cpp.map
-0041e8f0	0041e8fe	Storm::Source::SComp::Unknown1	Source/Storm/Source/SComp	?Unknown1@SComp@Source@Storm@@YIXPAUStormLinkStrc@@@Z	sourcemap	sourcemap SComp.cpp.map
+0041e8f0	0041e8fe	Storm::Source::SComp::TSLinkConstructor	Source/Storm/Source/SComp	?TSLinkConstructor@SComp@Source@Storm@@YIXPAUStormLinkStrc@@@Z	sourcemap	sourcemap SComp.cpp.map
 0041e900	0041e924	Storm::Source::SComp::HuffmanGetDecodedOffset	Source/Storm/Source/SComp	?HuffmanGetDecodedOffset@SComp@Source@Storm@@YIPAUStormLinkStrc@@PAU4@HH@Z	sourcemap	sourcemap SComp.cpp.map
 0041e930	0041e940	Storm::Source::SComp::TSLinkNext	Source/Storm/Source/SComp	?TSLinkNext@SComp@Source@Storm@@YIHPAUStormLinkStrc@@@Z	sourcemap	sourcemap SComp.cpp.map
 0041e940	0041e954	Storm::Source::SComp::Unknown2	Source/Storm/Source/SComp	?Unknown2@SComp@Source@Storm@@YIHPAX@Z	sourcemap	sourcemap SComp.cpp.map
@@ -994,9 +994,9 @@ start	end	name	tu	symbol	method	detail
 00420e10	00420e39	Storm::WindowHandle::WndEntryArrayAllocOrReuse	Source/Storm/WindowHandle	?WndEntryArrayAllocOrReuse@WindowHandle@Storm@@YIPAUBigBuffer@@PAUBigStack@@HPAU3@H@Z	sourcemap	sourcemap WindowHandle.cpp.map
 00420e40	00420e43	D2Client::UI::ui::MoveArgumentToEAX14	Source/D2Client/UI/ui	?MoveArgumentToEAX14@ui@UI@D2Client@@YIPAXPAX@Z	sourcemap	sourcemap ui.cpp.map
 00420e50	00420e53	D2Client::UI::ui::MoveArgumentToEAX15	Source/D2Client/UI/ui	?MoveArgumentToEAX15@ui@UI@D2Client@@YIPAXPAX@Z	sourcemap	sourcemap ui.cpp.map
-00420e60	00420e64	Storm::Source::SBig::Unknown1	Source/Storm/Source/SBig	?Unknown1@SBig@Source@Storm@@YIPAUBigStack@@PAUBigData@@H@Z	sourcemap	sourcemap SBig.cpp.map
-00420e70	00420e74	Storm::Source::SBig::Unknown2	Source/Storm/Source/SBig	?Unknown2@SBig@Source@Storm@@YIPAUBigStack@@PAUBigData@@H@Z	sourcemap	sourcemap SBig.cpp.map
-00420e80	00420e87	Storm::Source::SBig::Unknown3	Source/Storm/Source/SBig	?Unknown3@SBig@Source@Storm@@YIPAUTSGrowableArray_Uc@@PAUBigData@@H@Z	sourcemap	sourcemap SBig.cpp.map
+00420e60	00420e64	Storm::Source::SBig::GetBigDataStack	Source/Storm/Source/SBig	?GetBigDataStack@SBig@Source@Storm@@YIPAUBigStack@@PAUBigData@@H@Z	sourcemap	sourcemap SBig.cpp.map
+00420e70	00420e74	Storm::Source::SBig::GetBigDataStack2	Source/Storm/Source/SBig	?GetBigDataStack2@SBig@Source@Storm@@YIPAUBigStack@@PAUBigData@@H@Z	sourcemap	sourcemap SBig.cpp.map
+00420e80	00420e87	Storm::Source::SBig::GetBigDataOutBuffer	Source/Storm/Source/SBig	?GetBigDataOutBuffer@SBig@Source@Storm@@YIPAUTSGrowableArray_Uc@@PAUBigData@@H@Z	sourcemap	sourcemap SBig.cpp.map
 00420e90	00420ea8	Storm::Source::SBig::ExtractLowPart	Source/Storm/Source/SBig	?ExtractLowPart@SBig@Source@Storm@@YAIPA_K@Z	exact	identical code, 11 insns
 00420eb0	00420ef4	Storm::Source::SBig::AccumulatorAddWithCarry	Source/Storm/Source/SBig	?AccumulatorAddWithCarry@SBig@Source@Storm@@YGI_KPA_K@Z	sourcemap	sourcemap SBig.cpp.map
 00420f00	00420f2c	Storm::Source::SBig::ExtractLowPartSigned	Source/Storm/Source/SBig	?ExtractLowPartSigned@SBig@Source@Storm@@YAIPA_K@Z	sourcemap	sourcemap SBig.cpp.map
@@ -3652,7 +3652,7 @@ start	end	name	tu	symbol	method	detail
 00480320	0048033c	D2Client::Warden::Update	Source/D2Client/Warden/WardenClient	?Update@Warden@D2Client@@YIXI@Z	sourcemap	sourcemap WardenClient.cpp.map (bare name)
 00480340	004803b9	D2Client::Warden::Shutdown	Source/D2Client/Warden/WardenClient	?Shutdown@Warden@D2Client@@YGXXZ	sourcemap	sourcemap WardenClient.cpp.map (bare name)
 004803c0	004803fa	D2Client::Warden::Init	Source/D2Client/Warden/WardenClient	?Init@Warden@D2Client@@YIHI@Z	sourcemap	sourcemap WardenClient.cpp.map (bare name)
-00480400	0048041a	D2Client::Engine::Unknown1	Source/D2Client/Engine	?Unknown1@Engine@D2Client@@YIHPAUD2UnitStrc@@@Z	sourcemap	sourcemap Engine.cpp.map
+00480400	0048041a	D2Client::Engine::GetPlayerPendingInteract	Source/D2Client/Engine	?GetPlayerPendingInteract@Engine@D2Client@@YIHPAUD2UnitStrc@@@Z	sourcemap	sourcemap Engine.cpp.map
 00480420	00480490	D2Client::UNIT::Path::ConfirmTarget	Source/D2Client/Unit/Path	?ConfirmTarget@Path@UNIT@D2Client@@YIXPAUD2UnitStrc@@@Z	sourcemap	sourcemap Path.cpp.map
 00480490	0048049a	D2Client::UNIT::Path::SnapPositionToTileThunk	Source/D2Client/Unit/Path	?SnapPositionToTileThunk@Path@UNIT@D2Client@@YIXPAUD2UnitStrc@@@Z	sourcemap	sourcemap Path.cpp.map
 004804a0	004804cf	D2Client::UNIT::Path::SetTargetAndCalc	Source/D2Client/Unit/Path	?SetTargetAndCalc@Path@UNIT@D2Client@@YIIPAUD2UnitStrc@@HH@Z	sourcemap	sourcemap Path.cpp.map
@@ -6861,10 +6861,10 @@ start	end	name	tu	symbol	method	detail
 0051d590	0051d5c8	Bnclient::BnSend::NewsFreeNewsTable	Source/Bnclient/BNNews	?NewsFreeNewsTable@BnSend@Bnclient@@YIPAXPAUD2BnNewsTableStrc@@HE@Z	sourcemap	sourcemap BNNews.cpp.map
 0051d5d0	0051d66a	Bnclient::BnSend::NewsReallocateNewsTable	Source/Bnclient/BNNews	?NewsReallocateNewsTable@BnSend@Bnclient@@YIXPAUD2BnNewsTableStrc@@HI@Z	sourcemap	sourcemap BNNews.cpp.map
 0051d670	0051d687	Bnclient::BnSend::TSFixedArrayUiDestructor2	Source/Bnclient/BNNews	?TSFixedArrayUiDestructor2@BnSend@Bnclient@@YIXPAUD2BnNewsTableStrc@@@Z	sourcemap	sourcemap BNNews.cpp.map
-0051d690	0051d6a0	Bnclient::BnSend::Unknown1	Source/Bnclient/BNNews	?Unknown1@BnSend@Bnclient@@YIPAUD2BnNewsTableStrc@@PAU3@@Z	sourcemap	sourcemap BNNews.cpp.map
+0051d690	0051d6a0	Bnclient::BnSend::NewsInitNewsTable	Source/Bnclient/BNNews	?NewsInitNewsTable@BnSend@Bnclient@@YIPAUD2BnNewsTableStrc@@PAU3@@Z	sourcemap	sourcemap BNNews.cpp.map
 0051d6a0	0051d6cf	Bnclient::BnSend::NewsClearNewsTable	Source/Bnclient/BNNews	?NewsClearNewsTable@BnSend@Bnclient@@YIXPAUD2BnNewsTableStrc@@@Z	sourcemap	sourcemap BNNews.cpp.map
 0051d6d0	0051d716	Bnclient::BnSend::NewsEnsureCapacityWithGrowth	Source/Bnclient/BNNews	?NewsEnsureCapacityWithGrowth@BnSend@Bnclient@@YIXPAUD2BnNewsTableStrc@@HIH@Z	sourcemap	sourcemap BNNews.cpp.map
-0051d720	0051d730	Bnclient::BnSend::Unknown2	Source/Bnclient/BNNews	?Unknown2@BnSend@Bnclient@@YIPAUD2BnNewsTableStrc@@PAU3@@Z	sourcemap	sourcemap BNNews.cpp.map
+0051d720	0051d730	Bnclient::BnSend::NewsInitNewsTable2	Source/Bnclient/BNNews	?NewsInitNewsTable2@BnSend@Bnclient@@YIPAUD2BnNewsTableStrc@@PAU3@@Z	sourcemap	sourcemap BNNews.cpp.map
 0051d730	0051d747	Bnclient::BnSend::FreeNewsTableBuffer	Source/Bnclient/BNNews	?FreeNewsTableBuffer@BnSend@Bnclient@@YIXPAUD2BnNewsTableStrc@@@Z	sourcemap	sourcemap BNNews.cpp.map
 0051d750	0051d795	Bnclient::BnSend::NewsShutdown	Source/Bnclient/BNNews	?NewsShutdown@BnSend@Bnclient@@YGHXZ	sourcemap	sourcemap BNNews.cpp.map
 0051d7a0	0051d7ee	Bnclient::BnSend::NewsAllocNewsEntry	Source/Bnclient/BNNews	?NewsAllocNewsEntry@BnSend@Bnclient@@YIPAUD2BnNewsEntryStrc@@PAUD2BnNewsTableStrc@@@Z	sourcemap	sourcemap BNNews.cpp.map
@@ -13895,7 +13895,7 @@ start	end	name	tu	symbol	method	detail
 0066c6e0	0066c764	D2Common::Drlg::DrlgLogic::FreeDrlgCoordList	Source/D2Common/Drlg/DrlgLogic	?FreeDrlgCoordList@DrlgLogic@Drlg@D2Common@@YIXPAUD2RoomExStrc@@@Z	sourcemap	sourcemap DrlgLogic.cpp.map
 0066c770	0066c7ef	D2Common::Drlg::DrlgLogic::InitDrlgCoordList	Source/D2Common/Drlg/DrlgLogic	?InitDrlgCoordList@DrlgLogic@Drlg@D2Common@@YIXPAUD2RoomExStrc@@HHH@Z	sourcemap	sourcemap DrlgLogic.cpp.map
 0066c7f0	0066c83f	D2Common::Drlg::DrlgLogic::sSetGridDoorFlags	Source/D2Common/Drlg/DrlgLogic	?sSetGridDoorFlags@DrlgLogic@Drlg@D2Common@@YGXPAUD2DrlgGridStrc@@PAUD2RoomExStrc@@@Z	sourcemap	sourcemap DrlgLogic.cpp.map
-0066c840	0066c865	D2Common::Drlg::DrlgLogic::Unknown1	Source/D2Common/Drlg/DrlgLogic	?Unknown1@DrlgLogic@Drlg@D2Common@@YIHPAUD2DrlgTileDataStrc@@@Z	sourcemap	sourcemap DrlgLogic.cpp.map
+0066c840	0066c865	D2Common::Drlg::DrlgLogic::IsPlainWallTile	Source/D2Common/Drlg/DrlgLogic	?IsPlainWallTile@DrlgLogic@Drlg@D2Common@@YIHPAUD2DrlgTileDataStrc@@@Z	sourcemap	sourcemap DrlgLogic.cpp.map
 0066c870	0066c9b4	D2Common::Drlg::DrlgLogic::SetGridWallFlags	Source/D2Common/Drlg/DrlgLogic	?SetGridWallFlags@DrlgLogic@Drlg@D2Common@@YGXPAUD2RoomExStrc@@PAUD2DrlgGridStrc@@@Z	sourcemap	sourcemap DrlgLogic.cpp.map
 0066c9c0	0066ca4a	D2Common::Drlg::DrlgLogic::FillTileGridFlags	Source/D2Common/Drlg/DrlgLogic	?FillTileGridFlags@DrlgLogic@Drlg@D2Common@@YGXPAUD2RoomExStrc@@@Z	sourcemap	sourcemap DrlgLogic.cpp.map
 0066ca50	0066cca8	D2Common::Drlg::DrlgLogic::BuildCoordRegions	Source/D2Common/Drlg/DrlgLogic	?BuildCoordRegions@DrlgLogic@Drlg@D2Common@@YGXPAUD2RoomExStrc@@PAUD2DrlgCoordListStrc@@@Z	sourcemap	sourcemap DrlgLogic.cpp.map
