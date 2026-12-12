@@ -39,7 +39,9 @@ void DirtyHeap(uint8_t nSeed) {
 }
 
 std::vector<uint8_t> Packed(const std::vector<uint8_t> & vSrc, uint32_t nLevel) {
-    std::vector<uint8_t> v(vSrc.size());
+    // One spare byte: a destination exactly vSrc.size() long can end where vSrc starts, and then
+    // 1.14d SCompCompress hands zlib no output buffer and stores the text raw (hunt ST-1).
+    std::vector<uint8_t> v(vSrc.size() + 1);
     uint32_t n = (uint32_t)v.size();
     if (!Storm::Source::SComp::SCompCompress(v.data(), &n, (uint32_t *)vSrc.data(), (uint32_t)vSrc.size(), 0x02, nLevel, 0)) {
         return std::vector<uint8_t>();
@@ -50,9 +52,7 @@ std::vector<uint8_t> Packed(const std::vector<uint8_t> & vSrc, uint32_t nLevel) 
 
 }  // namespace storm2_scomp
 
-// Under the full suite this has once come back with the input stored raw ("Na..." from "Name"):
-// SCompCompress keeps the source when zlib gives up, and why it gave up is still open.
-TEST_CASE("storm: SCompCompress zlib output does not depend on stale stack or heap bytes" * doctest::may_fail()) {
+TEST_CASE("storm: SCompCompress zlib output does not depend on stale stack or heap bytes") {
     // The same tab-separated table text storm/scomp_test.cpp packs.
     static const char szLine[] = "Name\tlevel\tmindam\tmaxdam\tspeed\tStrBonus\tDexBonus\r\nShort Sword\t1\t2\t7\t0\t100\t0\r\n";
     std::vector<uint8_t> vSrc(4096);
