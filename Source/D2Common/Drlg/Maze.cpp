@@ -78,7 +78,7 @@ typedef void (__stdcall *fTownAutoMap)(eD2LevelId eD2LevelId, int FileIndex, int
 
 #ifndef RECON_FPTD_fpLevelDataFn1
 #define RECON_FPTD_fpLevelDataFn1
-typedef int (__fastcall *fpLevelDataFn1)(D2DrlgLevelPlacementStrc * pLevelUnknown, int nIndexMax);
+typedef int (__fastcall *fpLevelDataFn1)(D2DrlgLevelPlacementStrc * pLevelPlacement, int nIndexMax);
 #endif
 
 #ifndef RECON_FPTD_fpLevelDataFn2

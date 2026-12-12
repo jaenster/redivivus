@@ -16,7 +16,7 @@
 // Forward declarations
 struct D2DrlgLevelDataList;
 struct D2DrlgLevelPlacementStrc;
-typedef BOOL (__fastcall *fpLevelDataEntry)(D2DrlgLevelPlacementStrc * pLevelUnknown);
+typedef BOOL (__fastcall *fpLevelDataEntry)(D2DrlgLevelPlacementStrc * pLevelPlacement);
 
 extern D2DrlgLevelDataList ACT1_D2DrlgLevelData1;
 extern D2DrlgLevelDataList ACT1_D2DrlgLevelData2;

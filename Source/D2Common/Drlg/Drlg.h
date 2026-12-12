@@ -54,7 +54,7 @@ typedef void (__stdcall *fTownAutoMap)(eD2LevelId eD2LevelId, int FileIndex, int
 #endif
 #ifndef RECON_FPTD_fpLevelDataFn1
 #define RECON_FPTD_fpLevelDataFn1
-typedef int (__fastcall *fpLevelDataFn1)(struct D2DrlgLevelPlacementStrc * pLevelUnknown, int nIndexMax);
+typedef int (__fastcall *fpLevelDataFn1)(struct D2DrlgLevelPlacementStrc * pLevelPlacement, int nIndexMax);
 #endif
 #ifndef RECON_FPTD_fpLevelDataFn2
 #define RECON_FPTD_fpLevelDataFn2
@@ -316,8 +316,8 @@ int32_t __stdcall LevelDefsGetSaveMonsters(eD2LevelId eLevel);
 int32_t __stdcall LevelDefsGetLOSDraw(eD2LevelId eLevel);
 // Iterates all substitution groups in a DRLG level-sub file and attempts to place each group's tile pattern on the outdoor room grid. Act 1: sweeps interior grid positions, applies overlap-checked tiles directly. Act 2: matches tile types and applies a randomly selected variant (using pSubTxt probability and the room seed) at each matching grid cell. Writes tile data via ApplyLvlSubTileData.
 void __stdcall CheckAll(struct D2DrlgWallLayerGridsStrc * pWallLayerGrids, struct D2LvlSubTxt * pSubTxt);
-// DRLG level-placement iterator: for the current node in pLevelUnknown, seeds or advances a directional-rotation state (8 compass directions, mod-8 wraparound) then computes the node's world-space position relative to its predecessor entry. Returns 0 when all 8 directions have been exhausted for this node (backtrack signal), 1 on a valid placement.
-BOOL __fastcall LevelDataEntry(struct D2DrlgLevelPlacementStrc * pLevelUnknown);
+// DRLG level-placement iterator: for the current node in pLevelPlacement, seeds or advances a directional-rotation state (8 compass directions, mod-8 wraparound) then computes the node's world-space position relative to its predecessor entry. Returns 0 when all 8 directions have been exhausted for this node (backtrack signal), 1 on a valid placement.
+BOOL __fastcall LevelDataEntry(struct D2DrlgLevelPlacementStrc * pLevelPlacement);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Common)
 // Loads act-specific town tile project (.dt1) for Acts I–III by building a DATA\GLOBAL\Tiles path and loading into pDrlg->apTileProjects.
@@ -382,29 +382,29 @@ uint32_t __fastcall RollLevelSubstitutionMask(struct D2RoomExStrc * pRoomEx, int
 void __fastcall SubTypeWpShrine(struct D2DrlgWallLayerGridsStrc * pWallLayerGrids);
 // Returns whether the room's selected preset is a single-file type.
 BOOL __fastcall IsPresetSingleFile(struct D2DrlgLevelStrc * pDrlgMap);
-BOOL __fastcall LDE1(struct D2DrlgLevelPlacementStrc * pLevelUnknown);
+BOOL __fastcall LDE1(struct D2DrlgLevelPlacementStrc * pLevelPlacement);
 // Level-placement direction-enumeration callback (all 4 cardinal directions). On first call for a node, picks a random initial direction from the seeded RNG; on subsequent calls advances to the next direction (mod 4). Computes the candidate world-position of the current node relative to its predecessor's coords for each direction. Returns FALSE when all 4 directions have been exhausted.
-BOOL __fastcall LDE2(struct D2DrlgLevelPlacementStrc * pLevelUnknown);
-// DRLG level placement direction/flip iterator. Given the current node in pLevelUnknown, advances to the next (direction, flip) combination using the level seed RNG. On the first call initialises the direction and flip state; on subsequent calls steps to the next combo, returning FALSE when all combos for this node are exhausted. Computes the world-space position of the node relative to its predecessor entry for each of the 4 compass directions and 2 flip states.
-BOOL __fastcall LDE4(struct D2DrlgLevelPlacementStrc * pLevelUnknown);
+BOOL __fastcall LDE2(struct D2DrlgLevelPlacementStrc * pLevelPlacement);
+// DRLG level placement direction/flip iterator. Given the current node in pLevelPlacement, advances to the next (direction, flip) combination using the level seed RNG. On the first call initialises the direction and flip state; on subsequent calls steps to the next combo, returning FALSE when all combos for this node are exhausted. Computes the world-space position of the node relative to its predecessor entry for each of the 4 compass directions and 2 flip states.
+BOOL __fastcall LDE4(struct D2DrlgLevelPlacementStrc * pLevelPlacement);
 // DRLG level-placement step callback (LDE variant 3): computes the world position and size of the current maze/level node relative to its predecessor. On first visit for a node it seed-randomizes an initial direction (0..3) and flip bit; on later visits it advances the direction/step counter and returns FALSE when it cycles back to the initial state (no more placements). Sets the node's WorldSize (0x38x0x60 or rotated 0x60x0x38 by orientation) then, switching on direction and step parity, positions it adjacent to the previous node's coords (with 0x10 gap adjustments). Returns TRUE while a valid placement was produced, FALSE when exhausted.
-BOOL __fastcall LDE3(struct D2DrlgLevelPlacementStrc * pLevelUnknown);
-BOOL __fastcall LDE5(struct D2DrlgLevelPlacementStrc * pLevelUnknown);
+BOOL __fastcall LDE3(struct D2DrlgLevelPlacementStrc * pLevelPlacement);
+BOOL __fastcall LDE5(struct D2DrlgLevelPlacementStrc * pLevelPlacement);
 // Level-placement direction-enumeration callback restricted to 2 adjacent directions (dirs 1 and 2). On first call picks one of the two randomly from the seeded RNG; on the second call tries the other; returns FALSE when both are exhausted. Computes candidate world-position of the current node relative to its predecessor for each tried direction. Used by the placement backtracker for corridors/narrow-linkage nodes.
-BOOL __fastcall Adjacent2DirRandom(struct D2DrlgLevelPlacementStrc * pLevelUnknown);
+BOOL __fastcall Adjacent2DirRandom(struct D2DrlgLevelPlacementStrc * pLevelPlacement);
 // For the current placement node, iterates through all 8 cardinal/diagonal directions (seeded randomly on first visit) and positions the node adjacent to its predecessor in the chosen direction. Returns FALSE when all 8 directions have been exhausted (backtrack signal).
-BOOL __fastcall Adjacent8DirAligned(struct D2DrlgLevelPlacementStrc * pLevelUnknown);
+BOOL __fastcall Adjacent8DirAligned(struct D2DrlgLevelPlacementStrc * pLevelPlacement);
 // Places the current DRLG level node adjacent to its predecessor in one of 4 cardinal directions (dir 0-3), with random mirroring controlled by a single seed bit. Sets the node's WorldPosition relative to the previous node's WorldPosition+WorldSize; the mirrored path sets gdwDrlgLevelPlacementFlags=0x800000 (connector side flag) and the non-mirrored path sets 0x400000. Always returns TRUE.
-BOOL __fastcall Adjacent4DirMirrored(struct D2DrlgLevelPlacementStrc * pLevelUnknown);
+BOOL __fastcall Adjacent4DirMirrored(struct D2DrlgLevelPlacementStrc * pLevelPlacement);
 // DRLG Act 1 wilderness level-placement validator (level-data fn 1). For the candidate placement at index nIndexMax, checks its room rect does not overlap any prior placed room (FreeRoomEx) except its declared previous node. Then applies level-specific rules: Rogue Encampment returns a layout code from RogueEncampentLayout indexed by the current and previous nodes' direction/step counters; Burial Grounds rejects (returns 0) if another entry shares the same previous-node and same current direction. Returns 1 (valid) / 0 (invalid) or the encampment layout selector. Part of the recursive Act 1 level graph builder.
-int32_t __fastcall CheckPlacementList1(struct D2DrlgLevelPlacementStrc * pLevelUnknown, int32_t nIndexMax);
+int32_t __fastcall CheckPlacementList1(struct D2DrlgLevelPlacementStrc * pLevelPlacement, int32_t nIndexMax);
 // Validates that the candidate node at nIndexMax does not overlap any previously placed nodes (excluding its predecessor). As a special Act 1 rule, it also temporarily inflates node 0's bounding box by 200 units north/south and checks non-overlap against the last node, enforcing a minimum gap between the dungeon entrance and exit.
-int __fastcall CheckPlacementList2WithGap(struct D2DrlgLevelPlacementStrc * pLevelUnknown, int32_t nIndexMax);
-int32_t __fastcall CheckPlacementList1B(struct D2DrlgLevelPlacementStrc * pLevelUnknown, int32_t nIndexMax);
-int __fastcall CheckPlacementList2(struct D2DrlgLevelPlacementStrc * pLevelUnknown, int32_t nIndexMax);
-int32_t __fastcall CheckPlacementList3(struct D2DrlgLevelPlacementStrc * pLevelUnknown, int32_t nIndexMax);
-int32_t __fastcall CheckPlacementList1C(struct D2DrlgLevelPlacementStrc * pLevelUnknown, int32_t nIndexMax);
-int __fastcall CheckPlacementList2B(struct D2DrlgLevelPlacementStrc * pLevelUnknown, int32_t nIndexMax);
+int __fastcall CheckPlacementList2WithGap(struct D2DrlgLevelPlacementStrc * pLevelPlacement, int32_t nIndexMax);
+int32_t __fastcall CheckPlacementList1B(struct D2DrlgLevelPlacementStrc * pLevelPlacement, int32_t nIndexMax);
+int __fastcall CheckPlacementList2(struct D2DrlgLevelPlacementStrc * pLevelPlacement, int32_t nIndexMax);
+int32_t __fastcall CheckPlacementList3(struct D2DrlgLevelPlacementStrc * pLevelPlacement, int32_t nIndexMax);
+int32_t __fastcall CheckPlacementList1C(struct D2DrlgLevelPlacementStrc * pLevelPlacement, int32_t nIndexMax);
+int __fastcall CheckPlacementList2B(struct D2DrlgLevelPlacementStrc * pLevelPlacement, int32_t nIndexMax);
 // For outdoor (eDrlgType==3) Act 1 wilderness levels, walks the gaWildernessLevelSeedOffsets table and OR-writes orientation/connectivity flags into the level's pDrlgLevelData. Each 30-entry table record encodes five conditional rules matching level ID, excluded IDs, and two direction-table values; matching rules contribute a flag bit to the level data.
 void __fastcall SetWildernessLevelFlags(struct D2DrlgLevelStrc * pLevel, int nNodeOffset, int * nDirTableBase);
 // Lays out a connected group of DRLG levels from a level-data list. Seeds a temporary placement struct from the DRLG seed, fills each node's world size from LevelDefs (per difficulty), then drives a placement callback per node with backtracking (failed placement rewinds to the previous node). Second pass allocates each level (GetLevelAndAlloc), copies computed world position/size, sets the preset file for Rogue Encampment (1) / Lut Gholein (0x28) from the placement direction, and for Black Marsh (6) picks the Outer Cloister (0x1b) layout file via seed advance, invokes the optional per-level callback, and wires prev/next warp connections (skipped for act 4). Inputs: level-data list, two optional callbacks, target DRLG.
@@ -414,10 +414,10 @@ void __fastcall AllocAndInitRoomGrids(struct D2RoomExStrc * pRoomEx);
 void __fastcall InitOutdoorRoom(struct D2RoomExStrc * pRoomEx);
 // Returns nonzero if outdoor border flag (0x80) is set in room data.
 uint32_t __fastcall HasOutdoorBorderFlag(struct D2RoomExStrc * pRoomEx);
-BOOL __fastcall OrientedFixedOffset(struct D2DrlgLevelPlacementStrc * pLevelUnknown);
-BOOL __fastcall OrientedAbsolutePos(struct D2DrlgLevelPlacementStrc * pLevelUnknown);
+BOOL __fastcall OrientedFixedOffset(struct D2DrlgLevelPlacementStrc * pLevelPlacement);
+BOOL __fastcall OrientedAbsolutePos(struct D2DrlgLevelPlacementStrc * pLevelPlacement);
 // Chooses a binary orientation (0=vertical 0x40×0xA0, 1=horizontal 0xA0×0x40) for the current placement node, cycling through both on successive calls (returns FALSE when both tried). Positions the node relative to its predecessor using a 4-entry offset table indexed by (curDir*2 + prevDir), from gnDrlgLevelGenerationState/Flags globals.
-BOOL __fastcall OrientedTableLookup(struct D2DrlgLevelPlacementStrc * pLevelUnknown);
+BOOL __fastcall OrientedTableLookup(struct D2DrlgLevelPlacementStrc * pLevelPlacement);
 // Places border presets (Type A pattern) for Act 3 Kurast outdoor levels. Spawns north/south edge presets (0x25D-0x25E) with special portal variants, east/west walls (0x25F-0x260), and four corner presets (0x261-0x264). Called by BuildKurast.
 void __fastcall BuildKurastDocktownBorders(struct D2DrlgLevelStrc * pLevel);
 // Places border presets (Type B pattern) for Act 3 Kurast outdoor levels. Similar to Type A but with different preset IDs (0x26B-0x272) and swapped portal placement logic on the borders. Called by BuildKurast.

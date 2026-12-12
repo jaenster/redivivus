@@ -146,7 +146,7 @@ uint32_t * __thiscall CopyStreamBuffer4(uint32_t * pDest, uint32_t * pSrc) {
     return pDest;
 }
 
-int __fastcall Unknown1(intptr_t param_1) {
+int __fastcall CheckArchiveDontCloseHandle(intptr_t param_1) {
     if (param_1 && ((D2ArchiveStrc*)param_1)->bDontCloseHandle) {
       return 1;
     }
@@ -154,7 +154,7 @@ int __fastcall Unknown1(intptr_t param_1) {
     return 0;
 }
 
-int __fastcall Unknown2(intptr_t param_1) {
+int __fastcall CheckArchiveHasBaseArchive(intptr_t param_1) {
     if (param_1 && ((D2ArchiveStrc*)param_1)->pBaseArchive) {
       return 1;
     }
@@ -1626,7 +1626,7 @@ void __fastcall TSListInitTerminator5(StormLinkedListStrc * pList) {
     pList->head.pNext = ~(uintptr_t)pSVar1;
 }
 
-int __fastcall Unknown4(intptr_t param_1) {
+int __fastcall CheckArchiveHasBaseArchive2(intptr_t param_1) {
     if (param_1 && ((D2ArchiveStrc*)param_1)->pBaseArchive) {
       return 1;
     }
@@ -1634,7 +1634,7 @@ int __fastcall Unknown4(intptr_t param_1) {
     return 0;
 }
 
-int __fastcall Unknown5(intptr_t param_1) {
+int __fastcall CheckArchiveDontCloseHandle2(intptr_t param_1) {
     if (param_1 && ((D2ArchiveStrc*)param_1)->bDontCloseHandle) {
       return 1;
     }

@@ -281,7 +281,7 @@
       ]
     },
     {
-      "name": "Unknown1",
+      "name": "IsPlainWallTile",
       "address": "0066c840",
       "lines": [
         {
@@ -291,7 +291,7 @@
       ],
       "namespace": "D2Common::Drlg::DrlgLogic",
       "calledFunctions": [
-        "Unknown1"
+        "IsPlainWallTile"
       ],
       "usedTypes": [
         "D2DrlgTileDataStrc"

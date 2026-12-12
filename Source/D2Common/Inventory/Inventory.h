@@ -229,7 +229,7 @@ BOOL __stdcall GetItemAtBodyLoc(struct D2InventoryStrc * pInventory, struct D2Un
 struct D2UnitStrc * __stdcall GetItemByGridOffset(struct D2InventoryStrc * pInventory, int32_t nGridOffset);
 // @wasnamed NullSub - one name on two different functions.
 // @evidence Bare RET, 2 parameters. 0063bd00 is a bare RET with 1 parameter.
-void __stdcall Unknown5(struct D2InventoryStrc * pInventory, uint32_t dwParam2);
+void __stdcall Unknown5(struct D2InventoryStrc * pInventory, uint32_t nBodyLoc);
 struct D2UnitStrc * __stdcall GetEquipedWeapon(struct D2InventoryStrc * pInventory);
 struct D2UnitStrc * __stdcall GetPrimaryWeapon(struct D2InventoryStrc * pInventory);
 // Searches all equipped body slots (11 slots, stride 4) for an item matching nItemType. For weapon-animation-class items (anim 2, 3, or 0xC), type 6 returns the non-primary weapon and type 5 returns the primary weapon. For other items, matches via GetItemsTxtComponent against nItemType. Returns the first matching D2UnitStrc* or NULL. Used to locate worn items by visual/functional category (e.g. right-arm vs left-arm weapon).

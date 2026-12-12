@@ -235,16 +235,16 @@ static inline uint32_t BigBuffer_Count(BigBuffer * pBig) {
     return pBig->nCount - pBig->nStartWord;
 }
 // BigData's scratch stack. 00420e60 and 00420e70 are two identical copies, with no callers.
-BigStack * __thiscall Unknown1(BigData * pBigData) {
+BigStack * __thiscall GetBigDataStack(BigData * pBigData) {
     return &pBigData->sStack;
 }
 
-BigStack * __thiscall Unknown2(BigData * pBigData) {
+BigStack * __thiscall GetBigDataStack2(BigData * pBigData) {
     return &pBigData->sStack;
 }
 
 // BigData's byte output buffer. Unreferenced in 1.14d.
-TSGrowableArray_Uc * __thiscall Unknown3(BigData * pBigData) {
+TSGrowableArray_Uc * __thiscall GetBigDataOutBuffer(BigData * pBigData) {
     return &pBigData->sOutBuffer;
 }
 

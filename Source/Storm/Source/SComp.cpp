@@ -1005,7 +1005,7 @@ BOOL __stdcall FreeTempBuffer() {
     return 1;
 }
 
-void __fastcall Unknown1(StormLinkStrc * pLink) {
+void __fastcall TSLinkConstructor(StormLinkStrc * pLink) {
     pLink->pPrevLink = 0;
     pLink->pNext = 0;
 }

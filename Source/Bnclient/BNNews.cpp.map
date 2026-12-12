@@ -287,7 +287,7 @@
       ]
     },
     {
-      "name": "Unknown1",
+      "name": "NewsInitNewsTable",
       "address": "0051d690",
       "lines": [
         {
@@ -297,7 +297,7 @@
       ],
       "namespace": "Bnclient::BnSend",
       "calledFunctions": [
-        "Unknown1"
+        "NewsInitNewsTable"
       ],
       "usedTypes": [
         "uint32_t"
@@ -370,7 +370,7 @@
       ]
     },
     {
-      "name": "Unknown2",
+      "name": "NewsInitNewsTable2",
       "address": "0051d720",
       "lines": [
         {
@@ -380,7 +380,7 @@
       ],
       "namespace": "Bnclient::BnSend",
       "calledFunctions": [
-        "Unknown2"
+        "NewsInitNewsTable2"
       ],
       "usedTypes": [
         "uint32_t"

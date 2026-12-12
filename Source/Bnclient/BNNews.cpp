@@ -237,7 +237,7 @@ void __fastcall TSFixedArrayUiDestructor2(D2BnNewsTableStrc * pArray) {
     Storm::Source::SMem::SMemFree(pArray->pEntries, s___AUItem_NewsTable___0072ff8c, -2, 0);
 }
 
-D2BnNewsTableStrc * __fastcall Unknown1(D2BnNewsTableStrc * pData) {
+D2BnNewsTableStrc * __fastcall NewsInitNewsTable(D2BnNewsTableStrc * pData) {
     pData->nCapacity = 0;
     pData->nCount = 0;
     pData->pEntries = 0;
@@ -282,7 +282,7 @@ void __thiscall NewsEnsureCapacityWithGrowth(D2BnNewsTableStrc * pTable, uint32_
     NewsReallocateNewsTable(pTable, dwAdditionalCount);
 }
 
-D2BnNewsTableStrc * __fastcall Unknown2(D2BnNewsTableStrc * pData) {
+D2BnNewsTableStrc * __fastcall NewsInitNewsTable2(D2BnNewsTableStrc * pData) {
     pData->nCapacity = 0;
     pData->nCount = 0;
     pData->pEntries = 0;

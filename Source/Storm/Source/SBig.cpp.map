@@ -4,7 +4,7 @@
   "file": "Source/Storm/Source/SBig.cpp",
   "functions": [
     {
-      "name": "Unknown1",
+      "name": "GetBigDataStack",
       "address": "00420e60",
       "lines": [
         {
@@ -15,7 +15,7 @@
       "namespace": "Storm::Source::SBig"
     },
     {
-      "name": "Unknown2",
+      "name": "GetBigDataStack2",
       "address": "00420e70",
       "lines": [
         {
@@ -26,7 +26,7 @@
       "namespace": "Storm::Source::SBig"
     },
     {
-      "name": "Unknown3",
+      "name": "GetBigDataOutBuffer",
       "address": "00420e80",
       "lines": [
         {

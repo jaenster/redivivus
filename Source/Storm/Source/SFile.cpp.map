@@ -72,7 +72,7 @@
       ]
     },
     {
-      "name": "Unknown1",
+      "name": "CheckArchiveDontCloseHandle",
       "address": "00415190",
       "lines": [
         {
@@ -82,7 +82,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "Unknown1"
+        "CheckArchiveDontCloseHandle"
       ],
       "dh": "7b325499",
       "paramStorage": [
@@ -93,7 +93,7 @@
       ]
     },
     {
-      "name": "Unknown2",
+      "name": "CheckArchiveHasBaseArchive",
       "address": "004151b0",
       "lines": [
         {
@@ -103,7 +103,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "Unknown2"
+        "CheckArchiveHasBaseArchive"
       ],
       "dh": "14977e2a",
       "paramStorage": [
@@ -2111,7 +2111,7 @@
       ]
     },
     {
-      "name": "Unknown4",
+      "name": "CheckArchiveHasBaseArchive2",
       "address": "00416a90",
       "lines": [
         {
@@ -2121,7 +2121,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "Unknown4"
+        "CheckArchiveHasBaseArchive2"
       ],
       "dh": "afd74813",
       "paramStorage": [
@@ -2132,7 +2132,7 @@
       ]
     },
     {
-      "name": "Unknown5",
+      "name": "CheckArchiveDontCloseHandle2",
       "address": "00416ab0",
       "lines": [
         {
@@ -2142,7 +2142,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "Unknown5"
+        "CheckArchiveDontCloseHandle2"
       ],
       "dh": "fca8225a",
       "paramStorage": [

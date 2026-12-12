@@ -1072,7 +1072,7 @@
       ]
     },
     {
-      "name": "Unknown1",
+      "name": "GetPlayerPendingInteract",
       "address": "00480400",
       "lines": [
         {

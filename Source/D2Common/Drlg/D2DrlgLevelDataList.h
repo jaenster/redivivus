@@ -19,7 +19,7 @@ struct D2DrlgLevelPlacementStrc;
 typedef uint32_t eD2LevelId;
 #ifndef RECON_FPTD_fpLevelDataEntry
 #define RECON_FPTD_fpLevelDataEntry
-typedef BOOL (__fastcall *fpLevelDataEntry)(struct D2DrlgLevelPlacementStrc * pLevelUnknown);
+typedef BOOL (__fastcall *fpLevelDataEntry)(struct D2DrlgLevelPlacementStrc * pLevelPlacement);
 #endif
 
 // Data types
