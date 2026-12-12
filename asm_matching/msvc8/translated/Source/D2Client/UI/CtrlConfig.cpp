@@ -496,12 +496,18 @@ D2_INLINE void __fastcall ScrollConfigListVertical(int32_t nSteps) {
 
     const int nMaxOffset = GetControlConfigRowCount();
     if (nSteps < 0) {
-      const int nNewOffset = gnUICtrlConfigScrollOffset <= 0 ? gnUICtrlConfigScrollOffset : gnUICtrlConfigScrollOffset - 1;
+      int nNewOffset = gnUICtrlConfigScrollOffset;
+      if (nNewOffset > 0) {
+        nNewOffset--;
+      }
       if (nNewOffset >= 0) {
         gnUICtrlConfigScrollOffset = nNewOffset;
       }
     } else if (nSteps > 0) {
-      const int nNewOffset = gnUICtrlConfigScrollOffset >= nMaxOffset ? gnUICtrlConfigScrollOffset : gnUICtrlConfigScrollOffset + 1;
+      int nNewOffset = gnUICtrlConfigScrollOffset;
+      if (nNewOffset < nMaxOffset) {
+        nNewOffset++;
+      }
       if (nNewOffset <= nMaxOffset) {
         gnUICtrlConfigScrollOffset = nNewOffset;
       }
@@ -789,10 +795,9 @@ void __stdcall UpdateConfigControlsState(int32_t nMouseXStack, int32_t nMouseYSt
 
         int nPrevRow = g_ControlConfigUIState;
         int nPrevColumn = nConfigControlSelected;
-        int nRow = sGetControlConfigRowAtY(nMouseYStack);
-        g_ControlConfigUIState = nRow;
+        g_ControlConfigUIState = sGetControlConfigRowAtY(nMouseYStack);
         nConfigControlSelected = IsMouseInRightColumn(nMouseXStack);
-        if (gpStatDescriptorTable[nRow].nCmdIndex == 0x39) {
+        if (gpStatDescriptorTable[g_ControlConfigUIState].nCmdIndex == 0x39) {
           g_ControlConfigUIState = nPrevRow;
           nConfigControlSelected = nPrevColumn;
         }
@@ -801,31 +806,25 @@ void __stdcall UpdateConfigControlsState(int32_t nMouseXStack, int32_t nMouseYSt
 
     if (AreOtherControlConfigRegionsIdle(1) && bOnUpArrow) {
       gaControlConfigRegionMouseState[1] = gnUICtrlConfigMouseButtonState;
-      if (gnUICtrlConfigMouseButtonState) {
-        if (GetTickCount() > gbUICtrlConfigPendingKey + 0x32U) {
-          gbUICtrlConfigPendingKey = GetTickCount();
-          ScrollConfigListVertical(-1);
-        }
+      if (gnUICtrlConfigMouseButtonState && GetTickCount() > gbUICtrlConfigPendingKey + 0x32U) {
+        gbUICtrlConfigPendingKey = GetTickCount();
+        ScrollConfigListVertical(-1);
       }
     }
 
     if (AreOtherControlConfigRegionsIdle(2) && bOnDownArrow) {
       gaControlConfigRegionMouseState[2] = gnUICtrlConfigMouseButtonState;
-      if (gnUICtrlConfigMouseButtonState) {
-        if (GetTickCount() > gbUICtrlConfigPendingKey + 0x32U) {
-          gbUICtrlConfigPendingKey = GetTickCount();
-          ScrollConfigListVertical(1);
-        }
+      if (gnUICtrlConfigMouseButtonState && GetTickCount() > gbUICtrlConfigPendingKey + 0x32U) {
+        gbUICtrlConfigPendingKey = GetTickCount();
+        ScrollConfigListVertical(1);
       }
     }
 
     if (AreOtherControlConfigRegionsIdle(3) && bAboveThumb) {
       gaControlConfigRegionMouseState[3] = gnUICtrlConfigMouseButtonState;
-      if (gnUICtrlConfigMouseButtonState) {
-        if (GetTickCount() > gbUICtrlConfigPendingKey + 0x32U) {
-          gbUICtrlConfigPendingKey = GetTickCount();
-          ScrollConfigListVertical(1 - UI_CTRLCFG_VISIBLE_LINES());
-        }
+      if (gnUICtrlConfigMouseButtonState && GetTickCount() > gbUICtrlConfigPendingKey + 0x32U) {
+        gbUICtrlConfigPendingKey = GetTickCount();
+        ScrollConfigListVertical(1 - UI_CTRLCFG_VISIBLE_LINES());
       }
     }
 
@@ -843,11 +842,9 @@ void __stdcall UpdateConfigControlsState(int32_t nMouseXStack, int32_t nMouseYSt
 
     if (AreOtherControlConfigRegionsIdle(5) && bBelowThumb) {
       gaControlConfigRegionMouseState[5] = gnUICtrlConfigMouseButtonState;
-      if (gnUICtrlConfigMouseButtonState) {
-        if (GetTickCount() > gbUICtrlConfigPendingKey + 0x32U) {
-          gbUICtrlConfigPendingKey = GetTickCount();
-          ScrollConfigListVertical(UI_CTRLCFG_VISIBLE_LINES() - 1);
-        }
+      if (gnUICtrlConfigMouseButtonState && GetTickCount() > gbUICtrlConfigPendingKey + 0x32U) {
+        gbUICtrlConfigPendingKey = GetTickCount();
+        ScrollConfigListVertical(UI_CTRLCFG_VISIBLE_LINES() - 1);
       }
     }
 
