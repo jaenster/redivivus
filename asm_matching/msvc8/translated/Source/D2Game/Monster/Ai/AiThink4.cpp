@@ -7878,11 +7878,11 @@ void __fastcall InitNpcBarb(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamSt
 // 1.14d mac: 002ae167
 void __fastcall ThinkNpcBarb(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
     int nPosX;
-    D2SeedStrc newSeed;
-    int nAiParam;
-    int nDistToTarget = pAiParam->nDistanceToTarget;
+    int nPosY;
+    int bSide = 0;
     int bEngaged = pAiParam->bEngagedInCombat;
     D2UnitStrc* pTarget = pAiParam->pTarget;
+    int nDistToTarget = pAiParam->nDistanceToTarget;
     D2MonStatsTxt* pMonStats = pAiParam->pMonStats;
     if (pUnit->nNodeTableIndex == 0xb) {
       GAME::Targets::AddNodeToTable(pGame, pUnit, nullptr, 8);
@@ -7894,9 +7894,7 @@ void __fastcall ThinkNpcBarb(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamS
         return;
       }
       if (nDistToTarget < pMonStats->aip[2][pGame->nDifficulty]) {
-        newSeed = D2_SEED_NEXT(pUnit->sSeed);
-        pUnit->sSeed = newSeed;
-        if ((int)(newSeed.nSeedLow % 100) < (int)pMonStats->aip[1][pGame->nDifficulty]) {
+        if ((int)(D2_SeedRoll(&pUnit->sSeed) % 100) < (int)pMonStats->aip[1][pGame->nDifficulty]) {
           SetPathOverrides(pUnit, 0, 100, '\0');
           CommandRunToUnitDirect(pGame, pUnit, pTarget);
           return;
@@ -7915,37 +7913,35 @@ void __fastcall ThinkNpcBarb(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamS
 
     eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-      nAiParam = pUnit->pPath.pStaticPath->nPosY;
+      nPosY = pUnit->pPath.pStaticPath->nPosY;
     } else if (pUnit->pPath.pDynamicPath) {
-      nAiParam = D2Common::PATH::DynamicPath::GetYPos(pUnit->pPath.pDynamicPath);
+      nPosY = D2Common::PATH::DynamicPath::GetYPos(pUnit->pPath.pDynamicPath);
     } else {
-      nAiParam = 0x0;
+      nPosY = 0x0;
     }
 
-    uint64_t nSeedCalc4 = (uint64_t)pUnit->sSeed.nSeedLow * 0x6ac690c5 + (uint64_t)pUnit->sSeed.nSeedHigh;
-    newSeed = D2_SEED_NEXT_VAL(nSeedCalc4);
-    pUnit->sSeed = newSeed;
-    int32_t bWalkResult = CommandWalkToCoords(pGame, pUnit, (int)((uint32_t)nSeedCalc4 % 0x14) - 0x28 + nPosX, newSeed.nSeedLow % 0x14 - 10 + nAiParam);
-    if (bWalkResult) {
+    D2SeedStrc xSeed = D2_SEED_NEXT(pUnit->sSeed);
+    D2SeedStrc ySeed = D2_SEED_NEXT(xSeed);
+    pUnit->sSeed = ySeed;
+    if (CommandWalkToCoords(pGame, pUnit, xSeed.nSeedLow % 20 - 40 + nPosX, ySeed.nSeedLow % 20 - 10 + nPosY)) {
       return;
     }
 
-    nSeedCalc4 = (uint64_t)pUnit->sSeed.nSeedLow * 0x6ac690c5 + (uint64_t)pUnit->sSeed.nSeedHigh;
-    uint64_t uSeedCalc1 = (nSeedCalc4 & 0xffffffff) * 0x6ac690c5 + (nSeedCalc4 >> 0x20);
-    newSeed = D2_SEED_NEXT_VAL(uSeedCalc1);
-    uint32_t nSeedLow3 = newSeed.nSeedLow;
-    pUnit->sSeed = newSeed;
-    bWalkResult = CommandWalkToCoords(pGame, pUnit, (int)((uint32_t)uSeedCalc1 % 0x14) - 10 + nPosX, ((nSeedCalc4 & 1) != 0 ? 0x1U : 0xffffffff) * -0x1e + nSeedLow3 / 0x14 * -0x14 + nSeedLow3 - 10 + nAiParam);
-    if (bWalkResult) {
+    const D2SeedStrc sideSeed = D2_SEED_NEXT(pUnit->sSeed);
+    bSide = sideSeed.nSeedLow & 1;
+    int nOffsetY = (bSide ? 1 : -1) * -30;
+    xSeed = D2_SEED_NEXT(sideSeed);
+    ySeed = D2_SEED_NEXT(xSeed);
+    pUnit->sSeed = ySeed;
+    if (CommandWalkToCoords(pGame, pUnit, xSeed.nSeedLow % 20 - 10 + nPosX, ySeed.nSeedLow % 20 - 10 + nOffsetY + nPosY)) {
       return;
     }
 
-    uSeedCalc1 = (uint64_t)pUnit->sSeed.nSeedLow * 0x6ac690c5 + (uint64_t)pUnit->sSeed.nSeedHigh;
-    newSeed = D2_SEED_NEXT_VAL(uSeedCalc1);
-    pUnit->sSeed.nSeedHigh = newSeed.nSeedHigh;
-    pUnit->sSeed.nSeedLow = newSeed.nSeedLow;
-    bWalkResult = CommandWalkToCoords(pGame, pUnit, (int)((uint32_t)uSeedCalc1 % 0x14) - 10 + nPosX, ((uint32_t)!(nSeedCalc4 & 1) * 2 - 1) * -0x1e + (int)(newSeed.nSeedLow / 0x14) * -0x14 + newSeed.nSeedLow - 10 + nAiParam);
-    if (bWalkResult) {
+    nOffsetY = (bSide ? -1 : 1) * -30;
+    xSeed = D2_SEED_NEXT(pUnit->sSeed);
+    ySeed = D2_SEED_NEXT(xSeed);
+    pUnit->sSeed = ySeed;
+    if (CommandWalkToCoords(pGame, pUnit, xSeed.nSeedLow % 20 - 10 + nPosX, ySeed.nSeedLow % 20 - 10 + nOffsetY + nPosY)) {
       return;
     }
 

@@ -318,7 +318,8 @@ uint16_t __stdcall GetMagicSuffix(D2UnitStrc * pUnit, int nIndex) {
     return 0;
 }
 
-// GetMagicSuffix as GetSpellIcon, GetItemColor and SerializeComplexItem expand it in place.
+// GetMagicSuffix as GetSpellIcon, GetItemColor, SerializeComplexItem and the affix loops of
+// CalcRequiredLevel expand it in place.
 static D2_FORCEINLINE uint16_t GetMagicSuffixInline(D2UnitStrc * pUnit, int nIndex) {
     if (pUnit && UnitGetType(pUnit) == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
       return pUnit->pUnitData.pUnitDataItem->wMagicSuffix[nIndex];
@@ -804,21 +805,19 @@ int32_t __stdcall IItemGetItemsTxtNormCode(D2UnitStrc * pUnit) {
 }
 
 static inline int __stdcall AccumulateAffixLevelRequirement(int nMaxLvlReq, D2MagicAffixTxt * pAffixTxt, D2UnitStrc * pPlayer) {
-    if (pAffixTxt) {
-      int nLevelReq;
-      // codegen-chosen: a volatile read of the class, which the original loads into a saved register
-      if (pAffixTxt->class_ != 0xff && pPlayer && pAffixTxt->class_ == *(volatile int*)&UnitGetClass(pPlayer)) {
-        nLevelReq = pAffixTxt->classlevelreq;
-      } else {
-        nLevelReq = pAffixTxt->levelreq;
-      }
-
-      if (nMaxLvlReq <= nLevelReq) {
-        nMaxLvlReq = nLevelReq;
-      }
+    if (!pAffixTxt) {
+      return nMaxLvlReq;
     }
 
-    return nMaxLvlReq;
+    int nLevelReq;
+    // codegen-chosen: a volatile read of the class, which the original loads into a saved register
+    if (pAffixTxt->class_ != 0xff && pPlayer && pAffixTxt->class_ == *(volatile int*)&UnitGetClass(pPlayer)) {
+      nLevelReq = pAffixTxt->classlevelreq;
+    } else {
+      nLevelReq = pAffixTxt->levelreq;
+    }
+
+    return nMaxLvlReq > nLevelReq ? nMaxLvlReq : nLevelReq;
 }
 
 // 1.14d mac: 001715d5
@@ -2796,7 +2795,7 @@ uint32_t __fastcall CalcRequiredLevel(D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
       case QUALITY_RARE: {
         for (int i = 0; i < 3; i++) {
           D2MagicAffixTxt* pPrefixTxt = DATATBLS::ItemTbls::MagicaffixesGetLine(GetMagicPrefix(pUnit, i));
-          D2MagicAffixTxt* pSuffixTxt = DATATBLS::ItemTbls::MagicaffixesGetLine(GetMagicSuffix(pUnit, i));
+          D2MagicAffixTxt* pSuffixTxt = DATATBLS::ItemTbls::MagicaffixesGetLine(GetMagicSuffixInline(pUnit, i));
           nMaxLvlReq = AccumulateAffixLevelRequirement(nMaxLvlReq, pPrefixTxt, pUnit2);
           nMaxLvlReq = AccumulateAffixLevelRequirement(nMaxLvlReq, pSuffixTxt, pUnit2);
         }
@@ -2809,7 +2808,7 @@ uint32_t __fastcall CalcRequiredLevel(D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
         int nCraftBonus = 10;
         for (int i = 0; i < 3; i++) {
           D2MagicAffixTxt* pPrefixTxt = DATATBLS::ItemTbls::MagicaffixesGetLine(GetMagicPrefix(pUnit, i));
-          D2MagicAffixTxt* pSuffixTxt = DATATBLS::ItemTbls::MagicaffixesGetLine(GetMagicSuffix(pUnit, i));
+          D2MagicAffixTxt* pSuffixTxt = DATATBLS::ItemTbls::MagicaffixesGetLine(GetMagicSuffixInline(pUnit, i));
           nMaxLvlReq = AccumulateAffixLevelRequirement(nMaxLvlReq, pPrefixTxt, pUnit2);
           nMaxLvlReq = AccumulateAffixLevelRequirement(nMaxLvlReq, pSuffixTxt, pUnit2);
           if (pPrefixTxt) {
@@ -2853,8 +2852,11 @@ uint32_t __fastcall CalcRequiredLevel(D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
     }
 
     D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::ItemsGetLine(!pUnit ? -1 : UnitGetClass(pUnit));
-    if (pItemsTxt && (int)pItemsTxt->bLevelReq > nMaxLvlReq) {
-      nMaxLvlReq = pItemsTxt->bLevelReq;
+    if (pItemsTxt) {
+      const int nBaseLevel = (uint8_t)pItemsTxt->bLevelReq;
+      if (nBaseLevel > nMaxLvlReq) {
+        nMaxLvlReq = nBaseLevel;
+      }
     }
 
     if (pUnit->pInventory) {

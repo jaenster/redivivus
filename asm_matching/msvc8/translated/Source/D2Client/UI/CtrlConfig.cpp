@@ -496,12 +496,18 @@ D2_INLINE void __fastcall ScrollConfigListVertical(int32_t nSteps) {
 
     const int nMaxOffset = GetControlConfigRowCount();
     if (nSteps < 0) {
-      const int nNewOffset = gnUICtrlConfigScrollOffset <= 0 ? gnUICtrlConfigScrollOffset : gnUICtrlConfigScrollOffset - 1;
+      int nNewOffset = gnUICtrlConfigScrollOffset;
+      if (nNewOffset > 0) {
+        nNewOffset--;
+      }
       if (nNewOffset >= 0) {
         gnUICtrlConfigScrollOffset = nNewOffset;
       }
     } else if (nSteps > 0) {
-      const int nNewOffset = gnUICtrlConfigScrollOffset >= nMaxOffset ? gnUICtrlConfigScrollOffset : gnUICtrlConfigScrollOffset + 1;
+      int nNewOffset = gnUICtrlConfigScrollOffset;
+      if (nNewOffset < nMaxOffset) {
+        nNewOffset++;
+      }
       if (nNewOffset <= nMaxOffset) {
         gnUICtrlConfigScrollOffset = nNewOffset;
       }
@@ -787,14 +793,13 @@ void __stdcall UpdateConfigControlsState(int32_t nMouseXStack, int32_t nMouseYSt
           ScrollConfigListHorizontal(1);
         }
 
-        int nPrevColumn = nConfigControlSelected;
         int nPrevRow = g_ControlConfigUIState;
-        int nRow = sGetControlConfigRowAtY(nMouseYStack);
-        g_ControlConfigUIState = nRow;
+        int nPrevColumn = nConfigControlSelected;
+        g_ControlConfigUIState = sGetControlConfigRowAtY(nMouseYStack);
         nConfigControlSelected = IsMouseInRightColumn(nMouseXStack);
-        if (gpStatDescriptorTable[nRow].nCmdIndex == 0x39) {
-          nConfigControlSelected = nPrevColumn;
+        if (gpStatDescriptorTable[g_ControlConfigUIState].nCmdIndex == 0x39) {
           g_ControlConfigUIState = nPrevRow;
+          nConfigControlSelected = nPrevColumn;
         }
       }
     }

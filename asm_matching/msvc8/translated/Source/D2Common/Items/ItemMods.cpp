@@ -1609,7 +1609,7 @@ int32_t __fastcall RollRandomValue(D2UnitStrc * pUnit, int32_t nMin, int32_t nMa
 
 // Adds a stat to an item's stat list. Validates stat ID against ItemStatCost table, then calls sGetOrCreateStatList to obtain or create the target stat list. Adds the shifted stat value via AddStatValue or D2AddStatToStatsListEx depending on nParam2. Special-cases poison (stat 0x3A) to also add/check UNITSTAT_poison_count. Returns nParam3 (the stat value) on success, 0 on invalid stat or missing stat list.
 // 1.14d mac: 0016c1ac
-int32_t __fastcall AddStatToItem(D2UnitStrc * pUnit2, uint32_t dwFlags, D2UnitStrc * pUnit, D2SetsTxtFStrc * pProperty, int32_t bSet, int16_t nStatId, uint32_t nSubIndex, int32_t nValue, int32_t nState) {
+int32_t __fastcall AddStatToItem(D2UnitStrc * pUnit2, uint32_t dwFlags, D2UnitStrc * pUnit, D2SetsTxtFStrc * pProperty, int32_t bSet, int16_t nStatId, int16_t nSubIndex, int32_t nValue, int32_t nState) {
     if (!pProperty) {
       return 0;
     }

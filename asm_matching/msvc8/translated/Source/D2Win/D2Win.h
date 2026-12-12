@@ -451,7 +451,7 @@ void __fastcall D2WinFontDrawText(uint16_t * wMessage, int32_t nX, int32_t nY, i
 void __fastcall DrawTextWithBackgroundRect(uint16_t * wszText, uint32_t nX, int32_t nY, DWORD dwBackgroundColor, DRAWMODE eDrawMode, GLOBALPALLETE eGlobalPalette);
 void __fastcall TextCalcTextDimensions(uint16_t * szBuffer, int * nSizeX, int * nSizeY);
 // Validates character code against font character set bitmask. Uses table at aFontNames[14+]. Returns 1 if character is valid in current font, 0 otherwise. 0xFF always returns 0 (reserved for color codes).
-BOOL __fastcall IsFontCharacterValid(uint8_t nCharCode);
+BOOL __fastcall IsFontCharacterValid(char nCharCode);
 void __fastcall ImageDrawDC6ImageOnScreen(struct DC6 * pDC6, int32_t nPosX, int32_t nPoxY, int32_t nAlignment, DRAWMODE eDrawMode, GLOBALPALLETE nGlobalPaletteShift);
 // @sourcefile .\Src\D2WinFont.cpp
 void __fastcall FreeWordWrapList(void * * ppNodeList);

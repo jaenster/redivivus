@@ -559,7 +559,7 @@ int32_t __fastcall CommandWalkToUnitPathType13(::SGAMEDATA * pGame, struct D2Uni
 int32_t __fastcall WalkToCoords(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int32_t nX, int32_t nY);
 // Builds a D2MonsterKillStrc then tail-calls ExecuteLifecycleTransition (already fixed to return int32_t), dropping the result.
 int32_t __fastcall CommandMoveToCoords(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int32_t nX, int32_t nY);
-int32_t __fastcall CommandWalkToCoords(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int32_t nX, int32_t nY);
+int32_t __fastcall CommandWalkToCoords(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint32_t nX, uint32_t nY);
 int32_t __fastcall CommandMoveToCoordsRetry(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int32_t nX, int32_t nY);
 // Builds a D2MonsterKillStrc then tail-calls ExecuteLifecycleTransition (already fixed to return int32_t), dropping the result.
 int32_t __fastcall CommandWalkToCoordsImmediate(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int32_t nX, int32_t nY);

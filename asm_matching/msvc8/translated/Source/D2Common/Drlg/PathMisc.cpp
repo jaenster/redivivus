@@ -492,25 +492,23 @@ int32_t __fastcall FindPathToward(D2PathTypeArg * pPathTypeArg) {
       return pDynamicPath->dwPathPoints;
     }
 
-    if (GetWeightedDistancePacked((uint32_t)d2_bits_of(ptNext), (uint32_t)d2_bits_of(pPathTypeArg->tTargetCoord)) <= (int)(uint32_t)pPathTypeArg->nIdaStarVariable) {
+    if (GetWeightedDistancePacked(ptNext, pPathTypeArg->tTargetCoord) <= (int)(uint32_t)pPathTypeArg->nIdaStarVariable) {
       pDynamicPath->PathPoints[pDynamicPath->dwPathPoints] = ptNext;
       pDynamicPath->dwPathPoints++;
       return pDynamicPath->dwPathPoints;
     }
 
-    D2PathPointStrc ptPoint = pPathTypeArg->tStartCoord;
     D2PathPointStrc ptCur = pPathTypeArg->tStartCoord;
     if (ptCur.nX != ptNext.nX || ptCur.nY != ptNext.nY) {
       pDynamicPath->PathPoints[pDynamicPath->dwPathPoints++] = ptNext;
-      ptPoint = ptNext;
       ptCur = ptNext;
     }
 
-    ptNext = pPathTypeArg->tTargetCoord;
     uint32_t nPrevDir = 0xff;
     int nPointCount = pDynamicPath->dwPathPoints;
     const int nDistMax = pPathTypeArg->nDistMax;
     BOOL bTurned = FALSE;
+    ptNext = pPathTypeArg->tTargetCoord;
     int nSteps = 0;
     if (nDistMax > 0) {
       D2PathPointStrc* pPointOut = &pDynamicPath->PathPoints[pDynamicPath->dwPathPoints];
@@ -521,17 +519,18 @@ int32_t __fastcall FindPathToward(D2PathTypeArg * pPathTypeArg) {
 
         bTurned = FALSE;
         int aDirTriplet[3];
-        vc8_thiscall(GetPathDirectionTripletPacked)(aDirTriplet, (uint32_t)d2_bits_of(ptPoint), (uint32_t)d2_bits_of(ptNext));
+        vc8_thiscall(GetPathDirectionTripletPacked)(aDirTriplet, ptCur, ptNext);
         uint32_t nDir;
-        if (!sFindNonBlockedDirectionFromTriplet((uint32_t)d2_bits_of(ptPoint), aDirTriplet, (int*)&nDir, pPathTypeArg) || ((nDir - 4) & 7) == nPrevDir) {
+        if (!sFindNonBlockedDirectionFromTriplet(ptCur, aDirTriplet, (int*)&nDir, pPathTypeArg) || ((nDir - 4) & 7) == nPrevDir) {
           break;
         }
 
+        const D2PathPointStrc ptPrev = ptCur; // steer-ok: EDI retains the pre-step position for the turn test and waypoint store.
         ptCur.nX += (short int)gPathDirectionOffsetsX[nDir].x;
         ptCur.nY += (short int)gPathDirectionOffsetsX[nDir].y;
         if (nDir != nPrevDir) {
-          if (ptPoint.nX != pPathTypeArg->tStartCoord.nX || ptPoint.nY != pPathTypeArg->tStartCoord.nY) {
-            *pPointOut = ptPoint;
+          if (ptPrev.nX != pPathTypeArg->tStartCoord.nX || ptPrev.nY != pPathTypeArg->tStartCoord.nY) {
+            *pPointOut = ptPrev;
             ++nPointCount;
             ++pPointOut;
           }
@@ -539,13 +538,12 @@ int32_t __fastcall FindPathToward(D2PathTypeArg * pPathTypeArg) {
           bTurned = TRUE;
         }
 
-        ptPoint = ptCur;
         nPrevDir = nDir;
         ++nSteps;
       } while (nSteps < nDistMax);
 
       if (!bTurned && nSteps) {
-        pDynamicPath->PathPoints[nPointCount++] = ptPoint;
+        pDynamicPath->PathPoints[nPointCount++] = ptCur;
       }
     }
 

@@ -273,15 +273,13 @@ static uint8_t __stdcall GetModuleDebugInfo(D2FogDebugModuleEntryStrc * ppModule
       return 0;
     }
 
-    uint32_t bIsValidImage;
     ppModuleBase->nImageSize = pNtHeader->OptionalHeader.SizeOfImage;
     ppModuleBase->dwImageTimeDateStamp = pNtHeader->FileHeader.TimeDateStamp;
     if (pModuleBase[0x1c] == -0x48b1 && pModuleBase[0x1d] == 0x2d98) {
       // codegen-chosen: the two 16-bit halves read apart and joined, as the original loads them
-      bIsValidImage = ((uint32_t)(uint16_t)pModuleBase[0x1b] << 16) + (uint16_t)pModuleBase[0x1a];
-      ppModuleBase->dwTimestamp = bIsValidImage;
-      if (bIsValidImage) {
-        ppModuleBase->dwTimestamp = bIsValidImage * -0x2358a45;
+      ppModuleBase->dwTimestamp = ((uint32_t)(uint16_t)pModuleBase[0x1b] << 16) + (uint16_t)pModuleBase[0x1a];
+      if (ppModuleBase->dwTimestamp) {
+        ppModuleBase->dwTimestamp *= -0x2358a45;
       }
     }
 
@@ -304,7 +302,6 @@ static uint8_t __stdcall GetModuleDebugInfo(D2FogDebugModuleEntryStrc * ppModule
 // Adds a loaded module to the crash dump module list by parsing PE headers
 bool DEBUG_ModuleImage::ExecuteEnumCallback(int * pModuleList, LPCWSTR szModulePath, int32_t nPathLength) {
     short * pModuleBase = (short *)this;
-    int nCopyCount;
     D2FogDebugModuleEntryStrc aModuleInfo;
     aModuleInfo.pImageBase = 0;
     aModuleInfo.nImageSize = 0;
@@ -312,23 +309,24 @@ bool DEBUG_ModuleImage::ExecuteEnumCallback(int * pModuleList, LPCWSTR szModuleP
     aModuleInfo.guidPdb.Data1 = 0;
     aModuleInfo.guidPdb.Data2 = 0;
     aModuleInfo.guidPdb.Data3 = 0;
-    memset(aModuleInfo.guidPdb.Data4, 0, sizeof(aModuleInfo.guidPdb.Data4));
+    *(uint32_t*)&aModuleInfo.guidPdb.Data4[0] = 0;
+    *(uint32_t*)&aModuleInfo.guidPdb.Data4[4] = 0;
     aModuleInfo.dwPdbAge = 0;
     aModuleInfo.dwImageTimeDateStamp = 0;
     aModuleInfo.dwTimestamp = 0;
     aModuleInfo.szModuleName[0] = '\0';
     aModuleInfo.szImagePath[0] = '\0';
-    uint32_t nMbLen = WideCharToMultiByte(0xfde9, 0, szModulePath, nPathLength, aModuleInfo.szModuleName, 0x100, (LPCSTR)0x0, (LPBOOL)0x0);
-    if ((int)nMbLen < 0) {
+    nPathLength = WideCharToMultiByte(0xfde9, 0, szModulePath, nPathLength, aModuleInfo.szModuleName, 0x100, (LPCSTR)0x0, (LPBOOL)0x0);
+    if (nPathLength < 0) {
       aModuleInfo.szModuleName[0] = '\0';
-    } else if (nMbLen > 0xff) {
+    } else if ((uint32_t)nPathLength > 0xff) {
       aModuleInfo.szModuleName[0xff] = '\0';
     } else {
-      aModuleInfo.szModuleName[nMbLen] = '\0';
+      aModuleInfo.szModuleName[nPathLength] = '\0';
     }
 
-    char* pDst = strrchr(aModuleInfo.szModuleName, 0x2f);
     char* pBasename = 0;
+    char* pDst = strrchr(aModuleInfo.szModuleName, 0x2f);
     if ((uintptr_t)pDst > 0) {
       pBasename = pDst;
     }
@@ -348,12 +346,10 @@ bool DEBUG_ModuleImage::ExecuteEnumCallback(int * pModuleList, LPCWSTR szModuleP
       pBasename = aModuleInfo.szModuleName;
     }
 
-    pDst = aModuleInfo.szModuleName;
-    for (nCopyCount = 0x40; nCopyCount; nCopyCount--) {
-      *(uint32_t*)pDst = *(uint32_t*)pBasename;
-      pBasename += sizeof(uint32_t);
-      pDst += sizeof(uint32_t);
-    }
+    // The whole 0x100-byte name moves down to the basename, as the original's rep movsd does. The
+    // basename lies at or after the start of the same buffer, so the forward copy reads each dword
+    // before it overwrites it.
+    memcpy(aModuleInfo.szModuleName, pBasename, sizeof(aModuleInfo.szModuleName));
 
     uint8_t bVar1 = GetModuleDebugInfo(&aModuleInfo, pModuleBase);
     if (!bVar1) {
@@ -366,8 +362,11 @@ bool DEBUG_ModuleImage::ExecuteEnumCallback(int * pModuleList, LPCWSTR szModuleP
     D2FogDebugModuleTableStrc* pTable = (D2FogDebugModuleTableStrc*)pModuleList;
     memcpy(&pTable->aEntries[pTable->nCount], &aModuleInfo, sizeof(aModuleInfo));
     pTable->nCount++;
-    nMbLen = pTable->nCount;
-    return nMbLen < 0x100;
+    if (pTable->nCount >= 0x100) {
+      return false;
+    }
+
+    return true;
 }
 
 }}} // namespace Fog::_3rdparty::crashy
