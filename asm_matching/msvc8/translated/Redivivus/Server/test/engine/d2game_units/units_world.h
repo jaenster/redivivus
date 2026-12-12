@@ -19,6 +19,7 @@
 #include "Source/D2Game/Monsters/Spawn.h"
 #include "Source/D2Game/Unit/SUnit.h"
 #include "Redivivus/Server/test/engine/engine_test.h"
+#include "Redivivus/Server/test/engine/d2game_players/player_fixture.h"
 
 #include <stdio.h>
 #include <string.h>
@@ -129,8 +130,109 @@ inline std::vector<D2UnitStrc *> UnitsOfType(int eType) {
 
 // Records the game's units when made and frees every unit added since when destroyed: the units a
 // case spawned and whatever they spawned (missiles, minions, corpses' items).
+// The collision grids of every room of the shared world's act, put back after the scope's units
+// are freed. A unit freed in an odd state (dying, a corpse, mid-skill) can leave its collision bits
+// behind, and a later case that spawns or paths near the spawn point finds cells blocked by
+// nothing. A room's grid comes back only while every unit that was placed at the snapshot in it or
+// beside it is still there, at the same spot with the same collision type.
+struct CollisionKeep {
+    struct Grid {
+        D2RoomStrc * pRoom;
+        D2RoomCollisionGridStrc * pGrid;
+        std::vector<eCollisionFlags> aMap;
+    };
+    struct Placed {
+        int nType;
+        uint32_t nGuid;
+        D2RoomStrc * pRoom;
+        POINT tAt;
+        int32_t eCollision;
+    };
+    std::vector<Grid> aGrids;
+    std::vector<Placed> aPlaced;
+    static D2DrlgActStrc * Act() {
+        World * w = GetWorld();
+        return w && w->pRoom ? w->pRoom->pDrlgAct : nullptr;
+    }
+    static std::vector<Placed> PlacedUnits() {
+        std::vector<Placed> a;
+        ::SGAMEDATA * pGame = GetWorld()->pGame;
+        for (int t = 0; t < 5; t++) {
+            for (int i = 0; i < 128; i++) {
+                for (D2UnitStrc * p = pGame->pUnitList[t][i]; p; p = p->pListNext) {
+                    if (D2RoomStrc * pRoom = D2Common::Units::UnitGetRoom(p)) {
+                        Placed u;
+                        u.nType = (int)p->eUnitType;
+                        u.nGuid = p->nUnitGUID;
+                        u.pRoom = pRoom;
+                        D2Common::Units::GetCoords(p, &u.tAt);
+                        u.eCollision = D2Common::Units::GetCollisionType(p);
+                        a.push_back(u);
+                    }
+                }
+            }
+        }
+        return a;
+    }
+    CollisionKeep() {
+        D2DrlgActStrc * pAct = Act();
+        if (!pAct) {
+            return;
+        }
+        aPlaced = PlacedUnits();
+        for (D2RoomStrc * p = pAct->pRoom; p; p = p->pDrlgRoomNext) {
+            if (D2RoomCollisionGridStrc * g = p->pCollisionGrid) {
+                const eCollisionFlags * a = g->pMapStart;
+                aGrids.push_back(Grid{p, g, std::vector<eCollisionFlags>(a, a + (size_t)g->sCoords.dwXSize * g->sCoords.dwYSize)});
+            }
+        }
+    }
+    void Restore() {
+        D2DrlgActStrc * pAct = Act();
+        if (!pAct || aGrids.empty()) {
+            return;
+        }
+        // A room keeps its grid when a unit that was placed at the snapshot moved, changed its
+        // collision or went in it or a room beside it: the snapshot no longer describes that room.
+        std::set<D2RoomStrc *> tDirty;
+        auto MarkDirty = [&](D2RoomStrc * pRoom) {
+            if (!pRoom) {
+                return;
+            }
+            tDirty.insert(pRoom);
+            for (uint32_t k = 0; k < pRoom->nRoomListCount; k++) {
+                tDirty.insert(pRoom->ppRoomList[k]);
+            }
+        };
+        for (const Placed & u : aPlaced) {
+            D2UnitStrc * p = D2Game::UNIT::SUnit::FindUnitFromTable(GetWorld()->pGame, (eD2UnitType)u.nType, u.nGuid);
+            D2RoomStrc * pRoom = p ? D2Common::Units::UnitGetRoom(p) : nullptr;
+            POINT tAt = u.tAt;
+            if (pRoom) {
+                D2Common::Units::GetCoords(p, &tAt);
+            }
+            if (!p || pRoom != u.pRoom || D2Common::Units::GetCollisionType(p) != u.eCollision || tAt.x != u.tAt.x || tAt.y != u.tAt.y) {
+                MarkDirty(u.pRoom);
+                MarkDirty(pRoom);
+            }
+        }
+        for (const Grid & t : aGrids) {
+            if (tDirty.count(t.pRoom)) {
+                continue;
+            }
+            for (D2RoomStrc * p = pAct->pRoom; p; p = p->pDrlgRoomNext) {
+                if (p == t.pRoom && p->pCollisionGrid == t.pGrid) {
+                    memcpy(t.pGrid->pMapStart, t.aMap.data(), t.aMap.size() * sizeof(eCollisionFlags));
+                    break;
+                }
+            }
+        }
+    }
+};
+
 struct UnitScope {
     std::set<std::pair<int, uint32_t>> tBefore;
+    CollisionKeep tCollision;
     UnitScope() : tBefore(AllUnits()) {}
     int Added() const {
         int n = 0;
@@ -157,13 +259,26 @@ struct UnitScope {
             }
             for (const auto & k : tNew) {
                 D2UnitStrc * p = D2Game::UNIT::SUnit::FindUnitFromTable(GetWorld()->pGame, (eD2UnitType)k.first, k.second);
+                // A ground item or a monster (alive or a corpse) leaves its collision in the room
+                // unless it goes the way the game removes it: collision out first, then the unit
+                // (FreeServerUnit does not clear it). A dying monster's grid holds its corpse
+                // while its collision type is still COLLIDE_MONSTER.
+                if (p && k.first == UNIT_ITEM && D2Common::Units::UnitGetRoom(p)) {
+                    D2Common::Units::RemoveCollisionVector(p);
+                }
+                if (p && k.first == UNIT_MONSTER) {
+                    D2GamePlayersTest::ClearUnitCollision(p);
+                }
                 if (p) {
                     FreeUnit(p);
                 }
             }
         }
     }
-    ~UnitScope() { FreeAdded(); }
+    ~UnitScope() {
+        FreeAdded();
+        tCollision.Restore();
+    }
 };
 
 // One server frame of timers: what ServerGameLoop runs for the units, without its room and level

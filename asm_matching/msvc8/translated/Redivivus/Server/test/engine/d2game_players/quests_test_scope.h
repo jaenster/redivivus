@@ -21,6 +21,7 @@
 
 #include <string.h>
 
+#include <algorithm>
 #include <vector>
 
 namespace D2GamePlayersQuestTest {
@@ -140,11 +141,23 @@ public:
     ScopedNpc(D2GamePlayersTest::TestPlayer & tPlayer, uint32_t nClass) : mpGame(tPlayer.pGame) {
         D2RoomStrc * pRoom = D2Common::Units::UnitGetRoom(tPlayer.pUnit);
         if (pRoom) {
+            const std::vector<uint32_t> aBefore = Monsters();
             mpUnit = Q::SpawnMonsterNearCoords(mpGame, D2Common::Units::GetXPosFromDynamicPathUnit(tPlayer.pUnit) + 3,
                                                D2Common::Units::GetYPosFromDynamicPathUnit(tPlayer.pUnit) + 3, pRoom, 0, nClass);
+            // Some npcs spawn with company (minions, escorts): those go when the npc goes.
+            for (uint32_t nGuid : Monsters()) {
+                if ((!mpUnit || nGuid != UnitGetId(mpUnit)) && std::find(aBefore.begin(), aBefore.end(), nGuid) == aBefore.end()) {
+                    maCompany.push_back(nGuid);
+                }
+            }
         }
     }
     ~ScopedNpc() {
+        for (uint32_t nGuid : maCompany) {
+            if (D2UnitStrc * p = D2Game::UNIT::SUnit::FindUnitFromTable(mpGame, UNIT_MONSTER, nGuid)) {
+                D2Game::UNIT::SUnit::FreeServerUnit(mpGame, p);
+            }
+        }
         if (mpUnit) {
             D2RoomStrc * pRoom = D2Common::Units::UnitGetRoom(mpUnit);
             if (pRoom) {
@@ -158,8 +171,19 @@ public:
     D2UnitStrc * Get() const { return mpUnit; }
 
 private:
+    std::vector<uint32_t> Monsters() const {
+        std::vector<uint32_t> a;
+        for (int i = 0; i < 128; i++) {
+            for (D2UnitStrc * p = mpGame->pUnitList[UNIT_MONSTER][i]; p; p = p->pListNext) {
+                a.push_back(p->nUnitGUID);
+            }
+        }
+        return a;
+    }
+
     ::SGAMEDATA * mpGame;
     D2UnitStrc * mpUnit = nullptr;
+    std::vector<uint32_t> maCompany;
 };
 
 // The string ids AddGossipMessageOnMonster adds for npc nNpc from row nRow of the quest's table.
