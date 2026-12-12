@@ -308,6 +308,13 @@ TEST_CASE("monai: each assassin trap set beside a hostile monster damages it") {
         Learn(tArena.Player(), t.nSkill, 10);
         REQUIRE(t.pfnDo(GetWorld()->pGame, tArena.Player(), (eD2Skills)t.nSkill, 10));
         REQUIRE(!PetsOf(tArena.Player()).empty());
+        // A unit spawned without a parent seed seeds from gnSeedCounter, which starts at GetTickCount
+        // (SUnit.cpp InitUnitSeed), so the trap's rolls would differ per run: seed the units fixed.
+        D2Common::Seed::InitSeedParam666(&tArena.Player()->sSeed, (int32_t)(0x8400 + t.nSkill));
+        D2Common::Seed::InitSeedParam666(&pFoe->sSeed, (int32_t)(0x8500 + t.nSkill));
+        for (D2UnitStrc * p : PetsOf(tArena.Player())) {
+            D2Common::Seed::InitSeedParam666(&p->sSeed, (int32_t)(0x8600 + t.nSkill));
+        }
         int nLost = 0;
         for (int i = 0; i < 250; i++) {
             tArena.Run(1);
