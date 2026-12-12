@@ -217,9 +217,9 @@ static D2UnitStrc * __stdcall sRestoreInactiveItem(::SGAMEDATA * pGame, D2RoomSt
     nBytesRemaining -= nItemDataSize;
     int nDespawnFrame = pInactiveData->nDespawnTimer;
     if (nDespawnFrame && nDespawnFrame < pGame->dwGameFrame + 15000) {
-      pUnit->pUnitData.pUnitDataObject->nLinkedPortalY = pGame->dwGameFrame + 15000;
+      pUnit->pUnitData.pUnitDataItem->nActionStamp = pGame->dwGameFrame + 15000;
     } else {
-      pUnit->pUnitData.pUnitDataObject->nLinkedPortalY = nDespawnFrame;
+      pUnit->pUnitData.pUnitDataItem->nActionStamp = nDespawnFrame;
     }
     if (!sItemDetails.usedSockets) {
       return pUnit;

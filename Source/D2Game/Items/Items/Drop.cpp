@@ -2035,7 +2035,7 @@ void __fastcall DropItem(::SGAMEDATA * pGame, D2UnitStrc * pSourceUnit, D2UnitSt
     }
 
     int32_t nDespawnFrame = CalcDespawnTimer(pGame, pUnit);
-    pUnit->pUnitData.pUnitDataObject->nLinkedPortalY = nDespawnFrame;
+    pUnit->pUnitData.pUnitDataItem->nActionStamp = nDespawnFrame;
     if (!pSourceUnit) {
       return;
     }
@@ -2061,7 +2061,7 @@ inline void __fastcall FreeGroundItem(::SGAMEDATA * pGame, D2UnitStrc * pItem) {
     UNIT::SUnit::FreeServerUnit(pGame, pItem);
 }
 
-// Scans all rooms in an act and despawns expired ground items. For each UNIT_ITEM whose despawn frame (stored in nLinkedPortalY) has passed, removes it from collision, detaches it from any owner inventory via unit iteration, and frees the server unit.
+// Scans all rooms in an act and despawns expired ground items. For each UNIT_ITEM whose despawn frame (nActionStamp) has passed, removes it from collision, detaches it from any owner inventory via unit iteration, and frees the server unit.
 void __fastcall FreeUnusedItems(::SGAMEDATA * pGame, int32_t nAct) {
     D2RoomStrc* pRoomIter;
     int nExpireFrame;
