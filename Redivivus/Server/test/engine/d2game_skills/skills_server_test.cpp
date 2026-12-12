@@ -188,3 +188,42 @@ TEST_CASE("skills: a skill cast from an item's charges spends one charge instead
     d2game_items::FreeItem(pWand);
     tPlayer.Reset();
 }
+
+TEST_CASE("skills: under Blood Mana a player pays mana costs with life") {
+    SKILLS_TEST_REQUIRE_WORLD();
+    FieldPlayer tPlayer(1, "SkillBloodMana");
+    REQUIRE(tPlayer.Ok());
+    d2game_units::UnitScope tScope;
+    D2UnitStrc * pUnit = tPlayer.Unit();
+    const std::vector<bool> aBefore = States(pUnit);
+    D2UnitStrc * pCaster = SpawnNear(pUnit, kSkeleton, 3, 0);
+    REQUIRE(pCaster != nullptr);
+    // skills.txt Blood Mana (310): a monster curse, auratargetstate blood_mana, Param5 = 40 (the
+    // life under which the curse lifts).
+    constexpr int kBloodMana = 310;
+    SetStat(pUnit, UNITSTAT_maxhp, 1000 << 8);
+    SetStat(pUnit, UNITSTAT_hitpoints, 100 << 8);
+    SetStat(pUnit, UNITSTAT_mana, 50 << 8);
+    Aim(pCaster, pUnit);
+    Cast(pCaster, kBloodMana, 5);
+    REQUIRE(HasState(pUnit, STATE_blood_mana));
+    // ProcessBloodMana: the cost comes off life, mana stays.
+    CHECK(SkSrv::DeductManaCost(pUnit, 30 << 8));
+    CHECK(Stat(pUnit, UNITSTAT_hitpoints) == 70 << 8);
+    CHECK(Stat(pUnit, UNITSTAT_mana) == 50 << 8);
+    CHECK(HasState(pUnit, STATE_blood_mana));
+    // Below Param5's 40 life the curse lifts.
+    CHECK(SkSrv::DeductManaCost(pUnit, 35 << 8));
+    CHECK(Stat(pUnit, UNITSTAT_hitpoints) == 35 << 8);
+    CHECK_FALSE(HasState(pUnit, STATE_blood_mana));
+    // Again under the curse, a cost above the life left leaves one point of life and is refused.
+    Aim(pCaster, pUnit);
+    Cast(pCaster, kBloodMana, 5);
+    REQUIRE(HasState(pUnit, STATE_blood_mana));
+    CHECK_FALSE(SkSrv::DeductManaCost(pUnit, 100 << 8));
+    CHECK(Stat(pUnit, UNITSTAT_hitpoints) == 0x100);
+    CHECK_FALSE(HasState(pUnit, STATE_blood_mana));
+    Uncast(pUnit, aBefore);
+    SetStat(pUnit, UNITSTAT_maxhp, 50000 << 8);
+    tPlayer.Reset();
+}
