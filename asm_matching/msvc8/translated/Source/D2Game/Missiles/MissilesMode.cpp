@@ -1843,7 +1843,7 @@ static void __stdcall sSpawnRadialPattern18(::SGAMEDATA * pGame, eMissilesId eMi
       nStride = 1;
     }
 
-    for (int i = 0; i < 18; i += nStride) {
+    for (int i = 0; i < (int)_countof(gnSubMissileCount_RadialPattern18); i += nStride) {
       sSkillArg.nX = nCenterX + gnSubMissileCount_RadialPattern18[i];
       sSkillArg.nY = nCenterY + gaMissileOffsets_RadialPattern18[i];
       Missiles::CreatingMissile(pGame, &sSkillArg);

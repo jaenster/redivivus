@@ -3797,7 +3797,7 @@ int __fastcall DrawUnitNameAndTitle(D2CharSelCompStrc * pCompUnit) {
     int bDrawn = 0;
     if (Fog::BitBuffer::gadwBitMasks[1] & dwUnitFlags) {
       nTextY = pCompUnit->nScreenY;
-      for (int i = 0; i < 0x100; i++) {
+      for (int i = 0; i < (int)_countof(wszTitleText); i++) {
         wszTitleText[i] = L'\0';
       }
 
@@ -3826,26 +3826,26 @@ int __fastcall DrawUnitNameAndTitle(D2CharSelCompStrc * pCompUnit) {
         }
       } else {
         szTitlePrefix = GetTitlePrefix(dwGameType, (dwUnitFlags >> 5 & 1) * 3 + (dwUnitFlags >> 7 & 1) * 2 + (dwUnitFlags >> 6 & 1), dwUnitFlags >> 0xc & 1);
-        for (bDrawn = 0; bDrawn < 0x100; bDrawn++) {
+        for (bDrawn = 0; bDrawn < (int)_countof(wszTitlePrefix); bDrawn++) {
           wszTitlePrefix[bDrawn] = L'\0';
         }
 
-        D2Lang::Unicode::UNISYS::win2Unicode(wszTitlePrefix, szTitlePrefix, 0xff);
+        D2Lang::Unicode::UNISYS::win2Unicode(wszTitlePrefix, szTitlePrefix, _countof(wszTitlePrefix) - 1);
         memset(wszTitleText, 0, sizeof(wszTitleText));
         D2Lang::Unicode::UNISYS::strcpy(wszTitleText, wszTitlePrefix);
         D2Lang::Unicode::UNISYS::toUnicode(wszTitleText, pCompUnit->wszDisplayString2);
       }
 
-      for (bDrawn = 0; bDrawn < 0x100; bDrawn++) {
+      for (bDrawn = 0; bDrawn < (int)_countof(wszTempAppend); bDrawn++) {
         wszTempAppend[bDrawn] = L'\0';
       }
 
       nLine = D2Lang::Unicode::UNISYS::strlen(pCompUnit->wszDisplayString3);
       if (nLine) {
-        D2Lang::toUnicode(wszTempAppend, " {", 0x100);
+        D2Lang::toUnicode(wszTempAppend, " {", _countof(wszTempAppend));
         D2Lang::Unicode::UNISYS::toUnicode(wszTitleText, wszTempAppend);
         D2Lang::Unicode::UNISYS::toUnicode(wszTitleText, pCompUnit->wszDisplayString3);
-        D2Lang::toUnicode(wszTempAppend, (char*)&gnItemQuality_Set, 0x100);
+        D2Lang::toUnicode(wszTempAppend, (char*)&gnItemQuality_Set, _countof(wszTempAppend));
         D2Lang::Unicode::UNISYS::toUnicode(wszTitleText, wszTempAppend);
       }
 
@@ -3896,13 +3896,13 @@ BOOL __fastcall DrawOOGChannelPlayers(D2CharSelCompStrc * pA3Q6Data) {
     D2WinFont::SetAndReturnLastFont(1);
 
     if (pA3Q6Data->dwProductCode == 0x44325850) {
-      D2Lang::toUnicode(wszLineText, "Expansion", 0x100);
+      D2Lang::toUnicode(wszLineText, "Expansion", _countof(wszLineText));
       AddTextLineToLayout(wszLineText, aLineLayouts, &nLineCount, &nMaxLineWidth, &nTotalHeight);
     }
 
     const uint32_t nPlayerClassId = pA3Q6Data->nPlayerClassId;
     if (nPlayerClassId == 0x13) {
-      D2Lang::toUnicode(wszLineText, "Moderator", 0x100);
+      D2Lang::toUnicode(wszLineText, "Moderator", _countof(wszLineText));
       AddTextLineToLayout(wszLineText, aLineLayouts, &nLineCount, &nMaxLineWidth, &nTotalHeight);
     add_d2_character_lines:
       {
@@ -3915,30 +3915,30 @@ BOOL __fastcall DrawOOGChannelPlayers(D2CharSelCompStrc * pA3Q6Data) {
             AddTextLineToLayout(D2Lang::StrTable::strtable::GetLocaleString(0x1398), aLineLayouts, &nLineCount, &nMaxLineWidth, &nTotalHeight);
           }
 
-          D2Lang::toUnicode(wszLineText, "Realm: ", 0x100);
+          D2Lang::toUnicode(wszLineText, "Realm: ", _countof(wszLineText));
           D2Lang::Unicode::UNISYS::toUnicode(wszLineText, pA3Q6Data->wszDisplayString4);
           AddTextLineToLayout(wszLineText, aLineLayouts, &nLineCount, &nMaxLineWidth, &nTotalHeight);
         }
       }
     } else if (nPlayerClassId == 0x14) {
-      D2Lang::toUnicode(wszLineText, "Sysop", 0x100);
+      D2Lang::toUnicode(wszLineText, "Sysop", _countof(wszLineText));
       AddTextLineToLayout(wszLineText, aLineLayouts, &nLineCount, &nMaxLineWidth, &nTotalHeight);
       nTitleColor = 3;
     } else if (nPlayerClassId == 0x12) {
-      D2Lang::toUnicode(wszLineText, "Blizzard Rep", 0x100);
+      D2Lang::toUnicode(wszLineText, "Blizzard Rep", _countof(wszLineText));
       AddTextLineToLayout(wszLineText, aLineLayouts, &nLineCount, &nMaxLineWidth, &nTotalHeight);
       nTitleColor = 3;
     } else if (nPlayerClassId == 0x17) {
-      D2Lang::toUnicode(wszLineText, "Speaker", 0x100);
+      D2Lang::toUnicode(wszLineText, "Speaker", _countof(wszLineText));
       AddTextLineToLayout(wszLineText, aLineLayouts, &nLineCount, &nMaxLineWidth, &nTotalHeight);
     } else if (nPlayerClassId == 0x15) {
-      D2Lang::toUnicode(wszLineText, "Referee", 0x100);
+      D2Lang::toUnicode(wszLineText, "Referee", _countof(wszLineText));
       AddTextLineToLayout(wszLineText, aLineLayouts, &nLineCount, &nMaxLineWidth, &nTotalHeight);
     } else if (nPlayerClassId == 0x16) {
-      D2Lang::toUnicode(wszLineText, "Chat", 0x100);
+      D2Lang::toUnicode(wszLineText, "Chat", _countof(wszLineText));
       AddTextLineToLayout(wszLineText, aLineLayouts, &nLineCount, &nMaxLineWidth, &nTotalHeight);
     } else if (nPlayerClassId == 0x18) {
-      D2Lang::toUnicode(wszLineText, "Open Character", 0x100);
+      D2Lang::toUnicode(wszLineText, "Open Character", _countof(wszLineText));
       AddTextLineToLayout(wszLineText, aLineLayouts, &nLineCount, &nMaxLineWidth, &nTotalHeight);
     } else {
       const uint32_t dwProductCode = pA3Q6Data->dwProductCode;
@@ -3979,11 +3979,11 @@ BOOL __fastcall DrawOOGChannelPlayers(D2CharSelCompStrc * pA3Q6Data) {
           break;
       }
 
-      D2Lang::toUnicode(wszLineText, (char*)szGameTypeName, 0x100);
+      D2Lang::toUnicode(wszLineText, (char*)szGameTypeName, _countof(wszLineText));
       AddTextLineToLayout(wszLineText, aLineLayouts, &nLineCount, &nMaxLineWidth, &nTotalHeight);
     }
 
-    D2Lang::toUnicode(wszLineText, "Account Name: ", 0x100);
+    D2Lang::toUnicode(wszLineText, "Account Name: ", _countof(wszLineText));
     D2Lang::Unicode::UNISYS::toUnicode(wszLineText, pA3Q6Data->wszDisplayString1);
     AddTextLineToLayout(wszLineText, aLineLayouts, &nLineCount, &nMaxLineWidth, &nTotalHeight);
 

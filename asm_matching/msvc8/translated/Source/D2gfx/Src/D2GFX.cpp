@@ -1514,7 +1514,7 @@ BOOL __stdcall DrawShadowTile(D2TileLibraryEntryStrc * pTile, int32_t nPosX, int
 
 void __fastcall DrawTileSimple(uint8_t * pbSrcBase, uint8_t * pbDstBase, uint8_t * pbPaletteRow) {
     uint8_t* pbDstRow = pbDstBase;
-    for (int iRow = 0; iRow < 15; iRow++) {
+    for (int iRow = 0; iRow < (int)_countof(gaGroundTileRowOffsets); iRow++) {
       uint8_t* pbDstPixel = &pbDstRow[gaGroundTileRowOffsets[iRow]];
       uint8_t* pbSrcPixel = &pbSrcBase[gaGroundTileSrcPointers[iRow]];
       switch (gaGroundTileRowWidths[iRow]) {
@@ -2036,11 +2036,11 @@ void __fastcall DrawGroundTileWithPerspective(int32_t nClipOriginX, int32_t nScr
 }
 
 void __stdcall InitLineBuffer() {
-    for (int i = 0; i < 32; i++) {
-      for (int j = 0; j < 32; j++) {
+    for (int i = 0; i < (int)_countof(gpLineBufferTileArray); i++) {
+      for (int j = 0; j < (int)_countof(gpLineBufferTileArray[0]); j++) {
         int nValue = i << 0x18;
         int nStep = ((j - i) << 0x18) >> 5;
-        for (int k = 0; k < 32; k++) {
+        for (int k = 0; k < (int)_countof(gpLineBufferTileArray[0][0]); k++) {
           nValue = nValue <= 0 ? 0 : nValue;
           if (nValue >= 0x1f000000) {
             nValue = 0x1f000000;

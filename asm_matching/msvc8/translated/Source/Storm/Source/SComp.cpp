@@ -3707,7 +3707,7 @@ void __fastcall CompressInitEncoderContext(D2CompressEncoderStrc * pEncoder, int
       }
     }
 
-    for (; nSymbol < 0x102; ++nSymbol) {
+    for (; nSymbol < (int)_countof(pEncoder->apSymbolNodes); ++nSymbol) {
       D2CompressHuffNodeStrc* pNode = (D2CompressHuffNodeStrc*)STORMLIST_GetHead(&pEncoder->sFreeList);
       if (!pNode) {
         pNode = &pEncoder->aNodePool[pEncoder->nNodeCount++];

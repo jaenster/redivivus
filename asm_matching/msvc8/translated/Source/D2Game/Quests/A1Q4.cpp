@@ -1265,7 +1265,7 @@ BOOL __fastcall OperateFuncActivateCairnStone(D2ObjectOperateFnArg * pOperation)
     POINT ptStonePos;
     ptStonePos.x = 0;
     ptStonePos.y = 0;
-    for (int i = 0; i < 5; i++) {
+    for (int i = 0; i < (int)_countof(pSubData->aStones); i++) {
       if (pSubData->aStones[i] == 0x15) {
         D2UnitStrc* pStone = UNIT::SUnit::FindUnitFromTable(pOperation->sArg.pGame, UNIT_OBJECT, pSubData->nStoneGUIDs[i]);
         if (pStone && UnitGetClass(pStone) == 0x15) {

@@ -387,7 +387,7 @@ static int __stdcall WriteTGA(HANDLE hFile, uint8_t * pPixels, PALETTEENTRY * pP
     WriteFile(hFile, &sHeader, sizeof(sHeader), &dwBytesWritten, nullptr);
     if (nBpp == 8) {
       // TGA color maps are stored blue, green, red.
-      for (int nColor = 0; nColor < 256; ++nColor) {
+      for (int nColor = 0; nColor < (int)_countof(aColorMap); ++nColor) {
         aColorMap[nColor][0] = pPalette[nColor].peBlue;
         aColorMap[nColor][1] = pPalette[nColor].peGreen;
         aColorMap[nColor][2] = pPalette[nColor].peRed;
@@ -548,7 +548,7 @@ static BOOL __stdcall EncodePcx256File(HANDLE hFile, PALETTEENTRY * pPalette, ui
     {
       D2PcxPaletteBlockStrc sPalette;
       sPalette.byMarker = 12;
-      for (int i = 0; i < 256; ++i) {
+      for (int i = 0; i < (int)_countof(sPalette.aColors); ++i) {
         sPalette.aColors[i].byRed = pPalette[i].peRed;
         sPalette.aColors[i].byGreen = pPalette[i].peGreen;
         sPalette.aColors[i].byBlue = pPalette[i].peBlue;
@@ -953,7 +953,7 @@ static int __stdcall EncodeGif256File(HANDLE hFile, PALETTEENTRY * pPalette, uin
     }
     {
       D2SBmpRgbTripleStrc aColors[256];
-      for (int nColor = 0; nColor < 256; ++nColor) {
+      for (int nColor = 0; nColor < (int)_countof(aColors); ++nColor) {
         aColors[nColor].byRed = pPalette[nColor].peRed;
         aColors[nColor].byGreen = pPalette[nColor].peGreen;
         aColors[nColor].byBlue = pPalette[nColor].peBlue;
@@ -1030,7 +1030,7 @@ static int __fastcall DecodePcxFile(D2MPQFileStrc * hFile, uint8_t * palette, ui
     if (bReadPalette) {
       D2SBmpRgbTripleStrc aColors[256];
       SFile::SFileReadFile(hFile, aColors, sizeof(aColors), nullptr, nullptr);
-      for (int i = 0; i < 256; i++) {
+      for (int i = 0; i < (int)_countof(aColors); i++) {
         palette[i * 4 + 0] = aColors[i].byRed;
         palette[i * 4 + 1] = aColors[i].byGreen;
         palette[i * 4 + 2] = aColors[i].byBlue;

@@ -2527,9 +2527,9 @@ void __fastcall SCmdChatStart(D2SCmdChatStartStrc * pBytes) {
     sMessage.messageColor = pBytes->nMessageColor;
     sMessage.nameColor = pBytes->nColor;
     char* szText = pBytes->szName;
-    Storm::Source::SSTR::SStrCopy(sMessage.name, szText, 0x10);
+    Storm::Source::SSTR::SStrCopy(sMessage.name, szText, sizeof(sMessage.name));
     szText += Storm::Source::SSTR::SStrLen(szText) + 1;
-    Storm::Source::SSTR::SStrCopy(sMessage.message, szText, 0x100);
+    Storm::Source::SSTR::SStrCopy(sMessage.message, szText, sizeof(sMessage.message));
     UI::Text::ProcessChatMessage(&sMessage);
 }
 
@@ -3431,7 +3431,7 @@ void __fastcall sSCmd_NewMonsterEx(char * pPacketData) {
       }
 
       pComponents = aComponents;
-      for (int i = 0; i < 16; i++) {
+      for (int i = 0; i < (int)_countof(aComponents); i++) {
         aComponents[i] = (uint8_t)Fog::BitBuffer::ReadUnsigned(&bitBuffer, SCMD_ComponentBitsInline(pMonStats2Txt->aComponents[i]));
       }
     }

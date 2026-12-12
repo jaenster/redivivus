@@ -186,7 +186,7 @@ int32_t __fastcall SaveHeader(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint8_t *
 
     int nItemGUID;
     int nSkillId;
-    for (int i = 0; i < 0x10; i++) {
+    for (int i = 0; i < (int)_countof(sSaveHeader.pHotKeys); i++) {
       uint32_t nHand;
       GAME::Clients::GetHotKey(pClient, i, &nSkillId, &nHand, &nItemGUID);
       if (nSkillId >= 0x8000) {
@@ -263,7 +263,7 @@ int32_t __fastcall SaveQuests(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint8_t *
     } while (i);
 
     D2SaveFileQuestsStrc* pSrc = &pSaveQuests;
-    /* Safety check */ memcpy(pDst, pSrc, 0x12a);
+    /* Safety check */ memcpy(pDst, pSrc, sizeof(*pSrc));
     *pStartAddress = pEnd;
     return 0;
 }
@@ -792,7 +792,7 @@ int32_t __fastcall ParseHeaderAndCreateUnit(::SGAMEDATA * pGame, D2ClientStrc * 
     uint32_t nSkillId;
     uint32_t nHand;
     uint32_t nItemGUID;
-    for (int i = 0; i < 16; ++i) {
+    for (int i = 0; i < (int)_countof(pSaveFile->pHotKeys); ++i) {
       PlayerSave2::SetHotkey(&pSaveFile->pHotKeys[i], &nSkillId, &nHand, &nItemGUID);
       GAME::Clients::SetGotkeyInfo(pClient, i, nSkillId, nHand, nItemGUID);
     }
@@ -822,7 +822,7 @@ int32_t __fastcall ParseHeaderAndCreateUnit(::SGAMEDATA * pGame, D2ClientStrc * 
 // 1.14d mac: 0020c4ec
 int __fastcall PlrSaveReadQuestsFromBuffer(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int * * ppQuestBuffer, int * pnBytesRead, uint32_t dwParam) {
     int* pBufStart = *ppQuestBuffer;
-    if (!((int*)((char*)pBufStart + 0x12aU) <= pnBytesRead)) {
+    if (!((int*)((char*)pBufStart + sizeof(D2SaveFileQuestsStrc)) <= pnBytesRead)) {
       return 0xf;
     }
     if (*pBufStart != 0x216f6f57) {
@@ -837,7 +837,7 @@ int __fastcall PlrSaveReadQuestsFromBuffer(::SGAMEDATA * pGame, D2UnitStrc * pUn
       D2Common::QuestRecord::ReadQuestRecordFromBuffer(pPlayerData->pQuestRecord[nActCount], (char*)pBufStart + 10 + nActCount * 0x60, 0x60, 1);
     }
 
-    *ppQuestBuffer = (int*)((char*)pBufStart + 0x12aU);
+    *ppQuestBuffer = (int*)((char*)pBufStart + sizeof(D2SaveFileQuestsStrc));
     return 0;
 }
 
@@ -862,7 +862,7 @@ int __fastcall ReadWaypoints(::SGAMEDATA * pGameStrc, D2UnitStrc * pUnit, short 
       D2Common::Waypoints::CopyWaypointBits(*ppWaypoint, pWpData);
       nActIdx++;
       ppWaypoint++;
-      pWpData += 0x18;
+      pWpData += sizeof(D2SaveWaypointListEntryStrc);
       if (nActIdx >= 3) {
         *ppReadPos = pBufStart + 0x28;
         return 0;

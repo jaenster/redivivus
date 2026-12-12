@@ -1222,7 +1222,7 @@ BOOL __fastcall SrvDoFuncHydra(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skill
     sSummonParams.nType = nPetType;
     sSummonParams.nSkillCalc = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->petmax, eSkill, nSkillLvl);
     BOOL bResult = 0;
-    for (int i = 0; i < 3; i += 1) {
+    for (int i = 0; i < (int)_countof(gnSkillMissileCount_Hydra); i += 1) {
       sSummonParams.classId = nClassId + i;
       sSummonParams.nX = nSpawnX + gnSkillMissileCount_Hydra[i];
       sSummonParams.nY2 = nSpawnY + gnAuraDamageScale_ManaAbsorb[i];

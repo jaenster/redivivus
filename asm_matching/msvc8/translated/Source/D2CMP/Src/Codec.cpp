@@ -313,7 +313,7 @@ static inline void __stdcall sBuildInversePalette(CodecInversePaletteArg tInvers
     D2CodecPaletteMapStrc* pInversePalette = tInverse.p;
     int i;
     int nMappedCount;
-    for (i = 0, nMappedCount = 0; i < 0x100; ++i) {
+    for (i = 0, nMappedCount = 0; i < (int)_countof(pPaletteData->aMap); ++i) {
       if (pUsedFlags[i]) {
         pPaletteData->aMap[i] = (uint8_t)nMappedCount;
         pInversePalette->aMap[nMappedCount] = (uint8_t)i;
@@ -326,7 +326,7 @@ static inline void __stdcall sBuildInversePalette(CodecInversePaletteArg tInvers
 
 static void __fastcall BuildInversePaletteFromBitmask(D2CodecPaletteMapStrc * pPaletteData, uint32_t * pUsedColourBits, D2CodecPaletteMapStrc * pInversePalette) {
     uint8_t aUsedFlags[256];
-    for (int i = 0; i < 0x100; ++i) {
+    for (int i = 0; i < (int)_countof(aUsedFlags); ++i) {
       aUsedFlags[i] = (pUsedColourBits[i >> 5] & Fog::BitBuffer::gadwBitMasks[i & 0x1f]) != 0;
     }
     CodecInversePaletteArg tInverse = { pInversePalette };
@@ -811,7 +811,7 @@ void * __fastcall DecompressAllFrames(uint32_t * pdwCompressedData, D2PoolManage
 
       {
         uint32_t aUsedColourBits[8];
-        for (int j = 0; j < 8; ++j) {
+        for (int j = 0; j < (int)_countof(aUsedColourBits); ++j) {
           aUsedColourBits[j] = CODEC_ReadBitsInline(&sBitState, 32);
         }
         D2CodecPaletteMapStrc sPaletteData;

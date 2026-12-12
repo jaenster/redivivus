@@ -428,7 +428,7 @@ void __stdcall DrawOverlayArcaneStars() {
     if (!gbArcaneStarsInitialized) {
       D2Common::Seed::InitDefault(gpArcaneStarsSeed);
       D2Common::Seed::InitSeedParam666(gpArcaneStarsSeed, D2Common::Seed::GenerateRandomSeed(SHAKE_StartTickcount));
-      for (int nShade = 0; nShade < 8; ++nShade) {
+      for (int nShade = 0; nShade < (int)_countof(gaArcaneStarColorTable); ++nShade) {
         int nBase = nShade * 0x80 / 7 + 0x80;
         D2SeedStrc* pSeed = gpArcaneStarsSeed;
         int nRed = (D2_SeedRoll(pSeed) & 0x3f) + nBase - 0x20;
@@ -453,13 +453,13 @@ void __stdcall DrawOverlayArcaneStars() {
       gbArcaneStarsInitialized = 1;
     }
 
-    for (int i = 0; i < 0x100; ++i) {
+    for (int i = 0; i < (int)_countof(gaArcaneStarXPos); ++i) {
       D2gfx::D2GFX::DrawLine(gaArcaneStarXPos[i], gaArcaneStarYPos[i], gaArcaneStarXPos[i], gaArcaneStarYPos[i], gaArcaneStarColors[i], 0xff);
     }
 
     DWORD dwTickNow = GetTickCount();
     if (dwTickNow - gdwArcaneStarsLastUpdateTick > 0x28) {
-      for (int i = 0; i < 0x100; ++i) {
+      for (int i = 0; i < (int)_countof(gaArcaneStarXPos); ++i) {
         gaArcaneStarXPos[i] += gaArcaneStarXVelocity[i];
         if (gaArcaneStarXPos[i] < 0) {
           GenerateRandomViewParams(i, 1);

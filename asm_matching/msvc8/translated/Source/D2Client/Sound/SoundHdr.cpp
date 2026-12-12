@@ -884,7 +884,7 @@ void __fastcall UpdateRegistryVersion(int32_t nSoundHeaderIndex) {
     int nVersionRevision;
     int dwRequiredVersion = gdwSoundHeaderCacheIndex[nSoundHeaderIndex].nCutsceneId;
     uint32_t dwVersionBuild = 0x22;
-    int32_t bReadOk = Storm::Source::SReg::SRegLoadString("Diablo II", "Aux Battle.net", 0, szVersionString, 100);
+    int32_t bReadOk = Storm::Source::SReg::SRegLoadString("Diablo II", "Aux Battle.net", 0, szVersionString, sizeof(szVersionString));
     if (bReadOk) {
       int nVersionMajor;
       sscanf(szVersionString, "%d.%d.%d.%d", &nVersionMajor, &nVersionMinor, &nVersionRevision, (int*)&dwVersionBuild);

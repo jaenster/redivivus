@@ -85,12 +85,12 @@ void __stdcall LoadClassIcons() {
     char aExpansionIconPaths[7][32] = {"Hireables\\AssassinIcon", "Hireables\\DruidIcon"};
     memset(ClassIcons, 0, sizeof(ClassIcons));
     int nIndex = 0;
-    for (int i = 0; i < 5; i++, nIndex++) {
+    for (int i = 0; i < (int)_countof(aBaseIconPaths); i++, nIndex++) {
       ClassIcons[nIndex] = ui::ArchiveLoadOverlayImageUsedInGame(aBaseIconPaths[i]);
     }
 
     if (Fog::D2CheckExpansionGame()) {
-      for (int i = 0; i < 7; i++, nIndex++) {
+      for (int i = 0; i < (int)_countof(aExpansionIconPaths); i++, nIndex++) {
         if (strlen(aExpansionIconPaths[i]) == 0) {
           break;
         }
@@ -198,11 +198,11 @@ static void __stdcall sGetAndDrawHirelingName(int32_t nX, int32_t nY, int32_t nP
 
 static void __fastcall DrawHirelingNameFromString(char * szText, int32_t nX, int32_t nY) {
     uint16_t szString[32];
-    for (int iFill = 0; iFill < 32; iFill++) {
+    for (int iFill = 0; iFill < (int)_countof(szString); iFill++) {
       szString[iFill] = L'\0';
     }
 
-    D2Lang::toUnicode(szString, szText, 0x20);
+    D2Lang::toUnicode(szString, szText, _countof(szString));
     sDrawHirelingName(nX, nY, 0, szString);
 }
 
@@ -210,18 +210,18 @@ void __stdcall DrawSummonCount(int32_t nSummonCount, int32_t nDrawPositionX) {
     char szSummonCountStr[32];
     uint16_t wszConverted[32];
     uint16_t wszSummonCountText[32];
-    for (int iFill = 0; iFill < 32; iFill++) {
+    for (int iFill = 0; iFill < (int)_countof(wszConverted); iFill++) {
       wszConverted[iFill] = L'\0';
     }
 
-    for (int iFill2 = 0; iFill2 < 32; iFill2++) {
+    for (int iFill2 = 0; iFill2 < (int)_countof(wszSummonCountText); iFill2++) {
       wszSummonCountText[iFill2] = L'\0';
     }
 
     sprintf(szSummonCountStr, "%d", nSummonCount);
-    memset(wszSummonCountText, 0, 0x40);
-    D2Lang::toUnicode(wszConverted, szSummonCountStr, 0x20);
-    D2Lang::Unicode::UNISYS::strncpy(wszSummonCountText, wszConverted, 0x20);
+    memset(wszSummonCountText, 0, sizeof(wszSummonCountText));
+    D2Lang::toUnicode(wszConverted, szSummonCountStr, _countof(wszConverted));
+    D2Lang::Unicode::UNISYS::strncpy(wszSummonCountText, wszConverted, _countof(wszSummonCountText));
     wszSummonCountText[31] = 0;
     int32_t nStrLen = D2Lang::Unicode::UNISYS::strlen(wszSummonCountText);
     uint16_t* pwszTrunc = wszSummonCountText + nStrLen;
@@ -638,8 +638,8 @@ static void __stdcall sDrawHirelingNameFromUnit(D2UnitStrc * pUnit, int32_t nX, 
       return;
     }
 
-    memset(wszName, 0, 0x40);
-    D2Lang::Unicode::UNISYS::strncpy(wszName, UNIT::CUnit::GetName(pUnit), 0x20);
+    memset(wszName, 0, sizeof(wszName));
+    D2Lang::Unicode::UNISYS::strncpy(wszName, UNIT::CUnit::GetName(pUnit), _countof(wszName));
     wszName[0x1f] = L'\0';
     sDrawHirelingName(nX, nY, 0, wszName);
 }

@@ -2831,7 +2831,7 @@ void __stdcall UpdatePassiveSkillStats(D2UnitStrc * pUnit, eD2Skills eSkill) {
       return;
     }
 
-    for (int i = 0; i < 5; ++i) {
+    for (int i = 0; i < (int)_countof(pSkillsTxt->passivestat); ++i) {
       if (pSkillsTxt->passivestat[i] < 0 || pSkillsTxt->passivestat[i] >= ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
         break;
       }

@@ -45,8 +45,8 @@ int32_t __fastcall AppendLineToFile(::IgnoreList * pThis, int, char * szLine) {
       bIsEnabled = pThis->GetPersistentSetting();
       if (bIsEnabled) {
         bSuccess = 0;
-        Storm::Source::SSTR::SStrCopy(szPath, szLine, 0x100);
-        Storm::Source::SSTR::SStrPack(szPath, "\n", 0x100);
+        Storm::Source::SSTR::SStrCopy(szPath, szLine, sizeof(szPath));
+        Storm::Source::SSTR::SStrPack(szPath, "\n", sizeof(szPath));
         _File = fopen(pThis->szIgnoreFilePath, "at+");
         pThis->pAppendFile = _File;
         if (_File) {

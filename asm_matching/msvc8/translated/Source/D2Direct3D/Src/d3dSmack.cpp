@@ -90,7 +90,7 @@ void __stdcall InitSmackerVertexBuffer() {
 }
 
 int __fastcall CreateSmackerSurfaces(int nParam) {
-    for (int i = 0; i < 2; ++i) {
+    for (int i = 0; i < (int)_countof(gpD3DSmackerSystemSurface0); ++i) {
       CreateSystemMemoryTexture(&gpD3DSmackerSystemSurface0[i], &gpD3DSmackerSystemTexture0[i], 256, 64);
       if (!gpD3DSmackerSystemSurface0[i]) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4a);
@@ -350,8 +350,8 @@ void __fastcall DecodeSmacker(char * szSmacker, D2SmackerContextStrc * pBuffer, 
         }
 
         uint16_t (*pRows)[0x200] = (uint16_t (*)[0x200])pSmackerDecodeBuffer;
-        for (int y = 0; y < 60; ++y) {
-          for (int x = 0; x < 468; ++x) {
+        for (int y = 0; y < (int)_countof(aPixels); ++y) {
+          for (int x = 0; x < (int)_countof(aPixels[0]); ++x) {
             const int nIndex = aPixels[y][x];
             pRows[y][x] = ((aPalette[nIndex].peGreen & 0xf8) << 2) | ((aPalette[nIndex].peRed & 0xf8) << 7) | (aPalette[nIndex].peBlue >> 3);
           }

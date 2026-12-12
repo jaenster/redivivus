@@ -563,7 +563,7 @@ uint32_t __fastcall CubeMatchInputDescriptorToCubeItems(::SGAMEDATA * pGame, D2I
           }
         }
 
-        for (int32_t i = 0; i < 3; ++i) {
+        for (int32_t i = 0; i < (int32_t)_countof(pMatchedItems->entry); ++i) {
           pMatchedItems->entry[i].nItemLevel = D2Common::ITEMS::Items::GetItemDataItemLevel(pCubeItem);
           if (pRecord->pOutputItem[0].wFlagsAndUpgrade & 1) {
             pMatchedItems->entry[i].pUnit1 = pCubeItem;
@@ -775,7 +775,7 @@ D2UnitStrc * __fastcall CubeGenerateOutput(::SGAMEDATA * pGame, D2UnitStrc * pUn
     D2UnitStrc* apOutputItems[3] = { nullptr, nullptr, nullptr };
     BOOL abRemoveInput[3] = { FALSE, FALSE, FALSE };
 
-    for (int nOutput = 0; nOutput < 3; ++nOutput) {
+    for (int nOutput = 0; nOutput < (int)_countof(pRecipe->pOutputItem); ++nOutput) {
       D2CubeOutputStrc* pOutput = &pRecipe->pOutputItem[nOutput];
       apOutputItems[nOutput] = nullptr;
       if ((pOutput->wFlagsAndUpgrade & 0x10) || (pOutput->wFlagsAndUpgrade & 0x20)) {
@@ -943,7 +943,7 @@ D2UnitStrc * __fastcall CubeGenerateOutput(::SGAMEDATA * pGame, D2UnitStrc * pUn
         }
 
         if (bApplyMods) {
-          for (int i = 0; i < 5; ++i) {
+          for (int i = 0; i < (int)_countof(pOutput->aMods); ++i) {
             D2CubeOutputModStrc* pMod = &pOutput->aMods[i];
             if (pMod->nMod >= 0 && (pMod->nModChance <= 0 || pMod->nModChance >= 100 || (int)(D2_SeedRoll(&pItem->sSeed) % 100) <= pMod->nModChance)) {
               D2SetsTxtFStrc sProperty;
@@ -1019,7 +1019,7 @@ D2UnitStrc * __fastcall CubeGenerateOutput(::SGAMEDATA * pGame, D2UnitStrc * pUn
     if (bHasOutput) {
       sCubeRemoveAllCubeItems(pGame, UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0x54e), pUnit);
       UNIT::SUnit::InitUpdateEventAttachEventSound(pUnit, UNITEVENTCALLBACK_TRAP, pUnit);
-      for (int i = 0; i < 3; ++i) {
+      for (int i = 0; i < (int)_countof(apOutputItems); ++i) {
         D2UnitStrc* pItem = apOutputItems[i];
         if (!pItem) {
           continue;

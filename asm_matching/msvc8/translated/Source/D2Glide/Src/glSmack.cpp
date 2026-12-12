@@ -240,9 +240,9 @@ void __stdcall GlSmackAllocBuffers() {
     gaGlideSmackerVertices[1].dwColor = -1;
     gaGlideSmackerVertices[2].dwColor = -1;
     gaGlideSmackerVertices[3].dwColor = -1;
-    gpGlideSmackerTexBuf0 = (D2Row_uint8_t_32768*)D2_ALLOC_AT(0x8000, ".\\Src\\glSmack.cpp", 0x47);
-    gpGlideSmackerTexBuf1 = (D2Row_uint8_t_32768*)D2_ALLOC_AT(0x8000, ".\\Src\\glSmack.cpp", 0x48);
-    gpGlideSmackerTexBuf2 = (D2Row_uint8_t_32768*)D2_ALLOC_AT(0x8000, ".\\Src\\glSmack.cpp", 0x49);
+    gpGlideSmackerTexBuf0 = (D2Row_uint8_t_32768*)D2_ALLOC_AT(sizeof(D2Row_uint8_t_32768), ".\\Src\\glSmack.cpp", 0x47);
+    gpGlideSmackerTexBuf1 = (D2Row_uint8_t_32768*)D2_ALLOC_AT(sizeof(D2Row_uint8_t_32768), ".\\Src\\glSmack.cpp", 0x48);
+    gpGlideSmackerTexBuf2 = (D2Row_uint8_t_32768*)D2_ALLOC_AT(sizeof(D2Row_uint8_t_32768), ".\\Src\\glSmack.cpp", 0x49);
 }
 
 // @sourcefile .\Src\glSmack.cpp
@@ -394,9 +394,9 @@ void __fastcall DecodeSmacker(char * szSmacker, D2SmackerContextStrc * pBuffer, 
       exit(-1);
     }
 
-    memset(gpGlideSmackerTexBuf2, 0, 0x8000);
-    memset(gpGlideSmackerTexBuf0, 0, 0x8000);
-    memset(gpGlideSmackerTexBuf1, 0, 0x8000);
+    memset(gpGlideSmackerTexBuf2, 0, sizeof(*gpGlideSmackerTexBuf2));
+    memset(gpGlideSmackerTexBuf0, 0, sizeof(*gpGlideSmackerTexBuf0));
+    memset(gpGlideSmackerTexBuf1, 0, sizeof(*gpGlideSmackerTexBuf1));
     if (!gnRenderState) {
       GlSmackUploadTextures();
     }

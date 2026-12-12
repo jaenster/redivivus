@@ -789,7 +789,7 @@ void __fastcall RollArcaneTypePath(D2DrlgLevelStrc * pLevel) {
       ++n;
     }
 
-    for (int j = 0; j < 60; ++j) {
+    for (int j = 0; j < (int)_countof(pRooms); ++j) {
       if (pRooms[j]) {
         pRooms[j]->pRoomExData.pRoomExDataPreset->nPickedFile = (j / 15 + nRand) % 4;
       }

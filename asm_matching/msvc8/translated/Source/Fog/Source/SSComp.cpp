@@ -116,7 +116,7 @@ BOOL __fastcall CompressBuildHuffmanDecodeTable(uint8_t * pCodeLengths) {
     uint8_t abSortedSymbols[256];
     uint8_t abSortedLengths[256];
     int i;
-    for (i = 0; i < 16; i++) {
+    for (i = 0; i < (int)_countof(anOffsets); i++) {
       anOffsets[i] = 0;
     }
 
@@ -142,13 +142,13 @@ BOOL __fastcall CompressBuildHuffmanDecodeTable(uint8_t * pCodeLengths) {
       abSortedSymbols[anOffsets[pCodeLengths[i]]++] = (uint8_t)i;
     }
 
-    for (i = 0; i < 0x100; i++) {
+    for (i = 0; i < (int)_countof(abSortedLengths); i++) {
       abSortedLengths[i] = pCodeLengths[abSortedSymbols[i]];
       gabHuffmanCodeLengths[i] = pCodeLengths[i];
     }
 
     gabHuffmanNextTable[abSortedSymbols[0]] = 0;
-    for (i = 1; i < 0x100; i++) {
+    for (i = 1; i < (int)_countof(abSortedSymbols); i++) {
       gabHuffmanNextTable[abSortedSymbols[i]] = (uint8_t)((gabHuffmanNextTable[abSortedSymbols[i - 1]] + 1) >> (abSortedLengths[i - 1] - abSortedLengths[i]));
     }
 

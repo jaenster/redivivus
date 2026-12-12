@@ -33,7 +33,7 @@ BOOL __stdcall LoadLNG() {
     }
     if (!ghLngLibrary) {
       int32_t bRegRead;
-      bRegRead = Storm::Source::SReg::SRegLoadString("Diablo II", "LNG File", 0, gszLngFileName, 0x104);
+      bRegRead = Storm::Source::SReg::SRegLoadString("Diablo II", "LNG File", 0, gszLngFileName, sizeof(gszLngFileName));
       if (bRegRead) {
         /* DWORD dwFlags for LoadLibraryExA */ /* HANDLE hFile for LoadLibraryExA */ /* LPCSTR lpLibFileName for LoadLibraryExA */ ghLngLibrary = LoadLibraryExA(gszLngFileName, (HANDLE)0x0, 2);
       }

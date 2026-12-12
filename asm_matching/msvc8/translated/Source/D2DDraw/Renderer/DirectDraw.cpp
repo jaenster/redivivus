@@ -107,8 +107,8 @@ BOOL __fastcall Init(HINSTANCE hInstance) {
       g_bDDrawGammaInitialized = 1;
     }
 
-    memcpy(szRegKey, "Diablo II\\VideoConfig", 0x16);
-    nLine = Storm::Source::SReg::SRegLoadString(szRegKey, "DeviceName", 0, gszRendererDeviceName, 0x100);
+    memcpy(szRegKey, "Diablo II\\VideoConfig", sizeof(szRegKey));
+    nLine = Storm::Source::SReg::SRegLoadString(szRegKey, "DeviceName", 0, gszRendererDeviceName, sizeof(gszRendererDeviceName));
     if (nLine) {
       bRegFlagsOk = Storm::Source::SReg::SRegLoadValue(szRegKey, "dwFlags", 0, (int32_t*)&gdwDDrawInitFlags);
       if (bRegFlagsOk) {

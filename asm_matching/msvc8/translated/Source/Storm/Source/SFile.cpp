@@ -513,7 +513,7 @@ void __stdcall BuildDefaultBasePath() {
       *pLastSlash = '\0';
     }
 
-    SSTR::SStrPack(szSFileBasePath, "\\", 0x104);
+    SSTR::SStrPack(szSFileBasePath, "\\", sizeof(szSFileBasePath));
 }
 
 // @blizzard CheckArchiveHandle (SFILE.CPP)
@@ -542,7 +542,7 @@ BOOL __stdcall CheckForCdRom(char * szText) {
     char szRootPath[4];
     char szFsName[260];
     uint16_t nFoldedChecksum;
-    SSTR::SStrCopy(szRootPath, szText, 4);
+    SSTR::SStrCopy(szRootPath, szText, sizeof(szRootPath));
     UINT nDriveType = GetDriveTypeA(szRootPath);
     DWORD dwFsFlags = 0;
     SMem::SMemZero(szFsName, sizeof(szFsName));
@@ -1374,9 +1374,9 @@ int32_t __stdcall SFileSetBasePath(char * szText) {
       }
 
       EnterCriticalSection(&gSFileCritSect);
-      SSTR::SStrCopy(szSFileBasePath, szText, 0x104);
+      SSTR::SStrCopy(szSFileBasePath, szText, sizeof(szSFileBasePath));
       if (!bHasBackslash) {
-        SSTR::SStrPack(szSFileBasePath, "\\", 0x104);
+        SSTR::SStrPack(szSFileBasePath, "\\", sizeof(szSFileBasePath));
       }
 
       LeaveCriticalSection(&gSFileCritSect);
@@ -3601,7 +3601,7 @@ int __stdcall EnumFilesInternal(D2ArchiveStrc * pArchive, char * szText, int nPr
     D2ArchiveStrc* pNewArchive = (D2ArchiveStrc*)SMem::SMemAlloc(sizeof(D2ArchiveStrc), sRTTI_ARCHIVEREC_AllocTag, -2, 8);
     D2ArchiveStrc* pArchiveRecord = pNewArchive ? SFILE_ConstructArchiveRec(pNewArchive) : 0;
 
-    SSTR::SStrCopy(pArchiveRecord->szArchivePath, pArchive->szArchivePath, 0x104);
+    SSTR::SStrCopy(pArchiveRecord->szArchivePath, pArchive->szArchivePath, sizeof(pArchiveRecord->szArchivePath));
     pArchiveRecord->hFile = pArchive->hFile;
     pArchiveRecord->pBaseArchive = pArchive;
     pArchiveRecord->nArchivePriority = nPriority;
@@ -5116,7 +5116,7 @@ int __stdcall SFileOpenArchive(char * szArchiveName, uint32_t nPriority, uint32_
 
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gSFileCritSect);
     Initialize();
-    SSTR::SStrCopy(szFullPath, szArchiveName, 0x104);
+    SSTR::SStrCopy(szFullPath, szArchiveName, sizeof(szFullPath));
     szFullPath[0x103] = '\0';
     uint32_t dwFileAttribs;
     dwFileAttribs = CheckFileExists(szFullPath);
@@ -5133,7 +5133,7 @@ int __stdcall SFileOpenArchive(char * szArchiveName, uint32_t nPriority, uint32_
         }
       }
 
-      SSTR::SStrCopy(szFullPath, szArchiveName, 0x104);
+      SSTR::SStrCopy(szFullPath, szArchiveName, sizeof(szFullPath));
     }
 
     open_archive_file:
@@ -5150,7 +5150,7 @@ int __stdcall SFileOpenArchive(char * szArchiveName, uint32_t nPriority, uint32_
           pArchive = 0;
         }
 
-        SSTR::SStrCopy(pArchive->szArchivePath, szFullPath, 0x104);
+        SSTR::SStrCopy(pArchive->szArchivePath, szFullPath, sizeof(pArchive->szArchivePath));
         pArchive->hFile = hFile;
         pArchive->nArchiveType = bIsCdrom ? 3 : 0;
         pArchive->nArchivePriority = nPriority;

@@ -1940,7 +1940,7 @@ void __stdcall AllocPlayerData(D2UnitStrc * pUnit) {
       pUnit->pUnitData.pUnitDataPlayer = pUnitDataPlayer;
       memset(pUnitDataPlayer, 0, sizeof(D2UnitDataPlayerStrc));
       pUnit->pUnitData.pUnitDataPlayer->szCharName[0] = '\0';
-      for (iActIdx = 0; iActIdx < 3; iActIdx++) {
+      for (iActIdx = 0; iActIdx < (int)_countof(pUnit->pUnitData.pUnitDataPlayer->pQuestRecord); iActIdx++) {
         pQuestBuf = (D2BitBufferStrc*)QuestRecord::CreateBitBuffer(GetMemPool(pUnit));
         // codegen-chosen: a volatile read makes the player data reload for the quest store
         (*(D2UnitDataPlayerStrc* volatile*)&pUnit->pUnitData.pUnitDataPlayer)->pQuestRecord[iActIdx] = pQuestBuf;

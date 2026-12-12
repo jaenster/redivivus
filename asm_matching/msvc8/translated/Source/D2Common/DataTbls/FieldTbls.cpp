@@ -89,7 +89,7 @@ int __stdcall InitFieldData(uint8_t * pExpField, uint32_t nFileSize) {
     gnFieldDataTableSize = nSize;
     gnFieldTableHalfWidth = nWidth >> 1;
     gnFieldTableHalfHeight = nHeight >> 1;
-    for (int i = 0; i < 9; i++) {
+    for (int i = 0; i < (int)_countof(gaFieldStepOffsets); i++) {
       gaFieldStepOffsets[i] = gaFieldStepDeltaX[i] + nWidth * gaFieldStepDeltaY[i];
     }
 

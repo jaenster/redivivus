@@ -857,22 +857,22 @@ HANDLE __stdcall GetMapFileHandle() {
     char szSavePath[260];
     char szFileName[260];
     szSavePath[0] = '\0';
-    memset(szSavePath + 1, 0, 0x103);
+    memset(szSavePath + 1, 0, sizeof(szSavePath) - 1);
     szFileName[0] = '\0';
-    memset(szFileName + 1, 0, 0x103);
+    memset(szFileName + 1, 0, sizeof(szFileName) - 1);
     szRealmPath[0] = '\0';
-    memset(szRealmPath + 1, 0, 0x103);
+    memset(szRealmPath + 1, 0, sizeof(szRealmPath) - 1);
     Fog::Source::SFile::GetAndCreateSavePath(szSavePath, 0x104);
     if (RealmName[0] != '\0') {
-      Storm::Source::SSTR::SStrPrintf(szRealmPath, 0x104, "%s%s\\", szSavePath, RealmName);
+      Storm::Source::SSTR::SStrPrintf(szRealmPath, sizeof(szRealmPath), "%s%s\\", szSavePath, RealmName);
       Fog::Source::SFile::SafeCreateDirectoryTree(szRealmPath);
-      Storm::Source::SSTR::SStrPrintf(szFileName, 0x104, "%s%s.map", szRealmPath, D2Game::Save::szSaveCharacterName);
+      Storm::Source::SSTR::SStrPrintf(szFileName, sizeof(szFileName), "%s%s.map", szRealmPath, D2Game::Save::szSaveCharacterName);
       hFile = Fog::Source::SFile::CreateFileAThunk(szFileName, 0xc0000000, 0, (LPSECURITY_ATTRIBUTES)0x0, 4, 0x80, (HANDLE)0x0);
       if (hFile == (HANDLE)-1) {
         goto open_in_save_dir;
       }
 
-      Storm::Source::SSTR::SStrCopy(szSavePath, szRealmPath, 0x104);
+      Storm::Source::SSTR::SStrCopy(szSavePath, szRealmPath, sizeof(szSavePath));
     } else {
       open_in_save_dir:
       sprintf(szFileName, "%s%s.map", szSavePath, D2Game::Save::szSaveCharacterName);
@@ -899,7 +899,7 @@ HANDLE __stdcall GetMapFileHandle() {
 
       nSlot = 0;
     } else {
-      for (nSlot = 0; nSlot < 4; nSlot++) {
+      for (nSlot = 0; nSlot < (int)_countof(sSeedHeader.anSeedSlots); nSlot++) {
         if (sSeedHeader.anSeedSlots[nSlot] == GAME::Game::D2GameGame0x546->nInitSeed) {
           break;
         }
@@ -941,11 +941,11 @@ static void sSaveLayerToFile(D2AutomapFileEntryStrc * pEntry) {
     }
 
     dwHeader[0] = 0;
-    memset(dwHeader + 1, 0, 0x18c);
+    memset(dwHeader + 1, 0, sizeof(dwHeader) - sizeof(dwHeader[0]));
     __frame0.dwBytesTransferred = 0;
     Fog::Source::SFile::ReadFileThunk(hFile, dwHeader, 400, &__frame0.dwBytesTransferred, (LPOVERLAPPED)0x0);
     if (__frame0.dwBytesTransferred != 400) {
-      memset(dwHeader, 0, 400);
+      memset(dwHeader, 0, sizeof(dwHeader));
       Fog::Source::SFile::Win32SetFilePointer(hFile, 0, (PLONG)0x0, 0);
       Fog::Source::SFile::WriteFileThunk(hFile, (LPCVOID)dwHeader, 400, &__frame0.dwBytesTransferred, (LPOVERLAPPED)0x0);
     }
@@ -2093,7 +2093,7 @@ void __stdcall DrawGamePassword() {
       wPassWide[iFill] = L'\0';
     }
 
-    for (nY = 0; nY < 0x32; nY++) {
+    for (nY = 0; nY < (int)_countof(wszPasswordLine); nY++) {
       wszPasswordLine[nY] = L'\0';
     }
 
@@ -2105,7 +2105,7 @@ void __stdcall DrawGamePassword() {
       }
     } else {
       sprintf(szPassUtf8, "%s", szPassPart1);
-      D2Lang::toUnicode(wPassWide, szPassUtf8, 0x19);
+      D2Lang::toUnicode(wPassWide, szPassUtf8, _countof(wPassWide) - 1);
       pZeroFill = D2Lang::StrTable::strtable::GetLocaleString(0x1055);
       D2Lang::Unicode::UNISYS::strcpy(wszPasswordLine, pZeroFill);
       D2Lang::Unicode::UNISYS::toUnicode(wszPasswordLine, wPassWide);
@@ -2121,7 +2121,7 @@ void __stdcall DrawGamePassword() {
     }
 
     sprintf(szPassUtf8, "%s", szPassPart1);
-    D2Lang::toUnicode(wPassWide, szPassUtf8, 0x19);
+    D2Lang::toUnicode(wPassWide, szPassUtf8, _countof(wPassWide) - 1);
     pZeroFill = D2Lang::StrTable::strtable::GetLocaleString(0x1056);
     D2Lang::Unicode::UNISYS::strcpy(wszPasswordLine, pZeroFill);
     D2Lang::Unicode::UNISYS::toUnicode(wszPasswordLine, wPassWide);
@@ -2134,7 +2134,7 @@ void __stdcall DrawGamePassword() {
 void __stdcall DrawExpansionTag() {
     int nY;
     uint16_t wText[50];
-    for (nY = 0; nY < 0x32; nY++) {
+    for (nY = 0; nY < (int)_countof(wText); nY++) {
       wText[nY] = L'\0';
     }
 
@@ -2167,12 +2167,12 @@ void __stdcall DrawVersion() {
     uint16_t* pZeroFill;
     uint16_t aWStack_130[100];
     char szVersionUtf8[100];
-    for (i = 0; i < 0x64; i++) {
+    for (i = 0; i < (int)_countof(aWStack_130); i++) {
       aWStack_130[i] = L'\0';
     }
 
-    Storm::Source::SSTR::SStrPrintf(szVersionUtf8, 100, "v %d.%d%c", 1, 0xe, 'd');
-    D2Lang::toUnicode(aWStack_130, szVersionUtf8, 100);
+    Storm::Source::SSTR::SStrPrintf(szVersionUtf8, sizeof(szVersionUtf8), "v %d.%d%c", 1, 0xe, 'd');
+    D2Lang::toUnicode(aWStack_130, szVersionUtf8, _countof(aWStack_130));
     int32_t nTextWidth = D2Win::Src::D2WinFont::DrawText0(aWStack_130);
     D2Win::Src::D2WinFont::D2WinFontDrawText(aWStack_130, SpellSel::WindowSizeX - nTextWidth - 0x10, AUTOMAP_TextHeightOffset, 4, 0);
     AUTOMAP_TextHeightOffset += 0x10;
@@ -2183,7 +2183,7 @@ void __stdcall DrawServerIP() {
     uint16_t* pZeroFill;
     uint16_t wIpWide[300];
     int32_t nTextWidth = 300;
-    for (nY = 0; nY < 0x12c; nY++) {
+    for (nY = 0; nY < (int)_countof(wIpWide); nY++) {
       wIpWide[nY] = L'\0';
     }
 
@@ -2217,7 +2217,7 @@ void __stdcall DrawDifficulty() {
         }
     }
 
-    for (nY = 0; nY < 0x12c; nY++) {
+    for (nY = 0; nY < (int)_countof(wText); nY++) {
       wText[nY] = L'\0';
     }
 
@@ -2252,7 +2252,7 @@ void __stdcall LoadDC6Sprites() {
     BOOL bIsExpansion;
     char szPath[260];
     szPath[0] = '\0';
-    memset(szPath + 1, 0, 0x103);
+    memset(szPath + 1, 0, sizeof(szPath) - 1);
     DC6** ppDC6 = pAutoMapDC6;
     do {
       if (*ppDC6) {
@@ -2547,8 +2547,8 @@ static void __stdcall sDrawTextCentered(uint8_t byColor, char * szText, int32_t 
     }
 
     int32_t nPrevFont = D2Win::Src::D2WinFont::SetAndReturnLastFont(6);
-    memset(wTextWide, 0, 0x2e);
-    D2Lang::toUnicode(wTextWide, szText, 0x17);
+    memset(wTextWide, 0, sizeof(wTextWide));
+    D2Lang::toUnicode(wTextWide, szText, _countof(wTextWide));
     uint32_t dwColor = (uint32_t)byColor;
     D2Win::Src::D2WinFont::D2WinFontDrawText(wTextWide, nCenterX - D2Win::Src::D2WinFont::DrawText0(wTextWide) / 2, nBaseY - 10, dwColor, 0);
     D2Win::Src::D2WinFont::SetAndReturnLastFont(nPrevFont);

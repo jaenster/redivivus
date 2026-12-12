@@ -421,7 +421,7 @@ void __fastcall Init(uint32_t dwLanguageCode, BOOL bSoundInBackground) {
     g_bSoundDriverScanComplete = 0;
     DirectSoundEnumerateA(DetectLegacySoundDrivers, 0);
     if (gbHasLegacyEMU10K1Driver) {
-      /* UINT uSize for GetWindowsDirectoryA */ /* LPSTR lpBuffer for GetWindowsDirectoryA */ GetWindowsDirectoryA(szWindowsDir, 0x104);
+      /* UINT uSize for GetWindowsDirectoryA */ /* LPSTR lpBuffer for GetWindowsDirectoryA */ GetWindowsDirectoryA(szWindowsDir, sizeof(szWindowsDir));
       strcat(szWindowsDir, "\\SYSTEM\\EMU10K1.VXD");
       nFileVersionResult = D2SoundUntil::D2SoundUntilGetFileVersionInfo(szWindowsDir, &__frame0.dwVerMinor, &dwVerBuild, &__frame0.dwVerMajor);
       if (nFileVersionResult && __frame0.dwVerMinor == 4) {
@@ -438,7 +438,7 @@ void __fastcall Init(uint32_t dwLanguageCode, BOOL bSoundInBackground) {
     }
 
     if (gbHasLegacySoundDriverCrlds3d) {
-      /* UINT uSize for GetWindowsDirectoryA */ /* LPSTR lpBuffer for GetWindowsDirectoryA */ GetWindowsDirectoryA(szWindowsDir, 0x104);
+      /* UINT uSize for GetWindowsDirectoryA */ /* LPSTR lpBuffer for GetWindowsDirectoryA */ GetWindowsDirectoryA(szWindowsDir, sizeof(szWindowsDir));
       strcat(szWindowsDir, "\\SYSTEM\\CRLDS3D.VXD");
       nFileVersionResult = D2SoundUntil::D2SoundUntilGetFileVersionInfo(szWindowsDir, &__frame0.dwVerMinor, &dwVerBuild, &__frame0.dwVerMajor);
       if (nFileVersionResult && (__frame0.dwVerMinor < 4 || __frame0.dwVerMinor == 4 && (dwVerBuild < 0xc || dwVerBuild == 0xc && __frame0.dwVerMajor < 0x40b))) {

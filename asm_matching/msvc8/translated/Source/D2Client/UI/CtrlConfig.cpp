@@ -907,7 +907,7 @@ static __forceinline int UI_GetControlConfigRowCountInline() {
 void __stdcall ControlConfigCalcColumnBounds() {
     const int32_t nPrevFont = D2Win::Src::D2WinFont::SetAndReturnLastFont(0xd);
     // codegen-chosen: the panel geometry recomputed per column; the column count divides unsigned
-    for (uint32_t i = 0; i < 3; i++) {
+    for (uint32_t i = 0; i < _countof(g_UIConfigTabTable); i++) {
       const int nTextWidth = D2Win::Src::D2WinFont::DrawText0(D2Lang::StrTable::strtable::GetLocaleString(g_UIConfigTabTable[i].nLabelStringId));
       const int nColumnWidth = (UI_GetConfigPanelRight() - UI_GetConfigPanelLeft()) / (sizeof(g_UIConfigTabTable) / sizeof(g_UIConfigTabTable[0]));
       g_UIConfigTabTable[i].aBounds[0] = nColumnWidth * i + UI_GetConfigPanelLeft() + nColumnWidth / 2 - nTextWidth / 2 - 10;
@@ -1062,7 +1062,7 @@ void __stdcall DrawConfigControlsMenu() {
     }
     D2gfx::D2GFX::DrawImage(&sGfxData, UI_CONFIG_PANEL_RIGHT - 0x1f, UI_CONFIG_PANEL_TOP + UI_CONFIG_PANEL_HEIGHT - 0x40, -1, DRAW_SOLID, nullptr);
 
-    for (uint32_t nButton = 0; nButton < 3; nButton++) {
+    for (uint32_t nButton = 0; nButton < _countof(g_UIConfigTabTable); nButton++) {
       int nColor;
       if (nButton == (uint32_t)gnUICtrlConfigActiveButton) {
         nColor = g_UIConfigTabTable[nButton].nTabId;

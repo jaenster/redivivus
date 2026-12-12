@@ -26,7 +26,7 @@ D2DataArrayStrc * __fastcall CreateDataArray(char * pszName, int numObjects, int
     D2DataArrayStrc* local_EAX_31 = (D2DataArrayStrc*)D2_ALLOC_AT(numObjects * nObjectSize + sizeof(D2DataArrayStrc), ".\\Src\\DataArrays.cpp", 0x34);
     if (local_EAX_31) {
       memset(local_EAX_31, 0, sizeof(D2DataArrayStrc));
-      strncpy(local_EAX_31->szName, pszName, 0x100);
+      strncpy(local_EAX_31->szName, pszName, sizeof(local_EAX_31->szName));
       local_EAX_31->nObjectSize = nObjectSize;
       local_EAX_31->numObjects = numObjects;
       local_EAX_31->pData = (uint8_t*)(local_EAX_31 + 1);
@@ -39,7 +39,7 @@ D2DataArrayStrc * __fastcall CreateDataArray(char * pszName, int numObjects, int
 // @sourcefile .\Src\DataArrays.cpp
 // 1.14d mac: 002eddae
 void __fastcall FreeWeatherPointer(void * pDataArray) {
-    memset(pDataArray, 0, 0x120);
+    memset(pDataArray, 0, sizeof(D2DataArrayStrc));
     D2_FREE_AT(pDataArray, ".\\Src\\DataArrays.cpp", 0x4c);
 }
 

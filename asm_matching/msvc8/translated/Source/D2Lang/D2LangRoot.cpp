@@ -100,7 +100,7 @@ void __stdcall UIFormatNumberWithCommas(uint16_t * wszText, int32_t nNumber, int
       uint16_t wszFallback[2];
       wszFallback[0] = L'\0';
       wszFallback[1] = L'\0';
-      toUnicode(wszFallback, "*", 2);
+      toUnicode(wszFallback, "*", _countof(wszFallback));
       Unicode::UNISYS::strcpy(wszText, wszFallback);
     }
 }

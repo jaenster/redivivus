@@ -102,7 +102,7 @@ static void __stdcall sCalcModuleHash(char * szModuleName, uint8_t * pHashOut, u
     } else {
       vc8_thiscall(Storm::Source::SSignature::Sha1Append)(&sha1Ctx, pModuleData, nTotalLen);
     }
-    Storm::Source::SSTR::SStrCopy((char*)szUpperName, szModuleName, 0x400);
+    Storm::Source::SSTR::SStrCopy((char*)szUpperName, szModuleName, sizeof(szUpperName));
     Storm::Source::SSTR::SStrUpper((char*)szUpperName);
     uint32_t nNameLen = Storm::Source::SSTR::SStrLen((char*)szUpperName);
     vc8_thiscall(Storm::Source::SSignature::Sha1Append)(&sha1Ctx, szUpperName, nNameLen);

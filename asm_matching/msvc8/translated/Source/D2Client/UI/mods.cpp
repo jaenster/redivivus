@@ -156,10 +156,10 @@ void __fastcall FormatItemStatLine(D2UnitStrc * pUnit, uint16_t * wszText, int32
     uint16_t wString1[128];
     char szTempBuf[10];
     uint16_t wszStatValueStr[10];
-    for (int j = 0; j < 0x80; j++) {
+    for (int j = 0; j < (int)_countof(wString2); j++) {
       wString2[j] = L'\0';
     }
-    for (int j = 0; j < 0x80; j++) {
+    for (int j = 0; j < (int)_countof(wString1); j++) {
       wString1[j] = L'\0';
     }
 
@@ -186,8 +186,8 @@ void __fastcall FormatItemStatLine(D2UnitStrc * pUnit, uint16_t * wszText, int32
       wszStatValueStr[7] = 0;
       wszStatValueStr[8] = 0;
       wszStatValueStr[9] = 0;
-      Storm::Source::SSTR::SStrPrintf(szTempBuf, 10, "%i", nStatValue);
-      D2Lang::toUnicode(wszStatValueStr, szTempBuf, 9);
+      Storm::Source::SSTR::SStrPrintf(szTempBuf, sizeof(szTempBuf), "%i", nStatValue);
+      D2Lang::toUnicode(wszStatValueStr, szTempBuf, _countof(wszStatValueStr) - 1);
 
       if (nStatValue > 0) {
         D2Lang::Unicode::UNISYS::strcpy(wString1, pInitDst);
@@ -236,7 +236,7 @@ void __fastcall DamageToUndeadText(D2UnitStrc * pUnit, short * pwszOutputBuffer,
     uint16_t wszTooltipLine[128];
     char szPercentBuffer[12];
     uint16_t wszPercentValue[10];
-    for (nInitCount = 0; nInitCount < 0x80; nInitCount++) {
+    for (nInitCount = 0; nInitCount < (int)_countof(wszTooltipLine); nInitCount++) {
       wszTooltipLine[nInitCount] = L'\0';
     }
 
@@ -255,7 +255,7 @@ void __fastcall DamageToUndeadText(D2UnitStrc * pUnit, short * pwszOutputBuffer,
     wszPercentValue[8] = 0;
     wszPercentValue[9] = 0;
     Storm::Source::SSTR::SStrPrintf(szPercentBuffer, 10, "%i", 0x32);
-    D2Lang::toUnicode(wszPercentValue, szPercentBuffer, 9);
+    D2Lang::toUnicode(wszPercentValue, szPercentBuffer, _countof(wszPercentValue) - 1);
     D2Lang::Unicode::UNISYS::toUnicode(wszTooltipLine, wszPlus);
     D2Lang::Unicode::UNISYS::toUnicode(wszTooltipLine, wszPercentValue);
     D2Lang::Unicode::UNISYS::toUnicode(wszTooltipLine, wszText2_00);
@@ -847,7 +847,7 @@ static void __stdcall sBuildStatListDesc(D2UnitStrc * pUnit, D2StatListExStrc * 
     int iVar1;
     int i;
     eD2UnitStat* pLayoutEntry;
-    memset(pnStatValues, 0, 0xa8);
+    memset(pnStatValues, 0, 0x2a * sizeof(int));
     i = 0;
     if (gnSkillStatListDescCount > 0) {
       eD2UnitStat eUnitStat;
@@ -1042,7 +1042,7 @@ static BOOL __stdcall sItemStatCostDescFuncDGrpFunc(D2UnitStrc * pUnit, D2StatLi
     }
 
     char szNumber[10];
-    Storm::Source::SSTR::SStrPrintf(szNumber, 10, "%i", nGroupValue);
+    Storm::Source::SSTR::SStrPrintf(szNumber, sizeof(szNumber), "%i", nGroupValue);
     uint16_t wszNumber[10];
     wszNumber[0] = L'\0';
     wszNumber[1] = L'\0';
@@ -1054,7 +1054,7 @@ static BOOL __stdcall sItemStatCostDescFuncDGrpFunc(D2UnitStrc * pUnit, D2StatLi
     wszNumber[7] = L'\0';
     wszNumber[8] = L'\0';
     wszNumber[9] = L'\0';
-    D2Lang::toUnicode(wszNumber, szNumber, 9);
+    D2Lang::toUnicode(wszNumber, szNumber, _countof(wszNumber) - 1);
 
     uint16_t* wszPercent = D2Lang::StrTable::strtable::GetLocaleString(0xfa1);
     uint16_t* wszSpace = D2Lang::StrTable::strtable::GetLocaleString(0xf9b);
@@ -1115,8 +1115,8 @@ static BOOL __stdcall sItemStatCostDescFuncDGrpFunc(D2UnitStrc * pUnit, D2StatLi
       case 20:
       case 21:
         nGroupValue = -nGroupValue;
-        Storm::Source::SSTR::SStrPrintf(szNumber, 10, "%i", nGroupValue);
-        D2Lang::toUnicode(wszNumber, szNumber, 9);
+        Storm::Source::SSTR::SStrPrintf(szNumber, sizeof(szNumber), "%i", nGroupValue);
+        D2Lang::toUnicode(wszNumber, szNumber, _countof(wszNumber) - 1);
         if (nDescVal == 1) {
           if (nGroupValue >= 0) {
             D2Lang::Unicode::UNISYS::strcpy(wszOutputBuffer, wszPlus);
@@ -1171,8 +1171,8 @@ static BOOL __stdcall sItemStatCostDescFuncDGrpFunc(D2UnitStrc * pUnit, D2StatLi
         break;
       case 5:
       case 10:
-        Storm::Source::SSTR::SStrPrintf(szNumber, 10, "%i", nGroupValue * 100 / 128);
-        D2Lang::toUnicode(wszNumber, szNumber, 9);
+        Storm::Source::SSTR::SStrPrintf(szNumber, sizeof(szNumber), "%i", nGroupValue * 100 / 128);
+        D2Lang::toUnicode(wszNumber, szNumber, _countof(wszNumber) - 1);
         if (nDescVal == 1) {
           D2Lang::Unicode::UNISYS::strcpy(wszOutputBuffer, wszNumber);
           D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszPercent);
@@ -1296,8 +1296,8 @@ static BOOL __stdcall sItemStatCostDescFuncDGrpFunc(D2UnitStrc * pUnit, D2StatLi
         D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, D2Lang::StrTable::strtable::GetLocaleString(gaMonsterBoss_Flags_Lo[nPeriodOfDay]));
         D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
 
-        Storm::Source::SSTR::SStrPrintf(szNumber, 10, "%i", nAmount);
-        D2Lang::toUnicode(wszNumber, szNumber, 9);
+        Storm::Source::SSTR::SStrPrintf(szNumber, sizeof(szNumber), "%i", nAmount);
+        D2Lang::toUnicode(wszNumber, szNumber, _countof(wszNumber) - 1);
         if (nAmount >= 0) {
           D2Lang::Unicode::UNISYS::strcpy(wszValue, wszPlus);
           D2Lang::Unicode::UNISYS::toUnicode(wszValue, wszNumber);
@@ -1396,8 +1396,8 @@ static BOOL __stdcall sItemStatCostDescFuncDGrpFunc(D2UnitStrc * pUnit, D2StatLi
         wszValue[0] = L'\0';
         D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, D2Lang::StrTable::strtable::GetLocaleString(0x5301));
         D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszSpace);
-        Storm::Source::SSTR::SStrPrintf(szNumber, 10, "%i", nSkillLevel);
-        D2Lang::toUnicode(wszNumber, szNumber, 9);
+        Storm::Source::SSTR::SStrPrintf(szNumber, sizeof(szNumber), "%i", nSkillLevel);
+        D2Lang::toUnicode(wszNumber, szNumber, _countof(wszNumber) - 1);
         D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszNumber);
         D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszSpace);
         D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszSkillName);
@@ -1512,8 +1512,8 @@ static BOOL __stdcall sItemStatCostDescFuncDGrpFunc(D2UnitStrc * pUnit, D2StatLi
           break;
         }
 
-        Storm::Source::SSTR::SStrPrintf(szNumber, 10, "%i", nGroupValue);
-        D2Lang::toUnicode(wszNumber, szNumber, 9);
+        Storm::Source::SSTR::SStrPrintf(szNumber, sizeof(szNumber), "%i", nGroupValue);
+        D2Lang::toUnicode(wszNumber, szNumber, _countof(wszNumber) - 1);
         if (nGroupValue > 0) {
           D2Lang::Unicode::UNISYS::strcpy(wszOutputBuffer, wszPlus);
           D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszNumber);
@@ -1662,7 +1662,7 @@ static int __stdcall sBuildStatDescription(eD2UnitStat eUnitStat, uint16_t * wsz
         Fog::File::CONTAINER_InitializeBuffer(wszValue, 2, 10, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
         char szValue[12];
         Storm::Source::SSTR::SStrPrintf(szValue, 10, "%i", apnStatValues[6]);
-        D2Lang::toUnicode(wszValue, szValue, 9);
+        D2Lang::toUnicode(wszValue, szValue, _countof(wszValue) - 1);
         if (!apnStatValues[10]) {
           return 0;
         }
@@ -1742,7 +1742,7 @@ static void __stdcall sBuildChargeSkillDesc(D2UnitStrc * pUnit, uint16_t * wszOu
             ChargeDescCharStrc wszValueStrBuf[10];
             uint16_t* const wszValueStr = (uint16_t*)wszValueStrBuf;
             char szValueBuffer[10];
-            Storm::Source::SSTR::SStrPrintf(szValueBuffer, 10, "%i", nStatValue);
+            Storm::Source::SSTR::SStrPrintf(szValueBuffer, sizeof(szValueBuffer), "%i", nStatValue);
             D2Lang::toUnicode(wszValueStr, szValueBuffer, 9);
             switch (pnStatData->nDescFunc) {
               case 1:
@@ -2093,7 +2093,7 @@ void __fastcall BuildMagicAffixDesc(D2UnitStrc * pUnit, uint16_t * wszText, int3
     int nClearCount;
     uint16_t* wszLocalStr;
     uint16_t wszAffixLine[256];
-    for (nClearCount = 0; nClearCount < 0x100; nClearCount++) {
+    for (nClearCount = 0; nClearCount < (int)_countof(wszAffixLine); nClearCount++) {
       wszAffixLine[nClearCount] = L'\0';
     }
 

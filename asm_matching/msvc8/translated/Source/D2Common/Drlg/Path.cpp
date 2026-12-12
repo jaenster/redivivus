@@ -802,7 +802,7 @@ int32_t __fastcall FindPathAStar2(D2PathTypeArg * pPathTypeArg) {
     pNextRoom = pPathTypeArg->pRoomNext;
     pNextRoomCoords = &aCurRoomCoords;
     pCoordsIter = aCoordsSnapshot;
-    memcpy(pCoordsIter, pNextRoomCoords, 32);
+    memcpy(pCoordsIter, pNextRoomCoords, sizeof(aCoordsSnapshot));
     if (pNextRoom && pPathTypeArg->pRoom != pNextRoom) {
       D2DrlgRoomCoordsStrc aNextRoomCoords;
       DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pNextRoom, &aNextRoomCoords);
@@ -1236,7 +1236,7 @@ int32_t __fastcall FindPathAStarLocalPool(D2PathTypeArg * pPathTypeArg) {
     tSearchCtx.pSortedHead = 0;
     tSearchCtx.nPropagateCount = 0;
 #if D2_ARCH_X86
-    memset(&tSearchCtx, 0, 0x200);
+    memset(&tSearchCtx, 0, sizeof(tSearchCtx.apOpenBuckets));
 #elif D2_ARCH_X64 || D2_ARCH_ARM64
     memset(&tSearchCtx, 0, sizeof(tSearchCtx));
 #endif

@@ -981,8 +981,8 @@ void __fastcall InitiateFileDownload(int32_t pDownloadCtx, uint32_t dwDownloadFl
     pThreadCtx->dwDownloadFlags = dwDownloadFlags;
     pThreadCtx->ftFileTime.dwLowDateTime = pFileTime->dwLowDateTime;
     pThreadCtx->ftFileTime.dwHighDateTime = pFileTime->dwHighDateTime;
-    Storm::Source::SSTR::SStrCopy(pThreadCtx->szFileName, szBufferInput, 0x104);
-    Storm::Source::SSTR::SStrCopy(pThreadCtx->szOutputPath, szText2, 0x104);
+    Storm::Source::SSTR::SStrCopy(pThreadCtx->szFileName, szBufferInput, sizeof(pThreadCtx->szFileName));
+    Storm::Source::SSTR::SStrCopy(pThreadCtx->szOutputPath, szText2, sizeof(pThreadCtx->szOutputPath));
     /* LONG * lpAddend for InterlockedIncrement */ InterlockedIncrement(&gnActiveDownloadCount);
 #if !defined(_WIN32) && D2_MAC_CARBON
     HANDLE hObject = (HANDLE)_beginthreadex(nullptr, 0, BnetDownloadFileII, pThreadCtx, 0, &nThreadId, "DownloadThreadProc");
@@ -1199,8 +1199,8 @@ uintptr_t __fastcall InitiatePatchDownload(BYTE * pPatchList, uint32_t nSize) {
     pThreadCtx->dwDownloadFlags = 2;
     pThreadCtx->ftFileTime.dwLowDateTime = ftZero.dwLowDateTime;
     pThreadCtx->ftFileTime.dwHighDateTime = ftZero.dwHighDateTime;
-    Storm::Source::SSTR::SStrCopy(pThreadCtx->szFileName, (char*)pPatchList, 0x104);
-    Storm::Source::SSTR::SStrCopy(pThreadCtx->szOutputPath, "", 0x104);
+    Storm::Source::SSTR::SStrCopy(pThreadCtx->szFileName, (char*)pPatchList, sizeof(pThreadCtx->szFileName));
+    Storm::Source::SSTR::SStrCopy(pThreadCtx->szOutputPath, "", sizeof(pThreadCtx->szOutputPath));
     /* LONG * lpAddend for InterlockedIncrement */ InterlockedIncrement(&gnActiveDownloadCount);
 #if !defined(_WIN32) && D2_MAC_CARBON
     uintptr_t nThreadHandle = _beginthreadex(nullptr, 0, BnetDownloadFileII, pThreadCtx, 0, &nThreadId, "DownloadThreadProc");

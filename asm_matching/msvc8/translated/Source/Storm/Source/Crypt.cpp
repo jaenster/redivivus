@@ -279,7 +279,7 @@ void __fastcall Sha1Finalize(D2Sha1ContextStrc * pCtx, int, uint8_t * pDigest) {
 
     vc8_thiscall(Sha1Append)(pCtx, gaSha1PaddingBlock, (0x37 - ((uint32_t)pCtx->qwBitCount >> 3) & 0x3f) + 1);
     vc8_thiscall(Sha1Append)(pCtx, abyBitLength, 8);
-    for (int nWord = 0; nWord < 5; nWord++) {
+    for (int nWord = 0; nWord < (int)_countof(pCtx->aState); nWord++) {
       uint32_t dwStateWord = pCtx->aState[nWord];
       for (int nByte = 3; nByte >= 0; nByte--) {
         pDigest[nWord * 4 + nByte] = (uint8_t)dwStateWord;

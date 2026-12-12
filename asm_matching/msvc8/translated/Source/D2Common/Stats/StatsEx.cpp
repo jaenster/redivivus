@@ -1308,7 +1308,7 @@ int32_t __fastcall CalcCombinedStatValue(D2StatListExStrc * pStatList, int32_t n
       return nCombinedValue;
     }
 
-    for (int nOpIdx = 0; nOpIdx < 16; ++nOpIdx) {
+    for (int nOpIdx = 0; nOpIdx < (int)_countof(pItemStatCostLine->aOpRelations); ++nOpIdx) {
       D2ItemStatCostOpRelationStrc* pOpRelation = &pItemStatCostLine->aOpRelations[nOpIdx];
       int32_t nPeriod;
       int32_t nPeriod2;
@@ -1579,7 +1579,7 @@ int32_t __fastcall ApplyComplexStatFormula(D2StatListExStrc * pStatList, int32_t
 
     if (bUpdate && nStatValue) {
       sSetFullStatValue(nStatKey, nStatValue, pItemStatCostStat, pUnitOwner, pStatList);
-      for (int32_t nDependentIdx = 0; nDependentIdx < 64; nDependentIdx++) {
+      for (int32_t nDependentIdx = 0; nDependentIdx < (int32_t)_countof(pItemStatCostStat->aOpBaseDependents); nDependentIdx++) {
         uint16_t wDependentStat = pItemStatCostStat->aOpBaseDependents[nDependentIdx];
         if (wDependentStat == 0xffff) {
           break;

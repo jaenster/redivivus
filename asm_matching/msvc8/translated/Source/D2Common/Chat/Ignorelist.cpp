@@ -1400,7 +1400,7 @@ int32_t IgnoreList::AddByAccountName(char * szAccountName) {
           this->tIgnoredAccounts.New2(szAccountName, 0, 0);
           memset(cIgnorePrefix + 1, 0, sizeof(cIgnorePrefix) - sizeof(cIgnorePrefix[0]));
           cIgnorePrefix[0] = '!';
-          Storm::Source::SSTR::SStrPack(cIgnorePrefix, szAccountName, 0x100);
+          Storm::Source::SSTR::SStrPack(cIgnorePrefix, szAccountName, sizeof(cIgnorePrefix));
           vc8_thiscall(D2Common::Chat::Ignorelist::IgnoreList::AppendLineToFile)(this, cIgnorePrefix);
         }
 
@@ -1422,7 +1422,7 @@ void __fastcall LoadFromFile(::IgnoreList * pThis, int) {
     if (pFile) {
       char* pszLine;
       char szLineBuf[256] = "";
-      pszLine = fgets(szLineBuf, 0x100, pFile);
+      pszLine = fgets(szLineBuf, sizeof(szLineBuf), pFile);
       while (pszLine) {
         pszIter = 0;
         nLineLen = Storm::Source::SSTR::SStrLen(szLineBuf);
@@ -1446,7 +1446,7 @@ void __fastcall LoadFromFile(::IgnoreList * pThis, int) {
           pHashTable->New2(pszLine, 0, 0);
         }
 
-        pszLine = fgets(szLineBuf, 0x100, pFile);
+        pszLine = fgets(szLineBuf, sizeof(szLineBuf), pFile);
       }
 
       fclose(pFile);
@@ -1521,7 +1521,7 @@ BOOL IgnoreList::AddAccountMapping(char * szRaw, int32_t nRawLen) {
 
           memset(cPatternPrefix + 1, 0, sizeof(cPatternPrefix) - sizeof(cPatternPrefix[0]));
           cPatternPrefix[0] = '*';
-          Storm::Source::SSTR::SStrPack(cPatternPrefix, szCharName, 0x100);
+          Storm::Source::SSTR::SStrPack(cPatternPrefix, szCharName, sizeof(cPatternPrefix));
           pszPatternDup = Storm::Source::SSTR::SStrDup(cPatternPrefix);
           pNameEntry->szMappedValue = pszPatternDup;
           return TRUE;

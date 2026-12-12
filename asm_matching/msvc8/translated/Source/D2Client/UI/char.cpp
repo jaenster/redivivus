@@ -453,7 +453,7 @@ static void __fastcall DrawStatWindowIii(int32_t nX, int32_t nY, int32_t nValue)
       nValue = 0x5f;
     }
 
-    for (iClearIdx = 0; iClearIdx < 0x80; iClearIdx++) {
+    for (iClearIdx = 0; iClearIdx < (int)_countof(wszMessage); iClearIdx++) {
       wszMessage[iClearIdx] = L'\0';
     }
 
@@ -788,7 +788,7 @@ static void __stdcall sDrawStatWindowII(int32_t bUpperEnabled, int32_t bLowerEna
     int nBtnIndex;
     
     uint16_t wszMonNameTooltip[128];
-    for (nBtnIndex = 0; nBtnIndex < 0x80; nBtnIndex++) {
+    for (nBtnIndex = 0; nBtnIndex < (int)_countof(wszMonNameTooltip); nBtnIndex++) {
       wszMonNameTooltip[nBtnIndex] = L'\0';
     }
 
@@ -1024,12 +1024,12 @@ void __stdcall DrawStatWindowI() {
       char szStatPoints[12];
       wsprintfA(szStatPoints, "%i", D2Common::Stats::StatsEx::GetUnitStat(pPlayer, UNITSTAT_statpts, 0));
       D2Win::Src::D2WinFont::SetAndReturnLastFont(1);
-      D2Lang::Unicode::UNISYS::win2Unicode(wszStatPoints, szStatPoints, 9);
+      D2Lang::Unicode::UNISYS::win2Unicode(wszStatPoints, szStatPoints, _countof(wszStatPoints) - 1);
       DrawTextCentered(Inv::gnPanelOffsetX + 0x5c, Inv::gnPanelOffsetY - 0x78 + Inv::ScreenSizeY, Inv::gnPanelOffsetX + 0x7f, wszStatPoints, 0);
     }
 
     if (D2Common::Stats::StatsEx::GetUnitStat(pPlayer, UNITSTAT_statpts, 0)) {
-      for (int i = 0; i < 4; i++) {
+      for (int i = 0; i < (int)_countof(gaStatScreenButtons); i++) {
         sGfxData.pDC6 = gpUIStatLevelUpButtonImages;
         int nX = gaStatScreenButtons[i].nX + Inv::gnPanelOffsetX;
         int nY = gaStatScreenButtons[i].nY + Inv::gnPanelOffsetY + Inv::ScreenSizeY - 0x1e0;
@@ -1042,13 +1042,13 @@ void __stdcall DrawStatWindowI() {
     }
 
     D2Win::Src::D2WinFont::SetAndReturnLastFont(6);
-    for (uint32_t i = 0; i < 15; i++) {
+    for (uint32_t i = 0; i < _countof(gaStatDescRows); i++) {
       uint16_t wszLine[100];
-      for (int j = 0; j < 100; j++) {
+      for (int j = 0; j < (int)_countof(wszLine); j++) {
         wszLine[j] = L'\0';
       }
 
-      D2Lang::Unicode::UNISYS::strncpy(wszLine, D2Lang::StrTable::strtable::GetLocaleString(gaStatDescRows[i].nStringId), 99);
+      D2Lang::Unicode::UNISYS::strncpy(wszLine, D2Lang::StrTable::strtable::GetLocaleString(gaStatDescRows[i].nStringId), _countof(wszLine) - 1);
       int nLeft = gaStatDescRows[i].nX1 + Inv::gnPanelOffsetX;
       int nRight = gaStatDescRows[i].nX2 + Inv::gnPanelOffsetX;
       int nY = gaStatDescRows[i].nY + Inv::gnPanelOffsetY + Inv::ScreenSizeY - 0x1e0;
@@ -1093,7 +1093,7 @@ void __stdcall DrawStatWindowI() {
 
     char szValue[128];
     uint16_t wszText[128];
-    for (int i = 0; i < 128; i++) {
+    for (int i = 0; i < (int)_countof(wszText); i++) {
       wszText[i] = L'\0';
     }
 
@@ -1117,13 +1117,13 @@ void __stdcall DrawStatWindowI() {
         }
       }
 
-      D2Lang::Unicode::UNISYS::win2Unicode(wszText, pszName, 0x80);
+      D2Lang::Unicode::UNISYS::win2Unicode(wszText, pszName, _countof(wszText));
       DrawTextCentered(Inv::gnPanelOffsetX + 0xd, Inv::gnPanelOffsetY - 0x1c7 + Inv::ScreenSizeY, Inv::gnPanelOffsetX + 0xa0, wszText, 0);
       D2Win::Src::D2WinFont::SetAndReturnLastFont(1);
     }
 
     int nPrevFont;
-    for (uint32_t nRow = 0; nRow < 18; nRow++) {
+    for (uint32_t nRow = 0; nRow < _countof(gaStatPanelRows); nRow++) {
       BOOL bCheckWidth = 0;
       int nValue = D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayer, gaStatPanelRows[nRow].nStatId, 0);
       int nBase = D2Common::Stats::StatsEx::GetUnitStat(pPlayer, gaStatPanelRows[nRow].nStatId, 0);
@@ -1305,7 +1305,7 @@ void __stdcall DrawStatWindowI() {
           break;
       }
 
-      D2Lang::Unicode::UNISYS::win2Unicode(wszText, szValue, 0x80);
+      D2Lang::Unicode::UNISYS::win2Unicode(wszText, szValue, _countof(wszText));
       wszText[0x7f] = L'\0';
       if (bCheckWidth) {
         nPrevFont = 0xe;

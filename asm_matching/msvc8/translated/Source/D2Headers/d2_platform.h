@@ -597,6 +597,13 @@ int ReleaseDC(HWND hWnd, HDC hDC);
 #endif  // D2_BACKEND_POSIX
 
 #endif // _WIN32
+
+// mingw's C++ _countof is a template over an array reference, which g++ refuses for a field of a
+// packed struct; GCC-style compilers take the plain sizeof(a) / sizeof(a[0]). MSVC keeps its own.
+#if defined(__GNUC__)
+#  undef _countof
+#  define _countof(a) (sizeof(a) / sizeof((a)[0]))
+#endif
 #if !defined(_WIN32) && D2_MAC_CARBON
 #include "Source/StormMac/Win32Mac/Source/Win32/Win32MacUser.h"
 #endif

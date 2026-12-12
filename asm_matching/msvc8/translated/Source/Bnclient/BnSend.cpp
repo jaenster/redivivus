@@ -104,7 +104,7 @@ int __fastcall SendLogonResponse(char * szText1, char * szText2) {
     BnDoubleHashInput dwTickCount;
     char szPasswordLower[256];
     _net_sid::ResetRequireResponse(0x29);
-    Storm::Source::SSTR::SStrCopy(szPasswordLower, szText2, 0x100);
+    Storm::Source::SSTR::SStrCopy(szPasswordLower, szText2, sizeof(szPasswordLower));
     uint32_t nLen = Storm::Source::SSTR::SStrLen(szPasswordLower);
     /* DWORD cchLength for CharLowerBuffA */ /* LPSTR lpsz for CharLowerBuffA */ CharLowerBuffA(szPasswordLower, nLen);
     dwTickCount.dwClientToken = GetTickCount();
@@ -113,7 +113,7 @@ int __fastcall SendLogonResponse(char * szText1, char * szText2) {
     dwClientToken.dwClientToken = dwTickCount.dwClientToken;
     dwClientToken.dwServerToken = dwTickCount.dwServerToken;
     _net_sid::XSHA1(&dwClientToken.sPasswordHash, (char*)&dwTickCount, 0x1c);
-    uint32_t nUsernameLen = Storm::Source::SSTR::SStrCopy(dwClientToken.szUsername, szText1, 0x100);
+    uint32_t nUsernameLen = Storm::Source::SSTR::SStrCopy(dwClientToken.szUsername, szText1, sizeof(dwClientToken.szUsername));
     nUsernameLen += 0x1d;
     Send(0x29, (char*)&dwClientToken, nUsernameLen);
     return 1;
@@ -125,7 +125,7 @@ int __fastcall SendLogonResponse2(char * szText1, char * szText2) {
     BnDoubleHashInput dwTickCount;
     char szPasswordLower[256];
     _net_sid::ResetRequireResponse(0x3a);
-    Storm::Source::SSTR::SStrCopy(szPasswordLower, szText2, 0x100);
+    Storm::Source::SSTR::SStrCopy(szPasswordLower, szText2, sizeof(szPasswordLower));
     uint32_t nLen = Storm::Source::SSTR::SStrLen(szPasswordLower);
     /* DWORD cchLength for CharLowerBuffA */ /* LPSTR lpsz for CharLowerBuffA */ CharLowerBuffA(szPasswordLower, nLen);
     dwTickCount.dwClientToken = GetTickCount();
@@ -134,7 +134,7 @@ int __fastcall SendLogonResponse2(char * szText1, char * szText2) {
     dwClientToken.dwClientToken = dwTickCount.dwClientToken;
     dwClientToken.dwServerToken = dwTickCount.dwServerToken;
     _net_sid::XSHA1(&dwClientToken.sPasswordHash, (char*)&dwTickCount, 0x1c);
-    uint32_t nUsernameLen = Storm::Source::SSTR::SStrCopy(dwClientToken.szUsername, szText1, 0x100);
+    uint32_t nUsernameLen = Storm::Source::SSTR::SStrCopy(dwClientToken.szUsername, szText1, sizeof(dwClientToken.szUsername));
     nUsernameLen += 0x1d;
     Send(0x3a, (char*)&dwClientToken, nUsernameLen);
     return 1;
@@ -145,11 +145,11 @@ int __fastcall SendCreateAccount2(char * szText1, char * szText2) {
     D2XSHA1Strc sha1Password;
     char szUsername[256];
     char szPasswordLower[256];
-    Storm::Source::SSTR::SStrCopy(szPasswordLower, szText2, 0x100);
+    Storm::Source::SSTR::SStrCopy(szPasswordLower, szText2, sizeof(szPasswordLower));
     uint32_t nLen = Storm::Source::SSTR::SStrLen(szPasswordLower);
     /* DWORD cchLength for CharLowerBuffA */ /* LPSTR lpsz for CharLowerBuffA */ CharLowerBuffA(szPasswordLower, nLen);
     _net_sid::XSHA1(&sha1Password, szPasswordLower, nLen);
-    uint32_t nUsernameLen = Storm::Source::SSTR::SStrCopy(szUsername, szText1, 0x100);
+    uint32_t nUsernameLen = Storm::Source::SSTR::SStrCopy(szUsername, szText1, sizeof(szUsername));
     nUsernameLen += 0x15;
     Send(0x3d, (char*)&sha1Password, nUsernameLen);
     return 1;
@@ -170,20 +170,20 @@ int __fastcall SendChangePassword(char * szText1, char * szText2, char * szNewPa
     };
     static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 588, "frame group __frame0_t must reproduce the Ghidra frame layout");
     __frame0_t __frame0;
-    Storm::Source::SSTR::SStrCopy(__frame0.szPasswordLower, szText2, 0x100);
+    Storm::Source::SSTR::SStrCopy(__frame0.szPasswordLower, szText2, sizeof(__frame0.szPasswordLower));
     uint32_t nLen = Storm::Source::SSTR::SStrLen(__frame0.szPasswordLower);
     /* DWORD cchLength for CharLowerBuffA */ /* LPSTR lpsz for CharLowerBuffA */ CharLowerBuffA(__frame0.szPasswordLower, nLen);
     __frame0.dwTickCount.dwClientToken = GetTickCount();
     __frame0.dwTickCount.dwServerToken = g_nBNetServerToken;
     _net_sid::XSHA1((D2XSHA1Strc*)__frame0.dwTickCount.sHash, __frame0.szPasswordLower, nLen);
-    Storm::Source::SSTR::SStrCopy(__frame0.szPasswordLower, szNewPassword, 0x100);
+    Storm::Source::SSTR::SStrCopy(__frame0.szPasswordLower, szNewPassword, sizeof(__frame0.szPasswordLower));
     uint32_t nStrLen = Storm::Source::SSTR::SStrLen(__frame0.szPasswordLower);
     /* DWORD cchLength for CharLowerBuffA */ /* LPSTR lpsz for CharLowerBuffA */ CharLowerBuffA(__frame0.szPasswordLower, nStrLen);
     __frame0.dwClientToken = __frame0.dwTickCount.dwClientToken;
     __frame0.dwServerToken = __frame0.dwTickCount.dwServerToken;
     _net_sid::XSHA1(&__frame0.sha1OldCombined, (char*)&__frame0.dwTickCount, 0x1c);
     _net_sid::XSHA1(&__frame0.sha1NewPassword, __frame0.szPasswordLower, nStrLen);
-    nStrLen = Storm::Source::SSTR::SStrCopy(__frame0.szUsername, szText1, 0x100);
+    nStrLen = Storm::Source::SSTR::SStrCopy(__frame0.szUsername, szText1, sizeof(__frame0.szUsername));
     nStrLen += 0x31;
     Send(0x31, (char*)&__frame0.dwClientToken, nStrLen);
     return 1;
@@ -199,7 +199,7 @@ BOOL __fastcall SendReportVersion(uint32_t dwExeHash, uint32_t dwExeChecksum, ch
     sPacket.dwVersionByte = 0xe;
     sPacket.dwExeVersion = dwExeHash;
     sPacket.dwExeChecksum = dwExeChecksum;
-    Storm::Source::SSTR::SStrCopy(sPacket.szExeInfo, szExeInfoStr, 0x100);
+    Storm::Source::SSTR::SStrCopy(sPacket.szExeInfo, szExeInfoStr, sizeof(sPacket.szExeInfo));
     char* szFilenameCursor = sPacket.szExeInfo;
     szFilenameCursor = szFilenameCursor + strlen(szFilenameCursor) + 1;
     int32_t nSendLen = Send(7, (char*)&sPacket, (uint32_t)(uintptr_t)(szFilenameCursor + (0x15 - (intptr_t)(sPacket.szExeInfo + 1))));
@@ -607,7 +607,7 @@ void __fastcall StoreUserProfileData(uint8_t * pbProfileData, uint32_t nDataSize
     }
 
     gpBNetWriteUserData = 0;
-    gpBNetWriteUserData = D2_ALLOC_AT(nDataSize + 4, ".\\BnSend.cpp", 0x3bb);
+    gpBNetWriteUserData = D2_ALLOC_AT(nDataSize + sizeof(uint32_t), ".\\BnSend.cpp", 0x3bb);
     // A 4-byte length header ahead of the data (size_t was 8 bytes on a 64-bit target).
     *(uint32_t*)gpBNetWriteUserData = nDataSize;
     memcpy((void*)((char*)gpBNetWriteUserData + 4), pbProfileData, nDataSize);
@@ -703,7 +703,7 @@ uint32_t __fastcall SendWriteUserData(char * szAccount, uint32_t nCount, char * 
       nStringsSize += Storm::Source::SSTR::SStrLen(pszValues[nIdx]) + 1;
     }
 
-    uint32_t* pPacketBuf = (uint32_t*)D2_ALLOC_AT(nStringsSize + 8, ".\\BnSend.cpp", 0x4c4);
+    uint32_t* pPacketBuf = (uint32_t*)D2_ALLOC_AT(nStringsSize + 2 * sizeof(uint32_t), ".\\BnSend.cpp", 0x4c4);
     pPacketBuf[0] = 1;
     pPacketBuf[1] = nCount;
     char* szBufferOutput = (char*)(pPacketBuf + 2);
@@ -744,7 +744,7 @@ uint32_t __fastcall SendReadUserData(char * szAccount, uint32_t nCount, uint32_t
       nStringsSize = nStringsSize + 1 + nLen;
     }
 
-    char* pPacketBuf = (char*)D2_ALLOC_AT(nStringsSize + 0xc, ".\\BnSend.cpp", 0x506);
+    char* pPacketBuf = (char*)D2_ALLOC_AT(nStringsSize + 3 * sizeof(uint32_t), ".\\BnSend.cpp", 0x506);
     *(uint32_t*)pPacketBuf = 1;
     *(uint32_t*)(pPacketBuf + 4) = nCount;
     *(uint32_t*)(pPacketBuf + 8) = nRequestId;
@@ -1104,7 +1104,7 @@ void __fastcall GetBnetIp(char * szText, int32_t nBufferOutputLength) {
     BNGatewayAccess::Load(&ActualRealmInfo);
     int32_t bHasRegistryOverride = nBufferOutputLength;
     Storm::Source::SSTR::SStrCopy(szText, BNGatewayAccess::DNS(&ActualRealmInfo, ActualRealmInfo.nCurGatewayIdx), bHasRegistryOverride);
-    bHasRegistryOverride = Storm::Source::SReg::SRegLoadString("Diablo II", "BNETIP", 0, szRegistryBuf, 0x100);
+    bHasRegistryOverride = Storm::Source::SReg::SRegLoadString("Diablo II", "BNETIP", 0, szRegistryBuf, sizeof(szRegistryBuf));
     if (bHasRegistryOverride) {
       Storm::Source::SSTR::SStrCopy(szText, szRegistryBuf, nBufferOutputLength);
     }
@@ -1369,7 +1369,7 @@ int32_t __fastcall Send(uint8_t nPacketId, char * pBytes, uint32_t nSizeNoHeader
         }
 
         uint32_t nPacketSize = nSizeNoHeader + 4;
-        Storm::Source::SMem::SMemCopy(chRealPacket, chHeader, 4);
+        Storm::Source::SMem::SMemCopy(chRealPacket, chHeader, sizeof(chHeader));
         if (pBytes && nPacketSize < 0x2000) {
           Storm::Source::SMem::SMemCopy(chRealPacket + 4, pBytes, nSizeNoHeader);
         }
@@ -2431,7 +2431,7 @@ BOOL __fastcall SendGetFileTime(char * szText, uint32_t dwRequestId) {
     SID_C2S_GetFileTime dwFileTimeParam;
     dwFileTimeParam.dwRequestId = dwRequestId;
     dwFileTimeParam.dwUnknown = 0;
-    char* pEnd = dwFileTimeParam.szFilename + Storm::Source::SSTR::SStrCopy(dwFileTimeParam.szFilename, szText, 0x104) + 1;
+    char* pEnd = dwFileTimeParam.szFilename + Storm::Source::SSTR::SStrCopy(dwFileTimeParam.szFilename, szText, sizeof(dwFileTimeParam.szFilename)) + 1;
     Send(0x33, (char*)&dwFileTimeParam, (uint32_t)(pEnd - (char*)&dwFileTimeParam));
     return 1;
 }

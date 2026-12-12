@@ -1127,9 +1127,9 @@ void __stdcall InitFontSystem() {
     gppDC6FontCache = &gaFontCache[1].pFontDC6;
     memset(DisplayedTooltip.wszString, 0, sizeof(DisplayedTooltip.wszString));
     strcpy(szFontPath, "c");
-    D2Lang::toUnicode((uint16_t*)gwFontHeightDefault, szFontPath, 2);
+    D2Lang::toUnicode((uint16_t*)gwFontHeightDefault, szFontPath, _countof(gwFontHeightDefault));
     strcpy(szFontPath, "m");
-    D2Lang::toUnicode((uint16_t*)gnFontTableCharWidthCache, szFontPath, 2);
+    D2Lang::toUnicode((uint16_t*)gnFontTableCharWidthCache, szFontPath, _countof(gnFontTableCharWidthCache));
 }
 
 // 1.14d mac: 000476db

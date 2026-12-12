@@ -390,7 +390,7 @@ void sprintf(int32_t nMaxChars, uint16_t * wszDst, uint16_t * wszFmt, ...) {
           } else {
             _ultoa((uint32_t)nArg, szNumBuf, 10);
           }
-          D2Lang::toUnicode(wszNumBuf, szNumBuf, 0xf);
+          D2Lang::toUnicode(wszNumBuf, szNumBuf, _countof(wszNumBuf));
           const int nLen = UNICODE_WideLenInl(wszNumBuf);
           if (nLen + nCharCount + 1 >= nMaxChars) {
             return;
@@ -740,14 +740,14 @@ void __fastcall Personalize(uint16_t * wszText1, uint16_t * wszText2, uint16_t *
         Fog::File::CONTAINER_InitializeBuffer(wszChar, 2, 2, StringZeroOneWCHAR);
         strcpy(wszText1, wszSuffix);
         ::strcpy(szChar, "(");
-        win2Unicode(wszChar, szChar, 2);
+        win2Unicode(wszChar, szChar, _countof(wszChar));
         toUnicode(wszText1, wszChar);
         toUnicode(wszText1, wszText2);
         ::strcpy(szChar, ")");
-        win2Unicode(wszChar, szChar, 2);
+        win2Unicode(wszChar, szChar, _countof(wszChar));
         toUnicode(wszText1, wszChar);
         ::strcpy(szChar, " ");
-        win2Unicode(wszChar, szChar, 2);
+        win2Unicode(wszChar, szChar, _countof(wszChar));
         toUnicode(wszText1, wszChar);
         break;
       }
@@ -879,7 +879,7 @@ BOOL __fastcall loadSysMap(D2PoolManagerStrc * pMemory, char * szFilename) {
 
     pCursor += nVersionLen + 5;
     uint16_t* pnEntryCount = (uint16_t*)pCursor;
-    pCursor += 2;
+    pCursor += sizeof(*pnEntryCount);
     uint8_t* pnGroupCount = pCursor;
     pCursor += 1;
 
@@ -909,7 +909,7 @@ BOOL __fastcall loadSysMap(D2PoolManagerStrc * pMemory, char * szFilename) {
     for (int i = 0; i < *pnEntryCount; ++i) {
       pEntries[i].wCode = pCursor[0];
       pEntries[i].wUnicode = pCursor[2];
-      pCursor += 4;
+      pCursor += sizeof(D2UnicodeKamapEntryStrc);
     }
 
     if (gpUnicodeCodeToMapTable) {
@@ -924,7 +924,7 @@ BOOL __fastcall loadSysMap(D2PoolManagerStrc * pMemory, char * szFilename) {
 
     for (int i = 0; i < *pnEntryCount; ++i) {
       pwCodeToMapTable[i] = *(uint16_t*)pCursor;
-      pCursor += 2;
+      pCursor += sizeof(uint16_t);
     }
 
     gnUnicodeKamapEntryCount = *pnEntryCount;

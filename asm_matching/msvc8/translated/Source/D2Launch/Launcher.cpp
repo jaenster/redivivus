@@ -241,10 +241,10 @@ int __fastcall ShowOogErrorDialog(D2OogErrorDataStrc * pErrorData) {
         exit(-1);
       }
 
-      D2Lang::Unicode::UNISYS::win2Unicode(awszCharName, (char*)pErrorData->pCustomData, 0x200);
-      D2Lang::Unicode::UNISYS::strncpy(awszTitle, D2Lang::StrTable::strtable::GetLocaleString(0x147f), 0x200);
-      D2Lang::Unicode::UNISYS::strncpy(awszBody, D2Lang::StrTable::strtable::GetLocaleString(pErrorData->eErrorCode != OOG_ERROR_CHAR_NAME_DIALOG ? 0x2aa2 : 0x1450), 0x200);
-      D2Lang::Unicode::UNISYS::strncpy(awszFooter, D2Lang::StrTable::strtable::GetLocaleString(0x1451), 0x200);
+      D2Lang::Unicode::UNISYS::win2Unicode(awszCharName, (char*)pErrorData->pCustomData, _countof(awszCharName));
+      D2Lang::Unicode::UNISYS::strncpy(awszTitle, D2Lang::StrTable::strtable::GetLocaleString(0x147f), _countof(awszTitle));
+      D2Lang::Unicode::UNISYS::strncpy(awszBody, D2Lang::StrTable::strtable::GetLocaleString(pErrorData->eErrorCode != OOG_ERROR_CHAR_NAME_DIALOG ? 0x2aa2 : 0x1450), _countof(awszBody));
+      D2Lang::Unicode::UNISYS::strncpy(awszFooter, D2Lang::StrTable::strtable::GetLocaleString(0x1451), _countof(awszFooter));
       MainMenus::UIMenuCrashingCantTestIt(awszTitle, awszBody, awszCharName, awszFooter, MainMenus::UIMenuMainMenu);
       return 0;
       case OOG_ERROR_11:
@@ -327,7 +327,7 @@ int __fastcall ShowOogErrorDialog(D2OogErrorDataStrc * pErrorData) {
         gnBnetAccountLoginFailCount++;
       } else {
         gnBnetAccountLoginFailCount = 1;
-        Storm::Source::SSTR::SStrCopy(gszOogLastIniStringCache, MainMenus::D2IniData_launcher->szLastBnetAccount, 0x10);
+        Storm::Source::SSTR::SStrCopy(gszOogLastIniStringCache, MainMenus::D2IniData_launcher->szLastBnetAccount, sizeof(gszOogLastIniStringCache));
       }
 
       nTitleStrId = 0x147c;
@@ -366,7 +366,7 @@ int __fastcall ShowOogErrorDialog(D2OogErrorDataStrc * pErrorData) {
       break;
       case OOG_ERROR_CUSTOM_MESSAGE:
         D2Lang::Unicode::UNISYS::StringConvertCharToWchar(awszBody, (char*)pErrorData->pCustomData, 0x200);
-      D2Lang::Unicode::UNISYS::strncpy(awszTitle, D2Lang::StrTable::strtable::GetLocaleString(0x147c), 0x200);
+      D2Lang::Unicode::UNISYS::strncpy(awszTitle, D2Lang::StrTable::strtable::GetLocaleString(0x147c), _countof(awszTitle));
       MainMenus::UIMenuCreatePopupWithContent(awszTitle, awszBody, MainMenus::UIMenuMainMenuAgain);
       return 0;
       default:
@@ -376,12 +376,12 @@ int __fastcall ShowOogErrorDialog(D2OogErrorDataStrc * pErrorData) {
       nPopupType = 2;
     }
 
-    D2Lang::Unicode::UNISYS::strncpy(awszBody, D2Lang::StrTable::strtable::GetLocaleString(nBodyStrId), 0x200);
+    D2Lang::Unicode::UNISYS::strncpy(awszBody, D2Lang::StrTable::strtable::GetLocaleString(nBodyStrId), _countof(awszBody));
     if (nFooterStrId != -1) {
-      D2Lang::Unicode::UNISYS::strncpy(awszFooter, D2Lang::StrTable::strtable::GetLocaleString((uint16_t)nFooterStrId), 0x200);
+      D2Lang::Unicode::UNISYS::strncpy(awszFooter, D2Lang::StrTable::strtable::GetLocaleString((uint16_t)nFooterStrId), _countof(awszFooter));
     }
     if (nTitleStrId != -1) {
-      D2Lang::Unicode::UNISYS::strncpy(awszTitle, D2Lang::StrTable::strtable::GetLocaleString((uint16_t)nTitleStrId), 0x200);
+      D2Lang::Unicode::UNISYS::strncpy(awszTitle, D2Lang::StrTable::strtable::GetLocaleString((uint16_t)nTitleStrId), _countof(awszTitle));
     }
     if (!nPopupType) {
       MainMenus::ShowPopupWithCancel(awszBody, pfnOnClose);
@@ -738,9 +738,9 @@ void __fastcall DeleteCharacterFiles(D2CharSelStrc * pCharSel, char * szSubdirec
 
     Fog::Source::SFile::GetAndCreateSavePath(szSavePath, 0x104);
     if (szSubdirectory && *szSubdirectory != '\0') {
-      Storm::Source::SSTR::SStrPrintf(szSubdirPath, 0x104, "%s%s\\", szSavePath, szSubdirectory);
+      Storm::Source::SSTR::SStrPrintf(szSubdirPath, sizeof(szSubdirPath), "%s%s\\", szSavePath, szSubdirectory);
       Fog::Source::SFile::SafeCreateDirectoryTree(szSubdirPath);
-      Storm::Source::SSTR::SStrCopy(szSavePath, szSubdirPath, 0x104);
+      Storm::Source::SSTR::SStrCopy(szSavePath, szSubdirPath, sizeof(szSavePath));
     }
 
     sprintf(szSearchPattern, "%s%s.*", szSavePath, pCharSel->szCharname);

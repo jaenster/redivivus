@@ -1007,7 +1007,7 @@ BOOL __fastcall ItemApplyPercentRestoration(::SGAMEDATA * pGame, D2UnitStrc * pU
 
     BOOL bApplied = FALSE;
     BOOL bHpModified = FALSE;
-    for (int i = 0; i < 3; ++i) {
+    for (int i = 0; i < (int)_countof(pItemTxt->wStat); ++i) {
       const eD2UnitStat eUnitStat = (eD2UnitStat)pItemTxt->wStat[i];
       D2ItemStatCostTxt* pStatCost = SKILLITEM_GetItemStatCostLine(eUnitStat);
       if (pStatCost && (int)(uint32_t)pStatCost->maxstat < D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {

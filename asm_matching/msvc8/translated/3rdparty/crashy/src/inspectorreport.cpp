@@ -75,7 +75,7 @@ bool Report::open(char * szFileName) {
       }
     }
 
-    int nLen = internal::snprintf(szReportDir, 0x400, "%s/%04d-%02d-%02d %02d.%02d.%02d", gszCrashLogTempDir, localTime.tm_year + 0x76c, localTime.tm_mon + 1, localTime.tm_mday, localTime.tm_hour, localTime.tm_min, localTime.tm_sec);
+    int nLen = internal::snprintf(szReportDir, sizeof(szReportDir), "%s/%04d-%02d-%02d %02d.%02d.%02d", gszCrashLogTempDir, localTime.tm_year + 0x76c, localTime.tm_mon + 1, localTime.tm_mday, localTime.tm_hour, localTime.tm_min, localTime.tm_sec);
     // codegen-chosen: compared against the buffer size itself, which the original keeps in ESI for both calls
     if (nLen + 1U > 0x400) {
       return false;
@@ -84,7 +84,7 @@ bool Report::open(char * szFileName) {
       return false;
     }
 
-    nLen = internal::snprintf(szFilePath, 0x400, "%s/%s", szReportDir, szFileName);
+    nLen = internal::snprintf(szFilePath, sizeof(szFilePath), "%s/%s", szReportDir, szFileName);
     if (nLen + 1U > 0x400) {
       return false;
     }

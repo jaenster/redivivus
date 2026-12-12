@@ -584,7 +584,7 @@ void __fastcall DeleteOldLogFiles(char * szLogPrefix) {
     szLogDir[0] = '\0';
     BOOL BVar1 = Debug::FileToolsGetExecutableFolderPath(szLogDir, 0x1000);
     if (BVar1) {
-      Storm::Source::SSTR::SStrPack(szLogDir, "\\", 0x1000);
+      Storm::Source::SSTR::SStrPack(szLogDir, "\\", sizeof(szLogDir));
       SafeCreateDirectoryTree(szLogDir);
     }
 
@@ -595,7 +595,7 @@ void __fastcall DeleteOldLogFiles(char * szLogPrefix) {
     int nJulianDay = nTodayJulian - 5;
     for (int iCount = 0; iCount < 10; iCount++) {
       GregorianCalendarFromJulian(nJulianDay, (int*)&nYear, (int*)&nMonth, (int*)&nDay);
-      Storm::Source::SSTR::SStrPrintf(szFilePath, 0x1000, "%s%s%02d%02d%02d.txt", szLogDir, szFileNamePrefix, (int)nYear % 100, nMonth, nDay);
+      Storm::Source::SSTR::SStrPrintf(szFilePath, sizeof(szFilePath), "%s%s%02d%02d%02d.txt", szLogDir, szFileNamePrefix, (int)nYear % 100, nMonth, nDay);
       /* LPCSTR lpFileName for DeleteFileA */ DeleteFileA(szFilePath);
       nJulianDay--;
     }

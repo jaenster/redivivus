@@ -126,11 +126,11 @@ void __fastcall BuildJungle(D2DrlgLevelStrc * pLevel) {
         Outdoors::SpawnOutdoorLevelPresetEx(pLevel, 0, nYCell * 4, 0x23d, (uint32_t)!*(int*)((char*)pLevel->pAutomapEx + nLevelHeightCells * nLevelWidthCells * 4 - 4), 0);
         nPresetArrayIdx += 2;
       } else if (pLevel->eD2LevelId == 0x4e && !nYCell) {
-        Outdoors::SpawnOutdoorLevelPresetEx(pLevel, 0, 0, 0x23e, (uint32_t)!*(int*)((char*)pLevel->pAutomapEx + 4), 0);
+        Outdoors::SpawnOutdoorLevelPresetEx(pLevel, 0, 0, 0x23e, (uint32_t)!((int*)pLevel->pAutomapEx)[1], 0);
         nPresetArrayIdx += 2;
       } else {
         for (nXCell = 0; nXCell < nLevelWidthCells; nXCell++) {
-          nLevelPrestId = *(int*)((char*)pLevel->pAutomapEx + nPresetArrayIdx * 4);
+          nLevelPrestId = ((int*)pLevel->pAutomapEx)[nPresetArrayIdx];
           nPresetArrayIdx++;
           nRand = -1;
           if (nLevelPrestId > 0x23e) {

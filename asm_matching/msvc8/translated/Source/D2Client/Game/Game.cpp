@@ -1729,7 +1729,7 @@ void __fastcall CharName(D2IniConfigStrc * pIniConfig) {
 // Apply realm selection from config.
 // 1.14d mac: 00071b6c
 void __fastcall GameRealm(D2IniConfigStrc * pIniConfig) {
-    Storm::Source::SSTR::SStrCopy(RealmName, pIniConfig->szREALM, 0x20);
+    Storm::Source::SSTR::SStrCopy(RealmName, pIniConfig->szREALM, sizeof(RealmName));
 }
 
 // Set arena flags from config.

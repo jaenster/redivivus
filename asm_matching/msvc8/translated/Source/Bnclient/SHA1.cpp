@@ -77,7 +77,7 @@ void __fastcall SHA1Update(D2BnSha1ContextStrc * context, void * data, uint32_t 
         context->nBitCountHigh++;
     context->nBitCountHigh += (len >> 29);
     if ((j + len) > 63) {
-        memcpy(&context->abyBlock[j], data, (i = 64 - j));
+        memcpy(&context->abyBlock[j], data, (i = sizeof(context->abyBlock) - j));
         sSHA1Transform(context->aState, (uint32_t *)context->abyBlock);
         for (; i + 63 < len; i += 64) {
             sSHA1Transform(context->aState, (uint32_t *)&((unsigned char *)data)[i]);

@@ -2394,7 +2394,7 @@ void __stdcall UIMenuCantTestItBeacuseItCrash() {
     uint16_t* wszLevel = &aLevel[0].wChar;
     uint8_t nLevel = OOGUtilities::D2IniData_multiplayer->nSelCharLevel;
     sprintf(szText, " %d ", nLevel ? nLevel : 1);
-    D2Lang::Unicode::UNISYS::win2Unicode(wszLevel, szText, 9);
+    D2Lang::Unicode::UNISYS::win2Unicode(wszLevel, szText, _countof(aLevel) - 1);
     D2Lang::Unicode::UNISYS::strcpy(wszLevelLine, D2Lang::StrTable::strtable::GetLocaleString(0xfd9));
     D2Lang::Unicode::UNISYS::toUnicode(wszLevelLine, wszLevel);
     D2Lang::Unicode::UNISYS::toUnicode(wszLevelLine, wszClassName);
@@ -3093,7 +3093,7 @@ void __stdcall ClearLadderBoard() {
     awszDash[0] = L'\0';
     awszDash[1] = 0;
     sprintf(szDash, "-");
-    D2Lang::Unicode::UNISYS::win2Unicode(awszDash, szDash, 2);
+    D2Lang::Unicode::UNISYS::win2Unicode(awszDash, szDash, _countof(awszDash));
     D2Win::Src::D2WinTextBox::AddLines(g_pLadderBoardTextBox, awszDash, gnLadderListRowCount, 4, false);
     D2Win::Src::D2WinTextBox::ScrollToLine(g_pLadderBoardTextBox, 0);
     gnLadderScrollPos = -2;
@@ -3532,7 +3532,7 @@ int __stdcall HandleTabCompletion(::D2WinEditBox * pEditBox, int nSize, char * s
         strncpy(szArgRemainder, &szInputText[nSize], nTextLength - nSize);
         szArgRemainder[nTextLength - nSize] = '\0';
         sprintf(szInputText, "%s%s%s", szArgPrefix, szChannelName, szArgRemainder);
-        D2Lang::Unicode::UNISYS::win2Unicode(wszResult, szInputText, 0x100);
+        D2Lang::Unicode::UNISYS::win2Unicode(wszResult, szInputText, _countof(wszResult));
         D2Win::Src::D2WinEditBox::SetTextWide(gpChatDlgInputEditBox, wszResult);
       }
       return 0;
@@ -3873,8 +3873,8 @@ void __fastcall HandleChatListClick(int32_t nStartRank, int32_t nRankCount, int3
       }
 
       OOGUtilities::GetProfileCharacterName(sScratch);
-      D2Lang::Unicode::UNISYS::win2Unicode(wszNamePart, "Player \'%s\' is not on the ladder.", 0x100);
-      D2Lang::Unicode::UNISYS::win2Unicode(wszEmptyMsg, sScratch, 0x100);
+      D2Lang::Unicode::UNISYS::win2Unicode(wszNamePart, "Player \'%s\' is not on the ladder.", _countof(wszNamePart));
+      D2Lang::Unicode::UNISYS::win2Unicode(wszEmptyMsg, sScratch, _countof(wszEmptyMsg));
       D2Lang::Unicode::UNISYS::sprintf(0x100, sRowBuf.wszCell, wszNamePart, wszEmptyMsg);
       UIMenuDrawSpecificJoinGameError(sRowBuf.wszCell, nullptr);
       return;
@@ -4407,7 +4407,7 @@ int __stdcall JoinDefaultChannel(D2ControlMsg * pControlMsg) {
       pNetworkUnknown->pfnNewsShutdown();
       ChatDlg::EnqueueClearMessage();
       ChatDlg::CreateAllForms();
-      int32_t bRegLoaded = Storm::Source::SReg::SRegLoadString("Diablo II", "Default Channel", 0, szDefaultChannel, 0x20);
+      int32_t bRegLoaded = Storm::Source::SReg::SRegLoadString("Diablo II", "Default Channel", 0, szDefaultChannel, sizeof(szDefaultChannel));
       char* szChannelName;
       if (bRegLoaded) {
         szChannelName = szDefaultChannel;
@@ -5085,7 +5085,7 @@ static uint32_t sHandleReplyCommand(char * szText, char * szCommand) {
           ChatDlgWideChar aOutput[0x100];
           uint16_t* wszOutputBuffer = &aOutput[0].wChar;
           sprintf(szMessageBuffer, "Nobody to reply to!");
-          D2Lang::toUnicode(wszOutputBuffer, szMessageBuffer, 0x100);
+          D2Lang::toUnicode(wszOutputBuffer, szMessageBuffer, _countof(aOutput));
           if (gpChatMessagesTextBox) {
             D2Win::Src::D2WinTextBox::SetText(gpChatMessagesTextBox, wszOutputBuffer, 1, false, 1);
           }
@@ -5101,7 +5101,7 @@ static uint32_t sHandleReplyCommand(char * szText, char * szCommand) {
           uint16_t wszOutputBuffer[0x100];
           Fog::File::CONTAINER_InitializeBuffer(wszOutputBuffer, 2, 0x100, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
           sprintf(szMessageBuffer, "Correct usage is: %s (message)", szCommand);
-          D2Lang::toUnicode(wszOutputBuffer, szMessageBuffer, 0x100);
+          D2Lang::toUnicode(wszOutputBuffer, szMessageBuffer, _countof(wszOutputBuffer));
           if (gpChatMessagesTextBox) {
             D2Win::Src::D2WinTextBox::SetText(gpChatMessagesTextBox, wszOutputBuffer, 1, false, 1);
           }
@@ -5192,7 +5192,7 @@ void __fastcall HandleChatCommands(char * szText) {
         return;
       }
 
-      D2Lang::toUnicode(wszNameWide, szName, 0x22);
+      D2Lang::toUnicode(wszNameWide, szName, _countof(wszNameWide));
       if (D2Common::Chat::Ignorelist::GetIgnorelist()->AddByPattern(szName)) {
         D2Lang::Unicode::UNISYS::sprintf(0x208, wszFormatBuffer, D2Lang::StrTable::strtable::GetLocaleString(0x2ba3), wszNameWide);
       } else {
@@ -5212,7 +5212,7 @@ void __fastcall HandleChatCommands(char * szText) {
       Fog::File::CONTAINER_InitializeBuffer(wszOutputBuffer, 2, 0x208, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
       Fog::File::CONTAINER_InitializeBuffer(wszNameWide, 2, 0x22, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
       sParseCommandArgument(0x11, szText, szName);
-      D2Lang::toUnicode(wszNameWide, szName, 0x22);
+      D2Lang::toUnicode(wszNameWide, szName, _countof(wszNameWide));
       if (D2Common::Chat::Ignorelist::GetIgnorelist()->RemoveByPattern(szName)) {
         D2Lang::Unicode::UNISYS::sprintf(0x208, wszFormatBuffer, D2Lang::StrTable::strtable::GetLocaleString(0x2ba5), wszNameWide);
       } else {
@@ -5254,7 +5254,7 @@ void __fastcall HandleChatCommands(char * szText) {
 
     if (!sSomeStrCompare(szText, "/home")) {
       char szChannelName[0x20];
-      if (Storm::Source::SReg::SRegLoadString("Diablo II", "Default Channel", 0, szChannelName, 0x20)) {
+      if (Storm::Source::SReg::SRegLoadString("Diablo II", "Default Channel", 0, szChannelName, sizeof(szChannelName))) {
 #if !defined(_WIN32) && D2_OS_MAC
         pNetworkUnknown->pfnSendJoinChannel(szChannelName, 0, 0);
 #endif

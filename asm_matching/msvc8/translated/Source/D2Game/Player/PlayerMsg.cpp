@@ -2281,12 +2281,12 @@ eD2ServerIncomingStatus __fastcall ReceiveOverheadMessage(::SGAMEDATA * pGame, D
     if (nSize >= 0x4 && nSize <= 0x113) {
       uint32_t szMsgFiltered = Storm::Source::SSTR::SStrLen(pPacket->szMsg);
       if ((int)szMsgFiltered > 0) {
-        Storm::Source::SSTR::SStrCopy(szMessage, pPacket->szMsg, 0x100);
+        Storm::Source::SSTR::SStrCopy(szMessage, pPacket->szMsg, sizeof(szMessage));
         if ((int)szMsgFiltered >= 0x100) {
           return SERVERSTATUS_BAD_DATA;
         }
 
-        Storm::Source::SSTR::SStrCopy(szSenderName, pPacket[1].szMsg + (szMsgFiltered - 3), 0x10);
+        Storm::Source::SSTR::SStrCopy(szSenderName, pPacket[1].szMsg + (szMsgFiltered - 3), sizeof(szSenderName));
         pEscapeChar = Storm::Source::SSTR::SStrChr(szMessage, -1);
         if (!pEscapeChar) {
           if (pUnit && pUnit->pHoverText) {
@@ -2435,14 +2435,14 @@ eD2ServerIncomingStatus __fastcall ReceiveChatMessage(::SGAMEDATA * pGame, D2Uni
     sChatMsg.nMessageType = pPacket->nMsgId;
     sChatMsg.nLocale = pPacket->nMsgType;
     char* pCursor = (char*)&pPacket->nLocale;
-    Storm::Source::SSTR::SStrCopy(sChatMsg.szMessage, pCursor, 0x100);
+    Storm::Source::SSTR::SStrCopy(sChatMsg.szMessage, pCursor, sizeof(sChatMsg.szMessage));
     int nMsgLen = Storm::Source::SSTR::SStrLen(pCursor);
     if (nMsgLen >= 0x100 || nMsgLen + 4 >= (int)nSize) {
       return SERVERSTATUS_BAD_DATA;
     }
 
     pCursor += nMsgLen + 1;
-    Storm::Source::SSTR::SStrCopy(sChatMsg.szTarget, pCursor, 0x10);
+    Storm::Source::SSTR::SStrCopy(sChatMsg.szTarget, pCursor, sizeof(sChatMsg.szTarget));
     Storm::Source::SSTR::SStrLen(pCursor);
     D2ClientStrc* pSenderClient = UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrMsg.cpp", 0x9e7);
     char* szSenderName = GAME::Clients::GetCharName(pSenderClient);
@@ -4382,7 +4382,7 @@ static BOOL __stdcall sRelocateAndApplySyncWarp(::SGAMEDATA * pGame, D2UnitStrc 
     int nDelayFrames = 0x7d;
     if (GAME::Clients::CheckSyncWarpRateExceeded(pGame, pUnit) && pGame->nGameType == SGAMETYPE_BNET_HOST) {
       int nRoll = D2_SeedRoll(&pUnit->sSeed) % 100;
-      for (int i = 0; i < 3; i++) {
+      for (int i = 0; i < (int)_countof(gaWarpOffsetTable); i++) {
         if (nRoll < gaWarpOffsetTable[i].nChancePct) {
           nDelayFrames = gaWarpOffsetTable[i].nOffset;
           break;
@@ -4943,7 +4943,7 @@ void __fastcall BroadcastPlayerSlain(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
     packet0x5a.szName2[0] = '\0';
     char* szCharName = GAME::Clients::GetCharName(UNIT::SUnit::UnitGetClient(pVictim, ".\\PLAYER\\PlrMsg.cpp", 0x19c9));
     if (Storm::Source::SSTR::SStrLen(szCharName)) {
-      Storm::Source::SSTR::SStrCopy(packet0x5a.szName1, szCharName, 0x10);
+      Storm::Source::SSTR::SStrCopy(packet0x5a.szName1, szCharName, sizeof(packet0x5a.szName1));
     } else {
       packet0x5a.szName1[0] = '\0';
     }
@@ -4955,9 +4955,9 @@ void __fastcall BroadcastPlayerSlain(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
 
     switch (eUnitType) {
       case UNIT_PLAYER:
-        Storm::Source::SSTR::SStrCopy(szKillerName, GAME::Clients::GetCharName(UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrMsg.cpp", 0x19db)), 0x10);
+        Storm::Source::SSTR::SStrCopy(szKillerName, GAME::Clients::GetCharName(UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrMsg.cpp", 0x19db)), sizeof(szKillerName));
         if (Storm::Source::SSTR::SStrLen(szKillerName)) {
-          Storm::Source::SSTR::SStrCopy(packet0x5a.szName2, szKillerName, 0x10);
+          Storm::Source::SSTR::SStrCopy(packet0x5a.szName2, szKillerName, sizeof(packet0x5a.szName2));
         }
         break;
       case UNIT_MONSTER:

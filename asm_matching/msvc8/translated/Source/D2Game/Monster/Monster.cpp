@@ -611,7 +611,7 @@ static void __stdcall sInitStats(::SGAMEDATA * pGame, D2RoomStrc * pRoom, D2Mons
     }
 
     pUnit->pSkillsList = D2Common::Skills::CreateSkillsList(pGame->pMemoryPool);
-    for (int i = 0; i < 8; i++) {
+    for (int i = 0; i < (int)_countof(pMonStatsTxt->aSkill); i++) {
       if (pMonStatsTxt->aSkill[i] >= 0) {
         int8_t nSkillLevel = pMonStatsTxt->aSkLvl[i];
         if (nSkillLevel > 0) {
@@ -634,7 +634,7 @@ static void __stdcall sInitStats(::SGAMEDATA * pGame, D2RoomStrc * pRoom, D2Mons
 
     D2MonPropTxt* pMonPropTxt = GetMonPropTxtRecord(UnitGetClass(pUnit));
     if (pMonPropTxt) {
-      for (int i = 0; i < 6; i++) {
+      for (int i = 0; i < (int)_countof(pMonPropTxt->entry[nDifficulty]); i++) {
         D2MonPropTxtEntry* pPropEntry = &pMonPropTxt->entry[nDifficulty][i];
         if (pPropEntry->prop < 0) {
           break;

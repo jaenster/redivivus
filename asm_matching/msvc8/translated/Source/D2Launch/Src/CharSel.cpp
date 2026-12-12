@@ -431,7 +431,7 @@ void __stdcall DrawLocalCharsInSelectionScreen() {
           char szNameBuf[100];
           uint16_t wszClassName[100];
           szNameBuf[0] = '\0';
-          for (int j = 0; j < 100; j++) {
+          for (int j = 0; j < (int)_countof(wszClassName); j++) {
             wszClassName[j] = 0;
           }
 
@@ -455,7 +455,7 @@ void __stdcall DrawLocalCharsInSelectionScreen() {
           D2Win::Src::D2WinTextBox::SetTextFromAnsi(gaCharSelScreenSlotControls[nRow], szNameBuf, bHardcore ? 1 : 4);
           sGetClassNameString(pCharSel->ePlayerClassID, wszClassName);
           uint16_t wszLineBuf[100];
-          for (int j = 0; j < 100; j++) {
+          for (int j = 0; j < (int)_countof(wszLineBuf); j++) {
             wszLineBuf[j] = 0;
           }
 
@@ -472,7 +472,7 @@ void __stdcall DrawLocalCharsInSelectionScreen() {
           wszLevelStr[9] = 0;
 
           sprintf(szNameBuf, " %d ", pCharSel->nLevel);
-          D2Lang::Unicode::UNISYS::win2Unicode(wszLevelStr, szNameBuf, 9);
+          D2Lang::Unicode::UNISYS::win2Unicode(wszLevelStr, szNameBuf, _countof(wszLevelStr) - 1);
           D2Lang::Unicode::UNISYS::strcpy(wszLineBuf, D2Lang::StrTable::strtable::GetLocaleString(0xfd9));
           D2Lang::Unicode::UNISYS::toUnicode(wszLineBuf, wszLevelStr);
           D2Lang::Unicode::UNISYS::toUnicode(wszLineBuf, wszClassName);
@@ -596,7 +596,7 @@ void __stdcall DrawLocalCharsInSelectionScreen0() {
             char szText[100];
             szText[0] = '\0';
             uint16_t wszClassName[100];
-            for (int i = 0; i < 100; i++) {
+            for (int i = 0; i < (int)_countof(wszClassName); i++) {
               wszClassName[i] = 0;
             }
             const int bExpansion = pCharEntry->nCharacterFlags & 0x20;
@@ -611,7 +611,7 @@ void __stdcall DrawLocalCharsInSelectionScreen0() {
             D2Win::Src::D2WinTextBox::SetTextFromAnsi(gaCharSelScreenSlotControls[nRow], szText, bHardcore ? 1 : 4);
             sGetClassNameString((uint32_t)pCharEntry->ePlayerClassID, wszClassName);
             uint16_t wszLineBuf[100];
-            for (int i = 0; i < 100; i++) {
+            for (int i = 0; i < (int)_countof(wszLineBuf); i++) {
               wszLineBuf[i] = 0;
             }
             uint16_t wszLevelStr[10];
@@ -626,7 +626,7 @@ void __stdcall DrawLocalCharsInSelectionScreen0() {
             wszLevelStr[8] = 0;
             wszLevelStr[9] = 0;
             sprintf(szText, " %d ", (uint32_t)pCharEntry->nLevel);
-            D2Lang::Unicode::UNISYS::win2Unicode(wszLevelStr, szText, 9);
+            D2Lang::Unicode::UNISYS::win2Unicode(wszLevelStr, szText, _countof(wszLevelStr) - 1);
             D2Lang::Unicode::UNISYS::strcpy(wszLineBuf, D2Lang::StrTable::strtable::GetLocaleString(0xfd9));
             D2Lang::Unicode::UNISYS::toUnicode(wszLineBuf, wszLevelStr);
             D2Lang::Unicode::UNISYS::toUnicode(wszLineBuf, wszClassName);
@@ -694,7 +694,7 @@ static BOOL __stdcall sSaveFileParseSaveData(char * szRealmName, char * szCharac
     for (i = 0; i < 11; i++) {
       pNewCharSel->abEquipSlot1[i] = *pbData++;
     }
-    for (; i < 16; i++) {
+    for (; i < (int)_countof(pNewCharSel->abEquipSlot1); i++) {
       pNewCharSel->abEquipSlot1[i] = 0xff;
     }
 
@@ -703,7 +703,7 @@ static BOOL __stdcall sSaveFileParseSaveData(char * szRealmName, char * szCharac
     for (i = 0; i < 11; i++) {
       pNewCharSel->abEquipSlot2[i] = *pbData++;
     }
-    for (; i < 16; i++) {
+    for (; i < (int)_countof(pNewCharSel->abEquipSlot2); i++) {
       pNewCharSel->abEquipSlot2[i] = 0xff;
     }
 
@@ -719,7 +719,7 @@ static BOOL __stdcall sSaveFileParseSaveData(char * szRealmName, char * szCharac
     pNewCharSel->bField_0x32f = pNewCharSel->bField_0x32f == 0xff ? 0 : pNewCharSel->bField_0x32f;
     pNewCharSel->bField_0x330 = *pbData++;
     pNewCharSel->bField_0x330 = pNewCharSel->bField_0x330 == 0xff ? 0 : pNewCharSel->bField_0x330;
-    strncpy(pNewCharSel->szGuildTag, (char*)pbData, 3);
+    strncpy(pNewCharSel->szGuildTag, (char*)pbData, sizeof(pNewCharSel->szGuildTag));
 
     eD2PlayerClassID nClass = pNewCharSel->ePlayerClassID;
     int32_t nMode = 5;
@@ -733,7 +733,7 @@ static BOOL __stdcall sSaveFileParseSaveData(char * szRealmName, char * szCharac
 
     pNewCharSel->pCharSelCompStrc = D2Win::Src::D2Comp::AllocCharSelectComponent(nClass, nMode, pNewCharSel->abEquipSlot1, (char*)pNewCharSel->abEquipSlot2);
     if (!pNewCharSel->pCharSelCompStrc) {
-      for (int j = 0; j < 16; j++) {
+      for (int j = 0; j < (int)_countof(pNewCharSel->abEquipSlot1); j++) {
         pNewCharSel->abEquipSlot1[j] = 0;
         pNewCharSel->abEquipSlot2[j] = 0xff;
       }
@@ -1514,7 +1514,7 @@ BOOL __stdcall InitRealmSelection() {
           gpControlRealmSelectDropdown = MainMenus::FormsCreateAnyFormFromListExEx(0x6b);
           gpControlCharSelList = (::D2WinTextBox*)MainMenus::FormsCreateAnyFormFromListExEx(0x6c);
           D2Win::Src::D2WinTextBox::SetText((::D2WinTextBox*)MainMenus::FormsCreateAnyFormFromListExEx(0x6a), D2Lang::StrTable::strtable::GetLocaleString(0x2b32), 4, false, 0);
-          if (!Storm::Source::SReg::SRegLoadString("Diablo II", "Preferred Realm", 0, PreferredClosedRealm, 0x100) || !sFindRealmByName(PreferredClosedRealm)) {
+          if (!Storm::Source::SReg::SRegLoadString("Diablo II", "Preferred Realm", 0, PreferredClosedRealm, sizeof(PreferredClosedRealm)) || !sFindRealmByName(PreferredClosedRealm)) {
             D2BNetGatewayAccessStr* pBNetGateway = (D2BNetGatewayAccessStr*)Launcher::gpBNetCallbacks->pfnBnetLoadAndReturn();
             const int nGatewayIdx = pBNetGateway->nCurGatewayIdx;
             Storm::Source::SSTR::SStrCopy(PreferredClosedRealm, Bnclient::BNGatewayAccess::Realm(pBNetGateway, nGatewayIdx), 0x7fffffff);
@@ -1562,7 +1562,7 @@ int __stdcall CreateCharEntry(uint16_t * wszCharName, uint16_t * wszCommandStrin
     pCharSel->bField_0x330 = 0;
     pCharSel->pCharSelCompStrc = 0;
     pCharSel->pNext = 0;
-    for (int i = 0; i < 16; i++) {
+    for (int i = 0; i < (int)_countof(pCharSel->abEquipSlot1); i++) {
       pCharSel->abEquipSlot1[i] = 0;
       pCharSel->abEquipSlot2[i] = 0xff;
     }
@@ -2074,7 +2074,7 @@ void __stdcall UIMenuCharacterSelectAllGameTypes() {
       gpControlCharSelList = (::D2WinTextBox*)MainMenus::FormsCreateAnyFormFromListExEx(0x68);
       D2Win::Src::D2WinTextBox::SetText((::D2WinTextBox*)MainMenus::FormsCreateAnyFormFromListExEx(0x66), D2Lang::StrTable::strtable::GetLocaleString(0x2b32) /* Current Realm */, 4, false, 0);
       bIsExpansion = 0;
-      if (Storm::Source::SReg::SRegLoadString("Diablo II", "Preferred Realm", 0, PreferredClosedRealm, 0x100)) {
+      if (Storm::Source::SReg::SRegLoadString("Diablo II", "Preferred Realm", 0, PreferredClosedRealm, sizeof(PreferredClosedRealm))) {
         bIsExpansion = sFindRealmByName(PreferredClosedRealm);
       }
 
@@ -2199,7 +2199,7 @@ BOOL __stdcall HandleUpdateToExpansion(D2ControlMsg * pControlMsg) {
             } else {
               Fog::File::CONTAINER_InitializeBuffer(awszFormattedMsg, 2, 0x100, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
               Fog::File::CONTAINER_InitializeBuffer(awszCharName, 2, 0x100, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
-              D2Lang::Unicode::UNISYS::win2Unicode(awszCharName, pSelectedCharacter->szCharname, 0x100);
+              D2Lang::Unicode::UNISYS::win2Unicode(awszCharName, pSelectedCharacter->szCharname, _countof(awszCharName));
               D2Lang::Unicode::UNISYS::sprintf(0x100, awszFormattedMsg, D2Lang::StrTable::strtable::GetLocaleString(0x2b89), awszCharName);
               MainMenus::ShowPopupWithCancel(awszFormattedMsg, CharSel::UIMenuCharacterSelectAllGameTypes);
             }

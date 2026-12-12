@@ -4444,7 +4444,7 @@ BOOL __fastcall WeaponSwap(::SGAMEDATA * pGame, D2UnitStrc * pUnit, BOOL * pbSwa
       UnequipItemStats(pGame, aSwapSlots[1].pItem, pUnit, 0, 1);
     }
 
-    for (i = 0; i < 4; ++i) {
+    for (i = 0; i < (int)_countof(aSwapSlots); ++i) {
       if (aSwapSlots[i].pItem) {
         if (i < 2) {
           D2Common::INVENTORY::Inventory::SwapPrimaryWeaponOnRemoval(pInventory, aSwapSlots[i].pItem);
@@ -4468,7 +4468,7 @@ BOOL __fastcall WeaponSwap(::SGAMEDATA * pGame, D2UnitStrc * pUnit, BOOL * pbSwa
       }
     }
 
-    for (i = 0; i < 4; ++i) {
+    for (i = 0; i < (int)_countof(aSwapSlots); ++i) {
       D2UnitStrc* pItem = aSwapSlots[i].pItem;
       if (pItem) {
         if (!D2Common::INVENTORY::Inventory::GetItemAtBodyLoc(pInventory, pItem, aSwapSlots[i].eTargetBodyLoc)) {

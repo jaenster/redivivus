@@ -668,7 +668,7 @@ void __fastcall InitMonsterUnit(D2UnitStrc * pUnit, D2RoomStrc * pRoom, int32_t 
     MonUnique::ApplyModifierEffects(pUnit);
     D2DifficultyLevelsTxt* pDifficultyLevels = D2Common::DATATBLS::DataTbls::GetDifficultyLevels(nDifficulty);
     const int nSkillBonus = pDifficultyLevels->MonsterSkillBonus;
-    for (int i = 0; i < 8; i++) {
+    for (int i = 0; i < (int)(sizeof(pMonStatsTxt->aSkill) / sizeof(pMonStatsTxt->aSkill[0])); i++) {
       if (pMonStatsTxt->aSkill[i] >= 0 && pMonStatsTxt->aSkLvl[i] > 0) {
         D2Common::Skills::AddSkill(pUnit, pMonStatsTxt->aSkill[i], pMonStatsTxt->aSkLvl[i] + nSkillBonus, 1, ".\\UNIT\\Monster.cpp", 0x23f);
         D2Common::Skills::SetSkillMode(D2Common::Skills::GetSkillByEnum(pUnit, pMonStatsTxt->aSkill[i]), pMonStatsTxt->aSkMode[i]);
@@ -823,7 +823,7 @@ void __fastcall TransformToClassId(D2UnitStrc * pUnit, int32_t nClassId) {
     InitLightMap(pUnit);
     MonUnique::ApplyModifierEffects(pUnit);
     pUnit->pSkillsList = D2Common::Skills::CreateSkillsList(nullptr);
-    for (int nSkill = 0; nSkill < 8; nSkill++) {
+    for (int nSkill = 0; nSkill < (int)(sizeof(pMonStatsTxt->aSkill) / sizeof(pMonStatsTxt->aSkill[0])); nSkill++) {
       if (pMonStatsTxt->aSkill[nSkill] >= 0) {
         D2Common::Skills::AddSkill(pUnit, pMonStatsTxt->aSkill[nSkill], pMonStatsTxt->aSkLvl[nSkill], 0, ".\\UNIT\\Monster.cpp", 0x2ea);
       }

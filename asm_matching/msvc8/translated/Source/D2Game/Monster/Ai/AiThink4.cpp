@@ -2559,7 +2559,7 @@ void __fastcall HirelingSelectAndCastSkill(::SGAMEDATA * pGame, D2UnitStrc * pUn
     }
 
     int32_t nSkillChances[6];
-    for (int32_t i = 0; i < 6; ++i) {
+    for (int32_t i = 0; i < (int32_t)_countof(pHirelingTxt->nSkillId); ++i) {
       if (pHirelingTxt->nSkillId[i] <= 0 || pHirelingTxt->nSkillId[i] >= D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount) {
         break;
       }

@@ -351,7 +351,7 @@ static int sHandleBannerAdFile(D2BnBannerAdMsgStrc * pBannerAdData) {
     char szTempPath[260];
     DWORD dwBytesWritten;
     D2Win::Src::D2WinSmack::CloseAndDeleteFile(gpLobbyForm0.pCtlLobbyLadderMode);
-    DWORD dwTempPathLen = GetTempPathA(0x104, szTempPath);
+    DWORD dwTempPathLen = GetTempPathA(sizeof(szTempPath), szTempPath);
     if (!dwTempPathLen) {
       strcpy(szTempPath, ".");
     }
@@ -408,7 +408,7 @@ static char gbChannelUserCountFormatPadding[50] = {0}; D2_STATIC_GUARD(gbChannel
 // Keeps the text of a banner message (type 2). 00446d00 is the out-of-line copy, with no callers;
 // CheckGameJoinability expands it, as the Mac (002d48cc) does.
 static inline BOOL StoreBannerText(char * szText) {
-    Storm::Source::SSTR::SStrCopy(gbChannelUserCountFormatPadding, szText, 0x32);
+    Storm::Source::SSTR::SStrCopy(gbChannelUserCountFormatPadding, szText, sizeof(gbChannelUserCountFormatPadding));
     return 1;
 }
 
@@ -537,7 +537,7 @@ static uint8_t sCreateChannelUser(uint8_t * pbRawData, uint32_t nStatusFlags, D2
             pUser->pbCharData[i] = *pbRawData++;
           }
           // VC8 turns each fill loop into the guarded memset call the original has.
-          for (; i < 16; i++) {
+          for (; i < (int)_countof(pUser->pbCharData); i++) {
             pUser->pbCharData[i] = 0xff;
           }
           if (!pUser->pbCharData[0]) {
@@ -642,7 +642,7 @@ static uint8_t sCreateChannelUser(uint8_t * pbRawData, uint32_t nStatusFlags, D2
 
 reset_char_data:
     // szCharItems takes the unsigned 0xff: a char -1 makes VC8 hoist the constant into a register.
-    for (int i = 0; i < 16; i++) {
+    for (int i = 0; i < (int)_countof(pUser->pbCharData); i++) {
       if (i == 1) {
         pUser->pbCharData[i] = 1;
       } else {
@@ -705,14 +705,14 @@ static void sFormatChannelUserData(D2ChannelUserStrc * pChannelUser) {
         pCharName = pszUsername;
       }
 
-      D2Lang::Unicode::UNISYS::win2Unicode(wszCharName, pCharName, 0x32);
+      D2Lang::Unicode::UNISYS::win2Unicode(wszCharName, pCharName, _countof(wszCharName));
       D2Lang::Unicode::UNISYS::win2Unicode(wszDisplayName, "*", 0x32);
       D2Lang::Unicode::UNISYS::AppendWideStringN((uint16_t*)wszDisplayName, (uint16_t*)wszCharName, 0x32);
-      D2Lang::Unicode::UNISYS::win2Unicode(wszClanNameW, szClanName, 0x10);
+      D2Lang::Unicode::UNISYS::win2Unicode(wszClanNameW, szClanName, _countof(wszClanNameW) - 1);
     }
 
     D2Lang::Unicode::UNISYS::win2Unicode(wszRealmName, (char*)(pChannelUser->abCharProgress + 2), 0x32);
-    D2Lang::Unicode::UNISYS::win2Unicode(wszClanTag, pChannelUser->szFormattedName + 0x10, 0x20);
+    D2Lang::Unicode::UNISYS::win2Unicode(wszClanTag, pChannelUser->szFormattedName + 0x10, _countof(wszClanTag));
     nProductTag = pChannelUser->nSortRank;
     uint16_t wCharLevel = 0;
     if (nProductTag == 0x44324456 || nProductTag == 0x44325354 || nProductTag == 0x44325850) {
@@ -1045,8 +1045,8 @@ static void __stdcall sAppendChatWithUser(char * szUsername, char * szMessage, i
       wszMessage[i] = L'\0';
     }
 
-    D2Lang::Unicode::UNISYS::win2Unicode(wszMain, szUsername, 0x240);
-    D2Lang::Unicode::UNISYS::win2Unicode(wszMessage, szMessage, 0x240);
+    D2Lang::Unicode::UNISYS::win2Unicode(wszMain, szUsername, _countof(wszMain));
+    D2Lang::Unicode::UNISYS::win2Unicode(wszMessage, szMessage, _countof(wszMessage));
     OOGUtilities::AppendChatText(wszMain);
     OOGUtilities::AppendChatText(wszMessage);
     FormatWhisperTo(wszMain, dwToTarget);
@@ -1863,7 +1863,7 @@ D2ChannelUserStrc * __stdcall CreateChannelUserEntry(char * szUsername, uint32_t
     pUser->pComposite = D2Win::Src::D2Comp::AllocCharSelectComponent(nCharClassId, nMode, pUser->pbCharData, pUser->szCharItems);
     if (!pUser->pComposite) {
       pUser->nCharClassId = 7;
-      for (int i = 0; i < 0x10; i++) {
+      for (int i = 0; i < (int)_countof(pUser->pbCharData); i++) {
         if (i == 1) {
           pUser->pbCharData[i] = 1;
         } else {
@@ -1911,7 +1911,7 @@ D2ChannelUserStrc * __stdcall CreateChannelUserEntry(char * szUsername, uint32_t
       wszChannelTitleBuffer[i] = L'\0';
     }
 
-    D2Lang::Unicode::UNISYS::win2Unicode(wszChannelTitleBuffer, szChannelUserCount, 0x240);
+    D2Lang::Unicode::UNISYS::win2Unicode(wszChannelTitleBuffer, szChannelUserCount, _countof(wszChannelTitleBuffer));
     ChatDlg::FormsDisplayBattleNetNews(wszChannelTitleBuffer);
     ScrollChannelUserList(0);
     UpdateChannelUserList();
@@ -1998,7 +1998,7 @@ void __stdcall RemoveChannelUser(char * szUsername) {
       wszChannelTitleBuffer[i] = L'\0';
     }
 
-    D2Lang::Unicode::UNISYS::win2Unicode(wszChannelTitleBuffer, szChannelUserCount, 0x240);
+    D2Lang::Unicode::UNISYS::win2Unicode(wszChannelTitleBuffer, szChannelUserCount, _countof(wszChannelTitleBuffer));
     ChatDlg::FormsDisplayBattleNetNews(wszChannelTitleBuffer);
     ScrollChannelUserList(0);
     UpdateChannelUserList();
@@ -2038,7 +2038,7 @@ void __stdcall ClearAllChannelUsers() {
       wszUserCountText[i] = L'\0';
     }
 
-    D2Lang::Unicode::UNISYS::win2Unicode(wszUserCountText, szChannelUserCount, 0x240);
+    D2Lang::Unicode::UNISYS::win2Unicode(wszUserCountText, szChannelUserCount, _countof(wszUserCountText));
     ChatDlg::FormsDisplayBattleNetNews(wszUserCountText);
     gnChannelUserListScrollOffset = 0;
     ScrollChannelUserList(0);
@@ -2192,7 +2192,7 @@ BOOL __fastcall DetectCDKeyInMessage(char * szChatText, uint32_t * pnKeyHi, uint
     } while (nVal >= 0);
 
     Storm::Source::SSTR::SStrCopy((char*)&nChecksum, (char*)abKeyBuf, 3);
-    Storm::Source::SSTR::SStrCopy(szKeyLoHex, (char*)(abKeyBuf + 2), 7);
+    Storm::Source::SSTR::SStrCopy(szKeyLoHex, (char*)(abKeyBuf + 2), sizeof(szKeyLoHex) - 1);
     *pnKeyHi = strtoul((char*)&nChecksum, nullptr, 0x10);
     *pnKeyLo = strtoul(szKeyLoHex, nullptr, 0x10);
     return 1;

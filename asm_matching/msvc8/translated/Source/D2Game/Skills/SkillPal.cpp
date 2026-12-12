@@ -1478,7 +1478,7 @@ BOOL __fastcall SrvDoFuncRedemption(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2
     sAuraArgs.nDelayFrame = nDelayFrame;
     sAuraArgs.eSkill = eSkill;
     sAuraArgs.nAuraState = (int32_t)pSkillsTxt->aurastate;
-    for (int i = 0; i < 5; i++) {
+    for (int i = 0; i < (int)_countof(pSkillsTxt->passivestat); i++) {
       const int nStat = pSkillsTxt->passivestat[i];
       sAuraArgs.anStats[i] = nStat;
       if (nStat >= 0) {

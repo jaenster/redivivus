@@ -383,7 +383,7 @@ void __stdcall DrawAltItems() {
 }
 
 D2GroundItemLabelStrc * __fastcall ClearLabelName(D2GroundItemLabelStrc * pLabel) {
-    for (int nCharacter = 0; nCharacter < 128; ++nCharacter) {
+    for (int nCharacter = 0; nCharacter < (int)_countof(pLabel->wszName); ++nCharacter) {
       pLabel->wszName[nCharacter] = 0;
     }
 

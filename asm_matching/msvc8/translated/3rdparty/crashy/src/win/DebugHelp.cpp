@@ -254,7 +254,7 @@ bool __stdcall LoadSymbols() {
     dwOptions = (*pSymGetOptionsApi)();
     (*pSymSetOptionsApi)(dwOptions | 0x214);
     if (szCustomSymbolSearchPath[0] == '\0') {
-      GetModuleFileNameA(nullptr, szSymbolPath, 0x8000);
+      GetModuleFileNameA(nullptr, szSymbolPath, sizeof(szSymbolPath));
       szSymbolPath[0x7fff] = '\0';
       char* pLastBackslash = strrchr(szSymbolPath, '\\');
       if (pLastBackslash) {

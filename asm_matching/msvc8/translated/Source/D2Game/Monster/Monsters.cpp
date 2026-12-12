@@ -877,7 +877,7 @@ static BOOL __stdcall sCanApplyUniqueModifier(D2MonUModTxt * pD2MonUModTxt, int3
       return 0;
     }
 
-    for (int i = 0; i < 2; ++i) {
+    for (int i = 0; i < (int)_countof(pD2MonUModTxt->exclude); ++i) {
       const short nExcludeMonType = pD2MonUModTxt->exclude[i];
       if (nExcludeMonType <= 0) {
         break;
@@ -3852,7 +3852,7 @@ void __fastcall RecalculateCombatStats(D2UnitStrc * pUnit, int32_t eMode) {
     D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatList, UNITSTAT_mindamage, nMinDamage, 0);
     D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatList, UNITSTAT_maxdamage, nMaxDamage, 0);
     D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatList, UNITSTAT_tohit, nToHit, 0);
-    for (int32_t i = 0; i < 3; ++i) {
+    for (int32_t i = 0; i < (int32_t)_countof(pMonStats->aElMode); ++i) {
       if (pMonStats->aElMode[i] > 0 && eMode == pMonStats->aElMode[i]) {
         if (pMonStats->aElPct[i][nDifficulty] > 0 && (pMonStats->aElPct[i][nDifficulty] >= 100 || (int32_t)D2Common::Seed::UnitGetModuloFromSeed(&pUnit->sSeed, 100) < pMonStats->aElPct[i][nDifficulty])) {
           D2MonStatsInitStrc sMonStatsInit;

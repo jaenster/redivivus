@@ -1383,7 +1383,7 @@ skip_done:
     if (nOffset < 0) {
       uDstLast -= 3;
       uint32_t dwWord = *(const uint32_t*)szSource;
-      szSource += 4;
+      szSource += sizeof(dwWord);
       dwCarry -= dwWord;
       uint32_t dwZeroMask = (dwWord + 0x7efefeff) ^ dwCarry;
       dwCarry |= dwWord;
@@ -1395,7 +1395,7 @@ skip_done:
           goto aligned_done;
         }
         dwWord = *(const uint32_t*)szSource;
-        szSource += 4;
+        szSource += sizeof(dwWord);
         dwCarry -= dwWord;
         dwZeroMask = (dwWord + 0x7efefeff) ^ dwCarry;
         dwCarry |= dwWord;
@@ -1428,7 +1428,7 @@ skip_done:
           break;
         }
         dwWord = *(const uint32_t*)szSource;
-        szSource += 4;
+        szSource += sizeof(dwWord);
       }
 aligned_done:
       uDstLast += 3;

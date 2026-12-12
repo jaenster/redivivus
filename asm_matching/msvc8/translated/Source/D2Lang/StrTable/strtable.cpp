@@ -917,7 +917,7 @@ void __stdcall FormatNumber(uint16_t * wszText, uint32_t nValue, int32_t nMaxLen
 
     wszFallback[0] = L'\0';
     wszFallback[1] = 0;
-    toUnicode(wszFallback, "*", 2);
+    toUnicode(wszFallback, "*", _countof(wszFallback));
     Unicode::UNISYS::strcpy(wszText, wszFallback);
 }
 
@@ -963,7 +963,7 @@ void __stdcall FormatInt64(uint16_t * wszText, int64_t nValue, int32_t nMaxLen) 
 
     wszFallback[0] = L'\0';
     wszFallback[1] = L'\0';
-    toUnicode(wszFallback, "*", 2);
+    toUnicode(wszFallback, "*", _countof(wszFallback));
     Unicode::UNISYS::strcpy(wszText, wszFallback);
 }
 #endif
@@ -1029,7 +1029,7 @@ void __stdcall FormatUInt64WithAbbrev(uint16_t * wszText, uint64_t nValue, int32
 
     wszFallback[0] = L'\0';
     wszFallback[1] = L'\0';
-    toUnicode(wszFallback, "*", 2);
+    toUnicode(wszFallback, "*", _countof(wszFallback));
     Unicode::UNISYS::strcpy(wszText, wszFallback);
 }
 
@@ -1126,7 +1126,7 @@ int __fastcall TablesLoadStrings(D2PoolManagerStrc * pPoolManager, char * szText
     sprintf(szMapPath, "data\\local\\font\\%s\\default.map", szCodePage);
     Unicode::UNISYS::loadSysMap((D2PoolManagerStrc*)MPQ_d2data, szMapPath);
 
-    strncpy(szFormat, "data\\local\\lng\\%s\\string.tbl", 0x103);
+    strncpy(szFormat, "data\\local\\lng\\%s\\string.tbl", sizeof(szFormat) - 1);
     sprintf(szPath, szFormat, szLang);
     gpStringTableBase = (D2StringTableTblFileStrc*)LoadStringTableFile(szPath);
     if (!gpStringTableBase) {
@@ -1156,7 +1156,7 @@ int __fastcall TablesLoadStrings(D2PoolManagerStrc * pPoolManager, char * szText
       pBuffer += nChars;
     }
 
-    strncpy(szFormat, "data\\local\\lng\\%s\\patchstring.tbl", 0x103);
+    strncpy(szFormat, "data\\local\\lng\\%s\\patchstring.tbl", sizeof(szFormat) - 1);
     sprintf(szPath, szFormat, szLang);
     gpStringTablePatchD2 = (D2StringTableTblFileStrc*)LoadStringTableFile(szPath);
     if (!gpStringTablePatchD2) {
@@ -1188,7 +1188,7 @@ int __fastcall TablesLoadStrings(D2PoolManagerStrc * pPoolManager, char * szText
     }
 
     if (isXpac) {
-      strncpy(szFormat, "data\\local\\lng\\%s\\expansionstring.tbl", 0x103);
+      strncpy(szFormat, "data\\local\\lng\\%s\\expansionstring.tbl", sizeof(szFormat) - 1);
       sprintf(szPath, szFormat, szLang);
       gpStringTableExpansion = (D2StringTableTblFileStrc*)LoadStringTableFile(szPath);
       if (!gpStringTableExpansion) {

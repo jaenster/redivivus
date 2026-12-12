@@ -59337,7 +59337,7 @@ void __stdcall Init() {
     gpEscMenuItemCount = &gEscMenuHeaderInitData;
     gpEscMenuCurrentTable = gaEscMenuMainTable;
     szWidgetPath[0] = '\0';
-    memset(szWidgetPath + 1, 0, 0x103);
+    memset(szWidgetPath + 1, 0, sizeof(szWidgetPath) - 1);
     sprintf(szWidgetPath, "%s\\UI\\Widgets\\OptBar", "DATA\\GLOBAL");
     gpEscMenuOptBarDC6 = Core::Archive::ImageLoadDC6Ex(szWidgetPath, 0);
     sprintf(szWidgetPath, "%s\\UI\\Widgets\\OptBarC", "DATA\\GLOBAL");

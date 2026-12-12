@@ -568,7 +568,7 @@ BOOL EnsureInitialized() {
 // @blizzard CombineFreeBlocks (SMEM.CPP)
 static void CombineFreeBlocks(D2FogHeapDescStrc * pHeap) {
     D2SMemLink* ppBinTails[9];
-    for (int i = 0; i < 9; i++) {
+    for (int i = 0; i < (int)_countof(ppBinTails); i++) {
       ppBinTails[i] = &pHeap->aFreeBins[i];
     }
 
@@ -614,7 +614,7 @@ static void CombineFreeBlocks(D2FogHeapDescStrc * pHeap) {
       ppBinTails[nBinIndex] = (D2SMemLink*)(pPrevFree + 2);
     }
 
-    for (int i = 0; i < 9; i++) {
+    for (int i = 0; i < (int)_countof(ppBinTails); i++) {
       *ppBinTails[i] = 0;
     }
     pHeap->nFragCount = 0;
@@ -909,7 +909,7 @@ int32_t __stdcall SMemFindNextHeap(HSHEAP nCurHeapId, HSHEAP * pnNextHeapId, SMe
 
     uint32_t nPrevHeapId = 0;
     D2FogHeapDescStrc* pHeap = nullptr;
-    for (; nBucketIndex < 0x100; ++nBucketIndex) {
+    for (; nBucketIndex < _countof(g_SMemHeapBuckets); ++nBucketIndex) {
       EnterCriticalSection(DebugMemoryCriticalSection + nBucketIndex);
       for (pHeap = g_SMemHeapBuckets[nBucketIndex]; pHeap; pHeap = pHeap->pNext) {
         if (pHeap->bActive) {
@@ -937,7 +937,7 @@ int32_t __stdcall SMemFindNextHeap(HSHEAP nCurHeapId, HSHEAP * pnNextHeapId, SMe
     pHeapDetails->hHeap = pHeap->nHash;
     pHeapDetails->nLineNumber = pHeap->nSourceLine;
     pHeapDetails->dwMaximumSize = 0x7fffffff;
-    SSTR::SStrCopy(pHeapDetails->szFilename, pHeap->szName, 0x104);
+    SSTR::SStrCopy(pHeapDetails->szFilename, pHeap->szName, sizeof(pHeapDetails->szFilename));
     do {
       if (pHeap->nHash == *pnNextHeapId) {
         pHeapDetails->dwCommittedBytes += pHeap->nCommitted + pHeap->nLargeBytes;

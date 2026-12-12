@@ -139,28 +139,28 @@ void __stdcall Init() {
     pSpellsClassSkillicon[nD2PlayerClassID].pD2Archive = ui::ArchiveLoadOverlayImageUsedInGame(pSpellsClassSkillicon[nD2PlayerClassID].szSpelliconPath);
 
     int i;
-    for (i = 0; i < 16; ++i) {
+    for (i = 0; i < (int)_countof(gaSpellSelKeyBindText); ++i) {
       gaSpellSelKeyBindText[i] = -1;
     }
-    for (i = 0; i < 16; ++i) {
+    for (i = 0; i < (int)_countof(gSpellSelLeftSkillBindings); ++i) {
       gSpellSelLeftSkillBindings[i] = -1;
     }
-    for (i = 0; i < 16; ++i) {
+    for (i = 0; i < (int)_countof(gSpellSelRightSkillBindings); ++i) {
       gSpellSelRightSkillBindings[i] = -1;
     }
-    for (i = 0; i < 16; ++i) {
+    for (i = 0; i < (int)_countof(gSpellSelectionSkillIDs); ++i) {
       gSpellSelectionSkillIDs[i] = -1;
     }
 
 #if D2_ARCH_X86
-    memset(&gSpellSelGridRegion, 0, 0x3c5);
+    memset(&gSpellSelGridRegion, 0, offsetof(D2SpellSelGridRegionStrc, pad_3c0));
 #elif D2_ARCH_X64 || D2_ARCH_ARM64
     memset(&gSpellSelGridRegion, 0, sizeof(gSpellSelGridRegion));
 #endif
-    for (i = 0; i < 60; ++i) {
+    for (i = 0; i < (int)_countof(gSpellSelGridRegion.aRightHandSlots); ++i) {
       gSpellSelGridRegion.aRightHandSlots[i] = -1;
     }
-    for (i = 0; i < 8; ++i) {
+    for (i = 0; i < (int)_countof(gawSpellSelLeftSkillSlots); ++i) {
       gawSpellSelLeftSkillSlots[i] = 0;
     }
 }
@@ -264,14 +264,14 @@ void __fastcall DrawKeyBindingText(int32_t nCmdIndex, int32_t nX, int32_t nY, in
     }
     if (!(gnSpellSelKeyBindTextDrawMode & 1)) {
       gnSpellSelKeyBindTextDrawMode |= 1;
-      memset(gSpellSelKeyNameBuffer, 0, 16 * sizeof(gSpellSelKeyNameBuffer[0]));
+      memset(gSpellSelKeyNameBuffer, 0, sizeof(gSpellSelKeyNameBuffer));
     }
 
     uint16_t* pWszKeyName = CmdTbl::GetKeyDescForCommand(nCmdIndex, 1);
     int nTextWidth = D2Win::Src::D2WinFont::DrawText0(pWszKeyName);
     if (nTextWidth > 0x28) {
       int32_t nKeyNameLen;
-      D2Lang::Unicode::UNISYS::strncpy(gSpellSelKeyNameBuffer, pWszKeyName, 0x10);
+      D2Lang::Unicode::UNISYS::strncpy(gSpellSelKeyNameBuffer, pWszKeyName, _countof(gSpellSelKeyNameBuffer));
       pWszKeyName = gSpellSelKeyNameBuffer;
       nKeyNameLen = D2Lang::Unicode::UNISYS::strlen(gSpellSelKeyNameBuffer);
       pTruncEnd = gSpellSelKeyNameBuffer + nKeyNameLen;
@@ -346,7 +346,7 @@ static void __stdcall sDrawKeyBindingsForLeftHand(int32_t nSlotIndex, short * pS
 void __fastcall DrawSkillLevel(int32_t pThis, int, int32_t nScreenX, int32_t nIconY) {
     uint16_t wszLevelBuf[16];
     char szLevelBuf[16];
-    memset(wszLevelBuf, 0, 16 * sizeof(wszLevelBuf[0]));
+    memset(wszLevelBuf, 0, sizeof(wszLevelBuf));
     if (0 >= pThis) {
       return;
     }
@@ -666,7 +666,7 @@ void __stdcall InputSpellSelectClick(D2UIMouseMsgStrc * pMsg) {
 
     int nInitialMouseY = Cursor::GetMouseY();
     BOOL bHandled = FALSE;
-    for (int i = 0; i < 60; i++) {
+    for (int i = 0; i < (int)_countof(gSpellSelGridRegion.aSkillGridRow2); i++) {
       int nSlotY = gSpellSelGridRegion.aSkillGridRow2[i];
       int nSlotX = gSpellSelGridRegion.aSkillGrid[i];
       int nMouseX = Cursor::GetMouseX();
@@ -726,7 +726,7 @@ static void __stdcall ClearSkillBinding(short * pSkillId, int32_t nChargesLeft) 
       }
 
       pSlotSkillId++;
-    } while ((intptr_t)pSlotSkillId < (intptr_t)((char*)&gSpellSelGridRegion + 720));
+    } while ((intptr_t)pSlotSkillId < (intptr_t)((char*)(gSpellSelGridRegion.aLeftHandSlots + _countof(gSpellSelGridRegion.aLeftHandSlots))));
 }
 
 // 1.14d mac: 000ee1d3
@@ -756,7 +756,7 @@ void __fastcall HandleSkillSelection(int32_t nSlotIndex) {
     int nSlotScreenY;
     int nSlotScreenX;
     int32_t nSkillSlotValue;
-    for (int i = 0; i < 60; i++) {
+    for (int i = 0; i < (int)_countof(gSpellSelGridRegion.aSkillGridRow2); i++) {
       int nMouseX;
       nSlotScreenY = gSpellSelGridRegion.aSkillGridRow2[i];
       nSlotScreenX = gSpellSelGridRegion.aSkillGrid[i];
@@ -920,7 +920,7 @@ void __fastcall DrawSkillRequirementTooltip(short * pwSkillId, int32_t bMouseOve
     }
 
     uint16_t* pWszSep = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
-    for (nMouseX = 0; nMouseX < 0x100; nMouseX++) {
+    for (nMouseX = 0; nMouseX < (int)_countof(wszTooltip); nMouseX++) {
       wszTooltip[nMouseX] = L'\0';
     }
 
@@ -944,7 +944,7 @@ void __fastcall DrawSkillRequirementTooltip(short * pwSkillId, int32_t bMouseOve
     wszNumBuf[8] = 0;
     wszNumBuf[9] = 0;
     wsprintfA(szNumBuf, "%i", nChargeCount);
-    D2Lang::toUnicode(wszNumBuf, szNumBuf, 9);
+    D2Lang::toUnicode(wszNumBuf, szNumBuf, _countof(wszNumBuf) - 1);
     D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, wszNumBuf);
     D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, pWszSep);
     pWszStr = D2Lang::StrTable::strtable::GetLocaleString(wStatName2Idx);
@@ -1155,7 +1155,7 @@ void __stdcall DrawAllSkillGrids() {
     BOOL bIsWeaponSwap;
     BOOL bShowTooltips;
 #if D2_ARCH_X86
-    memset(&gSpellSelGridRegion, 0, 0x3c5);
+    memset(&gSpellSelGridRegion, 0, offsetof(D2SpellSelGridRegionStrc, pad_3c0));
 #elif D2_ARCH_X64 || D2_ARCH_ARM64
     memset(&gSpellSelGridRegion, 0, sizeof(gSpellSelGridRegion));
 #endif
@@ -1922,7 +1922,7 @@ static void __stdcall SkilltreeDrawSkillNode(eD2Skills eSkill, D2SkillsTxt * pSk
       wszLevel[9] = 0;
       char szLevel[12];
       wsprintfA(szLevel, "%d", nDisplayLevel);
-      D2Lang::toUnicode(wszLevel, szLevel, 9);
+      D2Lang::toUnicode(wszLevel, szLevel, _countof(wszLevel) - 1);
       if (nDisplayLevel > 9) {
         D2Win::Src::D2WinFont::SetAndReturnLastFont(4);
         nColumnX -= 4;
@@ -1964,7 +1964,7 @@ void __stdcall DrawSkillSkillsWithAvailableSkills() {
     wszNewSkills[8] = L'\0';
     wszNewSkills[9] = L'\0';
     wsprintfA(szNewSkills, "%i", D2Common::Stats::StatsEx::GetUnitStat(pPlayer, UNITSTAT_newskills, 0));
-    D2Lang::toUnicode(wszNewSkills, szNewSkills, 9);
+    D2Lang::toUnicode(wszNewSkills, szNewSkills, _countof(wszNewSkills) - 1);
     D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnitUI();
     if ((pUnit && D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_uninterruptable)) || BooleanWaitingForSkillingMaybe) {
       D2Win::Src::D2WinFont::D2WinFontDrawText(wszNewSkills, ui::ScreenSizeX - Inv::gnPanelOffsetX - 0x34, Inv::ScreenSizeY + Inv::gnPanelOffsetY - 400, 1, 0);
@@ -2059,7 +2059,7 @@ void __stdcall SkilltreeDrawAllSkillNodes() {
       wszLevelBuf[8] = 0;
       wszLevelBuf[9] = 0;
       wsprintfA(szLevelBuf, "%d", gnSpellSelSkillTreeOffsetY);
-      D2Lang::toUnicode(wszLevelBuf, szLevelBuf, 9);
+      D2Lang::toUnicode(wszLevelBuf, szLevelBuf, _countof(wszLevelBuf) - 1);
       const int nRight = ui::ScreenSizeX - Inv::gnPanelOffsetX;
       ui::DrawTextCentered(nRight - 0x41, Inv::ScreenSizeY + Inv::gnPanelOffsetY - 400, nRight - 0x19, wszLevelBuf, 0);
     }

@@ -187,7 +187,7 @@ void __fastcall D2SetAurastatsFromSkills(D2UnitStrc * pUnit, D2StatListExStrc * 
       return;
     }
 
-    for (int i = 0; i < 6; ++i) {
+    for (int i = 0; i < (int)_countof(pSkillsTxt->aurastat); ++i) {
       const eD2UnitStat eUnitStat = (eD2UnitStat)pSkillsTxt->aurastat[i];
       D2ItemStatCostTxt* pItemStatCostTxt = nullptr;
       if ((int)eUnitStat >= 0 && (int)eUnitStat < D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
@@ -220,7 +220,7 @@ void __fastcall D2SetPassiveStatsFromSkills(D2UnitStrc * pUnit, D2StatListExStrc
       return;
     }
 
-    for (int i = 0; i < 5; ++i) {
+    for (int i = 0; i < (int)_countof(pSkillsTxt->passivestat); ++i) {
       const eD2UnitStat eUnitStat = (eD2UnitStat)pSkillsTxt->passivestat[i];
       D2ItemStatCostTxt* pItemStatCostTxt = nullptr;
       if ((int)eUnitStat >= 0 && (int)eUnitStat < D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {

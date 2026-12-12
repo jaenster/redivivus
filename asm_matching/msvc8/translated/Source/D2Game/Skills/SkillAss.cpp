@@ -724,7 +724,7 @@ static void __fastcall SpawnMissileRing(uint32_t dwUnused, int32_t pUnit, ::SGAM
       -30, -29, -29, -28, -27, -26, -24, -23, -21, -19, -16, -14, -11, -8, -5, -2
     };
 
-    for (int i = 0; i < 64; i += nMissileStride) {
+    for (int i = 0; i < (int)_countof(anXOffsets); i += nMissileStride) {
       sSkillArg.nUnitX = anXOffsets[i];
       sSkillArg.nUnitY = anYOffsets[i];
       sSkillArg.nFunctionParam = D2_SeedRoll(&sSeed);
@@ -853,7 +853,7 @@ static void __fastcall SpawnSpiralMissileRing(uint32_t dwParam, int32_t pUnit, :
       -30, -29, -29, -28, -27, -26, -24, -23, -21, -19, -16, -14, -11, -8, -5, -2
     };
 
-    for (int i = 0; i < 64; i += nMissileStride) {
+    for (int i = 0; i < (int)_countof(anXOffsets); i += nMissileStride) {
       sSkillArg.nUnitX = anXOffsets[i];
       sSkillArg.nUnitY = anYOffsets[i];
       sSkillArg.nFunctionParam = D2_SeedRoll(&sSeed);
@@ -1710,7 +1710,7 @@ BOOL __fastcall SrvDoFuncCloakOfShadows(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
       return 0;
     }
 
-    for (int32_t i = 1; i < 5; ++i) {
+    for (int32_t i = 1; i < (int32_t)_countof(pSkillTxt->passivestat); ++i) {
       if (pSkillTxt->passivestat[i] >= 0) {
         const int32_t nValue = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->passivecalc[i], eSkill, nSkillLvl);
         if (nValue) {
@@ -1731,7 +1731,7 @@ BOOL __fastcall SrvDoFuncCloakOfShadows(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
     sCurseArgs.nSkillLvl = nSkillLvl;
     sCurseArgs.nDurationFrames = sStateArgs.nDurationInFrames;
     sCurseArgs.eTargetState = pSkillTxt->auratargetstate;
-    for (int32_t i = 0; i < 6; ++i) {
+    for (int32_t i = 0; i < (int32_t)_countof(sCurseArgs.anStatIds); ++i) {
       sCurseArgs.anStatIds[i] = pSkillTxt->aurastat[i];
       sCurseArgs.anStatValues[i] = 0;
       if (pSkillTxt->aurastat[i] >= 0) {

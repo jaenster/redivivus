@@ -3203,7 +3203,7 @@ D2RuneTableStrc * __stdcall CalcRunewordByItem(D2UnitStrc * pItem) {
 
       bool bMatch = true;
       int nRuneSlot;
-      for (nRuneSlot = 0; nRuneSlot < 6; nRuneSlot++) {
+      for (nRuneSlot = 0; nRuneSlot < (int)_countof(anSocketedClassIds); nRuneSlot++) {
         int nRune = (&pRuneRow->rune1)[nRuneSlot];
         if (nRune <= 0) {
           break;
@@ -5300,7 +5300,7 @@ int32_t __fastcall CalcTransactionCost(D2UnitStrc * pUnit, D2UnitStrc * pItem, i
 
     // npc.txt keeps the three quest columns of each kind as one array (the loop walks them by index);
     // D2NpcTxt names them A/B/C, so they are indexed from the first.
-    for (int nQuest = 0; nQuest < 3; ++nQuest) {
+    for (int nQuest = 0; nQuest < (int)_countof(pNpcTxt->questflag); ++nQuest) {
       if (pNpcTxt->questflag[nQuest] && (QuestRecord::GetQuestState(pQuestBitBuffer, pNpcTxt->questflag[nQuest], QUESTSTATE_Completed) == 1 || QuestRecord::GetQuestState(pQuestBitBuffer, pNpcTxt->questflag[nQuest], QUESTSTATE_RewardAwaits) == 1)) {
         if (nSellPrice > 0xffff && pNpcTxt->questsellmult[nQuest]) {
           nSellPrice = nSellPrice / 1024 * pNpcTxt->questsellmult[nQuest];

@@ -1204,8 +1204,8 @@ void __fastcall DecompressRLEDispatcher(uint8_t * pImageHeader, uint8_t * pbDeco
 // Decompresses RLE-compressed image data with radial effect mapping for circular/radial patterns
 void __fastcall DecompressRLEWithEffect(int32_t nStride) {
     int aInside[80][80];
-    for (int y = 0; y < 80; ++y) {
-      for (int x = 0; x < 80; ++x) {
+    for (int y = 0; y < (int)_countof(aInside[0]); ++y) {
+      for (int x = 0; x < (int)_countof(aInside); ++x) {
         int nDeltaX = x - 40;
         int nProjectedX = nDeltaX;
         int nDeltaY = y - 40;
@@ -1234,11 +1234,11 @@ void __fastcall DecompressRLEWithEffect(int32_t nStride) {
       }
     }
 
-    for (int y = 0; y < 80; ++y) {
+    for (int y = 0; y < (int)_countof(gnFastCmpEffectMapMaxRow); ++y) {
       gnFastCmpEffectMapMaxRow[y] = 0;
       gnFastCmpEffectMapMinRow[y] = 0;
       int x;
-      for (x = 0; x < 80; ++x) {
+      for (x = 0; x < (int)_countof(aInside); ++x) {
         if (aInside[x][y]) {
           break;
         }

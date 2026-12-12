@@ -2989,7 +2989,7 @@ uint16_t * __fastcall AppendAsWideChar(uint16_t * wszText, int nColor) {
     if (*wszText != L'\0') {
       uint16_t wszBuffer[1024];
       wszBuffer[0] = 0;
-      for (int i = 1; i < 1024; i++) {
+      for (int i = 1; i < (int)_countof(wszBuffer); i++) {
         wszBuffer[i] = 0;
       }
       D2Lang::Unicode::UNISYS::strcpy(wszBuffer, D2Lang::StrTable::strtable::GetLocaleString(0xf9a));
@@ -3043,7 +3043,7 @@ uint16_t * __fastcall RemoveColorCodesFromString(uint16_t * wszText) {
       wszMatch = (uint16_t*)D2Lang::Unicode::UNISYS::strstr((uint16_t*)wszText, (uint16_t*)wszColorCode);
       while (wszMatch && wszMatch[nLength] != L'\0') {
         nRemainingLength = D2Lang::Unicode::UNISYS::strlen(wszMatch);
-        memmove(wszMatch, wszMatch + nLength + 1, (nRemainingLength - nLength) * 2);
+        memmove(wszMatch, wszMatch + nLength + 1, (nRemainingLength - nLength) * sizeof(*wszMatch));
         wszMatch = (uint16_t*)D2Lang::Unicode::UNISYS::strstr((uint16_t*)wszText, (uint16_t*)wszColorCode);
       }
 
@@ -3065,7 +3065,7 @@ uint16_t * __fastcall WrapStringWithColorCodes(uint16_t * wszText, int nStartCol
       }
 
       wszBuffer[0] = L'\0';
-      for (int i = 1; i < 512; i++) {
+      for (int i = 1; i < (int)_countof(wszBuffer); i++) {
         wszBuffer[i] = 0;
       }
       wszDigit[0] = L'\0';
@@ -3233,7 +3233,7 @@ static void sBuildUberBossImmunityString(D2UnitStrc * pUnit) {
 
     uint16_t* wszColorReset = D2Lang::StrTable::strtable::GetLocaleString(0xf9b);
     uint16_t* wszSeparator = D2Lang::StrTable::strtable::GetLocaleString(0xf0c);
-    for (nResist = 0; nResist < 0x100; nResist++) {
+    for (nResist = 0; nResist < (int)_countof(wszBuffer); nResist++) {
       wszBuffer[nResist] = L'\0';
     }
 
@@ -3243,7 +3243,7 @@ static void sBuildUberBossImmunityString(D2UnitStrc * pUnit) {
       uint16_t wszLine[256];
       nResist = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, ((D2UberBossImmunityStrc*)(pImmunityTblEntry - 2))->nStat, 0);
       if (nResist >= 100) {
-        for (nResist = 0; nResist < 0x100; nResist++) {
+        for (nResist = 0; nResist < (int)_countof(wszLine); nResist++) {
           wszLine[nResist] = L'\0';
         }
 
@@ -3375,11 +3375,11 @@ static void __stdcall sFormatPlayerNameAndStatus(D2UnitStrc * pUnit, uint16_t * 
     if (pUnit && UnitGetMode(pUnit) == eD2PlayerAnimMode_ns::Dead) {
       uint16_t wszDeadName[128];
       *pnHpBarValue = 0;
-      for (nUnitGUID = 0; nUnitGUID < 0x80; nUnitGUID++) {
+      for (nUnitGUID = 0; nUnitGUID < (int)_countof(wszDeadName); nUnitGUID++) {
         wszDeadName[nUnitGUID] = L'\0';
       }
 
-      D2Lang::Unicode::UNISYS::win2Unicode(wszDeadName, pRosterName, 0x80);
+      D2Lang::Unicode::UNISYS::win2Unicode(wszDeadName, pRosterName, _countof(wszDeadName));
       nLangCode = D2Lang::StrTable::strtable::GetLanguageCode();
       D2Lang::Unicode::UNISYS::Personalize(wszText, wszDeadName, D2Lang::StrTable::strtable::GetLocaleString(0x90b), nFormatMode, nLangCode);
       *pbIsPartied = 1;
@@ -3593,7 +3593,7 @@ void __stdcall DrawStoredTooltip() {
     }
 
     D2Win::Src::D2WinFont::D2WinFontDrawText(gwszStoredTooltipText, nDrawX, nDrawY - 2, 0, 1);
-    memset(gwszStoredTooltipText, 0, 0xa0);
+    memset(gwszStoredTooltipText, 0, sizeof(gwszStoredTooltipText));
 }
 
 void __stdcall DrawDeathMessage() {
@@ -4104,7 +4104,7 @@ void __stdcall DrawArenaKillCount() {
     nArenaScore = GAME::Roster::GetArenaScore(pRoster);
     Fog::File::CONTAINER_InitializeBuffer(wszScoreText, 2, 0xc, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
     /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szScoreText, "%d", nArenaScore);
-    D2Lang::Unicode::UNISYS::win2Unicode(wszScoreText, szScoreText, 0xc);
+    D2Lang::Unicode::UNISYS::win2Unicode(wszScoreText, szScoreText, _countof(wszScoreText));
     D2Win::Src::D2WinFont::D2WinFontDrawText(wszScoreText, 600, 0x19, 4, 0);
 }
 
@@ -4131,12 +4131,12 @@ void __stdcall DrawPartyRoster() {
       uint16_t nPartyId;
 
       pszRosterName = GAME::Roster::GetRosterName(pRoster);
-      memset(wszRosterName, 0, 16 * sizeof(wszRosterName[0]));
-      D2Lang::Unicode::UNISYS::win2Unicode(wszRosterName, pszRosterName, 0x10);
+      memset(wszRosterName, 0, sizeof(wszRosterName));
+      D2Lang::Unicode::UNISYS::win2Unicode(wszRosterName, pszRosterName, _countof(wszRosterName));
       nRowY = nRowBaseY + 0x19;
       wszRosterName[15] = 0;
       D2Win::Src::D2WinFont::D2WinFontDrawText(wszRosterName, 0x96, nRowY, 0, 0);
-      for (int iFill = 0; iFill < 20; iFill++) {
+      for (int iFill = 0; iFill < (int)_countof(wszPartyText); iFill++) {
         wszPartyText[iFill] = L'\0';
       }
 
@@ -4148,7 +4148,7 @@ void __stdcall DrawPartyRoster() {
         wszPartyIdNum[1] = L'\0';
         wszPartyIdNum[2] = L'\0';
         wsprintfA(szPartyIdText, "%d", GAME::Roster::GetRosterPartyId(pRoster));
-        D2Lang::Unicode::UNISYS::win2Unicode(wszPartyIdNum, szPartyIdText, 2);
+        D2Lang::Unicode::UNISYS::win2Unicode(wszPartyIdNum, szPartyIdText, _countof(wszPartyIdNum) - 1);
         pwszLabel = D2Lang::StrTable::strtable::GetLocaleString(0xfb0);
         D2Lang::Unicode::UNISYS::strcpy(wszPartyText, pwszLabel);
         D2Lang::Unicode::UNISYS::toUnicode(wszPartyText, wszPartyIdNum);
@@ -4159,10 +4159,10 @@ void __stdcall DrawPartyRoster() {
       D2Win::Src::D2WinFont::D2WinFontDrawText(pwszPartyLabel, 0x140, nRowY, 0, 0);
       nArenaScoreOrTemp = IsArenaLevel();
       if (nArenaScoreOrTemp) {
-        memset(wszScoreText, 0, 12 * sizeof(wszScoreText[0]));
+        memset(wszScoreText, 0, sizeof(wszScoreText));
         nArenaScoreOrTemp = GAME::Roster::GetArenaScore(pRoster);
         /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szScoreText, "%d", nArenaScoreOrTemp);
-        D2Lang::Unicode::UNISYS::win2Unicode(wszScoreText, szScoreText, 0xc);
+        D2Lang::Unicode::UNISYS::win2Unicode(wszScoreText, szScoreText, _countof(wszScoreText));
         D2Win::Src::D2WinFont::D2WinFontDrawText(wszScoreText, 0x82, nRowY, 4, 0);
       }
 
@@ -4455,7 +4455,7 @@ void __fastcall ShowGoldTransactionDialog(int32_t nTransactionType) {
     Dialog::SetHighlightStyle(Dialog::gpDialog, 1);
     D2Win::Src::D2WinFont::SetAndReturnLastFont(1);
     Fog::File::CONTAINER_InitializeBuffer(wszPromptText, 2, 0x100, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
-    memset(wszPromptText, 0, 0x200);
+    memset(wszPromptText, 0, sizeof(wszPromptText));
     if (nTransactionType == 5) {
         int nGoldBank = D2Common::Stats::StatsEx::StatsGetCurrentStat(UNIT::Player::GetPlayerUnitUI(), UNITSTAT_goldbank, 0);
         nGoldBank += D2Common::Stats::StatsEx::StatsGetCurrentStat(UNIT::Player::GetPlayerUnitUI(), UNITSTAT_gold, 0);
@@ -4680,7 +4680,7 @@ static void __stdcall sDrawCenteredText(int32_t nFontId, int32_t nY, DWORD dwCol
     uint16_t* pwszClear;
     uint16_t wszBuf[256];
     int anBounds[4];
-    for (i = 0; i < 0x100; i++) {
+    for (i = 0; i < (int)_countof(wszBuf); i++) {
       wszBuf[i] = L'\0';
     }
 
@@ -4721,7 +4721,7 @@ void __fastcall DrawMonsterHealthBar(D2UnitStrc * pUnit) {
     BOOL bDead = 0;
     D2MonStats2Txt* pMonStats2;
     uint16_t wszNameBuf[0x800];
-    for (int i = 0; i < 0x800; i++) {
+    for (int i = 0; i < (int)_countof(wszNameBuf); i++) {
       wszNameBuf[i] = 0;
     }
     if (!(Fog::BitBuffer::gadwBitMasks[1] & pMonStats->aFlagBytes[1]) && (Fog::BitBuffer::gadwBitMasks[7] & pMonStats->aFlagBytes[1]) && pMonStats->NameStr) {
@@ -4744,11 +4744,11 @@ void __fastcall DrawMonsterHealthBar(D2UnitStrc * pUnit) {
           uint16_t wszParen[2];
           Fog::File::CONTAINER_InitializeBuffer(wszParen, 2, 2, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
           char szParen[] = "(";
-          D2Lang::Unicode::UNISYS::win2Unicode(wszParen, szParen, 2);
+          D2Lang::Unicode::UNISYS::win2Unicode(wszParen, szParen, _countof(wszParen));
           D2Lang::Unicode::UNISYS::toUnicode(wszNameBuf, wszParen);
           D2Lang::Unicode::UNISYS::toUnicode(wszNameBuf, D2Lang::StrTable::strtable::GetLocaleString(0x90b));
           strcpy(szParen, ")");
-          D2Lang::Unicode::UNISYS::win2Unicode(wszParen, szParen, 2);
+          D2Lang::Unicode::UNISYS::win2Unicode(wszParen, szParen, _countof(wszParen));
           D2Lang::Unicode::UNISYS::toUnicode(wszNameBuf, wszParen);
         }
         D2Lang::Unicode::UNISYS::toUnicode(wszNameBuf, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
@@ -4936,11 +4936,11 @@ void __fastcall DrawUnitUnderMouse(D2UnitStrc * pUnit) {
             char* pszOwnerName = GAME::Roster::GetPortalOwnerName(UnitGetId(pUnit));
             if (pszOwnerName) {
               sprintf(szOwner, " (%s) ", pszOwnerName);
-              D2Lang::Unicode::UNISYS::win2Unicode(wszPortalOwner, szOwner, 0x80);
+              D2Lang::Unicode::UNISYS::win2Unicode(wszPortalOwner, szOwner, _countof(wszPortalOwner));
               D2Lang::Unicode::UNISYS::toUnicode(wszText, wszPortalOwner);
             } else if (strlen(UNIT::Object::GetOwnerName(pUnit))) {
               sprintf(szOwner, " (%s) ", UNIT::Object::GetOwnerName(pUnit));
-              D2Lang::Unicode::UNISYS::win2Unicode(wszPortalOwner, szOwner, 0x80);
+              D2Lang::Unicode::UNISYS::win2Unicode(wszPortalOwner, szOwner, _countof(wszPortalOwner));
               D2Lang::Unicode::UNISYS::toUnicode(wszText, wszPortalOwner);
             }
           }
@@ -4998,7 +4998,7 @@ void __fastcall DrawUnitUnderMouse(D2UnitStrc * pUnit) {
           }
         }
 
-        D2Lang::Unicode::UNISYS::strncpy(wszWarpName, pwszWarpName, 199);
+        D2Lang::Unicode::UNISYS::strncpy(wszWarpName, pwszWarpName, _countof(wszWarpName) - 1);
         D2Win::Src::D2WinFont::TextTooltipSetAttributes(wszWarpName, nX, nY, 0, 1);
         return;
       }
@@ -5103,7 +5103,7 @@ void __stdcall DrawOverlayEnteringAreaX() {
       } else {
         pLevelTxt = D2Common::DATATBLS::LvlTbls::LevelsGetLine(eRoomLevel);
         if ((int)eRoomLevel >= 0x6d) {
-          memcpy(szActDir, "EXPANSION", 10);
+          memcpy(szActDir, "EXPANSION", sizeof("EXPANSION"));
         } else {
           neAct = D2Common::Drlg::GetActNoFromLevelNumber(eRoomLevel);
           sprintf(szActDir, "ACT%d", neAct + 1);
@@ -5747,7 +5747,7 @@ BOOL __fastcall CloseActivePanels(int32_t bForceAutomap, int32_t bAdjustMouse) {
 
     BOOL bClosedAny;
     bClosedAny = 0;
-    for (int eUI = UI_GAME; eUI < 0x26; ++eUI) {
+    for (int eUI = UI_GAME; eUI < (int)_countof(gnUICloseActivePanelsFlag); ++eUI) {
       if ((&Draw::GFX_bShowUIFlag.Game)[eUI] == 1 && (gnUICloseActivePanelsFlag[eUI] == 1 || bForceAutomap && eUI == UI_AUTOMAP)) {
         SetUIFlag(eUI, UI_RESET, bAdjustMouse);
         bClosedAny = 1;
@@ -6414,7 +6414,7 @@ void __fastcall Unknown4(int32_t nArg1, int32_t nArg2) {
 
 static void __stdcall sReadLineFromShortArray(short * pnDest, int32_t nMaxChars, short * * ppnShort) {
     int i = 0;
-    memset(pnDest, 0, nMaxChars * 2);
+    memset(pnDest, 0, nMaxChars * sizeof(*pnDest));
     while (i < nMaxChars && **ppnShort != 10) {
       pnDest[i] = **ppnShort;
       (*ppnShort)++;
@@ -6437,7 +6437,7 @@ void __stdcall CharFreePanelAssets3() {
 void StaticInitUnknown1() {
     int nCount;
     uint16_t* pwszBuf;
-    for (nCount = 0; nCount < 0x50; nCount++) {
+    for (nCount = 0; nCount < (int)_countof(gwszStoredTooltipText); nCount++) {
       gwszStoredTooltipText[nCount] = L'\0';
     }
 }
@@ -6445,13 +6445,13 @@ void StaticInitUnknown1() {
 void StaticInitGU16ImmunityStringBuffer1() {
     int nWordsRemaining;
     uint16_t* pImmunityBuf1;
-    for (nWordsRemaining = 0; nWordsRemaining < 0x100; nWordsRemaining++) {
+    for (nWordsRemaining = 0; nWordsRemaining < (int)_countof(gU16ImmunityStringBuffer1); nWordsRemaining++) {
       gU16ImmunityStringBuffer1[nWordsRemaining] = 0;
     }
 }
 
 void StaticInitGU16ImmunityStringBuffer2() {
-    for (int i = 0; i < 0x100; i++) {
+    for (int i = 0; i < (int)_countof(gU16ImmunityStringBuffer2); i++) {
       gU16ImmunityStringBuffer2[i] = 0;
     }
 }
@@ -6459,7 +6459,7 @@ void StaticInitGU16ImmunityStringBuffer2() {
 void StaticInitGnMonsterHealthBarValue() {
     int nWordsRemaining;
     uint16_t* pHealthBarBuf;
-    for (nWordsRemaining = 0; nWordsRemaining < 0x100; nWordsRemaining++) {
+    for (nWordsRemaining = 0; nWordsRemaining < (int)_countof(gnMonsterHealthBarValue); nWordsRemaining++) {
       gnMonsterHealthBarValue[nWordsRemaining] = 0;
     }
 }
