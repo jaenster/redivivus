@@ -18,6 +18,7 @@ namespace Dmg = D2Game::UNIT::SUnitDmg;
 using D2GamePlayersTest::TestPlayer;
 
 constexpr int kSkeleton = 0;
+constexpr int kZombie = 5;  // monstats row zombie1
 
 int LevelOf(D2UnitStrc * p) {
     D2RoomStrc * pRoom = D2Common::Units::UnitGetRoom(p);
@@ -98,5 +99,64 @@ TEST_CASE("unitgame: outside town a player gets hit or blocks by the result flag
     Dmg::GetHitCalculation(pGame, pMon, p, &l);
     CHECK(PlayerMode(p) == eD2PlayerAnimMode_ns::Neutral);
     CHECK((p->eUnitFlags & UNITFLAG_UPGRLIFENHITCLASS) != 0);
+    Level::InitLevel(pGame, p, LEVEL_RogueEncampment, 0);
+}
+
+TEST_CASE("unitgame: a player's life and mana leech scale by percent, the victim's drain and difficulty") {
+    UNITS_TEST_REQUIRE_WORLD();
+    TestPlayer tP(4, "LeechBarb");
+    REQUIRE(tP.Ok());
+    ::SGAMEDATA * pGame = tP.pGame;
+    Level::InitLevel(pGame, tP.pUnit, LEVEL_BloodMoor, 0);
+    REQUIRE(LevelOf(tP.pUnit) == LEVEL_BloodMoor);
+    D2UnitStrc * p = tP.pUnit;
+    World * w = GetWorld();
+    UnitScope tScope;
+    ResetSeed(0xb002);
+    D2UnitStrc * pMon = D2Game::Monsters::Spawn::SpawnMonster(w->pGame, w->pRoom, kZombie, w->nX, w->nY, 1);
+    REQUIRE(pMon != nullptr);
+    D2MonStatsTxt * pTxt = MonStats(kZombie);
+    REQUIRE(pTxt != nullptr);
+    const int nDrain = pTxt->aDrain[pGame->nDifficulty];
+    D2DifficultyLevelsTxt * pDiff = D2Common::DATATBLS::DataTbls::GetDifficultyLevels(pGame->nDifficulty);
+    REQUIRE(pDiff != nullptr);
+    // The physical damage is first cut to the victim's life, so the zombie gets plenty.
+    const int32_t nPhys = 1000 << 8;
+    D2Common::Stats::StatsEx::SetUnitStat(pMon, UNITSTAT_maxhp, 2000 << 8, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pMon, UNITSTAT_hitpoints, 2000 << 8, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(p, UNITSTAT_hitpoints, 1 << 8, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(p, UNITSTAT_mana, 0, 0);
+    const int32_t nMaxHp = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(p);
+    const int32_t nMaxMana = D2Common::Stats::StatsEx::GetMaxManaFromUnit(p);
+    D2DamageStrc d;
+    memset(&d, 0, sizeof(d));
+    d.dwPhysDamage = nPhys;
+    d.dwLifeLeech = 1;  // percent
+    d.dwManaLeech = 2;
+    Dmg::DamageApplyDamageToUnit(pGame, p, pMon, 0, &d);
+    // sDamageApplyLifeAndManaLeech, player attacker: leech * 64 / the difficulty's steal divisor, then
+    // physical * that / 100, times the victim's monstats Drain percent unless it is 100, / 64.
+    auto Leech = [&](int nPercent, int nDivisor) {
+        int nScaled = nPercent * 64;
+        if (nDivisor) {
+            nScaled /= nDivisor;
+        }
+        int nValue = (int)((int64_t)nPhys * nScaled / 100);
+        if (nDrain != 100) {
+            nValue = (int)((int64_t)nValue * nDrain / 100);
+        }
+        return nValue / 64;
+    };
+    REQUIRE(nDrain > 0);  // zombies drain (monstats Drain 100); skeletons have none
+    {
+        int nLife = Leech(1, pDiff->LifeStealDivisor);
+        int nMana = Leech(2, pDiff->ManaStealDivisor);
+        nLife = nLife < nMaxHp - (1 << 8) ? nLife : nMaxHp - (1 << 8);
+        nMana = nMana < nMaxMana ? nMana : nMaxMana;
+        REQUIRE(nLife > 0);
+        CHECK(Stat(p, UNITSTAT_hitpoints) == (1 << 8) + nLife);
+        CHECK(Stat(p, UNITSTAT_mana) == nMana);
+    }
+    D2Common::Stats::StatsEx::SetUnitStat(p, UNITSTAT_hitpoints, nMaxHp, 0);
     Level::InitLevel(pGame, p, LEVEL_RogueEncampment, 0);
 }
