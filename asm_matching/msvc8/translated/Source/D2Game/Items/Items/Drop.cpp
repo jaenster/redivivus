@@ -1817,7 +1817,7 @@ int32_t __fastcall AdjustDrop(int32_t nMagicFind, int32_t nDiminishFactor, int32
 }
 
 // Item quality selector. QualityRatio.txt cascading rolls: Unique(128/idx) -> Set(128/idx) -> Rare(128/idx if allowed) -> Magic(128/idx) -> Superior(128/idx) else Normal. MF applies diminishing returns via AdjustDrop. The quality modifiers in pMagicFindUnit ([0]=magic, [1]=rare, [2]=set, [3]=unique, in 1024ths) reduce each roll chance. Returns eD2ItemTypes quality enum.
-static int32_t __stdcall sGetItemQuality(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pAttacker, uint16_t * pQualityMods, int32_t nVictimLevel, uint32_t nItemClassId) {
+static int32_t __stdcall sGetItemQuality(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pAttacker, int32_t nVictimLevel, uint32_t nItemClassId, uint16_t * pQualityMods) {
     BOOL bHasMagicFind = FALSE;
     D2ItemsTxt* pItemTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(nItemClassId);
     if (!pItemTxt) {
@@ -2987,20 +2987,12 @@ static D2UnitStrc * __stdcall sCreateItemFromClassIdAndQuality(int32_t nItemClas
     return pNewItem;
 }
 
-// A nested treasure class inherits its parent's quality ratio unless the parent has none or its own is higher.
-static D2_FORCEINLINE uint16_t RollItemToDrop_InheritRatio(uint16_t nParent, uint16_t nNested) {
-    uint16_t nRatio = nParent;
-    if (!nRatio || nNested > nRatio) {
-      nRatio = nNested;
-    }
-    return nRatio;
-}
-
 // TC iteration engine. 64-deep stack for nested TCs. NoDrop scales exponentially with party size (ratio^players). Classic: linear weight scan. Expansion: binary search on cumulative weights. Quality modifiers propagate through nesting (max of parent/child). Handles gold (0x01), quiver (0x02), nested TC (0x04) flags. Item generation via sCreateItemFromClassIdAndQuality.
 // 1.14d mac: 001c6747
 void __fastcall RollItemToDrop(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pAttacker, D2ParsedTreasureClassStrc * pTreasure, eD2ItemQuality eQuality, int32_t nVictimLevel, int32_t bIsItemFindDrop, D2UnitStrc * * pUnitTable, int * pUnitIndex, int32_t nItemsCountToGenerate) {
     D2TCStackEntryStrc aTCStack[64];
     int nItemsDropped;
+    int nTCStackDepth = 0;
     const int bIsExpansion = pGame->bExpansion;
     int nThrowableCount = 0;
     if (!pTreasure) {
@@ -3021,258 +3013,228 @@ void __fastcall RollItemToDrop(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitSt
       exit(-1);
     }
 
-    aTCStack[0].pTC = pTreasure;
+    aTCStack[nTCStackDepth].pTC = pTreasure;
     int nPicks = pTreasure->nProb;
     if (nPicks < 0) {
       nPicks = -nPicks;
     }
-    aTCStack[0].nPicks = nPicks;
+    aTCStack[nTCStackDepth].nPicks = nPicks;
     if (nPicks <= 1) {
-      aTCStack[0].nPicks = 1;
+      aTCStack[nTCStackDepth].nPicks = 1;
     }
-    memcpy(aTCStack[0].aQualityRatios, &pTreasure->nMagic, sizeof(aTCStack[0].aQualityRatios));
+    memcpy(aTCStack[nTCStackDepth].aQualityRatios, &pTreasure->nMagic, sizeof(aTCStack[nTCStackDepth].aQualityRatios));
 
-    int nTCStackDepth = 1;
-    do {
+    ++nTCStackDepth;
+    while (nTCStackDepth) {
       nTCStackDepth--;
-      D2TCStackEntryStrc* pStackEntry = &aTCStack[nTCStackDepth];
-      D2ParsedTreasureClassStrc* pTC = pStackEntry->pTC;
+      D2ParsedTreasureClassStrc* pTC = aTCStack[nTCStackDepth].pTC;
       if (pTC && (bIsExpansion ? pTC->nTotalWeightExpansion : pTC->nTotalWeightClassic)) {
-        int32_t* pPicks = &aTCStack[nTCStackDepth].nPicks;
-        while (*pPicks) {
-          pTC = pStackEntry->pTC;
-          const int nTotalWeight = bIsExpansion ? pTC->nTotalWeightExpansion : pTC->nTotalWeightClassic;
-          if (!nTotalWeight) {
-            break;
-          }
+        if (aTCStack[nTCStackDepth].nPicks) {
+          do {
+            pTC = aTCStack[nTCStackDepth].pTC;
+            const int nTotalWeight = bIsExpansion ? pTC->nTotalWeightExpansion : pTC->nTotalWeightClassic;
+            if (!nTotalWeight) {
+              break;
+            }
 
-          int nRoll;
-          if (pTC->nProb >= 0) {
-            int nNoDrop = pTC->nNoDrop;
-            int nRollRange = nTotalWeight;
-            if (nNoDrop) {
-              int nPlayerCount;
-              D2UnitStrc* pOwner;
-              if (pAttacker
-                  && ((pOwner = UnitGetType(pAttacker) != UNIT_PLAYER ? Ai::AiGeneral::GetOwnerUnit(pAttacker) : pAttacker) != nullptr)
-                  && UnitGetType(pOwner) == UNIT_PLAYER) {
-                nPlayerCount = UNIT::Party::GetLivingPartyMemberCountInSameLevel(pGame, pOwner);
-                if (nPlayerCount <= 1) {
-                  goto single_party;
+            uint32_t nRoll;
+            if (pTC->nProb >= 0) {
+              int nRollRange = nTotalWeight;
+              int nNoDrop = pTC->nNoDrop;
+              if (nNoDrop) {
+                int nPlayerCount = 1;
+                D2UnitStrc* pOwner;
+                if (pAttacker
+                    && ((pOwner = UnitGetType(pAttacker) != UNIT_PLAYER ? Ai::AiGeneral::GetOwnerUnit(pAttacker) : pAttacker) != nullptr)
+                    && UnitGetType(pOwner) == UNIT_PLAYER) {
+                  nPlayerCount = UNIT::Party::GetLivingPartyMemberCountInSameLevel(pGame, pOwner);
                 }
-                if (nPlayerCount >= 8) {
-                  nPlayerCount = 8;
+                nPlayerCount = min(max(nPlayerCount, 1), 8);
+                nPlayerCount += (PLAYER::Player::CountPlayers(pGame) - nPlayerCount) / 2;
+                if (pUnit && D2Common::Units::GetType(pUnit) == UNIT_MONSTER) {
+                  int nMonsterPlayerCount = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_monster_playercount, 0);
+                  if (nMonsterPlayerCount < 1) {
+                    nMonsterPlayerCount = 1;
+                  }
+                  if (nPlayerCount >= nMonsterPlayerCount) {
+                    nPlayerCount = nMonsterPlayerCount;
+                  }
                 }
-              } else {
-              single_party:
-                nPlayerCount = 1;
+                if (nPlayerCount > 1) {
+                  const double fNoDropRatio = (double)nNoDrop / (double)(nNoDrop + nTotalWeight);
+                  double fNoDropChance = fNoDropRatio;
+                  for (int i = 1; i < nPlayerCount; i++) {
+                    fNoDropChance *= fNoDropRatio;
+                  }
+
+                  const double fDropChance = 1.0 - fNoDropChance;
+                  if (fDropChance != 0.0) {
+                    nNoDrop = (int)((1.0 - fDropChance) * nTotalWeight / fDropChance);
+                  } else {
+                    nNoDrop = 0;
+                  }
+                }
               }
-              nPlayerCount += (PLAYER::Player::CountPlayers(pGame) - nPlayerCount) / 2;
-              if (pUnit && D2Common::Units::GetType(pUnit) == UNIT_MONSTER) {
-                int nMonsterPlayerCount = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_monster_playercount, 0);
-                if (nMonsterPlayerCount < 1) {
-                  nMonsterPlayerCount = 1;
-                }
-                if (nPlayerCount >= nMonsterPlayerCount) {
-                  nPlayerCount = nMonsterPlayerCount;
-                }
+              if (!bIsItemFindDrop) {
+                nRollRange = nNoDrop + nTotalWeight;
               }
-              if (nPlayerCount > 1) {
-                const double fNoDropRatio = (double)nNoDrop / (double)(nNoDrop + nTotalWeight);
-                double fNoDropChance = fNoDropRatio;
-                for (int i = 1; i < nPlayerCount; i++) {
-                  fNoDropChance *= fNoDropRatio;
+
+              nRoll = D2_SeedRollLimited(&pUnit->sSeed, nRollRange);
+              if (!bIsItemFindDrop) {
+                if ((int)nRoll < nNoDrop) {
+                  --aTCStack[nTCStackDepth].nPicks;
+                  continue;
                 }
 
-                const double fDropChance = 1.0 - fNoDropChance;
-                if (fDropChance != 0.0) {
-                  nNoDrop = (int)((1.0 - fDropChance) * nTotalWeight / fDropChance);
+                nRoll -= nNoDrop;
+              }
+            } else {
+              nRoll = (pTC->nProb < 0 ? -pTC->nProb : pTC->nProb) - aTCStack[nTCStackDepth].nPicks;
+              if ((int)nRoll >= nTotalWeight) {
+                break;
+              }
+            }
+
+            --aTCStack[nTCStackDepth].nPicks;
+            const int nPicksLeft = aTCStack[nTCStackDepth].nPicks;
+            int nIndex;
+            if (bIsExpansion) {
+              int nLow = 0;
+              int nHigh = pTC->nEntriesCount;
+              while (nLow < nHigh) {
+                nIndex = (nHigh - nLow) / 2 + nLow;
+                const int nCumulativeWeight = pTC->pEntries[nIndex].nCumulativeWeightExpansion;
+                if ((int)nRoll > nCumulativeWeight) {
+                  nLow = nIndex + 1;
+                } else if ((int)nRoll < nCumulativeWeight) {
+                  nHigh = nIndex;
                 } else {
-                  nNoDrop = 0;
+                  break;
                 }
               }
-            }
-            if (!bIsItemFindDrop) {
-              nRollRange = nNoDrop + nTotalWeight;
+              if (nLow >= nHigh) {
+                nIndex = nLow - 1 < 0 ? 0 : nLow - 1;
+              }
+            } else {
+              nIndex = 0;
+              while (nIndex < pTC->nEntriesCount) {
+                if (!(pTC->pEntries[nIndex].nFlags & TC_Expansion) && (nIndex >= pTC->nEntriesCount - 1 || pTC->pEntries[nIndex + 1].nCumulativeWeightClassic > (int)nRoll)) {
+                  break;
+                }
+
+                nIndex++;
+              }
             }
 
-            nRoll = D2_SeedRollLimited(&pUnit->sSeed, nRollRange);
-            if (!bIsItemFindDrop) {
-              if (nRoll < nNoDrop) {
-                --*pPicks;
+            if (nIndex >= pTC->nEntriesCount) {
+              continue;
+            }
+
+            if (pTC->pEntries[nIndex].nFlags & TC_Monster) {
+              D2ParsedTreasureClassStrc* pNestedTC = D2Common::DATATBLS::MonsterTbls::TcGetParsedTreasureClassByLevel(pTC->pEntries[nIndex].nItemClassId, 0);
+              const int nParentDepth = nTCStackDepth;
+              if (nPicksLeft > 0) {
+                nTCStackDepth++;
+              }
+              if (nTCStackDepth >= 64) {
+                Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xfea);
+                exit(-1);
+              }
+
+              aTCStack[nTCStackDepth].pTC = pNestedTC;
+              nPicks = pNestedTC->nProb;
+              if (nPicks < 0) {
+                nPicks = -nPicks;
+              }
+              aTCStack[nTCStackDepth].nPicks = nPicks;
+              if (nPicks <= 1) {
+                nPicks = 1;
+              }
+              aTCStack[nTCStackDepth].nPicks = nPicks;
+
+              for (int i = 0; i < 6; ++i) {
+                if (aTCStack[nParentDepth].aQualityRatios[i] == 0) {
+                  aTCStack[nTCStackDepth].aQualityRatios[i] = ((const uint16_t*)&pNestedTC->nMagic)[i];
+                } else if (((const uint16_t*)&pNestedTC->nMagic)[i] > aTCStack[nParentDepth].aQualityRatios[i]) {
+                  aTCStack[nTCStackDepth].aQualityRatios[i] = ((const uint16_t*)&pNestedTC->nMagic)[i];
+                } else {
+                  aTCStack[nTCStackDepth].aQualityRatios[i] = aTCStack[nParentDepth].aQualityRatios[i];
+                }
+              }
+              continue;
+            }
+
+            uint16_t nItemClassId = pTC->pEntries[nIndex].nItemClassId;
+            if (nItemClassId == 0xffff) {
+              continue;
+            }
+
+            if (!bIsExpansion) {
+              D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(nItemClassId);
+              if (!pItemsTxt) {
+                continue;
+              }
+              if ((uint16_t)pItemsTxt->wVersion >= 100) {
                 continue;
               }
 
-              nRoll -= nNoDrop;
-            }
-          } else {
-            nRoll = -pTC->nProb - *pPicks;
-            if (nRoll >= nTotalWeight) {
-              break;
-            }
-          }
-
-          --*pPicks;
-          const int nPicksLeft = *pPicks;
-          int nEntriesCount;
-          int nIndex;
-          if (bIsExpansion) {
-            nEntriesCount = pTC->nEntriesCount;
-            int nLow = 0;
-            int nHigh = nEntriesCount;
-            while (nLow < nHigh) {
-              nIndex = (nHigh - nLow) / 2 + nLow;
-              const int nCumulativeWeight = pTC->pEntries[nIndex].nCumulativeWeightExpansion;
-              if (nRoll > nCumulativeWeight) {
-                nLow = nIndex + 1;
-              } else if (nRoll < nCumulativeWeight) {
-                nHigh = nIndex;
-              } else {
-                break;
+              for (int i = 0; i < 6; ++i) {
+                if (pTC->pEntries[nIndex].aQualityMods[i] > aTCStack[nTCStackDepth].aQualityRatios[i]) {
+                  aTCStack[nTCStackDepth].aQualityRatios[i] = pTC->pEntries[nIndex].aQualityMods[i];
+                }
               }
             }
-            if (nLow >= nHigh) {
-              nIndex = nLow - 1 < 0 ? 0 : nLow - 1;
+
+            int nFileIndex = 0;
+            eD2ItemQuality eItemQuality;
+            if (pTC->pEntries[nIndex].nFlags & TC_0x01) {
+              eItemQuality = QUALITY_UNIQUE;
+              nFileIndex = (uint16_t)pTC->pEntries[nIndex].nItemLinkNodeId + 1;
+            } else if (pTC->pEntries[nIndex].nFlags & TC_0x02) {
+              eItemQuality = QUALITY_SET;
+              nFileIndex = (uint16_t)pTC->pEntries[nIndex].nItemLinkNodeId + 1;
+            } else {
+              eItemQuality = eQuality != QUALITY_INVALID ? eQuality : sGetItemQuality(pGame, pUnit, pAttacker, nVictimLevel, nItemClassId, aTCStack[nTCStackDepth].aQualityRatios);
             }
-          } else {
-            nEntriesCount = pTC->nEntriesCount;
-            nIndex = 0;
-            while (nIndex < nEntriesCount) {
-              if (!(pTC->pEntries[nIndex].nFlags & TC_Expansion) && (nIndex >= nEntriesCount - 1 || pTC->pEntries[nIndex + 1].nCumulativeWeightClassic > nRoll)) {
-                break;
+
+            int nDropFlags = 0;
+            uint16_t nChance = aTCStack[nTCStackDepth].aQualityRatios[4];
+            if (nChance > 0 && (D2_SeedRoll(&pUnit->sSeed) & 0x3ff) < nChance) {
+              nDropFlags = 4;
+            }
+            nChance = aTCStack[nTCStackDepth].aQualityRatios[5];
+            if (nChance > 0 && (D2_SeedRoll(&pUnit->sSeed) & 0x3ff) < nChance) {
+              nDropFlags |= 0x10;
+            }
+            if (!pGame->bExpansion && D2Common::ITEMS::Items::ItemTypesCheckIfTypeIsThrowable(D2Common::ITEMS::Items::GetType(nItemClassId))) {
+              if (nThrowableCount++ < 10) {
+                ++aTCStack[nTCStackDepth].nPicks;
+                continue;
               }
 
-              nIndex++;
-            }
-          }
-
-          if (nIndex >= nEntriesCount) {
-            continue;
-          }
-
-          if (pTC->pEntries[nIndex].nFlags & TC_Monster) {
-            D2ParsedTreasureClassStrc* pNestedTC = D2Common::DATATBLS::MonsterTbls::TcGetParsedTreasureClassByLevel(pTC->pEntries[nIndex].nItemClassId, 0);
-            const int nParentDepth = nTCStackDepth;
-            if (nPicksLeft > 0) {
-              nTCStackDepth++;
-            }
-            if (nTCStackDepth >= 64) {
-              Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xfea);
-              exit(-1);
+              nItemClassId = D2Common::DATATBLS::ItemTbls::ItemsConvertItemCodeToItemClassId(0x2064736c);
             }
 
-            pStackEntry = &aTCStack[nTCStackDepth];
-            pStackEntry->pTC = pNestedTC;
-            pPicks = &aTCStack[nTCStackDepth].nPicks;
-            nPicks = pNestedTC->nProb;
-            if (nPicks < 0) {
-              nPicks = -nPicks;
-            }
-            *pPicks = nPicks;
-            if (nPicks <= 1) {
-              nPicks = 1;
-            }
-            *pPicks = nPicks;
+            D2UnitStrc* pItem = sCreateItemFromClassIdAndQuality(nItemClassId, pUnit, pGame, eItemQuality, nFileIndex, nDropFlags);
+            if (pItem) {
+              if (D2Common::ITEMS::Items::ITEMSIsA(pItem, ITEMTYPE_Gold) && (uint16_t)pTC->pEntries[nIndex].nItemLinkNodeId) {
+                GAME::Server::SetStat(pItem, UNITSTAT_gold, D2Common::Stats::StatsEx::StatsGetCurrentStat(pItem, UNITSTAT_gold, 0) * (uint16_t)pTC->pEntries[nIndex].nItemLinkNodeId >> 8);
+              }
+              if (pUnitTable) {
+                pUnitTable[*pUnitIndex] = pItem;
+              }
 
-            // The six ratios, three per pass.
-            const uint16_t* pNestedRatio = (const uint16_t*)&pNestedTC->nMagic + 1;
-            const uint16_t* pParentRatio = aTCStack[nParentDepth].aQualityRatios + 1;
-            uint16_t* pRatio = aTCStack[nTCStackDepth].aQualityRatios + 1;
-            int nPasses = 2;
-            do {
-              pRatio[-1] = RollItemToDrop_InheritRatio(pParentRatio[-1], pNestedRatio[-1]);
-              pRatio[0] = RollItemToDrop_InheritRatio(pParentRatio[0], pNestedRatio[0]);
-              pRatio[1] = RollItemToDrop_InheritRatio(pParentRatio[1], pNestedRatio[1]);
-              pNestedRatio += 3;
-              pParentRatio += 3;
-              pRatio += 3;
-            } while (--nPasses);
-            continue;
-          }
+              (*pUnitIndex)++;
+              if (*pUnitIndex >= nItemsCountToGenerate) {
+                return;
+              }
 
-          uint16_t nItemClassId = pTC->pEntries[nIndex].nItemClassId;
-          if (nItemClassId == 0xffff) {
-            continue;
-          }
-
-          if (!bIsExpansion) {
-            D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(nItemClassId);
-            if (!pItemsTxt || (uint16_t)pItemsTxt->wVersion >= 100) {
-              continue;
+              sApplyGoldBonus(pItem, pAttacker);
             }
-
-            if ((uint16_t)pTC->pEntries[nIndex].nMagicMod > aTCStack[nTCStackDepth].aQualityRatios[0]) {
-              aTCStack[nTCStackDepth].aQualityRatios[0] = (uint16_t)pTC->pEntries[nIndex].nMagicMod;
-            }
-            if ((uint16_t)pTC->pEntries[nIndex].nRareMod > aTCStack[nTCStackDepth].aQualityRatios[1]) {
-              aTCStack[nTCStackDepth].aQualityRatios[1] = (uint16_t)pTC->pEntries[nIndex].nRareMod;
-            }
-            if ((uint16_t)pTC->pEntries[nIndex].nSetMod > aTCStack[nTCStackDepth].aQualityRatios[2]) {
-              aTCStack[nTCStackDepth].aQualityRatios[2] = (uint16_t)pTC->pEntries[nIndex].nSetMod;
-            }
-            if ((uint16_t)pTC->pEntries[nIndex].nUniqueMod > aTCStack[nTCStackDepth].aQualityRatios[3]) {
-              aTCStack[nTCStackDepth].aQualityRatios[3] = (uint16_t)pTC->pEntries[nIndex].nUniqueMod;
-            }
-            if ((uint16_t)pTC->pEntries[nIndex].nFromTC0x30Mod > aTCStack[nTCStackDepth].aQualityRatios[4]) {
-              aTCStack[nTCStackDepth].aQualityRatios[4] = (uint16_t)pTC->pEntries[nIndex].nFromTC0x30Mod;
-            }
-            if ((uint16_t)pTC->pEntries[nIndex].nFromTC0x32Mod > aTCStack[nTCStackDepth].aQualityRatios[5]) {
-              aTCStack[nTCStackDepth].aQualityRatios[5] = (uint16_t)pTC->pEntries[nIndex].nFromTC0x32Mod;
-            }
-          }
-
-          int nFileIndex = 0;
-          eD2ItemQuality eItemQuality;
-          if (pTC->pEntries[nIndex].nFlags & TC_0x01) {
-            eItemQuality = QUALITY_UNIQUE;
-            nFileIndex = (uint16_t)pTC->pEntries[nIndex].nItemLinkNodeId + 1;
-          } else if (pTC->pEntries[nIndex].nFlags & TC_0x02) {
-            eItemQuality = QUALITY_SET;
-            nFileIndex = (uint16_t)pTC->pEntries[nIndex].nItemLinkNodeId + 1;
-          } else {
-            eItemQuality = eQuality;
-            if (eItemQuality == QUALITY_INVALID) {
-              eItemQuality = sGetItemQuality(pGame, pUnit, pAttacker, aTCStack[nTCStackDepth].aQualityRatios, nVictimLevel, nItemClassId);
-            }
-          }
-
-          int nDropFlags = 0;
-          uint16_t nChance = aTCStack[nTCStackDepth].aQualityRatios[4];
-          if (nChance > 0 && (D2_SeedRoll(&pUnit->sSeed) & 0x3ff) < nChance) {
-            nDropFlags = 4;
-          }
-          nChance = aTCStack[nTCStackDepth].aQualityRatios[5];
-          if (nChance > 0 && (D2_SeedRoll(&pUnit->sSeed) & 0x3ff) < nChance) {
-            nDropFlags |= 0x10;
-          }
-          if (!pGame->bExpansion && D2Common::ITEMS::Items::ItemTypesCheckIfTypeIsThrowable(D2Common::ITEMS::Items::GetType(nItemClassId))) {
-            if (nThrowableCount++ < 10) {
-              ++*pPicks;
-              continue;
-            }
-
-            nItemClassId = D2Common::DATATBLS::ItemTbls::ItemsConvertItemCodeToItemClassId(0x2064736c);
-          }
-
-          D2UnitStrc* pItem = sCreateItemFromClassIdAndQuality(nItemClassId, pUnit, pGame, eItemQuality, nFileIndex, nDropFlags);
-          if (pItem) {
-            if (D2Common::ITEMS::Items::ITEMSIsA(pItem, ITEMTYPE_Gold) && (uint16_t)pTC->pEntries[nIndex].nItemLinkNodeId) {
-              GAME::Server::SetStat(pItem, UNITSTAT_gold, D2Common::Stats::StatsEx::StatsGetCurrentStat(pItem, UNITSTAT_gold, 0) * (uint16_t)pTC->pEntries[nIndex].nItemLinkNodeId >> 8);
-            }
-            if (pUnitTable) {
-              pUnitTable[*pUnitIndex] = pItem;
-            }
-
-            (*pUnitIndex)++;
-            if (*pUnitIndex >= nItemsCountToGenerate) {
-              return;
-            }
-
-            sApplyGoldBonus(pItem, pAttacker);
-          }
+          } while (aTCStack[nTCStackDepth].nPicks);
         }
       }
-    } while (nTCStackDepth);
+    }
 }
 
 // 1.14d mac: 001c76f7

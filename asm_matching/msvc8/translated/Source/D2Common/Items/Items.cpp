@@ -809,15 +809,15 @@ static inline int __stdcall AccumulateAffixLevelRequirement(int nMaxLvlReq, D2Ma
       return nMaxLvlReq;
     }
 
-    int nLevelReq;
-    // codegen-chosen: a volatile read of the class, which the original loads into a saved register
-    if (pAffixTxt->class_ != 0xff && pPlayer && pAffixTxt->class_ == *(volatile int*)&UnitGetClass(pPlayer)) {
-      nLevelReq = pAffixTxt->classlevelreq;
-    } else {
-      nLevelReq = pAffixTxt->levelreq;
+    if (pAffixTxt->class_ != 0xff && pPlayer && pAffixTxt->class_ == Units::GetClassIdInline(pPlayer)) {
+      if (nMaxLvlReq <= pAffixTxt->classlevelreq) {
+        nMaxLvlReq = pAffixTxt->classlevelreq;
+      }
+    } else if (nMaxLvlReq <= pAffixTxt->levelreq) {
+      nMaxLvlReq = pAffixTxt->levelreq;
     }
 
-    return nMaxLvlReq > nLevelReq ? nMaxLvlReq : nLevelReq;
+    return nMaxLvlReq;
 }
 
 // 1.14d mac: 001715d5
@@ -2775,6 +2775,9 @@ uint32_t __stdcall CheckAndGetClass(D2UnitStrc * pUnit) {
     }
 }
 
+static uint16_t ITEMS_GetMagicPrefixInline(D2UnitStrc * pUnit, int32_t nIndex);
+static uint16_t ITEMS_GetMagicSuffixLocalInline(D2UnitStrc * pUnit, int nIndex);
+
 // Computes the effective required character level to use an item (pUnit), optionally relative to a player (pUnit2) for class-specific affix requirements. Takes the max over: the item-quality contribution (magic prefix/suffix/automagic, set/unique/crafted lvlReq, rare affix level requirements using classlevelreq when the affix is class-restricted and matches the player class), the base Items.txt level requirement, the requirements of all socketed/contained items (recursive), the reqlevel of any +skill stats on the item (stat 0x6b) and +skilltab stats (stat 0x61, +6 unless the tab matches the player's class), plus the item_levelreq stat bonus. Returns the clamped (>=0) result. __fastcall, recursive over inventory contents.
 // 1.14d mac: 00170f69
 uint32_t __fastcall CalcRequiredLevel(D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
@@ -2794,8 +2797,8 @@ uint32_t __fastcall CalcRequiredLevel(D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
       }
       case QUALITY_RARE: {
         for (int i = 0; i < 3; i++) {
-          D2MagicAffixTxt* pPrefixTxt = DATATBLS::ItemTbls::MagicaffixesGetLine(GetMagicPrefix(pUnit, i));
-          D2MagicAffixTxt* pSuffixTxt = DATATBLS::ItemTbls::MagicaffixesGetLine(GetMagicSuffixInline(pUnit, i));
+          D2MagicAffixTxt* pPrefixTxt = DATATBLS::ItemTbls::MagicaffixesGetLine(ITEMS_GetMagicPrefixInline(pUnit, i));
+          D2MagicAffixTxt* pSuffixTxt = DATATBLS::ItemTbls::MagicaffixesGetLine(ITEMS_GetMagicSuffixLocalInline(pUnit, i));
           nMaxLvlReq = AccumulateAffixLevelRequirement(nMaxLvlReq, pPrefixTxt, pUnit2);
           nMaxLvlReq = AccumulateAffixLevelRequirement(nMaxLvlReq, pSuffixTxt, pUnit2);
         }
@@ -2807,8 +2810,8 @@ uint32_t __fastcall CalcRequiredLevel(D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
       case QUALITY_CRAFTED: {
         int nCraftBonus = 10;
         for (int i = 0; i < 3; i++) {
-          D2MagicAffixTxt* pPrefixTxt = DATATBLS::ItemTbls::MagicaffixesGetLine(GetMagicPrefix(pUnit, i));
-          D2MagicAffixTxt* pSuffixTxt = DATATBLS::ItemTbls::MagicaffixesGetLine(GetMagicSuffixInline(pUnit, i));
+          D2MagicAffixTxt* pPrefixTxt = DATATBLS::ItemTbls::MagicaffixesGetLine(ITEMS_GetMagicPrefixInline(pUnit, i));
+          D2MagicAffixTxt* pSuffixTxt = DATATBLS::ItemTbls::MagicaffixesGetLine(ITEMS_GetMagicSuffixLocalInline(pUnit, i));
           nMaxLvlReq = AccumulateAffixLevelRequirement(nMaxLvlReq, pPrefixTxt, pUnit2);
           nMaxLvlReq = AccumulateAffixLevelRequirement(nMaxLvlReq, pSuffixTxt, pUnit2);
           if (pPrefixTxt) {
@@ -2887,20 +2890,12 @@ uint32_t __fastcall CalcRequiredLevel(D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
       int nSkillId = anSkillOnItemBuf[i].uKey.sKey.wSubIndex;
       D2SkillsTxt* pSkillsTxt = nSkillId >= 0 && nSkillId < sgptDataTable->nTxtSkillsCount ? sgptDataTable->pTxtSkills + nSkillId : nullptr;
       if (pSkillsTxt) {
-        int nSkillLvlReq;
-        char cCharClass;
-        if (pUnit2 && Units::GetType(pUnit2) == UNIT_PLAYER && (cCharClass = pSkillsTxt->charclass) >= 0) {
-          if (cCharClass < 7 && (uint8_t)Units::GetClassId(pUnit2) == cCharClass) {
-            nSkillLvlReq = pSkillsTxt->reqlevel;
-          } else {
-            nSkillLvlReq = pSkillsTxt->reqlevel + 6;
+        if (pUnit2 && Units::GetType(pUnit2) == UNIT_PLAYER && pSkillsTxt->charclass >= 0 && pSkillsTxt->charclass < 7 && (uint8_t)Units::GetClassId(pUnit2) == pSkillsTxt->charclass) {
+          if (pSkillsTxt->reqlevel > nMaxLvlReq) {
+            nMaxLvlReq = pSkillsTxt->reqlevel;
           }
-        } else {
-          nSkillLvlReq = pSkillsTxt->reqlevel + 6;
-        }
-
-        if (nSkillLvlReq > nMaxLvlReq) {
-          nMaxLvlReq = nSkillLvlReq;
+        } else if (pSkillsTxt->reqlevel + 6 > nMaxLvlReq) {
+          nMaxLvlReq = pSkillsTxt->reqlevel + 6;
         }
       }
     }
@@ -5483,14 +5478,8 @@ static D2_FORCEINLINE void ITEMS_WriteBitsInline(D2BitBufferStrc * pBitBuffer, u
 // codegen-chosen: the item data read into a local, as SerializeComplexItem's suffix reads pick
 // their operand order from it.
 static D2_FORCEINLINE uint16_t ITEMS_GetMagicSuffixLocalInline(D2UnitStrc * pUnit, int nIndex) {
-    if (pUnit && UnitGetType(pUnit) == UNIT_ITEM) {
-      D2UnitDataItemStrc* pItemData = pUnit->pUnitData.pUnitDataItem;
-      if (pItemData) {
-        return pItemData->wMagicSuffix[nIndex];
-      }
-    }
-
-    return 0;
+    D2UnitDataItemStrc* pItemData = pUnit && UnitGetType(pUnit) == UNIT_ITEM ? pUnit->pUnitData.pUnitDataItem : nullptr;
+    return pItemData ? pItemData->wMagicSuffix[nIndex] : 0;
 }
 
 static D2_FORCEINLINE D2UnitDataItemStrc * ITEMS_GetItemDataInline(D2UnitStrc * pUnit) {
@@ -5594,14 +5583,8 @@ static D2_FORCEINLINE uint16_t ITEMS_GetAutoMagicInline(D2UnitStrc * pUnit) {
 }
 
 static D2_FORCEINLINE uint16_t ITEMS_GetMagicPrefixInline(D2UnitStrc * pUnit, int32_t nIndex) {
-    if (pUnit && UnitGetType(pUnit) == UNIT_ITEM) {
-      D2UnitDataItemStrc* pItemData = pUnit->pUnitData.pUnitDataItem;
-      if (pItemData) {
-        return pItemData->wMagicPrefix[nIndex];
-      }
-    }
-
-    return 0;
+    D2UnitDataItemStrc* pItemData = pUnit && UnitGetType(pUnit) == UNIT_ITEM ? pUnit->pUnitData.pUnitDataItem : nullptr;
+    return pItemData ? pItemData->wMagicPrefix[nIndex] : 0;
 }
 
 static D2_FORCEINLINE uint8_t ITEMS_GetEarLevelInline(D2UnitStrc * pUnit) {
