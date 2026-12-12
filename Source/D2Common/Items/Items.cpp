@@ -809,15 +809,15 @@ static inline int __stdcall AccumulateAffixLevelRequirement(int nMaxLvlReq, D2Ma
       return nMaxLvlReq;
     }
 
-    int nLevelReq;
-    // codegen-chosen: a volatile read of the class, which the original loads into a saved register
-    if (pAffixTxt->class_ != 0xff && pPlayer && pAffixTxt->class_ == *(volatile int*)&UnitGetClass(pPlayer)) {
-      nLevelReq = pAffixTxt->classlevelreq;
-    } else {
-      nLevelReq = pAffixTxt->levelreq;
+    if (pAffixTxt->class_ != 0xff && pPlayer && pAffixTxt->class_ == Units::GetClassIdInline(pPlayer)) {
+      if (nMaxLvlReq <= pAffixTxt->classlevelreq) {
+        nMaxLvlReq = pAffixTxt->classlevelreq;
+      }
+    } else if (nMaxLvlReq <= pAffixTxt->levelreq) {
+      nMaxLvlReq = pAffixTxt->levelreq;
     }
 
-    return nMaxLvlReq > nLevelReq ? nMaxLvlReq : nLevelReq;
+    return nMaxLvlReq;
 }
 
 // 1.14d mac: 001715d5
@@ -2887,20 +2887,12 @@ uint32_t __fastcall CalcRequiredLevel(D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
       int nSkillId = anSkillOnItemBuf[i].uKey.sKey.wSubIndex;
       D2SkillsTxt* pSkillsTxt = nSkillId >= 0 && nSkillId < sgptDataTable->nTxtSkillsCount ? sgptDataTable->pTxtSkills + nSkillId : nullptr;
       if (pSkillsTxt) {
-        int nSkillLvlReq;
-        char cCharClass;
-        if (pUnit2 && Units::GetType(pUnit2) == UNIT_PLAYER && (cCharClass = pSkillsTxt->charclass) >= 0) {
-          if (cCharClass < 7 && (uint8_t)Units::GetClassId(pUnit2) == cCharClass) {
-            nSkillLvlReq = pSkillsTxt->reqlevel;
-          } else {
-            nSkillLvlReq = pSkillsTxt->reqlevel + 6;
+        if (pUnit2 && Units::GetType(pUnit2) == UNIT_PLAYER && pSkillsTxt->charclass >= 0 && pSkillsTxt->charclass < 7 && (uint8_t)Units::GetClassId(pUnit2) == pSkillsTxt->charclass) {
+          if (pSkillsTxt->reqlevel > nMaxLvlReq) {
+            nMaxLvlReq = pSkillsTxt->reqlevel;
           }
-        } else {
-          nSkillLvlReq = pSkillsTxt->reqlevel + 6;
-        }
-
-        if (nSkillLvlReq > nMaxLvlReq) {
-          nMaxLvlReq = nSkillLvlReq;
+        } else if (pSkillsTxt->reqlevel + 6 > nMaxLvlReq) {
+          nMaxLvlReq = pSkillsTxt->reqlevel + 6;
         }
       }
     }
