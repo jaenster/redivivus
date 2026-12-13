@@ -8,7 +8,7 @@
 #include "Redivivus/Server/test/engine/engine_world.h"
 
 #include "Source/D2Common/DataTbls/MonsterTbls.h"
-#include "Source/D2Common/Monsters/Monsters.h"
+#include "Source/D2Common/Monsters/MONSTERS.h"
 #include "Source/D2Game/Skills/SkillEMonst.h"
 
 using namespace d2game_skills;
