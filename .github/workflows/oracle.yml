@@ -1,6 +1,6 @@
 name: oracle
 
-# The byte-for-byte audit (asm_matching/msvc8) on every push to main: per-function
+# The byte-for-byte audit (asm_matching/msvc8) on every push to byte-match: per-function
 # MATCH/diff and classify's tags. Game.exe is never committed: it is fetched from
 # files.typeguru.nl and checked against the SHA-256 in evidence/toolchain.md. The two
 # expensive inputs are cached: the VC8 toolchain (~3 GB download, once). The carve, the
@@ -14,7 +14,7 @@ name: oracle
 
 on:
   push:
-    branches: [main]
+    branches: [byte-match]
   workflow_dispatch:
 
 concurrency:

@@ -1,7 +1,7 @@
 name: oracle-windows
 
-# Same shipped translation on two hosts, plus the unmodified main Linux pipeline
-# when its source inputs are identical. No translator checkout or CRT regeneration.
+# Same shipped translation on two hosts, plus the unmodified Linux pipeline of the base
+# branch (byte-match) when its source inputs are identical. No translator checkout or CRT regeneration.
 on:
   pull_request:
     paths:

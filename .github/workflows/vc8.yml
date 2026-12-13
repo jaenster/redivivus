@@ -24,7 +24,7 @@ name: vc8
 
 on:
   push:
-    branches: [main]
+    branches: [byte-match]
     paths-ignore: ['**.md', '.recomp.json', 'progress/**']
   pull_request:
     paths-ignore: ['**.md', '.recomp.json', 'progress/**']

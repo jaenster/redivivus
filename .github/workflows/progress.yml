@@ -1,10 +1,11 @@
 name: progress
 
 # Publishes the byte-match figures as an objdiff-style report for recomp.fyi,
-# which reads the newest artifact named <version>_report from the default branch.
+# which reads the newest artifact named <version>_report. The figures are byte-match's, so the
+# report is published from that branch.
 on:
   push:
-    branches: [main]
+    branches: [byte-match]
     paths: ['progress/report.json']
   schedule:
     - cron: '0 6 1 * *'
