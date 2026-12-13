@@ -2145,8 +2145,8 @@ struct D2ItemsTableStrc {
 #ifndef D2_DEFINED_D2ItemTypeDefaultSlotStrc
 #define D2_DEFINED_D2ItemTypeDefaultSlotStrc
 struct D2ItemTypeDefaultSlotStrc {
-    /* 0x00 */ int nItemTypeEquiv;
-    /* 0x04 */ char szItemCode[4];
+    /* 0x00 */ char szItemCode[4];
+    /* 0x04 */ int nItemTypeEquiv;
 };
 #endif // D2_DEFINED_D2ItemTypeDefaultSlotStrc
 #ifndef D2_DEFINED_D2ItemWeaponClassCodeStrc

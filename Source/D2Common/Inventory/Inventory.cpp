@@ -51,6 +51,320 @@ static D2InventorySizesStrc g_InventorySizesDefaultConfig = {
     /* .Width = */ 0x10,
     /* .Height = */ 0x1
 }; D2_STATIC_GUARD(g_InventorySizesDefaultConfig, "g_InventorySizesDefaultConfig");
+// The number of item codes and the codes, which begin with an empty one. No code reads them.
+int gnInventoryItemCodeCount = 310; D2_GLOBAL_GUARD(gnInventoryItemCodeCount, "gnInventoryItemCodeCount");
+uint32_t gaInventoryItemCodes[310] = {
+    0x0,
+    0x2074696c,
+    0x2064656d,
+    0x20797668,
+    0x20706163,
+    0x20706b73,
+    0x206d6c68,
+    0x206c6866,
+    0x206d6867,
+    0x206e7263,
+    0x206b736d,
+    0x20657063,
+    0x206b6c63,
+    0x20626f72,
+    0x20697571,
+    0x2061656c,
+    0x20616c68,
+    0x20757473,
+    0x20676e72,
+    0x206c6373,
+    0x206e6863,
+    0x20737262,
+    0x206c7073,
+    0x20746c70,
+    0x20646c66,
+    0x20687467,
+    0x206c7566,
+    0x20637562,
+    0x2067726c,
+    0x2074696b,
+    0x20776f74,
+    0x206c676c,
+    0x206c676d,
+    0x206c6768,
+    0x2074626c,
+    0x2074626d,
+    0x20746268,
+    0x206c626c,
+    0x206c626d,
+    0x206c6268,
+    0x206d6862,
+    0x20687362,
+    0x206b7073,
+    0x2031626f,
+    0x2032626f,
+    0x2033626f,
+    0x2034626f,
+    0x2035626f,
+    0x2031656e,
+    0x2032656e,
+    0x2033656e,
+    0x2034656e,
+    0x2035656e,
+    0x20317264,
+    0x20327264,
+    0x20337264,
+    0x20347264,
+    0x20357264,
+    0x20646e77,
+    0x206e7779,
+    0x206e7762,
+    0x20626c63,
+    0x20786168,
+    0x20647373,
+    0x206d6373,
+    0x2063616d,
+    0x20657861,
+    0x20636c66,
+    0x2064736c,
+    0x20616c66,
+    0x206d6468,
+    0x206d6877,
+    0x20737263,
+    0x20736c66,
+    0x206c7067,
+    0x20737067,
+    0x206c706f,
+    0x2073706f,
+    0x20726764,
+    0x20333364,
+    0x20333367,
+    0x20726964,
+    0x2076616a,
+    0x20766c67,
+    0x206c6970,
+    0x206d6c63,
+    0x20647367,
+    0x20727073,
+    0x20697274,
+    0x206b6970,
+    0x20727073,
+    0x20776273,
+    0x2077626c,
+    0x20626273,
+    0x2062626c,
+    0x20747373,
+    0x2074736c,
+    0x20747363,
+    0x20747362,
+    0x2078616c,
+    0x20796373,
+    0x20786967,
+    0x20787462,
+    0x206c6168,
+    0x2075616d,
+    0x20786170,
+    0x206c6168,
+    0x20627868,
+    0x2062786c,
+    0x20786174,
+    0x20637073,
+    0x20726273,
+    0x2074736d,
+    0x20706373,
+    0x206d7067,
+    0x206d706f,
+    0x20666b74,
+    0x20646c62,
+    0x20647362,
+    0x20777362,
+    0x20736832,
+    0x206e7262,
+    0x20776268,
+    0x20776263,
+    0x20627773,
+    0x2062776c,
+    0x20747377,
+    0x20786162,
+    0x20726162,
+    0x20786167,
+    0x20627872,
+    0x2062786d,
+    0x2074627a,
+    0x20726161,
+    0x2070746c,
+    0x206c6d73,
+    0x20737467,
+    0x20767161,
+    0x20767163,
+    0x206c6276,
+    0x206c6274,
+    0x206c6776,
+    0x206c6774,
+    0x20746276,
+    0x20746274,
+    0x20626c66,
+    0x2069706d,
+    0x206c6162,
+    0x2067656c,
+    0x20746c71,
+    0x20786132,
+    0x20786177,
+    0x206e7767,
+    0x20616d67,
+    0x20647377,
+    0x20736967,
+    0x20646c62,
+    0x20666b62,
+    0x20707373,
+    0x20707374,
+    0x20657073,
+    0x20756f76,
+    0x20637377,
+    0x2069726b,
+    0x20747073,
+    0x20637367,
+    0x20707377,
+    0x20747368,
+    0x2066736d,
+    0x20686668,
+    0x20616839,
+    0x20786139,
+    0x20613239,
+    0x20706d39,
+    0x20617739,
+    0x20616c39,
+    0x20616239,
+    0x20746239,
+    0x20616739,
+    0x20696739,
+    0x206e7739,
+    0x20777939,
+    0x20776239,
+    0x20776739,
+    0x206c6339,
+    0x20637339,
+    0x20737139,
+    0x20737739,
+    0x20707339,
+    0x20616d39,
+    0x20746d39,
+    0x206c6639,
+    0x20687739,
+    0x20396d39,
+    0x206d6739,
+    0x20737339,
+    0x206d7339,
+    0x20627339,
+    0x20636639,
+    0x20726339,
+    0x20736239,
+    0x20736c39,
+    0x20647739,
+    0x20683239,
+    0x206d6339,
+    0x20736739,
+    0x20396239,
+    0x20626639,
+    0x20646739,
+    0x20676439,
+    0x20696439,
+    0x20726b39,
+    0x206c6239,
+    0x206b7439,
+    0x20617439,
+    0x206b6239,
+    0x20386239,
+    0x20616a39,
+    0x20697039,
+    0x20397339,
+    0x206c6739,
+    0x20737439,
+    0x20727339,
+    0x20727439,
+    0x20726239,
+    0x20747339,
+    0x20397039,
+    0x20376239,
+    0x206f7639,
+    0x20387339,
+    0x20617039,
+    0x20396839,
+    0x20637739,
+    0x20737338,
+    0x20736c38,
+    0x20736338,
+    0x20736238,
+    0x20737738,
+    0x20627338,
+    0x20626838,
+    0x20626c38,
+    0x20626338,
+    0x20387338,
+    0x20386c38,
+    0x20777338,
+    0x20776c38,
+    0x20786c38,
+    0x20786d38,
+    0x20786838,
+    0x20787238,
+    0x2072746b,
+    0x20667861,
+    0x20776c63,
+    0x20726b73,
+    0x20726139,
+    0x20667839,
+    0x20776c39,
+    0x20727139,
+    0x20706178,
+    0x20706b78,
+    0x206d6c78,
+    0x206c6878,
+    0x206d6878,
+    0x206e7278,
+    0x206b7378,
+    0x20697578,
+    0x20616578,
+    0x20616c78,
+    0x20757478,
+    0x20676e78,
+    0x206c6378,
+    0x206e6878,
+    0x20737278,
+    0x206c7078,
+    0x20746c78,
+    0x20646c78,
+    0x20687478,
+    0x206c7578,
+    0x20726178,
+    0x20707478,
+    0x20637578,
+    0x206c6d78,
+    0x20677278,
+    0x20746978,
+    0x20776f78,
+    0x20737478,
+    0x20676c78,
+    0x20677678,
+    0x20676d78,
+    0x20677478,
+    0x20676878,
+    0x20626c78,
+    0x20627678,
+    0x20626d78,
+    0x20627478,
+    0x20626878,
+    0x20626c7a,
+    0x2062767a,
+    0x20626d7a,
+    0x2062747a,
+    0x2062687a,
+    0x20396878,
+    0x20687378,
+    0x206b7078,
+    0x20316671,
+    0x20326671,
+    0x20306963,
+    0x20316963,
+    0x20326963,
+    0x20336963
+}; D2_GLOBAL_GUARD(gaInventoryItemCodes, "gaInventoryItemCodes");
 static uint32_t gaItemTypeBaseIdTable[510] = {}; D2_STATIC_GUARD(gaItemTypeBaseIdTable, "gaItemTypeBaseIdTable");
 
 namespace D2Common::INVENTORY::Inventory {
@@ -2805,1137 +3119,1144 @@ static void sItemGetBodyComponents(D2UnitStrc * pUnit, D2ItemComponentsStrc * pC
     return;
 }
 
+// The number of records in geItemTypeEnumDefault of InitItemTypeTable. No code reads it.
+int gnItemTypeEnumDefaultCount = 283; D2_GLOBAL_GUARD(gnItemTypeEnumDefaultCount, "D2Common::INVENTORY::Inventory::gnItemTypeEnumDefaultCount");
+
 // One-time initializer (guarded by gbItemTypeTableInitialized) that builds gaItemTypeBaseIdTable and gwItemTypeEquivByIndex — a compact lookup table mapping item base-type IDs to their item-type equivalence index. Iterates all Items.txt rows, filters out non-equippable types (no weapons/armor/shields/helms/circlets), deduplicates by base-type ID, and assigns slots by weapon/armor category match. Also seeds gaItemTypeStringBuffer literals ("lit", "med", "hvy") and gnItemTypeAltGfxSentinel=0xFF.
 void __stdcall InitItemTypeTable() {
     // Static local variables (originally global data)
-    static D2ItemTypeDefaultSlotStrc geItemTypeEnumDefault[282] = {
+    static D2ItemTypeDefaultSlotStrc geItemTypeEnumDefault[283] = {
     {
-        /* .nItemTypeEquiv = */ 0x1,
-        /* .szItemCode = */ { 'l', 'i', 't', ' ' }
+        /* .szItemCode = */ { '\x00', '\x00', '\x00', '\x00' },
+        /* .nItemTypeEquiv = */ 0x1
     },
     {
-        /* .nItemTypeEquiv = */ 0x1,
-        /* .szItemCode = */ { 'm', 'e', 'd', ' ' }
+        /* .szItemCode = */ { 'l', 'i', 't', ' ' },
+        /* .nItemTypeEquiv = */ 0x1
     },
     {
-        /* .nItemTypeEquiv = */ 0x1,
-        /* .szItemCode = */ { 'h', 'v', 'y', ' ' }
+        /* .szItemCode = */ { 'm', 'e', 'd', ' ' },
+        /* .nItemTypeEquiv = */ 0x1
     },
     {
-        /* .nItemTypeEquiv = */ 0x1,
-        /* .szItemCode = */ { 'c', 'a', 'p', ' ' }
+        /* .szItemCode = */ { 'h', 'v', 'y', ' ' },
+        /* .nItemTypeEquiv = */ 0x1
     },
     {
-        /* .nItemTypeEquiv = */ 0x25,
-        /* .szItemCode = */ { 's', 'k', 'p', ' ' }
+        /* .szItemCode = */ { 'c', 'a', 'p', ' ' },
+        /* .nItemTypeEquiv = */ 0x25
     },
     {
-        /* .nItemTypeEquiv = */ 0x25,
-        /* .szItemCode = */ { 'h', 'l', 'm', ' ' }
+        /* .szItemCode = */ { 's', 'k', 'p', ' ' },
+        /* .nItemTypeEquiv = */ 0x25
     },
     {
-        /* .nItemTypeEquiv = */ 0x25,
-        /* .szItemCode = */ { 'f', 'h', 'l', ' ' }
+        /* .szItemCode = */ { 'h', 'l', 'm', ' ' },
+        /* .nItemTypeEquiv = */ 0x25
     },
     {
-        /* .nItemTypeEquiv = */ 0x25,
-        /* .szItemCode = */ { 'g', 'h', 'm', ' ' }
+        /* .szItemCode = */ { 'f', 'h', 'l', ' ' },
+        /* .nItemTypeEquiv = */ 0x25
     },
     {
-        /* .nItemTypeEquiv = */ 0x25,
-        /* .szItemCode = */ { 'c', 'r', 'n', ' ' }
+        /* .szItemCode = */ { 'g', 'h', 'm', ' ' },
+        /* .nItemTypeEquiv = */ 0x25
     },
     {
-        /* .nItemTypeEquiv = */ 0x25,
-        /* .szItemCode = */ { 'm', 's', 'k', ' ' }
+        /* .szItemCode = */ { 'c', 'r', 'n', ' ' },
+        /* .nItemTypeEquiv = */ 0x25
     },
     {
-        /* .nItemTypeEquiv = */ 0x25,
-        /* .szItemCode = */ { 'c', 'p', 'e', ' ' }
+        /* .szItemCode = */ { 'm', 's', 'k', ' ' },
+        /* .nItemTypeEquiv = */ 0x25
     },
     {
-        /* .nItemTypeEquiv = */ 0x3,
-        /* .szItemCode = */ { 'c', 'l', 'k', ' ' }
+        /* .szItemCode = */ { 'c', 'p', 'e', ' ' },
+        /* .nItemTypeEquiv = */ 0x3
     },
     {
-        /* .nItemTypeEquiv = */ 0x3,
-        /* .szItemCode = */ { 'r', 'o', 'b', ' ' }
+        /* .szItemCode = */ { 'c', 'l', 'k', ' ' },
+        /* .nItemTypeEquiv = */ 0x3
     },
     {
-        /* .nItemTypeEquiv = */ 0x3,
-        /* .szItemCode = */ { 'q', 'u', 'i', ' ' }
+        /* .szItemCode = */ { 'r', 'o', 'b', ' ' },
+        /* .nItemTypeEquiv = */ 0x3
     },
     {
-        /* .nItemTypeEquiv = */ 0x3,
-        /* .szItemCode = */ { 'l', 'e', 'a', ' ' }
+        /* .szItemCode = */ { 'q', 'u', 'i', ' ' },
+        /* .nItemTypeEquiv = */ 0x3
     },
     {
-        /* .nItemTypeEquiv = */ 0x3,
-        /* .szItemCode = */ { 'h', 'l', 'a', ' ' }
+        /* .szItemCode = */ { 'l', 'e', 'a', ' ' },
+        /* .nItemTypeEquiv = */ 0x3
     },
     {
-        /* .nItemTypeEquiv = */ 0x3,
-        /* .szItemCode = */ { 's', 't', 'u', ' ' }
+        /* .szItemCode = */ { 'h', 'l', 'a', ' ' },
+        /* .nItemTypeEquiv = */ 0x3
     },
     {
-        /* .nItemTypeEquiv = */ 0x3,
-        /* .szItemCode = */ { 'r', 'n', 'g', ' ' }
+        /* .szItemCode = */ { 's', 't', 'u', ' ' },
+        /* .nItemTypeEquiv = */ 0x3
     },
     {
-        /* .nItemTypeEquiv = */ 0x3,
-        /* .szItemCode = */ { 's', 'c', 'l', ' ' }
+        /* .szItemCode = */ { 'r', 'n', 'g', ' ' },
+        /* .nItemTypeEquiv = */ 0x3
     },
     {
-        /* .nItemTypeEquiv = */ 0x3,
-        /* .szItemCode = */ { 'c', 'h', 'n', ' ' }
+        /* .szItemCode = */ { 's', 'c', 'l', ' ' },
+        /* .nItemTypeEquiv = */ 0x3
     },
     {
-        /* .nItemTypeEquiv = */ 0x3,
-        /* .szItemCode = */ { 'b', 'r', 's', ' ' }
+        /* .szItemCode = */ { 'c', 'h', 'n', ' ' },
+        /* .nItemTypeEquiv = */ 0x3
     },
     {
-        /* .nItemTypeEquiv = */ 0x3,
-        /* .szItemCode = */ { 's', 'p', 'l', ' ' }
+        /* .szItemCode = */ { 'b', 'r', 's', ' ' },
+        /* .nItemTypeEquiv = */ 0x3
     },
     {
-        /* .nItemTypeEquiv = */ 0x3,
-        /* .szItemCode = */ { 'p', 'l', 't', ' ' }
+        /* .szItemCode = */ { 's', 'p', 'l', ' ' },
+        /* .nItemTypeEquiv = */ 0x3
     },
     {
-        /* .nItemTypeEquiv = */ 0x3,
-        /* .szItemCode = */ { 'f', 'l', 'd', ' ' }
+        /* .szItemCode = */ { 'p', 'l', 't', ' ' },
+        /* .nItemTypeEquiv = */ 0x3
     },
     {
-        /* .nItemTypeEquiv = */ 0x3,
-        /* .szItemCode = */ { 'g', 't', 'h', ' ' }
+        /* .szItemCode = */ { 'f', 'l', 'd', ' ' },
+        /* .nItemTypeEquiv = */ 0x3
     },
     {
-        /* .nItemTypeEquiv = */ 0x3,
-        /* .szItemCode = */ { 'f', 'u', 'l', ' ' }
+        /* .szItemCode = */ { 'g', 't', 'h', ' ' },
+        /* .nItemTypeEquiv = */ 0x3
     },
     {
-        /* .nItemTypeEquiv = */ 0x3,
-        /* .szItemCode = */ { 'b', 'u', 'c', ' ' }
+        /* .szItemCode = */ { 'f', 'u', 'l', ' ' },
+        /* .nItemTypeEquiv = */ 0x3
     },
     {
-        /* .nItemTypeEquiv = */ 0x2,
-        /* .szItemCode = */ { 'l', 'r', 'g', ' ' }
+        /* .szItemCode = */ { 'b', 'u', 'c', ' ' },
+        /* .nItemTypeEquiv = */ 0x2
     },
     {
-        /* .nItemTypeEquiv = */ 0x2,
-        /* .szItemCode = */ { 'k', 'i', 't', ' ' }
+        /* .szItemCode = */ { 'l', 'r', 'g', ' ' },
+        /* .nItemTypeEquiv = */ 0x2
     },
     {
-        /* .nItemTypeEquiv = */ 0x2,
-        /* .szItemCode = */ { 't', 'o', 'w', ' ' }
+        /* .szItemCode = */ { 'k', 'i', 't', ' ' },
+        /* .nItemTypeEquiv = */ 0x2
     },
     {
-        /* .nItemTypeEquiv = */ 0x2,
-        /* .szItemCode = */ { 'l', 'g', 'l', ' ' }
+        /* .szItemCode = */ { 't', 'o', 'w', ' ' },
+        /* .nItemTypeEquiv = */ 0x2
     },
     {
-        /* .nItemTypeEquiv = */ 0x10,
-        /* .szItemCode = */ { 'm', 'g', 'l', ' ' }
+        /* .szItemCode = */ { 'l', 'g', 'l', ' ' },
+        /* .nItemTypeEquiv = */ 0x10
     },
     {
-        /* .nItemTypeEquiv = */ 0x10,
-        /* .szItemCode = */ { 'h', 'g', 'l', ' ' }
+        /* .szItemCode = */ { 'm', 'g', 'l', ' ' },
+        /* .nItemTypeEquiv = */ 0x10
     },
     {
-        /* .nItemTypeEquiv = */ 0x10,
-        /* .szItemCode = */ { 'l', 'b', 't', ' ' }
+        /* .szItemCode = */ { 'h', 'g', 'l', ' ' },
+        /* .nItemTypeEquiv = */ 0x10
     },
     {
-        /* .nItemTypeEquiv = */ 0xf,
-        /* .szItemCode = */ { 'm', 'b', 't', ' ' }
+        /* .szItemCode = */ { 'l', 'b', 't', ' ' },
+        /* .nItemTypeEquiv = */ 0xf
     },
     {
-        /* .nItemTypeEquiv = */ 0xf,
-        /* .szItemCode = */ { 'h', 'b', 't', ' ' }
+        /* .szItemCode = */ { 'm', 'b', 't', ' ' },
+        /* .nItemTypeEquiv = */ 0xf
     },
     {
-        /* .nItemTypeEquiv = */ 0xf,
-        /* .szItemCode = */ { 'l', 'b', 'l', ' ' }
+        /* .szItemCode = */ { 'h', 'b', 't', ' ' },
+        /* .nItemTypeEquiv = */ 0xf
     },
     {
-        /* .nItemTypeEquiv = */ 0x13,
-        /* .szItemCode = */ { 'm', 'b', 'l', ' ' }
+        /* .szItemCode = */ { 'l', 'b', 'l', ' ' },
+        /* .nItemTypeEquiv = */ 0x13
     },
     {
-        /* .nItemTypeEquiv = */ 0x13,
-        /* .szItemCode = */ { 'h', 'b', 'l', ' ' }
+        /* .szItemCode = */ { 'm', 'b', 'l', ' ' },
+        /* .nItemTypeEquiv = */ 0x13
     },
     {
-        /* .nItemTypeEquiv = */ 0x13,
-        /* .szItemCode = */ { 'b', 'h', 'm', ' ' }
+        /* .szItemCode = */ { 'h', 'b', 'l', ' ' },
+        /* .nItemTypeEquiv = */ 0x13
     },
     {
-        /* .nItemTypeEquiv = */ 0x25,
-        /* .szItemCode = */ { 'b', 's', 'h', ' ' }
+        /* .szItemCode = */ { 'b', 'h', 'm', ' ' },
+        /* .nItemTypeEquiv = */ 0x25
     },
     {
-        /* .nItemTypeEquiv = */ 0x2,
-        /* .szItemCode = */ { 's', 'p', 'k', ' ' }
+        /* .szItemCode = */ { 'b', 's', 'h', ' ' },
+        /* .nItemTypeEquiv = */ 0x2
     },
     {
-        /* .nItemTypeEquiv = */ 0x2,
-        /* .szItemCode = */ { 'w', 'n', 'd', ' ' }
+        /* .szItemCode = */ { 's', 'p', 'k', ' ' },
+        /* .nItemTypeEquiv = */ 0x2
     },
     {
-        /* .nItemTypeEquiv = */ 0x19,
-        /* .szItemCode = */ { 'y', 'w', 'n', ' ' }
+        /* .szItemCode = */ { 'w', 'n', 'd', ' ' },
+        /* .nItemTypeEquiv = */ 0x19
     },
     {
-        /* .nItemTypeEquiv = */ 0x19,
-        /* .szItemCode = */ { 'b', 'w', 'n', ' ' }
+        /* .szItemCode = */ { 'y', 'w', 'n', ' ' },
+        /* .nItemTypeEquiv = */ 0x19
     },
     {
-        /* .nItemTypeEquiv = */ 0x19,
-        /* .szItemCode = */ { 'c', 'l', 'b', ' ' }
+        /* .szItemCode = */ { 'b', 'w', 'n', ' ' },
+        /* .nItemTypeEquiv = */ 0x19
     },
     {
-        /* .nItemTypeEquiv = */ 0x1d,
-        /* .szItemCode = */ { 'h', 'a', 'x', ' ' }
+        /* .szItemCode = */ { 'c', 'l', 'b', ' ' },
+        /* .nItemTypeEquiv = */ 0x1d
     },
     {
-        /* .nItemTypeEquiv = */ 0x2b,
-        /* .szItemCode = */ { 's', 's', 'd', ' ' }
+        /* .szItemCode = */ { 'h', 'a', 'x', ' ' },
+        /* .nItemTypeEquiv = */ 0x2b
     },
     {
-        /* .nItemTypeEquiv = */ 0x1e,
-        /* .szItemCode = */ { 's', 'c', 'm', ' ' }
+        /* .szItemCode = */ { 's', 's', 'd', ' ' },
+        /* .nItemTypeEquiv = */ 0x1e
     },
     {
-        /* .nItemTypeEquiv = */ 0x1e,
-        /* .szItemCode = */ { 'm', 'a', 'c', ' ' }
+        /* .szItemCode = */ { 's', 'c', 'm', ' ' },
+        /* .nItemTypeEquiv = */ 0x1e
     },
     {
-        /* .nItemTypeEquiv = */ 0x24,
-        /* .szItemCode = */ { 'a', 'x', 'e', ' ' }
+        /* .szItemCode = */ { 'm', 'a', 'c', ' ' },
+        /* .nItemTypeEquiv = */ 0x24
     },
     {
-        /* .nItemTypeEquiv = */ 0x1c,
-        /* .szItemCode = */ { 'f', 'l', 'c', ' ' }
+        /* .szItemCode = */ { 'a', 'x', 'e', ' ' },
+        /* .nItemTypeEquiv = */ 0x1c
     },
     {
-        /* .nItemTypeEquiv = */ 0x1e,
-        /* .szItemCode = */ { 'l', 's', 'd', ' ' }
+        /* .szItemCode = */ { 'f', 'l', 'c', ' ' },
+        /* .nItemTypeEquiv = */ 0x1e
     },
     {
-        /* .nItemTypeEquiv = */ 0x1e,
-        /* .szItemCode = */ { 'f', 'l', 'a', ' ' }
+        /* .szItemCode = */ { 'l', 's', 'd', ' ' },
+        /* .nItemTypeEquiv = */ 0x1e
     },
     {
-        /* .nItemTypeEquiv = */ 0x24,
-        /* .szItemCode = */ { 'h', 'd', 'm', ' ' }
+        /* .szItemCode = */ { 'f', 'l', 'a', ' ' },
+        /* .nItemTypeEquiv = */ 0x24
     },
     {
-        /* .nItemTypeEquiv = */ 0x1f,
-        /* .szItemCode = */ { 'w', 'h', 'm', ' ' }
+        /* .szItemCode = */ { 'h', 'd', 'm', ' ' },
+        /* .nItemTypeEquiv = */ 0x1f
     },
     {
-        /* .nItemTypeEquiv = */ 0x1f,
-        /* .szItemCode = */ { 'c', 'r', 's', ' ' }
+        /* .szItemCode = */ { 'w', 'h', 'm', ' ' },
+        /* .nItemTypeEquiv = */ 0x1f
     },
     {
-        /* .nItemTypeEquiv = */ 0x1e,
-        /* .szItemCode = */ { 'f', 'l', 's', ' ' }
+        /* .szItemCode = */ { 'c', 'r', 's', ' ' },
+        /* .nItemTypeEquiv = */ 0x1e
     },
     {
-        /* .nItemTypeEquiv = */ 0x1e,
-        /* .szItemCode = */ { 'g', 'p', 'l', ' ' }
+        /* .szItemCode = */ { 'f', 'l', 's', ' ' },
+        /* .nItemTypeEquiv = */ 0x1e
     },
     {
-        /* .nItemTypeEquiv = */ 0x26,
-        /* .szItemCode = */ { 'g', 'p', 's', ' ' }
+        /* .szItemCode = */ { 'g', 'p', 'l', ' ' },
+        /* .nItemTypeEquiv = */ 0x26
     },
     {
-        /* .nItemTypeEquiv = */ 0x26,
-        /* .szItemCode = */ { 'o', 'p', 'l', ' ' }
+        /* .szItemCode = */ { 'g', 'p', 's', ' ' },
+        /* .nItemTypeEquiv = */ 0x26
     },
     {
-        /* .nItemTypeEquiv = */ 0x26,
-        /* .szItemCode = */ { 'o', 'p', 's', ' ' }
+        /* .szItemCode = */ { 'o', 'p', 'l', ' ' },
+        /* .nItemTypeEquiv = */ 0x26
     },
     {
-        /* .nItemTypeEquiv = */ 0x26,
-        /* .szItemCode = */ { 'd', 'g', 'r', ' ' }
+        /* .szItemCode = */ { 'o', 'p', 's', ' ' },
+        /* .nItemTypeEquiv = */ 0x26
     },
     {
-        /* .nItemTypeEquiv = */ 0x20,
-        /* .szItemCode = */ { 'd', '3', '3', ' ' }
+        /* .szItemCode = */ { 'd', 'g', 'r', ' ' },
+        /* .nItemTypeEquiv = */ 0x20
     },
     {
-        /* .nItemTypeEquiv = */ 0x20,
-        /* .szItemCode = */ { 'g', '3', '3', ' ' }
+        /* .szItemCode = */ { 'd', '3', '3', ' ' },
+        /* .nItemTypeEquiv = */ 0x20
     },
     {
-        /* .nItemTypeEquiv = */ 0x20,
-        /* .szItemCode = */ { 'd', 'i', 'r', ' ' }
+        /* .szItemCode = */ { 'g', '3', '3', ' ' },
+        /* .nItemTypeEquiv = */ 0x20
     },
     {
-        /* .nItemTypeEquiv = */ 0x20,
-        /* .szItemCode = */ { 'j', 'a', 'v', ' ' }
+        /* .szItemCode = */ { 'd', 'i', 'r', ' ' },
+        /* .nItemTypeEquiv = */ 0x20
     },
     {
-        /* .nItemTypeEquiv = */ 0x21,
-        /* .szItemCode = */ { 'g', 'l', 'v', ' ' }
+        /* .szItemCode = */ { 'j', 'a', 'v', ' ' },
+        /* .nItemTypeEquiv = */ 0x21
     },
     {
-        /* .nItemTypeEquiv = */ 0x21,
-        /* .szItemCode = */ { 'p', 'i', 'l', ' ' }
+        /* .szItemCode = */ { 'g', 'l', 'v', ' ' },
+        /* .nItemTypeEquiv = */ 0x21
     },
     {
-        /* .nItemTypeEquiv = */ 0x21,
-        /* .szItemCode = */ { 'c', 'l', 'm', ' ' }
+        /* .szItemCode = */ { 'p', 'i', 'l', ' ' },
+        /* .nItemTypeEquiv = */ 0x21
     },
     {
-        /* .nItemTypeEquiv = */ 0x1e,
-        /* .szItemCode = */ { 'g', 's', 'd', ' ' }
+        /* .szItemCode = */ { 'c', 'l', 'm', ' ' },
+        /* .nItemTypeEquiv = */ 0x1e
     },
     {
-        /* .nItemTypeEquiv = */ 0x1e,
-        /* .szItemCode = */ { 's', 'p', 'r', ' ' }
+        /* .szItemCode = */ { 'g', 's', 'd', ' ' },
+        /* .nItemTypeEquiv = */ 0x1e
     },
     {
-        /* .nItemTypeEquiv = */ 0x21,
-        /* .szItemCode = */ { 't', 'r', 'i', ' ' }
+        /* .szItemCode = */ { 's', 'p', 'r', ' ' },
+        /* .nItemTypeEquiv = */ 0x21
     },
     {
-        /* .nItemTypeEquiv = */ 0x21,
-        /* .szItemCode = */ { 'p', 'i', 'k', ' ' }
+        /* .szItemCode = */ { 't', 'r', 'i', ' ' },
+        /* .nItemTypeEquiv = */ 0x21
     },
     {
-        /* .nItemTypeEquiv = */ 0x21,
-        /* .szItemCode = */ { 's', 'p', 'r', ' ' }
+        /* .szItemCode = */ { 'p', 'i', 'k', ' ' },
+        /* .nItemTypeEquiv = */ 0x21
     },
     {
-        /* .nItemTypeEquiv = */ 0x21,
-        /* .szItemCode = */ { 's', 'b', 'w', ' ' }
+        /* .szItemCode = */ { 's', 'p', 'r', ' ' },
+        /* .nItemTypeEquiv = */ 0x21
     },
     {
-        /* .nItemTypeEquiv = */ 0x1b,
-        /* .szItemCode = */ { 'l', 'b', 'w', ' ' }
+        /* .szItemCode = */ { 's', 'b', 'w', ' ' },
+        /* .nItemTypeEquiv = */ 0x1b
     },
     {
-        /* .nItemTypeEquiv = */ 0x1b,
-        /* .szItemCode = */ { 's', 'b', 'b', ' ' }
+        /* .szItemCode = */ { 'l', 'b', 'w', ' ' },
+        /* .nItemTypeEquiv = */ 0x1b
     },
     {
-        /* .nItemTypeEquiv = */ 0x1b,
-        /* .szItemCode = */ { 'l', 'b', 'b', ' ' }
+        /* .szItemCode = */ { 's', 'b', 'b', ' ' },
+        /* .nItemTypeEquiv = */ 0x1b
     },
     {
-        /* .nItemTypeEquiv = */ 0x1b,
-        /* .szItemCode = */ { 's', 's', 't', ' ' }
+        /* .szItemCode = */ { 'l', 'b', 'b', ' ' },
+        /* .nItemTypeEquiv = */ 0x1b
     },
     {
-        /* .nItemTypeEquiv = */ 0x1a,
-        /* .szItemCode = */ { 'l', 's', 't', ' ' }
+        /* .szItemCode = */ { 's', 's', 't', ' ' },
+        /* .nItemTypeEquiv = */ 0x1a
     },
     {
-        /* .nItemTypeEquiv = */ 0x1a,
-        /* .szItemCode = */ { 'c', 's', 't', ' ' }
+        /* .szItemCode = */ { 'l', 's', 't', ' ' },
+        /* .nItemTypeEquiv = */ 0x1a
     },
     {
-        /* .nItemTypeEquiv = */ 0x1a,
-        /* .szItemCode = */ { 'b', 's', 't', ' ' }
+        /* .szItemCode = */ { 'c', 's', 't', ' ' },
+        /* .nItemTypeEquiv = */ 0x1a
     },
     {
-        /* .nItemTypeEquiv = */ 0x1a,
-        /* .szItemCode = */ { 'l', 'a', 'x', ' ' }
+        /* .szItemCode = */ { 'b', 's', 't', ' ' },
+        /* .nItemTypeEquiv = */ 0x1a
     },
     {
-        /* .nItemTypeEquiv = */ 0x1c,
-        /* .szItemCode = */ { 's', 'c', 'y', ' ' }
+        /* .szItemCode = */ { 'l', 'a', 'x', ' ' },
+        /* .nItemTypeEquiv = */ 0x1c
     },
     {
-        /* .nItemTypeEquiv = */ 0x22,
-        /* .szItemCode = */ { 'g', 'i', 'x', ' ' }
+        /* .szItemCode = */ { 's', 'c', 'y', ' ' },
+        /* .nItemTypeEquiv = */ 0x22
     },
     {
-        /* .nItemTypeEquiv = */ 0x1c,
-        /* .szItemCode = */ { 'b', 't', 'x', ' ' }
+        /* .szItemCode = */ { 'g', 'i', 'x', ' ' },
+        /* .nItemTypeEquiv = */ 0x1c
     },
     {
-        /* .nItemTypeEquiv = */ 0x1c,
-        /* .szItemCode = */ { 'h', 'a', 'l', ' ' }
+        /* .szItemCode = */ { 'b', 't', 'x', ' ' },
+        /* .nItemTypeEquiv = */ 0x1c
     },
     {
-        /* .nItemTypeEquiv = */ 0x22,
-        /* .szItemCode = */ { 'm', 'a', 'u', ' ' }
+        /* .szItemCode = */ { 'h', 'a', 'l', ' ' },
+        /* .nItemTypeEquiv = */ 0x22
     },
     {
-        /* .nItemTypeEquiv = */ 0x1f,
-        /* .szItemCode = */ { 'p', 'a', 'x', ' ' }
+        /* .szItemCode = */ { 'm', 'a', 'u', ' ' },
+        /* .nItemTypeEquiv = */ 0x1f
     },
     {
-        /* .nItemTypeEquiv = */ 0x22,
-        /* .szItemCode = */ { 'h', 'a', 'l', ' ' }
+        /* .szItemCode = */ { 'p', 'a', 'x', ' ' },
+        /* .nItemTypeEquiv = */ 0x22
     },
     {
-        /* .nItemTypeEquiv = */ 0x22,
-        /* .szItemCode = */ { 'h', 'x', 'b', ' ' }
+        /* .szItemCode = */ { 'h', 'a', 'l', ' ' },
+        /* .nItemTypeEquiv = */ 0x22
     },
     {
-        /* .nItemTypeEquiv = */ 0x23,
-        /* .szItemCode = */ { 'l', 'x', 'b', ' ' }
+        /* .szItemCode = */ { 'h', 'x', 'b', ' ' },
+        /* .nItemTypeEquiv = */ 0x23
     },
     {
-        /* .nItemTypeEquiv = */ 0x23,
-        /* .szItemCode = */ { 't', 'a', 'x', ' ' }
+        /* .szItemCode = */ { 'l', 'x', 'b', ' ' },
+        /* .nItemTypeEquiv = */ 0x23
     },
     {
-        /* .nItemTypeEquiv = */ 0x2b,
-        /* .szItemCode = */ { 's', 'p', 'c', ' ' }
+        /* .szItemCode = */ { 't', 'a', 'x', ' ' },
+        /* .nItemTypeEquiv = */ 0x2b
     },
     {
-        /* .nItemTypeEquiv = */ 0x1d,
-        /* .szItemCode = */ { 's', 'b', 'r', ' ' }
+        /* .szItemCode = */ { 's', 'p', 'c', ' ' },
+        /* .nItemTypeEquiv = */ 0x1d
     },
     {
-        /* .nItemTypeEquiv = */ 0x1e,
-        /* .szItemCode = */ { 'm', 's', 't', ' ' }
+        /* .szItemCode = */ { 's', 'b', 'r', ' ' },
+        /* .nItemTypeEquiv = */ 0x1e
     },
     {
-        /* .nItemTypeEquiv = */ 0x24,
-        /* .szItemCode = */ { 's', 'c', 'p', ' ' }
+        /* .szItemCode = */ { 'm', 's', 't', ' ' },
+        /* .nItemTypeEquiv = */ 0x24
     },
     {
-        /* .nItemTypeEquiv = */ 0x18,
-        /* .szItemCode = */ { 'g', 'p', 'm', ' ' }
+        /* .szItemCode = */ { 's', 'c', 'p', ' ' },
+        /* .nItemTypeEquiv = */ 0x18
     },
     {
-        /* .nItemTypeEquiv = */ 0x26,
-        /* .szItemCode = */ { 'o', 'p', 'm', ' ' }
+        /* .szItemCode = */ { 'g', 'p', 'm', ' ' },
+        /* .nItemTypeEquiv = */ 0x26
     },
     {
-        /* .nItemTypeEquiv = */ 0x26,
-        /* .szItemCode = */ { 't', 'k', 'f', ' ' }
+        /* .szItemCode = */ { 'o', 'p', 'm', ' ' },
+        /* .nItemTypeEquiv = */ 0x26
     },
     {
-        /* .nItemTypeEquiv = */ 0x2a,
-        /* .szItemCode = */ { 'b', 'l', 'd', ' ' }
+        /* .szItemCode = */ { 't', 'k', 'f', ' ' },
+        /* .nItemTypeEquiv = */ 0x2a
     },
     {
-        /* .nItemTypeEquiv = */ 0x20,
-        /* .szItemCode = */ { 'b', 's', 'd', ' ' }
+        /* .szItemCode = */ { 'b', 'l', 'd', ' ' },
+        /* .nItemTypeEquiv = */ 0x20
     },
     {
-        /* .nItemTypeEquiv = */ 0x1e,
-        /* .szItemCode = */ { 'b', 's', 'w', ' ' }
+        /* .szItemCode = */ { 'b', 's', 'd', ' ' },
+        /* .nItemTypeEquiv = */ 0x1e
     },
     {
-        /* .nItemTypeEquiv = */ 0x1e,
-        /* .szItemCode = */ { '2', 'h', 's', ' ' }
+        /* .szItemCode = */ { 'b', 's', 'w', ' ' },
+        /* .nItemTypeEquiv = */ 0x1e
     },
     {
-        /* .nItemTypeEquiv = */ 0x1e,
-        /* .szItemCode = */ { 'b', 'r', 'n', ' ' }
+        /* .szItemCode = */ { '2', 'h', 's', ' ' },
+        /* .nItemTypeEquiv = */ 0x1e
     },
     {
-        /* .nItemTypeEquiv = */ 0x21,
-        /* .szItemCode = */ { 'h', 'b', 'w', ' ' }
+        /* .szItemCode = */ { 'b', 'r', 'n', ' ' },
+        /* .nItemTypeEquiv = */ 0x21
     },
     {
-        /* .nItemTypeEquiv = */ 0x1b,
-        /* .szItemCode = */ { 'c', 'b', 'w', ' ' }
+        /* .szItemCode = */ { 'h', 'b', 'w', ' ' },
+        /* .nItemTypeEquiv = */ 0x1b
     },
     {
-        /* .nItemTypeEquiv = */ 0x1b,
-        /* .szItemCode = */ { 's', 'w', 'b', ' ' }
+        /* .szItemCode = */ { 'c', 'b', 'w', ' ' },
+        /* .nItemTypeEquiv = */ 0x1b
     },
     {
-        /* .nItemTypeEquiv = */ 0x1b,
-        /* .szItemCode = */ { 'l', 'w', 'b', ' ' }
+        /* .szItemCode = */ { 's', 'w', 'b', ' ' },
+        /* .nItemTypeEquiv = */ 0x1b
     },
     {
-        /* .nItemTypeEquiv = */ 0x1b,
-        /* .szItemCode = */ { 'w', 's', 't', ' ' }
+        /* .szItemCode = */ { 'l', 'w', 'b', ' ' },
+        /* .nItemTypeEquiv = */ 0x1b
     },
     {
-        /* .nItemTypeEquiv = */ 0x1a,
-        /* .szItemCode = */ { 'b', 'a', 'x', ' ' }
+        /* .szItemCode = */ { 'w', 's', 't', ' ' },
+        /* .nItemTypeEquiv = */ 0x1a
     },
     {
-        /* .nItemTypeEquiv = */ 0x1c,
-        /* .szItemCode = */ { 'b', 'a', 'r', ' ' }
+        /* .szItemCode = */ { 'b', 'a', 'x', ' ' },
+        /* .nItemTypeEquiv = */ 0x1c
     },
     {
-        /* .nItemTypeEquiv = */ 0x22,
-        /* .szItemCode = */ { 'g', 'a', 'x', ' ' }
+        /* .szItemCode = */ { 'b', 'a', 'r', ' ' },
+        /* .nItemTypeEquiv = */ 0x22
     },
     {
-        /* .nItemTypeEquiv = */ 0x1c,
-        /* .szItemCode = */ { 'r', 'x', 'b', ' ' }
+        /* .szItemCode = */ { 'g', 'a', 'x', ' ' },
+        /* .nItemTypeEquiv = */ 0x1c
     },
     {
-        /* .nItemTypeEquiv = */ 0x23,
-        /* .szItemCode = */ { 'm', 'x', 'b', ' ' }
+        /* .szItemCode = */ { 'r', 'x', 'b', ' ' },
+        /* .nItemTypeEquiv = */ 0x23
     },
     {
-        /* .nItemTypeEquiv = */ 0x23,
-        /* .szItemCode = */ { 'z', 'b', 't', ' ' }
+        /* .szItemCode = */ { 'm', 'x', 'b', ' ' },
+        /* .nItemTypeEquiv = */ 0x23
     },
     {
-        /* .nItemTypeEquiv = */ 0x1,
-        /* .szItemCode = */ { 'a', 'a', 'r', ' ' }
+        /* .szItemCode = */ { 'z', 'b', 't', ' ' },
+        /* .nItemTypeEquiv = */ 0x1
     },
     {
-        /* .nItemTypeEquiv = */ 0x3,
-        /* .szItemCode = */ { 'l', 't', 'p', ' ' }
+        /* .szItemCode = */ { 'a', 'a', 'r', ' ' },
+        /* .nItemTypeEquiv = */ 0x3
     },
     {
-        /* .nItemTypeEquiv = */ 0x3,
-        /* .szItemCode = */ { 's', 'm', 'l', ' ' }
+        /* .szItemCode = */ { 'l', 't', 'p', ' ' },
+        /* .nItemTypeEquiv = */ 0x3
     },
     {
-        /* .nItemTypeEquiv = */ 0x2,
-        /* .szItemCode = */ { 'g', 't', 's', ' ' }
+        /* .szItemCode = */ { 's', 'm', 'l', ' ' },
+        /* .nItemTypeEquiv = */ 0x2
     },
     {
-        /* .nItemTypeEquiv = */ 0x3,
-        /* .szItemCode = */ { 'a', 'q', 'v', ' ' }
+        /* .szItemCode = */ { 'g', 't', 's', ' ' },
+        /* .nItemTypeEquiv = */ 0x3
     },
     {
-        /* .nItemTypeEquiv = */ 0x28,
-        /* .szItemCode = */ { 'c', 'q', 'v', ' ' }
+        /* .szItemCode = */ { 'a', 'q', 'v', ' ' },
+        /* .nItemTypeEquiv = */ 0x28
     },
     {
-        /* .nItemTypeEquiv = */ 0x28,
-        /* .szItemCode = */ { 'v', 'b', 'l', ' ' }
+        /* .szItemCode = */ { 'c', 'q', 'v', ' ' },
+        /* .nItemTypeEquiv = */ 0x28
     },
     {
-        /* .nItemTypeEquiv = */ 0x13,
-        /* .szItemCode = */ { 't', 'b', 'l', ' ' }
+        /* .szItemCode = */ { 'v', 'b', 'l', ' ' },
+        /* .nItemTypeEquiv = */ 0x13
     },
     {
-        /* .nItemTypeEquiv = */ 0x13,
-        /* .szItemCode = */ { 'v', 'g', 'l', ' ' }
+        /* .szItemCode = */ { 't', 'b', 'l', ' ' },
+        /* .nItemTypeEquiv = */ 0x13
     },
     {
-        /* .nItemTypeEquiv = */ 0x10,
-        /* .szItemCode = */ { 't', 'g', 'l', ' ' }
+        /* .szItemCode = */ { 'v', 'g', 'l', ' ' },
+        /* .nItemTypeEquiv = */ 0x10
     },
     {
-        /* .nItemTypeEquiv = */ 0x10,
-        /* .szItemCode = */ { 'v', 'b', 't', ' ' }
+        /* .szItemCode = */ { 't', 'g', 'l', ' ' },
+        /* .nItemTypeEquiv = */ 0x10
     },
     {
-        /* .nItemTypeEquiv = */ 0xf,
-        /* .szItemCode = */ { 't', 'b', 't', ' ' }
+        /* .szItemCode = */ { 'v', 'b', 't', ' ' },
+        /* .nItemTypeEquiv = */ 0xf
     },
     {
-        /* .nItemTypeEquiv = */ 0xf,
-        /* .szItemCode = */ { 'f', 'l', 'b', ' ' }
+        /* .szItemCode = */ { 't', 'b', 't', ' ' },
+        /* .nItemTypeEquiv = */ 0xf
     },
     {
-        /* .nItemTypeEquiv = */ 0x1e,
-        /* .szItemCode = */ { 'm', 'p', 'i', ' ' }
+        /* .szItemCode = */ { 'f', 'l', 'b', ' ' },
+        /* .nItemTypeEquiv = */ 0x1e
     },
     {
-        /* .nItemTypeEquiv = */ 0x1c,
-        /* .szItemCode = */ { 'b', 'a', 'l', ' ' }
+        /* .szItemCode = */ { 'm', 'p', 'i', ' ' },
+        /* .nItemTypeEquiv = */ 0x1c
     },
     {
-        /* .nItemTypeEquiv = */ 0x2b,
-        /* .szItemCode = */ { 'l', 'e', 'g', ' ' }
+        /* .szItemCode = */ { 'b', 'a', 'l', ' ' },
+        /* .nItemTypeEquiv = */ 0x2b
     },
     {
-        /* .nItemTypeEquiv = */ 0x1d,
-        /* .szItemCode = */ { 'q', 'l', 't', ' ' }
+        /* .szItemCode = */ { 'l', 'e', 'g', ' ' },
+        /* .nItemTypeEquiv = */ 0x1d
     },
     {
-        /* .nItemTypeEquiv = */ 0x3,
-        /* .szItemCode = */ { '2', 'a', 'x', ' ' }
+        /* .szItemCode = */ { 'q', 'l', 't', ' ' },
+        /* .nItemTypeEquiv = */ 0x3
     },
     {
-        /* .nItemTypeEquiv = */ 0x1c,
-        /* .szItemCode = */ { 'w', 'a', 'x', ' ' }
+        /* .szItemCode = */ { '2', 'a', 'x', ' ' },
+        /* .nItemTypeEquiv = */ 0x1c
     },
     {
-        /* .nItemTypeEquiv = */ 0x1c,
-        /* .szItemCode = */ { 'g', 'w', 'n', ' ' }
+        /* .szItemCode = */ { 'w', 'a', 'x', ' ' },
+        /* .nItemTypeEquiv = */ 0x1c
     },
     {
-        /* .nItemTypeEquiv = */ 0x24,
-        /* .szItemCode = */ { 'g', 'm', 'a', ' ' }
+        /* .szItemCode = */ { 'g', 'w', 'n', ' ' },
+        /* .nItemTypeEquiv = */ 0x24
     },
     {
-        /* .nItemTypeEquiv = */ 0x24,
-        /* .szItemCode = */ { 'w', 's', 'd', ' ' }
+        /* .szItemCode = */ { 'g', 'm', 'a', ' ' },
+        /* .nItemTypeEquiv = */ 0x24
     },
     {
-        /* .nItemTypeEquiv = */ 0x1e,
-        /* .szItemCode = */ { 'g', 'i', 's', ' ' }
+        /* .szItemCode = */ { 'w', 's', 'd', ' ' },
+        /* .nItemTypeEquiv = */ 0x1e
     },
     {
-        /* .nItemTypeEquiv = */ 0x1e,
-        /* .szItemCode = */ { 'b', 'l', 'd', ' ' }
+        /* .szItemCode = */ { 'g', 'i', 's', ' ' },
+        /* .nItemTypeEquiv = */ 0x1e
     },
     {
-        /* .nItemTypeEquiv = */ 0x20,
-        /* .szItemCode = */ { 'b', 'k', 'f', ' ' }
+        /* .szItemCode = */ { 'b', 'l', 'd', ' ' },
+        /* .nItemTypeEquiv = */ 0x20
     },
     {
-        /* .nItemTypeEquiv = */ 0x20,
-        /* .szItemCode = */ { 's', 's', 'p', ' ' }
+        /* .szItemCode = */ { 'b', 'k', 'f', ' ' },
+        /* .nItemTypeEquiv = */ 0x20
     },
     {
-        /* .nItemTypeEquiv = */ 0x21,
-        /* .szItemCode = */ { 't', 's', 'p', ' ' }
+        /* .szItemCode = */ { 's', 's', 'p', ' ' },
+        /* .nItemTypeEquiv = */ 0x21
     },
     {
-        /* .nItemTypeEquiv = */ 0x21,
-        /* .szItemCode = */ { 's', 'p', 'e', ' ' }
+        /* .szItemCode = */ { 't', 's', 'p', ' ' },
+        /* .nItemTypeEquiv = */ 0x21
     },
     {
-        /* .nItemTypeEquiv = */ 0x21,
-        /* .szItemCode = */ { 'v', 'o', 'u', ' ' }
+        /* .szItemCode = */ { 's', 'p', 'e', ' ' },
+        /* .nItemTypeEquiv = */ 0x21
     },
     {
-        /* .nItemTypeEquiv = */ 0x22,
-        /* .szItemCode = */ { 'w', 's', 'c', ' ' }
+        /* .szItemCode = */ { 'v', 'o', 'u', ' ' },
+        /* .nItemTypeEquiv = */ 0x22
     },
     {
-        /* .nItemTypeEquiv = */ 0x22,
-        /* .szItemCode = */ { 'k', 'r', 'i', ' ' }
+        /* .szItemCode = */ { 'w', 's', 'c', ' ' },
+        /* .nItemTypeEquiv = */ 0x22
     },
     {
-        /* .nItemTypeEquiv = */ 0x20,
-        /* .szItemCode = */ { 's', 'p', 't', ' ' }
+        /* .szItemCode = */ { 'k', 'r', 'i', ' ' },
+        /* .nItemTypeEquiv = */ 0x20
     },
     {
-        /* .nItemTypeEquiv = */ 0x21,
-        /* .szItemCode = */ { 'g', 's', 'c', ' ' }
+        /* .szItemCode = */ { 's', 'p', 't', ' ' },
+        /* .nItemTypeEquiv = */ 0x21
     },
     {
-        /* .nItemTypeEquiv = */ 0x18,
-        /* .szItemCode = */ { 'w', 's', 'p', ' ' }
+        /* .szItemCode = */ { 'g', 's', 'c', ' ' },
+        /* .nItemTypeEquiv = */ 0x18
     },
     {
-        /* .nItemTypeEquiv = */ 0x18,
-        /* .szItemCode = */ { 'h', 's', 't', ' ' }
+        /* .szItemCode = */ { 'w', 's', 'p', ' ' },
+        /* .nItemTypeEquiv = */ 0x18
     },
     {
-        /* .nItemTypeEquiv = */ 0x1a,
-        /* .szItemCode = */ { 'm', 's', 'f', ' ' }
+        /* .szItemCode = */ { 'h', 's', 't', ' ' },
+        /* .nItemTypeEquiv = */ 0x1a
     },
     {
-        /* .nItemTypeEquiv = */ 0x1a,
-        /* .szItemCode = */ { 'h', 'f', 'h', ' ' }
+        /* .szItemCode = */ { 'm', 's', 'f', ' ' },
+        /* .nItemTypeEquiv = */ 0x1a
     },
     {
-        /* .nItemTypeEquiv = */ 0x24,
-        /* .szItemCode = */ { '9', 'h', 'a', ' ' }
+        /* .szItemCode = */ { 'h', 'f', 'h', ' ' },
+        /* .nItemTypeEquiv = */ 0x24
     },
     {
-        /* .nItemTypeEquiv = */ 0x1c,
-        /* .szItemCode = */ { '9', 'a', 'x', ' ' }
+        /* .szItemCode = */ { '9', 'h', 'a', ' ' },
+        /* .nItemTypeEquiv = */ 0x1c
     },
     {
-        /* .nItemTypeEquiv = */ 0x1c,
-        /* .szItemCode = */ { '9', '2', 'a', ' ' }
+        /* .szItemCode = */ { '9', 'a', 'x', ' ' },
+        /* .nItemTypeEquiv = */ 0x1c
     },
     {
-        /* .nItemTypeEquiv = */ 0x1c,
-        /* .szItemCode = */ { '9', 'm', 'p', ' ' }
+        /* .szItemCode = */ { '9', '2', 'a', ' ' },
+        /* .nItemTypeEquiv = */ 0x1c
     },
     {
-        /* .nItemTypeEquiv = */ 0x1c,
-        /* .szItemCode = */ { '9', 'w', 'a', ' ' }
+        /* .szItemCode = */ { '9', 'm', 'p', ' ' },
+        /* .nItemTypeEquiv = */ 0x1c
     },
     {
-        /* .nItemTypeEquiv = */ 0x1c,
-        /* .szItemCode = */ { '9', 'l', 'a', ' ' }
+        /* .szItemCode = */ { '9', 'w', 'a', ' ' },
+        /* .nItemTypeEquiv = */ 0x1c
     },
     {
-        /* .nItemTypeEquiv = */ 0x1c,
-        /* .szItemCode = */ { '9', 'b', 'a', ' ' }
+        /* .szItemCode = */ { '9', 'l', 'a', ' ' },
+        /* .nItemTypeEquiv = */ 0x1c
     },
     {
-        /* .nItemTypeEquiv = */ 0x1c,
-        /* .szItemCode = */ { '9', 'b', 't', ' ' }
+        /* .szItemCode = */ { '9', 'b', 'a', ' ' },
+        /* .nItemTypeEquiv = */ 0x1c
     },
     {
-        /* .nItemTypeEquiv = */ 0x1c,
-        /* .szItemCode = */ { '9', 'g', 'a', ' ' }
+        /* .szItemCode = */ { '9', 'b', 't', ' ' },
+        /* .nItemTypeEquiv = */ 0x1c
     },
     {
-        /* .nItemTypeEquiv = */ 0x1c,
-        /* .szItemCode = */ { '9', 'g', 'i', ' ' }
+        /* .szItemCode = */ { '9', 'g', 'a', ' ' },
+        /* .nItemTypeEquiv = */ 0x1c
     },
     {
-        /* .nItemTypeEquiv = */ 0x1c,
-        /* .szItemCode = */ { '9', 'w', 'n', ' ' }
+        /* .szItemCode = */ { '9', 'g', 'i', ' ' },
+        /* .nItemTypeEquiv = */ 0x1c
     },
     {
-        /* .nItemTypeEquiv = */ 0x19,
-        /* .szItemCode = */ { '9', 'y', 'w', ' ' }
+        /* .szItemCode = */ { '9', 'w', 'n', ' ' },
+        /* .nItemTypeEquiv = */ 0x19
     },
     {
-        /* .nItemTypeEquiv = */ 0x19,
-        /* .szItemCode = */ { '9', 'b', 'w', ' ' }
+        /* .szItemCode = */ { '9', 'y', 'w', ' ' },
+        /* .nItemTypeEquiv = */ 0x19
     },
     {
-        /* .nItemTypeEquiv = */ 0x19,
-        /* .szItemCode = */ { '9', 'g', 'w', ' ' }
+        /* .szItemCode = */ { '9', 'b', 'w', ' ' },
+        /* .nItemTypeEquiv = */ 0x19
     },
     {
-        /* .nItemTypeEquiv = */ 0x19,
-        /* .szItemCode = */ { '9', 'c', 'l', ' ' }
+        /* .szItemCode = */ { '9', 'g', 'w', ' ' },
+        /* .nItemTypeEquiv = */ 0x19
     },
     {
-        /* .nItemTypeEquiv = */ 0x24,
-        /* .szItemCode = */ { '9', 's', 'c', ' ' }
+        /* .szItemCode = */ { '9', 'c', 'l', ' ' },
+        /* .nItemTypeEquiv = */ 0x24
     },
     {
-        /* .nItemTypeEquiv = */ 0x18,
-        /* .szItemCode = */ { '9', 'q', 's', ' ' }
+        /* .szItemCode = */ { '9', 's', 'c', ' ' },
+        /* .nItemTypeEquiv = */ 0x18
     },
     {
-        /* .nItemTypeEquiv = */ 0x18,
-        /* .szItemCode = */ { '9', 'w', 's', ' ' }
+        /* .szItemCode = */ { '9', 'q', 's', ' ' },
+        /* .nItemTypeEquiv = */ 0x18
     },
     {
-        /* .nItemTypeEquiv = */ 0x18,
-        /* .szItemCode = */ { '9', 's', 'p', ' ' }
+        /* .szItemCode = */ { '9', 'w', 's', ' ' },
+        /* .nItemTypeEquiv = */ 0x18
     },
     {
-        /* .nItemTypeEquiv = */ 0x24,
-        /* .szItemCode = */ { '9', 'm', 'a', ' ' }
+        /* .szItemCode = */ { '9', 's', 'p', ' ' },
+        /* .nItemTypeEquiv = */ 0x24
     },
     {
-        /* .nItemTypeEquiv = */ 0x24,
-        /* .szItemCode = */ { '9', 'm', 't', ' ' }
+        /* .szItemCode = */ { '9', 'm', 'a', ' ' },
+        /* .nItemTypeEquiv = */ 0x24
     },
     {
-        /* .nItemTypeEquiv = */ 0x24,
-        /* .szItemCode = */ { '9', 'f', 'l', ' ' }
+        /* .szItemCode = */ { '9', 'm', 't', ' ' },
+        /* .nItemTypeEquiv = */ 0x24
     },
     {
-        /* .nItemTypeEquiv = */ 0x24,
-        /* .szItemCode = */ { '9', 'w', 'h', ' ' }
+        /* .szItemCode = */ { '9', 'f', 'l', ' ' },
+        /* .nItemTypeEquiv = */ 0x24
     },
     {
-        /* .nItemTypeEquiv = */ 0x24,
-        /* .szItemCode = */ { '9', 'm', '9', ' ' }
+        /* .szItemCode = */ { '9', 'w', 'h', ' ' },
+        /* .nItemTypeEquiv = */ 0x24
     },
     {
-        /* .nItemTypeEquiv = */ 0x24,
-        /* .szItemCode = */ { '9', 'g', 'm', ' ' }
+        /* .szItemCode = */ { '9', 'm', '9', ' ' },
+        /* .nItemTypeEquiv = */ 0x24
     },
     {
-        /* .nItemTypeEquiv = */ 0x24,
-        /* .szItemCode = */ { '9', 's', 's', ' ' }
+        /* .szItemCode = */ { '9', 'g', 'm', ' ' },
+        /* .nItemTypeEquiv = */ 0x24
     },
     {
-        /* .nItemTypeEquiv = */ 0x1e,
-        /* .szItemCode = */ { '9', 's', 'm', ' ' }
+        /* .szItemCode = */ { '9', 's', 's', ' ' },
+        /* .nItemTypeEquiv = */ 0x1e
     },
     {
-        /* .nItemTypeEquiv = */ 0x1e,
-        /* .szItemCode = */ { '9', 's', 'b', ' ' }
+        /* .szItemCode = */ { '9', 's', 'm', ' ' },
+        /* .nItemTypeEquiv = */ 0x1e
     },
     {
-        /* .nItemTypeEquiv = */ 0x1e,
-        /* .szItemCode = */ { '9', 'f', 'c', ' ' }
+        /* .szItemCode = */ { '9', 's', 'b', ' ' },
+        /* .nItemTypeEquiv = */ 0x1e
     },
     {
-        /* .nItemTypeEquiv = */ 0x1e,
-        /* .szItemCode = */ { '9', 'c', 'r', ' ' }
+        /* .szItemCode = */ { '9', 'f', 'c', ' ' },
+        /* .nItemTypeEquiv = */ 0x1e
     },
     {
-        /* .nItemTypeEquiv = */ 0x1e,
-        /* .szItemCode = */ { '9', 'b', 's', ' ' }
+        /* .szItemCode = */ { '9', 'c', 'r', ' ' },
+        /* .nItemTypeEquiv = */ 0x1e
     },
     {
-        /* .nItemTypeEquiv = */ 0x1e,
-        /* .szItemCode = */ { '9', 'l', 's', ' ' }
+        /* .szItemCode = */ { '9', 'b', 's', ' ' },
+        /* .nItemTypeEquiv = */ 0x1e
     },
     {
-        /* .nItemTypeEquiv = */ 0x1e,
-        /* .szItemCode = */ { '9', 'w', 'd', ' ' }
+        /* .szItemCode = */ { '9', 'l', 's', ' ' },
+        /* .nItemTypeEquiv = */ 0x1e
     },
     {
-        /* .nItemTypeEquiv = */ 0x1e,
-        /* .szItemCode = */ { '9', '2', 'h', ' ' }
+        /* .szItemCode = */ { '9', 'w', 'd', ' ' },
+        /* .nItemTypeEquiv = */ 0x1e
     },
     {
-        /* .nItemTypeEquiv = */ 0x1e,
-        /* .szItemCode = */ { '9', 'c', 'm', ' ' }
+        /* .szItemCode = */ { '9', '2', 'h', ' ' },
+        /* .nItemTypeEquiv = */ 0x1e
     },
     {
-        /* .nItemTypeEquiv = */ 0x1e,
-        /* .szItemCode = */ { '9', 'g', 's', ' ' }
+        /* .szItemCode = */ { '9', 'c', 'm', ' ' },
+        /* .nItemTypeEquiv = */ 0x1e
     },
     {
-        /* .nItemTypeEquiv = */ 0x1e,
-        /* .szItemCode = */ { '9', 'b', '9', ' ' }
+        /* .szItemCode = */ { '9', 'g', 's', ' ' },
+        /* .nItemTypeEquiv = */ 0x1e
     },
     {
-        /* .nItemTypeEquiv = */ 0x1e,
-        /* .szItemCode = */ { '9', 'f', 'b', ' ' }
+        /* .szItemCode = */ { '9', 'b', '9', ' ' },
+        /* .nItemTypeEquiv = */ 0x1e
     },
     {
-        /* .nItemTypeEquiv = */ 0x1e,
-        /* .szItemCode = */ { '9', 'g', 'd', ' ' }
+        /* .szItemCode = */ { '9', 'f', 'b', ' ' },
+        /* .nItemTypeEquiv = */ 0x1e
     },
     {
-        /* .nItemTypeEquiv = */ 0x1e,
-        /* .szItemCode = */ { '9', 'd', 'g', ' ' }
+        /* .szItemCode = */ { '9', 'g', 'd', ' ' },
+        /* .nItemTypeEquiv = */ 0x1e
     },
     {
-        /* .nItemTypeEquiv = */ 0x20,
-        /* .szItemCode = */ { '9', 'd', 'i', ' ' }
+        /* .szItemCode = */ { '9', 'd', 'g', ' ' },
+        /* .nItemTypeEquiv = */ 0x20
     },
     {
-        /* .nItemTypeEquiv = */ 0x20,
-        /* .szItemCode = */ { '9', 'k', 'r', ' ' }
+        /* .szItemCode = */ { '9', 'd', 'i', ' ' },
+        /* .nItemTypeEquiv = */ 0x20
     },
     {
-        /* .nItemTypeEquiv = */ 0x20,
-        /* .szItemCode = */ { '9', 'b', 'l', ' ' }
+        /* .szItemCode = */ { '9', 'k', 'r', ' ' },
+        /* .nItemTypeEquiv = */ 0x20
     },
     {
-        /* .nItemTypeEquiv = */ 0x20,
-        /* .szItemCode = */ { '9', 't', 'k', ' ' }
+        /* .szItemCode = */ { '9', 'b', 'l', ' ' },
+        /* .nItemTypeEquiv = */ 0x20
     },
     {
-        /* .nItemTypeEquiv = */ 0x2a,
-        /* .szItemCode = */ { '9', 't', 'a', ' ' }
+        /* .szItemCode = */ { '9', 't', 'k', ' ' },
+        /* .nItemTypeEquiv = */ 0x2a
     },
     {
-        /* .nItemTypeEquiv = */ 0x2b,
-        /* .szItemCode = */ { '9', 'b', 'k', ' ' }
+        /* .szItemCode = */ { '9', 't', 'a', ' ' },
+        /* .nItemTypeEquiv = */ 0x2b
     },
     {
-        /* .nItemTypeEquiv = */ 0x2a,
-        /* .szItemCode = */ { '9', 'b', '8', ' ' }
+        /* .szItemCode = */ { '9', 'b', 'k', ' ' },
+        /* .nItemTypeEquiv = */ 0x2a
     },
     {
-        /* .nItemTypeEquiv = */ 0x2b,
-        /* .szItemCode = */ { '9', 'j', 'a', ' ' }
+        /* .szItemCode = */ { '9', 'b', '8', ' ' },
+        /* .nItemTypeEquiv = */ 0x2b
     },
     {
-        /* .nItemTypeEquiv = */ 0x21,
-        /* .szItemCode = */ { '9', 'p', 'i', ' ' }
+        /* .szItemCode = */ { '9', 'j', 'a', ' ' },
+        /* .nItemTypeEquiv = */ 0x21
     },
     {
-        /* .nItemTypeEquiv = */ 0x21,
-        /* .szItemCode = */ { '9', 's', '9', ' ' }
+        /* .szItemCode = */ { '9', 'p', 'i', ' ' },
+        /* .nItemTypeEquiv = */ 0x21
     },
     {
-        /* .nItemTypeEquiv = */ 0x21,
-        /* .szItemCode = */ { '9', 'g', 'l', ' ' }
+        /* .szItemCode = */ { '9', 's', '9', ' ' },
+        /* .nItemTypeEquiv = */ 0x21
     },
     {
-        /* .nItemTypeEquiv = */ 0x21,
-        /* .szItemCode = */ { '9', 't', 's', ' ' }
+        /* .szItemCode = */ { '9', 'g', 'l', ' ' },
+        /* .nItemTypeEquiv = */ 0x21
     },
     {
-        /* .nItemTypeEquiv = */ 0x21,
-        /* .szItemCode = */ { '9', 's', 'r', ' ' }
+        /* .szItemCode = */ { '9', 't', 's', ' ' },
+        /* .nItemTypeEquiv = */ 0x21
     },
     {
-        /* .nItemTypeEquiv = */ 0x21,
-        /* .szItemCode = */ { '9', 't', 'r', ' ' }
+        /* .szItemCode = */ { '9', 's', 'r', ' ' },
+        /* .nItemTypeEquiv = */ 0x21
     },
     {
-        /* .nItemTypeEquiv = */ 0x21,
-        /* .szItemCode = */ { '9', 'b', 'r', ' ' }
+        /* .szItemCode = */ { '9', 't', 'r', ' ' },
+        /* .nItemTypeEquiv = */ 0x21
     },
     {
-        /* .nItemTypeEquiv = */ 0x21,
-        /* .szItemCode = */ { '9', 's', 't', ' ' }
+        /* .szItemCode = */ { '9', 'b', 'r', ' ' },
+        /* .nItemTypeEquiv = */ 0x21
     },
     {
-        /* .nItemTypeEquiv = */ 0x21,
-        /* .szItemCode = */ { '9', 'p', '9', ' ' }
+        /* .szItemCode = */ { '9', 's', 't', ' ' },
+        /* .nItemTypeEquiv = */ 0x21
     },
     {
-        /* .nItemTypeEquiv = */ 0x21,
-        /* .szItemCode = */ { '9', 'b', '7', ' ' }
+        /* .szItemCode = */ { '9', 'p', '9', ' ' },
+        /* .nItemTypeEquiv = */ 0x21
     },
     {
-        /* .nItemTypeEquiv = */ 0x22,
-        /* .szItemCode = */ { '9', 'v', 'o', ' ' }
+        /* .szItemCode = */ { '9', 'b', '7', ' ' },
+        /* .nItemTypeEquiv = */ 0x22
     },
     {
-        /* .nItemTypeEquiv = */ 0x22,
-        /* .szItemCode = */ { '9', 's', '8', ' ' }
+        /* .szItemCode = */ { '9', 'v', 'o', ' ' },
+        /* .nItemTypeEquiv = */ 0x22
     },
     {
-        /* .nItemTypeEquiv = */ 0x22,
-        /* .szItemCode = */ { '9', 'p', 'a', ' ' }
+        /* .szItemCode = */ { '9', 's', '8', ' ' },
+        /* .nItemTypeEquiv = */ 0x22
     },
     {
-        /* .nItemTypeEquiv = */ 0x22,
-        /* .szItemCode = */ { '9', 'h', '9', ' ' }
+        /* .szItemCode = */ { '9', 'p', 'a', ' ' },
+        /* .nItemTypeEquiv = */ 0x22
     },
     {
-        /* .nItemTypeEquiv = */ 0x22,
-        /* .szItemCode = */ { '9', 'w', 'c', ' ' }
+        /* .szItemCode = */ { '9', 'h', '9', ' ' },
+        /* .nItemTypeEquiv = */ 0x22
     },
     {
-        /* .nItemTypeEquiv = */ 0x22,
-        /* .szItemCode = */ { '8', 's', 's', ' ' }
+        /* .szItemCode = */ { '9', 'w', 'c', ' ' },
+        /* .nItemTypeEquiv = */ 0x22
     },
     {
-        /* .nItemTypeEquiv = */ 0x1a,
-        /* .szItemCode = */ { '8', 'l', 's', ' ' }
+        /* .szItemCode = */ { '8', 's', 's', ' ' },
+        /* .nItemTypeEquiv = */ 0x1a
     },
     {
-        /* .nItemTypeEquiv = */ 0x1a,
-        /* .szItemCode = */ { '8', 'c', 's', ' ' }
+        /* .szItemCode = */ { '8', 'l', 's', ' ' },
+        /* .nItemTypeEquiv = */ 0x1a
     },
     {
-        /* .nItemTypeEquiv = */ 0x1a,
-        /* .szItemCode = */ { '8', 'b', 's', ' ' }
+        /* .szItemCode = */ { '8', 'c', 's', ' ' },
+        /* .nItemTypeEquiv = */ 0x1a
     },
     {
-        /* .nItemTypeEquiv = */ 0x1a,
-        /* .szItemCode = */ { '8', 'w', 's', ' ' }
+        /* .szItemCode = */ { '8', 'b', 's', ' ' },
+        /* .nItemTypeEquiv = */ 0x1a
     },
     {
-        /* .nItemTypeEquiv = */ 0x1a,
-        /* .szItemCode = */ { '8', 's', 'b', ' ' }
+        /* .szItemCode = */ { '8', 'w', 's', ' ' },
+        /* .nItemTypeEquiv = */ 0x1a
     },
     {
-        /* .nItemTypeEquiv = */ 0x1b,
-        /* .szItemCode = */ { '8', 'h', 'b', ' ' }
+        /* .szItemCode = */ { '8', 's', 'b', ' ' },
+        /* .nItemTypeEquiv = */ 0x1b
     },
     {
-        /* .nItemTypeEquiv = */ 0x1b,
-        /* .szItemCode = */ { '8', 'l', 'b', ' ' }
+        /* .szItemCode = */ { '8', 'h', 'b', ' ' },
+        /* .nItemTypeEquiv = */ 0x1b
     },
     {
-        /* .nItemTypeEquiv = */ 0x1b,
-        /* .szItemCode = */ { '8', 'c', 'b', ' ' }
+        /* .szItemCode = */ { '8', 'l', 'b', ' ' },
+        /* .nItemTypeEquiv = */ 0x1b
     },
     {
-        /* .nItemTypeEquiv = */ 0x1b,
-        /* .szItemCode = */ { '8', 's', '8', ' ' }
+        /* .szItemCode = */ { '8', 'c', 'b', ' ' },
+        /* .nItemTypeEquiv = */ 0x1b
     },
     {
-        /* .nItemTypeEquiv = */ 0x1b,
-        /* .szItemCode = */ { '8', 'l', '8', ' ' }
+        /* .szItemCode = */ { '8', 's', '8', ' ' },
+        /* .nItemTypeEquiv = */ 0x1b
     },
     {
-        /* .nItemTypeEquiv = */ 0x1b,
-        /* .szItemCode = */ { '8', 's', 'w', ' ' }
+        /* .szItemCode = */ { '8', 'l', '8', ' ' },
+        /* .nItemTypeEquiv = */ 0x1b
     },
     {
-        /* .nItemTypeEquiv = */ 0x1b,
-        /* .szItemCode = */ { '8', 'l', 'w', ' ' }
+        /* .szItemCode = */ { '8', 's', 'w', ' ' },
+        /* .nItemTypeEquiv = */ 0x1b
     },
     {
-        /* .nItemTypeEquiv = */ 0x1b,
-        /* .szItemCode = */ { '8', 'l', 'x', ' ' }
+        /* .szItemCode = */ { '8', 'l', 'w', ' ' },
+        /* .nItemTypeEquiv = */ 0x1b
     },
     {
-        /* .nItemTypeEquiv = */ 0x23,
-        /* .szItemCode = */ { '8', 'm', 'x', ' ' }
+        /* .szItemCode = */ { '8', 'l', 'x', ' ' },
+        /* .nItemTypeEquiv = */ 0x23
     },
     {
-        /* .nItemTypeEquiv = */ 0x23,
-        /* .szItemCode = */ { '8', 'h', 'x', ' ' }
+        /* .szItemCode = */ { '8', 'm', 'x', ' ' },
+        /* .nItemTypeEquiv = */ 0x23
     },
     {
-        /* .nItemTypeEquiv = */ 0x23,
-        /* .szItemCode = */ { '8', 'r', 'x', ' ' }
+        /* .szItemCode = */ { '8', 'h', 'x', ' ' },
+        /* .nItemTypeEquiv = */ 0x23
     },
     {
-        /* .nItemTypeEquiv = */ 0x23,
-        /* .szItemCode = */ { 'x', 'a', 'p', ' ' }
+        /* .szItemCode = */ { '8', 'r', 'x', ' ' },
+        /* .nItemTypeEquiv = */ 0x23
     },
     {
-        /* .nItemTypeEquiv = */ 0x25,
-        /* .szItemCode = */ { 'x', 'k', 'p', ' ' }
+        /* .szItemCode = */ { 'x', 'a', 'p', ' ' },
+        /* .nItemTypeEquiv = */ 0x25
     },
     {
-        /* .nItemTypeEquiv = */ 0x25,
-        /* .szItemCode = */ { 'x', 'l', 'm', ' ' }
+        /* .szItemCode = */ { 'x', 'k', 'p', ' ' },
+        /* .nItemTypeEquiv = */ 0x25
     },
     {
-        /* .nItemTypeEquiv = */ 0x25,
-        /* .szItemCode = */ { 'x', 'h', 'l', ' ' }
+        /* .szItemCode = */ { 'x', 'l', 'm', ' ' },
+        /* .nItemTypeEquiv = */ 0x25
     },
     {
-        /* .nItemTypeEquiv = */ 0x25,
-        /* .szItemCode = */ { 'x', 'h', 'm', ' ' }
+        /* .szItemCode = */ { 'x', 'h', 'l', ' ' },
+        /* .nItemTypeEquiv = */ 0x25
     },
     {
-        /* .nItemTypeEquiv = */ 0x25,
-        /* .szItemCode = */ { 'x', 'r', 'n', ' ' }
+        /* .szItemCode = */ { 'x', 'h', 'm', ' ' },
+        /* .nItemTypeEquiv = */ 0x25
     },
     {
-        /* .nItemTypeEquiv = */ 0x25,
-        /* .szItemCode = */ { 'x', 's', 'k', ' ' }
+        /* .szItemCode = */ { 'x', 'r', 'n', ' ' },
+        /* .nItemTypeEquiv = */ 0x25
     },
     {
-        /* .nItemTypeEquiv = */ 0x25,
-        /* .szItemCode = */ { 'x', 'u', 'i', ' ' }
+        /* .szItemCode = */ { 'x', 's', 'k', ' ' },
+        /* .nItemTypeEquiv = */ 0x25
     },
     {
-        /* .nItemTypeEquiv = */ 0x3,
-        /* .szItemCode = */ { 'x', 'e', 'a', ' ' }
+        /* .szItemCode = */ { 'x', 'u', 'i', ' ' },
+        /* .nItemTypeEquiv = */ 0x3
     },
     {
-        /* .nItemTypeEquiv = */ 0x3,
-        /* .szItemCode = */ { 'x', 'l', 'a', ' ' }
+        /* .szItemCode = */ { 'x', 'e', 'a', ' ' },
+        /* .nItemTypeEquiv = */ 0x3
     },
     {
-        /* .nItemTypeEquiv = */ 0x3,
-        /* .szItemCode = */ { 'x', 't', 'u', ' ' }
+        /* .szItemCode = */ { 'x', 'l', 'a', ' ' },
+        /* .nItemTypeEquiv = */ 0x3
     },
     {
-        /* .nItemTypeEquiv = */ 0x3,
-        /* .szItemCode = */ { 'x', 'n', 'g', ' ' }
+        /* .szItemCode = */ { 'x', 't', 'u', ' ' },
+        /* .nItemTypeEquiv = */ 0x3
     },
     {
-        /* .nItemTypeEquiv = */ 0x3,
-        /* .szItemCode = */ { 'x', 'c', 'l', ' ' }
+        /* .szItemCode = */ { 'x', 'n', 'g', ' ' },
+        /* .nItemTypeEquiv = */ 0x3
     },
     {
-        /* .nItemTypeEquiv = */ 0x3,
-        /* .szItemCode = */ { 'x', 'h', 'n', ' ' }
+        /* .szItemCode = */ { 'x', 'c', 'l', ' ' },
+        /* .nItemTypeEquiv = */ 0x3
     },
     {
-        /* .nItemTypeEquiv = */ 0x3,
-        /* .szItemCode = */ { 'x', 'r', 's', ' ' }
+        /* .szItemCode = */ { 'x', 'h', 'n', ' ' },
+        /* .nItemTypeEquiv = */ 0x3
     },
     {
-        /* .nItemTypeEquiv = */ 0x3,
-        /* .szItemCode = */ { 'x', 'p', 'l', ' ' }
+        /* .szItemCode = */ { 'x', 'r', 's', ' ' },
+        /* .nItemTypeEquiv = */ 0x3
     },
     {
-        /* .nItemTypeEquiv = */ 0x3,
-        /* .szItemCode = */ { 'x', 'l', 't', ' ' }
+        /* .szItemCode = */ { 'x', 'p', 'l', ' ' },
+        /* .nItemTypeEquiv = */ 0x3
     },
     {
-        /* .nItemTypeEquiv = */ 0x3,
-        /* .szItemCode = */ { 'x', 'l', 'd', ' ' }
+        /* .szItemCode = */ { 'x', 'l', 't', ' ' },
+        /* .nItemTypeEquiv = */ 0x3
     },
     {
-        /* .nItemTypeEquiv = */ 0x3,
-        /* .szItemCode = */ { 'x', 't', 'h', ' ' }
+        /* .szItemCode = */ { 'x', 'l', 'd', ' ' },
+        /* .nItemTypeEquiv = */ 0x3
     },
     {
-        /* .nItemTypeEquiv = */ 0x3,
-        /* .szItemCode = */ { 'x', 'u', 'l', ' ' }
+        /* .szItemCode = */ { 'x', 't', 'h', ' ' },
+        /* .nItemTypeEquiv = */ 0x3
     },
     {
-        /* .nItemTypeEquiv = */ 0x3,
-        /* .szItemCode = */ { 'x', 'a', 'r', ' ' }
+        /* .szItemCode = */ { 'x', 'u', 'l', ' ' },
+        /* .nItemTypeEquiv = */ 0x3
     },
     {
-        /* .nItemTypeEquiv = */ 0x3,
-        /* .szItemCode = */ { 'x', 't', 'p', ' ' }
+        /* .szItemCode = */ { 'x', 'a', 'r', ' ' },
+        /* .nItemTypeEquiv = */ 0x3
     },
     {
-        /* .nItemTypeEquiv = */ 0x3,
-        /* .szItemCode = */ { 'x', 'u', 'c', ' ' }
+        /* .szItemCode = */ { 'x', 't', 'p', ' ' },
+        /* .nItemTypeEquiv = */ 0x3
     },
     {
-        /* .nItemTypeEquiv = */ 0x2,
-        /* .szItemCode = */ { 'x', 'm', 'l', ' ' }
+        /* .szItemCode = */ { 'x', 'u', 'c', ' ' },
+        /* .nItemTypeEquiv = */ 0x2
     },
     {
-        /* .nItemTypeEquiv = */ 0x2,
-        /* .szItemCode = */ { 'x', 'r', 'g', ' ' }
+        /* .szItemCode = */ { 'x', 'm', 'l', ' ' },
+        /* .nItemTypeEquiv = */ 0x2
     },
     {
-        /* .nItemTypeEquiv = */ 0x2,
-        /* .szItemCode = */ { 'x', 'i', 't', ' ' }
+        /* .szItemCode = */ { 'x', 'r', 'g', ' ' },
+        /* .nItemTypeEquiv = */ 0x2
     },
     {
-        /* .nItemTypeEquiv = */ 0x2,
-        /* .szItemCode = */ { 'x', 'o', 'w', ' ' }
+        /* .szItemCode = */ { 'x', 'i', 't', ' ' },
+        /* .nItemTypeEquiv = */ 0x2
     },
     {
-        /* .nItemTypeEquiv = */ 0x2,
-        /* .szItemCode = */ { 'x', 't', 's', ' ' }
+        /* .szItemCode = */ { 'x', 'o', 'w', ' ' },
+        /* .nItemTypeEquiv = */ 0x2
     },
     {
-        /* .nItemTypeEquiv = */ 0x2,
-        /* .szItemCode = */ { 'x', 'l', 'g', ' ' }
+        /* .szItemCode = */ { 'x', 't', 's', ' ' },
+        /* .nItemTypeEquiv = */ 0x2
     },
     {
-        /* .nItemTypeEquiv = */ 0x10,
-        /* .szItemCode = */ { 'x', 'v', 'g', ' ' }
+        /* .szItemCode = */ { 'x', 'l', 'g', ' ' },
+        /* .nItemTypeEquiv = */ 0x10
     },
     {
-        /* .nItemTypeEquiv = */ 0x10,
-        /* .szItemCode = */ { 'x', 'm', 'g', ' ' }
+        /* .szItemCode = */ { 'x', 'v', 'g', ' ' },
+        /* .nItemTypeEquiv = */ 0x10
     },
     {
-        /* .nItemTypeEquiv = */ 0x10,
-        /* .szItemCode = */ { 'x', 't', 'g', ' ' }
+        /* .szItemCode = */ { 'x', 'm', 'g', ' ' },
+        /* .nItemTypeEquiv = */ 0x10
     },
     {
-        /* .nItemTypeEquiv = */ 0x10,
-        /* .szItemCode = */ { 'x', 'h', 'g', ' ' }
+        /* .szItemCode = */ { 'x', 't', 'g', ' ' },
+        /* .nItemTypeEquiv = */ 0x10
     },
     {
-        /* .nItemTypeEquiv = */ 0x10,
-        /* .szItemCode = */ { 'x', 'l', 'b', ' ' }
+        /* .szItemCode = */ { 'x', 'h', 'g', ' ' },
+        /* .nItemTypeEquiv = */ 0x10
     },
     {
-        /* .nItemTypeEquiv = */ 0xf,
-        /* .szItemCode = */ { 'x', 'v', 'b', ' ' }
+        /* .szItemCode = */ { 'x', 'l', 'b', ' ' },
+        /* .nItemTypeEquiv = */ 0xf
     },
     {
-        /* .nItemTypeEquiv = */ 0xf,
-        /* .szItemCode = */ { 'x', 'm', 'b', ' ' }
+        /* .szItemCode = */ { 'x', 'v', 'b', ' ' },
+        /* .nItemTypeEquiv = */ 0xf
     },
     {
-        /* .nItemTypeEquiv = */ 0xf,
-        /* .szItemCode = */ { 'x', 't', 'b', ' ' }
+        /* .szItemCode = */ { 'x', 'm', 'b', ' ' },
+        /* .nItemTypeEquiv = */ 0xf
     },
     {
-        /* .nItemTypeEquiv = */ 0xf,
-        /* .szItemCode = */ { 'x', 'h', 'b', ' ' }
+        /* .szItemCode = */ { 'x', 't', 'b', ' ' },
+        /* .nItemTypeEquiv = */ 0xf
     },
     {
-        /* .nItemTypeEquiv = */ 0xf,
-        /* .szItemCode = */ { 'z', 'l', 'b', ' ' }
+        /* .szItemCode = */ { 'x', 'h', 'b', ' ' },
+        /* .nItemTypeEquiv = */ 0xf
     },
     {
-        /* .nItemTypeEquiv = */ 0x13,
-        /* .szItemCode = */ { 'z', 'v', 'b', ' ' }
+        /* .szItemCode = */ { 'z', 'l', 'b', ' ' },
+        /* .nItemTypeEquiv = */ 0x13
     },
     {
-        /* .nItemTypeEquiv = */ 0x13,
-        /* .szItemCode = */ { 'z', 'm', 'b', ' ' }
+        /* .szItemCode = */ { 'z', 'v', 'b', ' ' },
+        /* .nItemTypeEquiv = */ 0x13
     },
     {
-        /* .nItemTypeEquiv = */ 0x13,
-        /* .szItemCode = */ { 'z', 't', 'b', ' ' }
+        /* .szItemCode = */ { 'z', 'm', 'b', ' ' },
+        /* .nItemTypeEquiv = */ 0x13
     },
     {
-        /* .nItemTypeEquiv = */ 0x13,
-        /* .szItemCode = */ { 'z', 'h', 'b', ' ' }
+        /* .szItemCode = */ { 'z', 't', 'b', ' ' },
+        /* .nItemTypeEquiv = */ 0x13
     },
     {
-        /* .nItemTypeEquiv = */ 0x13,
-        /* .szItemCode = */ { 'x', 'h', '9', ' ' }
+        /* .szItemCode = */ { 'z', 'h', 'b', ' ' },
+        /* .nItemTypeEquiv = */ 0x13
     },
     {
-        /* .nItemTypeEquiv = */ 0x25,
-        /* .szItemCode = */ { 'x', 's', 'h', ' ' }
+        /* .szItemCode = */ { 'x', 'h', '9', ' ' },
+        /* .nItemTypeEquiv = */ 0x25
     },
     {
-        /* .nItemTypeEquiv = */ 0x2,
-        /* .szItemCode = */ { 'x', 'p', 'k', ' ' }
+        /* .szItemCode = */ { 'x', 's', 'h', ' ' },
+        /* .nItemTypeEquiv = */ 0x2
     },
     {
-        /* .nItemTypeEquiv = */ 0x2,
-        /* .szItemCode = */ { 'q', 'f', '1', ' ' }
+        /* .szItemCode = */ { 'x', 'p', 'k', ' ' },
+        /* .nItemTypeEquiv = */ 0x2
     },
     {
-        /* .nItemTypeEquiv = */ 0x24,
-        /* .szItemCode = */ { 'q', 'f', '2', ' ' }
+        /* .szItemCode = */ { 'q', 'f', '1', ' ' },
+        /* .nItemTypeEquiv = */ 0x24
+    },
+    {
+        /* .szItemCode = */ { 'q', 'f', '2', ' ' },
+        /* .nItemTypeEquiv = */ 0x24
     }
 }; D2_STATIC_GUARD(geItemTypeEnumDefault, "D2Common::INVENTORY::Inventory::InitItemTypeTable::geItemTypeEnumDefault");
     static int gnItemTypeAltGfxSentinel; D2_STATIC_GUARD_BSS(gnItemTypeAltGfxSentinel, "D2Common::INVENTORY::Inventory::InitItemTypeTable::gnItemTypeAltGfxSentinel");
