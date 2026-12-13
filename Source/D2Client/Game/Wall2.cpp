@@ -1271,10 +1271,10 @@ void __fastcall BuildSceneDrawList(D2GameViewStrc * pGameView, uint32_t nTickCou
     D2Common::DUNGEON::Dungeon::CallRoomCallback(sContext.pRoom, (ROOMCALLBACKFN)CollectRoomTilesAndUnits, &sContext);
 }
 
-intptr_t __fastcall Unknown1(intptr_t param_1) {
-    *(uint32_t*)(param_1 + 0x14) = 0;
-    *(uint32_t*)(param_1 + 0x18) = 0;
-    return param_1;
+intptr_t __fastcall Unknown1(intptr_t pWall) {
+    *(uint32_t*)(pWall + 0x14) = 0;
+    *(uint32_t*)(pWall + 0x18) = 0;
+    return pWall;
 }
 
 void __stdcall OnAllocGameView() {

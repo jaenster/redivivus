@@ -86,8 +86,8 @@ void __stdcall RebuildPlayerParty();
 // Sets arena score on roster entry by GUID. Score is uint16 from packet 0x65, sign-extended if bit 15 set (negative scores). Triggers party UI rebuild.
 void __fastcall SetArenaScore(int32_t nRosterGUID, uint16_t nArenaScore);
 uint16_t __fastcall GetRosterGuildFlags(struct D2RosterStrc * pRoster);
-int __fastcall GetRosterGuildTag(int param_1);
-int __fastcall GetRosterGuildName(int param_1);
+int __fastcall GetRosterGuildTag(int pRoster);
+int __fastcall GetRosterGuildName(int pRoster);
 // Returns arena score from roster entry field 0x18. Returns 0 if roster is null.
 int32_t __fastcall GetArenaScore(struct D2RosterStrc * pRoster);
 uint32_t __fastcall GetRosterLevel(struct D2RosterStrc * pRoster);

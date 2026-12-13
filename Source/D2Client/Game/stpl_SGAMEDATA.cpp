@@ -29,14 +29,14 @@ template<> TSLink<::SGAMEDATA>* TSLink<SGAMEDATA>::NextLink(intptr_t nLinkOffset
 }
 
 template<> void __fastcall TSLink<SGAMEDATA>::LinkedListUnlinkSelf(StormLinkStrc * pNode) {
-    StormLinkStrc** piVar3;
+    StormLinkStrc** ppNextLink;
     StormLinkStrc* pSVar1 = pNode->pPrevLink;
     if (!pSVar1) {
       return;
     }
 
-    piVar3 = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
-    *piVar3 = pSVar1;
+    ppNextLink = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
+    *ppNextLink = pSVar1;
     pNode->pPrevLink->pNext = pNode->pNext;
     pNode->pPrevLink = 0;
     pNode->pNext = 0;
@@ -129,30 +129,30 @@ template<> TSLink<::SGAMEDATA>* TSExplicitList<SGAMEDATA, -572662307>::Link(::SG
     return &this->m_terminator;
 }
 
-template<> uint32_t * __fastcall TSExplicitList<SGAMEDATA, -572662307>::TSLinkConstructor(uint32_t * param_1) {
-    *param_1 = 0;
-    param_1[1] = 0;
-    return param_1;
+template<> uint32_t * __fastcall TSExplicitList<SGAMEDATA, -572662307>::TSLinkConstructor(uint32_t * pLink) {
+    *pLink = 0;
+    pLink[1] = 0;
+    return pLink;
 }
 
 template<> void __fastcall TSExplicitList<SGAMEDATA, -572662307>::LinkedListUnlinkSelf(StormLinkStrc * pNode) {
-    StormLinkStrc** piVar3;
+    StormLinkStrc** ppNextLink;
     StormLinkStrc* pSVar1 = pNode->pPrevLink;
     if (!pSVar1) {
       return;
     }
 
-    piVar3 = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
-    *piVar3 = pSVar1;
+    ppNextLink = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
+    *ppNextLink = pSVar1;
     pNode->pPrevLink->pNext = pNode->pNext;
     pNode->pPrevLink = 0;
     pNode->pNext = 0;
 }
 
-template<> uint32_t * __fastcall TSExplicitList<SGAMEDATA, -572662307>::TSLinkConstructor2(uint32_t * param_1) {
-    *param_1 = 0;
-    param_1[1] = 0;
-    return param_1;
+template<> uint32_t * __fastcall TSExplicitList<SGAMEDATA, -572662307>::TSLinkConstructor2(uint32_t * pLink) {
+    *pLink = 0;
+    pLink[1] = 0;
+    return pLink;
 }
 
 // Unreferenced copy of Link: address of pNode's link, or the terminator for a null node.

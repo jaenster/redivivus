@@ -509,7 +509,7 @@ void __stdcall ShutdownAudioThunk() {
 D2ClientSoundChannelStrc * __fastcall PlaySoundWithPanning(D2SoundChannelStrc * pMemory) {
     int32_t pRandomizedSoundId;
     BOOL BVar2;
-    int iVar3;
+    int nResult;
     char szSoundPath[80];
     float fReverbLevel;
     D2SoundChannelStrc* pSoundDesc = pMemory;
@@ -583,12 +583,12 @@ D2ClientSoundChannelStrc * __fastcall PlaySoundWithPanning(D2SoundChannelStrc * 
     UpdateChannelParams(pPlayingChannel);
     D2SoundChannelStrc* pSoundDescBackup = pSoundDesc;
     if (!pSoundTxt->Stream) {
-      iVar3 = D2Sound::Src::D2SoundSmp::Play(pPlayingChannel->pSoundSmp);
+      nResult = D2Sound::Src::D2SoundSmp::Play(pPlayingChannel->pSoundSmp);
     } else {
       D2Client::Sound::SoundHdr::BuildSoundPath(pSoundDesc->nSoundId, szSoundPath);
-      iVar3 = D2Sound::Src::D2SoundSmp::OpenAndStreamFile(pPlayingChannel->pSoundSmp, szSoundPath, pSoundDescBackup->nParam, (uint32_t)pSoundTxt->Loop);
+      nResult = D2Sound::Src::D2SoundSmp::OpenAndStreamFile(pPlayingChannel->pSoundSmp, szSoundPath, pSoundDescBackup->nParam, (uint32_t)pSoundTxt->Loop);
     }
-    if (!iVar3) {
+    if (!nResult) {
       pPlayingChannel->pActiveSound = 0;
       return nullptr;
     }

@@ -563,20 +563,20 @@ uint16_t __fastcall GetRosterGuildFlags(D2RosterStrc * pRoster) {
     return pRoster->nGuildFlags;
 }
 
-int __fastcall GetRosterGuildTag(int param_1) {
-    if (!param_1) {
+int __fastcall GetRosterGuildTag(int pRoster) {
+    if (!pRoster) {
       return 0;
     }
 
-    return param_1 + 0x46;
+    return pRoster + 0x46;
 }
 
-int __fastcall GetRosterGuildName(int param_1) {
-    if (!param_1) {
+int __fastcall GetRosterGuildName(int pRoster) {
+    if (!pRoster) {
       return 0;
     }
 
-    return param_1 + 0x4a;
+    return pRoster + 0x4a;
 }
 
 // Returns arena score from roster entry field 0x18. Returns 0 if roster is null.

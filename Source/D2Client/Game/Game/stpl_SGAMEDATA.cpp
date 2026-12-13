@@ -72,9 +72,9 @@ void __fastcall PlacementCopyConstructor(StormLinkedListStrc * pList, int32_t * 
     StormLinkStrc* pSVar1 = &pList->head;
     pSVar1->pPrevLink = 0;
     pSVar1->pNext = 0;
-    int32_t iVar2 = *pnLinkOffset;
+    int32_t nLinkOffsetValue = *pnLinkOffset;
     pSVar1->pPrevLink = pSVar1;
-    pList->nLinkOffset = iVar2;
+    pList->nLinkOffset = nLinkOffsetValue;
     pList->head.pNext = ~(uintptr_t)pSVar1;
 }
 
@@ -137,18 +137,18 @@ int32_t __fastcall Unknown3(const int32_t * pFields) {
 
 // Zeroes the four words after the first; same code as TSExplicitList<CELLIST>::Unknown3.
 // 00450880 is an out-of-line COMDAT copy with no callers.
-void* __fastcall Unknown4(void* param_1, int param_2, int param_3) {
-    uint32_t* pWords = (uint32_t*)param_1;
+void* __fastcall Unknown4(void* pMemory, int nArg2, int nArg3) {
+    uint32_t* pWords = (uint32_t*)pMemory;
     pWords[1] = 0;
     pWords[2] = 0;
     pWords[3] = 0;
     pWords[4] = 0;
-    return param_1;
+    return pMemory;
 }
 
-template<> TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>> * __fastcall TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>>::Constructor2(TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>> * param_1) {
-    memset(param_1, 0, sizeof(*param_1));
-    return param_1;
+template<> TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>> * __fastcall TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>>::Constructor2(TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>> * pArray) {
+    memset(pArray, 0, sizeof(*pArray));
+    return pArray;
 }
 
 // D2_RoundUp, rounding up to a granularity, as its callers inlined it: the parameter changed and returned.
@@ -254,14 +254,14 @@ template<> __attribute__((noinline)) inline void TSExplicitList<SGAMEDATA, -5726
     }
 }
 
-template<> uint32_t * __fastcall TSExplicitList<SGAMEDATA, -572662307>::Unknown1(uint32_t * param_1) {
-    memset(param_1 + 1, 0, 4 * sizeof(param_1[0]));
-    return param_1;
+template<> uint32_t * __fastcall TSExplicitList<SGAMEDATA, -572662307>::Unknown1(uint32_t * pList) {
+    memset(pList + 1, 0, 4 * sizeof(pList[0]));
+    return pList;
 }
 
-template<> uint32_t * __fastcall TSExplicitList<SGAMEDATA, -572662307>::Unknown2(uint32_t * param_1) {
-    memset(param_1 + 1, 0, 4 * sizeof(param_1[0]));
-    return param_1;
+template<> uint32_t * __fastcall TSExplicitList<SGAMEDATA, -572662307>::Unknown2(uint32_t * pList) {
+    memset(pList + 1, 0, 4 * sizeof(pList[0]));
+    return pList;
 }
 
 template<> ::SGAMEDATA * TSExplicitList<SGAMEDATA, -572662307>::NewNode(uint32_t nLocation, uint32_t nExtraBytes, uint32_t dwFlags) {
@@ -389,12 +389,12 @@ template<> void TSHashTable<SGAMEDATA, HASHKEY_NONE>::Clear() {
 
 // Zeroes the four words after the first when given an object; the null-checked form of Unknown1.
 // 00450d30 is an out-of-line COMDAT copy with no callers.
-void __fastcall Unknown5(uint32_t * param_1) {
-    if (param_1) {
-      param_1[1] = 0;
-      param_1[2] = 0;
-      param_1[3] = 0;
-      param_1[4] = 0;
+void __fastcall Unknown5(uint32_t * pList) {
+    if (pList) {
+      pList[1] = 0;
+      pList[2] = 0;
+      pList[3] = 0;
+      pList[4] = 0;
     }
 }
 
