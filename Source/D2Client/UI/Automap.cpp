@@ -2480,8 +2480,8 @@ void __stdcall Free() {
       D2_FREE_AT(pMemoryToFree, ".\\UI\\automap.cpp", 0xc06);
     }
 
-    sgpAutomapLayerEx = 0;
     sgpAutomapLayer = 0;
+    sgpAutomapLayerEx = 0;
 }
 
 // InitPaletteColors - Sets up palette color indices for automap markers.
