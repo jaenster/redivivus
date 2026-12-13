@@ -497,8 +497,8 @@ static BOOL __stdcall sDecryptAndLoadModule(void * pSrcData, void * pRc4Key, uin
 
     WardenRC4Init(&rc4State, (uint8_t*)pRc4Key, 0x10);
     RC4Decrypt(&rc4State, (uint8_t*)pDecrypted, nSize);
-    BOOL BVar1 = sVerifyModuleSignature(nSize, szModuleName, (uint8_t*)pDecrypted, gabWardenModuleRsaModulus, &gdwWardenModuleRsaExponent, 4, 0, 0x100);
-    if (!BVar1) {
+    BOOL bSignatureValid = sVerifyModuleSignature(nSize, szModuleName, (uint8_t*)pDecrypted, gabWardenModuleRsaModulus, &gdwWardenModuleRsaExponent, 4, 0, 0x100);
+    if (!bSignatureValid) {
       Storm::Source::SMem::SMemFree(pDecrypted, ".\\WARDEN\\WardenClient.cpp", 0x17c, 0);
       return 0;
     }
@@ -916,7 +916,7 @@ void __fastcall ActivatePendingModule() {
     D2WardenModuleStrc* pModule;
     uint32_t initArg;
     while (gpWardenPendingModule) {
-      D2WardenModuleStrc* pDVar1;
+      D2WardenModuleStrc* pPendingModule;
       if (gpWardenActiveModule) {
         gpWardenActiveModule->pModuleObject->Unload();
         FreeModuleLibraries(gpWardenActiveModule);
@@ -927,10 +927,10 @@ void __fastcall ActivatePendingModule() {
         }
       }
 
-      pDVar1 = gpWardenPendingModule;
+      pPendingModule = gpWardenPendingModule;
       gpWardenActiveModule = gpWardenPendingModule;
       gpWardenPendingModule = 0;
-      pVtable = pDVar1->pfnCreateInterface(&gWardenClient);
+      pVtable = pPendingModule->pfnCreateInterface(&gWardenClient);
       gpWardenActiveModule->pModuleObject = pVtable;
       initArg = gpWardenModuleParam;
       gpWardenActiveModule->pModuleObject->GenerateRC4Keys(&initArg, 4);
