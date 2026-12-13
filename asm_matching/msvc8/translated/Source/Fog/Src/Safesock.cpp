@@ -113,7 +113,7 @@ D2NetDataStrc * __fastcall Create(char * szHostName, u_short nPort, LPTHREAD_STA
     sockaddr_in connectAddr;
     memset(&connectAddr, 0, sizeof(connectAddr));
     connectAddr.sin_family = AF_INET;
-    u_short nPortBE = ntohs(nPort);
+    u_short nPortBE = htons(nPort);
     connectAddr.sin_port = nPortBE;
     connectAddr.sin_addr = inet_addr(szHostName);
     nResult = connect(hSocket, (sockaddr*)&connectAddr, sizeof(connectAddr));
