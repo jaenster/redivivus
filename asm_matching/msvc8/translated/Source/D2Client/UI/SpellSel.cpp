@@ -1247,22 +1247,22 @@ void __stdcall FreeSkilltreeGraphic() {
 // 1.14d mac: 000ebac6
 static int32_t sGetSkillTreeRowOffset(char cSkillRow) {
     if (cSkillRow == '\x01') {
-      return Inv::gnPanelOffsetY - 0x1a2 + Inv::ScreenSizeY;
+      return Inv::ScreenSizeY + Inv::gnPanelOffsetY - 0x1a2;
     }
     if (cSkillRow == '\x02') {
-      return Inv::gnPanelOffsetY - 0x15e + Inv::ScreenSizeY;
+      return Inv::ScreenSizeY + Inv::gnPanelOffsetY - 0x15e;
     }
     if (cSkillRow == '\x03') {
-      return Inv::gnPanelOffsetY - 0x11a + Inv::ScreenSizeY;
+      return Inv::ScreenSizeY + Inv::gnPanelOffsetY - 0x11a;
     }
     if (cSkillRow == '\x04') {
-      return Inv::gnPanelOffsetY - 0xd6 + Inv::ScreenSizeY;
+      return Inv::ScreenSizeY + Inv::gnPanelOffsetY - 0xd6;
     }
     if (cSkillRow == '\x05') {
-      return Inv::gnPanelOffsetY - 0x91 + Inv::ScreenSizeY;
+      return Inv::ScreenSizeY + Inv::gnPanelOffsetY - 0x91;
     }
     if (cSkillRow == '\x06') {
-      return Inv::gnPanelOffsetY - 0x4d + Inv::ScreenSizeY;
+      return Inv::ScreenSizeY + Inv::gnPanelOffsetY - 0x4d;
     }
 
     return 0;
