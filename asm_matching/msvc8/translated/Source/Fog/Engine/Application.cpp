@@ -42,8 +42,8 @@ typedef HRESULT (__stdcall *pfnSHGetKnownFolderPath)(GUID * rfid, DWORD dwFlags,
 namespace Fog { namespace Engine { namespace Application {
 
 int SetBasePathToCurrentDir() {
-    int32_t iVar1 = Storm::Source::SFile::SFileSetBasePath(".\\");
-    return iVar1;
+    int32_t nResult = Storm::Source::SFile::SFileSetBasePath(".\\");
+    return nResult;
 }
 
 #if defined(_WIN32)

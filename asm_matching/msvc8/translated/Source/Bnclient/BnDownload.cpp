@@ -1143,7 +1143,7 @@ uintptr_t __fastcall InitiatePatchDownload(BYTE * pPatchList, uint32_t nSize) {
     uint32_t nThreadId;
     uint32_t* pCacheData;
     DWORD dwCachedSize;
-    uint8_t BVar1;
+    uint8_t byUnused;
     BOOL bCacheHit = Fog::Src::Safesock::StartUp();
     if (!bCacheHit) {
       return 0;

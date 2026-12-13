@@ -163,9 +163,9 @@ static void sRefreshPlayerStatus(D2UnitStrc * pUnit1, D2UnitStrc * pUnit2) {
 
     uint16_t nPartyId = UNIT::SUnit::GetPartyId(pUnit1);
     if (nPartyId == 0xffff) {
-      uint16_t uVar1;
-      uVar1 = UNIT::PlayerList::IsPartied(pUnit2, pUnit1);
-      if (uVar1 == 4) {
+      uint16_t uPartyStatus;
+      uPartyStatus = UNIT::PlayerList::IsPartied(pUnit2, pUnit1);
+      if (uPartyStatus == 4) {
         UNIT::PlayerList::SetPlayerRelationship(pUnit1, pUnit2, 2);
         return;
       }
@@ -258,8 +258,8 @@ void __fastcall PartyScreenCancelPartyInvite(::SGAMEDATA * pGame, D2UnitStrc * p
     uint32_t nInviterGUID;
     UNIT::PlayerList::AddPlayerEntry(pGame, pUnit, pInvitee);
     UNIT::PlayerList::AddPlayerEntry(pGame, pInvitee, pUnit);
-    uint16_t uVar1 = UNIT::PlayerList::IsPartied(pUnit, pInvitee);
-    if (uVar1 == 4) {
+    uint16_t uPartyStatus = UNIT::PlayerList::IsPartied(pUnit, pInvitee);
+    if (uPartyStatus == 4) {
       uint16_t nPartyId;
       nPartyId = UNIT::SUnit::GetPartyId(pInvitee);
       if (nPartyId == 0xffff) {
@@ -292,8 +292,8 @@ void __fastcall PartyScreenCancelPartyInvite(::SGAMEDATA * pGame, D2UnitStrc * p
 void __fastcall PartyScreenSendPartyInvite(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarget, uint32_t dwUnused1, int * pnError) {
     UNIT::PlayerList::AddPlayerEntry(pGame, pUnit, pTarget);
     UNIT::PlayerList::AddPlayerEntry(pGame, pTarget, pUnit);
-    uint16_t uVar1 = UNIT::PlayerList::IsPartied(pUnit, pTarget);
-    if (uVar1) {
+    uint16_t uPartyStatus = UNIT::PlayerList::IsPartied(pUnit, pTarget);
+    if (uPartyStatus) {
       UNIT::PlayerList::SendRelationshipStatus2(pUnit, pTarget);
       UNIT::PlayerList::SendRelationshipStatus2(pTarget, pUnit);
       return;

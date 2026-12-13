@@ -245,9 +245,9 @@ uintptr_t __fastcall SSystemListOffsetToPointer(StormLinkStrc * pNode, int, intp
 }
 
 void __fastcall TSListInitTerminator(StormLinkedListStrc * pList) {
-    StormLinkStrc* pSVar1 = &pList->head;
-    pSVar1->pPrevLink = pSVar1;
-    pList->head.pNext = ~(uintptr_t)pSVar1;
+    StormLinkStrc* pHeadLink = &pList->head;
+    pHeadLink->pPrevLink = pHeadLink;
+    pList->head.pNext = ~(uintptr_t)pHeadLink;
 }
 
 // Looks the message-source module for (dwMessageId >> 16) & 0xfff out of gpErrorModuleList, then calls FormatMessageA with that module as lpSource. Returns nonzero on success.
@@ -343,14 +343,14 @@ uintptr_t __fastcall SSystemListGetNext(StormLinkedListStrc * pList, int, StormL
 }
 
 void __fastcall LinkedListUnlinkSelf(StormLinkStrc * pNode) {
-    StormLinkStrc** piVar3;
-    StormLinkStrc* pSVar1 = pNode->pPrevLink;
-    if (!pSVar1) {
+    StormLinkStrc** ppPrevSlot;
+    StormLinkStrc* pPrevLink = pNode->pPrevLink;
+    if (!pPrevLink) {
       return;
     }
 
-    piVar3 = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
-    *piVar3 = pSVar1;
+    ppPrevSlot = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
+    *ppPrevSlot = pPrevLink;
     pNode->pPrevLink->pNext = pNode->pNext;
     pNode->pPrevLink = 0;
     pNode->pNext = 0;
@@ -396,14 +396,14 @@ StormLinkStrc * __fastcall TSLinkConstruct(StormLinkStrc * pLink) {
 }
 
 void __fastcall LinkedListUnlinkSelf2(StormLinkStrc * pNode) {
-    StormLinkStrc** piVar3;
-    StormLinkStrc* pSVar1 = pNode->pPrevLink;
-    if (!pSVar1) {
+    StormLinkStrc** ppPrevSlot;
+    StormLinkStrc* pPrevLink = pNode->pPrevLink;
+    if (!pPrevLink) {
       return;
     }
 
-    piVar3 = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
-    *piVar3 = pSVar1;
+    ppPrevSlot = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
+    *ppPrevSlot = pPrevLink;
     pNode->pPrevLink->pNext = pNode->pNext;
     pNode->pPrevLink = 0;
     pNode->pNext = 0;
@@ -441,17 +441,17 @@ namespace Storm { namespace Source { namespace SErr {
 void __fastcall TSListHandlerDestructor(StormLinkedListStrc * pList) {
     StormLinkStrc** pPrevLink;
     ((TSList<::HANDLER, TSGetLink<::HANDLER>>*)pList)->UnlinkAll();
-    StormLinkStrc* pSVar1 = &pList->head;
-    StormLinkStrc* pNext = pSVar1->pPrevLink;
+    StormLinkStrc* pHeadLink = &pList->head;
+    StormLinkStrc* pNext = pHeadLink->pPrevLink;
     if (!pNext) {
       return;
     }
 
-    pPrevLink = (StormLinkStrc**)D2_StormNextLink(pSVar1, -1);
+    pPrevLink = (StormLinkStrc**)D2_StormNextLink(pHeadLink, -1);
     *pPrevLink = pNext;
-    pSVar1->pPrevLink->pNext = pSVar1->pNext;
-    pSVar1->pPrevLink = 0;
-    pSVar1->pNext = 0;
+    pHeadLink->pPrevLink->pNext = pHeadLink->pNext;
+    pHeadLink->pPrevLink = 0;
+    pHeadLink->pNext = 0;
 }
 
 StormLinkStrc * __fastcall TSLinkConstruct2(StormLinkStrc * pLink) {
@@ -461,14 +461,14 @@ StormLinkStrc * __fastcall TSLinkConstruct2(StormLinkStrc * pLink) {
 }
 
 void __fastcall LinkedListUnlinkSelf3(StormLinkStrc * pNode) {
-    StormLinkStrc** piVar3;
-    StormLinkStrc* pSVar1 = pNode->pPrevLink;
-    if (!pSVar1) {
+    StormLinkStrc** ppPrevSlot;
+    StormLinkStrc* pPrevLink = pNode->pPrevLink;
+    if (!pPrevLink) {
       return;
     }
 
-    piVar3 = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
-    *piVar3 = pSVar1;
+    ppPrevSlot = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
+    *ppPrevSlot = pPrevLink;
     pNode->pPrevLink->pNext = pNode->pNext;
     pNode->pPrevLink = 0;
     pNode->pNext = 0;

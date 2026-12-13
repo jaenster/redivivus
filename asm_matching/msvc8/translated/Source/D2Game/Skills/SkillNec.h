@@ -137,7 +137,7 @@ BOOL __fastcall SrvStFuncIsTargetOutsideTown(::SGAMEDATA * pGame, struct D2UnitS
 BOOL __fastcall SrvStFuncIsGroundItemForIronGolem(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
 BOOL __fastcall SrvStFuncIsRevivableCorpse(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
 void __fastcall OnCurseExpire(struct D2UnitStrc * pUnit, eD2States eState, struct D2StatListExStrc * dwParam);
-int __fastcall Unknown1(int param_1);
+int __fastcall Unknown1(int nValue);
 uint32_t __fastcall IsReviveOrRaiseSkeleton(eD2Skills eSkill);
 uint32_t __fastcall CheckAttackableTarget(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pTarget);
 void __fastcall AssignCurseAiBehavior(::SGAMEDATA * pGame, struct D2UnitStrc * pCaster, struct D2UnitStrc * pUnit, int32_t nSkillId, int32_t nSkillLvl);

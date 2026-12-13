@@ -36,8 +36,8 @@ namespace D2Game { namespace PLAYER { namespace PlayerSave2 {
 // Returns _time32(pTime) with pTime passed in EAX (CRT inline time() copy).
 // Provenance: asm 00568d60..00568d69; unreferenced in 1.14d.
 static __time32_t __stdcall PlrSaveGetTime32(__time32_t * pTime) {
-    __time32_t _Var1 = _time32(pTime);
-    return _Var1;
+    __time32_t tTime = _time32(pTime);
+    return tTime;
 }
 
 int GetSkillCountMaxPerClass() {
@@ -407,10 +407,10 @@ int __fastcall SaveSkills(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint8_t * * p
     return 0;
 }
 
-int __fastcall SaveItems(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint8_t * * pnOffset, uint8_t * byPage, uint32_t bUseTradeCopy, uint32_t bCheckCanSave, uint32_t param_1) {
+int __fastcall SaveItems(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint8_t * * pnOffset, uint8_t * byPage, uint32_t bUseTradeCopy, uint32_t bCheckCanSave, uint32_t bSizingPass) {
     uint8_t* pWritePos;
     uint8_t* pBuffer = *pnOffset;
-    int32_t pInventory = PlayerSave::GetCopyInventory(pGame, pUnit, (uint16_t*)pBuffer, (int32_t)((intptr_t)byPage - (intptr_t)pBuffer), bUseTradeCopy, bCheckCanSave, param_1);
+    int32_t pInventory = PlayerSave::GetCopyInventory(pGame, pUnit, (uint16_t*)pBuffer, (int32_t)((intptr_t)byPage - (intptr_t)pBuffer), bUseTradeCopy, bCheckCanSave, bSizingPass);
     if (pInventory < 0) {
       return 3;
     }
@@ -686,7 +686,7 @@ void __fastcall LinkPlayerToUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Clie
 
 // Bootstraps a brand-new player unit for a connecting client: creates the unit, links it to the client, sends the init packet, places starting items, sets default left/right skills to Attack, then selects the class-specific start skill from CharStats.txt if present. Fires OnPlayerJoinGame for act-0 quests. Outputs the created unit pointer.
 static int32_t __stdcall sCreateNewCharacter(::SGAMEDATA * pGameStrc, D2ClientStrc * pSaveContext, D2UnitStrc * * ppUnit) {
-    D2SkillStrc* pDVar1;
+    D2SkillStrc* pSkill;
     uint32_t nActId;
     int32_t nClassIdx;
     GAME::Clients::SetCientFlag0x01(pSaveContext);
@@ -705,8 +705,8 @@ static int32_t __stdcall sCreateNewCharacter(::SGAMEDATA * pGameStrc, D2ClientSt
       nClassIdx = UnitGetClass(pUnit);
       D2CharStatsTxt* pCharStatsTxt = nClassIdx >= 0 && nClassIdx < D2Common::ITEMS::Items::sgptDataTable->nTxtCharStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtCharStats + nClassIdx : nullptr;
       if (pCharStatsTxt && pCharStatsTxt->StartSkill) {
-        pDVar1 = D2Common::Skills::GetSkillByEnum(pUnit, (int)pCharStatsTxt->StartSkill);
-        if (pDVar1) {
+        pSkill = D2Common::Skills::GetSkillByEnum(pUnit, (int)pCharStatsTxt->StartSkill);
+        if (pSkill) {
           SKILLS::SkillsServer::SelectSkill(pUnit, 0, (int)pCharStatsTxt->StartSkill, -1);
           pPlayerData->eRightSkillId = (int)pCharStatsTxt->StartSkill;
         }
@@ -1220,8 +1220,8 @@ int __fastcall LoadMerc2(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, D2UnitStrc *
       return 0;
     }
 
-    short int* psVar1 = (short int*)(pCursor + 2);
-    if (psVar1 > (short*)pUnit2) {
+    short int* psCursor = (short int*)(pCursor + 2);
+    if (psCursor > (short*)pUnit2) {
       return 0;
     }
     if (*(short int*)pCursor != 0x666a) {
@@ -1232,7 +1232,7 @@ int __fastcall LoadMerc2(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, D2UnitStrc *
       return 0x16;
     }
 
-    short int* pUnit22 = psVar1;
+    short int* pUnit22 = psCursor;
     if (pUnit) {
       int nLoadResult;
       nUnit = 0x0;

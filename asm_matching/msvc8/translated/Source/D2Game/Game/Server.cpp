@@ -164,12 +164,12 @@ void __fastcall LeaveCriticalSectionThunk(LPCRITICAL_SECTION pCriticalSection, i
     LeaveCriticalSection(pCriticalSection);
 }
 
-int __fastcall Unknown5(int param_1) {
-    return (uint32_t)param_1 >> 0xc & 7;
+int __fastcall Unknown5(int nValue) {
+    return (uint32_t)nValue >> 0xc & 7;
 }
 
-int __fastcall Unknown6(int param_1) {
-    return param_1 + 0xd0;
+int __fastcall Unknown6(int nValue) {
+    return nValue + 0xd0;
 }
 
 void SrvLog(int32_t nLogCategory, char * szText, ...) {
@@ -972,10 +972,10 @@ void HandleAnyIncomingPacket() {
 static void __stdcall QServerCleanupUnitChain(D2UnitStrc * * pUnitHead, ::SGAMEDATA * pGame) {
     D2UnitStrc* pUnit = pUnitHead[0x1d];
     while (pUnit) {
-      D2UnitStrc* pDVar1;
-      pDVar1 = pUnit->pRoomNext;
+      D2UnitStrc* pNextUnit;
+      pNextUnit = pUnit->pRoomNext;
       UNIT::SUnitInactive::SaveOrFreeUnit(pGame, pUnit);
-      pUnit = pDVar1;
+      pUnit = pNextUnit;
     }
 }
 
@@ -2012,15 +2012,15 @@ int32_t __stdcall QServerCountExpansionGames() {
     int32_t nCount = 0;
     uint32_t* pTokenEntry = gaQServerGameTokens;
     do {
-      ::SGAMEDATA* pSVar1;
+      ::SGAMEDATA* pGame;
       uint32_t nToken = *pTokenEntry;
       if (nToken && nToken != 0xffffffff) {
-        pSVar1 = QServerFindAndLockGame(nToken);
-        if (pSVar1) {
-          if (pSVar1->bExpansion) {
+        pGame = QServerFindAndLockGame(nToken);
+        if (pGame) {
+          if (pGame->bExpansion) {
             nCount++;
           }
-          UnlockInline(pSVar1);
+          UnlockInline(pGame);
         }
       }
 
@@ -3042,9 +3042,9 @@ void __fastcall LeaveServer(::SGAMEDATA * pQServer, D2ClientStrc * nClientToken)
 int __stdcall QServerInitServerState() {
     int nCount;
     Storm::Source::SReg::SRegLoadValue("Diablo II", "PlayerPos", 0, &gbQServerSendPlayerPos);
-    uint32_t* ppSVar1 = gaQServerGameTokens;
+    uint32_t* pdwGameToken = gaQServerGameTokens;
     for (nCount = 0x400; nCount != 0; nCount--) {
-      *ppSVar1++ = 0;
+      *pdwGameToken++ = 0;
     }
 
     InitializeCriticalSection(&gQServerGameListCs);

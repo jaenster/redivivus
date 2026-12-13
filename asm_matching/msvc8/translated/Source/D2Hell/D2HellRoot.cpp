@@ -364,7 +364,7 @@ static D2ArchiveStrc * __stdcall sFindMpqFromDiskOrCd(char * pszMpqName, uint32_
 #if defined(_WIN32) || !D2_MAC_CARBON
 // @sourcefile .\SRC\Archive.cpp
 D2FogArchiveStrc * __fastcall ArchiveLoadMPQ(char * szMpqFileName, int32_t nZero, ::fpRequiredUserAction nfpRequiredUserAction, int32_t nTimeTBC) {
-    BOOL BVar1;
+    BOOL bRetry;
     D2FogArchiveStrc* pFogArchive = D2_NEW_AT(D2FogArchiveStrc, ".\\SRC\\Archive.cpp", 0x20a);
     pFogArchive->hArchive = 0;
     while (true) {
@@ -378,8 +378,8 @@ D2FogArchiveStrc * __fastcall ArchiveLoadMPQ(char * szMpqFileName, int32_t nZero
         break;
       }
 
-      BVar1 = (*nfpRequiredUserAction)();
-      if (!BVar1) {
+      bRetry = (*nfpRequiredUserAction)();
+      if (!bRetry) {
         break;
       }
 
@@ -488,9 +488,9 @@ D2_INLINE StormLinkStrc * __fastcall LinkedListGetOffset(StormLinkedListStrc * p
 
 void __fastcall LinkedListSetNodeValue(StormLinkedListStrc * pNode, int, int32_t dwValue) {
     pNode->nLinkOffset = dwValue;
-    StormLinkStrc* pSVar1 = &pNode->head;
-    pSVar1->pPrevLink = pSVar1;
-    pNode->head.pNext = ~(uintptr_t)pSVar1;
+    StormLinkStrc* pHead = &pNode->head;
+    pHead->pPrevLink = pHead;
+    pNode->head.pNext = ~(uintptr_t)pHead;
 }
 
 void __fastcall LinkedListInsertNode(StormLinkedListStrc * pList, int, void * pNewItem, int32_t nInsertMode, void * pRefItem) {

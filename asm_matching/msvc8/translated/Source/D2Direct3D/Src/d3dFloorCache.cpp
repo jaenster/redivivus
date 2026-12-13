@@ -188,10 +188,10 @@ D3DFloorCacheNodeStrc * __fastcall RemoveNodeByIndex(D3DFloorCacheStrc * pCache,
       return pUsedHead;
     }
     if (pTargetNode == pCache->pUsedTail) {
-      D3DFloorCacheNodeStrc* pDVar1;
-      pDVar1 = pCache->pUsedTail->pPrev;
-      pCache->pUsedTail = pDVar1;
-      pDVar1->pNext = 0;
+      D3DFloorCacheNodeStrc* pNode;
+      pNode = pCache->pUsedTail->pPrev;
+      pCache->pUsedTail = pNode;
+      pNode->pNext = 0;
     } else {
       pTargetNode->pPrev->pNext = pTargetNode->pNext;
       pTargetNode->pNext->pPrev = pTargetNode->pPrev;
@@ -300,22 +300,22 @@ void __fastcall InvalidateByIndex(D3DFloorCacheStrc * pCache, int nTileIndex) {
       return;
     }
 
-    D3DFloorCacheNodeStrc* pDVar1 = RemoveNodeByIndex(pCache, nTileIndex);
-    if (pDVar1) {
-      if (pDVar1->pTile) {
-        pDVar1->pTile->nTextureCacheIndex = 0;
-        pDVar1->pTile = 0;
+    D3DFloorCacheNodeStrc* pNode = RemoveNodeByIndex(pCache, nTileIndex);
+    if (pNode) {
+      if (pNode->pTile) {
+        pNode->pTile->nTextureCacheIndex = 0;
+        pNode->pTile = 0;
       }
       if (!pCache->pFreeHead) {
         pCache->nUsedCount--;
-        pCache->pFreeHead = pDVar1;
-        pCache->pFreeTail = pDVar1;
+        pCache->pFreeHead = pNode;
+        pCache->pFreeTail = pNode;
         return;
       }
 
-      pCache->pFreeTail->pNext = pDVar1;
-      pDVar1->pPrev = pCache->pFreeTail;
-      pCache->pFreeTail = pDVar1;
+      pCache->pFreeTail->pNext = pNode;
+      pNode->pPrev = pCache->pFreeTail;
+      pCache->pFreeTail = pNode;
     }
 
     pCache->nUsedCount--;

@@ -238,12 +238,12 @@ static void __stdcall sTrackChangedStat(int32_t nShiftedStat, D2StatListExStrc *
 // Binary-searches the base stat array of pStatList for a packed stat key (wStatIndex:wSubIndex = nParam). If found and the ItemStatCost entry has FMIN flag set, the stat list is owned by a player/monster unit, and the raw value is below the minaccr threshold, returns minaccr left-shifted by valshift instead. Otherwise returns the raw stat value, or 0 if not found. Uses a custom calling convention (pStatList in EBX, nParam in EDI).
 static int32_t __stdcall sFindBaseStatWithMinAccr(D2StatListExStrc * pStatList, int32_t nStatKey, D2ItemStatCostTxt * pItemStatCostLine) {
     D2StatInfoStrc* pStatInfo = &pStatList->sStatList.sBaseStats;
-    D2StatStrc* pDVar1 = FindStatByKeyInline(nStatKey, pStatInfo);
-    if (!pDVar1) {
+    D2StatStrc* pStat = FindStatByKeyInline(nStatKey, pStatInfo);
+    if (!pStat) {
       return 0;
     }
 
-    int nLo = pDVar1->nStatValue;
+    int nLo = pStat->nStatValue;
     if (pItemStatCostLine && pItemStatCostLine->aItemStatFlags[1] & Fog::BitBuffer::gadwBitMasks[2] && pStatList->sStatList.nFlags & 0x80000000U) {
       D2UnitStrc* pOwner;
       pOwner = pStatList->pOwner;
@@ -793,23 +793,23 @@ void __stdcall DispatchUnchangedStatToCallback(D2UnitStrc * pUnit, D2UnitStrc * 
       return;
     }
 
-    D2StatListExStrc* pDVar2 = pUnit->pStatsEx;
-    if (!(pDVar2 && pDVar2->sStatList.nFlags & 0x80000000U)) {
+    D2StatListExStrc* pStatListEx = pUnit->pStatsEx;
+    if (!(pStatListEx && pStatListEx->sStatList.nFlags & 0x80000000U)) {
       return;
     }
 
-    int32_t nShiftedStatId = sBinarySearchChangedInsertPos(&pDVar2->sChangedStats, eUnitStat << 0x10);
+    int32_t nShiftedStatId = sBinarySearchChangedInsertPos(&pStatListEx->sChangedStats, eUnitStat << 0x10);
     if (nShiftedStatId != -1) {
       return;
     }
 
-    D2StatInfoStrc* pBaseStats = &pDVar2->sStatList.sBaseStats;
-    D2StatStrc* pDVar1 = FindStatByKeyInline(eUnitStat << 0x10, pBaseStats);
-    if (!pDVar1) {
+    D2StatInfoStrc* pBaseStats = &pStatListEx->sStatList.sBaseStats;
+    D2StatStrc* pStat = FindStatByKeyInline(eUnitStat << 0x10, pBaseStats);
+    if (!pStat) {
       return;
     }
 
-    (*pfnCallback)(pUnit, eUnitStat, pDVar1->nStatValue, pUnit2);
+    (*pfnCallback)(pUnit, eUnitStat, pStat->nStatValue, pUnit2);
 }
 
 // Iterates all changed-stat IDs in pUnit's StatsEx, binary-searches each into the base stat array to get the current value, and invokes pParam as a callback(nStatValue, pUnit2) for each. Only runs if pUnit has a root StatsEx with at least one changed stat.
@@ -1035,8 +1035,8 @@ int32_t __stdcall CopyStatsToBuffer(D2StatListExStrc * pStatListEx, D2StatStrc *
     }
 
     D2StatKeyUnion* pStatCur = &pStatListEx->sStatList.sBaseStats.pStatInfo->uKey;
-    D2StatKeyUnion* pDVar1 = pStatCur + nStatsCount * 2;
-    for (; pStatCur < pDVar1; pStatCur += 2) {
+    D2StatKeyUnion* pStatEnd = pStatCur + nStatsCount * 2;
+    for (; pStatCur < pStatEnd; pStatCur += 2) {
       pOutput->uKey = *pStatCur;
       pOutput->nStatValue = (int)d2_bits_of(pStatCur[1]);
       pOutput++;
@@ -2353,7 +2353,7 @@ BOOL __stdcall ActivateItemStats(D2UnitStrc * pUnit, D2UnitStrc * pItem) {
       SetItemStatActive(pUnit, pItem, 1);
       return 0;
     } else {
-      D2StatStrc* pDVar1;
+      D2StatStrc* pStatEnd;
       pStatsEx = pUnit->pStatsEx;
       if (pStatsEx && pStatsEx->sStatList.nFlags & 0x80000000U) {
         nFlags = pItemStatsEx->sStatList.nFlags;
@@ -2361,8 +2361,8 @@ BOOL __stdcall ActivateItemStats(D2UnitStrc * pUnit, D2UnitStrc * pItem) {
           pItemStatsEx->sStatList.nFlags = nFlags & 0xbfffffff;
           pEffectiveStats = sGetEffectiveStatsArray(pItemStatsEx);
           pStatEntry = pEffectiveStats->pStatInfo;
-          pDVar1 = pStatEntry + pEffectiveStats->wStatCount;
-          for (; pStatEntry < pDVar1; pStatEntry++) {
+          pStatEnd = pStatEntry + pEffectiveStats->wStatCount;
+          for (; pStatEntry < pStatEnd; pStatEntry++) {
             nShiftedStat = pStatEntry->uKey.nPackedStatId;
             pStatCostTxt = DATATBLS::ItemStats::ItemStatCostGetLine(nShiftedStat >> 0x10 & 0xffff);
             if (pStatCostTxt && pStatCostTxt->aItemStatFlags[0] & Fog::BitBuffer::gadwBitMasks[2]) {
@@ -2467,7 +2467,7 @@ BOOL __stdcall DeactivateItemStats(D2UnitStrc * pUnit, D2UnitStrc * pItem) {
       SetItemStatActive(pUnit, pItem, 0);
       return 0;
     } else {
-      D2StatStrc* pDVar1;
+      D2StatStrc* pStatEnd;
       pStatsEx = pUnit->pStatsEx;
       if (pStatsEx && pStatsEx->sStatList.nFlags & 0x80000000U) {
         nFlags = pItemStatsEx->sStatList.nFlags;
@@ -2475,8 +2475,8 @@ BOOL __stdcall DeactivateItemStats(D2UnitStrc * pUnit, D2UnitStrc * pItem) {
           pItemStatsEx->sStatList.nFlags = nFlags | 0x40000000;
           pEffectiveStats = sGetEffectiveStatsArray(pItemStatsEx);
           pStatEntry = pEffectiveStats->pStatInfo;
-          pDVar1 = pStatEntry + pEffectiveStats->wStatCount;
-          for (; pStatEntry < pDVar1; pStatEntry++) {
+          pStatEnd = pStatEntry + pEffectiveStats->wStatCount;
+          for (; pStatEntry < pStatEnd; pStatEntry++) {
             nShiftedStat = pStatEntry->uKey.nPackedStatId;
             pStatCostTxt = DATATBLS::ItemStats::ItemStatCostGetLine(nShiftedStat >> 0x10 & 0xffff);
             if (pStatCostTxt && pStatCostTxt->aItemStatFlags[0] & Fog::BitBuffer::gadwBitMasks[2]) {

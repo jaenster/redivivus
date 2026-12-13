@@ -37,7 +37,7 @@ BOOL __fastcall FormsFreeD2WinProgressBar(::D2WinProgressBar * pProgressBar) {
 // 1.14d mac: 0004c633 D2Win::Src::D2WinProgressBar::Draw
 BOOL __fastcall Draw(::D2WinProgressBar * pProgressBar) {
     int nXStart;
-    uint8_t bVar2;
+    uint8_t byColor;
     int32_t pFloatToLongHighWord;
     int32_t nBarWidth64;
     DWORD dwColor;
@@ -46,13 +46,13 @@ BOOL __fastcall Draw(::D2WinProgressBar * pProgressBar) {
       exit(-1);
     }
 
-    uint32_t uVar1 = pProgressBar->sControl.dwState;
-    if (Fog::BitBuffer::gadwBitMasks[2] & uVar1 && Fog::BitBuffer::gadwBitMasks[0] & uVar1) {
+    uint32_t dwState = pProgressBar->sControl.dwState;
+    if (Fog::BitBuffer::gadwBitMasks[2] & dwState && Fog::BitBuffer::gadwBitMasks[0] & dwState) {
       int nYStart;
-      bVar2 = D2WinPalette::GetColorFromCurrentPallete(0xff, 0, 0);
+      byColor = D2WinPalette::GetColorFromCurrentPallete(0xff, 0, 0);
       nYStart = pProgressBar->sControl.dwPosY;
       nXStart = pProgressBar->sControl.dwPosX;
-      *(uint8_t*)&dwColor = bVar2;
+      *(uint8_t*)&dwColor = byColor;
       D2gfx::D2GFX::DrawSolidRectEx(nXStart, nYStart, (int)((float)pProgressBar->sControl.dwSizeX * pProgressBar->fCurrentProgress) + nXStart, pProgressBar->sControl.dwSizeY + nYStart, dwColor, DRAW_SOLID);
       return 1;
     }
@@ -62,14 +62,14 @@ BOOL __fastcall Draw(::D2WinProgressBar * pProgressBar) {
 
 // 1.14d mac: 0004c56c
 ::D2WinProgressBar * __fastcall D2WinProgressBar(int32_t dwPosX, int32_t dwPosY, int32_t dwSizeX, int32_t dwSizeY) {
-    uint32_t uVar1;
+    uint32_t dwState;
     ::D2WinProgressBar* pNewBar = D2_NEW_AT(::D2WinProgressBar, ".\\Src\\D2WinProgressBar.cpp", 0x1a);
     memset(pNewBar, 0, sizeof(*pNewBar));
     pNewBar->sControl.neD2FormType = FORM_ProgressBar;
     pNewBar->sControl.dwState |= Fog::BitBuffer::gadwBitMasks[0];
-    uVar1 = pNewBar->sControl.dwState | Fog::BitBuffer::gadwBitMasks[2];
+    dwState = pNewBar->sControl.dwState | Fog::BitBuffer::gadwBitMasks[2];
     pNewBar->fCurrentProgress = 0.0;
-    pNewBar->sControl.dwState = uVar1;
+    pNewBar->sControl.dwState = dwState;
     pNewBar->sControl.pDC6 = 0;
     pNewBar->sControl.dwPosX = dwPosX;
     pNewBar->sControl.dwPosY = dwPosY;

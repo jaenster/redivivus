@@ -3140,9 +3140,9 @@ BOOL __fastcall GetUniqueMonsterName(D2UnitStrc * pUnit, uint16_t nNameMode) {
     gnMonsterHealthBarValue[0] = 0;
     bHasInteract = UNIT::Monster::IsMonsterUnique(pUnit);
     if (!bHasInteract) {
-      int32_t iVar1;
-      iVar1 = UNIT::Monster::IsMonsterMinion(pUnit);
-      if (!iVar1) {
+      int32_t bMinion;
+      bMinion = UNIT::Monster::IsMonsterMinion(pUnit);
+      if (!bMinion) {
         return 0;
       }
     }
@@ -3769,8 +3769,8 @@ void __stdcall DrawPlayerStateOverlays() {
 }
 
 void __stdcall DrawPlayerNames() {
-    eD2GSGameType eVar1 = GAME::Game::GetD2GSGameType();
-    if (eVar1 == GAMETYPE_SINGLEPLAYER) {
+    eD2GSGameType eGameType = GAME::Game::GetD2GSGameType();
+    if (eGameType == GAMETYPE_SINGLEPLAYER) {
       return;
     }
 
@@ -3941,8 +3941,8 @@ BOOL __fastcall GetUIFlag(eD2UIvars eUI) {
 }
 
 int HasOpenDialog() {
-    int iVar1 = Dialog::GetDialogCounter();
-    return (uint32_t)(iVar1 != 0);
+    int nDialogCount = Dialog::GetDialogCounter();
+    return (uint32_t)(nDialogCount != 0);
 }
 
 // Handles key input and dismisses UI panels based on gUIFlagDismissModeTable. Scans all active UI flags and applies dismiss action (0=ignore, 1=close, 2=block, 4=close NPC). Special handling for quest log (index 5) and quest resurrect (index 9) with tick throttle. Returns 0 if action was blocked or consumed, 1 if input should propagate.
@@ -5018,13 +5018,13 @@ void __stdcall DrawUnitUModsUnderCursor() {
     }
 
     DWORD dwColor = 0;
-    BOOL BVar1 = UNIT::Monster::IsMonsterUnique(pUnit);
-    if (BVar1) {
+    BOOL bResult = UNIT::Monster::IsMonsterUnique(pUnit);
+    if (bResult) {
       dwColor = 4;
     }
 
-    BVar1 = UNIT::Monster::IsMonsterChampion(pUnit);
-    if (BVar1) {
+    bResult = UNIT::Monster::IsMonsterChampion(pUnit);
+    if (bResult) {
       dwColor = 3;
     }
 
@@ -5513,7 +5513,7 @@ D2_INLINE void __fastcall UnregisterHandlersForPanel(eD2UIvars ePanel) {
 
 // 1.14d mac: 000f4df0
 D2_INLINE DWORD __fastcall SetUIFlag(eD2UIvars eUI, eD2UIvarsSetType neD2UIvarsSetType, DWORD bAdjustMouse) {
-    int iVar1;
+    int nValue;
     if (eUI >= 0x26) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x13fb);
       exit(-1);
@@ -5523,8 +5523,8 @@ D2_INLINE DWORD __fastcall SetUIFlag(eD2UIvars eUI, eD2UIvarsSetType neD2UIvarsS
       exit(-1);
     }
 
-    int iVar2;
-    iVar2 = (&Draw::GFX_bShowUIFlag.Game)[eUI];
+    int nValue2;
+    nValue2 = (&Draw::GFX_bShowUIFlag.Game)[eUI];
     BOOL bIsExpansion;
     bIsExpansion = Fog::D2CheckExpansionGame();
     if ((!bIsExpansion || (bIsExpansion = GAME::Game::CheckExpansion() , !bIsExpansion)) && (eUI == UI_HIREICONS || eUI == UI_MERCINV || eUI == UI_RECIPESCROLL)) {
@@ -5542,7 +5542,7 @@ D2_INLINE DWORD __fastcall SetUIFlag(eD2UIvars eUI, eD2UIvarsSetType neD2UIvarsS
     switch (neD2UIvarsSetType) {
       case UI_SET:
         {
-          if (!pUnit || UnitGetType(pUnit) == UNIT_PLAYER && (iVar1 = UNIT::CUnit::IsActive(pUnit) , !iVar1)) {
+          if (!pUnit || UnitGetType(pUnit) == UNIT_PLAYER && (nValue = UNIT::CUnit::IsActive(pUnit) , !nValue)) {
             (&Draw::GFX_bShowUIFlag.Game)[eUI] = 1;
           }
 
@@ -5556,7 +5556,7 @@ D2_INLINE DWORD __fastcall SetUIFlag(eD2UIvars eUI, eD2UIvarsSetType neD2UIvarsS
       case UI_TOGGLE:
         {
           if (pUnit) {
-            if (UnitGetType(pUnit) == UNIT_PLAYER && (iVar1 = UNIT::CUnit::IsActive(pUnit) , !iVar1)) {
+            if (UnitGetType(pUnit) == UNIT_PLAYER && (nValue = UNIT::CUnit::IsActive(pUnit) , !nValue)) {
               (&Draw::GFX_bShowUIFlag.Game)[eUI] = (uint32_t)!(&Draw::GFX_bShowUIFlag.Game)[eUI];
             } else if (eUI == UI_CHATBOX) {
               Draw::GFX_bShowUIFlag.ChatInput = (BOOL)!Draw::GFX_bShowUIFlag.ChatInput;
@@ -5569,24 +5569,24 @@ D2_INLINE DWORD __fastcall SetUIFlag(eD2UIvars eUI, eD2UIvarsSetType neD2UIvarsS
         }
     }
 
-    iVar1 = (&Draw::GFX_bShowUIFlag.Game)[eUI];
-    if (!iVar2) {
-      if (iVar1) {
+    nValue = (&Draw::GFX_bShowUIFlag.Game)[eUI];
+    if (!nValue2) {
+      if (nValue) {
         SetUiFlagInit(eUI);
         if (eUI == UI_CHATBOX) {
           Chat::ClearInput();
         }
       }
-    } else if (!iVar1) {
+    } else if (!nValue) {
       UnregisterHandlersForPanel(eUI);
     }
 
-    iVar2 = Cursor::GetMouseX();
+    nValue2 = Cursor::GetMouseX();
     int y;
     y = Cursor::GetMouseY();
     switch (eUI) {
       case UI_ANVIL:
-        if (!iVar1) {
+        if (!nValue) {
           Path::TypeOfUiOverlayOverWorld(0);
           break;
         }
@@ -5605,14 +5605,14 @@ D2_INLINE DWORD __fastcall SetUIFlag(eD2UIvars eUI, eD2UIvarsSetType neD2UIvarsS
       case UI_0x1D:
 
       case UI_0x20:
-        if (!iVar1) {
+        if (!nValue) {
           Path::TypeOfUiOverlayOverWorld(0);
           break;
         }
       Path::TypeOfUiOverlayOverWorld(3);
       break;
       case UI_CONFIG:
-        if (iVar1) {
+        if (nValue) {
           break;
         }
       ConfigKeyBindModeCancelAndRevert();
@@ -5621,7 +5621,7 @@ D2_INLINE DWORD __fastcall SetUIFlag(eD2UIvars eUI, eD2UIvarsSetType neD2UIvarsS
         Inv::ResetHoverAndContextState();
       case UI_SKILLTREE:
         if (Draw::GFX_bShowUIFlag.CharStat || Draw::GFX_bShowUIFlag.WaypointMenu || Draw::GFX_bShowUIFlag.Quest || Draw::GFX_bShowUIFlag.PartyPane || Draw::GFX_bShowUIFlag.MercMenu || Draw::GFX_bShowUIFlag.UnusedScroll || Draw::GFX_bShowUIFlag.PartyMenu) {
-          if (!iVar1) {
+          if (!nValue) {
             Path::TypeOfUiOverlayOverWorld(2);
             break;
           }
@@ -5629,19 +5629,19 @@ D2_INLINE DWORD __fastcall SetUIFlag(eD2UIvars eUI, eD2UIvarsSetType neD2UIvarsS
           Path::TypeOfUiOverlayOverWorld(3);
           break;
         }
-      if (iVar1) {
+      if (nValue) {
         Path::TypeOfUiOverlayOverWorld(1);
         if (bAdjustMouse) {
-          iVar1 = ScreenSizeX / 4;
-          if (iVar2 > iVar1) {
-            Cursor::SetMouseXY(iVar2 - iVar1, y);
+          nValue = ScreenSizeX / 4;
+          if (nValue2 > nValue) {
+            Cursor::SetMouseXY(nValue2 - nValue, y);
             break;
           }
         }
       } else {
         Path::TypeOfUiOverlayOverWorld(0);
-        if (bAdjustMouse && iVar2 < ScreenSizeX / 2) {
-          Cursor::SetMouseXY(ScreenSizeX / 4 + iVar2, y);
+        if (bAdjustMouse && nValue2 < ScreenSizeX / 2) {
+          Cursor::SetMouseXY(ScreenSizeX / 4 + nValue2, y);
           break;
         }
       }
@@ -5661,18 +5661,18 @@ D2_INLINE DWORD __fastcall SetUIFlag(eD2UIvars eUI, eD2UIvarsSetType neD2UIvarsS
 
       case UI_RECIPESCROLL:
         if (!Draw::GFX_bShowUIFlag.Inventory && !Draw::GFX_bShowUIFlag.Skill) {
-          if (iVar1) {
+          if (nValue) {
             Path::TypeOfUiOverlayOverWorld(2);
             if (!bAdjustMouse) {
               break;
             }
 
-            iVar1 = ScreenSizeX / 4;
-            if (iVar2 >= ScreenSizeX - iVar1) {
+            nValue = ScreenSizeX / 4;
+            if (nValue2 >= ScreenSizeX - nValue) {
               break;
             }
 
-            Cursor::SetMouseXY(iVar1 + iVar2, y);
+            Cursor::SetMouseXY(nValue + nValue2, y);
             break;
           }
 
@@ -5680,14 +5680,14 @@ D2_INLINE DWORD __fastcall SetUIFlag(eD2UIvars eUI, eD2UIvarsSetType neD2UIvarsS
           if (!bAdjustMouse) {
             break;
           }
-          if (iVar2 <= ScreenSizeX / 2) {
+          if (nValue2 <= ScreenSizeX / 2) {
             break;
           }
 
-          Cursor::SetMouseXY(iVar2 - ScreenSizeX / 4, y);
+          Cursor::SetMouseXY(nValue2 - ScreenSizeX / 4, y);
           break;
         }
-      if (iVar1) {
+      if (nValue) {
         Path::TypeOfUiOverlayOverWorld(3);
       } else {
         Path::TypeOfUiOverlayOverWorld(1);

@@ -75,7 +75,7 @@ typedef BOOL (__stdcall *Push)(struct D2ControlMsg * pControlMsg);
 #endif
 #ifndef RECON_FPTD_WndProcB
 #define RECON_FPTD_WndProcB
-typedef LRESULT (__stdcall *WndProcB)(HWND param_1, uint32_t uMsg, WPARAM param_3, LPARAM param_4);
+typedef LRESULT (__stdcall *WndProcB)(HWND hWnd, uint32_t uMsg, WPARAM nWParam, LPARAM lParam);
 #endif
 #ifndef RECON_FPTD_fpD2WinAnimImageNotify
 #define RECON_FPTD_fpD2WinAnimImageNotify

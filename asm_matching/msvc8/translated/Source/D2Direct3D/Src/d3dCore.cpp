@@ -516,15 +516,15 @@ fail:
 }
 
 int ClearAndFlip() {
-    HRESULT HVar2;
+    HRESULT hResult;
     ClearBackbuffer();
     if (pD2GFXRenderedDataStrc->bVSync) {
-      HVar2 = g_pD3DSurfaceBackbuffer->Flip(nullptr, 1);
-      return HVar2;
+      hResult = g_pD3DSurfaceBackbuffer->Flip(nullptr, 1);
+      return hResult;
     }
 
-    HVar2 = g_pD3DSurfaceBackbuffer->Flip(nullptr, 9);
-    return HVar2;
+    hResult = g_pD3DSurfaceBackbuffer->Flip(nullptr, 9);
+    return hResult;
 }
 
 // @sourcefile .\Src\d3dCore.cpp
@@ -558,8 +558,8 @@ BOOL __fastcall RendererCreateWindow(HWND hWnd, int nResolutionMode) {
       return 1;
     }
 
-    BOOL BVar2 = InitDevice(nResolutionMode, hWnd);
-    if (!BVar2) {
+    BOOL bResult = InitDevice(nResolutionMode, hWnd);
+    if (!bResult) {
       return 0;
     }
 
@@ -658,8 +658,8 @@ BOOL __fastcall ResizeWindow(HWND hWnd, BOOL bForceResize) {
 
     ReleaseDevice();
     gnGlideWindowHandle = (HWND)0x0;
-    BOOL BVar2 = InitDevice(bForceResize, hWnd);
-    if (!BVar2) {
+    BOOL bResult = InitDevice(bForceResize, hWnd);
+    if (!bResult) {
       return 0;
     }
 
@@ -711,7 +711,7 @@ BOOL ReleaseThunk() {
 }
 
 BOOL __fastcall InitPerspective(D2GfxSettingsStrc * pSettings, ::D2GfxHelperStrc * pHelpers) {
-    DWORD DVar1;
+    DWORD dwResult;
     uint8_t ddDeviceIdentifier[2128];
     IDirectDraw1* lpDD = 0;
     if (g_bD3DCoreInitialized) {
@@ -721,34 +721,34 @@ BOOL __fastcall InitPerspective(D2GfxSettingsStrc * pSettings, ::D2GfxHelperStrc
     if (gnD3DTextureCapFlags & Fog::BitBuffer::gadwBitMasks[0]) {
       pD2GFXRenderedDataStrc = pSettings;
       D2GfxRendereInitFunctionsStrc = pHelpers;
-      DVar1 = DirectDrawCreate(0, &lpDD, nullptr);
+      dwResult = DirectDrawCreate(0, &lpDD, nullptr);
     } else {
       pD2GFXRenderedDataStrc = pSettings;
       D2GfxRendereInitFunctionsStrc = pHelpers;
-      DVar1 = DirectDrawCreate(&gsD3DAdapterGuid, &lpDD, nullptr);
+      dwResult = DirectDrawCreate(&gsD3DAdapterGuid, &lpDD, nullptr);
     }
-    if (DVar1) {
-      DirectD3DLogError("DirectDrawCreate failed!", DVar1);
+    if (dwResult) {
+      DirectD3DLogError("DirectDrawCreate failed!", dwResult);
       return 0;
     }
 
-    DVar1 = lpDD->QueryInterface((IID*)&IID_IDirectDraw7, (LPVOID*)&g_pDirectDraw7);
-    if (DVar1) {
-      DirectD3DLogError("Failed to get DirectDraw4 interface!", DVar1);
+    dwResult = lpDD->QueryInterface((IID*)&IID_IDirectDraw7, (LPVOID*)&g_pDirectDraw7);
+    if (dwResult) {
+      DirectD3DLogError("Failed to get DirectDraw4 interface!", dwResult);
       return 0;
     }
 
     lpDD->Release();
     lpDD = 0;
-    DVar1 = g_pDirectDraw7->QueryInterface((IID*)&D3DGuid, (LPVOID*)&g_pDirect3D7);
-    if (DVar1) {
-      DirectD3DLogError("Failed to get D3D interface!", DVar1);
+    dwResult = g_pDirectDraw7->QueryInterface((IID*)&D3DGuid, (LPVOID*)&g_pDirect3D7);
+    if (dwResult) {
+      DirectD3DLogError("Failed to get D3D interface!", dwResult);
       return 0;
     }
 
-    DVar1 = g_pDirectDraw7->GetDeviceIdentifier(ddDeviceIdentifier, 0);
-    if (DVar1) {
-      DirectD3DLogError("Failed to get device identifier interface!", DVar1);
+    dwResult = g_pDirectDraw7->GetDeviceIdentifier(ddDeviceIdentifier, 0);
+    if (dwResult) {
+      DirectD3DLogError("Failed to get device identifier interface!", dwResult);
     }
 
     atexit((void (__cdecl *)())(BOOL (*)())Renderer::ReleaseThunk);

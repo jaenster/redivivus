@@ -203,8 +203,8 @@ BOOL __stdcall GameLoopFuncInitGame(uint32_t dwUnused) {
 
 
 
-int __fastcall ConnectAndRunGameLoop(int param_1, char * param_2) {
-    D2Net::SRC::Client::ConnectToServer(param_1, param_2);
+int __fastcall ConnectAndRunGameLoop(int nConnectionType, char * szAddress) {
+    D2Net::SRC::Client::ConnectToServer(nConnectionType, szAddress);
     _Message::MessageGameLoop((::fpGameLoopFunction)GameLoopFuncInitGame);
     return 1;
 }

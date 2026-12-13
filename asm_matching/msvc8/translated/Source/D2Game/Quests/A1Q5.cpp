@@ -106,31 +106,31 @@ BOOL __fastcall NotifyQuestStateToPlayer(::SGAMEDATA * pGame, D2UnitStrc * pUnit
 // A1Q5 "Forgotten Tower" — on-join sync callback. Reads the joining player's persisted quest record; if the tower is not yet Completed or RewardAwaits, inspects the shared quest nStateFlag/nStateFlagPrev and re-applies the matching SetQuestState (Step0x02–0x06) to the player's bit buffer so late-joiners see the correct journal progress. No loot or reward granted here.
 // 1.14d mac: 0021e03e
 BOOL __fastcall SyncQuestStepToPlayer(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
-    D2UnitDataPlayerStrc* pDVar1 = D2Common::Units::GetPlayerData(pUnit);
-    D2BitBufferStrc* pBitBuffer = pDVar1->pQuestRecord[pGame->nDifficulty];
-    BOOL BVar2 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_ForgottenTower, QUESTSTATE_Completed);
-    if (BVar2 == 1) {
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+    BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_ForgottenTower, QUESTSTATE_Completed);
+    if (bQuestState == 1) {
       return 0;
     }
 
-    BVar2 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_ForgottenTower, QUESTSTATE_RewardAwaits);
-    if (BVar2 == 1) {
+    bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_ForgottenTower, QUESTSTATE_RewardAwaits);
+    if (bQuestState == 1) {
       return 0;
     }
 
-    D2QuestDataStrc* pDVar3 = GetQuestDataByQuestNoInternal(pGame, QUESTINT_ForgottenTower);
-    if (!pDVar3) {
+    D2QuestDataStrc* pQuest = GetQuestDataByQuestNoInternal(pGame, QUESTINT_ForgottenTower);
+    if (!pQuest) {
       return 0;
     }
-    if (pDVar3->nStateFlag == 2) {
+    if (pQuest->nStateFlag == 2) {
       D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_ForgottenTower, QUESTSTATE_Step0x02);
       return 0;
     }
-    if (pDVar3->nStateFlag != 3) {
+    if (pQuest->nStateFlag != 3) {
       return 0;
     }
 
-    switch (pDVar3->nStateFlagPrev) {
+    switch (pQuest->nStateFlagPrev) {
       case 1:
         D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_ForgottenTower, QUESTSTATE_Step0x03);
       return 0;
@@ -659,8 +659,8 @@ BOOL __fastcall SetCannotCompleteInGame(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
 void __fastcall SetPartyMemberRewardStates(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
-    BOOL BVar1 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_ForgottenTower, QUESTSTATE_Completed);
-    if (BVar1 == 1) {
+    BOOL bQuestCompleted = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_ForgottenTower, QUESTSTATE_Completed);
+    if (bQuestCompleted == 1) {
       return;
     }
 

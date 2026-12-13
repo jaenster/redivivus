@@ -581,8 +581,8 @@ void __stdcall StoreDataTables(char * szFileName, void * pWriteBuffer, size_t nS
 void * __fastcall ArchiveLoadDataTables(D2PoolManagerStrc * pMemory, char * szTableName, char * szExtension, uint32_t * pSize, char * szFile, int32_t nLine) {
     char szFilePath[260];
     /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szFilePath, "%s\\%s%s", "DATA\\GLOBAL\\EXCEL", szTableName, szExtension);
-    void* pDVar1 = D2Hell::D2FileAllocAndLoadD2File(pMemory, szFilePath, pSize, ".\\DATATBLS\\DataTbls.cpp", 0x82f);
-    return pDVar1;
+    void* pvData = D2Hell::D2FileAllocAndLoadD2File(pMemory, szFilePath, pSize, ".\\DATATBLS\\DataTbls.cpp", 0x82f);
+    return pvData;
 }
 
 // Loads and compiles a DataTbls .txt/.bin table into a parsed binary struct array. If sgtDataTable.bUseTxt is set, loads the .txt via ArchiveLoadDataTables (mapping "leveldefs"->"levels"), parses each line into nEndOffset-sized records via Fog Excel, and writes a ".bin" cache through StoreDataTables. Then loads the table for use (.bin if gpaMiscTxtTables else freshly parsed .txt), returns the record buffer and writes the row count to *nTxtTableSize. Halts via ErrorManager on load failure.

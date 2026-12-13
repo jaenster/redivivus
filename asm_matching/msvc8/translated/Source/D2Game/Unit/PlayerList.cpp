@@ -38,7 +38,7 @@ namespace D2Game { namespace UNIT { namespace PlayerList {
 
 // 1.14d mac: 00277500
 static DWORD * FindEntry(D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
-    D2UnitPlayerListStrc* pDVar1;
+    D2UnitPlayerListStrc* pEntry;
     int nTargetGUID;
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
     if (!pUnit2) {
@@ -50,9 +50,9 @@ static DWORD * FindEntry(D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
       return nullptr;
     }
 
-    for (pDVar1 = pPlayerData->pPlayerList; pDVar1; pDVar1 = pDVar1->pNext) {
-      if (pDVar1->nUnitGUID == nTargetGUID) {
-        return (DWORD*)pDVar1;
+    for (pEntry = pPlayerData->pPlayerList; pEntry; pEntry = pEntry->pNext) {
+      if (pEntry->nUnitGUID == nTargetGUID) {
+        return (DWORD*)pEntry;
       }
     }
 

@@ -734,9 +734,9 @@ void __stdcall FieldTblsFreeTables2() {
 }
 
 static void PadItemCodeString(char * szText1, char * szText2) {
-    char cVar1;
+    char cChar;
     if (*szText1 == '\0') {
-      cVar1 = ' ';
+      cChar = ' ';
       *szText2 = ' ';
       szText2[1] = ' ';
       szText2[2] = ' ';
@@ -757,14 +757,14 @@ static void PadItemCodeString(char * szText1, char * szText2) {
       }
 
       szText2[2] = szText1[2];
-      cVar1 = szText1[3];
-      if (cVar1 == '\0') {
+      cChar = szText1[3];
+      if (cChar == '\0') {
         szText2[3] = ' ';
         return;
       }
     }
 
-    szText2[3] = cVar1;
+    szText2[3] = cChar;
 }
 
 static void * keep_00668560 = (0 ? (StripQuotesInline(*(char * *)0), (void *)0) : (void *)0);

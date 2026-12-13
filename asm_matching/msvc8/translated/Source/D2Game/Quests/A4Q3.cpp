@@ -146,13 +146,13 @@ void __fastcall PlayerCompleteForgeInAct4(::SGAMEDATA * pGame, D2UnitStrc * pUni
 
 // 1.14d mac: 0023832e
 BOOL __fastcall PartyMemberSetCannotComplete(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
-    D2UnitDataPlayerStrc* pDVar1 = D2Common::Units::GetPlayerData(pUnit);
-    D2BitBufferStrc* pBitBuffer = pDVar1->pQuestRecord[pGame->nDifficulty];
-    BOOL BVar2 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_HellsForge, QUESTSTATE_Completed);
-    if (BVar2 != 1) {
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+    BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_HellsForge, QUESTSTATE_Completed);
+    if (bQuestState != 1) {
       /* GetQuestState(QUEST_HellsForge=0x1b, RewardAwaits=1): skip members who
-                         already have the reward pending */ BVar2 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_HellsForge, QUESTSTATE_RewardAwaits);
-      if (BVar2 != 1) {
+                         already have the reward pending */ bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_HellsForge, QUESTSTATE_RewardAwaits);
+      if (bQuestState != 1) {
         /* SetQuestState(QUEST_HellsForge=0x1b, CannotCompleteQuestInGame=0xe): other
                          party members who didn't smash it can no longer complete it self game */ D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_HellsForge, QUESTSTATE_CannotCompleteQuestInGame);
         SendQuestStatePacket(pUnit, 0x18, 0);

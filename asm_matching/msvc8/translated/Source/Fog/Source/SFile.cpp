@@ -53,16 +53,16 @@ int __fastcall ErrorManagerFReadFile(D2MPQFileStrc * pFileHandle, void * pOutput
 // Thunk to Storm's SFILE_GetFileSize. PUSH EDX; PUSH ECX; CALL 00416370; RET - it tail-calls and returns that DWORD in EAX. Typed void, its callers dropped the result and tested an unassigned local, which fired the line-95 assert in the file-size path non-deterministically.
 // 1.14d mac: 002ef55f
 DWORD __fastcall ErrorManagerFGetFileSize(D2MPQFileStrc * pFileHandle, LPDWORD pdwFileSize) {
-    DWORD DVar1 = Storm::Source::SFile::SFileGetFileSize(pFileHandle, pdwFileSize);
-    return DVar1;
+    DWORD dwResult = Storm::Source::SFile::SFileGetFileSize(pFileHandle, pdwFileSize);
+    return dwResult;
 }
 
 // @wasnamed SFILE_SeekFileWrapper
 // @basis internal. NOT an exported Storm symbol. Renamed only to follow its callee: a __fastcall thunk whose entire body forwards to SFileSetFilePointer (004165a0) and discards the result.
 // 1.14d mac: 002ef568
 DWORD __fastcall SetFilePointerThunk(D2MPQFileStrc * pFileHandle, int32_t nOffset, int * pnOffsetHigh, uint32_t dwMoveMethod) {
-    DWORD DVar1 = Storm::Source::SFile::SFileSetFilePointer(pFileHandle, nOffset, pnOffsetHigh, dwMoveMethod);
-    return DVar1;
+    DWORD dwResult = Storm::Source::SFile::SFileSetFilePointer(pFileHandle, nOffset, pnOffsetHigh, dwMoveMethod);
+    return dwResult;
 }
 
 // 1.14d mac: 002ef571
@@ -291,8 +291,8 @@ static bool sGetSaveGamePath(LPSTR szOutPath, uint32_t nMaxLen) {
       exit(-1);
     }
 
-    bool bVar1 = Engine::Application::PathGetKnownFolderPath(szOutPath, nMaxLen);
-    if (bVar1) {
+    bool bGotKnownFolder = Engine::Application::PathGetKnownFolderPath(szOutPath, nMaxLen);
+    if (bGotKnownFolder) {
       EnsurePathEndsWithBackslash(szOutPath, nMaxLen);
       Storm::Source::SSTR::SStrPack(szOutPath, "Diablo II", nMaxLen);
     } else {
@@ -475,12 +475,12 @@ char * __fastcall Unknown2(char * pPathStorage) {
     return pPathStorage + 8;
 }
 
-int __fastcall Unknown3(int param_1) {
-    return param_1 + 0x408;
+int __fastcall Unknown3(int nBase) {
+    return nBase + 0x408;
 }
 
-int __fastcall Unknown4(intptr_t param_1) {
-    return *(int*)(param_1 + 0x808);
+int __fastcall Unknown4(intptr_t pBase) {
+    return *(int*)(pBase + 0x808);
 }
 
 int32_t __fastcall CalcBufferOffset(int32_t pThis, int, int32_t nBufferOffset) {
@@ -582,8 +582,8 @@ void __fastcall DeleteOldLogFiles(char * szLogPrefix) {
     char* szFileNamePrefix = szLogPrefix;
     /* LPSYSTEMTIME lpSystemTime for GetLocalTime */ GetLocalTime(&systemTime);
     szLogDir[0] = '\0';
-    BOOL BVar1 = Debug::FileToolsGetExecutableFolderPath(szLogDir, 0x1000);
-    if (BVar1) {
+    BOOL bHaveFolder = Debug::FileToolsGetExecutableFolderPath(szLogDir, 0x1000);
+    if (bHaveFolder) {
       Storm::Source::SSTR::SStrPack(szLogDir, "\\", sizeof(szLogDir));
       SafeCreateDirectoryTree(szLogDir);
     }

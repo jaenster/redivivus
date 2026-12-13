@@ -193,7 +193,7 @@ double __stdcall GetHueSector(double m1, double m2, double dHue) {
 static void sConvertPaletteHSLtoRGB(D2HSLColorStrc * pHSLIn, uint8_t * pRGBOut) {
     double m1;
     uint8_t byGreen;
-    double dVar1;
+    double dChannel;
     uint8_t byChannel;
     double dP;
     int nPaletteCount = 0x100;
@@ -211,11 +211,11 @@ static void sConvertPaletteHSLtoRGB(D2HSLColorStrc * pHSLIn, uint8_t * pRGBOut) 
         }
 
         m1 = pHSLIn->dLightness + pHSLIn->dLightness - dP;
-        dVar1 = GetHueSector(m1, dP, pHSLIn->dHue + 120.0);
-        byChannel = (uint8_t)(int)(dVar1 * 255.0);
+        dChannel = GetHueSector(m1, dP, pHSLIn->dHue + 120.0);
+        byChannel = (uint8_t)(int)(dChannel * 255.0);
         byRed = byChannel;
-        dVar1 = GetHueSector(m1, dP, pHSLIn->dHue);
-        byChannel = (uint8_t)(int)(dVar1 * 255.0);
+        dChannel = GetHueSector(m1, dP, pHSLIn->dHue);
+        byChannel = (uint8_t)(int)(dChannel * 255.0);
         byGreen = byChannel;
         dP = GetHueSector(m1, dP, pHSLIn->dHue - 120.0);
         byChannel = (uint8_t)(int)(dP * 255.0);
@@ -241,7 +241,7 @@ void __stdcall D2MemVirtualFreeThunk(LPVOID pMemory) {
 // 1.14d mac: 00131ff7
 uint8_t __stdcall FindNearestPaletteIndex(LPPALETTEENTRY pPallete, uint32_t nPaletteSize, int32_t nRed, int32_t nGreen, int32_t nBlue) {
     int nRedDiff;
-    uint8_t bVar1 = 0;
+    uint8_t byBestIndex = 0;
     uint32_t nMinDistance = -1;
     uint32_t nBestIndex = 0;
     uint32_t nCurrentIndex = 0;
@@ -258,10 +258,10 @@ uint8_t __stdcall FindNearestPaletteIndex(LPPALETTEENTRY pPallete, uint32_t nPal
         nCurrentIndex++;
       } while (nCurrentIndex < nPaletteSize);
 
-      bVar1 = (uint8_t)nBestIndex;
+      byBestIndex = (uint8_t)nBestIndex;
     }
 
-    return bVar1;
+    return byBestIndex;
 }
 
 uint8_t __stdcall FindFarthestPaletteColor(uint8_t * pPalette, int nPaletteSize, int nRed, int nGreen, int nBlue) {
@@ -291,13 +291,13 @@ uint8_t __stdcall FindFarthestPaletteColor(uint8_t * pPalette, int nPaletteSize,
 }
 
 int InitColorDistanceTable() {
-    int iVar1 = -0x100;
+    int nIndex = -0x100;
     do {
-      gaColorDistanceLookupTable[iVar1 + 0x100] = iVar1 * iVar1;
-      iVar1++;
-    } while (iVar1 < 0x100);
+      gaColorDistanceLookupTable[nIndex + 0x100] = nIndex * nIndex;
+      nIndex++;
+    } while (nIndex < 0x100);
 
-    return iVar1;
+    return nIndex;
 }
 
 void __stdcall SetTransparentColorRGB(uint32_t nRGB) {
@@ -353,7 +353,7 @@ BOOL __stdcall InitPalette(LPCSTR szPaletteFile, int nStartIndex, int nEndIndex)
     int nDelta;
     uint32_t szStringEnd;
     HANDLE hFile;
-    DWORD DVar1;
+    DWORD dwFileSize;
     uint32_t nPaletteIndex;
     LPCSTR lpFileName = szPaletteFile;
     if (!szPaletteFile) {
@@ -390,8 +390,8 @@ BOOL __stdcall InitPalette(LPCSTR szPaletteFile, int nStartIndex, int nEndIndex)
           return 0;
         }
 
-        /* LPDWORD lpFileSizeHigh for GetFileSize */ /* HANDLE hFile for GetFileSize */ DVar1 = GetFileSize(hFile, (LPDWORD)&nStartIndex);
-        if (DVar1 == 0x300) {
+        /* LPDWORD lpFileSizeHigh for GetFileSize */ /* HANDLE hFile for GetFileSize */ dwFileSize = GetFileSize(hFile, (LPDWORD)&nStartIndex);
+        if (dwFileSize == 0x300) {
           /* LPOVERLAPPED lpOverlapped for ReadFile */ /* LPDWORD lpNumberOfBytesRead for ReadFile */ /* DWORD nNumberOfBytesToRead for ReadFile */ /* LPVOID lpBuffer for ReadFile */ /* HANDLE hFile for ReadFile */ szPaletteFile = (LPCSTR)0x0;
           ReadFile(hFile, aPaletteFileRgb, sizeof(aPaletteFileRgb), (LPDWORD)&szPaletteFile, (LPOVERLAPPED)0x0);
           if (szPaletteFile == (LPCSTR)0x300) {
@@ -768,9 +768,9 @@ static void sBuildBrightenLightnessTable(LPPALETTEENTRY pPalette, D2HSLColorStrc
     sConvertPaletteHSLtoRGB(pHSLPalette, &rgbWorkBuffer[0].rgbBlue);
     uint32_t nOutputIndex = 0;
     do {
-      uint8_t bVar1;
-      bVar1 = FindNearestPaletteIndex(pPalette, 0x100, (uint32_t)rgbWorkBuffer[nOutputIndex].rgbBlue, (uint32_t)rgbWorkBuffer[nOutputIndex].rgbGreen, (uint32_t)rgbWorkBuffer[nOutputIndex].rgbRed);
-      (&pPalette[0xd00].peRed)[nOutputIndex] = bVar1;
+      uint8_t byNearestIndex;
+      byNearestIndex = FindNearestPaletteIndex(pPalette, 0x100, (uint32_t)rgbWorkBuffer[nOutputIndex].rgbBlue, (uint32_t)rgbWorkBuffer[nOutputIndex].rgbGreen, (uint32_t)rgbWorkBuffer[nOutputIndex].rgbRed);
+      (&pPalette[0xd00].peRed)[nOutputIndex] = byNearestIndex;
       nOutputIndex++;
     } while (nOutputIndex < 0x100);
 }

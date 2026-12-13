@@ -746,10 +746,10 @@ static BOOL IsMouseOverActiveControlConfigButton(int32_t nMouseX, int32_t nMouse
 }
 
 D2_INLINE uint32_t __fastcall AreOtherControlConfigRegionsIdle(int32_t nIgnoredRegion) {
-    int iVar1 = 0;
-    while (!gaControlConfigRegionMouseState[iVar1] || iVar1 == nIgnoredRegion) {
-      iVar1++;
-      if (iVar1 >= 7) {
+    int nRegionIndex = 0;
+    while (!gaControlConfigRegionMouseState[nRegionIndex] || nRegionIndex == nIgnoredRegion) {
+      nRegionIndex++;
+      if (nRegionIndex >= 7) {
         return 1;
       }
     }

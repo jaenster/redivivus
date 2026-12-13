@@ -349,10 +349,10 @@ BOOL __fastcall CompleteQuestStates(::SGAMEDATA * pGame, D2UnitStrc * pUnit, voi
 // RewardStatPoints — Lam Esen's Tome reward grant (run via IteratePlayerOrMonsterUnits, after CompleteQuestStates). If the player's record has RewardAwaits set, grant +5 stat points (UNITSTAT_statpts) — Lam Esen's reward — send quest update 0xf, then clear RewardAwaits so the reward is one-time. (NOTE: real-game Lam Esen reward is +5 stat points, matching code; the task's "Golden Bird +20 life" does not apply to this TU.)
 // 1.14d mac: 0023516a
 BOOL __fastcall RewardStatPoints(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
-    D2UnitDataPlayerStrc* pDVar1 = D2Common::Units::GetPlayerData(pUnit);
-    D2BitBufferStrc* pBitBuffer = pDVar1->pQuestRecord[pGame->nDifficulty];
-    BOOL BVar2 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_LamEsensTome, QUESTSTATE_RewardAwaits);
-    if (BVar2 == 1) {
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+    BOOL bRewardAwaits = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_LamEsensTome, QUESTSTATE_RewardAwaits);
+    if (bRewardAwaits == 1) {
       D2Common::Stats::StatsEx::AddUnitStat(pUnit, UNITSTAT_statpts, 5, 0);
       SendQuestState(pUnit, 0xf);
       /* UnsetQuestState(LamEsensTome, state 1=RewardAwaits) — consume the reward so
@@ -365,13 +365,13 @@ BOOL __fastcall RewardStatPoints(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void *
 // LockCompletingQuest — Lam Esen's Tome (run via IteratePlayerOrMonsterUnits). For any player who is neither Completed nor RewardAwaits at the moment the quest finalizes in this game, persist QUESTSTATE_CannotCompleteQuestInGame so latecomers cannot re-trigger completion/reward in the current game session.
 // 1.14d mac: 002351f6
 BOOL __fastcall LockCompletingQuest(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
-    D2UnitDataPlayerStrc* pDVar1 = D2Common::Units::GetPlayerData(pUnit);
-    D2BitBufferStrc* pBitBuffer = pDVar1->pQuestRecord[pGame->nDifficulty];
-    BOOL BVar2 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_LamEsensTome, QUESTSTATE_Completed);
-    if (BVar2 != 1) {
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+    BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_LamEsensTome, QUESTSTATE_Completed);
+    if (bQuestState != 1) {
       /* GetQuestState(LamEsensTome, state 1=RewardAwaits) — skip lock if reward
-                         still pending */ BVar2 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_LamEsensTome, QUESTSTATE_RewardAwaits);
-      if (BVar2 != 1) {
+                         still pending */ bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_LamEsensTome, QUESTSTATE_RewardAwaits);
+      if (bQuestState != 1) {
         /* SetQuestState(LamEsensTome, state 0xe=CannotCompleteQuestInGame) — bar
                          latecomers from completing self session */ D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_LamEsensTome, QUESTSTATE_CannotCompleteQuestInGame);
       }

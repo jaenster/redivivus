@@ -159,12 +159,12 @@ static uint32_t __stdcall sCreateLightningFuryBolts(::SGAMEDATA * pGame, eD2Skil
     }
 
     eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
-    int32_t eVar1 = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
-    if (static_cast<uint32_t>(eVar1) > 4) {
+    int32_t nAct = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
+    if (static_cast<uint32_t>(nAct) > 4) {
       return 0;
     }
 
-    int nActDiffIdx = (uint32_t)eVar1 + (uint32_t)pGame->nDifficulty * 5;
+    int nActDiffIdx = (uint32_t)nAct + (uint32_t)pGame->nDifficulty * 5;
     int32_t nBoltCountOffset = 0;
     uint32_t sNewSeed = D2_SeedRoll(&pUnit->sSeed);
     int nRoll = sNewSeed % 100;

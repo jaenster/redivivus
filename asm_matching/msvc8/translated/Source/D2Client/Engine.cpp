@@ -676,15 +676,15 @@ void __fastcall UpdateUnitLightRadius(D2UnitStrc * pUnit, int32_t nRadiusBonus) 
     if (eUnitType == UNIT_PLAYER) {
       nLightRadius = 0xd;
     } else {
-      int32_t bVar1;
+      int32_t nMaxLightRadius;
       pMonStats2 = D2Common::DATATBLS::MonsterTbls::MonStatsGetMonStats2(UnitGetClass(pUnit));
       if (!pMonStats2) {
         return;
       }
 
-      bVar1 = D2Common::Monsters::MONSTERS::GetMaxLightRadiusFromEquipment(pUnit);
-      nLightRadius = (uint32_t)bVar1;
-      if (bVar1 < pMonStats2->byLight) {
+      nMaxLightRadius = D2Common::Monsters::MONSTERS::GetMaxLightRadiusFromEquipment(pUnit);
+      nLightRadius = (uint32_t)nMaxLightRadius;
+      if (nMaxLightRadius < pMonStats2->byLight) {
         nLightRadius = (uint32_t)pMonStats2->byLight;
       }
     }

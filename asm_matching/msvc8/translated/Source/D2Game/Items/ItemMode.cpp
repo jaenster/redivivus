@@ -825,22 +825,22 @@ static void sCheckWeaponSkills(D2UnitStrc * pUnit) {
       bIsThrownOnly = 1;
     }
 
-    D2SkillStrc* pDVar3 = D2Common::Units::GetLeftSkill(pUnit);
+    D2SkillStrc* pSkill = D2Common::Units::GetLeftSkill(pUnit);
     if (bIsThrownOnly) {
-      bIsItemType = sCanUseSkillWithWeapon(pUnit, pDVar3);
+      bIsItemType = sCanUseSkillWithWeapon(pUnit, pSkill);
       if (!bIsItemType) {
         D2Common::Units::InitLeftSkill(pUnit);
         SKILLS::SkillsServer::SelectSkill(pUnit, 1, SKILL_Throw, -1);
-        pDVar3 = D2Common::Units::GetLeftSkill(pUnit);
+        pSkill = D2Common::Units::GetLeftSkill(pUnit);
       }
     }
 
-    int32_t nCanUseResult = D2Common::Skills::CanUseSkill(pUnit, pDVar3);
+    int32_t nCanUseResult = D2Common::Skills::CanUseSkill(pUnit, pSkill);
     switch (nCanUseResult) {
       case 2:
         case 7:
           {
-            sResetSkillToDefault(pDVar3, pUnit, 1);
+            sResetSkillToDefault(pSkill, pUnit, 1);
             break;
           }
     }
@@ -851,22 +851,22 @@ static void sCheckWeaponSkills(D2UnitStrc * pUnit) {
       bIsThrownOnly = 1;
     }
 
-    pDVar3 = D2Common::Units::GetRightSkill(pUnit);
+    pSkill = D2Common::Units::GetRightSkill(pUnit);
     if (bIsThrownOnly) {
-      bIsItemType = sCanUseSkillWithWeapon(pUnit, pDVar3);
+      bIsItemType = sCanUseSkillWithWeapon(pUnit, pSkill);
       if (!bIsItemType) {
         D2Common::Units::InitRightSkill(pUnit);
         SKILLS::SkillsServer::SelectSkill(pUnit, 0, SKILL_LeftHandThrow, -1);
-        pDVar3 = D2Common::Units::GetRightSkill(pUnit);
+        pSkill = D2Common::Units::GetRightSkill(pUnit);
       }
     }
 
-    nCanUseResult = D2Common::Skills::CanUseSkill(pUnit, pDVar3);
+    nCanUseResult = D2Common::Skills::CanUseSkill(pUnit, pSkill);
     switch (nCanUseResult) {
       case 2:
         case 7:
           {
-            sResetSkillToDefault(pDVar3, pUnit, 0);
+            sResetSkillToDefault(pSkill, pUnit, 0);
             break;
           }
     }
@@ -1499,9 +1499,9 @@ static void sGetItemTypeFlags(D2UnitStrc * pUnit, int32_t * pnTypeFlags, D2UnitS
       pnTypeFlags[4] = 1;
     }
 
-    BOOL BVar1;
-    BVar1 = D2Common::ITEMS::Items::IsTwoHanded(pUnit);
-    if (BVar1) {
+    BOOL bTwoHanded;
+    bTwoHanded = D2Common::ITEMS::Items::IsTwoHanded(pUnit);
+    if (bTwoHanded) {
       pnTypeFlags[6] = 1;
     }
 
@@ -1697,22 +1697,22 @@ static void sCheckItemForPlayer(D2UnitStrc * pUnit, int * pnSnapshot) {
     pnSnapshot[1] = nStatValue;
     nStatValue = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_stamina, 0);
     pnSnapshot[2] = nStatValue;
-    D2SkillStrc* pDVar2 = D2Common::Units::GetLeftSkill(pUnit);
-    if (pDVar2) {
-      nOwnerGUID = D2Common::Skills::GetOwnerGUID(pDVar2);
+    D2SkillStrc* pSkill = D2Common::Units::GetLeftSkill(pUnit);
+    if (pSkill) {
+      nOwnerGUID = D2Common::Skills::GetOwnerGUID(pSkill);
       pnSnapshot[6] = nOwnerGUID;
-      eSkillId = D2Common::Skills::GetSkillId(pDVar2, ".\\ITEMS\\ItemMode.cpp", 0x9df);
+      eSkillId = D2Common::Skills::GetSkillId(pSkill, ".\\ITEMS\\ItemMode.cpp", 0x9df);
       pnSnapshot[4] = eSkillId;
     } else {
       pnSnapshot[6] = -1;
       pnSnapshot[4] = 0;
     }
 
-    pDVar2 = D2Common::Units::GetRightSkill(pUnit);
-    if (pDVar2) {
-      nOwnerGUID = D2Common::Skills::GetOwnerGUID(pDVar2);
+    pSkill = D2Common::Units::GetRightSkill(pUnit);
+    if (pSkill) {
+      nOwnerGUID = D2Common::Skills::GetOwnerGUID(pSkill);
       pnSnapshot[5] = nOwnerGUID;
-      eSkillId = D2Common::Skills::GetSkillId(pDVar2, ".\\ITEMS\\ItemMode.cpp", 0x9eb);
+      eSkillId = D2Common::Skills::GetSkillId(pSkill, ".\\ITEMS\\ItemMode.cpp", 0x9eb);
       pnSnapshot[3] = eSkillId;
       return;
     }
@@ -1795,16 +1795,16 @@ int32_t __fastcall CheckItemRequirements(D2UnitStrc * pUnit, D2UnitStrc * pUnit2
 
 // 1.14d mac: 001b9abb
 D2ClientStrc * __fastcall GetPlayerOrOwnerClient(D2UnitStrc * pUnit) {
-    D2ClientStrc* pDVar1;
+    D2ClientStrc* pClient;
     if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER) {
-      pDVar1 = UNIT::SUnit::UnitGetClient(pUnit, ".\\ITEMS\\ItemMode.cpp", 0xa44);
-      return pDVar1;
+      pClient = UNIT::SUnit::UnitGetClient(pUnit, ".\\ITEMS\\ItemMode.cpp", 0xa44);
+      return pClient;
     }
 
     D2UnitStrc* pOwner = Ai::AiGeneral::GetOwnerUnit(pUnit);
     if (pOwner && UnitGetType(pOwner) == UNIT_PLAYER) {
-      pDVar1 = UNIT::SUnit::UnitGetClient(pOwner, ".\\ITEMS\\ItemMode.cpp", 0xa49);
-      return pDVar1;
+      pClient = UNIT::SUnit::UnitGetClient(pOwner, ".\\ITEMS\\ItemMode.cpp", 0xa49);
+      return pClient;
     }
 
     return nullptr;
@@ -2397,7 +2397,7 @@ BOOL __fastcall TryPlaceInBelt(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD nI
     uint32_t _bIsActiveCharm;
     bool bIsActiveCharm;
     int bPlaced;
-    BOOL BVar1;
+    BOOL bResult;
     int32_t nLine;
     D2InventoryStrc* pInventory;
     BOOL* pbResultSaved = pbBadParams;
@@ -2439,16 +2439,16 @@ BOOL __fastcall TryPlaceInBelt(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD nI
         }
       } else {
         D2Common::ITEMS::Items::GetItemsTxtWidthAndHeight(pBeltItem, (char*)((intptr_t)&bAutoPlace + 3), (char*)((intptr_t)&nItemGUID + 3), ".\\ITEMS\\ItemMode.cpp", 0x1222);
-        BVar1 = D2Common::INVENTORY::Inventory::CanPlaceItemInBelt(pInventory, pBeltItem, nBeltSlot);
-        if (!BVar1) {
+        bResult = D2Common::INVENTORY::Inventory::CanPlaceItemInBelt(pInventory, pBeltItem, nBeltSlot);
+        if (!bResult) {
           return 0;
         }
 
         D2Common::ITEMS::Items::SetItemDataPage(pBeltItem, INVPAGE_None);
       }
 
-      BVar1 = D2Common::INVENTORY::Inventory::PutItemInInventory(pInventory, pBeltItem, 2);
-      if (BVar1) {
+      bResult = D2Common::INVENTORY::Inventory::PutItemInInventory(pInventory, pBeltItem, 2);
+      if (bResult) {
         D2Common::INVENTORY::Inventory::SetCursorItem(pInventory, nullptr);
         ApplyItemToOwner(pUnit, pBeltItem);
         pBeltItem->eUnitFlags &= ~UNITFLAG_TARGETABLE;
@@ -6047,8 +6047,8 @@ void __fastcall Unknown4(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t dwPar
 }
 
 static BOOL IsSkillUsableCheck(D2UnitStrc * pUnit, D2SkillStrc * pSkill) {
-    int32_t iVar1 = D2Common::Skills::CanUseSkill(pUnit, pSkill);
-    switch (iVar1) {
+    int32_t nUsable = D2Common::Skills::CanUseSkill(pUnit, pSkill);
+    switch (nUsable) {
       case 2:
         case 7:
           {

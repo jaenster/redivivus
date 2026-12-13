@@ -1038,9 +1038,9 @@ void __fastcall DecompressRLEWithBlend3AndClip(uint8_t * pbSrcStream, uint8_t * 
 }
 
 BOOL __stdcall ToggleLowQuality() {
-    int bVar1 = !gbCodecUseFallbackDecompressor;
-    gbCodecUseFallbackDecompressor = (uint32_t)bVar1;
-    return (uint32_t)bVar1;
+    int bUseFallback = !gbCodecUseFallbackDecompressor;
+    gbCodecUseFallbackDecompressor = (uint32_t)bUseFallback;
+    return (uint32_t)bUseFallback;
 }
 
 // Decompress RLE image data - dispatcher to choose optimal decompression path

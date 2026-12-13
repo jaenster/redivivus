@@ -190,8 +190,8 @@ uint32_t __stdcall CheckStateFlagArray1(eD2States eState) {
 
 // 1.14d mac: 0018a481
 BOOL __stdcall StatesHasAuraFlagState(D2UnitStrc * pUnit) {
-    BOOL BVar1 = sStatesHasMatchingStateFlag(pUnit, ITEMS::Items::sgptDataTable->pSingleStateDataTbl[1]);
-    return BVar1;
+    BOOL bHasStateFlag = sStatesHasMatchingStateFlag(pUnit, ITEMS::Items::sgptDataTable->pSingleStateDataTbl[1]);
+    return bHasStateFlag;
 }
 
 uint32_t __stdcall CheckStateFlagArray4(eD2States eState) {
@@ -204,8 +204,8 @@ uint32_t __stdcall CheckStateFlagArray4(eD2States eState) {
 
 // 1.14d mac: 0018a502
 BOOL __stdcall StatesHasPgsvFlagState(D2UnitStrc * pUnit) {
-    BOOL BVar1 = sStatesHasMatchingStateFlag(pUnit, ITEMS::Items::sgptDataTable->pSingleStateDataTbl[4]);
-    return BVar1;
+    BOOL bHasStateFlag = sStatesHasMatchingStateFlag(pUnit, ITEMS::Items::sgptDataTable->pSingleStateDataTbl[4]);
+    return bHasStateFlag;
 }
 
 // 1.14d mac: 0018a522
@@ -219,43 +219,43 @@ uint32_t __stdcall CheckStateFlagArray2(eD2States eState) {
 
 // 1.14d mac: 0018a5aa
 int __stdcall StatesHasHideFlagState(D2UnitStrc * pUnit) {
-    BOOL BVar1 = sStatesHasMatchingStateFlag(pUnit, ITEMS::Items::sgptDataTable->pSingleStateDataTbl[2]);
-    return BVar1;
+    BOOL bHasStateFlag = sStatesHasMatchingStateFlag(pUnit, ITEMS::Items::sgptDataTable->pSingleStateDataTbl[2]);
+    return bHasStateFlag;
 }
 
 // 1.14d mac: 0018a5ca
 BOOL __stdcall StatesHasActiveFlagState(D2UnitStrc * pUnit) {
-    BOOL BVar1 = sStatesHasMatchingStateFlag(pUnit, ITEMS::Items::sgptDataTable->pSingleStateDataTbl[5]);
-    return BVar1;
+    BOOL bHasStateFlag = sStatesHasMatchingStateFlag(pUnit, ITEMS::Items::sgptDataTable->pSingleStateDataTbl[5]);
+    return bHasStateFlag;
 }
 
 BOOL __stdcall StatesHasRemHitFlagState(D2UnitStrc * pUnit) {
-    BOOL BVar1 = sStatesHasMatchingStateFlag(pUnit, ITEMS::Items::sgptDataTable->pSingleStateDataTbl[6]);
-    return BVar1;
+    BOOL bHasStateFlag = sStatesHasMatchingStateFlag(pUnit, ITEMS::Items::sgptDataTable->pSingleStateDataTbl[6]);
+    return bHasStateFlag;
 }
 
 // 1.14d mac: 0018a60a
 BOOL __stdcall StatesHasDamBlueFlagState(D2UnitStrc * pUnit) {
-    BOOL BVar1 = sStatesHasMatchingStateFlag(pUnit, ITEMS::Items::sgptDataTable->pSingleStateDataTbl[7]);
-    return BVar1;
+    BOOL bHasStateFlag = sStatesHasMatchingStateFlag(pUnit, ITEMS::Items::sgptDataTable->pSingleStateDataTbl[7]);
+    return bHasStateFlag;
 }
 
 // 1.14d mac: 0018a62a
 BOOL __stdcall StatesHasDamRedFlagState(D2UnitStrc * pUnit) {
-    BOOL BVar1 = sStatesHasMatchingStateFlag(pUnit, ITEMS::Items::sgptDataTable->pSingleStateDataTbl[8]);
-    return BVar1;
+    BOOL bHasStateFlag = sStatesHasMatchingStateFlag(pUnit, ITEMS::Items::sgptDataTable->pSingleStateDataTbl[8]);
+    return bHasStateFlag;
 }
 
 // 1.14d mac: 0018a64a
 BOOL __stdcall StatesHasAttBlueFlagState(D2UnitStrc * pUnit) {
-    BOOL BVar1 = sStatesHasMatchingStateFlag(pUnit, ITEMS::Items::sgptDataTable->pSingleStateDataTbl[9]);
-    return BVar1;
+    BOOL bHasStateFlag = sStatesHasMatchingStateFlag(pUnit, ITEMS::Items::sgptDataTable->pSingleStateDataTbl[9]);
+    return bHasStateFlag;
 }
 
 // 1.14d mac: 0018a66a
 BOOL __stdcall StatesHasAttRedFlagState(D2UnitStrc * pUnit) {
-    BOOL BVar1 = sStatesHasMatchingStateFlag(pUnit, ITEMS::Items::sgptDataTable->pSingleStateDataTbl[10]);
-    return BVar1;
+    BOOL bHasStateFlag = sStatesHasMatchingStateFlag(pUnit, ITEMS::Items::sgptDataTable->pSingleStateDataTbl[10]);
+    return bHasStateFlag;
 }
 
 // Returns (pUnit->eUnitFlagsEx >> 3) & 1, the UNITFLAGEX_ISSHAPESHIFTED bit; 0 for a NULL unit. Evidence: 0063a40e MOV EAX,[EAX+0xc8]; SHR 3; AND 1.
@@ -300,79 +300,79 @@ uint32_t __stdcall StatesDoesStateStayOnDeath(D2UnitStrc * pUnit, int nStateId) 
 
 // 1.14d mac: 0018a78b
 BOOL __fastcall StatesHasRestrictFlagState(D2UnitStrc * pUnit) {
-    BOOL BVar1 = sStatesHasMatchingStateFlag(pUnit, ITEMS::Items::sgptDataTable->pSingleStateDataTbl[0x11]);
-    return BVar1;
+    BOOL bHasStateFlag = sStatesHasMatchingStateFlag(pUnit, ITEMS::Items::sgptDataTable->pSingleStateDataTbl[0x11]);
+    return bHasStateFlag;
 }
 
 BOOL __stdcall StatesHasBlueFlagState(D2UnitStrc * pUnit) {
-    BOOL BVar1 = sStatesHasMatchingStateFlag(pUnit, ITEMS::Items::sgptDataTable->pSingleStateDataTbl[0x12]);
-    return BVar1;
+    BOOL bHasStateFlag = sStatesHasMatchingStateFlag(pUnit, ITEMS::Items::sgptDataTable->pSingleStateDataTbl[0x12]);
+    return bHasStateFlag;
 }
 
 // 1.14d mac: 0018a7ab
 BOOL __stdcall StatesHasArmBlueFlagState(D2UnitStrc * pUnit) {
-    BOOL BVar1 = sStatesHasMatchingStateFlag(pUnit, ITEMS::Items::sgptDataTable->pSingleStateDataTbl[0x13]);
-    return BVar1;
+    BOOL bHasStateFlag = sStatesHasMatchingStateFlag(pUnit, ITEMS::Items::sgptDataTable->pSingleStateDataTbl[0x13]);
+    return bHasStateFlag;
 }
 
 // 1.14d mac: 0018a7cb
 BOOL __stdcall StatesHasRfBlueFlagState(D2UnitStrc * pUnit) {
-    BOOL BVar1 = sStatesHasMatchingStateFlag(pUnit, ITEMS::Items::sgptDataTable->pSingleStateDataTbl[0x14]);
-    return BVar1;
+    BOOL bHasStateFlag = sStatesHasMatchingStateFlag(pUnit, ITEMS::Items::sgptDataTable->pSingleStateDataTbl[0x14]);
+    return bHasStateFlag;
 }
 
 // 1.14d mac: 0018a7eb
 BOOL __stdcall StatesHasRcBlueFlagState(D2UnitStrc * pUnit) {
-    BOOL BVar1 = sStatesHasMatchingStateFlag(pUnit, ITEMS::Items::sgptDataTable->pSingleStateDataTbl[0x15]);
-    return BVar1;
+    BOOL bHasStateFlag = sStatesHasMatchingStateFlag(pUnit, ITEMS::Items::sgptDataTable->pSingleStateDataTbl[0x15]);
+    return bHasStateFlag;
 }
 
 // 1.14d mac: 0018a80b
 BOOL __stdcall StatesHasRlBlueFlagState(D2UnitStrc * pUnit) {
-    BOOL BVar1 = sStatesHasMatchingStateFlag(pUnit, ITEMS::Items::sgptDataTable->pSingleStateDataTbl[0x16]);
-    return BVar1;
+    BOOL bHasStateFlag = sStatesHasMatchingStateFlag(pUnit, ITEMS::Items::sgptDataTable->pSingleStateDataTbl[0x16]);
+    return bHasStateFlag;
 }
 
 // 1.14d mac: 0018a82b
 BOOL __stdcall StatesHasRpBlueFlagState(D2UnitStrc * pUnit) {
-    BOOL BVar1 = sStatesHasMatchingStateFlag(pUnit, ITEMS::Items::sgptDataTable->pSingleStateDataTbl[0x17]);
-    return BVar1;
+    BOOL bHasStateFlag = sStatesHasMatchingStateFlag(pUnit, ITEMS::Items::sgptDataTable->pSingleStateDataTbl[0x17]);
+    return bHasStateFlag;
 }
 
 // 1.14d mac: 0018a84b
 BOOL __stdcall StatesHasArmRedFlagState(D2UnitStrc * pUnit) {
-    BOOL BVar1 = sStatesHasMatchingStateFlag(pUnit, ITEMS::Items::sgptDataTable->pSingleStateDataTbl[0x19]);
-    return BVar1;
+    BOOL bHasStateFlag = sStatesHasMatchingStateFlag(pUnit, ITEMS::Items::sgptDataTable->pSingleStateDataTbl[0x19]);
+    return bHasStateFlag;
 }
 
 // 1.14d mac: 0018a86b
 BOOL __stdcall StatesHasRfRedFlagState(D2UnitStrc * pUnit) {
-    BOOL BVar1 = sStatesHasMatchingStateFlag(pUnit, ITEMS::Items::sgptDataTable->pSingleStateDataTbl[0x1a]);
-    return BVar1;
+    BOOL bHasStateFlag = sStatesHasMatchingStateFlag(pUnit, ITEMS::Items::sgptDataTable->pSingleStateDataTbl[0x1a]);
+    return bHasStateFlag;
 }
 
 // 1.14d mac: 0018a88b
 BOOL __stdcall StatesHasRcRedFlagState(D2UnitStrc * pUnit) {
-    BOOL BVar1 = sStatesHasMatchingStateFlag(pUnit, ITEMS::Items::sgptDataTable->pSingleStateDataTbl[0x1b]);
-    return BVar1;
+    BOOL bHasStateFlag = sStatesHasMatchingStateFlag(pUnit, ITEMS::Items::sgptDataTable->pSingleStateDataTbl[0x1b]);
+    return bHasStateFlag;
 }
 
 // 1.14d mac: 0018a8ab
 BOOL __stdcall StatesHasRlRedFlagState(D2UnitStrc * pUnit) {
-    BOOL BVar1 = sStatesHasMatchingStateFlag(pUnit, ITEMS::Items::sgptDataTable->pSingleStateDataTbl[0x1c]);
-    return BVar1;
+    BOOL bHasStateFlag = sStatesHasMatchingStateFlag(pUnit, ITEMS::Items::sgptDataTable->pSingleStateDataTbl[0x1c]);
+    return bHasStateFlag;
 }
 
 // 1.14d mac: 0018a8cb
 BOOL __stdcall StatesHasRpRedFlagState(D2UnitStrc * pUnit) {
-    BOOL BVar1 = sStatesHasMatchingStateFlag(pUnit, ITEMS::Items::sgptDataTable->pSingleStateDataTbl[0x1d]);
-    return BVar1;
+    BOOL bHasStateFlag = sStatesHasMatchingStateFlag(pUnit, ITEMS::Items::sgptDataTable->pSingleStateDataTbl[0x1d]);
+    return bHasStateFlag;
 }
 
 // 1.14d mac: 0018a8eb
 BOOL __stdcall StatesHasExpFlagState(D2UnitStrc * pUnit) {
-    BOOL BVar1 = sStatesHasMatchingStateFlag(pUnit, ITEMS::Items::sgptDataTable->pSingleStateDataTbl[0x1e]);
-    return BVar1;
+    BOOL bHasStateFlag = sStatesHasMatchingStateFlag(pUnit, ITEMS::Items::sgptDataTable->pSingleStateDataTbl[0x1e]);
+    return bHasStateFlag;
 }
 
 // 1.14d mac: 0018a90b
@@ -386,8 +386,8 @@ uint32_t __stdcall CheckStateFlagArray30(uint32_t nStateId) {
 
 // 1.14d mac: 0018a94b
 BOOL __stdcall StatesHasShatterFlagState(D2UnitStrc * pUnit) {
-    BOOL BVar1 = sStatesHasMatchingStateFlag(pUnit, ITEMS::Items::sgptDataTable->pSingleStateDataTbl[0x1f]);
-    return BVar1;
+    BOOL bHasStateFlag = sStatesHasMatchingStateFlag(pUnit, ITEMS::Items::sgptDataTable->pSingleStateDataTbl[0x1f]);
+    return bHasStateFlag;
 }
 
 uint32_t __stdcall CheckStateFlagArray31(uint32_t nStateId) {
@@ -400,20 +400,20 @@ uint32_t __stdcall CheckStateFlagArray31(uint32_t nStateId) {
 
 // 1.14d mac: 0018a96b
 BOOL __stdcall StatesHasLifeFlagState(D2UnitStrc * pUnit) {
-    BOOL BVar1 = sStatesHasMatchingStateFlag(pUnit, ITEMS::Items::sgptDataTable->pSingleStateDataTbl[0x20]);
-    return BVar1;
+    BOOL bHasStateFlag = sStatesHasMatchingStateFlag(pUnit, ITEMS::Items::sgptDataTable->pSingleStateDataTbl[0x20]);
+    return bHasStateFlag;
 }
 
 // 1.14d mac: 0018a98b
 int __stdcall StatesHasUdeadFlagState(D2UnitStrc * pUnit) {
-    BOOL BVar1 = sStatesHasMatchingStateFlag(pUnit, ITEMS::Items::sgptDataTable->pSingleStateDataTbl[0x21]);
-    return BVar1;
+    BOOL bHasStateFlag = sStatesHasMatchingStateFlag(pUnit, ITEMS::Items::sgptDataTable->pSingleStateDataTbl[0x21]);
+    return bHasStateFlag;
 }
 
 // 1.14d mac: 0018a9ab
 BOOL __stdcall StatesHasGreenFlagState(D2UnitStrc * pUnit) {
-    BOOL BVar1 = sStatesHasMatchingStateFlag(pUnit, ITEMS::Items::sgptDataTable->pSingleStateDataTbl[0x22]);
-    return BVar1;
+    BOOL bHasStateFlag = sStatesHasMatchingStateFlag(pUnit, ITEMS::Items::sgptDataTable->pSingleStateDataTbl[0x22]);
+    return bHasStateFlag;
 }
 
 // 1.14d mac: 0018a9cb

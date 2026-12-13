@@ -95,14 +95,14 @@ D2GameNpcStrc * __fastcall GetGameNpcbyClassId(::SGAMEDATA * pGame, int32_t nNpc
 
 // 1.14d mac: 0028b9a5
 D2GameNpcStrc * __fastcall GetGameNpcByUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int * pNpcIndex) {
-    D2GameNpcStrc* pDVar1;
+    D2GameNpcStrc* pGameNpc;
     if (!pUnit) {
-      pDVar1 = GetGameNpcbyClassId(pGame, -1, pNpcIndex);
-      return pDVar1;
+      pGameNpc = GetGameNpcbyClassId(pGame, -1, pNpcIndex);
+      return pGameNpc;
     }
 
-    pDVar1 = GetGameNpcbyClassId(pGame, UnitGetClass(pUnit), pNpcIndex);
-    return pDVar1;
+    pGameNpc = GetGameNpcbyClassId(pGame, UnitGetClass(pUnit), pNpcIndex);
+    return pGameNpc;
 }
 
 // @sourcefile .\UNIT\sunitproxy.cpp
@@ -672,16 +672,16 @@ static void __stdcall sFreeNpcProxyData(::SGAMEDATA * pGame, D2GameNpcStrc * pNp
     pNpcEntry->pInventory = 0;
     D2SUnitProxyStrc_Line0x85* pTradeEntry = pNpcEntry->pProxyQueue;
     if (pNpcEntry->pProxyQueue) {
-      D2SUnitProxyStrc_Line0x85* pDVar1;
+      D2SUnitProxyStrc_Line0x85* pTradeNext;
       do {
-        pDVar1 = pTradeEntry->pNext;
+        pTradeNext = pTradeEntry->pNext;
         if (pTradeEntry->nEntryType == 1 && pTradeEntry->pUnit) {
           ITEMS::Items::Drop::DeleteItemAndFreeUnit(pGame, pTradeEntry->pUnit);
         }
 
         D2_FREE_POOL_AT(pGame->pMemoryPool, pTradeEntry, ".\\UNIT\\sunitproxy.cpp", 0x204);
-        pTradeEntry = pDVar1;
-      } while (pDVar1);
+        pTradeEntry = pTradeNext;
+      } while (pTradeNext);
 
       pNpcEntry->pProxyQueue = 0;
       return;
@@ -808,7 +808,7 @@ void __fastcall ProcessNpcItemQueue(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     D2SUnitProxyStrc_Line0x85* pMemoryToFree;
     eInventoryPage eInvPage;
     D2UnitStrc* pCarriedItem;
-    BOOL BVar1;
+    BOOL bResult;
     int nGambleRefillCount;
     int32_t nSourceLine;
     D2GameNpcStrc* pFoundNpc;
@@ -864,17 +864,17 @@ void __fastcall ProcessNpcItemQueue(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     while (pQueueIter) {
       pMemoryToFree = pQueueIter;
       if (pMemoryToFree->nEntryType == 1) {
-        BVar1 = ITEMS::ItemMode::ItemToInventory(".\\UNIT\\sunitproxy.cpp", 0x3cb, pGame, pNpcUnit, !pMemoryToFree->pUnit ? -1 : UnitGetId(pMemoryToFree->pUnit), 0, 0, 1, 1, nullptr);
-        if (!BVar1) {
+        bResult = ITEMS::ItemMode::ItemToInventory(".\\UNIT\\sunitproxy.cpp", 0x3cb, pGame, pNpcUnit, !pMemoryToFree->pUnit ? -1 : UnitGetId(pMemoryToFree->pUnit), 0, 0, 1, 1, nullptr);
+        if (!bResult) {
           if (D2Common::ITEMS::Items::GetContainingInventoryPage(pMemoryToFree->pUnit) == INVPAGE_TRADEGRID1) {
             D2Common::ITEMS::Items::SetItemDataPage(pMemoryToFree->pUnit, INVPAGE_TRADEGRID2);
-            BVar1 = ITEMS::ItemMode::ItemToInventory(".\\UNIT\\sunitproxy.cpp", 0x3d1, pGame, pNpcUnit, !pMemoryToFree->pUnit ? -1 : UnitGetId(pMemoryToFree->pUnit), 0, 0, 1, 1, nullptr);
+            bResult = ITEMS::ItemMode::ItemToInventory(".\\UNIT\\sunitproxy.cpp", 0x3d1, pGame, pNpcUnit, !pMemoryToFree->pUnit ? -1 : UnitGetId(pMemoryToFree->pUnit), 0, 0, 1, 1, nullptr);
           } else if (D2Common::ITEMS::Items::GetContainingInventoryPage(pMemoryToFree->pUnit) == INVPAGE_TRADEGRID2) {
             D2Common::ITEMS::Items::SetItemDataPage(pMemoryToFree->pUnit, INVPAGE_TRADEGRID1);
-            BVar1 = ITEMS::ItemMode::ItemToInventory(".\\UNIT\\sunitproxy.cpp", 0x3d9, pGame, pNpcUnit, !pMemoryToFree->pUnit ? -1 : UnitGetId(pMemoryToFree->pUnit), 0, 0, 1, 1, nullptr);
+            bResult = ITEMS::ItemMode::ItemToInventory(".\\UNIT\\sunitproxy.cpp", 0x3d9, pGame, pNpcUnit, !pMemoryToFree->pUnit ? -1 : UnitGetId(pMemoryToFree->pUnit), 0, 0, 1, 1, nullptr);
           }
         }
-        if (!BVar1) {
+        if (!bResult) {
           pPrevQueueEntry = pMemoryToFree;
           pQueueIter = pMemoryToFree->pNext;
         } else {
@@ -891,8 +891,8 @@ void __fastcall ProcessNpcItemQueue(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
           }
         }
       } else {
-        BVar1 = SUNITNPC::DiscardTradeListRolls(pGame, pNpcUnit, pMemoryToFree->pUnit, pMemoryToFree->nAction);
-        if (!BVar1) {
+        bResult = SUNITNPC::DiscardTradeListRolls(pGame, pNpcUnit, pMemoryToFree->pUnit, pMemoryToFree->nAction);
+        if (!bResult) {
           pPrevQueueEntry = pMemoryToFree;
           pQueueIter = pMemoryToFree->pNext;
         } else {

@@ -434,7 +434,7 @@ void __fastcall KillAllInLevel(::SGAMEDATA * pGame, int32_t nAltMonClassId, int3
     D2RoomStrc* pRoom;
     int32_t nMonAlignment;
     D2ModeChangeStrc killData;
-    BOOL BVar1;
+    BOOL bUnitDead;
     D2UnitStrc* pNextUnit;
     D2UnitStrc* pUnit;
     ::SGAMEDATA* pGameSaved = pGame;
@@ -451,8 +451,8 @@ void __fastcall KillAllInLevel(::SGAMEDATA * pGame, int32_t nAltMonClassId, int3
         while (pUnit = pNextUnit) {
           pNextUnit = pUnit->pRoomNext;
           if (UnitGetType(pUnit) == UNIT_MONSTER && (UnitGetClass(pUnit) == nTargetClassId || UnitGetClass(pUnit) == nAltMonClassId2)) {
-            BVar1 = UnitIsDead(pUnit);
-            if (!BVar1) {
+            bUnitDead = UnitIsDead(pUnit);
+            if (!bUnitDead) {
               nMonAlignment = D2Common::Stats::StatsEx::StatsGetAlignment(pUnit);
               if (!nMonAlignment) {
                 MonsterMode::MonmodeInitModeChange(pUnit, Death, &killData);

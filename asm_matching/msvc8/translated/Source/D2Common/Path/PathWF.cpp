@@ -202,11 +202,11 @@ static void SwapPoints(D2PathPointStrc * pPointA, D2PathPointStrc * pPointB) {
 // Inserts a set of waypoints from a path node into the main waypoint buffer at a given index. Uses memmove to shift existing data and memcpy to copy the new points. Updates the insertion index and total count.
 static void __stdcall sInsertWaypointsIntoBuffer(int32_t nInsertIdx, D2PathPointStrc * nWaypointBuf, int * pnCurIndex, int * pnPointCount, D2DrlgPathScannerStrc * pScanNode) {
     int nInsertCount = *pnCurIndex - nInsertIdx - 1 + pScanNode->nWaypointCount;
-    int iVar1 = nInsertCount + nInsertIdx;
-    memmove(nWaypointBuf + iVar1 + 1, nWaypointBuf + nInsertIdx + 1, (*pnPointCount - nInsertIdx) * sizeof(D2PathPointStrc) - sizeof(D2PathPointStrc));
+    int nInsertEnd = nInsertCount + nInsertIdx;
+    memmove(nWaypointBuf + nInsertEnd + 1, nWaypointBuf + nInsertIdx + 1, (*pnPointCount - nInsertIdx) * sizeof(D2PathPointStrc) - sizeof(D2PathPointStrc));
     memcpy(nWaypointBuf + *pnCurIndex, pScanNode->anWaypoints, pScanNode->nWaypointCount * sizeof(D2PathPointStrc));
     *pnPointCount += nInsertCount;
-    *pnCurIndex = iVar1 + 1;
+    *pnCurIndex = nInsertEnd + 1;
 }
 
 // Main pathfinding function for PathTypeFunc_15. Uses a dual-scanner approach: two independent directional scanners advance from the start toward the path endpoints. Handles loop detection, waypoint insertion, and selects the better of the two scan results based on squared distance to the target. Returns the best path length found.

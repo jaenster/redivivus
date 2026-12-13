@@ -2251,13 +2251,13 @@ static uint32_t __stdcall crc32_combine_(uint32_t crc1, uint32_t crc2, int64_t l
 }
 
 uint32_t __fastcall crc32_combine(uint32_t crc1, uint32_t crc2, int32_t len2) {
-    uint32_t uVar1 = crc32_combine_(crc1, crc2, (int64_t)len2);
-    return uVar1;
+    uint32_t dwCombined = crc32_combine_(crc1, crc2, (int64_t)len2);
+    return dwCombined;
 }
 
 uint32_t __fastcall crc32_combine64(uint32_t crc1, uint32_t crc2, int64_t len2) {
-    uint32_t uVar1 = crc32_combine_(crc1, crc2, len2);
-    return uVar1;
+    uint32_t dwCombined = crc32_combine_(crc1, crc2, len2);
+    return dwCombined;
 }
 
 // 1.14d mac: 0003746d

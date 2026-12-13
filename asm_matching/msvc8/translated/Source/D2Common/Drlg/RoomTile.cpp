@@ -98,7 +98,7 @@ namespace D2Common { namespace Drlg {
 // Propagates tile animation data from one room's tile list to another. Copies animation frame data from the source room's tiles to the destination room's tiles. From DrlgAnim.cpp.
 // 1.14d mac: 0014de4c
 void __fastcall PropagateAnimationData(D2RoomExStrc * pRoomExSrc, D2RoomExStrc * pRoomExDst) {
-    D2DrlgAnimTileGridStrc* pDVar1;
+    D2DrlgAnimTileGridStrc* pAnimTile;
     int i;
     D2DrlgTileGridStrc* pRoomTiles;
     if (!pRoomExDst) {
@@ -118,8 +118,8 @@ void __fastcall PropagateAnimationData(D2RoomExStrc * pRoomExSrc, D2RoomExStrc *
     for (i = 0; i < pRoomExDst->nDrlgRoomsExNearCount; i++) {
       pRoomTiles = pRoomExDst->ppDrlgRoomsExNear[i]->pRoomTiles;
       if (pRoomTiles) {
-        for (pDVar1 = pRoomTiles->pAnimTiles; pDVar1; pDVar1 = pDVar1->pNext) {
-          pDVar1->nCurrentFrame = nCurrentFrame;
+        for (pAnimTile = pRoomTiles->pAnimTiles; pAnimTile; pAnimTile = pAnimTile->pNext) {
+          pAnimTile->nCurrentFrame = nCurrentFrame;
         }
       }
     }
@@ -269,11 +269,11 @@ static D2_INLINE void __stdcall sSetWallTileFlags(D2RoomExStrc * pRoomEx, D2Drlg
       pTileData->nFlags |= 0x2000;
     }
 
-    uint32_t uVar1 = D2CMP::DUNGEON::Dungeon::TileProjectGetTileCount(pTileData->pTileLibraryEntry);
-    if (uVar1 & 1) {
+    uint32_t uTileValue = D2CMP::DUNGEON::Dungeon::TileProjectGetTileCount(pTileData->pTileLibraryEntry);
+    if (uTileValue & 1) {
       pTileData->nFlags |= 4;
     }
-    if (!(uVar1 & 4)) {
+    if (!(uTileValue & 4)) {
       return;
     }
 
@@ -1098,8 +1098,8 @@ int __fastcall GetRoomShadowCount(D2RoomStrc * pRoom) {
       return 0;
     }
 
-    D2RoomExStrc* pDVar1 = DUNGEON::Dungeon::GetRoomExFromRoom(pRoom);
-    return pDVar1->pRoomTiles->nShadows;
+    D2RoomExStrc* pRoomEx = DUNGEON::Dungeon::GetRoomExFromRoom(pRoom);
+    return pRoomEx->pRoomTiles->nShadows;
 }
 
 // NOTE: Callee-saved register params inferred (medium confidence): pPoolManagerStrc (EDI): D2PoolManagerStrc*
@@ -1347,7 +1347,7 @@ static BOOL __stdcall sMatchSubTileTypes(int32_t nRoomX, int32_t nRoomY, D2DrlgW
 
 // Iterates all substitution groups in a DRLG level-sub file and attempts to place each group's tile pattern on the outdoor room grid. Act 1: sweeps interior grid positions, applies overlap-checked tiles directly. Act 2: matches tile types and applies a randomly selected variant (using pSubTxt probability and the room seed) at each matching grid cell. Writes tile data via ApplyLvlSubTileData.
 void __stdcall CheckAll(D2DrlgWallLayerGridsStrc * pWallLayerGrids, D2LvlSubTxt * pSubTxt) {
-    D2SeedStrc DVar2;
+    D2SeedStrc sSeed;
     BOOL bOverlapOk;
     int nMaxX;
     uint32_t nVariantIdx;
@@ -1355,8 +1355,8 @@ void __stdcall CheckAll(D2DrlgWallLayerGridsStrc * pWallLayerGrids, D2LvlSubTxt 
     int* pGroupEntry;
     int32_t nColIter;
     int nRowIter;
-    D2RoomExStrc* pDVar1 = pWallLayerGrids->pRoomEx;
-    D2PoolManagerStrc* pMemory = pDVar1->pLevel->pDrlg->pMemoryPool;
+    D2RoomExStrc* pRoomExWall = pWallLayerGrids->pRoomEx;
+    D2PoolManagerStrc* pMemory = pRoomExWall->pLevel->pDrlg->pMemoryPool;
     D2DrlgFileStrc* pFile = pSubTxt->pDrlgFile;
     int local_28_groupOffset = 0;
     if (pFile->nSubstGroups <= 0) {
@@ -1366,8 +1366,8 @@ void __stdcall CheckAll(D2DrlgWallLayerGridsStrc * pWallLayerGrids, D2LvlSubTxt 
     do {
       int nMaxY;
       pGroupEntry = &pFile->pSubstGroups[local_28_groupOffset].tBox.nPosX;
-      nMaxX = pDVar1->sCoords.WorldSize.x - pGroupEntry[2] + 1;
-      nMaxY = pDVar1->sCoords.WorldSize.y - pGroupEntry[3] + 1;
+      nMaxX = pRoomExWall->sCoords.WorldSize.x - pGroupEntry[2] + 1;
+      nMaxY = pRoomExWall->sCoords.WorldSize.y - pGroupEntry[3] + 1;
       if (nMaxX > 0 && nMaxY > 0) {
         switch (pFile->nAct) {
           case 1:
@@ -1385,11 +1385,11 @@ void __stdcall CheckAll(D2DrlgWallLayerGridsStrc * pWallLayerGrids, D2LvlSubTxt 
               for (nColIter = 0; nColIter < nMaxX; nColIter++) {
                 bOverlapOk = sMatchSubTileTypes(nColIter, nRowIter, pWallLayerGrids, pSubTxt, pGroupEntry);
                 if (bOverlapOk) {
-                  DVar2 = D2_SEED_NEXT(pDVar1->sSeed);
-                  pDVar1->sSeed = DVar2;
-                  if (pSubTxt->Prob[pWallLayerGrids->nSubTypeIndex] < (int)(DVar2.nSeedLow % 100)) {
+                  sSeed = D2_SEED_NEXT(pRoomExWall->sSeed);
+                  pRoomExWall->sSeed = sSeed;
+                  if (pSubTxt->Prob[pWallLayerGrids->nSubTypeIndex] < (int)(sSeed.nSeedLow % 100)) {
                     nVariantIdx = pGroupEntry[5];
-                    nVariantIdx = D2_SeedRollLimited(&pDVar1->sSeed, nVariantIdx);
+                    nVariantIdx = D2_SeedRollLimited(&pRoomExWall->sSeed, nVariantIdx);
                     ApplyLvlSubTileData(pMemory, nColIter, nRowIter, pWallLayerGrids, pGroupEntry, pSubTxt, (pGroupEntry[2] + 1) * (nVariantIdx + 1));
                   }
                 }

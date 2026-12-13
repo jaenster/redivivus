@@ -2322,11 +2322,11 @@ D2_INLINE D2HoverTextStrc * __fastcall GetHoverTextOfUnit(D2UnitStrc * pUnit) {
 
 static void sFreeTextLineList(D2TextLineStrc * pLine) {
     while (pLine) {
-      D2TextLineStrc* pDVar1;
-      pDVar1 = pLine->pNext;
+      D2TextLineStrc* pNextLine;
+      pNextLine = pLine->pNext;
       D2_FREE_AT(pLine->wszLine, ".\\UI\\text.cpp", 0x60f);
       D2_FREE_AT(pLine, ".\\UI\\text.cpp", 0x610);
-      pLine = pDVar1;
+      pLine = pNextLine;
     }
 }
 
@@ -2337,14 +2337,14 @@ static inline void ResetScrollRate(D2TextBoxStrc * pTextBox) {
 
 static void sRecalcTextBoxDimensions(D2TextBoxStrc * pTextBox) {
     int32_t nWidth;
-    D2TextLineStrc* pDVar1 = pTextBox->pLineList;
+    D2TextLineStrc* pLine = pTextBox->pLineList;
     int nMaxWidth = 0;
     pTextBox->nScrollPos = 0;
     ResetScrollRate(pTextBox);
-    for (; pDVar1; pDVar1 = pDVar1->pNext) {
-      nWidth = D2Win::Src::D2WinFont::DrawText0(pDVar1->wszLine);
+    for (; pLine; pLine = pLine->pNext) {
+      nWidth = D2Win::Src::D2WinFont::DrawText0(pLine->wszLine);
       if (nMaxWidth <= nWidth) {
-        nMaxWidth = D2Win::Src::D2WinFont::DrawText0(pDVar1->wszLine);
+        nMaxWidth = D2Win::Src::D2WinFont::DrawText0(pLine->wszLine);
       }
     }
 
@@ -2662,11 +2662,11 @@ void __stdcall ClearNpcMenuSelection() {
 // 1.14d mac: 000ef691
 void __fastcall SetTextEventHandlersRegistered(int bRegister) {
     if (!bRegister) {
-      int32_t iVar2;
+      int32_t nHandlerCount;
       if (gbTextEventHandlersRegistered == 1) {
-        iVar2 = 7;
+        nHandlerCount = 7;
         gbTextEventHandlersRegistered = bRegister;
-        _Message::UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gsUITextFlagInit, iVar2);
+        _Message::UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gsUITextFlagInit, nHandlerCount);
         return;
       }
     } else if (bRegister == 1 && !gbTextEventHandlersRegistered) {
@@ -2688,13 +2688,13 @@ int __fastcall Unknown2(uint8_t * pData) {
 }
 
 int __fastcall CalcOverheadTextBoxPosition(D2TextBoxStrc * pTextBox, D2CoordStrc * pCoord) {
-    int iVar2;
-    uint16_t uVar1 = pTextBox->nWidth;
-    pCoord->nX -= (uint32_t)(uVar1 >> 1);
+    int nNewY;
+    uint16_t nBoxWidth = pTextBox->nWidth;
+    pCoord->nX -= (uint32_t)(nBoxWidth >> 1);
     pCoord->nY += -0x32;
-    iVar2 = pCoord->nY + pTextBox->nLineCount * -0xf - 3;
-    pCoord->nY = iVar2;
-    return iVar2;
+    nNewY = pCoord->nY + pTextBox->nLineCount * -0xf - 3;
+    pCoord->nY = nNewY;
+    return nNewY;
 }
 
 // 1.14d mac: 000ef819
@@ -3027,8 +3027,8 @@ void __stdcall DrawAllMessageLog() {
 }
 
 int CalcMessageExpireTime() {
-    DWORD DVar1 = GetTickCount();
-    return DVar1 + 10000;
+    DWORD dwNow = GetTickCount();
+    return dwNow + 10000;
 }
 
 // 1.14d mac: 000f0eb2
@@ -6152,9 +6152,9 @@ void __stdcall FreeMessageLogDialog() {
 
 // 1.14d mac: 000f38fd
 void __stdcall ClearChatMessages() {
-    ScreenMessage_t* pSVar1;
-    for (pSVar1 = gTextState.tScreenMessagesMaybe.pHead; pSVar1; pSVar1 = pSVar1->pNext) {
-      pSVar1->dwMessageExpiration = 0;
+    ScreenMessage_t* pScreenMessage;
+    for (pScreenMessage = gTextState.tScreenMessagesMaybe.pHead; pScreenMessage; pScreenMessage = pScreenMessage->pNext) {
+      pScreenMessage->dwMessageExpiration = 0;
     }
 }
 
@@ -6378,8 +6378,8 @@ static int __stdcall sUpdateScrollingText(int32_t bClose, D2TextBoxStrc * pTextB
     }
 
     gTextState.pTextScrollBoxBuffer = 0;
-    BOOL BVar1 = sDrawScrollingTextBox(pTextBox);
-    if (BVar1) {
+    BOOL bDrawDone = sDrawScrollingTextBox(pTextBox);
+    if (bDrawDone) {
       gTextState.bTextScrollBoxAnimating = 1;
       if (!gTextState.nTextNpcInteractGuid && gpTextScrollingBox) {
         FreeTextBox(gpTextScrollingBox);

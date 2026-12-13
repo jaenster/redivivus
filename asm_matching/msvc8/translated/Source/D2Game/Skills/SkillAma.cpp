@@ -448,7 +448,7 @@ BOOL __fastcall SrvDoFuncJab(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills 
 // 1.14d mac: 00246e75
 BOOL __fastcall SrvDoFuncMultipleShot(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     uint32_t nWeaponClass;
-    int iVar1;
+    int nExtraArrows;
     eD2Skills nSideCount;
     D2SkillArgStrc sSkillArg;
     eD2Skills nCenterCount;
@@ -543,12 +543,12 @@ BOOL __fastcall SrvDoFuncMultipleShot(::SGAMEDATA * pGame, D2UnitStrc * pUnit, e
       }
 
       sSkillArg.nFlags |= 0x10000;
-      iVar1 = nArrowSpread - nSideCount - nCenterCount;
-      if (iVar1 <= 0) {
+      nExtraArrows = nArrowSpread - nSideCount - nCenterCount;
+      if (nExtraArrows <= 0) {
         return 1;
       }
 
-      for (int i = 0; i < iVar1; i++) {
+      for (int i = 0; i < nExtraArrows; i++) {
         sSkillArg.nUnitX = nTargetX;
         sSkillArg.nUnitY = nTargetY;
         MISSILES::Missiles::CreatingMissile(pGame, &sSkillArg);

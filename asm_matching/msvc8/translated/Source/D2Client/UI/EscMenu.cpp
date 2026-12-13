@@ -58743,8 +58743,8 @@ void __fastcall SliderApplyNpcSpeech(D2EscMenuItemStrc * pItem, D2UIMouseMsgStrc
 void __fastcall SliderLoadAndApplyNpcSpeech(D2EscMenuItemStrc * pItem, D2UIMouseMsgStrc * pMsg) {
     int nNpcSpeech = D2Sound::Src::D2SoundFast::GetNpcSpeech();
     pItem->nImageIndex = nNpcSpeech;
-    BOOL BVar1 = GAME::Sound::IsInitialized2();
-    if (!BVar1) {
+    BOOL bIsInitialized = GAME::Sound::IsInitialized2();
+    if (!bIsInitialized) {
       return;
     }
 
@@ -58861,8 +58861,8 @@ void __fastcall SliderApplyPerspective(D2EscMenuItemStrc * pItem, D2UIMouseMsgSt
 void __fastcall SliderLoadAndApplyPerspective(D2EscMenuItemStrc * pItem, D2UIMouseMsgStrc * pMsg) {
     int32_t* pnOut = (int32_t*)&pItem->nImageIndex;
     Storm::Source::SReg::SRegLoadValue("Diablo II", "Perspective", 0, pnOut);
-    BOOL BVar1 = D2gfx::D2GFX::GetPerspectiveCapable();
-    if (BVar1) {
+    BOOL bPerspectiveCapable = D2gfx::D2GFX::GetPerspectiveCapable();
+    if (bPerspectiveCapable) {
       Storm::Source::SReg::SRegSaveValue("Diablo II", "Perspective", 0, *pnOut);
       D2gfx::D2GFX::SetPerspective(*pnOut);
       GAME::View::SetViewRectangleSize(GAME::Game::D2GameView, 0, 0, SpellSel::WindowSizeX, ui::WindowSizeY);
@@ -59022,12 +59022,12 @@ static int32_t sGetItemIndexFromMouseY(int32_t nParam) {
 }
 
 static void SelectItemFromMouseY(int32_t nMouseY) {
-    int32_t iVar1 = sGetItemIndexFromMouseY(nMouseY);
-    if (iVar1 == -1) {
+    int32_t nItemIndex = sGetItemIndexFromMouseY(nMouseY);
+    if (nItemIndex == -1) {
       return;
     }
 
-    gnEscMenuSelectedIndex = iVar1;
+    gnEscMenuSelectedIndex = nItemIndex;
 }
 
 static void __stdcall ClickMenuItem(D2UIMouseMsgStrc * pMsg) {
@@ -59121,13 +59121,13 @@ static void sHandleSliderDrag(int32_t nMouseX, int32_t nMouseY) {
 void __stdcall InputEscMenuMouseDown(D2UIMouseMsgStrc * pMsg) {
     uint32_t nMouseX;
     uint32_t nMouseY = (uint32_t)pMsg->uLParam.sMousePos.nMouseY;
-    uint32_t uVar1 = pMsg->uLParam.sMousePos.nMouseX;
+    uint32_t nMouseXPos = pMsg->uLParam.sMousePos.nMouseX;
     int32_t nHitIndex = sGetItemIndexFromMouseY(nMouseY);
     if (nHitIndex != -1) {
       gnEscMenuSelectedIndex = nHitIndex;
     }
 
-    sHandleSliderDrag(uVar1, nMouseY);
+    sHandleSliderDrag(nMouseXPos, nMouseY);
     gbEscMenuSliderDragging = 1;
     pMsg->bHandled = 1;
     pMsg->dwResult = 0;
@@ -59714,8 +59714,8 @@ void __fastcall SwitchToExpansionSaveExitMenu(D2EscMenuItemStrc * pItem, D2UIMou
 
 // 1.14d mac: 000dbdd4
 void __fastcall ShowControlConfig(D2EscMenuItemStrc * pItem, D2UIMouseMsgStrc * pMsg) {
-    BOOL BVar1 = ui::GetUIFlag(UI_ESCMENU);
-    if (BVar1) {
+    BOOL bEscMenuOpen = ui::GetUIFlag(UI_ESCMENU);
+    if (bEscMenuOpen) {
       ui::SetUIFlag(UI_ESCMENU, UI_RESET, 0);
     }
 

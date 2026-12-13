@@ -355,17 +355,17 @@ template<> inline void TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>>::D
     TSLink<::SGAMEDATA>* pNext;
     uint32_t nIndex = 0;
     if (this->m_count > 0) {
-      TSLink<::SGAMEDATA>* pTVar1;
+      TSLink<::SGAMEDATA>* pLink;
       do {
         pSlot = &this->m_data[nIndex];
         pSlot->UnlinkAll();
-        pTVar1 = &pSlot->m_terminator;
-        pNext = pTVar1->m_prevlink;
+        pLink = &pSlot->m_terminator;
+        pNext = pLink->m_prevlink;
         if (pNext) {
-          *(TSLink<::SGAMEDATA>**)D2_StormNextLink(pTVar1, -1) = pNext;
-          pTVar1->m_prevlink->m_next = pTVar1->m_next;
-          pTVar1->m_prevlink = 0;
-          pTVar1->m_next = 0;
+          *(TSLink<::SGAMEDATA>**)D2_StormNextLink(pLink, -1) = pNext;
+          pLink->m_prevlink->m_next = pLink->m_next;
+          pLink->m_prevlink = 0;
+          pLink->m_next = 0;
         }
 
         nIndex++;

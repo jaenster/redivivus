@@ -253,25 +253,25 @@ BOOL __stdcall Push(D2ControlMsg * pScrollbar) {
 
 // 1.14d mac: 0004cc06 D2Win::Src::D2WinScrollbar::Mouse
 BOOL __stdcall Mouse(D2ControlMsg * pScrollbar) {
-    D2ControlStrc* pDVar1 = pScrollbar->pControl;
-    if (pDVar1->neD2FormType != FORM_Scrollbar) {
+    D2ControlStrc* pControl = pScrollbar->pControl;
+    if (pControl->neD2FormType != FORM_Scrollbar) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1b0);
       exit(-1);
     }
-    // pDVar1[1] is the 0x40 bytes past the control header: bUpArrowPressed, bDownArrowPressed and
+    // pControl[1] is the 0x40 bytes past the control header: bUpArrowPressed, bDownArrowPressed and
     // nWheelLockFlag in 32 bits. On 64-bit the header is wider and pDC6 is 8 bytes, which also
     // cleared nMaxValue, so the fields are named instead.
 #if D2_ARCH_X86
-    if (!pDVar1[1].neD2FormType && !pDVar1[1].pDC6 && !pDVar1[1].dwSizeY) {
+    if (!pControl[1].neD2FormType && !pControl[1].pDC6 && !pControl[1].dwSizeY) {
       return 0;
     }
 
-    pDVar1[1].neD2FormType = 0;
-    pDVar1[1].pDC6 = 0;
-    pDVar1[1].dwSizeY = 0;
+    pControl[1].neD2FormType = 0;
+    pControl[1].pDC6 = 0;
+    pControl[1].dwSizeY = 0;
     return 1;
 #else
-    ::D2WinScrollbar* pBar = (::D2WinScrollbar*)pDVar1;
+    ::D2WinScrollbar* pBar = (::D2WinScrollbar*)pControl;
     if (!pBar->bUpArrowPressed && !pBar->bDownArrowPressed && !pBar->nWheelLockFlag) {
       return 0;
     }

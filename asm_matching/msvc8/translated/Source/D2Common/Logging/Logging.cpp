@@ -49,7 +49,7 @@ static void __fastcall StoreLogging(FILE * pFile, uint32_t nThreadId, uint32_t n
       nLen = Storm::Source::SSTR::SStrPrintf(szLogLineBuf, sizeof(szLogLineBuf), "%02u:%02u:%02u.%03u\t", (uint32_t)sLocalTime.wHour, (uint32_t)sLocalTime.wMinute, (uint32_t)sLocalTime.wSecond, (uint32_t)sLocalTime.wMilliseconds);
       pszWrite = szLogLineBuf + nLen;
       nRemaining = 500 - nLen;
-      nLen = Storm::Source::SSTR::SStrPrintf(pszWrite, nRemaining, "%01lu\t%01lu\t%01lu\t%02lu\t%.50s\t%.5lu\t", nThreadId, nLogLevel, nComponent, nSubsystem, szContext, nSequence);
+      nLen = Storm::Source::SSTR::SStrPrintf(pszWrite, nRemaining, "%01lu\t%01lu\t%01lu\t%02lu\t%.50s\t%.5lu\t", (unsigned long)nThreadId, (unsigned long)nLogLevel, (unsigned long)nComponent, (unsigned long)nSubsystem, szContext, (unsigned long)nSequence);
       pszWrite += nLen;
       nRemaining -= nLen;
       nLen = Storm::Source::SSTR::SStrVPrintf(pszWrite, nRemaining, szFormat, pArgs);

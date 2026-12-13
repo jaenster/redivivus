@@ -712,8 +712,8 @@ void __stdcall UnwindDestructor() {
 
 }
 
-int __fastcall Unknown1(int param_1) {
-    return param_1 + 8;
+int __fastcall Unknown1(int nBase) {
+    return nBase + 8;
 }
 
 // Element ctor/dtor for the eh-vector iterator over aTaskQueueCriticalSections.
@@ -1070,24 +1070,24 @@ void * __fastcall TSLinkNext(StormLinkStrc * pLink) {
 }
 
 void __fastcall LinkedListUnlinkSelf(StormLinkStrc * pNode) {
-    StormLinkStrc** piVar3;
-    StormLinkStrc* pSVar1 = pNode->pPrevLink;
-    if (!pSVar1) {
+    StormLinkStrc** ppPrevSlot;
+    StormLinkStrc* pPrevLink = pNode->pPrevLink;
+    if (!pPrevLink) {
       return;
     }
 
-    piVar3 = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
-    *piVar3 = pSVar1;
+    ppPrevSlot = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
+    *ppPrevSlot = pPrevLink;
     pNode->pPrevLink->pNext = pNode->pNext;
     pNode->pPrevLink = 0;
     pNode->pNext = 0;
 }
 
 intptr_t __fastcall TSListInitTerminator(StormLinkedListStrc * pList) {
-    StormLinkStrc* pSVar1 = &pList->head;
-    pSVar1->pPrevLink = pSVar1;
-    pList->head.pNext = ~(uintptr_t)pSVar1;
-    return ~(uintptr_t)pSVar1;
+    StormLinkStrc* pHeadLink = &pList->head;
+    pHeadLink->pPrevLink = pHeadLink;
+    pList->head.pNext = ~(uintptr_t)pHeadLink;
+    return ~(uintptr_t)pHeadLink;
 }
 
 // 1.14d mac: 002efd72

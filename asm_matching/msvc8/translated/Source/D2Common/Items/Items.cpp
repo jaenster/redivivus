@@ -888,10 +888,10 @@ BOOL __stdcall Getb2Handed(uint32_t nClassId) {
 // Returns a full 32-bit value: every return path writes all of EAX (MOV EAX,imm32 / XOR EAX,EAX / MOVZX EAX,<narrow>).
 BOOL __stdcall IsTwoHanded(D2UnitStrc * pUnit) {
     if (pUnit && UnitGetType(pUnit) == UNIT_ITEM) {
-      BOOL BVar1;
+      BOOL bIsTwoHanded;
       int nClassId = UnitGetClass(pUnit);
-      BVar1 = Getb2Handed(nClassId);
-      return BVar1;
+      bIsTwoHanded = Getb2Handed(nClassId);
+      return bIsTwoHanded;
     }
 
     return 0;
@@ -989,7 +989,7 @@ using ::D2Common::Units::GetClassIdInline;
 // 1.14d mac: 00171932
 BOOL __stdcall InventoryCheckIfItemCanBeAutoBelted(D2InventoryStrc * pInventory, D2UnitStrc * pUnit) {
     D2ItemsTxt* pItemsTxt;
-    BOOL BVar1;
+    BOOL bCanAutoBelt;
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x9a6);
       exit(-1);
@@ -1003,8 +1003,8 @@ BOOL __stdcall InventoryCheckIfItemCanBeAutoBelted(D2InventoryStrc * pInventory,
         exit(-1);
       }
       if (pItemsTxt->bAutoBelt == '\0') {
-        BVar1 = INVENTORY::Inventory::CanAutoBeltItem(pInventory, pUnit);
-        if (BVar1 == -1) {
+        bCanAutoBelt = INVENTORY::Inventory::CanAutoBeltItem(pInventory, pUnit);
+        if (bCanAutoBelt == -1) {
           return 0;
         }
       }
@@ -1556,7 +1556,7 @@ uint32_t __stdcall GetItemsTxtGemApplyType(D2UnitStrc * pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf3d);
       exit(-1);
     } else {
-      uint32_t uVar1;
+      uint32_t nApplyType;
       if (UnitGetType(pUnit) != UNIT_ITEM) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf3e);
         exit(-1);
@@ -1564,8 +1564,8 @@ uint32_t __stdcall GetItemsTxtGemApplyType(D2UnitStrc * pUnit) {
 
       {
         int nClassId = UnitGetClass(pUnit);
-        uVar1 = GetGemApplyType(nClassId);
-        return uVar1;
+        nApplyType = GetGemApplyType(nClassId);
+        return nApplyType;
       }
     }
 }
@@ -1884,7 +1884,7 @@ int32_t __stdcall CheckItemsTxtTransmogrify(D2UnitStrc * pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1162);
       exit(-1);
     } else {
-      BOOL BVar1;
+      BOOL bCanTransmogrify;
       if (UnitGetType(pUnit) != UNIT_ITEM) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1163);
         exit(-1);
@@ -1892,8 +1892,8 @@ int32_t __stdcall CheckItemsTxtTransmogrify(D2UnitStrc * pUnit) {
 
       {
         int nClassId = UnitGetClass(pUnit);
-        BVar1 = CheckTransmogrify(nClassId);
-        return BVar1;
+        bCanTransmogrify = CheckTransmogrify(nClassId);
+        return bCanTransmogrify;
       }
     }
 }
@@ -2085,9 +2085,9 @@ uint32_t __stdcall GetEquippedSetItemsMask(D2UnitStrc * pUnit, D2UnitStrc * pIte
 
     uint32_t nSetMask = 0;
     for (pCurItem = INVENTORY::Inventory::GetFirstItem(pUnitInventory); pCurItem; pCurItem = INVENTORY::Inventory::GetNextItem(pCurItem)) {
-      int32_t iVar1;
-      iVar1 = INVENTORY::Inventory::ItemGetItemDataD2InventoryGridType(pCurItem);
-      if (iVar1 == 3) {
+      int32_t nGridType;
+      nGridType = INVENTORY::Inventory::ItemGetItemDataD2InventoryGridType(pCurItem);
+      if (nGridType == 3) {
         pCarriedItem = INVENTORY::Inventory::GetCarriedItem(pCurItem);
         if (pCarriedItem && UnitGetType(pCarriedItem) == UNIT_ITEM && (bIncludeItem || pCarriedItem != pItem)) {
           nFileIndex = GetItemQuality(pCarriedItem);
@@ -2161,7 +2161,7 @@ static inline eInventoryPage GetContainingInventoryPageInline(D2UnitStrc * pUnit
 // Counts unidentified items in a player's inventory and equipped slots. Iterates all inventory slots; counts carried items on INVENTORY_GRID_TYPE_INVENTORY pages (INVPAGE_INVENTORY or INVPAGE_CUBE) and body-loc slots whose ITEMFLAG_IDENTIFIED is not set. Returns the count.
 // 1.14d mac: 00175d39
 int32_t __stdcall PlayerGetUnidentifiedItemsCount(D2UnitStrc * pUnit) {
-    int32_t iVar1;
+    int32_t nGridType;
     int32_t nCount = 0;
     D2InventoryStrc* pInventory = pUnit->pInventory;
     D2UnitStrc* pCurItem = INVENTORY::Inventory::GetFirstItem(pInventory);
@@ -2170,8 +2170,8 @@ int32_t __stdcall PlayerGetUnidentifiedItemsCount(D2UnitStrc * pUnit) {
       do {
         pCarriedItem = INVENTORY::Inventory::GetCarriedItem(pCurItem);
         if (!CheckItemFlagInline(pCarriedItem, ITEMFLAG_IDENTIFIED)) {
-          iVar1 = INVENTORY::Inventory::ItemGetItemDataD2InventoryGridType(pCurItem);
-          if (iVar1 == INVENTORY_GRID_TYPE_INVENTORY) {
+          nGridType = INVENTORY::Inventory::ItemGetItemDataD2InventoryGridType(pCurItem);
+          if (nGridType == INVENTORY_GRID_TYPE_INVENTORY) {
             if (GetTypeInline(pCarriedItem) == UNIT_ITEM) {
               if (GetContainingInventoryPageInline(pCarriedItem) == INVPAGE_INVENTORY) {
                 nCount++;
@@ -2179,7 +2179,7 @@ int32_t __stdcall PlayerGetUnidentifiedItemsCount(D2UnitStrc * pUnit) {
                 nCount++;
               }
             }
-          } else if (iVar1 == INVENTORY_GRID_TYPE_BODYLOC) {
+          } else if (nGridType == INVENTORY_GRID_TYPE_BODYLOC) {
             nCount++;
           }
         }
@@ -2455,7 +2455,7 @@ static int __stdcall sDeserializeItemHeader(int32_t bIsOnGround, uint32_t nFileV
 // Reads one item stat from a bit-buffer during .d2s / stash deserialization. Applies legacy file-version fixups (versions below 0x58/0x5a/0x5d remap specific stats and narrow their bit-widths), reads the param-lo nibble if the stat has a size field, then calls D2AddStatToStatsListEx to append the decoded stat to pStatList.
 // 1.14d mac: 0017b1c1
 static void __stdcall sDeserializeSingleStat(D2BitBufferStrc * pBitBuffer, D2StatListExStrc * pStatList, D2ItemStatCostTxt * pItemStatCost, eD2UnitStat eUnitStat, uint32_t nFileVersion, int32_t nStatIndex) {
-    uint32_t uVar1;
+    uint32_t nRawValue;
     int32_t nSaveParamBits = pItemStatCost->saveAdd[nStatIndex + 2];
     uint32_t nSaveBits = (uint32_t)pItemStatCost->saveBits[nStatIndex];
     int32_t nSaveAdd = pItemStatCost->saveAdd[nStatIndex];
@@ -2539,12 +2539,12 @@ static void __stdcall sDeserializeSingleStat(D2BitBufferStrc * pBitBuffer, D2Sta
     }
 
     if (nSaveParamBits > 0) {
-      uVar1 = Fog::BitBuffer::ReadUnsigned(pBitBuffer, nSaveParamBits);
-      nParamLo = (uint16_t)uVar1;
+      nRawValue = Fog::BitBuffer::ReadUnsigned(pBitBuffer, nSaveParamBits);
+      nParamLo = (uint16_t)nRawValue;
     }
 
-    uVar1 = Fog::BitBuffer::ReadUnsigned(pBitBuffer, nSaveBits);
-    Stats::StatsEx::D2AddStatToStatsListEx(pStatList, eUnitStat, uVar1 - nSaveAdd << D2_SHIFT_COUNT(pItemStatCost->valshift), nParamLo);
+    nRawValue = Fog::BitBuffer::ReadUnsigned(pBitBuffer, nSaveBits);
+    Stats::StatsEx::D2AddStatToStatsListEx(pStatList, eUnitStat, nRawValue - nSaveAdd << D2_SHIFT_COUNT(pItemStatCost->valshift), nParamLo);
 }
 
 // Deserializes the header fields of a D2 item from a packed bit-stream into a D2UnitDataItemDetailsStrc. Reads flags (32 bits), skips 10 bits (version + destination prefix), decodes the 3-bit destination: if stored/socketed (3 or 5) reads 16-bit x/y grid coords; otherwise reads body-loc, x, y, and inventory page. Handles the BODYPART (ear) special case for the item code tag, applies a legacy "nec " -> "neg " fixup for saves pre-version 0x5D, converts the 4-char code to a classId, and reads the socket count for non-compact non-crude items.
@@ -3601,7 +3601,7 @@ static void __stdcall sResolvePercentStatToBaseValue(eD2UnitStat nRecipeType, D2
     uint32_t bIsType;
     int32_t nCurStat;
     int nValue;
-    int32_t iVar1;
+    int32_t bThrowable;
     int nClassId;
     uint8_t nTxtMax;
     int* pnClassId = &nClassId;
@@ -3645,8 +3645,8 @@ static void __stdcall sResolvePercentStatToBaseValue(eD2UnitStat nRecipeType, D2
         }
 
         nCurStat = Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_item_throw_maxdamage, 0);
-        iVar1 = GetTxtItemTypesThrowable(pUnit);
-        if (iVar1) {
+        bThrowable = GetTxtItemTypesThrowable(pUnit);
+        if (bThrowable) {
           nTxtMax = pItemsTxt->nMaxMisDam;
           if (nTxtMax && nCurStat < (int)(uint32_t)nTxtMax) {
             Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_item_throw_maxdamage, (uint32_t)nTxtMax, 0);
@@ -3674,8 +3674,8 @@ static void __stdcall sResolvePercentStatToBaseValue(eD2UnitStat nRecipeType, D2
         }
 
         nCurStat = Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_item_throw_mindamage, 0);
-        iVar1 = GetTxtItemTypesThrowable(pUnit);
-        if (iVar1) {
+        bThrowable = GetTxtItemTypesThrowable(pUnit);
+        if (bThrowable) {
           nTxtMax = pItemsTxt->nMinMisDam;
           if (nTxtMax && nCurStat < (int)(uint32_t)nTxtMax) {
             Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_item_throw_mindamage, (uint32_t)nTxtMax, 0);
@@ -5399,7 +5399,7 @@ int32_t __stdcall CalcRepairAllCost(::SGAMEDATA * unk, D2UnitStrc * pPlayer, int
     uint32_t bCanRepair;
     int32_t nRepairCost;
     int nMaxStack;
-    BOOL BVar1;
+    BOOL bTemp;
     int nCurStack;
     BOOL nChargedCount;
     BOOL bRepairNeeded;
@@ -5431,8 +5431,8 @@ int32_t __stdcall CalcRepairAllCost(::SGAMEDATA * unk, D2UnitStrc * pPlayer, int
           }
         }
 
-        BVar1 = sIsReplenishable(pItem);
-        if (BVar1) {
+        bTemp = sIsReplenishable(pItem);
+        if (bTemp) {
           nMaxStack = GetMaxStack(pItem);
           nCurStack = Stats::StatsEx::StatsGetCurrentStat(pItem, UNITSTAT_quantity, 0);
           if (nCurStack < nMaxStack) {
@@ -5441,8 +5441,8 @@ int32_t __stdcall CalcRepairAllCost(::SGAMEDATA * unk, D2UnitStrc * pPlayer, int
         }
 
         nChargedCount = 0;
-        BVar1 = CheckChargedSkillFullyCharged(pItem, &nChargedCount);
-        if (BVar1 && !nChargedCount || bRepairNeeded) {
+        bTemp = CheckChargedSkillFullyCharged(pItem, &nChargedCount);
+        if (bTemp && !nChargedCount || bRepairNeeded) {
           nRepairCost = CalcTransactionCost(pPlayer, pItem, nDifficulty, pBitBuffer, nNpcId, 3);
           nTotalCost += nRepairCost;
           if (pfnCallback) {

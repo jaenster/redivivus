@@ -1777,19 +1777,19 @@ void __stdcall ErrorManagerServiceControlHandler(int32_t nServiceControl) {
 static BOOL OpenDiablo2Service(SC_HANDLE * phSCManager, SC_HANDLE * phService) {
     *phService = (SC_HANDLE)0x0;
     *phSCManager = (SC_HANDLE)0x0;
-    DWORD DVar1 = GetVersion();
-    if (DVar1 & 0x80000000) {
+    DWORD dwVersion = GetVersion();
+    if (dwVersion & 0x80000000) {
       return 0;
     }
 
-    SC_HANDLE pSVar2 = OpenSCManagerA((LPCSTR)0x0, (LPCSTR)0x0, 0xf003f);
-    *phSCManager = pSVar2;
-    if (!pSVar2) {
+    SC_HANDLE hHandle = OpenSCManagerA((LPCSTR)0x0, (LPCSTR)0x0, 0xf003f);
+    *phSCManager = hHandle;
+    if (!hHandle) {
       return 0;
     }
 
-    pSVar2 = OpenServiceA(pSVar2, gszServiceName, 0xf01ff);
-    *phService = pSVar2;
+    hHandle = OpenServiceA(hHandle, gszServiceName, 0xf01ff);
+    *phService = hHandle;
     return 1;
 }
 

@@ -266,20 +266,20 @@ void __stdcall InitializeiInventoryPages() {
 
     BOOL bIsExpansion;
     bIsExpansion = GAME::Game::CheckExpansion();
-    int32_t iVar1;
-    iVar1 = D2Common::Units::GetInventoryRecordId(UNIT::Player::GetPlayerUnitUI(), '\0', bIsExpansion);
-    D2Common::DATATBLS::TokTbls::GetInvDimensions(iVar1, nScreenMode, &pInventoryScreenCoordinates);
-    D2Common::DATATBLS::TokTbls::GetGridDimensions(iVar1, nScreenMode, &pInventoryGridScreenCoordinated);
-    D2Common::DATATBLS::TokTbls::GetBodyDimensions(iVar1, nScreenMode, gaPlayerBodySlotScreenCoords + 4, BODY_rArm);
-    D2Common::DATATBLS::TokTbls::GetBodyDimensions(iVar1, nScreenMode, gaPlayerBodySlotScreenCoords + 3, BODY_torso);
-    D2Common::DATATBLS::TokTbls::GetBodyDimensions(iVar1, nScreenMode, gaPlayerBodySlotScreenCoords + 5, BODY_lArm);
-    D2Common::DATATBLS::TokTbls::GetBodyDimensions(iVar1, nScreenMode, gaPlayerBodySlotScreenCoords + 1, BODY_head);
-    D2Common::DATATBLS::TokTbls::GetBodyDimensions(iVar1, nScreenMode, gaPlayerBodySlotScreenCoords + 2, BODY_neck);
-    D2Common::DATATBLS::TokTbls::GetBodyDimensions(iVar1, nScreenMode, gaPlayerBodySlotScreenCoords + 6, BODY_lHand);
-    D2Common::DATATBLS::TokTbls::GetBodyDimensions(iVar1, nScreenMode, gaPlayerBodySlotScreenCoords + 7, BODY_rHand);
-    D2Common::DATATBLS::TokTbls::GetBodyDimensions(iVar1, nScreenMode, gaPlayerBodySlotScreenCoords + 8, BODY_belt);
-    D2Common::DATATBLS::TokTbls::GetBodyDimensions(iVar1, nScreenMode, gaPlayerBodySlotScreenCoords + 9, BODY_feet);
-    D2Common::DATATBLS::TokTbls::GetBodyDimensions(iVar1, nScreenMode, gaPlayerBodySlotScreenCoords + 10, BODY_gloves);
+    int32_t nInvRecordId;
+    nInvRecordId = D2Common::Units::GetInventoryRecordId(UNIT::Player::GetPlayerUnitUI(), '\0', bIsExpansion);
+    D2Common::DATATBLS::TokTbls::GetInvDimensions(nInvRecordId, nScreenMode, &pInventoryScreenCoordinates);
+    D2Common::DATATBLS::TokTbls::GetGridDimensions(nInvRecordId, nScreenMode, &pInventoryGridScreenCoordinated);
+    D2Common::DATATBLS::TokTbls::GetBodyDimensions(nInvRecordId, nScreenMode, gaPlayerBodySlotScreenCoords + 4, BODY_rArm);
+    D2Common::DATATBLS::TokTbls::GetBodyDimensions(nInvRecordId, nScreenMode, gaPlayerBodySlotScreenCoords + 3, BODY_torso);
+    D2Common::DATATBLS::TokTbls::GetBodyDimensions(nInvRecordId, nScreenMode, gaPlayerBodySlotScreenCoords + 5, BODY_lArm);
+    D2Common::DATATBLS::TokTbls::GetBodyDimensions(nInvRecordId, nScreenMode, gaPlayerBodySlotScreenCoords + 1, BODY_head);
+    D2Common::DATATBLS::TokTbls::GetBodyDimensions(nInvRecordId, nScreenMode, gaPlayerBodySlotScreenCoords + 2, BODY_neck);
+    D2Common::DATATBLS::TokTbls::GetBodyDimensions(nInvRecordId, nScreenMode, gaPlayerBodySlotScreenCoords + 6, BODY_lHand);
+    D2Common::DATATBLS::TokTbls::GetBodyDimensions(nInvRecordId, nScreenMode, gaPlayerBodySlotScreenCoords + 7, BODY_rHand);
+    D2Common::DATATBLS::TokTbls::GetBodyDimensions(nInvRecordId, nScreenMode, gaPlayerBodySlotScreenCoords + 8, BODY_belt);
+    D2Common::DATATBLS::TokTbls::GetBodyDimensions(nInvRecordId, nScreenMode, gaPlayerBodySlotScreenCoords + 9, BODY_feet);
+    D2Common::DATATBLS::TokTbls::GetBodyDimensions(nInvRecordId, nScreenMode, gaPlayerBodySlotScreenCoords + 10, BODY_gloves);
     D2Common::DATATBLS::TokTbls::GetInvDimensions(0xd, nScreenMode, &pHirelingScreenCoordinates);
     D2Common::DATATBLS::TokTbls::GetGridDimensions(0xd, nScreenMode, &pHirelingGridScreenCoordinates);
     D2Common::DATATBLS::TokTbls::GetBodyDimensions(0xd, nScreenMode, gaHirelingBodySlotScreenCoords + 4, BODY_rArm);
@@ -314,9 +314,9 @@ void __stdcall InitializeiInventoryPages() {
         pNpc = UNIT::CUnit::UnitGetFromId(nInteractedNpcGUID, UNIT_MONSTER);
         if (pNpc) {
           bIsExpansion = GAME::Game::CheckExpansion();
-          iVar1 = D2Common::Units::GetInventoryRecordId(pNpc, '\0', bIsExpansion);
-          D2Common::DATATBLS::TokTbls::GetInvDimensions(iVar1, nScreenMode, &pNpcInventoryScreenCoordinates);
-          D2Common::DATATBLS::TokTbls::GetGridDimensions(iVar1, nScreenMode, &pNpcInventoryGridScreenCoordinates);
+          nInvRecordId = D2Common::Units::GetInventoryRecordId(pNpc, '\0', bIsExpansion);
+          D2Common::DATATBLS::TokTbls::GetInvDimensions(nInvRecordId, nScreenMode, &pNpcInventoryScreenCoordinates);
+          D2Common::DATATBLS::TokTbls::GetGridDimensions(nInvRecordId, nScreenMode, &pNpcInventoryGridScreenCoordinates);
           gbInvNpcScreenCoordsInitialized = 1;
         }
       }
@@ -1480,7 +1480,7 @@ static void __stdcall sFormatQuantityText(D2ItemsTxt * pQualityRecord, uint16_t 
     uint16_t* pwLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(0xd86);
     D2Lang::Unicode::UNISYS::strcpy(wszText, pwLocaleStr);
     nQuantity = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_quantity, 0);
-    Storm::Source::SSTR::SStrPrintf(szNumBuffer, 10, "%ld", nQuantity);
+    Storm::Source::SSTR::SStrPrintf(szNumBuffer, 10, "%ld", D2_LONG_ARG(nQuantity));
     D2Lang::Unicode::UNISYS::win2Unicode(wszNumBuffer, szNumBuffer, _countof(wszNumBuffer) - 1);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, pwColorPrefix);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, wszNumBuffer);
@@ -2106,7 +2106,7 @@ static void sAppendQuanity(uint16_t * wszText, D2UnitStrc * pUnit) {
 
     D2Lang::Unicode::UNISYS::strcpy(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xd86));
     nQuantity = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_quantity, 0);
-    Storm::Source::SSTR::SStrPrintf(PrintfBuffer, 10, "%ld", nQuantity);
+    Storm::Source::SSTR::SStrPrintf(PrintfBuffer, 10, "%ld", D2_LONG_ARG(nQuantity));
     D2Lang::Unicode::UNISYS::win2Unicode(wszTempBuffer, PrintfBuffer, _countof(wszTempBuffer) - 1);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, pwColorPrefix);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, wszTempBuffer);
@@ -2389,7 +2389,7 @@ static void __stdcall sFormatItemSpellDescText(D2UnitStrc * pItem, D2ItemsTxt * 
         }
 
         D2Lang::Unicode::UNISYS::strcpy(wszText, D2Lang::StrTable::strtable::GetLocaleString(pItemsTxt->wSpellDescStr));
-        Storm::Source::SSTR::SStrPrintf(szValueAscii, 10, "%ld", nValue);
+        Storm::Source::SSTR::SStrPrintf(szValueAscii, 10, "%ld", D2_LONG_ARG(nValue));
         D2Lang::Unicode::UNISYS::win2Unicode(wszValueBuf, szValueAscii, _countof(wszValueBuf) - 1);
         D2Lang::Unicode::UNISYS::toUnicode(wszText, pwszSpace);
         D2Lang::Unicode::UNISYS::toUnicode(wszText, wszValueBuf);
@@ -2400,7 +2400,7 @@ static void __stdcall sFormatItemSpellDescText(D2UnitStrc * pItem, D2ItemsTxt * 
         Fog::File::CONTAINER_InitializeBuffer(wszValueBuf, 2, 10, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
         int32_t nValue = (int32_t)D2Common::ITEMS::Items::EvaluateItemFormula(pPlayer, pItem, pItemsTxt->dwCalc[0]);
         D2Lang::Unicode::UNISYS::strcpy(wszText, D2Lang::StrTable::strtable::GetLocaleString(pItemsTxt->wSpellDescStr));
-        Storm::Source::SSTR::SStrPrintf(szValueAscii, 10, "%ld", nValue);
+        Storm::Source::SSTR::SStrPrintf(szValueAscii, 10, "%ld", D2_LONG_ARG(nValue));
         D2Lang::Unicode::UNISYS::win2Unicode(wszValueBuf, szValueAscii, _countof(wszValueBuf) - 1);
         D2Lang::Unicode::UNISYS::toUnicode(wszText, pwszSpace);
         D2Lang::Unicode::UNISYS::toUnicode(wszText, wszValueBuf);
@@ -6905,7 +6905,7 @@ void __stdcall ShowTransmogrifyTooltip() {
     // Separate locals let the compiler reorder them, so the run is one struct.
     struct __frame0_t {
       uint16_t wszFullTooltip;
-      uint8_t local_110e[2046];
+      uint8_t auContainerBuf[2046];
       uint16_t wszTextBuffer[1024];
       uint16_t wszItemName[128];
       int iTextWidth;
@@ -6960,7 +6960,7 @@ void __stdcall ShowTransmogrifyTooltip() {
         ui::MoveArgumentToEAX(__frame0.wszItemName);
         D2Lang::Unicode::UNISYS::toUnicode(__frame0.wszTextBuffer, __frame0.wszItemName);
         __frame0.wszFullTooltip = L'\0';
-        Fog::File::CONTAINER_InitializeBuffer(__frame0.local_110e, 2, 0x3ff, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
+        Fog::File::CONTAINER_InitializeBuffer(__frame0.auContainerBuf, 2, 0x3ff, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
         if (g_nCurrentInventoryPage - 1U <= 8) {
           sFormatItemTooltipWithCost(__frame0.wszTextBuffer, &__frame0.wszFullTooltip);
         } else {

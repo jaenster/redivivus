@@ -472,7 +472,7 @@ int32_t __fastcall GetPalShiftIndex(D2UnitStrc * pUnit) {
 // 1.14d mac: 000fe78a
 BOOL __fastcall WarpIsPointInClickArea(D2UnitStrc * pUnit, int32_t nClickX, int32_t nClickY) {
     int nAreaLeft;
-    int iVar1;
+    int nAreaTop;
     int nPosY;
     int32_t nPosX;
     if (UnitGetType(pUnit) != UNIT_WARP) {
@@ -487,8 +487,8 @@ BOOL __fastcall WarpIsPointInClickArea(D2UnitStrc * pUnit, int32_t nClickX, int3
       nPosY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
       D2Common::Drlg::Transform::CoordsMapToScreen(&nPosX, &nPosY);
       nAreaLeft = pShadowBounds->SelectX + nPosX;
-      iVar1 = pShadowBounds->SelectY + nPosY;
-      if (nClickX >= nAreaLeft && nClickY >= iVar1 && nClickX <= pShadowBounds->SelectDX + nAreaLeft && nClickY <= pShadowBounds->SelectDY + iVar1) {
+      nAreaTop = pShadowBounds->SelectY + nPosY;
+      if (nClickX >= nAreaLeft && nClickY >= nAreaTop && nClickX <= pShadowBounds->SelectDX + nAreaLeft && nClickY <= pShadowBounds->SelectDY + nAreaTop) {
         return 1;
       }
     }
@@ -1587,7 +1587,7 @@ void __fastcall TeleportUnitToPosition(D2UnitStrc * pUnit, int32_t nX, int32_t n
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x166);
       exit(-1);
     } else {
-      uint8_t bVar1;
+      uint8_t bNoPer;
       if (!(!nXSaved || !nY || pRoom)) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x168);
         exit(-1);
@@ -1642,9 +1642,9 @@ void __fastcall TeleportUnitToPosition(D2UnitStrc * pUnit, int32_t nX, int32_t n
         if (pRoom) {
           D2Common::DUNGEON::Dungeon::UpdatePops(pRoom, nXSaved, nY, (uint32_t)(pCurrentRoom != pRoom));
           eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
-          bVar1 = D2Common::DATATBLS::LvlTbls::GetNoPer(eLevelId);
-          BOOL bNotVar1 = !bVar1;
-          D2gfx::D2GFX::SetPerspectiveCapable(bNotVar1);
+          bNoPer = D2Common::DATATBLS::LvlTbls::GetNoPer(eLevelId);
+          BOOL bPerspectiveCapable = !bNoPer;
+          D2gfx::D2GFX::SetPerspectiveCapable(bPerspectiveCapable);
           if (pCurrentRoom) {
             eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pCurrentRoom);
 #if D2_ARCH_X86
@@ -2073,11 +2073,11 @@ static void RemoveObject(int32_t nUnitGUID, eD2UnitType eUnitType, D2UnitStrc * 
     }
 
     while (UnitGetId(pUnit) != nUnitGUID || UnitGetType(pUnit) != eUnitType) {
-      D2UnitStrc** ppDVar1;
-      ppDVar1 = &pUnit->pListNext;
+      D2UnitStrc** ppListNext;
+      ppListNext = &pUnit->pListNext;
       pPrevUnit = pUnit;
-      pUnit = *ppDVar1;
-      if (!*ppDVar1) {
+      pUnit = *ppListNext;
+      if (!*ppListNext) {
         return;
       }
     }

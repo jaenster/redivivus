@@ -886,8 +886,8 @@ BOOL __stdcall IsDirectSoundAvailable() {
       return 0;
     }
 
-    DWORD DVar1 = D2Sound::GetPrimaryBufferModeFlag();
-    return DVar1;
+    DWORD dwPrimaryBufferMode = D2Sound::GetPrimaryBufferModeFlag();
+    return dwPrimaryBufferMode;
 }
 
 // 1.14d mac: 000945e7
@@ -896,8 +896,8 @@ BOOL __stdcall IsEaxAvailable() {
       return 0;
     }
 
-    DWORD DVar1 = D2Sound::GetSound3DFlag();
-    return DVar1;
+    DWORD dwSound3DFlag = D2Sound::GetSound3DFlag();
+    return dwSound3DFlag;
 }
 
 }} // namespace D2Client::Sound

@@ -98,7 +98,7 @@ int GetLvlPrestTxtCount() {
 // Builds the 142-column field-descriptor table for Levels.txt (palette/act/teleport flags, monster levels and densities per difficulty, object groups/probabilities, the mon/nmon/umon/cmon spawn lists and their counts, themes, sound env, waypoint, and the LevelName/LevelWarp/EntryFile strings) and compiles it into sgtDataTable.pTxtLevels via CompileTxt (row stride 0x220). Halts via Fog ErrorManager if more than 0x3ff levels. Post-compile per level row: converts LevelName/LevelWarp keys to wide strings via the string table, and counts the populated entries in the mon/nmon/umon lists (terminated by a negative id, max 0x19), storing the three counts in bytes preceding the mon array. __fastcall, pMemory = data-table pool. Called once at data-table load.
 // 1.14d mac: 00144de6
 void __fastcall AllocTxtLevels(D2PoolManagerStrc * pMemory) {
-    uint16_t* pWVar2;
+    uint16_t* pwszLevelName;
     int nMonCount;
     short int* pMonEntry;
     int iLevelIdx;
@@ -259,21 +259,21 @@ void __fastcall AllocTxtLevels(D2PoolManagerStrc * pMemory) {
     }
 
     do {
-      D2LevelsTxt* pDVar1;
-      pDVar1 = MonsterTbls::sgtDataTable.pTxtLevels;
-      /* Convert string to widestring */ pWVar2 = (uint16_t*)&MonsterTbls::sgtDataTable.pTxtLevels[i].wszLevelName[0];
-      memset(pWVar2, 0, sizeof(MonsterTbls::sgtDataTable.pTxtLevels[i].wszLevelName));
-      memset((void*)&pDVar1[i].wszLevelWarp[0], 0, sizeof(pDVar1[i].wszLevelWarp));
-      D2Lang::Unicode::UNISYS::strncpy(pWVar2, D2Lang::StrTable::strtable::GetStringByKey((uint8_t*)&pDVar1[i].LevelName[0]), 0x28);
+      D2LevelsTxt* pLevelTxt;
+      pLevelTxt = MonsterTbls::sgtDataTable.pTxtLevels;
+      /* Convert string to widestring */ pwszLevelName = (uint16_t*)&MonsterTbls::sgtDataTable.pTxtLevels[i].wszLevelName[0];
+      memset(pwszLevelName, 0, sizeof(MonsterTbls::sgtDataTable.pTxtLevels[i].wszLevelName));
+      memset((void*)&pLevelTxt[i].wszLevelWarp[0], 0, sizeof(pLevelTxt[i].wszLevelWarp));
+      D2Lang::Unicode::UNISYS::strncpy(pwszLevelName, D2Lang::StrTable::strtable::GetStringByKey((uint8_t*)&pLevelTxt[i].LevelName[0]), 0x28);
       nWideCharBufLen = 0x28;
-      pDVar1[i].wszLevelName[39] = 0;
-      D2Lang::Unicode::UNISYS::strncpy((uint16_t*)&pDVar1[i].wszLevelWarp[0], D2Lang::StrTable::strtable::GetStringByKey((uint8_t*)&pDVar1[i].LevelWarp[0]), nWideCharBufLen);
-      pDVar1[i].wszLevelWarp[39] = 0;
+      pLevelTxt[i].wszLevelName[39] = 0;
+      D2Lang::Unicode::UNISYS::strncpy((uint16_t*)&pLevelTxt[i].wszLevelWarp[0], D2Lang::StrTable::strtable::GetStringByKey((uint8_t*)&pLevelTxt[i].LevelWarp[0]), nWideCharBufLen);
+      pLevelTxt[i].wszLevelWarp[39] = 0;
       iLevelIdx = 0;
       /* Count mon, nmon, umon entries */ if (MonsterTbls::sgtDataTable.nTxtLevelsSize > 0) {
         do {
           nMonCount = 0;
-          pMonEntry = pDVar1[i].mon;
+          pMonEntry = pLevelTxt[i].mon;
           do {
             if (*pMonEntry < 0) {
               break;
@@ -283,9 +283,9 @@ void __fastcall AllocTxtLevels(D2PoolManagerStrc * pMemory) {
             pMonEntry++;
           } while (nMonCount < 0x19);
 
-          pDVar1[i].nValidMonCount = (char)nMonCount;
+          pLevelTxt[i].nValidMonCount = (char)nMonCount;
           nMonCount = 0;
-          pMonEntry = pDVar1[i].nmon;
+          pMonEntry = pLevelTxt[i].nmon;
           do {
             if (*pMonEntry < 0) {
               break;
@@ -295,9 +295,9 @@ void __fastcall AllocTxtLevels(D2PoolManagerStrc * pMemory) {
             pMonEntry++;
           } while (nMonCount < 0x19);
 
-          pDVar1[i].nValinNMonCount = (char)nMonCount;
+          pLevelTxt[i].nValinNMonCount = (char)nMonCount;
           nMonCount = 0;
-          pMonEntry = pDVar1[i].umon;
+          pMonEntry = pLevelTxt[i].umon;
           do {
             if (*pMonEntry < 0) {
               break;
@@ -307,7 +307,7 @@ void __fastcall AllocTxtLevels(D2PoolManagerStrc * pMemory) {
             pMonEntry++;
           } while (nMonCount < 0x19);
 
-          pDVar1[i].nValidUMonCount = (char)nMonCount;
+          pLevelTxt[i].nValidUMonCount = (char)nMonCount;
           iLevelIdx++;
         } while (iLevelIdx < MonsterTbls::sgtDataTable.nTxtLevelsSize);
       }

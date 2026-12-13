@@ -259,28 +259,28 @@ uint32_t __stdcall IsEaxMixerActive() {
 // Retired notes from 'SOUND_FindPlayingById':
 // 1.14d mac: 00093e39
 D2ClientSoundChannelStrc * __fastcall SoundChannelFind(int32_t nId) {
-    D2SoundChannelStrc* pDVar1;
+    D2SoundChannelStrc* pPlayingSound;
     if (!pAudioMixerInterface) {
       return nullptr;
     }
 
-    D2ClientSoundChannelStrc* pDVar3 = 0;
+    D2ClientSoundChannelStrc* pBestChannel = 0;
     D2SoundChannelStrc** ppActiveSound = &gaSoundChannels[0].pActiveSound;
     do {
       int32_t bIsPlaying;
       D2ClientSoundChannelStrc* pCur = CONTAINING_RECORD(ppActiveSound, D2ClientSoundChannelStrc, pActiveSound);
       bIsPlaying = D2Sound::Src::D2SoundSmp::IsPlaying(pCur->pSoundSmp);
       if (bIsPlaying) {
-        pDVar1 = *ppActiveSound;
-        if (pDVar1 && pDVar1->nSoundId == nId && (!pDVar3 || pDVar1->nScheduledTime < pDVar3->pActiveSound->nScheduledTime)) {
-          pDVar3 = pCur;
+        pPlayingSound = *ppActiveSound;
+        if (pPlayingSound && pPlayingSound->nSoundId == nId && (!pBestChannel || pPlayingSound->nScheduledTime < pBestChannel->pActiveSound->nScheduledTime)) {
+          pBestChannel = pCur;
         }
       }
 
       ppActiveSound = (D2SoundChannelStrc**)((D2ClientSoundChannelStrc*)ppActiveSound + 1);
     } while ((intptr_t)ppActiveSound < (intptr_t)&gaSoundChannels[16].pActiveSound);
 
-    return pDVar3;
+    return pBestChannel;
 }
 
 uint32_t __fastcall GetPlaybackStatus(int * * ppnParam) {
@@ -508,8 +508,8 @@ void __stdcall ShutdownAudioThunk() {
 // 1.14d mac: 00093b48
 D2ClientSoundChannelStrc * __fastcall PlaySoundWithPanning(D2SoundChannelStrc * pMemory) {
     int32_t pRandomizedSoundId;
-    BOOL BVar2;
-    int iVar3;
+    BOOL bLoaded;
+    int nResult;
     char szSoundPath[80];
     float fReverbLevel;
     D2SoundChannelStrc* pSoundDesc = pMemory;
@@ -521,9 +521,9 @@ D2ClientSoundChannelStrc * __fastcall PlaySoundWithPanning(D2SoundChannelStrc * 
 
     D2ClientSoundChannelStrc* pPlayingChannel = SoundChannelFind(pMemory->nSoundId);
     if (pPlayingChannel) {
-      D2SoundChannelStrc* pDVar1;
-      pDVar1 = pPlayingChannel->pActiveSound;
-      if (!pDVar1->bStopFlag && pMemory->nScheduledTime - pDVar1->nScheduledTime < 2 && pDVar1->nPriorityByte >= pMemory->nPriorityByte) {
+      D2SoundChannelStrc* pPlayingSound;
+      pPlayingSound = pPlayingChannel->pActiveSound;
+      if (!pPlayingSound->bStopFlag && pMemory->nScheduledTime - pPlayingSound->nScheduledTime < 2 && pPlayingSound->nPriorityByte >= pMemory->nPriorityByte) {
         return nullptr;
       }
     }
@@ -560,8 +560,8 @@ D2ClientSoundChannelStrc * __fastcall PlaySoundWithPanning(D2SoundChannelStrc * 
         D2Sound::Src::D2SoundSmp::SetMinDistance(pPlayingChannel->pSoundSmp, pSoundTxt->Block[0] * 2);
       }
 
-      BVar2 = D2Sound::Src::D2SoundSmp::LoadWavDataIntoBuffer(pPlayingChannel->pSoundSmp, (int*)pSoundTxt->pSoundDataBuffer, pSoundTxt->nSoundDataBytes);
-      if (!BVar2) {
+      bLoaded = D2Sound::Src::D2SoundSmp::LoadWavDataIntoBuffer(pPlayingChannel->pSoundSmp, (int*)pSoundTxt->pSoundDataBuffer, pSoundTxt->nSoundDataBytes);
+      if (!bLoaded) {
         return nullptr;
       }
     }
@@ -583,12 +583,12 @@ D2ClientSoundChannelStrc * __fastcall PlaySoundWithPanning(D2SoundChannelStrc * 
     UpdateChannelParams(pPlayingChannel);
     D2SoundChannelStrc* pSoundDescBackup = pSoundDesc;
     if (!pSoundTxt->Stream) {
-      iVar3 = D2Sound::Src::D2SoundSmp::Play(pPlayingChannel->pSoundSmp);
+      nResult = D2Sound::Src::D2SoundSmp::Play(pPlayingChannel->pSoundSmp);
     } else {
       D2Client::Sound::SoundHdr::BuildSoundPath(pSoundDesc->nSoundId, szSoundPath);
-      iVar3 = D2Sound::Src::D2SoundSmp::OpenAndStreamFile(pPlayingChannel->pSoundSmp, szSoundPath, pSoundDescBackup->nParam, (uint32_t)pSoundTxt->Loop);
+      nResult = D2Sound::Src::D2SoundSmp::OpenAndStreamFile(pPlayingChannel->pSoundSmp, szSoundPath, pSoundDescBackup->nParam, (uint32_t)pSoundTxt->Loop);
     }
-    if (!iVar3) {
+    if (!nResult) {
       pPlayingChannel->pActiveSound = 0;
       return nullptr;
     }

@@ -285,22 +285,22 @@ void __fastcall InvalidateByIndex(GlSubtileCacheStrc * pCache, int nNodeIndex) {
       return;
     }
 
-    GlSubtileCacheNodeStrc* pGVar1 = sRemoveNodeByIndex(pCache, nNodeIndex);
-    if (pGVar1) {
-      if (pGVar1->pSubTile) {
-        pGVar1->pSubTile->nTextureCacheIndex = 0;
-        pGVar1->pSubTile = 0;
+    GlSubtileCacheNodeStrc* pNode = sRemoveNodeByIndex(pCache, nNodeIndex);
+    if (pNode) {
+      if (pNode->pSubTile) {
+        pNode->pSubTile->nTextureCacheIndex = 0;
+        pNode->pSubTile = 0;
       }
       if (!pCache->pFreeHead) {
         pCache->nUsedCount--;
-        pCache->pFreeHead = pGVar1;
-        pCache->pFreeTail = pGVar1;
+        pCache->pFreeHead = pNode;
+        pCache->pFreeTail = pNode;
         return;
       }
 
-      pCache->pFreeTail->pNext = pGVar1;
-      pGVar1->pPrev = pCache->pFreeTail;
-      pCache->pFreeTail = pGVar1;
+      pCache->pFreeTail->pNext = pNode;
+      pNode->pPrev = pCache->pFreeTail;
+      pCache->pFreeTail = pNode;
     }
 
     pCache->nUsedCount--;

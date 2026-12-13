@@ -291,19 +291,19 @@ D2RosterStrc * SortPlayersByLevel() {
 }
 
 D2RosterPartyListStrc * __fastcall FindPartyList(uint16_t nPartyId) {
-    D2RosterPartyListStrc* pDVar1 = pRosterPartyList;
+    D2RosterPartyListStrc* pParty = pRosterPartyList;
     while (true) {
-      if (!pDVar1) {
+      if (!pParty) {
         return nullptr;
       }
-      if (pDVar1->nPartyId == nPartyId) {
+      if (pParty->nPartyId == nPartyId) {
         break;
       }
 
-      pDVar1 = pDVar1->pNext;
+      pParty = pParty->pNext;
     }
 
-    return pDVar1;
+    return pParty;
 }
 
 // @sourcefile .\GAME\Roster.cpp
@@ -563,20 +563,20 @@ uint16_t __fastcall GetRosterGuildFlags(D2RosterStrc * pRoster) {
     return pRoster->nGuildFlags;
 }
 
-int __fastcall GetRosterGuildTag(int param_1) {
-    if (!param_1) {
+int __fastcall GetRosterGuildTag(int pRoster) {
+    if (!pRoster) {
       return 0;
     }
 
-    return param_1 + 0x46;
+    return pRoster + 0x46;
 }
 
-int __fastcall GetRosterGuildName(int param_1) {
-    if (!param_1) {
+int __fastcall GetRosterGuildName(int pRoster) {
+    if (!pRoster) {
       return 0;
     }
 
-    return param_1 + 0x4a;
+    return pRoster + 0x4a;
 }
 
 // Returns arena score from roster entry field 0x18. Returns 0 if roster is null.

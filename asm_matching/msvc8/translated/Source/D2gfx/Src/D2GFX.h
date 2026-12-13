@@ -425,7 +425,7 @@ BOOL __stdcall DrawShadowTile(struct D2TileLibraryEntryStrc * pTile, int32_t nPo
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2gfx)
 void __stdcall RenderingToggleCurrentEngineFlags();
 void ResetViewportThunk();
-int __stdcall Unknown1(int param_1, int param_2, int param_3);
+int __stdcall Unknown1(int nArg1, int nArg2, int nArg3);
 eD2RendererMode __stdcall GetWindowed();
 BOOL __stdcall GetBlendedShadows();
 void __stdcall HideOSCursor();

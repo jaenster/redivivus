@@ -359,15 +359,15 @@ void __fastcall ChangedLevelCallback(D2QuestDataStrc * pQuestData, D2QuestArgStr
 BOOL __fastcall PlayerCheckBladeQuestCannotComplete(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
-    BOOL BVar1 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_BladeOfTheOldReligion, QUESTSTATE_Completed);
-    if (!BVar1) {
+    BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_BladeOfTheOldReligion, QUESTSTATE_Completed);
+    if (!bQuestState) {
       D2UnitStrc* pBladeItem;
-      BVar1 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_BladeOfTheOldReligion, QUESTSTATE_Step0x06);
-      if (!BVar1) {
-        BVar1 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_BladeOfTheOldReligion, QUESTSTATE_Step0x08);
-        if (!BVar1) {
-          BVar1 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_BladeOfTheOldReligion, QUESTSTATE_Step0x07);
-          if (!BVar1) {
+      bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_BladeOfTheOldReligion, QUESTSTATE_Step0x06);
+      if (!bQuestState) {
+        bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_BladeOfTheOldReligion, QUESTSTATE_Step0x08);
+        if (!bQuestState) {
+          bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_BladeOfTheOldReligion, QUESTSTATE_Step0x07);
+          if (!bQuestState) {
             pBladeItem = ITEMS::Items::Drop::HasQuestItem(pGame, pUnit, 0x20333367);
             if (!pBladeItem) {
               /* SetQuestState CannotCompleteQuestInGame(0xe): player lacks the Will item and
@@ -590,8 +590,8 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
 void __fastcall ItemPickedUpCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     D2BitBufferStrc* pBitBuffer;
     uint32_t nItemClassId;
-    D2UnitDataPlayerStrc* pDVar3;
-    BOOL BVar4;
+    D2UnitDataPlayerStrc* pPlayerData;
+    BOOL bQuestState;
     DebugPrint(pQuestData->pGame, "ginbinn acquired", "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a3q3.cpp", 0x2b5);
     if (!pQuestArgs->pTarget) {
       nItemClassId = -1;
@@ -599,17 +599,17 @@ void __fastcall ItemPickedUpCallback(D2QuestDataStrc * pQuestData, D2QuestArgStr
       nItemClassId = UnitGetClass(pQuestArgs->pTarget);
     }
 
-    D2ItemsTxt* pDVar2 = D2Common::DATATBLS::ItemTbls::ItemsGetLine(nItemClassId);
-    if (pQuestData->bIsNotIntroduction != '\0' && pDVar2->dwCode == 0x20333367) {
-      ::SGAMEDATA* pSVar1;
+    D2ItemsTxt* pItemTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(nItemClassId);
+    if (pQuestData->bIsNotIntroduction != '\0' && pItemTxt->dwCode == 0x20333367) {
+      ::SGAMEDATA* pGameData;
       pQuestData->nQuestPacketFlags = '\0';
       SetStateAndBroadcast(pQuestData, 4, nullptr, (::fpExecuteOnUnitFunction)PlayerNotifyCompleted, 1);
-      pSVar1 = pQuestArgs->pGame;
-      pDVar3 = D2Common::Units::GetPlayerData(pQuestArgs->pPlayer);
-      pBitBuffer = pDVar3->pQuestRecord[pSVar1->nDifficulty];
+      pGameData = pQuestArgs->pGame;
+      pPlayerData = D2Common::Units::GetPlayerData(pQuestArgs->pPlayer);
+      pBitBuffer = pPlayerData->pQuestRecord[pGameData->nDifficulty];
       /* GetQuestState Step0x09: first-pickup flag for the Will item (one-shot "item
-                         acquired" sound) */ BVar4 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_BladeOfTheOldReligion, QUESTSTATE_Step0x09);
-      if (!BVar4) {
+                         acquired" sound) */ bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_BladeOfTheOldReligion, QUESTSTATE_Step0x09);
+      if (!bQuestState) {
         /* SetQuestState Step0x09: latch first Will-item pickup so the acquire sound
                          plays only once */ D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_BladeOfTheOldReligion, QUESTSTATE_Step0x09);
         UNIT::SUnit::InitUpdateEventAttachEventSound(pQuestArgs->pPlayer, 0x41, pQuestArgs->pPlayer);
@@ -639,8 +639,8 @@ bool __fastcall SequenceFilter(D2QuestDataStrc * pQuestData) {
 
     D2QuestDataStrc* pQuestData_00 = GetQuestDataByQuestNoInternal(pQuestData->pGame, pQuestData->nSequenceQuestId);
     if (pQuestData_00) {
-      BOOL BVar1 = IsBadCodePtr((FARPROC)pQuestData->fpSequenceFilter);
-      if (BVar1) {
+      BOOL bBadPtr = IsBadCodePtr((FARPROC)pQuestData->fpSequenceFilter);
+      if (bBadPtr) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2dc);
         exit(-1);
       }
@@ -658,16 +658,16 @@ bool __fastcall SequenceFilter(D2QuestDataStrc * pQuestData) {
 // gating, no quest-state writes.
 // 1.14d mac: 0022f894
 void __fastcall PlayerJoinedGameCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
-    D2QuestDataA3Q3Strc* pDVar1 = pQuestData->pQuestSpecificData.pA3Q3;
-    D2UnitStrc* pDVar2 = ITEMS::Items::Drop::HasQuestItem(pQuestArgs->pGame, pQuestArgs->pPlayer, 0x20333367);
-    if (pDVar2) {
-      pDVar1->nBladeItemCount++;
+    D2QuestDataA3Q3Strc* pA3Q3Data = pQuestData->pQuestSpecificData.pA3Q3;
+    D2UnitStrc* pQuestItem = ITEMS::Items::Drop::HasQuestItem(pQuestArgs->pGame, pQuestArgs->pPlayer, 0x20333367);
+    if (pQuestItem) {
+      pA3Q3Data->nBladeItemCount++;
     }
-    if (!(pDVar1->bQuestItemLost != '\0' && pDVar1->nBladeItemCount == 1)) {
+    if (!(pA3Q3Data->bQuestItemLost != '\0' && pA3Q3Data->nBladeItemCount == 1)) {
       return;
     }
 
-    pDVar1->bQuestItemLost = '\0';
+    pA3Q3Data->bQuestItemLost = '\0';
 }
 
 // A3Q3 "Khalim's Will" — callback #9: fires when the quest item (0x20333367) is destroyed/removed.
@@ -774,7 +774,7 @@ void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestA
 // 1.14d mac: 0022eaf0
 void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     memset(&pQuestData->sStateFunctions, 0, sizeof(pQuestData->sStateFunctions));
-    ::SGAMEDATA* pSVar1 = pQuestData->pGame;
+    ::SGAMEDATA* pGameData = pQuestData->pGame;
     pQuestData->pNpcMessages = A3Q3::aNpcGossipData;
     pQuestData->bIsActive = '\x01';
     pQuestData->nStateFlag = 0;
@@ -792,7 +792,7 @@ void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     pQuestData->sStateFunctions.fpQuestStateHandler[0xd] = PlayerStartedGameCallback;
     pQuestData->sStateFunctions.fpQuestStateHandler[0xe] = PlayerJoinedGameCallback;
     pQuestData->sStateFunctions.fpQuestStateHandler[9] = PlayerDroppedWithQuestItemCallback;
-    D2QuestDataA3Q3Strc* pQuestSpecificData = D2_NEW_POOL_AT(pSVar1->pMemoryPool, D2QuestDataA3Q3Strc, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a3q3.cpp", 0x394);
+    D2QuestDataA3Q3Strc* pQuestSpecificData = D2_NEW_POOL_AT(pGameData->pMemoryPool, D2QuestDataA3Q3Strc, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a3q3.cpp", 0x394);
     pQuestData->pQuestSpecificData.pA3Q3 = pQuestSpecificData;
     memset(pQuestSpecificData, 0, sizeof(*pQuestSpecificData));
     pQuestSpecificData->nQuestStage = 0;
@@ -983,21 +983,21 @@ bool __fastcall GetSerpentKillerGUID(::SGAMEDATA * pGame, int * pnPlayerGUID) {
 }
 
 void __fastcall Unknown1(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit) {
-    int iVar2;
-    D2QuestDataA1Q3Strc* pDVar1 = pQuestData->pQuestSpecificData.pA1Q3;
-    if (pDVar1->bCharsiNotified != 1) {
+    int nUnitGuid;
+    D2QuestDataA1Q3Strc* pA1Q3Data = pQuestData->pQuestSpecificData.pA1Q3;
+    if (pA1Q3Data->bCharsiNotified != 1) {
       return;
     }
     if (!pUnit) {
-      iVar2 = -1;
+      nUnitGuid = -1;
     } else {
-      iVar2 = UnitGetId(pUnit);
+      nUnitGuid = UnitGetId(pUnit);
     }
-    if (pDVar1->sQuestGUID.aPlayerGUID[4] != iVar2) {
+    if (pA1Q3Data->sQuestGUID.aPlayerGUID[4] != nUnitGuid) {
       return;
     }
 
-    pDVar1->bCharsiNotified = 0;
+    pA1Q3Data->bCharsiNotified = 0;
 }
 
 // A3Q3 "Khalim's Will" — accessor: when the serpent/orb-object "pending" flag (bAltarCanBeActivated) is set,

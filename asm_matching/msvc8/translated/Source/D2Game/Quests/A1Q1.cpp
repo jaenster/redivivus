@@ -356,7 +356,7 @@ uint8_t __fastcall TimerNotifyCompletion(::SGAMEDATA * pGame, D2QuestDataStrc * 
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a1q1.cpp
 // 1.14d mac: 00217c0b
 void __fastcall MonsterKilledCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
-    BOOL BVar1;
+    BOOL bFound;
     int32_t nPopulatedRooms;
     eD2Quests eDenQuestId;
     if (pQuestData->bIsNotIntroduction == '\0') {
@@ -373,8 +373,8 @@ void __fastcall MonsterKilledCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
     pQuestGUID->nDenMonstersLeftToKillCount = pMonsterRegion->dwMonSpawnCount - pMonsterRegion->dwMonKillCount;
     if (pQuestArgs->pPlayer) {
       nPopulatedRooms = UnitGetId(pQuestArgs->pPlayer);
-      BVar1 = SearchForValueInIntArray32(&pQuestGUID->sQuestGUID, nPopulatedRooms);
-      if (!BVar1) {
+      bFound = SearchForValueInIntArray32(&pQuestGUID->sQuestGUID, nPopulatedRooms);
+      if (!bFound) {
         AddPlayerToList(&pQuestGUID->sQuestGUID, nPopulatedRooms);
       }
     }

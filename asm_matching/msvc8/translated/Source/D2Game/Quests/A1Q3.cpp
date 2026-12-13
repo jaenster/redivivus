@@ -334,8 +334,8 @@ void __fastcall ItemPickedUpCallback(D2QuestDataStrc * pQuestData, D2QuestArgStr
     ::SGAMEDATA* pGame = pQuestArgs->pGame;
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pQuestArgs->pPlayer);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
-    BOOL BVar1 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_ToolsOfTheTrade, QUESTSTATE_Step0x06);
-    if (!BVar1) {
+    BOOL bIsStep0x06 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_ToolsOfTheTrade, QUESTSTATE_Step0x06);
+    if (!bIsStep0x06) {
       /* SetQuestState(Step0x06=6) — mark Malus-pickup sound fired (one-shot) */ D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_ToolsOfTheTrade, QUESTSTATE_Step0x06);
       UNIT::SUnit::InitUpdateEventAttachEventSound(pQuestArgs->pPlayer, 0x24, pQuestArgs->pPlayer);
     }
@@ -353,14 +353,14 @@ static inline void SetMalusInHandState(D2QuestDataStrc * pQuestData) {
 // Q03_Callback_14 (A1Q3) — item-pickup hook (handler slot 0xe). When the player picks up the Horadric Malus ('hdm ') and the quest is in-progress (nStateFlag != 5): increment nQuestItemCount; if count>0 and bMalusTaken and nMalusMode==2, set nStateFlagPrev=2 (arm the "Malus in hand" sub-state). No quest-record writes.
 // 1.14d mac: 002199b1
 void __fastcall PlayerJoinedGameCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
-    D2UnitStrc* pDVar2 = ITEMS::Items::Drop::HasQuestItem(pQuestArgs->pGame, pQuestArgs->pPlayer, 0x206d6468);
-    if (!(pDVar2 && pQuestData->bIsNotIntroduction != '\0' && pQuestData->nStateFlag != 5)) {
+    D2UnitStrc* pQuestItem = ITEMS::Items::Drop::HasQuestItem(pQuestArgs->pGame, pQuestArgs->pPlayer, 0x206d6468);
+    if (!(pQuestItem && pQuestData->bIsNotIntroduction != '\0' && pQuestData->nStateFlag != 5)) {
       return;
     }
 
-    D2QuestDataA1Q3Strc* pDVar1 = pQuestData->pQuestSpecificData.pA1Q3;
-    pDVar1->nQuestItemCount++;
-    if (!(pDVar1->nQuestItemCount == 1 && pDVar1->bMalusTaken != '\0' && pDVar1->nMalusMode == 2)) {
+    D2QuestDataA1Q3Strc* pA1Q3Data = pQuestData->pQuestSpecificData.pA1Q3;
+    pA1Q3Data->nQuestItemCount++;
+    if (!(pA1Q3Data->nQuestItemCount == 1 && pA1Q3Data->bMalusTaken != '\0' && pA1Q3Data->nMalusMode == 2)) {
       return;
     }
 
@@ -399,10 +399,10 @@ void __fastcall CallbackUnknown1(D2QuestDataStrc * pQuestData, D2QuestArgStrc * 
       return;
     }
 
-    D2QuestDataA1Q3Strc* pDVar1 = pQuestData->pQuestSpecificData.pA1Q3;
-    int32_t* pnQuestItemCount = &pDVar1->nQuestItemCount;
+    D2QuestDataA1Q3Strc* pA1Q3Data = pQuestData->pQuestSpecificData.pA1Q3;
+    int32_t* pnQuestItemCount = &pA1Q3Data->nQuestItemCount;
     (*pnQuestItemCount)--;
-    if (!(!*pnQuestItemCount && pDVar1->nMalusMode == 2)) {
+    if (!(!*pnQuestItemCount && pA1Q3Data->nMalusMode == 2)) {
       return;
     }
 
@@ -421,14 +421,14 @@ BOOL __fastcall OperateFuncUseMalus(D2ObjectOperateFnArg * pOperation) {
       return 0;
     }
 
-    D2UnitStrc* pDVar1 = pOperation->sArg.pVictim;
-    if (!pDVar1) {
+    D2UnitStrc* pTemp = pOperation->sArg.pVictim;
+    if (!pTemp) {
       ePlayerAnimMode = eD2ObjectAnimMode_ns::Neutral;
     } else {
-      ePlayerAnimMode = UnitGetMode(pDVar1);
+      ePlayerAnimMode = UnitGetMode(pTemp);
     }
     if (pQuestData->bIsNotIntroduction == '\0') {
-      D2Common::Units::ChangeAnimMode(pDVar1, 2);
+      D2Common::Units::ChangeAnimMode(pTemp, 2);
       UNIT::SUnit::InitUpdateEventAttachEventSound(pOperation->pAttacker, 0x13, pOperation->pAttacker);
       return 0;
     }
@@ -454,18 +454,18 @@ BOOL __fastcall OperateFuncUseMalus(D2ObjectOperateFnArg * pOperation) {
       }
 
       pOperation->sArg.pVictim->dwDropItemCode = 0x206d6468;
-      pDVar1 = ITEMS::Items::Drop::RewardItemToDrop(pOperation->sArg.pGame, pOperation->sArg.pVictim, QUALITY_NORMAL, &nDropItemLevel, nullptr, -1, 0);
-      if (pDVar1) {
+      pTemp = ITEMS::Items::Drop::RewardItemToDrop(pOperation->sArg.pGame, pOperation->sArg.pVictim, QUALITY_NORMAL, &nDropItemLevel, nullptr, -1, 0);
+      if (pTemp) {
         int32_t nUnitGUID;
         D2Common::Units::ChangeAnimMode(pOperation->sArg.pVictim, 2);
         pA1Q3Data = pQuestData->pQuestSpecificData.pA1Q3;
         pA1Q3Data->bMalusTaken = '\x01';
         pA1Q3Data->nMalusMode = 2;
-        pDVar1 = pOperation->sArg.pVictim;
-        if (!pDVar1) {
+        pTemp = pOperation->sArg.pVictim;
+        if (!pTemp) {
           nUnitGUID = -1;
         } else {
-          nUnitGUID = UnitGetId(pDVar1);
+          nUnitGUID = UnitGetId(pTemp);
         }
 
         pA1Q3Data->nQuestItemCount++;
@@ -490,15 +490,15 @@ bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassI
     int32_t nPlayerLevel;
     D2UnitStrc* pMalusItem;
     /* If target is Charsi */ if (nTargetClassId == 0x9a) {
-      BOOL BVar1;
-      /* GetQuestState(Completed=0) — inactive if done */ /* If quest is completed: inactive */ BVar1 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_ToolsOfTheTrade, QUESTSTATE_Completed);
-      if (BVar1 == 1) {
+      BOOL bResult;
+      /* GetQuestState(Completed=0) — inactive if done */ /* If quest is completed: inactive */ bResult = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_ToolsOfTheTrade, QUESTSTATE_Completed);
+      if (bResult == 1) {
         return false;
       }
       /* If quest has been given by NPC (status 1) and reward is not yet available:
                          active */ /* GetQuestState(RewardAwaits=1) — started & no reward pending => active */ if (pQuestData->nStateFlag == 1) {
-        BVar1 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_ToolsOfTheTrade, QUESTSTATE_RewardAwaits);
-        if (!BVar1) {
+        bResult = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_ToolsOfTheTrade, QUESTSTATE_RewardAwaits);
+        if (!bResult) {
           return true;
         }
       }
@@ -604,7 +604,7 @@ bool __fastcall StatusFilter(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit, D
 bool __fastcall SequenceFilter(D2QuestDataStrc * pQuestData) {
     bool bResult;
     D2QuestDataStrc* pQuestData_00;
-    BOOL BVar1;
+    BOOL bIsBad;
     if (!pQuestData->nStateFlag && pQuestData->bIsNotIntroduction == '\x01') {
       SetStateFlag(pQuestData, 1, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a1q3.cpp", 0x35a);
       return true;
@@ -612,8 +612,8 @@ bool __fastcall SequenceFilter(D2QuestDataStrc * pQuestData) {
     if (pQuestData->nStateFlag == 5 || pQuestData->bIsNotIntroduction == '\0') {
       pQuestData_00 = GetQuestDataByQuestNoInternal(pQuestData->pGame, pQuestData->nSequenceQuestId);
       if (pQuestData_00) {
-        /* FARPROC lpfn for IsBadCodePtr */ BVar1 = IsBadCodePtr((FARPROC)pQuestData->fpSequenceFilter);
-        if (BVar1) {
+        /* FARPROC lpfn for IsBadCodePtr */ bIsBad = IsBadCodePtr((FARPROC)pQuestData->fpSequenceFilter);
+        if (bIsBad) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x362);
           exit(-1);
         }
@@ -675,7 +675,7 @@ void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestA
 // 1.14d mac: 00219690
 void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     memset(&pQuestData->sStateFunctions, 0, sizeof(pQuestData->sStateFunctions));
-    ::SGAMEDATA* pSVar1 = pQuestData->pGame;
+    ::SGAMEDATA* pGame = pQuestData->pGame;
     pQuestData->sStateFunctions.fpQuestStateHandler[3] = ChangedLevelCallback;
     pQuestData->sStateFunctions.fpQuestStateHandler[10] = PlayerLeavesGameCallback;
     pQuestData->sStateFunctions.fpQuestStateHandler[9] = PlayerDroppedWithQuestItemCallback;
@@ -696,9 +696,9 @@ void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     // write; 64-bit pads the block to cover that byte, so the write stays inside memory it owns
     // instead of landing on the heap. Nothing reads the byte here, as on 32-bit.
     const size_t nA1Q3BlockSize = offsetof(D2QuestDataA5Q3Strc, bScrollOfResistanceFound) + 1 > sizeof(D2QuestDataA1Q3Strc) ? offsetof(D2QuestDataA5Q3Strc, bScrollOfResistanceFound) + 1 : sizeof(D2QuestDataA1Q3Strc);
-    D2QuestDataA1Q3Strc* pQuestSpecificData = (D2QuestDataA1Q3Strc*)D2_ALLOC_POOL_AT(pSVar1->pMemoryPool, nA1Q3BlockSize, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a1q3.cpp", 0x3ae);
+    D2QuestDataA1Q3Strc* pQuestSpecificData = (D2QuestDataA1Q3Strc*)D2_ALLOC_POOL_AT(pGame->pMemoryPool, nA1Q3BlockSize, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a1q3.cpp", 0x3ae);
 #else
-    D2QuestDataA1Q3Strc* pQuestSpecificData = D2_NEW_POOL_AT(pSVar1->pMemoryPool, D2QuestDataA1Q3Strc, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a1q3.cpp", 0x3ae);
+    D2QuestDataA1Q3Strc* pQuestSpecificData = D2_NEW_POOL_AT(pGame->pMemoryPool, D2QuestDataA1Q3Strc, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a1q3.cpp", 0x3ae);
 #endif
     pQuestData->pQuestSpecificData.pA1Q3 = pQuestSpecificData;
     pQuestData->nStateFlag = 0;

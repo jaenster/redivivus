@@ -745,18 +745,18 @@ BOOL __fastcall SocketCallbackDispatch(uint8_t * pPacketBuf, int nPacketSize, vo
     nullptr
 }; D2_STATIC_GUARD(gaMcpSocketCallbackHandlers, "D2MCPClient::McpConnect::SocketCallbackDispatch::gaMcpSocketCallbackHandlers");
 
-    BOOL BVar1 = 0;
+    BOOL bHandled = 0;
     if ((uint32_t)nPacketSize <= 0) {
-      return BVar1;
+      return bHandled;
     }
     if (*pPacketBuf >= 0x1a) {
       return 0;
     }
     if (gaMcpSocketCallbackHandlers[*pPacketBuf]) {
-      BVar1 = (*gaMcpSocketCallbackHandlers[*pPacketBuf])((char*)pPacketBuf, nPacketSize);
+      bHandled = (*gaMcpSocketCallbackHandlers[*pPacketBuf])((char*)pPacketBuf, nPacketSize);
     }
 
-    return BVar1;
+    return bHandled;
 }
 
 // 1.14d mac: 002cc78c

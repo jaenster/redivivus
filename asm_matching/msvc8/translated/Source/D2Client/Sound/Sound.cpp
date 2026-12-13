@@ -157,19 +157,19 @@ int32_t __fastcall PlayFootstepSound(uint32_t nFrame, uint32_t nFootstepFrame, i
 }
 
 int Unknown1() {
-    int32_t iVar1 = D2Common::Environment::DrlgEnvGetCycleIndexFromAct(GAME::Game::sgpDrlgAct);
-    return (uint32_t)(iVar1 < 1 || iVar1 > 3);
+    int32_t nCycleIndex = D2Common::Environment::DrlgEnvGetCycleIndexFromAct(GAME::Game::sgpDrlgAct);
+    return (uint32_t)(nCycleIndex < 1 || nCycleIndex > 3);
 }
 
 // 1.14d mac: 00094c52
 float __stdcall GetRainIntensity() {
-    uint32_t uVar1 = Draw::Weather::CanHaveRain();
-    if (!uVar1) {
+    uint32_t bCanHaveRain = Draw::Weather::CanHaveRain();
+    if (!bCanHaveRain) {
       return 0.0;
     }
 
-    float fVar2 = Draw::Weather::FloatPassthrough();
-    return fVar2;
+    float fRainIntensity = Draw::Weather::FloatPassthrough();
+    return fRainIntensity;
 }
 
 void __stdcall ClearSoundReferenceCounts() {

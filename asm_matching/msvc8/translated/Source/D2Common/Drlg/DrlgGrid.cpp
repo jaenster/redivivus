@@ -373,8 +373,8 @@ void __fastcall SetLineFlagsWithWidth(D2DrlgGridStrc * pDrlgGrid, D2DrlgVertexSt
 }
 
 void * __fastcall CopyGridCellFlags(D2DrlgGridStrc * pDstGrid, D2DrlgGridStrc * pSrcGrid) {
-    void* pvVar1 = memcpy(pDstGrid->pCellsFlags, pSrcGrid->pCellsFlags, pSrcGrid->nHeight * pSrcGrid->nWidth * sizeof(uint32_t));
-    return pvVar1;
+    void* pvDst = memcpy(pDstGrid->pCellsFlags, pSrcGrid->pCellsFlags, pSrcGrid->nHeight * pSrcGrid->nWidth * sizeof(uint32_t));
+    return pvDst;
 }
 
 // @sourcefile .\DRLG\DrlgGrid.cpp

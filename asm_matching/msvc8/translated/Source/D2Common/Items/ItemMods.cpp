@@ -18,7 +18,7 @@
 
 #ifndef RECON_FPTD_fpProperties
 #define RECON_FPTD_fpProperties
-typedef uint32_t (__fastcall *fpProperties)(uint32_t param_1, D2UnitStrc * param_2, D2UnitStrc * param_3, D2SetsTxtFStrc * param_4, uint32_t param_5, int param_6, uint32_t param_7, uint32_t param_8, int param_9, uint32_t param_10, D2UnitStrc * pContextUnit);
+typedef uint32_t (__fastcall *fpProperties)(uint32_t nType, D2UnitStrc * pUnit, D2UnitStrc * pUnit2, D2SetsTxtFStrc * pProperty, uint32_t nSet, int nStatId, uint32_t nVal, uint32_t nRolledValue, int nState, uint32_t dwFlags, D2UnitStrc * pContextUnit);
 #endif
 #ifndef D2_DEFINED_D2PropertyFuncEntryStrc
 #define D2_DEFINED_D2PropertyFuncEntryStrc
@@ -547,8 +547,8 @@ int32_t __fastcall PropFuncApplyRolledStat(int32_t nType, D2UnitStrc * pUnit, D2
 }
 
 // Wrapper for simple stat application via sPropertyFuncSimpleStat.
-static void __stdcall sPropertyFuncSimpleStatThunk1(int32_t bClearStat, int32_t param_1, int32_t nType, D2UnitStrc * pUnit, int32_t nState, eD2UnitStat eUnitStat, D2UnitStrc * pUnit2, uint32_t dwStatListFlags) {
-    sPropertyFuncSimpleStat(nType, pUnit, param_1, bClearStat, 0, nState, pUnit2, eUnitStat, dwStatListFlags);
+static void __stdcall sPropertyFuncSimpleStatThunk1(int32_t bClearStat, int32_t nStatValue, int32_t nType, D2UnitStrc * pUnit, int32_t nState, eD2UnitStat eUnitStat, D2UnitStrc * pUnit2, uint32_t dwStatListFlags) {
+    sPropertyFuncSimpleStat(nType, pUnit, nStatValue, bClearStat, 0, nState, pUnit2, eUnitStat, dwStatListFlags);
 }
 
 // Property function for Socket Count (adds sockets to an item).
@@ -1392,7 +1392,7 @@ void __stdcall Unknown1(int32_t nUnused1, int32_t nUnused2, int32_t nUnused3) {
 // 1.14d mac: 0016ba1b
 BOOL __stdcall CanApplyAutomod(D2UnitStrc * pUnit, D2MagicAffixTxt * pMagicAffixTxt) {
     uint8_t nMaxSock;
-    int32_t iVar1;
+    int32_t bHasInv;
     uint32_t bTypeMatch;
     int nLoopIdx;
     uint16_t wVersion = Items::GetItemDataItemVersion(pUnit);
@@ -1402,8 +1402,8 @@ BOOL __stdcall CanApplyAutomod(D2UnitStrc * pUnit, D2MagicAffixTxt * pMagicAffix
       }
     }
 
-    iVar1 = Items::GetItemsTxtHasInv(pUnit);
-    if (!iVar1 || (nMaxSock = Items::GetMaxSockCount(pUnit) , nMaxSock <= 0)) {
+    bHasInv = Items::GetItemsTxtHasInv(pUnit);
+    if (!bHasInv || (nMaxSock = Items::GetMaxSockCount(pUnit) , nMaxSock <= 0)) {
       int nPropertyId = pMagicAffixTxt->mod[0].code;
       if (nPropertyId >= 0) {
         D2PropertiesTxt* pPropertiesTxt = nPropertyId < Items::sgptDataTable->nTxtPropertiesSize ? Items::sgptDataTable->pTxtProperties + nPropertyId : nullptr;
@@ -1451,15 +1451,15 @@ BOOL __stdcall CanApplyAutomod(D2UnitStrc * pUnit, D2MagicAffixTxt * pMagicAffix
 // Returns 1 if the given affix (nParam points to affix txt record) may be applied to pUnit, 0 if blocked. Checks: classic-only affixes rejected on stackable/throwable items, expansion-only affixes rejected in classic mode, up to 4 exclusion item types (any match = fail), up to 7 inclusion types (must match at least one). Does not check group exclusion despite the name suggesting it.
 // 1.14d mac: 0016bb08
 BOOL __stdcall CanApplyAffix(D2UnitStrc * pUnit, D2RareAffixTxt * pRareAffixTxt) {
-    int32_t iVar1;
+    int32_t bThrowable;
     uint32_t bTypeMatch;
     uint16_t wVersion = Items::GetItemDataItemVersion(pUnit);
     if (wVersion < 100) {
       uint32_t fStackableCheck;
       fStackableCheck = Items::IsStackable(pUnit);
       if (!fStackableCheck) {
-        iVar1 = Items::GetTxtItemTypesThrowable(pUnit);
-        if (iVar1) {
+        bThrowable = Items::GetTxtItemTypesThrowable(pUnit);
+        if (bThrowable) {
           return 0;
         }
       } else {

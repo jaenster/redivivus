@@ -1379,13 +1379,13 @@ void __stdcall SetActiveActFromPlayerRoom() {
     eD2LevelId eLevel;
     D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnitUI();
     if (pUnit) {
-      eAct eVar1;
+      eAct eActNo;
       pRoom = D2Common::Units::UnitGetRoom(pUnit);
       if (pRoom) {
         eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
         if (eLevel != LEVEL_None) {
-          eVar1 = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
-          sSetActiveAct((uint32_t)eVar1);
+          eActNo = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
+          sSetActiveAct((uint32_t)eActNo);
           return;
         }
       }
@@ -1795,39 +1795,39 @@ void __stdcall DrawQuestLogButton() {
     pText = D2Lang::StrTable::strtable::GetLocaleString(0xf58);
     int32_t nTextWidth;
     nTextWidth = D2Win::Src::D2WinFont::DrawText0(pText);
-    int iVar2;
-    iVar2 = nImageWidth / 2 - nTextWidth / 2 + 1 + gaQuestLogPanelRects[nDrawPos].nLeft;
+    int nValue;
+    nValue = nImageWidth / 2 - nTextWidth / 2 + 1 + gaQuestLogPanelRects[nDrawPos].nLeft;
     int nTextX;
     nTextX = gaQuestLogPanelRects[nDrawPos].nTextY - 0x1e0 + Inv::ScreenSizeY;
     uint32_t nBorderType;
     nBorderType = Path::DrawGetTypeOfBorder();
     if (nBorderType == 2) {
-      iVar2 += (ui::ScreenSizeX - 0x280) / 2;
+      nValue += (ui::ScreenSizeX - 0x280) / 2;
     }
 
-    D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0xf58), iVar2, nTextX, 0, 0);
+    D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0xf58), nValue, nTextX, 0, 0);
     nTextX = gaQuestLogPanelRects[nDrawPos].nLeft;
-    iVar2 = gaQuestLogPanelRects[nDrawPos].nBottom - 0x1e0 + Inv::ScreenSizeY;
+    nValue = gaQuestLogPanelRects[nDrawPos].nBottom - 0x1e0 + Inv::ScreenSizeY;
     nDrawPos = Path::DrawGetTypeOfBorder();
     if (nDrawPos == 2) {
       nTextX += (ui::ScreenSizeX - 0x280) / 2;
     }
 
-    D2gfx::D2GFX::DrawImage(&sGfxData, nTextX, iVar2, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, nTextX, nValue, -1, DRAW_SOLID, nullptr);
     sGfxData.pDC6 = gpUIStatLevelUpPanelImages;
     if (gQuestLog.bQuestLogWindowOpen != '\0') {
-      bool bVar1;
+      bool bIsPointInQuestLog;
       nMouseY = Cursor::GetMouseY();
-      bVar1 = IsPointInQuestLog(Cursor::GetMouseX(), nMouseY);
+      bIsPointInQuestLog = IsPointInQuestLog(Cursor::GetMouseX(), nMouseY);
       sGfxData.nFrameNumber = 1;
-      if (bVar1) {
+      if (bIsPointInQuestLog) {
         goto draw_button_frame;
       }
     }
 
     sGfxData.nFrameNumber = 0;
     draw_button_frame:
-    D2gfx::D2GFX::DrawImage(&sGfxData, nTextX + 3, iVar2 - 4, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, nTextX + 3, nValue - 4, -1, DRAW_SOLID, nullptr);
 }
 
 // 1.14d mac: 000d86c9
@@ -2149,11 +2149,11 @@ void __fastcall SpawnZooDummyMonsters(int32_t nSpawnX, int32_t nSpawnY) {
 }
 
 uint8_t * __fastcall Unknown1(uint8_t * pData) {
-    int iVar1;
-    uint8_t* puVar2 = pData + 7;
-    for (iVar1 = 0x96; iVar1; iVar1--) {
-      *(uint32_t*)puVar2 = 0;
-      puVar2 += sizeof(uint32_t);
+    int nIndex;
+    uint8_t* puCursor = pData + 7;
+    for (nIndex = 0x96; nIndex; nIndex--) {
+      *(uint32_t*)puCursor = 0;
+      puCursor += sizeof(uint32_t);
     }
 
     return pData;
@@ -2730,8 +2730,8 @@ void __fastcall SCmdQuestStatus(char * pBytes) {
 // 1.14d mac: 000d836e
 void __stdcall OnButtonMouseUp(D2UIMouseMsgStrc * pMsg) {
     uint32_t nMouseX = (uint32_t)pMsg->uLParam.sMousePos.nMouseX;
-    bool bVar1 = IsPointInQuestLog(nMouseX, (uint32_t)pMsg->uLParam.sMousePos.nMouseY);
-    if (bVar1 && gQuestLog.bQuestLogWindowOpen != '\0') {
+    bool bIsPointInQuestLog = IsPointInQuestLog(nMouseX, (uint32_t)pMsg->uLParam.sMousePos.nMouseY);
+    if (bIsPointInQuestLog && gQuestLog.bQuestLogWindowOpen != '\0') {
       ui::SetUIFlag(UI_QUESTLOG, UI_RESET, 0);
       ToggleQuestScreen(0);
       gQuestLog.bQuestLogWindowOpen = '\0';

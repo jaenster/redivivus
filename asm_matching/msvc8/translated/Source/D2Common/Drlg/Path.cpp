@@ -1181,46 +1181,46 @@ static int32_t sCheckSurroundingCollisions(D2PathTypeArg * pPathTypeArg) {
     uint32_t nX = (uint32_t)pPathTypeArg->tTargetCoord.nX;
     D2RoomStrc* pRoom = pPathTypeArg->pRoom;
     int32_t nType = pPathTypeArg->nCollisionPattern;
-    int32_t iVar2 = pPathTypeArg->nCollisionMask;
+    int32_t nTemp = pPathTypeArg->nCollisionMask;
     uint32_t nY = (uint32_t)pPathTypeArg->tTargetCoord.nY;
-    int32_t iVar1 = Collision::CheckCollisionBlockPlayerType(pRoom, nX - 2, nY - 2, nType, iVar2);
-    if (!iVar1) {
+    int32_t nBlocked = Collision::CheckCollisionBlockPlayerType(pRoom, nX - 2, nY - 2, nType, nTemp);
+    if (!nBlocked) {
       return 1;
     }
 
     int nYPlus2 = nY + 2;
-    iVar1 = Collision::CheckCollisionBlockPlayerType(pRoom, nX - 2, nYPlus2, nType, iVar2);
-    if (!iVar1) {
+    nBlocked = Collision::CheckCollisionBlockPlayerType(pRoom, nX - 2, nYPlus2, nType, nTemp);
+    if (!nBlocked) {
       return 1;
     }
 
-    iVar1 = Collision::CheckCollisionBlockPlayerType(pRoom, nX + 2, nY - 2, nType, iVar2);
-    if (!iVar1) {
+    nBlocked = Collision::CheckCollisionBlockPlayerType(pRoom, nX + 2, nY - 2, nType, nTemp);
+    if (!nBlocked) {
       return 1;
     }
 
-    iVar1 = Collision::CheckCollisionBlockPlayerType(pRoom, nX + 2, nYPlus2, nType, iVar2);
-    if (!iVar1) {
+    nBlocked = Collision::CheckCollisionBlockPlayerType(pRoom, nX + 2, nYPlus2, nType, nTemp);
+    if (!nBlocked) {
       return 1;
     }
 
-    iVar1 = Collision::CheckCollisionBlockPlayerType(pRoom, nX - 2, nY, nType, iVar2);
-    if (!iVar1) {
+    nBlocked = Collision::CheckCollisionBlockPlayerType(pRoom, nX - 2, nY, nType, nTemp);
+    if (!nBlocked) {
       return 1;
     }
 
-    iVar1 = Collision::CheckCollisionBlockPlayerType(pRoom, nX, nY - 2, nType, iVar2);
-    if (!iVar1) {
+    nBlocked = Collision::CheckCollisionBlockPlayerType(pRoom, nX, nY - 2, nType, nTemp);
+    if (!nBlocked) {
       return 1;
     }
 
-    iVar1 = Collision::CheckCollisionBlockPlayerType(pRoom, nX + 2, nY, nType, iVar2);
-    if (!iVar1) {
+    nBlocked = Collision::CheckCollisionBlockPlayerType(pRoom, nX + 2, nY, nType, nTemp);
+    if (!nBlocked) {
       return 1;
     }
 
-    iVar2 = Collision::CheckCollisionBlockPlayerType(pRoom, nX, nYPlus2, nType, iVar2);
-    return (uint32_t)!iVar2;
+    nTemp = Collision::CheckCollisionBlockPlayerType(pRoom, nX, nYPlus2, nType, nTemp);
+    return (uint32_t)!nTemp;
 }
 
 // Fallback A* used when the greedy directional search does not reach the destination and the squared distance is under 0x145. The whole search state is ONE 0x32EC-byte frame object whose base is handed to every helper, which then reach the rest by byte offset: GetPathNode takes the pool count at base+0x2FC4 and node n at base+0x404+n*0x38; Insert and PopBestNodeFromOpenList use the closed buckets at base+0x200 and the sorted head at base+0x400; PropagateDown uses the queue at base+0x2FC8 and its count at base+0x32E8. Split into separate locals the helpers wrote nodes over unrelated stack and read the list head out of garbage, which faulted on every player move long enough to need the A* fallback and on NPC paths.

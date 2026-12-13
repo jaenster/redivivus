@@ -2570,25 +2570,25 @@ static int __fastcall TransTblSingleByteToUnicode(uint8_t * pbSrc, int nCount, u
     }
 
     uint8_t byCur = *pbSrc;
-    uint16_t* puVar1 = pDest;
+    uint16_t* pDestCur = pDest;
     while (byCur) {
       if (!nCount) {
-        return (int)(puVar1 - pDest);
+        return (int)(pDestCur - pDest);
       }
 
       pbSrc++;
-      *puVar1 = pXlatTbl[byCur];
-      puVar1++;
+      *pDestCur = pXlatTbl[byCur];
+      pDestCur++;
       nCount--;
       byCur = *pbSrc;
     }
 
     if (nCount) {
-      *puVar1 = 0;
-      puVar1++;
+      *pDestCur = 0;
+      pDestCur++;
     }
 
-    return (int)(puVar1 - pDest);
+    return (int)(pDestCur - pDest);
 }
 
 void __stdcall TransTblUnicodeToLatin1(uint8_t * pbOut, uint16_t * pSrcUTF16, int nCount) {

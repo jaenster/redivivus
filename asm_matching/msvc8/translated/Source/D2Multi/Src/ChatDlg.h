@@ -153,7 +153,7 @@ BOOL __fastcall JoinGame(int16_t nJoinId, char * szGameName, char * szPassword, 
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Multi)
 void __fastcall LauncherStringManipUtility(char * szText, char cSeparator, int32_t bFindLast);
-int __fastcall Unknown1(int param_1);
+int __fastcall Unknown1(int nFlags);
 // Loads all predefined DC6 image resources for the Battle.net launcher UI. Constructs resource paths using sprintf into a reusable buffer, then loads each DC6 file via ImageLoadDC6 and stores the pointers in global variables (PTR_0077bc*). Resources include popup backgrounds, buttons, tabs for each character class, scrollbars, and selection/squelch auras.
 void __stdcall ImageLoadPredefinedImagesExEx();
 void __stdcall LauncherFreeLauncherImages();

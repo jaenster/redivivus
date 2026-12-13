@@ -35,59 +35,59 @@ extern float gnSoundQuality_Low;
 namespace D2Sound { namespace Src { namespace D2SoundSmp {
 
 float __stdcall LogVolumeToLinear(float fVolume) {
-    long double fVar1 = log((double)fVolume);
-    return (float)fVar1;
+    long double dResult = log((double)fVolume);
+    return (float)dResult;
 }
 
 float __stdcall LinearToLogVolume(float fLinearValue, float fScale) {
-    long double fVar1 = pow((double)fLinearValue, (double)fScale);
-    return (float)fVar1;
+    long double dResult = pow((double)fLinearValue, (double)fScale);
+    return (float)dResult;
 }
 
 float LogToLinearNoParam(float fValue) {
-    long double fVar1 = log((double)fValue);
-    return (float)fVar1;
+    long double dResult = log((double)fValue);
+    return (float)dResult;
 }
 
 float LinearToLogNoParam(float fValue, float fValue2) {
-    long double fVar1 = pow((double)fValue, (double)fValue2);
-    return (float)fVar1;
+    long double dResult = pow((double)fValue, (double)fValue2);
+    return (float)dResult;
 }
 
 // No register arguments: EAX is first written by FNSTSW AX at 00516607 and only carries the x87 status word (1.14d asm).
 // 1.14d mac: 002e9cdf
 float __stdcall ClampVolume(float fValue, float fMax, float fInput) {
-    long double fVar1 = (long double)fInput;
-    if (fVar1 <= (long double)fValue + (long double)9.999999747378752e-05) {
+    long double dValue = (long double)fInput;
+    if (dValue <= (long double)fValue + (long double)9.999999747378752e-05) {
       return -10000.0;
     }
 
     long double fUpper = (long double)fMax;
     long double fThreshold = fUpper - (long double)9.999999747378752e-05;
-    if (fVar1 >= fThreshold) {
+    if (dValue >= fThreshold) {
       return 0.0;
     }
 
     long double fRatio;
-    if (fVar1 != 0.0) {
-      fRatio = (fUpper + (long double)fValue) / fVar1;
+    if (dValue != 0.0) {
+      fRatio = (fUpper + (long double)fValue) / dValue;
     } else {
       fRatio = (fUpper + (long double)fValue) / fUpper;
     }
-    fVar1 = log10((double)fRatio);
-    return (float)(fVar1 * (long double)-2000.0);
+    dValue = log10((double)fRatio);
+    return (float)(dValue * (long double)-2000.0);
 }
 
 float __stdcall ClampAttenuation(float fMillibels) {
-    long double fVar1 = (long double)fMillibels;
-    if ((long double)0.0 < fVar1 + (long double)9.999999747378752e-05) {
+    long double dMillibels = (long double)fMillibels;
+    if ((long double)0.0 < dMillibels + (long double)9.999999747378752e-05) {
       return 1.0;
     }
-    if (fVar1 - (long double)9.999999747378752e-05 < (long double)-10000.0) {
+    if (dMillibels - (long double)9.999999747378752e-05 < (long double)-10000.0) {
       return 0.0;
     }
 
-    long double fLinearGain = pow((double)10.0, (double)(fVar1 / (long double)2000.0));
+    long double fLinearGain = pow((double)10.0, (double)(dMillibels / (long double)2000.0));
     return (float)fLinearGain;
 }
 
@@ -273,12 +273,12 @@ BOOL __fastcall FindInLinkedList(D2SoundListNodeStrc * pNode, intptr_t nSearchVa
 }
 
 int __fastcall GetLinkedListCount(D2SoundListNodeStrc * pList) {
-    int iVar1 = 0;
+    int nCount = 0;
     for (; pList; pList = pList->pNext) {
-      iVar1++;
+      nCount++;
     }
 
-    return iVar1;
+    return nCount;
 }
 
 // 1.14d mac: 002ea0da

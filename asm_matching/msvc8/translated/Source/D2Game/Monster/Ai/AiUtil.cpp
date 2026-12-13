@@ -903,11 +903,11 @@ D2UnitStrc * __stdcall ForEachCallType1(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
 
     D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pRoom, &ppDStack_10, (int*)&nAdjacentRooms);
     for (nRoomIdx = 0; nRoomIdx < nAdjacentRooms; nRoomIdx++) {
-      D2ClientStrc** ppDVar1;
+      D2ClientStrc** ppClients;
       nClientsCount = ppDStack_10[nRoomIdx]->nClientsCount;
-      ppDVar1 = ppDStack_10[nRoomIdx]->pClients;
+      ppClients = ppDStack_10[nRoomIdx]->pClients;
       for (nClientIdx = 0; nClientIdx < nClientsCount; nClientIdx++) {
-        pOther = GAME::Clients::ClientGetControlUnit(ppDVar1[nClientIdx], 0);
+        pOther = GAME::Clients::ClientGetControlUnit(ppClients[nClientIdx], 0);
         if (pOther) {
           dwResult = (*pfnAiForEach)(pGame, pUnit, pOther, pAiParam);
           if (dwResult) {
@@ -1053,7 +1053,7 @@ D2UnitStrc * __fastcall ForEach(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Monst
 }; D2_STATIC_GUARD(MonsterAiForEachTable, "D2Game::Monster::AI::ForEach::MonsterAiForEachTable");
 
     D2UnitStrc* nForEachResult;
-    D2UnitStrc* uVar1;
+    D2UnitStrc* pResult;
     int nType = MonsterAiForEachTable[nParamValue].value;
     if (MonsterAiForEachTable[nParamValue].pCallBack) {
       pBackupFunc = MonsterAiForEachTable[nParamValue].pCallBack;
@@ -1065,18 +1065,18 @@ D2UnitStrc * __fastcall ForEach(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Monst
     switch (nType) {
       case 1:
         {
-          uVar1 = ForEachCallType1(pGame, pUnit, pParams, pBackupFunc);
-          return uVar1;
+          pResult = ForEachCallType1(pGame, pUnit, pParams, pBackupFunc);
+          return pResult;
         }
       case 2:
         {
-          uVar1 = sForEachCallType2(pGame, pParams, pBackupFunc, pUnit);
-          return uVar1;
+          pResult = sForEachCallType2(pGame, pParams, pBackupFunc, pUnit);
+          return pResult;
         }
       case 3:
         {
-          uVar1 = sForEachCallType3(pUnit, pGame, pParams, pBackupFunc);
-          return uVar1;
+          pResult = sForEachCallType3(pUnit, pGame, pParams, pBackupFunc);
+          return pResult;
         }
       default:
         {

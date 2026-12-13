@@ -476,19 +476,19 @@ void __fastcall GetPetData(int32_t nRosterGUID, int * pnSkillId, int * pnField6_
 }
 
 eD2LevelId __fastcall GetRosterPetLevel(int32_t nRosterGUID) {
-    D2RosterPetStrc* pDVar1 = pRosterPet;
+    D2RosterPetStrc* pPet = pRosterPet;
     while (true) {
-      if (!pDVar1) {
+      if (!pPet) {
         return LEVEL_None;
       }
-      if (pDVar1->nRosterGUID == nRosterGUID) {
+      if (pPet->nRosterGUID == nRosterGUID) {
         break;
       }
 
-      pDVar1 = pDVar1->pNext;
+      pPet = pPet->pNext;
     }
 
-    return pDVar1->eLevelId;
+    return pPet->eLevelId;
 }
 
 // 1.14d mac: 000769ca

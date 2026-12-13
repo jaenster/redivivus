@@ -2566,9 +2566,9 @@ static D2_INLINE int * sGetBaseSoundId(uint32_t nUnitClassId) {
 // 1.14d mac: 0012928a
 static D2MonSoundsTxt * sTxtGetSoundIdLineFromUnit(D2UnitStrc * pUnit) {
     D2MonSoundsTxt* pMonSoundsResult;
-    BOOL BVar1;
+    BOOL bResult;
     D2SuperUniquesTxt* pSuperUniquesTxt;
-    int32_t iVar2;
+    int32_t bMinion;
     D2MonStatsTxt* pMonStatsTxt;
     D2MonSoundsTxt* pUMonSoundsLine;
     if (!pUnit) {
@@ -2583,8 +2583,8 @@ static D2MonSoundsTxt * sTxtGetSoundIdLineFromUnit(D2UnitStrc * pUnit) {
     } else {
       int nBossId;
       if (UnitGetType(pUnit) == UNIT_MONSTER) {
-        BVar1 = Monster::IsMonsterSuperUnique(pUnit);
-        if (BVar1) {
+        bResult = Monster::IsMonsterSuperUnique(pUnit);
+        if (bResult) {
           nBossId = MonUnique::GetBossId(pUnit);
           pSuperUniquesTxt = D2Common::DATATBLS::MonsterTbls::SuperUniquesGetLine(nBossId);
           if (pSuperUniquesTxt && pSuperUniquesTxt->MonSound > 0) {
@@ -2593,10 +2593,10 @@ static D2MonSoundsTxt * sTxtGetSoundIdLineFromUnit(D2UnitStrc * pUnit) {
           }
         }
 
-        BVar1 = Monster::IsMonsterUnique(pUnit);
-        if (!BVar1) {
-          iVar2 = Monster::IsMonsterMinion(pUnit);
-          if (!iVar2) {
+        bResult = Monster::IsMonsterUnique(pUnit);
+        if (!bResult) {
+          bMinion = Monster::IsMonsterMinion(pUnit);
+          if (!bMinion) {
             pMonSoundsResult = D2Common::DATATBLS::MonsterTbls::GetMonSoundsTxtRecord(nMonStatsId);
             return pMonSoundsResult;
           }
@@ -2830,15 +2830,15 @@ int32_t __fastcall GetMissileSound(D2UnitStrc * pUnit, int32_t nSound) {
       exit(-1);
     }
 
-    BOOL BVar2 = GAME::Sound::IsInitialized2();
-    if (!BVar2) {
+    BOOL bIsInitialized = GAME::Sound::IsInitialized2();
+    if (!bIsInitialized) {
       return 0;
     }
 
     int nSoundId = Sound::SoundHdr::GetSoundGroupStartIndex(nSound);
-    uint8_t bVar1 = Sound::SoundHdr::GetSoundGroupSize(nSoundId);
+    uint8_t nSoundGroupSizeByte = Sound::SoundHdr::GetSoundGroupSize(nSoundId);
     D2SoundListNodeStrc* pSfxNode = pUnit->uSideData.pClientSide.pUnitSfxData;
-    int nSoundGroupSize = (int)bVar1;
+    int nSoundGroupSize = (int)nSoundGroupSizeByte;
     while (true) {
       if (!pSfxNode) {
         return 0;
@@ -2862,9 +2862,9 @@ int __fastcall GetMissileLoopSound(D2UnitStrc * pUnit) {
       exit(-1);
     }
 
-    D2SoundListNodeStrc* pDVar1 = pUnit->uSideData.pClientSide.pUnitSfxData;
-    if (pDVar1) {
-      return (int)pDVar1->nItemKey;
+    D2SoundListNodeStrc* pSoundListNode = pUnit->uSideData.pClientSide.pUnitSfxData;
+    if (pSoundListNode) {
+      return (int)pSoundListNode->nItemKey;
     }
 
     return 0;
@@ -3272,21 +3272,21 @@ void __fastcall PlayUnitFootstepSound(D2UnitStrc * pUnit) {
 }
 
 static int GetNeutralSound(D2UnitStrc * pUnit) {
-    D2MonSoundsTxt* pDVar1 = sTxtGetSoundIdLineFromUnit(pUnit);
-    if (!pDVar1) {
+    D2MonSoundsTxt* pMonSoundsTxt = sTxtGetSoundIdLineFromUnit(pUnit);
+    if (!pMonSoundsTxt) {
       return 0;
     }
 
-    return pDVar1->Neutral;
+    return pMonSoundsTxt->Neutral;
 }
 
 static int GetTauntSound(D2UnitStrc * pUnit) {
-    D2MonSoundsTxt* pDVar1 = sTxtGetSoundIdLineFromUnit(pUnit);
-    if (!pDVar1) {
+    D2MonSoundsTxt* pMonSoundsTxt = sTxtGetSoundIdLineFromUnit(pUnit);
+    if (!pMonSoundsTxt) {
       return 0;
     }
 
-    return pDVar1->Taunt;
+    return pMonSoundsTxt->Taunt;
 }
 
 // 1.14d mac: 001296b3
@@ -3332,11 +3332,11 @@ void __stdcall UpdateNeutralSound(D2UnitStrc * pUnit, int32_t bForceStop) {
     }
 
     {
-      D2SoundListNodeStrc* pDVar1;
-      pDVar1 = pUnit->uSideData.pClientSide.pUnitSfxData;
-      while (pDVar1) {
-        pSfxNodeNext = pDVar1->pNext;
-        nNeutralSoundId = (int32_t)pDVar1->nItemKey;
+      D2SoundListNodeStrc* pSoundListNode;
+      pSoundListNode = pUnit->uSideData.pClientSide.pUnitSfxData;
+      while (pSoundListNode) {
+        pSfxNodeNext = pSoundListNode->pNext;
+        nNeutralSoundId = (int32_t)pSoundListNode->nItemKey;
         pMonSoundsLine = sTxtGetSoundIdLineFromUnit(pUnit);
         if (!pMonSoundsLine) {
           nChanSoundBase = 0;
@@ -3354,7 +3354,7 @@ void __stdcall UpdateNeutralSound(D2UnitStrc * pUnit, int32_t bForceStop) {
           }
         }
 
-        pDVar1 = pSfxNodeNext;
+        pSoundListNode = pSfxNodeNext;
       }
 
       return;
@@ -3569,13 +3569,13 @@ void __fastcall UpdateUnitSfxOnModeChange(D2UnitStrc * pUnit) {
       return;
     }
 
-    uint32_t uVar1 = sGetSfxTicks(pUnit);
-    if (!(nCurrentTick - uVar1 >= nNeuTime)) {
+    uint32_t nSfxTicks = sGetSfxTicks(pUnit);
+    if (!(nCurrentTick - nSfxTicks >= nNeuTime)) {
       return;
     }
 
-    uVar1 = sGetSfxAsyncTicks(pUnit);
-    if (!(nCurrentTick - uVar1 >= nNeuTime)) {
+    nSfxTicks = sGetSfxAsyncTicks(pUnit);
+    if (!(nCurrentTick - nSfxTicks >= nNeuTime)) {
       return;
     }
 
@@ -4071,7 +4071,7 @@ void __fastcall PlaySoundForMercenary(int32_t nUnitGUID, uint8_t eUnitType, int3
 // Toggles the mute state of all audible sounds associated with a unit. nMuteDelta>0 mutes, <0 unmutes; no-ops if already in the requested state. For monsters adjusts reference counts on all MonSounds entries (Attack1/2, Hit, Death, Flee, Footstep); for objects iterates the unit sound table (up to 8 entries). Halts fatally if pUnit is null.
 // 1.14d mac: 0012b0fc
 void __fastcall MuteOrUnmuteUnitSounds(D2UnitStrc * pUnit, int32_t nMuteDelta) {
-    DWORD DVar1;
+    DWORD dwClassId;
     int nSoundTableIdx;
     eD2Sounds* peSoundTable;
     int nUnitType = sGetSndUnitType(pUnit);
@@ -4099,13 +4099,13 @@ void __fastcall MuteOrUnmuteUnitSounds(D2UnitStrc * pUnit, int32_t nMuteDelta) {
         return;
       }
     } else if (nUnitType == 2) {
-      DVar1 = sGetSndUnitClassId(pUnit);
-      if (DVar1 >= 0x23d) {
+      dwClassId = sGetSndUnitClassId(pUnit);
+      if (dwClassId >= 0x23d) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1213);
         exit(-1);
       }
 
-      peSoundTable = gaUnitSoundTableByClassIdExtra[DVar1];
+      peSoundTable = gaUnitSoundTableByClassIdExtra[dwClassId];
       if (peSoundTable) {
         nSoundTableIdx = 0;
         do {
@@ -4152,7 +4152,7 @@ void __stdcall SoundUpdateAmbientMusic() {
 }; D2_STATIC_GUARD(gapAmbientMusicLevelSetTablePtrs, "D2Client::UNIT::UnitSnd::SoundUpdateAmbientMusic::gapAmbientMusicLevelSetTablePtrs");
     static uint32_t geLastProcessedAmbientMusicLevelId; D2_STATIC_GUARD_BSS(geLastProcessedAmbientMusicLevelId, "D2Client::UNIT::UnitSnd::SoundUpdateAmbientMusic::geLastProcessedAmbientMusicLevelId");
 
-    BOOL BVar1;
+    BOOL bIsQuestAvailable;
     int nTableIdx;
     uint16_t wSoundHighWord;
     int* nMusicTableEntryPtr;
@@ -4206,7 +4206,7 @@ mark_set_played:
       gaLevelAmbientMusicPlayedFlags[nMusicTableEntryPtr[nTableIdx]] = 1;
     }
 
-    if (!(!nMusicTableEntryPtr[10] || (BVar1 = UI::QuestLog::IsQuestAvailableForInteraction(nMusicTableEntryPtr[10]) , BVar1 != 0))) {
+    if (!(!nMusicTableEntryPtr[10] || (bIsQuestAvailable = UI::QuestLog::IsQuestAvailableForInteraction(nMusicTableEntryPtr[10]) , bIsQuestAvailable != 0))) {
       return;
     }
     if (!pUnit) {

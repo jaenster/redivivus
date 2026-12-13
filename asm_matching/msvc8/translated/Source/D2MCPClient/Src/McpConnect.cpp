@@ -144,9 +144,9 @@ BOOL __stdcall ReadAndParsePacket() {
       return 0;
     }
 
-    short int uVar1 = Fog::Src::D2QSSocket::ReadBytesFromSocket(MCPD2QSSocket, szPacketBuf, 0x400);
-    if (uVar1) {
-      /* At self point nSize is removed from packet structure */ HandleIncomingPacket(szPacketBuf, (uint16_t)uVar1);
+    short int nBytesRead = Fog::Src::D2QSSocket::ReadBytesFromSocket(MCPD2QSSocket, szPacketBuf, 0x400);
+    if (nBytesRead) {
+      /* At self point nSize is removed from packet structure */ HandleIncomingPacket(szPacketBuf, (uint16_t)nBytesRead);
     }
 
     return 1;

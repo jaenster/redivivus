@@ -271,7 +271,7 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_3(D2UnitStrc * p)
 
 // 1.14d mac: 000695f4
 static uint32_t sHashTextureName(char * pArchive) {
-    char DVar1;
+    char nChar;
     int nLen = (int)strlen(pArchive);
     if ((uint32_t)nLen >= 8) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x79);
@@ -351,9 +351,9 @@ static void * __stdcall sLoadCofFile(D2CofCacheStrc * pTextureCache, char * szPa
 
 // @sourcefile .\ENGINE\Gfx.cpp
 static void __stdcall sLoadAndHashCofArchive(char * szPath, D2CofCacheStrc * pCache) {
-    uint32_t* puVar1;
+    uint32_t* pnFileSize;
     uint32_t nBucket;
-    char DVar1;
+    char nChar;
     if (pCache->nFrameCount) {
       return;
     }
@@ -371,7 +371,7 @@ static void __stdcall sLoadAndHashCofArchive(char * szPath, D2CofCacheStrc * pCa
     unsigned char* pRecordCursor = (unsigned char*)pEntry;
     int nRemaining = pCache->nCacheEntryCount;
     gnCofCacheMemUsage += nRemaining;
-    for (; nRemaining; nRemaining += -0x18 - *puVar1) {
+    for (; nRemaining; nRemaining += -0x18 - *pnFileSize) {
       pEntry = (D2CofTextureCacheEntryStrc*)pRecordCursor;
       uint32_t nHash;
       if (pEntry->dwFlags) {
@@ -397,8 +397,8 @@ static void __stdcall sLoadAndHashCofArchive(char * szPath, D2CofCacheStrc * pCa
       nBucket &= 0x1ff;
       pEntry->pNext = pCache->apBuckets[nBucket];
       pCache->apBuckets[nBucket] = pEntry;
-      puVar1 = &pEntry->nFileSize;
-      pRecordCursor += *puVar1;
+      pnFileSize = &pEntry->nFileSize;
+      pRecordCursor += *pnFileSize;
     }
 
 #elif D2_ARCH_X64 || D2_ARCH_ARM64
@@ -604,21 +604,21 @@ void __fastcall SetOverlayFrame(D2UnitStrc * pUnit, int32_t nOverlayId, int32_t 
       exit(-1);
     }
 
-    D2GfxUnknown_0xa8* pDVar1 = pGfxInfo->pOverlayList;
+    D2GfxUnknown_0xa8* pOverlay = pGfxInfo->pOverlayList;
     do {
-      if (!pDVar1) {
+      if (!pOverlay) {
         return;
       }
-      if (pDVar1->neOverlayId == nOverlayId) {
-        if (pDVar1->nOverlayType != 1) {
+      if (pOverlay->neOverlayId == nOverlayId) {
+        if (pOverlay->nOverlayType != 1) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x205);
           exit(-1);
         }
 
-        pDVar1->nValue0 = nFrame;
+        pOverlay->nValue0 = nFrame;
       }
 
-      pDVar1 = pDVar1->pNext;
+      pOverlay = pOverlay->pNext;
     } while (true);
 }
 

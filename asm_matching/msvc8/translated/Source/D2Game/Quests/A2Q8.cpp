@@ -54,14 +54,14 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
       return;
     }
 
-    BOOL BVar1 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSevenTombs, QUESTSTATE_RewardAwaits);
-    if (BVar1) {
+    BOOL bResult = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSevenTombs, QUESTSTATE_RewardAwaits);
+    if (bResult) {
       return;
     }
 
     /* GetQuestState(QUEST_TheSevenTombs, Completed): gate - skip gossip once Seven
-                         Tombs / Duriel is done */ BVar1 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSevenTombs, QUESTSTATE_Completed);
-    if (BVar1) {
+                         Tombs / Duriel is done */ bResult = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSevenTombs, QUESTSTATE_Completed);
+    if (bResult) {
       return;
     }
 

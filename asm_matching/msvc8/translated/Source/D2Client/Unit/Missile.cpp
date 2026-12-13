@@ -1621,7 +1621,7 @@ void __fastcall CreateMultiShatter(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, eMis
 void __fastcall CreateSubWithSound(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, eMissilesId nMissileId, int nGameFrame, int32_t nLevel) {
     int nPosX;
     int nSpawnCountByLevel;
-    int32_t uVar1;
+    int32_t nValue;
     D2SkillArgStrc sSkillArg;
     D2MissilesTxt* pMissileTxt = (int)nMissileId >= 0 && (int)nMissileId < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMissiles + nMissileId : nullptr;
     if (!pMissileTxt) {
@@ -3915,7 +3915,7 @@ int32_t __fastcall CltHitFuncHfFragment2(D2UnitStrc * pUnit, D2UnitStrc * pTarge
 
     D2UnitStrc* pOwnerUnit = CUnit::MissileGetOwnerUnit(pUnit);
     if (pOwnerUnit) {
-      uint32_t DVar1;
+      uint32_t dwRoll;
       memset(&sSkillArg, 0, sizeof(sSkillArg));
       sSkillArg.nFlags = 0x8005;
       sSkillArg.pOwner = pOwnerUnit;
@@ -3950,8 +3950,8 @@ int32_t __fastcall CltHitFuncHfFragment2(D2UnitStrc * pUnit, D2UnitStrc * pTarge
       if (pNewMissile) {
         nTargetX = D2Common::Units::Missile::GetTargetX(pUnit);
         D2Common::Units::Missile::SetTargetX(pNewMissile, nTargetX);
-        DVar1 = D2_SeedRoll(&pUnit->sSeed);
-        D2Common::Units::Missile::SetTargetY(pNewMissile, DVar1 % 0x23 + 10);
+        dwRoll = D2_SeedRoll(&pUnit->sSeed);
+        D2Common::Units::Missile::SetTargetY(pNewMissile, dwRoll % 0x23 + 10);
       }
     }
 
@@ -4316,8 +4316,8 @@ static void __stdcall sCreateDebrisWithCollision(int32_t nPosX, D2UnitStrc * pUn
     memset(&sSkillArg, 0, sizeof(sSkillArg));
     sSkillArg.nFlags = 0x2001;
     sSkillArg.pOwner = CUnit::MissileGetOwnerUnit(pUnit);
-    uint32_t DVar1 = D2_SeedRoll(&pUnit->sSeed);
-    sSkillArg.nMissileTxtNo = DVar1 % 3 + MISSILE_BaalfxTyrealDebris1;
+    uint32_t dwRoll = D2_SeedRoll(&pUnit->sSeed);
+    sSkillArg.nMissileTxtNo = dwRoll % 3 + MISSILE_BaalfxTyrealDebris1;
     sSkillArg.eSkillNo = D2Common::Units::Missile::GetSkillId(pUnit);
     sSkillArg.nSkillLevel = D2Common::Units::Missile::GetLevel(pUnit);
     sSkillArg.nX = nPosX;
@@ -7096,11 +7096,11 @@ void __fastcall CltDoFuncHfFragment3(D2UnitStrc * pUnit) {
 
     int nCountdown = D2Common::Units::Missile::GetTargetY(pUnit);
     if (!nCountdown) {
-      uint32_t DVar1;
+      uint32_t dwRoll;
       nMissileClassId = D2Common::Units::Missile::GetTargetX(pUnit);
       vc8_thiscall(CreateTowardObject)(nMissileClassId, pUnit, pOwner);
-      DVar1 = D2_SeedRoll(&pUnit->sSeed);
-      nCountdown = DVar1 % 0x23 + 10;
+      dwRoll = D2_SeedRoll(&pUnit->sSeed);
+      nCountdown = dwRoll % 0x23 + 10;
     }
 
     D2Common::Units::Missile::SetTargetY(pUnit, nCountdown - 1);
@@ -7646,9 +7646,9 @@ void __fastcall CltDoFuncOverseerControl(D2UnitStrc * pUnit) {
       return;
     }
     if (!nCountdown) {
-      uint32_t DVar1;
-      DVar1 = D2_SeedRoll(&pUnit->sSeed);
-      if (DVar1 & 1) {
+      uint32_t dwRoll;
+      dwRoll = D2_SeedRoll(&pUnit->sSeed);
+      if (dwRoll & 1) {
         sCreateAtMonsterFacing(pOwner, MISSILE_CatapultColdBall, pUnit);
       } else {
         sCreateAtMonsterFacing(pOwner, MISSILE_CatapultMeteorBall, pUnit);

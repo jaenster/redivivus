@@ -21,15 +21,15 @@ uint32_t __fastcall GetSeedSeedLow(D2SeedStrc * pSeed) {
 // Returns _time32(pTime) with pTime passed in EAX (CRT inline time() copy).
 // Provenance: asm 00650dd0..00650dd9; unreferenced in 1.14d.
 static __time32_t __stdcall GetTime32(__time32_t * pTime) {
-    __time32_t _Var1 = _time32(pTime);
-    return _Var1;
+    __time32_t tTime = _time32(pTime);
+    return tTime;
 }
 
 // 1.14d mac: 00184e39
 uint32_t __fastcall GenerateRandomSeed(int32_t nSeedOffset) {
-    __time32_t _Var1 = _time32(nullptr);
+    __time32_t tTime = _time32(nullptr);
     DWORD dwTickCount = GetTickCount();
-    return (((dwTickCount + _Var1 + nSeedOffset) * 0x19660d + 0x3c6ef35f) * 0x19660d + 0x3c6ef35f) * 0x19660d + 0x3c6ef35f & 0x7fffffff;
+    return (((dwTickCount + tTime + nSeedOffset) * 0x19660d + 0x3c6ef35f) * 0x19660d + 0x3c6ef35f) * 0x19660d + 0x3c6ef35f & 0x7fffffff;
 }
 
 // 1.14d mac: 00184e6c

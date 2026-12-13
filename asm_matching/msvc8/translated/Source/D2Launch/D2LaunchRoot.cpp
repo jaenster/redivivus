@@ -41,11 +41,11 @@ void StrstrThunk(char * szText1, char * szText2) {
 }
 
 uint32_t MainMenuShowBnetConnectionError() {
-    D2ControlStrc* pDVar1 = MainMenus::FormsCreateAnyFormFromList(0xde);
-    D2Win::Src::D2WinMain::FormsSetGlobalFormImage(pDVar1, 1);
-    D2Win::Src::D2WinMain::SetUnsetFlag0x08(pDVar1, 1);
-    pDVar1 = MainMenus::FormsCreateAnyFormFromList(0xfd);
-    D2Win::Src::D2WinMain::SetUnsetFlag0x08(pDVar1, 1);
+    D2ControlStrc* pControl = MainMenus::FormsCreateAnyFormFromList(0xde);
+    D2Win::Src::D2WinMain::FormsSetGlobalFormImage(pControl, 1);
+    D2Win::Src::D2WinMain::SetUnsetFlag0x08(pControl, 1);
+    pControl = MainMenus::FormsCreateAnyFormFromList(0xfd);
+    D2Win::Src::D2WinMain::SetUnsetFlag0x08(pControl, 1);
     ::D2WinTextBox* pTextBox = (::D2WinTextBox*)MainMenus::FormsCreateAnyFormFromList(0xfe);
     D2Win::Src::D2WinMain::SetUnsetFlag0x08((D2ControlStrc*)pTextBox, 1);
     D2Win::Src::D2WinTextBox::SetTextFromAnsiSimple(pTextBox, "Can\'t connect to Battle.Net. Try again later.");

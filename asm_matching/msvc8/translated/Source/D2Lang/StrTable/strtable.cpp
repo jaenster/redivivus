@@ -633,7 +633,7 @@ uint16_t __stdcall FindString(uint8_t * pbKey, uint16_t * * ppwszText) {
     }
 
     {
-      uint16_t uVar1;
+      uint16_t wStringIndex;
       if (!gpStringTablePatchD2) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 699);
         exit(-1);
@@ -647,25 +647,25 @@ uint16_t __stdcall FindString(uint8_t * pbKey, uint16_t * * ppwszText) {
           return 0;
         }
 
-        uVar1 = sFindStringByKey(gpStringIndexPatchD2, pbKey, ppwszText, gpStringTablePatchD2);
-        if (uVar1 != 0xffff) {
-          return uVar1 + 10000;
+        wStringIndex = sFindStringByKey(gpStringIndexPatchD2, pbKey, ppwszText, gpStringTablePatchD2);
+        if (wStringIndex != 0xffff) {
+          return wStringIndex + 10000;
         }
         if (gpStringTableExpansion) {
-          uVar1 = sFindStringByKey(gpStringIndexExpansion, pbKey, ppwszText, gpStringTableExpansion);
-          if (uVar1 != 0xffff) {
-            return uVar1 + 20000;
+          wStringIndex = sFindStringByKey(gpStringIndexExpansion, pbKey, ppwszText, gpStringTableExpansion);
+          if (wStringIndex != 0xffff) {
+            return wStringIndex + 20000;
           }
         }
 
-        uVar1 = sFindStringByKey(gpStringIndexBase, pbKey, ppwszText, gpStringTableBase);
-        if (uVar1 == 0xffff) {
+        wStringIndex = sFindStringByKey(gpStringIndexBase, pbKey, ppwszText, gpStringTableBase);
+        if (wStringIndex == 0xffff) {
           pTranslated = GetTranslatedString(pbKey);
           *ppwszText = pTranslated;
           return 0;
         }
 
-        return uVar1;
+        return wStringIndex;
       }
     }
 }

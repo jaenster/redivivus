@@ -133,8 +133,8 @@ template<> __declspec(noinline) inline ::SGAMEDATA * TSHashTable<SGAMEDATA, HASH
 
 // Looks up a game by 32-bit token in the hash-map without acquiring locks. Calls QSERVER_HashMapLookup with token as both key and unused parameter. Returns SGAMEDATA pointer if found, otherwise NULL. Caller must hold appropriate critical section.
 template<> ::SGAMEDATA * TSExportTableSimple<SGAMEDATA, HSGAMEDATA__*, 0>::Ptr(uint32_t nHandle) {
-    ::SGAMEDATA* pSVar1 = this->TSHashTable<::SGAMEDATA, HASHKEY_NONE>::Ptr(nHandle, &this->tKey);
-    return pSVar1;
+    ::SGAMEDATA* pGame = this->TSHashTable<::SGAMEDATA, HASHKEY_NONE>::Ptr(nHandle, &this->tKey);
+    return pGame;
 }
 
 // Generates a unique 32-bit game token by incrementing nNextGameToken monotonic counter. If counter wraps to zero, sets nTokenCounterWrapped flag and validates uniqueness via hash-map lookup. Returns token only when confirmed not to collide with any existing game in the hash map.
@@ -306,10 +306,10 @@ template<> __declspec(noinline) inline ::SGAMEDATA * TSHashTable<SGAMEDATA, HASH
       ppActiveListLink->m_next = 0;
     }
 
-    TSLink<::SGAMEDATA>* pTVar1 = this->tFullList.m_terminator.m_prevlink;
-    ppActiveListLink->m_prevlink = pTVar1;
-    ppActiveListLink->m_next = pTVar1->m_next;
-    pTVar1->m_next = (intptr_t)pGame;
+    TSLink<::SGAMEDATA>* pLink = this->tFullList.m_terminator.m_prevlink;
+    ppActiveListLink->m_prevlink = pLink;
+    ppActiveListLink->m_next = pLink->m_next;
+    pLink->m_next = (intptr_t)pGame;
     this->tFullList.m_terminator.m_prevlink = ppActiveListLink;
     pGame->m_hashval = dwHashVal;
     return pGame;
@@ -318,8 +318,8 @@ template<> __declspec(noinline) inline ::SGAMEDATA * TSHashTable<SGAMEDATA, HASH
 template<> ::SGAMEDATA * TSExportTableSimple<SGAMEDATA, HSGAMEDATA__*, 0>::New(uint32_t * pHandle) {
     uint32_t nNewToken = this->GenerateUniqueHandle();
     *pHandle = nNewToken;
-    ::SGAMEDATA* pSVar1 = this->TSHashTable<::SGAMEDATA, HASHKEY_NONE>::New(nNewToken, &this->tKey, 0, 0);
-    return pSVar1;
+    ::SGAMEDATA* pGame = this->TSHashTable<::SGAMEDATA, HASHKEY_NONE>::New(nNewToken, &this->tKey, 0, 0);
+    return pGame;
 }
 
 template<> ::SGAMEDATA * TSExportTableSync<SGAMEDATA, HSGAMEDATA__*, HSGAMEDATALOCK__*, CCritSect, 0>::NewLock(uint32_t * pHandle, int32_t * pLockedHandle) {
@@ -327,8 +327,8 @@ template<> ::SGAMEDATA * TSExportTableSync<SGAMEDATA, HSGAMEDATA__*, HSGAMEDATAL
     *pLockedHandle = 1;
     uint32_t nNewToken = this->GenerateUniqueHandle();
     *pHandle = nNewToken;
-    ::SGAMEDATA* pSVar1 = this->TSHashTable<::SGAMEDATA, HASHKEY_NONE>::New(nNewToken, &this->tKey, 0, 0);
-    return pSVar1;
+    ::SGAMEDATA* pGame = this->TSHashTable<::SGAMEDATA, HASHKEY_NONE>::New(nNewToken, &this->tKey, 0, 0);
+    return pGame;
 }
 
 #if !defined(_WIN32) && D2_OS_MAC

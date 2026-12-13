@@ -139,10 +139,10 @@ static void sUnlink(D2LRUCacheStrc * pCache, D2LRUCacheNodeStrc * pNode) {
       return;
     }
     if (pNode == pCache->pLRUTail) {
-      D2LRUCacheNodeStrc* pDVar1;
-      pDVar1 = pCache->pLRUTail->pPrev;
-      pCache->pLRUTail = pDVar1;
-      pDVar1->pNext = 0;
+      D2LRUCacheNodeStrc* pNewTail;
+      pNewTail = pCache->pLRUTail->pPrev;
+      pCache->pLRUTail = pNewTail;
+      pNewTail->pNext = 0;
     } else {
       pNode->pPrev->pNext = pNode->pNext;
       pNode->pNext->pPrev = pNode->pPrev;
@@ -182,11 +182,11 @@ static D2LRUCacheNodeStrc * sAllocEntry(D2LRUCacheStrc * pCache, int32_t nEntryS
     if (!pEntry) {
       pEntry = 0;
     } else {
-      D2LRUCacheNodeStrc* pDVar1;
-      pDVar1 = pEntry->pNext;
-      pCache->pFreeHead = pDVar1;
-      if (pDVar1) {
-        pDVar1->pPrev = 0;
+      D2LRUCacheNodeStrc* pNextEntry;
+      pNextEntry = pEntry->pNext;
+      pCache->pFreeHead = pNextEntry;
+      if (pNextEntry) {
+        pNextEntry->pPrev = 0;
       } else {
         pCache->pFreeTail = 0;
       }

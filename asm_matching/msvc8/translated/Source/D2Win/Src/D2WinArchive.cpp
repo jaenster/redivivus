@@ -74,8 +74,8 @@ int MessageBoxAInsertCinematicsDisc() {
     UINT uType = 0x31;
     char* lpCaption = "Diablo II";
     char* lpText = "Insert Cinematics Disc";
-    int iVar1 = MessageBoxA(D2gfx::D2GFX::GetHwnd(), lpText, lpCaption, uType);
-    return (uint32_t)(iVar1 == 1);
+    int nMsgBoxResult = MessageBoxA(D2gfx::D2GFX::GetHwnd(), lpText, lpCaption, uType);
+    return (uint32_t)(nMsgBoxResult == 1);
 }
 
 // 1.14d mac: 00042831

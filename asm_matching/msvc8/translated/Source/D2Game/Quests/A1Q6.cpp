@@ -99,31 +99,31 @@ void __fastcall NpcDeactivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
 
 // A1Q6 per-player record-sync (IteratePlayerOrMonsterUnits callback). Mirrors the server quest stateFlag into each player's persisted quest record. If not already Completed/RewardAwaits: stateFlag 2 -> Step0x02; stateFlag 3 -> Step0x03 (if prev set) else Step0x04. Keeps client save bits in step with server progress.
 BOOL __fastcall SyncQuestStepToPlayer(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
-    D2UnitDataPlayerStrc* pDVar1 = D2Common::Units::GetPlayerData(pUnit);
-    D2BitBufferStrc* pBitBuffer = pDVar1->pQuestRecord[pGame->nDifficulty];
-    BOOL BVar2 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_SistersToTheSlaughter, QUESTSTATE_Completed);
-    if (BVar2 == 1) {
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+    BOOL bResult = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_SistersToTheSlaughter, QUESTSTATE_Completed);
+    if (bResult == 1) {
       return 0;
     }
 
-    BVar2 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_SistersToTheSlaughter, QUESTSTATE_RewardAwaits);
-    if (BVar2 == 1) {
+    bResult = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_SistersToTheSlaughter, QUESTSTATE_RewardAwaits);
+    if (bResult == 1) {
       return 0;
     }
 
-    D2QuestDataStrc* pDVar3 = GetQuestDataByQuestNoInternal(pGame, QUESTINT_SistersToTheSlaughter);
-    if (!pDVar3) {
+    D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_SistersToTheSlaughter);
+    if (!pQuestData) {
       return 0;
     }
-    if (pDVar3->nStateFlag == 2) {
+    if (pQuestData->nStateFlag == 2) {
       /* SetQuestState(Step0x02): server stateFlag==2 -> record progress bit Step0x02
                          ("entered Catacombs / quest in progress") */ D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_SistersToTheSlaughter, QUESTSTATE_Step0x02);
       return 0;
     }
-    if (pDVar3->nStateFlag != 3) {
+    if (pQuestData->nStateFlag != 3) {
       return 0;
     }
-    if (pDVar3->nStateFlagPrev == 1) {
+    if (pQuestData->nStateFlagPrev == 1) {
       /* SetQuestState(Step0x03): stateFlag==3 with prev set -> record Step0x03 */ D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_SistersToTheSlaughter, QUESTSTATE_Step0x03);
       return 0;
     }
@@ -535,15 +535,15 @@ BOOL __fastcall SpawnReturnPortal(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void 
 // A1Q6 post-Andariel-death quest timer. Increments nDeathEventCounter each tick: at 10, spawns return portals for all players in L4 (SpawnReturnPortal); at 12, if stateFlag not already 3/0xd, broadcasts state 3 (final) via SetStateAndBroadcast(NotifyQuestStateToPlayer) and ends the timer. Drives the celebratory portal + completion broadcast.
 // 1.14d mac: 002208ed
 uint8_t __fastcall TimerSpawnPortalAndNotify(::SGAMEDATA * pGame, D2QuestDataStrc * pQuestData) {
-    D2QuestDataA1Q6Strc* pDVar1 = pQuestData->pQuestSpecificData.pA1Q6;
-    pDVar1->nDeathEventCounter++;
-    if (pDVar1->nDeathEventCounter == 10) {
+    D2QuestDataA1Q6Strc* pA1Q6Data = pQuestData->pQuestSpecificData.pA1Q6;
+    pA1Q6Data->nDeathEventCounter++;
+    if (pA1Q6Data->nDeathEventCounter == 10) {
       ::fpExecuteOnUnitFunction pfnCallback;
       pfnCallback = SpawnReturnPortal;
-      UNIT::SUnit::IteratePlayerOrMonsterUnits(pGame, 0, UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, pDVar1->nAndarielGUID), pfnCallback);
+      UNIT::SUnit::IteratePlayerOrMonsterUnits(pGame, 0, UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, pA1Q6Data->nAndarielGUID), pfnCallback);
       return '\0';
     }
-    if (pDVar1->nDeathEventCounter == 0xc) {
+    if (pA1Q6Data->nDeathEventCounter == 0xc) {
       if (pQuestData->nStateFlagPrev != 3 && pQuestData->nStateFlagPrev != 0xd) {
         pQuestData->nQuestPacketFlags = '\0';
         SetStateAndBroadcast(pQuestData, 3, nullptr, (::fpExecuteOnUnitFunction)NotifyQuestStateToPlayer, 1);
@@ -641,26 +641,26 @@ void __fastcall MonsterKilledCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
 // A1Q6 (Sisters to the Slaughter) fpActiveFilter — read-only gate deciding whether a given NPC currently has quest dialogue for this player. Cain (0x109): active if player GUID is in the quest GUID list, or quest not Completed/RewardAwaits and stateFlag==1. Warriv (0x9b): active iff RewardAwaits and not Completed (Act II travel reward). Akara (0x94) / Kashya (0x96): active iff player GUID is in their respective completion lists. Returns false for all other targets.
 // 1.14d mac: 0021f4e2
 bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassId, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2UnitStrc * pUnitEx) {
-    BOOL BVar1;
+    BOOL bResult;
     int32_t iValue = !pUnit ? -1 : UnitGetId(pUnit);
     D2QuestDataA1Q6Strc* pQuestGUID = pQuestData->pQuestSpecificData.pA1Q6;
     if (nTargetClassId == 0x109) {
-      /* If character GUID is in specific data buffer at offset 0: active */ BVar1 = SearchForValueInIntArray32(&pQuestGUID->sQuestGUIDCain, iValue);
-      if (BVar1) {
+      /* If character GUID is in specific data buffer at offset 0: active */ bResult = SearchForValueInIntArray32(&pQuestGUID->sQuestGUIDCain, iValue);
+      if (bResult) {
         return true;
       }
 
-      BVar1 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_SistersToTheSlaughter, QUESTSTATE_Completed);
-      /* If quest is not in state Completed or Rewards Available: active */ if (BVar1 != 1 && pQuestData->nStateFlag == 1) {
-        BVar1 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_SistersToTheSlaughter, QUESTSTATE_RewardAwaits);
-        if (!BVar1) {
+      bResult = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_SistersToTheSlaughter, QUESTSTATE_Completed);
+      /* If quest is not in state Completed or Rewards Available: active */ if (bResult != 1 && pQuestData->nStateFlag == 1) {
+        bResult = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_SistersToTheSlaughter, QUESTSTATE_RewardAwaits);
+        if (!bResult) {
           return true;
         }
       }
     } else {
       /* If target is Wariv */ if (nTargetClassId == 0x9b) {
-        BVar1 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_SistersToTheSlaughter, QUESTSTATE_Completed);
-        /* If quest is not in state completed */ if (BVar1 != 1) {
+        bResult = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_SistersToTheSlaughter, QUESTSTATE_Completed);
+        /* If quest is not in state completed */ if (bResult != 1) {
           /* Active if reward awaits, inactive otherwise */ if (D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_SistersToTheSlaughter, QUESTSTATE_RewardAwaits) == 1) {
             return true;
           }
@@ -669,13 +669,13 @@ bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassI
       } else {
         /* If target is Akara */ if (nTargetClassId == 0x94) {
           /* If character GUID is in specific data buffer at offset 132 (0x84): active,
-                         otherwise inactive */ BVar1 = SearchForValueInIntArray32(&pQuestGUID->sQuestGUIDAkara, iValue);
-          return BVar1;
+                         otherwise inactive */ bResult = SearchForValueInIntArray32(&pQuestGUID->sQuestGUIDAkara, iValue);
+          return bResult;
         }
         /* If target is Kashya */ if (nTargetClassId == 0x96) {
           /* If character GUID is in specific data buffer at offset 268 (0x108): active,
-                         otherwise inactive */ BVar1 = SearchForValueInIntArray32(&pQuestGUID->sQuestGUIDKashya, iValue);
-          return BVar1;
+                         otherwise inactive */ bResult = SearchForValueInIntArray32(&pQuestGUID->sQuestGUIDKashya, iValue);
+          return bResult;
         }
       }
     }
@@ -708,32 +708,32 @@ void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestA
     ::SGAMEDATA* pGame = pQuestArgs->pGame;
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pQuestArgs->pPlayer);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
-    BOOL BVar1 = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_Completed);
-    if (BVar1) {
+    BOOL bResult = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_Completed);
+    if (bResult) {
       return;
     }
 
-    BVar1 = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_FinishedInPreviousGame);
-    if (BVar1) {
+    bResult = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_FinishedInPreviousGame);
+    if (bResult) {
       return;
     }
 
-    /* GetQuestState(Step0x04): on load, if set -> rebuild stateFlag=3 / prev=2 */ BVar1 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_SistersToTheSlaughter, QUESTSTATE_Step0x04);
-    if (BVar1 == 1) {
+    /* GetQuestState(Step0x04): on load, if set -> rebuild stateFlag=3 / prev=2 */ bResult = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_SistersToTheSlaughter, QUESTSTATE_Step0x04);
+    if (bResult == 1) {
       pQuestData->nStateFlagPrev = 2;
       pQuestData->nStateFlag = 3;
       return;
     }
 
-    /* GetQuestState(Step0x03): on load, if set -> rebuild stateFlag=3 / prev=1 */ BVar1 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_SistersToTheSlaughter, QUESTSTATE_Step0x03);
-    if (BVar1 == 1) {
+    /* GetQuestState(Step0x03): on load, if set -> rebuild stateFlag=3 / prev=1 */ bResult = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_SistersToTheSlaughter, QUESTSTATE_Step0x03);
+    if (bResult == 1) {
       pQuestData->nStateFlag = 3;
       pQuestData->nStateFlagPrev = 1;
       return;
     }
 
-    /* GetQuestState(Step0x02): on load, if set -> rebuild stateFlag=2 / prev=1 */ BVar1 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_SistersToTheSlaughter, QUESTSTATE_Step0x02);
-    if (BVar1 != 1) {
+    /* GetQuestState(Step0x02): on load, if set -> rebuild stateFlag=2 / prev=1 */ bResult = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_SistersToTheSlaughter, QUESTSTATE_Step0x02);
+    if (bResult != 1) {
       return;
     }
 

@@ -1161,7 +1161,7 @@ void lmemcpy(uint32_t * pDst, uint32_t * pSrc, uint32_t nSize) {
 }
 
 void lmemset(uint32_t * pDst, uint8_t byFill, uint32_t nSize) {
-    int iVar1;
+    int nRemaining;
     uint32_t* pDwordDest;
     uint32_t dwFillPattern = (uint32_t)byFill;
     uint32_t nCount = nSize >> 2;
@@ -1190,7 +1190,7 @@ void lmemset(uint32_t * pDst, uint8_t byFill, uint32_t nSize) {
       nCount = 1;
     }
 
-    for (iVar1 = 0; iVar1; iVar1--) {
+    for (nRemaining = 0; nRemaining; nRemaining--) {
       *pDst = (uint32_t)((uint32_t)((uint16_t)(uint8_t)byFill << 8 | (uint16_t)(uint8_t)byFill) << 16 | (uint32_t)(uint16_t)((uint16_t)(uint8_t)byFill << 8 | (uint16_t)(uint8_t)byFill));
       pDst++;
     }
@@ -1227,15 +1227,15 @@ void SortBuffer(TCmpStruct * pCmp, uint8_t * pbStart, uint8_t * pbEnd) {
     uint16_t* pCountTableCursor = pCmp->phash_to_index;
     uint16_t nCumulativeCount = 0;
     uint32_t nClearDwordCount = (uint32_t)((intptr_t)&pCmp->phash_to_index_end + (3 - (intptr_t)pCountTableCursor)) >> 2;
-    uint16_t* puVar1 = pCountTableCursor;
+    uint16_t* pCountTableNext = pCountTableCursor;
     if (nClearDwordCount <= 1) {
       nClearDwordCount = 1;
     }
 
     for (; pbScan = pbStart , nClearDwordCount != 0; nClearDwordCount--) {
-      puVar1[0] = 0;
-      puVar1[1] = 0;
-      puVar1 += 2;
+      pCountTableNext[0] = 0;
+      pCountTableNext[1] = 0;
+      pCountTableNext += 2;
     }
 
     do {
@@ -1246,10 +1246,10 @@ void SortBuffer(TCmpStruct * pCmp, uint8_t * pbStart, uint8_t * pbEnd) {
 
     do {
       nCumulativeCount += *pCountTableCursor;
-      puVar1 = pCountTableCursor + 1;
+      pCountTableNext = pCountTableCursor + 1;
       *pCountTableCursor = nCumulativeCount;
-      pCountTableCursor = puVar1;
-    } while (&pCmp->phash_to_index_end > puVar1);
+      pCountTableCursor = pCountTableNext;
+    } while (&pCmp->phash_to_index_end > pCountTableNext);
 
     pbScan = pbEnd - 1;
     do {

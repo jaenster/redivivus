@@ -803,9 +803,9 @@ void __fastcall ApplyScrollSkill(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t n
     int nCurrentQuantity = D2Common::Skills::GetQuantity(pSkill);
     int32_t nQuantity = nCurrentQuantity - nQuantityUsed;
     if (nQuantity <= 0) {
-      D2SkillStrc* pDVar1;
-      pDVar1 = D2Common::Units::GetRightSkill(pUnit);
-      if (pDVar1 == pSkill) {
+      D2SkillStrc* pRightSkill;
+      pRightSkill = D2Common::Units::GetRightSkill(pUnit);
+      if (pRightSkill == pSkill) {
         SKILLS::SkillsServer::SelectSkill(pUnit, 0, SKILL_Attack, -1);
       }
 
@@ -1105,9 +1105,9 @@ D2UnitStrc * __fastcall CreateMerc(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint
     }
 
     D2GameNpcStrc* pSellerNpc = sunitproxy::GetGameNpcbyClassId(pGame, t2_c5, &nSellerNpcIdx);
-    D2MercForHire* pDVar1 = pSellerNpc->pHirelingSlots;
-    if (pDVar1 && !pDVar1[nMercNameId - nMercActBase].field5_0xc) {
-      pDVar1[nMercNameId - nMercActBase].bActive = 1;
+    D2MercForHire* pMercForHire = pSellerNpc->pHirelingSlots;
+    if (pMercForHire && !pMercForHire[nMercNameId - nMercActBase].field5_0xc) {
+      pMercForHire[nMercNameId - nMercActBase].bActive = 1;
     }
 
     D2UnitStrc* pNewMerc = SUnit::CreateUnit(UNIT_MONSTER, nClassIdOverride, 0, 0, pGame, nullptr, 1, nReplaceFlag ? 0xc : 0x1, 0);
@@ -1618,8 +1618,8 @@ void __fastcall CheckCanIdentify(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD 
       return;
     }
 
-    BOOL BVar2 = D2Common::ITEMS::Items::CheckItemFlag(pItemUnit, ITEMFLAG_IDENTIFIED, 0xd1f, ".\\UNIT\\SUNITNPC.CPP");
-    if (BVar2) {
+    BOOL bIsIdentified = D2Common::ITEMS::Items::CheckItemFlag(pItemUnit, ITEMFLAG_IDENTIFIED, 0xd1f, ".\\UNIT\\SUNITNPC.CPP");
+    if (bIsIdentified) {
       return;
     }
 
@@ -1873,8 +1873,8 @@ static void __fastcall HealByPlayerPetsByNPC(::SGAMEDATA * pGame, D2UnitStrc * p
       *(uint8_t*)pbChanged = 1;
     }
 
-    BOOL BVar1 = RemoveCurableStates(pUnit);
-    if (BVar1) {
+    BOOL bRemoved = RemoveCurableStates(pUnit);
+    if (bRemoved) {
       *(uint8_t*)pbChanged = 1;
     }
 

@@ -743,8 +743,8 @@ D2RoomStrc * __stdcall DrlgRoomGetRoomFromActAndCoord(D2DrlgActStrc * pDrlgAct, 
       exit(-1);
     }
 
-    D2RoomStrc* pDVar1 = DrlgRoomExGetRoomByCoords(pDrlgAct->pDrlg, nX, nY);
-    return pDVar1;
+    D2RoomStrc* pRoom = DrlgRoomExGetRoomByCoords(pDrlgAct->pDrlg, nX, nY);
+    return pRoom;
 }
 
 // 1.14d mac: 00165a4a
@@ -794,8 +794,8 @@ BOOL __stdcall HasWaypoint(D2RoomStrc * pRoom) {
       exit(-1);
     }
 
-    BOOL BVar1 = Drlg::DrlgRoom::HasWaypoint(pRoom->pRoomEx);
-    return BVar1;
+    BOOL bHasWaypoint = Drlg::DrlgRoom::HasWaypoint(pRoom->pRoomEx);
+    return bHasWaypoint;
 }
 
 char * __stdcall GetPickedLevelPrestFilePathFromRoom(D2RoomStrc * pRoom) {
@@ -881,7 +881,7 @@ D2RoomStrc * __stdcall DrlgRoomGetActMiscSubA0FromRoom(D2DrlgActStrc * pDrlgAct,
 }
 
 BOOL __stdcall DrlgRoomTestRoomCanUntile(D2DrlgActStrc * pDrlgAct, D2RoomStrc * pRoom) {
-    BOOL BVar1;
+    BOOL bCanUntile;
     if (!pDrlgAct) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3dd);
       exit(-1);
@@ -894,8 +894,8 @@ BOOL __stdcall DrlgRoomTestRoomCanUntile(D2DrlgActStrc * pDrlgAct, D2RoomStrc * 
         exit(-1);
       }
 
-      BVar1 = DrlgRoomExTestCanUntile(pRoom->pRoomEx);
-      return BVar1;
+      bCanUntile = DrlgRoomExTestCanUntile(pRoom->pRoomEx);
+      return bCanUntile;
     }
 }
 
@@ -1277,8 +1277,8 @@ D2RoomExStrc * __fastcall GetRoomExFromRoom(D2RoomStrc * pRoom) {
 
 // 1.14d mac: 001662d2
 BOOL __stdcall IsTownLevelId(int32_t nLevelId) {
-    BOOL BVar1 = Drlg::LevelCheckIfLevelIsTown(nLevelId);
-    return BVar1;
+    BOOL bIsTown = Drlg::LevelCheckIfLevelIsTown(nLevelId);
+    return bIsTown;
 }
 
 // 1.14d mac: 001662db
@@ -1562,11 +1562,11 @@ D2RoomStrc * __stdcall SpawnUnit(D2DrlgActStrc * pDrlgAct, eD2LevelId eLevel, in
       exit(-1);
     } else {
       {
-        D2DrlgStrc** ppDVar1; // steer-ok: generated form, kept as emitted
-        ppDVar1 = &pDrlgAct->pDrlg;
+        D2DrlgStrc** ppDrlg; // steer-ok: generated form, kept as emitted
+        ppDrlg = &pDrlgAct->pDrlg;
         nDrlgAct = 0x0;
         nLocalY = 0;
-        pSpawnRoom = Drlg::DrlgRoom::FindSpawnLocationInLevel(*ppDVar1, eLevel, nSpawnTypeOrMode, &nDrlgAct, &nLocalY);
+        pSpawnRoom = Drlg::DrlgRoom::FindSpawnLocationInLevel(*ppDrlg, eLevel, nSpawnTypeOrMode, &nDrlgAct, &nLocalY);
         if (pSpawnRoom) {
           Drlg::Transform::CoordsRoomToWorld(&nDrlgAct, &nLocalY);
           ptSpawnCoord.x = nDrlgAct + 3;

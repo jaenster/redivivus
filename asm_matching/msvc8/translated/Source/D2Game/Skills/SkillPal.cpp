@@ -722,8 +722,8 @@ int32_t __fastcall GetAttackFrameIndex(D2UnitStrc * pUnit) {
 // Server skill do-func 67 (Paladin Charge). Runs the multi-stage charge state machine on pUnit toward a GetParam1/Param2-stored target: when the charge flag is unset it performs the charge-hit (queues 0xA5 anim packet, area-hits to find a target via FindNextUnitInAreaByGUID, checks melee range, builds a D2DamageStrc with to-hit/skill-calc/elemental damage, applies it and sets the hit overlay). When in-progress it advances the charge: re-finds/locks the target in skill params or steps the charge anim each frame, scheduling ENDANIM/MODECHANGE timer events. Returns 1 if it acted/continued, 0 to end the skill.
 // 1.14d mac: 00273dc7
 BOOL __fastcall SrvDoFuncCharge(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    D2SkillsTxt* pDVar1 = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
-    if (!pDVar1) {
+    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    if (!pSkillsTxt) {
       return 0;
     }
 
@@ -812,11 +812,11 @@ BOOL __fastcall SrvDoFuncCharge(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skil
         sDamage.wResultFlags = 9;
       }
 
-      sDamage.dwEnDmgPct = D2Common::Skills::D2GetSkillCalc(pUnit, pDVar1->calc[0], eSkill, nSkillLvl);
-      if ((uint8_t)pDVar1->EType > ELEMENTAL_NONE) {
-        sDamage.dwConvPct = D2Common::Skills::D2GetSkillCalc(pUnit, pDVar1->calc[3], eSkill, nSkillLvl);
+      sDamage.dwEnDmgPct = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->calc[0], eSkill, nSkillLvl);
+      if ((uint8_t)pSkillsTxt->EType > ELEMENTAL_NONE) {
+        sDamage.dwConvPct = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->calc[3], eSkill, nSkillLvl);
         if (sDamage.dwConvPct > 0) {
-          sDamage.nConvType = pDVar1->EType;
+          sDamage.nConvType = pSkillsTxt->EType;
         }
       }
 
@@ -840,7 +840,7 @@ BOOL __fastcall SrvDoFuncCharge(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skil
       }
 
       sDamage.dwHitClass = 0x70;
-      UNIT::SUnitDmg::DamageCalcAndApplyDamage(pGame, pUnit, pHitTarget, &sDamage, pDVar1->SrcDam);
+      UNIT::SUnitDmg::DamageCalcAndApplyDamage(pGame, pUnit, pHitTarget, &sDamage, pSkillsTxt->SrcDam);
       UNIT::SUnitDmg::DamageProcessCombatQueueEntry(pGame, pUnit, pHitTarget, 0);
       D2Common::Units::SetOverlay(pHitTarget, 0x93, 0);
     }

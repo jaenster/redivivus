@@ -1721,8 +1721,8 @@ void __fastcall LauncherStringManipUtility(char * szText, char cSeparator, int32
     Storm::Source::SSTR::SStrChr(szText, cSeparator);
 }
 
-int __fastcall Unknown1(int param_1) {
-    return param_1 & 4;
+int __fastcall Unknown1(int nFlags) {
+    return nFlags & 4;
 }
 
 // Loads all predefined DC6 image resources for the Battle.net launcher UI. Constructs resource paths using sprintf into a reusable buffer, then loads each DC6 file via ImageLoadDC6 and stores the pointers in global variables (PTR_0077bc*). Resources include popup backgrounds, buttons, tabs for each character class, scrollbars, and selection/squelch auras.
@@ -2226,9 +2226,9 @@ int __stdcall EditboxCallbackD2WinTextBoxSetSelectedLine(::D2WinEditBox * pEditB
 }
 
 int __stdcall WaitMCPThreadDonePump(int nFrameIndex) {
-    DWORD DVar1 = 0;
-    DVar1 = WaitForSingleObject(D2MCPClient::McpConnect::GetMCPThread(), DVar1);
-    if (!DVar1 || gnMCPConnectionRestoreResult) {
+    DWORD dwWaitResult = 0;
+    dwWaitResult = WaitForSingleObject(D2MCPClient::McpConnect::GetMCPThread(), dwWaitResult);
+    if (!dwWaitResult || gnMCPConnectionRestoreResult) {
       D2Win::Src::D2WinMain::ClearMessageLoopFlag();
     }
 
@@ -2538,15 +2538,15 @@ static void sStoreData(char * szText, int32_t nColor, int32_t nLength) {
 }
 
 D2ChatDlgUnknown_0x10 * PopChatMessage() {
-    D2ChatDlgUnknown_0x10* pDVar1 = 0;
+    D2ChatDlgUnknown_0x10* pMessage = 0;
     EnterCriticalSection(&gChatDlgCritSect);
     if (gpChatMessageQueueHead) {
-      pDVar1 = gpChatMessageQueueHead;
+      pMessage = gpChatMessageQueueHead;
       gpChatMessageQueueHead = gpChatMessageQueueHead->pNext;
     }
 
     LeaveCriticalSection(&gChatDlgCritSect);
-    return pDVar1;
+    return pMessage;
 }
 
 // @sourcefile .\Src\ChatDlg.cpp
@@ -3751,9 +3751,9 @@ void __fastcall UIMenuPrintSmallTitleOnCenterScreen(uint16_t * wszText, ChatDlgC
     D2Win::Src::D2WinMain::SetUnsetFlag0x08(pForm, 1);
     pForm = sFormsCreateAnyFormFromListEx(0x23);
     D2Win::Src::D2WinMain::SetUnsetFlag0x08(pForm, 1);
-    ::D2WinTextBox* pDVar2 = (::D2WinTextBox*)sFormsCreateAnyFormFromListEx(0x24);
-    D2Win::Src::D2WinMain::SetUnsetFlag0x08((D2ControlStrc*)pDVar2, 1);
-    D2Win::Src::D2WinTextBox::SetText(pDVar2, wszText, 0, false, 0);
+    ::D2WinTextBox* pTextBox = (::D2WinTextBox*)sFormsCreateAnyFormFromListEx(0x24);
+    D2Win::Src::D2WinMain::SetUnsetFlag0x08((D2ControlStrc*)pTextBox, 1);
+    D2Win::Src::D2WinTextBox::SetText(pTextBox, wszText, 0, false, 0);
     gpfnChatDlgCallback = pCallback ? pCallback : FreeListCallback;
 
     gdwGameJoinRequestTick = GetTickCount();
@@ -3810,16 +3810,16 @@ BOOL __stdcall OnTimerRequestLadderData(D2ControlMsg * pControlMsg) {
     // Static local variables (originally global data)
     static uint32_t gnChatRoomListPrevSelectedBase = -0x1; D2_STATIC_GUARD(gnChatRoomListPrevSelectedBase, "D2Multi::ChatDlg::OnTimerRequestLadderData::gnChatRoomListPrevSelectedBase");
 
-    DWORD DVar1 = GetTickCount();
-    if (DVar1 > gdwLadderRankRequestTimeout && g_pLadderBoardTextBox) {
-      BOOL BVar2;
-      BVar2 = UpdateChatRoomList();
-      if ((BVar2 || gbLadderFilterPending) && (gnLadderScrollPos != gnLadderBoardSelectedRank || gnChatRoomListSelectedBase != gnChatRoomListPrevSelectedBase)) {
+    DWORD dwNow = GetTickCount();
+    if (dwNow > gdwLadderRankRequestTimeout && g_pLadderBoardTextBox) {
+      BOOL bRoomsUpdated;
+      bRoomsUpdated = UpdateChatRoomList();
+      if ((bRoomsUpdated || gbLadderFilterPending) && (gnLadderScrollPos != gnLadderBoardSelectedRank || gnChatRoomListSelectedBase != gnChatRoomListPrevSelectedBase)) {
         gnLadderCurrentFilterMode = g_nLadderFilterMode;
         gnLadderRequestedCharIndex = gnLadderBoardSelectedRank;
         D2MCPClient::McpConnect::SendRequestLadderData(g_nLadderFilterMode, (uint16_t)gnChatRoomListSelectedBase);
-        DVar1 = GetTickCount();
-        gdwLadderRankRequestTimeout = DVar1 + 1000;
+        dwNow = GetTickCount();
+        gdwLadderRankRequestTimeout = dwNow + 1000;
         gnLadderScrollPos = gnLadderRequestedCharIndex;
         gnChatRoomListPrevSelectedBase = gnChatRoomListSelectedBase;
       }
@@ -4506,9 +4506,9 @@ void JoinGameIfAllowed() {
 
     int32_t bBanned = 0;
     if (D2IniData_multiplayer->szCharacterRealm[0] != '\0') {
-      int32_t iVar1;
-      iVar1 = D2MCPClient::McpConnect::HasPeerName();
-      if (!iVar1) {
+      int32_t bHasPeerName;
+      bHasPeerName = D2MCPClient::McpConnect::HasPeerName();
+      if (!bHasPeerName) {
         bBanned = 1;
       }
     }

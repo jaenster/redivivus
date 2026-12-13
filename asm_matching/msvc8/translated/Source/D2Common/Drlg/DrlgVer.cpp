@@ -242,16 +242,16 @@ void __fastcall FreeVertices(D2PoolManagerStrc * pMemory, D2DrlgVertexStrc * * p
 }
 
 void __fastcall ReverseVertexList(D2DrlgVertexStrc * * ppVertices) {
-    D2DrlgVertexStrc* pDVar2;
-    D2DrlgVertexStrc* pDVar1 = *ppVertices;
-    D2DrlgVertexStrc* pDVar3 = 0;
-    while (pDVar2 = pDVar1) {
-      pDVar1 = pDVar2->pNext;
-      pDVar2->pNext = pDVar3;
-      pDVar3 = pDVar2;
+    D2DrlgVertexStrc* pCurVertex;
+    D2DrlgVertexStrc* pNextVertex = *ppVertices;
+    D2DrlgVertexStrc* pPrevVertex = 0;
+    while (pCurVertex = pNextVertex) {
+      pNextVertex = pCurVertex->pNext;
+      pCurVertex->pNext = pPrevVertex;
+      pPrevVertex = pCurVertex;
     }
 
-    *ppVertices = pDVar3;
+    *ppVertices = pPrevVertex;
 }
 
 // 1.14d mac: 00150e1c

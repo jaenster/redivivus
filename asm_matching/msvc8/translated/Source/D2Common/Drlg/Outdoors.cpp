@@ -905,21 +905,21 @@ void __fastcall GenerateLevel(D2DrlgLevelStrc * pLevel) {
 // @sourcefile .\DRLG\Outdoors.cpp
 // 1.14d mac: 00155c34
 void __fastcall FreeOutdoorLevelData(D2DrlgLevelStrc * pLevel, BOOL bKeepRoomData) {
-    D2DrlgLevelDataWildernessLevel* pDVar1 = pLevel->pDrlgLevelData.pDrlgLevelOutdoorsData;
+    D2DrlgLevelDataWildernessLevel* pOutdoorsData = pLevel->pDrlgLevelData.pDrlgLevelOutdoorsData;
     D2PoolManagerStrc* pMemory = pLevel->pDrlg->pMemoryPool;
-    if (pDVar1->dwFlags & 0x20) {
-      pDVar1->dwFlags ^= 0x20;
+    if (pOutdoorsData->dwFlags & 0x20) {
+      pOutdoorsData->dwFlags ^= 0x20;
     }
-    if (pDVar1->dwFlags & 0x40) {
-      pDVar1->dwFlags ^= 0x40;
+    if (pOutdoorsData->dwFlags & 0x40) {
+      pOutdoorsData->dwFlags ^= 0x40;
     }
 
-    DrlgGrid::FreeGrid(pMemory, &pDVar1->sGridPreset);
-    DrlgGrid::FreeGrid(pMemory, &pDVar1->sGridLink);
-    DrlgGrid::FreeGrid(pMemory, &pDVar1->sGridOutdoor);
-    DrlgGrid::FreeGrid(pMemory, &pDVar1->sGridMisc);
-    DrlgVer::FreeVertices(pMemory, &pDVar1->pVertices);
-    D2DrlgVertexStrc** ppVertexGroup = pDVar1->pAdjacentVertices;
+    DrlgGrid::FreeGrid(pMemory, &pOutdoorsData->sGridPreset);
+    DrlgGrid::FreeGrid(pMemory, &pOutdoorsData->sGridLink);
+    DrlgGrid::FreeGrid(pMemory, &pOutdoorsData->sGridOutdoor);
+    DrlgGrid::FreeGrid(pMemory, &pOutdoorsData->sGridMisc);
+    DrlgVer::FreeVertices(pMemory, &pOutdoorsData->pVertices);
+    D2DrlgVertexStrc** ppVertexGroup = pOutdoorsData->pAdjacentVertices;
     int nVertexGroupIdx = 6;
     do {
       DrlgVer::FreeVertices(pMemory, ppVertexGroup);
@@ -927,27 +927,27 @@ void __fastcall FreeOutdoorLevelData(D2DrlgLevelStrc * pLevel, BOOL bKeepRoomDat
       nVertexGroupIdx--;
     } while (nVertexGroupIdx);
 
-    memset(pDVar1->aExitPoints1, 0, sizeof(pDVar1->aExitPoints1));
-    memset(pDVar1->aExitPoints2, 0, sizeof(pDVar1->aExitPoints2));
-    memset(pDVar1->aExitPoints3, 0, sizeof(pDVar1->aExitPoints3));
-    memset(pDVar1->aExitPoints4, 0, sizeof(pDVar1->aExitPoints4));
-    pDVar1->nExitCount = 0;
+    memset(pOutdoorsData->aExitPoints1, 0, sizeof(pOutdoorsData->aExitPoints1));
+    memset(pOutdoorsData->aExitPoints2, 0, sizeof(pOutdoorsData->aExitPoints2));
+    memset(pOutdoorsData->aExitPoints3, 0, sizeof(pOutdoorsData->aExitPoints3));
+    memset(pOutdoorsData->aExitPoints4, 0, sizeof(pOutdoorsData->aExitPoints4));
+    pOutdoorsData->nExitCount = 0;
     if (bKeepRoomData) {
       return;
     }
 
-    DrlgRoom::FreeRoomData(pMemory, pDVar1->pOrthData);
+    DrlgRoom::FreeRoomData(pMemory, pOutdoorsData->pOrthData);
     D2_FREE_POOL_AT(pMemory, pLevel->pDrlgLevelData.pDrlgLevelOutdoorsData, ".\\DRLG\\Outdoors.cpp", 0x3ac);
     pLevel->pDrlgLevelData.pDrlgLevelOutdoorsData = 0;
 }
 
 // Places river of flame presets in Act 4 outdoor levels. Checks level data flags (0x400000 and 0x800000) to conditionally spawn LvlPrest 0x31E at two different Y positions (1 and 4).
 static void sPlaceAct4SpecialPresets(D2DrlgLevelStrc * pLevel) {
-    D2DrlgLevelDataWildernessLevel* pDVar1 = pLevel->pDrlgLevelData.pDrlgLevelOutdoorsData;
-    if (pDVar1->dwFlags & 0x400000) {
+    D2DrlgLevelDataWildernessLevel* pOutdoorsData = pLevel->pDrlgLevelData.pDrlgLevelOutdoorsData;
+    if (pOutdoorsData->dwFlags & 0x400000) {
       SpawnOutdoorLevelPresetEx(pLevel, 0, 1, 0x31e, -1, 0);
     }
-    if (!(pDVar1->dwFlags & 0x800000)) {
+    if (!(pOutdoorsData->dwFlags & 0x800000)) {
       return;
     }
 

@@ -641,15 +641,15 @@ void __stdcall RebalanceTreeLeft(D2AutomapCellStrc * * ppCell) {
 }
 
 int __fastcall CompareCells(D2AutomapCellStrc * pCellA, D2AutomapCellStrc * pCellB) {
-    int iVar1 = (int)pCellA->yPixel - (int)pCellB->yPixel;
-    if (!iVar1) {
-      iVar1 = (int)pCellA->xPixel - (int)pCellB->xPixel;
-      if (!iVar1 && gnAutoMapCellPriority[pCellA->nCellNo] != -1 && gnAutoMapCellPriority[pCellA->nCellNo] != gnAutoMapCellPriority[pCellB->nCellNo]) {
-        iVar1 = (int)pCellA->nCellNo - (int)pCellB->nCellNo;
+    int nDiff = (int)pCellA->yPixel - (int)pCellB->yPixel;
+    if (!nDiff) {
+      nDiff = (int)pCellA->xPixel - (int)pCellB->xPixel;
+      if (!nDiff && gnAutoMapCellPriority[pCellA->nCellNo] != -1 && gnAutoMapCellPriority[pCellA->nCellNo] != gnAutoMapCellPriority[pCellB->nCellNo]) {
+        nDiff = (int)pCellA->nCellNo - (int)pCellB->nCellNo;
       }
     }
 
-    return iVar1;
+    return nDiff;
 }
 
 // InsertCellIntoTree - Inserts an automap cell into an AVL tree.
@@ -2236,15 +2236,15 @@ void __stdcall DrawDifficulty() {
 
 // 1.14d mac: 0009b048
 void FreeDC6Sprites() {
-    DC6** ppDVar1 = pAutoMapDC6;
+    DC6** ppDC6 = pAutoMapDC6;
     do {
-      if (*ppDVar1) {
-        Core::Archive::DC6FreeAndDelete(*ppDVar1);
+      if (*ppDC6) {
+        Core::Archive::DC6FreeAndDelete(*ppDC6);
       }
 
-      *ppDVar1 = 0;
-      ppDVar1++;
-    } while ((intptr_t)ppDVar1 < (intptr_t)((char*)&pAutoMapDC6 + sizeof(pAutoMapDC6)));
+      *ppDC6 = 0;
+      ppDC6++;
+    } while ((intptr_t)ppDC6 < (intptr_t)((char*)&pAutoMapDC6 + sizeof(pAutoMapDC6)));
 }
 
 // 1.14d mac: 0009a64d
@@ -2674,8 +2674,8 @@ static void sDrawPartyMember(D2RosterStrc * pRoster) {
     eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     eD2LevelId eRosterLevel = GAME::Roster::GetRosterArea(pRoster);
     eAct eRosterAct = D2Common::Drlg::GetActNoFromLevelNumber(eRosterLevel);
-    eAct eVar1 = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
-    if (eVar1 != eRosterAct) {
+    eAct eActNo = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
+    if (eActNo != eRosterAct) {
       return;
     }
 

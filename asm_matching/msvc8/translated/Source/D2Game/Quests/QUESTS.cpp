@@ -126,8 +126,8 @@ static int NPCINTRO_ListAct5[7] = { 0x208, 0x209, 0x1ff, 0x200, 0x201, 0x202, 0x
 namespace D2Game { namespace Quests { namespace QUESTS {
 
 D2UnitDataPlayerInteractedNPCStrc * __fastcall GetPlayerInteractedNpcs(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    D2UnitDataPlayerStrc* pDVar1 = D2Common::Units::GetPlayerData(pUnit);
-    return pDVar1->pInteractedNPCs[pGame->nDifficulty];
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+    return pPlayerData->pInteractedNPCs[pGame->nDifficulty];
 }
 
 // @sourcefile .\QUESTS\QUESTS.CPP
@@ -206,13 +206,13 @@ D2QuestDataStrc * __fastcall GetQuestDataByQuestNoInternal(::SGAMEDATA * pGame, 
     return nullptr;
 }
 
-int * __fastcall Unknown1(intptr_t param_1, int param_2) {
-    for (int** ppNode = *(int***)(param_1 + 0x74); ppNode; ppNode = (int**)ppNode[1]) {
+int * __fastcall Unknown1(intptr_t pQuestGUID, int nGuid) {
+    for (int** ppNode = *(int***)(pQuestGUID + 0x74); ppNode; ppNode = (int**)ppNode[1]) {
       if (!ppNode[0]) {
         break;
       }
 
-      if (*ppNode[0] == param_2) {
+      if (*ppNode[0] == nGuid) {
         return ppNode[0];
       }
     }
@@ -303,10 +303,10 @@ void __fastcall FreeQuestControl(::SGAMEDATA * pGame) {
 
     D2QuestTimerStrc* pNextQuestData2 = pMemoryToFree->pTimer;
     while (pNextQuestData2) {
-      D2QuestTimerStrc* pDVar1;
-      pDVar1 = pNextQuestData2->pNext;
+      D2QuestTimerStrc* pNext;
+      pNext = pNextQuestData2->pNext;
       D2_FREE_POOL_AT(pGame->pMemoryPool, pNextQuestData2, ".\\QUESTS\\QUESTS.CPP", 0x1e8);
-      pNextQuestData2 = pDVar1;
+      pNextQuestData2 = pNext;
     }
 
     D2Common::QuestRecord::FreeQuestRecordPool(pGame->pMemoryPool, pMemoryToFree->pQuestFlags);
@@ -1351,8 +1351,8 @@ void __fastcall OnGoldenBirdCouncilKilled(::SGAMEDATA * pGameStrc, D2UnitStrc * 
 
     D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
-    eAct eVar1 = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
-    if (eVar1 != ACT_III) {
+    eAct eCurAct = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
+    if (eCurAct != ACT_III) {
       return;
     }
 
@@ -1483,23 +1483,23 @@ void __fastcall IntroNPCFillInPacketWithIntroNpcIdsInAct(::SGAMEDATA * pGame, D2
 
 uint32_t __fastcall Unknown2(D2UnitStrc * pUnit) {
     uint32_t nItemClassId;
-    D2ItemsTxt* pDVar2;
+    D2ItemsTxt* pItemsTxt;
     D2UnitStrc* pUnit_00 = D2Common::INVENTORY::Inventory::GetFirstItem(pUnit->pInventory);
     while (true) {
-      D2UnitStrc* pDVar1;
+      D2UnitStrc* pItem;
       if (!pUnit_00) {
         return 0;
       }
 
-      pDVar1 = D2Common::INVENTORY::Inventory::GetCarriedItem(pUnit_00);
-      if (!pDVar1) {
+      pItem = D2Common::INVENTORY::Inventory::GetCarriedItem(pUnit_00);
+      if (!pItem) {
         nItemClassId = -1;
       } else {
-        nItemClassId = UnitGetClass(pDVar1);
+        nItemClassId = UnitGetClass(pItem);
       }
 
-      pDVar2 = D2Common::DATATBLS::ItemTbls::ItemsGetLine(nItemClassId);
-      if (pDVar2->dwBitfield1 & 2) {
+      pItemsTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(nItemClassId);
+      if (pItemsTxt->dwBitfield1 & 2) {
         break;
       }
 
@@ -1567,8 +1567,8 @@ BOOL __fastcall HasPlayerParticipated(D2QuestDataStrc * pQuestData, int32_t nPla
     return 0;
 }
 
-int __fastcall Unknown3(intptr_t param_1) {
-    return (uint32_t)((D2QuestGUIDStrc*)param_1)->nPlayerCount;
+int __fastcall Unknown3(intptr_t pQuestGUID) {
+    return (uint32_t)((D2QuestGUIDStrc*)pQuestGUID)->nPlayerCount;
 }
 
 // 1.14d mac: 002166f8

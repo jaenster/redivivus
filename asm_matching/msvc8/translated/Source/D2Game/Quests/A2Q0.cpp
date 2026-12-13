@@ -45,7 +45,7 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
 // A2Q0 QUEST_SpokeToJerhyn — state-handler 0x00 (gossip-select / NPC-talk entry). Branches on target NPC classId. Jerhyn (0xc9): if SpokeToJerhyn not yet Completed, queue his gossip line (string 0). Meshif (0xf4, boat to Act3): only if QUEST_TheSearchForCain is CannotCompleteQuestInGame (Cain already freed elsewhere) AND this player isn't already in the A2Q0 GUID list -> queue Meshif gossip (string 1) and remove player from the A1Q4 (Cain) list. Read-only quest gating; no state writes.
 // 1.14d mac: 00221f2d
 void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
-    BOOL BVar1;
+    BOOL bResult;
     int nTargetClassId;
     D2QuestDataA2Q0Strc* pA2Q0Data;
     if (!pQuestArgs->pTarget) {
@@ -59,8 +59,8 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
     D2BitBufferStrc* const pQuestRecord = pPlayerData->pQuestRecord[pGame->nDifficulty];
     if (nTargetClassId == 0xc9) {
       /* GetQuestState(rec, QUEST_SpokeToJerhyn, QUESTSTATE_Completed=0) — if NOT
-                         done, show Jerhyn's gossip line */ BVar1 = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_SpokeToJerhyn, QUESTSTATE_Completed);
-      if (!BVar1) {
+                         done, show Jerhyn's gossip line */ bResult = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_SpokeToJerhyn, QUESTSTATE_Completed);
+      if (!bResult) {
         AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, 0xc9, 0);
         return;
       }
@@ -68,8 +68,8 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
       pA2Q0Data = pQuestData->pQuestSpecificData.pA2Q0;
       /* GetQuestState(rec, QUEST_TheSearchForCain,
                          QUESTSTATE_CannotCompleteQuestInGame=0xe) — Cain-search closed-out self
-                         game; gate Meshif boat gossip */ BVar1 = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_TheSearchForCain, QUESTSTATE_CannotCompleteQuestInGame);
-      if (BVar1 == 1) {
+                         game; gate Meshif boat gossip */ bResult = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_TheSearchForCain, QUESTSTATE_CannotCompleteQuestInGame);
+      if (bResult == 1) {
         int32_t nPlayerGUID;
         if (!pQuestArgs->pPlayer) {
           nPlayerGUID = -1;
@@ -77,8 +77,8 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
           nPlayerGUID = UnitGetId(pQuestArgs->pPlayer);
         }
 
-        BVar1 = SearchForValueInIntArray32(&pA2Q0Data->sQuestGUID, nPlayerGUID);
-        if (!BVar1) {
+        bResult = SearchForValueInIntArray32(&pA2Q0Data->sQuestGUID, nPlayerGUID);
+        if (!bResult) {
           AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, 0xf4, 1);
           A1Q4::RemovePlayerFromList(pQuestData->pGame, pQuestArgs->pPlayer);
         }
@@ -96,10 +96,10 @@ bool __fastcall StatusFilter(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit, D
 // 1.14d mac: 002220c5
 bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassId, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2UnitStrc * pUnitEx) {
     if (nTargetClassId == 0xc9) {
-      BOOL BVar1;
+      BOOL bQuestCompleted;
       /* GetQuestState(pBitBuffer, QUEST_SpokeToJerhyn, QUESTSTATE_Completed=0) —
-                         active iff not yet completed */ BVar1 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_SpokeToJerhyn, QUESTSTATE_Completed);
-      /* If not state completed: active */ if (!BVar1) {
+                         active iff not yet completed */ bQuestCompleted = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_SpokeToJerhyn, QUESTSTATE_Completed);
+      /* If not state completed: active */ if (!bQuestCompleted) {
         return true;
       }
     }
@@ -133,7 +133,7 @@ void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestA
 // 1.14d mac: 00221db4
 void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     memset(&pQuestData->sStateFunctions, 0, sizeof(pQuestData->sStateFunctions));
-    ::SGAMEDATA* pSVar1 = pQuestData->pGame;
+    ::SGAMEDATA* pGameData = pQuestData->pGame;
     pQuestData->sStateFunctions.fpQuestStateHandler[0xb] = ScrollMessageCallback;
     pQuestData->sStateFunctions.fpQuestStateHandler[0] = NpcActivateCallback;
     pQuestData->sStateFunctions.fpQuestStateHandler[10] = PlayerLeavesGameCallback;
@@ -146,7 +146,7 @@ void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     pQuestData->nQuestIdReal = QUEST_SpokeToJerhyn;
     pQuestData->fpStatusFilter = StatusFilter;
     pQuestData->fpActiveFilter = ActiveFilter;
-    D2QuestDataA2Q0Strc* pQuestSpecificData = D2_NEW_POOL_AT(pSVar1->pMemoryPool, D2QuestDataA2Q0Strc, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q0.cpp", 0xac);
+    D2QuestDataA2Q0Strc* pQuestSpecificData = D2_NEW_POOL_AT(pGameData->pMemoryPool, D2QuestDataA2Q0Strc, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q0.cpp", 0xac);
     pQuestData->pQuestSpecificData.pA2Q0 = pQuestSpecificData;
     SetPlayerCountToZero(&pQuestSpecificData->sQuestGUID);
 }

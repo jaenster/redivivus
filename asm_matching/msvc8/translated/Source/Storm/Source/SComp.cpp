@@ -198,14 +198,14 @@ static _RTL_CRITICAL_SECTION gSCompBufferCritSect = {0}; D2_STATIC_GUARD(gSCompB
 namespace Storm { namespace Source { namespace SComp {
 
 void __fastcall LinkedListNodeDestructor(StormLinkStrc * pNode) {
-    StormLinkStrc** piVar3;
-    StormLinkStrc* pSVar1 = pNode->pPrevLink;
-    if (!pSVar1) {
+    StormLinkStrc** ppPrevSlot;
+    StormLinkStrc* pPrevLink = pNode->pPrevLink;
+    if (!pPrevLink) {
       return;
     }
 
-    piVar3 = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
-    *piVar3 = pSVar1;
+    ppPrevSlot = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
+    *ppPrevSlot = pPrevLink;
     pNode->pPrevLink->pNext = pNode->pNext;
     pNode->pPrevLink = 0;
     pNode->pNext = 0;
@@ -296,11 +296,11 @@ void __fastcall BitStreamWriteLiteralByte(D2CompressEncoderStrc * pHuffState, in
     D2CompressHuffNodeStrc* pParent;
     uint32_t nCode = 0;
     int nBits = 0;
-    D2CompressHuffNodeStrc* pDVar1 = pHuffState->apSymbolNodes[nSymbol];
+    D2CompressHuffNodeStrc* pChild = pHuffState->apSymbolNodes[nSymbol];
     for (pParent = pHuffState->apSymbolNodes[nSymbol]->pParent; pParent; pParent = pParent->pParent) {
-      nCode = (uint32_t)(pParent->pSibling != pDVar1) | nCode * 2;
+      nCode = (uint32_t)(pParent->pSibling != pChild) | nCode * 2;
       nBits++;
-      pDVar1 = pParent;
+      pChild = pParent;
     }
 
     vc8_thiscall(BitStreamWriteBits)(pBitStream, nCode, nBits);
@@ -1032,30 +1032,30 @@ intptr_t __fastcall Unknown2(void * pHandle) {
 }
 
 void __fastcall LinkedListNodeDestructor2(StormLinkStrc * pNode) {
-    StormLinkStrc** piVar3;
-    StormLinkStrc* pSVar1 = pNode->pPrevLink;
-    if (!pSVar1) {
+    StormLinkStrc** ppPrevSlot;
+    StormLinkStrc* pPrevLink = pNode->pPrevLink;
+    if (!pPrevLink) {
       return;
     }
 
-    piVar3 = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
-    *piVar3 = pSVar1;
+    ppPrevSlot = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
+    *ppPrevSlot = pPrevLink;
     pNode->pPrevLink->pNext = pNode->pNext;
     pNode->pPrevLink = 0;
     pNode->pNext = 0;
 }
 
 void __fastcall TSListInitTerminator(StormLinkedListStrc * pList) {
-    StormLinkStrc* pSVar1 = &pList->head;
-    pSVar1->pPrevLink = pSVar1;
-    pList->head.pNext = ~(uintptr_t)pSVar1;
+    StormLinkStrc* pHeadLink = &pList->head;
+    pHeadLink->pPrevLink = pHeadLink;
+    pList->head.pNext = ~(uintptr_t)pHeadLink;
 }
 
 int __fastcall Swap(int * pValueA, int * pValueB) {
-    int iVar1 = *pValueA;
+    int nTemp = *pValueA;
     *pValueA = *pValueB;
-    *pValueB = iVar1;
-    return iVar1;
+    *pValueB = nTemp;
+    return nTemp;
 }
 
 uint32_t __fastcall BitBufferReadBits(D2BitStreamReaderStrc * pBitBuf, int, uint32_t nBits, uint32_t nMask) {
@@ -1090,28 +1090,28 @@ StormLinkStrc * __fastcall TSLinkConstruct(StormLinkStrc * pLink) {
 }
 
 void __fastcall LinkedListUnlinkSelf(StormLinkStrc * pNode) {
-    StormLinkStrc** piVar3;
-    StormLinkStrc* pSVar1 = pNode->pPrevLink;
-    if (!pSVar1) {
+    StormLinkStrc** ppPrevSlot;
+    StormLinkStrc* pPrevLink = pNode->pPrevLink;
+    if (!pPrevLink) {
       return;
     }
 
-    piVar3 = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
-    *piVar3 = pSVar1;
+    ppPrevSlot = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
+    *ppPrevSlot = pPrevLink;
     pNode->pPrevLink->pNext = pNode->pNext;
     pNode->pPrevLink = 0;
     pNode->pNext = 0;
 }
 
 void __fastcall LinkedListNodeDestructor3(StormLinkStrc * pNode) {
-    StormLinkStrc** piVar3;
-    StormLinkStrc* pSVar1 = pNode->pPrevLink;
-    if (!pSVar1) {
+    StormLinkStrc** ppPrevSlot;
+    StormLinkStrc* pPrevLink = pNode->pPrevLink;
+    if (!pPrevLink) {
       return;
     }
 
-    piVar3 = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
-    *piVar3 = pSVar1;
+    ppPrevSlot = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
+    *ppPrevSlot = pPrevLink;
     pNode->pPrevLink->pNext = pNode->pNext;
     pNode->pPrevLink = 0;
     pNode->pNext = 0;
@@ -1219,14 +1219,14 @@ int32_t __fastcall HuffmanDecodeSymbol(D2HuffmanContextStrc * pThis, int, D2BitS
 }
 
 void __fastcall LinkedListNodeDestructor4(StormLinkStrc * pNode) {
-    StormLinkStrc** piVar3;
-    StormLinkStrc* pSVar1 = pNode->pPrevLink;
-    if (!pSVar1) {
+    StormLinkStrc** ppPrevSlot;
+    StormLinkStrc* pPrevLink = pNode->pPrevLink;
+    if (!pPrevLink) {
       return;
     }
 
-    piVar3 = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
-    *piVar3 = pSVar1;
+    ppPrevSlot = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
+    *ppPrevSlot = pPrevLink;
     pNode->pPrevLink->pNext = pNode->pNext;
     pNode->pPrevLink = 0;
     pNode->pNext = 0;
@@ -3796,17 +3796,17 @@ void __fastcall CompressUpdateFrequencies(D2CompressEncoderStrc * pEncoder, int,
 void __fastcall CompressFlushEncoderState(StormLinkedListStrc * pEncoder) {
     StormLinkStrc** pPrevLink;
     ((TSList<HUFFNODE, TSGetLink<HUFFNODE>>*)pEncoder)->UnlinkAll();
-    StormLinkStrc* pSVar1 = &pEncoder->head;
-    StormLinkStrc* pNode = pSVar1->pPrevLink;
+    StormLinkStrc* pHeadLink = &pEncoder->head;
+    StormLinkStrc* pNode = pHeadLink->pPrevLink;
     if (!pNode) {
       return;
     }
 
-    pPrevLink = (StormLinkStrc**)D2_StormNextLink(pSVar1, -1);
+    pPrevLink = (StormLinkStrc**)D2_StormNextLink(pHeadLink, -1);
     *pPrevLink = pNode;
-    pSVar1->pPrevLink->pNext = pSVar1->pNext;
-    pSVar1->pPrevLink = 0;
-    pSVar1->pNext = 0;
+    pHeadLink->pPrevLink->pNext = pHeadLink->pNext;
+    pHeadLink->pPrevLink = 0;
+    pHeadLink->pNext = 0;
 }
 
 // TSLink<T> and TSList<T> constructors (Storm.h), inlined into the context's constructor: the
@@ -4012,14 +4012,14 @@ void __fastcall HuffmanDecompress(uint8_t * pDst, int * pnDstSize, uint32_t * pB
 }
 
 void __fastcall LinkedListNodeDestructor6(StormLinkStrc * pNode) {
-    StormLinkStrc** piVar3;
-    StormLinkStrc* pSVar1 = pNode->pPrevLink;
-    if (!pSVar1) {
+    StormLinkStrc** ppPrevSlot;
+    StormLinkStrc* pPrevLink = pNode->pPrevLink;
+    if (!pPrevLink) {
       return;
     }
 
-    piVar3 = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
-    *piVar3 = pSVar1;
+    ppPrevSlot = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
+    *ppPrevSlot = pPrevLink;
     pNode->pPrevLink->pNext = pNode->pNext;
     pNode->pPrevLink = 0;
     pNode->pNext = 0;

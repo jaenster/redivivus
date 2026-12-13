@@ -72,7 +72,7 @@ uint32_t __fastcall DispatchCpuidCall(int32_t nLeaf);
 void __stdcall LogCpuInfo();
 uint32_t Unknown2(uint32_t dwParam1, uint32_t dwParam2);
 void __stdcall UnwindDestructor();
-int __fastcall Unknown1(int param_1);
+int __fastcall Unknown1(int nBase);
 void __fastcall InitLogFilePathPointers(uint8_t * * pPathPtrArray, uint32_t nCount);
 FILE * __fastcall OpenLogFileWithTimestamp(char * szFilePrefix, LPSYSTEMTIME pSystemTime, char * szOpenMode, int * pbIsNewFile, char * szOutPath, int32_t nOutPathLen);
 // Writes the header of a newly opened log file: a rule, the computer name and the date from pTime, and a closing rule.

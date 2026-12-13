@@ -988,9 +988,9 @@ void __fastcall SpawnSuicideExplosion(D2UnitStrc * pUnit, int32_t nUMod, uint32_
       pMonStatsTxt = D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId;
     }
 
-    uint8_t bVar1;
-    bVar1 = GAME::Game::GetDificulity();
-    nClassId = (int)pMonStatsTxt->aip[0][bVar1];
+    uint8_t nDifficulty;
+    nDifficulty = GAME::Game::GetDificulity();
+    nClassId = (int)pMonStatsTxt->aip[0][nDifficulty];
     D2Common::Units::GetShiftedFrameMetrics(pUnit, &nCurrentFrame, &nTotalFrames);
     if (pUnit && UnitGetMode(pUnit) != Death) {
       return;

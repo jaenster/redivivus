@@ -1278,7 +1278,7 @@ BOOL __fastcall PSpell07OpenCube(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Unit
 // 1.14d mac: 0025c4db
 BOOL __fastcall ItemCastFireballOnTarget(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pItem, D2UnitStrc * pTarget, int nX, int nY, eD2Skills eSkill) {
     uint32_t nItemClassId;
-    BOOL BVar1;
+    BOOL bResult;
     if (!pItem) {
       nItemClassId = -1;
     } else {
@@ -1293,14 +1293,14 @@ BOOL __fastcall ItemCastFireballOnTarget(::SGAMEDATA * pGame, D2UnitStrc * pUnit
     D2UnitStrc* pCastTarget = UNIT::SUnit::GetTargetEx(pGame, pUnit);
     int32_t nCastParam = 0;
     if (pCastTarget) {
-      BVar1 = Monster::AI::SkillCastOnTargetUnit(pUnit, SKILL_FireBall, 1, pCastTarget, 0);
-      return BVar1;
+      bResult = Monster::AI::SkillCastOnTargetUnit(pUnit, SKILL_FireBall, 1, pCastTarget, 0);
+      return bResult;
     }
 
     
     
-    BVar1 = Monster::AI::CastItemEffectSkill(pUnit, SKILL_FireBall, 1, (uint32_t)(D2Common::PATH::DynamicPath::GetXSP1(pUnit->pPath.pDynamicPath)), (uint32_t)(D2Common::PATH::DynamicPath::GetYSP1(pUnit->pPath.pDynamicPath)), nCastParam);
-    return BVar1;
+    bResult = Monster::AI::CastItemEffectSkill(pUnit, SKILL_FireBall, 1, (uint32_t)(D2Common::PATH::DynamicPath::GetXSP1(pUnit->pPath.pDynamicPath)), (uint32_t)(D2Common::PATH::DynamicPath::GetYSP1(pUnit->pPath.pDynamicPath)), nCastParam);
+    return bResult;
 }
 
 // 1.14d mac: 0025c585
@@ -1311,8 +1311,8 @@ BOOL __fastcall CastExplosivePotionSkill(::SGAMEDATA * pGame, D2UnitStrc * pUnit
       return 0;
     }
 
-    BOOL BVar1 = Monster::AI::CastItemEffectSkill(pUnit, SKILL_FireBall, 1, nX & 0xffff, nY & 0xffff, 0);
-    return BVar1;
+    BOOL bResult = Monster::AI::CastItemEffectSkill(pUnit, SKILL_FireBall, 1, nX & 0xffff, nY & 0xffff, 0);
+    return bResult;
 }
 
 using ::D2Common::Units::GetTypeInline;
@@ -1326,7 +1326,7 @@ int32_t __fastcall DispatchItemSpell(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
 
     BOOL _bHasCursorFlag;
     int* pBookTxt;
-    eD2UnitType eVar2;
+    eD2UnitType eUnitType;
     D2UnitStrc* pUnit_00;
     pUnit_00 = pItem;
     if (!pUnit) {
@@ -1375,8 +1375,8 @@ int32_t __fastcall DispatchItemSpell(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
 
           sClearCursorFlagAndNotifyClient(pUnit);
           nSpellIdx = UnitGetId(pUnit_00);
-          eVar2 = UnitGetType(pUnit_00);
-          GAME::SCmd::SendCmdByteInt(UNIT::SUnit::UnitGetClient(pUnit, ".\\SKILLS\\SkillItem.cpp", 0x46f), 0x7c, eVar2, nSpellIdx);
+          eUnitType = UnitGetType(pUnit_00);
+          GAME::SCmd::SendCmdByteInt(UNIT::SUnit::UnitGetClient(pUnit, ".\\SKILLS\\SkillItem.cpp", 0x46f), 0x7c, eUnitType, nSpellIdx);
           return 0;
         }
       }
@@ -1386,8 +1386,8 @@ int32_t __fastcall DispatchItemSpell(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
         if (!_bHasCursorFlag) {
           sClearCursorFlagAndNotifyClient(pUnit);
           nSpellIdx = UnitGetId(pUnit_00);
-          eVar2 = UnitGetType(pUnit_00);
-          GAME::SCmd::SendCmdByteInt(UNIT::SUnit::UnitGetClient(pUnit, ".\\SKILLS\\SkillItem.cpp", 0x47f), 0x7c, eVar2, nSpellIdx);
+          eUnitType = UnitGetType(pUnit_00);
+          GAME::SCmd::SendCmdByteInt(UNIT::SUnit::UnitGetClient(pUnit, ".\\SKILLS\\SkillItem.cpp", 0x47f), 0x7c, eUnitType, nSpellIdx);
         }
 
         return _bHasCursorFlag;
@@ -1405,9 +1405,9 @@ BOOL __fastcall SrvDoFuncUseScrollOrBook(::SGAMEDATA * pGame, D2UnitStrc * pUnit
     uint32_t bIsItemType;
     D2BooksTxt* pBooksTxt;
     int nQuantity;
-    int32_t iVar1;
+    int32_t nGridType;
     DWORD dwItemGUID;
-    eD2Skills* peVar2;
+    eD2Skills* peSkill;
     int32_t bUseMerc;
     if (!pUnit->pInventory) {
       return 0;
@@ -1429,8 +1429,8 @@ BOOL __fastcall SrvDoFuncUseScrollOrBook(::SGAMEDATA * pGame, D2UnitStrc * pUnit
               if (!pInvItem) {
                 return 0;
               }
-              iVar1 = D2Common::INVENTORY::Inventory::ItemGetItemDataD2InventoryGridType(pInvItem);
-              switch (iVar1) {
+              nGridType = D2Common::INVENTORY::Inventory::ItemGetItemDataD2InventoryGridType(pInvItem);
+              switch (nGridType) {
                 default:
                   {
                     return 0;
@@ -1444,8 +1444,8 @@ BOOL __fastcall SrvDoFuncUseScrollOrBook(::SGAMEDATA * pGame, D2UnitStrc * pUnit
                     }
 
                     bUseMerc = 0;
-                    peVar2 = &eSkill;
-                    ITEMS::ItemMode::UseItemAtCoords(pGame, pUnit, dwItemGUID, D2Common::Units::GetXPosFromDynamicPathUnit(pItem), D2Common::Units::GetYPosFromDynamicPathUnit(pItem), (int32_t*)peVar2, bUseMerc);
+                    peSkill = &eSkill;
+                    ITEMS::ItemMode::UseItemAtCoords(pGame, pUnit, dwItemGUID, D2Common::Units::GetXPosFromDynamicPathUnit(pItem), D2Common::Units::GetYPosFromDynamicPathUnit(pItem), (int32_t*)peSkill, bUseMerc);
                     return 1;
                   }
                 case 1:
@@ -1456,8 +1456,8 @@ BOOL __fastcall SrvDoFuncUseScrollOrBook(::SGAMEDATA * pGame, D2UnitStrc * pUnit
                       dwItemGUID = UnitGetId(pItem);
                     }
 
-                    peVar2 = &eSkill;
-                    ITEMS::ItemMode::SpecialItemsBonuses(pGame, pUnit, dwItemGUID, D2Common::Units::GetXPosFromDynamicPathUnit(pItem), D2Common::Units::GetYPosFromDynamicPathUnit(pItem), (BOOL*)peVar2);
+                    peSkill = &eSkill;
+                    ITEMS::ItemMode::SpecialItemsBonuses(pGame, pUnit, dwItemGUID, D2Common::Units::GetXPosFromDynamicPathUnit(pItem), D2Common::Units::GetYPosFromDynamicPathUnit(pItem), (BOOL*)peSkill);
                     return 1;
                   }
               }
@@ -1880,9 +1880,9 @@ BOOL __fastcall ItemEventCrushingBlow(::SGAMEDATA * pGame, uint32_t nUnitEvent, 
       return 0;
     }
 
-    uint32_t DVar1;
-    DVar1 = D2_SeedRoll(&pUnit->sSeed);
-    if ((int)(DVar1 % 100) >= nChance) {
+    uint32_t dwRoll;
+    dwRoll = D2_SeedRoll(&pUnit->sSeed);
+    if ((int)(dwRoll % 100) >= nChance) {
       return 0;
     }
 
@@ -2113,8 +2113,8 @@ BOOL __fastcall ItemEventCastOnAttack(::SGAMEDATA * pGame, uint32_t nUnitEvent, 
       return 0;
     }
 
-    uint32_t DVar1 = D2_SeedRoll(&pUnit->sSeed);
-    D2SkillsTxt* pSkillsTxt = !((int)(DVar1 % 100) >= nProcChance) ? D2Common::Skills::GetLine(eProcSkill) : 0;
+    uint32_t dwRoll = D2_SeedRoll(&pUnit->sSeed);
+    D2SkillsTxt* pSkillsTxt = !((int)(dwRoll % 100) >= nProcChance) ? D2Common::Skills::GetLine(eProcSkill) : 0;
     if (!pSkillsTxt) {
       return 0;
     }
@@ -2194,8 +2194,8 @@ BOOL __fastcall ItemEventCastOnDeath(::SGAMEDATA * pGame, uint32_t nUnitEvent, D
     int nSkillId = (uint16_t)eSkill;
     eD2Skills eProcSkill = (eD2Skills)(nSkillId >> D2Common::ITEMS::Items::sgptDataTable->nChargedSkillLevelBits);
     uint32_t eSkillLevel = nSkillId & D2Common::ITEMS::Items::sgptDataTable->dwChargedSkillLevelMask;
-    uint32_t DVar1 = D2_SeedRoll(&pUnit->sSeed);
-    if (!((int)(DVar1 % 100) < nProcChance)) {
+    uint32_t dwRoll = D2_SeedRoll(&pUnit->sSeed);
+    if (!((int)(dwRoll % 100) < nProcChance)) {
       return 0;
     }
 

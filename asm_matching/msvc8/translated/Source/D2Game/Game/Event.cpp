@@ -105,7 +105,7 @@ static inline void LinkTimerAtHead(D2TimerStrc * * ppList, D2TimerStrc * pTimer)
 // Walks timer pools to find a free timer from pFirstList. If all pools are exhausted, allocates a new 600-timer pool via sAllocTimerPool and chains it to pNextList. Returns a zeroed timer ready for initialization. Pools are never freed until game end.
 static D2TimerStrc * __stdcall sGetTimerOrAllocNew(::SGAMEDATA * pGame, D2TimerQueueStrc * pTimerQueue) {
     D2TimerListStrc* pNewPool;
-    D2TimerStrc* pDVar2;
+    D2TimerStrc* pTimer;
     D2TimerListStrc* pPool;
     D2TimerStrc* pFreeTimer;
     for (pPool = pTimerQueue->pTimerList; pPool; pPool = pPool->pNextList) {

@@ -371,7 +371,7 @@ static int32_t __stdcall sRollElementalDamage(D2UnitStrc * pUnit, eD2UnitStat eU
 void __fastcall SetDamage(::SGAMEDATA * pGame, D2UnitStrc * pOwner, D2UnitStrc * pUnit, D2UnitStrc * pTarget, D2DamageStrc * pDamage) {
     int nPhysDamage;
     uint32_t dwTmp;
-    int iVar2;
+    int nUnused;
     D2StatStrc aStatBonusValues[128];
     int nMonType;
     int nDamage;
@@ -429,7 +429,7 @@ void __fastcall SetDamage(::SGAMEDATA * pGame, D2UnitStrc * pOwner, D2UnitStrc *
     nStatValue = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_stunlength, 0);
     pDamage->dwStunLen = nStatValue;
     if (pTarget) {
-      BOOL BVar1;
+      BOOL bIsUndead;
       nDamage = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_damagepercent, 0);
       dwTmp = D2Common::Monsters::MONSTERS::IsDemon(pTarget);
       if (dwTmp) {
@@ -437,8 +437,8 @@ void __fastcall SetDamage(::SGAMEDATA * pGame, D2UnitStrc * pOwner, D2UnitStrc *
         nDamage += nStatValue;
       }
 
-      BVar1 = D2Common::Monsters::MONSTERS::IsMonsterUndead(pTarget);
-      if (BVar1) {
+      bIsUndead = D2Common::Monsters::MONSTERS::IsMonsterUndead(pTarget);
+      if (bIsUndead) {
         nStatValue = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_item_undeaddamage_percent, 0);
         nDamage += nStatValue;
       }
@@ -1254,7 +1254,7 @@ BOOL __fastcall SrvHitFuncSpawnRadialSubMissiles(::SGAMEDATA * pGame, D2UnitStrc
 BOOL __fastcall SrvHitFuncAreaSplashDamage(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarget) {
     int32_t nSkillLevel;
     int nPosY;
-    BOOL BVar1;
+    BOOL bResult;
     D2DamageStrc sDamage;
     int32_t nPosX;
     int nRadius;
@@ -1302,8 +1302,8 @@ BOOL __fastcall SrvHitFuncAreaSplashDamage(::SGAMEDATA * pGame, D2UnitStrc * pUn
     SetDamage(pGame, pOwner, pUnit, pTarget, &sDamage);
     sDamage.wResultFlags |= pMissileTxt->ResultFlags;
     sDamage.dwHitFlags |= pMissileTxt->HitFlags;
-    BVar1 = SKILLS::SkillsServer::ApplyAreaDamage(pGame, pOwner, nPosX, nPosY, nRadius, &sDamage, 0);
-    return 3 + (BVar1 ? -2 : 0);
+    bResult = SKILLS::SkillsServer::ApplyAreaDamage(pGame, pOwner, nPosX, nPosY, nRadius, &sDamage, 0);
+    return 3 + (bResult ? -2 : 0);
 }
 
 // 1.14d mac: 001d0a74
@@ -1853,7 +1853,7 @@ static void __stdcall sSpawnRadialPattern18(::SGAMEDATA * pGame, eMissilesId eMi
 // Server missile hit callback: applies area damage around the missile impact point then spawns a radial sub-missile burst. Reads skill/level from pUnit (missile), resolves the owner, computes AoE radius from MissileTxt.sHitPar1 or the skill's aurarangecalc, calls ApplyAreaDamage, then — if HitSubMissile1 &gt;= 0 — spawns a radial pattern via sSpawnRadialPattern18. Returns 1 unconditionally except when area damage hits (returns 1 or 3 via pTarget cast).
 // 1.14d mac: 001d1c12
 BOOL __fastcall SrvHitFuncAreaDamageAndRadialBurst(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarget) {
-    BOOL BVar1;
+    BOOL bResult;
     D2DamageStrc sDamage;
     short int nSubMissileId;
     BOOL nTarget;
@@ -1890,8 +1890,8 @@ BOOL __fastcall SrvHitFuncAreaDamageAndRadialBurst(::SGAMEDATA * pGame, D2UnitSt
     sDamage.dwHitFlags |= pMissileTxt->HitFlags;
     sDamage.wResultFlags |= pMissileTxt->ResultFlags;
     nTarget = 0x1;
-    BVar1 = SKILLS::SkillsServer::ApplyAreaDamage(pGame, pOwnerUnit, nX, nY, nMissileClassId, &sDamage, 0);
-    if (!BVar1) {
+    bResult = SKILLS::SkillsServer::ApplyAreaDamage(pGame, pOwnerUnit, nX, nY, nMissileClassId, &sDamage, 0);
+    if (!bResult) {
       nTarget = 0x3;
     }
 
@@ -2801,8 +2801,8 @@ BOOL __fastcall SrvHitFuncLeechHpToOwner(::SGAMEDATA * pGame, D2UnitStrc * pUnit
     int nClassId;
     D2DamageStrc sDamage;
     int nMissileId;
-    D2MissilesTxt* pDVar1 = pUnit && (nMissileId = UnitGetClass(pUnit)) >= 0 && nMissileId < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMissiles + nMissileId : nullptr;
-    if (!pDVar1) {
+    D2MissilesTxt* pMissileTxt = pUnit && (nMissileId = UnitGetClass(pUnit)) >= 0 && nMissileId < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMissiles + nMissileId : nullptr;
+    if (!pMissileTxt) {
       return 1;
     }
 
@@ -2819,7 +2819,7 @@ BOOL __fastcall SrvHitFuncLeechHpToOwner(::SGAMEDATA * pGame, D2UnitStrc * pUnit
       }
 
       D2Common::Stats::StatsEx::SetUnitStat(pUnit_00, UNITSTAT_hitpoints, nClassId, 0);
-      return pDVar1->CollideKill != '\0' ? 3 : 2;
+      return pMissileTxt->CollideKill != '\0' ? 3 : 2;
     }
 
     return 1;
@@ -3965,14 +3965,14 @@ void __fastcall ApplyMissileHitDamage(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
 
 // 1.14d mac: 001d6d7f
 BOOL __fastcall RedemptionHitNoMana(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarget, int nEvent, uint32_t dwReserved) {
-    BOOL BVar1 = SKILLS::SkillPal::ApplyRedemptionEffect(pGame, pUnit, pTarget, SKILL_Redemption, nEvent, 0);
-    return BVar1;
+    BOOL bResult = SKILLS::SkillPal::ApplyRedemptionEffect(pGame, pUnit, pTarget, SKILL_Redemption, nEvent, 0);
+    return bResult;
 }
 
 // 1.14d mac: 001d6dba
 BOOL __fastcall RedemptionHitWithMana(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarget, int nEvent, uint32_t dwReserved) {
-    BOOL BVar1 = SKILLS::SkillPal::ApplyRedemptionEffect(pGame, pUnit, pTarget, SKILL_Redemption, nEvent, 1);
-    return BVar1;
+    BOOL bResult = SKILLS::SkillPal::ApplyRedemptionEffect(pGame, pUnit, pTarget, SKILL_Redemption, nEvent, 1);
+    return bResult;
 }
 
 // 1.14d mac: 001d6d1c

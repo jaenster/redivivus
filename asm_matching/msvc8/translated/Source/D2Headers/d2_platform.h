@@ -118,6 +118,13 @@ typedef long __time32_t;
 #else
 #  define D2_U16(s) u##s
 #endif
+// A value passed to a %ld format. VC8 compiles the argument as the original had it (a cast to
+// long moves its code); where long is 64 bits the format needs a long.
+#if defined(_MSC_VER)
+#  define D2_LONG_ARG(x) (x)
+#else
+#  define D2_LONG_ARG(x) ((long)(x))
+#endif
 // MSVC CRT stream layout (what Ghidra models and what D2 indexes into).
 // Claimed before <cstdio> so a UCRT toolchain cannot substitute its opaque
 // one-member _iobuf; FILE stays `struct _iobuf`, so the CRT calls still fit.

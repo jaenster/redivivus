@@ -51,17 +51,17 @@ template<> ::MappingEntryNode * TSExplicitList<MappingEntryNode, -572662307>::Ne
 // The list constructor: an empty list with link offset 0.
 // 0060e800 is an out-of-line COMDAT copy with no callers.
 StormLinkedListStrc * __fastcall Constructor2(StormLinkedListStrc * pList) {
-    StormLinkStrc* pSVar1 = &pList->head;
-    pSVar1->pPrevLink = 0;
-    pSVar1->pNext = 0;
-    pList->head.pPrevLink = pSVar1;
+    StormLinkStrc* pHead = &pList->head;
+    pHead->pPrevLink = 0;
+    pHead->pNext = 0;
+    pList->head.pPrevLink = pHead;
     pList->nLinkOffset = 0;
-    pList->head.pNext = ~(uintptr_t)pSVar1;
+    pList->head.pNext = ~(uintptr_t)pHead;
     return pList;
 }
 
 template<> void TSExplicitList<MappingEntryNode, -572662307>::LinkNode(::MappingEntryNode * pNode, uint32_t nLinkType, ::MappingEntryNode * pExisting) {
-    TSLink<::MappingEntryNode>* pTVar1;
+    TSLink<::MappingEntryNode>* pPrevSlot;
     TSLink<::MappingEntryNode>* pSrcSlot;
     if (pNode) {
       pSrcSlot = (TSLink<::MappingEntryNode>*)((intptr_t)&pNode->m_hashval + this->m_linkoffset);
@@ -95,10 +95,10 @@ template<> void TSExplicitList<MappingEntryNode, -572662307>::LinkNode(::Mapping
         }
       default:
         {
-          pTVar1 = pDestSlot->m_prevlink;
-          pSrcSlot->m_prevlink = pTVar1;
-          pSrcSlot->m_next = pTVar1->m_next;
-          pTVar1->m_next = (intptr_t)pNode;
+          pPrevSlot = pDestSlot->m_prevlink;
+          pSrcSlot->m_prevlink = pPrevSlot;
+          pSrcSlot->m_next = pPrevSlot->m_next;
+          pPrevSlot->m_next = (intptr_t)pNode;
           pDestSlot->m_prevlink = pSrcSlot;
           return;
         }

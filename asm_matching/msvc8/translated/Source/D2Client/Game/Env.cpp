@@ -888,18 +888,18 @@ static void sUpdateParticleCount(D2SeedStrc * pSeed) {
 
     gnWeatherRngCountdown--;
     if (!gnWeatherRngCountdown) {
-      D2SeedStrc DVar1;
+      D2SeedStrc tSeed;
       if (nWeatherParticleCountAct5) {
-        DVar1 = D2_SEED_NEXT(*pSeed);
-        *pSeed = DVar1;
-        gnWeatherRngCountdown = DVar1.nSeedLow % 0x36b + 0xfa;
+        tSeed = D2_SEED_NEXT(*pSeed);
+        *pSeed = tSeed;
+        gnWeatherRngCountdown = tSeed.nSeedLow % 0x36b + 0xfa;
         gnWeatherRngParam = D2Game::Seed::RollBetweenMinAndMax(pSeed, gnWeatherRngRangeMin, gnWeatherRngRangeMax);
       } else {
         seed64 = (uint64_t)pSeed->nSeedLow * 0x6ac690c5 + (uint64_t)pSeed->nSeedHigh;
         gnWeatherRngCountdown = (int)((uint32_t)seed64 % 0x177) + 0x7d;
-        DVar1 = D2_SEED_NEXT_VAL(seed64);
-        *pSeed = DVar1;
-        gnWeatherRngParam = DVar1.nSeedLow % 0x47 + 0x5c;
+        tSeed = D2_SEED_NEXT_VAL(seed64);
+        *pSeed = tSeed;
+        gnWeatherRngParam = tSeed.nSeedLow % 0x47 + 0x5c;
       }
     }
     if (!gnWeatherTransitionProgress) {
@@ -1124,8 +1124,8 @@ void __stdcall ToggleTransitionLock() {
     if (gnWeatherTransitionLock) {
       gnWeatherStateAct5 = 0;
       gnWeatherCurrentTransitionState = 0;
-      D2UnitStrc* pDVar1 = UNIT::Player::GetPlayerUnitUI();
-      if (!pDVar1) {
+      D2UnitStrc* pPlayerUnit = UNIT::Player::GetPlayerUnitUI();
+      if (!pPlayerUnit) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x137);
         exit(-1);
       } else {

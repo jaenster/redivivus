@@ -198,8 +198,8 @@ void __fastcall GetStoredPosition(D2MonsterPathParamStrc * pMonData, int32_t * p
     *pOutStoredFlags = pMonData->nStepsOverride;
 }
 
-int __fastcall Unknown1(int param_1) {
-    return param_1 + 0x14;
+int __fastcall Unknown1(int nValue) {
+    return nValue + 0x14;
 }
 
 // 1.14d mac: 001da77f
@@ -1082,17 +1082,17 @@ BOOL __fastcall MonmodeStartNeutral(::SGAMEDATA * pGame, D2ModeChangeStrc * pMon
       return 1;
     }
 
-    D2MonStatsTxt* pDVar1 = nullptr;
+    D2MonStatsTxt* pMonStats = nullptr;
     if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
-      pDVar1 = pUnit->pUnitData.pUnitDataMonster->pMonStatsTxt;
+      pMonStats = pUnit->pUnitData.pUnitDataMonster->pMonStatsTxt;
     }
-    if (!pDVar1) {
+    if (!pMonStats) {
       return 1;
     }
     if (GAME_IsSinglePlayer(pGame)) {
-      nAiDelay = pDVar1->aidel[0];
+      nAiDelay = pMonStats->aidel[0];
     } else {
-      nAiDelay = pDVar1->aidel[pGame->nDifficulty];
+      nAiDelay = pMonStats->aidel[pGame->nDifficulty];
     }
 
     if (nAiDelay <= 0) {

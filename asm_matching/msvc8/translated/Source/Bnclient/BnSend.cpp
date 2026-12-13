@@ -453,10 +453,10 @@ int __fastcall SendDisplayAd(char * szDestPath, void * pPoolMgr) {
     // Separate locals let the compiler reorder them, so the pieces are one struct.
     struct __frame0_t {
       char acStack_514[4];
-      int iStack_510;
-      uint32_t uStack_50c;
-      uint8_t uStack_508;
-      uint8_t uStack_507;
+      int nGameCode;
+      uint32_t dwLastAdId;
+      uint8_t byReserved0;
+      uint8_t byReserved1;
       uint8_t __pad14[1278];
     };
     static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 1292, "frame group __frame0_t must reproduce the Ghidra frame layout");
@@ -467,10 +467,10 @@ int __fastcall SendDisplayAd(char * szDestPath, void * pPoolMgr) {
     memcpy(__frame0.acStack_514, "68XI", sizeof(__frame0.acStack_514));
 #endif
     BOOL bIsExpansion = BnSend::D2CheckExpansionGame();
-    __frame0.iStack_510 = bIsExpansion ? 0x44325850 : 0x44324456;
-    __frame0.uStack_50c = g_dwLastAdId;
-    __frame0.uStack_508 = 0;
-    __frame0.uStack_507 = 0;
+    __frame0.nGameCode = bIsExpansion ? 0x44325850 : 0x44324456;
+    __frame0.dwLastAdId = g_dwLastAdId;
+    __frame0.byReserved0 = 0;
+    __frame0.byReserved1 = 0;
     Send(0x21, __frame0.acStack_514, 0xe);
     return 1;
 }
@@ -528,8 +528,8 @@ int __stdcall SendLeaveGame() {
 BOOL __fastcall GetEnterChatResponseFlags(uint32_t * pOutFlags) {
     uint32_t dwFlags = _net_sid::GetPacketResponseFlag(0x1c);
     *pOutFlags = dwFlags;
-    BOOL BVar1 = _net_sid::GetRequiredAnswer(0x1c);
-    return BVar1;
+    BOOL bRequiredAnswer = _net_sid::GetRequiredAnswer(0x1c);
+    return bRequiredAnswer;
 }
 
 // @sourcefile .\BnSend.cpp
@@ -966,13 +966,13 @@ void BNSendInterlockedCompareExchange(LONG * pDestination, LONG nExchange, LONG 
 }
 
 int GetSocketData() {
-    LONG LVar1 = (LONG)(intptr_t)InterlockedCompareExchangePointer((PVOID*)&g_pBNetSocketData, 0, 0); // steer-ok: winbase.h InterlockedCompareExchangePointer
-    return LVar1;
+    LONG nSocketData = (LONG)(intptr_t)InterlockedCompareExchangePointer((PVOID*)&g_pBNetSocketData, 0, 0); // steer-ok: winbase.h InterlockedCompareExchangePointer
+    return nSocketData;
 }
 
 static inline D2NetDataStrc* __stdcall CompareExchangeSocketData(D2NetDataStrc* nExchange, D2NetDataStrc* nComparand) {
-    D2NetDataStrc* LVar1 = (D2NetDataStrc*)InterlockedCompareExchangePointer((PVOID*)&g_pBNetSocketData, nExchange, nComparand); // steer-ok: winbase.h InterlockedCompareExchangePointer
-    return LVar1;
+    D2NetDataStrc* pSocketData = (D2NetDataStrc*)InterlockedCompareExchangePointer((PVOID*)&g_pBNetSocketData, nExchange, nComparand); // steer-ok: winbase.h InterlockedCompareExchangePointer
+    return pSocketData;
 }
 
 // JMP thunk
@@ -1341,7 +1341,7 @@ BOOL __stdcall Disconnect() {
 }
 
 int __fastcall SendTextLine(char * szText) {
-    char cVar1;
+    char cValue;
     D2NetDataStrc* pNetData = (D2NetDataStrc*)InterlockedCompareExchangePointer((PVOID*)&g_pBNetSocketData, 0, 0); // steer-ok: winbase.h InterlockedCompareExchangePointer
     int nLen = (int)strlen(szText);
     Fog::Src::Safesock::WSASocket2Send(pNetData, szText, nLen);
@@ -1889,13 +1889,13 @@ static int32_t NibbleToHexDigit(uint32_t nValue) {
 }
 
 static int32_t __stdcall HexDigitToNibble(char cHexDigit) {
-    int iVar2 = tolower((int)cHexDigit);
-    char cVar1 = (char)iVar2;
-    if (cVar1 >= 'a') {
-      return cVar1 - 0x57;
+    int nLower = tolower((int)cHexDigit);
+    char cLower = (char)nLower;
+    if (cLower >= 'a') {
+      return cLower - 0x57;
     }
 
-    return cVar1 - 0x30;
+    return cLower - 0x30;
 }
 
 // The value of a CD-key character, -1 for a character a key cannot hold.
@@ -2362,13 +2362,13 @@ BOOL __stdcall SendCDKey3() {
 
 int DecodeAndSendCDKey3() {
     _net_sid::DecodeAndLoadKeys();
-    BOOL BVar1 = SendCDKey3();
+    BOOL bSent = SendCDKey3();
     _net_sid::FreeKeys();
-    if (!BVar1) {
+    if (!bSent) {
       SetStateFlag1(3);
     }
 
-    return BVar1;
+    return bSent;
 }
 
 // Decodes the CD key of one type into its product and public values. NewsDecodeCDKeys expands it

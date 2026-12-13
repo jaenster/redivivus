@@ -452,8 +452,8 @@ static BOOL __stdcall sSetModeAndLoadCof(int32_t nAnimMode, D2UnitStrc * pUnit) 
       pUnit->eUnitFlags &= ~UNITFLAG_SKSRVDOFUNC;
     }
 
-    int32_t iVar1 = D2Common::Units::ChangeAnimMode(pUnit, nAnimMode);
-    if (iVar1) {
+    int32_t nResult = D2Common::Units::ChangeAnimMode(pUnit, nAnimMode);
+    if (nResult) {
       Engine::Gfx::LoadUnitModeCof(pUnit, 0);
       return 1;
     }
@@ -468,8 +468,8 @@ void __fastcall SetAnimMode(D2UnitStrc * pUnit, eD2PlayerAnimMode nAnimMode) {
       pUnit->eUnitFlags &= ~UNITFLAG_SKSRVDOFUNC;
     }
 
-    int32_t iVar1 = D2Common::Units::ChangeAnimMode(pUnit, nAnimMode);
-    if (!iVar1) {
+    int32_t nResult = D2Common::Units::ChangeAnimMode(pUnit, nAnimMode);
+    if (!nResult) {
       return;
     }
 
@@ -485,8 +485,8 @@ void __fastcall SetAnimModeSilent(D2UnitStrc * pUnit, int32_t nAnimMode) {
       pUnit->eUnitFlags &= ~UNITFLAG_SKSRVDOFUNC;
     }
 
-    int32_t iVar1 = D2Common::Units::ChangeAnimMode(pUnit, nAnimMode);
-    if (!iVar1) {
+    int32_t nResult = D2Common::Units::ChangeAnimMode(pUnit, nAnimMode);
+    if (!nResult) {
       return;
     }
 

@@ -369,7 +369,7 @@ BOOL __fastcall ScrollToLine(::D2WinTextBox * pTextBox, int32_t nTargetLine) {
 
 // 1.14d mac: 0004de99
 int32_t __fastcall GetVisibleLineCount(::D2WinTextBox * pTextBox) {
-    int iVar1;
+    int nLinePitch;
     int nHeight;
     if (!pTextBox) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x290);
@@ -383,8 +383,8 @@ int32_t __fastcall GetVisibleLineCount(::D2WinTextBox * pTextBox) {
       D2WinFont::SetAndReturnLastFont(pTextBox->nScrollWidth);
       nHeight = pTextBox->sControl.dwSizeY - pTextBox->sListState.nTextOffsetY * 2;
       sCalcLineSpacingForLanguage(pTextBox->nScrollWidth);
-      iVar1 = D2WinFont::GetCurrentFontHeight() + pTextBox->pLineSpacingGlobal;
-      return (nHeight - iVar1) / (pTextBox->nExtraLineSpacingC + iVar1) + 1;
+      nLinePitch = D2WinFont::GetCurrentFontHeight() + pTextBox->pLineSpacingGlobal;
+      return (nHeight - nLinePitch) / (pTextBox->nExtraLineSpacingC + nLinePitch) + 1;
     }
 }
 
@@ -396,17 +396,17 @@ uint16_t * __fastcall GetSelectedLineText(::D2WinTextBox * pnTextBox) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2a6);
       exit(-1);
     } else {
-      int iVar1;
+      int nSelectedIndex;
       if (pnTextBox->sControl.neD2FormType != FORM_TextBox) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2a7);
         exit(-1);
       }
 
-      iVar1 = pnTextBox->sListState.nSelectedLine;
-      if (iVar1 != -1 && pnTextBox->sListState.dwStyleFlags & 1) {
+      nSelectedIndex = pnTextBox->sListState.nSelectedLine;
+      if (nSelectedIndex != -1 && pnTextBox->sListState.dwStyleFlags & 1) {
         pLineNode = pnTextBox->sListState.pLineHead;
         for (nSelectedLine = 0; pLineNode; nSelectedLine++) {
-          if (iVar1 == nSelectedLine) {
+          if (nSelectedIndex == nSelectedLine) {
             return pLineNode->apwszCells[0];
           }
 
@@ -829,7 +829,7 @@ BOOL __stdcall Push(D2ControlMsg * pControlMsg) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4d0);
       exit(-1);
     } else {
-      OnPress pOVar1;
+      OnPress pfnOnPress;
       if (pTextBox->sControl.neD2FormType != FORM_TextBox) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4d1);
         exit(-1);
@@ -853,9 +853,9 @@ BOOL __stdcall Push(D2ControlMsg * pControlMsg) {
         }
       }
 
-      pOVar1 = pTextBox->sControl.fpOnPress;
-      if (pOVar1) {
-        bCallbackResult = (*pOVar1)(pControlMsg);
+      pfnOnPress = pTextBox->sControl.fpOnPress;
+      if (pfnOnPress) {
+        bCallbackResult = (*pfnOnPress)(pControlMsg);
         return bCallbackResult;
       }
 
@@ -960,7 +960,7 @@ BOOL __stdcall Key(D2ControlMsg * pControlMsg) {
 // Returns GetMaxValue of the text box's scrollbar; halts (lines 1400/1401) on NULL or a non-FORM_TextBox control.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 int __fastcall GetScrollbarMaxValue(::D2WinTextBox * pTextBox) {
-    int32_t iVar1;
+    int32_t nMaxValue;
     if (!pTextBox) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x578);
       exit(-1);
@@ -970,8 +970,8 @@ int __fastcall GetScrollbarMaxValue(::D2WinTextBox * pTextBox) {
         exit(-1);
       }
 
-      iVar1 = D2WinScrollbar::GetMaxValue(pTextBox->pScrollbar);
-      return iVar1;
+      nMaxValue = D2WinScrollbar::GetMaxValue(pTextBox->pScrollbar);
+      return nMaxValue;
     }
 }
 
@@ -1074,7 +1074,7 @@ void __fastcall SetScrollbarStyle(::D2WinTextBox * pTextBox, int32_t nStyle) {
 // Returns GetStyle of the text box's scrollbar; halts (D2WinTextBox.cpp lines 1470/1471, hChild) on NULL or a non-FORM_TextBox control.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 int __fastcall GetScrollbarStyle(::D2WinTextBox * pTextBox) {
-    int32_t iVar1;
+    int32_t nStyle;
     if (!pTextBox) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5be);
       exit(-1);
@@ -1084,8 +1084,8 @@ int __fastcall GetScrollbarStyle(::D2WinTextBox * pTextBox) {
         exit(-1);
       }
 
-      iVar1 = D2WinScrollbar::GetStyle(pTextBox->pScrollbar);
-      return iVar1;
+      nStyle = D2WinScrollbar::GetStyle(pTextBox->pScrollbar);
+      return nStyle;
     }
 }
 

@@ -2623,9 +2623,9 @@ int CallInitCallback() {
     static fpProfCoreInitCb gpfnProfCoreInitCallback; D2_STATIC_GUARD_BSS(gpfnProfCoreInitCallback, "D2Common::Logging::ProfCore::CallInitCallback::gpfnProfCoreInitCallback");
 
     if (gpfnProfCoreInitCallback) {
-      int32_t iVar1;
-      iVar1 = (*gpfnProfCoreInitCallback)();
-      return iVar1;
+      int32_t nResult;
+      nResult = (*gpfnProfCoreInitCallback)();
+      return nResult;
     }
 
     return 0;

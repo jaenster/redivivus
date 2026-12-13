@@ -1643,8 +1643,8 @@ uint32_t __fastcall CltSetSkillFromCurrent(D2UnitStrc * pUnit) {
 
     eD2Skills eSkill = D2Common::Skills::GetSkillId(pSkill, ".\\SKILLS\\Skills.cpp", 0x697);
     int nSkillLevel = D2Common::Skills::GetSkillLevel(pUnit, pSkill, 1);
-    uint32_t uVar1 = ExecuteClientDoFunc(pUnit, eSkill, nSkillLevel, 0);
-    return uVar1;
+    uint32_t nResult = ExecuteClientDoFunc(pUnit, eSkill, nSkillLevel, 0);
+    return nResult;
 }
 
 // Invokes a skill's client progress function (SkillsTxt.cltprgfunc[0]) for pUnit, temporarily redirecting the unit's target/SP1 to the supplied target unit (pUnit2) or target coords (nTargetX/nTargetY) and stashing bDirection in nInitSeed. Looks up the cltprgfunc in the SKILLCLTDOFUNCS dispatch table and calls it (pUnit,eSkill,nSkillLevel); on success plays the skill's dosound, the target's tgtsound, and adds the tgtoverlay to the confirmed target. Restores the unit's original target, SP1 coordinates and nInitSeed before returning. No-op if unit null or eSkill out of range.

@@ -363,26 +363,26 @@ void __fastcall UpdateSewerStairsObject(D2QuestDataStrc * pQuestData, D2UnitStrc
 // 1.14d mac: 0022e149
 void __fastcall InitFuncSewerStairs(D2ObjectInitFnArg * pInitArg) {
     int32_t nObjectGUID;
-    D2QuestDataStrc* pDVar2 = GetQuestDataByQuestNoInternal(pInitArg->pGame, QUESTINT_KhalimsWill);
-    if (!pDVar2) {
+    D2QuestDataStrc* pQuest = GetQuestDataByQuestNoInternal(pInitArg->pGame, QUESTINT_KhalimsWill);
+    if (!pQuest) {
       return;
     }
 
-    D2QuestDataA3Q2Strc* pDVar1 = pDVar2->pQuestSpecificData.pA3Q2;
-    pDVar1->bSewerStairsInitialized = '\x01';
+    D2QuestDataA3Q2Strc* pA3Q2Data = pQuest->pQuestSpecificData.pA3Q2;
+    pA3Q2Data->bSewerStairsInitialized = '\x01';
     if (!pInitArg->pObject) {
       nObjectGUID = -1;
     } else {
       nObjectGUID = UnitGetId(pInitArg->pObject);
     }
 
-    pDVar1->nSewerStairsGUID = nObjectGUID;
-    if (pDVar2->bIsNotIntroduction == '\0') {
+    pA3Q2Data->nSewerStairsGUID = nObjectGUID;
+    if (pQuest->bIsNotIntroduction == '\0') {
       D2Common::Units::ChangeAnimMode(pInitArg->pObject, 2);
       return;
     }
 
-    D2Common::Units::ChangeAnimMode(pInitArg->pObject, pDVar1->nSewerStairsUpdateMode);
+    D2Common::Units::ChangeAnimMode(pInitArg->pObject, pA3Q2Data->nSewerStairsUpdateMode);
 }
 
 // Objects_InitFn42 (Khalim's Will, InitFn42). Object init for a related quest object: while quest is still in intro state, sets the object update flag to 2. No QuestRecord transitions.
@@ -399,43 +399,43 @@ void __fastcall InitFuncSewerLever(D2ObjectInitFnArg * pInitArg) {
 // OnPlayerCubeKhalimsWill (Khalim's Will). Callback when a player has the assembled Khalim's Will (transmuting relics in the cube). Reads Completed (and RewardAwaits when not complete) and updates the quest GUID per-player counters tracking who has assembled the Will. State reads only; no SetQuestState.
 // 1.14d mac: 0022e1e8
 void __fastcall OnPlayerCubeKhalimsWill(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    D2UnitDataPlayerStrc* pDVar2 = D2Common::Units::GetPlayerData(pUnit);
-    D2BitBufferStrc* pBitBuffer = pDVar2->pQuestRecord[pGame->nDifficulty];
-    BOOL BVar3 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_KhalimsWill, QUESTSTATE_Completed);
-    if (!BVar3) {
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+    BOOL bQuestCompleted = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_KhalimsWill, QUESTSTATE_Completed);
+    if (!bQuestCompleted) {
       /* GetQuestState(KhalimsWill, RewardAwaits): turn-in pending state read (result
                          unused beyond branch) */ D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_KhalimsWill, QUESTSTATE_RewardAwaits);
     }
 
-    D2QuestDataStrc* pDVar4 = GetQuestDataByQuestNoInternal(pGame, QUESTINT_KhalimsWill);
-    if (!pDVar4) {
+    D2QuestDataStrc* pQuest = GetQuestDataByQuestNoInternal(pGame, QUESTINT_KhalimsWill);
+    if (!pQuest) {
       return;
     }
 
-    D2QuestDataA3Q2Strc* pDVar1 = pDVar4->pQuestSpecificData.pA3Q2;
-    pDVar1->nKhalimsFlailCount--;
-    pDVar1->nKhalimsBrainCount--;
-    pDVar1->nKhalimsHeartCount--;
-    pDVar1->nKhalimsWillCount--;
-    pDVar1->nCubedWillCount++;
+    D2QuestDataA3Q2Strc* pA3Q2Data = pQuest->pQuestSpecificData.pA3Q2;
+    pA3Q2Data->nKhalimsFlailCount--;
+    pA3Q2Data->nKhalimsBrainCount--;
+    pA3Q2Data->nKhalimsHeartCount--;
+    pA3Q2Data->nKhalimsWillCount--;
+    pA3Q2Data->nCubedWillCount++;
 }
 
 BOOL __fastcall LacksKhalimsWill(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    D2UnitStrc* pDVar1 = ITEMS::Items::Drop::HasQuestItem(pGame, pUnit, 0x20326671);
-    return (uint32_t)!pDVar1;
+    D2UnitStrc* pQuestItem = ITEMS::Items::Drop::HasQuestItem(pGame, pUnit, 0x20326671);
+    return (uint32_t)!pQuestItem;
 }
 
 // CheckPlayerHasKhalimsEye (Khalim's Will). Per-player iterator predicate: if player lacks Khalim's Eye (0x20796571) and lacks the assembled Will (0x20326671), increments the quest GUID eye-needed counter. Used by the Eye relic portal drop to decide how many to spawn.
 // 1.14d mac: 0022e552
 BOOL __fastcall CheckPlayerHasKhalimsEye(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
-    D2UnitStrc* pDVar1 = ITEMS::Items::Drop::HasQuestItem(pGame, pUnit, 0x20796571);
-    if (!pDVar1) {
-      D2QuestDataStrc* pDVar2;
-      pDVar1 = ITEMS::Items::Drop::HasQuestItem(pGame, pUnit, 0x20326671);
-      if (!pDVar1) {
-        pDVar2 = GetQuestDataByQuestNoInternal(pGame, QUESTINT_KhalimsWill);
-        if (pDVar2) {
-          pDVar2->pQuestSpecificData.pA3Q2->nKhalimsEyeCount++;
+    D2UnitStrc* pQuestItem = ITEMS::Items::Drop::HasQuestItem(pGame, pUnit, 0x20796571);
+    if (!pQuestItem) {
+      D2QuestDataStrc* pQuest;
+      pQuestItem = ITEMS::Items::Drop::HasQuestItem(pGame, pUnit, 0x20326671);
+      if (!pQuestItem) {
+        pQuest = GetQuestDataByQuestNoInternal(pGame, QUESTINT_KhalimsWill);
+        if (pQuest) {
+          pQuest->pQuestSpecificData.pA3Q2->nKhalimsEyeCount++;
         }
       }
     }
@@ -446,14 +446,14 @@ BOOL __fastcall CheckPlayerHasKhalimsEye(::SGAMEDATA * pGame, D2UnitStrc * pUnit
 // CheckPlayerHasKhalimsBrain (Khalim's Will). Per-player iterator predicate: if player lacks Khalim's Brain (0x20726271) and lacks the assembled Will (0x20326671), increments the quest GUID counter. Drives how many Brain relics the portal chest drops.
 // 1.14d mac: 0022e6f7
 BOOL __fastcall CheckPlayerHasKhalimsBrain(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
-    D2UnitStrc* pDVar1 = ITEMS::Items::Drop::HasQuestItem(pGame, pUnit, 0x20726271);
-    if (!pDVar1) {
-      D2QuestDataStrc* pDVar2;
-      pDVar1 = ITEMS::Items::Drop::HasQuestItem(pGame, pUnit, 0x20326671);
-      if (!pDVar1) {
-        pDVar2 = GetQuestDataByQuestNoInternal(pGame, QUESTINT_KhalimsWill);
-        if (pDVar2) {
-          pDVar2->pQuestSpecificData.pA3Q2->nKhalimsEyeCount++;
+    D2UnitStrc* pQuestItem = ITEMS::Items::Drop::HasQuestItem(pGame, pUnit, 0x20726271);
+    if (!pQuestItem) {
+      D2QuestDataStrc* pQuest;
+      pQuestItem = ITEMS::Items::Drop::HasQuestItem(pGame, pUnit, 0x20326671);
+      if (!pQuestItem) {
+        pQuest = GetQuestDataByQuestNoInternal(pGame, QUESTINT_KhalimsWill);
+        if (pQuest) {
+          pQuest->pQuestSpecificData.pA3Q2->nKhalimsEyeCount++;
         }
       }
     }
@@ -464,14 +464,14 @@ BOOL __fastcall CheckPlayerHasKhalimsBrain(::SGAMEDATA * pGame, D2UnitStrc * pUn
 // CheckPlayerHasKhalimsHeart (Khalim's Will). Per-player iterator predicate: if player lacks Khalim's Heart (0x20726871) and lacks the assembled Will (0x20326671), increments the quest GUID counter. Drives how many Heart relics the portal chest drops.
 // 1.14d mac: 0022e3ad
 BOOL __fastcall CheckPlayerHasKhalimsHeart(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
-    D2UnitStrc* pDVar1 = ITEMS::Items::Drop::HasQuestItem(pGame, pUnit, 0x20726871);
-    if (!pDVar1) {
-      D2QuestDataStrc* pDVar2;
-      pDVar1 = ITEMS::Items::Drop::HasQuestItem(pGame, pUnit, 0x20326671);
-      if (!pDVar1) {
-        pDVar2 = GetQuestDataByQuestNoInternal(pGame, QUESTINT_KhalimsWill);
-        if (pDVar2) {
-          pDVar2->pQuestSpecificData.pA3Q2->nKhalimsEyeCount++;
+    D2UnitStrc* pQuestItem = ITEMS::Items::Drop::HasQuestItem(pGame, pUnit, 0x20726871);
+    if (!pQuestItem) {
+      D2QuestDataStrc* pQuest;
+      pQuestItem = ITEMS::Items::Drop::HasQuestItem(pGame, pUnit, 0x20326671);
+      if (!pQuestItem) {
+        pQuest = GetQuestDataByQuestNoInternal(pGame, QUESTINT_KhalimsWill);
+        if (pQuest) {
+          pQuest->pQuestSpecificData.pA3Q2->nKhalimsEyeCount++;
         }
       }
     }
@@ -492,31 +492,31 @@ BOOL __fastcall OperateFuncKhalimsRelicPortalDrop1(D2ObjectOperateFnArg * pOpera
     D2SeedStrc* pControlSeed = GetQuestControlSeed(pOperation->sArg.pGame);
     const int32_t nGoldDropCount = D2_SeedRoll(pControlSeed) % 5 + 5;
     if (nGoldDropCount > 0) {
-      int iVar2 = nGoldDropCount;
+      int nRemaining = nGoldDropCount;
       do {
         Objects::ObjectsMode::SpawnDrop(pOperation->sArg.pGame, pOperation->sArg.pVictim, 0x20646c67, QUALITY_NORMAL);
-        --iVar2;
-      } while (iVar2);
+        --nRemaining;
+      } while (nRemaining);
     }
 
     pOperation->sArg.pVictim->dwDropItemCode = 0x20726871;
     D2QuestDataStrc* pKhalimsWillQuestData = GetQuestDataByQuestNoInternal(pOperation->sArg.pGame, QUESTINT_KhalimsWill);
     if (pKhalimsWillQuestData) {
-      D2QuestDataA3Q2Strc* pDVar1;
-      pDVar1 = pKhalimsWillQuestData->pQuestSpecificData.pA3Q2;
-      pDVar1->nKhalimsEyeCount = 0;
+      D2QuestDataA3Q2Strc* pA3Q2Data;
+      pA3Q2Data = pKhalimsWillQuestData->pQuestSpecificData.pA3Q2;
+      pA3Q2Data->nKhalimsEyeCount = 0;
       UNIT::SUnit::IteratePlayerOrMonsterUnits(pOperation->sArg.pGame, 0, pOperation->pAttacker, (::fpExecuteOnUnitFunction)CheckPlayerHasKhalimsHeart);
-      if (pDVar1->nKhalimsEyeCount > 0) {
+      if (pA3Q2Data->nKhalimsEyeCount > 0) {
         int iHeartDropIdx = 0;
         do {
           pDroppedUnit = ITEMS::Items::Drop::RewardItemToDrop(pOperation->sArg.pGame, pOperation->sArg.pVictim, QUALITY_NORMAL, &nDropResult, nullptr, -1, 1);
           if (pDroppedUnit) {
-            pDVar1->nKhalimsBrainCount++;
-            pDVar1->bKhalimsBrainDropped = 1;
+            pA3Q2Data->nKhalimsBrainCount++;
+            pA3Q2Data->bKhalimsBrainDropped = 1;
           }
 
           iHeartDropIdx++;
-        } while (iHeartDropIdx < pDVar1->nKhalimsEyeCount);
+        } while (iHeartDropIdx < pA3Q2Data->nKhalimsEyeCount);
       }
     }
 
@@ -537,31 +537,31 @@ BOOL __fastcall OperateFuncKhalimsRelicPortalDrop2(D2ObjectOperateFnArg * pOpera
     D2SeedStrc* pControlSeed = GetQuestControlSeed(pOperation->sArg.pGame);
     const int32_t nGoldDropCount = D2_SeedRoll(pControlSeed) % 5 + 5;
     if (nGoldDropCount > 0) {
-      int iVar2 = nGoldDropCount;
+      int nRemaining = nGoldDropCount;
       do {
         Objects::ObjectsMode::SpawnDrop(pOperation->sArg.pGame, pOperation->sArg.pVictim, 0x20646c67, QUALITY_NORMAL);
-        --iVar2;
-      } while (iVar2);
+        --nRemaining;
+      } while (nRemaining);
     }
 
     pOperation->sArg.pVictim->dwDropItemCode = 0x20796571;
     D2QuestDataStrc* pKhalimsWillQuestData = GetQuestDataByQuestNoInternal(pOperation->sArg.pGame, QUESTINT_KhalimsWill);
     if (pKhalimsWillQuestData) {
-      D2QuestDataA3Q2Strc* pDVar1;
-      pDVar1 = pKhalimsWillQuestData->pQuestSpecificData.pA3Q2;
-      pDVar1->nKhalimsEyeCount = 0;
+      D2QuestDataA3Q2Strc* pA3Q2Data;
+      pA3Q2Data = pKhalimsWillQuestData->pQuestSpecificData.pA3Q2;
+      pA3Q2Data->nKhalimsEyeCount = 0;
       UNIT::SUnit::IteratePlayerOrMonsterUnits(pOperation->sArg.pGame, 0, pOperation->pAttacker, (::fpExecuteOnUnitFunction)CheckPlayerHasKhalimsEye);
-      if (pDVar1->nKhalimsEyeCount > 0) {
+      if (pA3Q2Data->nKhalimsEyeCount > 0) {
         int iEyeDropIdx = 0;
         do {
           pDroppedUnit = ITEMS::Items::Drop::RewardItemToDrop(pOperation->sArg.pGame, pOperation->sArg.pVictim, QUALITY_NORMAL, &nDropResult, nullptr, -1, 1);
           if (pDroppedUnit) {
-            pDVar1->nKhalimsFlailCount++;
-            pDVar1->bKhalimsFlailDropped = 1;
+            pA3Q2Data->nKhalimsFlailCount++;
+            pA3Q2Data->bKhalimsFlailDropped = 1;
           }
 
           iEyeDropIdx++;
-        } while (iEyeDropIdx < pDVar1->nKhalimsEyeCount);
+        } while (iEyeDropIdx < pA3Q2Data->nKhalimsEyeCount);
       }
     }
 
@@ -582,31 +582,31 @@ BOOL __fastcall OperateFuncKhalimsRelicPortalDrop3(D2ObjectOperateFnArg * pOpera
     D2SeedStrc* pControlSeed = GetQuestControlSeed(pOperation->sArg.pGame);
     const int32_t nGoldDropCount = D2_SeedRoll(pControlSeed) % 5 + 5;
     if (nGoldDropCount > 0) {
-      int iVar2 = nGoldDropCount;
+      int nRemaining = nGoldDropCount;
       do {
         Objects::ObjectsMode::SpawnDrop(pOperation->sArg.pGame, pOperation->sArg.pVictim, 0x20646c67, QUALITY_NORMAL);
-        --iVar2;
-      } while (iVar2);
+        --nRemaining;
+      } while (nRemaining);
     }
 
     pOperation->sArg.pVictim->dwDropItemCode = 0x20726271;
     D2QuestDataStrc* pKhalimsWillQuestData = GetQuestDataByQuestNoInternal(pOperation->sArg.pGame, QUESTINT_KhalimsWill);
     if (pKhalimsWillQuestData) {
-      D2QuestDataA3Q2Strc* pDVar1;
-      pDVar1 = pKhalimsWillQuestData->pQuestSpecificData.pA3Q2;
-      pDVar1->nKhalimsEyeCount = 0;
+      D2QuestDataA3Q2Strc* pA3Q2Data;
+      pA3Q2Data = pKhalimsWillQuestData->pQuestSpecificData.pA3Q2;
+      pA3Q2Data->nKhalimsEyeCount = 0;
       UNIT::SUnit::IteratePlayerOrMonsterUnits(pOperation->sArg.pGame, 0, pOperation->pAttacker, (::fpExecuteOnUnitFunction)CheckPlayerHasKhalimsBrain);
-      if (pDVar1->nKhalimsEyeCount > 0) {
+      if (pA3Q2Data->nKhalimsEyeCount > 0) {
         int iBrainDropIdx = 0;
         do {
           pDroppedUnit = ITEMS::Items::Drop::RewardItemToDrop(pOperation->sArg.pGame, pOperation->sArg.pVictim, QUALITY_NORMAL, &nDropResult, nullptr, -1, 1);
           if (pDroppedUnit) {
-            pDVar1->nKhalimsHeartCount++;
-            pDVar1->bKhalimsHeartDropped = 1;
+            pA3Q2Data->nKhalimsHeartCount++;
+            pA3Q2Data->bKhalimsHeartDropped = 1;
           }
 
           iBrainDropIdx++;
-        } while (iBrainDropIdx < pDVar1->nKhalimsEyeCount);
+        } while (iBrainDropIdx < pA3Q2Data->nKhalimsEyeCount);
       }
     }
 

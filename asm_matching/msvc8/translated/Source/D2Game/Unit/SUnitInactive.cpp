@@ -262,14 +262,14 @@ static inline BOOL ShouldRestoreItem(::SGAMEDATA * pGame, D2InactiveItemRecordSt
 // @sourcefile .\UNIT\SUnitInactive.cpp
 static void __stdcall sRestoreInactiveItemList(::SGAMEDATA * pGame, D2RoomStrc * pRoom, D2InactiveItemRecordStrc * pItemRecord) {
     while (pItemRecord) {
-      D2InactiveItemRecordStrc* pDVar1;
-      pDVar1 = pItemRecord->pNext;
+      D2InactiveItemRecordStrc* pNextRecord;
+      pNextRecord = pItemRecord->pNext;
       if (!pItemRecord->nDespawnTimer || pGame->dwGameFrame <= pItemRecord->nDespawnTimer) {
         sRestoreInactiveItem(pGame, pRoom, pItemRecord);
       }
 
       D2_FREE_POOL_AT(pGame->pMemoryPool, pItemRecord, ".\\UNIT\\SUnitInactive.cpp", 0x126);
-      pItemRecord = pDVar1;
+      pItemRecord = pNextRecord;
     }
 }
 
@@ -287,8 +287,8 @@ static void __stdcall sSerializeAndDeactivateItem(::SGAMEDATA * pGame, D2UnitStr
     const uint32_t nRecordSize = (uint16_t)sRecord.nItemDataSize + sizeof(D2InactiveItemRecordStrc);
     D2InactiveItemRecordStrc* pNewInactiveRecord = (D2InactiveItemRecordStrc*)D2_ALLOC_POOL_AT(pGame->pMemoryPool, nRecordSize, ".\\UNIT\\SUnitInactive.cpp", 0x1e2);
     memcpy(pNewInactiveRecord, &sRecord, nRecordSize);
-    int32_t iVar1 = D2Common::ITEMS::Items::GetItemsTxtHasInv(pUnit);
-    if (iVar1) {
+    int32_t bHasInv = D2Common::ITEMS::Items::GetItemsTxtHasInv(pUnit);
+    if (bHasInv) {
       D2UnitStrc* pSocketedItem;
       pInventory = pUnit->pInventory;
       if (pInventory) {
@@ -1326,7 +1326,7 @@ static void __stdcall sProcessDeadOrInactiveMonster(::SGAMEDATA * pGame, D2UnitS
 void __fastcall SaveOrFreeUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     D2ObjectsTxt* pObjectTxt;
     BOOL eState;
-    BOOL local_8;
+    BOOL bUnused;
     D2RoomStrc* pRoom;
     pRoom = D2Common::Units::UnitGetRoom(pUnit);
     eD2UnitType eUnitType;
@@ -1348,14 +1348,14 @@ void __fastcall SaveOrFreeUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
       bShouldSave = 1;
     }
     if (!false) {
-      uint8_t bVar1;
+      uint8_t byFlags;
       switch (eUnitType) {
         case UNIT_OBJECT:
           if (nClassId == 0x3b || nClassId == 0x3c) {
             goto save_and_unlink;
           }
         pObjectTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(nClassId);
-        if (!pObjectTxt->Restore || (bVar1 = SUnit::GetSparklyChestFlag(pUnit) , (bVar1 & 2) != 0)) {
+        if (!pObjectTxt->Restore || (byFlags = SUnit::GetSparklyChestFlag(pUnit) , (byFlags & 2) != 0)) {
           bShouldSave = 0;
         }
         if (pObjectTxt->RestoreVirgins && UnitGetMode(pUnit) != Death) {

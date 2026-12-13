@@ -288,16 +288,16 @@ static uint32_t sIsBetaRealm(uint16_t * wszText) {
 }
 
 void __fastcall CopySaveFileBaseName(char * pszFilename) {
-    char* pcVar2 = gszLocalSaveFilenameBuffer;
-    char cVar1 = *pszFilename;
-    while (cVar1 != '\0' && cVar1 != '.') {
+    char* pszDst = gszLocalSaveFilenameBuffer;
+    char cChar = *pszFilename;
+    while (cChar != '\0' && cChar != '.') {
       pszFilename++;
-      *pcVar2 = cVar1;
-      pcVar2++;
-      cVar1 = *pszFilename;
+      *pszDst = cChar;
+      pszDst++;
+      cChar = *pszFilename;
     }
 
-    *pcVar2 = '\0';
+    *pszDst = '\0';
 }
 
 // 1.14d mac: 002c137d
@@ -370,12 +370,12 @@ void __stdcall FreeSelectedChar() {
 
 static uint32_t sGetDaysUntilExpiry(uint32_t nExpiryTime) {
     __time32_t nTimeBuf;
-    uint32_t uVar1 = _time32(&nTimeBuf);
-    if (nExpiryTime <= uVar1) {
+    uint32_t dwNow = _time32(&nTimeBuf);
+    if (nExpiryTime <= dwNow) {
       return 0;
     }
 
-    return (nExpiryTime - uVar1) / 0x15180;
+    return (nExpiryTime - dwNow) / 0x15180;
 }
 
 // Draws local character slots in selection screen. Iterates gaCharSelScreenSlotControls[0-7] to render each slot's character name, level, class, and hardcore/expansion flags. Highlights selected slot, draws character preview sprite, and handles expired characters.
@@ -790,11 +790,11 @@ static BOOL __stdcall sSaveFileParseSaveData(char * szRealmName, char * szCharac
 void __stdcall FreeAllCharEntries() {
     D2CharSelStrc* pMemoryToFree = D2CharSelStrcFirst;
     while (pMemoryToFree) {
-      D2CharSelStrc* pDVar1;
-      pDVar1 = pMemoryToFree->pNext;
+      D2CharSelStrc* pNextMemory;
+      pNextMemory = pMemoryToFree->pNext;
       D2Win::Src::D2Comp::DestroyCompositeUnit(pMemoryToFree->pCharSelCompStrc, 1);
       D2_FREE_AT(pMemoryToFree, ".\\Src\\CharSel.cpp", 0x518);
-      pMemoryToFree = pDVar1;
+      pMemoryToFree = pNextMemory;
     }
 
     D2CharSelStrcFirst = 0;
@@ -1082,9 +1082,9 @@ void __fastcall UIMenuSelectDifficultySinglePlayerOrTcpip(int32_t nCharLevel, in
     D2ControlStrc* pFormControl = MainMenus::FormsCreateAnyFormFromList(0xac);
     D2Win::Src::D2WinMain::FormsSetGlobalFormImage(pFormControl, 1);
     D2Win::Src::D2WinMain::SetUnsetFlag0x08(pFormControl, 1);
-    ::D2WinTextBox* pDVar2 = (::D2WinTextBox*)MainMenus::FormsCreateAnyFormFromList(0xab);
-    D2Win::Src::D2WinTextBox::SetText(pDVar2, D2Lang::StrTable::strtable::GetLocaleString(0x2723), 7, (bool)0, 0);
-    D2Win::Src::D2WinMain::SetUnsetFlag0x08((D2ControlStrc*)pDVar2, 1);
+    ::D2WinTextBox* pTextBox = (::D2WinTextBox*)MainMenus::FormsCreateAnyFormFromList(0xab);
+    D2Win::Src::D2WinTextBox::SetText(pTextBox, D2Lang::StrTable::strtable::GetLocaleString(0x2723), 7, (bool)0, 0);
+    D2Win::Src::D2WinMain::SetUnsetFlag0x08((D2ControlStrc*)pTextBox, 1);
     pFormControl = MainMenus::FormsCreateAnyFormFromList(0xa8);
     D2Win::Src::D2WinMain::SetUnsetFlag0x08(pFormControl, 1);
     pFormControl = MainMenus::FormsCreateAnyFormFromList(0xa9);
@@ -1239,8 +1239,8 @@ BOOL __stdcall MainMenuOnPressShowExpansionCreditsPage(D2ControlMsg * pControlMs
 
 // 1.14d mac: 002beb09
 BOOL __stdcall MainMenuOnPressDestroyFormListIfExpansion(D2ControlMsg * pControlMsg) {
-    BOOL BVar1 = Fog::D2CheckExpansionGame();
-    if (BVar1) {
+    BOOL bExpansion = Fog::D2CheckExpansionGame();
+    if (bExpansion) {
       MainMenus::FormsFreeList();
     }
 
@@ -1256,9 +1256,9 @@ void __stdcall UIMenuAreYouSureWouWantToDeleteThisCharacter() {
     D2Win::Src::D2WinMain::SetUnsetFlag0x08(pFormControl, 1);
     pFormControl = MainMenus::FormsCreateAnyFormFromList(0xd8);
     D2Win::Src::D2WinMain::SetUnsetFlag0x08(pFormControl, 1);
-    ::D2WinTextBox* pDVar2 = (::D2WinTextBox*)MainMenus::FormsCreateAnyFormFromList(0xd9);
-    D2Win::Src::D2WinMain::SetUnsetFlag0x08((D2ControlStrc*)pDVar2, 1);
-    D2Win::Src::D2WinTextBox::SetText(pDVar2, D2Lang::StrTable::strtable::GetLocaleString(0x142b), 0, (bool)0, 0);
+    ::D2WinTextBox* pTextBox = (::D2WinTextBox*)MainMenus::FormsCreateAnyFormFromList(0xd9);
+    D2Win::Src::D2WinMain::SetUnsetFlag0x08((D2ControlStrc*)pTextBox, 1);
+    D2Win::Src::D2WinTextBox::SetText(pTextBox, D2Lang::StrTable::strtable::GetLocaleString(0x142b), 0, (bool)0, 0);
 }
 
 // 1.14d mac: 002c01a9
@@ -2247,10 +2247,10 @@ BOOL __stdcall StartGameWithSelectedCharacter(D2ControlMsg * pControlMsg) {
       if (!pbCommandAnsi || !*(short int*)pbCommandAnsi) {
         pbCommandAnsi = "";
       } else {
-        BOOL BVar1;
+        BOOL bDeleted;
         D2Lang::Unicode::UNISYS::WideToMultiByte((char*)aszCommandAnsi, (uint16_t*)pbCommandAnsi, 0xff);
-        BVar1 = MainMenus::DeleteCharacterOnRealm(pCharSel, aszCommandAnsi);
-        if (BVar1) {
+        bDeleted = MainMenus::DeleteCharacterOnRealm(pCharSel, aszCommandAnsi);
+        if (bDeleted) {
           gnCharSelCreateNewButtonClickCount++;
           gnCharSelLoadedCharCount = 0;
           pbCommandAnsi = (char*)aszCommandAnsi;

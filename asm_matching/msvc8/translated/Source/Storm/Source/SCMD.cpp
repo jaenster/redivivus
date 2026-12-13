@@ -221,10 +221,10 @@ uintptr_t __fastcall TSLinkRawNext(StormLinkStrc * pLink) {
 }
 
 intptr_t __fastcall InitTerminator(StormLinkedListStrc * pList) {
-    StormLinkStrc* pSVar1 = &pList->head;
-    pSVar1->pPrevLink = pSVar1;
-    pList->head.pNext = ~(uintptr_t)pSVar1;
-    return ~(uintptr_t)pSVar1;
+    StormLinkStrc* pHeadLink = &pList->head;
+    pHeadLink->pPrevLink = pHeadLink;
+    pList->head.pNext = ~(uintptr_t)pHeadLink;
+    return ~(uintptr_t)pHeadLink;
 }
 
 intptr_t __fastcall SourceNext2(StormLinkStrc * pLink) {

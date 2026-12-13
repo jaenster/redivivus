@@ -229,9 +229,9 @@ int __stdcall SendChatMessageWide(uint16_t * wszText) {
 }
 
 int __fastcall Unknown1(uint32_t * pFlags, int nValue) {
-    uint32_t uVar1 = *pFlags & -28673 | nValue << 0xc;
-    *pFlags = uVar1;
-    return uVar1;
+    uint32_t dwFlags = *pFlags & -28673 | nValue << 0xc;
+    *pFlags = dwFlags;
+    return dwFlags;
 }
 
 // 1.14d mac: 002d7894
@@ -1549,8 +1549,8 @@ void __stdcall RequestGameList() {
 
 BOOL __stdcall SendGamePassword(DWORD dwParam1, DWORD dwParam2, char * szText) {
     D2Win::Src::D2WinTextBox::SetSelectedLine(gpOOGGameListTextBox, -1);
-    BOOL BVar1 = SendPasswordPacket(dwParam1, dwParam2, szText);
-    return BVar1;
+    BOOL bPasswordSent = SendPasswordPacket(dwParam1, dwParam2, szText);
+    return bPasswordSent;
 }
 
 // 1.14d mac: 002d806f
@@ -2212,8 +2212,8 @@ void __stdcall OpenCreateGameDialog() {
       return;
     }
 
-    BOOL BVar1 = D2MCPClient::McpConnect::GetIsMPCJoinSuccesfull();
-    if (BVar1) {
+    BOOL bJoinSucceeded = D2MCPClient::McpConnect::GetIsMPCJoinSuccesfull();
+    if (bJoinSucceeded) {
       UIMenuWaitInLine();
       return;
     }

@@ -14,13 +14,13 @@ void __fastcall ConstructWithLinkOffset(StormLinkedListStrc * pList, int32_t * p
       return;
     }
 
-    StormLinkStrc* pSVar1 = &pList->head;
-    pSVar1->pPrevLink = 0;
-    pSVar1->pNext = 0;
-    int32_t iVar2 = *pnLinkOffset;
-    pSVar1->pPrevLink = pSVar1;
-    pList->nLinkOffset = iVar2;
-    pList->head.pNext = ~(uintptr_t)pSVar1;
+    StormLinkStrc* pHead = &pList->head;
+    pHead->pPrevLink = 0;
+    pHead->pNext = 0;
+    int32_t nLinkOffsetValue = *pnLinkOffset;
+    pHead->pPrevLink = pHead;
+    pList->nLinkOffset = nLinkOffsetValue;
+    pList->head.pNext = ~(uintptr_t)pHead;
 }
 
 ::CELLIST * __fastcall ScalarDeletingDestructor(::CELLIST * pThis, int, uint32_t dwFlags) {

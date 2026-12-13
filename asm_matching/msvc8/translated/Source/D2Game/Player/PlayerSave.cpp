@@ -677,8 +677,8 @@ int32_t __fastcall GetCopyInventory(::SGAMEDATA * pGameStrc, D2UnitStrc * pUnit,
     }
 
     struct D2InventoryStrc* t2_c1 = pUnit->pInventory;
-    int iVar1 = SaveSerializeInventoryItems(pGameStrc, pUnit, t2_c1, (uint8_t*)pBuffer, nBufSize, bUseTradeCopy, bCheckCanSave, bSizingPass);
-    return iVar1;
+    int nResult = SaveSerializeInventoryItems(pGameStrc, pUnit, t2_c1, (uint8_t*)pBuffer, nBufSize, bUseTradeCopy, bCheckCanSave, bSizingPass);
+    return nResult;
 }
 
 // One corpse record of the save's 'JM' corpse section: it follows the 'JM' word and the corpse
@@ -1055,7 +1055,7 @@ static void __stdcall sInitPlayer(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Cli
 // Creates fresh player unit for new character. Allocates unit from class ID, initializes base stats, creates starter items (potions/weapons/armor per CharStartItems.txt), sets default left/right attack skills and starting skill if present (e.g. Fire Bolt for Sorc). Notifies quests of player join. Returns unit via ppUnitOut.
 // 1.14d mac: 0020a7a1
 static BOOL __stdcall sCreatePlayerUnit(::SGAMEDATA * pGameStrc, D2ClientStrc * pClient, D2UnitStrc * * ppUnitOut) {
-    D2SkillStrc* pDVar1;
+    D2SkillStrc* pSkill;
     D2SkillStrc* pStartSkill;
     int nClassIdCheck;
     GAME::Clients::SetCientFlag0x01(pClient);
@@ -1073,8 +1073,8 @@ static BOOL __stdcall sCreatePlayerUnit(::SGAMEDATA * pGameStrc, D2ClientStrc * 
       nClassIdCheck = UnitGetClass(pUnit);
       D2CharStatsTxt* pCharStatsTxt = nClassIdCheck >= 0 && nClassIdCheck < D2Common::ITEMS::Items::sgptDataTable->nTxtCharStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtCharStats + nClassIdCheck : nullptr;
       if (pCharStatsTxt && pCharStatsTxt->StartSkill) {
-        pDVar1 = D2Common::Skills::GetSkillByEnum(pUnit, (int)pCharStatsTxt->StartSkill);
-        if (pDVar1) {
+        pSkill = D2Common::Skills::GetSkillByEnum(pUnit, (int)pCharStatsTxt->StartSkill);
+        if (pSkill) {
           SKILLS::SkillsServer::SelectSkill(pUnit, 0, (int)pCharStatsTxt->StartSkill, -1);
           pPlayerData->eRightSkillId = (int)pCharStatsTxt->StartSkill;
         }
@@ -1841,8 +1841,8 @@ int32_t __fastcall OldSaveGameLoadingPart7(::SGAMEDATA * pGame, D2UnitStrc * pUn
     return 0;
 }
 
-int __fastcall Unknown2(int param_1, int param_2) {
-    return (param_1 + 1) * param_1 * param_2 * 3;
+int __fastcall Unknown2(int nArg1, int nArg2) {
+    return (nArg1 + 1) * nArg1 * nArg2 * 3;
 }
 
 // Lookup table function: given a character class index (wParam, 0x00–0x1b) and a character level (nParam), returns the base experience-point threshold (or similar save-load scalar) for that class/level bracket. All paths return a constant or one of two bracket constants selected by level comparison. Part of the old save-game loading path (PlayerSave), used when reconstructing character progression data from .d2s files.

@@ -10,8 +10,8 @@
 namespace D2Game { namespace Archive {
 
 int32_t __fastcall RollRandomSeed(D2SeedStrc * pSeed) {
-    uint32_t DVar1 = D2_SeedRoll(pSeed);
-    return DVar1;
+    uint32_t dwRoll = D2_SeedRoll(pSeed);
+    return dwRoll;
 }
 
 }} // namespace D2Game::Archive

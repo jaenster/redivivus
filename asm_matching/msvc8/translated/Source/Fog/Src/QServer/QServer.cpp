@@ -205,7 +205,7 @@ void __fastcall LeaveCriticalSectionQServer(FogCritSectLockStrc * ppCriticalSect
 
 // 1.14d mac: 002f409b
 D2QServerClientConnectionStrc * __fastcall FindClientByClientId(D2QServerStrc * pQServer, int nClientId) {
-    uint32_t local_8;
+    uint32_t dwUnused;
     D2QServerClientConnectionStrc* pClientConn;
     if (!pQServer) {
       return nullptr;
@@ -266,13 +266,13 @@ static void __stdcall ClientPacketFreeAllPackets(D2QServerClientConnectionStrc *
 
 // 1.14d mac: 002f4590
 void __stdcall LogHackList(int nHacklistSize) {
-    DWORD DVar1 = GetTickCount();
-    if (!(DVar1 - gdwHacklistLastLogTime > 2000)) {
+    DWORD dwTickNow = GetTickCount();
+    if (!(dwTickNow - gdwHacklistLastLogTime > 2000)) {
       return;
     }
 
     LogManager::TraceToModuleLog("HACK", "[HACKLIST]  Hacklist size is %d", nHacklistSize);
-    gdwHacklistLastLogTime = DVar1;
+    gdwHacklistLastLogTime = dwTickNow;
 }
 
 // 1.14d mac: 002f4400
@@ -417,24 +417,24 @@ void __fastcall HacklRemoveIpFromHacklist(D2QServerStrc * pQServer, char * szFil
 int __fastcall HacklCheckAndResetHacklistEntry(D2QServerStrc * pQServer, int, uint32_t nIpAddress) {
     CRITICAL_SECTION* lpCriticalSection = &pQServer->csHacklist;
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(lpCriticalSection);
-    D2QServerHacklistEntryStrc* pDVar1 = pQServer->ppHacklistBuckets[nIpAddress % pQServer->nHacklistBucketCount];
+    D2QServerHacklistEntryStrc* pEntry = pQServer->ppHacklistBuckets[nIpAddress % pQServer->nHacklistBucketCount];
     do {
-      if (!pDVar1) {
+      if (!pEntry) {
         LeaveCriticalSection(lpCriticalSection);
         return 0;
       }
-      if (pDVar1->ipAddress.S_un.S_addr == nIpAddress) {
-        /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ if (!pDVar1->nSecondaryTtlSec) {
+      if (pEntry->ipAddress.S_un.S_addr == nIpAddress) {
+        /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ if (!pEntry->nSecondaryTtlSec) {
           LeaveCriticalSection(lpCriticalSection);
           return 0;
         } else {
-          pDVar1->nSecondaryTtlSec = 0x78;
+          pEntry->nSecondaryTtlSec = 0x78;
           LeaveCriticalSection(lpCriticalSection);
           return 1;
         }
       }
 
-      pDVar1 = pDVar1->pNext;
+      pEntry = pEntry->pNext;
     } while (true);
 }
 
@@ -461,14 +461,14 @@ BOOL __fastcall IsPerIpLimitReached(D2QServerStrc * pQServer, in_addr * pClientI
 }
 
 int __stdcall CountQueuedPacketsInMode(D2QServerStrc * pQServer, int nMode) {
-    D2QServerModePacketNodeStrc* pDVar1;
+    D2QServerModePacketNodeStrc* pPacketNode;
     if (nMode >= pQServer->nModeCount) {
       return -1;
     }
 
     int nPacketCount = 0;
     EnterCriticalSection(&pQServer->csClientLifecycle);
-    for (pDVar1 = pQServer->ppModePacketQueueHeads[nMode]; pDVar1; pDVar1 = pDVar1->pNext) {
+    for (pPacketNode = pQServer->ppModePacketQueueHeads[nMode]; pPacketNode; pPacketNode = pPacketNode->pNext) {
       nPacketCount++;
     }
 
@@ -735,12 +735,12 @@ uint32_t __stdcall GetClientServerTokenByClientId(D2QServerStrc * pQServer, uint
       return 0;
     }
 
-    D2QServerClientConnectionStrc* pDVar1 = FindClientByClientId(pQServer, nClientId);
-    if (!pDVar1) {
+    D2QServerClientConnectionStrc* pClientConn = FindClientByClientId(pQServer, nClientId);
+    if (!pClientConn) {
       return 0;
     }
 
-    return pDVar1->nServerToken;
+    return pClientConn->nServerToken;
 }
 
 // @sourcefile .\Src\QServer\QServer.cpp
@@ -802,7 +802,7 @@ static int sIncrementPerIpConnCount(D2QServerStrc * pQServer, in_addr * pClientI
 // @sourcefile .\Src\QServer\QServer.cpp
 static int sDecrementPerIpConnectionCount(in_addr * pClientIp, D2QServerStrc * pQServer) {
     uint32_t nBucketIndex = pClientIp->S_un.S_addr % pQServer->nIpConnCountModulo;
-    D2QServerIpConnCountEntryStrc* pDVar1 = 0;
+    D2QServerIpConnCountEntryStrc* pPrevEntry = 0;
     D2QServerIpConnCountEntryStrc* pMemoryToFree = pQServer->ppIpConnCountBuckets[nBucketIndex];
     while (true) {
       if (!pMemoryToFree) {
@@ -812,14 +812,14 @@ static int sDecrementPerIpConnectionCount(in_addr * pClientIp, D2QServerStrc * p
         break;
       }
 
-      pDVar1 = pMemoryToFree;
+      pPrevEntry = pMemoryToFree;
       pMemoryToFree = pMemoryToFree->pNext;
     }
 
     pMemoryToFree->nActiveConnectionCount--;
     if (pMemoryToFree->nActiveConnectionCount <= 0) {
-      if (pDVar1) {
-        pDVar1->pNext = pMemoryToFree->pNext;
+      if (pPrevEntry) {
+        pPrevEntry->pNext = pMemoryToFree->pNext;
       } else {
         pQServer->ppIpConnCountBuckets[nBucketIndex] = pMemoryToFree->pNext;
       }
@@ -1401,7 +1401,7 @@ int __fastcall CheckIpConnectionRate(D2QServerStrc * pQServer, in_addr * pIpAddr
 
 // NOTE: Register param types inferred (medium confidence): pQServerClientConnectionStrc (ESI): D2QServerClientConnectionStrc *
 static BOOL __stdcall SpamCheck(D2QServerClientConnectionStrc * pQServerClientConnectionStrc, D2QServerStrc * pQServer, int nBytes) {
-    DWORD DVar1 = GetTickCount();
+    DWORD dwTickNow = GetTickCount();
     CRITICAL_SECTION* lpCriticalSection = &pQServerClientConnectionStrc->clientLock;
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(lpCriticalSection);
     pQServerClientConnectionStrc->nSpamBytesAccum += nBytes;
@@ -1411,12 +1411,12 @@ static BOOL __stdcall SpamCheck(D2QServerClientConnectionStrc * pQServerClientCo
       bMatchesFilter = vc8_thiscall(MatchesGameTokenFilter)(pQServer, pQServerClientConnectionStrc->ipAddress.S_un.S_addr);
       return (uint32_t)(bMatchesFilter != 0);
     }
-    if (!(DVar1 - pQServerClientConnectionStrc->dwSpamWindowStartTick > 1000)) {
+    if (!(dwTickNow - pQServerClientConnectionStrc->dwSpamWindowStartTick > 1000)) {
       return 1;
     }
 
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(lpCriticalSection);
-    pQServerClientConnectionStrc->dwSpamWindowStartTick = DVar1;
+    pQServerClientConnectionStrc->dwSpamWindowStartTick = dwTickNow;
     if ((uint32_t)pQServerClientConnectionStrc->nSpamBytesAccum >= 200) {
       pQServerClientConnectionStrc->nSpamBytesAccum -= 200;
     } else {
@@ -1521,8 +1521,8 @@ int __stdcall Shutdown(D2QServerStrc * pQServer, char * pBytes, int nSize) {
 // @sourcefile .\Src\QServer\QServer.cpp
 // 1.14d mac: 002f40fb
 void __fastcall RemoveClientAndClearLog(D2QServerStrc * pQServer, D2QServerClientConnectionStrc * pClient) {
-    LONG LVar1 = InterlockedDecrement((LONG*)&pClient->nRefCount);
-    if (LVar1) {
+    LONG lRefCount = InterlockedDecrement((LONG*)&pClient->nRefCount);
+    if (lRefCount) {
       return;
     }
     if (pQServer->pfnOnClientFreedHook) {

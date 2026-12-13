@@ -37,7 +37,7 @@ template<> TSLink<::StringEntryNode>* TSExplicitList<StringEntryNode, -572662307
 template void TSExplicitList<StringEntryNode, -572662307>::SetLinkOffset(int32_t nLinkOffset);
 
 template<> void TSExplicitList<StringEntryNode, -572662307>::LinkNode(::StringEntryNode * pNode, uint32_t nLinkType, ::StringEntryNode * pExisting) {
-    TSLink<::StringEntryNode>* pTVar1;
+    TSLink<::StringEntryNode>* pPrevSlot;
     TSLink<::StringEntryNode>* pSrcSlot;
     if (pNode) {
       pSrcSlot = (TSLink<::StringEntryNode>*)((intptr_t)&pNode->m_hashval + this->m_linkoffset);
@@ -71,10 +71,10 @@ template<> void TSExplicitList<StringEntryNode, -572662307>::LinkNode(::StringEn
         }
       default:
         {
-          pTVar1 = pDstSlot->m_prevlink;
-          pSrcSlot->m_prevlink = pTVar1;
-          pSrcSlot->m_next = pTVar1->m_next;
-          pTVar1->m_next = (intptr_t)pNode;
+          pPrevSlot = pDstSlot->m_prevlink;
+          pSrcSlot->m_prevlink = pPrevSlot;
+          pSrcSlot->m_next = pPrevSlot->m_next;
+          pPrevSlot->m_next = (intptr_t)pNode;
           pDstSlot->m_prevlink = pSrcSlot;
           return;
         }
@@ -155,12 +155,12 @@ template void TSExplicitList<::StringEntryNode, -572662307>::UnlinkAll();
 // The list constructor: an empty list with link offset 0.
 // 0060e870 is an out-of-line COMDAT copy with no callers.
 StormLinkedListStrc * __fastcall Constructor3(StormLinkedListStrc * pList) {
-    StormLinkStrc* pSVar1 = &pList->head;
-    pSVar1->pPrevLink = 0;
-    pSVar1->pNext = 0;
-    pList->head.pPrevLink = pSVar1;
+    StormLinkStrc* pHead = &pList->head;
+    pHead->pPrevLink = 0;
+    pHead->pNext = 0;
+    pList->head.pPrevLink = pHead;
     pList->nLinkOffset = 0;
-    pList->head.pNext = ~(uintptr_t)pSVar1;
+    pList->head.pNext = ~(uintptr_t)pHead;
     return pList;
 }
 
@@ -245,17 +245,17 @@ template<> void TSHashTable<StringEntryNode, HASHKEY_STRI>::InternalClear(int32_
 void __fastcall Destructor2(TSExplicitList<::StringEntryNode, -572662307>* pThis, int) {
     TSLink<::StringEntryNode>** pPrevLink;
     pThis->UnlinkAll();
-    TSLink<::StringEntryNode>* pTVar1 = &pThis->m_terminator;
-    TSLink<::StringEntryNode>* nHeadEntry = pTVar1->m_prevlink;
+    TSLink<::StringEntryNode>* pTerminator = &pThis->m_terminator;
+    TSLink<::StringEntryNode>* nHeadEntry = pTerminator->m_prevlink;
     if (!nHeadEntry) {
       return;
     }
 
-    pPrevLink = (TSLink<::StringEntryNode>**)D2_StormNextLink(pTVar1, -1);
+    pPrevLink = (TSLink<::StringEntryNode>**)D2_StormNextLink(pTerminator, -1);
     *pPrevLink = nHeadEntry;
-    pTVar1->m_prevlink->m_next = pTVar1->m_next;
-    pTVar1->m_prevlink = 0;
-    pTVar1->m_next = 0;
+    pTerminator->m_prevlink->m_next = pTerminator->m_next;
+    pTerminator->m_prevlink = 0;
+    pTerminator->m_next = 0;
 }
 
 template void TSExplicitList<StringEntryNode, -572662307>::ChangeLinkOffset(int32_t nLinkOffset);

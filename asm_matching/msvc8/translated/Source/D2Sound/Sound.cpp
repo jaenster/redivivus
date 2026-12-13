@@ -146,7 +146,7 @@ void __stdcall InitDirectSound() {
     static DSCAPS gDSoundCapsBuffer = {0}; D2_STATIC_GUARD(gDSoundCapsBuffer, "D2Sound::Sound::InitDirectSound::gDSoundCapsBuffer");
 
     char* szErrorMsg;
-    BOOL BVar2;
+    BOOL bResult;
     WAVEFORMATEX tSecondaryFormat;
     ULONG aEAXSupportCaps;
     if (gbDirectSoundCritSecInitialized) {
@@ -222,7 +222,7 @@ void __stdcall InitDirectSound() {
       tEaxBufferDesc.dwFlags = 0x12;
       tEaxBufferDesc.lpwfxFormat = &tSecondaryFormat;
       hResultDSCall = gpDirectSound->CreateSoundBuffer(&tEaxBufferDesc, (void**)&gpEAXInterface2, nullptr);
-      if (hResultDSCall < 0 || gpEAXInterface2->QueryInterface((GUID*)&gIID_IKsPropertySet, (void**)&gpDirectSoundEAXInterface) < 0 || gpDirectSoundEAXInterface->QuerySupport(gEAXPropertyGuid_Reserved2, 1, &aEAXSupportCaps) < 0 || ((uint8_t)aEAXSupportCaps & 3) != 3 || (BVar2 = ToggleEAXEnvironmentPreset(2) , !BVar2)) {
+      if (hResultDSCall < 0 || gpEAXInterface2->QueryInterface((GUID*)&gIID_IKsPropertySet, (void**)&gpDirectSoundEAXInterface) < 0 || gpDirectSoundEAXInterface->QuerySupport(gEAXPropertyGuid_Reserved2, 1, &aEAXSupportCaps) < 0 || ((uint8_t)aEAXSupportCaps & 3) != 3 || (bResult = ToggleEAXEnvironmentPreset(2) , !bResult)) {
         ReleaseEAXInterfaces();
         ShutdownDirectSound();
         gnSoundQualityMode = 0;

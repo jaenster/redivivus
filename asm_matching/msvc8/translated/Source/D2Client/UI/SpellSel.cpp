@@ -258,8 +258,8 @@ void __fastcall DrawKeyBindingText(int32_t nCmdIndex, int32_t nX, int32_t nY, in
     static unsigned int gnSpellSelKeyBindTextDrawMode; D2_STATIC_GUARD_BSS(gnSpellSelKeyBindTextDrawMode, "D2Client::UI::SpellSel::DrawKeyBindingText::gnSpellSelKeyBindTextDrawMode");
 
     uint16_t* pTruncEnd;
-    uint16_t uVar1 = CmdTbl::GetKeyForCommand(nCmdIndex, 1);
-    if (uVar1 == 0xffff) {
+    uint16_t nKeyCode = CmdTbl::GetKeyForCommand(nCmdIndex, 1);
+    if (nKeyCode == 0xffff) {
       return;
     }
     if (!(gnSpellSelKeyBindTextDrawMode & 1)) {
@@ -427,7 +427,7 @@ static void __stdcall sDrawKeyBindingsForRightHand(int32_t nSlotIndex, short * p
 void __fastcall DrawSkillIconWithQuantity(DC6 * pDC6, short * pSkillId, int32_t nSkillId, int32_t nQuantity, GLOBALPALLETE nGlobalPaletteShift, int32_t nSkillIdSlot, int32_t nIconX, int32_t bIsLeftHand) {
     D2UnitStrc* pAltWeapon;
     uint32_t bIsWeaponType;
-    int32_t iVar1;
+    int32_t bIsThrowable;
     BOOL bIsStackable;
     D2GfxDataStrc sGfxData;
     D2InventoryStrc* pInventory;
@@ -480,8 +480,8 @@ void __fastcall DrawSkillIconWithQuantity(DC6 * pDC6, short * pSkillId, int32_t 
           {
           pPlayerUnit_lcl = D2Common::INVENTORY::Inventory::GetEquipedWeapon(pInventory);
           if (pPlayerUnit_lcl) {
-            iVar1 = D2Common::ITEMS::Items::GetTxtItemTypesThrowable(pPlayerUnit_lcl);
-            if (iVar1) {
+            bIsThrowable = D2Common::ITEMS::Items::GetTxtItemTypesThrowable(pPlayerUnit_lcl);
+            if (bIsThrowable) {
               bIsStackable = D2Common::ITEMS::Items::IsStackable(pPlayerUnit_lcl);
               if (bIsStackable) {
                 nQuantity = D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayerUnit_lcl, UNITSTAT_quantity, 0);
@@ -501,8 +501,8 @@ void __fastcall DrawSkillIconWithQuantity(DC6 * pDC6, short * pSkillId, int32_t 
             if (pPlayerUnit_lcl) {
               bIsWeaponType = D2Common::ITEMS::Items::ITEMSIsA(pPlayerUnit_lcl, ITEMTYPE_Weapon);
               if (bIsWeaponType) {
-                iVar1 = D2Common::ITEMS::Items::GetTxtItemTypesThrowable(pPlayerUnit_lcl);
-                if (iVar1) {
+                bIsThrowable = D2Common::ITEMS::Items::GetTxtItemTypesThrowable(pPlayerUnit_lcl);
+                if (bIsThrowable) {
                   bIsStackable = D2Common::ITEMS::Items::IsStackable(pPlayerUnit_lcl);
                   if (bIsStackable) {
                     nQuantity = D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayerUnit_lcl, UNITSTAT_quantity, 0);
@@ -1559,9 +1559,9 @@ int IsSpellSelThrottleElapsed() {
     // Static local variables (originally global data)
     static uint32_t gdwSpellSelThrottleTick; D2_STATIC_GUARD_BSS(gdwSpellSelThrottleTick, "D2Client::UI::SpellSel::IsSpellSelThrottleElapsed::gdwSpellSelThrottleTick");
 
-    DWORD DVar1 = GetTickCount();
-    if (DVar1 - gdwSpellSelThrottleTick > 1000) {
-      gdwSpellSelThrottleTick = DVar1;
+    DWORD dwTickNow = GetTickCount();
+    if (dwTickNow - gdwSpellSelThrottleTick > 1000) {
+      gdwSpellSelThrottleTick = dwTickNow;
       return 1;
     }
 

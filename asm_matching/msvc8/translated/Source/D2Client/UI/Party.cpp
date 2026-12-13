@@ -112,10 +112,10 @@ static void __stdcall sDrawPartyButtonFrame(DC6 * pDC6, int32_t nX, int32_t nFra
 void __stdcall FreeAllUiParty() {
     D2UiPartyStrc* pMemoryToFree = pUiParty;
     while (pMemoryToFree) {
-      D2UiPartyStrc* pDVar1;
-      pDVar1 = pMemoryToFree->pNext;
+      D2UiPartyStrc* pNextParty;
+      pNextParty = pMemoryToFree->pNext;
       D2_FREE_AT(pMemoryToFree, ".\\UI\\Party.cpp", 0x108);
-      pMemoryToFree = pDVar1;
+      pMemoryToFree = pNextParty;
     }
 
     pUiParty = 0;
@@ -187,8 +187,8 @@ static void sAllocUiPartyFromRoster(D2RosterStrc * pRoster, int32_t nPositionY) 
 
 int CanDeclareHostility() {
     D2RosterStrc* pRoster = GAME::Roster::GetNextRosterPlayer(nullptr);
-    uint32_t uVar1 = GAME::Roster::GetRosterLevel(pRoster);
-    return (uint32_t)((int)uVar1 >= 9);
+    uint32_t nRosterLevel = GAME::Roster::GetRosterLevel(pRoster);
+    return (uint32_t)((int)nRosterLevel >= 9);
 }
 
 // 1.14d mac: 000d5818
@@ -693,24 +693,24 @@ static void sRosterDrawPlayerTooltip(D2RosterStrc * pRoster) {
     }
 
     D2Lang::toUnicode(wszName, pszName, _countof(wszName));
-    BOOL BVar1 = GAME::Roster::HasOutgoingHostile(pRoster);
+    BOOL bOutgoingHostile = GAME::Roster::HasOutgoingHostile(pRoster);
     BOOL bOutLoot = GAME::Roster::HasOutgoingLoot(pRoster);
     BOOL bInHostile = GAME::Roster::HasIncomingHostile(pRoster);
     BOOL bInLoot = GAME::Roster::HasIncomingLoot(pRoster);
     BOOL bIsFemale = GAME::Roster::RosterIsFemale(pRoster);
-    if (BVar1 == bInHostile) {
+    if (bOutgoingHostile == bInHostile) {
       if (bIsFemale) {
-        pSrc = D2Lang::StrTable::strtable::GetLocaleString(gawRosterTooltipOffsetX[bInHostile + BVar1 * 2]);
+        pSrc = D2Lang::StrTable::strtable::GetLocaleString(gawRosterTooltipOffsetX[bInHostile + bOutgoingHostile * 2]);
         D2Lang::Unicode::UNISYS::strcpy(wszLine1, pSrc);
       } else {
-        pSrc = D2Lang::StrTable::strtable::GetLocaleString(gawRosterTooltipOffsetY[bInHostile + BVar1 * 2]);
+        pSrc = D2Lang::StrTable::strtable::GetLocaleString(gawRosterTooltipOffsetY[bInHostile + bOutgoingHostile * 2]);
         D2Lang::Unicode::UNISYS::strcpy(wszLine1, pSrc);
       }
     } else {
       if (bIsFemale) {
-        D2Lang::Unicode::UNISYS::sprintf(0x80, wszLine1, D2Lang::StrTable::strtable::GetLocaleString(gawRosterTooltipOffsetX[bInHostile + BVar1 * 2]), wszName);
+        D2Lang::Unicode::UNISYS::sprintf(0x80, wszLine1, D2Lang::StrTable::strtable::GetLocaleString(gawRosterTooltipOffsetX[bInHostile + bOutgoingHostile * 2]), wszName);
       } else {
-        D2Lang::Unicode::UNISYS::sprintf(0x80, wszLine1, D2Lang::StrTable::strtable::GetLocaleString(gawRosterTooltipOffsetY[bInHostile + BVar1 * 2]), wszName);
+        D2Lang::Unicode::UNISYS::sprintf(0x80, wszLine1, D2Lang::StrTable::strtable::GetLocaleString(gawRosterTooltipOffsetY[bInHostile + bOutgoingHostile * 2]), wszName);
       }
     }
 
@@ -736,7 +736,7 @@ static void sRosterDrawPlayerTooltip(D2RosterStrc * pRoster) {
       }
     }
 
-    if (BVar1) {
+    if (bOutgoingHostile) {
       nColorLine1 = 8;
     }
     if (bInHostile) {

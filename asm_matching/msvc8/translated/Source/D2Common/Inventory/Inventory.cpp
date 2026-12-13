@@ -458,8 +458,8 @@ static void sAppendItemToList(D2InventoryStrc * pInventoryStrc, D2UnitStrc * pIt
       return;
     }
 
-    D2ItemInventoryNodeStrc* pDVar1 = &pItemData->sInvNode;
-    if (!pDVar1) {
+    D2ItemInventoryNodeStrc* pInvNode = &pItemData->sInvNode;
+    if (!pInvNode) {
       return;
     }
 
@@ -478,9 +478,9 @@ static void sAppendItemToList(D2InventoryStrc * pInventoryStrc, D2UnitStrc * pIt
       pInventoryStrc->pFirstItem = pItem;
     }
 
-    pDVar1->pPrevItem = pInventoryStrc->pLastItem;
+    pInvNode->pPrevItem = pInventoryStrc->pLastItem;
     pInventoryStrc->pLastItem = pItem;
-    pDVar1->pInventory = pInventoryStrc;
+    pInvNode->pInventory = pInventoryStrc;
 }
 
 static void __stdcall sInsertItemInPageList(D2InventoryStrc * pInventory, D2UnitStrc * pItem, D2InventoryGridInfoStrc * pGridInfo) {
@@ -1062,7 +1062,7 @@ BOOL __stdcall CheckGridOccupancy(D2InventoryStrc * pInventory, D2UnitStrc * pUn
     return 1;
 }
 
-int __stdcall Unknown3(int param_1, int param_2, int param_3, int param_4) {
+int __stdcall Unknown3(int nArg1, int nArg2, int nArg3, int nArg4) {
     return 1;
 }
 
@@ -1072,8 +1072,8 @@ BOOL __stdcall PlaceItemAtCoords(D2InventoryStrc * pInventory, D2UnitStrc * pUni
       return 0;
     }
 
-    BOOL BVar1 = sPlaceItemInGrid(pInventory, pUnit, nGridX, nGridY, bGridIndex + 2, eInvPage);
-    return BVar1;
+    BOOL bPlaced = sPlaceItemInGrid(pInventory, pUnit, nGridX, nGridY, bGridIndex + 2, eInvPage);
+    return bPlaced;
 }
 
 // 1.14d mac: 0016831a
@@ -1582,8 +1582,8 @@ BOOL __stdcall CanPlaceItemInBelt(D2InventoryStrc * pInventory, D2UnitStrc * pUn
       return 0;
     }
 
-    int32_t iVar1 = ITEMS::Items::GetTxtItemTypesBeltable(pUnit);
-    if (!iVar1) {
+    int32_t bBeltable = ITEMS::Items::GetTxtItemTypesBeltable(pUnit);
+    if (!bBeltable) {
       return 0;
     }
 
@@ -1763,8 +1763,8 @@ BOOL __stdcall CheckBeltSlotAndGetItem(D2InventoryStrc * pInventory, D2UnitStrc 
       return 0;
     }
 
-    int32_t iVar1 = ITEMS::Items::GetTxtItemTypesBeltable(pItemUnit);
-    if (!iVar1) {
+    int32_t bBeltable = ITEMS::Items::GetTxtItemTypesBeltable(pItemUnit);
+    if (!bBeltable) {
       return 0;
     }
 
@@ -1787,9 +1787,9 @@ BOOL __stdcall CheckBeltSlotAndGetItem(D2InventoryStrc * pInventory, D2UnitStrc 
 // Returns true if a non-broken, non-disabled shield is equipped in either the primary (grid cell 4) or secondary (grid cell 5) weapon slot of the inventory. If ppUnit is non-null, writes the found shield unit pointer to *ppUnit. Returns false and leaves *ppUnit null if no shield is equipped.
 // 1.14d mac: 00169068
 BOOL __stdcall GetEquippedShield(D2InventoryStrc * pInventory, D2UnitStrc * * ppUnit) {
-    BOOL _BVar1;
+    BOOL bNotBroken;
     uint32_t _bIsShield;
-    bool BVar1;
+    bool bUnused;
     bool bIsShield;
     D2InventoryGridInfoStrc* pGridInfo;
     D2UnitStrc* pUnit;
@@ -1810,8 +1810,8 @@ BOOL __stdcall GetEquippedShield(D2InventoryStrc * pInventory, D2UnitStrc * * pp
       }
     }
 
-    _BVar1 = ITEMS::Items::CheckIfItemIsNotBrokenAndNotDisabled(pUnit);
-    if (_BVar1) {
+    bNotBroken = ITEMS::Items::CheckIfItemIsNotBrokenAndNotDisabled(pUnit);
+    if (bNotBroken) {
       _bIsShield = ITEMS::Items::ITEMSIsA(pUnit, ITEMTYPE_AnyShield);
       if (_bIsShield) {
         goto return_shield;
@@ -1828,8 +1828,8 @@ BOOL __stdcall GetEquippedShield(D2InventoryStrc * pInventory, D2UnitStrc * * pp
       }
     }
 
-    _BVar1 = ITEMS::Items::CheckIfItemIsNotBrokenAndNotDisabled(pUnit);
-    if (!_BVar1) {
+    bNotBroken = ITEMS::Items::CheckIfItemIsNotBrokenAndNotDisabled(pUnit);
+    if (!bNotBroken) {
       return 0;
     }
 
@@ -1856,7 +1856,7 @@ BOOL __stdcall GetEquippedWeaponInfo(D2InventoryStrc * pInventory, D2UnitStrc * 
     }
 
     *bResult = 0;
-    D2UnitStrc* pDVar7 = GetEquipedWeapon(pInventory);
+    D2UnitStrc* pEquippedWeapon = GetEquipedWeapon(pInventory);
     if (pInventory->nSignatureMagic != 0x1020304) {
       pItem = 0;
     } else {
@@ -1868,13 +1868,13 @@ BOOL __stdcall GetEquippedWeaponInfo(D2InventoryStrc * pInventory, D2UnitStrc * 
       }
     }
 
-    BOOL BVar1 = ITEMS::Items::CheckIfItemIsNotBrokenAndNotDisabled(pItem);
-    if (BVar1) {
+    BOOL bIsUsable = ITEMS::Items::CheckIfItemIsNotBrokenAndNotDisabled(pItem);
+    if (bIsUsable) {
       bIsWeapon = ITEMS::Items::ITEMSIsA(pItem, ITEMTYPE_Weapon);
       if (bIsWeapon) {
         *ppUnit = pItem;
         *eBodyLoc = 4;
-        if (pItem == pDVar7) {
+        if (pItem == pEquippedWeapon) {
           *bResult = 1;
         }
 
@@ -1892,13 +1892,13 @@ BOOL __stdcall GetEquippedWeaponInfo(D2InventoryStrc * pInventory, D2UnitStrc * 
       }
     }
 
-    BVar1 = ITEMS::Items::CheckIfItemIsNotBrokenAndNotDisabled(pItem);
-    if (BVar1) {
+    bIsUsable = ITEMS::Items::CheckIfItemIsNotBrokenAndNotDisabled(pItem);
+    if (bIsUsable) {
       bIsWeapon = ITEMS::Items::ITEMSIsA(pItem, ITEMTYPE_Weapon);
       if (bIsWeapon) {
         *ppUnit = pItem;
         *eBodyLoc = 5;
-        if (pItem == pDVar7) {
+        if (pItem == pEquippedWeapon) {
           *bResult = 1;
         }
 
@@ -2240,14 +2240,14 @@ D2UnitStrc * __stdcall FindItemByCodeInMain(D2InventoryStrc * pInventory, uint32
       return nullptr;
     }
 
-    D2InventoryGridInfoStrc* pDVar1;
-    pDVar1 = sReinitializeInventoryGrid(0, &gsInventoryBodyLocGridSize, pInventory);
-    if (!pDVar1) {
+    D2InventoryGridInfoStrc* pInvGrid;
+    pInvGrid = sReinitializeInventoryGrid(0, &gsInventoryBodyLocGridSize, pInventory);
+    if (!pInvGrid) {
       return nullptr;
     }
 
     D2UnitStrc* pGridInfo;
-    pGridInfo = pDVar1->pFirstItem;
+    pGridInfo = pInvGrid->pFirstItem;
     if (pAfterItem) {
       while (pGridInfo) {
         if (pGridInfo == pAfterItem) {
@@ -2332,14 +2332,14 @@ D2UnitStrc * __stdcall FindItemByCodeInStash(D2InventoryStrc * pInventory, uint3
       return nullptr;
     }
 
-    D2InventoryGridInfoStrc* pDVar1;
-    pDVar1 = sReinitializeInventoryGrid(2, &gsInventoryBodyLocGridSize, pInventory);
-    if (!pDVar1) {
+    D2InventoryGridInfoStrc* pInvGrid;
+    pInvGrid = sReinitializeInventoryGrid(2, &gsInventoryBodyLocGridSize, pInventory);
+    if (!pInvGrid) {
       return nullptr;
     }
 
     D2UnitStrc* pCurItem;
-    pCurItem = pDVar1->pFirstItem;
+    pCurItem = pInvGrid->pFirstItem;
     if (pAfterItem) {
       while (pCurItem) {
         if (pCurItem == pAfterItem) {
@@ -4091,7 +4091,7 @@ static void __stdcall sUpdateCompositeWeaponGfx(char * pComponentGfx, char * pCo
 // Updates the visual appearance arrays (szText1 = component GFX indices, szText2 = color codes) for pItem equipped on pUnit. Determines the item's component slot via GetItemsTxtComponent, resolves the alternate GFX index via sGetAlternateGfxIndex, and overrides the slot to 5 or 6 for right/left arm weapons. Clears the slot to -1 if no alt-GFX; otherwise writes the GFX index and resolves the color via GetItemColor, then updates composite weapon GFX. Halts fatally if the items-txt entry is missing.
 static void __stdcall sSetEquippedItemAppearance(D2UnitStrc * pUnit, char * szText1, char * szText2, D2UnitStrc * pItem) {
     uint32_t nAltGfxIdx;
-    uint8_t* pbVar1;
+    uint8_t* pbItemColor;
     char* pColor;
     D2InventoryStrc* pInventory = pUnit->pInventory;
     if (!pInventory) {
@@ -4132,8 +4132,8 @@ static void __stdcall sSetEquippedItemAppearance(D2UnitStrc * pUnit, char * szTe
       szText1[byComponent] = (char)nAltGfxIdx;
       sUpdateCompositeWeaponGfx(szText1, szText2, pUnit, pItem);
       pColor = szText2 + byComponent;
-      pbVar1 = ITEMS::Items::GetItemColor(pUnit, pItem, pColor, 0);
-      if (!pbVar1) {
+      pbItemColor = ITEMS::Items::GetItemColor(pUnit, pItem, pColor, 0);
+      if (!pbItemColor) {
         *pColor = -1;
         return;
       }
@@ -4262,7 +4262,7 @@ int32_t __stdcall GetEquipActionForBodySlot(D2UnitStrc * pUnit, eD2BodyLocDWORD 
     BOOL nReqCheckResult;
     uint32_t nPairedBodyLoc;
     D2UnitStrc* pPairedSlotItem;
-    uint32_t uVar1;
+    uint32_t uEquipAction;
     D2UnitStrc* pCurrentSlotItem;
     eD2BodyLoc nGridOffset;
     if (!pUnit) {
@@ -4287,19 +4287,19 @@ int32_t __stdcall GetEquipActionForBodySlot(D2UnitStrc * pUnit, eD2BodyLocDWORD 
       case BODYLOC_R_ARM:
 
       case BODYLOC_L_ARM:
-        uVar1 = nBodyLoc != BODYLOC_L_ARM ? 5 : 4;
+        uEquipAction = nBodyLoc != BODYLOC_L_ARM ? 5 : 4;
       pCurrentSlotItem = GetItemByGridOffset(pInventory, nBodyLoc);
-      pPairedSlotItem = GetItemByGridOffset(pInventory, uVar1);
-      uVar1 = sGetEquipSwapAction(pUnit, uVar1, pItem, pCurrentSlotItem, pPairedSlotItem);
-      return uVar1;
+      pPairedSlotItem = GetItemByGridOffset(pInventory, uEquipAction);
+      uEquipAction = sGetEquipSwapAction(pUnit, uEquipAction, pItem, pCurrentSlotItem, pPairedSlotItem);
+      return uEquipAction;
       case BODYLOC_SWAPPED_R_ARM:
 
       case BODYLOC_SWAPPED_L_ARM:
         nPairedBodyLoc = nBodyLoc != BODYLOC_SWAPPED_L_ARM ? 0xc : 0xb;
       pCurrentSlotItem = GetItemByGridOffset(pInventory, nBodyLoc);
       pPairedSlotItem = GetItemByGridOffset(pInventory, nPairedBodyLoc);
-      uVar1 = sGetEquipSwapAction(pUnit, nPairedBodyLoc, pItem, pCurrentSlotItem, pPairedSlotItem);
-      return uVar1;
+      uEquipAction = sGetEquipSwapAction(pUnit, nPairedBodyLoc, pItem, pCurrentSlotItem, pPairedSlotItem);
+      return uEquipAction;
     }
 
     pCurrentSlotItem = GetItemByGridOffset(pInventory, nBodyLoc);
@@ -4546,17 +4546,17 @@ void __stdcall GetCurrentItemOnBodyLocation(D2UnitStrc * pUnit, D2InventoryStrc 
       return;
     }
 
-    D2InventoryGridInfoStrc* pDVar1 = sReinitializeInventoryGrid(0, &gsInventoryBodyLocGridSize, pInventory);
-    if (!pDVar1) {
+    D2InventoryGridInfoStrc* pInvGrid = sReinitializeInventoryGrid(0, &gsInventoryBodyLocGridSize, pInventory);
+    if (!pInvGrid) {
       return;
     }
     if (bodyLoc == 4) {
       if (nTest) {
-        *ppUnit = pDVar1->pGridCells[5];
+        *ppUnit = pInvGrid->pGridCells[5];
         return;
       }
     } else if (bodyLoc == 5 && nTest) {
-      *ppUnit = pDVar1->pGridCells[4];
+      *ppUnit = pInvGrid->pGridCells[4];
     }
 }
 

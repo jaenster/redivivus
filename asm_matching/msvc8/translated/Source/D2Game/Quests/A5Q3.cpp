@@ -128,13 +128,13 @@ namespace D2Game {
 void __fastcall SetCompleteForPartyMember(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
-    BOOL BVar1 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_PrisonOfIce, QUESTSTATE_Completed);
-    if (BVar1 == 1) {
+    BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_PrisonOfIce, QUESTSTATE_Completed);
+    if (bQuestState == 1) {
       return;
     }
 
-    BVar1 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_PrisonOfIce, QUESTSTATE_RewardAwaits);
-    if (BVar1 == 1) {
+    bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_PrisonOfIce, QUESTSTATE_RewardAwaits);
+    if (bQuestState == 1) {
       return;
     }
 
@@ -1410,23 +1410,23 @@ BOOL __fastcall SpawnPortalNearAnya(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
       return 0;
     }
 
-    D2QuestDataA5Q3Strc* pDVar2 = pQuestData->pQuestSpecificData.pA5Q3;
-    if (pDVar2->bAnyaPositionStored) {
+    D2QuestDataA5Q3Strc* pA5Q3Data = pQuestData->pQuestSpecificData.pA5Q3;
+    if (pA5Q3Data->bAnyaPositionStored) {
       return 1;
     }
-    if (!pDVar2->nAnyaState) {
+    if (!pA5Q3Data->nAnyaState) {
       return 0;
     }
 
-    D2RoomStrc* pNearbyRoom = D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pUnit), pDVar2->sAnyaPosition.x, pDVar2->sAnyaPosition.y);
+    D2RoomStrc* pNearbyRoom = D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pUnit), pA5Q3Data->sAnyaPosition.x, pA5Q3Data->sAnyaPosition.y);
     if (!pNearbyRoom) {
-      pDVar2->sAnyaPosition.x += 3;
-      pDVar2->sAnyaPosition.y += 3;
+      pA5Q3Data->sAnyaPosition.x += 3;
+      pA5Q3Data->sAnyaPosition.y += 3;
     } else {
-      pPortalUnit = UNIT::SUnit::CreateUnit(UNIT_OBJECT, 0xbd, pDVar2->sAnyaPosition.x, pDVar2->sAnyaPosition.y, pGame, pNearbyRoom, 1, 1, 0);
+      pPortalUnit = UNIT::SUnit::CreateUnit(UNIT_OBJECT, 0xbd, pA5Q3Data->sAnyaPosition.x, pA5Q3Data->sAnyaPosition.y, pGame, pNearbyRoom, 1, 1, 0);
       if (pPortalUnit) {
-        pDVar2->bAnyaPositionStored = 1;
-        pDVar2->nAnyaPortalGUID = UnitGetId(pPortalUnit);
+        pA5Q3Data->bAnyaPositionStored = 1;
+        pA5Q3Data->nAnyaPortalGUID = UnitGetId(pPortalUnit);
         return 1;
       }
     }

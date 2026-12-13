@@ -539,7 +539,7 @@ static int32_t __stdcall sEvaluateCombatAction(D2UnitStrc * pUnit, ::SGAMEDATA *
       return nCombatAiState;
     }
     if (!pUnit2) {
-      uint32_t DVar1;
+      uint32_t dwRoll;
       eUnitType = UnitGetType(pUnit);
       if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
         nAction = pUnit->pPath.pStaticPath->nPosY;
@@ -565,8 +565,8 @@ static int32_t __stdcall sEvaluateCombatAction(D2UnitStrc * pUnit, ::SGAMEDATA *
         return 4;
       }
 
-      DVar1 = D2_SeedRoll(&pUnit->sSeed);
-      return (int)(DVar1 % 100) < 8 ? 0x9U : 0x1U;
+      dwRoll = D2_SeedRoll(&pUnit->sSeed);
+      return (int)(dwRoll % 100) < 8 ? 0x9U : 0x1U;
     }
     if (!pGame) {
       pGame = UNIT::SUnit::GetGamePointer(pUnit);

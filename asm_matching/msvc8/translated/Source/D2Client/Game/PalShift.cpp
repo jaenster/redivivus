@@ -119,19 +119,19 @@ void __stdcall FreeGamePalShift() {
 
 D2PalShiftEntryStrc * __fastcall FindPalShiftByToken(int32_t nToken) {
     D2PalShiftEntryStrc* pEntry;
-    D2PalShiftEntryStrc* pDVar1 = gpPalShiftEntryListHead;
+    D2PalShiftEntryStrc* pCurEntry = gpPalShiftEntryListHead;
     while (true) {
-      if (!pDVar1) {
+      if (!pCurEntry) {
         return nullptr;
       }
-      if (pDVar1->nMonsterId == nToken) {
+      if (pCurEntry->nMonsterId == nToken) {
         break;
       }
 
-      pDVar1 = pDVar1->pNext;
+      pCurEntry = pCurEntry->pNext;
     }
 
-    return pDVar1;
+    return pCurEntry;
 }
 
 // Remaps the blood-color entries in a monster's palette table to green if the monster uses local blood (MonStats2.byLocalBlood == 2). Copies the base 512-byte palette block to an offset within pPaletteData, then applies the PalShift_GreenBlood lookup table across 8 rows of 256 entries, replacing non-zero mapped indices. No-ops for monsters outside the valid MonStats/MonStatsEx range or without local blood.
@@ -212,10 +212,10 @@ D2_VC8_OPTIMIZE_END
 void __stdcall InitPalShiftTable() {
     int i;
     while (gpPalShiftEntryListHead) {
-      D2PalShiftEntryStrc* pDVar1;
-      pDVar1 = gpPalShiftEntryListHead->pNext;
+      D2PalShiftEntryStrc* pEntry;
+      pEntry = gpPalShiftEntryListHead->pNext;
       D2_FREE_AT(gpPalShiftEntryListHead, ".\\GAME\\PalShift.cpp", 0x117);
-      gpPalShiftEntryListHead = pDVar1;
+      gpPalShiftEntryListHead = pEntry;
     }
 
     const int nTxtMonStatsCount = D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize;

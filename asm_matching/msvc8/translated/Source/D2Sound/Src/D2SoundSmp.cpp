@@ -526,16 +526,16 @@ void __fastcall SetEaxRoomLevel(D2SoundSmpStrc * pSoundSmp, float fParam) {
     }
 #if !(!defined(_WIN32) && D2_MAC_CARBON)
 
-    DWORD DVar1 = GetEAXEnabledFlag();
-    if (DVar1) {
+    DWORD dwFlag = GetEAXEnabledFlag();
+    if (dwFlag) {
       fParam = 0.0;
     }
     if (!pSoundSmp->pEaxInterface) {
       return;
     }
 
-    DVar1 = GetSoundQualityFlag();
-    if (DVar1 == 1) {
+    dwFlag = GetSoundQualityFlag();
+    if (dwFlag == 1) {
       if (fParam != 0.0) {
         fParam = -1.0;
       }
@@ -544,8 +544,8 @@ void __fastcall SetEaxRoomLevel(D2SoundSmpStrc * pSoundSmp, float fParam) {
       return;
     }
 
-    float fVar2 = ClampVolume(0.0, 1.0, fParam);
-    int nEaxLevel = (int)fVar2;
+    float fLevel = ClampVolume(0.0, 1.0, fParam);
+    int nEaxLevel = (int)fLevel;
     pSoundSmp->pEaxInterface->Set(gEAXPropertyGuid_Obstruction, 5, nullptr, 0, &nEaxLevel, 4);
     pSoundSmp->pEaxInterface->Set(gEAXPropertyGuid_Obstruction, 4, nullptr, 0, &nEaxLevel, 4);
 #endif
@@ -568,8 +568,8 @@ void __fastcall StartFade(D2SoundSmpStrc * pSoundSmp, uint32_t dwTargetVolume, i
       exit(-1);
     }
 
-    IDirectSound* pIVar1 = GetDirectSoundDevice();
-    if (!pIVar1) {
+    IDirectSound* pDirectSound = GetDirectSoundDevice();
+    if (!pDirectSound) {
       return;
     }
 
@@ -584,7 +584,7 @@ void __fastcall StartFade(D2SoundSmpStrc * pSoundSmp, uint32_t dwTargetVolume, i
 }
 
 void __fastcall SetGlobalVolume(uint32_t nVolume) {
-    D2SoundListNodeStrc* pDVar1;
+    D2SoundListNodeStrc* pNode;
     IDirectSound* nErrLineOrFlag = GetDirectSoundDevice();
     if (!(nErrLineOrFlag && nVolume != gnSoundGlobalVolume)) {
       return;
@@ -592,9 +592,9 @@ void __fastcall SetGlobalVolume(uint32_t nVolume) {
     if (nVolume <= 0xff) {
       /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gSoundSmpCs);
       gnSoundGlobalVolume = nVolume;
-      for (pDVar1 = gpSoundSampleList; pDVar1; pDVar1 = pDVar1->pNext) {
+      for (pNode = gpSoundSampleList; pNode; pNode = pNode->pNext) {
         D2SoundSmpStrc* ppSoundSmp;
-        ppSoundSmp = (D2SoundSmpStrc*)pDVar1->nItemKey;
+        ppSoundSmp = (D2SoundSmpStrc*)pNode->nItemKey;
         if (!ppSoundSmp) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2e4);
           exit(-1);
@@ -797,7 +797,7 @@ void __fastcall D2SoundSmpReset(D2SoundSmpStrc * pSoundSmp) {
 #if !(!defined(_WIN32) && D2_MAC_CARBON)
     IDirectSound3DBuffer* This;
 #endif
-    DWORD DVar1;
+    DWORD dwFlag;
     if (!pSoundSmp || !pSoundSmp->pDSBuffer) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x226);
       exit(-1);
@@ -809,8 +809,8 @@ void __fastcall D2SoundSmpReset(D2SoundSmpStrc * pSoundSmp) {
       }
 
       /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gSoundSmpCs);
-      DVar1 = GetHardwareAccelerationFlag();
-      if (DVar1) {
+      dwFlag = GetHardwareAccelerationFlag();
+      if (dwFlag) {
         pSoundSmp->pPcmData = 0;
         pSoundSmp->nPcmSize = 0;
         pSoundSmp->field_08 = 0;

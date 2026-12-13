@@ -190,13 +190,13 @@ static uint8_t __stdcall CheckQuestItemsForDialog(D2QuestDataStrc * pQuestData, 
 // 1.14d mac: 00222f4d
 bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassId, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2UnitStrc * pUnitEx) {
     if (nTargetClassId == 0xf4) {
-      BOOL BVar2 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheHoradricStaff, QUESTSTATE_RewardAwaits);
-      if (BVar2 == 1) {
+      BOOL bIsRewardAwaiting = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheHoradricStaff, QUESTSTATE_RewardAwaits);
+      if (bIsRewardAwaiting == 1) {
         return true;
       }
 
-      uint8_t uVar1 = CheckQuestItemsForDialog(pQuestData, pUnit, (uint8_t*)((intptr_t)&pBitBuffer + 3));
-      if (uVar1 != '\0') {
+      uint8_t uResult = CheckQuestItemsForDialog(pQuestData, pUnit, (uint8_t*)((intptr_t)&pBitBuffer + 3));
+      if (uResult != '\0') {
         return true;
       }
     }
@@ -517,8 +517,8 @@ void __fastcall AdjustStaffPieceCount(D2QuestDataStrc * pQuestArg, int nCountDel
 }
 
 BOOL __fastcall LacksHoradricStaff(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    D2UnitStrc* pDVar1 = ITEMS::Items::Drop::HasQuestItem(pGame, pUnit, 0x20747368);
-    return (uint32_t)!pDVar1;
+    D2UnitStrc* pQuestItem = ITEMS::Items::Drop::HasQuestItem(pGame, pUnit, 0x20747368);
+    return (uint32_t)!pQuestItem;
 }
 
 // A2Q2 Horadric Scroll chest operate fn (OperateFn 40). Opens the chest, sets the drop item code 'rt1 ', counts eligible players via Q10_OnScrollPickup, drops that many scrolls, then rolls gold. No QuestRecord writes.
@@ -717,53 +717,53 @@ bool __fastcall StatusFilter(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit, D
     D2UnitStrc* pItemVip;
     D2UnitStrc* pItemBox;
     D2UnitStrc* pItemTsh;
-    BOOL BVar3;
+    BOOL bResult2;
     D2QuestDataA2Q2Strc* pA2Q2Data;
-    BOOL BVar2 = D2Common::QuestRecord::GetQuestState(pBitBufferEx, QUEST_AbleGoToAct2, QUESTSTATE_Completed);
-    if (!BVar2) {
+    BOOL bResult = D2Common::QuestRecord::GetQuestState(pBitBufferEx, QUEST_AbleGoToAct2, QUESTSTATE_Completed);
+    if (!bResult) {
       *pbyStatusCode = '\0';
       return true;
     }
 
-    /* GetQuestState TheHoradricStaff Completed (-> done branch if set) */ BVar2 = D2Common::QuestRecord::GetQuestState(pBitBufferEx, QUEST_TheHoradricStaff, QUESTSTATE_Completed);
-    /* GetQuestState RewardAwaits (-> done branch if set) */ if (!BVar2 && (BVar2 = D2Common::QuestRecord::GetQuestState(pBitBufferEx, QUEST_TheHoradricStaff, QUESTSTATE_RewardAwaits) , !BVar2)) {
-      uint8_t bVar1;
+    /* GetQuestState TheHoradricStaff Completed (-> done branch if set) */ bResult = D2Common::QuestRecord::GetQuestState(pBitBufferEx, QUEST_TheHoradricStaff, QUESTSTATE_Completed);
+    /* GetQuestState RewardAwaits (-> done branch if set) */ if (!bResult && (bResult = D2Common::QuestRecord::GetQuestState(pBitBufferEx, QUEST_TheHoradricStaff, QUESTSTATE_RewardAwaits) , !bResult)) {
+      uint8_t bTaintedSunFlag;
       *pbyStatusCode = '\0';
       pItemRt1 = ITEMS::Items::Drop::HasQuestItem(pQuestData->pGame, pUnit, 0x20317274);
       pItemMsf = ITEMS::Items::Drop::HasQuestItem(pQuestData->pGame, pUnit, 0x2066736d);
       pItemVip = ITEMS::Items::Drop::HasQuestItem(pQuestData->pGame, pUnit, 0x20786f62);
       pItemBox = ITEMS::Items::Drop::HasQuestItem(pQuestData->pGame, pUnit, 0x20706976);
       pItemTsh = ITEMS::Items::Drop::HasQuestItem(pQuestData->pGame, pUnit, 0x20747368);
-      /* GetQuestState Step0x03 (told-about-staff bit; biases in-progress status) */ BVar2 = D2Common::QuestRecord::GetQuestState(pBitBufferEx, QUEST_TheHoradricStaff, QUESTSTATE_Step0x03);
+      /* GetQuestState Step0x03 (told-about-staff bit; biases in-progress status) */ bResult = D2Common::QuestRecord::GetQuestState(pBitBufferEx, QUEST_TheHoradricStaff, QUESTSTATE_Step0x03);
       if (pItemMsf && pItemVip && pItemBox) {
         /* GetQuestState Step0x06 (have all 3 pieces: 0 -> status 2/4, set -> status 3)
-                          */ BVar3 = D2Common::QuestRecord::GetQuestState(pBitBufferEx, QUEST_TheHoradricStaff, QUESTSTATE_Step0x06);
-        if (BVar3) {
+                          */ bResult2 = D2Common::QuestRecord::GetQuestState(pBitBufferEx, QUEST_TheHoradricStaff, QUESTSTATE_Step0x06);
+        if (bResult2) {
           *pbyStatusCode = '\x03';
           return true;
         }
 
-        *pbyStatusCode = BVar2 ? 0x2 : 0x4;
+        *pbyStatusCode = bResult ? 0x2 : 0x4;
         return true;
       }
       if (pItemTsh) {
-        /* GetQuestState Step0x10 (have Staff of Kings 'tsh ': status = 6 - bit) */ BVar2 = D2Common::QuestRecord::GetQuestState(pBitBufferEx, QUEST_TheHoradricStaff, QUESTSTATE_Step0x10);
-        *pbyStatusCode = BVar2 != 0 ? 5 : 6;
+        /* GetQuestState Step0x10 (have Staff of Kings 'tsh ': status = 6 - bit) */ bResult = D2Common::QuestRecord::GetQuestState(pBitBufferEx, QUEST_TheHoradricStaff, QUESTSTATE_Step0x10);
+        *pbyStatusCode = bResult != 0 ? 5 : 6;
         return true;
       }
       if (pItemRt1) {
-        BVar3 = D2Common::QuestRecord::GetQuestState(pBitBufferEx, QUEST_TheHoradricStaff, QUESTSTATE_Step0x03);
-        if (!BVar3) {
+        bResult2 = D2Common::QuestRecord::GetQuestState(pBitBufferEx, QUEST_TheHoradricStaff, QUESTSTATE_Step0x03);
+        if (!bResult2) {
           *pbyStatusCode = '\x01';
           return true;
         }
       }
 
       pA2Q2Data = pQuestData->pQuestSpecificData.pA2Q2;
-      if (pA2Q2Data->bHasCube && !pA2Q2Data->nBoxCount || !pA2Q2Data->nVipCount && (bVar1 = A2Q3::GetTaintedSunFlag(pQuestData) , bVar1 != 0) || pA2Q2Data->bHasViperAmulet && !pA2Q2Data->nMsfCount) {
+      if (pA2Q2Data->bHasCube && !pA2Q2Data->nBoxCount || !pA2Q2Data->nVipCount && (bTaintedSunFlag = A2Q3::GetTaintedSunFlag(pQuestData) , bTaintedSunFlag != 0) || pA2Q2Data->bHasViperAmulet && !pA2Q2Data->nMsfCount) {
         *pbyStatusCode = '\t';
       }
-      if (BVar2) {
+      if (bResult) {
         *pbyStatusCode = '\x02';
         return true;
       }
@@ -772,15 +772,15 @@ bool __fastcall StatusFilter(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit, D
         return true;
       }
     } else {
-      BVar2 = D2Common::QuestRecord::GetQuestState(pBitBufferEx, QUEST_TheSevenTombs, QUESTSTATE_Completed);
-      if (!BVar2) {
-        BVar2 = D2Common::QuestRecord::GetQuestState(pBitBufferEx, QUEST_TheHoradricStaff, QUESTSTATE_Step0x10);
-        *pbyStatusCode = BVar2 != 0 ? 5 : 6;
+      bResult = D2Common::QuestRecord::GetQuestState(pBitBufferEx, QUEST_TheSevenTombs, QUESTSTATE_Completed);
+      if (!bResult) {
+        bResult = D2Common::QuestRecord::GetQuestState(pBitBufferEx, QUEST_TheHoradricStaff, QUESTSTATE_Step0x10);
+        *pbyStatusCode = bResult != 0 ? 5 : 6;
         return true;
       }
 
-      BVar2 = D2Common::QuestRecord::GetQuestState(pBitBufferEx, QUEST_TheHoradricStaff, QUESTSTATE_JustCompleted);
-      *pbyStatusCode = !BVar2 ? 0xb : 0xd;
+      bResult = D2Common::QuestRecord::GetQuestState(pBitBufferEx, QUEST_TheHoradricStaff, QUESTSTATE_JustCompleted);
+      *pbyStatusCode = !bResult ? 0xb : 0xd;
     }
 
     return true;
@@ -818,9 +818,9 @@ void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestA
       pA2Q2Data->nHstCount++;
     }
 
-    BOOL BVar1;
-    BVar1 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheHoradricStaff, QUESTSTATE_Completed);
-    if (BVar1) {
+    BOOL bIsCompleted;
+    bIsCompleted = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheHoradricStaff, QUESTSTATE_Completed);
+    if (bIsCompleted) {
       return;
     }
 

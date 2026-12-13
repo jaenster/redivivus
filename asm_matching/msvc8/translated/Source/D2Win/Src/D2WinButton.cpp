@@ -118,30 +118,30 @@ void __fastcall SetBounds(::D2WinButton * pButton, int32_t nX, int32_t nY, int32
 // Invokes button click callback (field 9) and optional secondary callback (field 10). Sets active flag (field 0x13) before callback dispatch. Uses global recursion counter INT_007d55c4.
 // 1.14d mac: 00043992
 void __fastcall InvokeClickCallback(D2ControlMsg * ppButton) {
-    D2ControlStrc* pDVar1 = ppButton->pControl;
-    if (pDVar1->neD2FormType != FORM_Button) {
+    D2ControlStrc* pControl = ppButton->pControl;
+    if (pControl->neD2FormType != FORM_Button) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xbc);
       exit(-1);
     }
 
-    ::Push pPVar2 = pDVar1->fpPush;
-    if (!pPVar2) {
+    ::Push pfnPush = pControl->fpPush;
+    if (!pfnPush) {
       return;
     }
 
-    // pDVar1[1].dwPosX is nClickAnimState at +0x4C in 32 bits; with the wider 64-bit control
+    // pControl[1].dwPosX is nClickAnimState at +0x4C in 32 bits; with the wider 64-bit control
     // header it landed on nHotkeyVK, so the field is named instead.
 #if D2_ARCH_X86
-    pDVar1[1].dwPosX = 1;
+    pControl[1].dwPosX = 1;
 #else
-    ((::D2WinButton*)pDVar1)->nClickAnimState = 1;
+    ((::D2WinButton*)pControl)->nClickAnimState = 1;
 #endif
-    (*pPVar2)(ppButton);
-    if (pDVar1->fpMouse) {
+    (*pfnPush)(ppButton);
+    if (pControl->fpMouse) {
       D2ControlMsg sMsgBuf;
       sMsgBuf.pControl = ppButton->pControl;
       gnFormControlCount++;
-      pDVar1->fpMouse(&sMsgBuf);
+      pControl->fpMouse(&sMsgBuf);
       gnFormControlCount--;
     }
 }
@@ -441,16 +441,16 @@ BOOL __stdcall HandleHotkey(D2ControlMsg * pControlMsg) {
 
     BOOL bResult = 0;
     if (pControlMsg->uMsg != 0x102 && pButton->nHotkeyVK == pControlMsg->wParam) {
-      ::Push pPVar1;
-      pPVar1 = pButton->sControl.fpPush;
-      if (pPVar1) {
+      ::Push pfnPush;
+      pfnPush = pButton->sControl.fpPush;
+      if (pfnPush) {
         pButton->nClickAnimState = 1;
         if (gnFormControlCount <= 0) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x263);
           exit(-1);
         }
 
-        bResult = (*pPVar1)(pControlMsg);
+        bResult = (*pfnPush)(pControlMsg);
         if (pButton->sControl.fpMouse) {
           D2ControlMsg sClickMsg;
           sClickMsg.pControl = pControlMsg->pControl;

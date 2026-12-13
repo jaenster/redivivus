@@ -32,13 +32,13 @@ namespace D2CMP { namespace SRC { namespace FindTiles {
 
 // Computes a 0-127 hash byte in AL/EAX (masked and range-checked before the halt-on-overflow guard); the caller reads it as a hash-table index (nHashIdx).
 int __fastcall CalcHash(int cSubIndex, int cIndex, int cTileSubType) {
-    uint32_t uVar1 = (int)(uint8_t)((char)cSubIndex * '\x02' - cTileSubType + (char)cIndex) % 128;
-    if ((uint8_t)uVar1 >= 0x80) {
+    uint32_t uHash = (int)(uint8_t)((char)cSubIndex * '\x02' - cTileSubType + (char)cIndex) % 128;
+    if ((uint8_t)uHash >= 0x80) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1e);
       exit(-1);
     }
 
-    return uVar1;
+    return uHash;
 }
 
 // 1.14d mac: 001311d2
@@ -90,9 +90,9 @@ void __fastcall FreeHashTable(D2TileLibraryHashStrc * pHashTable) {
 // Adds pTileData to the hash node's tile-ref chain unless it is already there: walks pHashNode->pRef by pNext, otherwise allocates an 8-byte D2TileLibraryHashRefStrc (FindTiles.cpp line 0x6e, halts on line 0x6f if the allocation fails) and links it in front of the old head.
 // Provenance: 1.14d asm 0060cea0..0060cef5.
 static void sAddTileToChain(D2TileLibraryHashNodeStrc * pHashNode, D2TileLibraryEntryStrc * pTileData) {
-    D2TileLibraryHashRefStrc* pDVar1;
-    for (pDVar1 = pHashNode->pRef; pDVar1; pDVar1 = pDVar1->pNext) {
-      if (pDVar1->pTile == pTileData) {
+    D2TileLibraryHashRefStrc* pRefEntry;
+    for (pRefEntry = pHashNode->pRef; pRefEntry; pRefEntry = pRefEntry->pNext) {
+      if (pRefEntry->pTile == pTileData) {
         return;
       }
     }

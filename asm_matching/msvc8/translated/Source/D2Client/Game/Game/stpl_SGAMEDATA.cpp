@@ -25,17 +25,17 @@ template void TSExplicitList<SGAMEDATA, -572662307>::Destructor();
 void __fastcall Destructor2(TSExplicitList<TSHashObjectChunk<::SGAMEDATA, HASHKEY_NONE>, STPL_CHUNK_LINK_OFFSET>* pThis, int) {
     TSLink<TSHashObjectChunk<::SGAMEDATA, HASHKEY_NONE>>** pPrevLink;
     pThis->UnlinkAll();
-    TSLink<TSHashObjectChunk<::SGAMEDATA, HASHKEY_NONE>>* pTVar1 = &pThis->m_terminator;
-    TSLink<TSHashObjectChunk<::SGAMEDATA, HASHKEY_NONE>>* pNext = pTVar1->m_prevlink;
+    TSLink<TSHashObjectChunk<::SGAMEDATA, HASHKEY_NONE>>* pLink = &pThis->m_terminator;
+    TSLink<TSHashObjectChunk<::SGAMEDATA, HASHKEY_NONE>>* pNext = pLink->m_prevlink;
     if (!pNext) {
       return;
     }
 
-    pPrevLink = (TSLink<TSHashObjectChunk<::SGAMEDATA, HASHKEY_NONE>>**)D2_StormNextLink(pTVar1, -1);
+    pPrevLink = (TSLink<TSHashObjectChunk<::SGAMEDATA, HASHKEY_NONE>>**)D2_StormNextLink(pLink, -1);
     *pPrevLink = pNext;
-    pTVar1->m_prevlink->m_next = pTVar1->m_next;
-    pTVar1->m_prevlink = 0;
-    pTVar1->m_next = 0;
+    pLink->m_prevlink->m_next = pLink->m_next;
+    pLink->m_prevlink = 0;
+    pLink->m_next = 0;
 }
 
 // Scalar deleting destructor: destructs, then SMemFree when dwFlags & 1; returns this.
@@ -69,13 +69,13 @@ void __fastcall PlacementCopyConstructor(StormLinkedListStrc * pList, int32_t * 
       return;
     }
 
-    StormLinkStrc* pSVar1 = &pList->head;
-    pSVar1->pPrevLink = 0;
-    pSVar1->pNext = 0;
-    int32_t iVar2 = *pnLinkOffset;
-    pSVar1->pPrevLink = pSVar1;
-    pList->nLinkOffset = iVar2;
-    pList->head.pNext = ~(uintptr_t)pSVar1;
+    StormLinkStrc* pHeadLink = &pList->head;
+    pHeadLink->pPrevLink = 0;
+    pHeadLink->pNext = 0;
+    int32_t nLinkOffsetValue = *pnLinkOffset;
+    pHeadLink->pPrevLink = pHeadLink;
+    pList->nLinkOffset = nLinkOffsetValue;
+    pList->head.pNext = ~(uintptr_t)pHeadLink;
 }
 
 template<> __declspec(noinline) inline void TSGrowableArray<SGAMEDATA>::Destructor() {
@@ -100,17 +100,17 @@ template<> __declspec(noinline) inline void TSGrowableArray<SGAMEDATA>::Destruct
 void __fastcall Destructor3(TSExplicitList<::SGAMEDATA, -572662307>* pThis, int) {
     TSLink<::SGAMEDATA>** pPrevLink;
     pThis->UnlinkAll();
-    TSLink<::SGAMEDATA>* pTVar1 = &pThis->m_terminator;
-    TSLink<::SGAMEDATA>* pNext = pTVar1->m_prevlink;
+    TSLink<::SGAMEDATA>* pLink = &pThis->m_terminator;
+    TSLink<::SGAMEDATA>* pNext = pLink->m_prevlink;
     if (!pNext) {
       return;
     }
 
-    pPrevLink = (TSLink<::SGAMEDATA>**)D2_StormNextLink(pTVar1, -1);
+    pPrevLink = (TSLink<::SGAMEDATA>**)D2_StormNextLink(pLink, -1);
     *pPrevLink = pNext;
-    pTVar1->m_prevlink->m_next = pTVar1->m_next;
-    pTVar1->m_prevlink = 0;
-    pTVar1->m_next = 0;
+    pLink->m_prevlink->m_next = pLink->m_next;
+    pLink->m_prevlink = 0;
+    pLink->m_next = 0;
 }
 
 template<> void TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>>::GrowableArrayDestructorThunk() {
@@ -118,12 +118,12 @@ template<> void TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>>::Growable
 }
 
 template<> void __fastcall TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>>::UnlinkAndDestroy(TSGrowableArray<::SGAMEDATA>* pArray) {
-    TSLink<::SGAMEDATA>* pTVar1 = (TSLink<::SGAMEDATA>*)(pArray + 1);
-    if (pTVar1->m_prevlink) {
-      *(TSLink<::SGAMEDATA>**)D2_StormNextLink(pTVar1, -1) = pTVar1->m_prevlink;
-      pTVar1->m_prevlink->m_next = pTVar1->m_next;
-      pTVar1->m_prevlink = 0;
-      pTVar1->m_next = 0;
+    TSLink<::SGAMEDATA>* pLink = (TSLink<::SGAMEDATA>*)(pArray + 1);
+    if (pLink->m_prevlink) {
+      *(TSLink<::SGAMEDATA>**)D2_StormNextLink(pLink, -1) = pLink->m_prevlink;
+      pLink->m_prevlink->m_next = pLink->m_next;
+      pLink->m_prevlink = 0;
+      pLink->m_next = 0;
     }
 
     pArray->Destructor();
@@ -137,18 +137,18 @@ int32_t __fastcall Unknown3(const int32_t * pFields) {
 
 // Zeroes the four words after the first; same code as TSExplicitList<CELLIST>::Unknown3.
 // 00450880 is an out-of-line COMDAT copy with no callers.
-void* __fastcall Unknown4(void* param_1, int param_2, int param_3) {
-    uint32_t* pWords = (uint32_t*)param_1;
+void* __fastcall Unknown4(void* pMemory, int nArg2, int nArg3) {
+    uint32_t* pWords = (uint32_t*)pMemory;
     pWords[1] = 0;
     pWords[2] = 0;
     pWords[3] = 0;
     pWords[4] = 0;
-    return param_1;
+    return pMemory;
 }
 
-template<> TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>> * __fastcall TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>>::Constructor2(TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>> * param_1) {
-    memset(param_1, 0, sizeof(*param_1));
-    return param_1;
+template<> TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>> * __fastcall TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>>::Constructor2(TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>> * pArray) {
+    memset(pArray, 0, sizeof(*pArray));
+    return pArray;
 }
 
 // D2_RoundUp, rounding up to a granularity, as its callers inlined it: the parameter changed and returned.
@@ -202,7 +202,7 @@ template<> TSHashObjectChunk<::SGAMEDATA, HASHKEY_NONE>* TSHashObjectChunk<SGAME
 }
 
 template<> __declspec(noinline) inline void TSExplicitList<SGAMEDATA, -572662307>::LinkNode(::SGAMEDATA * pNode, uint32_t nLinkType, ::SGAMEDATA * pExisting) {
-    TSLink<::SGAMEDATA>* pTVar1;
+    TSLink<::SGAMEDATA>* pLink;
     TSLink<::SGAMEDATA>* pNodeLink;
     if (pNode) {
 #if D2_ARCH_X86
@@ -244,24 +244,24 @@ template<> __declspec(noinline) inline void TSExplicitList<SGAMEDATA, -572662307
         }
       default:
         {
-          pTVar1 = pAnchorLink->m_prevlink;
-          pNodeLink->m_prevlink = pTVar1;
-          pNodeLink->m_next = pTVar1->m_next;
-          pTVar1->m_next = (intptr_t)pNode;
+          pLink = pAnchorLink->m_prevlink;
+          pNodeLink->m_prevlink = pLink;
+          pNodeLink->m_next = pLink->m_next;
+          pLink->m_next = (intptr_t)pNode;
           pAnchorLink->m_prevlink = pNodeLink;
           return;
         }
     }
 }
 
-template<> uint32_t * __fastcall TSExplicitList<SGAMEDATA, -572662307>::Unknown1(uint32_t * param_1) {
-    memset(param_1 + 1, 0, 4 * sizeof(param_1[0]));
-    return param_1;
+template<> uint32_t * __fastcall TSExplicitList<SGAMEDATA, -572662307>::Unknown1(uint32_t * pList) {
+    memset(pList + 1, 0, 4 * sizeof(pList[0]));
+    return pList;
 }
 
-template<> uint32_t * __fastcall TSExplicitList<SGAMEDATA, -572662307>::Unknown2(uint32_t * param_1) {
-    memset(param_1 + 1, 0, 4 * sizeof(param_1[0]));
-    return param_1;
+template<> uint32_t * __fastcall TSExplicitList<SGAMEDATA, -572662307>::Unknown2(uint32_t * pList) {
+    memset(pList + 1, 0, 4 * sizeof(pList[0]));
+    return pList;
 }
 
 template<> ::SGAMEDATA * TSExplicitList<SGAMEDATA, -572662307>::NewNode(uint32_t nLocation, uint32_t nExtraBytes, uint32_t dwFlags) {
@@ -339,7 +339,7 @@ template<> uint32_t __stdcall TSGrowableArray<SGAMEDATA>::RoundToMultiple(uint32
 }
 
 template<> void TSExplicitList<TSHashObjectChunk<SGAMEDATA, HASHKEY_NONE>, STPL_CHUNK_LINK_OFFSET>::LinkNode(TSHashObjectChunk<::SGAMEDATA, HASHKEY_NONE>* pNode, uint32_t nLinkType, TSHashObjectChunk<::SGAMEDATA, HASHKEY_NONE>* pExisting) {
-    TSLink<TSHashObjectChunk<::SGAMEDATA, HASHKEY_NONE>>* pTVar1;
+    TSLink<TSHashObjectChunk<::SGAMEDATA, HASHKEY_NONE>>* pLink;
     TSLink<TSHashObjectChunk<::SGAMEDATA, HASHKEY_NONE>>* ppNodeLink;
     if (pNode) {
       ppNodeLink = (TSLink<TSHashObjectChunk<::SGAMEDATA, HASHKEY_NONE>>*)((intptr_t)&pNode->nArrayAlloc + this->m_linkoffset);
@@ -373,10 +373,10 @@ template<> void TSExplicitList<TSHashObjectChunk<SGAMEDATA, HASHKEY_NONE>, STPL_
         }
       default:
         {
-          pTVar1 = ppTargetLink->m_prevlink;
-          ppNodeLink->m_prevlink = pTVar1;
-          ppNodeLink->m_next = pTVar1->m_next;
-          pTVar1->m_next = (intptr_t)pNode;
+          pLink = ppTargetLink->m_prevlink;
+          ppNodeLink->m_prevlink = pLink;
+          ppNodeLink->m_next = pLink->m_next;
+          pLink->m_next = (intptr_t)pNode;
           ppTargetLink->m_prevlink = ppNodeLink;
           return;
         }
@@ -389,12 +389,12 @@ template<> void TSHashTable<SGAMEDATA, HASHKEY_NONE>::Clear() {
 
 // Zeroes the four words after the first when given an object; the null-checked form of Unknown1.
 // 00450d30 is an out-of-line COMDAT copy with no callers.
-void __fastcall Unknown5(uint32_t * param_1) {
-    if (param_1) {
-      param_1[1] = 0;
-      param_1[2] = 0;
-      param_1[3] = 0;
-      param_1[4] = 0;
+void __fastcall Unknown5(uint32_t * pList) {
+    if (pList) {
+      pList[1] = 0;
+      pList[2] = 0;
+      pList[3] = 0;
+      pList[4] = 0;
     }
 }
 

@@ -447,10 +447,10 @@ static int32_t sGetSmoothedStatValue(eD2UnitStat eUnitStat) {
       nDuration = 0xf;
     }
     if (nCurValue > 0 && nAbsDiff < nDuration) {
-      int iVar1;
-      iVar1 = gaPanelImageLoadFlags[nSlotOffset * 4] - gaPanelImageLoadFlags[nSlotOffset * 4 + 2];
-      if (iVar1) {
-        nCurValue = (int)((long double)(nAbsDiff + 1) / (long double)nDuration * (long double)iVar1) + gaPanelImageLoadFlags[nSlotOffset * 4 + 2];
+      int nValueDelta;
+      nValueDelta = gaPanelImageLoadFlags[nSlotOffset * 4] - gaPanelImageLoadFlags[nSlotOffset * 4 + 2];
+      if (nValueDelta) {
+        nCurValue = (int)((long double)(nAbsDiff + 1) / (long double)nDuration * (long double)nValueDelta) + gaPanelImageLoadFlags[nSlotOffset * 4 + 2];
       }
     }
     if (nCurValue < 0) {
@@ -598,16 +598,16 @@ void __stdcall ShowRunButtonTooltip() {
 
     uint16_t* pwszCursor = D2Lang::StrTable::strtable::GetLocaleString(0x1053);
     D2Lang::Unicode::UNISYS::strcpy(wszTooltip, pwszCursor);
-    uint16_t uVar1 = CmdTbl::GetKeyForCommand(0x23, 1);
-    if (uVar1 != 0xffff) {
+    uint16_t nKeyCode = CmdTbl::GetKeyForCommand(0x23, 1);
+    if (nKeyCode != 0xffff) {
       memset(wszKeyLine, 0, sizeof(wszKeyLine));
       pwszCursor = CmdTbl::GetKeyDescForCommand(0x23, 1);
       D2Lang::Unicode::UNISYS::sprintf(0x1e, wszKeyLine, D2Lang::StrTable::strtable::GetLocaleString(0x1052), pwszCursor);
       D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, wszKeyLine);
     }
 
-    uVar1 = CmdTbl::GetKeyForCommand(0x23, 0);
-    if (uVar1 != 0xffff) {
+    nKeyCode = CmdTbl::GetKeyForCommand(0x23, 0);
+    if (nKeyCode != 0xffff) {
       memset(wszKeyLine, 0, sizeof(wszKeyLine));
       pwszCursor = CmdTbl::GetKeyDescForCommand(0x23, 0);
       D2Lang::Unicode::UNISYS::sprintf(0x1e, wszKeyLine, D2Lang::StrTable::strtable::GetLocaleString(0x1052), pwszCursor);
@@ -789,16 +789,16 @@ static void sHandleBeltSlotClick(D2InventoryStrc * pInventory) {
 
     D2UnitStrc* nSlotItem = D2Common::INVENTORY::Inventory::GetItemInBeltSlot(pInventory, gnBeltSlotUnderCursor);
     if (!nSlotItem) {
-      int32_t iVar1;
-      iVar1 = D2Common::ITEMS::Items::GetTxtItemTypesBeltable(pCursorItem_lcl);
-      if (iVar1) {
+      int32_t bIsBeltable;
+      bIsBeltable = D2Common::ITEMS::Items::GetTxtItemTypesBeltable(pCursorItem_lcl);
+      if (bIsBeltable) {
         sHighlightBeltSlot(gnBeltSlotUnderCursor, 1);
         return;
       }
     }
 
-    BOOL BVar2 = D2Common::INVENTORY::Inventory::CheckBeltSlotAndGetItem(pInventory, pCursorItem_lcl, gnBeltSlotUnderCursor, &nFoundItemSlot);
-    if (BVar2) {
+    BOOL bBeltSlotOk = D2Common::INVENTORY::Inventory::CheckBeltSlotAndGetItem(pInventory, pCursorItem_lcl, gnBeltSlotUnderCursor, &nFoundItemSlot);
+    if (bBeltSlotOk) {
       sHighlightBeltSlot(gnBeltSlotUnderCursor, 3);
       return;
     }
@@ -834,8 +834,8 @@ void __stdcall DrawExperienceBar() {
     // Separate locals let the compiler reorder them, so the pieces are one struct.
     struct __frame0_t {
       uint16_t auCostScratchBuf;
-      uint8_t auStack_86[126];
-      int iStack_8;
+      uint8_t auCostText[126];
+      int nTransactionCost;
     };
     static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 132, "frame group __frame0_t must reproduce the Ghidra frame layout");
     __frame0_t __frame0;
@@ -898,8 +898,8 @@ void __stdcall DrawExperienceBar() {
     BOOL bIsMagicOrBetter = Inv::IsShopBuySellMode();
     if (bIsMagicOrBetter) {
       __frame0.auCostScratchBuf = L'\0';
-      Fog::File::CONTAINER_InitializeBuffer(__frame0.auStack_86, 2, 0x3f, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
-      bIsMagicOrBetter = npcmenu::CalcItemTransactionCost(gpPanelBeltHoverItem, 1, &__frame0.iStack_8, &__frame0.auCostScratchBuf, 0x40);
+      Fog::File::CONTAINER_InitializeBuffer(__frame0.auCostText, 2, 0x3f, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
+      bIsMagicOrBetter = npcmenu::CalcItemTransactionCost(gpPanelBeltHoverItem, 1, &__frame0.nTransactionCost, &__frame0.auCostScratchBuf, 0x40);
       if (bIsMagicOrBetter && __frame0.auCostScratchBuf != L'\0') {
         pwszStr = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
         D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, pwszStr);
@@ -1320,9 +1320,9 @@ void __stdcall DrawBorderRight() {
       _00BorderFrame = ui::ArchiveLoadOverlayImageUsedInGame("Panel\\800BorderFrame");
     }
 
-    DC6* pDVar1 = _00BorderFrame;
+    DC6* pBorderFrame = _00BorderFrame;
     memset(&sGfxData, 0, sizeof(sGfxData));
-    sGfxData.pDC6 = pDVar1;
+    sGfxData.pDC6 = pBorderFrame;
     sGfxData.nDirection = 0;
     sGfxData.nFrameNumber = 5;
     D2gfx::D2GFX::DrawImage(&sGfxData, 400, 0x3f, -1, DRAW_SOLID, nullptr);
@@ -1776,7 +1776,7 @@ void __stdcall DrawBottomPanel() {
     D2Common::DATATBLS::BeltsTbls::GetBeltsLine(gnBeltPanelState, Inv::nScreenMode, &sBeltsTxt);
     uint32_t nSlotIndex = 0;
     if ((uint8_t)sBeltsTxt.nBoxes > 0) {
-      uint16_t uVar1;
+      uint16_t nKeyCode;
       do {
         if ((int)nSlotIndex > 3 && !gbPanelBeltSlotHovered) {
           break;
@@ -1826,8 +1826,8 @@ void __stdcall DrawBottomPanel() {
                 awsHotkeyText[nBeltState] = L'\0';
               }
 
-              uVar1 = CmdTbl::GetKeyForCommand(gaaBeltSlotHotkeyCommands[nSlotIndex], 1);
-              if (uVar1 != 0xffff || (uVar1 = CmdTbl::GetKeyForCommand(gaaBeltSlotHotkeyCommands[nSlotIndex], 0) , uVar1 != 0xffff)) {
+              nKeyCode = CmdTbl::GetKeyForCommand(gaaBeltSlotHotkeyCommands[nSlotIndex], 1);
+              if (nKeyCode != 0xffff || (nKeyCode = CmdTbl::GetKeyForCommand(gaaBeltSlotHotkeyCommands[nSlotIndex], 0) , nKeyCode != 0xffff)) {
                 pwsKeyDesc = CmdTbl::GetKeyDescForCommand(gaaBeltSlotHotkeyCommands[nSlotIndex], 1);
                 D2Lang::Unicode::UNISYS::strcpy(awsHotkeyText, pwsKeyDesc);
                 nRectXorLen = D2Lang::Unicode::UNISYS::strlen(awsHotkeyText);
@@ -2156,19 +2156,19 @@ void __stdcall InputPanelRightClick(D2UIMouseMsgStrc * pMsg) {
 }
 
 D2UiPartyStrc * __fastcall FindUiParty(int32_t nRosterGUID) {
-    D2UiPartyStrc* pDVar1 = Party::pUiParty;
+    D2UiPartyStrc* pUiPartyNode = Party::pUiParty;
     while (true) {
-      if (!pDVar1) {
+      if (!pUiPartyNode) {
         return nullptr;
       }
-      if (pDVar1->nRosterGUID == nRosterGUID) {
+      if (pUiPartyNode->nRosterGUID == nRosterGUID) {
         break;
       }
 
-      pDVar1 = pDVar1->pNext;
+      pUiPartyNode = pUiPartyNode->pNext;
     }
 
-    return pDVar1;
+    return pUiPartyNode;
 }
 
 static void * keep_00498c10 = (0 ? (CmdUseBeltSlot(*(int *)0), (void *)0) : (void *)0);

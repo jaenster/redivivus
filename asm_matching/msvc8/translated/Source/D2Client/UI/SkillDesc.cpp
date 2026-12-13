@@ -325,7 +325,7 @@ int32_t __stdcall GetAuraBonusDamage() {
     int nStateCount;
     int nAuraDmgVal;
     int32_t nAuraStatValue;
-    D2SkillsTxt* pDVar3;
+    D2SkillsTxt* pSkillsTxt;
     int nStateIdx;
     short int nAuraStat;
     D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnitUI();
@@ -341,11 +341,11 @@ int32_t __stdcall GetAuraBonusDamage() {
         pStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, (int)D2Common::ITEMS::Items::sgptDataTable->pAllStatesDataTblFlag0x04[nStateIdx].nStateId);
         if (pStatList) {
           eSkill = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_modifierlist_skill, 0);
-          pDVar3 = (int)eSkill > 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
-          if (pDVar3) {
+          pSkillsTxt = (int)eSkill > 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+          if (pSkillsTxt) {
             nStateCount = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_modifierlist_level, 0);
-            if (nStateCount > 0 && pDVar3->prgdam == '\x01') {
-              nAuraStat = pDVar3->aurastat[0];
+            if (nStateCount > 0 && pSkillsTxt->prgdam == '\x01') {
+              nAuraStat = pSkillsTxt->aurastat[0];
               if (nAuraStat >= 0 && (int)nAuraStat < D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
                 nAuraDmgVal = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, (int)nAuraStat, 0);
                 if (nAuraDmgVal > 0) {
@@ -1387,7 +1387,7 @@ static BOOL __stdcall sCalcAttackRateBonus(int * pnAttackRate, int32_t * pnColor
 }
 
 // 1.14d mac: 000e74af
-void __fastcall CalcAttackRateForWeapon(D2UnitStrc * pUnit, int * pnAttackRate, uint32_t * pnColor, int32_t * param_1, uint32_t dwParam1, int32_t nSkillLevel, D2SkillStrc * pSkill, uint32_t dwParam2, D2UnitStrc * pUnit2) {
+void __fastcall CalcAttackRateForWeapon(D2UnitStrc * pUnit, int * pnAttackRate, uint32_t * pnColor, int32_t * pnValue, uint32_t dwParam1, int32_t nSkillLevel, D2SkillStrc * pSkill, uint32_t dwParam2, D2UnitStrc * pUnit2) {
     sCalcAttackRateBonus(pnAttackRate, (int32_t*)pnColor, nSkillLevel, pSkill, pUnit2, pUnit);
 }
 
@@ -1654,8 +1654,8 @@ static BOOL __stdcall sCalcDualWieldDamage(D2UnitStrc * pUnit2, int32_t * pdwPar
 
 
 
-static void __stdcall sCalcDualWieldDmg(D2SkillStrc * pSkill, int32_t * param_1, D2UnitStrc * pUnit, int32_t * pdwParam1, int32_t * pdwParam2, int32_t * pdwParam3, int32_t pUnit2) {
-    sCalcDualWieldDamage(pUnit, pdwParam1, pdwParam2, nullptr, pdwParam3, param_1, nullptr, pSkill, CalcAttackRateForWeapon, 0, pUnit2);
+static void __stdcall sCalcDualWieldDmg(D2SkillStrc * pSkill, int32_t * pnValue, D2UnitStrc * pUnit, int32_t * pdwParam1, int32_t * pdwParam2, int32_t * pdwParam3, int32_t pUnit2) {
+    sCalcDualWieldDamage(pUnit, pdwParam1, pdwParam2, nullptr, pdwParam3, pnValue, nullptr, pSkill, CalcAttackRateForWeapon, 0, pUnit2);
 }
 
 // 1.14d mac: 000e545f
@@ -2796,11 +2796,11 @@ static void __stdcall sDescLineDAppendDuration(uint16_t * wszText, int32_t nMonS
       return;
     }
 
-    uint8_t bVar1 = GAME::Game::GetDificulity();
-    uint32_t nDifficultyIdx = (uint32_t)bVar1;
+    uint8_t nDifficulty = GAME::Game::GetDificulity();
+    uint32_t nDifficultyIdx = (uint32_t)nDifficulty;
     memset(&sMonStats, 0, sizeof(sMonStats));
-    BOOL BVar2 = D2Common::DATATBLS::MonsterTbls::CalcLevelScaledStats(nMonStatsId, GAME::Game::GetLadderOrGameType(), nDifficultyIdx, pMonStatsTxt->aLevel[nDifficultyIdx], 1, &sMonStats);
-    if (!BVar2) {
+    BOOL bStatsScaled = D2Common::DATATBLS::MonsterTbls::CalcLevelScaledStats(nMonStatsId, GAME::Game::GetLadderOrGameType(), nDifficultyIdx, pMonStatsTxt->aLevel[nDifficultyIdx], 1, &sMonStats);
+    if (!bStatsScaled) {
       return;
     }
 
@@ -2904,8 +2904,8 @@ static D2_INLINE BOOL sDescLineAppendToHit(uint16_t * wszText, D2UnitStrc * pUni
       return 0;
     }
 
-    BOOL BVar1 = sFormatSignedRangeOrValue(wszText, 0x10a6, 0x10b3, 1, nToHitResult);
-    return BVar1;
+    BOOL bFormatted = sFormatSignedRangeOrValue(wszText, 0x10a6, 0x10b3, 1, nToHitResult);
+    return bFormatted;
 }
 
 // 1.14d mac: 000e9347

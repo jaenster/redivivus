@@ -458,11 +458,11 @@ static void __stdcall FlushPacket(D2GifLzwEncoderStrc * pState, uint8_t * * ppOu
 
 // @blizzard Output (SBMP.CPP)
 static void __fastcall Output(D2GifLzwEncoderStrc * pState, uint8_t * * ppOutput, int value) {
-    int iVar1;
+    int nTotalBits;
     pState->nBitAccum |= value << D2_SHIFT_COUNT(pState->nBitCount);
-    iVar1 = pState->nCodeSize + pState->nBitCount;
-    pState->nBitCount = iVar1;
-    while (iVar1 >= 8) {
+    nTotalBits = pState->nCodeSize + pState->nBitCount;
+    pState->nBitCount = nTotalBits;
+    while (nTotalBits >= 8) {
       pState->nBlockLen++;
       pState->abBlock[pState->nBlockLen] = (uint8_t)pState->nBitAccum;
       if (pState->nBlockLen >= 0xff) {
@@ -471,7 +471,7 @@ static void __fastcall Output(D2GifLzwEncoderStrc * pState, uint8_t * * ppOutput
 
       pState->nBitAccum >>= 8;
       pState->nBitCount += -8;
-      iVar1 = pState->nBitCount;
+      nTotalBits = pState->nBitCount;
     }
 
     if (pState->nNextCode <= pState->nMaxCode) {

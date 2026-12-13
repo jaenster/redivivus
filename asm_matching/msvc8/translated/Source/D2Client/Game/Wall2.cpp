@@ -666,10 +666,10 @@ static void sInsertUnitDrawBelow(D2Wall2DrawListStrc * pDrawList, D2UnitStrc * p
       return;
     }
 
-    D2Wall2DrawEntryStrc* pDVar1 = pDrawList->aWall2Entries + nEntryIdx;
-    pDVar1->dwType = 0;
-    pDVar1->pData = pUnit;
-    pDVar1->pNext = 0;
+    D2Wall2DrawEntryStrc* pEntry = pDrawList->aWall2Entries + nEntryIdx;
+    pEntry->dwType = 0;
+    pEntry->pData = pUnit;
+    pEntry->pNext = 0;
     eD2UnitType eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nUnitPos = pUnit->pPath.pStaticPath->nPosX;
@@ -679,7 +679,7 @@ static void sInsertUnitDrawBelow(D2Wall2DrawListStrc * pDrawList, D2UnitStrc * p
       nUnitPos = 0;
     }
 
-    pDVar1->nX = nUnitPos * 8;
+    pEntry->nX = nUnitPos * 8;
     eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nUnitPos = pUnit->pPath.pStaticPath->nPosY;
@@ -689,18 +689,18 @@ static void sInsertUnitDrawBelow(D2Wall2DrawListStrc * pDrawList, D2UnitStrc * p
       nUnitPos = 0;
     }
 
-    pDVar1->nY = nUnitPos * 8;
-    D2Wall2DrawEntryStrc* pDVar2 = pWall2Cell->pUnitBelowList;
-    if (!pDVar2) {
-      pWall2Cell->pUnitBelowList = pDVar1;
+    pEntry->nY = nUnitPos * 8;
+    D2Wall2DrawEntryStrc* pTail = pWall2Cell->pUnitBelowList;
+    if (!pTail) {
+      pWall2Cell->pUnitBelowList = pEntry;
       return;
     }
 
-    while (pDVar2->pNext) {
-      pDVar2 = pDVar2->pNext;
+    while (pTail->pNext) {
+      pTail = pTail->pNext;
     }
 
-    pDVar2->pNext = pDVar1;
+    pTail->pNext = pEntry;
 }
 
 // Returns true if a wall/roof tile occludes the player's screen position, used to decide whether to draw a tile transparently. Fast path: if precomputed occluder data is available (gbWall2UsePrecomputedOccluder), checks the tile grid bounds against gnPlayerTileGridIndex and the player's X/Y coords. Slow path: recomputes the tile's world-space bounding box from room origin + tile offset*5 and tests against UNIT_CenterXCoordsDiv5/UNIT_CenterYCoordsDiv5, then classifies by nTileType (1/4/5/7/8/10/12 = X-wall types; 2/3/6/7/9/11/12 = Y-wall types).
@@ -951,20 +951,20 @@ static void __stdcall sAddShadowPassTile(D2Wall2CellStrc * pWall2Cell, D2RoomStr
       return;
     }
 
-    D2Wall2DrawEntryStrc* pDVar1 = pDrawList->aWall2Entries + nEntryIdx;
-    pDVar1->dwType = 1;
-    pDVar1->pData = pTileData;
-    pDVar1->pNext = 0;
+    D2Wall2DrawEntryStrc* pEntry = pDrawList->aWall2Entries + nEntryIdx;
+    pEntry->dwType = 1;
+    pEntry->pData = pTileData;
+    pEntry->pNext = 0;
     {
       D2DrlgRoomCoordsStrc roomCoords;
       D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pRoom, &roomCoords);
-      pDVar1->nX = (roomCoords.dwXStart + pTileData->nPosX * 5) * 8;
-      pDVar1->nY = (roomCoords.dwYStart + pTileData->nPosY * 5) * 8;
+      pEntry->nX = (roomCoords.dwXStart + pTileData->nPosX * 5) * 8;
+      pEntry->nY = (roomCoords.dwYStart + pTileData->nPosY * 5) * 8;
     }
     pDrawList->dwWall2PassMask |= Fog::BitBuffer::gadwBitMasks[3];
     pCurNode = pWall2Cell->pShadowPassList;
     if (!pCurNode) {
-      pWall2Cell->pShadowPassList = pDVar1;
+      pWall2Cell->pShadowPassList = pEntry;
       return;
     }
 
@@ -972,24 +972,24 @@ static void __stdcall sAddShadowPassTile(D2Wall2CellStrc * pWall2Cell, D2RoomStr
       pCurNode = pCurNode->pNext;
     }
 
-    pCurNode->pNext = pDVar1;
+    pCurNode->pNext = pEntry;
 }
 
 // Inserts a unit draw entry (type 0) into the cell's shadow-pass list. Mirrors sInsertUnitDrawBelow but appends to pWall2Cell->pShadowPassList (+0x10) and sets pass-mask bit 3 (pDrawList->dwWall2PassMask). Resolves unit world position from its dynamic path (or its static path for object, item and tile units - types 2, 4, 5) and appends to the list tail.
 // 1.14d mac: 0007ecc3
 static void __stdcall sInsertUnitDraw(D2Wall2DrawListStrc * pDrawList, D2Wall2CellStrc * pWall2Cell, D2UnitStrc * pUnit) {
     int nUnitPos;
-    D2Wall2DrawEntryStrc* pDVar2;
+    D2Wall2DrawEntryStrc* pTail;
     uint32_t nEntryIdx = pDrawList->nWall2EntryCount;
     pDrawList->nWall2EntryCount = nEntryIdx + 1;
     if (nEntryIdx >= 3000) {
       return;
     }
 
-    D2Wall2DrawEntryStrc* pDVar1 = pDrawList->aWall2Entries + nEntryIdx;
-    pDVar1->dwType = 0;
-    pDVar1->pData = pUnit;
-    pDVar1->pNext = 0;
+    D2Wall2DrawEntryStrc* pEntry = pDrawList->aWall2Entries + nEntryIdx;
+    pEntry->dwType = 0;
+    pEntry->pData = pUnit;
+    pEntry->pNext = 0;
     eD2UnitType eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nUnitPos = pUnit->pPath.pStaticPath->nPosX;
@@ -999,7 +999,7 @@ static void __stdcall sInsertUnitDraw(D2Wall2DrawListStrc * pDrawList, D2Wall2Ce
       nUnitPos = 0;
     }
 
-    pDVar1->nX = nUnitPos * 8;
+    pEntry->nX = nUnitPos * 8;
     eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nUnitPos = pUnit->pPath.pStaticPath->nPosY;
@@ -1009,22 +1009,22 @@ static void __stdcall sInsertUnitDraw(D2Wall2DrawListStrc * pDrawList, D2Wall2Ce
       nUnitPos = 0;
     }
 
-    pDVar1->nY = nUnitPos * 8;
+    pEntry->nY = nUnitPos * 8;
     pDrawList->dwWall2PassMask |= Fog::BitBuffer::gadwBitMasks[3];
-    pDVar2 = pWall2Cell->pShadowPassList;
+    pTail = pWall2Cell->pShadowPassList;
     if (!pWall2Cell->pShadowPassList) {
-      pWall2Cell->pShadowPassList = pDVar1;
+      pWall2Cell->pShadowPassList = pEntry;
       return;
     }
 
-    for (; pDVar2 && pDVar2->pNext; pDVar2 = pDVar2->pNext) {}
+    for (; pTail && pTail->pNext; pTail = pTail->pNext) {}
 
-    pDVar2->pNext = pDVar1;
+    pTail->pNext = pEntry;
 }
 
 // Inserts a unit shadow draw entry (type 2) into the draw list. Structurally identical to sInsertUnitDraw but marks the entry with kind=2 (shadow). Sets pass-mask bit 3 (pDrawList->dwWall2PassMask), resolves unit world X/Y from its path, and appends to pWall2Cell->pShadowPassList (+0x10).
 static void __stdcall sInsertUnitShadowDraw(D2Wall2DrawListStrc * pDrawList, D2Wall2CellStrc * pWall2Cell, D2UnitStrc * pUnit) {
-    D2Wall2DrawEntryStrc* pDVar2;
+    D2Wall2DrawEntryStrc* pTail;
     int nUnitPos;
     uint32_t nEntryIdx = pDrawList->nWall2EntryCount;
     pDrawList->nWall2EntryCount = nEntryIdx + 1;
@@ -1032,10 +1032,10 @@ static void __stdcall sInsertUnitShadowDraw(D2Wall2DrawListStrc * pDrawList, D2W
       return;
     }
 
-    D2Wall2DrawEntryStrc* pDVar1 = pDrawList->aWall2Entries + nEntryIdx;
-    pDVar1->dwType = 2;
-    pDVar1->pData = pUnit;
-    pDVar1->pNext = 0;
+    D2Wall2DrawEntryStrc* pEntry = pDrawList->aWall2Entries + nEntryIdx;
+    pEntry->dwType = 2;
+    pEntry->pData = pUnit;
+    pEntry->pNext = 0;
     eD2UnitType eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nUnitPos = pUnit->pPath.pStaticPath->nPosX;
@@ -1045,7 +1045,7 @@ static void __stdcall sInsertUnitShadowDraw(D2Wall2DrawListStrc * pDrawList, D2W
       nUnitPos = 0;
     }
 
-    pDVar1->nX = nUnitPos * 8;
+    pEntry->nX = nUnitPos * 8;
     eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nUnitPos = pUnit->pPath.pStaticPath->nPosY;
@@ -1055,19 +1055,19 @@ static void __stdcall sInsertUnitShadowDraw(D2Wall2DrawListStrc * pDrawList, D2W
       nUnitPos = 0;
     }
 
-    pDVar1->nY = nUnitPos * 8;
+    pEntry->nY = nUnitPos * 8;
     pDrawList->dwWall2PassMask |= Fog::BitBuffer::gadwBitMasks[3];
-    pDVar2 = pWall2Cell->pShadowPassList;
-    if (!pDVar2) {
-      pWall2Cell->pShadowPassList = pDVar1;
+    pTail = pWall2Cell->pShadowPassList;
+    if (!pTail) {
+      pWall2Cell->pShadowPassList = pEntry;
       return;
     }
 
-    while (pDVar2->pNext) {
-      pDVar2 = pDVar2->pNext;
+    while (pTail->pNext) {
+      pTail = pTail->pNext;
     }
 
-    pDVar2->pNext = pDVar1;
+    pTail->pNext = pEntry;
 }
 
 // The flag bit as the original's header getter returns it: a value of its own, tested in a register.
@@ -1271,10 +1271,10 @@ void __fastcall BuildSceneDrawList(D2GameViewStrc * pGameView, uint32_t nTickCou
     D2Common::DUNGEON::Dungeon::CallRoomCallback(sContext.pRoom, (ROOMCALLBACKFN)CollectRoomTilesAndUnits, &sContext);
 }
 
-intptr_t __fastcall Unknown1(intptr_t param_1) {
-    *(uint32_t*)(param_1 + 0x14) = 0;
-    *(uint32_t*)(param_1 + 0x18) = 0;
-    return param_1;
+intptr_t __fastcall Unknown1(intptr_t pObject) {
+    *(uint32_t*)(pObject + 0x14) = 0;
+    *(uint32_t*)(pObject + 0x18) = 0;
+    return pObject;
 }
 
 void __stdcall OnAllocGameView() {

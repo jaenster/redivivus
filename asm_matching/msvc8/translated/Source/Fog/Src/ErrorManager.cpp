@@ -183,8 +183,8 @@ bool __fastcall WriteCrashReportProcessInfo(::Fog::_3rdparty::crashy::Report * p
     uint8_t* aLogFilePaths[21];
     PSID pAdminSid;
     _SID_IDENTIFIER_AUTHORITY sNtAuthority;
-    bool bVar1 = pReport->is_open();
-    if (!bVar1) {
+    bool bIsOpen = pReport->is_open();
+    if (!bIsOpen) {
       return false;
     }
 
@@ -205,8 +205,8 @@ bool __fastcall WriteCrashReportProcessInfo(::Fog::_3rdparty::crashy::Report * p
     sNtAuthority.Value[3] = '\0';
     sNtAuthority.Value[4] = '\0';
     sNtAuthority.Value[5] = '\x05';
-    BOOL BVar3 = AllocateAndInitializeSid(&sNtAuthority, '\x02', 0x20, 0x220, 0, 0, 0, 0, 0, 0, &pAdminSid);
-    if (BVar3) {
+    BOOL bAllocated = AllocateAndInitializeSid(&sNtAuthority, '\x02', 0x20, 0x220, 0, 0, 0, 0, 0, 0, &pAdminSid);
+    if (bAllocated) {
       /* PBOOL IsMember for CheckTokenMembership */ /* PSID SidToCheck for CheckTokenMembership */ /* HANDLE TokenHandle for CheckTokenMembership */ bIsAdmin = CheckTokenMembership((HANDLE)0x0, pAdminSid, &bIsAdmin);
       pReport->printf("<Process.UserIsAdmin> %s\n", bIsAdmin ? (char*)"TRUE" : (char*)"FALSE");
       /* PSID pSid for FreeSid */ FreeSid(pAdminSid);
@@ -214,28 +214,28 @@ bool __fastcall WriteCrashReportProcessInfo(::Fog::_3rdparty::crashy::Report * p
 
     pReport->printf("<Process.Elevated> %s\n", "UNKNOWN");
     DWORD dwProcessId = GetCurrentProcessId();
-    uint8_t bVar2 = GetModuleFileNameForProcess(dwProcessId, gszCrashReportProcessPath, 0x800);
-    pReport->printf("<Process.Path> %s\n", bVar2 ? gszCrashReportProcessPath : (char*)"Unknown");
+    uint8_t bGotPath = GetModuleFileNameForProcess(dwProcessId, gszCrashReportProcessPath, 0x800);
+    pReport->printf("<Process.Path> %s\n", bGotPath ? gszCrashReportProcessPath : (char*)"Unknown");
     szProcessName = strrchr(gszCrashReportProcessPath, 0x5c);
-    if (!szProcessName || (szProcessName++ , !szProcessName) || !bVar2) {
+    if (!szProcessName || (szProcessName++ , !szProcessName) || !bGotPath) {
       szProcessName = "Unknown";
     }
 
     pReport->printf("<Process.Name> %s\n", szProcessName);
     dwProcessId = GetParentProcessId(dwProcessId);
-    bVar2 = GetModuleFileNameForProcess(dwProcessId, gszCrashReportProcessPath, 0x800);
-    pReport->printf("<Process.ParentProcessPath> %s\n", bVar2 ? gszCrashReportProcessPath : (char*)"Unknown");
+    bGotPath = GetModuleFileNameForProcess(dwProcessId, gszCrashReportProcessPath, 0x800);
+    pReport->printf("<Process.ParentProcessPath> %s\n", bGotPath ? gszCrashReportProcessPath : (char*)"Unknown");
     szProcessName = strrchr(gszCrashReportProcessPath, 0x5c);
-    if (!szProcessName || (szProcessName++ , !szProcessName) || !bVar2) {
+    if (!szProcessName || (szProcessName++ , !szProcessName) || !bGotPath) {
       szProcessName = "Unknown";
     }
 
     pReport->printf("<Process.ParentProcessName> %s\n", szProcessName);
     dwProcessId = GetParentProcessId(dwProcessId);
-    bVar2 = GetModuleFileNameForProcess(dwProcessId, gszCrashReportProcessPath, 0x800);
-    pReport->printf("<Process.GrandParentProcessPath> %s\n", bVar2 ? gszCrashReportProcessPath : (char*)"Unknown");
+    bGotPath = GetModuleFileNameForProcess(dwProcessId, gszCrashReportProcessPath, 0x800);
+    pReport->printf("<Process.GrandParentProcessPath> %s\n", bGotPath ? gszCrashReportProcessPath : (char*)"Unknown");
     szProcessName = strrchr(gszCrashReportProcessPath, 0x5c);
-    if (!szProcessName || (szProcessName++ , !szProcessName) || !bVar2) {
+    if (!szProcessName || (szProcessName++ , !szProcessName) || !bGotPath) {
       szProcessName = "Unknown";
     }
 

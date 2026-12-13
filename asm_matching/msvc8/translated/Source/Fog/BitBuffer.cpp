@@ -273,7 +273,7 @@ int32_t __stdcall ReadHuffmanValue(D2BitBufferStrc * pBitBuffer, int32_t * pHuff
     uint32_t nBitsAtPos;
     int nNodeBase = 0;
     while (true) {
-      int iVar1;
+      int nTreeIndex;
       nBitsAtPos = pBitBuffer->nBitsAtPos;
       nBit = (gadwBitMasks[nBitsAtPos] & (uint32_t)*pBitBuffer->pBuffer) >> D2_SHIFT_COUNT(nBitsAtPos);
       pBitBuffer->nBitsAtPos = nBitsAtPos + 1;
@@ -283,12 +283,12 @@ int32_t __stdcall ReadHuffmanValue(D2BitBufferStrc * pBitBuffer, int32_t * pHuff
         pBitBuffer->nBitsAtPos = 0;
       }
 
-      iVar1 = nBit + nNodeBase;
-      if (pHuffmanTree[iVar1] >= 0) {
+      nTreeIndex = nBit + nNodeBase;
+      if (pHuffmanTree[nTreeIndex] >= 0) {
         break;
       }
 
-      nNodeBase = iVar1 * 2 + 2;
+      nNodeBase = nTreeIndex * 2 + 2;
     }
 
     return pHuffmanTree[nBit + nNodeBase];
