@@ -197,9 +197,9 @@ TEST_CASE("d2cmp: a DT1 in its minimal form keeps the file's tile records and fi
             bool bListed = false;
             for (int32_t k = 0; k < nFound && k < 64; k++) {
                 bListed |= aFound[k] == pTile;
-                CHECK(aFound[k]->nOrientation == pTile->nOrientation);
-                CHECK(aFound[k]->nIndex == pTile->nIndex);
-                CHECK(aFound[k]->nSubIndex == pTile->nSubIndex);
+                CHECK(aFound[k]->nOrientation == (int32_t)pTile->nOrientation);
+                CHECK(aFound[k]->nIndex == (int32_t)pTile->nIndex);
+                CHECK(aFound[k]->nSubIndex == (int32_t)pTile->nSubIndex);
             }
             CHECK(bListed);
         }
@@ -221,7 +221,7 @@ TEST_CASE("d2cmp: a DT1 in its minimal form keeps the file's tile records and fi
         for (int32_t i = 0; i < pShallow->nTiles; i++) {
             CHECK(pShallow->pTiles[i].nSubTiles == 0);
             CHECK(pShallow->pTiles[i].pSubTiles == nullptr);
-            CHECK(pShallow->pTiles[i].nIndex == pLib->pTiles[i].nIndex);
+            CHECK(pShallow->pTiles[i].nIndex == (int32_t)pLib->pTiles[i].nIndex);
         }
         Free(pCopy);
         Tilecmp::FreeTileCache(pLib, 0);
