@@ -9,6 +9,17 @@ that it survives.
 If you are unsure, [ask on Discord](https://discord.gg/MHK2Dg9) or just open an issue. A finding
 filed in the wrong place is still a finding; it only costs a redirect.
 
+## Which branch
+
+This is the `byte-match` branch, the byte-matched build. **Matching contributions target this
+branch**: a function body that compiles to the original, the oracle in `asm_matching/`, the match
+figures, the work items on <https://redivivus.app/work>. Open those pull requests with `byte-match`
+as the base.
+
+Game fixes, new platforms and server work go to [`main`](https://github.com/jaenster/redivivus/tree/main), which keeps 1.14d's
+behaviour, wire and save format but not its bytes; its `CONTRIBUTING.md` has the rules there.
+Declarations (names, types, prototypes) are fixed in Ghidra and reach both branches.
+
 ## What is generated and what is not
 
 Files that came out of the generator start with the line:

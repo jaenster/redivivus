@@ -1,5 +1,10 @@
 # Redivivus
 
+> **This is the `byte-match` branch: the byte-matched build.** Every function compiles with
+> Visual C++ 2005 SP1 to the same bytes as 1.14d, and the figures below are measured here. It is
+> maintained, and byte-matching pull requests go here. The game itself is developed on
+> [`main`](https://github.com/jaenster/redivivus/tree/main), which fixes bugs and no longer keeps the exact bytes.
+
 [![Discord](https://img.shields.io/badge/Discord-join%20the%20chat-5865F2?logo=discord&logoColor=white)](https://discord.gg/MHK2Dg9)
 [![redivivus.app](https://img.shields.io/badge/redivivus.app-site-8f2b2b)](https://redivivus.app)
 
@@ -51,7 +56,7 @@ There is no mod system in this tree.
 |macOS arm64|`Diablo II.app`, server|reaches Act 1, saves and loads; some 64-bit bugs left|builds, runs the tests|
 |Linux x86_64 and arm64 (clang)|game, server, server library|builds; the server starts in a slim container|builds, runs the tests, packs a tarball|
 |Windows 64-bit (mingw)|game, server|an experiment, not a release: the game plays under Wine, not yet tested on Windows|links the server|
-|Visual C++ 2005 SP1|objects only|the byte-matching measurement, see below|compiles every file, compares on `main`|
+|Visual C++ 2005 SP1|objects only|the byte-matching measurement, see below|compiles every file, compares on `byte-match`|
 |Original Mac i386 compiler|objects only|compares the Mac-only code with the Mac release|none|
 
 What each build produces, its toolchain and its exact status: [docs/build-targets.md](docs/build-targets.md).
