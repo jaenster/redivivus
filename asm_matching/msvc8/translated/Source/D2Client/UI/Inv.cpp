@@ -2673,10 +2673,10 @@ int32_t __stdcall GetGoldButtonX() {
 int32_t __stdcall GetGoldButtonY() {
     BOOL bExpansion = GAME::Game::CheckExpansion();
     if (!bExpansion) {
-      return gnPanelOffsetY - 0x41 + ScreenSizeY;
+      return ScreenSizeY + gnPanelOffsetY - 0x41;
     }
 
-    return gnPanelOffsetY - 0x40 + ScreenSizeY;
+    return ScreenSizeY + gnPanelOffsetY - 0x40;
 }
 
 // Returns whether the inventory is in an interactive (shop/stash/trade) mode. Thirty-three bytes that touch EAX only - a global load, a jump table and a return - so it preserves ECX. Declaring it __stdcall made the decompiler treat ECX as killed by the call, and ClickItemLeft carries a SETZ result in ECX across exactly this call. The lost register became an unassigned local, the pick-up branch was never taken, and clicking an inventory item stopped lifting it.
