@@ -2213,13 +2213,13 @@ void __stdcall DrawCelFrameCentered(D2GfxDataStrc * pGfxData, int32_t nDrawX, in
     int nClipRows;
     uint32_t nRowsToRender;
     DC6Block* pFrameBlock;
-    DC6* pDVar1 = pGfxData->pDC6;
-    if (pDVar1) {
-      if (pDVar1->nVersion != 6) {
+    DC6* pDc6 = pGfxData->pDC6;
+    if (pDc6) {
+      if (pDc6->nVersion != 6) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x50d);
         exit(-1);
       }
-      if (pDVar1->nFlags & 4) {
+      if (pDc6->nFlags & 4) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x50e);
         exit(-1);
       }

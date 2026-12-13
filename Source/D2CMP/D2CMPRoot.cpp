@@ -23,9 +23,9 @@ namespace D2CMP {
 void __fastcall SpriteCacheLRUFreeEntryCallback(D2LRUCacheNodeStrc * pEntry) {
     D2TileLibraryEntryStrc* pCacheData = (D2TileLibraryEntryStrc*)pEntry->pUserData;
     if (gpfnSpriteCacheFreeEntry) {
-      BOOL BVar1;
-      BVar1 = IsBadCodePtr((FARPROC)gpfnSpriteCacheFreeEntry);
-      if (BVar1) {
+      BOOL bBadPtr;
+      bBadPtr = IsBadCodePtr((FARPROC)gpfnSpriteCacheFreeEntry);
+      if (bBadPtr) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb4);
         exit(-1);
       }

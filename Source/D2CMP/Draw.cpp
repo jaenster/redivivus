@@ -353,7 +353,7 @@ BOOL __stdcall InitPalette(LPCSTR szPaletteFile, int nStartIndex, int nEndIndex)
     int nDelta;
     uint32_t szStringEnd;
     HANDLE hFile;
-    DWORD DVar1;
+    DWORD dwFileSize;
     uint32_t nPaletteIndex;
     LPCSTR lpFileName = szPaletteFile;
     if (!szPaletteFile) {
@@ -390,8 +390,8 @@ BOOL __stdcall InitPalette(LPCSTR szPaletteFile, int nStartIndex, int nEndIndex)
           return 0;
         }
 
-        /* LPDWORD lpFileSizeHigh for GetFileSize */ /* HANDLE hFile for GetFileSize */ DVar1 = GetFileSize(hFile, (LPDWORD)&nStartIndex);
-        if (DVar1 == 0x300) {
+        /* LPDWORD lpFileSizeHigh for GetFileSize */ /* HANDLE hFile for GetFileSize */ dwFileSize = GetFileSize(hFile, (LPDWORD)&nStartIndex);
+        if (dwFileSize == 0x300) {
           /* LPOVERLAPPED lpOverlapped for ReadFile */ /* LPDWORD lpNumberOfBytesRead for ReadFile */ /* DWORD nNumberOfBytesToRead for ReadFile */ /* LPVOID lpBuffer for ReadFile */ /* HANDLE hFile for ReadFile */ szPaletteFile = (LPCSTR)0x0;
           ReadFile(hFile, aPaletteFileRgb, sizeof(aPaletteFileRgb), (LPDWORD)&szPaletteFile, (LPOVERLAPPED)0x0);
           if (szPaletteFile == (LPCSTR)0x300) {

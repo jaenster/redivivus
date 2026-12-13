@@ -160,26 +160,26 @@ void __stdcall AddTileToSet(D2TileCmpTileSetListStrc * pTileSetList, uint16_t wF
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa2);
       exit(-1);
     } else {
-      D2TileCmpTileSetStrc* pDVar1;
-      pDVar1 = AllocTileSet();
-      if (!pDVar1) {
+      D2TileCmpTileSetStrc* pTileSet;
+      pTileSet = AllocTileSet();
+      if (!pTileSet) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa6);
         exit(-1);
       }
 
-      pDVar1->pTileSetChain = pTileSetList->pTileSetHead;
+      pTileSet->pTileSetChain = pTileSetList->pTileSetHead;
       pTileSetList->nTileSetCount++;
-      pTileSetList->pTileSetHead = pDVar1;
-      pDVar1->wFlags = wFlags;
-      pDVar1->wRoofHeight = wRoofHeight;
-      pDVar1->nOrientation = nOrientation;
-      pDVar1->nMainIndex = nMainIndex;
-      pDVar1->nSubIndex = nSubIndex;
-      pDVar1->nRarity = nRarity;
-      pDVar1->nDirection = nDirection;
-      pDVar1->sTransparentColor = pTileSetList->dwColorKey;
-      pDVar1->nPixelFormatFlags = 2;
-      memcpy(pDVar1->abSubTileFlags, pSubTileFlags, sizeof(pDVar1->abSubTileFlags));
+      pTileSetList->pTileSetHead = pTileSet;
+      pTileSet->wFlags = wFlags;
+      pTileSet->wRoofHeight = wRoofHeight;
+      pTileSet->nOrientation = nOrientation;
+      pTileSet->nMainIndex = nMainIndex;
+      pTileSet->nSubIndex = nSubIndex;
+      pTileSet->nRarity = nRarity;
+      pTileSet->nDirection = nDirection;
+      pTileSet->sTransparentColor = pTileSetList->dwColorKey;
+      pTileSet->nPixelFormatFlags = 2;
+      memcpy(pTileSet->abSubTileFlags, pSubTileFlags, sizeof(pTileSet->abSubTileFlags));
       return;
     }
 }
@@ -328,8 +328,8 @@ static void __stdcall sExtractIsometricSubTile(D2TileCmpTileNodeStrc * pSubTile,
       iRow++;
     } while (iRow < 0xf);
 
-    BOOL BVar1 = sCheckTilePatternRLE(sColorKey, (char*)pSubTilePixelBuf);
-    if (BVar1) {
+    BOOL bRleValid = sCheckTilePatternRLE(sColorKey, (char*)pSubTilePixelBuf);
+    if (bRleValid) {
       pSubTile->wFlags |= 0x2001;
       pSubTile->pPixelBuf = pSubTilePixelBuf;
       pSubTile->wPixelSize = 0x600;

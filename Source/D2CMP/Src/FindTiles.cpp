@@ -90,9 +90,9 @@ void __fastcall FreeHashTable(D2TileLibraryHashStrc * pHashTable) {
 // Adds pTileData to the hash node's tile-ref chain unless it is already there: walks pHashNode->pRef by pNext, otherwise allocates an 8-byte D2TileLibraryHashRefStrc (FindTiles.cpp line 0x6e, halts on line 0x6f if the allocation fails) and links it in front of the old head.
 // Provenance: 1.14d asm 0060cea0..0060cef5.
 static void sAddTileToChain(D2TileLibraryHashNodeStrc * pHashNode, D2TileLibraryEntryStrc * pTileData) {
-    D2TileLibraryHashRefStrc* pDVar1;
-    for (pDVar1 = pHashNode->pRef; pDVar1; pDVar1 = pDVar1->pNext) {
-      if (pDVar1->pTile == pTileData) {
+    D2TileLibraryHashRefStrc* pRefEntry;
+    for (pRefEntry = pHashNode->pRef; pRefEntry; pRefEntry = pRefEntry->pNext) {
+      if (pRefEntry->pTile == pTileData) {
         return;
       }
     }

@@ -217,14 +217,14 @@ void __fastcall ReleaseHashEntry(D2GfxHashEntryStrc * pHashEntry) {
     static pfnSpriteCacheValidate gpfnSpriteCacheValidateCallback; D2_STATIC_GUARD_BSS(gpfnSpriteCacheValidateCallback, "D2CMP::SRC::SpriteCache::ReleaseHashEntry::gpfnSpriteCacheValidateCallback");
 
     if (gpfnSpriteCacheValidateCallback) {
-      D2CelCacheBlockStrc* pDVar1;
-      pDVar1 = pHashEntry->pCacheBlock;
-      if (!pDVar1) {
+      D2CelCacheBlockStrc* pCelBlock;
+      pCelBlock = pHashEntry->pCacheBlock;
+      if (!pCelBlock) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb5);
         exit(-1);
       }
 
-      (*gpfnSpriteCacheValidateCallback)(pDVar1->eUnitType, pDVar1->nClassId, pDVar1->nMode);
+      (*gpfnSpriteCacheValidateCallback)(pCelBlock->eUnitType, pCelBlock->nClassId, pCelBlock->nMode);
     }
 
     GfxHash::UnlinkCacheEntry2(gSpriteCacheMemory.pMemory, &gaGfxHashTable, pHashEntry);
@@ -989,14 +989,14 @@ uint32_t __stdcall CountPendingLoads() {
 BOOL __stdcall IsLoadPending(eD2UnitType eUnitType, int32_t nMode, int32_t nClassId) {
     D2AsyncData_Line0x128* pAsyncData;
     uint32_t bIsComplete;
-    D2SpriteCacheEntryStrc* pDVar1 = gSpriteCacheMemory.pPriorityLruHead;
+    D2SpriteCacheEntryStrc* pLruEntry = gSpriteCacheMemory.pPriorityLruHead;
     do {
       D2CelCacheBlockStrc* pCacheBlock;
-      if (!pDVar1) {
+      if (!pLruEntry) {
         return 0;
       }
 
-      pCacheBlock = (D2CelCacheBlockStrc*)pDVar1->pData;
+      pCacheBlock = (D2CelCacheBlockStrc*)pLruEntry->pData;
       if (pCacheBlock && !(pCacheBlock->tDecode.nFlags & 1) && pCacheBlock->nClassId == nClassId && pCacheBlock->nMode == nMode && pCacheBlock->eUnitType == eUnitType) {
         pAsyncData = pCacheBlock->tDecode.pAsyncData;
         if (!pAsyncData) {
@@ -1010,19 +1010,19 @@ BOOL __stdcall IsLoadPending(eD2UnitType eUnitType, int32_t nMode, int32_t nClas
         }
       }
 
-      pDVar1 = pDVar1->pNext;
+      pLruEntry = pLruEntry->pNext;
     } while (true);
 }
 
 // Frees the async request of every LRU cache block whose load is still pending and clears tDecode.pAsyncData.
 // Completed blocks are left untouched.
 void __stdcall CancelPendingLoads() {
-    D2SpriteCacheEntryStrc* pDVar1;
+    D2SpriteCacheEntryStrc* pLruEntry;
     uint32_t bIsComplete;
     D2AsyncData_Line0x128* pAsyncData;
-    for (pDVar1 = gSpriteCacheMemory.pPriorityLruHead; pDVar1; pDVar1 = pDVar1->pNext) {
+    for (pLruEntry = gSpriteCacheMemory.pPriorityLruHead; pLruEntry; pLruEntry = pLruEntry->pNext) {
       D2CelCacheBlockStrc* pCacheBlock;
-      pCacheBlock = (D2CelCacheBlockStrc*)pDVar1->pData;
+      pCacheBlock = (D2CelCacheBlockStrc*)pLruEntry->pData;
       if (pCacheBlock) {
         pAsyncData = pCacheBlock->tDecode.pAsyncData;
         if (pAsyncData) {
@@ -1133,7 +1133,7 @@ D2SpriteCacheEntryStrc * __fastcall EvictEntry(D2GfxMemoryStrc * pGfxMemory, D2S
 }
 
 void __fastcall SpriteCacheAllocMemory(D2GfxMemoryStrc * pCache, D2SpriteCacheEntryStrc * pEntry) {
-    DWORD DVar1;
+    DWORD dwTickCount;
     if (!pCache->nCounter) {
       return;
     }
@@ -1155,8 +1155,8 @@ void __fastcall SpriteCacheAllocMemory(D2GfxMemoryStrc * pCache, D2SpriteCacheEn
     }
 
     pCache->pLruTail = pEntry;
-    DVar1 = GetTickCount();
-    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ pEntry->dwLastAccess = DVar1;
+    dwTickCount = GetTickCount();
+    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ pEntry->dwLastAccess = dwTickCount;
     LeaveCriticalSection(&pCache->lpCriticalSection);
 }
 
@@ -1197,13 +1197,13 @@ uint32_t __stdcall DecodeFrameByIndex(uint32_t * pReadBuffer, uint32_t nReadSize
     void* nDecodeResult;
     uint8_t* pDecodeFlags = pRequest->pCelHeader;
     D2CelDecodeStateStrc* pDecodeState = pRequest->pDecodeState;
-    D2SpriteCacheEntryStrc* pvVar3 = pDecodeState->pCacheEntry;
-    pvVar3->dwFlags |= 2;
+    D2SpriteCacheEntryStrc* pEntry = pDecodeState->pCacheEntry;
+    pEntry->dwFlags |= 2;
     nDecodeResult = Codec::DecompressAllFrames(pReadBuffer, gSpriteCacheMemory.pMemory, nReadSize, pDecodeFlags, pDecodeState, pRequest->nStartFrame, pRequest->nFrameCount, &pRequest->nDecodedSize, (char*)(pDecodeFlags + 0xa0));
     pRequest->pDecodedFrames = nDecodeResult;
-    pvVar3->dwFlags &= -3;
+    pEntry->dwFlags &= -3;
     pDecodeState->nFlags &= 0xfb;
-    SpriteCacheFreeMemory(&gSpriteCacheMemory, pvVar3, pRequest->nDecodedSize, 0);
+    SpriteCacheFreeMemory(&gSpriteCacheMemory, pEntry, pRequest->nDecodedSize, 0);
     if (!pRequest->pDecodedFrames) {
       *pDecodeFlags |= 1;
     }
