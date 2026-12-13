@@ -4796,7 +4796,7 @@ void __stdcall CloseStash() {
 
 // 1.14d mac: 000b0660
 static D2_INLINE BOOL __stdcall sIsMouseOverTransmuteBtn(int32_t nX, int32_t nY) {
-    if (nX > gnPanelOffsetX + 0x113 && nX < gnPanelOffsetX + 0x13b && nY > gnPanelOffsetY - 100 + ScreenSizeY && nY < gnPanelOffsetY - 0x3c + ScreenSizeY) {
+    if (nX > gnPanelOffsetX + 0x113 && nX < gnPanelOffsetX + 0x13b && nY > ScreenSizeY + gnPanelOffsetY - 100 && nY < ScreenSizeY + gnPanelOffsetY - 0x3c) {
       return 1;
     }
 
