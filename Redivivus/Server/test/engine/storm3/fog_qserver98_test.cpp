@@ -1,7 +1,9 @@
 // Redivivus' own code, not recovered from any Blizzard binary.
 //
-// Fog's QServer client lifetime across threads (Src/QServer/QServer.cpp, QServer98.cpp): the
-// order in which removing a client takes the server's locks. Pure: no tables.
+// Fog's online QServer (Src/QServer/QServer98.cpp) on a real listener: a server of the case's own
+// made by QSInit for a dedicated server on a port the system picks, its accept thread
+// (sServerThread) and the stop in CloseAllConnections that Shutdown runs before it frees the
+// server. Pure: no tables.
 #include "Source/Fog/Fog.h"
 #include "Source/Fog/Src/QServer/QServer.h"
 #include "Source/Fog/Src/QServer/QServer98.h"
@@ -16,6 +18,7 @@ namespace storm3_qserver98 {
 namespace Q = Fog::Src;
 
 const SOCKET kNoSocket = (SOCKET)-1;
+const int kMsgOob = 1;  // Winsock's MSG_OOB
 
 int32_t __fastcall Classify(uint8_t *, size_t nSize, uint32_t * pnPacketSize, int * pnHeader, int * pnMode, int *,
                             uint32_t, uint32_t, uint32_t) {
@@ -65,6 +68,46 @@ DWORD __stdcall HoldLifecycle(LPVOID pArg) {
 }  // namespace storm3_qserver98
 
 using namespace storm3_qserver98;
+
+// A client with one urgent byte pending stays in select's except set on every pass, and the
+// thread never reads it (it skips the sockets in that set), so no select of the thread comes back
+// empty. 1.14d read the stop flag only after an empty select and CloseAllConnections waited
+// 2000 ms for the thread, after which Shutdown freed the server and its clients under it. The
+// thread now reads the flag on every pass: it has ended when CloseAllConnections returns.
+TEST_CASE("fog: CloseAllConnections returns once the accept thread has ended, a client's urgent byte pending") {
+    D2QServerStrc * p = Q::QSInit(CONNECTIONTYPE_SERVER, 3, 0, GAMETYPE_BNET, Classify, nullptr, OnFreed, nullptr);
+    REQUIRE(p != nullptr);
+    REQUIRE(p->bUseNtLocalMode == 0);
+    REQUIRE(p->aListenSockets[0] != kNoSocket);
+    REQUIRE(p->aAcceptThreadHandles[0] != nullptr);
+
+    sockaddr_in tAddr;
+    int nLen = (int)sizeof(tAddr);
+    memset(&tAddr, 0, sizeof(tAddr));
+    REQUIRE(getsockname(p->aListenSockets[0], (sockaddr *)&tAddr, &nLen) == 0);
+    const uint8_t aLoopback[] = {127, 0, 0, 1};
+    memcpy(&tAddr.sin_addr, aLoopback, sizeof(aLoopback));
+    SOCKET hClient = socket(AF_INET, SOCK_STREAM, 0);
+    REQUIRE(hClient != kNoSocket);
+    REQUIRE(connect(hClient, (sockaddr *)&tAddr, (int)sizeof(tAddr)) == 0);
+    // The thread accepts it within a pass or two.
+    for (int i = 0; i < 500 && Q::GetConnectedClients(p) == 0; i++) {
+        Sleep(10);
+    }
+    REQUIRE(Q::GetConnectedClients(p) == 1);
+    const char cUrgent = 0x55;
+    REQUIRE(send(hClient, &cUrgent, 1, kMsgOob) == 1);
+    Sleep(200);
+
+    const HANDLE hThread = p->aAcceptThreadHandles[0];
+    Q::QServer::QServer98::CloseAllConnections(p);
+    CHECK(WaitForSingleObject(hThread, 0) == WAIT_OBJECT_0);
+
+    // Shutdown stops the thread again (it has ended) and frees the server; its WSACleanup gives
+    // back QSInit's WSAStartup.
+    CHECK(Q::Shutdown(p, nullptr, 0) == 1);
+    Q::Safesock::CloseSocket(hClient);
+}
 
 // sRemoveClient (the last reference dropped, RemoveClientAndClearLog) takes csClientLifecycle before
 // the client's bucket lock, the order of every path that looks a client up under

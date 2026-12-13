@@ -21,7 +21,10 @@ void __fastcall CloseAllConnections(D2QServerStrc * pQServer) {
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&pQServer->csClientLifecycle);
     /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ pQServer->aAcceptThreadStopFlags[0] = 1;
     LeaveCriticalSection(&pQServer->csClientLifecycle);
-    /* DWORD dwMilliseconds for WaitForSingleObject */ /* HANDLE hHandle for WaitForSingleObject */ WaitForSingleObject(pQServer->aAcceptThreadHandles[0], 2000);
+    // 1.14d waits 2000 ms and Shutdown then frees the server and its clients whether the thread
+    // has gone or not; a thread still in its loop reads them after the free. sServerThread now
+    // sees the stop flag on every pass, so the wait ends within one select timeout.
+    WaitForSingleObject(pQServer->aAcceptThreadHandles[0], INFINITE);
 }
 
 // 1.14d mac: 002f5f73
@@ -147,19 +150,19 @@ DWORD __stdcall sServerThread(D2QServerStrc * pQServer) {
       for (int j = 0; j < nCount; ++j) {
         RemoveClientAndClearLog(pQServer, aScannedClients[j]);
       }
-      if (!nSelected) {
-        EnterCriticalSection(&pQServer->csClientLifecycle);
-        int bStop = pQServer->aAcceptThreadStopFlags[0];
-        pQServer->aAcceptThreadStopFlags[0] = 0;
-        LeaveCriticalSection(&pQServer->csClientLifecycle);
-        if (bStop) {
-          OutputDebugStringA("Server thread close #1\n");
-          ErrorManager::UnregisterThread(0);
-          ExitThread(0);
-        }
-        continue;
+      // 1.14d reads the stop flag only after a select that found nothing, so a socket that stays
+      // ready (or a select that keeps failing) keeps the thread past CloseAllConnections' wait.
+      // The flag is read on every pass.
+      EnterCriticalSection(&pQServer->csClientLifecycle);
+      int bStop = pQServer->aAcceptThreadStopFlags[0];
+      pQServer->aAcceptThreadStopFlags[0] = 0;
+      LeaveCriticalSection(&pQServer->csClientLifecycle);
+      if (bStop) {
+        OutputDebugStringA("Server thread close #1\n");
+        ErrorManager::UnregisterThread(0);
+        ExitThread(0);
       }
-      if (nSelected == -1) {
+      if (!nSelected || nSelected == -1) {
         continue;
       }
       for (int j = -1; j < nCount; ++j) {
