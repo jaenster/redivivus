@@ -205,9 +205,6 @@ def table_records(b, files, parts, pe, fixups, prior_data=None):
         "_sequenceB": 0x7277A0,
         "_sequences": 0x7277E4,
         "_codes": 0x7415F4,
-        "_seq13": 0x746708,
-        "_seq14": 0x746758,
-        "_seq18": 0x7467B0,
         "_cursorOffsets": 0x7120D8,
         "_cursorOffsetCount": 0x7121D8,
         "_serviceDisplayName": 0x7065E8,
@@ -233,9 +230,6 @@ def table_records(b, files, parts, pe, fixups, prior_data=None):
             "_codes": 87 * 4,
             "_sequenceA": 21 * 4,
             "_sequences": 2 * 4,
-            "_seq13": 13 * 6,
-            "_seq14": 14 * 6,
-            "_seq18": 18 * 6,
             "_cursorOffsets": 32 * 8,
             "_cursorOffsetCount": 4,
             "_serviceDisplayName": 17,
@@ -286,17 +280,6 @@ def table_records(b, files, parts, pe, fixups, prior_data=None):
             struct.pack_into("<I", check, pos, mapping[name] + addend)
         if pe.get_data(rva, len(blob)) != check:
             raise ValueError(f"Check {key}, {len(blob)} bytes")
-    # Keep the existing DWORD at the head of Jab's 18-frame sequence.
-    # Its users in globals/D2Common.cpp still refer to that same symbol.
-    prefix = next(p for p in parts if p.sym == "_DWORD_007467b0")
-    for i, (key, section, blob, refs) in enumerate(tables):
-        if key != "_seq18":
-            continue
-        if prefix.target != addresses[key] or prefix.blob[:4] != blob[:4] or any(prefix.blob[4:]) or refs:
-            raise ValueError("Changed sequence prefix")
-        prefix.size = 4
-        addresses[key] += 4
-        tables[i] = key, section, blob[4:], []
     return tables, addresses
 
 

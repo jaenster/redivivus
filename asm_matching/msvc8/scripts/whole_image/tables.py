@@ -230,12 +230,6 @@ def layout_fields(owner):
         raise ValueError("Changed mercenary grouping")
     yield "_mercGroupSize", 0x7484C8, damage[16:20]
 
-    # A diagonal recursion in FloodFillGridCoords passes direction -1.
-    # The word immediately before gdwDrlgGridCellCount supplies the
-    # flags for that direction at depth zero.
-    mark, east, south, north = 1, 2, 4, 16
-    yield "_diagonalFill", 0x6EEE38, struct.pack("<I", mark | east | south | north)
-
     # The read at 006d6e41 uses a stride of two for four periods of day.
     # The preceding byte completes the first pair in the tint table.
     tint = owner(0x6D6E41, "?gaWeatherLightTintData@")

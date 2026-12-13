@@ -45,6 +45,10 @@ def addr(tu, n, table, unique, byname):
         return 0x7253DC, 4
     if n.startswith("?gaFontCharValidBits@?1??IsFontCharacterValid@"):
         return 0x6DC9B8, 32
+    if n.startswith("?gaFloodFillData@?1??FloodFillGridCoords@"):
+        # One array since c45aed10d: eight deltas, a zero word and the
+        # 5x5 flag table that the data audit lists from its second word.
+        return 0x6EEE14, 136
     # The two references to the direction table have a 16-byte addend.
     if n == "?gaPathDirectionLookupTable@@3PAHA":
         return 0x6F1E18, 36

@@ -255,12 +255,6 @@ EARLY = 0x74C6C8
 BSS_START = 0x74C700
 MESSAGE = 0x74C848
 PROCESS_HANDLE = 0x74C6F0
-# The one-byte labels in the project designate whole D2MonSeqTxt arrays
-# in 1.14d. The types probe supplies named, fully initialized definitions.
-ANIMATIONS = {
-    "_gaMonSeqMonsterTblData_Unknown": (0x746708, "_seq13"),
-    "_gaMonSeqAnimData": (0x746758, "_seq14"),
-}
 SLOTS = {
     0x7220B8: "?gnHirelingHeadSlotImageSizeWidth@?1??DrawInventory@",
     0x7220C8: "_gnHirelingHeadSlotImageOffsetY",
@@ -399,19 +393,6 @@ def aggregate(files, link, planned):
                     # Leave the label in its discarded section. An unused
                     # undefined external would still need a definition.
                     b.put(at + 8, 0)
-                    continue
-                if name in ANIMATIONS:
-                    target, key = ANIMATIONS[name]
-                    if (
-                        tu != "Source/globals/D2Common"
-                        or len(part.symbols) != 1
-                        or part.size > 8
-                        or part.start != v
-                    ):
-                        raise ValueError(f"Unexpected animation storage for {name}")
-                    b.publish(at, key)
-                    struct.pack_into("<Ih", b.data, at + 8, 0, 0)
-                    log.append((key, target))
                     continue
                 if part.addr in SLOTS:
                     slot_offsets(link, b, part, at)
@@ -612,11 +593,7 @@ def place(link):
     readonly = [p.addr for p in allparts if p.addr in READ_ONLY]
     if sorted(readonly) != sorted(READ_ONLY):
         raise ValueError("Changed read-only zero-initializers")
-    remaining = [
-        p
-        for p in allparts
-        if not p.dest and p.addr not in SLOTS and p.addr not in READ_ONLY and p.symbol not in ANIMATIONS
-    ]
+    remaining = [p for p in allparts if not p.dest and p.addr not in SLOTS and p.addr not in READ_ONLY]
     planned = plan(unused_storage(link, remaining, rows), BSS_START, link.out)
     ret = aggregate(files, link, planned)
     save_archive(link, paths)

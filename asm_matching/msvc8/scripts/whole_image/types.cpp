@@ -73,30 +73,7 @@ AppearanceCodes codes = {
 }
 
 
-// Animation tables at 00746708, 00746758 and 007467b0. The pointers and
-// both frame counts are still present in globals/D2Common.cpp. The first
-// two targets there are one-byte BSS placeholders. The third has only
-// the first DWORD. The frame fields follow D2Common/Merc.h.
 extern "C" {
-struct SequenceFrame {
-    short sequence;
-    unsigned char mode, frame, direction, event;
-};
-typedef char CheckFrameSize[sizeof(SequenceFrame) == 6 ? 1 : -1];
-SequenceFrame seq13[] = {
-    {0,7,0}, {0,7,1}, {0,7,2}, {0,7,3}, {0,7,4}, {0,7,5}, {0,7,6},
-    {0,7,7}, {0,7,8,0,1}, {0,7,9}, {0,7,10}, {0,7,11}, {0,7,12}
-};
-SequenceFrame seq14[] = {
-    {0,7,0}, {0,7,1}, {0,7,2}, {0,7,3}, {0,7,4}, {0,7,5}, {0,7,6},
-    {0,7,7,0,1}, {0,7,8}, {0,7,9}, {0,7,10}, {0,7,11}, {0,7,12}, {0,7,13}
-};
-SequenceFrame seq18[] = {
-    {0,7,5}, {0,7,6,0,3}, {0,7,8}, {0,7,9,0,1}, {0,7,10}, {0,7,11}, {0,7,13},
-    {0,8,6,0,3}, {0,8,8}, {0,8,9,0,1}, {0,7,10}, {0,7,11}, {0,7,13},
-    {0,8,6,0,3}, {0,8,8}, {0,8,9,0,1}, {0,8,10}, {0,8,13}
-};
-
 // An unused 32-point path followed by its count, immediately after
 // gnCursorDataCount. The coordinates trace two loops about (0, 0).
 struct Offset { int x, y; };
