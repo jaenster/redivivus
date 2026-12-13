@@ -463,13 +463,13 @@ static void sRemoveEntry(char * szText) {
     uint32_t nHashSlot = sFindHashEntry(0, szText);
     D2BnCacheBlockEntryStrc* pCacheBlockTable = gpCacheBlockTable;
     while (nHashSlot != -1) {
-      uint32_t uVar1;
+      uint32_t nBlockIndex;
       pBlockIdxField = (uint32_t*)(gpCacheBufferPoolFirst + nHashSlot * 0x10 + 0xc);
-      uVar1 = *pBlockIdxField;
+      nBlockIndex = *pBlockIdxField;
       gpCacheBlockTable = pCacheBlockTable;
-      if (uVar1 < gpCacheFileHeader->nBlockTableSize) {
-        pCacheBlockTable[uVar1].dwDataSize = 0;
-        pCacheBlockTable[uVar1].dwFlags = 0;
+      if (nBlockIndex < gpCacheFileHeader->nBlockTableSize) {
+        pCacheBlockTable[nBlockIndex].dwDataSize = 0;
+        pCacheBlockTable[nBlockIndex].dwFlags = 0;
       }
 
       *pBlockIdxField = -2;

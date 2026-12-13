@@ -299,9 +299,9 @@ void __thiscall SeedRandom(D2Srp * * ppSrp, uint32_t dwSeed) {
 }
 
 void __fastcall FreeParameters(D2Srp * * ppSrp) {
-    D2Srp* pDVar1 = *ppSrp;
-    if (pDVar1->bInitialized) {
-      SHA::BigIntFree(pDVar1->pModulusN);
+    D2Srp* pSrpCtx = *ppSrp;
+    if (pSrpCtx->bInitialized) {
+      SHA::BigIntFree(pSrpCtx->pModulusN);
       SHA::BigIntFree((*ppSrp)->pGenerator);
     }
 

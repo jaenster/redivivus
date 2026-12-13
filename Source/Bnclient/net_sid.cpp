@@ -809,7 +809,7 @@ BOOL __fastcall IncomingAuthAccountCreate(char * pPacketData, uint32_t nPacketSi
 // 1.14d mac: 000520b0
 BOOL __fastcall IncomingAuthAccountLogon(char * pPacketData, uint32_t nPacketSize) {
     BOOL dwStatusCode;
-    int32_t iVar1;
+    int32_t nSendResult;
     if (nPacketSize < 0x44) {
       Debug::BnclientDebugTrace3("INVALID: AuthAccountLogon");
       return 0;
@@ -820,8 +820,8 @@ BOOL __fastcall IncomingAuthAccountLogon(char * pPacketData, uint32_t nPacketSiz
       case 0:
         {
           Debug::BnclientDebugTrace3("Logon requires proof");
-          iVar1 = SendAuthAccountLogonProof(pPacketData + 4, pPacketData + 0x24);
-          return iVar1;
+          nSendResult = SendAuthAccountLogonProof(pPacketData + 4, pPacketData + 0x24);
+          return nSendResult;
         }
       case 1:
         {
@@ -902,7 +902,7 @@ BOOL __fastcall IncomingAuthAccountLogonProof(char * pPacketData, uint32_t nPack
 // 1.14d mac: 000521be
 BOOL __fastcall IncomingAuthAccountChange(char * pPacketData, uint32_t nPacketSize) {
     BOOL bUpgradeSent;
-    int32_t iVar1;
+    int32_t nSendResult;
     if (nPacketSize < 0x44) {
       Debug::BnclientDebugTrace3("INVALID: AuthAccountChange");
       return 0;
@@ -913,8 +913,8 @@ BOOL __fastcall IncomingAuthAccountChange(char * pPacketData, uint32_t nPacketSi
       case 0:
         {
           Debug::BnclientDebugTrace3("Change requires proof");
-          iVar1 = SendAuthAccountChangeProof(pPacketData + 4, pPacketData + 0x24);
-          return iVar1;
+          nSendResult = SendAuthAccountChangeProof(pPacketData + 4, pPacketData + 0x24);
+          return nSendResult;
         }
       case 1:
         {
@@ -1046,12 +1046,12 @@ BOOL __fastcall IncomingAuthAccountUpgradeProof(char * pPacketData, uint32_t nPa
         }
       case 0:
         {
-          int32_t iVar1;
+          int32_t nSendResult;
           bIsLogonFlow = GetSIDFlag2();
           if (bIsLogonFlow) {
             Debug::BnclientDebugTrace3("Upgrade Proof success, logging in");
-            iVar1 = SendAuthAccountLogon2();
-            return iVar1;
+            nSendResult = SendAuthAccountLogon2();
+            return nSendResult;
           }
 
           Debug::BnclientDebugTrace3("Upgrade Proof success, password changed");
@@ -1276,22 +1276,22 @@ void __stdcall FreeSRP() {
 
 #if defined(_WIN32)
 inline int GetSystemUILanguage() {
-    uint16_t uVar3;
+    uint16_t wLangId;
     HMODULE hModule = LoadLibraryA("kernel32.dll");
     if (hModule) {
-      pfnGetSystemDefaultUILanguage pFVar2;
-      pFVar2 = (pfnGetSystemDefaultUILanguage)GetProcAddress(hModule, "GetSystemDefaultUILanguage");
-      if (pFVar2) {
-        uVar3 = (*pFVar2)();
+      pfnGetSystemDefaultUILanguage pfnGetUILanguage;
+      pfnGetUILanguage = (pfnGetSystemDefaultUILanguage)GetProcAddress(hModule, "GetSystemDefaultUILanguage");
+      if (pfnGetUILanguage) {
+        wLangId = (*pfnGetUILanguage)();
         FreeLibrary(hModule);
-        return uVar3;
+        return wLangId;
       }
 
       FreeLibrary(hModule);
     }
 
-    LANGID LVar1 = GetSystemDefaultLangID();
-    return (uint32_t)LVar1;
+    LANGID wDefaultLangId = GetSystemDefaultLangID();
+    return (uint32_t)wDefaultLangId;
 }
 #endif
 
@@ -1552,8 +1552,8 @@ int __fastcall SendAuthAccountUpgradeProof(uint32_t nServerToken) {
 // Verifies the server's 20-byte SRP proof M2 = H(A, M1, K) against the locally computed expected value stored in g_srpCredentials. Called after receiving status 0 in the 0x54 logon proof response.
 // 1.14d mac: 00058ab2
 int32_t __fastcall VerifyServerProof(void * pM2ServerProof) {
-    BOOL BVar1 = SRP::ClientVerifyServerProof(&g_pSrpContext, &g_srpCredentials, (uint8_t*)pM2ServerProof);
-    return BVar1;
+    BOOL bVerified = SRP::ClientVerifyServerProof(&g_pSrpContext, &g_srpCredentials, (uint8_t*)pM2ServerProof);
+    return bVerified;
 }
 
 BOOL __stdcall GetSIDFlag2() {

@@ -126,11 +126,11 @@ uint32_t __fastcall DequeueMessage(int * pMessageTypeOut, void * pBufferOut) {
 // 1.14d mac: 00055ac9
 int __stdcall ClearAll() {
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gBnMessQueueCritSect);
-    ::BnMessQueue* pBVar1 = nLobbyChatCurrentMessage;
+    ::BnMessQueue* pNextMessage = nLobbyChatCurrentMessage;
     while (nLobbyChatCurrentMessage) {
-      pBVar1 = pBVar1->pNext;
+      pNextMessage = pNextMessage->pNext;
       D2_FREE_AT(nLobbyChatCurrentMessage, ".\\BnMessQueue.cpp", 0x9f);
-      nLobbyChatCurrentMessage = pBVar1;
+      nLobbyChatCurrentMessage = pNextMessage;
     }
 
     /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gBnMessQueueCritSect);
