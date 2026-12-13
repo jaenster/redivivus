@@ -187,8 +187,8 @@ static void sAllocUiPartyFromRoster(D2RosterStrc * pRoster, int32_t nPositionY) 
 
 int CanDeclareHostility() {
     D2RosterStrc* pRoster = GAME::Roster::GetNextRosterPlayer(nullptr);
-    uint32_t uVar1 = GAME::Roster::GetRosterLevel(pRoster);
-    return (uint32_t)((int)uVar1 >= 9);
+    uint32_t nRosterLevel = GAME::Roster::GetRosterLevel(pRoster);
+    return (uint32_t)((int)nRosterLevel >= 9);
 }
 
 // 1.14d mac: 000d5818

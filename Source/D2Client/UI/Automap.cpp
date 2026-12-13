@@ -641,15 +641,15 @@ void __stdcall RebalanceTreeLeft(D2AutomapCellStrc * * ppCell) {
 }
 
 int __fastcall CompareCells(D2AutomapCellStrc * pCellA, D2AutomapCellStrc * pCellB) {
-    int iVar1 = (int)pCellA->yPixel - (int)pCellB->yPixel;
-    if (!iVar1) {
-      iVar1 = (int)pCellA->xPixel - (int)pCellB->xPixel;
-      if (!iVar1 && gnAutoMapCellPriority[pCellA->nCellNo] != -1 && gnAutoMapCellPriority[pCellA->nCellNo] != gnAutoMapCellPriority[pCellB->nCellNo]) {
-        iVar1 = (int)pCellA->nCellNo - (int)pCellB->nCellNo;
+    int nDiff = (int)pCellA->yPixel - (int)pCellB->yPixel;
+    if (!nDiff) {
+      nDiff = (int)pCellA->xPixel - (int)pCellB->xPixel;
+      if (!nDiff && gnAutoMapCellPriority[pCellA->nCellNo] != -1 && gnAutoMapCellPriority[pCellA->nCellNo] != gnAutoMapCellPriority[pCellB->nCellNo]) {
+        nDiff = (int)pCellA->nCellNo - (int)pCellB->nCellNo;
       }
     }
 
-    return iVar1;
+    return nDiff;
 }
 
 // InsertCellIntoTree - Inserts an automap cell into an AVL tree.

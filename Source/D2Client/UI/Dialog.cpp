@@ -780,12 +780,12 @@ void __fastcall AllocDialogSub(D2DialogStrc * pDialog, void * pVtable, int32_t n
 
 // 1.14d mac: 000a35c4
 void __stdcall RegisterHandler() {
-    uint16_t uVar1;
+    uint16_t nBoundKey;
     uint32_t nKeyCode = CmdTbl::IsCommandBound(0x26, 1);
     if (nKeyCode) {
-      uVar1 = CmdTbl::GetKeyForCommand(0x26, 1);
-      if (uVar1 != 0xffff && uVar1 <= 0xdf) {
-        gsUIDialogFlagInit[0].nMessageOrKeyCode = (int32_t)uVar1;
+      nBoundKey = CmdTbl::GetKeyForCommand(0x26, 1);
+      if (nBoundKey != 0xffff && nBoundKey <= 0xdf) {
+        gsUIDialogFlagInit[0].nMessageOrKeyCode = (int32_t)nBoundKey;
       }
     }
 
@@ -794,12 +794,12 @@ void __stdcall RegisterHandler() {
       return;
     }
 
-    uVar1 = CmdTbl::GetKeyForCommand(0x26, 0);
-    if (!(uVar1 != 0xffff && uVar1 <= 0xdf)) {
+    nBoundKey = CmdTbl::GetKeyForCommand(0x26, 0);
+    if (!(nBoundKey != 0xffff && nBoundKey <= 0xdf)) {
       return;
     }
 
-    gsUIDialogFlagInit[1].nMessageOrKeyCode = (int32_t)uVar1;
+    gsUIDialogFlagInit[1].nMessageOrKeyCode = (int32_t)nBoundKey;
 }
 
 // 1.14d mac: 000a3326

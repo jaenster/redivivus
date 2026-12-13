@@ -2662,11 +2662,11 @@ void __stdcall ClearNpcMenuSelection() {
 // 1.14d mac: 000ef691
 void __fastcall SetTextEventHandlersRegistered(int bRegister) {
     if (!bRegister) {
-      int32_t iVar2;
+      int32_t nHandlerCount;
       if (gbTextEventHandlersRegistered == 1) {
-        iVar2 = 7;
+        nHandlerCount = 7;
         gbTextEventHandlersRegistered = bRegister;
-        _Message::UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gsUITextFlagInit, iVar2);
+        _Message::UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gsUITextFlagInit, nHandlerCount);
         return;
       }
     } else if (bRegister == 1 && !gbTextEventHandlersRegistered) {
@@ -2688,13 +2688,13 @@ int __fastcall Unknown2(uint8_t * pData) {
 }
 
 int __fastcall CalcOverheadTextBoxPosition(D2TextBoxStrc * pTextBox, D2CoordStrc * pCoord) {
-    int iVar2;
-    uint16_t uVar1 = pTextBox->nWidth;
-    pCoord->nX -= (uint32_t)(uVar1 >> 1);
+    int nNewY;
+    uint16_t nBoxWidth = pTextBox->nWidth;
+    pCoord->nX -= (uint32_t)(nBoxWidth >> 1);
     pCoord->nY += -0x32;
-    iVar2 = pCoord->nY + pTextBox->nLineCount * -0xf - 3;
-    pCoord->nY = iVar2;
-    return iVar2;
+    nNewY = pCoord->nY + pTextBox->nLineCount * -0xf - 3;
+    pCoord->nY = nNewY;
+    return nNewY;
 }
 
 // 1.14d mac: 000ef819

@@ -59022,12 +59022,12 @@ static int32_t sGetItemIndexFromMouseY(int32_t nParam) {
 }
 
 static void SelectItemFromMouseY(int32_t nMouseY) {
-    int32_t iVar1 = sGetItemIndexFromMouseY(nMouseY);
-    if (iVar1 == -1) {
+    int32_t nItemIndex = sGetItemIndexFromMouseY(nMouseY);
+    if (nItemIndex == -1) {
       return;
     }
 
-    gnEscMenuSelectedIndex = iVar1;
+    gnEscMenuSelectedIndex = nItemIndex;
 }
 
 static void __stdcall ClickMenuItem(D2UIMouseMsgStrc * pMsg) {
@@ -59121,13 +59121,13 @@ static void sHandleSliderDrag(int32_t nMouseX, int32_t nMouseY) {
 void __stdcall InputEscMenuMouseDown(D2UIMouseMsgStrc * pMsg) {
     uint32_t nMouseX;
     uint32_t nMouseY = (uint32_t)pMsg->uLParam.sMousePos.nMouseY;
-    uint32_t uVar1 = pMsg->uLParam.sMousePos.nMouseX;
+    uint32_t nMouseXPos = pMsg->uLParam.sMousePos.nMouseX;
     int32_t nHitIndex = sGetItemIndexFromMouseY(nMouseY);
     if (nHitIndex != -1) {
       gnEscMenuSelectedIndex = nHitIndex;
     }
 
-    sHandleSliderDrag(uVar1, nMouseY);
+    sHandleSliderDrag(nMouseXPos, nMouseY);
     gbEscMenuSliderDragging = 1;
     pMsg->bHandled = 1;
     pMsg->dwResult = 0;

@@ -335,16 +335,16 @@ void __stdcall DrawHelpButtonTooltip() {
 
     uint16_t* pKeyDescPrimary = D2Lang::StrTable::strtable::GetLocaleString(0x1051);
     D2Lang::Unicode::UNISYS::strcpy(wszTooltip, pKeyDescPrimary);
-    uint16_t uVar1 = CmdTbl::GetKeyForCommand(6, 1);
-    if (uVar1 != 0xffff) {
+    uint16_t nKeyCode = CmdTbl::GetKeyForCommand(6, 1);
+    if (nKeyCode != 0xffff) {
       memset(wszKeyLine, 0, sizeof(wszKeyLine));
       pKeyDescPrimary = CmdTbl::GetKeyDescForCommand(6, 1);
       D2Lang::Unicode::UNISYS::sprintf(0x1e, wszKeyLine, D2Lang::StrTable::strtable::GetLocaleString(0x1052), pKeyDescPrimary);
       D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, wszKeyLine);
     }
 
-    uVar1 = CmdTbl::GetKeyForCommand(6, 0);
-    if (uVar1 != 0xffff) {
+    nKeyCode = CmdTbl::GetKeyForCommand(6, 0);
+    if (nKeyCode != 0xffff) {
       memset(wszKeyLine, 0, sizeof(wszKeyLine));
       pKeyDescPrimary = CmdTbl::GetKeyDescForCommand(6, 0);
       D2Lang::Unicode::UNISYS::sprintf(0x1e, wszKeyLine, D2Lang::StrTable::strtable::GetLocaleString(0x1052), pKeyDescPrimary);

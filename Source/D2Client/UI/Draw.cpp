@@ -72,16 +72,16 @@ void __fastcall AdjustMemoryBudget(D2PoolManagerStrc * pMemory, int32_t bInitSpr
       exit(-1);
     }
 
-    uint32_t uVar1;
-    uVar1 = pStormGlobal->dwTotalPhysicalMemory;
-    if (uVar1 < 0x167d000) {
-      fPhysMemMB = (float)uVar1;
+    uint32_t dwPhysicalMemory;
+    dwPhysicalMemory = pStormGlobal->dwTotalPhysicalMemory;
+    if (dwPhysicalMemory < 0x167d000) {
+      fPhysMemMB = (float)dwPhysicalMemory;
       Fog::Src::LogManager::LogFileWriteStringToFile("This machine doesn\'t have enough physical memory (> %.2f MB) for minimal performance!", (double)(fPhysMemMB * 9.5367431640625e-7));
       exit(-1);
     }
 
     uint32_t dwAvailMemOverride;
-    dwAvailMemOverride = uVar1 - 0xb00000;
+    dwAvailMemOverride = dwPhysicalMemory - 0xb00000;
     uint32_t dwCelCacheSize;
     dwCelCacheSize = dwAvailMemOverride * 10 / 100;
     dwCelCacheSize = min(max(dwCelCacheSize, 0x300000), 0x500000); // steer-ok: windef.h min/max macros

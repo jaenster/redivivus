@@ -1387,7 +1387,7 @@ static BOOL __stdcall sCalcAttackRateBonus(int * pnAttackRate, int32_t * pnColor
 }
 
 // 1.14d mac: 000e74af
-void __fastcall CalcAttackRateForWeapon(D2UnitStrc * pUnit, int * pnAttackRate, uint32_t * pnColor, int32_t * param_1, uint32_t dwParam1, int32_t nSkillLevel, D2SkillStrc * pSkill, uint32_t dwParam2, D2UnitStrc * pUnit2) {
+void __fastcall CalcAttackRateForWeapon(D2UnitStrc * pUnit, int * pnAttackRate, uint32_t * pnColor, int32_t * pnValue, uint32_t dwParam1, int32_t nSkillLevel, D2SkillStrc * pSkill, uint32_t dwParam2, D2UnitStrc * pUnit2) {
     sCalcAttackRateBonus(pnAttackRate, (int32_t*)pnColor, nSkillLevel, pSkill, pUnit2, pUnit);
 }
 
@@ -1654,8 +1654,8 @@ static BOOL __stdcall sCalcDualWieldDamage(D2UnitStrc * pUnit2, int32_t * pdwPar
 
 
 
-static void __stdcall sCalcDualWieldDmg(D2SkillStrc * pSkill, int32_t * param_1, D2UnitStrc * pUnit, int32_t * pdwParam1, int32_t * pdwParam2, int32_t * pdwParam3, int32_t pUnit2) {
-    sCalcDualWieldDamage(pUnit, pdwParam1, pdwParam2, nullptr, pdwParam3, param_1, nullptr, pSkill, CalcAttackRateForWeapon, 0, pUnit2);
+static void __stdcall sCalcDualWieldDmg(D2SkillStrc * pSkill, int32_t * pnValue, D2UnitStrc * pUnit, int32_t * pdwParam1, int32_t * pdwParam2, int32_t * pdwParam3, int32_t pUnit2) {
+    sCalcDualWieldDamage(pUnit, pdwParam1, pdwParam2, nullptr, pdwParam3, pnValue, nullptr, pSkill, CalcAttackRateForWeapon, 0, pUnit2);
 }
 
 // 1.14d mac: 000e545f
@@ -2796,8 +2796,8 @@ static void __stdcall sDescLineDAppendDuration(uint16_t * wszText, int32_t nMonS
       return;
     }
 
-    uint8_t bVar1 = GAME::Game::GetDificulity();
-    uint32_t nDifficultyIdx = (uint32_t)bVar1;
+    uint8_t nDifficulty = GAME::Game::GetDificulity();
+    uint32_t nDifficultyIdx = (uint32_t)nDifficulty;
     memset(&sMonStats, 0, sizeof(sMonStats));
     BOOL BVar2 = D2Common::DATATBLS::MonsterTbls::CalcLevelScaledStats(nMonStatsId, GAME::Game::GetLadderOrGameType(), nDifficultyIdx, pMonStatsTxt->aLevel[nDifficultyIdx], 1, &sMonStats);
     if (!BVar2) {

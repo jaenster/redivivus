@@ -6229,7 +6229,7 @@ void __stdcall ShowTalkDialog(uint16_t nTitleStringId, int32_t nSpeechIdx) {
     D2UnitStrc* pPlayerUnit_lcl;
     D2UnitStrc* pSocketedItem;
     int nMsgLoopIdx;
-    int32_t iVar1;
+    int32_t nEnabled;
     POINT sDialogPos;
     fpDialogFunc pfnShowCurrentGossip;
     fpDialogFunc pfnShowSelectedOption;
@@ -6252,14 +6252,14 @@ void __stdcall ShowTalkDialog(uint16_t nTitleStringId, int32_t nSpeechIdx) {
     Dialog::AddStringData(gNpcMenuState.pGossipDialog, D2Lang::StrTable::strtable::GetLocaleString(nTitleStringId), 0x15, 0, 4, 1, 0, 0);
     D2SCmdPresetTalkMessageListStrc* pMsgLog = Text::GetOverheadGlobalPointer();
     if (!pMsgLog) {
-      iVar1 = 1;
+      nEnabled = 1;
       uint32_t dwEnabledArg = 1;
       nErrorLine = 0;
       uint32_t dwColorArg = 0;
       dwFontArg = 0xf;
       fpDialogFunc pfnMercOnClick = MercDrawCallback1;
       uint16_t* pszDialogLine = D2Lang::StrTable::strtable::GetLocaleString(0xd48);
-      Dialog::AddStringData(gNpcMenuState.pGossipDialog, pszDialogLine, dwFontArg, dwColorArg, nErrorLine, dwEnabledArg, pfnMercOnClick, iVar1);
+      Dialog::AddStringData(gNpcMenuState.pGossipDialog, pszDialogLine, dwFontArg, dwColorArg, nErrorLine, dwEnabledArg, pfnMercOnClick, nEnabled);
     } else {
       uint16_t nSoundId;
       nErrorLine = D2Common::Text::CountMessagesOfType2(pMsgLog);
@@ -6281,9 +6281,9 @@ void __stdcall ShowTalkDialog(uint16_t nTitleStringId, int32_t nSpeechIdx) {
       }
 
       if (gNpcMenuState.nCurrentInteractedNpcClassId == 0xc9) {
-        iVar1 = 1;
+        nEnabled = 1;
         pfnShowGossip = ShowGossipDialog;
-        Dialog::AddStringData(gNpcMenuState.pGossipDialog, D2Lang::StrTable::strtable::GetLocaleString(0xd40), 0xf, 0, 0, 1, pfnShowGossip, iVar1);
+        Dialog::AddStringData(gNpcMenuState.pGossipDialog, D2Lang::StrTable::strtable::GetLocaleString(0xd40), 0xf, 0, 0, 1, pfnShowGossip, nEnabled);
       }
       if (gNpcMenuState.nCurrentInteractedNpcClassId == 0x109 || gNpcMenuState.nCurrentInteractedNpcClassId == 0xf4 || gNpcMenuState.nCurrentInteractedNpcClassId == 0xf5 || gNpcMenuState.nCurrentInteractedNpcClassId == 0x208 || gNpcMenuState.nCurrentInteractedNpcClassId == 0xf6) {
         pPlayerUnit_lcl = UNIT::Player::GetPlayerUnitUI();
@@ -6293,9 +6293,9 @@ void __stdcall ShowTalkDialog(uint16_t nTitleStringId, int32_t nSpeechIdx) {
             if (pSocketedItem) {
               dwFontArg = D2Common::ITEMS::Items::GetItemsTxtCode(pSocketedItem);
               if (dwFontArg == 0x20786f62) {
-                iVar1 = 1;
+                nEnabled = 1;
                 pfnShowIntroduce = ShowIntroduceDialog;
-                Dialog::AddStringData(gNpcMenuState.pGossipDialog, D2Lang::StrTable::strtable::GetLocaleString(0x8b7), 0xf, 0, 0, 1, pfnShowIntroduce, iVar1);
+                Dialog::AddStringData(gNpcMenuState.pGossipDialog, D2Lang::StrTable::strtable::GetLocaleString(0x8b7), 0xf, 0, 0, 1, pfnShowIntroduce, nEnabled);
                 break;
               }
             }
@@ -6303,14 +6303,14 @@ void __stdcall ShowTalkDialog(uint16_t nTitleStringId, int32_t nSpeechIdx) {
         }
       }
 
-      iVar1 = 1;
+      nEnabled = 1;
       uint32_t dwEnabledArg = 1;
       nErrorLine = 0;
       uint32_t dwColorArg = 0;
       dwFontArg = 0xf;
       fpDialogFunc pfnMercOnClick = MercDrawCallback1;
       uint16_t* pszDialogLine = D2Lang::StrTable::strtable::GetLocaleString(0xd48);
-      Dialog::AddStringData(gNpcMenuState.pGossipDialog, pszDialogLine, dwFontArg, dwColorArg, nErrorLine, dwEnabledArg, pfnMercOnClick, iVar1);
+      Dialog::AddStringData(gNpcMenuState.pGossipDialog, pszDialogLine, dwFontArg, dwColorArg, nErrorLine, dwEnabledArg, pfnMercOnClick, nEnabled);
     }
 }
 

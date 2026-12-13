@@ -27,7 +27,7 @@ void __stdcall UpdateGlobalAlwaysRun();
 void __stdcall DrawButton(int32_t nFrameNumber, int32_t nPositionX, int32_t nPositionY);
 BOOL __stdcall IsLeftScreenOpen();
 BOOL __stdcall IsRightScreenOpen();
-int __fastcall Unknown1(int param_1);
+int __fastcall Unknown1(int bCheckTradeFlag);
 void __stdcall InputMiniPanelMouseUp(struct D2UIMouseMsgStrc * pMsg);
 void __stdcall InputMiniPanelMouseDown(struct D2UIMouseMsgStrc * pMsg);
 void __stdcall Init();

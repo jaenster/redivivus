@@ -288,9 +288,9 @@ int __thiscall OnMouseDown(::SpinnerImplementation * pThis, D2UIMouseMsgStrc * p
       return 1;
     }
 
-    uint32_t uVar1 = LOWORD(pMsg->uLParam.nLParam); // steer-ok: windef.h LOWORD, both words are read again here
+    uint32_t nCursorX = LOWORD(pMsg->uLParam.nLParam); // steer-ok: windef.h LOWORD, both words are read again here
     uint32_t nCursorY = HIWORD(pMsg->uLParam.nLParam); // steer-ok: windef.h HIWORD
-    if ((int)uVar1 > pThis->nDownButtonX && (int)uVar1 < pThis->nButtonWidth + pThis->nDownButtonX && (int)nCursorY > pThis->nDownButtonY - pThis->nButtonHeight && (int)nCursorY < pThis->nDownButtonY) {
+    if ((int)nCursorX > pThis->nDownButtonX && (int)nCursorX < pThis->nButtonWidth + pThis->nDownButtonX && (int)nCursorY > pThis->nDownButtonY - pThis->nButtonHeight && (int)nCursorY < pThis->nDownButtonY) {
       dwNow = GetTickCount();
       pThis->dwPressStartTick = dwNow;
       pThis->bDownPressed = 1;
