@@ -1643,8 +1643,8 @@ void __fastcall TeleportUnitToPosition(D2UnitStrc * pUnit, int32_t nX, int32_t n
           D2Common::DUNGEON::Dungeon::UpdatePops(pRoom, nXSaved, nY, (uint32_t)(pCurrentRoom != pRoom));
           eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
           bNoPer = D2Common::DATATBLS::LvlTbls::GetNoPer(eLevelId);
-          BOOL bNotVar1 = !bNoPer;
-          D2gfx::D2GFX::SetPerspectiveCapable(bNotVar1);
+          BOOL bPerspectiveCapable = !bNoPer;
+          D2gfx::D2GFX::SetPerspectiveCapable(bPerspectiveCapable);
           if (pCurrentRoom) {
             eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pCurrentRoom);
 #if D2_ARCH_X86
@@ -2073,11 +2073,11 @@ static void RemoveObject(int32_t nUnitGUID, eD2UnitType eUnitType, D2UnitStrc * 
     }
 
     while (UnitGetId(pUnit) != nUnitGUID || UnitGetType(pUnit) != eUnitType) {
-      D2UnitStrc** ppDVar1;
-      ppDVar1 = &pUnit->pListNext;
+      D2UnitStrc** ppListNext;
+      ppListNext = &pUnit->pListNext;
       pPrevUnit = pUnit;
-      pUnit = *ppDVar1;
-      if (!*ppDVar1) {
+      pUnit = *ppListNext;
+      if (!*ppListNext) {
         return;
       }
     }

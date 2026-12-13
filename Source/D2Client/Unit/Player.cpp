@@ -909,15 +909,15 @@ static void sInteractWithUnit(D2UnderMouseStrc * pUnderMouse, int32_t nTargetGUI
     }
 
     UnitMode::ExecuteSkillAction(pUnderMouse->nAttackActionType, pUnderMouse->pPlayer, 0, nTargetGUID, 0);
-    D2UnitStrc* pDVar1 = pUnderMouse->pPlayer;
-    if (!(pDVar1 && UnitGetType(pDVar1) == UNIT_PLAYER && pDVar1->pUnitData.pUnitDataPlayer)) {
+    D2UnitStrc* pPlayerUnit = pUnderMouse->pPlayer;
+    if (!(pPlayerUnit && UnitGetType(pPlayerUnit) == UNIT_PLAYER && pPlayerUnit->pUnitData.pUnitDataPlayer)) {
       return;
     }
 
-    pDVar1->pUnitData.pUnitDataPlayer->bHasPendingInteract = 1;
-    pDVar1->pUnitData.pUnitDataPlayer->eQueuedSkillId = 0x13;
-    pDVar1->pUnitData.pUnitDataPlayer->eTargetUnitType = 0;
-    pDVar1->pUnitData.pUnitDataPlayer->nTargetUnitGUID = nTargetGUID;
+    pPlayerUnit->pUnitData.pUnitDataPlayer->bHasPendingInteract = 1;
+    pPlayerUnit->pUnitData.pUnitDataPlayer->eQueuedSkillId = 0x13;
+    pPlayerUnit->pUnitData.pUnitDataPlayer->eTargetUnitType = 0;
+    pPlayerUnit->pUnitData.pUnitDataPlayer->nTargetUnitGUID = nTargetGUID;
 }
 
 void __fastcall InteractAtTarget(D2UnitStrc * pTargetUnit) {
@@ -1928,7 +1928,7 @@ int __fastcall ClickMap(int32_t clickType, int32_t nX, int32_t nY, uint16_t mous
 
 uint8_t __stdcall GetWeaponTypeForAnimation(D2UnitStrc * pPlayerUnit, D2UnitStrc * pUnit) {
     D2UnitStrc* pLeftArmItem;
-    BOOL BVar1;
+    BOOL bIsTwoHanded;
     D2InventoryStrc* pPlayerInventory;
     int32_t eBodyLoc = D2Common::ITEMS::Items::GetBodyLocation(pUnit);
     if (eBodyLoc == BODYLOC_L_ARM || eBodyLoc == BODYLOC_R_ARM) {
@@ -1937,10 +1937,10 @@ uint8_t __stdcall GetWeaponTypeForAnimation(D2UnitStrc * pPlayerUnit, D2UnitStrc
       pRightArmItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pPlayerInventory, 4);
       pLeftArmItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pPlayerInventory, 5);
       if (pRightArmItem && pLeftArmItem) {
-        BVar1 = D2Common::ITEMS::Items::IsTwoHanded(pRightArmItem);
-        if (!BVar1) {
-          BVar1 = D2Common::ITEMS::Items::IsTwoHanded(pLeftArmItem);
-          if (!BVar1) {
+        bIsTwoHanded = D2Common::ITEMS::Items::IsTwoHanded(pRightArmItem);
+        if (!bIsTwoHanded) {
+          bIsTwoHanded = D2Common::ITEMS::Items::IsTwoHanded(pLeftArmItem);
+          if (!bIsTwoHanded) {
             pRightArmItem = D2Common::INVENTORY::Inventory::GetEquipedWeapon(pPlayerInventory);
             if (pUnit != pRightArmItem) {
               return '\x06';
@@ -1962,7 +1962,7 @@ void __fastcall HandlePlayerDeath(D2SCmdSynchDeadBodyStrc * pDeathMsg) {
     uint8_t nDirection;
     int32_t nTmpPos;
     D2RoomStrc* pRoom;
-    BOOL BVar2;
+    BOOL bCollisionOk;
     D2UnitStrc* pItem;
     D2UnitStrc* pItemOwner;
     uint32_t nUnitGUID;
@@ -1994,8 +1994,8 @@ void __fastcall HandlePlayerDeath(D2SCmdSynchDeadBodyStrc * pDeathMsg) {
       pDynamicPath = pKillerOrCorpse->pPath.pDynamicPath;
       D2Common::PATH::DynamicPath::SetMoveTestCollisionMask(pDynamicPath, 0);
       D2Common::PATH::DynamicPath::SetUnitCollisionPattern(pKillerOrCorpse, 5);
-      BVar2 = D2Common::PATH::Path::GetCollisionMaskAt(pDynamicPath, pKillerOrCorpse, D2Common::Units::UnitGetRoom(pUnit), D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit));
-      if (!BVar2) {
+      bCollisionOk = D2Common::PATH::Path::GetCollisionMaskAt(pDynamicPath, pKillerOrCorpse, D2Common::Units::UnitGetRoom(pUnit), D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit));
+      if (!bCollisionOk) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xaba);
         exit(-1);
       }
