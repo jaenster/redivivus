@@ -38,6 +38,11 @@ else()
     set(D2_LINUX_CC_FLAGS -fpascal-strings -Wno-writable-strings -ferror-limit=0)
     set(D2_LINUX_SHORTEN_FLAGS -Wshorten-64-to-32)
 endif()
+# VC8 knew no type-based aliasing, and the decompiled code reads one record through another's
+# type (Storm's list links as each element's own fields, 16-bit stores into 32-bit flags). An
+# optimised build (-O2, both compilers) would reorder those accesses: SComp's Huffman tree then
+# faults. Like -fwrapv, this keeps the original's semantics; at -O0 it changes nothing.
+list(APPEND D2_LINUX_CC_FLAGS -fno-strict-aliasing)
 
 if(CMAKE_SYSTEM_PROCESSOR MATCHES "^(aarch64|arm64)$")
     set(D2_LINUX_ARCH ARM64)
