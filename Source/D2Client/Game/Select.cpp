@@ -297,9 +297,9 @@ static void sSetSelectedUnitI(D2UnitStrc * pUnit) {
             D2MonStats2Txt* pMonStats2 = D2Common::DATATBLS::MonsterTbls::MonStatsGetMonStats2(nClassId);
             if (pMonStats2 && !(pMonStats->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0]) && pMonStats->Align != 1 && pMonStats2->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[1]) {
               if (!(pMonStats2->aFlagBytes[2] & (uint8_t)Fog::BitBuffer::gadwBitMasks[1])) {
-                gnSelectConstant13_X = nClassId;
+                gnSelectConstant13_Y = nClassId;
               }
-              gnSelectConstant13_Y = nClassId;
+              gnSelectConstant13_X = nClassId;
             }
           }
         }
