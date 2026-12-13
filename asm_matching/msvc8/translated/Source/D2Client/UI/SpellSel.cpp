@@ -1295,22 +1295,22 @@ void __stdcall DrawSkilltreeBackground(DC6 * pDC6, int32_t nSkillTreeTab) {
     sGfxData.pDC6 = pDC6;
     sGfxData.nDirection = 0;
     sGfxData.nFrameNumber = 0;
-    D2gfx::D2GFX::DrawImage(&sGfxData, ui::ScreenSizeX - Inv::gnPanelOffsetX - 0x140, Inv::gnPanelOffsetY - 0xe0 + Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, ui::ScreenSizeX - Inv::gnPanelOffsetX - 0x140, Inv::ScreenSizeY + Inv::gnPanelOffsetY - 0xe0, -1, DRAW_SOLID, nullptr);
     sGfxData.nFrameNumber = 1;
-    D2gfx::D2GFX::DrawImage(&sGfxData, ui::ScreenSizeX - Inv::gnPanelOffsetX - 0x40, Inv::gnPanelOffsetY - 0xe0 + Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, ui::ScreenSizeX - Inv::gnPanelOffsetX - 0x40, Inv::ScreenSizeY + Inv::gnPanelOffsetY - 0xe0, -1, DRAW_SOLID, nullptr);
     sGfxData.nFrameNumber = 2;
-    D2gfx::D2GFX::DrawImage(&sGfxData, ui::ScreenSizeX - Inv::gnPanelOffsetX - 0x140, Inv::gnPanelOffsetY - 0x30 + Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, ui::ScreenSizeX - Inv::gnPanelOffsetX - 0x140, Inv::ScreenSizeY + Inv::gnPanelOffsetY - 0x30, -1, DRAW_SOLID, nullptr);
     sGfxData.nFrameNumber = 3;
-    D2gfx::D2GFX::DrawImage(&sGfxData, ui::ScreenSizeX - Inv::gnPanelOffsetX - 0x40, Inv::gnPanelOffsetY - 0x30 + Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, ui::ScreenSizeX - Inv::gnPanelOffsetX - 0x40, Inv::ScreenSizeY + Inv::gnPanelOffsetY - 0x30, -1, DRAW_SOLID, nullptr);
     int nBaseFrame = nSkillTreeTab * 4;
     sGfxData.nFrameNumber = nBaseFrame;
-    D2gfx::D2GFX::DrawImage(&sGfxData, ui::ScreenSizeX - Inv::gnPanelOffsetX - 0x140, Inv::gnPanelOffsetY - 0xe0 + Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, ui::ScreenSizeX - Inv::gnPanelOffsetX - 0x140, Inv::ScreenSizeY + Inv::gnPanelOffsetY - 0xe0, -1, DRAW_SOLID, nullptr);
     sGfxData.nFrameNumber = nBaseFrame + 1;
-    D2gfx::D2GFX::DrawImage(&sGfxData, ui::ScreenSizeX - Inv::gnPanelOffsetX - 0x40, Inv::gnPanelOffsetY - 0xe0 + Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, ui::ScreenSizeX - Inv::gnPanelOffsetX - 0x40, Inv::ScreenSizeY + Inv::gnPanelOffsetY - 0xe0, -1, DRAW_SOLID, nullptr);
     sGfxData.nFrameNumber = nBaseFrame + 2;
-    D2gfx::D2GFX::DrawImage(&sGfxData, ui::ScreenSizeX - Inv::gnPanelOffsetX - 0x140, Inv::gnPanelOffsetY - 0x30 + Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, ui::ScreenSizeX - Inv::gnPanelOffsetX - 0x140, Inv::ScreenSizeY + Inv::gnPanelOffsetY - 0x30, -1, DRAW_SOLID, nullptr);
     sGfxData.nFrameNumber = nBaseFrame + 3;
-    D2gfx::D2GFX::DrawImage(&sGfxData, ui::ScreenSizeX - Inv::gnPanelOffsetX - 0x40, Inv::gnPanelOffsetY - 0x30 + Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, ui::ScreenSizeX - Inv::gnPanelOffsetX - 0x40, Inv::ScreenSizeY + Inv::gnPanelOffsetY - 0x30, -1, DRAW_SOLID, nullptr);
 }
 
 void __stdcall DrawSkillsWindowII() {
