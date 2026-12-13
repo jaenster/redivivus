@@ -3734,11 +3734,11 @@ static inline bool IsMessageUnhandled(uint16_t nMsgType) {
 uint16_t __fastcall FindNextUnhandledMessage(int16_t nMsgTypeToFind) {
     // Static local variables (originally global data)
     static int32_t gnNpcDialogOptionData_725c04 = 0x2; D2_STATIC_GUARD(gnNpcDialogOptionData_725c04, "D2Client::UI::npcmenu::FindNextUnhandledMessage::gnNpcDialogOptionData_725c04");
-    static uint16_t gNPCMenuMouseWheelOffsetY[6] = { 0x7b, 0x7e, 0x109, 0x0, 0x7d, 0x7e }; D2_STATIC_GUARD(gNPCMenuMouseWheelOffsetY, "D2Client::UI::npcmenu::FindNextUnhandledMessage::gNPCMenuMouseWheelOffsetY");
+    static uint16_t gNPCMenuMouseWheelOffsetY[8] = { 0x109, 0x0, 0x7b, 0x7e, 0x109, 0x0, 0x7d, 0x7e }; D2_STATIC_GUARD(gNPCMenuMouseWheelOffsetY, "D2Client::UI::npcmenu::FindNextUnhandledMessage::gNPCMenuMouseWheelOffsetY");
 
     for (int i = 0; i < gnNpcDialogOptionData_725c04; i++) {
-      if (gNPCMenuMouseWheelOffsetY[i * 4] == (uint16_t)nMsgTypeToFind) {
-        return gNPCMenuMouseWheelOffsetY[i * 4 + 1];
+      if (gNPCMenuMouseWheelOffsetY[i * 4 + 2] == (uint16_t)nMsgTypeToFind) {
+        return gNPCMenuMouseWheelOffsetY[i * 4 + 3];
       }
     }
 
