@@ -1239,7 +1239,12 @@ D2QServerClientContainerStrc * __fastcall QSrvAddClient(D2QServerStrc * pQServer
 }
 
 // Removes a client from the QServer by token ID. Finds the client in the token hash bucket, unlinks it from the chain, decrements the connection count, and frees the client structure.
+// 1.14d takes the bucket lock and then csClientLifecycle, the other order from every other path
+// (sServerThread and QSrvCloseRemoteConnection hold csClientLifecycle when they look a client up),
+// so the accept thread dropping its last reference here and the game thread closing a client in
+// the same bucket wait on each other for good. csClientLifecycle is taken first.
 static void __stdcall sRemoveClient(D2QServerStrc * pQServer, uint32_t nClientToken) {
+    EnterCriticalSection(&pQServer->csClientLifecycle);
     uint32_t nBucketIdx = nClientToken & pQServer->nClientHashMask;
     EnterCriticalSection(pQServer->pClientBucketLocks + nBucketIdx);
     D2QServerClientConnectionStrc* pPrevClient = nullptr;
@@ -1257,6 +1262,7 @@ static void __stdcall sRemoveClient(D2QServerStrc * pQServer, uint32_t nClientTo
       TraceError("", "[sRemoveClient]  Couldn\'t remove TCLIENT id = %d", nClientToken);
       Log("QSRV", "[sRemoveClient]  Couldn\'t remove TCLIENT id = %d", nClientToken);
       LeaveCriticalSection(pQServer->pClientBucketLocks + nBucketIdx);
+      LeaveCriticalSection(&pQServer->csClientLifecycle);
       return;
     }
 
@@ -1306,6 +1312,7 @@ static void __stdcall sRemoveClient(D2QServerStrc * pQServer, uint32_t nClientTo
     LeaveCriticalSection(&pQServer->csTokenHash);
     EnterCriticalSection(&pQServer->csClientLifecycle);
     sDecrementPerIpConnectionCount(pClientIp, pQServer);
+    LeaveCriticalSection(&pQServer->csClientLifecycle);
     LeaveCriticalSection(&pQServer->csClientLifecycle);
 }
 

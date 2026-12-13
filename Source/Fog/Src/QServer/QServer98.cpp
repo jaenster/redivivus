@@ -137,10 +137,15 @@ DWORD __stdcall sServerThread(D2QServerStrc * pQServer) {
         }
       }
       int nSelected = select(64, &sReadSet, nullptr, &sExceptSet, &tvTimeout);
+      // 1.14d drops each reference right after its lock, so a client whose last reference this
+      // is gets removed (csClientLifecycle) while the thread still holds the locks of the clients
+      // after it, which the game thread, holding csClientLifecycle in QSrvCloseRemoteConnection,
+      // may be waiting for. Every lock is let go before any reference is dropped.
       for (int j = 0; j < nCount; ++j) {
-        pClient = aScannedClients[j];
-        LeaveCriticalSection(&pClient->clientLock);
-        RemoveClientAndClearLog(pQServer, pClient);
+        LeaveCriticalSection(&aScannedClients[j]->clientLock);
+      }
+      for (int j = 0; j < nCount; ++j) {
+        RemoveClientAndClearLog(pQServer, aScannedClients[j]);
       }
       if (!nSelected) {
         EnterCriticalSection(&pQServer->csClientLifecycle);
