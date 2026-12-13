@@ -1347,7 +1347,7 @@ static BOOL __stdcall sMatchSubTileTypes(int32_t nRoomX, int32_t nRoomY, D2DrlgW
 
 // Iterates all substitution groups in a DRLG level-sub file and attempts to place each group's tile pattern on the outdoor room grid. Act 1: sweeps interior grid positions, applies overlap-checked tiles directly. Act 2: matches tile types and applies a randomly selected variant (using pSubTxt probability and the room seed) at each matching grid cell. Writes tile data via ApplyLvlSubTileData.
 void __stdcall CheckAll(D2DrlgWallLayerGridsStrc * pWallLayerGrids, D2LvlSubTxt * pSubTxt) {
-    D2SeedStrc tSeed;
+    D2SeedStrc sSeed;
     BOOL bOverlapOk;
     int nMaxX;
     uint32_t nVariantIdx;
@@ -1385,9 +1385,9 @@ void __stdcall CheckAll(D2DrlgWallLayerGridsStrc * pWallLayerGrids, D2LvlSubTxt 
               for (nColIter = 0; nColIter < nMaxX; nColIter++) {
                 bOverlapOk = sMatchSubTileTypes(nColIter, nRowIter, pWallLayerGrids, pSubTxt, pGroupEntry);
                 if (bOverlapOk) {
-                  tSeed = D2_SEED_NEXT(pRoomExWall->sSeed);
-                  pRoomExWall->sSeed = tSeed;
-                  if (pSubTxt->Prob[pWallLayerGrids->nSubTypeIndex] < (int)(tSeed.nSeedLow % 100)) {
+                  sSeed = D2_SEED_NEXT(pRoomExWall->sSeed);
+                  pRoomExWall->sSeed = sSeed;
+                  if (pSubTxt->Prob[pWallLayerGrids->nSubTypeIndex] < (int)(sSeed.nSeedLow % 100)) {
                     nVariantIdx = pGroupEntry[5];
                     nVariantIdx = D2_SeedRollLimited(&pRoomExWall->sSeed, nVariantIdx);
                     ApplyLvlSubTileData(pMemory, nColIter, nRowIter, pWallLayerGrids, pGroupEntry, pSubTxt, (pGroupEntry[2] + 1) * (nVariantIdx + 1));

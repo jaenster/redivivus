@@ -1556,7 +1556,7 @@ uint32_t __stdcall GetItemsTxtGemApplyType(D2UnitStrc * pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf3d);
       exit(-1);
     } else {
-      uint32_t uApplyType;
+      uint32_t nApplyType;
       if (UnitGetType(pUnit) != UNIT_ITEM) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf3e);
         exit(-1);
@@ -1564,8 +1564,8 @@ uint32_t __stdcall GetItemsTxtGemApplyType(D2UnitStrc * pUnit) {
 
       {
         int nClassId = UnitGetClass(pUnit);
-        uApplyType = GetGemApplyType(nClassId);
-        return uApplyType;
+        nApplyType = GetGemApplyType(nClassId);
+        return nApplyType;
       }
     }
 }
