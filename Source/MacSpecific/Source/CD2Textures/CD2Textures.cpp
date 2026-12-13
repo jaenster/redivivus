@@ -31,31 +31,31 @@ void CD2TEXTURES_Construct(::CD2Textures * pThis, int nMaxWidth, int nMaxHeight,
     pThis->nTextureOverhead = nTextureOverhead;
     pThis->nMemoryBudget = nMemoryBudget;
     pThis->nNodeCount = 0x800;
-    D2TextureNodeStrc* pDVar1 = (D2TextureNodeStrc*)D2_ALLOC_AT(0x800 * sizeof(D2TextureNodeStrc), "/Users/bclemetson/dev/diablo2/Diablo2/Source/DiabloAll/../MacSpecific/Source/CD2Textures/CD2Textures.cpp", 0x69);
-    pThis->pNodes = pDVar1;
-    Storm::Source::SMem::SMemZero(pDVar1, 0x800 * sizeof(D2TextureNodeStrc));
+    D2TextureNodeStrc* pNodeArray = (D2TextureNodeStrc*)D2_ALLOC_AT(0x800 * sizeof(D2TextureNodeStrc), "/Users/bclemetson/dev/diablo2/Diablo2/Source/DiabloAll/../MacSpecific/Source/CD2Textures/CD2Textures.cpp", 0x69);
+    pThis->pNodes = pNodeArray;
+    Storm::Source::SMem::SMemZero(pNodeArray, 0x800 * sizeof(D2TextureNodeStrc));
     pThis->pUsedTail = 0;
     pThis->pUsedHead = 0;
     pThis->pFreeHead = pThis->pNodes;
     pThis->pNodes->pPrev = 0;
     pThis->pFreeHead->pNext = pThis->pNodes + 1;
     pThis->pFreeHead->nId = 1;
-    pDVar1 = pThis->pNodes;
+    pNodeArray = pThis->pNodes;
     int nEntries = pThis->nNodeCount;
     int nLastIndex = nEntries - 1;
     if (1 < nLastIndex) {
-      int iVar2;
-      iVar2 = 1;
+      int nIndex;
+      nIndex = 1;
       do {
-        pDVar1[iVar2].pPrev = &pDVar1[iVar2 - 1];
-        pDVar1[iVar2].pNext = &pDVar1[iVar2 + 1];
-        iVar2++;
-        pDVar1[iVar2 - 1].nId = iVar2;
-      } while (iVar2 < nLastIndex);
+        pNodeArray[nIndex].pPrev = &pNodeArray[nIndex - 1];
+        pNodeArray[nIndex].pNext = &pNodeArray[nIndex + 1];
+        nIndex++;
+        pNodeArray[nIndex - 1].nId = nIndex;
+      } while (nIndex < nLastIndex);
     }
 
-    pThis->pFreeTail = pDVar1 + nLastIndex;
-    pDVar1[nLastIndex].pPrev = pDVar1 + nEntries - 2;
+    pThis->pFreeTail = pNodeArray + nLastIndex;
+    pNodeArray[nLastIndex].pPrev = pNodeArray + nEntries - 2;
     pThis->pFreeTail->pNext = 0;
     pThis->pFreeTail->nId = nEntries;
     pThis->nUsedBytes = 0;
@@ -146,47 +146,47 @@ void _CD2Textures_D2(::CD2Textures * pThis) {
 int CreateTexture(::CD2Textures * pThis, void * pPixels, int nWidth, int nHeight, int nOwnerType, void * pOwner, int nOwnerIndex, intptr_t nOwnerKey) {
     int nPow2Width;
     int nPow2Height;
-    int iVar2 = 2;
+    int nFreeMemory = 2;
     do {
-      nPow2Width = iVar2;
-      iVar2 = nPow2Width * 2;
+      nPow2Width = nFreeMemory;
+      nFreeMemory = nPow2Width * 2;
     } while (nPow2Width < nWidth);
 
-    iVar2 = 1;
+    nFreeMemory = 1;
     do {
-      nPow2Height = iVar2;
-      iVar2 = nPow2Height * 2;
+      nPow2Height = nFreeMemory;
+      nFreeMemory = nPow2Height * 2;
     } while (nPow2Height < nHeight);
 
-    iVar2 = pThis->vptr->GetFreeMemory(pThis, true);
-    int iVar4 = nPow2Height * nPow2Width * pThis->nBytesPerPixel + pThis->nTextureOverhead;
-    while (iVar2 < iVar4) {
+    nFreeMemory = pThis->vptr->GetFreeMemory(pThis, true);
+    int nTextureBytes = nPow2Height * nPow2Width * pThis->nBytesPerPixel + pThis->nTextureOverhead;
+    while (nFreeMemory < nTextureBytes) {
       CD2TEXTURES_ReleaseEntry(pThis, nullptr);
-      iVar2 = pThis->vptr->GetFreeMemory(pThis, true);
+      nFreeMemory = pThis->vptr->GetFreeMemory(pThis, true);
     }
 
-    ::CD2Textures* pCVar5 = pThis;
+    ::CD2Textures* pTextures = pThis;
     D2TextureNodeStrc* pEntry = CD2TEXTURES_AllocEntry(pThis);
     if (!nOwnerType) {
       pEntry->nWidth = nPow2Width;
       pEntry->nHeight = nPow2Height;
-      CD2TEXTURES_SetEntryOwner(pCVar5, pEntry, 0, pOwner, nOwnerIndex, nOwnerKey);
+      CD2TEXTURES_SetEntryOwner(pTextures, pEntry, 0, pOwner, nOwnerIndex, nOwnerKey);
     } else {
-      pCVar5 = pThis;
+      pTextures = pThis;
       pThis->vptr->ConvertPixels(pThis, nPow2Width, nPow2Height, nWidth, nHeight, (BYTE*)pPixels);
       pEntry->nWidth = nPow2Width;
       pEntry->nHeight = nPow2Height;
-      CD2TEXTURES_SetEntryOwner(pCVar5, pEntry, nOwnerType, pOwner, nOwnerIndex, nOwnerKey);
+      CD2TEXTURES_SetEntryOwner(pTextures, pEntry, nOwnerType, pOwner, nOwnerIndex, nOwnerKey);
       pPixels = pThis->pStaging;
     }
 
     while (true) {
-      bool bVar1;
-      pCVar5 = pThis;
-      bVar1 = pThis->vptr->UploadTexture(pThis, pEntry, pPixels);
-      if (bVar1) {
-        pThis->nUsedBytes += iVar4;
-        CD2TEXTURES_ListAppend(pCVar5, &pThis->pUsedHead, &pThis->pUsedTail, pEntry);
+      bool bUploaded;
+      pTextures = pThis;
+      bUploaded = pThis->vptr->UploadTexture(pThis, pEntry, pPixels);
+      if (bUploaded) {
+        pThis->nUsedBytes += nTextureBytes;
+        CD2TEXTURES_ListAppend(pTextures, &pThis->pUsedHead, &pThis->pUsedTail, pEntry);
         return pEntry->nId;
       }
       if (!pThis->pUsedHead) {
@@ -196,8 +196,8 @@ int CreateTexture(::CD2Textures * pThis, void * pPixels, int nWidth, int nHeight
       CD2TEXTURES_ReleaseEntry(pThis, nullptr);
     }
 
-    void* pvVar3 = Fog::Src::ErrorManager::GetInstructionPointer();
-    fp_fatal("Unrecoverable internal error %08x line %d", pvVar3, 0x170);
+    void* pvInstructionPtr = Fog::Src::ErrorManager::GetInstructionPointer();
+    fp_fatal("Unrecoverable internal error %08x line %d", pvInstructionPtr, 0x170);
     return 0;
 }
 
@@ -206,18 +206,18 @@ int CreateTexture(::CD2Textures * pThis, void * pPixels, int nWidth, int nHeight
 // 1.14d mac: 002b1290
 void CD2TEXTURES_ReleaseEntry(::CD2Textures * pThis, D2TextureNodeStrc * pNode) {
     int nOwnerKind;
-    D2TextureNodeStrc* pDVar1;
-    pDVar1 = pThis->pUsedHead;
-    if (!pDVar1) {
+    D2TextureNodeStrc* pUsedFirst;
+    pUsedFirst = pThis->pUsedHead;
+    if (!pUsedFirst) {
       return;
     }
     if (!pNode) {
-      bool bVar2;
-      pNode = pDVar1;
-      if (pDVar1->bUsedLastFrame) {
+      bool bBound;
+      pNode = pUsedFirst;
+      if (pUsedFirst->bUsedLastFrame) {
         pNode = pThis->pUsedTail;
-        bVar2 = pThis->vptr->IsTextureBound(pThis, pNode);
-        if (bVar2) {
+        bBound = pThis->vptr->IsTextureBound(pThis, pNode);
+        if (bBound) {
           pNode = pNode->pPrev;
         }
       }
@@ -274,7 +274,7 @@ D2TextureNodeStrc * CD2TEXTURES_AllocEntry(::CD2Textures * pThis) {
 // Named from the Mac body: no Windows 1.14d twin (inlined there or Mac-only); description checked against this decompilation.
 // 1.14d mac: 002b13b8
 void CD2TEXTURES_SetEntryOwner(::CD2Textures * pThis, D2TextureNodeStrc * pNode, int nOwnerType, void * pOwner, int nOwnerIndex, intptr_t nOwnerKey) {
-    void* pvVar1;
+    void* pvInstructionPtr;
     pNode->nOwnerType = nOwnerType;
     switch (nOwnerType) {
       case 0:
@@ -283,8 +283,8 @@ void CD2TEXTURES_SetEntryOwner(::CD2Textures * pThis, D2TextureNodeStrc * pNode,
       case 1:
         pNode->pOwner = pOwner;
       if (*(short int*)((char*)pOwner + 0x42)) {
-        pvVar1 = Fog::Src::ErrorManager::GetInstructionPointer();
-        fp_fatal("Unrecoverable internal error %08x line %d", pvVar1, 0x34f);
+        pvInstructionPtr = Fog::Src::ErrorManager::GetInstructionPointer();
+        fp_fatal("Unrecoverable internal error %08x line %d", pvInstructionPtr, 0x34f);
         pOwner = pNode->pOwner;
       }
 
@@ -293,8 +293,8 @@ void CD2TEXTURES_SetEntryOwner(::CD2Textures * pThis, D2TextureNodeStrc * pNode,
       case 2:
         pNode->pOwner = pOwner;
       if (*(short int*)((char*)pOwner + 4)) {
-        pvVar1 = Fog::Src::ErrorManager::GetInstructionPointer();
-        fp_fatal("Unrecoverable internal error %08x line %d", pvVar1, 0x355);
+        pvInstructionPtr = Fog::Src::ErrorManager::GetInstructionPointer();
+        fp_fatal("Unrecoverable internal error %08x line %d", pvInstructionPtr, 0x355);
         pOwner = pNode->pOwner;
       }
 
@@ -305,8 +305,8 @@ void CD2TEXTURES_SetEntryOwner(::CD2Textures * pThis, D2TextureNodeStrc * pNode,
       pNode->nOwnerIndex = nOwnerIndex;
       pNode->nOwnerKey = nOwnerKey;
       if (*(int*)((char*)pOwner + nOwnerIndex * 8 + 4)) {
-        pvVar1 = Fog::Src::ErrorManager::GetInstructionPointer();
-        fp_fatal("Unrecoverable internal error %08x line %d", pvVar1, 0x35e);
+        pvInstructionPtr = Fog::Src::ErrorManager::GetInstructionPointer();
+        fp_fatal("Unrecoverable internal error %08x line %d", pvInstructionPtr, 0x35e);
         pOwner = pNode->pOwner;
         nOwnerIndex = pNode->nOwnerIndex;
       }
@@ -319,18 +319,18 @@ void CD2TEXTURES_SetEntryOwner(::CD2Textures * pThis, D2TextureNodeStrc * pNode,
 // Named from the Mac body: no Windows 1.14d twin (inlined there or Mac-only); description checked against this decompilation.
 // 1.14d mac: 002b14b4
 void CD2TEXTURES_ListAppend(::CD2Textures * pThis, D2TextureNodeStrc * * ppHead, D2TextureNodeStrc * * ppTail, D2TextureNodeStrc * pNode) {
-    void* pvVar1;
+    void* pvInstructionPtr;
     if (!pNode) {
-      pvVar1 = Fog::Src::ErrorManager::GetInstructionPointer();
-      fp_fatal("Unrecoverable internal error %08x line %d", pvVar1, 0x36f);
+      pvInstructionPtr = Fog::Src::ErrorManager::GetInstructionPointer();
+      fp_fatal("Unrecoverable internal error %08x line %d", pvInstructionPtr, 0x36f);
     }
     if (!ppHead) {
-      pvVar1 = Fog::Src::ErrorManager::GetInstructionPointer();
-      fp_fatal("Unrecoverable internal error %08x line %d", pvVar1, 0x370);
+      pvInstructionPtr = Fog::Src::ErrorManager::GetInstructionPointer();
+      fp_fatal("Unrecoverable internal error %08x line %d", pvInstructionPtr, 0x370);
     }
     if (!ppTail) {
-      pvVar1 = Fog::Src::ErrorManager::GetInstructionPointer();
-      fp_fatal("Unrecoverable internal error %08x line %d", pvVar1, 0x371);
+      pvInstructionPtr = Fog::Src::ErrorManager::GetInstructionPointer();
+      fp_fatal("Unrecoverable internal error %08x line %d", pvInstructionPtr, 0x371);
     }
     if (!*ppHead) {
       *ppHead = pNode;
@@ -369,18 +369,18 @@ void CD2TEXTURES_TouchEntry(::CD2Textures * pThis, int nTextureId) {
     CD2TEXTURES_ListAppend(pThis, ppHead, ppTail, pNode);
 }
 
-// Takes entry index param_4 (stride 0x30 into the array at +0x44), unlinks it from a doubly linked list given by head/tail pointers (fields +0x28/+0x2c), clears its links and returns the entry.
+// Takes entry index nIndex (stride 0x30 into the array at +0x44), unlinks it from a doubly linked list given by head/tail pointers (fields +0x28/+0x2c), clears its links and returns the entry.
 // Named from the Mac body: no Windows 1.14d twin (inlined there or Mac-only); description checked against this decompilation.
 // 1.14d mac: 002b1600
 D2TextureNodeStrc * CD2TEXTURES_ListRemove(::CD2Textures * pThis, D2TextureNodeStrc * * ppHead, D2TextureNodeStrc * * ppTail, int nIndex) {
-    void* pvVar3;
+    void* pvInstructionPtr;
     if (!ppHead) {
-      pvVar3 = Fog::Src::ErrorManager::GetInstructionPointer();
-      fp_fatal("Unrecoverable internal error %08x line %d", pvVar3, 0x38d);
+      pvInstructionPtr = Fog::Src::ErrorManager::GetInstructionPointer();
+      fp_fatal("Unrecoverable internal error %08x line %d", pvInstructionPtr, 0x38d);
     }
     if (!ppTail) {
-      pvVar3 = Fog::Src::ErrorManager::GetInstructionPointer();
-      fp_fatal("Unrecoverable internal error %08x line %d", pvVar3, 0x38e);
+      pvInstructionPtr = Fog::Src::ErrorManager::GetInstructionPointer();
+      fp_fatal("Unrecoverable internal error %08x line %d", pvInstructionPtr, 0x38e);
     }
 
     D2TextureNodeStrc* pEntry = 0;
@@ -388,28 +388,28 @@ D2TextureNodeStrc * CD2TEXTURES_ListRemove(::CD2Textures * pThis, D2TextureNodeS
       return pEntry;
     }
 
-    D2TextureNodeStrc* pDVar1 = pThis->pNodes;
-    pEntry = pDVar1 + nIndex;
+    D2TextureNodeStrc* pNodeArray = pThis->pNodes;
+    pEntry = pNodeArray + nIndex;
     if (!pEntry) {
-      pvVar3 = Fog::Src::ErrorManager::GetInstructionPointer();
-      fp_fatal("Unrecoverable internal error %08x line %d", pvVar3, 0x394);
+      pvInstructionPtr = Fog::Src::ErrorManager::GetInstructionPointer();
+      fp_fatal("Unrecoverable internal error %08x line %d", pvInstructionPtr, 0x394);
     }
 
-    if (!pDVar1[nIndex].pPrev) {
-      *ppHead = pDVar1[nIndex].pNext;
+    if (!pNodeArray[nIndex].pPrev) {
+      *ppHead = pNodeArray[nIndex].pNext;
     } else {
-      pDVar1[nIndex].pPrev->pNext = pDVar1[nIndex].pNext;
+      pNodeArray[nIndex].pPrev->pNext = pNodeArray[nIndex].pNext;
     }
 
-    D2TextureNodeStrc* pDVar2 = pDVar1[nIndex].pPrev;
-    if (!pDVar1[nIndex].pNext) {
-      *ppTail = pDVar2;
+    D2TextureNodeStrc* pPrevNode = pNodeArray[nIndex].pPrev;
+    if (!pNodeArray[nIndex].pNext) {
+      *ppTail = pPrevNode;
     } else {
-      pDVar1[nIndex].pNext->pPrev = pDVar2;
+      pNodeArray[nIndex].pNext->pPrev = pPrevNode;
     }
 
-    pDVar1[nIndex].pNext = 0;
-    pDVar1[nIndex].pPrev = 0;
+    pNodeArray[nIndex].pNext = 0;
+    pNodeArray[nIndex].pPrev = 0;
     return pEntry;
 }
 

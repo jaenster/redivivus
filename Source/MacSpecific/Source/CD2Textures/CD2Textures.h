@@ -165,7 +165,7 @@ void CD2TEXTURES_ReleaseById(::CD2Textures * pThis, int nTextureId); // 1.14d ma
 // Marks the entry as used, calls the vtable hook, unlinks the entry and re-appends it at the used-list tail (LRU touch).
 // Named from the Mac body: no Windows 1.14d twin (inlined there or Mac-only); description checked against this decompilation.
 void CD2TEXTURES_TouchEntry(::CD2Textures * pThis, int nTextureId); // 1.14d mac: 002b159e
-// Takes entry index param_4 (stride 0x30 into the array at +0x44), unlinks it from a doubly linked list given by head/tail pointers (fields +0x28/+0x2c), clears its links and returns the entry.
+// Takes entry index nIndex (stride 0x30 into the array at +0x44), unlinks it from a doubly linked list given by head/tail pointers (fields +0x28/+0x2c), clears its links and returns the entry.
 // Named from the Mac body: no Windows 1.14d twin (inlined there or Mac-only); description checked against this decompilation.
 struct D2TextureNodeStrc * CD2TEXTURES_ListRemove(::CD2Textures * pThis, struct D2TextureNodeStrc * * ppHead, struct D2TextureNodeStrc * * ppTail, int nIndex); // 1.14d mac: 002b1600
 void EndFrame(::CD2Textures * pThis); // 1.14d mac: 002b16de
