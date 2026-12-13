@@ -743,9 +743,9 @@ void __stdcall GetCoords(D2UnitStrc * pUnit, POINT * pPoint) {
       return;
     }
 
-    D2StaticPathStrc* pDVar1 = pUnit->pPath.pStaticPath;
-    pPoint->x = pDVar1->nPosX;
-    pPoint->y = pDVar1->nPosY;
+    D2StaticPathStrc* pStaticPathData = pUnit->pPath.pStaticPath;
+    pPoint->x = pStaticPathData->nPosX;
+    pPoint->y = pStaticPathData->nPosY;
 }
 
 void __stdcall GetScreenCoords(D2UnitStrc * pUnit, POINT * pPoint) {
@@ -765,9 +765,9 @@ void __stdcall GetScreenCoords(D2UnitStrc * pUnit, POINT * pPoint) {
       return;
     }
 
-    D2StaticPathStrc* pDVar1 = pUnit->pPath.pStaticPath;
-    pPoint->x = pDVar1->nScreenX;
-    pPoint->y = pDVar1->nScreenY;
+    D2StaticPathStrc* pStaticPathData = pUnit->pPath.pStaticPath;
+    pPoint->x = pStaticPathData->nScreenX;
+    pPoint->y = pStaticPathData->nScreenY;
 }
 
 void __fastcall SetTargetXYForWarp(D2UnitStrc * pUnit, int32_t nTargetX, int32_t nTargetY) {
@@ -2168,7 +2168,7 @@ int32_t __stdcall GetDefense(D2UnitStrc * pUnit) {
     int32_t nItemArmorPct;
     eD2States eHolyShieldState;
     int nSkillLvl;
-    D2SkillsTxt* pDVar4;
+    D2SkillsTxt* pSkillsTxt;
     int32_t nHolyShieldEcx;
     int32_t nHolyShieldEdx;
     D2StatListExStrc* pStatListEx;
@@ -2185,12 +2185,12 @@ int32_t __stdcall GetDefense(D2UnitStrc * pUnit) {
         eSkill = Stats::StatsEx::GetBaseStatValue(pStatListEx, UNITSTAT_modifierlist_skill, 0);
         nSkillLvl = Stats::StatsEx::GetBaseStatValue(pStatListEx, UNITSTAT_modifierlist_level, 0);
         if ((int)eSkill > 0 && nSkillLvl > 0) {
-          pDVar4 = Skills::GetLine(eSkill);
-          if (pDVar4) {
+          pSkillsTxt = Skills::GetLine(eSkill);
+          if (pSkillsTxt) {
             pStatListEx = 0;
             INVENTORY::Inventory::GetEquippedShield(pUnit->pInventory, (D2UnitStrc**)&pStatListEx);
             if ((D2UnitStrc*)pStatListEx) {
-              nDexBonus += Skills::D2GetSkillCalc(pUnit, pDVar4->calc[0], eSkill, nSkillLvl);
+              nDexBonus += Skills::D2GetSkillCalc(pUnit, pSkillsTxt->calc[0], eSkill, nSkillLvl);
             }
           }
         }

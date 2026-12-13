@@ -5834,17 +5834,17 @@ __attribute__((noinline)) inline uint32_t __fastcall RandomRandomNumberSelector(
     // 0045c3e0 has; only the TU that copy comes from selects it, so no other TU's symbol phase moves
     return D2_SeedRollLimited(pSeed, (int)nModulo);
 #else
-    uint32_t DVar1;
+    uint32_t nSeedRoll;
     if ((int)nModulo <= 0) {
       return 0;
     }
     if (nModulo & nModulo - 1) {
-      DVar1 = D2_SeedRoll(pSeed);
-      return (uint32_t)(DVar1 % nModulo);
+      nSeedRoll = D2_SeedRoll(pSeed);
+      return (uint32_t)(nSeedRoll % nModulo);
     }
 
-    DVar1 = D2_SeedRoll(pSeed);
-    return nModulo - 1 & DVar1;
+    nSeedRoll = D2_SeedRoll(pSeed);
+    return nModulo - 1 & nSeedRoll;
 #endif
 }
 #endif // D2_DEFINED_INLINE_0045c3e0

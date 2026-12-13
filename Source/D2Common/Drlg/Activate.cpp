@@ -565,8 +565,8 @@ void __stdcall DrlgRoomExUpdateClientRoomExActivation(D2DrlgStrc * pDrlg) {
 // eLevel in ESI: returns 0 when LevelCheckIfLevelIsTown(eLevel), else eLevel != LEVEL_ArreatSummit (0x78).
 // Provenance: asm 0061ba10..0061ba26 (RET), aligned entry after padding; unreferenced in 1.14d.
 static BOOL __stdcall LevelIsNotTownAndNotArreatSummit(eD2LevelId eLevel) {
-    BOOL BVar1 = Drlg::LevelCheckIfLevelIsTown(eLevel);
-    if (BVar1) {
+    BOOL bIsTown = Drlg::LevelCheckIfLevelIsTown(eLevel);
+    if (bIsTown) {
       return 0;
     }
 

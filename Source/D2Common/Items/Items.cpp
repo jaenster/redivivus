@@ -888,10 +888,10 @@ BOOL __stdcall Getb2Handed(uint32_t nClassId) {
 // Returns a full 32-bit value: every return path writes all of EAX (MOV EAX,imm32 / XOR EAX,EAX / MOVZX EAX,<narrow>).
 BOOL __stdcall IsTwoHanded(D2UnitStrc * pUnit) {
     if (pUnit && UnitGetType(pUnit) == UNIT_ITEM) {
-      BOOL BVar1;
+      BOOL bIsTwoHanded;
       int nClassId = UnitGetClass(pUnit);
-      BVar1 = Getb2Handed(nClassId);
-      return BVar1;
+      bIsTwoHanded = Getb2Handed(nClassId);
+      return bIsTwoHanded;
     }
 
     return 0;
@@ -989,7 +989,7 @@ using ::D2Common::Units::GetClassIdInline;
 // 1.14d mac: 00171932
 BOOL __stdcall InventoryCheckIfItemCanBeAutoBelted(D2InventoryStrc * pInventory, D2UnitStrc * pUnit) {
     D2ItemsTxt* pItemsTxt;
-    BOOL BVar1;
+    BOOL bCanAutoBelt;
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x9a6);
       exit(-1);
@@ -1003,8 +1003,8 @@ BOOL __stdcall InventoryCheckIfItemCanBeAutoBelted(D2InventoryStrc * pInventory,
         exit(-1);
       }
       if (pItemsTxt->bAutoBelt == '\0') {
-        BVar1 = INVENTORY::Inventory::CanAutoBeltItem(pInventory, pUnit);
-        if (BVar1 == -1) {
+        bCanAutoBelt = INVENTORY::Inventory::CanAutoBeltItem(pInventory, pUnit);
+        if (bCanAutoBelt == -1) {
           return 0;
         }
       }
@@ -1884,7 +1884,7 @@ int32_t __stdcall CheckItemsTxtTransmogrify(D2UnitStrc * pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1162);
       exit(-1);
     } else {
-      BOOL BVar1;
+      BOOL bCanTransmogrify;
       if (UnitGetType(pUnit) != UNIT_ITEM) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1163);
         exit(-1);
@@ -1892,8 +1892,8 @@ int32_t __stdcall CheckItemsTxtTransmogrify(D2UnitStrc * pUnit) {
 
       {
         int nClassId = UnitGetClass(pUnit);
-        BVar1 = CheckTransmogrify(nClassId);
-        return BVar1;
+        bCanTransmogrify = CheckTransmogrify(nClassId);
+        return bCanTransmogrify;
       }
     }
 }
@@ -5399,7 +5399,7 @@ int32_t __stdcall CalcRepairAllCost(::SGAMEDATA * unk, D2UnitStrc * pPlayer, int
     uint32_t bCanRepair;
     int32_t nRepairCost;
     int nMaxStack;
-    BOOL BVar1;
+    BOOL bTemp;
     int nCurStack;
     BOOL nChargedCount;
     BOOL bRepairNeeded;
@@ -5431,8 +5431,8 @@ int32_t __stdcall CalcRepairAllCost(::SGAMEDATA * unk, D2UnitStrc * pPlayer, int
           }
         }
 
-        BVar1 = sIsReplenishable(pItem);
-        if (BVar1) {
+        bTemp = sIsReplenishable(pItem);
+        if (bTemp) {
           nMaxStack = GetMaxStack(pItem);
           nCurStack = Stats::StatsEx::StatsGetCurrentStat(pItem, UNITSTAT_quantity, 0);
           if (nCurStack < nMaxStack) {
@@ -5441,8 +5441,8 @@ int32_t __stdcall CalcRepairAllCost(::SGAMEDATA * unk, D2UnitStrc * pPlayer, int
         }
 
         nChargedCount = 0;
-        BVar1 = CheckChargedSkillFullyCharged(pItem, &nChargedCount);
-        if (BVar1 && !nChargedCount || bRepairNeeded) {
+        bTemp = CheckChargedSkillFullyCharged(pItem, &nChargedCount);
+        if (bTemp && !nChargedCount || bRepairNeeded) {
           nRepairCost = CalcTransactionCost(pPlayer, pItem, nDifficulty, pBitBuffer, nNpcId, 3);
           nTotalCost += nRepairCost;
           if (pfnCallback) {

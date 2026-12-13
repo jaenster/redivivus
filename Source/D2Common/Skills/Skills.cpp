@@ -2905,11 +2905,11 @@ static void __stdcall sRemoveSkill(D2UnitStrc * pUnitStrc, eD2Skills eSkill, BOO
 
     pSlotSkill = 0;
     while ((int)pSkillToRemove->pRecord->skill != eSkill || pSkillToRemove->nOwnerGUID != -1) {
-      D2SkillStrc** ppDVar1;
-      ppDVar1 = &pSkillToRemove->pNext;
+      D2SkillStrc** ppNext;
+      ppNext = &pSkillToRemove->pNext;
       pSlotSkill = pSkillToRemove;
-      pSkillToRemove = *ppDVar1;
-      if (!*ppDVar1) {
+      pSkillToRemove = *ppNext;
+      if (!*ppNext) {
         UpdatePassiveSkillStats(pUnitStrc, eSkill);
         return;
       }

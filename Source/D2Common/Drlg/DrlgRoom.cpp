@@ -54,19 +54,19 @@ namespace D2Common::Drlg::DrlgRoom {
 // Find destination room via warp tile links: scan src room's tile grid for a tile whose shadow level id matches eLevel, then follow its room link and locate the reverse link tile to fetch orth pointer and destination RoomEx. Initializes destination room on demand.
 // 1.14d mac: 00150e69
 D2RoomStrc * __fastcall GetWarpDestinationRoom(D2RoomExStrc * pRoomEx, eD2LevelId eLevel, int * ppOrth, D2LvlWarpTxt * * ppRoomEx) {
-    D2DrlgRoomExRoomTileNodeStrc* pDVar1 = pRoomEx->pRoomTileNodes;
+    D2DrlgRoomExRoomTileNodeStrc* pRoomTileNode = pRoomEx->pRoomTileNodes;
     while (true) {
-      if (!pDVar1) {
+      if (!pRoomTileNode) {
         return nullptr;
       }
-      if (pDVar1->pLvlWarpTxt->Id == eLevel) {
+      if (pRoomTileNode->pLvlWarpTxt->Id == eLevel) {
         break;
       }
 
-      pDVar1 = pDVar1->pRoomTileNext;
+      pRoomTileNode = pRoomTileNode->pRoomTileNext;
     }
 
-    D2RoomExStrc* pDestRoomEx = pDVar1->pRoomEx;
+    D2RoomExStrc* pDestRoomEx = pRoomTileNode->pRoomEx;
     D2DrlgRoomExRoomTileNodeStrc* pTileGrid = pDestRoomEx->pRoomTileNodes;
     if (!pTileGrid) {
       return nullptr;
@@ -312,19 +312,19 @@ static D2RoomExStrc * sGetRandomRoomFromLevel(D2DrlgLevelStrc * pLevel) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x13e);
       exit(-1);
     } else {
-      D2RoomExStrc* pDVar1;
+      D2RoomExStrc* pRoomEx;
       if (!pLevel->pRoomExFirst) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x13f);
         exit(-1);
       }
 
       nRandomIndex = Seed::RandomRandomNumberSelector(&pLevel->sSeed, pLevel->nRoomExCount);
-      pDVar1 = pLevel->pRoomExFirst;
+      pRoomEx = pLevel->pRoomExFirst;
       for (; nRandomIndex; nRandomIndex--) {
-        pDVar1 = pDVar1->pRoomExNext;
+        pRoomEx = pRoomEx->pRoomExNext;
       }
 
-      return pDVar1;
+      return pRoomEx;
     }
 }
 
@@ -1089,8 +1089,8 @@ void __fastcall GetRGBIntensityFromRoomEx(D2RoomExStrc * pRoomEx, char * nIntens
 }
 
 int __fastcall GetDrlgTypeFromRoomEx(D2RoomExStrc * pRoomEx) {
-    D2LevelDefsTxt* pDVar1 = DATATBLS::LvlTbls::LevelDefsGetLine(pRoomEx->pLevel->eD2LevelId);
-    return pDVar1->DrlgType;
+    D2LevelDefsTxt* pLevelDefsTxt = DATATBLS::LvlTbls::LevelDefsGetLine(pRoomEx->pLevel->eD2LevelId);
+    return pLevelDefsTxt->DrlgType;
 }
 
 // Retrieves the Vis array from the level definitions for the given level ID. Returns pointer to 8-entry vis array.

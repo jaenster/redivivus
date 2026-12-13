@@ -679,12 +679,12 @@ uint16_t * __fastcall GetRandomUniqueName(D2UnitStrc * pUnit, int nTableIndex) {
       return &gwMonsterTblsDefaultId;
     }
 
-    uint16_t* pWVar2 = D2Lang::StrTable::strtable::GetLocaleString(gsTxtUniqueNameTables.apTable[nTableIndex][nRandomIndex]);
-    if (!pWVar2) {
+    uint16_t* pwszUniqueName = D2Lang::StrTable::strtable::GetLocaleString(gsTxtUniqueNameTables.apTable[nTableIndex][nRandomIndex]);
+    if (!pwszUniqueName) {
       return &gwMonsterTblsDefaultId;
     }
 
-    return (uint16_t*)pWVar2;
+    return (uint16_t*)pwszUniqueName;
 }
 
 uint16_t * __fastcall GetRandomUniquePrefix(D2UnitStrc * pUnit) {
@@ -697,12 +697,12 @@ uint16_t * __fastcall GetRandomUniquePrefix(D2UnitStrc * pUnit) {
       return (uint16_t*)&gwMonsterTblsDefaultId;
     }
 
-    uint16_t* pWVar2 = D2Lang::StrTable::strtable::GetLocaleString(gsTxtUniqueNameTables.apTable[0][nRandomIndex]);
-    if (!pWVar2) {
+    uint16_t* pwszPrefix = D2Lang::StrTable::strtable::GetLocaleString(gsTxtUniqueNameTables.apTable[0][nRandomIndex]);
+    if (!pwszPrefix) {
       return (uint16_t*)&gwMonsterTblsDefaultId;
     }
 
-    return pWVar2;
+    return pwszPrefix;
 }
 
 // 1.14d mac: 001481a3
@@ -2393,11 +2393,11 @@ void __fastcall AllocTxtMonseq(D2PoolManagerStrc * pMemory) {
     }
 
     do {
-      D2MonSeqTxt* pDVar1;
-      pDVar1 = &sgtDataTable.pTxtMonSeq[i];
-      nSeqId = (short int)pDVar1->sequence;
+      D2MonSeqTxt* pSeqTxt;
+      pSeqTxt = &sgtDataTable.pTxtMonSeq[i];
+      nSeqId = (short int)pSeqTxt->sequence;
       if (!sgtDataTable.pMonSeqMonsterTbls[nSeqId].pMonSeqTxt) {
-        sgtDataTable.pMonSeqMonsterTbls[nSeqId].pMonSeqTxt = pDVar1;
+        sgtDataTable.pMonSeqMonsterTbls[nSeqId].pMonSeqTxt = pSeqTxt;
       }
 
       sgtDataTable.pMonSeqMonsterTbls[nSeqId].nCounter1++;

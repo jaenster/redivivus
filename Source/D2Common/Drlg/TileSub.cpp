@@ -84,7 +84,7 @@ void __fastcall InitDrlgFile(D2PoolManagerStrc * pMemory, D2LvlSubTxt * pLvlSubT
 
 // 1.14d mac: 001631ab
 void __fastcall AddSecondaryBorder(D2UnkOutdoorStrc * pOutdoorCtx) {
-    D2LvlSubTxt* pDVar1;
+    D2LvlSubTxt* pLvlSubTxtNext;
     D2LvlSubTxt* pLvlSubTxtRecord = DATATBLS::LvlTbls::LvlSubGetLineFromSubType(pOutdoorCtx->nLvlSubId);
     D2PoolManagerStrc* pMemory = pOutdoorCtx->pLevel->pDrlg->pDS1MemPool;
     if (pLvlSubTxtRecord->Type != pOutdoorCtx->nLvlSubId) {
@@ -94,9 +94,9 @@ void __fastcall AddSecondaryBorder(D2UnkOutdoorStrc * pOutdoorCtx) {
     do {
       InitDrlgFile(pMemory, pLvlSubTxtRecord);
       sApplySubstitutionGroup(pOutdoorCtx, pLvlSubTxtRecord);
-      pDVar1 = pLvlSubTxtRecord + 1;
+      pLvlSubTxtNext = pLvlSubTxtRecord + 1;
       pLvlSubTxtRecord++;
-    } while (pDVar1->Type == pOutdoorCtx->nLvlSubId);
+    } while (pLvlSubTxtNext->Type == pOutdoorCtx->nLvlSubId);
 }
 
 } // namespace D2Common::Drlg::TileSub

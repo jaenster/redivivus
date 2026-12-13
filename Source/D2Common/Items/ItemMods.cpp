@@ -18,7 +18,7 @@
 
 #ifndef RECON_FPTD_fpProperties
 #define RECON_FPTD_fpProperties
-typedef uint32_t (__fastcall *fpProperties)(uint32_t param_1, D2UnitStrc * param_2, D2UnitStrc * param_3, D2SetsTxtFStrc * param_4, uint32_t param_5, int param_6, uint32_t param_7, uint32_t param_8, int param_9, uint32_t param_10, D2UnitStrc * pContextUnit);
+typedef uint32_t (__fastcall *fpProperties)(uint32_t nType, D2UnitStrc * pUnit, D2UnitStrc * pUnit2, D2SetsTxtFStrc * pProperty, uint32_t nSet, int nStatId, uint32_t nVal, uint32_t nRolledValue, int nState, uint32_t dwFlags, D2UnitStrc * pContextUnit);
 #endif
 #ifndef D2_DEFINED_D2PropertyFuncEntryStrc
 #define D2_DEFINED_D2PropertyFuncEntryStrc

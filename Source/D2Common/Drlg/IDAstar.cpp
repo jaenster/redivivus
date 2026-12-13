@@ -189,9 +189,9 @@ uint32_t __thiscall IsPositionInBounds(D2DrlgAStarContextStrc * pThis, uint32_t 
 static void sAdvanceNodeDirection(D2DrlgRoomAStarNodeStrc * pNode, D2DrlgAStarContextStrc * pAStarCtx) {
     uint32_t lSeedNext;
     if (pAStarCtx->bRandomizeDirection) {
-      D2SeedStrc* pDVar1;
-      pDVar1 = pAStarCtx->pSeed;
-      lSeedNext = D2_SeedRoll(pDVar1);
+      D2SeedStrc* pAStarSeed;
+      pAStarSeed = pAStarCtx->pSeed;
+      lSeedNext = D2_SeedRoll(pAStarSeed);
       pNode->nDirection = gnDrlgMemoryMax[lSeedNext & 0x1f] + *pNode->pSeedPtr + pNode->nDirection & 7;
       return;
     }

@@ -410,20 +410,20 @@ int32_t __stdcall DrlgEnvGetUnusedMember(D2DrlgActStrc * pDrlgAct) {
 }
 
 void __stdcall DrlgEnvNextEnvCycle(D2DrlgActStrc * pDrlgAct, D2RoomStrc * pRoom) {
-    D2DrlgActEnvironmentData* pDVar1;
+    D2DrlgActEnvironmentData* pEnvData;
     D2DrlgEnvironmentStrc* pEnv = DUNGEON::Dungeon::DrlgEnvGetEnvironmentFromAct(pDrlgAct);
     pEnv->nTimeIndex++;
     if (pEnv->nTimeIndex >= 6) {
       pEnv->nTimeIndex = 0;
     }
     if (!pEnv->bEclipse) {
-      pDVar1 = (D2DrlgActEnvironmentData*)(aENVIRONMENTDATA1 + pEnv->nTimeIndex * 3);
+      pEnvData = (D2DrlgActEnvironmentData*)(aENVIRONMENTDATA1 + pEnv->nTimeIndex * 3);
     } else {
-      pDVar1 = aENVIRONMENTDATA2 + pEnv->nTimeIndex;
+      pEnvData = aENVIRONMENTDATA2 + pEnv->nTimeIndex;
     }
 
-    pEnv->nEnvironmentData = pDVar1->nEnvData;
-    pEnv->nTicks = pEnv->nTimeRate * pDVar1->nLenght;
+    pEnv->nEnvironmentData = pEnvData->nEnvData;
+    pEnv->nTicks = pEnv->nTimeRate * pEnvData->nLenght;
     eD2LevelId nDrlgAct = (eD2LevelId)0x0;
     if (pRoom) {
       nDrlgAct = DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
@@ -450,7 +450,7 @@ int32_t __stdcall DrlgEnvGetCycleIndexFromAct(D2DrlgActStrc * pDrlgAct) {
 // 1.14d mac: 00166eae
 void __stdcall DrlgEnvInitEnvironment(D2DrlgActStrc * pDrlgAct, D2RoomStrc * pRoom, int32_t nIndex, int32_t nAngle, BOOL bEclipse) {
     eAct eActNo;
-    D2DrlgActEnvironmentData* pDVar1;
+    D2DrlgActEnvironmentData* pEnvData;
     uint32_t nActNo;
     eD2LevelId nDrlgAct;
     D2DrlgEnvironmentStrc* pEnv = DUNGEON::Dungeon::DrlgEnvGetEnvironmentFromAct(pDrlgAct);
@@ -472,12 +472,12 @@ void __stdcall DrlgEnvInitEnvironment(D2DrlgActStrc * pDrlgAct, D2RoomStrc * pRo
       pEnv->nTimeIndex = nIndex;
       pEnv->nTicks = nAngle;
       if (!bEclipse) {
-        pDVar1 = (D2DrlgActEnvironmentData*)(aENVIRONMENTDATA1 + nIndex * 3);
+        pEnvData = (D2DrlgActEnvironmentData*)(aENVIRONMENTDATA1 + nIndex * 3);
       } else {
-        pDVar1 = aENVIRONMENTDATA2 + nIndex;
+        pEnvData = aENVIRONMENTDATA2 + nIndex;
       }
 
-      pEnv->nEnvironmentData = pDVar1->nEnvData;
+      pEnv->nEnvironmentData = pEnvData->nEnvData;
       nDrlgAct = (eD2LevelId)0x0;
       if (pRoom) {
         nDrlgAct = DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
@@ -525,7 +525,7 @@ int32_t __stdcall DrlgEnvGetTimeRateFromAct(D2DrlgActStrc * pDrlgAct) {
 }
 
 void __stdcall DrlgEnvSetNextTimeRate(D2DrlgActStrc * pDrlgAct, D2RoomStrc * pRoom) {
-    D2DrlgActEnvironmentData* pDVar1;
+    D2DrlgActEnvironmentData* pEnvData;
     D2DrlgEnvironmentStrc* pEnv = DUNGEON::Dungeon::DrlgEnvGetEnvironmentFromAct(pDrlgAct);
     pEnv->nTimeRateIndex++;
     if (pEnv->nTimeRateIndex >= 3) {
@@ -535,13 +535,13 @@ void __stdcall DrlgEnvSetNextTimeRate(D2DrlgActStrc * pDrlgAct, D2RoomStrc * pRo
     uint32_t nTimeRate = gnTimeRates[pEnv->nTimeRateIndex];
     pEnv->nTimeRate = nTimeRate;
     if (!pEnv->bEclipse) {
-      pDVar1 = (D2DrlgActEnvironmentData*)(aENVIRONMENTDATA1 + pEnv->nTimeIndex * 3);
+      pEnvData = (D2DrlgActEnvironmentData*)(aENVIRONMENTDATA1 + pEnv->nTimeIndex * 3);
     } else {
-      pDVar1 = aENVIRONMENTDATA2 + pEnv->nTimeIndex;
+      pEnvData = aENVIRONMENTDATA2 + pEnv->nTimeIndex;
     }
 
-    pEnv->nEnvironmentData = pDVar1->nEnvData;
-    pEnv->nTicks = pDVar1->nLenght * nTimeRate;
+    pEnv->nEnvironmentData = pEnvData->nEnvData;
+    pEnv->nTicks = pEnvData->nLenght * nTimeRate;
     eD2LevelId nDrlgAct = (eD2LevelId)0x0;
     if (pRoom) {
       nDrlgAct = DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);

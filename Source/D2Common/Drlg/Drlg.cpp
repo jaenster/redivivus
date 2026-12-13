@@ -718,8 +718,8 @@ int32_t __stdcall LevelDefsGetLevelType(eD2LevelId eLevel) {
 }
 
 int __fastcall GetDrlgTypeFromLevelId(eD2LevelId eLevel) {
-    D2LevelDefsTxt* pDVar1 = DATATBLS::LvlTbls::LevelDefsGetLine(eLevel);
-    return pDVar1->DrlgType;
+    D2LevelDefsTxt* pLevelDefsTxt = DATATBLS::LvlTbls::LevelDefsGetLine(eLevel);
+    return pLevelDefsTxt->DrlgType;
 }
 
 // Walks the drlg's level list to its end. Unreferenced in 1.14d.
@@ -1379,8 +1379,8 @@ BOOL __fastcall OrientedFixedOffset(D2DrlgLevelPlacementStrc * pLevelPlacement) 
 
 // 1.14d mac: 0015c3d3
 BOOL __fastcall OrientedAbsolutePos(D2DrlgLevelPlacementStrc * pLevelPlacement) {
-    uint32_t DVar1 = D2_SeedRoll(&pLevelPlacement->sSeed);
-    uint32_t nOrientDir = DVar1 & 1;
+    uint32_t nSeedRoll = D2_SeedRoll(&pLevelPlacement->sSeed);
+    uint32_t nOrientDir = nSeedRoll & 1;
     pLevelPlacement->aCurrentDir[pLevelPlacement->nCurrentNode] = nOrientDir;
     pLevelPlacement->aInitialDir[pLevelPlacement->nCurrentNode] = nOrientDir;
     D2DrlgCoordsStrc* pCurrentNode = pLevelPlacement->aCoordsAndSize + pLevelPlacement->nCurrentNode;

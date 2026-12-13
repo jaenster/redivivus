@@ -211,17 +211,17 @@ template<> __attribute__((noinline)) inline void TSHashTable<MappingEntryNode, H
 void __thiscall Destructor2(TSExplicitList<::MappingEntryNode, -572662307>* pThis) {
     TSLink<::MappingEntryNode>** pPrevLink;
     pThis->UnlinkAll();
-    TSLink<::MappingEntryNode>* pTVar1 = &pThis->m_terminator;
-    TSLink<::MappingEntryNode>* nHeadEntry = pTVar1->m_prevlink;
+    TSLink<::MappingEntryNode>* pTerminator = &pThis->m_terminator;
+    TSLink<::MappingEntryNode>* nHeadEntry = pTerminator->m_prevlink;
     if (!nHeadEntry) {
       return;
     }
 
-    pPrevLink = (TSLink<::MappingEntryNode>**)D2_StormNextLink(pTVar1, -1);
+    pPrevLink = (TSLink<::MappingEntryNode>**)D2_StormNextLink(pTerminator, -1);
     *pPrevLink = nHeadEntry;
-    pTVar1->m_prevlink->m_next = pTVar1->m_next;
-    pTVar1->m_prevlink = 0;
-    pTVar1->m_next = 0;
+    pTerminator->m_prevlink->m_next = pTerminator->m_next;
+    pTerminator->m_prevlink = 0;
+    pTerminator->m_next = 0;
 }
 
 template void TSExplicitList<MappingEntryNode, -572662307>::ChangeLinkOffset(int32_t nLinkOffset);
@@ -256,12 +256,12 @@ template<> void TSExplicitList<StringEntryNode, -572662307>::Constructor2() {
       return;
     }
 
-    TSLink<::StringEntryNode>* pTVar1 = &this->m_terminator;
-    pTVar1->m_prevlink = 0;
-    pTVar1->m_next = 0;
-    this->m_terminator.m_prevlink = pTVar1;
+    TSLink<::StringEntryNode>* pTerminator = &this->m_terminator;
+    pTerminator->m_prevlink = 0;
+    pTerminator->m_next = 0;
+    this->m_terminator.m_prevlink = pTerminator;
     this->m_linkoffset = -0x22222223;
-    this->m_terminator.m_next = ~(uintptr_t)pTVar1;
+    this->m_terminator.m_next = ~(uintptr_t)pTerminator;
 }
 
 template void __fastcall TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>>::CopyConstructElement(TSExplicitList<::StringEntryNode, -572662307>* pElement, TSExplicitList<::StringEntryNode, -572662307>* pSource);
@@ -364,17 +364,17 @@ template<> ::StringEntryNode * TSExplicitList<StringEntryNode, -572662307>::Dele
 void __thiscall Destructor4(TSExplicitList<::StringEntryNode, -572662307>* pThis) {
     TSLink<::StringEntryNode>** pListHead;
     pThis->UnlinkAll();
-    TSLink<::StringEntryNode>* pTVar1 = &pThis->m_terminator;
-    TSLink<::StringEntryNode>* nHead = pTVar1->m_prevlink;
+    TSLink<::StringEntryNode>* pTerminator = &pThis->m_terminator;
+    TSLink<::StringEntryNode>* nHead = pTerminator->m_prevlink;
     if (!nHead) {
       return;
     }
 
-    pListHead = (TSLink<::StringEntryNode>**)D2_StormNextLink(pTVar1, -1);
+    pListHead = (TSLink<::StringEntryNode>**)D2_StormNextLink(pTerminator, -1);
     *pListHead = nHead;
-    pTVar1->m_prevlink->m_next = pTVar1->m_next;
-    pTVar1->m_prevlink = 0;
-    pTVar1->m_next = 0;
+    pTerminator->m_prevlink->m_next = pTerminator->m_next;
+    pTerminator->m_prevlink = 0;
+    pTerminator->m_next = 0;
 }
 
 template<> TSExplicitList<::MappingEntryNode, -572662307>* TSExplicitList<MappingEntryNode, -572662307>::ScalarDeletingDestructor(uint32_t dwFlags) {
@@ -394,12 +394,12 @@ template<> void TSExplicitList<MappingEntryNode, -572662307>::Constructor3() {
       return;
     }
 
-    TSLink<::MappingEntryNode>* pTVar1 = &this->m_terminator;
-    pTVar1->m_prevlink = 0;
-    pTVar1->m_next = 0;
-    this->m_terminator.m_prevlink = pTVar1;
+    TSLink<::MappingEntryNode>* pTerminator = &this->m_terminator;
+    pTerminator->m_prevlink = 0;
+    pTerminator->m_next = 0;
+    this->m_terminator.m_prevlink = pTerminator;
     this->m_linkoffset = -0x22222223;
-    this->m_terminator.m_next = ~(uintptr_t)pTVar1;
+    this->m_terminator.m_next = ~(uintptr_t)pTerminator;
 }
 
 template<> __attribute__((noinline)) inline void TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>>::ReallocData(uint32_t nAlloc) {
@@ -464,17 +464,17 @@ template<> __attribute__((noinline)) inline void TSGrowableArray<TSExplicitList<
     TSLink<::StringEntryNode>* nHead;
     uint32_t nBucketIdx = 0;
     if (this->m_count > 0) {
-      TSLink<::StringEntryNode>* pTVar1;
+      TSLink<::StringEntryNode>* pTerminator;
       do {
         pBucket = &this->m_data[nBucketIdx];
         pBucket->UnlinkAll();
-        pTVar1 = &pBucket->m_terminator;
-        nHead = pTVar1->m_prevlink;
+        pTerminator = &pBucket->m_terminator;
+        nHead = pTerminator->m_prevlink;
         if (nHead) {
-          *(TSLink<::StringEntryNode>**)D2_StormNextLink(pTVar1, -1) = nHead;
-          pTVar1->m_prevlink->m_next = pTVar1->m_next;
-          pTVar1->m_prevlink = 0;
-          pTVar1->m_next = 0;
+          *(TSLink<::StringEntryNode>**)D2_StormNextLink(pTerminator, -1) = nHead;
+          pTerminator->m_prevlink->m_next = pTerminator->m_next;
+          pTerminator->m_prevlink = 0;
+          pTerminator->m_next = 0;
         }
 
         nBucketIdx++;
@@ -491,17 +491,17 @@ template<> __attribute__((noinline)) inline void TSGrowableArray<TSExplicitList<
 void __thiscall Destructor4(TSExplicitList<::MappingEntryNode, -572662307>* pThis) {
     TSLink<::MappingEntryNode>** pListHead;
     pThis->UnlinkAll();
-    TSLink<::MappingEntryNode>* pTVar1 = &pThis->m_terminator;
-    TSLink<::MappingEntryNode>* nHead = pTVar1->m_prevlink;
+    TSLink<::MappingEntryNode>* pTerminator = &pThis->m_terminator;
+    TSLink<::MappingEntryNode>* nHead = pTerminator->m_prevlink;
     if (!nHead) {
       return;
     }
 
-    pListHead = (TSLink<::MappingEntryNode>**)D2_StormNextLink(pTVar1, -1);
+    pListHead = (TSLink<::MappingEntryNode>**)D2_StormNextLink(pTerminator, -1);
     *pListHead = nHead;
-    pTVar1->m_prevlink->m_next = pTVar1->m_next;
-    pTVar1->m_prevlink = 0;
-    pTVar1->m_next = 0;
+    pTerminator->m_prevlink->m_next = pTerminator->m_next;
+    pTerminator->m_prevlink = 0;
+    pTerminator->m_next = 0;
 }
 
 template<> void TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>>::Reserve(uint32_t nCount, int32_t bRound) {
@@ -575,17 +575,17 @@ template<> __attribute__((noinline)) inline void TSGrowableArray<TSExplicitList<
     TSLink<::MappingEntryNode>* nHead;
     uint32_t nBucketIdx = 0;
     if (this->m_count > 0) {
-      TSLink<::MappingEntryNode>* pTVar1;
+      TSLink<::MappingEntryNode>* pTerminator;
       do {
         pBucket = &this->m_data[nBucketIdx];
         pBucket->UnlinkAll();
-        pTVar1 = &pBucket->m_terminator;
-        nHead = pTVar1->m_prevlink;
+        pTerminator = &pBucket->m_terminator;
+        nHead = pTerminator->m_prevlink;
         if (nHead) {
-          *(TSLink<::MappingEntryNode>**)D2_StormNextLink(pTVar1, -1) = nHead;
-          pTVar1->m_prevlink->m_next = pTVar1->m_next;
-          pTVar1->m_prevlink = 0;
-          pTVar1->m_next = 0;
+          *(TSLink<::MappingEntryNode>**)D2_StormNextLink(pTerminator, -1) = nHead;
+          pTerminator->m_prevlink->m_next = pTerminator->m_next;
+          pTerminator->m_prevlink = 0;
+          pTerminator->m_next = 0;
         }
 
         nBucketIdx++;
@@ -1254,21 +1254,21 @@ template<> ::StringEntryNode * TSHashTable<StringEntryNode, HASHKEY_STRI>::New(u
       pListNode = &this->tFullList.m_terminator;
     }
 
-    TSLink<::StringEntryNode>* pTVar1 = pListNode->m_prevlink;
-    if (pTVar1) {
+    TSLink<::StringEntryNode>* pTemp = pListNode->m_prevlink;
+    if (pTemp) {
       TSLink<::StringEntryNode>** pBackLink;
       intptr_t nUnlinkedNext = pListNode->m_next;
       pBackLink = (TSLink<::StringEntryNode>**)D2_StormNextLink(pListNode, -1);
-      *pBackLink = pTVar1;
+      *pBackLink = pTemp;
       pListNode->m_prevlink->m_next = pListNode->m_next;
       pListNode->m_prevlink = 0;
       pListNode->m_next = 0;
     }
 
-    pTVar1 = this->tFullList.m_terminator.m_prevlink;
-    pListNode->m_prevlink = pTVar1;
-    pListNode->m_next = pTVar1->m_next;
-    pTVar1->m_next = (intptr_t)pEntry;
+    pTemp = this->tFullList.m_terminator.m_prevlink;
+    pListNode->m_prevlink = pTemp;
+    pListNode->m_next = pTemp->m_next;
+    pTemp->m_next = (intptr_t)pEntry;
     this->tFullList.m_terminator.m_prevlink = pListNode;
     pEntry->m_hashval = dwHashVal;
     char* pDupStr = pEntry->m_key.szString;
@@ -1332,21 +1332,21 @@ template<> ::MappingEntryNode * TSHashTable<MappingEntryNode, HASHKEY_STRI>::New
       pListNode = &this->tFullList.m_terminator;
     }
 
-    TSLink<::MappingEntryNode>* pTVar1 = pListNode->m_prevlink;
-    if (pTVar1) {
+    TSLink<::MappingEntryNode>* pTemp = pListNode->m_prevlink;
+    if (pTemp) {
       TSLink<::MappingEntryNode>** pBackLink;
       intptr_t nUnlinkedNext = pListNode->m_next;
       pBackLink = (TSLink<::MappingEntryNode>**)D2_StormNextLink(pListNode, -1);
-      *pBackLink = pTVar1;
+      *pBackLink = pTemp;
       pListNode->m_prevlink->m_next = pListNode->m_next;
       pListNode->m_prevlink = 0;
       pListNode->m_next = 0;
     }
 
-    pTVar1 = this->tFullList.m_terminator.m_prevlink;
-    pListNode->m_prevlink = pTVar1;
-    pListNode->m_next = pTVar1->m_next;
-    pTVar1->m_next = (intptr_t)pEntry;
+    pTemp = this->tFullList.m_terminator.m_prevlink;
+    pListNode->m_prevlink = pTemp;
+    pListNode->m_next = pTemp->m_next;
+    pTemp->m_next = (intptr_t)pEntry;
     this->tFullList.m_terminator.m_prevlink = pListNode;
     pEntry->m_hashval = dwHashVal;
     char* pDupStr = pEntry->m_key.szString;

@@ -228,12 +228,12 @@ using ::D2Common::Units::GetGUIDInline;
 BOOL __stdcall CheckUnitIfOwner(D2UnitStrc * pMissile, D2UnitStrc * pUnit) {
     int nClassId;
     if (pMissile && pUnit && UnitGetType(pMissile) == UNIT_MISSILE) {
-      D2UnitDataMissileStrc* pDVar1;
+      D2UnitDataMissileStrc* pMissileData;
       nClassId = UnitGetClass(pMissile);
       D2MissilesTxt* pMissilesTxt;
       if ((pMissilesTxt = nClassId >= 0 && nClassId < ITEMS::Items::sgptDataTable->nTxtMissilesSize ? ITEMS::Items::sgptDataTable->pTxtMissiles + nClassId : nullptr) && pMissilesTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0]) {
-        pDVar1 = pMissile->pUnitData.pUnitDataMissile;
-        if (pDVar1 && pDVar1->eOwnerType == GetTypeInline(pUnit) && pDVar1->nOwnerGUID == GetGUIDInline(pUnit)) {
+        pMissileData = pMissile->pUnitData.pUnitDataMissile;
+        if (pMissileData && pMissileData->eOwnerType == GetTypeInline(pUnit) && pMissileData->nOwnerGUID == GetGUIDInline(pUnit)) {
           return 1;
         }
       }
@@ -425,7 +425,7 @@ void __stdcall GetHomeType(D2UnitStrc * pUnit, int * nHomeType, int * nHomeGUID)
 
 // 1.14d mac: 0018c744
 static BOOL __stdcall sHasBonusStats(D2UnitStrc * pUnit, D2UnitStrc * pItem) {
-    uint32_t DVar1;
+    uint32_t nSeedRoll;
     int nCritChance = Stats::StatsEx::StatsGetCurrentStat(pItem, UNITSTAT_passive_critical_strike, 0);
     uint32_t seedRng = D2_SeedRoll(&pItem->sSeed);
     if ((int)(seedRng % 100) < nCritChance) {
@@ -434,16 +434,16 @@ static BOOL __stdcall sHasBonusStats(D2UnitStrc * pUnit, D2UnitStrc * pItem) {
 
     int32_t nItemBonusDamage = Stats::StatsEx::UnitGetStatValueUnchecked(pItem, UNITSTAT_item_deadlystrike, 0);
     if (nItemBonusDamage) {
-      DVar1 = D2_SeedRoll(&pItem->sSeed);
-      if ((int)(DVar1 % 100) < nItemBonusDamage) {
+      nSeedRoll = D2_SeedRoll(&pItem->sSeed);
+      if ((int)(nSeedRoll % 100) < nItemBonusDamage) {
         return 1;
       }
     }
     if (pUnit) {
       nItemBonusDamage = Skills::GetItemBonusDamage(pItem, pUnit, nullptr, 2);
       if (nItemBonusDamage) {
-        DVar1 = D2_SeedRoll(&pItem->sSeed);
-        if ((int)(DVar1 % 100) < nItemBonusDamage) {
+        nSeedRoll = D2_SeedRoll(&pItem->sSeed);
+        if ((int)(nSeedRoll % 100) < nItemBonusDamage) {
           return 1;
         }
       }
