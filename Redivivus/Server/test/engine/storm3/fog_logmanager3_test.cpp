@@ -85,14 +85,11 @@ bool IsTimePrefix(const std::string & s, size_t nAt) {
 
 using namespace storm3_log;
 
-// 64-bit divergence (OURS): EnqueueFormattedLogMessage writes the file name after a LogMessage
-// (pMessage + 1) and LogToFile reads it after a D2LogRecordStrc (pLogRecord + 1). Both are 0x24
-// on i686, as the asm has it (00410469 LEA EAX,[EDI+0x24]; 0040f74e LEA ESI,[EDI+0x24]), but the
-// packed record is 44 bytes on a 64-bit build and the unpacked LogMessage 48, so the writer reads
-// four bytes early: the name comes out empty (or prefixed by garbage) and the text is lost. The
-// hex-dump records use D2LogRecordStrc on both sides and are not affected.
-TEST_CASE("fog: the writer thread writes formatted lines with and without the time of day"
-          * doctest::may_fail(sizeof(void *) == 8)) {
+// EnqueueFormattedLogMessage writes the file name and the text after the record header that
+// LogToFile reads them after: 0x24 on i686, as the asm has it (00410469 LEA EAX,[EDI+0x24];
+// 0040f74e LEA ESI,[EDI+0x24]). On a 64-bit build the queued LogMessage is padded to 48 bytes
+// and the packed D2LogRecordStrc is 44, so both sides must use the header's size.
+TEST_CASE("fog: the writer thread writes formatted lines with and without the time of day") {
     char szName[] = "st3fmtlog";
     RemoveLog(szName);
     Log::LogWithCategory(szName, (char *)"first %d %s|", 42, "x");

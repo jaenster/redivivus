@@ -1527,7 +1527,9 @@ void __fastcall EnqueueFormattedLogMessage(char * szText, int32_t nPriority, int
     pMessage->bTimestamp = nPriority == 1;
     GetLocalTime(&pMessage->tTime);
 
-    char* pText = (char*)(pMessage + 1);
+    // The text follows the record header LogToFile reads (D2LogRecordStrc, 0x24 on i686: LEA
+    // EAX,[EDI+0x24] at 00410469). LogMessage is padded to 8 on a 64-bit build, the packed header is not.
+    char* pText = (char*)pMessage + sizeof(D2LogRecordStrc);
     Storm::Source::SSTR::SStrCopy(pText, szText, nPayloadSize);
     pText += Storm::Source::SSTR::SStrLen(pText) + 1;
     Storm::Source::SSTR::SStrCopy(pText, szFormatted, nPayloadSize);
