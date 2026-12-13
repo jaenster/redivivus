@@ -84,7 +84,7 @@ DWORD __stdcall ServerConnectionThreadLpStartAddress(void * lpThreadParam) {
 
     /* u_short netshort for ntohs */ memset(&gClientSockAddr, 0, sizeof(gClientSockAddr));
     gClientSockAddr.sin_family = AF_INET;
-    u_short wPortNetOrder = ntohs(4000);
+    u_short wPortNetOrder = htons(4000);
     gClientSockAddr.sin_port = wPortNetOrder;
     char* szResolvedIp = Fog::Src::Safesock::InetNameToIp((char*)lpThreadParam);
     /* char * cp for inet_addr */ gClientSockAddr.sin_addr = inet_addr(szResolvedIp);
