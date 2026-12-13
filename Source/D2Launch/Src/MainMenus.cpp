@@ -4273,9 +4273,9 @@ int __fastcall IsNewline(uint16_t * pChar) {
 // 1.14d mac: 002cb38e
 int __fastcall IsAsciiAlpha(uint16_t * pChar) {
     if (*pChar < 0x80) {
-      int iVar1;
-      iVar1 = isalpha((int)(char)*pChar);
-      if (iVar1) {
+      int nIsAlpha;
+      nIsAlpha = isalpha((int)(char)*pChar);
+      if (nIsAlpha) {
         return 1;
       }
     }
@@ -4821,11 +4821,11 @@ void __stdcall UIMenuPleaseWaitWithCancelButton() {
 BOOL __stdcall OnPressShowBnetConnectFailedPopup(D2ControlMsg * pControlMsg) {
     gpCurrentUIMenuInstance = SetConnectFlag;
     FormsFreeList();
-    D2ControlStrc* pDVar1 = FormsCreateAnyFormFromList(0xde);
-    D2Win::Src::D2WinMain::FormsSetGlobalFormImage(pDVar1, 1);
-    D2Win::Src::D2WinMain::SetUnsetFlag0x08(pDVar1, 1);
-    pDVar1 = FormsCreateAnyFormFromList(0xfd);
-    D2Win::Src::D2WinMain::SetUnsetFlag0x08(pDVar1, 1);
+    D2ControlStrc* pControl = FormsCreateAnyFormFromList(0xde);
+    D2Win::Src::D2WinMain::FormsSetGlobalFormImage(pControl, 1);
+    D2Win::Src::D2WinMain::SetUnsetFlag0x08(pControl, 1);
+    pControl = FormsCreateAnyFormFromList(0xfd);
+    D2Win::Src::D2WinMain::SetUnsetFlag0x08(pControl, 1);
     ::D2WinTextBox* pTextBox = (::D2WinTextBox*)FormsCreateAnyFormFromList(0xfe);
     D2Win::Src::D2WinMain::SetUnsetFlag0x08((D2ControlStrc*)pTextBox, 1);
     D2Win::Src::D2WinTextBox::SetTextFromAnsiSimple(pTextBox, "Can\'t connect to Battle.Net. Try again later.");
@@ -5033,8 +5033,8 @@ void __stdcall CloseAndLaunchCharSelect() {
 
 // 1.14d mac: 002c570a
 int __stdcall CheckCharNameChar(::D2WinEditBox * pEditBox, int nTextLen, char * pKeyChar) {
-    char cVar1 = *pKeyChar;
-    switch (cVar1) {
+    char cKeyChar = *pKeyChar;
+    switch (cKeyChar) {
       case '\"':
 
       case '#':
@@ -5057,11 +5057,11 @@ int __stdcall CheckCharNameChar(::D2WinEditBox * pEditBox, int nTextLen, char * 
         return 0;
     }
 
-    if (cVar1 <= ' ') {
+    if (cKeyChar <= ' ') {
       return 0;
     }
 
-    return (uint32_t)(cVar1 < '\x7f');
+    return (uint32_t)(cKeyChar < '\x7f');
 }
 
 // Edit-box key filter installed via SetMaxLength @004fdad0 into D2WinEditBox+0x268 (fpFilterCallback, fpD2WinEditBoxFilter). Body is MOV EAX,1 / RET 0xc - accepts every character. Signature proven by RET 0xc (3 stack args, callee cleans) and by the funcdef of the slot it is stored into.
@@ -5072,8 +5072,8 @@ int __stdcall EditBoxFilterLoginPassword(::D2WinEditBox * pEditBox, int nTextLen
 
 // 1.14d mac: 002c5d16
 int __stdcall CheckGameNameChar(::D2WinEditBox * pEditBox, int nTextLen, char * pKeyChar) {
-    char cVar1 = *pKeyChar;
-    switch (cVar1) {
+    char cKeyChar = *pKeyChar;
+    switch (cKeyChar) {
       case '\"':
 
       case '#':
@@ -5096,11 +5096,11 @@ int __stdcall CheckGameNameChar(::D2WinEditBox * pEditBox, int nTextLen, char * 
         return 0;
     }
 
-    if (cVar1 <= ' ') {
+    if (cKeyChar <= ' ') {
       return 0;
     }
 
-    return (uint32_t)(cVar1 < '\x7f');
+    return (uint32_t)(cKeyChar < '\x7f');
 }
 
 // Tail-JMP thunk to CheckCharNameChar @0042fde0; propagates that function's EAX result. Installed as the edit-box key filter (D2WinEditBox+0x268) for the char-select account and password fields. Return type was void, which discarded the accept/reject result.
@@ -5447,8 +5447,8 @@ BOOL __stdcall OnPressToggleLadderFlag(D2ControlMsg * pControlMsg) {
 // Provenance: asm 00430770..0043078e (RET 4); fpOnPressCallback of create-hero form record 0xd4.
 // 1.14d mac: 002c3a6e
 BOOL __stdcall OnPressToggleExpansionFlag(D2ControlMsg * pControlMsg) {
-    BOOL BVar1 = Fog::D2CheckExpansionGame();
-    if (!BVar1) {
+    BOOL bExpansion = Fog::D2CheckExpansionGame();
+    if (!bExpansion) {
       return 0;
     }
 
@@ -5891,8 +5891,8 @@ BOOL __stdcall InitCreditsScreen(D2ControlMsg * pControlMsg) {
     SetPaletteForDraw("palette\\sky\\pal.dat", "palette\\sky\\pal.pl2");
     FormsCreateAnyFormFromListExEx(0x29);
     FormsCreateAnyFormFromListExEx(0x2a);
-    BOOL BVar1 = Fog::D2CheckExpansionGame();
-    if (!BVar1) {
+    BOOL bExpansion = Fog::D2CheckExpansionGame();
+    if (!bExpansion) {
       gpMainMenuCreditsPairLeftTextBox = (::D2WinTextBox*)FormsCreateAnyFormFromListExEx(0x2b);
       gpMainMenuCreditsPairRightTextBox = (::D2WinTextBox*)FormsCreateAnyFormFromListExEx(0x2c);
       nFormIndex = 0x2d;
@@ -6324,8 +6324,8 @@ int __stdcall ClearLoopFlagPump(int nFrameIndex) {
 BOOL __stdcall UIMenuTCPIPAddressInput(D2ControlMsg * pControlMsg) {
     SetPaletteForDraw("palette\\sky\\pal.dat", "palette\\sky\\pal.pl2");
     D2Win::Src::D2WinMain::FormsFreeAnyForm((D2ControlStrc**)&gpMainMenuTcpIpTimerControl);
-    D2ControlStrc* pDVar1 = FormsCreateAnyFormFromList(0x10f);
-    D2Win::Src::D2WinMain::FormsSetGlobalFormImage(pDVar1, 0);
+    D2ControlStrc* pControl = FormsCreateAnyFormFromList(0x10f);
+    D2Win::Src::D2WinMain::FormsSetGlobalFormImage(pControl, 0);
     FormsCreateAnyFormFromList(0x10e);
     ::D2WinTextBox* pTextBox = (::D2WinTextBox*)FormsCreateAnyFormFromList(0x10c);
     uint16_t* wszText = D2Lang::StrTable::strtable::GetLocaleString(0x2b1f);
@@ -6338,8 +6338,8 @@ BOOL __stdcall UIMenuTCPIPAddressInput(D2ControlMsg * pControlMsg) {
     D2Win::Src::D2WinEditBox::SetTextFromAnsi(gpMainMenuFormPtrs, gszLastTcpIpAddress);
     D2Win::Src::D2WinMain::SetFocusedControl(&gpMainMenuFormPtrs->sControl);
     D2Win::Src::D2WinEditBox::SelectAll(gpMainMenuFormPtrs);
-    pDVar1 = FormsCreateAnyFormFromList(0x110);
-    D2Win::Src::D2WinMain::ControlSetEscapeButton(pDVar1);
+    pControl = FormsCreateAnyFormFromList(0x110);
+    D2Win::Src::D2WinMain::ControlSetEscapeButton(pControl);
     FormsCreateAnyFormFromList(0x111);
     return 1;
 }
@@ -7506,7 +7506,7 @@ void __stdcall QueryAndBuildRealmList() {
     static uint8_t * gpRealmQueryResultBuffer; D2_STATIC_GUARD_BSS(gpRealmQueryResultBuffer, "D2Launch::MainMenus::QueryAndBuildRealmList::gpRealmQueryResultBuffer");
 
     D2BNetRealmEntryStrc* pRealmEntry;
-    char* pcVar1;
+    char* pszCopy;
     uint8_t* pszSrc;
     size_t nAllocSize;
     UIMenuPleaseWaitWithCancelButton();
@@ -7542,14 +7542,14 @@ void __stdcall QueryAndBuildRealmList() {
         pRealmEntry = D2_NEW_AT(D2BNetRealmEntryStrc, ".\\Src\\MainMenus.cpp", 0x1192);
         pszSrc += 4;
         size_t nNameLen = strlen((char*)pszSrc) + 1;
-        pcVar1 = (char*)D2_ALLOC_AT(nNameLen, ".\\Src\\MainMenus.cpp", 0x119f);
-        pRealmEntry->szName = pcVar1;
-        Storm::Source::SSTR::SStrCopy(pcVar1, (char*)pszSrc, (int32_t)nNameLen);
+        pszCopy = (char*)D2_ALLOC_AT(nNameLen, ".\\Src\\MainMenus.cpp", 0x119f);
+        pRealmEntry->szName = pszCopy;
+        Storm::Source::SSTR::SStrCopy(pszCopy, (char*)pszSrc, (int32_t)nNameLen);
         pszSrc += nNameLen;
         size_t nDescLen = strlen((char*)pszSrc) + 1;
-        pcVar1 = (char*)D2_ALLOC_AT(nDescLen, ".\\Src\\MainMenus.cpp", 0x11a4);
-        pRealmEntry->szDescription = pcVar1;
-        Storm::Source::SSTR::SStrCopy(pcVar1, (char*)pszSrc, (int32_t)nDescLen);
+        pszCopy = (char*)D2_ALLOC_AT(nDescLen, ".\\Src\\MainMenus.cpp", 0x11a4);
+        pRealmEntry->szDescription = pszCopy;
+        Storm::Source::SSTR::SStrCopy(pszCopy, (char*)pszSrc, (int32_t)nDescLen);
         pszSrc += nDescLen;
         AddRealmToList(pRealmEntry);
       }
@@ -8770,10 +8770,10 @@ BOOL __stdcall OnPressNewAccountNoticeOk(D2ControlMsg * pControlMsg) {
         return 1;
       }
     } else {
-      BOOL BVar1;
+      BOOL bResult;
       Storm::Source::SReg::SRegSaveString("Diablo II", "Last BNet", 0, D2IniData_launcher->szLastBnetAccount);
-      BVar1 = SaveFileFindAllSaveFiles();
-      if (BVar1) {
+      bResult = SaveFileFindAllSaveFiles();
+      if (bResult) {
         D2Sound::Src::D2SoundFast::FadeOutAllSoundEffects();
         FormsFreeLists();
         CharSel::UIMenuCharacterSelectAllGameTypes();
@@ -8799,7 +8799,7 @@ BOOL __stdcall SetUIActiveAndMainMenuAgain(D2ControlMsg * pControlMsg) {
     return 1;
 }
 
-int __stdcall OnPressBackToMainMenu(int param_1) {
+int __stdcall OnPressBackToMainMenu(int nValue) {
     gpCurrentUIMenuInstance = SetConnectFlag;
     FormsFreeList();
     UIMenuMainMenuAgain();
@@ -9405,15 +9405,15 @@ int __stdcall BnetConnectionPollCallback(int nFrameIndex) {
       }
     }
 
-    DWORD DVar1;
-    DVar1 = WaitForSingleObject(ghBnetConnectHandle, 0);
-    if (!DVar1) {
+    DWORD dwWaitResult;
+    dwWaitResult = WaitForSingleObject(ghBnetConnectHandle, 0);
+    if (!dwWaitResult) {
       D2Win::Src::D2WinMain::ClearMessageLoopFlag();
     }
 
-    BOOL BVar2;
-    BVar2 = Launcher::GetBusyFlag();
-    if (!BVar2) {
+    BOOL bBusy;
+    bBusy = Launcher::GetBusyFlag();
+    if (!bBusy) {
       return 1;
     }
 
@@ -9639,15 +9639,15 @@ void __stdcall QueryAndBuildRealmListThunk() {
 
 // 1.14d mac: 002ba5e9
 int __stdcall PollBNConnectionPump(int nFrameIndex) {
-    BOOL BVar1 = Launcher::gpBNetCallbacks->pfnWaitForLogonResponse();
-    if (BVar1) {
+    BOOL bResult = Launcher::gpBNetCallbacks->pfnWaitForLogonResponse();
+    if (bResult) {
       D2Win::Src::D2WinMain::ClearMessageLoopFlag();
     }
     if (!gnBusyFlag) {
-      BVar1 = Launcher::gpBNetCallbacks->pfnIsSocketConnected();
-      if (BVar1) {
-        BVar1 = GetGlobalValue2();
-        if (!BVar1) {
+      bResult = Launcher::gpBNetCallbacks->pfnIsSocketConnected();
+      if (bResult) {
+        bResult = GetGlobalValue2();
+        if (!bResult) {
           return 1;
         }
       }

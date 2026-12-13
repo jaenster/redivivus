@@ -357,7 +357,7 @@ BOOL __stdcall OnPressReturnToMainMenuAgain(struct D2ControlMsg * pControlMsg);
 BOOL __stdcall OnPressNewAccountNoticeOk(struct D2ControlMsg * pControlMsg);
 BOOL __stdcall OnPressDestroyListAndReturnToMainMenuAgain(struct D2ControlMsg * pControlMsg);
 BOOL __stdcall SetUIActiveAndMainMenuAgain(struct D2ControlMsg * pControlMsg);
-int __stdcall OnPressBackToMainMenu(int param_1);
+int __stdcall OnPressBackToMainMenu(int nValue);
 BOOL __stdcall OnPressCommitNewCharacterAndStartGame(struct D2ControlMsg * pControlMsg);
 BOOL __stdcall OnPressCreateHeroSinglePlayer(struct D2ControlMsg * pControlMsg);
 void __stdcall UIMenuConfirmCreateCharacter();
