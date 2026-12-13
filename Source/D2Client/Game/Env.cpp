@@ -549,7 +549,7 @@ void __fastcall SpawnBubble(int nScreenX, int nScreenY, int nWorldX, int nWorldY
 
 static void __stdcall sGetLightingTint(int nIntensity, uint8_t * pOutTint, uint8_t * pOutAlpha) {
     // Static local variables (originally global data)
-    static uint8_t gaWeatherLightTintData[7] = { 0xc8, 0x40, 0xa0, 0x20, 0x50, 0x40, 0xa0 }; D2_STATIC_GUARD(gaWeatherLightTintData, "D2Client::Draw::Weather::sGetLightingTint::gaWeatherLightTintData");
+    static uint8_t gaWeatherLightTintData[8] = { 0x50, 0xc8, 0x40, 0xa0, 0x20, 0x50, 0x40, 0xa0 }; D2_STATIC_GUARD(gaWeatherLightTintData, "D2Client::Draw::Weather::sGetLightingTint::gaWeatherLightTintData");
 
     int bUseSoftwareRenderer;
     eD2RendererMode eRenderer = D2gfx::D2GFX::GetRendererMode();
@@ -563,7 +563,7 @@ static void __stdcall sGetLightingTint(int nIntensity, uint8_t * pOutTint, uint8
     uint32_t nPeriodOfDay = D2Common::Environment::DrlgEnvGetPeriodOfDayFromAct(GAME::Game::sgpDrlgAct, nullptr);
     if (nPeriodOfDay <= 3) {
       if (pOutTint) {
-        *pOutTint = gaWeatherLightTintData[nPeriodOfDay * 2];
+        *pOutTint = gaWeatherLightTintData[nPeriodOfDay * 2 + 1];
       }
       if (!pOutAlpha) {
         return;
