@@ -137,9 +137,9 @@ StormLinkStrc * __thiscall WndResolveListOffset(StormLinkStrc * pNode, intptr_t 
 }
 
 void __fastcall TSListInitTerminator(StormLinkedListStrc * pList) {
-    StormLinkStrc* pSVar1 = &pList->head;
-    pSVar1->pPrevLink = pSVar1;
-    pList->head.pNext = ~(uintptr_t)pSVar1;
+    StormLinkStrc* pHeadLink = &pList->head;
+    pHeadLink->pPrevLink = pHeadLink;
+    pList->head.pNext = ~(uintptr_t)pHeadLink;
 }
 
 intptr_t __fastcall TSLinkNext2(StormLinkStrc * pLink) {
@@ -147,10 +147,10 @@ intptr_t __fastcall TSLinkNext2(StormLinkStrc * pLink) {
 }
 
 void __fastcall TSListConstruct(StormLinkedListStrc * pListHead) {
-    StormLinkStrc* pSVar1 = &pListHead->head;
-    pSVar1->pPrevLink = pSVar1;
+    StormLinkStrc* pHeadLink = &pListHead->head;
+    pHeadLink->pPrevLink = pHeadLink;
     pListHead->nLinkOffset = 0;
-    pListHead->head.pNext = ~(uintptr_t)pSVar1;
+    pListHead->head.pNext = ~(uintptr_t)pHeadLink;
 }
 
 int32_t __thiscall WndGetNodeOrDefault(int32_t pThis, int32_t pNode) {
@@ -212,13 +212,13 @@ uintptr_t __thiscall WndGetNodeMaskedOffset(StormLinkedListStrc * pThis, StormLi
 
 void __fastcall LinkedListUnlinkSelf(StormLinkStrc * pNode) {
     StormLinkStrc** ppPrevSlot;
-    StormLinkStrc* pSVar1 = pNode->pPrevLink;
-    if (!pSVar1) {
+    StormLinkStrc* pPrevLink = pNode->pPrevLink;
+    if (!pPrevLink) {
       return;
     }
 
     ppPrevSlot = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
-    *ppPrevSlot = pSVar1;
+    *ppPrevSlot = pPrevLink;
     pNode->pPrevLink->pNext = pNode->pNext;
     pNode->pPrevLink = 0;
     pNode->pNext = 0;
@@ -270,13 +270,13 @@ StormLinkStrc * __fastcall TSLinkConstruct(StormLinkStrc * pLink) {
 
 void __fastcall LinkedListUnlinkSelf2(StormLinkStrc * pNode) {
     StormLinkStrc** ppPrevSlot;
-    StormLinkStrc* pSVar1 = pNode->pPrevLink;
-    if (!pSVar1) {
+    StormLinkStrc* pPrevLink = pNode->pPrevLink;
+    if (!pPrevLink) {
       return;
     }
 
     ppPrevSlot = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
-    *ppPrevSlot = pSVar1;
+    *ppPrevSlot = pPrevLink;
     pNode->pPrevLink->pNext = pNode->pNext;
     pNode->pPrevLink = 0;
     pNode->pNext = 0;
@@ -310,17 +310,17 @@ namespace Storm::WindowHandle {
 void __fastcall WndDetachAndClearChildren(StormLinkedListStrc * pWindow) {
     StormLinkStrc** pBacklink;
     ((TSList<WNDREC, TSGetLink<WNDREC>>*)pWindow)->UnlinkAll();
-    StormLinkStrc* pSVar1 = &pWindow->head;
-    StormLinkStrc* nNext = pSVar1->pPrevLink;
+    StormLinkStrc* pHeadLink = &pWindow->head;
+    StormLinkStrc* nNext = pHeadLink->pPrevLink;
     if (!nNext) {
       return;
     }
 
-    pBacklink = (StormLinkStrc**)D2_StormNextLink(pSVar1, -1);
+    pBacklink = (StormLinkStrc**)D2_StormNextLink(pHeadLink, -1);
     *pBacklink = nNext;
-    pSVar1->pPrevLink->pNext = pSVar1->pNext;
-    pSVar1->pPrevLink = 0;
-    pSVar1->pNext = 0;
+    pHeadLink->pPrevLink->pNext = pHeadLink->pNext;
+    pHeadLink->pPrevLink = 0;
+    pHeadLink->pNext = 0;
 }
 
 StormLinkStrc * __fastcall TSLinkConstruct2(StormLinkStrc * pLink) {
@@ -331,13 +331,13 @@ StormLinkStrc * __fastcall TSLinkConstruct2(StormLinkStrc * pLink) {
 
 void __fastcall LinkedListUnlinkSelf3(StormLinkStrc * pNode) {
     StormLinkStrc** ppPrevSlot;
-    StormLinkStrc* pSVar1 = pNode->pPrevLink;
-    if (!pSVar1) {
+    StormLinkStrc* pPrevLink = pNode->pPrevLink;
+    if (!pPrevLink) {
       return;
     }
 
     ppPrevSlot = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
-    *ppPrevSlot = pSVar1;
+    *ppPrevSlot = pPrevLink;
     pNode->pPrevLink->pNext = pNode->pNext;
     pNode->pPrevLink = 0;
     pNode->pNext = 0;

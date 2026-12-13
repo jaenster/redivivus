@@ -546,8 +546,8 @@ int32_t __stdcall CompareBigBuffersForSha1(BigData * pBigA, BigData * pBigB) {
 // @oracle-method NOUN CORRECTION ONLY. Thunk onto 00421440.
 // @struct The container header is {+0 m_alloc, +4 m_count, +8 m_data, +0xc m_chunk}. BigBuffer extends it with {+0x10 m_offset}, proven by the oracle's .Count__9BigBuffer being m_count - m_offset. The Ghidra type still called D2WndBitSetStrc IS BigBuffer; it is not a bitset. Chunk cap = 256/sizeof(element).
 BOOL __thiscall BigBufferIsLowestBitClearThunk(uint32_t pThis, BigBuffer * pBigNum) {
-    BOOL BVar1 = BigBufferIsLowestBitClear(pBigNum);
-    return BVar1;
+    BOOL bResult = BigBufferIsLowestBitClear(pBigNum);
+    return bResult;
 }
 
 // @module-history Pass 5 established the module (contiguous SBig.cpp COMDAT run 00420eb0-00421d80, moved out of D2Client::WindowHandle with a mechanical WND_ -> SBIG_ prefix swap, tail unverified). Pass 6 bound 35 of the 45 tails to oracle template methods; this one is among the 10 it did not.

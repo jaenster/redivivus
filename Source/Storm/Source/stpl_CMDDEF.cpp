@@ -37,11 +37,11 @@ template<> __attribute__((noinline)) inline void TSList<CMDDEF, TSGetLink<CMDDEF
       pPrevLink = (CMDDEF*)&this->m_terminator;
     }
 
-    CMDDEF* pCVar1 = pPrevLink->pPrev;
-    if (pCVar1) {
+    CMDDEF* pPrevNode = pPrevLink->pPrev;
+    if (pPrevNode) {
       CMDDEF** pNodeRef;
       pNodeRef = (CMDDEF**)D2_StormNextLink(pPrevLink, -1);
-      *pNodeRef = pCVar1;
+      *pNodeRef = pPrevNode;
       pPrevLink->pPrev->pNext = pPrevLink->pNext;
       pPrevLink->pPrev = 0;
       pPrevLink->pNext = 0;
@@ -61,10 +61,10 @@ template<> __attribute__((noinline)) inline void TSList<CMDDEF, TSGetLink<CMDDEF
         }
       default:
         {
-          pCVar1 = pExisting->pPrev;
-          pPrevLink->pPrev = pCVar1;
-          pPrevLink->pNext = pCVar1->pNext;
-          pCVar1->pNext = ptr;
+          pPrevNode = pExisting->pPrev;
+          pPrevLink->pPrev = pPrevNode;
+          pPrevLink->pNext = pPrevNode->pNext;
+          pPrevNode->pNext = ptr;
           pExisting->pPrev = pPrevLink;
           return;
         }

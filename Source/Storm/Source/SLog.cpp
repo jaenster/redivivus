@@ -39,14 +39,14 @@ static D2SLogStrc * __stdcall LockLog(uint32_t * pnSlotOut, int32_t bAllocate, u
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(gaSLogCritSect + nSlot);
     *pnSlotOut = nSlot;
     D2SLogStrc** ppNext = gaSLogHead + nSlot;
-    D2SLogStrc* pDVar1 = gaSLogHead[nSlot];
-    while (pDVar1) {
-      if (pDVar1->nHandle == nHandle) {
-        return pDVar1;
+    D2SLogStrc* pLog = gaSLogHead[nSlot];
+    while (pLog) {
+      if (pLog->nHandle == nHandle) {
+        return pLog;
       }
 
-      ppNext = &pDVar1->pNext;
-      pDVar1 = *ppNext;
+      ppNext = &pLog->pNext;
+      pLog = *ppNext;
     }
 
     if (!bAllocate) {
