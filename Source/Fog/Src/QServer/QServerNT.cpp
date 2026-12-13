@@ -591,7 +591,7 @@ SOCKET __fastcall QSNTInit(D2QServerStrc * pQServer, uint32_t nPort) {
     memset(bindAddr.sa_data + 2, 0, 12 * sizeof(bindAddr.sa_data[0]));
     *(u_long*)&bindAddr = 0;
     bindAddr.sa_family = 2;
-    u_short uPortNetOrder = ntohs((u_short)nPortLocal);
+    u_short uPortNetOrder = htons((u_short)nPortLocal);
     /* int namelen for bind */ /* sockaddr * addr for bind */ /* SOCKET s for bind */ *(u_short*)bindAddr.sa_data = uPortNetOrder;
     if (_Wrappers::bind(hListenSocket, &bindAddr, 0x10) == -1) {
       LogManager::LogFileWriteStringToFile("[SERVER]  QSNTInit failed on bind() - err=%d", WSAGetLastError());
