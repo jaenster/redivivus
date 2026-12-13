@@ -795,9 +795,9 @@ static void __stdcall sDrawStatWindowII(int32_t bUpperEnabled, int32_t bLowerEna
     Party::SetRedToBlack();
     int bHoverUpperBtn = 0;
     int bHoverLowerBtn = 0;
-    if (nMouseX >= Inv::gnPanelOffsetX + 0xa2 && nMouseX <= Inv::gnPanelOffsetX + 0x140 && nMouseY >= Inv::gnPanelOffsetY - 0x14e + Inv::ScreenSizeY && nMouseY <= Inv::gnPanelOffsetY - 0x13b + Inv::ScreenSizeY) {
+    if (nMouseX >= Inv::gnPanelOffsetX + 0xa2 && nMouseX <= Inv::gnPanelOffsetX + 0x140 && nMouseY >= Inv::ScreenSizeY + Inv::gnPanelOffsetY - 0x14e && nMouseY <= Inv::ScreenSizeY + Inv::gnPanelOffsetY - 0x13b) {
       bHoverUpperBtn = 1;
-    } else if (nMouseX >= Inv::gnPanelOffsetX + 0xa2 && nMouseX <= Inv::gnPanelOffsetX + 0x140 && nMouseY >= Inv::gnPanelOffsetY - 0x134 + Inv::ScreenSizeY && nMouseY <= Inv::gnPanelOffsetY - 0x121 + Inv::ScreenSizeY) {
+    } else if (nMouseX >= Inv::gnPanelOffsetX + 0xa2 && nMouseX <= Inv::gnPanelOffsetX + 0x140 && nMouseY >= Inv::ScreenSizeY + Inv::gnPanelOffsetY - 0x134 && nMouseY <= Inv::ScreenSizeY + Inv::gnPanelOffsetY - 0x121) {
       bHoverLowerBtn = 1;
     }
     if (!bUpperEnabled) {
@@ -824,8 +824,8 @@ static void __stdcall sDrawStatWindowII(int32_t bUpperEnabled, int32_t bLowerEna
       nValue = 0x5f;
     }
 
-    Engine::Gfx::DrawSolidRectExBySize(gaStatWindowRowLayout[nBtnIndex * 6] + Inv::gnPanelOffsetX, gaStatWindowRowLayout[nBtnIndex * 6 + 1] + Inv::gnPanelOffsetY - 0x1e0 + Inv::ScreenSizeY, 0x9b, 0x1e, (uint32_t)gbUIStatWindowDrawFlag, DRAW_LESSTRANSPARENT);
-    int nY = gaStatWindowRowLayout[nBtnIndex * 6 + 3] + Inv::gnPanelOffsetY - 0x1e0 + Inv::ScreenSizeY; // steer-ok: the original loads the y row before the x row, both ahead of the GetLocaleString call; argument order is unspecified
+    Engine::Gfx::DrawSolidRectExBySize(gaStatWindowRowLayout[nBtnIndex * 6] + Inv::gnPanelOffsetX, gaStatWindowRowLayout[nBtnIndex * 6 + 1] + Inv::ScreenSizeY + Inv::gnPanelOffsetY - 0x1e0, 0x9b, 0x1e, (uint32_t)gbUIStatWindowDrawFlag, DRAW_LESSTRANSPARENT);
+    int nY = gaStatWindowRowLayout[nBtnIndex * 6 + 3] + Inv::ScreenSizeY + Inv::gnPanelOffsetY - 0x1e0; // steer-ok: the original loads the y row before the x row, both ahead of the GetLocaleString call; argument order is unspecified
     int nX = gaStatWindowRowLayout[nBtnIndex * 6 + 2] + Inv::gnPanelOffsetX;
     D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0x103f), nX, nY, 0, 0);
     int nMonsterIdx = GAME::Select::GetConstant13X();
@@ -839,7 +839,7 @@ static void __stdcall sDrawStatWindowII(int32_t bUpperEnabled, int32_t bLowerEna
     
     
     D2Lang::Unicode::UNISYS::sprintf(0x80, wszMonNameTooltip, (uint16_t*)(D2Lang::StrTable::strtable::GetLocaleString(0x2777)), (uint16_t*)(D2Lang::StrTable::strtable::GetLocaleString(pMonStatsTxt->NameStr)), nValue);
-    D2Win::Src::D2WinFont::D2WinFontDrawText(wszMonNameTooltip, gaStatWindowRowLayout[nBtnIndex * 6 + 4] + Inv::gnPanelOffsetX, gaStatWindowRowLayout[nBtnIndex * 6 + 5] + Inv::gnPanelOffsetY - 0x1e0 + Inv::ScreenSizeY, 0, 0);
+    D2Win::Src::D2WinFont::D2WinFontDrawText(wszMonNameTooltip, gaStatWindowRowLayout[nBtnIndex * 6 + 4] + Inv::gnPanelOffsetX, gaStatWindowRowLayout[nBtnIndex * 6 + 5] + Inv::ScreenSizeY + Inv::gnPanelOffsetY - 0x1e0, 0, 0);
     return;
 }
 
