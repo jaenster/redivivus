@@ -624,6 +624,7 @@ namespace D2Client::Draw::LightMap {
 // =============================================================================
 
 uint32_t gbLightmapColorEnabled = 0x1; D2_GLOBAL_GUARD(gbLightmapColorEnabled, "D2Client::Draw::LightMap::gbLightmapColorEnabled");
+char gszRegistration_00712b90[128] = "REGISTRATION_BLOCK"; D2_GLOBAL_GUARD(gszRegistration_00712b90, "D2Client::Draw::LightMap::gszRegistration_00712b90");
 
 } // namespace D2Client::Draw::LightMap
 
@@ -634,6 +635,8 @@ namespace D2Client::GAME::Rendering {
 // =============================================================================
 
 int CurrentRendingEngine = 0x3; D2_GLOBAL_GUARD(CurrentRendingEngine, "D2Client::GAME::Rendering::CurrentRendingEngine");
+char gszRegistration_00712cd0[128] = "REGISTRATION_TABLE"; D2_GLOBAL_GUARD(gszRegistration_00712cd0, "D2Client::GAME::Rendering::gszRegistration_00712cd0");
+char gszRegistration_00712d50[128] = "REGISTRATION_BLOCK"; D2_GLOBAL_GUARD(gszRegistration_00712d50, "D2Client::GAME::Rendering::gszRegistration_00712d50");
 uint32_t gnCurrentEngineIndex = 0; D2_GLOBAL_GUARD(gnCurrentEngineIndex, "D2Client::GAME::Rendering::gnCurrentEngineIndex");
 uint32_t fps = 0; D2_GLOBAL_GUARD(fps, "D2Client::GAME::Rendering::fps");
 
