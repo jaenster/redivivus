@@ -4474,10 +4474,10 @@ void __fastcall SetInventoryActive(int32_t bActive) {
 // 1.14d mac: 000b8bcc
 static BOOL sIsMouseOverStashCloseBtn(int32_t nMouseX, int32_t nMouseY) {
     if (GAME::Game::CheckExpansion()) {
-      if (nMouseY >= gnPanelOffsetY - 0x1c7 + ScreenSizeY && nMouseY <= gnPanelOffsetY - 0x1b6 + ScreenSizeY && nMouseX >= gnPanelOffsetX + 0x49 && nMouseX <= gnPanelOffsetX + 0x96) {
+      if (nMouseY >= ScreenSizeY + gnPanelOffsetY - 0x1c7 && nMouseY <= ScreenSizeY + gnPanelOffsetY - 0x1b6 && nMouseX >= gnPanelOffsetX + 0x49 && nMouseX <= gnPanelOffsetX + 0x96) {
         return 1;
       }
-    } else if (nMouseY >= gnPanelOffsetY - 0x103 + ScreenSizeY && nMouseY <= gnPanelOffsetY - 0xf2 + ScreenSizeY && nMouseX >= gnPanelOffsetX + 0x49 && nMouseX <= gnPanelOffsetX + 0x96) {
+    } else if (nMouseY >= ScreenSizeY + gnPanelOffsetY - 0x103 && nMouseY <= ScreenSizeY + gnPanelOffsetY - 0xf2 && nMouseX >= gnPanelOffsetX + 0x49 && nMouseX <= gnPanelOffsetX + 0x96) {
       return 1;
     }
 
