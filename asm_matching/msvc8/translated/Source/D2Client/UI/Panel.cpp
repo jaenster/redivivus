@@ -1409,8 +1409,8 @@ static void sHandleBeltMouseDown(D2InventoryStrc * pInventory, int32_t nMouseX, 
     if (pItem) {
       gnBeltSlotUnderCursor = nBeltSlot;
       gpPanelBeltSlot = 1;
-      gpPanelBeltLastHoverItem = 0;
       gpPanelBeltHoverItem = 0;
+      gpPanelBeltLastHoverItem = 0;
       return;
     }
 
@@ -1430,8 +1430,8 @@ static void sHandleBeltMouseDown(D2InventoryStrc * pInventory, int32_t nMouseX, 
       }
     } else {
       gpPanelBeltSlot = 0;
-      gpPanelBeltLastHoverItem = 0;
       gpPanelBeltHoverItem = 0;
+      gpPanelBeltLastHoverItem = 0;
     }
 }
 
