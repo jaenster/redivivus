@@ -1180,13 +1180,9 @@ void __stdcall SetPathType(D2DynamicPathStrc * pDynamicPath, int ePathType) {
 
     {
       uint32_t ePathTypeFlags;
-#if D2_HARDENED
       // Duriel's charge sets path type 0x65 (005cba56), past both tables; the shipped reads
       // (00648d29, 00648d73) land on zeros in .rdata. Read those zeros here.
       ePathTypeFlags = (uint32_t)ePathType < _countof(PATHTYPEFLAGS) ? PATHTYPEFLAGS[ePathType] : 0;
-#else
-      ePathTypeFlags = PATHTYPEFLAGS[ePathType];
-#endif
       if (ePathTypeFlags & 0x2000 && !(pDynamicPath->nFlags & 0x4000U)) {
         pDynamicPath->dwPrevPathType = pDynamicPath->ePathType;
       }
@@ -1196,11 +1192,7 @@ void __stdcall SetPathType(D2DynamicPathStrc * pDynamicPath, int ePathType) {
 
       pDynamicPath->nFlags = pDynamicPath->nFlags & 0xfff800ffU | ePathTypeFlags;
       pDynamicPath->ePathType = ePathType;
-#if D2_HARDENED
       pDynamicPath->nDirOffset = (uint32_t)ePathType < _countof(PATHTYPEPOINTS) ? PATHTYPEPOINTS[ePathType] : 0;
-#else
-      pDynamicPath->nDirOffset = PATHTYPEPOINTS[ePathType];
-#endif
       if (pDynamicPath->dwPrevPathType == 0xb) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x871);
         exit(-1);

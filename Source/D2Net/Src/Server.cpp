@@ -866,7 +866,6 @@ int32_t __fastcall GetOutgoingPacketSizeFromTableAndVariableSize(char * pBytes, 
       switch (byOpcode) {
         case 0x14:
         case 0x15: {
-#if D2_HARDENED
           // Three NUL-terminated strings after the 3-byte header, each found within the
           // received bytes. The shipped code took strlen past them and added the third
           // string's first (signed) byte instead of its length, so a short packet left the
@@ -884,27 +883,6 @@ int32_t __fastcall GetOutgoingPacketSizeFromTableAndVariableSize(char * pBytes, 
           }
           *pSize = nPacketSize;
           break;
-#else
-          if ((int)nSize < 3) {
-            return 0;
-          }
-          char* szName = pBytes + 3;
-          int nPacketSize = Storm::Source::SSTR::SStrLen(szName) + 4;
-          if ((int)nSize < nPacketSize) {
-            return 0;
-          }
-          char* szMessage = NET_D2GS_NextPacketString(szName);
-          nPacketSize += Storm::Source::SSTR::SStrLen(szMessage) + 1;
-          if ((int)nSize < nPacketSize) {
-            return 0;
-          }
-          nPacketSize += *NET_D2GS_NextPacketString(szMessage) + 1;
-          if ((int)nSize < nPacketSize) {
-            return 0;
-          }
-          *pSize = nPacketSize;
-          break;
-#endif
         }
 
         case 0x66: {

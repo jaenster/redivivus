@@ -112,7 +112,7 @@ TEST_CASE("d2game players: a whisper reaches only its target and is echoed to th
     CHECK(tB.Drain() == aToB);
     CHECK(tC.Drain().empty());
     // The echo: type 6, the target's name, language 0, colour byte untouched by the handler (the
-    // stack packet is zeroed on the hardened build, D2_HARDENED).
+    // stack packet is zeroed before it is filled).
     const std::vector<uint8_t> aEcho = tA.Drain();
     REQUIRE(aEcho.size() == 10 + 6 + 5);
     CHECK(aEcho[0] == 0x26);

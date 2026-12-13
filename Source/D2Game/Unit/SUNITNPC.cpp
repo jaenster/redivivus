@@ -2133,9 +2133,7 @@ void __fastcall HireMercFromNpc(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, int32
 
       if (pHirelingSlots[nSlot].field5_0xc == 1) {
         D2SCmdQuestDataStrc sPacket;
-#if D2_HARDENED
         memset(&sPacket, 0, sizeof(sPacket));
-#endif
         sPacket.nPacketId = 0x50;
         sPacket.nMessageType = 2;
         sPacket.aPayload[0] = pHirelingSlots[nSlot].nNameStringId;
@@ -2574,9 +2572,7 @@ int __fastcall UseMenu(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2QuestState pQ
     if (nNpcClassId == 0x9a) {
       /* Charsi imbues an item */
       D2SCmdItemAcceptStrc sPacket;
-#if D2_HARDENED
       memset(&sPacket, 0, sizeof(sPacket));
-#endif
       sPacket.nPacketId = 0x58;
       sPacket.nUnitGUID = guid;
 
@@ -2678,9 +2674,7 @@ int __fastcall UseMenu(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2QuestState pQ
     } else if (nNpcClassId == 0x1ff) {
       /* Larzuk sockets an item */
       D2SCmdItemAcceptStrc sPacket;
-#if D2_HARDENED
       memset(&sPacket, 0, sizeof(sPacket));
-#endif
       sPacket.nPacketId = 0x58;
       sPacket.nUnitGUID = guid;
 
@@ -2766,9 +2760,7 @@ int __fastcall UseMenu(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2QuestState pQ
     } else if (nNpcClassId == 0x200) {
       /* Anya personalizes an item */
       D2SCmdItemAcceptStrc sPacket;
-#if D2_HARDENED
       memset(&sPacket, 0, sizeof(sPacket));
-#endif
       sPacket.nPacketId = 0x58;
       sPacket.nUnitGUID = guid;
 

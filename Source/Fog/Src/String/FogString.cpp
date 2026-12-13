@@ -164,7 +164,6 @@ char * __fastcall SMemFormat64BitWithSeparators(char * szText, uint32_t nWidth, 
     }
 
     char* pOut = szText;
-#if D2_HARDENED
     // The shipped loop (00411587) runs once more and copies szTempBuf[-1], which in its frame is
     // the high byte of the clamped width, always 0: stop before it and write that 0 instead.
     while (pWrite > szTempBuf) {
@@ -173,13 +172,6 @@ char * __fastcall SMemFormat64BitWithSeparators(char * szText, uint32_t nWidth, 
       pOut++;
     }
     *pOut++ = '\0';
-#else
-    while (pWrite >= szTempBuf) {
-      pWrite--;
-      *pOut = *pWrite;
-      pOut++;
-    }
-#endif
 
     *pOut = '\0';
     return szText;

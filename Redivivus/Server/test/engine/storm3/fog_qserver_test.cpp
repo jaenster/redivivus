@@ -128,13 +128,9 @@ TEST_CASE("fog: QServer queues classified packets per mode and dequeues them in 
     CHECK(memcmp(aOut + 4, "ABC", 3) == 0);
     CHECK(aOut[7] == 0xEE);
     // Six bytes hold the token and two payload bytes. The shipped code returned the full payload
-    // size (4); D2_HARDENED returns what was copied.
+    // size (4); this returns what was copied.
     memset(aOut, 0xEE, sizeof(aOut));
-#if D2_HARDENED
     CHECK(Q::DequeueModePacket(s.p, 0, (char *)aOut, 6) == 2);
-#else
-    CHECK(Q::DequeueModePacket(s.p, 0, (char *)aOut, 6) == 4);
-#endif
     CHECK(memcmp(aOut + 4, "DE", 2) == 0);
     CHECK(aOut[6] == 0xEE);
     CHECK(Q::DequeueModePacket(s.p, 0, (char *)aOut, sizeof(aOut)) == -1);
