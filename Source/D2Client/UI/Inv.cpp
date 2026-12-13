@@ -5979,13 +5979,13 @@ void __stdcall DrawRecipeScroll() {
     sGfxData.pDC6 = pScrollImage;
     sGfxData.nDirection = 0;
     sGfxData.nFrameNumber = 0;
-    D2gfx::D2GFX::DrawImage(&sGfxData, gnPanelOffsetX, gnPanelOffsetY - 0xe0 + ScreenSizeY, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, gnPanelOffsetX, ScreenSizeY + gnPanelOffsetY - 0xe0, -1, DRAW_SOLID, nullptr);
     sGfxData.nFrameNumber = 1;
-    D2gfx::D2GFX::DrawImage(&sGfxData, gnPanelOffsetX + 0x100, gnPanelOffsetY - 0xe0 + ScreenSizeY, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, gnPanelOffsetX + 0x100, ScreenSizeY + gnPanelOffsetY - 0xe0, -1, DRAW_SOLID, nullptr);
     sGfxData.nFrameNumber = 2;
-    D2gfx::D2GFX::DrawImage(&sGfxData, gnPanelOffsetX, gnPanelOffsetY - 0x30 + ScreenSizeY, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, gnPanelOffsetX, ScreenSizeY + gnPanelOffsetY - 0x30, -1, DRAW_SOLID, nullptr);
     sGfxData.nFrameNumber = 3;
-    D2gfx::D2GFX::DrawImage(&sGfxData, gnPanelOffsetX + 0x100, gnPanelOffsetY - 0x30 + ScreenSizeY, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, gnPanelOffsetX + 0x100, ScreenSizeY + gnPanelOffsetY - 0x30, -1, DRAW_SOLID, nullptr);
     int32_t nPrevFont = D2Win::Src::D2WinFont::SetAndReturnLastFont(4);
     D2Win::Src::D2WinFont::D2WinFontDrawText(gpInvRecipeScrollImage, gnPanelOffsetX + 0x50, 0x82 - gnPanelOffsetY, gbInvRecipeScrollOpen, 0);
     D2Win::Src::D2WinFont::SetAndReturnLastFont(nPrevFont);
