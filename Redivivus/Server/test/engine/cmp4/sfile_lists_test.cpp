@@ -22,9 +22,7 @@
 #include <vector>
 
 namespace Storm::Source::SFile {
-// Defined in SFILE.CPP without a declaration in SFile.h (the header gives
-// CheckArchiveHasBaseArchive an int parameter, the definition an intptr_t).
-int __fastcall CheckArchiveHasBaseArchive(intptr_t param_1);
+// Defined in SFILE.CPP without a declaration in SFile.h.
 int __fastcall CheckArchiveHasBaseArchive2(intptr_t param_1);
 int __fastcall CheckArchiveDontCloseHandle2(intptr_t param_1);
 StormLinkStrc * __fastcall TSLinkConstruct6(StormLinkStrc * pLink);
