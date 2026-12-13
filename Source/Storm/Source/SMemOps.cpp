@@ -34,7 +34,13 @@ int __stdcall SMemCmp(uint8_t * pLeft, uint8_t * pRight, uint32_t nLength) {
 
 // @blizzard SMemCopy (Storm ordinal 491)
 void __stdcall SMemCopy(void * _Dst, void * _Src, size_t _Size) {
+#if defined(_MSC_VER) && _MSC_VER < 1800
     memcpy(_Dst, _Src, _Size);
+#else
+    // 1.14d calls the VC8 CRT memcpy (006829c0), which copies overlapping ranges backwards when
+    // it has to (006829d4, 00682b84): a memmove. Excel's record compaction relies on that.
+    memmove(_Dst, _Src, _Size);
+#endif
 }
 
 // @blizzard SMemFill (Storm ordinal 492)
