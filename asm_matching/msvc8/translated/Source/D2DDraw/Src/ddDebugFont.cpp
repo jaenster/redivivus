@@ -523,7 +523,7 @@ void __fastcall ClearScreen(BOOL bPartial) {
     }
     if (nDDrawResult == -0x7789fe52) {
       if (bPartial) {
-        memset(gpRenderBackBufferBits, 0, (RENDERER_nWindowHeight - 0x2f) * RENDERER_nWindowWidth);
+        memset(gpRenderBackBufferBits, 0, RENDERER_nWindowWidth * (RENDERER_nWindowHeight - 0x2f));
         return;
       }
 
