@@ -596,6 +596,9 @@ D2RendererFunctionsStrc WindowedFunctionTable = {
     /* .nfpDebugFillBackBuffer = */ &D2Gdi::Renderer::Windowed::DebugFillBackBuffer,
     /* .nfpClearCaches = */ &D2Gdi::Renderer::Windowed::ClearCaches
 }; D2_GLOBAL_GUARD(WindowedFunctionTable, "D2Gdi::Renderer::Windowed::WindowedFunctionTable");
+// The widths and heights of the two windowed display modes. No code reads them.
+uint32_t gaWindowedModeWidths_0074c580[4] = { 640, 800 }; D2_GLOBAL_GUARD(gaWindowedModeWidths_0074c580, "D2Gdi::Renderer::Windowed::gaWindowedModeWidths_0074c580");
+uint32_t gaWindowedModeHeights_0074c590[4] = { 480, 600 }; D2_GLOBAL_GUARD(gaWindowedModeHeights_0074c590, "D2Gdi::Renderer::Windowed::gaWindowedModeHeights_0074c590");
 
 }}} // namespace D2Gdi::Renderer::Windowed
 
