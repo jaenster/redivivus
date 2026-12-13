@@ -20,551 +20,7 @@ typedef D2WardenModuleObjectStrc * (__fastcall *pfnWardenCreateInterface)(::Ward
 #endif
 
 // also labelled: gQServerClientConnection
-static uint8_t gabWardenEmbeddedModuleHash[16] = {
-    0x69,
-    0x3e,
-    0xe4,
-    0xdd,
-    0xf4,
-    0x73,
-    0x6e,
-    0x7a,
-    0x2,
-    0xa5,
-    0x24,
-    0x8c,
-    0xb0,
-    0x4c,
-    0x4b,
-    0x5c
-}; D2_STATIC_GUARD(gabWardenEmbeddedModuleHash, "gabWardenEmbeddedModuleHash");
-static uint8_t gabWardenModuleRc4Key[16] = {
-    0x58,
-    0x57,
-    0x6e,
-    0x8d,
-    0xd0,
-    0x5a,
-    0x64,
-    0x53,
-    0x30,
-    0xf4,
-    0x90,
-    0xb7,
-    0x89,
-    0xd7,
-    0xd4,
-    0xb0
-}; D2_STATIC_GUARD(gabWardenModuleRc4Key, "gabWardenModuleRc4Key");
-uint32_t gpWardenModuleParam = -0x1; D2_STATIC_GUARD(gpWardenModuleParam, "gpWardenModuleParam");
-static void * gpWardenResponseData = 0; D2_STATIC_GUARD(gpWardenResponseData, "gpWardenResponseData");
-static uint32_t gnWardenResponseSize = 0; D2_STATIC_GUARD(gnWardenResponseSize, "gnWardenResponseSize");
-D2WardenModuleStrc * gpWardenActiveModule = 0; D2_STATIC_GUARD(gpWardenActiveModule, "gpWardenActiveModule");
-D2WardenModuleStrc * gpWardenPendingModule = 0; D2_STATIC_GUARD(gpWardenPendingModule, "gpWardenPendingModule");
-static D2BNetClientCallbacksStrc * sgpUnknownSequence = 0; D2_STATIC_GUARD(sgpUnknownSequence, "sgpUnknownSequence");
-
-namespace D2Client::Warden {
-
-// Swaps two bytes. 0047f8b0 is the out-of-line copy, with no callers; RC4Decrypt expands it.
-D2_INLINE void __fastcall SwapBytes(uint8_t * pA, uint8_t * pB) {
-    uint8_t bySwapTmp = *pA;
-    *pA = *pB;
-    *pB = bySwapTmp;
-}
-
-void __thiscall RC4Decrypt(D2RC4StateStrc * pState, uint8_t * pData, uint32_t nLen) {
-    for (uint32_t nByteIndex = 0; nByteIndex < nLen; nByteIndex++) {
-      pState->nIndexI++;
-      pState->nIndexJ += pState->sbox[pState->nIndexI];
-      SwapBytes(&pState->sbox[pState->nIndexI], &pState->sbox[pState->nIndexJ]);
-      pData[nByteIndex] ^= pState->sbox[(uint8_t)(pState->sbox[pState->nIndexJ] + pState->sbox[pState->nIndexI])];
-    }
-}
-
-static uint32_t __stdcall sCheckSignatureMagic(int32_t nTotalLen, int32_t nDataLen, uint8_t * pBuffer, int * pnSigOffset) {
-    *pnSigOffset = nTotalLen - nDataLen - 4;
-    if (nTotalLen >= nDataLen + 4U) {
-      int32_t nMagic;
-      Storm::Source::SMem::SMemCopy(&nMagic, pBuffer + *pnSigOffset, sizeof(nMagic));
-      return (uint32_t)(nMagic == 0x5349474e);
-    }
-
-    return 0;
-}
-
-static void __stdcall sCalcModuleHash(char * szModuleName, uint8_t * pHashOut, uint8_t * pModuleData, uint32_t nSplitOffset, uint32_t nTotalLen) {
-    uint8_t szUpperName[1024];
-    D2Sha1ContextStrc sha1Ctx;
-    Storm::Source::SSignature::Sha1Init(&sha1Ctx);
-    if (nSplitOffset) {
-      Storm::Source::SSignature::Sha1Append(&sha1Ctx, pModuleData + nSplitOffset, nTotalLen - nSplitOffset);
-      Storm::Source::SSignature::Sha1Append(&sha1Ctx, pModuleData, nSplitOffset);
-    } else {
-      Storm::Source::SSignature::Sha1Append(&sha1Ctx, pModuleData, nTotalLen);
-    }
-    Storm::Source::SSTR::SStrCopy((char*)szUpperName, szModuleName, sizeof(szUpperName));
-    Storm::Source::SSTR::SStrUpper((char*)szUpperName);
-    uint32_t nNameLen = Storm::Source::SSTR::SStrLen((char*)szUpperName);
-    Storm::Source::SSignature::Sha1Append(&sha1Ctx, szUpperName, nNameLen);
-    Storm::Source::SSignature::Sha1Finalize(&sha1Ctx, pHashOut);
-}
-
-// Verifies a Warden module's RSA signature: checks the 'NGIS' tag at the end of the module, builds the expected padded SHA-1 hash of the module and its name, decrypts the trailing signature with the supplied modulus and exponent (SBigPowMod) and returns TRUE when the two match.
-// Source file WARDEN/WardenClient.cpp (__FILE__ literal, 4 sites).
-static BOOL __stdcall sVerifyModuleSignature(uint32_t nTotalLen, char * szModuleName, uint8_t * pData, void * pModulus, void * pExponent, uint32_t nExponentLen, uint32_t nSigDataLen, uint32_t nKeySize) {
-    if (nSigDataLen > nTotalLen) {
-      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa3);
-      exit(-1);
-    }
-
-    uint32_t nSigOffset = nTotalLen - nKeySize - 4;
-    uint8_t* pSignature;
-    // codegen-chosen: both early failures leave through one return, placed after the tag test
-    if (nTotalLen < nKeySize + 4) {
-      goto fail;
-    }
-
-    pSignature = pData + nSigOffset;
-    {
-      uint32_t nSigMagic;
-      Storm::Source::SMem::SMemCopy(&nSigMagic, pSignature, sizeof(nSigMagic));
-      if (nSigMagic != 0x5349474e) {
-      fail:
-        return 0;
-      }
-    }
-
-    uint8_t* pExpectedHash = (uint8_t*)Storm::Source::SMem::SMemAlloc(nKeySize, ".\\WARDEN\\WardenClient.cpp", 0xab, 0);
-    Storm::Source::SMem::SMemFill(pExpectedHash, nKeySize, 0xbb);
-    pExpectedHash[nKeySize - 1] = '\v';
-    sCalcModuleHash(szModuleName, pExpectedHash, pData, nSigDataLen, nSigOffset);
-    uint8_t* pDecryptedSig = (uint8_t*)Storm::Source::SMem::SMemAlloc(nKeySize, ".\\WARDEN\\WardenClient.cpp", 0xb5, 0);
-    Storm::Source::SMem::SMemCopy(pDecryptedSig, pSignature + 4, nKeySize);
-    BigData* pBnResult;
-    BigData* pBnSig;
-    BigData* pBnExponent;
-    BigData* pBnModulus;
-    Storm::Source::SBig::SBigNew(&pBnResult);
-    Storm::Source::SBig::SBigNew(&pBnSig);
-    Storm::Source::SBig::SBigNew(&pBnExponent);
-    Storm::Source::SBig::SBigNew(&pBnModulus);
-    Storm::Source::SBig::SBigFromBinary(pBnSig, pDecryptedSig, nKeySize);
-    Storm::Source::SBig::SBigFromBinary(pBnExponent, pExponent, nExponentLen);
-    Storm::Source::SBig::SBigFromBinary(pBnModulus, pModulus, nKeySize);
-    Storm::Source::SBig::SBigPowMod(pBnResult, pBnSig, pBnExponent, pBnModulus);
-    Storm::Source::SBig::SBigToBinaryBuffer(pBnResult, pDecryptedSig, nKeySize, nullptr);
-    BOOL bValid = !Storm::Source::SMem::SMemCmp(pDecryptedSig, pExpectedHash, nKeySize);
-    Storm::Source::SMem::SMemFree(pExpectedHash, ".\\WARDEN\\WardenClient.cpp", 0xcc, 0);
-    Storm::Source::SMem::SMemFree(pDecryptedSig, ".\\WARDEN\\WardenClient.cpp", 0xcd, 0);
-    Storm::Source::SBig::SBigDel(pBnResult);
-    Storm::Source::SBig::SBigDel(pBnSig);
-    Storm::Source::SBig::SBigDel(pBnExponent);
-    Storm::Source::SBig::SBigDel(pBnModulus);
-    return bValid;
-}
-
-D2WardenModuleStrc * __fastcall InitModule(D2WardenModuleStrc * pModule) {
-    pModule->pLibrary = 0;
-    pModule->nImageSize = 0;
-    pModule->nLoadedLibraryCount = 0;
-    pModule->pModuleObject = 0;
-    pModule->pfnCreateInterface = 0;
-    return pModule;
-}
-
-// @sourcefile .\WARDEN\WardenClient.cpp
-void __fastcall CallbackAllocModuleStruct(uint32_t nSize) {
-    Storm::Source::SMem::SMemAlloc(nSize, ".\\WARDEN\\WardenClient.cpp", 0x10d, 0);
-}
-
-// @sourcefile .\WARDEN\WardenClient.cpp
-void __fastcall CallbackFreeModuleStruct(void * pModuleStruct) {
-    Storm::Source::SMem::SMemFree(pModuleStruct, ".\\WARDEN\\WardenClient.cpp", 0x117, 0);
-}
-
-// @sourcefile .\WARDEN\WardenClient.cpp
-D2WardenModuleStrc * __thiscall DestroyModuleObject(D2WardenModuleStrc * ppModule, uint8_t bFreeStruct) {
-    FreeModuleLibraries(ppModule);
-    if (bFreeStruct & 1) {
-      Storm::Source::SMem::SMemFree(ppModule, ".\\WARDEN\\WardenClient.cpp", 0x117, 0);
-    }
-
-    return ppModule;
-}
-
-// @sourcefile .\WARDEN\WardenClient.cpp
-static BOOL __stdcall sDecryptAndLoadModule(void * pSrcData, void * pRc4Key, uint32_t nSize) {
-    // Static local variables (originally global data)
-    static uint32_t gdwWardenModuleRsaExponent = 0x10001; D2_STATIC_GUARD(gdwWardenModuleRsaExponent, "D2Client::Warden::sDecryptAndLoadModule::gdwWardenModuleRsaExponent");
-    static uint8_t gabWardenModuleRsaModulus[256] = {
-    0x6b,
-    0xce,
-    0xf5,
-    0x2d,
-    0x2a,
-    0x7d,
-    0x7a,
-    0x67,
-    0x21,
-    0x21,
-    0x84,
-    0xc9,
-    0xbc,
-    0x25,
-    0xc7,
-    0xbc,
-    0xdf,
-    0x3d,
-    0x8f,
-    0xd9,
-    0x47,
-    0xbc,
-    0x45,
-    0x48,
-    0x8b,
-    0x22,
-    0x85,
-    0x3b,
-    0xc5,
-    0xc1,
-    0xf4,
-    0xf5,
-    0x3c,
-    0xc,
-    0x49,
-    0xbb,
-    0x56,
-    0xe0,
-    0x3d,
-    0xbc,
-    0xa2,
-    0xd2,
-    0x35,
-    0xc1,
-    0xf0,
-    0x74,
-    0x2e,
-    0x15,
-    0x5a,
-    0x6,
-    0x8a,
-    0x68,
-    0x1,
-    0x9e,
-    0x60,
-    0x17,
-    0x70,
-    0x8b,
-    0xbd,
-    0xf8,
-    0xd5,
-    0xf9,
-    0x3a,
-    0xd3,
-    0x25,
-    0xb2,
-    0x66,
-    0x92,
-    0xba,
-    0x43,
-    0x8a,
-    0x81,
-    0x52,
-    0xf,
-    0x64,
-    0x98,
-    0xff,
-    0x60,
-    0x37,
-    0xaf,
-    0xb4,
-    0x11,
-    0x8c,
-    0xf9,
-    0x2e,
-    0xc5,
-    0xee,
-    0xca,
-    0xb4,
-    0x41,
-    0x60,
-    0x3c,
-    0x7d,
-    0x2,
-    0xaf,
-    0xa1,
-    0x2b,
-    0x9b,
-    0x22,
-    0x4b,
-    0x3b,
-    0xfc,
-    0xd2,
-    0x5d,
-    0x73,
-    0xe9,
-    0x29,
-    0x34,
-    0x91,
-    0x85,
-    0x93,
-    0x4c,
-    0xbe,
-    0xbe,
-    0x73,
-    0xa9,
-    0xd2,
-    0x3b,
-    0x27,
-    0x7a,
-    0x47,
-    0x76,
-    0xec,
-    0xb0,
-    0x28,
-    0xc9,
-    0xc1,
-    0xda,
-    0xee,
-    0xaa,
-    0xb3,
-    0x96,
-    0x9c,
-    0x1e,
-    0xf5,
-    0x6b,
-    0xf6,
-    0x64,
-    0xd8,
-    0x94,
-    0x2e,
-    0xf1,
-    0xf7,
-    0x14,
-    0x5f,
-    0xa0,
-    0xf1,
-    0xa3,
-    0xb9,
-    0xb1,
-    0xaa,
-    0x58,
-    0x97,
-    0xdc,
-    0x9,
-    0x17,
-    0xc,
-    0x4,
-    0xd3,
-    0x8e,
-    0x2,
-    0x2c,
-    0x83,
-    0x8a,
-    0xd6,
-    0xaf,
-    0x7c,
-    0xfe,
-    0x83,
-    0x33,
-    0xc6,
-    0xa8,
-    0xc3,
-    0x84,
-    0xef,
-    0x29,
-    0x6,
-    0xa9,
-    0xb7,
-    0x2d,
-    0x6,
-    0xb,
-    0xd,
-    0x6f,
-    0x70,
-    0x9e,
-    0x34,
-    0xa6,
-    0xc7,
-    0x31,
-    0xbe,
-    0x56,
-    0xde,
-    0xdd,
-    0x2,
-    0x92,
-    0xf8,
-    0xa0,
-    0x58,
-    0xb,
-    0xfc,
-    0xfa,
-    0xba,
-    0x49,
-    0xb4,
-    0x48,
-    0xdb,
-    0xec,
-    0x25,
-    0xf3,
-    0x18,
-    0x8f,
-    0x2d,
-    0xb3,
-    0xc0,
-    0xb8,
-    0xdd,
-    0xbc,
-    0xd6,
-    0xaa,
-    0xa6,
-    0xdb,
-    0x6f,
-    0x7d,
-    0x7d,
-    0x25,
-    0xa6,
-    0xcd,
-    0x39,
-    0x6d,
-    0xda,
-    0x76,
-    0xc,
-    0x79,
-    0xbf,
-    0x48,
-    0x25,
-    0xfc,
-    0x2d,
-    0xc5,
-    0xfa,
-    0x53,
-    0x9b,
-    0x4d,
-    0x60,
-    0xf4,
-    0xef,
-    0xc7,
-    0xea,
-    0xac,
-    0xa1,
-    0x7b,
-    0x3,
-    0xf4,
-    0xaf,
-    0xc7
-}; D2_STATIC_GUARD(gabWardenModuleRsaModulus, "D2Client::Warden::sDecryptAndLoadModule::gabWardenModuleRsaModulus");
-
-    int32_t nErrLine;
-    D2WardenModuleStrc* ppModule;
-    uint32_t bDecryptOk;
-    pfnWardenCreateInterface pLoadedLib;
-    D2RC4StateStrc rc4State;
-    uint32_t nDecompressedSize;
-    char szModuleName[12];
-    szModuleName[0] = '_';
-    szModuleName[1] = 0x7b;
-    szModuleName[2] = 0x53;
-    szModuleName[3] = 0xe7;
-    szModuleName[4] = 0xf2;
-    szModuleName[5] = 0x5a;
-    szModuleName[6] = 0xbf;
-    szModuleName[7] = 0x75;
-    szModuleName[8] = 0x8c;
-    szModuleName[9] = 0;
-    uint32_t i = 0;
-    do {
-      szModuleName[i] *= -0x2d;
-      i++;
-    } while (i < 10);
-
-    if (gpWardenPendingModule) {
-      FreeModuleLibraries(gpWardenPendingModule);
-      ppModule = gpWardenPendingModule;
-      if (gpWardenPendingModule) {
-        FreeModuleLibraries(gpWardenPendingModule);
-        Storm::Source::SMem::SMemFree(ppModule, ".\\WARDEN\\WardenClient.cpp", 0x117, 0);
-      }
-
-      gpWardenPendingModule = 0;
-    }
-
-    uint32_t* pDecrypted = (uint32_t*)Storm::Source::SMem::SMemAlloc(nSize, ".\\WARDEN\\WardenClient.cpp", 0x16e, 0);
-    Storm::Source::SMem::SMemCopy(pDecrypted, pSrcData, nSize);
-    if (!pDecrypted) {
-      return 0;
-    }
-
-    WardenRC4Init(&rc4State, (uint8_t*)pRc4Key, 0x10);
-    RC4Decrypt(&rc4State, (uint8_t*)pDecrypted, nSize);
-    BOOL bSignatureValid = sVerifyModuleSignature(nSize, szModuleName, (uint8_t*)pDecrypted, gabWardenModuleRsaModulus, &gdwWardenModuleRsaExponent, 4, 0, 0x100);
-    if (!bSignatureValid) {
-      Storm::Source::SMem::SMemFree(pDecrypted, ".\\WARDEN\\WardenClient.cpp", 0x17c, 0);
-      return 0;
-    }
-
-    uint32_t* pDecompressed;
-    nDecompressedSize = *pDecrypted;
-    pDecompressed = (uint32_t*)Storm::Source::SMem::SMemAlloc(nDecompressedSize, ".\\WARDEN\\WardenClient.cpp", 0x182, 0);
-    if (!pDecompressed) {
-      Storm::Source::SMem::SMemFree(pDecrypted, ".\\WARDEN\\WardenClient.cpp", 0x185, 0);
-      return 0;
-    }
-
-    nErrLine = Storm::_3rdparty::zlib::uncompr::uncompress((uint8_t*)pDecompressed, (int*)&nDecompressedSize, (uint8_t*)(pDecrypted + 1), nSize - 4);
-    if (nErrLine) {
-      Storm::Source::SMem::SMemFree(pDecrypted, ".\\WARDEN\\WardenClient.cpp", 0x18d, 0);
-      Storm::Source::SMem::SMemFree(pDecompressed, ".\\WARDEN\\WardenClient.cpp", 0x18e, 0);
-      return 0;
-    }
-
-    Storm::Source::SMem::SMemFree(pDecrypted, ".\\WARDEN\\WardenClient.cpp", 0x193, 0);
-    ppModule = (D2WardenModuleStrc*)Storm::Source::SMem::SMemAlloc(sizeof(D2WardenModuleStrc), ".\\WARDEN\\WardenClient.cpp", 0x10d, 0);
-    if (ppModule) {
-      ppModule->pLibrary = 0;
-      ppModule->nImageSize = 0;
-      ppModule->nLoadedLibraryCount = 0;
-      ppModule->pModuleObject = 0;
-      ppModule->pfnCreateInterface = 0;
-    }
-    if (!ppModule) {
-      Storm::Source::SMem::SMemFree(pDecompressed, ".\\WARDEN\\WardenClient.cpp", 0x199, 0);
-      return 0;
-    }
-
-    bDecryptOk = WardenDecryptModule(ppModule, pDecompressed, nDecompressedSize);
-    if (!(char)bDecryptOk) {
-      Storm::Source::SMem::SMemFree(pDecompressed, ".\\WARDEN\\WardenClient.cpp", 0x1a0, 0);
-      FreeModuleLibraries(ppModule);
-      Storm::Source::SMem::SMemFree(ppModule, ".\\WARDEN\\WardenClient.cpp", 0x117, 0);
-      return 0;
-    }
-
-    pLoadedLib = WardenDecryptBuffer(ppModule, 1);
-    ppModule->pfnCreateInterface = pLoadedLib;
-    if (!pLoadedLib) {
-      FreeModuleLibraries(ppModule);
-      Storm::Source::SMem::SMemFree(pDecompressed, ".\\WARDEN\\WardenClient.cpp", 0x1aa, 0);
-      FreeModuleLibraries(ppModule);
-      Storm::Source::SMem::SMemFree(ppModule, ".\\WARDEN\\WardenClient.cpp", 0x117, 0);
-      return 0;
-    }
-
-    Storm::Source::SMem::SMemFree(pDecompressed, ".\\WARDEN\\WardenClient.cpp", 0x1b0, 0);
-    gpWardenPendingModule = ppModule;
-    return 1;
-}
-
-// Loads the Warden module whose 16-byte hash is pModuleHash (EBX). If it equals
-// gabWardenEmbeddedModuleHash (SSYSTEM_MemCompare, 0x10 bytes) the embedded copy gaWardenModuleLoadData
-// (0x12b2 bytes) is decrypted with gabWardenModuleRc4Key and loaded. Otherwise the hash is formatted as
-// 32 hex digits, the BNet client callback pfnCacheReadData fetches that cached module, and it is
-// decrypted with pRc4Key, loaded and freed with pfnCacheFreeMem. Returns the load result, 0 if the
-// module is not cached.
-// Provenance: 1.14d asm 0047fee0 (callers 004803e4 MOV EBX,0x6d8768 and 00480027 MOV EBX,[EBP+8]).
-static BOOL __stdcall sResolveAndLoadModule(void * pRc4Key, uint8_t * pModuleHash) {
-    // Static local variables (originally global data)
-    static uint8_t gaWardenModuleLoadData[0x12b2] = {
+static uint8_t gaWardenModuleLoadData[0x12b2] = {
     0x1,
     0xee,
     0xdb,
@@ -5351,7 +4807,579 @@ static BOOL __stdcall sResolveAndLoadModule(void * pRc4Key, uint8_t * pModuleHas
     0x78,
     0x2b,
     0x4
-}; D2_STATIC_GUARD(gaWardenModuleLoadData, "D2Client::Warden::sResolveAndLoadModule::gaWardenModuleLoadData");
+}; D2_STATIC_GUARD(gaWardenModuleLoadData, "gaWardenModuleLoadData");
+static uint8_t gabWardenEmbeddedModuleHash[16] = {
+    0x69,
+    0x3e,
+    0xe4,
+    0xdd,
+    0xf4,
+    0x73,
+    0x6e,
+    0x7a,
+    0x2,
+    0xa5,
+    0x24,
+    0x8c,
+    0xb0,
+    0x4c,
+    0x4b,
+    0x5c
+}; D2_STATIC_GUARD(gabWardenEmbeddedModuleHash, "gabWardenEmbeddedModuleHash");
+static uint8_t gabWardenModuleRc4Key[16] = {
+    0x58,
+    0x57,
+    0x6e,
+    0x8d,
+    0xd0,
+    0x5a,
+    0x64,
+    0x53,
+    0x30,
+    0xf4,
+    0x90,
+    0xb7,
+    0x89,
+    0xd7,
+    0xd4,
+    0xb0
+}; D2_STATIC_GUARD(gabWardenModuleRc4Key, "gabWardenModuleRc4Key");
+// The products this client serves, 'D2DV' and 'D2XP', each for version 1.11 on 'x86' and 'Win'. No code reads
+// the table in the Windows build.
+struct D2WardenProductStrc {
+    uint32_t dwProduct;
+    uint32_t nVersions;
+    struct { uint16_t wMajor; uint16_t wMinor; } aVersions[16];
+    uint32_t nPlatforms;
+    uint32_t dwProcessor;
+    uint32_t dwSystem;
+    uint8_t reserved[92];
+};
+static_assert(sizeof(D2WardenProductStrc) == 0xb0, "one product record is 0xb0 bytes");
+struct D2WardenProductTableStrc {
+    uint32_t nProducts;
+    D2WardenProductStrc aProducts[8];
+};
+D2WardenProductTableStrc gWardenProducts_006d8788 = {
+    2,
+    {
+        { 0x44324456, 1, { { 1, 11 } }, 1, 0x783836, 0x57696e },
+        { 0x44325850, 1, { { 1, 11 } }, 1, 0x783836, 0x57696e }
+    }
+}; D2_GLOBAL_GUARD(gWardenProducts_006d8788, "gWardenProducts_006d8788");
+// The size and address of the embedded module, as sResolveAndLoadModule passes them. No code reads the pair.
+struct D2WardenEmbeddedModuleStrc {
+    uint32_t nSize;
+    uint8_t * pData;
+};
+D2WardenEmbeddedModuleStrc gWardenEmbeddedModule_006d8d0c = { sizeof(gaWardenModuleLoadData), gaWardenModuleLoadData }; D2_GLOBAL_GUARD(gWardenEmbeddedModule_006d8d0c, "gWardenEmbeddedModule_006d8d0c");
+uint32_t gpWardenModuleParam = -0x1; D2_STATIC_GUARD(gpWardenModuleParam, "gpWardenModuleParam");
+static void * gpWardenResponseData = 0; D2_STATIC_GUARD(gpWardenResponseData, "gpWardenResponseData");
+static uint32_t gnWardenResponseSize = 0; D2_STATIC_GUARD(gnWardenResponseSize, "gnWardenResponseSize");
+D2WardenModuleStrc * gpWardenActiveModule = 0; D2_STATIC_GUARD(gpWardenActiveModule, "gpWardenActiveModule");
+D2WardenModuleStrc * gpWardenPendingModule = 0; D2_STATIC_GUARD(gpWardenPendingModule, "gpWardenPendingModule");
+static D2BNetClientCallbacksStrc * sgpUnknownSequence = 0; D2_STATIC_GUARD(sgpUnknownSequence, "sgpUnknownSequence");
+
+namespace D2Client::Warden {
+
+// Swaps two bytes. 0047f8b0 is the out-of-line copy, with no callers; RC4Decrypt expands it.
+D2_INLINE void __fastcall SwapBytes(uint8_t * pA, uint8_t * pB) {
+    uint8_t bySwapTmp = *pA;
+    *pA = *pB;
+    *pB = bySwapTmp;
+}
+
+void __thiscall RC4Decrypt(D2RC4StateStrc * pState, uint8_t * pData, uint32_t nLen) {
+    for (uint32_t nByteIndex = 0; nByteIndex < nLen; nByteIndex++) {
+      pState->nIndexI++;
+      pState->nIndexJ += pState->sbox[pState->nIndexI];
+      SwapBytes(&pState->sbox[pState->nIndexI], &pState->sbox[pState->nIndexJ]);
+      pData[nByteIndex] ^= pState->sbox[(uint8_t)(pState->sbox[pState->nIndexJ] + pState->sbox[pState->nIndexI])];
+    }
+}
+
+static uint32_t __stdcall sCheckSignatureMagic(int32_t nTotalLen, int32_t nDataLen, uint8_t * pBuffer, int * pnSigOffset) {
+    *pnSigOffset = nTotalLen - nDataLen - 4;
+    if (nTotalLen >= nDataLen + 4U) {
+      int32_t nMagic;
+      Storm::Source::SMem::SMemCopy(&nMagic, pBuffer + *pnSigOffset, sizeof(nMagic));
+      return (uint32_t)(nMagic == 0x5349474e);
+    }
+
+    return 0;
+}
+
+static void __stdcall sCalcModuleHash(char * szModuleName, uint8_t * pHashOut, uint8_t * pModuleData, uint32_t nSplitOffset, uint32_t nTotalLen) {
+    uint8_t szUpperName[1024];
+    D2Sha1ContextStrc sha1Ctx;
+    Storm::Source::SSignature::Sha1Init(&sha1Ctx);
+    if (nSplitOffset) {
+      Storm::Source::SSignature::Sha1Append(&sha1Ctx, pModuleData + nSplitOffset, nTotalLen - nSplitOffset);
+      Storm::Source::SSignature::Sha1Append(&sha1Ctx, pModuleData, nSplitOffset);
+    } else {
+      Storm::Source::SSignature::Sha1Append(&sha1Ctx, pModuleData, nTotalLen);
+    }
+    Storm::Source::SSTR::SStrCopy((char*)szUpperName, szModuleName, sizeof(szUpperName));
+    Storm::Source::SSTR::SStrUpper((char*)szUpperName);
+    uint32_t nNameLen = Storm::Source::SSTR::SStrLen((char*)szUpperName);
+    Storm::Source::SSignature::Sha1Append(&sha1Ctx, szUpperName, nNameLen);
+    Storm::Source::SSignature::Sha1Finalize(&sha1Ctx, pHashOut);
+}
+
+// Verifies a Warden module's RSA signature: checks the 'NGIS' tag at the end of the module, builds the expected padded SHA-1 hash of the module and its name, decrypts the trailing signature with the supplied modulus and exponent (SBigPowMod) and returns TRUE when the two match.
+// Source file WARDEN/WardenClient.cpp (__FILE__ literal, 4 sites).
+static BOOL __stdcall sVerifyModuleSignature(uint32_t nTotalLen, char * szModuleName, uint8_t * pData, void * pModulus, void * pExponent, uint32_t nExponentLen, uint32_t nSigDataLen, uint32_t nKeySize) {
+    if (nSigDataLen > nTotalLen) {
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa3);
+      exit(-1);
+    }
+
+    uint32_t nSigOffset = nTotalLen - nKeySize - 4;
+    uint8_t* pSignature;
+    // codegen-chosen: both early failures leave through one return, placed after the tag test
+    if (nTotalLen < nKeySize + 4) {
+      goto fail;
+    }
+
+    pSignature = pData + nSigOffset;
+    {
+      uint32_t nSigMagic;
+      Storm::Source::SMem::SMemCopy(&nSigMagic, pSignature, sizeof(nSigMagic));
+      if (nSigMagic != 0x5349474e) {
+      fail:
+        return 0;
+      }
+    }
+
+    uint8_t* pExpectedHash = (uint8_t*)Storm::Source::SMem::SMemAlloc(nKeySize, ".\\WARDEN\\WardenClient.cpp", 0xab, 0);
+    Storm::Source::SMem::SMemFill(pExpectedHash, nKeySize, 0xbb);
+    pExpectedHash[nKeySize - 1] = '\v';
+    sCalcModuleHash(szModuleName, pExpectedHash, pData, nSigDataLen, nSigOffset);
+    uint8_t* pDecryptedSig = (uint8_t*)Storm::Source::SMem::SMemAlloc(nKeySize, ".\\WARDEN\\WardenClient.cpp", 0xb5, 0);
+    Storm::Source::SMem::SMemCopy(pDecryptedSig, pSignature + 4, nKeySize);
+    BigData* pBnResult;
+    BigData* pBnSig;
+    BigData* pBnExponent;
+    BigData* pBnModulus;
+    Storm::Source::SBig::SBigNew(&pBnResult);
+    Storm::Source::SBig::SBigNew(&pBnSig);
+    Storm::Source::SBig::SBigNew(&pBnExponent);
+    Storm::Source::SBig::SBigNew(&pBnModulus);
+    Storm::Source::SBig::SBigFromBinary(pBnSig, pDecryptedSig, nKeySize);
+    Storm::Source::SBig::SBigFromBinary(pBnExponent, pExponent, nExponentLen);
+    Storm::Source::SBig::SBigFromBinary(pBnModulus, pModulus, nKeySize);
+    Storm::Source::SBig::SBigPowMod(pBnResult, pBnSig, pBnExponent, pBnModulus);
+    Storm::Source::SBig::SBigToBinaryBuffer(pBnResult, pDecryptedSig, nKeySize, nullptr);
+    BOOL bValid = !Storm::Source::SMem::SMemCmp(pDecryptedSig, pExpectedHash, nKeySize);
+    Storm::Source::SMem::SMemFree(pExpectedHash, ".\\WARDEN\\WardenClient.cpp", 0xcc, 0);
+    Storm::Source::SMem::SMemFree(pDecryptedSig, ".\\WARDEN\\WardenClient.cpp", 0xcd, 0);
+    Storm::Source::SBig::SBigDel(pBnResult);
+    Storm::Source::SBig::SBigDel(pBnSig);
+    Storm::Source::SBig::SBigDel(pBnExponent);
+    Storm::Source::SBig::SBigDel(pBnModulus);
+    return bValid;
+}
+
+D2WardenModuleStrc * __fastcall InitModule(D2WardenModuleStrc * pModule) {
+    pModule->pLibrary = 0;
+    pModule->nImageSize = 0;
+    pModule->nLoadedLibraryCount = 0;
+    pModule->pModuleObject = 0;
+    pModule->pfnCreateInterface = 0;
+    return pModule;
+}
+
+// @sourcefile .\WARDEN\WardenClient.cpp
+void __fastcall CallbackAllocModuleStruct(uint32_t nSize) {
+    Storm::Source::SMem::SMemAlloc(nSize, ".\\WARDEN\\WardenClient.cpp", 0x10d, 0);
+}
+
+// @sourcefile .\WARDEN\WardenClient.cpp
+void __fastcall CallbackFreeModuleStruct(void * pModuleStruct) {
+    Storm::Source::SMem::SMemFree(pModuleStruct, ".\\WARDEN\\WardenClient.cpp", 0x117, 0);
+}
+
+// @sourcefile .\WARDEN\WardenClient.cpp
+D2WardenModuleStrc * __thiscall DestroyModuleObject(D2WardenModuleStrc * ppModule, uint8_t bFreeStruct) {
+    FreeModuleLibraries(ppModule);
+    if (bFreeStruct & 1) {
+      Storm::Source::SMem::SMemFree(ppModule, ".\\WARDEN\\WardenClient.cpp", 0x117, 0);
+    }
+
+    return ppModule;
+}
+
+// @sourcefile .\WARDEN\WardenClient.cpp
+static BOOL __stdcall sDecryptAndLoadModule(void * pSrcData, void * pRc4Key, uint32_t nSize) {
+    // Static local variables (originally global data)
+    static uint32_t gdwWardenModuleRsaExponent = 0x10001; D2_STATIC_GUARD(gdwWardenModuleRsaExponent, "D2Client::Warden::sDecryptAndLoadModule::gdwWardenModuleRsaExponent");
+    static uint8_t gabWardenModuleRsaModulus[256] = {
+    0x6b,
+    0xce,
+    0xf5,
+    0x2d,
+    0x2a,
+    0x7d,
+    0x7a,
+    0x67,
+    0x21,
+    0x21,
+    0x84,
+    0xc9,
+    0xbc,
+    0x25,
+    0xc7,
+    0xbc,
+    0xdf,
+    0x3d,
+    0x8f,
+    0xd9,
+    0x47,
+    0xbc,
+    0x45,
+    0x48,
+    0x8b,
+    0x22,
+    0x85,
+    0x3b,
+    0xc5,
+    0xc1,
+    0xf4,
+    0xf5,
+    0x3c,
+    0xc,
+    0x49,
+    0xbb,
+    0x56,
+    0xe0,
+    0x3d,
+    0xbc,
+    0xa2,
+    0xd2,
+    0x35,
+    0xc1,
+    0xf0,
+    0x74,
+    0x2e,
+    0x15,
+    0x5a,
+    0x6,
+    0x8a,
+    0x68,
+    0x1,
+    0x9e,
+    0x60,
+    0x17,
+    0x70,
+    0x8b,
+    0xbd,
+    0xf8,
+    0xd5,
+    0xf9,
+    0x3a,
+    0xd3,
+    0x25,
+    0xb2,
+    0x66,
+    0x92,
+    0xba,
+    0x43,
+    0x8a,
+    0x81,
+    0x52,
+    0xf,
+    0x64,
+    0x98,
+    0xff,
+    0x60,
+    0x37,
+    0xaf,
+    0xb4,
+    0x11,
+    0x8c,
+    0xf9,
+    0x2e,
+    0xc5,
+    0xee,
+    0xca,
+    0xb4,
+    0x41,
+    0x60,
+    0x3c,
+    0x7d,
+    0x2,
+    0xaf,
+    0xa1,
+    0x2b,
+    0x9b,
+    0x22,
+    0x4b,
+    0x3b,
+    0xfc,
+    0xd2,
+    0x5d,
+    0x73,
+    0xe9,
+    0x29,
+    0x34,
+    0x91,
+    0x85,
+    0x93,
+    0x4c,
+    0xbe,
+    0xbe,
+    0x73,
+    0xa9,
+    0xd2,
+    0x3b,
+    0x27,
+    0x7a,
+    0x47,
+    0x76,
+    0xec,
+    0xb0,
+    0x28,
+    0xc9,
+    0xc1,
+    0xda,
+    0xee,
+    0xaa,
+    0xb3,
+    0x96,
+    0x9c,
+    0x1e,
+    0xf5,
+    0x6b,
+    0xf6,
+    0x64,
+    0xd8,
+    0x94,
+    0x2e,
+    0xf1,
+    0xf7,
+    0x14,
+    0x5f,
+    0xa0,
+    0xf1,
+    0xa3,
+    0xb9,
+    0xb1,
+    0xaa,
+    0x58,
+    0x97,
+    0xdc,
+    0x9,
+    0x17,
+    0xc,
+    0x4,
+    0xd3,
+    0x8e,
+    0x2,
+    0x2c,
+    0x83,
+    0x8a,
+    0xd6,
+    0xaf,
+    0x7c,
+    0xfe,
+    0x83,
+    0x33,
+    0xc6,
+    0xa8,
+    0xc3,
+    0x84,
+    0xef,
+    0x29,
+    0x6,
+    0xa9,
+    0xb7,
+    0x2d,
+    0x6,
+    0xb,
+    0xd,
+    0x6f,
+    0x70,
+    0x9e,
+    0x34,
+    0xa6,
+    0xc7,
+    0x31,
+    0xbe,
+    0x56,
+    0xde,
+    0xdd,
+    0x2,
+    0x92,
+    0xf8,
+    0xa0,
+    0x58,
+    0xb,
+    0xfc,
+    0xfa,
+    0xba,
+    0x49,
+    0xb4,
+    0x48,
+    0xdb,
+    0xec,
+    0x25,
+    0xf3,
+    0x18,
+    0x8f,
+    0x2d,
+    0xb3,
+    0xc0,
+    0xb8,
+    0xdd,
+    0xbc,
+    0xd6,
+    0xaa,
+    0xa6,
+    0xdb,
+    0x6f,
+    0x7d,
+    0x7d,
+    0x25,
+    0xa6,
+    0xcd,
+    0x39,
+    0x6d,
+    0xda,
+    0x76,
+    0xc,
+    0x79,
+    0xbf,
+    0x48,
+    0x25,
+    0xfc,
+    0x2d,
+    0xc5,
+    0xfa,
+    0x53,
+    0x9b,
+    0x4d,
+    0x60,
+    0xf4,
+    0xef,
+    0xc7,
+    0xea,
+    0xac,
+    0xa1,
+    0x7b,
+    0x3,
+    0xf4,
+    0xaf,
+    0xc7
+}; D2_STATIC_GUARD(gabWardenModuleRsaModulus, "D2Client::Warden::sDecryptAndLoadModule::gabWardenModuleRsaModulus");
+
+    int32_t nErrLine;
+    D2WardenModuleStrc* ppModule;
+    uint32_t bDecryptOk;
+    pfnWardenCreateInterface pLoadedLib;
+    D2RC4StateStrc rc4State;
+    uint32_t nDecompressedSize;
+    char szModuleName[12];
+    szModuleName[0] = '_';
+    szModuleName[1] = 0x7b;
+    szModuleName[2] = 0x53;
+    szModuleName[3] = 0xe7;
+    szModuleName[4] = 0xf2;
+    szModuleName[5] = 0x5a;
+    szModuleName[6] = 0xbf;
+    szModuleName[7] = 0x75;
+    szModuleName[8] = 0x8c;
+    szModuleName[9] = 0;
+    uint32_t i = 0;
+    do {
+      szModuleName[i] *= -0x2d;
+      i++;
+    } while (i < 10);
+
+    if (gpWardenPendingModule) {
+      FreeModuleLibraries(gpWardenPendingModule);
+      ppModule = gpWardenPendingModule;
+      if (gpWardenPendingModule) {
+        FreeModuleLibraries(gpWardenPendingModule);
+        Storm::Source::SMem::SMemFree(ppModule, ".\\WARDEN\\WardenClient.cpp", 0x117, 0);
+      }
+
+      gpWardenPendingModule = 0;
+    }
+
+    uint32_t* pDecrypted = (uint32_t*)Storm::Source::SMem::SMemAlloc(nSize, ".\\WARDEN\\WardenClient.cpp", 0x16e, 0);
+    Storm::Source::SMem::SMemCopy(pDecrypted, pSrcData, nSize);
+    if (!pDecrypted) {
+      return 0;
+    }
+
+    WardenRC4Init(&rc4State, (uint8_t*)pRc4Key, 0x10);
+    RC4Decrypt(&rc4State, (uint8_t*)pDecrypted, nSize);
+    BOOL bSignatureValid = sVerifyModuleSignature(nSize, szModuleName, (uint8_t*)pDecrypted, gabWardenModuleRsaModulus, &gdwWardenModuleRsaExponent, 4, 0, 0x100);
+    if (!bSignatureValid) {
+      Storm::Source::SMem::SMemFree(pDecrypted, ".\\WARDEN\\WardenClient.cpp", 0x17c, 0);
+      return 0;
+    }
+
+    uint32_t* pDecompressed;
+    nDecompressedSize = *pDecrypted;
+    pDecompressed = (uint32_t*)Storm::Source::SMem::SMemAlloc(nDecompressedSize, ".\\WARDEN\\WardenClient.cpp", 0x182, 0);
+    if (!pDecompressed) {
+      Storm::Source::SMem::SMemFree(pDecrypted, ".\\WARDEN\\WardenClient.cpp", 0x185, 0);
+      return 0;
+    }
+
+    nErrLine = Storm::_3rdparty::zlib::uncompr::uncompress((uint8_t*)pDecompressed, (int*)&nDecompressedSize, (uint8_t*)(pDecrypted + 1), nSize - 4);
+    if (nErrLine) {
+      Storm::Source::SMem::SMemFree(pDecrypted, ".\\WARDEN\\WardenClient.cpp", 0x18d, 0);
+      Storm::Source::SMem::SMemFree(pDecompressed, ".\\WARDEN\\WardenClient.cpp", 0x18e, 0);
+      return 0;
+    }
+
+    Storm::Source::SMem::SMemFree(pDecrypted, ".\\WARDEN\\WardenClient.cpp", 0x193, 0);
+    ppModule = (D2WardenModuleStrc*)Storm::Source::SMem::SMemAlloc(sizeof(D2WardenModuleStrc), ".\\WARDEN\\WardenClient.cpp", 0x10d, 0);
+    if (ppModule) {
+      ppModule->pLibrary = 0;
+      ppModule->nImageSize = 0;
+      ppModule->nLoadedLibraryCount = 0;
+      ppModule->pModuleObject = 0;
+      ppModule->pfnCreateInterface = 0;
+    }
+    if (!ppModule) {
+      Storm::Source::SMem::SMemFree(pDecompressed, ".\\WARDEN\\WardenClient.cpp", 0x199, 0);
+      return 0;
+    }
+
+    bDecryptOk = WardenDecryptModule(ppModule, pDecompressed, nDecompressedSize);
+    if (!(char)bDecryptOk) {
+      Storm::Source::SMem::SMemFree(pDecompressed, ".\\WARDEN\\WardenClient.cpp", 0x1a0, 0);
+      FreeModuleLibraries(ppModule);
+      Storm::Source::SMem::SMemFree(ppModule, ".\\WARDEN\\WardenClient.cpp", 0x117, 0);
+      return 0;
+    }
+
+    pLoadedLib = WardenDecryptBuffer(ppModule, 1);
+    ppModule->pfnCreateInterface = pLoadedLib;
+    if (!pLoadedLib) {
+      FreeModuleLibraries(ppModule);
+      Storm::Source::SMem::SMemFree(pDecompressed, ".\\WARDEN\\WardenClient.cpp", 0x1aa, 0);
+      FreeModuleLibraries(ppModule);
+      Storm::Source::SMem::SMemFree(ppModule, ".\\WARDEN\\WardenClient.cpp", 0x117, 0);
+      return 0;
+    }
+
+    Storm::Source::SMem::SMemFree(pDecompressed, ".\\WARDEN\\WardenClient.cpp", 0x1b0, 0);
+    gpWardenPendingModule = ppModule;
+    return 1;
+}
+
+// Loads the Warden module whose 16-byte hash is pModuleHash (EBX). If it equals
+// gabWardenEmbeddedModuleHash (SSYSTEM_MemCompare, 0x10 bytes) the embedded copy gaWardenModuleLoadData
+// (0x12b2 bytes) is decrypted with gabWardenModuleRc4Key and loaded. Otherwise the hash is formatted as
+// 32 hex digits, the BNet client callback pfnCacheReadData fetches that cached module, and it is
+// decrypted with pRc4Key, loaded and freed with pfnCacheFreeMem. Returns the load result, 0 if the
+// module is not cached.
+// Provenance: 1.14d asm 0047fee0 (callers 004803e4 MOV EBX,0x6d8768 and 00480027 MOV EBX,[EBP+8]).
+static BOOL __stdcall sResolveAndLoadModule(void * pRc4Key, uint8_t * pModuleHash) {
 
     // Frame -28..-12 is ONE Ghidra variable the decompiler printed as 2 locals.
     // Separate locals let the compiler reorder them, so the pieces are one struct.
@@ -5367,7 +5395,7 @@ static BOOL __stdcall sResolveAndLoadModule(void * pRc4Key, uint8_t * pModuleHas
     uint32_t nFileSize;
     int nCmpResult = Storm::Source::SMem::SMemCmp(pModuleHash, gabWardenEmbeddedModuleHash, 0x10);
     if (!nCmpResult) {
-      bCacheReadSuccess = sDecryptAndLoadModule(gaWardenModuleLoadData, gabWardenModuleRc4Key, 0x12b2);
+      bCacheReadSuccess = sDecryptAndLoadModule(gaWardenModuleLoadData, gabWardenModuleRc4Key, sizeof(gaWardenModuleLoadData));
       return bCacheReadSuccess;
     }
 
