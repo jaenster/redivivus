@@ -3756,21 +3756,21 @@ uint16_t __fastcall FindNextUnhandledMessage(int16_t nMsgTypeToFind) {
 
 // 1.14d mac: 000cb42d
 int __fastcall ScrollCompleteShowNextMessage(void * pUserParam, uint32_t nReason, int bDismissed) {
-    D2UnitStrc* pDVar1;
+    D2UnitStrc* pNpcUnit;
     if (gNpcMenuState.nActiveMode == '\x01') {
       uint16_t wDialogStringId;
       wDialogStringId = FindNextUnhandledMessage(gNpcMenuState.nScrollCompleteMode);
       if (wDialogStringId != 0xffff && gNpcMenuState.bInteractingWithNpc) {
-        pDVar1 = UNIT::CUnit::UnitGetFromId(gNpcMenuState.nCurrentInteractedNpcGUID, UNIT_MONSTER);
-        if (pDVar1) {
+        pNpcUnit = UNIT::CUnit::UnitGetFromId(gNpcMenuState.nCurrentInteractedNpcGUID, UNIT_MONSTER);
+        if (pNpcUnit) {
           gNpcMenuState.nScrollCompleteMode = wDialogStringId;
           if (gNpcMenuState.bInteractingWithNpc) {
-            pDVar1 = UNIT::CUnit::UnitGetFromId(gNpcMenuState.nCurrentInteractedNpcGUID, UNIT_MONSTER);
+            pNpcUnit = UNIT::CUnit::UnitGetFromId(gNpcMenuState.nCurrentInteractedNpcGUID, UNIT_MONSTER);
           } else {
-            pDVar1 = 0;
+            pNpcUnit = 0;
           }
 
-          Text::ShowNpcDialog(pDVar1, wDialogStringId, 0);
+          Text::ShowNpcDialog(pNpcUnit, wDialogStringId, 0);
           Text::SetScrollCompleteCallback(ScrollCompleteShowNextMessage, nullptr);
           return 1;
         }
@@ -4002,8 +4002,8 @@ void __stdcall HireMerc() {
 }
 
 static BOOL sIsItemIdentified(D2UnitStrc * pUnit) {
-    BOOL BVar1 = D2Common::ITEMS::Items::CheckItemFlag(pUnit, ITEMFLAG_IDENTIFIED, 0x999, ".\\UI\\npcmenu.cpp");
-    return BVar1;
+    BOOL bIdentified = D2Common::ITEMS::Items::CheckItemFlag(pUnit, ITEMFLAG_IDENTIFIED, 0x999, ".\\UI\\npcmenu.cpp");
+    return bIdentified;
 }
 
 // 1.14d mac: 000c7c19
@@ -4042,8 +4042,8 @@ static int sCanItemBeRepaired(D2UnitStrc * pUnit) {
       }
     }
 
-    BOOL BVar1 = D2Common::ITEMS::Items::CheckChargedSkillFullyCharged(pUnit, &nChargeCount);
-    if (!(BVar1 && !nChargeCount)) {
+    BOOL bIsFullyCharged = D2Common::ITEMS::Items::CheckChargedSkillFullyCharged(pUnit, &nChargeCount);
+    if (!(bIsFullyCharged && !nChargeCount)) {
       return 0;
     }
 
@@ -6639,8 +6639,8 @@ int __stdcall EnableQualKehkHireOption() {
 // NPC quest table entry 8: quest 28, state flag 0.
 // 1.14d mac: 000cbaf3
 int __stdcall EnableTyraelTravelToHarrogathOption() {
-    BOOL BVar1 = GAME::Game::CheckExpansion();
-    if (BVar1) {
+    BOOL bIsExpansion = GAME::Game::CheckExpansion();
+    if (bIsExpansion) {
       NPC::D2NpcMenuOptions[0x15].nOptionsCount = 3;
       NPC::D2NpcMenuOptions[0x15].nOptionCallback[1] = TyraelTravelToHarrogathOptionCallback;
       NPC::D2NpcMenuOptions[0x15].nOptionStringId[1] = 0x58d2;

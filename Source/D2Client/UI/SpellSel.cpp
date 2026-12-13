@@ -1559,9 +1559,9 @@ int IsSpellSelThrottleElapsed() {
     // Static local variables (originally global data)
     static uint32_t gdwSpellSelThrottleTick; D2_STATIC_GUARD_BSS(gdwSpellSelThrottleTick, "D2Client::UI::SpellSel::IsSpellSelThrottleElapsed::gdwSpellSelThrottleTick");
 
-    DWORD DVar1 = GetTickCount();
-    if (DVar1 - gdwSpellSelThrottleTick > 1000) {
-      gdwSpellSelThrottleTick = DVar1;
+    DWORD dwTickNow = GetTickCount();
+    if (dwTickNow - gdwSpellSelThrottleTick > 1000) {
+      gdwSpellSelThrottleTick = dwTickNow;
       return 1;
     }
 

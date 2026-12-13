@@ -797,8 +797,8 @@ static void sHandleBeltSlotClick(D2InventoryStrc * pInventory) {
       }
     }
 
-    BOOL BVar2 = D2Common::INVENTORY::Inventory::CheckBeltSlotAndGetItem(pInventory, pCursorItem_lcl, gnBeltSlotUnderCursor, &nFoundItemSlot);
-    if (BVar2) {
+    BOOL bBeltSlotOk = D2Common::INVENTORY::Inventory::CheckBeltSlotAndGetItem(pInventory, pCursorItem_lcl, gnBeltSlotUnderCursor, &nFoundItemSlot);
+    if (bBeltSlotOk) {
       sHighlightBeltSlot(gnBeltSlotUnderCursor, 3);
       return;
     }
@@ -1320,9 +1320,9 @@ void __stdcall DrawBorderRight() {
       _00BorderFrame = ui::ArchiveLoadOverlayImageUsedInGame("Panel\\800BorderFrame");
     }
 
-    DC6* pDVar1 = _00BorderFrame;
+    DC6* pBorderFrame = _00BorderFrame;
     memset(&sGfxData, 0, sizeof(sGfxData));
-    sGfxData.pDC6 = pDVar1;
+    sGfxData.pDC6 = pBorderFrame;
     sGfxData.nDirection = 0;
     sGfxData.nFrameNumber = 5;
     D2gfx::D2GFX::DrawImage(&sGfxData, 400, 0x3f, -1, DRAW_SOLID, nullptr);
@@ -2156,19 +2156,19 @@ void __stdcall InputPanelRightClick(D2UIMouseMsgStrc * pMsg) {
 }
 
 D2UiPartyStrc * __fastcall FindUiParty(int32_t nRosterGUID) {
-    D2UiPartyStrc* pDVar1 = Party::pUiParty;
+    D2UiPartyStrc* pUiPartyNode = Party::pUiParty;
     while (true) {
-      if (!pDVar1) {
+      if (!pUiPartyNode) {
         return nullptr;
       }
-      if (pDVar1->nRosterGUID == nRosterGUID) {
+      if (pUiPartyNode->nRosterGUID == nRosterGUID) {
         break;
       }
 
-      pDVar1 = pDVar1->pNext;
+      pUiPartyNode = pUiPartyNode->pNext;
     }
 
-    return pDVar1;
+    return pUiPartyNode;
 }
 
 static void * keep_00498c10 = (0 ? (CmdUseBeltSlot(*(int *)0), (void *)0) : (void *)0);

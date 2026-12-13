@@ -3769,8 +3769,8 @@ void __stdcall DrawPlayerStateOverlays() {
 }
 
 void __stdcall DrawPlayerNames() {
-    eD2GSGameType eVar1 = GAME::Game::GetD2GSGameType();
-    if (eVar1 == GAMETYPE_SINGLEPLAYER) {
+    eD2GSGameType eGameType = GAME::Game::GetD2GSGameType();
+    if (eGameType == GAMETYPE_SINGLEPLAYER) {
       return;
     }
 
@@ -5018,13 +5018,13 @@ void __stdcall DrawUnitUModsUnderCursor() {
     }
 
     DWORD dwColor = 0;
-    BOOL BVar1 = UNIT::Monster::IsMonsterUnique(pUnit);
-    if (BVar1) {
+    BOOL bResult = UNIT::Monster::IsMonsterUnique(pUnit);
+    if (bResult) {
       dwColor = 4;
     }
 
-    BVar1 = UNIT::Monster::IsMonsterChampion(pUnit);
-    if (BVar1) {
+    bResult = UNIT::Monster::IsMonsterChampion(pUnit);
+    if (bResult) {
       dwColor = 3;
     }
 

@@ -58743,8 +58743,8 @@ void __fastcall SliderApplyNpcSpeech(D2EscMenuItemStrc * pItem, D2UIMouseMsgStrc
 void __fastcall SliderLoadAndApplyNpcSpeech(D2EscMenuItemStrc * pItem, D2UIMouseMsgStrc * pMsg) {
     int nNpcSpeech = D2Sound::Src::D2SoundFast::GetNpcSpeech();
     pItem->nImageIndex = nNpcSpeech;
-    BOOL BVar1 = GAME::Sound::IsInitialized2();
-    if (!BVar1) {
+    BOOL bIsInitialized = GAME::Sound::IsInitialized2();
+    if (!bIsInitialized) {
       return;
     }
 
@@ -58861,8 +58861,8 @@ void __fastcall SliderApplyPerspective(D2EscMenuItemStrc * pItem, D2UIMouseMsgSt
 void __fastcall SliderLoadAndApplyPerspective(D2EscMenuItemStrc * pItem, D2UIMouseMsgStrc * pMsg) {
     int32_t* pnOut = (int32_t*)&pItem->nImageIndex;
     Storm::Source::SReg::SRegLoadValue("Diablo II", "Perspective", 0, pnOut);
-    BOOL BVar1 = D2gfx::D2GFX::GetPerspectiveCapable();
-    if (BVar1) {
+    BOOL bPerspectiveCapable = D2gfx::D2GFX::GetPerspectiveCapable();
+    if (bPerspectiveCapable) {
       Storm::Source::SReg::SRegSaveValue("Diablo II", "Perspective", 0, *pnOut);
       D2gfx::D2GFX::SetPerspective(*pnOut);
       GAME::View::SetViewRectangleSize(GAME::Game::D2GameView, 0, 0, SpellSel::WindowSizeX, ui::WindowSizeY);
@@ -59714,8 +59714,8 @@ void __fastcall SwitchToExpansionSaveExitMenu(D2EscMenuItemStrc * pItem, D2UIMou
 
 // 1.14d mac: 000dbdd4
 void __fastcall ShowControlConfig(D2EscMenuItemStrc * pItem, D2UIMouseMsgStrc * pMsg) {
-    BOOL BVar1 = ui::GetUIFlag(UI_ESCMENU);
-    if (BVar1) {
+    BOOL bEscMenuOpen = ui::GetUIFlag(UI_ESCMENU);
+    if (bEscMenuOpen) {
       ui::SetUIFlag(UI_ESCMENU, UI_RESET, 0);
     }
 

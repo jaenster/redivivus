@@ -212,7 +212,7 @@ static int __stdcall sHandleMouseDownEvent(D2DialogStrc * pDialog, D2UIMouseMsgS
 
 // 1.14d mac: 000a4998
 void __stdcall InputDialogClickHandler(D2UIMouseMsgStrc * pMsg) {
-    D2DialogSubStrc* pDVar1;
+    D2DialogSubStrc* pDialogSubItem;
     int nSubResult;
     D2DialogStrc* pDialog = gpDialogActual;
     DWORD dwTickCount = GetTickCount();
@@ -220,9 +220,9 @@ void __stdcall InputDialogClickHandler(D2UIMouseMsgStrc * pMsg) {
       return;
     }
 
-    for (pDVar1 = pDialog->pDialogSub; pDVar1; pDVar1 = pDVar1->pNext) {
+    for (pDialogSubItem = pDialog->pDialogSub; pDialogSubItem; pDialogSubItem = pDialogSubItem->pNext) {
       ::UIWidget* self;
-      self = pDVar1->pWidget;
+      self = pDialogSubItem->pWidget;
       if (self) {
         nSubResult = self->pVtable->OnMouseMove(self, pMsg);
         if (nSubResult == 1) {
@@ -317,7 +317,7 @@ void __stdcall InputDialogMouseUp(D2UIMouseMsgStrc * pMsg) {
 
 // 1.14d mac: 000a43c1
 void __stdcall InputDialogMouseDown(D2UIMouseMsgStrc * pMsg) {
-    D2DialogSubStrc* pDVar1;
+    D2DialogSubStrc* pDialogSubItem;
     ::UIWidget* self;
     int iResult;
     int32_t nMouseY;
@@ -338,8 +338,8 @@ void __stdcall InputDialogMouseDown(D2UIMouseMsgStrc * pMsg) {
       return;
     }
 
-    for (pDVar1 = pDialog->pDialogSub; pDVar1; pDVar1 = pDVar1->pNext) {
-      if (pDVar1->pWidget && pDVar1->pWidget->pVtable->OnMouseDown(pDVar1->pWidget, pMsg) == 1) {
+    for (pDialogSubItem = pDialog->pDialogSub; pDialogSubItem; pDialogSubItem = pDialogSubItem->pNext) {
+      if (pDialogSubItem->pWidget && pDialogSubItem->pWidget->pVtable->OnMouseDown(pDialogSubItem->pWidget, pMsg) == 1) {
         pMsg->bHandled = 1;
         pMsg->dwResult = 0;
         Storm::SMsgBreakHandlerChain(pMsg);

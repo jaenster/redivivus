@@ -1379,13 +1379,13 @@ void __stdcall SetActiveActFromPlayerRoom() {
     eD2LevelId eLevel;
     D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnitUI();
     if (pUnit) {
-      eAct eVar1;
+      eAct eActNo;
       pRoom = D2Common::Units::UnitGetRoom(pUnit);
       if (pRoom) {
         eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
         if (eLevel != LEVEL_None) {
-          eVar1 = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
-          sSetActiveAct((uint32_t)eVar1);
+          eActNo = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
+          sSetActiveAct((uint32_t)eActNo);
           return;
         }
       }

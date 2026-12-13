@@ -327,9 +327,9 @@ BOOL __stdcall IsRightScreenOpen() {
 
 int __fastcall Unknown1(int bCheckTradeFlag) {
     if (bCheckTradeFlag) {
-      BOOL BVar1;
-      BVar1 = ui::GetUIFlag(UI_MPTRADE);
-      if (!BVar1) {
+      BOOL bTradeFlagSet;
+      bTradeFlagSet = ui::GetUIFlag(UI_MPTRADE);
+      if (!bTradeFlagSet) {
         return 1;
       }
     }

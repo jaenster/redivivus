@@ -2322,11 +2322,11 @@ D2_INLINE D2HoverTextStrc * __fastcall GetHoverTextOfUnit(D2UnitStrc * pUnit) {
 
 static void sFreeTextLineList(D2TextLineStrc * pLine) {
     while (pLine) {
-      D2TextLineStrc* pDVar1;
-      pDVar1 = pLine->pNext;
+      D2TextLineStrc* pNextLine;
+      pNextLine = pLine->pNext;
       D2_FREE_AT(pLine->wszLine, ".\\UI\\text.cpp", 0x60f);
       D2_FREE_AT(pLine, ".\\UI\\text.cpp", 0x610);
-      pLine = pDVar1;
+      pLine = pNextLine;
     }
 }
 
@@ -2337,14 +2337,14 @@ static inline void ResetScrollRate(D2TextBoxStrc * pTextBox) {
 
 static void sRecalcTextBoxDimensions(D2TextBoxStrc * pTextBox) {
     int32_t nWidth;
-    D2TextLineStrc* pDVar1 = pTextBox->pLineList;
+    D2TextLineStrc* pLine = pTextBox->pLineList;
     int nMaxWidth = 0;
     pTextBox->nScrollPos = 0;
     ResetScrollRate(pTextBox);
-    for (; pDVar1; pDVar1 = pDVar1->pNext) {
-      nWidth = D2Win::Src::D2WinFont::DrawText0(pDVar1->wszLine);
+    for (; pLine; pLine = pLine->pNext) {
+      nWidth = D2Win::Src::D2WinFont::DrawText0(pLine->wszLine);
       if (nMaxWidth <= nWidth) {
-        nMaxWidth = D2Win::Src::D2WinFont::DrawText0(pDVar1->wszLine);
+        nMaxWidth = D2Win::Src::D2WinFont::DrawText0(pLine->wszLine);
       }
     }
 
@@ -3027,8 +3027,8 @@ void __stdcall DrawAllMessageLog() {
 }
 
 int CalcMessageExpireTime() {
-    DWORD DVar1 = GetTickCount();
-    return DVar1 + 10000;
+    DWORD dwNow = GetTickCount();
+    return dwNow + 10000;
 }
 
 // 1.14d mac: 000f0eb2
@@ -6152,9 +6152,9 @@ void __stdcall FreeMessageLogDialog() {
 
 // 1.14d mac: 000f38fd
 void __stdcall ClearChatMessages() {
-    ScreenMessage_t* pSVar1;
-    for (pSVar1 = gTextState.tScreenMessagesMaybe.pHead; pSVar1; pSVar1 = pSVar1->pNext) {
-      pSVar1->dwMessageExpiration = 0;
+    ScreenMessage_t* pScreenMessage;
+    for (pScreenMessage = gTextState.tScreenMessagesMaybe.pHead; pScreenMessage; pScreenMessage = pScreenMessage->pNext) {
+      pScreenMessage->dwMessageExpiration = 0;
     }
 }
 
@@ -6378,8 +6378,8 @@ static int __stdcall sUpdateScrollingText(int32_t bClose, D2TextBoxStrc * pTextB
     }
 
     gTextState.pTextScrollBoxBuffer = 0;
-    BOOL BVar1 = sDrawScrollingTextBox(pTextBox);
-    if (BVar1) {
+    BOOL bDrawDone = sDrawScrollingTextBox(pTextBox);
+    if (bDrawDone) {
       gTextState.bTextScrollBoxAnimating = 1;
       if (!gTextState.nTextNpcInteractGuid && gpTextScrollingBox) {
         FreeTextBox(gpTextScrollingBox);

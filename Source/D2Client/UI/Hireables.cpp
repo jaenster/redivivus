@@ -356,13 +356,13 @@ void __stdcall InputHireableInteract(D2UIMouseMsgStrc * pMsg) {
 
 // 1.14d mac: 000aa1f4
 D2UnitStrc * GetPlayerCursorItem() {
-    D2UnitStrc* pDVar1 = UNIT::Player::GetPlayerUnitUI();
-    if (!pDVar1) {
+    D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnitUI();
+    if (!pUnit) {
       return nullptr;
     }
 
-    pDVar1 = D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pDVar1->pInventory);
-    return pDVar1;
+    pUnit = D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pUnit->pInventory);
+    return pUnit;
 }
 
 // 1.14d mac: 000a9e45

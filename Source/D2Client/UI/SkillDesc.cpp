@@ -325,7 +325,7 @@ int32_t __stdcall GetAuraBonusDamage() {
     int nStateCount;
     int nAuraDmgVal;
     int32_t nAuraStatValue;
-    D2SkillsTxt* pDVar3;
+    D2SkillsTxt* pSkillsTxt;
     int nStateIdx;
     short int nAuraStat;
     D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnitUI();
@@ -341,11 +341,11 @@ int32_t __stdcall GetAuraBonusDamage() {
         pStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, (int)D2Common::ITEMS::Items::sgptDataTable->pAllStatesDataTblFlag0x04[nStateIdx].nStateId);
         if (pStatList) {
           eSkill = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_modifierlist_skill, 0);
-          pDVar3 = (int)eSkill > 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
-          if (pDVar3) {
+          pSkillsTxt = (int)eSkill > 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+          if (pSkillsTxt) {
             nStateCount = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_modifierlist_level, 0);
-            if (nStateCount > 0 && pDVar3->prgdam == '\x01') {
-              nAuraStat = pDVar3->aurastat[0];
+            if (nStateCount > 0 && pSkillsTxt->prgdam == '\x01') {
+              nAuraStat = pSkillsTxt->aurastat[0];
               if (nAuraStat >= 0 && (int)nAuraStat < D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
                 nAuraDmgVal = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, (int)nAuraStat, 0);
                 if (nAuraDmgVal > 0) {
@@ -2799,8 +2799,8 @@ static void __stdcall sDescLineDAppendDuration(uint16_t * wszText, int32_t nMonS
     uint8_t nDifficulty = GAME::Game::GetDificulity();
     uint32_t nDifficultyIdx = (uint32_t)nDifficulty;
     memset(&sMonStats, 0, sizeof(sMonStats));
-    BOOL BVar2 = D2Common::DATATBLS::MonsterTbls::CalcLevelScaledStats(nMonStatsId, GAME::Game::GetLadderOrGameType(), nDifficultyIdx, pMonStatsTxt->aLevel[nDifficultyIdx], 1, &sMonStats);
-    if (!BVar2) {
+    BOOL bStatsScaled = D2Common::DATATBLS::MonsterTbls::CalcLevelScaledStats(nMonStatsId, GAME::Game::GetLadderOrGameType(), nDifficultyIdx, pMonStatsTxt->aLevel[nDifficultyIdx], 1, &sMonStats);
+    if (!bStatsScaled) {
       return;
     }
 
@@ -2904,8 +2904,8 @@ static D2_INLINE BOOL sDescLineAppendToHit(uint16_t * wszText, D2UnitStrc * pUni
       return 0;
     }
 
-    BOOL BVar1 = sFormatSignedRangeOrValue(wszText, 0x10a6, 0x10b3, 1, nToHitResult);
-    return BVar1;
+    BOOL bFormatted = sFormatSignedRangeOrValue(wszText, 0x10a6, 0x10b3, 1, nToHitResult);
+    return bFormatted;
 }
 
 // 1.14d mac: 000e9347
