@@ -254,7 +254,7 @@ void __fastcall UpdateScaleFactor(int nScaleFactor) {
 }
 
 int __fastcall CheckGamma() {
-    return Fog::BitBuffer::gadwBitMasks[4] & gnD3DTextureCapFlags;
+    return gnD3DTextureCapFlags & Fog::BitBuffer::gadwBitMasks[4];
 }
 
 BOOL __fastcall EndScene2() {
