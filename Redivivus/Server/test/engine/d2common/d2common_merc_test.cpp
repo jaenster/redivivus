@@ -7,6 +7,7 @@
 #include "Redivivus/Server/test/engine/d2common/d2common_world.h"
 
 #include "Source/D2Common/DataTbls/MonsterTbls.h"
+#include "Source/D2Common/D2Common.globals.h"
 #include "Source/D2Common/Merc.h"
 #include "Source/D2Common/Skills/Skills.h"
 #include "Source/D2Lang/D2Lang.h"
@@ -365,4 +366,32 @@ TEST_CASE("d2common: a monster's sequence skill gives its monseq frames and even
     CHECK(D2Common::Units::GetEventFrameInfo(pUnit, 0x90) == 0);
     REQUIRE(D2Common::Units::ChangeAnimMode(pUnit, nMode) == 1);
     CHECK(pUnit->pAnimSeq == nullptr);
+}
+
+// The Jab sequence tables' first two rows point at records in 1.14d's .data at 00746708 (13) and
+// 007467b0 (18), six bytes each. The tree held a byte and a dword there, so the event and mode
+// reads past them came from whatever followed. Expected values are the bytes of Game.exe.
+TEST_CASE("d2common: the Jab sequence rows read the records of 1.14d") {
+    REQUIRE(Merc::gaPlayerSeqTblsJab[0].nCounter1 == 0xd);
+    REQUIRE(Merc::gaPlayerSeqTblsJab[1].nCounter1 == 0x12);
+    D2MonSeqTxt * pFirst = Merc::gaPlayerSeqTblsJab[0].pMonSeqTxt;
+    D2MonSeqTxt * pSecond = Merc::gaPlayerSeqTblsJab[1].pMonSeqTxt;
+
+    int32_t nEvent = -1;
+    Merc::AnimGetEventFrame(pFirst, 8 << 8, &nEvent);
+    CHECK(nEvent == 1);
+    Merc::AnimGetEventFrame(pFirst, 12 << 8, &nEvent);
+    CHECK(nEvent == 0);
+    CHECK(pFirst[12].frame == 12);
+
+    const uint8_t aEvents[18] = { 0, 3, 0, 1, 0, 0, 0, 3, 0, 1, 0, 0, 0, 3, 0, 1, 0, 0 };
+    const uint8_t aModes[18] = { 7, 7, 7, 7, 7, 7, 7, 8, 8, 8, 7, 7, 7, 8, 8, 8, 8, 8 };
+    const uint8_t aFrames[18] = { 5, 6, 8, 9, 10, 11, 13, 6, 8, 9, 10, 11, 13, 6, 8, 9, 10, 13 };
+    for (int i = 0; i < 18; i++) {
+        CAPTURE(i);
+        Merc::AnimGetEventFrame(pSecond, i << 8, &nEvent);
+        CHECK(nEvent == aEvents[i]);
+        CHECK(pSecond[i].mode == aModes[i]);
+        CHECK(pSecond[i].frame == aFrames[i]);
+    }
 }
