@@ -379,7 +379,7 @@ static BOOL sInternalOpenWindow(int32_t nResolutionMode) {
     }
 
     {
-      HRESULT HVar1;
+      HRESULT hResult;
       if (!nResolutionMode) {
         RENDERER_nWindowWidth = 0x280;
         RENDERER_nWindowHeight = 0x1e0;
@@ -391,9 +391,9 @@ static BOOL sInternalOpenWindow(int32_t nResolutionMode) {
       ddSprite::RendererSetHorizontalBounds(nResolutionMode);
       gnDDrawDisplayModeIndex = gdwDirectDrawPaletteSizes[nResolutionMode];
       gnDDrawSurfaceWidth = gdwDirectDrawSurfaceWidths[nResolutionMode];
-      HVar1 = pWindowHandleBuffer->SetCooperativeLevel(gnGlideWindowHandle, 0x11);
-      if (HVar1 && HVar1 != -0x7789fdbb) {
-        DirectDrawErrorHandler("SetCooperativeLevel failed!", HVar1);
+      hResult = pWindowHandleBuffer->SetCooperativeLevel(gnGlideWindowHandle, 0x11);
+      if (hResult && hResult != -0x7789fdbb) {
+        DirectDrawErrorHandler("SetCooperativeLevel failed!", hResult);
         return 0;
       }
       if (!pWindowHandleBuffer) {
@@ -1030,7 +1030,7 @@ void __fastcall DecodeSmacker(char * szSmacker, D2SmackerContextStrc * pBuffer, 
         return;
       }
     } else {
-      uint8_t bVar1;
+      uint8_t byPaletteIndex;
       gpSmackerImageBuffer = D2_ALLOC_AT(0x6db0, ".\\Src\\ddSmack.cpp", 0x53);
       memset(gpSmackerImageBuffer, 0, 0x6db0);
       pVersion = 0;
@@ -1042,8 +1042,8 @@ void __fastcall DecodeSmacker(char * szSmacker, D2SmackerContextStrc * pBuffer, 
         if (bDecoded && nImageHeight == 0x1d4 && nImageWidth == 0x3c && nBitDepth == 8) {
           nColorIdx = 0;
           do {
-            bVar1 = D2CMP::Draw::FindNearestPaletteIndex((LPPALETTEENTRY)gaDirectDrawDitherPaletteRemap, 0x100, (uint32_t)aPaletteRgb[nColorIdx * 4], (uint32_t)aPaletteRgb[nColorIdx * 4 + 1], (uint32_t)aPaletteRgb[nColorIdx * 4 + 2]);
-            gaSmackerPaletteRemap[nColorIdx] = bVar1;
+            byPaletteIndex = D2CMP::Draw::FindNearestPaletteIndex((LPPALETTEENTRY)gaDirectDrawDitherPaletteRemap, 0x100, (uint32_t)aPaletteRgb[nColorIdx * 4], (uint32_t)aPaletteRgb[nColorIdx * 4 + 1], (uint32_t)aPaletteRgb[nColorIdx * 4 + 2]);
+            gaSmackerPaletteRemap[nColorIdx] = byPaletteIndex;
             nColorIdx++;
           } while (nColorIdx < 0x100);
 
@@ -1064,7 +1064,7 @@ void __fastcall DecodeSmacker(char * szSmacker, D2SmackerContextStrc * pBuffer, 
 }
 
 void __fastcall PlayerSmacker(D2SmackerContextStrc * pContext) {
-    uint8_t bVar1;
+    uint8_t byPaletteIndex;
     int nWaitResult;
     uint8_t* pPaletteEntry;
     void* nSmackHandle;
@@ -1079,8 +1079,8 @@ void __fastcall PlayerSmacker(D2SmackerContextStrc * pContext) {
             nWaitResult = 0;
             pPaletteEntry = ((Smack*)nSmackHandle)->Palette + 1;
             do {
-              bVar1 = D2CMP::Draw::FindNearestPaletteIndex((LPPALETTEENTRY)gaDirectDrawDitherPaletteRemap, 0x100, (uint32_t)pPaletteEntry[-1], (uint32_t)*pPaletteEntry, (uint32_t)pPaletteEntry[1]);
-              gaSmackerPaletteRemap[nWaitResult] = bVar1;
+              byPaletteIndex = D2CMP::Draw::FindNearestPaletteIndex((LPPALETTEENTRY)gaDirectDrawDitherPaletteRemap, 0x100, (uint32_t)pPaletteEntry[-1], (uint32_t)*pPaletteEntry, (uint32_t)pPaletteEntry[1]);
+              gaSmackerPaletteRemap[nWaitResult] = byPaletteIndex;
               nWaitResult++;
               pPaletteEntry += 3;
             } while (nWaitResult < 0x100);
