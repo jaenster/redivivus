@@ -118,7 +118,7 @@ void __fastcall DrawTextWithOffsetBackground(uint16_t * wszText, int32_t nX, int
 void __fastcall DrawTextWithProgressBar(uint16_t * wszText, int nX, int32_t nY, GLOBALPALLETE eGlobalPalette, uint32_t nAlignMode, int32_t nProgressPercent);
 // @sourcefile .\Src\D2WinFont.cpp
 struct D2TextLineStrc * __stdcall AllocWordWrapNode(uint16_t * pwszText, uint32_t nSize, int32_t bTrimLeadingSpace);
-intptr_t __fastcall Unknown1(intptr_t param_1);
+intptr_t __fastcall Unknown1(intptr_t pBuffer);
 void __stdcall InitFontSystem();
 void StaticInitDisplayedTooltip();
 void StaticInitGwFontHeightDefault();

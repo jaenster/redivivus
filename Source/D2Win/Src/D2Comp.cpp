@@ -1869,13 +1869,13 @@ static uint8_t * __stdcall sGetOrLoadCOF(D2CompCofListNodeStrc * * ppCOFList, in
       *ppCOFList = pCOFEntry;
     }
 
-    uint8_t* puVar1 = pCOFEntry->pCacheEntry->pCofData;
-    if (!puVar1) {
+    uint8_t* pCofData = pCOFEntry->pCacheEntry->pCofData;
+    if (!pCofData) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4e2);
       exit(-1);
     }
 
-    return puVar1;
+    return pCofData;
 }
 
 // 1.14d mac: 0003e9d4
@@ -3362,7 +3362,7 @@ static void sCheckEquippedItemForClass(int32_t nEquipSlot, uint8_t * pbyItemInde
 // 1.14d mac: 00041bf0
 void __stdcall CreateCompositeUnit(D2CharSelCompStrc * pCompUnit, uint32_t nPlayerClassId, uint32_t nAnimMode, uint8_t * pbyEquipSlots, char * szText) {
     int32_t nWeaponClass;
-    BOOL BVar2;
+    BOOL bResult;
     uint32_t nSlot;
     int* pSlotCode;
     int nCofResult;
@@ -3420,8 +3420,8 @@ void __stdcall CreateCompositeUnit(D2CharSelCompStrc * pCompUnit, uint32_t nPlay
         }
       }
 
-      BVar2 = sCheckAndLoadCOFForUnit(pCompUnit);
-      if (!BVar2) {
+      bResult = sCheckAndLoadCOFForUnit(pCompUnit);
+      if (!bResult) {
         return;
       }
 
@@ -3434,11 +3434,11 @@ void __stdcall CreateCompositeUnit(D2CharSelCompStrc * pCompUnit, uint32_t nPlay
 void __stdcall FreeAllCompositeUnits() {
     D2CharSelCompStrc* pCharSel = gpCompositeUnitListHead;
     while (pCharSel) {
-      D2CharSelCompStrc* pDVar1;
-      pDVar1 = pCharSel->pNext;
+      D2CharSelCompStrc* pNextCharSel;
+      pNextCharSel = pCharSel->pNext;
       DestroyCompositeUnit(pCharSel, 0);
       D2_FREE_AT(pCharSel, ".\\Src\\D2Comp.cpp", 0xd38);
-      pCharSel = pDVar1;
+      pCharSel = pNextCharSel;
     }
 
     gpCompositeUnitListHead = 0;
@@ -4148,7 +4148,7 @@ void __stdcall AllocTxtEverythingItems() {
 
 // 1.14d mac: 00040ecb
 D2CharSelCompStrc * __stdcall AllocCharSelectComponent(uint32_t nPlayerClassId, int32_t nAnimMode, uint8_t * pbyEquipSlots, char * szText) {
-    BOOL BVar2;
+    BOOL bResult;
     uint32_t nComponentSlot;
     int* pComponentCode;
     int nRemaining;
@@ -4211,10 +4211,10 @@ D2CharSelCompStrc * __stdcall AllocCharSelectComponent(uint32_t nPlayerClassId, 
           }
         }
 
-        BVar2 = sCheckAndLoadCOFForUnit(pCharSelComp);
-        if (BVar2) {
-          BVar2 = SetAnimationMode(pCharSelComp, nAnimMode);
-          if (!BVar2) {
+        bResult = sCheckAndLoadCOFForUnit(pCharSelComp);
+        if (bResult) {
+          bResult = SetAnimationMode(pCharSelComp, nAnimMode);
+          if (!bResult) {
             return nullptr;
           }
         }

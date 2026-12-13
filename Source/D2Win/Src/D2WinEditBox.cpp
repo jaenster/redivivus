@@ -575,25 +575,25 @@ static void __stdcall sGetCaretPosition(::D2WinEditBox * pEditBox, int * pX, int
 
 // 1.14d mac: 00044d5b D2Win::Src::D2WinEditBox::Mouse
 BOOL __stdcall Mouse(D2ControlMsg * pEditBox) {
-    D2ControlStrc* pDVar1 = pEditBox->pControl;
-    if (!pDVar1) {
+    D2ControlStrc* pControl = pEditBox->pControl;
+    if (!pControl) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x739);
       exit(-1);
     } else {
-      if (pDVar1->neD2FormType != FORM_EditBox) {
+      if (pControl->neD2FormType != FORM_EditBox) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x73a);
         exit(-1);
       }
-      // pDVar1[10] is bPendingPush at +0x280 in 32 bits; ten 64-bit control headers reach past the
+      // pControl[10] is bPendingPush at +0x280 in 32 bits; ten 64-bit control headers reach past the
       // edit box into the next heap block, so the field is named instead.
 #if D2_ARCH_X86
-      if (pDVar1[10].neD2FormType) {
-        pDVar1[10].neD2FormType = 0;
+      if (pControl[10].neD2FormType) {
+        pControl[10].neD2FormType = 0;
         return 1;
       }
 #else
-      if (((::D2WinEditBox*)pDVar1)->bPendingPush) {
-        ((::D2WinEditBox*)pDVar1)->bPendingPush = 0;
+      if (((::D2WinEditBox*)pControl)->bPendingPush) {
+        ((::D2WinEditBox*)pControl)->bPendingPush = 0;
         return 1;
       }
 #endif

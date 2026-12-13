@@ -56,14 +56,14 @@ BOOL __stdcall Free() {
 // 1.14d mac: 0004c499
 BOOL __stdcall IsActiveAndVisible() {
     if (gpD2WinPopupControl) {
-      uint32_t uVar1;
+      uint32_t dwState;
       if (gpD2WinPopupControl->sControl.neD2FormType != FORM_Popup) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x62);
         exit(-1);
       }
 
-      uVar1 = gpD2WinPopupControl->sControl.dwState;
-      if (Fog::BitBuffer::gadwBitMasks[2] & uVar1 && Fog::BitBuffer::gadwBitMasks[0] & uVar1) {
+      dwState = gpD2WinPopupControl->sControl.dwState;
+      if (Fog::BitBuffer::gadwBitMasks[2] & dwState && Fog::BitBuffer::gadwBitMasks[0] & dwState) {
         return 1;
       }
     }
@@ -99,8 +99,8 @@ BOOL __stdcall HandleClick(D2UIMouseMsgStrc * pMsg) {
       exit(-1);
     }
 
-    uint32_t uVar1 = gpD2WinPopupControl->sControl.dwState;
-    if (Fog::BitBuffer::gadwBitMasks[2] & uVar1 && Fog::BitBuffer::gadwBitMasks[0] & uVar1 && gpD2WinPopupControl->bCentered != -1) {
+    uint32_t dwState = gpD2WinPopupControl->sControl.dwState;
+    if (Fog::BitBuffer::gadwBitMasks[2] & dwState && Fog::BitBuffer::gadwBitMasks[0] & dwState && gpD2WinPopupControl->bCentered != -1) {
       pfnCallback = gpD2WinPopupControl->wszMessages[gpD2WinPopupControl->bCentered].pfnOnClick;
       if (pfnCallback) {
         (*pfnCallback)();
@@ -119,8 +119,8 @@ BOOL __fastcall DrawEx(::D2WinPopup * pPopup) {
       exit(-1);
     }
 
-    uint32_t uVar1 = pPopup->sControl.dwState;
-    if (Fog::BitBuffer::gadwBitMasks[2] & uVar1 && Fog::BitBuffer::gadwBitMasks[0] & uVar1) {
+    uint32_t dwState = pPopup->sControl.dwState;
+    if (Fog::BitBuffer::gadwBitMasks[2] & dwState && Fog::BitBuffer::gadwBitMasks[0] & dwState) {
       pPopup->bCentered = -1;
       nRelMouseX = D2WinMain::gptMouse.x - pPopup->sControl.dwPosX;
       nRelX = pPopup->sControl.dwSizeY - pPopup->sControl.dwPosY + D2WinMain::gptMouse.y;

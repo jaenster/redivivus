@@ -602,7 +602,7 @@ void __stdcall DrawCursorOOG() {
     static uint32_t gnCursorDrawPosY; D2_STATIC_GUARD_BSS(gnCursorDrawPosY, "D2Win::Src::D2WinMain::DrawCursorOOG::gnCursorDrawPosY");
 
     D2GfxDataStrc sGfxData;
-    DC6* pDVar1 = gpCursorDC6; // steer-ok: generated form, kept as emitted
+    DC6* pDC6 = gpCursorDC6; // steer-ok: generated form, kept as emitted
     if (!(gpCursorDC6 && gbCursorVisible)) {
       return;
     }
@@ -611,25 +611,25 @@ void __stdcall DrawCursorOOG() {
     gnCursorDrawPosY = gptMouse.y;
     memset(&sGfxData, 0, sizeof(sGfxData));
     sGfxData.nFrameNumber = D2GFX::gnCursorDC6FrameNumber;
-    sGfxData.pDC6 = pDVar1;
+    sGfxData.pDC6 = pDC6;
     sGfxData.nDirection = 0;
     D2gfx::D2GFX::DrawImage(&sGfxData, gptMouse.x <= 0 ? 0 : gptMouse.x, (gptMouse.y <= 0 ? 0 : gptMouse.y) - 1, -1, DRAW_SOLID, nullptr);
 }
 
 void __stdcall DrawUISprites() {
     D2CharSelCompStrc* pCompositeUnit;
-    D2CharSelCompStrc* pDVar1;
+    D2CharSelCompStrc* pCompUnit;
     for (pCompositeUnit = D2Comp::GetCompositeUnitListHead(); pCompositeUnit; pCompositeUnit = D2Comp::GetNextCompositeUnit(pCompositeUnit)) {
       D2Comp::DrawUnitShadow(pCompositeUnit);
     }
 
-    for (pDVar1 = D2Comp::GetCompositeUnitListHead(); pDVar1; pDVar1 = D2Comp::GetNextCompositeUnit(pDVar1)) {
-      D2Comp::DrawCompositeUnit(pDVar1, -1);
+    for (pCompUnit = D2Comp::GetCompositeUnitListHead(); pCompUnit; pCompUnit = D2Comp::GetNextCompositeUnit(pCompUnit)) {
+      D2Comp::DrawCompositeUnit(pCompUnit, -1);
     }
 
-    for (pDVar1 = D2Comp::GetCompositeUnitListHead(); pDVar1; pDVar1 = D2Comp::GetNextCompositeUnit(pDVar1)) {
-      D2Comp::DrawUnitNameAndTitle(pDVar1);
-      D2Comp::DrawOOGChannelPlayers(pDVar1);
+    for (pCompUnit = D2Comp::GetCompositeUnitListHead(); pCompUnit; pCompUnit = D2Comp::GetNextCompositeUnit(pCompUnit)) {
+      D2Comp::DrawUnitNameAndTitle(pCompUnit);
+      D2Comp::DrawOOGChannelPlayers(pCompUnit);
     }
 }
 
@@ -738,12 +738,12 @@ int __fastcall IsControlInFormList(D2ControlStrc * pControl) {
       return 1;
     }
 
-    D2ControlStrc* pDVar2 = pFormImage;
-    while (pDVar2 != pControl) {
-      D2ControlStrc** ppDVar1;
-      ppDVar1 = &pDVar2->pNext;
-      pDVar2 = *ppDVar1;
-      if (*ppDVar1) {
+    D2ControlStrc* pCurControl = pFormImage;
+    while (pCurControl != pControl) {
+      D2ControlStrc** ppNextControl;
+      ppNextControl = &pCurControl->pNext;
+      pCurControl = *ppNextControl;
+      if (*ppNextControl) {
         continue;
       }
 
@@ -1289,8 +1289,8 @@ void __stdcall HandleMouseLeave(D2UIMouseMsgStrc * pMsg) {
 BOOL __stdcall PreSetupBeforeCreatingWindow(HINSTANCE hInstance, eD2RendererMode eRenderedMode, BOOL bWindowed, BOOL bDontUseCompression) {
     D2GFX_eRendererMode = eRenderedMode;
     D2CMP::SRC::SpriteCache::SetCompressedDataGlobalAndSaveItToRegistry(bDontUseCompression);
-    BOOL BVar1 = D2gfx::D2GFX::Init(hInstance, (WNDPROC)WndProc, eRenderedMode, bWindowed);
-    return BVar1;
+    BOOL bResult = D2gfx::D2GFX::Init(hInstance, (WNDPROC)WndProc, eRenderedMode, bWindowed);
+    return bResult;
 }
 
 BOOL __stdcall FreeInGameGFX() {

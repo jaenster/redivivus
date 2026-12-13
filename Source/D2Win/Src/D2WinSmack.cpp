@@ -148,8 +148,8 @@ BOOL __fastcall Draw(::D2WinSmack * pSmack) {
       exit(-1);
     }
 
-    uint32_t uVar1 = pSmack->sControl.dwState;
-    if (Fog::BitBuffer::gadwBitMasks[2] & uVar1 && Fog::BitBuffer::gadwBitMasks[0] & uVar1) {
+    uint32_t dwState = pSmack->sControl.dwState;
+    if (Fog::BitBuffer::gadwBitMasks[2] & dwState && Fog::BitBuffer::gadwBitMasks[0] & dwState) {
       if (gbSmackerKeepTempFile) {
         if (gpSmackerVideoBuffer[0] != '\0') {
           LoadAndDecodeSmacker(pSmack, gpSmackerVideoBuffer, (uint32_t)gbSmackerVideoFlags);
@@ -176,10 +176,10 @@ BOOL __stdcall Push(D2ControlMsg * pControlMsg) {
 
     uint32_t dwState = pSmack->sControl.dwState;
     if (Fog::BitBuffer::gadwBitMasks[2] & dwState && Fog::BitBuffer::gadwBitMasks[0] & dwState) {
-      OnPress pOVar1;
-      pOVar1 = pSmack->sControl.fpOnPress;
-      if (pOVar1) {
-        bOnPressResult = (*pOVar1)(pControlMsg);
+      OnPress pfnOnPress;
+      pfnOnPress = pSmack->sControl.fpOnPress;
+      if (pfnOnPress) {
+        bOnPressResult = (*pfnOnPress)(pControlMsg);
         return bOnPressResult;
       }
     }
