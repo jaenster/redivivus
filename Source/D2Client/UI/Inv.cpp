@@ -4237,7 +4237,7 @@ static BOOL __stdcall sIsMouseOverAcceptTradeBtn(int32_t nMouseX, int32_t nMouse
 
 // 1.14d mac: 000b8367
 static BOOL sIsMouseOverCancelTradeBtn(int32_t nMouseY, int32_t nMouseX) {
-    if (nMouseX > gnPanelOffsetX + 0x113 && nMouseX < gnPanelOffsetX + 0x133 && nMouseY > gnPanelOffsetY - 0x60 + ScreenSizeY && nMouseY < gnPanelOffsetY - 0x40 + ScreenSizeY) {
+    if (nMouseX > gnPanelOffsetX + 0x113 && nMouseX < gnPanelOffsetX + 0x133 && nMouseY > ScreenSizeY + gnPanelOffsetY - 0x60 && nMouseY < ScreenSizeY + gnPanelOffsetY - 0x40) {
       return 1;
     }
 
