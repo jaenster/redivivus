@@ -54,6 +54,30 @@ int SkillOfDoFunc(int i) {
     return -1;
 }
 
+// A movement do-function leaves the player mid-move (path type, move-test mask, landing cell reserved
+// until the move ends). Lets the move finish and puts the path back, so the next case can walk.
+struct PathGuard {
+    D2UnitStrc * pUnit;
+    int32_t nMask;
+    int nType;
+    explicit PathGuard(D2UnitStrc * p) : pUnit(p), nMask(0), nType(0) {
+        if (p->pPath.pDynamicPath) {
+            nMask = D2Common::PATH::DynamicPath::GetMoveTestCollisionMask(p->pPath.pDynamicPath);
+            nType = D2Common::PATH::DynamicPath::GetPathType(p->pPath.pDynamicPath);
+        }
+    }
+    ~PathGuard() {
+        for (int n = 0; n < 40 && HasState(pUnit, STATE_skill_move); n++) {
+            d2game_units::Tick(1);
+        }
+        D2Game::UNIT::SUnit::SetUninterruptableState(pUnit, 0);
+        if (pUnit->pPath.pDynamicPath) {
+            D2Common::PATH::DynamicPath::SetMoveTestCollisionMask(pUnit->pPath.pDynamicPath, nMask);
+            D2Common::PATH::DynamicPath::SetPathType(pUnit->pPath.pDynamicPath, nType);
+        }
+    }
+};
+
 // What a sweep checks on the caster after each call.
 struct CasterSnapshot {
     int32_t nHp;
@@ -113,6 +137,7 @@ TEST_CASE("skills4: every skill do-function refuses a skill id past skills.txt a
             continue;
         }
         CAPTURE(i);
+        PathGuard tPath(pUnit);
         d2game_units::UnitScope tScope;
         const UnitSet tUnits = d2game_units::AllUnits();
         const CasterSnapshot tSnap(pUnit);
@@ -155,6 +180,7 @@ TEST_CASE("skills4: every skill do-function runs its own row for a player aimed 
             if (SkipPlayer(i)) {
                 continue;
             }
+            PathGuard tPath(pUnit);
             d2game_units::UnitScope tScope;
             d2game_units::ResetSeed(0x5100 + i);
             const std::vector<bool> aBefore = States(pUnit);

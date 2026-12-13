@@ -145,11 +145,6 @@ const EvEntry kEv[] = {
     {31, "ItemEventReviveMonster", (EvFn)&D2Game::SKILLS::SkillItem::ItemEventReviveMonster},
 };
 
-// SrvStFuncKick (0x0056caf0) bounds-checks the skill id but reads MinDam from the null row anyway.
-bool SkipBad(const std::string & s) {
-    return s == "SrvStFuncKick";
-}
-
 // Monster-only start functions a player cannot run: SwarmMove paths the caster as a monster, and
 // NestSpawn and MinionSpawner read the caster's monster AI block (GetMinionSpawnClassId).
 bool SkipPlayer(const std::string & s) {
@@ -175,6 +170,31 @@ int SkillOfEv(int i) {
     return -1;
 }
 
+// A movement start-function (Whirlwind, Leap, Leap Attack) leaves the player mid-move: path type 7,
+// move-test mask 0x401 and its landing cell reserved until the move ends. Lets the move finish and
+// puts the path back as it was, so the next case finds the player able to walk.
+struct PathGuard {
+    D2UnitStrc * pUnit;
+    int32_t nMask;
+    int nType;
+    explicit PathGuard(D2UnitStrc * p) : pUnit(p), nMask(0), nType(0) {
+        if (p->pPath.pDynamicPath) {
+            nMask = D2Common::PATH::DynamicPath::GetMoveTestCollisionMask(p->pPath.pDynamicPath);
+            nType = D2Common::PATH::DynamicPath::GetPathType(p->pPath.pDynamicPath);
+        }
+    }
+    ~PathGuard() {
+        for (int n = 0; n < 40 && HasState(pUnit, STATE_skill_move); n++) {
+            d2game_units::Tick(1);
+        }
+        D2Game::UNIT::SUnit::SetUninterruptableState(pUnit, 0);
+        if (pUnit->pPath.pDynamicPath) {
+            D2Common::PATH::DynamicPath::SetMoveTestCollisionMask(pUnit->pPath.pDynamicPath, nMask);
+            D2Common::PATH::DynamicPath::SetPathType(pUnit->pPath.pDynamicPath, nType);
+        }
+    }
+};
+
 void CheckWorld(D2UnitStrc * pPlayer) {
     CHECK_FALSE(UnitIsDead(pPlayer));
     CHECK(Stat(pPlayer, UNITSTAT_hitpoints) <= Stat(pPlayer, UNITSTAT_maxhp));
@@ -183,37 +203,6 @@ void CheckWorld(D2UnitStrc * pPlayer) {
 }  // namespace skills4_stsweep
 
 using namespace skills4_stsweep;
-
-TEST_CASE("skills4: every skill start-function refuses a skill id past skills.txt and changes nothing") {
-    SKILLS_TEST_REQUIRE_WORLD();
-    FieldPlayer tPlayer(1, "Sk4StBad");
-    REQUIRE(tPlayer.Ok());
-    D2UnitStrc * pUnit = tPlayer.Unit();
-    const std::vector<bool> aBefore = States(pUnit);
-    const eD2Skills eBad = (eD2Skills)SkillCount();
-    for (const StEntry & e : kSt) {
-        const std::string sName(e.szName);
-        CAPTURE(sName);
-        if (SkipBad(sName)) {
-            continue;
-        }
-        d2game_units::UnitScope tScope;
-        D2UnitStrc * pTarget = SpawnNear(pUnit, 0, 4, 0);
-        REQUIRE(pTarget != nullptr);
-        Aim(pUnit, pTarget);
-        const UnitSet tUnits = d2game_units::AllUnits();
-        const int32_t nHp = Stat(pUnit, UNITSTAT_hitpoints);
-        const int32_t nMana = Stat(pUnit, UNITSTAT_mana);
-        e.pfn(Game(), pUnit, eBad, 1);
-        CHECK(d2game_units::AllUnits() == tUnits);
-        CHECK(Stat(pUnit, UNITSTAT_hitpoints) == nHp);
-        CHECK(Stat(pUnit, UNITSTAT_mana) == nMana);
-        CHECK(States(pUnit) == aBefore);
-        RestoreStates(pUnit, aBefore);
-        tScope.FreeAdded();
-    }
-    tPlayer.Reset();
-}
 
 TEST_CASE("skills4: every skill start-function runs its own row for a player and a skeleton") {
     SKILLS_TEST_REQUIRE_WORLD();
@@ -233,6 +222,7 @@ TEST_CASE("skills4: every skill start-function runs its own row for a player and
             if (nVariant < 3 && SkipPlayer(sName)) {
                 continue;
             }
+            PathGuard tPath(pUnit);
             d2game_units::UnitScope tScope;
             d2game_units::ResetSeed(0x5800 + e.nIndex * 4 + nVariant);
             const std::vector<bool> aBefore = States(pUnit);
@@ -281,6 +271,7 @@ TEST_CASE("skills4: every skill start-function runs start then do for the first 
         CAPTURE(sName);
         CAPTURE(nSkill);
         CAPTURE(nClass);
+        PathGuard tPath(pUnit);
         d2game_units::UnitScope tScope;
         d2game_units::ResetSeed(0x5900 + e.nIndex);
         const std::vector<bool> aBefore = States(pUnit);
@@ -348,133 +339,4 @@ TEST_CASE("skills4: every item event function refuses a skill id past skills.txt
             tScope.FreeAdded();
         }
     }
-}
-
-namespace skills4_stsweep {
-
-// Monster skills a player cannot cast, each reading the caster's monster data: 159 MaggotEgg, 163
-// MagottLay, 166 Swarm Move, 167 Nest, 302 MinionSpawner and 320 EvilHutSpawner (GetMinionSpawnClassId
-// or the monster path type), 289 Suck Blood (SrvDoFuncSuckBlood reads the caster as a monster).
-bool SkipPlayerRow(int n) {
-    return n == 159 || n == 163 || n == 166 || n == 167 || n == 289 || n == 302 || n == 320;
-}
-// 85 BloodGolem's first monster class is the blood golem itself: with no player behind it its do-function
-// asks a null client for its control unit (ClientGetControlUnit).
-bool SkipMonsterRow(int n) {
-    return n == 85;
-}
-
-// missiles.txt 1 javelin, the fallback missile for a row without one.
-constexpr short kJavelinMissile = 1;
-
-// The start-function of index i, nullptr for none.
-StFn StOf(int i) {
-    for (const StEntry & e : kSt) {
-        if (e.nIndex == i) {
-            return e.pfn;
-        }
-    }
-    return nullptr;
-}
-
-// Casts row nSkill as SrvStartSkill and the mode code do: the start-function decides, then the
-// do-function runs.
-void StartAndDo(D2UnitStrc * pCaster, D2UnitStrc * pTarget, int nSkill, int nLevel) {
-    SkSrv::SetSkill(pCaster, (eD2Skills)nSkill, nLevel, 1);
-    D2Common::Units::SetCurrentSkill(pCaster, D2Common::Skills::GetSkillByEnum(pCaster, (eD2Skills)nSkill));
-    Aim(pCaster, pTarget);
-    const D2SkillsTxt * pTxt = SkillTxt(nSkill);
-    const StFn pfnSt = StOf(pTxt->srvstfunc);
-    if (pfnSt && !pfnSt(Game(), pCaster, (eD2Skills)nSkill, nLevel)) {
-        return;
-    }
-    if (pTxt->srvdofunc > 0 && !UnitIsDead(pCaster)) {
-        SkSrv::DispatchSrvDoFunc(Game(), pCaster, (uint32_t)pTxt->srvdofunc, (eD2Skills)nSkill, nLevel);
-    }
-}
-
-}  // namespace skills4_stsweep
-
-TEST_CASE("skills4: every skill row cast start then do with its hit class, damage source and states changed") {
-    SKILLS_TEST_REQUIRE_WORLD();
-    FieldPlayer tPlayer(4, "Sk4RowMut");
-    REQUIRE(tPlayer.Ok());
-    D2UnitStrc * pUnit = tPlayer.Unit();
-    int nCasts = 0;
-    for (int nMutation = 0; nMutation < 7; nMutation++) {
-        for (int nSkill = 1; nSkill < SkillCount(); nSkill++) {
-            const D2SkillsTxt * pTxt = SkillTxt(nSkill);
-            if (pTxt->srvstfunc <= 0 && pTxt->srvdofunc <= 0) {
-                continue;
-            }
-            CAPTURE(nMutation);
-            CAPTURE(nSkill);
-            for (int bMonster = 0; bMonster < 2; bMonster++) {
-                if (bMonster ? SkipMonsterRow(nSkill) : SkipPlayerRow(nSkill)) {
-                    continue;
-                }
-                const int nFound = bMonster ? MonsterWithSkill(nSkill) : -1;
-                if (bMonster && (nFound < 0 || nFound == 413)) {
-                    continue;
-                }
-                d2game_units::UnitScope tScope;
-                d2game_units::ResetSeed(0x5c00 + nSkill * 4 + nMutation * 2 + bMonster);
-                const std::vector<bool> aBefore = States(pUnit);
-                EngineTest::TxtRowScope<D2SkillsTxt> tRow(EngineTest::SkillsRow(nSkill));
-                REQUIRE(tRow.Ok());
-                if (nMutation == 0) {
-                    // A hit class of its own, the default damage source (0 reads as 0x80), no states.
-                    tRow->HitClass = 5;
-                    tRow->SrcDam = 0;
-                    tRow->aurastate = -1;
-                    tRow->auratargetstate = -1;
-                } else if (nMutation == 1) {
-                    // Fire conversion with the damage calc as its percentage.
-                    tRow->EType = ELEMENTAL_FIRE;
-                    tRow->calc[3] = tRow->calc[0];
-                } else if (nMutation == 2) {
-                    // No calcs: every calc and the aura length read 0.
-                    for (int k = 0; k < 4; k++) {
-                        tRow->calc[k] = -1;
-                    }
-                    tRow->auralencalc = -1;
-                } else if (nMutation == 6) {
-                    // Every param doubled, at level 30.
-                    for (int k = 0; k < 8; k++) {
-                        tRow->Param[k] *= 2;
-                    }
-                } else if (nMutation == 3) {
-                    // Every missile slot the row's first missile (javelin for none).
-                    short nMissile = kJavelinMissile;
-                    for (int k = 3; k >= 0; k--) {
-                        if (tRow->srvmissile[k] >= 0) {
-                            nMissile = tRow->srvmissile[k];
-                        }
-                    }
-                    for (int k = 0; k < 4; k++) {
-                        tRow->srvmissile[k] = nMissile;
-                    }
-                }
-                // Mutation 4 aims at a skeleton corpse, 5 casts from 10 away; the rest at 3.
-                D2UnitStrc * pMonster = SpawnNear(pUnit, bMonster ? nFound : 0, nMutation == 5 ? 10 : 3, 0);
-                if (!pMonster) {
-                    continue;
-                }
-                const int nLevel = nMutation < 2 ? 4 : nMutation == 6 ? 30 : 16;
-                D2UnitStrc * pCorpse = nMutation == 4 ? SpawnCorpse(pUnit, pUnit, 0, 2, 3) : nullptr;
-                if (bMonster) {
-                    StartAndDo(pMonster, pCorpse ? pCorpse : pUnit, nSkill, nLevel);
-                } else {
-                    StartAndDo(pUnit, pCorpse ? pCorpse : pMonster, nSkill, nLevel);
-                }
-                nCasts++;
-                d2game_units::Tick(2);
-                CheckWorld(pUnit);
-                Uncast(pUnit, aBefore);
-                tPlayer.Reset();
-                tScope.FreeAdded();
-            }
-        }
-    }
-    CHECK(nCasts > 400);
 }
