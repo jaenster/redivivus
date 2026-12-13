@@ -16,6 +16,7 @@ import coff
 import compare
 import contributions
 import dcl_archive
+import tables
 
 
 def sources(archive, folder):
@@ -238,6 +239,28 @@ def bind(unit, old, new, pairs):
         raise ValueError(f"Modified instructions in {unit}")
 
 
+NOTICES = {
+    "deflate": {
+        "_deflate_copyright": "_deflate_copyright",
+        "?my_version@?1??deflateInit2_@@9@9": "_deflate_release",
+    },
+    "inftrees": {"_inflate_copyright": "_inflate_copyright"},
+}
+
+
+def notices(unit, new):
+    """Require the linked notices, which tables.py writes, to be what the C compile emits."""
+    written = {key: blob for key, _, blob in tables.zlib_notices()}
+    for symbol, key in NOTICES.get(unit, {}).items():
+        ((value, s),) = [
+            (v, s) for i, v, s, _, _, aux in new.symbols() if not aux and s > 0 and new.name(i) == symbol
+        ]
+        start = new.uint(new.headers[s - 1] + 20) + value
+        if bytes(new.data[start : start + len(written[key])]) != written[key]:
+            raise ValueError(f"The C compile disagrees with the notice {key}")
+    return len(NOTICES.get(unit, {}))
+
+
 def replace(args, dest, inputs):
     folder = dest / "zlib"
     folder.mkdir(exist_ok=True)
@@ -247,10 +270,12 @@ def replace(args, dest, inputs):
         if "/zlib/" in row["tu"]:
             byunit[row["tu"].split("/")[-1]].append(row)
     totals = {}
+    checked = 0
     for unit, rows in byunit.items():
         (path,) = [Path(arg) for arg in args if Path(arg).name == unit + ".obj"]
         old = coff.Object(path.read_bytes())
         new = compile_unit(unit, folder)
+        checked += notices(unit, new)
         pairs = pair_functions(unit, rows, old, new)
         totals[unit] = len(pairs)
         bind(unit, old, new, pairs)
@@ -267,6 +292,6 @@ def replace(args, dest, inputs):
         replaced.append(str(output))
         index = args.index(str(path))
         args[index : index + 1] = replaced
-    if len(totals) != 9 or sum(totals.values()) != 87:
+    if len(totals) != 9 or sum(totals.values()) != 87 or checked != 3:
         raise ValueError(f"Unexpected C function inventory {totals}")
     return totals

@@ -330,6 +330,7 @@ named files, their parts of the image are identical.
 |---|---|
 | The sixteen compression routines | The builder's own `IMPLODE.LIB` from the PKWARE Data Compression Library. [pkware.inl](pkware.inl) and [pkware_writer.inl](pkware_writer.inl) are a C++ control only. |
 | C runtime, zlib and import libraries | The KB971090 runtime, the zlib 1.2.8 C release and the period SDK libraries, placed by the four `historical_*.py` modules. |
+| Four XACT class and interface IDs | They lie among `dxguid.lib`'s identifiers at `006ff628`, and the Windows 10 SDK's library lacks them. [tables.py](tables.py) supplies their public values. |
 | Link time, debug identifier, checksum and signature | Copied from the release by the optional [archival reconstruction](#archival-reconstruction). A new link cannot produce these 6,154 bytes. `--no-archive` leaves the step out, and the unsigned link is always kept. |
 
 ### Steps that stand in for missing source
@@ -342,8 +343,8 @@ Each row is a candidate for a later change to the tree.
 | Six widget destructors | [widgets.py](widgets.py) compiles them as members of a genuine virtual base and renames the results. | The widget classes as real C++ classes with virtual destructors and compiler-made tables, in place of the hand-written table arrays. |
 | The crashy units | [crashy.py](crashy.py) rebuilds five units with one shared lock class, reordered lookups and inline helpers that fix the unwind table order. | The lock constructor and destructor at `00401a40` and `00401a60` as members of one class. The reordering and helpers could move as they are. |
 | Functions outside the game census | [tokens.cpp](tokens.cpp), [directory.cpp](directory.cpp), [message_list.cpp](message_list.cpp) and [compare_bytes.inl](compare_bytes.inl) in D2Hell. [report.cpp](report.cpp) for one type descriptor. | The same functions in the tree, with entries in the function map. |
-| Data with no definition in the tree | [tables.py](tables.py) (the zlib notices and five audio interface IDs), [records.py](records.py) and [queue_form.cpp](queue_form.cpp) (ATL parser constants, an unused form record, crash report labels), [metadata.py](metadata.py) and [types.cpp](types.cpp) (type records for classes whose names or virtual tables are separate in the sources), and the repeated language name table in [initialized.py](initialized.py). | Definitions beside their neighbors, as was done for the Warden block and the game tables. |
-| Names and owners | [renames.tsv](renames.tsv) for 104 symbols, [owners.tsv](owners.tsv) for 32 global fragments, [sdk-guids.tsv](sdk-guids.tsv) for 84 SDK identifiers and [placements.tsv](placements.tsv) for the 58 definitions that are newer than the data audit or that it lists at another address. | The current names and addresses in the evidence tables. |
+| Data with no definition in the tree | [tables.py](tables.py) (the three zlib notices), [records.py](records.py) and [queue_form.cpp](queue_form.cpp) (ATL parser constants, an unused form record, crash report labels), [metadata.py](metadata.py) and [types.cpp](types.cpp) (type records for classes whose names or virtual tables are separate in the sources), and the repeated language name table in [initialized.py](initialized.py). | Definitions beside their neighbors, as was done for the Warden block and the game tables. The language table needs the original's division into source files, [as described below](#data-and-debug-information). |
+| Names and owners | [renames.tsv](renames.tsv) for 104 symbols, [owners.tsv](owners.tsv) for 32 global fragments, [sdk-guids.tsv](sdk-guids.tsv) for 84 SDK identifiers and [placements.tsv](placements.tsv) for the 59 definitions that are newer than the data audit or that it lists at another address. | The current names and addresses in the evidence tables. |
 | Link order and addresses of functions, data and zero-filled storage | The function and data maps, applied with `/ORDER` and section names by [layout.py](layout.py), [coff.py](coff.py), [initialized.py](initialized.py), [zerofill.py](zerofill.py), [constants.py](constants.py), [exception_order.py](exception_order.py) and [import_order.py](import_order.py). The ordinary module-order link in `native/` has 7.8% of the file's positions. | The original's object and library order. The record cannot fully identify it. |
 | Icons, version record, manifest and export names | The 1.14c update through [release_interface.py](release_interface.py). | A resource script, manifest and export list in the tree. The icon images are Blizzard's and stay outside. |
 
@@ -791,10 +792,28 @@ Each comes from an installed SDK object and must match in all 16 bytes.
 [records.py](records.py) compiles ATL metadata and the queue form and
 reconstructs the second compression library notice.
 
-[tables.py](tables.py) builds the three zlib notices from the version and
-credits in this checkout, and five audio class and interface IDs that
-the Windows 10 `dxguid` import lacks. The script checks each of them
-against the target before linking.
+[tables.py](tables.py) writes the three zlib notices from the version
+and credits in this checkout. The image holds the read-only sections of
+`deflate.c` and `inftrees.c` whole: the deflate notice at `006d0238`,
+its configuration table 0x48 bytes on and the version string 0xc0 bytes
+on, which are their offsets in the C object. The tree's C++ units have
+the tables and no notices, so the layout keeps the tree's tables and adds
+the notices. [historical_zlib.py](historical_zlib.py) then requires each
+notice to be the bytes that VC8 emits for the zlib 1.2.8 C release.
+The same script writes four XACT identifiers, which belong to a vendor
+library.
+
+The language name table is fifteen string pointers that end with
+"Unknown" and "14". The image has 308 copies in `.data`. VC8 keeps a
+`static` array of string pointers in every object whose source defines
+it, used or not, so one definition in a shared header would produce
+this. If the header came before a file's own data, each copy marks where
+the data of one original source file begins. The tree divides its sources differently: by the data audit, 21 copies
+fall inside the data of a single tree unit, and runs of up to fourteen
+copies have no data between them. The tree defines 33 copies under
+separate names, and [initialized.py](initialized.py) compiles the other
+275 from the same initializer. A header definition would need the
+original's 308 source files.
 
 The other tables that earlier versions of these scripts supplied are now
 definitions in the tree: arrays that were declared too short, counts and

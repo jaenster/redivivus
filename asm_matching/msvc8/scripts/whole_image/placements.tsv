@@ -3,6 +3,7 @@ Source/D2Client/Game/Env	?gaWeatherLightTintData@?1??sGetLightingTint@Weather@Dr
 Source/D2Client/Warden/WardenClient	_gaWardenModuleLoadData	006d74b0	4786
 Source/D2Client/Warden/WardenClient	?gWardenProducts_006d8788@@3UD2WardenProductTableStrc@@A	006d8788	1412
 Source/D2Client/Warden/WardenClient	?gWardenEmbeddedModule_006d8d0c@@3UD2WardenEmbeddedModuleStrc@@A	006d8d0c	8
+Source/globals/D2Sound	?gCLSID_EAXDirectSound@Sound@D2Sound@@3U_GUID@@A	006de450	16
 Source/D2Hell/D2HellRoot	?gaszFaultMessages_006dec58@@3PAPADA	006dec58	8
 Source/D2Common/Drlg/Maze	?gaDrlgCryptReplacements_006efa68@Maze@Drlg@D2Common@@3PAUD2DrlgReplaceRoomStrc@@A	006efa68	64
 Source/D2Common/Drlg/Maze	?gaDrlgLairReplacements_C@?1??sLair@Maze@Drlg@D2Common@@YAXPAUD2DrlgLevelStrc@@@Z@4PAUD2DrlgReplaceRoomStrc@@A	006f00a8	64

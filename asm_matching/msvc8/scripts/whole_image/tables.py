@@ -1,4 +1,4 @@
-"""The zlib notices and five audio identifiers that the tree does not define.
+"""The zlib notices and four audio identifiers that the tree does not define.
 
 No executable is read here. metadata.table_records checks the resulting
 definitions and their sizes against the target before they enter a link.
@@ -42,8 +42,7 @@ def adjacent():
 
 
 def audio_ids():
-    """Public class/interface IDs absent from the Windows 10 dxguid import."""
-    yield "_CLSID_EAXDirectSound", 0x6DE450, UUID("4ff53b81-1ce0-11d3-aab8-00a0c95949d5").bytes_le
+    """The XACT class and interface IDs, which lie among dxguid's but are absent from the Windows 10 import."""
     family = {
         "IID_IXACTEngine": 0xA0,
         "CLSID_XACTDebugEngine": 0xAC,
