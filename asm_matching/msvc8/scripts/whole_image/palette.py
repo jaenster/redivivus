@@ -1,19 +1,11 @@
-"""Recompile temporary translated sources and check their COFF references."""
+"""Share the palette converter at its one COFF call site."""
 
-import os
 import re
 import struct
-from pathlib import Path
 
 import coff
-import operands
-from build import CACHE, run
-from compare import evidence, reference
-
-UNITS = {"Inv": 58, "SpellSel": 86, "char": 48, "Party": 8, "SkillDesc": 8, "Waypoint": 8}
-EXPRESSION = re.compile(
-    r"(?<!\w)((?:Inv::)?gnPanelOffsetY)( - (?:0x[0-9a-f]+|\d+))? \+ ((?:Inv::)?ScreenSizeY)\b"
-)
+from build import CACHE
+from compare import evidence
 
 
 def references(obj):
@@ -22,62 +14,6 @@ def references(obj):
         for i in range(obj.uint(h + 32) & 65535):
             offset, idx, kind = struct.unpack_from("<IIH", obj.data, obj.uint(h + 24) + 10 * i)
             yield (h, offset, kind), symbols[idx]
-
-
-def rewrite(text):
-    """Write screen height + panel offset - inset consistently.
-
-    Only accept whole summands in the six measured files. In particular
-    a leading unary minus or multiplication would change the expression.
-    """
-
-    def height_first(match):
-        before = text[: match.start()].rstrip()
-        if not before.endswith((",", "=", "<", ">", "return", "+")):
-            raise ValueError("Review the context of a panel coordinate")
-        return match[3] + " + " + match[1] + (match[2] or "")
-
-    return EXPRESSION.sub(height_first, text)
-
-
-def compile_panels(out):
-    """Check the recompiled objects before assigning private /ORDER names."""
-    out.mkdir(parents=True, exist_ok=True)
-    objects = []
-    panels = {"Source/D2Client/UI/" + stem: n for stem, n in UNITS.items()}
-    image, _ = reference()
-    starts = {(r["tu"], r["symbol"]): int(r["start"], 16) for r in evidence("funcmap")}
-    for tu in sorted(panels.keys() | operands.UNITS.keys()):
-        original = CACHE / "obj" / (tu + ".obj")
-        text = (CACHE / "src" / (tu + ".cpp")).read_bytes().decode("latin1")
-        path = out / (tu + ".cpp")
-        path.parent.mkdir(parents=True, exist_ok=True)
-        if tu in panels:
-            text = rewrite(text)
-        path.write_bytes(operands.rewrite(tu, text).encode("latin1"))
-        flags = original.with_suffix(".flags").read_text().split()
-        target = path.with_suffix(".obj")
-        run(
-            [
-                Path(os.environ["VC8_NATIVE_CL"]),
-                "@" + str(CACHE / "cl.rsp"),
-                "/Yuoracle_pch.h",
-                *flags,
-                "/Fo" + str(target),
-                path,
-            ],
-            path.with_suffix(".log"),
-            cwd=out,
-        )
-        old = coff.Object(original.read_bytes())
-        new = coff.Object(target.read_bytes())
-        count = panels.get(tu, 0) + operands.UNITS.get(tu, 0)
-        operands.verify(tu, old, new, references(old), references(new), count, image, starts)
-        objects.append((tu, target))
-    names = {tu for tu, _ in objects}
-    functions = {int(r["start"], 16): (r["tu"], r["symbol"]) for r in evidence("funcmap") if r["tu"] in names}
-    paths, _ = coff.game_objects(objects, functions, out / "ordered")
-    return {tu: path for (tu, _), path in zip(objects, paths, strict=True)}
 
 
 def shared_palette(out):
@@ -90,6 +26,7 @@ def shared_palette(out):
     """
     import hashlib
 
+    out.mkdir(parents=True, exist_ok=True)
     tu = "Source/D2CMP/Draw"
     text = (CACHE / "src" / (tu + ".cpp")).read_text("latin1")
 

@@ -193,7 +193,7 @@ def inventory_codes(parts):
     return struct.pack("<I", len(codes)) + b"".join(codes)
 
 
-def table_records(b, files, parts, pe, fixups, prior_data=None):
+def table_records(b, files, parts, pe, fixups):
     """Check all table targets before giving their symbolic relocations to LINK."""
     import collections
 
@@ -246,19 +246,13 @@ def table_records(b, files, parts, pe, fixups, prior_data=None):
     tables.append(("_inventoryCodes", b".data", inventory_codes(parts), []))
     # The size passed by the caller and the corresponding data pointer
     # also appear as an aligned pair in the read-only area. CL supplies
-    # the 185-byte prefix. The optional resource ends before the padding.
+    # the whole 0x12b2-byte array, which ends before the padding.
     (item,) = [(i, p) for i, p in enumerate(parts) if p.sym.startswith("?gaWardenModuleLoadData@")]
     idx, part = item
-    if part.target != 0x6D74B0 or part.extent != 185:
+    if part.target != 0x6D74B0 or len(part.blob) < 0x12B2 or any(part.blob[0x12B2:]):
         raise ValueError("Check the extent of the embedded data")
     name = initialized.order_key(part, idx)
     mapping[name] = part.target
-    if prior_data is not None:
-        import release_data
-
-        tail = release_data.remainder(prior_data, part.blob)
-        addresses["_priorReleaseData"] = part.target + len(part.blob)
-        tables.append(("_priorReleaseData", b".rdata", tail, []))
     addresses["_embeddedSizeAndAddress"] = 0x6D8D0C
     tables.append(("_embeddedSizeAndAddress", b".rdata", struct.pack("<II", 0x12B2, 0), [(4, name)]))
     for key, target, values in source_tables(files, parts):
@@ -351,7 +345,7 @@ def sdk_guids(link, files, parts, pe):
         raise ValueError(f"Missing x86 SDK symbols: {sorted(targets)}")
 
 
-def add(link, files, parts, prior_data=None):
+def add(link, files, parts):
     """Compile type metadata in isolation, keeping no code or export directives."""
     work = link.out / "rtti"
     work.mkdir(exist_ok=True)
@@ -417,7 +411,7 @@ def add(link, files, parts, prior_data=None):
         records.append((key, sec, blob, refs))
     if len(records) != 82 or len(addresses) != 46:
         raise ValueError("Unexpected RTTI output")
-    tables, locations = table_records(b, files, parts, pe, fixups, prior_data)
+    tables, locations = table_records(b, files, parts, pe, fixups)
     records.extend(tables)
     addresses.update(locations)
     sdk_guids(link, files, parts, pe)

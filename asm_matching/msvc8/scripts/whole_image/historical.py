@@ -1,6 +1,6 @@
-"""Relink two complete local VC8 builds with the historical tool inputs.
+"""Relink the complete local VC8 build with the historical tool inputs.
 
-Requires build.py --force --pkware ... --data-patch ... and the same
+Requires build.py --pkware ... --interface-patch ... and the same
 compiler cache. The output remains unsigned, with a new local PDB. Only
 comparison functions read the reference file here.
 """
@@ -39,15 +39,14 @@ def inputs(root, compiler_inputs, crt):
     for name in ("cl.exe", "link.exe"):
         if hashlib.sha256((vc / name).read_bytes()).hexdigest() != tools[name]:
             raise ValueError(f"Use the same {name} as the layout build")
-    for directory in (root, root / "with-data"):
-        base = directory / "with-archive"
-        for path in (base / "archive.sha256", base / "layout/link.rsp", directory / "layout/placements.tsv"):
-            if not path.is_file():
-                raise ValueError(f"Missing {path}. Run build.py with both optional inputs first")
+    base = root / "with-archive"
+    for path in (base / "archive.sha256", base / "layout/link.rsp", root / "layout/placements.tsv"):
+        if not path.is_file():
+            raise ValueError(f"Missing {path}. Run build.py with both optional inputs first")
     os.environ["LIB"] = str(crt) + ";" + os.environ["LIB"]
 
 
-def check_link(dest, addresses, with_data):
+def check_link(dest, addresses):
     historical_crt.verify_storage(dest, addresses)
     raw = (dest / "Game.exe").read_bytes()
     built = compare.read_pe(raw)
@@ -68,15 +67,8 @@ def check_link(dest, addresses, with_data):
         raise ValueError("Different relocation sites or values")
     packaged = package_resources.main(dest.parent)
     changes = {name: n for name, n in packaged["differing_bytes_by_reference_detail"].items() if n}
-    allowed = {
-        "TimeDateStamp",
-        "PDB identity",
-        "CheckSum",
-        "Certificate directory",
-        "Certificate table",
-        "Embedded data",
-    }
-    if set(changes) - allowed or changes.get("Embedded data", 0) != (0 if with_data else 4587):
+    allowed = {"TimeDateStamp", "PDB identity", "CheckSum", "Certificate directory", "Certificate table"}
+    if set(changes) - allowed:
         raise ValueError(f"Unexpected residual differences {changes}")
     if changes.get("Certificate table") != 6120 or packaged["linked_certificate_bytes"]:
         raise ValueError("Expected unsigned output and the exact reference certificate length")
@@ -88,10 +80,9 @@ def check_link(dest, addresses, with_data):
     ]
 
 
-def relink(root, compiler_inputs, crt, *, with_data):
-    before = root / "with-data" if with_data else root
-    base = before / "with-archive"
-    out = root / ("historical" if with_data else "historical-control")
+def relink(root, compiler_inputs, crt):
+    base = root / "with-archive"
+    out = root / "historical"
     dest = out / "layout"
     dest.mkdir(exist_ok=True, parents=True)
     manifest = out / "inputs.json"
@@ -101,7 +92,7 @@ def relink(root, compiler_inputs, crt, *, with_data):
     groups.select(args, "Game.res")
     units = groups.modules(args, root)
     skipped = groups.skip_empty(args, units)
-    addresses = historical_crt.restore_storage(root, before / "layout", args, dest)
+    addresses = historical_crt.restore_storage(root, root / "layout", args, dest)
     totals = zlib.replace(args, dest, compiler_inputs)
     sdk.vendor_libraries(args, compiler_inputs, dest)
     sdk.sdk_libraries(args, compiler_inputs, dest)
@@ -111,7 +102,7 @@ def relink(root, compiler_inputs, crt, *, with_data):
     groups.recover_units(args, dest, units)
     print(f"Linking {sum(k.endswith('.obj') for k in args)} objects and grouped libraries")
     dcl_archive.relink(args, dest)
-    packaged, records = check_link(dest, addresses, with_data)
+    packaged, records = check_link(dest, addresses)
     shutil.copyfile(base / "archive.sha256", out / "archive.sha256")
     metadata = {
         "linked_sha256": packaged["linked_sha256"],
@@ -119,7 +110,6 @@ def relink(root, compiler_inputs, crt, *, with_data):
         "compiler_inputs": sdk.DIGESTS,
         "crt": build.KB971090,
         "pkware": (out / "archive.sha256").read_text("ascii").strip(),
-        "earlier_data": with_data,
         "zlib_c_functions": totals,
         "excluded_inactive": skipped,
         "libraries": archives,
@@ -136,8 +126,7 @@ def main():
     opts = parser.parse_args()
     paths = opts.root.resolve(), opts.inputs.resolve(), opts.crt_dir.resolve()
     inputs(*paths)
-    for use_data in (False, True):
-        relink(*paths, with_data=use_data)
+    relink(*paths)
 
 
 if __name__ == "__main__":

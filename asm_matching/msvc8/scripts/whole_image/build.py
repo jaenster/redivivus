@@ -317,13 +317,13 @@ def main():
         help="Also link the matching local Win32 archive under with-archive/",
     )
     parser.add_argument(
-        "--data-patch",
+        "--interface-patch",
         type=Path,
         metavar="LODPatch_114c.exe",
-        help="Also link with a verified older resource under with-data/",
+        help="Compile the icons, manifest and export names of the verified 1.14c update",
     )
     args = parser.parse_args()
-    if (args.pkware or args.data_patch) and (args.native_only or args.ordered_only):
+    if (args.pkware or args.interface_patch) and (args.native_only or args.ordered_only):
         parser.error("The optional inputs require the complete layout build")
     if args.pkware and not args.pkware.is_file():
         parser.error(f"Missing PKWARE library {args.pkware}")
@@ -339,13 +339,12 @@ def main():
     local_crt = OUTPUT / "kb971090"
     if not args.crt_dir and all((local_crt / name).is_file() for name in KB971090):
         args.crt_dir = local_crt
-    if (args.pkware or args.data_patch) and not args.crt_dir:
+    if (args.pkware or args.interface_patch) and not args.crt_dir:
         parser.error("The optional inputs require the KB971090 x86 libraries. Use --crt-dir")
-    if args.data_patch:
+    if args.interface_patch:
         import release_data
 
-        prior_release = release_data.read_release(args.data_patch, args.oracle, OUTPUT)
-        prior_data = release_data.read_only_data(prior_release)
+        prior_release = release_data.read_release(args.interface_patch, args.oracle, OUTPUT)
     if args.crt_dir:
         for name, digest in KB971090.items():
             lib = args.crt_dir / name
@@ -364,7 +363,7 @@ def main():
     if args.crt_dir:
         os.environ["LIB"] = str(crt.parent) + ";" + os.environ["LIB"]
     extended = all(hashes[name] == digest for name, digest in KB971090.items())
-    if args.data_patch:
+    if args.interface_patch:
         import release_interface
 
         release_interface.compile_interface(prior_release, REPO, vc, OUTPUT)
@@ -391,12 +390,6 @@ def main():
                 import dcl_archive
 
                 dcl_archive.link_archive(args.pkware.resolve(), OUTPUT)
-            if args.data_patch:
-                with_data = OUTPUT / "with-data"
-                layout.from_startup(with_data, prior_data)
-                package_resources.main(with_data)
-                if args.pkware:
-                    dcl_archive.link_archive(args.pkware.resolve(), with_data)
         elif not args.ordered_only:
             print(
                 "Stopped at ordered/. Supply the KB971090 x86 libraries with --crt-dir for layout/ and packaged/."

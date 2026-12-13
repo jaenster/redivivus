@@ -79,7 +79,8 @@ def regions(original, ref, audit, prebuilt):
     yield codeview + 24, codeview + size, "PDB path", ""
     off = original.DIRECTORY_ENTRY_EXPORT.struct.get_field_absolute_offset("TimeDateStamp")
     yield off, off + 4, "TimeDateStamp", "Export directory"
-    # Only the first 185 bytes of this 4,786-byte slot have source data.
+    # The part of the 4,786-byte module block after the 185 bytes that the
+    # source array had before it was completed. Kept as its own region.
     yield offset(0x6D74B0 + 185), offset(0x6D74B0 + 4786), "Embedded data", ""
     yield offset(0x6D8788), offset(0x6D8D0C), "Product table", "D2DV and D2XP"
 

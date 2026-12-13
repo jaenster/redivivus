@@ -303,25 +303,16 @@ class CompareTests(unittest.TestCase):
                 verify.changed_fields(b"ab", b"ab", fields)
 
     def test_historical_results_and_controls_share_the_native_and_resource_build(self):
-        for variant in ("historical", "historical-control", "with-data/with-archive", "with-data", ""):
+        for variant in ("historical", "with-archive", ""):
             directory = self.root / variant / "packaged"
             self.assertEqual(verify.build_root(directory), self.root)
 
-    def test_earlier_release_data_requires_a_single_verified_match(self):
-        block = hashlib.shake_256(b"synthetic release").digest(4786)
-        prefix = block[:185]
-        with patch.object(release_data, "RESOURCE_SHA256", hashlib.sha256(block).hexdigest()):
-            self.assertEqual(release_data.remainder(b"head" + block + b"end", prefix), block[185:])
-            for other in (block[1:], block + prefix, block[:-1], block[:-1] + bytes([block[-1] ^ 1])):
-                with self.assertRaises(ValueError):
-                    release_data.remainder(other, prefix)
-            with self.assertRaisesRegex(ValueError, "length"):
-                release_data.remainder(block, prefix[:-1])
+    def test_earlier_release_is_checked_before_it_is_unpacked(self):
         mock = self.root / "patch.exe"
         for length in (1, 4543816):
             mock.write_bytes(bytes(length))
             with patch.object(release_data.subprocess, "run") as proc, self.assertRaises(ValueError):
-                release_data.read_patch(mock, self.root / "oracle.exe", self.root)
+                release_data.read_release(mock, self.root / "oracle.exe", self.root)
             proc.assert_not_called()
 
     def test_compiled_resources_require_a_complete_unique_list(self):
@@ -395,26 +386,6 @@ class CompareTests(unittest.TestCase):
         fields[b"Invalid"] = b'"'
         with self.assertRaisesRegex(ValueError, "characters"):
             release_interface.version_info(prior, version, tag)
-
-    def test_earlier_release_control_rejects_collateral_changes(self):
-        reference, before = self.sample_release()
-        start = 0x14B0
-        block = b"p" * 185 + b"x" * 4587 + bytes(14)
-        reference[start : start + len(block)] = block
-        before[start : start + 185] = block[:185]
-        after = before.copy()
-        after[start : start + len(block)] = block
-        after[0x1204] = 1
-        counts = verify.check_release_data(reference, before, after, block)
-        self.assertEqual(counts, {"PDB GUID": 1, "Earlier release data": 4587})
-        for other in (block + block, block[:-1]):
-            with self.assertRaisesRegex(ValueError, "complete data block"):
-                verify.check_release_data(reference, before, after, other)
-        for i in (start - 1, start, start + 184, start + 185, start + len(block), 0x1214):
-            bad = before.copy()
-            bad[i] ^= 1
-            with self.subTest(i=i), self.assertRaises(ValueError):
-                verify.check_release_data(reference, bad, after, block)
 
     def test_product_records_include_empty_rows_and_padding(self):
         reference, linked = self.sample_release()

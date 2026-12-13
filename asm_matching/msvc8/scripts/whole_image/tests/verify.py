@@ -145,23 +145,6 @@ def repeat_changes(reference, first, second):
     return changed_fields(first, second, link_fields(reference))
 
 
-def check_release_data(reference, before, after, older_section):
-    """Prove that the earlier release only supplied the absent end of a single block."""
-    _, sections = image_sections(reference)
-    start = file_position(sections, 0x2D74B0, 4786)
-    split, end = start + 185, start + 4786
-    block = after[start:end]
-    if before[start:split] != block[:185] or any(before[split:end]):
-        raise ValueError("Expected the same source prefix followed by zero fill in the control")
-    if block != reference[start:end] or older_section.count(block) != 1:
-        raise ValueError("The complete data block must occur once in 1.14c and match 1.14d")
-    fields = link_fields(reference) + [("Earlier release data", split, end - split)]
-    changes = changed_fields(before, after, fields)
-    if changes.get("Earlier release data") != 4587:
-        raise ValueError("Unexpected number of data bytes recovered")
-    return changes
-
-
 def product_records(reference, image):
     """Rebuild the fixed product table independently from the tags and row offsets."""
     table = bytearray(4 + 8 * 176)
@@ -462,22 +445,19 @@ def compare_control(directory, control):
 
 def build_root(directory):
     root = directory.parent
-    for name in ("historical", "historical-control", "with-archive", "with-data"):
+    for name in ("historical", "with-archive"):
         if root.name == name:
             root = root.parent
     return root
 
 
 def check_historical_input(directory, reference, built):
-    """Isolate the new SDK and grouping inputs from the archive and 1.14c data."""
-    root = build_root(directory)
-    complete = directory.parent.name == "historical"
-    base = (root / "with-data" if complete else root) / "with-archive/packaged"
+    """Isolate the new SDK and grouping inputs from the archive link."""
+    base = build_root(directory) / "with-archive/packaged"
     before = (base / "Game.exe").read_bytes()
     manifest = json.loads((directory.parent / "inputs.json").read_text(encoding="utf-8"))
     if (
-        manifest["earlier_data"] != complete
-        or manifest["baseline_sha256"] != hashlib.sha256(before).hexdigest()
+        manifest["baseline_sha256"] != hashlib.sha256(before).hexdigest()
         or manifest["linked_sha256"] != hashlib.sha256(built).hexdigest()
     ):
         raise ValueError("The historical build inventory belongs to different files")
@@ -485,8 +465,7 @@ def check_historical_input(directory, reference, built):
         raise ValueError("Historical link changed the DOS stub or toolchain record")
     fields = link_fields(reference) + [("Toolchain record", 0x80, 136)]
     changes = changed_fields(before, built, fields)
-    if complete:
-        packaging_delta(reference, built, require_toolchain=True)
+    packaging_delta(reference, built, require_toolchain=True)
     return changes
 
 
@@ -545,9 +524,7 @@ def check_interface(root, earlier, reference, local):
 
 
 @dataclass(frozen=True)
-class DataControl:
-    baseline: str
-    recovered: int
+class ReleaseChecks:
     products: str
     patch: str
     member: str
@@ -557,7 +534,7 @@ class DataControl:
 
 
 def write_summary(
-    directory, stats, original, repeat=None, library=None, signature=None, control=None, data_control=None
+    directory, stats, original, repeat=None, library=None, signature=None, control=None, release=None
 ):
     """Keep measured numbers beside the files and out of the source tree."""
     game = stats["game"]
@@ -570,7 +547,7 @@ def write_summary(
     text_sha = hashlib.sha256(original.read_bytes()[off:end]).hexdigest()
     linked_text_sha = hashlib.sha256((directory / "Game.exe").read_bytes()[off:end]).hexdigest()
     result = "identical" if stats["identical"] else "different"
-    interface = data_control.interface if data_control else None
+    interface = release.interface if release else None
     source = (
         "The earlier update and the project's release and symbol information supply the resources and exports. "
         if interface
@@ -644,7 +621,7 @@ def write_summary(
             "[Game functions](functions.tsv) · [All code ranges](carve.tsv) · [Relocation changes](fixups.tsv)",
         ]
     )
-    if directory.parent.name in ("historical", "historical-control"):
+    if directory.parent.name == "historical":
         changes = check_historical_input(
             directory, original.read_bytes(), (directory / "Game.exe").read_bytes()
         )
@@ -743,27 +720,24 @@ def write_summary(
                 f"* C++ control file `{other['linked_sha256']}`",
             ]
         )
-    if data_control is not None:
-        delta = data_control.remaining
+    if release is not None:
+        delta = release.remaining
         rows.extend(
             [
                 "",
-                "## Earlier release data",
+                "## Embedded module and product records",
                 "",
-                "The control kept the same compiled 185-byte prefix followed by zero fill. "
-                "The complete 4,786-byte block occurs exactly once in the read-only data of "
-                "the [Blizzard 1.14c update](http://ftp.blizzard.com/pub/diablo2exp/patches/PC/LODPatch_114c.exe) "
-                "and agrees byte for byte with 1.14d. Only the remaining 4,601 bytes came from that earlier build. "
-                f"This resolved {data_control.recovered:,} differences. Outside that range, the two local links "
-                "differ only in fields LINK generates per build.",
+                "The complete 4,786-byte module block at 006d74b0 is compiled from the array in "
+                "`Source/D2Client/Warden/WardenClient.cpp`. No data byte comes from another release. "
+                "The [Blizzard 1.14c update](http://ftp.blizzard.com/pub/diablo2exp/patches/PC/LODPatch_114c.exe) "
+                "supplies only the icons, the manifest and the export names.",
                 "",
-                f"* Control without the earlier data `{data_control.baseline}`",
-                f"* 1.14c patch SHA-256 `{data_control.patch}`",
-                f"* Earlier executable SHA-256 `{data_control.member}`",
+                f"* 1.14c patch SHA-256 `{release.patch}`",
+                f"* Earlier executable SHA-256 `{release.member}`",
                 "",
                 "The two product records and unused slots are compiled separately. The verifier "
                 "reconstructed all 1,412 bytes from the D2DV and D2XP tags and field offsets. "
-                f"Their combined SHA-256 is `{data_control.products}`.",
+                f"Their combined SHA-256 is `{release.products}`.",
             ]
         )
         if delta is not None:
@@ -782,7 +756,7 @@ def write_summary(
                     f"| **Total** | **{sum(delta.values()):,}** |",
                 ]
             )
-        rows.extend(data_control.tools)
+        rows.extend(release.tools)
     if repeat is not None:
         other, changed = repeat
         count = sum(changed.values())
@@ -941,7 +915,7 @@ def verify(directory, original, audit):
     )
     if any(stats["game"][key] != n for key, n in expected_game.items()):
         raise ValueError("Game range summary disagrees")
-    if directory.parent.name in ("historical", "historical-control"):
+    if directory.parent.name == "historical":
         changes = check_historical_input(directory, left, right)
         print("Verified the exact linker record and its separate control", changes)
     print(f"{directory.name}  {len(ranges):,} functions  {2612819:,} game bytes  SHA-256 {GAME}")
@@ -973,10 +947,9 @@ if __name__ == "__main__":
         "--control", type=Path, help="Compare the archive link with the C++ packaged directory"
     )
     parser.add_argument(
-        "--data-control", type=Path, help="Corresponding packaged directory without 1.14c data"
-    )
-    parser.add_argument(
-        "--data-patch", type=Path, help="Verified original Blizzard 1.14c update for --data-control"
+        "--interface-patch",
+        type=Path,
+        help="Verified original Blizzard 1.14c update: check the resources, exports and every remaining byte",
     )
     parser.add_argument(
         "--oracle", type=Path, default=os.getenv("VC8_ORACLE", ROOT / "zig/zig-out/bin/oracle-zig.exe")
@@ -984,8 +957,6 @@ if __name__ == "__main__":
     options = parser.parse_args()
     if options.control and not options.library:
         parser.error("--control requires --library")
-    if bool(options.data_control) != bool(options.data_patch):
-        parser.error("Supply --data-control and --data-patch together")
     result = verify(options.directory, options.original, options.audit)
     signature = signature_check(options.directory, result, options.original) if options.authenticode else None
     library = None
@@ -1017,23 +988,18 @@ if __name__ == "__main__":
         delta = compare_control(options.directory, options.control)
         print("Verified C++ control differences", delta)
         control = baseline, delta
-    data_control = None
-    if options.data_control:
+    release = None
+    if options.interface_patch:
         sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
         import release_data
 
-        earlier = release_data.read_release(options.data_patch, options.oracle, options.directory)
-        prior_section = release_data.read_only_data(earlier)
-        before = verify(options.data_control, options.original, options.audit)
+        earlier = release_data.read_release(options.interface_patch, options.oracle, options.directory)
         reference = options.original.read_bytes()
         local = (options.directory / "Game.exe").read_bytes()
-        without = (options.data_control / "Game.exe").read_bytes()
-        changes = check_release_data(reference, without, local, prior_section)
         products = product_records(reference, local)
-        print("Verified separate product table and 1.14c control", changes)
+        print("Verified separate product table")
         delta = None
         if library is not None:
-            verify_archive(options.data_control, before, library)
             delta = packaging_delta(
                 reference, local, require_toolchain=options.directory.parent.name == "historical"
             )
@@ -1045,9 +1011,7 @@ if __name__ == "__main__":
         interface = None
         if (root / "interface.json").is_file():
             interface = check_interface(root, earlier, reference, local)
-        data_control = DataControl(
-            before["linked_sha256"],
-            changes["Earlier release data"],
+        release = ReleaseChecks(
             products,
             release_data.PATCH_SHA256,
             release_data.IMAGE_SHA256,
@@ -1057,5 +1021,5 @@ if __name__ == "__main__":
         )
     if options.summary:
         write_summary(
-            options.directory, result, options.original, repeat, library, signature, control, data_control
+            options.directory, result, options.original, repeat, library, signature, control, release
         )

@@ -55,8 +55,8 @@ def reproduce(options):
     out = compare.output_directory(options.run)
     if out.exists() and not options.from_layout:
         raise ValueError(f"Use a new run name. Output already exists at {out}")
-    if options.from_layout and not (out / "with-data/with-archive/packaged/comparison.json").is_file():
-        raise ValueError("Expected a complete layout with both controls for --from-layout")
+    if options.from_layout and not (out / "with-archive/packaged/comparison.json").is_file():
+        raise ValueError("Expected a complete layout with the archive link for --from-layout")
     if options.repeat == options.run:
         raise ValueError("Use different names for the two runs")
     repeat = []
@@ -97,7 +97,7 @@ def reproduce(options):
             *([] if options.incremental else ["--force"]),
             "--pkware",
             library,
-            "--data-patch",
+            "--interface-patch",
             earlier,
         )
     os.environ["LIB"] = str(crt) + ";" + os.environ["LIB"]
@@ -123,10 +123,8 @@ def reproduce(options):
         "--library",
         library,
         "--control",
-        out / "with-data/packaged",
-        "--data-control",
-        out / "historical-control/packaged",
-        "--data-patch",
+        out / "packaged",
+        "--interface-patch",
         earlier,
         "--oracle",
         oracle,

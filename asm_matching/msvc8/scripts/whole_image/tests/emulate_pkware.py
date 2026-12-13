@@ -325,14 +325,12 @@ def main():
     parser.add_argument("--out", type=Path, default=ROOT / "build-exe/whole-image")
     parser.add_argument("--original", type=Path, default=ROOT / "reference/Game.exe")
     parser.add_argument("--archive", action="store_true", help="Check the with-archive build")
-    parser.add_argument("--with-data", action="store_true", help="Check the build using 1.14c data")
     parser.add_argument("--historical", action="store_true", help="Check the complete historical link")
     opts = parser.parse_args()
-    if opts.historical and (opts.archive or opts.with_data):
-        parser.error("--historical already includes both release inputs")
+    if opts.historical and opts.archive:
+        parser.error("--historical already includes the archive")
     original = opts.original.read_bytes()
-    build = opts.out / "with-data" if opts.with_data else opts.out
-    path = build / ("with-archive/packaged" if opts.archive else "packaged")
+    path = opts.out / ("with-archive/packaged" if opts.archive else "packaged")
     if opts.historical:
         path = opts.out / "historical/packaged"
     linked = (path / "Game.exe").read_bytes()

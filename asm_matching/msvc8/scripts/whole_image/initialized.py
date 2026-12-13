@@ -710,14 +710,14 @@ def path_steps(parts):
     sizes.size = 20
 
 
-def place(link, prior_data=None):
+def place(link):
     import constants
     import metadata
 
     files, parts = gather(link)
     path_steps(parts)
     language_tables(link, files, parts)
-    metadata.add(link, files, parts, prior_data)
+    metadata.add(link, files, parts)
     # This reconstruction-only version stamp has no counterpart in 1.14d.
     version = next(p for p in parts if p.sym == "?g_szGhidraVersion@@3QBDB")
     tu, stamp = files[version.obj]

@@ -131,9 +131,8 @@ def controls(data, addresses, monsters=()):
     return results
 
 
-def check(out, original, patch=None, archive=False, with_data=False, historical=False):
-    build = out / "with-data" if with_data else out
-    packaged = build / ("with-archive/packaged" if archive else "packaged")
+def check(out, original, patch=None, archive=False, historical=False):
+    packaged = out / ("with-archive/packaged" if archive else "packaged")
     if historical:
         packaged = out / "historical/packaged"
     reference = original.read_bytes()
@@ -237,9 +236,8 @@ if __name__ == "__main__":
         "--patch", type=Path, help="Optional local 1.14d patch_d2.mpq for real monster records"
     )
     parser.add_argument("--archive", action="store_true", help="Check the with-archive build")
-    parser.add_argument("--with-data", action="store_true", help="Check the build using 1.14c data")
     parser.add_argument("--historical", action="store_true", help="Check the complete historical link")
     args = parser.parse_args()
-    if args.historical and (args.archive or args.with_data):
-        parser.error("--historical already includes both release inputs")
-    check(args.out, args.original, args.patch, args.archive, args.with_data, args.historical)
+    if args.historical and args.archive:
+        parser.error("--historical already includes the archive")
+    check(args.out, args.original, args.patch, args.archive, args.historical)

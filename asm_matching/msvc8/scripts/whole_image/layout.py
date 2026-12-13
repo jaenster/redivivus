@@ -19,7 +19,7 @@ import exception_order
 import import_order
 import initialized as data
 import metadata
-import panels
+import palette
 import pkware
 import records
 import regions
@@ -583,8 +583,7 @@ def verify_result(result, original, image):
 
 
 def main():
-    scratch = panels.compile_panels(PROBES / "panels")
-    scratch.update(panels.shared_palette(PROBES / "panels"))
+    scratch = palette.shared_palette(PROBES / "palette")
     replacements = widgets.compile_units(PROBES)
     replacements.update(pkware.probe(PROBES / "pkware"))
     replacements.update(d2hell.compile_unit(PROBES / "support"))
@@ -608,13 +607,13 @@ def main():
     return from_startup(OUTPUT)
 
 
-def from_startup(root, prior_data=None):
-    """Use the same game objects and startup order for both data builds."""
+def from_startup(root):
+    """Place the initialized data on the startup objects, then finish the layout."""
     initialized = Link(PROBES / "startup", root / "probes/initialized")
     hashes = json.loads((OUTPUT / "tools.json").read_text(encoding="utf-8"))
     if any(hashes[k] != v for k, v in KB971090.items()):
         raise ValueError("The final layout needs the KB971090 libraries")
-    data.place(initialized, prior_data)
+    data.place(initialized)
     fold_equal(initialized)
     place_initializers(initialized)
     # Keep the ordinary game BSS identifiable in this probe.
@@ -623,8 +622,8 @@ def from_startup(root, prior_data=None):
     order_types(initialized)
     initialized.link()
     result = finish(root)
-    if prior_data is not None and result["differing_bytes_by_reference_detail"]["Embedded data"]:
-        raise ValueError("Prior release resource did not match after linking")
+    if result["differing_bytes_by_reference_detail"]["Embedded data"]:
+        raise ValueError("The embedded module data did not match after linking")
     return result
 
 

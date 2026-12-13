@@ -14,23 +14,24 @@ There are four different tests in this checkout.
   from the DOS header through the certificate at the end of the file.
 
 The [measured build](#measured-build) with the [Win32 PKWARE library](#win32-pkware-library)
-passes the first three tests. The [earlier release input](#earlier-release-input)
-also recovers the missing read-only data.
-The unsigned file still differs. The layout build is a local, unsigned
-diagnostic experiment guided by the reference. It uses disposable
-translations, generated data, COFF symbol and section changes, and several
-passes of LINK. Its results apply to that process. The ordinary
-module-order link is measured separately.
+passes the first three tests. The fresh unsigned file from LINK differs
+from the release only in what a new link cannot know: three timestamps,
+the debug database identifier, the checksum and the publisher's signature.
+The layout build is a local experiment guided by the reference. It uses
+generated data, COFF symbol and section changes, and several passes of
+LINK. Its results apply to that process. [What the source tree still
+lacks](#what-the-source-tree-still-lacks) lists every input that is not
+yet ordinary source. The ordinary module-order link is measured separately.
 None of the tests here runs the game or establishes runtime equivalence.
 
-For the actual local link the byte count includes every difference,
-including build identifiers and publisher data. There is a separate
-[archival reconstruction](#archival-reconstruction). It uses the historical
-link time, original debug database identifier and original publisher record
-to reproduce **all 3,618,792 bytes**. The fresh compiler output and its
-own PDB stay intact and unsigned. The archive is a reproduction of a
-specific existing distribution. Its result does not apply to an ordinary
-build of the source tree.
+One run ends with two products. `historical/packaged/Game.exe` is the
+fresh unsigned link with its own PDB. `archival/Game.exe` is the
+[archival reconstruction](#archival-reconstruction): the same link with
+the historical link time, the original debug database identifier and the
+original publisher record. It has **all 3,618,792 bytes** of the published
+file, and `archival/Game.pdb` is the build's own symbol file under that
+identifier. The archive reproduces one specific existing distribution.
+Its result does not apply to an ordinary build of the source tree.
 
 ## Run on Windows
 
@@ -110,7 +111,7 @@ in the builder.
 | `kb971090/` | x86 VC8 CRT libraries and PDBs described above |
 | `pkware-dcl-1.11/IMPLODE.LIB` | [Two matching Win32 compression members](#win32-pkware-library) |
 | `compiler-inputs/` | [Six SDK libraries and the upstream zlib archive](#historical-linker-inputs) |
-| `patch-inputs/LODPatch_114c.exe` | [Previous release](#earlier-release-input) with unchanged data and resources |
+| `patch-inputs/LODPatch_114c.exe` | [Previous release](#earlier-release-input) with unchanged icons, manifest and export names |
 | `patch-inputs/LODPatch_114d.exe` | [Original release](#archival-reconstruction) for archival metadata only |
 
 The separately installed `Game.exe` is the comparison target. Its sibling
@@ -122,18 +123,22 @@ parent of the four input directories.
 $tools = "asm_matching/msvc8/scripts/whole_image"
 $inputs = "asm_matching/msvc8/build-exe/whole-image"
 python -B "$tools/reproduce.py" --run first --inputs "$inputs" --original "$game/Game.exe" --tables "$game/patch_d2.mpq"
-python -B "$tools/reproduce.py" --run second --inputs "$inputs" --original "$game/Game.exe" --tables "$game/patch_d2.mpq" --repeat first --save-archive
+python -B "$tools/reproduce.py" --run second --inputs "$inputs" --original "$game/Game.exe" --tables "$game/patch_d2.mpq" --repeat first
 ```
 
-The first command makes a clean build, checks the unsigned file and
-compares a separate archival stream in memory. The second checks the
-fresh outputs against each other and also saves the exact archived
-release under `build-exe/second/archival`. Both runs have an unsigned
-`historical/packaged/Game.exe` and separate `verification.md` and
-`release-check.md` reports. The optional `--from-layout` starts from
-an already finished `build.py` run with both inputs and the **same**
-precompiled header cache. Keep all generated files, archived inputs,
-private libraries and checks local.
+Each command makes a clean build, checks the unsigned file and saves the
+exact release with its PDB under `build-exe/<run>/archival`. The second
+also checks the fresh outputs of the two runs against each other. It
+verifies the earlier run's stages too, so that run must come from the
+same version of these scripts. Both
+runs have an unsigned `historical/packaged/Game.exe` and separate
+`verification.md` and `release-check.md` reports. `--no-archive` compares
+the archival stream in memory and writes no release file. `--incremental`
+recompiles only the sources that changed since the last build of the
+shared cache. The optional `--from-layout` starts from an already
+finished `build.py` run with both inputs and the **same** precompiled
+header cache. Keep all generated files, archived inputs, private
+libraries and checks local.
 
 ## Verification
 
@@ -238,8 +243,7 @@ python -I -B "$tools/tests/emulate_pkware.py" --out "$out"
 ```
 
 Pass `--archive` to either `emulate_pkware.py` or `emulate_operands.py`
-to use the link in `with-archive/packaged`. Add `--with-data` to look
-under `with-data/` as well. The native controls are shared.
+to use the link in `with-archive/packaged`. The native controls are shared.
 
 The test loads just the two compression library ranges and their tables
 into separate emulators. Each emulator has private working memory,
@@ -290,27 +294,46 @@ reports to `verification.previous.md`, `compression.previous.json` and
 * **with-archive/** contains another `layout` and `packaged` pair. It
   uses the matching library for the 16 prebuilt routines. The VC8 C++
   control remains available for a separate comparison.
-* **with-data/** repeats the layout from the same startup objects with a
-  separate read-only input from the 1.14c update. When both options are
-  supplied **with-data/with-archive/packaged/** includes both changes.
-* **historical-control/** and **historical/** link the historical compiler
-  and SDK inputs without and with the earlier data block respectively.
-  The closest unsigned image is **historical/packaged/Game.exe**.
-* **archival/** exists only after a requested export. It contains the
-  verified archival image, its [byte provenance](#archival-reconstruction)
-  and a strict comparison against the installed retail file.
+* **historical/** links the archive build again with the historical
+  compiler and SDK inputs. The closest unsigned image is
+  **historical/packaged/Game.exe**.
+* **archival/** contains the verified archival image, the build's PDB
+  under the release identifier, the [byte provenance](#archival-reconstruction)
+  and a strict comparison against the installed retail file. It is
+  absent after `--no-archive`.
 
 The project supplies the vendor import definitions. With no update
 specified, the reference supplies the export interface and 11 icon,
-group icon, version and manifest payloads. With `--data-patch`, the
+group icon, version and manifest payloads. With `--interface-patch`, the
 builder uses the earlier release and project sources for these inputs
-in all four combinations. LINK accepts `Game.res` directly. The Windows
+in every link. LINK accepts `Game.res` directly. The Windows
 resource writer repacks the payloads in directory order on four-byte
 boundaries when it updates the manifest. The unsigned build never transplants code,
 data sections, relocation blocks, the debug ID or signing certificate
 from 1.14d. The resource packaging step takes all inputs from the local
 link. Only the separate archival check uses the original PDB identity
 and publisher record.
+
+## What the source tree still lacks
+
+The identical file is a result of this experiment. The source tree is
+its largest input, and the following inputs are still outside it. Each
+row is a candidate for a later change to the tree or to its ordinary
+build.
+
+| Input | Where it comes from now |
+|---|---|
+| Link order and addresses of functions, data and zero-filled storage | The reference's function and data maps, applied with `/ORDER` and section names by [layout.py](layout.py), [coff.py](coff.py), [initialized.py](initialized.py), [zerofill.py](zerofill.py), [constants.py](constants.py), [exception_order.py](exception_order.py) and [import_order.py](import_order.py). The ordinary module-order link in `native/` has 7.8% of the file's positions. |
+| One call to the palette converter | [palette.py](palette.py) resolves the call in `BuildAllPaletteTables` to the shared converter in the object copy. The tree calls a private copy with the opposite loop direction. |
+| Six widget destructors | [widgets.py](widgets.py) compiles them as members of a genuine virtual base. |
+| The crashy units | [crashy.py](crashy.py) rebuilds the combined units with the shared debug lock. |
+| Functions outside the game census | [tokens.cpp](tokens.cpp), [directory.cpp](directory.cpp), [message_list.cpp](message_list.cpp) and [compare_bytes.inl](compare_bytes.inl) in D2Hell. [report.cpp](report.cpp) for one type descriptor. |
+| The sixteen compression routines | The builder's own `IMPLODE.LIB`. The C++ control in [pkware.inl](pkware.inl) and [pkware_writer.inl](pkware_writer.inl) does not reproduce their bytes. |
+| Data with no definition in the tree | [tables.py](tables.py) (zlib notices, audio interface IDs and game ID arrays), [curves.py](curves.py) (five 256-entry tables at `007420d8`), [records.py](records.py) and [queue_form.cpp](queue_form.cpp) (ATL parser constants, an unused form record, crash report labels), [metadata.py](metadata.py) and [types.cpp](types.cpp) (type records for classes whose names or virtual tables are separate in the sources). |
+| Names and owners | [renames.tsv](renames.tsv) for 104 symbols, [owners.tsv](owners.tsv) for 32 global fragments and [sdk-guids.tsv](sdk-guids.tsv) for 84 SDK identifiers. |
+| Historical tool inputs | The KB971090 runtime, the zlib 1.2.8 C release, the period SDK import libraries and the library grouping in the four `historical_*.py` modules. |
+| Icons, version record, manifest and export names | The 1.14c update through [release_interface.py](release_interface.py). |
+| Link time, debug identifier, checksum and signature | Copied from the release by the [archival reconstruction](#archival-reconstruction). A new link cannot produce these 6,154 bytes. |
 
 ## How to audit the layout
 
@@ -342,25 +365,29 @@ the frame, both return values and the epilogue. The portable control
 uses fixed-size copies for unaligned words. The full section check covers
 this routine even though the game census does not.
 
-[panels.py](panels.py) recompiles six UI units with the screen height
-first in panel-bottom sums, including Waypoint. [operands.py](operands.py)
-tests the order of independent resets, arithmetic and framebuffer operands,
-and socket port conversion directions. It checks instructions, relocation
-sites, symbols and addends against the ordinary objects. The palette
-converter is shared at the COFF call site after checking both source loops,
-their register conventions, compiler fingerprints and dependencies. The
-caller's instructions stay as compiled.
+Earlier versions of this experiment recompiled 25 units from temporary
+copies with corrected operands. Those corrections are now in the source
+tree, one commit per function: the screen height first in the
+panel-bottom sums of six UI units, the order of independent resets,
+arithmetic and framebuffer operands, and the socket port conversion
+directions. The object audit masks relocation targets, so all 56
+functions already counted as MATCH while 267 of their operands named
+another global or import. [palette.py](palette.py) is what remains of
+that step. It shares the palette converter at the COFF call site after
+checking both source loops, their register conventions, compiler
+fingerprints and dependencies. The caller's instructions stay as compiled.
 
-Two changes in the scratch translation can affect behavior. In
-`sSetSelectedUnitI`, the jump at `00466fc8` skips the Y store and
-leaves the X store unconditional. The two getters independently identify
-the fields. In `UIDrawCursorWithItem`, the horizontal clamp at
-`004686cd` uses `gnCursorType` at `007a6ab4`. The ordinary translations
-have the opposite selection destinations and clamp against `MouseX` at
-`007a6ab0`. Neither change has been tested in a running game.
+Two of the corrections change behavior. In `sSetSelectedUnitI`, the jump
+at `00466fc8` skips the Y store and leaves the X store unconditional. The
+two getters independently identify the fields. In `UIDrawCursorWithItem`,
+the horizontal clamp at `004686cd` uses `gnCursorType` at `007a6ab4`.
+Before the correction the source had the opposite selection destinations
+and clamped against `MouseX` at `007a6ab0`. Neither change has been
+tested in a running game.
 
 [emulate_operands.py](tests/emulate_operands.py) isolates those two
-branches in the original, native and packaged files. Run it with
+branches in the original, native and packaged files. With the corrections
+in the tree the native link agrees with the original as well. Run it with
 `python -I -B "$tools/tests/emulate_operands.py" --out "$out"` in the
 same Python environment as the compression emulator. The test identifies
 the fields using the getters, cursor initializer and HIGHLOW records of
@@ -490,15 +517,14 @@ must match before the builder uses any data.
 | 1.14c `Game.exe` (1.14.2.70) inside that patch | `ad13296ae56b921987f1088e22d01d4edd4a56c0bd15af186549de87a03af29c` |
 
 The oracle unpacks the earlier executable into a temporary directory
-and removes it after reading. In its non-executable, read-only data
-section, the complete 185-byte prefix compiled from source occurs
-exactly once. The builder verifies the digest of the full 4,786-byte
-block and adds only the final 4,601 bytes as a separate read-only COFF
-contribution before linking. The source prefix stays in the image.
-The control leaves the 4,601 bytes zero-filled. Of these, 4,587 have
-nonzero values in 1.14d.
+and removes it after reading. No code or data section of that file
+reaches the link. The complete 4,786-byte module block at `006d74b0`
+is compiled from the array in
+[WardenClient.cpp](../../../../Source/D2Client/Warden/WardenClient.cpp).
+Earlier versions of this experiment took its last 4,601 bytes from
+1.14c, because the source array stopped after 185 bytes.
 
-[release_interface.py](release_interface.py) also uses this verified
+[release_interface.py](release_interface.py) uses this verified
 update to compile the Windows resources with the VC8 `rc.exe` tool.
 Six icons, three group records and the manifest are unchanged. The
 1.14d version fields come from the bundle build in
@@ -518,7 +544,7 @@ changed from the earlier release. It also checks all 24 export names,
 ordinals and addresses. No icon, executable, patch, library or certificate
 payload is included in these tools.
 
-To run the four combinations, keep the library and update in ignored
+To run the build by hand, keep the library and update in ignored
 directories and use the same VC8 environment as above.
 
 ```powershell
@@ -526,25 +552,24 @@ $lib = "$out/pkware-dcl-1.11/IMPLODE.LIB"
 $update = "$out/patch-inputs/LODPatch_114c.exe"
 Get-FileHash -Algorithm SHA256 -LiteralPath $update
 Get-AuthenticodeSignature -LiteralPath $update
-python -B "$tools/build.py" --crt-dir "$out/kb971090" --force --pkware "$lib" --data-patch "$update"
+python -B "$tools/build.py" --crt-dir "$out/kb971090" --force --pkware "$lib" --interface-patch "$update"
 ```
 
 Run the [ordinary object audit](#verification) on this build. For the
 optional behavior tests, run the compiled controls first and then run
-both emulators with `--with-data --archive`. To verify the full result,
+both emulators with `--archive`. To verify the full result,
 use the following commands. Set `VC8_ORACLE` or pass `--oracle` to the
 verifier as well as the builder when the oracle lives elsewhere.
 
 ```powershell
-$checked = "$out/with-data/with-archive/packaged"
+$checked = "$out/with-archive/packaged"
 python -B "$tools/compare.py" "$checked" --require-game-identical --require-code-identical
-python -I -B "$tools/tests/verify.py" "$checked" --library "$lib" --control "$out/with-data/packaged" --data-control "$out/with-archive/packaged" --data-patch "$update" --audit "$out/audit/current.tsv" --summary --authenticode
+python -I -B "$tools/tests/verify.py" "$checked" --library "$lib" --control "$out/packaged" --interface-patch "$update" --audit "$out/audit/current.tsv" --summary --authenticode
 python -B "$tools/compare.py" "$checked" --require-identical
 ```
 
-The first control isolates the library. The second isolates the older
-data and independently checks the complete block against both releases.
-For this pair of inputs the verifier also rejects any difference outside
+The control isolates the library. With the update the verifier also
+checks the resources and exports and rejects any difference outside
 the compiler and linker record, three timestamps, the PDB GUID, checksum,
 certificate directory and certificate table. The oracle and pefile
 independently decode the toolchain record. The strict whole-file test
@@ -552,8 +577,8 @@ still checks every field and returns 1 for any difference.
 
 ### Historical linker inputs
 
-[historical.py](historical.py) performs two additional local links with
-the original compiler family and older SDK inputs. Use it after the full
+[historical.py](historical.py) links the archive build once more with
+the original compiler family and older SDK inputs. Use it after the
 [earlier release build](#earlier-release-input), before changing the
 oracle cache. Keep the ordinary and archive results as controls. Set
 `$inputs` to the directory containing the following files. The links
@@ -584,16 +609,16 @@ python -B "$tools/historical.py" --root "$out" --inputs "$inputs" --crt-dir "$cr
 $checked = "$out/historical/packaged"
 python -B "$tools/compare.py" "$checked" --require-game-identical --require-code-identical
 python -I -B "$tools/tests/test_historical.py"
-python -I -B "$tools/tests/verify.py" "$checked" --library "$lib" --control "$out/with-data/packaged" --data-control "$out/historical-control/packaged" --data-patch "$update" --audit "$out/audit/current.tsv" --summary --authenticode
+python -I -B "$tools/tests/verify.py" "$checked" --library "$lib" --control "$out/packaged" --interface-patch "$update" --audit "$out/audit/current.tsv" --summary --authenticode
 python -B "$tools/compare.py" "$checked" --require-identical
 ```
 
 The last command is deliberately strict. It returns 1 on an unsigned
 build. Add `--repeat` and the other run's `historical/packaged` directory
-to the verifier to check reproducibility. Build, audit and run both
-historical links in the first directory before forcing the next build.
+to the verifier to check reproducibility. Build, audit and run the
+historical link in the first directory before forcing the next build.
 For the optional x86 emulation commands use `--historical` by itself
-in place of the two input flags.
+in place of `--archive`.
 
 #### How the tool records arise
 
@@ -698,14 +723,21 @@ python -I -B "$tools/tests/verify_release.py" "$checked" --original "$game/Game.
 ```
 
 The read-only command writes reports. It leaves both executables and
-the local PDB alone. [recover_archive.py](recover_archive.py) can
-optionally save the completely checked image under a separate ignored
-folder. It accepts only the published release length and SHA-256. It
-never signs a new file or overwrites a different executable. It also
-runs the address and code checks again with the fresh link's map. No
-original game bytes, signature, library, update or executable are shipped
-with the scripts. The archived PDB identifier belongs to Blizzard's
-release. The new PDB identifies the unsigned file only.
+the local PDB alone. [recover_archive.py](recover_archive.py) saves the
+completely checked image under a separate ignored folder, and
+`reproduce.py` runs it unless `--no-archive` is given. It accepts only
+the published release length and SHA-256. It never signs a new file or
+overwrites a different executable. It also runs the address and code
+checks again with the fresh link's map. No original game bytes,
+signature, library, update or executable are shipped with the scripts.
+
+The export also writes `archival/Game.pdb`. It is the fresh link's own
+symbol file with the 16 bytes of its identifier replaced by the release's,
+so a debugger accepts it for the archival image. No other byte of the
+PDB changes, and the build's own PDB stays beside the unsigned file. The
+names, types and line information in it are this project's. The archived
+identifier belongs to Blizzard's release, whose own PDB was never
+published.
 
 ```powershell
 python -B "$tools/recover_archive.py" --root "$out" --original "$game/Game.exe" --patch "$release"
@@ -825,17 +857,14 @@ The C++ control's remaining code differences and moved relocation sites
 lie in the compression library. With the two matching objects, all
 2,928,640 bytes of `.text`, all 15,919 original code ranges and all
 63,121 HIGHLOW sites and values agree. The complete `.reloc` section
-also agrees. One clean run measured the following six unsigned files.
+also agrees. One clean run measured the following three unsigned files.
 Build timestamps, PDB identifiers and PE checksums can vary between runs.
 
-| Compression code | Earlier data | Historical inputs | Same original positions | Whole file |
+| Build | Compression code | Historical inputs | Same original positions | Whole file |
 |---|---|---|---:|---:|
-| Project C++ | Prefix only | No | 3,604,103 | 99.5941% |
-| Win32 archive | Prefix only | No | 3,607,918 | 99.6995% |
-| Project C++ | Complete | No | 3,608,691 | 99.7209% |
-| Win32 archive | Complete | No | 3,612,506 | 99.8263% |
-| Win32 archive | Prefix only | Yes | 3,608,051 | 99.7032% |
-| Win32 archive | Complete | Yes | 3,612,638 | 99.8299% |
+| `packaged` | Project C++ | No | 3,608,690 | 99.7208% |
+| `with-archive/packaged` | Win32 archive | No | 3,612,506 | 99.8263% |
+| `historical/packaged` | Win32 archive | Yes | 3,612,638 | 99.8299% |
 
 The reference has 3,618,792 bytes. In the last row 34 bytes differed
 in the two files' common range. Of those, 12 were in timestamps, 16
