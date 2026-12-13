@@ -1,5 +1,6 @@
 """Place the last small VC8 data and RTTI records before the game's BSS."""
 
+import csv
 import os
 import struct
 from pathlib import Path
@@ -14,6 +15,18 @@ def section_for(obj, name):
         k for j, v, k, _, _, aux in obj.symbols() if k > 0 and not v and not aux and obj.name(j) == name
     ]
     return sec
+
+
+def private_key(link, symbol):
+    """Find the order key of one file-local symbol by its compiled name.
+
+    The keys number the initialized contributions in link order. They
+    move whenever an earlier source file gains or loses a definition.
+    """
+    with (link.base / "parts.tsv").open(encoding="utf-8", newline="") as f:
+        rows = csv.DictReader(f, delimiter="\t")
+        (key,) = [r["order_key"] for r in rows if r["source_symbol"].startswith(symbol)]
+    return key
 
 
 def compile_data(out, source, flags):
@@ -116,14 +129,16 @@ def tail(link, early, handle):
 
 def read_only_tree(link, obj, sec):
     # The deflate extra-bit counts belong next to the preceding table.
-    obj.trim_zeros(section_for(obj, "_u00613"), 120)
+    lengths = private_key(link, "?extra_dbits@@3PAHA")
+    obj.trim_zeros(section_for(obj, lengths), 120)
     h = obj.headers[sec - 1]
     if obj.uint(h + 16) != 80 or obj.uint(h + 32) & 65535:
         raise ValueError("Unexpected extra_blbits table")
     for at in (h, obj.definition(sec)):
         struct.pack_into("<8s", obj.data, at, b".rdata")
     obj.put(h + 36, 0x40301040)
-    link.order.insert(link.order.index("u00613") + 1, "u00614")
+    counts = private_key(link, "?extra_blbits@@3PAHA")
+    link.order.insert(link.order.index(lengths.removeprefix("_")) + 1, counts.removeprefix("_"))
 
 
 def library_type(obj, sec):
@@ -157,6 +172,7 @@ def unplaced(link):
     emitted by VC8 that would otherwise move the start of zero-fill.
     """
     keyed = set(link.order)
+    tree = private_key(link, "?extra_blbits@@3PAHA")
     removed = []
     special = []
     for i, _, tu in link.units:
@@ -181,7 +197,7 @@ def unplaced(link):
             p = obj.uint(h + 20)
             if not names and not obj.uint(h + 32) & 65535 and not any(obj.data[p : p + obj.uint(h + 16)]):
                 continue
-            if tu.endswith("/trees") and "_u00614" in names:
+            if tu.endswith("/trees") and tree in names:
                 read_only_tree(link, obj, s)
                 special.append("tree")
             elif tu.endswith("/WardenClient") and "??_R0?AULibrary@@@8" in names:
@@ -250,17 +266,20 @@ def extra(link):
         )
 
     _, _, globals_obj = unit("Source/globals/globals")
-    _, _, notice, refs = record(globals_obj, "_u08483", 200)
+    name = private_key(link, "?s_PKWARE_Data_Compression_Library_f_0074be60@@3PADA")
+    _, _, notice, refs = record(globals_obj, name, 200)
     if refs or notice.count(b"Rights Reserved\r\n") != 1:
         raise ValueError("Missing PKWARE 1.11 notice")
     text = notice.rstrip(b"\0").replace(b"Rights Reserved\r\n", b"Rights Reserved.\r\n")
     if len(text) != 193:
         raise ValueError("Changed PKWARE notice")
     version = ("_ExplodeNotice", b".data", text.ljust(200, b"\0"), [])
+    wait = private_key(link, "?FORMS_PredefinedFormStrc_0070ead0@?1??UIMenuWaitInLine@OOGUtilities@D2Multi@@")
+    widths = private_key(link, "?gaCRT_PKWareHuffCodeWidths@?1??GenAscTabs@explode@PKWARE@")
     groups = [
-        ("Source/D2Multi/OOGUtilities", "_u02553", 48, form),
+        ("Source/D2Multi/OOGUtilities", wait, 48, form),
         ("Source/D2Direct3D/Renderer/Direct3D", "??_R0?AVCAtlException@ATL@@@8", 32, clash),
-        ("Source/Storm/3rdparty/PKWARE/explode", "_u00664", 512, version),
+        ("Source/Storm/3rdparty/PKWARE/explode", widths, 512, version),
     ]
     for stem, n, size, entry in groups:
         idx, tu, ob = unit(stem)

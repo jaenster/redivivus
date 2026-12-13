@@ -6,6 +6,7 @@ from pathlib import Path
 
 import coff
 import metadata
+import records
 from build import CACHE, run
 from compare import evidence
 
@@ -49,7 +50,8 @@ def d2hell(link):
         raise ValueError(f"Changed D2Hell helper lengths: {names}")
     after = next(j for j, k in enumerate(link.order) if k.startswith("?StringLength@D2Hell@")) + 1
     link.order[after:after] = [names[k][0] for k, _ in expected]
-    link.args.append("/alternatename:_gaCharTypeFlags=_u03222")
+    flags = records.private_key(link, "?gaCharTypeFlags@?1??FogParseFieldValue@D2Hell@@")
+    link.args.append("/alternatename:_gaCharTypeFlags=" + flags)
     link.order.insert(link.order.index("r517128"), "?GetModuleDirectory@D2Hell@@YAXPAD@Z")
     link.args[link.args.index("/INCLUDE:__imp__GetQueuedCompletionStatus@20")] = (
         "/INCLUDE:_GetQueuedCompletionStatus@20"
