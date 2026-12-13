@@ -233,6 +233,59 @@ uint8_t gaSkillLevelCaps[60] = {
     0x0
 }; D2_GLOBAL_GUARD(gaSkillLevelCaps, "gaSkillLevelCaps");
 void* gapSkillDispatchTableBase = (void*)&gaSkillLevelCaps; D2_GLOBAL_GUARD(gapSkillDispatchTableBase, "gapSkillDispatchTableBase");
+// Component token lists and two tables that select a list by component. No code reads them.
+struct D2ComponentTokenListsStrc {
+    int aHead[7];
+    int aLimb[3];
+    int aRightHand[10];
+    int aShield[5];
+    int aNone[9];
+    int aSpare[3];
+    int aTorso[3];
+    int aArmor[3];
+    int * apByComponent[16];
+    int aAlternateNone[8];
+    int aAlternateSpare[3];
+    int nAlternateLeftHand;
+    int * apAlternateByComponent[16];
+};
+D2ComponentTokenListsStrc gComponentTokenLists_007415f4 = {
+    { 0x2074696c, 0x2074696c, 0x20736564, 0x20736564, 0x20797668, 0x20797668, 0x20797668 },
+    { 0x2074696c, 0x20736564, 0x20797668 },
+    { 0x20657861, 0x20657861, 0x20616c66, 0x20616c66, 0x20786168, 0x20786168, 0x2063616d, 0x2063616d, 0x206d6373, 0x206d6373 },
+    { 0x0, 0x20637562, 0x2067726c, 0x2074696b, 0x206c6d73 },
+    { 0x0 },
+    { 0x2074696c, 0x20736564, 0x20797668 },
+    { 0x2074696c, 0x2064656d, 0x20797668 },
+    { 0x2074696c, 0x20736564, 0x20797668 },
+    {
+        gComponentTokenLists_007415f4.aHead,
+        gComponentTokenLists_007415f4.aTorso,
+        gComponentTokenLists_007415f4.aLimb,
+        gComponentTokenLists_007415f4.aLimb,
+        gComponentTokenLists_007415f4.aLimb,
+        gComponentTokenLists_007415f4.aRightHand,
+        nullptr,
+        gComponentTokenLists_007415f4.aShield,
+        gComponentTokenLists_007415f4.aNone,
+        gComponentTokenLists_007415f4.aNone
+    },
+    { 0x0 },
+    { 0x2074696c, 0x20736564, 0x20797668 },
+    0x20776273,
+    {
+        gComponentTokenLists_007415f4.aArmor,
+        gComponentTokenLists_007415f4.aTorso,
+        gComponentTokenLists_007415f4.aArmor,
+        gComponentTokenLists_007415f4.aArmor,
+        gComponentTokenLists_007415f4.aArmor,
+        nullptr,
+        &gComponentTokenLists_007415f4.nAlternateLeftHand,
+        nullptr,
+        gComponentTokenLists_007415f4.aAlternateNone,
+        gComponentTokenLists_007415f4.aAlternateNone
+    }
+}; D2_GLOBAL_GUARD(gComponentTokenLists_007415f4, "gComponentTokenLists_007415f4");
 static D2ItemSpellStrc ITEMSPELLFUNCS[31] = {
     {
         /* .pSpellInit = */ nullptr,
