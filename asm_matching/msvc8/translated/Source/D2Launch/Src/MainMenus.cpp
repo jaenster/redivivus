@@ -4049,6 +4049,7 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
     }
 }; D2_STATIC_GUARD(gaPredefinedForms, "gaPredefinedForms");
 static unsigned int gnClassDescriptionTooltipState = 0xffffffff; D2_STATIC_GUARD(gnClassDescriptionTooltipState, "gnClassDescriptionTooltipState");
+int INT_0070cb84 = -0x1; D2_GLOBAL_GUARD(INT_0070cb84, "INT_0070cb84");
 static uint32_t gbTermsOfServiceCancelled = 0; D2_STATIC_GUARD(gbTermsOfServiceCancelled, "gbTermsOfServiceCancelled");
 static D2ControlStrc * bCharacterCreationInProgress = 0; D2_STATIC_GUARD(bCharacterCreationInProgress, "bCharacterCreationInProgress");
 // also labelled: gbPasswordChangeInProgress
