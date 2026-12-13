@@ -2846,7 +2846,7 @@ static BOOL sIsMouseOverGoldButton(int32_t nX, int32_t nY) {
 }
 
 // 1.14d mac: 000b442d
-#define INV_IS_MOUSE_OVER_CLOSE_BUTTON(nMouseX, nMouseY) ((nMouseX) >= ui::ScreenSizeX - gnPanelOffsetX - 0x12e && (nMouseX) <= ui::ScreenSizeX - gnPanelOffsetX - 0x10e && (nMouseY) >= gnPanelOffsetY - 0x60 + ScreenSizeY && (nMouseY) <= gnPanelOffsetY - 0x40 + ScreenSizeY)
+#define INV_IS_MOUSE_OVER_CLOSE_BUTTON(nMouseX, nMouseY) ((nMouseX) >= ui::ScreenSizeX - gnPanelOffsetX - 0x12e && (nMouseX) <= ui::ScreenSizeX - gnPanelOffsetX - 0x10e && (nMouseY) >= ScreenSizeY + gnPanelOffsetY - 0x60 && (nMouseY) <= ScreenSizeY + gnPanelOffsetY - 0x40)
 
 static BOOL __fastcall IsMouseOverCloseButton(int32_t nMouseX, int32_t nMouseY) {
     if (INV_IS_MOUSE_OVER_CLOSE_BUTTON(nMouseX, nMouseY)) {
