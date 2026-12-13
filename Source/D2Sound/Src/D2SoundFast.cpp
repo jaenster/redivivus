@@ -627,11 +627,11 @@ void StopAllSoundEffects() {
       return;
     }
 
-    D2SoundSmpStrc** ppDVar1 = gpaSoundEffectBuffers;
+    D2SoundSmpStrc** ppSoundEffect = gpaSoundEffectBuffers;
     do {
-      D2SoundSmp::Stop(*ppDVar1);
-      ppDVar1++;
-    } while ((intptr_t)ppDVar1 < (intptr_t)((char*)&gpaSoundEffectBuffers + sizeof(gpaSoundEffectBuffers)));
+      D2SoundSmp::Stop(*ppSoundEffect);
+      ppSoundEffect++;
+    } while ((intptr_t)ppSoundEffect < (intptr_t)((char*)&gpaSoundEffectBuffers + sizeof(gpaSoundEffectBuffers)));
 }
 
 // 1.14d mac: 002e80b6
