@@ -1,7 +1,8 @@
 // Redivivus' own code, not recovered from any Blizzard binary.
 //
-// The world helpers (engine_world.h): level moves, monster-region rooms, operable objects and the
-// Battle.net opt-out, each through the engine's own functions.
+// The world helpers (engine_world.h): level moves, monster-region rooms, operable objects, the
+// Battle.net opt-out, server frames, txt row overrides, owners, system messages and the item
+// helpers, each through the engine's own functions.
 #include "Redivivus/Server/test/engine/engine_world.h"
 
 #include "Source/globals/globals.h"
@@ -23,6 +24,19 @@
 #include "Source/D2Game/Monster/MonsterRegion.h"
 #include "Source/D2Game/Unit/SUnit.h"
 #include "Source/D2Headers/D2UnitAccess.h"
+#include "Source/D2Client/D2BattleNetEventCallbackTable.h"
+#include "Source/D2Common/D2MissilesTxt.h"
+#include "Source/D2Common/D2MonStatsTxt.h"
+#include "Source/D2Common/D2SkillsTxt.h"
+#include "Source/D2Common/DataTbls/MonsterTbls.h"
+#include "Source/D2Common/Drlg/D2DrlgActStrc.h"
+#include "Source/D2Common/Drlg/D2DrlgStrc.h"
+#include "Source/D2Common/Inventory/Inventory.h"
+#include "Source/D2Common/Unit.h"
+#include "Source/D2Game/Ai/AiGeneral.h"
+#include "Source/D2Game/Items/ItemMode.h"
+#include "Source/D2Game/Unit/Item.h"
+#include "Source/D2Game/Unit/SUnitInactive.h"
 #include "Redivivus/Server/test/engine/d2game_players/player_fixture.h"
 
 #include <string.h>
@@ -43,11 +57,13 @@ constexpr uint32_t kRelocFlags = 0x10000u | 0x800u;
 
 WildernessScope::WildernessScope(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, int32_t eLevel, int32_t nSpawnMasks)
     : m_pGame(pGame), m_pPlayer(pPlayer) {
+    m_tSeeds.Take(m_pGame);
     Enter(eLevel, nSpawnMasks);
 }
 
 WildernessScope::WildernessScope(const D2GamePlayersTest::TestPlayer & tPlayer, int32_t eLevel, int32_t nSpawnMasks)
     : m_pGame(tPlayer.pGame), m_pPlayer(tPlayer.pUnit) {
+    m_tSeeds.Take(m_pGame);
     Enter(eLevel, nSpawnMasks);
 }
 
@@ -249,6 +265,7 @@ PopulateScope::PopulateScope(::SGAMEDATA * pGame, D2RoomStrc * pRoom) : m_pGame(
     if (!pGame || !pRoom) {
         return;
     }
+    m_tSeeds.Take(pGame);
     m_tBefore = GameUnits(pGame);
     D2RoomStrc ** ppRooms = nullptr;
     int nRooms = 0;
@@ -302,6 +319,472 @@ NoBattleNetScope::NoBattleNetScope() : m_pSaved(BattleNetServerService), m_bSave
 
 NoBattleNetScope::~NoBattleNetScope() {
     D2Game::GAME::Server::InitAsBnetServer(m_pSaved);
+}
+
+
+FrameScope::FrameScope(::SGAMEDATA * pGame) : m_pGame(pGame) {
+    if (!pGame) {
+        return;
+    }
+    m_tSeeds.Take(pGame);
+    m_tUnits = GameUnits(pGame);
+    m_aSeed.assign((const uint8_t *)&pGame->pGameSeed, (const uint8_t *)&pGame->pGameSeed + sizeof(pGame->pGameSeed));
+    const int32_t nLevels = D2Common::ITEMS::Items::sgptDataTable->nTxtLevelsSize;
+    for (int32_t eLevel = 0; eLevel < nLevels && eLevel < 1024; eLevel++) {
+        if (D2MonsterRegionStrc * pRegion = pGame->pMonsterRegion[eLevel]) {
+            Region r;
+            r.eLevel = eLevel;
+            r.aBytes.assign((const uint8_t *)pRegion, (const uint8_t *)pRegion + sizeof(D2MonsterRegionStrc));
+            m_aRegions.push_back(r);
+        }
+    }
+    for (int nAct = 0; nAct < 5; nAct++) {
+        for (D2InactiveUnitListStrc * pList = pGame->pInactiveUnitList[nAct]; pList; pList = pList->pNext) {
+            m_tInactive.insert(pList);
+        }
+        D2DrlgActStrc * pAct = pGame->pAct[nAct];
+        if (!pAct) {
+            continue;
+        }
+        m_abAct[nAct] = true;
+        m_abRoomDirty[nAct] = pAct->bRoomDirty;
+        for (D2RoomStrc * pRoom = Dungeon::DrlgRoomGetRoomFromAct(pAct); pRoom; pRoom = pRoom->pDrlgRoomNext) {
+            PinnedRoom r = {pRoom, pRoom->nIdleTicks, pRoom->eFlags};
+            m_aRooms.push_back(r);
+        }
+        for (D2DrlgLevelStrc * pLevel = pAct->pDrlg ? pAct->pDrlg->pLevel : nullptr; pLevel; pLevel = pLevel->pLevelNext) {
+            PinnedLevel l = {pLevel, pLevel->dwInactiveFrames};
+            m_aLevels.push_back(l);
+        }
+    }
+}
+
+void FrameScope::Pin(D2RoomStrc * pRoom) {
+    if (!pRoom) {
+        return;
+    }
+    for (const PinnedRoom & r : m_aRooms) {
+        if (r.pRoom == pRoom) {
+            return;
+        }
+    }
+    PinnedRoom r = {pRoom, pRoom->nIdleTicks, pRoom->eFlags};
+    m_aRooms.push_back(r);
+}
+
+bool FrameScope::Pinned(D2RoomStrc * pRoom) const {
+    for (const PinnedRoom & r : m_aRooms) {
+        if (r.pRoom == pRoom) {
+            return true;
+        }
+    }
+    return false;
+}
+
+bool FrameScope::RoomActive(D2DrlgActStrc * pAct, D2RoomStrc * pRoom) const {
+    for (D2RoomStrc * p = pAct ? Dungeon::DrlgRoomGetRoomFromAct(pAct) : nullptr; p; p = p->pDrlgRoomNext) {
+        if (p == pRoom) {
+            return true;
+        }
+    }
+    return false;
+}
+
+void FrameScope::Hold() {
+    // A packet from the client sets dwTimeOut to now (CCmd.cpp ProcessClientMessage); with it
+    // CheckClientTimeouts finds no client past its 10 or 45 seconds.
+    const uint32_t nNow = (uint32_t)GetTickCount();
+    for (D2ClientStrc * pClient = m_pGame->pClient; pClient; pClient = pClient->pNext) {
+        pClient->dwTimeOut = nNow;
+    }
+    // FreeIdleRooms frees a room whose DrlgRoomGetIdleTicks passes 10; FreeInactiveLevelData frees a
+    // level's rooms once its dwInactiveFrames count reaches 0.
+    // A pinned room that was not populated stays so: its preset units spawn once per game (the
+    // room's preset list is used up), and a later PopulateScope of another case expects to spawn
+    // them. The frames populate only the rooms activated since the scope began.
+    for (const PinnedRoom & r : m_aRooms) {
+        r.pRoom->nIdleTicks = 0;
+        if (!(r.nFlags & 1)) {
+            r.pRoom->eFlags |= 3;
+        }
+    }
+    for (const PinnedLevel & l : m_aLevels) {
+        l.pLevel->dwInactiveFrames = 10;
+    }
+}
+
+void FrameScope::Run(int32_t nFrames) {
+    if (!m_pGame) {
+        return;
+    }
+    for (int32_t i = 0; i < nFrames; i++) {
+        Hold();
+        // SrvProcessAllGames with gbQServerFixedStatsTick set (its initial value) stores 0x400.
+        m_pGame->dwStatsTick = 0x400;
+        D2Game::GAME::Server::ServerGameLoop(m_pGame);
+    }
+}
+
+int32_t FrameScope::RunUntilPeriod(uint32_t nPeriod) {
+    if (!m_pGame || !nPeriod) {
+        return 0;
+    }
+    int32_t nRan = 0;
+    do {
+        Run(1);
+        nRan++;
+    } while (m_pGame->dwGameFrame % nPeriod);
+    return nRan;
+}
+
+FrameScope::~FrameScope() {
+    if (!m_pGame) {
+        return;
+    }
+    FreeUnitsExcept(m_pGame, m_tUnits);
+
+    // The records FreeIdleRooms left for the rooms it freed: the nodes added since, unlinked and handed
+    // to FreeAllInactiveLists on their own, then the game's lists put back.
+    D2InactiveUnitListStrc * aKeep[5];
+    D2InactiveUnitListStrc * aNew[5];
+    for (int nAct = 0; nAct < 5; nAct++) {
+        D2InactiveUnitListStrc ** ppKeep = &aKeep[nAct];
+        D2InactiveUnitListStrc ** ppNew = &aNew[nAct];
+        for (D2InactiveUnitListStrc * pList = m_pGame->pInactiveUnitList[nAct]; pList; pList = pList->pNext) {
+            if (m_tInactive.count(pList)) {
+                *ppKeep = pList;
+                ppKeep = &pList->pNext;
+            } else {
+                *ppNew = pList;
+                ppNew = &pList->pNext;
+            }
+        }
+        *ppKeep = nullptr;
+        *ppNew = nullptr;
+        m_pGame->pInactiveUnitList[nAct] = aNew[nAct];
+    }
+    D2Game::UNIT::SUnitInactive::FreeAllInactiveLists(m_pGame);
+    for (int nAct = 0; nAct < 5; nAct++) {
+        m_pGame->pInactiveUnitList[nAct] = aKeep[nAct];
+    }
+
+    // The populated bits (bit 0, and bit 1 unit-inactive-processed) the frames set on rooms that had
+    // none, so the next population runs again; the pinned rooms get theirs back.
+    for (int nAct = 0; nAct < 5; nAct++) {
+        D2DrlgActStrc * pAct = m_pGame->pAct[nAct];
+        if (!pAct) {
+            continue;
+        }
+        bool bCleared = false;
+        for (D2RoomStrc * pRoom = Dungeon::DrlgRoomGetRoomFromAct(pAct); pRoom; pRoom = pRoom->pDrlgRoomNext) {
+            int32_t nWas = 0;
+            bool bPinned = false;
+            for (const PinnedRoom & r : m_aRooms) {
+                if (r.pRoom == pRoom) {
+                    nWas = r.nFlags;
+                    bPinned = true;
+                }
+            }
+            if ((pRoom->eFlags & 3) != (nWas & 3)) {
+                pRoom->eFlags = (pRoom->eFlags & ~3) | (nWas & 3);
+                bCleared = bCleared || !(nWas & 1);
+            }
+            if (bPinned) {
+                for (const PinnedRoom & r : m_aRooms) {
+                    if (r.pRoom == pRoom) {
+                        pRoom->nIdleTicks = r.nIdleTicks;
+                    }
+                }
+            }
+        }
+        if (m_abAct[nAct]) {
+            pAct->bRoomDirty = m_abRoomDirty[nAct] || bCleared;
+        } else if (bCleared) {
+            pAct->bRoomDirty = 1;
+        }
+    }
+    for (const PinnedLevel & l : m_aLevels) {
+        l.pLevel->dwInactiveFrames = l.nInactiveFrames;
+    }
+    for (const Region & r : m_aRegions) {
+        if (D2MonsterRegionStrc * pRegion = m_pGame->pMonsterRegion[r.eLevel]) {
+            memcpy(pRegion, r.aBytes.data(), r.aBytes.size());
+        }
+    }
+    memcpy(&m_pGame->pGameSeed, m_aSeed.data(), m_aSeed.size());
+}
+
+D2MonStatsTxt * MonStatsRow(int32_t nClass) {
+    D2DataTableTxtStrc * pTables = D2Common::ITEMS::Items::sgptDataTable;
+    return pTables && nClass >= 0 && nClass < pTables->nTxtMonStatsSize ? pTables->pTxtMonStats + nClass : nullptr;
+}
+
+D2MonStats2Txt * MonStats2Row(int32_t nClass) {
+    D2MonStatsTxt * pMonStats = MonStatsRow(nClass);
+    D2DataTableTxtStrc * pTables = D2Common::ITEMS::Items::sgptDataTable;
+    if (!pMonStats || pMonStats->MonStatsEx < 0 || pMonStats->MonStatsEx >= pTables->nTxtMonStatsExSize) {
+        return nullptr;
+    }
+    return pTables->pTxtMonStatsEx + pMonStats->MonStatsEx;
+}
+
+D2SkillsTxt * SkillsRow(int32_t nSkill) {
+    D2DataTableTxtStrc * pTables = D2Common::ITEMS::Items::sgptDataTable;
+    return pTables && nSkill >= 0 && nSkill < pTables->nTxtSkillsCount ? pTables->pTxtSkills + nSkill : nullptr;
+}
+
+D2MissilesTxt * MissilesRow(int32_t nMissile) {
+    D2DataTableTxtStrc * pTables = D2Common::ITEMS::Items::sgptDataTable;
+    return pTables && nMissile >= 0 && nMissile < pTables->nTxtMissilesSize ? pTables->pTxtMissiles + nMissile : nullptr;
+}
+
+MonsterSpawnOverride::MonsterSpawnOverride(int32_t nClass, bool bLand)
+    : m_pMonStats(MonStatsRow(nClass)), m_pMonStats2(MonStats2Row(nClass)) {
+    if (!m_pMonStats || !m_pMonStats2) {
+        m_pMonStats = nullptr;
+        return;
+    }
+    m_aMonStats.assign((const uint8_t *)m_pMonStats, (const uint8_t *)m_pMonStats + sizeof(D2MonStatsTxt));
+    m_aMonStats2.assign((const uint8_t *)m_pMonStats2, (const uint8_t *)m_pMonStats2 + sizeof(D2MonStats2Txt));
+    m_pMonStats->enabled = 1;
+    if (bLand && (uint8_t)m_pMonStats2->spawnCol == 1) {
+        m_pMonStats2->spawnCol = 0;
+    }
+}
+
+MonsterSpawnOverride::~MonsterSpawnOverride() {
+    if (m_pMonStats) {
+        memcpy(m_pMonStats, m_aMonStats.data(), m_aMonStats.size());
+        memcpy(m_pMonStats2, m_aMonStats2.data(), m_aMonStats2.size());
+    }
+}
+
+void SetMonsterOwner(::SGAMEDATA * pGame, D2UnitStrc * pMonster, D2UnitStrc * pOwner) {
+    if (!pGame || !pMonster || !pOwner || UnitGetType(pMonster) != UNIT_MONSTER) {
+        return;
+    }
+    D2Game::Ai::AiGeneral::AssignMinionOwner(pGame, pMonster, (int32_t)UnitGetId(pOwner), UnitGetType(pOwner), 0, 0);
+    if (UnitGetType(pOwner) == UNIT_MONSTER) {
+        D2Game::Ai::AiGeneral::AddMinionToList(pGame, pOwner, pMonster);
+    }
+    D2Common::Units::StoreOwner(pMonster, pOwner);
+}
+
+namespace {
+
+int32_t gnSystemInfoCalls = 0;
+
+void __fastcall StubSystemInfo(D2BNetSystemInfoStrc * pInfo) {
+    gnSystemInfoCalls++;
+    uint32_t * pWords = (uint32_t *)pInfo;
+    for (int32_t i = 0; i < (int32_t)(sizeof(D2BNetSystemInfoStrc) / 4); i++) {
+        pWords[i] = SystemMsgScope::SystemInfoWord(i);
+    }
+    // The compilation string is copied with SStrCopy: a terminated one.
+    memcpy(pInfo->szCompilationData, "harness", 8);
+}
+
+}  // namespace
+
+SystemMsgScope::SystemMsgScope() : m_pSaved(BattleNetServerService), m_bSavedIsBnet(IsBattleNetServer) {
+    m_aTable.assign(sizeof(D2BattleNetEventCallbackTable), 0);
+    if (m_pSaved) {
+        memcpy(m_aTable.data(), m_pSaved, sizeof(D2BattleNetEventCallbackTable));
+    }
+    D2BattleNetEventCallbackTable * pTable = (D2BattleNetEventCallbackTable *)m_aTable.data();
+    pTable->fpReserved2_systemMsg = StubSystemInfo;
+    if (!pTable->fpServerLogMessage) {
+        // Tested for presence only on this path.
+        pTable->fpServerLogMessage = (uint8_t *)m_aTable.data();
+    }
+    gnSystemInfoCalls = 0;
+    D2Game::GAME::Server::InitAsBnetServer(pTable);
+}
+
+SystemMsgScope::~SystemMsgScope() {
+    BattleNetServerService = m_pSaved;
+    IsBattleNetServer = m_bSavedIsBnet;
+}
+
+int32_t SystemMsgScope::Calls() const {
+    return gnSystemInfoCalls;
+}
+
+std::vector<uint8_t> SystemMsgScope::Message(uint32_t nClientId, uint8_t nSubType) {
+    std::vector<uint8_t> a(16, 0);
+    memcpy(a.data(), &nClientId, 4);
+    a[5] = nSubType;
+    return a;
+}
+
+bool PickUpDuringTrade(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, D2UnitStrc * pItem) {
+    if (!pGame || !pPlayer || !pItem || UnitGetType(pPlayer) != UNIT_PLAYER) {
+        return false;
+    }
+    eD2UnitType eType = UNIT_COUNT;
+    uint32_t nGuid = 0;
+    const BOOL bInteracting = D2Game::UNIT::SUnit::GetInteractInfo(pPlayer, &eType, &nGuid);
+    D2UnitDataPlayerStrc * pData = D2Common::Units::GetPlayerData(pPlayer);
+    const int32_t bCutscene = pData ? pData->bCutscenePending : 0;
+    D2Game::UNIT::SUnit::ClearInteractInfo(pPlayer);
+    if (pData) {
+        pData->bCutscenePending = 0;
+    }
+    uint32_t nResult = 0;
+    D2Game::ITEMS::ItemMode::PickToCursor(pGame, pPlayer, UnitGetId(pItem), &nResult);
+    if (bInteracting) {
+        D2Game::UNIT::SUnit::SetInteractInfo(pPlayer, eType, nGuid);
+    }
+    if (pData) {
+        pData->bCutscenePending = bCutscene;
+    }
+    return D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pPlayer->pInventory) == pItem;
+}
+
+D2RoomStrc * SpawnRoom(::SGAMEDATA * pGame, int32_t eLevel, int32_t * pX, int32_t * pY, bool * pPopulated) {
+    if (pPopulated) {
+        *pPopulated = false;
+    }
+    if (!pGame || eLevel <= 0 || eLevel >= D2Common::ITEMS::Items::sgptDataTable->nTxtLevelsSize) {
+        return nullptr;
+    }
+    if (D2RoomStrc * pRoom = PopulatedRoom(pGame, eLevel, pX, pY)) {
+        if (pPopulated) {
+            *pPopulated = true;
+        }
+        return pRoom;
+    }
+    const uint8_t nAct = (uint8_t)D2Common::Drlg::GetActNoFromLevelNumber((eD2LevelId)eLevel);
+    D2Game::GAME::Level::EnsureDrlgActLoaded(pGame, (char)nAct);
+    if (nAct >= 5 || !pGame->pAct[nAct]) {
+        return nullptr;
+    }
+    int nX = 0;
+    int nY = 0;
+    D2RoomStrc * pRoom = Dungeon::SpawnUnit(pGame->pAct[nAct], (eD2LevelId)eLevel, 0, &nX, &nY, 1);
+    if (pRoom) {
+        if (pX) {
+            *pX = nX;
+        }
+        if (pY) {
+            *pY = nY;
+        }
+    }
+    return pRoom;
+}
+
+void SettleItemCommands(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+    if (pGame && pUnit) {
+        D2Game::UNIT::ProcessInventoryUpdates(pGame, pUnit);
+    }
+}
+
+static_assert(sizeof(D2SeedStrc) == 8, "RoomSeedScope keeps 8 seed bytes");
+
+void RoomSeedScope::Take(::SGAMEDATA * pGame) {
+    m_pGame = pGame;
+    m_aRooms.clear();
+    if (!pGame) {
+        return;
+    }
+    for (int32_t nAct = 0; nAct < 5; nAct++) {
+        D2DrlgActStrc * pAct = pGame->pAct[nAct];
+        for (D2RoomStrc * p = pAct ? Dungeon::DrlgRoomGetRoomFromAct(pAct) : nullptr; p; p = p->pDrlgRoomNext) {
+            Saved t;
+            t.pRoom = p;
+            t.nX = (int32_t)p->sCoords.dwXStart;
+            t.nY = (int32_t)p->sCoords.dwYStart;
+            memcpy(t.aSeed, &p->sSeed, sizeof(t.aSeed));
+            m_aRooms.push_back(t);
+        }
+    }
+}
+
+RoomSeedScope::~RoomSeedScope() {
+    if (!m_pGame || m_aRooms.empty()) {
+        return;
+    }
+    // Only rooms still on an act's list: a freed room's memory may hold another room by now, which
+    // the origin check also catches.
+    std::set<D2RoomStrc *> tActive;
+    for (int32_t nAct = 0; nAct < 5; nAct++) {
+        D2DrlgActStrc * pAct = m_pGame->pAct[nAct];
+        for (D2RoomStrc * p = pAct ? Dungeon::DrlgRoomGetRoomFromAct(pAct) : nullptr; p; p = p->pDrlgRoomNext) {
+            tActive.insert(p);
+        }
+    }
+    for (const Saved & t : m_aRooms) {
+        if (tActive.count(t.pRoom) && (int32_t)t.pRoom->sCoords.dwXStart == t.nX && (int32_t)t.pRoom->sCoords.dwYStart == t.nY) {
+            memcpy(&t.pRoom->sSeed, t.aSeed, sizeof(t.aSeed));
+        }
+    }
+}
+
+WorldPlayer::WorldPlayer(uint8_t nClass, const char * szName, int32_t eLevel, int32_t nSpawnMasks)
+    : m_pPlayer(new D2GamePlayersTest::TestPlayer(nClass, szName)) {
+    if (m_pPlayer->Ok()) {
+        m_pWild.reset(new WildernessScope(*m_pPlayer, eLevel, nSpawnMasks));
+    }
+}
+
+WorldPlayer::~WorldPlayer() {
+    // Home first (WildernessScope), then out of the game (TestPlayer).
+    m_pWild.reset();
+    m_pPlayer.reset();
+}
+
+bool WorldPlayer::Ok() const {
+    return m_pPlayer->Ok() && m_pWild && m_pWild->Ok();
+}
+
+::SGAMEDATA * WorldPlayer::Game() const {
+    return m_pPlayer->pGame;
+}
+
+D2UnitStrc * WorldPlayer::Unit() const {
+    return m_pPlayer->pUnit;
+}
+
+D2ClientStrc * WorldPlayer::Client() const {
+    return m_pPlayer->pClient;
+}
+
+D2RoomStrc * WorldPlayer::Room() const {
+    return m_pPlayer->pUnit ? D2Common::Units::UnitGetRoom(m_pPlayer->pUnit) : nullptr;
+}
+
+int32_t WorldPlayer::X() const {
+    POINT t = {0, 0};
+    if (m_pPlayer->pUnit) {
+        D2Common::Units::GetCoords(m_pPlayer->pUnit, &t);
+    }
+    return t.x;
+}
+
+int32_t WorldPlayer::Y() const {
+    POINT t = {0, 0};
+    if (m_pPlayer->pUnit) {
+        D2Common::Units::GetCoords(m_pPlayer->pUnit, &t);
+    }
+    return t.y;
+}
+
+bool WorldPlayer::MoveTo(int32_t nX, int32_t nY) {
+    D2RoomStrc * pNear = Room();
+    if (!pNear || !m_pPlayer->pClient) {
+        return false;
+    }
+    D2RoomStrc * pTarget = D2Common::Collision::DungeonFindRoomGame(pNear, nX, nY);
+    if (!pTarget) {
+        return false;
+    }
+    // bFindFreeSpace 1 keeps the spot when it is walkable; 0 searches the nearest free one.
+    if (!D2Game::UNIT::SUnit::RelocateUnit(m_pPlayer->pGame, m_pPlayer->pUnit, pTarget, (uint32_t)nX, (uint32_t)nY, 1, 0)
+        && !D2Game::UNIT::SUnit::RelocateUnit(m_pPlayer->pGame, m_pPlayer->pUnit, pTarget, (uint32_t)nX, (uint32_t)nY, 0, 0)) {
+        return false;
+    }
+    Clients::UpdateSingleClient(m_pPlayer->pGame, m_pPlayer->pClient);
+    return true;
 }
 
 }  // namespace EngineTest

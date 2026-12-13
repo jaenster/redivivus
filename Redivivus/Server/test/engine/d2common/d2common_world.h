@@ -3,8 +3,8 @@
 // The real units the d2common_units3/missile/merc cases look at: the shared game's Blood Moor (the
 // Rogue Encampment if that fails), monsters and missiles spawned into it through D2Game on ground
 // whose collision cells are free, and a scope that frees every unit added, unloads every room the
-// case loaded and puts the game seed back, so a case leaves the shared game as it found it and
-// does not depend on what the cases before it left behind. Copied in spirit from
+// case loaded and puts the game seed and the rooms' seeds back, so a case leaves the shared game as
+// it found it and does not depend on what the cases before it left behind. Copied in spirit from
 // d2game_units/units_world.h.
 #pragma once
 
@@ -26,6 +26,7 @@
 #include "Source/D2Game/Skills/SkillsServer.h"
 #include "Source/D2Game/Unit/SUnit.h"
 #include "Redivivus/Server/test/engine/engine_test.h"
+#include "Redivivus/Server/test/engine/engine_world.h"
 
 #include <set>
 #include <utility>
@@ -187,12 +188,15 @@ inline D2cBase & D2cSpawnBase() {
 
 // Made at the start of a case: records the game's units, the act's rooms and the seed, and picks
 // free ground to spawn on. Destroyed at its end: frees every unit added since (missiles first,
-// items last), removes the rooms the case loaded and restores the seed.
+// items last), removes the rooms the case loaded and restores the game seed and every act room's seed.
 struct D2cScope {
     std::set<std::pair<int, uint32_t>> tBefore;
     std::vector<D2RoomStrc *> tRooms;
     D2SeedStrc tSeed;
+    // Every act room's sSeed: a spawn advances its room's seed. Destroyed after the body below.
+    EngineTest::RoomSeedScope tRoomSeeds;
     D2cScope() : tBefore(D2cAllUnits()), tRooms(D2cActRooms()), tSeed(D2cGetWorld()->pGame->pGameSeed) {
+        tRoomSeeds.Take(D2cGetWorld()->pGame);
         D2Common::Seed::InitSeedParam666(&D2cGetWorld()->pGame->pGameSeed, 0x2c0de);
         D2cBase & tBase = D2cSpawnBase();
         tBase.bFound = D2cClearSpot(8, 5, &tBase.nX, &tBase.nY);
