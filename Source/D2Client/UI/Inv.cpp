@@ -4504,9 +4504,9 @@ static BOOL sIsMouseOverStashGoldBtn(int32_t nMouseX, int32_t nMouseY) {
       if (nMouseX < nBtnBound + 0x28) {
         bIsExpansion = GAME::Game::CheckExpansion();
         if (!bIsExpansion) {
-          nBtnBound = gnPanelOffsetY - 0x41 + ScreenSizeY;
+          nBtnBound = ScreenSizeY + gnPanelOffsetY - 0x41;
         } else {
-          nBtnBound = gnPanelOffsetY - 0x40 + ScreenSizeY;
+          nBtnBound = ScreenSizeY + gnPanelOffsetY - 0x40;
         }
         if (nMouseY > nBtnBound - 0x23) {
           nGoldButtonY = GetGoldButtonY();
