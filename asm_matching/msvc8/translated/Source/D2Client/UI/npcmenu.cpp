@@ -4941,8 +4941,8 @@ void __fastcall ClearHireListAndStopNpcSound(int32_t nNpcGuid) {
       Sound::StopById(gNpcMenuState.nNpcClassId);
     }
 
-    gNpcMenuState.nNpcClassId = 0;
     gNpcMenuState.nNpcSoundIndex = 0;
+    gNpcMenuState.nNpcClassId = 0;
 }
 
 // 1.14d mac: 000c778e
