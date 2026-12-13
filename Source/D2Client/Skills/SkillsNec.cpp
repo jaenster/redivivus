@@ -525,8 +525,8 @@ D2UnitStrc * __fastcall GetRevivableTarget(D2UnitStrc * pUnit) {
       return nullptr;
     }
 
-    BOOL BVar1 = D2Common::DATATBLS::MonsterTbls::MonStatsMonStats2GetFlagsByBitOffset(UnitGetClass(pUnit_00), TXTMonStats2Field0x04DWORD_ns::revive);
-    if (!BVar1) {
+    BOOL bHasReviveFlag = D2Common::DATATBLS::MonsterTbls::MonStatsMonStats2GetFlagsByBitOffset(UnitGetClass(pUnit_00), TXTMonStats2Field0x04DWORD_ns::revive);
+    if (!bHasReviveFlag) {
       return nullptr;
     }
 
