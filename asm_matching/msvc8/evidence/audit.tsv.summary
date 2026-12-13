@@ -1,4 +1,4 @@
-tree match-100-193-g4f27ee777-dirty; compiler sp1; flags /O2 /Oy- /Ob1 /EHsc /GS /MT /W1 /D WIN32 /D NDEBUG /D _WINDOWS /D D2_OS_WIN=1 /D D2_ARCH_X86=1 /D D2_TARGET_CLIENT=1; D2Client /GS-; D2DDraw /GS-; D2Direct3D /GS-; D2Gdi /GS-; D2Glide /GS-; D2Launch /GS-; D2MCPClient /GS-; D2Multi /GS-; D2Sound /GS-; D2Win /GS-; D2gfx /GS-; Fog /EHa; D2Hell /Y- /O1 /Oy- /Ob1; crashy /Y- /GL /DWINSOCK_API_LINKAGE=DECLSPEC_IMPORT; zlib /Y- /Ob2; 5 units with flags of their own; 1 units in /LTCG links of their own
+tree match-100-209-gfbdce614d-dirty; compiler sp1; flags /O2 /Oy- /Ob1 /EHsc /GS /MT /W1 /D WIN32 /D NDEBUG /D _WINDOWS /D D2_OS_WIN=1 /D D2_ARCH_X86=1 /D D2_TARGET_CLIENT=1; D2Client /GS-; D2DDraw /GS-; D2Direct3D /GS-; D2Gdi /GS-; D2Glide /GS-; D2Launch /GS-; D2MCPClient /GS-; D2Multi /GS-; D2Sound /GS-; D2Win /GS-; D2gfx /GS-; Fog /EHa; D2Hell /Y- /O1 /Oy- /Ob1; crashy /Y- /GL /DWINSOCK_API_LINKAGE=DECLSPEC_IMPORT; zlib /Y- /Ob2; 5 units with flags of their own; 1 units in /LTCG links of their own
 Without the C runtime: 14887 of 14887 functions MATCH (100.00%), 2612819 of 2612819 bytes (100.00%)
   runtime left out: 868 functions (146015 bytes): libmap pairs, the library run 00681a48..006b00b3, import thunks, runtime.tsv
   prebuilt library left out: 16 functions (4397 bytes): byte-identical to the prebuilt library objects in prebuilt.tsv
@@ -23,5 +23,5 @@ mapped and compared: 15676
 matched code: 2717908 bytes (98.28% of the original)
   of which the statically linked runtime (libmap.tsv): 632 compared (127333 bytes), 573 MATCH (102923 bytes)
 pairings by funcmap tier: sourcemap 14909, lib-exact 512, exact 118, lib-order 81, lib-similar 39, bracket 11, votes 3, calls 3
-globals seen at aligned instructions: 3788, of which consistent 3754 (datamap.tsv)
+globals seen at aligned instructions: 3787, of which consistent 3753 (datamap.tsv)
 self-check, names carrying their own address: 58 agree, 0 elsewhere
