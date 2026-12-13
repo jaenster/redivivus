@@ -576,7 +576,7 @@ uint16_t __stdcall GetClientLocalPortByToken(D2QServerStrc * pQServer, uint32_t 
     D2QServerClientConnectionStrc* pClient = GetTokenHashMapByTokenId(pQServer, nToken, (D2TSExplicitListHeadStrc**)&pBucketLock);
     u_short uLocalPort = 0;
     if (pClient) {
-      /* u_short hostshort for htons */ uLocalPort = htons(pClient->localSockaddr.sin_port);
+      /* u_short hostshort for htons */ uLocalPort = ntohs(pClient->localSockaddr.sin_port);
     }
     if (pBucketLock) {
       /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(pBucketLock);
