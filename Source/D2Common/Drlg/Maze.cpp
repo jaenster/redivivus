@@ -1060,6 +1060,34 @@ static void sCaves(D2DrlgLevelStrc * pLevel) {
     sReplaceRoom(pLevel, gaDrlgCavesReplacements_E + nRoll, &nRoll);
 }
 
+// A fifth Crypt template set, between sets B and C of sCrypt. No code reads it.
+D2DrlgReplaceRoomStrc gaDrlgCryptReplacements_006efa68[4] = {
+    {
+        /* .nSourceLevelPrestId = */ 0x74,
+        /* .nDestLevelPrestId = */ 0x9e,
+        /* .nDestPickedFile = */ -0x1,
+        /* .nDirection = */ 0x3
+    },
+    {
+        /* .nSourceLevelPrestId = */ 0x6e,
+        /* .nDestLevelPrestId = */ 0x9c,
+        /* .nDestPickedFile = */ -0x1,
+        /* .nDirection = */ 0x0
+    },
+    {
+        /* .nSourceLevelPrestId = */ 0x70,
+        /* .nDestLevelPrestId = */ 0x9d,
+        /* .nDestPickedFile = */ -0x1,
+        /* .nDirection = */ 0x1
+    },
+    {
+        /* .nSourceLevelPrestId = */ 0x6d,
+        /* .nDestLevelPrestId = */ 0x9b,
+        /* .nDestPickedFile = */ -0x1,
+        /* .nDirection = */ 0x2
+    }
+}; D2_GLOBAL_GUARD(gaDrlgCryptReplacements_006efa68, "D2Common::Drlg::Maze::gaDrlgCryptReplacements_006efa68");
+
 // DRLG maze layout pass for Act 1 Crypt/Mausoleum tombs. Advances the level's LCG seed once, derives a 2-bit roll (seed &amp; 3), and applies room-replacement templates from the gaDrlgCryptReplacements_A..D tables keyed by that roll. Which extra template set applies depends on eD2LevelId: set B for level 0x12 (Crypt), set C for 0x13/0x85 (Mausoleum/special), set D for the 0x15..0x18 range. Mutates pLevel->sSeed and selects rooms in place.
 static void sCrypt(D2DrlgLevelStrc * pLevel) {
     // Static local variables (originally global data)
@@ -1908,12 +1936,32 @@ static void sLair(D2DrlgLevelStrc * pLevel) {
         /* .nDirection = */ 0x2
     }
 }; D2_STATIC_GUARD(gaDrlgLairReplacements_A, "D2Common::Drlg::Maze::sLair::gaDrlgLairReplacements_A");
-    static D2DrlgReplaceRoomStrc D2DrlgReplaceRoomStrc_006f00d8 = {
-    /* .nSourceLevelPrestId = */ 0x1e2,
-    /* .nDestLevelPrestId = */ 0x1f9,
-    /* .nDestPickedFile = */ -0x1,
-    /* .nDirection = */ 0x2
-}; D2_STATIC_GUARD(D2DrlgReplaceRoomStrc_006f00d8, "D2Common::Drlg::Maze::sLair::D2DrlgReplaceRoomStrc_006f00d8");
+    static D2DrlgReplaceRoomStrc gaDrlgLairReplacements_C[4] = {
+    {
+        /* .nSourceLevelPrestId = */ 0x1e9,
+        /* .nDestLevelPrestId = */ 0x1fc,
+        /* .nDestPickedFile = */ -0x1,
+        /* .nDirection = */ 0x3
+    },
+    {
+        /* .nSourceLevelPrestId = */ 0x1e3,
+        /* .nDestLevelPrestId = */ 0x1fa,
+        /* .nDestPickedFile = */ -0x1,
+        /* .nDirection = */ 0x0
+    },
+    {
+        /* .nSourceLevelPrestId = */ 0x1e5,
+        /* .nDestLevelPrestId = */ 0x1fb,
+        /* .nDestPickedFile = */ -0x1,
+        /* .nDirection = */ 0x1
+    },
+    {
+        /* .nSourceLevelPrestId = */ 0x1e2,
+        /* .nDestLevelPrestId = */ 0x1f9,
+        /* .nDestPickedFile = */ -0x1,
+        /* .nDirection = */ 0x2
+    }
+}; D2_STATIC_GUARD(gaDrlgLairReplacements_C, "D2Common::Drlg::Maze::sLair::gaDrlgLairReplacements_C");
     static D2DrlgReplaceRoomStrc D2DrlgReplaceRoomStrc_006f00e8 = {
     /* .nSourceLevelPrestId = */ 0x1e5,
     /* .nDestLevelPrestId = */ 0x1fd,
@@ -1927,7 +1975,7 @@ static void sLair(D2DrlgLevelStrc * pLevel) {
       sReplaceRoom(pLevel, &D2DrlgReplaceRoomStrc_006f00e8, &nRoll);
       nRoll = 3;
       /* The staff is always located in the "upper" version of the normally stairs
-                         location of lvl 1/2 */ sReplaceRoom(pLevel, &D2DrlgReplaceRoomStrc_006f00d8, &nRoll);
+                         location of lvl 1/2 */ sReplaceRoom(pLevel, &gaDrlgLairReplacements_C[nRoll], &nRoll);
     } else {
       sReplaceRoom(pLevel, &gaDrlgLairReplacements_A[nRoll], &nRoll);
     }
