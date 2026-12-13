@@ -30,7 +30,7 @@ namespace D2GamePlayer2Msg {
 using D2GamePlayersTest::TestPlayer;
 using D2GamePlayersTest::UnitGuids;
 using D2GamePlayersTest::RemoveGroundItemsExcept;
-using D2GamePlayersTest::FindPacket;
+using D2GamePlayersTest::FindFramedPacket;
 using d2game_items::GridX;
 using d2game_items::GridY;
 namespace CItems = D2Common::ITEMS::Items;

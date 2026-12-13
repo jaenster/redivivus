@@ -422,7 +422,7 @@ TEST_CASE("d2game player: hotkeys and the weapon swap come back from the header"
     CHECK(nSkill == 36);
     CHECK(nHand == 0);
     CHECK(Clients::HasWeaponSwapped(tLoaded.pClient) != 0);
-    CHECK(!FindPacket(tLoaded.Drain(), 0x97, 1).empty());
+    CHECK(!FindFramedPacket(tLoaded.Drain(), 0x97, 1).empty());
 }
 
 // ParseHeaderAndCreateUnit and the section readers each fail with their own code, which

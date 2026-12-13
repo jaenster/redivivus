@@ -218,7 +218,7 @@ TEST_CASE("d2game player: a version 0x5b save loads through the old-format reade
         CHECK(strcmp(szGuild, "OldGuild") == 0);
         CHECK(Clients::GetGuildFlags(tLoaded.pClient) == 4);
         CHECK(Clients::HasWeaponSwapped(tLoaded.pClient) != 0);
-        CHECK(!FindPacket(tLoaded.Drain(), 0x97, 1).empty());
+        CHECK(!FindFramedPacket(tLoaded.Drain(), 0x97, 1).empty());
         aResave = tLoaded.Save();
     }
     // The character saves in the current format.

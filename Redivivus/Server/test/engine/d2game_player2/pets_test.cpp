@@ -137,7 +137,7 @@ TEST_CASE("d2game player: a registered pet is found, listed and replaced at the 
     REQUIRE(pData != nullptr);
     CHECK(pData->nSeed == 0);
     // Everyone is told with 0x7A [action 1][type][class][owner][pet].
-    std::vector<uint8_t> aPet = FindPacket(tPlayer.Drain(), 0x7a, 13);
+    std::vector<uint8_t> aPet = FindFramedPacket(tPlayer.Drain(), 0x7a, 13);
     REQUIRE(aPet.size() == 13);
     CHECK(aPet[1] == 1);
     CHECK(aPet[2] == nType);
@@ -155,7 +155,7 @@ TEST_CASE("d2game player: a registered pet is found, listed and replaced at the 
     CHECK(nCount == 1);
     // The roster to a client: one 0x7A per live non-hireling pet.
     Pets::SendPetListToClient(tPlayer.pClient, pUnit);
-    aPet = FindPacket(tPlayer.Drain(), 0x7a, 13);
+    aPet = FindFramedPacket(tPlayer.Drain(), 0x7a, 13);
     REQUIRE(aPet.size() == 13);
     CHECK(ReadU32(&aPet[9]) == nFirst);
 
@@ -211,7 +211,7 @@ TEST_CASE("d2game player: the hireling is marked dead, revived and freed with th
     CHECK(pData->nNameId == 0x17);
     CHECK(pData->nType == 2);
     // With a seed the update is 0x81 [type 7][class][owner][pet][seed][name].
-    std::vector<uint8_t> aMerc = FindPacket(tPlayer.Drain(), 0x81, 20);
+    std::vector<uint8_t> aMerc = FindFramedPacket(tPlayer.Drain(), 0x81, 20);
     REQUIRE(aMerc.size() == 20);
     CHECK(aMerc[1] == kHireable);
     CHECK(ReadU32(&aMerc[4]) == UnitGetId(pUnit));
@@ -219,7 +219,7 @@ TEST_CASE("d2game player: the hireling is marked dead, revived and freed with th
     CHECK(ReadU32(&aMerc[12]) == 0x4242);
     CHECK(ReadU32(&aMerc[16]) == 0x17);
     Pets::SendPetListToClient(tPlayer.pClient, pUnit);
-    aMerc = FindPacket(tPlayer.Drain(), 0x81, 20);
+    aMerc = FindFramedPacket(tPlayer.Drain(), 0x81, 20);
     REQUIRE(aMerc.size() == 20);
     CHECK(ReadU32(&aMerc[12]) == 0x4242);
 
@@ -228,7 +228,7 @@ TEST_CASE("d2game player: the hireling is marked dead, revived and freed with th
     CHECK(Pets::GetOwnersPetType(pUnit, nMerc) == kHireable);
     CHECK(Pets::GetUnitPetByTypeId(pGame, pUnit, kHireable, 0) == nullptr);
     CHECK(Pets::GetUnitPetByTypeId(pGame, pUnit, kHireable, 1) == pMerc);
-    std::vector<uint8_t> aCost = FindPacket(tPlayer.Drain(), 0x9b, 7);
+    std::vector<uint8_t> aCost = FindFramedPacket(tPlayer.Drain(), 0x9b, 7);
     REQUIRE(aCost.size() == 7);
     CHECK(ReadU16(&aCost[1]) == 0x17);
     int nCount = 0;

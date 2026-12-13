@@ -366,7 +366,7 @@ TEST_CASE("d2game player: interaction helpers and the unique id") {
     // CancelInteraction with nothing to cancel still sends 0x62 with unit type 6 (UNIT_COUNT).
     tPlayer.Drain();
     Player::CancelInteraction(pGame, pUnit);
-    const std::vector<uint8_t> aStop = FindPacket(tPlayer.Drain(), 0x62, 7);
+    const std::vector<uint8_t> aStop = FindFramedPacket(tPlayer.Drain(), 0x62, 7);
     REQUIRE(aStop.size() == 7);
     CHECK(aStop[1] == UNIT_COUNT);
     CHECK(ReadU32(&aStop[2]) == 0);
@@ -443,7 +443,7 @@ TEST_CASE("d2game player: a player's kill drops the victim's ear and announces t
     }
     CHECK(nEars == 1);
     // BroadcastPlayerSlain: 0x5A event 6, colour 4, the killer's class and type, victim then killer.
-    const std::vector<uint8_t> aSlain = FindPacket(tKiller.Drain(), 0x5a, 40);
+    const std::vector<uint8_t> aSlain = FindFramedPacket(tKiller.Drain(), 0x5a, 40);
     REQUIRE(aSlain.size() == 40);
     CHECK(aSlain[1] == 6);
     CHECK(aSlain[2] == 4);

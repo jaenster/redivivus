@@ -38,6 +38,17 @@ bool Interacting(D2UnitStrc * pUnit, eD2UnitType * peType = nullptr, uint32_t * 
     return bHas != 0;
 }
 
+// No 0x62 (7 bytes) in a drained stream, which the client's size rule frames to its last byte, so a
+// 0x62 byte inside another packet neither counts nor hides one past an unframed opcode.
+bool NoInteractStop(const std::vector<uint8_t> & aStream) {
+    size_t nFramed = 0;
+    for (const std::vector<uint8_t> & a : SplitPackets(aStream)) {
+        nFramed += a.size();
+    }
+    CHECK(nFramed == aStream.size());
+    return FindFramedPacket(aStream, 0x62, 7).empty();
+}
+
 }  // namespace D2GamePlayer2Interact
 
 using namespace D2GamePlayer2Interact;
@@ -63,7 +74,7 @@ TEST_CASE("d2game player: cancelling a Horadric Cube interaction closes it and t
     tPlayer.Drain();
     Player::CancelInteraction(pGame, pUnit);
     CHECK_FALSE(Interacting(pUnit));
-    const std::vector<uint8_t> aStop = FindPacket(tPlayer.Drain(), 0x62, 7);
+    const std::vector<uint8_t> aStop = FindFramedPacket(tPlayer.Drain(), 0x62, 7);
     REQUIRE(aStop.size() == 7);
     CHECK(aStop[1] == UNIT_ITEM);
     CHECK(ReadU32(&aStop[2]) == nCube);
@@ -71,14 +82,14 @@ TEST_CASE("d2game player: cancelling a Horadric Cube interaction closes it and t
     SUnit::SetInteractInfo(pUnit, UNIT_ITEM, nCube);
     Player::EndInteraction(pGame, pUnit);
     CHECK_FALSE(Interacting(pUnit));
-    CHECK(FindPacket(tPlayer.Drain(), 0x62, 7).empty());
+    CHECK(NoInteractStop(tPlayer.Drain()));
     // Any other item: both return without touching the interaction, and no 0x62 goes out.
     D2UnitStrc * pWeapon = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pUnit->pInventory, 4);
     REQUIRE(pWeapon != nullptr);
     SUnit::SetInteractInfo(pUnit, UNIT_ITEM, UnitGetId(pWeapon));
     Player::CancelInteraction(pGame, pUnit);
     CHECK(Interacting(pUnit));
-    CHECK(FindPacket(tPlayer.Drain(), 0x62, 7).empty());
+    CHECK(NoInteractStop(tPlayer.Drain()));
     Player::EndInteraction(pGame, pUnit);
     CHECK(Interacting(pUnit));
     SUnit::ClearInteractInfo(pUnit);
@@ -111,7 +122,7 @@ TEST_CASE("d2game player: ending an object interaction resets the object and cle
     Player::CancelInteraction(pGame, pUnit);
     CHECK_FALSE(Interacting(pUnit));
     CHECK(UnitGetMode(pObject) == 0);
-    const std::vector<uint8_t> aStop = FindPacket(tPlayer.Drain(), 0x62, 7);
+    const std::vector<uint8_t> aStop = FindFramedPacket(tPlayer.Drain(), 0x62, 7);
     REQUIRE(aStop.size() == 7);
     CHECK(aStop[1] == UNIT_OBJECT);
     CHECK(ReadU32(&aStop[2]) == nObject);

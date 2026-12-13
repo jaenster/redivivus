@@ -46,7 +46,7 @@ TEST_CASE("d2game player: 0x5F ignores a near position, walks to a mid one and w
         CHECK(PosOf(pUnit).y == tAt.y);
     } else {
         // 0x15 [op][type:1][guid:4][x:2][y:2][fade:1] (SendWarpXY).
-        const std::vector<uint8_t> aWarp = FindPacket(tPlayer.Drain(), 0x15, 11);
+        const std::vector<uint8_t> aWarp = FindFramedPacket(tPlayer.Drain(), 0x15, 11);
         REQUIRE(aWarp.size() == 11);
         CHECK(aWarp[1] == UNIT_PLAYER);
         CHECK(D2GamePlayersTest::ReadU32(&aWarp[2]) == UnitGetId(pUnit));
