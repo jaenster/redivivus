@@ -9,6 +9,29 @@ that it survives.
 If you are unsure, [ask on Discord](https://discord.gg/MHK2Dg9) or just open an issue. A finding
 filed in the wrong place is still a finding; it only costs a redirect.
 
+## Two branches
+
+|Branch|What it is|Where a change goes|
+|-|-|-|
+|`main`|where the game is developed: fixes, new platforms, the server|everything below, unless it is about the byte match|
+|[`byte-match`](https://github.com/jaenster/redivivus/tree/byte-match)|the byte-matched build: every function compiles with Visual C++ 2005 SP1 to the same bytes as 1.14d. It is maintained, and it carries the oracle (`asm_matching/`) and the match figures|a body that compiles to MATCH, the oracle, the match figures, the work items on <https://redivivus.app/work>; its `CONTRIBUTING.md` has the bar|
+
+### The rules on main
+
+- **Same behaviour as 1.14d.** Main plays like the shipped game. A defect of ours (a wrong type, a
+  lost value, a bad transform, a 64-bit or portability bug) is fixed directly.
+- **1.14d's own crash, memory, hang and exploit bugs are fixed outright**, with no option: an
+  out-of-bounds read, a leak, an endless loop, a packet a client can abuse.
+- **A 1.14d bug a player can see in the game is fixed behind a runtime option, default off.**
+  With the option off the game does what 1.14d does; name the option in the pull request.
+- **The wire and the save format stay 1.14d-compatible.** A 1.14d client, server and character
+  file keep working with main, and the other way around.
+
+Main does not have to compile to the original's bytes any more, but the code that is there still
+carries forms chosen for the byte match (`D2_LONG_ARG`, `_MSC_VER` guards, file-statics kept for
+their register convention). Leave those alone in an unrelated change; they are cleaned up on their
+own.
+
 ## What is generated and what is not
 
 Files that came out of the generator start with the line:
@@ -25,45 +48,24 @@ generator is not run over the published tree at all. What that means for a pull 
 |-|-|
 | **Function bodies** - pull requests welcome, under the rules below | everything under `Source/` (the module directories `Source/D2Client/`, `Source/D2Common/`, `Source/D2Game/`, `Source/Fog/`, `Source/Storm/`, ...), and `3rdparty/crashy/` |
 | **Declarations** - through Ghidra, not a pull request | names, types, struct fields, prototypes and calling conventions, wherever they are spelled: the shared headers in `Source/D2Headers/`, the global data in `Source/globals/`, the unit headers |
-| **Hand-written** - pull requests welcome | `project.json` (the module table), `Redivivus/`, `3rdparty/libbacktrace/`, `3rdparty/implibs/`, `cmake/`, `docs/`, `asm_matching/`, `tools/`, `agent/`, `CMakeLists.txt`, `.github/`, `README.md` |
+| **Hand-written** - pull requests welcome | `project.json` (the module table), `Redivivus/`, `3rdparty/libbacktrace/`, `3rdparty/implibs/`, `cmake/`, `docs/`, `tools/`, `agent/`, `CMakeLists.txt`, `.github/`, `README.md` |
 
 ## Which door
 
-### A function body that does not match the original
+### A change to a function body
 
-Pull requests that change a function body under `Source/` are welcome when the body compiles to the
-original. The bar:
+Pull requests that change a function body under `Source/` are welcome. The bar:
 
-- `oracle diff <name>` shows **MATCH** for the function (or a clear improvement: say which), and no
-  other function in the same translation unit loses MATCH. The harness is in
-  [`asm_matching/`](asm_matching/README.md).
-- **One function per commit**, its address in the message.
-- **Faithful source only.** No `noinline`/`forceinline`, `volatile`, `__assume`, inline `asm`,
-  `#pragma` or `register` to force the compiler's hand; no raw addresses; no dummy declarations or
-  padding; no temporaries that exist only to steer register allocation or instruction placement. A
-  temporary that captures a value in the order the asm evaluates it is fine, with a
-  `// steer-ok: <reason>` comment on its line saying what the asm shows.
-- Ordinary C of the period is fine: locals declared at the top of the function with a zero
-  initialiser, `static` on a function only its own file calls, `extern "C"` on a C-style API
-  group, Storm's `TRY`/`LEAVE`/`FINALLY` for a shared exit where the asm shows one.
-- **`goto` where no structured form gives the control flow.** VC8 threads jumps, so it turns
-  structured loops into flow that jumps into a loop body, and such a jump in the asm proves
-  nothing on its own. Try the structured forms first; when none of them reproduces the asm's
-  flow, a `goto` is fine, with a comment naming the jump and a `codegen-chosen: goto` trailer. A
-  shared exit or a merged tail is never that evidence, because VC8 merges tails itself; use
-  `TRY`/`FINALLY` or a plain return there.
-- House getters and the existing `FlagBit_` getters are fine where the original inlined the same
-  check; an `inline` on a same-unit callee the original inlined is fine too.
-- **Say when the form was chosen for the bytes.** When nothing but the match supports a choice
-  (a parameter order no Mac pair backs, `return 0`/`return 1` instead of returning the comparison,
-  one of two equivalent statement orders), add a trailer to the commit message:
-  `codegen-chosen: <what was chosen>`. It is not a rejection; it keeps such matches countable, so
-  they can be revisited when evidence turns up. `git log --grep=codegen-chosen` lists them.
+- It keeps to the rules on main above, and says which of them it uses: our own defect, a 1.14d
+  crash, memory, hang or exploit bug (fixed outright), or a gameplay-visible 1.14d bug (behind an
+  option, default off).
+- **One function or one fix per commit**, the function's 1.14d address in the message.
+- No raw addresses, no dummy declarations or padding; sizes and fields as below.
+- The build and the tests still pass ([docs/testing.md](docs/testing.md)).
 
-A maintainer re-verifies every body against the binary and pins it in the ratchet store before it lands,
-so it survives anything that later touches its unit. If the body only matches with a different
-name, type or prototype, that part is a declaration: send it through the door below and say so in
-the pull request.
+If the body needs a different name, type or prototype, that part is a declaration: send it through
+the door below and say so in the pull request. A body meant to compile to the original's bytes
+goes to the [`byte-match`](https://github.com/jaenster/redivivus/tree/byte-match) branch.
 
 ### Sizes and offsets
 
@@ -86,7 +88,7 @@ static_assert(sizeof(void*) != 4 || sizeof(D2GfxInfoStrc) == 0x3c, "D2GfxInfoStr
 ```
 
 A byte offset into a raw buffer (packet bytes, a file image) really is one and stays. CI runs
-`node asm_matching/lint/literal-sizes.mjs --baseline asm_matching/lint/literal-sizes.baseline.tsv`;
+`node Redivivus/tools/lint/literal-sizes.mjs --baseline Redivivus/tools/lint/literal-sizes.baseline.tsv`;
 no file may go above its count in the baseline.
 
 ### A wrong name, type, field, prototype or calling convention
@@ -137,47 +139,23 @@ carries a symbolised stack trace. Every crash so far has been a single wrong typ
 in the reconstruction, and each one fixed takes a class of others with it - so these are valuable
 reports, not noise. Do not patch around a crash; fix the wrong type or the lost value it comes from.
 
-### Build, docs, tooling, matching
+### Build, docs, tooling
 
-Ordinary pull request. See [docs/building.md](docs/building.md) for the toolchain, and
-[`asm_matching/`](asm_matching/README.md) for the byte-match harness. If a change moves the match
-figures, say what it does to them.
+Ordinary pull request. See [docs/building.md](docs/building.md) for the toolchain. The byte-match
+harness and its figures live on the [`byte-match`](https://github.com/jaenster/redivivus/tree/byte-match) branch.
 
 ### A deliberate deviation from the original
 
 Sometimes the source *should* differ from 1.14d - a string that must read "Redivivus" rather than
-"Diablo", for instance. These are accepted as pull requests and pinned like any hand-written body,
-but they are kept apart from the byte-match figures. Say plainly in the PR that this is what you
-are doing.
+"Diablo", for instance. These are accepted as pull requests and pinned like any hand-written body.
+Say plainly in the PR that this is what you are doing, and keep it off the wire and the save format.
 
 ### Work items
 
-Curated tasks are on <https://redivivus.app/work>: functions a few instructions off a byte match,
-file-statics whose register convention holds their callers back, and declaration facts, each with
-a diagnosis and a suggested approach. With the Redivivus MCP server your agent reads them with
-`list_work` and `get_work` (the brief, including the `oracle build`, `check` and `diff` lines to run).
-
-1. Claim the item first (`claim_work`), so nobody duplicates the work. A claim is a 48-hour lease,
-   renewable up to 7 days. Translation units marked "maintainers (lane ...)" on /work are being
-   worked through by the maintainers and cannot be claimed until the lane ends.
-2. Work it the way any function body is worked (see "A function body that does not match the
-   original" above): faithful source only, `oracle check` on the unit shows no lost MATCH.
-3. Open the pull request with one line per item in its description:
-
-   ```
-   Work-Item: <id>
-   ```
-
-   `pr_template {ids: [...]}` writes the whole description, with each function's status before and
-   after and the callers it unlocks that now match. The line links the pull request to the item and
-   hands it in for you as the PR's author; you can still call `submit_work` with the PR link and a
-   note. A Work-Item line naming an item someone else holds is flagged on /work, not linked.
-4. Once the merged change shows every function of the item MATCH in the published measurement, the
-   item closes on its own and counts for you. A pull request closed without merging puts the item
-   back in the pool after three days, unless you hand it in again with another one.
-
-Declaration facts (a prototype or type the original evidently had) land in Ghidra through
-`propose`, not in a pull request; put the proposal id in `submit_work`'s note.
+The curated tasks on <https://redivivus.app/work> (functions a few instructions off a byte match,
+file-statics whose register convention holds their callers back) are matching work: they land on
+the [`byte-match`](https://github.com/jaenster/redivivus/tree/byte-match) branch, whose `CONTRIBUTING.md` explains claiming and handing them in.
+Declaration facts among them land in Ghidra through `propose`, as above.
 
 ## Reading the databases yourself
 

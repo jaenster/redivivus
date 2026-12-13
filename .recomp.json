@@ -23,7 +23,7 @@
     "Mingw-w64",
     "Clang"
   ],
-  "approach": "We decompiled Game.exe in Ghidra and turned it into C++ that builds; every function compiles to the same machine code as 1.14d with Visual C++ 2005 SP1",
+  "approach": "We decompiled Game.exe in Ghidra and turned it into C++ that builds; on the byte-match branch every function compiles to the same machine code as 1.14d with Visual C++ 2005 SP1, and main develops the game from there while keeping 1.14d's behaviour, wire and save format",
   "maintainers": [
     {
       "name": "jaenster",
@@ -50,7 +50,7 @@
   ],
   "help": [
     "Ghidra typing",
-    "Matching functions to MSVC 2005",
+    "Matching functions to MSVC 2005 (the byte-match branch)",
     "The generator (TypeScript)",
     "Playing it and reporting bugs"
   ],
@@ -61,6 +61,6 @@
     "lord-of-destruction",
     "1.14d"
   ],
-  "notes": "Work started on 2021-03-26 in a private repo; this public one is a fresh history from 2026. This is the actual 1.14d Game.exe (classic and LoD are both in there) recovered as C++ source that builds, and you can play single player on Windows, and on macOS and Linux through 64-bit builds that still have rough edges. Compiled with Visual C++ 2005 SP1, the compiler Blizzard used, all 14,887 functions come out byte-identical to 1.14d (tag match-100, release v0.1.0); the statically linked C runtime and the prebuilt PKWARE library are not compiled from the tree, and data and layout still differ, so the binary as a whole is not identical. It is a single-player project; online play on Battle.net is outside its scope. Bring your own copy of the game.",
+  "notes": "Work started on 2021-03-26 in a private repo; this public one is a fresh history from 2026. This is the actual 1.14d Game.exe (classic and LoD are both in there) recovered as C++ source that builds, and you can play single player on Windows, and on macOS and Linux through 64-bit builds that still have rough edges. Compiled with Visual C++ 2005 SP1, the compiler Blizzard used, all 14,887 functions come out byte-identical to 1.14d (tag match-100, release v0.1.0; maintained on the byte-match branch, while main fixes bugs and drifts from the bytes); the statically linked C runtime and the prebuilt PKWARE library are not compiled from the tree, and data and layout still differ, so the binary as a whole is not identical. It is a single-player project; online play on Battle.net is outside its scope. Bring your own copy of the game.",
   "started": "2021-03-26"
 }

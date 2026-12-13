@@ -1,7 +1,7 @@
 # Building with Visual Studio 2026 / 2022
 
-The reference builds are the mingw-w64 g++ one (the game everybody runs) and the VC8
-oracle (byte matching). Visual Studio builds the same tree for one more reason: to
+The reference build is the mingw-w64 g++ one (the game everybody runs); the VC8 oracle
+(byte matching) is on the `byte-match` branch. Visual Studio builds the same tree for one more reason: to
 step through it in the Visual Studio debugger, with breakpoints, watches and the
 call stack on the recovered source.
 
@@ -78,5 +78,5 @@ build. The server presets do not need it.
   literals.
 - `REDIVIVUS_LOUD` is GCC-only (sanitizers, guard sections).
 
-Neither the mingw build nor the VC8 oracle is affected: the MSVC branches are under
+Neither the mingw build nor the VC8 oracle (on `byte-match`) is affected: the MSVC branches are under
 `_MSC_VER >= 1900`, and VC8 is 1400.

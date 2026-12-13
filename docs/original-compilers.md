@@ -13,7 +13,7 @@ Where that stands:
 |Compiler|What it does with the tree today|
 |-|-|
 |mingw-w64 g++ (C++17)|Builds and links the whole tree into a runnable `d2.exe`. This is the build below.|
-|Visual C++ 2005 SP1|Compiles the tree translation unit by translation unit, and every function is compared byte for byte with the shipped `Game.exe`: [asm_matching/msvc8](../asm_matching/msvc8/README.md). It does not link an executable yet.|
+|Visual C++ 2005 SP1|On the [`byte-match`](https://github.com/jaenster/redivivus/tree/byte-match) branch: compiles the tree translation unit by translation unit, and every function is compared byte for byte with the shipped `Game.exe` (`asm_matching/msvc8` there). It does not link an executable yet. Main is not kept compilable with it.|
 |Apple LLVM 4.2|Identified and reproduced on single functions; the tree does not build for the Mac yet.|
 |Visual C++ 2005 x64 (RTM)|Not an original compiler: the x64 cross compiler of the same release, used to count what stands between the tree and a 64-bit build ([below](#count-the-way-to-64-bit-with-visual-c-2005-x64)).|
 
@@ -22,7 +22,7 @@ Where that stands:
 **Compiler:** `cl.exe` 14.00.50727.762, Visual C++ 2005 with SP1. RTM (.42) matches less.
 **Linker:** `link.exe` 8.00.50727.
 
-**Flags** (each one measured, see [asm_matching/msvc8/evidence/flags.md](../asm_matching/msvc8/evidence/flags.md)):
+**Flags** (each one measured, see `asm_matching/msvc8/evidence/flags.md` on the [`byte-match`](https://github.com/jaenster/redivivus/tree/byte-match) branch):
 
 ```
 cl /nologo /c /O2 /Oy- /Ob1 /EHsc /GS /MT /W1 /D WIN32 /D NDEBUG /D _WINDOWS <file>.cpp
@@ -33,10 +33,10 @@ cl /nologo /c /O2 /Oy- /Ob1 /EHsc /GS /MT /W1 /D WIN32 /D NDEBUG /D _WINDOWS <fi
 |`/O2`|optimised release build; `/O1` matches less everywhere|
 |`/Oy-`|frame pointer kept: functions open with `push ebp; mov ebp,esp`|
 |`/Ob1`|only functions marked `inline` are inlined|
-|`/GS`|stack cookies. The client-side modules (`D2Client`, `D2Win`, `D2gfx`, `D2Sound`, the renderers, `D2Launch`, `D2Multi`, `D2MCPClient`) were built with `/GS-`; [flags.tsv](../asm_matching/msvc8/flags.tsv) has the list|
+|`/GS`|stack cookies. The client-side modules (`D2Client`, `D2Win`, `D2gfx`, `D2Sound`, the renderers, `D2Launch`, `D2Multi`, `D2MCPClient`) were built with `/GS-`; `asm_matching/msvc8/flags.tsv` on `byte-match` has the list|
 |`/MT`|the VC8 CRT linked statically; `Game.exe` imports no `MSVCR80.dll`|
 |`/EHsc`|C++ exceptions|
-|no `/GL`|the Rich header counts 12 objects built `/GL` (link-time code generation) of 524 C++ objects, so no large module was; building Fog, the executable's own Game module or crashy `/GL` matches less or no more ([flags.md](../asm_matching/msvc8/evidence/flags.md) "/GL (LTCG) per module"). The oracle can build a module `/GL` and link it `/LTCG` when evidence shows one was|
+|no `/GL`|the Rich header counts 12 objects built `/GL` (link-time code generation) of 524 C++ objects, so no large module was; building Fog, the executable's own Game module or crashy `/GL` matches less or no more (`flags.md` on `byte-match`, "/GL (LTCG) per module"). The oracle can build a module `/GL` and link it `/LTCG` when evidence shows one was|
 
 The original was linked without identical-code folding (`/OPT:NOICF`); identical small
 functions exist several times over in `Game.exe`.
@@ -44,17 +44,9 @@ functions exist several times over in `Game.exe`.
 The tree is C++17 and VC8 is a C++03 compiler, so the sources go through a line-preserving
 translation first (nested namespaces, `[[gnu::packed]]`, defaulted constructors and the like),
 with `vc8_compat.h` forced in and the oracle's shim headers ahead on the include path. The
-oracle does all of that, and runs the compiler under wine on Linux and macOS:
-
-```sh
-asm_matching/msvc8/oracle setup     # once: Game.exe 1.14d from Blizzard's patch, VC8 from Microsoft's packages (~4 GB)
-asm_matching/msvc8/oracle all       # compile every translation unit, pair the functions, compare
-asm_matching/msvc8/oracle build Source/D2Common/Environment   # recompile one source file after an edit
-asm_matching/msvc8/oracle diff <function>              # where one function differs from 1.14d
-```
-
-The objects land in `asm_matching/msvc8/build/obj/`. The full guide:
-[asm_matching/msvc8/README.md](../asm_matching/msvc8/README.md).
+oracle that does all of that, and runs the compiler under wine on Linux and macOS, is
+`asm_matching/msvc8/oracle` on the [`byte-match`](https://github.com/jaenster/redivivus/tree/byte-match) branch (`setup`, `all`, `build`,
+`diff`); its README is the full guide.
 
 ## Build with Apple LLVM 4.2 (Mac, the original compiler)
 
@@ -110,7 +102,8 @@ count does not link.
 **Getting it,** from your own copy of the Visual Studio 2005 Professional DVD image
 (`en_vs_2005_pro_dvd.iso`, MD5 `d8391b57b355def0530eceb03dc41ba4`, the image the oracle's
 setup already uses for the Platform SDK). Nothing is installed and no installer runs; no Microsoft
-file is part of this repository. With the oracle set up (`asm_matching/msvc8/oracle setup`):
+file is part of this repository. The count is part of the oracle on the [`byte-match`](https://github.com/jaenster/redivivus/tree/byte-match)
+branch; in a checkout of it, with the oracle set up (`asm_matching/msvc8/oracle setup`):
 
 ```sh
 asm_matching/msvc8/x64/setup.sh
@@ -147,7 +140,7 @@ cl /nologo /c /Zs /O2 /Oy- /Ob1 /EHsc /GS /MT /W3 /Wp64 /D WIN32 /D NDEBUG /D _W
 `x64.json` holds the source lines with C4311, with C4312 and with either (`lines`, the figure
 the README shows), and the translation units that do not compile for x64 at all. The full list
 of diagnostics is in `asm_matching/msvc8/build/x64/out/diag.tsv`. Details:
-[asm_matching/msvc8/x64/README.md](../asm_matching/msvc8/x64/README.md).
+`asm_matching/msvc8/x64/README.md` on `byte-match`.
 
 Things to know:
 

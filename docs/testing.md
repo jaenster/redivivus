@@ -139,7 +139,9 @@ A change that alters the golden file has to show the original rolling the new li
 
 The golden file is only as good as the functions that rolled it. These figures show how much of
 that code is the original's machine code byte for byte (`asm_matching/msvc8/evidence/audit.tsv`).
-`asm_matching/msvc8/oracle closure` (oracle-zig's `closure`) measures it in two ways.
+`asm_matching/msvc8/oracle closure` (oracle-zig's `closure`) measures it in two ways. Both live on
+the [`byte-match`](https://github.com/jaenster/redivivus/tree/byte-match) branch; the commands below run in a checkout of it, and the figures
+were measured there.
 
 - What the cases ran: a build with `-DCMAKE_CXX_FLAGS="-finstrument-functions
   -DD2_ENGINE_TEST_CALLS=1"` records every function entered while the cases run
