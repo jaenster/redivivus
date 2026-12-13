@@ -158,7 +158,7 @@ void OGL_DecodeSmacker(char * szSmacker, D2SmackerContextStrc * pContext, char n
     // Separate locals let the compiler reorder them, so the run is one struct.
     struct __frame0_t {
       DWORD dwFileSize;
-      uint8_t* local_770;
+      uint8_t* pFileData;
       uint8_t abImgBuf[1028];
       uint32_t nImgBpp;
       uint32_t nImgHeight;
@@ -206,20 +206,20 @@ void OGL_DecodeSmacker(char * szSmacker, D2SmackerContextStrc * pContext, char n
 
     pContext->eMode = nMode;
     if (nMode == 'p') {
-      __frame0.local_770 = 0;
+      __frame0.pFileData = 0;
       __frame0.dwFileSize = 0;
-      bFileLoadOk = Storm::Source::SFile::SFileLoadFileEx(nullptr, szSmacker, (void**)&__frame0.local_770, &__frame0.dwFileSize, 0, 3, 0);
+      bFileLoadOk = Storm::Source::SFile::SFileLoadFileEx(nullptr, szSmacker, (void**)&__frame0.pFileData, &__frame0.dwFileSize, 0, 3, 0);
       if (!bFileLoadOk) {
         pErrorAddr = Fog::Src::ErrorManager::GetInstructionPointer();
         fp_fatal("Unrecoverable internal error %08x line %d", pErrorAddr, 0xd8);
       }
-      if (!__frame0.local_770) {
+      if (!__frame0.pFileData) {
         pErrorAddr = Fog::Src::ErrorManager::GetInstructionPointer();
         fp_fatal("Unrecoverable internal error %08x line %d", pErrorAddr, 0xd9);
       }
-      if (bFileLoadOk && __frame0.local_770) {
-        nValue = Storm::Source::SBMP::SBmpDecodeImage(2, __frame0.local_770, __frame0.dwFileSize, (void*)__frame0.abImgBuf, PTR_00552b7c, 0x6db0, &nImgWidth, &__frame0.nImgHeight, &__frame0.nImgBpp);
-        Storm::Source::SMem::SMemFree(__frame0.local_770, "/Users/bclemetson/dev/diablo2/Diablo2/Source/DiabloAll/../D2OpenGL/Src/oglSmack.cpp", 0xec, 0);
+      if (bFileLoadOk && __frame0.pFileData) {
+        nValue = Storm::Source::SBMP::SBmpDecodeImage(2, __frame0.pFileData, __frame0.dwFileSize, (void*)__frame0.abImgBuf, PTR_00552b7c, 0x6db0, &nImgWidth, &__frame0.nImgHeight, &__frame0.nImgBpp);
+        Storm::Source::SMem::SMemFree(__frame0.pFileData, "/Users/bclemetson/dev/diablo2/Diablo2/Source/DiabloAll/../D2OpenGL/Src/oglSmack.cpp", 0xec, 0);
         if (nValue && nImgWidth == 0x1d4 && __frame0.nImgHeight == 0x3c && __frame0.nImgBpp == 8) {
           nValue = 0x3b;
           nRowStride = 0x1d4;

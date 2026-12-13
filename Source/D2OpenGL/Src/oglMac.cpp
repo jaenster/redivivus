@@ -280,16 +280,16 @@ BOOL OGL_MacOpenWindow(int nResolution) {
     { 0x77696e64, 0x1b }
 }; D2_STATIC_GUARD(UINT_ARRAY_ARRAY_00334b9c, "D2OpenGL::oglMac::OGL_MacOpenWindow::UINT_ARRAY_ARRAY_00334b9c");
 
-    OSStatus OVar3;
+    OSStatus nStatus;
     int nValue;
-    EventTargetRef pOVar5;
+    EventTargetRef hEventTarget;
     AGLPixelFormat pix;
-    GLenum GVar6;
+    GLenum nGlError;
     char* szError;
     int x;
     int y;
-    BOOL BVar7;
-    WindowRef pOVar8;
+    BOOL bResult;
+    WindowRef pValue;
     int height;
     CGRect rectDisplayBounds;
     GDHandle hDisplayDevice;
@@ -308,10 +308,10 @@ BOOL OGL_MacOpenWindow(int nResolution) {
       rectWindow.origin.x = (rectDisplay.size.width - rectWindow.size.width) * 0.5 + rectDisplay.origin.x;
       rectWindow.size.height = (CGFloat)INT_005e9e28;
       rectWindow.origin.y = (rectDisplay.size.height - rectWindow.size.height) * 0.5 + rectDisplay.origin.y;
-      BVar7 = 0;
-      OVar3 = HIWindowCreate(6, INT_ARRAY_00334b88, nullptr, 1, &rectWindow, &WindowRef_00552b30);
-      pOVar8 = WindowRef_00552b30;
-      if (OVar3) {
+      bResult = 0;
+      nStatus = HIWindowCreate(6, INT_ARRAY_00334b88, nullptr, 1, &rectWindow, &WindowRef_00552b30);
+      pValue = WindowRef_00552b30;
+      if (nStatus) {
         goto LAB_002e1587;
       }
       if (DAT_00552b48 == '\0') {
@@ -321,11 +321,11 @@ BOOL OGL_MacOpenWindow(int nResolution) {
           __cxa_guard_release((__guard*)&DAT_00552b48);
         }
       }
-      if (pOVar8) {
-        pOVar5 = GetWindowEventTarget(pOVar8);
-        InstallStandardEventHandler(pOVar5);
-        pOVar5 = GetWindowEventTarget(pOVar8);
-        InstallEventHandler(pOVar5, EventHandlerUPP_00552b44, 3, (EventTypeSpec*)UINT_ARRAY_ARRAY_00334b9c, nullptr, nullptr);
+      if (pValue) {
+        hEventTarget = GetWindowEventTarget(pValue);
+        InstallStandardEventHandler(hEventTarget);
+        hEventTarget = GetWindowEventTarget(pValue);
+        InstallEventHandler(hEventTarget, EventHandlerUPP_00552b44, 3, (EventTypeSpec*)UINT_ARRAY_ARRAY_00334b9c, nullptr, nullptr);
       }
 
       ShowWindow(WindowRef_00552b30);
@@ -364,37 +364,37 @@ BOOL OGL_MacOpenWindow(int nResolution) {
     }
 
     if (!pix) {
-      GVar6 = aglGetError();
-      pOVar8 = (WindowRef)aglErrorString(GVar6);
+      nGlError = aglGetError();
+      pValue = (WindowRef)aglErrorString(nGlError);
       szError = "OpenGLMacOpenWindow: *** CGLChoosePixelFormat failed. (%s)";
     } else {
-      GLboolean GVar2;
-      pOVar8 = (WindowRef)0x0;
+      GLboolean bSuccess;
+      pValue = (WindowRef)0x0;
       AGLContext_00552b34 = aglCreateContext(pix, (AGLContext)0x0);
       if (!AGLContext_00552b34) {
         szError = "OpenGLMacOpenWindow: *** aglCreateContext failed.";
       } else {
         if (DAT_00552b24 == 1) {
-          pOVar8 = (WindowRef)0x0;
-          GVar2 = aglSetFullScreen(AGLContext_00552b34, 0, 0, 0, 0);
-          if (GVar2 == '\0') {
-            GVar6 = aglGetError();
-            pOVar8 = (WindowRef)aglErrorString(GVar6);
+          pValue = (WindowRef)0x0;
+          bSuccess = aglSetFullScreen(AGLContext_00552b34, 0, 0, 0, 0);
+          if (bSuccess == '\0') {
+            nGlError = aglGetError();
+            pValue = (WindowRef)aglErrorString(nGlError);
             szError = "OpenGLMacOpenWindow: *** aglSetFullscreen-0 failed. (%s)";
             goto LAB_002e156c;
           }
         } else if (!DAT_00552b24) {
-          pOVar8 = WindowRef_00552b30;
-          GVar2 = aglSetWindowRef(AGLContext_00552b34, WindowRef_00552b30);
-          if (GVar2 == '\0') {
+          pValue = WindowRef_00552b30;
+          bSuccess = aglSetWindowRef(AGLContext_00552b34, WindowRef_00552b30);
+          if (bSuccess == '\0') {
             szError = "OpenGLMacOpenWindow: *** aglSetDrawable failed.";
             goto LAB_002e156c;
           }
         }
 
         MAC_SettleWait();
-        GVar2 = aglSetCurrentContext(AGLContext_00552b34);
-        if (GVar2 == '\0') {
+        bSuccess = aglSetCurrentContext(AGLContext_00552b34);
+        if (bSuccess == '\0') {
           szError = "OpenGLMacOpenWindow: *** aglSetCurrentContext failed.";
         } else {
           if (DAT_00552b24 == 1) {
@@ -418,13 +418,13 @@ BOOL OGL_MacOpenWindow(int nResolution) {
             glViewport(x, y, nValue, height);
           }
 
-          pOVar8 = (WindowRef)pix;
-          BVar7 = OGL_MacSetRenderer(CGDirectDisplayID_00552b2c, pix);
-          if (BVar7) {
+          pValue = (WindowRef)pix;
+          bResult = OGL_MacSetRenderer(CGDirectDisplayID_00552b2c, pix);
+          if (bResult) {
             aglDestroyPixelFormat(pix);
             (**((code**)*(void**)(uintptr_t)PTR_PTR_003961e0 + 27))();
             DAT_003ce7e8 = nResolution;
-            BVar7 = 1;
+            bResult = 1;
             goto LAB_002e1587;
           }
 
@@ -434,16 +434,16 @@ BOOL OGL_MacOpenWindow(int nResolution) {
     }
 
     LAB_002e156c:
-    Fog::Src::LogManager::LogFileWriteStringToFile(szError, pOVar8);
+    Fog::Src::LogManager::LogFileWriteStringToFile(szError, pValue);
     if (pix) {
       aglDestroyPixelFormat(pix);
     }
 
     OGL_MacCloseWindow();
-    BVar7 = 0;
+    bResult = 0;
     LAB_002e1587:
     if (*(int*)pStackGuard == nStackGuard) {
-      return BVar7;
+      return bResult;
     }
     __stack_chk_fail();
 }
@@ -697,12 +697,12 @@ void OGL_MacClearDisplayToBlack() {
       return;
     }
 
-    CGPoint CVar1 = *PTR__CGPointZero_0039638c;
+    CGPoint ptOrigin = *PTR__CGPointZero_0039638c;
     uint32_t nWidth = CGDisplayPixelsWide(CGDirectDisplayID_00552b2c);
     uint32_t nHeight = CGDisplayPixelsHigh(display);
     CGContextRef c = CGDisplayGetDrawingContext(display);
     rect_00.size.width = (float)((double)(uint32_t)nWidth);
-    rect_00.origin = CVar1;
+    rect_00.origin = ptOrigin;
     rect_00.size.height = (float)((double)(uint32_t)nHeight);
     CGContextConvertRectToUserSpace(&rectUser, c, rect_00);
     CGColorRef hBlackColor = CGColorGetConstantColor(*PTR__kCGColorBlack_00396398);
@@ -802,24 +802,24 @@ BOOL OGL_SetOption(int nOption, intptr_t nValue) {
 OSStatus OGL_MacWindowEventHandler(EventHandlerCallRef hCallRef, EventRef hEvent, void * pUserData) {
     int* hWnd;
     int nValue;
-    UInt32 UVar1 = GetEventClass(hEvent);
-    if (UVar1 != 0x77696e64) {
-      void* pvVar2;
-      pvVar2 = Fog::Src::ErrorManager::GetInstructionPointer();
-      fp_fatal("Unrecoverable internal error %08x line %d", pvVar2, 0x136);
+    UInt32 dwEventId = GetEventClass(hEvent);
+    if (dwEventId != 0x77696e64) {
+      void* pErrorAddr;
+      pErrorAddr = Fog::Src::ErrorManager::GetInstructionPointer();
+      fp_fatal("Unrecoverable internal error %08x line %d", pErrorAddr, 0x136);
     }
 
-    UVar1 = GetEventKind(hEvent);
+    dwEventId = GetEventKind(hEvent);
     OSStatus nStatus = -0x2692;
-    if (UVar1 == 0x1b) {
+    if (dwEventId == 0x1b) {
       SetPortWindowPort(WindowRef_00552b30);
       SHORT_ARRAY_00552b38[0] = 0;
       SHORT_ARRAY_00552b38[1] = 0;
       LocalToGlobal((Point*)SHORT_ARRAY_00552b38);
-    } else if (UVar1 == 0x4b) {
+    } else if (dwEventId == 0x4b) {
       MAC_OnWindowZoom();
       nStatus = 0;
-    } else if (UVar1 == 0x48) {
+    } else if (dwEventId == 0x48) {
       hWnd = (int*)D2gfx::D2GFX::GetHwnd();
       SendMessageA(hWnd, 0x10, 0, 0);
       nStatus = 0;

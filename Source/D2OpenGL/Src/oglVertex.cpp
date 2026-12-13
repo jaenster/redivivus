@@ -236,11 +236,11 @@ void OGL_InitTileVertices() {
 
 // 1.14d mac: 002e4ae1
 BOOL OGL_DrawShadowTile(D2TileLibraryEntryStrc * pTile, int nX, int nY, int nDrawMode, int nScreenPanels) {
-    // Frame slots -24..-16 are ONE object: &local_18 is passed out and the callee reaches the rest by byte offset.
+    // Frame slots -24..-16 are ONE object: &nScreenY is passed out and the callee reaches the rest by byte offset.
     // Separate locals let the compiler reorder them, so the run is one struct.
     struct __frame0_t {
-      int local_18;
-      int local_14;
+      int nScreenY;
+      int nScreenX;
     };
     static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 8, "frame group __frame0_t must reproduce the Ghidra frame layout");
     __frame0_t __frame0;
@@ -376,18 +376,18 @@ BOOL OGL_DrawShadowTile(D2TileLibraryEntryStrc * pTile, int nX, int nY, int nDra
           nCount = nIter - 0x38000 + nPosY;
           nWorldDelta = (nOffsetY * 4 + nOffset * -2) * 0x8000;
           nOffset = nPosX + 0x18000 + nWorldDelta;
-          OGL_AdjustPerspectivePosition(nCount, nOffset, 0, &__frame0.local_14, &__frame0.local_18);
-          D2OGLVertexStrc_ARRAY_ARRAY_00552c94[0][0].fX = (float)__frame0.local_14;
-          D2OGLVertexStrc_ARRAY_ARRAY_00552c94[0][0].fY = (float)(*pnScreenHeight - __frame0.local_18);
-          OGL_AdjustPerspectivePosition(nIter - 0x18000 + nPosY, nPosX + 0x38000 + nWorldDelta, 0, &__frame0.local_14, &__frame0.local_18);
-          D2OGLVertexStrc_ARRAY_ARRAY_00552c94[4][0].fX = (float)__frame0.local_14;
-          D2OGLVertexStrc_ARRAY_ARRAY_00552c94[4][0].fY = (float)(*pnScreenHeight - __frame0.local_18);
-          OGL_AdjustPerspectivePosition(nIter - 0x8000 + nPosY, nPosX + 0x28000 + nWorldDelta, 0, &__frame0.local_14, &__frame0.local_18);
-          D2OGLVertexStrc_ARRAY_ARRAY_00552c94[4][2].fX = (float)__frame0.local_14;
-          D2OGLVertexStrc_ARRAY_ARRAY_00552c94[4][2].fY = (float)(*pnScreenHeight - __frame0.local_18);
-          OGL_AdjustPerspectivePosition(nPosY + nIter - 0x28000, (nWorldDelta | 0x8000) + nPosX, 0, &__frame0.local_14, &__frame0.local_18);
-          D2OGLVertexStrc_ARRAY_ARRAY_00552c94[0][2].fX = (float)__frame0.local_14;
-          D2OGLVertexStrc_ARRAY_ARRAY_00552c94[0][2].fY = (float)(*pnScreenHeight - __frame0.local_18);
+          OGL_AdjustPerspectivePosition(nCount, nOffset, 0, &__frame0.nScreenX, &__frame0.nScreenY);
+          D2OGLVertexStrc_ARRAY_ARRAY_00552c94[0][0].fX = (float)__frame0.nScreenX;
+          D2OGLVertexStrc_ARRAY_ARRAY_00552c94[0][0].fY = (float)(*pnScreenHeight - __frame0.nScreenY);
+          OGL_AdjustPerspectivePosition(nIter - 0x18000 + nPosY, nPosX + 0x38000 + nWorldDelta, 0, &__frame0.nScreenX, &__frame0.nScreenY);
+          D2OGLVertexStrc_ARRAY_ARRAY_00552c94[4][0].fX = (float)__frame0.nScreenX;
+          D2OGLVertexStrc_ARRAY_ARRAY_00552c94[4][0].fY = (float)(*pnScreenHeight - __frame0.nScreenY);
+          OGL_AdjustPerspectivePosition(nIter - 0x8000 + nPosY, nPosX + 0x28000 + nWorldDelta, 0, &__frame0.nScreenX, &__frame0.nScreenY);
+          D2OGLVertexStrc_ARRAY_ARRAY_00552c94[4][2].fX = (float)__frame0.nScreenX;
+          D2OGLVertexStrc_ARRAY_ARRAY_00552c94[4][2].fY = (float)(*pnScreenHeight - __frame0.nScreenY);
+          OGL_AdjustPerspectivePosition(nPosY + nIter - 0x28000, (nWorldDelta | 0x8000) + nPosX, 0, &__frame0.nScreenX, &__frame0.nScreenY);
+          D2OGLVertexStrc_ARRAY_ARRAY_00552c94[0][2].fX = (float)__frame0.nScreenX;
+          D2OGLVertexStrc_ARRAY_ARRAY_00552c94[0][2].fY = (float)(*pnScreenHeight - __frame0.nScreenY);
           if (fMinX <= D2OGLVertexStrc_ARRAY_ARRAY_00552c94[0][0].fX && D2OGLVertexStrc_ARRAY_ARRAY_00552c94[0][0].fX < fMaxX && 47.0 <= D2OGLVertexStrc_ARRAY_ARRAY_00552c94[0][0].fY && D2OGLVertexStrc_ARRAY_ARRAY_00552c94[0][0].fY < fScreenHeight || fMinX <= D2OGLVertexStrc_ARRAY_ARRAY_00552c94[4][0].fX && D2OGLVertexStrc_ARRAY_ARRAY_00552c94[4][0].fX < fMaxX && 47.0 <= D2OGLVertexStrc_ARRAY_ARRAY_00552c94[4][0].fY && D2OGLVertexStrc_ARRAY_ARRAY_00552c94[4][0].fY < fScreenHeight || fMinX <= D2OGLVertexStrc_ARRAY_ARRAY_00552c94[4][2].fX && D2OGLVertexStrc_ARRAY_ARRAY_00552c94[4][2].fX < fMaxX && 47.0 <= D2OGLVertexStrc_ARRAY_ARRAY_00552c94[4][2].fY && D2OGLVertexStrc_ARRAY_ARRAY_00552c94[4][2].fY < fScreenHeight || D2OGLVertexStrc_ARRAY_ARRAY_00552c94[0][2].fY < fScreenHeight && D2OGLVertexStrc_ARRAY_ARRAY_00552c94[0][2].fX < fMaxX && fMinX <= D2OGLVertexStrc_ARRAY_ARRAY_00552c94[0][2].fX && 47.0 <= D2OGLVertexStrc_ARRAY_ARRAY_00552c94[0][2].fY) {
             OGL_BindWallBlockTexture(pTile->pSubTiles + nValue);
             nPosY = 0;
@@ -398,9 +398,9 @@ BOOL OGL_DrawShadowTile(D2TileLibraryEntryStrc * pTile, int nX, int nY, int nDra
               nY_00 = nOffset;
               pfColumnY = pfRowY;
               do {
-                OGL_AdjustPerspectivePosition(nOffsetY, nY_00, 0, &__frame0.local_14, &__frame0.local_18);
-                *pfColumnY = (float)(*pnScreenHeight - __frame0.local_18);
-                ((D2OGLVertexStrc*)(pfColumnY - 1))->fX = (float)__frame0.local_14 + fOffsetX;
+                OGL_AdjustPerspectivePosition(nOffsetY, nY_00, 0, &__frame0.nScreenX, &__frame0.nScreenY);
+                *pfColumnY = (float)(*pnScreenHeight - __frame0.nScreenY);
+                ((D2OGLVertexStrc*)(pfColumnY - 1))->fX = (float)__frame0.nScreenX + fOffsetX;
                 nOffsetY += 0x8000;
                 nY_00 += -0x8000;
                 pfColumnY += 6;
@@ -502,12 +502,12 @@ BOOL OGL_DrawTransWallTile(D2TileLibraryEntryStrc * pTile, int nX, int nY, D2Gfx
 // Named from the Mac body: no Windows 1.14d twin (inlined there or Mac-only); description checked against this decompilation.
 // 1.14d mac: 002e547c
 BOOL OGL_DrawWallTileBlocks(D2TileLibraryEntryStrc * pTile, int nX, int nY, D2GfxLightStrc * pLight, BYTE nAlpha, int nScreenPanels) {
-    // Frame slots -28..-16 are ONE object: &local_1c is passed out and the callee reaches the rest by byte offset.
+    // Frame slots -28..-16 are ONE object: &nScreenY is passed out and the callee reaches the rest by byte offset.
     // Separate locals let the compiler reorder them, so the run is one struct.
     struct __frame0_t {
-      int local_1c;
-      int local_18;
-      int local_14;
+      int nScreenY;
+      int nScreenX;
+      int nStackGuard;
     };
     static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 12, "frame group __frame0_t must reproduce the Ghidra frame layout");
     __frame0_t __frame0;
@@ -537,7 +537,7 @@ BOOL OGL_DrawWallTileBlocks(D2TileLibraryEntryStrc * pTile, int nX, int nY, D2Gf
     // Three separate locals left the middle and right reads to whatever the compiler put beside the first.
     D2GfxLightStrc aColumnLight[3];
     float fMinX;
-    __frame0.local_14 = *(int*)PTR____stack_chk_guard_003961fc;
+    __frame0.nStackGuard = *(int*)PTR____stack_chk_guard_003961fc;
     BOOL bResult = 0;
     BOOL bValue = SPRITECACHE_EnsureSpriteLoaded(pTile);
     if (bValue) {
@@ -657,20 +657,20 @@ BOOL OGL_DrawWallTileBlocks(D2TileLibraryEntryStrc * pTile, int nX, int nY, D2Gf
             nY_00 = D2OGLWallCornerStrc_ARRAY_ARRAY_003ce7fc[nDirection][nColumn].nY + nY * 0x2000;
             nOffset = D2OGLWallCornerStrc_ARRAY_ARRAY_003ce7fc[nDirection][nColumn + 1].nZ;
             nPosX = D2OGLWallCornerStrc_ARRAY_ARRAY_003ce7fc[nDirection][nColumn].nZ - nIndex;
-            OGL_AdjustPerspectivePosition(nCornerX, nY_00, nPosX, &__frame0.local_18, &__frame0.local_1c);
+            OGL_AdjustPerspectivePosition(nCornerX, nY_00, nPosX, &__frame0.nScreenX, &__frame0.nScreenY);
             pnValue = (&INT_005e9e28);
-            D2OGLVertexStrc_ARRAY_ARRAY_00552c94[0][0].fX = (float)__frame0.local_18;
-            D2OGLVertexStrc_ARRAY_ARRAY_00552c94[0][0].fY = (float)(INT_005e9e28 - __frame0.local_1c);
-            OGL_AdjustPerspectivePosition(nCornerX, nY_00, nPosX - 0x20, &__frame0.local_18, &__frame0.local_1c);
-            D2OGLVertexStrc_ARRAY_ARRAY_00552c94[4][0].fX = (float)__frame0.local_18;
-            D2OGLVertexStrc_ARRAY_ARRAY_00552c94[4][0].fY = (float)(*pnValue - __frame0.local_1c);
+            D2OGLVertexStrc_ARRAY_ARRAY_00552c94[0][0].fX = (float)__frame0.nScreenX;
+            D2OGLVertexStrc_ARRAY_ARRAY_00552c94[0][0].fY = (float)(INT_005e9e28 - __frame0.nScreenY);
+            OGL_AdjustPerspectivePosition(nCornerX, nY_00, nPosX - 0x20, &__frame0.nScreenX, &__frame0.nScreenY);
+            D2OGLVertexStrc_ARRAY_ARRAY_00552c94[4][0].fX = (float)__frame0.nScreenX;
+            D2OGLVertexStrc_ARRAY_ARRAY_00552c94[4][0].fY = (float)(*pnValue - __frame0.nScreenY);
             nOffset -= nIndex;
-            OGL_AdjustPerspectivePosition(nNextX, nNextY, nOffset - 0x20, &__frame0.local_18, &__frame0.local_1c);
-            D2OGLVertexStrc_ARRAY_ARRAY_00552c94[4][2].fX = (float)__frame0.local_18;
-            D2OGLVertexStrc_ARRAY_ARRAY_00552c94[4][2].fY = (float)(*pnValue - __frame0.local_1c);
-            OGL_AdjustPerspectivePosition(nNextX, nNextY, nOffset, &__frame0.local_18, &__frame0.local_1c);
-            D2OGLVertexStrc_ARRAY_ARRAY_00552c94[0][2].fX = (float)__frame0.local_18;
-            D2OGLVertexStrc_ARRAY_ARRAY_00552c94[0][2].fY = (float)(*pnValue - __frame0.local_1c);
+            OGL_AdjustPerspectivePosition(nNextX, nNextY, nOffset - 0x20, &__frame0.nScreenX, &__frame0.nScreenY);
+            D2OGLVertexStrc_ARRAY_ARRAY_00552c94[4][2].fX = (float)__frame0.nScreenX;
+            D2OGLVertexStrc_ARRAY_ARRAY_00552c94[4][2].fY = (float)(*pnValue - __frame0.nScreenY);
+            OGL_AdjustPerspectivePosition(nNextX, nNextY, nOffset, &__frame0.nScreenX, &__frame0.nScreenY);
+            D2OGLVertexStrc_ARRAY_ARRAY_00552c94[0][2].fX = (float)__frame0.nScreenX;
+            D2OGLVertexStrc_ARRAY_ARRAY_00552c94[0][2].fY = (float)(*pnValue - __frame0.nScreenY);
             if (fMinX <= D2OGLVertexStrc_ARRAY_ARRAY_00552c94[0][0].fX && D2OGLVertexStrc_ARRAY_ARRAY_00552c94[0][0].fX < fMaxX && 47.0 <= D2OGLVertexStrc_ARRAY_ARRAY_00552c94[0][0].fY && D2OGLVertexStrc_ARRAY_ARRAY_00552c94[0][0].fY < fScreenHeight || fMinX <= D2OGLVertexStrc_ARRAY_ARRAY_00552c94[4][0].fX && D2OGLVertexStrc_ARRAY_ARRAY_00552c94[4][0].fX < fMaxX && 47.0 <= D2OGLVertexStrc_ARRAY_ARRAY_00552c94[4][0].fY && D2OGLVertexStrc_ARRAY_ARRAY_00552c94[4][0].fY < fScreenHeight || fMinX <= D2OGLVertexStrc_ARRAY_ARRAY_00552c94[4][2].fX && D2OGLVertexStrc_ARRAY_ARRAY_00552c94[4][2].fX < fMaxX && 47.0 <= D2OGLVertexStrc_ARRAY_ARRAY_00552c94[4][2].fY && D2OGLVertexStrc_ARRAY_ARRAY_00552c94[4][2].fY < fScreenHeight || D2OGLVertexStrc_ARRAY_ARRAY_00552c94[0][2].fY < fScreenHeight && D2OGLVertexStrc_ARRAY_ARRAY_00552c94[0][2].fX < fMaxX && fMinX <= D2OGLVertexStrc_ARRAY_ARRAY_00552c94[0][2].fX && 47.0 <= D2OGLVertexStrc_ARRAY_ARRAY_00552c94[0][2].fY) {
               aColumnLight[0] = pLight[nColumn];
               aColumnLight[2] = pLight[nColumn + 1];
@@ -679,18 +679,18 @@ BOOL OGL_DrawWallTileBlocks(D2TileLibraryEntryStrc * pTile, int nX, int nY, D2Gf
               nColumn = 0;
               do {
                 if ((nColumn | 4) != 4) {
-                  OGL_AdjustPerspectivePosition(nCornerX, nY_00, nPosX + nColumn * -8, &__frame0.local_18, &__frame0.local_1c);
-                  D2OGLVertexStrc_ARRAY_ARRAY_00552c94[nColumn][0].fX = (float)__frame0.local_18;
+                  OGL_AdjustPerspectivePosition(nCornerX, nY_00, nPosX + nColumn * -8, &__frame0.nScreenX, &__frame0.nScreenY);
+                  D2OGLVertexStrc_ARRAY_ARRAY_00552c94[nColumn][0].fX = (float)__frame0.nScreenX;
                   pnValue = (&INT_005e9e28);
-                  D2OGLVertexStrc_ARRAY_ARRAY_00552c94[nColumn][0].fY = (float)(INT_005e9e28 - __frame0.local_1c);
-                  OGL_AdjustPerspectivePosition(nNextX, nNextY, nOffset + nColumn * -8, &__frame0.local_18, &__frame0.local_1c);
-                  D2OGLVertexStrc_ARRAY_ARRAY_00552c94[nColumn][2].fX = (float)__frame0.local_18;
-                  D2OGLVertexStrc_ARRAY_ARRAY_00552c94[nColumn][2].fY = (float)(*pnValue - __frame0.local_1c);
+                  D2OGLVertexStrc_ARRAY_ARRAY_00552c94[nColumn][0].fY = (float)(INT_005e9e28 - __frame0.nScreenY);
+                  OGL_AdjustPerspectivePosition(nNextX, nNextY, nOffset + nColumn * -8, &__frame0.nScreenX, &__frame0.nScreenY);
+                  D2OGLVertexStrc_ARRAY_ARRAY_00552c94[nColumn][2].fX = (float)__frame0.nScreenX;
+                  D2OGLVertexStrc_ARRAY_ARRAY_00552c94[nColumn][2].fY = (float)(*pnValue - __frame0.nScreenY);
                 }
 
-                OGL_AdjustPerspectivePosition(nNextX + nCornerX >> 1, nNextY + nY_00 >> 1, (nOffset + nPosX >> 1) + nColumn * -8, &__frame0.local_18, &__frame0.local_1c);
-                D2OGLVertexStrc_ARRAY_ARRAY_00552c94[nColumn][1].fX = (float)__frame0.local_18;
-                D2OGLVertexStrc_ARRAY_ARRAY_00552c94[nColumn][1].fY = (float)(INT_005e9e28 - __frame0.local_1c);
+                OGL_AdjustPerspectivePosition(nNextX + nCornerX >> 1, nNextY + nY_00 >> 1, (nOffset + nPosX >> 1) + nColumn * -8, &__frame0.nScreenX, &__frame0.nScreenY);
+                D2OGLVertexStrc_ARRAY_ARRAY_00552c94[nColumn][1].fX = (float)__frame0.nScreenX;
+                D2OGLVertexStrc_ARRAY_ARRAY_00552c94[nColumn][1].fY = (float)(INT_005e9e28 - __frame0.nScreenY);
                 nIndex = 0;
                 pVertex = (D2OGLVertexStrc*)&D2OGLVertexStrc_ARRAY_ARRAY_00552c94[nColumn][0].fX;
                 do {
@@ -738,7 +738,7 @@ BOOL OGL_DrawWallTileBlocks(D2TileLibraryEntryStrc * pTile, int nX, int nY, D2Gf
         }
       }
     }
-    if (*(int*)PTR____stack_chk_guard_003961fc == __frame0.local_14) {
+    if (*(int*)PTR____stack_chk_guard_003961fc == __frame0.nStackGuard) {
       return bResult;
     }
 

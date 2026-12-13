@@ -360,13 +360,13 @@ void OGL_DrawSolidRect(RECT * pRect, BYTE nPaletteIndex) {
 
 // 1.14d mac: 002e0757
 void OGL_DrawSolidSquare(POINT * pPoint, BYTE nSize, BYTE nPaletteIndex) {
-    // Frame slots -36..-20 are ONE object: &local_24 is passed out and the callee reaches the rest by byte offset.
+    // Frame slots -36..-20 are ONE object: &nLeft is passed out and the callee reaches the rest by byte offset.
     // Separate locals let the compiler reorder them, so the run is one struct.
     struct __frame0_t {
-      int local_24;
-      int local_20;
-      int local_1c;
-      int local_18;
+      int nLeft;
+      int nTop;
+      int nRight;
+      int nBottom;
     };
     static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 16, "frame group __frame0_t must reproduce the Ghidra frame layout");
     __frame0_t __frame0;
@@ -375,8 +375,8 @@ void OGL_DrawSolidSquare(POINT * pPoint, BYTE nSize, BYTE nPaletteIndex) {
     }
 
     uint32_t nHalfSize = (uint32_t)(uint8_t)(nSize - 1);
-    SetRect(&__frame0.local_24, pPoint->x - nHalfSize, pPoint->y - nHalfSize, nHalfSize + 1 + pPoint->x, nHalfSize + 1 + pPoint->y);
-    OGL_DrawSolidRectEx(__frame0.local_24, __frame0.local_20, __frame0.local_1c, __frame0.local_18, nPaletteIndex, DRAW_SOLID);
+    SetRect(&__frame0.nLeft, pPoint->x - nHalfSize, pPoint->y - nHalfSize, nHalfSize + 1 + pPoint->x, nHalfSize + 1 + pPoint->y);
+    OGL_DrawSolidRectEx(__frame0.nLeft, __frame0.nTop, __frame0.nRight, __frame0.nBottom, nPaletteIndex, DRAW_SOLID);
 }
 
 // 1.14d mac: 002e07d5
