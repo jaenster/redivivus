@@ -332,7 +332,7 @@ char * __stdcall GetLocalIp() {
       hSocket = socket(2, 2, 0);
       if (hSocket != -1) {
         /* u_short netshort for ntohs */ connectAddr.sin_family = 2;
-        connectAddr.sin_port = ntohs(7);
+        connectAddr.sin_port = htons(7);
         /* char * cp for inet_addr */ connectAddr.sin_addr = inet_addr("24.105.29.30");
         /* int namelen for connect */ /* sockaddr * name for connect */ /* SOCKET s for connect */ nResult = connect(hSocket, (sockaddr*)&connectAddr, 0x10);
         if (nResult != -1) {
