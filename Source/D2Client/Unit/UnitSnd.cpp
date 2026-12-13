@@ -2568,7 +2568,7 @@ static D2MonSoundsTxt * sTxtGetSoundIdLineFromUnit(D2UnitStrc * pUnit) {
     D2MonSoundsTxt* pMonSoundsResult;
     BOOL BVar1;
     D2SuperUniquesTxt* pSuperUniquesTxt;
-    int32_t iVar2;
+    int32_t bMinion;
     D2MonStatsTxt* pMonStatsTxt;
     D2MonSoundsTxt* pUMonSoundsLine;
     if (!pUnit) {
@@ -2595,8 +2595,8 @@ static D2MonSoundsTxt * sTxtGetSoundIdLineFromUnit(D2UnitStrc * pUnit) {
 
         BVar1 = Monster::IsMonsterUnique(pUnit);
         if (!BVar1) {
-          iVar2 = Monster::IsMonsterMinion(pUnit);
-          if (!iVar2) {
+          bMinion = Monster::IsMonsterMinion(pUnit);
+          if (!bMinion) {
             pMonSoundsResult = D2Common::DATATBLS::MonsterTbls::GetMonSoundsTxtRecord(nMonStatsId);
             return pMonSoundsResult;
           }
@@ -2836,9 +2836,9 @@ int32_t __fastcall GetMissileSound(D2UnitStrc * pUnit, int32_t nSound) {
     }
 
     int nSoundId = Sound::SoundHdr::GetSoundGroupStartIndex(nSound);
-    uint8_t bVar1 = Sound::SoundHdr::GetSoundGroupSize(nSoundId);
+    uint8_t nSoundGroupSizeByte = Sound::SoundHdr::GetSoundGroupSize(nSoundId);
     D2SoundListNodeStrc* pSfxNode = pUnit->uSideData.pClientSide.pUnitSfxData;
-    int nSoundGroupSize = (int)bVar1;
+    int nSoundGroupSize = (int)nSoundGroupSizeByte;
     while (true) {
       if (!pSfxNode) {
         return 0;
@@ -3569,13 +3569,13 @@ void __fastcall UpdateUnitSfxOnModeChange(D2UnitStrc * pUnit) {
       return;
     }
 
-    uint32_t uVar1 = sGetSfxTicks(pUnit);
-    if (!(nCurrentTick - uVar1 >= nNeuTime)) {
+    uint32_t nSfxTicks = sGetSfxTicks(pUnit);
+    if (!(nCurrentTick - nSfxTicks >= nNeuTime)) {
       return;
     }
 
-    uVar1 = sGetSfxAsyncTicks(pUnit);
-    if (!(nCurrentTick - uVar1 >= nNeuTime)) {
+    nSfxTicks = sGetSfxAsyncTicks(pUnit);
+    if (!(nCurrentTick - nSfxTicks >= nNeuTime)) {
       return;
     }
 

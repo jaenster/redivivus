@@ -1957,7 +1957,7 @@ uint8_t __stdcall GetWeaponTypeForAnimation(D2UnitStrc * pPlayerUnit, D2UnitStrc
 // Client-side handler for a player-death message (msg ptr arg: type byte at +1, dead-unit GUID at +2, killer GUID at +6). Locates the dead player unit; if inactive sets its anim mode to Death. If the dead unit is the local player, finds the killer unit, makes the corpse non-colliding (width 5), and copies the dead unit's position/facing onto the corpse. Then walks the dead unit's inventory unequipping each equipped (grid type 3) item: swaps primary weapon, clears weapon anim mode flags, removes item stats, reloads the unit COF, and drops the item from the client object table.
 // 1.14d mac: 001229d4
 void __fastcall HandlePlayerDeath(D2SCmdSynchDeadBodyStrc * pDeathMsg) {
-    uint8_t bVar1;
+    uint8_t nWeaponType;
     eD2BodyLoc eBodyLoc;
     uint8_t nDirection;
     int32_t nTmpPos;
@@ -2011,8 +2011,8 @@ void __fastcall HandlePlayerDeath(D2SCmdSynchDeadBodyStrc * pDeathMsg) {
       if (nTmpPos == 3) {
         pItem = D2Common::INVENTORY::Inventory::GetCarriedItem(pItem);
         D2Common::INVENTORY::Inventory::SwapPrimaryWeaponOnRemoval(pInventory, pItem);
-        bVar1 = GetWeaponTypeForAnimation(pUnit, pItem);
-        Engine::Gfx::ClearAllModeFlags(pUnit, (uint32_t)bVar1);
+        nWeaponType = GetWeaponTypeForAnimation(pUnit, pItem);
+        Engine::Gfx::ClearAllModeFlags(pUnit, (uint32_t)nWeaponType);
         pItemOwner = D2Common::INVENTORY::Inventory::RemoveItem(pInventory, pItem);
         if (!pItemOwner) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xac8);

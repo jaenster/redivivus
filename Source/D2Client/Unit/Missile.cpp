@@ -1621,7 +1621,7 @@ void __fastcall CreateMultiShatter(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, eMis
 void __fastcall CreateSubWithSound(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, eMissilesId nMissileId, int nGameFrame, int32_t nLevel) {
     int nPosX;
     int nSpawnCountByLevel;
-    int32_t uVar1;
+    int32_t nValue;
     D2SkillArgStrc sSkillArg;
     D2MissilesTxt* pMissileTxt = (int)nMissileId >= 0 && (int)nMissileId < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMissiles + nMissileId : nullptr;
     if (!pMissileTxt) {

@@ -335,14 +335,14 @@ BOOL __fastcall CheckAutoLight(D2UnitStrc * pUnit, int32_t bSkipCofLoad) {
 // Initialises a newly-created object unit: allocates and zeroes a D2UnitDataObjectStrc, links the Objects.txt record, sets UNITFLAG_TARGETABLE/CANBEATTACKED/PREDRAW/DRAWSHADOW from txt flags for the initial anim mode, initialises the static collision path, adds the unit to the room, and sets up auto-lighting (or explicit RGB light from txt). Special-cases class 0x3B (town portal) and 0x3C (portal to Tristram/Stony Field) to store the destination level id.
 // 1.14d mac: 0011ef78
 void __fastcall AllocObjectData(D2UnitStrc * pUnit, D2RoomStrc * pRoom, int32_t nXPos, int32_t nYPos, int32_t nClassId, uint8_t nInitMode) {
-    uD2UnitMode uVar1;
+    uD2UnitMode uUnitMode;
     eAct nAct;
     bool bAutoLightResult;
     eD2LevelId eLevelId;
     BOOL nAutoLightResult;
-    *(uint32_t*)(char*)&uVar1.ePlayerMode = (uint8_t)nInitMode;
+    *(uint32_t*)(char*)&uUnitMode.ePlayerMode = (uint8_t)nInitMode;
     pUnit->uSideData.pClientSide.pLight = 0;
-    pUnit->eAnimMode = uVar1;
+    pUnit->eAnimMode = uUnitMode;
     D2UnitDataObjectStrc* pObjectData = D2_NEW_AT(D2UnitDataObjectStrc, ".\\UNIT\\Object.cpp", 0x76);
     pUnit->pUnitData.pUnitDataObject = pObjectData;
     memset(pObjectData, 0, sizeof(*pObjectData));
@@ -1073,20 +1073,20 @@ bool __fastcall ClientFuncTimedSpecial1Every7To12s(D2UnitStrc * pUnit) {
 bool __fastcall ClientFuncTimedSpecial1Or2Every23To33s(D2UnitStrc * pUnit) {
     D2ObjectsTxt* pDVar1;
     uint32_t DVar2;
-    int32_t iVar4;
+    int32_t nValue;
     DWORD DVar3 = GetTickCount();
     if (pUnit->dwTickCount < DVar3) {
       D2SeedStrc* pSeed;
       pSeed = &pUnit->sSeed;
-      iVar4 = D2Game::Seed::RollRange(pSeed, 23000, 33000);
-      pUnit->dwTickCount = iVar4 + DVar3;
+      nValue = D2Game::Seed::RollRange(pSeed, 23000, 33000);
+      pUnit->dwTickCount = nValue + DVar3;
       pUnit->nGfxCurrentFrame = (uint32_t)pUnit->pUnitData.pUnitDataObject->pTxtObjectsLine->Start[5];
       DVar2 = D2_SeedRoll(pSeed);
       if (DVar2 & 1) {
-        iVar4 = 3;
+        nValue = 3;
         D2Common::Units::ChangeAnimMode(pUnit, 3);
       } else {
-        iVar4 = 4;
+        nValue = 4;
         D2Common::Units::ChangeAnimMode(pUnit, 4);
       }
 
@@ -1435,9 +1435,9 @@ void __fastcall SetObjectDataOwnerName(D2UnitStrc * pUnit, char * szOwnerName) {
 void __fastcall UpdateAndExecuteClient(D2UnitStrc * pUnit) {
     sUpdateAnimation(pUnit);
     if (pUnit->pUnitData.pUnitDataObject->pTxtObjectsLine->ClientFn > OBJCLIENTFN_RANDOM_IDLE_ANIM_SFX) {
-      bool bVar1;
-      bVar1 = ExecuteClientFunc(pUnit);
-      if (!bVar1) {
+      bool bExecuted;
+      bExecuted = ExecuteClientFunc(pUnit);
+      if (!bExecuted) {
         return;
       }
     }

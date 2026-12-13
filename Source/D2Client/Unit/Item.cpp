@@ -354,8 +354,8 @@ static D2UnitStrc * __stdcall sCreateItemFromBodyPacket(uint16_t nItemX, uint16_
 }
 
 BOOL __fastcall CanUseSkill(D2UnitStrc * pUnit, D2SkillStrc * pSkill) {
-    int32_t iVar1 = PlrSkills::CanUseSkillCheck(pUnit, pSkill);
-    switch (iVar1) {
+    int32_t nResult = PlrSkills::CanUseSkillCheck(pUnit, pSkill);
+    switch (nResult) {
       case 2:
         case 7:
           {
@@ -789,8 +789,8 @@ void __fastcall SetAnimModeAndPlace(D2UnitStrc * pUnit, D2RoomStrc * pRoom, int3
     int t2_c3 = UnitGetId(pUnit);
     D2StatListExStrc* pStatsEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(nullptr, 0x40, 0, UNIT_ITEM, t2_c3);
     D2Common::Stats::StatsEx::AttachStatListToUnit(pUnit, pStatsEx, 1);
-    int32_t iVar1 = D2Common::ITEMS::Items::GetItemsTxtHasInv(pUnit);
-    if (!(iVar1 && !pUnit->pInventory)) {
+    int32_t bHasInv = D2Common::ITEMS::Items::GetItemsTxtHasInv(pUnit);
+    if (!(bHasInv && !pUnit->pInventory)) {
       return;
     }
 
@@ -800,8 +800,8 @@ void __fastcall SetAnimModeAndPlace(D2UnitStrc * pUnit, D2RoomStrc * pRoom, int3
 // 1.14d mac: 00100c95
 void __fastcall FreeItemUnit(D2UnitStrc * pUnit) {
     Engine::Gfx::FreeGfxInfo(pUnit);
-    int32_t iVar1 = D2Common::ITEMS::Items::GetItemsTxtHasInv(pUnit);
-    if (iVar1) {
+    int32_t bHasInv = D2Common::ITEMS::Items::GetItemsTxtHasInv(pUnit);
+    if (bHasInv) {
       CUnit::FreeInventory(pUnit, 0);
       D2Common::INVENTORY::Inventory::FreeInventory(pUnit->pInventory);
       pUnit->pInventory = 0;
@@ -956,10 +956,10 @@ static void __stdcall sRemoveEquippedItemForSwap(D2UnitStrc * pItem, D2UnitStrc 
     eD2BodyLoc eBodyLoc = D2Common::ITEMS::Items::GetBodyLocation(pItem);
     uint32_t nBodyLocIdx = (uint32_t)eBodyLoc;
     if (nBodyLocIdx == 4 || nBodyLocIdx == 5) {
-      uint8_t bVar1;
+      uint8_t nItemComponent;
       D2Common::INVENTORY::Inventory::SwapPrimaryWeaponOnRemoval(pInventory, pItem);
-      bVar1 = D2Common::Units::GetItemComponent(pOwner, pItem);
-      Engine::Gfx::ClearAllModeFlags(pOwner, (uint32_t)bVar1);
+      nItemComponent = D2Common::Units::GetItemComponent(pOwner, pItem);
+      Engine::Gfx::ClearAllModeFlags(pOwner, (uint32_t)nItemComponent);
       D2Common::INVENTORY::Inventory::GetCurrentItemOnBodyLocation(pOwner, pInventory, &pItem, nBodyLocIdx);
     }
 
@@ -1196,9 +1196,9 @@ int __fastcall Unknown1(int nInvType) {
     static uint32_t gnCursorInvTypeAutoOpenC[5] = { 0x0, 0x1, 0x4, 0x2, 0x6 }; D2_STATIC_GUARD(gnCursorInvTypeAutoOpenC, "D2Client::UNIT::Unknown1::gnCursorInvTypeAutoOpenC");
     static uint32_t gnCursorInvTypeAutoOpenA = 0x5; D2_STATIC_GUARD(gnCursorInvTypeAutoOpenA, "D2Client::UNIT::Unknown1::gnCursorInvTypeAutoOpenA");
 
-    uint32_t uVar1;
-    for (uVar1 = 0; uVar1 < gnCursorInvTypeAutoOpenA; uVar1++) {
-      if (nInvType == gnCursorInvTypeAutoOpenC[uVar1]) {
+    uint32_t nIndex;
+    for (nIndex = 0; nIndex < gnCursorInvTypeAutoOpenA; nIndex++) {
+      if (nInvType == gnCursorInvTypeAutoOpenC[nIndex]) {
         return 4;
       }
     }
@@ -1335,7 +1335,7 @@ void __fastcall HandleItemCopyToCursor(uint8_t * pBytes) {
 // 1.14d mac: 00105e69
 void __fastcall HandleUnsocketItems(D2UnitStrc * pUnit) {
     D2UnitStrc* pCarriedItem;
-    int32_t iVar1;
+    int32_t nGridType;
     uint32_t nIsActiveCharm;
     D2UnitStrc* pNextItem;
     uint32_t bIsLocationValid;
@@ -1361,8 +1361,8 @@ void __fastcall HandleUnsocketItems(D2UnitStrc * pUnit) {
           exit(-1);
         }
 
-        iVar1 = D2Common::INVENTORY::Inventory::ItemGetItemDataD2InventoryGridType(pBodyItem);
-        if (iVar1 == 3 || (iVar1 = D2Common::INVENTORY::Inventory::ItemGetItemDataD2InventoryGridType(pBodyItem) , iVar1 == 1 && (nIsActiveCharm = D2Common::ITEMS::Items::IsActiveCharm(pCarriedItem, pUnit) , nIsActiveCharm != 0))) {
+        nGridType = D2Common::INVENTORY::Inventory::ItemGetItemDataD2InventoryGridType(pBodyItem);
+        if (nGridType == 3 || (nGridType = D2Common::INVENTORY::Inventory::ItemGetItemDataD2InventoryGridType(pBodyItem) , nGridType == 1 && (nIsActiveCharm = D2Common::ITEMS::Items::IsActiveCharm(pCarriedItem, pUnit) , nIsActiveCharm != 0))) {
           Units::IfPlayer(pUnit);
           D2Common::INVENTORY::Inventory::SwapPrimaryWeaponOnRemoval(pInventory, pCarriedItem);
           pNextItem = D2Common::INVENTORY::Inventory::RemoveItem(pInventory, pCarriedItem);
@@ -1375,8 +1375,8 @@ void __fastcall HandleUnsocketItems(D2UnitStrc * pUnit) {
               exit(-1);
             }
 
-            iVar1 = D2Common::INVENTORY::Inventory::ItemGetItemDataD2InventoryGridType(pBodyItem);
-            if (iVar1 == 3) {
+            nGridType = D2Common::INVENTORY::Inventory::ItemGetItemDataD2InventoryGridType(pBodyItem);
+            if (nGridType == 3) {
               bIsLocationValid = D2Common::INVENTORY::Inventory::IsItemLocationValid(pInventory, pCarriedItem);
               D2Common::INVENTORY::Inventory::Unknown5(pInventory, bIsLocationValid);
             }
