@@ -1521,7 +1521,7 @@ void __stdcall SkilltreeDrawSkillTree() {
     int32_t nTooltipX;
     int nTooltipY;
     if (gnSkillTreeHighlightIndex == 1) {
-      nTooltipY = Inv::gnPanelOffsetY - 0x3f + Inv::ScreenSizeY;
+      nTooltipY = Inv::ScreenSizeY + Inv::gnPanelOffsetY - 0x3f;
       nScreenX = ui::ScreenSizeX - Inv::gnPanelOffsetX - 0x95;
       nMouseX = Cursor::GetMouseX();
       nMouseY = Cursor::GetMouseY();
@@ -1529,9 +1529,9 @@ void __stdcall SkilltreeDrawSkillTree() {
         return;
       }
 
-      D2Win::Src::D2WinFont::TextTooltipSetAttributes(D2Lang::StrTable::strtable::GetLocaleString(0x1030), ui::ScreenSizeX - Inv::gnPanelOffsetX - 0x86, Inv::gnPanelOffsetY - 0x62 + Inv::ScreenSizeY, 0, 1);
+      D2Win::Src::D2WinFont::TextTooltipSetAttributes(D2Lang::StrTable::strtable::GetLocaleString(0x1030), ui::ScreenSizeX - Inv::gnPanelOffsetX - 0x86, Inv::ScreenSizeY + Inv::gnPanelOffsetY - 0x62, 0, 1);
     } else if (gnSkillTreeHighlightIndex == 2) {
-      nTooltipY = Inv::gnPanelOffsetY - 0x3f + Inv::ScreenSizeY;
+      nTooltipY = Inv::ScreenSizeY + Inv::gnPanelOffsetY - 0x3f;
       nScreenX = ui::ScreenSizeX - Inv::gnPanelOffsetX - 0xdc;
       nMouseX = Cursor::GetMouseX();
       nMouseY = Cursor::GetMouseY();
@@ -1539,18 +1539,18 @@ void __stdcall SkilltreeDrawSkillTree() {
         return;
       }
 
-      D2Win::Src::D2WinFont::TextTooltipSetAttributes(D2Lang::StrTable::strtable::GetLocaleString(0x1030), ui::ScreenSizeX - Inv::gnPanelOffsetX - 0xcd, Inv::gnPanelOffsetY - 0x62 + Inv::ScreenSizeY, 0, 1);
+      D2Win::Src::D2WinFont::TextTooltipSetAttributes(D2Lang::StrTable::strtable::GetLocaleString(0x1030), ui::ScreenSizeX - Inv::gnPanelOffsetX - 0xcd, Inv::ScreenSizeY + Inv::gnPanelOffsetY - 0x62, 0, 1);
     } else {
       if (gnSkillTreeHighlightIndex != 3) {
         return;
       }
 
-      nScreenY = sSkilltreeIsMouseOnSkillNode(ui::ScreenSizeX - Inv::gnPanelOffsetX - 0x131, Inv::gnPanelOffsetY - 0x3f + Inv::ScreenSizeY, 0x22, 0x22);
+      nScreenY = sSkilltreeIsMouseOnSkillNode(ui::ScreenSizeX - Inv::gnPanelOffsetX - 0x131, Inv::ScreenSizeY + Inv::gnPanelOffsetY - 0x3f, 0x22, 0x22);
       if (!nScreenY) {
         return;
       }
 
-      D2Win::Src::D2WinFont::TextTooltipSetAttributes(D2Lang::StrTable::strtable::GetLocaleString(0x1030), ui::ScreenSizeX - Inv::gnPanelOffsetX - 0x122, Inv::gnPanelOffsetY - 0x62 + Inv::ScreenSizeY, 0, 1);
+      D2Win::Src::D2WinFont::TextTooltipSetAttributes(D2Lang::StrTable::strtable::GetLocaleString(0x1030), ui::ScreenSizeX - Inv::gnPanelOffsetX - 0x122, Inv::ScreenSizeY + Inv::gnPanelOffsetY - 0x62, 0, 1);
     }
 
 }
