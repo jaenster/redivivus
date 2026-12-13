@@ -239,6 +239,10 @@ void __stdcall AnimGetEventFrame(D2MonSeqTxt * pSeqData, int32_t nFrameIdx, int3
     *pnEvent = pSeqData[nFrameIdx >> 8].event;
 }
 
+// The value that precedes the first base and variance pair of GenerateStatsFromSeed. The same value follows
+// each of the first two pairs, where it is the fifth element of the variance array. No code reads it.
+int gnMercRollGroupSize = 6; D2_GLOBAL_GUARD(gnMercRollGroupSize, "D2Common::Merc::gnMercRollGroupSize");
+
 // Deterministically rolls a hireling's combat stats from a seed. Inputs: nSeed (per-merc rng seed), pMercStats (in/out; nMercClass 0-3 selects merc type: Rogue/DesertMerc/IronWolf/Barbarian), nDifficulty (0-2). Seeds a D2SeedStrc and runs five RandomRandomNumberSelector rolls indexing the merc data tables (secondary/tertiary/quaternary/quinary) to populate attack rating, defense, damage/armor bonuses, state(s) (nStateA for class<3 else nStateB), and quinary ability/secondary (sets nAbilityActiveFlag for ability ids 9-11). Finally applies the per-difficulty modifier table. Returns 1 on success, 0 if seed/ptr null, difficulty>=3, or merc class>=4.
 uint32_t __fastcall GenerateStatsFromSeed(int32_t nSeed, D2MercRolledStatsStrc * pMercStats, uint8_t nDifficulty) {
     // Static local variables (originally global data)
