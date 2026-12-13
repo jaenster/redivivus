@@ -76,6 +76,7 @@ static uint32_t gnChatRoomListSelectedBase = -0x1; D2_STATIC_GUARD(gnChatRoomLis
 static uint32_t gbLadderFilterPending = 0x1; D2_STATIC_GUARD(gbLadderFilterPending, "gbLadderFilterPending");
 static uint32_t gbLadderExpansionEnabled = 0x1; D2_STATIC_GUARD(gbLadderExpansionEnabled, "gbLadderExpansionEnabled");
 int gnChatTabCompletionIndex = -0x1; D2_GLOBAL_GUARD(gnChatTabCompletionIndex, "gnChatTabCompletionIndex");
+int INT_0070cd78 = -0x1; D2_GLOBAL_GUARD(INT_0070cd78, "INT_0070cd78");
 static int gnLadderBoardSelectedRank = -0x1; D2_STATIC_GUARD(gnLadderBoardSelectedRank, "gnLadderBoardSelectedRank");
 static uint32_t gnLadderRequestedCharIndex = -0x1; D2_STATIC_GUARD(gnLadderRequestedCharIndex, "gnLadderRequestedCharIndex");
 #if D2_MAC_CARBON
