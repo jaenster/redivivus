@@ -3791,7 +3791,7 @@ void __stdcall DrawNpcButtonTooltip() {
       return;
     }
 
-    int nButtonX = gnPanelOffsetY - 0x6d + ScreenSizeY;
+    int nButtonX = ScreenSizeY + gnPanelOffsetY - 0x6d;
     if (!(gnInvMouseY >= nButtonX && gnInvMouseY <= pNpcInventoryScreenCoordinates.nBottom)) {
       return;
     }
@@ -3801,7 +3801,7 @@ void __stdcall DrawNpcButtonTooltip() {
       return;
     }
 
-    while (gaNpcShopButtons[nButtonIdx].nSelectedState != 1 || gnInvMouseX <= NPCButtonArray[nButtonIdx + CurrentNpcButtonSelection * 4] + gnPanelOffsetX || gnInvMouseX >= NPCButtonArray[nButtonIdx + CurrentNpcButtonSelection * 4] + gnPanelOffsetX + 0x2d || gnInvMouseY <= nButtonX || gnInvMouseY >= gnPanelOffsetY - 0x41 + ScreenSizeY) {
+    while (gaNpcShopButtons[nButtonIdx].nSelectedState != 1 || gnInvMouseX <= NPCButtonArray[nButtonIdx + CurrentNpcButtonSelection * 4] + gnPanelOffsetX || gnInvMouseX >= NPCButtonArray[nButtonIdx + CurrentNpcButtonSelection * 4] + gnPanelOffsetX + 0x2d || gnInvMouseY <= nButtonX || gnInvMouseY >= ScreenSizeY + gnPanelOffsetY - 0x41) {
       nButtonIdx++;
       if (nButtonIdx >= gaNpcShopButtonTable[0]) {
         return;
@@ -3817,11 +3817,11 @@ void __stdcall DrawNpcButtonTooltip() {
         nNpcTypeId = UnitGetClass(pNpcUnit);
         nRepairAllCost = D2Common::ITEMS::Items::CalcRepairAllCost(nullptr, pUnit, nNpcTypeId, (uint32_t)GAME::Game::GetDificulity(), npcmenu::GetQuestInfo(), 0);
         D2Lang::Unicode::UNISYS::sprintf(0x100, wszTooltipText, D2Lang::StrTable::strtable::GetLocaleString(0x276f), nRepairAllCost);
-        D2Win::Src::D2WinFont::TextTooltipSetAttributes(wszTooltipText, NPCButtonArray[nButtonIdx + CurrentNpcButtonSelection * 4] + gnPanelOffsetX, gnPanelOffsetY - 100 + ScreenSizeY, 0, 0);
+        D2Win::Src::D2WinFont::TextTooltipSetAttributes(wszTooltipText, NPCButtonArray[nButtonIdx + CurrentNpcButtonSelection * 4] + gnPanelOffsetX, ScreenSizeY + gnPanelOffsetY - 100, 0, 0);
         return;
       }
     } else {
-      D2Win::Src::D2WinFont::TextTooltipSetAttributes(D2Lang::StrTable::strtable::GetLocaleString(gaNpcShopButtons[nButtonIdx].wStringId), NPCButtonArray[nButtonIdx + CurrentNpcButtonSelection * 4] + gnPanelOffsetX, gnPanelOffsetY - 100 + ScreenSizeY, 0, 0);
+      D2Win::Src::D2WinFont::TextTooltipSetAttributes(D2Lang::StrTable::strtable::GetLocaleString(gaNpcShopButtons[nButtonIdx].wStringId), NPCButtonArray[nButtonIdx + CurrentNpcButtonSelection * 4] + gnPanelOffsetX, ScreenSizeY + gnPanelOffsetY - 100, 0, 0);
     }
 }
 
