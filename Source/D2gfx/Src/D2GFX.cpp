@@ -166,7 +166,7 @@ void ResetViewportThunk() {
 }
 #endif
 
-int __stdcall Unknown1(int nValue1, int nValue2, int nValue3) {
+int __stdcall Unknown1(int nArg1, int nArg2, int nArg3) {
     return 0;
 }
 
