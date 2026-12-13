@@ -375,18 +375,18 @@ void __fastcall FreeLightMap(D2LightMapStrc * pLightMap) {
     }
 
     D2LightMapStrc* pPrevLightMap = 0;
-    D2LightMapStrc* pDVar1 = gpLightMap;
+    D2LightMapStrc* pCurLightMap = gpLightMap;
     do {
-      if (pDVar1) {
-        if (pDVar1 == pLightMap) {
-          if (!pDVar1) {
+      if (pCurLightMap) {
+        if (pCurLightMap == pLightMap) {
+          if (!pCurLightMap) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x17a);
             exit(-1);
           }
           if (pPrevLightMap) {
-            pPrevLightMap->pPrev = pDVar1->pPrev;
+            pPrevLightMap->pPrev = pCurLightMap->pPrev;
           } else {
-            gpLightMap = pDVar1->pPrev;
+            gpLightMap = pCurLightMap->pPrev;
           }
           if (pLightMap->pPixelMap) {
             D2_FREE_AT(pLightMap->pPixelMap, ".\\DRAW\\dLightMap.cpp", 0x181);
@@ -397,8 +397,8 @@ void __fastcall FreeLightMap(D2LightMapStrc * pLightMap) {
           return;
         }
 
-        pPrevLightMap = pDVar1;
-        pDVar1 = pDVar1->pPrev;
+        pPrevLightMap = pCurLightMap;
+        pCurLightMap = pCurLightMap->pPrev;
       } else {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x17a);
         exit(-1);
