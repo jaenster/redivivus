@@ -1249,7 +1249,7 @@ static void sDownloadSave(char * pBytes) {
     }
 
     if (!D2Game::Save::pRawSaveBuffer) {
-      D2Game::Save::pRawSaveBuffer = (uint8_t*)D2_ALLOC_AT(*(size_t*)(pBytes + 3), ".\\GAME\\SCmd.cpp", 0x62);
+      D2Game::Save::pRawSaveBuffer = (uint8_t*)D2_ALLOC_AT(*(uint32_t*)(pBytes + 3), ".\\GAME\\SCmd.cpp", 0x62);
     }
 
     uint32_t nSize = D2Game::Save::nRawSaveBufferSize;
