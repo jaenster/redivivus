@@ -1499,7 +1499,7 @@ void __stdcall SkilltreeDrawBackground() {
     sGfxData.pDC6 = ui::GetBuySellBtnDC6();
     sGfxData.nDirection = 0;
     sGfxData.nFrameNumber = gbSpellSelSkillTreeBackground != 0 ? 11 : 10;
-    D2gfx::D2GFX::DrawImage(&sGfxData, nTabHighlightX, Inv::gnPanelOffsetY - 0x3f + Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, nTabHighlightX, Inv::ScreenSizeY + Inv::gnPanelOffsetY - 0x3f, -1, DRAW_SOLID, nullptr);
 }
 
 // 1.14d mac: 000ebbe7
