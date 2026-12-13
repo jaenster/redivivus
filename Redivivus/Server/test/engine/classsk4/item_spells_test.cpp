@@ -5,7 +5,7 @@
 // a skill cast from a scroll or tome in the inventory, and the periodic aura tick and its removal.
 #include "Redivivus/Server/test/engine/d2game_skills/skills_fixture.h"
 
-#include "Source/D2Common/ITEMS/Items.h"
+#include "Source/D2Common/Items/Items.h"
 #include "Source/D2Game/Skills/SkillItem.h"
 
 using namespace d2game_skills;
