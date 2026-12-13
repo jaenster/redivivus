@@ -139,7 +139,8 @@ TEST_CASE("d2game players: quests the npc dialog dispatchers reach the act's que
     for (int i = 0; i < 6; i++) {
         ScopedNpc tNpc(tPlayer, (uint32_t)kaNpcs[i]);
         REQUIRE(tNpc.Get() != nullptr);
-        for (uint8_t nState = 0; nState <= 6; nState++) {
+        // States 0..5: A1Q3's NpcActivateCallback indexes an int[6] by state; in 1.14d 6 reads the next table.
+        for (uint8_t nState = 0; nState <= 5; nState++) {
             for (int bReward = 0; bReward < 2; bReward++) {
                 SetAllStates(pGame, nState, 0);
                 D2SCmdPresetTalkMessageListStrc * pSweep = D2Common::Text::AllocTxtMessageForPacket0x27(pGame->pMemoryPool);

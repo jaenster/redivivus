@@ -114,6 +114,14 @@ TEST_CASE("skills3: Impregnate marks a hostile monster pregnant and its death sp
     REQUIRE(pList != nullptr);
     D2Game::UNIT::SUnitDmg::KillMonster(pGame, pVictim, pUnit, 1);
     REQUIRE(UnitIsDead(pVictim));
+    // The death freed the victim's state lists (RecalcAfterRemove, FreeAnyStatList), so the expiry
+    // gets a live Impregnate list in their place: the target's, pregnant again. OnDeathSpawnExpire
+    // reads only its skill id.
+    Aim(pCaster, pTarget);
+    REQUIRE(EMon::SrvDoFuncSetDeathSpawnState(pGame, pCaster, (eD2Skills)kImpregnate, 1) == 1);
+    pList = D2Common::Stats::StatsEx::GetStatsByState(pTarget, STATE_pregnant);
+    REQUIRE(pList != nullptr);
+    REQUIRE(D2Common::Stats::StatsEx::GetSkillId(pList) == (eD2Skills)kImpregnate);
     const int nSummonRow = SkillTxt(kImpregnate)->summon > 0 ? SkillTxt(kImpregnate)->summon : 0x227;
     const int nSummon = D2Common::Monsters::MONSTERS::GetMonsterBaseId(D2Common::Units::UnitGetRoom(pVictim), nSummonRow);
     const UnitSet tDead = d2game_units::AllUnits();

@@ -580,20 +580,23 @@ TEST_CASE("d2game player: a 0x47 item list with a damaged record tag stops the l
     ::SGAMEDATA * pGame = EngineTest::SharedGame();
     const std::vector<uint32_t> aPlayers = UnitGuids(pGame, UNIT_PLAYER);
     const std::vector<uint32_t> aItems = UnitGuids(pGame, UNIT_ITEM);
-    OldSave tSave;
-    tSave.sName = "TestOldBadItem";
-    tSave.nVersion = 0x47;
-    OldItem().AppendTo(tSave.aItems);
-    tSave.aItems[0] = 'X';
-    tSave.nItems = 1;
-    tSave.bCorpse = true;
-    const std::vector<uint8_t> aImage = tSave.Build();
-    TestPlayer tLoaded(aImage.data(), (uint32_t)aImage.size(), 0, "TestOldBadItem");
-    INFO("join result " << tLoaded.nJoinResult);
-    REQUIRE(tLoaded.Ok());
-    CHECK(Carried(tLoaded.pUnit, "cap") == nullptr);
-    CHECK(D2Common::INVENTORY::Inventory::GetCorpse(tLoaded.pUnit->pInventory) == nullptr);
-    CHECK(D2Common::Stats::StatsEx::GetUnitStat(tLoaded.pUnit, UNITSTAT_level, 0) == 12);
+    {
+        OldSave tSave;
+        tSave.sName = "TestOldBadItem";
+        tSave.nVersion = 0x47;
+        OldItem().AppendTo(tSave.aItems);
+        tSave.aItems[0] = 'X';
+        tSave.nItems = 1;
+        tSave.bCorpse = true;
+        const std::vector<uint8_t> aImage = tSave.Build();
+        TestPlayer tLoaded(aImage.data(), (uint32_t)aImage.size(), 0, "TestOldBadItem");
+        INFO("join result " << tLoaded.nJoinResult);
+        REQUIRE(tLoaded.Ok());
+        CHECK(Carried(tLoaded.pUnit, "cap") == nullptr);
+        CHECK(D2Common::INVENTORY::Inventory::GetCorpse(tLoaded.pUnit->pInventory) == nullptr);
+        CHECK(D2Common::Stats::StatsEx::GetUnitStat(tLoaded.pUnit, UNITSTAT_level, 0) == 12);
+    }
+    // The player leaves through ~TestPlayer first; FreeNew then frees what it left behind.
     FreeNew(pGame, UNIT_PLAYER, aPlayers);
     FreeNew(pGame, UNIT_ITEM, aItems);
 }

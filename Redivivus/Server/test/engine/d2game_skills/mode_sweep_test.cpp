@@ -74,7 +74,12 @@ ModeRow Drive(D2UnitStrc * pUnit, int nSkill, D2UnitStrc * pTarget, bool bAtPoin
         t.bStarted = UnitGetMode(pUnit) != (uint32_t)kNeutral;
     }
     std::set<std::pair<int, uint32_t>> tSeen = d2game_units::AllUnits();
+    // The target can go during a frame (a corpse skill such as Raise Skeleton frees its corpse):
+    // looked up again by its type and GUID each frame.
+    const eD2UnitType eTargetType = pTarget ? (eD2UnitType)pTarget->eUnitType : UNIT_MONSTER;
+    const uint32_t nTargetGuid = pTarget ? pTarget->nUnitGUID : 0;
     while (t.bStarted && UnitGetMode(pUnit) != (uint32_t)kNeutral && t.nFrames < kMaxFrames && !UnitIsDead(pUnit)) {
+        pTarget = pTarget ? D2Game::UNIT::SUnit::FindUnitFromTable(pGame, eTargetType, nTargetGuid) : nullptr;
         if (pTarget && pTarget->eUnitType == UNIT_MONSTER && !UnitIsDead(pTarget)) {
             Toughen(pTarget);
         }

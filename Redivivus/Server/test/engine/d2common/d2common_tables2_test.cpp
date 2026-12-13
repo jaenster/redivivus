@@ -95,7 +95,9 @@ TEST_CASE("d2common: AppendDataToBuffer grows by 1 KiB and returns each chunk's 
     void * pBuf = nullptr;
     int nSize = 0;
     int nCapacity = 0;
-    uint8_t aChunk[600];
+    // 600 bytes per append, but the last call passes 0x800 - 1210 = 838 bytes from the same buffer.
+    const int nChunk = 600;
+    uint8_t aChunk[0x800 - 1210];
     for (size_t i = 0; i < sizeof(aChunk); ++i) {
         aChunk[i] = (uint8_t)i;
     }
@@ -103,11 +105,11 @@ TEST_CASE("d2common: AppendDataToBuffer grows by 1 KiB and returns each chunk's 
     CHECK(nSize == 10);
     CHECK(nCapacity == 0x400);
     REQUIRE(pBuf != nullptr);
-    CHECK(Tbls::AppendDataToBuffer(&pBuf, &nSize, &nCapacity, aChunk, sizeof(aChunk)) == 10);
+    CHECK(Tbls::AppendDataToBuffer(&pBuf, &nSize, &nCapacity, aChunk, nChunk) == 10);
     CHECK(nSize == 610);
     CHECK(nCapacity == 0x400);
     // 610 + 600 passes 0x400: one more step of 0x400; the old bytes are kept.
-    CHECK(Tbls::AppendDataToBuffer(&pBuf, &nSize, &nCapacity, aChunk, sizeof(aChunk)) == 610);
+    CHECK(Tbls::AppendDataToBuffer(&pBuf, &nSize, &nCapacity, aChunk, nChunk) == 610);
     CHECK(nSize == 1210);
     CHECK(nCapacity == 0x800);
     const uint8_t * p = (const uint8_t *)pBuf;

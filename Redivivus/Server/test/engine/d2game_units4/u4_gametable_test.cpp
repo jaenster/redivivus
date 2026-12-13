@@ -10,6 +10,7 @@
 #include "Source/Storm/H/stpl.h"
 #include "Source/Storm/Storm.h"
 
+#include <new>
 #include <vector>
 
 namespace units4_table {
@@ -17,6 +18,13 @@ namespace units4_table {
 using GameTable = TSExportTableSync<::SGAMEDATA, HSGAMEDATA__*, HSGAMEDATALOCK__*, CCritSect, 0>;
 using SimpleTable = TSExportTableSimple<::SGAMEDATA, HSGAMEDATA__*, 0>;
 using HashTable = TSHashTable<::SGAMEDATA, HASHKEY_NONE>;
+
+// The table's own operator delete frees through SMemFree (stpl.h), so the storage comes from
+// SMemAlloc, as Storm's operator new hands it out, never from the global operator new.
+GameTable * NewGameTable() {
+    void * pMem = Storm::Source::SMem::SMemAlloc(sizeof(GameTable), __FILE__, __LINE__, 0);
+    return pMem ? new (pMem) GameTable() : nullptr;
+}
 
 bool PowerOfTwoMask(uint32_t nMask) {
     return ((nMask + 1) & nMask) == 0;
@@ -28,7 +36,8 @@ using namespace units4_table;
 
 TEST_CASE("units4: the game table hands out handles in sequence and locks games by handle") {
     ENGINE_TEST_REQUIRE_DATA();
-    GameTable * pTable = new GameTable();
+    GameTable * pTable = NewGameTable();
+    REQUIRE(pTable != nullptr);
     // A new table has four buckets (the Mac's TSHashTableSGAMEDATA_Initialize 001af228).
     CHECK(pTable->nSlotMask == 3u);
     const uint32_t nFirst = pTable->nSequence + 1;
@@ -75,7 +84,8 @@ TEST_CASE("units4: the game table hands out handles in sequence and locks games 
 
 TEST_CASE("units4: a filling game table doubles its buckets and keeps every game findable") {
     ENGINE_TEST_REQUIRE_DATA();
-    GameTable * pTable = new GameTable();
+    GameTable * pTable = NewGameTable();
+    REQUIRE(pTable != nullptr);
     std::vector<std::pair<uint32_t, ::SGAMEDATA *>> aGames;
     // MonitorFullness (stpl_SGAMEDATA.cpp 247) grows the array once a bucket walk pushes the
     // fullness count past 13; GrowListArray (208) doubles it and rehashes each game by
@@ -103,7 +113,8 @@ TEST_CASE("units4: a filling game table doubles its buckets and keeps every game
 
 TEST_CASE("units4: the game table's handle counter skips 0 when it wraps and then checks for clashes") {
     ENGINE_TEST_REQUIRE_DATA();
-    GameTable * pTable = new GameTable();
+    GameTable * pTable = NewGameTable();
+    REQUIRE(pTable != nullptr);
     // GenerateUniqueHandle (stpl_SGAMEDATA.cpp 141): ++counter; 0 sets the wrapped flag and goes
     // round again; once wrapped, a handle in use is skipped.
     pTable->nSequence = 0xffffffffu;

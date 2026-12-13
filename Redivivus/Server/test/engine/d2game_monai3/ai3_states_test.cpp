@@ -6,6 +6,7 @@
 #include "Redivivus/Server/test/engine/d2game_monai3/ai3_world.h"
 
 #include "Source/D2Common/DataTbls/ItemStats.h"
+#include "Source/D2Game/Monster/Ai/AI.h"
 
 using namespace d2game_monai3;
 using d2game_units::Stat;
@@ -95,7 +96,10 @@ void SweepRows(Field & f, int nFirst, int nLast, uint32_t nSeedBase, Tally & t, 
                         break;
                     }
                     ToNeutral(f.Game(), pMon);
-                    pAi->nArgs[0] = nState;
+                    // The catapult spotter's state is UnitGetModuloFromSeed(, 5) and indexes a
+                    // 5-entry skill table (ThinkCatapultSpotter): only 0..4 are reachable.
+                    const int nArg0 = pAi->fpFunction == &D2Game::Monster::AI::ThinkCatapultSpotter ? nState % 5 : nState;
+                    pAi->nArgs[0] = nArg0;
                     pAi->nArgs[1] = nVariant == 1 ? nState : nState % 3;
                     pAi->nArgs[2] = nVariant == 1 ? nState : nState >> 1;
                     if (nVariant == 2) {
@@ -117,7 +121,7 @@ void SweepRows(Field & f, int nFirst, int nLast, uint32_t nSeedBase, Tally & t, 
                         CheckSound(pAfter);
                         D2AiGeneralStrc * pAiAfter = AiOf(pAfter);
                         if (Mode(pAfter) != eModeBefore || ThinkIn(f.Game(), pAfter) != nThinkBefore ||
-                            (pAiAfter && pAiAfter->nArgs[0] != nState)) {
+                            (pAiAfter && pAiAfter->nArgs[0] != nArg0)) {
                             t.nChanged++;
                         }
                     }
