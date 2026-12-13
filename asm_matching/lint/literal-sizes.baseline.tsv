@@ -96,6 +96,11 @@
 1	Redivivus/Server/test/engine/storm3/fog_logmanager3_test.cpp
 1	Redivivus/Server/test/engine/storm3/fog_qserver_test.cpp
 5	Redivivus/Server/test/engine/storm3/sfile_synth_test.cpp
+2	Redivivus/Server/test/engine/stormfog4/fog_asyncdata_test.cpp
+1	Redivivus/Server/test/engine/stormfog4/fog_sscomp_test.cpp
+1	Redivivus/Server/test/engine/stormfog4/safesock_test.cpp
+2	Redivivus/Server/test/engine/stormfog4/scomp_codec_test.cpp
+12	Redivivus/Server/test/engine/stormfog4/smem_test.cpp
 6	Redivivus/Server/test/server_test.c
 1	Redivivus/d2_control.cpp
 1	Redivivus/d2_patch.cpp
