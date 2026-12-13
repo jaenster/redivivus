@@ -1752,7 +1752,7 @@ static void __stdcall sDrawDamageNumbers(int32_t nMinDamage, int32_t nMaxDamage,
       D2Win::Src::D2WinFont::SetAndReturnLastFont(1);
     }
 
-    ui::DrawTextCentered(Inv::gnPanelOffsetX + nXStart, Inv::gnPanelOffsetY + Inv::ScreenSizeY - 0x1e0 + nYOffset, Inv::gnPanelOffsetX + nXEnd, wszDmgTextW16, nColor);
+    ui::DrawTextCentered(Inv::gnPanelOffsetX + nXStart, Inv::ScreenSizeY + Inv::gnPanelOffsetY - 0x1e0 + nYOffset, Inv::gnPanelOffsetX + nXEnd, wszDmgTextW16, nColor);
 }
 
 // 1.14d mac: 000dd5b5
