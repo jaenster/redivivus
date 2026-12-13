@@ -328,8 +328,8 @@ static void __stdcall sExtractIsometricSubTile(D2TileCmpTileNodeStrc * pSubTile,
       iRow++;
     } while (iRow < 0xf);
 
-    BOOL bRleValid = sCheckTilePatternRLE(sColorKey, (char*)pSubTilePixelBuf);
-    if (bRleValid) {
+    BOOL bHasOpaquePixel = sCheckTilePatternRLE(sColorKey, (char*)pSubTilePixelBuf);
+    if (bHasOpaquePixel) {
       pSubTile->wFlags |= 0x2001;
       pSubTile->pPixelBuf = pSubTilePixelBuf;
       pSubTile->wPixelSize = 0x600;
