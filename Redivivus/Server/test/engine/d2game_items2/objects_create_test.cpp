@@ -12,6 +12,7 @@
 #include "Source/D2Game/Objects/ObjectsRgn.h"
 
 #include <algorithm>
+#include <cstring>
 
 using namespace d2game_objects;
 
@@ -19,16 +20,27 @@ namespace d2game_items2_objects {
 
 namespace Obj = D2Game::Objects;
 
-// Puts back the seeds the makers draw from.
+// Puts back the seeds the makers draw from (the object-control, room and game seeds). The game's
+// spawned-unique bits start clear and are put back too: a unique spawns once per game (Drop.cpp marks
+// fUniqueSpawn), so a case run earlier in the same game that spawned the unique an item rolls turns
+// it into the rare fallback (RollUniqueItem, sFallbackToRareQuality), which writes its quality into
+// the generation context.
 struct SeedGuard {
     ::SGAMEDATA * pGame;
     D2RoomStrc * pRoom;
     D2SeedStrc sControl;
     D2SeedStrc sRoom;
-    SeedGuard(::SGAMEDATA * g, D2RoomStrc * r) : pGame(g), pRoom(r), sControl(g->pObjectControl->sSeed), sRoom(r->sSeed) {}
+    D2SeedStrc sGame;
+    uint32_t aUniqueBits[sizeof(::SGAMEDATA::fUniqueSpawn) / sizeof(uint32_t)];
+    SeedGuard(::SGAMEDATA * g, D2RoomStrc * r) : pGame(g), pRoom(r), sControl(g->pObjectControl->sSeed), sRoom(r->sSeed), sGame(g->pGameSeed) {
+        memcpy(aUniqueBits, g->fUniqueSpawn, sizeof(aUniqueBits));
+        memset(g->fUniqueSpawn, 0, sizeof(g->fUniqueSpawn));
+    }
     ~SeedGuard() {
         pGame->pObjectControl->sSeed = sControl;
         pRoom->sSeed = sRoom;
+        pGame->pGameSeed = sGame;
+        memcpy(pGame->fUniqueSpawn, aUniqueBits, sizeof(aUniqueBits));
     }
 };
 
@@ -219,6 +231,11 @@ TEST_CASE("d2game items2: SpawnRandomItemInRoom reports the generation context i
     D2RoomStrc * pRoom = EngineTest::PopulatedRoom(pGame, LEVEL_ColdPlains, &nX, &nY);
     REQUIRE(pRoom != nullptr);
     SeedGuard tSeeds(pGame, pRoom);
+    // The room seed rolls the item class and the game seed the item's own seed (SetSeed), so both
+    // start fixed: the values earlier cases leave behind can roll a unique that has no row at this
+    // item level, whose rare fallback writes QUALITY_RARE into the context (12 of 2000 room seeds).
+    D2Common::Seed::InitSeedParam666(&pRoom->sSeed, 1);
+    D2Common::Seed::InitSeedParam666(&pGame->pGameSeed, 1);
     UnitScope tScope;
     const int32_t nMonLvl = D2Common::DATATBLS::LvlTbls::LevelsGetMonLvlForDifficulty(LEVEL_ColdPlains, pGame->nDifficulty, pGame->bExpansion);
     for (int i = 0; i < 6; i++) {

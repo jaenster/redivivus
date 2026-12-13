@@ -7,6 +7,8 @@
 
 #include "Source/D2Common/DataTbls/ItemTbls.h"
 
+#include <cstring>
+
 using namespace d2game_skills;
 
 namespace {
@@ -23,6 +25,17 @@ D2UnitStrc * Roll(const char * szCode, eD2ItemQuality eQuality, int32_t nLevel, 
     }
     return d2game_items::Drop::CreateFromTemplate(nullptr, nClassId, Game(), 0, eQuality, FALSE, FALSE, nLevel, 1, 0x1000 + nSeed * 7919, 0x2000 + nSeed * 104729);
 }
+
+// A unique spawns once per game (Drop.cpp marks fUniqueSpawn): the case starts with none spawned and
+// leaves the bits as it found them, so neither the cases before it nor the ones after see its rolls.
+struct UniqueSpawnGuard {
+    uint32_t aBits[sizeof(::SGAMEDATA::fUniqueSpawn) / sizeof(uint32_t)];
+    UniqueSpawnGuard() {
+        memcpy(aBits, Game()->fUniqueSpawn, sizeof(aBits));
+        memset(Game()->fUniqueSpawn, 0, sizeof(aBits));
+    }
+    ~UniqueSpawnGuard() { memcpy(Game()->fUniqueSpawn, aBits, sizeof(aBits)); }
+};
 
 }  // namespace
 
@@ -65,6 +78,7 @@ TEST_CASE("skills: forced magic items carry an affix and rares a rare name") {
 
 TEST_CASE("skills: forced set and unique items point at a row of their table") {
     SKILLS_TEST_REQUIRE_WORLD();
+    UniqueSpawnGuard tUniques;
     int nSet = 0;
     int nUnique = 0;
     for (const char * szCode : kBases) {
