@@ -92,21 +92,13 @@ TEST_CASE("d2cmp: InvokeFormatSpecificCleanup remaps the pixel bytes of every fr
     CHECK(p1[1] == Remap(0));
 }
 
-// 64-bit divergence (OURS): gaFastCmpEffectPixelOffsetTable (Source/D2CMP/Src/FastCmp.cpp) is
-// declared uint32_t, but it holds signed byte offsets - (srcY - y) * stride - x + srcX, negative
-// for every pixel that pulls from above or from the left. The asm adds the dword to the pixel
-// pointer in a 32-bit register, so the sign does not matter there; with 8-byte pointers
-// pbPixel[offset] zero-extends and reads about 4 GB past the buffer. The draw would crash, so on
-// 64-bit the case records the failure instead of drawing.
-TEST_CASE("d2cmp: the lens effect pulls the pixels inside its circle and leaves the rest"
-          * doctest::may_fail(sizeof(void *) == 8)) {
+// gaFastCmpEffectPixelOffsetTable holds signed byte offsets - (srcY - y) * stride - x + srcX,
+// negative for every pixel that pulls from above or from the left. The asm adds the dword to the
+// pixel pointer in a 32-bit register; the table is int32_t so a 64-bit pointer sign-extends it.
+TEST_CASE("d2cmp: the lens effect pulls the pixels inside its circle and leaves the rest") {
     // A stride wider than the 80-pixel lens, so a write outside it would show in the margin.
     const int32_t kStride = 96;
     FastCmp::DecompressRLEWithEffect(kStride);
-    if (sizeof(void *) == 8) {
-        FAIL_CHECK("DrawDebugFillRect adds uint32_t offsets to a 64-bit pointer");
-        return;
-    }
 
     // A uniform image stays uniform: every pixel is pulled from a pixel of the same image.
     std::vector<uint8_t> aImage(80 * kStride, 0x5a);
@@ -120,7 +112,8 @@ TEST_CASE("d2cmp: the lens effect pulls the pixels inside its circle and leaves 
     // Rows 32-48 are left out of the outside checks: their inside run reaches x = 79, and
     // DecompressRLEWithEffect's `while (aInside[x][y]) ++x` then reads aInside[80][y], past the
     // local array, so their end column (gnFastCmpEffectMapMinRow) depends on the stack and
-    // DrawDebugFillRect writes into the margin from there (seen under wine, i686).
+    // DrawDebugFillRect writes into the margin from there (seen under wine, i686). ORIGINAL: the
+    // asm's scan (00608bd0-00608bdc) has no bound either and reads the frame past the array.
     std::vector<uint8_t> aBefore(80 * kStride);
     for (int y = 0; y < 80; y++) {
         for (int x = 0; x < kStride; x++) {
