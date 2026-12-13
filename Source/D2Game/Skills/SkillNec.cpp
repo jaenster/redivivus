@@ -254,8 +254,8 @@ BOOL __fastcall SrvStFuncIsRevivableCorpse(::SGAMEDATA * pGame, D2UnitStrc * pUn
       return 0;
     }
 
-    BOOL bCorpseConsumed = sCorpseConsumedCheck(pTarget);
-    return bCorpseConsumed;
+    BOOL bIsRevivable = sCorpseConsumedCheck(pTarget);
+    return bIsRevivable;
 }
 
 using ::D2Common::Units::GetTypeInline;
@@ -1509,8 +1509,8 @@ BOOL __fastcall SrvDoFuncReviveCorpseCheck(::SGAMEDATA * pGame, D2UnitStrc * pUn
 
     D2UnitStrc* pCaster = pUnit;
     D2UnitStrc* pTarget = UNIT::SUnit::GetTargetEx(pGame, pUnit);
-    BOOL bCorpseConsumed = pTarget ? sCorpseConsumedCheck(pTarget) : 0;
-    if (!bCorpseConsumed) {
+    BOOL bIsRevivable = pTarget ? sCorpseConsumedCheck(pTarget) : 0;
+    if (!bIsRevivable) {
       return 0;
     }
 

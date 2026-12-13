@@ -971,7 +971,7 @@ static void __stdcall sPetsRemoveDistantPets(::SGAMEDATA * pGame, D2UnitStrc * p
 void __fastcall PetsManagePetsByType(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint16_t wPosX, uint16_t wPosY) {
     D2PetListStrc* ppPetListHead;
     char* pTxtPetTypeEntry;
-    uint32_t uFlags;
+    uint32_t dwFlags;
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
     D2UnitDataPlayerPetsStrc* pPets = pPlayerData->pPets;
     if (!pPets) {
@@ -991,11 +991,11 @@ void __fastcall PetsManagePetsByType(::SGAMEDATA * pGame, D2UnitStrc * pUnit, ui
         if (ppPetListHead) {
           pTxtPetTypeEntry = (char*)&D2Common::ITEMS::Items::sgptDataTable->pTxtPetType[nPetTypeIdx].petType;
           if (pTxtPetTypeEntry) {
-            uFlags = (uint32_t)(uint8_t)pTxtPetTypeEntry[4];
-            if (Fog::BitBuffer::gadwBitMasks[0] & uFlags) {
+            dwFlags = (uint32_t)(uint8_t)pTxtPetTypeEntry[4];
+            if (Fog::BitBuffer::gadwBitMasks[0] & dwFlags) {
               sRoomSpawnPetsFromSaveData(pRoom, wPosX, pGame, (uint8_t**)ppPetListHead, wPosY);
             } else {
-              if (Fog::BitBuffer::gadwBitMasks[1] & uFlags) {
+              if (Fog::BitBuffer::gadwBitMasks[1] & dwFlags) {
                 sPetsRemoveDistantPets(pGame, pUnit, 0x640, (uint8_t**)ppPetListHead);
               } else {
                 sFreeAllPetsInList(ppPetListHead, pGame);
