@@ -3052,8 +3052,8 @@ void __stdcall FreeLanguage() {
       /* HMODULE hLibModule for FreeLibrary */ FreeLibrary(Lng::ghLngLibrary);
     }
 
-    ghAccelTable = (HACCEL)0x0;
     Lng::ghLngLibrary = (HMODULE)0x0;
+    ghAccelTable = (HACCEL)0x0;
 }
 
 void __fastcall Unknown10(D2IniConfigStrc * pIni) {
