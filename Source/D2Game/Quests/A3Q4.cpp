@@ -247,23 +247,23 @@ void __fastcall NpcDeactivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
 // Always returns true (out byte written).
 // 1.14d mac: 0022fee8
 bool __fastcall StatusFilter(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2BitBufferStrc * pBitBufferEx, BYTE * pbyStatusCode) {
-    BOOL BVar1 = D2Common::QuestRecord::GetQuestState(pBitBufferEx, QUEST_AbleGoToAct3, QUESTSTATE_Completed);
-    if (!BVar1) {
+    BOOL bResult = D2Common::QuestRecord::GetQuestState(pBitBufferEx, QUEST_AbleGoToAct3, QUESTSTATE_Completed);
+    if (!bResult) {
       *pbyStatusCode = '\0';
       return true;
     }
 
-    /* GetQuestState RewardAwaits(1) -> out=5 (go collect reward from Alkor) */ BVar1 = D2Common::QuestRecord::GetQuestState(pBitBufferEx, QUEST_TheGoldenBird, QUESTSTATE_RewardAwaits);
-    if (BVar1) {
+    /* GetQuestState RewardAwaits(1) -> out=5 (go collect reward from Alkor) */ bResult = D2Common::QuestRecord::GetQuestState(pBitBufferEx, QUEST_TheGoldenBird, QUESTSTATE_RewardAwaits);
+    if (bResult) {
       *pbyStatusCode = '\x05';
       return true;
     }
 
-    /* GetQuestState Completed(0) -> out=0xb (+2 if JustCompleted) */ BVar1 = D2Common::QuestRecord::GetQuestState(pBitBufferEx, QUEST_TheGoldenBird, QUESTSTATE_Completed);
-    if (BVar1) {
+    /* GetQuestState Completed(0) -> out=0xb (+2 if JustCompleted) */ bResult = D2Common::QuestRecord::GetQuestState(pBitBufferEx, QUEST_TheGoldenBird, QUESTSTATE_Completed);
+    if (bResult) {
       /* GetQuestState JustCompleted(0xd) -> out = 0xb + 2*set (0xd if just-completed
-                         cinematic) */ BVar1 = D2Common::QuestRecord::GetQuestState(pBitBufferEx, QUEST_TheGoldenBird, QUESTSTATE_JustCompleted);
-      *pbyStatusCode = !BVar1 ? 0xb : 0xd;
+                         cinematic) */ bResult = D2Common::QuestRecord::GetQuestState(pBitBufferEx, QUEST_TheGoldenBird, QUESTSTATE_JustCompleted);
+      *pbyStatusCode = !bResult ? 0xb : 0xd;
       return true;
     }
 
@@ -272,14 +272,14 @@ bool __fastcall StatusFilter(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit, D
     D2UnitStrc* pJadeItem = ITEMS::Items::Drop::HasQuestItem(pQuestData->pGame, pUnit, 0x2034336a);
     if (pGoldenBirdItem) {
       /* GetQuestState Step0x04(4) -- holds Golden Bird: out = 3 + set (3=have bird,
-                         4=shown to Meshif) */ BVar1 = D2Common::QuestRecord::GetQuestState(pBitBufferEx, QUEST_TheGoldenBird, QUESTSTATE_Step0x04);
-      *pbyStatusCode = BVar1 != 0 ? 4 : 3;
+                         4=shown to Meshif) */ bResult = D2Common::QuestRecord::GetQuestState(pBitBufferEx, QUEST_TheGoldenBird, QUESTSTATE_Step0x04);
+      *pbyStatusCode = bResult != 0 ? 4 : 3;
       return true;
     }
     if (pJadeItem) {
       /* GetQuestState Step0x02(2) -- holds Jade: out = 1 + set (1=have jade, 2=traded
-                         to Meshif) */ BVar1 = D2Common::QuestRecord::GetQuestState(pBitBufferEx, QUEST_TheGoldenBird, QUESTSTATE_Step0x02);
-      *pbyStatusCode = BVar1 != 0 ? 2 : 1;
+                         to Meshif) */ bResult = D2Common::QuestRecord::GetQuestState(pBitBufferEx, QUEST_TheGoldenBird, QUESTSTATE_Step0x02);
+      *pbyStatusCode = bResult != 0 ? 2 : 1;
       return true;
     }
     if (pQuestData->bIsNotIntroduction == '\0') {

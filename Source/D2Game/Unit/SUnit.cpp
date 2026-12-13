@@ -236,8 +236,8 @@ void __fastcall SetSeed(D2UnitStrc * pUnit, D2SeedStrc * pSeed) {
 // 1.14d mac: 00278800
 void __fastcall SetItemSeeds(D2UnitStrc * pUnit, D2SeedStrc * pSeed) {
     D2Common::ITEMS::Items::ResetItemSeed(pUnit);
-    uint32_t DVar1 = D2_SeedRoll(pSeed);
-    D2Common::ITEMS::Items::SetModSeed(pUnit, DVar1);
+    uint32_t dwSeed = D2_SeedRoll(pSeed);
+    D2Common::ITEMS::Items::SetModSeed(pUnit, dwSeed);
     int32_t nModSeedVal = D2Common::ITEMS::Items::GetModSeed(pUnit);
     D2SeedStrc* pItemSeed = D2Common::ITEMS::Items::GetItemSeed(pUnit);
     D2Common::Seed::InitSeedParam666(pItemSeed, nModSeedVal);
@@ -2051,7 +2051,7 @@ void __fastcall TakeStairs(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc *
 D2UnitStrc * __fastcall CreateUnit(eD2UnitType eUnitType, int32_t nClassId, int32_t nPosX, int32_t nPosY, ::SGAMEDATA * pGame, D2RoomStrc * pRoom, int32_t bPlaceInRoom, int32_t nInitialMode, uint32_t pMonsterData) {
     eAct eUnitAct;
     eD2LevelId nLevelId;
-    D2ObjectsTxt* pDVar1;
+    D2ObjectsTxt* pObjectsLine;
     BOOL bIsMonsterDead;
     uint32_t dwSavedEBX;
     uint32_t dwSavedEBP;
@@ -2146,8 +2146,8 @@ D2UnitStrc * __fastcall CreateUnit(eD2UnitType eUnitType, int32_t nClassId, int3
                          Source file UNIT/SUnit.cpp (__FILE__ literal at 005553b4). */ pObjectData = D2_NEW_POOL_AT(pGame->pMemoryPool, D2UnitDataObjectStrc, ".\\UNIT\\SUnit.cpp", 0x264);
         pAllocUnit->pUnitData.pUnitDataObject = pObjectData;
         memset(pObjectData, 0, sizeof(*pObjectData));
-        pDVar1 = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(nClassId);
-        pAllocUnit->pUnitData.pUnitDataObject->pTxtObjectsLine = pDVar1;
+        pObjectsLine = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(nClassId);
+        pAllocUnit->pUnitData.pUnitDataObject->pTxtObjectsLine = pObjectsLine;
         pAllocUnit->eAnimMode.eObjectMode = nInitialMode;
         D2Common::Units::AllocStaticPath(pAllocUnit);
         Objects::InitObject(pGame, pAllocUnit, nUnitGUID, pRoom, nPosX, nPosY);

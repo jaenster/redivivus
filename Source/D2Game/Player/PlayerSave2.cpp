@@ -36,8 +36,8 @@ namespace D2Game::PLAYER::PlayerSave2 {
 // Returns _time32(pTime) with pTime passed in EAX (CRT inline time() copy).
 // Provenance: asm 00568d60..00568d69; unreferenced in 1.14d.
 static __time32_t __stdcall PlrSaveGetTime32(__time32_t * pTime) {
-    __time32_t _Var1 = _time32(pTime);
-    return _Var1;
+    __time32_t tTime = _time32(pTime);
+    return tTime;
 }
 
 int GetSkillCountMaxPerClass() {
@@ -686,7 +686,7 @@ void __fastcall LinkPlayerToUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Clie
 
 // Bootstraps a brand-new player unit for a connecting client: creates the unit, links it to the client, sends the init packet, places starting items, sets default left/right skills to Attack, then selects the class-specific start skill from CharStats.txt if present. Fires OnPlayerJoinGame for act-0 quests. Outputs the created unit pointer.
 static int32_t __stdcall sCreateNewCharacter(::SGAMEDATA * pGameStrc, D2ClientStrc * pSaveContext, D2UnitStrc * * ppUnit) {
-    D2SkillStrc* pDVar1;
+    D2SkillStrc* pSkill;
     uint32_t nActId;
     int32_t nClassIdx;
     GAME::Clients::SetCientFlag0x01(pSaveContext);
@@ -705,8 +705,8 @@ static int32_t __stdcall sCreateNewCharacter(::SGAMEDATA * pGameStrc, D2ClientSt
       nClassIdx = UnitGetClass(pUnit);
       D2CharStatsTxt* pCharStatsTxt = nClassIdx >= 0 && nClassIdx < D2Common::ITEMS::Items::sgptDataTable->nTxtCharStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtCharStats + nClassIdx : nullptr;
       if (pCharStatsTxt && pCharStatsTxt->StartSkill) {
-        pDVar1 = D2Common::Skills::GetSkillByEnum(pUnit, (int)pCharStatsTxt->StartSkill);
-        if (pDVar1) {
+        pSkill = D2Common::Skills::GetSkillByEnum(pUnit, (int)pCharStatsTxt->StartSkill);
+        if (pSkill) {
           SKILLS::SkillsServer::SelectSkill(pUnit, 0, (int)pCharStatsTxt->StartSkill, -1);
           pPlayerData->eRightSkillId = (int)pCharStatsTxt->StartSkill;
         }

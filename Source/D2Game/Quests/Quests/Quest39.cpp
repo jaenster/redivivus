@@ -114,9 +114,9 @@ bool __fastcall StatusFilter(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit, D
 // 1.14d mac: 0022be12
 bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassId, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2UnitStrc * pUnitEx) {
     if (nTargetClassId == 0xf5) {
-      BOOL BVar1;
-      BVar1 = PLAYER::PlayerIntro::CheckIfSpokenWithNPC(pUnit, pQuestData->pGame, 0xf5);
-      if (!BVar1) {
+      BOOL bSpoken;
+      bSpoken = PLAYER::PlayerIntro::CheckIfSpokenWithNPC(pUnit, pQuestData->pGame, 0xf5);
+      if (!bSpoken) {
         return true;
       }
     }

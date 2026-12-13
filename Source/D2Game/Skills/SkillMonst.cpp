@@ -818,8 +818,8 @@ BOOL __fastcall SrvStFuncQuickStrike(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD
 // Retired notes from 'SKILLMONST_MeleeAttackWithMissile':
 // 1.14d mac: 0025e94a
 BOOL __fastcall SrvDoFuncMeleeHitThenMissile(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    D2SkillsTxt* pDVar1 = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
-    if (!pDVar1) {
+    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    if (!pSkillsTxt) {
       return 0;
     }
 
@@ -830,7 +830,7 @@ BOOL __fastcall SrvDoFuncMeleeHitThenMissile(::SGAMEDATA * pGame, D2UnitStrc * p
 
     UNIT::SUnitDmg::DamageProcessCombatQueueEntry(pGame, pUnit, pVictim, 0);
     UNIT::SUnitDmg::DamageRemoveDamageListEntry(pGame, pUnit, pVictim);
-    eMissilesId nSrvMissle = (eMissilesId)pDVar1->srvmissile[1];
+    eMissilesId nSrvMissle = (eMissilesId)pSkillsTxt->srvmissile[1];
     if ((int)nSrvMissle < 0) {
       if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER) {
         nSrvMissle = D2Common::Monsters::MONSTERS::GetMissileForAnimEvent(pUnit, 1);
@@ -1595,11 +1595,11 @@ BOOL __fastcall SrvDoFuncFireRandomMultiMissile(::SGAMEDATA * pGame, D2UnitStrc 
       return 0;
     }
 
-    eMissilesId eVar1 = (eMissilesId)pSkillsTxt->srvmissile[1];
-    if ((int)eVar1 < 0) {
+    eMissilesId eMissile = (eMissilesId)pSkillsTxt->srvmissile[1];
+    if ((int)eMissile < 0) {
       return 0;
     }
-    if (!((int)eVar1 < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize)) {
+    if (!((int)eMissile < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize)) {
       return 0;
     }
     if (pUnit) {
@@ -1613,7 +1613,7 @@ BOOL __fastcall SrvDoFuncFireRandomMultiMissile(::SGAMEDATA * pGame, D2UnitStrc 
     sSkillArg.nX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
     sSkillArg.nY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
     sSkillArg.nSkillLevel = nSkillLvl;
-    sSkillArg.nMissileTxtNo = eVar1;
+    sSkillArg.nMissileTxtNo = eMissile;
     sSkillArg.fpFunction = RandomizeMissilePath;
     BOOL bHasTarget = SkillsServer::GetTargetOrCursorPos(pGame, pUnit, (uint32_t*)&sSkillArg.nUnitX, (uint32_t*)&sSkillArg.nUnitY);
     if (!bHasTarget) {

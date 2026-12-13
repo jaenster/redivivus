@@ -1624,15 +1624,15 @@ static D2_FORCEINLINE void WalkUidPairs(D2UnitStrc * pUnit) {
 }
 
 static bool __stdcall sSetUidOther(int * pnUIDOther, int32_t szText, D2UnitStrc * pUnit) {
-    D2TradeItemUidPairStrc* pDVar2;
-    D2UnitDataPlayerStrc* pDVar1 = D2Common::Units::GetPlayerData(pUnit);
-    if (!(pDVar1 && pDVar1->pTradeCopyInventory)) {
+    D2TradeItemUidPairStrc* pUidPair;
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+    if (!(pPlayerData && pPlayerData->pTradeCopyInventory)) {
       return false;
     }
 
-    for (pDVar2 = pDVar1->pTradeCopyInventory->pUidPairList; pDVar2; pDVar2 = pDVar2->pNext) {
-      if (pDVar2->nUID == szText) {
-        *pnUIDOther = pDVar2->nUIDOther;
+    for (pUidPair = pPlayerData->pTradeCopyInventory->pUidPairList; pUidPair; pUidPair = pUidPair->pNext) {
+      if (pUidPair->nUID == szText) {
+        *pnUIDOther = pUidPair->nUIDOther;
         return true;
       }
     }
@@ -1644,7 +1644,7 @@ static bool __stdcall sSetUidOther(int * pnUIDOther, int32_t szText, D2UnitStrc 
 // @sourcefile .\PLAYER\PlrTrade.cpp
 // 1.14d mac: 00212264
 void __fastcall TradeTransferItemToCursor(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pItem) {
-    D2TradeRecordStrc* pDVar2;
+    D2TradeRecordStrc* pTradeRecord;
     bool bUidSet;
     D2ClientStrc* pClient;
     D2UnitDataPlayerStrc* pDataSelf;
@@ -1684,10 +1684,10 @@ void __fastcall TradeTransferItemToCursor(::SGAMEDATA * pGame, D2UnitStrc * pUni
 
     pDataSelf = D2Common::Units::GetPlayerData(pUnit);
     D2UnitDataPlayerStrc* pOtherPlayerData = D2Common::Units::GetPlayerData(pOtherUnit);
-    pDVar2 = pDataSelf->pTradeCopyInventory; // steer-ok: both trade records are fetched before the shared tick stamps them
+    pTradeRecord = pDataSelf->pTradeCopyInventory; // steer-ok: both trade records are fetched before the shared tick stamps them
     pTradeCopyOther = pOtherPlayerData->pTradeCopyInventory;
     dwTick = GetTickCount();
-    pDVar2->dwAcceptLockEndTick = dwTick + 10000;
+    pTradeRecord->dwAcceptLockEndTick = dwTick + 10000;
     pTradeCopyOther->dwAcceptLockEndTick = dwTick + 10000;
     pClient = UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0xcf9);
     GAME::SCmd::SendTradeRequest(pClient, 0xe);

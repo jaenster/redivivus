@@ -280,11 +280,11 @@ void __fastcall InitFuncWaypoint(D2ObjectInitFnArg * pInitArg) {
 
 // 1.14d mac: 001f5b85
 bool __fastcall CheckPoints2Capacity(::SGAMEDATA * pGame, eD2LevelId eLevel) {
-    D2ObjectRngStrc* pDVar1 = pGame->pObjectControl->aLevelsRng[eLevel];
-    int nPoints = pDVar1->nPointsSize2;
+    D2ObjectRngStrc* pObjectRng = pGame->pObjectControl->aLevelsRng[eLevel];
+    int nPoints = pObjectRng->nPointsSize2;
     if (nPoints != 4) {
       int nRooms;
-      nRooms = pDVar1->nLevelRooms;
+      nRooms = pObjectRng->nLevelRooms;
       if (nPoints <= nRooms / 8) {
         return false;
       }
@@ -305,11 +305,11 @@ uint8_t __fastcall CheckDensityThreshold(::SGAMEDATA * pGame, eD2LevelId eLevel)
 
 // 1.14d mac: 001f5bfa
 bool __fastcall CheckPointsCapacity(::SGAMEDATA * pGame, eD2LevelId eLevel) {
-    D2ObjectRngStrc* pDVar1 = pGame->pObjectControl->aLevelsRng[eLevel];
-    int nPoints = pDVar1->nPointsSize1;
+    D2ObjectRngStrc* pObjectRng = pGame->pObjectControl->aLevelsRng[eLevel];
+    int nPoints = pObjectRng->nPointsSize1;
     if (nPoints != 10) {
       int nRooms;
-      nRooms = pDVar1->nLevelRooms;
+      nRooms = pObjectRng->nLevelRooms;
       if (nPoints <= nRooms / 8) {
         return false;
       }
@@ -325,11 +325,11 @@ void __fastcall IncrementLevelSpawnCount(::SGAMEDATA * pGame, eD2LevelId eLevel)
 
 // 1.14d mac: 001f5c4e
 bool __fastcall IsPositionClearOfPoints2(::SGAMEDATA * pGame, eD2LevelId eLevel, int32_t nX, int32_t nY) {
-    D2ObjectRngStrc* pDVar1 = pGame->pObjectControl->aLevelsRng[eLevel];
-    int nPoints = pDVar1->nPointsSize2;
+    D2ObjectRngStrc* pObjectRng = pGame->pObjectControl->aLevelsRng[eLevel];
+    int nPoints = pObjectRng->nPointsSize2;
     int i = 0;
     if (nPoints > 0) {
-      LONG* pnPointY = &pDVar1->aPoints2[0].y;
+      LONG* pnPointY = &pObjectRng->aPoints2[0].y;
       do {
         int pRngOrDelta;
         pRngOrDelta = ((POINT*)(pnPointY - 1))->x - nX;
@@ -370,11 +370,11 @@ void __fastcall AddPointsToLevelRngPoints2(::SGAMEDATA * pGame, eD2LevelId eLeve
 
 // 1.14d mac: 001f5cd4
 bool __fastcall IsPositionClearOfPoints1(::SGAMEDATA * pGame, eD2LevelId eLevel, int32_t nX, int32_t nY) {
-    D2ObjectRngStrc* pDVar1 = pGame->pObjectControl->aLevelsRng[eLevel];
-    int nPoints = pDVar1->nPointsSize1;
+    D2ObjectRngStrc* pObjectRng = pGame->pObjectControl->aLevelsRng[eLevel];
+    int nPoints = pObjectRng->nPointsSize1;
     int i = 0;
     if (nPoints > 0) {
-      LONG* pnPointY = &pDVar1->aPoints1[0].y;
+      LONG* pnPointY = &pObjectRng->aPoints1[0].y;
       do {
         int pRngOrDelta;
         pRngOrDelta = ((POINT*)(pnPointY - 1))->x - nX;

@@ -254,8 +254,8 @@ BOOL __fastcall PartyMemberSetAbleGoToAct4(::SGAMEDATA * pGame, D2UnitStrc * pUn
     eD2LevelId eLevel;
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
-    BOOL BVar1 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_UnknownDuplicate1, QUESTSTATE_Completed);
-    if (!BVar1) {
+    BOOL bIsCompleted = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_UnknownDuplicate1, QUESTSTATE_Completed);
+    if (!bIsCompleted) {
       eAct eActNo;
       pRoom = D2Common::Units::UnitGetRoom(pUnit);
       if (pRoom) {

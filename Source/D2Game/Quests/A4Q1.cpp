@@ -33,18 +33,18 @@ namespace D2Game::Quests::QUESTS::A4Q1 {
 // 1.14d mac: 0023540b
 bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassId, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2UnitStrc * pUnitEx) {
     if (pQuestData->bIsNotIntroduction != '\0') {
-      BOOL BVar1 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheFallenAngel, QUESTSTATE_Completed);
-      if (BVar1) {
+      BOOL bResult = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheFallenAngel, QUESTSTATE_Completed);
+      if (bResult) {
         return false;
       }
       if (nTargetClassId == 0x16f) {
-        BVar1 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheFallenAngel, QUESTSTATE_RewardAwaits);
-        if (BVar1 == 1 || pQuestData->nStateFlag == 1) {
+        bResult = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheFallenAngel, QUESTSTATE_RewardAwaits);
+        if (bResult == 1 || pQuestData->nStateFlag == 1) {
           return true;
         }
       } else if (nTargetClassId == 0x196) {
-        BVar1 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheFallenAngel, QUESTSTATE_Step0x05);
-        if (!BVar1) {
+        bResult = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheFallenAngel, QUESTSTATE_Step0x05);
+        if (!bResult) {
           return true;
         }
       }
@@ -55,25 +55,25 @@ bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassI
 
 // PlayerUpdateFallenAngelState — per-player record sync (run via IteratePlayerOrMonsterUnits). Mirrors the global quest stateflag into each player's QuestRecord bit-buffer while quest not Completed: stateflag 2 -> Step0x02; stateflag 3 -> Step0x04 if Jerhyn AI active else Step0x03. Keeps individual players' progress markers aligned with shared quest state.
 BOOL __fastcall PlayerUpdateFallenAngelState(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
-    D2UnitDataPlayerStrc* pDVar1 = D2Common::Units::GetPlayerData(pUnit);
-    D2BitBufferStrc* pBitBuffer = pDVar1->pQuestRecord[pGame->nDifficulty];
-    BOOL BVar2 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheFallenAngel, QUESTSTATE_Completed);
-    if (BVar2 == 1) {
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+    BOOL bIsCompleted = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheFallenAngel, QUESTSTATE_Completed);
+    if (bIsCompleted == 1) {
       return 0;
     }
 
-    D2QuestDataStrc* pDVar3 = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheFallenAngel);
-    if (!pDVar3) {
+    D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheFallenAngel);
+    if (!pQuestData) {
       return 0;
     }
 
-    D2QuestSpecificDataUnion t2_c4 = pDVar3->pQuestSpecificData;
-    if (pDVar3->nStateFlag == 2) {
+    D2QuestSpecificDataUnion t2_c4 = pQuestData->pQuestSpecificData;
+    if (pQuestData->nStateFlag == 2) {
       /* SetQuestState(rec=0x19 FallenAngel, Step0x02) — mirror global stateflag==2
                          (intro/Jerhyn portal step) into self player's record */ D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_TheFallenAngel, QUESTSTATE_Step0x02);
       return 0;
     }
-    if (pDVar3->nStateFlag != 3) {
+    if (pQuestData->nStateFlag != 3) {
       return 0;
     }
     if (t2_c4.pA4Q1->bHasStep4) {
@@ -96,8 +96,8 @@ bool __fastcall SequenceFilter(D2QuestDataStrc * pQuestData) {
 
     D2QuestDataStrc* pQuestData_00 = GetQuestDataByQuestNoInternal(pQuestData->pGame, pQuestData->nSequenceQuestId);
     if (pQuestData_00) {
-      BOOL BVar1 = IsBadCodePtr((FARPROC)pQuestData_00->fpSequenceFilter);
-      if (BVar1) {
+      BOOL bIsBad = IsBadCodePtr((FARPROC)pQuestData_00->fpSequenceFilter);
+      if (bIsBad) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa1);
         exit(-1);
       }
@@ -112,14 +112,14 @@ bool __fastcall SequenceFilter(D2QuestDataStrc * pQuestData) {
 // PlayerNotifyCompleted — completion-notify predicate+send (callback for SetStateAndBroadcast). Sends quest-update packet 0x16 to a player only if the Fallen Angel quest is Completed-or-FinishedInPreviousGame AND not (JustCompleted) AND not (CannotCompleteQuestInGame); otherwise no-op. Pushes the finished UI update to relevant players.
 // 1.14d mac: 00236017
 BOOL __fastcall PlayerNotifyCompleted(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
-    D2UnitDataPlayerStrc* pDVar1 = D2Common::Units::GetPlayerData(pUnit);
-    D2BitBufferStrc* pBitBuffer = pDVar1->pQuestRecord[pGame->nDifficulty];
-    BOOL BVar2 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheFallenAngel, QUESTSTATE_Completed);
-    if (BVar2 || (BVar2 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheFallenAngel, QUESTSTATE_FinishedInPreviousGame) , BVar2 != 0)) {
-      BVar2 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheFallenAngel, QUESTSTATE_JustCompleted);
-      if (!BVar2) {
-        BVar2 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheFallenAngel, QUESTSTATE_CannotCompleteQuestInGame);
-        if (!BVar2) {
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+    BOOL bResult = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheFallenAngel, QUESTSTATE_Completed);
+    if (bResult || (bResult = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheFallenAngel, QUESTSTATE_FinishedInPreviousGame) , bResult != 0)) {
+      bResult = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheFallenAngel, QUESTSTATE_JustCompleted);
+      if (!bResult) {
+        bResult = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheFallenAngel, QUESTSTATE_CannotCompleteQuestInGame);
+        if (!bResult) {
           return 0;
         }
       }
@@ -272,12 +272,12 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
 
 // 1.14d mac: 00239cc1
 BOOL __fastcall PartyMemberSetCannotComplete(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
-    D2UnitDataPlayerStrc* pDVar1 = D2Common::Units::GetPlayerData(pUnit);
-    D2BitBufferStrc* pBitBuffer = pDVar1->pQuestRecord[pGame->nDifficulty];
-    BOOL BVar2 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheFallenAngel, QUESTSTATE_Completed);
-    if (BVar2 != 1) {
-      BVar2 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheFallenAngel, QUESTSTATE_RewardAwaits);
-      if (BVar2 != 1) {
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+    BOOL bResult = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheFallenAngel, QUESTSTATE_Completed);
+    if (bResult != 1) {
+      bResult = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheFallenAngel, QUESTSTATE_RewardAwaits);
+      if (bResult != 1) {
         D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_TheFallenAngel, QUESTSTATE_CannotCompleteQuestInGame);
         SendQuestStatePacket(pUnit, 0x16, 0);
       }
@@ -289,8 +289,8 @@ BOOL __fastcall PartyMemberSetCannotComplete(::SGAMEDATA * pGame, D2UnitStrc * p
 // 1.14d mac: 00236187
 BOOL __fastcall PartyMemberPlayCompleteSound(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     D2BitBufferStrc* pQuestRecord = D2Common::Units::GetPlayerData(pUnit)->pQuestRecord[pGame->nDifficulty];
-    BOOL BVar2 = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_TheFallenAngel, QUESTSTATE_JustCompleted);
-    if (BVar2) {
+    BOOL bIsJustCompleted = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_TheFallenAngel, QUESTSTATE_JustCompleted);
+    if (bIsJustCompleted) {
       UNIT::SUnit::InitUpdateEventAttachEventSound(pUnit, 0x4a, pUnit);
     }
 
@@ -301,13 +301,13 @@ BOOL __fastcall PartyMemberPlayCompleteSound(::SGAMEDATA * pGame, D2UnitStrc * p
 void __fastcall PartyMemberSetCompleted(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
-    BOOL BVar1 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheFallenAngel, QUESTSTATE_Completed);
-    if (BVar1 == 1) {
+    BOOL bResult = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheFallenAngel, QUESTSTATE_Completed);
+    if (bResult == 1) {
       return;
     }
 
-    BVar1 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheFallenAngel, QUESTSTATE_RewardAwaits);
-    if (BVar1) {
+    bResult = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheFallenAngel, QUESTSTATE_RewardAwaits);
+    if (bResult) {
       return;
     }
 
@@ -334,8 +334,8 @@ void __fastcall PartyMemberSetCompleted(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
 // 1.14d mac: 00239c44
 BOOL __fastcall PropagateCompletionToParty(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     D2BitBufferStrc* pQuestRecord = GetQuestBitBuffer(pGame, pUnit);
-    BOOL BVar2 = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_TheFallenAngel, QUESTSTATE_JustCompleted);
-    if (BVar2) {
+    BOOL bIsJustCompleted = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_TheFallenAngel, QUESTSTATE_JustCompleted);
+    if (bIsJustCompleted) {
       uint16_t nPartyId;
       nPartyId = UNIT::SUnit::GetPartyId(pUnit);
       if (nPartyId != 0xffff) {
@@ -501,8 +501,8 @@ void __fastcall ChangedLevelCallback(D2QuestDataStrc * pQuestData, D2QuestArgStr
     D2UnitStrc* t2_c0 = pQuestArgs->pPlayer;
     ::SGAMEDATA* pGame = pQuestArgs->pGame;
     D2BitBufferStrc* pQuestRecord = GetQuestBitBuffer(pGame, t2_c0);
-    BOOL BVar1 = D2Common::QuestRecord::GetQuestState(pQuestRecord, pQuestData->nQuestIdReal, QUESTSTATE_Completed);
-    if (BVar1 == 1) {
+    BOOL bIsCompleted = D2Common::QuestRecord::GetQuestState(pQuestRecord, pQuestData->nQuestIdReal, QUESTSTATE_Completed);
+    if (bIsCompleted == 1) {
       return;
     }
 
@@ -540,19 +540,19 @@ void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestA
     ::SGAMEDATA* pGame = pQuestArgs->pGame;
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pQuestArgs->pPlayer);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
-    BOOL BVar1 = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_Completed);
-    if (BVar1) {
+    BOOL bResult = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_Completed);
+    if (bResult) {
       return;
     }
 
-    BVar1 = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_FinishedInPreviousGame);
-    if (BVar1) {
+    bResult = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_FinishedInPreviousGame);
+    if (bResult) {
       return;
     }
 
     /* GetQuestState(rec=0x19 FallenAngel, Step0x04) — saved "post-Jerhyn-talk"
-                         substep: restore stateflag=3 + bJerhynAiActive (prev=2) */ BVar1 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheFallenAngel, QUESTSTATE_Step0x04);
-    if (BVar1 == 1) {
+                         substep: restore stateflag=3 + bJerhynAiActive (prev=2) */ bResult = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheFallenAngel, QUESTSTATE_Step0x04);
+    if (bResult == 1) {
       pQuestData->pQuestSpecificData.pA4Q1->bHasStep4 = 1;
       pQuestData->nStateFlagPrev = 2;
       pQuestData->nStateFlag = 3;
@@ -560,16 +560,16 @@ void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestA
     }
 
     /* GetQuestState(rec=0x19 FallenAngel, Step0x03) — saved "pre-talk" substep:
-                         restore stateflag=3 (prev=1) */ BVar1 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheFallenAngel, QUESTSTATE_Step0x03);
-    if (BVar1 == 1) {
+                         restore stateflag=3 (prev=1) */ bResult = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheFallenAngel, QUESTSTATE_Step0x03);
+    if (bResult == 1) {
       pQuestData->nStateFlag = 3;
       pQuestData->nStateFlagPrev = 1;
       return;
     }
 
     /* GetQuestState(rec=0x19 FallenAngel, Step0x02) — saved "Jerhyn-portal"
-                         substep: restore stateflag=2 (prev=1) */ BVar1 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheFallenAngel, QUESTSTATE_Step0x02);
-    if (BVar1 != 1) {
+                         substep: restore stateflag=2 (prev=1) */ bResult = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheFallenAngel, QUESTSTATE_Step0x02);
+    if (bResult != 1) {
       return;
     }
 

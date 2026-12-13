@@ -582,8 +582,8 @@ bool __fastcall SequenceFilter(D2QuestDataStrc * pQuestData) {
 
     D2QuestDataStrc* pSeqQuestData = GetQuestDataByQuestNoInternal(pQuestData->pGame, pQuestData->nSequenceQuestId);
     if (pSeqQuestData) {
-      BOOL BVar1 = IsBadCodePtr((FARPROC)pQuestData->fpSequenceFilter);
-      if (BVar1) {
+      BOOL bInvalidPtr = IsBadCodePtr((FARPROC)pQuestData->fpSequenceFilter);
+      if (bInvalidPtr) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2cd);
         exit(-1);
       }

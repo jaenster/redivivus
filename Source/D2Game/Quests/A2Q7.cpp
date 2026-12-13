@@ -105,8 +105,8 @@ BOOL __fastcall IsNpcStationary(::SGAMEDATA * pGame, D2UnitStrc * pNpc) {
 // Q14 predicate: true if The Seven Tombs is introduced and stateFlag < 4 (not yet at the Duriel-killed/Tyrael step).
 // 1.14d mac: 0022a45c
 bool __fastcall IsSevenTombsLessThanState4(::SGAMEDATA * pGame) {
-    D2QuestDataStrc* pDVar1 = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheSevenTombs);
-    if (pDVar1 && pDVar1->bIsNotIntroduction != '\0' && pDVar1->nStateFlag < 4) {
+    D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheSevenTombs);
+    if (pQuestData && pQuestData->bIsNotIntroduction != '\0' && pQuestData->nStateFlag < 4) {
       return false;
     }
 

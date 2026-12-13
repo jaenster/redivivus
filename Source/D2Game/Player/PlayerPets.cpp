@@ -321,12 +321,12 @@ static int32_t sGetPetUidByIndex(int32_t nIndex, D2UnitStrc * pUnit) {
       return -1;
     }
 
-    D2PetListStrc* pDVar1 = pPlayerData->pPets->pPetList + nIndex;
-    if (!pDVar1) {
+    D2PetListStrc* pPetListEntry = pPlayerData->pPets->pPetList + nIndex;
+    if (!pPetListEntry) {
       return -1;
     }
 
-    D2PetStrc* pFirstPet = pDVar1->pPets;
+    D2PetStrc* pFirstPet = pPetListEntry->pPets;
     if (!pFirstPet) {
       return -1;
     }
@@ -410,12 +410,12 @@ void __fastcall SendPetUpdateCallback(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
 void __fastcall PetsUpdatePetData(D2UnitStrc * pUnit, ePetType nPetType, int32_t nTargetPetGUID, D2PetDataStrc * pNewPetData) {
     D2PetStrc* pPet;
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
-    D2PetListStrc* pDVar1 = pPlayerData->pPets && (int)nPetType >= 0 && (int)nPetType < D2Common::ITEMS::Items::sgptDataTable->nTxtPetTypeSize ? pPlayerData->pPets->pPetList + nPetType : nullptr;
-    if (!pDVar1) {
+    D2PetListStrc* pPetListEntry = pPlayerData->pPets && (int)nPetType >= 0 && (int)nPetType < D2Common::ITEMS::Items::sgptDataTable->nTxtPetTypeSize ? pPlayerData->pPets->pPetList + nPetType : nullptr;
+    if (!pPetListEntry) {
       return;
     }
 
-    for (pPet = pDVar1->pPets; pPet; pPet = pPet->pNext) {
+    for (pPet = pPetListEntry->pPets; pPet; pPet = pPet->pNext) {
       if (pPet->nPetGUID == nTargetPetGUID) {
         pPet->pPetData.nSeed = pNewPetData->nSeed;
         pPet->pPetData.nNameId = pNewPetData->nNameId;
@@ -558,9 +558,9 @@ static void __stdcall sFreeAllPetsInList(D2PetListStrc * pPetList, ::SGAMEDATA *
 
 // Instantly relocates a pet monster unit to the target room and tile position. Updates collision, act assignment, pDrlgAct pointer, and client visibility if the room changed. Sets UNITFLAGEX_TELEPORTED and switches collision type back to COLLIDE_MONSTER if the unit is alive. Also triggers mage-AI rethink.
 static void __stdcall sPetsTeleportToRoom(D2UnitStrc * pUnit, ::SGAMEDATA * pGame, uint16_t wPosX, uint16_t wPosY, D2RoomStrc * pRoom) {
-    bool BVar1;
+    bool bUnused;
     eD2LevelId eLevelId;
-    BOOL BVar2;
+    BOOL bUnitDead;
     D2RoomStrc* pPrevRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (pRoom) {
       eAct neAct;
@@ -586,8 +586,8 @@ static void __stdcall sPetsTeleportToRoom(D2UnitStrc * pUnit, ::SGAMEDATA * pGam
     pUnit->eUnitFlagsEx |= UNITFLAGEX_TELEPORTED;
     D2Common::Unit::RoomLinkUnitToUpdateList(pUnit);
     Monster::RescheduleThink(pGame, pUnit);
-    BVar2 = D2Common::Monsters::MONSTERS::CheckIfMonsterIsDead(pUnit);
-    if (!(!BVar2 && pUnit->pPath.pDynamicPath)) {
+    bUnitDead = D2Common::Monsters::MONSTERS::CheckIfMonsterIsDead(pUnit);
+    if (!(!bUnitDead && pUnit->pPath.pDynamicPath)) {
       return;
     }
 
@@ -660,12 +660,12 @@ D2UnitStrc * __fastcall GetUnitPetByTypeId(::SGAMEDATA * pGame, D2UnitStrc * pUn
       return nullptr;
     }
 
-    D2PetListStrc* pDVar1 = pPlayerData->pPets->pPetList + nePetType;
-    if (!pDVar1) {
+    D2PetListStrc* pPetListEntry = pPlayerData->pPets->pPetList + nePetType;
+    if (!pPetListEntry) {
       return nullptr;
     }
 
-    for (pPet = pDVar1->pPets; pPet; pPet = pPet->pNext) {
+    for (pPet = pPetListEntry->pPets; pPet; pPet = pPet->pNext) {
       if (bIncludeDead || !(pPet->nFlags & 1)) {
         if (!pPet) {
           return nullptr;
@@ -731,10 +731,10 @@ void __fastcall SendPetListToClient(D2ClientStrc * pClient, D2UnitStrc * pUnit) 
     }
 
     do {
-      D2PetListStrc* pDVar1;
-      pDVar1 = pPets->pPetList + nPetTypeIdx;
-      if (pDVar1) {
-        for (pPetNode = pDVar1->pPets; pPetNode; pPetNode = pPetNode->pNext) {
+      D2PetListStrc* pPetListEntry;
+      pPetListEntry = pPets->pPetList + nPetTypeIdx;
+      if (pPetListEntry) {
+        for (pPetNode = pPetListEntry->pPets; pPetNode; pPetNode = pPetNode->pNext) {
           if (!(pPetNode->nFlags & 1)) {
             pPetUnit = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, pPetNode->nPetGUID);
             if (pPetUnit) {
@@ -845,12 +845,12 @@ void __fastcall ServerUnitRemovePetFromUnit(::SGAMEDATA * pGame, D2UnitStrc * pU
       RemovePetByGuidAndNotify(pGame, pUnit, nPetGUID, 0);
     }
 
-    D2PetListStrc* pDVar1 = nPetType >= 0 && nPetType < D2Common::ITEMS::Items::sgptDataTable->nTxtPetTypeSize ? pPets->pPetList + nPetType : nullptr;
-    if (!pDVar1) {
+    D2PetListStrc* pPetListEntry = nPetType >= 0 && nPetType < D2Common::ITEMS::Items::sgptDataTable->nTxtPetTypeSize ? pPets->pPetList + nPetType : nullptr;
+    if (!pPetListEntry) {
       return;
     }
 
-    for (pPetNode = pDVar1->pPets; pPetNode; pPetNode = pPetNode->pNext) {
+    for (pPetNode = pPetListEntry->pPets; pPetNode; pPetNode = pPetNode->pNext) {
       if (pPetNode->nPetGUID == nPetGUID) {
         pPetNode->nFlags |= 1;
         GAME::SCmd::SendMercReviveCost(UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlayerPets.cpp", 0x2ba), (uint16_t)pPetNode->pPetData.nNameId, D2Common::Merc::GetReviveCost(pPet));
@@ -1130,13 +1130,13 @@ void __fastcall PetsSetMaxAndTrimExcess(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
       exit(-1);
     }
 
-    D2PetListStrc* pDVar1 = (nIndex != 1 || nBaseMax == 1) && pPlayerData->pPets && nIndex >= 0 && nIndex < D2Common::ITEMS::Items::sgptDataTable->nTxtPetTypeSize ? pPlayerData->pPets->pPetList + nIndex : nullptr;
-    if (!pDVar1) {
+    D2PetListStrc* pPetListEntry = (nIndex != 1 || nBaseMax == 1) && pPlayerData->pPets && nIndex >= 0 && nIndex < D2Common::ITEMS::Items::sgptDataTable->nTxtPetTypeSize ? pPlayerData->pPets->pPetList + nIndex : nullptr;
+    if (!pPetListEntry) {
       return;
     }
 
-    pDVar1->nMax = nBaseMax;
-    while (pDVar1->nPets2 > nBaseMax && pDVar1->nPets2 > 0 && nIndex != 7) {
+    pPetListEntry->nMax = nBaseMax;
+    while (pPetListEntry->nPets2 > nBaseMax && pPetListEntry->nPets2 > 0 && nIndex != 7) {
       RemovePetByGuidAndNotify(pGame, pUnit, sGetPetUidByIndex(nIndex, pUnit), 1);
     }
 }

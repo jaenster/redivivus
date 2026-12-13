@@ -85,14 +85,14 @@ int __stdcall QServerCountMonstersInFirstActiveGame() {
     }
 
     int nMonsterCount = 0;
-    D2UnitStrc* (*papDVar1)[128] = pGame->pUnitList + 1;
+    D2UnitStrc* (*papUnits)[128] = pGame->pUnitList + 1;
     int nBucketsLeft = 0x80;
     do {
-      for (pUnit = (*papDVar1)[0]; pUnit; pUnit = UNIT::SUnit::GetNextUnit(pUnit)) {
+      for (pUnit = (*papUnits)[0]; pUnit; pUnit = UNIT::SUnit::GetNextUnit(pUnit)) {
         nMonsterCount++;
       }
 
-      papDVar1 = (D2UnitStrc* (*)[128])(*papDVar1 + 1);
+      papUnits = (D2UnitStrc* (*)[128])(*papUnits + 1);
       nBucketsLeft--;
     } while (nBucketsLeft);
 
@@ -197,13 +197,13 @@ void __stdcall TaskInitClock() {
 void __fastcall AutoCompleteIfHighLevel(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
-    BOOL BVar1 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_ToolsOfTheTrade, QUESTSTATE_Completed);
-    if (BVar1 == 1) {
+    BOOL bResult = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_ToolsOfTheTrade, QUESTSTATE_Completed);
+    if (bResult == 1) {
       return;
     }
 
-    BVar1 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_ToolsOfTheTrade, QUESTSTATE_RewardAwaits);
-    if (BVar1 == 1) {
+    bResult = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_ToolsOfTheTrade, QUESTSTATE_RewardAwaits);
+    if (bResult == 1) {
       return;
     }
 
@@ -223,13 +223,13 @@ void __fastcall AutoCompleteIfHighLevel(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
 void __fastcall SetTaintedSunRewardOnPartyMember(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
-    BOOL BVar1 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheTaintedSun, QUESTSTATE_Completed);
-    if (BVar1 == 1) {
+    BOOL bResult = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheTaintedSun, QUESTSTATE_Completed);
+    if (bResult == 1) {
       return;
     }
 
-    /* GetQuestState(buf, A2Q3, 1=RewardAwaits) - skip if reward already pending */ BVar1 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheTaintedSun, QUESTSTATE_RewardAwaits);
-    if (BVar1 == 1) {
+    /* GetQuestState(buf, A2Q3, 1=RewardAwaits) - skip if reward already pending */ bResult = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheTaintedSun, QUESTSTATE_RewardAwaits);
+    if (bResult == 1) {
       return;
     }
 

@@ -134,26 +134,26 @@ bool __fastcall SequenceFilter(D2QuestDataStrc * pQuestData) {
 // [A4Q3 Terror's End] Per-player: mirror the internal nStateFlag progress into the persisted QUEST_TerrorsEnd record. nStateFlag 2 -> set Step0x02; nStateFlag 3 -> Step0x03 (if prev set) else Step0x04. No-op once quest Completed.
 // 1.14d mac: 00239574
 BOOL __fastcall PlayerUpdateTerrorsEndState(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
-    D2UnitDataPlayerStrc* pDVar1 = D2Common::Units::GetPlayerData(pUnit);
-    D2BitBufferStrc* pBitBuffer = pDVar1->pQuestRecord[pGame->nDifficulty];
-    BOOL BVar2 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TerrorsEnd, QUESTSTATE_Completed);
-    if (BVar2 == 1) {
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+    BOOL bIsCompleted = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TerrorsEnd, QUESTSTATE_Completed);
+    if (bIsCompleted == 1) {
       return 0;
     }
 
-    D2QuestDataStrc* pDVar3 = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TerrorsEnd);
-    if (!pDVar3) {
+    D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TerrorsEnd);
+    if (!pQuestData) {
       return 0;
     }
-    if (pDVar3->nStateFlag == 2) {
+    if (pQuestData->nStateFlag == 2) {
       /* SetQuestState(TerrorsEnd, Step0x02) — internal nStateFlag==2: quest
                          introduced/accepted */ D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_TerrorsEnd, QUESTSTATE_Step0x02);
       return 0;
     }
-    if (pDVar3->nStateFlag != 3) {
+    if (pQuestData->nStateFlag != 3) {
       return 0;
     }
-    if (pDVar3->nStateFlagPrev == 1) {
+    if (pQuestData->nStateFlagPrev == 1) {
       /* SetQuestState(TerrorsEnd, Step0x03) — nStateFlag==3 & prev==1:
                          Tyrael-talked branch */ D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_TerrorsEnd, QUESTSTATE_Step0x03);
       return 0;
@@ -333,10 +333,10 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
 // [A4Q3 Terror's End] Per-player: if QUEST_TerrorsEnd not yet Completed, mark it CannotCompleteQuestInGame (you joined after Diablo was already killed) and send quest-state packet 0x17. Iterated over party on Diablo death.
 // 1.14d mac: 00239917
 BOOL __fastcall PartyMemberSetCannotComplete(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
-    D2UnitDataPlayerStrc* pDVar1 = D2Common::Units::GetPlayerData(pUnit);
-    D2BitBufferStrc* pBitBuffer = pDVar1->pQuestRecord[pGame->nDifficulty];
-    BOOL BVar2 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TerrorsEnd, QUESTSTATE_Completed);
-    if (BVar2 != 1) {
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+    BOOL bIsCompleted = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TerrorsEnd, QUESTSTATE_Completed);
+    if (bIsCompleted != 1) {
       /* SetQuestState(TerrorsEnd, CannotCompleteQuestInGame=0xe) — joined after
                          Diablo died */ D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_TerrorsEnd, QUESTSTATE_CannotCompleteQuestInGame);
       SendQuestStatePacket(pUnit, 0x17, 0);
@@ -415,50 +415,50 @@ BOOL __fastcall PlayerEnterGame(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * 
 
 // [A4Q3 Terror's End] Spawn Diablo (monster class 0xf3) at the given room/pos; retries with monster-level params -1/5/10. Marks the unit resurrect+init and sets the "Diablo spawned" flag in quest data.
 D2UnitStrc * __fastcall SpawnDiablo(::SGAMEDATA * pGame, D2RoomStrc * pRoom, int nX, int nY, D2QuestDataA4Q2Strc * pQuestData) {
-    D2UnitStrc* pDVar1 = Monster::Create::SpawnMonsterAtRoomPos(pGame, pRoom, nX, nY, 0xf3, eD2MonsterAnimMode_ns::Neutral, -1, 0);
-    if (!pDVar1) {
-      pDVar1 = Monster::Create::SpawnMonsterAtRoomPos(pGame, pRoom, nX, nY, 0xf3, eD2MonsterAnimMode_ns::Neutral, 5, 0);
-      if (!pDVar1) {
-        pDVar1 = Monster::Create::SpawnMonsterAtRoomPos(pGame, pRoom, nX, nY, 0xf3, eD2MonsterAnimMode_ns::Neutral, 10, 0);
-        if (!pDVar1) {
+    D2UnitStrc* pMonster = Monster::Create::SpawnMonsterAtRoomPos(pGame, pRoom, nX, nY, 0xf3, eD2MonsterAnimMode_ns::Neutral, -1, 0);
+    if (!pMonster) {
+      pMonster = Monster::Create::SpawnMonsterAtRoomPos(pGame, pRoom, nX, nY, 0xf3, eD2MonsterAnimMode_ns::Neutral, 5, 0);
+      if (!pMonster) {
+        pMonster = Monster::Create::SpawnMonsterAtRoomPos(pGame, pRoom, nX, nY, 0xf3, eD2MonsterAnimMode_ns::Neutral, 10, 0);
+        if (!pMonster) {
           return nullptr;
         }
       }
     }
 
-    pDVar1->eUnitFlags |= UNITFLAG_ISRESURRECT | UNITFLAG_ISINIT;
+    pMonster->eUnitFlags |= UNITFLAG_ISRESURRECT | UNITFLAG_ISINIT;
     pQuestData->bDiabloSpawned = 1;
-    return pDVar1;
+    return pMonster;
 }
 
 // Already documented: [A4Q3 Terror's End] Quest timer tick after Diablo's death. Two phases: (a) spawn-Diablo retry loop once seals are active; (b) post-kill teardown — after ~75s sends savefile to client, after ~90s re-runs PlayerEnterGame on the party, after ~95s leaves the server (classic D2 auto-quits ~roll-credits).
 uint8_t __fastcall QuitGameAfterDia(::SGAMEDATA * pGame, D2QuestDataStrc * pQuestData) {
     DWORD dwNowTick;
     int* pnSpawnRetryCount;
-    D2QuestDataA4Q2Strc* pDVar1 = pQuestData->pQuestSpecificData.pA4Q2;
-    if (pDVar1->bWaitingForDiabloSpawn != '\0') {
-      D2UnitStrc* pDVar2;
-      pnSpawnRetryCount = &pDVar1->nDiabloKillTick;
+    D2QuestDataA4Q2Strc* pA4Q2Data = pQuestData->pQuestSpecificData.pA4Q2;
+    if (pA4Q2Data->bWaitingForDiabloSpawn != '\0') {
+      D2UnitStrc* pUnit;
+      pnSpawnRetryCount = &pA4Q2Data->nDiabloKillTick;
       (*pnSpawnRetryCount)++;
-      if ((uint32_t)pDVar1->nDiabloKillTick >= 10 && pDVar1->bWaitingForSealSpawn != '\0') {
-        pDVar2 = UNIT::SUnit::FindUnitFromTable(pQuestData->pGame, UNIT_OBJECT, pDVar1->nSealObjectGUID);
-        if (pDVar2) {
-          pDVar2 = SpawnDiablo(pQuestData->pGame, D2Common::Units::UnitGetRoom(pDVar2), D2Common::Units::GetXPosFromDynamicPathUnit(pDVar2), D2Common::Units::GetYPosFromDynamicPathUnit(pDVar2), pDVar1);
-          if (pDVar2) {
-            pDVar1->bWaitingForDiabloSpawn = 0;
-            pDVar1->bDiabloSpawnStarted = 0;
+      if ((uint32_t)pA4Q2Data->nDiabloKillTick >= 10 && pA4Q2Data->bWaitingForSealSpawn != '\0') {
+        pUnit = UNIT::SUnit::FindUnitFromTable(pQuestData->pGame, UNIT_OBJECT, pA4Q2Data->nSealObjectGUID);
+        if (pUnit) {
+          pUnit = SpawnDiablo(pQuestData->pGame, D2Common::Units::UnitGetRoom(pUnit), D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit), pA4Q2Data);
+          if (pUnit) {
+            pA4Q2Data->bWaitingForDiabloSpawn = 0;
+            pA4Q2Data->bDiabloSpawnStarted = 0;
             return '\x01';
           }
         }
       }
     } else {
-      if (pDVar1->bDiabloKilled != '\0') {
-        if ((char)pDVar1->bNeedLeaveServer != '\0') {
+      if (pA4Q2Data->bDiabloKilled != '\0') {
+        if ((char)pA4Q2Data->bNeedLeaveServer != '\0') {
           dwNowTick = GetTickCount();
-          if (pDVar1->nDiabloKillTick + 95000U < dwNowTick) {
-            pDVar1->bDiabloSpawnStarted = 0;
-            pDVar1->bDiabloKilled = 0;
-            pDVar1->bNeedLeaveServer = 0;
+          if (pA4Q2Data->nDiabloKillTick + 95000U < dwNowTick) {
+            pA4Q2Data->bDiabloSpawnStarted = 0;
+            pA4Q2Data->bDiabloKilled = 0;
+            pA4Q2Data->bNeedLeaveServer = 0;
             if (pQuestData->pGame->bExpansion) {
               return '\x01';
             }
@@ -469,18 +469,18 @@ uint8_t __fastcall QuitGameAfterDia(::SGAMEDATA * pGame, D2QuestDataStrc * pQues
         }
 
         dwNowTick = GetTickCount();
-        if (pDVar1->nDiabloKillTick + 90000U < dwNowTick) {
-          if (pDVar1->bDiabloDeathNotified != '\0') {
+        if (pA4Q2Data->nDiabloKillTick + 90000U < dwNowTick) {
+          if (pA4Q2Data->bDiabloDeathNotified != '\0') {
             if (!pQuestData->pGame->bExpansion) {
               UNIT::SUnit::IteratePlayerOrMonsterUnits(pGame, 0, nullptr, (::fpExecuteOnUnitFunction)PlayerEnterGame);
             }
 
-            pDVar1->bDiabloDeathNotified = 0;
+            pA4Q2Data->bDiabloDeathNotified = 0;
           }
         } else {
           dwNowTick = GetTickCount();
-          if (pDVar1->nDiabloKillTick + 75000U < dwNowTick && pDVar1->bSaveFileSent == '\0') {
-            pDVar1->bSaveFileSent = 1;
+          if (pA4Q2Data->nDiabloKillTick + 75000U < dwNowTick && pA4Q2Data->bSaveFileSent == '\0') {
+            pA4Q2Data->bSaveFileSent = 1;
             GAME::Server::SendSaveFileToClient(pGame);
           }
 
@@ -526,8 +526,8 @@ static void __stdcall SetTerrorsEndCompleted(::SGAMEDATA * pGame, D2UnitStrc * p
 void __fastcall PartyMemberSetCompleted(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
-    BOOL BVar1 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TerrorsEnd, QUESTSTATE_Completed);
-    if (BVar1 == 1) {
+    BOOL bIsCompleted = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TerrorsEnd, QUESTSTATE_Completed);
+    if (bIsCompleted == 1) {
       return;
     }
 
@@ -549,8 +549,8 @@ void __fastcall PartyMemberSetCompleted(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
 // 1.14d mac: 0023989a
 BOOL __fastcall PropagateCompletionToParty(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     D2BitBufferStrc* pQuestRecord = GetQuestBitBuffer(pGame, pUnit);
-    BOOL BVar2 = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_TerrorsEnd, QUESTSTATE_JustCompleted);
-    if (BVar2) {
+    BOOL bIsJustCompleted = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_TerrorsEnd, QUESTSTATE_JustCompleted);
+    if (bIsJustCompleted) {
       uint16_t nPartyId;
       nPartyId = UNIT::SUnit::GetPartyId(pUnit);
       if (nPartyId != 0xffff) {
@@ -564,14 +564,14 @@ BOOL __fastcall PropagateCompletionToParty(::SGAMEDATA * pGame, D2UnitStrc * pUn
 // [A4Q3 Terror's End] Per-player notify: send quest-update packet (quest 0x17) only when the quest is Completed/FinishedInPreviousGame AND freshly transitioned (JustCompleted or CannotCompleteQuestInGame); otherwise no-op. Used as the broadcast callback for SetStateAndBroadcast.
 // 1.14d mac: 002396e4
 BOOL __fastcall PlayerNotifyCompleted(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
-    D2UnitDataPlayerStrc* pDVar1 = D2Common::Units::GetPlayerData(pUnit);
-    D2BitBufferStrc* pBitBuffer = pDVar1->pQuestRecord[pGame->nDifficulty];
-    BOOL BVar2 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TerrorsEnd, QUESTSTATE_Completed);
-    if (BVar2 || (BVar2 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TerrorsEnd, QUESTSTATE_FinishedInPreviousGame) , BVar2 != 0)) {
-      BVar2 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TerrorsEnd, QUESTSTATE_JustCompleted);
-      if (!BVar2) {
-        BVar2 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TerrorsEnd, QUESTSTATE_CannotCompleteQuestInGame);
-        if (!BVar2) {
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+    BOOL bResult = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TerrorsEnd, QUESTSTATE_Completed);
+    if (bResult || (bResult = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TerrorsEnd, QUESTSTATE_FinishedInPreviousGame) , bResult != 0)) {
+      bResult = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TerrorsEnd, QUESTSTATE_JustCompleted);
+      if (!bResult) {
+        bResult = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TerrorsEnd, QUESTSTATE_CannotCompleteQuestInGame);
+        if (!bResult) {
           return 0;
         }
       }
@@ -585,14 +585,14 @@ BOOL __fastcall PlayerNotifyCompleted(::SGAMEDATA * pGame, D2UnitStrc * pUnit, v
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a4q2.cpp
 // 1.14d mac: 00236954
 void __fastcall ChangedLevelCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
-    BOOL BVar3;
+    BOOL bIsCompleted;
     int nDialogIndex = pQuestArgs->sQuestArgs.sLevelChange.nNewLevel;
     if (pQuestArgs->sQuestArgs.sLevelChange.nOldLevel == 0x67 && pQuestData->nStateFlag == 2) {
-      ::SGAMEDATA* pSVar1;
-      pSVar1 = pQuestArgs->pGame;
-      D2BitBufferStrc* pQuestRecord = D2Common::Units::GetPlayerData(pQuestArgs->pPlayer)->pQuestRecord[pSVar1->nDifficulty];
-      BVar3 = D2Common::QuestRecord::GetQuestState(pQuestRecord, pQuestData->nQuestIdReal, QUESTSTATE_Completed);
-      if (BVar3 == 1) {
+      ::SGAMEDATA* pGame;
+      pGame = pQuestArgs->pGame;
+      D2BitBufferStrc* pQuestRecord = D2Common::Units::GetPlayerData(pQuestArgs->pPlayer)->pQuestRecord[pGame->nDifficulty];
+      bIsCompleted = D2Common::QuestRecord::GetQuestState(pQuestRecord, pQuestData->nQuestIdReal, QUESTSTATE_Completed);
+      if (bIsCompleted == 1) {
         return;
       }
       if (pQuestData->nStateFlag < 3) {
@@ -733,8 +733,8 @@ void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestA
 BOOL __fastcall PlayerCheckNearDiablo(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     D2RoomStrc** ppAdjacentRooms;
     uint32_t nAdjacentRoomCount;
-    D2UnitDataPlayerStrc* pDVar2 = D2Common::Units::GetPlayerData(pUnit);
-    D2BitBufferStrc* pBitBuffer = pDVar2->pQuestRecord[pGame->nDifficulty];
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
     BOOL bCompleted = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TerrorsEnd, QUESTSTATE_Completed);
     if (bCompleted == 1) {
       return 0;
@@ -745,20 +745,20 @@ BOOL __fastcall PlayerCheckNearDiablo(::SGAMEDATA * pGame, D2UnitStrc * pUnit, v
       return 0;
     }
 
-    D2QuestDataStrc* pDVar3 = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TerrorsEnd);
-    if (!pDVar3) {
+    D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TerrorsEnd);
+    if (!pQuestData) {
       return 0;
     }
 
-    D2QuestDataA4Q2Strc* pDVar1 = pDVar3->pQuestSpecificData.pA4Q2;
+    D2QuestDataA4Q2Strc* pA4Q2Data = pQuestData->pQuestSpecificData.pA4Q2;
     int bIsNearDiablo = 0;
-    if (pRoom == (D2RoomStrc*)pDVar1->pDiabloRoom) {
+    if (pRoom == (D2RoomStrc*)pA4Q2Data->pDiabloRoom) {
       bIsNearDiablo = 1;
     } else {
       uint32_t i;
       D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pRoom, &ppAdjacentRooms, (int*)&nAdjacentRoomCount);
       for (i = 0; i < nAdjacentRoomCount; i++) {
-        if (ppAdjacentRooms[i] == (D2RoomStrc*)pDVar1->pDiabloRoom) {
+        if (ppAdjacentRooms[i] == (D2RoomStrc*)pA4Q2Data->pDiabloRoom) {
           bIsNearDiablo = 1;
           break;
         }
@@ -917,7 +917,7 @@ void __fastcall KillHandlerCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
 // 1.14d mac: 002365bf
 void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     memset(&pQuestData->sStateFunctions, 0, sizeof(pQuestData->sStateFunctions));
-    ::SGAMEDATA* pSVar1 = pQuestData->pGame;
+    ::SGAMEDATA* pGame = pQuestData->pGame;
     pQuestData->sStateFunctions.fpQuestStateHandler[8] = KillHandlerCallback;
     pQuestData->sStateFunctions.fpQuestStateHandler[3] = ChangedLevelCallback;
     pQuestData->sStateFunctions.fpQuestStateHandler[0] = NpcActivateCallback;
@@ -932,7 +932,7 @@ void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     pQuestData->nInitNo = 4;
     pQuestData->fpStatusFilter = 0;
     pQuestData->fpActiveFilter = ActiveFilter;
-    D2QuestDataA4Q2Strc* pQuestSpecificData = D2_NEW_POOL_AT(pSVar1->pMemoryPool, D2QuestDataA4Q2Strc, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a4q2.cpp", 0x418);
+    D2QuestDataA4Q2Strc* pQuestSpecificData = D2_NEW_POOL_AT(pGame->pMemoryPool, D2QuestDataA4Q2Strc, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a4q2.cpp", 0x418);
     pQuestData->pQuestSpecificData.pA4Q2 = pQuestSpecificData;
     pQuestData->fpSequenceFilter = SequenceFilter;
     memset(pQuestSpecificData, 0, sizeof(*pQuestSpecificData));

@@ -230,8 +230,8 @@ void __fastcall ClearUpdateFlag(::SGAMEDATA * pGame) {
       return;
     }
 
-    eD2ArenaFlags* peVar1 = &pGame->pArenaCtrl->eArenaFlags;
-    *peVar1 &= ~ARENAFLAG_ScoresDirty;
+    eD2ArenaFlags* peArenaFlags = &pGame->pArenaCtrl->eArenaFlags;
+    *peArenaFlags &= ~ARENAFLAG_ScoresDirty;
 }
 
 // 1.14d mac: 001a7506

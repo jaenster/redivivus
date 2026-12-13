@@ -1815,8 +1815,8 @@ D2UnitStrc * __fastcall LinkPortal(::SGAMEDATA * pGame, D2UnitStrc * pOwner, D2U
 
     ptPortalPos.x = nSpawnX;
     ptPortalPos.y = nSpawnY;
-    BOOL BVar1 = Quests::QUESTS::IsPortalFromDuriel(pGame, &ptPortalPos, nLevelId2, (D2RoomStrc**)&pRoom2);
-    if (BVar1) {
+    BOOL bPortalFromDuriel = Quests::QUESTS::IsPortalFromDuriel(pGame, &ptPortalPos, nLevelId2, (D2RoomStrc**)&pRoom2);
+    if (bPortalFromDuriel) {
       pRoom2 = D2Common::Collision::DungeonFindRoomGame(pRoom2, ptPortalPos.x, ptPortalPos.y);
     }
     if (!pRoom2) {
@@ -3061,9 +3061,9 @@ D2SUnitEventStrc * __fastcall D2SetAuraEvent(::SGAMEDATA * pGame, D2UnitStrc * p
 }; D2_STATIC_GUARD(ITEMSTATCOST_ITEMEVENTFUNC, "D2Game::SKILLS::SkillsServer::D2SetAuraEvent::ITEMSTATCOST_ITEMEVENTFUNC");
 
     if (nItemEventFuncId <= 0x31 && ITEMSTATCOST_ITEMEVENTFUNC[nItemEventFuncId]) {
-      D2SUnitEventStrc* pDVar1;
-      pDVar1 = UNIT::SUnitEvent::Alloc(pGame, pUnit, (uint8_t)nUnitEvent, eSkill, nSkillLevel, ITEMSTATCOST_ITEMEVENTFUNC[nItemEventFuncId], nQueueNo, nOwnerKey);
-      return pDVar1;
+      D2SUnitEventStrc* pSUnitEvent;
+      pSUnitEvent = UNIT::SUnitEvent::Alloc(pGame, pUnit, (uint8_t)nUnitEvent, eSkill, nSkillLevel, ITEMSTATCOST_ITEMEVENTFUNC[nItemEventFuncId], nQueueNo, nOwnerKey);
+      return pSUnitEvent;
     }
 
     return nullptr;
@@ -3378,9 +3378,9 @@ D2UnitStrc * __fastcall CreatingAMissile(::SGAMEDATA * pGame, eMissilesId nSrvMi
     sSkillArg.nSkillLevel = nSkillLvl;
     sSkillArg.nMissileTxtNo = nSrvMissle;
     if (!nTargetX || !nTargetY) {
-      BOOL BVar1;
-      BVar1 = GetTargetOrCursorPos(pGame, pUnit, (uint32_t*)&sSkillArg.nUnitX, (uint32_t*)&sSkillArg.nUnitY);
-      if (!BVar1) {
+      BOOL bHasTarget;
+      bHasTarget = GetTargetOrCursorPos(pGame, pUnit, (uint32_t*)&sSkillArg.nUnitX, (uint32_t*)&sSkillArg.nUnitY);
+      if (!bHasTarget) {
         return nullptr;
       }
     } else {

@@ -280,7 +280,7 @@ static void __stdcall sQuestFxKillMonstersAroundBoss(::SGAMEDATA * pGame, D2Unit
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x20);
       exit(-1);
     } else {
-      BOOL BVar1;
+      BOOL bIsUndead;
       if (!(nMaxDelay > nMinDelay)) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x21);
         exit(-1);
@@ -303,8 +303,8 @@ static void __stdcall sQuestFxKillMonstersAroundBoss(::SGAMEDATA * pGame, D2Unit
             bIsNeutral = TRUE;
           }
           if (bUndeadOnly) {
-            BVar1 = D2Common::Monsters::MONSTERS::IsMonsterUndead(pUnit_00);
-            if (!BVar1) {
+            bIsUndead = D2Common::Monsters::MONSTERS::IsMonsterUndead(pUnit_00);
+            if (!bIsUndead) {
               bIsNeutral = FALSE;
             }
           }
@@ -345,16 +345,16 @@ void __fastcall QuestFxAndarielDeath(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
 
 // 1.14d mac: 002458eb
 void __fastcall QuestFxRadamentDeath(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    D2MissilesTxt* pDVar2;
+    D2MissilesTxt* pMissileTxt;
     uint32_t nPosY;
     uint32_t nPosX;
     if (D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize <= 0x15b) {
-      pDVar2 = 0;
+      pMissileTxt = 0;
     } else {
-      pDVar2 = D2Common::ITEMS::Items::sgptDataTable->pTxtMissiles + 0x15b;
+      pMissileTxt = D2Common::ITEMS::Items::sgptDataTable->pTxtMissiles + 0x15b;
     }
 
-    int32_t nMissileRange = pDVar2->Range - 100 >= 100 ? pDVar2->Range - 100 : 100;
+    int32_t nMissileRange = pMissileTxt->Range - 100 >= 100 ? pMissileTxt->Range - 100 : 100;
     sQuestFxKillMonstersAroundBoss(pGame, pUnit, 0x23, 0x28, nMissileRange, 0);
     eD2UnitType eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {

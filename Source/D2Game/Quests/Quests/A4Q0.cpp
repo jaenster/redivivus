@@ -50,10 +50,10 @@ bool __fastcall StatusFilter(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit, D
 // 1.14d mac: 002353d1
 bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassId, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2UnitStrc * pUnitEx) {
     if (nTargetClassId == 0x16f) {
-      BOOL BVar1;
+      BOOL bIsCompleted;
       /* GetQuestState(record, 0x18=QUEST_SpokeToTyrael, 0=QUESTSTATE_Completed):
-                         filter stays active only until the quest is completed */ BVar1 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_SpokeToTyrael, QUESTSTATE_Completed);
-      if (!BVar1) {
+                         filter stays active only until the quest is completed */ bIsCompleted = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_SpokeToTyrael, QUESTSTATE_Completed);
+      if (!bIsCompleted) {
         return true;
       }
     }

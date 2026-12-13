@@ -1055,7 +1055,7 @@ static void __stdcall sInitPlayer(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Cli
 // Creates fresh player unit for new character. Allocates unit from class ID, initializes base stats, creates starter items (potions/weapons/armor per CharStartItems.txt), sets default left/right attack skills and starting skill if present (e.g. Fire Bolt for Sorc). Notifies quests of player join. Returns unit via ppUnitOut.
 // 1.14d mac: 0020a7a1
 static BOOL __stdcall sCreatePlayerUnit(::SGAMEDATA * pGameStrc, D2ClientStrc * pClient, D2UnitStrc * * ppUnitOut) {
-    D2SkillStrc* pDVar1;
+    D2SkillStrc* pSkill;
     D2SkillStrc* pStartSkill;
     int nClassIdCheck;
     GAME::Clients::SetCientFlag0x01(pClient);
@@ -1073,8 +1073,8 @@ static BOOL __stdcall sCreatePlayerUnit(::SGAMEDATA * pGameStrc, D2ClientStrc * 
       nClassIdCheck = UnitGetClass(pUnit);
       D2CharStatsTxt* pCharStatsTxt = nClassIdCheck >= 0 && nClassIdCheck < D2Common::ITEMS::Items::sgptDataTable->nTxtCharStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtCharStats + nClassIdCheck : nullptr;
       if (pCharStatsTxt && pCharStatsTxt->StartSkill) {
-        pDVar1 = D2Common::Skills::GetSkillByEnum(pUnit, (int)pCharStatsTxt->StartSkill);
-        if (pDVar1) {
+        pSkill = D2Common::Skills::GetSkillByEnum(pUnit, (int)pCharStatsTxt->StartSkill);
+        if (pSkill) {
           SKILLS::SkillsServer::SelectSkill(pUnit, 0, (int)pCharStatsTxt->StartSkill, -1);
           pPlayerData->eRightSkillId = (int)pCharStatsTxt->StartSkill;
         }

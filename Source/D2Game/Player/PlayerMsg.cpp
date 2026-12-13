@@ -1302,7 +1302,7 @@ static eD2ServerIncomingStatus __stdcall sCheckIfCoordsAreInRange(D2UnitStrc * p
 static eD2ServerIncomingStatus __stdcall sCloseEnoughToInteract(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2UnitType eUnitType, uint32_t nUid, int32_t nRange) {
     uint32_t wTargetX;
     int32_t nTargetY;
-    eD2ServerIncomingStatus eVar2;
+    eD2ServerIncomingStatus eStatus;
     D2UnitStrc* pTargetUnit = UNIT::SUnit::FindUnitFromTable(pGame, eUnitType, nUid);
     if (!pTargetUnit) {
       return SERVERSTATUS_BAD_TARGET;
@@ -1343,8 +1343,8 @@ static eD2ServerIncomingStatus __stdcall sCloseEnoughToInteract(::SGAMEDATA * pG
       nTargetY = 0;
     }
 
-    eVar2 = sCheckIfCoordsAreInRange(pUnit, nRange, (uint16_t)wTargetX, (uint16_t)nTargetY);
-    return eVar2;
+    eStatus = sCheckIfCoordsAreInRange(pUnit, nRange, (uint16_t)wTargetX, (uint16_t)nTargetY);
+    return eStatus;
 }
 
 // Rejects a skill packet when the unit has no left skill selected.
@@ -1459,8 +1459,8 @@ static inline eD2ServerIncomingStatus PlrMsgCheckBodyLoc(uint32_t nBodyLoc) {
 }
 
 static BOOL __stdcall IsGridOffsetEmpty(D2UnitStrc * pUnit, int32_t nArg) {
-    D2UnitStrc* pDVar1 = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pUnit->pInventory, nArg);
-    return (uint32_t)!pDVar1;
+    D2UnitStrc* pItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pUnit->pInventory, nArg);
+    return (uint32_t)!pItem;
 }
 
 static int32_t __stdcall sPlrMsgCheckWeaponSlotEmpty(D2UnitStrc * pUnit, int32_t nBodyLoc) {
@@ -1534,7 +1534,7 @@ static uint32_t __stdcall sIsAccessableCheck(DWORD nItemGid, ::SGAMEDATA * pGame
 }
 
 static int32_t __stdcall sMonsterFindNearbyAllyUnit(::SGAMEDATA * pGame, int32_t bCheckRange, D2UnitStrc * * ppUnit, D2UnitStrc * pUnit, DWORD nUnitId) {
-    eD2ServerIncomingStatus eVar1;
+    eD2ServerIncomingStatus eStatus;
     D2UnitStrc* pAllyUnit = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, nUnitId);
     *ppUnit = pAllyUnit;
     if (!pAllyUnit) {
@@ -1552,9 +1552,9 @@ static int32_t __stdcall sMonsterFindNearbyAllyUnit(::SGAMEDATA * pGame, int32_t
       int32_t nAllyPosY;
       nAllyPosX = D2Common::Units::GetXPosFromDynamicPathUnit(*ppUnit);
       nAllyPosY = D2Common::Units::GetYPosFromDynamicPathUnit(*ppUnit);
-      eVar1 = sCheckIfCoordsAreInRange(pUnit, 10, (uint16_t)nAllyPosX, (uint16_t)nAllyPosY);
-      if (eVar1 != SERVERSTATUS_OK) {
-        return eVar1;
+      eStatus = sCheckIfCoordsAreInRange(pUnit, 10, (uint16_t)nAllyPosX, (uint16_t)nAllyPosY);
+      if (eStatus != SERVERSTATUS_OK) {
+        return eStatus;
       }
     }
 
@@ -1762,14 +1762,14 @@ static eD2ServerIncomingStatus __stdcall sAnyPacketClickOnMap(::SGAMEDATA * pGam
       return SERVERSTATUS_BAD_DATA;
     }
 
-    eD2ServerIncomingStatus eVar1 = sCloseEnoughToInteract(pGame, pUnit, eUnitType, nClickUnitType, 0x32);
-    if (eVar1 == SERVERSTATUS_OK) {
+    eD2ServerIncomingStatus eStatus = sCloseEnoughToInteract(pGame, pUnit, eUnitType, nClickUnitType, 0x32);
+    if (eStatus == SERVERSTATUS_OK) {
       *peUnitTypeOut = eUnitType;
       *nSizeEx = nClickUnitType;
-      eVar1 = SERVERSTATUS_OK;
+      eStatus = SERVERSTATUS_OK;
     }
 
-    return eVar1;
+    return eStatus;
 }
 
 // Handles C→S packet 0x02 (Walk To Entity, 9 bytes: [op][unitType:u32][GUID:u32]). Validates packet size, unit type < 6, and proximity via CloseEnoughToInteract(range=0x32). If valid and in range, calls StartModeID with walk mode 2 targeting the entity. Returns SERVERSTATUS_OK on success, error codes for bad size/type/range.
@@ -1821,23 +1821,23 @@ eD2ServerIncomingStatus __fastcall ReceiveRunToEntity(::SGAMEDATA * pGame, D2Uni
 // 1.14d mac: 00206141
 static D2SkillStrc * __stdcall sGetDualSwingSkill(D2SkillStrc * pSkill, D2UnitStrc * pPlayer) {
     D2SkillStrc* pResultSkill = pSkill;
-    BOOL BVar1;
+    BOOL bIsNotBroken;
     eD2ItemTypes eWeaponType;
     if (D2Common::Skills::GetSkillId(pSkill, ".\\PLAYER\\PlrMsg.cpp", 0x70c) == SKILL_Attack) {
 
     D2InventoryStrc* pInventory = pPlayer->pInventory;
     D2UnitStrc* pRightWeapon = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, 4);
     if (pRightWeapon) {
-      BVar1 = D2Common::ITEMS::Items::CheckIfItemIsNotBrokenAndNotDisabled(pRightWeapon);
-      if (!BVar1 || (eWeaponType = D2Common::ITEMS::Items::GetItemDataType(pRightWeapon) , eWeaponType == ITEMTYPE_MissilePotion)) {
+      bIsNotBroken = D2Common::ITEMS::Items::CheckIfItemIsNotBrokenAndNotDisabled(pRightWeapon);
+      if (!bIsNotBroken || (eWeaponType = D2Common::ITEMS::Items::GetItemDataType(pRightWeapon) , eWeaponType == ITEMTYPE_MissilePotion)) {
         pRightWeapon = 0;
       }
     }
 
     D2UnitStrc* pLeftWeapon = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, 5);
     if (pLeftWeapon) {
-      BVar1 = D2Common::ITEMS::Items::CheckIfItemIsNotBrokenAndNotDisabled(pLeftWeapon);
-      if (!BVar1 || (eWeaponType = D2Common::ITEMS::Items::GetItemDataType(pLeftWeapon) , eWeaponType == ITEMTYPE_MissilePotion)) {
+      bIsNotBroken = D2Common::ITEMS::Items::CheckIfItemIsNotBrokenAndNotDisabled(pLeftWeapon);
+      if (!bIsNotBroken || (eWeaponType = D2Common::ITEMS::Items::GetItemDataType(pLeftWeapon) , eWeaponType == ITEMTYPE_MissilePotion)) {
         pLeftWeapon = 0;
       }
     }
@@ -2629,9 +2629,9 @@ eD2ServerIncomingStatus __fastcall ReceiveDropItem(::SGAMEDATA * pGame, D2UnitSt
     }
 
     DWORD dwItemGUID = pPacket->dwItemGUID;
-    eD2ServerIncomingStatus eVar1 = IsItemOnCursor(pGame, pUnit, dwItemGUID);
-    if (eVar1 != SERVERSTATUS_OK) {
-      return (eD2ServerIncomingStatus)eVar1;
+    eD2ServerIncomingStatus eStatus = IsItemOnCursor(pGame, pUnit, dwItemGUID);
+    if (eStatus != SERVERSTATUS_OK) {
+      return (eD2ServerIncomingStatus)eStatus;
     }
 
     int32_t nTradeTick = Player::GetPlayerTradeTickOrBusy(pUnit);
@@ -2644,8 +2644,8 @@ eD2ServerIncomingStatus __fastcall ReceiveDropItem(::SGAMEDATA * pGame, D2UnitSt
     }
 
     ITEMS::ItemMode::DropItemFromPlayer(pGame, pUnit, dwItemGUID);
-    eVar1 = SERVERSTATUS_OK;
-    return (eD2ServerIncomingStatus)eVar1;
+    eStatus = SERVERSTATUS_OK;
+    return (eD2ServerIncomingStatus)eStatus;
 }
 
 // C->S 0x18 Item to Inventory (17 bytes)
@@ -2670,10 +2670,10 @@ eD2ServerIncomingStatus __fastcall ReceiveItemToInventory(::SGAMEDATA * pGame, D
     dwItemGUID = pPacket->dwItemGUID;
     uint32_t bufferId;
     bufferId = pPacket->nBufferId;
-    eD2ServerIncomingStatus eVar1;
-    eVar1 = IsItemOnCursor(pGame, pUnit, dwItemGUID);
-    if (eVar1 != SERVERSTATUS_OK) {
-      return (eD2ServerIncomingStatus)eVar1;
+    eD2ServerIncomingStatus eStatus;
+    eStatus = IsItemOnCursor(pGame, pUnit, dwItemGUID);
+    if (eStatus != SERVERSTATUS_OK) {
+      return (eD2ServerIncomingStatus)eStatus;
     }
     if (!pUnit || UnitGetType(pUnit) != UNIT_PLAYER) {
       if (bufferId < 5) {
@@ -2721,8 +2721,8 @@ eD2ServerIncomingStatus __fastcall ReceiveItemToInventory(::SGAMEDATA * pGame, D
     }
 
     bad_data:
-    eVar1 = SERVERSTATUS_BAD_DATA;
-    return (eD2ServerIncomingStatus)eVar1;
+    eStatus = SERVERSTATUS_BAD_DATA;
+    return (eD2ServerIncomingStatus)eStatus;
 }
 
 // C->S 0x19 Pick Up Item to Inventory (5 bytes)
@@ -2735,9 +2735,9 @@ eD2ServerIncomingStatus __fastcall ReceivePickUpToCursor(::SGAMEDATA * pGame, D2
     }
 
     uint32_t nItemGid = pPacket->dwItemGUID;
-    eD2ServerIncomingStatus eVar1 = IsPlayerTheOwner(pGame, pUnit, nItemGid);
-    if (eVar1 != SERVERSTATUS_OK) {
-      return (eD2ServerIncomingStatus)eVar1;
+    eD2ServerIncomingStatus eStatus = IsPlayerTheOwner(pGame, pUnit, nItemGid);
+    if (eStatus != SERVERSTATUS_OK) {
+      return (eD2ServerIncomingStatus)eStatus;
     }
 
     D2UnitStrc* pItem = D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pUnit->pInventory);
@@ -2872,15 +2872,15 @@ eD2ServerIncomingStatus __fastcall ReceiveSwapBodyItem(::SGAMEDATA * pGame, D2Un
 
     DWORD dwItemGUID = pPacket->dwItemGUID;
     const uint8_t nBodyLoc = static_cast<uint8_t>(pPacket->dwBodyLoc);
-    eD2ServerIncomingStatus eVar1 = IsItemOnCursor(pGame, pUnit, dwItemGUID);
-    if (eVar1 != SERVERSTATUS_OK) {
-      return (eD2ServerIncomingStatus)eVar1;
+    eD2ServerIncomingStatus eStatus = IsItemOnCursor(pGame, pUnit, dwItemGUID);
+    if (eStatus != SERVERSTATUS_OK) {
+      return (eD2ServerIncomingStatus)eStatus;
     }
 
     uint32_t nGridOffset = nBodyLoc;
-    eVar1 = PlrMsgCheckBodyLoc(nGridOffset);
-    if (eVar1 != SERVERSTATUS_OK) {
-      return eVar1;
+    eStatus = PlrMsgCheckBodyLoc(nGridOffset);
+    if (eStatus != SERVERSTATUS_OK) {
+      return eStatus;
     }
 
     D2UnitStrc* pItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pUnit->pInventory, nGridOffset);
@@ -2900,8 +2900,8 @@ eD2ServerIncomingStatus __fastcall ReceiveSwapBodyItem(::SGAMEDATA * pGame, D2Un
       }
     }
 
-    eVar1 = SERVERSTATUS_OK;
-    return (eD2ServerIncomingStatus)eVar1;
+    eStatus = SERVERSTATUS_OK;
+    return (eD2ServerIncomingStatus)eStatus;
 }
 
 // C->S 0x1E Weapon Swap Slot (9 bytes)
@@ -2964,14 +2964,14 @@ eD2ServerIncomingStatus __fastcall ReceiveSwapCursorAndGridItem(::SGAMEDATA * pG
     int32_t dwTargetUnitGUID = pPacket->nGridX;
     uint32_t nItemGid = pPacket->dwGridItemGUID;
     int32_t nArg = pPacket->nGridY;
-    eD2ServerIncomingStatus eVar1 = IsItemOnCursor(pGame, pUnit, dwCursorItemGUID);
-    if (eVar1 != SERVERSTATUS_OK) {
-      return (eD2ServerIncomingStatus)eVar1;
+    eD2ServerIncomingStatus eStatus = IsItemOnCursor(pGame, pUnit, dwCursorItemGUID);
+    if (eStatus != SERVERSTATUS_OK) {
+      return (eD2ServerIncomingStatus)eStatus;
     }
 
-    eVar1 = IsPlayerTheOwner(pGame, pUnit, nItemGid);
-    if (eVar1 != SERVERSTATUS_OK) {
-      return (eD2ServerIncomingStatus)eVar1;
+    eStatus = IsPlayerTheOwner(pGame, pUnit, nItemGid);
+    if (eStatus != SERVERSTATUS_OK) {
+      return (eD2ServerIncomingStatus)eStatus;
     }
 
     D2UnitStrc* pItem = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nItemGid);
@@ -3005,8 +3005,8 @@ eD2ServerIncomingStatus __fastcall ReceiveSwapCursorAndGridItem(::SGAMEDATA * pG
       }
     }
 
-    eVar1 = SERVERSTATUS_OK;
-    return (eD2ServerIncomingStatus)eVar1;
+    eStatus = SERVERSTATUS_OK;
+    return (eD2ServerIncomingStatus)eStatus;
 }
 
 // C->S 0x20 Use Item (13 bytes)
@@ -3052,24 +3052,24 @@ eD2ServerIncomingStatus __fastcall ReceiveUseItemOnItem(::SGAMEDATA * pGame, D2U
 
     uint32_t dwTargetItemGUID = pPacket->dwTargetItemGUID;
     uint32_t dwScrollGUID = pPacket->dwScrollGUID;
-    eD2ServerIncomingStatus eVar1 = sItemIsOfPlayerAndNotOnCursor(dwTargetItemGUID, pUnit, pGame);
-    if (eVar1 != SERVERSTATUS_OK) {
-      return (eD2ServerIncomingStatus)eVar1;
+    eD2ServerIncomingStatus eStatus = sItemIsOfPlayerAndNotOnCursor(dwTargetItemGUID, pUnit, pGame);
+    if (eStatus != SERVERSTATUS_OK) {
+      return (eD2ServerIncomingStatus)eStatus;
     }
 
-    eVar1 = sItemIsOfPlayerAndNotOnCursor(dwScrollGUID, pUnit, pGame);
-    if (eVar1 != SERVERSTATUS_OK) {
-      return (eD2ServerIncomingStatus)eVar1;
+    eStatus = sItemIsOfPlayerAndNotOnCursor(dwScrollGUID, pUnit, pGame);
+    if (eStatus != SERVERSTATUS_OK) {
+      return (eD2ServerIncomingStatus)eStatus;
     }
 
-    nSize = eVar1;
+    nSize = eStatus;
     BOOL nResult = ITEMS::ItemMode::UseItemOnItem(pGame, pUnit, dwTargetItemGUID, dwScrollGUID, (BOOL*)&nSize);
     if (!nResult && nSize) {
       return SERVERSTATUS_BAD_PARAMS;
     }
 
-    eVar1 = SERVERSTATUS_OK;
-    return (eD2ServerIncomingStatus)eVar1;
+    eStatus = SERVERSTATUS_OK;
+    return (eD2ServerIncomingStatus)eStatus;
 }
 
 // C->S 0x21 Stack Items (9 bytes)
@@ -3083,14 +3083,14 @@ eD2ServerIncomingStatus __fastcall ReceiveMergeStackables(::SGAMEDATA * pGame, D
 
     uint32_t dwItemGUID1 = pPacket->dwItemGUID1;
     uint32_t dwItemGUID2 = pPacket->dwItemGUID2;
-    eD2ServerIncomingStatus eVar1 = sItemIsOfPlayerAndNotOnCursor(dwItemGUID1, pUnit, pGame);
-    if (eVar1 != SERVERSTATUS_OK) {
-      return (eD2ServerIncomingStatus)eVar1;
+    eD2ServerIncomingStatus eStatus = sItemIsOfPlayerAndNotOnCursor(dwItemGUID1, pUnit, pGame);
+    if (eStatus != SERVERSTATUS_OK) {
+      return (eD2ServerIncomingStatus)eStatus;
     }
 
-    eVar1 = sItemIsOfPlayerAndNotOnCursor(dwItemGUID2, pUnit, pGame);
-    if (eVar1 != SERVERSTATUS_OK) {
-      return (eD2ServerIncomingStatus)eVar1;
+    eStatus = sItemIsOfPlayerAndNotOnCursor(dwItemGUID2, pUnit, pGame);
+    if (eStatus != SERVERSTATUS_OK) {
+      return (eD2ServerIncomingStatus)eStatus;
     }
     if (dwItemGUID1 == dwItemGUID2) {
       return SERVERSTATUS_BAD_PARAMS;
@@ -3101,8 +3101,8 @@ eD2ServerIncomingStatus __fastcall ReceiveMergeStackables(::SGAMEDATA * pGame, D
       return SERVERSTATUS_BAD_PARAMS;
     }
 
-    eVar1 = SERVERSTATUS_OK;
-    return (eD2ServerIncomingStatus)eVar1;
+    eStatus = SERVERSTATUS_OK;
+    return (eD2ServerIncomingStatus)eStatus;
 }
 
 // C->S 0x22 Unstack Item - STUB (5 bytes)
@@ -3163,9 +3163,9 @@ eD2ServerIncomingStatus __fastcall ReceiveItemFromBelt(::SGAMEDATA * pGame, D2Un
     }
 
     DWORD nItemGid = pPacket->dwItemGUID;
-    eD2ServerIncomingStatus eVar1 = ItemBelongsToInventoryOf(pGame, pUnit, nItemGid);
-    if (eVar1 != SERVERSTATUS_OK) {
-      return (eD2ServerIncomingStatus)eVar1;
+    eD2ServerIncomingStatus eStatus = ItemBelongsToInventoryOf(pGame, pUnit, nItemGid);
+    if (eStatus != SERVERSTATUS_OK) {
+      return (eD2ServerIncomingStatus)eStatus;
     }
 
     uint32_t bCanMove = Player::CheckItemMovePermission(pGame, pUnit, nullptr);
@@ -3183,8 +3183,8 @@ eD2ServerIncomingStatus __fastcall ReceiveItemFromBelt(::SGAMEDATA * pGame, D2Un
       }
     }
 
-    eVar1 = SERVERSTATUS_OK;
-    return (eD2ServerIncomingStatus)eVar1;
+    eStatus = SERVERSTATUS_OK;
+    return (eD2ServerIncomingStatus)eStatus;
 }
 
 // C->S 0x25 Swap Belt Item (9B). Packet: [op:1][cursorGUID:u32][beltGUID:u32]. Swap cursor with belt item.
@@ -3196,24 +3196,24 @@ eD2ServerIncomingStatus __fastcall ReceiveSwapBeltItem(::SGAMEDATA * pGame, D2Un
 
     DWORD dwItemGUID = pPacket->dwItemGUID;
     uint32_t nItemGid = pPacket->dwTargetGUID;
-    eD2ServerIncomingStatus eVar1 = IsItemOnCursor(pGame, pUnit, dwItemGUID);
-    if (eVar1 != SERVERSTATUS_OK) {
-      return (eD2ServerIncomingStatus)eVar1;
+    eD2ServerIncomingStatus eStatus = IsItemOnCursor(pGame, pUnit, dwItemGUID);
+    if (eStatus != SERVERSTATUS_OK) {
+      return (eD2ServerIncomingStatus)eStatus;
     }
 
-    eVar1 = ItemBelongsToInventoryOf(pGame, pUnit, nItemGid);
-    if (eVar1 != SERVERSTATUS_OK) {
-      return (eD2ServerIncomingStatus)eVar1;
+    eStatus = ItemBelongsToInventoryOf(pGame, pUnit, nItemGid);
+    if (eStatus != SERVERSTATUS_OK) {
+      return (eD2ServerIncomingStatus)eStatus;
     }
 
-    nSize = eVar1;
+    nSize = eStatus;
     BOOL nResult = ITEMS::ItemMode::BeltSwapItem(pGame, pUnit, dwItemGUID, nItemGid, (BOOL*)&nSize);
     if (!nResult && nSize) {
       return SERVERSTATUS_BAD_PARAMS;
     }
 
-    eVar1 = SERVERSTATUS_OK;
-    return (eD2ServerIncomingStatus)eVar1;
+    eStatus = SERVERSTATUS_OK;
+    return (eD2ServerIncomingStatus)eStatus;
 }
 
 // C->S 0x26 Use Item at Player Coords (13 bytes)
@@ -3280,14 +3280,14 @@ eD2ServerIncomingStatus __fastcall ReceiveSocketItem(::SGAMEDATA * pGame, D2Unit
 
     DWORD dwItemGUID = pPacket->dwGemGUID;
     uint32_t nItemGid = pPacket->dwSocketableGUID;
-    eD2ServerIncomingStatus eVar1 = IsItemOnCursor(pGame, pUnit, dwItemGUID);
-    if (eVar1 != SERVERSTATUS_OK) {
-      return (eD2ServerIncomingStatus)eVar1;
+    eD2ServerIncomingStatus eStatus = IsItemOnCursor(pGame, pUnit, dwItemGUID);
+    if (eStatus != SERVERSTATUS_OK) {
+      return (eD2ServerIncomingStatus)eStatus;
     }
 
-    eVar1 = ItemBelongsToUnit(pGame, pUnit, nItemGid);
-    if (eVar1 != SERVERSTATUS_OK) {
-      return (eD2ServerIncomingStatus)eVar1;
+    eStatus = ItemBelongsToUnit(pGame, pUnit, nItemGid);
+    if (eStatus != SERVERSTATUS_OK) {
+      return (eD2ServerIncomingStatus)eStatus;
     }
 
     BOOL bHasInteract = UNIT::SUnit::GetInteractInfo(pUnit, &eInteractUnitType, (uint32_t*)&nPacket);
@@ -3299,8 +3299,8 @@ eD2ServerIncomingStatus __fastcall ReceiveSocketItem(::SGAMEDATA * pGame, D2Unit
       }
     }
 
-    eVar1 = SERVERSTATUS_OK;
-    return (eD2ServerIncomingStatus)eVar1;
+    eStatus = SERVERSTATUS_OK;
+    return (eD2ServerIncomingStatus)eStatus;
 }
 
 // C->S 0x29 Split Stack (9B). Packet: [op:1][stackGUID:u32][targetGUID:u32]. Remove item from stack.
@@ -3313,24 +3313,24 @@ eD2ServerIncomingStatus __fastcall ReceiveScrollIntoBook(::SGAMEDATA * pGame, D2
 
     uint32_t dwScrollGUID = pPacket->dwScrollGUID;
     uint32_t nItemGid = pPacket->dwBookGUID;
-    eD2ServerIncomingStatus eVar1 = sIsAccessableCheck(dwScrollGUID, pGame, pUnit);
-    if (eVar1 != SERVERSTATUS_OK) {
-      return (eD2ServerIncomingStatus)eVar1;
+    eD2ServerIncomingStatus eStatus = sIsAccessableCheck(dwScrollGUID, pGame, pUnit);
+    if (eStatus != SERVERSTATUS_OK) {
+      return (eD2ServerIncomingStatus)eStatus;
     }
 
-    eVar1 = IsPlayerTheOwner(pGame, pUnit, nItemGid);
-    if (eVar1 != SERVERSTATUS_OK) {
-      return (eD2ServerIncomingStatus)eVar1;
+    eStatus = IsPlayerTheOwner(pGame, pUnit, nItemGid);
+    if (eStatus != SERVERSTATUS_OK) {
+      return (eD2ServerIncomingStatus)eStatus;
     }
 
-    nSize = eVar1;
+    nSize = eStatus;
     BOOL nInsertResult = ITEMS::ItemMode::InsertScrollIntoBook(pGame, pUnit, dwScrollGUID, nItemGid, (BOOL*)&nSize);
     if (!nInsertResult && nSize) {
       return SERVERSTATUS_BAD_PARAMS;
     }
 
-    eVar1 = SERVERSTATUS_OK;
-    return (eD2ServerIncomingStatus)eVar1;
+    eStatus = SERVERSTATUS_OK;
+    return (eD2ServerIncomingStatus)eStatus;
 }
 
 // C->S 0x2A Item to Cube (9B). Packet: [op:1][cursorGUID:u32][cubeGUID:u32]. Place cursor item into Horadric Cube.
@@ -3342,24 +3342,24 @@ eD2ServerIncomingStatus __fastcall ReceiveItemToCube(::SGAMEDATA * pGame, D2Unit
 
     DWORD dwCursorItemGUID = pPacket->dwCursorItemGUID;
     uint32_t nItemGid = pPacket->dwCubeGUID;
-    eD2ServerIncomingStatus eVar1 = sIsAccessableCheck(dwCursorItemGUID, pGame, pUnit);
-    if (eVar1 != SERVERSTATUS_OK) {
-      return (eD2ServerIncomingStatus)eVar1;
+    eD2ServerIncomingStatus eStatus = sIsAccessableCheck(dwCursorItemGUID, pGame, pUnit);
+    if (eStatus != SERVERSTATUS_OK) {
+      return (eD2ServerIncomingStatus)eStatus;
     }
 
-    eVar1 = IsPlayerTheOwner(pGame, pUnit, nItemGid);
-    if (eVar1 != SERVERSTATUS_OK) {
-      return (eD2ServerIncomingStatus)eVar1;
+    eStatus = IsPlayerTheOwner(pGame, pUnit, nItemGid);
+    if (eStatus != SERVERSTATUS_OK) {
+      return (eD2ServerIncomingStatus)eStatus;
     }
 
-    nSize = eVar1;
+    nSize = eStatus;
     BOOL nPlaceResult = ITEMS::ItemMode::PlaceItemInCube(pGame, pUnit, dwCursorItemGUID, nItemGid, (int*)&nSize);
     if (!nPlaceResult && nSize) {
       return SERVERSTATUS_BAD_PARAMS;
     }
 
-    eVar1 = SERVERSTATUS_OK;
-    return (eD2ServerIncomingStatus)eVar1;
+    eStatus = SERVERSTATUS_OK;
+    return (eD2ServerIncomingStatus)eStatus;
 }
 
 // C->S 0x2C NPC Buy (stub)
@@ -3732,7 +3732,7 @@ eD2ServerIncomingStatus __fastcall ReceiveQuestItemPickup(::SGAMEDATA * pGame, D
     eD2LevelId eLevelId;
     uint32_t nPosX;
     uint32_t nPosY;
-    eD2ServerIncomingStatus eVar1;
+    eD2ServerIncomingStatus eStatus;
     eD2UnitType eUnitType;
     if (nSize != 5) {
       return SERVERSTATUS_BAD_PARAMS;
@@ -3775,15 +3775,15 @@ eD2ServerIncomingStatus __fastcall ReceiveQuestItemPickup(::SGAMEDATA * pGame, D
         nPosY = 0;
       }
 
-      eVar1 = sCheckIfCoordsAreInRange(pUnit, 10, (uint16_t)nPosX, (uint16_t)nPosY);
-      if (eVar1 != SERVERSTATUS_OK) {
-        return (eD2ServerIncomingStatus)eVar1;
+      eStatus = sCheckIfCoordsAreInRange(pUnit, 10, (uint16_t)nPosX, (uint16_t)nPosY);
+      if (eStatus != SERVERSTATUS_OK) {
+        return (eD2ServerIncomingStatus)eStatus;
       }
     }
 
     Quests::QUESTS::HandleClientQuestMessage(pGame, pUnit, dwQuestUnitGUID);
-    eVar1 = SERVERSTATUS_OK;
-    return (eD2ServerIncomingStatus)eVar1;
+    eStatus = SERVERSTATUS_OK;
+    return (eD2ServerIncomingStatus)eStatus;
 }
 
 // The flag bit as the original's header getter returns it: a value of its own, tested in a register.
@@ -3948,8 +3948,8 @@ eD2ServerIncomingStatus __fastcall ReceiveStaffInOrifice(::SGAMEDATA * pGame, D2
       }
     }
 
-    eD2ServerIncomingStatus eVar1 = sOrficeStaffCheck(dwStaffGUID, nItemId, pUnit, dwObjectGUID, pGame);
-    if (eVar1 == SERVERSTATUS_OK) {
+    eD2ServerIncomingStatus eStatus = sOrficeStaffCheck(dwStaffGUID, nItemId, pUnit, dwObjectGUID, pGame);
+    if (eStatus == SERVERSTATUS_OK) {
       if (!pUnit) {
         dwPlayerGUID = -1;
       } else {
@@ -3959,7 +3959,7 @@ eD2ServerIncomingStatus __fastcall ReceiveStaffInOrifice(::SGAMEDATA * pGame, D2
       Objects::ObjectsMode::ReceiveItemToObject(pGame, dwPlayerGUID, dwObjectGUID, dwStaffGUID, nItemId);
     }
 
-    return (eD2ServerIncomingStatus)eVar1;
+    return (eD2ServerIncomingStatus)eStatus;
 }
 
 // 1.14d mac: 00203294
@@ -4747,10 +4747,10 @@ eD2ServerIncomingStatus __fastcall ReceiveMercEquipItem(::SGAMEDATA * pGame, D2U
 
     D2UnitStrc* pCursorItem_lcl = D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pUnit->pInventory);
     if (!pCursorItem_lcl) {
-      eD2ServerIncomingStatus eVar1;
+      eD2ServerIncomingStatus eStatus;
       if (nBodyLoc > 0) {
-        eVar1 = sEquipOrUnequipMercItem(pUnit, (uint32_t)nBodyLoc, pMerc, pGame);
-        return (eD2ServerIncomingStatus)eVar1;
+        eStatus = sEquipOrUnequipMercItem(pUnit, (uint32_t)nBodyLoc, pMerc, pGame);
+        return (eD2ServerIncomingStatus)eStatus;
       }
     } else {
       nTradeTick = D2Common::ITEMS::Items::IsQuestItem(pCursorItem_lcl);

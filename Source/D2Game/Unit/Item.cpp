@@ -458,8 +458,8 @@ static void __stdcall ClearBodyLocForPendingCmd(D2UnitStrc * pItem) {
       return;
     }
 
-    BOOL BVar2 = D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEMFLAG_TAKEN, 0x180, ".\\INVENTORY\\InvMode.cpp");
-    if (!BVar2) {
+    BOOL bIsTaken = D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEMFLAG_TAKEN, 0x180, ".\\INVENTORY\\InvMode.cpp");
+    if (!bIsTaken) {
       return;
     }
 

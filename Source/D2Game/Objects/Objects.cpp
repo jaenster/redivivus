@@ -456,8 +456,8 @@ D2UnitStrc * __fastcall InitUnitObject(::SGAMEDATA * pGame, D2RoomStrc * pRoom, 
       exit(-1);
     }
 
-    D2UnitStrc* pDVar1 = (*RandomObjectsInit[nObjSpawnIdx])(pGame, pRoom, nMonStatsId, nPosX, nPosY, bUseMonStats);
-    return pDVar1;
+    D2UnitStrc* pSpawnedUnit = (*RandomObjectsInit[nObjSpawnIdx])(pGame, pRoom, nMonStatsId, nPosX, nPosY, bUseMonStats);
+    return pSpawnedUnit;
 }
 
 // The node behind D2TimerArgStrc::pTimerList: AllocTimer seeds one with nId -1, FrreeTimer walks pNext.
@@ -717,16 +717,16 @@ void __fastcall InitFuncGoldPlaceholder(D2ObjectInitFnArg * pInitArg) {
     D2Common::Units::ChangeAnimMode(pUnit, 2);
     ptSpawnPos.x = pInitArg->nX;
     ptSpawnPos.y = pInitArg->nY;
-    D2SeedStrc* pDVar1 = pInitArg->pSeed;
-    uint32_t DVar2 = D2_SeedRoll(pDVar1);
-    int nGoldDropCount = DVar2 % 9 + 1;
+    D2SeedStrc* pSeedCur = pInitArg->pSeed;
+    uint32_t dwRoll = D2_SeedRoll(pSeedCur);
+    int nGoldDropCount = dwRoll % 9 + 1;
     for (int nGoldPile = 0; nGoldPile < nGoldDropCount; nGoldPile++) {
       uint32_t nRandOffX;
-      pDVar1 = pInitArg->pSeed;
-      DVar2 = D2_SeedRoll(pDVar1);
-      pDVar1 = pInitArg->pSeed;
-      nRandOffX = DVar2 & 3;
-      nRandOffX2 = D2_SeedRoll(pDVar1);
+      pSeedCur = pInitArg->pSeed;
+      dwRoll = D2_SeedRoll(pSeedCur);
+      pSeedCur = pInitArg->pSeed;
+      nRandOffX = dwRoll & 3;
+      nRandOffX2 = D2_SeedRoll(pSeedCur);
       nRandOffX2 &= 3;
       pRoom = D2Common::Collision::DungeonFindRoomGame(pInitArg->pRoom, ptSpawnPos.x + nRandOffX, nRandOffX2 + ptSpawnPos.y);
       if (pRoom == pInitArg->pRoom) {
@@ -832,7 +832,7 @@ void __fastcall InitFuncGooPile(D2ObjectInitFnArg * pInitArg) {
 // Init callback for lockable chest objects (group 03). Calls Objects_InitFn02 for base setup, then reads the chest's current flags. If the object's txt Lockable flag is set, rolls a seed value against (MonLvl/2 + 8) percent chance; if the roll passes the chest is flagged as locked (bit 0x80). Finally seeds the object's own RNG state with a derived value and writes back the flags.
 // 1.14d mac: 001ed243
 void __fastcall InitFuncChest(D2ObjectInitFnArg * pInitArg) {
-    D2SeedStrc* pDVar1;
+    D2SeedStrc* pSeedCur;
     uint32_t seedRolled;
     InitFuncUrn(pInitArg);
     uint8_t byChestFlags;
@@ -842,8 +842,8 @@ void __fastcall InitFuncChest(D2ObjectInitFnArg * pInitArg) {
     D2LevelsTxt* pLevelsTxt;
     pLevelsTxt = D2Common::DATATBLS::LvlTbls::LevelsGetLine(eLevelId);
     if (pInitArg->pObjectTxt->Lockable) {
-      pDVar1 = pInitArg->pSeed;
-      seedRolled = D2_SeedRoll(pDVar1);
+      pSeedCur = pInitArg->pSeed;
+      seedRolled = D2_SeedRoll(pSeedCur);
       if ((int)(seedRolled % 100) < (int)pLevelsTxt->MonLvl[0] / 2 + 8) {
         byChestFlags |= 0x80;
         goto store_seed_and_flags;
@@ -852,8 +852,8 @@ void __fastcall InitFuncChest(D2ObjectInitFnArg * pInitArg) {
 
     byChestFlags &= 0x7f;
     store_seed_and_flags:
-    pDVar1 = pInitArg->pSeed;
-    seedRolled = D2_SeedRoll(pDVar1);
+    pSeedCur = pInitArg->pSeed;
+    seedRolled = D2_SeedRoll(pSeedCur);
     D2Common::Seed::InitSeedParam666(&pInitArg->pObject->sSeed, seedRolled % 0xfffe + 1);
     pInitArg->pObject->pUnitData.pUnitDataObject->nShrineId = byChestFlags;
 }
@@ -1399,8 +1399,8 @@ void __stdcall SpawnFliesOnCorpse(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     POINT ptUnitPos;
     D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     D2SeedStrc* pCtrlSeed = ObjectsRgn::GetObjectControlSeed(pGame, pRoom);
-    uint32_t DVar1 = D2_SeedRoll(pCtrlSeed);
-    if (!(DVar1 % 100 > 0x46)) {
+    uint32_t dwRoll = D2_SeedRoll(pCtrlSeed);
+    if (!(dwRoll % 100 > 0x46)) {
       return;
     }
 

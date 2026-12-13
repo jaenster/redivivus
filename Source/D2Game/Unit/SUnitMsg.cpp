@@ -849,7 +849,7 @@ void __fastcall UnitQueuePacketSend(D2UnitStrc * pUnit, D2ClientStrc * pClient) 
     int32_t nCastDirection;
     uint8_t byArg;
     uint16_t targetX;
-    uint32_t DVar5;
+    uint32_t dwTemp;
     int32_t nPacketIdModifier;
     D2SUnitMsgStrc* pMsg;
     uint16_t wTargetGUIDHi;
@@ -860,11 +860,11 @@ void __fastcall UnitQueuePacketSend(D2UnitStrc * pUnit, D2ClientStrc * pClient) 
           wTargetGUIDHi = (uint16_t)pMsg->uArgs.s99.field_0x8;
         wTargetGUIDLo = pMsg->uArgs.s99.nSkillId;
         nPacketIdModifier = 1;
-        DVar5 = pMsg->uArgs.s99.dwTargetGUID;
+        dwTemp = pMsg->uArgs.s99.dwTargetGUID;
         byArg = pMsg->uArgs.s99.nTargetType;
         _byAttackerType = D2Common::Units::GetGUID(pUnit);
         ePacketUnitType = D2Common::Units::GetType(pUnit);
-        GAME::SCmd::SendUnitCastSkillTarget0x4DUnitCastSkillXY(pClient, (uint8_t)ePacketUnitType, _byAttackerType, byArg, DVar5, wTargetGUIDLo, wTargetGUIDHi, pMsg->uArgs.s99.nSkillLevel, nPacketIdModifier);
+        GAME::SCmd::SendUnitCastSkillTarget0x4DUnitCastSkillXY(pClient, (uint8_t)ePacketUnitType, _byAttackerType, byArg, dwTemp, wTargetGUIDLo, wTargetGUIDHi, pMsg->uArgs.s99.nSkillLevel, nPacketIdModifier);
         break;
         case 0x9a:
           wTargetGUIDHi = (uint16_t)pMsg->uArgs.s9A.field_0x8;
@@ -890,8 +890,8 @@ void __fastcall UnitQueuePacketSend(D2UnitStrc * pUnit, D2ClientStrc * pClient) 
         if (!dwTmp) {
           pUnitEx = GAME::Clients::ClientGetControlUnit(pClient, 0);
           if (pUnitEx) {
-            DVar5 = SUnit::CheckIfCanAttackTarget(SUnit::GetGamePointer(pUnitEx), pUnitEx, pUnit);
-            if (DVar5) {
+            dwTemp = SUnit::CheckIfCanAttackTarget(SUnit::GetGamePointer(pUnitEx), pUnitEx, pUnit);
+            if (dwTemp) {
               GAME::SCmd::SendHealthUpdate(pClient, pMsg->uArgs.sAB.nUnitType, pMsg->uArgs.sAB.nUnitGUID, pMsg->uArgs.sAB.nHpPercent128);
             }
           }
@@ -902,9 +902,9 @@ void __fastcall UnitQueuePacketSend(D2UnitStrc * pUnit, D2ClientStrc * pClient) 
           GAME::SCmd::SendForceStopSkill(pClient, pMsg->uArgs.sA5.nUnitType, pMsg->uArgs.sA5.nUnitGUID, pMsg->uArgs.sA5.nSkillId);
         break;
         case '#':
-          DVar5 = pMsg->uArgs.s23.dwSkillOwnerGUID;
+          dwTemp = pMsg->uArgs.s23.dwSkillOwnerGUID;
         nSkillSlot = pMsg->uArgs.s23.nSkillSlot;
-        GAME::SCmd::SendSetSkill(pClient, (uint8_t)D2Common::Units::GetType(pUnit), D2Common::Units::GetGUID(pUnit), nSkillSlot, pMsg->uArgs.s23.nSkillId, DVar5);
+        GAME::SCmd::SendSetSkill(pClient, (uint8_t)D2Common::Units::GetType(pUnit), D2Common::Units::GetGUID(pUnit), nSkillSlot, pMsg->uArgs.s23.nSkillId, dwTemp);
         break;
       }
     }

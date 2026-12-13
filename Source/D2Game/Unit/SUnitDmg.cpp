@@ -2765,8 +2765,8 @@ uint32_t __fastcall DamageCheckBlockAndEvasion(::SGAMEDATA * pGame, D2UnitStrc *
       }
     }
 
-    uint32_t DVar1 = D2_SeedRoll(&pDefUnit->sSeed);
-    int nSeedMod = DVar1 % 100;
+    uint32_t dwRoll = D2_SeedRoll(&pDefUnit->sSeed);
+    int nSeedMod = dwRoll % 100;
     char* nDebugAddr = "blocks";
     D2UnitStrc* nRandRoll = pDefUnit;
     SunitDmgDebugTraceAvoidRoll(SUnit::GetGamePointer(pUnit), pUnit, nRandRoll, nBlockRate, nSeedMod, nDebugAddr);

@@ -3216,8 +3216,8 @@ void __fastcall SpawnWormOnDeath(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32
 // MonUMod handler, only reached through g_MonsterUModHandlerTable row 41. While alive: MONSTERAI_TriggerMageThink, then event 7 in 75 frames.
 // 1.14d mac: 001e9466
 void __fastcall MonumodUpdateAlwaysRunAi(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t nUModId, int32_t bUnique) {
-    BOOL BVar1 = UnitIsDead(pUnit);
-    if (BVar1) {
+    BOOL bUnitDead = UnitIsDead(pUnit);
+    if (bUnitDead) {
       return;
     }
 

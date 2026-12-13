@@ -44,12 +44,12 @@ uint8_t __fastcall ResetAncientsStatues(::SGAMEDATA * pGame, D2QuestDataStrc * p
     int* pAncientMode;
     int nLoopCount;
     uint32_t pQuestSpecNode;
-    D2QuestDataA5Q5Strc* pDVar1 = pQuestData->pQuestSpecificData.pA5Q5;
+    D2QuestDataA5Q5Strc* pA5Q5Data = pQuestData->pQuestSpecificData.pA5Q5;
     bool bMissingAncient = false;
-    if (!pDVar1->nResurrectionCount && pDVar1->bAncientsFightStarted) {
+    if (!pA5Q5Data->nResurrectionCount && pA5Q5Data->bAncientsFightStarted) {
       D2UnitStrc* pAncient;
-      pAncientAliveFlag = pDVar1->abAncientDead;
-      pAncientMode = pDVar1->anStatueMode;
+      pAncientAliveFlag = pA5Q5Data->abAncientDead;
+      pAncientMode = pA5Q5Data->anStatueMode;
       nLoopCount = 3;
       do {
         if (*pAncientAliveFlag) {
@@ -76,7 +76,7 @@ uint8_t __fastcall ResetAncientsStatues(::SGAMEDATA * pGame, D2QuestDataStrc * p
       }
     }
 
-    pDVar1->bResetTimerAdded = 0;
+    pA5Q5Data->bResetTimerAdded = 0;
     return '\x01';
 }
 
@@ -331,7 +331,7 @@ BOOL __fastcall UpdateQuestStep(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * 
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a5q5.cpp
 // 1.14d mac: 00241b02
 void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
-    BOOL BVar1;
+    BOOL bPrepared;
     int* pStatueModeEntry;
     uint16_t nMessageIndex;
     nMessageIndex = pQuestArgs->sQuestArgs.sNpcMessage.nMessageIndex;
@@ -380,8 +380,8 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
           pStatueModeEntry++;
         } while (nAncientIdx < 3);
 
-        BVar1 = PrepareAncientsForBattle(pQuestData, pQuestSpecificData);
-        if (!BVar1) {
+        bPrepared = PrepareAncientsForBattle(pQuestData, pQuestSpecificData);
+        if (!bPrepared) {
           return;
         }
 

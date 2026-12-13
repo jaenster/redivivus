@@ -31,10 +31,10 @@ namespace D2Game::Quests::QUESTS::A2Q5 {
 // A2Q5 "The Summoner" - fpActiveFilter. Returns true only when the target monster is one of the Arcane Sanctuary gossip NPCs/spirits (classIds 0xaf,0xb0,0xb1,0xb2,0xc7,0xc8,0xc9,0xca,0xd2,0xf4 - 199/200) AND this player's quest record has RewardAwaits set, i.e. the Summoner is already dead and the journal reward is pending. Gates whether the quest is "active" for monster-gossip purposes.
 bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassId, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2UnitStrc * pUnitEx) {
     if (nTargetClassId == 0xb0 || nTargetClassId == 0xaf || nTargetClassId == 199 || nTargetClassId == 0xb1 || nTargetClassId == 0xca || nTargetClassId == 0xf4 || nTargetClassId == 0xd2 || nTargetClassId == 0xc9 || nTargetClassId == 200 || nTargetClassId == 0xb2) {
-      BOOL BVar1;
+      BOOL bIsRewardAwaiting;
       /* GetQuestState(TheSummoner, RewardAwaits=1): true if Summoner killed and
-                         journal/reward pending */ BVar1 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSummoner, QUESTSTATE_RewardAwaits);
-      if (BVar1 == 1) {
+                         journal/reward pending */ bIsRewardAwaiting = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSummoner, QUESTSTATE_RewardAwaits);
+      if (bIsRewardAwaiting == 1) {
         return true;
       }
     }
@@ -47,7 +47,7 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
     // Static local variables (originally global data)
     static int32_t gdwQ11QuestStateMessages[4] = { -0x1, 0x0, 0x1, 0x2 }; D2_STATIC_GUARD(gdwQ11QuestStateMessages, "D2Game::Quests::QUESTS::A2Q5::NpcActivateCallback::gdwQ11QuestStateMessages");
 
-    BOOL BVar2;
+    BOOL bIsJustCompleted;
     uint32_t nMessageIndexMaybe;
     int32_t nTargetClassId;
     ::SGAMEDATA* pGame = pQuestArgs->pGame;
@@ -59,14 +59,14 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
       nTargetClassId = UnitGetClass(pQuestArgs->pTarget);
     }
 
-    BOOL BVar1 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSummoner, QUESTSTATE_RewardAwaits);
-    if (BVar1) {
+    BOOL bResult = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSummoner, QUESTSTATE_RewardAwaits);
+    if (bResult) {
       nMessageIndexMaybe = 1;
       AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nTargetClassId, nMessageIndexMaybe);
     } else {
       int32_t nPlayerGUID = !pQuestArgs->pPlayer ? -1 : UnitGetId(pQuestArgs->pPlayer);
-      BVar1 = HasPlayerParticipated(pQuestData, nPlayerGUID);
-      if (BVar1) {
+      bResult = HasPlayerParticipated(pQuestData, nPlayerGUID);
+      if (bResult) {
         AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nTargetClassId, 2);
         return;
       }
@@ -77,13 +77,13 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
         return;
       }
 
-      /* GetQuestState(TheSummoner, Completed=0) */ BVar1 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSummoner, QUESTSTATE_Completed);
+      /* GetQuestState(TheSummoner, Completed=0) */ bResult = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSummoner, QUESTSTATE_Completed);
       /* GetQuestState(TheSummoner, JustCompleted=0xd): if Completed && !JustCompleted
-                         -> bail (already done in a prior game) */ BVar2 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSummoner, QUESTSTATE_JustCompleted);
-      if (BVar1 == 1 && !BVar2) {
+                         -> bail (already done in a prior game) */ bIsJustCompleted = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSummoner, QUESTSTATE_JustCompleted);
+      if (bResult == 1 && !bIsJustCompleted) {
         return;
       }
-      if (pQuestData->nStateFlag >= 2 && !BVar2) {
+      if (pQuestData->nStateFlag >= 2 && !bIsJustCompleted) {
         return;
       }
 
@@ -102,17 +102,17 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
 // A2Q5 "The Summoner" - completion notifier. If the quest is in a "done"-ish state (Completed OR FinishedInPreviousGame) but NOT (JustCompleted OR CannotCompleteQuestInGame), it does nothing (return 0). Otherwise it sends quest-update packet 0xc to the player (SendQuestUpdateToPlayer), pushing the current quest status/log to the client. Used as the post-state callback when the quest transitions to JustCompleted (0xd) / Cain step (4).
 // 1.14d mac: 00227f33
 BOOL __fastcall NotifySummonerComplete(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
-    D2UnitDataPlayerStrc* pDVar1 = D2Common::Units::GetPlayerData(pUnit);
-    D2BitBufferStrc* pBitBuffer = pDVar1->pQuestRecord[pGame->nDifficulty];
-    BOOL BVar2 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSummoner, QUESTSTATE_Completed);
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+    BOOL bResult = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSummoner, QUESTSTATE_Completed);
     /* GetQuestState(TheSummoner, FinishedInPreviousGame=0xf):
                          Completed||FinishedPrevGame qualifies as "done" */ /* GetQuestState(TheSummoner, JustCompleted=0xd): if set, do NOT suppress the
                          update (fresh kill self game) */ /* GetQuestState(TheSummoner, CannotCompleteQuestInGame=0xe): if set, still send
-                         update; else (done & quiet) return 0 */ if (BVar2 || (BVar2 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSummoner, QUESTSTATE_FinishedInPreviousGame) , BVar2 != 0)) {
-      BVar2 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSummoner, QUESTSTATE_JustCompleted);
-      if (!BVar2) {
-        BVar2 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSummoner, QUESTSTATE_CannotCompleteQuestInGame);
-        if (!BVar2) {
+                         update; else (done & quiet) return 0 */ if (bResult || (bResult = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSummoner, QUESTSTATE_FinishedInPreviousGame) , bResult != 0)) {
+      bResult = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSummoner, QUESTSTATE_JustCompleted);
+      if (!bResult) {
+        bResult = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSummoner, QUESTSTATE_CannotCompleteQuestInGame);
+        if (!bResult) {
           return 0;
         }
       }
@@ -154,12 +154,12 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
     ::SGAMEDATA* pPlayerData = pQuestArgs->pGame;
     D2UnitDataPlayerStrc* pGame = D2Common::Units::GetPlayerData(pQuestArgs->pPlayer);
     D2BitBufferStrc* pBitBuffer = pGame->pQuestRecord[pPlayerData->nDifficulty];
-    BOOL BVar1 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSummoner, QUESTSTATE_RewardAwaits);
-    if (BVar1) {
+    BOOL bResult = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSummoner, QUESTSTATE_RewardAwaits);
+    if (bResult) {
       int nPlayerGUID;
       /* GetQuestState(TheSummoner, JustCompleted=0xd): if set -> this is the
-                         fresh-completion moment, broadcast state 0xd */ BVar1 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSummoner, QUESTSTATE_JustCompleted);
-      if (BVar1) {
+                         fresh-completion moment, broadcast state 0xd */ bResult = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSummoner, QUESTSTATE_JustCompleted);
+      if (bResult) {
         pQuestData->nQuestPacketFlags = '\0';
         SetStateAndBroadcast(pQuestData, 0xd, nullptr, (::fpExecuteOnUnitFunction)NotifySummonerComplete, 1);
         /* SetQuestRecordState(TheSummoner, JustCompleted=0xd): mark server-side quest
@@ -184,46 +184,46 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
 // A2Q5 "The Summoner" - per-player kill-credit check (iterated over players when the Summoner dies). Determines if this player is in the Summoner's room or an adjacent room (pA2Q5->sQuestGUID.aPlayerGUID[1] holds the Summoner room ptr); checks the room and its DRLG adjacent-room list. If the player is in/near the Summoner room AND the quest is not already Completed/RewardAwaits, it sets JustCompleted (0xd) and RewardAwaits (1) in the player's record - granting kill credit and arming the reward. (Halts with internal error 0x10d/0x11c if quest data or room is missing.)
 // 1.14d mac: 0022b104
 BOOL __fastcall CheckSummonerKillAndReward(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
-    D2QuestDataStrc* pDVar4;
+    D2QuestDataStrc* pQuestData;
     uint32_t iAdjacentRoom;
-    BOOL BVar5;
+    BOOL bResult;
     D2RoomStrc** ppAdjacentRooms;
     uint32_t nAdjacentRoomCount;
     int bPlayerNearSummoner;
     D2BitBufferStrc* pBitBuffer = D2Common::Units::GetPlayerData(pUnit)->pQuestRecord[pGame->nDifficulty];
-    D2RoomStrc* pDVar3 = D2Common::Units::UnitGetRoom(pUnit);
-    if (pDVar3) {
-      D2QuestDataA2Q5Strc* pDVar1;
-      pDVar4 = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheSummoner);
-      if (!pDVar4) {
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    if (pRoom) {
+      D2QuestDataA2Q5Strc* pA2Q5Data;
+      pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheSummoner);
+      if (!pQuestData) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x10d);
         exit(-1);
       }
 
-      pDVar1 = pDVar4->pQuestSpecificData.pA2Q5;
+      pA2Q5Data = pQuestData->pQuestSpecificData.pA2Q5;
       bPlayerNearSummoner = 0;
-      if (pDVar3 == pDVar1->pSummonerRoom) {
+      if (pRoom == pA2Q5Data->pSummonerRoom) {
         bPlayerNearSummoner = 1;
       } else {
-        pDVar3 = D2Common::Units::UnitGetRoom(pUnit);
-        if (!pDVar3) {
+        pRoom = D2Common::Units::UnitGetRoom(pUnit);
+        if (!pRoom) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x11c);
           exit(-1);
         }
 
-        D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pDVar3, &ppAdjacentRooms, (int*)&nAdjacentRoomCount);
+        D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pRoom, &ppAdjacentRooms, (int*)&nAdjacentRoomCount);
         for (iAdjacentRoom = 0; iAdjacentRoom < nAdjacentRoomCount; iAdjacentRoom++) {
-          if (ppAdjacentRooms[iAdjacentRoom] == pDVar1->pSummonerRoom) {
+          if (ppAdjacentRooms[iAdjacentRoom] == pA2Q5Data->pSummonerRoom) {
             bPlayerNearSummoner = 1;
             break;
           }
         }
       }
 
-      /* GetQuestState(TheSummoner, Completed=0): bail if already complete */ BVar5 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSummoner, QUESTSTATE_Completed);
-      /* GetQuestState(TheSummoner, RewardAwaits=1): bail if reward already pending */ if (!BVar5) {
-        BVar5 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSummoner, QUESTSTATE_RewardAwaits);
-        if (!BVar5 && bPlayerNearSummoner) {
+      /* GetQuestState(TheSummoner, Completed=0): bail if already complete */ bResult = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSummoner, QUESTSTATE_Completed);
+      /* GetQuestState(TheSummoner, RewardAwaits=1): bail if reward already pending */ if (!bResult) {
+        bResult = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSummoner, QUESTSTATE_RewardAwaits);
+        if (!bResult && bPlayerNearSummoner) {
           /* SetQuestState(TheSummoner, JustCompleted=0xd): grant kill credit (only if
                          bInSummonerRoom) */ D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_TheSummoner, QUESTSTATE_JustCompleted);
           /* SetQuestState(TheSummoner, RewardAwaits=1): arm reward-pending now that
@@ -324,8 +324,8 @@ void __fastcall SetSummonerRewardOnPartyMember(::SGAMEDATA * pGame, D2UnitStrc *
 BOOL __fastcall PropagateRewardToParty(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     /* GetQuestState(TheSummoner, JustCompleted=0xd): only fan out reward if self
                          player just got the kill */ D2BitBufferStrc* pQuestRecord = GetQuestBitBuffer(pGame, pUnit);
-    BOOL BVar2 = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_TheSummoner, QUESTSTATE_JustCompleted);
-    if (BVar2) {
+    BOOL bIsJustCompleted = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_TheSummoner, QUESTSTATE_JustCompleted);
+    if (bIsJustCompleted) {
       uint16_t nPartyId;
       nPartyId = UNIT::SUnit::GetPartyId(pUnit);
       if (nPartyId != 0xffff) {
@@ -339,16 +339,16 @@ BOOL __fastcall PropagateRewardToParty(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
 // A2Q5 "The Summoner" - "cannot complete in this game" marker (iterated over players when Summoner dies). For any player who did NOT earn the kill (record not Completed and not RewardAwaits), it sets CannotCompleteQuestInGame (0xe) and sends quest-state packet 0xc to that player. Tells absent players the Summoner is already dead so they can't complete the quest this session. nParam=quest data ptr; [nParam+0x6d]=difficulty index.
 // 1.14d mac: 0022b2ee
 BOOL __fastcall SetCannotComplete(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
-    D2UnitDataPlayerStrc* pDVar1 = D2Common::Units::GetPlayerData(pUnit);
-    D2BitBufferStrc* pBitBuffer = pDVar1->pQuestRecord[pGame->nDifficulty];
-    BOOL BVar2 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSummoner, QUESTSTATE_Completed);
-    if (BVar2 == 1) {
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+    BOOL bResult = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSummoner, QUESTSTATE_Completed);
+    if (bResult == 1) {
       return 0;
     }
 
     /* GetQuestState(TheSummoner, RewardAwaits=1): skip if player has reward pending
-                         (they earned it) */ BVar2 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSummoner, QUESTSTATE_RewardAwaits);
-    if (BVar2 == 1) {
+                         (they earned it) */ bResult = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSummoner, QUESTSTATE_RewardAwaits);
+    if (bResult == 1) {
       return 0;
     }
 
@@ -360,21 +360,21 @@ BOOL __fastcall SetCannotComplete(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void 
 // A2Q5 "The Summoner" - Summoner-death event handler (sStateFunctions[8]). When the quest is introduced/active: debug-print, set state flag 2, record the Summoner's room (pA2Q5->pRadamentRoom/sQuestGUID), and on first death schedule the end-callback timer (OnEndCallbackAndNotify). Then fans out over all players running the three credit/notify passes: CheckSummonerKillAndReward (grant credit to nearby), PropagateRewardToParty (share with party), SetCannotComplete (lock out absent players). Always notifies clients of event 7 at the end. (Reused A2Q1/A1Q4 struct fields named for Radament/Cain - here they hold Summoner room/kill state.)
 // 1.14d mac: 00227d42
 void __fastcall MonsterKilledCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
-    D2RoomStrc* pDVar2;
+    D2RoomStrc* pRoom;
     if (pQuestData->bIsNotIntroduction != '\0') {
-      D2QuestDataA2Q5Strc* pDVar1;
+      D2QuestDataA2Q5Strc* pA2Q5Data;
       DebugPrint(pQuestData->pGame, "killed summoner for quest", "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q5.cpp", 0x1be);
       SetStateFlag(pQuestData, 2, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q5.cpp", 0x1bf);
-      pDVar1 = pQuestData->pQuestSpecificData.pA2Q5;
-      if (!pDVar1->bEndCallbackScheduled) {
-        pDVar1->bEndCallbackScheduled = 1;
+      pA2Q5Data = pQuestData->pQuestSpecificData.pA2Q5;
+      if (!pA2Q5Data->bEndCallbackScheduled) {
+        pA2Q5Data->bEndCallbackScheduled = 1;
         AddQuestTimer(pQuestData, OnEndCallbackAndNotify, 3);
       }
 
-      pDVar1->bCompletionSoundPlayed = 0;
-      pDVar1->bSummonerKilled = 1;
-      pDVar2 = D2Common::Units::UnitGetRoom(pQuestArgs->pTarget);
-      pDVar1->pSummonerRoom = pDVar2;
+      pA2Q5Data->bCompletionSoundPlayed = 0;
+      pA2Q5Data->bSummonerKilled = 1;
+      pRoom = D2Common::Units::UnitGetRoom(pQuestArgs->pTarget);
+      pA2Q5Data->pSummonerRoom = pRoom;
       UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestArgs->pGame, 0, pQuestArgs->pTarget, (::fpExecuteOnUnitFunction)CheckSummonerKillAndReward);
       UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestArgs->pGame, 0, pQuestArgs->pTarget, (::fpExecuteOnUnitFunction)PropagateRewardToParty);
       UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestArgs->pGame, 0, pQuestArgs->pTarget, (::fpExecuteOnUnitFunction)SetCannotComplete);
@@ -398,20 +398,20 @@ void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestA
     ::SGAMEDATA* pGame = pQuestArgs->pGame;
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pQuestArgs->pPlayer);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
-    BOOL BVar1 = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_Completed);
-    if (BVar1) {
+    BOOL bResult = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_Completed);
+    if (bResult) {
       return;
     }
 
     /* GetQuestState(nQuestIdReal=TheSummoner, FinishedInPreviousGame=0xf): bail if
-                         done in a prior game */ BVar1 = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_FinishedInPreviousGame);
-    if (BVar1) {
+                         done in a prior game */ bResult = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_FinishedInPreviousGame);
+    if (bResult) {
       return;
     }
 
     /* GetQuestState(TheSummoner, Step0x02=2): if "in progress" saved -> advance
-                         live quest to stateFlag 1 */ BVar1 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSummoner, QUESTSTATE_Step0x02);
-    if (BVar1 != 1) {
+                         live quest to stateFlag 1 */ bResult = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSummoner, QUESTSTATE_Step0x02);
+    if (bResult != 1) {
       return;
     }
 

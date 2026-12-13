@@ -82,14 +82,14 @@ void __fastcall PlayerLeavesGameCallback(D2QuestDataStrc * pQuestData, D2QuestAr
 // A2Q4 - NotifyArcaneComplete. Per-player journal-update callback used as the broadcast fn for SetStateAndBroadcast. Sends a quest-update packet (subcmd 0xb) to the player ONLY when the Sanctuary record is in a "completed-ish" state: (Completed(0) OR FinishedInPreviousGame(0xf)) AND NOT JustCompleted(0xd) AND NOT CannotCompleteQuestInGame(0xe). Otherwise no-op.
 // 1.14d mac: 00225acb
 BOOL __fastcall NotifyArcaneComplete(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
-    D2UnitDataPlayerStrc* pDVar1 = D2Common::Units::GetPlayerData(pUnit);
-    D2BitBufferStrc* pBitBuffer = pDVar1->pQuestRecord[pGame->nDifficulty];
-    BOOL BVar2 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheArcaneSanctuary, QUESTSTATE_Completed);
-    if (BVar2 || (BVar2 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheArcaneSanctuary, QUESTSTATE_FinishedInPreviousGame) , BVar2 != 0)) {
-      BVar2 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheArcaneSanctuary, QUESTSTATE_JustCompleted);
-      if (!BVar2) {
-        BVar2 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheArcaneSanctuary, QUESTSTATE_CannotCompleteQuestInGame);
-        if (!BVar2) {
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+    BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheArcaneSanctuary, QUESTSTATE_Completed);
+    if (bQuestState || (bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheArcaneSanctuary, QUESTSTATE_FinishedInPreviousGame) , bQuestState != 0)) {
+      bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheArcaneSanctuary, QUESTSTATE_JustCompleted);
+      if (!bQuestState) {
+        bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheArcaneSanctuary, QUESTSTATE_CannotCompleteQuestInGame);
+        if (!bQuestState) {
           return 0;
         }
       }
@@ -346,12 +346,12 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
 // A2Q4 - SetCannotComplete. Per-player iterator callback (nParam = unit, byte[0x6d]=difficulty). If the Sanctuary is neither Completed(0) nor RewardAwaits(1), sets CannotCompleteQuestInGame(0xe) on that player's record - marks the quest unreachable this game (e.g. portal placed but reward not earned by this player).
 // 1.14d mac: 002275cf
 BOOL __fastcall SetCannotComplete(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
-    D2UnitDataPlayerStrc* pDVar1 = D2Common::Units::GetPlayerData(pUnit);
-    D2BitBufferStrc* pBitBuffer = pDVar1->pQuestRecord[pGame->nDifficulty];
-    BOOL BVar2 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheArcaneSanctuary, QUESTSTATE_Completed);
-    if (BVar2 != 1) {
-      BVar2 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheArcaneSanctuary, QUESTSTATE_RewardAwaits);
-      if (BVar2 != 1) {
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+    BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheArcaneSanctuary, QUESTSTATE_Completed);
+    if (bQuestState != 1) {
+      bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheArcaneSanctuary, QUESTSTATE_RewardAwaits);
+      if (bQuestState != 1) {
         D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_TheArcaneSanctuary, QUESTSTATE_CannotCompleteQuestInGame);
       }
     }
@@ -367,13 +367,13 @@ namespace D2Game {
 void __fastcall SetArcaneCompleteOnPartyMember(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
-    BOOL BVar1 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheArcaneSanctuary, QUESTSTATE_Completed);
-    if (BVar1 == 1) {
+    BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheArcaneSanctuary, QUESTSTATE_Completed);
+    if (bQuestState == 1) {
       return;
     }
 
-    BVar1 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheArcaneSanctuary, QUESTSTATE_RewardAwaits);
-    if (BVar1 == 1) {
+    bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheArcaneSanctuary, QUESTSTATE_RewardAwaits);
+    if (bQuestState == 1) {
       return;
     }
 
@@ -410,11 +410,11 @@ BOOL __fastcall CheckArcaneAndReward(::SGAMEDATA * pGame, D2UnitStrc * pUnit, vo
     D2RoomStrc* pRoom;
     eD2LevelId eLevel;
     D2BitBufferStrc* pBitBuffer = GetQuestBitBuffer(pGame, pUnit);
-    BOOL BVar1 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheArcaneSanctuary, QUESTSTATE_Completed);
-    if (BVar1 != 1) {
+    BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheArcaneSanctuary, QUESTSTATE_Completed);
+    if (bQuestState != 1) {
       uint16_t nPartyId;
-      /* GetQuestState RewardAwaits(1) - skip if reward already pending */ BVar1 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheArcaneSanctuary, QUESTSTATE_RewardAwaits);
-      if (BVar1 != 1) {
+      /* GetQuestState RewardAwaits(1) - skip if reward already pending */ bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheArcaneSanctuary, QUESTSTATE_RewardAwaits);
+      if (bQuestState != 1) {
         pRoom = D2Common::Units::UnitGetRoom(pUnit);
         if (pRoom) {
           eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
@@ -441,8 +441,8 @@ BOOL __fastcall CheckArcaneAndReward(::SGAMEDATA * pGame, D2UnitStrc * pUnit, vo
 static bool __fastcall CallNextSequenceFilter(D2QuestDataStrc * pQuestData) {
     D2QuestDataStrc* pQuestData_00 = GetQuestDataByQuestNoInternal(pQuestData->pGame, pQuestData->nSequenceQuestId);
     if (pQuestData_00) {
-      BOOL BVar1 = IsBadCodePtr((FARPROC)pQuestData->fpSequenceFilter);
-      if (BVar1) {
+      BOOL bBadPtr = IsBadCodePtr((FARPROC)pQuestData->fpSequenceFilter);
+      if (bBadPtr) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x34e);
         exit(-1);
       }
@@ -548,12 +548,12 @@ void __fastcall OnAct2Guard2Created(::SGAMEDATA * pGame, D2RoomStrc * pRoom, int
 
 // A2Q4 - CheckJerhynGateOpen. One-shot edge detector: returns 1 the first time Jerhyn's initial-talk flag is set and the gate has not yet been opened (then latches bJerhynGateOpened). Used to open the Lut Gholein palace harem gate once Jerhyn has been spoken to.
 BOOL __fastcall CheckJerhynGateOpen(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    D2QuestDataStrc* pDVar2 = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheArcaneSanctuary);
-    if (pDVar2) {
-      D2QuestDataA2Q4Strc* pDVar1;
-      pDVar1 = pDVar2->pQuestSpecificData.pA2Q4;
-      if (pDVar1->bJerhynInitial == '\x01' && !pDVar1->bJerhynGateOpened) {
-        pDVar1->bJerhynGateOpened = true;
+    D2QuestDataStrc* pQuest = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheArcaneSanctuary);
+    if (pQuest) {
+      D2QuestDataA2Q4Strc* pA2Q4Data;
+      pA2Q4Data = pQuest->pQuestSpecificData.pA2Q4;
+      if (pA2Q4Data->bJerhynInitial == '\x01' && !pA2Q4Data->bJerhynGateOpened) {
+        pA2Q4Data->bJerhynGateOpened = true;
         return 1;
       }
     }
@@ -600,21 +600,21 @@ void __fastcall BlockHaremRoomForPlayerAccess(D2QuestDataStrc * pQuestData, D2Un
 // 1.14d mac: 00226df8
 void __fastcall InitFuncHaremBlocker(D2ObjectInitFnArg * pInitArg) {
     int32_t nObjectGUID;
-    D2QuestDataStrc* pDVar2 = GetQuestDataByQuestNoInternal(pInitArg->pGame, QUESTINT_TheArcaneSanctuary);
-    if (!pDVar2) {
+    D2QuestDataStrc* pQuest = GetQuestDataByQuestNoInternal(pInitArg->pGame, QUESTINT_TheArcaneSanctuary);
+    if (!pQuest) {
       return;
     }
 
-    D2QuestDataA2Q4Strc* pDVar1 = pDVar2->pQuestSpecificData.pA2Q4;
-    D2Common::Units::ChangeAnimMode(pInitArg->pObject, (uint32_t)pDVar1->nPortalPlacedState);
+    D2QuestDataA2Q4Strc* pA2Q4Data = pQuest->pQuestSpecificData.pA2Q4;
+    D2Common::Units::ChangeAnimMode(pInitArg->pObject, (uint32_t)pA2Q4Data->nPortalPlacedState);
     if (!pInitArg->pObject) {
       nObjectGUID = -1;
     } else {
       nObjectGUID = UnitGetId(pInitArg->pObject);
     }
 
-    pDVar1->nJerhynObjectGUID = nObjectGUID;
-    if (pDVar1->nPortalPlacedState != 2) {
+    pA2Q4Data->nJerhynObjectGUID = nObjectGUID;
+    if (pA2Q4Data->nPortalPlacedState != 2) {
       return;
     }
 
@@ -650,11 +650,11 @@ BOOL __fastcall CheckDistanceToHaremBlocker(::SGAMEDATA * pGame, D2UnitStrc * pU
 // A2Q4 - IsSanctuaryComplete. Returns true if the Sanctuary objective is "done enough": true if quest data missing; else if the Summoner is neither killed nor in coords-fallback, returns whether the portal-placed substate field (0x40/0x41) == 2. Used as a completion predicate.
 // Returns a full 32-bit value: every return path writes all of EAX (MOV EAX,imm32 / XOR EAX,EAX / MOVZX EAX,<narrow>).
 BOOL __fastcall IsSanctuaryComplete(::SGAMEDATA * pGame) {
-    D2QuestDataStrc* pDVar2 = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheArcaneSanctuary);
-    if (pDVar2) {
-      D2QuestDataA2Q4Strc* pDVar1 = pDVar2->pQuestSpecificData.pA2Q4;
-      if (!pDVar1->bSummonerKilled && !pDVar1->bSummonerCoordsFallback) {
-        return (uint32_t)(pDVar1->nPortalPlacedState == 2);
+    D2QuestDataStrc* pQuest = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheArcaneSanctuary);
+    if (pQuest) {
+      D2QuestDataA2Q4Strc* pA2Q4Data = pQuest->pQuestSpecificData.pA2Q4;
+      if (!pA2Q4Data->bSummonerKilled && !pA2Q4Data->bSummonerCoordsFallback) {
+        return (uint32_t)(pA2Q4Data->nPortalPlacedState == 2);
       }
 
       return 0;
@@ -665,16 +665,16 @@ BOOL __fastcall IsSanctuaryComplete(::SGAMEDATA * pGame) {
 
 // A2Q4 - GetSummonerCoords. Outputs the Summoner location into pnParam[0/1]. If bSummonerKilled, returns exact (X,Y); if bSummonerCoordsFallback, returns (X, Y-4). Returns 1 if coords written, else 0. Used to place the Canyon-of-the-Magi portal near where the Summoner was.
 BOOL __fastcall GetSummonerCoords(::SGAMEDATA * pGame, D2CoordStrc * pCoord) {
-    D2QuestDataStrc* pDVar2 = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheArcaneSanctuary);
-    if (pDVar2) {
-      D2QuestDataA2Q4Strc* pDVar1;
-      pDVar1 = pDVar2->pQuestSpecificData.pA2Q4;
-      if (pDVar1->bSummonerKilled) {
-        *pCoord = pDVar1->sSummonerCoords;
+    D2QuestDataStrc* pQuest = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheArcaneSanctuary);
+    if (pQuest) {
+      D2QuestDataA2Q4Strc* pA2Q4Data;
+      pA2Q4Data = pQuest->pQuestSpecificData.pA2Q4;
+      if (pA2Q4Data->bSummonerKilled) {
+        *pCoord = pA2Q4Data->sSummonerCoords;
         return 1;
       }
-      if (pDVar1->bSummonerCoordsFallback) {
-        *pCoord = pDVar1->sSummonerCoords;
+      if (pA2Q4Data->bSummonerCoordsFallback) {
+        *pCoord = pA2Q4Data->sSummonerCoords;
         pCoord->nY -= 4;
         return 1;
       }
@@ -767,21 +767,21 @@ void __fastcall InitFuncArcaneSanctuaryPortal(D2ObjectInitFnArg * pInitArg) {
 // A2Q4 - SetObjectOperateState. Toggles the two paired Sanctuary-portal substate fields when an object is operated. nParam 0x4a: if Cellar field unset, set it to 1 and mark portal substate 2. nParam 0x36: if portal substate unset, set portal 1 and Cellar field 2. Keeps the Cellar<->Sanctuary portal pair consistent. No quest-record writes.
 // 1.14d mac: 00227766
 void __fastcall SetObjectOperateState(::SGAMEDATA * pGame, int32_t nFromLevelId) {
-    D2QuestDataStrc* pDVar2 = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheArcaneSanctuary);
-    if (!pDVar2) {
+    D2QuestDataStrc* pQuest = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheArcaneSanctuary);
+    if (!pQuest) {
       return;
     }
 
-    D2QuestDataA2Q4Strc* pDVar1 = pDVar2->pQuestSpecificData.pA2Q4;
+    D2QuestDataA2Q4Strc* pA2Q4Data = pQuest->pQuestSpecificData.pA2Q4;
     if (nFromLevelId == 0x4a) {
-      if (!pDVar1->nObjectOperateState2) {
-        pDVar1->nObjectOperateState2 = 1;
-        pDVar1->nObjectOperateState1 = 2;
+      if (!pA2Q4Data->nObjectOperateState2) {
+        pA2Q4Data->nObjectOperateState2 = 1;
+        pA2Q4Data->nObjectOperateState1 = 2;
         return;
       }
-    } else if (nFromLevelId == 0x36 && !pDVar1->nObjectOperateState1) {
-      pDVar1->nObjectOperateState1 = 1;
-      pDVar1->nObjectOperateState2 = 2;
+    } else if (nFromLevelId == 0x36 && !pA2Q4Data->nObjectOperateState1) {
+      pA2Q4Data->nObjectOperateState1 = 1;
+      pA2Q4Data->nObjectOperateState2 = 2;
     }
 }
 
@@ -1046,8 +1046,8 @@ BYTE __fastcall CheckJerhynShouldBlock(::SGAMEDATA * pGame) {
 
 // Returns a full 32-bit value: every return path writes all of EAX (MOV EAX,imm32 / XOR EAX,EAX / MOVZX EAX,<narrow>).
 BOOL __fastcall ShouldBlockJerhyn(::SGAMEDATA * pGame) {
-    uint8_t BVar1 = CheckJerhynShouldBlock(pGame);
-    return (uint32_t)(BVar1 == '\x01');
+    uint8_t byShouldBlock = CheckJerhynShouldBlock(pGame);
+    return (uint32_t)(byShouldBlock == '\x01');
 }
 
 // A2Q7 server AI logic for the Jerhyn NPC, gating his movement to the palace and the Duriel reveal. Out-params *pdwParam1/*pdwParam2 tell the caller the desired idle/move outcome. Bails (idle: 1,0) unless the Arcane Sanctuary quest is in progress and Seven Tombs is appropriately staged. When conditions hold it walks Jerhyn toward the recorded target coords (WalkToCoords), and once close locates the Duriel-tomb portal object, finds free neighbouring-room coordinates and relocates Jerhyn there (RelocateUnit), updating the A2Q4 quest-specific data flag bytes that track his progress.

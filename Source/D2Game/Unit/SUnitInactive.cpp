@@ -262,14 +262,14 @@ static inline BOOL ShouldRestoreItem(::SGAMEDATA * pGame, D2InactiveItemRecordSt
 // @sourcefile .\UNIT\SUnitInactive.cpp
 static void __stdcall sRestoreInactiveItemList(::SGAMEDATA * pGame, D2RoomStrc * pRoom, D2InactiveItemRecordStrc * pItemRecord) {
     while (pItemRecord) {
-      D2InactiveItemRecordStrc* pDVar1;
-      pDVar1 = pItemRecord->pNext;
+      D2InactiveItemRecordStrc* pNextRecord;
+      pNextRecord = pItemRecord->pNext;
       if (!pItemRecord->nDespawnTimer || pGame->dwGameFrame <= pItemRecord->nDespawnTimer) {
         sRestoreInactiveItem(pGame, pRoom, pItemRecord);
       }
 
       D2_FREE_POOL_AT(pGame->pMemoryPool, pItemRecord, ".\\UNIT\\SUnitInactive.cpp", 0x126);
-      pItemRecord = pDVar1;
+      pItemRecord = pNextRecord;
     }
 }
 

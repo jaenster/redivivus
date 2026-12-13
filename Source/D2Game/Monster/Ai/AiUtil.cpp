@@ -903,11 +903,11 @@ D2UnitStrc * __stdcall ForEachCallType1(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
 
     D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pRoom, &ppDStack_10, (int*)&nAdjacentRooms);
     for (nRoomIdx = 0; nRoomIdx < nAdjacentRooms; nRoomIdx++) {
-      D2ClientStrc** ppDVar1;
+      D2ClientStrc** ppClients;
       nClientsCount = ppDStack_10[nRoomIdx]->nClientsCount;
-      ppDVar1 = ppDStack_10[nRoomIdx]->pClients;
+      ppClients = ppDStack_10[nRoomIdx]->pClients;
       for (nClientIdx = 0; nClientIdx < nClientsCount; nClientIdx++) {
-        pOther = GAME::Clients::ClientGetControlUnit(ppDVar1[nClientIdx], 0);
+        pOther = GAME::Clients::ClientGetControlUnit(ppClients[nClientIdx], 0);
         if (pOther) {
           dwResult = (*pfnAiForEach)(pGame, pUnit, pOther, pAiParam);
           if (dwResult) {

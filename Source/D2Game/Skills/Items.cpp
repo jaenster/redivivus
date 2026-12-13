@@ -777,7 +777,7 @@ static BOOL __stdcall sRollPrefixes(D2ItemGenContextStrc * pItemGenContext, D2Un
 // Early-out returns bCanBeRare (0) directly; the dispatched branches tail-call sGenerateRareAffixes or RollPrefixes, both documented "Returns 1 on success, 0 ..." and both dropped as bare statements.
 // 1.14d mac: 001c8d4b
 BOOL __fastcall RollingItem(D2UnitStrc * pUnit, D2ItemGenContextStrc * pItemGenContext) {
-    BOOL BVar1;
+    BOOL bResult;
     uint32_t bCanBeRare = D2Common::ITEMS::Items::GetTxtItemTypesRare(pUnit);
     if (!bCanBeRare) {
       return 0;
@@ -785,12 +785,12 @@ BOOL __fastcall RollingItem(D2UnitStrc * pUnit, D2ItemGenContextStrc * pItemGenC
 
     uint16_t wItemVersion = D2Common::ITEMS::Items::GetItemDataItemVersion(pUnit);
     if (wItemVersion >= 1) {
-      BVar1 = sGenerateRareAffixes(pItemGenContext, pUnit);
-      return BVar1;
+      bResult = sGenerateRareAffixes(pItemGenContext, pUnit);
+      return bResult;
     }
 
-    BVar1 = sRollPrefixes(pItemGenContext, pUnit);
-    return BVar1;
+    bResult = sRollPrefixes(pItemGenContext, pUnit);
+    return bResult;
 }
 
 // Rare affix selection. Count: 1-6 based on ilvl (>70=4-6, >50=3-6, >30=2-6, else 1-6). Alternates prefix/suffix by seed LSB. Enforces 3-slot cap per type. 252 retry limit for duplicates. Applies name filtering from RarePrefix/RareSuffix tables.
@@ -1045,15 +1045,15 @@ BOOL __stdcall GenerateLegacySetItem(D2UnitStrc * pItem) {
 // ITEMMOD_GenerateUniqueItem. It makes no magic item.
 // 1.14d mac: 001c984b
 BOOL __fastcall GenerateSetOrUniqueVersioned(D2UnitStrc * pUnit, D2ItemGenContextStrc * pItemGenContext) {
-    BOOL BVar1;
+    BOOL bResult;
     uint16_t wItemVersion = D2Common::ITEMS::Items::GetItemDataItemVersion(pUnit);
     if (wItemVersion >= 1) {
-      BVar1 = sGenerateSetItem(pItemGenContext, pUnit);
-      return BVar1;
+      bResult = sGenerateSetItem(pItemGenContext, pUnit);
+      return bResult;
     }
 
-    BVar1 = GenerateLegacySetItem(pUnit);
-    return BVar1;
+    bResult = GenerateLegacySetItem(pUnit);
+    return bResult;
 }
 
 // @returns BOOL in EAX (1/0 on both cookie-checked exits)
@@ -1117,8 +1117,8 @@ static BOOL __thiscall GenerateQualityItem(D2UnitStrc * pUnit, D2ItemGenContextS
 // 1.14d mac: 001c9cd1
 BOOL __fastcall RollSuperiorQualityMods(D2UnitStrc * pUnit, D2ItemGenContextStrc * pItemGenContext) {
     D2Common::ITEMS::Items::GetItemDataItemVersion(pUnit);
-    BOOL BVar1 = GenerateQualityItem(pUnit, pItemGenContext);
-    return BVar1;
+    BOOL bResult = GenerateQualityItem(pUnit, pItemGenContext);
+    return bResult;
 }
 
 // Applies the "crude/low-quality" item modifier to an item unit. Picks a random LowQualityItems.txt entry (via seed modulo) and stores it as the item file index. If the item has durability, sets durability/maxdurability to roughly one-third of base Items.txt durability (randomized). Then degrades combat stats to 75% (0x4b/100): armorclass for armor; min/max/secondary damage for weapons, plus throw min/max damage for throwables. Mutates the unit's stats in place; returns FALSE when the tables are missing or the item is neither weapon nor armor, else TRUE (asm: XOR EAX,EAX / MOV EAX,[EBP-4]).
@@ -1350,15 +1350,15 @@ BOOL __fastcall ApplyCrudeQualityClassic(D2UnitStrc * pUnit, D2ItemGenContextStr
 
 // 1.14d mac: 001ca59b
 BOOL __fastcall ApplyCrudeQualityVersioned(D2UnitStrc * pUnit, D2ItemGenContextStrc * pItemGenContext) {
-    BOOL BVar1;
+    BOOL bResult;
     uint16_t nVersion = D2Common::ITEMS::Items::GetItemDataItemVersion(pUnit);
     if (nVersion >= 1) {
-      BVar1 = ApplyCrudeQualityClassic(pUnit, pItemGenContext);
-      return BVar1;
+      bResult = ApplyCrudeQualityClassic(pUnit, pItemGenContext);
+      return bResult;
     }
 
-    BVar1 = ApplyCrudeQuality(pUnit, pItemGenContext);
-    return BVar1;
+    bResult = ApplyCrudeQuality(pUnit, pItemGenContext);
+    return bResult;
 }
 
 // Returns 0x2b. Unreferenced in 1.14d.

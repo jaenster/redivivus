@@ -678,22 +678,22 @@ void __fastcall TimerCallbackMephistoApproach(D2QuestDataStrc * pQuestData, D2Un
 // 1.14d mac: 0023298c
 void __fastcall InitFuncMephistoBridge(D2ObjectInitFnArg * pInitArg) {
     int32_t nObjectGUID;
-    D2QuestDataStrc* pDVar2 = GetQuestDataByQuestNoInternal(pInitArg->pGame, QUESTINT_TheGuardian);
-    if (!pDVar2) {
+    D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pInitArg->pGame, QUESTINT_TheGuardian);
+    if (!pQuestData) {
       return;
     }
 
-    D2QuestDataA3Q6Strc* pDVar1 = pDVar2->pQuestSpecificData.pA3Q6;
-    pDVar1->bBridge2Valid = true;
+    D2QuestDataA3Q6Strc* pA3Q6Data = pQuestData->pQuestSpecificData.pA3Q6;
+    pA3Q6Data->bBridge2Valid = true;
     if (!pInitArg->pObject) {
       nObjectGUID = -1;
     } else {
       nObjectGUID = UnitGetId(pInitArg->pObject);
     }
 
-    pDVar1->nBridge2ObjectGUID = nObjectGUID;
-    D2Common::Units::ChangeAnimMode(pInitArg->pObject, pDVar1->nMephistoAnimMode);
-    if (pDVar1->nMephistoAnimMode == 2) {
+    pA3Q6Data->nBridge2ObjectGUID = nObjectGUID;
+    D2Common::Units::ChangeAnimMode(pInitArg->pObject, pA3Q6Data->nMephistoAnimMode);
+    if (pA3Q6Data->nMephistoAnimMode == 2) {
       return;
     }
 
@@ -705,20 +705,20 @@ void __fastcall InitFuncMephistoBridge(D2ObjectInitFnArg * pInitArg) {
 // sets its update flag. No quest-state record writes. (bMalusTaken/nMalusGUID are union-alias artifacts.)
 // 1.14d mac: 00232a18
 void __fastcall InitFuncHellGatePortal(D2ObjectInitFnArg * pInitArg) {
-    D2QuestDataStrc* pDVar2 = GetQuestDataByQuestNoInternal(pInitArg->pGame, QUESTINT_TheGuardian);
+    D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pInitArg->pGame, QUESTINT_TheGuardian);
     eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pInitArg->pRoom);
     if (eLevelId == LEVEL_OuterSteppes) {
       D2Common::Units::ChangeAnimMode(pInitArg->pObject, 2);
       return;
     }
-    if (!pDVar2) {
+    if (!pQuestData) {
       return;
     }
 
-    D2QuestDataA3Q6Strc* pDVar1 = pDVar2->pQuestSpecificData.pA3Q6;
-    pDVar1->bBridgeObjectValid = true;
-    pDVar1->nBridgeObjectGUID = !pInitArg->pObject ? -1 : UnitGetId(pInitArg->pObject);
-    D2Common::Units::ChangeAnimMode(pInitArg->pObject, pDVar1->nMephistoApproachMode);
+    D2QuestDataA3Q6Strc* pA3Q6Data = pQuestData->pQuestSpecificData.pA3Q6;
+    pA3Q6Data->bBridgeObjectValid = true;
+    pA3Q6Data->nBridgeObjectGUID = !pInitArg->pObject ? -1 : UnitGetId(pInitArg->pObject);
+    D2Common::Units::ChangeAnimMode(pInitArg->pObject, pA3Q6Data->nMephistoApproachMode);
 }
 
 // [The Guardian (Q23)] fpSequenceFilter: when the player has the intro done (bIsNotIntroduction) but no

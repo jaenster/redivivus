@@ -972,10 +972,10 @@ void HandleAnyIncomingPacket() {
 static void __stdcall QServerCleanupUnitChain(D2UnitStrc * * pUnitHead, ::SGAMEDATA * pGame) {
     D2UnitStrc* pUnit = pUnitHead[0x1d];
     while (pUnit) {
-      D2UnitStrc* pDVar1;
-      pDVar1 = pUnit->pRoomNext;
+      D2UnitStrc* pNextUnit;
+      pNextUnit = pUnit->pRoomNext;
       UNIT::SUnitInactive::SaveOrFreeUnit(pGame, pUnit);
-      pUnit = pDVar1;
+      pUnit = pNextUnit;
     }
 }
 
@@ -2012,15 +2012,15 @@ int32_t __stdcall QServerCountExpansionGames() {
     int32_t nCount = 0;
     uint32_t* pTokenEntry = gaQServerGameTokens;
     do {
-      ::SGAMEDATA* pSVar1;
+      ::SGAMEDATA* pGame;
       uint32_t nToken = *pTokenEntry;
       if (nToken && nToken != 0xffffffff) {
-        pSVar1 = QServerFindAndLockGame(nToken);
-        if (pSVar1) {
-          if (pSVar1->bExpansion) {
+        pGame = QServerFindAndLockGame(nToken);
+        if (pGame) {
+          if (pGame->bExpansion) {
             nCount++;
           }
-          UnlockInline(pSVar1);
+          UnlockInline(pGame);
         }
       }
 
@@ -3042,9 +3042,9 @@ void __fastcall LeaveServer(::SGAMEDATA * pQServer, D2ClientStrc * nClientToken)
 int __stdcall QServerInitServerState() {
     int nCount;
     Storm::Source::SReg::SRegLoadValue("Diablo II", "PlayerPos", 0, &gbQServerSendPlayerPos);
-    uint32_t* ppSVar1 = gaQServerGameTokens;
+    uint32_t* pdwGameToken = gaQServerGameTokens;
     for (nCount = 0x400; nCount != 0; nCount--) {
-      *ppSVar1++ = 0;
+      *pdwGameToken++ = 0;
     }
 
     InitializeCriticalSection(&gQServerGameListCs);
