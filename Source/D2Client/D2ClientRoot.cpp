@@ -189,8 +189,8 @@ void __stdcall CmdToggleMsgLog() {
 
 // 1.14d mac: 000a08c8
 void __stdcall CmdToggleQuestLog() {
-    BOOL BVar1 = GAME::Game::GetExitFlag3();
-    if (BVar1) {
+    BOOL bExitFlag3 = GAME::Game::GetExitFlag3();
+    if (bExitFlag3) {
       return;
     }
 
@@ -204,8 +204,8 @@ void __stdcall CmdToggleQuestLog() {
 
 // 1.14d mac: 000a08f1
 void __stdcall CmdToggleChatBox() {
-    BOOL BVar1 = GAME::Game::GetExitFlag3();
-    if (BVar1) {
+    BOOL bExitFlag3 = GAME::Game::GetExitFlag3();
+    if (bExitFlag3) {
       return;
     }
 
@@ -242,8 +242,8 @@ void __stdcall ToggleHelpScreen() {
 // 1.14d mac: 000a09b9
 void __stdcall CmdToggleAutomap() {
     UI::ui::SetUIFlag(UI_AUTOMAP, UI_TOGGLE, 0);
-    BOOL BVar1 = UI::ui::GetUIFlag(UI_AUTOMAP);
-    if (BVar1) {
+    BOOL bAutomapOpen = UI::ui::GetUIFlag(UI_AUTOMAP);
+    if (bAutomapOpen) {
       return;
     }
 
@@ -264,9 +264,9 @@ void __stdcall CmdAutomapCycleFade() {
 
 // 1.14d mac: 000a0a41
 void __stdcall CmdAutomapToggleParty() {
-    BOOL BVar1 = UI::Automap::GetParty();
-    BOOL bNotBVar1 = !BVar1;
-    UI::Automap::SetParty(bNotBVar1);
+    BOOL bParty = UI::Automap::GetParty();
+    BOOL bNewParty = !bParty;
+    UI::Automap::SetParty(bNewParty);
 }
 
 // 1.14d mac: 000a0a61
@@ -298,8 +298,8 @@ void __stdcall CmdToggleSkillSelect() {
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 // 1.14d mac: 000a3180
 static void __stdcall CmdSelectSkillHotkeySlot(int nSlot) {
-    BOOL BVar1 = GAME::Game::GetExitFlag3();
-    if (BVar1) {
+    BOOL bResult = GAME::Game::GetExitFlag3();
+    if (bResult) {
       return;
     }
 
@@ -308,8 +308,8 @@ static void __stdcall CmdSelectSkillHotkeySlot(int nSlot) {
       return;
     }
     if (nSlot > 8) {
-      BVar1 = GAME::Game::CheckExpansion();
-      if (!BVar1) {
+      bResult = GAME::Game::CheckExpansion();
+      if (!bResult) {
         return;
       }
     }
@@ -318,8 +318,8 @@ static void __stdcall CmdSelectSkillHotkeySlot(int nSlot) {
       exit(-1);
     }
 
-    BVar1 = UI::ui::GetUIFlag(UI_SKILLSELECT);
-    if (BVar1) {
+    bResult = UI::ui::GetUIFlag(UI_SKILLSELECT);
+    if (bResult) {
       UI::SpellSel::HandleSkillSelection(nSlot);
       return;
     }
@@ -330,8 +330,8 @@ static void __stdcall CmdSelectSkillHotkeySlot(int nSlot) {
 
 // 1.14d mac: 000a0adb
 void __stdcall CmdActivateSkillSlotF1() {
-    BOOL BVar1 = GAME::Game::GetExitFlag3();
-    if (BVar1) {
+    BOOL bResult = GAME::Game::GetExitFlag3();
+    if (bResult) {
       return;
     }
 
@@ -340,8 +340,8 @@ void __stdcall CmdActivateSkillSlotF1() {
       return;
     }
 
-    BVar1 = UI::ui::GetUIFlag(UI_SKILLSELECT);
-    if (BVar1) {
+    bResult = UI::ui::GetUIFlag(UI_SKILLSELECT);
+    if (bResult) {
       UI::SpellSel::HandleSkillSelection(0);
       return;
     }
@@ -351,8 +351,8 @@ void __stdcall CmdActivateSkillSlotF1() {
 
 // 1.14d mac: 000a0ae6
 void __stdcall CmdActivateSkillSlotF2() {
-    BOOL BVar1 = GAME::Game::GetExitFlag3();
-    if (BVar1) {
+    BOOL bResult = GAME::Game::GetExitFlag3();
+    if (bResult) {
       return;
     }
 
@@ -361,8 +361,8 @@ void __stdcall CmdActivateSkillSlotF2() {
       return;
     }
 
-    BVar1 = UI::ui::GetUIFlag(UI_SKILLSELECT);
-    if (BVar1) {
+    bResult = UI::ui::GetUIFlag(UI_SKILLSELECT);
+    if (bResult) {
       UI::SpellSel::HandleSkillSelection(1);
       return;
     }
@@ -372,8 +372,8 @@ void __stdcall CmdActivateSkillSlotF2() {
 
 // 1.14d mac: 000a0af4
 void __stdcall CmdActivateSkillSlotF3() {
-    BOOL BVar1 = GAME::Game::GetExitFlag3();
-    if (BVar1) {
+    BOOL bResult = GAME::Game::GetExitFlag3();
+    if (bResult) {
       return;
     }
 
@@ -382,8 +382,8 @@ void __stdcall CmdActivateSkillSlotF3() {
       return;
     }
 
-    BVar1 = UI::ui::GetUIFlag(UI_SKILLSELECT);
-    if (BVar1) {
+    bResult = UI::ui::GetUIFlag(UI_SKILLSELECT);
+    if (bResult) {
       UI::SpellSel::HandleSkillSelection(2);
       return;
     }
@@ -393,8 +393,8 @@ void __stdcall CmdActivateSkillSlotF3() {
 
 // 1.14d mac: 000a0b02
 void __stdcall CmdActivateSkillSlotF4() {
-    BOOL BVar1 = GAME::Game::GetExitFlag3();
-    if (BVar1) {
+    BOOL bResult = GAME::Game::GetExitFlag3();
+    if (bResult) {
       return;
     }
 
@@ -403,8 +403,8 @@ void __stdcall CmdActivateSkillSlotF4() {
       return;
     }
 
-    BVar1 = UI::ui::GetUIFlag(UI_SKILLSELECT);
-    if (BVar1) {
+    bResult = UI::ui::GetUIFlag(UI_SKILLSELECT);
+    if (bResult) {
       UI::SpellSel::HandleSkillSelection(3);
       return;
     }
@@ -414,8 +414,8 @@ void __stdcall CmdActivateSkillSlotF4() {
 
 // 1.14d mac: 000a0b10
 void __stdcall CmdActivateSkillSlotF5() {
-    BOOL BVar1 = GAME::Game::GetExitFlag3();
-    if (BVar1) {
+    BOOL bResult = GAME::Game::GetExitFlag3();
+    if (bResult) {
       return;
     }
 
@@ -424,8 +424,8 @@ void __stdcall CmdActivateSkillSlotF5() {
       return;
     }
 
-    BVar1 = UI::ui::GetUIFlag(UI_SKILLSELECT);
-    if (BVar1) {
+    bResult = UI::ui::GetUIFlag(UI_SKILLSELECT);
+    if (bResult) {
       UI::SpellSel::HandleSkillSelection(4);
       return;
     }
@@ -435,8 +435,8 @@ void __stdcall CmdActivateSkillSlotF5() {
 
 // 1.14d mac: 000a0b1e
 void __stdcall CmdActivateSkillSlotF6() {
-    BOOL BVar1 = GAME::Game::GetExitFlag3();
-    if (BVar1) {
+    BOOL bResult = GAME::Game::GetExitFlag3();
+    if (bResult) {
       return;
     }
 
@@ -445,8 +445,8 @@ void __stdcall CmdActivateSkillSlotF6() {
       return;
     }
 
-    BVar1 = UI::ui::GetUIFlag(UI_SKILLSELECT);
-    if (BVar1) {
+    bResult = UI::ui::GetUIFlag(UI_SKILLSELECT);
+    if (bResult) {
       UI::SpellSel::HandleSkillSelection(5);
       return;
     }
@@ -456,8 +456,8 @@ void __stdcall CmdActivateSkillSlotF6() {
 
 // 1.14d mac: 000a0b2c
 void __stdcall CmdActivateSkillSlotF7() {
-    BOOL BVar1 = GAME::Game::GetExitFlag3();
-    if (BVar1) {
+    BOOL bResult = GAME::Game::GetExitFlag3();
+    if (bResult) {
       return;
     }
 
@@ -466,8 +466,8 @@ void __stdcall CmdActivateSkillSlotF7() {
       return;
     }
 
-    BVar1 = UI::ui::GetUIFlag(UI_SKILLSELECT);
-    if (BVar1) {
+    bResult = UI::ui::GetUIFlag(UI_SKILLSELECT);
+    if (bResult) {
       UI::SpellSel::HandleSkillSelection(6);
       return;
     }
@@ -477,8 +477,8 @@ void __stdcall CmdActivateSkillSlotF7() {
 
 // 1.14d mac: 000a0b3a
 void __stdcall CmdActivateSkillSlotF8() {
-    BOOL BVar1 = GAME::Game::GetExitFlag3();
-    if (BVar1) {
+    BOOL bResult = GAME::Game::GetExitFlag3();
+    if (bResult) {
       return;
     }
 
@@ -487,8 +487,8 @@ void __stdcall CmdActivateSkillSlotF8() {
       return;
     }
 
-    BVar1 = UI::ui::GetUIFlag(UI_SKILLSELECT);
-    if (BVar1) {
+    bResult = UI::ui::GetUIFlag(UI_SKILLSELECT);
+    if (bResult) {
       UI::SpellSel::HandleSkillSelection(7);
       return;
     }
@@ -498,8 +498,8 @@ void __stdcall CmdActivateSkillSlotF8() {
 
 // 1.14d mac: 000a0e7a
 void __stdcall CmdActivateSkillSlotF9() {
-    BOOL BVar1 = GAME::Game::GetExitFlag3();
-    if (BVar1) {
+    BOOL bResult = GAME::Game::GetExitFlag3();
+    if (bResult) {
       return;
     }
 
@@ -508,8 +508,8 @@ void __stdcall CmdActivateSkillSlotF9() {
       return;
     }
 
-    BVar1 = UI::ui::GetUIFlag(UI_SKILLSELECT);
-    if (BVar1) {
+    bResult = UI::ui::GetUIFlag(UI_SKILLSELECT);
+    if (bResult) {
       UI::SpellSel::HandleSkillSelection(8);
       return;
     }
@@ -519,8 +519,8 @@ void __stdcall CmdActivateSkillSlotF9() {
 
 // 1.14d mac: 000a0e88
 void __stdcall CmdActivateSkillSlotF10() {
-    BOOL BVar1 = GAME::Game::GetExitFlag3();
-    if (BVar1) {
+    BOOL bResult = GAME::Game::GetExitFlag3();
+    if (bResult) {
       return;
     }
 
@@ -529,13 +529,13 @@ void __stdcall CmdActivateSkillSlotF10() {
       return;
     }
 
-    BVar1 = GAME::Game::CheckExpansion();
-    if (!BVar1) {
+    bResult = GAME::Game::CheckExpansion();
+    if (!bResult) {
       return;
     }
 
-    BVar1 = UI::ui::GetUIFlag(UI_SKILLSELECT);
-    if (BVar1) {
+    bResult = UI::ui::GetUIFlag(UI_SKILLSELECT);
+    if (bResult) {
       UI::SpellSel::HandleSkillSelection(9);
       return;
     }
@@ -545,8 +545,8 @@ void __stdcall CmdActivateSkillSlotF10() {
 
 // 1.14d mac: 000a0e96
 void __stdcall CmdActivateSkillSlotF11() {
-    BOOL BVar1 = GAME::Game::GetExitFlag3();
-    if (BVar1) {
+    BOOL bResult = GAME::Game::GetExitFlag3();
+    if (bResult) {
       return;
     }
 
@@ -555,13 +555,13 @@ void __stdcall CmdActivateSkillSlotF11() {
       return;
     }
 
-    BVar1 = GAME::Game::CheckExpansion();
-    if (!BVar1) {
+    bResult = GAME::Game::CheckExpansion();
+    if (!bResult) {
       return;
     }
 
-    BVar1 = UI::ui::GetUIFlag(UI_SKILLSELECT);
-    if (BVar1) {
+    bResult = UI::ui::GetUIFlag(UI_SKILLSELECT);
+    if (bResult) {
       UI::SpellSel::HandleSkillSelection(10);
       return;
     }
@@ -571,8 +571,8 @@ void __stdcall CmdActivateSkillSlotF11() {
 
 // 1.14d mac: 000a0ea4
 void __stdcall CmdActivateSkillSlotF12() {
-    BOOL BVar1 = GAME::Game::GetExitFlag3();
-    if (BVar1) {
+    BOOL bResult = GAME::Game::GetExitFlag3();
+    if (bResult) {
       return;
     }
 
@@ -581,13 +581,13 @@ void __stdcall CmdActivateSkillSlotF12() {
       return;
     }
 
-    BVar1 = GAME::Game::CheckExpansion();
-    if (!BVar1) {
+    bResult = GAME::Game::CheckExpansion();
+    if (!bResult) {
       return;
     }
 
-    BVar1 = UI::ui::GetUIFlag(UI_SKILLSELECT);
-    if (BVar1) {
+    bResult = UI::ui::GetUIFlag(UI_SKILLSELECT);
+    if (bResult) {
       UI::SpellSel::HandleSkillSelection(0xb);
       return;
     }
@@ -597,8 +597,8 @@ void __stdcall CmdActivateSkillSlotF12() {
 
 // 1.14d mac: 000a0eb2
 void __stdcall CmdActivateSkillSlotF13() {
-    BOOL BVar1 = GAME::Game::GetExitFlag3();
-    if (BVar1) {
+    BOOL bResult = GAME::Game::GetExitFlag3();
+    if (bResult) {
       return;
     }
 
@@ -607,13 +607,13 @@ void __stdcall CmdActivateSkillSlotF13() {
       return;
     }
 
-    BVar1 = GAME::Game::CheckExpansion();
-    if (!BVar1) {
+    bResult = GAME::Game::CheckExpansion();
+    if (!bResult) {
       return;
     }
 
-    BVar1 = UI::ui::GetUIFlag(UI_SKILLSELECT);
-    if (BVar1) {
+    bResult = UI::ui::GetUIFlag(UI_SKILLSELECT);
+    if (bResult) {
       UI::SpellSel::HandleSkillSelection(0xc);
       return;
     }
@@ -623,8 +623,8 @@ void __stdcall CmdActivateSkillSlotF13() {
 
 // 1.14d mac: 000a0ec0
 void __stdcall CmdActivateSkillSlotF14() {
-    BOOL BVar1 = GAME::Game::GetExitFlag3();
-    if (BVar1) {
+    BOOL bResult = GAME::Game::GetExitFlag3();
+    if (bResult) {
       return;
     }
 
@@ -633,13 +633,13 @@ void __stdcall CmdActivateSkillSlotF14() {
       return;
     }
 
-    BVar1 = GAME::Game::CheckExpansion();
-    if (!BVar1) {
+    bResult = GAME::Game::CheckExpansion();
+    if (!bResult) {
       return;
     }
 
-    BVar1 = UI::ui::GetUIFlag(UI_SKILLSELECT);
-    if (BVar1) {
+    bResult = UI::ui::GetUIFlag(UI_SKILLSELECT);
+    if (bResult) {
       UI::SpellSel::HandleSkillSelection(0xd);
       return;
     }
@@ -649,8 +649,8 @@ void __stdcall CmdActivateSkillSlotF14() {
 
 // 1.14d mac: 000a0ece
 void __stdcall CmdActivateSkillSlotF15() {
-    BOOL BVar1 = GAME::Game::GetExitFlag3();
-    if (BVar1) {
+    BOOL bResult = GAME::Game::GetExitFlag3();
+    if (bResult) {
       return;
     }
 
@@ -659,13 +659,13 @@ void __stdcall CmdActivateSkillSlotF15() {
       return;
     }
 
-    BVar1 = GAME::Game::CheckExpansion();
-    if (!BVar1) {
+    bResult = GAME::Game::CheckExpansion();
+    if (!bResult) {
       return;
     }
 
-    BVar1 = UI::ui::GetUIFlag(UI_SKILLSELECT);
-    if (BVar1) {
+    bResult = UI::ui::GetUIFlag(UI_SKILLSELECT);
+    if (bResult) {
       UI::SpellSel::HandleSkillSelection(0xe);
       return;
     }
@@ -675,8 +675,8 @@ void __stdcall CmdActivateSkillSlotF15() {
 
 // 1.14d mac: 000a0edc
 void __stdcall CmdActivateSkillSlotF16() {
-    BOOL BVar1 = GAME::Game::GetExitFlag3();
-    if (BVar1) {
+    BOOL bResult = GAME::Game::GetExitFlag3();
+    if (bResult) {
       return;
     }
 
@@ -685,13 +685,13 @@ void __stdcall CmdActivateSkillSlotF16() {
       return;
     }
 
-    BVar1 = GAME::Game::CheckExpansion();
-    if (!BVar1) {
+    bResult = GAME::Game::CheckExpansion();
+    if (!bResult) {
       return;
     }
 
-    BVar1 = UI::ui::GetUIFlag(UI_SKILLSELECT);
-    if (BVar1) {
+    bResult = UI::ui::GetUIFlag(UI_SKILLSELECT);
+    if (bResult) {
       UI::SpellSel::HandleSkillSelection(0xf);
       return;
     }
