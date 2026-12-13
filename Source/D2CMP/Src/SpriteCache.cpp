@@ -747,8 +747,8 @@ uint32_t __stdcall CelDataCacheGetMemLimit() {
     return gCelDataCacheLru.dwBufSize;
 }
 
-int __fastcall Unknown1(void * param_1) {
-    return (uint32_t)(*(int*)((char*)param_1 + 0x2c) != 0);
+int __fastcall Unknown1(void * pEntry) {
+    return (uint32_t)(*(int*)((char*)pEntry + 0x2c) != 0);
 }
 
 // @sourcefile .\SRC\SpriteCache.cpp
@@ -1161,7 +1161,7 @@ void __fastcall SpriteCacheAllocMemory(D2GfxMemoryStrc * pCache, D2SpriteCacheEn
 }
 
 void __fastcall SpriteCacheFreeMemory(D2GfxMemoryStrc * pGfxMemory, D2SpriteCacheEntryStrc * pCacheEntry, int32_t nFreedSize, uint32_t bEvictPriority) {
-    uint32_t uVar1;
+    uint32_t nUsedBytes;
     CRITICAL_SECTION* lpCriticalSection = &pGfxMemory->lpCriticalSection;
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(lpCriticalSection);
     const uint32_t nOldSize = pCacheEntry->nSize;
@@ -1170,9 +1170,9 @@ void __fastcall SpriteCacheFreeMemory(D2GfxMemoryStrc * pGfxMemory, D2SpriteCach
     pCacheEntry->dwFlags |= 2;
     pCacheEntry->nSize = nNewSize;
     pGfxMemory->nUsedMemory += nNewSize;
-    uVar1 = pGfxMemory->nUsedMemory;
+    nUsedBytes = pGfxMemory->nUsedMemory;
     /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(lpCriticalSection);
-    while (uVar1 > pGfxMemory->pMaxMemory) {
+    while (nUsedBytes > pGfxMemory->pMaxMemory) {
       D2SpriteCacheEntryStrc* pUsedMemory;
       pUsedMemory = EvictEntry(pGfxMemory, nullptr, bEvictPriority);
       if (!pUsedMemory) {
@@ -1184,7 +1184,7 @@ void __fastcall SpriteCacheFreeMemory(D2GfxMemoryStrc * pGfxMemory, D2SpriteCach
       }
 
       /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(lpCriticalSection);
-      uVar1 = pGfxMemory->nUsedMemory;
+      nUsedBytes = pGfxMemory->nUsedMemory;
       /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(lpCriticalSection);
     }
 

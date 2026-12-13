@@ -17,9 +17,9 @@ void __fastcall ConstructWithLinkOffset(StormLinkedListStrc * pList, int32_t * p
     StormLinkStrc* pSVar1 = &pList->head;
     pSVar1->pPrevLink = 0;
     pSVar1->pNext = 0;
-    int32_t iVar2 = *pnLinkOffset;
+    int32_t nLinkOffsetValue = *pnLinkOffset;
     pSVar1->pPrevLink = pSVar1;
-    pList->nLinkOffset = iVar2;
+    pList->nLinkOffset = nLinkOffsetValue;
     pList->head.pNext = ~(uintptr_t)pSVar1;
 }
 

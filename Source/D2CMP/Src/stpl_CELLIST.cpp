@@ -52,14 +52,14 @@ TSLink<::CELLIST>* __thiscall NextLink2(TSLink<::CELLIST>* pThis, intptr_t nLink
 }
 
 template<> void __fastcall TSLink<CELLIST>::LinkedListUnlinkSelf2(StormLinkStrc * pNode) {
-    StormLinkStrc** piVar3;
+    StormLinkStrc** ppLinkSlot;
     StormLinkStrc* pSVar1 = pNode->pPrevLink;
     if (!pSVar1) {
       return;
     }
 
-    piVar3 = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
-    *piVar3 = pSVar1;
+    ppLinkSlot = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
+    *ppLinkSlot = pSVar1;
     pNode->pPrevLink->pNext = pNode->pNext;
     pNode->pPrevLink = 0;
     pNode->pNext = 0;
@@ -183,14 +183,14 @@ uint32_t * __fastcall InitLink(uint32_t * pData) {
 }
 
 template<> void __fastcall TSExplicitList<CELLIST, -572662307>::LinkedListUnlinkSelf2(StormLinkStrc * pNode) {
-    StormLinkStrc** piVar3;
+    StormLinkStrc** ppLinkSlot;
     StormLinkStrc* pSVar1 = pNode->pPrevLink;
     if (!pSVar1) {
       return;
     }
 
-    piVar3 = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
-    *piVar3 = pSVar1;
+    ppLinkSlot = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
+    *ppLinkSlot = pSVar1;
     pNode->pPrevLink->pNext = pNode->pNext;
     pNode->pPrevLink = 0;
     pNode->pNext = 0;
@@ -464,14 +464,14 @@ template<> uint32_t * __fastcall TSExplicitList<CELLIST, -572662307>::InitLink(u
 }
 
 template<> void __fastcall TSExplicitList<CELLIST, -572662307>::LinkedListUnlinkSelf3(StormLinkStrc * pNode) {
-    StormLinkStrc** piVar3;
+    StormLinkStrc** ppLinkSlot;
     StormLinkStrc* pSVar1 = pNode->pPrevLink;
     if (!pSVar1) {
       return;
     }
 
-    piVar3 = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
-    *piVar3 = pSVar1;
+    ppLinkSlot = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
+    *ppLinkSlot = pSVar1;
     pNode->pPrevLink->pNext = pNode->pNext;
     pNode->pPrevLink = 0;
     pNode->pNext = 0;
@@ -857,20 +857,20 @@ template<> void TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, STPL_CH
     this->m_terminator.m_next = ~(uintptr_t)pTVar1;
 }
 
-template<> void* __fastcall TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, STPL_CHUNK_LINK_OFFSET>::Unknown3(void* param_1, int param_2, int param_3) {
-    uint32_t* pWords = (uint32_t*)param_1;
+template<> void* __fastcall TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, STPL_CHUNK_LINK_OFFSET>::Unknown3(void* pBlock, int nArg2, int nArg3) {
+    uint32_t* pWords = (uint32_t*)pBlock;
     pWords[1] = 0;
     pWords[2] = 0;
     pWords[3] = 0;
     pWords[4] = 0;
-    return param_1;
+    return pBlock;
 }
 
 // Zeroes the four words after the first; same code as TSExplicitList<SGAMEDATA>::Unknown1.
 // 00603530 is an out-of-line COMDAT copy with no callers.
-uint32_t * __fastcall Unknown9(uint32_t * param_1) {
-    memset(param_1 + 1, 0, sizeof(uint32_t[4]));
-    return param_1;
+uint32_t * __fastcall Unknown9(uint32_t * pdwBlock) {
+    memset(pdwBlock + 1, 0, sizeof(uint32_t[4]));
+    return pdwBlock;
 }
 
 // The list constructor: an empty list with link offset 0.

@@ -80,9 +80,9 @@ uint8_t * __stdcall PaletteGetItemPalette(int32_t nPaletteSet, int32_t nRow) {
     return nullptr;
 }
 
-int __fastcall FindLowestSetBitThunk(int param_1) {
-    int32_t iVar1 = D2Hell::D2MemFindLowestSetBit(param_1);
-    return iVar1;
+int __fastcall FindLowestSetBitThunk(int dwMask) {
+    int32_t nLowestBit = D2Hell::D2MemFindLowestSetBit(dwMask);
+    return nLowestBit;
 }
 
 uint32_t __stdcall PaletteGetColorShiftIndex(int32_t nIndex, uint32_t dwMask) {

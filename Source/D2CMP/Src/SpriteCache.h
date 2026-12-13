@@ -144,7 +144,7 @@ void __fastcall ReleaseHashEntry(struct D2GfxHashEntryStrc * pHashEntry);
 void __stdcall BuildPath(char * szText1, int32_t bUseDcc, char * szText2, va_list vaArgs);
 void __stdcall GfxHashInitIgnoreListThunk();
 void __stdcall CelDataHashInitIgnoreListThunk();
-int __fastcall Unknown1(void * param_1);
+int __fastcall Unknown1(void * pEntry);
 // @sourcefile .\SRC\SpriteCache.cpp
 void __fastcall GfxAllocSpriteCache(struct D2GfxMemoryStrc * pGfxMemory, struct D2PoolManagerStrc * pMemory, uint32_t pMaxMemory, fnSpriteCacheEntryRelease pfnReleaseEntry);
 // @sourcefile .\SRC\SpriteCache.cpp
