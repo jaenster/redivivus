@@ -15,7 +15,7 @@
 4	Redivivus/Server/test/engine/d2common/d2common_inventory3_test.cpp
 4	Redivivus/Server/test/engine/d2common/d2common_inventory_test.cpp
 1	Redivivus/Server/test/engine/d2common/d2common_level_tables_test.cpp
-1	Redivivus/Server/test/engine/d2common/d2common_merc_test.cpp
+2	Redivivus/Server/test/engine/d2common/d2common_merc_test.cpp
 1	Redivivus/Server/test/engine/d2common/d2common_monster_tables_test.cpp
 3	Redivivus/Server/test/engine/d2common/d2common_monsters2_test.cpp
 1	Redivivus/Server/test/engine/d2common/d2common_path2_test.cpp
