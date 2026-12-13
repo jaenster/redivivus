@@ -1480,7 +1480,7 @@ static void __stdcall sFormatQuantityText(D2ItemsTxt * pQualityRecord, uint16_t 
     uint16_t* pwLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(0xd86);
     D2Lang::Unicode::UNISYS::strcpy(wszText, pwLocaleStr);
     nQuantity = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_quantity, 0);
-    Storm::Source::SSTR::SStrPrintf(szNumBuffer, 10, "%ld", nQuantity);
+    Storm::Source::SSTR::SStrPrintf(szNumBuffer, 10, "%ld", (long)nQuantity);
     D2Lang::Unicode::UNISYS::win2Unicode(wszNumBuffer, szNumBuffer, _countof(wszNumBuffer) - 1);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, pwColorPrefix);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, wszNumBuffer);
@@ -2106,7 +2106,7 @@ static void sAppendQuanity(uint16_t * wszText, D2UnitStrc * pUnit) {
 
     D2Lang::Unicode::UNISYS::strcpy(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xd86));
     nQuantity = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_quantity, 0);
-    Storm::Source::SSTR::SStrPrintf(PrintfBuffer, 10, "%ld", nQuantity);
+    Storm::Source::SSTR::SStrPrintf(PrintfBuffer, 10, "%ld", (long)nQuantity);
     D2Lang::Unicode::UNISYS::win2Unicode(wszTempBuffer, PrintfBuffer, _countof(wszTempBuffer) - 1);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, pwColorPrefix);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, wszTempBuffer);
@@ -2389,7 +2389,7 @@ static void __stdcall sFormatItemSpellDescText(D2UnitStrc * pItem, D2ItemsTxt * 
         }
 
         D2Lang::Unicode::UNISYS::strcpy(wszText, D2Lang::StrTable::strtable::GetLocaleString(pItemsTxt->wSpellDescStr));
-        Storm::Source::SSTR::SStrPrintf(szValueAscii, 10, "%ld", nValue);
+        Storm::Source::SSTR::SStrPrintf(szValueAscii, 10, "%ld", (long)nValue);
         D2Lang::Unicode::UNISYS::win2Unicode(wszValueBuf, szValueAscii, _countof(wszValueBuf) - 1);
         D2Lang::Unicode::UNISYS::toUnicode(wszText, pwszSpace);
         D2Lang::Unicode::UNISYS::toUnicode(wszText, wszValueBuf);
@@ -2400,7 +2400,7 @@ static void __stdcall sFormatItemSpellDescText(D2UnitStrc * pItem, D2ItemsTxt * 
         Fog::File::CONTAINER_InitializeBuffer(wszValueBuf, 2, 10, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
         int32_t nValue = (int32_t)D2Common::ITEMS::Items::EvaluateItemFormula(pPlayer, pItem, pItemsTxt->dwCalc[0]);
         D2Lang::Unicode::UNISYS::strcpy(wszText, D2Lang::StrTable::strtable::GetLocaleString(pItemsTxt->wSpellDescStr));
-        Storm::Source::SSTR::SStrPrintf(szValueAscii, 10, "%ld", nValue);
+        Storm::Source::SSTR::SStrPrintf(szValueAscii, 10, "%ld", (long)nValue);
         D2Lang::Unicode::UNISYS::win2Unicode(wszValueBuf, szValueAscii, _countof(wszValueBuf) - 1);
         D2Lang::Unicode::UNISYS::toUnicode(wszText, pwszSpace);
         D2Lang::Unicode::UNISYS::toUnicode(wszText, wszValueBuf);
