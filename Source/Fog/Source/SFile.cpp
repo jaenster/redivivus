@@ -291,8 +291,8 @@ static bool sGetSaveGamePath(LPSTR szOutPath, uint32_t nMaxLen) {
       exit(-1);
     }
 
-    bool bVar1 = Engine::Application::PathGetKnownFolderPath(szOutPath, nMaxLen);
-    if (bVar1) {
+    bool bGotKnownFolder = Engine::Application::PathGetKnownFolderPath(szOutPath, nMaxLen);
+    if (bGotKnownFolder) {
       EnsurePathEndsWithBackslash(szOutPath, nMaxLen);
       Storm::Source::SSTR::SStrPack(szOutPath, "Diablo II", nMaxLen);
     } else {
@@ -475,12 +475,12 @@ char * __fastcall Unknown2(char * pPathStorage) {
     return pPathStorage + 8;
 }
 
-int __fastcall Unknown3(int param_1) {
-    return param_1 + 0x408;
+int __fastcall Unknown3(int nBase) {
+    return nBase + 0x408;
 }
 
-int __fastcall Unknown4(intptr_t param_1) {
-    return *(int*)(param_1 + 0x808);
+int __fastcall Unknown4(intptr_t pBase) {
+    return *(int*)(pBase + 0x808);
 }
 
 int32_t __thiscall CalcBufferOffset(int32_t pThis, int32_t nBufferOffset) {

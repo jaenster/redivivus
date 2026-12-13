@@ -374,7 +374,7 @@ char * __stdcall ParseIntField(D2TxtLinkStrc * pTxtLink, int nLinkIndex, int nPa
 // 1.14d mac: 002f25b2
 int32_t __stdcall GetLinkNodeIndex(D2TxtLinkStrc * pLink, char * szItemCode, uint32_t dwParam3) {
     int nCmpResult;
-    int32_t iVar1;
+    int32_t nFoundIndex;
     uint8_t szUpperItemCode[32];
     Storm::Source::SSTR::SStrCopy((char*)szUpperItemCode, szItemCode, sizeof(szUpperItemCode));
     String::FogString::SMemStringToUppercase((char*)szUpperItemCode, 0x20);
@@ -393,8 +393,8 @@ int32_t __stdcall GetLinkNodeIndex(D2TxtLinkStrc * pLink, char * szItemCode, uin
     do {
       nCmpResult = strcmp((char*)szUpperItemCode, pCurNode->szText);
       if (!nCmpResult) {
-        iVar1 = pCurNode->nLinkIndex;
-        return iVar1;
+        nFoundIndex = pCurNode->nLinkIndex;
+        return nFoundIndex;
       }
       if (nCmpResult < 0) {
         pCurNode = pCurNode->pPrevious;

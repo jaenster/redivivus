@@ -205,7 +205,7 @@ void __fastcall LeaveCriticalSectionQServer(FogCritSectLockStrc * ppCriticalSect
 
 // 1.14d mac: 002f409b
 D2QServerClientConnectionStrc * __fastcall FindClientByClientId(D2QServerStrc * pQServer, int nClientId) {
-    uint32_t local_8;
+    uint32_t dwUnused;
     D2QServerClientConnectionStrc* pClientConn;
     if (!pQServer) {
       return nullptr;
