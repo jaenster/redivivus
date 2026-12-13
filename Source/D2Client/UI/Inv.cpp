@@ -4805,7 +4805,7 @@ static D2_INLINE BOOL __stdcall sIsMouseOverTransmuteBtn(int32_t nX, int32_t nY)
 
 // 1.14d mac: 000b06b2
 static BOOL sCheckSomeCoords(int32_t nX, int32_t nY) {
-    if (nX > gnPanelOffsetX + 0x90 && nX < gnPanelOffsetX + 0xb8 && nY > gnPanelOffsetY - 0xdf + ScreenSizeY && nY < gnPanelOffsetY - 0xb7 + ScreenSizeY) {
+    if (nX > gnPanelOffsetX + 0x90 && nX < gnPanelOffsetX + 0xb8 && nY > ScreenSizeY + gnPanelOffsetY - 0xdf && nY < ScreenSizeY + gnPanelOffsetY - 0xb7) {
       return 1;
     }
 
