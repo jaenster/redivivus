@@ -173,6 +173,10 @@ uint8_t gaMazeLevelTypeCaseTable[40] = {
 
 } // namespace D2Common::Drlg::Maze
 
+// A three by three grid of direction indices with zero at the centre. It lies between the language tables of
+// two units and no code reads it.
+int gaGridDirections_00749b10[3][3] = { { 5, 1, 6 }, { 2, 0, 3 }, { 8, 4, 7 } }; D2_GLOBAL_GUARD(gaGridDirections_00749b10, "gaGridDirections_00749b10");
+
 namespace Fog::BitBuffer {
 
 } // namespace Fog::BitBuffer
