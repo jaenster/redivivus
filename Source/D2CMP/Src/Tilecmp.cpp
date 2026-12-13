@@ -685,7 +685,7 @@ static int32_t __fastcall CalcCacheSize(D2TileLibraryHeaderStrc * pTileCmpHdr) {
       exit(-1);
     }
 
-    int nTotalBytes = pTileCmpHdr->nTiles * sizeof(D2TileLibraryEntryStrc) + 0x114;
+    int nTotalBytes = pTileCmpHdr->nTiles * sizeof(D2TileLibraryEntryStrc) + sizeof(D2TileLibraryHeaderStrc);
     for (int i = 0; i < pTileCmpHdr->nTiles; i++) {
       D2TileLibraryEntryStrc* pTile = &pTileCmpHdr->pTiles[i];
       nTotalBytes += pTile->nSubTiles * sizeof(D2GroundSubTileStrc);
@@ -729,12 +729,8 @@ void __thiscall DeserializeAndFixup(int32_t pThis, D2TileLibraryHeaderStrc * pTi
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2dc);
       exit(-1);
     } else {
-#if D2_ARCH_X64 || D2_ARCH_ARM64
-      // Writes the whole-image form: the 0x114-byte DT1 header and 0x60-byte tile records with
-      // 32-bit offsets. FixupPointersInPlace reads that form on x86 only, so it is x86-only too.
-      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), __LINE__);
-      exit(-1);
-#elif D2_ARCH_X86
+      // The block is an in-memory image of the native records (0x114-byte header and 0x60-byte
+      // tiles on i686), each pointer an offset from the block; FixupPointersInPlace reads it back.
       size_t nSize = CalcCacheSize(pTileSetData);
       if (!nSize) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2e0);
@@ -773,7 +769,6 @@ void __thiscall DeserializeAndFixup(int32_t pThis, D2TileLibraryHeaderStrc * pTi
 
       pTileSetData->dwFlags |= 2;
       pDstHeader->dwFlags |= 6;
-#endif
     }
 }
 
@@ -802,12 +797,8 @@ void __stdcall FixupPointersInPlace(D2TileLibraryHeaderStrc * pTileCmpHdr, D2Til
       return;
     }
 
-#if D2_ARCH_X64 || D2_ARCH_ARM64
-    // The whole-image form keeps every subtile block inline behind 32-bit records; only the
-    // minimal form (FixupMinimalPointers, used by TileProjects::Alloc) is widened.
-    Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), __LINE__);
-    exit(-1);
-#elif D2_ARCH_X86
+    // The image DeserializeAndFixup writes, in the native record sizes; the file's own form goes
+    // through FixupMinimalPointers.
     pTileCmpHdr->pTiles = (D2TileLibraryEntryStrc*)((char*)pTileCmpHdr + (intptr_t)pTileCmpHdr->pTiles);
     if (szText) {
       strcpy(pTileCmpHdr->szLibraryName, szText);
@@ -823,7 +814,6 @@ void __stdcall FixupPointersInPlace(D2TileLibraryHeaderStrc * pTileCmpHdr, D2Til
 
     pTileCmpHdr->dwFlags = (pTileCmpHdr->dwFlags & ~2) | 4;
     *ppTileCmpHdrOut = pTileCmpHdr;
-#endif
 }
 
 #if D2_ARCH_X64 || D2_ARCH_ARM64

@@ -712,3 +712,82 @@ TEST_CASE("d2cmp: CountRunLength measures a run and what follows it") {
     CHECK(bAtEnd == 0);
     CHECK(bExact == 0);
 }
+
+// DeserializeAndFixup (0060a0f0) copies a library into one block: the header, the tile records,
+// then per tile its subtile records and pixel data, every pointer an offset from the block. It is
+// sized by CalcCacheSize (00609fd0): tiles * 0x60 + 0x114 plus 0x14 and the length per subtile on
+// i686. FixupPointersInPlace (0060a290) turns the offsets back into pointers, names the library,
+// points every tile at the name, clears flag 2 and sets 4.
+TEST_CASE("d2cmp: a tile library serialised into one block reads back in place") {
+    const uint16_t aLen[3] = {3, 5, 4};
+    uint8_t aPixels[3][5];
+    D2GroundSubTileStrc aSub[3] = {};
+    for (int i = 0; i < (int)_countof(aPixels); i++) {
+        for (int j = 0; j < (int)_countof(aPixels[0]); j++) {
+            aPixels[i][j] = (uint8_t)(0x10 * (i + 1) + j);
+        }
+        aSub[i].nOffsetX = (short)(32 * i);
+        aSub[i].nOffsetY = (short)(-8 * i);
+        aSub[i].wFormat = (uint16_t)(1 + i);
+        aSub[i].wDataLength = aLen[i];
+        aSub[i].pPixelData = aPixels[i];
+    }
+    D2TileLibraryEntryStrc aTiles[2] = {};
+    aTiles[0].nOrientation = 3;
+    aTiles[0].nIndex = 7;
+    aTiles[0].nSubTiles = 2;
+    aTiles[0].pSubTiles = &aSub[0];
+    aTiles[1].nOrientation = 0;
+    aTiles[1].nIndex = 9;
+    aTiles[1].nSubTiles = 1;
+    aTiles[1].pSubTiles = &aSub[2];
+    D2TileLibraryHeaderStrc tLib = {};
+    tLib.nVersion = 7;
+    tLib.nTiles = 2;
+    tLib.pTiles = aTiles;
+
+    void * pBlock = nullptr;
+    size_t nSize = 0;
+    Tilecmp::DeserializeAndFixup(0, &tLib, &pBlock, &nSize);
+    REQUIRE(pBlock != nullptr);
+    CHECK(nSize == sizeof(D2TileLibraryHeaderStrc) + 2 * sizeof(D2TileLibraryEntryStrc) + 3 * sizeof(D2GroundSubTileStrc) + 12);
+    if (sizeof(void *) == 4) {
+        CHECK(nSize == 0x114 + 2 * 0x60 + 3 * 0x14 + 12);
+    }
+    CHECK((tLib.dwFlags & 2) == 2);
+    D2TileLibraryHeaderStrc * pHdr = (D2TileLibraryHeaderStrc *)pBlock;
+    CHECK((pHdr->dwFlags & 6) == 6);
+    CHECK((uintptr_t)pHdr->pTiles == sizeof(D2TileLibraryHeaderStrc));
+
+    D2TileLibraryHeaderStrc * pOut = nullptr;
+    char szName[] = "tileblock";
+    Tilecmp::FixupPointersInPlace(pHdr, &pOut, szName);
+    REQUIRE(pOut == pHdr);
+    CHECK((pHdr->dwFlags & 6) == 4);
+    CHECK(strcmp(pHdr->szLibraryName, "tileblock") == 0);
+    CHECK((uint8_t *)pHdr->pTiles == (uint8_t *)pBlock + sizeof(D2TileLibraryHeaderStrc));
+    const uint8_t * pEnd = (const uint8_t *)pBlock + nSize;
+    int nSub = 0;
+    for (int t = 0; t < (int)_countof(aTiles); t++) {
+        CAPTURE(t);
+        D2TileLibraryEntryStrc * pTile = &pHdr->pTiles[t];
+        CHECK((int)pTile->nOrientation == (int)aTiles[t].nOrientation);
+        CHECK((int)pTile->nIndex == (int)aTiles[t].nIndex);
+        CHECK((int)pTile->nSubTiles == (int)aTiles[t].nSubTiles);
+        CHECK(pTile->szFilePath == pHdr->szLibraryName);
+        REQUIRE((uint8_t *)pTile->pSubTiles > (uint8_t *)pBlock);
+        REQUIRE((uint8_t *)pTile->pSubTiles < pEnd);
+        for (int i = 0; i < pTile->nSubTiles; i++, nSub++) {
+            CAPTURE(i);
+            D2GroundSubTileStrc * p = &pTile->pSubTiles[i];
+            CHECK(p->nOffsetX == aSub[nSub].nOffsetX);
+            CHECK(p->nOffsetY == aSub[nSub].nOffsetY);
+            CHECK(p->wFormat == aSub[nSub].wFormat);
+            REQUIRE(p->wDataLength == aLen[nSub]);
+            REQUIRE(p->pPixelData + p->wDataLength <= pEnd);
+            CHECK(memcmp(p->pPixelData, aPixels[nSub], aLen[nSub]) == 0);
+        }
+    }
+    CHECK(nSub == 3);
+    Free(pBlock);
+}
