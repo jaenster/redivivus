@@ -164,12 +164,12 @@ void __thiscall LeaveCriticalSectionThunk(LPCRITICAL_SECTION pCriticalSection, i
     LeaveCriticalSection(pCriticalSection);
 }
 
-int __fastcall Unknown5(int param_1) {
-    return (uint32_t)param_1 >> 0xc & 7;
+int __fastcall Unknown5(int nValue) {
+    return (uint32_t)nValue >> 0xc & 7;
 }
 
-int __fastcall Unknown6(int param_1) {
-    return param_1 + 0xd0;
+int __fastcall Unknown6(int nValue) {
+    return nValue + 0xd0;
 }
 
 void SrvLog(int32_t nLogCategory, char * szText, ...) {

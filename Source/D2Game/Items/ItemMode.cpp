@@ -6047,8 +6047,8 @@ void __fastcall Unknown4(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t dwPar
 }
 
 static BOOL IsSkillUsableCheck(D2UnitStrc * pUnit, D2SkillStrc * pSkill) {
-    int32_t iVar1 = D2Common::Skills::CanUseSkill(pUnit, pSkill);
-    switch (iVar1) {
+    int32_t nUsable = D2Common::Skills::CanUseSkill(pUnit, pSkill);
+    switch (nUsable) {
       case 2:
         case 7:
           {

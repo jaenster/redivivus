@@ -1602,7 +1602,7 @@ void __fastcall UpdateRoomClientVisibility(::SGAMEDATA * pGame, D2UnitStrc * pUn
 
 // Places an already-created unit into a room at world coordinates (nX, nY), dispatching on unit type: allocates a dynamic path for players/monsters/missiles, sets velocity and triggers AI think for monsters (or resets if room is unoccupied), initialises static paths and collision for objects/warps/items, inserts the unit into the game hash table, links it to the room update list, and sets anim mode 1 if nInitMode==0. Halts on NULL game or unit.
 void __fastcall PlaceUnitInRoom(D2UnitStrc * pUnit, int32_t nX, int32_t nY, ::SGAMEDATA * pGame, D2RoomStrc * pRoom, int32_t nInitMode) {
-    int32_t iVar1;
+    int32_t bOccupied;
     D2ObjectsTxt* pObjectsTxt;
     uint32_t nErrorLine;
     if (!pGame) {
@@ -1626,8 +1626,8 @@ void __fastcall PlaceUnitInRoom(D2UnitStrc * pUnit, int32_t nX, int32_t nY, ::SG
       case UNIT_MONSTER:
         D2Common::PATH::DynamicPath::AllocDynamicPath(pGame->pMemoryPool, pRoom, nX, nY, pUnit, 0);
       D2Game::Monster::SetVelocityAndTransition(pGame, pUnit, nX, nY, nInitMode);
-      iVar1 = sIsRoomOccupied(pUnit);
-      if (iVar1) {
+      bOccupied = sIsRoomOccupied(pUnit);
+      if (bOccupied) {
         D2Game::Monster::RescheduleThink(pGame, pUnit);
       } else {
         ClearUpdateData(pGame, pUnit);
@@ -2488,7 +2488,7 @@ void __fastcall FreeInventoryItems(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     uint32_t dwStackCookie;
     uint32_t nInvValidResult;
     eD2UnitType eItemUnitType;
-    int32_t iVar1;
+    int32_t nTemp;
     uint32_t bIsActiveCharmResult;
     eD2UnitType eCarriedUnitType;
     if (!pUnit) {
@@ -2512,15 +2512,15 @@ void __fastcall FreeInventoryItems(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
       }
       if (UnitGetType(pCarriedItem) == UNIT_ITEM) {
         ITEMS::ItemMode::UnequipItemStats(pGame, pCarriedItem, pUnit, 0, 1);
-        iVar1 = D2Common::INVENTORY::Inventory::ItemGetItemDataD2InventoryGridType(pCurItem);
-        if (iVar1 == 3) {
+        nTemp = D2Common::INVENTORY::Inventory::ItemGetItemDataD2InventoryGridType(pCurItem);
+        if (nTemp == 3) {
           nInvValidResult = D2Common::INVENTORY::Inventory::IsItemLocationValid(pInventory, pCarriedItem);
           D2Common::INVENTORY::Inventory::Unknown5(pInventory, nInvValidResult);
         } else {
           bIsActiveCharmResult = D2Common::ITEMS::Items::IsActiveCharm(pCarriedItem, pUnit);
           if (bIsActiveCharmResult) {
             eInvPage = D2Common::ITEMS::Items::GetContainingInventoryPage(pCarriedItem);
-            iVar1 = D2Common::Units::GetInventoryRecordId(pUnit, eInvPage, pGame->bExpansion);
+            nTemp = D2Common::Units::GetInventoryRecordId(pUnit, eInvPage, pGame->bExpansion);
             eItemUnitType = UnitGetType(pCarriedItem);
             if (eItemUnitType == UNIT_OBJECT || (int)eItemUnitType > 3 && (int)eItemUnitType <= 5) {
               nItemPosY = pCarriedItem->pPath.pStaticPath->nPosY;
@@ -2539,7 +2539,7 @@ void __fastcall FreeInventoryItems(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
               nItemPosX = 0;
             }
 
-            D2Common::INVENTORY::Inventory::CheckDebug(".\\UNIT\\SUnit.cpp", 0xa03, pInventory, nItemPosX, nItemPosY, (eInventoryPage)iVar1, 0, eInvPage);
+            D2Common::INVENTORY::Inventory::CheckDebug(".\\UNIT\\SUnit.cpp", 0xa03, pInventory, nItemPosX, nItemPosY, (eInventoryPage)nTemp, 0, eInvPage);
           }
         }
       }

@@ -2715,15 +2715,15 @@ void __fastcall SendItemToCursor(D2ClientStrc * pClient, D2UnitStrc * pPlayer, D
 // 1.14d mac: 001b34f3
 void __fastcall SendItemHandleInShop(D2ClientStrc * pClient, D2UnitStrc * pPlayer, D2UnitStrc * pUnit, uint8_t cParam) {
     eInventoryPage eCurrentPage;
-    int32_t iVar1;
+    int32_t bMagicOrBetter;
     BOOL bIsIdentified;
     uint32_t nUnidentifiedFlag;
     switch (cParam) {
       case '8':
         {
           nUnidentifiedFlag = 0;
-          iVar1 = D2Common::ITEMS::Items::CheckItemDataItemQualityIsMagicOrBetter(pUnit);
-          if (iVar1) {
+          bMagicOrBetter = D2Common::ITEMS::Items::CheckItemDataItemQualityIsMagicOrBetter(pUnit);
+          if (bMagicOrBetter) {
             bIsIdentified = D2Common::ITEMS::Items::CheckItemFlag(pUnit, ITEMFLAG_IDENTIFIED, 0x9c2, ".\\GAME\\SCmd.cpp");
             if (!bIsIdentified) {
               nUnidentifiedFlag = 1;

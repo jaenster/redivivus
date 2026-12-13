@@ -1405,7 +1405,7 @@ BOOL __fastcall SrvDoFuncUseScrollOrBook(::SGAMEDATA * pGame, D2UnitStrc * pUnit
     uint32_t bIsItemType;
     D2BooksTxt* pBooksTxt;
     int nQuantity;
-    int32_t iVar1;
+    int32_t nGridType;
     DWORD dwItemGUID;
     eD2Skills* peVar2;
     int32_t bUseMerc;
@@ -1429,8 +1429,8 @@ BOOL __fastcall SrvDoFuncUseScrollOrBook(::SGAMEDATA * pGame, D2UnitStrc * pUnit
               if (!pInvItem) {
                 return 0;
               }
-              iVar1 = D2Common::INVENTORY::Inventory::ItemGetItemDataD2InventoryGridType(pInvItem);
-              switch (iVar1) {
+              nGridType = D2Common::INVENTORY::Inventory::ItemGetItemDataD2InventoryGridType(pInvItem);
+              switch (nGridType) {
                 default:
                   {
                     return 0;

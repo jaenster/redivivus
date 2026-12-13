@@ -677,8 +677,8 @@ int32_t __fastcall GetCopyInventory(::SGAMEDATA * pGameStrc, D2UnitStrc * pUnit,
     }
 
     struct D2InventoryStrc* t2_c1 = pUnit->pInventory;
-    int iVar1 = SaveSerializeInventoryItems(pGameStrc, pUnit, t2_c1, (uint8_t*)pBuffer, nBufSize, bUseTradeCopy, bCheckCanSave, bSizingPass);
-    return iVar1;
+    int nResult = SaveSerializeInventoryItems(pGameStrc, pUnit, t2_c1, (uint8_t*)pBuffer, nBufSize, bUseTradeCopy, bCheckCanSave, bSizingPass);
+    return nResult;
 }
 
 // One corpse record of the save's 'JM' corpse section: it follows the 'JM' word and the corpse
@@ -1841,8 +1841,8 @@ int32_t __fastcall OldSaveGameLoadingPart7(::SGAMEDATA * pGame, D2UnitStrc * pUn
     return 0;
 }
 
-int __fastcall Unknown2(int param_1, int param_2) {
-    return (param_1 + 1) * param_1 * param_2 * 3;
+int __fastcall Unknown2(int nArg1, int nArg2) {
+    return (nArg1 + 1) * nArg1 * nArg2 * 3;
 }
 
 // Lookup table function: given a character class index (wParam, 0x00–0x1b) and a character level (nParam), returns the base experience-point threshold (or similar save-load scalar) for that class/level bracket. All paths return a constant or one of two bracket constants selected by level comparison. Part of the old save-game loading path (PlayerSave), used when reconstructing character progression data from .d2s files.

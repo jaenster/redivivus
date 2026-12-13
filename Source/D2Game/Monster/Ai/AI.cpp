@@ -304,7 +304,7 @@ void __fastcall ThinkSkeleton(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParam
     D2SeedStrc sNextSeed;
     D2UnitStrc* pTarget = pAiParam->pTarget;
     D2MonStatsTxt* pMonStats = pAiParam->pMonStats;
-    uint32_t uVar1 = pUnit->sSeed.nSeedLow;
+    uint32_t uTemp = pUnit->sSeed.nSeedLow;
     if (pAiParam->bEngagedInCombat) {
       sNextSeed = D2_SEED_NEXT(pUnit->sSeed);
       pUnit->sSeed = sNextSeed;
@@ -320,18 +320,18 @@ void __fastcall ThinkSkeleton(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParam
         return;
       }
 
-      uVar1 = (uint32_t)pGame->nDifficulty;
-      PlanNextAiMove(pGame, pUnit, (int)pMonStats->aip[1][uVar1]);
+      uTemp = (uint32_t)pGame->nDifficulty;
+      PlanNextAiMove(pGame, pUnit, (int)pMonStats->aip[1][uTemp]);
     } else {
       sNextSeed = D2_SEED_NEXT(pUnit->sSeed);
       pUnit->sSeed = sNextSeed;
-      uVar1 = (uint32_t)pGame->nDifficulty;
-      if ((int)(sNextSeed.nSeedLow % 100) < (int)pMonStats->aip[0][uVar1]) {
+      uTemp = (uint32_t)pGame->nDifficulty;
+      if ((int)(sNextSeed.nSeedLow % 100) < (int)pMonStats->aip[0][uTemp]) {
         CommandWalkToUnit(pGame, pUnit, pTarget, 7);
         return;
       }
 
-      PlanNextAiMove(pGame, pUnit, (int)pMonStats->aip[1][uVar1]);
+      PlanNextAiMove(pGame, pUnit, (int)pMonStats->aip[1][uTemp]);
     }
 }
 
@@ -3150,7 +3150,7 @@ void __fastcall ThinkCorruptArcher(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Ai
     uint32_t DVar2;
     BOOL bEngagedInCombat;
     int32_t nDistance = pAiParam->nDistanceToTarget;
-    int iVar1 = pAiParam->bEngagedInCombat;
+    int bEngaged = pAiParam->bEngagedInCombat;
     D2UnitStrc* pTarget = pAiParam->pTarget;
     D2MonStatsTxt* pMonStats = pAiParam->pMonStats;
     D2SeedStrc* pSeed = &pUnit->sSeed;
@@ -3166,7 +3166,7 @@ void __fastcall ThinkCorruptArcher(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Ai
       PlanNextAiMove(pGame, pUnitSelf, (int)pMonStats->aip[2][pGame->nDifficulty]);
       return;
     }
-    if (!iVar1) {
+    if (!bEngaged) {
       bEngagedInCombat = IsMonsterAttacking(pUnitSelf);
       if (bEngagedInCombat) {
         ChangeModeAndTargetUnit(pGame, pUnitSelf, 4, pAttacker);
@@ -3679,16 +3679,16 @@ void __fastcall ThinkFlyingScimitar(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2A
 }
 
 int __fastcall Unknown1(uint8_t * pData) {
-    uint32_t uVar1 = 0;
+    uint32_t uPercent = 0;
     if (*(short int*)(pData + 0x32) > 0) {
-      uVar1 = *(short int*)(pData + 0x34) * 100 / (int)*(short int*)(pData + 0x32) - 100;
-      uVar1 = (int)uVar1 <= 0 ? 0 : uVar1;
-      if ((int)uVar1 >= 0x78) {
-        uVar1 = 0x78;
+      uPercent = *(short int*)(pData + 0x34) * 100 / (int)*(short int*)(pData + 0x32) - 100;
+      uPercent = (int)uPercent <= 0 ? 0 : uPercent;
+      if ((int)uPercent >= 0x78) {
+        uPercent = 0x78;
       }
     }
 
-    return uVar1;
+    return uPercent;
 }
 
 // Per-think server AI for the Zakarum Zealot/Fanatic melee monster (__fastcall: pGame, pUnit, pAiParam). Computes a run-speed pct from MonStats Run/Velocity and current life pct. If the target resolves to a player and the act is Act III with the Blackened Temple quest completed, the monster flees (CommandRunAwayFromUnit) or wanders. While attacking, if life dropped below a difficulty-scaled threshold it sets a brief flee flag and runs away; then checks line-of-sight to the target's path position (CheckCollisionBlockPlayerMissile) and approaches/walks toward it if blocked. Out of combat it rolls a chance to walk to vs run to the target. In combat it rolls flee vs SetCombatStateAndApproachTarget, ending the think with CalledOnEndAiFunction1 (engage) using difficulty-indexed MonStats chances. Uses per-unit seed RNG for all rolls and stores flee state in the AiGeneral struct.

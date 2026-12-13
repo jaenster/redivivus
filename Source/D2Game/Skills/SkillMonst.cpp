@@ -402,8 +402,8 @@ BOOL __fastcall SrvDoFuncSpawnBehindTarget(::SGAMEDATA * pGame, D2UnitStrc * pUn
     }
 
     uint8_t nDirection = (uint8_t)D2Common::Units::GetDirectionToCoords(pUnit, D2Common::Units::GetXPosFromDynamicPathUnit(pTargetUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pTargetUnit));
-    uint8_t bVar1 = D2Common::Monsters::MONSTERS::GetGfxOffsetTable2(nDirection);
-    uint32_t nGfxDirMasked = (int)bVar1 % 8; // steer-ok: the original masks before the coordinate loads; folded, 005cb3c0 loses MATCH
+    uint8_t byGfxIndex = D2Common::Monsters::MONSTERS::GetGfxOffsetTable2(nDirection);
+    uint32_t nGfxDirMasked = (int)byGfxIndex % 8; // steer-ok: the original masks before the coordinate loads; folded, 005cb3c0 loses MATCH
     D2Common::Monsters::MONSTERS::GetCompositeDimensions(BYTE_ARRAY_006e3138[(uint8_t)nGfxDirMasked], &nSkillLvl, &nOffsetY);
     int nSpawnX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit) + nSkillLvl;
     int nSpawnY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit) + nOffsetY;

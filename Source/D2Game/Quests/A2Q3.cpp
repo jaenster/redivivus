@@ -815,9 +815,9 @@ void __fastcall ChangedLevelCallback(D2QuestDataStrc * pQuestData, D2QuestArgStr
       StartDarknessTimer(pQuestData);
     }
     if (nLevelIndex == 0x28 && pGossipControl->bViperAmuletInitPending == '\x01') {
-      uint8_t uVar1;
-      uVar1 = BeginTaintedSun(pQuestData);
-      if (uVar1 != '\0') {
+      uint8_t uResult;
+      uResult = BeginTaintedSun(pQuestData);
+      if (uResult != '\0') {
         UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)UpdateQuestRecord);
         pGossipControl->bViperAmuletInitPending = '\0';
       }

@@ -191,7 +191,7 @@ struct D2UnitDataPlayerInteractedNPCStrc * __fastcall GetPlayerInteractedNpcs(::
 // @sourcefile .\QUESTS\QUESTS.CPP
 void __fastcall FreeQuestDataList(::SGAMEDATA * pGame, struct D2UnitQuestDataListStrc * pQuestDataList);
 struct D2QuestDataStrc * __fastcall GetQuestDataByQuestNoInternal(::SGAMEDATA * pGame, eD2QuestsInternal eQuestNoInternal);
-int * __fastcall Unknown1(intptr_t param_1, int param_2);
+int * __fastcall Unknown1(intptr_t pQuestGUID, int nGuid);
 // Looks up quest data by internal quest ID and attaches it to a unit. For QUESTINT_TheSearchForCain attaches to the cage object (classId 0x3d) and calls SetRescueTrigger; for QUESTINT_RadamentsLair attaches to Radament (0xe5); for QUESTINT_TheSummoner runs Q14 join noop on the Summoner (0xfa). Falls through to sAttachToUnit for all others.
 BOOL __fastcall AttachToUnitByQuestId(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, eD2QuestsInternal nQuestNoInternal);
 void __fastcall AddGossipMessageOnMonster(struct D2QuestDataStrc * pQuestData, struct D2SCmdPresetTalkMessageListStrc * sTextMessage, int32_t nMonStatsId, int32_t nMessageIndexMaybe);
@@ -269,7 +269,7 @@ BOOL __fastcall RemovePlayerFromList(struct D2QuestGUIDStrc * pQuestGUID, int32_
 // every caller passes a quest data block's sQuestGUID member.
 BOOL __fastcall SearchForValueInIntArray32(struct D2QuestGUIDStrc * pQuestGUID, int32_t iValue);
 BOOL __fastcall HasPlayerParticipated(struct D2QuestDataStrc * pQuestData, int32_t nPlayerGUID);
-int __fastcall Unknown3(intptr_t param_1);
+int __fastcall Unknown3(intptr_t pQuestGUID);
 void __fastcall SetPlayerCountToZero(struct D2QuestGUIDStrc * pQuestGUID);
 // @wasnamed RemovePlayerFromList - one name on two different functions.
 // @evidence Takes D2QuestDataStrc + D2QuestArgStrc, resolves the player

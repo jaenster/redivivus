@@ -276,8 +276,8 @@ void __fastcall OnCurseExpire(D2UnitStrc * pUnit, eD2States eState, D2StatListEx
     SkillsServer::DefaultExpireFunc(pUnit, eState, dwParam);
 }
 
-int __fastcall Unknown1(int param_1) {
-    switch (param_1) {
+int __fastcall Unknown1(int nValue) {
+    switch (nValue) {
       case 0x17:
         {
           return 10;
@@ -288,7 +288,7 @@ int __fastcall Unknown1(int param_1) {
         }
       default:
         {
-          return param_1 == 0x38 ? 0xb : 0;
+          return nValue == 0x38 ? 0xb : 0;
         }
     }
 }
@@ -1495,54 +1495,54 @@ static void __stdcall sApplyReviveToCorpse(D2UnitStrc * pUnit, eD2Skills eSkill,
 
 // 1.14d mac: 0026578e
 BOOL __fastcall SrvDoFuncReviveCorpseCheck(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    D2MonStatsInitStrc local_4c;
-    int32_t local_14;
-    D2SkillsTxt* local_10 = (int)eSkill < 0 || (int)eSkill >= D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? 0 : D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill;
+    D2MonStatsInitStrc tMonStatsInit;
+    int32_t bMultiplayer;
+    D2SkillsTxt* pSkillsTxt = (int)eSkill < 0 || (int)eSkill >= D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? 0 : D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill;
     if (eSkill == SKILL_Attack) {
       return 0;
     }
 
-    uint8_t local_5 = local_10->pettype;
-    if ((int)(uint32_t)local_5 >= D2Common::ITEMS::Items::sgptDataTable->nTxtPetTypeSize) {
-      local_5 = 0;
+    uint8_t byPetType = pSkillsTxt->pettype;
+    if ((int)(uint32_t)byPetType >= D2Common::ITEMS::Items::sgptDataTable->nTxtPetTypeSize) {
+      byPetType = 0;
     }
 
-    D2UnitStrc* local_c = pUnit;
+    D2UnitStrc* pCaster = pUnit;
     D2UnitStrc* pTarget = UNIT::SUnit::GetTargetEx(pGame, pUnit);
     BOOL BVar1 = pTarget ? sCorpseConsumedCheck(pTarget) : 0;
     if (!BVar1) {
       return 0;
     }
 
-    ApplyBloodCost(pGame, local_c, eSkill, nSkillLvl);
+    ApplyBloodCost(pGame, pCaster, eSkill, nSkillLvl);
     sReviveCorpse(pGame, pTarget);
-    local_14 = !GAME_IsSinglePlayer(pGame);
+    bMultiplayer = !GAME_IsSinglePlayer(pGame);
 
-    memset(&local_4c, 0, sizeof(local_4c));
-    int32_t iVar3 = UnitGetClass(pTarget);
-    D2MonStatsInitStrc* pOutStats = &local_4c;
-    D2Common::DATATBLS::MonsterTbls::CalcLevelScaledStats(iVar3, local_14, (uint32_t)pGame->nDifficulty, D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, UNITSTAT_level, 0), 1, pOutStats);
-    int nValue = D2Common::Seed::RandomRandomNumberSelector(&pTarget->sSeed, local_4c.nMaxHP - local_4c.nMinHP + 1) + local_4c.nMinHP << 8;
+    memset(&tMonStatsInit, 0, sizeof(tMonStatsInit));
+    int32_t nTemp = UnitGetClass(pTarget);
+    D2MonStatsInitStrc* pOutStats = &tMonStatsInit;
+    D2Common::DATATBLS::MonsterTbls::CalcLevelScaledStats(nTemp, bMultiplayer, (uint32_t)pGame->nDifficulty, D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, UNITSTAT_level, 0), 1, pOutStats);
+    int nValue = D2Common::Seed::RandomRandomNumberSelector(&pTarget->sSeed, tMonStatsInit.nMaxHP - tMonStatsInit.nMinHP + 1) + tMonStatsInit.nMinHP << 8;
     D2Common::Stats::StatsEx::SetUnitStat(pTarget, UNITSTAT_maxhp, nValue, 0);
     D2Common::Stats::StatsEx::SetUnitStat(pTarget, UNITSTAT_hitpoints, nValue, 0);
-    int32_t local_14_2 = D2Common::Stats::StatsEx::StatsGetCurrentStat(local_c, UNITSTAT_level, 0);
-    int iVar2 = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, UNITSTAT_level, 0);
-    if (iVar2 && local_14_2 < iVar2) {
-      iVar3 = D2Common::DATATBLS::DataTbls::D2ApplyPercent(nValue, local_14_2, iVar2);
-      if (iVar3 < 1) {
-        iVar3 = 1;
+    int32_t nCasterLevel = D2Common::Stats::StatsEx::StatsGetCurrentStat(pCaster, UNITSTAT_level, 0);
+    int nTargetLevel = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, UNITSTAT_level, 0);
+    if (nTargetLevel && nCasterLevel < nTargetLevel) {
+      nTemp = D2Common::DATATBLS::DataTbls::D2ApplyPercent(nValue, nCasterLevel, nTargetLevel);
+      if (nTemp < 1) {
+        nTemp = 1;
       }
 
-      D2Common::Stats::StatsEx::SetUnitStat(pTarget, UNITSTAT_maxhp, iVar3, 0);
-      D2Common::Stats::StatsEx::SetUnitStat(pTarget, UNITSTAT_hitpoints, iVar3, 0);
-      D2Common::Stats::StatsEx::SetUnitStat(pTarget, UNITSTAT_level, local_14_2, 0);
+      D2Common::Stats::StatsEx::SetUnitStat(pTarget, UNITSTAT_maxhp, nTemp, 0);
+      D2Common::Stats::StatsEx::SetUnitStat(pTarget, UNITSTAT_hitpoints, nTemp, 0);
+      D2Common::Stats::StatsEx::SetUnitStat(pTarget, UNITSTAT_level, nCasterLevel, 0);
     }
 
-    ApplySummonBuffs(pGame, local_c, pTarget, eSkill, nSkillLvl, 0);
-    sApplyReviveToCorpse(local_c, eSkill, nSkillLvl, pGame, pTarget);
-    D2UnitStrc* pOwner = local_c;
-    iVar3 = D2Common::Skills::D2GetSkillCalc(local_c, local_10->petmax, eSkill, nSkillLvl);
-    PLAYER::PlayerPets::SkillResummonPet(pGame, pOwner, pTarget, (uint32_t)local_5, iVar3);
+    ApplySummonBuffs(pGame, pCaster, pTarget, eSkill, nSkillLvl, 0);
+    sApplyReviveToCorpse(pCaster, eSkill, nSkillLvl, pGame, pTarget);
+    D2UnitStrc* pOwner = pCaster;
+    nTemp = D2Common::Skills::D2GetSkillCalc(pCaster, pSkillsTxt->petmax, eSkill, nSkillLvl);
+    PLAYER::PlayerPets::SkillResummonPet(pGame, pOwner, pTarget, (uint32_t)byPetType, nTemp);
     GAME::Targets::CreateUnitNode(pGame, pTarget, nullptr, pOwner->nNodeTableIndex);
     D2Common::PATH::DynamicPath::UpdateCollisionWidth(pTarget);
     return 1;

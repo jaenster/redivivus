@@ -363,9 +363,9 @@ void __fastcall TellClientToLoadAct(::SGAMEDATA * pGame, D2ClientStrc * pClient)
     int32_t nTicksOut;
     int32_t nCycleOut;
     uint8_t byActNoArg;
-    uint32_t uStack_7;
+    uint32_t uTemp;
     uint8_t bActNo = Clients::GetAct(pClient);
-    _byActNoArg = (uint32_t)((uint32_t)((uint32_t)uStack_7 & 0xffffffu) << 8 | (uint32_t)(uint8_t)bActNo);
+    _byActNoArg = (uint32_t)((uint32_t)((uint32_t)uTemp & 0xffffffu) << 8 | (uint32_t)(uint8_t)bActNo);
     eD2LevelId eTownLevelId = D2Common::DUNGEON::Dungeon::GetTownLevelIdFromAct(pGame->pAct[bActNo]);
     SCmd::SendNewAct(pClient, '\x03', (uint8_t)_byActNoArg, pGame->pInitSeed.nSeedLow, pGame->pInitSeed.nSeedHigh, (uint16_t)eTownLevelId);
     D2Common::Environment::DrlgEnvGetCycleIndexTicksEclipseFromAct(pGame->pAct[bActNo], &nCycleOut, &nTicksOut, (BOOL*)bEclipseOut);
@@ -574,12 +574,12 @@ int __fastcall CountRoomsInAct(::SGAMEDATA * pGame, uint8_t nAct) {
 
     D2DrlgActStrc* pAct = pGame->pAct[nAct];
     D2RoomStrc* pRoom = D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomFromAct(pAct);
-    int iVar1 = 0;
+    int nCount = 0;
     for (; pRoom; pRoom = pRoom->pDrlgRoomNext) {
-      iVar1++;
+      nCount++;
     }
 
-    return iVar1;
+    return nCount;
 }
 
 static void * keep_0053a880 = (0 ? (RescheduleRoomMonsterThink(*(::SGAMEDATA * *)0, *(D2RoomStrc * *)0), (void *)0) : (void *)0);

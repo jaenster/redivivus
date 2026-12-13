@@ -1367,8 +1367,8 @@ int __fastcall InitItemBaseStats(::SGAMEDATA * pGame, D2UnitStrc * * ppItem, D2I
 
 // 1.14d mac: 001c5481
 void __fastcall FreeItemInventoryAndTimers(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    int32_t iVar1 = D2Common::ITEMS::Items::GetItemsTxtHasInv(pUnit);
-    if (iVar1) {
+    int32_t bHasInv = D2Common::ITEMS::Items::GetItemsTxtHasInv(pUnit);
+    if (bHasInv) {
       UNIT::SUnit::FreeInventoryItems(pGame, pUnit);
       D2Common::INVENTORY::Inventory::FreeInventory(pUnit->pInventory);
     }
@@ -2927,7 +2927,7 @@ static D2UnitStrc * __stdcall sCreateItemFromClassIdAndQuality(int32_t nItemClas
     POINT ptSpawnPos;
     ::SGAMEDATA* pGameSaved;
     D2ItemGenContextStrc sItemGenCtx;
-    int local_8;
+    int nUnused;
     if (nItemClassId < 0) {
       return nullptr;
     }

@@ -407,10 +407,10 @@ int __fastcall SaveSkills(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint8_t * * p
     return 0;
 }
 
-int __fastcall SaveItems(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint8_t * * pnOffset, uint8_t * byPage, uint32_t bUseTradeCopy, uint32_t bCheckCanSave, uint32_t param_1) {
+int __fastcall SaveItems(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint8_t * * pnOffset, uint8_t * byPage, uint32_t bUseTradeCopy, uint32_t bCheckCanSave, uint32_t bSizingPass) {
     uint8_t* pWritePos;
     uint8_t* pBuffer = *pnOffset;
-    int32_t pInventory = PlayerSave::GetCopyInventory(pGame, pUnit, (uint16_t*)pBuffer, (int32_t)((intptr_t)byPage - (intptr_t)pBuffer), bUseTradeCopy, bCheckCanSave, param_1);
+    int32_t pInventory = PlayerSave::GetCopyInventory(pGame, pUnit, (uint16_t*)pBuffer, (int32_t)((intptr_t)byPage - (intptr_t)pBuffer), bUseTradeCopy, bCheckCanSave, bSizingPass);
     if (pInventory < 0) {
       return 3;
     }
@@ -1220,8 +1220,8 @@ int __fastcall LoadMerc2(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, D2UnitStrc *
       return 0;
     }
 
-    short int* psVar1 = (short int*)(pCursor + 2);
-    if (psVar1 > (short*)pUnit2) {
+    short int* psCursor = (short int*)(pCursor + 2);
+    if (psCursor > (short*)pUnit2) {
       return 0;
     }
     if (*(short int*)pCursor != 0x666a) {
@@ -1232,7 +1232,7 @@ int __fastcall LoadMerc2(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, D2UnitStrc *
       return 0x16;
     }
 
-    short int* pUnit22 = psVar1;
+    short int* pUnit22 = psCursor;
     if (pUnit) {
       int nLoadResult;
       nUnit = 0x0;

@@ -492,11 +492,11 @@ BOOL __fastcall OperateFuncKhalimsRelicPortalDrop1(D2ObjectOperateFnArg * pOpera
     D2SeedStrc* pControlSeed = GetQuestControlSeed(pOperation->sArg.pGame);
     const int32_t nGoldDropCount = D2_SeedRoll(pControlSeed) % 5 + 5;
     if (nGoldDropCount > 0) {
-      int iVar2 = nGoldDropCount;
+      int nRemaining = nGoldDropCount;
       do {
         Objects::ObjectsMode::SpawnDrop(pOperation->sArg.pGame, pOperation->sArg.pVictim, 0x20646c67, QUALITY_NORMAL);
-        --iVar2;
-      } while (iVar2);
+        --nRemaining;
+      } while (nRemaining);
     }
 
     pOperation->sArg.pVictim->dwDropItemCode = 0x20726871;
@@ -537,11 +537,11 @@ BOOL __fastcall OperateFuncKhalimsRelicPortalDrop2(D2ObjectOperateFnArg * pOpera
     D2SeedStrc* pControlSeed = GetQuestControlSeed(pOperation->sArg.pGame);
     const int32_t nGoldDropCount = D2_SeedRoll(pControlSeed) % 5 + 5;
     if (nGoldDropCount > 0) {
-      int iVar2 = nGoldDropCount;
+      int nRemaining = nGoldDropCount;
       do {
         Objects::ObjectsMode::SpawnDrop(pOperation->sArg.pGame, pOperation->sArg.pVictim, 0x20646c67, QUALITY_NORMAL);
-        --iVar2;
-      } while (iVar2);
+        --nRemaining;
+      } while (nRemaining);
     }
 
     pOperation->sArg.pVictim->dwDropItemCode = 0x20796571;
@@ -582,11 +582,11 @@ BOOL __fastcall OperateFuncKhalimsRelicPortalDrop3(D2ObjectOperateFnArg * pOpera
     D2SeedStrc* pControlSeed = GetQuestControlSeed(pOperation->sArg.pGame);
     const int32_t nGoldDropCount = D2_SeedRoll(pControlSeed) % 5 + 5;
     if (nGoldDropCount > 0) {
-      int iVar2 = nGoldDropCount;
+      int nRemaining = nGoldDropCount;
       do {
         Objects::ObjectsMode::SpawnDrop(pOperation->sArg.pGame, pOperation->sArg.pVictim, 0x20646c67, QUALITY_NORMAL);
-        --iVar2;
-      } while (iVar2);
+        --nRemaining;
+      } while (nRemaining);
     }
 
     pOperation->sArg.pVictim->dwDropItemCode = 0x20726271;

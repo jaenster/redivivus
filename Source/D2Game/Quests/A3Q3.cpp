@@ -983,17 +983,17 @@ bool __fastcall GetSerpentKillerGUID(::SGAMEDATA * pGame, int * pnPlayerGUID) {
 }
 
 void __fastcall Unknown1(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit) {
-    int iVar2;
+    int nUnitGuid;
     D2QuestDataA1Q3Strc* pDVar1 = pQuestData->pQuestSpecificData.pA1Q3;
     if (pDVar1->bCharsiNotified != 1) {
       return;
     }
     if (!pUnit) {
-      iVar2 = -1;
+      nUnitGuid = -1;
     } else {
-      iVar2 = UnitGetId(pUnit);
+      nUnitGuid = UnitGetId(pUnit);
     }
-    if (pDVar1->sQuestGUID.aPlayerGUID[4] != iVar2) {
+    if (pDVar1->sQuestGUID.aPlayerGUID[4] != nUnitGuid) {
       return;
     }
 

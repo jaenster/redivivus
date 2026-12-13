@@ -614,8 +614,8 @@ void __fastcall SpawnNihlathakPortalTimer(::SGAMEDATA * pGame, D2UnitStrc * pUni
       return;
     }
 
-    bool bVar1 = SpawnNihlathakPortal(pQuestData, pUnit);
-    if (bVar1) {
+    bool bSpawned = SpawnNihlathakPortal(pQuestData, pUnit);
+    if (bSpawned) {
       return;
     }
 

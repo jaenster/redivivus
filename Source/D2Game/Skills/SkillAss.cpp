@@ -808,11 +808,11 @@ void __fastcall BuildSpiralMissilePath(D2UnitStrc * pUnit, intptr_t nSeed) {
     pSeed->nSeedLow = sSeedNext.nSeedLow;
     nSpiralAngleStep = D2_SeedRoll(pSeed) % 3 + gnSpiralMissileBaseOffset_b;
     for (nFrameIdx = 0; nFrameIdx < nTotalFrames; nFrameIdx++) {
-      uint8_t bVar1;
+      uint8_t byTableIndex;
       nDirection += nSpiralAngleStep * nSpiralTurnDir;
-      bVar1 = D2Common::Monsters::MONSTERS::GetGfxOffsetTable2((uint8_t)nDirection & 0x3f);
-      nPosX += gnSkillAssTableIndexBySkill[bVar1];
-      nPosY += gnSkillAssTableOffsetBySkill[bVar1];
+      byTableIndex = D2Common::Monsters::MONSTERS::GetGfxOffsetTable2((uint8_t)nDirection & 0x3f);
+      nPosX += gnSkillAssTableIndexBySkill[byTableIndex];
+      nPosY += gnSkillAssTableOffsetBySkill[byTableIndex];
       pPathPoints[nFrameIdx].nX = (uint16_t)nPosX;
       pPathPoints[nFrameIdx].nY = (uint16_t)nPosY;
       if (!(nFrameIdx % gnSpiralMissileBaseOffset)) {

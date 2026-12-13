@@ -3540,9 +3540,9 @@ bool __fastcall CheckReturnToHome(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiP
     D2MonsterAiCmdStrc* pReturnCmd;
     D2MonsterAiCmdStrc* pHomeCmd = Ai::AiGeneral::FindMonsterAiCmd(pUnit, 10, 0);
     if (!pHomeCmd) {
-      bool bVar1;
-      bVar1 = InitHomePosition(pGame, pUnit, pAiParam);
-      return bVar1;
+      bool bResult;
+      bResult = InitHomePosition(pGame, pUnit, pAiParam);
+      return bResult;
     }
 
     uint32_t nDistToHome = GetDistanceToCoords(pUnit, pHomeCmd->nCmdArg[1], pHomeCmd->nCmdArg[2]);
@@ -3800,10 +3800,10 @@ bool __fastcall WalkToStoredPosition(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
 }
 
 bool __fastcall WalkToStoredPositionSlow(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam, D2PathPosStrc * pPathPos) {
-    bool bVar1 = false;
+    bool bResult = false;
     if (pUnit && pPathPos && pPathPos->nXpos && pPathPos->nYpos) {
       D2MonsterAiCmdStrc* pWalkCmd;
-      bVar1 = WalkToStoredPosition(pGame, pUnit, pAiParam, pPathPos);
+      bResult = WalkToStoredPosition(pGame, pUnit, pAiParam, pPathPos);
       pWalkCmd = Ai::AiGeneral::CreateCmdIfNotExists(pGame, pUnit, 4, 0);
       if (pWalkCmd) {
         pWalkCmd->nCmdArg[1] = pPathPos->nXpos;
@@ -3813,7 +3813,7 @@ bool __fastcall WalkToStoredPositionSlow(::SGAMEDATA * pGame, D2UnitStrc * pUnit
       }
     }
 
-    return bVar1;
+    return bResult;
 }
 
 bool __fastcall MapAiHandler3WalkToStoredPosition(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam, D2PathPosStrc * pPathPos) {
@@ -3824,10 +3824,10 @@ bool __fastcall MapAiHandler3WalkToStoredPosition(::SGAMEDATA * pGame, D2UnitStr
 // 1.14d mac: 002a5069
 bool __fastcall WalkToPositionAndFace(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam, D2PathPosStrc * pPathPos) {
     uint32_t bHasSpecialFlag;
-    bool bVar1 = false;
+    bool bResult = false;
     if (pUnit && pPathPos && pPathPos->nXpos && pPathPos->nYpos) {
       D2MonsterAiCmdStrc* pFaceCmd;
-      bVar1 = WalkToStoredPosition(pGame, pUnit, pAiParam, pPathPos);
+      bResult = WalkToStoredPosition(pGame, pUnit, pAiParam, pPathPos);
       pFaceCmd = Ai::AiGeneral::CreateCmdIfNotExists(pGame, pUnit, 7, 0);
       if (pFaceCmd) {
         bHasSpecialFlag = D2Common::DATATBLS::MonsterTbls::GetSomeMonsterStatFlag(UnitGetClass(pUnit), 8);
@@ -3846,16 +3846,16 @@ bool __fastcall WalkToPositionAndFace(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
       }
     }
 
-    return bVar1;
+    return bResult;
 }
 
 // 1.14d mac: 002a51b0
 bool __fastcall WalkToPositionAndFaceMonStatFlag9(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam, D2PathPosStrc * pPathPos) {
     uint32_t nHasSpecialAnim;
-    bool bVar1 = false;
+    bool bResult = false;
     if (pUnit && pPathPos && pPathPos->nXpos && pPathPos->nYpos) {
       D2MonsterAiCmdStrc* pFaceCmd;
-      bVar1 = WalkToStoredPosition(pGame, pUnit, pAiParam, pPathPos);
+      bResult = WalkToStoredPosition(pGame, pUnit, pAiParam, pPathPos);
       pFaceCmd = Ai::AiGeneral::CreateCmdIfNotExists(pGame, pUnit, 7, 0);
       if (pFaceCmd) {
         nHasSpecialAnim = D2Common::DATATBLS::MonsterTbls::GetSomeMonsterStatFlag(UnitGetClass(pUnit), interact);
@@ -3874,7 +3874,7 @@ bool __fastcall WalkToPositionAndFaceMonStatFlag9(::SGAMEDATA * pGame, D2UnitStr
       }
     }
 
-    return bVar1;
+    return bResult;
 }
 
 // 1.14d mac: 002a52f8
@@ -4051,18 +4051,18 @@ void __fastcall ThinkNpcStationary(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Ai
 
 // 1.14d mac: 002a5907
 void __fastcall ThinkTowner(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
-    bool bVar1 = InitHomePosition(pGame, pUnit, pAiParam);
-    if (bVar1) {
+    bool bResult = InitHomePosition(pGame, pUnit, pAiParam);
+    if (bResult) {
       return;
     }
 
-    bVar1 = ExecuteAiCommands(pGame, pUnit, pAiParam);
-    if (bVar1) {
+    bResult = ExecuteAiCommands(pGame, pUnit, pAiParam);
+    if (bResult) {
       return;
     }
 
-    bVar1 = ExecuteMapAiBehavior(pGame, pUnit, pAiParam);
-    if (bVar1) {
+    bResult = ExecuteMapAiBehavior(pGame, pUnit, pAiParam);
+    if (bResult) {
       return;
     }
 
@@ -6632,18 +6632,18 @@ D2UnitStrc * __fastcall ShadowMasterScanCallback(::SGAMEDATA * pGame, D2UnitStrc
       }
     }
 
-    int32_t iVar1 = GetDistanceBetween(pUnit, pOtherUnit);
-    if (iVar1 > 0x400) {
+    int32_t nDistance = GetDistanceBetween(pUnit, pOtherUnit);
+    if (nDistance > 0x400) {
       return 0;
     }
 
     pScan->nInRangeCount++;
-    if (iVar1 <= 0x64) {
+    if (nDistance <= 0x64) {
       pScan->nCloseEnemyCount++;
     }
-    if (iVar1 < pScan->nNearestEnemyDist) {
+    if (nDistance < pScan->nNearestEnemyDist) {
       pScan->pNearestEnemy = pOtherUnit;
-      pScan->nNearestEnemyDist = iVar1;
+      pScan->nNearestEnemyDist = nDistance;
     }
 
     bCanAttack = IsValidResurrectionTarget(pUnit, pOtherUnit);

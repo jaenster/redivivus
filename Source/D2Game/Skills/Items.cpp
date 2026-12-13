@@ -43,13 +43,13 @@ static int32_t __stdcall sGetDispatchTableRange(int32_t pDispatchTable, int32_t 
 
 // Returns max(nValue * nPercent / 100, nMinimum): nValue in EAX, nMinimum in ESI, nPercent on the stack (RET 4); the throw-damage scaling of the crude-quality item mods. Was named SKILLITEMS_NoOp.
 static int32_t __stdcall ApplyPercentWithMinimum(int32_t nValue, int32_t nMinimum, int32_t nPercent) {
-    int iVar1 = nValue * nPercent / 100;
-    if (iVar1 >= nMinimum) {
-      return iVar1;
+    int nPercentValue = nValue * nPercent / 100;
+    if (nPercentValue >= nMinimum) {
+      return nPercentValue;
     }
 
-    iVar1 = nMinimum;
-    return iVar1;
+    nPercentValue = nMinimum;
+    return nPercentValue;
 }
 
 // Rolls 1-3 staff mod skills for classic (version 0) items: base tier from the item level, 5 skills per tier, never Poison Dagger or a repeat. Skill level: [1, 3]. Applies via AddStatValue(UNITSTAT_item_singleskill).
@@ -497,15 +497,15 @@ D2_INLINE int16_t __fastcall RollMagicAffixVersioned(D2UnitStrc * pUnit, int32_t
 // Version dispatcher: tail-calls RollMagicAffix (char*, "affix index+1") or RollMagicAffixLegacy (uint32_t, "affix index") as a bare statement, dropping the result both branches compute.
 // 1.14d mac: 001c8aec
 uint16_t __fastcall RollMagicAffixVersionedEx(D2UnitStrc * pUnit, int32_t bSpawnableOnly, int bForceRoll, int32_t bApplyAffixStats, int bIsPrefix, int nForcedAffix, int nAutoMagicGroup) {
-    uint16_t uVar1;
+    uint16_t uResult;
     uint16_t wItemVersion = D2Common::ITEMS::Items::GetItemDataItemVersion(pUnit);
     if (wItemVersion >= 1) {
-      uVar1 = RollMagicAffix(pUnit, bSpawnableOnly, bForceRoll, bApplyAffixStats, bIsPrefix, nForcedAffix, nAutoMagicGroup);
-      return uVar1;
+      uResult = RollMagicAffix(pUnit, bSpawnableOnly, bForceRoll, bApplyAffixStats, bIsPrefix, nForcedAffix, nAutoMagicGroup);
+      return uResult;
     }
 
-    uVar1 = RollMagicAffixLegacy(pUnit, bSpawnableOnly, bForceRoll, bApplyAffixStats, bIsPrefix, nForcedAffix);
-    return uVar1;
+    uResult = RollMagicAffixLegacy(pUnit, bSpawnableOnly, bForceRoll, bApplyAffixStats, bIsPrefix, nForcedAffix);
+    return uResult;
 }
 
 // Selects a random eligible rare affix group for classic item generation. Iterates the prefix (this==0) or suffix half of the rare affix table, filters each entry with CanApplyAffix, builds a candidate index array (max 511 entries), then rolls the item seed to pick one. Returns the chosen table index + 1, or 0 if no candidates pass.
@@ -601,15 +601,15 @@ uint16_t __thiscall GetMaxToRoll(int32_t pThis, D2UnitStrc * pUnit) {
 // Version dispatcher: tail-calls GetMaxToRoll or GetMaxAffixGroupClassic, both uint32_t-returning ("chosen affix table index + 1, or 0"), as a bare statement.
 // 1.14d mac: 001c8b57
 uint16_t __fastcall SelectMagicAffixVersioned(D2UnitStrc * pUnit, int32_t bIsPrefix) {
-    uint16_t uVar1;
+    uint16_t uResult;
     uint16_t wItemVersion = D2Common::ITEMS::Items::GetItemDataItemVersion(pUnit);
     if (wItemVersion >= 1) {
-      uVar1 = GetMaxToRoll(bIsPrefix, pUnit);
-      return uVar1;
+      uResult = GetMaxToRoll(bIsPrefix, pUnit);
+      return uResult;
     }
 
-    uVar1 = GetMaxAffixGroupClassic(bIsPrefix, pUnit);
-    return uVar1;
+    uResult = GetMaxAffixGroupClassic(bIsPrefix, pUnit);
+    return uResult;
 }
 
 // Generates and applies the rare-quality affixes for an item on pUnit. Rolls the rare prefix/suffix name groups (classic vs expansion via GetItemDataItemVersion), stores them, then rolls a count of magic affixes (jewels: 2-3; otherwise from gnSkillItemAffixPropertyBySkill keyed by the item seed) and alternately rolls up to 3 prefixes and 3 suffixes with ITEMMOD_RollMagicAffixClassic, passing the forced ids in pItemGenContext->nForcePrefix[]/nForceSuffix[]. On success clears the identified flag, applies each rolled magicaffixes line's stats via ApplyRuneAndGemStats, runs StaffMod, and returns 1; returns 0 if no name group rolled. Halts via Fog ErrorManager if a slot index exceeds 3. Register arguments: pUnit in ESI; pItemGenContext on the stack.

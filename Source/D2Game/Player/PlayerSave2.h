@@ -67,7 +67,7 @@ BOOL __fastcall SaveStats(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint8_
 // Serialises hard skill point allocations for the player's class to the save buffer (magic header 0x6669, then one byte per class skill). Iterates all class skills via GetClassSkillByIndex and writes the base (hard) level only. Returns 0 on success, 1 if buffer too small, 2 if class ID invalid.
 // @sourcefile .\PLAYER\PlrSave2.cpp
 int __fastcall SaveSkills(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint8_t * * pStartAddress, uint8_t * pEndAddress);
-int __fastcall SaveItems(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint8_t * * pnOffset, uint8_t * byPage, uint32_t bUseTradeCopy, uint32_t bCheckCanSave, uint32_t param_1);
+int __fastcall SaveItems(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint8_t * * pnOffset, uint8_t * byPage, uint32_t bUseTradeCopy, uint32_t bCheckCanSave, uint32_t bSizingPass);
 // Serializes the player's best corpse and its items into the .d2s save buffer. Iterates all corpse records in the player's inventory, picks the one with the highest total item value (ignoring gold), then writes the JM header (0x4A 0x4D), corpse count, position, and item list via SaveItems. Returns 0 on success, 1 if buffer too small, 2 if no inventory, 4 if SaveItems fails.
 int __fastcall SaveCorpseItems(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint8_t * * ppWritePos, uint8_t * pEndAddress, uint32_t bPage1, uint32_t bPage2);
 int __fastcall SaveMercItems(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint8_t * * ppWritePos, uint8_t * nEndOffset, int32_t bCheckCanSave, int32_t bSizingPass);

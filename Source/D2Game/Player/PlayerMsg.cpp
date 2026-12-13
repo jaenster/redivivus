@@ -1301,7 +1301,7 @@ static eD2ServerIncomingStatus __stdcall sCheckIfCoordsAreInRange(D2UnitStrc * p
 // Checks whether pUnit is within nRange tiles (Chebyshev) of a target unit identified by (eUnitType, nUid). Also validates same-act placement and, for item targets, that the player is not already holding the item. Returns a non-zero status if in range, 0 (via CheckIfCoordsAreInRange) otherwise. Used to gate walk-to-entity and interact packet processing.
 static eD2ServerIncomingStatus __stdcall sCloseEnoughToInteract(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2UnitType eUnitType, uint32_t nUid, int32_t nRange) {
     uint32_t wTargetX;
-    int32_t iVar1;
+    int32_t nTargetY;
     eD2ServerIncomingStatus eVar2;
     D2UnitStrc* pTargetUnit = UNIT::SUnit::FindUnitFromTable(pGame, eUnitType, nUid);
     if (!pTargetUnit) {
@@ -1336,14 +1336,14 @@ static eD2ServerIncomingStatus __stdcall sCloseEnoughToInteract(::SGAMEDATA * pG
 
     eTargetType = UnitGetType(pTargetUnit);
     if (eTargetType == UNIT_OBJECT || (int)eTargetType > 3 && (int)eTargetType <= 5) {
-      iVar1 = pTargetUnit->pPath.pStaticPath->nPosY;
+      nTargetY = pTargetUnit->pPath.pStaticPath->nPosY;
     } else if (pTargetUnit->pPath.pDynamicPath) {
-      iVar1 = D2Common::PATH::DynamicPath::GetYPos(pTargetUnit->pPath.pDynamicPath);
+      nTargetY = D2Common::PATH::DynamicPath::GetYPos(pTargetUnit->pPath.pDynamicPath);
     } else {
-      iVar1 = 0;
+      nTargetY = 0;
     }
 
-    eVar2 = sCheckIfCoordsAreInRange(pUnit, nRange, (uint16_t)wTargetX, (uint16_t)iVar1);
+    eVar2 = sCheckIfCoordsAreInRange(pUnit, nRange, (uint16_t)wTargetX, (uint16_t)nTargetY);
     return eVar2;
 }
 

@@ -29,7 +29,7 @@ namespace D2Game::Quests::QUESTS::A3Q7 {
 // 1.14d mac: 002336f9
 void __fastcall InitFuncNatalyaStart(D2ObjectInitFnArg * pInitArg) {
     D2UnitStrc* pGuardianQuest;
-    int32_t iVar1;
+    int32_t nUnitGuid;
     int nQuestDoneState = GetQuestRecordState(pInitArg->pGame, QUEST_TheGuardian, 0xd);
     if (nQuestDoneState) {
       return;
@@ -52,12 +52,12 @@ void __fastcall InitFuncNatalyaStart(D2ObjectInitFnArg * pInitArg) {
 
     pQuestSpecific->nDarkWandererMapAiState = '\x01';
     if (!pGuardianQuest) {
-      iVar1 = -1;
+      nUnitGuid = -1;
     } else {
-      iVar1 = UnitGetId(pGuardianQuest);
+      nUnitGuid = UnitGetId(pGuardianQuest);
     }
 
-    pQuestSpecific->nDarkWandererGUID = iVar1;
+    pQuestSpecific->nDarkWandererGUID = nUnitGuid;
     if (!(pGuardianQuest && pQuestSpecific->pDrlgMap && pQuestSpecific->pDrlgMap->pPosition && !pQuestSpecific->bDrlgMapTaken)) {
       return;
     }

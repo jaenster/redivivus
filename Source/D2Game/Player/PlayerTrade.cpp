@@ -1831,9 +1831,9 @@ BOOL __fastcall CheckNoEquippedTradeItems(::SGAMEDATA * pGameStrc, D2UnitStrc * 
     }
 
     for (pItemNode = D2Common::INVENTORY::Inventory::GetFirstItem(pUnit->pInventory); pItemNode; pItemNode = D2Common::INVENTORY::Inventory::GetNextItem(pItemNode)) {
-      int32_t iVar1;
-      iVar1 = D2Common::INVENTORY::Inventory::ItemGetItemDataD2InventoryGridType(pItemNode);
-      if (iVar1 == 2) {
+      int32_t nGridType;
+      nGridType = D2Common::INVENTORY::Inventory::ItemGetItemDataD2InventoryGridType(pItemNode);
+      if (nGridType == 2) {
         return 0;
       }
     }

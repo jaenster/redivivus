@@ -195,8 +195,8 @@ bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassI
         return true;
       }
 
-      uint8_t uVar1 = CheckQuestItemsForDialog(pQuestData, pUnit, (uint8_t*)((intptr_t)&pBitBuffer + 3));
-      if (uVar1 != '\0') {
+      uint8_t uResult = CheckQuestItemsForDialog(pQuestData, pUnit, (uint8_t*)((intptr_t)&pBitBuffer + 3));
+      if (uResult != '\0') {
         return true;
       }
     }
@@ -727,7 +727,7 @@ bool __fastcall StatusFilter(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit, D
 
     /* GetQuestState TheHoradricStaff Completed (-> done branch if set) */ BVar2 = D2Common::QuestRecord::GetQuestState(pBitBufferEx, QUEST_TheHoradricStaff, QUESTSTATE_Completed);
     /* GetQuestState RewardAwaits (-> done branch if set) */ if (!BVar2 && (BVar2 = D2Common::QuestRecord::GetQuestState(pBitBufferEx, QUEST_TheHoradricStaff, QUESTSTATE_RewardAwaits) , !BVar2)) {
-      uint8_t bVar1;
+      uint8_t bTaintedSunFlag;
       *pbyStatusCode = '\0';
       pItemRt1 = ITEMS::Items::Drop::HasQuestItem(pQuestData->pGame, pUnit, 0x20317274);
       pItemMsf = ITEMS::Items::Drop::HasQuestItem(pQuestData->pGame, pUnit, 0x2066736d);
@@ -760,7 +760,7 @@ bool __fastcall StatusFilter(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit, D
       }
 
       pA2Q2Data = pQuestData->pQuestSpecificData.pA2Q2;
-      if (pA2Q2Data->bHasCube && !pA2Q2Data->nBoxCount || !pA2Q2Data->nVipCount && (bVar1 = A2Q3::GetTaintedSunFlag(pQuestData) , bVar1 != 0) || pA2Q2Data->bHasViperAmulet && !pA2Q2Data->nMsfCount) {
+      if (pA2Q2Data->bHasCube && !pA2Q2Data->nBoxCount || !pA2Q2Data->nVipCount && (bTaintedSunFlag = A2Q3::GetTaintedSunFlag(pQuestData) , bTaintedSunFlag != 0) || pA2Q2Data->bHasViperAmulet && !pA2Q2Data->nMsfCount) {
         *pbyStatusCode = '\t';
       }
       if (BVar2) {

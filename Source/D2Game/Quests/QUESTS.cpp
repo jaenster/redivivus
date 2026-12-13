@@ -206,13 +206,13 @@ D2QuestDataStrc * __fastcall GetQuestDataByQuestNoInternal(::SGAMEDATA * pGame, 
     return nullptr;
 }
 
-int * __fastcall Unknown1(intptr_t param_1, int param_2) {
-    for (int** ppNode = *(int***)(param_1 + 0x74); ppNode; ppNode = (int**)ppNode[1]) {
+int * __fastcall Unknown1(intptr_t pQuestGUID, int nGuid) {
+    for (int** ppNode = *(int***)(pQuestGUID + 0x74); ppNode; ppNode = (int**)ppNode[1]) {
       if (!ppNode[0]) {
         break;
       }
 
-      if (*ppNode[0] == param_2) {
+      if (*ppNode[0] == nGuid) {
         return ppNode[0];
       }
     }
@@ -1567,8 +1567,8 @@ BOOL __fastcall HasPlayerParticipated(D2QuestDataStrc * pQuestData, int32_t nPla
     return 0;
 }
 
-int __fastcall Unknown3(intptr_t param_1) {
-    return (uint32_t)((D2QuestGUIDStrc*)param_1)->nPlayerCount;
+int __fastcall Unknown3(intptr_t pQuestGUID) {
+    return (uint32_t)((D2QuestGUIDStrc*)pQuestGUID)->nPlayerCount;
 }
 
 // 1.14d mac: 002166f8
