@@ -233,10 +233,13 @@ TEST_CASE("units4: the act refresh marks an idle store for restock or resets it 
     pData->bTrading = 1;
 
     // bResult 0 (players still in town): a store last traded over 240000 ms ago is flagged for a
-    // restock and stamped now (UpdateNpcProxiesForAct 00537230).
-    pData->sTrade.bRefillStorePending = 0;
-    pData->sTrade.dwLastTradeTick = 0;
+    // restock and stamped now (UpdateNpcProxiesForAct 00537230). GetTickCount counts from boot, so
+    // the stale stamp is taken back from now: a stamp of 0 is not stale on a machine up for less
+    // than four minutes, as a fresh CI runner is.
     const DWORD dwBefore = GetTickCount();
+    const DWORD dwStale = dwBefore - 240001u;
+    pData->sTrade.bRefillStorePending = 0;
+    pData->sTrade.dwLastTradeTick = dwStale;
     Proxy::UpdateNpcProxiesForAct(pGame, 0, FALSE);
     CHECK(pData->sTrade.bRefillStorePending == 1);
     CHECK(pData->sTrade.dwLastTradeTick >= dwBefore);
@@ -245,7 +248,7 @@ TEST_CASE("units4: the act refresh marks an idle store for restock or resets it 
     Proxy::UpdateNpcProxiesForAct(pGame, 0, FALSE);
     CHECK(pData->sTrade.bRefillStorePending == 0);
     // Another act's refresh does not touch an Act I store.
-    pData->sTrade.dwLastTradeTick = 0;
+    pData->sTrade.dwLastTradeTick = dwStale;
     Proxy::UpdateNpcProxiesForAct(pGame, 1, FALSE);
     CHECK(pData->sTrade.bRefillStorePending == 0);
 
