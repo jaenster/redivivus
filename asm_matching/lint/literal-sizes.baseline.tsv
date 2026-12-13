@@ -2,6 +2,8 @@
 8	3rdparty/crashy/src/win/Logging.cpp
 1	3rdparty/crashy/src/win/Logging_ModuleInfo.cpp
 3	3rdparty/zlib/crc32.c
+5	Redivivus/Server/test/engine/cmp3/d2cmp_spritecache_test.cpp
+5	Redivivus/Server/test/engine/cmp3/d2cmp_tiles_test.cpp
 4	Redivivus/Server/test/engine/d2cmp/d2cmp_tables_test.cpp
 1	Redivivus/Server/test/engine/d2common/d2common_collision_test.cpp
 3	Redivivus/Server/test/engine/d2common/d2common_dungeon_test.cpp
@@ -26,12 +28,15 @@
 2	Redivivus/Server/test/engine/d2game_items2/objects_timers_test.cpp
 1	Redivivus/Server/test/engine/d2game_monai2/ai2_pets_test.cpp
 1	Redivivus/Server/test/engine/d2game_monai2/ai2_umod_test.cpp
+1	Redivivus/Server/test/engine/d2game_monai3/ai3_umod_test.cpp
+1	Redivivus/Server/test/engine/d2game_monai3/ai3_util_test.cpp
 1	Redivivus/Server/test/engine/d2game_monsters/monai_special_test.cpp
 3	Redivivus/Server/test/engine/d2game_npc2/npc_menu_test.cpp
 1	Redivivus/Server/test/engine/d2game_objects/item_bodyloc_test.cpp
 1	Redivivus/Server/test/engine/d2game_player2/msg_items_test.cpp
 1	Redivivus/Server/test/engine/d2game_player2/save_old_test.cpp
 1	Redivivus/Server/test/engine/d2game_player2/save_util.h
+1	Redivivus/Server/test/engine/d2game_player3/cube_ops_test.cpp
 2	Redivivus/Server/test/engine/d2game_players/player_fixture.cpp
 2	Redivivus/Server/test/engine/d2game_players/quests_test_scope.h
 4	Redivivus/Server/test/engine/d2game_players/scmd_simple_test.cpp
