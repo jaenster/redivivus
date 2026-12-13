@@ -211,11 +211,13 @@ void WriteFaultContext(void* pContext) {
         return;
     }
     const auto& tState = ((ucontext_t*)pContext)->uc_mcontext->__ss;
-    for (int i = 0; i < 29; i += 4) {
+    // x0-x28: seven lines of four, then x28 alone (the state holds 29 general registers).
+    for (int i = 0; i + 3 < 29; i += 4) {
         fprintf(stderr, "  x%-2d %016llx  x%-2d %016llx  x%-2d %016llx  x%-2d %016llx\n", i,
                 (unsigned long long)tState.__x[i], i + 1, (unsigned long long)tState.__x[i + 1], i + 2,
-                (unsigned long long)tState.__x[i + 2], i + 3, (unsigned long long)(i + 3 < 29 ? tState.__x[i + 3] : 0));
+                (unsigned long long)tState.__x[i + 2], i + 3, (unsigned long long)tState.__x[i + 3]);
     }
+    fprintf(stderr, "  x28 %016llx\n", (unsigned long long)tState.__x[28]);
     fprintf(stderr, "  fp %016llx  lr %016llx  sp %016llx\n", (unsigned long long)tState.__fp,
             (unsigned long long)tState.__lr, (unsigned long long)tState.__sp);
     Dl_info tInfo;
