@@ -1782,14 +1782,14 @@ static BOOL OpenDiablo2Service(SC_HANDLE * phSCManager, SC_HANDLE * phService) {
       return 0;
     }
 
-    SC_HANDLE hSCManager = OpenSCManagerA((LPCSTR)0x0, (LPCSTR)0x0, 0xf003f);
-    *phSCManager = hSCManager;
-    if (!hSCManager) {
+    SC_HANDLE hHandle = OpenSCManagerA((LPCSTR)0x0, (LPCSTR)0x0, 0xf003f);
+    *phSCManager = hHandle;
+    if (!hHandle) {
       return 0;
     }
 
-    hSCManager = OpenServiceA(hSCManager, gszServiceName, 0xf01ff);
-    *phService = hSCManager;
+    hHandle = OpenServiceA(hHandle, gszServiceName, 0xf01ff);
+    *phService = hHandle;
     return 1;
 }
 
