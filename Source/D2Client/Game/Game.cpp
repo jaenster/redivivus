@@ -137,6 +137,7 @@ char string_IpaddressGameserverBattlenet[24] = {
     '\x00',
     '\x00'
 }; D2_GLOBAL_GUARD(string_IpaddressGameserverBattlenet, "string_IpaddressGameserverBattlenet");
+int INT_0070f12c = 1; D2_GLOBAL_GUARD(INT_0070f12c, "INT_0070f12c");
 static uint32_t gnPrimaryClickState = 0x10; D2_STATIC_GUARD(gnPrimaryClickState, "gnPrimaryClickState");
 static int gnMouseButtonEventState = 0x10; D2_STATIC_GUARD(gnMouseButtonEventState, "gnMouseButtonEventState");
 static int gnActTransitionFadeFrames = 0x1; D2_STATIC_GUARD(gnActTransitionFadeFrames, "gnActTransitionFadeFrames");
@@ -169,6 +170,12 @@ static D2UIFlagInitStrc g_UIFlagInitGameDataPanel3[2] = {
         /* .pfHandler = */ &D2Client::GAME::Game::InputHandleScrollToEnd
     }
 }; D2_STATIC_GUARD(g_UIFlagInitGameDataPanel3, "g_UIFlagInitGameDataPanel3");
+// A second mouse wheel record with no message number. No code registers it.
+D2UIFlagInitStrc g_UIFlagInitMouseWheel_0070f378 = {
+    /* .eEventType = */ 0x0,
+    /* .nMessageOrKeyCode = */ 0x0,
+    /* .pfHandler = */ &D2Client::GAME::Game::InputHandleMouseWheel
+}; D2_GLOBAL_GUARD(g_UIFlagInitMouseWheel_0070f378, "g_UIFlagInitMouseWheel_0070f378");
 char RealmName[32] = {}; D2_GLOBAL_GUARD(RealmName, "RealmName");
 short gnTcpIpJoinId = 0; D2_GLOBAL_GUARD(gnTcpIpJoinId, "gnTcpIpJoinId");
 eD2PlayerClassID nD2PlayerClassID = 0; D2_GLOBAL_GUARD(nD2PlayerClassID, "nD2PlayerClassID");
