@@ -19,7 +19,7 @@
 #include "Source/D2Headers/D2MinMax.h"
 #include "Source/Storm/Source/SFile.data.h"
 #include "Source/Storm/Source/SList.inline.h"
-// codegen-chosen: this file is built /Ob2 (asm_matching/msvc8/flags.tsv), which gives SFileReadFileEx2
+// codegen-chosen: this file is built /Ob2 (flags.tsv on byte-match), which gives SFileReadFileEx2
 // the original's order of loads; no function of it is expanded automatically, as under /Ob1
 #if defined(_MSC_VER) && _MSC_VER < 1800
 #pragma auto_inline(off)

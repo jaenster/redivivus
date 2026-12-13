@@ -758,7 +758,8 @@ TEST_CASE("d2common: D2cTestUnit filters by distance, type, mode and flags") {
     arg.nFlags &= ~(0x80 | 0x400);
 
     // 0x800: the caller's test excludes. A nonzero answer rejects the unit (D2cTestUnit is a byte
-    // match of 1.14d 0065aa40 in asm_matching/msvc8/evidence/audit.tsv, so this is the original's).
+    // match of 1.14d 0065aa40 in the byte-match branch's asm_matching/msvc8/evidence/audit.tsv, so
+    // this is the original's).
     arg.nFlags |= 0x800;
     arg.fpUnitTest = AcceptMonsters;
     CHECK(Finds::TestUnit(&mo->u, &arg) == 0);

@@ -2,7 +2,7 @@
 // D2OpenGL.dll (1.07 JP) pushes this __FILE__ in OpenGLDrawBox, OpenGLDrawBoxAlpha, OpenGLUtilRect and
 // OpenGLUtilFilledRect, the interface slots the Mac's solid-rect and rect primitives fill; the PPC 1.10
 // Beta Carbon build has the file too. The Mac links it after oglDebugFont.cpp (002dff15-002e07ec);
-// see asm_matching/mac/coverage/file-evidence.tsv.
+// see asm_matching/mac/coverage/file-evidence.tsv on the byte-match branch.
 
 
 #include "Source/D2OpenGL/Src/oglEngine.h"

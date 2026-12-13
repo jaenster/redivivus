@@ -17,7 +17,7 @@ only with their own exact type.
 
 VC8 numbers every declaration, struct members included, and breaks some
 code-generation ties by that number modulo 64 (asm_matching/msvc8/evidence/
-flags.md, "Symbol phase"). So an array replaces exactly 64k+1 members of a run
+flags.md on the byte-match branch, "Symbol phase"). So an array replaces exactly 64k+1 members of a run
 and every later declaration keeps its phase; the rest of the run stays as it
 is. A run shorter than 65 members is left alone.
 
@@ -45,7 +45,7 @@ import sys
 
 PHASE = 64
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-SCAN_DIRS = ['Source', 'Redivivus', '3rdparty/modernstubs', 'asm_matching']
+SCAN_DIRS = ['Source', 'Redivivus', '3rdparty/modernstubs']
 SKIP_DIRS = {'translated', 'reference', '.zig-cache', 'zig-cache', 'zig-out', 'build', '.git'}
 WORK = os.environ.get('PADS_WORK', os.path.join(ROOT, 'build', 'collapse-pads'))
 PROBE_TAG = '// d2-layout-probe'
@@ -245,7 +245,7 @@ def find_runs(st, refs):
     def flush():
         # VC8 numbers every declaration, struct members included, and breaks some
         # code-generation ties by that number modulo 64 (asm_matching/msvc8/
-        # evidence/flags.md, "Symbol phase"). An array that replaces 64k+1 members
+        # evidence/flags.md on the byte-match branch, "Symbol phase"). An array that replaces 64k+1 members
         # removes a multiple of 64 declarations, so every later symbol keeps its
         # phase; the run's remaining members stay as they are.
         keep = (len(cur) - 1) // PHASE * PHASE + 1

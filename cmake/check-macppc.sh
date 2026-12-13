@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Syntax-check the classic Mac PowerPC renderers, Source/D2Rave and Source/D2Uni, against the
 # stub headers in Redivivus/Platform/MacClassic. No build compiles them (CMakeLists.txt and
-# the VC8 oracle leave them out), so this is what keeps them checked.
+# the VC8 oracle on the byte-match branch leave them out), so this is what keeps them checked.
 #
 #   cmake/check-macppc.sh [file.cpp ...]     default: every .cpp in both modules
 #

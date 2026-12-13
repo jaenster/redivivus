@@ -27,6 +27,8 @@ Redivivus/tools/difftest/run.sh build32/d2.exe Redivivus/tools/difftest/selftest
 Needs wine, `i686-w64-mingw32-gcc`, Node 22.18 or newer (it runs `tools/mkspec.ts` and
 `tools/report.ts` directly), the shipped 1.14d `Game.exe` (`D2_GAME_EXE`) and a
 d2fn snapshot of the Ghidra database (`D2FN_SNAPSHOT`, default `~/.cache/d2fn-v2/snapshot`).
+mkspec also reads the oracle's `audit.tsv` and `datamap.tsv`, which live on the `byte-match`
+branch: set `D2_AUDIT_TSV` to `<byte-match checkout>/asm_matching/msvc8/evidence/audit.tsv`.
 
 `run.sh <ours.exe> [picks|auto] [iters] [seed] [out-dir]` leaves `spec.txt`,
 `spec.txt.tsv` (every snapshot function with its testable/untestable verdict and the

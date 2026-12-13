@@ -31,7 +31,9 @@ import { dirname, join, relative, resolve } from 'node:path';
 const HOME = homedir();
 const TREE = resolve(dirname(new URL(import.meta.url).pathname), '..', '..', '..', '..');
 const SNAP = (process.env.D2FN_SNAPSHOT ?? `${HOME}/.cache/d2fn-v2/snapshot`) + '/fn';
-const AUDIT = `${TREE}/asm_matching/msvc8/evidence/audit.tsv`;
+// The oracle's audit.tsv (with datamap.tsv beside it) is on the byte-match branch:
+// --audit <byte-match checkout>/asm_matching/msvc8/evidence/audit.tsv, or D2_AUDIT_TSV.
+const AUDIT = process.env.D2_AUDIT_TSV ?? `${TREE}/asm_matching/msvc8/evidence/audit.tsv`;
 const NM = 'i686-w64-mingw32-nm';
 const OBJDUMP = 'i686-w64-mingw32-objdump';
 

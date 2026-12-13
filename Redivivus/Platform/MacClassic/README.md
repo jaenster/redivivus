@@ -21,8 +21,8 @@ until they are folded into one.
 
 Every file compiles to nothing unless the target is classic Mac PowerPC: the guard is
 `#if !defined(_WIN32) && D2_MAC_CARBON && D2_ARCH_PPC`, with the axes from compiler flags. The
-folder is left out of every CMake build (CMakeLists.txt) and of the VC8 oracle (`NOT_GAME` in
-`asm_matching/msvc8/zig/src/compile.zig`).
+folder is left out of every CMake build (CMakeLists.txt) and of the VC8 oracle on the byte-match branch
+(`NOT_GAME` in `asm_matching/msvc8/zig/src/compile.zig`).
 
 `cmake/check-macppc.sh` is the check both modules pass. A D2Rave unit that needs only these
 stubs is checked as

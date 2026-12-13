@@ -1,5 +1,5 @@
 // BigBufferMul (004242c0), the schoolbook product of two bignums, in a file of its own with
-// BigBufferGetWord (004212d0). Mul is compiled /Ob2 (asm_matching/msvc8/flags.tsv): the
+// BigBufferGetWord (004212d0). Mul is compiled /Ob2 (flags.tsv, byte-match branch): the
 // container members it expands are the ones /Ob2 chooses, where Storm's /Ob1 expands only what is
 // marked inline and allocates the registers differently.
 // codegen-chosen: own translation unit with /Ob2

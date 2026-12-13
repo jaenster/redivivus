@@ -2,9 +2,9 @@
 # through the tree in the Visual Studio debugger. Included by CMakeLists.txt for an
 # MSVC-compatible compiler; CMakePresets.json carries the configurations.
 #
-# This is a debugging build beside the reference ones (mingw-w64 g++ for the game,
-# VC8 for the byte-matching oracle), not a replacement for either: nothing here
-# changes what those two compile. Every configuration writes a PDB, the Release
+# This is a debugging build beside the reference one (mingw-w64 g++ for the game;
+# VC8 for the byte-matching oracle on the byte-match branch), not a replacement:
+# nothing here changes what those compile. Every configuration writes a PDB, the Release
 # ones too, so a crash report and the debugger name source lines in both.
 #
 # Exports to CMakeLists.txt:

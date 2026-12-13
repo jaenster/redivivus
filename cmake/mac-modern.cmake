@@ -161,7 +161,8 @@ list(FILTER _uni_sources EXCLUDE REGEX "/Source/D2Uni/Src/(dspCore|qdCore)\\.cpp
 #                       when the dylibs are missing at run time.
 # d2_modern             the executable: d2_modern_objs, d2_uni_objs, both halves of the layer
 #                       and the link dependencies, on SDL3. Outside `all` until it links;
-#                       asm_matching/mac/modern-link-probe.ts lists what it still lacks.
+#                       asm_matching/mac/modern-link-probe.ts (byte-match branch) lists
+#                       what it still lacks.
 # d2_win32posix_test    the kernel's unit test (Source/StormMac/Win32Posix/Tests).
 # d2_win32posix_crt_test  the CRT path calls (fopen, stat, _findfirst ...) on Windows-spelled paths.
 # d2_sockets_test       Winsock on loopback (SocketsTest.cpp): TCP, UDP, select and the codes.

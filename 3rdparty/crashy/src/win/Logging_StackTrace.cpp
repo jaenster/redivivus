@@ -1,6 +1,6 @@
 // The stack trace printer (00403100) with the symbol lookups and the line formatter it calls,
 // built as the original code-generated them: an /LTCG link of their own
-// (asm_matching/msvc8/flags.tsv, group stacktrace) in which only the printer is a root, so the
+// (asm_matching/msvc8/flags.tsv on the byte-match branch, group stacktrace) in which only the printer is a root, so the
 // address describer (00405250), the module, symbol-name and source-line lookups (00401df0,
 // 00401f10, 004020d0) and the formatter (00402d60) take the conventions LTCG gives them there.
 // crashy's module link cannot: in it the symbol-name lookup takes its address on the stack and its

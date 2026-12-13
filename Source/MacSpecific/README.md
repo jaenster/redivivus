@@ -12,7 +12,7 @@ blocks). `Source/CD2Textures/` is the D2OpenGL texture base with the Mac system 
 Win32/WGL, compiled with D2OpenGL by the CMake target `d2opengl_objs` and never linked into the
 game. CMake's game build, the oracle (`NOT_GAME` in `compile.zig`) and `recon/runs/link.sh` leave
 the folder out. The Mac shell is built by `cmake/mac.cmake` (compile only); both are measured by
-`asm_matching/mac/cmp.ts`.
+`asm_matching/mac/cmp.ts` on the byte-match branch.
 
 ## Folders
 

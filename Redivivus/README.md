@@ -76,7 +76,7 @@ real construct under MSVC, the bare body elsewhere, with no runtime.
 ### Runtime functions the tree calls by their libcmt names - no shim
 
 The statically linked libcmt is named in Ghidra from the VC8 `libcmt.lib` evidence
-(`asm_matching/msvc8/evidence/libmap.tsv`), each function under its undecorated C name in the
+(`asm_matching/msvc8/evidence/libmap.tsv` on the byte-match branch), each function under its undecorated C name in the
 `compiler` namespace and tagged `runtime`. The tree therefore calls `strchr`, `vfprintf`,
 `_localtime64_s`, `_purecall`, `_strrev` and the rest by the names the target's C runtime exports:
 mingw binds them to msvcrt, Visual C++ 2005 to libcmt. The former shims `CRT_Strchr`,

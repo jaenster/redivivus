@@ -9,12 +9,12 @@ it sits beside it under `Source/` because both are Blizzard's own code.
 Mac-only: every file compiles to nothing unless `D2_MAC_CARBON`, with the guard spelled
 `#if !defined(_WIN32) && D2_MAC_CARBON` (see `Win32Mac/Source/Win32/Win32Mac.h` and
 [The Mac macros](#the-mac-macros)).
-Built by `cmake/mac.cmake` (compile only), measured by `asm_matching/mac/cmp.ts`.
+Built by `cmake/mac.cmake` (compile only), measured by `asm_matching/mac/cmp.ts` on the byte-match branch.
 
 ## The Mac macros
 
 Three macros split what used to be one `D2_OS_MAC`. Every shared block was sorted by what it
-calls; `asm_matching/mac/coverage/macro-split.tsv` lists each one with its class and evidence.
+calls; `asm_matching/mac/coverage/macro-split.tsv` (byte-match branch) lists each one with its class and evidence.
 
 |macro|means|set by|
 |-|-|-|
@@ -138,7 +138,7 @@ decides, the boundary is chosen as follows.
 |`SVID.CPP`|0001de67..0001e2fd|includes STORM_LaunchURL and its callback|
 |`SDRAW_VidDriver.CPP`|00036035|`SDrawDestroy`|
 
-Files keep the case of their `__FILE__` literal where one exists (STORM.CPP, SBLT.CPP, SGDI.CPP, SNET.CPP, SSTR.CPP, SDRAW_VidDriver.CPP); the compare and coverage tools and `cmake/mac.cmake` accept both `.cpp` and `.CPP`. SERR, SLOG, SMEM, SMSG and SRGN have no `__FILE__` in the Mac binary: their names come from their Windows twins' files (the file map; SRGN from the address order only). The PPC Storm (1.13d classic and the 1.10 Beta Carbon) names the static initialisers `__sinit_SERR_CPP`, `__sinit_SMSG_CPP` and `__sinit_SRGN_CPP`, and MWCC builds that name from the file name, so SERR.CPP, SMSG.CPP and SRGN.CPP are spelled so; SLOG and SMEM have no static initialiser there and no literal anywhere on the Mac, so they stay lowercase `.cpp` (`asm_matching/mac/coverage/path-evidence.md`).
+Files keep the case of their `__FILE__` literal where one exists (STORM.CPP, SBLT.CPP, SGDI.CPP, SNET.CPP, SSTR.CPP, SDRAW_VidDriver.CPP); the compare and coverage tools and `cmake/mac.cmake` accept both `.cpp` and `.CPP`. SERR, SLOG, SMEM, SMSG and SRGN have no `__FILE__` in the Mac binary: their names come from their Windows twins' files (the file map; SRGN from the address order only). The PPC Storm (1.13d classic and the 1.10 Beta Carbon) names the static initialisers `__sinit_SERR_CPP`, `__sinit_SMSG_CPP` and `__sinit_SRGN_CPP`, and MWCC builds that name from the file name, so SERR.CPP, SMSG.CPP and SRGN.CPP are spelled so; SLOG and SMEM have no static initialiser there and no literal anywhere on the Mac, so they stay lowercase `.cpp` (`asm_matching/mac/coverage/path-evidence.md` on the byte-match branch).
 
 ## Storm SOURCE, STORM.CPP through SEVT.CPP (1.14d 000095fc..00011fdb)
 
