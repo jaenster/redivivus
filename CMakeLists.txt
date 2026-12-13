@@ -107,8 +107,6 @@ option(REDIVIVUS_LOUD_STACK_PROTECTOR
     "With REDIVIVUS_LOUD: also -fstack-protector-strong (fatal on a smashed canary). OFF gives the playable loud build." ON)
 option(REDIVIVUS_OPENGL
     "Link the D2OpenGL renderer into the game as video mode 5 (-opengl), defining D2_RENDERER_OPENGL=1. Not part of the 1.14d Windows build." OFF)
-option(REDIVIVUS_X64_LOWMEM_SMOKE
-    "64-bit smoke test only: link d2 and d2host without large-address awareness, high-entropy VA or ASLR at a low image base, so every address stays below 2 GB and a pointer the code still truncates to 32 bits survives. Never a release setting." OFF)
 option(REDIVIVUS_SERVER
     "Build the dedicated server (d2host.exe) from the server modules, every unit compiled with D2_TARGET_SERVER=1. The game executable leaves the default target in such a build directory." OFF)
 option(REDIVIVUS_TELNETD
@@ -691,23 +689,6 @@ endif()
 # The libraries link as an ordinary rescanned group, not whole: only what the server
 # reaches is pulled in, so client code the server never calls stays out.
 # ---------------------------------------------------------------------------
-if(REDIVIVUS_X64_LOWMEM_SMOKE)
-    if(NOT D2_ARCH_X64)
-        message(FATAL_ERROR "REDIVIVUS_X64_LOWMEM_SMOKE is for the 64-bit build only")
-    endif()
-    if(MSVC)
-        set(D2_X64_LOWMEM_LINK /LARGEADDRESSAWARE:NO /HIGHENTROPYVA:NO /DYNAMICBASE:NO /BASE:0x400000)
-        target_link_options(d2 PRIVATE ${D2_X64_LOWMEM_LINK})
-    else()
-        # GNU ld has no --disable-large-address-aware for PE32+; the flag is cleared after the link.
-        set(D2_X64_LOWMEM_LINK -Wl,--disable-high-entropy-va -Wl,--disable-dynamicbase
-            -Wl,--image-base=0x400000)
-        target_link_options(d2 PRIVATE ${D2_X64_LOWMEM_LINK})
-        add_custom_command(TARGET d2 POST_BUILD
-            COMMAND "${CMAKE_COMMAND}" "-DPE=$<TARGET_FILE:d2>" -P "${D2_ROOT}/cmake/pe-clear-laa.cmake")
-    endif()
-endif()
-
 if(REDIVIVUS_SERVER)
     if(NOT REDIVIVUS_MODULE_LIBRARIES)
         message(FATAL_ERROR "REDIVIVUS_SERVER needs REDIVIVUS_MODULE_LIBRARIES=ON")
@@ -768,10 +749,6 @@ if(REDIVIVUS_SERVER)
         set(D2_SERVER_LIB_SYSTEM_LIBS ${D2_SERVER_WIN32_LIBS})
         set(D2_SERVER_LIB_SETUP d2_server_lib_setup)
         include("${D2_ROOT}/cmake/server-library.cmake")
-        if(REDIVIVUS_X64_LOWMEM_SMOKE)
-            target_link_options(d2host PRIVATE ${D2_X64_LOWMEM_LINK})
-            add_custom_command(TARGET d2host POST_BUILD COMMAND ${D2_X64_LOWMEM_POST} "$<TARGET_FILE:d2host>")
-        endif()
     endif()
 endif()
 

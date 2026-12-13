@@ -54,7 +54,7 @@ extern "C" __time32_t(__cdecl* __imp__time32)(__time32_t*) = d2_time32;
 // pools - lands above it. Windows with high-entropy ASLR hands out such addresses on its
 // own; Wine and a fresh process often do not, and a pointer the code still truncates to
 // 32 bits then survives by luck. With the low range taken it faults at the truncation.
-// The inverse of REDIVIVUS_X64_LOWMEM_SMOKE; never set for play.
+// Never set for play.
 __attribute__((constructor(101))) static void D2ReserveLow4G(void) {
     char szFlag[8];
     if (!GetEnvironmentVariableA("D2_RESERVE_LOW4G", szFlag, sizeof(szFlag)) || szFlag[0] != '1') return;
