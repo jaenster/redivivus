@@ -78,7 +78,7 @@ uint32_t BlockCost(const D2PoolStrc & tPool) {
 
 }  // namespace
 
-TEST_CASE("fog: a pool system has one pool per size class up to its largest block") {
+TEST_CASE("fog: a pool system has one pool per size class up to its largest block" FOG_POOL_LAYOUT_CASE) {
     D2PoolManagerStrc * pManager = FogNewPoolSystem("fog test pool", 0x1000);
     REQUIRE(pManager != nullptr);
     // 0x1000 is class 8: 16, 32, ... 4096.
@@ -97,7 +97,7 @@ TEST_CASE("fog: a pool system has one pool per size class up to its largest bloc
     Memory::FreeMemoryPool(pManager);
 }
 
-TEST_CASE("fog: pool allocations take aligned slots of their size class in scan order") {
+TEST_CASE("fog: pool allocations take aligned slots of their size class in scan order" FOG_POOL_LAYOUT_CASE) {
     D2PoolManagerStrc * pManager = FogNewPoolSystem("fog test pool", 0x1000);
     REQUIRE(pManager != nullptr);
 
@@ -138,7 +138,7 @@ TEST_CASE("fog: pool allocations take aligned slots of their size class in scan 
     Memory::FreeMemoryPool(pManager);
 }
 
-TEST_CASE("fog: pool realloc keeps the slot when it fits and copies when it grows") {
+TEST_CASE("fog: pool realloc keeps the slot when it fits and copies when it grows" FOG_POOL_LAYOUT_CASE) {
     D2PoolManagerStrc * pManager = FogNewPoolSystem("fog test pool", 0x1000);
     REQUIRE(pManager != nullptr);
 
@@ -170,7 +170,7 @@ TEST_CASE("fog: pool realloc keeps the slot when it fits and copies when it grow
     Memory::FreeMemoryPool(pManager);
 }
 
-TEST_CASE("fog: requests past the largest class are tracked blocks") {
+TEST_CASE("fog: requests past the largest class are tracked blocks" FOG_POOL_LAYOUT_CASE) {
     D2PoolManagerStrc * pManager = FogNewPoolSystem("fog test pool", 0x1000);
     REQUIRE(pManager != nullptr);
 
@@ -207,7 +207,7 @@ TEST_CASE("fog: requests past the largest class are tracked blocks") {
     Memory::FreeMemoryPool(pManager);
 }
 
-TEST_CASE("fog: a full region chains a new one and a freed slot in a full region is reused first") {
+TEST_CASE("fog: a full region chains a new one and a freed slot in a full region is reused first" FOG_POOL_LAYOUT_CASE) {
     D2PoolManagerStrc * pManager = FogNewPoolSystem("fog test pool", 0x1000);
     REQUIRE(pManager != nullptr);
 
@@ -257,7 +257,7 @@ TEST_CASE("fog: a full region chains a new one and a freed slot in a full region
 // sInsertBlockIntoSortedArray adds and sRemoveBlockFromSortedArray subtracts a region's header
 // (sizeof(D2PoolBlockStrc): 0x18 on i686, 0x2c packed on 64-bit) and usage table, so giving back
 // every region returns dwMemory to zero on every target.
-TEST_CASE("fog: giving back every region returns the memory count to zero") {
+TEST_CASE("fog: giving back every region returns the memory count to zero" FOG_POOL_LAYOUT_CASE) {
     D2PoolManagerStrc * pManager = FogNewPoolSystem("fog test pool", 0x1000);
     REQUIRE(pManager != nullptr);
     void * p = Memory::Alloc(pManager, 64, gszFile, __LINE__);
@@ -285,7 +285,7 @@ TEST_CASE("fog: client memory allocates, grows and frees through the global pool
     CHECK(Memory::FreeClientMemory(pGrown, gszFile, __LINE__, 0) == 1);
 }
 
-TEST_CASE("fog: server memory uses the pool system given") {
+TEST_CASE("fog: server memory uses the pool system given" FOG_POOL_LAYOUT_CASE) {
     D2PoolManagerStrc * pManager = FogNewPoolSystem("fog test pool", 0x1000);
     REQUIRE(pManager != nullptr);
     // gpServerMemHeap is non-null from the start (1), so the given pool system is used.

@@ -35,7 +35,7 @@ void FreeIn(D2PoolManagerStrc * pManager, void * p) {
 
 }  // namespace
 
-TEST_CASE("fog: a 16-byte region scans its usage words eight at a time") {
+TEST_CASE("fog: a 16-byte region scans its usage words eight at a time" FOG_POOL_LAYOUT_CASE) {
     D2PoolManagerStrc * pManager = FogNewPoolSystem("fog test pool 2", kSlot16);
     REQUIRE(pManager != nullptr);
     // 0x10000 / 16 = 4096 slots, 128 usage words.
@@ -72,7 +72,7 @@ TEST_CASE("fog: a 16-byte region scans its usage words eight at a time") {
     Memory::FreeMemoryPool(pManager);
 }
 
-TEST_CASE("fog: a two-slot region fills its partial usage word") {
+TEST_CASE("fog: a two-slot region fills its partial usage word" FOG_POOL_LAYOUT_CASE) {
     D2PoolManagerStrc * pManager = FogNewPoolSystem("fog test pool 2", kBigSlot);
     REQUIRE(pManager != nullptr);
     REQUIRE(Pools(pManager) == 15u);
@@ -108,7 +108,7 @@ TEST_CASE("fog: a two-slot region fills its partial usage word") {
     Memory::FreeMemoryPool(pManager);
 }
 
-TEST_CASE("fog: the region array grows by 32 entries and shrinks when 64 are spare") {
+TEST_CASE("fog: the region array grows by 32 entries and shrinks when 64 are spare" FOG_POOL_LAYOUT_CASE) {
     D2PoolManagerStrc * pManager = FogNewPoolSystem("fog test pool 2", kBigSlot);
     REQUIRE(pManager != nullptr);
     // 65 regions of two slots: the array grows at regions 1, 33 and 65 (sAllocPoolBlock).

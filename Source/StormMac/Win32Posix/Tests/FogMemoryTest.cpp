@@ -169,6 +169,11 @@ void TestTrackedBlockAboveTruncatedSlot() {
 }  // namespace
 
 int main() {
+#if REDIVIVUS_SANITIZE_MALLOC
+    // Every Fog block comes from malloc in this build (Memory.cpp): there is no pool region.
+    printf("skipped: REDIVIVUS_SANITIZE_MALLOC build\n");
+    return 0;
+#endif
     TestTrackedBlockAboveTruncatedSlot();
     printf("%d checks, %d failures\n", g_nChecks, g_nFailures);
     return g_nFailures ? 1 : 0;
