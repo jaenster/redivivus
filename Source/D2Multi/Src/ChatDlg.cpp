@@ -2246,9 +2246,9 @@ int __stdcall PollMCPCharLogonPump(int nFrameIndex) {
     }
 #else
     if (!bCharLogonSuccess) {
-      int32_t nHasPeerName;
-      nHasPeerName = D2MCPClient::McpConnect::HasPeerName();
-      if (nHasPeerName && !gnMCPConnectionRestoreResult) {
+      int32_t bHasPeerName;
+      bHasPeerName = D2MCPClient::McpConnect::HasPeerName();
+      if (bHasPeerName && !gnMCPConnectionRestoreResult) {
         return 1;
       }
     }
@@ -2266,8 +2266,8 @@ namespace D2Multi::ChatDlg {
 // 1.14d mac: 002d0bc6
 int __stdcall IsServerDown() {
     if (OOGUtilities::D2IniData_multiplayer->szCharacterRealm[0] != '\0') {
-      int32_t nHasPeerName = D2MCPClient::McpConnect::HasPeerName();
-      if (!nHasPeerName) {
+      int32_t bHasPeerName = D2MCPClient::McpConnect::HasPeerName();
+      if (!bHasPeerName) {
         return -1;
       }
     }
@@ -4506,9 +4506,9 @@ void JoinGameIfAllowed() {
 
     int32_t bBanned = 0;
     if (D2IniData_multiplayer->szCharacterRealm[0] != '\0') {
-      int32_t nHasPeerName;
-      nHasPeerName = D2MCPClient::McpConnect::HasPeerName();
-      if (!nHasPeerName) {
+      int32_t bHasPeerName;
+      bHasPeerName = D2MCPClient::McpConnect::HasPeerName();
+      if (!bHasPeerName) {
         bBanned = 1;
       }
     }
