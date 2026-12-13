@@ -604,7 +604,7 @@ uint16_t __stdcall GetClientPeerPortByToken(D2QServerStrc * pQServer, uint32_t n
     D2QServerClientConnectionStrc* pClient = GetTokenHashMapByTokenId(pQServer, nToken, (D2TSExplicitListHeadStrc**)&pBucketLock);
     u_short uPeerPort = 0;
     if (pClient) {
-      /* u_short hostshort for htons */ uPeerPort = htons(pClient->peerSockaddr.sin_port);
+      /* u_short hostshort for htons */ uPeerPort = ntohs(pClient->peerSockaddr.sin_port);
     }
     if (pBucketLock) {
       /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(pBucketLock);
