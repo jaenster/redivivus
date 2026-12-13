@@ -18,10 +18,8 @@ function(d2_mac_server_setup _target)
     set_target_properties(${_target} PROPERTIES CXX_STANDARD 17 CXX_STANDARD_REQUIRED ON CXX_EXTENSIONS ON
         POSITION_INDEPENDENT_CODE ON)
     target_include_directories(${_target} PRIVATE ${D2_MODERN_INCLUDE_DIRS})
-    target_compile_definitions(${_target} PRIVATE
-        D2_OS_MAC=1 D2_BACKEND_POSIX=1 D2_MAC_CARBON=0 D2_TARGET_SERVER=1)
+    target_compile_definitions(${_target} PRIVATE D2_TARGET_SERVER=1)
     target_compile_options(${_target} PRIVATE
-        ${_d2_arch_flags}
         -g -fwrapv -fpascal-strings
         -Wno-ignored-attributes -Wno-writable-strings -Wno-deprecated-declarations
         "SHELL:-include ${CMAKE_SOURCE_DIR}/Source/D2Headers/d2_platform.h"

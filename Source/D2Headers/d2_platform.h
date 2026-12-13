@@ -6,19 +6,9 @@
 
 #pragma once
 
-// The Mac axes beside D2_OS_MAC (macOS behaviour, both Mac builds): D2_MAC_CARBON is the
-// original 1.14d build's Carbon, Win32Mac and StormMac layer (cmake/mac.cmake defines it),
-// D2_BACKEND_POSIX the Win32Posix layer. Both are 0 unless the toolchain sets them; see
-// Source/StormMac/README.md. Not on Windows: a new macro VC8 sees shifts its symbol numbering
-// (D2Arch.h), and an undefined name is 0 in #if there anyway.
-#if !defined(_WIN32)
-#  ifndef D2_MAC_CARBON
-#    define D2_MAC_CARBON 0
-#  endif
-#  ifndef D2_BACKEND_POSIX
-#    define D2_BACKEND_POSIX 0
-#  endif
-#endif
+// The target axes (operating system, architecture, the layer beneath the game off Windows),
+// detected from the compiler's own macros.
+#include "D2Arch.h"
 
 // Visual C++ 2015 and later as cl.exe (clang-cl takes the GCC spellings as they are):
 // the two GCC spellings the generator emits that cl has no syntax for.

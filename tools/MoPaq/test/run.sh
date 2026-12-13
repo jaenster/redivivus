@@ -57,7 +57,7 @@ done
 "$CXX" -std=c++17 -g -O2 -I"$PATCHER/compat" -I"$LIB/h" -I"$ROOT" -c "$PATCHER/compat/Storm.cpp" -o "$ST/obj/compat-Storm.o"
 for f in "$PATCHER/compat/storm114/"*.cpp; do
   "$CXX" -std=c++17 -g -O2 -w -fms-extensions -fwrapv -include "$ROOT/Source/D2Headers/d2_platform.h" \
-    -include "$ROOT/Redivivus/d2_hand.h" -DD2_OS_WIN=1 -DD2_TARGET_CLIENT=1 -DD2_ARCH_X86=1 -I"$ROOT" \
+    -include "$ROOT/Redivivus/d2_hand.h" -DD2_TARGET_CLIENT=1 -I"$ROOT" \
     -c "$f" -o "$ST/obj/compat114-$(basename "$f" .cpp).o"
 done
 "$CXX" "${FLAGS[@]}" -I"$LIB/src" -I"$LIB/h" -c "$HERE/implode.cpp" -o "$ST/obj/implode.o"

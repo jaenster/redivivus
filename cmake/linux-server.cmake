@@ -22,9 +22,8 @@ function(d2_linux_server_setup _target)
     set_target_properties(${_target} PROPERTIES CXX_STANDARD 17 CXX_STANDARD_REQUIRED ON CXX_EXTENSIONS ON
         POSITION_INDEPENDENT_CODE ON)
     target_include_directories(${_target} PRIVATE ${D2_MODERN_INCLUDE_DIRS})
-    target_compile_definitions(${_target} PRIVATE ${D2_LINUX_DEFS} D2_TARGET_SERVER=1)
+    target_compile_definitions(${_target} PRIVATE D2_TARGET_SERVER=1)
     target_compile_options(${_target} PRIVATE
-        ${_d2_arch_flags}
         -g -fwrapv ${D2_LINUX_CC_FLAGS}
         -Wno-ignored-attributes -Wno-deprecated-declarations
         "SHELL:-include ${CMAKE_SOURCE_DIR}/Source/D2Headers/d2_platform.h"

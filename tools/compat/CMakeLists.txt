@@ -16,11 +16,7 @@ get_filename_component(_tools_compat_root "${CMAKE_CURRENT_SOURCE_DIR}/../.." AB
 set(_flags -g -w -fms-extensions -fwrapv
     "SHELL:-include ${_tools_compat_root}/Source/D2Headers/d2_platform.h"
     "SHELL:-include ${_tools_compat_root}/Redivivus/d2_hand.h")
-if(CMAKE_SIZEOF_VOID_P EQUAL 8)
-    set(_defs D2_OS_WIN=1 D2_TARGET_CLIENT=1 D2_ARCH_X64=1)
-else()
-    set(_defs D2_OS_WIN=1 D2_TARGET_CLIENT=1 D2_ARCH_X86=1)
-endif()
+set(_defs D2_TARGET_CLIENT=1)
 set_property(GLOBAL PROPERTY TOOLS_D2_ROOT "${_tools_compat_root}")
 set_property(GLOBAL PROPERTY TOOLS_D2_FLAGS "${_flags}")
 set_property(GLOBAL PROPERTY TOOLS_D2_DEFS "${_defs}")

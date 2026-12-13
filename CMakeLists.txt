@@ -276,15 +276,9 @@ endif()
 if(REDIVIVUS_DEV)
     target_compile_definitions(d2_flags INTERFACE REDIVIVUS_DEV)
 endif()
-# The target axes (Source/D2Headers/D2Arch.h), from the toolchain: the operating system,
-# the architecture, and the product. Exactly one of D2_TARGET_CLIENT and D2_TARGET_SERVER
-# is defined; REDIVIVUS_SERVER (below) selects the server.
-target_compile_definitions(d2_flags INTERFACE D2_OS_WIN=1)
-if(D2_ARCH_X64)
-    target_compile_definitions(d2_flags INTERFACE D2_ARCH_X64=1)
-else()
-    target_compile_definitions(d2_flags INTERFACE D2_ARCH_X86=1)
-endif()
+# The product. The operating system and the architecture are detected from the compiler
+# (Source/D2Headers/D2Arch.h, through d2_platform.h). Exactly one of D2_TARGET_CLIENT and
+# D2_TARGET_SERVER is defined; REDIVIVUS_SERVER (below) selects the server.
 if(NOT REDIVIVUS_SERVER)
     target_compile_definitions(d2_flags INTERFACE D2_TARGET_CLIENT=1)
 endif()

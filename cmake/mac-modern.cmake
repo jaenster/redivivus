@@ -35,9 +35,9 @@
 # the game renders through D2Uni (mode 2) on the Mac; Linux (cmake/linux-modern.cmake) opens
 # OpenGL by default instead.
 #
-# The target axes: D2_OS_MAC (macOS behaviour, shared with the 1.14d Mac build),
-# D2_BACKEND_POSIX (the Win32Posix layer), D2_MAC_CARBON=0 (no Carbon layer), and one
-# architecture macro per slice: -Xarch_ keeps a universal build to one compile per unit.
+# The target axes come from the compiler (Source/D2Headers/D2Arch.h): D2_OS_MAC (macOS
+# behaviour, shared with the 1.14d Mac build), D2_BACKEND_POSIX (the Win32Posix layer),
+# D2_MAC_CARBON=0 (no Carbon layer), and the architecture of each slice of a universal build.
 
 option(REDIVIVUS_OPENGL
     "Link the D2OpenGL renderer into d2_modern as video mode 5 (-opengl), defining D2_RENDERER_OPENGL=1." ON)
@@ -93,16 +93,14 @@ foreach(h IN LISTS _modern_headers)
 endforeach()
 list(REMOVE_DUPLICATES D2_MODERN_INCLUDE_DIRS)
 
-set(_d2_arch_flags)
 foreach(_arch IN LISTS CMAKE_OSX_ARCHITECTURES)
-    if(_arch STREQUAL "arm64")
-        list(APPEND _d2_arch_flags "SHELL:-Xarch_arm64 -DD2_ARCH_ARM64=1")
-    elseif(_arch STREQUAL "x86_64")
-        list(APPEND _d2_arch_flags "SHELL:-Xarch_x86_64 -DD2_ARCH_X64=1")
-    else()
+    if(NOT _arch MATCHES "^(arm64|x86_64)$")
         message(FATAL_ERROR "mac-modern: unsupported architecture ${_arch} (arm64 or x86_64)")
     endif()
 endforeach()
+# The target axes reach every C++ and Objective-C++ unit, the ones that are not given d2_platform.h
+# too (the Win32Posix layer reads only its own host headers): D2Arch.h detects them.
+add_compile_options("$<$<COMPILE_LANGUAGE:CXX,OBJCXX>:SHELL:-include ${CMAKE_SOURCE_DIR}/Source/D2Headers/D2Arch.h>")
 # -g and no -O, as the Windows build (link.sh); -fwrapv for the same reason (CMakeLists.txt).
 # d2_platform.h is forced ahead of every unit, as in every other build.
 # Warnings stay on (no -w): this is the build where 64-bit narrowing shows, so
@@ -112,13 +110,11 @@ endforeach()
 function(d2_modern_game_setup _target)
     set_target_properties(${_target} PROPERTIES CXX_STANDARD 17 CXX_STANDARD_REQUIRED ON CXX_EXTENSIONS ON)
     target_include_directories(${_target} PRIVATE ${D2_MODERN_INCLUDE_DIRS})
-    target_compile_definitions(${_target} PRIVATE
-        D2_OS_MAC=1 D2_BACKEND_POSIX=1 D2_MAC_CARBON=0 D2_TARGET_CLIENT=1)
+    target_compile_definitions(${_target} PRIVATE D2_TARGET_CLIENT=1)
     if(REDIVIVUS_OPENGL)
         target_compile_definitions(${_target} PRIVATE D2_RENDERER_OPENGL=1)
     endif()
     target_compile_options(${_target} PRIVATE
-        ${_d2_arch_flags}
         -g -fwrapv -fpascal-strings
         -Wshorten-64-to-32 -Wno-ignored-attributes -Wno-writable-strings -Wno-deprecated-declarations
         "SHELL:-include ${CMAKE_SOURCE_DIR}/Source/D2Headers/d2_platform.h"
@@ -205,9 +201,8 @@ endforeach()
 function(d2_win32posix_setup _target)
     set_target_properties(${_target} PROPERTIES CXX_STANDARD 17 CXX_STANDARD_REQUIRED ON CXX_EXTENSIONS ON)
     target_include_directories(${_target} PRIVATE "${CMAKE_SOURCE_DIR}")
-    target_compile_definitions(${_target} PRIVATE
-        D2_OS_MAC=1 D2_BACKEND_POSIX=1 D2_MAC_CARBON=0 D2_TARGET_CLIENT=1)
-    target_compile_options(${_target} PRIVATE ${_d2_arch_flags}
+    target_compile_definitions(${_target} PRIVATE D2_TARGET_CLIENT=1)
+    target_compile_options(${_target} PRIVATE
         -g -fwrapv -fpascal-strings -Wshorten-64-to-32 -Wno-ignored-attributes -Wno-writable-strings
         -Wno-deprecated-declarations -Werror=implicit-function-declaration)
 endfunction()

@@ -38,8 +38,9 @@ Both new macros default to 0 off Windows (`d2_platform.h`). On Windows none of t
   `!(D2_MAC_CARBON || D2_BACKEND_POSIX)`: a Win32 layer owns those. A generated
   `#ifndef _WIN32` stand-in that Win32Posix also defines sits in `#if !D2_BACKEND_POSIX`.
 - The architectures: `D2_ARCH_ARM64` takes the x86-64 branch wherever that branch is about
-  pointer width, and shared headers, which cannot read `D2Arch.h`, test
-  `defined(_WIN64) || defined(__LP64__)` for the 64-bit layout.
+  pointer width. Every axis comes from `D2Arch.h`, which detects it from the compiler and which
+  `d2_platform.h` includes; the shared headers' 64-bit layouts test
+  `defined(_WIN64) || defined(__LP64__)`, which means the same.
 - Windows-only machinery that no other build has (SEH, crash dumps, ToolHelp and the PE image,
   Warden, the registry, the shell folders, WinMain) is guarded `#if defined(_WIN32)`. Its
   portable replacement is guarded `#if !defined(_WIN32)`. Where that replacement still needs a
