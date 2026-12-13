@@ -489,9 +489,9 @@ uint8_t explode(pfnPkwareRead pfnRead, pfnPkwareWrite pfnWrite, TDcmpStruct * pW
     pWorkBuf->write_buf = pfnWrite;
     pWorkBuf->param = pUserData;
     *pBufByteCount = 0x800;
-    uint32_t uVar1 = pWorkBuf->read_buf(pWorkBuf->in_buff, pBufByteCount, pWorkBuf->param);
-    pWorkBuf->in_bytes = uVar1;
-    if (uVar1 <= 4) {
+    uint32_t dwValue = pWorkBuf->read_buf(pWorkBuf->in_buff, pBufByteCount, pWorkBuf->param);
+    pWorkBuf->in_bytes = dwValue;
+    if (dwValue <= 4) {
       return 3;
     }
 
@@ -500,9 +500,9 @@ uint8_t explode(pfnPkwareRead pfnRead, pfnPkwareWrite pfnWrite, TDcmpStruct * pW
     pWorkBuf->bit_buff = (uint32_t)pWorkBuf->in_buff[2];
     pWorkBuf->extra_bits = 0;
     *pBufByteCount = 3;
-    uVar1 = pWorkBuf->dsize_bits;
-    if (uVar1 >= 4 && uVar1 <= 6) {
-      pWorkBuf->dsize_mask = 0xffff >> 0x10U - (char)uVar1;
+    dwValue = pWorkBuf->dsize_bits;
+    if (dwValue >= 4 && dwValue <= 6) {
+      pWorkBuf->dsize_mask = 0xffff >> 0x10U - (char)dwValue;
       if (pWorkBuf->ctype) {
         if (pWorkBuf->ctype != 1) {
           return 2;
@@ -518,8 +518,8 @@ uint8_t explode(pfnPkwareRead pfnRead, pfnPkwareWrite pfnWrite, TDcmpStruct * pW
       explode::lmemcpy((uint32_t*)pWorkBuf->LenBase, (uint32_t*)gaCRT_PKWareDistBaseTable, 0x20);
       explode::lmemcpy((uint32_t*)pWorkBuf->DistBits, (uint32_t*)gaCRT_PKWareLitLenBitsTableB, 0x40);
       GenDecodeTabs(0x40, pWorkBuf->DistBits, gaCRT_PKWareLitLenBaseTableB, (char*)pWorkBuf->DistPosCodes);
-      uVar1 = Expand(pWorkBuf);
-      return uVar1 == 0x306 ? 4 : 0;
+      dwValue = Expand(pWorkBuf);
+      return dwValue == 0x306 ? 4 : 0;
     }
 
     return 1;

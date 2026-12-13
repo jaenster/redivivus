@@ -57,14 +57,14 @@ uint32_t __fastcall LinkedListGetCount(int * pList) {
 }
 
 void __fastcall LinkedListUnlinkSelf(StormLinkStrc * pNode) {
-    StormLinkStrc** piVar3;
+    StormLinkStrc** ppPrevSlot;
     StormLinkStrc* pSVar1 = pNode->pPrevLink;
     if (!pSVar1) {
       return;
     }
 
-    piVar3 = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
-    *piVar3 = pSVar1;
+    ppPrevSlot = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
+    *ppPrevSlot = pSVar1;
     pNode->pPrevLink->pNext = pNode->pNext;
     pNode->pPrevLink = 0;
     pNode->pNext = 0;
@@ -91,14 +91,14 @@ uint32_t __fastcall TSListHead4(int * pList) {
 }
 
 void __fastcall LinkedListUnlinkSelf2(StormLinkStrc * pNode) {
-    StormLinkStrc** piVar3;
+    StormLinkStrc** ppPrevSlot;
     StormLinkStrc* pSVar1 = pNode->pPrevLink;
     if (!pSVar1) {
       return;
     }
 
-    piVar3 = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
-    *piVar3 = pSVar1;
+    ppPrevSlot = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
+    *ppPrevSlot = pSVar1;
     pNode->pPrevLink->pNext = pNode->pNext;
     pNode->pPrevLink = 0;
     pNode->pNext = 0;
@@ -115,14 +115,14 @@ uint32_t * __fastcall TSLinkConstruct(uint32_t * pData) {
 }
 
 void __fastcall LinkedListUnlinkSelf3(StormLinkStrc * pNode) {
-    StormLinkStrc** piVar3;
+    StormLinkStrc** ppPrevSlot;
     StormLinkStrc* pSVar1 = pNode->pPrevLink;
     if (!pSVar1) {
       return;
     }
 
-    piVar3 = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
-    *piVar3 = pSVar1;
+    ppPrevSlot = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
+    *ppPrevSlot = pSVar1;
     pNode->pPrevLink->pNext = pNode->pNext;
     pNode->pPrevLink = 0;
     pNode->pNext = 0;
@@ -148,14 +148,14 @@ uint32_t * __fastcall TSLinkConstruct2(uint32_t * pData) {
 }
 
 void __fastcall LinkedListUnlinkSelf4(StormLinkStrc * pNode) {
-    StormLinkStrc** piVar3;
+    StormLinkStrc** ppPrevSlot;
     StormLinkStrc* pSVar1 = pNode->pPrevLink;
     if (!pSVar1) {
       return;
     }
 
-    piVar3 = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
-    *piVar3 = pSVar1;
+    ppPrevSlot = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
+    *ppPrevSlot = pSVar1;
     pNode->pPrevLink->pNext = pNode->pNext;
     pNode->pPrevLink = 0;
     pNode->pNext = 0;
@@ -583,14 +583,14 @@ uint32_t * __fastcall TSLinkConstructor2(uint32_t * pData) {
 }
 
 void __fastcall LinkedListUnlinkSelf6(StormLinkStrc * pNode) {
-    StormLinkStrc** piVar3;
+    StormLinkStrc** ppPrevSlot;
     StormLinkStrc* pSVar1 = pNode->pPrevLink;
     if (!pSVar1) {
       return;
     }
 
-    piVar3 = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
-    *piVar3 = pSVar1;
+    ppPrevSlot = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
+    *ppPrevSlot = pSVar1;
     pNode->pPrevLink->pNext = pNode->pNext;
     pNode->pPrevLink = 0;
     pNode->pNext = 0;
@@ -668,14 +668,14 @@ uintptr_t __thiscall LinkedListGetCountMasked(StormLinkedListStrc * pThis, Storm
 }
 
 void __fastcall LinkedListUnlinkSelf7(StormLinkStrc * pNode) {
-    StormLinkStrc** piVar3;
+    StormLinkStrc** ppPrevSlot;
     StormLinkStrc* pSVar1 = pNode->pPrevLink;
     if (!pSVar1) {
       return;
     }
 
-    piVar3 = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
-    *piVar3 = pSVar1;
+    ppPrevSlot = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
+    *ppPrevSlot = pSVar1;
     pNode->pPrevLink->pNext = pNode->pNext;
     pNode->pPrevLink = 0;
     pNode->pNext = 0;
@@ -723,14 +723,14 @@ StormLinkStrc * __fastcall TSLinkConstruct3(StormLinkStrc * pLink) {
 }
 
 void __fastcall LinkedListUnlinkSelf8(StormLinkStrc * pNode) {
-    StormLinkStrc** piVar3;
+    StormLinkStrc** ppPrevSlot;
     StormLinkStrc* pSVar1 = pNode->pPrevLink;
     if (!pSVar1) {
       return;
     }
 
-    piVar3 = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
-    *piVar3 = pSVar1;
+    ppPrevSlot = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
+    *ppPrevSlot = pSVar1;
     pNode->pPrevLink->pNext = pNode->pNext;
     pNode->pPrevLink = 0;
     pNode->pNext = 0;
@@ -784,14 +784,14 @@ StormLinkStrc * __fastcall TSLinkConstructor3(StormLinkStrc * pLink) {
 }
 
 void __fastcall LinkedListUnlinkSelf9(StormLinkStrc * pNode) {
-    StormLinkStrc** piVar3;
+    StormLinkStrc** ppPrevSlot;
     StormLinkStrc* pSVar1 = pNode->pPrevLink;
     if (!pSVar1) {
       return;
     }
 
-    piVar3 = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
-    *piVar3 = pSVar1;
+    ppPrevSlot = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
+    *ppPrevSlot = pSVar1;
     pNode->pPrevLink->pNext = pNode->pNext;
     pNode->pPrevLink = 0;
     pNode->pNext = 0;
@@ -1024,28 +1024,28 @@ BOOL __stdcall SEvtDispatch(uint32_t dwEventId, uintptr_t dwSubId, uint32_t dwKe
 }
 
 void __fastcall LinkedListUnlinkSelf10(StormLinkStrc * pNode) {
-    StormLinkStrc** piVar3;
+    StormLinkStrc** ppPrevSlot;
     StormLinkStrc* pSVar1 = pNode->pPrevLink;
     if (!pSVar1) {
       return;
     }
 
-    piVar3 = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
-    *piVar3 = pSVar1;
+    ppPrevSlot = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
+    *ppPrevSlot = pSVar1;
     pNode->pPrevLink->pNext = pNode->pNext;
     pNode->pPrevLink = 0;
     pNode->pNext = 0;
 }
 
 void __fastcall LinkedListUnlinkSelf11(StormLinkStrc * pNode) {
-    StormLinkStrc** piVar3;
+    StormLinkStrc** ppPrevSlot;
     StormLinkStrc* pSVar1 = pNode->pPrevLink;
     if (!pSVar1) {
       return;
     }
 
-    piVar3 = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
-    *piVar3 = pSVar1;
+    ppPrevSlot = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
+    *ppPrevSlot = pSVar1;
     pNode->pPrevLink->pNext = pNode->pNext;
     pNode->pPrevLink = 0;
     pNode->pNext = 0;
@@ -1060,56 +1060,56 @@ uint32_t __fastcall GetHead(int * pList) {
 }
 
 void __fastcall LinkedListUnlinkSelf12(StormLinkStrc * pNode) {
-    StormLinkStrc** piVar3;
+    StormLinkStrc** ppPrevSlot;
     StormLinkStrc* pSVar1 = pNode->pPrevLink;
     if (!pSVar1) {
       return;
     }
 
-    piVar3 = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
-    *piVar3 = pSVar1;
+    ppPrevSlot = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
+    *ppPrevSlot = pSVar1;
     pNode->pPrevLink->pNext = pNode->pNext;
     pNode->pPrevLink = 0;
     pNode->pNext = 0;
 }
 
 void __fastcall LinkedListUnlinkSelf13(StormLinkStrc * pNode) {
-    StormLinkStrc** piVar3;
+    StormLinkStrc** ppPrevSlot;
     StormLinkStrc* pSVar1 = pNode->pPrevLink;
     if (!pSVar1) {
       return;
     }
 
-    piVar3 = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
-    *piVar3 = pSVar1;
+    ppPrevSlot = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
+    *ppPrevSlot = pSVar1;
     pNode->pPrevLink->pNext = pNode->pNext;
     pNode->pPrevLink = 0;
     pNode->pNext = 0;
 }
 
 void __fastcall LinkedListUnlinkSelf14(StormLinkStrc * pNode) {
-    StormLinkStrc** piVar3;
+    StormLinkStrc** ppPrevSlot;
     StormLinkStrc* pSVar1 = pNode->pPrevLink;
     if (!pSVar1) {
       return;
     }
 
-    piVar3 = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
-    *piVar3 = pSVar1;
+    ppPrevSlot = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
+    *ppPrevSlot = pSVar1;
     pNode->pPrevLink->pNext = pNode->pNext;
     pNode->pPrevLink = 0;
     pNode->pNext = 0;
 }
 
 void __fastcall LinkedListUnlinkSelf15(StormLinkStrc * pNode) {
-    StormLinkStrc** piVar3;
+    StormLinkStrc** ppPrevSlot;
     StormLinkStrc* pSVar1 = pNode->pPrevLink;
     if (!pSVar1) {
       return;
     }
 
-    piVar3 = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
-    *piVar3 = pSVar1;
+    ppPrevSlot = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
+    *ppPrevSlot = pSVar1;
     pNode->pPrevLink->pNext = pNode->pNext;
     pNode->pPrevLink = 0;
     pNode->pNext = 0;
@@ -1126,28 +1126,28 @@ uint32_t * __fastcall InitLink(uint32_t * pData) {
 }
 
 void __fastcall LinkedListUnlinkSelf16(StormLinkStrc * pNode) {
-    StormLinkStrc** piVar3;
+    StormLinkStrc** ppPrevSlot;
     StormLinkStrc* pSVar1 = pNode->pPrevLink;
     if (!pSVar1) {
       return;
     }
 
-    piVar3 = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
-    *piVar3 = pSVar1;
+    ppPrevSlot = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
+    *ppPrevSlot = pSVar1;
     pNode->pPrevLink->pNext = pNode->pNext;
     pNode->pPrevLink = 0;
     pNode->pNext = 0;
 }
 
 void __fastcall LinkedListUnlinkSelf17(StormLinkStrc * pNode) {
-    StormLinkStrc** piVar3;
+    StormLinkStrc** ppPrevSlot;
     StormLinkStrc* pSVar1 = pNode->pPrevLink;
     if (!pSVar1) {
       return;
     }
 
-    piVar3 = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
-    *piVar3 = pSVar1;
+    ppPrevSlot = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
+    *ppPrevSlot = pSVar1;
     pNode->pPrevLink->pNext = pNode->pNext;
     pNode->pPrevLink = 0;
     pNode->pNext = 0;
@@ -1162,42 +1162,42 @@ uint32_t __fastcall GetHead2(int * pList) {
 }
 
 void __fastcall LinkedListUnlinkSelf18(StormLinkStrc * pNode) {
-    StormLinkStrc** piVar3;
+    StormLinkStrc** ppPrevSlot;
     StormLinkStrc* pSVar1 = pNode->pPrevLink;
     if (!pSVar1) {
       return;
     }
 
-    piVar3 = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
-    *piVar3 = pSVar1;
+    ppPrevSlot = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
+    *ppPrevSlot = pSVar1;
     pNode->pPrevLink->pNext = pNode->pNext;
     pNode->pPrevLink = 0;
     pNode->pNext = 0;
 }
 
 void __fastcall LinkedListUnlinkSelf19(StormLinkStrc * pNode) {
-    StormLinkStrc** piVar3;
+    StormLinkStrc** ppPrevSlot;
     StormLinkStrc* pSVar1 = pNode->pPrevLink;
     if (!pSVar1) {
       return;
     }
 
-    piVar3 = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
-    *piVar3 = pSVar1;
+    ppPrevSlot = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
+    *ppPrevSlot = pSVar1;
     pNode->pPrevLink->pNext = pNode->pNext;
     pNode->pPrevLink = 0;
     pNode->pNext = 0;
 }
 
 void __fastcall LinkedListUnlinkSelf20(StormLinkStrc * pNode) {
-    StormLinkStrc** piVar3;
+    StormLinkStrc** ppPrevSlot;
     StormLinkStrc* pSVar1 = pNode->pPrevLink;
     if (!pSVar1) {
       return;
     }
 
-    piVar3 = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
-    *piVar3 = pSVar1;
+    ppPrevSlot = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
+    *ppPrevSlot = pSVar1;
     pNode->pPrevLink->pNext = pNode->pNext;
     pNode->pPrevLink = 0;
     pNode->pNext = 0;
@@ -1210,14 +1210,14 @@ StormLinkStrc * __fastcall TSLinkConstruct4(StormLinkStrc * pLink) {
 }
 
 void __fastcall LinkedListUnlinkSelf21(StormLinkStrc * pNode) {
-    StormLinkStrc** piVar3;
+    StormLinkStrc** ppPrevSlot;
     StormLinkStrc* pSVar1 = pNode->pPrevLink;
     if (!pSVar1) {
       return;
     }
 
-    piVar3 = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
-    *piVar3 = pSVar1;
+    ppPrevSlot = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
+    *ppPrevSlot = pSVar1;
     pNode->pPrevLink->pNext = pNode->pNext;
     pNode->pPrevLink = 0;
     pNode->pNext = 0;
@@ -1245,42 +1245,42 @@ void __fastcall InitTerminator2(StormLinkedListStrc * pListHead) {
 }
 
 void __fastcall LinkedListUnlinkSelf22(StormLinkStrc * pNode) {
-    StormLinkStrc** piVar3;
+    StormLinkStrc** ppPrevSlot;
     StormLinkStrc* pSVar1 = pNode->pPrevLink;
     if (!pSVar1) {
       return;
     }
 
-    piVar3 = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
-    *piVar3 = pSVar1;
+    ppPrevSlot = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
+    *ppPrevSlot = pSVar1;
     pNode->pPrevLink->pNext = pNode->pNext;
     pNode->pPrevLink = 0;
     pNode->pNext = 0;
 }
 
 void __fastcall LinkedListUnlinkSelf23(StormLinkStrc * pNode) {
-    StormLinkStrc** piVar3;
+    StormLinkStrc** ppPrevSlot;
     StormLinkStrc* pSVar1 = pNode->pPrevLink;
     if (!pSVar1) {
       return;
     }
 
-    piVar3 = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
-    *piVar3 = pSVar1;
+    ppPrevSlot = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
+    *ppPrevSlot = pSVar1;
     pNode->pPrevLink->pNext = pNode->pNext;
     pNode->pPrevLink = 0;
     pNode->pNext = 0;
 }
 
 void __fastcall LinkedListUnlinkSelf24(StormLinkStrc * pNode) {
-    StormLinkStrc** piVar3;
+    StormLinkStrc** ppPrevSlot;
     StormLinkStrc* pSVar1 = pNode->pPrevLink;
     if (!pSVar1) {
       return;
     }
 
-    piVar3 = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
-    *piVar3 = pSVar1;
+    ppPrevSlot = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
+    *ppPrevSlot = pSVar1;
     pNode->pPrevLink->pNext = pNode->pNext;
     pNode->pPrevLink = 0;
     pNode->pNext = 0;

@@ -437,9 +437,9 @@ void __fastcall ConstructCopyUi(uint32_t * pDst, uint32_t * pSrc) {
 }
 
 void __fastcall SwapUc(uint8_t * pA, uint8_t * pB) {
-    uint8_t uVar1 = *pA;
+    uint8_t byTemp = *pA;
     *pA = *pB;
-    *pB = uVar1;
+    *pB = byTemp;
 }
 
 // @was SBIG_BitSet_Compare (pass 6, 2026.08.28)

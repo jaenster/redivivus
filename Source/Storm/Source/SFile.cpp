@@ -146,16 +146,16 @@ uint32_t * __thiscall CopyStreamBuffer4(uint32_t * pDest, uint32_t * pSrc) {
     return pDest;
 }
 
-int __fastcall CheckArchiveDontCloseHandle(intptr_t param_1) {
-    if (param_1 && ((D2ArchiveStrc*)param_1)->bDontCloseHandle) {
+int __fastcall CheckArchiveDontCloseHandle(intptr_t pArchive) {
+    if (pArchive && ((D2ArchiveStrc*)pArchive)->bDontCloseHandle) {
       return 1;
     }
 
     return 0;
 }
 
-int __fastcall CheckArchiveHasBaseArchive(intptr_t param_1) {
-    if (param_1 && ((D2ArchiveStrc*)param_1)->pBaseArchive) {
+int __fastcall CheckArchiveHasBaseArchive(intptr_t pArchive) {
+    if (pArchive && ((D2ArchiveStrc*)pArchive)->pBaseArchive) {
       return 1;
     }
 
@@ -887,7 +887,7 @@ uint32_t __stdcall AuthenticateArchiveEx(D2ArchiveStrc * pArchive, uint32_t * pd
 }; D2_STATIC_GUARD(gaSFileSignatureRsaModulus, "Storm::Source::SFile::AuthenticateArchiveEx::gaSFileSignatureRsaModulus");
     static uint8_t gaSFileSignatureRsaExponent[4] = { 0x1, 0x0, 0x1, 0x0 }; D2_STATIC_GUARD(gaSFileSignatureRsaExponent, "Storm::Source::SFile::AuthenticateArchiveEx::gaSFileSignatureRsaExponent");
 
-    uint32_t iVar3;
+    uint32_t dwAuthResult;
     BOOL bReadOk;
     uint32_t nChunkSize;
     uint32_t nRemaining;
@@ -946,9 +946,9 @@ uint32_t __stdcall AuthenticateArchiveEx(D2ArchiveStrc * pArchive, uint32_t * pd
     SMem::SMemFree(pReadBuffer, ".\\SOURCE\\SFILE.CPP", 0xb59, 0);
     /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gSFileCritSect);
     nCallResult = SSignature::VerifyStreamFinish(pSsigContext, pModulusBytes, pExponentBytes);
-    iVar3 = 1 + (nCallResult ? 4 : 0);
-    *pdwAuthResult = iVar3;
-    return (uint32_t)(iVar3 == 5);
+    dwAuthResult = 1 + (nCallResult ? 4 : 0);
+    *pdwAuthResult = dwAuthResult;
+    return (uint32_t)(dwAuthResult == 5);
 }
 
 // @sourcefile .\SOURCE\SFILE.CPP
@@ -1490,14 +1490,14 @@ intptr_t __fastcall TSLinkNext(StormLinkStrc * pLink) {
 }
 
 void __fastcall LinkedListUnlinkSelf(StormLinkStrc * pNode) {
-    StormLinkStrc** piVar3;
+    StormLinkStrc** ppPrevSlot;
     StormLinkStrc* pSVar1 = pNode->pPrevLink;
     if (!pSVar1) {
       return;
     }
 
-    piVar3 = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
-    *piVar3 = pSVar1;
+    ppPrevSlot = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
+    *ppPrevSlot = pSVar1;
     pNode->pPrevLink->pNext = pNode->pNext;
     pNode->pPrevLink = 0;
     pNode->pNext = 0;
@@ -1545,14 +1545,14 @@ uintptr_t __thiscall CompareFileTime2(StormLinkStrc * pLink, intptr_t pLeft) {
 }
 
 void __fastcall CloseAllOpenFiles1(D2ArchiveStrc * pArchive) {
-    D2ArchiveStrc** piVar3;
+    D2ArchiveStrc** ppPrevSlot;
     D2ArchiveStrc* pDVar1 = pArchive->pPrevLink;
     if (!pDVar1) {
       return;
     }
 
-    piVar3 = (D2ArchiveStrc**)D2_StormNextLink(pArchive, -1);
-    *piVar3 = pDVar1;
+    ppPrevSlot = (D2ArchiveStrc**)D2_StormNextLink(pArchive, -1);
+    *ppPrevSlot = pDVar1;
     pArchive->pPrevLink->pNext = pArchive->pNext;
     pArchive->pPrevLink = 0;
     pArchive->pNext = 0;
@@ -1626,16 +1626,16 @@ void __fastcall TSListInitTerminator5(StormLinkedListStrc * pList) {
     pList->head.pNext = ~(uintptr_t)pSVar1;
 }
 
-int __fastcall CheckArchiveHasBaseArchive2(intptr_t param_1) {
-    if (param_1 && ((D2ArchiveStrc*)param_1)->pBaseArchive) {
+int __fastcall CheckArchiveHasBaseArchive2(intptr_t pArchive) {
+    if (pArchive && ((D2ArchiveStrc*)pArchive)->pBaseArchive) {
       return 1;
     }
 
     return 0;
 }
 
-int __fastcall CheckArchiveDontCloseHandle2(intptr_t param_1) {
-    if (param_1 && ((D2ArchiveStrc*)param_1)->bDontCloseHandle) {
+int __fastcall CheckArchiveDontCloseHandle2(intptr_t pArchive) {
+    if (pArchive && ((D2ArchiveStrc*)pArchive)->bDontCloseHandle) {
       return 1;
     }
 
@@ -2032,14 +2032,14 @@ StormLinkStrc * __fastcall TSLinkConstruct2(StormLinkStrc * pLink) {
 }
 
 void __fastcall LinkedListUnlinkSelf2(StormLinkStrc * pNode) {
-    StormLinkStrc** piVar3;
+    StormLinkStrc** ppPrevSlot;
     StormLinkStrc* pSVar1 = pNode->pPrevLink;
     if (!pSVar1) {
       return;
     }
 
-    piVar3 = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
-    *piVar3 = pSVar1;
+    ppPrevSlot = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
+    *ppPrevSlot = pSVar1;
     pNode->pPrevLink->pNext = pNode->pNext;
     pNode->pPrevLink = 0;
     pNode->pNext = 0;
@@ -2056,28 +2056,28 @@ uint32_t * __fastcall TSLinkConstruct3(uint32_t * pData) {
 }
 
 void __fastcall LinkedListUnlinkSelf3(StormLinkStrc * pNode) {
-    StormLinkStrc** piVar3;
+    StormLinkStrc** ppPrevSlot;
     StormLinkStrc* pSVar1 = pNode->pPrevLink;
     if (!pSVar1) {
       return;
     }
 
-    piVar3 = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
-    *piVar3 = pSVar1;
+    ppPrevSlot = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
+    *ppPrevSlot = pSVar1;
     pNode->pPrevLink->pNext = pNode->pNext;
     pNode->pPrevLink = 0;
     pNode->pNext = 0;
 }
 
 void __fastcall CloseAllOpenFiles1B(D2ArchiveStrc * pArchive) {
-    D2ArchiveStrc** piVar3;
+    D2ArchiveStrc** ppPrevSlot;
     D2ArchiveStrc* pDVar1 = pArchive->pPrevLink;
     if (!pDVar1) {
       return;
     }
 
-    piVar3 = (D2ArchiveStrc**)D2_StormNextLink(pArchive, -1);
-    *piVar3 = pDVar1;
+    ppPrevSlot = (D2ArchiveStrc**)D2_StormNextLink(pArchive, -1);
+    *ppPrevSlot = pDVar1;
     pArchive->pPrevLink->pNext = pArchive->pNext;
     pArchive->pPrevLink = 0;
     pArchive->pNext = 0;
@@ -2090,14 +2090,14 @@ StormLinkStrc * __fastcall TSLinkConstruct4(StormLinkStrc * pLink) {
 }
 
 void __fastcall LinkedListUnlinkSelf4(StormLinkStrc * pNode) {
-    StormLinkStrc** piVar3;
+    StormLinkStrc** ppPrevSlot;
     StormLinkStrc* pSVar1 = pNode->pPrevLink;
     if (!pSVar1) {
       return;
     }
 
-    piVar3 = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
-    *piVar3 = pSVar1;
+    ppPrevSlot = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
+    *ppPrevSlot = pSVar1;
     pNode->pPrevLink->pNext = pNode->pNext;
     pNode->pPrevLink = 0;
     pNode->pNext = 0;
@@ -2114,14 +2114,14 @@ void * __fastcall TSLinkNext9(StormLinkStrc * pLink) {
 }
 
 void __fastcall LinkedListUnlinkSelf5(StormLinkStrc * pNode) {
-    StormLinkStrc** piVar3;
+    StormLinkStrc** ppPrevSlot;
     StormLinkStrc* pSVar1 = pNode->pPrevLink;
     if (!pSVar1) {
       return;
     }
 
-    piVar3 = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
-    *piVar3 = pSVar1;
+    ppPrevSlot = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
+    *ppPrevSlot = pSVar1;
     pNode->pPrevLink->pNext = pNode->pNext;
     pNode->pPrevLink = 0;
     pNode->pNext = 0;
@@ -2372,14 +2372,14 @@ uintptr_t __thiscall CompareFileRecord3(StormLinkedListStrc * pThis, StormLinkSt
 }
 
 void __fastcall LinkedListUnlinkSelf6(StormLinkStrc * pNode) {
-    StormLinkStrc** piVar3;
+    StormLinkStrc** ppPrevSlot;
     StormLinkStrc* pSVar1 = pNode->pPrevLink;
     if (!pSVar1) {
       return;
     }
 
-    piVar3 = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
-    *piVar3 = pSVar1;
+    ppPrevSlot = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
+    *ppPrevSlot = pSVar1;
     pNode->pPrevLink->pNext = pNode->pNext;
     pNode->pPrevLink = 0;
     pNode->pNext = 0;
@@ -2628,28 +2628,28 @@ int __stdcall SFileFileExistsEx(D2ArchiveStrc * pArchive, char * szFileName, uin
 }
 
 void __fastcall CloseAllOpenFiles1C(D2ArchiveStrc * pArchive) {
-    D2ArchiveStrc** piVar3;
+    D2ArchiveStrc** ppPrevSlot;
     D2ArchiveStrc* pDVar1 = pArchive->pPrevLink;
     if (!pDVar1) {
       return;
     }
 
-    piVar3 = (D2ArchiveStrc**)D2_StormNextLink(pArchive, -1);
-    *piVar3 = pDVar1;
+    ppPrevSlot = (D2ArchiveStrc**)D2_StormNextLink(pArchive, -1);
+    *ppPrevSlot = pDVar1;
     pArchive->pPrevLink->pNext = pArchive->pNext;
     pArchive->pPrevLink = 0;
     pArchive->pNext = 0;
 }
 
 void __fastcall CloseAllOpenFiles1D(D2ArchiveStrc * pArchive) {
-    D2ArchiveStrc** piVar3;
+    D2ArchiveStrc** ppPrevSlot;
     D2ArchiveStrc* pDVar1 = pArchive->pPrevLink;
     if (!pDVar1) {
       return;
     }
 
-    piVar3 = (D2ArchiveStrc**)D2_StormNextLink(pArchive, -1);
-    *piVar3 = pDVar1;
+    ppPrevSlot = (D2ArchiveStrc**)D2_StormNextLink(pArchive, -1);
+    *ppPrevSlot = pDVar1;
     pArchive->pPrevLink->pNext = pArchive->pNext;
     pArchive->pPrevLink = 0;
     pArchive->pNext = 0;
@@ -2835,84 +2835,84 @@ uint32_t * __fastcall TSLinkConstruct7(uint32_t * pData) {
 }
 
 void __fastcall LinkedListUnlinkSelf7(StormLinkStrc * pNode) {
-    StormLinkStrc** piVar3;
+    StormLinkStrc** ppPrevSlot;
     StormLinkStrc* pSVar1 = pNode->pPrevLink;
     if (!pSVar1) {
       return;
     }
 
-    piVar3 = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
-    *piVar3 = pSVar1;
+    ppPrevSlot = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
+    *ppPrevSlot = pSVar1;
     pNode->pPrevLink->pNext = pNode->pNext;
     pNode->pPrevLink = 0;
     pNode->pNext = 0;
 }
 
 void __fastcall CloseAllOpenFiles1E(D2ArchiveStrc * pArchive) {
-    D2ArchiveStrc** piVar3;
+    D2ArchiveStrc** ppPrevSlot;
     D2ArchiveStrc* pDVar1 = pArchive->pPrevLink;
     if (!pDVar1) {
       return;
     }
 
-    piVar3 = (D2ArchiveStrc**)D2_StormNextLink(pArchive, -1);
-    *piVar3 = pDVar1;
+    ppPrevSlot = (D2ArchiveStrc**)D2_StormNextLink(pArchive, -1);
+    *ppPrevSlot = pDVar1;
     pArchive->pPrevLink->pNext = pArchive->pNext;
     pArchive->pPrevLink = 0;
     pArchive->pNext = 0;
 }
 
 void __fastcall CloseAllOpenFiles1F(D2ArchiveStrc * pArchive) {
-    D2ArchiveStrc** piVar3;
+    D2ArchiveStrc** ppPrevSlot;
     D2ArchiveStrc* pDVar1 = pArchive->pPrevLink;
     if (!pDVar1) {
       return;
     }
 
-    piVar3 = (D2ArchiveStrc**)D2_StormNextLink(pArchive, -1);
-    *piVar3 = pDVar1;
+    ppPrevSlot = (D2ArchiveStrc**)D2_StormNextLink(pArchive, -1);
+    *ppPrevSlot = pDVar1;
     pArchive->pPrevLink->pNext = pArchive->pNext;
     pArchive->pPrevLink = 0;
     pArchive->pNext = 0;
 }
 
 void __fastcall CloseAllOpenFiles1G(D2ArchiveStrc * pArchive) {
-    D2ArchiveStrc** piVar3;
+    D2ArchiveStrc** ppPrevSlot;
     D2ArchiveStrc* pDVar1 = pArchive->pPrevLink;
     if (!pDVar1) {
       return;
     }
 
-    piVar3 = (D2ArchiveStrc**)D2_StormNextLink(pArchive, -1);
-    *piVar3 = pDVar1;
+    ppPrevSlot = (D2ArchiveStrc**)D2_StormNextLink(pArchive, -1);
+    *ppPrevSlot = pDVar1;
     pArchive->pPrevLink->pNext = pArchive->pNext;
     pArchive->pPrevLink = 0;
     pArchive->pNext = 0;
 }
 
 void __fastcall CloseAllOpenFiles1H(D2ArchiveStrc * pArchive) {
-    D2ArchiveStrc** piVar3;
+    D2ArchiveStrc** ppPrevSlot;
     D2ArchiveStrc* pDVar1 = pArchive->pPrevLink;
     if (!pDVar1) {
       return;
     }
 
-    piVar3 = (D2ArchiveStrc**)D2_StormNextLink(pArchive, -1);
-    *piVar3 = pDVar1;
+    ppPrevSlot = (D2ArchiveStrc**)D2_StormNextLink(pArchive, -1);
+    *ppPrevSlot = pDVar1;
     pArchive->pPrevLink->pNext = pArchive->pNext;
     pArchive->pPrevLink = 0;
     pArchive->pNext = 0;
 }
 
 void __fastcall CloseAllOpenFiles1I(D2ArchiveStrc * pArchive) {
-    D2ArchiveStrc** piVar3;
+    D2ArchiveStrc** ppPrevSlot;
     D2ArchiveStrc* pDVar1 = pArchive->pPrevLink;
     if (!pDVar1) {
       return;
     }
 
-    piVar3 = (D2ArchiveStrc**)D2_StormNextLink(pArchive, -1);
-    *piVar3 = pDVar1;
+    ppPrevSlot = (D2ArchiveStrc**)D2_StormNextLink(pArchive, -1);
+    *ppPrevSlot = pDVar1;
     pArchive->pPrevLink->pNext = pArchive->pNext;
     pArchive->pPrevLink = 0;
     pArchive->pNext = 0;
@@ -3118,14 +3118,14 @@ void __stdcall CloseArchiveByName(char * szText) {
 }
 
 void __fastcall CloseAllOpenFiles1J(D2ArchiveStrc * pArchive) {
-    D2ArchiveStrc** piVar3;
+    D2ArchiveStrc** ppPrevSlot;
     D2ArchiveStrc* pDVar1 = pArchive->pPrevLink;
     if (!pDVar1) {
       return;
     }
 
-    piVar3 = (D2ArchiveStrc**)D2_StormNextLink(pArchive, -1);
-    *piVar3 = pDVar1;
+    ppPrevSlot = (D2ArchiveStrc**)D2_StormNextLink(pArchive, -1);
+    *ppPrevSlot = pDVar1;
     pArchive->pPrevLink->pNext = pArchive->pNext;
     pArchive->pPrevLink = 0;
     pArchive->pNext = 0;
@@ -3337,14 +3337,14 @@ uint32_t * __fastcall TSLinkConstruct11(uint32_t * pData) {
 }
 
 void __fastcall LinkedListUnlinkSelf8(StormLinkStrc * pNode) {
-    StormLinkStrc** piVar3;
+    StormLinkStrc** ppPrevSlot;
     StormLinkStrc* pSVar1 = pNode->pPrevLink;
     if (!pSVar1) {
       return;
     }
 
-    piVar3 = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
-    *piVar3 = pSVar1;
+    ppPrevSlot = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
+    *ppPrevSlot = pSVar1;
     pNode->pPrevLink->pNext = pNode->pNext;
     pNode->pPrevLink = 0;
     pNode->pNext = 0;
@@ -3508,10 +3508,10 @@ void __fastcall FreeFileRecord(D2MPQFileStrc * pMPQFile) {
 
     D2ArchiveStrc* pArchive = pMPQFile->pArchive;
     if (pArchive) {
-      int* piVar1;
-      piVar1 = &pArchive->nRefCount;
-      (*piVar1)--;
-      if (!*piVar1) {
+      int* pnRefCount;
+      pnRefCount = &pArchive->nRefCount;
+      (*pnRefCount)--;
+      if (!*pnRefCount) {
         FreeArchiveRecord(pArchive);
         SMem::SMemFree(pArchive, "delete", -1, 0);
       }
