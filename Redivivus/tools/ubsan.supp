@@ -1,0 +1,44 @@
+# UndefinedBehaviorSanitizer suppressions for a REDIVIVUS_SANITIZE=undefined run
+# (Redivivus/tools/sanitize.sh). Each line is a site checked against the 1.14d asm.
+#
+# ORIGINAL: 1.14d does the same thing; harmless on x86 and arm64.
+# AllocTxtRunes (006394a0): a byte counter kept as an offset from a null pointer.
+pointer-overflow:*AllocTxtRunes*
+# InitItemTypeTable (0063d710): the scan reads slot 255 before its clamp (0063d88e).
+bounds:*InitItemTypeTable*
+# CopyStatsToBuffer/CopyStatsToBuffer2 (00625c90, 00625c30): &null->field with a count of 0.
+null:*CopyStatsToBuffer*
+pointer-overflow:*CopyStatsToBuffer*
+# DrlgPathCalcDirectionVector (0064fc60): imul 0x7f then idiv, as the asm.
+bounds:*DrlgPathCalcDirectionVector*
+# ParseCalcExpression (006c1ae0): token types read through a base one before the array.
+bounds:*ParseCalcExpression*
+# DecompressRLEWithEffect (00608bd0): reads aInside[80][y], past its local array (docs/hunt.md 6).
+bounds:*DecompressRLEWithEffect*
+# ParseSkillDescription (006c11c0): the operand stack's top read with nTop 0 (006c1302).
+bounds:*ParseSkillDescription*
+# SComp RangesOverlap (0041e570): pointer sums on a null work buffer (0041e672), plain integers in the asm.
+pointer-overflow:*RangesOverlap*
+#
+# TYPE: our declaration is shorter than the record 1.14d reads; the bytes read are the same.
+# Remove a line when the field is retyped.
+bounds:*GetValueFromD2Ini*
+bounds:*ParseCommandLineAndPutIntoD2IniData*
+bounds:*AllocTxtItems*
+bounds:*AllocTxtQualityitems*
+bounds:*AllocTxtGems*
+bounds:*InitGridsFromDS1File*
+bounds:*MonStatsMonStats2GetFlagsByBitOffset*
+bounds:*MonStatsGetFlagsByBitOffset*
+bounds:*sDeserializeSingleStat*
+bounds:*sSpawnMinionGroup*
+bounds:*sGetPropertyFromAffix*
+bounds:*ItemApplyConsumableEffects*
+bounds:*AccumulateSaveData*
+#
+# OURS, known and open (docs/hunt.md section 1): LP and M6.
+pointer-overflow:*PetsResetAllPetLimitsToBase*
+null:*PetsResetAllPetLimitsToBase*
+bounds:*PetsResetAllPetLimitsToBase*
+bounds:*CheckAdjacentUnit*
+null:*CheckAdjacentUnit*

@@ -25,6 +25,24 @@ cmake --build build-i686 --target redivivus_engine_test redivivus_drlg_test
 ctest --test-dir build-i686 --output-on-failure
 ```
 
+### Under the sanitizers
+
+A clang build with `-DREDIVIVUS_SANITIZE=address,undefined` instruments every unit and test
+program. Fog's pools then take every block from malloc (`REDIVIVUS_SANITIZE_MALLOC`), so
+AddressSanitizer sees each block's bounds; the cases on the pools' slot layout skip. Storm's own
+heap (SMem) stays invisible to it. `Redivivus/tools/sanitize.sh <build>` runs the tests with every
+report logged and none fatal, and writes them to `<build>/sanitize/report.<pid>`; a clean run writes
+none. The reads 1.14d makes past an object itself are left out: `Redivivus/tools/sanitize-ignore.txt`
+(compile time), `ubsan.supp` and `asan.supp` (run time), each line with the asm address.
+
+```sh
+cmake -S . -B build-san -G Ninja -DCMAKE_TOOLCHAIN_FILE=cmake/mac-appleclang.cmake \
+      -DD2_XCODE="$(xcode-select -p)" -DREDIVIVUS_SERVER=ON -DREDIVIVUS_TEST_DATA_DIR=<MPQ dir> \
+      -DREDIVIVUS_SANITIZE=address,undefined
+cmake --build build-san --target d2_tests
+Redivivus/tools/sanitize.sh build-san
+```
+
 ## The engine tests
 
 `Redivivus/Server/test/engine` is one program with doctest cases ([3rdparty/doctest](../3rdparty/doctest)).

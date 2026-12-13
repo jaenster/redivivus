@@ -38,6 +38,24 @@ if(REDIVIVUS_COVERAGE)
         add_link_options(--coverage)
     endif()
 endif()
+set(REDIVIVUS_SANITIZE "" CACHE STRING
+    "Sanitizers for every unit and test program, as -fsanitize= takes them (\"address,undefined\"). Empty: none. Redivivus/tools/sanitize.sh runs the tests under them. Not for release.")
+if(REDIVIVUS_SANITIZE)
+    # Every report is logged and the run goes on (the runtime's halt_on_error decides).
+    # alignment is off: the tree keeps the MSVC x86 layout, packed records included, and an
+    # unaligned load is no defect on x86 or arm64. Redivivus/tools/sanitize-ignore.txt names
+    # the functions whose reads past an object 1.14d makes too (a word-at-a-time scan).
+    set(D2_SANITIZE_FLAGS -fsanitize=${REDIVIVUS_SANITIZE} -fno-omit-frame-pointer
+        -fsanitize-recover=all -fno-sanitize=alignment
+        -fsanitize-ignorelist=${CMAKE_SOURCE_DIR}/Redivivus/tools/sanitize-ignore.txt)
+    add_compile_options("$<$<COMPILE_LANGUAGE:C,CXX>:${D2_SANITIZE_FLAGS}>")
+    add_link_options("-fsanitize=${REDIVIVUS_SANITIZE}")
+    if(REDIVIVUS_SANITIZE MATCHES "address")
+        # Fog's pools carve many blocks from one allocation, where AddressSanitizer sees no
+        # bounds between them: take every Fog block from malloc instead (Fog/Memory.cpp).
+        add_compile_definitions(REDIVIVUS_SANITIZE_MALLOC=1)
+    endif()
+endif()
 
 # Mac OS X: the Mac-only code (Storm's Mac layer), compile only. See cmake/mac.cmake.
 # The modern macOS build (toolchain cmake/mac-appleclang.cmake) is cmake/mac-modern.cmake.

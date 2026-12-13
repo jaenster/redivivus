@@ -1,0 +1,6 @@
+# AddressSanitizer runtime suppressions for Redivivus/tools/sanitize.sh (interceptor reports;
+# instrumented reads are left out at compile time by sanitize-ignore.txt).
+# ShrinesShrineOfEnirhsFunc (00582a00): _strrev, then strncpy(dst, dst, 0x10) (00582a1d), as 1.14d.
+interceptor_via_fun:*ShrinesShrineOfEnirhsFunc*
+# PrepareClientMessage (0054a930): a fixed 0x100-byte copy of the message (0054a987), as 1.14d.
+interceptor_via_fun:*PrepareClientMessage*

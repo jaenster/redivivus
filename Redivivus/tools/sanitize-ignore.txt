@@ -1,0 +1,29 @@
+# Functions AddressSanitizer does not instrument in a REDIVIVUS_SANITIZE build
+# (-fsanitize-ignorelist). Each reads past an object exactly as 1.14d does, harmlessly.
+[address]
+# Storm's word-at-a-time string scans (the CRT's 0x7efefeff trick): an aligned dword read
+# that may run up to 3 bytes past the terminator, never across a page.
+fun:*SSTR*SStrCopy*
+fun:*SSTR*SStrLen*
+fun:*SSTR*SStrPack*
+# FastCmp DecompressRLEWithEffect (00608bd0): `while (aInside[x][y]) ++x` reads aInside[80][y],
+# past its local array, as the asm's unbounded scan does. Instrumented, the redzone after the
+# array changes what it reads; uninstrumented, the frame is laid out as in every other build.
+fun:*FastCmp*DecompressRLEWithEffect*
+# Codec sReadBits (0060b200): whole-dword reads at the bitstream's tail (0060b222, 0060b272),
+# up to 3 bytes past a DCC buffer.
+fun:*Codec*sReadBits*
+# TileSub AddSecondaryBorder (00670750): reads the Type of the LvlSub row after the last one of
+# its type (00670783) before the loop ends.
+fun:*TileSub*AddSecondaryBorder*
+# Inventory InitItemTypeTable (0063d710): reads slot 255 of the table before its clamp (0063d88e).
+fun:*Inventory*InitItemTypeTable*
+# UNISYS sprintf (005269d0): reads the next argument slot after every conversion, %% included,
+# before it tests for the end (00526bc7): one or more slots past what the caller passed.
+fun:*UNISYS*sprintf*
+# PrepareClientMessage (0054a930): copies a fixed 0x100 bytes of the message (`rep movsd`,
+# 0054a987), past the end of a shorter string.
+fun:*PlayerMsg*PrepareClientMessage*
+# Fog ParseSkillDescription (006c11c0): reads the operand stack's top at nTop - 1 with nTop 0
+# (006c1302, 006c1307): a byte before the stack record, in the caller's frame.
+fun:*Skills*ParseSkillDescription*
