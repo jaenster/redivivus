@@ -636,7 +636,7 @@ static D2UnitStrc * __stdcall FindTargetInFacingDirection(D2UnitStrc * pPlayerUn
     // Static local variables (originally global data)
     static int gnGameSelectGameState[8] = { 0x3, 0x2, 0x0, -0x2, -0x3, -0x2, 0x0, 0x2 }; D2_STATIC_GUARD(gnGameSelectGameState, "D2Client::GAME::Select::FindTargetInFacingDirection::gnGameSelectGameState");
     static int gnGameSelectPathState[8] = { 0x0, -0x2, -0x3, -0x2, 0x0, 0x2, 0x3, 0x2 }; D2_STATIC_GUARD(gnGameSelectPathState, "D2Client::GAME::Select::FindTargetInFacingDirection::gnGameSelectPathState");
-    static int32_t gaTargetSelectionAngleTable[5] = { 0x0, -0x1, 0x1, -0x2, 0x2 }; D2_STATIC_GUARD(gaTargetSelectionAngleTable, "D2Client::GAME::Select::FindTargetInFacingDirection::gaTargetSelectionAngleTable");
+    static int32_t gaTargetSelectionAngleTable[7] = { 0x0, -0x1, 0x1, -0x2, 0x2, -0x3, 0x3 }; D2_STATIC_GUARD(gaTargetSelectionAngleTable, "D2Client::GAME::Select::FindTargetInFacingDirection::gaTargetSelectionAngleTable");
 
     int nUnitX;
     int nUnitY;
@@ -644,7 +644,7 @@ static D2UnitStrc * __stdcall FindTargetInFacingDirection(D2UnitStrc * pPlayerUn
     eD2UnitType eUnitType;
     uint32_t nDirBase = D2Common::Units::PathGetCurrentDirection(pPlayerUnit_lcl) >> 3;
     D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pPlayerUnit_lcl);
-    for (int i = 0; i < (int)_countof(gaTargetSelectionAngleTable); i++) {
+    for (int i = 0; i < 5; i++) {
       uint32_t nDirIdx = gaTargetSelectionAngleTable[i] + nDirBase & 7;
       eUnitType = UnitGetType(pPlayerUnit_lcl);
       if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
