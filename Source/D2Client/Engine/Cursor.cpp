@@ -104,6 +104,42 @@ static D2CursorDataStrc CursorData[7] = {
     }
 }; D2_STATIC_GUARD(CursorData, "CursorData");
 static int gnCursorDataCount = 0x7; D2_STATIC_GUARD(gnCursorDataCount, "gnCursorDataCount");
+// Thirty-two offsets that trace two loops about the origin, and their count. No code reads them.
+int32_t gaCursorPathOffsets_007120d8[32][2] = {
+    { 0x0, 0x0 },
+    { -0x1, 0x0 },
+    { -0x1, -0x1 },
+    { -0x2, -0x1 },
+    { -0x2, -0x2 },
+    { -0x2, -0x1 },
+    { -0x3, -0x1 },
+    { -0x4, -0x1 },
+    { -0x4, 0x0 },
+    { -0x3, 0x0 },
+    { -0x3, 0x1 },
+    { -0x3, 0x2 },
+    { -0x2, 0x2 },
+    { -0x1, 0x2 },
+    { -0x1, 0x1 },
+    { -0x1, 0x0 },
+    { 0x0, 0x0 },
+    { 0x1, 0x0 },
+    { 0x1, -0x1 },
+    { 0x1, -0x2 },
+    { 0x2, -0x2 },
+    { 0x3, -0x2 },
+    { 0x3, -0x1 },
+    { 0x3, 0x0 },
+    { 0x4, 0x0 },
+    { 0x3, 0x0 },
+    { 0x3, 0x1 },
+    { 0x2, 0x1 },
+    { 0x2, 0x2 },
+    { 0x1, 0x2 },
+    { 0x1, 0x1 },
+    { 0x0, 0x1 }
+}; D2_GLOBAL_GUARD(gaCursorPathOffsets_007120d8, "gaCursorPathOffsets_007120d8");
+int gnCursorPathOffsetCount = _countof(gaCursorPathOffsets_007120d8); D2_GLOBAL_GUARD(gnCursorPathOffsetCount, "gnCursorPathOffsetCount");
 // The cursor table walk steps 7 dwords per D2CursorDataStrc from its szCursorname, which sits at +24; the
 // record holds two pointers on x64.
 #if D2_ARCH_X86
