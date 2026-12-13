@@ -26,6 +26,7 @@
 1	Redivivus/Server/test/engine/d2game_items/inventory_test.cpp
 1	Redivivus/Server/test/engine/d2game_items2/drop_quality_test.cpp
 2	Redivivus/Server/test/engine/d2game_items2/objects_timers_test.cpp
+1	Redivivus/Server/test/engine/d2game_items3/drop3_test.cpp
 1	Redivivus/Server/test/engine/d2game_monai2/ai2_pets_test.cpp
 1	Redivivus/Server/test/engine/d2game_monai2/ai2_umod_test.cpp
 1	Redivivus/Server/test/engine/d2game_monai3/ai3_umod_test.cpp
@@ -58,12 +59,15 @@
 1	Redivivus/Server/test/engine/d2game_quests/quests_quests_a1_a1q6_test.cpp
 1	Redivivus/Server/test/engine/d2game_skills/monster_mode_sweep_test.cpp
 1	Redivivus/Server/test/engine/d2game_skills/sweep.h
+1	Redivivus/Server/test/engine/d2game_skills3/missile_flight_test.cpp
 2	Redivivus/Server/test/engine/d2game_unitgame/inactive_test.cpp
 1	Redivivus/Server/test/engine/d2game_unitgame/join_test.cpp
 1	Redivivus/Server/test/engine/d2game_unitgame/task_test.cpp
 1	Redivivus/Server/test/engine/d2game_units/inactive_item_test.cpp
 1	Redivivus/Server/test/engine/d2game_units/object_test.cpp
 7	Redivivus/Server/test/engine/d2game_units/units_world.h
+2	Redivivus/Server/test/engine/d2game_units4/u4_objrgn_root_test.cpp
+1	Redivivus/Server/test/engine/d2game_units4/u4_scmd_test.cpp
 2	Redivivus/Server/test/engine/d2lang/d2lang_strtable_test.cpp
 10	Redivivus/Server/test/engine/d2lang/d2lang_unicode_test.cpp
 2	Redivivus/Server/test/engine/d2net/d2net_client_size_test.cpp
@@ -88,6 +92,10 @@
 1	Redivivus/Server/test/engine/storm2/sfile_test.cpp
 1	Redivivus/Server/test/engine/storm2/storm_lists_test.cpp
 1	Redivivus/Server/test/engine/storm2/zlib_test.cpp
+1	Redivivus/Server/test/engine/storm3/d2hell_root_test.cpp
+1	Redivivus/Server/test/engine/storm3/fog_logmanager3_test.cpp
+1	Redivivus/Server/test/engine/storm3/fog_qserver_test.cpp
+5	Redivivus/Server/test/engine/storm3/sfile_synth_test.cpp
 6	Redivivus/Server/test/server_test.c
 1	Redivivus/d2_control.cpp
 1	Redivivus/d2_patch.cpp
