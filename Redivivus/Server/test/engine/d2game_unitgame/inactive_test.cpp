@@ -259,10 +259,9 @@ TEST_CASE("unitgame: a chest is restored only while unopened (RestoreVirgins)") 
     }
 }
 
-// May fail on 64-bit: sSerializeAndDeactivateItem copies nItemDataSize + 0xf bytes into the record, the
-// 32-bit header (0xe) plus one; with 8-byte pointers the header is 0x12, the copy drops the last three
-// bytes of the item and LoadFromSaveData then refuses it, so the item never comes back.
-TEST_CASE("unitgame: a ground item saved with its room comes back with its class, quality and seed" * doctest::may_fail()) {
+// The record keeps the item bitstream SerializeComplexItem (0062fff0) writes: the unit's init seed
+// (32 bits), never the mod seed, which CreateUnit rolls afresh on the way back. Compare the init seed.
+TEST_CASE("unitgame: a ground item saved with its room comes back with its class, quality and seed") {
     UNITS_TEST_REQUIRE_WORLD();
     World * pWorld = GetWorld();
     UnitScope tScope;
@@ -276,7 +275,7 @@ TEST_CASE("unitgame: a ground item saved with its room comes back with its class
     D2RoomStrc * pRoom = D2Common::Units::UnitGetRoom(pItem);
     REQUIRE(pRoom != nullptr);
     const uint32_t nGuid = pItem->nUnitGUID;
-    const uint32_t nSeed = D2Common::ITEMS::Items::GetModSeed(pItem);
+    const uint32_t nSeed = pItem->nInitSeed;
     const int32_t nLevel = pItem->pUnitData.pUnitDataItem->nItemLevel;
     const size_t nBefore = InRoom(pRoom, UNIT_ITEM, nClass).size();
 
@@ -289,7 +288,7 @@ TEST_CASE("unitgame: a ground item saved with its room comes back with its class
     REQUIRE(tAfter.size() == nBefore);
     bool bSame = false;
     for (D2UnitStrc * p : tAfter) {
-        bSame = bSame || (D2Common::ITEMS::Items::GetModSeed(p) == nSeed && p->pUnitData.pUnitDataItem->nItemLevel == nLevel &&
+        bSame = bSame || (p->nInitSeed == nSeed && p->pUnitData.pUnitDataItem->nItemLevel == nLevel &&
                           D2Common::ITEMS::Items::GetItemQuality(p) == QUALITY_SUPERIOR);
     }
     CHECK(bSame);
