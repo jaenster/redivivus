@@ -457,7 +457,7 @@ static void __fastcall DrawStatWindowIii(int32_t nX, int32_t nY, int32_t nValue)
       wszMessage[iClearIdx] = L'\0';
     }
 
-    if (!(nX >= Inv::gnPanelOffsetX + 0xad && nX <= Inv::gnPanelOffsetX + 0x137 && nY >= Inv::gnPanelOffsetY - 0x11e + Inv::ScreenSizeY && nY <= Inv::gnPanelOffsetY - 0x10b + Inv::ScreenSizeY)) {
+    if (!(nX >= Inv::gnPanelOffsetX + 0xad && nX <= Inv::gnPanelOffsetX + 0x137 && nY >= Inv::ScreenSizeY + Inv::gnPanelOffsetY - 0x11e && nY <= Inv::ScreenSizeY + Inv::gnPanelOffsetY - 0x10b)) {
       return;
     }
 
@@ -487,7 +487,7 @@ static void __fastcall DrawStatWindowIii(int32_t nX, int32_t nY, int32_t nValue)
       D2Lang::Unicode::UNISYS::sprintf(0x80, wszMessage, D2Lang::StrTable::strtable::GetLocaleString(0x2778), D2Lang::StrTable::strtable::GetLocaleString(pMonStatsTxt->NameStr), nValue);
     }
 
-    D2Win::Src::D2WinFont::DrawTextWithBackgroundRect(wszMessage, Inv::gnPanelOffsetX + 0x8b, Inv::gnPanelOffsetY - 0x13b + Inv::ScreenSizeY, (uint32_t)gbUIStatWindowDrawFlag, DRAW_LESSTRANSPARENT, 0);
+    D2Win::Src::D2WinFont::DrawTextWithBackgroundRect(wszMessage, Inv::gnPanelOffsetX + 0x8b, Inv::ScreenSizeY + Inv::gnPanelOffsetY - 0x13b, (uint32_t)gbUIStatWindowDrawFlag, DRAW_LESSTRANSPARENT, 0);
 }
 
 static int32_t __stdcall CharAddClassToHitFactor(D2UnitStrc * pUnit, int32_t nValue) {
