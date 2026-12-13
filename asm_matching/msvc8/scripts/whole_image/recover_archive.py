@@ -1,19 +1,23 @@
-"""Export the hash-pinned 1.14d archival reconstruction beside the unsigned build.
+"""Export the hash-pinned 1.14d image and matching symbols beside the unsigned build.
 
-Optional, local only. The sole permissible file is the already published,
+Local only. The sole permissible executable is the already published,
 independently verified retail image, using the archived release records.
-The compiler's executable, its symbols and the installed game remain intact.
+The build's debug database is saved next to it under the release's debug
+identifier. The unsigned executable, its own PDB and the installed game
+remain intact.
 """
 
 import argparse
 import hashlib
 import json
 import os
+import struct
 import sys
 import tempfile
 from pathlib import Path
 
 import compare
+import debug_directory
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / "tests"))
 import verify
@@ -38,6 +42,32 @@ def export_exact(directory, contents):
     verify_release.check_known_release(path.read_bytes())
 
 
+def export_symbols(directory, local, image):
+    """Save the build's debug database under the identifier the release records.
+
+    Every section of the unsigned build equals the release, so its symbols
+    describe the retail addresses. A debugger pairs the two by the GUID and
+    age in the image's CodeView record. Only that GUID changes here, sixteen
+    bytes in the info stream. The PDB of the unsigned build is left as it is.
+    """
+    (start,) = [pos - 4 for name, pos, _ in verify_release.TOOL_FIELDS if name == "PDB GUID"]
+    marker, guid, age = struct.unpack_from("<4s16sI", image, start)
+    fresh = (local / debug_directory.PDB).read_bytes()
+    if marker != b"RSDS" or debug_directory.pdb_identity(fresh)[1] != age:
+        raise ValueError("Unexpected CodeView record or PDB age")
+    symbols = debug_directory.with_identity(fresh, guid)
+    at = debug_directory.info_stream(fresh) + 12
+    if symbols[:at] != fresh[:at] or symbols[at + 16 :] != fresh[at + 16 :]:
+        raise ValueError("More than the debug identifier changed")
+    path = directory / "Game.pdb"
+    if path.is_symlink():
+        raise ValueError("Unexpected link in the local archive directory")
+    if path.exists() and debug_directory.pdb_identity(path.read_bytes()) != (guid, age):
+        raise ValueError("A different symbol file already exists")
+    path.write_bytes(symbols)
+    return guid
+
+
 def recover(root, original, patch, oracle):
     if root.parent != (compare.ROOT / "build-exe").resolve():
         raise ValueError("Expected an existing run in build-exe")
@@ -54,6 +84,7 @@ def recover(root, original, patch, oracle):
     # Use the build's own symbol map to cross-check the final addresses.
     # This is diagnostic metadata, not a symbol file from Blizzard.
     (directory / "Game.map").write_bytes((local / "Game.map").read_bytes())
+    export_symbols(directory, local, checked)
     actual = compare.compare(directory)
     if not actual["identical"] or not actual["game"]["identical"] or actual["linked_sha256"] != verify.GOLD:
         raise ValueError("The strict file comparison failed")
@@ -74,7 +105,9 @@ def recover(root, original, patch, oracle):
         "The compiled image in [historical/packaged](../historical/packaged/verification.md) "
         "remains unsigned. The earlier link time, PDB identity and Blizzard publisher record "
         "belong to the archived release. No new signature was created. Game.map is the local "
-        "linker's map. The fresh PDB corresponds to the unsigned build only.\n\n"
+        "linker's map. Game.pdb is this build's debug database saved under the release's "
+        "debug identifier, so a debugger loads it for the retail image. The PDB beside the "
+        "unsigned build keeps its own identifier.\n\n"
         "[Byte sources](../historical/packaged/release-check.md) · [Strict comparison](comparison.json) "
         "· [Provenance at export](provenance.json)\n",
         encoding="utf-8",

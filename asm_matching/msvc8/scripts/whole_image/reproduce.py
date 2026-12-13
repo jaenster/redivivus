@@ -1,8 +1,9 @@
 """Build and verify the complete local x86 experiment in one native VC8 environment.
 
-No downloads. The default produces an unsigned file and verifies the published
-release in memory. --save-archive additionally exports the exact, checked
-archival reconstruction into its own directory. No game executable is run.
+No downloads. The run ends with the unsigned file from LINK, and beside it
+under archival/ the exact published Game.exe with a matching PDB. Use
+--no-archive to compare the release in memory only. --incremental reuses the
+compiler cache for sources that did not change. No game executable is run.
 """
 
 import argparse
@@ -93,7 +94,7 @@ def reproduce(options):
             oracle,
             "--crt-dir",
             crt,
-            "--force",
+            *([] if options.incremental else ["--force"]),
             "--pkware",
             library,
             "--data-patch",
@@ -132,7 +133,7 @@ def reproduce(options):
         *repeat,
     )
     records = ["--original", original, "--patch", release, "--oracle", oracle]
-    if options.save_archive:
+    if not options.no_archive:
         script("recover_archive.py", "--root", out, *records)
         script(
             "compare.py",
@@ -171,7 +172,9 @@ if __name__ == "__main__":
     parser.add_argument(
         "--from-layout", action="store_true", help="Use a just-finished build.py run with its current PCH"
     )
+    parser.add_argument("--incremental", action="store_true", help="Recompile only the sources that changed")
     parser.add_argument(
-        "--save-archive", action="store_true", help="Also save the exact retail reconstruction locally"
+        "--no-archive", action="store_true", help="Check the release in memory without saving it"
     )
+    parser.add_argument("--save-archive", action="store_true", help=argparse.SUPPRESS)
     reproduce(parser.parse_args())

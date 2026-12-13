@@ -725,6 +725,15 @@ class CompareTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 debug_directory.pdb_identity(bad)
 
+        other = bytes(range(16, 32))
+        renamed = debug_directory.with_identity(bytes(data), other)
+        self.assertEqual(debug_directory.pdb_identity(renamed), (other, 1))
+        at = 4 * page + 12
+        self.assertEqual(renamed[:at] + guid + renamed[at + 16 :], bytes(data))
+        for wrong in (bytes(16), other[:15]):
+            with self.assertRaises(ValueError):
+                debug_directory.with_identity(bytes(data), wrong)
+
         dest = self.root / "layout"
         dest.mkdir()
         debug_directory.fresh_pdb(dest)

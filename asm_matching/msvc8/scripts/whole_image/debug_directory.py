@@ -28,8 +28,8 @@ REPORT = "??_7Report@crashy@_3rdparty@Fog@@6B@"
 MSF = b"Microsoft C/C++ MSF 7.00\r\n\x1aDS\0\0\0"
 
 
-def pdb_identity(data):
-    """Read the PDB info stream from a VC8 multi-stream file."""
+def info_stream(data):
+    """Return the file offset of the PDB info stream in a VC8 multi-stream file."""
     if len(data) < 56 or not data.startswith(MSF):
         raise ValueError("Expected a VC8 MSF 7.00 database")
     size, _, blocks, length, _, index = struct.unpack_from("<6I", data, 32)
@@ -54,11 +54,34 @@ def pdb_identity(data):
     offset = 4 * (1 + streams + skip)
     if streams < 2 or not 28 <= second <= len(data) or offset + 4 > length:
         raise ValueError("Missing PDB info stream")
-    info = page(struct.unpack_from("<I", directory, offset)[0])
-    version, _, age, guid = struct.unpack_from("<III16s", info)
+    first_page = struct.unpack_from("<I", directory, offset)[0]
+    if first_page >= blocks:
+        raise ValueError("Invalid PDB page reference")
+    return first_page * size
+
+
+def pdb_identity(data):
+    """Read the GUID and age that a CodeView record must repeat."""
+    version, _, age, guid = struct.unpack_from("<III16s", data, info_stream(data))
     if version != 20000404 or not age or not any(guid):
         raise ValueError("Invalid VC8 PDB identity")
     return guid, age
+
+
+def with_identity(data, guid):
+    """Return the same database under another GUID. Nothing else changes.
+
+    A debugger pairs an image with a PDB by the GUID and age in the image's
+    CodeView record. The age stays as LINK wrote it.
+    """
+    _, age = pdb_identity(data)
+    if len(guid) != 16 or not any(guid):
+        raise ValueError("Expected a 16-byte debug identifier")
+    at = info_stream(data) + 12
+    renamed = data[:at] + guid + data[at + 16 :]
+    if pdb_identity(renamed) != (guid, age) or len(renamed) != len(data):
+        raise ValueError("The PDB info stream did not take the identifier")
+    return renamed
 
 
 def fresh_pdb(out):
