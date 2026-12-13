@@ -977,8 +977,8 @@ void __stdcall Shutdown() {
       Storm::Source::SMem::SMemFree(gpWardenResponseData, ".\\WARDEN\\WardenClient.cpp", 0x24f, 0);
     }
 
-    gnWardenResponseSize = 0;
     gpWardenResponseData = 0;
+    gnWardenResponseSize = 0;
 }
 
 BOOL __fastcall Init(uint32_t dwModuleParam) {
