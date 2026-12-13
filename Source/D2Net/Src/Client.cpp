@@ -40,8 +40,8 @@ namespace D2Net::SRC::Client {
 // Sets client connection timeout value in gnNetConnectionTimeoutMs. Thread-safe update via critical section. Only applies to non-singleplayer modes.
 // 1.14d mac: 002dcb35
 void __fastcall SetConnected(int32_t bConnected) {
-    BOOL BVar1 = ::D2Net::Game::Server::CheckIfConnectionTypeIsSinglePlayer();
-    if (BVar1) {
+    BOOL bSinglePlayer = ::D2Net::Game::Server::CheckIfConnectionTypeIsSinglePlayer();
+    if (bSinglePlayer) {
       return;
     }
 
@@ -53,8 +53,8 @@ void __fastcall SetConnected(int32_t bConnected) {
 // Gets client connection timeout value from gnNetConnectionTimeoutMs. Thread-safe read via critical section. Returns 1 for singleplayer, 0 if no packet buffer.
 // 1.14d mac: 002dcb74
 int32_t __stdcall IsConnected() {
-    BOOL BVar1 = ::D2Net::Game::Server::CheckIfConnectionTypeIsSinglePlayer();
-    if (BVar1) {
+    BOOL bSinglePlayer = ::D2Net::Game::Server::CheckIfConnectionTypeIsSinglePlayer();
+    if (bSinglePlayer) {
       return 1;
     }
     if (!pD2PacketsClientBuffer) {
@@ -114,8 +114,8 @@ void __stdcall ConnectToServer(eD2GSConnectionType neD2GSConnectionType, char * 
     pD2PacketsClientBuffer = D2_NEW_AT(D2PacketsClientStrc, ".\\SRC\\Client.cpp", 200);
     memset(pD2PacketsClientBuffer, 0, sizeof(D2PacketsClientStrc));
     ::D2Net::Game::Server::SetD2GSConnectionType(neD2GSConnectionType);
-    BOOL BVar1 = ::D2Net::Game::Server::CheckIfConnectionTypeIsSinglePlayer();
-    if (BVar1) {
+    BOOL bSinglePlayer = ::D2Net::Game::Server::CheckIfConnectionTypeIsSinglePlayer();
+    if (bSinglePlayer) {
       ::D2Net::Game::Server::SendStartLogon();
       return;
     }
@@ -143,8 +143,8 @@ void __stdcall ShutdownConnection() {
     ::D2Net::SRC::D2Net::FreeAllClientD2Packets(&gNetClientCritSect, &pD2PacketClient_from_0xAF);
     ::D2Net::SRC::D2Net::FreeAllClientD2Packets(&gNetClientCritSect, &pD2PacketClient_to_0xAE);
     /* LPCRITICAL_SECTION lpCriticalSection for DeleteCriticalSection */ DeleteCriticalSection(&gNetClientCritSect);
-    BOOL BVar1 = ::D2Net::Game::Server::CheckIfConnectionTypeIsSinglePlayer();
-    if (BVar1) {
+    BOOL bSinglePlayer = ::D2Net::Game::Server::CheckIfConnectionTypeIsSinglePlayer();
+    if (bSinglePlayer) {
       return;
     }
 
@@ -236,8 +236,8 @@ int __stdcall ParseReceiveBufferIntoPacketQueues() {
 
 void ClearClientConnectedOnSocketError() {
     WSAGetLastError();
-    BOOL BVar1 = ::D2Net::Game::Server::CheckIfConnectionTypeIsSinglePlayer();
-    if (BVar1) {
+    BOOL bSinglePlayer = ::D2Net::Game::Server::CheckIfConnectionTypeIsSinglePlayer();
+    if (bSinglePlayer) {
       return;
     }
 
@@ -247,8 +247,8 @@ void ClearClientConnectedOnSocketError() {
 }
 
 void ClearClientConnected() {
-    BOOL BVar1 = ::D2Net::Game::Server::CheckIfConnectionTypeIsSinglePlayer();
-    if (BVar1) {
+    BOOL bSinglePlayer = ::D2Net::Game::Server::CheckIfConnectionTypeIsSinglePlayer();
+    if (bSinglePlayer) {
       return;
     }
 
@@ -369,10 +369,10 @@ void __fastcall SendPacketToServer(void * pUnused, uint16_t nPacketSize, char * 
 static int32_t sSendPacketToD2GSOnline(char * pBytes, uint32_t nSize) {
     int32_t nSendResult = send(::D2Net::SRC::Client::CLIENT_SocketToServer, pBytes, nSize, 0);
     if (nSendResult == -1) {
-      BOOL BVar1;
+      BOOL bSinglePlayer;
       WSAGetLastError();
-      BVar1 = ::D2Net::Game::Server::CheckIfConnectionTypeIsSinglePlayer();
-      if (!BVar1) {
+      bSinglePlayer = ::D2Net::Game::Server::CheckIfConnectionTypeIsSinglePlayer();
+      if (!bSinglePlayer) {
         /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gNetClientCritSect);
         /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ ::D2Net::SRC::Client::gbClientConnected = 0;
         LeaveCriticalSection(&gNetClientCritSect);
@@ -391,8 +391,8 @@ uint32_t __stdcall SendPacketAfterChecks(uint32_t nSize, int32_t Unused, char * 
       return 0;
     }
 
-    BOOL BVar1 = ::D2Net::Game::Server::CheckIfConnectionTypeIsSinglePlayer();
-    if (BVar1) {
+    BOOL bSinglePlayer = ::D2Net::Game::Server::CheckIfConnectionTypeIsSinglePlayer();
+    if (bSinglePlayer) {
       if ((uint16_t)nSize > 0x204) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1c6);
         exit(-1);

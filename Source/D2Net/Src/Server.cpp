@@ -211,16 +211,16 @@ namespace D2Net::Game::Server {
 
 // 1.14d mac: 002dccb0
 int __stdcall CreateThreadClientSocketOrSingleplayer() {
-    BOOL BVar1 = CheckIfConnectionTypeIsSinglePlayer();
-    if (BVar1) {
+    BOOL bSinglePlayer = CheckIfConnectionTypeIsSinglePlayer();
+    if (bSinglePlayer) {
       return 2;
     }
 
     DWORD dwWaitResult = WaitForSingleObject(SERVER_THREAD, 100);
     if (!dwWaitResult) {
       if (SRC::Client::CLIENT_SocketToServer != -1) {
-        BVar1 = CheckIfConnectionTypeIsSinglePlayer();
-        if (!BVar1) {
+        bSinglePlayer = CheckIfConnectionTypeIsSinglePlayer();
+        if (!bSinglePlayer) {
           /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gNetClientCritSect);
           /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ SRC::Client::gbClientConnected = 1;
           LeaveCriticalSection(&gNetClientCritSect);
@@ -395,8 +395,8 @@ void __stdcall QServerFindIpAddressByClientIdForQServer(int32_t nClientId, char 
 }
 
 uint32_t __stdcall GetIpFromToken(uint32_t nToken) {
-    uint32_t uVar1 = Fog::Src::GetClientIpByToken(gpQServer, nToken);
-    return uVar1;
+    uint32_t dwClientIp = Fog::Src::GetClientIpByToken(gpQServer, nToken);
+    return dwClientIp;
 }
 
 void __stdcall GetClientSocketByToken(uint32_t nToken) {
