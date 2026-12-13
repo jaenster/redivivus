@@ -225,10 +225,10 @@ TEST_CASE("d2common: a talk list of one message is already sorted") {
     CHECK(nMessage == 7);
 }
 
-// SortMessageList (0018ae3e) copies the list into a buffer of 0xc-byte records (code at +0, type
-// at +4) and sorts it with SortMessages, which steps by sizeof(D2SCmdPresetTalkMessageStrc). That
-// is 0xc on i686 but 0x10 on 64-bit, where the sort reads the wrong bytes: may fail there.
-TEST_CASE("d2common: a talk list sorts by code with the head first" * doctest::may_fail()) {
+// SortMessageList (0018ae3e) copies the list into a buffer of D2SCmdPresetTalkMessageStrc-sized
+// records (code at +0, type at +4) and sorts it with SortMessages, which steps by the same size:
+// 0xc on i686, 0x10 on 64-bit, so the buffer and the sort agree on both.
+TEST_CASE("d2common: a talk list sorts by code with the head first") {
     List l;
     Txt::AddNewGossipText(l.p, 3, 1);
     Txt::AddNewGossipText(l.p, 5, 2);
