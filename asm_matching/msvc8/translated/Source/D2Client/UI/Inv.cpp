@@ -2975,8 +2975,8 @@ static void __stdcall sUpdateItemUnderCursor(D2UnitStrc * pUnit, D2InventoryStrc
       gaInventorySelectState = nCellY;
       gpInventoryContextUi = nCellX;
       gbInvItemUnderCursorExists = 1;
-      gpInvHoveredItem = 0;
       pItemToDescribe = 0;
+      gpInvHoveredItem = 0;
       return;
     }
 
@@ -3007,8 +3007,8 @@ static void __stdcall sUpdateItemUnderCursor(D2UnitStrc * pUnit, D2InventoryStrc
     }
 
     gbInvItemUnderCursorExists = 0;
-    gpInvHoveredItem = 0;
     pItemToDescribe = 0;
+    gpInvHoveredItem = 0;
 }
 
 static void __stdcall sUpdateBodySlotUnderCursor(int32_t nBodyLoc, D2UnitStrc * pUnit, D2InventoryStrc * pInventory) {
