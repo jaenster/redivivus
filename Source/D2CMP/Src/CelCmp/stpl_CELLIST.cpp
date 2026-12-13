@@ -19,8 +19,8 @@ typedef _EXCEPTION_DISPOSITION (*pfnEHHandlerRoutine)(EHExceptionRecord * pExcep
 
 template void TSExplicitList<CELLIST, -572662307>::Destructor();
 
-// stpl-orphan: a COMDAT copy in TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, 16> that no member owns
-void __thiscall Destructor2(TSExplicitList<TSHashObjectChunk<::CELLIST, HASHKEY_NONE>, 16>* pThis) {
+// stpl-orphan: a COMDAT copy in TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, STPL_CHUNK_LINK_OFFSET> that no member owns
+void __thiscall Destructor2(TSExplicitList<TSHashObjectChunk<::CELLIST, HASHKEY_NONE>, STPL_CHUNK_LINK_OFFSET>* pThis) {
     TSLink<TSHashObjectChunk<::CELLIST, HASHKEY_NONE>>** pBackLink;
     pThis->UnlinkAll();
     TSLink<TSHashObjectChunk<::CELLIST, HASHKEY_NONE>>* pTVar1 = &pThis->m_terminator;
@@ -470,7 +470,7 @@ TSHashObjectChunk<::CELLIST, HASHKEY_NONE> * __fastcall Unknown10(TSHashObjectCh
     return pChunk;
 }
 
-template<> TSHashObjectChunk<::CELLIST, HASHKEY_NONE>* TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, 16>::NewNode(uint32_t nLocation, uint32_t nExtraBytes, uint32_t dwFlags) {
+template<> TSHashObjectChunk<::CELLIST, HASHKEY_NONE>* TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, STPL_CHUNK_LINK_OFFSET>::NewNode(uint32_t nLocation, uint32_t nExtraBytes, uint32_t dwFlags) {
     TSHashObjectChunk<::CELLIST, HASHKEY_NONE>* pNewChunkNew = (TSHashObjectChunk<::CELLIST, HASHKEY_NONE>*)Storm::Source::SMem::SMemAlloc(nExtraBytes + sizeof(TSHashObjectChunk<::CELLIST, HASHKEY_NONE>), D2CMP::Draw::gszTypeNameHashObjectChunkCELLIST, -2, dwFlags | 8);
     TSHashObjectChunk<::CELLIST, HASHKEY_NONE>* pNewChunk;
     if (pNewChunkNew) {

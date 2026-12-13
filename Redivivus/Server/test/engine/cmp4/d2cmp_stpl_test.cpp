@@ -45,7 +45,7 @@ namespace cmp4_stpl {
 
 using List = TSExplicitList<CELLIST, -572662307>;
 using Chunk = TSHashObjectChunk<CELLIST, HASHKEY_NONE>;
-using ChunkList = TSExplicitList<Chunk, 16>;
+using ChunkList = TSExplicitList<Chunk, STPL_CHUNK_LINK_OFFSET>;
 using ListArray = TSGrowableArray<List>;
 using CelArray = TSGrowableArray<CELLIST>;
 using Export = TSExportTableSync<CELLIST, HCELLIST__ *, HLOCKEDCELLIST__ *, CCritSect, 0>;
@@ -668,17 +668,12 @@ TEST_CASE("d2cmp: the CELLIST hash table unlinks, clears and destroys its slots"
     CHECK(IsEmpty(&t.tReuseList));
 }
 
-// 64-bit divergence (OURS): the chunk list's template argument hardcodes 16, the chunk link's
-// offset in 1.14d (the static_assert in Src/stpl_CELLIST.cpp pins 0x10 on 32-bit). With 8-byte
-// pointers TSHashObjectChunk<CELLIST> puts pArray at 8 and m_link at 0x18, so a list built by
-// Constructor() addresses the link 8 bytes early, over nArrayChunk and the padding. 1.14d never
-// links a chunk (TSHashTableReuse<CELLIST>::InternalNew allocates nodes one by one), so it is
-// latent.
-TEST_CASE("d2cmp: the CELLIST chunk list's template offset is the chunk's link"
-          * doctest::may_fail(sizeof(void *) == 8)) {
+// The chunk list's template offset is the chunk link's: 0x10 in 1.14d (the static_assert in
+// Src/stpl_CELLIST.cpp pins it on 32-bit), 0x18 with 8-byte pointers, where pArray is at 8.
+TEST_CASE("d2cmp: the CELLIST chunk list's template offset is the chunk's link") {
     ChunkList l;
     l.Constructor();
-    CHECK(l.m_linkoffset == 16);
+    CHECK(l.m_linkoffset == (sizeof(void *) == 4 ? 0x10 : 0x18));
     CHECK(l.m_linkoffset == (int)offsetof(Chunk, m_link));
 }
 

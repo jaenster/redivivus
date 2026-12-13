@@ -282,7 +282,7 @@ void __thiscall Destructor2(TSExplicitList<::SGAMEDATA, -572662307>* pThis) {
 
 // Destructor: unlinks every chunk, then unlinks the terminator.
 // Same code as TSExplicitList<TSHashObjectChunk<CELLIST,..>,16>::Destructor 006028d0; T from its call to UnlinkAll 0044f930.
-template void TSExplicitList<TSHashObjectChunk<SGAMEDATA, HASHKEY_NONE>, 16>::Destructor();
+template void TSExplicitList<TSHashObjectChunk<SGAMEDATA, HASHKEY_NONE>, STPL_CHUNK_LINK_OFFSET>::Destructor();
 
 // The TSExplicitList<SGAMEDATA, -572662307> constructor: an empty list with its template link offset.
 // 0044fb10 is an out-of-line COMDAT copy with no callers.
@@ -296,7 +296,7 @@ StormLinkedListStrc * __fastcall TSExplicitListConstructor(StormLinkedListStrc *
     return pList;
 }
 
-template TSExplicitList<TSHashObjectChunk<::SGAMEDATA, HASHKEY_NONE>, 16>* TSExplicitList<TSHashObjectChunk<SGAMEDATA, HASHKEY_NONE>, 16>::Constructor();
+template TSExplicitList<TSHashObjectChunk<::SGAMEDATA, HASHKEY_NONE>, STPL_CHUNK_LINK_OFFSET>* TSExplicitList<TSHashObjectChunk<SGAMEDATA, HASHKEY_NONE>, STPL_CHUNK_LINK_OFFSET>::Constructor();
 
 template<> void TSExplicitList<SGAMEDATA, -572662307>::PlacementConstructor() {
     if (!this) {
@@ -436,7 +436,7 @@ TSHashObjectChunk<::SGAMEDATA, HASHKEY_NONE> * __fastcall Unknown7(TSHashObjectC
     return pChunk;
 }
 
-template<> TSHashObjectChunk<::SGAMEDATA, HASHKEY_NONE>* TSExplicitList<TSHashObjectChunk<SGAMEDATA, HASHKEY_NONE>, 16>::NewNode(uint32_t nLocation, uint32_t nExtraBytes, uint32_t dwFlags) {
+template<> TSHashObjectChunk<::SGAMEDATA, HASHKEY_NONE>* TSExplicitList<TSHashObjectChunk<SGAMEDATA, HASHKEY_NONE>, STPL_CHUNK_LINK_OFFSET>::NewNode(uint32_t nLocation, uint32_t nExtraBytes, uint32_t dwFlags) {
     TSHashObjectChunk<::SGAMEDATA, HASHKEY_NONE>* pChunkNew = (TSHashObjectChunk<::SGAMEDATA, HASHKEY_NONE>*)Storm::Source::SMem::SMemAlloc(nExtraBytes + sizeof(SGAMEDATAChunk), D2Client::GAME::Record::s___AV__TSHashObjectChunk_USGAMEDA_0070f5f4, -2, dwFlags | 8);
     TSHashObjectChunk<::SGAMEDATA, HASHKEY_NONE>* pChunk;
     if (pChunkNew) {
