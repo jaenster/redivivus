@@ -4,6 +4,10 @@
 3	3rdparty/zlib/crc32.c
 5	Redivivus/Server/test/engine/cmp3/d2cmp_spritecache_test.cpp
 5	Redivivus/Server/test/engine/cmp3/d2cmp_tiles_test.cpp
+3	Redivivus/Server/test/engine/cmp4/cmp4_mpq.h
+2	Redivivus/Server/test/engine/cmp4/d2cmp_projects_test.cpp
+1	Redivivus/Server/test/engine/cmp4/d2cmp_remap_test.cpp
+4	Redivivus/Server/test/engine/cmp4/sfile_lists_test.cpp
 4	Redivivus/Server/test/engine/d2cmp/d2cmp_tables_test.cpp
 1	Redivivus/Server/test/engine/d2common/d2common_collision_test.cpp
 3	Redivivus/Server/test/engine/d2common/d2common_dungeon_test.cpp
