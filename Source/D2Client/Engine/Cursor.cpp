@@ -487,7 +487,7 @@ void __stdcall UIDrawCursorWithItem() {
           exit(-1);
         }
 
-        Engine::Gfx::DrawItemGfx(pCursorItem, gnCursorType - ((uint32_t)D2CMP::SRC::CelCmp::GetDC6Width(sGfxData.pDC6Block) >> 1) + MouseX, MouseY - ((uint32_t)D2CMP::SRC::CelCmp::GetDC6Height(sGfxData.pDC6Block) >> 1));
+        Engine::Gfx::DrawItemGfx(pCursorItem, MouseX - ((uint32_t)D2CMP::SRC::CelCmp::GetDC6Width(sGfxData.pDC6Block) >> 1) + gnCursorType, MouseY - ((uint32_t)D2CMP::SRC::CelCmp::GetDC6Height(sGfxData.pDC6Block) >> 1));
       }
       return;
     }
@@ -504,10 +504,10 @@ void __stdcall UIDrawCursorWithItem() {
     } else if (MouseY > (int)gnCursorClipHeight - 1) {
       nPositionY = gnCursorClipHeight - 1;
     }
-    if (nPositionX < MouseX) {
-      nPositionX = MouseX;
-    } else if (nPositionX > (int)gnCursorItemAnimDrawOffset - MouseX - 1) {
-      nPositionX = gnCursorItemAnimDrawOffset - MouseX - 1;
+    if (nPositionX < gnCursorType) {
+      nPositionX = gnCursorType;
+    } else if (nPositionX > (int)gnCursorItemAnimDrawOffset - gnCursorType - 1) {
+      nPositionX = gnCursorItemAnimDrawOffset - gnCursorType - 1;
     }
 
     memset(&sGfxData, 0, sizeof(sGfxData));
