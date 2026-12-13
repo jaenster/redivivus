@@ -70,8 +70,12 @@ TEST_CASE("units4: a gambler keeps one proxy inventory per player until it is re
     // Akara is no gambler: no proxy, and removing one from her does nothing.
     CHECK(Proxy::GetPlayerProxyInventory(pGame, tHero.pPlayer, tAkara.pNpc) == nullptr);
     Proxy::RemovePlayerProxyInventory(pGame, tAkara.pNpc, tHero.pPlayer);
-    // Another player's GUID leaves this player's proxy alone.
-    Proxy::RemovePlayerProxyInventory(pGame, tGheed.pNpc, tAkara.pNpc);
+    // Another player's GUID leaves this player's proxy alone. A second player, not a monster: a
+    // monster's GUID is counted apart from the players' and can be this player's.
+    Hero tOther(1, "u4gambleB");
+    REQUIRE(tOther.pPlayer != nullptr);
+    REQUIRE(tOther.pPlayer->nUnitGUID != tHero.pPlayer->nUnitGUID);
+    Proxy::RemovePlayerProxyInventory(pGame, tGheed.pNpc, tOther.pPlayer);
     CHECK(Proxy::GetPlayerProxyInventory(pGame, tHero.pPlayer, tGheed.pNpc) != nullptr);
 
     // The proxy items go to the client with the NPC's own (SendProxyItemsToClient).
