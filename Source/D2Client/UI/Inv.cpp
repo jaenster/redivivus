@@ -4130,7 +4130,7 @@ BOOL __fastcall HandleInventoryLeftDown(D2UIMouseMsgStrc * pMsg) {
     pMsg->bHandled = 1;
     pMsg->dwResult = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
-    if ((int)nCursorX >= ui::ScreenSizeX - gnPanelOffsetX - 0x12e && (int)nCursorX <= ui::ScreenSizeX - gnPanelOffsetX - 0x10e && nMouseY >= gnPanelOffsetY - 0x60 + ScreenSizeY && nMouseY <= gnPanelOffsetY - 0x40 + ScreenSizeY) {
+    if ((int)nCursorX >= ui::ScreenSizeX - gnPanelOffsetX - 0x12e && (int)nCursorX <= ui::ScreenSizeX - gnPanelOffsetX - 0x10e && nMouseY >= ScreenSizeY + gnPanelOffsetY - 0x60 && nMouseY <= ScreenSizeY + gnPanelOffsetY - 0x40) {
       gbInvPanelButtonPressed = 1;
       pMsg->bHandled = 1;
       pMsg->dwResult = 0;
