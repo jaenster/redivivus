@@ -107,7 +107,7 @@ jobs:
             -DCMAKE_TOOLCHAIN_FILE=cmake/mingw-x86_64.cmake \
             -DCMAKE_CXX_COMPILER_LAUNCHER=ccache -DCMAKE_C_COMPILER_LAUNCHER=ccache \
             -DREDIVIVUS_SERVER=ON -DREDIVIVUS_MODULE_LIBRARIES=ON -DREDIVIVUS_OPENGL=OFF \
-            -DREDIVIVUS_PERMISSIVE=OFF -DREDIVIVUS_FFMPEG_INCLUDE="$inc"
+            -DREDIVIVUS_FFMPEG_INCLUDE="$inc"
 
       - name: Link d2host and the server library
         run: |

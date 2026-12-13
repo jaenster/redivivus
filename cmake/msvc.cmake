@@ -14,9 +14,6 @@
 if(REDIVIVUS_LOUD)
     message(FATAL_ERROR "REDIVIVUS_LOUD uses GCC's sanitizers and guard sections; build it with mingw-w64")
 endif()
-if(REDIVIVUS_PERMISSIVE)
-    message(STATUS "REDIVIVUS_PERMISSIVE has no MSVC meaning here; ignored")
-endif()
 
 if(CMAKE_CXX_COMPILER_ID STREQUAL "Clang")
     set(D2_CLANG_CL ON)

@@ -18,7 +18,6 @@ set(_flags -g -w -fms-extensions -fwrapv
     "SHELL:-include ${_tools_compat_root}/Redivivus/d2_hand.h")
 if(CMAKE_SIZEOF_VOID_P EQUAL 8)
     set(_defs D2_OS_WIN=1 D2_TARGET_CLIENT=1 D2_ARCH_X64=1)
-    list(APPEND _flags -fpermissive)    # as the 64-bit game build (docs/building-x64.md)
 else()
     set(_defs D2_OS_WIN=1 D2_TARGET_CLIENT=1 D2_ARCH_X86=1)
 endif()

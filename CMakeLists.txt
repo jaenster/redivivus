@@ -99,8 +99,6 @@ endif()
 
 option(REDIVIVUS_MODULE_LIBRARIES
     "One static library per module, linked whole in the original order. OFF compiles the tree into the executable directly." ON)
-option(REDIVIVUS_PERMISSIVE
-    "Add -fpermissive. Opt-in only: the gate is that every TU compiles strict." OFF)
 option(REDIVIVUS_DEV
     "Development build: per-call tracing and the in-process control channel, which listens on an unauthenticated TCP port." OFF)
 option(REDIVIVUS_LOUD
@@ -239,9 +237,6 @@ else()
     if(EXISTS "${D2_SUPPORT}/d2_hand.h")
         target_compile_options(d2_flags INTERFACE
             "$<${CXX_ONLY}:SHELL:-include ${D2_SUPPORT}/d2_hand.h>")
-    endif()
-    if(REDIVIVUS_PERMISSIVE)
-        target_compile_options(d2_flags INTERFACE "$<${CXX_ONLY}:-fpermissive>")
     endif()
 endif()
 if(REDIVIVUS_DEV)
