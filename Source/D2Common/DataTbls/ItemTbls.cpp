@@ -1358,7 +1358,7 @@ D2ItemRatioTxt * __stdcall QualityRatioGetLine(uint32_t nItemClassId, uint32_t d
     uint16_t wMinVal;
     int nBestMatchIdx = -1;
     uint32_t nBestMinVal = -1;
-    uint32_t uVar1 = ITEMS::Items::CheckIfHasClass(nItemClassId);
+    uint32_t nClass = ITEMS::Items::CheckIfHasClass(nItemClassId);
     uint32_t bIsUpgradeable = ITEMS::Items::CheckIfUpgradeable(nItemClassId);
     if (nQualityTier && nQualityTier != 100) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x61d);
@@ -1369,7 +1369,7 @@ D2ItemRatioTxt * __stdcall QualityRatioGetLine(uint32_t nItemClassId, uint32_t d
     if (nTxtItemRatioSize > 0) {
       short int* pEntry = &pTxtItemRatio->Version;
       do {
-        if (uVar1 == (uint8_t)*(char*)((char*)pEntry + 3) && bIsUpgradeable == *(uint8_t*)(pEntry + 1)) {
+        if (nClass == (uint8_t)*(char*)((char*)pEntry + 3) && bIsUpgradeable == *(uint8_t*)(pEntry + 1)) {
           wMinVal = *pEntry;
           if (wMinVal <= nQualityTier && (int)(uint32_t)wMinVal >= (int)nBestMinVal) {
             nBestMinVal = (uint32_t)wMinVal;

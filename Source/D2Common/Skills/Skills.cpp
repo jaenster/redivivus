@@ -782,16 +782,16 @@ static BOOL __stdcall sCheckWeaponRequirements(D2UnitStrc * pUnit, D2SkillStrc *
       }
     }
 
-    int32_t iVar1 = sCheckItemTypeRequirement(pRightItem, pUnit, &psSkillFields->skill, 0);
-    if (iVar1) {
-      iVar1 = sCheckItemTypeRequirement(pUnit, pRightItem, &psSkillFields->skill, 1);
-      return iVar1;
+    int32_t nResult = sCheckItemTypeRequirement(pRightItem, pUnit, &psSkillFields->skill, 0);
+    if (nResult) {
+      nResult = sCheckItemTypeRequirement(pUnit, pRightItem, &psSkillFields->skill, 1);
+      return nResult;
     }
 
-    iVar1 = sCheckItemTypeRequirement(pRightItem, pUnit, &psSkillFields->skill, 1);
-    if (iVar1) {
-      iVar1 = sCheckItemTypeRequirement(pUnit, pRightItem, &psSkillFields->skill, 0);
-      return iVar1;
+    nResult = sCheckItemTypeRequirement(pRightItem, pUnit, &psSkillFields->skill, 1);
+    if (nResult) {
+      nResult = sCheckItemTypeRequirement(pUnit, pRightItem, &psSkillFields->skill, 0);
+      return nResult;
     }
 
     return 0;
@@ -2769,8 +2769,8 @@ int __fastcall EvalSkillDescCalcCurrentLevel(eD2Skills eSkill, uint8_t byCalcTyp
       }
     }
 
-    uint32_t uVar1 = EvalDescCalcValue(*ppUnit, byCalcType, eSkill, nSkillLevel);
-    return uVar1;
+    uint32_t nValue = EvalDescCalcValue(*ppUnit, byCalcType, eSkill, nSkillLevel);
+    return nValue;
 }
 
 // 1.14d mac: 00186359
@@ -3376,8 +3376,8 @@ int32_t __stdcall CanUseSkill(D2UnitStrc * pUnit, D2SkillStrc * pSkill) {
       return 1;
     }
 
-    int iVar1 = sCheckRestriction(pUnit, pSkill);
-    if (!iVar1) {
+    int nResult = sCheckRestriction(pUnit, pSkill);
+    if (!nResult) {
       return 4;
     }
 

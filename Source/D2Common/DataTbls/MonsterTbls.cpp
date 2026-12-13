@@ -674,12 +674,12 @@ uint16_t * __fastcall GetRandomUniqueName(D2UnitStrc * pUnit, int nTableIndex) {
       return &gwMonsterTblsDefaultId;
     }
 
-    uint32_t uVar1 = Seed::RandomRandomNumberSelector(&pUnit->sSeed, gsTxtUniqueNameTables.anSize[nTableIndex]);
-    if (!gsTxtUniqueNameTables.apTable[nTableIndex][uVar1]) {
+    uint32_t nRandomIndex = Seed::RandomRandomNumberSelector(&pUnit->sSeed, gsTxtUniqueNameTables.anSize[nTableIndex]);
+    if (!gsTxtUniqueNameTables.apTable[nTableIndex][nRandomIndex]) {
       return &gwMonsterTblsDefaultId;
     }
 
-    uint16_t* pWVar2 = D2Lang::StrTable::strtable::GetLocaleString(gsTxtUniqueNameTables.apTable[nTableIndex][uVar1]);
+    uint16_t* pWVar2 = D2Lang::StrTable::strtable::GetLocaleString(gsTxtUniqueNameTables.apTable[nTableIndex][nRandomIndex]);
     if (!pWVar2) {
       return &gwMonsterTblsDefaultId;
     }
@@ -692,12 +692,12 @@ uint16_t * __fastcall GetRandomUniquePrefix(D2UnitStrc * pUnit) {
       return (uint16_t*)&gwMonsterTblsDefaultId;
     }
 
-    uint32_t uVar1 = Seed::RandomRandomNumberSelector(&pUnit->sSeed, gsTxtUniqueNameTables.anSize[0]);
-    if (!gsTxtUniqueNameTables.apTable[0][uVar1]) {
+    uint32_t nRandomIndex = Seed::RandomRandomNumberSelector(&pUnit->sSeed, gsTxtUniqueNameTables.anSize[0]);
+    if (!gsTxtUniqueNameTables.apTable[0][nRandomIndex]) {
       return (uint16_t*)&gwMonsterTblsDefaultId;
     }
 
-    uint16_t* pWVar2 = D2Lang::StrTable::strtable::GetLocaleString(gsTxtUniqueNameTables.apTable[0][uVar1]);
+    uint16_t* pWVar2 = D2Lang::StrTable::strtable::GetLocaleString(gsTxtUniqueNameTables.apTable[0][nRandomIndex]);
     if (!pWVar2) {
       return (uint16_t*)&gwMonsterTblsDefaultId;
     }
@@ -796,16 +796,16 @@ D2ParsedTreasureClassEntriesStrc * __fastcall AddOneParsedTCEntry(D2ParsedTreasu
 // 1.14d mac: 0014831b
 void __fastcall AdjustRarities(D2ParsedTreasureClassStrc * pParsedTC, D2ParsedTreasureClassEntriesStrc * pParsedTCEntry, int32_t nRarity, BOOL bIsNotVersion100) {
     intptr_t nClassicCumul;
-    int32_t iVar1;
+    int32_t nTotalWeight;
     uint8_t* pCumulEntry;
     intptr_t nEntryIdx = ((intptr_t)pParsedTCEntry - (intptr_t)pParsedTC->pEntries) / 0x1c;
     if (nEntryIdx == pParsedTC->nEntriesCount - 1) {
-      iVar1 = pParsedTC->nTotalWeightExpansion;
+      nTotalWeight = pParsedTC->nTotalWeightExpansion;
     } else {
-      iVar1 = pParsedTC->pEntries[nEntryIdx + 1].nCumulativeWeightExpansion;
+      nTotalWeight = pParsedTC->pEntries[nEntryIdx + 1].nCumulativeWeightExpansion;
     }
 
-    int nExpCumul = iVar1 - pParsedTCEntry->nCumulativeWeightExpansion;
+    int nExpCumul = nTotalWeight - pParsedTCEntry->nCumulativeWeightExpansion;
     if (nExpCumul != nRarity) {
       intptr_t nRarityDelta;
       nExpCumul = nRarity - nExpCumul;
@@ -825,11 +825,11 @@ void __fastcall AdjustRarities(D2ParsedTreasureClassStrc * pParsedTC, D2ParsedTr
       return;
     }
     if (nEntryIdx == pParsedTC->nEntriesCount - 1) {
-      iVar1 = pParsedTC->nTotalWeightClassic;
-      nExpCumul = iVar1 - pParsedTCEntry->nCumulativeWeightClassic;
+      nTotalWeight = pParsedTC->nTotalWeightClassic;
+      nExpCumul = nTotalWeight - pParsedTCEntry->nCumulativeWeightClassic;
     } else {
-      iVar1 = pParsedTC->pEntries[nEntryIdx + 1].nCumulativeWeightClassic;
-      nExpCumul = iVar1 - pParsedTCEntry->nCumulativeWeightClassic;
+      nTotalWeight = pParsedTC->pEntries[nEntryIdx + 1].nCumulativeWeightClassic;
+      nExpCumul = nTotalWeight - pParsedTCEntry->nCumulativeWeightClassic;
     }
     if (nExpCumul == nRarity) {
       return;

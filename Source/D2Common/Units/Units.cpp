@@ -405,7 +405,7 @@ D2SkillStrc * __stdcall GetCurrentSkill(D2UnitStrc * pUnit) {
 // @sourcefile .\UNITS\Units.cpp
 // 1.14d mac: 0018e8e3
 D2UnitStrc * __stdcall AllocUnit(D2PoolManagerStrc * pMemory, eD2UnitType eUnitType) {
-    D2UnitDataMonsterStrc* local_EAX_79;
+    D2UnitDataMonsterStrc* pDataMonster;
     D2UnitStrc* pUnit = D2_NEW_POOL_AT(pMemory, D2UnitStrc, ".\\UNITS\\Units.cpp", 0x66e);
     memset(pUnit, 0, sizeof(D2UnitStrc));
     pUnit->eUnitType = eUnitType;
@@ -413,9 +413,9 @@ D2UnitStrc * __stdcall AllocUnit(D2PoolManagerStrc * pMemory, eD2UnitType eUnitT
     switch (eUnitType) {
       case UNIT_MONSTER:
         {
-          local_EAX_79 = D2_NEW_POOL_AT(pMemory, D2UnitDataMonsterStrc, ".\\UNITS\\Units.cpp", 0x67b);
-          pUnit->pUnitData.pUnitDataMonster = local_EAX_79;
-          memset(local_EAX_79, 0, sizeof(D2UnitDataMonsterStrc));
+          pDataMonster = D2_NEW_POOL_AT(pMemory, D2UnitDataMonsterStrc, ".\\UNITS\\Units.cpp", 0x67b);
+          pUnit->pUnitData.pUnitDataMonster = pDataMonster;
+          memset(pDataMonster, 0, sizeof(D2UnitDataMonsterStrc));
           break;
         }
     }
@@ -3552,7 +3552,7 @@ void __stdcall AdvanceAnimFrame(D2UnitStrc * pUnit) {
     uint32_t nSeqMode;
     pUnit->nActionFrame = 0;
     if (pUnit->pAnimSeq) {
-      int32_t iVar1;
+      int32_t bUpdated;
       nSeqMode = pUnit->nSeqFrame;
       pUnit->eUnitFlags &= ~UNITFLAG_SQGFXCHANGE;
       nPrevFrame = pUnit->nSeqAnimSpeed + nSeqMode;
@@ -3562,8 +3562,8 @@ void __stdcall AdvanceAnimFrame(D2UnitStrc * pUnit) {
       }
 
       pUnit->nFrameCount -= pUnit->nSeqAnimSpeed;
-      iVar1 = sUpdateSequenceMode(pUnit, nSeqMode);
-      if (iVar1) {
+      bUpdated = sUpdateSequenceMode(pUnit, nSeqMode);
+      if (bUpdated) {
         pUnit->eUnitFlags |= UNITFLAG_SQGFXCHANGE;
         return;
       }

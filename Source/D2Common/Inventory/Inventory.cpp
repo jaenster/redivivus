@@ -1062,7 +1062,7 @@ BOOL __stdcall CheckGridOccupancy(D2InventoryStrc * pInventory, D2UnitStrc * pUn
     return 1;
 }
 
-int __stdcall Unknown3(int param_1, int param_2, int param_3, int param_4) {
+int __stdcall Unknown3(int nArg1, int nArg2, int nArg3, int nArg4) {
     return 1;
 }
 
@@ -1582,8 +1582,8 @@ BOOL __stdcall CanPlaceItemInBelt(D2InventoryStrc * pInventory, D2UnitStrc * pUn
       return 0;
     }
 
-    int32_t iVar1 = ITEMS::Items::GetTxtItemTypesBeltable(pUnit);
-    if (!iVar1) {
+    int32_t bBeltable = ITEMS::Items::GetTxtItemTypesBeltable(pUnit);
+    if (!bBeltable) {
       return 0;
     }
 
@@ -1763,8 +1763,8 @@ BOOL __stdcall CheckBeltSlotAndGetItem(D2InventoryStrc * pInventory, D2UnitStrc 
       return 0;
     }
 
-    int32_t iVar1 = ITEMS::Items::GetTxtItemTypesBeltable(pItemUnit);
-    if (!iVar1) {
+    int32_t bBeltable = ITEMS::Items::GetTxtItemTypesBeltable(pItemUnit);
+    if (!bBeltable) {
       return 0;
     }
 
@@ -4091,7 +4091,7 @@ static void __stdcall sUpdateCompositeWeaponGfx(char * pComponentGfx, char * pCo
 // Updates the visual appearance arrays (szText1 = component GFX indices, szText2 = color codes) for pItem equipped on pUnit. Determines the item's component slot via GetItemsTxtComponent, resolves the alternate GFX index via sGetAlternateGfxIndex, and overrides the slot to 5 or 6 for right/left arm weapons. Clears the slot to -1 if no alt-GFX; otherwise writes the GFX index and resolves the color via GetItemColor, then updates composite weapon GFX. Halts fatally if the items-txt entry is missing.
 static void __stdcall sSetEquippedItemAppearance(D2UnitStrc * pUnit, char * szText1, char * szText2, D2UnitStrc * pItem) {
     uint32_t nAltGfxIdx;
-    uint8_t* pbVar1;
+    uint8_t* pbItemColor;
     char* pColor;
     D2InventoryStrc* pInventory = pUnit->pInventory;
     if (!pInventory) {
@@ -4132,8 +4132,8 @@ static void __stdcall sSetEquippedItemAppearance(D2UnitStrc * pUnit, char * szTe
       szText1[byComponent] = (char)nAltGfxIdx;
       sUpdateCompositeWeaponGfx(szText1, szText2, pUnit, pItem);
       pColor = szText2 + byComponent;
-      pbVar1 = ITEMS::Items::GetItemColor(pUnit, pItem, pColor, 0);
-      if (!pbVar1) {
+      pbItemColor = ITEMS::Items::GetItemColor(pUnit, pItem, pColor, 0);
+      if (!pbItemColor) {
         *pColor = -1;
         return;
       }
@@ -4262,7 +4262,7 @@ int32_t __stdcall GetEquipActionForBodySlot(D2UnitStrc * pUnit, eD2BodyLocDWORD 
     BOOL nReqCheckResult;
     uint32_t nPairedBodyLoc;
     D2UnitStrc* pPairedSlotItem;
-    uint32_t uVar1;
+    uint32_t uEquipAction;
     D2UnitStrc* pCurrentSlotItem;
     eD2BodyLoc nGridOffset;
     if (!pUnit) {
@@ -4287,19 +4287,19 @@ int32_t __stdcall GetEquipActionForBodySlot(D2UnitStrc * pUnit, eD2BodyLocDWORD 
       case BODYLOC_R_ARM:
 
       case BODYLOC_L_ARM:
-        uVar1 = nBodyLoc != BODYLOC_L_ARM ? 5 : 4;
+        uEquipAction = nBodyLoc != BODYLOC_L_ARM ? 5 : 4;
       pCurrentSlotItem = GetItemByGridOffset(pInventory, nBodyLoc);
-      pPairedSlotItem = GetItemByGridOffset(pInventory, uVar1);
-      uVar1 = sGetEquipSwapAction(pUnit, uVar1, pItem, pCurrentSlotItem, pPairedSlotItem);
-      return uVar1;
+      pPairedSlotItem = GetItemByGridOffset(pInventory, uEquipAction);
+      uEquipAction = sGetEquipSwapAction(pUnit, uEquipAction, pItem, pCurrentSlotItem, pPairedSlotItem);
+      return uEquipAction;
       case BODYLOC_SWAPPED_R_ARM:
 
       case BODYLOC_SWAPPED_L_ARM:
         nPairedBodyLoc = nBodyLoc != BODYLOC_SWAPPED_L_ARM ? 0xc : 0xb;
       pCurrentSlotItem = GetItemByGridOffset(pInventory, nBodyLoc);
       pPairedSlotItem = GetItemByGridOffset(pInventory, nPairedBodyLoc);
-      uVar1 = sGetEquipSwapAction(pUnit, nPairedBodyLoc, pItem, pCurrentSlotItem, pPairedSlotItem);
-      return uVar1;
+      uEquipAction = sGetEquipSwapAction(pUnit, nPairedBodyLoc, pItem, pCurrentSlotItem, pPairedSlotItem);
+      return uEquipAction;
     }
 
     pCurrentSlotItem = GetItemByGridOffset(pInventory, nBodyLoc);

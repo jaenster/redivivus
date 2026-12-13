@@ -1030,8 +1030,8 @@ int32_t __fastcall GetSpecialParamValueForSkillMissile(eD2Skills eSkill, uint8_t
       }
     }
 
-    uint32_t uVar1 = Skills::EvalDescCalcValue(pMissileCalc->pOwner, nParamId, eSkill, nSkillLevel);
-    return uVar1;
+    uint32_t nDescValue = Skills::EvalDescCalcValue(pMissileCalc->pOwner, nParamId, eSkill, nSkillLevel);
+    return nDescValue;
 }
 
 static inline D2UnitDataMissileStrc * GetMissileDataInline(D2UnitStrc * pUnit) {

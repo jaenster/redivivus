@@ -805,8 +805,8 @@ static int32_t __stdcall sCheckCollisionBlockPlayerCross(D2RoomStrc * pRoom, int
 static int32_t __stdcall sCheckCollisionBlockPlayerBoundingBox1(D2RoomStrc * pRoom, int32_t nX, int32_t nY, int32_t eCollisionFlag) {
     D2BoundingBoxStrc bbox1x1;
     BoundingBox(&bbox1x1, nX, nY, 3, 3);
-    int32_t iVar1 = CheckCollisionBlockPlayerBoundingBox(pRoom, &bbox1x1, eCollisionFlag);
-    return iVar1;
+    int32_t nResult = CheckCollisionBlockPlayerBoundingBox(pRoom, &bbox1x1, eCollisionFlag);
+    return nResult;
 }
 
 // 1.14d mac: 00136388

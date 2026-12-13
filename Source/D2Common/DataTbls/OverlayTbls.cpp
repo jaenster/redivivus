@@ -190,8 +190,8 @@ int __fastcall GetMonStats2Component(int nMonStatsId, int nIndex) {
 
     D2MonStats2Txt* pMonStatsExTxt = nullptr;
     if (nMonStatsId >= 0 && nMonStatsId < ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
-      int iVar1 = (int)ITEMS::Items::sgptDataTable->pTxtMonStats[nMonStatsId].MonStatsEx;
-      pMonStatsExTxt = iVar1 >= 0 && iVar1 < ITEMS::Items::sgptDataTable->nTxtMonStatsExSize ? ITEMS::Items::sgptDataTable->pTxtMonStatsEx + iVar1 : nullptr;
+      int nMonStatsExIdx = (int)ITEMS::Items::sgptDataTable->pTxtMonStats[nMonStatsId].MonStatsEx;
+      pMonStatsExTxt = nMonStatsExIdx >= 0 && nMonStatsExIdx < ITEMS::Items::sgptDataTable->nTxtMonStatsExSize ? ITEMS::Items::sgptDataTable->pTxtMonStatsEx + nMonStatsExIdx : nullptr;
     }
     if (!pMonStatsExTxt) {
       return 0;

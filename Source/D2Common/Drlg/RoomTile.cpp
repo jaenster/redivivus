@@ -269,11 +269,11 @@ static D2_INLINE void __stdcall sSetWallTileFlags(D2RoomExStrc * pRoomEx, D2Drlg
       pTileData->nFlags |= 0x2000;
     }
 
-    uint32_t uVar1 = D2CMP::DUNGEON::Dungeon::TileProjectGetTileCount(pTileData->pTileLibraryEntry);
-    if (uVar1 & 1) {
+    uint32_t uTileValue = D2CMP::DUNGEON::Dungeon::TileProjectGetTileCount(pTileData->pTileLibraryEntry);
+    if (uTileValue & 1) {
       pTileData->nFlags |= 4;
     }
-    if (!(uVar1 & 4)) {
+    if (!(uTileValue & 4)) {
       return;
     }
 
