@@ -72,7 +72,7 @@ uint8_t gEAXPropertyGuid_Reserved1[16] = {
     0x0,
     0x0
 }; D2_GLOBAL_GUARD(gEAXPropertyGuid_Reserved1, "gEAXPropertyGuid_Reserved1");
-static uint8_t gaEAXPropertyGuid_ObstructionParams[9] = {
+static uint8_t gaEAXPropertyGuid_ObstructionParams[16] = {
     0xc0,
     0x6f,
     0x4e,
@@ -81,7 +81,14 @@ static uint8_t gaEAXPropertyGuid_ObstructionParams[9] = {
     0xc3,
     0xd1,
     0x11,
-    0xb7
+    0xb7,
+    0x3a,
+    0x44,
+    0x45,
+    0x53,
+    0x54,
+    0x0,
+    0x0
 }; D2_STATIC_GUARD(gaEAXPropertyGuid_ObstructionParams, "gaEAXPropertyGuid_ObstructionParams");
 static float gnSoundFrequency_22kHz = 2; D2_STATIC_GUARD(gnSoundFrequency_22kHz, "gnSoundFrequency_22kHz");
 float gnSoundQuality_Low = 100; D2_STATIC_GUARD(gnSoundQuality_Low, "gnSoundQuality_Low");
