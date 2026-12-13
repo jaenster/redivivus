@@ -168,10 +168,10 @@ D3DTextureCacheNodeStrc * __fastcall RemoveNodeByIndex(D3DTextureCacheStrc * pCa
       return pUsedHead;
     }
     if (pTargetNode == pCache->pUsedTail) {
-      D3DTextureCacheNodeStrc* pDVar1;
-      pDVar1 = pCache->pUsedTail->pPrev;
-      pCache->pUsedTail = pDVar1;
-      pDVar1->pNext = 0;
+      D3DTextureCacheNodeStrc* pNode;
+      pNode = pCache->pUsedTail->pPrev;
+      pCache->pUsedTail = pNode;
+      pNode->pNext = 0;
     } else {
       pTargetNode->pPrev->pNext = pTargetNode->pNext;
       pTargetNode->pNext->pPrev = pTargetNode->pPrev;

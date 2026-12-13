@@ -149,10 +149,10 @@ D3DSubtileCacheNodeStrc * __fastcall RemoveNodeByIndex(D3DSubtileCacheStrc * pCa
       return pUsedHead;
     }
     if (pTargetNode == pCache->pUsedTail) {
-      D3DSubtileCacheNodeStrc* pDVar1;
-      pDVar1 = pCache->pUsedTail->pPrev;
-      pCache->pUsedTail = pDVar1;
-      pDVar1->pNext = 0;
+      D3DSubtileCacheNodeStrc* pNode;
+      pNode = pCache->pUsedTail->pPrev;
+      pCache->pUsedTail = pNode;
+      pNode->pNext = 0;
     } else {
       pTargetNode->pPrev->pNext = pTargetNode->pNext;
       pTargetNode->pNext->pPrev = pTargetNode->pPrev;
@@ -233,22 +233,22 @@ void __fastcall InvalidateByIndex(D3DSubtileCacheStrc * pCache, int nTileIndex) 
       return;
     }
 
-    D3DSubtileCacheNodeStrc* pDVar1 = RemoveNodeByIndex(pCache, nTileIndex);
-    if (pDVar1) {
-      if (pDVar1->pSubTile) {
-        pDVar1->pSubTile->nTextureCacheIndex = 0;
-        pDVar1->pSubTile = 0;
+    D3DSubtileCacheNodeStrc* pNode = RemoveNodeByIndex(pCache, nTileIndex);
+    if (pNode) {
+      if (pNode->pSubTile) {
+        pNode->pSubTile->nTextureCacheIndex = 0;
+        pNode->pSubTile = 0;
       }
       if (!pCache->pFreeHead) {
         pCache->nUsedCount--;
-        pCache->pFreeHead = pDVar1;
-        pCache->pFreeTail = pDVar1;
+        pCache->pFreeHead = pNode;
+        pCache->pFreeTail = pNode;
         return;
       }
 
-      pCache->pFreeTail->pNext = pDVar1;
-      pDVar1->pPrev = pCache->pFreeTail;
-      pCache->pFreeTail = pDVar1;
+      pCache->pFreeTail->pNext = pNode;
+      pNode->pPrev = pCache->pFreeTail;
+      pCache->pFreeTail = pNode;
     }
 
     pCache->nUsedCount--;

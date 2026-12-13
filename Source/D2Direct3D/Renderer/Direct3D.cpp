@@ -773,8 +773,8 @@ BOOL __stdcall BeginCutScene() {
     }
 
     ReleaseDevice();
-    BOOL BVar1 = InitCutsceneMode();
-    return BVar1;
+    BOOL bResult = InitCutsceneMode();
+    return bResult;
 }
 
 void __fastcall SetGamma(int nGamma) {
