@@ -248,13 +248,13 @@ TEST_CASE("fog: calc evaluator reads each operand width") {
     CHECK(Run(aInt32, 6) == -123456);
     const uint8_t aInt16[] = {8, 0xfe, 0xff, 0};
     CHECK(Run(aInt16, 4) == -2);
-    const uint8_t abyCalcCode70000[] = {6, 0x70, 0x11, 0x01, 0x00, 0};  // code 70000
-    CHECK(Run(abyCalcCode70000, 6) == 7);
-    const uint8_t abyCalcSmall[] = {4, 3, 0};
-    CHECK(Run(abyCalcSmall, 3, 42) == 42);
+    const uint8_t aVar32[] = {6, 0x70, 0x11, 0x01, 0x00, 0};  // code 70000
+    CHECK(Run(aVar32, 6) == 7);
+    const uint8_t aVar8[] = {4, 3, 0};
+    CHECK(Run(aVar8, 3, 42) == 42);
     // No variable reader: the formula gives 0.
-    CHECK(Skills::EvaluateCalcExpression((uint32_t *)abyCalcSmall, 3, nullptr, nullptr, 0, nullptr) == 0u);
-    CHECK(Skills::EvaluateCalcExpression((uint32_t *)abyCalcSmall, 0, ReadVariable, nullptr, 0, nullptr) == 0u);
+    CHECK(Skills::EvaluateCalcExpression((uint32_t *)aVar8, 3, nullptr, nullptr, 0, nullptr) == 0u);
+    CHECK(Skills::EvaluateCalcExpression((uint32_t *)aVar8, 0, ReadVariable, nullptr, 0, nullptr) == 0u);
 }
 
 TEST_CASE("fog: calc evaluator edge cases") {
