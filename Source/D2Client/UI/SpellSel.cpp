@@ -1285,7 +1285,7 @@ static inline int32_t sGetSkillTreeColumnOffset(char cSkillColumn) {
 
 // codegen-chosen: __stdcall, the row first into its own local, the right edge spelled twice
 static inline void __stdcall DrawTabHeader(uint16_t * pThis, int32_t nYOffset) {
-    const int nTextY = Inv::gnPanelOffsetY + Inv::ScreenSizeY + nYOffset - 0x1e0;
+    const int nTextY = Inv::ScreenSizeY + Inv::gnPanelOffsetY + nYOffset - 0x1e0;
     ui::DrawTextCentered(WindowSizeX - Inv::gnPanelOffsetX - 0x5a, nTextY, WindowSizeX - Inv::gnPanelOffsetX, pThis, 0);
 }
 
