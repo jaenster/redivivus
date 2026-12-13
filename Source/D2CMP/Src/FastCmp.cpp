@@ -101,7 +101,7 @@ void __fastcall RemapFramePaletteIndices(DC6Block * pFrame, BYTE * pPaletteRemap
     int nRowsRemaining = pFrame->nHeight;
     uint8_t* pStreamCursor = (uint8_t*)(pFrame + 1);
     while (true) {
-      char cRleControl = *pStreamCursor;
+      int8_t cRleControl = (int8_t)*pStreamCursor; // signed: the asm tests the byte with TEST CL,CL; JGE (00606b15)
       pStreamCursor++;
       if (cRleControl < 0) {
         if (!(cRleControl & 0x7f)) {
@@ -176,12 +176,12 @@ D2_INLINE uint8_t * __fastcall SkipRLERows(uint8_t * pbRLEData, int32_t nRowsToS
       while (true) {
         bRLEToken = *pbRLEData;
         pbRLEData++;
-        if ((char)bRLEToken < 0) {
+        if ((int8_t)bRLEToken < 0) {
           if (!(bRLEToken & 0x7f)) {
             break;
           }
         } else {
-          pbRLEData += (char)bRLEToken;
+          pbRLEData += (int8_t)bRLEToken;
         }
       }
     }
@@ -193,7 +193,7 @@ D2_INLINE uint8_t * __fastcall SkipRLERows(uint8_t * pbRLEData, int32_t nRowsToS
 void __fastcall DecompressRLE(uint8_t * pImageHeader, uint8_t * pbDstBuffer, int32_t nRowCount, int32_t nDstPitch) {
     uint8_t* pbNextRow = pbDstBuffer + nDstPitch;
     while (true) {
-      char nToken = *pImageHeader;
+      int8_t nToken = (int8_t)*pImageHeader; // signed: a byte with the top bit set is a skip or the row end
       pImageHeader++;
       if (nToken < 0) {
         nToken &= 0x7f;
@@ -221,7 +221,7 @@ void __fastcall DecompressRLEWithClip(uint8_t * pImageHeader, uint8_t * nDstPitc
     int32_t nRowStartX = nDrawStartX;
     uint8_t* pNextRowBase = nDstPitch + pbDstBuffer;
     for (;;) {
-      char cToken = (char)*pImageHeader;
+      int8_t cToken = (int8_t)*pImageHeader;
       pImageHeader++;
       if (cToken < 0) {
         cToken &= 0x7f;
@@ -264,7 +264,7 @@ void __fastcall DecompressRLEWithClip(uint8_t * pImageHeader, uint8_t * nDstPitc
 void __fastcall DecompressRLEWithBlend(uint8_t * pbSrcStream, uint8_t * pbDst, int32_t nRows, int32_t nStride, uint8_t * nBlendTableBase, uint8_t * nBlendTableOffset) {
     uint8_t* pbNextRow = pbDst + nStride;
     for (;;) {
-      char chToken = (char)*pbSrcStream++;
+      int8_t chToken = (int8_t)*pbSrcStream++;
       if (chToken < 0) {
         chToken &= 0x7f;
         if (!chToken) {
@@ -321,7 +321,7 @@ void __fastcall DecompressRLEWithBlendAndClip(uint8_t * pRLEData, uint8_t * nDst
     int32_t nStartX = nClipStartX;
     uint8_t* pNextRow = nDstBase + nStride;
     while (true) {
-        char nToken = (char)*pRLEData++;
+        int8_t nToken = (int8_t)*pRLEData++;
         if (nToken < 0) {
             nToken &= 0x7f;
             if (!nToken) {
@@ -393,7 +393,7 @@ void __fastcall DecompressRLEWithBlendAndClip(uint8_t * pRLEData, uint8_t * nDst
 void __fastcall DecompressRLEWithLookup2(uint8_t * pbSrcStream, uint8_t * pDst, int32_t nRowCount, int32_t nDstPitch, uint8_t * pLookupTable1, uint8_t * pLookupTable2) {
     uint8_t* pbNextRow = pDst + nDstPitch;
     for (;;) {
-      char chToken = (char)*pbSrcStream++;
+      int8_t chToken = (int8_t)*pbSrcStream++;
       if (chToken < 0) {
         chToken &= 0x7f;
         if (!chToken) {
@@ -450,7 +450,7 @@ void __fastcall DecompressRLEWithLookup2AndClip(uint8_t * pbSrcStream, uint8_t *
     int32_t nStartX = nDrawX;
     uint8_t* pNextRow = pDstBuffer + nDstPitch;
     while (true) {
-        char nToken = (char)*pbSrcStream++;
+        int8_t nToken = (int8_t)*pbSrcStream++;
         if (nToken < 0) {
             nToken &= 0x7f;
             if (!nToken) {
@@ -522,7 +522,7 @@ void __fastcall DecompressRLEWithLookup2AndClip(uint8_t * pbSrcStream, uint8_t *
 void __fastcall DecompressRLEWithLookup1(uint8_t * pbSrcStream, uint8_t * pDst, int32_t nRowCount, int32_t nDstPitch, uint8_t * pLookupTable) {
     uint8_t* pbNextRow = pDst + nDstPitch;
     for (;;) {
-      char chToken = (char)*pbSrcStream++;
+      int8_t chToken = (int8_t)*pbSrcStream++;
       if (chToken < 0) {
         chToken &= 0x7f;
         if (!chToken) {
@@ -578,7 +578,7 @@ void __fastcall DecompressRLEWithLookup1AndClip(uint8_t * pbSrcStream, uint8_t *
     int32_t nStartX = nDrawX;
     uint8_t* pNextRow = pDstBuffer + nDstPitch;
     while (true) {
-        char nToken = (char)*pbSrcStream++;
+        int8_t nToken = (int8_t)*pbSrcStream++;
         if (nToken < 0) {
             nToken &= 0x7f;
             if (!nToken) {
@@ -652,7 +652,7 @@ void __fastcall DecompressRLEWithLookup1AndClip(uint8_t * pbSrcStream, uint8_t *
 void __fastcall DecompressRLEWithBlend2(uint8_t * pbSrcStream, uint8_t * pbDst, int32_t nRowCount, int32_t nDstPitch, uint8_t * pLookupTable, uint8_t * pBlendTable) {
     uint8_t* pbNextRow = pbDst + nDstPitch;
     for (;;) {
-      char chToken = (char)*pbSrcStream++;
+      int8_t chToken = (int8_t)*pbSrcStream++;
       if (chToken < 0) {
         chToken &= 0x7f;
         if (!chToken) {
@@ -709,7 +709,7 @@ void __fastcall DecompressRLEWithBlend2AndClip(uint8_t * pbSrcStream, uint8_t * 
     int32_t nStartX = nDrawX;
     uint8_t* pNextRow = pDstBuffer + nDstPitch;
     while (true) {
-        char nToken = (char)*pbSrcStream++;
+        int8_t nToken = (int8_t)*pbSrcStream++;
         if (nToken < 0) {
             nToken &= 0x7f;
             if (!nToken) {
@@ -780,7 +780,7 @@ void __fastcall DecompressRLEWithBlend2AndClip(uint8_t * pbSrcStream, uint8_t * 
 void __fastcall DecompressRLEWithLookup1V2(uint8_t * pbSrcStream, uint8_t * pDst, int32_t nRowCount, int32_t nDstPitch, uint8_t * pLookupTable) {
     uint8_t* pbNextRow = pDst + nDstPitch;
     for (;;) {
-      char chToken = (char)*pbSrcStream++;
+      int8_t chToken = (int8_t)*pbSrcStream++;
       if (chToken < 0) {
         chToken &= 0x7f;
         if (!chToken) {
@@ -836,7 +836,7 @@ void __fastcall DecompressRLEWithLookup1AndClipV2(uint8_t * pbSrcStream, uint8_t
     int32_t nStartX = nDrawX;
     uint8_t* pNextRow = pDstBuffer + nDstPitch;
     while (true) {
-        char nToken = (char)*pbSrcStream++;
+        int8_t nToken = (int8_t)*pbSrcStream++;
         if (nToken < 0) {
             nToken &= 0x7f;
             if (!nToken) {
@@ -910,7 +910,7 @@ void __fastcall DecompressRLEWithLookup1AndClipV2(uint8_t * pbSrcStream, uint8_t
 void __fastcall DecompressRLEWithBlend3(uint8_t * pbSrcStream, uint8_t * pbDst, int32_t nRowCount, int32_t nDstPitch, uint8_t * pBlendTable) {
     uint8_t* pbNextRow = pbDst + nDstPitch;
     for (;;) {
-      char chToken = (char)*pbSrcStream++;
+      int8_t chToken = (int8_t)*pbSrcStream++;
       if (chToken < 0) {
         chToken &= 0x7f;
         if (!chToken) {
@@ -967,7 +967,7 @@ void __fastcall DecompressRLEWithBlend3AndClip(uint8_t * pbSrcStream, uint8_t * 
     int32_t nStartX = nDrawX;
     uint8_t* pNextRow = pDstBuffer + nDstPitch;
     while (true) {
-        char nToken = (char)*pbSrcStream++;
+        int8_t nToken = (int8_t)*pbSrcStream++;
         if (nToken < 0) {
             nToken &= 0x7f;
             if (!nToken) {
@@ -1063,7 +1063,7 @@ void __fastcall DecompressRLEDispatcher(uint8_t * pImageHeader, uint8_t * pbDeco
     if (gbCodecUseFallbackDecompressor) {
         uint8_t* pbNextRow = pbDecompressedOutput + nStride;
         while (true) {
-            char nToken = (char)*pbSrc++;
+            int8_t nToken = (int8_t)*pbSrc++;
             if (nToken < 0) {
                 nToken &= 0x7f;
                 if (!nToken) {
@@ -1317,7 +1317,7 @@ void __fastcall DecompressRLEWithAlpha(DC6Block * pFrameBlock, BYTE * pDst, int3
     int nStep = -(int)nDstPitch;
     uint8_t* pNextRow = pDst + nStep;
     while (true) {
-        char nToken = *pbSrc++;
+        int8_t nToken = (int8_t)*pbSrc++;
         if (nToken < 0) {
             nToken &= 0x7f;
             if (!nToken) {
