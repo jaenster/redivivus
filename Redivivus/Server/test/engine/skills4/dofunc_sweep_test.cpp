@@ -37,6 +37,13 @@ bool SkipMonster(int i) {
     return i == 4 || i == 56;
 }
 
+// monstats 413 bladecreeper, the first class with Blade Sentinel: spawned on its own, with no
+// sentinel behind it, its AI (ThinkBladeCreeper) halts in GetAttackRate on its first think.
+int CasterClassFor(int nSkill) {
+    const int nClass = nSkill >= 0 ? MonsterWithSkill(nSkill) : -1;
+    return nClass == 413 ? -1 : nClass;
+}
+
 // The first skills.txt row whose srvdofunc is i, -1 for none.
 int SkillOfDoFunc(int i) {
     for (int n = 0; n < SkillCount(); n++) {
@@ -193,7 +200,7 @@ TEST_CASE("skills4: every skill do-function runs its own row for the first monst
     for (int bAtUnit = 0; bAtUnit < 2; bAtUnit++) {
         for (int i = 1; i < kDoFuncs; i++) {
             const int nSkill = SkillOfDoFunc(i);
-            const int nClass = nSkill >= 0 ? MonsterWithSkill(nSkill) : -1;
+            const int nClass = CasterClassFor(nSkill);
             if (nClass < 0) {
                 continue;
             }
@@ -209,4 +216,36 @@ TEST_CASE("skills4: every skill do-function runs its own row for the first monst
         }
     }
     CHECK(nRows > 60);
+}
+
+TEST_CASE("skills4: every skill do-function runs its own row for its monster class at a corpse, far off and twice") {
+    SKILLS_TEST_REQUIRE_WORLD();
+    FieldPlayer tPlayer(1, "Sk4SwVar");
+    REQUIRE(tPlayer.Ok());
+    D2UnitStrc * pUnit = tPlayer.Unit();
+    int nRows = 0;
+    for (int nVariant = 0; nVariant < 3; nVariant++) {
+        for (int i = 1; i < kDoFuncs; i++) {
+            const int nSkill = SkillOfDoFunc(i);
+            const int nClass = CasterClassFor(nSkill);
+            if (nClass < 0) {
+                continue;
+            }
+            d2game_units::UnitScope tScope;
+            d2game_units::ResetSeed(0x5600 + i * 4 + nVariant);
+            // 0 at a skeleton corpse, 1 at the player 12 away, 2 at the player twice, a frame apart.
+            D2UnitStrc * pCaster = SpawnNear(pUnit, nClass, nVariant == 1 ? 12 : 3, 0);
+            if (!pCaster) {
+                continue;
+            }
+            D2UnitStrc * pTarget = nVariant == 0 ? SpawnCorpse(pUnit, pUnit, 0, 4, 2) : pUnit;
+            nRows += CastRow(pUnit, pCaster, pTarget, i, 8) ? 1 : 0;
+            if (nVariant == 2 && !UnitIsDead(pCaster)) {
+                CastRow(pUnit, pCaster, pTarget, i, 8);
+            }
+            tPlayer.Reset();
+            tScope.FreeAdded();
+        }
+    }
+    CHECK(nRows > 150);
 }
