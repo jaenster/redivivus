@@ -228,9 +228,15 @@ static char cObjectDataPeriod[18] = {
     'p',
     '\x00'
 }; D2_STATIC_GUARD(cObjectDataPeriod, "cObjectDataPeriod");
+// Two rising and falling sequences either side of nShrineDispatchTableSize, preceded by their count and
+// followed by a table of both. No code reads them.
+int INT_00727744 = 2; D2_GLOBAL_GUARD(INT_00727744, "INT_00727744");
+int INT_ARRAY_00727748[21] = { 0x1, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0x9, 0x9, 0x8, 0x7, 0x6, 0x5, 0x4, 0x3, 0x2, 0x2, 0x1 }; D2_GLOBAL_GUARD(INT_ARRAY_00727748, "INT_ARRAY_00727748");
 namespace D2Client::UNIT::Object {
 int nShrineDispatchTableSize = 0x17; D2_GLOBAL_GUARD(nShrineDispatchTableSize, "D2Client::UNIT::Object::nShrineDispatchTableSize");
 } // namespace D2Client::UNIT::Object
+int INT_ARRAY_007277a0[17] = { 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0x8, 0x7, 0x6, 0x5, 0x4, 0x3, 0x2, 0x1 }; D2_GLOBAL_GUARD(INT_ARRAY_007277a0, "INT_ARRAY_007277a0");
+int * PTR_ARRAY_007277e4[2] = { INT_ARRAY_00727748, INT_ARRAY_007277a0 }; D2_GLOBAL_GUARD(PTR_ARRAY_007277e4, "PTR_ARRAY_007277e4");
 static fnObjectClientFn gpObjectClientFunctionDispatchTable[19] = {
     nullptr,
     &D2Client::UNIT::Object::ClientFuncUnknown2,
