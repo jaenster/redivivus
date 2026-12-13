@@ -449,7 +449,7 @@ uint32_t * __fastcall SetStreamBuffer4(uint32_t * pdwValues, int, uint32_t pVal0
 // Copies a 4-element stream buffer structure from source to destination by copying 4 consecutive fields. Custom calling convention uses ECX for destination pointer. Used for duplicating stream buffer state.
 uint32_t * __fastcall CopyStreamBuffer4(uint32_t * pDest, int, uint32_t * pSrc);
 int __fastcall CheckArchiveDontCloseHandle(intptr_t param_1);
-int __fastcall CheckArchiveHasBaseArchive(int param_1);
+int __fastcall CheckArchiveHasBaseArchive(intptr_t param_1);
 // Reads data from an internal buffer with bounds checking. Calculates available bytes (param3[4] - param3[1]), clamps to requested size (*param2), memcpy's from buffer (param3[0] + param3[1]), and advances read position (param3[1] += size). Returns actual bytes read.
 // @blizzard DecompressLzw_BufferRead (SFILE.CPP)
 uint32_t DecompressLzw_BufferRead(void * pDstBuf, uint32_t * pnBytesRequested, struct D2LzwBufferStateStrc * pReadState);

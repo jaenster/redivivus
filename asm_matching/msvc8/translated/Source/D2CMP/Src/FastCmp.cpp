@@ -38,7 +38,8 @@ typedef uint8_t (__stdcall *pfnRGBToPaletteIndex)(uint8_t nRed, uint8_t nGreen, 
 
 static int32_t gnFastCmpEffectMapMaxRow[80] = {0}; D2_STATIC_GUARD(gnFastCmpEffectMapMaxRow, "gnFastCmpEffectMapMaxRow");
 static int32_t gnFastCmpEffectMapMinRow[80] = {0}; D2_STATIC_GUARD(gnFastCmpEffectMapMinRow, "gnFastCmpEffectMapMinRow");
-static uint32_t gaFastCmpEffectPixelOffsetTable[6400] = {0}; D2_STATIC_GUARD(gaFastCmpEffectPixelOffsetTable, "gaFastCmpEffectPixelOffsetTable");
+// Signed byte offsets from a lens pixel to its source pixel (negative above and to the left).
+static int32_t gaFastCmpEffectPixelOffsetTable[6400] = {0}; D2_STATIC_GUARD(gaFastCmpEffectPixelOffsetTable, "gaFastCmpEffectPixelOffsetTable");
 namespace D2CMP { namespace SRC { namespace FastCmp {
 BOOL gbCodecUseFallbackDecompressor = 0; D2_GLOBAL_GUARD(gbCodecUseFallbackDecompressor, "D2CMP::SRC::FastCmp::gbCodecUseFallbackDecompressor");
 }}} // namespace D2CMP::SRC::FastCmp

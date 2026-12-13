@@ -253,7 +253,7 @@ template<> inline void TSExplicitList<SGAMEDATA, -572662307>::UnlinkAll() {
     }
 }
 
-template<> inline void TSExplicitList<TSHashObjectChunk<SGAMEDATA, HASHKEY_NONE>, 16>::UnlinkAll() {
+template<> inline void TSExplicitList<TSHashObjectChunk<SGAMEDATA, HASHKEY_NONE>, STPL_CHUNK_LINK_OFFSET>::UnlinkAll() {
     while (true) {
       intptr_t nNode = this->m_terminator.m_next > 0 ? this->m_terminator.m_next : 0;
       if (!nNode) {
@@ -487,7 +487,7 @@ template<> inline void TSHashTable<SGAMEDATA, HASHKEY_NONE>::Destroy() {
     pArray->m_data = 0;
 }
 
-template<> inline void TSExplicitList<TSHashObjectChunk<SGAMEDATA, HASHKEY_NONE>, 16>::Clear() {
+template<> inline void TSExplicitList<TSHashObjectChunk<SGAMEDATA, HASHKEY_NONE>, STPL_CHUNK_LINK_OFFSET>::Clear() {
     TSHashObjectChunk<::SGAMEDATA, HASHKEY_NONE>* pChunk;
     while ((pChunk = (intptr_t)this->m_terminator.m_next > 0 ? (TSHashObjectChunk<::SGAMEDATA, HASHKEY_NONE>*)this->m_terminator.m_next : 0) != 0) {
 

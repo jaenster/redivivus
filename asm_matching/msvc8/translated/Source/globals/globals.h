@@ -447,7 +447,7 @@ typedef FxU32 (__stdcall *grTexTextureMemRequired)(FxU32 evenOdd, GrTexInfo * in
 typedef GrProc (__stdcall *grGetProcAddress)(char * procName);
 typedef HANDLE (__fastcall *fnConnectToBattleNet)();
 typedef bool (__fastcall *fnObjectClientFn)(D2UnitStrc * pUnit);
-typedef bool (__fastcall *pfnAiMapDirectionHandler)(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pAiParam, D2PathPosStrc * nSeed);
+typedef bool (__fastcall *pfnAiMapDirectionHandler)(::SGAMEDATA * pGame, D2UnitStrc * pUnit, struct D2AiParamStrc * pAiParam, D2PathPosStrc * pPathPos);
 typedef char (__stdcall *fnGetProtocolVersionChar)();
 typedef char * (__fastcall *fnSendGetChannelList)(int nProduct);
 typedef char * (__fastcall *fnSendQueryAdURL)(uint32_t dwParam);
