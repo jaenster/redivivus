@@ -157,6 +157,15 @@
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
 
+
+// (int) of a float as VC8 compiles it: _ftol2 (00682fd0) converts to 64 bits and keeps the low
+// dword. Out of int range arm64 saturates instead, so the other targets spell the 64-bit step out.
+#if D2_ARCH_X86
+#define D2_FTOL(f) ((int)(f))
+#else
+#define D2_FTOL(f) ((int32_t)(int64_t)(f))
+#endif
+
 namespace D2Game::ITEMS::ItemMode {
 
 // 1.14d mac: 001a9e2e
@@ -234,7 +243,7 @@ void __fastcall StatsListExFuncCallback(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
               nOldValue = 0x100;
             }
             float fScaled = (float)nNewValue / nOldValue * nHitpoints;
-            int32_t nScaled = (int)fScaled;
+            int32_t nScaled = D2_FTOL(fScaled);
             D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_hitpoints, min(max(nScaled, 1), nNewValue), 0);
             if (UnitGetType(pUnit) == UNIT_MONSTER) {
               D2MonStatsTxt* pMonStatsTxt = GetMonsterData(pUnit);
@@ -253,7 +262,7 @@ void __fastcall StatsListExFuncCallback(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
               nOldValue = 0x100;
             }
             float fScaled = (float)nNewValue / nOldValue * nMana;
-            int32_t nScaled = (int)fScaled;
+            int32_t nScaled = D2_FTOL(fScaled);
             D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_mana, min(max(nScaled, 1), nNewValue), 0);
           }
         }
@@ -266,7 +275,7 @@ void __fastcall StatsListExFuncCallback(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
               nOldValue = 0x100;
             }
             float fScaled = (float)nNewValue / nOldValue * nStamina;
-            int32_t nScaled = (int)fScaled;
+            int32_t nScaled = D2_FTOL(fScaled);
             D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_stamina, min(max(nScaled, 1), nNewValue), 0);
           }
         }
