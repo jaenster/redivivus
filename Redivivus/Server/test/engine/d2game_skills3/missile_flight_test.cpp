@@ -98,3 +98,49 @@ TEST_CASE("skills3: every skill missile fired by a player flies with its skill a
     CHECK(nCandidates > 0);
     CHECK(nFired == nCandidates);
 }
+
+TEST_CASE("skills3: every skill missile whose owner is gone flies out and makes nothing owned by it") {
+    SKILLS_TEST_REQUIRE_WORLD();
+    FieldPlayer tPlayer(1, "SkOrphan");
+    REQUIRE(tPlayer.Ok());
+    D2UnitStrc * pUnit = tPlayer.Unit();
+    ::SGAMEDATA * pGame = Game();
+    const int nRows = MissileCount();
+    int nFired = 0;
+    for (int nMissile = 0; nMissile < nRows; nMissile++) {
+        const int nSkill = SkillOfMissile(nMissile);
+        if (nSkill < 0 || Skip(nMissile)) {
+            continue;
+        }
+        CAPTURE(nMissile);
+        d2game_units::UnitScope tScope;
+        d2game_units::ResetSeed(0x5700 + nMissile);
+        const int nLevel = 1 + nMissile % 3;
+        // A skeleton fires the missile at a point beside the player and is freed at once: the missile
+        // flies on with an owner GUID no unit has (GetOwnerUnit null in every do- and hit-function).
+        D2UnitStrc * pOwner = SpawnNear(pUnit, 0, 3, 3);
+        REQUIRE(pOwner != nullptr);
+        const uint32_t nOwnerGuid = pOwner->nUnitGUID;
+        D2UnitStrc * pMissile = SkSrv::CreateMissileFromUnit(pGame, (eMissilesId)nMissile, pOwner, (eD2Skills)nSkill, nLevel, 0, 0, X(pUnit) + 6, Y(pUnit), 0);
+        D2GamePlayersTest::ClearUnitCollision(pOwner);
+        d2game_units::FreeUnit(pOwner);
+        if (!pMissile) {
+            continue;
+        }
+        nFired++;
+        const int nTotal = MissileTxt(nMissile)->Range + nLevel * MissileTxt(nMissile)->LevRange;
+        int nFrames = nTotal + 2;
+        if (nFrames > 420) {
+            nFrames = 420;
+        }
+        d2game_units::Tick(nFrames);
+        // Nothing new is owned by the freed skeleton.
+        for (D2UnitStrc * p : d2game_units::UnitsOfType(UNIT_MONSTER)) {
+            CHECK_FALSE((p->eOwnerType == UNIT_MONSTER && p->nOwnerGUID == nOwnerGuid && (p->eUnitFlagsEx & (1u << 10)) != 0));
+        }
+        CHECK_FALSE(UnitIsDead(pUnit));
+        tScope.FreeAdded();
+        tPlayer.Reset();
+    }
+    CHECK(nFired > 0);
+}
