@@ -3250,7 +3250,7 @@ int32_t __fastcall CltHitFuncMephistoFlyingRocks(D2UnitStrc * pUnit, D2UnitStrc 
 // 1.14d mac: 00110751
 int32_t __fastcall CltHitFuncHellMeteorDown(D2UnitStrc * pUnit, D2UnitStrc * pTarget) {
     // Static local variables (originally global data)
-    static char gaMissile036_AoeSpawnData[2] = { 'E', '\x00' }; D2_STATIC_GUARD(gaMissile036_AoeSpawnData, "D2Client::UNIT::Missile::CltHitFuncHellMeteorDown::gaMissile036_AoeSpawnData");
+    static int32_t gaMissile036_AoeSpawnData[3] = { MISSILE_Firewall, MISSILE_Firesmall, MISSILE_Firemedium }; D2_STATIC_GUARD(gaMissile036_AoeSpawnData, "D2Client::UNIT::Missile::CltHitFuncHellMeteorDown::gaMissile036_AoeSpawnData");
 
     int32_t nPosY;
     int32_t nPosX;
@@ -3289,7 +3289,7 @@ int32_t __fastcall CltHitFuncHellMeteorDown(D2UnitStrc * pUnit, D2UnitStrc * pTa
       return 1;
     }
 
-    SpawnAreaOfEffect(pUnit, (int32_t*)gaMissile036_AoeSpawnData, 3, pMissilesTxt->Param1, 0x19, 0x4b);
+    SpawnAreaOfEffect(pUnit, gaMissile036_AoeSpawnData, 3, pMissilesTxt->Param1, 0x19, 0x4b);
     return 1;
 }
 
