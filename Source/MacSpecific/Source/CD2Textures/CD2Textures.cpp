@@ -146,23 +146,23 @@ void _CD2Textures_D2(::CD2Textures * pThis) {
 int CreateTexture(::CD2Textures * pThis, void * pPixels, int nWidth, int nHeight, int nOwnerType, void * pOwner, int nOwnerIndex, intptr_t nOwnerKey) {
     int nPow2Width;
     int nPow2Height;
-    int nFreeMemory = 2;
+    int nValue = 2;
     do {
-      nPow2Width = nFreeMemory;
-      nFreeMemory = nPow2Width * 2;
+      nPow2Width = nValue;
+      nValue = nPow2Width * 2;
     } while (nPow2Width < nWidth);
 
-    nFreeMemory = 1;
+    nValue = 1;
     do {
-      nPow2Height = nFreeMemory;
-      nFreeMemory = nPow2Height * 2;
+      nPow2Height = nValue;
+      nValue = nPow2Height * 2;
     } while (nPow2Height < nHeight);
 
-    nFreeMemory = pThis->vptr->GetFreeMemory(pThis, true);
+    nValue = pThis->vptr->GetFreeMemory(pThis, true);
     int nTextureBytes = nPow2Height * nPow2Width * pThis->nBytesPerPixel + pThis->nTextureOverhead;
-    while (nFreeMemory < nTextureBytes) {
+    while (nValue < nTextureBytes) {
       CD2TEXTURES_ReleaseEntry(pThis, nullptr);
-      nFreeMemory = pThis->vptr->GetFreeMemory(pThis, true);
+      nValue = pThis->vptr->GetFreeMemory(pThis, true);
     }
 
     ::CD2Textures* pTextures = pThis;
