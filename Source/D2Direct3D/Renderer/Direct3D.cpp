@@ -1108,10 +1108,8 @@ Fallback:
 
 HRESULT __stdcall EnumDisplayModeCallback(DDSURFACEDESC2 * pDisplayModeDesc, D2D3DDeviceSlotStrc * pModeList) {
     // Static local variables (originally global data)
-    static uint32_t gnD3DEnumDisplayModeCacheWidth = 0x280; D2_STATIC_GUARD(gnD3DEnumDisplayModeCacheWidth, "D2Direct3D::Renderer::EnumDisplayModeCallback::gnD3DEnumDisplayModeCacheWidth");
-    static uint32_t gnD3DEnumDisplayModeCacheHeight = 0x320; D2_STATIC_GUARD(gnD3DEnumDisplayModeCacheHeight, "D2Direct3D::Renderer::EnumDisplayModeCallback::gnD3DEnumDisplayModeCacheHeight");
-    static uint32_t gnD3DEnumDisplayModeCacheFormat = 0x1e0; D2_STATIC_GUARD(gnD3DEnumDisplayModeCacheFormat, "D2Direct3D::Renderer::EnumDisplayModeCallback::gnD3DEnumDisplayModeCacheFormat");
-    static uint32_t gnD3DEnumDisplayModeCacheRefreshRate = 0x258; D2_STATIC_GUARD(gnD3DEnumDisplayModeCacheRefreshRate, "D2Direct3D::Renderer::EnumDisplayModeCallback::gnD3DEnumDisplayModeCacheRefreshRate");
+    static uint32_t gaD3DEnumDisplayModeWidths[4] = { 0x280, 0x320, 0x320 }; D2_STATIC_GUARD(gaD3DEnumDisplayModeWidths, "D2Direct3D::Renderer::EnumDisplayModeCallback::gaD3DEnumDisplayModeWidths");
+    static uint32_t gaD3DEnumDisplayModeHeights[4] = { 0x1e0, 0x258, 0x258 }; D2_STATIC_GUARD(gaD3DEnumDisplayModeHeights, "D2Direct3D::Renderer::EnumDisplayModeCallback::gaD3DEnumDisplayModeHeights");
 
     IDirectDrawSurface7* pTestSurface = 0;
     IDirectDrawSurface7* pEnumBackbuffer = 0;
@@ -1144,10 +1142,10 @@ HRESULT __stdcall EnumDisplayModeCallback(DDSURFACEDESC2 * pDisplayModeDesc, D2D
       } else if (pDisplayModeDesc->ddpfPixelFormat[3] == 0x18 && pDisplayModeDesc->dwWidth == 0x280 && pDisplayModeDesc->dwHeight == 0x1e0) {
         dwModeFlags = Fog::BitBuffer::gadwBitMasks[3];
       }
-      if (pDisplayModeDesc->ddpfPixelFormat[3] == 0x20 && pDisplayModeDesc->dwWidth == gnD3DEnumDisplayModeCacheWidth && pDisplayModeDesc->dwHeight == gnD3DEnumDisplayModeCacheFormat) {
+      if (pDisplayModeDesc->ddpfPixelFormat[3] == 0x20 && pDisplayModeDesc->dwWidth == gaD3DEnumDisplayModeWidths[0] && pDisplayModeDesc->dwHeight == gaD3DEnumDisplayModeHeights[0]) {
         dwModeFlags |= Fog::BitBuffer::gadwBitMasks[1];
       }
-      if (pDisplayModeDesc->ddpfPixelFormat[3] == 0x20 && pDisplayModeDesc->dwWidth == gnD3DEnumDisplayModeCacheHeight && pDisplayModeDesc->dwHeight == gnD3DEnumDisplayModeCacheRefreshRate) {
+      if (pDisplayModeDesc->ddpfPixelFormat[3] == 0x20 && pDisplayModeDesc->dwWidth == gaD3DEnumDisplayModeWidths[1] && pDisplayModeDesc->dwHeight == gaD3DEnumDisplayModeHeights[1]) {
         dwModeFlags |= Fog::BitBuffer::gadwBitMasks[0];
       }
       if (dwModeFlags) {
