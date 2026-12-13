@@ -202,7 +202,7 @@ The Unix `oracle` Bash wrapper and its build.py fallback are not used by these n
 commands. `all` and `quick` require baseline settings (default `ORACLE_VC=sp1` and no
 custom `ORACLE_CFLAGS`) because they write the baseline evidence directory.
 Any existing `evidence/crtmap.tsv` is an optional input to this pipeline: `all` does
-not run `crt` or replace that input. A clean main checkout has no CRT map; the paired
+not run `crt` or replace that input. A clean byte-match checkout has no CRT map; the paired
 workflow preserves that absence instead of inserting a different preprocessing step.
 
 The `commit`, `x64` helper, and Unix GCC `tucache` commands require the Unix oracle
@@ -215,10 +215,10 @@ duplicates. The paired CI additionally compares the complete current tree's modu
 order from native Windows with Linux in the C locale.
 
 `oracle-windows.yml` compiles the shipped translation on Linux and Windows at the
-same candidate commit, and runs the unmodified main Linux pipeline as a control.
+same candidate commit, and runs the unmodified Linux pipeline of the base branch (byte-match) as a control.
 The comparison script requires matching input fingerprints, headline figures,
 total MATCH, library figures, module order, and all five evidence TSV digests across
-hosts. It also compares main when its shipped inputs are identical, checks that
+hosts. It also compares the base branch when its shipped inputs are identical, checks that
 the CRT input was preserved, and requires zero MISSING/QUARANTINE and a clean address
 self-check. Counts and output digests are measured within each run rather than
 pinned to one source export. The Windows PR remains experimental until that full

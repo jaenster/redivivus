@@ -25,7 +25,7 @@ const TOOLING = [_][]const u8{ "asm_matching", "CLAUDE.md", "CMakeLists.txt" };
 const USAGE =
     \\usage: oracle commit [-h] [--base BASE] [--tooling TOOLING] [-m MESSAGE]
     \\
-    \\Tooling changes are amended into the branch's first commit after BASE (default main),
+    \\Tooling changes are amended into the branch's first commit after BASE (default byte-match),
     \\the later commits re-created on top, the rest of the working tree's changes committed
     \\as MESSAGE. Only refs and indexes are written; nothing is pushed.
     \\
@@ -75,7 +75,7 @@ pub fn main(args: []const []const u8) !void {
         cli.sayErr(USAGE);
         std.process.exit(2);
     }
-    const base = p.get("--base") orelse "main";
+    const base = p.get("--base") orelse "byte-match";
     const tooling_lines = p.all("--tooling");
     const message = p.get("--message");
     var tmpl = "/tmp/oracle-commit.XXXXXX".*;

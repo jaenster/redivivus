@@ -87,7 +87,8 @@ Assert-Same $linux $windows
 $publishedParity = Same-Inputs $baseline $linux
 if ($publishedParity) { Assert-Same $baseline $linux }
 # A later source export may legitimately change the figures. Host parity remains
-# mandatory; main is an additional control when its shipped inputs are identical.
+# mandatory; the base branch (byte-match) is an additional control when its shipped inputs
+# are identical.
 [ordered]@{
     candidateCommit = $linux.inputs.commit
     mainControlCommit = $baseline.inputs.commit
