@@ -710,7 +710,9 @@ void __stdcall GetValueFromD2Ini(D2IniConfigStrc * pD2IniData) {
     uint32_t nEntryOffset = 0;
     do {
       nArgType = (char)D2IniConfigValues[nEntryOffset].nType;
-      pDestField = pD2IniData->bD2ExpMpqExistsOrLanugageCode + D2IniConfigValues[nEntryOffset].nOffset;
+      // The record at its offset from the start of the config, as the original adds it to the base:
+      // indexing the 4-byte first field past its end is out of bounds (a fortified strcpy aborts).
+      pDestField = (char*)pD2IniData + D2IniConfigValues[nEntryOffset].nOffset;
       switch (nArgType) {
         case '\0':
           {
@@ -883,7 +885,7 @@ void __thiscall ParseCommandLineAndPutIntoD2IniData(char * szText, D2IniConfigSt
           nDstOffset = IniParseCommandLineArg(szArgName, szText + nPos, szArgValue);
           if (nDstOffset != -1) {
             nArgType = D2IniConfigValues[nDstOffset].nType;
-            pCmdEnd = pD2IniData->bD2ExpMpqExistsOrLanugageCode + D2IniConfigValues[nDstOffset].nOffset;
+            pCmdEnd = (char*)pD2IniData + D2IniConfigValues[nDstOffset].nOffset; // the base plus the offset, as GetValueFromD2Ini
             switch (nArgType) {
               case 0:
                 {
