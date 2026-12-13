@@ -46,6 +46,7 @@
 static_assert(sizeof(void*) != 4 || sizeof(::D2CmdTbl_Line0x50f) == 0x47a, "D2_NEW_AT(D2CmdTbl_Line0x50f): the 32-bit layout must be the 0x47a bytes 1.14d allocates");
 
 
+int gnKeyBindingsDefaultCount = 114; D2_GLOBAL_GUARD(gnKeyBindingsDefaultCount, "gnKeyBindingsDefaultCount");
 static int gaKeyBindingsDefault[285] = {
     0x0,
     0x10041,
