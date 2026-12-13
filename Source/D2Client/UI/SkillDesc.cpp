@@ -38,6 +38,7 @@ typedef void (__fastcall *pfnSkillDescWeaponDmgCalc)(D2UnitStrc * pUnit, int * p
 #endif
 
 static char gnMonsterGroupSizeThreshold[4] = { '+', '%', 'd', '\x00' }; D2_STATIC_GUARD(gnMonsterGroupSizeThreshold, "gnMonsterGroupSizeThreshold");
+int INT_0072d764 = 16; D2_GLOBAL_GUARD(INT_0072d764, "INT_0072d764");
 D2SkillDescDamageFunc gapSkillDamageDescFuncTable[36] = {
     nullptr,
     &D2Client::UI::SkillDesc::DrawSkillDmgType1,
