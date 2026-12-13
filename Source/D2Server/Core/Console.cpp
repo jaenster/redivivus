@@ -139,7 +139,7 @@ INT_PTR __stdcall ConsoleDialogProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM 
 
 // 1.00 D2Server: 100030f0
 int __fastcall ConsoleCmd_Profile(HWND hDlg, char * pszArgs) {
-    D2COMMON_10984();
+    D2Common::Logging::ProfCore::DumpAndReset();
     WinMain::PostStatusMessage(0, (char *)"Profiler Restarted");
     return 1;
 }
@@ -149,7 +149,7 @@ int __fastcall ConsoleCmd_GlobalMessage(HWND hDlg, char * pszArgs) {
     char szMessage[0x100];
     strcpy(szMessage, "Diablo: ");
     strcat(szMessage, pszArgs);
-    D2GAME_10021(0, 0, szMessage);
+    D2Game::GAME::Server::QServerBroadcastPlayerMessage(0, 0, szMessage);
     WinMain::PostStatusMessage(0, szMessage);
     return 1;
 }
@@ -165,7 +165,7 @@ int __fastcall ConsoleCmd_LocalMessage(HWND hDlg, char * pszArgs) {
         szStatus = (char *)"ERROR: No game selected to send to.";
     } else {
         szStatus = szMessage;
-        D2GAME_10022(pGame->wGameId, szMessage);
+        D2Game::GAME::Server::QServerBroadcastChatByServerId((uint16_t)pGame->tInfo.nServerToken, szMessage);
     }
     WinMain::PostStatusMessage(0, szStatus);
     return 1;
@@ -175,7 +175,7 @@ int __fastcall ConsoleCmd_LocalMessage(HWND hDlg, char * pszArgs) {
 int __fastcall ConsoleCmd_Perf(HWND hDlg, char * pszSubCmd) {
     Display::StrToLower(pszSubCmd);
     if (*pszSubCmd == 'c') {
-        FOG_10037();
+        ClearPerformanceAccumulators();
         WinMain::PostStatusMessage(0, (char *)"Clear Performance Accumulators.");
         return 1;
     }
@@ -183,7 +183,8 @@ int __fastcall ConsoleCmd_Perf(HWND hDlg, char * pszSubCmd) {
         WinMain::PostStatusMessage(0, (char *)"ERROR: Invalid performance param, use (c)lear or (d)ump.");
         return 1;
     }
-    FOG_10038();
+    // Already only a GetTickCount in the 1.00 retail Fog: the dump writes nothing.
+    Fog::SMem::SMemGetTickCount();
     WinMain::PostStatusMessage(0, (char *)"Dump Performance Accumulators.");
     return 1;
 }
@@ -195,16 +196,16 @@ int __fastcall ConsoleCmd_Mem(HWND hDlg, char * pszSubCmd) {
     Display::StrToLower(pszSubCmd);
     switch (*pszSubCmd) {
     case 'c':
-        FOG_GetSavePath(0, 2);
+        DumpMemoryPool(nullptr, 2);
         return 1;
     case 'l':
-        FOG_GetSavePath(0, 1);
+        DumpMemoryPool(nullptr, 1);
         return 1;
     case 'n':
-        FOG_GetSavePath(0, 3);
+        DumpMemoryPool(nullptr, 3);
         return 1;
     case 'p':
-        FOG_GetSavePath(0, 0);
+        DumpMemoryPool(nullptr, 0);
         return 1;
     }
     WinMain::PostStatusMessage(0, (char *)"ERROR: Invalid memory param, use (p)ool, (l)ine, (c)lear, or (n)um.");
@@ -221,19 +222,19 @@ int __fastcall ConsoleCmd_LocalMem(HWND hDlg, char * pszSubCmd) {
         WinMain::PostStatusMessage(0, (char *)"ERROR: No game selected to memory dump.");
         return 0;
     }
-    int nPool = pGame->nMemPool;
+    D2PoolManagerStrc * pPool = pGame->tInfo.pMemoryPool;
     switch (*pszSubCmd) {
     case 'c':
-        FOG_GetSavePath(nPool, 2);
+        DumpMemoryPool(pPool, 2);
         return 1;
     case 'l':
-        FOG_GetSavePath(nPool, 1);
+        DumpMemoryPool(pPool, 1);
         return 1;
     case 'n':
-        FOG_GetSavePath(nPool, 3);
+        DumpMemoryPool(pPool, 3);
         return 1;
     case 'p':
-        FOG_GetSavePath(nPool, 0);
+        DumpMemoryPool(pPool, 0);
         return 1;
     }
     WinMain::PostStatusMessage(0, (char *)"ERROR: Invalid memory param, use (p)ool, (l)ine, (c)lear, or (n)um.");

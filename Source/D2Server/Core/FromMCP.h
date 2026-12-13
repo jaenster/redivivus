@@ -19,12 +19,12 @@ int __fastcall OnGameRecreate_Unsupported(uint8_t * pPacket, int nLength);      
 int __fastcall OnUnknown6_Stub(uint8_t * pPacket, int nLength);                 // 1.00 D2Server: 10005810
 int __fastcall OnCreateGame(MCP_GTM_CreateGameReq * pPkt, int nLength);         // 1.00 D2Server: 10005830
 int __fastcall OnJoinGame(MCP_GTM_JoinGameReq * pPkt, int nLength);             // 1.00 D2Server: 100058c0
-int __fastcall CB_OnPacket_0x0C_CreateGame(MCP_GTM_CB_GameReq * pPkt, uint32_t nLen); // 1.00 D2Server: 10005930
-int __fastcall CB_OnPacket_0x0D_JoinGame(MCP_GTM_CB_GameReq * pPkt, uint32_t nLen); // 1.00 D2Server: 10005980
+int __fastcall OnGuildData(MCP_GTM_GuildDataReq * pPkt, uint32_t nLen);        // 1.00 D2Server: 10005930
+int __fastcall OnGuildData2(MCP_GTM_GuildDataReq * pPkt, uint32_t nLen);       // 1.00 D2Server: 10005980
 int __fastcall OnLadderThresholds(uint8_t * pPacket, uint32_t nLen);            // 1.00 D2Server: 100059d0
 int __fastcall OnGlobalMessage(uint8_t * pPacket, uint32_t nLen);               // 1.00 D2Server: 10005a20
 int __fastcall OnShutdown(uint8_t * pPacket, uint32_t nLen);                    // 1.00 D2Server: 10005ab0
 int __fastcall DispatchClientPacket(uint8_t * pPacket, int nLength);            // 1.00 D2Server: 10005ae0
-int __fastcall DispatchClientPacketAlt(uint8_t * pPacket, int nLength);         // 1.00 D2Server: 10005b30
+int __fastcall DispatchClientPacketAlt(uint8_t * pPacket, int nLength, void * pContext); // 1.00 D2Server: 10005b30
 
 } // namespace D2Server::Core::FromMCP

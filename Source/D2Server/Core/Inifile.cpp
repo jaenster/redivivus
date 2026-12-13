@@ -14,8 +14,6 @@
 
 namespace D2Server::Core::Inifile {
 
-using namespace D2Server::Imports;
-
 enum {
     INI_KEYWORD_NONE,
     INI_KEYWORD_REALM,
@@ -78,8 +76,8 @@ static int32_t g_bInifileValid = 0;                                   // 1.00 D2
 void __fastcall GetModuleDir(char * szPath) {
     GetModuleFileNameA(nullptr, szPath, MAX_PATH);
     szPath[MAX_PATH - 1] = '\0';
-    while (*szPath && SStrChr(szPath + 1, '\\')) {
-        szPath = SStrChr(szPath + 1, '\\');
+    while (*szPath && Storm::Source::SSTR::SStrChr(szPath + 1, '\\')) {
+        szPath = Storm::Source::SSTR::SStrChr(szPath + 1, '\\');
     }
     *szPath = '\0';
 }
@@ -135,7 +133,7 @@ int __cdecl ParseIniFile() {
         WinMain::PostStatusMessage(1, (char *)"[INIFILE]  Unable to open initialization file: %s", szPath);
         return 0;
     }
-    uint32_t dwLocalIp = inet_addr(FOG_SOCKET_GetPeerName());
+    uint32_t dwLocalIp = inet_addr(Fog::Src::Safesock::GetLocalIp());
     if (dwLocalIp == INADDR_NONE) {
         WinMain::PostStatusMessage(1, (char *)"[INIFILE]  Unable to get local ip address.");
         return 0;
@@ -184,7 +182,7 @@ int __cdecl ParseIniFile() {
             if (*pKeyword == '\0') {
                 WinMain::PostStatusMessage(1, (char *)"[INIFILE]  Error parsing line (%d)  -- Unable to read realm name.", nLine);
             } else {
-                SStrCopy(g_tRealmIni.szName, pKeyword, sizeof(g_tRealmIni.szName));
+                Storm::Source::SSTR::SStrCopy(g_tRealmIni.szName, pKeyword, sizeof(g_tRealmIni.szName));
                 WinMain::PostStatusMessage(1, (char *)"[INIFILE]  KEYWORD:NAME         VALUE:%s", g_tRealmIni.szName);
             }
             break;
@@ -193,7 +191,7 @@ int __cdecl ParseIniFile() {
             if (*pKeyword == '\0') {
                 WinMain::PostStatusMessage(1, (char *)"[INIFILE]  Error parsing line (%d)  -- Unable to read realm description.", nLine);
             } else {
-                SStrCopy(g_tRealmIni.szDescription, pKeyword, sizeof(g_tRealmIni.szDescription));
+                Storm::Source::SSTR::SStrCopy(g_tRealmIni.szDescription, pKeyword, sizeof(g_tRealmIni.szDescription));
                 WinMain::PostStatusMessage(1, (char *)"[INIFILE]  KEYWORD:DESC         VALUE:%s", g_tRealmIni.szDescription);
             }
             break;
@@ -202,7 +200,7 @@ int __cdecl ParseIniFile() {
             if (*pKeyword == '\0') {
                 WinMain::PostStatusMessage(1, (char *)"[INIFILE]  Error parsing line (%d)  -- Unable to read admin password.", nLine);
             } else {
-                SStrCopy(g_tRealmIni.szAdminPass, pKeyword, sizeof(g_tRealmIni.szAdminPass));
+                Storm::Source::SSTR::SStrCopy(g_tRealmIni.szAdminPass, pKeyword, sizeof(g_tRealmIni.szAdminPass));
                 WinMain::PostStatusMessage(1, (char *)"[INIFILE]  KEYWORD:ADMINPASS    VALUE:%s", g_tRealmIni.szAdminPass);
             }
             break;
@@ -212,7 +210,7 @@ int __cdecl ParseIniFile() {
                 // The binary reports the admin password here too.
                 WinMain::PostStatusMessage(1, (char *)"[INIFILE]  Error parsing line (%d)  -- Unable to read admin password.", nLine);
             } else {
-                SStrCopy(g_tRealmIni.szPublicPass, pKeyword, sizeof(g_tRealmIni.szPublicPass));
+                Storm::Source::SSTR::SStrCopy(g_tRealmIni.szPublicPass, pKeyword, sizeof(g_tRealmIni.szPublicPass));
                 WinMain::PostStatusMessage(1, (char *)"[INIFILE]  KEYWORD:PUBLICPASS   VALUE:%s", g_tRealmIni.szPublicPass);
             }
             break;
@@ -221,7 +219,7 @@ int __cdecl ParseIniFile() {
             if (*pKeyword == '\0') {
                 WinMain::PostStatusMessage(1, (char *)"[INIFILE]  Error parsing line (%d)  -- Unable to read battle net ip.", nLine);
             } else {
-                SStrCopy(g_tRealmIni.szBnetIp, pKeyword, sizeof(g_tRealmIni.szBnetIp));
+                Storm::Source::SSTR::SStrCopy(g_tRealmIni.szBnetIp, pKeyword, sizeof(g_tRealmIni.szBnetIp));
                 WinMain::PostStatusMessage(1, (char *)"[INIFILE]  KEYWORD:BNETIP       VALUE:%s", g_tRealmIni.szBnetIp);
             }
             break;
@@ -231,7 +229,7 @@ int __cdecl ParseIniFile() {
             if (*pKeyword == '\0' || (dwIp = inet_addr(pKeyword)) == INADDR_NONE) {
                 WinMain::PostStatusMessage(1, (char *)"[INIFILE]  Error parsing line (%d)  -- Unable to read MCP ip.", nLine);
             } else {
-                SStrCopy(g_tRealmIni.szMcpIp, pKeyword, sizeof(g_tRealmIni.szMcpIp));
+                Storm::Source::SSTR::SStrCopy(g_tRealmIni.szMcpIp, pKeyword, sizeof(g_tRealmIni.szMcpIp));
                 g_tRealmIni.dwMcpIpAddr = dwIp;
                 in_addr tAddr;
                 tAddr.s_addr = dwIp;
@@ -358,7 +356,7 @@ int __cdecl ParseIniFile() {
             if (*pKeyword == '\0') {
                 WinMain::PostStatusMessage(1, (char *)"[INIFILE]  Error parsing line (%d)  -- Unable to read announcement.", nLine);
             } else if (g_tRealmIni.nAnnouncements < 20) {
-                SStrCopy(g_tRealmIni.aAnnouncements[g_tRealmIni.nAnnouncements], pKeyword, 0x100);
+                Storm::Source::SSTR::SStrCopy(g_tRealmIni.aAnnouncements[g_tRealmIni.nAnnouncements], pKeyword, 0x100);
                 ++g_tRealmIni.nAnnouncements;
                 WinMain::PostStatusMessage(1, (char *)"[INIFILE]  KEYWORD:ANNOUNCE     VALUE:%s", pKeyword);
             } else {
@@ -443,7 +441,8 @@ uint32_t __fastcall GetCharServerIp(int nIndex) {
     if (nIndex >= 0 && nIndex < 3) {
         return g_tRealmIni.aCharServerIps[nIndex];
     }
-    FOG_DisplayAssert("i >= 0 && i < MAX_CHAR_SERV", "C:\\D2\\Source\\D2Server\\CORE\\Inifile.cpp", 0x30A);
+    // 1.14d's assert takes the call site's address where 1.00's took the file name.
+    Fog::Src::ErrorManager::UnrecoverableInternalErrorAssertionFailure((char *)"i >= 0 && i < MAX_CHAR_SERV", (int32_t)(intptr_t)Fog::Src::ErrorManager::GetInstructionPointer(), 0x30A);
     _exit(-1);
 }
 
@@ -456,7 +455,7 @@ BOOL __fastcall StatusLog_InsertLine(int nIndex, char * szLine) {
     if (nIndex < g_tRealmIni.nAnnouncements - 1) {
         memmove(g_tRealmIni.aAnnouncements[nIndex + 1], g_tRealmIni.aAnnouncements[nIndex], (g_tRealmIni.nAnnouncements - nIndex) * 0x100);
     }
-    SStrCopy(g_tRealmIni.aAnnouncements[nIndex], szLine, 0x100);
+    Storm::Source::SSTR::SStrCopy(g_tRealmIni.aAnnouncements[nIndex], szLine, 0x100);
     ++g_tRealmIni.nAnnouncements;
     return TRUE;
 }

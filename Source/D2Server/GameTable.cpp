@@ -1,6 +1,6 @@
 // D2Server: the member functions of Storm's TSHashTable<SGAMEDATA,HASHKEY_NONE> and
 // of the lists inside it, as the 1.00 D2Server.dll instantiates them for the
-// game-data table (ToMCP.cpp's g_gameDataParam1). No __FILE__ string survives; the
+// game-data table (ToMCP.cpp's g_tGameDataTable). No __FILE__ string survives; the
 // name is the Ghidra program's. Several functions are the same template member
 // emitted more than once; each copy is kept, as the binary has it.
 // Reconstructed from the 1.00 D2Server.dll (2000-05-26); not part of the 1.14d byte
@@ -17,11 +17,9 @@
 
 namespace D2Server::GameTable {
 
-using namespace D2Server::Imports;
-
-static const char s_szSGameData[] = ".?AUSGAMEDATA@@";
-static const char s_szHashObjectChunk[] = ".?AV?$TSHashObjectChunk@USGAMEDATA@@VHASHKEY_NONE@@@@";
-static const char s_szExplicitList[] = ".?AV?$TSExplicitList@USGAMEDATA@@$0?CCCCCCCD@@@";
+static char s_szSGameData[] = ".?AUSGAMEDATA@@";
+static char s_szHashObjectChunk[] = ".?AV?$TSHashObjectChunk@USGAMEDATA@@VHASHKEY_NONE@@@@";
+static char s_szExplicitList[] = ".?AV?$TSExplicitList@USGAMEDATA@@$0?CCCCCCCD@@@";
 
 // The vtables of the table's class and its bases: delete an element, allocate one,
 // the scalar deleting destructor, the base destructor.
@@ -124,7 +122,7 @@ GameDataTable * __fastcall GameTable_Construct(GameDataTable * pThis) {
 // 1.00 D2Server: 1000a3c0
 void __thiscall SGAMEDATA_FreeElement_A(GameDataTable * pThis, SGAMEDATA * pElement) {
     SGAMEDATA_UnlinkFromBothLists(pElement);
-    SMemFree(pElement, s_szSGameData, -2, 0);
+    Storm::Source::SMem::SMemFree(pElement, s_szSGameData, -2, 0);
 }
 
 // 1.00 D2Server: 1000a3f0
@@ -147,18 +145,18 @@ void __fastcall TSHashObject_SGAMEDATA_Destructor(GameDataTable * pThis) {
     intptr_t nPtr;
     while ((nPtr = (intptr_t)pThis->chunks.head.uPrev) > 0) {
         SGAMEDATA_Chunk_FreeAll((GameTableChunk *)nPtr);
-        SMemFree((void *)nPtr, s_szHashObjectChunk, -2, 0);
+        Storm::Source::SMem::SMemFree((void *)nPtr, s_szHashObjectChunk, -2, 0);
     }
     while ((nPtr = (intptr_t)pThis->reuse.head.uPrev) > 0) {
         SGAMEDATA_UnlinkFromBothLists((SGAMEDATA *)nPtr);
-        SMemFree((void *)nPtr, s_szSGameData, -2, 0);
+        Storm::Source::SMem::SMemFree((void *)nPtr, s_szSGameData, -2, 0);
     }
 }
 
 // 1.00 D2Server: 1000a4e0
 void __thiscall SGAMEDATA_FreeElement_B(GameDataTable * pThis, SGAMEDATA * pElement) {
     SGAMEDATA_UnlinkFromBothLists(pElement);
-    SMemFree(pElement, s_szSGameData, -2, 0);
+    Storm::Source::SMem::SMemFree(pElement, s_szSGameData, -2, 0);
 }
 
 // 1.00 D2Server: 1000a510
@@ -183,7 +181,7 @@ void __fastcall GameTable_ClearAllChunks(GameDataTable * pThis) {
         TSList_SGAMEDATA_UnlinkNode_C(&pThis->buckets.pLists[i]);
     }
     if (pThis->buckets.pLists != nullptr) {
-        SMemFree(pThis->buckets.pLists, s_szExplicitList, -2, 0);
+        Storm::Source::SMem::SMemFree(pThis->buckets.pLists, s_szExplicitList, -2, 0);
     }
     while ((intptr_t)pThis->elements.head.uPrev > 0) {
         GtUnlinkVia(GtElementLink(&pThis->elements, pThis->elements.head.uPrev), TSListNode_GetOffset);
@@ -209,7 +207,7 @@ void __fastcall TSExplicitList_SGAMEDATA_Destructor(GameDataTable * pThis) {
         TSList_SGAMEDATA_ScalarDelete(&pThis->buckets.pLists[i], 0);
     }
     if (pThis->buckets.pLists != nullptr) {
-        SMemFree(pThis->buckets.pLists, s_szExplicitList, -2, 0);
+        Storm::Source::SMem::SMemFree(pThis->buckets.pLists, s_szExplicitList, -2, 0);
     }
     pThis->buckets.nCapacity = 0;
     pThis->buckets.nCount = 0;
@@ -220,7 +218,7 @@ void __fastcall TSExplicitList_SGAMEDATA_Destructor(GameDataTable * pThis) {
 GameDataTable * __thiscall ToMCP_ScalarDelete(GameDataTable * pThis, uint8_t nFlags) {
     Core::ToMCP::ToMCP_Destructor(pThis);
     if ((nFlags & 1) && pThis) {
-        SMemFree(pThis, "delete", -1, 0);
+        Storm::Source::SMem::SMemFree(pThis, "delete", -1, 0);
     }
     return pThis;
 }
@@ -229,7 +227,7 @@ GameDataTable * __thiscall ToMCP_ScalarDelete(GameDataTable * pThis, uint8_t nFl
 SGAMEDATA * __thiscall SGAMEDATA_ScalarDelete(SGAMEDATA * pThis, uint8_t nFlags) {
     SGAMEDATA_UnlinkFromBothLists(pThis);
     if ((nFlags & 1) && pThis) {
-        SMemFree(pThis, "delete", -1, 0);
+        Storm::Source::SMem::SMemFree(pThis, "delete", -1, 0);
     }
     return pThis;
 }
@@ -238,7 +236,7 @@ SGAMEDATA * __thiscall SGAMEDATA_ScalarDelete(SGAMEDATA * pThis, uint8_t nFlags)
 GameDataTable * __thiscall GameTable_ScalarDelete(GameDataTable * pThis, uint8_t nFlags) {
     GameTable_Destruct(pThis);
     if ((nFlags & 1) && pThis) {
-        SMemFree(pThis, "delete", -1, 0);
+        Storm::Source::SMem::SMemFree(pThis, "delete", -1, 0);
     }
     return pThis;
 }
@@ -251,11 +249,11 @@ void __fastcall GameTable_Destruct(GameDataTable * pThis) {
     intptr_t nPtr;
     while ((nPtr = (intptr_t)pThis->chunks.head.uPrev) > 0) {
         SGAMEDATA_Chunk_FreeAll((GameTableChunk *)nPtr);
-        SMemFree((void *)nPtr, s_szHashObjectChunk, -2, 0);
+        Storm::Source::SMem::SMemFree((void *)nPtr, s_szHashObjectChunk, -2, 0);
     }
     while ((nPtr = (intptr_t)pThis->reuse.head.uPrev) > 0) {
         SGAMEDATA_UnlinkFromBothLists_B((SGAMEDATA *)nPtr);
-        SMemFree((void *)nPtr, s_szSGameData, -2, 0);
+        Storm::Source::SMem::SMemFree((void *)nPtr, s_szSGameData, -2, 0);
     }
     while ((intptr_t)pThis->chunks.head.uPrev > 0) {
         TSList_UnlinkNode_C(GtElementLink(&pThis->chunks, pThis->chunks.head.uPrev));
@@ -295,7 +293,7 @@ void __fastcall TSList_SGAMEDATA_UnlinkNode_B(GameTableList * pList) {
 GameDataTable * __thiscall GameTable_ClearChunks_ScalarDelete(GameDataTable * pThis, uint8_t nFlags) {
     GameTable_ClearAllChunks(pThis);
     if ((nFlags & 1) && pThis) {
-        SMemFree(pThis, "delete", -1, 0);
+        Storm::Source::SMem::SMemFree(pThis, "delete", -1, 0);
     }
     return pThis;
 }
@@ -310,7 +308,7 @@ void __fastcall TSExplicitList_SGAMEDATA_FreeAllBuckets(GameTableListArray * pTh
         TSList_UnlinkNode(&pBucket->head);
     }
     if (pThis->pLists != nullptr) {
-        SMemFree(pThis->pLists, s_szExplicitList, -2, 0);
+        Storm::Source::SMem::SMemFree(pThis->pLists, s_szExplicitList, -2, 0);
     }
 }
 
@@ -341,7 +339,7 @@ void __fastcall TSList_SGAMEDATA_UnlinkNode_C(GameTableList * pList) {
 // (nLinkMode 1) or at its head (any other nonzero mode).
 // 1.00 D2Server: 1000af60
 SGAMEDATA * __thiscall SGAMEDATA_Chunk_AllocElement(GameTableList * pList, int nLinkMode, int nExtra, uint32_t dwFlags) {
-    SGAMEDATA * pBlock = (SGAMEDATA *)SMemAlloc(nExtra + sizeof(SGAMEDATA), s_szSGameData, -2, dwFlags | 8);
+    SGAMEDATA * pBlock = (SGAMEDATA *)Storm::Source::SMem::SMemAlloc(nExtra + sizeof(SGAMEDATA), s_szSGameData, -2, dwFlags | 8);
     if (pBlock) {
         pBlock->bucketLink.uNext = 0;
         pBlock->bucketLink.uPrev = 0;
@@ -385,7 +383,7 @@ void __fastcall TSExplicitList_SGAMEDATA_UnlinkAll(GameTableListArray * pThis) {
         TSList_SGAMEDATA_UnlinkNode(&pThis->pLists[i]);
     }
     if (pThis->pLists != nullptr) {
-        SMemFree(pThis->pLists, s_szExplicitList, -2, 0);
+        Storm::Source::SMem::SMemFree(pThis->pLists, s_szExplicitList, -2, 0);
     }
 }
 
@@ -399,7 +397,7 @@ void __fastcall TSList_SGAMEDATA_UnlinkNode_D(GameTableList * pList) {
 GameDataTable * __thiscall GameTable_DestructBody_ScalarDelete(GameDataTable * pThis, uint8_t nFlags) {
     GameTable_DestructBody(pThis);
     if ((nFlags & 1) && pThis) {
-        SMemFree(pThis, "delete", -1, 0);
+        Storm::Source::SMem::SMemFree(pThis, "delete", -1, 0);
     }
     return pThis;
 }
@@ -412,11 +410,11 @@ void __fastcall GameTable_DestructBody(GameDataTable * pThis) {
     intptr_t nPtr;
     while ((nPtr = (intptr_t)pThis->chunks.head.uPrev) >= 1) {
         SGAMEDATA_Chunk_FreeAll((GameTableChunk *)nPtr);
-        SMemFree((void *)nPtr, s_szHashObjectChunk, -2, 0);
+        Storm::Source::SMem::SMemFree((void *)nPtr, s_szHashObjectChunk, -2, 0);
     }
     while ((nPtr = (intptr_t)pThis->reuse.head.uPrev) > 0) {
         SGAMEDATA_ScalarDelete((SGAMEDATA *)nPtr, 0);
-        SMemFree((void *)nPtr, s_szSGameData, -2, 0);
+        Storm::Source::SMem::SMemFree((void *)nPtr, s_szSGameData, -2, 0);
     }
     while ((intptr_t)pThis->chunks.head.uPrev > 0) {
         TSList_UnlinkNode_C(GtElementLink(&pThis->chunks, pThis->chunks.head.uPrev));
@@ -480,7 +478,7 @@ void __fastcall TSList_UnlinkNode_B(GameTableLink * pLink) {
 GameTableList * __thiscall TSList_SGAMEDATA_ScalarDelete(GameTableList * pList, uint8_t nFlags) {
     TSList_SGAMEDATA_UnlinkNode(pList);
     if ((nFlags & 1) && pList) {
-        SMemFree(pList, "delete", -1, 0);
+        Storm::Source::SMem::SMemFree(pList, "delete", -1, 0);
     }
     return pList;
 }
@@ -494,7 +492,7 @@ void __fastcall SGAMEDATA_Chunk_FreeAll(GameTableChunk * pChunk) {
         GtUnlinkVia(&pSlot->bucketLink, TSListNode_GetOffset);
     }
     if (pChunk->pElements != nullptr) {
-        SMemFree(pChunk->pElements, s_szSGameData, -2, 0);
+        Storm::Source::SMem::SMemFree(pChunk->pElements, s_szSGameData, -2, 0);
     }
 }
 
@@ -606,9 +604,9 @@ void __thiscall TSExplicitList_Resize(GameTableListArray * pArray, uint32_t nCou
                 }
             }
             pArray->nCapacity = nCapacity;
-            pArray->pLists = (GameTableList *)SMemReAlloc(pOld, nCapacity * sizeof(GameTableList), s_szExplicitList, -2, 0x10);
+            pArray->pLists = (GameTableList *)Storm::Source::SMem::SMemReAlloc(pOld, nCapacity * sizeof(GameTableList), s_szExplicitList, -2, 0x10);
             if (pArray->pLists == nullptr) {
-                pArray->pLists = (GameTableList *)SMemAlloc(nCapacity * sizeof(GameTableList), s_szExplicitList, -2, 0);
+                pArray->pLists = (GameTableList *)Storm::Source::SMem::SMemAlloc(nCapacity * sizeof(GameTableList), s_szExplicitList, -2, 0);
                 if (pOld) {
                     uint32_t nMove = pArray->nCount > nCapacity ? nCapacity : pArray->nCount;
                     GameTableList * pList = pOld;
@@ -616,7 +614,7 @@ void __thiscall TSExplicitList_Resize(GameTableListArray * pArray, uint32_t nCou
                         TSListHead_InitFrom(&pArray->pLists[i], pList);
                         TSList_SGAMEDATA_ScalarDelete(pList, 0);
                     }
-                    SMemFree(pOld, s_szExplicitList, -2, 0);
+                    Storm::Source::SMem::SMemFree(pOld, s_szExplicitList, -2, 0);
                 }
             }
         }

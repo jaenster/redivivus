@@ -11,7 +11,7 @@ namespace D2Server::Core::ToMCP {
 void __stdcall ToMCP_SendPing();                                                // 1.00 D2Server: 10008550
 void __stdcall ToMCP_SendVersionHandshake();                                    // 1.00 D2Server: 10008580
 void __stdcall ToMCP_SendRealmInfo();                                           // 1.00 D2Server: 100085d0
-void __fastcall ToMCP_SendSingleGameEntry(D2GameInfoEntry * pGame, int bIsLast); // 1.00 D2Server: 10008620
+void __fastcall ToMCP_SendSingleGameEntry(D2QServerGameStatsStrc * pGame, int bIsLast); // 1.00 D2Server: 10008620
 int __stdcall ToMCP_SendGameListEntries();                                      // 1.00 D2Server: 10008700
 void __stdcall ToMCP_SendLeaveGame();                                           // 1.00 D2Server: 10008780
 void __stdcall ToMCP_SendCreateGameReply(uint32_t dwGameId, uint32_t dwMcpToken, uint32_t dwError); // 1.00 D2Server: 100087c0
@@ -27,8 +27,8 @@ int __fastcall ToMCP_SendCharCreate(uint32_t dwToken, char * pCharName, uint16_t
 void __fastcall ToMCP_SendGameJoinInfo(GameJoinInfoFields * pFields);          // 1.00 D2Server: 10008ec0
 void __fastcall ToMCP_Destructor(GameDataTable * pThis);                             // 1.00 D2Server: 10008fe0
 
-// The game-data table GAME_InitGameDataTable fills (a Storm TSHashTable<SGAMEDATA>
+// The game-data table D2Game's QServerSetGlobalInstance is given (a Storm TSHashTable<SGAMEDATA>
 // object; GameTable.cpp holds its member functions).
-extern GameDataTable g_gameDataParam1;                                          // 1.00 D2Server: 10029688
+extern GameDataTable g_tGameDataTable;                                          // 1.00 D2Server: 10029688
 
 } // namespace D2Server::Core::ToMCP

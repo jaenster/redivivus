@@ -21,8 +21,6 @@
 
 namespace D2Server::Core {
 
-using namespace D2Server::Imports;
-
 static int32_t g_bLadderEnabled = 1;                                  // 1.00 D2Server: 100249d0
 static int32_t g_bCharServerEnabled = 1;                              // 1.00 D2Server: 100249d4
 
@@ -43,9 +41,9 @@ void __fastcall StaticInit_SetLadderFlag(D2ServerLaunchConfig * pConfig) {
 }
 
 // 1.00 D2Server: 100092e0
-void __fastcall StaticInit_LoadD2CommonTxt(D2ServerLaunchConfig * pConfig) {
-    if (pConfig->cLoadD2CommonTxt != '\0') {
-        D2COMMON_10980();
+void __fastcall StaticInit_EnableLogFile(D2ServerLaunchConfig * pConfig) {
+    if (pConfig->cEnableLogFile != '\0') {
+        D2Common::Src::LogManager::LoggingEnableLogFile(TRUE);
     }
 }
 
@@ -61,9 +59,7 @@ void __fastcall StaticInit_Nop_B(D2ServerLaunchConfig * pConfig) {
 
 namespace D2Server::Core::WinMain {
 
-using namespace D2Server::Imports;
-
-static const char s_szWinMainFile[] = "C:\\D2\\Source\\D2Server\\CORE\\WinMain.cpp";
+static char s_szWinMainFile[] = "C:\\D2\\Source\\D2Server\\CORE\\WinMain.cpp";
 
 typedef void (__fastcall * LaunchSwitchHandler)(D2ServerLaunchConfig * pConfig);
 
@@ -73,26 +69,29 @@ static const LaunchSwitchHandler g_aStaticInitTable[45] = {          // 1.00 D2S
     nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr,
     nullptr, nullptr, nullptr, nullptr, StaticInit_SetLadderFlag, StaticInit_SetServerName, nullptr, nullptr, nullptr, nullptr,
     nullptr, nullptr, nullptr, nullptr, StaticInit_Nop_A, nullptr, nullptr, nullptr, nullptr, nullptr,
-    StaticInit_LoadD2CommonTxt, nullptr, nullptr, nullptr, nullptr, StaticInit_Nop_B, nullptr, nullptr, nullptr, nullptr,
+    StaticInit_EnableLogFile, nullptr, nullptr, nullptr, nullptr, StaticInit_Nop_B, nullptr, nullptr, nullptr, nullptr,
     nullptr, nullptr, nullptr, nullptr, nullptr,
 };
 
-// The callbacks D2Game is given; it keeps the pointer, so the table is static.
-static D2ServerCallbackFunctions g_serverCallbackTable = {           // 1.00 D2Server: 10024a90
-    (void *)ToMCP_SendLeaveGame,                         // 0x00
-    (void *)CB_CreateGame,                               // 0x04
-    (void *)CB_ValidateGameName_WithToken,               // 0x08
-    (void *)CB_AssertSrvDataRecordSize,                  // 0x0C
-    (void *)PostStatusMessage,                           // 0x10
-    (void *)CB_JoinGame,                                 // 0x14
-    (void *)PlayerToken::PlayerToken_ValidateAndConsume, // 0x18
-    (void *)CB_SendGameData,                             // 0x1C
-    (void *)CB_SendGameNameOnly,                         // 0x20
-    (void *)CB_SendPacket,                               // 0x24
-    (void *)CB_HandlePacket,                             // 0x28
-    (void *)CB_DisconnectClient,                         // 0x2C
-    nullptr, nullptr, nullptr, nullptr,                  // 0x30..0x3C
+// The callbacks D2Game is given; it keeps the pointer, so the table is static. The
+// 1.00 table was 0x40 bytes; 1.14d's is 0x64 and calls the slot at 0x54
+// (fpGetDatabaseFileTime) on a Battle.net server, which 1.00 had no function for.
+#define D2SERVER_CALLBACK(slot, pfn) reinterpret_cast<decltype(D2BattleNetEventCallbackTable::slot)>(pfn)
+static D2BattleNetEventCallbackTable g_serverCallbackTable = {       // 1.00 D2Server: 10024a90
+    D2SERVER_CALLBACK(fpCloseGame, CB_CloseGame),                         // 0x00
+    D2SERVER_CALLBACK(fpLeaveGame, CB_LeaveGame),                               // 0x04
+    D2SERVER_CALLBACK(fpGetDatabaseCharacter, CB_GetDatabaseCharacter),    // 0x08
+    D2SERVER_CALLBACK(fpSaveDatabaseCharacter, CB_SaveDatabaseCharacter),      // 0x0C
+    D2SERVER_CALLBACK(fpServerLogMessage, PostStatusMessage),                    // 0x10
+    D2SERVER_CALLBACK(fpEnterGame, CB_EnterGame),                                 // 0x14
+    D2SERVER_CALLBACK(fpFindPlayerToken, PlayerToken::PlayerToken_ValidateAndConsume), // 0x18
+    D2SERVER_CALLBACK(fpSaveDatabaseGuild, CB_SaveDatabaseGuild),                     // 0x1C
+    D2SERVER_CALLBACK(fpUnlockDatabaseCharacter, CB_UnlockDatabaseCharacter),           // 0x20
+    D2SERVER_CALLBACK(fpReserved1, CB_SendGameOpen),                               // 0x24
+    D2SERVER_CALLBACK(fpUpdateCharacterLadder, CB_UpdateCharacterLadder),                 // 0x28
+    D2SERVER_CALLBACK(fpUpdateGameInformation, CB_UpdateGameInformation),             // 0x2C
 };
+#undef D2SERVER_CALLBACK
 
 HWND g_hMainWnd = nullptr;                                            // 1.00 D2Server: 100294e8
 static WNDPROC g_pfnConsoleInputOrigProc = nullptr;                  // 1.00 D2Server: 100294ec
@@ -101,7 +100,7 @@ volatile LONG g_nActiveWorkerThreads = 0;                             // 1.00 D2
 LadderThresholds g_tLadderThresholds = {};                            // 1.00 D2Server: 100294f8
 char g_szServerName[0x108] = {};                                      // 1.00 D2Server: 10029580
 static HINSTANCE g_hInstance = nullptr;                               // 1.00 D2Server: 100296f0
-static uint32_t g_gameDataParam2 = 0;                                 // 1.00 D2Server: 100296f8
+static uint32_t g_dwGameDataInitState = 0;                                 // 1.00 D2Server: 100296f8
 int32_t g_bShutdownRequested = 0;                                     // 1.00 D2Server: 100296fc
 static uint32_t g_dwLastLeaveGameAckTick = 0;                         // 1.00 D2Server: 10029700
 static uint32_t g_dwLastGameJoinInfoTick = 0;                         // 1.00 D2Server: 10029704
@@ -139,77 +138,78 @@ void __cdecl PostStatusMessage(int bIsError, char * pFmt, ...) {
     vsprintf(szMsg, pFmt, args);
     va_end(args);
     if (bIsError) {
-        FOG_DisplayError(szMsg);
+        Fog::Src::LogManager::LogFileWriteStringToFile((char *)szMsg);
     }
-    char * pLine = (char *)FOG_CrashDeadlockDetected(strlen(szMsg) + 1, s_szWinMainFile, 0x126, 0);
-    SStrCopy(pLine, szMsg, 0x7fffffff);
+    char * pLine = (char *)Fog::Memory::AllocClientMemory(strlen(szMsg) + 1, s_szWinMainFile, 0x126, 0);
+    Storm::Source::SSTR::SStrCopy(pLine, szMsg, 0x7fffffff);
     PostMessageA(g_hMainWnd, WM_D2SERVER_STATUS, 0, (LPARAM)pLine);
 }
 
 // Callback slot 0x20.
 // 1.00 D2Server: 100093d0
-bool __fastcall CB_SendGameNameOnly(char * pszGameName) {
-    return CharServ::CB_SendGameNameOnly(pszGameName);
+bool __fastcall CB_UnlockDatabaseCharacter(char * pszGameName) {
+    return CharServ::CS_UnlockDatabaseCharacter(pszGameName);
 }
 
 // Callback slot 0x14.
 // 1.00 D2Server: 100093f0
-void __fastcall CB_JoinGame(uint32_t dwToken, char * szText, uint16_t wField1, uint16_t wField2, uint16_t wField3) {
+void __fastcall CB_EnterGame(uint32_t dwToken, char * szText, uint16_t wField1, uint16_t wField2, uint16_t wField3) {
     ToMCP::ToMCP_SendMotd(dwToken, szText, wField1, wField2, wField3);
 }
 
 // Callback slot 0x04: the character to the character server (command 7) and to the
 // MCP (0x08).
 // 1.00 D2Server: 10009420
-void __fastcall CB_CreateGame(uint32_t dwToken, uint16_t wClass, uint16_t wLevel, uint32_t dwExperienceLo, uint32_t dwExperienceHi, uint32_t dwFlags, char * szCharName, char * szAccountName) {
-    CharServ::CB_SendGameNameOnly(szCharName);
+void __fastcall CB_LeaveGame(uint32_t dwToken, uint16_t wClass, uint16_t wLevel, uint32_t dwExperienceLo, uint32_t dwExperienceHi, uint32_t dwFlags, char * szCharName, char * szAccountName) {
+    CharServ::CS_UnlockDatabaseCharacter(szCharName);
     ToMCP::ToMCP_SendCharacterList(dwToken, wClass, wLevel, dwExperienceLo, dwExperienceHi, dwFlags, szCharName, szAccountName);
 }
 
 // Callback slot 0x08.
 // 1.00 D2Server: 10009470
-bool __fastcall CB_ValidateGameName_WithToken(char * pszGameName, uint32_t dwToken) {
-    return CharServ::CB_ValidateGameName_WithToken(pszGameName, dwToken);
+bool __fastcall CB_GetDatabaseCharacter(char * pszGameName, uint32_t dwToken) {
+    return CharServ::CS_GetDatabaseCharacter(pszGameName, dwToken);
 }
 
 // Callback slot 0x0C: a record whose first word is not its size is fatal.
 // 1.00 D2Server: 10009490
-void __fastcall CB_AssertSrvDataRecordSize(char * szAccountName, char * szCharName, uint16_t * pRecord, uint32_t nExpectedSize, uint32_t dwExtra) {
+void __fastcall CB_SaveDatabaseCharacter(char * szAccountName, char * szCharName, uint16_t * pRecord, uint32_t nExpectedSize, uint32_t dwExtra) {
     if (*pRecord != nExpectedSize) {
-        FOG_DisplayError("Invalid size of record in SrvDatabaseSaveCharacter for '%s'", szAccountName);
-        FOG_DisplayAssert("0", s_szWinMainFile, 0x177);
+        Fog::Src::LogManager::LogFileWriteStringToFile((char *)"Invalid size of record in SrvDatabaseSaveCharacter for '%s'", szAccountName);
+        // 1.14d's assert takes the call site's address where 1.00's took the file name.
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorAssertionFailure((char *)"0", (int32_t)(intptr_t)Fog::Src::ErrorManager::GetInstructionPointer(), 0x177);
         _exit(-1);
     }
-    CharServ::CB_AssertSrvDataRecordSize(szAccountName, szCharName, pRecord, nExpectedSize, dwExtra);
+    CharServ::CS_SaveDatabaseCharacter(szAccountName, szCharName, pRecord, nExpectedSize, dwExtra);
 }
 
 // Callback slot 0x00.
 // 1.00 D2Server: 10009500
-void __stdcall ToMCP_SendLeaveGame() {
+void __stdcall CB_CloseGame() {
     ToMCP::ToMCP_SendLeaveGame();
 }
 
 // Callback slot 0x1C.
 // 1.00 D2Server: 10009520
-void __fastcall CB_SendGameData(char * pGameName, uint8_t * pData, int nLength) {
+void __fastcall CB_SaveDatabaseGuild(char * pGameName, uint8_t * pData, int nLength) {
     ToMCP::ToMCP_SendCharacterData(pGameName, pData, nLength);
 }
 
 // Callback slot 0x24.
 // 1.00 D2Server: 10009540
-void __fastcall CB_SendPacket(char * pGameName, uint8_t nDifficulty, char * pDescription, uint32_t dwGameFlags) {
+void __fastcall CB_SendGameOpen(char * pGameName, uint8_t nDifficulty, char * pDescription, uint32_t dwGameFlags) {
     ToMCP::ToMCP_SendGameOpen(pGameName, nDifficulty, pDescription, dwGameFlags);
 }
 
 // Callback slot 0x28.
 // 1.00 D2Server: 10009570
-void __fastcall CB_HandlePacket(char * pCharName, uint16_t wClass, uint32_t dwLevel, uint32_t dwExperienceLo, uint32_t dwExperienceHi, uint32_t dwFlags) {
+void __fastcall CB_UpdateCharacterLadder(char * pCharName, uint16_t wClass, uint32_t dwLevel, uint32_t dwExperienceLo, uint32_t dwExperienceHi, uint32_t dwFlags) {
     ToMCP::ToMCP_SendCharEnter(pCharName, wClass, dwLevel, dwExperienceLo, dwExperienceHi, dwFlags);
 }
 
 // Callback slot 0x2C.
 // 1.00 D2Server: 100095a0
-void __fastcall CB_DisconnectClient(uint32_t dwToken, char * pCharName, uint16_t wClass) {
+void __fastcall CB_UpdateGameInformation(uint32_t dwToken, char * pCharName, uint16_t wClass) {
     ToMCP::ToMCP_SendCharCreate(dwToken, pCharName, wClass);
 }
 
@@ -244,7 +244,7 @@ INT_PTR __stdcall ServerWindowProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM l
             nLast = nCount - 2;
         }
         SendDlgItemMessageA(g_hMainWnd, IDC_STATUSLOG, LB_SETCURSEL, nLast, 0);
-        FOG_Alloc((void *)lParam, s_szWinMainFile, 0x25E, 0);
+        Fog::Memory::FreeClientMemory((void *)lParam, s_szWinMainFile, 0x25E, 0);
         return 0;
     }
     if (uMsg == WM_DESTROY) {
@@ -261,7 +261,7 @@ INT_PTR __stdcall ServerWindowProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM l
     switch (LOWORD(wParam)) {
     case IDCANCEL:
     case IDM_EXIT:
-        GAME_CloseAllGames();
+        D2Game::GAME::Server::QServerShutdownAllGames();
         if (Performance::GetPerfGraphDialogHwnd()) {
             Performance::DestroyPerfGraphDialog();
         }
@@ -326,9 +326,9 @@ DWORD __stdcall McpServiceThread(LPVOID pUnused) {
     }
     do {
         CharServ::PollCharServerPackets();
-        if (FOG_SOCKET_Select(CharServ::g_McpConnection, 0) == 0) {
+        if (Fog::Src::D2QSSocket::WaitForEvent(CharServ::g_McpConnection, 0) == WAIT_OBJECT_0) {
             uint16_t nReceived;
-            while ((nReceived = (uint16_t)FOG_SOCKET_Receive(CharServ::g_McpConnection, aRecvBuf, sizeof(aRecvBuf))) != 0) {
+            while ((nReceived = (uint16_t)Fog::Src::D2QSSocket::ReadBytesFromSocket(CharServ::g_McpConnection, (char *)aRecvBuf, sizeof(aRecvBuf))) != 0) {
                 FromMCP::DispatchClientPacket(aRecvBuf, nReceived);
             }
         }
@@ -338,22 +338,22 @@ DWORD __stdcall McpServiceThread(LPVOID pUnused) {
             ToMCP::ToMCP_SendLeaveGameAck();
         }
         if (g_dwLastGameJoinInfoTick == 0 || dwNow - g_dwLastGameJoinInfoTick > 60000) {
-            tJoinInfo.nPlayers = (uint8_t)D2GAME_10051();
+            tJoinInfo.nCycleRate = (uint8_t)D2Game::GAME::Server::GetCycleLastSecond();
             tJoinInfo.wPad = 0;
-            tJoinInfo.nGames = (uint16_t)GAME_GetGamesCount();
+            tJoinInfo.nGames = (uint16_t)D2Game::GAME::Server::GetActiveGameCount();
             g_dwLastGameJoinInfoTick = dwNow;
             ToMCP::ToMCP_SendGameJoinInfo(&tJoinInfo);
         }
         CharServ::MaintainCharServerConnection();
         if (!CharServ::TickCharServerConnections()) {
-            GAME_CloseAllGames();
+            D2Game::GAME::Server::QServerShutdownAllGames();
             if (Performance::GetPerfGraphDialogHwnd()) {
                 Performance::DestroyPerfGraphDialog();
             }
             if (Console::GetConsoleDialogHwnd()) {
                 Console::DestroyConsoleDialog();
             }
-            FOG_DisplayError("FATAL: Lost connection to character server.  Check character server ip address\n"
+            Fog::Src::LogManager::LogFileWriteStringToFile((char *)"FATAL: Lost connection to character server.  Check character server ip address\n"
                              "in registry or verify that this computer's ip address is listed in the accept\n"
                              "list on the character server in cs.ini.");
             g_bShutdownRequested = 1;
@@ -366,8 +366,8 @@ DWORD __stdcall McpServiceThread(LPVOID pUnused) {
 // The MCP's message 0x13.
 // 1.00 D2Server: 10009d10 (Ghidra has no function here; reached from FromMCP's slot 0x13)
 void __stdcall OnShutdownRemotely() {
-    FOG_DisplayError("Shutdown Remotely by MCP");
-    GAME_CloseAllGames();
+    Fog::Src::LogManager::LogFileWriteStringToFile((char *)"Shutdown Remotely by MCP");
+    D2Game::GAME::Server::QServerShutdownAllGames();
     if (Performance::GetPerfGraphDialogHwnd()) {
         Performance::DestroyPerfGraphDialog();
     }
@@ -377,19 +377,20 @@ void __stdcall OnShutdownRemotely() {
     g_bShutdownRequested = 1;
 }
 
-// One pass of a worker: client traffic (every pass without a game, every eighth with
-// one), then the game.
+// One pass of a worker: client traffic (every pass without a ready task, every eighth
+// with one), then the task D2Game handed out.
 // 1.00 D2Server: 10009d60 (Ghidra has no function here; nothing in the binary calls it)
-int __fastcall GameWorkerTick(void * pTask, uint32_t * pnCounter) {
-    int bHasGame;
-    int nWait = D2GAME_10043(pTask, &bHasGame);
-    if (!bHasGame || ((*pnCounter)++ & 7) == 0) {
-        if (D2NET_10022(nWait < 0 ? 0 : nWait)) {
-            GAME_ProcessNetworkMessages();
-        }
+int __fastcall GameWorkerTick(uint32_t nTaskSlot, uint32_t * pnCounter) {
+    D2TaskNodeStrc * pTask;
+    int nWait = D2Game::GAME::Task::DequeueReadyTask(nTaskSlot, &pTask);
+    if (!pTask || ((*pnCounter)++ & 7) == 0) {
+        // 1.14d's D2Net wait returns no result (the tree types it void), so the packet
+        // queues are drained every time; they are empty when nothing came in.
+        D2Net::Game::Server::WaitForEmptyEvent2(nWait < 0 ? 0 : nWait);
+        D2Game::GAME::Server::HandleAnyIncomingPacket();
     }
-    if (bHasGame) {
-        TASK_ProcessGame(pTask);
+    if (pTask) {
+        D2Game::GAME::Task::Dispatch(nTaskSlot, pTask);
     }
     return 1;
 }
@@ -397,18 +398,20 @@ int __fastcall GameWorkerTick(void * pTask, uint32_t * pnCounter) {
 // A worker thread: GameWorkerTick's pass until shut-down.
 // 1.00 D2Server: 10009de0
 DWORD __stdcall GameWorkerThread(LPVOID pUnused) {
-    void * pTask = TASK_Create();
+    uint32_t nTaskSlot = D2Game::GAME::Task::AllocTaskQueue();
     uint32_t nCounter = 0;
     while (!g_bShutdownRequested) {
-        int bHasGame;
-        int nWait = D2GAME_10043(pTask, &bHasGame);
-        if (!bHasGame || (nCounter++ & 7) == 0) {
-            if (D2NET_10022(nWait < 0 ? 0 : nWait)) {
-                GAME_ProcessNetworkMessages();
-            }
+        D2TaskNodeStrc * pTask;
+        int nWait = D2Game::GAME::Task::DequeueReadyTask(nTaskSlot, &pTask);
+        if (!pTask || (nCounter++ & 7) == 0) {
+            // 1.14d's D2Net wait returns no result (the tree types it void), so the packet
+            // queues are drained every time; they are empty when nothing came in.
+            D2Net::Game::Server::WaitForEmptyEvent2(nWait < 0 ? 0 : nWait);
+            D2Game::GAME::Server::HandleAnyIncomingPacket();
         }
-        if (bHasGame) {
-            TASK_ProcessGame(pTask);
+        if (pTask) {
+            // D2Game runs the task it handed out on this worker's slot.
+            D2Game::GAME::Task::Dispatch(nTaskSlot, pTask);
         }
     }
     InterlockedDecrement(&g_nActiveWorkerThreads);
@@ -426,7 +429,8 @@ int __stdcall WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, D2ServerLaun
     MSG tMsg;
     DWORD dwThreadId;
     g_hInstance = hInstance;
-    FOG_10139(1);
+    // A flag, not a handler: nonzero turns on the per-game server memory pools.
+    Fog::Memory::SetServerMemHeap((pfnBlizzardError)1);
     CharServ::LoadMPQArchives();
     for (const LaunchSwitchHandler * pfn = g_aStaticInitTable; pfn < g_aStaticInitTable + 45; ++pfn) {
         if (*pfn) {
@@ -436,29 +440,40 @@ int __stdcall WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, D2ServerLaun
     g_hMainWnd = CreateDialogParamA(g_hInstance, MAKEINTRESOURCEA(0x66), nullptr, ServerWindowProc, 0);
     ShowWindow(g_hMainWnd, nCmdShow);
     UpdateWindow(g_hMainWnd);
-    FOG_InitErrorMgr("D2SDebug");
+    // 1.00 took only the name; no crash-report text and no start-up log, as in 1.00.
+    Fog::Src::ErrorManager::InitErrorManager((char *)"D2SDebug", nullptr, FALSE);
     if (Inifile::ParseIniFile()) {
         if (g_bCharServerEnabled) {
             CharServ::LoadBnClientDll();
         }
-        if (D2LANG_10000(CharServ::Stub_ReturnZero())) {
-            DATATBLS_LoadAllTxts(CharServ::Stub_ReturnZero(), TRUE, 0);
-            D2NET_SERVER_Initialize(0, 0);
-            D2NET_SERVER_SetMaxClientsPerGame(Inifile::GetMaxMultiClient());
-            D2NET_SERVER_SetHackListEnabled(TRUE);
-            D2GAME_10046();
+        // 1.00's string-table load took only the pool and worked the language out itself;
+        // 1.14d's takes the language (null: the registry's) and the expansion flag.
+        if (D2Lang::StrTable::strtable::TablesLoadStrings(CharServ::GetMemoryPool(), nullptr, FALSE)) {
+            // TRUE: the map-generation tables (tile libraries, preset slots) a server needs.
+            D2Common::DATATBLS::DataTbls::InitTxtFiles(CharServ::GetMemoryPool(), TRUE, FALSE);
+            // 1.14d's QServer starts with three packet modes where 1.00's had two.
+            D2Net::Game::Server::QServerCreateAndInit((eD2GSConnectionType)0, (eD2GSGameType)0);
+            // The per-IP connection limit (realms.ini's max multi-client).
+            D2Net::Game::Server::SetPlayersCount(Inifile::GetMaxMultiClient());
+            D2Net::Game::Server::SetUseQServerHack(TRUE);
+            D2Game::GAME::Server::QServerInitServerState();
             if (g_bCharServerEnabled) {
                 CharServ::ConnectToCharServer();
                 CharServ::WaitForCharServerThread(g_hMainWnd);
-                GAME_SetServerCallbackFunctions(&g_serverCallbackTable);
+                // 1.14d also marks the server a Battle.net server here.
+                D2Game::GAME::Server::InitAsBnetServer(&g_serverCallbackTable);
             }
-            GAME_InitGameDataTable(&ToMCP::g_gameDataParam1, &g_gameDataParam2);
+            // 1.00 handed D2Game the host's TSHashTable<SGAMEDATA>; 1.14d's D2Game takes its
+            // TSExportTableSync, whose layout the host's table does not have.
+            D2Game::GAME::Server::QServerSetGlobalInstance(
+                reinterpret_cast<TSExportTableSync<::SGAMEDATA, HSGAMEDATA__ *, HSGAMEDATALOCK__ *, CCritSect, 0> *>(&ToMCP::g_tGameDataTable),
+                &g_dwGameDataInitState);
             g_dServerStartTime = (uint32_t)time(nullptr);
-            TaskInitClock();
+            D2Game::TaskInitClock();
             if (g_bCharServerEnabled) {
                 CloseHandle(CreateThread(nullptr, 0, McpServiceThread, nullptr, 0, &dwThreadId));
             }
-            for (int nWorkers = FOG_GetSystemInfo()->nProcessors; nWorkers != 0; --nWorkers) {
+            for (int nWorkers = (int)Fog::Source::SFile::GetGlobalPointer()->sWinSystemInfo.dwNumberOfProcessors; nWorkers != 0; --nWorkers) {
                 InterlockedIncrement(&g_nActiveWorkerThreads);
                 HANDLE hThread = CreateThread(nullptr, 0, GameWorkerThread, nullptr, 0, &dwThreadId);
                 if (!hThread) {
@@ -496,16 +511,17 @@ int __stdcall WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, D2ServerLaun
     }
     g_bShutdownRequested = 0;
     Display::PurgeAllGames();
-    TASK_FreeAllQueueSlots();
-    D2NET_SERVER_Release();
+    D2Game::GAME::Task::FreeAllSlots();
+    // 1.00 told every client goodbye with the 5-byte packet D2 00 05 00 01; 1.14d sends 0xB0.
+    D2Net::Game::Server::QServerFreeAndSend0xB0ToEveryone();
     if (g_bCharServerEnabled) {
         CharServ::DisconnectFromCharServer();
         CharServ::DestroyAllCharServerConnections();
     }
-    D2GAME_10050();
-    DATATBLS_UnloadAllBins();
-    D2LANG_10001();
-    D2COMMON_10983();
+    D2Game::GAME::Server::FreeServer();
+    D2Common::DATATBLS::DataTbls::FreeTables();
+    D2Lang::StrTable::strtable::StringTableFreeStringTables();
+    D2Common::Logging::ProfCore::D2ProfileDump();
     CharServ::UnloadMPQArchives();
     return 0;
 }
@@ -513,8 +529,6 @@ int __stdcall WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, D2ServerLaun
 } // namespace D2Server::Core::WinMain
 
 namespace D2Server::Core::Display {
-
-using namespace D2Server::Imports;
 
 // The status window's console line: Enter runs the line as a console command.
 // 1.00 D2Server: 100095f0 (in WinMain.cpp's code; Ghidra files it under Display)

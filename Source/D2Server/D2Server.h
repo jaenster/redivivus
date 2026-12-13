@@ -10,6 +10,9 @@
 #include <cstdint>
 #include <cstddef>
 #include "Source/D2Headers/d2_platform.h"
+#include "Source/D2Game/Game/Server.h"
+
+struct D2QSSocketStrc;
 
 namespace D2Server {
 
@@ -63,34 +66,11 @@ struct GameTableChunk {
 
 #pragma pack(pop)
 
-// The table D2Game calls back into (GAME_SetServerCallbackFunctions). D2Game stores
-// the pointer, not a copy, so the host keeps it in static storage. 1.13c and 1.14d
-// read a slot 0x54 past this 0x40-byte 1.00 layout.
-struct D2ServerCallbackFunctions {
-    void * pfCloseGame;                 // 0x00
-    void * pfLeaveGame;                 // 0x04
-    void * pfGetDatabaseCharacter;      // 0x08
-    void * pfSaveDatabaseCharacter;     // 0x0C
-    void * pfServerLogMessage;          // 0x10 cdecl varargs
-    void * pfEnterGame;                 // 0x14
-    void * pfFindPlayerToken;           // 0x18
-    void * pfSaveDatabaseGuild;         // 0x1C
-    void * pfUnlockDatabaseCharacter;   // 0x20
-    void * pfUnk0x24;                   // 0x24
-    void * pfUpdateCharacterLadder;     // 0x28
-    void * pfUpdateGameInformation;     // 0x2C
-    void * pfHandlePacket;              // 0x30 null in 1.00
-    void * pfSetGameData;               // 0x34 null in 1.00
-    void * pfRelockDatabaseCharacter;   // 0x38 null in 1.00
-    void * pfLoadComplete;              // 0x3C null in 1.00
-};
-static_assert(sizeof(void*) != 4 || sizeof(D2ServerCallbackFunctions) == 0x40, "D2ServerCallbackFunctions is 0x40 bytes in 1.00");
-
 // One character-server connection; the host keeps three (CharServ.cpp).
 struct CharServerConn {
-    void * hSocket;                 // 0x00 Fog socket; null when not connected
+    D2QSSocketStrc * hSocket;       // 0x00 Fog socket; null when not connected
     char szIpAddr[36];              // 0x04 dotted address from realms.ini; "0..." = unused slot
-    HANDLE hConnThread;             // 0x28 pending asynchronous connect (FOG_SOCKET_ConnectEx)
+    HANDLE hConnThread;             // 0x28 pending asynchronous connect (Fog D2QSSocket::Init)
 };
 static_assert(sizeof(void*) != 4 || sizeof(CharServerConn) == 0x2C, "CharServerConn is 0x2C bytes");
 
@@ -98,10 +78,10 @@ static_assert(sizeof(void*) != 4 || sizeof(CharServerConn) == 0x2C, "CharServerC
 struct MCP_GTM_CreateGameReq {
     uint8_t nCmd;                   // 0x00
     uint32_t dwMCPToken;            // 0x01 echoed in the reply
-    uint32_t dwFlags;               // 0x05 passed to D2GAME_10047
-    uint8_t nDifficulty;            // 0x09
-    uint8_t nGameType;              // 0x0A
-    uint8_t nMaxPlayers;            // 0x0B
+    uint32_t dwFlags;               // 0x05 the arena flags; bits 12-14 are the difficulty
+    uint8_t nTemplateLevel;         // 0x09 CreateBattleNetGame's three bytes, by the tree's names;
+    uint8_t nReserved;              // 0x0A the game keeps them and reports them at 0x84..0x86 of its
+    uint8_t nLadder;                // 0x0B information (D2MOO: template, max level difference, max players)
     char szGameName[16];            // 0x0C name, then the password, packed
 };
 static_assert(sizeof(MCP_GTM_CreateGameReq) == 28, "MCP_GTM_CreateGameReq is 28 bytes");
@@ -117,44 +97,29 @@ struct MCP_GTM_JoinGameReq {
 };
 static_assert(sizeof(MCP_GTM_JoinGameReq) == 33, "MCP_GTM_JoinGameReq is 33 bytes");
 
-// MCP -> server: the hardened create/join forms (messages 0x0C and 0x0D).
-struct MCP_GTM_CB_GameReq {
-    uint8_t nCmd;                   // 0x00 0x0C create, 0x0D join
+// MCP -> server: one chunk of a game's guild data (messages 0x0C and 0x0D, D2Game
+// 10048 and 10049).
+struct MCP_GTM_GuildDataReq {
+    uint8_t nCmd;                   // 0x00 0x0C or 0x0D
     uint32_t dwToken;               // 0x01
     uint32_t dwGameNameRef;         // 0x05 four wire bytes; D2Game 10048/10049 take their address
-    uint16_t wField09;              // 0x09
-    uint16_t wField0B;              // 0x0B
-    uint16_t wField0D;              // 0x0D
-    uint8_t aPayload[1];            // 0x0F
+    uint16_t wContinuation;         // 0x09 0: start the buffer over
+    uint16_t wChunkSize;            // 0x0B
+    uint16_t wTotalSize;            // 0x0D
+    uint8_t aChunk[1];              // 0x0F
 };
-static_assert(sizeof(MCP_GTM_CB_GameReq) == 16, "MCP_GTM_CB_GameReq is 16 bytes on the wire");
+static_assert(sizeof(MCP_GTM_GuildDataReq) == 16, "MCP_GTM_GuildDataReq is 16 bytes on the wire");
 
-// One row of GAME_GetGameInformation's output (0x8C bytes).
-struct D2GameInfoEntry {
-    uint8_t unk0x00[8];             // 0x00
-    uint8_t nFlags;                 // 0x08
-    uint8_t unk0x09[91];            // 0x09
-    char szDescription[16];         // 0x64
-    char szName[16];                // 0x74
-    uint8_t nField84;               // 0x84
-    uint8_t nField85;               // 0x85
-    uint8_t nField86;               // 0x86
-    uint8_t pad0x87;                // 0x87
-    uint32_t dwServerIp;            // 0x88 network byte order
-};
-static_assert(sizeof(D2GameInfoEntry) == 0x8C, "D2GameInfoEntry is 0x8C bytes");
-
-// The display's per-game list node (Display.cpp).
+// The display's per-game list node (Display.cpp): what D2Game's QServerExportGameStats
+// reports for the game, then the list fields. In 1.00 the report was 0x90 bytes (no
+// description) and the node 0x98; 1.14d's report has the 32-byte description at 0x84,
+// so the node carries 1.14d's layout.
 struct GameInfoNode {
-    uint16_t wGameId;               // 0x00
-    uint8_t unk0x02[98];            // 0x02
-    char szGameName[24];            // 0x64
-    uint8_t unk0x7C[16];            // 0x7C
-    int32_t nMemPool;               // 0x8C the game's memory pool (ConsoleCmd_LocalMem dumps it)
-    int32_t bActive;                // 0x90 0 = marked for removal
-    GameInfoNode * pNext;           // 0x94
+    D2QServerGameStatsStrc tInfo;   // 0x00 the first 25 dwords are the detail list's counters
+    int32_t bActive;                // 0xB0 0 = marked for removal
+    GameInfoNode * pNext;           // 0xB4
 };
-static_assert(sizeof(void*) != 4 || sizeof(GameInfoNode) == 0x98, "GameInfoNode is 0x98 bytes");
+static_assert(sizeof(void*) != 4 || sizeof(GameInfoNode) == 0xB8, "GameInfoNode is 0xB8 bytes with 1.14d's game information");
 
 // A pending join, registered by the MCP and consumed when the client arrives (PlayerToken.cpp).
 struct PlayerTokenNode {
@@ -170,9 +135,9 @@ static_assert(sizeof(void*) != 4 || sizeof(PlayerTokenNode) == 0x34, "PlayerToke
 
 // The 5 bytes McpServiceThread hands ToMCP_SendGameJoinInfo once a minute.
 struct GameJoinInfoFields {
-    uint16_t nGames;                // 0x00 GAME_GetGamesCount
+    uint16_t nGames;                // 0x00 D2Game's GetActiveGameCount
     uint16_t wPad;                  // 0x02 always 0
-    uint8_t nPlayers;               // 0x04 D2GAME_10051
+    uint8_t nCycleRate;             // 0x04 D2Game's game cycles per second (GetCycleLastSecond)
 };
 static_assert(sizeof(GameJoinInfoFields) == 5, "GameJoinInfoFields is 5 bytes");
 
@@ -195,40 +160,20 @@ struct D2ServerLaunchConfig {
     char cLadder;                   // 0x046 '0' = no ladder
     uint8_t unk0x047[0x17];         // 0x047
     char szServerName[0x190];       // 0x05E '0...' = no character servers
-    char cLoadD2CommonTxt;          // 0x1EE nonzero: run D2COMMON_10980
+    char cEnableLogFile;            // 0x1EE nonzero: D2Common writes d2log.txt
 };
 
-// GAME_GetStatistics' output. The first four dwords are shown in the status window
-// and logged in the order of the performance log's header; the rest is not read here.
+// QServerCountObjectsAndPlayersAllGames' output. The first four dwords are shown in the
+// status window and logged in the order of the performance log's header. D2Game zeroes
+// nInactiveMonsters and never counts it, and writes nothing past it.
 struct D2GameServerStats {
     int32_t nGames;                 // 0x00
     int32_t nActiveMonsters;        // 0x04
     int32_t nInactiveMonsters;      // 0x08
     int32_t nPlayers;               // 0x0C
-    uint8_t unk0x10[0x1EC];         // 0x10
+    uint8_t aUnused0x10[0x1EC];     // 0x10 never written
 };
 static_assert(sizeof(D2GameServerStats) == 0x1FC, "D2GameServerStats is 0x1FC bytes");
-
-// One node of the list GAME_GetUnitsDescriptions returns; the first node is the
-// caller's buffer, its +0x8C holds the head of the allocated list.
-struct D2UnitDescription {
-    int32_t nField00;               // 0x00 set to -1 by the caller
-    int32_t nActive;                // 0x04
-    int32_t nInactive;              // 0x08
-    char szName[0x80];              // 0x0C
-    D2UnitDescription * pNext;      // 0x8C
-};
-static_assert(sizeof(void*) != 4 || sizeof(D2UnitDescription) == 0x90, "D2UnitDescription is 0x90 bytes");
-
-// One row of D2GAME_10017's player list (0x34 bytes).
-struct D2PlayerListEntry {
-    uint32_t dwField00;             // 0x00
-    int32_t nClass;                 // 0x04
-    int32_t nUnitId;                // 0x08 listbox item data
-    uint8_t unk0x0C[0x18];          // 0x0C
-    char szName[16];                // 0x24 empty: shown as "<class> <id>"
-};
-static_assert(sizeof(D2PlayerListEntry) == 0x34, "D2PlayerListEntry is 0x34 bytes");
 
 #pragma pack(push, 8)
 

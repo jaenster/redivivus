@@ -19,7 +19,7 @@ using namespace D2Server::Imports;
 typedef int (__fastcall * FromMCPHandler)(uint8_t * pPacket, int nLength);
 
 static void * g_pServerInterface = nullptr;                           // 1.00 D2Server: 10026cdc
-static FromMCPHandler DAT_10026ce0[20] = {};                          // 1.00 D2Server: 10026ce0 (never filled)
+static FromMCPHandler g_aAltPacketHandlers[20] = {};                          // 1.00 D2Server: 10026ce0 (never filled)
 
 // The interface QueryInterface hands out: slot 0 starts the server, the rest is the
 // handler of each message type (DispatchClientPacket reads it from slot 1).
@@ -34,8 +34,8 @@ static void * FromMCP_Vtable[21] = {                                  // 1.00 D2
     (void *)OnCreateGame,                 // 0x06
     (void *)OnJoinGame,                   // 0x07
     nullptr, nullptr, nullptr, nullptr,   // 0x08..0x0B
-    (void *)CB_OnPacket_0x0C_CreateGame,  // 0x0C
-    (void *)CB_OnPacket_0x0D_JoinGame,    // 0x0D
+    (void *)OnGuildData,                  // 0x0C
+    (void *)OnGuildData2,                 // 0x0D
     nullptr,                              // 0x0E
     (void *)OnLadderThresholds,           // 0x0F
     nullptr, nullptr,                     // 0x10, 0x11
@@ -86,7 +86,8 @@ int __fastcall OnGetGameList(uint8_t * pPacket, int nLength) {
 
 // 1.00 D2Server: 100057e0
 int __fastcall OnGameRecreate_Unsupported(uint8_t * pPacket, int nLength) {
-    FOG_10022("GTM_RECREATE shouldn't be sent from MCP to Server!\n", "C:\\D2\\Source\\D2Server\\CORE\\FromMCP.cpp", 0x6B);
+    // 1.14d's halt takes the call site's address where 1.00's took the file name.
+    Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt((char *)"GTM_RECREATE shouldn't be sent from MCP to Server!\n", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6B);
     _exit(-1);
 }
 
@@ -101,7 +102,9 @@ int __fastcall OnCreateGame(MCP_GTM_CreateGameReq * pPkt, int nLength) {
     char * pGameName = pPkt->szGameName;
     char * pPassword = pGameName + strlen(pGameName) + 1;
     uint16_t wGameId = 0;
-    if (D2GAME_10047(pGameName, pPassword, 0, pPkt->dwFlags, pPkt->nDifficulty, pPkt->nGameType, pPkt->nMaxPlayers, &wGameId)) {
+    // 1.00 passed no description; 1.14d copies it into the game, so it gets an empty one.
+    if (D2Game::GAME::Server::CreateBattleNetGame(pGameName, pPassword, (char *)"", (eD2ArenaFlags)pPkt->dwFlags,
+                                                  pPkt->nTemplateLevel, pPkt->nReserved, pPkt->nLadder, &wGameId)) {
         ToMCP::ToMCP_SendCreateGameReply(wGameId, pPkt->dwMCPToken, 0);
         return 1;
     }
@@ -118,27 +121,29 @@ int __fastcall OnJoinGame(MCP_GTM_JoinGameReq * pPkt, int nLength) {
     return 1;
 }
 
+// GTM 0x0C: a chunk of a game's guild data.
 // 1.00 D2Server: 10005930
-int __fastcall CB_OnPacket_0x0C_CreateGame(MCP_GTM_CB_GameReq * pPkt, uint32_t nLen) {
+int __fastcall OnGuildData(MCP_GTM_GuildDataReq * pPkt, uint32_t nLen) {
     if (nLen < 0x0F) {
         return 0;
     }
     if (pPkt->nCmd != 0x0C) {
         return 0;
     }
-    D2GAME_10048(pPkt->dwToken, &pPkt->dwGameNameRef, pPkt->wField0B, pPkt->wField09, pPkt->wField0D, pPkt->aPayload);
+    ReceiveGuildData(pPkt->dwToken, &pPkt->dwGameNameRef, pPkt->wChunkSize, pPkt->wContinuation, pPkt->wTotalSize, pPkt->aChunk);
     return 1;
 }
 
+// GTM 0x0D: the same, for D2Common's second guild-data entry.
 // 1.00 D2Server: 10005980
-int __fastcall CB_OnPacket_0x0D_JoinGame(MCP_GTM_CB_GameReq * pPkt, uint32_t nLen) {
+int __fastcall OnGuildData2(MCP_GTM_GuildDataReq * pPkt, uint32_t nLen) {
     if (nLen < 0x0F) {
         return 0;
     }
     if (pPkt->nCmd != 0x0D) {
         return 0;
     }
-    D2GAME_10049(pPkt->dwToken, &pPkt->dwGameNameRef, pPkt->wField0B, pPkt->wField09, pPkt->wField0D, pPkt->aPayload);
+    ReceiveGuildData2(pPkt->dwToken, &pPkt->dwGameNameRef, pPkt->wChunkSize, pPkt->wContinuation, pPkt->wTotalSize, pPkt->aChunk);
     return 1;
 }
 
@@ -165,8 +170,8 @@ int __fastcall OnGlobalMessage(uint8_t * pPacket, uint32_t nLen) {
     if (pPacket[0] != 0x12) {
         return 0;
     }
-    SStrPrintf(szMessage, sizeof(szMessage), "Diablo: %s", (char *)(pPacket + 9));
-    D2GAME_10021(*(uint32_t *)(pPacket + 1), *(uint32_t *)(pPacket + 5), szMessage);
+    Storm::Source::SSTR::SStrPrintf(szMessage, sizeof(szMessage), "Diablo: %s", (char *)(pPacket + 9));
+    D2Game::GAME::Server::QServerBroadcastPlayerMessage(*(int32_t *)(pPacket + 1), *(uint32_t *)(pPacket + 5), szMessage);
     return 1;
 }
 
@@ -199,10 +204,11 @@ int __fastcall DispatchClientPacket(uint8_t * pPacket, int nLength) {
     return nResult;
 }
 
-// The packet handler the MCP socket is opened with (FOG_SOCKET_SetBlockingMode); its
-// table is never filled, so it answers 0.
+// The packet handler the MCP socket is opened with (Fog's SetCallbackHandler1), which
+// also hands it the context it was registered with; its table is never filled, so it
+// answers 0.
 // 1.00 D2Server: 10005b30
-int __fastcall DispatchClientPacketAlt(uint8_t * pPacket, int nLength) {
+int __fastcall DispatchClientPacketAlt(uint8_t * pPacket, int nLength, void * pContext) {
     int nResult = 0;
     if (nLength == 0) {
         return 0;
@@ -210,8 +216,8 @@ int __fastcall DispatchClientPacketAlt(uint8_t * pPacket, int nLength) {
     if (pPacket[0] > 0x13) {
         return 0;
     }
-    if (DAT_10026ce0[pPacket[0]]) {
-        nResult = DAT_10026ce0[pPacket[0]](pPacket, nLength);
+    if (g_aAltPacketHandlers[pPacket[0]]) {
+        nResult = g_aAltPacketHandlers[pPacket[0]](pPacket, nLength);
     }
     return nResult;
 }

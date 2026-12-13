@@ -31,6 +31,9 @@ namespace D2Common::Logging::ProfCore {
 void __stdcall CloseProfCore();
 // @sourcefile .\Logging\ProfCore.cpp
 void __stdcall D2ProfileDump();
+// Dumps the profiling table, then clears every slot's time and call count. Unreferenced in 1.14d;
+// the 1.00 game server's "profile" console command calls it.
+void __stdcall DumpAndReset();
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Common)
 void __fastcall RegisterSlot(uint32_t nSlotId, uint8_t * pSlotData, uint32_t dwFlags);

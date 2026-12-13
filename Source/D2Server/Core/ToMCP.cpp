@@ -15,19 +15,18 @@
 
 namespace D2Server::Core::ToMCP {
 
-using namespace D2Server::Imports;
 using CharServ::g_McpConnection;
 
-static const char s_szToMCPFile[] = "C:\\D2\\Source\\D2Server\\CORE\\ToMCP.cpp";
+static char s_szToMCPFile[] = "C:\\D2\\Source\\D2Server\\CORE\\ToMCP.cpp";
 
-// The game-data table handed to GAME_InitGameDataTable (WinMain).
-GameDataTable g_gameDataParam1;                                       // 1.00 D2Server: 10029688
+// The game-data table handed to D2Game's QServerSetGlobalInstance (WinMain).
+GameDataTable g_tGameDataTable;                                       // 1.00 D2Server: 10029688
 
 // 0x01, one byte.
 // 1.00 D2Server: 10008550
 void __stdcall ToMCP_SendPing() {
     uint8_t nCmd = 0x01;
-    FOG_SOCKET_Send(g_McpConnection, &nCmd, 1);
+    Fog::Src::D2QSSocket::MCPSend(g_McpConnection, (char *)&nCmd, 1);
 }
 
 // 0x02: the version words.
@@ -39,7 +38,7 @@ void __stdcall ToMCP_SendVersionHandshake() {
     *(uint32_t *)(aPacket + 0x05) = 0x44324456;    // "VD2D"
     *(uint32_t *)(aPacket + 0x09) = 0;
     *(uint32_t *)(aPacket + 0x0D) = 0;
-    FOG_SOCKET_Send(g_McpConnection, aPacket, sizeof(aPacket));
+    Fog::Src::D2QSSocket::MCPSend(g_McpConnection, (char *)aPacket, sizeof(aPacket));
 }
 
 // 0x03: 0x109 bytes, of which the first ten are set.
@@ -50,36 +49,36 @@ void __stdcall ToMCP_SendRealmInfo() {
     *(uint32_t *)(aPacket + 0x01) = 0;
     *(uint32_t *)(aPacket + 0x05) = 0;
     aPacket[0x09] = 0;
-    FOG_SOCKET_Send(g_McpConnection, aPacket, sizeof(aPacket));
+    Fog::Src::D2QSSocket::MCPSend(g_McpConnection, (char *)aPacket, sizeof(aPacket));
 }
 
-// 0x04: one game of the list. [1] id, [5] address, [9..0xc] three info bytes and the
-// flags, [0xd] more to come, [0x11] description\0 name\0 ""\0.
+// 0x04: one game of the list. [1] id, [5] arena flags, [9..0xb] the three creation
+// bytes, [0xc] clients, [0xd] more to come, [0x11] name\0 password\0 ""\0.
 // 1.00 D2Server: 10008620
-void __fastcall ToMCP_SendSingleGameEntry(D2GameInfoEntry * pGame, int bIsLast) {
+void __fastcall ToMCP_SendSingleGameEntry(D2QServerGameStatsStrc * pGame, int bIsLast) {
     uint8_t aPacket[0x215];
     aPacket[0] = 0x04;
-    *(uint32_t *)(aPacket + 0x01) = *(uint32_t *)pGame->unk0x00;
-    *(uint32_t *)(aPacket + 0x05) = pGame->dwServerIp;
-    aPacket[0x09] = pGame->nField84;
-    aPacket[0x0A] = pGame->nField85;
-    aPacket[0x0B] = pGame->nField86;
-    aPacket[0x0C] = pGame->nFlags;
+    *(uint32_t *)(aPacket + 0x01) = pGame->nServerToken;
+    *(uint32_t *)(aPacket + 0x05) = pGame->eArenaFlags;
+    aPacket[0x09] = pGame->nTemplateLevel;
+    aPacket[0x0A] = pGame->nReserved;
+    aPacket[0x0B] = pGame->nLadder;
+    aPacket[0x0C] = (uint8_t)pGame->nClientCount;
     *(uint32_t *)(aPacket + 0x0D) = bIsLast == 0;
     char * pText = (char *)aPacket + 0x11;
-    pText += SStrCopy(pText, pGame->szDescription, 0x200) + 1;
-    pText += SStrCopy(pText, pGame->szName, 0x200) + 1;
-    int nLast = SStrCopy(pText, Inifile::g_szIniWhitespaceChars, 0x200);
-    FOG_SOCKET_Send(g_McpConnection, aPacket, (int)((uint8_t *)pText - aPacket) + nLast + 1);
+    pText += Storm::Source::SSTR::SStrCopy(pText, pGame->szGameName, 0x200) + 1;
+    pText += Storm::Source::SSTR::SStrCopy(pText, pGame->szPassword, 0x200) + 1;
+    int nLast = Storm::Source::SSTR::SStrCopy(pText, Inifile::g_szIniWhitespaceChars, 0x200);
+    Fog::Src::D2QSSocket::MCPSend(g_McpConnection, (char *)aPacket, (uint16_t)((int)((uint8_t *)pText - aPacket) + nLast + 1));
 }
 
 // The game list, one message per game. The info passed is a local nothing fills.
 // 1.00 D2Server: 10008700
 int __stdcall ToMCP_SendGameListEntries() {
-    D2GameInfoEntry tGameInfo;
+    D2QServerGameStatsStrc tGameInfo;
     uint16_t aGameIds[0x400];
-    GAME_GetGamesCount();
-    int nGames = GAME_GetGameServerGameIds(aGameIds, 0x400);
+    D2Game::GAME::Server::GetActiveGameCount();
+    int nGames = D2Game::GAME::Server::QServerFillServerTokenArray(aGameIds, 0x400);
     for (int i = 0; i < nGames; ++i) {
         ToMCP_SendSingleGameEntry(&tGameInfo, i == nGames - 1);
     }
@@ -91,7 +90,7 @@ int __stdcall ToMCP_SendGameListEntries() {
 void __stdcall ToMCP_SendLeaveGame() {
     uint8_t aPacket[5];
     aPacket[0] = 0x05;
-    FOG_SOCKET_Send(g_McpConnection, aPacket, sizeof(aPacket));
+    Fog::Src::D2QSSocket::MCPSend(g_McpConnection, (char *)aPacket, sizeof(aPacket));
 }
 
 // 0x06: [1] the MCP's token, [5] the game id, [9] the error.
@@ -103,7 +102,7 @@ void __stdcall ToMCP_SendCreateGameReply(uint32_t dwGameId, uint32_t dwMcpToken,
     *(uint32_t *)(aPacket + 0x01) = dwMcpToken;
     *(uint32_t *)(aPacket + 0x05) = dwGameId;
     *(uint32_t *)(aPacket + 0x09) = dwError;
-    FOG_SOCKET_Send(g_McpConnection, aPacket, sizeof(aPacket));
+    Fog::Src::D2QSSocket::MCPSend(g_McpConnection, (char *)aPacket, sizeof(aPacket));
 }
 
 // 0x07: [1] request, [5] game token, [9] client token, [0xd] error.
@@ -116,7 +115,7 @@ void __fastcall ToMCP_SendJoinGameReply(uint32_t dwRequestId, uint32_t dwGameTok
     *(uint32_t *)(aPacket + 0x05) = dwGameToken;
     *(uint32_t *)(aPacket + 0x09) = dwClientToken;
     *(uint32_t *)(aPacket + 0x0D) = dwError;
-    FOG_SOCKET_Send(g_McpConnection, aPacket, sizeof(aPacket));
+    Fog::Src::D2QSSocket::MCPSend(g_McpConnection, (char *)aPacket, sizeof(aPacket));
 }
 
 // The character dword of 0x08 and 0x0F: class in bits 0-2, 0x20 expansion, 0x10 its
@@ -147,10 +146,10 @@ int __fastcall ToMCP_SendCharacterList(uint32_t dwToken, uint16_t wClass, uint16
     *(uint32_t *)(aPacket + 0x0B) = dwExperienceLo;
     *(uint32_t *)(aPacket + 0x0F) = dwExperienceHi;
     *(uint16_t *)(aPacket + 0x13) = (uint16_t)dwFlags;
-    int nChar = SStrCopy((char *)aPacket + 0x15, szCharName, 0x200);
+    int nChar = Storm::Source::SSTR::SStrCopy((char *)aPacket + 0x15, szCharName, 0x200);
     char * pAccount = (char *)aPacket + 0x16 + nChar;
-    int nAccount = SStrCopy(pAccount, szAccountName, 0x200);
-    return FOG_SOCKET_Send(g_McpConnection, aPacket, nAccount + (int)(pAccount - (char *)aPacket - 0x15) + 0x16);
+    int nAccount = Storm::Source::SSTR::SStrCopy(pAccount, szAccountName, 0x200);
+    return Fog::Src::D2QSSocket::MCPSend(g_McpConnection, (char *)aPacket, (uint16_t)(nAccount + (int)(pAccount - (char *)aPacket - 0x15) + 0x16)) > 0; // 1.14d returns the bytes sent (-1 unconnected), 1.00 returned 1 or 0
 }
 
 // 0x0A: [1] token, [5..9] three words, [0xb] text.
@@ -162,8 +161,8 @@ int __fastcall ToMCP_SendMotd(uint32_t dwToken, char * szText, uint16_t wField1,
     *(uint16_t *)(aPacket + 0x05) = wField1;
     *(uint16_t *)(aPacket + 0x07) = wField2;
     *(uint16_t *)(aPacket + 0x09) = wField3;
-    int nText = SStrCopy((char *)aPacket + 0x0B, szText, 0x200);
-    return FOG_SOCKET_Send(g_McpConnection, aPacket, nText + 0x0C);
+    int nText = Storm::Source::SSTR::SStrCopy((char *)aPacket + 0x0B, szText, 0x200);
+    return Fog::Src::D2QSSocket::MCPSend(g_McpConnection, (char *)aPacket, (uint16_t)(nText + 0x0C)) > 0; // 1.14d returns the bytes sent (-1 unconnected), 1.00 returned 1 or 0
 }
 
 // 0x09, five bytes of which the first is set.
@@ -171,14 +170,14 @@ int __fastcall ToMCP_SendMotd(uint32_t dwToken, char * szText, uint16_t wField1,
 void __stdcall ToMCP_SendEnterGame() {
     uint8_t aPacket[5];
     aPacket[0] = 0x09;
-    FOG_SOCKET_Send(g_McpConnection, aPacket, sizeof(aPacket));
+    Fog::Src::D2QSSocket::MCPSend(g_McpConnection, (char *)aPacket, sizeof(aPacket));
 }
 
 // 0x0B, one byte: the half-minute keep-alive.
 // 1.00 D2Server: 10008ab0
 void __stdcall ToMCP_SendLeaveGameAck() {
     uint8_t nCmd = 0x0B;
-    FOG_SOCKET_Send(g_McpConnection, &nCmd, 1);
+    Fog::Src::D2QSSocket::MCPSend(g_McpConnection, (char *)&nCmd, 1);
 }
 
 // 0x0C: a character's data in pieces of at most 400 bytes. [1] the name (the header
@@ -201,7 +200,7 @@ int __fastcall ToMCP_SendCharacterData(char * szCharName, uint8_t * pData, int n
         uint16_t nChunk = nDataLen < 0x191 ? (uint16_t)nDataLen : 400;
         *(uint16_t *)(aPacket + 0x07) = nChunk;
         memcpy(aPacket + 0x0B, pData + nOffset, nChunk);
-        nResult = FOG_SOCKET_Send(g_McpConnection, aPacket, nChunk + 0x0B);
+        nResult = Fog::Src::D2QSSocket::MCPSend(g_McpConnection, (char *)aPacket, (uint16_t)(nChunk + 0x0B)) > 0; // 1.14d returns the bytes sent (-1 unconnected), 1.00 returned 1 or 0
         nOffset += nChunk;
         *(uint16_t *)(aPacket + 0x05) = nOffset;
         nDataLen -= nChunk;
@@ -219,7 +218,7 @@ int __fastcall ToMCP_SendGameOpen(char * pGameName, uint8_t nDifficulty, char * 
     strcpy((char *)aPacket + 0x02, pGameName);
     strcpy((char *)aPacket + 0x0A, pDescription);
     aPacket[0x01] = nDifficulty;
-    return FOG_SOCKET_Send(g_McpConnection, aPacket, 0x1A);
+    return Fog::Src::D2QSSocket::MCPSend(g_McpConnection, (char *)aPacket, 0x1A) > 0; // 1.14d returns the bytes sent (-1 unconnected), 1.00 returned 1 or 0
 }
 
 // 0x0F: a character entering, sent only when its experience reaches the ladder total
@@ -229,7 +228,8 @@ int __fastcall ToMCP_SendGameOpen(char * pGameName, uint8_t nDifficulty, char * 
 int __fastcall ToMCP_SendCharEnter(char * pCharName, uint16_t wClass, uint32_t dwLevel, uint32_t dwExperienceLo, uint32_t dwExperienceHi, uint32_t dwFlags) {
     uint8_t aPacket[0x210];
     if (wClass >= 5) {
-        FOG_DisplayAssert("wClass < NUM_PLAYERCLASS", s_szToMCPFile, 0x129);
+        // 1.14d's assert takes the call site's address where 1.00's took the file name.
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorAssertionFailure((char *)"wClass < NUM_PLAYERCLASS", (int32_t)(intptr_t)Fog::Src::ErrorManager::GetInstructionPointer(), 0x129);
         _exit(-1);
     }
     uint64_t nExperience = ((uint64_t)dwExperienceHi << 32) | dwExperienceLo;
@@ -248,8 +248,8 @@ int __fastcall ToMCP_SendCharEnter(char * pCharName, uint16_t wClass, uint32_t d
     *(uint32_t *)(aPacket + 0x05) = dwExperienceLo;
     *(uint32_t *)(aPacket + 0x09) = dwExperienceHi;
     *(uint16_t *)(aPacket + 0x0D) = (uint16_t)dwFlags;
-    int nName = SStrCopy((char *)aPacket + 0x0F, pCharName, 0x200);
-    return FOG_SOCKET_Send(g_McpConnection, aPacket, nName + 0x10);
+    int nName = Storm::Source::SSTR::SStrCopy((char *)aPacket + 0x0F, pCharName, 0x200);
+    return Fog::Src::D2QSSocket::MCPSend(g_McpConnection, (char *)aPacket, (uint16_t)(nName + 0x10)) > 0; // 1.14d returns the bytes sent (-1 unconnected), 1.00 returned 1 or 0
 }
 
 // 0x10: a character created. [1] token, [5] class, [7] name.
@@ -257,18 +257,20 @@ int __fastcall ToMCP_SendCharEnter(char * pCharName, uint16_t wClass, uint32_t d
 int __fastcall ToMCP_SendCharCreate(uint32_t dwToken, char * pCharName, uint16_t wClass) {
     uint8_t aPacket[0x208];
     if (wClass >= 5) {
-        FOG_DisplayAssert("wClass < NUM_PLAYERCLASS", s_szToMCPFile, 0x15D);
+        // 1.14d's assert takes the call site's address where 1.00's took the file name.
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorAssertionFailure((char *)"wClass < NUM_PLAYERCLASS", (int32_t)(intptr_t)Fog::Src::ErrorManager::GetInstructionPointer(), 0x15D);
         _exit(-1);
     }
     aPacket[0] = 0x10;
     *(uint32_t *)(aPacket + 0x01) = dwToken;
     *(uint16_t *)(aPacket + 0x05) = wClass;
-    int nName = SStrCopy((char *)aPacket + 0x07, pCharName, 0x200);
-    return FOG_SOCKET_Send(g_McpConnection, aPacket, nName + 8);
+    int nName = Storm::Source::SSTR::SStrCopy((char *)aPacket + 0x07, pCharName, 0x200);
+    return Fog::Src::D2QSSocket::MCPSend(g_McpConnection, (char *)aPacket, (uint16_t)(nName + 8)) > 0; // 1.14d returns the bytes sent (-1 unconnected), 1.00 returned 1 or 0
 }
 
 // 0x11: the minute heartbeat. [1] games, [3] 0x400, [5] 0, [7] 0x400, [9] seconds
-// up, [0xd] Fog's four counters, [0x1d] Fog's time >> 10 (saturated), [0x21] players.
+// up, [0xd] free and total physical and page-file memory, [0x1d] free disk KB
+// (saturated), [0x21] D2Game's cycles per second.
 // 1.00 D2Server: 10008ec0
 void __fastcall ToMCP_SendGameJoinInfo(GameJoinInfoFields * pFields) {
     uint8_t aPacket[0x22];
@@ -278,11 +280,18 @@ void __fastcall ToMCP_SendGameJoinInfo(GameJoinInfoFields * pFields) {
     *(uint16_t *)(aPacket + 0x05) = pFields->wPad;
     *(uint16_t *)(aPacket + 0x07) = (uint16_t)WinMain::GetWorkerStackSize2();
     *(uint32_t *)(aPacket + 0x09) = (uint32_t)WinMain::GetCurrentTimeAsTick();
-    FOG_10154((uint32_t *)(aPacket + 0x0D), (uint32_t *)(aPacket + 0x11), (uint32_t *)(aPacket + 0x15), (uint32_t *)(aPacket + 0x19));
-    uint64_t nTime = FOG_10153() >> 10;
-    *(uint32_t *)(aPacket + 0x1D) = (nTime >> 32) != 0 ? 0xFFFFFFFF : (uint32_t)nTime;
-    aPacket[0x21] = pFields->nPlayers;
-    FOG_SOCKET_Send(g_McpConnection, aPacket, sizeof(aPacket));
+    // 1.00's Fog wrote the four counters itself; 1.14d's fills a MEMORYSTATUS.
+    MEMORYSTATUS tMemory;
+    Fog::Src::LogManager::GetGlobalMemoryStatus(&tMemory);
+    *(uint32_t *)(aPacket + 0x0D) = (uint32_t)tMemory.dwAvailPhys;
+    *(uint32_t *)(aPacket + 0x11) = (uint32_t)tMemory.dwTotalPhys;
+    *(uint32_t *)(aPacket + 0x15) = (uint32_t)tMemory.dwAvailPageFile;
+    *(uint32_t *)(aPacket + 0x19) = (uint32_t)tMemory.dwTotalPageFile;
+    // The free disk space, in KB: 1.00 measured the exe's drive, 1.14d the save path's.
+    uint64_t nFreeDiskKb = Fog::Src::LogManager::GetFreeDiskSpaceForSavePath() >> 10;
+    *(uint32_t *)(aPacket + 0x1D) = (nFreeDiskKb >> 32) != 0 ? 0xFFFFFFFF : (uint32_t)nFreeDiskKb;
+    aPacket[0x21] = pFields->nCycleRate;
+    Fog::Src::D2QSSocket::MCPSend(g_McpConnection, (char *)aPacket, sizeof(aPacket));
 }
 
 // The game-data table's destructor, run at exit: its critical section, then the base

@@ -10,9 +10,7 @@
 
 namespace D2Server::Core::Display {
 
-using namespace D2Server::Imports;
-
-static const char s_szDisplayFile[] = "C:\\D2\\Source\\D2Server\\CORE\\Display.cpp";
+static char s_szDisplayFile[] = "C:\\D2\\Source\\D2Server\\CORE\\Display.cpp";
 
 // The status window's controls.
 enum {
@@ -47,8 +45,8 @@ static const PlayerActionEntry g_aPlayerActionTable[5] = {           // 1.00 D2S
     { 7, GameListAction_AddGameEntry, 4 },
 };
 
-static LRESULT LRESULT_10023798 = -1;                                 // 1.00 D2Server: 10023798 (last handled detail row)
-static uint32_t DAT_1002379c = (uint32_t)-1;                          // 1.00 D2Server: 1002379c (busy value last shown)
+static LRESULT g_nLastDetailRow = -1;                                 // 1.00 D2Server: 10023798 (last handled detail row)
+static uint32_t g_nShownBusyPercent = (uint32_t)-1;                          // 1.00 D2Server: 1002379c (busy value last shown)
 static int32_t g_nSelectedListboxItem = -1;                           // 1.00 D2Server: 100237dc
 static int32_t g_bPlayerDetailDirty = -1;                             // 1.00 D2Server: 100237e0
 
@@ -63,9 +61,9 @@ uint32_t g_nBusyPercent = 0;                                          // 1.00 D2
 static int64_t g_nPerfMark = 0;                                       // 1.00 D2Server: 10026ca0
 static GameInfoNode * g_pGameListHead = nullptr;                      // 1.00 D2Server: 10026ca8
 static GameInfoNode * g_pSelectedGame = nullptr;                      // 1.00 D2Server: 10026cac
-static char CHAR_00h_10026cb0[16] = {};                               // 1.00 D2Server: 10026cb0 (selected game's name)
-static int32_t BOOL_10026cc0 = 0;                                     // 1.00 D2Server: 10026cc0 (redraw the detail list)
-static LRESULT DAT_10026cc4 = 0;                                      // 1.00 D2Server: 10026cc4 (unit shown in the item list)
+static char g_szShownGameName[16] = {};                               // 1.00 D2Server: 10026cb0 (selected game's name)
+static int32_t g_bDetailListDirty = 0;                                     // 1.00 D2Server: 10026cc0 (redraw the detail list)
+static LRESULT g_nShownUnitData = 0;                                      // 1.00 D2Server: 10026cc4 (unit shown in the item list)
 
 // The refresh period: the counter frequency divided by nDivisor.
 // 1.00 D2Server: 100039d0
@@ -88,12 +86,12 @@ GameInfoNode * __stdcall GetSelectedPlayerByAccountName() {
         return nullptr;
     }
     SendDlgItemMessageA(WinMain::g_hMainWnd, IDC_GAMES, LB_GETTEXT, nSelected, (LPARAM)szName);
-    if (strcmp(CHAR_00h_10026cb0, szName) != 0) {
-        SStrCopy(CHAR_00h_10026cb0, szName, 0x7fffffff);
-        BOOL_10026cc0 = 1;
+    if (strcmp(g_szShownGameName, szName) != 0) {
+        Storm::Source::SSTR::SStrCopy(g_szShownGameName, szName, 0x7fffffff);
+        g_bDetailListDirty = 1;
     }
     for (GameInfoNode * pNode = g_pGameListHead; pNode; pNode = pNode->pNext) {
-        if (strcmp(pNode->szGameName, szName) == 0) {
+        if (strcmp(pNode->tInfo.szGameName, szName) == 0) {
             return pNode;
         }
     }
@@ -138,31 +136,31 @@ BOOL __stdcall PerfTimerGetElapsed() {
 void __fastcall GameListAction_PopulatePlayerList(GameInfoNode * pGame, int nUnused) {
     char aClassFormats[5][0x40] = { "Amazon %d", "Sorceress %d", "Necromancer %d", "Paladin %d", "Barbarian %d" };
     char szLine[0x58];
-    int nPlayers = D2GAME_10016(pGame->wGameId);
+    int nPlayers = D2Game::GAME::Server::GetUnitCountByServerId((uint16_t)pGame->tInfo.nServerToken);
     if (nPlayers == 0) {
         return;
     }
-    D2PlayerListEntry * pPlayers = (D2PlayerListEntry *)FOG_CrashDeadlockDetected(nPlayers * sizeof(D2PlayerListEntry), s_szDisplayFile, 0x14E, 0);
+    D2QServerUnitRecordStrc * pPlayers = (D2QServerUnitRecordStrc *)Fog::Memory::AllocClientMemory(nPlayers * sizeof(D2QServerUnitRecordStrc), s_szDisplayFile, 0x14E, 0);
     if (!pPlayers) {
         return;
     }
-    memset(pPlayers, 0, nPlayers * sizeof(D2PlayerListEntry));
-    int nCount = D2GAME_10017(pGame->wGameId, pPlayers, nPlayers);
+    memset(pPlayers, 0, nPlayers * sizeof(D2QServerUnitRecordStrc));
+    int nCount = D2Game::GAME::Server::QServerExportUnitListByServerId((uint16_t)pGame->tInfo.nServerToken, pPlayers, nPlayers);
     if (nCount == 0) {
-        FOG_Alloc(pPlayers, s_szDisplayFile, 0x156, 0);
+        Fog::Memory::FreeClientMemory(pPlayers, s_szDisplayFile, 0x156, 0);
         return;
     }
     SendDlgItemMessageA(WinMain::g_hMainWnd, IDC_UNITLIST, LB_RESETCONTENT, 0, 0);
-    for (D2PlayerListEntry * pPlayer = pPlayers; nCount > 0; ++pPlayer, --nCount) {
-        if (pPlayer->szName[0] == '\0') {
-            sprintf(szLine, aClassFormats[pPlayer->nClass], pPlayer->nUnitId);
+    for (D2QServerUnitRecordStrc * pPlayer = pPlayers; nCount > 0; ++pPlayer, --nCount) {
+        if (pPlayer->szCharName[0] == '\0') {
+            sprintf(szLine, aClassFormats[pPlayer->nClassId], pPlayer->nUnitGUID);
         } else {
-            strcpy(szLine, pPlayer->szName);
+            strcpy(szLine, pPlayer->szCharName);
         }
         WPARAM nIndex = SendDlgItemMessageA(WinMain::g_hMainWnd, IDC_UNITLIST, LB_ADDSTRING, 0, (LPARAM)szLine);
-        SendDlgItemMessageA(WinMain::g_hMainWnd, IDC_UNITLIST, LB_SETITEMDATA, nIndex, pPlayer->nUnitId);
+        SendDlgItemMessageA(WinMain::g_hMainWnd, IDC_UNITLIST, LB_SETITEMDATA, nIndex, pPlayer->nUnitGUID);
     }
-    FOG_Alloc(pPlayers, s_szDisplayFile, 0x168, 0);
+    Fog::Memory::FreeClientMemory(pPlayers, s_szDisplayFile, 0x168, 0);
 }
 
 // 1.00 D2Server: 10004030
@@ -179,19 +177,22 @@ void __fastcall StrToLower(char * str) {
 // 1.00 D2Server: 10004070
 void __fastcall GameListAction_AddGameEntry(GameInfoNode * pGame, int nUnitType) {
     char szLine[0x80];
-    D2UnitDescription tHead;
+    // A node: the class id (-1 marks the caller's head), the count, a count 1.00 never
+    // fills, the name and the next node. The tree names the fields nValue, nWins, nLosses
+    // and pad.
+    D2Game_Line0x13af tHead;
     memset(&tHead, 0, sizeof(tHead));
-    tHead.nField00 = -1;
-    GAME_GetUnitsDescriptions(pGame->wGameId, &tHead, nUnitType);
+    tHead.nValue = -1;
+    D2Game::GAME::Server::GetUnitList((uint16_t)pGame->tInfo.nServerToken, &tHead, nUnitType);
     SendDlgItemMessageA(WinMain::g_hMainWnd, IDC_UNITLIST, LB_RESETCONTENT, 0, 0);
-    for (D2UnitDescription * pUnit = tHead.pNext; pUnit; pUnit = pUnit->pNext) {
-        sprintf(szLine, "%3d - %s (%d/%d)", pUnit->nActive + pUnit->nInactive, pUnit->szName, pUnit->nActive, pUnit->nInactive);
+    for (D2Game_Line0x13af * pUnit = tHead.pNext; pUnit; pUnit = pUnit->pNext) {
+        sprintf(szLine, "%3d - %s (%d/%d)", pUnit->nWins + pUnit->nLosses, (char *)pUnit->pad, pUnit->nWins, pUnit->nLosses);
         StrToLower(szLine);
         SendDlgItemMessageA(WinMain::g_hMainWnd, IDC_UNITLIST, LB_ADDSTRING, 0, (LPARAM)szLine);
     }
-    for (D2UnitDescription * pUnit = tHead.pNext; pUnit;) {
-        D2UnitDescription * pNext = pUnit->pNext;
-        FOG_Alloc(pUnit, s_szDisplayFile, 0x19C, 0);
+    for (D2Game_Line0x13af * pUnit = tHead.pNext; pUnit;) {
+        D2Game_Line0x13af * pNext = pUnit->pNext;
+        Fog::Memory::FreeClientMemory(pUnit, s_szDisplayFile, 0x19C, 0);
         pUnit = pNext;
     }
 }
@@ -215,15 +216,16 @@ void __stdcall RefreshDisplay() {
 
         int nIds = 0;
         uint16_t * pGameIds = nullptr;
-        int nGames = GAME_GetGamesCount();
+        int nGames = D2Game::GAME::Server::GetActiveGameCount();
         if (nGames != 0) {
-            pGameIds = (uint16_t *)FOG_CrashDeadlockDetected(nGames * sizeof(uint16_t), s_szDisplayFile, 0x48, 0);
+            pGameIds = (uint16_t *)Fog::Memory::AllocClientMemory(nGames * sizeof(uint16_t), s_szDisplayFile, 0x48, 0);
             if (!pGameIds) {
-                FOG_DisplayAssert("ptwGameIds", s_szDisplayFile, 0x49);
+                // 1.14d's assert takes the call site's address where 1.00's took the file name.
+                Fog::Src::ErrorManager::UnrecoverableInternalErrorAssertionFailure((char *)"ptwGameIds", (int32_t)(intptr_t)Fog::Src::ErrorManager::GetInstructionPointer(), 0x49);
                 _exit(-1);
             }
             memset(pGameIds, 0, nGames * sizeof(uint16_t));
-            nIds = GAME_GetGameServerGameIds(pGameIds, nGames);
+            nIds = D2Game::GAME::Server::QServerFillServerTokenArray(pGameIds, nGames);
         }
         for (GameInfoNode * pNode = g_pGameListHead; pNode; pNode = pNode->pNext) {
             pNode->bActive = 0;
@@ -238,14 +240,14 @@ void __stdcall RefreshDisplay() {
         }
         RemoveStaleGames();
         if (pGameIds) {
-            FOG_Alloc(pGameIds, s_szDisplayFile, 0xCD, 0);
+            Fog::Memory::FreeClientMemory(pGameIds, s_szDisplayFile, 0xCD, 0);
         }
         RefreshGameDetail();
 
         LRESULT nRow = SendDlgItemMessageA(WinMain::g_hMainWnd, IDC_GAMEDETAIL, LB_GETCURSEL, 0, 0);
-        if (nRow != -1 && nRow != LRESULT_10023798) {
+        if (nRow != -1 && nRow != g_nLastDetailRow) {
             for (int i = 0; i < 5; ++i) {
-                LRESULT_10023798 = nRow;
+                g_nLastDetailRow = nRow;
                 if (g_aPlayerActionTable[i].nListboxId == nRow) {
                     GameInfoNode * pGame = GetSelectedPlayerByAccountName();
                     if (pGame) {
@@ -268,14 +270,17 @@ void __stdcall RefreshDisplay() {
                     WPARAM nUnit = SendDlgItemMessageA(WinMain::g_hMainWnd, IDC_UNITLIST, LB_GETCURSEL, 0, 0);
                     if (nUnit != (WPARAM)-1) {
                         LRESULT nUnitData = SendDlgItemMessageA(WinMain::g_hMainWnd, IDC_UNITLIST, LB_GETITEMDATA, nUnit, 0);
-                        if (nSubItem == 0 && (*(int32_t *)pGame != g_nSelectedListboxItem || g_bPlayerDetailDirty || nUnitData != DAT_10026cc4)) {
+                        if (nSubItem == 0 && (*(int32_t *)pGame != g_nSelectedListboxItem || g_bPlayerDetailDirty || nUnitData != g_nShownUnitData)) {
                             g_bPlayerDetailDirty = 0;
                             g_nSelectedListboxItem = *(int32_t *)pGame;
-                            DAT_10026cc4 = nUnitData;
+                            g_nShownUnitData = nUnitData;
                             SendDlgItemMessageA(WinMain::g_hMainWnd, IDC_ITEMLIST, LB_RESETCONTENT, 0, 0);
                             aItemData[0] = 0;
                             aSelection[0] = nUnitData;
-                            int nItems = D2GAME_10018(pGame->wGameId, 1, aItemText, aItemData, aSelection);
+                            // One unit: its record out, its type in, its id in (the tree's
+                            // parameter names for these are off).
+                            int nItems = D2Game::GAME::Server::QServerFindUnitsAndExportByServerId((uint16_t)pGame->tInfo.nServerToken, 1,
+                                (D2QServerUnitRecordStrc *)aItemText, (uint32_t *)aItemData, aSelection);
                             for (int j = 0; j < nItems; ++j) {
                                 // Every row is formatted from the same place in the buffer.
                                 sprintf(szText, "%s", aItemText + 0x20);
@@ -288,7 +293,7 @@ void __stdcall RefreshDisplay() {
             }
         }
 
-        GAME_GetStatistics(&tStats);
+        D2Game::GAME::Server::QServerCountObjectsAndPlayersAllGames((int32_t *)&tStats);
         sprintf(szText, "%d", tStats.nGames);
         SendDlgItemMessageA(WinMain::g_hMainWnd, IDC_STAT_GAMES, WM_SETTEXT, 0, (LPARAM)szText);
         sprintf(szText, "%d", tStats.nPlayers);
@@ -318,20 +323,21 @@ GameInfoNode * __fastcall FindGameNode(uint32_t gameId) {
 
 // 1.00 D2Server: 10004720
 void __fastcall AddGame(uint32_t gameId) {
-    GameInfoNode * pNode = (GameInfoNode *)FOG_CrashDeadlockDetected(sizeof(GameInfoNode), s_szDisplayFile, 0x67, 0);
+    GameInfoNode * pNode = (GameInfoNode *)Fog::Memory::AllocClientMemory(sizeof(GameInfoNode), s_szDisplayFile, 0x67, 0);
     if (!pNode) {
-        FOG_DisplayAssert("ptGameInfo", s_szDisplayFile, 0x68);
+        // 1.14d's assert takes the call site's address where 1.00's took the file name.
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorAssertionFailure((char *)"ptGameInfo", (int32_t)(intptr_t)Fog::Src::ErrorManager::GetInstructionPointer(), 0x68);
         _exit(-1);
     }
     memset(pNode, 0, sizeof(GameInfoNode));
-    if (!GAME_GetGameInformation((uint16_t)gameId, pNode)) {
-        FOG_Alloc(pNode, s_szDisplayFile, 0x6E, 0);
+    if (!D2Game::GAME::Server::QServerExportGameStats((uint16_t)gameId, &pNode->tInfo)) {
+        Fog::Memory::FreeClientMemory(pNode, s_szDisplayFile, 0x6E, 0);
         return;
     }
     pNode->pNext = g_pGameListHead;
     g_pGameListHead = pNode;
     pNode->bActive = 1;
-    SendDlgItemMessageA(WinMain::g_hMainWnd, IDC_GAMES, LB_ADDSTRING, 0, (LPARAM)pNode->szGameName);
+    SendDlgItemMessageA(WinMain::g_hMainWnd, IDC_GAMES, LB_ADDSTRING, 0, (LPARAM)pNode->tInfo.szGameName);
 }
 
 // Drops every game the last refresh did not see, from the list and the window.
@@ -351,18 +357,18 @@ void __stdcall RemoveStaleGames() {
         LRESULT nCount = SendDlgItemMessageA(WinMain::g_hMainWnd, IDC_GAMES, LB_GETCOUNT, 0, 0);
         for (WPARAM i = 0; (LRESULT)i < nCount; ++i) {
             SendDlgItemMessageA(WinMain::g_hMainWnd, IDC_GAMES, LB_GETTEXT, i, (LPARAM)szItem);
-            if (strcmp(szItem, pNode->szGameName) == 0) {
+            if (strcmp(szItem, pNode->tInfo.szGameName) == 0) {
                 SendDlgItemMessageA(WinMain::g_hMainWnd, IDC_GAMES, LB_DELETESTRING, i, 0);
                 break;
             }
         }
         if (!pPrev) {
             g_pGameListHead = pNode->pNext;
-            FOG_Alloc(pNode, s_szDisplayFile, 0xA5, 0);
+            Fog::Memory::FreeClientMemory(pNode, s_szDisplayFile, 0xA5, 0);
             pNode = g_pGameListHead;
         } else {
             pPrev->pNext = pNode->pNext;
-            FOG_Alloc(pNode, s_szDisplayFile, 0xA1, 0);
+            Fog::Memory::FreeClientMemory(pNode, s_szDisplayFile, 0xA1, 0);
             pNode = pPrev->pNext;
         }
     }
@@ -371,11 +377,11 @@ void __stdcall RemoveStaleGames() {
 // 1.00 D2Server: 10004980
 void __stdcall UpdateBusyBar() {
     char szBusyText[100];
-    if (g_bPerfAvailable && g_nBusyPercent != DAT_1002379c) {
+    if (g_bPerfAvailable && g_nBusyPercent != g_nShownBusyPercent) {
         SendDlgItemMessageA(WinMain::g_hMainWnd, IDC_BUSYBAR, WM_USER + 2 /* PBM_SETPOS */, g_nBusyPercent, 0);
         sprintf(szBusyText, "%d%% Busy", g_nBusyPercent);
         SetWindowTextA(GetDlgItem(WinMain::g_hMainWnd, IDC_BUSYTEXT), szBusyText);
-        DAT_1002379c = g_nBusyPercent;
+        g_nShownBusyPercent = g_nBusyPercent;
     }
 }
 
@@ -395,18 +401,18 @@ void __stdcall RefreshGameDetail() {
         "Frames(h): %d", "Time (min): %d", "Frame Rate: %d",
     };
     CHAR szRow[64];
-    GameInfoNode tGameInfo;
+    D2QServerGameStatsStrc tGameInfo;
 
     GameInfoNode * pGame = nullptr;
     WPARAM nSelected = SendDlgItemMessageA(WinMain::g_hMainWnd, IDC_GAMES, LB_GETCURSEL, 0, 0);
     if (nSelected != (WPARAM)-1) {
         SendDlgItemMessageA(WinMain::g_hMainWnd, IDC_GAMES, LB_GETTEXT, nSelected, (LPARAM)szSelectedGameName);
-        if (strcmp(CHAR_00h_10026cb0, szSelectedGameName) != 0) {
-            SStrCopy(CHAR_00h_10026cb0, szSelectedGameName, 0x7fffffff);
-            BOOL_10026cc0 = 1;
+        if (strcmp(g_szShownGameName, szSelectedGameName) != 0) {
+            Storm::Source::SSTR::SStrCopy(g_szShownGameName, szSelectedGameName, 0x7fffffff);
+            g_bDetailListDirty = 1;
         }
         for (pGame = g_pGameListHead; pGame; pGame = pGame->pNext) {
-            if (strcmp(pGame->szGameName, szSelectedGameName) == 0) {
+            if (strcmp(pGame->tInfo.szGameName, szSelectedGameName) == 0) {
                 break;
             }
         }
@@ -416,16 +422,16 @@ void __stdcall RefreshGameDetail() {
         SendDlgItemMessageA(WinMain::g_hMainWnd, IDC_GAMEDETAIL, LB_RESETCONTENT, 0, 0);
         SendDlgItemMessageA(WinMain::g_hMainWnd, IDC_UNITLIST, LB_RESETCONTENT, 0, 0);
         SendDlgItemMessageA(WinMain::g_hMainWnd, IDC_UNITDETAIL, LB_RESETCONTENT, 0, 0);
-        BOOL_10026cc0 = 1;
+        g_bDetailListDirty = 1;
         return;
     }
 
     memset(&tGameInfo, 0, sizeof(tGameInfo));
-    GAME_GetGameInformation(pGame->wGameId, &tGameInfo);
+    D2Game::GAME::Server::QServerExportGameStats((uint16_t)pGame->tInfo.nServerToken, &tGameInfo);
     const int32_t * pNew = (const int32_t *)&tGameInfo;
-    int32_t * pOld = (int32_t *)pGame;
+    int32_t * pOld = (int32_t *)&pGame->tInfo;
     for (WPARAM i = 0; (int)i < 25; ++i) {
-        if (pNew[i] != pOld[i] || BOOL_10026cc0) {
+        if (pNew[i] != pOld[i] || g_bDetailListDirty) {
             wsprintfA(szRow, aFormatStrings[i], pNew[i]);
             WPARAM nCurrent = SendDlgItemMessageA(WinMain::g_hMainWnd, IDC_GAMEDETAIL, LB_GETCURSEL, 0, 0);
             SendDlgItemMessageA(WinMain::g_hMainWnd, IDC_GAMEDETAIL, LB_DELETESTRING, i, 0);
@@ -438,13 +444,13 @@ void __stdcall RefreshGameDetail() {
     }
 
     if (g_pSelectedGame == pGame) {
-        BOOL_10026cc0 = 0;
+        g_bDetailListDirty = 0;
         return;
     }
     g_pSelectedGame = pGame;
     LRESULT nRow = SendDlgItemMessageA(WinMain::g_hMainWnd, IDC_GAMEDETAIL, LB_GETCURSEL, 0, 0);
     if (nRow == -1) {
-        BOOL_10026cc0 = 0;
+        g_bDetailListDirty = 0;
         return;
     }
     int nAction = 0;
@@ -453,28 +459,28 @@ void __stdcall RefreshGameDetail() {
             break;
         }
     }
-    LRESULT_10023798 = nRow;
+    g_nLastDetailRow = nRow;
     if (nAction == 5) {
-        BOOL_10026cc0 = 0;
+        g_bDetailListDirty = 0;
         return;
     }
     nSelected = SendDlgItemMessageA(WinMain::g_hMainWnd, IDC_GAMES, LB_GETCURSEL, 0, 0);
     if (nSelected == (WPARAM)-1) {
-        BOOL_10026cc0 = 0;
+        g_bDetailListDirty = 0;
         return;
     }
     SendDlgItemMessageA(WinMain::g_hMainWnd, IDC_GAMES, LB_GETTEXT, nSelected, (LPARAM)szSelectedGameName2);
-    if (strcmp(CHAR_00h_10026cb0, szSelectedGameName2) != 0) {
-        SStrCopy(CHAR_00h_10026cb0, szSelectedGameName2, 0x7fffffff);
-        BOOL_10026cc0 = 1;
+    if (strcmp(g_szShownGameName, szSelectedGameName2) != 0) {
+        Storm::Source::SSTR::SStrCopy(g_szShownGameName, szSelectedGameName2, 0x7fffffff);
+        g_bDetailListDirty = 1;
     }
     for (GameInfoNode * pNode = g_pGameListHead; pNode; pNode = pNode->pNext) {
-        if (strcmp(pNode->szGameName, szSelectedGameName2) == 0) {
+        if (strcmp(pNode->tInfo.szGameName, szSelectedGameName2) == 0) {
             g_aPlayerActionTable[nAction].pfHandler(pNode, g_aPlayerActionTable[nAction].nSubItemIndex);
             break;
         }
     }
-    BOOL_10026cc0 = 0;
+    g_bDetailListDirty = 0;
 }
 
 // 1.00 D2Server: 100055b0
@@ -486,13 +492,13 @@ void __stdcall PurgeAllGames() {
         LRESULT nCount = SendDlgItemMessageA(WinMain::g_hMainWnd, IDC_GAMES, LB_GETCOUNT, 0, 0);
         for (WPARAM i = 0; (LRESULT)i < nCount; ++i) {
             SendDlgItemMessageA(WinMain::g_hMainWnd, IDC_GAMES, LB_GETTEXT, i, (LPARAM)szItem);
-            if (strcmp(szItem, pNode->szGameName) == 0) {
+            if (strcmp(szItem, pNode->tInfo.szGameName) == 0) {
                 SendDlgItemMessageA(WinMain::g_hMainWnd, IDC_GAMES, LB_DELETESTRING, i, 0);
                 break;
             }
         }
         g_pGameListHead = pNode->pNext;
-        FOG_Alloc(pNode, s_szDisplayFile, 0x2B6, 0);
+        Fog::Memory::FreeClientMemory(pNode, s_szDisplayFile, 0x2B6, 0);
         pNode = g_pGameListHead;
     }
     g_pGameListHead = pNode;
