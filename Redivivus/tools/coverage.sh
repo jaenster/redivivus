@@ -1,7 +1,15 @@
 #!/usr/bin/env bash
 # Line and function coverage of the server library's game modules by the test programs.
 #
-#   Redivivus/tools/coverage.sh <build-dir> [ctest -R regex]
+#   Redivivus/tools/coverage.sh <build-dir> [ctest -R regex] [ctest -E regex]
+#
+# The third argument is the tests to leave out (ctest -E). It defaults to redivivus_server_test,
+# which binds TCP port 4000; pass an empty string ('') to run every test the -R regex selects:
+#
+#   coverage.sh build                                   every test but redivivus_server_test
+#   coverage.sh build '^redivivus_engine_test$'         the engine test alone
+#   coverage.sh build . 'drlg'                          every test but those matching drlg
+#   coverage.sh build . ''                              every test, the server test too
 #
 # The build directory is a clang build configured with -DREDIVIVUS_COVERAGE=ON and
 # -DREDIVIVUS_SERVER=ON whose test programs are built (ninja d2_tests). The script runs ctest,
@@ -10,8 +18,9 @@
 # Needs llvm-profdata and llvm-cov on PATH, or xcrun on macOS. Writes into <build>/coverage.
 set -euo pipefail
 
-build=${1:?usage: coverage.sh <build-dir> [ctest -R regex]}
+build=${1:?usage: coverage.sh <build-dir> [ctest -R regex] [ctest -E regex]}
 filter=${2:-.}
+exclude=${3-^redivivus_server_test\$}
 build=$(cd "$build" && pwd)
 source_dir=$(sed -n 's/^CMAKE_HOME_DIRECTORY:INTERNAL=//p' "$build/CMakeCache.txt")
 out="$build/coverage"
@@ -26,7 +35,9 @@ fi
 
 rm -rf "$out" && mkdir -p "$out"
 status=0
-(cd "$build" && LLVM_PROFILE_FILE="$out/%p-%m.profraw" ctest -R "$filter" --output-on-failure) \
+exclude_args=()
+if [ -n "$exclude" ]; then exclude_args=(-E "$exclude"); fi
+(cd "$build" && LLVM_PROFILE_FILE="$out/%p-%m.profraw" ctest -R "$filter" ${exclude_args[@]+"${exclude_args[@]}"} --output-on-failure) \
     > "$out/ctest.log" 2>&1 || status=$?
 tail -n 3 "$out/ctest.log"
 "${profdata[@]}" merge -sparse "$out"/*.profraw -o "$out/all.profdata"
