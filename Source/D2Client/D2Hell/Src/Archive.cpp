@@ -62,10 +62,10 @@ uintptr_t __fastcall ArchiveGetNextLink(StormLinkStrc * pLink) {
 }
 
 intptr_t __fastcall InitTerminator(StormLinkedListStrc * pList) {
-    StormLinkStrc* pSVar1 = &pList->head;
-    pSVar1->pPrevLink = pSVar1;
-    pList->head.pNext = ~(uintptr_t)pSVar1;
-    return ~(uintptr_t)pSVar1;
+    StormLinkStrc* pLink = &pList->head;
+    pLink->pPrevLink = pLink;
+    pList->head.pNext = ~(uintptr_t)pLink;
+    return ~(uintptr_t)pLink;
 }
 
 intptr_t __fastcall GetNextNode2(StormLinkStrc * pLink) {
@@ -84,13 +84,13 @@ uint32_t * __fastcall InitLink(uint32_t * pData) {
 
 void __fastcall LinkedListUnlinkSelf(StormLinkStrc * pNode) {
     StormLinkStrc** ppPrevLink;
-    StormLinkStrc* pSVar1 = pNode->pPrevLink;
-    if (!pSVar1) {
+    StormLinkStrc* pLink = pNode->pPrevLink;
+    if (!pLink) {
       return;
     }
 
     ppPrevLink = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
-    *ppPrevLink = pSVar1;
+    *ppPrevLink = pLink;
     pNode->pPrevLink->pNext = pNode->pNext;
     pNode->pPrevLink = 0;
     pNode->pNext = 0;
@@ -134,12 +134,12 @@ void __thiscall UnlinkNode(StormLinkedListStrc * pThis, int * pNode) {
 // The TSList constructor: an empty list with link offset 0; same code as SFile's TSListConstruct4.
 // 0045bbc0 is an out-of-line COMDAT copy with no callers.
 StormLinkedListStrc * __fastcall InitList(StormLinkedListStrc * pList) {
-    StormLinkStrc* pSVar1 = &pList->head;
-    pSVar1->pPrevLink = 0;
-    pSVar1->pNext = 0;
-    pList->head.pPrevLink = pSVar1;
+    StormLinkStrc* pLink = &pList->head;
+    pLink->pPrevLink = 0;
+    pLink->pNext = 0;
+    pList->head.pPrevLink = pLink;
     pList->nLinkOffset = 0;
-    pList->head.pNext = ~(uintptr_t)pSVar1;
+    pList->head.pNext = ~(uintptr_t)pLink;
     return pList;
 }
 
@@ -199,13 +199,13 @@ StormLinkStrc * __fastcall InitLink2(StormLinkStrc * pLink) {
 
 void __fastcall LinkedListUnlinkSelf2(StormLinkStrc * pNode) {
     StormLinkStrc** ppPrevLink;
-    StormLinkStrc* pSVar1 = pNode->pPrevLink;
-    if (!pSVar1) {
+    StormLinkStrc* pLink = pNode->pPrevLink;
+    if (!pLink) {
       return;
     }
 
     ppPrevLink = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
-    *ppPrevLink = pSVar1;
+    *ppPrevLink = pLink;
     pNode->pPrevLink->pNext = pNode->pNext;
     pNode->pPrevLink = 0;
     pNode->pNext = 0;
@@ -214,17 +214,17 @@ void __fastcall LinkedListUnlinkSelf2(StormLinkStrc * pNode) {
 void __fastcall ClearAndFreeHead(StormLinkedListStrc * nList) {
     StormLinkStrc** pPrevLink;
     ClearList(nList);
-    StormLinkStrc* pSVar1 = &nList->head;
-    StormLinkStrc* nNext = pSVar1->pPrevLink;
+    StormLinkStrc* pLink = &nList->head;
+    StormLinkStrc* nNext = pLink->pPrevLink;
     if (!nNext) {
       return;
     }
 
-    pPrevLink = (StormLinkStrc**)D2_StormNextLink(pSVar1, -1);
+    pPrevLink = (StormLinkStrc**)D2_StormNextLink(pLink, -1);
     *pPrevLink = nNext;
-    pSVar1->pPrevLink->pNext = pSVar1->pNext;
-    pSVar1->pPrevLink = 0;
-    pSVar1->pNext = 0;
+    pLink->pPrevLink->pNext = pLink->pNext;
+    pLink->pPrevLink = 0;
+    pLink->pNext = 0;
 }
 
 uint32_t * __fastcall InitLink3(uint32_t * pData) {
@@ -235,13 +235,13 @@ uint32_t * __fastcall InitLink3(uint32_t * pData) {
 
 void __fastcall LinkedListUnlinkSelf3(StormLinkStrc * pNode) {
     StormLinkStrc** ppPrevLink;
-    StormLinkStrc* pSVar1 = pNode->pPrevLink;
-    if (!pSVar1) {
+    StormLinkStrc* pLink = pNode->pPrevLink;
+    if (!pLink) {
       return;
     }
 
     ppPrevLink = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
-    *ppPrevLink = pSVar1;
+    *ppPrevLink = pLink;
     pNode->pPrevLink->pNext = pNode->pNext;
     pNode->pPrevLink = 0;
     pNode->pNext = 0;
@@ -283,8 +283,8 @@ int * __thiscall FreeNode(StormLinkStrc * pNode, uint8_t byFree) {
 
 uintptr_t __thiscall RemoveNode(StormLinkedListStrc * pThis, StormLinkStrc * pNode) {
     StormLinkStrc** pPrevLink;
-    StormLinkStrc* pSVar1 = pNode ? pNode : &pThis->head;
-    uintptr_t nValue = pSVar1->pNext <= 0 ? 0 : pSVar1->pNext; // steer-ok: the next link is read before the unlink below clears it
+    StormLinkStrc* pLink = pNode ? pNode : &pThis->head;
+    uintptr_t nValue = pLink->pNext <= 0 ? 0 : pLink->pNext; // steer-ok: the next link is read before the unlink below clears it
     StormLinkStrc* nNext = pNode->pPrevLink;
     if (nNext) {
       pPrevLink = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
