@@ -1626,6 +1626,9 @@ void __fastcall TeleHeal(D2UnitStrc * pUnit, int32_t nIndex, BOOL bUnique) {
     Monster::AI::SetUnsetAiFlags0x20(pUnit, 1);
 }
 
+// The first three entries of aUmodInitTable again. No code reads them.
+fpUmodInit gapUmodInit_0073bf5c[3] = { nullptr, &D2Game::Monsters::Umod::MonumodRollNameSeed, &D2Game::Monsters::Umod::MonumodApplyHpBonus }; D2_GLOBAL_GUARD(gapUmodInit_0073bf5c, "D2Game::Monsters::Umod::gapUmodInit_0073bf5c");
+
 // Applies the Aura Enchanted monster modifier to pUnit (must be UNIT_MONSTER with bUnknown!=0). Determines an aura tier index (0–8) by comparing the unit's level against eight global threshold globals, then picks a specific aura entry using the monster's name seed as an RNG. Computes skill level from the entry's formula. Special-cases nBossNo==0x25 (Diablo clone) forcing roll=5, and nClassId==0x2c0 (Infector of Souls) hardcoding Conviction at level 20. Sets the chosen aura skill and selects it on the right-hand slot.
 // 1.14d mac: 001e4943
 void __fastcall AuraEnchanted(D2UnitStrc * pUnit, int32_t nIndex, BOOL bUnknown) {
