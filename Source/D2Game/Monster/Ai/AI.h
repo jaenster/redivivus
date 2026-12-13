@@ -693,11 +693,11 @@ bool __fastcall CheckReturnToHome(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit
 bool __fastcall PlayerNpcInteraction(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2AiParamStrc * pAiParam);
 // Server-side AI command-script executor for a monster unit. Polls the unit's queued monster-AI command slots (FindMonsterAiCmd ids 4=walk-to-coords, 5=random-walk, 7=animation-sequence) and advances whichever is active: walks toward a target tile (alternating attack/skill stance on parity), performs RNG random-walk offsets, or plays a forced anim/path-direction sequence (special cases per nClassId for act bosses/minions). Decrements the slot's remaining-step counter each tick and calls PlanNextAiMove to schedule the next think. Returns nonzero (low byte 1) if it consumed an action this tick, 0 if idle.
 bool __fastcall ExecuteAiCommands(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2AiParamStrc * pAiParam);
-bool __fastcall WalkToStoredPosition(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint32_t pAiParam, struct D2PathPosStrc * pPathPos);
-bool __fastcall WalkToStoredPositionSlow(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint32_t pAiParam, struct D2PathPosStrc * pPathPos);
-bool __fastcall MapAiHandler3WalkToStoredPosition(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint32_t pAiParam, struct D2PathPosStrc * pPathPos);
-bool __fastcall WalkToPositionAndFace(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint32_t pAiParam, struct D2PathPosStrc * pPathPos);
-bool __fastcall WalkToPositionAndFaceMonStatFlag9(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint32_t pAiParam, struct D2PathPosStrc * pPathPos);
+bool __fastcall WalkToStoredPosition(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2AiParamStrc * pAiParam, struct D2PathPosStrc * pPathPos);
+bool __fastcall WalkToStoredPositionSlow(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2AiParamStrc * pAiParam, struct D2PathPosStrc * pPathPos);
+bool __fastcall MapAiHandler3WalkToStoredPosition(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2AiParamStrc * pAiParam, struct D2PathPosStrc * pPathPos);
+bool __fastcall WalkToPositionAndFace(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2AiParamStrc * pAiParam, struct D2PathPosStrc * pPathPos);
+bool __fastcall WalkToPositionAndFaceMonStatFlag9(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2AiParamStrc * pAiParam, struct D2PathPosStrc * pPathPos);
 bool __fastcall ExecuteMapAiBehavior(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2AiParamStrc * pAiParam);
 // Per-tick AI handler for friendly town/quest NPC monsters (fastcall pGame,pUnit,pAiParam). First tries InitHomePosition; returns early if it took over. Then branches on the unit's nClassId for quest-specific scripted behavior: Cain portal walk (A1Q4 0x109), Act5 portal spawn (0x200), Mephisto/serpent (A3Q3 0xff), Jerhyn gateway logic (0xc9: ShouldBlockJerhyn / Q12 gate, sets path target +9 X), and golden-bird quest (A3Q5 0xfe) — walking toward quest coords or casting skill 8 when in range. Falls through to PlayerNpcInteraction, then AI command/map-behavior execution, finally PlanNextAiMove(8) idle reschedule if nothing else fired. No return value.
 void __fastcall ThinkNpc(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2AiParamStrc * pAiParam);

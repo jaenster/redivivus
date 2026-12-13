@@ -3780,7 +3780,7 @@ bool __fastcall ExecuteAiCommands(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiP
 }
 
 // 1.14d mac: 002a4eee
-bool __fastcall WalkToStoredPosition(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t pAiParam, D2PathPosStrc * pPathPos) {
+bool __fastcall WalkToStoredPosition(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam, D2PathPosStrc * pPathPos) {
     bool bWalking = false;
     if (pUnit && pPathPos && pPathPos->nXpos && pPathPos->nYpos && GetDistanceToCoords(pUnit, pPathPos->nXpos, pPathPos->nYpos) > 0) {
       SetPathOverrides(pUnit, 7, 0, 0);
@@ -3799,7 +3799,7 @@ bool __fastcall WalkToStoredPosition(::SGAMEDATA * pGame, D2UnitStrc * pUnit, ui
     return bWalking;
 }
 
-bool __fastcall WalkToStoredPositionSlow(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t pAiParam, D2PathPosStrc * pPathPos) {
+bool __fastcall WalkToStoredPositionSlow(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam, D2PathPosStrc * pPathPos) {
     bool bVar1 = false;
     if (pUnit && pPathPos && pPathPos->nXpos && pPathPos->nYpos) {
       D2MonsterAiCmdStrc* pWalkCmd;
@@ -3816,13 +3816,13 @@ bool __fastcall WalkToStoredPositionSlow(::SGAMEDATA * pGame, D2UnitStrc * pUnit
     return bVar1;
 }
 
-bool __fastcall MapAiHandler3WalkToStoredPosition(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t pAiParam, D2PathPosStrc * pPathPos) {
+bool __fastcall MapAiHandler3WalkToStoredPosition(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam, D2PathPosStrc * pPathPos) {
     bool bResult = WalkToStoredPosition(pGame, pUnit, pAiParam, pPathPos);
     return bResult;
 }
 
 // 1.14d mac: 002a5069
-bool __fastcall WalkToPositionAndFace(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t pAiParam, D2PathPosStrc * pPathPos) {
+bool __fastcall WalkToPositionAndFace(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam, D2PathPosStrc * pPathPos) {
     uint32_t bHasSpecialFlag;
     bool bVar1 = false;
     if (pUnit && pPathPos && pPathPos->nXpos && pPathPos->nYpos) {
@@ -3850,7 +3850,7 @@ bool __fastcall WalkToPositionAndFace(::SGAMEDATA * pGame, D2UnitStrc * pUnit, u
 }
 
 // 1.14d mac: 002a51b0
-bool __fastcall WalkToPositionAndFaceMonStatFlag9(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t pAiParam, D2PathPosStrc * pPathPos) {
+bool __fastcall WalkToPositionAndFaceMonStatFlag9(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam, D2PathPosStrc * pPathPos) {
     uint32_t nHasSpecialAnim;
     bool bVar1 = false;
     if (pUnit && pPathPos && pPathPos->nXpos && pPathPos->nYpos) {
@@ -3880,7 +3880,7 @@ bool __fastcall WalkToPositionAndFaceMonStatFlag9(::SGAMEDATA * pGame, D2UnitStr
 // 1.14d mac: 002a52f8
 bool __fastcall ExecuteMapAiBehavior(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
     // Static local variables (originally global data)
-    static pfnAiMapDirectionHandler gaMapAiDirectionHandlers[7] = { nullptr, (pfnAiMapDirectionHandler)&D2Game::Monster::AI::WalkToStoredPosition, (pfnAiMapDirectionHandler)&D2Game::Monster::AI::WalkToStoredPositionSlow, (pfnAiMapDirectionHandler)&D2Game::Monster::AI::MapAiHandler3WalkToStoredPosition, (pfnAiMapDirectionHandler)&D2Game::Monster::AI::WalkToPositionAndFace, (pfnAiMapDirectionHandler)&D2Game::Monster::AI::WalkToPositionAndFaceMonStatFlag9, nullptr }; D2_STATIC_GUARD(gaMapAiDirectionHandlers, "D2Game::Monster::AI::ExecuteMapAiBehavior::gaMapAiDirectionHandlers");
+    static pfnAiMapDirectionHandler gaMapAiDirectionHandlers[7] = { nullptr, &D2Game::Monster::AI::WalkToStoredPosition, &D2Game::Monster::AI::WalkToStoredPositionSlow, &D2Game::Monster::AI::MapAiHandler3WalkToStoredPosition, &D2Game::Monster::AI::WalkToPositionAndFace, &D2Game::Monster::AI::WalkToPositionAndFaceMonStatFlag9, nullptr }; D2_STATIC_GUARD(gaMapAiDirectionHandlers, "D2Game::Monster::AI::ExecuteMapAiBehavior::gaMapAiDirectionHandlers");
 
     bool bResult = false;
     D2MapAIStrc* pMapAi = pAiParam->pMonsterAiGeneral->pMapAi;

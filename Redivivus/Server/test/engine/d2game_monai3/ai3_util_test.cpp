@@ -21,7 +21,8 @@ namespace AI = D2Game::Monster::AI;
 
 constexpr int kFallen = 19;
 
-typedef bool(__fastcall * WalkFn)(::SGAMEDATA *, D2UnitStrc *, uint32_t, D2PathPosStrc *);
+// The handlers have the type of ExecuteMapAiBehavior's table: the AI parameter is a pointer.
+typedef pfnAiMapDirectionHandler WalkFn;
 
 struct Cmd {
     bool bFound;
