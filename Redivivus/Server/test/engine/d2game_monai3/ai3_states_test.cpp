@@ -37,7 +37,9 @@ bool Busy(D2UnitStrc * p) {
     return D2Common::DATATBLS::ItemStats::StatsGetState(p, STATE_uninterruptable) != 0;
 }
 
-void Own(D2AiGeneralStrc * pAi, D2UnitStrc * pOwner) {
+// GetOwnerUnit finds the owner through the AI record's game, null on a plain spawn.
+void Own(D2AiGeneralStrc * pAi, D2UnitStrc * pOwner, ::SGAMEDATA * pGame) {
+    pAi->pGame = pGame;
     pAi->nOwnerGUIDEx = pOwner ? (int)pOwner->nUnitGUID : -1;
     // AllocAiGeneral's defaults: no owner GUID, UNIT_MONSTER.
     pAi->eOwnerTypeEx = pOwner ? UNIT_PLAYER : UNIT_MONSTER;
@@ -78,7 +80,7 @@ void SweepRows(Field & f, int nFirst, int nLast, uint32_t nSeedBase, Tally & t, 
                     if (!pMon || Mode(pMon) == kModeDeath || Mode(pMon) == kModeDead || Busy(pMon)) {
                         if (pMon) {
                             if (AiOf(pMon)) {
-                                Own(AiOf(pMon), nullptr);
+                                Own(AiOf(pMon), nullptr, nullptr);
                             }
                             f.Free(pMon);
                         }
@@ -97,7 +99,7 @@ void SweepRows(Field & f, int nFirst, int nLast, uint32_t nSeedBase, Tally & t, 
                     pAi->nArgs[1] = nVariant == 1 ? nState : nState % 3;
                     pAi->nArgs[2] = nVariant == 1 ? nState : nState >> 1;
                     if (nVariant == 2) {
-                        Own(pAi, f.Player());
+                        Own(pAi, f.Player(), f.Game());
                     }
                     if (nVariant == 1) {
                         const int nMax = D2Common::Stats::StatsEx::StatsGetCurrentStat(pMon, UNITSTAT_maxhp, 0);
@@ -126,7 +128,7 @@ void SweepRows(Field & f, int nFirst, int nLast, uint32_t nSeedBase, Tally & t, 
         }
         if (D2UnitStrc * pLast = FindMonster(nGuid)) {
             if (AiOf(pLast)) {
-                Own(AiOf(pLast), nullptr);
+                Own(AiOf(pLast), nullptr, nullptr);
             }
         }
         // No think moves the player off the level or out of its room.
