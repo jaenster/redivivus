@@ -91,6 +91,34 @@ static unsigned short QServerNextToken = 0x1; D2_STATIC_GUARD(QServerNextToken, 
 uint32_t GameSeed = -0x1; D2_GLOBAL_GUARD(GameSeed, "GameSeed");
 static uint32_t dwCycleLastSecond = 0x19; D2_STATIC_GUARD(dwCycleLastSecond, "dwCycleLastSecond");
 static int32_t Frames_PerSecond = 0x19; D2_STATIC_GUARD(Frames_PerSecond, "Frames_PerSecond");
+// The default server callbacks, in the order of their declarations. No code reads the table.
+FARPROC gapServerCallbacks_00731018[25] = {
+    (FARPROC)&D2Game::GAME::Server::CloseGameCallback,
+    (FARPROC)&D2Game::GAME::Server::LeaveGameCallback,
+    (FARPROC)&D2Game::GAME::Server::GetDatabaseCharacterCallback,
+    (FARPROC)&D2Game::GAME::Server::SaveDatabaseCharacterCallback,
+    (FARPROC)&D2Game::GAME::Server::LogMessageCallback,
+    (FARPROC)&D2Game::GAME::Server::EnterGameCallback,
+    (FARPROC)&D2Game::GAME::Server::FindPlayerTokenCallback,
+    (FARPROC)&D2Game::GAME::Server::SaveDatabaseGuildCallback,
+    (FARPROC)&D2Game::GAME::Server::UnlockDatabaseCharacterCallback,
+    (FARPROC)&D2Game::GAME::Server::Unknown7,
+    (FARPROC)&D2Game::GAME::Server::UpdateCharacterLadderCallback,
+    (FARPROC)&D2Game::GAME::Server::UpdateGameInformationCallback,
+    (FARPROC)&D2Game::GAME::Server::SendSystemInfoCallback,
+    (FARPROC)&D2Game::GAME::Server::SetGameDataCallback,
+    (FARPROC)&D2Game::GAME::Server::RelockDatabaseCharacterCallback,
+    (FARPROC)&D2Game::GAME::Server::LoadCompleteCallback,
+    (FARPROC)&D2Game::GAME::Server::Unknown8,
+    (FARPROC)&D2Game::GAME::Server::Unknown9,
+    (FARPROC)&D2Game::GAME::Server::Unknown10,
+    (FARPROC)&D2Game::GAME::Server::Unknown11,
+    (FARPROC)&D2Game::GAME::Server::Unknown12,
+    (FARPROC)&D2Game::GAME::Server::GetDatabaseFileTimeCallback,
+    (FARPROC)&D2Game::GAME::Server::Unknown13,
+    (FARPROC)&D2Game::GAME::Server::Unknown14,
+    (FARPROC)&D2Game::GAME::Server::Unknown15
+}; D2_GLOBAL_GUARD(gapServerCallbacks_00731018, "gapServerCallbacks_00731018");
 static D2UnitIdToNameFunc PFN_UnitTypeCallbackTable[5] = { &D2Game::GAME::Server::GetPlayerClassName, &D2Game::GAME::Server::MonsterIdToName, &D2Game::GAME::Server::ObjectIdToName, &D2Game::GAME::Server::ItemIdToName, &D2Game::GAME::Server::MissileIdToname }; D2_STATIC_GUARD(PFN_UnitTypeCallbackTable, "PFN_UnitTypeCallbackTable");
 // also labelled: lpCritical_GenerateToken, lpCriticalSection_00882d18
 static _RTL_CRITICAL_SECTION gQServerGameListCs = {}; D2_STATIC_GUARD(gQServerGameListCs, "gQServerGameListCs");
