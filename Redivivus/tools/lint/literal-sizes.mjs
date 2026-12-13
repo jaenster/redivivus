@@ -27,11 +27,11 @@
 //  scanned tree; a name this file declares itself is judged by this file's declarations only.
 //
 // usage (from the repository root):
-//   node asm_matching/lint/literal-sizes.mjs [root] [--verbose] [--class a|b|c|d|e|f]
-//   node asm_matching/lint/literal-sizes.mjs --baseline asm_matching/lint/literal-sizes.baseline.tsv
+//   node Redivivus/tools/lint/literal-sizes.mjs [root] [--verbose] [--class a|b|c|d|e|f]
+//   node Redivivus/tools/lint/literal-sizes.mjs --baseline Redivivus/tools/lint/literal-sizes.baseline.tsv
 //       the gate: exit 1 if any file's count went above its baseline row (a file with no row
 //       has a baseline of 0), so the total can only go down
-//   node asm_matching/lint/literal-sizes.mjs --write-baseline asm_matching/lint/literal-sizes.baseline.tsv
+//   node Redivivus/tools/lint/literal-sizes.mjs --write-baseline Redivivus/tools/lint/literal-sizes.baseline.tsv
 //       after a change that lowered counts, so the lower numbers become the new ceiling
 // root defaults to the current directory; scans root/Source, root/Redivivus and root/3rdparty
 // (the vendored code the oracle compiles: crashy, zlib, blast, Storm's PKWARE; not test or

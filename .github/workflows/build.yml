@@ -3,9 +3,9 @@ name: build
 on:
   push:
     branches: [main]
-    paths-ignore: ['**.md', '.recomp.json', 'progress/**', '.github/workflows/progress.yml']
+    paths-ignore: ['**.md', '.recomp.json']
   pull_request:
-    paths-ignore: ['**.md', '.recomp.json', 'progress/**', '.github/workflows/progress.yml']
+    paths-ignore: ['**.md', '.recomp.json']
   workflow_dispatch:
 
 # A newer push makes an older build of the same ref pointless.
@@ -25,7 +25,7 @@ jobs:
         with:
           node-version: 22
       - name: Literal sizes stay at or below the baseline
-        run: node asm_matching/lint/literal-sizes.mjs --baseline asm_matching/lint/literal-sizes.baseline.tsv
+        run: node Redivivus/tools/lint/literal-sizes.mjs --baseline Redivivus/tools/lint/literal-sizes.baseline.tsv
 
   mingw-i686:
     runs-on: ubuntu-24.04
