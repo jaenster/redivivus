@@ -890,7 +890,7 @@ static inline int GetDiabloSpawnLightIntensity(char * pRed, char * pGreen, char 
 }
 
 int __stdcall GetDenOfEvilLightIntensity(uint8_t * pRed, uint8_t * pGreen, uint8_t * pBlue) {
-    float fVar1;
+    float fSinValue;
     int nTimerTick;
     if (::DenOfEvilLight) {
       return 0;
@@ -908,8 +908,8 @@ int __stdcall GetDenOfEvilLightIntensity(uint8_t * pRed, uint8_t * pGreen, uint8
         return 0x50;
       }
 
-      fVar1 = Fog::MathSinTableF32GetOffset(nTimerTick * 0x80 / 0x1e);
-      return (int)(fVar1 * 80.0);
+      fSinValue = Fog::MathSinTableF32GetOffset(nTimerTick * 0x80 / 0x1e);
+      return (int)(fSinValue * 80.0);
     }
 
     return 0;
@@ -929,9 +929,9 @@ int __fastcall RoomGetLevelLightColor(D2RoomStrc * pRoom, char * pRed, char * pG
       return gRoomLightPulse.nLightPulseIntensity;
     }
 
-    int iVar1;
-    iVar1 = GetDenOfEvilLightIntensity((uint8_t*)pRed, (uint8_t*)pGreen, (uint8_t*)pBlue);
-    return iVar1;
+    int nLightIntensity;
+    nLightIntensity = GetDenOfEvilLightIntensity((uint8_t*)pRed, (uint8_t*)pGreen, (uint8_t*)pBlue);
+    return nLightIntensity;
 }
 
 // 1.14d mac: 0007fc76
@@ -1750,8 +1750,8 @@ static void __stdcall sMonsterThinkBehavior(D2UnitStrc * pUnit, D2UnitStrc * pTa
       return;
     }
 
-    uint32_t uVar1 = sCheckIfUnitPositionsMatch(pUnit, pTarget);
-    if (uVar1) {
+    uint32_t bUnitPositionsMatch = sCheckIfUnitPositionsMatch(pUnit, pTarget);
+    if (bUnitPositionsMatch) {
       sSendMonsterAttackMessage(pUnit);
       return;
     }
