@@ -317,23 +317,35 @@ and publisher record.
 ## What the source tree still lacks
 
 The identical file is a result of this experiment. The source tree is
-its largest input, and the following inputs are still outside it. Each
-row is a candidate for a later change to the tree or to its ordinary
-build.
+its largest input. This section lists every other input, so that each
+can be judged on its own.
 
-| Input | Where it comes from now |
+### Inputs that were never source
+
+These are outside the tree because they were outside Blizzard's source
+as well: vendor files and the release's own identifiers. Built from the
+named files, their parts of the image are identical.
+
+| Input | Where it comes from |
 |---|---|
-| Link order and addresses of functions, data and zero-filled storage | The reference's function and data maps, applied with `/ORDER` and section names by [layout.py](layout.py), [coff.py](coff.py), [initialized.py](initialized.py), [zerofill.py](zerofill.py), [constants.py](constants.py), [exception_order.py](exception_order.py) and [import_order.py](import_order.py). The ordinary module-order link in `native/` has 7.8% of the file's positions. |
-| One call to the palette converter | [palette.py](palette.py) resolves the call in `BuildAllPaletteTables` to the shared converter in the object copy. The tree calls a private copy with the opposite loop direction. |
-| Six widget destructors | [widgets.py](widgets.py) compiles them as members of a genuine virtual base. |
-| The crashy units | [crashy.py](crashy.py) rebuilds the combined units with the shared debug lock. |
-| Functions outside the game census | [tokens.cpp](tokens.cpp), [directory.cpp](directory.cpp), [message_list.cpp](message_list.cpp) and [compare_bytes.inl](compare_bytes.inl) in D2Hell. [report.cpp](report.cpp) for one type descriptor. |
-| The sixteen compression routines | The builder's own `IMPLODE.LIB`. The C++ control in [pkware.inl](pkware.inl) and [pkware_writer.inl](pkware_writer.inl) does not reproduce their bytes. |
-| Data with no definition in the tree | [tables.py](tables.py) (zlib notices, audio interface IDs and game ID arrays), [curves.py](curves.py) (five 256-entry tables at `007420d8`), [records.py](records.py) and [queue_form.cpp](queue_form.cpp) (ATL parser constants, an unused form record, crash report labels), [metadata.py](metadata.py) and [types.cpp](types.cpp) (type records for classes whose names or virtual tables are separate in the sources). |
-| Names and owners | [renames.tsv](renames.tsv) for 104 symbols, [owners.tsv](owners.tsv) for 32 global fragments and [sdk-guids.tsv](sdk-guids.tsv) for 84 SDK identifiers. |
-| Historical tool inputs | The KB971090 runtime, the zlib 1.2.8 C release, the period SDK import libraries and the library grouping in the four `historical_*.py` modules. |
-| Icons, version record, manifest and export names | The 1.14c update through [release_interface.py](release_interface.py). |
-| Link time, debug identifier, checksum and signature | Copied from the release by the [archival reconstruction](#archival-reconstruction). A new link cannot produce these 6,154 bytes. |
+| The sixteen compression routines | The builder's own `IMPLODE.LIB` from the PKWARE Data Compression Library. [pkware.inl](pkware.inl) and [pkware_writer.inl](pkware_writer.inl) are a C++ control only. |
+| C runtime, zlib and import libraries | The KB971090 runtime, the zlib 1.2.8 C release and the period SDK libraries, placed by the four `historical_*.py` modules. |
+| Link time, debug identifier, checksum and signature | Copied from the release by the optional [archival reconstruction](#archival-reconstruction). A new link cannot produce these 6,154 bytes. `--no-archive` leaves the step out, and the unsigned link is always kept. |
+
+### Steps that stand in for missing source
+
+Each row is a candidate for a later change to the tree.
+
+| Step | What it does now | What the tree would need |
+|---|---|---|
+| One call to the palette converter | [palette.py](palette.py) resolves the call in `BuildAllPaletteTables` to the shared converter in the object copy. The tree calls a private copy with the opposite loop direction, chosen for the caller's argument order. | The original loads ECX before EDX for its single call to `00604df0`. A direct `__fastcall` call loads EDX first. About 250 file-local forms of the converter made VC8 choose other registers than the original's. The source form is unknown. |
+| Six widget destructors | [widgets.py](widgets.py) compiles them as members of a genuine virtual base and renames the results. | The widget classes as real C++ classes with virtual destructors and compiler-made tables, in place of the hand-written table arrays. |
+| The crashy units | [crashy.py](crashy.py) rebuilds five units with one shared lock class, reordered lookups and inline helpers that fix the unwind table order. | The lock constructor and destructor at `00401a40` and `00401a60` as members of one class. The reordering and helpers could move as they are. |
+| Functions outside the game census | [tokens.cpp](tokens.cpp), [directory.cpp](directory.cpp), [message_list.cpp](message_list.cpp) and [compare_bytes.inl](compare_bytes.inl) in D2Hell. [report.cpp](report.cpp) for one type descriptor. | The same functions in the tree, with entries in the function map. |
+| Data with no definition in the tree | [tables.py](tables.py) (zlib notices, audio interface IDs and game ID arrays), [curves.py](curves.py) (five 256-entry tables at `007420d8`), [records.py](records.py) and [queue_form.cpp](queue_form.cpp) (ATL parser constants, an unused form record, crash report labels), [metadata.py](metadata.py) and [types.cpp](types.cpp) (type records for classes whose names or virtual tables are separate in the sources). | Definitions beside their neighbors, as was done for the Warden block. |
+| Names and owners | [renames.tsv](renames.tsv) for 104 symbols, [owners.tsv](owners.tsv) for 32 global fragments and [sdk-guids.tsv](sdk-guids.tsv) for 84 SDK identifiers. | The current names in the evidence tables. |
+| Link order and addresses of functions, data and zero-filled storage | The function and data maps, applied with `/ORDER` and section names by [layout.py](layout.py), [coff.py](coff.py), [initialized.py](initialized.py), [zerofill.py](zerofill.py), [constants.py](constants.py), [exception_order.py](exception_order.py) and [import_order.py](import_order.py). The ordinary module-order link in `native/` has 7.8% of the file's positions. | The original's object and library order. The record cannot fully identify it. |
+| Icons, version record, manifest and export names | The 1.14c update through [release_interface.py](release_interface.py). | A resource script, manifest and export list in the tree. The icon images are Blizzard's and stay outside. |
 
 ## How to audit the layout
 
