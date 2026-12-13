@@ -201,7 +201,7 @@ namespace D2Client::Source::ClientEngine {
 
 // 1.14d mac: 0008024f
 void __stdcall QuestEventCairnStonesPortal() {
-    D2MissilesTxt* pDVar1;
+    D2MissilesTxt* pMissilesTxt;
     D2UnitStrc* pUnit = UNIT::Player::UnitGetControlUnit();
     if (!pUnit) {
       return;
@@ -221,13 +221,13 @@ void __stdcall QuestEventCairnStonesPortal() {
     int32_t nY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit_00);
     UNIT::Missile::CastAttack(pUnit, MISSILE_Cairnstones, nX, nY, SKILL_Attack, 1);
     if (D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize <= 0x120) {
-      pDVar1 = 0;
+      pMissilesTxt = 0;
     } else {
-      pDVar1 = D2Common::ITEMS::Items::sgptDataTable->pTxtMissiles + 0x120;
+      pMissilesTxt = D2Common::ITEMS::Items::sgptDataTable->pTxtMissiles + 0x120;
     }
 
-    int32_t nMissileParam1 = pDVar1->Param1;
-    UI::CmdTbl::InitKeyConfigUI(nMissileParam1, (int)pDVar1->Range + nMissileParam1 * -2, nMissileParam1, LEVEL_StonyField, 1);
+    int32_t nMissileParam1 = pMissilesTxt->Param1;
+    UI::CmdTbl::InitKeyConfigUI(nMissileParam1, (int)pMissilesTxt->Range + nMissileParam1 * -2, nMissileParam1, LEVEL_StonyField, 1);
 }
 
 // 1.14d mac: 0007fcd4
