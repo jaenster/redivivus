@@ -9154,12 +9154,12 @@ void __stdcall InputCubeLeftClick(D2UIMouseMsgStrc * pMsg) {
     bInRange = Panel::CalcBeltSlotIndex(pMsg);
     if (bInRange == 1) {
       gbTradeConfirmationPending = 0;
-      gbInventoryDragInProgress = 0;
-      gbInvCubePageOpen = 0;
-      gbInvCubeTransmuteClicked = 0;
-      gbInvCubePageOpen2 = 0;
-      gbInvCubeWithdrawClicked = 0;
       gShopTradeUIState = 0;
+      gbInvCubePageOpen = 0;
+      gbInvCubePageOpen2 = 0;
+      gbInventoryDragInProgress = 0;
+      gbInvCubeTransmuteClicked = 0;
+      gbInvCubeWithdrawClicked = 0;
       return;
     }
 
@@ -9204,9 +9204,9 @@ void __stdcall InputCubeLeftClick(D2UIMouseMsgStrc * pMsg) {
     if (!pMsg->bHandled) {
       sHandleHighResDropClick(nY, pMsg, nX);
     }
-    gbInvCubeWithdrawClicked = 0;
-    gbInvCubeTransmuteClicked = 0;
     gbInventoryDragInProgress = 0;
+    gbInvCubeTransmuteClicked = 0;
+    gbInvCubeWithdrawClicked = 0;
 }
 
 // 1.14d mac: 000ba313
