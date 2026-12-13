@@ -1460,7 +1460,7 @@ draw:
 
 void __stdcall SkilltreeDrawBackground() {
     // Static local variables (originally global data)
-    static int gaSpellSelTabHighlightX[21] = {
+    static int gaSpellSelTabHighlightX[22] = {
     0x0,
     -0x95,
     -0xdc,
@@ -1481,7 +1481,8 @@ void __stdcall SkilltreeDrawBackground() {
     -0x95,
     -0x95,
     -0xdc,
-    -0x95
+    -0x95,
+    -0x131
 }; D2_STATIC_GUARD(gaSpellSelTabHighlightX, "D2Client::UI::SpellSel::SkilltreeDrawBackground::gaSpellSelTabHighlightX");
 
     D2GfxDataStrc sGfxData;
