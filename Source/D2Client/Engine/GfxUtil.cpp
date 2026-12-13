@@ -479,7 +479,7 @@ uint32_t __fastcall IsDC6BlockOnScreen(DC6Block * pDC6Block, int32_t nDrawX, int
 
 // @sourcefile .\ENGINE\GfxUtil.cpp
 static void sSetItemGfxFile(D2GfxDataStrc * pGfxData, D2UnitStrc * pUnit) {
-    int iVar1;
+    int nItemFileIndex;
     D2UniqueItemsTxt* pUniqueItemsTxtFlippy;
     D2SetItemsTxt* pSetItemsTxtFlippy;
     char* szGfxFile;
@@ -540,13 +540,13 @@ static void sSetItemGfxFile(D2GfxDataStrc * pGfxData, D2UnitStrc * pUnit) {
     pGfxData->szFilename = pItemsTxt->szFlippyFile;
     nQuality2 = D2Common::ITEMS::Items::GetItemQuality(pUnit);
     if (nQuality2 == 7) {
-      iVar1 = D2Common::ITEMS::Items::GetItemDataFileIndex(pUnit);
-      if (iVar1 < 0) {
+      nItemFileIndex = D2Common::ITEMS::Items::GetItemDataFileIndex(pUnit);
+      if (nItemFileIndex < 0) {
         return;
       }
 
-      iVar1 = D2Common::ITEMS::Items::GetItemDataFileIndex(pUnit);
-      pUniqueItemsTxtFlippy = D2Common::DATATBLS::ItemTbls::InvGetUniqueItemsTxtLine(iVar1);
+      nItemFileIndex = D2Common::ITEMS::Items::GetItemDataFileIndex(pUnit);
+      pUniqueItemsTxtFlippy = D2Common::DATATBLS::ItemTbls::InvGetUniqueItemsTxtLine(nItemFileIndex);
       if (!pUniqueItemsTxtFlippy) {
         return;
       }
@@ -558,8 +558,8 @@ static void sSetItemGfxFile(D2GfxDataStrc * pGfxData, D2UnitStrc * pUnit) {
         return;
       }
 
-      iVar1 = D2Common::ITEMS::Items::GetItemDataFileIndex(pUnit);
-      pSetItemsTxtFlippy = D2Common::DATATBLS::ItemTbls::GetSetItemsLine(iVar1);
+      nItemFileIndex = D2Common::ITEMS::Items::GetItemDataFileIndex(pUnit);
+      pSetItemsTxtFlippy = D2Common::DATATBLS::ItemTbls::GetSetItemsLine(nItemFileIndex);
       if (!pSetItemsTxtFlippy) {
         return;
       }
