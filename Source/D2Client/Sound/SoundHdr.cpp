@@ -720,8 +720,8 @@ void __stdcall Shutdown2() {
       nTxtSoundsSize = 0;
     }
 
-    gnSoundIdRangeMax = 0;
     gpSoundHdrGlobal = 0;
+    gnSoundIdRangeMax = 0;
 }
 
 // 1.14d mac: 0009525a
