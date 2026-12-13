@@ -530,13 +530,13 @@ D2UnitStrc * __fastcall GetRevivableTarget(D2UnitStrc * pUnit) {
       return nullptr;
     }
 
-    uint32_t uVar2 = D2Common::Skills::D2CheckIfCorpseIsConsumable(pUnit_00, 0);
-    if (!uVar2) {
+    uint32_t bConsumable = D2Common::Skills::D2CheckIfCorpseIsConsumable(pUnit_00, 0);
+    if (!bConsumable) {
       return nullptr;
     }
 
-    int iVar3 = UNIT::Monster::CanBeConverted(pUnit_00);
-    return iVar3 ? (D2UnitStrc*)pUnit_00 : nullptr;
+    int bConvertible = UNIT::Monster::CanBeConverted(pUnit_00);
+    return bConvertible ? (D2UnitStrc*)pUnit_00 : nullptr;
 }
 
 // Client start-function for Necromancer Revive. Validates that the confirmed target is a revivable, consumable, convertible monster, then selects a missile type from the skill txt (cltmissilea/b/c) based on the monster's overlayHeight size class (1=medium, 3=large). Launches the selected missile with the corpse as target. Returns 1 on success, 0 if any check fails.
