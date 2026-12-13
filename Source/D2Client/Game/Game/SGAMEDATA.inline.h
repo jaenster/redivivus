@@ -33,8 +33,8 @@
 #ifndef D2_SELECTANY
 #if defined(_MSC_VER)
 #define D2_SELECTANY __declspec(selectany)
-#elif defined(__APPLE__)
-// Mach-O has no selectany; a weak definition is coalesced the same way.
+#elif defined(__APPLE__) || (defined(__GNUC__) && !defined(__clang__) && !defined(_WIN32))
+// Mach-O has no selectany, nor has GCC on ELF; a weak definition is coalesced the same way.
 #define D2_SELECTANY __attribute__((weak))
 #else
 #define D2_SELECTANY __attribute__((selectany))

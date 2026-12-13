@@ -28,6 +28,17 @@ option(REDIVIVUS_SERVER
 # decompiled code reads signed counts and offsets through char (the RLE blitters' runs, ...).
 add_compile_options(-fsigned-char)
 
+# The compiler's own flags: clang (cmake/linux-clang.cmake) takes the macOS build's, GCC
+# (cmake/linux-gcc.cmake) the nearest it has - no Pascal strings (only Mac-only code uses them)
+# and no -Wshorten-64-to-32.
+if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
+    set(D2_LINUX_CC_FLAGS -Wno-write-strings -fmax-errors=0)
+    set(D2_LINUX_SHORTEN_FLAGS)
+else()
+    set(D2_LINUX_CC_FLAGS -fpascal-strings -Wno-writable-strings -ferror-limit=0)
+    set(D2_LINUX_SHORTEN_FLAGS -Wshorten-64-to-32)
+endif()
+
 if(CMAKE_SYSTEM_PROCESSOR MATCHES "^(aarch64|arm64)$")
     set(D2_LINUX_ARCH ARM64)
     set(_d2_arch_flags -DD2_ARCH_ARM64=1)
@@ -93,10 +104,10 @@ function(d2_modern_game_setup _target)
     endif()
     target_compile_options(${_target} PRIVATE
         ${_d2_arch_flags}
-        -g -fwrapv -fpascal-strings
-        -Wshorten-64-to-32 -Wno-ignored-attributes -Wno-writable-strings -Wno-deprecated-declarations
+        -g -fwrapv ${D2_LINUX_CC_FLAGS}
+        ${D2_LINUX_SHORTEN_FLAGS} -Wno-ignored-attributes -Wno-deprecated-declarations
         "SHELL:-include ${CMAKE_SOURCE_DIR}/Source/D2Headers/d2_platform.h"
-        -Werror=implicit-function-declaration -ferror-limit=0)
+        -Werror=implicit-function-declaration)
 endfunction()
 
 add_library(d2_modern_objs OBJECT EXCLUDE_FROM_ALL ${D2_MODERN_SOURCES})
@@ -131,7 +142,7 @@ function(d2_win32posix_setup _target)
     target_include_directories(${_target} PRIVATE "${CMAKE_SOURCE_DIR}")
     target_compile_definitions(${_target} PRIVATE ${D2_LINUX_DEFS} D2_TARGET_CLIENT=1)
     target_compile_options(${_target} PRIVATE ${_d2_arch_flags}
-        -g -fwrapv -fpascal-strings -Wshorten-64-to-32 -Wno-ignored-attributes -Wno-writable-strings
+        -g -fwrapv ${D2_LINUX_CC_FLAGS} ${D2_LINUX_SHORTEN_FLAGS} -Wno-ignored-attributes
         -Wno-deprecated-declarations -Werror=implicit-function-declaration)
 endfunction()
 

@@ -524,6 +524,9 @@ error:
 }
 #endif
 
+// The module walk and the symbol load read the Windows module list; only the Windows crash
+// path (below) calls them, and their static guard bytes would keep them in a POSIX link.
+#if defined(_WIN32)
 static D2FogModuleNodeStrc * __stdcall sEnumAndLogModules(HANDLE hProcess, uint32_t dwProcessId) {
     D2FogModuleNodeStrc* pModuleListHead = EnumModulesToolhelp32(dwProcessId);
     if (!pModuleListHead) {
@@ -536,6 +539,7 @@ static D2FogModuleNodeStrc * __stdcall sEnumAndLogModules(HANDLE hProcess, uint3
 
     return pModuleListHead;
 }
+#endif
 
 D2_INLINE D2FogModuleNodeStrc * __fastcall FindModuleContainingAddress(uintptr_t nAddress, D2FogModuleNodeStrc * pModuleList) {
     for (D2FogModuleNodeStrc* pModule = pModuleList; pModule; pModule = pModule->pNext) {
@@ -635,6 +639,7 @@ void __fastcall DumpAnnotatedStackMemory(HANDLE hSymHandle, CONTEXT * pContext, 
 }
 #endif
 
+#if defined(_WIN32)
 static D2FogModuleNodeStrc * __stdcall sLoadSymbolsForAllModules(HANDLE hProcess, uint32_t dwProcessId) {
     // Static local variables (originally global data)
     static uint32_t gnSymbolLoadState; D2_STATIC_GUARD_BSS(gnSymbolLoadState, "Fog::Debug::sLoadSymbolsForAllModules::gnSymbolLoadState");
@@ -675,6 +680,7 @@ static D2FogModuleNodeStrc * __stdcall sLoadSymbolsForAllModules(HANDLE hProcess
 
     return pModuleListHead;
 }
+#endif
 
 // 1.14d mac: 002ef35f
 BOOL __fastcall FileToolsGetExecutableFolderPath(LPSTR lpFilename, DWORD nSize) {

@@ -48,6 +48,15 @@ extern "C" void* _AddressOfReturnAddress(void);
 #  define __builtin_frame_address(level) ((void*)((char*)_AddressOfReturnAddress() - sizeof(void*)))
 #  define __builtin_alloca _alloca
 #endif
+// GCC off Windows (cmake/linux-gcc.cmake): clang takes the Microsoft calling-convention keywords
+// on every target and ignores them where they mean nothing; GCC has no such keywords. On x86_64
+// and arm64 there is one convention, so they are spelled as nothing.
+#if defined(__GNUC__) && !defined(__clang__) && !defined(_WIN32) && !defined(__i386__)
+#  define __cdecl
+#  define __stdcall
+#  define __fastcall
+#  define __thiscall
+#endif
 // The tree declares `typedef int _EXCEPTION_DISPOSITION` (d2_enums.h); the CRT's excpt.h
 // declares an enum of that tag. The CRT's is renamed while the system headers are read.
 #if defined(_MSC_VER) && _MSC_VER >= 1900

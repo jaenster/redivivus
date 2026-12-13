@@ -25,10 +25,10 @@ function(d2_linux_server_setup _target)
     target_compile_definitions(${_target} PRIVATE ${D2_LINUX_DEFS} D2_TARGET_SERVER=1)
     target_compile_options(${_target} PRIVATE
         ${_d2_arch_flags}
-        -g -fwrapv -fpascal-strings
-        -Wno-ignored-attributes -Wno-writable-strings -Wno-deprecated-declarations
+        -g -fwrapv ${D2_LINUX_CC_FLAGS}
+        -Wno-ignored-attributes -Wno-deprecated-declarations
         "SHELL:-include ${CMAKE_SOURCE_DIR}/Source/D2Headers/d2_platform.h"
-        -Werror=implicit-function-declaration -ferror-limit=0)
+        -Werror=implicit-function-declaration)
 endfunction()
 
 set(D2_LINUX_SERVER_LIBRARIES)
