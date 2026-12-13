@@ -64,48 +64,19 @@ typedef int (__fastcall *D2PathTypeFunc)(D2PathTypeArg * pPathTypeArg);
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
 
-static int gaPathDirectionStepDeltas[41] = {
-    0x0,
-    0x1,
-    0x1,
-    0x1,
-    0x1,
-    -0x1,
-    -0x1,
-    -0x1,
-    -0x1,
-    0x0,
-    0x1,
-    0x1,
-    0x1,
-    0x1,
-    -0x1,
-    -0x1,
-    -0x1,
-    0x0,
-    0x0,
-    0x0,
-    0x1,
-    0x1,
-    0x1,
-    -0x1,
-    -0x1,
-    0x0,
-    0x0,
-    0x0,
-    0x0,
-    0x0,
-    0x1,
-    0x1,
-    -0x1,
-    0x0,
-    0x0,
-    0x0,
-    0x0,
-    0x0,
-    0x0,
-    0x0,
-    0x1
+// The step toward a delta (dx, dy), each in -4..4: entry 40 + dx + 9 * dy is the x step and entry
+// 40 + dy + 9 * dx the y step. 81 dwords from 006eb3f0; the asm indexes from the centre, 006eb490
+// (sExtendPathEndpoint 006480b4, 006480c0), with offsets -40..+40.
+static int gaPathDirectionStepDeltas[81] = {
+    -1,  0,  0,  0,  0,  0,  0,  0,  1,
+    -1, -1,  0,  0,  0,  0,  0,  1,  1,
+    -1, -1, -1,  0,  0,  0,  1,  1,  1,
+    -1, -1, -1, -1,  0,  1,  1,  1,  1,
+    -1, -1, -1, -1,  0,  1,  1,  1,  1,
+    -1, -1, -1, -1,  0,  1,  1,  1,  1,
+    -1, -1, -1,  0,  0,  0,  1,  1,  1,
+    -1, -1,  0,  0,  0,  0,  0,  1,  1,
+    -1,  0,  0,  0,  0,  0,  0,  0,  1
 }; D2_STATIC_GUARD(gaPathDirectionStepDeltas, "gaPathDirectionStepDeltas");
 
 
@@ -120,6 +91,8 @@ static int gaPathDirectionStepDeltas[41] = {
 #ifndef D2_NEW_POOL_AT
 #define D2_NEW_POOL_AT(pPool, T, szFile, nLine) ((T*)D2_ALLOC_POOL_AT((pPool), sizeof(T), (szFile), (nLine)))
 #endif
+// Only entries 0-3 are read; Ghidra's int[6] runs into gaPathDirectionStepDeltas, whose first
+// dword (006eb3f0) is the -1 here.
 static int gaUnitTypeInteractSizes[6] = { 0x0, 0x1, 0x1, 0x2, 0x0, -0x1 }; D2_STATIC_GUARD(gaUnitTypeInteractSizes, "gaUnitTypeInteractSizes");
 static uint8_t DIFFDIRECTIONS[256] = {
     0x0,
@@ -422,8 +395,8 @@ void __fastcall CheckPathPointsInRoom(D2DynamicPathStrc * pPath) {
 }
 
 static void __stdcall sGetTargetCoordinates(int32_t nDirIndex, int32_t * pnOutX, int32_t * pnOutY, int32_t nStepIndex) {
-    *pnOutY = gaPathDirectionStepDeltas[nDirIndex + nStepIndex * 9];
-    *pnOutX = gaPathDirectionStepDeltas[nStepIndex + nDirIndex * 9];
+    *pnOutY = (&gaPathDirectionStepDeltas[40])[nDirIndex + nStepIndex * 9];
+    *pnOutX = (&gaPathDirectionStepDeltas[40])[nStepIndex + nDirIndex * 9];
 }
 
 // sExtendPathEndpoint - Nudges a path endpoint further in the direction of movement, stepping up to 5 subtiles as long as no collision is encountered. Used to extend paths past obstacles for smoother movement.
@@ -439,8 +412,8 @@ static void sExtendPathEndpoint(D2PathTypeArg * pPathData)
       int nX = pPathData->tTargetCoord.nX;
       int32_t nCollisionPattern = pPathData->nCollisionPattern;
       int32_t nCollisionMask = pPathData->nCollisionMask;
-      int nOffsetX = gaPathDirectionStepDeltas[nDeltaX + nDeltaY * 9];
-      int nOffsetY = gaPathDirectionStepDeltas[nDeltaY + nDeltaX * 9];
+      int nOffsetX = (&gaPathDirectionStepDeltas[40])[nDeltaX + nDeltaY * 9];
+      int nOffsetY = (&gaPathDirectionStepDeltas[40])[nDeltaY + nDeltaX * 9];
       nY = pPathData->tTargetCoord.nY;
       int nDistance = nAbsDeltaX > nAbsDeltaY ? nAbsDeltaX : nAbsDeltaY;
       while (nDistance < 5) {

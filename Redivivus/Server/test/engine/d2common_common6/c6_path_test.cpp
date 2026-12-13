@@ -197,11 +197,9 @@ TEST_CASE("d2common: c6 path a player's blocked target steps aside and extends e
 }
 
 // The same toward the west (dx -2, dy +-1): x steps from entries 7 / -11 (-1), y from -17 / -19
-// (0). Our gaPathDirectionStepDeltas holds only the table's upper 41 entries (006eb490 on), so
-// a negative index reads before the array: OURS, out of bounds on every target; the Windows
-// table runs from 006eb3f0 (81 dwords, centre 006eb490).
-TEST_CASE("d2common: c6 path a player's blocked target steps aside and extends westward"
-          * doctest::may_fail()) {
+// (0). The negative indexes read the lower half of the table: 81 dwords from 006eb3f0, indexed
+// from its centre 006eb490.
+TEST_CASE("d2common: c6 path a player's blocked target steps aside and extends westward") {
     D2C_REQUIRE_WORLD();
     using namespace c6path;
     RestoresGround tAfter;
