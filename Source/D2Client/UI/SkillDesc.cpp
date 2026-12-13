@@ -1798,7 +1798,7 @@ static void __stdcall sDrawSingleNumber(int32_t nColorIdx, int32_t nScreenX, int
       D2Win::Src::D2WinFont::SetAndReturnLastFont(0);
     }
 
-    ui::DrawTextCentered(nScreenX + Inv::gnPanelOffsetX, Inv::gnPanelOffsetY + Inv::ScreenSizeY - 0x1e0 + nScreenY, Inv::gnPanelOffsetX + nScreenZ, wszNumTextW16, nColorIdx);
+    ui::DrawTextCentered(nScreenX + Inv::gnPanelOffsetX, Inv::ScreenSizeY + Inv::gnPanelOffsetY - 0x1e0 + nScreenY, Inv::gnPanelOffsetX + nScreenZ, wszNumTextW16, nColorIdx);
 }
 
 // 1.14d mac: 000e9010
