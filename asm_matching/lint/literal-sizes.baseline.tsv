@@ -23,6 +23,11 @@
 5	Redivivus/Server/test/engine/d2common/d2common_units2_test.cpp
 6	Redivivus/Server/test/engine/d2common/d2common_units_test.cpp
 3	Redivivus/Server/test/engine/d2common/d2common_world.h
+5	Redivivus/Server/test/engine/d2common_common6/c6_datatbls_test.cpp
+1	Redivivus/Server/test/engine/d2common_common6/c6_drlg_test.cpp
+1	Redivivus/Server/test/engine/d2common_common6/c6_dungeon_test.cpp
+1	Redivivus/Server/test/engine/d2common_common6/c6_monstertbls_test.cpp
+3	Redivivus/Server/test/engine/d2common_common6/c6_outplace_test.cpp
 1	Redivivus/Server/test/engine/d2game_items/inventory_test.cpp
 1	Redivivus/Server/test/engine/d2game_items2/drop_quality_test.cpp
 2	Redivivus/Server/test/engine/d2game_items2/objects_timers_test.cpp
