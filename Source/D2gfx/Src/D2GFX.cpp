@@ -166,7 +166,7 @@ void ResetViewportThunk() {
 }
 #endif
 
-int __stdcall Unknown1(int param_1, int param_2, int param_3) {
+int __stdcall Unknown1(int nValue1, int nValue2, int nValue3) {
     return 0;
 }
 
@@ -947,8 +947,8 @@ BOOL __stdcall BeginCutScene() {
       exit(-1);
     }
 
-    BOOL BVar1 = RENDERER_CurrentRenderedFunctions->nfpBeginCutScene();
-    return BVar1;
+    BOOL bResult = RENDERER_CurrentRenderedFunctions->nfpBeginCutScene();
+    return bResult;
 }
 
 // 1.14d mac: 002b5ed7
@@ -1232,8 +1232,8 @@ BOOL __stdcall EndScene() {
 }
 
 BOOL __stdcall GetBackBuffer(BYTE * pBuffer) {
-    BOOL BVar1 = RENDERER_CurrentRenderedFunctions->nfpGetBackBuffer(pBuffer);
-    return BVar1;
+    BOOL bResult = RENDERER_CurrentRenderedFunctions->nfpGetBackBuffer(pBuffer);
+    return bResult;
 }
 
 // 1.14d mac: 002b50a7
@@ -1313,8 +1313,8 @@ void __stdcall DrawPerspectiveImage(D2GfxDataStrc * pData, int32_t nPosX, int32_
 
 // 1.14d mac: 002b55d8
 BOOL __stdcall DrawImage(D2GfxDataStrc * pGfxData, int32_t nPositionX, int32_t nPositionY, int32_t dwGamma, DRAWMODE eDrawMode, D2GamePalShiftGreenBloodStrc * pPalette) {
-    BOOL BVar1 = RENDERER_CurrentRenderedFunctions->nfpDrawImage(pGfxData, nPositionX, nPositionY, dwGamma, eDrawMode, pPalette->abyRemap);
-    return BVar1;
+    BOOL bResult = RENDERER_CurrentRenderedFunctions->nfpDrawImage(pGfxData, nPositionX, nPositionY, dwGamma, eDrawMode, pPalette->abyRemap);
+    return bResult;
 }
 
 // 1.14d mac: 002b55f2
@@ -1363,16 +1363,16 @@ void __stdcall SetDefaultScaleFactor() {
 }
 
 int IncreaseScaleFactor() {
-    int iVar1 = gnD2GFX_RequestedScaleFactor;
+    int nScaleFactor = gnD2GFX_RequestedScaleFactor;
     if (gnD2GFX_RequestedScaleFactor < 0x200) {
-      iVar1 = gnD2GFX_RequestedScaleFactor + 0x20;
-      gnD2GFX_RequestedScaleFactor = iVar1;
-      if (iVar1 > 0x200) {
+      nScaleFactor = gnD2GFX_RequestedScaleFactor + 0x20;
+      gnD2GFX_RequestedScaleFactor = nScaleFactor;
+      if (nScaleFactor > 0x200) {
         gnD2GFX_RequestedScaleFactor = 0x200;
       }
     }
 
-    return iVar1;
+    return nScaleFactor;
 }
 
 int DecreaseScaleFactor() {
