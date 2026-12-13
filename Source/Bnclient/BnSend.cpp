@@ -616,7 +616,7 @@ void __fastcall StoreUserProfileData(uint8_t * pbProfileData, uint32_t nDataSize
     }
 
     uint32_t* pHostShortField = (uint32_t*)((char*)gpBNetWriteUserData + 0x18);
-    u_short wNetShort = htons(*(u_short*)((char*)gpBNetWriteUserData + 0x18));
+    u_short wNetShort = ntohs(*(u_short*)((char*)gpBNetWriteUserData + 0x18));
     *pHostShortField = (uint32_t)wNetShort;
 }
 
