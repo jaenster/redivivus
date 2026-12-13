@@ -424,14 +424,14 @@ void __fastcall NormalizeItemMode(D2UnitStrc * pUnitStrc, uint32_t * pnMode) {
 // NOTE: Register param types inferred (medium confidence): pUnitStrc (ECX): D2UnitStrc *, pInventory (EDX): D2InventoryStrc *
 // 1.14d mac: 00069e0d
 void __fastcall GetArmorAppearanceFromTorso(D2UnitStrc * pUnitStrc, D2InventoryStrc * pInventory, BOOL bCheckBroken, uint8_t * pOutAppearance) {
-    BOOL BVar1;
+    BOOL bNotBrokenNotDisabled;
     uint32_t nItemClassId;
     if (!pInventory) {
       return;
     }
 
     D2UnitStrc* pTorsoItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, 3);
-    if (!bCheckBroken && (BVar1 = D2Common::ITEMS::Items::CheckIfItemIsNotBrokenAndNotDisabled(pTorsoItem) , BVar1 != 0)) {
+    if (!bCheckBroken && (bNotBrokenNotDisabled = D2Common::ITEMS::Items::CheckIfItemIsNotBrokenAndNotDisabled(pTorsoItem) , bNotBrokenNotDisabled != 0)) {
       D2ItemsTxt* pItemsTxt;
       if (!pTorsoItem) {
         nItemClassId = -1;
@@ -949,7 +949,7 @@ BOOL __fastcall GetEtherealTransparency(D2UnitStrc * pUnit, int32_t nComponent, 
     D2UnitStrc* pItem;
     D2UnitStrc* pCarriedItem;
     int nPlayerFade;
-    D2UnitStrc* pDVar1;
+    D2UnitStrc* pValue;
     D2InventoryStrc* pInventory;
     eD2UnitType eUnitType = Source::ClientEngine::GetEffectiveUnitType(pUnit);
     switch (eUnitType) {
@@ -1015,10 +1015,10 @@ BOOL __fastcall GetEtherealTransparency(D2UnitStrc * pUnit, int32_t nComponent, 
     if (eUnitType != UNIT_PLAYER) {
       return 0;
     }
-    if (!pUnit || !FlagBit_D2UnitStrc_eUnitFlagsEx_3(pUnit) || (_bIsEthereal = D2Common::DATATBLS::ItemStats::CheckUnitHasStateFlagIndex(pUnit, 0x25) , !_bIsEthereal || (pDVar1 = UNIT::CUnit::MissileGetOwnerUnit(pUnit) , !pDVar1))) {
+    if (!pUnit || !FlagBit_D2UnitStrc_eUnitFlagsEx_3(pUnit) || (_bIsEthereal = D2Common::DATATBLS::ItemStats::CheckUnitHasStateFlagIndex(pUnit, 0x25) , !_bIsEthereal || (pValue = UNIT::CUnit::MissileGetOwnerUnit(pUnit) , !pValue))) {
       pInventory = pUnit->pInventory;
     } else {
-      pInventory = pDVar1->pInventory;
+      pInventory = pValue->pInventory;
     }
     if (!pInventory) {
       return 0;
@@ -1027,9 +1027,9 @@ BOOL __fastcall GetEtherealTransparency(D2UnitStrc * pUnit, int32_t nComponent, 
     switch (nComponent) {
       case 5:
         {
-          pDVar1 = D2Common::INVENTORY::Inventory::FindWornItemByType(pInventory, 5);
-          if (pDVar1) {
-            _bIsEthereal = D2Common::ITEMS::Items::CheckItemFlag(pDVar1, ITEMFLAG_ETHEREAL, 0x611, ".\\ENGINE\\GfxUtil.cpp");
+          pValue = D2Common::INVENTORY::Inventory::FindWornItemByType(pInventory, 5);
+          if (pValue) {
+            _bIsEthereal = D2Common::ITEMS::Items::CheckItemFlag(pValue, ITEMFLAG_ETHEREAL, 0x611, ".\\ENGINE\\GfxUtil.cpp");
             if (_bIsEthereal) {
               *pOutTransTable = 1;
               return 1;
@@ -1040,9 +1040,9 @@ BOOL __fastcall GetEtherealTransparency(D2UnitStrc * pUnit, int32_t nComponent, 
         }
       case 6:
         {
-          pDVar1 = D2Common::INVENTORY::Inventory::FindWornItemByType(pInventory, 6);
-          if (pDVar1) {
-            _bIsEthereal = D2Common::ITEMS::Items::CheckItemFlag(pDVar1, ITEMFLAG_ETHEREAL, 0x61c, ".\\ENGINE\\GfxUtil.cpp");
+          pValue = D2Common::INVENTORY::Inventory::FindWornItemByType(pInventory, 6);
+          if (pValue) {
+            _bIsEthereal = D2Common::ITEMS::Items::CheckItemFlag(pValue, ITEMFLAG_ETHEREAL, 0x61c, ".\\ENGINE\\GfxUtil.cpp");
             if (_bIsEthereal) {
               *pOutTransTable = 1;
               return 1;
@@ -1053,9 +1053,9 @@ BOOL __fastcall GetEtherealTransparency(D2UnitStrc * pUnit, int32_t nComponent, 
         }
       case 7:
         {
-          pDVar1 = D2Common::INVENTORY::Inventory::FindWornItemByType(pInventory, 7);
-          if (pDVar1) {
-            _bIsEthereal = D2Common::ITEMS::Items::CheckItemFlag(pDVar1, ITEMFLAG_ETHEREAL, 0x627, ".\\ENGINE\\GfxUtil.cpp");
+          pValue = D2Common::INVENTORY::Inventory::FindWornItemByType(pInventory, 7);
+          if (pValue) {
+            _bIsEthereal = D2Common::ITEMS::Items::CheckItemFlag(pValue, ITEMFLAG_ETHEREAL, 0x627, ".\\ENGINE\\GfxUtil.cpp");
             if (_bIsEthereal) {
               *pOutTransTable = 2;
               return 1;
