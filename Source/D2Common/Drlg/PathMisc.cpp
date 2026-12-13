@@ -688,8 +688,16 @@ int32_t __fastcall BuildCircularPathPoints(D2DynamicPathStrc * pStaticPath, D2Se
       nRadius += 0x2580;
       nAngle += 16;
       const float fRadius = (float)nRadius;
+#if D2_ARCH_X86
       const uint32_t nX = (uint32_t)(Fog::MathSinTableF32GetOffset(nAngle) * fRadius) + tCenter.x;
       const uint32_t nY = (uint32_t)(Fog::MathSinTableF32Get(nAngle) * fRadius) + tCenter.y;
+#else
+      // The asm converts through a 64-bit `fistp qword` (0067a1ac, 0067a1dd) and keeps the low
+      // dword, so a negative offset wraps. A float-to-unsigned conversion of a negative value
+      // is undefined; arm64 gives 0, which folds half the circle onto the centre.
+      const uint32_t nX = (uint32_t)(int64_t)(Fog::MathSinTableF32GetOffset(nAngle) * fRadius) + tCenter.x;
+      const uint32_t nY = (uint32_t)(int64_t)(Fog::MathSinTableF32Get(nAngle) * fRadius) + tCenter.y;
+#endif
       if ((uint16_t)(nX >> 16) != (uint16_t)((uint32_t)tPrev.x >> 16) || (nY >> 16) != (uint16_t)((uint32_t)tPrev.y >> 16)) {
         tPrev.x = nX;
         tPrev.y = nY;
