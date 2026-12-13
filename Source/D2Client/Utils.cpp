@@ -26,13 +26,13 @@ void __fastcall AnimOnSkillCast(D2UnitStrc * pUnit, D2UnitStrc * pTargetUnit) {
 }
 
 float __stdcall SqrtFloat(float fInput) {
-    long double fVar1 = sqrt((double)fInput);
-    return (float)fVar1;
+    long double fSqrt = sqrt((double)fInput);
+    return (float)fSqrt;
 }
 
 float CIsqrtThunk(float fValue) {
-    long double fVar1 = sqrt((double)fValue);
-    return (float)fVar1;
+    long double fSqrt = sqrt((double)fValue);
+    return (float)fSqrt;
 }
 
 // 1.14d mac: 000977c5
@@ -54,8 +54,8 @@ int32_t __fastcall RollRandomNumberTimesTwo(int32_t nRange) {
 // 1.14d mac: 00097843
 float __stdcall CalcHypotenuse(float a, float b) {
     a = b * b + a * a;
-    long double fVar1 = sqrt((double)a);
-    return (float)fVar1;
+    long double fSqrt = sqrt((double)a);
+    return (float)fSqrt;
 }
 
 float __stdcall CalcHypotenusePowered(float fX, float fY) {

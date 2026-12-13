@@ -84,7 +84,7 @@ void StartQServer();
 int __stdcall FreeQServer();
 int __stdcall InitCallback();
 BOOL __stdcall GameLoopFuncInitGame(uint32_t dwUnused);
-int __fastcall ConnectAndRunGameLoop(int param_1, char * param_2);
+int __fastcall ConnectAndRunGameLoop(int nConnectionType, char * szAddress);
 // pfModes_StartServer: create/init QServer, connect to server, run MessageGameLoop for required user action; sets player count and globals.
 eD2ClientAppMode __stdcall QServerStartServer();
 uint32_t __stdcall WaitForServerShutdown(uint32_t dwUnused);

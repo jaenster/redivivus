@@ -161,7 +161,7 @@ void __stdcall ShopFreeAssets();
 void __fastcall SCmdQuestSpecial(struct D2SCmdQuestDataStrc * pPacket);
 // Handles GS→client packet 0x5E (quest availability update): copies 37 bytes (9 dwords + 1 byte) from packet payload into aQuestAvailabilityPacket global buffer, then sets bReceivedQuestAvailabilityPacket=1.
 void __fastcall SCmdQuestPickS(char * pBytes);
-int __stdcall HasReceivedQuestAvailability(int param_1);
+int __stdcall HasReceivedQuestAvailability(int nUnused);
 uint32_t __stdcall GetQuestAvailabilityByIndex(int32_t nUnused, int32_t nQuestIndex);
 void __fastcall ExitGamePlayCutSceneThunk(uint8_t * pPacket);
 // Handles GS→client packet 0x89: forwards byte pBytes[1] (subcommand/type) to Storm::Source::ClientEngine::HandleIncoming0x89 for game-state update processing.

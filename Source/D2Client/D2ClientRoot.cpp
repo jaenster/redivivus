@@ -902,9 +902,9 @@ uint32_t __stdcall IsArenaMode() {
 
 int __fastcall IsWhitespace(uint16_t * pChar) {
     if (*pChar < 0x100) {
-      int iVar1;
-      iVar1 = isspace((uint32_t)*pChar);
-      return iVar1;
+      int bIsWhitespace;
+      bIsWhitespace = isspace((uint32_t)*pChar);
+      return bIsWhitespace;
     }
 
     return 0;
@@ -1025,7 +1025,7 @@ void __fastcall SCmdQuestPickS(char * pBytes) {
     bReceivedQuestAvailabilityPacket = 1;
 }
 
-int __stdcall HasReceivedQuestAvailability(int param_1) {
+int __stdcall HasReceivedQuestAvailability(int nUnused) {
     return bReceivedQuestAvailabilityPacket;
 }
 
