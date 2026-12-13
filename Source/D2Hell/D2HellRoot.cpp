@@ -70,6 +70,11 @@ StormLinkedListStrc gFaultHandlerList = {
 static CRITICAL_SECTION gcsErrorHandlerList = {}; D2_STATIC_GUARD(gcsErrorHandlerList, "gcsErrorHandlerList");
 static uint32_t gbFaultHandlerListInitialized = 0; D2_STATIC_GUARD(gbFaultHandlerListInitialized, "gbFaultHandlerListInitialized");
 static pfnFaultError g_pfnFaultErrorCallback = (pfnFaultError)0; D2_STATIC_GUARD(g_pfnFaultErrorCallback, "g_pfnFaultErrorCallback");
+// The two message texts of the fault handlers below. No code reads the table.
+char * gaszFaultMessages_006dec58[2] = {
+    (char*)"An assertion has failed.\n\nFile:\t\t%s\nLine:\t\t%d\nExpression:\t%s\n\nAbort to exit, Retry to break, Ignore to continue",
+    (char*)"D2Hell Fault.cpp error."
+}; D2_GLOBAL_GUARD(gaszFaultMessages_006dec58, "gaszFaultMessages_006dec58");
 
 // Game.exe's global operator new is 00405410 (Source/Game/Main.cpp). Under VC8 it is the real
 // replacement and `D2HELL_NEW WCHAR[n]` is the original's plain `new WCHAR[n]`, which calls it
