@@ -1071,23 +1071,23 @@ void * __fastcall TSLinkNext(StormLinkStrc * pLink) {
 
 void __fastcall LinkedListUnlinkSelf(StormLinkStrc * pNode) {
     StormLinkStrc** ppPrevSlot;
-    StormLinkStrc* pSVar1 = pNode->pPrevLink;
-    if (!pSVar1) {
+    StormLinkStrc* pPrevLink = pNode->pPrevLink;
+    if (!pPrevLink) {
       return;
     }
 
     ppPrevSlot = (StormLinkStrc**)D2_StormNextLink(pNode, -1);
-    *ppPrevSlot = pSVar1;
+    *ppPrevSlot = pPrevLink;
     pNode->pPrevLink->pNext = pNode->pNext;
     pNode->pPrevLink = 0;
     pNode->pNext = 0;
 }
 
 intptr_t __fastcall TSListInitTerminator(StormLinkedListStrc * pList) {
-    StormLinkStrc* pSVar1 = &pList->head;
-    pSVar1->pPrevLink = pSVar1;
-    pList->head.pNext = ~(uintptr_t)pSVar1;
-    return ~(uintptr_t)pSVar1;
+    StormLinkStrc* pHeadLink = &pList->head;
+    pHeadLink->pPrevLink = pHeadLink;
+    pList->head.pNext = ~(uintptr_t)pHeadLink;
+    return ~(uintptr_t)pHeadLink;
 }
 
 // 1.14d mac: 002efd72

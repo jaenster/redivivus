@@ -205,8 +205,8 @@ bool __fastcall WriteCrashReportProcessInfo(::Fog::_3rdparty::crashy::Report * p
     sNtAuthority.Value[3] = '\0';
     sNtAuthority.Value[4] = '\0';
     sNtAuthority.Value[5] = '\x05';
-    BOOL BVar3 = AllocateAndInitializeSid(&sNtAuthority, '\x02', 0x20, 0x220, 0, 0, 0, 0, 0, 0, &pAdminSid);
-    if (BVar3) {
+    BOOL bAllocated = AllocateAndInitializeSid(&sNtAuthority, '\x02', 0x20, 0x220, 0, 0, 0, 0, 0, 0, &pAdminSid);
+    if (bAllocated) {
       /* PBOOL IsMember for CheckTokenMembership */ /* PSID SidToCheck for CheckTokenMembership */ /* HANDLE TokenHandle for CheckTokenMembership */ bIsAdmin = CheckTokenMembership((HANDLE)0x0, pAdminSid, &bIsAdmin);
       pReport->printf("<Process.UserIsAdmin> %s\n", bIsAdmin ? (char*)"TRUE" : (char*)"FALSE");
       /* PSID pSid for FreeSid */ FreeSid(pAdminSid);

@@ -816,7 +816,7 @@ int __stdcall s_DoSymInitialize() {
     static char szDbgSymbolSearchPath[4096] = {0}; D2_STATIC_GUARD(szDbgSymbolSearchPath, "Fog::Debug::s_DoSymInitialize::szDbgSymbolSearchPath");
 
     HANDLE hProcess;
-    BOOL BVar1;
+    BOOL bSymInit;
     DWORD dwProcessId;
     D2FogModuleNodeStrc* pModuleNode;
     D2FogModuleNodeStrc* pNextModule;
@@ -830,8 +830,8 @@ int __stdcall s_DoSymInitialize() {
         }
 
         hProcess = GetCurrentProcess();
-        BVar1 = (*pSymInitialize)(hProcess, szDbgSymbolSearchPath, 0);
-        if (!BVar1) {
+        bSymInit = (*pSymInitialize)(hProcess, szDbgSymbolSearchPath, 0);
+        if (!bSymInit) {
           dwProcessId = GetLastError();
           Src::LogManager::TraceToModuleLog("", "s_DoSymInitialize(): err = %lu", dwProcessId);
           (*pSymCleanup)(hProcess);

@@ -173,13 +173,13 @@ static void __stdcall BlockSocket(D2QSSocketStrc * pQSSocketStrc) {
       return;
     }
 
-    D2NetDataStrc* pDVar1 = pQSSocketStrc->pSafesock;
-    if (!(pDVar1 && pDVar1->hSocketThread)) {
+    D2NetDataStrc* pSafesock = pQSSocketStrc->pSafesock;
+    if (!(pSafesock && pSafesock->hSocketThread)) {
       return;
     }
 
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ pQSSocketStrc->bStopRequested = 1;
-    EnterCriticalSection(&pDVar1->pSync);
+    EnterCriticalSection(&pSafesock->pSync);
     pQSSocketStrc->pSafesock->bBlocked = 1;
     /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&pQSSocketStrc->pSafesock->pSync);
 }
@@ -191,12 +191,12 @@ static void __stdcall CloseSocket(D2QSSocketStrc * pQServer) {
       return;
     }
 
-    D2NetDataStrc* pDVar1 = pQServer->pSafesock;
-    if (!(pDVar1 && pDVar1->bConnected && pDVar1->hSocket)) {
+    D2NetDataStrc* pSafesock = pQServer->pSafesock;
+    if (!(pSafesock && pSafesock->bConnected && pSafesock->hSocket)) {
       return;
     }
 
-    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&pDVar1->pSync);
+    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&pSafesock->pSync);
     Safesock::CloseSocket(pQServer->pSafesock->hSocket);
     pQServer->pSafesock->hSocket = -1;
     pQServer->pSafesock->bConnected = 0;
@@ -292,18 +292,18 @@ void __stdcall MCPCreateConnectionThread(D2QSSocketStrc * NET_MCP_CLIENT_D2QSSoc
     }
 
     /* LPCSTR lpName for CreateEventA */ /* BOOL bInitialState for CreateEventA */ /* BOOL bManualReset for CreateEventA */ /* LPSECURITY_ATTRIBUTES lpEventAttributes for CreateEventA */ NET_MCP_CLIENT_D2QSSocket->bStopRequested = 0;
-    HANDLE pvVar1 = CreateEventA((LPSECURITY_ATTRIBUTES)0x0, 0, 0, (LPCSTR)0x0);
-    NET_MCP_CLIENT_D2QSSocket->pEvent = pvVar1;
+    HANDLE hHandle = CreateEventA((LPSECURITY_ATTRIBUTES)0x0, 0, 0, (LPCSTR)0x0);
+    NET_MCP_CLIENT_D2QSSocket->pEvent = hHandle;
 #if !defined(_WIN32) && D2_MAC_CARBON
-    pvVar1 = CreateThread((LPSECURITY_ATTRIBUTES)0x0, 0, (LPTHREAD_START_ROUTINE)ThreadEntryPoint, NET_MCP_CLIENT_D2QSSocket, 0, &NET_MCP_CLIENT_D2QSSocket->dwThreadId, "(LPTHREAD_START_ROUTINE)sConnect");
+    hHandle = CreateThread((LPSECURITY_ATTRIBUTES)0x0, 0, (LPTHREAD_START_ROUTINE)ThreadEntryPoint, NET_MCP_CLIENT_D2QSSocket, 0, &NET_MCP_CLIENT_D2QSSocket->dwThreadId, "(LPTHREAD_START_ROUTINE)sConnect");
 #else
-    /* LPDWORD lpThreadId for CreateThread */ /* DWORD dwCreationFlags for CreateThread */ /* LPVOID lpParameter for CreateThread */ /* LPTHREAD_START_ROUTINE lpStartAddress for CreateThread */ /* SIZE_T dwStackSize for CreateThread */ /* LPSECURITY_ATTRIBUTES lpThreadAttributes for CreateThread */ pvVar1 = CreateThread((LPSECURITY_ATTRIBUTES)0x0, 0, (LPTHREAD_START_ROUTINE)ThreadEntryPoint, NET_MCP_CLIENT_D2QSSocket, 0, &NET_MCP_CLIENT_D2QSSocket->dwThreadId);
+    /* LPDWORD lpThreadId for CreateThread */ /* DWORD dwCreationFlags for CreateThread */ /* LPVOID lpParameter for CreateThread */ /* LPTHREAD_START_ROUTINE lpStartAddress for CreateThread */ /* SIZE_T dwStackSize for CreateThread */ /* LPSECURITY_ATTRIBUTES lpThreadAttributes for CreateThread */ hHandle = CreateThread((LPSECURITY_ATTRIBUTES)0x0, 0, (LPTHREAD_START_ROUTINE)ThreadEntryPoint, NET_MCP_CLIENT_D2QSSocket, 0, &NET_MCP_CLIENT_D2QSSocket->dwThreadId);
 #endif
-    /* DWORD dwMilliseconds for WaitForSingleObject */ /* HANDLE hHandle for WaitForSingleObject */ NET_MCP_CLIENT_D2QSSocket->hThread = pvVar1;
-    DWORD DVar2 = WaitForSingleObject(pvVar1, 0);
-    while (DVar2) {
+    /* DWORD dwMilliseconds for WaitForSingleObject */ /* HANDLE hHandle for WaitForSingleObject */ NET_MCP_CLIENT_D2QSSocket->hThread = hHandle;
+    DWORD dwWaitResult = WaitForSingleObject(hHandle, 0);
+    while (dwWaitResult) {
       /* DWORD dwMilliseconds for Sleep */ Sleep(10);
-      /* DWORD dwMilliseconds for WaitForSingleObject */ /* HANDLE hHandle for WaitForSingleObject */ DVar2 = WaitForSingleObject(NET_MCP_CLIENT_D2QSSocket->hThread, 0);
+      /* DWORD dwMilliseconds for WaitForSingleObject */ /* HANDLE hHandle for WaitForSingleObject */ dwWaitResult = WaitForSingleObject(NET_MCP_CLIENT_D2QSSocket->hThread, 0);
     }
 }
 
@@ -397,8 +397,8 @@ DWORD __stdcall WaitForEvent(D2QSSocketStrc * pQSSocket, DWORD dwTimeout) {
       return 0;
     }
 
-    DWORD DVar1 = WaitForSingleObject(pQSSocket->pEvent, dwTimeout);
-    return DVar1;
+    DWORD dwResult = WaitForSingleObject(pQSSocket->pEvent, dwTimeout);
+    return dwResult;
 }
 
 // 1.14d mac: 002ed887

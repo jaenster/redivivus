@@ -109,11 +109,11 @@ void __fastcall CancelAndCleanup(D2AsyncData_Line0x128 * pAsyncData) {
       return;
     }
 
-    D2AsyncDataSlotStrc* pDVar1 = pAsyncData->pSlot;
-    if (pDVar1) {
-      /* HANDLE hEvent for ResetEvent */ ResetEvent(pDVar1->hEvent);
-      pDVar1->bFree = 1;
-      pDVar1->pRequest = 0;
+    D2AsyncDataSlotStrc* pSlot = pAsyncData->pSlot;
+    if (pSlot) {
+      /* HANDLE hEvent for ResetEvent */ ResetEvent(pSlot->hEvent);
+      pSlot->bFree = 1;
+      pSlot->pRequest = 0;
       pAsyncData->pSlot = 0;
     }
     if (pAsyncData->pFile) {
@@ -170,13 +170,13 @@ D2AsyncDataSlotStrc * __stdcall AllocSlot() {
       } while (nSlotIndex < gnAsyncDataHandleBufferSize);
     }
     if (gnAsyncDataHandleBufferSize < 0x400) {
-      D2AsyncDataSlotStrc* pDVar1;
-      /* LPCSTR lpName for CreateEventA */ /* BOOL bInitialState for CreateEventA */ /* BOOL bManualReset for CreateEventA */ /* LPSECURITY_ATTRIBUTES lpEventAttributes for CreateEventA */ pDVar1 = pD2AsyncDataStrc + gnAsyncDataHandleBufferSize;
+      D2AsyncDataSlotStrc* pNewSlot;
+      /* LPCSTR lpName for CreateEventA */ /* BOOL bInitialState for CreateEventA */ /* BOOL bManualReset for CreateEventA */ /* LPSECURITY_ATTRIBUTES lpEventAttributes for CreateEventA */ pNewSlot = pD2AsyncDataStrc + gnAsyncDataHandleBufferSize;
       gnAsyncDataHandleBufferSize++;
       hEvent = CreateEventA((LPSECURITY_ATTRIBUTES)0x0, 1, 0, (LPCSTR)0x0);
-      pDVar1->hEvent = hEvent;
-      pDVar1->bFree = 0;
-      return pDVar1;
+      pNewSlot->hEvent = hEvent;
+      pNewSlot->bFree = 0;
+      return pNewSlot;
     }
     }
 
