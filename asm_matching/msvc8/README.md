@@ -5,6 +5,11 @@ every function, byte for byte, with the shipped `Game.exe`. A function whose
 code is identical is provably the original code, without running the game.
 A function that is not shows exactly where it differs.
 
+For a literal comparison of linked x86 files, see the experimental
+[native Windows whole-image build](scripts/whole_image/README.md). It
+reports unmodified file bytes, including address operands, PE metadata
+and trailing data.
+
 This is the method of the sibling Quake II reconstructions
 (`gladiator-bot-restored`, `rocketarena2`, `osp-tourney`, each with a VC6
 oracle), carried over to a C++17 tree and a 2016 binary:
