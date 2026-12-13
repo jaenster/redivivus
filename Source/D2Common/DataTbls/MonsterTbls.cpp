@@ -179,7 +179,7 @@ void __fastcall ParseMonStatsField(char * szText, char * pRecord, uint32_t nSkil
       uint32_t dwModeCode;
       strcpy(szModeName, szText);
       sFilterNameString(szModeName, (char*)&dwModeCode);
-      char nModeId = (char)Fog::Src::Excel::GetClassIdFromName(sgtDataTable.pTxtMonModeLink, dwModeCode, 1);
+      int8_t nModeId = (int8_t)Fog::Src::Excel::GetClassIdFromName(sgtDataTable.pTxtMonModeLink, dwModeCode, 1); // signed: -1 (not found) fails the test, TEST AL,AL; JL (006511e2)
       pRecord[nSkillIdx + 0x180] = nModeId;
       if (nModeId >= 0 && nModeId != '\x0e') {
         return;
