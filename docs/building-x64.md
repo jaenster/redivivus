@@ -16,17 +16,18 @@ original DLLs from a Diablo II install. Nothing of them is reimplemented for tha
 
 ```sh
 cmake -S . -B build64 -DCMAKE_TOOLCHAIN_FILE=cmake/mingw-x86_64.cmake \
-      -DREDIVIVUS_PERMISSIVE=ON -DREDIVIVUS_FFMPEG_INCLUDE=<ffmpeg-shared>/include
+      -DREDIVIVUS_FFMPEG_INCLUDE=<ffmpeg-shared>/include
 cmake --build build64 -j            # d2.exe
 cmake --build build64 -t x64deps_test
 ```
 
 Needs `x86_64-w64-mingw32-g++` (Homebrew `mingw-w64`, Debian `g++-mingw-w64-x86-64`).
-`REDIVIVUS_PERMISSIVE=ON` is required: the 32-bit ABI assumptions in decompiled code are
-pointer-truncating casts on x86-64, which only `-fpermissive` lets through. The executable
-links with no undefined symbol and no import of the three 32-bit DLLs, and is an experiment:
-at the time of writing it faults during startup in Storm's heap (pointer width), long before
-any renderer or video. What the build proves is the dependency story below.
+It builds strict, without `-fpermissive` (checked 2026-12-13: `d2`, `d2host` and the test
+programs, 0 errors). The executable links with no undefined symbol and no import of the three
+32-bit DLLs, and is an experiment. The engine test passes on it under Wine, also with
+`D2_RESERVE_LOW4G=1` (every heap above 4 GiB); an earlier build faulted at startup in Storm's
+heap, which has not been re-checked in the executable itself. What the build proves is the
+dependency story below.
 
 ### What replaces the DLLs
 

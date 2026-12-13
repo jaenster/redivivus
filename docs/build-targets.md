@@ -53,7 +53,7 @@ clone ([.github/workflows/](../.github/workflows/)).
 
   ```sh
   cmake -S . -B build64 -DCMAKE_TOOLCHAIN_FILE=cmake/mingw-x86_64.cmake \
-        -DREDIVIVUS_PERMISSIVE=ON -DREDIVIVUS_FFMPEG_INCLUDE=<ffmpeg-shared>/include
+        -DREDIVIVUS_FFMPEG_INCLUDE=<ffmpeg-shared>/include
   cmake --build build64 -j
   ```
 
