@@ -79,7 +79,7 @@
 1	Redivivus/Server/test/engine/d2net/d2net_server_size_test.cpp
 1	Redivivus/Server/test/engine/drlg_golden_test.cpp
 1	Redivivus/Server/test/engine/engine_test_main.cpp
-2	Redivivus/Server/test/engine/engine_world.cpp
+8	Redivivus/Server/test/engine/engine_world.cpp
 1	Redivivus/Server/test/engine/fog/fog_error_test.cpp
 4	Redivivus/Server/test/engine/fog/fog_excel_test.cpp
 1	Redivivus/Server/test/engine/fog/fog_file_test.cpp
