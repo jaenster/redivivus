@@ -4228,7 +4228,7 @@ void __fastcall InitTradeMode(int32_t nTradeMode) {
 
 // 1.14d mac: 000b8315
 static BOOL __stdcall sIsMouseOverAcceptTradeBtn(int32_t nMouseX, int32_t nMouseY) {
-    if (nMouseX > gnPanelOffsetX + 0xdf && nMouseX < gnPanelOffsetX + 0xff && nMouseY > gnPanelOffsetY - 0x60 + ScreenSizeY && nMouseY < gnPanelOffsetY - 0x40 + ScreenSizeY) {
+    if (nMouseX > gnPanelOffsetX + 0xdf && nMouseX < gnPanelOffsetX + 0xff && nMouseY > ScreenSizeY + gnPanelOffsetY - 0x60 && nMouseY < ScreenSizeY + gnPanelOffsetY - 0x40) {
       return 1;
     }
 
