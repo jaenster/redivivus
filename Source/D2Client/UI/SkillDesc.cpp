@@ -1779,8 +1779,8 @@ void __fastcall DrawTwoLineText(uint16_t * wszText1, uint16_t * wszText2, int32_
       gbSkillDescTwoLineFontAdjusted = '\x01';
     }
 
-    ui::DrawTextCentered(Inv::gnPanelOffsetX + nXLeft, Inv::gnPanelOffsetY + Inv::ScreenSizeY + gnSkillDescLayoutPos - 0x1e0 + nYBase, Inv::gnPanelOffsetX + nXRight, wszText1, dwColor1);
-    ui::DrawTextCentered(Inv::gnPanelOffsetX + nXLeft, gnSkillDescLayoutPos_0072d8d0 + Inv::gnPanelOffsetY + Inv::ScreenSizeY - 0x1e0 + nYBase, Inv::gnPanelOffsetX + nXRight, wszText2, dwColor2);
+    ui::DrawTextCentered(Inv::gnPanelOffsetX + nXLeft, Inv::ScreenSizeY + Inv::gnPanelOffsetY + gnSkillDescLayoutPos - 0x1e0 + nYBase, Inv::gnPanelOffsetX + nXRight, wszText1, dwColor1);
+    ui::DrawTextCentered(Inv::gnPanelOffsetX + nXLeft, gnSkillDescLayoutPos_0072d8d0 + Inv::ScreenSizeY + Inv::gnPanelOffsetY - 0x1e0 + nYBase, Inv::gnPanelOffsetX + nXRight, wszText2, dwColor2);
 }
 
 static void __stdcall sDrawSingleNumber(int32_t nColorIdx, int32_t nScreenX, int32_t nScreenY, int32_t nScreenZ, int32_t nValue) {
