@@ -47,6 +47,8 @@ static BOOL gbPanelClickProcessed = 0x1; D2_STATIC_GUARD(gbPanelClickProcessed, 
 static int32_t gnBeltSlotUnderCursor = -0x1; D2_STATIC_GUARD(gnBeltSlotUnderCursor, "gnBeltSlotUnderCursor");
 static int gnBeltTooltipX = -0x1; D2_STATIC_GUARD(gnBeltTooltipX, "gnBeltTooltipX");
 static int gnBeltTooltipY = -0x1; D2_STATIC_GUARD(gnBeltTooltipY, "gnBeltTooltipY");
+// Five string IDs that the control descriptors of UI::InitStatDescriptionPointers also use. No code reads them.
+uint16_t gawStringIds_00722368[5] = { 0xf55, 0xf54, 0xf5a, 0xf5e, 0xf58 }; D2_GLOBAL_GUARD(gawStringIds_00722368, "gawStringIds_00722368");
 static uint32_t gaaBeltSlotHotkeyCommands[4] = { 0x17, 0x18, 0x19, 0x1a }; D2_STATIC_GUARD(gaaBeltSlotHotkeyCommands, "gaaBeltSlotHotkeyCommands");
 namespace D2Client { namespace UI { namespace Panel {
 DC6 * runbutton = 0; D2_GLOBAL_GUARD(runbutton, "D2Client::UI::Panel::runbutton");
