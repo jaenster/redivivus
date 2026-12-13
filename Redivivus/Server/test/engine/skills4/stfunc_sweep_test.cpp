@@ -7,6 +7,7 @@
 // passiveeventfunc), by a player and by a skeleton, aimed at a point, a monster and a corpse. The row
 // checks are the decompiled guards at each function's entry.
 #include "Redivivus/Server/test/engine/d2game_skills/skills_fixture.h"
+#include "Redivivus/Server/test/engine/d2game_skills/sweep.h"
 
 #include "Source/D2Game/D2DamageStrc.h"
 #include "Source/D2Game/Skills/SkillAma.h"
@@ -259,6 +260,46 @@ TEST_CASE("skills4: every skill start-function runs its own row for a player and
         }
     }
     CHECK(nRuns > 150);
+}
+
+TEST_CASE("skills4: every skill start-function runs start then do for the first monster class that has it") {
+    SKILLS_TEST_REQUIRE_WORLD();
+    FieldPlayer tPlayer(1, "Sk4StMon");
+    REQUIRE(tPlayer.Ok());
+    D2UnitStrc * pUnit = tPlayer.Unit();
+    int nRuns = 0;
+    for (const StEntry & e : kSt) {
+        const int nSkill = SkillOfSt(e.nIndex);
+        const int nClass = nSkill >= 0 ? MonsterWithSkill(nSkill) : -1;
+        if (nClass < 0) {
+            continue;
+        }
+        const std::string sName(e.szName);
+        CAPTURE(sName);
+        CAPTURE(nSkill);
+        CAPTURE(nClass);
+        d2game_units::UnitScope tScope;
+        d2game_units::ResetSeed(0x5900 + e.nIndex);
+        const std::vector<bool> aBefore = States(pUnit);
+        D2UnitStrc * pCaster = SpawnNear(pUnit, nClass, 3, 0);
+        if (!pCaster) {
+            continue;
+        }
+        SkSrv::SetSkill(pCaster, (eD2Skills)nSkill, 3, 1);
+        D2Common::Units::SetCurrentSkill(pCaster, D2Common::Skills::GetSkillByEnum(pCaster, (eD2Skills)nSkill));
+        Aim(pCaster, pUnit);
+        // As SrvStartSkill does: the start-function decides, then the row's do-function runs.
+        if (e.pfn(Game(), pCaster, (eD2Skills)nSkill, 3) && SkillTxt(nSkill)->srvdofunc > 0) {
+            SkSrv::DispatchSrvDoFunc(Game(), pCaster, (uint32_t)SkillTxt(nSkill)->srvdofunc, (eD2Skills)nSkill, 3);
+        }
+        nRuns++;
+        d2game_units::Tick(3);
+        CheckWorld(pUnit);
+        Uncast(pUnit, aBefore);
+        tPlayer.Reset();
+        tScope.FreeAdded();
+    }
+    CHECK(nRuns > 20);
 }
 
 TEST_CASE("skills4: every item event function refuses a skill id past skills.txt and runs its own row") {

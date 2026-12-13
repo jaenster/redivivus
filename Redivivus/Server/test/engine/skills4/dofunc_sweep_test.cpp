@@ -6,6 +6,8 @@
 // row that names it, by a player and by a skeleton, aimed at a point and at a unit. The row checks of
 // the do-functions are the decompiled guards at their entries.
 #include "Redivivus/Server/test/engine/d2game_skills/skills_fixture.h"
+#include "Redivivus/Server/test/engine/d2game_skills/sweep.h"
+
 
 #include <string.h>
 
@@ -180,4 +182,31 @@ TEST_CASE("skills4: every skill do-function runs its own row for a skeleton aime
         }
     }
     CHECK(nRows > 200);
+}
+
+TEST_CASE("skills4: every skill do-function runs its own row for the first monster class that has it") {
+    SKILLS_TEST_REQUIRE_WORLD();
+    FieldPlayer tPlayer(1, "Sk4SwOwn");
+    REQUIRE(tPlayer.Ok());
+    D2UnitStrc * pUnit = tPlayer.Unit();
+    int nRows = 0;
+    for (int bAtUnit = 0; bAtUnit < 2; bAtUnit++) {
+        for (int i = 1; i < kDoFuncs; i++) {
+            const int nSkill = SkillOfDoFunc(i);
+            const int nClass = nSkill >= 0 ? MonsterWithSkill(nSkill) : -1;
+            if (nClass < 0) {
+                continue;
+            }
+            d2game_units::UnitScope tScope;
+            d2game_units::ResetSeed(0x5400 + i);
+            D2UnitStrc * pCaster = SpawnNear(pUnit, nClass, 3, 0);
+            if (!pCaster) {
+                continue;
+            }
+            nRows += CastRow(pUnit, pCaster, bAtUnit ? pUnit : nullptr, i, 3) ? 1 : 0;
+            tPlayer.Reset();
+            tScope.FreeAdded();
+        }
+    }
+    CHECK(nRows > 60);
 }
