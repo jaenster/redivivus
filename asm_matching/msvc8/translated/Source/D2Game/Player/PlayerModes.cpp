@@ -1941,6 +1941,31 @@ void __fastcall PlrModesOnModeComplete(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
     return;
 }
 
+// The start function of each player mode, as in gaPlayerModeMoveFuncs, with no entry for mode 0. No code reads
+// the table.
+PFN_PlayerModeStartFn gapPlayerModeStartFuncs_00732c60[20] = {
+    nullptr,
+    nullptr,
+    &D2Game::PLAYER::PlayerModes::PlrModesSetTargetAndStartPath,
+    &D2Game::PLAYER::PlayerModes::PlrModesSetTargetAndStartPath,
+    nullptr,
+    nullptr,
+    &D2Game::PLAYER::PlayerModes::PlrModesSetTargetAndStartPath,
+    &D2Game::PLAYER::PlayerModes::PlrModesStartCastAtEntity,
+    &D2Game::PLAYER::PlayerModes::PlrModesStartCastAtEntity,
+    nullptr,
+    &D2Game::PLAYER::PlayerModes::PlrModesStartCastAtEntity,
+    &D2Game::PLAYER::PlayerModes::PlrModesStartCastAtEntity,
+    &D2Game::PLAYER::PlayerModes::PlrModesStartCastAtEntity,
+    &D2Game::PLAYER::PlayerModes::PlrModesStartCastAtEntity,
+    &D2Game::PLAYER::PlayerModes::PlrModesStartCastAtEntity,
+    &D2Game::PLAYER::PlayerModes::PlrModesStartCastAtEntity,
+    &D2Game::PLAYER::PlayerModes::PlrModesStartCastAtEntity,
+    nullptr,
+    &D2Game::PLAYER::PlayerModes::PlrModesStartCastAtEntity,
+    &D2Game::PLAYER::PlayerModes::PlrModesSetTargetAndStartPath
+}; D2_GLOBAL_GUARD(gapPlayerModeStartFuncs_00732c60, "gapPlayerModeStartFuncs_00732c60");
+
 // Per-tick dispatcher for the player's current animation mode. Reads pUnit->eAnimMode, looks up the corresponding callback in gaPlayerModeCallbacks[], invokes it with (nArg1, nArg2), and calls PlrModesOnModeComplete if the callback returns 2 (mode finished).
 // 1.14d mac: 001fe314
 void __fastcall PlrModesProcessPlayerMode(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nArg1, int32_t nArg2) {
