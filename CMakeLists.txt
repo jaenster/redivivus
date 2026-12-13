@@ -38,19 +38,59 @@ if(REDIVIVUS_COVERAGE)
         add_link_options(--coverage)
     endif()
 endif()
-set(REDIVIVUS_SANITIZE "" CACHE STRING
-    "Sanitizers for every unit and test program, as -fsanitize= takes them (\"address,undefined\"). Empty: none. Redivivus/tools/sanitize.sh runs the tests under them. Not for release.")
-if(REDIVIVUS_SANITIZE)
+# A checked build: one switch for every run-time check the release leaves out.
+#   loud           mingw-w64 GCC: 0xFE-filled locals, stack canaries, array index checks and
+#                  guard zones between globals that report at the defect (Redivivus/d2_loud.cpp)
+#   loud-playable  loud without the stack canaries, whose slot sort breaks a frame run Ghidra
+#                  still splits
+#   asan           clang: AddressSanitizer and UndefinedBehaviorSanitizer on every unit and test
+#                  program (Redivivus/tools/sanitize.sh runs the tests under them)
+#   ubsan          clang: UndefinedBehaviorSanitizer alone
+set(REDIVIVUS_CHECKED "OFF" CACHE STRING
+    "Checked build, never a release: OFF, loud, loud-playable (mingw-w64), asan or ubsan (clang)")
+set(D2_CHECKED_VALUES OFF loud loud-playable asan ubsan)
+set_property(CACHE REDIVIVUS_CHECKED PROPERTY STRINGS ${D2_CHECKED_VALUES})
+if(NOT REDIVIVUS_CHECKED IN_LIST D2_CHECKED_VALUES)
+    message(FATAL_ERROR "REDIVIVUS_CHECKED=${REDIVIVUS_CHECKED}: expected OFF, loud, loud-playable, asan or ubsan")
+endif()
+foreach(_old REDIVIVUS_LOUD REDIVIVUS_LOUD_STACK_PROTECTOR REDIVIVUS_SANITIZE)
+    if(DEFINED CACHE{${_old}})
+        if(${_old} AND NOT _old STREQUAL "REDIVIVUS_LOUD_STACK_PROTECTOR")
+            message(FATAL_ERROR "${_old} is gone: configure with -DREDIVIVUS_CHECKED=loud, loud-playable, asan or ubsan")
+        endif()
+        unset(${_old} CACHE)
+    endif()
+endforeach()
+set(D2_LOUD OFF)
+set(D2_LOUD_CANARIES OFF)
+set(D2_SANITIZE "")
+if(REDIVIVUS_CHECKED STREQUAL "loud")
+    set(D2_LOUD ON)
+    set(D2_LOUD_CANARIES ON)
+elseif(REDIVIVUS_CHECKED STREQUAL "loud-playable")
+    set(D2_LOUD ON)
+elseif(REDIVIVUS_CHECKED STREQUAL "asan")
+    set(D2_SANITIZE "address,undefined")
+elseif(REDIVIVUS_CHECKED STREQUAL "ubsan")
+    set(D2_SANITIZE "undefined")
+endif()
+if(D2_LOUD AND NOT (WIN32 AND CMAKE_CXX_COMPILER_ID STREQUAL "GNU"))
+    message(FATAL_ERROR "REDIVIVUS_CHECKED=${REDIVIVUS_CHECKED} uses GCC's sanitizers and guard sections: build it with mingw-w64 (cmake/mingw-i686.cmake)")
+endif()
+if(D2_SANITIZE AND NOT CMAKE_CXX_COMPILER_ID MATCHES "Clang")
+    message(FATAL_ERROR "REDIVIVUS_CHECKED=${REDIVIVUS_CHECKED} is a clang build (cmake/mac-appleclang.cmake, cmake/linux-clang.cmake)")
+endif()
+if(D2_SANITIZE)
     # Every report is logged and the run goes on (the runtime's halt_on_error decides).
     # alignment is off: the tree keeps the MSVC x86 layout, packed records included, and an
     # unaligned load is no defect on x86 or arm64. Redivivus/tools/sanitize-ignore.txt names
     # the functions whose reads past an object 1.14d makes too (a word-at-a-time scan).
-    set(D2_SANITIZE_FLAGS -fsanitize=${REDIVIVUS_SANITIZE} -fno-omit-frame-pointer
+    set(D2_SANITIZE_FLAGS -fsanitize=${D2_SANITIZE} -fno-omit-frame-pointer
         -fsanitize-recover=all -fno-sanitize=alignment
         -fsanitize-ignorelist=${CMAKE_SOURCE_DIR}/Redivivus/tools/sanitize-ignore.txt)
     add_compile_options("$<$<COMPILE_LANGUAGE:C,CXX>:${D2_SANITIZE_FLAGS}>")
-    add_link_options("-fsanitize=${REDIVIVUS_SANITIZE}")
-    if(REDIVIVUS_SANITIZE MATCHES "address")
+    add_link_options("-fsanitize=${D2_SANITIZE}")
+    if(D2_SANITIZE MATCHES "address")
         # Fog's pools carve many blocks from one allocation, where AddressSanitizer sees no
         # bounds between them: take every Fog block from malloc instead (Fog/Memory.cpp).
         add_compile_definitions(REDIVIVUS_SANITIZE_MALLOC=1)
@@ -101,10 +141,6 @@ option(REDIVIVUS_MODULE_LIBRARIES
     "One static library per module, linked whole in the original order. OFF compiles the tree into the executable directly." ON)
 option(REDIVIVUS_DEV
     "Development build: per-call tracing and the in-process control channel, which listens on an unauthenticated TCP port." OFF)
-option(REDIVIVUS_LOUD
-    "Loud build: 0xFE-filled locals, stack canaries, array index checks and guard zones between globals that report at the defect (Redivivus/d2_loud.cpp). Not for release." OFF)
-option(REDIVIVUS_LOUD_STACK_PROTECTOR
-    "With REDIVIVUS_LOUD: also -fstack-protector-strong (fatal on a smashed canary). OFF gives the playable loud build." ON)
 option(REDIVIVUS_OPENGL
     "Link the D2OpenGL renderer into the game as video mode 5 (-opengl), defining D2_RENDERER_OPENGL=1. Not part of the 1.14d Windows build." OFF)
 option(REDIVIVUS_SERVER
@@ -191,7 +227,7 @@ list(SORT D2_SOURCES)
 if(NOT REDIVIVUS_DEV)
     list(REMOVE_ITEM D2_SOURCES "${D2_SUPPORT}/d2_control.cpp")
 endif()
-if(NOT REDIVIVUS_LOUD)
+if(NOT D2_LOUD)
     list(REMOVE_ITEM D2_SOURCES "${D2_SUPPORT}/d2_loud.cpp")
 endif()
 
@@ -261,10 +297,9 @@ endif()
 # The loud build: every game TU gets the checks, the code that reports them does
 # not - a bounds check inside its own handler would recurse, and the crash report
 # must keep working on a smashed stack. See docs/runtime-testing.md, "The loud build".
-if(REDIVIVUS_LOUD)
-    # REDIVIVUS_LOUD_STACK_PROTECTOR=OFF is the playable variant: the two non-fatal checks
-    # without the canaries, whose slot sort breaks a frame run Ghidra still splits.
-    if(REDIVIVUS_LOUD_STACK_PROTECTOR)
+if(D2_LOUD)
+    # loud-playable: the two non-fatal checks without the canaries.
+    if(D2_LOUD_CANARIES)
         set(D2_LOUD_FLAGS
             -ftrivial-auto-var-init=pattern -fstack-protector-strong -fsanitize=bounds-strict)
     else()
@@ -558,17 +593,17 @@ if(NOT REDIVIVUS_BUILD_ID)
         set(REDIVIVUS_BUILD_ID "unknown")
     endif()
 endif()
-if(REDIVIVUS_LOUD AND REDIVIVUS_LOUD_STACK_PROTECTOR)
+if(D2_LOUD AND D2_LOUD_CANARIES)
     string(APPEND REDIVIVUS_BUILD_ID "-loud")
-elseif(REDIVIVUS_LOUD)
+elseif(D2_LOUD)
     string(APPEND REDIVIVUS_BUILD_ID "-loudnosp")
 endif()
 set_source_files_properties("${D2_SUPPORT}/d2_crash.cpp" PROPERTIES
     COMPILE_DEFINITIONS "REDIVIVUS_BUILD_ID=\"${REDIVIVUS_BUILD_ID}\"")
-if(REDIVIVUS_LOUD)
+if(D2_LOUD)
     set_source_files_properties("${D2_SUPPORT}/d2_loud.cpp" PROPERTIES
         COMPILE_DEFINITIONS "REDIVIVUS_BUILD_ID=\"${REDIVIVUS_BUILD_ID}\"")
-    if(NOT REDIVIVUS_LOUD_STACK_PROTECTOR)
+    if(NOT D2_LOUD_CANARIES)
         set_property(SOURCE "${D2_SUPPORT}/d2_loud.cpp" APPEND PROPERTY
             COMPILE_DEFINITIONS REDIVIVUS_LOUD_NOSP)
     endif()

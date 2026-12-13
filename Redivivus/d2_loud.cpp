@@ -1,4 +1,4 @@
-// The loud build's runtime handlers (REDIVIVUS_LOUD). Compiled into that build only;
+// The loud build's runtime handlers (REDIVIVUS_CHECKED=loud or loud-playable). Compiled into that build only;
 // the normal build never sees this file.
 //
 // The loud build compiles every game TU with

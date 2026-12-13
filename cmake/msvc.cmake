@@ -11,10 +11,6 @@
 #   D2_MSVC_LINK_OPTIONS        link options for d2 and d2host
 #   d2_msvc_implibs(dir out)    the x86 Bink/Smacker/IJL import libraries
 
-if(REDIVIVUS_LOUD)
-    message(FATAL_ERROR "REDIVIVUS_LOUD uses GCC's sanitizers and guard sections; build it with mingw-w64")
-endif()
-
 if(CMAKE_CXX_COMPILER_ID STREQUAL "Clang")
     set(D2_CLANG_CL ON)
 else()

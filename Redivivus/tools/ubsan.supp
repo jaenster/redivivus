@@ -1,4 +1,4 @@
-# UndefinedBehaviorSanitizer suppressions for a REDIVIVUS_SANITIZE=undefined run
+# UndefinedBehaviorSanitizer suppressions for a REDIVIVUS_CHECKED=asan or ubsan run
 # (Redivivus/tools/sanitize.sh). Each line is a site checked against the 1.14d asm.
 #
 # ORIGINAL: 1.14d does the same thing; harmless on x86 and arm64.

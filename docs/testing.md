@@ -27,8 +27,17 @@ ctest --test-dir build-i686 --output-on-failure
 
 ### Under the sanitizers
 
-A clang build with `-DREDIVIVUS_SANITIZE=address,undefined` instruments every unit and test
-program. Fog's pools then take every block from malloc (`REDIVIVUS_SANITIZE_MALLOC`), so
+`REDIVIVUS_CHECKED` selects the one checked build a build directory makes; none is a release.
+
+|Value|Compiler|What it adds|
+|-|-|-|
+|`OFF`|any|nothing (the default)|
+|`loud`|mingw-w64 GCC|0xFE-filled locals, stack canaries, array index checks and guard zones between globals, each reported at the defect (`Redivivus/d2_loud.cpp`)|
+|`loud-playable`|mingw-w64 GCC|`loud` without the stack canaries, so a long session keeps running|
+|`asan`|clang|AddressSanitizer and UndefinedBehaviorSanitizer on every unit and test program|
+|`ubsan`|clang|UndefinedBehaviorSanitizer alone|
+
+A `-DREDIVIVUS_CHECKED=asan` build instruments every unit and test program. Fog's pools then take every block from malloc (`REDIVIVUS_SANITIZE_MALLOC`), so
 AddressSanitizer sees each block's bounds; the cases on the pools' slot layout skip. Storm's own
 heap (SMem) stays invisible to it. `Redivivus/tools/sanitize.sh <build>` runs the tests with every
 report logged and none fatal, and writes them to `<build>/sanitize/report.<pid>`; a clean run writes
@@ -38,7 +47,7 @@ none. The reads 1.14d makes past an object itself are left out: `Redivivus/tools
 ```sh
 cmake -S . -B build-san -G Ninja -DCMAKE_TOOLCHAIN_FILE=cmake/mac-appleclang.cmake \
       -DD2_XCODE="$(xcode-select -p)" -DREDIVIVUS_SERVER=ON -DREDIVIVUS_TEST_DATA_DIR=<MPQ dir> \
-      -DREDIVIVUS_SANITIZE=address,undefined
+      -DREDIVIVUS_CHECKED=asan
 cmake --build build-san --target d2_tests
 Redivivus/tools/sanitize.sh build-san
 ```

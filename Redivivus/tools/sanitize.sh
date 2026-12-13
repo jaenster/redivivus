@@ -3,7 +3,7 @@
 #
 #   Redivivus/tools/sanitize.sh <build-dir> [ctest -R regex] [ctest -E regex]
 #
-# The build directory is a clang build configured with -DREDIVIVUS_SANITIZE=address,undefined
+# The build directory is a clang build configured with -DREDIVIVUS_CHECKED=asan
 # and -DREDIVIVUS_SERVER=ON whose test programs are built (ninja d2_tests). The third argument
 # is the tests to leave out (ctest -E); it defaults to redivivus_server_test, which binds TCP
 # port 4000. Both sanitizers log every report and go on (-fsanitize-recover). The reports land in

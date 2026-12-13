@@ -1,4 +1,4 @@
-# Functions AddressSanitizer does not instrument in a REDIVIVUS_SANITIZE build
+# Functions AddressSanitizer does not instrument in a REDIVIVUS_CHECKED=asan or ubsan build
 # (-fsanitize-ignorelist). Each reads past an object exactly as 1.14d does, harmlessly.
 [address]
 # Storm's word-at-a-time string scans (the CRT's 0x7efefeff trick): an aligned dword read

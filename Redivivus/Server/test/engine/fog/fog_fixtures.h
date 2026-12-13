@@ -11,7 +11,7 @@
 
 #include <stdint.h>
 
-// A REDIVIVUS_SANITIZE build with AddressSanitizer takes every Fog block from malloc
+// A REDIVIVUS_CHECKED=asan build takes every Fog block from malloc
 // (Memory.cpp, REDIVIVUS_SANITIZE_MALLOC): the cases on the pools' slot layout skip there.
 #if REDIVIVUS_SANITIZE_MALLOC
 #define FOG_POOL_LAYOUT_CASE * doctest::skip()

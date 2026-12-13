@@ -76,7 +76,7 @@ build. The server presets do not need it.
 - `/permissive-` with `/Zc:strictStrings-`: string literals bind to `char*`, as G++
   allows, because the recovered signatures take `char*` where the original passed
   literals.
-- `REDIVIVUS_LOUD` is GCC-only (sanitizers, guard sections).
+- `REDIVIVUS_CHECKED` is GCC (`loud`, `loud-playable`) or clang (`asan`, `ubsan`) only.
 
 Neither the mingw build nor the VC8 oracle (on `byte-match`) is affected: the MSVC branches are under
 `_MSC_VER >= 1900`, and VC8 is 1400.
