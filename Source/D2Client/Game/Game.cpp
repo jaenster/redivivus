@@ -220,52 +220,52 @@ static D2ClientTimerStrc gLoadTimerDurationMs = {}; D2_STATIC_GUARD(gLoadTimerDu
 namespace D2Client::GAME::Game {
 
 void __fastcall TSIntrusiveListClear(StormLinkedListStrc * pListHead) {
-    StormLinkStrc* pSVar1 = &pListHead->head;
-    pSVar1->pPrevLink = pSVar1;
+    StormLinkStrc* pHeadLink = &pListHead->head;
+    pHeadLink->pPrevLink = pHeadLink;
     pListHead->nLinkOffset = 0;
-    pListHead->head.pNext = ~(uintptr_t)pSVar1;
+    pListHead->head.pNext = ~(uintptr_t)pHeadLink;
 }
 
 void __fastcall TSIntrusiveListClear2(StormLinkedListStrc * pListHead) {
-    StormLinkStrc* pSVar1 = &pListHead->head;
-    pSVar1->pPrevLink = pSVar1;
+    StormLinkStrc* pHeadLink = &pListHead->head;
+    pHeadLink->pPrevLink = pHeadLink;
     pListHead->nLinkOffset = 0;
-    pListHead->head.pNext = ~(uintptr_t)pSVar1;
+    pListHead->head.pNext = ~(uintptr_t)pHeadLink;
 }
 
 void __fastcall TSIntrusiveListClear3(StormLinkedListStrc * pListHead) {
-    StormLinkStrc* pSVar1 = &pListHead->head;
-    pSVar1->pPrevLink = pSVar1;
+    StormLinkStrc* pHeadLink = &pListHead->head;
+    pHeadLink->pPrevLink = pHeadLink;
     pListHead->nLinkOffset = 0;
-    pListHead->head.pNext = ~(uintptr_t)pSVar1;
+    pListHead->head.pNext = ~(uintptr_t)pHeadLink;
 }
 
 void __fastcall TSIntrusiveListClear4(StormLinkedListStrc * pListHead) {
-    StormLinkStrc* pSVar1 = &pListHead->head;
-    pSVar1->pPrevLink = pSVar1;
+    StormLinkStrc* pHeadLink = &pListHead->head;
+    pHeadLink->pPrevLink = pHeadLink;
     pListHead->nLinkOffset = 0;
-    pListHead->head.pNext = ~(uintptr_t)pSVar1;
+    pListHead->head.pNext = ~(uintptr_t)pHeadLink;
 }
 
 void __fastcall TSIntrusiveListClear5(StormLinkedListStrc * pListHead) {
-    StormLinkStrc* pSVar1 = &pListHead->head;
-    pSVar1->pPrevLink = pSVar1;
+    StormLinkStrc* pHeadLink = &pListHead->head;
+    pHeadLink->pPrevLink = pHeadLink;
     pListHead->nLinkOffset = 0;
-    pListHead->head.pNext = ~(uintptr_t)pSVar1;
+    pListHead->head.pNext = ~(uintptr_t)pHeadLink;
 }
 
 void __fastcall TSIntrusiveListClear6(StormLinkedListStrc * pListHead) {
-    StormLinkStrc* pSVar1 = &pListHead->head;
-    pSVar1->pPrevLink = pSVar1;
+    StormLinkStrc* pHeadLink = &pListHead->head;
+    pHeadLink->pPrevLink = pHeadLink;
     pListHead->nLinkOffset = 0;
-    pListHead->head.pNext = ~(uintptr_t)pSVar1;
+    pListHead->head.pNext = ~(uintptr_t)pHeadLink;
 }
 
 void __fastcall TSIntrusiveListClear7(StormLinkedListStrc * pListHead) {
-    StormLinkStrc* pSVar1 = &pListHead->head;
-    pSVar1->pPrevLink = pSVar1;
+    StormLinkStrc* pHeadLink = &pListHead->head;
+    pHeadLink->pPrevLink = pHeadLink;
     pListHead->nLinkOffset = 0;
-    pListHead->head.pNext = ~(uintptr_t)pSVar1;
+    pListHead->head.pNext = ~(uintptr_t)pHeadLink;
 }
 
 void __stdcall SetAppModeContinue() {
@@ -405,10 +405,10 @@ void __stdcall ProcessQueuedPrimaryClick() {
     }
 
     gnQueuedPrimaryClickX = 1;
-    D2UnitStrc* pDVar1 = UNIT::Player::GetPlayerUnitUI();
+    D2UnitStrc* pPlayerUnit = UNIT::Player::GetPlayerUnitUI();
     uint32_t dwClickFlags = GetMouseClickFlags();
     uint16_t mouseEventFlags = (uint16_t)dwClickFlags;
-    if (!(pDVar1 && UnitGetType(pDVar1) == UNIT_PLAYER)) {
+    if (!(pPlayerUnit && UnitGetType(pPlayerUnit) == UNIT_PLAYER)) {
       return;
     }
 
@@ -709,8 +709,8 @@ void __stdcall CheckAutomapCenterOnLoad() {
       return;
     }
 
-    BOOL BVar1 = UI::ui::CloseActivePanels(0, 1);
-    if (BVar1) {
+    BOOL bPanelsClosed = UI::ui::CloseActivePanels(0, 1);
+    if (bPanelsClosed) {
       return;
     }
 
@@ -867,13 +867,13 @@ int __stdcall GetCurrentLevelBlankScreen() {
     }
 
     eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
-    D2LevelsTxt* pDVar1 = D2Common::DATATBLS::LvlTbls::LevelsGetLine(eLevel);
-    if (!pDVar1) {
+    D2LevelsTxt* pLevelsTxt = D2Common::DATATBLS::LvlTbls::LevelsGetLine(eLevel);
+    if (!pLevelsTxt) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5de);
       exit(-1);
     }
 
-    return pDVar1->BlankScreen;
+    return pLevelsTxt->BlankScreen;
 }
 
 // Main render entry point. Called per-frame from GameLoopFrame.
@@ -2486,17 +2486,17 @@ void __stdcall ShowEndGameCutscene() {
 }
 
 void __fastcall TSIntrusiveListClear8(StormLinkedListStrc * pListHead) {
-    StormLinkStrc* pSVar1 = &pListHead->head;
-    pSVar1->pPrevLink = pSVar1;
+    StormLinkStrc* pHeadLink = &pListHead->head;
+    pHeadLink->pPrevLink = pHeadLink;
     pListHead->nLinkOffset = 0;
-    pListHead->head.pNext = ~(uintptr_t)pSVar1;
+    pListHead->head.pNext = ~(uintptr_t)pHeadLink;
 }
 
 void __fastcall TSIntrusiveListClear9(StormLinkedListStrc * pListHead) {
-    StormLinkStrc* pSVar1 = &pListHead->head;
-    pSVar1->pPrevLink = pSVar1;
+    StormLinkStrc* pHeadLink = &pListHead->head;
+    pHeadLink->pPrevLink = pHeadLink;
     pListHead->nLinkOffset = 0;
-    pListHead->head.pNext = ~(uintptr_t)pSVar1;
+    pListHead->head.pNext = ~(uintptr_t)pHeadLink;
 }
 
 // Client network timeout checks; triggers ConnectionRefused on long waits or failed connects.
@@ -3061,10 +3061,10 @@ void __fastcall Unknown10(D2IniConfigStrc * pIni) {
 }
 
 void __fastcall TSIntrusiveListClear10(StormLinkedListStrc * pListHead) {
-    StormLinkStrc* pSVar1 = &pListHead->head;
-    pSVar1->pPrevLink = pSVar1;
+    StormLinkStrc* pHeadLink = &pListHead->head;
+    pHeadLink->pPrevLink = pHeadLink;
     pListHead->nLinkOffset = 0;
-    pListHead->head.pNext = ~(uintptr_t)pSVar1;
+    pListHead->head.pNext = ~(uintptr_t)pHeadLink;
 }
 
 // JMP thunk
@@ -3074,24 +3074,24 @@ void __stdcall CheckAutomapCenterOnLoadThunk() {
 }
 
 void __fastcall TSIntrusiveListClear11(StormLinkedListStrc * pListHead) {
-    StormLinkStrc* pSVar1 = &pListHead->head;
-    pSVar1->pPrevLink = pSVar1;
+    StormLinkStrc* pHeadLink = &pListHead->head;
+    pHeadLink->pPrevLink = pHeadLink;
     pListHead->nLinkOffset = 0;
-    pListHead->head.pNext = ~(uintptr_t)pSVar1;
+    pListHead->head.pNext = ~(uintptr_t)pHeadLink;
 }
 
 void __fastcall TSIntrusiveListClear12(StormLinkedListStrc * pListHead) {
-    StormLinkStrc* pSVar1 = &pListHead->head;
-    pSVar1->pPrevLink = pSVar1;
+    StormLinkStrc* pHeadLink = &pListHead->head;
+    pHeadLink->pPrevLink = pHeadLink;
     pListHead->nLinkOffset = 0;
-    pListHead->head.pNext = ~(uintptr_t)pSVar1;
+    pListHead->head.pNext = ~(uintptr_t)pHeadLink;
 }
 
 void __fastcall TSIntrusiveListClear13(StormLinkedListStrc * pListHead) {
-    StormLinkStrc* pSVar1 = &pListHead->head;
-    pSVar1->pPrevLink = pSVar1;
+    StormLinkStrc* pHeadLink = &pListHead->head;
+    pHeadLink->pPrevLink = pHeadLink;
     pListHead->nLinkOffset = 0;
-    pListHead->head.pNext = ~(uintptr_t)pSVar1;
+    pListHead->head.pNext = ~(uintptr_t)pHeadLink;
 }
 
 ::CELLIST * __fastcall ConstructCelList(::CELLIST * pCellList) {
@@ -3109,17 +3109,17 @@ void __fastcall TSIntrusiveListClear13(StormLinkedListStrc * pListHead) {
 }
 
 void __fastcall TSIntrusiveListClear14(StormLinkedListStrc * pListHead) {
-    StormLinkStrc* pSVar1 = &pListHead->head;
-    pSVar1->pPrevLink = pSVar1;
+    StormLinkStrc* pHeadLink = &pListHead->head;
+    pHeadLink->pPrevLink = pHeadLink;
     pListHead->nLinkOffset = 0;
-    pListHead->head.pNext = ~(uintptr_t)pSVar1;
+    pListHead->head.pNext = ~(uintptr_t)pHeadLink;
 }
 
 void __fastcall TSIntrusiveListClear15(StormLinkedListStrc * pListHead) {
-    StormLinkStrc* pSVar1 = &pListHead->head;
-    pSVar1->pPrevLink = pSVar1;
+    StormLinkStrc* pHeadLink = &pListHead->head;
+    pHeadLink->pPrevLink = pHeadLink;
     pListHead->nLinkOffset = 0;
-    pListHead->head.pNext = ~(uintptr_t)pSVar1;
+    pListHead->head.pNext = ~(uintptr_t)pHeadLink;
 }
 
 static void * keep_0044c100 = (0 ? (InputIsPointInLeftPanel(*(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);

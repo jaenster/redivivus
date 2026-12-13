@@ -291,19 +291,19 @@ D2RosterStrc * SortPlayersByLevel() {
 }
 
 D2RosterPartyListStrc * __fastcall FindPartyList(uint16_t nPartyId) {
-    D2RosterPartyListStrc* pDVar1 = pRosterPartyList;
+    D2RosterPartyListStrc* pParty = pRosterPartyList;
     while (true) {
-      if (!pDVar1) {
+      if (!pParty) {
         return nullptr;
       }
-      if (pDVar1->nPartyId == nPartyId) {
+      if (pParty->nPartyId == nPartyId) {
         break;
       }
 
-      pDVar1 = pDVar1->pNext;
+      pParty = pParty->pNext;
     }
 
-    return pDVar1;
+    return pParty;
 }
 
 // @sourcefile .\GAME\Roster.cpp

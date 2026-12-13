@@ -25,17 +25,17 @@ template void TSExplicitList<SGAMEDATA, -572662307>::Destructor();
 void __thiscall Destructor2(TSExplicitList<TSHashObjectChunk<::SGAMEDATA, HASHKEY_NONE>, STPL_CHUNK_LINK_OFFSET>* pThis) {
     TSLink<TSHashObjectChunk<::SGAMEDATA, HASHKEY_NONE>>** pPrevLink;
     pThis->UnlinkAll();
-    TSLink<TSHashObjectChunk<::SGAMEDATA, HASHKEY_NONE>>* pTVar1 = &pThis->m_terminator;
-    TSLink<TSHashObjectChunk<::SGAMEDATA, HASHKEY_NONE>>* pNext = pTVar1->m_prevlink;
+    TSLink<TSHashObjectChunk<::SGAMEDATA, HASHKEY_NONE>>* pLink = &pThis->m_terminator;
+    TSLink<TSHashObjectChunk<::SGAMEDATA, HASHKEY_NONE>>* pNext = pLink->m_prevlink;
     if (!pNext) {
       return;
     }
 
-    pPrevLink = (TSLink<TSHashObjectChunk<::SGAMEDATA, HASHKEY_NONE>>**)D2_StormNextLink(pTVar1, -1);
+    pPrevLink = (TSLink<TSHashObjectChunk<::SGAMEDATA, HASHKEY_NONE>>**)D2_StormNextLink(pLink, -1);
     *pPrevLink = pNext;
-    pTVar1->m_prevlink->m_next = pTVar1->m_next;
-    pTVar1->m_prevlink = 0;
-    pTVar1->m_next = 0;
+    pLink->m_prevlink->m_next = pLink->m_next;
+    pLink->m_prevlink = 0;
+    pLink->m_next = 0;
 }
 
 // Scalar deleting destructor: destructs, then SMemFree when dwFlags & 1; returns this.
@@ -69,13 +69,13 @@ void __fastcall PlacementCopyConstructor(StormLinkedListStrc * pList, int32_t * 
       return;
     }
 
-    StormLinkStrc* pSVar1 = &pList->head;
-    pSVar1->pPrevLink = 0;
-    pSVar1->pNext = 0;
+    StormLinkStrc* pHeadLink = &pList->head;
+    pHeadLink->pPrevLink = 0;
+    pHeadLink->pNext = 0;
     int32_t nLinkOffsetValue = *pnLinkOffset;
-    pSVar1->pPrevLink = pSVar1;
+    pHeadLink->pPrevLink = pHeadLink;
     pList->nLinkOffset = nLinkOffsetValue;
-    pList->head.pNext = ~(uintptr_t)pSVar1;
+    pList->head.pNext = ~(uintptr_t)pHeadLink;
 }
 
 template<> __attribute__((noinline)) inline void TSGrowableArray<SGAMEDATA>::Destructor() {
@@ -100,17 +100,17 @@ template<> __attribute__((noinline)) inline void TSGrowableArray<SGAMEDATA>::Des
 void __thiscall Destructor3(TSExplicitList<::SGAMEDATA, -572662307>* pThis) {
     TSLink<::SGAMEDATA>** pPrevLink;
     pThis->UnlinkAll();
-    TSLink<::SGAMEDATA>* pTVar1 = &pThis->m_terminator;
-    TSLink<::SGAMEDATA>* pNext = pTVar1->m_prevlink;
+    TSLink<::SGAMEDATA>* pLink = &pThis->m_terminator;
+    TSLink<::SGAMEDATA>* pNext = pLink->m_prevlink;
     if (!pNext) {
       return;
     }
 
-    pPrevLink = (TSLink<::SGAMEDATA>**)D2_StormNextLink(pTVar1, -1);
+    pPrevLink = (TSLink<::SGAMEDATA>**)D2_StormNextLink(pLink, -1);
     *pPrevLink = pNext;
-    pTVar1->m_prevlink->m_next = pTVar1->m_next;
-    pTVar1->m_prevlink = 0;
-    pTVar1->m_next = 0;
+    pLink->m_prevlink->m_next = pLink->m_next;
+    pLink->m_prevlink = 0;
+    pLink->m_next = 0;
 }
 
 template<> void TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>>::GrowableArrayDestructorThunk() {
@@ -118,12 +118,12 @@ template<> void TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>>::Growable
 }
 
 template<> void __fastcall TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>>::UnlinkAndDestroy(TSGrowableArray<::SGAMEDATA>* pArray) {
-    TSLink<::SGAMEDATA>* pTVar1 = (TSLink<::SGAMEDATA>*)(pArray + 1);
-    if (pTVar1->m_prevlink) {
-      *(TSLink<::SGAMEDATA>**)D2_StormNextLink(pTVar1, -1) = pTVar1->m_prevlink;
-      pTVar1->m_prevlink->m_next = pTVar1->m_next;
-      pTVar1->m_prevlink = 0;
-      pTVar1->m_next = 0;
+    TSLink<::SGAMEDATA>* pLink = (TSLink<::SGAMEDATA>*)(pArray + 1);
+    if (pLink->m_prevlink) {
+      *(TSLink<::SGAMEDATA>**)D2_StormNextLink(pLink, -1) = pLink->m_prevlink;
+      pLink->m_prevlink->m_next = pLink->m_next;
+      pLink->m_prevlink = 0;
+      pLink->m_next = 0;
     }
 
     pArray->Destructor();
@@ -202,7 +202,7 @@ template<> TSHashObjectChunk<::SGAMEDATA, HASHKEY_NONE>* TSHashObjectChunk<SGAME
 }
 
 template<> __attribute__((noinline)) inline void TSExplicitList<SGAMEDATA, -572662307>::LinkNode(::SGAMEDATA * pNode, uint32_t nLinkType, ::SGAMEDATA * pExisting) {
-    TSLink<::SGAMEDATA>* pTVar1;
+    TSLink<::SGAMEDATA>* pLink;
     TSLink<::SGAMEDATA>* pNodeLink;
     if (pNode) {
 #if D2_ARCH_X86
@@ -244,10 +244,10 @@ template<> __attribute__((noinline)) inline void TSExplicitList<SGAMEDATA, -5726
         }
       default:
         {
-          pTVar1 = pAnchorLink->m_prevlink;
-          pNodeLink->m_prevlink = pTVar1;
-          pNodeLink->m_next = pTVar1->m_next;
-          pTVar1->m_next = (intptr_t)pNode;
+          pLink = pAnchorLink->m_prevlink;
+          pNodeLink->m_prevlink = pLink;
+          pNodeLink->m_next = pLink->m_next;
+          pLink->m_next = (intptr_t)pNode;
           pAnchorLink->m_prevlink = pNodeLink;
           return;
         }
@@ -339,7 +339,7 @@ template<> uint32_t __stdcall TSGrowableArray<SGAMEDATA>::RoundToMultiple(uint32
 }
 
 template<> void TSExplicitList<TSHashObjectChunk<SGAMEDATA, HASHKEY_NONE>, STPL_CHUNK_LINK_OFFSET>::LinkNode(TSHashObjectChunk<::SGAMEDATA, HASHKEY_NONE>* pNode, uint32_t nLinkType, TSHashObjectChunk<::SGAMEDATA, HASHKEY_NONE>* pExisting) {
-    TSLink<TSHashObjectChunk<::SGAMEDATA, HASHKEY_NONE>>* pTVar1;
+    TSLink<TSHashObjectChunk<::SGAMEDATA, HASHKEY_NONE>>* pLink;
     TSLink<TSHashObjectChunk<::SGAMEDATA, HASHKEY_NONE>>* ppNodeLink;
     if (pNode) {
       ppNodeLink = (TSLink<TSHashObjectChunk<::SGAMEDATA, HASHKEY_NONE>>*)((intptr_t)&pNode->nArrayAlloc + this->m_linkoffset);
@@ -373,10 +373,10 @@ template<> void TSExplicitList<TSHashObjectChunk<SGAMEDATA, HASHKEY_NONE>, STPL_
         }
       default:
         {
-          pTVar1 = ppTargetLink->m_prevlink;
-          ppNodeLink->m_prevlink = pTVar1;
-          ppNodeLink->m_next = pTVar1->m_next;
-          pTVar1->m_next = (intptr_t)pNode;
+          pLink = ppTargetLink->m_prevlink;
+          ppNodeLink->m_prevlink = pLink;
+          ppNodeLink->m_next = pLink->m_next;
+          pLink->m_next = (intptr_t)pNode;
           ppTargetLink->m_prevlink = ppNodeLink;
           return;
         }
