@@ -126,10 +126,12 @@ def check_local_file(directory, reference, local):
     differences = verify.packaging_delta(reference, local, require_toolchain=True)
     if tuple(verify.link_fields(local)) != TOOL_FIELDS:
         raise ValueError("Moved metadata field in local build")
-    times = {
+    times = [
         struct.unpack_from("<I", local, pos)[0] for name, pos, _ in TOOL_FIELDS if name.endswith("timestamp")
-    }
-    if len(times) != 1:
+    ]
+    # LINK stamps the export table before the two headers. A link that
+    # crosses a second boundary leaves that stamp one second earlier.
+    if max(times) - min(times) > 1:
         raise ValueError("Local link timestamps disagree")
     if pe_checksum([local[:0x178], bytes(4), local[0x17C:]]) != struct.unpack_from("<I", local, 0x178)[0]:
         raise ValueError("Local PE checksum is wrong")

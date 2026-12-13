@@ -213,11 +213,11 @@ def unplaced(link):
             changed = True
         if changed:
             link.save(i, tu, obj)
-    if len(removed) != 47 or sorted(special) != ["rtti", "tree"]:
-        raise ValueError(f"Unordered data changed: {len(removed)} removed, {special}")
     (link.out / "unused-data.tsv").write_text(
         "tu\tsection\tsize\tnames\n" + "\n".join(removed) + "\n", encoding="utf-8"
     )
+    if len(removed) != 49 or sorted(special) != ["rtti", "tree"]:
+        raise ValueError(f"Unordered data changed: {len(removed)} removed, {special}")
 
 
 def record(obj, name, size):

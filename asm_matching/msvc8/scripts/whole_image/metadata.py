@@ -127,153 +127,17 @@ def pack(records):
     return coff.Object(header + headers + data + symbols + struct.pack("<I", 4 + len(strings)) + strings)
 
 
-def source_tables(files, parts):
-    """Use the order of the source declarations and the existing table initializers."""
-
-    from build import CACHE
-
-    by_name = {row["name"]: row["symbol"] for row in compare.evidence("funcmap")}
-    header = (CACHE / "src/Source/D2Game/Game/Server.h").read_text("latin1")
-    names = re.findall(r"__(?:stdcall|fastcall)\s+(\w+)\(", header)
-    start = names.index("CloseGameCallback")
-    group = names[start : names.index("Unknown15") + 1]
-    server = [by_name["D2Game::GAME::Server::" + n] for n in group]
-    if len(server) != 25:
-        raise ValueError(group)
-
-    def array(prefix):
-        (part,) = [p for p in parts if p.sym.startswith(prefix)]
-        b = files[part.obj][1]
-        h = b.headers[part.s - 1]
-        result = {}
-        for j in range(b.uint(h + 32) & 65535):
-            pos, idx, kind = struct.unpack_from("<IIH", b.data, b.uint(h + 24) + 10 * j)
-            if part.pos <= pos < part.pos + part.length:
-                if kind != 6:
-                    raise ValueError(prefix)
-                result[pos - part.pos] = b.name(b.table + 18 * idx)
-        return result
-
-    ui = array("_g_UIFlagInitGameDataPanel1")
-    player = array("?gaPlayerModeMoveFuncs@")
-    monster = array("?aUmodInitTable@")
-    messages = [
-        next(p.sym for p in parts if p.target == va and p.sym.startswith("??_C@"))
-        for va in (0x6DEBE8, 0x6DEBCC)
-    ]
-    # Mode 0 has no entry here. The second field in each subsequent
-    # player mode pair is the entity variant.
-    return [
-        ("_faultMessages", 0x6DEC58, messages),
-        ("_wheelHandler", 0x70F380, [ui[8]]),
-        ("_serverCallbacks", 0x731018, server),
-        ("_entityModes", 0x732C60, [None] + [player.get(i * 8 + 4) for i in range(1, 20)]),
-        ("_initialModifiers", 0x73BF5C, [monster.get(i * 4) for i in range(3)]),
-    ]
-
-
-def inventory_codes(parts):
-    """Test the expanded inventory token list against the older 283-row table.
-
-    Use the first field of each compiled D2CompCharacterCompositeItemStrc.
-    The three extra ranges are inferred from the ordering in the reference.
-    The leading count includes the null entry at index zero.
-    """
-    (source,) = [p for p in parts if p.sym == "_gaCompDefaultCompositeItems"]
-    if source.length < 283 * 12 or any(source.blob[283 * 12 :]):
-        raise ValueError("Unexpected composite item table")
-    codes = [source.blob[i : i + 4] for i in range(0, 283 * 12, 12)]
-    if codes[0] != bytes(4) or codes[1:4] != [b"lit ", b"med ", b"hvy "]:
-        raise ValueError("Unknown composite item prefix")
-    classes = [f"{prefix}{n} " for prefix in ("ob", "ne", "dr") for n in range(1, 6)]
-    extra = "ktr axf clw skr 9ar 9xf 9lw 9qr".split()
-    codes[43:43] = [x.encode("ascii") for x in classes]
-    codes[250:250] = [(x + " ").encode("ascii") for x in extra]
-    codes.extend(f"ci{n} ".encode("ascii") for n in range(4))
-    return struct.pack("<I", len(codes)) + b"".join(codes)
-
-
-def table_records(b, files, parts, pe, fixups):
-    """Check all table targets before giving their symbolic relocations to LINK."""
-    import collections
-
-    mapping = {r["symbol"]: int(r["start"], 16) for r in compare.evidence("funcmap")}
-    mapping.update({p.sym: p.target for p in parts if p.target})
-    addresses = {
-        "_nSequences": 0x727744,
-        "_sequenceA": 0x727748,
-        "_sequenceB": 0x7277A0,
-        "_sequences": 0x7277E4,
-        "_codes": 0x7415F4,
-        "_cursorOffsets": 0x7120D8,
-        "_cursorOffsetCount": 0x7121D8,
-        "_serviceDisplayName": 0x7065E8,
-        "_lightmapRegistration": 0x712B90,
-        "_renderRegistrationTable": 0x712CD0,
-        "_renderRegistrationBlock": 0x712D50,
-        "_moduleProducts": 0x6D8788,
-    }
-    mapping.update(addresses)
+def table_records(pe):
+    """Check each remaining table against the target before LINK receives it."""
     tables = []
-    for p in initialized.pieces(0, "types", b, {}, collections.defaultdict(list), {}):
-        if p.sym not in addresses:
-            continue
-        h = b.headers[p.s - 1]
-        refs = []
-        for j in range(b.uint(h + 32) & 65535):
-            pos, idx, kind = struct.unpack_from("<IIH", b.data, b.uint(h + 24) + 10 * j)
-            if p.pos <= pos < p.pos + p.length:
-                if kind != 6:
-                    raise ValueError(p.sym)
-                refs.append((pos - p.pos, b.name(b.table + 18 * idx)))
-        length = {
-            "_codes": 87 * 4,
-            "_sequenceA": 21 * 4,
-            "_sequences": 2 * 4,
-            "_cursorOffsets": 32 * 8,
-            "_cursorOffsetCount": 4,
-            "_serviceDisplayName": 17,
-            "_moduleProducts": 4 + 8 * 0xB0,
-        }.get(p.sym, p.length)
-        if length > p.length or any(p.blob[length:]):
-            raise ValueError(p.sym)
-        if p.sym == "_moduleProducts" and (p.section != ".rdata" or refs):
-            raise ValueError("Unexpected product table contribution")
-        tables.append((p.sym, p.section.encode("ascii"), p.blob[:length], refs))
-    if len(tables) != len(addresses):
-        raise ValueError("Missing layout probe data")
-    addresses["_inventoryCodes"] = 0x7447CC
-    tables.append(("_inventoryCodes", b".data", inventory_codes(parts), []))
-    # The size passed by the caller and the corresponding data pointer
-    # also appear as an aligned pair in the read-only area. CL supplies
-    # the whole 0x12b2-byte array, which ends before the padding.
-    (item,) = [(i, p) for i, p in enumerate(parts) if p.sym.startswith("?gaWardenModuleLoadData@")]
-    idx, part = item
-    if part.target != 0x6D74B0 or len(part.blob) < 0x12B2 or any(part.blob[0x12B2:]):
-        raise ValueError("Check the extent of the embedded data")
-    name = initialized.order_key(part, idx)
-    mapping[name] = part.target
-    addresses["_embeddedSizeAndAddress"] = 0x6D8D0C
-    tables.append(("_embeddedSizeAndAddress", b".rdata", struct.pack("<II", 0x12B2, 0), [(4, name)]))
-    for key, target, values in source_tables(files, parts):
-        addresses[key] = target
-        refs = [(i * 4, name) for i, name in enumerate(values) if name]
-        tables.append((key, b".data" if target >= 0x705000 else b".rdata", bytes(4 * len(values)), refs))
-    for key, target, blob in adjacent(parts):
+    addresses = {}
+    for key, target, blob in adjacent():
         if key in addresses or target in addresses.values():
             raise ValueError(f"Duplicate array: {key}")
         addresses[key] = target
-        tables.append((key, b".data" if target >= 0x705000 else b".rdata", blob, []))
-    for key, _, blob, refs in tables:
-        check = bytearray(blob)
-        rva = addresses[key] - 0x400000
-        for pos, name in refs:
-            if rva + pos not in fixups:
-                raise ValueError((key, name))
-            addend = struct.unpack_from("<I", blob, pos)[0]
-            struct.pack_into("<I", check, pos, mapping[name] + addend)
-        if pe.get_data(rva, len(blob)) != check:
+        if pe.get_data(target - 0x400000, len(blob)) != blob:
             raise ValueError(f"Check {key}, {len(blob)} bytes")
+        tables.append((key, b".data" if target >= 0x705000 else b".rdata", blob, []))
     return tables, addresses
 
 
@@ -411,7 +275,7 @@ def add(link, files, parts):
         records.append((key, sec, blob, refs))
     if len(records) != 82 or len(addresses) != 46:
         raise ValueError("Unexpected RTTI output")
-    tables, locations = table_records(b, files, parts, pe, fixups)
+    tables, locations = table_records(pe)
     records.extend(tables)
     addresses.update(locations)
     sdk_guids(link, files, parts, pe)

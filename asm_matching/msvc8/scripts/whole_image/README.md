@@ -342,8 +342,8 @@ Each row is a candidate for a later change to the tree.
 | Six widget destructors | [widgets.py](widgets.py) compiles them as members of a genuine virtual base and renames the results. | The widget classes as real C++ classes with virtual destructors and compiler-made tables, in place of the hand-written table arrays. |
 | The crashy units | [crashy.py](crashy.py) rebuilds five units with one shared lock class, reordered lookups and inline helpers that fix the unwind table order. | The lock constructor and destructor at `00401a40` and `00401a60` as members of one class. The reordering and helpers could move as they are. |
 | Functions outside the game census | [tokens.cpp](tokens.cpp), [directory.cpp](directory.cpp), [message_list.cpp](message_list.cpp) and [compare_bytes.inl](compare_bytes.inl) in D2Hell. [report.cpp](report.cpp) for one type descriptor. | The same functions in the tree, with entries in the function map. |
-| Data with no definition in the tree | [tables.py](tables.py) (zlib notices, audio interface IDs and game ID arrays), [curves.py](curves.py) (five 256-entry tables at `007420d8`), [records.py](records.py) and [queue_form.cpp](queue_form.cpp) (ATL parser constants, an unused form record, crash report labels), [metadata.py](metadata.py) and [types.cpp](types.cpp) (type records for classes whose names or virtual tables are separate in the sources). | Definitions beside their neighbors, as was done for the Warden block. |
-| Names and owners | [renames.tsv](renames.tsv) for 104 symbols, [owners.tsv](owners.tsv) for 32 global fragments and [sdk-guids.tsv](sdk-guids.tsv) for 84 SDK identifiers. | The current names in the evidence tables. |
+| Data with no definition in the tree | [tables.py](tables.py) (the zlib notices and five audio interface IDs), [records.py](records.py) and [queue_form.cpp](queue_form.cpp) (ATL parser constants, an unused form record, crash report labels), [metadata.py](metadata.py) and [types.cpp](types.cpp) (type records for classes whose names or virtual tables are separate in the sources), and the repeated language name table in [initialized.py](initialized.py). | Definitions beside their neighbors, as was done for the Warden block and the game tables. |
+| Names and owners | [renames.tsv](renames.tsv) for 104 symbols, [owners.tsv](owners.tsv) for 32 global fragments, [sdk-guids.tsv](sdk-guids.tsv) for 84 SDK identifiers and [placements.tsv](placements.tsv) for the 58 definitions that are newer than the data audit or that it lists at another address. | The current names and addresses in the evidence tables. |
 | Link order and addresses of functions, data and zero-filled storage | The function and data maps, applied with `/ORDER` and section names by [layout.py](layout.py), [coff.py](coff.py), [initialized.py](initialized.py), [zerofill.py](zerofill.py), [constants.py](constants.py), [exception_order.py](exception_order.py) and [import_order.py](import_order.py). The ordinary module-order link in `native/` has 7.8% of the file's positions. | The original's object and library order. The record cannot fully identify it. |
 | Icons, version record, manifest and export names | The 1.14c update through [release_interface.py](release_interface.py). | A resource script, manifest and export list in the tree. The icon images are Blizzard's and stay outside. |
 
@@ -791,22 +791,30 @@ Each comes from an installed SDK object and must match in all 16 bytes.
 [records.py](records.py) compiles ATL metadata and the queue form and
 reconstructs the second compression library notice.
 
-[tables.py](tables.py) builds other arrays from adjacent source records,
-identifiers, sequences and constants inferred from the reference.
-[curves.py](curves.py) uses piecewise linear integer interpolation to
-reconstruct five 256-entry tables. The control points were inferred from
-the original values. The source of the curves and their use are unknown.
-The script checks the generated data and pointer targets before linking.
-The inferred tables cannot establish what the original source looked
-like. The size and pointer at `006d8d0c` refer to the 4,786-byte slot
-described [above](#earlier-release-input).
+[tables.py](tables.py) builds the three zlib notices from the version and
+credits in this checkout, and five audio class and interface IDs that
+the Windows 10 `dxguid` import lacks. The script checks each of them
+against the target before linking.
 
-[types.cpp](types.cpp) also compiles the two product records at
-`006d8788`. The tags match D2DV and D2XP in the Bnclient sources.
-The tags are 176 bytes apart. A count and eight rows occupy exactly
-the 1,412 bytes before the next table. The field meanings are inferred.
-The independent verifier constructs these rows from the field offsets
-and checks the reserved bytes and all six empty rows.
+The other tables that earlier versions of these scripts supplied are now
+definitions in the tree: arrays that were declared too short, counts and
+tables that no code reads, and records that a symbol entered part of the
+way through. Each stands beside its neighbors in the unit that owns
+them, or in `Source/globals` where the owner is not known or where a new
+global changes that unit's code. [placements.tsv](placements.tsv) gives
+their addresses, because the data audit predates them. The names of the
+unread ones describe their content or carry their address. What the
+original source called them is unknown.
+
+The five 256-entry tables at `007420d8` are written out in
+`Source/D2CMP/Draw.cpp`. Sixteen to nineteen control points per table
+reproduce every value by integer interpolation, so they were probably
+drawn as curves. Their use is unknown.
+
+The product table at `006d8788` holds a count and eight 176-byte rows.
+Two are filled, with the tags D2DV and D2XP that the Bnclient sources
+also use. The field meanings are inferred. The size and pointer at
+`006d8d0c` refer to the 4,786-byte embedded module.
 
 [debug_directory.py](debug_directory.py) arranges compiler contributions
 around the LINK-generated debug directory. It gives the 105 strings and

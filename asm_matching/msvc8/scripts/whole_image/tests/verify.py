@@ -735,7 +735,7 @@ def write_summary(
                 f"* 1.14c patch SHA-256 `{release.patch}`",
                 f"* Earlier executable SHA-256 `{release.member}`",
                 "",
-                "The two product records and unused slots are compiled separately. The verifier "
+                "The two product records and unused slots are compiled from the table in the same file. The verifier "
                 "reconstructed all 1,412 bytes from the D2DV and D2XP tags and field offsets. "
                 f"Their combined SHA-256 is `{release.products}`.",
             ]

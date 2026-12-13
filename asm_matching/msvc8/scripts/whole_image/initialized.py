@@ -18,7 +18,21 @@ from build import CACHE, run
 from compare import ROOT, evidence
 
 
+def placements():
+    """Addresses of definitions that are newer than the data audit, or that it lists elsewhere."""
+    with Path(__file__).with_name("placements.tsv").open(encoding="utf-8") as f:
+        return {
+            (row["unit"], row["symbol"]): (int(row["address"], 16), int(row["size"]))
+            for row in csv.DictReader(f, delimiter="\t")
+        }
+
+
+PLACED = placements()
+
+
 def addr(tu, n, table, unique, byname):
+    if (tu, n) in PLACED:
+        return PLACED[tu, n]
     # These file-local variables changed their decorated names after
     # the data audit. The referenced storage and owners have not moved.
     if tu == "Source/Storm/3rdparty/PKWARE/explode" and "??explode@1PKWARE@" in n:
@@ -209,6 +223,9 @@ def gather(link):
         b = coff.Object(f.read_bytes())
         files[i] = (tu, b)
         parts += list(pieces(i, tu, b, table, unique, byname))
+    stale = sorted(set(PLACED) - {(p.tu, p.sym) for p in parts})
+    if stale:
+        raise ValueError(f"placements.tsv names symbols that no unit defines: {stale}")
     assign_strings(parts, link, audit, raw)
     # The 1.0f next to ErrorManager's 10.0, two doubles used by
     # UpdateParticles and the 100.0f shared by the two sound routines.
@@ -279,12 +296,6 @@ def extents():
 def derive(parts):
     ps = nameparts(parts)
     sizes = extents()
-    # Merc.cpp emits seven six-byte frames and six bytes of section
-    # alignment. The following sequence starts on a four-byte boundary.
-    (frames,) = [p for p in ps if p.sym.startswith("?D2MonSeqTxt_ARRAY_007466dc@")]
-    if sizes[frames.target] != (42, 42) or frames.size != 48 or any(frames.blob[42:]):
-        raise ValueError("Unexpected frame array before the Jab sequences")
-    frames.size = 42
     # The strings, constants and initialized globals are /ORDER keys.
     # Don't cross into the CRT table and import descriptors at the tail.
     active = []
