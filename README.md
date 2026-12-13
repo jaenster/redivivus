@@ -5,7 +5,7 @@
 
 [![Functions identical to 1.14d](https://img.shields.io/badge/functions%20identical-100.00%25-2e7d32?style=for-the-badge)](BYTE-MATCHING.md)
 [![Code bytes identical](https://img.shields.io/badge/code%20bytes%20identical-100.00%25-1565c0?style=for-the-badge)](BYTE-MATCHING.md)
-[![Line coverage](https://img.shields.io/badge/line%20coverage-85.11%25-2e7d32?style=for-the-badge)](Redivivus/tools/coverage.sh)
+[![Test coverage](https://img.shields.io/badge/test%20coverage-85.11%25-2e7d32?style=for-the-badge)](Redivivus/tools/coverage.sh)
 
 Redivivus is Diablo II: Lord of Destruction 1.14d recovered as C++ source that builds. It is
 not a remake or a lookalike engine: it is the shipped 1.14d program, reverse-engineered function
