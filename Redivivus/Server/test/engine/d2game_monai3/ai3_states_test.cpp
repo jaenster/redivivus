@@ -37,14 +37,26 @@ bool Busy(D2UnitStrc * p) {
     return D2Common::DATATBLS::ItemStats::StatsGetState(p, STATE_uninterruptable) != 0;
 }
 
+void Own(D2AiGeneralStrc * pAi, D2UnitStrc * pOwner) {
+    pAi->nOwnerGUIDEx = pOwner ? (int)pOwner->nUnitGUID : -1;
+    // AllocAiGeneral's defaults: no owner GUID, UNIT_MONSTER.
+    pAi->eOwnerTypeEx = pOwner ? UNIT_PLAYER : UNIT_MONSTER;
+}
+
 struct Tally {
     int nRows = 0;
     int nCalls = 0;
     int nChanged = 0;   // the call changed the mode, the state or the think timer
 };
 
-void SweepRows(Field & f, int nFirst, int nLast, uint32_t nSeedBase, Tally & t) {
-    static const int kDistances[3] = {2, 10, 25};
+// nVariant 0: states 0..6 at full life, distances 2, 10, 25, nArgs[1] = state % 3, nArgs[2] = state / 2.
+// nVariant 1: states 0..11 at 15 percent life, distances 1, 6, 16, nArgs[1] = nArgs[2] = state.
+// nVariant 2: as 0, the player set as the monster's owner (AI record +0x2c/+0x30, GetOwnerUnit), so
+// the pet, hireling and summon thinks follow it.
+void SweepRows(Field & f, int nFirst, int nLast, uint32_t nSeedBase, Tally & t, int nVariant = 0) {
+    static const int kDistanceSets[3][3] = {{2, 10, 25}, {1, 6, 16}, {2, 10, 25}};
+    const int(&kDistances)[3] = kDistanceSets[nVariant];
+    const int nStates = nVariant == 1 ? 12 : 7;
     const int nRows = D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize;
     const eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(f.Room());
     for (int nClass = nFirst; nClass <= nLast && nClass < nRows; nClass++) {
@@ -59,12 +71,15 @@ void SweepRows(Field & f, int nFirst, int nLast, uint32_t nSeedBase, Tally & t) 
         }
         t.nRows++;
         uint32_t nGuid = pMon->nUnitGUID;
-        for (int nState = 0; nState < 7; nState++) {
+        for (int nState = 0; nState < nStates; nState++) {
             for (int bEngaged = 0; bEngaged <= 1; bEngaged++) {
                 for (int nDist : kDistances) {
                     pMon = FindMonster(nGuid);
                     if (!pMon || Mode(pMon) == kModeDeath || Mode(pMon) == kModeDead || Busy(pMon)) {
                         if (pMon) {
+                            if (AiOf(pMon)) {
+                                Own(AiOf(pMon), nullptr);
+                            }
                             f.Free(pMon);
                         }
                         pMon = f.Spawn(nClass, 3, 0, nSeedBase + (uint32_t)nClass);
@@ -79,8 +94,16 @@ void SweepRows(Field & f, int nFirst, int nLast, uint32_t nSeedBase, Tally & t) 
                     }
                     ToNeutral(f.Game(), pMon);
                     pAi->nArgs[0] = nState;
-                    pAi->nArgs[1] = nState % 3;
-                    pAi->nArgs[2] = nState >> 1;
+                    pAi->nArgs[1] = nVariant == 1 ? nState : nState % 3;
+                    pAi->nArgs[2] = nVariant == 1 ? nState : nState >> 1;
+                    if (nVariant == 2) {
+                        Own(pAi, f.Player());
+                    }
+                    if (nVariant == 1) {
+                        const int nMax = D2Common::Stats::StatsEx::StatsGetCurrentStat(pMon, UNITSTAT_maxhp, 0);
+                        const int nLow = nMax / 100 * 15;
+                        D2Common::Stats::StatsEx::SetUnitStat(pMon, UNITSTAT_hitpoints, nLow < 0x100 ? nMax : nLow, 0);
+                    }
                     SetSeed(pMon, nSeedBase + (uint32_t)(nClass * 64 + nState * 8 + bEngaged * 4 + nDist));
                     const uint32_t eModeBefore = Mode(pMon);
                     const int32_t nThinkBefore = ThinkIn(f.Game(), pMon);
@@ -99,6 +122,11 @@ void SweepRows(Field & f, int nFirst, int nLast, uint32_t nSeedBase, Tally & t) 
                     f.UpdateClient();
                     d2game_monai2::MakeSturdy(f.Player());
                 }
+            }
+        }
+        if (D2UnitStrc * pLast = FindMonster(nGuid)) {
+            if (AiOf(pLast)) {
+                Own(AiOf(pLast), nullptr);
             }
         }
         // No think moves the player off the level or out of its room.
@@ -137,5 +165,45 @@ TEST_CASE("ai3 states: the thinks of rows 500 on with forced states keep the uni
     Tally t;
     SweepRows(f, 500, 100000, 0x8000, t);
     CHECK(t.nRows > 150);
+    CHECK(t.nChanged > t.nCalls / 2);
+}
+
+TEST_CASE("ai3 states: wounded, the thinks of rows 0 to 349 with states up to 11 stay sound") {
+    UNITS_TEST_REQUIRE_WORLD();
+    Field f(1, "ai3st4");
+    REQUIRE(f.Ok());
+    Tally t;
+    SweepRows(f, 0, 349, 0x9000, t, 1);
+    CHECK(t.nRows > 200);
+    CHECK(t.nChanged > t.nCalls / 2);
+}
+
+TEST_CASE("ai3 states: wounded, the thinks of rows 350 on with states up to 11 stay sound") {
+    UNITS_TEST_REQUIRE_WORLD();
+    Field f(1, "ai3st5");
+    REQUIRE(f.Ok());
+    Tally t;
+    SweepRows(f, 350, 100000, 0xa000, t, 1);
+    CHECK(t.nRows > 200);
+    CHECK(t.nChanged > t.nCalls / 2);
+}
+
+TEST_CASE("ai3 states: owned by the player, the thinks of rows 0 to 399 stay sound") {
+    UNITS_TEST_REQUIRE_WORLD();
+    Field f(1, "ai3st6");
+    REQUIRE(f.Ok());
+    Tally t;
+    SweepRows(f, 0, 399, 0xb000, t, 2);
+    CHECK(t.nRows > 250);
+    CHECK(t.nChanged > t.nCalls / 2);
+}
+
+TEST_CASE("ai3 states: owned by the player, the thinks of rows 400 on stay sound") {
+    UNITS_TEST_REQUIRE_WORLD();
+    Field f(1, "ai3st7");
+    REQUIRE(f.Ok());
+    Tally t;
+    SweepRows(f, 400, 100000, 0xc000, t, 2);
+    CHECK(t.nRows > 200);
     CHECK(t.nChanged > t.nCalls / 2);
 }
