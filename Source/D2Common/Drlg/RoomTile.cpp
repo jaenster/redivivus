@@ -227,7 +227,7 @@ static void __stdcall sCreatesPresets(D2DrlgTileDataStrc * pTileData, int nWorld
 }
 
 // All three call sites (0066dce9 in CreateWallTileData, 0066e776 and 0066e92e in sUpdateTileType) do MOV ECX,ESI with ESI holding the room. nWorldX and nWorldY are forwarded to CreatesPresets.
-static D2_INLINE void __stdcall sSetWallTileFlags(D2RoomExStrc * pRoomEx, D2DrlgTileDataStrc * pTileData, uint32_t nRawTileFlags, int nTileType, int nWorldX, int nWorldY) {
+static void __stdcall sSetWallTileFlags(D2RoomExStrc * pRoomEx, D2DrlgTileDataStrc * pTileData, uint32_t nRawTileFlags, int nTileType, int nWorldX, int nWorldY) {
     if (pRoomEx && (nTileType == 9 || nTileType == 8)) {
       sCreatesPresets(pTileData, nWorldX, 0, pRoomEx, nRawTileFlags, nWorldY);
     }
@@ -283,14 +283,14 @@ static D2_INLINE void __stdcall sSetWallTileFlags(D2RoomExStrc * pRoomEx, D2Drlg
 // Converts a minimap tile position to the screen position of the tile's top corner: one row down,
 // through CoordsMiniMapToScreen, then 40 pixels down. Unreferenced out-of-line copy at 0066d800;
 // sWorldToTileScreenPos expands it.
-D2_INLINE void __fastcall MiniMapToTileScreen(int * pX, int * pY) {
+void __fastcall MiniMapToTileScreen(int * pX, int * pY) {
     ++*pY;
     Transform::CoordsMiniMapToScreen(pX, pY);
     *pY += 0x28;
 }
 
 // Converts world tile coordinates to screen position and room-relative offsets. Output: the tile's screen position (screenY+40) and its position relative to the room origin. Calls CoordsMiniMapToScreen for isometric transform.
-static D2_INLINE void __stdcall sWorldToTileScreenPos(D2DrlgTileDataStrc * pTileData, D2RoomExStrc * pRoomEx, int nWorldX, int nWorldY) {
+static void __stdcall sWorldToTileScreenPos(D2DrlgTileDataStrc * pTileData, D2RoomExStrc * pRoomEx, int nWorldX, int nWorldY) {
     pTileData->nPosX = nWorldX - pRoomEx->sCoords.WorldPosition.x;
     pTileData->nPosY = nWorldY - pRoomEx->sCoords.WorldPosition.y;
     MiniMapToTileScreen(&nWorldX, &nWorldY);
@@ -351,7 +351,7 @@ void __fastcall FillTileData(D2RoomExStrc * pRoomEx, D2DrlgTileDataStrc * pTileD
 
 // Allocates from floor tile array, links into floor list, calls FillTileData.
 // 1.14d mac: 001619aa
-D2_INLINE D2DrlgTileDataStrc * __fastcall CreateFloorTileData(D2RoomExStrc * pRoomEx, D2DrlgTileDataStrc * * ppTileHead, int nPosX, int nPosY, uint32_t nGridFlags, D2TileLibraryEntryStrc * pTileLibEntry) {
+D2DrlgTileDataStrc * __fastcall CreateFloorTileData(D2RoomExStrc * pRoomEx, D2DrlgTileDataStrc * * ppTileHead, int nPosX, int nPosY, uint32_t nGridFlags, D2TileLibraryEntryStrc * pTileLibEntry) {
     D2DrlgTileGridStrc* pTileGrid = pRoomEx->pRoomTiles;
     D2DrlgTileDataStrc* pTileData = pTileGrid->sRoomTiles.pFloorTiles + pTileGrid->nFloors;
     if (ppTileHead) {

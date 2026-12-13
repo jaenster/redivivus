@@ -1591,7 +1591,7 @@ int __stdcall CreateCharEntry(uint16_t * wszCharName, uint16_t * wszCommandStrin
 }
 
 // 1.14d mac: 002c0bdd
-D2_INLINE void __stdcall AddCreateNewEntry() {
+void __stdcall AddCreateNewEntry() {
     uint16_t* pwszTitle = D2Lang::StrTable::strtable::GetLocaleString(0x1419);
     uint16_t wCommandStrId = 0x141b;
     if (MainMenus::OogCurrentCharSelectionMode != CHAR_SELECTION_BNET) {
@@ -1603,7 +1603,7 @@ D2_INLINE void __stdcall AddCreateNewEntry() {
     CreateCharEntry(pwszTitle, pwszCommandString, 1, '\f');
 }
 
-D2_INLINE void __stdcall AddRetrievingEntry() {
+void __stdcall AddRetrievingEntry() {
     uint16_t wszEmptyCommand[2];
     uint16_t* pwszTitle = D2Lang::StrTable::strtable::GetLocaleString(0x2b3b);
     wszEmptyCommand[0] = 0;

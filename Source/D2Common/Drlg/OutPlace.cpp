@@ -1012,7 +1012,7 @@ namespace D2Common::Drlg::OutPlace {
 
 // Looks up road preset ID from direction data tables.
 // 1.14d mac: 00158400
-D2_INLINE int32_t __fastcall GetRoadPresetId(int32_t nDirX, int32_t nDirY, int32_t nRoadType) {
+int32_t __fastcall GetRoadPresetId(int32_t nDirX, int32_t nDirY, int32_t nRoadType) {
     int32_t nDirection = gaRoadPresetDirectionLookup[nDirX + nDirY * 3 + 4];
     if (nRoadType >= 4) {
       return gRoadPresetIdLookupTable[nRoadType - 4 + nDirection * 2];
@@ -1023,7 +1023,7 @@ D2_INLINE int32_t __fastcall GetRoadPresetId(int32_t nDirX, int32_t nDirY, int32
 
 // Extended road preset lookup with directional offsets.
 // 1.14d mac: 00158441
-D2_INLINE int32_t __fastcall GetAdjacentRoadPresetId(int32_t nDirX, int32_t nDirY, int32_t nPrevDirX, int32_t nPrevDirY, int32_t nRoadType) {
+int32_t __fastcall GetAdjacentRoadPresetId(int32_t nDirX, int32_t nDirY, int32_t nPrevDirX, int32_t nPrevDirY, int32_t nRoadType) {
     if (nDirX < 0) {
       nDirX += -2;
     } else if (0 < nDirX) {
@@ -1290,7 +1290,7 @@ static unsigned int gdwDrlgLevelPlacementFlags; D2_STATIC_GUARD_BSS(gdwDrlgLevel
 // Adjusts position by +/-16 or +/-8 based on sub-variant.
 // UNREFERENCED - likely dead code or cut from final build.
 // 1.14d mac: 0015b242
-static D2_INLINE void __stdcall sCalcEdgeBorderCoords(D2DrlgCoordsStrc * pOutCoords, D2DrlgCoordsStrc * pLevelCoords, int32_t nVariant, int32_t nDirection) {
+static void __stdcall sCalcEdgeBorderCoords(D2DrlgCoordsStrc * pOutCoords, D2DrlgCoordsStrc * pLevelCoords, int32_t nVariant, int32_t nDirection) {
     switch (nDirection) {
       case 0:
         pOutCoords->WorldPosition.x = pLevelCoords->WorldPosition.x;
@@ -1335,7 +1335,7 @@ static D2_INLINE void __stdcall sCalcEdgeBorderCoords(D2DrlgCoordsStrc * pOutCoo
 // nDirection = direction (0-3), pOutCoords = output rect.
 // UNREFERENCED - likely dead code or cut from final build.
 // 1.14d mac: 0015b300
-static D2_INLINE void __stdcall sCalcEdgeBorderCoordsFlipped(D2DrlgCoordsStrc * pOutCoords, D2DrlgCoordsStrc * pLevelCoords, int32_t nVariant, int32_t nDirection) {
+static void __stdcall sCalcEdgeBorderCoordsFlipped(D2DrlgCoordsStrc * pOutCoords, D2DrlgCoordsStrc * pLevelCoords, int32_t nVariant, int32_t nDirection) {
     switch (nDirection) {
       case 0:
         pOutCoords->WorldPosition.x = pLevelCoords->WorldPosition.x + pLevelCoords->WorldSize.x - pOutCoords->WorldSize.x;

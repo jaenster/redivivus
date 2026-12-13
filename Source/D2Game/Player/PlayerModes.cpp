@@ -151,7 +151,7 @@ namespace D2Game::PLAYER::PlayerModes {
 
 // Sets the skill a player starts once it reaches its target.
 // 0057ed50 is the out-of-line copy, with no callers; StartModeID expands it (the Mac too).
-D2_INLINE void __fastcall PlrModesSetQueuedSkill(D2UnitStrc * pUnit, uint32_t eSkill) {
+void __fastcall PlrModesSetQueuedSkill(D2UnitStrc * pUnit, uint32_t eSkill) {
     if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer) {
       pUnit->pUnitData.pUnitDataPlayer->eQueuedSkillId = eSkill;
     }

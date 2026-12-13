@@ -2667,7 +2667,7 @@ BOOL __fastcall OperateFuncPortalToAct4(D2ObjectOperateFnArg * pOperation) {
 }
 
 // 1.14d mac: 001efce0
-D2_INLINE void __fastcall ObjmodeClearObjectUnitLink(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pObject) {
+void __fastcall ObjmodeClearObjectUnitLink(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pObject) {
     if (!pObject || UnitGetClass(pObject) != 0x151) {
       return;
     }

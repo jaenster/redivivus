@@ -510,7 +510,7 @@ int32_t __fastcall GetRosterClass(int32_t nRosterGUID) {
 }
 
 // 1.14d mac: 000769f0
-D2_INLINE DWORD __fastcall GetRosterOwnerGUID(DWORD nRosterGUID) {
+DWORD __fastcall GetRosterOwnerGUID(DWORD nRosterGUID) {
     for (D2RosterPetStrc* pRosterPet = RosterPets::pRosterPet; pRosterPet; pRosterPet = pRosterPet->pNext) {
       if (pRosterPet->nRosterGUID == nRosterGUID) {
         return pRosterPet->nOwnerGUID;

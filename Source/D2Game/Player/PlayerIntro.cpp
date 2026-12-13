@@ -72,7 +72,7 @@ namespace D2Game::PLAYER::PlayerIntro {
 
 // Maps an NPC's MonStats id to its bit in the spoken-with-NPC buffers, 0 when it has none.
 // 00572330 is the out-of-line copy, with no callers; the spoken-with-NPC accessors expand it (the Mac too).
-D2_INLINE int __fastcall GetNPCBitIndex(int32_t nMonStatsId) {
+int __fastcall GetNPCBitIndex(int32_t nMonStatsId) {
     for (int i = 0; i < gnNPCSpokenBitIndexMapCount; i++) {
       if (gaNPCSpokenBitIndexMap[i][0] == nMonStatsId) {
         return gaNPCSpokenBitIndexMap[i][1];

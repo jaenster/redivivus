@@ -71,22 +71,16 @@ static CRITICAL_SECTION gcsErrorHandlerList = {}; D2_STATIC_GUARD(gcsErrorHandle
 static uint32_t gbFaultHandlerListInitialized = 0; D2_STATIC_GUARD(gbFaultHandlerListInitialized, "gbFaultHandlerListInitialized");
 static pfnFaultError g_pfnFaultErrorCallback = (pfnFaultError)0; D2_STATIC_GUARD(g_pfnFaultErrorCallback, "g_pfnFaultErrorCallback");
 
-// Game.exe's global operator new is 00405410 (Source/Game/Main.cpp). Under VC8 it is the real
-// replacement and `D2HELL_NEW WCHAR[n]` is the original's plain `new WCHAR[n]`, which calls it
-// directly. Other compilers keep their own global operator new, so there the array new goes
-// through a tagged placement form to Game::Main::OperatorNewShim, the same function by name;
-// VC8 emits the checked count multiply (mul/seto/or) for both.
+// Game.exe's global operator new is 00405410 (Source/Game/Main.cpp). The build keeps the
+// compiler's own global operator new, so the original's `new WCHAR[n]` goes through a tagged
+// placement form to Game::Main::OperatorNewShim, the same function by name.
 namespace {
 enum D2HellNewArray { D2HELL_NEW_ARRAY };
 }
 inline void * operator new[](size_t nSize, D2HellNewArray) {
     return Game::Main::OperatorNewShim((uint32_t)nSize);
 }
-#if defined(_MSC_VER) && _MSC_VER < 1800
-#define D2HELL_NEW new
-#else
 #define D2HELL_NEW new (D2HELL_NEW_ARRAY)
-#endif
 
 namespace D2Hell {
 
@@ -482,7 +476,7 @@ void __fastcall TSLinkTMessageSourceUnlink(StormLinkStrc * pLink) {
     pLink->pNext = 0;
 }
 
-D2_INLINE StormLinkStrc * __thiscall LinkedListGetOffset(StormLinkedListStrc * pList, void * pItem) {
+StormLinkStrc * __thiscall LinkedListGetOffset(StormLinkedListStrc * pList, void * pItem) {
     return pItem ? (StormLinkStrc*)(pList->nLinkOffset + (char*)pItem) : &pList->head;
 }
 

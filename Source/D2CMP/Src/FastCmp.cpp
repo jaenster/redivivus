@@ -170,7 +170,7 @@ void __fastcall ConvertDCCWithPaletteRemap(DC6 * pDCC, DC6 * pDCCDest, pfnRGBToP
 }
 
 // EAX is loaded from pbRLEData at entry and advanced through the whole RLE-skip loop; RET leaves the advanced pointer in EAX, matching the caller's own extraout variable name pbRLEData.
-D2_INLINE uint8_t * __fastcall SkipRLERows(uint8_t * pbRLEData, int32_t nRowsToSkip) {
+uint8_t * __fastcall SkipRLERows(uint8_t * pbRLEData, int32_t nRowsToSkip) {
     uint8_t bRLEToken;
     for (; nRowsToSkip; nRowsToSkip--) {
       while (true) {

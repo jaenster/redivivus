@@ -30,7 +30,7 @@ namespace D2Common::Drlg::DrlgVer {
 // Allocates 0x14-byte vertex node.
 // @sourcefile .\DRLG\DrlgVer.cpp
 // 1.14d mac: 001508c0
-D2_INLINE D2DrlgVertexStrc * __fastcall AllocVertex(D2PoolManagerStrc * pMemory, uint8_t nDirection) {
+D2DrlgVertexStrc * __fastcall AllocVertex(D2PoolManagerStrc * pMemory, uint8_t nDirection) {
     D2DrlgVertexStrc* pVertex = D2_NEW_POOL_AT(pMemory, D2DrlgVertexStrc, ".\\DRLG\\DrlgVer.cpp", 0x13);
     memset(pVertex, 0, sizeof(*pVertex));
     pVertex->nDirection = nDirection;

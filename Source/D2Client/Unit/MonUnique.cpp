@@ -37,7 +37,7 @@ namespace D2Client::UNIT::MonUnique {
 // A unit's monster data, null when it is not a monster.
 // 004ac730 is the out-of-line copy, with no callers; GetMonUModList and the name-seed and boss-id
 // getters and setters expand it.
-D2_INLINE D2UnitDataMonsterStrc * __fastcall GetMonsterData(D2UnitStrc * pUnit) {
+D2UnitDataMonsterStrc * __fastcall GetMonsterData(D2UnitStrc * pUnit) {
     return pUnit && UnitGetType(pUnit) == UNIT_MONSTER ? pUnit->pUnitData.pUnitDataMonster : nullptr;
 }
 

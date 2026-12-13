@@ -235,7 +235,7 @@ int __fastcall Unknown1(uint32_t * pFlags, int nValue) {
 }
 
 // 1.14d mac: 002d7894
-D2_INLINE char * __fastcall GetStringEnd(char * szText) {
+char * __fastcall GetStringEnd(char * szText) {
     if (!szText) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xad);
       exit(-1);
@@ -773,7 +773,7 @@ BOOL __stdcall OnPressWaitInLineCancel(D2ControlMsg * pControlMsg) {
 // True when the character's progress bits (0x1f00) open Nightmare: 0x500 for an expansion
 // character, 0x400 for a classic one. 00442a80 is the out-of-line copy, with no callers; the
 // game-list filters expand it, as the Mac does. Not file-static: the copy takes the status in ECX.
-D2_INLINE BOOL __fastcall CanJoinNightmare(eD2PlayerStatus wPlayerStatus) {
+BOOL __fastcall CanJoinNightmare(eD2PlayerStatus wPlayerStatus) {
     if (wPlayerStatus & PLAYERSTATUS_Expansion) {
       return (wPlayerStatus & 0x1f00u) >= 0x500;
     }
@@ -782,7 +782,7 @@ D2_INLINE BOOL __fastcall CanJoinNightmare(eD2PlayerStatus wPlayerStatus) {
 
 // True when the character's progress bits (0x1f00) open Hell: 0xa00 for an expansion character,
 // 0x800 for a classic one. 00442ab0 is the out-of-line copy, with no callers.
-D2_INLINE BOOL __fastcall CanJoinHell(eD2PlayerStatus wPlayerStatus) {
+BOOL __fastcall CanJoinHell(eD2PlayerStatus wPlayerStatus) {
     if (wPlayerStatus & PLAYERSTATUS_Expansion) {
       return (wPlayerStatus & 0x1f00u) >= 0xa00;
     }

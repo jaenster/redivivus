@@ -814,7 +814,7 @@ static void __stdcall sRevealTile(D2DrlgTileDataStrc * pTileData, D2RoomExStrc *
 }
 
 // No caller in 1.14d: LoadLayerFromFile expands it for each cell list.
-D2_INLINE void __stdcall AddCellByCoords(int16_t nCellNo, int16_t nPixelX, int16_t nPixelY, D2AutomapCellStrc * * ppTree, BOOL fSaved) {
+void __stdcall AddCellByCoords(int16_t nCellNo, int16_t nPixelX, int16_t nPixelY, D2AutomapCellStrc * * ppTree, BOOL fSaved) {
     D2AutomapCellStrc* pCell = AllocCell();
     pCell->fSaved = fSaved;
     pCell->nCellNo = nCellNo;

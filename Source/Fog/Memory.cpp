@@ -87,7 +87,7 @@ void OutOfMemoryHandler(char * format, ...) {
 }
 #endif
 
-static D2_INLINE int32_t sCalcSizeClassIndex(int32_t nSize) {
+static int32_t sCalcSizeClassIndex(int32_t nSize) {
     if (nSize <= 0x10) {
       return 0;
     }

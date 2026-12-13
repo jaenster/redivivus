@@ -745,7 +745,7 @@ static void sGetEquippedWeapons(D2UnitStrc * * ppUnit1, D2UnitStrc * * ppUnit2, 
     *ppUnit2 = 0;
 }
 
-static D2_INLINE BOOL sIsSkillUsableCheck(D2UnitStrc * pUnit, D2SkillStrc * pSkill) {
+static BOOL sIsSkillUsableCheck(D2UnitStrc * pUnit, D2SkillStrc * pSkill) {
     int32_t nCanUseResult = D2Common::Skills::CanUseSkill(pUnit, pSkill);
     switch (nCanUseResult) {
       case 2:

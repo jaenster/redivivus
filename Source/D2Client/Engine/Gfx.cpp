@@ -768,7 +768,7 @@ void __stdcall DrawUnitStatesHaltTail(int nLine) {
 }
 
 // 1.14d mac: 000649f0
-D2_INLINE uint8_t * __fastcall GetGfxInfoCofData(D2UnitStrc * pUnit, int32_t pAnimMode) {
+uint8_t * __fastcall GetGfxInfoCofData(D2UnitStrc * pUnit, int32_t pAnimMode) {
     D2GfxInfoUnkStrc* pCur;
     D2GfxInfoStrc* pGfxInfo = UNIT::CUnit::GetGfxInfo(pUnit);
     if (!pGfxInfo) {

@@ -86,7 +86,7 @@ static void AppendToFreeTail(D2LRUCacheStrc * pCache, D2LRUCacheNodeStrc * pNode
     pCache->pFreeTail = pNode;
 }
 
-static D2_INLINE D2LRUCacheNodeStrc * PopOldest(D2LRUCacheStrc * pCache) {
+static D2LRUCacheNodeStrc * PopOldest(D2LRUCacheStrc * pCache) {
     D2LRUCacheNodeStrc* pOldestEntry = pCache->pLRUHead;
     if (!pOldestEntry) {
       return nullptr;

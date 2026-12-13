@@ -267,7 +267,7 @@ static void __stdcall sApplySocketableAndEquipStats(D2UnitStrc * pItem, D2UnitSt
 
 // @sourcefile .\UNIT\Item.cpp
 // 1.14d mac: 001008a0
-D2_INLINE void __fastcall RemoveItemStatsFromOwner(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, int32_t bRecalc, int32_t bUpdateResources) {
+void __fastcall RemoveItemStatsFromOwner(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, int32_t bRecalc, int32_t bUpdateResources) {
     if (!pUnit2) {
       return;
     }

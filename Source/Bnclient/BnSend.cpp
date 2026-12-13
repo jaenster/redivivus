@@ -1547,7 +1547,7 @@ char __stdcall GetProtocolVersionChar() {
 #define BNCLIENT_FD_SET(fd, set) do { if (((fd_set*)(set))->fd_count < FD_SETSIZE) ((fd_set*)(set))->fd_array[((fd_set*)(set))->fd_count++] = (fd); } while (0)
 
 // 1.14d mac: 00050692
-D2_INLINE BOOL __stdcall IsSocketConnected() {
+BOOL __stdcall IsSocketConnected() {
     intptr_t nSIDState[2];
     _net_sid::GetState(nSIDState);
     BOOL nReadyFlag = _net_sid::GetReadyFlag();

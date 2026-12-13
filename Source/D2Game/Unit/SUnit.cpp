@@ -263,7 +263,7 @@ uint32_t __fastcall Unknown1(uint32_t nValue) {
     return nValue & 0x7f;
 }
 
-static D2_INLINE D2UnitStrc * * __stdcall sGetHashTableSlot(eD2UnitType eUnitType, ::SGAMEDATA * pGame, uint32_t nUnitGUID) {
+static D2UnitStrc * * __stdcall sGetHashTableSlot(eD2UnitType eUnitType, ::SGAMEDATA * pGame, uint32_t nUnitGUID) {
     if (eUnitType <= UNIT_ITEM) {
 #if D2_ARCH_X86
       return (D2UnitStrc**)(pGame->szGameName + ganUnitHashTableBaseOffsets[eUnitType] + (nUnitGUID & 0x7f) * 4 - 0x2a);
@@ -1483,7 +1483,7 @@ D2RoomStrc * __fastcall GetTargetRoom(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
 
 // 2022.01.09 - dzik
 // 1.14d mac: 0027b111
-D2_INLINE uint16_t __fastcall GetPartyId(D2UnitStrc * pUnit) {
+uint16_t __fastcall GetPartyId(D2UnitStrc * pUnit) {
     if (pUnit && pUnit->uSideData.pServerSide.pGame && UnitGetType(pUnit) == UNIT_PLAYER) {
       return Party::GetPartyIdFromUnit(pUnit->uSideData.pServerSide.pGame, pUnit);
     }

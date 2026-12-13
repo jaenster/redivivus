@@ -51,14 +51,14 @@ BOOL __fastcall TaskIsListEmpty(D2LinkNodeStrc * pHead) {
 
 // Returns the node before pHead (the list's last node), or NULL when the list is empty.
 // Unreferenced out-of-line copy at 005641f0; the queue readers expand it.
-D2_INLINE D2LinkNodeStrc * __fastcall LinkListGetLast(D2LinkNodeStrc * pHead) {
+D2LinkNodeStrc * __fastcall LinkListGetLast(D2LinkNodeStrc * pHead) {
     D2LinkNodeStrc* pLast = pHead->pPrev;
     return pLast != pHead ? pLast : nullptr;
 }
 
 // Returns the node after pHead (the list's first node), or NULL when the list is empty.
 // Unreferenced out-of-line copy at 00564200.
-D2_INLINE D2LinkNodeStrc * __fastcall LinkListGetFirst(D2LinkNodeStrc * pHead) {
+D2LinkNodeStrc * __fastcall LinkListGetFirst(D2LinkNodeStrc * pHead) {
     if (pHead->pPrev == pHead) {
       return nullptr;
     }
@@ -162,7 +162,7 @@ uint32_t __stdcall GetTimestamp() {
 
 // nSlotToken in EAX: enters aTaskQueueCriticalSections[nSlotToken & 0x1f] and returns gaTaskQueueHeadArray[nSlotToken & 0x1f]; when that slot is NULL it leaves the section again, so a non-NULL result is returned with the section held (release with LeaveQueueCriticalSection).
 // Provenance: asm 00564390..005643be (RET); unreferenced in 1.14d, aligned entry after INT3 padding.
-static D2_INLINE D2TaskQueueSlotStrc * __stdcall EnterQueueCriticalSection(uint32_t nSlotToken) {
+static D2TaskQueueSlotStrc * __stdcall EnterQueueCriticalSection(uint32_t nSlotToken) {
     const int nSlot = nSlotToken & 0x1f;
     EnterCriticalSection(&aTaskQueueCriticalSections[nSlot]);
     D2TaskQueueSlotStrc* pSlot = gaTaskQueueHeadArray[nSlot];
@@ -176,7 +176,7 @@ static D2_INLINE D2TaskQueueSlotStrc * __stdcall EnterQueueCriticalSection(uint3
 // pSlot in EAX: when non-NULL, calls LeaveCriticalSection(&aTaskQueueCriticalSections[pSlot->nSlotIndex]);
 // halts (line 151) when the index is >= 32. Counterpart of EnterQueueCriticalSection (00564390).
 // Unreferenced in 1.14d (entry: aligned start after padding); lines from docs/data/win-assert-oracle.tsv.
-static D2_INLINE void __stdcall LeaveQueueCriticalSection(D2TaskQueueSlotStrc * pSlot) {
+static void __stdcall LeaveQueueCriticalSection(D2TaskQueueSlotStrc * pSlot) {
     if (!pSlot) {
       return;
     }

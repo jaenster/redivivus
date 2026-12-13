@@ -5175,7 +5175,7 @@ static inline int NPCMENU_FindMenuIndexInline(D2UnitStrc * pNpcUnit) {
 }
 
 // 1.14d mac: 000c52ad
-D2_INLINE void __stdcall CloseAndResetAll() {
+void __stdcall CloseAndResetAll() {
     gNpcMenuState.eNpcUiState = NPCUI_NONE;
     Inv::ResetHoverAndContextState();
     CloseNpcInteraction(gNpcMenuState.nCurrentInteractedNpcGUID);

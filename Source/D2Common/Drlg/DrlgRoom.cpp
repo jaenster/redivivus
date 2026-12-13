@@ -625,7 +625,7 @@ void __fastcall AllocDrlgOrth(D2DrlgOrthStrc * * pRoomEx, D2DrlgLevelStrc * pLev
 }
 
 // 1.14d mac: 0014fc8a
-D2_INLINE BOOL __fastcall IsWithinDistance(D2DrlgCoordsStrc * pCoords, D2DrlgCoordsStrc * pCoords2, int32_t nSize, int * nX, int * nY) {
+BOOL __fastcall IsWithinDistance(D2DrlgCoordsStrc * pCoords, D2DrlgCoordsStrc * pCoords2, int32_t nSize, int * nX, int * nY) {
     int nX1 = pCoords->WorldPosition.x;
     int nX2 = pCoords2->WorldPosition.x;
     if (nX1 < nX2) {

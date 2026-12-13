@@ -854,7 +854,7 @@ static void __stdcall sDrawStatWindowII(int32_t bUpperEnabled, int32_t bLowerEna
 // 1.14d mac: 0009c998
 // Inline: the stat window expands it at every site; the out-of-line copy (004a7080) is what
 // the other objects call, as the Mac's character panel does.
-D2_INLINE void __fastcall DrawTextCentered(int32_t nPositionXStart, int32_t nPositionY, int32_t nPositionXEnd, uint16_t * wszMessage, int32_t dwColor) {
+void __fastcall DrawTextCentered(int32_t nPositionXStart, int32_t nPositionY, int32_t nPositionXEnd, uint16_t * wszMessage, int32_t dwColor) {
     int nRegionWidth = nPositionXEnd - nPositionXStart + 1;
     int32_t nTextWidth = D2Win::Src::D2WinFont::DrawText0(wszMessage);
     if (nTextWidth < nRegionWidth) {

@@ -520,7 +520,7 @@ template<> ::CELLIST * TSExplicitList<CELLIST, -572662307>::RawNext(::CELLIST * 
 template<> void TSExplicitList<CELLIST, -572662307>::UnlinkNode(::CELLIST * pNode);
 template<> ::CELLIST * TSExplicitList<CELLIST, -572662307>::Next(::CELLIST * pNode);
 template<> void TSExplicitList<CELLIST, -572662307>::LinkNode(::CELLIST * pNode, uint32_t nLinkType, ::CELLIST * pExisting);
-template<> __attribute__((noinline)) inline void TSExplicitList<CELLIST, -572662307>::UnlinkAll() D2_VC8_NOTHROW;
+template<> __attribute__((noinline)) inline void TSExplicitList<CELLIST, -572662307>::UnlinkAll();
 template<> StormLinkedListStrc * __fastcall TSExplicitList<CELLIST, -572662307>::InitList(StormLinkedListStrc * pList);
 template<> uint32_t * __fastcall TSExplicitList<CELLIST, -572662307>::InitLink(uint32_t * pData);
 template<> void __fastcall TSExplicitList<CELLIST, -572662307>::LinkedListUnlinkSelf3(StormLinkStrc * pNode);
@@ -667,7 +667,7 @@ template<> TSExplicitList<::CELLIST, -572662307>* TSGrowableArray<TSExplicitList
 template<> TSGrowableArray<TSExplicitList<CELLIST, -572662307>> * TSGrowableArray<TSExplicitList<CELLIST, -572662307>>::Unknown2();
 template<> uint32_t TSGrowableArray<TSExplicitList<CELLIST, -572662307>>::CalcChunkSize(uint32_t nCount);
 template<> __attribute__((noinline)) inline void TSGrowableArray<TSExplicitList<CELLIST, -572662307>>::ReallocData(uint32_t nAlloc);
-template<> __attribute__((noinline)) inline void TSGrowableArray<TSExplicitList<CELLIST, -572662307>>::Destructor() D2_VC8_NOTHROW;
+template<> __attribute__((noinline)) inline void TSGrowableArray<TSExplicitList<CELLIST, -572662307>>::Destructor();
 template<> void TSGrowableArray<TSExplicitList<CELLIST, -572662307>>::Reserve(uint32_t nCount, int32_t bRound);
 template<> void TSGrowableArray<TSExplicitList<CELLIST, -572662307>>::DestructorUnwindThunk4();
 template<> __attribute__((noinline)) inline void TSGrowableArray<TSExplicitList<CELLIST, -572662307>>::SetCount(uint32_t nCount);

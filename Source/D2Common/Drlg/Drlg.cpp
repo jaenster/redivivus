@@ -953,7 +953,7 @@ D2DrlgLevelStrc * __fastcall AllocDrlgLevel(D2DrlgStrc * pDrlg, eD2LevelId eLeve
 
 // Finds a D2DrlgLevelStrc by level ID in the pDrlg->pLevel linked list. If not found, allocates a new level via AllocDrlgLevel.
 // 1.14d mac: 0014c639
-D2_INLINE D2DrlgLevelStrc * __stdcall GetLevelAndAlloc(D2DrlgStrc * pDrlg, int eLevelId) {
+D2DrlgLevelStrc * __stdcall GetLevelAndAlloc(D2DrlgStrc * pDrlg, int eLevelId) {
     for (D2DrlgLevelStrc* pLevel = pDrlg->pLevel; pLevel; pLevel = pLevel->pLevelNext) {
       if (pLevel->eD2LevelId == eLevelId) {
         return pLevel;
@@ -1441,7 +1441,7 @@ BOOL __fastcall OrientedTableLookup(D2DrlgLevelPlacementStrc * pLevelPlacement) 
 // The 8-bit mask of the set cells around the centre of a 3x3 neighbour buffer, 0 when the centre
 // cell is clear. 006808f0 is the out-of-line copy, with no callers;
 // CalcWallOrientations expands it.
-D2_INLINE int __fastcall GetNeighborMask(int * pNeighborBuffer) {
+int __fastcall GetNeighborMask(int * pNeighborBuffer) {
     if (!pNeighborBuffer[4]) {
       return 0;
     }

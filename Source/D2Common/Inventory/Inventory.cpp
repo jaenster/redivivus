@@ -288,7 +288,7 @@ BOOL __fastcall RemoveItemFromInventory(D2UnitStrc * pItem) {
 using ::D2Common::Units::GetGUIDInline;
 
 // 1.14d mac: 0016737f
-D2_INLINE D2InventoryStrc * __stdcall CreatePlayerInventory(D2PoolManagerStrc * pMemory, D2UnitStrc * pUnit) {
+D2InventoryStrc * __stdcall CreatePlayerInventory(D2PoolManagerStrc * pMemory, D2UnitStrc * pUnit) {
     if (!pMemory && pUnit) {
       pMemory = pUnit->pMemory;
     }
@@ -652,7 +652,7 @@ BOOL __stdcall PutItemInInventory(D2InventoryStrc * pInventory, D2UnitStrc * pUn
 }
 
 // 1.14d mac: 00167701
-D2_INLINE D2UnitStrc * __stdcall GetFirstItem(D2InventoryStrc * pInventory) {
+D2UnitStrc * __stdcall GetFirstItem(D2InventoryStrc * pInventory) {
     if (!pInventory) {
       return nullptr;
     }
@@ -1129,7 +1129,7 @@ BOOL __stdcall GetItemAtBodyLoc(D2InventoryStrc * pInventory, D2UnitStrc * pUnit
 }
 
 // 1.14d mac: 00168455
-D2_INLINE D2UnitStrc * __stdcall GetItemByGridOffset(D2InventoryStrc * pInventory, int32_t nGridOffset) {
+D2UnitStrc * __stdcall GetItemByGridOffset(D2InventoryStrc * pInventory, int32_t nGridOffset) {
     D2InventoryGridStrc* pInventoryGrid;
     if (!pInventory) {
       return nullptr;
@@ -2471,7 +2471,7 @@ int32_t __stdcall CountEquippedSetItems(D2InventoryStrc * pInventory, int32_t nI
     return nCount;
 }
 
-D2_INLINE void __fastcall SetOrClearCursorItem(D2InventoryStrc * pInventory, D2UnitStrc * pUnit, BOOL bSet) {
+void __fastcall SetOrClearCursorItem(D2InventoryStrc * pInventory, D2UnitStrc * pUnit, BOOL bSet) {
     if (pInventory && pInventory->nSignatureMagic == 0x1020304 && pUnit && UnitGetType(pUnit) == UNIT_ITEM) {
       int32_t nUnitGUID = GetGUIDInline(pUnit);
       if (bSet) {
@@ -4313,7 +4313,7 @@ int32_t __stdcall GetEquipActionForBodySlot(D2UnitStrc * pUnit, eD2BodyLocDWORD 
 using ::D2Common::Units::GetTypeInline;
 
 // 1.14d mac: 00169f41
-D2_INLINE D2UnitStrc * __stdcall GetNextItem(D2UnitStrc * pUnit) {
+D2UnitStrc * __stdcall GetNextItem(D2UnitStrc * pUnit) {
     if (!pUnit) {
       return nullptr;
     }
@@ -4331,7 +4331,7 @@ D2_INLINE D2UnitStrc * __stdcall GetNextItem(D2UnitStrc * pUnit) {
 
 // Returns the item unit if pUnit is of type ITEM (unitType == 4), otherwise returns null.
 // 1.14d mac: 00169cb4
-D2_INLINE D2UnitStrc * __stdcall GetCarriedItem(D2UnitStrc * pUnit) {
+D2UnitStrc * __stdcall GetCarriedItem(D2UnitStrc * pUnit) {
     if (!pUnit) {
       return nullptr;
     }

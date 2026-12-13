@@ -28,8 +28,8 @@ filed in the wrong place is still a finding; it only costs a redirect.
   file keep working with main, and the other way around.
 
 Main does not have to compile to the original's bytes any more, but the code that is there still
-carries forms chosen for the byte match (`D2_LONG_ARG`, `_MSC_VER` guards, file-statics kept for
-their register convention). Leave those alone in an unrelated change; they are cleaned up on their
+carries forms chosen for the byte match (file-statics kept for their register convention, comments
+marked `codegen-chosen`). Leave those alone in an unrelated change; they are cleaned up on their
 own.
 
 ## What is generated and what is not

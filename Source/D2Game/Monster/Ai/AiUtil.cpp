@@ -257,7 +257,7 @@ static inline BOOL sIsUnitType(D2UnitStrc* pUnit, eD2UnitType eType) {
 
 // The spawn room's coord list MonsterSetSpawnCoordList stored on a monster, or null.
 // 005dc360 is the out-of-line copy, with no callers; FindBestTarget expands it.
-D2_INLINE D2RoomCoordListStrc * __fastcall GetSpawnCoordList(D2UnitStrc * pUnit) {
+D2RoomCoordListStrc * __fastcall GetSpawnCoordList(D2UnitStrc * pUnit) {
     if (!sIsUnitType(pUnit, UNIT_MONSTER)) {
       return nullptr;
     }
@@ -1133,7 +1133,7 @@ uint32_t __fastcall CountNearbyMinionsByClass(uint32_t nUnused, D2UnitStrc * pUn
 }
 
 // 1.14d mac: 001a63c6
-D2_INLINE uint32_t __fastcall GetFlagBit(D2AiGeneralStrc * pAiGeneral, uint16_t nFlags) {
+uint32_t __fastcall GetFlagBit(D2AiGeneralStrc * pAiGeneral, uint16_t nFlags) {
     if ((uint16_t)pAiGeneral->nAiFlags & nFlags) {
       return 1;
     }

@@ -21,14 +21,8 @@ namespace Fog::Src::D2Net {
 // 1.14d mac: 002ecd97
 void __stdcall SentPacketLogClear() {
     gaServerSentPacketByteCounts[0] = 0;
-#if defined(_MSC_VER) && _MSC_VER < 1800
-    // VC8 expands this to the asm's forward `rep movsd` (0040b0dd), one entry behind, which
-    // carries the zero through the whole array.
-    memcpy(&gaServerSentPacketByteCounts[1], &gaServerSentPacketByteCounts[0], sizeof(gaServerSentPacketByteCounts) - sizeof(gaServerSentPacketByteCounts[0]));
-#else
     // Any other memcpy may copy overlapping ranges in another order: clear the array outright.
     memset(gaServerSentPacketByteCounts, 0, sizeof(gaServerSentPacketByteCounts));
-#endif
     gnSentPacketRawBytes = 0;
     gnSentPacketWireBytes = 0;
     gnSentPacketHeaderBytes = 0;

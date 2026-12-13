@@ -667,7 +667,7 @@ void __fastcall CancelStream(D2SoundSmpStrc * ppnParam) {
 }
 
 // 1.14d mac: 002e8ac3
-D2_INLINE void __fastcall Stop(D2SoundSmpStrc * ppnParam) {
+void __fastcall Stop(D2SoundSmpStrc * ppnParam) {
     if (ppnParam && ppnParam->pDSBuffer) {
       /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gSoundSmpCs);
       if (ppnParam->pStreamFile) {

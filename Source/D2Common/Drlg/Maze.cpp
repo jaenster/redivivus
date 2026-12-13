@@ -168,7 +168,7 @@ static inline BOOL IsPresetUnsetInline(D2RoomExStrc * pRoomEx) {
 }
 
 // Directly sets a room's preset ID and variant in pRoomExData. Writes nPresetId and nVariant (stack arg) to the room data, and sets or clears the 'has preset' flag based on bHasPreset (stack arg). Returns the room pointer. No callers found (dead code).
-static D2_INLINE D2RoomExStrc * __stdcall sSetRoomPresetDirect(D2RoomExStrc * pRoomEx, int nPresetId, int32_t nVariant, int32_t bHasPreset) {
+static D2RoomExStrc * __stdcall sSetRoomPresetDirect(D2RoomExStrc * pRoomEx, int nPresetId, int32_t nVariant, int32_t bHasPreset) {
     D2DrlgPresetRoomStrc* pPresetRoom = pRoomEx->pRoomExData.pRoomExDataPreset;
     pPresetRoom->nLevelPrest = nPresetId;
     pPresetRoom->nPickedFile = nVariant;
@@ -343,7 +343,7 @@ static D2RoomExStrc * __stdcall sPickRoomPreset(D2RoomExStrc * pRoomEx, int dwPa
 
 // Searches the room's preset list for a matching preset ID, then replaces it with the new values from the stack args. Returns the matching node or 0.
 // 1.14d mac: 001532ed
-static D2_INLINE D2RoomExStrc * __stdcall sFindAndReplacePreset(D2DrlgLevelStrc * pCtx, int nPresetId, int nNewPresetId, int nNewArg1, int nEnableFlag) {
+static D2RoomExStrc * __stdcall sFindAndReplacePreset(D2DrlgLevelStrc * pCtx, int nPresetId, int nNewPresetId, int nNewArg1, int nEnableFlag) {
     for (D2RoomExStrc* pRoomEx = pCtx->pRoomExFirst; pRoomEx; pRoomEx = pRoomEx->pRoomExNext) {
       if (IsPresetUnsetInline(pRoomEx) && pRoomEx->pRoomExData.pRoomExDataPreset->nLevelPrest == nPresetId) {
         return sSetRoomPresetDirect(pRoomEx, nNewPresetId, nNewArg1, nEnableFlag);
@@ -399,7 +399,7 @@ void __stdcall PickRoomPresets(D2RoomExStrc * pRoomEx) {
 
 // Allocates a new maze room, sets its size from LvlMaze.txt, attempts to replace the source room at the given direction, and picks presets if successful. EDI is callee-saved, not a parameter: pushed at 00670d79 and overwritten at 00670d84 before any read (1.14d asm).
 // 1.14d mac: 001535f2
-static D2_INLINE D2RoomExStrc * __stdcall sAllocRoomEx(D2RoomExStrc * pSourceRoom, eDrlgDirection eNeighborDir, int bPickPresets) {
+static D2RoomExStrc * __stdcall sAllocRoomEx(D2RoomExStrc * pSourceRoom, eDrlgDirection eNeighborDir, int bPickPresets) {
     D2RoomExStrc* pDrlgRoomExAllocated = DrlgRoom::AllocRoomEx(pSourceRoom->pLevel, 2);
     SetRoomSizeFromMazeTxtInline(pDrlgRoomExAllocated);
     int bReplaced = PlaceRoomAdjacent(pSourceRoom, eNeighborDir, pDrlgRoomExAllocated);
@@ -446,7 +446,7 @@ static D2RoomExStrc * __stdcall sAllocRoomExAndPickPreset(D2RoomExStrc * pSource
 // No call, jump or stored address reaches 00670e70 in 1.14d (byte scan for
 // the absolute and rel32 forms); only its sibling 00670de0 is called.
 // 1.14d mac: 001535ba
-static D2_INLINE D2RoomExStrc * __stdcall sAllocRoomAndPickPreset(D2RoomExStrc * pSourceRoom, int bPickPresets, eDrlgDirection eDirection) {
+static D2RoomExStrc * __stdcall sAllocRoomAndPickPreset(D2RoomExStrc * pSourceRoom, int bPickPresets, eDrlgDirection eDirection) {
     D2RoomExStrc* pNewRoom = sAllocRoomEx(pSourceRoom, eDirection, bPickPresets);
     if (pNewRoom) {
       if (bPickPresets) {

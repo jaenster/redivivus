@@ -2262,7 +2262,7 @@ void __stdcall DrawCelFrameCentered(D2GfxDataStrc * pGfxData, int32_t nDrawX, in
     }
 }
 
-D2_INLINE uint32_t __stdcall CheckGfxDataIndexInRange(D2GfxDataStrc * pGfxData) {
+uint32_t __stdcall CheckGfxDataIndexInRange(D2GfxDataStrc * pGfxData) {
     DC6* pDC6 = pGfxData->pDC6;
     if (!pDC6) {
       return 0;

@@ -205,7 +205,7 @@ static void sKillHandlerPet(DWORD nUid, ::SGAMEDATA * pGame) {
     UNIT::SUnit::IterateAllUnits(pGame, (fpSUnitIterateCallback)SendSummonLog, &sPetArgs);
 }
 
-static D2_INLINE D2PetListStrc * __stdcall sGetPetListFromId(D2UnitDataPlayerPetsStrc * pPet, int32_t nMinionId) {
+static D2PetListStrc * __stdcall sGetPetListFromId(D2UnitDataPlayerPetsStrc * pPet, int32_t nMinionId) {
     if (nMinionId >= 0 && nMinionId < D2Common::ITEMS::Items::sgptDataTable->nTxtPetTypeSize) {
       return pPet->pPetList + nMinionId;
     }

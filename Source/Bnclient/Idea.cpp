@@ -21,7 +21,7 @@
 namespace Bnclient::_net_sid {
 
 // The out-of-line copy; unreferenced in 1.14d.
-D2_INLINE uint32_t __fastcall IDEAMul(uint32_t nA, uint32_t nB) {
+uint32_t __fastcall IDEAMul(uint32_t nA, uint32_t nB) {
     if (nA) {
       if (nB) {
         const uint32_t nProduct = nA * nB;

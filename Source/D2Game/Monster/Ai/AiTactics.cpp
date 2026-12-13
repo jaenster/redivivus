@@ -386,7 +386,7 @@ void __fastcall ScheduleAiThink(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t
 }
 
 // 1.14d mac: 001a2cc0
-D2_INLINE void __fastcall SetPathOverrides(D2UnitStrc * pUnit, int32_t nPathType, int32_t nVelocity, uint8_t nSteps) {
+void __fastcall SetPathOverrides(D2UnitStrc * pUnit, int32_t nPathType, int32_t nVelocity, uint8_t nSteps) {
     if (nVelocity + 0x7eU <= 0xfc) {
       if (nPathType == 1) {
         nPathType = 7;
@@ -770,7 +770,7 @@ BOOL __fastcall UnitCastSkill(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint8_t n
 
 // Initiates a monster walk/run move toward a target unit or explicit (nX,nY) coordinate. Downgrades Run to Walk if the monster is Decrepit. Sets step count, dispatches lifecycle transition. nFlags bit 0: sets AI flag 0x40; bit 1: RNG-based wander-or-plan; bit 2: re-fires AI think timer on fail.
 // 1.14d mac: 001a2d8a
-D2_INLINE int32_t __fastcall StartMonsterMove(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarget, eD2MonsterAnimMode nAnimMode, int32_t nX, int32_t nY, uint8_t nSteps, uint16_t nFlags) {
+int32_t __fastcall StartMonsterMove(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarget, eD2MonsterAnimMode nAnimMode, int32_t nX, int32_t nY, uint8_t nSteps, uint16_t nFlags) {
     if (nAnimMode == eD2MonsterAnimMode_ns::Run && D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_decrepify)) {
       MonsterMode::ResetEngagedCombatAndStats(pUnit);
       nAnimMode = Walk;

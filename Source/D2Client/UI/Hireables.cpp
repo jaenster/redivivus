@@ -57,7 +57,7 @@ namespace D2Client::UI::Hireables {
 
 // The number of PetType.txt records.
 // 00492bc0 is the out-of-line copy, with no callers; the hireling icon functions expand it.
-D2_INLINE int __fastcall GetPetTypeTxtCount() {
+int __fastcall GetPetTypeTxtCount() {
     return D2Common::ITEMS::Items::sgptDataTable->nTxtPetTypeSize;
 }
 
@@ -69,7 +69,7 @@ static inline BOOL HIRELING_IsPointInBox(int nX, int nY, int nLeft, int nRight, 
 // Whether the mouse of a message is over the mercenary icon, with the hireling icons shown.
 // 00492bd0 is the out-of-line copy, with no callers; the hireling icon's mouse handlers expand it,
 // and the Mac calls it.
-D2_INLINE BOOL __fastcall IsMouseOverMercIcon(D2UIMouseMsgStrc * pMsg) {
+BOOL __fastcall IsMouseOverMercIcon(D2UIMouseMsgStrc * pMsg) {
     const int nMouseX = pMsg->uLParam.sMousePos.nMouseX;
     const int nMouseY = pMsg->uLParam.sMousePos.nMouseY;
     return gnHireDisplayMode != 2 && HIRELING_IsPointInBox(nMouseX, nMouseY, gnHireIconDrawX, gnHireIconDrawX + 0x2e, 0x18, 0x18 + 0x24);

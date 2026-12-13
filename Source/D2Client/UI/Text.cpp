@@ -2304,7 +2304,7 @@ D2SCmdPresetTalkMessageListStrc * __stdcall PartyGetPanelInvGoldBtn() {
 
 // Stores a unit's overhead hover text. 0049d2f0 is the out-of-line copy, with no callers;
 // sSetUnitHoverText and ClearUnitHoverText expand it, as does the Mac.
-D2_INLINE void __fastcall SetHoverTextOfUnit(D2UnitStrc * pUnit, D2HoverTextStrc * pHoverText) {
+void __fastcall SetHoverTextOfUnit(D2UnitStrc * pUnit, D2HoverTextStrc * pHoverText) {
     if (pUnit) {
       pUnit->pHoverText = pHoverText;
     }
@@ -2312,7 +2312,7 @@ D2_INLINE void __fastcall SetHoverTextOfUnit(D2UnitStrc * pUnit, D2HoverTextStrc
 
 // A unit's overhead hover text. 0049d300 is the out-of-line copy, with no callers;
 // sSetUnitHoverText and ClearUnitHoverText expand it, as does the Mac.
-D2_INLINE D2HoverTextStrc * __fastcall GetHoverTextOfUnit(D2UnitStrc * pUnit) {
+D2HoverTextStrc * __fastcall GetHoverTextOfUnit(D2UnitStrc * pUnit) {
     if (!pUnit) {
       return nullptr;
     }
@@ -2353,7 +2353,7 @@ static void sRecalcTextBoxDimensions(D2TextBoxStrc * pTextBox) {
 }
 
 // 1.14d mac: 000eef59
-D2_INLINE void __stdcall FreeTextBox(D2TextBoxStrc * pTextBox) {
+void __stdcall FreeTextBox(D2TextBoxStrc * pTextBox) {
     if (!pTextBox) {
       return;
     }
@@ -2427,7 +2427,7 @@ void __fastcall SetTextDisplayMode(int32_t nDisplayMode) {
     Storm::Source::SReg::SRegSaveValue("Diablo II", "Text Display Beta", 0, nDisplayMode);
 }
 
-D2_INLINE int __fastcall Unknown1(int nValue) {
+int __fastcall Unknown1(int nValue) {
     return 0x70 - ((uint32_t)nValue >> 10);
 }
 
@@ -3214,7 +3214,7 @@ void __stdcall OnPanelUnregister4() {
 
 }
 
-D2_INLINE void __stdcall SetTextBoxExclusionRect() {
+void __stdcall SetTextBoxExclusionRect() {
     RECT sRect;
     sRect.top = gnScrollingTextBoxTopY;
     sRect.bottom = gnScrollingTextBoxTopY + 0xb6 < Inv::ScreenSizeY - 0x35 ? gnScrollingTextBoxTopY + 0xb6 : Inv::ScreenSizeY - 0x35;

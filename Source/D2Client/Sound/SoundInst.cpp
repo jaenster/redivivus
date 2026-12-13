@@ -547,7 +547,7 @@ uint32_t __fastcall GetCurrentMusic(int32_t nSoundId) {
 }
 
 // 1.14d mac: 00097070
-D2_INLINE BOOL __fastcall IsChannelAvailable(D2SoundChannelStrc * pChanA, D2SoundChannelStrc * pChanB, int32_t bComparePan, int32_t bCompareTime) {
+BOOL __fastcall IsChannelAvailable(D2SoundChannelStrc * pChanA, D2SoundChannelStrc * pChanB, int32_t bComparePan, int32_t bCompareTime) {
     if (pChanA->nPriorityByte > pChanB->nPriorityByte) {
       return 1;
     }
@@ -610,7 +610,7 @@ uint32_t __fastcall FindChannelForSound(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 00097012
-D2_INLINE void PlayRandomSound() {
+void PlayRandomSound() {
     if (SoundHdr::GetGlobal3() % 3 == 0) {
       const eD2Sounds nSoundId = _Utils::RollRandomNumber(0xb76, 0x1230);
       SoundPlaySound(nSoundId, nullptr, 0, 0, 0);

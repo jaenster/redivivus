@@ -395,7 +395,7 @@ template<> void TSHashTable<CELLIST, HASHKEY_NONE>::Delete(::CELLIST * pNode) {
     this->InternalDelete(pNode);
 }
 
-template<> __attribute__((noinline)) inline void TSExplicitList<CELLIST, -572662307>::UnlinkAll() D2_VC8_NOTHROW {
+template<> __attribute__((noinline)) inline void TSExplicitList<CELLIST, -572662307>::UnlinkAll() {
     while (true) {
       intptr_t nNode = this->m_terminator.m_next > 0 ? this->m_terminator.m_next : 0;
       if (!nNode) {

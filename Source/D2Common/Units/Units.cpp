@@ -1524,7 +1524,7 @@ static int32_t sGetDiminishedStat(D2UnitStrc * pUnit, int32_t nIndex) {
 // 1.14d mac: 00190750
 // Forced inline: UpdateAnimSpeed expands it at every site on both builds (the Mac calls it only from other
 // modules), under more dominating conditions than plain /Ob1 inline expands a two-branch clamp at.
-D2_FORCEINLINE_EXPORTED void __stdcall SetAnimationSpeed(D2UnitStrc * pUnit, int32_t nSpeed) {
+void __stdcall SetAnimationSpeed(D2UnitStrc * pUnit, int32_t nSpeed) {
     uint32_t nClampedSpeed = nSpeed <= 0 ? 0 : nSpeed;
     pUnit->nAnimSpeed = (int)nClampedSpeed < 0x7fff ? nClampedSpeed : 0x7fff;
 }
@@ -2211,7 +2211,7 @@ int32_t __stdcall GetDefense(D2UnitStrc * pUnit) {
 }
 
 
-static D2_INLINE int32_t GetToHitFactor(D2UnitStrc * pUnit) {
+static int32_t GetToHitFactor(D2UnitStrc * pUnit) {
     if (GetTypeInline(pUnit) != UNIT_PLAYER) {
       return 0;
     }

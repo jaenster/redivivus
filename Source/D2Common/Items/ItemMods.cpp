@@ -700,7 +700,7 @@ int32_t __fastcall PropertyFuncAllMaxResistances(int32_t nType, D2UnitStrc * pUn
 }
 
 // 1.14d mac: 0016be52
-D2_INLINE D2ItemsTxt * __fastcall GetItemsTxtLineWithFallback(D2UnitStrc * pUnit, D2UnitStrc * pFallback) {
+D2ItemsTxt * __fastcall GetItemsTxtLineWithFallback(D2UnitStrc * pUnit, D2UnitStrc * pFallback) {
     if (pUnit && UnitGetType(pUnit) == UNIT_ITEM) {
       int nClassId = UnitGetClass(pUnit);
       return DATATBLS::ItemTbls::ItemsGetLine(nClassId);

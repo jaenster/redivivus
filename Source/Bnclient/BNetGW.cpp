@@ -155,7 +155,7 @@ char * __stdcall DNS(D2BNetGatewayAccessStr * pGatewayAccess, int nIndex) {
 }
 
 // 1.14d mac: 00054efc
-D2_INLINE int32_t __stdcall GMT(D2BNetGatewayAccessStr * pGatewayAccess, int nIndex) {
+int32_t __stdcall GMT(D2BNetGatewayAccessStr * pGatewayAccess, int nIndex) {
     char* szGatewayEntry = Nth(pGatewayAccess, nIndex);
     if (*szGatewayEntry != '\0') {
       uint32_t nDnsStrLen;

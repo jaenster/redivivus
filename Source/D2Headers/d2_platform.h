@@ -127,13 +127,6 @@ typedef long __time32_t;
 #else
 #  define D2_U16(s) u##s
 #endif
-// A value passed to a %ld format. VC8 compiles the argument as the original had it (a cast to
-// long moves its code); where long is 64 bits the format needs a long.
-#if defined(_MSC_VER)
-#  define D2_LONG_ARG(x) (x)
-#else
-#  define D2_LONG_ARG(x) ((long)(x))
-#endif
 // MSVC CRT stream layout (what Ghidra models and what D2 indexes into).
 // Claimed before <cstdio> so a UCRT toolchain cannot substitute its opaque
 // one-member _iobuf; FILE stays `struct _iobuf`, so the CRT calls still fit.
@@ -867,64 +860,11 @@ template <class TSeed> static D2_SEED_ROLL_INLINE uint32_t D2_SeedRollLimited(TS
 #endif
 #endif
 
-// A function the original marks inline although other files call it too. VC8 (/Ob1) expands it
-// where its heuristics allow and, before /Zc:inline existed, always emits the out-of-line copy the
-// other files link against. GCC, clang and later MSVC emit an inline function only where it is
-// used out of line, so for them it is a plain function.
-#ifndef D2_INLINE
-#if defined(_MSC_VER) && _MSC_VER < 1800
-#define D2_INLINE inline
-#else
-#define D2_INLINE
-#endif
-#endif
-
-// A member specialization VC8 must know cannot throw, so its callers keep fewer EH states, as
-// the original's do. Other compilers require the template's own exception specification.
-#if defined(_MSC_VER) && _MSC_VER < 1800
-#define D2_VC8_NOTHROW throw()
-#else
-#define D2_VC8_NOTHROW
-#endif
-
-// A function VC8 must know touches no memory but through its pointer arguments, so a caller keeps
-// a value it reads back through one of them in a register, as the original's callers do.
-#if defined(_MSC_VER) && _MSC_VER < 1800
-#define D2_VC8_NOALIAS __declspec(noalias)
-#else
-#define D2_VC8_NOALIAS
-#endif
-
-// One function's code generation as VC8 built it where its module's flags (the oracle's
-// flags.tsv) do not give it: D2_VC8_OPTIMIZE(list, on|off) ahead of the function and
-// D2_VC8_OPTIMIZE_END after it, as #pragma optimize takes them: "y" frame-pointer omission
-// (/Oy), "s" or "t" favour size or speed, "g" global optimisations, ("", off) none (/Od).
-// A pragma cannot turn off /GS, /EH or /Ob for one function; that needs a file of its own
-// and a `tu` row in flags.tsv. Other compilers: nothing.
-#if defined(_MSC_VER) && _MSC_VER < 1800
-#define D2_VC8_OPTIMIZE(list, onoff) __pragma(optimize(list, onoff))
-#define D2_VC8_OPTIMIZE_END __pragma(optimize("", on))
-#else
-#define D2_VC8_OPTIMIZE(list, onoff)
-#define D2_VC8_OPTIMIZE_END
-#endif
-
 // An 8-byte aligned local: VC8 realigns the frame (and esp, -8) and addresses the frame through ESP.
 #if defined(_MSC_VER)
 #define D2_ALIGN8 __declspec(align(8))
 #else
 #define D2_ALIGN8 __attribute__((aligned(8)))
-#endif
-
-// D2_FORCEINLINE for a function other modules call through its export: VC8 expands it at every site
-// in its own file and still emits the out-of-line copy the export needs. Elsewhere a plain function,
-// for the same reason as D2_INLINE.
-#ifndef D2_FORCEINLINE_EXPORTED
-#if defined(_MSC_VER) && _MSC_VER < 1800
-#define D2_FORCEINLINE_EXPORTED __forceinline
-#else
-#define D2_FORCEINLINE_EXPORTED
-#endif
 #endif
 
 // A shift count as x86 takes it: SHL/SHR/SAR by CL use its low five bits. The decompiler

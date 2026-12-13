@@ -45,11 +45,11 @@ int aTimerIndexUnitTypeLookupTable[6] = { 0x0, 0x1, 0x3, 0x2, 0x4, -0x1 }; D2_GL
 
 namespace D2Game::GAME::Event {
 
-static D2_INLINE D2TimerQueueStrc * GetTimerQueue(::SGAMEDATA * pGame) {
+static D2TimerQueueStrc * GetTimerQueue(::SGAMEDATA * pGame) {
     return pGame->pTimerQueue;
 }
 
-static D2_INLINE D2TimerStrc * * GetTimerListBucket(eD2UnitType eUnitType, int32_t nFrame, ::SGAMEDATA * pGame) {
+static D2TimerStrc * * GetTimerListBucket(eD2UnitType eUnitType, int32_t nFrame, ::SGAMEDATA * pGame) {
     const int nTypeIndex = Dispatch::aTimerIndexUnitTypeLookupTable[eUnitType];
     D2TimerQueueStrc* pTimerQueue = pGame->pTimerQueue;
     if (nFrame == -1) {
@@ -59,7 +59,7 @@ static D2_INLINE D2TimerStrc * * GetTimerListBucket(eD2UnitType eUnitType, int32
     return &pTimerQueue->pActiveTimersByType[nTypeIndex][nFrame % 64];
 }
 
-static D2_INLINE D2TimerStrc * * __stdcall sGetDispatchBucketForFrame(eD2UnitType eUnitType, uint32_t nUnitGUID, ::SGAMEDATA * pGame) {
+static D2TimerStrc * * __stdcall sGetDispatchBucketForFrame(eD2UnitType eUnitType, uint32_t nUnitGUID, ::SGAMEDATA * pGame) {
     if (nUnitGUID == -1) {
       return nullptr;
     }

@@ -837,7 +837,7 @@ int32_t __fastcall FindPathAStar2(D2PathTypeArg * pPathTypeArg) {
 }
 
 // Alternate simple distance heuristic between two packed coordinates. Same formula as GetSimpleDistancePacked but used by the secondary A* pathfinder (PathTypeFunc_01).
-D2_INLINE uint16_t __stdcall GetSimpleDistancePacked2(uint32_t nPackedPos, uint32_t nPackedTarget) {
+uint16_t __stdcall GetSimpleDistancePacked2(uint32_t nPackedPos, uint32_t nPackedTarget) {
     int nAbsDX = (uint16_t)nPackedPos - (uint16_t)nPackedTarget;
     if (nAbsDX < 0) {
       nAbsDX = -nAbsDX;
@@ -974,7 +974,7 @@ static void PropagateDown(D2DrlgPathSearchCtxStrc * pSearchCtx, D2DrlgPathNodeSt
 }
 
 // Allocates a new path node from the pre-allocated node pool (max 200 nodes). Returns NULL if the pool is exhausted. Each node is 0x38 bytes and is zero-initialized.
-D2_INLINE D2DrlgPathNodeStrc * __fastcall GetPathNode(D2DrlgPathSearchCtxStrc * nPathCtx) {
+D2DrlgPathNodeStrc * __fastcall GetPathNode(D2DrlgPathSearchCtxStrc * nPathCtx) {
     int nPoolIndex = nPathCtx->nPoolCount;
     if (nPoolIndex == 200) {
       return nullptr;

@@ -224,7 +224,7 @@ static char * __stdcall ConvertRGBToIndexed(char * pSrcRGBData, int nRGBDataSize
     return (char*)pIndexedBuf;
 }
 
-D2_INLINE int __fastcall IsBlockEmpty(uint8_t * pData) {
+int __fastcall IsBlockEmpty(uint8_t * pData) {
     int nIndex = 0;
     do {
       if (*pData != '\0') {

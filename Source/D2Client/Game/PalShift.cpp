@@ -159,7 +159,6 @@ static void sApplyGreenBloodPalette(int32_t nMonsterId, uint8_t * pPaletteData) 
 // Unoptimised in the original, unlike the rest of the file: every value goes through the stack.
 // The nested blocks give the frame its order (the entry and the file handle at the top, the
 // code, the record and the path below them); the code characters are computed as ints.
-D2_VC8_OPTIMIZE("", off)
 // Loads a monster's palshift.dat color-remapping table on demand. Looks up MonStats for nMonsterId, returns early if missing or if a palshift entry already exists. Builds the path Data\\Global\\Monsters\\<2-char monster code>\\Cof\\palshift.dat, opens it if present, allocates a 0x1008-byte client-memory entry, reads the file into it, applies the green-blood palette transform, links it into the global palshift list, and registers it in gpMonsterPalShiftList by monster index. Side effects: client-memory alloc, MPQ file read, mutates global palshift list/array.
 // @sourcefile .\GAME\PalShift.cpp
 // 1.14d mac: 00073f83
@@ -206,7 +205,6 @@ void __fastcall LoadMonsterPalShift(int32_t nMonsterId) {
     }
     }
 }
-D2_VC8_OPTIMIZE_END
 
 // @sourcefile .\GAME\PalShift.cpp
 void __stdcall InitPalShiftTable() {

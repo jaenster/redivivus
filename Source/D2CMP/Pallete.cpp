@@ -22,7 +22,6 @@ namespace D2CMP::Pallete {
 // Unoptimised in the original, the only such function of the file: every value goes through
 // the stack and the path literal is copied with REP MOVSD. The buffer is block-scoped, which
 // puts the cookie below the two scalars, and the assertion's constant condition survives.
-D2_VC8_OPTIMIZE("", off)
 // 1.14d mac: 001320db
 void __fastcall PaletteLoadFromFile(char * szPaletteName, int32_t nPaletteSet) {
     D2MPQFileStrc* pArchive;
@@ -45,7 +44,6 @@ void __fastcall PaletteLoadFromFile(char * szPaletteName, int32_t nPaletteSet) {
       }
     }
 }
-D2_VC8_OPTIMIZE_END
 
 // 1.14d mac: 0013204b
 void __stdcall PaletteInitItemPalettes() {

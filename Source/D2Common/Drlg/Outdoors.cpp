@@ -391,7 +391,7 @@ BOOL __fastcall IsGridCellPresetFree(D2DrlgLevelStrc * pLevel, int32_t nX, int32
 
 // Tests grid flags against 0x1b81, returns 1 if cell is available.
 // 1.14d mac: 0015467f
-D2_INLINE BOOL __fastcall IsGridCellEmpty(D2DrlgLevelStrc * pLevel, int32_t nX, int32_t nY) {
+BOOL __fastcall IsGridCellEmpty(D2DrlgLevelStrc * pLevel, int32_t nX, int32_t nY) {
     D2DrlgLevelDataWildernessLevel* pOutdoors = pLevel->pDrlgLevelData.pDrlgLevelOutdoorsData;
     return !(DrlgGrid::GetGridFlags(&pOutdoors->sGridOutdoor, nX, nY) & 0x1b81);
 }

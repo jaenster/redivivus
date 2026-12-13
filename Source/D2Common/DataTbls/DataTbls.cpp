@@ -63,23 +63,9 @@ static char gszMissileNameFormat[11] = {
 }; D2_STATIC_GUARD(gszMissileNameFormat, "gszMissileNameFormat");
 static char gszTxtEventsTableName[7] = { 's', 'k', 'i', 'l', 'l', 's', '\x00' }; D2_STATIC_GUARD(gszTxtEventsTableName, "gszTxtEventsTableName");
 
-namespace D2Common::DATATBLS::MonsterTbls {
-// The skills table pointer and its count (sgtDataTable +0xB98 and +0xBA0) as globals of
-// their own at the same addresses. VC8 keeps a scalar global in a register across the
-// stores into the rest of the table where it reloads a struct member, which decides the
-// skill loops in AllocTxtSkillSkilldesc. Its build defines them as parts of the
-// table's storage (Source/globals/D2Common.cpp); for other compilers they name the members.
-// codegen-chosen: separate symbols for two members of sgtDataTable
-#if defined(_MSC_VER) && _MSC_VER < 1800
-extern D2SkillsTxt* gpTxtSkills;
-extern int gnTxtSkillsCount;
-#endif
-} // namespace D2Common::DATATBLS::MonsterTbls
-#if !(defined(_MSC_VER) && _MSC_VER < 1800)
-// The table is packed there, so the names are the members themselves.
+// The skills table pointer and its count, members of sgtDataTable (+0xB98, +0xBA0).
 #define gpTxtSkills sgtDataTable.pTxtSkills
 #define gnTxtSkillsCount sgtDataTable.nTxtSkillsCount
-#endif
 
 namespace D2Common::DATATBLS::DataTbls {
 
@@ -145,7 +131,7 @@ DWORD __stdcall ExperienceGetLineLevel(int32_t ePlayerClass, int32_t nLevel) {
 
 // Returns experience.txt row 0 (the MaxLvl row) Class[ePlayerClass], falling back to Class[0] outside 0..6.
 // Evidence: reads only [pTxtExperience + class*4]; callers clamp levels to it (006442a0, 0062b5b0, 0057eb10).
-D2_INLINE int32_t __stdcall ExperienceGetMaxLevel(int32_t ePlayerClass) {
+int32_t __stdcall ExperienceGetMaxLevel(int32_t ePlayerClass) {
     if (ePlayerClass < 0 || ePlayerClass >= CLASS_COUNT) {
       ePlayerClass = 0;
     }

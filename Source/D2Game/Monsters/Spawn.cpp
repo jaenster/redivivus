@@ -793,11 +793,7 @@ void __fastcall SpawnRoomMonsters(::SGAMEDATA * pGame, D2RoomStrc * pRoom) {
                   }
                   if (!pMonStatLine->sparsePopulate || (int)(D2_SeedRoll(&pGame->pGameSeed) % 100) <= pMonStatLine->sparsePopulate) {
                     // codegen-chosen: under VC8 the spawned pointer is kept as the flag itself, as the original does.
-#if defined(_MSC_VER) && _MSC_VER < 1800
-                    bSpawned = (BOOL)sSpawnMonsterWithMinions(pGame, pRoom, pCoordList, nMinGrp, nMaxGrp, nClassId);
-#else
                     bSpawned = sSpawnMonsterWithMinions(pGame, pRoom, pCoordList, nMinGrp, nMaxGrp, nClassId) != nullptr;
-#endif
                   }
                   break;
                 }

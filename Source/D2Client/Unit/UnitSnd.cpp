@@ -2498,7 +2498,7 @@ namespace D2Client::UNIT::UnitSnd {
 
 // The number of Levels.txt records. 004ca270 is the out-of-line copy, with no callers;
 // SoundUpdateAmbientMusic expands it, as does the Mac.
-D2_INLINE int __fastcall GetLevelsTxtCount() {
+int __fastcall GetLevelsTxtCount() {
     return D2Common::ITEMS::Items::sgptDataTable->nTxtLevelsSize;
 }
 
@@ -2553,7 +2553,7 @@ static int32_t sGetSndUnitMode(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 00129248
-static D2_INLINE int * sGetBaseSoundId(uint32_t nUnitClassId) {
+static int * sGetBaseSoundId(uint32_t nUnitClassId) {
     if (nUnitClassId >= 7) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb22);
       exit(-1);
@@ -2619,7 +2619,7 @@ static D2MonSoundsTxt * sTxtGetSoundIdLineFromUnit(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 0012890d
-D2_INLINE int __fastcall GetSkillCastSound(D2UnitStrc * pUnit, uint32_t nAnimMode) {
+int __fastcall GetSkillCastSound(D2UnitStrc * pUnit, uint32_t nAnimMode) {
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb5c);
       exit(-1);

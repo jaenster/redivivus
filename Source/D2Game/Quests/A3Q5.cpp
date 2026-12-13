@@ -776,9 +776,6 @@ static D2_FORCEINLINE D2BitBufferStrc * A3Q5_GetQuestRecord(::SGAMEDATA * pGame,
 }
 
 // codegen-chosen: no inline expansion in this function, so the last two quest-record reads stay calls as in the original; the first three use the forced-inline read.
-#if defined(_MSC_VER) && _MSC_VER < 1800
-#pragma inline_depth(0)
-#endif
 // A3Q5 Compelling Orb operate fn (OperateFn 53, Travincal): the player smashes the orb with Khalim's Will (flail 'qf2'). Needs Khalim's Will equipped and two uses (counter at 0x38); on the second use it completes Khalim's Will, removes the flail, promotes The Blackened Temple from step 4 to completed and triggers the orb effect.
 // Slot from objects.txt OperateFn 53.
 // 1.14d mac: 00231721
@@ -828,9 +825,6 @@ BOOL __fastcall OperateFuncSmashCompellingOrb(D2ObjectOperateFnArg * pOperation)
 
     return 0;
 }
-#if defined(_MSC_VER) && _MSC_VER < 1800
-#pragma inline_depth()
-#endif
 
 // Objects_InitFn53 (BLACKENED TEMPLE) — object InitFn for the Compelling Orb altar. If Jerhyn/Ormus AI is active (bOrbSmashed in quest-specific data), sets the object's update flag 2 (post-completion appearance). No quest-record state calls.
 // 1.14d mac: 00231a0b

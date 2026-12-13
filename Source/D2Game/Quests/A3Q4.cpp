@@ -326,7 +326,7 @@ void __fastcall PlayerSetGoldenBirdQuestState(::SGAMEDATA * pGame, D2UnitStrc * 
 // every party member. Gets the player's party id (SUnit::GetPartyId); if in a party, runs
 // PlayerSetGoldenBirdQuestState over all members (ExecuteFunctionForEveryPartyMember). No-op solo.
 // 1.14d mac: 00234a13
-static D2_INLINE int __stdcall PartySetGoldenBirdState(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+static int __stdcall PartySetGoldenBirdState(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     const uint16_t nPartyId = UNIT::SUnit::GetPartyId(pUnit);
     if (nPartyId != 0xffff) {
       UNIT::Party::ExecuteFuncForEveryPartyMember(pGame, nPartyId, (::fpPartyMemberFunction)PlayerSetGoldenBirdQuestState, nullptr);

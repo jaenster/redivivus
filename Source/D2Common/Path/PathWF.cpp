@@ -17,7 +17,7 @@ static_assert(sizeof(void*) != 4 || sizeof(D2PathPointStrc) == 0x4, "D2PathPoint
 namespace D2Common::Drlg::Path {
 
 // Computes the squared Euclidean distance between two packed (X|Y) coordinates. Returns dx*dx + dy*dy. No callers found - likely referenced via function pointer table or dead code.
-D2_INLINE int32_t __stdcall GetSquaredDistancePacked(uint32_t nPackedA, uint32_t nPackedB) {
+int32_t __stdcall GetSquaredDistancePacked(uint32_t nPackedA, uint32_t nPackedB) {
     int nDeltaX = (uint16_t)nPackedA - (uint16_t)nPackedB;
     int nDeltaY = (nPackedA >> 0x10) - (nPackedB >> 0x10);
     return nDeltaY * nDeltaY + nDeltaX * nDeltaX;
@@ -131,7 +131,7 @@ static int32_t __stdcall sBuildBresenhamPointList(D2PathPointStrc tStart, D2Path
 }
 
 // Direction (0-7, -1 for none) from the source to an adjacent destination: the 3x3 table at 0x6F1E18 indexed 4 + dy*3 + dx. No callers found - likely used via function pointer.
-D2_INLINE uint32_t __stdcall GetDirectionLookupFromPacked(uint32_t nSrcPacked, uint32_t nDstPacked) {
+uint32_t __stdcall GetDirectionLookupFromPacked(uint32_t nSrcPacked, uint32_t nDstPacked) {
     return gaPathDirectionLookupTable[4 + ((int)(nDstPacked >> 0x10) - (int)(nSrcPacked >> 0x10)) * 3 + ((int)(uint16_t)nDstPacked - (int)(uint16_t)nSrcPacked)];
 }
 

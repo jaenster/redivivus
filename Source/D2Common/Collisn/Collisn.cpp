@@ -250,7 +250,7 @@ void __fastcall FreeRoomCollisionGrid(D2PoolManagerStrc * pMemory, D2RoomStrc * 
 }
 
 // 1.14d mac: 001360df
-static D2_INLINE eCollisionFlags __stdcall sCollisnCheckCellMaskRegArgs(D2RoomStrc * pRoom, int32_t nX, int32_t nY, int32_t eCollisionFlag) {
+static eCollisionFlags __stdcall sCollisnCheckCellMaskRegArgs(D2RoomStrc * pRoom, int32_t nX, int32_t nY, int32_t eCollisionFlag) {
     D2RoomStrc* pBetterRoom = DungeonFindRoomGame(pRoom, nX, nY);
     if (!pBetterRoom) {
       return COLLISION_INVALID;
@@ -810,7 +810,7 @@ static int32_t __stdcall sCheckCollisionBlockPlayerBoundingBox1(D2RoomStrc * pRo
 }
 
 // 1.14d mac: 00136388
-D2_INLINE eCollisionFlags __stdcall CheckCollisionVector(D2RoomStrc * pRoom, int32_t nX, int32_t nY, uint32_t nVectorX, uint32_t nVectorY, int32_t eCollisionFlag) {
+eCollisionFlags __stdcall CheckCollisionVector(D2RoomStrc * pRoom, int32_t nX, int32_t nY, uint32_t nVectorX, uint32_t nVectorY, int32_t eCollisionFlag) {
     eCollisionFlags eBBoxCollisionResult;
     D2BoundingBoxStrc bboxFromVector;
     if ((int)nVectorX <= 1 && (int)nVectorY <= 1) {

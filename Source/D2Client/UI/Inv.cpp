@@ -1480,7 +1480,7 @@ static void __stdcall sFormatQuantityText(D2ItemsTxt * pQualityRecord, uint16_t 
     uint16_t* pwLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(0xd86);
     D2Lang::Unicode::UNISYS::strcpy(wszText, pwLocaleStr);
     nQuantity = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_quantity, 0);
-    Storm::Source::SSTR::SStrPrintf(szNumBuffer, 10, "%ld", D2_LONG_ARG(nQuantity));
+    Storm::Source::SSTR::SStrPrintf(szNumBuffer, 10, "%ld", (long)nQuantity);
     D2Lang::Unicode::UNISYS::win2Unicode(wszNumBuffer, szNumBuffer, _countof(wszNumBuffer) - 1);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, pwColorPrefix);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, wszNumBuffer);
@@ -2106,7 +2106,7 @@ static void sAppendQuanity(uint16_t * wszText, D2UnitStrc * pUnit) {
 
     D2Lang::Unicode::UNISYS::strcpy(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xd86));
     nQuantity = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_quantity, 0);
-    Storm::Source::SSTR::SStrPrintf(PrintfBuffer, 10, "%ld", D2_LONG_ARG(nQuantity));
+    Storm::Source::SSTR::SStrPrintf(PrintfBuffer, 10, "%ld", (long)nQuantity);
     D2Lang::Unicode::UNISYS::win2Unicode(wszTempBuffer, PrintfBuffer, _countof(wszTempBuffer) - 1);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, pwColorPrefix);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, wszTempBuffer);
@@ -2389,7 +2389,7 @@ static void __stdcall sFormatItemSpellDescText(D2UnitStrc * pItem, D2ItemsTxt * 
         }
 
         D2Lang::Unicode::UNISYS::strcpy(wszText, D2Lang::StrTable::strtable::GetLocaleString(pItemsTxt->wSpellDescStr));
-        Storm::Source::SSTR::SStrPrintf(szValueAscii, 10, "%ld", D2_LONG_ARG(nValue));
+        Storm::Source::SSTR::SStrPrintf(szValueAscii, 10, "%ld", (long)nValue);
         D2Lang::Unicode::UNISYS::win2Unicode(wszValueBuf, szValueAscii, _countof(wszValueBuf) - 1);
         D2Lang::Unicode::UNISYS::toUnicode(wszText, pwszSpace);
         D2Lang::Unicode::UNISYS::toUnicode(wszText, wszValueBuf);
@@ -2400,7 +2400,7 @@ static void __stdcall sFormatItemSpellDescText(D2UnitStrc * pItem, D2ItemsTxt * 
         Fog::File::CONTAINER_InitializeBuffer(wszValueBuf, 2, 10, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
         int32_t nValue = (int32_t)D2Common::ITEMS::Items::EvaluateItemFormula(pPlayer, pItem, pItemsTxt->dwCalc[0]);
         D2Lang::Unicode::UNISYS::strcpy(wszText, D2Lang::StrTable::strtable::GetLocaleString(pItemsTxt->wSpellDescStr));
-        Storm::Source::SSTR::SStrPrintf(szValueAscii, 10, "%ld", D2_LONG_ARG(nValue));
+        Storm::Source::SSTR::SStrPrintf(szValueAscii, 10, "%ld", (long)nValue);
         D2Lang::Unicode::UNISYS::win2Unicode(wszValueBuf, szValueAscii, _countof(wszValueBuf) - 1);
         D2Lang::Unicode::UNISYS::toUnicode(wszText, pwszSpace);
         D2Lang::Unicode::UNISYS::toUnicode(wszText, wszValueBuf);
@@ -2538,7 +2538,7 @@ static D2UnitStrc * sGetSetItem(int32_t nId, D2InventoryStrc * pInventory) {
 }
 
 // 1.14d mac: 000b679b
-static D2_INLINE BOOL __stdcall sIsMouseInRect(int32_t nLeftX, int32_t nBottomY, int32_t nWidth, int32_t nHeight) {
+static BOOL __stdcall sIsMouseInRect(int32_t nLeftX, int32_t nBottomY, int32_t nWidth, int32_t nHeight) {
     int nMouseX = Cursor::GetMouseX();
     int nMouseY = Cursor::GetMouseY();
     if (nMouseX >= nLeftX && nMouseX <= nLeftX + nWidth && nMouseY >= nBottomY - nHeight && nMouseY <= nBottomY) {
@@ -3388,7 +3388,7 @@ static inline void __stdcall sHandleShopAction(DWORD nAction, D2UnitStrc * pTarg
 }
 
 // 1.14d mac: 000b60ae
-D2_INLINE int __stdcall EnterShopMode() {
+int __stdcall EnterShopMode() {
     gaNpcShopButtons[0].nDrawCallback = 0;
     gaNpcShopButtons[1].nDrawCallback = 0;
     gaNpcShopButtons[2].nDrawCallback = 0;
@@ -3401,7 +3401,7 @@ D2_INLINE int __stdcall EnterShopMode() {
 }
 
 // 1.14d mac: 000b6afc
-D2_INLINE BOOL __stdcall CanReturnToShop() {
+BOOL __stdcall CanReturnToShop() {
     if (g_nCurrentInventoryPage == 1 || g_nCurrentInventoryPage == 2 || g_nCurrentInventoryPage == 4 || g_nCurrentInventoryPage == 3) {
       D2UnitStrc* pCursorItem_lcl = UNIT::Player::GetPlayerUnitUI();
       pCursorItem_lcl = D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pCursorItem_lcl->pInventory);
@@ -4795,7 +4795,7 @@ void __stdcall CloseStash() {
 }
 
 // 1.14d mac: 000b0660
-static D2_INLINE BOOL __stdcall sIsMouseOverTransmuteBtn(int32_t nX, int32_t nY) {
+static BOOL __stdcall sIsMouseOverTransmuteBtn(int32_t nX, int32_t nY) {
     if (nX > gnPanelOffsetX + 0x113 && nX < gnPanelOffsetX + 0x13b && nY > gnPanelOffsetY - 100 + ScreenSizeY && nY < gnPanelOffsetY - 0x3c + ScreenSizeY) {
       return 1;
     }
@@ -5203,7 +5203,7 @@ void __stdcall SwapWeaponSet() {
     UNIT::RemoveClientSide(pWeaponItem);
 }
 
-D2_INLINE BOOL __stdcall IsMouseInRectLTRB(int32_t nLeft, int32_t nTop, int32_t nRight, int32_t nBottom) {
+BOOL __stdcall IsMouseInRectLTRB(int32_t nLeft, int32_t nTop, int32_t nRight, int32_t nBottom) {
     int nMouseX = Cursor::GetMouseX();
     int nMouseY = Cursor::GetMouseY();
     if (nMouseX >= nLeft && nMouseX <= nRight && nMouseY >= nTop && nMouseY <= nBottom) {
@@ -5804,7 +5804,7 @@ static void sDrawHirelingEquippedItems(D2UnitStrc * pMercUnit) {
 }
 
 // 1.14d mac: 000ba2b4
-D2_INLINE D2UnitStrc * GetMercenaryUnit() {
+D2UnitStrc * GetMercenaryUnit() {
     uint32_t nMercGuid = GAME::RosterPets::GetRosterPetGUID(UNIT::Player::GetPlayerUnitUI(), 7, 0);
     if (nMercGuid == 0xffffffff) {
       ui::SetUIFlag(UI_MERCINV, UI_TOGGLE, 0);
@@ -6122,9 +6122,6 @@ void FormatWideString(uint16_t * wszDest, uint16_t * wszFormat, ...) {
 }
 
 // codegen-chosen: no inline expansion in GetItemName; the original calls the unique-items lookup
-#if defined(_MSC_VER) && _MSC_VER < 1800
-#pragma inline_depth(0)
-#endif
 void __fastcall GetItemName(D2UnitStrc * pUnit, uint16_t * wBuffer, int nSize) {
     if (!pUnit) {
       return;
@@ -6462,9 +6459,6 @@ void __fastcall GetItemName(D2UnitStrc * pUnit, uint16_t * wBuffer, int nSize) {
       }
     }
 }
-#if defined(_MSC_VER) && _MSC_VER < 1800
-#pragma inline_depth()
-#endif
 
 // 1.14d mac: 000bcf68
 static void __stdcall sFormatItemTooltipWithCost(uint16_t * wszSrc, uint16_t * wszDest) {

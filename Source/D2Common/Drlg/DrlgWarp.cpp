@@ -120,7 +120,7 @@ D2LvlWarpTxt * __fastcall GetLvlWarpTxtForWarpUnit(D2RoomExStrc * pRoomEx, D2Uni
 }
 
 // Finds the Nth occurrence of a level ID in the vis array. Used to resolve which vis slot corresponds to a specific warp when multiple warps connect to the same level.
-static D2_INLINE int sFindNthVisEntryForLevel(D2DrlgStrc * pDrlg, eD2LevelId eLevelIdVis, eD2LevelId eLevelId, int nOccurrenceIndex) {
+static int sFindNthVisEntryForLevel(D2DrlgStrc * pDrlg, eD2LevelId eLevelIdVis, eD2LevelId eLevelId, int nOccurrenceIndex) {
     int* pVisArray = GetVisArrayFromLevelId(pDrlg, eLevelIdVis);
     int nMatchCount = 0;
     for (uint8_t nVisIndex = 0; nVisIndex < 8; nVisIndex++) {

@@ -236,7 +236,7 @@ void __fastcall D2SoundSmpAlloc(void * pListHead, intptr_t pItem) {
 }
 
 // 1.14d mac: 002ea056
-D2_INLINE void __fastcall D2SoundSmpFree(D2SoundListNodeStrc * * ppListHead, intptr_t nSearchValue) {
+void __fastcall D2SoundSmpFree(D2SoundListNodeStrc * * ppListHead, intptr_t nSearchValue) {
     D2SoundListNodeStrc* pPrev = nullptr;
     for (D2SoundListNodeStrc* pNode = *ppListHead; pNode; pNode = pNode->pNext) {
       // the loop condition already holds pNode; the repeated test is what VC8 needs to lay the loop out as the original

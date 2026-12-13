@@ -36,7 +36,7 @@ namespace D2Lang::StrTable::strtable {
 uint16_t * __fastcall GetStringByIndex(D2StringTableTblFileStrc * pStrTable, uint16_t * * ppEntryTable, uint16_t wRawIndex);
 
 // 1.14d mac: 002b914c
-D2_INLINE uint16_t * __fastcall GetLocaleString(uint16_t nStringIndex) {
+uint16_t * __fastcall GetLocaleString(uint16_t nStringIndex) {
     uint16_t* pResult;
     if (nStringIndex >= 20000) {
       if (!gpStringTableExpansion) {

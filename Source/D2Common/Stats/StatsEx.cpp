@@ -286,7 +286,7 @@ static int32_t __stdcall sGetStatValueByKey(D2StatListExStrc * pStatEx, int32_t 
 }
 
 // 1.14d mac: 001948e4
-D2_INLINE int32_t __stdcall GetUnitStat(D2UnitStrc * pUnit, eD2UnitStat eUnitStat, uint16_t nLayer) {
+int32_t __stdcall GetUnitStat(D2UnitStrc * pUnit, eD2UnitStat eUnitStat, uint16_t nLayer) {
     if (!pUnit) {
       return 0;
     }
@@ -304,7 +304,7 @@ D2_INLINE int32_t __stdcall GetUnitStat(D2UnitStrc * pUnit, eD2UnitStat eUnitSta
 }
 
 // 1.14d mac: 001963a1
-D2_INLINE int32_t __stdcall GetStatValueByIdAndLayer(D2StatListExStrc * pStatsEx, eD2UnitStat eUnitStat, uint16_t nLayer) {
+int32_t __stdcall GetStatValueByIdAndLayer(D2StatListExStrc * pStatsEx, eD2UnitStat eUnitStat, uint16_t nLayer) {
     if (!pStatsEx) {
       return 0;
     }
@@ -523,7 +523,7 @@ int32_t __stdcall GetStatFromBaseArray(D2StatListExStrc * pStatList, eD2UnitStat
 // Returns unsigned stat value for the given stat ID and layer from the unit's D2StatListExStrc. Uses ItemStatCost.txt minimum/shifted calculation.
 // @blizzard StatsGetCurrentStat
 // 1.14d mac: 001949e8
-D2_INLINE int __stdcall StatsGetCurrentStat(D2UnitStrc * pUnit, eD2UnitStat eUnitStat, uint16_t nLayer) {
+int __stdcall StatsGetCurrentStat(D2UnitStrc * pUnit, eD2UnitStat eUnitStat, uint16_t nLayer) {
     if (!pUnit) {
       return 0;
     }
@@ -557,7 +557,7 @@ int32_t __stdcall UnitGetStatValueUnchecked(D2UnitStrc * pUnit, eD2UnitStat eUni
 }
 
 // 1.14d mac: 001964e5
-D2_INLINE int __stdcall GetStatBonusFromList(D2StatListExStrc * pStatList, eD2UnitStat eUnitStat, uint32_t nLayer) {
+int __stdcall GetStatBonusFromList(D2StatListExStrc * pStatList, eD2UnitStat eUnitStat, uint32_t nLayer) {
     if (!pStatList) {
       return 0;
     }
@@ -1948,7 +1948,7 @@ void __stdcall AddStatValue(D2StatListExStrc * pStatsEx, eD2UnitStat eUnitStat, 
 
 // Sets a stat to an absolute value in a D2StatListExStrc's base-stat array. Packs (eUnitStat, low subindex) into a single key, binary-searches the sorted stat array, and either updates an existing entry or inserts a new one. If nParam==0, removes the entry entirely. Computes the delta and propagates it via PropagateStatChange. For player-owned stat lists with the dirty flag set, records the changed stat via sTrackChangedStat for client sync. Returns 1 if the value changed, 0 if already equal or list is null.
 // 1.14d mac: 00195fee
-D2_INLINE BOOL __stdcall SetStatValue(D2StatListExStrc * pStatEx, eD2UnitStat eUnitStat, int32_t nValue, uint16_t low) {
+BOOL __stdcall SetStatValue(D2StatListExStrc * pStatEx, eD2UnitStat eUnitStat, int32_t nValue, uint16_t low) {
     int32_t nSearchIdx;
     D2StatStrc* pStatEntry;
     int32_t nHi;

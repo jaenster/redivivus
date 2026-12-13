@@ -632,7 +632,7 @@ void __fastcall FreeWall2(D2GameViewStrc * pGameView) {
 }
 
 // Checks whether iso cell (nX,nY) falls inside the game view's current wall draw grid. nX arrives in EAX: the first instruction is SUB EAX,[EDX+0xea68].
-static D2_INLINE BOOL sIsInDrawGrid(D2Wall2DrawListStrc * pDrawList, int nX, int nY) {
+static BOOL sIsInDrawGrid(D2Wall2DrawListStrc * pDrawList, int nX, int nY) {
     nX = nX - pDrawList->nWall2GridOriginX;
     int nRelY = nY - pDrawList->nWall2GridOriginY;
     if (nX < 0) {

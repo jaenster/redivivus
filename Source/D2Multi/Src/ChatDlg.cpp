@@ -3480,7 +3480,7 @@ void __stdcall FreeAllForms() {
     D2Win::Src::D2WinMain::SetControlActive(&pGameListCache->sControl, 1);
 }
 
-D2_INLINE BOOL __stdcall SetDestroyCallback(uint32_t dwUnused, ChatDlgCallback pfnCallback) {
+BOOL __stdcall SetDestroyCallback(uint32_t dwUnused, ChatDlgCallback pfnCallback) {
     if (!pfnCallback) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x559);
       exit(-1);

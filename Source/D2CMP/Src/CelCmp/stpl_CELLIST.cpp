@@ -91,7 +91,7 @@ void __thiscall Destructor2(::CELLIST * pThis) {
     pThis->Destructor();
 }
 
-template<> __attribute__((noinline)) inline void TSGrowableArray<TSExplicitList<CELLIST, -572662307>>::Destructor() D2_VC8_NOTHROW {
+template<> __attribute__((noinline)) inline void TSGrowableArray<TSExplicitList<CELLIST, -572662307>>::Destructor() {
     TSExplicitList<::CELLIST, -572662307>* pBucketSlot;
     TSLink<::CELLIST>* nNext;
     uint32_t nBucketIdx = 0;

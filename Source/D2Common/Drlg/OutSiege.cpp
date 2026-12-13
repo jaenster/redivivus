@@ -150,7 +150,7 @@ void __stdcall PlaceAct5BorderPresets(D2DrlgLevelStrc * pLevel) {
 
 // Returns the base preset ID for Act 5 outer wall tiles. Returns 5 for the Bloody Foothills (level 0x75) or 4 for other Act 5 levels. Called by PlaceAct1245OutdoorBorders. Trivial getter.
 // 1.14d mac: 0015c55c
-D2_INLINE int32_t __fastcall GetGridDivisionSize(D2DrlgLevelStrc * pLevel) {
+int32_t __fastcall GetGridDivisionSize(D2DrlgLevelStrc * pLevel) {
     return pLevel->eD2LevelId == LEVEL_FrozenTundra ? 5 : 4;
 }
 

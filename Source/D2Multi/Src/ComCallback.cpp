@@ -437,7 +437,7 @@ static inline uint32_t GetUserSortRank(D2ChannelUserStrc * pUser) {
 // 9 for a female class (Amazon, Sorceress, Assassin, and the female ghost portrait itself).
 // 00446d60 is the out-of-line copy, with no callers; sCreateChannelUser expands it, and
 // the Mac (002d71f4) expands it too.
-static D2_INLINE BOOL IsMaleClass(int nClass) {
+static BOOL IsMaleClass(int nClass) {
     switch (nClass) {
       case CLASS_AMAZON:
       case CLASS_SORCERESS:
@@ -2084,20 +2084,20 @@ BOOL __fastcall HandleJoinedChannel(uint32_t dwCbArg1, uint32_t dwCbArg2, uint32
 
 // The value of a CD-key character, -1 for a character a key cannot hold.
 // 004497c0 is the out-of-line copy, with no callers; RemoveUserFromList expands it.
-D2_INLINE int __fastcall FindCDKeyChar(uint8_t chKey) {
+int __fastcall FindCDKeyChar(uint8_t chKey) {
     return (char)gaBnetCdKeyCharDecodeTable[chKey];
 }
 
 // The value of a hex digit, either case.
 // 004497d0 is the out-of-line copy, with no callers; DetectCDKeyInMessage expands it.
-D2_INLINE int __fastcall HexDigitValue(char cHexDigit) {
+int __fastcall HexDigitValue(char cHexDigit) {
     char cLower = (char)tolower((int)cHexDigit);
     return cLower >= 'a' ? cLower - 0x57 : cLower - 0x30;
 }
 
 // Whether every character of a string is one a CD key can hold.
 // 00449860 is the out-of-line copy, with no callers; DetectCDKeyInMessage expands it.
-D2_INLINE BOOL __fastcall IsCDKeyText(const uint8_t * pbText) {
+BOOL __fastcall IsCDKeyText(const uint8_t * pbText) {
     while (*pbText) {
       if (gaBnetCdKeyCharDecodeTable[*pbText++] > 0x17) {
         return 0;
@@ -2109,7 +2109,7 @@ D2_INLINE BOOL __fastcall IsCDKeyText(const uint8_t * pbText) {
 
 // The upper-case hex digit of the low nibble of nValue.
 // 00449840 is the out-of-line copy, with no callers; RemoveUserFromList expands it.
-D2_INLINE uint32_t __fastcall ToHexDigit(uint32_t nValue) {
+uint32_t __fastcall ToHexDigit(uint32_t nValue) {
     uint32_t nDigit = nValue & 0xf;
     if (nDigit >= 10) {
       nDigit += 0x37;

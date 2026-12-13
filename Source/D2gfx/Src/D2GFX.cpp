@@ -236,7 +236,7 @@ BOOL __stdcall GetFixAspect() {
 
 // Init expands it on both builds; D2Client calls this out-of-line copy.
 // 1.14d mac: 002b4b51
-D2_INLINE void __stdcall SetPerspectiveCapable(BOOL bResult) {
+void __stdcall SetPerspectiveCapable(BOOL bResult) {
     if (eRendererMode < 4) {
       bResult = FALSE;
     }

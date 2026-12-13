@@ -1573,7 +1573,7 @@ static inline uint32_t NET_SID_CLIENT_GetCDKeyNibbleInline(uint32_t * pCdKeyData
     return (pCdKeyData[nWordIndex] & (0xf << nShift)) >> nShift;
 }
 
-D2_INLINE void __fastcall SetCDKeyNibble(uint32_t * pCdKeyData, uint32_t nNibbleIndex, uint8_t nNibbleValue) {
+void __fastcall SetCDKeyNibble(uint32_t * pCdKeyData, uint32_t nNibbleIndex, uint8_t nNibbleValue) {
     int nShift = (nNibbleIndex & 7) * 4;
     uint32_t nWordIndex = 3 - (nNibbleIndex >> 3);
     pCdKeyData[nWordIndex] = (pCdKeyData[nWordIndex] & ~(0xf << nShift)) | ((nNibbleValue & 0xf) << nShift);
@@ -1590,7 +1590,7 @@ static inline uint32_t NET_SID_CLIENT_GetCDKeyBitInline(uint32_t * pBits, uint32
     return (pBits[3 - (nBitIndex >> 5)] & (1 << nShift)) >> nShift;
 }
 
-D2_INLINE void __fastcall SetCDKeyBit(uint32_t * pCdKeyData, uint32_t nBitIndex, uint8_t nBitValue) {
+void __fastcall SetCDKeyBit(uint32_t * pCdKeyData, uint32_t nBitIndex, uint8_t nBitValue) {
     uint32_t nShift = nBitIndex & 0x1f;
     uint32_t nWordIndex = 3 - (nBitIndex >> 5);
     pCdKeyData[nWordIndex] = (nBitValue & 1) << nShift | ~(1 << nShift) & pCdKeyData[nWordIndex];

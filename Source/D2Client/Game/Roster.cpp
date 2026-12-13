@@ -666,7 +666,7 @@ uint32_t __fastcall GetListenFlag(D2RosterStrc * pRoster) {
 }
 
 // 1.14d mac: 00075682
-D2_INLINE uint32_t __fastcall GetMuteFlag(D2RosterStrc * pRoster) {
+uint32_t __fastcall GetMuteFlag(D2RosterStrc * pRoster) {
     if (pRoster) {
       D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
       return UNIT::PlayerList::GetFlag(!pPlayer ? -1 : UnitGetId(pPlayer), pRoster->nRosterGUID, 4);

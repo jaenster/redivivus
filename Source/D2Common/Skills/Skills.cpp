@@ -435,12 +435,12 @@ D2SkillStrc * __fastcall GetSkillByIdAndOwner(D2UnitStrc * pUnit, eD2Skills eSki
 }
 
 // GetSkillByIdAndOwner's inline twin for the call sites that expand it (the Mac build calls GetSkillByIdAndOwner there).
-static D2_INLINE D2SkillStrc * GetSkillByIdAndOwnerInline(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nOwnerGUID) {
+static D2SkillStrc * GetSkillByIdAndOwnerInline(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nOwnerGUID) {
     return FindSkillByIdAndOwner(pUnit, eSkill, nOwnerGUID);
 }
 
 // 1.14d mac: 00186035
-D2_INLINE D2SkillStrc * __fastcall GetSkillByEnum(D2UnitStrc * pUnit, eD2Skills eSkill) {
+D2SkillStrc * __fastcall GetSkillByEnum(D2UnitStrc * pUnit, eD2Skills eSkill) {
     D2SkillStrc* pSkill = sGetSkill(pUnit, eSkill);
     return pSkill;
 }
@@ -3006,7 +3006,7 @@ D2SkillStrc * __stdcall AllocSkill(D2UnitStrc * pUnit, eD2Skills eSkill) {
 }
 
 // 1.14d mac: 00186f78
-D2_INLINE void __stdcall AddSkill(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLevel, int32_t bRemoveAtZero, char * szFile, int32_t nLine) {
+void __stdcall AddSkill(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLevel, int32_t bRemoveAtZero, char * szFile, int32_t nLine) {
     D2SkillStrc* pSkill;
     if (!nSkillLevel) {
       if (bRemoveAtZero) {

@@ -449,7 +449,7 @@ static void __stdcall sCalcSkillElemDamage(D2UnitStrc * pUnit, int * pnMinDmgAcc
 }
 
 // 1.14d mac: 000e1982
-static D2_INLINE int __stdcall sFormatIntValue(uint16_t * wszText, int32_t bPrefixSign, int32_t nValue) {
+static int __stdcall sFormatIntValue(uint16_t * wszText, int32_t bPrefixSign, int32_t nValue) {
     char szBuf[32];
     if (!bPrefixSign || nValue < 0) {
       /* LPCSTR param_2 for wsprintfA */ wsprintfA(szBuf, "%d", nValue);
@@ -475,7 +475,7 @@ static int __stdcall sFormatDecimalValue(uint16_t * wszText, int32_t bPrefixSign
 }
 
 // Formats nValue, or nValue.nFraction when there is a fraction; nothing when both are zero.
-static D2_INLINE int FormatIntOrDecimal(uint16_t * wszText, int32_t bPrefixSign, int32_t nValue, int32_t nFraction) {
+static int FormatIntOrDecimal(uint16_t * wszText, int32_t bPrefixSign, int32_t nValue, int32_t nFraction) {
     if (!nValue && !nFraction) {
       return 0;
     }
@@ -2898,7 +2898,7 @@ static BOOL __stdcall sDescLineElemDamage(D2UnitStrc * pUnit, uint16_t * wszText
 }
 
 // 1.14d mac: 000e0860
-static D2_INLINE BOOL sDescLineAppendToHit(uint16_t * wszText, D2UnitStrc * pUnit, int32_t eSkill, int32_t nSkillLevel) {
+static BOOL sDescLineAppendToHit(uint16_t * wszText, D2UnitStrc * pUnit, int32_t eSkill, int32_t nSkillLevel) {
     uint32_t nToHitResult = D2Common::Skills::CalcToHit(pUnit, eSkill, nSkillLevel);
     if (!nToHitResult) {
       return 0;

@@ -175,7 +175,7 @@ void __stdcall ResetEnvironmentParticles() {
 }
 
 // 1.14d mac: 0006e4c4
-static D2_INLINE void __stdcall sSetEnabledState(int bForceReset, int bNewState) {
+static void __stdcall sSetEnabledState(int bForceReset, int bNewState) {
     if (gnWeatherTransitionProgress && bNewState) {
       gnWeatherTransitionProgress = 0;
     }

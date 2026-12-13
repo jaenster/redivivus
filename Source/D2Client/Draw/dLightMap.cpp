@@ -200,7 +200,7 @@ static uint32_t __stdcall WeatherApproximateDistanceCustomCC(uint32_t nDeltaX, u
 // The same approximation as an inline helper. sApplyStaticLightWithShadow has this body expanded in place
 // (abs, abs, compare, the two weighted sums), while sApplyPointLight calls the out-of-line copy above.
 // One inline function would have VC8 expand it in both.
-static D2_INLINE uint32_t LIGHTMAP_ApproximateDistance(uint32_t nDeltaX, uint32_t nDeltaY) {
+static uint32_t LIGHTMAP_ApproximateDistance(uint32_t nDeltaX, uint32_t nDeltaY) {
     int nAbsX = (uint32_t)abs((int)nDeltaX);
     int nAbsY = (uint32_t)abs((int)nDeltaY);
     if (nAbsX >= nAbsY) {

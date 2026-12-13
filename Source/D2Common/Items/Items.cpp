@@ -182,7 +182,7 @@ void __stdcall Free(D2PoolManagerStrc * pMemory, D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 0016f8cf
-D2_INLINE eD2BodyLoc __stdcall GetBodyLocation(D2UnitStrc * pUnit) {
+eD2BodyLoc __stdcall GetBodyLocation(D2UnitStrc * pUnit) {
     if (pUnit && UnitGetType(pUnit) == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
       return pUnit->pUnitData.pUnitDataItem->eBodyLoc;
     }
@@ -191,7 +191,7 @@ D2_INLINE eD2BodyLoc __stdcall GetBodyLocation(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 0016f8ef
-D2_INLINE void __stdcall SetBodyLoc(D2UnitStrc * pUnit, eD2BodyLoc eBodyLoc) {
+void __stdcall SetBodyLoc(D2UnitStrc * pUnit, eD2BodyLoc eBodyLoc) {
     if (pUnit && UnitGetType(pUnit) == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
       pUnit->pUnitData.pUnitDataItem->eBodyLoc = eBodyLoc;
     }
@@ -269,14 +269,14 @@ int __stdcall GetItemQuality(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 0016fa20
-D2_INLINE void __stdcall SetItemQuality(D2UnitStrc * pUnit, eD2ItemQuality eItemQuality) {
+void __stdcall SetItemQuality(D2UnitStrc * pUnit, eD2ItemQuality eItemQuality) {
     if (pUnit && UnitGetType(pUnit) == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
       pUnit->pUnitData.pUnitDataItem->eQuality = eItemQuality;
     }
 }
 
 // 1.14d mac: 0016fa3d
-D2_INLINE uint16_t __stdcall GetMagicPrefix(D2UnitStrc * pUnit, int32_t nIndex) {
+uint16_t __stdcall GetMagicPrefix(D2UnitStrc * pUnit, int32_t nIndex) {
     if (pUnit && UnitGetType(pUnit) == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
       return pUnit->pUnitData.pUnitDataItem->wMagicPrefix[nIndex];
     }
@@ -291,7 +291,7 @@ void __stdcall SetMagixPrefix(D2UnitStrc * pUnit, int16_t wMagicPrefix, int32_t 
 
 // Returns nAutoMagic (offset 0x36) from D2UnitDataItemStrc. Returns 0 if unit is null, not an item, or has no item data.
 // 1.14d mac: 0016fa86
-D2_INLINE uint16_t __stdcall GetAutoMagic(D2UnitStrc * pUnit) {
+uint16_t __stdcall GetAutoMagic(D2UnitStrc * pUnit) {
     if (pUnit && UnitGetType(pUnit) == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
       return pUnit->pUnitData.pUnitDataItem->wAutoMagic;
     }
@@ -300,7 +300,7 @@ D2_INLINE uint16_t __stdcall GetAutoMagic(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 0016faa7
-D2_INLINE void __stdcall SetAutoMagic(D2UnitStrc * pUnit, int16_t wAutoMagic) {
+void __stdcall SetAutoMagic(D2UnitStrc * pUnit, int16_t wAutoMagic) {
     if (pUnit && UnitGetType(pUnit) == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
       pUnit->pUnitData.pUnitDataItem->wAutoMagic = wAutoMagic;
     }
@@ -329,7 +329,7 @@ static D2_FORCEINLINE uint16_t GetMagicSuffixInline(D2UnitStrc * pUnit, int nInd
 }
 
 // 1.14d mac: 0016faec
-D2_INLINE void __stdcall SetMagicSuffix(D2UnitStrc * pUnit, int16_t wMagicSuffix, int32_t nIndex) {
+void __stdcall SetMagicSuffix(D2UnitStrc * pUnit, int16_t wMagicSuffix, int32_t nIndex) {
     if (pUnit && UnitGetType(pUnit) == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
       pUnit->pUnitData.pUnitDataItem->wMagicSuffix[nIndex] = wMagicSuffix;
     }
@@ -379,7 +379,7 @@ BOOL __stdcall CheckItemFlag(D2UnitStrc * pUnit, eD2ItemFlag neD2ItemFlag, int32
 }
 
 // 1.14d mac: 0016fbb2
-D2_INLINE void __stdcall EditItemDataItemFlag(D2UnitStrc * pUnit, eD2ItemFlag eItemFlag, BOOL bSet) {
+void __stdcall EditItemDataItemFlag(D2UnitStrc * pUnit, eD2ItemFlag eItemFlag, BOOL bSet) {
     if (!(pUnit && UnitGetType(pUnit) == UNIT_ITEM)) {
       return;
     }
@@ -480,7 +480,7 @@ int32_t __stdcall GetItemDataItemLevel(D2UnitStrc * pUnit) {
 using ::D2Common::Units::GetTypeInline;
 
 // 1.14d mac: 0016fc73
-D2_INLINE void __stdcall SetItemDataItemLevel(D2UnitStrc * pUnit, int32_t nLevel) {
+void __stdcall SetItemDataItemLevel(D2UnitStrc * pUnit, int32_t nLevel) {
     if (!(GetTypeInline(pUnit) == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem)) {
       return;
     }
@@ -492,7 +492,7 @@ D2_INLINE void __stdcall SetItemDataItemLevel(D2UnitStrc * pUnit, int32_t nLevel
 }
 
 // 1.14d mac: 0016fc9b
-D2_INLINE eInventoryPage __stdcall GetContainingInventoryPage(D2UnitStrc * pUnit) {
+eInventoryPage __stdcall GetContainingInventoryPage(D2UnitStrc * pUnit) {
     if (pUnit && UnitGetType(pUnit) == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
       return pUnit->pUnitData.pUnitDataItem->ePage;
     }
@@ -501,7 +501,7 @@ D2_INLINE eInventoryPage __stdcall GetContainingInventoryPage(D2UnitStrc * pUnit
 }
 
 // 1.14d mac: 0016fcbb
-D2_INLINE void __stdcall SetItemDataPage(D2UnitStrc * pUnit, eInventoryPage ePage) {
+void __stdcall SetItemDataPage(D2UnitStrc * pUnit, eInventoryPage ePage) {
     if (pUnit && UnitGetType(pUnit) == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
       pUnit->pUnitData.pUnitDataItem->ePage = ePage;
     }
@@ -543,7 +543,7 @@ void __stdcall SetItemDataPreviousPage(D2UnitStrc * pUnit, uint8_t ePreviousPage
 }
 
 // 1.14d mac: 0016fd35
-D2_INLINE char * __stdcall GetItemDataPlayerName(D2UnitStrc * pUnit) {
+char * __stdcall GetItemDataPlayerName(D2UnitStrc * pUnit) {
     if (pUnit && UnitGetType(pUnit) == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
       return pUnit->pUnitData.pUnitDataItem->szPlayerName;
     }
@@ -568,7 +568,7 @@ void __stdcall SetPlayerName(D2UnitStrc * pItem, char * szName) {
 }
 
 // 1.14d mac: 0016fd84
-D2_INLINE uint8_t __stdcall GetItemDataEarLevel(D2UnitStrc * pUnit) {
+uint8_t __stdcall GetItemDataEarLevel(D2UnitStrc * pUnit) {
     if (pUnit && UnitGetType(pUnit) == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
       return pUnit->pUnitData.pUnitDataItem->nEarLevel;
     }
@@ -577,14 +577,14 @@ D2_INLINE uint8_t __stdcall GetItemDataEarLevel(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 0016fda4
-D2_INLINE void __stdcall SetItemDataEarLevel(D2UnitStrc * pUnit, uint8_t nEarLevel) {
+void __stdcall SetItemDataEarLevel(D2UnitStrc * pUnit, uint8_t nEarLevel) {
     if (pUnit && UnitGetType(pUnit) == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
       pUnit->pUnitData.pUnitDataItem->nEarLevel = nEarLevel;
     }
 }
 
 // 1.14d mac: 0016fdc2
-D2_INLINE uint8_t __stdcall GetItemDataVariant(D2UnitStrc * pUnit) {
+uint8_t __stdcall GetItemDataVariant(D2UnitStrc * pUnit) {
     if (pUnit && UnitGetType(pUnit) == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
       return pUnit->pUnitData.pUnitDataItem->bVariant;
     }
@@ -593,7 +593,7 @@ D2_INLINE uint8_t __stdcall GetItemDataVariant(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 0016fde2
-D2_INLINE void __stdcall SetItemDataVariant(D2UnitStrc * pUnit, BYTE bVariant) {
+void __stdcall SetItemDataVariant(D2UnitStrc * pUnit, BYTE bVariant) {
     if (pUnit && UnitGetType(pUnit) == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
       pUnit->pUnitData.pUnitDataItem->bVariant = bVariant;
     }
@@ -1480,7 +1480,7 @@ BOOL __stdcall GetHavInv(uint32_t nItemClassId) {
 
 // Returns a full 32-bit value: every return path writes all of EAX (MOV EAX,imm32 / XOR EAX,EAX / MOVZX EAX,<narrow>).
 // 1.14d mac: 001740ea
-D2_INLINE int32_t __stdcall GetItemsTxtHasInv(D2UnitStrc * pUnit) {
+int32_t __stdcall GetItemsTxtHasInv(D2UnitStrc * pUnit) {
     if (Units::GetTypeInline(pUnit) != UNIT_ITEM) {
       return 0;
     }
@@ -1968,7 +1968,7 @@ int32_t __stdcall BarbarianCheckItemDataB1or2HandedIsTrue(D2UnitStrc * pUnit, D2
     }
 }
 
-static D2_INLINE char sCheckItemQualityCode(int32_t nCode, uint32_t nQuality) {
+static char sCheckItemQualityCode(int32_t nCode, uint32_t nQuality) {
     if (nCode <= 0 || nCode >= 9 || (int32_t)nQuality < 0 || (int32_t)nQuality >= 0x15) {
       return '\0';
     }
@@ -2133,7 +2133,7 @@ D2SetItemsTxt * __stdcall GetSetItemsLine(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 00175c78
-D2_INLINE BOOL __stdcall CheckIfItemIsNotBrokenAndNotDisabled(D2UnitStrc * pUnit) {
+BOOL __stdcall CheckIfItemIsNotBrokenAndNotDisabled(D2UnitStrc * pUnit) {
     if (pUnit && !(GetTypeInline(pUnit) == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem ? pUnit->pUnitData.pUnitDataItem->dwItemFlags & ITEMFLAG_BROKEN : 0) && !(GetTypeInline(pUnit) == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem ? pUnit->pUnitData.pUnitDataItem->dwItemFlags & ITEMFLAG_DISABLED : 0)) {
       return 1;
     }
@@ -2232,7 +2232,7 @@ int32_t __stdcall GetBonusManaBasedOnClass(D2UnitStrc * pPlayer, int32_t nValue)
 }
 
 // 1.14d mac: 0017377c
-D2_INLINE uint16_t __stdcall GetItemDataItemVersion(D2UnitStrc * pUnit) {
+uint16_t __stdcall GetItemDataItemVersion(D2UnitStrc * pUnit) {
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1504);
       exit(-1);
@@ -2702,7 +2702,7 @@ int32_t __stdcall GetTxtSetItemsSetIndex(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 0016ff60
-D2_INLINE eD2ItemTypes __stdcall GetItemDataType(D2UnitStrc * pUnit) {
+eD2ItemTypes __stdcall GetItemDataType(D2UnitStrc * pUnit) {
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x67d);
       exit(-1);
@@ -2991,7 +2991,7 @@ int __stdcall GetSpellIcon(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 0017411b
-D2_INLINE int32_t __stdcall GetTxtItemTypesStaffmods(D2UnitStrc * pUnit) {
+int32_t __stdcall GetTxtItemTypesStaffmods(D2UnitStrc * pUnit) {
     if (!(pUnit && UnitGetType(pUnit) == UNIT_ITEM)) {
       return CLASS_COUNT;
     }

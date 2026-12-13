@@ -541,7 +541,7 @@ static D2FogModuleNodeStrc * __stdcall sEnumAndLogModules(HANDLE hProcess, uint3
 }
 #endif
 
-D2_INLINE D2FogModuleNodeStrc * __fastcall FindModuleContainingAddress(uintptr_t nAddress, D2FogModuleNodeStrc * pModuleList) {
+D2FogModuleNodeStrc * __fastcall FindModuleContainingAddress(uintptr_t nAddress, D2FogModuleNodeStrc * pModuleList) {
     for (D2FogModuleNodeStrc* pModule = pModuleList; pModule; pModule = pModule->pNext) {
       if (nAddress >= (uintptr_t)pModule->dwBaseAddress && nAddress < (uintptr_t)(pModule->dwBaseAddress + pModule->dwSize)) {
         return pModule;

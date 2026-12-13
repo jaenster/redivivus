@@ -126,7 +126,7 @@ void __stdcall FreeMCP() {
 }
 
 // 1.14d mac: 002cca7a
-D2_INLINE int32_t __stdcall HasPeerName() {
+int32_t __stdcall HasPeerName() {
     sockaddr sPeerAddr;
     D2NetDataStrc* pNetData = Fog::Src::D2QSSocket::GetSafesock(MCPD2QSSocket);
     if (!pNetData) {

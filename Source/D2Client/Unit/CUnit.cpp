@@ -245,7 +245,7 @@ static inline D2UnitStrc * * GetClientSideHashTable(eD2UnitType eUnitType) {
 }
 
 // 1.14d mac: 000fc60e
-static D2_INLINE D2UnitStrc * __stdcall UnitGetFromClientId(D2UnitStrc * * ppUnitHashTable, int32_t nListIndex, eD2UnitType eUnitType, int32_t nUnitGUID) {
+static D2UnitStrc * __stdcall UnitGetFromClientId(D2UnitStrc * * ppUnitHashTable, int32_t nListIndex, eD2UnitType eUnitType, int32_t nUnitGUID) {
     D2UnitStrc* pCurUnit = ppUnitHashTable[nListIndex];
     while (true) {
       if (!pCurUnit) {
@@ -2095,12 +2095,12 @@ static void RemoveObject(int32_t nUnitGUID, eD2UnitType eUnitType, D2UnitStrc * 
 }
 
 // 1.14d mac: 000fc70f
-D2_INLINE void __fastcall RemoveObjectFromServerObjectTable(uint32_t nUnitGUID, eD2UnitType eUnitType) {
+void __fastcall RemoveObjectFromServerObjectTable(uint32_t nUnitGUID, eD2UnitType eUnitType) {
     CUnit::RemoveObject(nUnitGUID, eUnitType, ServerSideUnitHashTables[eUnitType], nUnitGUID & 0x7f);
 }
 
 // 1.14d mac: 000fc79e
-D2_INLINE void __fastcall RemoveFromClientHashTable(uint32_t dwUnitGUID, int32_t nUnitType) {
+void __fastcall RemoveFromClientHashTable(uint32_t dwUnitGUID, int32_t nUnitType) {
     CUnit::RemoveObject(dwUnitGUID, nUnitType, ClientSideUnitHashTables[nUnitType], dwUnitGUID & 0x7f);
 }
 

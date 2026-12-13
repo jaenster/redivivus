@@ -106,7 +106,7 @@ void __fastcall LoaderSetScreenResolutionMode(BOOL bConnectionLost) {
 
 // Loads the popup and OK/cancel button images and the act palette; LoaderFreePopupImages undoes it.
 // 0045fb40 is the out-of-line copy, with no callers; the three popup loops expand it, and the Mac calls it.
-D2_INLINE void __stdcall LoaderLoadPopupImages() {
+void __stdcall LoaderLoadPopupImages() {
     IMG_popupok_DiscPrompt = (D2ArchiveStrc*)Core::Archive::ImageLoadDC6Ex("Data\\Global\\UI\\Bigmenu\\popupok", 0);
     IMG_popupok_ConnLost = (D2ArchiveStrc*)Core::Archive::ImageLoadDC6Ex("Data\\Global\\UI\\Bigmenu\\popupok", 0);
     IMG_okcancelbtn = (D2ArchiveStrc*)Core::Archive::ImageLoadDC6Ex("Data\\Global\\UI\\Menu\\okcancelbtn", 0);

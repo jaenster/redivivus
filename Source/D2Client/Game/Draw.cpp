@@ -418,7 +418,7 @@ static void __stdcall sWall2DrawUnderFloorTiles(D2GameViewStrc * pViewData, D2Wa
 }
 
 // 1.14d mac: 00062b96
-D2_INLINE void __stdcall Wall2DrawWallTilesWithAlpha(D2Wall2CellStrc * pWall2Cell, uint32_t eRenderPass, D2GameViewStrc * pCameraView) {
+void __stdcall Wall2DrawWallTilesWithAlpha(D2Wall2CellStrc * pWall2Cell, uint32_t eRenderPass, D2GameViewStrc * pCameraView) {
     const int nBorderType = UI::Path::DrawGetTypeOfBorder();
     const int bPerspective = D2gfx::D2GFX::IsPerspectiveActive();
     const int nEngine = Rendering::GetCurrentEngine();

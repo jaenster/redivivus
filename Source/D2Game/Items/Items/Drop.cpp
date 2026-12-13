@@ -108,7 +108,7 @@ void __fastcall InitDroppedItem(D2UnitStrc * pUnit, ::SGAMEDATA * pGame, int32_t
 }
 
 // 1.14d mac: 001c18b7
-D2_INLINE D2RoomStrc * __fastcall FindBestSpotToSpawnItem(D2RoomStrc * pRoom, POINT * pPoint, POINT * pNewPosition, uint32_t nCollisionMask, uint8_t nMaxSearchRadius) {
+D2RoomStrc * __fastcall FindBestSpotToSpawnItem(D2RoomStrc * pRoom, POINT * pPoint, POINT * pNewPosition, uint32_t nCollisionMask, uint8_t nMaxSearchRadius) {
     int nX = pPoint->x + 2;
     int nY = pPoint->y + 3;
     D2RoomStrc* pFoundRoom = D2Common::Collision::DungeonFindRoomGame(pRoom, nX, nY);

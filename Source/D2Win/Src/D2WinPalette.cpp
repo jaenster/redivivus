@@ -118,7 +118,7 @@ void __fastcall SetPaletteIndex(int32_t bEnableGammaShift) {
 }
 
 // 1.14d mac: 0004c3f8
-D2_INLINE uint8_t __stdcall GetColorFromCurrentPallete(uint8_t nRed, uint8_t nGreen, uint8_t nBlue) {
+uint8_t __stdcall GetColorFromCurrentPallete(uint8_t nRed, uint8_t nGreen, uint8_t nBlue) {
     return D2CMP::Draw::FindNearestPaletteIndex(MostLikelyCurrentPalletePtr, 0x100, nRed, nGreen, nBlue);
 }
 

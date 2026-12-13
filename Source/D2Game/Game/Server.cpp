@@ -2832,7 +2832,7 @@ int32_t __stdcall QServerDispatchAndCleanup(uint32_t * pTokenCursor, int32_t bFo
 }
 
 // 1.14d mac: 001ac3a0
-D2_INLINE ::SGAMEDATA * __fastcall FindGameByClientId(int32_t nClientId) {
+::SGAMEDATA * __fastcall FindGameByClientId(int32_t nClientId) {
     uint32_t nToken = D2Net::Game::Server::QServerGetClientGameToken(nClientId);
     ::SGAMEDATA* pGame = QServerFindAndLockGame(nToken);
     if (!pGame) {

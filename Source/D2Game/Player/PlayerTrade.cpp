@@ -57,7 +57,7 @@ namespace D2Game::PLAYER::PlayerTrade {
 
 // Sets a cube output item's class id when the item exists.
 // 00564cc0 is the out-of-line copy, with no callers; CubeGenerateOutput expands it.
-D2_INLINE void __fastcall SetItemClassId(D2UnitStrc * pItem, int nClassId) {
+void __fastcall SetItemClassId(D2UnitStrc * pItem, int nClassId) {
     if (pItem) {
       pItem->nClassId = nClassId;
     }

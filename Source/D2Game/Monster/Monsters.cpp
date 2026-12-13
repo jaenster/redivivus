@@ -590,7 +590,7 @@ int GetMonLvlTxtCount() {
     return D2Common::ITEMS::Items::sgptDataTable->nTxtMonLvlSize;
 }
 
-D2_INLINE D2MonUModTxt * __fastcall GetMonUModTxtLine(int nIndex) {
+D2MonUModTxt * __fastcall GetMonUModTxtLine(int nIndex) {
     if (nIndex >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonUmodSize) {
       return nullptr;
     }
@@ -629,7 +629,7 @@ enum {
 };
 
 // Marked inline: sSetElementalDamageFromLevel expands it, the umod handlers call this copy.
-D2_INLINE int32_t __fastcall GetUmodConstant(int32_t nUmodId) {
+int32_t __fastcall GetUmodConstant(int32_t nUmodId) {
     if (nUmodId < 0 || nUmodId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonUmodSize) {
       return 0;
     }
@@ -672,7 +672,7 @@ uint32_t __fastcall CheckMonsterType(D2UnitStrc * pUnit, uint16_t eMonsterType) 
 }
 
 // 1.14d mac: 001e3436
-D2_INLINE void __fastcall SetMonsterDataFlags(D2UnitStrc * pUnit, uint16_t nFlagMask, int32_t nFlagValue) {
+void __fastcall SetMonsterDataFlags(D2UnitStrc * pUnit, uint16_t nFlagMask, int32_t nFlagValue) {
     if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER)) {
       return;
     }
@@ -1610,9 +1610,7 @@ int __fastcall MagicResist(D2UnitStrc * pUnit, int32_t nIndex, BOOL bUnknown) {
         }
       }
     }
-#if !(defined(_MSC_VER) && _MSC_VER < 1800)
     return 0;
-#endif
 }
 
 // 1.14d mac: 001e6570

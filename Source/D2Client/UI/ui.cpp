@@ -3946,7 +3946,7 @@ int HasOpenDialog() {
 }
 
 // Handles key input and dismisses UI panels based on gUIFlagDismissModeTable. Scans all active UI flags and applies dismiss action (0=ignore, 1=close, 2=block, 4=close NPC). Special handling for quest log (index 5) and quest resurrect (index 9) with tick throttle. Returns 0 if action was blocked or consumed, 1 if input should propagate.
-static D2_INLINE uint32_t sHandleKeyInputAndDismiss(int32_t nKeyAction, int32_t nUIFlagToCheck) {
+static uint32_t sHandleKeyInputAndDismiss(int32_t nKeyAction, int32_t nUIFlagToCheck) {
     DWORD dwTickCount;
     D2UnitStrc* pPlayerUnit_lcl;
     uint32_t bTextScrolling;
@@ -5137,7 +5137,7 @@ void __stdcall DrawOverlayEnteringAreaX() {
 }
 
 // 1.14d mac: 000f82a0
-D2_INLINE void __fastcall SetUiFlagInit(eD2UIvars eUIVar) {
+void __fastcall SetUiFlagInit(eD2UIvars eUIVar) {
     // Static local variables (originally global data)
     static D2UIKeyBindingSetStrc gnUIFlagShopKeyBindings = {
     /* .nHandlerIdx_Cmd26_Exp = */ 0x4,
@@ -5363,7 +5363,7 @@ D2_INLINE void __fastcall SetUiFlagInit(eD2UIvars eUIVar) {
     }
 }
 
-D2_INLINE void __fastcall UnregisterHandlersForPanel(eD2UIvars ePanel) {
+void __fastcall UnregisterHandlersForPanel(eD2UIvars ePanel) {
     switch (ePanel) {
       case UI_AUTOMAP:
       _Message::UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gaUIFlagInitTable, 5);
@@ -5512,7 +5512,7 @@ D2_INLINE void __fastcall UnregisterHandlersForPanel(eD2UIvars ePanel) {
 }
 
 // 1.14d mac: 000f4df0
-D2_INLINE DWORD __fastcall SetUIFlag(eD2UIvars eUI, eD2UIvarsSetType neD2UIvarsSetType, DWORD bAdjustMouse) {
+DWORD __fastcall SetUIFlag(eD2UIvars eUI, eD2UIvarsSetType neD2UIvarsSetType, DWORD bAdjustMouse) {
     int nValue;
     if (eUI >= 0x26) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x13fb);

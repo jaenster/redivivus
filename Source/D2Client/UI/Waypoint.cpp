@@ -183,7 +183,7 @@ void __stdcall InitWaypoints() {
 }
 
 // 1.14d mac: 000fbd68
-D2_INLINE void __stdcall SendClosePacket() {
+void __stdcall SendClosePacket() {
     if (D2Client::Waypoint::bNeedAllocation) {
       return;
     }

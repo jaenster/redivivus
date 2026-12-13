@@ -622,7 +622,7 @@ static inline BOOL DRLGPRESET_HasSubstGroups(D2DrlgFileStrc * pFile) {
 
 // Maps nCount pre-version-7 tile types in place through MapTileType. Unreferenced
 // out-of-line copy at 00665900; ParsePresetsOfDrlgFile expands it.
-static D2_INLINE void MapTileTypes(int * pTileType, int nCount) {
+static void MapTileTypes(int * pTileType, int nCount) {
     for (int i = 0; i < nCount; ++i) {
       *pTileType = DrlgAnim::MapTileType(*pTileType);
       ++pTileType;
