@@ -128,13 +128,13 @@ BOOL OGL_PlatformInitialize(void * hInstance) {
 // Described from the Mac body (no Windows twin).
 // 1.14d mac: 002e0c42
 int OGL_GetTextureMemoryBudget() {
-    int iVar1 = 0x96000;
+    int nFrameBufferUnit = 0x96000;
     if (DAT_003ce7e8 != 1) {
-      return (uint32_t)DAT_00552b20 * 0x20000000 - ((uint32_t)(DAT_003ce7ec == 0x20) * 2 + 2) * iVar1;
+      return (uint32_t)DAT_00552b20 * 0x20000000 - ((uint32_t)(DAT_003ce7ec == 0x20) * 2 + 2) * nFrameBufferUnit;
     }
 
-    iVar1 = 960000;
-    return (uint32_t)DAT_00552b20 * 0x20000000 - ((uint32_t)(DAT_003ce7ec == 0x20) * 2 + 2) * iVar1;
+    nFrameBufferUnit = 960000;
+    return (uint32_t)DAT_00552b20 * 0x20000000 - ((uint32_t)(DAT_003ce7ec == 0x20) * 2 + 2) * nFrameBufferUnit;
 }
 
 // Calls a method of a global interface object, passing the Mac show-cursor routine and two other code pointers, and returns 1.
@@ -234,17 +234,17 @@ short OGL_MacSwapContext(int nResolution, int nColorBits, int nUnused) {
       return nResult;
     }
 
-    uint32_t uVar1 = D2OGLDisplayModeStrc_ARRAY_00552b50[nResolution].dwSizeFlags;
-    size_t nMinHeight = uVar1 >> 0x10;
-    CGDisplayModeRef hBestMode = (CGDisplayModeRef)MACDISPLAY_FindBestDisplayMode(CGDirectDisplayID_00552b2c, uVar1 >> 1 & 0x7fff, nMinHeight, nColorBits, (uint32_t)((uint16_t*)&D2OGLDisplayModeStrc_ARRAY_00552b50[nResolution].dwRefreshFixed)[1], (uint8_t)uVar1 & 1, '\x01');
+    uint32_t dwModeBits = D2OGLDisplayModeStrc_ARRAY_00552b50[nResolution].dwSizeFlags;
+    size_t nMinHeight = dwModeBits >> 0x10;
+    CGDisplayModeRef hBestMode = (CGDisplayModeRef)MACDISPLAY_FindBestDisplayMode(CGDirectDisplayID_00552b2c, dwModeBits >> 1 & 0x7fff, nMinHeight, nColorBits, (uint32_t)((uint16_t*)&D2OGLDisplayModeStrc_ARRAY_00552b50[nResolution].dwRefreshFixed)[1], (uint8_t)dwModeBits & 1, '\x01');
     if (!hBestMode) {
-      uVar1 = D2OGLDisplayModeStrc_ARRAY_00552b50[nResolution].dwSizeFlags;
+      dwModeBits = D2OGLDisplayModeStrc_ARRAY_00552b50[nResolution].dwSizeFlags;
       szStretched = "";
-      if (uVar1 & 1) {
+      if (dwModeBits & 1) {
         szStretched = " (stretched)";
       }
 
-      Fog::Src::LogManager::LogFileWriteStringToFile("OpenGLMacSwapContext: *** Couldn\'t find resolution %dx%dx%d %fHz%s.", uVar1 >> 1 & 0x7fff, uVar1 >> 0x10, nColorBits, (double)(float)((double)(uint32_t)D2OGLDisplayModeStrc_ARRAY_00552b50[nResolution].dwRefreshFixed) * 1.52587890625e-05, szStretched);
+      Fog::Src::LogManager::LogFileWriteStringToFile("OpenGLMacSwapContext: *** Couldn\'t find resolution %dx%dx%d %fHz%s.", dwModeBits >> 1 & 0x7fff, dwModeBits >> 0x10, nColorBits, (double)(float)((double)(uint32_t)D2OGLDisplayModeStrc_ARRAY_00552b50[nResolution].dwRefreshFixed) * 1.52587890625e-05, szStretched);
       nResult = -0x32;
     } else {
       Boolean bSameMode;
@@ -281,7 +281,7 @@ BOOL OGL_MacOpenWindow(int nResolution) {
 }; D2_STATIC_GUARD(UINT_ARRAY_ARRAY_00334b9c, "D2OpenGL::oglMac::OGL_MacOpenWindow::UINT_ARRAY_ARRAY_00334b9c");
 
     OSStatus OVar3;
-    int iVar4;
+    int nValue;
     EventTargetRef pOVar5;
     AGLPixelFormat pix;
     GLenum GVar6;
@@ -291,32 +291,32 @@ BOOL OGL_MacOpenWindow(int nResolution) {
     BOOL BVar7;
     WindowRef pOVar8;
     int height;
-    CGRect local_9c;
+    CGRect rectDisplayBounds;
     GDHandle hDisplayDevice;
     // The AGL attribute list is one GLint[20] at frame -0x84 (80 bytes); a scalar and a
     // separate array let the compiler place the tail anywhere.
     GLint aPixelAttribs[20];
-    HIRect local_34;
-    CGRect local_24;
-    uint8_t* puVar1;
-    puVar1 = (uint8_t*)PTR____stack_chk_guard_003961fc;
-    int local_14;
-    local_14 = *(int*)PTR____stack_chk_guard_003961fc;
+    HIRect rectWindow;
+    CGRect rectDisplay;
+    uint8_t* pStackGuard;
+    pStackGuard = (uint8_t*)PTR____stack_chk_guard_003961fc;
+    int nStackGuard;
+    nStackGuard = *(int*)PTR____stack_chk_guard_003961fc;
     if (!DAT_00552b24) {
-      CGDisplayBounds(&local_24, CGDirectDisplayID_00552b2c);
-      local_34.size.width = (CGFloat)INT_005e9e24;
-      local_34.origin.x = (local_24.size.width - local_34.size.width) * 0.5 + local_24.origin.x;
-      local_34.size.height = (CGFloat)INT_005e9e28;
-      local_34.origin.y = (local_24.size.height - local_34.size.height) * 0.5 + local_24.origin.y;
+      CGDisplayBounds(&rectDisplay, CGDirectDisplayID_00552b2c);
+      rectWindow.size.width = (CGFloat)INT_005e9e24;
+      rectWindow.origin.x = (rectDisplay.size.width - rectWindow.size.width) * 0.5 + rectDisplay.origin.x;
+      rectWindow.size.height = (CGFloat)INT_005e9e28;
+      rectWindow.origin.y = (rectDisplay.size.height - rectWindow.size.height) * 0.5 + rectDisplay.origin.y;
       BVar7 = 0;
-      OVar3 = HIWindowCreate(6, INT_ARRAY_00334b88, nullptr, 1, &local_34, &WindowRef_00552b30);
+      OVar3 = HIWindowCreate(6, INT_ARRAY_00334b88, nullptr, 1, &rectWindow, &WindowRef_00552b30);
       pOVar8 = WindowRef_00552b30;
       if (OVar3) {
         goto LAB_002e1587;
       }
       if (DAT_00552b48 == '\0') {
-        iVar4 = __cxa_guard_acquire((__guard*)&DAT_00552b48);
-        if (iVar4) {
+        nValue = __cxa_guard_acquire((__guard*)&DAT_00552b48);
+        if (nValue) {
           EventHandlerUPP_00552b44 = (EventHandlerUPP)OGL_MacWindowEventHandler;
           __cxa_guard_release((__guard*)&DAT_00552b48);
         }
@@ -339,18 +339,18 @@ BOOL OGL_MacOpenWindow(int nResolution) {
     aPixelAttribs[3] = 5;
     aPixelAttribs[4] = 0x49;
     aPixelAttribs[5] = 0x48;
-    iVar4 = 6;
+    nValue = 6;
     if (DAT_00552b24 == 1) {
       aPixelAttribs[6] = 0x36;
-      iVar4 = 7;
+      nValue = 7;
     }
 
-    aPixelAttribs[iVar4] = 0x46;
-    aPixelAttribs[iVar4 + 1] = DAT_003ce7f0;
-    aPixelAttribs[iVar4 + 2] = 0;
+    aPixelAttribs[nValue] = 0x46;
+    aPixelAttribs[nValue + 1] = DAT_003ce7f0;
+    aPixelAttribs[nValue + 2] = 0;
     while (true) {
       if (DAT_003ce7f0 == -1) {
-        aPixelAttribs[iVar4] = 0;
+        aPixelAttribs[nValue] = 0;
       }
 
       hDisplayDevice = OGL_MacGetDisplayDevice(CGDirectDisplayID_00552b2c);
@@ -398,24 +398,24 @@ BOOL OGL_MacOpenWindow(int nResolution) {
           szError = "OpenGLMacOpenWindow: *** aglSetCurrentContext failed.";
         } else {
           if (DAT_00552b24 == 1) {
-            CGDisplayBounds(&local_9c, CGDirectDisplayID_00552b2c);
-            SHORT_ARRAY_00552b38[1] = (short int)(int)local_9c.origin.x;
-            SHORT_ARRAY_00552b38[0] = (short int)(int)local_9c.origin.y;
-            iVar4 = INT_005e9e24;
+            CGDisplayBounds(&rectDisplayBounds, CGDirectDisplayID_00552b2c);
+            SHORT_ARRAY_00552b38[1] = (short int)(int)rectDisplayBounds.origin.x;
+            SHORT_ARRAY_00552b38[0] = (short int)(int)rectDisplayBounds.origin.y;
+            nValue = INT_005e9e24;
             height = INT_005e9e28;
             y = (int)((D2OGLDisplayModeStrc_ARRAY_00552b50[nResolution].dwSizeFlags >> 0x10) - height) / 2;
-            x = (int)((D2OGLDisplayModeStrc_ARRAY_00552b50[nResolution].dwSizeFlags >> 1 & 0x7fff) - iVar4) / 2;
-            glViewport(x, y, iVar4, height);
+            x = (int)((D2OGLDisplayModeStrc_ARRAY_00552b50[nResolution].dwSizeFlags >> 1 & 0x7fff) - nValue) / 2;
+            glViewport(x, y, nValue, height);
           } else if (!DAT_00552b24) {
             SetPortWindowPort(WindowRef_00552b30);
             SHORT_ARRAY_00552b38[0] = 0;
             SHORT_ARRAY_00552b38[1] = 0;
             LocalToGlobal((Point*)SHORT_ARRAY_00552b38);
-            iVar4 = INT_005e9e24;
+            nValue = INT_005e9e24;
             height = INT_005e9e28;
             y = 0;
             x = 0;
-            glViewport(x, y, iVar4, height);
+            glViewport(x, y, nValue, height);
           }
 
           pOVar8 = (WindowRef)pix;
@@ -442,7 +442,7 @@ BOOL OGL_MacOpenWindow(int nResolution) {
     OGL_MacCloseWindow();
     BVar7 = 0;
     LAB_002e1587:
-    if (*(int*)puVar1 == local_14) {
+    if (*(int*)pStackGuard == nStackGuard) {
       return BVar7;
     }
     __stack_chk_fail();
@@ -458,11 +458,11 @@ BOOL OGL_MacSetRenderer(uint32_t nDisplayId, AGLPixelFormat hPixelFormat) {
       int bAccelerated;
       int nRendererID;
       int nFormatRendererID;
-      uint32_t local_14;
+      uint32_t nDisplayIdSlot;
     };
     static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 16, "frame group __frame0_t must reproduce the Ghidra frame layout");
     __frame0_t __frame0;
-    __frame0.local_14 = nDisplayId;
+    __frame0.nDisplayIdSlot = nDisplayId;
     glGetString(0x1f01);
     glGetString(0x1f02);
     if (!aglDescribePixelFormat(hPixelFormat, 0x46, &__frame0.nFormatRendererID)) {
@@ -470,7 +470,7 @@ BOOL OGL_MacSetRenderer(uint32_t nDisplayId, AGLPixelFormat hPixelFormat) {
       return 0;
     }
 
-    AGLRendererInfo hRendererInfo = aglQueryRendererInfoForCGDirectDisplayIDs(&__frame0.local_14, 1);
+    AGLRendererInfo hRendererInfo = aglQueryRendererInfoForCGDirectDisplayIDs(&__frame0.nDisplayIdSlot, 1);
     if (!hRendererInfo) {
       Fog::Src::LogManager::LogFileWriteStringToFile("OpenGLMacSetRenderer: *** aglQueryRendererInfo failed.");
       return 0;
@@ -556,34 +556,34 @@ int OGL_MacClampMouseEvent(void * pEvent) {
       return 0;
     }
 
-    uint32_t uVar5 = *(uint32_t*)((uint8_t*)pEvent + 10);
-    short int sVar1 = (short int)(uVar5 >> 0x10);
-    uint32_t ptPos = uVar5;
-    short int local_16 = sVar1;
-    if (sVar1 < SHORT_ARRAY_00552b38[1]) {
-      ptPos = uVar5 & 0xffff | (uint32_t)(uint16_t)SHORT_ARRAY_00552b38[1] << 0x10;
-      local_16 = SHORT_ARRAY_00552b38[1];
+    uint32_t dwPoint = *(uint32_t*)((uint8_t*)pEvent + 10);
+    short int nHigh = (short int)(dwPoint >> 0x10);
+    uint32_t ptPos = dwPoint;
+    short int nClampedHigh = nHigh;
+    if (nHigh < SHORT_ARRAY_00552b38[1]) {
+      ptPos = dwPoint & 0xffff | (uint32_t)(uint16_t)SHORT_ARRAY_00552b38[1] << 0x10;
+      nClampedHigh = SHORT_ARRAY_00552b38[1];
     }
 
-    short int sVar2 = (short int)uVar5;
-    short int sVar3 = sVar2;
-    if (sVar2 < SHORT_ARRAY_00552b38[0]) {
+    short int nLow = (short int)dwPoint;
+    short int nClampedLow = nLow;
+    if (nLow < SHORT_ARRAY_00552b38[0]) {
       ptPos = (ptPos & -65536) + (uint32_t)(uint16_t)SHORT_ARRAY_00552b38[0];
-      sVar3 = SHORT_ARRAY_00552b38[0];
+      nClampedLow = SHORT_ARRAY_00552b38[0];
     }
 
-    int iVar4 = (short int)((short int)INT_005e9e24 + SHORT_ARRAY_00552b38[1]) - 1;
-    if (iVar4 < local_16) {
-      ptPos = ptPos & 0xffff | iVar4 * 0x10000;
-      local_16 = (short int)iVar4;
+    int nHighMax = (short int)((short int)INT_005e9e24 + SHORT_ARRAY_00552b38[1]) - 1;
+    if (nHighMax < nClampedHigh) {
+      ptPos = ptPos & 0xffff | nHighMax * 0x10000;
+      nClampedHigh = (short int)nHighMax;
     }
 
-    uVar5 = (int)(short int)((short int)INT_005e9e28 + SHORT_ARRAY_00552b38[0]) - 1;
-    if ((int)uVar5 < (int)sVar3) {
-      ptPos = ptPos & -65536 | uVar5 & 0xffff;
-      sVar3 = (short int)uVar5;
+    dwPoint = (int)(short int)((short int)INT_005e9e28 + SHORT_ARRAY_00552b38[0]) - 1;
+    if ((int)dwPoint < (int)nClampedLow) {
+      ptPos = ptPos & -65536 | dwPoint & 0xffff;
+      nClampedLow = (short int)dwPoint;
     }
-    if (!(sVar3 != sVar2 || local_16 != sVar1)) {
+    if (!(nClampedLow != nLow || nClampedHigh != nHigh)) {
       return 0;
     }
 
@@ -594,26 +594,26 @@ int OGL_MacClampMouseEvent(void * pEvent) {
 
 // 1.14d mac: 002e185d
 BOOL OGL_MacGlobalToLocal(short * pPoint) {
-    int iVar1 = BOOL_005e9e30;
-    if (iVar1) {
-      return (uint32_t)!iVar1;
+    int bFlag = BOOL_005e9e30;
+    if (bFlag) {
+      return (uint32_t)!bFlag;
     }
 
     pPoint[1] -= SHORT_ARRAY_00552b38[1];
     *pPoint -= SHORT_ARRAY_00552b38[0];
-    return (uint32_t)!iVar1;
+    return (uint32_t)!bFlag;
 }
 
 // 1.14d mac: 002e1894
 BOOL OGL_MacLocalToGlobal(short * pPoint) {
-    int iVar1 = BOOL_005e9e30;
-    if (iVar1) {
-      return (uint32_t)!iVar1;
+    int bFlag = BOOL_005e9e30;
+    if (bFlag) {
+      return (uint32_t)!bFlag;
     }
 
     pPoint[1] += SHORT_ARRAY_00552b38[1];
     *pPoint += SHORT_ARRAY_00552b38[0];
-    return (uint32_t)!iVar1;
+    return (uint32_t)!bFlag;
 }
 
 // 1.14d mac: 002e18cb
@@ -691,7 +691,7 @@ void OGL_MacClearDisplayToBlack() {
 
     CGRect rect;
     CGRect rect_00;
-    CGRect local_24;
+    CGRect rectUser;
     CGDirectDisplayID display = CGDirectDisplayID_00552b2c;
     if (DAT_00552b24 != 1) {
       return;
@@ -704,13 +704,13 @@ void OGL_MacClearDisplayToBlack() {
     rect_00.size.width = (float)((double)(uint32_t)nWidth);
     rect_00.origin = CVar1;
     rect_00.size.height = (float)((double)(uint32_t)nHeight);
-    CGContextConvertRectToUserSpace(&local_24, c, rect_00);
+    CGContextConvertRectToUserSpace(&rectUser, c, rect_00);
     CGColorRef hBlackColor = CGColorGetConstantColor(*PTR__kCGColorBlack_00396398);
     CGContextSetFillColorWithColor(c, hBlackColor);
-    rect.origin.y = local_24.origin.y;
-    rect.origin.x = local_24.origin.x;
-    rect.size.width = local_24.size.width;
-    rect.size.height = local_24.size.height;
+    rect.origin.y = rectUser.origin.y;
+    rect.origin.x = rectUser.origin.x;
+    rect.size.width = rectUser.size.width;
+    rect.size.height = rectUser.size.height;
     CGContextFillRect(c, rect);
 }
 
@@ -801,7 +801,7 @@ BOOL OGL_SetOption(int nOption, intptr_t nValue) {
 // 1.14d mac: 002e1d14
 OSStatus OGL_MacWindowEventHandler(EventHandlerCallRef hCallRef, EventRef hEvent, void * pUserData) {
     int* hWnd;
-    int iVar3;
+    int nValue;
     UInt32 UVar1 = GetEventClass(hEvent);
     if (UVar1 != 0x77696e64) {
       void* pvVar2;

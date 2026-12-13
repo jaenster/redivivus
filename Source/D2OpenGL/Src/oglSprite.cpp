@@ -112,18 +112,18 @@ static void OGL_DrawPalettedQuad(struct D2OGLSpriteStrc * pSprite, int nX, int n
 // Named from the Mac body: no Windows 1.14d twin (inlined there or Mac-only); description checked against this decompilation.
 // 1.14d mac: 002e2b70
 void OGLSPRITE_Init() {
-    void* pvVar1;
+    void* pInstruction;
     if (DAT_00552bc0) {
-      pvVar1 = Fog::Src::ErrorManager::GetInstructionPointer();
-      fp_fatal("Unrecoverable internal error %08x line %d", pvVar1, 0x5e);
+      pInstruction = Fog::Src::ErrorManager::GetInstructionPointer();
+      fp_fatal("Unrecoverable internal error %08x line %d", pInstruction, 0x5e);
     }
     if (DAT_00552bc4) {
-      pvVar1 = Fog::Src::ErrorManager::GetInstructionPointer();
-      fp_fatal("Unrecoverable internal error %08x line %d", pvVar1, 0x5f);
+      pInstruction = Fog::Src::ErrorManager::GetInstructionPointer();
+      fp_fatal("Unrecoverable internal error %08x line %d", pInstruction, 0x5f);
     }
     if (DAT_00552bc8) {
-      pvVar1 = Fog::Src::ErrorManager::GetInstructionPointer();
-      fp_fatal("Unrecoverable internal error %08x line %d", pvVar1, 0x60);
+      pInstruction = Fog::Src::ErrorManager::GetInstructionPointer();
+      fp_fatal("Unrecoverable internal error %08x line %d", pInstruction, 0x60);
     }
 
     DAT_00552bc0 = (uint8_t*)D2_ALLOC_AT(0x10000, "/Users/bclemetson/dev/diablo2/Diablo2/Source/DiabloAll/../D2OpenGL/Src/oglSprite.cpp", 0x62);
@@ -137,15 +137,15 @@ void OGLSPRITE_Init() {
 // 1.14d mac: 002e2c8c
 // Windows: D2CMP calls this callback __fastcall (argument in ECX); the Mac build has no fastcall.
 void __fastcall OGLSPRITE_ReleaseCelTextures(D2OGLSpriteTexSlotStrc * pSlots) {
-    int iVar2 = 0;
+    int nSlot = 0;
     do {
-      ::CD2Textures** ppCVar1 = (&PTR_005e9edc);
-      if (0 < pSlots[iVar2].nSizeClass && 0 < pSlots[iVar2].nTextureId) {
-        CD2Textures::CD2TEXTURES_ReleaseById(*ppCVar1, pSlots[iVar2].nTextureId);
+      ::CD2Textures** ppTextures = (&PTR_005e9edc);
+      if (0 < pSlots[nSlot].nSizeClass && 0 < pSlots[nSlot].nTextureId) {
+        CD2Textures::CD2TEXTURES_ReleaseById(*ppTextures, pSlots[nSlot].nTextureId);
       }
 
-      iVar2++;
-    } while (iVar2 != 5);
+      nSlot++;
+    } while (nSlot != 5);
 }
 
 // Frees the sprite buffers and unregisters the callback.
@@ -181,74 +181,74 @@ void OGL_DrawPerspectiveImage(D2GfxDataStrc * pData, int nX, int nY, DWORD dwGam
     };
     static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 56, "frame group __frame0_t must reproduce the Ghidra frame layout");
     __frame0_t __frame0;
-    uint8_t BVar2;
+    uint8_t nAlpha;
     int nHalfTexHeightScaled;
-    float fVar9;
-    float fVar10;
-    BOOL BVar3 = OGL_GetSpriteMetadata(pData, &__frame0.sSprite);
-    if (!BVar3) {
+    float fValue;
+    float fTexV;
+    BOOL bResult = OGL_GetSpriteMetadata(pData, &__frame0.sSprite);
+    if (!bResult) {
       return;
     }
 
     OGL_ComputeTextureSize(&__frame0.sSprite);
     OGL_IsPerspectiveEnabled();
-    int iVar5 = __frame0.sSprite.nTexHeight;
-    int iVar4 = __frame0.sSprite.nTexWidth;
-    int iVar8 = __frame0.sSprite.nOffsetY * 0x1000 + __frame0.sSprite.nOffsetX * -0x800 + nY;
-    int iVar7 = __frame0.sSprite.nOffsetX * 0x800 + nX + __frame0.sSprite.nOffsetY * 0x1000;
-    OGL_AdjustPerspectivePosition(iVar7 + __frame0.sSprite.nTexHeight * -0x1000, iVar8 + __frame0.sSprite.nTexHeight * -0x1000, 0, &__frame0.nScreenX, &__frame0.nScreenY);
-    int* piVar1 = (&INT_005e9e28);
+    int nValue = __frame0.sSprite.nTexHeight;
+    int nSize = __frame0.sSprite.nTexWidth;
+    int nWorldY = __frame0.sSprite.nOffsetY * 0x1000 + __frame0.sSprite.nOffsetX * -0x800 + nY;
+    int nWorldX = __frame0.sSprite.nOffsetX * 0x800 + nX + __frame0.sSprite.nOffsetY * 0x1000;
+    OGL_AdjustPerspectivePosition(nWorldX + __frame0.sSprite.nTexHeight * -0x1000, nWorldY + __frame0.sSprite.nTexHeight * -0x1000, 0, &__frame0.nScreenX, &__frame0.nScreenY);
+    int* pnScreenHeight = (&INT_005e9e28);
     D2OGLVertexStrc_ARRAY_00552bcc[0].fX = (float)__frame0.nScreenX;
     D2OGLVertexStrc_ARRAY_00552bcc[0].fY = (float)INT_005e9e28 - (float)__frame0.nScreenY;
     D2OGLVertexStrc_ARRAY_00552bcc[0].fU = __frame0.sSprite.fS0;
     D2OGLVertexStrc_ARRAY_00552bcc[0].fV = __frame0.sSprite.fT0;
-    OGL_AdjustPerspectivePosition(iVar7, iVar8, 0, &__frame0.nScreenX, &__frame0.nScreenY);
+    OGL_AdjustPerspectivePosition(nWorldX, nWorldY, 0, &__frame0.nScreenX, &__frame0.nScreenY);
     D2OGLVertexStrc_ARRAY_00552bcc[1].fX = (float)__frame0.nScreenX;
-    D2OGLVertexStrc_ARRAY_00552bcc[1].fY = (float)*piVar1 - (float)__frame0.nScreenY;
+    D2OGLVertexStrc_ARRAY_00552bcc[1].fY = (float)*pnScreenHeight - (float)__frame0.nScreenY;
     D2OGLVertexStrc_ARRAY_00552bcc[1].fU = __frame0.sSprite.fS0;
     D2OGLVertexStrc_ARRAY_00552bcc[1].fV = __frame0.sSprite.fT1;
-    iVar8 += iVar4 * -0x800;
-    iVar7 = iVar4 * 0x800 + iVar7;
-    OGL_AdjustPerspectivePosition(iVar7, iVar8, 0, &__frame0.nScreenX, &__frame0.nScreenY);
+    nWorldY += nSize * -0x800;
+    nWorldX = nSize * 0x800 + nWorldX;
+    OGL_AdjustPerspectivePosition(nWorldX, nWorldY, 0, &__frame0.nScreenX, &__frame0.nScreenY);
     D2OGLVertexStrc_ARRAY_00552bcc[2].fX = (float)__frame0.nScreenX;
-    D2OGLVertexStrc_ARRAY_00552bcc[2].fY = (float)*piVar1 - (float)__frame0.nScreenY;
+    D2OGLVertexStrc_ARRAY_00552bcc[2].fY = (float)*pnScreenHeight - (float)__frame0.nScreenY;
     D2OGLVertexStrc_ARRAY_00552bcc[2].fU = __frame0.sSprite.fS1;
     D2OGLVertexStrc_ARRAY_00552bcc[2].fV = __frame0.sSprite.fT1;
-    OGL_AdjustPerspectivePosition(iVar7 + iVar5 * -0x1000, iVar8 + iVar5 * -0x1000, 0, &__frame0.nScreenX, &__frame0.nScreenY);
+    OGL_AdjustPerspectivePosition(nWorldX + nValue * -0x1000, nWorldY + nValue * -0x1000, 0, &__frame0.nScreenX, &__frame0.nScreenY);
     D2OGLVertexStrc_ARRAY_00552bcc[3].fX = (float)__frame0.nScreenX;
-    iVar4 = *piVar1;
-    fVar9 = (float)iVar4 - (float)__frame0.nScreenY;
+    nSize = *pnScreenHeight;
+    fValue = (float)nSize - (float)__frame0.nScreenY;
     D2OGLVertexStrc_ARRAY_00552bcc[3].fU = __frame0.sSprite.fS1;
     D2OGLVertexStrc_ARRAY_00552bcc[3].fV = __frame0.sSprite.fT0;
-    iVar5 = 4;
-    D2OGLVertexStrc_ARRAY_00552bcc[3].fY = fVar9;
+    nValue = 4;
+    D2OGLVertexStrc_ARRAY_00552bcc[3].fY = fValue;
     if (nScreenMode == 2) {
       do {
-        D2OGLVertexStrc_ARRAY_00552bcc[-iVar5 + 4].fX += 160.0;
-        iVar5--;
-      } while (iVar5);
+        D2OGLVertexStrc_ARRAY_00552bcc[-nValue + 4].fX += 160.0;
+        nValue--;
+      } while (nValue);
     } else if (nScreenMode == 1) {
       do {
-        D2OGLVertexStrc_ARRAY_00552bcc[-iVar5 + 4].fX += -160.0;
-        iVar5--;
-      } while (iVar5);
+        D2OGLVertexStrc_ARRAY_00552bcc[-nValue + 4].fX += -160.0;
+        nValue--;
+      } while (nValue);
     }
 
-    iVar4 += -0x2f;
-    iVar5 = INT_005e9e24;
-    if (!(0.0 <= D2OGLVertexStrc_ARRAY_00552bcc[0].fX && D2OGLVertexStrc_ARRAY_00552bcc[0].fX < (float)iVar5 && 0.0 <= D2OGLVertexStrc_ARRAY_00552bcc[0].fY && D2OGLVertexStrc_ARRAY_00552bcc[0].fY < (float)iVar4 || 0.0 <= D2OGLVertexStrc_ARRAY_00552bcc[1].fX && D2OGLVertexStrc_ARRAY_00552bcc[1].fX < (float)iVar5 && 0.0 <= D2OGLVertexStrc_ARRAY_00552bcc[1].fY && D2OGLVertexStrc_ARRAY_00552bcc[1].fY < (float)iVar4 || 0.0 <= D2OGLVertexStrc_ARRAY_00552bcc[2].fX && D2OGLVertexStrc_ARRAY_00552bcc[2].fX < (float)iVar5 && 0.0 <= D2OGLVertexStrc_ARRAY_00552bcc[2].fY && D2OGLVertexStrc_ARRAY_00552bcc[2].fY < (float)iVar4 || 0.0 <= D2OGLVertexStrc_ARRAY_00552bcc[3].fX && D2OGLVertexStrc_ARRAY_00552bcc[3].fX < (float)iVar5 && 0.0 <= fVar9 && fVar9 < (float)iVar4)) {
+    nSize += -0x2f;
+    nValue = INT_005e9e24;
+    if (!(0.0 <= D2OGLVertexStrc_ARRAY_00552bcc[0].fX && D2OGLVertexStrc_ARRAY_00552bcc[0].fX < (float)nValue && 0.0 <= D2OGLVertexStrc_ARRAY_00552bcc[0].fY && D2OGLVertexStrc_ARRAY_00552bcc[0].fY < (float)nSize || 0.0 <= D2OGLVertexStrc_ARRAY_00552bcc[1].fX && D2OGLVertexStrc_ARRAY_00552bcc[1].fX < (float)nValue && 0.0 <= D2OGLVertexStrc_ARRAY_00552bcc[1].fY && D2OGLVertexStrc_ARRAY_00552bcc[1].fY < (float)nSize || 0.0 <= D2OGLVertexStrc_ARRAY_00552bcc[2].fX && D2OGLVertexStrc_ARRAY_00552bcc[2].fX < (float)nValue && 0.0 <= D2OGLVertexStrc_ARRAY_00552bcc[2].fY && D2OGLVertexStrc_ARRAY_00552bcc[2].fY < (float)nSize || 0.0 <= D2OGLVertexStrc_ARRAY_00552bcc[3].fX && D2OGLVertexStrc_ARRAY_00552bcc[3].fX < (float)nValue && 0.0 <= fValue && fValue < (float)nSize)) {
       return;
     }
 
-    BVar3 = OGL_PrepareCelTexture(&__frame0.sSprite, pPalette, '\0', 1);
-    if (!BVar3) {
+    bResult = OGL_PrepareCelTexture(&__frame0.sSprite, pPalette, '\0', 1);
+    if (!bResult) {
       return;
     }
 
-    BVar2 = OGL_SetDrawMode(nDrawMode);
+    nAlpha = OGL_SetDrawMode(nDrawMode);
     OGL_SetColorCombine(1);
     OGL_ApplyColorLighting(D2OGLVertexStrc_ARRAY_00552bcc, (D2GfxLightStrc)dwGamma);
-    D2OGLVertexStrc_ARRAY_00552bcc[0].nAlpha = BVar2;
+    D2OGLVertexStrc_ARRAY_00552bcc[0].nAlpha = nAlpha;
     glColor4ubv(&D2OGLVertexStrc_ARRAY_00552bcc[0].nRed);
     if (!BOOL_005c8a68) {
       glBegin(6);
@@ -258,23 +258,23 @@ void OGL_DrawPerspectiveImage(D2GfxDataStrc * pData, int nX, int nY, DWORD dwGam
       glVertex2f(D2OGLVertexStrc_ARRAY_00552bcc[1].fX, D2OGLVertexStrc_ARRAY_00552bcc[1].fY);
       glTexCoord2f(D2OGLVertexStrc_ARRAY_00552bcc[2].fU, D2OGLVertexStrc_ARRAY_00552bcc[2].fV);
       glVertex2f(D2OGLVertexStrc_ARRAY_00552bcc[2].fX, D2OGLVertexStrc_ARRAY_00552bcc[2].fY);
-      fVar9 = D2OGLVertexStrc_ARRAY_00552bcc[3].fU;
-      fVar10 = D2OGLVertexStrc_ARRAY_00552bcc[3].fV;
+      fValue = D2OGLVertexStrc_ARRAY_00552bcc[3].fU;
+      fTexV = D2OGLVertexStrc_ARRAY_00552bcc[3].fV;
     } else {
-      fVar10 = (float)__frame0.sSprite.nTexHeight;
-      fVar9 = (float)__frame0.sSprite.nTexWidth;
+      fTexV = (float)__frame0.sSprite.nTexHeight;
+      fValue = (float)__frame0.sSprite.nTexWidth;
       glBegin(6);
-      glTexCoord2f(D2OGLVertexStrc_ARRAY_00552bcc[0].fU * fVar9, D2OGLVertexStrc_ARRAY_00552bcc[0].fV * fVar10);
+      glTexCoord2f(D2OGLVertexStrc_ARRAY_00552bcc[0].fU * fValue, D2OGLVertexStrc_ARRAY_00552bcc[0].fV * fTexV);
       glVertex2f(D2OGLVertexStrc_ARRAY_00552bcc[0].fX, D2OGLVertexStrc_ARRAY_00552bcc[0].fY);
-      glTexCoord2f(D2OGLVertexStrc_ARRAY_00552bcc[1].fU * fVar9, D2OGLVertexStrc_ARRAY_00552bcc[1].fV * fVar10);
+      glTexCoord2f(D2OGLVertexStrc_ARRAY_00552bcc[1].fU * fValue, D2OGLVertexStrc_ARRAY_00552bcc[1].fV * fTexV);
       glVertex2f(D2OGLVertexStrc_ARRAY_00552bcc[1].fX, D2OGLVertexStrc_ARRAY_00552bcc[1].fY);
-      glTexCoord2f(D2OGLVertexStrc_ARRAY_00552bcc[2].fU * fVar9, D2OGLVertexStrc_ARRAY_00552bcc[2].fV * fVar10);
+      glTexCoord2f(D2OGLVertexStrc_ARRAY_00552bcc[2].fU * fValue, D2OGLVertexStrc_ARRAY_00552bcc[2].fV * fTexV);
       glVertex2f(D2OGLVertexStrc_ARRAY_00552bcc[2].fX, D2OGLVertexStrc_ARRAY_00552bcc[2].fY);
-      fVar9 *= D2OGLVertexStrc_ARRAY_00552bcc[3].fU;
-      fVar10 *= D2OGLVertexStrc_ARRAY_00552bcc[3].fV;
+      fValue *= D2OGLVertexStrc_ARRAY_00552bcc[3].fU;
+      fTexV *= D2OGLVertexStrc_ARRAY_00552bcc[3].fV;
     }
 
-    glTexCoord2f(fVar9, fVar10);
+    glTexCoord2f(fValue, fTexV);
     glVertex2f(D2OGLVertexStrc_ARRAY_00552bcc[3].fX, D2OGLVertexStrc_ARRAY_00552bcc[3].fY);
     glEnd();
 }
@@ -282,15 +282,15 @@ void OGL_DrawPerspectiveImage(D2GfxDataStrc * pData, int nX, int nY, DWORD dwGam
 // Was named sGetSpriteMetadata after its Windows Glide counterpart (Game.exe 0050a260); this is the OpenGL renderer's own copy.
 // 1.14d mac: 002e33a9
 static BOOL OGL_GetSpriteMetadata(D2GfxDataStrc * pData, D2OGLSpriteStrc * pSprite) {
-    BOOL BVar2 = 0;
+    BOOL bResult = 0;
     int bSpriteLoaded = D2CMP::SRC::SpriteCache::GetOrLoadSprite(pData, 0, 1);
     if (!bSpriteLoaded) {
-      return BVar2;
+      return bResult;
     }
     if (!pData->pDC6Block) {
-      void* pvVar1;
-      pvVar1 = Fog::Src::ErrorManager::GetInstructionPointer();
-      fp_fatal("Unrecoverable internal error %08x line %d", pvVar1, 0xb3);
+      void* pInstruction;
+      pInstruction = Fog::Src::ErrorManager::GetInstructionPointer();
+      fp_fatal("Unrecoverable internal error %08x line %d", pInstruction, 0xb3);
     }
 
     pSprite->pGfxData = pData;
@@ -302,8 +302,8 @@ static BOOL OGL_GetSpriteMetadata(D2GfxDataStrc * pData, D2OGLSpriteStrc * pSpri
     pSprite->nHeight = nDimension;
     nDimension = D2CMP::SRC::CelCmp::GetDC6OffsetY(pData->pDC6Block);
     pSprite->nOffsetY = nDimension;
-    BVar2 = 1;
-    return BVar2;
+    bResult = 1;
+    return bResult;
 }
 
 // Computes power-of-two texture width/height/area from the image dims and sets the default UVs (0..1).
@@ -355,22 +355,22 @@ static void OGL_ComputeTextureSize(D2OGLSpriteStrc * pSprite) {
 // Named from the Mac body: no Windows 1.14d twin (inlined there or Mac-only); description checked against this decompilation.
 // 1.14d mac: 002e34d7
 static BOOL OGL_PrepareCelTexture(D2OGLSpriteStrc * pSprite, BYTE * pPalette, BYTE nOutlineColor, int nTexMode) {
-    char cVar1;
-    void* pvVar3;
-    void* pvVar5;
-    int iVar6;
+    char cPixel;
+    void* pInstruction;
+    void* pBuffer;
+    int nValue;
     ::CD2Textures* pThis;
-    char* pcVar7;
-    int iVar8;
-    int iVar9;
+    char* pcPixel;
+    int nCount;
+    int nIndex;
     uint8_t* pShiftTable;
     uint8_t* pbOutline;
-    DC6Block* pDVar4;
-    pDVar4 = pSprite->pGfxData->pDC6Block;
-    if (!pDVar4) {
-      pvVar3 = Fog::Src::ErrorManager::GetInstructionPointer();
-      fp_fatal("Unrecoverable internal error %08x line %d", pvVar3, 0x10d);
-      pDVar4 = pSprite->pGfxData->pDC6Block;
+    DC6Block* pDC6Block;
+    pDC6Block = pSprite->pGfxData->pDC6Block;
+    if (!pDC6Block) {
+      pInstruction = Fog::Src::ErrorManager::GetInstructionPointer();
+      fp_fatal("Unrecoverable internal error %08x line %d", pInstruction, 0x10d);
+      pDC6Block = pSprite->pGfxData->pDC6Block;
     }
 
     int nSlot;
@@ -379,10 +379,10 @@ static BOOL OGL_PrepareCelTexture(D2OGLSpriteStrc * pSprite, BYTE * pPalette, BY
       nSlot = nTexMode;
     }
 
-    D2GfxCellNodeStrc* pCellNode = (D2GfxCellNodeStrc*)D2CMP::SRC::CelCmp::GetDC6BlockPixelData(pDVar4);
+    D2GfxCellNodeStrc* pCellNode = (D2GfxCellNodeStrc*)D2CMP::SRC::CelCmp::GetDC6BlockPixelData(pDC6Block);
     if (!pCellNode->aModes[nSlot].nSizeClass) {
-      iVar6 = pSprite->nWidth;
-      if (iVar6 < 0x21) {
+      nValue = pSprite->nWidth;
+      if (nValue < 0x21) {
         if (pSprite->nHeight < 0x21) {
           pCellNode->aModes[nSlot].nSizeClass = 3;
         } else {
@@ -393,12 +393,12 @@ static BOOL OGL_PrepareCelTexture(D2OGLSpriteStrc * pSprite, BYTE * pPalette, BY
           pCellNode->aModes[nSlot].nSizeClass = 2;
         }
       } else {
-        if (iVar6 < 0x81) {
+        if (nValue < 0x81) {
           goto LAB_002e3555;
         }
 
         LAB_002e3567:
-        if (0x100 < iVar6) {
+        if (0x100 < nValue) {
           return 0;
         }
         if (0x100 < pSprite->nHeight) {
@@ -409,34 +409,34 @@ static BOOL OGL_PrepareCelTexture(D2OGLSpriteStrc * pSprite, BYTE * pPalette, BY
       }
     }
 
-    iVar6 = pCellNode->aModes[nSlot].nCacheNode;
-    if (iVar6) {
+    nValue = pCellNode->aModes[nSlot].nCacheNode;
+    if (nValue) {
       pThis = PTR_005e9edc;
-      if ((uint8_t*)pThis->pNodes[iVar6 - 1].nOwnerKey == pPalette || nTexMode == 4) {
+      if ((uint8_t*)pThis->pNodes[nValue - 1].nOwnerKey == pPalette || nTexMode == 4) {
         goto LAB_002e390b;
       }
 
-      CD2Textures::CD2TEXTURES_ReleaseById(pThis, iVar6);
+      CD2Textures::CD2TEXTURES_ReleaseById(pThis, nValue);
       pCellNode->aModes[nSlot].nCacheNode = 0;
     }
     if (!DAT_00552bc0) {
-      pvVar5 = Fog::Src::ErrorManager::GetInstructionPointer();
-      fp_fatal("Unrecoverable internal error %08x line %d", pvVar5, 0x171);
+      pBuffer = Fog::Src::ErrorManager::GetInstructionPointer();
+      fp_fatal("Unrecoverable internal error %08x line %d", pBuffer, 0x171);
     }
 
-    iVar6 = pSprite->nTexSize;
-    if (0x10000 < iVar6) {
-      pvVar5 = Fog::Src::ErrorManager::GetInstructionPointer();
-      fp_fatal("Unrecoverable internal error %08x line %d", pvVar5, 0x172);
-      iVar6 = pSprite->nTexSize;
+    nValue = pSprite->nTexSize;
+    if (0x10000 < nValue) {
+      pBuffer = Fog::Src::ErrorManager::GetInstructionPointer();
+      fp_fatal("Unrecoverable internal error %08x line %d", pBuffer, 0x172);
+      nValue = pSprite->nTexSize;
     }
 
-    Storm::Source::SMem::SMemZero((void*)DAT_00552bc0, iVar6);
+    Storm::Source::SMem::SMemZero((void*)DAT_00552bc0, nValue);
     uint32_t nPitch;
     nPitch = pSprite->nTexWidth;
-    iVar6 = pSprite->nTexHeight;
+    nValue = pSprite->nTexHeight;
     OGL_IsPerspectiveEnabled();
-    pvVar5 = (void*)DAT_00552bc0;
+    pBuffer = (void*)DAT_00552bc0;
     if (nPitch & 3) {
       nPitch = (nPitch | 3) + 1;
     }
@@ -445,49 +445,49 @@ static BOOL OGL_PrepareCelTexture(D2OGLSpriteStrc * pSprite, BYTE * pPalette, BY
       case 1:
 
       case 4:
-        D2CMP::SRC::CelCmp::DrawCelFrame(pSprite->pGfxData, -pSprite->nOffsetX, iVar6 - 1 - pSprite->nOffsetY, 0, 0, DAT_00552bc0, iVar6, nPitch, 0, 0, pPalette);
+        D2CMP::SRC::CelCmp::DrawCelFrame(pSprite->pGfxData, -pSprite->nOffsetX, nValue - 1 - pSprite->nOffsetY, 0, 0, DAT_00552bc0, nValue, nPitch, 0, 0, pPalette);
       break;
       case 2:
-        iVar9 = 0;
-      D2CMP::SRC::CelCmp::DrawCelFrame(pSprite->pGfxData, -pSprite->nOffsetX, iVar6 - 1 - pSprite->nOffsetY, 0, 0, DAT_00552bc0, iVar6, nPitch, 0, 0, pPalette);
-      iVar8 = pSprite->nTexSize;
-      if (0 < iVar8) {
+        nIndex = 0;
+      D2CMP::SRC::CelCmp::DrawCelFrame(pSprite->pGfxData, -pSprite->nOffsetX, nValue - 1 - pSprite->nOffsetY, 0, 0, DAT_00552bc0, nValue, nPitch, 0, 0, pPalette);
+      nCount = pSprite->nTexSize;
+      if (0 < nCount) {
         pShiftTable = PTR_005e9e20[0x46];
         do {
-          if (*(uint8_t*)((uint8_t*)pvVar5 + iVar9)) {
-            *(uint8_t*)((uint8_t*)pvVar5 + iVar9) = pShiftTable[*(uint8_t*)((uint8_t*)pvVar5 + iVar9)];
-            iVar8 = pSprite->nTexSize;
+          if (*(uint8_t*)((uint8_t*)pBuffer + nIndex)) {
+            *(uint8_t*)((uint8_t*)pBuffer + nIndex) = pShiftTable[*(uint8_t*)((uint8_t*)pBuffer + nIndex)];
+            nCount = pSprite->nTexSize;
           }
 
-          iVar9++;
-        } while (iVar9 < iVar8);
+          nIndex++;
+        } while (nIndex < nCount);
       }
 
       break;
       case 3:
-        D2CMP::SRC::CelCmp::DrawCelFrame(pSprite->pGfxData, 1 - pSprite->nOffsetX, iVar6 - 2 - pSprite->nOffsetY, 0, 0, DAT_00552bc0, iVar6, nPitch, 0, 0, 0);
+        D2CMP::SRC::CelCmp::DrawCelFrame(pSprite->pGfxData, 1 - pSprite->nOffsetX, nValue - 2 - pSprite->nOffsetY, 0, 0, DAT_00552bc0, nValue, nPitch, 0, 0, 0);
       if (!DAT_00552bc4) {
-        pvVar5 = Fog::Src::ErrorManager::GetInstructionPointer();
-        fp_fatal("Unrecoverable internal error %08x line %d", pvVar5, 0x1bb);
+        pBuffer = Fog::Src::ErrorManager::GetInstructionPointer();
+        fp_fatal("Unrecoverable internal error %08x line %d", pBuffer, 0x1bb);
       }
 
-      iVar8 = pSprite->nTexSize;
-      if (0x10000 < iVar8) {
-        pvVar5 = Fog::Src::ErrorManager::GetInstructionPointer();
-        fp_fatal("Unrecoverable internal error %08x line %d", pvVar5, 0x1bc);
-        iVar8 = pSprite->nTexSize;
+      nCount = pSprite->nTexSize;
+      if (0x10000 < nCount) {
+        pBuffer = Fog::Src::ErrorManager::GetInstructionPointer();
+        fp_fatal("Unrecoverable internal error %08x line %d", pBuffer, 0x1bc);
+        nCount = pSprite->nTexSize;
       }
 
-      Storm::Source::SMem::SMemZero((void*)DAT_00552bc4, iVar8);
-      pvVar5 = (void*)DAT_00552bc4;
-      if (0 < (int)(nPitch * iVar6 + nPitch * -2)) {
-        iVar8 = (iVar6 - 2) * nPitch;
-        pcVar7 = (char*)(DAT_00552bc0 + nPitch);
+      Storm::Source::SMem::SMemZero((void*)DAT_00552bc4, nCount);
+      pBuffer = (void*)DAT_00552bc4;
+      if (0 < (int)(nPitch * nValue + nPitch * -2)) {
+        nCount = (nValue - 2) * nPitch;
+        pcPixel = (char*)(DAT_00552bc0 + nPitch);
         pbOutline = DAT_00552bc4 + nPitch;
         do {
-          cVar1 = *pcVar7;
-          pcVar7++;
-          if (cVar1 != '\0') {
+          cPixel = *pcPixel;
+          pcPixel++;
+          if (cPixel != '\0') {
             *(pbOutline - nPitch) = nOutlineColor;
             pbOutline[-1] = nOutlineColor;
             pbOutline[1] = nOutlineColor;
@@ -495,20 +495,20 @@ static BOOL OGL_PrepareCelTexture(D2OGLSpriteStrc * pSprite, BYTE * pPalette, BY
           }
 
           pbOutline++;
-          iVar8--;
-          pvVar5 = (void*)DAT_00552bc4;
-        } while (iVar8);
+          nCount--;
+          pBuffer = (void*)DAT_00552bc4;
+        } while (nCount);
       }
     }
 
-    ::CD2Textures** ppCVar2;
-    ppCVar2 = (&PTR_005e9edc);
-    PTR_005e9edc->vptr->CreateTexture(PTR_005e9edc, pvVar5, nPitch, iVar6, 3, pCellNode, nSlot, (intptr_t)pPalette);
+    ::CD2Textures** ppTextures;
+    ppTextures = (&PTR_005e9edc);
+    PTR_005e9edc->vptr->CreateTexture(PTR_005e9edc, pBuffer, nPitch, nValue, 3, pCellNode, nSlot, (intptr_t)pPalette);
     OGL_SetTextureFilter(1);
-    iVar6 = pCellNode->aModes[nSlot].nCacheNode;
-    pThis = *ppCVar2;
+    nValue = pCellNode->aModes[nSlot].nCacheNode;
+    pThis = *ppTextures;
     LAB_002e390b:
-    CD2Textures::CD2TEXTURES_TouchEntry(pThis, iVar6);
+    CD2Textures::CD2TEXTURES_TouchEntry(pThis, nValue);
     return 1;
 }
 
@@ -544,10 +544,10 @@ static BYTE OGL_SetDrawMode(int nDrawMode) {
 BOOL OGL_DrawImage(D2GfxDataStrc * pData, int nX, int nY, DWORD dwGamma, int nDrawMode, BYTE * pPalette) {
     int nTexMode;
     D2OGLSpriteStrc sSprite;
-    BOOL BVar2 = 0;
-    BOOL BVar1 = OGL_GetSpriteMetadata(pData, &sSprite);
-    if (!(BVar1 && sSprite.nOffsetX + nX <= INT_005e9e24 && -1 < sSprite.nOffsetX + nX + sSprite.nWidth && -1 < sSprite.nOffsetY + nY && sSprite.nOffsetY + nY - sSprite.nHeight < INT_005e9e28)) {
-      return BVar2;
+    BOOL bResult = 0;
+    BOOL bValue = OGL_GetSpriteMetadata(pData, &sSprite);
+    if (!(bValue && sSprite.nOffsetX + nX <= INT_005e9e24 && -1 < sSprite.nOffsetX + nX + sSprite.nWidth && -1 < sSprite.nOffsetY + nY && sSprite.nOffsetY + nY - sSprite.nHeight < INT_005e9e28)) {
+      return bResult;
     }
 
     OGL_ComputeTextureSize(&sSprite);
@@ -558,61 +558,61 @@ BOOL OGL_DrawImage(D2GfxDataStrc * pData, int nX, int nY, DWORD dwGamma, int nDr
       nTexMode = 1;
     }
 
-    BVar1 = OGL_PrepareCelTexture(&sSprite, pPalette, '\0', nTexMode);
-    BVar2 = 1;
-    if (!BVar1) {
-      return BVar2;
+    bValue = OGL_PrepareCelTexture(&sSprite, pPalette, '\0', nTexMode);
+    bResult = 1;
+    if (!bValue) {
+      return bResult;
     }
 
     OGL_DrawPalettedQuad(&sSprite, nX, nY, dwGamma, 0, nAlpha, 0, 0, 0);
-    return BVar2;
+    return bResult;
 }
 
 // OpenGL: draws a sprite cel as one textured quad - colour from OGL_ApplyColorLighting, blending set by OGL_SetColorCombine, scaled for perspective when it is on - through glBegin/glColor4ubv/glTexCoord2f/glVertex2f.
 // Was named sDrawPalettedQuad after its Windows Glide counterpart (Game.exe 0050a9a0); this is the OpenGL renderer's own copy.
 // 1.14d mac: 002e3ab2
 static void OGL_DrawPalettedQuad(D2OGLSpriteStrc * pSprite, int nX, int nY, DWORD dwGamma, int nColorIndex, BYTE nAlpha, BOOL bUseColorIndex, int nTexWidth, int nTexHeight) {
-    int iVar4;
-    int iVar5;
+    int nHeight;
+    int nValue;
     OGL_SetColorCombine(1);
     if (!bUseColorIndex && !nColorIndex) {
       OGL_ApplyColorLighting(D2OGLVertexStrc_ARRAY_00552bcc, (D2GfxLightStrc)dwGamma);
     } else {
-      uint8_t* pBVar2;
-      iVar4 = nColorIndex * 3;
-      pBVar2 = PTR_005e9e20[0x45];
-      D2OGLVertexStrc_ARRAY_00552bcc[0].nBlue = pBVar2[iVar4 + 2];
-      D2OGLVertexStrc_ARRAY_00552bcc[0].nRed = pBVar2[iVar4];
-      D2OGLVertexStrc_ARRAY_00552bcc[0].nGreen = pBVar2[iVar4 + 1];
+      uint8_t* pPaletteTable;
+      nHeight = nColorIndex * 3;
+      pPaletteTable = PTR_005e9e20[0x45];
+      D2OGLVertexStrc_ARRAY_00552bcc[0].nBlue = pPaletteTable[nHeight + 2];
+      D2OGLVertexStrc_ARRAY_00552bcc[0].nRed = pPaletteTable[nHeight];
+      D2OGLVertexStrc_ARRAY_00552bcc[0].nGreen = pPaletteTable[nHeight + 1];
     }
 
     D2OGLVertexStrc_ARRAY_00552bcc[0].nAlpha = nAlpha;
-    int local_18 = pSprite->nOffsetX;
-    float fVar8 = pSprite->fT1;
-    float fVar10 = pSprite->fT0;
-    float fVar7 = pSprite->fS1;
-    float fVar1 = pSprite->fS0;
+    int nOffsetX = pSprite->nOffsetX;
+    float fT1 = pSprite->fT1;
+    float fT0 = pSprite->fT0;
+    float fS1 = pSprite->fS1;
+    float fS0 = pSprite->fS0;
     OGL_IsPerspectiveEnabled();
-    iVar4 = pSprite->nTexHeight;
-    int local_1c = pSprite->nTexWidth;
-    int iVar6 = pSprite->nOffsetY - iVar4;
-    BOOL BVar3 = OGL_IsPerspectiveEnabled();
-    if (BVar3) {
-      iVar5 = INT_005eabe4;
-      if (iVar5 != 0x100) {
-        iVar4 = (int)(((uint32_t)(iVar4 * iVar5 >> 0x1f) >> 0x18) + iVar4 * iVar5) >> 8;
-        local_1c = (int)(((uint32_t)(local_1c * iVar5 >> 0x1f) >> 0x18) + local_1c * iVar5) >> 8;
-        iVar6 = (int)(((uint32_t)(iVar6 * iVar5 >> 0x1f) >> 0x18) + iVar6 * iVar5) >> 8;
-        local_18 = (int)(((uint32_t)(local_18 * iVar5 >> 0x1f) >> 0x18) + local_18 * iVar5) >> 8;
+    nHeight = pSprite->nTexHeight;
+    int nQuadWidth = pSprite->nTexWidth;
+    int nTop = pSprite->nOffsetY - nHeight;
+    BOOL bPerspective = OGL_IsPerspectiveEnabled();
+    if (bPerspective) {
+      nValue = INT_005eabe4;
+      if (nValue != 0x100) {
+        nHeight = (int)(((uint32_t)(nHeight * nValue >> 0x1f) >> 0x18) + nHeight * nValue) >> 8;
+        nQuadWidth = (int)(((uint32_t)(nQuadWidth * nValue >> 0x1f) >> 0x18) + nQuadWidth * nValue) >> 8;
+        nTop = (int)(((uint32_t)(nTop * nValue >> 0x1f) >> 0x18) + nTop * nValue) >> 8;
+        nOffsetX = (int)(((uint32_t)(nOffsetX * nValue >> 0x1f) >> 0x18) + nOffsetX * nValue) >> 8;
       }
     }
 
-    float fVar9 = (float)(iVar6 + nY);
-    D2OGLVertexStrc_ARRAY_00552bcc[0].fX = (float)(local_18 + nX);
-    D2OGLVertexStrc_ARRAY_00552bcc[2].fX = (float)(local_18 + nX + local_1c);
+    float fTop = (float)(nTop + nY);
+    D2OGLVertexStrc_ARRAY_00552bcc[0].fX = (float)(nOffsetX + nX);
+    D2OGLVertexStrc_ARRAY_00552bcc[2].fX = (float)(nOffsetX + nX + nQuadWidth);
     if (!BOOL_005c8a68) {
-      iVar5 = INT_005e9e28;
-      D2OGLVertexStrc_ARRAY_00552bcc[1].fU = fVar1;
+      nValue = INT_005e9e28;
+      D2OGLVertexStrc_ARRAY_00552bcc[1].fU = fS0;
     } else {
       if (!nTexWidth) {
         nTexHeight = pSprite->nTexHeight;
@@ -621,26 +621,26 @@ static void OGL_DrawPalettedQuad(D2OGLSpriteStrc * pSprite, int nX, int nY, DWOR
         nTexWidth = pSprite->nTexWidth;
       }
 
-      iVar5 = INT_005e9e28;
-      fVar10 *= (float)nTexHeight;
-      fVar8 *= (float)nTexHeight;
-      fVar7 *= (float)nTexWidth;
-      D2OGLVertexStrc_ARRAY_00552bcc[1].fU = fVar1 * (float)nTexWidth;
+      nValue = INT_005e9e28;
+      fT0 *= (float)nTexHeight;
+      fT1 *= (float)nTexHeight;
+      fS1 *= (float)nTexWidth;
+      D2OGLVertexStrc_ARRAY_00552bcc[1].fU = fS0 * (float)nTexWidth;
     }
 
-    D2OGLVertexStrc_ARRAY_00552bcc[2].fY = (float)iVar5 - (float)(iVar6 + nY + iVar4);
-    D2OGLVertexStrc_ARRAY_00552bcc[0].fY = (float)iVar5 - fVar9;
-    D2OGLVertexStrc_ARRAY_00552bcc[3].fY = (float)iVar5 - fVar9;
+    D2OGLVertexStrc_ARRAY_00552bcc[2].fY = (float)nValue - (float)(nTop + nY + nHeight);
+    D2OGLVertexStrc_ARRAY_00552bcc[0].fY = (float)nValue - fTop;
+    D2OGLVertexStrc_ARRAY_00552bcc[3].fY = (float)nValue - fTop;
     D2OGLVertexStrc_ARRAY_00552bcc[0].fU = D2OGLVertexStrc_ARRAY_00552bcc[1].fU;
-    D2OGLVertexStrc_ARRAY_00552bcc[0].fV = fVar10;
+    D2OGLVertexStrc_ARRAY_00552bcc[0].fV = fT0;
     D2OGLVertexStrc_ARRAY_00552bcc[1].fX = D2OGLVertexStrc_ARRAY_00552bcc[0].fX;
     D2OGLVertexStrc_ARRAY_00552bcc[1].fY = D2OGLVertexStrc_ARRAY_00552bcc[2].fY;
-    D2OGLVertexStrc_ARRAY_00552bcc[1].fV = fVar8;
-    D2OGLVertexStrc_ARRAY_00552bcc[2].fU = fVar7;
-    D2OGLVertexStrc_ARRAY_00552bcc[2].fV = fVar8;
+    D2OGLVertexStrc_ARRAY_00552bcc[1].fV = fT1;
+    D2OGLVertexStrc_ARRAY_00552bcc[2].fU = fS1;
+    D2OGLVertexStrc_ARRAY_00552bcc[2].fV = fT1;
     D2OGLVertexStrc_ARRAY_00552bcc[3].fX = D2OGLVertexStrc_ARRAY_00552bcc[2].fX;
-    D2OGLVertexStrc_ARRAY_00552bcc[3].fU = fVar7;
-    D2OGLVertexStrc_ARRAY_00552bcc[3].fV = fVar10;
+    D2OGLVertexStrc_ARRAY_00552bcc[3].fU = fS1;
+    D2OGLVertexStrc_ARRAY_00552bcc[3].fV = fT0;
     glColor4ubv(&D2OGLVertexStrc_ARRAY_00552bcc[0].nRed);
     glBegin(6);
     glTexCoord2f(D2OGLVertexStrc_ARRAY_00552bcc[0].fU, D2OGLVertexStrc_ARRAY_00552bcc[0].fV);
@@ -664,8 +664,8 @@ BOOL OGL_DrawShiftedImage(D2GfxDataStrc * pData, int nX, int nY, DWORD dwGamma, 
 
     OGL_ComputeTextureSize(&sSprite);
     uint8_t nAlpha = OGL_SetDrawMode(nDrawMode);
-    BOOL BVar1 = OGL_PrepareCelTexture(&sSprite, nullptr, '\0', 1);
-    if (BVar1) {
+    BOOL bPrepared = OGL_PrepareCelTexture(&sSprite, nullptr, '\0', 1);
+    if (bPrepared) {
       OGL_DrawPalettedQuad(&sSprite, nX, nY, dwGamma, nColorIndex, nAlpha, 0, 0, 0);
     }
 
@@ -675,14 +675,14 @@ BOOL OGL_DrawShiftedImage(D2GfxDataStrc * pData, int nX, int nY, DWORD dwGamma, 
 // 1.14d mac: 002e3f6c
 void OGL_DrawVerticalCropImage(D2GfxDataStrc * pData, int nX, int nY, int nSkipLines, int nDrawLines, int nDrawMode) {
     D2OGLSpriteStrc sSprite;
-    BOOL BVar1 = OGL_GetSpriteMetadata(pData, &sSprite);
-    if (!BVar1) {
+    BOOL bValue = OGL_GetSpriteMetadata(pData, &sSprite);
+    if (!bValue) {
       return;
     }
 
     OGL_ComputeTextureSize(&sSprite);
-    BVar1 = OGL_PrepareCelTexture(&sSprite, nullptr, '\0', 1);
-    if (!BVar1) {
+    bValue = OGL_PrepareCelTexture(&sSprite, nullptr, '\0', 1);
+    if (!bValue) {
       return;
     }
 
@@ -705,128 +705,128 @@ void OGL_DrawVerticalCropImage(D2GfxDataStrc * pData, int nX, int nY, int nSkipL
 void OGL_DrawClippedImage(D2GfxDataStrc * pData, int nX, int nY, D2GfxTileRectStrc * pCropRect, int nDrawMode) {
     D2OGLSpriteStrc sSprite;
     uint8_t nAlpha = OGL_SetDrawMode(nDrawMode);
-    BOOL BVar2 = OGL_GetSpriteMetadata(pData, &sSprite);
-    if (!BVar2) {
+    BOOL bValue = OGL_GetSpriteMetadata(pData, &sSprite);
+    if (!bValue) {
       return;
     }
 
     OGL_ComputeTextureSize(&sSprite);
-    BVar2 = OGL_PrepareCelTexture(&sSprite, nullptr, '\0', 1);
+    bValue = OGL_PrepareCelTexture(&sSprite, nullptr, '\0', 1);
     int nTexHeight = sSprite.nTexHeight;
     int nTexWidth = sSprite.nTexWidth;
-    if (!BVar2) {
+    if (!bValue) {
       return;
     }
 
-    int iVar9 = 0;
+    int nClipLeft = 0;
     if (-1 < pCropRect->nX0) {
-      iVar9 = pCropRect->nX0;
+      nClipLeft = pCropRect->nX0;
     }
 
-    int iVar7 = INT_005e9e24;
+    int nClipRight = INT_005e9e24;
     if (pCropRect->nX1 <= INT_005e9e24) {
-      iVar7 = pCropRect->nX1;
+      nClipRight = pCropRect->nX1;
     }
-    if (iVar9 > iVar7) {
+    if (nClipLeft > nClipRight) {
       return;
     }
 
-    int iVar3 = sSprite.nOffsetX + nX;
-    if (iVar3 >= iVar7) {
+    int nSpriteLeft = sSprite.nOffsetX + nX;
+    if (nSpriteLeft >= nClipRight) {
       return;
     }
 
-    int iVar1 = iVar3 + sSprite.nWidth;
-    if (iVar9 > iVar1) {
+    int nSpriteRight = nSpriteLeft + sSprite.nWidth;
+    if (nClipLeft > nSpriteRight) {
       return;
     }
 
-    int iVar4 = pCropRect->nY0 + 2;
-    if (iVar4 < 0) {
-      iVar4 = 0;
+    int nClipTop = pCropRect->nY0 + 2;
+    if (nClipTop < 0) {
+      nClipTop = 0;
     }
 
-    int iVar10 = INT_005e9e28;
+    int nClipBottom = INT_005e9e28;
     if (pCropRect->nY1 <= INT_005e9e28) {
-      iVar10 = pCropRect->nY1;
+      nClipBottom = pCropRect->nY1;
     }
-    if (iVar4 > iVar10) {
+    if (nClipTop > nClipBottom) {
       return;
     }
 
-    int iVar6 = sSprite.nOffsetY + nY;
-    if (iVar4 > iVar6) {
+    int nSpriteTop = sSprite.nOffsetY + nY;
+    if (nClipTop > nSpriteTop) {
       return;
     }
 
-    int local_54 = sSprite.nHeight;
-    if (iVar6 - sSprite.nHeight > iVar10) {
+    int nVisibleHeight = sSprite.nHeight;
+    if (nSpriteTop - sSprite.nHeight > nClipBottom) {
       return;
     }
 
-    int iVar8 = iVar9 - iVar3;
-    if (!iVar8 || iVar9 < iVar3) {
-      iVar8 = 0;
+    int nSkipLeft = nClipLeft - nSpriteLeft;
+    if (!nSkipLeft || nClipLeft < nSpriteLeft) {
+      nSkipLeft = 0;
     }
 
-    int local_50 = 0;
-    iVar9 = sSprite.nWidth - iVar8;
-    if (iVar7 <= iVar1) {
-      iVar9 += iVar7 - iVar1;
+    int nSkipTop = 0;
+    nClipLeft = sSprite.nWidth - nSkipLeft;
+    if (nClipRight <= nSpriteRight) {
+      nClipLeft += nClipRight - nSpriteRight;
     }
-    if (iVar10 < iVar6) {
-      local_50 = iVar6 - 1 - iVar10;
+    if (nClipBottom < nSpriteTop) {
+      nSkipTop = nSpriteTop - 1 - nClipBottom;
     }
-    if (iVar6 - sSprite.nHeight < iVar4) {
-      local_54 = iVar6 + 1 - iVar4;
+    if (nSpriteTop - sSprite.nHeight < nClipTop) {
+      nVisibleHeight = nSpriteTop + 1 - nClipTop;
     }
 
-    iVar7 = local_54 - local_50;
-    if (iVar7 < 1) {
-      void* pvVar5;
-      pvVar5 = Fog::Src::ErrorManager::GetInstructionPointer();
-      fp_fatal("Unrecoverable internal error %08x line %d", pvVar5, 0x51a);
+    nClipRight = nVisibleHeight - nSkipTop;
+    if (nClipRight < 1) {
+      void* pInstruction;
+      pInstruction = Fog::Src::ErrorManager::GetInstructionPointer();
+      fp_fatal("Unrecoverable internal error %08x line %d", pInstruction, 0x51a);
     }
 
     OGL_IsPerspectiveEnabled();
-    iVar3 = iVar7;
-    if (local_50) {
-      sSprite.fT1 = (float)(sSprite.nTexHeight - local_50) * (1.0 / (float)sSprite.nTexHeight);
-      nY -= local_50;
-      iVar3 = local_54;
+    nSpriteLeft = nClipRight;
+    if (nSkipTop) {
+      sSprite.fT1 = (float)(sSprite.nTexHeight - nSkipTop) * (1.0 / (float)sSprite.nTexHeight);
+      nY -= nSkipTop;
+      nSpriteLeft = nVisibleHeight;
     }
 
-    sSprite.fT0 = (float)(sSprite.nTexHeight - iVar3) * (1.0 / (float)sSprite.nTexHeight);
-    iVar3 = iVar9;
-    if (iVar8) {
-      sSprite.fS0 = (float)iVar8 * (1.0 / (float)sSprite.nTexWidth);
-      nX += iVar8;
-      iVar3 = iVar9 + iVar8;
+    sSprite.fT0 = (float)(sSprite.nTexHeight - nSpriteLeft) * (1.0 / (float)sSprite.nTexHeight);
+    nSpriteLeft = nClipLeft;
+    if (nSkipLeft) {
+      sSprite.fS0 = (float)nSkipLeft * (1.0 / (float)sSprite.nTexWidth);
+      nX += nSkipLeft;
+      nSpriteLeft = nClipLeft + nSkipLeft;
     }
 
-    sSprite.fS1 = (float)iVar3 * (1.0 / (float)sSprite.nTexWidth);
-    sSprite.nTexWidth = iVar9;
-    sSprite.nTexHeight = iVar7;
+    sSprite.fS1 = (float)nSpriteLeft * (1.0 / (float)sSprite.nTexWidth);
+    sSprite.nTexWidth = nClipLeft;
+    sSprite.nTexHeight = nClipRight;
     OGL_DrawPalettedQuad(&sSprite, nX, nY, -1, 0, nAlpha, 0, nTexWidth, nTexHeight);
 }
 
 // 1.14d mac: 002e4332
 void OGL_DrawShadow(D2GfxDataStrc * pData, int nX, int nY) {
-    int iVar2;
-    int iVar3;
-    int iVar4;
-    int iVar5;
-    float fVar6;
-    uint8_t local_55;
+    int nPosX;
+    int nWidth;
+    int nValue;
+    int nPosY;
+    float fTop;
+    uint8_t nAlpha;
     D2OGLSpriteStrc sSprite;
-    BOOL BVar1 = OGL_GetSpriteMetadata(pData, &sSprite);
-    if (!BVar1) {
+    BOOL bValue = OGL_GetSpriteMetadata(pData, &sSprite);
+    if (!bValue) {
       return;
     }
 
     OGL_ComputeTextureSize(&sSprite);
-    BVar1 = OGL_PrepareCelTexture(&sSprite, nullptr, '\0', 4);
-    if (!BVar1) {
+    bValue = OGL_PrepareCelTexture(&sSprite, nullptr, '\0', 4);
+    if (!bValue) {
       return;
     }
 
@@ -834,53 +834,53 @@ void OGL_DrawShadow(D2GfxDataStrc * pData, int nX, int nY) {
     BOOL bBlendedShadows = OGL_AreBlendedShadowsEnabled();
     if (!bBlendedShadows) {
       OGL_SetBlendMode(1);
-      local_55 = 0xff;
+      nAlpha = 0xff;
     } else {
       OGL_SetBlendMode(4);
-      local_55 = 0xc0;
+      nAlpha = 0xc0;
     }
 
     OGL_IsPerspectiveEnabled();
-    int local_48 = sSprite.nTexHeight >> 1;
+    int nHalfHeight = sSprite.nTexHeight >> 1;
     sSprite.nOffsetY >>= 1;
-    iVar5 = sSprite.nOffsetY - local_48;
-    iVar2 = sSprite.nOffsetY + sSprite.nOffsetX;
-    BVar1 = OGL_IsPerspectiveEnabled();
-    iVar3 = sSprite.nTexWidth;
-    if (BVar1) {
-      iVar4 = INT_005eabe4;
-      if (iVar4 != 0x100) {
-        local_48 = (int)(((uint32_t)(local_48 * iVar4 >> 0x1f) >> 0x18) + local_48 * iVar4) >> 8;
-        iVar5 = (int)(((uint32_t)(iVar5 * iVar4 >> 0x1f) >> 0x18) + iVar5 * iVar4) >> 8;
-        iVar2 = (int)(((uint32_t)(iVar2 * iVar4 >> 0x1f) >> 0x18) + iVar2 * iVar4) >> 8;
-        iVar3 = (int)(((uint32_t)(iVar4 * sSprite.nTexWidth >> 0x1f) >> 0x18) + iVar4 * sSprite.nTexWidth) >> 8;
+    nPosY = sSprite.nOffsetY - nHalfHeight;
+    nPosX = sSprite.nOffsetY + sSprite.nOffsetX;
+    bValue = OGL_IsPerspectiveEnabled();
+    nWidth = sSprite.nTexWidth;
+    if (bValue) {
+      nValue = INT_005eabe4;
+      if (nValue != 0x100) {
+        nHalfHeight = (int)(((uint32_t)(nHalfHeight * nValue >> 0x1f) >> 0x18) + nHalfHeight * nValue) >> 8;
+        nPosY = (int)(((uint32_t)(nPosY * nValue >> 0x1f) >> 0x18) + nPosY * nValue) >> 8;
+        nPosX = (int)(((uint32_t)(nPosX * nValue >> 0x1f) >> 0x18) + nPosX * nValue) >> 8;
+        nWidth = (int)(((uint32_t)(nValue * sSprite.nTexWidth >> 0x1f) >> 0x18) + nValue * sSprite.nTexWidth) >> 8;
       }
     }
 
-    iVar2 += nX;
-    fVar6 = (float)(iVar5 + nY);
+    nPosX += nX;
+    fTop = (float)(nPosY + nY);
     if (!BOOL_005c8a68) {
-      iVar4 = INT_005e9e28;
+      nValue = INT_005e9e28;
       D2OGLVertexStrc_ARRAY_00552bcc[1].fU = sSprite.fS0;
     } else {
-      iVar4 = INT_005e9e28;
+      nValue = INT_005e9e28;
       D2OGLVertexStrc_ARRAY_00552bcc[1].fU = sSprite.fS0 * (float)sSprite.nTexWidth;
       sSprite.fT0 *= (float)sSprite.nTexHeight;
       sSprite.fT1 *= (float)sSprite.nTexHeight;
       sSprite.fS1 *= (float)sSprite.nTexWidth;
     }
 
-    D2OGLVertexStrc_ARRAY_00552bcc[2].fY = (float)iVar4 - (float)(iVar5 + nY + local_48);
-    D2OGLVertexStrc_ARRAY_00552bcc[1].fX = (float)iVar2;
-    D2OGLVertexStrc_ARRAY_00552bcc[0].fY = (float)iVar4 - fVar6;
-    D2OGLVertexStrc_ARRAY_00552bcc[0].fX = (float)(iVar2 - local_48);
-    D2OGLVertexStrc_ARRAY_00552bcc[2].fX = (float)(iVar3 + iVar2);
-    D2OGLVertexStrc_ARRAY_00552bcc[3].fX = (float)(iVar3 + iVar2 - local_48);
-    D2OGLVertexStrc_ARRAY_00552bcc[3].fY = (float)iVar4 - fVar6;
+    D2OGLVertexStrc_ARRAY_00552bcc[2].fY = (float)nValue - (float)(nPosY + nY + nHalfHeight);
+    D2OGLVertexStrc_ARRAY_00552bcc[1].fX = (float)nPosX;
+    D2OGLVertexStrc_ARRAY_00552bcc[0].fY = (float)nValue - fTop;
+    D2OGLVertexStrc_ARRAY_00552bcc[0].fX = (float)(nPosX - nHalfHeight);
+    D2OGLVertexStrc_ARRAY_00552bcc[2].fX = (float)(nWidth + nPosX);
+    D2OGLVertexStrc_ARRAY_00552bcc[3].fX = (float)(nWidth + nPosX - nHalfHeight);
+    D2OGLVertexStrc_ARRAY_00552bcc[3].fY = (float)nValue - fTop;
     D2OGLVertexStrc_ARRAY_00552bcc[0].nRed = '\0';
     D2OGLVertexStrc_ARRAY_00552bcc[0].nGreen = '\0';
     D2OGLVertexStrc_ARRAY_00552bcc[0].nBlue = '\0';
-    D2OGLVertexStrc_ARRAY_00552bcc[0].nAlpha = local_55;
+    D2OGLVertexStrc_ARRAY_00552bcc[0].nAlpha = nAlpha;
     D2OGLVertexStrc_ARRAY_00552bcc[0].fU = D2OGLVertexStrc_ARRAY_00552bcc[1].fU;
     D2OGLVertexStrc_ARRAY_00552bcc[0].fV = sSprite.fT0;
     D2OGLVertexStrc_ARRAY_00552bcc[1].fY = D2OGLVertexStrc_ARRAY_00552bcc[2].fY;
@@ -904,7 +904,7 @@ void OGL_DrawShadow(D2GfxDataStrc * pData, int nX, int nY) {
 
 // 1.14d mac: 002e476f
 void OGL_DrawImageFast(D2GfxDataStrc * pData, int nX, int nY, BYTE nPaletteIndex) {
-    BOOL BVar1;
+    BOOL bValue;
     D2OGLSpriteStrc sSprite;
     OGL_SetBlendMode(4);
     int pSpriteMetadata = OGL_GetSpriteMetadata(pData, &sSprite);
@@ -915,8 +915,8 @@ void OGL_DrawImageFast(D2GfxDataStrc * pData, int nX, int nY, BYTE nPaletteIndex
     sSprite.nWidth += 2;
     sSprite.nHeight += 2;
     OGL_ComputeTextureSize(&sSprite);
-    BVar1 = OGL_PrepareCelTexture(&sSprite, nullptr, nPaletteIndex, 3);
-    if (!BVar1) {
+    bValue = OGL_PrepareCelTexture(&sSprite, nullptr, nPaletteIndex, 3);
+    if (!bValue) {
       return;
     }
 

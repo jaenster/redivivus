@@ -96,9 +96,9 @@ static __attribute__((used)) uint32_t DAT_0055258c; D2_STATIC_GUARD_BSS(DAT_0055
 // 1.14d mac: 002de719
 void OGL_CutsceneBeginGL(int nScreenWidth, int nScreenHeight, int nTexWidth, int nTexHeight) {
     if (nScreenWidth < 1 || nScreenHeight < 1) {
-      void* pvVar1;
-      pvVar1 = Fog::Src::ErrorManager::GetInstructionPointer();
-      fp_fatal("Unrecoverable internal error %08x line %d", pvVar1, 0x37);
+      void* pInstruction;
+      pInstruction = Fog::Src::ErrorManager::GetInstructionPointer();
+      fp_fatal("Unrecoverable internal error %08x line %d", pInstruction, 0x37);
     }
 
     DAT_0055256c = nScreenWidth;
@@ -160,19 +160,19 @@ void OGL_PlayVideoFile(char * szFile, int nResolutionMode, BYTE * pBuffer, int n
     static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 10, "frame group __frame0_t must reproduce the Ghidra frame layout");
     __frame0_t __frame0;
     GLfloat y;
-    Boolean BVar1;
-    short int sVar2;
-    BOOL BVar3;
+    Boolean bEventAvail;
+    short int nMousePos;
+    BOOL bUseDirect;
     int dwStartTick;
     CGEventRef event;
-    int iVar4;
-    void* pvVar5;
-    uint32_t uVar6;
+    int nValue;
+    void* pInstruction;
+    uint32_t dwValue;
     float y_00;
-    CGPoint CVar7;
+    CGPoint tMousePos;
     int32_t shouldHide;
-    EventRecord local_7c;
-    Point local_68;
+    EventRecord tEvent;
+    Point tOrigin;
     HANDLE hFile;
     // The screen quad: four strip vertices of {x, y, s, t}, one frame run from
     // ebp-0x50 to ebp-0x14. The asm emits vertex 0 directly and loops over the
@@ -186,11 +186,11 @@ void OGL_PlayVideoFile(char * szFile, int nResolutionMode, BYTE * pBuffer, int n
     D2OGLVideoVertexStrc aQuad[4];
     float fTexBottom;
     float fTop;
-    int local_14;
-    local_14 = *(int*)PTR____stack_chk_guard_003961fc;
+    int nStackGuard;
+    nStackGuard = *(int*)PTR____stack_chk_guard_003961fc;
     if (!pBuffer) {
-      pvVar5 = Fog::Src::ErrorManager::GetInstructionPointer();
-      fp_fatal("Unrecoverable internal error %08x line %d", pvVar5, 0xbd);
+      pInstruction = Fog::Src::ErrorManager::GetInstructionPointer();
+      fp_fatal("Unrecoverable internal error %08x line %d", pInstruction, 0xbd);
     } else {
       GLfloat x;
       __bzero(pBuffer, DAT_00552574 * DAT_00552578 * 4);
@@ -199,8 +199,8 @@ void OGL_PlayVideoFile(char * szFile, int nResolutionMode, BYTE * pBuffer, int n
       if (!(HBINK_00552584 || BOOL_005e9e30)) {
         FlushEvents(0xffff, 0);
         BinkSetSoundSystem(PTR_BINK_OpenSoundManager_00396374, 0);
-        BVar3 = Fog::Source::SFile::GetUseDirectCommand();
-        Storm::Source::SFile::SFileOpenFileEx(0, szFile, BVar3 != 0 | 4, (void**)(int*)&hFile);
+        bUseDirect = Fog::Source::SFile::GetUseDirectCommand();
+        Storm::Source::SFile::SFileOpenFileEx(0, szFile, bUseDirect != 0 | 4, (void**)(int*)&hFile);
         if (!hFile) {
           if (HBINK_00552584) {
             BinkClose(HBINK_00552584);
@@ -208,18 +208,18 @@ void OGL_PlayVideoFile(char * szFile, int nResolutionMode, BYTE * pBuffer, int n
           }
         } else {
           if (nResolutionMode == 3) {
-            uVar6 = 0x40800000;
+            dwValue = 0x40800000;
           } else if (nResolutionMode == 2) {
-            uVar6 = 0x10800000;
+            dwValue = 0x10800000;
           } else {
-            uVar6 = 0x800000;
+            dwValue = 0x800000;
             if (nResolutionMode == 1) {
-              uVar6 = 0x30800000;
+              dwValue = 0x30800000;
             }
           }
 
           HANDLE_GetFileRefNum(hFile, &__frame0.nRefNum);
-          HBINK_00552584 = (HBINK)BinkOpenRefNum((void*)(intptr_t)__frame0.nRefNum, uVar6);
+          HBINK_00552584 = (HBINK)BinkOpenRefNum((void*)(intptr_t)__frame0.nRefNum, dwValue);
           if (HBINK_00552584) {
             DAT_00552588 = 0x280 - HBINK_00552584->Width >> 1;
             if (DAT_00552588 & 3) {
@@ -230,16 +230,16 @@ void OGL_PlayVideoFile(char * szFile, int nResolutionMode, BYTE * pBuffer, int n
             dwStartTick = GetTickCount();
             while (true) {
               if (DAT_00552580 == '\x01') {
-                uVar6 = GetTickCount();
-                if (dwStartTick + 500U <= uVar6) {
+                dwValue = GetTickCount();
+                if (dwStartTick + 500U <= dwValue) {
                   goto LAB_002dedd0;
                 }
 
-                iVar4 = BOOL_005e9e30;
+                nValue = BOOL_005e9e30;
               } else {
-                iVar4 = BOOL_005e9e30;
+                nValue = BOOL_005e9e30;
               }
-              if (iVar4) {
+              if (nValue) {
                 goto LAB_002dedd0;
               }
 #if D2_BACKEND_POSIX
@@ -252,23 +252,23 @@ void OGL_PlayVideoFile(char * szFile, int nResolutionMode, BYTE * pBuffer, int n
               }
 
               event = CGEventCreate((CGEventSourceRef)0x0);
-              CVar7 = CGEventGetLocation(event);
+              tMousePos = CGEventGetLocation(event);
               CFRelease(event);
-              local_68.v = 0;
-              local_68.h = 0;
-              LocalToGlobal(&local_68);
-              sVar2 = (short int)(int)CVar7.x;
-              if ((int)sVar2 < (uintptr_t)(__frame0.nScreenWidth + local_68.h) && local_68.h <= sVar2 && (sVar2 = (short int)(int)CVar7.y , !(__frame0.nScreenHeight + local_68.v <= (int)sVar2 || sVar2 < local_68.v))) {
+              tOrigin.v = 0;
+              tOrigin.h = 0;
+              LocalToGlobal(&tOrigin);
+              nMousePos = (short int)(int)tMousePos.x;
+              if ((int)nMousePos < (uintptr_t)(__frame0.nScreenWidth + tOrigin.h) && tOrigin.h <= nMousePos && (nMousePos = (short int)(int)tMousePos.y , !(__frame0.nScreenHeight + tOrigin.v <= (int)nMousePos || nMousePos < tOrigin.v))) {
                 shouldHide = 1;
               } else {
                 shouldHide = 0;
               }
 
               D2gfx::D2GFX::UpdateOSCursorVisibilty(shouldHide);
-              BVar1 = EventAvail(0x2a, &local_7c);
-              if (BVar1 == '\0') {
-                iVar4 = BinkWait(HBINK_00552584);
-                if (!iVar4) {
+              bEventAvail = EventAvail(0x2a, &tEvent);
+              if (bEventAvail == '\0') {
+                nValue = BinkWait(HBINK_00552584);
+                if (!nValue) {
                   BinkDoFrame(HBINK_00552584);
                   BinkCopyToBuffer(HBINK_00552584, pBuffer, nPitch, HBINK_00552584->Height, DAT_00552588, DAT_0055258c, INT_005eabe0);
                   if (HBINK_00552584->FrameNum == HBINK_00552584->Frames) {
@@ -277,7 +277,7 @@ void OGL_PlayVideoFile(char * szFile, int nResolutionMode, BYTE * pBuffer, int n
                     BinkNextFrame(HBINK_00552584);
                   }
 
-                  uVar6 = HBINK_00552584->Height;
+                  dwValue = HBINK_00552584->Height;
                   glTexParameteri(0xde1, 0x2801, 0x2601);
                   glTexParameteri(0xde1, 0x2800, 0x2601);
                   glTexParameteri(0xde1, 0x2802, 0x2900);
@@ -285,14 +285,14 @@ void OGL_PlayVideoFile(char * szFile, int nResolutionMode, BYTE * pBuffer, int n
                   glBindTexture(0xde1, DAT_0055257c);
                   glTexImage2D(0xde1, 0, 0x1908, DAT_00552574, DAT_00552578, 0, 0x1908, 0x1401, pBuffer);
                   if ((int)DAT_00552578 < 1) {
-                    pvVar5 = Fog::Src::ErrorManager::GetInstructionPointer();
-                    fp_fatal("Unrecoverable internal error %08x line %d", pvVar5, 0x72);
+                    pInstruction = Fog::Src::ErrorManager::GetInstructionPointer();
+                    fp_fatal("Unrecoverable internal error %08x line %d", pInstruction, 0x72);
                     if (!DAT_00552578) {
-                      DAT_00552578 = uVar6;
+                      DAT_00552578 = dwValue;
                     }
                   }
 
-                  fTexBottom = (float)((double)(uint32_t)uVar6) / (float)(int)DAT_00552578;
+                  fTexBottom = (float)((double)(uint32_t)dwValue) / (float)(int)DAT_00552578;
                   fTop = (1.0 - fTexBottom) * 0.5;
                   y_00 = (1.0 - fTop) * (float)DAT_00552570;
                   fTop *= (float)DAT_00552570;
@@ -316,14 +316,14 @@ void OGL_PlayVideoFile(char * szFile, int nResolutionMode, BYTE * pBuffer, int n
                   glBegin(5);
                   glTexCoord2f(0.0, 0.0);
                   glVertex2f(0.0, y_00);
-                  iVar4 = 1;
+                  nValue = 1;
                   do {
-                    x = aQuad[iVar4].x;
-                    y = aQuad[iVar4].y;
-                    glTexCoord2f(aQuad[iVar4].s, aQuad[iVar4].t);
+                    x = aQuad[nValue].x;
+                    y = aQuad[nValue].y;
+                    glTexCoord2f(aQuad[nValue].s, aQuad[nValue].t);
                     glVertex2f(x, y);
-                    iVar4++;
-                  } while (iVar4 != _countof(aQuad));
+                    nValue++;
+                  } while (nValue != _countof(aQuad));
 
                   glEnd();
                   OGL_MacSwapBuffers();
@@ -351,7 +351,7 @@ void OGL_PlayVideoFile(char * szFile, int nResolutionMode, BYTE * pBuffer, int n
         }
       }
     }
-    if (*(int*)PTR____stack_chk_guard_003961fc == local_14) {
+    if (*(int*)PTR____stack_chk_guard_003961fc == nStackGuard) {
       return;
     }
 

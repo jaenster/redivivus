@@ -33,10 +33,10 @@ void COGLTEXTURES_Construct(::COGLTextures * pThis, int nMemoryBudget) {
     CD2Textures::CD2TEXTURES_Construct((::CD2Textures*)pThis, 0x100, 0x100, 0, nMemoryBudget);
     pThis->vptr = &COGLTexturesVtable_003e2878;
     pThis->hBoundTexture = 0;
-    GLubyte* pGVar1 = glGetString(0x1f03);
-    char* pcVar2 = strstr((char*)pGVar1, "GL_APPLE_packed_pixel");
-    pThis->bPackedPixels = pcVar2 != 0;
-    CD2Textures::CD2TEXTURES_Init((::CD2Textures*)pThis, (uint32_t)!pcVar2 * 2 + 2);
+    GLubyte* szExtensions = glGetString(0x1f03);
+    char* pPackedPixel = strstr((char*)szExtensions, "GL_APPLE_packed_pixel");
+    pThis->bPackedPixels = pPackedPixel != 0;
+    CD2Textures::CD2TEXTURES_Init((::CD2Textures*)pThis, (uint32_t)!pPackedPixel * 2 + 2);
 }
 
 // 1.14d mac: 002de374
@@ -116,66 +116,66 @@ bool IsTextureBound(::COGLTextures * pThis, D2TextureNodeStrc * pNode) {
 // Described from the Mac body (no Windows twin).
 // 1.14d mac: 002de56a
 void ConvertPixels(::COGLTextures * pThis, int nTexWidth, int nTexHeight, int nSrcWidth, int nSrcHeight, BYTE * pSrc) {
-    uint32_t uVar1;
-    uint16_t (*pauVar2)[256];
-    void* pvVar4;
-    int iVar5;
-    int iVar6;
+    uint32_t dwSrcQuad;
+    uint16_t (*pPackedLut)[256];
+    void* pInstruction;
+    int nQuad;
+    int nCol;
     int nRow;
-    uint8_t* pBVar7 = pThis->pStaging + (nTexHeight - nSrcHeight) * nTexWidth * 4;
+    uint8_t* pDst = pThis->pStaging + (nTexHeight - nSrcHeight) * nTexWidth * 4;
     if (nTexWidth & 3U) {
-      pvVar4 = Fog::Src::ErrorManager::GetInstructionPointer();
-      fp_fatal("Unrecoverable internal error %08x line %d", pvVar4, 0xd1);
+      pInstruction = Fog::Src::ErrorManager::GetInstructionPointer();
+      fp_fatal("Unrecoverable internal error %08x line %d", pInstruction, 0xd1);
     }
     if (nSrcWidth & 3U) {
-      pvVar4 = Fog::Src::ErrorManager::GetInstructionPointer();
-      fp_fatal("Unrecoverable internal error %08x line %d", pvVar4, 0xd2);
+      pInstruction = Fog::Src::ErrorManager::GetInstructionPointer();
+      fp_fatal("Unrecoverable internal error %08x line %d", pInstruction, 0xd2);
     }
 
     int nQuads = nSrcWidth >> 2;
     if (!pThis->bPackedPixels) {
-      uint32_t (*pauVar3)[256];
+      uint32_t (*pColorLut)[256];
       if (0 < nSrcHeight) {
         nRow = 0;
         do {
-          iVar6 = 0;
-          iVar5 = nQuads;
+          nCol = 0;
+          nQuad = nQuads;
           if (0 < nQuads) {
             do {
-              pauVar3 = (&UINT_ARRAY_005e9ee0);
-              uVar1 = *(uint32_t*)(pSrc + iVar6);
-              *(uint32_t*)(pBVar7 + iVar6 * 4) = UINT_ARRAY_005e9ee0[uVar1 & 0xff];
-              *(uint32_t*)(pBVar7 + iVar6 * 4 + 4) = (*pauVar3)[uVar1 >> 8 & 0xff];
-              *(uint32_t*)(pBVar7 + iVar6 * 4 + 8) = (*pauVar3)[uVar1 >> 0x10 & 0xff];
-              *(uint32_t*)(pBVar7 + iVar6 * 4 + 0xc) = (*pauVar3)[uVar1 >> 0x18];
-              iVar6 += 4;
-              iVar5--;
-            } while (iVar5);
+              pColorLut = (&UINT_ARRAY_005e9ee0);
+              dwSrcQuad = *(uint32_t*)(pSrc + nCol);
+              *(uint32_t*)(pDst + nCol * 4) = UINT_ARRAY_005e9ee0[dwSrcQuad & 0xff];
+              *(uint32_t*)(pDst + nCol * 4 + 4) = (*pColorLut)[dwSrcQuad >> 8 & 0xff];
+              *(uint32_t*)(pDst + nCol * 4 + 8) = (*pColorLut)[dwSrcQuad >> 0x10 & 0xff];
+              *(uint32_t*)(pDst + nCol * 4 + 0xc) = (*pColorLut)[dwSrcQuad >> 0x18];
+              nCol += 4;
+              nQuad--;
+            } while (nQuad);
 
             pSrc += nQuads * 4;
           }
 
-          pBVar7 += nTexWidth * 4;
+          pDst += nTexWidth * 4;
           nRow++;
         } while (nRow != nSrcHeight);
       }
     } else if (0 < nSrcHeight) {
       nRow = 0;
       do {
-        iVar5 = 0;
+        nQuad = 0;
         if (0 < nQuads) {
           do {
-            pauVar2 = (&USHORT_ARRAY_005ea2e0);
-            uVar1 = *(uint32_t*)(pSrc + iVar5 * 4);
-            *(uint32_t*)(pBVar7 + iVar5 * 8) = (uint32_t)((uint32_t)(uint16_t)USHORT_ARRAY_005ea2e0[uVar1 >> 8 & 0xff] << 16 | (uint32_t)(uint16_t)USHORT_ARRAY_005ea2e0[uVar1 & 0xff]);
-            *(uint32_t*)(pBVar7 + iVar5 * 8 + 4) = (uint32_t)((uint32_t)(uint16_t)(*pauVar2)[uVar1 >> 0x18] << 16 | (uint32_t)(uint16_t)(*pauVar2)[uVar1 >> 0x10 & 0xff]);
-            iVar5++;
-          } while (nQuads != iVar5);
+            pPackedLut = (&USHORT_ARRAY_005ea2e0);
+            dwSrcQuad = *(uint32_t*)(pSrc + nQuad * 4);
+            *(uint32_t*)(pDst + nQuad * 8) = (uint32_t)((uint32_t)(uint16_t)USHORT_ARRAY_005ea2e0[dwSrcQuad >> 8 & 0xff] << 16 | (uint32_t)(uint16_t)USHORT_ARRAY_005ea2e0[dwSrcQuad & 0xff]);
+            *(uint32_t*)(pDst + nQuad * 8 + 4) = (uint32_t)((uint32_t)(uint16_t)(*pPackedLut)[dwSrcQuad >> 0x18] << 16 | (uint32_t)(uint16_t)(*pPackedLut)[dwSrcQuad >> 0x10 & 0xff]);
+            nQuad++;
+          } while (nQuads != nQuad);
 
           pSrc += nQuads * 4;
         }
 
-        pBVar7 += nTexWidth * 2;
+        pDst += nTexWidth * 2;
         nRow++;
       } while (nRow != nSrcHeight);
     }

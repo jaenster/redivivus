@@ -137,8 +137,8 @@ BOOL OGL_PrepareGroundTileTexture(D2TileLibraryEntryStrc * pTile) {
 
     short int nTextureId = pTile->nTextureCacheIndex;
     if (nTextureId < 0) {
-      void* pvVar2 = Fog::Src::ErrorManager::GetInstructionPointer();
-      fp_fatal("Unrecoverable internal error %08x line %d", pvVar2, 0x17d);
+      void* pErrorAddr = Fog::Src::ErrorManager::GetInstructionPointer();
+      fp_fatal("Unrecoverable internal error %08x line %d", pErrorAddr, 0x17d);
       nTextureId = pTile->nTextureCacheIndex;
     }
 
@@ -231,63 +231,63 @@ static void OGL_DecodeGroundTileBlocks(D2TileLibraryEntryStrc * pTile, BYTE * pD
 // Described from the Mac body (no Windows twin).
 // 1.14d mac: 002df201
 void OGL_BindWallBlockTexture(D2GroundSubTileStrc * pBlock) {
-    char cVar2;
-    void* pvVar3;
+    char nRunLeft;
+    void* pErrorAddr;
     int nRows;
-    uint32_t uVar5;
-    uint8_t* pbVar6;
-    uint8_t bVar7;
-    uint8_t* pbVar8;
-    uint8_t* pbVar9;
-    uint8_t* pbVar11;
-    uint8_t* pbVar12;
-    uint32_t uVar4;
+    uint32_t nRunTail;
+    uint8_t* pSrc;
+    uint8_t nSkip;
+    uint8_t* pDest;
+    uint8_t* pLineDest;
+    uint8_t* pRunStart;
+    uint8_t* pRun;
+    uint32_t nPacked;
     short int nTextureId = pBlock->nTextureCacheIndex;
     if (nTextureId < 0) {
-      pvVar3 = Fog::Src::ErrorManager::GetInstructionPointer();
-      fp_fatal("Unrecoverable internal error %08x line %d", pvVar3, 0x1bc);
+      pErrorAddr = Fog::Src::ErrorManager::GetInstructionPointer();
+      fp_fatal("Unrecoverable internal error %08x line %d", pErrorAddr, 0x1bc);
       nTextureId = pBlock->nTextureCacheIndex;
     }
 
-    uint8_t* pbVar10 = (uint8_t*)DAT_00552590;
+    uint8_t* pRowDst = (uint8_t*)DAT_00552590;
     if (!nTextureId) {
-      uint8_t bVar1;
-      pbVar11 = pBlock->pPixelData;
+      uint8_t nCount;
+      pRunStart = pBlock->pPixelData;
       Storm::Source::SMem::SMemZero((void*)DAT_00552590, 0x400);
       nRows = 0x20;
       do {
-        pbVar6 = pbVar11 + 2;
-        bVar7 = *pbVar11;
-        bVar1 = pbVar11[1];
-        pbVar9 = pbVar10;
-        while (bVar1 || bVar7) {
-          pbVar8 = pbVar9 + bVar7;
-          pbVar12 = pbVar6;
-          if (bVar1) {
-            uVar4 = (uint32_t)(uint16_t)((uint16_t)(uint8_t)(bVar1 - 1) << 8 | (uint16_t)(uint8_t)bVar1);
+        pSrc = pRunStart + 2;
+        nSkip = *pRunStart;
+        nCount = pRunStart[1];
+        pLineDest = pRowDst;
+        while (nCount || nSkip) {
+          pDest = pLineDest + nSkip;
+          pRun = pSrc;
+          if (nCount) {
+            nPacked = (uint32_t)(uint16_t)((uint16_t)(uint8_t)(nCount - 1) << 8 | (uint16_t)(uint8_t)nCount);
             do {
-              *pbVar8 = *pbVar6;
-              pbVar8++;
-              pbVar6++;
-              uVar5 = (uint32_t)(uVar4 >> 8) & 0xffffffu;
-              cVar2 = (char)uVar4 - 1;
-              uVar4 = (uint32_t)((uint32_t)((uint32_t)uVar5 & 0xffffffu) << 8 | (uint32_t)(uint8_t)cVar2);
-            } while (cVar2 != '\0');
+              *pDest = *pSrc;
+              pDest++;
+              pSrc++;
+              nRunTail = (uint32_t)(nPacked >> 8) & 0xffffffu;
+              nRunLeft = (char)nPacked - 1;
+              nPacked = (uint32_t)((uint32_t)((uint32_t)nRunTail & 0xffffffu) << 8 | (uint32_t)(uint8_t)nRunLeft);
+            } while (nRunLeft != '\0');
 
-            pbVar8 = pbVar9 + (uint32_t)bVar7 + (uint32_t)uVar5 + 1;
-            pbVar12 = pbVar11 + uVar5 + 3;
+            pDest = pLineDest + (uint32_t)nSkip + (uint32_t)nRunTail + 1;
+            pRun = pRunStart + nRunTail + 3;
           }
 
-          pbVar6 = pbVar12 + 2;
-          bVar7 = *pbVar12;
-          bVar1 = pbVar12[1];
-          pbVar9 = pbVar8;
-          pbVar11 = pbVar12;
+          pSrc = pRun + 2;
+          nSkip = *pRun;
+          nCount = pRun[1];
+          pLineDest = pDest;
+          pRunStart = pRun;
         }
 
-        pbVar10 += 0x20;
+        pRowDst += 0x20;
         nRows--;
-        pbVar11 = pbVar6;
+        pRunStart = pSrc;
       } while (nRows);
 
       PTR_005e9edc->vptr->CreateTexture(PTR_005e9edc, (void*)DAT_00552590, 0x20, 0x20, 2, pBlock, 0, 0);
@@ -307,8 +307,8 @@ void __fastcall OGL_ReleaseTileTextures(D2TileLibraryEntryStrc * pTile) {
       CD2Textures::CD2TEXTURES_ReleaseById(PTR_005e9edc, (int)pTile->nTextureCacheIndex);
     }
 
-    int iVar1 = pTile->nSubTiles;
-    if (0 >= iVar1) {
+    int nSubTiles = pTile->nSubTiles;
+    if (0 >= nSubTiles) {
       return;
     }
 
@@ -318,11 +318,11 @@ void __fastcall OGL_ReleaseTileTextures(D2TileLibraryEntryStrc * pTile) {
       nTextureId_00 = (int)pTile->pSubTiles[nTextureId].nTextureCacheIndex;
       if (0 < nTextureId_00) {
         CD2Textures::CD2TEXTURES_ReleaseById(PTR_005e9edc, nTextureId_00);
-        iVar1 = pTile->nSubTiles;
+        nSubTiles = pTile->nSubTiles;
       }
 
       nTextureId++;
-    } while (nTextureId < iVar1);
+    } while (nTextureId < nSubTiles);
 }
 
 } // namespace D2OpenGL::oglBlocks

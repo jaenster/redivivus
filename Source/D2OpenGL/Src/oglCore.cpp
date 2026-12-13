@@ -129,8 +129,8 @@ static __attribute__((used)) BYTE * PTR_ARRAY_005525a8[72] = {}; D2_STATIC_GUARD
 // Described from the Mac body (no Windows twin).
 // 1.14d mac: 002df3c4
 BOOL OGL_Initialize(void * hInstance) {
-    BOOL BVar1 = OGL_PlatformInitialize(hInstance);
-    return BVar1;
+    BOOL bResult = OGL_PlatformInitialize(hInstance);
+    return bResult;
 }
 
 // Stores its two arguments in globals, allocates the block buffers and the perspective and vertex tables, registers an exit-time cleanup, fills the colour-scale and perspective tables and runs further renderer setup. Returns 1.
@@ -202,16 +202,16 @@ BOOL OGL_CreateWindow(void * hWindow, int nResolutionMode) {
 static BOOL OGL_OpenOpenGLWindow(int nResolutionMode) {
     static D2OGLTileFreeCallbackFn PTR_OGL_ReleaseTileTextures_0039637c = &D2OpenGL::oglBlocks::OGL_ReleaseTileTextures; D2_STATIC_GUARD(PTR_OGL_ReleaseTileTextures_0039637c, "D2OpenGL::oglCore::OGL_OpenOpenGLWindow::PTR_OGL_ReleaseTileTextures_0039637c");
 
-    void* pvVar4;
+    void* pInstruction;
     ::CD2Textures* pThis;
     OGL_OpenWindowHook1();
     INT_005e9e24 = nResolutionMode == 0 ? 0x280 : 0x320;
     INT_005e9e28 = nResolutionMode == 0 ? 0x1e0 : 0x258;
 
-    BOOL BVar5 = 0;
-    BOOL BVar2 = OGL_MacOpenWindow(nResolutionMode);
-    if (!BVar2) {
-      return BVar5;
+    BOOL bResult = 0;
+    BOOL bOpened = OGL_MacOpenWindow(nResolutionMode);
+    if (!bOpened) {
+      return bResult;
     }
 
     glMatrixMode(0x1701);
@@ -225,10 +225,10 @@ static BOOL OGL_OpenOpenGLWindow(int nResolutionMode) {
     glClearColor(0.0, 0.0, 0.0, 1.0);
     glPixelStorei(0xcf5, 1);
     glPixelStorei(0xd05, 1);
-    GLenum GVar3 = glGetError();
-    if (GVar3) {
-      pvVar4 = Fog::Src::ErrorManager::GetInstructionPointer();
-      fp_fatal("Unrecoverable internal error %08x line %d", pvVar4, 0x124);
+    GLenum nError = glGetError();
+    if (nError) {
+      pInstruction = Fog::Src::ErrorManager::GetInstructionPointer();
+      fp_fatal("Unrecoverable internal error %08x line %d", pInstruction, 0x124);
     }
 
     oglSprite::OGLSPRITE_Init();
@@ -239,8 +239,8 @@ static BOOL OGL_OpenOpenGLWindow(int nResolutionMode) {
     DAT_005e9e54 = 0;
     OGL_OpenWindowHook2();
     if (PTR_005e9edc) {
-      pvVar4 = Fog::Src::ErrorManager::GetInstructionPointer();
-      fp_fatal("Unrecoverable internal error %08x line %d", pvVar4, 0x133);
+      pInstruction = Fog::Src::ErrorManager::GetInstructionPointer();
+      fp_fatal("Unrecoverable internal error %08x line %d", pInstruction, 0x133);
       if (PTR_005e9edc) {
         PTR_005e9edc->vptr->_CD2Textures_D0(PTR_005e9edc);
         PTR_005e9edc = 0;
@@ -259,8 +259,8 @@ static BOOL OGL_OpenOpenGLWindow(int nResolutionMode) {
     }
 
     D2CMP::SRC::CelCmp::GfxSetSpriteCacheFreeCallback((pfnLruFreeEntry)PTR_OGL_ReleaseTileTextures_0039637c);
-    BVar5 = 1;
-    return BVar5;
+    bResult = 1;
+    return bResult;
 }
 
 // 1.14d mac: 002df760
@@ -326,23 +326,23 @@ BOOL OGL_BeginCutScene() {
 
 // 1.14d mac: 002df86e
 void OGL_PlayCutScene(char * szFile, int nResolutionMode, D2OGLFrameCallbackFn pfnFrame) {
-    // Frame slots -24..-16 are ONE object: &local_18 is passed out and the callee reaches the rest by byte offset.
+    // Frame slots -24..-16 are ONE object: &nPitch is passed out and the callee reaches the rest by byte offset.
     // Separate locals let the compiler reorder them, so the run is one struct.
     struct __frame0_t {
-      int local_18;
-      uint8_t* local_14;
+      int nPitch;
+      uint8_t* pBuffer;
     };
     static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 8, "frame group __frame0_t must reproduce the Ghidra frame layout");
     __frame0_t __frame0;
-    uint8_t local_1c[4];
+    uint8_t abUnused[4];
     OGL_GammaBlack();
-    BOOL BVar1 = OGL_MacStartCutscene(&__frame0.local_14, &__frame0.local_18, local_1c);
-    if (!BVar1) {
+    BOOL bStarted = OGL_MacStartCutscene(&__frame0.pBuffer, &__frame0.nPitch, abUnused);
+    if (!bStarted) {
       Fog::Src::LogManager::LogFileWriteStringToFile("OpenGLPlayCutscene: *** OpenGLMacStartCutscene failed");
     } else {
       OGL_GammaIdentity();
       DAT_0055259c = 1;
-      OGL_PlayVideoFile(szFile, nResolutionMode, __frame0.local_14, __frame0.local_18, pfnFrame);
+      OGL_PlayVideoFile(szFile, nResolutionMode, __frame0.pBuffer, __frame0.nPitch, pfnFrame);
       DAT_0055259c = 0;
     }
 }
@@ -354,9 +354,9 @@ BOOL OGL_CheckCutScene() {
 
 // 1.14d mac: 002df903
 BOOL OGL_BeginScene(BOOL bClear, BYTE nRed, BYTE nGreen, BYTE nBlue) {
-    BOOL BVar1 = 0;
+    BOOL bResult = 0;
     if (!(!BOOL_005e9e2c && !BOOL_005e9e30)) {
-      return BVar1;
+      return bResult;
     }
 
     BOOL_005e9e2c = 1;
@@ -367,8 +367,8 @@ BOOL OGL_BeginScene(BOOL bClear, BYTE nRed, BYTE nGreen, BYTE nBlue) {
     DAT_005525a0 = 0;
     DAT_005525a4 = 0;
     OGL_SetGlobalLight(0xff, 0xff, 0xff);
-    BVar1 = 1;
-    return BVar1;
+    bResult = 1;
+    return bResult;
 }
 
 // 1.14d mac: 002df978
@@ -402,25 +402,25 @@ BOOL OGL_EndScene2() {
 
 // 1.14d mac: 002df9e2
 BOOL OGL_GetBackBuffer(BYTE * pBuffer) {
-    void* pvVar3;
+    void* pInstruction;
     int width = INT_005e9e24;
     if (0 >= INT_005e9e28) {
       return 1;
     }
 
-    int iVar1 = INT_005e9e24 * 3;
+    int nRowBytes = INT_005e9e24 * 3;
     int y = INT_005e9e28;
     do {
-      GLenum GVar2;
+      GLenum nError;
       y--;
       glReadPixels(0, y, width, 1, 0x1907, 0x1401, pBuffer);
-      GVar2 = glGetError();
-      if (GVar2) {
-        pvVar3 = Fog::Src::ErrorManager::GetInstructionPointer();
-        fp_fatal("Unrecoverable internal error %08x line %d", pvVar3, 0x2b6);
+      nError = glGetError();
+      if (nError) {
+        pInstruction = Fog::Src::ErrorManager::GetInstructionPointer();
+        fp_fatal("Unrecoverable internal error %08x line %d", pInstruction, 0x2b6);
       }
 
-      pBuffer += iVar1;
+      pBuffer += nRowBytes;
     } while (0 < y);
 
     return 1;
@@ -435,32 +435,32 @@ void OGL_GetScreenSize(int * pWidth, int * pHeight) {
 // 1.14d mac: 002dfa9e
 void OGL_SetPalette(BYTE * pPalette) {
 
-    int iVar1 = 0;
-    uint32_t* puVar2 = UINT_ARRAY_005e9ee0;
-    uint16_t* local_18 = USHORT_ARRAY_005ea2e0;
-    uint8_t* pBVar3 = BYTE_ARRAY_ARRAY_005ea4e0[0] + 2;
-    uint8_t* pBVar4 = BYTE_ARRAY_ARRAY_005ea7e0[0] + 3;
+    int nIndex = 0;
+    uint32_t* pColor32 = UINT_ARRAY_005e9ee0;
+    uint16_t* pColor16 = USHORT_ARRAY_005ea2e0;
+    uint8_t* pRgb = BYTE_ARRAY_ARRAY_005ea4e0[0] + 2;
+    uint8_t* pRgba = BYTE_ARRAY_ARRAY_005ea7e0[0] + 3;
     do {
-      (*(uint8_t (*)[3])(pBVar3 - 2))[0] = pPalette[iVar1 * 4];
-      pBVar3[-1] = pPalette[iVar1 * 4 + 1];
-      *pBVar3 = pPalette[iVar1 * 4 + 2];
-      (*(uint8_t (*)[4])(pBVar4 - 3))[0] = pPalette[iVar1 * 4];
-      pBVar4[-2] = pPalette[iVar1 * 4 + 1];
-      pBVar4[-1] = pPalette[iVar1 * 4 + 2];
-      *puVar2 = (uint32_t)((uint32_t)((uint32_t)(uint8_t)pPalette[iVar1 * 4 + 2] << 16 | (uint32_t)(uint16_t)((uint16_t)(uint8_t)pPalette[iVar1 * 4 + 1] << 8 | (uint16_t)(uint8_t)pPalette[iVar1 * 4])) & 0xffffffu) | -16777216;
-      *local_18 = (uint16_t)(pPalette[iVar1 * 4 + 2] >> 3) | (uint16_t)(pPalette[iVar1 * 4] >> 3) << 10 | (pPalette[iVar1 * 4 + 1] & 0xf8) << 2 | 0x8000;
-      if (pPalette[iVar1 * 4] == '\0' && pPalette[iVar1 * 4 + 1] == '\0' && pPalette[iVar1 * 4 + 2] == '\0') {
-        *puVar2 = 0;
-        *local_18 = 0;
-        *pBVar4 = '\0';
+      (*(uint8_t (*)[3])(pRgb - 2))[0] = pPalette[nIndex * 4];
+      pRgb[-1] = pPalette[nIndex * 4 + 1];
+      *pRgb = pPalette[nIndex * 4 + 2];
+      (*(uint8_t (*)[4])(pRgba - 3))[0] = pPalette[nIndex * 4];
+      pRgba[-2] = pPalette[nIndex * 4 + 1];
+      pRgba[-1] = pPalette[nIndex * 4 + 2];
+      *pColor32 = (uint32_t)((uint32_t)((uint32_t)(uint8_t)pPalette[nIndex * 4 + 2] << 16 | (uint32_t)(uint16_t)((uint16_t)(uint8_t)pPalette[nIndex * 4 + 1] << 8 | (uint16_t)(uint8_t)pPalette[nIndex * 4])) & 0xffffffu) | -16777216;
+      *pColor16 = (uint16_t)(pPalette[nIndex * 4 + 2] >> 3) | (uint16_t)(pPalette[nIndex * 4] >> 3) << 10 | (pPalette[nIndex * 4 + 1] & 0xf8) << 2 | 0x8000;
+      if (pPalette[nIndex * 4] == '\0' && pPalette[nIndex * 4 + 1] == '\0' && pPalette[nIndex * 4 + 2] == '\0') {
+        *pColor32 = 0;
+        *pColor16 = 0;
+        *pRgba = '\0';
       }
 
-      pBVar4 += 4;
-      pBVar3 += 3;
-      local_18++;
-      puVar2++;
-      iVar1++;
-    } while (iVar1 != 0x100);
+      pRgba += 4;
+      pRgb += 3;
+      pColor16++;
+      pColor32++;
+      nIndex++;
+    } while (nIndex != 0x100);
 }
 
 // Was named ScalePaletteValue after its Windows Glide counterpart (Game.exe 005093f0); this is the OpenGL renderer's own copy.
@@ -485,9 +485,9 @@ BOOL OGL_ResizeWindow(void * hWindow, int nResolutionMode) {
     OGL_GammaBlack();
     OGL_MacReleaseCutSceneBuffer();
     OGL_CloseOpenGLWindow();
-    short int sVar1 = OGL_MacSwapContext(nResolutionMode, 0, 0);
-    if (sVar1) {
-      Fog::Src::LogManager::LogFileWriteStringToFile("OpenGLSwapContext: *** OpenGLMacSwapContext failed. (%d)", (int)sVar1);
+    short int nResult = OGL_MacSwapContext(nResolutionMode, 0, 0);
+    if (nResult) {
+      Fog::Src::LogManager::LogFileWriteStringToFile("OpenGLSwapContext: *** OpenGLMacSwapContext failed. (%d)", (int)nResult);
       OGL_MacApplyGamma();
       return 0;
     }

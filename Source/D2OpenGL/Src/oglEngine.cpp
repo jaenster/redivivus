@@ -81,20 +81,20 @@ using namespace D2OpenGL::MacDisplayDevice;
 // From Windows 1.14d Game.exe 0050bf50 (Mac pair tier T1e).
 // 1.14d mac: 002dff15
 void OGL_DrawSolidRectEx(int nX0, int nY0, int nX1, int nY1, BYTE nPaletteIndex, DRAWMODE nDrawMode) {
-    int* piVar1 = (&INT_005e9e28);
+    int* pnScreenHeight = (&INT_005e9e28);
     if (nX1 < 0) {
       nX1 = 0;
     }
 
-    int iVar2 = INT_005e9e24 - 1;
-    if (iVar2 < nX1) {
-      nX1 = iVar2;
+    int nLimit = INT_005e9e24 - 1;
+    if (nLimit < nX1) {
+      nX1 = nLimit;
     }
     if (nX0 < 0) {
       nX0 = 0;
     }
-    if (iVar2 < nX0) {
-      nX0 = iVar2;
+    if (nLimit < nX0) {
+      nX0 = nLimit;
     }
     if (nX0 == nX1) {
       return;
@@ -103,31 +103,31 @@ void OGL_DrawSolidRectEx(int nX0, int nY0, int nX1, int nY1, BYTE nPaletteIndex,
       nY1 = 0;
     }
 
-    iVar2 = INT_005e9e28 - 1;
-    if (iVar2 < nY1) {
-      nY1 = iVar2;
+    nLimit = INT_005e9e28 - 1;
+    if (nLimit < nY1) {
+      nY1 = nLimit;
     }
 
-    int iVar5 = 0;
+    int nY0Clamped = 0;
     if (-1 < nY0) {
-      iVar5 = nY0;
+      nY0Clamped = nY0;
     }
-    if (iVar2 < iVar5) {
-      iVar5 = iVar2;
+    if (nLimit < nY0Clamped) {
+      nY0Clamped = nLimit;
     }
-    if (iVar5 == nY1) {
+    if (nY0Clamped == nY1) {
       return;
     }
-    if (nY1 <= iVar5) {
-      void* pvVar3;
-      pvVar3 = Fog::Src::ErrorManager::GetInstructionPointer();
-      fp_fatal("Unrecoverable internal error %08x line %d", pvVar3, 0x29);
+    if (nY1 <= nY0Clamped) {
+      void* pErrorAddr;
+      pErrorAddr = Fog::Src::ErrorManager::GetInstructionPointer();
+      fp_fatal("Unrecoverable internal error %08x line %d", pErrorAddr, 0x29);
     }
 
     OGL_SetColorCombine(2);
     OGL_SetBlendMode(4);
-    iVar2 = *piVar1;
-    uint32_t uVar4 = OGL_ScalePaletteValue((uint32_t)nPaletteIndex);
+    nLimit = *pnScreenHeight;
+    uint32_t dwColor = OGL_ScalePaletteValue((uint32_t)nPaletteIndex);
     GLubyte alpha = '@';
     if (nDrawMode != DRAW_VERYTRANSPARENT) {
       if (nDrawMode == DRAW_LESSTRANSPARENT) {
@@ -139,9 +139,9 @@ void OGL_DrawSolidRectEx(int nX0, int nY0, int nX1, int nY1, BYTE nPaletteIndex,
       }
     }
 
-    float y = (float)(iVar2 - nY1);
-    float y_00 = (float)(iVar2 - iVar5);
-    glColor4ub((GLubyte)uVar4, (GLubyte)(uVar4 >> 8), (GLubyte)(uVar4 >> 0x10), alpha);
+    float y = (float)(nLimit - nY1);
+    float y_00 = (float)(nLimit - nY0Clamped);
+    glColor4ub((GLubyte)dwColor, (GLubyte)(dwColor >> 8), (GLubyte)(dwColor >> 0x10), alpha);
     glBegin(6);
     glVertex2f((float)nX0, y_00);
     glVertex2f((float)nX0, y);
@@ -152,20 +152,20 @@ void OGL_DrawSolidRectEx(int nX0, int nY0, int nX1, int nY1, BYTE nPaletteIndex,
 
 // 1.14d mac: 002e00c0
 void OGL_DrawSolidRectAlpha(int nX0, int nY0, int nX1, int nY1, BYTE nPaletteIndex, BYTE nAlpha) {
-    int* piVar1 = (&INT_005e9e28);
+    int* pnScreenHeight = (&INT_005e9e28);
     if (nX1 < 0) {
       nX1 = 0;
     }
 
-    int iVar2 = INT_005e9e24 - 1;
-    if (iVar2 < nX1) {
-      nX1 = iVar2;
+    int nLimit = INT_005e9e24 - 1;
+    if (nLimit < nX1) {
+      nX1 = nLimit;
     }
     if (nX0 < 0) {
       nX0 = 0;
     }
-    if (iVar2 < nX0) {
-      nX0 = iVar2;
+    if (nLimit < nX0) {
+      nX0 = nLimit;
     }
     if (nX0 == nX1) {
       return;
@@ -174,35 +174,35 @@ void OGL_DrawSolidRectAlpha(int nX0, int nY0, int nX1, int nY1, BYTE nPaletteInd
       nY1 = 0;
     }
 
-    iVar2 = INT_005e9e28 - 1;
-    if (iVar2 < nY1) {
-      nY1 = iVar2;
+    nLimit = INT_005e9e28 - 1;
+    if (nLimit < nY1) {
+      nY1 = nLimit;
     }
 
-    int iVar5 = 0;
+    int nY0Clamped = 0;
     if (-1 < nY0) {
-      iVar5 = nY0;
+      nY0Clamped = nY0;
     }
-    if (iVar2 < iVar5) {
-      iVar5 = iVar2;
+    if (nLimit < nY0Clamped) {
+      nY0Clamped = nLimit;
     }
-    if (iVar5 == nY1) {
+    if (nY0Clamped == nY1) {
       return;
     }
-    if (nY1 <= iVar5) {
-      void* pvVar3;
-      pvVar3 = Fog::Src::ErrorManager::GetInstructionPointer();
-      fp_fatal("Unrecoverable internal error %08x line %d", pvVar3, 99);
+    if (nY1 <= nY0Clamped) {
+      void* pErrorAddr;
+      pErrorAddr = Fog::Src::ErrorManager::GetInstructionPointer();
+      fp_fatal("Unrecoverable internal error %08x line %d", pErrorAddr, 99);
     }
 
     OGL_SetColorCombine(2);
     OGL_SetBlendMode(4);
-    iVar2 = *piVar1;
-    uint32_t uVar4 = OGL_ScalePaletteValue((uint32_t)nPaletteIndex);
-    glColor4ub((GLubyte)uVar4, (GLubyte)(uVar4 >> 8), (GLubyte)(uVar4 >> 0x10), nAlpha);
-    float y = (float)(iVar2 - iVar5);
+    nLimit = *pnScreenHeight;
+    uint32_t dwColor = OGL_ScalePaletteValue((uint32_t)nPaletteIndex);
+    glColor4ub((GLubyte)dwColor, (GLubyte)(dwColor >> 8), (GLubyte)(dwColor >> 0x10), nAlpha);
+    float y = (float)(nLimit - nY0Clamped);
     glBegin(6);
-    float y_00 = (float)(iVar2 - nY1);
+    float y_00 = (float)(nLimit - nY1);
     glVertex2f((float)nX0, y);
     glVertex2f((float)nX0, y_00);
     glVertex2f((float)nX1, y_00);
@@ -212,8 +212,8 @@ void OGL_DrawSolidRectAlpha(int nX0, int nY0, int nX1, int nY1, BYTE nPaletteInd
 
 // 1.14d mac: 002e0245
 void OGL_DrawLine(int nX0, int nY0, int nX1, int nY1, BYTE nPaletteIndex, BYTE nAlpha) {
-    int* piVar1 = &INT_005e9e28;
-    if (-1 < (nX0 & nX1) && (nX1 < INT_005e9e24 || nX0 < INT_005e9e24) && -1 < (nY0 & nY1) && (nY1 < *piVar1 || nY0 < *piVar1)) {
+    int* pnScreenHeight = &INT_005e9e28;
+    if (-1 < (nX0 & nX1) && (nX1 < INT_005e9e24 || nX0 < INT_005e9e24) && -1 < (nY0 & nY1) && (nY1 < *pnScreenHeight || nY0 < *pnScreenHeight)) {
       uint32_t uColor = OGL_ScalePaletteValue((uint32_t)nPaletteIndex);
       OGL_SetColorCombine(2);
       if (nAlpha == 0xff) {
@@ -226,10 +226,10 @@ void OGL_DrawLine(int nX0, int nY0, int nX1, int nY1, BYTE nPaletteIndex, BYTE n
       GLfloat x = (GLfloat)nX0;
       GLfloat y;
       if (nX0 == nX1 && nY0 == nY1) {
-        y = (float)*piVar1 - (float)nY0;
+        y = (float)*pnScreenHeight - (float)nY0;
         glBegin(0);
       } else {
-        float fHeight = (float)*piVar1;
+        float fHeight = (float)*pnScreenHeight;
         glBegin(1);
         y = fHeight - (float)nY1;
         glVertex2f(x, fHeight - (float)nY0);
@@ -243,7 +243,7 @@ void OGL_DrawLine(int nX0, int nY0, int nX1, int nY1, BYTE nPaletteIndex, BYTE n
 
 // 1.14d mac: 002e03c0
 void OGL_DrawRect(RECT * pRect, BYTE nPaletteIndex) {
-    void* pvVar1;
+    void* pErrorAddr;
     int nRectLeft;
     if (pRect->left > pRect->right) {
       void* nErrorAddr;
@@ -254,8 +254,8 @@ void OGL_DrawRect(RECT * pRect, BYTE nPaletteIndex) {
     int nRectTop = pRect->top;
     int nYEnd = pRect->bottom;
     if (nRectTop > nYEnd) {
-      pvVar1 = Fog::Src::ErrorManager::GetInstructionPointer();
-      fp_fatal("Unrecoverable internal error %08x line %d", pvVar1, 0xb7);
+      pErrorAddr = Fog::Src::ErrorManager::GetInstructionPointer();
+      fp_fatal("Unrecoverable internal error %08x line %d", pErrorAddr, 0xb7);
       nRectTop = pRect->top;
       nYEnd = pRect->bottom;
     }
@@ -276,14 +276,14 @@ void OGL_DrawRect(RECT * pRect, BYTE nPaletteIndex) {
 
 // 1.14d mac: 002e0534
 void OGL_DrawRectEx(RECT * pRect, BYTE nPaletteIndex) {
-    void* pvVar1;
+    void* pErrorAddr;
     if (pRect->left > pRect->right) {
-      pvVar1 = Fog::Src::ErrorManager::GetInstructionPointer();
-      fp_fatal("Unrecoverable internal error %08x line %d", pvVar1, 0xdc);
+      pErrorAddr = Fog::Src::ErrorManager::GetInstructionPointer();
+      fp_fatal("Unrecoverable internal error %08x line %d", pErrorAddr, 0xdc);
     }
     if (pRect->top > pRect->bottom) {
-      pvVar1 = Fog::Src::ErrorManager::GetInstructionPointer();
-      fp_fatal("Unrecoverable internal error %08x line %d", pvVar1, 0xdd);
+      pErrorAddr = Fog::Src::ErrorManager::GetInstructionPointer();
+      fp_fatal("Unrecoverable internal error %08x line %d", pErrorAddr, 0xdd);
     }
 
     int nX0 = pRect->left;
@@ -292,54 +292,54 @@ void OGL_DrawRectEx(RECT * pRect, BYTE nPaletteIndex) {
       nX1 = 0;
     }
 
-    int iVar2 = INT_005e9e24 - 1;
-    if (nX1 > iVar2) {
-      nX1 = iVar2;
+    int nLimit = INT_005e9e24 - 1;
+    if (nX1 > nLimit) {
+      nX1 = nLimit;
     }
     if (nX0 < 0) {
       nX0 = 0;
     }
-    if (nX0 > iVar2) {
-      nX0 = iVar2;
+    if (nX0 > nLimit) {
+      nX0 = nLimit;
     }
     if (nX0 == nX1) {
       return;
     }
 
-    iVar2 = pRect->bottom;
-    if (iVar2 < 0) {
-      iVar2 = 0;
+    nLimit = pRect->bottom;
+    if (nLimit < 0) {
+      nLimit = 0;
     }
 
-    int iVar3 = INT_005e9e28 - 1;
-    if (iVar2 > iVar3) {
-      iVar2 = iVar3;
+    int nMaxY = INT_005e9e28 - 1;
+    if (nLimit > nMaxY) {
+      nLimit = nMaxY;
     }
 
     int nY0 = 0;
     if (pRect->top >= 0) {
       nY0 = pRect->top;
     }
-    if (nY0 > iVar3) {
-      nY0 = iVar3;
+    if (nY0 > nMaxY) {
+      nY0 = nMaxY;
     }
-    if (nY0 == iVar2) {
+    if (nY0 == nLimit) {
       return;
     }
-    if (iVar2 <= nY0) {
-      pvVar1 = Fog::Src::ErrorManager::GetInstructionPointer();
-      fp_fatal("Unrecoverable internal error %08x line %d", pvVar1, 0xed);
+    if (nLimit <= nY0) {
+      pErrorAddr = Fog::Src::ErrorManager::GetInstructionPointer();
+      fp_fatal("Unrecoverable internal error %08x line %d", pErrorAddr, 0xed);
     }
 
     OGL_DrawLine(nX0, nY0, nX1, nY0, nPaletteIndex, 0xff);
-    OGL_DrawLine(nX1, nY0, nX1, iVar2, nPaletteIndex, 0xff);
-    OGL_DrawLine(nX1, iVar2, nX0, iVar2, nPaletteIndex, 0xff);
-    OGL_DrawLine(nX0, iVar2, nX0, nY0, nPaletteIndex, 0xff);
+    OGL_DrawLine(nX1, nY0, nX1, nLimit, nPaletteIndex, 0xff);
+    OGL_DrawLine(nX1, nLimit, nX0, nLimit, nPaletteIndex, 0xff);
+    OGL_DrawLine(nX0, nLimit, nX0, nY0, nPaletteIndex, 0xff);
 }
 
 // 1.14d mac: 002e06bd
 void OGL_DrawSolidRect(RECT * pRect, BYTE nPaletteIndex) {
-    void* pvVar1;
+    void* pErrorAddr;
     if (pRect->left > pRect->right) {
       void* nErrorAddr;
       nErrorAddr = Fog::Src::ErrorManager::GetInstructionPointer();
@@ -349,8 +349,8 @@ void OGL_DrawSolidRect(RECT * pRect, BYTE nPaletteIndex) {
     int nY0 = pRect->top;
     int nY1 = pRect->bottom;
     if (nY0 > nY1) {
-      pvVar1 = Fog::Src::ErrorManager::GetInstructionPointer();
-      fp_fatal("Unrecoverable internal error %08x line %d", pvVar1, 0xfe);
+      pErrorAddr = Fog::Src::ErrorManager::GetInstructionPointer();
+      fp_fatal("Unrecoverable internal error %08x line %d", pErrorAddr, 0xfe);
       nY0 = pRect->top;
       nY1 = pRect->bottom;
     }

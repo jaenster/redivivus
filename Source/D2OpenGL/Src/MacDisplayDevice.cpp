@@ -79,16 +79,16 @@ using namespace D2OpenGL::MacDisplayDevice;
 // Named from the Mac body: no Windows 1.14d twin (inlined there or Mac-only); description checked against this decompilation.
 // 1.14d mac: 002e70fc
 GDHandle OGL_MacGetDisplayDevice(CGDirectDisplayID nDisplayId) {
-    CGRect local_24;
-    CGDisplayBounds(&local_24, nDisplayId);
-    float fLeft = local_24.origin.x;
-    float fTop = local_24.origin.y;
-    float fBottom = local_24.size.height + local_24.origin.y;
-    float fRight = local_24.size.width + local_24.origin.x;
+    CGRect tBounds;
+    CGDisplayBounds(&tBounds, nDisplayId);
+    float fLeft = tBounds.origin.x;
+    float fTop = tBounds.origin.y;
+    float fBottom = tBounds.size.height + tBounds.origin.y;
+    float fRight = tBounds.size.width + tBounds.origin.x;
     GDHandle hDevice = DMGetFirstScreenDevice('\x01');
     while (hDevice) {
-      GDPtr pGVar1 = *hDevice;
-      if ((uint16_t)pGVar1->gdRect.top == (uint16_t)(int)fTop && (uint16_t)pGVar1->gdRect.left == (uint16_t)(int)fLeft && (uint16_t)pGVar1->gdRect.bottom == (uint16_t)(int)fBottom && (uint16_t)pGVar1->gdRect.right == (uint16_t)(int)fRight) {
+      GDPtr pDevice = *hDevice;
+      if ((uint16_t)pDevice->gdRect.top == (uint16_t)(int)fTop && (uint16_t)pDevice->gdRect.left == (uint16_t)(int)fLeft && (uint16_t)pDevice->gdRect.bottom == (uint16_t)(int)fBottom && (uint16_t)pDevice->gdRect.right == (uint16_t)(int)fRight) {
         return hDevice;
       }
 

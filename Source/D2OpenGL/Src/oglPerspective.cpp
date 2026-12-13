@@ -146,8 +146,8 @@ void OGL_FillPerspectiveTable() {
 // Described from the Mac body (no Windows twin).
 // 1.14d mac: 002e1ede
 BOOL OGL_IsPerspectiveEnabled() {
-    BOOL BVar1 = !PTR_005e9e14->bPerspectiveCapable ? 0 : PTR_005e9e14->bPerspectiveEnabled;
-    return BVar1;
+    BOOL bEnabled = !PTR_005e9e14->bPerspectiveCapable ? 0 : PTR_005e9e14->bPerspectiveEnabled;
+    return bEnabled;
 }
 
 // 1.14d mac: 002e1efd
@@ -169,16 +169,16 @@ void OGL_AdjustPerspectivePosition(int nX, int nY, int nBias, int * pXAdjust, in
 // 1.14d mac: 002e1fcc
 void OGL_PerspectiveScalePosition(int nX, int nY, int nAngle, int * pXAdjust, int * pYAdjust, BOOL bOrder) {
     int* pLookupTable = PTR_00552b70;
-    int iVar1 = (nX - DAT_00552b74) * 0x18 >> 0x10;
-    int iVar3 = (nY - DAT_00552b78) * 0x18 >> 0x10;
-    int iVar4 = iVar3 + iVar1;
-    int nLookupIdx = iVar4 * 0x9c9b8 >> 0x14;
-    int iVar2 = PTR_00552b70[nLookupIdx + 0x1000U & 0x1fff];
-    *pXAdjust = INT_005e9e24 / 2 + ((iVar3 - iVar1) * iVar2 * 0x2d4 >> 0x14);
-    iVar1 = iVar4 * -0x2d4 >> 1;
-    iVar2 = iVar2 * iVar1 >> 0x14;
-    *pYAdjust = INT_005e9e28 / 2 - 0x10 + iVar2;
-    INT_005eabe4 = iVar2 - ((iVar1 + 0x37400) * pLookupTable[nLookupIdx + 0x1080U & 0x1fff] >> 0x14);
+    int nDeltaX = (nX - DAT_00552b74) * 0x18 >> 0x10;
+    int nDeltaY = (nY - DAT_00552b78) * 0x18 >> 0x10;
+    int nDiagSum = nDeltaY + nDeltaX;
+    int nLookupIdx = nDiagSum * 0x9c9b8 >> 0x14;
+    int nPerspScale = PTR_00552b70[nLookupIdx + 0x1000U & 0x1fff];
+    *pXAdjust = INT_005e9e24 / 2 + ((nDeltaY - nDeltaX) * nPerspScale * 0x2d4 >> 0x14);
+    nDeltaX = nDiagSum * -0x2d4 >> 1;
+    nPerspScale = nPerspScale * nDeltaX >> 0x14;
+    *pYAdjust = INT_005e9e28 / 2 - 0x10 + nPerspScale;
+    INT_005eabe4 = nPerspScale - ((nDeltaX + 0x37400) * pLookupTable[nLookupIdx + 0x1080U & 0x1fff] >> 0x14);
     if (!bOrder) {
       INT_005eabe4 = INT_005eabe4 * 0x466 >> 10;
     } else {

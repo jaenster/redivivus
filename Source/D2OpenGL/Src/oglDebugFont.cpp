@@ -79,25 +79,25 @@ using namespace D2OpenGL::MacDisplayDevice;
 
 // 1.14d mac: 002dfe41
 void OGL_DrawString(int nX, int nY, char * szFormat, char * va) {
-    uint8_t local_614[1024];
-    char local_214[512];
-    uint8_t* puVar1 = (uint8_t*)PTR____stack_chk_guard_003961fc;
-    int local_14 = *(int*)PTR____stack_chk_guard_003961fc;
+    uint8_t abUnicode[1024];
+    char szBuffer[512];
+    uint8_t* pStackGuard = (uint8_t*)PTR____stack_chk_guard_003961fc;
+    int nStackGuard = *(int*)PTR____stack_chk_guard_003961fc;
 #if !defined(_WIN32) && (defined(__x86_64__) || (defined(__aarch64__) && !defined(__APPLE__)))
     // The SysV x86-64 va_list is an array of one record, and arm64 Linux's a record: the char *
     // the caller passes (D2gfxRenderer.cpp DrawString) is that record's address, copy it back.
     va_list vaArgs;
     memcpy(&vaArgs, va, sizeof(va_list));
-    vsprintf(local_214, szFormat, vaArgs);
+    vsprintf(szBuffer, szFormat, vaArgs);
 #else
-    vsprintf(local_214, szFormat, va);
+    vsprintf(szBuffer, szFormat, va);
 #endif
-    __bzero(local_614, 0x400);
-    D2Lang::toUnicode((uint16_t*)local_614, local_214, 0x200);
+    __bzero(abUnicode, 0x400);
+    D2Lang::toUnicode((uint16_t*)abUnicode, szBuffer, 0x200);
     int32_t nFontId = D2Win::Src::D2WinFont::SetAndReturnLastFont(0xd);
-    D2Win::Src::D2WinFont::D2WinFontDrawText((uint16_t*)local_614, nX, nY + 0xc, 0, 0);
+    D2Win::Src::D2WinFont::D2WinFontDrawText((uint16_t*)abUnicode, nX, nY + 0xc, 0, 0);
     D2Win::Src::D2WinFont::SetAndReturnLastFont(nFontId);
-    if (*(int*)puVar1 == local_14) {
+    if (*(int*)pStackGuard == nStackGuard) {
       return;
     }
 
