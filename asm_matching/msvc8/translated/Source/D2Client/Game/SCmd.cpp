@@ -3349,14 +3349,6 @@ void __fastcall SCmdUnitStateAllEx(D2SCmdUnitStateAllExStrc * pBytes) {
     }
 }
 
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_9(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlags >> 9 & 1;
-}
-
 // 1.14d mac: 0007a459
 void __fastcall SCmdUpdateLifePercent(D2SCmdHealthUpdateStrc * pBytes) {
     D2UnitStrc* pUnit = UNIT::CUnit::UnitGetFromId(pBytes->dwUnitGUID, (eD2UnitType)pBytes->nUnitType);
@@ -3365,7 +3357,7 @@ void __fastcall SCmdUpdateLifePercent(D2SCmdHealthUpdateStrc * pBytes) {
     }
 
     D2UnitStrc* pPlayerUnit_lcl = UNIT::Player::UnitGetControlUnit();
-    if (!(pUnit != pPlayerUnit_lcl && !FlagBit_D2UnitStrc_eUnitFlags_9(pUnit))) {
+    if (!(pUnit != pPlayerUnit_lcl && !D2Common::Units::CheckFlags(pUnit, UNITFLAG_ISMERC))) {
       return;
     }
     if (UnitGetType(pUnit) == UNIT_MONSTER) {
