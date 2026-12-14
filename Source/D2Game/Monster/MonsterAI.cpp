@@ -631,8 +631,8 @@ void __fastcall ClearAISub(::SGAMEDATA * pGame, D2UnitStrc * pUnit, fpAiClear fp
     pMonsterAi->pAiSub = 0;
 }
 
-// codegen-chosen: a forced-inline component setter testing the null-guarded type first, as the original's accessor writes it.
-static D2_FORCEINLINE void MERC_SetMonsterComponent(D2UnitStrc * pUnit, int nComponent, uint8_t nValue) {
+// codegen-chosen: an inline component setter testing the null-guarded type first, as the original's accessor writes it.
+static inline void MERC_SetMonsterComponent(D2UnitStrc * pUnit, int nComponent, uint8_t nValue) {
     if ((!pUnit ? 6 : (int)UnitGetType(pUnit)) == UNIT_MONSTER) {
       D2UnitDataMonsterStrc* pMonsterData = pUnit->pUnitData.pUnitDataMonster;
       if (pMonsterData) {
