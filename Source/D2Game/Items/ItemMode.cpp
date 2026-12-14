@@ -404,30 +404,14 @@ void __fastcall StatsListExFuncCallback(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
     }
 }
 
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_4(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlags >> 4 & 1;
-}
-
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_12(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlags >> 12 & 1;
-}
-
 // 1.14d mac: 001b6418
 void __fastcall SendDropItemPacket(D2UnitStrc * pUnit, D2ClientStrc * pClient) {
-    if (!(pUnit && !FlagBit_D2UnitStrc_eUnitFlags_4(pUnit) && UnitGetMode(pUnit) == eD2ItemAnimMode_ns::Ground)) {
+    if (!(pUnit && !D2Common::Units::CheckFlags(pUnit, UNITFLAG_INITSEEDSET) && UnitGetMode(pUnit) == eD2ItemAnimMode_ns::Ground)) {
       return;
     }
 
     D2UnitStrc* pPlayerUnit_lcl = GAME::Clients::ClientGetControlUnit(pClient, 0);
-    if (FlagBit_D2UnitStrc_eUnitFlags_12(pUnit)) {
+    if (D2Common::Units::CheckFlags(pUnit, UNITFLAG_SENDREFRESHMSG)) {
       GAME::SCmd::SendItemDroppedToGround(pClient, pPlayerUnit_lcl, pUnit, ~(ITEMFLAG_TAGGED | ITEMFLAG_DROW | ITEMFLAG_CURSED | ITEMFLAG_STAFFMODS | ITEMFLAG_MAGICAL | ITEMFLAG_RUNEWORD | ITEMFLAG_CRUDE | ITEMFLAG_PLAYERNAME | ITEMFLAG_SAVED | ITEMFLAG_ETHEREAL | ITEMFLAG_COMPACT | ITEMFLAG_100000 | ITEMFLAG_SERVER | ITEMFLAG_RESTRICT | ITEMFLAG_BEGINNER | ITEMFLAG_BODYPART | ITEMFLAG_HARDCORE | ITEMFLAG_DISABLED | ITEMFLAG_NEW | ITEMFLAG_MONSTER | ITEMFLAG_SOCKETED | ITEMFLAG_SORTED | ITEMFLAG_RESTORED | ITEMFLAG_BROKEN | ITEMFLAG_TAKEN | ITEMFLAG_ADDED | ITEMFLAG_REMOVED | ITEMFLAG_IDENTIFIED | ITEMFLAG_IGNORE | ITEMFLAG_CURSOR | ITEMFLAG_BOUGHT | ITEMFLAG_RELOAD));
       return;
     }
@@ -1819,14 +1803,6 @@ D2ClientStrc * __fastcall GetPlayerOrOwnerClient(D2UnitStrc * pUnit) {
     return nullptr;
 }
 
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_9(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlags >> 9 & 1;
-}
-
 // Server-side recalculation of all equipped/charm item enable states for a player (or hireling, eUnitFlags bit 9). Validates each item against the wearer's current requirements: enables qualifying active charms, disables body-slot items that fail requirements (unequipping their stats), then runs a convergence loop re-enabling items whose requirements are now met (handling primary-weapon swap and socketed/set bonuses), and re-applies set bonuses for quality-5 (set) items. Finishes by validating item quality and refreshing inventory; if bSendPacket, sends S2C 0x48 (RecalcEquippedItems2) to the owning player's client. Counterpart to the client-side 0x47/0x48 handlers.
 // @sourcefile .\ITEMS\ItemMode.cpp
 // 1.14d mac: 001b9b20
@@ -1835,7 +1811,7 @@ void __fastcall RecalcEquippedItemStates(::SGAMEDATA * pGame, D2UnitStrc * pUnit
       return;
     }
 
-    if (GetTypeInline(pUnit) != UNIT_PLAYER && !FlagBit_D2UnitStrc_eUnitFlags_9(pUnit)) {
+    if (GetTypeInline(pUnit) != UNIT_PLAYER && !D2Common::Units::CheckFlags(pUnit, UNITFLAG_ISMERC)) {
       return;
     }
 
