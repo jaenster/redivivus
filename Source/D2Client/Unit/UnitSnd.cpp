@@ -3091,7 +3091,7 @@ static inline BOOL __stdcall HasActiveSound(D2UnitStrc * pUnit) {
 
 // Sets pUnit's client-side bHasActiveSound (+0x24 of the client side data, unit +0x88); halts (UnitSnd.cpp line 3336) on a NULL unit.
 // Provenance: asm 004caca0..004cacd0 (pUnit in EAX, value at [EBP+8], RET 4); unreferenced in 1.14d.
-static void __stdcall sSetHasActiveSound(D2UnitStrc * pUnit, BOOL bHasActiveSound) {
+static inline void __stdcall sSetHasActiveSound(D2UnitStrc * pUnit, BOOL bHasActiveSound) {
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd08);
       exit(-1);
@@ -4155,7 +4155,7 @@ void __fastcall MuteOrUnmuteUnitSounds(D2UnitStrc * pUnit, int32_t nMuteDelta) {
       }
     }
 
-    pUnit->uSideData.pClientSide.bHasActiveSound = nMuteDelta > 0;
+    sSetHasActiveSound(pUnit, nMuteDelta > 0);
     if (nUnitType == 1) {
       D2MonSoundsTxt* pMonSoundsLine;
       pMonSoundsLine = sTxtGetSoundIdLineFromUnit(pUnit);
@@ -4529,7 +4529,6 @@ void __fastcall DispatchModeChangeSound(D2UnitStrc * pUnit, int32_t nAnimMode, i
     PlayAttackSound(pUnit, nAttackMode, 1);
 }
 
-static void * keep_004caca0 = (0 ? (sSetHasActiveSound(*(D2UnitStrc * *)0, *(BOOL *)0), (void *)0) : (void *)0);
 static void * keep_004cb170 = (0 ? (GetNeutralSound(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
 static void * keep_004cb180 = (0 ? (GetTauntSound(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
 static void * keep_004cc250 = (0 ? (IsLevelInMusicSet(*(int * *)0, *(eD2LevelId *)0), (void *)0) : (void *)0);
