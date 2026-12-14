@@ -53,10 +53,6 @@ static D2_FORCEINLINE uint32_t MONREGION_RollSeedLimited(D2SeedStrc * pSeed, int
     return (uint32_t)((((uint32_t)nMax - 1) & (uint32_t)nMax) ? (uint32_t)MONREGION_RollSeed(pSeed) % nMax : MONREGION_RollSeed(pSeed) & (nMax - 1));
 }
 
-static D2_FORCEINLINE int MONREGION_TestMonStatsFlag(const D2MonStatsTxt * pMonStatsTxt, int nFlag) {
-    return pMonStatsTxt && (pMonStatsTxt->aFlagBytes[nFlag >> 3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[nFlag & 7]);
-}
-
 // Picks the per-region monster type roster for a level. Copies the level's normal (mon) or nightmare/hell (nmon) candidate class-id pool into a stack buffer, then draws up to NumMon (capped 13) distinct entries using the seed RNG, removing each picked id from the pool. For the first pick on a rangedspawn level it retries (up to ~4 attempts) until it lands a ranged (rangedtype) monster. Each accepted spawnable (isSpawn) MonStats id is written into pMonsterRegion->pMonData with its Rarity, accumulating nTotalRarity/nSpawnCount/nCounter. Server-side seed-deterministic so all clients agree on the region's monster set.
 static void __stdcall sPopulateMonsterTypes(D2SeedStrc * pSeed, BOOL bIsNotNormalDifficulty, D2LevelsTxt * pTxtLevels, D2MonsterRegionStrc * pMonsterRegion) {
     int nMaxMons = pTxtLevels->NumMon;
@@ -89,7 +85,8 @@ static void __stdcall sPopulateMonsterTypes(D2SeedStrc * pSeed, BOOL bIsNotNorma
       short nMonClassId = aMonIdPool[nPick];
       if (!i && pTxtLevels->rangedspawn) {
         for (int nTry = 0; nTry < 20; ++nTry) {
-          if (MONREGION_TestMonStatsFlag(D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(nMonClassId), rangedtype)) {
+          D2MonStatsTxt* pRangedMonStats = D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(nMonClassId);
+          if (pRangedMonStats && (pRangedMonStats->aFlagBytes[rangedtype >> 3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[rangedtype & 7])) {
             break;
           }
 
@@ -104,7 +101,7 @@ static void __stdcall sPopulateMonsterTypes(D2SeedStrc * pSeed, BOOL bIsNotNorma
       }
 
       D2MonStatsTxt* pMonStats = D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(nMonClassId);
-      if (MONREGION_TestMonStatsFlag(pMonStats, isSpawn)) {
+      if (pMonStats && (pMonStats->aFlagBytes[isSpawn >> 3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[isSpawn & 7])) {
         pMonField->nClassId = nMonClassId;
         pMonField->nRarity = pMonStats->Rarity;
         pMonsterRegion->nTotalRarity += pMonStats->Rarity;
