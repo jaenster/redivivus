@@ -377,21 +377,8 @@ void __stdcall Unknown2(D2InventoryStrc * pInventory) {
 
 }
 
-// The item data of an item unit, NULL for anything else.
-static inline D2UnitDataItemStrc * GetItemDataOrNullInline(D2UnitStrc * pUnit) {
-    return (pUnit && UnitGetType(pUnit) == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) ? pUnit->pUnitData.pUnitDataItem : nullptr;
-}
-
-// The inventory node inside an item's data, NULL when pUnit is not an item.
-static inline D2ItemInventoryNodeStrc * GetItemInvNodeInline(D2UnitStrc * pUnit) {
-    if (D2UnitDataItemStrc* pItemData = GetItemDataOrNullInline(pUnit)) {
-        return &pItemData->sInvNode;
-    }
-    return nullptr;
-}
-
 // Returns the item's inventory node (&pItemData->pInventory, D2UnitDataItemStrc +0x5c), not a D2InventoryStrc; NULL when pUnit is not an item or has no item data. Provenance: 1.14d asm 0063a7f0 ADD EAX,0x5c.
-static D2ItemInventoryNodeStrc * sGetItemInventoryNode(D2UnitStrc * pUnit) {
+static inline D2ItemInventoryNodeStrc * sGetItemInventoryNode(D2UnitStrc * pUnit) {
     /* Please note that an item can have an inventory, its called sockets (or a
                          cube) */ if (pUnit && UnitGetType(pUnit) == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
       return &pUnit->pUnitData.pUnitDataItem->sInvNode;
@@ -557,7 +544,7 @@ int __fastcall IsUnitItem(D2UnitStrc * pUnit) {
 // 1.14d mac: 001670b9
 BOOL __fastcall RemoveItemFromInventory(D2UnitStrc * pItem) {
     if (Units::GetTypeInline(pItem) == UNIT_ITEM) {
-      D2ItemInventoryNodeStrc* pItemNode = GetItemInvNodeInline(pItem);
+      D2ItemInventoryNodeStrc* pItemNode = sGetItemInventoryNode(pItem);
       if (!pItemNode) {
         return 0;
       }
@@ -839,7 +826,7 @@ static BOOL __stdcall sPlaceItemInGrid(D2InventoryStrc * pInventory, D2UnitStrc 
       return 0;
     }
 
-    D2ItemInventoryNodeStrc* pNode = GetItemInvNodeInline(pUnit);
+    D2ItemInventoryNodeStrc* pNode = sGetItemInventoryNode(pUnit);
     if (!pNode) {
       return 0;
     }
@@ -1196,7 +1183,7 @@ int __stdcall FindItemGridPosition(D2InventoryStrc * pInventory, D2UnitStrc * pU
     }
 
     const int nUnitType = pUnit ? UnitGetType(pUnit) : UNIT_COUNT;
-    if (nUnitType != UNIT_ITEM || !GetItemInvNodeInline(pUnit)) {
+    if (nUnitType != UNIT_ITEM || !sGetItemInventoryNode(pUnit)) {
       return 0;
     }
 
@@ -4641,7 +4628,7 @@ D2_INLINE D2UnitStrc * __stdcall GetNextItem(D2UnitStrc * pUnit) {
       return nullptr;
     }
 
-    D2ItemInventoryNodeStrc* pNode = GetItemInvNodeInline(pUnit);
+    D2ItemInventoryNodeStrc* pNode = sGetItemInventoryNode(pUnit);
     if (!pNode) {
       return nullptr;
     }
@@ -4681,7 +4668,7 @@ int32_t __stdcall ItemGetItemDataD2InventoryGridType(D2UnitStrc * pUnit) {
       return 0;
     }
 
-    D2ItemInventoryNodeStrc* pNode = GetItemInvNodeInline(pUnit);
+    D2ItemInventoryNodeStrc* pNode = sGetItemInventoryNode(pUnit);
     if (!pNode) {
       return 0;
     }
