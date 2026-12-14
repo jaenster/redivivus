@@ -619,7 +619,7 @@ char __fastcall Get0x44FromRoomEx(D2RoomExStrc * pRoomEx) {
 }
 
 // Demotes a RoomEx to priority 2, then activates it if its init ref count is non-zero. Used to transition a RoomEx from a higher priority to the activation-ready state.
-static void sDrlgRoomExDemoteAndActivate(D2RoomExStrc * pRoomExStrc) {
+static inline void sDrlgRoomExDemoteAndActivate(D2RoomExStrc * pRoomExStrc) {
     D2RoomExStrc* pRoomEx = sDrlgRoomExMoveToActivationList(pRoomExStrc, 2);
     if (!pRoomEx->awRoomsInList[1]) {
       return;
@@ -635,12 +635,7 @@ void __fastcall DrlgRoomExDemoteIfReady(D2RoomExStrc * pRoomEx) {
       return;
     }
 
-    D2RoomExStrc* pDemotedRoomEx = sDrlgRoomExMoveToActivationList(pRoomEx, 2);
-    if (!pDemotedRoomEx->awRoomsInList[1]) {
-      return;
-    }
-
-    DrlgRoomExActivateRoomEx(pDemotedRoomEx);
+    sDrlgRoomExDemoteAndActivate(pRoomEx);
 }
 
 // Sets special RGB color values (0xF5, 0xF0, 0xFF) for the Arreat Summit level environment. Only applies when the level ID matches LEVEL_ArreatSummit.
@@ -660,7 +655,6 @@ static void __stdcall sDrlgRoomSetArreatSummitColors(D2DrlgEnvironmentStrc * pAm
 namespace D2Common::DUNGEON::Dungeon {
 
 static void * keep_0061ba10 = (0 ? (LevelIsNotTownAndNotArreatSummit(*(eD2LevelId *)0), (void *)0) : (void *)0);
-static void * keep_0061baf0 = (0 ? (sDrlgRoomExDemoteAndActivate(*(D2RoomExStrc * *)0), (void *)0) : (void *)0);
 static void * keep_0061bb60 = (0 ? (sDrlgRoomSetArreatSummitColors(*(D2DrlgEnvironmentStrc * *)0, *(eD2LevelId *)0), (void *)0) : (void *)0);
 
 } // namespace D2Common::DUNGEON::Dungeon
