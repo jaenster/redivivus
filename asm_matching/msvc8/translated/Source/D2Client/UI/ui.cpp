@@ -3777,156 +3777,34 @@ void __stdcall DrawPlayerNames() {
 }
 
 // 1.14d mac: 000f9f25
-static void __stdcall sSetButtonKeyBinding(D2UIKeyBindingSetStrc * pButtonContainer, uint16_t nDefaultKey, int32_t nCmdCategory, int32_t nButtonIndex, int32_t nCommandId) {
+static inline void __stdcall sSetButtonKeyBinding(D2UIKeyBindingSetStrc * pButtonContainer, uint16_t nDefaultKey, int32_t nCmdCategory, int32_t nButtonIndex, int32_t nCommandId) {
     uint16_t wKey;
-    uint32_t nKey;
     if (nButtonIndex == -1) {
       return;
     }
 
-    if (!CmdTbl::IsCommandBound(nCmdCategory, nCommandId) || (wKey = CmdTbl::GetKeyForCommand(nCmdCategory, nCommandId)) == 0xffff || wKey > 0xdf) {
-      nKey = nDefaultKey;
+    if (CmdTbl::IsCommandBound(nCmdCategory, nCommandId) && (wKey = CmdTbl::GetKeyForCommand(nCmdCategory, nCommandId)) != 0xffff && wKey <= 0xdf) {
+      pButtonContainer->pHandlers[nButtonIndex].nMessageOrKeyCode = wKey;
     } else {
-      nKey = wKey;
+      pButtonContainer->pHandlers[nButtonIndex].nMessageOrKeyCode = nDefaultKey;
     }
-
-    pButtonContainer->pHandlers[nButtonIndex].nMessageOrKeyCode = nKey;
 }
 
 // 1.14d mac: 000f875c
 static void sSetMultipleButtonKeyBindings(D2UIKeyBindingSetStrc * pnButtonIndices) {
-    uint16_t wKeyCode;
-    uint32_t nBoundKey;
-    BOOL bExpansion;
-    int nHandlerIdx;
-    nHandlerIdx = pnButtonIndices->nHandlerIdx_Cmd16_Exp;
-    if (nHandlerIdx != -1) {
-      nBoundKey = CmdTbl::IsCommandBound(0x16, 1);
-      if (nBoundKey) {
-        wKeyCode = CmdTbl::GetKeyForCommand(0x16, 1);
-        if (wKeyCode != 0xffff && wKeyCode <= 0xdf) {
-          pnButtonIndices->pHandlers[nHandlerIdx].nMessageOrKeyCode = (uint32_t)wKeyCode;
-          goto bind_cmd26_slot1;
-        }
-      }
-
-      pnButtonIndices->pHandlers[nHandlerIdx].nMessageOrKeyCode = 0xc0;
+    sSetButtonKeyBinding(pnButtonIndices, 0xc0, 0x16, pnButtonIndices->nHandlerIdx_Cmd16_Exp, 1);
+    sSetButtonKeyBinding(pnButtonIndices, 0x1b, 0x26, pnButtonIndices->nHandlerIdx_Cmd26_Exp, 1);
+    sSetButtonKeyBinding(pnButtonIndices, 0x4e, 0x29, pnButtonIndices->nHandlerIdx_Cmd29_Exp, 1);
+    if (Fog::D2CheckExpansionGame()) {
+      sSetButtonKeyBinding(pnButtonIndices, 0x57, 0x2c, pnButtonIndices->nHandlerIdx_Cmd2C_Exp, 1);
     }
 
-    bind_cmd26_slot1:
-    nHandlerIdx = pnButtonIndices->nHandlerIdx_Cmd26_Exp;
-    if (nHandlerIdx != -1) {
-      nBoundKey = CmdTbl::IsCommandBound(0x26, 1);
-      if (nBoundKey) {
-        wKeyCode = CmdTbl::GetKeyForCommand(0x26, 1);
-        if (wKeyCode != 0xffff && wKeyCode <= 0xdf) {
-          pnButtonIndices->pHandlers[nHandlerIdx].nMessageOrKeyCode = (uint32_t)wKeyCode;
-          goto bind_cmd29_slot1;
-        }
-      }
-
-      pnButtonIndices->pHandlers[nHandlerIdx].nMessageOrKeyCode = 0x1b;
+    sSetButtonKeyBinding(pnButtonIndices, 0xc0, 0x16, pnButtonIndices->nHandlerIdx_Cmd16_Classic, 0);
+    sSetButtonKeyBinding(pnButtonIndices, 0x1b, 0x26, pnButtonIndices->nHandlerIdx_Cmd26_Classic, 0);
+    sSetButtonKeyBinding(pnButtonIndices, 0x4e, 0x29, pnButtonIndices->nHandlerIdx_Cmd29_Classic, 0);
+    if (Fog::D2CheckExpansionGame()) {
+      sSetButtonKeyBinding(pnButtonIndices, 0x57, 0x2c, pnButtonIndices->nHandlerIdx_Cmd2C_Classic, 0);
     }
-
-    bind_cmd29_slot1:
-    nHandlerIdx = pnButtonIndices->nHandlerIdx_Cmd29_Exp;
-    if (nHandlerIdx != -1) {
-      nBoundKey = CmdTbl::IsCommandBound(0x29, 1);
-      if (nBoundKey) {
-        wKeyCode = CmdTbl::GetKeyForCommand(0x29, 1);
-        if (wKeyCode != 0xffff && wKeyCode <= 0xdf) {
-          pnButtonIndices->pHandlers[nHandlerIdx].nMessageOrKeyCode = (uint32_t)wKeyCode;
-          goto bind_cmd2c_slot1;
-        }
-      }
-
-      pnButtonIndices->pHandlers[nHandlerIdx].nMessageOrKeyCode = 0x4e;
-    }
-
-    bind_cmd2c_slot1:
-    bExpansion = Fog::D2CheckExpansionGame();
-    if (bExpansion) {
-      nHandlerIdx = pnButtonIndices->nHandlerIdx_Cmd2C_Exp;
-      if (nHandlerIdx != -1) {
-        nBoundKey = CmdTbl::IsCommandBound(0x2c, 1);
-        if (nBoundKey) {
-          wKeyCode = CmdTbl::GetKeyForCommand(0x2c, 1);
-          if (wKeyCode != 0xffff && wKeyCode <= 0xdf) {
-            pnButtonIndices->pHandlers[nHandlerIdx].nMessageOrKeyCode = (uint32_t)wKeyCode;
-            goto bind_cmd16_slot0;
-          }
-        }
-
-        pnButtonIndices->pHandlers[nHandlerIdx].nMessageOrKeyCode = 0x57;
-      }
-    }
-
-    bind_cmd16_slot0:
-    nHandlerIdx = pnButtonIndices->nHandlerIdx_Cmd16_Classic;
-    if (nHandlerIdx != -1) {
-      nBoundKey = CmdTbl::IsCommandBound(0x16, 0);
-      if (nBoundKey) {
-        wKeyCode = CmdTbl::GetKeyForCommand(0x16, 0);
-        if (wKeyCode != 0xffff && wKeyCode <= 0xdf) {
-          pnButtonIndices->pHandlers[nHandlerIdx].nMessageOrKeyCode = (uint32_t)wKeyCode;
-          goto bind_cmd26_slot0;
-        }
-      }
-
-      pnButtonIndices->pHandlers[nHandlerIdx].nMessageOrKeyCode = 0xc0;
-    }
-
-    bind_cmd26_slot0:
-    nHandlerIdx = pnButtonIndices->nHandlerIdx_Cmd26_Classic;
-    if (nHandlerIdx != -1) {
-      nBoundKey = CmdTbl::IsCommandBound(0x26, 0);
-      if (nBoundKey) {
-        wKeyCode = CmdTbl::GetKeyForCommand(0x26, 0);
-        if (wKeyCode != 0xffff && wKeyCode <= 0xdf) {
-          pnButtonIndices->pHandlers[nHandlerIdx].nMessageOrKeyCode = (uint32_t)wKeyCode;
-          goto bind_cmd29_slot0;
-        }
-      }
-
-      pnButtonIndices->pHandlers[nHandlerIdx].nMessageOrKeyCode = 0x1b;
-    }
-
-    bind_cmd29_slot0:
-    nHandlerIdx = pnButtonIndices->nHandlerIdx_Cmd29_Classic;
-    if (nHandlerIdx != -1) {
-      nBoundKey = CmdTbl::IsCommandBound(0x29, 0);
-      if (nBoundKey) {
-        wKeyCode = CmdTbl::GetKeyForCommand(0x29, 0);
-        if (wKeyCode != 0xffff && wKeyCode <= 0xdf) {
-          pnButtonIndices->pHandlers[nHandlerIdx].nMessageOrKeyCode = (uint32_t)wKeyCode;
-          goto bind_cmd2c_slot0;
-        }
-      }
-
-      pnButtonIndices->pHandlers[nHandlerIdx].nMessageOrKeyCode = 0x4e;
-    }
-
-    bind_cmd2c_slot0:
-    bExpansion = Fog::D2CheckExpansionGame();
-    if (!bExpansion) {
-      return;
-    }
-
-    nHandlerIdx = pnButtonIndices->nHandlerIdx_Cmd2C_Classic;
-    if (nHandlerIdx == -1) {
-      return;
-    }
-
-    nBoundKey = CmdTbl::IsCommandBound(0x2c, 0);
-    if (nBoundKey) {
-      wKeyCode = CmdTbl::GetKeyForCommand(0x2c, 0);
-      if (wKeyCode != 0xffff && wKeyCode <= 0xdf) {
-        pnButtonIndices->pHandlers[nHandlerIdx].nMessageOrKeyCode = (uint32_t)wKeyCode;
-        return;
-      }
-    }
-
-    pnButtonIndices->pHandlers[nHandlerIdx].nMessageOrKeyCode = 0x57;
 }
 
 // 1.14d mac: 000f8f5e
@@ -6471,7 +6349,6 @@ void StaticInitWindowSizeY() {
     WindowSizeY = Inv::ScreenSizeY - 0x28;
 }
 
-static void * keep_004535f0 = (0 ? (sSetButtonKeyBinding(*(D2UIKeyBindingSetStrc * *)0, *(uint16_t *)0, *(int32_t *)0, *(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
 static void * keep_0049d310 = (0 ? (sReadLineFromShortArray(*(short * *)0, *(int32_t *)0, *(short * * *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Client::UI::ui
