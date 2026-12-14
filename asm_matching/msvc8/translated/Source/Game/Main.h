@@ -63,8 +63,6 @@ void __fastcall PreInitApplication(int32_t argc, char * * argv);
 // lpServiceProc in StartDiablo2ServerAsService, so it is an LPSERVICE_MAIN_FUNCTIONA.
 void __stdcall ServiceMainCallback(DWORD dwNumServicesArgs, LPSTR * lpServiceArgVectors);
 BOOL StartDiablo2ServerAsService();
-// WinMain: decide server/service vs client, load advapi, then PreInitApplication.
-int32_t __stdcall WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine, int32_t nShowCmd);
 #endif // D2_MODULE_Game
 // 4 internal functions (defined in .cpp)
 

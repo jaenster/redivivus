@@ -1879,34 +1879,29 @@ BOOL StartDiablo2ServerAsService() {
     return 0;
 }
 
-// WinMain: decide server/service vs client, load advapi, then PreInitApplication.
-int32_t __stdcall WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine, int32_t nShowCmd) {
-    // Static local variables (originally global data)
-    static BOOL WinMain_nShowCmd = 0x0; D2_STATIC_GUARD(WinMain_nShowCmd, "Game::Main::WinMain::WinMain_nShowCmd");
-
-    WinMain_hInstance = hInstance;
-    WinMain_nShowCmd = nShowCmd;
-    BOOL bStartedAsService = StartDiablo2ServerAsService();
-    if (!bStartedAsService) {
-      char* aszArgv[2];
-      aszArgv[0] = "d2server";
-      aszArgv[1] = lpCmdLine;
-      LibLoadAdvapi32();
-      PreInitApplication(2, aszArgv);
-    }
-
-    return 0;
-}
-
 #endif
 
 } // namespace Game::Main
 
 #if defined(_WIN32)
-// Process entry point — the linker resolves `WinMain` at root scope,
-// not `Game::Main::WinMain`.
+// The process entry point, which the C runtime's startup calls: decide
+// server/service vs client, load advapi, then PreInitApplication.
 extern "C" int32_t __stdcall WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine, int32_t nShowCmd) {
-    return Game::Main::WinMain(hInstance, hPrevInstance, lpCmdLine, nShowCmd);
+    // Static local variables (originally global data)
+    static BOOL WinMain_nShowCmd = 0x0; D2_STATIC_GUARD(WinMain_nShowCmd, "WinMain::WinMain_nShowCmd");
+
+    Game::Main::WinMain_hInstance = hInstance;
+    WinMain_nShowCmd = nShowCmd;
+    BOOL bStartedAsService = Game::Main::StartDiablo2ServerAsService();
+    if (!bStartedAsService) {
+      char* aszArgv[2];
+      aszArgv[0] = "d2server";
+      aszArgv[1] = lpCmdLine;
+      Game::Main::LibLoadAdvapi32();
+      Game::Main::PreInitApplication(2, aszArgv);
+    }
+
+    return 0;
 }
 #endif
 

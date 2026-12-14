@@ -708,7 +708,7 @@
           "address": "004066e0"
         }
       ],
-      "namespace": "Game::Main",
+      "namespace": "",
       "calledFunctions": [
         "WinMain",
         "StartDiablo2ServerAsService",
