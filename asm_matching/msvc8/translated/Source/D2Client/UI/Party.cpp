@@ -1314,6 +1314,4 @@ void __stdcall DrawPartyWindow() {
     D2Win::Src::D2WinFont::TextTooltipSetAttributes(D2Lang::StrTable::strtable::GetLocaleString(0x102f), nMouseX, nMouseY, nTooltipFlag, nTooltipFlag2);
 }
 
-static void * keep_0049bb40 = (0 ? (ShowPartyButtonPressed(*(D2UiPartyStrc * *)0, *(int32_t *)0), (void *)0) : (void *)0);
-
 }}} // namespace D2Client::UI::Party
