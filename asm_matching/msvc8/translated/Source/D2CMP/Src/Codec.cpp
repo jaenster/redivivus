@@ -147,7 +147,7 @@ static_assert(sizeof(void*) != 4 || sizeof(D2CodecFrameIterStrc) == 0x3c, "memse
 
 namespace D2CMP { namespace SRC { namespace Codec {
 
-static uint32_t sReadBits(D2CodecBitStateStrc * pBitState, int nNumBits) {
+static inline uint32_t sReadBits(D2CodecBitStateStrc * pBitState, int nNumBits) {
     if (!nNumBits) {
         return 0;
     }
@@ -638,27 +638,6 @@ int __fastcall LoadPaletteFromFile(char * szText, D2CelFileCacheEntryStrc * pCel
     return 1;
 }
 
-// The direction loop reads its fixed-width header fields through this copy of sReadBits: VC8 expands it
-// there (no zero-count test) and calls the out-of-line reader for the table-driven frame fields.
-static D2_FORCEINLINE uint32_t CODEC_ReadBitsInline(D2CodecBitStateStrc * pBitState, int nNumBits) {
-    uint32_t nResult;
-    const int nBitsAvail = 32 - pBitState->nBitOffset;
-    if (nBitsAvail >= nNumBits) {
-      nResult = (*pBitState->pCurWord >> pBitState->nBitOffset) & gaCodecLookupTable[nNumBits];
-      pBitState->nBitOffset += nNumBits;
-      if (pBitState->nBitOffset == 32) {
-        ++pBitState->pCurWord;
-        pBitState->nBitOffset = 0;
-      }
-    } else {
-      nResult = (*pBitState->pCurWord >> pBitState->nBitOffset) & gaCodecLookupTable[nBitsAvail];
-      ++pBitState->pCurWord;
-      pBitState->nBitOffset = nNumBits - nBitsAvail;
-      nResult |= (*pBitState->pCurWord & gaCodecLookupTable[pBitState->nBitOffset]) << nBitsAvail;
-    }
-    return nResult;
-}
-
 // Rounds the bit position up to the next byte. 0060b1d0 is the out-of-line copy, with no callers.
 inline void __fastcall BitStreamAlignToByte(D2CodecBitStateStrc * pBitState) {
     const uint32_t nPos = (pBitState->nBitOffset + 7) & ~7u;
@@ -731,9 +710,9 @@ void * __fastcall DecompressAllFrames(uint32_t * pdwCompressedData, D2PoolManage
     void* pOutBuffer = D2_ALLOC_POOL_AT(pMemory, *pnSize, ".\\SRC\\Codec.cpp", 0x561);
     DC6Block* pOutCursor = (DC6Block*)pOutBuffer;
     for (int nDirection = nStartFrame; nDirection < nEndFrame; ++nDirection) {
-      CODEC_ReadBitsInline(&sBitState, 32);
-      const uint32_t nDirFlags = CODEC_ReadBitsInline(&sBitState, 2);
-      const uint32_t nFieldWidths = CODEC_ReadBitsInline(&sBitState, 28);
+      sReadBits(&sBitState, 32);
+      const uint32_t nDirFlags = sReadBits(&sBitState, 2);
+      const uint32_t nFieldWidths = sReadBits(&sBitState, 28);
       D2CodecFrameComponentStrc* pCompEnd = &gCodecFrameWorkBuffer[aFrameHeaderInfo[3]];
       const int nFlipBits = nFieldWidths & 0xf;
       const int nWidthBits = (nFieldWidths >> 4) & 0xf;
@@ -757,7 +736,7 @@ void * __fastcall DecompressAllFrames(uint32_t * pdwCompressedData, D2PoolManage
         pComp->nEncSize = sReadBits(&sBitState, g_aCodecBitMaskLookupTable[nCodedBits]);
         pComp->pSrcRow = nullptr;
         pComp->nStrideValue0 = 0;
-        pComp->nStride = CODEC_ReadBitsInline(&sBitState, 1);
+        pComp->nStride = sReadBits(&sBitState, 1);
         nOptTotal += nOptBytes;
       }
 
@@ -781,18 +760,18 @@ void * __fastcall DecompressAllFrames(uint32_t * pdwCompressedData, D2PoolManage
       int nEncodingTypeSize = 0;
       int nRawPixelSize = 0;
       if (nDirFlags & 2) {
-        nEqualCellSize = CODEC_ReadBitsInline(&sBitState, 20);
+        nEqualCellSize = sReadBits(&sBitState, 20);
       }
-      const int nPixelMaskSize = CODEC_ReadBitsInline(&sBitState, 20);
+      const int nPixelMaskSize = sReadBits(&sBitState, 20);
       if (nDirFlags & 1) {
-        nEncodingTypeSize = CODEC_ReadBitsInline(&sBitState, 20);
-        nRawPixelSize = CODEC_ReadBitsInline(&sBitState, 20);
+        nEncodingTypeSize = sReadBits(&sBitState, 20);
+        nRawPixelSize = sReadBits(&sBitState, 20);
       }
 
       {
         uint32_t aUsedColourBits[8];
         for (int j = 0; j < (int)_countof(aUsedColourBits); ++j) {
-          aUsedColourBits[j] = CODEC_ReadBitsInline(&sBitState, 32);
+          aUsedColourBits[j] = sReadBits(&sBitState, 32);
         }
         D2CodecPaletteMapStrc sPaletteData;
         BuildInversePaletteFromBitmask(&sPaletteData, aUsedColourBits, &sInversePalette);
