@@ -2258,7 +2258,8 @@ static inline void __stdcall sCalcSubLevelPlacement(int nHeight, int nWidth, D2D
     pOutCoords->nDirection = nDirection;
 }
 
-static BOOL __stdcall Unknown1(void * pFirst, void * pSecond) {
+// Sort test of sFixDrlgLevelForSpiderForest: whether pFirst's y position is greater than pSecond's.
+static inline BOOL __stdcall Unknown1(void * pFirst, void * pSecond) {
     return (uint32_t)(*(int*)((char*)pFirst + 4) > *(int*)((char*)pSecond + 4));
 }
 
@@ -2696,7 +2697,7 @@ retry:
     do {
         bSwapped = 0;
         for (i = 0; i < 2; i++) {
-            if (aSubLevels[i + 1].sCoords.WorldPosition.y > aSubLevels[i].sCoords.WorldPosition.y) {
+            if (Unknown1(&aSubLevels[i + 1], &aSubLevels[i])) {
                 // codegen-chosen: the swap through memcpy keeps VC8 from unrolling the pass loop, as in the original; the outer copies go through the record's address and the middle one through the array
                 D2DrlgSubLevelPlaceStrc* pRecord = &aSubLevels[i];
                 memcpy(&sSwap, pRecord + 1, sizeof(sSwap));
@@ -2900,6 +2901,5 @@ void __fastcall InitAct3OutdoorLevel(D2DrlgLevelStrc * pLevel) {
     BuildTravincal(pLevel);
 }
 
-static void * keep_00677870 = (0 ? (Unknown1(*(void * *)0, *(void * *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Common::Drlg::OutPlace
