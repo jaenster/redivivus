@@ -689,7 +689,7 @@ void __fastcall StopChannelGracefully(int32_t nSoundId, int32_t nFadeTarget, int
 }
 
 // Whether a channel is fading (its argument arrives in eax). Unreferenced in 1.14d.
-static int IsChannelFading(D2SoundChannelStrc * pChannel) {
+static inline int IsChannelFading(D2SoundChannelStrc * pChannel) {
     return pChannel->bFadeActive;
 }
 
@@ -764,7 +764,7 @@ void __fastcall UpdateAllChannels(uint32_t nFrameTime) {
           exit(-1);
         }
         if (pSoundsTxt->Loop && !pSoundsTxt->Duration && !pChannel->bStopFlag) {
-          if (pChannel->bFadeActive) {
+          if (IsChannelFading(pChannel)) {
             pChannel->nPriority = pChannel->nFadeDir;
             pChannel->bFadeActive = 0;
           }
@@ -816,7 +816,7 @@ void __fastcall UpdateAllChannels(uint32_t nFrameTime) {
         }
       }
 
-      if (pChannel->bFadeActive) {
+      if (IsChannelFading(pChannel)) {
         if (nFrameTime > pChannel->nFadeEndTime) {
           pChannel->bFadeActive = 0;
           pChannel->nPriority = pChannel->nFadeDir;
@@ -1016,7 +1016,6 @@ void __fastcall StopUnitSoundByIndex(int32_t nChannelHandle, D2UnitStrc * pUnit,
 
 static void * keep_004b9470 = (0 ? (FreeChannelUnitList(*(D2SoundChannelStrc * *)0), (void *)0) : (void *)0);
 static void * keep_004b9eb0 = (0 ? (PlayRandomSound(), (void *)0) : (void *)0);
-static void * keep_004b9bb0 = (0 ? (IsChannelFading(*(D2SoundChannelStrc * *)0), (void *)0) : (void *)0);
 
 // 1.14d mac: 00095f61
 void __fastcall StopById(int32_t nChannelHandle) {
