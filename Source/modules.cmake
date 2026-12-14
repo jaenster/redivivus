@@ -457,6 +457,7 @@ set(D2_MODULE_D2Glide_UNITS
     Source/D2Glide/Src/glSprite.cpp  # 0050a0c0, 1 run
     Source/D2Glide/Src/glDebugFont.cpp  # 0050b860, 1 run
     Source/D2Glide/Src/glEngine.cpp  # 0050bf50, 1 run
+    Source/D2Glide/Src/glWall.cpp  # 0050c690, 1 run
     Source/D2Glide/Src/glVertex.cpp  # 0050db20, 1 run
     Source/D2Glide/Src/glPerspective.cpp  # 0050dc80, 1 run
     Source/D2Glide/Src/glSmack.cpp  # 0050df10, 1 run
