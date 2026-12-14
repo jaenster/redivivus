@@ -118,7 +118,7 @@ static void __fastcall OnCreateAttachQuests(D2UnknownCreateMonsterStrc * pQuestE
       nBaseId = pMonStats->BaseId;
     }
 
-    switch (D2Common::DATATBLS::MonsterTbls::ValidateClassIdInline(nBaseId)) {
+    switch (D2Common::DATATBLS::MonsterTbls::CheckClassId(nBaseId)) {
       case MonsterUnitDuriel:
         if (nClassId != MonsterUnitUberDuriel) {
           Quests::QUESTS::AttachToUnitByQuestId(pGame, pMonster, QUESTINT_TheSevenTombs);
@@ -130,7 +130,7 @@ static void __fastcall OnCreateAttachQuests(D2UnknownCreateMonsterStrc * pQuestE
         Monsters::InitUmods(pGame, pMonster, 0x12, 1);
         return;
       case MonsterUnitWarrivAct2:
-        Quests::QUESTS::DispatchMonsterCreateToA2Q4(pGame, pRoom, D2Common::Units::GetXPosFromDynamicPathUnit(pMonster), D2Common::Units::GetYPosFromDynamicPathUnit(pMonster), D2Common::DATATBLS::MonsterTbls::ValidateClassIdInline(MonsterUnitWarrivAct2));
+        Quests::QUESTS::DispatchMonsterCreateToA2Q4(pGame, pRoom, D2Common::Units::GetXPosFromDynamicPathUnit(pMonster), D2Common::Units::GetYPosFromDynamicPathUnit(pMonster), D2Common::DATATBLS::MonsterTbls::CheckClassId(MonsterUnitWarrivAct2));
         return;
       case MonsterUnitSummoner:
         Quests::QUESTS::AttachToUnitByQuestId(pGame, pMonster, QUESTINT_TheSummoner);
