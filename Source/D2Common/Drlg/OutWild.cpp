@@ -280,8 +280,8 @@ int __fastcall Unknown1(D2DrlgLevelStrc * pLevel) {
 }
 
 // Outdoor DRLG finalization for a wilderness level (skips eD2LevelId 0x27). Driven by the level data's dwFlags: optionally spawns vertical border presets along the second-to-last grid column (if that column is empty); seed-randomly iterates the grid in row- or column-major order placing corner-fill presets (SpawnCornerFillPreset), halting via Fog ErrorManager if the grid loop completes without success; and finally (flags &0x1c, not &0x40) picks a seed-random edge position and spawns one outdoor level preset (SpawnOutdoorLevelPresetEx), then sets the 0x40 done-flag. Consumes pLevel->sSeed for randomness.
-// codegen-chosen: a forced-inline Blood Moor test with the original's null guard
-static D2_FORCEINLINE int IsBloodMoorLevel(D2DrlgLevelStrc * pLevel) {
+// codegen-chosen: an inline Blood Moor test with the original's null guard
+static inline int IsBloodMoorLevel(D2DrlgLevelStrc * pLevel) {
     if (!pLevel) {
       return 0;
     }
