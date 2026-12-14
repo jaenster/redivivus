@@ -645,6 +645,13 @@ void * __fastcall AllocServerMemory(D2PoolManagerStrc * pPoolManagerStrc, size_t
     return pMemory;
 }
 
+// 1.14d mac: 002f338c
+BOOL __fastcall FreeServerMemory(D2PoolManagerStrc * pPoolManagerStrc, void * pMemoryToFree, char * szFile, int32_t nLine, int32_t nNull) {
+    void* pMemPtr = pMemoryToFree;
+    Memory::Free(gpServerMemHeap ? (D2PoolManagerStrc*)pPoolManagerStrc : nullptr, &pMemPtr, szFile, nLine);
+    return 1;
+}
+
 } // namespace Fog::Memory
 
 namespace Fog {
