@@ -308,7 +308,8 @@ static inline int32_t RoundUpToTextureSize(int32_t nSize) {
     return nSize > 8 ? 0x10 : 8;
 }
 
-static int32_t __stdcall CalcLodLog2(int32_t nValue) {
+// 0050a220 is the out-of-line copy, with no callers; sCalcTextureSize expands it.
+static inline int32_t __stdcall CalcLodLog2(int32_t nValue) {
     if (nValue == 0x100) {
       return 8;
     }
@@ -359,20 +360,7 @@ static void sCalcTextureSize(GlideTexInfoStrc * pTexInfo) {
 
     pTexInfo->nTexHeight = nTexHeightPow2;
     const int nMaxDimPow2 = nTexWidthPow2 > nTexHeightPow2 ? nTexWidthPow2 : nTexHeightPow2;
-    int nLodLevel;
-    if (nMaxDimPow2 == 0x100) {
-      nLodLevel = 8;
-    } else if (nMaxDimPow2 == 0x80) {
-      nLodLevel = 7;
-    } else if (nMaxDimPow2 == 0x40) {
-      nLodLevel = 6;
-    } else if (nMaxDimPow2 == 0x20) {
-      nLodLevel = 5;
-    } else {
-      nLodLevel = nMaxDimPow2 == 0x10 ? 4 : 3;
-    }
-
-    pTexInfo->nLodLevel = nLodLevel;
+    pTexInfo->nLodLevel = CalcLodLog2(nMaxDimPow2);
     if (nTexWidthPow2 == nTexHeightPow2) {
       pTexInfo->nAspect = 0;
     } else if (nTexWidthPow2 < nTexHeightPow2) {
@@ -1124,7 +1112,5 @@ void __stdcall InitSpriteCache() {
       return;
     }
 }
-
-static void * keep_0050a220 = (0 ? (CalcLodLog2(*(int32_t *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Glide::Renderer::Glide
