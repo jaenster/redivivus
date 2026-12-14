@@ -2616,7 +2616,6 @@ BOOL __fastcall CheckNearbyPrisoners(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
     return 0;
 }
 
-static void * keep_00543560 = (0 ? (GetSuperUniqueHcIdx(*(int *)0), (void *)0) : (void *)0);
 
 } // namespace D2Game::Quests::QUESTS
 
