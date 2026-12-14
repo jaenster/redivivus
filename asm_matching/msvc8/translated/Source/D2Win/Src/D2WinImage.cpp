@@ -343,6 +343,4 @@ D2WinImageEx * __fastcall CreateImageEx(int32_t nPosX, int32_t nPosY, int32_t nS
     return pNewImageEx;
 }
 
-static void * keep_004fd5a0 = (0 ? (IsPointInHitArea(*(const D2WinImageHitArea * *)0, *(int *)0, *(int *)0), (void *)0) : (void *)0);
-
 }}} // namespace D2Win::Src::D2WinImage
