@@ -93,6 +93,11 @@ namespace Storm { namespace _3rdparty { namespace zlib { namespace deflate {
 extern const char deflate_copyright[];
 const char deflate_copyright[] = " deflate 1.2.8 Copyright 1995-2013 Jean-loup Gailly and Mark Adler ";
 
+// zlib defines this array inside deflateInit2_, which reads its first character. As C++, VC8 leaves
+// a local array out of the object, and 1.14d has it after the configuration table.
+extern const char my_version[];
+const char my_version[] = "1.2.8";
+
 int __fastcall deflateResetKeep(z_stream * strm) {
     deflate_state *s;
     if (strm == 0 || (*(deflate_state **)&strm->state) == 0 ||
@@ -1405,7 +1410,6 @@ uint32_t __fastcall deflate(z_stream * strm, int32_t flush) {
 int32_t __fastcall deflateInit2_(z_stream * strm, uint32_t level, int32_t method, int32_t windowBits, int32_t memLevel, uint32_t strategy, char * version, int32_t stream_size) {
     deflate_state *s;
     int wrap = 1;
-    static const char my_version[] = "1.2.8";
     unsigned short *overlay;
     /* We overlay pending_buf and d_buf+l_buf. This works since the average
      * output size for (length,distance) codes is <= 24 bits.
