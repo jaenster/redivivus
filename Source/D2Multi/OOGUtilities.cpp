@@ -2371,6 +2371,25 @@ void __stdcall OpenCreateGameDialog() {
     OnPressLevelRestrictionCheckbox(nullptr);
 }
 
+} // namespace D2Multi::OOGUtilities
+
+namespace D2Multi {
+
+// 1.14d mac: 002daa52
+BOOL __stdcall ChatDlgDestroyFormsAndJoinGame(D2ControlMsg * pControlMsg) {
+    ChatDlg::FreeAllForms();
+    OOGUtilities::gpChatFormList = 0x3;
+    OOGUtilities::UIMenuJoinGame();
+    D2Win::Src::D2WinButton::SetPressed(gpLobbyForm0.pCtlLobbyChannelButton, 0);
+    D2Win::Src::D2WinButton::SetPressed(gpLobbyForm0.pCtlLobbyCreateButton, 0);
+    D2Win::Src::D2WinButton::SetPressed(gpLobbyForm0.pCtlLobbyLadderButton, 0);
+    return 1;
+}
+
+} // namespace D2Multi
+
+namespace D2Multi::OOGUtilities {
+
 char * OOGUtilitiesStrChr(uint32_t * szString, int nChar) {
     char* pszFound = strchr((char*)szString, nChar);
     return pszFound;
