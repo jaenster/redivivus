@@ -1512,7 +1512,6 @@ BOOL __fastcall SrvDoFuncRedemption(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2
     return 1;
 }
 
-static void * keep_005cf280 = (0 ? (IsUnitOutsideTown(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
 static void * keep_005cf8a0 = (0 ? (FindChargeTarget(*(::SGAMEDATA * *)0, *(D2UnitStrc * *)0, *(uint32_t *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Game::SKILLS::SkillPal
