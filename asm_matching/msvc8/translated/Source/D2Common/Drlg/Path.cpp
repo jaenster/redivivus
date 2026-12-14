@@ -1270,6 +1270,4 @@ int32_t __fastcall FindPathAStarLocalPool(D2PathTypeArg * pPathTypeArg) {
     return nResult;
 }
 
-static void * keep_0067aea0 = (0 ? (AddNodeToClosedListInline(*(D2DrlgPathSearchCtxStrc * *)0, *(D2DrlgPathNodeStrc * *)0), (void *)0) : (void *)0);
-
 }}} // namespace D2Common::Drlg::Path
