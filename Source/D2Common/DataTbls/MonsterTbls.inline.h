@@ -29,7 +29,7 @@ inline D2MonStatsTxt * __fastcall MonStatsGetLine(int32_t nMonStatsId) {
 }
 #endif // D2_DEFINED_INLINE_00451f80
 
-__attribute__((noinline)) inline D2MonStats2Txt * __fastcall MonStatsGetMonStats2(int32_t nClassId) {
+inline D2MonStats2Txt * __fastcall MonStatsGetMonStats2(int32_t nClassId) {
     if (nClassId >= 0 && nClassId < ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
       int nMonStats2Id;
       nMonStats2Id = (int)ITEMS::Items::sgptDataTable->pTxtMonStats[nClassId].MonStatsEx;

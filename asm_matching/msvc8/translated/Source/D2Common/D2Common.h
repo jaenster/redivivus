@@ -4472,7 +4472,7 @@ int32_t __stdcall CalcVelocity(int32_t nMissileId, int32_t nLevel);
 }}} // namespace D2Common::DATATBLS::MissileTbls
 namespace D2Common { namespace DATATBLS { namespace MonsterTbls {
 inline struct D2MonStatsTxt * __fastcall MonStatsGetLine(int32_t nMonStatsId);
-__declspec(noinline) inline struct D2MonStats2Txt * __fastcall MonStatsGetMonStats2(int32_t nClassId);
+inline struct D2MonStats2Txt * __fastcall MonStatsGetMonStats2(int32_t nClassId);
 inline BOOL __fastcall MonStatsGetFlagsByBitOffset(int32_t nMonStatsId, TxtMonStatsField0x0c nBitOffset);
 inline int32_t __fastcall MonStatsGetBaseId(struct D2UnitStrc * pUnit);
 // The parameter arrives in a whole register; typing it from the single byte the body reads made the decompiler splice the indeterminate upper bytes back in as an uninitialised local, which then indexed an array with garbage in its high bits.
