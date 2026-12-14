@@ -1099,6 +1099,4 @@ int32_t __fastcall unicodeWidth(char * szText, int32_t szSourceFile) {
     return nCount;
 }
 
-static void * keep_00527b00 = (0 ? (sBinarySearchKamap(*(uint16_t *)0), (void *)0) : (void *)0);
-
 }}} // namespace D2Lang::Unicode::UNISYS
