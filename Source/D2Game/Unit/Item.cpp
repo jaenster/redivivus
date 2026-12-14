@@ -441,29 +441,13 @@ BOOL __fastcall HasPendingInventoryUpdates(::SGAMEDATA * pGame, D2UnitStrc * pUn
     return TRUE;
 }
 
-static void __stdcall ClearBodyLocForPendingCmd(D2UnitStrc * pItem) {
-    uint32_t uResult;
-    uResult = D2Common::ITEMS::Items::CheckItemDataD2ItemCmd(pItem, ITEMCMD_BODYLOC_TAKE_ITEM);
-    if (!uResult) {
-      uResult = D2Common::ITEMS::Items::CheckItemDataD2ItemCmd(pItem, ITEMCMD_INVENTORY_SET_ITEM);
-      if (!uResult) {
-        goto LAB_00597ac3;
-      }
+static inline void __stdcall ClearBodyLocForPendingCmd(D2UnitStrc * pItem) {
+    if (D2Common::ITEMS::Items::CheckItemDataD2ItemCmd(pItem, ITEMCMD_BODYLOC_TAKE_ITEM) || D2Common::ITEMS::Items::CheckItemDataD2ItemCmd(pItem, ITEMCMD_INVENTORY_SET_ITEM)) {
+      D2Common::ITEMS::Items::SetBodyLoc(pItem, BODYLOC_NONE);
     }
-
-    D2Common::ITEMS::Items::SetBodyLoc(pItem, BODYLOC_NONE);
-    LAB_00597ac3:
-    uResult = D2Common::ITEMS::Items::CheckItemDataD2ItemCmd(pItem, ITEMCMD_BODYLOC_EXCHANGE_ITEM);
-    if (!uResult) {
-      return;
+    if (D2Common::ITEMS::Items::CheckItemDataD2ItemCmd(pItem, ITEMCMD_BODYLOC_EXCHANGE_ITEM) && D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEMFLAG_TAKEN, 0x180, ".\\INVENTORY\\InvMode.cpp")) {
+      D2Common::ITEMS::Items::SetBodyLoc(pItem, BODYLOC_NONE);
     }
-
-    BOOL bIsTaken = D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEMFLAG_TAKEN, 0x180, ".\\INVENTORY\\InvMode.cpp");
-    if (!bIsTaken) {
-      return;
-    }
-
-    D2Common::ITEMS::Items::SetBodyLoc(pItem, BODYLOC_NONE);
 }
 
 // The flag bit as the original's header getter returns it: a value of its own, tested in a register.
@@ -490,13 +474,7 @@ void __fastcall ProcessInventoryUpdates(::SGAMEDATA * pGame, D2UnitStrc * pUnit)
       if (!pItem) {
         continue;
       }
-      if (D2Common::ITEMS::Items::CheckItemDataD2ItemCmd(pItem, ITEMCMD_BODYLOC_TAKE_ITEM) || D2Common::ITEMS::Items::CheckItemDataD2ItemCmd(pItem, ITEMCMD_INVENTORY_SET_ITEM)) {
-        D2Common::ITEMS::Items::SetBodyLoc(pItem, BODYLOC_NONE);
-      }
-      if (D2Common::ITEMS::Items::CheckItemDataD2ItemCmd(pItem, ITEMCMD_BODYLOC_EXCHANGE_ITEM) && D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEMFLAG_TAKEN, 0x180, ".\\INVENTORY\\InvMode.cpp")) {
-        D2Common::ITEMS::Items::SetBodyLoc(pItem, BODYLOC_NONE);
-      }
-
+      ClearBodyLocForPendingCmd(pItem);
       ClearFlagsAndCommands(pGame, pItem);
       if (FlagBit_D2UnitStrc_eUnitFlagsEx_0(pItem)) {
         D2Common::Units::RefreshInventory(pItem, 0);
@@ -692,6 +670,5 @@ void __fastcall PacketUpdateForClient(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
     sMonsterSendNpcEnchantsToClient(pClient, pUnit);
 }
 
-static void * keep_00597aa0 = (0 ? (ClearBodyLocForPendingCmd(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Game::UNIT
