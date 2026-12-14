@@ -1566,24 +1566,7 @@ BOOL __fastcall LDE5(D2DrlgLevelPlacementStrc * pLevelPlacement) {
     pLevelPlacement->aCurrentDir[pLevelPlacement->nCurrentNode] = pLevelPlacement->aInitialDir[pLevelPlacement->nCurrentNode];
     int nCurrentNode = pLevelPlacement->nCurrentNode;
     D2DrlgCoordsStrc* pCoordsPrev = pLevelPlacement->aCoordsAndSize + pLevelPlacement->pLevelData->aEntry[nCurrentNode].nNodeLevelEntryIdPrev;
-    switch (pLevelPlacement->aCurrentDir[nCurrentNode]) {
-      case 0:
-        pLevelPlacement->aCoordsAndSize[nCurrentNode].WorldPosition.x = pCoordsPrev->WorldPosition.x;
-      pLevelPlacement->aCoordsAndSize[nCurrentNode].WorldPosition.y = pCoordsPrev->WorldSize.y + pCoordsPrev->WorldPosition.y;
-      return 1;
-      case 1:
-        pLevelPlacement->aCoordsAndSize[nCurrentNode].WorldPosition.x = pCoordsPrev->WorldPosition.x - pLevelPlacement->aCoordsAndSize[nCurrentNode].WorldSize.x;
-      pLevelPlacement->aCoordsAndSize[nCurrentNode].WorldPosition.y = pCoordsPrev->WorldPosition.y;
-      return 1;
-      case 2:
-        pLevelPlacement->aCoordsAndSize[nCurrentNode].WorldPosition.x = pCoordsPrev->WorldSize.x - pLevelPlacement->aCoordsAndSize[nCurrentNode].WorldSize.x + pCoordsPrev->WorldPosition.x;
-      pLevelPlacement->aCoordsAndSize[nCurrentNode].WorldPosition.y = pCoordsPrev->WorldPosition.y - pLevelPlacement->aCoordsAndSize[nCurrentNode].WorldSize.y;
-      return 1;
-      case 3:
-        pLevelPlacement->aCoordsAndSize[nCurrentNode].WorldPosition.x = pCoordsPrev->WorldSize.x + pCoordsPrev->WorldPosition.x;
-      pLevelPlacement->aCoordsAndSize[nCurrentNode].WorldPosition.y = pCoordsPrev->WorldSize.y - pLevelPlacement->aCoordsAndSize[nCurrentNode].WorldSize.y + pCoordsPrev->WorldPosition.y;
-    }
-
+    sCalcEdgeBorderCoords(&pLevelPlacement->aCoordsAndSize[nCurrentNode], pCoordsPrev, 0, pLevelPlacement->aCurrentDir[nCurrentNode]);
     return 1;
 }
 
