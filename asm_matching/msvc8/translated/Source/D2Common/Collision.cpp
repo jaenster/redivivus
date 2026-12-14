@@ -297,9 +297,9 @@ static inline BOOL IsUnitTargetable(D2UnitStrc * pUnit) {
 }
 
 // Collision/proximity scan (apparently unreferenced): finds the first unit adjacent to pUnit that satisfies a caller-supplied predicate. Bails unless pUnit's X-size is 1..3. Gets pUnit's room and dynamic-path X/Y, enumerates the adjacent-room list (DrlgRoomGetAdjacentRoomsList), and for each living player/monster or missile in a room near the point computes a size-pair-indexed range test (switch on unitSizeX*3 - 3 + candidateSizeX) between the two units' positions. A candidate in range other than pUnit is passed to pfnCallback with pCallbackParam, and returned if the callback returns nonzero. Returns NULL if none match.
-// codegen-chosen: a range flag per size pair, the position reads as forced-inline helpers, and the
+// codegen-chosen: a range flag per size pair, the position reads as inline helpers, and the
 // box tests reading the scan point back through a volatile access, as the original reloads it
-static D2_FORCEINLINE int COLLISION_GetScanUnitX(D2UnitStrc * pUnit) {
+static inline int COLLISION_GetScanUnitX(D2UnitStrc * pUnit) {
     const eD2UnitType eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       return pUnit->pPath.pStaticPath->nPosX;
@@ -307,7 +307,7 @@ static D2_FORCEINLINE int COLLISION_GetScanUnitX(D2UnitStrc * pUnit) {
     return pUnit->pPath.pDynamicPath ? PATH::DynamicPath::GetXPos(pUnit->pPath.pDynamicPath) : 0;
 }
 
-static D2_FORCEINLINE int COLLISION_GetScanUnitY(D2UnitStrc * pUnit) {
+static inline int COLLISION_GetScanUnitY(D2UnitStrc * pUnit) {
     const eD2UnitType eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       return pUnit->pPath.pStaticPath->nPosY;
