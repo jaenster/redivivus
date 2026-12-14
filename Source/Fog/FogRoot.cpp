@@ -625,6 +625,15 @@ BOOL __fastcall FreeClientMemory(void * pMemoryToFree, char * szFile, int32_t nL
     return 1;
 }
 
+void * __fastcall ReAllocClientMemory(void * pMemory, size_t nSize, char * szFile, int32_t nLine, uint32_t nUnused) {
+    void* pNewMemory = ReAlloc(nullptr, pMemory, nSize, szFile, nLine);
+    if (!pNewMemory) {
+      Src::ErrorManager::ErrorHandler(ERROR_OutOfMemoryError, szFile, nLine, "");
+    }
+
+    return pNewMemory;
+}
+
 } // namespace Fog::Memory
 
 namespace Fog {

@@ -783,45 +783,6 @@
       ]
     },
     {
-      "name": "ReAllocClientMemory",
-      "address": "0040b3f0",
-      "lines": [
-        {
-          "line": 1,
-          "address": "0040b3f0"
-        }
-      ],
-      "namespace": "Fog::Memory",
-      "calledFunctions": [
-        "ReAllocClientMemory",
-        "ReAlloc",
-        "ErrorHandler"
-      ],
-      "dh": "847026d1",
-      "paramStorage": [
-        [
-          "pMemory",
-          "ECX:4"
-        ],
-        [
-          "nSize",
-          "EDX:4"
-        ],
-        [
-          "szFile",
-          "Stack[0x4]:4"
-        ],
-        [
-          "nLine",
-          "Stack[0x8]:4"
-        ],
-        [
-          "nUnused",
-          "Stack[0xc]:4"
-        ]
-      ]
-    },
-    {
       "name": "AllocServerMemory",
       "address": "0040b430",
       "lines": [

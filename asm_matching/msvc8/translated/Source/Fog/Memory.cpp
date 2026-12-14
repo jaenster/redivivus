@@ -885,15 +885,6 @@ void * __fastcall ReAlloc(D2PoolManagerStrc * pMemory, void * pMemoryToRealloc, 
     exit(-1);
 }
 
-void * __fastcall ReAllocClientMemory(void * pMemory, size_t nSize, char * szFile, int32_t nLine, uint32_t nUnused) {
-    void* pNewMemory = ReAlloc(nullptr, pMemory, nSize, szFile, nLine);
-    if (!pNewMemory) {
-      Src::ErrorManager::ErrorHandler(ERROR_OutOfMemoryError, szFile, nLine, "");
-    }
-
-    return pNewMemory;
-}
-
 // Allocates server-side memory from the pool manager. Returns void* to allocated memory. Calls ErrorHandler on allocation failure.
 // 1.14d mac: 002f3348
 void * __fastcall AllocServerMemory(D2PoolManagerStrc * pPoolManagerStrc, size_t nSize, char * szFile, int32_t nLine, int32_t nNull) {
