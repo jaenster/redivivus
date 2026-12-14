@@ -135,6 +135,7 @@
 #include "Source/Storm/StormRoot.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Lang/Unicode/UNISYS.inline.h"
+#include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Headers/D2UnitAccess.h"
 
 
@@ -203,14 +204,6 @@ BOOL __fastcall DrawGroundItemTooltip(int * pnX, int * pnY, int * pnRight, int *
     return TRUE;
 }
 
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_7(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlagsEx >> 7 & 1;
-}
-
 // @sourcefile .\UI\showitems.cpp
 // 1.14d mac: 000dceef
 void __stdcall DrawAltItems() {
@@ -236,7 +229,7 @@ void __stdcall DrawAltItems() {
     BOOL bFoundMatch = FALSE;
     for (uint32_t nRoomIndex = 0; nRoomIndex < nRoomCount; nRoomIndex++) {
       for (D2UnitStrc* pItem = pRoomList[nRoomIndex]->pUnitList; pItem; pItem = pItem->pRoomNext) {
-        if (!FlagBit_D2UnitStrc_eUnitFlagsEx_7(pItem) || UnitGetType(pItem) != UNIT_ITEM || gItemDrawFlags >= 0x20) {
+        if (!D2Common::Units::CheckFlagWithMask(pItem, UNITFLAGEX_ISINLOS) || UnitGetType(pItem) != UNIT_ITEM || gItemDrawFlags >= 0x20) {
           continue;
         }
 
