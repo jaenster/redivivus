@@ -5069,30 +5069,28 @@ void __fastcall CltDoFuncFireWallMaker(D2UnitStrc * pUnit) {
     int32_t nPosX;
     int32_t nY;
     D2SkillArgStrc sSkillArg;
-    int nClassId;
     D2DynamicPathStrc* pSubMissilePath;
     short int wSubMissileRange;
     D2UnitStrc* pOwner = CUnit::MissileGetOwnerUnit(pUnit);
     uint32_t uModulo = D2Common::PATH::Path::Get8FlagsFromDynamicPath(pUnit->pPath.pDynamicPath);
     if (uModulo) {
-      D2MissilesTxt* pMissileTxt;
-      nClassId = UnitGetClass(pUnit);
-      if (nClassId < 0 || nClassId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize || (pMissileTxt = D2Common::ITEMS::Items::sgptDataTable->pTxtMissiles + nClassId , !pMissileTxt) || pMissileTxt->CltSubMissile1 < 0) {
+      D2MissilesTxt* pMissileTxt = D2Common::DATATBLS::MissileTbls::GetMissleByIdInline(UnitGetClass(pUnit));
+      if (!pMissileTxt || pMissileTxt->CltSubMissile1 < 0) {
         RemoveClientSide(pUnit);
         return;
       }
 
       const int nStartX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+      const int nStartY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
       memset(&sSkillArg, 0, sizeof(sSkillArg));
       sSkillArg.nFlags = 0x21;
-      // codegen-chosen: the owner is read back from its frame slot, which leaves a saved register to the start x
-      sSkillArg.pOwner = *(D2UnitStrc* volatile*)&pOwner;
+      sSkillArg.pOwner = pOwner;
       sSkillArg.nX = nStartX;
-      sSkillArg.nY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+      sSkillArg.nY = nStartY;
       sSkillArg.eSkillNo = D2Common::Units::Missile::GetSkillId(pUnit);
       sSkillArg.nSkillLevel = D2Common::Units::Missile::GetLevel(pUnit);
       sSkillArg.nMissileTxtNo = (eMissilesId)pMissileTxt->CltSubMissile1;
-      D2MissilesTxt* pSubMissileTxt = (int)sSkillArg.nMissileTxtNo >= 0 && (int)sSkillArg.nMissileTxtNo < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMissiles + sSkillArg.nMissileTxtNo : nullptr;
+      D2MissilesTxt* pSubMissileTxt = D2Common::DATATBLS::MissileTbls::GetMissleByIdInline(sSkillArg.nMissileTxtNo);
       if (!pSubMissileTxt) {
         RemoveClientSide(pUnit);
         return;
