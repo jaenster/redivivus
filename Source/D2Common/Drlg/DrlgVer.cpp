@@ -274,7 +274,6 @@ void __fastcall GetCoordDiff(D2DrlgVertexStrc * pDrlgVertex, int * pDiffX, int *
     *pDiffY = 1;
 }
 
-static void * keep_0067d030 = (0 ? (MakeVerticesRelative(*(D2DrlgVertexStrc * *)0, *(D2DrlgCoordStrc * *)0), (void *)0) : (void *)0);
 static void * keep_0067ce00 = (0 ? (sSetVertexFlags(*(D2DrlgVertexStrc * *)0, *(int *)0), (void *)0) : (void *)0);
 
 } // namespace D2Common::Drlg::DrlgVer
