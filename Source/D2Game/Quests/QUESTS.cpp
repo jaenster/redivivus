@@ -1359,7 +1359,7 @@ void __fastcall OnGoldenBirdCouncilKilled(::SGAMEDATA * pGameStrc, D2UnitStrc * 
 }
 
 // 1.14d mac: 0021717e
-static void __stdcall sMarkNPCsAsIntroduced(::SGAMEDATA * pGame, int32_t * pNpcIdArray, D2UnitStrc * pUnit, int32_t nNpcIdCount) {
+static inline void __stdcall sMarkNPCsAsIntroduced(::SGAMEDATA * pGame, int32_t * pNpcIdArray, D2UnitStrc * pUnit, int32_t nNpcIdCount) {
     int i;
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
     D2UnitDataPlayerInteractedNPCStrc* pInteractedNPCs = pPlayerData->pInteractedNPCs[pGame->nDifficulty];
@@ -1371,50 +1371,23 @@ static void __stdcall sMarkNPCsAsIntroduced(::SGAMEDATA * pGame, int32_t * pNpcI
 // Marks all NPCs in the destination act as already-introduced (spoken-with) for pUnit when an act transition occurs. Switches on eActNo (ACT_I through ACT_V; ACT_IV is a no-op) and iterates the corresponding NPCINTRO_ListActN table, calling IntroNPCSetSpokenWithNPCIntro2 for each entry. Ensures the player does not see first-meeting NPC intros upon entering the new act.
 // 1.14d mac: 002163d0
 static void sSetActNpcIntroFlags(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eAct eActNo) {
-    D2UnitDataPlayerStrc* pPlayerData;
-    int* pNpcListIter;
-    D2UnitDataPlayerInteractedNPCStrc* pInteractedNPCs;
     switch (eActNo) {
       case ACT_I:
-        pPlayerData = D2Common::Units::GetPlayerData(pUnit);
-      pInteractedNPCs = pPlayerData->pInteractedNPCs[pGame->nDifficulty];
-      pNpcListIter = NPCINTRO_ListAct1;
-      do {
-        PLAYER::PlayerIntro::IntroNPCSetSpokenWithNPCIntro2(pInteractedNPCs, *pNpcListIter);
-        pNpcListIter++;
-      } while ((intptr_t)pNpcListIter < (intptr_t)&NPCINTRO_ListAct1[6]);
+        sMarkNPCsAsIntroduced(pGame, NPCINTRO_ListAct1, pUnit, 6);
 
       return;
       case ACT_II:
-        pPlayerData = D2Common::Units::GetPlayerData(pUnit);
-      pInteractedNPCs = pPlayerData->pInteractedNPCs[pGame->nDifficulty];
-      pNpcListIter = NPCINTRO_ListAct2;
-      do {
-        PLAYER::PlayerIntro::IntroNPCSetSpokenWithNPCIntro2(pInteractedNPCs, *pNpcListIter);
-        pNpcListIter++;
-      } while ((intptr_t)pNpcListIter < (intptr_t)&NPCINTRO_ListAct2[11]);
+        sMarkNPCsAsIntroduced(pGame, NPCINTRO_ListAct2, pUnit, 11);
 
       return;
       case ACT_III:
-        pPlayerData = D2Common::Units::GetPlayerData(pUnit);
-      pInteractedNPCs = pPlayerData->pInteractedNPCs[pGame->nDifficulty];
-      pNpcListIter = NPCINTRO_ListAct3;
-      do {
-        PLAYER::PlayerIntro::IntroNPCSetSpokenWithNPCIntro2(pInteractedNPCs, *pNpcListIter);
-        pNpcListIter++;
-      } while ((intptr_t)pNpcListIter < (intptr_t)&NPCINTRO_ListAct3[7]);
+        sMarkNPCsAsIntroduced(pGame, NPCINTRO_ListAct3, pUnit, 7);
 
       return;
       case ACT_IV:
         return;
       case ACT_V:
-        pPlayerData = D2Common::Units::GetPlayerData(pUnit);
-      pInteractedNPCs = pPlayerData->pInteractedNPCs[pGame->nDifficulty];
-      pNpcListIter = NPCINTRO_ListAct5;
-      do {
-        PLAYER::PlayerIntro::IntroNPCSetSpokenWithNPCIntro2(pInteractedNPCs, *pNpcListIter);
-        pNpcListIter++;
-      } while ((intptr_t)pNpcListIter < (intptr_t)&NPCINTRO_ListAct5[7]);
+        sMarkNPCsAsIntroduced(pGame, NPCINTRO_ListAct5, pUnit, 7);
 
       return;
       default:
@@ -2655,7 +2628,6 @@ BOOL __fastcall CheckNearbyPrisoners(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
 }
 
 static void * keep_00543560 = (0 ? (GetSuperUniqueHcIdx(*(int *)0), (void *)0) : (void *)0);
-static void * keep_00544f60 = (0 ? (sMarkNPCsAsIntroduced(*(::SGAMEDATA * *)0, *(int32_t * *)0, *(D2UnitStrc * *)0, *(int32_t *)0), (void *)0) : (void *)0);
 static void * keep_00545d40 = (0 ? (sInitQuestDataStruct(*(::SGAMEDATA * *)0, *(uint32_t *)0, *(bool *)0, *(D2QuestDataStrc * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Game::Quests::QUESTS
