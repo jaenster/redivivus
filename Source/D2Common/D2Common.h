@@ -4369,7 +4369,7 @@ void __stdcall FreeTables();
 void __stdcall InitTxtFiles(struct D2PoolManagerStrc * pMemory, int32_t nZero2, int32_t bGametypeIsOBNetHost);
 } // namespace D2Common::DATATBLS::DataTbls
 namespace D2Common::DATATBLS::ItemStats {
-__attribute__((noinline)) inline struct D2ItemStatCostTxt * __fastcall ItemStatCostGetLine(eD2UnitStat eUnitStat);
+inline struct D2ItemStatCostTxt * __fastcall ItemStatCostGetLine(eD2UnitStat eUnitStat);
 void __stdcall SetState(struct D2UnitStrc * pUnit, eD2States eState, int32_t bSet);
 // No register arguments: ECX is loaded from pUnit [EBP+8] at 00639df3 before any use (1.14d asm).
 BOOL __stdcall StatsGetState(struct D2UnitStrc * pUnit, eD2States eState);
@@ -5691,7 +5691,7 @@ inline int32_t __fastcall GetSkillParam4(eD2Skills eSkill) {
 namespace D2Common::DATATBLS::ItemStats {
 #ifndef D2_DEFINED_INLINE_0045c4f0
 #define D2_DEFINED_INLINE_0045c4f0
-__attribute__((noinline)) inline D2ItemStatCostTxt * __fastcall ItemStatCostGetLine(eD2UnitStat eUnitStat) {
+inline D2ItemStatCostTxt * __fastcall ItemStatCostGetLine(eD2UnitStat eUnitStat) {
     if ((int)eUnitStat >= 0 && (int)eUnitStat < ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
       return ITEMS::Items::sgptDataTable->pTxtItemStatCost + eUnitStat;
     }
