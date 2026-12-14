@@ -3404,14 +3404,6 @@ uint8_t * __stdcall GetItemColor(D2UnitStrc * pUnit, D2UnitStrc * pItem, char * 
     return nullptr;
 }
 
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_25(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlagsEx >> 25 & 1;
-}
-
 // Returns 1 if pUnit is a valid target for the Imbue quest reward (Charsi). Rejects: NULL (fatal error), gold, monster-dropped items (ITEMFLAG_MONSTER set), non-equippable item types. For equippable items also rejects: non-ethereal throwables, quest items (except "leg"), items with sockets or socket flag, and quality other than normal (not set/unique/magic/rare/crafted/tempered).
 // @sourcefile .\ITEMS\Items.cpp
 // 1.14d mac: 0017533c
@@ -3421,7 +3413,7 @@ BOOL __stdcall IsValidImbumeItem(D2UnitStrc * pUnit) {
       if (!GetBitFieldAnd0x01(nClassId)) {
         return 0;
       }
-      if (!FlagBit_D2UnitStrc_eUnitFlagsEx_25(pUnit) && GetTxtItemTypesThrowable(pUnit)) {
+      if (!Units::CheckFlagWithMask(pUnit, UNITFLAGEX_ISEXPANSION) && GetTxtItemTypesThrowable(pUnit)) {
         return 0;
       }
       if (DATATBLS::ItemTbls::ItemsGetLine(nClassId)->bQuest && GetItemsTxtCode(pUnit) != 0x2067656c) {
