@@ -147,6 +147,17 @@ void __fastcall DeleteFileAThunk(LPCSTR szText) {
     /* LPCSTR lpFileName for DeleteFileA */ DeleteFileA(szText);
 }
 
+// @wasnamed CloseHandle - a function named after the Win32 API it calls, so the body read as infinite
+// recursion (bResult = ::CloseHandle(hObject)).
+// @evidence Whole body is PUSH ECX; CALL dword ptr [0x006cc134]; RET - a one-instruction forward to
+// the imported KERNEL32 CloseHandle. Same failure class as Storm's SetLastError.
+// @abi __fastcall(HANDLE hObject @ECX) -> BOOL.
+// 1.14d mac: 002ef583
+BOOL __fastcall Win32CloseHandle(HANDLE hObject) {
+    BOOL bResult = CloseHandle(hObject);
+    return bResult;
+}
+
 // 1.14d mac: 002ef8fd
 BOOL __stdcall GetUseDirectCommand() {
     return D2Ini_bUseDirect;

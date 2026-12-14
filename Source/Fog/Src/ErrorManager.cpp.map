@@ -338,6 +338,27 @@
       ]
     },
     {
+      "name": "Win32CloseHandle",
+      "address": "004069a0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004069a0"
+        }
+      ],
+      "namespace": "Fog::Source::SFile",
+      "calledFunctions": [
+        "Win32CloseHandle"
+      ],
+      "dh": "c7439be0",
+      "paramStorage": [
+        [
+          "hObject",
+          "ECX:4"
+        ]
+      ]
+    },
+    {
       "name": "GetUseDirectCommand",
       "address": "00406d20",
       "lines": [
