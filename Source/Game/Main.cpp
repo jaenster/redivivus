@@ -1768,7 +1768,9 @@ void __stdcall ErrorManagerServiceControlHandler(int32_t nServiceControl) {
     }
 }
 
-static BOOL OpenDiablo2Service(SC_HANDLE * phSCManager, SC_HANDLE * phService) {
+// Opens the service manager and the DIABLO2SRV service. StartDiablo2ServerAsService
+// expands it; 1.14d keeps the unreferenced out-of-line copy as well.
+static inline BOOL OpenDiablo2Service(SC_HANDLE * phSCManager, SC_HANDLE * phService) {
     *phService = (SC_HANDLE)0x0;
     *phSCManager = (SC_HANDLE)0x0;
     DWORD dwVersion = GetVersion();
@@ -1857,22 +1859,20 @@ void __stdcall ServiceMainCallback(DWORD dwNumServicesArgs, LPSTR * lpServiceArg
 
 BOOL StartDiablo2ServerAsService() {
     SERVICE_TABLE_ENTRYA aServiceTable[2];
-    if (!(GetVersion() & 0x80000000)) {
-      SC_HANDLE hSCManager = OpenSCManagerA((LPCSTR)0x0, (LPCSTR)0x0, 0xf003f);
-      if (hSCManager) {
-        SC_HANDLE hSCObject = OpenServiceA(hSCManager, gszServiceName, 0xf01ff);
-        if (hSCObject) {
-          CloseServiceHandle(hSCObject);
-        }
+    SC_HANDLE hSCManager;
+    SC_HANDLE hSCObject;
+    if (OpenDiablo2Service(&hSCManager, &hSCObject)) {
+      if (hSCObject) {
+        CloseServiceHandle(hSCObject);
+      }
 
-        CloseServiceHandle(hSCManager);
-        if (hSCObject) {
-          aServiceTable[1].lpServiceName = (LPSTR)0x0;
-          aServiceTable[1].lpServiceProc = (LPSERVICE_MAIN_FUNCTIONA)0x0;
-          aServiceTable[0].lpServiceName = gszServiceName;
-          aServiceTable[0].lpServiceProc = (LPSERVICE_MAIN_FUNCTIONA)ServiceMainCallback;
-          return StartServiceCtrlDispatcherA(aServiceTable) != 0;
-        }
+      CloseServiceHandle(hSCManager);
+      if (hSCObject) {
+        aServiceTable[1].lpServiceName = (LPSTR)0x0;
+        aServiceTable[1].lpServiceProc = (LPSERVICE_MAIN_FUNCTIONA)0x0;
+        aServiceTable[0].lpServiceName = gszServiceName;
+        aServiceTable[0].lpServiceProc = (LPSERVICE_MAIN_FUNCTIONA)ServiceMainCallback;
+        return StartServiceCtrlDispatcherA(aServiceTable) != 0;
       }
     }
 
@@ -1898,7 +1898,6 @@ int32_t __stdcall WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lp
     return 0;
 }
 
-static void * keep_00406470 = (0 ? (OpenDiablo2Service(*(SC_HANDLE * *)0, *(SC_HANDLE * *)0), (void *)0) : (void *)0);
 #endif
 
 } // namespace Game::Main
