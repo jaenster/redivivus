@@ -1545,7 +1545,7 @@ static BOOL __stdcall sItemStatCostDescFuncDGrpFunc(D2UnitStrc * pUnit, D2StatLi
     return 1;
 }
 
-static int32_t __stdcall GetBitCount(int32_t nIndex) {
+static inline int32_t __stdcall GetBitCount(int32_t nIndex) {
     if ((uint32_t)nIndex >= 0x40) {
       return 0;
     }
@@ -1990,11 +1990,7 @@ void __fastcall AppendItemBuffText(D2UnitStrc * pUnit, D2UnitStrc * pItem, uint1
       case 2:
         {
           nEquippedSetMask = D2Common::ITEMS::Items::GetEquippedSetItemsMask(pUnit, pItem, 1);
-          if (nEquippedSetMask >= 0x40) {
-            nItemQuality = 0;
-          } else {
-            nItemQuality = gnPopCountBitTable[nEquippedSetMask];
-          }
+          nItemQuality = GetBitCount(nEquippedSetMask);
 
           nSetStateIndex = 0;
           if (nItemQuality - 1 > 0) {
@@ -2214,7 +2210,5 @@ void __fastcall BuildMagicAffixDesc(D2UnitStrc * pUnit, uint16_t * wszText, int3
 
 
 namespace D2Client::UI::SkillDesc {
-
-static void * keep_004e5a10 = (0 ? (GetBitCount(*(int32_t *)0), (void *)0) : (void *)0);
 
 } // namespace D2Client::UI::SkillDesc
