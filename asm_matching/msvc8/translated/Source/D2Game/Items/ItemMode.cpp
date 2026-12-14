@@ -4115,12 +4115,9 @@ BOOL __fastcall Swap2HandItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD nIt
 
     D2UnitStrc* pBodyLocItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, nBodyLoc);
     D2Common::INVENTORY::Inventory::GetCurrentItemOnBodyLocation(pUnit, pInventory, &pBodyLocItem, nBodyLoc);
-    // codegen-chosen: the two failure tests share one block through a goto
-    if (!pBodyLocItem) {
-      goto lFailed;
-    }
-    if (UnitGetMode(pBodyLocItem) != eD2ItemAnimMode_ns::Equipment) {
-lFailed:
+    // codegen-chosen: the equipped test is named before the failure exit
+    const BOOL bEquipped = pBodyLocItem && UnitGetMode(pBodyLocItem) == eD2ItemAnimMode_ns::Equipment;
+    if (!bEquipped) {
       *pbBadParams = 1;
       return 0;
     }
