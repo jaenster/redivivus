@@ -186,5 +186,5 @@ def unplaced(link):
     (link.out / "unused-data.tsv").write_text(
         "tu\tsection\tsize\tnames\n" + "\n".join(removed) + "\n", encoding="utf-8"
     )
-    if len(removed) != 49 or special != ["tree"]:
+    if len(removed) != 50 or special != ["tree"]:
         raise ValueError(f"Unordered data changed: {len(removed)} removed, {special}")
