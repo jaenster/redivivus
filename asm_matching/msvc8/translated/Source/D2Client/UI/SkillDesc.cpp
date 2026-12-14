@@ -1639,7 +1639,7 @@ static BOOL __stdcall sCalcDualWieldDamage(D2UnitStrc * pUnit2, int32_t * pdwPar
 
 
 
-static void __stdcall sCalcDualWieldDmg(D2SkillStrc * pSkill, int32_t * pnValue, D2UnitStrc * pUnit, int32_t * pdwParam1, int32_t * pdwParam2, int32_t * pdwParam3, int32_t pUnit2) {
+static inline void __stdcall sCalcDualWieldDmg(D2SkillStrc * pSkill, int32_t * pnValue, D2UnitStrc * pUnit, int32_t * pdwParam1, int32_t * pdwParam2, int32_t * pdwParam3, int32_t pUnit2) {
     sCalcDualWieldDamage(pUnit, pdwParam1, pdwParam2, nullptr, pdwParam3, pnValue, nullptr, pSkill, CalcAttackRateForWeapon, 0, pUnit2);
 }
 
@@ -1647,7 +1647,7 @@ static void __stdcall sCalcDualWieldDmg(D2SkillStrc * pSkill, int32_t * pnValue,
 void __fastcall CalcDualWieldWithAR(D2UnitStrc * pUnit, D2SkillStrc * pSkill, D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t * pnMinDamage, int32_t * pnMinColor, int32_t * pnMaxDamage, int32_t * pnMaxColor) {
     BOOL bCanDualWield = D2Common::Units::CanDualWield(pUnit);
     if (bCanDualWield) {
-      sCalcDualWieldDamage(pUnit, pnMinDamage, pnMinColor, nullptr, pnMaxDamage, pnMaxColor, nullptr, pSkill, CalcAttackRateForWeapon, 0, nSkillLevel);
+      sCalcDualWieldDmg(pSkill, pnMaxColor, pUnit, pnMinDamage, pnMinColor, pnMaxDamage, nSkillLevel);
       return;
     }
 
@@ -1670,7 +1670,7 @@ void __fastcall CalcDualWieldWithARState(D2UnitStrc * pUnit, D2SkillStrc * pSkil
 
 // 1.14d mac: 000e562b
 void __fastcall CalcDualWieldSimple(D2UnitStrc * pUnit, D2SkillStrc * pSkill, D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t * pnMinDamage, int32_t * pnMinColor, int32_t * pnMaxDamage, int32_t * pnMaxColor) {
-    sCalcDualWieldDamage(pUnit, pnMinDamage, pnMinColor, nullptr, pnMaxDamage, pnMaxColor, nullptr, pSkill, CalcAttackRateForWeapon, 0, nSkillLevel);
+    sCalcDualWieldDmg(pSkill, pnMaxColor, pUnit, pnMinDamage, pnMinColor, pnMaxDamage, nSkillLevel);
     *pnMinDamage = *pnMaxDamage;
     *pnMinColor = *pnMaxColor;
     *pnMaxDamage = 0;
@@ -4490,7 +4490,6 @@ static void * keep_004e7610 = (0 ? (FormatDecimalRange(*(uint16_t * *)0, *(int32
 static void * keep_004e6de0 = (0 ? (sGetSkillLongDescription(*(eD2Skills *)0), (void *)0) : (void *)0);
 static void * keep_004e75b0 = (0 ? (sFormatDamageRangeWithCalc(*(int32_t *)0, *(int32_t *)0, *(int32_t *)0, *(uint16_t * *)0), (void *)0) : (void *)0);
 static void * keep_004e83b0 = (0 ? (AppendLongDescription(*(eD2Skills *)0, *(uint16_t * *)0), (void *)0) : (void *)0);
-static void * keep_004e94e0 = (0 ? (sCalcDualWieldDmg(*(D2SkillStrc * *)0, *(int32_t * *)0, *(D2UnitStrc * *)0, *(int32_t * *)0, *(int32_t * *)0, *(int32_t * *)0, *(int32_t *)0), (void *)0) : (void *)0);
 static void * keep_004ed530 = (0 ? (IsSkillGrantedOnly(*(D2UnitStrc * *)0, *(eD2Skills *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Client::UI::SkillDesc
