@@ -19,13 +19,6 @@
 
 namespace D2CMP {
 
-// 1.14d mac: 00132439
-void __fastcall SpriteCacheLRURemoveCacheEntryCallback(D2LRUCacheNodeStrc * pEntry) {
-    D2CelDataHashEntryStrc* pEntry_00 = (D2CelDataHashEntryStrc*)pEntry->pUserData;
-    pEntry_00->pData = 0;
-    SRC::CelDataHash::GfxRemoveCacheEntry((D2PoolManagerStrc*)gCelDataCacheLru.pAllocator, &gaCelDataHashTable, pEntry_00);
-}
-
 uint32_t __stdcall CelCmpAllocCelListKey(uint32_t nFormat, uint32_t dwNumDirections, void * * ppRawData, int32_t bRawData) {
     if (D2CMP_BITCOUNT(dwNumDirections) != 1) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1ff);

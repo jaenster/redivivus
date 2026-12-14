@@ -257,6 +257,21 @@ void __fastcall ReleaseHashEntry(D2GfxHashEntryStrc * pHashEntry) {
     GfxHash::UnlinkCacheEntry2(gSpriteCacheMemory.pMemory, &gaGfxHashTable, pHashEntry);
 }
 
+} // namespace D2CMP::SRC::SpriteCache
+
+namespace D2CMP {
+
+// 1.14d mac: 00132439
+void __fastcall SpriteCacheLRURemoveCacheEntryCallback(D2LRUCacheNodeStrc * pEntry) {
+    D2CelDataHashEntryStrc* pEntry_00 = (D2CelDataHashEntryStrc*)pEntry->pUserData;
+    pEntry_00->pData = 0;
+    SRC::CelDataHash::GfxRemoveCacheEntry((D2PoolManagerStrc*)gCelDataCacheLru.pAllocator, &gaCelDataHashTable, pEntry_00);
+}
+
+} // namespace D2CMP
+
+namespace D2CMP::SRC::SpriteCache {
+
 char * __stdcall ImageReturnImageExtension(int32_t bUseDcc) {
     char* pszExtension;
     if (!(!bUseDcc || (pszExtension = (char*)gpszExtDcc , !gbUseCompressedData))) {

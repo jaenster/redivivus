@@ -328,6 +328,31 @@
       ]
     },
     {
+      "name": "SpriteCacheLRURemoveCacheEntryCallback",
+      "address": "005fe1d0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005fe1d0"
+        }
+      ],
+      "namespace": "D2CMP",
+      "calledFunctions": [
+        "SpriteCacheLRURemoveCacheEntryCallback",
+        "GfxRemoveCacheEntry"
+      ],
+      "usedTypes": [
+        "D2LRUCacheNodeStrc"
+      ],
+      "dh": "c25deb3f",
+      "paramStorage": [
+        [
+          "pEntry",
+          "ECX:4"
+        ]
+      ]
+    },
+    {
       "name": "ImageReturnImageExtension",
       "address": "005fe1f0",
       "lines": [
