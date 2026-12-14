@@ -1141,3 +1141,191 @@ TEST_CASE("replay: the recorder DLL records what the tree's recorder records") {
     }
 }
 #endif
+
+namespace {
+
+// A mismatch's path with its indices dropped (pGame->pUnitList[1][17]->dwFlags reads
+// pGame->pUnitList[][]->dwFlags): the cause a mismatch belongs to, whichever unit it is on.
+std::string CauseOf(const std::string & sPath) {
+    std::string s;
+    bool bIndex = false;
+    for (char c : sPath) {
+        if (c == '[') {
+            bIndex = true;
+            s += "[]";
+        } else if (c == ']') {
+            bIndex = false;
+        } else if (!bIndex) {
+            s += c;
+        }
+    }
+    return s;
+}
+
+struct Cause {
+    uint32_t nFirstFrame = 0;
+    uint32_t nFrames = 0;
+    uint32_t nLastFrame = 0;
+    std::string sExample;
+};
+
+void Count(std::map<std::string, Cause> & t, const std::string & sKey, uint32_t nFrame, const std::string & sExample) {
+    Cause & c = t[sKey];
+    if (c.nFrames == 0) {
+        c.nFirstFrame = nFrame;
+        c.sExample = sExample;
+    }
+    if (c.nLastFrame != nFrame || c.nFrames == 0) {
+        c.nFrames++;
+    }
+    c.nLastFrame = nFrame;
+}
+
+}  // namespace
+
+// A log recorded from the original 1.14d Game.exe (Charon's replay recorder), named by
+// REDIVIVUS_ORIGINAL_REPLAY; skipped without it. Such logs hold Blizzard's game state and live
+// outside this repository (docs/analysis/integration-phase0/recordings in the workspace).
+//
+// The game is restored from frame zero and every frame is replayed and compared, state and
+// outgoing packets, with no resync: a field that goes wrong stays wrong, and the first frame it
+// shows in is the finding. The frame is fed as SrvProcessAllGames runs it in single player
+// (dwStatsTick 0x400, then ServerGameLoop) and followed by the flush. A packet dequeued in game
+// (form 1 + mode 1) goes in as CCmd::ProcessClientMessage hands it on, minus the server's client
+// table lookup a restored game has no entry in: the client's dwTimeOut from the clock, then
+// HandleIncomingPacketAfterClientCheck on the bytes after the client ID.
+// REDIVIVUS_ORIGINAL_REPLAY_FRAMES limits the frames; REDIVIVUS_ORIGINAL_REPLAY_REPORT names a file
+// for the full report (the mismatches by cause, the first frames in full).
+TEST_CASE("replay: a log recorded from the original Game.exe") {
+    TreeHostScope tHost;
+    const char * szLog = getenv("REDIVIVUS_ORIGINAL_REPLAY");
+    if (!szLog || !*szLog) {
+        MESSAGE("REDIVIVUS_ORIGINAL_REPLAY not set: skipped");
+        return;
+    }
+    const char * szLimit = getenv("REDIVIVUS_ORIGINAL_REPLAY_FRAMES");
+    const uint32_t nLimit = szLimit && *szLimit ? (uint32_t)strtoul(szLimit, nullptr, 10) : 0xffffffffu;
+    Replay::Player p;
+    std::string sError;
+    // Every mismatch is reported, not the first 50 of a frame: one cause must not hide the others.
+    p.tOptions.nMaxReport = 0xffffffffu;
+    REQUIRE_MESSAGE(p.Open(szLog, &sError), sError);
+    std::string sOut = "log " + std::string(szLog) + (p.Truncated() ? " (truncated)" : "") + "\n";
+    sOut += "callbacks: recorded '" + p.Header().Get(Replay::Game::kCallbackTableKey) + "', this build '" +
+        Replay::Game::CallbackTableSlots() + "'\n";
+
+    Session s;
+    s.pGame = EngineTest::CreateGame("replay-original", 0, true, 1);
+    REQUIRE(s.pGame);
+    Replay::Game::EmptyForRestore(s.pGame);
+    const Replay::Game::RestoreReport tRestore = Replay::Game::RestoreFrameZero(p, s.pGame);
+    sOut += "restore:\n" + tRestore.Text();
+    MESSAGE(tRestore.Text());
+    REQUIRE_MESSAGE(tRestore.bOk, tRestore.Text());
+    p.RestoreShared(Replay::Game::FrameGlobals());
+    s.pClient = s.pGame->pClient;
+    REQUIRE_MESSAGE(s.pClient, "the restored game has no client");
+    const uint32_t nClientId = s.pClient->nClientNo;
+
+    const Replay::FrameResult tZero = p.FrameZero(s.pGame, false);
+    sOut += "frame zero against the recording: " + std::to_string(tZero.tState.nFields) + " fields differ" +
+        (tZero.tState.bShape ? ", shape: " + tZero.tState.sShape : std::string()) + "\n" + tZero.Report(40);
+
+    std::map<std::string, Cause> tCauses;
+    std::vector<std::string> aFirst;
+    const std::vector<Replay::SharedGlobal> aShared = Replay::Game::FrameGlobals();
+    Replay::FrameInputs in;
+    uint32_t nFrames = 0, nGreen = 0, nPackets = 0, nSkipped = 0, nFirstRed = 0;
+    while (nFrames < nLimit && p.NextFrame(&in)) {
+        Replay::Game::Network tNet;
+        Replay::Player::SetShared(in.aShared, aShared);
+        for (const Replay::PacketIn & pk : in.aPackets) {
+            Replay::Player::SetShared(pk.aShared, aShared);
+            memcpy(s.aReceive, pk.aBuffer, sizeof(s.aReceive));
+            if (pk.nForm == 2 && pk.nClientId == nClientId) {
+                s.pClient->dwTimeOut = Replay::Clock::TickCount();
+                D2UnitStrc * pUnit = Clients::ClientGetControlUnit(s.pClient, 0);
+                if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER) {
+                    D2Game::PLAYER::PlayerMsg::HandleIncomingPacketAfterClientCheck(s.pGame, pUnit, (char *)s.aReceive + 4, pk.nSize);
+                }
+                nPackets++;
+            } else {
+                nSkipped++;
+                Count(tCauses, "input: packet form " + std::to_string(pk.nForm) + " not fed", in.nGameFrame,
+                    "client " + std::to_string(pk.nClientId) + " size " + std::to_string(pk.nSize));
+            }
+        }
+        s.pGame->dwStatsTick = 0x400;
+        D2Game::GAME::Server::ServerGameLoop(s.pGame);
+        const std::vector<Replay::PacketOut> aOut = s.Flush(tNet);
+        const Replay::FrameResult r = p.EndFrame(s.pGame, aOut, false);
+        nFrames++;
+        if (nFrames % 500 == 0) {
+            fprintf(stderr, "replay: %u frames, %u green\n", nFrames, nGreen);
+        }
+        if (r.Green()) {
+            nGreen++;
+            continue;
+        }
+        if (!nFirstRed) {
+            nFirstRed = r.nGameFrame;
+        }
+        for (const Replay::Mismatch & m : r.tState.aMismatches) {
+            Count(tCauses, "state: " + CauseOf(m.sPath), r.nGameFrame, m.sPath + " recorded " + m.sRecorded + ", live " + m.sLive);
+        }
+        if (r.tState.bShape) {
+            Count(tCauses, "shape: object set or pointer", r.nGameFrame, r.tState.sShape.substr(0, 300));
+        }
+        if (r.nPacketMismatches) {
+            Count(tCauses, "packets out", r.nGameFrame, r.sPacketReport.substr(0, 300));
+        }
+        if (r.nClockMismatches) {
+            Count(tCauses, "clock: read not served in order", r.nGameFrame, r.sClockFirst);
+        }
+        if (r.nClockLeft) {
+            Count(tCauses, "clock: logged read not made", r.nGameFrame, std::to_string(r.nClockLeft) + " left");
+        }
+        if (aFirst.size() < 3) {
+            aFirst.push_back("game frame " + std::to_string(r.nGameFrame) + ":\n" + r.Report(40));
+        }
+    }
+
+    std::vector<std::pair<std::string, Cause>> aCauses(tCauses.begin(), tCauses.end());
+    std::sort(aCauses.begin(), aCauses.end(), [](const auto & a, const auto & b) {
+        return a.second.nFirstFrame != b.second.nFirstFrame ? a.second.nFirstFrame < b.second.nFirstFrame : a.first < b.first;
+    });
+    char szLine[256];
+    snprintf(szLine, sizeof(szLine), "frames %u, green %u, first red game frame %u, packets fed %u, not fed %u\n", nFrames, nGreen,
+        nFirstRed, nPackets, nSkipped);
+    std::string sSummary = szLine;
+    sSummary += "causes (first frame, frames, cause, first example):\n";
+    for (const auto & kv : aCauses) {
+        snprintf(szLine, sizeof(szLine), "  %6u %6u  ", kv.second.nFirstFrame, kv.second.nFrames);
+        sSummary += szLine + kv.first + "\n      " + kv.second.sExample + "\n";
+    }
+    sOut += sSummary;
+    for (const std::string & sFrame : aFirst) {
+        sOut += sFrame;
+    }
+    const char * szReport = getenv("REDIVIVUS_ORIGINAL_REPLAY_REPORT");
+    if (szReport && *szReport) {
+        if (FILE * f = fopen(szReport, "w")) {
+            fwrite(sOut.data(), 1, sOut.size(), f);
+            fclose(f);
+        }
+    }
+    MESSAGE(sSummary);
+    fprintf(stderr, "%s", sSummary.c_str());
+    // The player leaves as Session::Leave has it, by the recorded client ID; after the report,
+    // so a fault in the leave does not take the report with it.
+    if (D2UnitStrc * pUnit = Clients::ClientGetControlUnit(s.pClient, 1)) {
+        D2GamePlayersTest::ClearUnitCollision(pUnit);
+    }
+    Clients::CleanUpClient(s.pGame, nClientId, 0);
+    s.pClient = nullptr;
+    const bool bClosed = EngineTest::CloseGame(s.pGame);
+    s.pGame = nullptr;
+    CHECK(bClosed);
+    CHECK_MESSAGE(tZero.Green(), "frame zero differs from the recording after the restore");
+    CHECK_MESSAGE(nGreen == nFrames, "frames that differ from the recording: " << nFrames - nGreen);
+}
