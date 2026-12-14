@@ -257,16 +257,16 @@ static D2_INLINE D2UnitStrc * __stdcall UnitGetFromClientId(D2UnitStrc * * ppUni
       pCurUnit = pCurUnit->pListNext;
     }
 
-    if (UnitGetType(pCurUnit) == eUnitType) {
-      return pCurUnit;
+    if (UnitGetType(pCurUnit) != eUnitType) {
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5a);
+      exit(-1);
     }
 
-    Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5a);
-    exit(-1);
+    return pCurUnit;
 }
 
 // 1.14d mac: 000fc5ec
-D2UnitStrc * __fastcall UnitGetFromId(int32_t nUnitGUID, eD2UnitType eUnitType) {
+inline D2UnitStrc * __fastcall UnitGetFromId(int32_t nUnitGUID, eD2UnitType eUnitType) {
     D2UnitStrc* pUnit = UnitGetFromClientId(GetServerSideHashTable(eUnitType), nUnitGUID & 0x7f, eUnitType, nUnitGUID);
     return pUnit;
 }
@@ -2637,28 +2637,6 @@ uint32_t __fastcall HitTestScreen(D2UnitStrc * pUnit, int32_t nClickX, int32_t n
     return 0;
 }
 
-// codegen-chosen: a forced-inline twin of UnitGetFromId, which CleanupInventory expands
-static D2_FORCEINLINE D2UnitStrc * UNITS_FindClientSideUnitInline(int32_t nUnitGUID, eD2UnitType eUnitType) {
-    D2UnitStrc* pCurUnit = GetServerSideHashTable(eUnitType)[nUnitGUID & 0x7f];
-    while (true) {
-      if (!pCurUnit) {
-        return nullptr;
-      }
-      if (UnitGetId(pCurUnit) == nUnitGUID) {
-        break;
-      }
-
-      pCurUnit = pCurUnit->pListNext;
-    }
-
-    if (UnitGetType(pCurUnit) != eUnitType) {
-      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5a);
-      exit(-1);
-    }
-
-    return pCurUnit;
-}
-
 // Removes all items from pUnit's inventory: for each item, strips its stats from the owner via RemoveItemStatsFromOwner, then removes it from the server-side hash table. If bCheckInventory!=0, skips items that are genuinely still in the inventory. Halts on type mismatch or broken inventory linkage.
 // 1.14d mac: 0010037c
 void __fastcall FreeInventory(D2UnitStrc * pUnit, int32_t bCheckInventory) {
@@ -2675,7 +2653,7 @@ void __fastcall FreeInventory(D2UnitStrc * pUnit, int32_t bCheckInventory) {
     D2UnitStrc* pEntry = D2Common::INVENTORY::Inventory::GetFirstItem(pInventory);
     while (pEntry) {
       D2UnitStrc* pNext = D2Common::INVENTORY::Inventory::GetNextItem(pEntry);
-      D2UnitStrc* pItem = UNITS_FindClientSideUnitInline(D2Common::INVENTORY::Inventory::ItemGetGUID(pEntry), UNIT_ITEM);
+      D2UnitStrc* pItem = UnitGetFromId(D2Common::INVENTORY::Inventory::ItemGetGUID(pEntry), UNIT_ITEM);
       if (pItem) {
         BOOL bRemove = TRUE;
         if (bCheckInventory) {
