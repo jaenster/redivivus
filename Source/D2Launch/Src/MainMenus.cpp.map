@@ -5714,27 +5714,6 @@
       "dh": "74b03213"
     },
     {
-      "name": "EnterEmailAddressPump",
-      "address": "00436e90",
-      "lines": [
-        {
-          "line": 1,
-          "address": "00436e90"
-        }
-      ],
-      "namespace": "D2Launch::MainMenus",
-      "calledFunctions": [
-        "EnterEmailAddressPump"
-      ],
-      "dh": "8d7ae51d",
-      "paramStorage": [
-        [
-          "nFrameIndex",
-          "Stack[0x4]:4"
-        ]
-      ]
-    },
-    {
       "name": "EnterEmailCallback",
       "address": "00436ea0",
       "lines": [

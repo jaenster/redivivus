@@ -113,6 +113,11 @@ int __stdcall EditboxCallbackMainMenuEnterEmailCleanup(void * pUnknown) {
     return 1;
 }
 
+// 1.14d mac: 002bbb4d
+int __stdcall EnterEmailAddressPump(int nFrameIndex) {
+    return 1;
+}
+
 // 1.14d mac: 002bb344
 int __stdcall BnetConnectionPollCallback(int nFrameIndex) {
     BnetConnectionProgress();

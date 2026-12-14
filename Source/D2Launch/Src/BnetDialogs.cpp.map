@@ -118,6 +118,27 @@
       ]
     },
     {
+      "name": "EnterEmailAddressPump",
+      "address": "00436e90",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00436e90"
+        }
+      ],
+      "namespace": "D2Launch::MainMenus",
+      "calledFunctions": [
+        "EnterEmailAddressPump"
+      ],
+      "dh": "8d7ae51d",
+      "paramStorage": [
+        [
+          "nFrameIndex",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
       "name": "BnetConnectionPollCallback",
       "address": "004374f0",
       "lines": [

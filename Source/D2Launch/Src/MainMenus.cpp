@@ -9143,11 +9143,6 @@ void __stdcall UIMenuEnterEmailAddress() {
     EnterEmailCleanup();
 }
 
-// 1.14d mac: 002bbb4d
-int __stdcall EnterEmailAddressPump(int nFrameIndex) {
-    return 1;
-}
-
 // 1.14d mac: 002bbb57
 BOOL __stdcall EnterEmailCallback() {
     return gbEmailAddressScreenReady;
