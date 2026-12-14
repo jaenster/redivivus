@@ -1343,7 +1343,7 @@ static inline void SetOrientedSizeInline(D2DrlgCoordsStrc * pCoords, int nOrient
 
 // Both pointers are coordinate records: the size goes to +8/+0xc, the position to +0/+4.
 // codegen-chosen: no result and the source record second, so VC8 gives the file-local the original registers
-static void __stdcall sInitRoomCoordsFromTable(D2DrlgCoordsStrc * pOutCoords, D2DrlgCoordsStrc * pSrcCoords, int32_t nDirection, int32_t nTableRow) {
+static inline void __stdcall sInitRoomCoordsFromTable(D2DrlgCoordsStrc * pOutCoords, D2DrlgCoordsStrc * pSrcCoords, int32_t nDirection, int32_t nTableRow) {
     switch (nDirection) {
       case 0:
         pOutCoords->WorldSize.x = 0x40;
@@ -1414,27 +1414,9 @@ BOOL __fastcall OrientedTableLookup(D2DrlgLevelPlacementStrc * pLevelPlacement) 
     int nNodeIdx = pLevelPlacement->nCurrentNode;
     int nPrevNodeIdx = pLevelPlacement->pLevelData->aEntry[nNodeIdx].nNodeLevelEntryIdPrev;
     nCurDir = pLevelPlacement->aCurrentDir[nNodeIdx];
-    // steer-ok: aCurrentDir[prev] is loaded before the switch stores into aCoordsAndSize of the same struct (possible alias), as the asm shows
     int nPrevDir = pLevelPlacement->aCurrentDir[nPrevNodeIdx];
     D2DrlgCoordsStrc* pPrevCoords = &pLevelPlacement->aCoordsAndSize[nPrevNodeIdx];
-    switch (nCurDir) {
-      case 0:
-        {
-          pLevelPlacement->aCoordsAndSize[nNodeIdx].WorldSize.x = 0x40;
-          pLevelPlacement->aCoordsAndSize[nNodeIdx].WorldSize.y = 0xa0;
-          break;
-        }
-      case 1:
-        {
-          pLevelPlacement->aCoordsAndSize[nNodeIdx].WorldSize.x = 0xa0;
-          pLevelPlacement->aCoordsAndSize[nNodeIdx].WorldSize.y = 0x40;
-          break;
-        }
-    }
-
-    nCurDir += nPrevDir * 2;
-    pLevelPlacement->aCoordsAndSize[nNodeIdx].WorldPosition.x = gnDrlgLevelGenerationState[nCurDir * 2] + pPrevCoords->WorldPosition.x;
-    pLevelPlacement->aCoordsAndSize[nNodeIdx].WorldPosition.y = gnDrlgLevelGenerationState[nCurDir * 2 + 1] + pPrevCoords->WorldPosition.y;
+    sInitRoomCoordsFromTable(&pLevelPlacement->aCoordsAndSize[nNodeIdx], pPrevCoords, nCurDir, nPrevDir);
     return 1;
 }
 
@@ -2108,7 +2090,6 @@ BOOL __fastcall FindPathBetweenExits(D2DrlgLevelStrc * pLevel, int32_t nExitInde
 
     return FALSE;
 }
-static void * keep_0067d7e0 = (0 ? (sInitRoomCoordsFromTable(*(D2DrlgCoordsStrc * *)0, *(D2DrlgCoordsStrc * *)0, *(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
 static void * keep_00680950 = (0 ? (sSlideGridNeighborBuffer(*(D2DrlgGridStrc * *)0, *(int32_t *)0, *(int32_t *)0, *(int * *)0), (void *)0) : (void *)0);
 static void * keep_006814e0 = (0 ? (sEstimatePathDistance(*(int *)0, *(int *)0, *(int *)0, *(int *)0), (void *)0) : (void *)0);
 
