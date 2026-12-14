@@ -838,8 +838,9 @@ static void DrawBlizzardWhiteout() {
     D2gfx::D2GFX::DrawSolidRectEx(nLeft, 0, nRight, nBottom, 0xff, DRAW_SOLID);
 }
 
-// WEATHER_GetLevelWeatherFlags (Mac 0006d327): the weather callers of this file expand it; the Mac calls it.
-static inline void WEATHER_GetLevelWeatherFlags(BOOL * pbCanRain, BOOL * pbCanMud) {
+// The weather callers of this file expand it (the Mac calls it, from 0006d327); 00473720 is
+// the out-of-line copy, unreferenced in 1.14d.
+static inline void GetCurrentLevelRainMud(BOOL * pbCanRain, BOOL * pbCanMud) {
     D2UnitStrc* pUnit = UNIT::Player::UnitGetControlUnit();
     *pbCanRain = 0;
     *pbCanMud = 0;
@@ -853,15 +854,11 @@ static inline void WEATHER_GetLevelWeatherFlags(BOOL * pbCanRain, BOOL * pbCanMu
     *pbCanMud = D2Common::DATATBLS::LvlTbls::LevelCanHaveMud(eLevel) != 0;
 }
 
-static void GetCurrentLevelRainMud(BOOL * pbCanRain, BOOL * pbCanMud) {
-    WEATHER_GetLevelWeatherFlags(pbCanRain, pbCanMud);
-}
-
 // 1.14d mac: 0006d327
 uint32_t __stdcall GetCurrentLevelWeatherFlags() {
     BOOL bCanRain;
     BOOL bCanMud;
-    WEATHER_GetLevelWeatherFlags(&bCanRain, &bCanMud);
+    GetCurrentLevelRainMud(&bCanRain, &bCanMud);
     return bCanMud;
 }
 
@@ -918,7 +915,7 @@ static void sUpdateParticleCount(D2SeedStrc * pSeed) {
 void __stdcall OverlayWeather() {
     BOOL bIsRainLevel;
     BOOL bIsMudLevel;
-    WEATHER_GetLevelWeatherFlags(&bIsRainLevel, &bIsMudLevel);
+    GetCurrentLevelRainMud(&bIsRainLevel, &bIsMudLevel);
     D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
     if (!pPlayer) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x573);
@@ -1034,7 +1031,7 @@ uint32_t __stdcall CanHaveRain() {
 
     BOOL bCanRain;
     BOOL bCanMud;
-    WEATHER_GetLevelWeatherFlags(&bCanRain, &bCanMud);
+    GetCurrentLevelRainMud(&bCanRain, &bCanMud);
     return bCanRain;
 }
 
@@ -1193,7 +1190,7 @@ void __stdcall WeatherEffects() {
 
     BOOL bCanRain;
     BOOL bCanMud;
-    WEATHER_GetLevelWeatherFlags(&bCanRain, &bCanMud);
+    GetCurrentLevelRainMud(&bCanRain, &bCanMud);
     if (!bCanRain && WEATHER_bCanRain) {
       if (pEnvironmentParticles->nUsedCount) {
         Fog::Src::DataArrays::InitDataArray(pEnvironmentParticles);
@@ -1251,6 +1248,5 @@ int __fastcall ApproximateDistance(int nDeltaX, int nDeltaY) {
 }
 
 static void * keep_00472530 = (0 ? (SetBlizzardState(*(int *)0), (void *)0) : (void *)0);
-static void * keep_00473720 = (0 ? (GetCurrentLevelRainMud(*(BOOL * *)0, *(BOOL * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Client::Draw::Weather
