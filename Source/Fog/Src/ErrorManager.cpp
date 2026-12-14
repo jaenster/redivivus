@@ -606,6 +606,10 @@ uint32_t * __fastcall Unknown1(uint32_t * pData) {
     return pData;
 }
 
+char * __fastcall Unknown2(char * pPathStorage) {
+    return pPathStorage + 8;
+}
+
 } // namespace Fog::Source::SFile
 namespace Fog::Src::ErrorManager {
 

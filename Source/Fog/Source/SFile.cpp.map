@@ -4,27 +4,6 @@
   "file": "Source/Fog/Source/SFile.cpp",
   "functions": [
     {
-      "name": "Unknown2",
-      "address": "00407270",
-      "lines": [
-        {
-          "line": 1,
-          "address": "00407270"
-        }
-      ],
-      "namespace": "Fog::Source::SFile",
-      "calledFunctions": [
-        "Unknown2"
-      ],
-      "dh": "ce0b356d",
-      "paramStorage": [
-        [
-          "pPathStorage",
-          "ECX:4"
-        ]
-      ]
-    },
-    {
       "name": "Unknown3",
       "address": "00407280",
       "lines": [
