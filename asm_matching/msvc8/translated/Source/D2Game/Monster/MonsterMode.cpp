@@ -1865,4 +1865,37 @@ void __fastcall EndOfFrameAiDispatch(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     D2Game::Monster::MonsterMode::ExecuteLifecycleTransition(pGame, &sModeChange, 1);
 }
 
+// Kills a monster via a system-generated (non-player) kill. Clears the monster's current skill, builds a D2MonsterKillStrc (attacker from GetTargetEx, death anim mode 'e' for ghosts/non-solid else 'd'), and calls ExecuteLifecycleTransition. If the unit is frozen but not in mode-zero-death, returns early; otherwise triggers ExecuteAiFunc to process death AI.
+void __fastcall MonmodeEndTrappedSoulAttack(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+    BOOL bIsModeZeroDeath;
+    D2Common::Units::SetCurrentSkill(pUnit, nullptr);
+    D2ModeChangeStrc sMonsterKill;
+    memset(&sMonsterKill, 0, sizeof(sMonsterKill));
+    sMonsterKill.nUnitMode = eD2MonsterAnimMode_ns::Skill1;
+    sMonsterKill.pUnit = pUnit;
+    int32_t byAnimMode2 = 'd';
+    if (pUnit) {
+      D2MonStats2Txt* pMonStats2;
+      pMonStats2 = D2Common::DATATBLS::MonsterTbls::MonStatsGetMonStats2(UnitGetClass(pUnit));
+      if (pMonStats2 ? (uint32_t)pMonStats2->A1mv[1] & Fog::BitBuffer::gadwBitMasks[0] : 0) {
+        byAnimMode2 = 'e';
+      }
+    }
+
+    sMonsterKill.nAnimatedMode2 = byAnimMode2;
+    sMonsterKill.pTargetUnit = UNIT::SUnit::GetTargetEx(pGame, pUnit);
+    D2Game::Monster::MonsterMode::ExecuteLifecycleTransition(pGame, &sMonsterKill, 1);
+    BOOL eState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_freeze);
+    if (eState) {
+      eState = UnitIsDead(pUnit);
+      if (!eState) {
+        return;
+      }
+    }
+
+    if (pTimerMethods.fpFunctionExByType[2]) {
+      pTimerMethods.fpFunctionExByType[2](pGame, pUnit, 0, 0);
+    }
+}
+
 }}}}} // namespace D2Game::GAME::Event::Dispatch::Monster
