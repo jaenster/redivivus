@@ -350,7 +350,6 @@ set(D2_MODULE_D2Multi_UNITS
     Source/D2Multi/Src/ChatDlg.cpp  # 0043cc30, 16 runs
     Source/D2Multi/OOGUtilities.cpp  # 0043da50, 10 runs
     Source/D2Multi/Src/ComCallback.cpp  # 0043db90, 5 runs
-    Source/D2Multi/D2MultiRoot.cpp  # 0043f970, 6 runs
 )
 
 # D2MCPClient -> Storm (import): 1.13d D2MCPClient import table: 2 symbol(s) from Storm; also in 1.13c, 1.10f

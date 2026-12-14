@@ -2474,6 +2474,21 @@ int __stdcall CheckUsername2(D2ControlMsg * pControlMsg) {
     return 1;
 }
 
+}} // namespace D2Multi::OOGUtilities
+
+namespace D2Multi {
+
+// 1.14d mac: 002d5394
+BOOL __stdcall ChatDlgOpenChatCommandsDialogRestoreFocus(D2ControlMsg * pControlMsg) {
+    OOGUtilities::UIMenuDialogWindowChatCommands();
+    ChatDlg::LauncherRestoreFocusToControl();
+    return 1;
+}
+
+} // namespace D2Multi
+
+namespace D2Multi { namespace OOGUtilities {
+
 // 1.14d mac: 002d577e
 int __stdcall CheckUsername3(D2ControlMsg * pControlMsg) {
     DWORD dwTickNow;
