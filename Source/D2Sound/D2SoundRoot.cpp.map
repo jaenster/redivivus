@@ -4,21 +4,6 @@
   "file": "Source/D2Sound/D2SoundRoot.cpp",
   "functions": [
     {
-      "name": "GetEAXEnabledFlag",
-      "address": "00513ba0",
-      "lines": [
-        {
-          "line": 1,
-          "address": "00513ba0"
-        }
-      ],
-      "namespace": "D2Sound",
-      "calledFunctions": [
-        "GetEAXEnabledFlag"
-      ],
-      "dh": "34cfaa6c"
-    },
-    {
       "name": "ToggleEAXEnvironmentPreset",
       "address": "00513bc0",
       "lines": [

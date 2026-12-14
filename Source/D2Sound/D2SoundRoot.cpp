@@ -12,13 +12,6 @@
 
 namespace D2Sound {
 
-// Not in the 1.14d Mac binary: its only reader, SetEaxRoomLevel, does not read it there.
-#if !(!defined(_WIN32) && D2_MAC_CARBON)
-DWORD __stdcall GetEAXEnabledFlag() {
-    return g_bEAXEnabled;
-}
-#endif
-
 // Toggles EAX environment preset. Sets gpDirectSoundEAXInterface property based on param (1=generic, else=custom -10000 volume). Calls IDirectSound3DListener::Set() with EAX property GUIDs. Returns success flag.
 // 1.14d mac: 002e76fe
 BOOL __fastcall ToggleEAXEnvironmentPreset(int nPresetType) {

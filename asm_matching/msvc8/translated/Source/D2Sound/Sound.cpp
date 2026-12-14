@@ -155,6 +155,13 @@ DWORD __stdcall GetSoundQualityFlag() {
 #endif
 }
 
+// Not in the 1.14d Mac binary: its only reader, SetEaxRoomLevel, does not read it there.
+#if !(!defined(_WIN32) && D2_MAC_CARBON)
+DWORD __stdcall GetEAXEnabledFlag() {
+    return g_bEAXEnabled;
+}
+#endif
+
 // 1.14d mac: 002e76e9
 DWORD __stdcall GetHardwareAccelerationFlag() {
 #if !defined(_WIN32) && D2_MAC_CARBON

@@ -131,6 +131,21 @@
       "dh": "757b8fa6"
     },
     {
+      "name": "GetEAXEnabledFlag",
+      "address": "00513ba0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00513ba0"
+        }
+      ],
+      "namespace": "D2Sound",
+      "calledFunctions": [
+        "GetEAXEnabledFlag"
+      ],
+      "dh": "34cfaa6c"
+    },
+    {
       "name": "GetHardwareAccelerationFlag",
       "address": "00513bb0",
       "lines": [
