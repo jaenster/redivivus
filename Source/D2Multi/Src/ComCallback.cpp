@@ -1899,14 +1899,15 @@ D2ChannelUserStrc * __stdcall CreateChannelUserEntry(char * szUsername, uint32_t
     return pUser;
 }
 
-// Creates the channel user entry for a joining user, as AddChannelUser does. Unreferenced in 1.14d.
-static D2ChannelUserStrc * AddChannelUserEntry(char * szUsername, uint32_t * pCharData, uint32_t dwStatusFlags) {
+// Creates the channel user entry for a joining user, as AddChannelUser does.
+// 00449320 is the out-of-line copy, with no callers; AddChannelUser expands it.
+static inline D2ChannelUserStrc * AddChannelUserEntry(char * szUsername, uint32_t * pCharData, uint32_t dwStatusFlags) {
     return CreateChannelUserEntry(szUsername, pCharData, dwStatusFlags);
 }
 
 // 1.14d mac: 002d585d
 BOOL __fastcall AddChannelUser(uint32_t dwStatusFlags, uint32_t dwCbArg2, uint32_t * pszUsername, uint32_t * pCharData) {
-    CreateChannelUserEntry((char*)pszUsername, pCharData, dwStatusFlags);
+    AddChannelUserEntry((char*)pszUsername, pCharData, dwStatusFlags);
     return 1;
 }
 
@@ -2190,5 +2191,4 @@ int __fastcall COMCALLBACK_CompareUserNames(char * szName1, char * szName2) {
 }
 #endif
 
-static void * keep_00449320 = (0 ? (AddChannelUserEntry(*(char * *)0, *(uint32_t * *)0, *(uint32_t *)0), (void *)0) : (void *)0);
 } // namespace D2Multi::ComCallback
