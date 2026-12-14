@@ -115,6 +115,13 @@ void __fastcall ErrorManagerFCloseFile(D2MPQFileStrc * pMPQFile) {
     Storm::Source::SFile::SFileCloseFile(pMPQFile);
 }
 
+// NOTE: Register params: pFileHandle (ECX): D2MPQFileStrc *, pOutputBuffer (EDX): void *
+// 1.14d mac: 002ef51f
+int __fastcall ErrorManagerFReadFile(D2MPQFileStrc * pFileHandle, void * pOutputBuffer, uint32_t nBytesToRead, uint32_t * pBytesRead, LPOVERLAPPED lpOverlapped, D2StormAsyncCompletionStrc * pCompletion, int dwReadFlags) {
+    int nResult = Storm::Source::SFile::SFileReadFileEx2(pFileHandle, pOutputBuffer, nBytesToRead, pBytesRead, lpOverlapped, dwReadFlags, pCompletion);
+    return nResult;
+}
+
 // 1.14d mac: 002ef8fd
 BOOL __stdcall GetUseDirectCommand() {
     return D2Ini_bUseDirect;

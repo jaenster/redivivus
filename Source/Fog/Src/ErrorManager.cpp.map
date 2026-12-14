@@ -148,6 +148,58 @@
       ]
     },
     {
+      "name": "ErrorManagerFReadFile",
+      "address": "00406900",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00406900"
+        }
+      ],
+      "namespace": "Fog::Source::SFile",
+      "calledFunctions": [
+        "ErrorManagerFReadFile",
+        "SFileReadFileEx2"
+      ],
+      "usedTypes": [
+        "D2MPQFileStrc",
+        "D2StormAsyncCompletionStrc",
+        "LPOVERLAPPED",
+        "uint32_t"
+      ],
+      "dh": "5e1d6bf7",
+      "paramStorage": [
+        [
+          "pFileHandle",
+          "ECX:4"
+        ],
+        [
+          "pOutputBuffer",
+          "EDX:4"
+        ],
+        [
+          "nBytesToRead",
+          "Stack[0x4]:4"
+        ],
+        [
+          "pBytesRead",
+          "Stack[0x8]:4"
+        ],
+        [
+          "lpOverlapped",
+          "Stack[0xc]:4"
+        ],
+        [
+          "pCompletion",
+          "Stack[0x10]:4"
+        ],
+        [
+          "dwReadFlags",
+          "Stack[0x14]:4"
+        ]
+      ]
+    },
+    {
       "name": "GetUseDirectCommand",
       "address": "00406d20",
       "lines": [
