@@ -246,11 +246,11 @@ Source/D2Sound/Sound.cpp	568	MIXED	split: Mac Init CARBON (D2_MAC_CARBON); in th
 Source/D2Sound/Sound.data.h	25	CARBON	Mac: bool externs for 3D/quality/EAX flags (Win32Mac DS shape); Win: BOOL + g_bSoundDriverScanComplete
 Source/D2Sound/Sound.h	20	CARBON	Win32 SDK stand-ins, off where a Win32 layer owns the types (Win32Mac or Win32Posix): fwd-declares WAVEFORMATEX for non-Win non-Mac.
 Source/D2Sound/Sound.h	45	CARBON	Win32 SDK stand-ins, off where a Win32 layer owns the types (Win32Mac or Win32Posix): defines packed WAVEFORMATEX for non-Win non-Mac.
-Source/D2Sound/Src/D2SoundFast.cpp	76	MAC	Mac: SOUND_AMBIENT_ENTRY_COUNT compile-time sizeof (clang folds the count); calls nothing Carbon
-Source/D2Sound/Src/D2SoundFast.cpp	88	MAC	Mac: folded ambient count check in sGetAmbientSoundEntry; Win: runtime count compare; both portable
-Source/D2Sound/Src/D2SoundFast.cpp	137	MAC	Mac: ResetAmbientSoundFlags loop over compile-time count; portable, 1.14d Mac shape
-Source/D2Sound/Src/D2SoundFast.cpp	226	MAC	Mac: PlayNextAmbientSound via PlayMusicFile, rand(); portable 1.14d Mac shape
-Source/D2Sound/Src/D2SoundFast.cpp	403	MAC	SOUND_MIXER_TYPE_COUNT 4 on Mac vs 3: the Mac 'Sound Mixer' pref limit (SRegLoadValue)
+Source/D2Sound/Src/D2SoundStrm.cpp	63	MAC	Mac: SOUND_AMBIENT_ENTRY_COUNT compile-time sizeof (clang folds the count); calls nothing Carbon
+Source/D2Sound/Src/D2SoundStrm.cpp	75	MAC	Mac: folded ambient count check in sGetAmbientSoundEntry; Win: runtime count compare; both portable
+Source/D2Sound/Src/D2SoundStrm.cpp	191	MAC	Mac: ResetAmbientSoundFlags loop over compile-time count; portable, 1.14d Mac shape
+Source/D2Sound/Src/D2SoundStrm.cpp	280	MAC	Mac: PlayNextAmbientSound via PlayMusicFile, rand(); portable 1.14d Mac shape
+Source/D2Sound/Src/D2SoundFast.cpp	56	MAC	SOUND_MIXER_TYPE_COUNT 4 on Mac vs 3: the Mac 'Sound Mixer' pref limit (SRegLoadValue)
 Source/D2Sound/Src/D2SoundSmp.cpp	30	CARBON	static_assert D2SoundSmpStrc 0x58 on Mac vs 0x60: no 3D/EAX pointers, Win32Mac DirectSound shape
 Source/D2Sound/Src/D2SoundSmp.cpp	195	CARBON	Mac: sCreateSoundBuffer without 3D caps/QueryInterface (Win32Mac DS, clang fastcc); Win: QueryInterface/QuerySupport
 Source/D2Sound/Src/D2SoundSmp.cpp	459	CARBON	Win: pDS3DBuffer->SetPosition; Win32Mac DirectSound has no IDirectSound3DBuffer
@@ -261,7 +261,7 @@ Source/D2Sound/Src/D2SoundSmp.cpp	825	CARBON	Win: IDirectSound3DBuffer local; Wi
 Source/D2Sound/Src/D2SoundSmp.cpp	856	CARBON	Mac: SetPan(0x80); Win: SetMaxDistance/SetMinDistance/Set3DPosition (3D buffer absent in Win32Mac)
 Source/D2Sound/Src/D2SoundSmp.cpp	915	CARBON	Mac: Wnd_ReturnZero (Win32Mac IsIconic stub); Win: IsIconic
 Source/D2Sound/Src/D2SoundSmp.cpp	1038	CARBON	Mac: Win32Mac 7-arg CreateThread with thread name; Win: CreateThread
-Source/D2Sound/Src/D2SoundStrm.cpp	9	MAC	Mac: PlayMusicFile, Mac unit placement of the play step; portable SOUNDSMP_* calls only
+Source/D2Sound/Src/D2SoundStrm.cpp	51	MAC	Mac: PlayMusicFile, Mac unit placement of the play step; portable SOUNDSMP_* calls only
 Source/D2Uni/D2Uni.h	14	CARBON	classic PPC Toolbox: EventRecord/Point Mac renderer slots (ProcessEvent, GlobalToLocal)
 Source/D2Uni/Src/dspCore.cpp	19	CARBON	classic PPC: DrawSprocket DSpContext_*, QuickDraw CopyBits
 Source/D2Uni/Src/qdCore.cpp	17	CARBON	classic PPC: QuickDraw/Palette Mgr (ActivatePalette, CopyBits, GetDeviceList, HLock, DisposeWindow)

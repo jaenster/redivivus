@@ -700,7 +700,7 @@ Neither step copies the original Rich block or supplies product IDs.
   the twelve whole-program objects of the record. LIB creates four
   indexed archives. The builder checks each member against the input,
   uses the actual anonymous
-  constructor name in the order file and excludes 21 units with no live
+  constructor name in the order file and excludes 20 units with no live
   payload. [owners.tsv](owners.tsv) groups 17 global data fragments and
   16 template fragments with units in the same modules. The link has the
   512 C++ objects of the record. Nine additional sections or groups from
