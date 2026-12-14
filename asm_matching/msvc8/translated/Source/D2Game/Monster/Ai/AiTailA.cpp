@@ -420,15 +420,13 @@ uint32_t __fastcall CheckSkillAtPosition(::SGAMEDATA * pGame, D2UnitStrc * pUnit
     spawnPoint.x = nTargetX;
     spawnPoint.y = nTargetY;
     D2RoomStrc* pRoom = D2Common::Collision::GetFreeCoordinatesWithNeighboorRooms(D2Common::Units::UnitGetRoom(pUnit), &spawnPoint, D2Common::Units::GetUnitSizeX(pUnit), 0x3c01, 0);
-    // codegen-chosen: the failed checks jump into the last check's return, which the original lays out inline
     if (!pRoom) {
-      goto reflection_failed;
+      return 0;
     }
     if (D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom)) {
-      goto reflection_failed;
+      return 0;
     }
     if (D2Common::Collision::CheckCollisionBlockPlayerType(pRoom, nTargetX, nTargetY, D2Common::PATH::DynamicPath::GetUnitCollisionPattern(pUnit), 0x3c01)) {
-reflection_failed:
       return 0;
     }
 
