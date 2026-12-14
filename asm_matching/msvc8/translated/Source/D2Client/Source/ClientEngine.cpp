@@ -2172,16 +2172,8 @@ D2OverlayTxt * __fastcall OverlayGetLine(int nIndex) {
     return nullptr;
 }
 
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_3(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlagsEx >> 3 & 1;
-}
-
 eD2UnitType __fastcall GetEffectiveUnitType(D2UnitStrc * pUnit) {
-    if (pUnit && !FlagBit_D2UnitStrc_eUnitFlagsEx_3(pUnit)) {
+    if (pUnit && !D2Common::Units::CheckFlagWithMask(pUnit, UNITFLAGEX_ISSHAPESHIFTED)) {
       return UnitGetType(pUnit);
     }
 
@@ -2199,7 +2191,7 @@ eD2UnitType __fastcall GetEffectiveUnitType(D2UnitStrc * pUnit) {
 int __fastcall GetEffectiveAnimMode(D2UnitStrc * pUnit) {
     int nClassId;
     int32_t pnEffectiveAnimMode;
-    if (!FlagBit_D2UnitStrc_eUnitFlagsEx_3(pUnit)) {
+    if (!D2Common::Units::CheckFlagWithMask(pUnit, UNITFLAGEX_ISSHAPESHIFTED)) {
       return D2Common::Units::GetAnimOrSeqMode(pUnit);
     }
 
@@ -2212,7 +2204,7 @@ int __fastcall GetEffectiveAnimMode(D2UnitStrc * pUnit) {
 }
 
 DWORD __fastcall GetEffectiveClassId(D2UnitStrc * pUnit) {
-    if (pUnit && !FlagBit_D2UnitStrc_eUnitFlagsEx_3(pUnit)) {
+    if (pUnit && !D2Common::Units::CheckFlagWithMask(pUnit, UNITFLAGEX_ISSHAPESHIFTED)) {
       return UnitGetClass(pUnit);
     }
 
