@@ -3976,7 +3976,7 @@ BOOL __fastcall RedemptionHitWithMana(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
 }
 
 // 1.14d mac: 001d6d1c
-static void __fastcall PortalArrival(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+static inline void __fastcall PortalArrival(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     D2Common::Units::Missile::SetTargetX(pUnit, 1);
     D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     uint32_t bEveOfDestruction = Quests::QUESTS::CheckIntroductionFlagByInternalQuestId(pGame, QUESTINT_EveOfDestruction);
@@ -3989,21 +3989,11 @@ static void __fastcall PortalArrival(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
 
 // 1.14d mac: 001d63d1
 BOOL __fastcall SrvHitFuncSpawnTyraelAndOpenPortal(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarget) {
-    uint32_t _bQuestFlag;
-    bool bQuestFlag;
-    D2RoomStrc* pRoom;
     if (!pTarget) {
       int32_t nTargetX;
       nTargetX = D2Common::Units::Missile::GetTargetX(pUnit);
       if (!nTargetX) {
-        D2Common::Units::Missile::SetTargetX(pUnit, 1);
-        pRoom = D2Common::Units::UnitGetRoom(pUnit);
-        _bQuestFlag = Quests::QUESTS::CheckIntroductionFlagByInternalQuestId(pGame, QUESTINT_EveOfDestruction);
-        if (_bQuestFlag) {
-          Quests::QUESTS::A5Q6::SpawnTyrael(pGame, pRoom, pUnit);
-        }
-
-        D2Common::DUNGEON::Dungeon::ToggleHasPortalFlagRoom(pRoom, 1);
+        PortalArrival(pGame, pUnit);
       }
     }
 
@@ -6054,19 +6044,10 @@ int __fastcall SrvDoFuncRadamentDeath(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
 
 // 1.14d mac: 001d6286
 int __fastcall SrvDoFuncBaalFxControl(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    uint32_t bIsEveOfDestruction;
     int32_t nCurrentFrame = D2Common::Units::Missile::GetCurrentFrame(pUnit);
     int32_t nHasSpawned = D2Common::Units::Missile::GetTargetX(pUnit);
     if (!nHasSpawned && nCurrentFrame <= 0x64) {
-      D2RoomStrc* pRoom;
-      D2Common::Units::Missile::SetTargetX(pUnit, 1);
-      pRoom = D2Common::Units::UnitGetRoom(pUnit);
-      bIsEveOfDestruction = Quests::QUESTS::CheckIntroductionFlagByInternalQuestId(pGame, QUESTINT_EveOfDestruction);
-      if (bIsEveOfDestruction) {
-        Quests::QUESTS::A5Q6::SpawnTyrael(pGame, pRoom, pUnit);
-      }
-
-      D2Common::DUNGEON::Dungeon::ToggleHasPortalFlagRoom(pRoom, 1);
+      PortalArrival(pGame, pUnit);
     }
 
     int nResult = SrvDoFuncBasicMissile(pGame, pUnit);
@@ -6118,6 +6099,5 @@ BOOL __fastcall SrvHitFuncUnknown4(::SGAMEDATA * pGame, D2UnitStrc * pMissile, D
 }
 
 static void * keep_005a94c0 = (0 ? (sCheckCollisionAtOffset(*(int32_t *)0, *(int32_t *)0, *(int32_t *)0, *(D2RoomStrc * *)0, *(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
-static void * keep_005ad930 = (0 ? (PortalArrival(*(::SGAMEDATA * *)0, *(D2UnitStrc * *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Game::MISSILES::MissilesMode
