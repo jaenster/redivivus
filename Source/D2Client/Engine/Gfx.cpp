@@ -943,17 +943,6 @@ using ::D2Common::Units::GetTypeInline;
 
 using ::D2Common::Units::GetClassIdInline;
 
-// Loads a unit's composite COF for one mode and marks that component loaded.
-static inline BOOL GFX_LoadCompositeModeCof(D2UnitStrc * pUnit, int32_t nMode) {
-    uint8_t* pCofData;
-    if (!sLoadCompositCof(&pCofData, nMode, pUnit)) {
-        return 0;
-    }
-
-    GfxUtil::SetGfxInfoComponent(pUnit, nMode, '\x01');
-    return 1;
-}
-
 // @sourcefile .\ENGINE\Gfx.cpp
 // 1.14d mac: 00069a64
 static uint32_t sLoadMonsterModeCof(D2UnitStrc * pUnit, uint32_t nComponent) {
@@ -1019,7 +1008,9 @@ static uint32_t sLoadObjectModeCof(D2UnitStrc * pUnit, uint32_t nComponent) {
     exit(-1);
 }
 
-static uint32_t sLoadGenericModeCof(D2UnitStrc * pUnit, uint32_t nComponent) {
+// Loads a unit's composite COF for one mode and marks that component loaded. LoadUnitModeCof
+// expands it; 0046ea50 is the out-of-line copy, unreferenced in 1.14d.
+static inline uint32_t sLoadGenericModeCof(D2UnitStrc * pUnit, uint32_t nComponent) {
     uint8_t* nOutCofData;
     uint8_t* bLoaded = sLoadCompositCof(&nOutCofData, nComponent, pUnit);
     if (!bLoaded) {
@@ -2198,7 +2189,7 @@ void __fastcall LoadUnitModeCof(D2UnitStrc * pUnit, int32_t nUnused) {
     D2Common::Skills::GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nSeqMode, ".\\ENGINE\\Gfx.cpp", 0xd17);
     switch (eUnitType) {
       case UNIT_PLAYER:
-        GFX_LoadCompositeModeCof(pUnit, nSeqMode);
+        sLoadGenericModeCof(pUnit, nSeqMode);
         return;
       case UNIT_MONSTER:
         sLoadMonsterModeCofByState(pUnit, nSeqMode);
@@ -3251,7 +3242,6 @@ int __stdcall GetWeatherCurrentTransitionState() {
     return gnWeatherCurrentTransitionState;
 }
 
-static void * keep_0046ea50 = (0 ? (sLoadGenericModeCof(*(D2UnitStrc * *)0, *(uint32_t *)0), (void *)0) : (void *)0);
 static void * keep_0046ea80 = (0 ? (ClearPlayerGfxComponents(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
 static void * keep_0046eaa0 = (0 ? (ClearMonsterGfxComponents(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
 static void * keep_0046eb50 = (0 ? (ClearObjectGfxComponents(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
