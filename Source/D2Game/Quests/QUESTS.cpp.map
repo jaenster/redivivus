@@ -3513,40 +3513,6 @@
           "Stack[0x4]:4"
         ]
       ]
-    },
-    {
-      "name": "sAddPlayerGUIDToTrackingList",
-      "address": "00594700",
-      "lines": [
-        {
-          "line": 1,
-          "address": "00594700"
-        }
-      ],
-      "namespace": "D2Game::Quests::QUESTS",
-      "calledFunctions": [
-        "sAddPlayerGUIDToTrackingList"
-      ],
-      "usedTypes": [
-        "D2QuestDataA1Q5Strc",
-        "int32_t",
-        "uint32_t"
-      ],
-      "dh": "4c8f71a5",
-      "paramStorage": [
-        [
-          "nPlayerGUID",
-          "EDX:4"
-        ],
-        [
-          "bForReward",
-          "Stack[0x4]:4"
-        ],
-        [
-          "pQuestDataEx",
-          "EAX:4"
-        ]
-      ]
     }
   ]
 }

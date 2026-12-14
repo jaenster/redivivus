@@ -2654,26 +2654,9 @@ BOOL __fastcall CheckNearbyPrisoners(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
     return 0;
 }
 
-// Quest item drop and callback functions for A1Q4 (Search for Cain), A1Q5 (Forgotten Tower), and A1Q6 (Sisters to the Slaughter)
-static void __stdcall sAddPlayerGUIDToTrackingList(uint32_t nPlayerGUID, int32_t bForReward, D2QuestDataA1Q5Strc * pQuestDataEx) {
-    if (bForReward) {
-      if (pQuestDataEx->nPlayersForRewardCount < 0xc) {
-        pQuestDataEx->aPlayersForRewardGUIDs[pQuestDataEx->nPlayersForRewardCount] = nPlayerGUID;
-        pQuestDataEx->nPlayersForRewardCount++;
-        return;
-      }
-    } else {
-      if (pQuestDataEx->nPlayersInTowerCount < 0xc) {
-        pQuestDataEx->aPlayersInTowerGUIDs[pQuestDataEx->nPlayersInTowerCount] = nPlayerGUID;
-        pQuestDataEx->nPlayersInTowerCount++;
-      }
-    }
-}
-
 static void * keep_00543560 = (0 ? (GetSuperUniqueHcIdx(*(int *)0), (void *)0) : (void *)0);
 static void * keep_00544f60 = (0 ? (sMarkNPCsAsIntroduced(*(::SGAMEDATA * *)0, *(int32_t * *)0, *(D2UnitStrc * *)0, *(int32_t *)0), (void *)0) : (void *)0);
 static void * keep_00545d40 = (0 ? (sInitQuestDataStruct(*(::SGAMEDATA * *)0, *(uint32_t *)0, *(bool *)0, *(D2QuestDataStrc * *)0), (void *)0) : (void *)0);
-static void * keep_00594700 = (0 ? (sAddPlayerGUIDToTrackingList(*(uint32_t *)0, *(int32_t *)0, *(D2QuestDataA1Q5Strc * *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Game::Quests::QUESTS
 

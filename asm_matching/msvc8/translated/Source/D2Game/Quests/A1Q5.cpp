@@ -30,6 +30,22 @@ typedef BOOL (__fastcall *fpExecuteOnUnitFunction)(::SGAMEDATA * pGame, D2UnitSt
 
 namespace D2Game { namespace Quests { namespace QUESTS { namespace A1Q5 {
 
+// A1Q5 "Forgotten Tower" — adds nPlayerGUID to the reward list (bForReward) or the in-tower list, if it has room.
+static inline void __stdcall sAddPlayerGUIDToTrackingList(uint32_t nPlayerGUID, int32_t bForReward, D2QuestDataA1Q5Strc * pQuestDataEx) {
+    if (bForReward) {
+      if (pQuestDataEx->nPlayersForRewardCount < 0xc) {
+        pQuestDataEx->aPlayersForRewardGUIDs[pQuestDataEx->nPlayersForRewardCount] = nPlayerGUID;
+        pQuestDataEx->nPlayersForRewardCount++;
+        return;
+      }
+    } else {
+      if (pQuestDataEx->nPlayersInTowerCount < 0xc) {
+        pQuestDataEx->aPlayersInTowerGUIDs[pQuestDataEx->nPlayersInTowerCount] = nPlayerGUID;
+        pQuestDataEx->nPlayersInTowerCount++;
+      }
+    }
+}
+
 // A1Q5 "Forgotten Tower" — removes a player from one of two in-quest GUID tracking lists (selected by nListSelector 0/1). Searches the list in nListBase for nPlayerGUID; if found, swaps it with the tail entry and decrements the count. Returns 1 if found+removed, 0 if not present. Used to deregister players who leave or are re-synced.
 // 1.14d mac: 00220e5e
 static BOOL __stdcall sRemovePlayerFromTrackingList(int32_t nListSelector, D2QuestDataA1Q5Strc * nListBase, int32_t nPlayerGUID) {
@@ -220,10 +236,7 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
               }
 
               pQuestSpecific->nPlayersForRewardCount--;
-              if (pQuestSpecific->nPlayersInTowerCount < 0xc) {
-                pQuestSpecific->aPlayersInTowerGUIDs[pQuestSpecific->nPlayersInTowerCount] = nPlayerGuid;
-                pQuestSpecific->nPlayersInTowerCount++;
-              }
+              sAddPlayerGUIDToTrackingList(nPlayerGuid, 0, pQuestSpecific);
               return;
             }
           }
@@ -486,11 +499,7 @@ BOOL __fastcall MarkCompleteForPlayersInTower(::SGAMEDATA * pGame, D2UnitStrc * 
         } else {
           nPlayerGUID = UnitGetId(pUnit);
         }
-        if (pQuestSpecific->nPlayersForRewardCount < 0xc) {
-          pQuestSpecific->aPlayersForRewardGUIDs[pQuestSpecific->nPlayersForRewardCount] = nPlayerGUID;
-          pQuestSpecific->nPlayersForRewardCount++;
-          return 0;
-        }
+        sAddPlayerGUIDToTrackingList(nPlayerGUID, 1, pQuestSpecific);
       }
     } else {
       /* SetQuestState(ForgottenTower, CannotCompleteQuestInGame=0xe) — player NOT
