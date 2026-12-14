@@ -339,7 +339,7 @@ uint8_t __stdcall GetDificulity();
 // Clear in-game UI flags for several UI elements (data_0070f2c4/348/360).
 void __stdcall ClearInGameUIFlags();
 void __stdcall RegisterEventHandlers();
-void __fastcall ExitGame(int32_t nParam);
+void __fastcall ExitGame();
 int32_t __fastcall TimerGetRemaining(int32_t * pTimerStruct);
 uint32_t __fastcall CheckTimerExpired(struct D2ClientTimerStrc * pTimer);
 // Timer helper: checks [start,duration] pair, clears when expired, returns active status.

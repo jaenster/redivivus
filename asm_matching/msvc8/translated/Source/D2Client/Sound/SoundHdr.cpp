@@ -1124,14 +1124,13 @@ void __fastcall ExitGamePlayCutScene(int32_t nCutsceneId) {
     GAME::Msg::D2GSSendCmd(0x48);
     if (gbCutsceneActive) {
       gbCutsceneActive = 0;
-      // codegen-chosen: called without loading its unused argument, as the original does
-      ((void (__fastcall *)())&GAME::Game::ExitGame)();
+      GAME::Game::ExitGame();
     } else if (nCutsceneId == 7) {
 expansion_missing:
       GAME::Game::SetPendingExitCutsceneId(0);
       gbCutsceneActive = 0;
       GAME::Game::SetExitCutscenePlayed();
-      ((void (__fastcall *)())&GAME::Game::ExitGame)();
+      GAME::Game::ExitGame();
     }
 
     D2Win::Src::D2WinArchive::MPQUnloadAllMediaMpqFiles();

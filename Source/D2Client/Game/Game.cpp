@@ -2070,7 +2070,7 @@ void __stdcall RegisterEventHandlers() {
 }
 
 // 1.14d mac: 000716ca
-void __fastcall ExitGame(int32_t nParam) {
+void __fastcall ExitGame() {
     int nMsgArg;
     ClientModeInGame::SetExitVar1(0);
     D2CLIENT_ExitVar2 = 1;
