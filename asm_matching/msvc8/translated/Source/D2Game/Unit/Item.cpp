@@ -544,38 +544,6 @@ static void __stdcall sMonsterSendNpcHealthUpdate(D2ClientStrc * pClient, D2Unit
     GAME::SCmd::SendUnitChange(pClient, '\f', '\x01', GetGUIDInline(pUnit), '\x13', nHitClass, byHpPct);
 }
 
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_8(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlags >> 8 & 1;
-}
-
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_10(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlags >> 10 & 1;
-}
-
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_15(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlags >> 15 & 1;
-}
-
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_11(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlags >> 11 & 1;
-}
-
 using ::D2Common::Units::GetTypeInline;
 
 // The flag bit as the original's header getter returns it: a value of its own, tested in a register.
@@ -585,15 +553,6 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_16(D2UnitStrc * p
         return 0;
     }
     return p->eUnitFlagsEx >> 16 & 1;
-}
-
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-// steer-ok: generated-form FlagBit getter
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_0(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlags >> 0 & 1;
 }
 
 // Server-side per-unit update flush: emits all pending network packets for one unit to one client (pClient) based on the unit's eUnitFlags/eUnitFlagsEx. Sends a 0x15 reassign packet on UNITFLAGEX_TELEPORTED (with current x/y) and refreshes room visibility; flushes monster update (DOUPDATE), queued unit messages, hover text, proxy/merc inventory items (HASINV), sound, NPC health, and (when nIsNew==0) state/overlay/enchant updates. Reads StatesHasAnyGfxFlag / STATLIST_HasChangedStats to decide state/overlay sends, and clears UNITFLAG_MONMODEISCHANGING.
@@ -613,7 +572,7 @@ void __fastcall PacketUpdateForClient(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
         GAME::SCmd::SendWarpXY(pClient, '\x15', GetTypeInline(pUnit), GetGUIDInline(pUnit), wPosX, wPosY, '\x01');
         SUnit::UpdateRoomClientVisibility(pGame, pUnit, nullptr);
       }
-      if (FlagBit_D2UnitStrc_eUnitFlags_0(pUnit)) {
+      if (D2Common::Units::CheckFlags(pUnit, UNITFLAG_DOUPDATE)) {
         D2Game::Monster::MonsterMsg::SendUpdateToClient(pGame, pUnit, pClient);
       }
 
@@ -622,7 +581,7 @@ void __fastcall PacketUpdateForClient(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
 
     SUnitMsg::UnitQueuePacketSend(pUnit, pClient);
     if (pUnit) {
-      if (FlagBit_D2UnitStrc_eUnitFlags_8(pUnit)) {
+      if (D2Common::Units::CheckFlags(pUnit, UNITFLAG_HASTXTMSG)) {
         SUnitMsg::PlayerSendHoverTextToClient(pUnit, pClient);
       }
       if (FlagBit_D2UnitStrc_eUnitFlagsEx_0(pUnit)) {
@@ -645,10 +604,10 @@ void __fastcall PacketUpdateForClient(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
       }
 
       send_sound_and_health:
-      if (FlagBit_D2UnitStrc_eUnitFlags_10(pUnit)) {
+      if (D2Common::Units::CheckFlags(pUnit, UNITFLAG_HASEVENTSOUND)) {
         SUnitMsg::SendSoundPacketToClient(pUnit, pClient);
       }
-      if (FlagBit_D2UnitStrc_eUnitFlags_15(pUnit)) {
+      if (D2Common::Units::CheckFlags(pUnit, UNITFLAG_UPGRLIFENHITCLASS)) {
         sMonsterSendNpcHealthUpdate(pClient, pUnit);
       }
     }
@@ -663,7 +622,7 @@ void __fastcall PacketUpdateForClient(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
     if (nMercType) {
       SUnitMsg::PlayerSendOverlayToClient(pUnit, pClient);
     }
-    if (!(pUnit && FlagBit_D2UnitStrc_eUnitFlags_11(pUnit))) {
+    if (!(pUnit && D2Common::Units::CheckFlags(pUnit, UNITFLAG_SUMMONER))) {
       return;
     }
 
