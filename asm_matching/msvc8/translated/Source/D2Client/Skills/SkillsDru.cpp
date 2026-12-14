@@ -304,4 +304,74 @@ BOOL __fastcall CltDoFuncMultiMissileDirected(D2UnitStrc * pUnit, eD2Skills eSki
     return 1;
 }
 
+// Client-side skill do-function that spawns two missiles (cltmissilea / cltmissileb) with 3D positional offsets derived from aurarangecalc and the first three cltcalc[] entries. After creation, repositions each missile via SetPosVectorShifted and SetOffsetVector to produce the characteristic paired-projectile-with-Z-axis-spread effect. Returns 1 on success, 0 if skill data or coordinates are invalid.
+// 1.14d mac: 0008a265
+BOOL __fastcall CltDoFuncDualMissileWithZ(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+    D2UnitStrc* pMissile;
+    D2SkillArgStrc sSkillArg;
+    int nCoordY;
+    int nCoordX;
+    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    if (!pSkillTxt) {
+      return 0;
+    }
+
+    D2UnitStrc* pUnitSaved = pUnit;
+    int32_t nAuraRange = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->aurarangecalc, eSkill, nSkillLvl);
+    if (nAuraRange <= 0) {
+      return 0;
+    }
+
+    int32_t nCalcA = D2Common::Skills::D2GetSkillCalc(pUnitSaved, pSkillTxt->cltcalc[0], eSkill, nSkillLvl);
+    if (nCalcA <= 0) {
+      return 0;
+    }
+
+    int nCalcB = D2Common::Skills::D2GetSkillCalc(pUnitSaved, pSkillTxt->cltcalc[1], eSkill, nSkillLvl);
+    if (nCalcB <= 0) {
+      return 0;
+    }
+
+    int32_t nAuraRange2 = D2Common::Skills::D2GetSkillCalc(pUnitSaved, pSkillTxt->cltcalc[2], eSkill, nSkillLvl);
+    if (nAuraRange2 <= 0) {
+      return 0;
+    }
+
+    int nOffsetX = nCalcB * nCalcA;
+    int32_t nCalcA2 = nAuraRange2 * nCalcA;
+    BOOL bGotCoords = Skills::GetCooordinates(pUnitSaved, &nCoordX, &nCoordY);
+    if (!bGotCoords) {
+      return 0;
+    }
+
+    memset(&sSkillArg, 0, sizeof(sSkillArg));
+    sSkillArg.pOwner = pUnitSaved;
+    sSkillArg.nFlags = 1;
+    sSkillArg.nX = nCoordX;
+    sSkillArg.nY = nCoordY;
+    sSkillArg.eSkillNo = eSkill;
+    sSkillArg.nSkillLevel = nSkillLvl;
+    int nCalcC = nCalcB;
+    if (pSkillTxt->cltmissile[1] >= 0) {
+      sSkillArg.nMissileTxtNo = (eMissilesId)pSkillTxt->cltmissile[1];
+      pMissile = UNIT::Missile::CreateMissile(&sSkillArg);
+      nCalcC = nCalcB;
+      if (pMissile) {
+        Engine::Particle::SetPosVectorShifted(pMissile, nCalcA2, 0, nOffsetX);
+        nCalcC = nCalcB;
+        Engine::Particle::SetOffsetVector(pMissile, -nAuraRange2, 0, -nCalcB, 1);
+      }
+    }
+    if (pSkillTxt->cltmissile[2] >= 0) {
+      sSkillArg.nMissileTxtNo = (eMissilesId)pSkillTxt->cltmissile[2];
+      pMissile = UNIT::Missile::CreateMissile(&sSkillArg);
+      if (pMissile) {
+        Engine::Particle::SetPosVectorShifted(pMissile, nCalcA2, 0, nOffsetX);
+        Engine::Particle::SetOffsetVector(pMissile, -nAuraRange2, 0, -nCalcC, 1);
+      }
+    }
+
+    return 1;
+}
+
 }} // namespace D2Client::SKILLS
