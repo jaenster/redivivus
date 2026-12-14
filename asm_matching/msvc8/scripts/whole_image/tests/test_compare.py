@@ -639,6 +639,17 @@ class CompareTests(unittest.TestCase):
         table[owner, new] = {"address": "00741d78", "ours_size": "28"}
         self.assertEqual(initialized.addr(owner, new, table, unique, {new: 0x741D74}), (0x741D78, 28))
 
+    def test_generated_names_give_their_address(self):
+        owner = "Source/D2Launch/Src/MainMenus"
+        self.assertEqual(initialized.embedded_address("?INT_0070cb84@@3HA"), 0x70CB84)
+        self.assertEqual(
+            initialized.embedded_address("?gszRegistration_00712b90@LightMap@Draw@D2Client@@3PADA"), 0x712B90
+        )
+        self.assertEqual(initialized.embedded_address("_gaCharTypeFlags"), 0)
+        unique = {"?INT_0070cb84@@3HA": [], "_FLOAT_006d9108": []}
+        self.assertEqual(initialized.addr(owner, "?INT_0070cb84@@3HA", {}, unique, {}), (0x70CB84, 0))
+        self.assertEqual(initialized.addr(owner, "_FLOAT_006d9108", {}, unique, {}, False), (0, 0))
+
     def test_storage_requires_distinct_addresses(self):
         base = zerofill.BSS_START
 

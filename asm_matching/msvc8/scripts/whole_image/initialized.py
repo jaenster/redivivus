@@ -34,7 +34,17 @@ def placements():
 PLACED = placements()
 
 
-def addr(tu, n, table, unique, byname):
+def embedded_address(symbol):
+    """The address a generated name such as INT_0070cb84 carries.
+
+    The data audit pairs such names by the same rule.
+    """
+    name = symbol[1:].split("@", 1)[0] if symbol.startswith("?") else symbol.removeprefix("_")
+    found = re.search(r"_(00[67][0-9a-f]{5}|[67][0-9a-f]{5}|00[89][0-9a-f]{5}|[89][0-9a-f]{5})(?:$|_)", name)
+    return int(found[1], 16) if found else 0
+
+
+def addr(tu, n, table, unique, byname, external=True):
     if (tu, n) in PLACED:
         return PLACED[tu, n]
     row = table.get((tu, n))
@@ -43,6 +53,11 @@ def addr(tu, n, table, unique, byname):
     if row:
         return int(row["address"], 16), int(row["ours_size"])
     a = byname.get(n, 0)
+    if 0x6CC77C <= a < 0x74D000:
+        return a, 0
+    # External names only: the file-static FLOAT_006d9108 of SoundHdr is not
+    # in the image, where a pooled literal holds its value.
+    a = embedded_address(n) if external else 0
     if 0x6CC77C <= a < 0x74D000:
         return a, 0
     return 0, 0
@@ -107,7 +122,7 @@ def pieces(i, tu, b, table, unique, byname):
         for ix, (pos, at, cl, n) in enumerate(vals):
             end = vals[ix + 1][0] if ix + 1 < len(vals) else b.uint(h + 16)
             p = b.uint(h + 20) + pos
-            ad, sz = addr(tu, n, table, unique, byname)
+            ad, sz = addr(tu, n, table, unique, byname, cl == 2)
             yield Part(
                 i, tu, s, n, at, pos, end - pos, name, cm, cl, bytes(b.data[p : p + end - pos]), ad, sz, n
             )

@@ -353,7 +353,7 @@ Each row is a candidate for a later change to the tree.
 | The crashy units | [crashy.py](crashy.py) compiles four units as the tree has them, once as IL for the link and once as ordinary objects, and gives the link the out-of-line inline copies from the ordinary objects so that it can remove them. It changes no source text. | The same as for the copies of inline helpers: the original's compiler never emitted them. The helpers have external linkage only so that this step finds their copies by name. |
 | One type descriptor of the crash reporter | [report.cpp](report.cpp) compiles a class named `crashy::Report`, the name in the original's record. The tree's class is `Fog::_3rdparty::crashy::Report`. | The class under its original name. |
 | Data with no definition in the tree | [records.py](records.py) (ATL parser constants), [metadata.py](metadata.py) and [types.cpp](types.cpp) (type descriptors that the sources name only through `typeid` or a template), and the repeated language name table in [initialized.py](initialized.py). | Definitions beside their neighbors, as was done for the Warden block and the game tables. The language table needs the original's division into source files, [as described below](#data-and-debug-information). |
-| Names and owners | [renames.tsv](renames.tsv) for 58 data symbols that no aligned code names, [owners.tsv](owners.tsv) for 32 global fragments, [sdk-guids.tsv](sdk-guids.tsv) for 84 SDK identifiers and [placements.tsv](placements.tsv) for the 79 definitions that are newer than the data audit, that it lists at another address or under an older decorated name. The run's own function map and datamap supply every other current name. | A data audit made from the tree in each run. Its extents and names come from a Ghidra export, `evidence/dataextent.tsv`, so a definition that no aligned code uses and whose name does not carry its address would still need a row. |
+| Names and owners | [renames.tsv](renames.tsv) for 58 data symbols that no aligned code names, [owners.tsv](owners.tsv) for 32 global fragments, [sdk-guids.tsv](sdk-guids.tsv) for 84 SDK identifiers and [placements.tsv](placements.tsv) for the 45 definitions that are newer than the data audit, that it lists at another address or under an older decorated name, and whose name does not carry their address. The run's own function map and datamap supply every other current name, and an external name such as `INT_0070cb84` gives its own address, as the data audit reads it. | A data audit made from the tree in each run. Its extents and names come from a Ghidra export, `evidence/dataextent.tsv`, so a definition that no aligned code uses and whose name does not carry its address would still need a row. |
 | Link order and addresses of functions, data and zero-filled storage | The function and data maps, applied with `/ORDER` and section names by [layout.py](layout.py), [coff.py](coff.py), [initialized.py](initialized.py), [zerofill.py](zerofill.py), [constants.py](constants.py), [exception_order.py](exception_order.py) and [import_order.py](import_order.py). The ordinary module-order link in `native/` has 7.8% of the file's positions. | The original's object and library order. The record cannot fully identify it. |
 
 ## How to audit the layout
@@ -865,12 +865,14 @@ definitions in the tree: arrays that were declared too short, counts and
 tables that no code reads, and records that a symbol entered part of the
 way through. Each stands beside its neighbors in the unit that owns
 them, or in `Source/globals` where the owner is not known or where a new
-global changes that unit's code. [placements.tsv](placements.tsv) gives
-their addresses, because the data audit predates them. It also gives
-the addresses of 16 older definitions whose decorated names changed after
-the audit, or whose range the audit divides differently. The names of
-the unread ones describe their content or carry their address. What the
-original source called them is unknown.
+global changes that unit's code. The names of the unread ones describe
+their content or carry their address. What the original source called
+them is unknown. An external name that carries the address places its
+definition, as it does in the data audit. [placements.tsv](placements.tsv) gives
+the addresses of the others, because the data audit predates them, and
+of the five whose object is longer than the original's range. It also
+gives the addresses of 16 older definitions whose decorated names
+changed after the audit, or whose range the audit divides differently.
 
 The five 256-entry tables at `007420d8` are written out in
 `Source/D2CMP/Draw.cpp`. Sixteen to nineteen control points per table
