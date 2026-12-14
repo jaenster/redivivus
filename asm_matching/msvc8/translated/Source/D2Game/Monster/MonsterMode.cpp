@@ -47,6 +47,7 @@
 #include "Source/D2Game/Items/Items/Drop.h"
 #include "Source/D2Game/Monster/Ai/AI.h"
 #include "Source/D2Game/Monster/Monster.h"
+#include "Source/D2Game/Monster/MonsterAI.h"
 #include "Source/D2Game/Monster/MonsterRegion.h"
 #include "Source/D2Game/Monster/Monsters.h"
 #include "Source/D2Game/Quests/QUESTS.h"
@@ -1707,6 +1708,11 @@ void __fastcall MonmodeUpdateHoverTextExpiry(::SGAMEDATA * pGame, D2UnitStrc * p
     }
 
     SetEvent(pGame, pUnit, 6, nExpireFrame, 0, 0);
+}
+
+// 1.14d mac: 001dbd60
+void __fastcall AiClearSwitchAiTargetParamsCallback(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nArg1, int32_t nArg2) {
+    D2Game::Monster::MonsterAI::AiClearSwitchAiTargetParams(pUnit);
 }
 
 }}}}} // namespace D2Game::GAME::Event::Dispatch::Monster

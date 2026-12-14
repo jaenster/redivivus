@@ -111,11 +111,6 @@
 
 namespace D2Game::GAME::Event::Dispatch::Monster {
 
-// 1.14d mac: 001dbd60
-void __fastcall AiClearSwitchAiTargetParamsCallback(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nArg1, int32_t nArg2) {
-    D2Game::Monster::MonsterAI::AiClearSwitchAiTargetParams(pUnit);
-}
-
 // Server-side monster timer-event dispatcher. Routes a fired timer event (eTimerType) to the appropriate handler in pTimerMethods.fpFunctionExByType[]. For freeze-sensitive event types (STATREGEN, TRAP, ACTIVESTATE, PERIODICSKILLS, REMOVESTATE), dispatches unconditionally. For all other types, first checks that the monster is not frozen (STATE_freeze) or is in mode-zero-death before dispatching. Events beyond UNITEVENTCALLBACK_REMOVESKILLCOOLDOWN are silently ignored.
 // 1.14d mac: 001db9ff
 D2_INLINE void __fastcall DefaultCallback(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2TimerTypeDWORD eTimerType, int32_t nArg1, int32_t nArg2) {
