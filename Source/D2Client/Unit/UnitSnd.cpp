@@ -3341,7 +3341,7 @@ void __fastcall PlayUnitFootstepSound(D2UnitStrc * pUnit) {
     sSetSfxStepTicks(nRecordingIdx, pUnit);
 }
 
-static int GetNeutralSound(D2UnitStrc * pUnit) {
+static inline int GetNeutralSound(D2UnitStrc * pUnit) {
     D2MonSoundsTxt* pMonSoundsTxt = sTxtGetSoundIdLineFromUnit(pUnit);
     if (!pMonSoundsTxt) {
       return 0;
@@ -3621,12 +3621,7 @@ void __fastcall UpdateUnitSfxOnModeChange(D2UnitStrc * pUnit) {
       return;
     }
 
-    D2MonSoundsTxt* pMonSoundsLine2 = sTxtGetSoundIdLineFromUnit(pUnit);
-    if (!pMonSoundsLine2) {
-      eNeutralSound = SOUND_NONE;
-    } else {
-      eNeutralSound = pMonSoundsLine2->Neutral;
-    }
+    eNeutralSound = (eD2Sounds)GetNeutralSound(pUnit);
 
     nCurrentTick = GAME::Game::GnRecordingIndex();
     uint32_t nNeuTime = pMonSoundsLine->NeuTime;
@@ -4529,7 +4524,6 @@ void __fastcall DispatchModeChangeSound(D2UnitStrc * pUnit, int32_t nAnimMode, i
     PlayAttackSound(pUnit, nAttackMode, 1);
 }
 
-static void * keep_004cb170 = (0 ? (GetNeutralSound(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
 static void * keep_004cb180 = (0 ? (GetTauntSound(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
 static void * keep_004cc250 = (0 ? (IsLevelInMusicSet(*(int * *)0, *(eD2LevelId *)0), (void *)0) : (void *)0);
 
