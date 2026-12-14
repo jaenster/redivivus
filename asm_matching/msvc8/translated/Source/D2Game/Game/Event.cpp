@@ -678,7 +678,6 @@ void __fastcall SetEventMapReveal(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Ti
     sSetEventInternal(pGame, pUnit, eTimerType, nFrame, fpFunction, nArg1, nArg2);
 }
 
-static void * keep_00540b70 = (0 ? (sGetDispatchBucketForFrame(*(eD2UnitType *)0, *(uint32_t *)0, *(::SGAMEDATA * *)0), (void *)0) : (void *)0);
 static void * keep_00540ca0 = (0 ? (ReturnTimerToPool(*(D2TimerQueueStrc * *)0, *(D2TimerStrc * *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Game::GAME::Event
