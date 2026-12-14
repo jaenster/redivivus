@@ -875,7 +875,7 @@ static inline D2SpriteCacheEntryStrc * __fastcall AddToLRU(D2GfxMemoryStrc * pGf
 }
 
 // Unlinks and returns the head of the free list; NULL when it is empty or its head is in use. Unreferenced in 1.14d.
-static D2SpriteCacheEntryStrc * PopFreeHead(D2GfxMemoryStrc * pGfxMemory) {
+static inline D2SpriteCacheEntryStrc * PopFreeHead(D2GfxMemoryStrc * pGfxMemory) {
     D2SpriteCacheEntryStrc* pEntry = pGfxMemory->pFreeHead;
     if (!pEntry) {
       return nullptr;
@@ -1037,27 +1037,10 @@ void __stdcall CancelPendingLoads() {
 }
 
 static D2SpriteCacheEntryStrc * __stdcall sQuery(int32_t nSize, int32_t bPriority, D2GfxMemoryStrc * pGfxMemory) {
-    D2SpriteCacheEntryStrc* nNextNode;
     D2SpriteCacheEntryStrc* nEntry = 0;
     EnterCriticalSection(&pGfxMemory->lpCriticalSection);
     if (pGfxMemory->nCounter != 0x1400 && pGfxMemory->nUsedMemory + nSize <= pGfxMemory->pMaxMemory) {
-      nEntry = pGfxMemory->pFreeHead;
-      if (!nEntry) {
-        nEntry = 0;
-      } else if (nEntry->dwFlags & 2) {
-        nEntry = 0;
-      } else {
-        nNextNode = nEntry->pNext;
-        pGfxMemory->pFreeHead = nNextNode;
-        if (nNextNode) {
-          nNextNode->pPrev = 0;
-        } else {
-          pGfxMemory->pFreeTail = 0;
-        }
-
-        nEntry->pNext = 0;
-        nEntry->pPrev = 0;
-      }
+      nEntry = PopFreeHead(pGfxMemory);
 
       sEvictOldest(bPriority, pGfxMemory, nEntry);
       if (!nEntry) {
@@ -1973,7 +1956,6 @@ BOOL __stdcall PrecacheSpriteSync(D2GfxDataStrc * pGfxData) {
 }
 
 static void * keep_005ff0d0 = (0 ? (AppendToFreeTail(*(D2GfxMemoryStrc * *)0, *(D2SpriteCacheEntryStrc * *)0), (void *)0) : (void *)0);
-static void * keep_005ff170 = (0 ? (PopFreeHead(*(D2GfxMemoryStrc * *)0), (void *)0) : (void *)0);
 } // namespace D2CMP::SRC::SpriteCache
 #if !defined(_WIN32) && D2_MAC_CARBON
 
