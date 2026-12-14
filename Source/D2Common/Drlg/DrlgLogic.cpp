@@ -632,7 +632,6 @@ void __fastcall BuildRoomCoordList(D2RoomExStrc * pRoomEx, D2DrlgGridStrc * nOri
 }
 
 static void * keep_0066c6a0 = (0 ? (sAllocEmptyRoomCoordList(*(D2PoolManagerStrc * *)0, *(D2DrlgCoordListStrc * *)0, *(int32_t *)0), (void *)0) : (void *)0);
-static void * keep_0066cda0 = (0 ? (GetRoomCoordListAt(*(D2RoomExStrc * *)0, *(int *)0, *(int *)0), (void *)0) : (void *)0);
 static void * keep_0066cde0 = (0 ? (GetRoomCoordIndexAt(*(D2RoomExStrc * *)0, *(int *)0, *(int *)0), (void *)0) : (void *)0);
 
 } // namespace D2Common::Drlg::DrlgLogic
