@@ -1222,6 +1222,20 @@ D2ParsedTreasureClassStrc * __stdcall TcGetParsedTreasureClassByLevel(uint16_t n
     return nullptr;
 }
 
+}}} // namespace D2Common::DATATBLS::MonsterTbls
+
+// Items' Unknown3 keeps its name and namespace; nothing calls it, and its address lies
+// between TcGetParsedTreasureClassByLevel and GetChestTreasureClass.
+namespace D2Common { namespace ITEMS { namespace Items {
+
+BOOL __stdcall Unknown3(D2UnitStrc * pUnit, D2UnitStrc * pItem) {
+    return 0;
+}
+
+}}} // namespace D2Common::ITEMS::Items
+
+namespace D2Common { namespace DATATBLS { namespace MonsterTbls {
+
 // 1.14d mac: 0014843a
 D2ParsedTreasureClassStrc * __stdcall GetChestTreasureClass(int32_t nDifficulty, int32_t nAct, int32_t nTier) {
     const int32_t nDiff = nDifficulty <= 0 ? 0 : nDifficulty;

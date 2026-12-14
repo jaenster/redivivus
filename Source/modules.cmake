@@ -824,7 +824,7 @@ set(D2_MODULE_D2Common_UNITS
     Source/D2Common/Logging/Logging.cpp  # 00624700, 2 runs
     Source/D2Common/Src/LogManager.cpp  # 00624b50, 1 run
     Source/D2Common/Stats/StatsEx.cpp  # 00624b90, 1 run
-    Source/D2Common/Items/Items.cpp  # 00627c20, 5 runs
+    Source/D2Common/Items/Items.cpp  # 00627c20, 4 runs
     Source/D2Common/DataTbls/ItemTbls.cpp  # 006314a0, 3 runs
     Source/D2Common/DataTbls/ItemStats.cpp  # 00639db0, 1 run
     Source/D2Common/Monsters/MONSTERS.cpp  # 0063db80, 3 runs
@@ -840,7 +840,7 @@ set(D2_MODULE_D2Common_UNITS
     Source/D2Common/Collisn/Collisn.cpp  # 0064c4c0, 2 runs
     Source/D2Common/Composit/Composit.cpp  # 0064efe0, 1 run
     Source/D2Common/Path/Step.cpp  # 0064fad0, 1 run
-    Source/D2Common/DataTbls/MonsterTbls.cpp  # 00650eb0, 2 runs
+    Source/D2Common/DataTbls/MonsterTbls.cpp  # 00650eb0, 1 run
     Source/D2Common/Units/UnitFinds.cpp  # 0065a590, 1 run
     Source/D2Common/DataTbls/TokTbls.cpp  # 0065adc0, 2 runs
     Source/D2Common/DataTbls/InvTbls.cpp  # 0065b660, 1 run

@@ -5986,10 +5986,6 @@ BOOL __stdcall Unknown2(D2UnitStrc * pUnit, D2UnitStrc * pItem) {
     return 0;
 }
 
-BOOL __stdcall Unknown3(D2UnitStrc * pUnit, D2UnitStrc * pItem) {
-    return 0;
-}
-
 BOOL __stdcall Unknown4(D2UnitStrc * pUnit, D2UnitStrc * pItem) {
     return 0;
 }

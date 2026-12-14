@@ -1062,6 +1062,34 @@
       ]
     },
     {
+      "name": "Unknown3",
+      "address": "00654e70",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00654e70"
+        }
+      ],
+      "namespace": "D2Common::ITEMS::Items",
+      "calledFunctions": [
+        "Unknown3"
+      ],
+      "usedTypes": [
+        "D2UnitStrc"
+      ],
+      "dh": "a97d5528",
+      "paramStorage": [
+        [
+          "pUnit",
+          "Stack[0x4]:4"
+        ],
+        [
+          "pItem",
+          "Stack[0x8]:4"
+        ]
+      ]
+    },
+    {
       "name": "GetChestTreasureClass",
       "address": "00654e80",
       "lines": [
