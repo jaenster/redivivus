@@ -1641,8 +1641,8 @@ int32_t __stdcall ExecuteLifecycleTransition(::SGAMEDATA * pGame, D2ModeChangeSt
 }
 
 // 1.14d mac: 001db8aa
-void __stdcall MonmodeInitModeChange(D2UnitStrc * pUnit, eD2MonsterAnimMode nUnitMode, D2ModeChangeStrc * pModeChange) {
-    if ((int)nUnitMode >= 0x10) {
+void __stdcall MonmodeInitModeChange(D2UnitStrc * pUnit, int32_t nUnitMode, D2ModeChangeStrc * pModeChange) {
+    if (nUnitMode >= 0x10) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7b8);
       exit(-1);
     }

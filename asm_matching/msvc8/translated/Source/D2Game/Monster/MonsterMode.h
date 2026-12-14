@@ -98,7 +98,7 @@ void __fastcall MonmodeEventModeUpdate(::SGAMEDATA * pGame, struct D2UnitStrc * 
 void __fastcall MonmodeEventEndAnimation(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int32_t nArg1, int32_t nArg2);
 // Server-side monster mode/lifecycle transition driver. Given a D2MonsterKillStrc (victim, attacker/target, requested nUnitMode), validates the victim is a monster, halts on a stuck uninterruptable state, then for non-GetHit modes sets the dynamic-path target/SP and recomputes combat stats & UMod-on-spawn. Looks up the per-mode AI drop/death handler (GetDropHandler) and invokes its pFn1; on a 0 result clears the current skill and schedules execution (PlanExecutionOfMonster). Flags MONMODEISCHANGING, re-inits the anim frame, applies velocity%, dispatches UMod-on-death, then re-resolves the handler for the unit's actual anim mode to (re)arm or clear anim timer events. Returns pFn1's result, or 0 (falling through to MONSTER_InitiateDefaultDeath) when no actual-mode handler exists. __stdcall(pGame,pMonsterKill,nParam).
 int32_t __stdcall ExecuteLifecycleTransition(::SGAMEDATA * pGame, struct D2ModeChangeStrc * pMonsterKill, int32_t bResetSkillOnSameMode);
-void __stdcall MonmodeInitModeChange(struct D2UnitStrc * pUnit, eD2MonsterAnimMode nUnitMode, struct D2ModeChangeStrc * pModeChange);
+void __stdcall MonmodeInitModeChange(struct D2UnitStrc * pUnit, int32_t nUnitMode, struct D2ModeChangeStrc * pModeChange);
 #endif // D2_MODULE_D2Game
 // 9 internal functions (defined in .cpp)
 
