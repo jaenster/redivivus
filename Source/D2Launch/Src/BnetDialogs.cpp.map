@@ -186,6 +186,31 @@
       ]
     },
     {
+      "name": "UIMenuYouWereDisconnectedFromBattleNet2",
+      "address": "004370c0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004370c0"
+        }
+      ],
+      "namespace": "D2Launch::MainMenus",
+      "calledFunctions": [
+        "UIMenuYouWereDisconnectedFromBattleNet2",
+        "GetLocaleString",
+        "ShowPopupWithCancel",
+        "UIMenuMainMenuWithoutMenuButWithDiabloLogo",
+        "FormsCreateAnyFormFromListExEx",
+        "SetText"
+      ],
+      "usedTypes": [
+        "D2WinTextBox",
+        "WCHAR",
+        "int32_t"
+      ],
+      "dh": "deeb5512"
+    },
+    {
       "name": "BnetConnectionPollCallback",
       "address": "004374f0",
       "lines": [

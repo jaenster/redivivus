@@ -9200,31 +9200,6 @@ void __stdcall UIMenuYouWereDisconnectedFromBattleNet() {
     ShowDisconnectMessage();
 }
 
-// 1.14d mac: 002bbfc7
-void __stdcall UIMenuYouWereDisconnectedFromBattleNet2() {
-    BOOL bConnected = Launcher::gpBNetCallbacks->pfnIsSocketConnected();
-    if (!bConnected) {
-      uint16_t* pwszText;
-      pwszText = D2Lang::StrTable::strtable::GetLocaleString(0x14e3);
-      ShowPopupWithCancel(pwszText, UIMenuMainMenu);
-      return;
-    }
-
-    Launcher::UIMenuMainMenuWithoutMenuButWithDiabloLogo();
-    ::D2WinTextBox* pControl = (::D2WinTextBox*)FormsCreateAnyFormFromListExEx(0x135);
-    D2Win::Src::D2WinTextBox::SetText(pControl, D2Lang::StrTable::strtable::GetLocaleString(0x2b65), 0, false, 0);
-    pControl = (::D2WinTextBox*)FormsCreateAnyFormFromListExEx(0x136);
-    D2Win::Src::D2WinTextBox::SetText(pControl, D2Lang::StrTable::strtable::GetLocaleString(0x2b66), 0, false, 0);
-    pControl = (::D2WinTextBox*)FormsCreateAnyFormFromListExEx(0x137);
-    D2Win::Src::D2WinTextBox::SetText(pControl, D2Lang::StrTable::strtable::GetLocaleString(0x2b67), 0, false, 0);
-    pControl = (::D2WinTextBox*)FormsCreateAnyFormFromListExEx(0x138);
-    D2Win::Src::D2WinTextBox::SetText(pControl, D2Lang::StrTable::strtable::GetLocaleString(0x2b68), 0, false, 0);
-    FormsCreateAnyFormFromListExEx(0x139);
-    FormsCreateAnyFormFromListExEx(0x13a);
-    FormsCreateAnyFormFromListExEx(0x13b);
-    FormsCreateAnyFormFromListExEx(0x13c);
-}
-
 // 1.14d mac: 002bc13a
 BOOL __stdcall OnPressChangePassword2(D2ControlMsg * pControlMsg) {
     UIMenuChangePassword();
