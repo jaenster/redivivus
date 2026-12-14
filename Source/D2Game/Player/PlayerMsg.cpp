@@ -1533,7 +1533,7 @@ static uint32_t __stdcall sIsAccessableCheck(DWORD nItemGid, ::SGAMEDATA * pGame
     return SERVERSTATUS_OK;
 }
 
-static int32_t __stdcall sMonsterFindNearbyAllyUnit(::SGAMEDATA * pGame, int32_t bCheckRange, D2UnitStrc * * ppUnit, D2UnitStrc * pUnit, DWORD nUnitId) {
+static inline int32_t __stdcall sMonsterFindNearbyAllyUnit(::SGAMEDATA * pGame, int32_t bCheckRange, D2UnitStrc * * ppUnit, D2UnitStrc * pUnit, DWORD nUnitId) {
     eD2ServerIncomingStatus eStatus;
     D2UnitStrc* pAllyUnit = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, nUnitId);
     *ppUnit = pAllyUnit;
@@ -3413,40 +3413,25 @@ eD2ServerIncomingStatus __fastcall ReceiveReturnOk(::SGAMEDATA * pGame, D2UnitSt
 // Validates NPC target, range <=10, triggers NPC AI state change.
 // 1.14d mac: 002021c9
 eD2ServerIncomingStatus __fastcall ReceiveNpcInteract(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2CCmdGetQuestDialogStrc * pPacket, uint32_t nSize) {
-    int32_t nNpcPosY;
     D2MonsterAiStrc* pNpcAi;
+    D2UnitStrc* pNpc;
     if (nSize != 9) {
       return SERVERSTATUS_BAD_PARAMS;
     }
 
-    unsigned int dwNpcGUID = pPacket->dwNpcGUID;
-    D2UnitStrc* pNpc = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, dwNpcGUID);
-    if (!pNpc) {
-      return SERVERSTATUS_BAD_TARGET;
-    }
-    if (!(UnitGetType(pNpc) == UNIT_MONSTER && pNpc->pUnitData.pUnitDataMonster ? pNpc->pUnitData.pUnitDataMonster->pMonsterAi : 0)) {
-      return SERVERSTATUS_BAD_PARAMS;
+    int32_t nResult = sMonsterFindNearbyAllyUnit(pGame, 1, &pNpc, pUnit, pPacket->dwNpcGUID);
+    if (nResult) {
+      return (eD2ServerIncomingStatus)nResult;
     }
 
-    eD2ServerIncomingStatus nRangeResult = sIsOtherAct(pNpc, pUnit);
-    if (nRangeResult == SERVERSTATUS_OK) {
-      int32_t nNpcPosX;
-      nNpcPosX = D2Common::Units::GetXPosFromDynamicPathUnit(pNpc);
-      nNpcPosY = D2Common::Units::GetYPosFromDynamicPathUnit(pNpc);
-      nRangeResult = sCheckIfCoordsAreInRange(pUnit, 10, (uint16_t)nNpcPosX, (uint16_t)nNpcPosY);
-      if (nRangeResult == SERVERSTATUS_OK) {
-        if (UnitGetType(pNpc) == UNIT_MONSTER && pNpc->pUnitData.pUnitDataMonster) {
-          pNpcAi = pNpc->pUnitData.pUnitDataMonster->pMonsterAi;
-        } else {
-          pNpcAi = 0;
-        }
-
-        Monster::MonsterAI::NpcStateMoveState0To1(pGame, pUnit, pNpc, pNpcAi);
-        nRangeResult = SERVERSTATUS_OK;
-      }
+    if (UnitGetType(pNpc) == UNIT_MONSTER && pNpc->pUnitData.pUnitDataMonster) {
+      pNpcAi = pNpc->pUnitData.pUnitDataMonster->pMonsterAi;
+    } else {
+      pNpcAi = 0;
     }
 
-    return (eD2ServerIncomingStatus)nRangeResult;
+    Monster::MonsterAI::NpcStateMoveState0To1(pGame, pUnit, pNpc, pNpcAi);
+    return SERVERSTATUS_OK;
 }
 
 // C->S 0x30 NPC Cancel Dialog (9B). Packet: [op:1][pad:u32][npcGUID:u32]. Close NPC dialog, frees AI state, triggers quest callback.
@@ -4991,7 +4976,6 @@ static void * keep_00549290 = (0 ? (PlrMsgCheckBodyLoc(*(uint32_t *)0), (void *)
 static void * keep_005490c0 = (0 ? (PlrMsgCheckChatText(*(char * *)0), (void *)0) : (void *)0);
 static void * keep_005492a0 = (0 ? (IsGridOffsetEmpty(*(D2UnitStrc * *)0, *(int32_t *)0), (void *)0) : (void *)0);
 static void * keep_005492c0 = (0 ? (sPlrMsgCheckWeaponSlotEmpty(*(D2UnitStrc * *)0, *(int32_t *)0), (void *)0) : (void *)0);
-static void * keep_00549410 = (0 ? (sMonsterFindNearbyAllyUnit(*(::SGAMEDATA * *)0, *(int32_t *)0, *(D2UnitStrc * * *)0, *(D2UnitStrc * *)0, *(DWORD *)0), (void *)0) : (void *)0);
 
 #if !defined(_WIN32) && D2_OS_MAC
 // 1.14d mac: 00205604
