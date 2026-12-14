@@ -89,7 +89,7 @@ __declspec(noinline) inline int32_t __fastcall GetYPosFromDynamicPathUnit(D2Unit
     return pUnit->pPath.pStaticPath->nPosY;
 }
 
-__declspec(noinline) inline uint32_t __fastcall CheckFlagWithMask(D2UnitStrc * pUnit, uint32_t dwMask) {
+inline uint32_t __fastcall CheckFlagWithMask(D2UnitStrc * pUnit, uint32_t dwMask) {
     if (!pUnit) {
       return 0;
     }
