@@ -677,17 +677,20 @@ void __fastcall FaultFindErrorString(uint32_t nErrorCode, char * szText, int32_t
 }
 
 #if defined(_WIN32) || !D2_MAC_CARBON
-void FaultShowFormattedError(uint32_t nErrorCode, ...) {
+int FaultShowFormattedError(uint32_t nErrorCode, ...) {
     va_list __va;
     va_start(__va, nErrorCode);
     char szFormattedMsg[512];
     char szErrorMsg[512];
     FaultFindErrorString(nErrorCode, szErrorMsg, 0x200);
     /* va_list arglist for wvsprintfA */ /* LPCSTR param_2 for wvsprintfA */ /* LPSTR param_1 for wvsprintfA */ wvsprintfA(szFormattedMsg, szErrorMsg, __va);
-    int nMsgBoxResult = MessageBoxA((HWND)0x0, szFormattedMsg, "Diablo 2.EXE", 0x2215);
-    if (nMsgBoxResult != 4) {
-      FaultTerminateCurrentProcess();
+    int nMsgBoxResult = MessageBoxA((HWND)0x0, szFormattedMsg, lpCaption_006cc848, 0x2215);
+    if (nMsgBoxResult == 4) {
+      return 1;
     }
+
+    FaultTerminateCurrentProcess();
+    return 0;
 }
 #endif
 

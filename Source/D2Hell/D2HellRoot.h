@@ -213,7 +213,7 @@ void __fastcall TSListTMessageSourceClear(struct StormLinkedListStrc * pListHead
 intptr_t __thiscall LinkedListFindNode(int * pList, void * pNode);
 void AtexitCleanupFreeLinkedListAndCritSec();
 void __fastcall FaultFindErrorString(uint32_t nErrorCode, char * szText, int32_t nMaxLen);
-void FaultShowFormattedError(uint32_t nErrorCode, ...);
+int FaultShowFormattedError(uint32_t nErrorCode, ...);
 void FaultShowFormattedErrorAndTerminate(uint32_t nErrorCode, ...);
 BOOL __fastcall D2MemCompareBytes(uint8_t * pBuf1, uint8_t * pBuf2, uint32_t nByteCount);
 int32_t __fastcall D2FileVerifySignatureWinTrust(LPCSTR szText);
