@@ -204,6 +204,69 @@
           "ECX:4"
         ]
       ]
+    },
+    {
+      "name": "DrawBinkVideoFrame",
+      "address": "006bbbf0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006bbbf0"
+        }
+      ],
+      "namespace": "D2Direct3D::d3dFloorCache",
+      "calledFunctions": [
+        "DrawBinkVideoFrame",
+        "memset",
+        "GetInstructionPointer",
+        "UnrecoverableInternalErrorHalt",
+        "exit"
+      ],
+      "usedTypes": [
+        "DDSURFACEDESC",
+        "int32_t"
+      ],
+      "dh": "8186c82d"
+    },
+    {
+      "name": "PlayBinkVideo",
+      "address": "006bbce0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006bbce0"
+        }
+      ],
+      "namespace": "D2Direct3D::d3dFloorCache",
+      "calledFunctions": [
+        "PlayBinkVideo",
+        "GetUseDirectCommand",
+        "SFileOpenFileEx",
+        "GetTickCount",
+        "SetGlobalVolume",
+        "exit",
+        "DrawBinkVideoFrame"
+      ],
+      "usedTypes": [
+        "fnBinkFrameCallback",
+        "tagMSG",
+        "uint32_t"
+      ],
+      "dh": "6045b347",
+      "paramStorage": [
+        [
+          "szVideoPath",
+          "ECX:4"
+        ],
+        [
+          "nAudioMode",
+          "EDX:4"
+        ],
+        [
+          "pfnCallback",
+          "Stack[0x4]:4"
+        ]
+      ]
     }
   ]
 }
