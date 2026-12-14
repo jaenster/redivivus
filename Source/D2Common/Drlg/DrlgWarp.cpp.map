@@ -4,6 +4,47 @@
   "file": "Source/D2Common/Drlg/DrlgWarp.cpp",
   "functions": [
     {
+      "name": "GetWarpDestinationRoom",
+      "address": "0066ab00",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0066ab00"
+        }
+      ],
+      "namespace": "D2Common::Drlg::DrlgRoom",
+      "calledFunctions": [
+        "GetWarpDestinationRoom",
+        "InitRoomEx"
+      ],
+      "usedTypes": [
+        "D2DrlgRoomExRoomTileNodeStrc",
+        "D2LvlWarpTxt *",
+        "D2RoomExStrc",
+        "D2RoomStrc",
+        "eD2LevelId"
+      ],
+      "dh": "8ed2ee70",
+      "paramStorage": [
+        [
+          "pRoomEx",
+          "ECX:4"
+        ],
+        [
+          "eLevel",
+          "EDX:4"
+        ],
+        [
+          "ppOrth",
+          "Stack[0x4]:4"
+        ],
+        [
+          "ppRoomEx",
+          "Stack[0x8]:4"
+        ]
+      ]
+    },
+    {
       "name": "GetWarpsIdIfExists",
       "address": "0066aec0",
       "lines": [

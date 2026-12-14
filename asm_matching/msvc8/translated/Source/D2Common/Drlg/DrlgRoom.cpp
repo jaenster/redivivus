@@ -51,44 +51,6 @@ static_assert(sizeof(void*) != 4 || sizeof(::D2PresetUnitStrc) == 0x20, "D2_NEW_
 
 namespace D2Common { namespace Drlg { namespace DrlgRoom {
 
-// Find destination room via warp tile links: scan src room's tile grid for a tile whose shadow level id matches eLevel, then follow its room link and locate the reverse link tile to fetch orth pointer and destination RoomEx. Initializes destination room on demand.
-// 1.14d mac: 00150e69
-D2RoomStrc * __fastcall GetWarpDestinationRoom(D2RoomExStrc * pRoomEx, eD2LevelId eLevel, int * ppOrth, D2LvlWarpTxt * * ppRoomEx) {
-    D2DrlgRoomExRoomTileNodeStrc* pRoomTileNode = pRoomEx->pRoomTileNodes;
-    while (true) {
-      if (!pRoomTileNode) {
-        return nullptr;
-      }
-      if (pRoomTileNode->pLvlWarpTxt->Id == eLevel) {
-        break;
-      }
-
-      pRoomTileNode = pRoomTileNode->pRoomTileNext;
-    }
-
-    D2RoomExStrc* pDestRoomEx = pRoomTileNode->pRoomEx;
-    D2DrlgRoomExRoomTileNodeStrc* pTileGrid = pDestRoomEx->pRoomTileNodes;
-    if (!pTileGrid) {
-      return nullptr;
-    }
-
-    do {
-      if (pTileGrid->pRoomEx == pRoomEx) {
-        *ppOrth = pTileGrid->pLvlWarpTxt->Id;
-        *ppRoomEx = pTileGrid->pLvlWarpTxt;
-        if (!pDestRoomEx->pRoom) {
-          DUNGEON::Dungeon::InitRoomEx(pDestRoomEx);
-        }
-
-        return pDestRoomEx->pRoom;
-      }
-
-      pTileGrid = pTileGrid->pRoomTileNext;
-    } while (pTileGrid);
-
-    return nullptr;
-}
-
 // Iterates all warp tiles in a room (linked list at offset 0x4c)
 // and sets each tile's select value (offset 0x8) to nSelectValue.
 // Called by DrlgRoomSetWarpTileSelect.

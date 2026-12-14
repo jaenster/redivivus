@@ -43,6 +43,44 @@
 
 namespace D2Common { namespace Drlg { namespace DrlgRoom {
 
+// Find destination room via warp tile links: scan src room's tile grid for a tile whose shadow level id matches eLevel, then follow its room link and locate the reverse link tile to fetch orth pointer and destination RoomEx. Initializes destination room on demand.
+// 1.14d mac: 00150e69
+D2RoomStrc * __fastcall GetWarpDestinationRoom(D2RoomExStrc * pRoomEx, eD2LevelId eLevel, int * ppOrth, D2LvlWarpTxt * * ppRoomEx) {
+    D2DrlgRoomExRoomTileNodeStrc* pRoomTileNode = pRoomEx->pRoomTileNodes;
+    while (true) {
+      if (!pRoomTileNode) {
+        return nullptr;
+      }
+      if (pRoomTileNode->pLvlWarpTxt->Id == eLevel) {
+        break;
+      }
+
+      pRoomTileNode = pRoomTileNode->pRoomTileNext;
+    }
+
+    D2RoomExStrc* pDestRoomEx = pRoomTileNode->pRoomEx;
+    D2DrlgRoomExRoomTileNodeStrc* pTileGrid = pDestRoomEx->pRoomTileNodes;
+    if (!pTileGrid) {
+      return nullptr;
+    }
+
+    do {
+      if (pTileGrid->pRoomEx == pRoomEx) {
+        *ppOrth = pTileGrid->pLvlWarpTxt->Id;
+        *ppRoomEx = pTileGrid->pLvlWarpTxt;
+        if (!pDestRoomEx->pRoom) {
+          DUNGEON::Dungeon::InitRoomEx(pDestRoomEx);
+        }
+
+        return pDestRoomEx->pRoom;
+      }
+
+      pTileGrid = pTileGrid->pRoomTileNext;
+    } while (pTileGrid);
+
+    return nullptr;
+}
+
 // Returns warp-id array for a level. Prefer pDrlg->pWarpsInfo override list; otherwise use LevelDefs.txt Warp[]. Halts if warps list exists but lacks terminator.
 // 1.14d mac: 00151356
 int * __fastcall GetWarpsIdIfExists(D2DrlgStrc * pDrlg, eD2LevelId eLevel) {
