@@ -2523,9 +2523,9 @@ void __stdcall AddCelFrameToCache(uint32_t nCelListKey, uint32_t * pSrcPixels, u
 }
 
 // STORM.H's inline TSHashTable::Delete expanded on the cache: unlink, then free through the
-// vtable. codegen-chosen: a forced-inline helper, since VC8 binds a virtual call on the global
+// vtable. codegen-chosen: an inline helper, since VC8 binds a virtual call on the global
 // itself statically and the original calls through the vtable.
-static D2_FORCEINLINE void CelCmpCacheDelete(TSHashTable<::CELLIST, HASHKEY_NONE>* pTable, ::CELLIST* pEntry) {
+static inline void CelCmpCacheDelete(TSHashTable<::CELLIST, HASHKEY_NONE>* pTable, ::CELLIST* pEntry) {
     pTable->Unlink(pEntry);
     pTable->InternalDelete(pEntry);
 }
