@@ -1069,7 +1069,7 @@ BOOL __fastcall SrvDoFuncReturnToOwner(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
     return 1;
 }
 
-static void __stdcall RemoveBloodManaStatList(D2UnitStrc * pUnit) {
+static inline void __stdcall RemoveBloodManaStatList(D2UnitStrc * pUnit) {
     D2StatListExStrc* pStatListEx = D2Common::Stats::StatsEx::GetStatsByState(pUnit, STATE_blood_mana);
     if (!pStatListEx) {
       return;
@@ -1097,22 +1097,13 @@ int __fastcall ProcessBloodMana(D2UnitStrc * pUnit, int32_t nHpCost) {
 
       nCurrentHpAfter = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_hitpoints, 0);
       if (nCurrentHpAfter < pSkillRecord->Param[4] * 0x100) {
-        pBloodManaStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, STATE_blood_mana);
-        if (pBloodManaStatList) {
-          D2Common::Stats::StatsEx::RemoveAndRecalc(pUnit, pBloodManaStatList);
-          D2Common::Stats::StatsEx::FreeStatList(&pBloodManaStatList->sStatList);
-        }
+        RemoveBloodManaStatList(pUnit);
       }
 
       return 1;
     }
 
-    pBloodManaStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, STATE_blood_mana);
-    if (pBloodManaStatList) {
-      D2Common::Stats::StatsEx::RemoveAndRecalc(pUnit, pBloodManaStatList);
-      D2Common::Stats::StatsEx::FreeStatList(&pBloodManaStatList->sStatList);
-    }
-
+    RemoveBloodManaStatList(pUnit);
     D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_hitpoints, 0x100, 0);
     return 0;
 }
@@ -1277,7 +1268,6 @@ D2UnitStrc * __fastcall FindNearbyCorpse(::SGAMEDATA * pGame, D2UnitStrc * pUnit
 }
 
 static void * keep_005d1320 = (0 ? (EndInfernoChannel(*(::SGAMEDATA * *)0, *(D2UnitStrc * *)0), (void *)0) : (void *)0);
-static void * keep_005d2b40 = (0 ? (RemoveBloodManaStatList(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
 
 static void * keep_005d1080 = (0 ? (GetThornsPercent(*(D2UnitStrc * *)0, *(D2UnitStrc * *)0), (void *)0) : (void *)0);
 
