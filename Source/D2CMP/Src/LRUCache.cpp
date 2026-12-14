@@ -75,7 +75,7 @@ static inline void AppendToLRUTail(D2LRUCacheStrc * pCache, D2LRUCacheNodeStrc *
 }
 
 // Appends a node to the tail of the free list. Unreferenced in 1.14d.
-static void AppendToFreeTail(D2LRUCacheStrc * pCache, D2LRUCacheNodeStrc * pNode) {
+static inline void AppendToFreeTail(D2LRUCacheStrc * pCache, D2LRUCacheNodeStrc * pNode) {
     if (!pCache->pFreeTail) {
       pCache->pFreeHead = pNode;
     } else {
@@ -227,14 +227,7 @@ void __fastcall FreeEntry(D2LRUCacheStrc * pCache, D2LRUCacheNodeStrc * pNode) {
         pNode->nBufSize = 0;
         pNode->pUserData = 0;
       }
-      if (!pCache->pFreeTail) {
-        pCache->pFreeHead = pNode;
-      } else {
-        pCache->pFreeTail->pNext = pNode;
-        pNode->pPrev = pCache->pFreeTail;
-      }
-
-      pCache->pFreeTail = pNode;
+      AppendToFreeTail(pCache, pNode);
     }
 
     pCache->nCount--;
@@ -305,6 +298,5 @@ D2LRUCacheNodeStrc * __fastcall GetOrAlloc(D2LRUCacheStrc * pCache, uint32_t nEn
     }
 }
 
-static void * keep_00609100 = (0 ? (AppendToFreeTail(*(D2LRUCacheStrc * *)0, *(D2LRUCacheNodeStrc * *)0), (void *)0) : (void *)0);
 static void * keep_00609150 = (0 ? (PopFreeHead(*(D2LRUCacheStrc * *)0), (void *)0) : (void *)0);
 } // namespace D2CMP::SRC::LRUCache
