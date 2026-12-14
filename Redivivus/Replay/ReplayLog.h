@@ -1,0 +1,122 @@
+// Redivivus' own code, not recovered from any Blizzard binary.
+//
+// The replay log: one file per game. A header, then tagged records, byte-aligned, little-endian.
+//
+//   header   "D2RPLAY\0", u32 format version, u64 schema hash,
+//            u32 records, per record: str name (the schema's record table, for dump tools),
+//            u32 pairs, per pair: str key, str value (game version, recording build, config)
+//   record   u8 tag, u32 payload length, payload
+//   str      u16 length, bytes
+//
+// Payloads:
+//   kFrameZero  u32 game frame, the object table, the writings (ReplayState.h)
+//                 table: u32 objects, per object u16 record, u32 count
+//                 writings: per object u32 length, bytes
+//   kTick       u32 game frame about to run: the inputs after it are that frame's
+//   kPacketIn   u32 client ID, u32 size, the whole 512-byte receive buffer (the handler may read
+//               past size into an earlier packet's bytes)
+//   kClock      u8 clock (Win32PosixClockId), u64 value
+//   kFileRead   str name, u32 length, bytes
+//   kShared     u32 entries, per entry: str name, u32 length, bytes (process-wide globals)
+//   kPacketOut  u32 client ID, u32 length, bytes
+//   kFileWrite  str name, u32 length, bytes
+//   kDelta      u32 game frame, u8 table follows, [the object table], u32 writings, per writing:
+//               u32 object ID, u32 length, bytes (every object whose writing changed, and every
+//               object of an `always` record)
+//   kEnd        nothing
+#pragma once
+
+#include <stdint.h>
+#include <stdio.h>
+
+#include <string>
+#include <utility>
+#include <vector>
+
+namespace Replay {
+
+constexpr uint32_t kLogVersion = 1;
+constexpr uint32_t kPacketBufferSize = 512;
+
+enum class Tag : uint8_t {
+    FrameZero = 1,
+    Tick = 2,
+    PacketIn = 3,
+    Clock = 4,
+    FileRead = 5,
+    Shared = 6,
+    PacketOut = 7,
+    FileWrite = 8,
+    Delta = 9,
+    End = 10,
+};
+
+struct LogHeader {
+    uint64_t nSchemaHash = 0;
+    std::vector<std::string> aRecordNames;
+    std::vector<std::pair<std::string, std::string>> aConfig;
+
+    std::string Get(const std::string & sKey) const;
+};
+
+// A payload under construction.
+class Bytes {
+public:
+    void U8(uint8_t v) { a.push_back(v); }
+    void U16(uint16_t v) { U8((uint8_t)v); U8((uint8_t)(v >> 8)); }
+    void U32(uint32_t v) { for (int i = 0; i < 4; i++) U8((uint8_t)(v >> (8 * i))); }
+    void U64(uint64_t v) { for (int i = 0; i < 8; i++) U8((uint8_t)(v >> (8 * i))); }
+    void Str(const std::string & s) { U16((uint16_t)s.size()); Raw(s.data(), s.size()); }
+    void Raw(const void * p, size_t n) { a.insert(a.end(), (const uint8_t *)p, (const uint8_t *)p + n); }
+    std::vector<uint8_t> a;
+};
+
+// A payload being read; reads past the end give zeros and set bBad.
+class Reader {
+public:
+    Reader(const uint8_t * p, size_t n) : m_p(p), m_n(n) {}
+    explicit Reader(const std::vector<uint8_t> & a) : m_p(a.data()), m_n(a.size()) {}
+    uint8_t U8() { return Take(1) ? m_p[m_at - 1] : 0; }
+    uint16_t U16() { uint16_t v = U8(); return (uint16_t)(v | (U8() << 8)); }
+    uint32_t U32() { uint32_t v = 0; for (int i = 0; i < 4; i++) v |= (uint32_t)U8() << (8 * i); return v; }
+    uint64_t U64() { uint64_t v = 0; for (int i = 0; i < 8; i++) v |= (uint64_t)U8() << (8 * i); return v; }
+    std::string Str() { const uint16_t n = U16(); const uint8_t * p = Raw(n); return p ? std::string((const char *)p, n) : std::string(); }
+    const uint8_t * Raw(size_t n) { if (!Take(n)) return nullptr; return m_p + m_at - n; }
+    bool Bad() const { return m_bBad; }
+    bool Done() const { return m_at >= m_n; }
+
+private:
+    bool Take(size_t n) {
+        if (m_at + n > m_n) { m_bBad = true; m_at = m_n; return false; }
+        m_at += n;
+        return true;
+    }
+    const uint8_t * m_p;
+    size_t m_n;
+    size_t m_at = 0;
+    bool m_bBad = false;
+};
+
+class LogWriter {
+public:
+    ~LogWriter() { Close(); }
+    bool Open(const std::string & sPath, const LogHeader & tHeader);
+    void Write(Tag eTag, const Bytes & tPayload);
+    void Close();
+    bool IsOpen() const { return m_pFile != nullptr; }
+    uint64_t Size() const { return m_nSize; }
+
+private:
+    FILE * m_pFile = nullptr;
+    uint64_t m_nSize = 0;
+};
+
+struct LogRecord {
+    Tag eTag;
+    std::vector<uint8_t> aPayload;
+};
+
+// Reads a whole log. False (with sError) when it is not a log or is cut short.
+bool ReadLog(const std::string & sPath, LogHeader * pHeader, std::vector<LogRecord> * pRecords, std::string * psError);
+
+}  // namespace Replay

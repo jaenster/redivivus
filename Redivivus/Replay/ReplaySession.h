@@ -1,0 +1,125 @@
+// Redivivus' own code, not recovered from any Blizzard binary.
+//
+// Recording a game and replaying it, on top of the serializer (ReplayState.h), the log
+// (ReplayLog.h) and the clock capture (ReplayClock.h).
+//
+// A recording: Open (the header), FrameZero after the join (the frame-zero snapshot; the clock is
+// logged from there on), then per frame BeginFrame, the frame's inputs as the host feeds them (Packet, FileRead), the frame, the frame's outputs
+// (Outgoing, FileWrite) and EndFrame, which writes the state delta. The clock reads in between are
+// logged by the capture itself.
+//
+// A replay of it: Open, FrameZero (compare a fresh game, made and joined the same way, with the
+// recording, and restore the recorded scalars), then per frame NextFrame (the inputs to feed; the clock is served from
+// the log while the frame runs) and EndFrame (compare the state and the outgoing packets).
+#pragma once
+
+#include <stdint.h>
+
+#include <deque>
+#include <string>
+#include <utility>
+#include <vector>
+
+#include "Redivivus/Replay/ReplayLog.h"
+#include "Redivivus/Replay/ReplayState.h"
+
+namespace Replay {
+
+struct SharedGlobal {
+    std::string sName;
+    void * pAddr;
+    uint32_t nSize;
+};
+
+struct PacketIn {
+    uint32_t nClientId = 0;
+    uint32_t nSize = 0;
+    uint8_t aBuffer[kPacketBufferSize] = {};
+};
+
+struct PacketOut {
+    uint32_t nClientId = 0;
+    std::vector<uint8_t> aBytes;
+};
+
+class Recorder {
+public:
+    // Writes the header.
+    bool Open(const std::string & sPath, const std::vector<std::pair<std::string, std::string>> & aConfig);
+    // The frame-zero snapshot of pGame and the shared globals' values; starts logging the clock.
+    void FrameZero(const void * pGame, uint32_t nGameFrame, const std::vector<SharedGlobal> & aShared = {});
+    void BeginFrame(uint32_t nGameFrame);
+    // A packet as the server's receive path hands it on: the whole buffer and the size it read.
+    void Packet(uint32_t nClientId, const uint8_t * pBuffer, uint32_t nSize);
+    void FileRead(const std::string & sName, const void * p, uint32_t n);
+    void FileWrite(const std::string & sName, const void * p, uint32_t n);
+    void Outgoing(uint32_t nClientId, const std::vector<uint8_t> & aBytes);
+    // The state delta of the frame just run.
+    void EndFrame(const void * pGame, uint32_t nGameFrame);
+    void End();
+
+    uint32_t Frames() const { return m_nFrames; }
+    uint64_t LogBytes() const { return m_tLog.Size(); }
+    const Snapshot & Last() const { return m_tPrev; }
+
+private:
+    LogWriter m_tLog;
+    Snapshot m_tPrev;
+    uint32_t m_nFrames = 0;
+};
+
+struct FrameInputs {
+    uint32_t nGameFrame = 0;
+    std::vector<PacketIn> aPackets;
+};
+
+struct FrameResult {
+    uint32_t nGameFrame = 0;
+    CompareResult tState;
+    uint32_t nPacketMismatches = 0;    // outgoing packets that differ, are missing or extra
+    std::string sPacketReport;
+    uint32_t nClockMismatches = 0;     // clock reads the log could not serve in order
+    uint32_t nClockLeft = 0;           // logged clock reads the replay did not make
+    bool Green() const { return tState.nFields == 0 && !tState.bShape && !nPacketMismatches && !nClockMismatches && !nClockLeft; }
+    std::string Report(uint32_t nMax) const;
+};
+
+class Player {
+public:
+    bool Open(const std::string & sPath, std::string * psError);
+    const LogHeader & Header() const { return m_tHeader; }
+    uint32_t RecordedFrameZeroGameFrame() const { return m_nFrameZeroGameFrame; }
+    // Writes the recorded shared globals back (those named in aShared).
+    void RestoreShared(const std::vector<SharedGlobal> & aShared);
+    // Compares the fresh game with frame zero; with bResync restores the recorded scalars.
+    FrameResult FrameZero(const void * pGame, bool bResync);
+    // The next frame's inputs; false at the end of the log. Serves the frame's clock reads from
+    // here on, until EndFrame.
+    bool NextFrame(FrameInputs * pInputs);
+    // Compares the state and the outgoing packets with the recording.
+    FrameResult EndFrame(const void * pGame, const std::vector<PacketOut> & aOutgoing, bool bResync);
+    // Changes one recorded scalar of the current frame's expected state (for tests of the compare).
+    std::vector<std::vector<uint8_t>> & ExpectedBlobs() { return m_aBlobs; }
+    const std::vector<Object> & ExpectedObjects() const { return m_aObjects; }
+
+    CompareOptions tOptions;
+
+private:
+    LogHeader m_tHeader;
+    std::vector<LogRecord> m_aRecords;
+    size_t m_nAt = 0;
+    std::vector<Object> m_aObjects;
+    std::vector<std::vector<uint8_t>> m_aBlobs;
+    std::vector<std::pair<std::string, std::vector<uint8_t>>> m_aShared;
+    std::vector<PacketOut> m_aExpectedOut;
+    std::deque<std::pair<uint32_t, uint64_t>> m_aClock;
+    uint32_t m_nClockMismatches = 0;
+    uint32_t m_nFrame = 0;
+    uint32_t m_nFrameZeroGameFrame = 0;
+    const LogRecord * m_pDelta = nullptr;
+};
+
+// The header's record names and the schema hash for the generated schema.
+LogHeader MakeHeader(const std::vector<std::pair<std::string, std::string>> & aConfig);
+
+}  // namespace Replay

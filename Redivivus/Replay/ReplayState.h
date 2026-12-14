@@ -1,0 +1,100 @@
+// Redivivus' own code, not recovered from any Blizzard binary.
+//
+// The full-state serializer: walks the game state from a root (an SGAMEDATA) over the generated
+// schema (ReplaySchema.h), writes every object it reaches as a byte string, and compares two such
+// writings field by field.
+//
+// The walk. Objects are found breadth first from the root through the walked labels (own,
+// own_array, link, backref) and numbered in the order found: that number is the object's ID. A
+// pointer into an object already found (its start or inside it) is not a new object. Embedded
+// records and the live member of a union are part of their owner.
+//
+// The writing of one object is its fields in schema order: scalars as their bytes, pointers as
+// a tag and a stable ID (never an address), embedded records in place:
+//   0 null
+//   1 object: u32 ID, u32 byte offset into it
+//   2 unit: u32 type, u32 GUID
+//   3 txt row: u16 table, u32 row, u32 byte offset into the row
+//   4 function: i64 distance from an anchor function of this build
+//   5 unresolved: points at nothing the walk found and no table (no value written)
+// A union writes one byte first: the member index the rule picked, 0xFE for none, 0xFF for raw
+// bytes. Skipped fields write nothing.
+#pragma once
+
+#include <stdint.h>
+
+#include <string>
+#include <vector>
+
+#include "Redivivus/Replay/ReplaySchema.h"
+
+namespace Replay {
+
+struct Object {
+    uintptr_t nAddr = 0;
+    uint16_t nRecord = 0;     // the record index, kBytesRecord for a scalar array
+    uint32_t nCount = 1;      // elements
+    uint32_t nElemSize = 0;   // the size of one element
+    std::string sPath;        // how the walk first reached it (only when asked for)
+};
+
+constexpr uint16_t kBytesRecord = 0xFFFF;
+
+struct WalkStats {
+    uint32_t nUnresolved = 0;   // pointers to nothing found
+    uint32_t nLenClamped = 0;   // own_array lengths over the cap
+    uint32_t nSkipped = 0;      // fields not written (infra, client, undefined, vtable)
+};
+
+struct Snapshot {
+    std::vector<Object> aObjects;
+    std::vector<std::vector<uint8_t>> aBlobs;
+    WalkStats tStats;
+};
+
+struct WalkOptions {
+    bool bPaths = false;       // keep each object's path (for reports)
+    uint32_t nMaxObjects = 4000000;
+    uint32_t nMaxArray = 1u << 20;  // an own_array longer than this is cut (and counted)
+};
+
+// Walks the state from pRoot (a record of the schema's root type) and writes every object.
+Snapshot Take(const Schema & tSchema, const void * pRoot, const WalkOptions & tOptions = WalkOptions());
+
+// One difference between a recorded object and the live one.
+struct Mismatch {
+    uint32_t nObject = 0;
+    std::string sPath;     // the object's path and the field, e.g. pGame->pUnitList[1][17]->dwFlags
+    std::string sRecorded;
+    std::string sLive;
+    bool bShape = false;   // a pointer or a union member differs: not restorable by bytes
+};
+
+struct CompareResult {
+    uint32_t nObjects = 0;
+    uint32_t nObjectsDiffering = 0;
+    uint32_t nFields = 0;          // scalar fields that differ (all of them, not only the reported)
+    uint32_t nRestored = 0;        // of those, written back
+    bool bShape = false;           // the object set or a pointer differs
+    std::string sShape;            // what differs in the object set
+    std::vector<Mismatch> aMismatches;  // the first nMaxReport
+};
+
+struct CompareOptions {
+    uint32_t nMaxReport = 50;
+    bool bResync = false;          // write the recorded scalars into the live objects
+};
+
+// Compares recorded (aObjects + aBlobs as written at record time) with live (a Snapshot just
+// taken, with paths). With bResync, restores the recorded scalar fields that differ into the
+// live objects, unless the object set differs (then nothing is restored and bShape is set).
+CompareResult Compare(const Schema & tSchema, const std::vector<Object> & aRecObjects,
+    const std::vector<std::vector<uint8_t>> & aRecBlobs, const Snapshot & tLive, const CompareOptions & tOptions);
+
+// The report as compiler-style lines, at most nMax mismatches.
+std::string FormatReport(const CompareResult & tResult, uint32_t nFrame, uint32_t nMax);
+
+// A stable function ID of this build: the distance from an anchor function.
+int64_t FunctionId(const void * pFunction);
+
+}  // namespace Replay
