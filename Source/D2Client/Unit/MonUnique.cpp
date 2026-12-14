@@ -979,7 +979,7 @@ void __fastcall SpawnSuicideExplosion(D2UnitStrc * pUnit, int32_t nUMod, uint32_
     nDifficulty = GAME::Game::GetDificulity();
     nClassId = (int)pMonStatsTxt->aip[0][nDifficulty];
     D2Common::Units::GetShiftedFrameMetrics(pUnit, &nCurrentFrame, &nTotalFrames);
-    if (pUnit && UnitGetMode(pUnit) != Death) {
+    if (D2Common::Units::GetAnimMode(pUnit) != Death) {
       return;
     }
     if (nCurrentFrame != 4) {
