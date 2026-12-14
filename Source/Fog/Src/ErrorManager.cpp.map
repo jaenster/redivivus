@@ -230,6 +230,45 @@
       ]
     },
     {
+      "name": "SetFilePointerThunk",
+      "address": "00406940",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00406940"
+        }
+      ],
+      "namespace": "Fog::Source::SFile",
+      "calledFunctions": [
+        "SFileSetFilePointer",
+        "SetFilePointerThunk"
+      ],
+      "usedTypes": [
+        "D2MPQFileStrc",
+        "int32_t",
+        "uint32_t"
+      ],
+      "dh": "92aa9f27",
+      "paramStorage": [
+        [
+          "pFileHandle",
+          "ECX:4"
+        ],
+        [
+          "nOffset",
+          "EDX:4"
+        ],
+        [
+          "pnOffsetHigh",
+          "Stack[0x4]:4"
+        ],
+        [
+          "dwMoveMethod",
+          "Stack[0x8]:4"
+        ]
+      ]
+    },
+    {
       "name": "GetUseDirectCommand",
       "address": "00406d20",
       "lines": [

@@ -400,14 +400,14 @@ Source/Fog/Memory.cpp	479	NOTWIN	Win: call to OutOfMemoryHandler (GlobalMemorySt
 Source/Fog/Memory.cpp	719	NOTWIN	Win: call to OutOfMemoryHandler (GlobalMemoryStatus report, NOTWIN def); Mac: nothing
 Source/Fog/Memory.cpp	722	NOTWIN	Win: RaiseException(0xe0000001) SEH on pool-system exhaustion; Mac: nothing
 Source/Fog/Memory.cpp	1038	MAC	Mac: MEMORY_HookReturnsZeroA/B, two empty 1.14d Mac hooks returning 0; plain C
-Source/Fog/Source/SFile.cpp	178	NOTWIN	Win: SHGetFolderPathA (shell folders), SafeCreateDirectoryTree
-Source/Fog/Source/SFile.cpp	236	NOTWIN	Win: SHGetFolderPathA, PathGetKnownFolderPath (shell folders)
-Source/Fog/Source/SFile.cpp	266	NOTWIN	Win: MoveDirectoryRecursive (FindFirstFileA/MoveFileA/RemoveDirectoryA), only for registry save-path migration
-Source/Fog/Source/SFile.cpp	355	NOTWIN	Win: GetAndCreateSavePath via SRegLoadString/SRegSaveString (registry) + shell-folder save path
-Source/Fog/Source/SFile.cpp	398	NOTWIN	Mac: FOG_AppendBackslash/GetInstallPath/GetSavePath, plain C; LAYER (GetExecutableDirectory->GetModuleFileNameA)
-Source/Fog/Source/SFile.cpp	593	NOTWIN	Win: LogCpuInfo (cpuid / rdtsc benchmark, Windows-only CPU query)
-Source/Fog/Source/SFile.cpp	597	MAC	Win: logs "Application Path" via FileToolsGetExecutableFolderPath (GetModuleFileNameA, in Win32Mac); 1.14d Mac omits it
-Source/Fog/Source/SFile.cpp	607	MAC	Mac: "BOOL" declaration of bGotName, needed because the preceding block (which declares it) is omitted on Mac
+Source/Fog/Source/SFile.cpp	170	NOTWIN	Win: SHGetFolderPathA (shell folders), SafeCreateDirectoryTree
+Source/Fog/Source/SFile.cpp	228	NOTWIN	Win: SHGetFolderPathA, PathGetKnownFolderPath (shell folders)
+Source/Fog/Source/SFile.cpp	258	NOTWIN	Win: MoveDirectoryRecursive (FindFirstFileA/MoveFileA/RemoveDirectoryA), only for registry save-path migration
+Source/Fog/Source/SFile.cpp	347	NOTWIN	Win: GetAndCreateSavePath via SRegLoadString/SRegSaveString (registry) + shell-folder save path
+Source/Fog/Source/SFile.cpp	390	NOTWIN	Mac: FOG_AppendBackslash/GetInstallPath/GetSavePath, plain C; LAYER (GetExecutableDirectory->GetModuleFileNameA)
+Source/Fog/Source/SFile.cpp	585	NOTWIN	Win: LogCpuInfo (cpuid / rdtsc benchmark, Windows-only CPU query)
+Source/Fog/Source/SFile.cpp	589	MAC	Win: logs "Application Path" via FileToolsGetExecutableFolderPath (GetModuleFileNameA, in Win32Mac); 1.14d Mac omits it
+Source/Fog/Source/SFile.cpp	599	MAC	Mac: "BOOL" declaration of bGotName, needed because the preceding block (which declares it) is omitted on Mac
 Source/Fog/Source/SFile.h	22	CARBON	Win32 SDK stand-ins, off where a Win32 layer owns the types (Win32Mac or Win32Posix): no-layer fallback _SYSTEM_INFO/_WIN32_FIND_DATAA; Win32Mac.h supplies them.
 Source/Fog/Source/SFile.h	105	NOTWIN	Win: GetAndCreateSavePath (registry+SHGetFolderPath); Mac: FOG_GetSavePath exe dir+"Save\" LAYER (GetModuleFileNameA)
 Source/Fog/Src/AsyncData.cpp	281	CARBON	Win: SetPriority -> Storm SetRequestPriorityByBuffer; absent from Mac binary (StormMac SFilePrioritizeRequest)
@@ -424,21 +424,21 @@ Source/Fog/Src/D2QSSocket.cpp	313	CARBON	Win: Init (CreateEventA, CreateThread, 
 Source/Fog/Src/ErrorManager.cpp	21	CARBON	Mac: #include CoreServices.h + MacShell.h
 Source/Fog/Src/ErrorManager.cpp	51	CARBON	Mac: zero-init _RTL_CRITICAL_SECTION = Win32Mac pthread_mutex_t typedef
 Source/Fog/Src/ErrorManager.cpp	55	CARBON	Win: _RTL_CRITICAL_SECTION field initializer (DebugInfo/LockCount), Win layout vs Win32Mac pthread mutex
-Source/Fog/Src/ErrorManager.cpp	172	NOTWIN	Win: GetParentProcessId via CreateToolhelp32Snapshot/Process32First/Next (ToolHelp)
-Source/Fog/Src/ErrorManager.cpp	196	NOTWIN	Win: OpenProcess, GetModuleFileNameExA (process module query)
-Source/Fog/Src/ErrorManager.cpp	211	NOTWIN	Win: WriteCrashReportProcessInfo: AllocateAndInitializeSid, CheckTokenMembership, parent process (crash report)
-Source/Fog/Src/ErrorManager.cpp	317	MIXED	split: CRASHY_* prototypes CARBON; gaMacLanguageNames + portable WriteCrashReportProcessInfo NOTWIN (!defined(_WIN32)). Mac: CRASHY_* decls (Mac crash lib) + portable WriteCrashReportProcessInfo via crashy::Printf
-Source/Fog/Src/ErrorManager.cpp	387	NOTWIN	Win: InitializeSystemInfo: GetVersionExA, GlobalMemoryStatus(Ex), GetSystemInfo (OS/version queries)
-Source/Fog/Src/ErrorManager.cpp	598	CARBON	Win: OutputDebugStringIfCapsLock: GetAsyncKeyState, OutputDebugStringA (in Win32Mac and Win32Posix); absent from Mac bin
-Source/Fog/Src/ErrorManager.cpp	627	NOTWIN	Win: Fog exception filter DumpLog: CRASH_DumpRegisters, CRASH_EnumerateThreads, CRASH_FormatStackTrace, CrashDumpWriterThread
-Source/Fog/Src/ErrorManager.cpp	715	CARBON	Mac: DumpLog via CRASHY_Exit/CRASHY_WriteThreadBacktrace/CRASHY_WriteModules (Mac crash library entry points)
-Source/Fog/Src/ErrorManager.cpp	797	NOTWIN	Win: CrashFillupCrashTxt: CRASH_DumpThreadContext, CRASH_DumpRegisters, CRASH_EnumerateThreads (crash dump)
-Source/Fog/Src/ErrorManager.cpp	877	CARBON	Mac: CrashFillupCrashTxt via CRASHY_WriteThreadBacktrace/Registers/OtherThreadBacktraces (Mac crash lib)
-Source/Fog/Src/ErrorManager.cpp	1107	NOTWIN	Win: InitErrorManager: LoadStackCrawlDbgHelp, CRASH_SetExceptionHandler, SRegLoadValue; the POSIX one is its own block after FOG_InitErrorManager (D2_BACKEND_POSIX)
-Source/Fog/Src/ErrorManager.cpp	5299	CARBON	Mac: FSFindFolder, FSGetCatalogInfo, PATH_MakeMacPathToken (Win32Mac), "\p" string
-Source/Fog/Src/ErrorManager.cpp	5322	NOTWIN	Mac: ERRORMANAGER_ReturnTrue/ReturnFalse stubs (no crash dump; Bnclient Mac caller); portable, any non-Windows build may call them
-Source/Fog/Src/ErrorManager.cpp	5335	CARBON	Mac: FOG_InitErrorManager: Gestalt, MAC_GetSharedSupportPath, CRASHY_SetCrashCallback, SERR_SetDisplayErrorCallback; its portable half is the POSIX InitErrorManager
-Source/Fog/Src/ErrorManager.cpp	5500	CARBON	Mac: FOG_GetFramePointer, only used by D2gfx/Mac renderer (fp_fatal / FRAMEPOINTER_FATAL)
+Source/Fog/Src/ErrorManager.cpp	180	NOTWIN	Win: GetParentProcessId via CreateToolhelp32Snapshot/Process32First/Next (ToolHelp)
+Source/Fog/Src/ErrorManager.cpp	204	NOTWIN	Win: OpenProcess, GetModuleFileNameExA (process module query)
+Source/Fog/Src/ErrorManager.cpp	219	NOTWIN	Win: WriteCrashReportProcessInfo: AllocateAndInitializeSid, CheckTokenMembership, parent process (crash report)
+Source/Fog/Src/ErrorManager.cpp	325	MIXED	split: CRASHY_* prototypes CARBON; gaMacLanguageNames + portable WriteCrashReportProcessInfo NOTWIN (!defined(_WIN32)). Mac: CRASHY_* decls (Mac crash lib) + portable WriteCrashReportProcessInfo via crashy::Printf
+Source/Fog/Src/ErrorManager.cpp	395	NOTWIN	Win: InitializeSystemInfo: GetVersionExA, GlobalMemoryStatus(Ex), GetSystemInfo (OS/version queries)
+Source/Fog/Src/ErrorManager.cpp	606	CARBON	Win: OutputDebugStringIfCapsLock: GetAsyncKeyState, OutputDebugStringA (in Win32Mac and Win32Posix); absent from Mac bin
+Source/Fog/Src/ErrorManager.cpp	635	NOTWIN	Win: Fog exception filter DumpLog: CRASH_DumpRegisters, CRASH_EnumerateThreads, CRASH_FormatStackTrace, CrashDumpWriterThread
+Source/Fog/Src/ErrorManager.cpp	723	CARBON	Mac: DumpLog via CRASHY_Exit/CRASHY_WriteThreadBacktrace/CRASHY_WriteModules (Mac crash library entry points)
+Source/Fog/Src/ErrorManager.cpp	805	NOTWIN	Win: CrashFillupCrashTxt: CRASH_DumpThreadContext, CRASH_DumpRegisters, CRASH_EnumerateThreads (crash dump)
+Source/Fog/Src/ErrorManager.cpp	885	CARBON	Mac: CrashFillupCrashTxt via CRASHY_WriteThreadBacktrace/Registers/OtherThreadBacktraces (Mac crash lib)
+Source/Fog/Src/ErrorManager.cpp	1115	NOTWIN	Win: InitErrorManager: LoadStackCrawlDbgHelp, CRASH_SetExceptionHandler, SRegLoadValue; the POSIX one is its own block after FOG_InitErrorManager (D2_BACKEND_POSIX)
+Source/Fog/Src/ErrorManager.cpp	5307	CARBON	Mac: FSFindFolder, FSGetCatalogInfo, PATH_MakeMacPathToken (Win32Mac), "\p" string
+Source/Fog/Src/ErrorManager.cpp	5330	NOTWIN	Mac: ERRORMANAGER_ReturnTrue/ReturnFalse stubs (no crash dump; Bnclient Mac caller); portable, any non-Windows build may call them
+Source/Fog/Src/ErrorManager.cpp	5343	CARBON	Mac: FOG_InitErrorManager: Gestalt, MAC_GetSharedSupportPath, CRASHY_SetCrashCallback, SERR_SetDisplayErrorCallback; its portable half is the POSIX InitErrorManager
+Source/Fog/Src/ErrorManager.cpp	5508	CARBON	Mac: FOG_GetFramePointer, only used by D2gfx/Mac renderer (fp_fatal / FRAMEPOINTER_FATAL)
 Source/Fog/Src/ErrorManager.h	105	NOTWIN	Mac: void WriteCrashReportProcessInfo (portable crashy::Printf body); Win: bool (SID/process info)
 Source/Fog/Src/ErrorManager.h	140	CARBON	Mac: void DumpLog prototype = CRASHY_Exit-ending Mac filter; Win: int SEH disposition
 Source/Fog/Src/Excel/Excel.cpp	1344	MAC	Mac: EXCEL_WalkTable20, TXT_SwapTableRecords, FOG_GetStringFromLinkIndex, plain C 1.14d Mac-only functions
