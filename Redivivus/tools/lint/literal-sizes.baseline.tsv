@@ -2,6 +2,7 @@
 8	3rdparty/crashy/src/win/Logging.cpp
 1	3rdparty/crashy/src/win/Logging_ModuleInfo.cpp
 3	3rdparty/zlib/crc32.c
+6	Redivivus/Replay/ReplayState.cpp
 5	Redivivus/Server/test/engine/cmp3/d2cmp_spritecache_test.cpp
 5	Redivivus/Server/test/engine/cmp3/d2cmp_tiles_test.cpp
 3	Redivivus/Server/test/engine/cmp4/cmp4_mpq.h
@@ -115,6 +116,7 @@
 3	Redivivus/Server/test/engine/msg4/npc_menu_more_test.cpp
 3	Redivivus/Server/test/engine/msg4/save_parse_test.cpp
 2	Redivivus/Server/test/engine/quest_test.cpp
+1	Redivivus/Server/test/engine/replay/replay_test.cpp
 1	Redivivus/Server/test/engine/skills4/missile_sweep_test.cpp
 1	Redivivus/Server/test/engine/storm/sstr_test.cpp
 4	Redivivus/Server/test/engine/storm2/scomp_determinism_test.cpp
