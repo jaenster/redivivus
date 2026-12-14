@@ -258,6 +258,10 @@ BOOL __fastcall BeginScene(BOOL bClear, BYTE nRed, BYTE nGreen, BYTE nBlue) {
     return 1;
 }
 
+void __fastcall UpdateScaleFactor(int32_t nScaleFactor) {
+    gnScaleFactor = nScaleFactor;
+}
+
 BOOL __fastcall SetGamma(int32_t nGamma) {
     FxU32 nResult;
     if (gbWINDOWED > 0) {

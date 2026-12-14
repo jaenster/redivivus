@@ -77,30 +77,6 @@
       "dh": "7bd595ba"
     },
     {
-      "name": "UpdateScaleFactor",
-      "address": "005090a0",
-      "lines": [
-        {
-          "line": 1,
-          "address": "005090a0"
-        }
-      ],
-      "namespace": "D2Glide::Renderer::Glide",
-      "calledFunctions": [
-        "UpdateScaleFactor"
-      ],
-      "usedTypes": [
-        "int32_t"
-      ],
-      "dh": "5104fcf4",
-      "paramStorage": [
-        [
-          "nScaleFactor",
-          "ECX:4"
-        ]
-      ]
-    },
-    {
       "name": "SetPerspectiveMode",
       "address": "00509660",
       "lines": [
