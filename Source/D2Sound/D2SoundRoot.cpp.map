@@ -4,21 +4,6 @@
   "file": "Source/D2Sound/D2SoundRoot.cpp",
   "functions": [
     {
-      "name": "GetSound3DFlag",
-      "address": "00513b70",
-      "lines": [
-        {
-          "line": 1,
-          "address": "00513b70"
-        }
-      ],
-      "namespace": "D2Sound",
-      "calledFunctions": [
-        "GetSound3DFlag"
-      ],
-      "dh": "3b46ea94"
-    },
-    {
       "name": "GetSoundQualityFlag",
       "address": "00513b90",
       "lines": [

@@ -140,6 +140,11 @@ DWORD __stdcall GetPrimaryBufferModeFlag() {
 #endif
 }
 
+// 1.14d mac: 002e76c3
+DWORD __stdcall GetSound3DFlag() {
+    return gbSound3DEnabled;
+}
+
 // 1.14d mac: 002e76e9
 DWORD __stdcall GetHardwareAccelerationFlag() {
 #if !defined(_WIN32) && D2_MAC_CARBON

@@ -12,11 +12,6 @@
 
 namespace D2Sound {
 
-// 1.14d mac: 002e76c3
-DWORD __stdcall GetSound3DFlag() {
-    return gbSound3DEnabled;
-}
-
 // 1.14d mac: 002e76d5
 // On the Mac the quality is a byte that is set only for EAX 2; the getter doubles it.
 DWORD __stdcall GetSoundQualityFlag() {
