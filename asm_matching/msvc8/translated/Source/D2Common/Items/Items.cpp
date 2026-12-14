@@ -5567,7 +5567,7 @@ static void __stdcall SerializeComplexItem(D2UnitStrc * pItemUnit, D2BitBufferSt
 
     ITEMS_WriteBitsInline(pBitBuffer, ITEMS_GetItemVersionInline(pItemUnit), 10);
     ITEMS_WriteBitsInline(pBitBuffer, Units::GetAnimMode(pItemUnit), 3);
-    if (!ITEMS_IsOnGroundInline(pItemUnit)) {
+    if (Units::GetAnimMode(pItemUnit) != Ground && Units::GetAnimMode(pItemUnit) != Dropped) {
       ITEMS_WriteBitsInline(pBitBuffer, GetBodyLocation(pItemUnit), 4);
       // min(max(x, 0), 15) with the first of its four reads expanded and the others called.
       ITEMS_WriteBitsInline(pBitBuffer, (((uint32_t)Units::GetXPosFromDynamicPathUnitInline(pItemUnit) > 0u ? (uint32_t)Units::GetXPosFromDynamicPathUnit(pItemUnit) : 0u) < 15u) ? ((uint32_t)Units::GetXPosFromDynamicPathUnit(pItemUnit) > 0u ? (uint32_t)Units::GetXPosFromDynamicPathUnit(pItemUnit) : 0u) : 15u, 4);
