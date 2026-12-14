@@ -1423,43 +1423,44 @@ static void sInputExecuteSkillCommand(D2UnderMouseStrc * pUnderMouse) {
     BOOL bForceInteract = FALSE;
     const int nWeaponClass = D2Common::Skills::GetSkillWeaponClass(pPlayerUnit_lcl, *ppSkill);
     D2SkillsTxt* pSkillsTxt = 0;
-    // codegen-chosen: the original's shape - three exits by goto to the point-target and unit-target paths
+    int bUseOnTarget = 0;
+    int bSkillValid = 1;
     if (*ppSkill) {
       pSkillsTxt = D2Common::Skills::GetSkillsTxt(*ppSkill);
       if (!pSkillsTxt) {
-        goto cast_or_move_to_point;
+        bSkillValid = 0;
       }
     }
 
-    if (!pUnit) {
-      goto cast_or_move_to_point;
-    }
-
-    if (!pSkillsTxt) {
-      goto use_on_target_unit;
-    }
-
-    if ((pUnderMouse->flags & 2) && nWeaponClass != 1) {
-      switch ((int)UnitGetType(pUnit)) {
-        case UNIT_OBJECT:
-        case UNIT_ITEM:
-          if (!(pSkillsTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[3])) {
-            goto cast_or_move_to_point;
+    if (bSkillValid && pUnit) {
+      if (!pSkillsTxt) {
+        bUseOnTarget = 1;
+      } else {
+        int bToPoint = 0;
+        if ((pUnderMouse->flags & 2) && nWeaponClass != 1) {
+          switch ((int)UnitGetType(pUnit)) {
+            case UNIT_OBJECT:
+            case UNIT_ITEM:
+              if (!(pSkillsTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[3])) {
+                bToPoint = 1;
+              } else {
+                bForceInteract = TRUE;
+              }
+              break;
+            case UNIT_WARP:
+              dwFlags |= 0x100;
+              bToPoint = 1;
+              break;
           }
-          bForceInteract = TRUE;
-          break;
-        case UNIT_WARP:
-          dwFlags |= 0x100;
-          goto cast_or_move_to_point;
+        }
+
+        if (!bToPoint && (UnitGetType(pUnit) != UNIT_MONSTER || !CUnit::IsActive(pUnit) || (pSkillsTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0]))) {
+          bUseOnTarget = 1;
+        }
       }
     }
 
-    if (UnitGetType(pUnit) != UNIT_MONSTER || !CUnit::IsActive(pUnit) || (pSkillsTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0])) {
-      goto use_on_target_unit;
-    }
-
-cast_or_move_to_point:
-    {
+    if (!bUseOnTarget) {
       const uint32_t bNoTarget = dwFlags & 0x20;
       if (bNoTarget || ((dwFlags & 2) && nWeaponClass != 1)) {
         int nUseState = 0;
@@ -1488,7 +1489,6 @@ cast_or_move_to_point:
       return;
     }
 
-use_on_target_unit:
     {
       const int nTargetType = UnitGetType(pUnit);
       const int nTargetUnitGUID = UnitGetId(pUnit);
