@@ -2153,13 +2153,6 @@ static inline BOOL CheckItemFlagInline(D2UnitStrc * pUnit, eD2ItemFlag eItemFlag
     return 0;
 }
 
-static inline eInventoryPage GetContainingInventoryPageInline(D2UnitStrc * pUnit) {
-    if (GetTypeInline(pUnit) == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
-        return pUnit->pUnitData.pUnitDataItem->ePage;
-    }
-    return INVPAGE_None;
-}
-
 // Counts unidentified items in a player's inventory and equipped slots. Iterates all inventory slots; counts carried items on INVENTORY_GRID_TYPE_INVENTORY pages (INVPAGE_INVENTORY or INVPAGE_CUBE) and body-loc slots whose ITEMFLAG_IDENTIFIED is not set. Returns the count.
 // 1.14d mac: 00175d39
 int32_t __stdcall PlayerGetUnidentifiedItemsCount(D2UnitStrc * pUnit) {
@@ -2174,12 +2167,8 @@ int32_t __stdcall PlayerGetUnidentifiedItemsCount(D2UnitStrc * pUnit) {
         if (!CheckItemFlagInline(pCarriedItem, ITEMFLAG_IDENTIFIED)) {
           nGridType = INVENTORY::Inventory::ItemGetItemDataD2InventoryGridType(pCurItem);
           if (nGridType == INVENTORY_GRID_TYPE_INVENTORY) {
-            if (GetTypeInline(pCarriedItem) == UNIT_ITEM) {
-              if (GetContainingInventoryPageInline(pCarriedItem) == INVPAGE_INVENTORY) {
-                nCount++;
-              } else if (GetContainingInventoryPageInline(pCarriedItem) == INVPAGE_CUBE) {
-                nCount++;
-              }
+            if (GetContainingInventoryPage(pCarriedItem) == INVPAGE_INVENTORY || GetContainingInventoryPage(pCarriedItem) == INVPAGE_CUBE) {
+              nCount++;
             }
           } else if (nGridType == INVENTORY_GRID_TYPE_BODYLOC) {
             nCount++;
