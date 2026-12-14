@@ -4,21 +4,6 @@
   "file": "Source/D2Sound/D2SoundRoot.cpp",
   "functions": [
     {
-      "name": "GetPrimaryBufferModeFlag",
-      "address": "00513b60",
-      "lines": [
-        {
-          "line": 1,
-          "address": "00513b60"
-        }
-      ],
-      "namespace": "D2Sound",
-      "calledFunctions": [
-        "GetPrimaryBufferModeFlag"
-      ],
-      "dh": "eca902d3"
-    },
-    {
       "name": "GetSound3DFlag",
       "address": "00513b70",
       "lines": [

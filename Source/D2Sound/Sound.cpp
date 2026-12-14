@@ -130,6 +130,16 @@ IDirectSound * __stdcall GetDirectSoundDevice() {
     return gpDirectSound;
 }
 
+// 1.14d mac: 002e76bc
+// The Mac has no primary-buffer 3D mode.
+DWORD __stdcall GetPrimaryBufferModeFlag() {
+#if !defined(_WIN32) && D2_MAC_CARBON
+    return 0;
+#else
+    return gbDSoundPrimaryBufferMode;
+#endif
+}
+
 // 1.14d mac: 002e76e9
 DWORD __stdcall GetHardwareAccelerationFlag() {
 #if !defined(_WIN32) && D2_MAC_CARBON

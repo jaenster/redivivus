@@ -86,6 +86,21 @@
       "dh": "65b408d9"
     },
     {
+      "name": "GetPrimaryBufferModeFlag",
+      "address": "00513b60",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00513b60"
+        }
+      ],
+      "namespace": "D2Sound",
+      "calledFunctions": [
+        "GetPrimaryBufferModeFlag"
+      ],
+      "dh": "eca902d3"
+    },
+    {
       "name": "GetHardwareAccelerationFlag",
       "address": "00513bb0",
       "lines": [

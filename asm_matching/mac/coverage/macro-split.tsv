@@ -230,19 +230,19 @@ Source/D2Rave/Src/raveVertex.cpp	8	CARBON	Mac PPC: QuickDraw 3D RAVE (QA*), Draw
 Source/D2Rave/Src/raveWall.cpp	12	CARBON	Mac PPC: QuickDraw 3D RAVE (QA*), DrawSprocket, D2Rave renderer internals
 Source/D2Sound/Sound.cpp	50	CARBON	Mac: gbSoundHardwareAccelerationOff byte, no driver scan (Win32Mac DirectSound); Win: gnSoundHardwareAcceleration
 Source/D2Sound/Sound.cpp	61	NOTWIN	Win: DetectLegacySoundDrivers DirectSoundEnumerate callback matching Win9x .VXD driver names
-Source/D2Sound/D2SoundRoot.cpp	18	CARBON	Mac: no primary-buffer 3D mode (Win32Mac DirectSound); Win: gbDSoundPrimaryBufferMode
-Source/D2Sound/D2SoundRoot.cpp	33	CARBON	Mac: quality byte doubled, EAX2-only (Win32Mac DirectSound shape); Win: gnSoundQualityMode
-Source/D2Sound/D2SoundRoot.cpp	41	CARBON	Win: GetEAXEnabledFlag; Mac drops it, Win32Mac has no EAX set on samples
-Source/D2Sound/Sound.cpp	135	CARBON	Mac: gbSoundHardwareAccelerationOff^1 (Win32Mac DirectSound); Win: gnSoundHardwareAcceleration
+Source/D2Sound/Sound.cpp	136	CARBON	Mac: no primary-buffer 3D mode (Win32Mac DirectSound); Win: gbDSoundPrimaryBufferMode
+Source/D2Sound/D2SoundRoot.cpp	23	CARBON	Mac: quality byte doubled, EAX2-only (Win32Mac DirectSound shape); Win: gnSoundQualityMode
+Source/D2Sound/D2SoundRoot.cpp	31	CARBON	Win: GetEAXEnabledFlag; Mac drops it, Win32Mac has no EAX set on samples
+Source/D2Sound/Sound.cpp	145	CARBON	Mac: gbSoundHardwareAccelerationOff^1 (Win32Mac DirectSound); Win: gnSoundHardwareAcceleration
 Source/D2Sound/D2SoundUntil.cpp	147	NOTWIN	Win: CreateFileMappingA/MapViewOfFile + VerQueryValueA reading a VXD/PE version resource
 Source/D2Sound/D2SoundUntil.cpp	271	MAC	Mac: SOUND_FreeAllSoundSmps loop over D2SoundSmpFree (Windows inlines); calls nothing Carbon
 Source/D2Sound/Sound.cpp	25	CARBON	Win: gpEAXInterface1 IDirectSound3DBuffer; Win32Mac DirectSound has no 3D buffer
 Source/D2Sound/Sound.cpp	34	CARBON	Mac: byte flags, no primary-buffer/driver-scan vars (Win32Mac DirectSound); Win: BOOL/uint32 set
 Source/D2Sound/Sound.cpp	111	CARBON	Win: gpEAXInterface1->Release (IDirectSound3DBuffer absent in Win32Mac)
-Source/D2Sound/Sound.cpp	153	CARBON	Win: EAX1 IKsPropertySet::Set + ClampAttenuation; Win32Mac offers EAX2 only
-Source/D2Sound/Sound.cpp	161	CARBON	SOUND_EAX_SET_IS_EAX2 macro: Mac byte flag vs ==2, follows Win32Mac EAX2-only shape
-Source/D2Sound/Sound.cpp	210	CARBON	Mac: InitDirectSound without 3D buffer/driver delay (Win32MacDirectSound.h); Win: DirectSoundCreate, QueryInterface 3D
-Source/D2Sound/Sound.cpp	458	MIXED	split: Mac Init CARBON (D2_MAC_CARBON); in the Windows one the VXD driver scan locals and code defined(_WIN32), the retry ladder for any !CARBON build. Mac: retry ladder (Win32Mac DS); Win: DirectSoundEnumerateA, GetWindowsDirectoryA, VXD version scan + retry ladder
+Source/D2Sound/Sound.cpp	163	CARBON	Win: EAX1 IKsPropertySet::Set + ClampAttenuation; Win32Mac offers EAX2 only
+Source/D2Sound/Sound.cpp	171	CARBON	SOUND_EAX_SET_IS_EAX2 macro: Mac byte flag vs ==2, follows Win32Mac EAX2-only shape
+Source/D2Sound/Sound.cpp	220	CARBON	Mac: InitDirectSound without 3D buffer/driver delay (Win32MacDirectSound.h); Win: DirectSoundCreate, QueryInterface 3D
+Source/D2Sound/Sound.cpp	468	MIXED	split: Mac Init CARBON (D2_MAC_CARBON); in the Windows one the VXD driver scan locals and code defined(_WIN32), the retry ladder for any !CARBON build. Mac: retry ladder (Win32Mac DS); Win: DirectSoundEnumerateA, GetWindowsDirectoryA, VXD version scan + retry ladder
 Source/D2Sound/Sound.data.h	25	CARBON	Mac: bool externs for 3D/quality/EAX flags (Win32Mac DS shape); Win: BOOL + g_bSoundDriverScanComplete
 Source/D2Sound/Sound.h	20	CARBON	Win32 SDK stand-ins, off where a Win32 layer owns the types (Win32Mac or Win32Posix): fwd-declares WAVEFORMATEX for non-Win non-Mac.
 Source/D2Sound/Sound.h	45	CARBON	Win32 SDK stand-ins, off where a Win32 layer owns the types (Win32Mac or Win32Posix): defines packed WAVEFORMATEX for non-Win non-Mac.

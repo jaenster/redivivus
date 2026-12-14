@@ -12,16 +12,6 @@
 
 namespace D2Sound {
 
-// 1.14d mac: 002e76bc
-// The Mac has no primary-buffer 3D mode.
-DWORD __stdcall GetPrimaryBufferModeFlag() {
-#if !defined(_WIN32) && D2_MAC_CARBON
-    return 0;
-#else
-    return gbDSoundPrimaryBufferMode;
-#endif
-}
-
 // 1.14d mac: 002e76c3
 DWORD __stdcall GetSound3DFlag() {
     return gbSound3DEnabled;
