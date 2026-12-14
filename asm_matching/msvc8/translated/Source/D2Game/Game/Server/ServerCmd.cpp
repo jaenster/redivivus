@@ -51,12 +51,9 @@ int * __fastcall GetMonsterOwnerGuidPtr(D2UnitStrc * pUnit) {
     return 0;
 }
 
-// codegen-chosen: a static the original never calls, kept by an unevaluated call so VC8 gives it its
-// register convention (client id in EDX, buffer in ECX, size in EAX), as the original has it
-static void SendPacketToClientThunk(int32_t nClientId, char * szText, uint32_t nSize) {
+static inline void SendPacketToClientThunk(int32_t nClientId, char * szText, uint32_t nSize) {
     D2Net::Game::Server::SendPacketToClient(0, nClientId, szText, nSize);
 }
-static void * keep_0053b1a0 = (0 ? (SendPacketToClientThunk(*(int32_t *)0, *(char * *)0, *(uint32_t *)0), (void *)0) : (void *)0);
 
 // 1.14d mac: 001b033e
 int __fastcall SendBufferToClient(int32_t nClientId, uint16_t wGuildFlags, uint16_t wUniqueCode, char * szPlayerName) {
@@ -72,7 +69,7 @@ int __fastcall SendBufferToClient(int32_t nClientId, uint16_t wGuildFlags, uint1
 // 1.14d mac: 001b03b8
 void __fastcall SendConnectionTerminated(int32_t nClientId) {
     uint8_t nPacketId = 0xb0;
-    D2Net::Game::Server::SendPacketToClient('\0', nClientId, (char*)&nPacketId, 1);
+    SendPacketToClientThunk(nClientId, (char*)&nPacketId, 1);
 }
 
 // 1.14d mac: 001b03e9
@@ -86,7 +83,7 @@ void __fastcall SendConnectionRefused(int32_t nClientId, int32_t nReason) {
     D2SrvSysErrorStrc sPacket;
     sPacket.nPacketId = 0xb4;
     sPacket.nReason = nReason;
-    D2Net::Game::Server::SendPacketToClient('\0', nClientId, (char*)&sPacket, 5);
+    SendPacketToClientThunk(nClientId, (char*)&sPacket, 5);
 }
 
 }}}} // namespace D2Game::GAME::Server::ServerCmd
