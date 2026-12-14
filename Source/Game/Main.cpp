@@ -1643,7 +1643,9 @@ void __stdcall CreateRegedit() {
     }
 }
 
-static uint32_t __stdcall sErrorManagerTryGetProcAddress(HMODULE hModule, FARPROC * ppfnProc, LPCSTR szText) {
+// Stores the named export of hModule in *ppfnProc. LibLoadAdvapi32 expands it
+// four times; 1.14d keeps the unreferenced out-of-line copy as well.
+static inline uint32_t __stdcall sErrorManagerTryGetProcAddress(HMODULE hModule, FARPROC * ppfnProc, LPCSTR szText) {
     FARPROC pfnProc = GetProcAddress(hModule, szText);
     if (!pfnProc) {
       return 0;
@@ -1672,14 +1674,10 @@ BOOL __stdcall LibLoadAdvapi32() {
     BOOL bResult = FALSE;
     HMODULE hModule = LoadLibraryA("advapi32.dll");
     if (hModule) {
-      /* LPCSTR lpProcName for GetProcAddress */ /* HMODULE hModule for GetProcAddress */ pfnAllocateSid = (pfnAllocateAndInitializeSid)GetProcAddress(hModule, "AllocateAndInitializeSid");
-      /* LPCSTR lpProcName for GetProcAddress */ /* HMODULE hModule for GetProcAddress */ /* LPCSTR lpProcName for GetProcAddress */ /* HMODULE hModule for GetProcAddress */ /* LPCSTR lpProcName for GetProcAddress */ /* HMODULE hModule for GetProcAddress */ if (pfnAllocateSid) {
-        pInitializeAcl = (pfnInitializeAcl)GetProcAddress(hModule, "InitializeAcl");
-        if (pInitializeAcl) {
-          pAddAccessDeniedAce = (pfnAddAccessDeniedAce)GetProcAddress(hModule, "AddAccessDeniedAce");
-          if (pAddAccessDeniedAce) {
-            pSetSecurityInfo = (pfnSetSecurityInfo)GetProcAddress(hModule, "SetSecurityInfo");
-            if (pSetSecurityInfo) {
+      if (sErrorManagerTryGetProcAddress(hModule, (FARPROC *)&pfnAllocateSid, "AllocateAndInitializeSid")) {
+        if (sErrorManagerTryGetProcAddress(hModule, (FARPROC *)&pInitializeAcl, "InitializeAcl")) {
+          if (sErrorManagerTryGetProcAddress(hModule, (FARPROC *)&pAddAccessDeniedAce, "AddAccessDeniedAce")) {
+            if (sErrorManagerTryGetProcAddress(hModule, (FARPROC *)&pSetSecurityInfo, "SetSecurityInfo")) {
               nResult = (*pfnAllocateSid)(&sSidAuthority, 1, 0, 0, 0, 0, 0, 0, 0, 0, &pSid);
               if (nResult) {
                 nResult = (*pInitializeAcl)(aclBuf, 0x200, 2);
@@ -1900,7 +1898,6 @@ int32_t __stdcall WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lp
     return 0;
 }
 
-static void * keep_00406190 = (0 ? (sErrorManagerTryGetProcAddress(*(HMODULE *)0, *(FARPROC * *)0, *(LPCSTR *)0), (void *)0) : (void *)0);
 static void * keep_00406470 = (0 ? (OpenDiablo2Service(*(SC_HANDLE * *)0, *(SC_HANDLE * *)0), (void *)0) : (void *)0);
 #endif
 
