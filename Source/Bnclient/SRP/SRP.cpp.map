@@ -518,6 +518,31 @@
       ]
     },
     {
+      "name": "SrpFreeContext",
+      "address": "00528530",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00528530"
+        }
+      ],
+      "namespace": "Bnclient",
+      "calledFunctions": [
+        "SrpFreeContext",
+        "SMemFree"
+      ],
+      "usedTypes": [
+        "D2Srp *"
+      ],
+      "dh": "4ce57fa2",
+      "paramStorage": [
+        [
+          "ppContext",
+          "ECX:4"
+        ]
+      ]
+    },
+    {
       "name": "ExportPublicValues",
       "address": "00528550",
       "lines": [

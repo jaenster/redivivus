@@ -559,8 +559,7 @@ set(D2_MODULE_Bnclient_UNITS
     Source/Bnclient/grid.cpp  # 00522bb0, 2 runs
     Source/Bnclient/XSha1.cpp  # 00523af0, 1 run
     Source/Bnclient/Idea.cpp  # 005242c0, 1 run
-    Source/Bnclient/SRP/SRP.cpp  # 00527dc0, 4 runs
-    Source/Bnclient/BnclientRoot.cpp  # 00528530, 1 run
+    Source/Bnclient/SRP/SRP.cpp  # 00527db0, 3 runs
     Source/Bnclient/SHA1.cpp  # 00528c90, 1 run
     Source/Bnclient/SRP/SHA.cpp  # 0052a120, 1 run
 )

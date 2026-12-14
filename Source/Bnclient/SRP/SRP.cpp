@@ -250,6 +250,22 @@ D2Srp * * __fastcall CreateContext(D2Srp * * ppSrp) {
     return ppSrp;
 }
 
+} // namespace Bnclient::SRP
+
+namespace Bnclient {
+
+void __fastcall SrpFreeContext(D2Srp * * ppContext) {
+    if (!*ppContext) {
+      return;
+    }
+
+    Storm::Source::SMem::SMemFree(*ppContext, "delete", -1, 0);
+}
+
+} // namespace Bnclient
+
+namespace Bnclient::SRP {
+
 BOOL __thiscall ExportPublicValues(D2Srp * * ppSrp, uint32_t * pnGeneratorLen, void * pGeneratorOut, uint32_t * pnModulusLen, void * pModulusOut) {
     if (!(*ppSrp)->bInitialized) {
       return 0;

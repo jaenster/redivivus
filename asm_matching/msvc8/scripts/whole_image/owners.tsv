@@ -7,7 +7,7 @@ Source/globals/D2gfx	Source/D2gfx/Src/D2GFX
 Source/globals/D2Glide	Source/D2Glide/Renderer/Glide
 Source/globals/D2DDraw	Source/D2DDraw/Renderer/DirectDraw
 Source/globals/D2Sound	Source/D2Sound/D2SoundRoot
-Source/globals/Bnclient	Source/Bnclient/BnclientRoot
+Source/globals/Bnclient	Source/Bnclient/SRP/SRP
 Source/globals/D2Lang	Source/D2Lang/D2LangRoot
 Source/globals/D2Net	Source/D2Net/Src/D2Net
 Source/globals/D2Game	Source/D2Game/D2GameRoot
