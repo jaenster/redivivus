@@ -1,6 +1,6 @@
 """Rebuild the crashy translation units in the combined VC8 link.
 
-The five units are compiled from their sources as the oracle has them,
+The four units are compiled from their sources as the oracle has them,
 in both forms: the IL for the link and an ordinary object, from which
 removed_copies takes the out-of-line inline copies. No source text is
 changed. CL supplies every byte of every function. The live code is
@@ -25,9 +25,7 @@ def copies(link):
         if not unit.name.endswith(".il.obj"):
             continue
         stem = unit.name.removesuffix(".il.obj")
-        if stem not in ("inspectorreport", "DebugHelp", "Module", "Logging_StackTrace", "Utils"):
-            continue
-        if stem == "Utils" and unit.parent.name != "win":
+        if stem not in ("inspectorreport", "DebugHelp", "Module", "Logging_StackTrace"):
             continue
         tu = "3rdparty/crashy/src/" + ("" if stem == "inspectorreport" else "win/") + stem
         src = Path(link.args[i])
@@ -62,14 +60,9 @@ def copies(link):
 INLINE = (
     "?ReportCopyFixed@",
     "?ReportCopyBounded@",
-    "_NtCurrentTeb",
     "?DEBUG_ReadDebugDirectoryEntry@",
-    "?DEBUG_IsValidDosHeaderInline@",
-    "?DEBUG_IsValidNtHeadersInline@",
     "?StackTraceSymbolsReady@",
-    "?StackTraceFileName@",
     "??0CDbgHelpLock@NDebugHelp@crashy@_3rdparty@Fog@@QAE@P",
-    "?wcsrchr@",
     "?DebuggerAttached@",
 )
 
