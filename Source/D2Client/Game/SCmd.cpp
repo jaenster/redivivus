@@ -169,6 +169,7 @@
 #include "Source/D2Common/D2SeedStrc.h"
 #include "Source/D2Common/DataTbls/ItemTbls.h"
 #include "Source/D2Common/DataTbls/MonsterTbls.h"
+#include "Source/D2Common/DataTbls/MonsterTbls.inline.h"
 #include "Source/D2Common/Dungeon/Dungeon.h"
 #include "Source/D2Common/Drlg/D2DrlgLevelDataList.h"
 #include "Source/D2Common/Drlg/D2DrlgReplaceRoomStrc.h"
@@ -3368,17 +3369,6 @@ void __fastcall SCmdUpdateLifePercent(D2SCmdHealthUpdateStrc * pBytes) {
     Roster::SetRosterPlayerHpPercent(pBytes->dwUnitGUID, (uint8_t)((int)(pBytes->nHpPercent128 * 100) / 128));
 }
 
-static __forceinline D2MonStats2Txt* SCMD_GetMonStats2TxtInline(int nMonStatsId) {
-    if (nMonStatsId < 0 || nMonStatsId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
-      return nullptr;
-    }
-    const int nMonStats2Id = D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nMonStatsId].MonStatsEx;
-    if (nMonStats2Id >= 0 && nMonStats2Id < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsExSize) {
-      return D2Common::ITEMS::Items::sgptDataTable->pTxtMonStatsEx + nMonStats2Id;
-    }
-    return nullptr;
-}
-
 static inline int SCMD_ComponentBitsInline(int nChoices) {
     return nChoices < 3 ? 1 : Fog::Memory::BitLength(nChoices - 1);
 }
@@ -3397,8 +3387,8 @@ void __fastcall sSCmd_NewMonsterEx(char * pPacketData) {
     uint8_t nMode = (uint8_t)Fog::BitBuffer::ReadUnsigned(&bitBuffer, 4);
     uint8_t* pComponents = nullptr;
     if (Fog::BitBuffer::ReadUnsigned(&bitBuffer, 1)) {
-      // codegen-chosen: the record lookup as forced-inline early returns; the component width from a forced-inline helper
-      D2MonStats2Txt* pMonStats2Txt = SCMD_GetMonStats2TxtInline(nClassId);
+      // codegen-chosen: the component width from a forced-inline helper
+      D2MonStats2Txt* pMonStats2Txt = D2Common::DATATBLS::MonsterTbls::MonStatsGetMonStats2(nClassId);
       if (!pMonStats2Txt) {
         return;
       }
