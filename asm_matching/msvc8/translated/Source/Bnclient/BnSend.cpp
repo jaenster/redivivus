@@ -2447,6 +2447,4 @@ static void * keep_0051dcd0 = (0 ? (sNewsTransformCDKeyCharacter(*(int *)0, *(ui
 static void * keep_0051dd10 = (0 ? (NibbleToHexDigit(*(uint32_t *)0), (void *)0) : (void *)0);
 static void * keep_0051dd20 = (0 ? (HexDigitToNibble(*(char *)0), (void *)0) : (void *)0);
 
-static void * keep_0051dd40 = (0 ? (FindCDKeyChar(*(uint8_t *)0), (void *)0) : (void *)0);
-
 }} // namespace Bnclient::BnSend
