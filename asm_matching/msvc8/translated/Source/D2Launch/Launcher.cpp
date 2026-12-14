@@ -108,6 +108,34 @@ int __stdcall CheckRevisionAndShowDialog(int nFrameIndex) {
     return 1;
 }
 
+}} // namespace D2Launch::Launcher
+
+namespace D2Launch { namespace MainMenus {
+
+// 1.14d mac: 002ba5e9
+int __stdcall PollBNConnectionPump(int nFrameIndex) {
+    BOOL bResult = Launcher::gpBNetCallbacks->pfnWaitForLogonResponse();
+    if (bResult) {
+      D2Win::Src::D2WinMain::ClearMessageLoopFlag();
+    }
+    if (!gnBusyFlag) {
+      bResult = Launcher::gpBNetCallbacks->pfnIsSocketConnected();
+      if (bResult) {
+        bResult = GetGlobalValue2();
+        if (!bResult) {
+          return 1;
+        }
+      }
+    }
+
+    D2Win::Src::D2WinMain::ClearMessageLoopFlag();
+    return 1;
+}
+
+}} // namespace D2Launch::MainMenus
+
+namespace D2Launch { namespace Launcher {
+
 // 1.14d mac: 002ba636
 int __stdcall HandleBnetConnect1(int nFrameIndex) {
     uint32_t dwResponseCtx;

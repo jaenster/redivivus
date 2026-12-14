@@ -6285,29 +6285,6 @@
         }
       ],
       "namespace": "D2Launch::MainMenus"
-    },
-    {
-      "name": "PollBNConnectionPump",
-      "address": "0043b890",
-      "lines": [
-        {
-          "line": 1,
-          "address": "0043b890"
-        }
-      ],
-      "namespace": "D2Launch::MainMenus",
-      "calledFunctions": [
-        "PollBNConnectionPump",
-        "ClearMessageLoopFlag",
-        "GetGlobalValue2"
-      ],
-      "dh": "9e5137b8",
-      "paramStorage": [
-        [
-          "nFrameIndex",
-          "Stack[0x4]:4"
-        ]
-      ]
     }
   ]
 }

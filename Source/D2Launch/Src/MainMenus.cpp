@@ -9585,26 +9585,6 @@ void __stdcall QueryAndBuildRealmListThunk() {
     QueryAndBuildRealmList();
 }
 
-// 1.14d mac: 002ba5e9
-int __stdcall PollBNConnectionPump(int nFrameIndex) {
-    BOOL bResult = Launcher::gpBNetCallbacks->pfnWaitForLogonResponse();
-    if (bResult) {
-      D2Win::Src::D2WinMain::ClearMessageLoopFlag();
-    }
-    if (!gnBusyFlag) {
-      bResult = Launcher::gpBNetCallbacks->pfnIsSocketConnected();
-      if (bResult) {
-        bResult = GetGlobalValue2();
-        if (!bResult) {
-          return 1;
-        }
-      }
-    }
-
-    D2Win::Src::D2WinMain::ClearMessageLoopFlag();
-    return 1;
-}
-
 #if !defined(_WIN32) && D2_OS_MAC
 // 1.14d mac: 002c7efd
 int MenuFrameCallback() {
