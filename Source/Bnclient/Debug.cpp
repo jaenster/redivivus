@@ -42,14 +42,6 @@ void BnclientDebugTrace3(char * str, ...) {
 
 }
 
-void BnclientDebugTrace4(char * str) {
-
-}
-
-void BnclientDebugTrace5(char * str) {
-
-}
-
 static void * keep_0051a470 = (0 ? (GetTime32(*(__time32_t * *)0), (void *)0) : (void *)0);
 
 } // namespace Bnclient::Debug

@@ -64,6 +64,22 @@ D2BnNewsEntryStrc * __thiscall NewsGetNewsEntryByIndex(D2BnNewsTableStrc * pNews
     return &pNewsTable->pEntries[nIndex];
 }
 
+} // namespace Bnclient::BnSend
+
+namespace Bnclient::Debug {
+
+void BnclientDebugTrace4(char * str) {
+
+}
+
+void BnclientDebugTrace5(char * str) {
+
+}
+
+} // namespace Bnclient::Debug
+
+namespace Bnclient::BnSend {
+
 uint32_t __thiscall NewsRoundToPowerOfTwo(D2BnNewsTableStrc * pNewsTable, uint32_t dwSize) {
     if (dwSize < 8) {
       while (dwSize & dwSize - 1) {
