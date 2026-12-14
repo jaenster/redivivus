@@ -75,16 +75,14 @@ static D2_FORCEINLINE void FreeChannelUnitList(D2SoundChannelStrc * pChannel) {
 
 // pSoundInst in ESI: when +0x30 is 1, calls StopAndDetach on the channel at +0x2c; then halts (SoundInst.cpp line 147, !ptInst->hChannel) if the channel is still set.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
-static void __stdcall StopChannel(D2SoundChannelStrc * pSoundInst) {
+static inline void __stdcall StopChannel(D2SoundChannelStrc * pSoundInst) {
     if (pSoundInst->nPlayMode == 1) {
       GAME::Sound::StopAndDetach(pSoundInst->pClientChannel);
     }
-    if (!pSoundInst->pClientChannel) {
-      return;
+    if (pSoundInst->pClientChannel) {
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x93);
+      exit(-1);
     }
-
-    Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x93);
-    exit(-1);
 }
 
 // 1.14d mac: 00097182
@@ -96,13 +94,7 @@ static void sReleaseChannel(D2SoundChannelStrc * pChannel) {
 
     D2Sound::D2SoundUntil::D2SoundSmpFree((D2SoundListNodeStrc**)&gpActiveSoundChannelsHead, (intptr_t)pChannel);
     FreeChannelUnitList(pChannel);
-    if (pChannel->nPlayMode == 1) {
-      GAME::Sound::StopAndDetach(pChannel->pClientChannel);
-    }
-    if (pChannel->pClientChannel) {
-      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x93);
-      exit(-1);
-    }
+    StopChannel(pChannel);
 
     pChannel->pListNode = 0;
 }
@@ -1023,7 +1015,6 @@ void __fastcall StopUnitSoundByIndex(int32_t nChannelHandle, D2UnitStrc * pUnit,
 }
 
 static void * keep_004b9470 = (0 ? (FreeChannelUnitList(*(D2SoundChannelStrc * *)0), (void *)0) : (void *)0);
-static void * keep_004b94a0 = (0 ? (StopChannel(*(D2SoundChannelStrc * *)0), (void *)0) : (void *)0);
 static void * keep_004b9eb0 = (0 ? (PlayRandomSound(), (void *)0) : (void *)0);
 static void * keep_004b9bb0 = (0 ? (IsChannelFading(*(D2SoundChannelStrc * *)0), (void *)0) : (void *)0);
 
