@@ -4,30 +4,6 @@
   "file": "Source/D2Common/D2CommonRoot.cpp",
   "functions": [
     {
-      "name": "DrlgRoomExSetFlagsFromNearCount",
-      "address": "0061bb50",
-      "lines": [
-        {
-          "line": 1,
-          "address": "0061bb50"
-        }
-      ],
-      "namespace": "D2Common",
-      "calledFunctions": [
-        "DrlgRoomExSetFlagsFromNearCount"
-      ],
-      "usedTypes": [
-        "D2RoomExStrc"
-      ],
-      "dh": "3f775f02",
-      "paramStorage": [
-        [
-          "pRoomEx",
-          "EAX:4"
-        ]
-      ]
-    },
-    {
       "name": "ItemTblsCalcExprParseTokenType",
       "address": "00631430",
       "lines": [

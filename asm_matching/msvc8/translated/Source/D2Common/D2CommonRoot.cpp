@@ -15,11 +15,6 @@
 
 namespace D2Common {
 
-// Sets eRoomExFlags from a lookup table indexed by nDrlgRoomsExNearCount. Appears to set initialization flags based on the number of neighboring RoomEx entries.
-static void __stdcall DrlgRoomExSetFlagsFromNearCount(D2RoomExStrc * pRoomEx) {
-    pRoomEx->eRoomExFlags = Environment::gnTimeRates[pRoomEx->nDrlgRoomsExNearCount];
-}
-
 // 1.14d mac: 00142504
 int __fastcall ItemTblsCalcExprParseTokenType(char * szKey) {
     int32_t nCmpResult = Storm::Source::SSTR::SStrCmpI(szKey, "min", 0x20);
@@ -121,7 +116,6 @@ int32_t __stdcall DrlgPresetGetObjectIdFromActTable(uint8_t nActNo, int32_t nInd
     return gpsPresetObjectTable[(uint32_t)nActNo * 0x96 + nIndex];
 }
 
-static void * keep_0061bb50 = (0 ? (DrlgRoomExSetFlagsFromNearCount(*(D2RoomExStrc * *)0), (void *)0) : (void *)0);
 static void * keep_0065c620 = (0 ? (ItemModRollRandomInRange(*(int *)0, *(int *)0, *(D2UnitStrc * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Common

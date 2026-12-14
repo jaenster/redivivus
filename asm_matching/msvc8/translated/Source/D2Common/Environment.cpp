@@ -112,6 +112,11 @@ static D2DrlgActEnvironmentData aENVIRONMENTDATA2[6] = {
 
 namespace D2Common { namespace Environment {
 
+// Sets the time rate from the current time-rate index.
+static inline void __stdcall sDrlgEnvSetTimeRate(D2DrlgEnvironmentStrc * pEnv) {
+    pEnv->nTimeRate = gnTimeRates[pEnv->nTimeRateIndex];
+}
+
 // Sets the fixed light colour of the Arreat Summit (0xF5, 0xF0, 0xFF).
 static inline void __stdcall sDrlgRoomSetArreatSummitColors(D2DrlgEnvironmentStrc * pAmbientColorBytes, eD2LevelId nLevelId) {
     if (nLevelId != LEVEL_ArreatSummit) {
@@ -233,7 +238,7 @@ D2DrlgEnvironmentStrc * __fastcall DrlgEnvAllocEnvironment(D2PoolManagerStrc * p
     D2DrlgEnvironmentStrc* pEnv = D2_NEW_POOL_AT(pMemory, D2DrlgEnvironmentStrc, ".\\ENVIRONMENT\\Env.cpp", 0x12a);
     memset(pEnv, 0, sizeof(D2DrlgEnvironmentStrc));
     pEnv->nTimeIndex = 2;
-    pEnv->nTimeRate = gnTimeRates[pEnv->nTimeRateIndex];
+    sDrlgEnvSetTimeRate(pEnv);
     D2DrlgActEnvironmentData* pDataTable = (D2DrlgActEnvironmentData*)(aENVIRONMENTDATA1 + 6);
     if (pEnv->bEclipse) {
       pDataTable = aENVIRONMENTDATA2 + 2;
