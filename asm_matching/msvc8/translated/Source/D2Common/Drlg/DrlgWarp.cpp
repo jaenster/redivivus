@@ -81,6 +81,16 @@ D2RoomStrc * __fastcall GetWarpDestinationRoom(D2RoomExStrc * pRoomEx, eD2LevelI
     return nullptr;
 }
 
+// Iterates all warp tiles in a room (linked list at offset 0x4c)
+// and sets each tile's select value (offset 0x8) to nSelectValue.
+// Called by DrlgRoomSetWarpTileSelect.
+void __fastcall SetAllWarpTilesSelectValue(D2RoomExStrc * pRoomEx, BOOL nSelectValue) {
+    D2DrlgRoomExRoomTileNodeStrc* pWarpTile;
+    for (pWarpTile = pRoomEx->pRoomTileNodes; pWarpTile; pWarpTile = pWarpTile->pRoomTileNext) {
+      pWarpTile->bEnabled = nSelectValue;
+    }
+}
+
 // Returns warp-id array for a level. Prefer pDrlg->pWarpsInfo override list; otherwise use LevelDefs.txt Warp[]. Halts if warps list exists but lacks terminator.
 // 1.14d mac: 00151356
 int * __fastcall GetWarpsIdIfExists(D2DrlgStrc * pDrlg, eD2LevelId eLevel) {

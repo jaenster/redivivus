@@ -51,16 +51,6 @@ static_assert(sizeof(void*) != 4 || sizeof(::D2PresetUnitStrc) == 0x20, "D2_NEW_
 
 namespace D2Common { namespace Drlg { namespace DrlgRoom {
 
-// Iterates all warp tiles in a room (linked list at offset 0x4c)
-// and sets each tile's select value (offset 0x8) to nSelectValue.
-// Called by DrlgRoomSetWarpTileSelect.
-void __fastcall SetAllWarpTilesSelectValue(D2RoomExStrc * pRoomEx, BOOL nSelectValue) {
-    D2DrlgRoomExRoomTileNodeStrc* pWarpTile;
-    for (pWarpTile = pRoomEx->pRoomTileNodes; pWarpTile; pWarpTile = pWarpTile->pRoomTileNext) {
-      pWarpTile->bEnabled = nSelectValue;
-    }
-}
-
 // 1.14d mac: 00150ec8
 void __fastcall UpdateWarpRoomExSelect(D2RoomExStrc * pRoomEx, eD2LevelId eLevel) {
     D2DrlgRoomExRoomTileNodeStrc* pTileGrid = pRoomEx->pRoomTileNodes;

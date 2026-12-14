@@ -45,6 +45,35 @@
       ]
     },
     {
+      "name": "SetAllWarpTilesSelectValue",
+      "address": "0066ab70",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0066ab70"
+        }
+      ],
+      "namespace": "D2Common::Drlg::DrlgRoom",
+      "calledFunctions": [
+        "SetAllWarpTilesSelectValue"
+      ],
+      "usedTypes": [
+        "D2DrlgRoomExRoomTileNodeStrc",
+        "D2RoomExStrc"
+      ],
+      "dh": "34381f82",
+      "paramStorage": [
+        [
+          "pRoomEx",
+          "ECX:4"
+        ],
+        [
+          "nSelectValue",
+          "EDX:4"
+        ]
+      ]
+    },
+    {
       "name": "GetWarpsIdIfExists",
       "address": "0066aec0",
       "lines": [
