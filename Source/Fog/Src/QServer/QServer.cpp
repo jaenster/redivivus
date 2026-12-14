@@ -1410,7 +1410,7 @@ static BOOL __stdcall SpamCheck(D2QServerClientConnectionStrc * pQServerClientCo
 }
 
 // SendPacketByClientId without the single-player hook: looks nClientId up and sends to it. Nothing in 1.14d calls it.
-static BOOL SendToClientById(D2QServerStrc * pQServer, int nClientId, char * pBytes, int nSize) {
+static inline BOOL SendToClientById(D2QServerStrc * pQServer, int nClientId, char * pBytes, int nSize) {
     if (!pQServer) {
       return 0;
     }
@@ -1518,7 +1518,6 @@ void __fastcall RemoveClientAndClearLog(D2QServerStrc * pQServer, D2QServerClien
 
 // 1.14d mac: 002f50d9
 int __stdcall SendPacketByClientId(D2QServerStrc * pQServer, int nClientId, char * pBytes, uint32_t nSize) {
-    BOOL nClientSendResult;
     if (!pQServer) {
       return 0;
     }
@@ -1528,18 +1527,7 @@ int __stdcall SendPacketByClientId(D2QServerStrc * pQServer, int nClientId, char
       return nSinglePlayerSendResult;
     }
 
-    D2QServerClientConnectionStrc* pQServerClient = FindClientByClientId(pQServer, nClientId);
-    if (pQServerClient && !pQServerClient->bClosePending) {
-      if (pQServer->bUseNtLocalMode) {
-        nClientSendResult = QServer::QServerNT::SendToClientLocal(pQServer, pQServerClient, pBytes, nSize);
-        return nClientSendResult;
-      }
-
-      nClientSendResult = QServer::QServer98::SendToClientOnline(pQServer, pQServerClient, pBytes, nSize);
-      return nClientSendResult;
-    }
-
-    return 0;
+    return SendToClientById(pQServer, nClientId, pBytes, nSize);
 }
 
 // Holds a critical section for its scope: the frame and unwind entry in CloseRemoteConnection.
@@ -1789,7 +1777,5 @@ void __fastcall QSrvProcessMsg(D2QServerStrc * pQServer, D2QServerClientConnecti
       nSpamCharge = 0;
     }
 }
-
-static void * keep_006c0140 = (0 ? (SendToClientById(*(D2QServerStrc * *)0, *(int *)0, *(char * *)0, *(int *)0), (void *)0) : (void *)0);
 
 } // namespace Fog::Src
