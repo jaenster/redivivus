@@ -241,6 +241,30 @@ static int gnInvUnusedClearedOnClick = 0; D2_STATIC_GUARD(gnInvUnusedClearedOnCl
 static uint32_t gShopTradeUIState = 0; D2_STATIC_GUARD(gShopTradeUIState, "gShopTradeUIState");
 uint32_t gnInvMercBodySlot2 = 0; D2_GLOBAL_GUARD(gnInvMercBodySlot2, "gnInvMercBodySlot2");
 
+namespace D2Client::_SkillHelpers {
+
+// 1.14d mac: 000ab474
+uint16_t * __fastcall InvSkipColorCodeSuffix(uint16_t * wszText) {
+    int nCharIndex;
+    for (nCharIndex = D2Lang::Unicode::UNISYS::strlen(wszText); nCharIndex > 0; nCharIndex--) {
+      if (wszText[nCharIndex] == L']') {
+        goto skip_color_code;
+      }
+    }
+
+    if (wszText[nCharIndex] != L']') {
+      return wszText;
+    }
+
+    skip_color_code:
+    if (nCharIndex >= 3 && wszText[nCharIndex - 3] == L'[') {
+      return wszText + nCharIndex + 1;
+    }
+    return wszText;
+}
+
+} // namespace D2Client::_SkillHelpers
+
 namespace D2Client::UI::Inv {
 
 void __stdcall InitializeiInventoryPages() {

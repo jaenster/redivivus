@@ -9,26 +9,6 @@
 
 namespace D2Client::_SkillHelpers {
 
-// 1.14d mac: 000ab474
-uint16_t * __fastcall InvSkipColorCodeSuffix(uint16_t * wszText) {
-    int nCharIndex;
-    for (nCharIndex = D2Lang::Unicode::UNISYS::strlen(wszText); nCharIndex > 0; nCharIndex--) {
-      if (wszText[nCharIndex] == L']') {
-        goto skip_color_code;
-      }
-    }
-
-    if (wszText[nCharIndex] != L']') {
-      return wszText;
-    }
-
-    skip_color_code:
-    if (nCharIndex >= 3 && wszText[nCharIndex - 3] == L'[') {
-      return wszText + nCharIndex + 1;
-    }
-    return wszText;
-}
-
 // 1.14d mac: 000ab4ba
 void __fastcall InvSubstituteFormatToken(uint16_t * wszText, int32_t nTokenIndex, uint16_t * wszReplacement) {
     uint16_t wszWorkBuffer[400];
