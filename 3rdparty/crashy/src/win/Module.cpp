@@ -140,7 +140,7 @@ void CopySignature(D2FogDebugModuleEntryStrc * pModuleInfo, CV_INFO_PDB70 * pDeb
 
 namespace Fog::_3rdparty::crashy {
 
-static uint8_t __fastcall GetDebugInfo(uint32_t nDataSize, uint32_t * pDebugData, D2FogDebugModuleEntryStrc * pModuleInfoOut) {
+uint8_t __fastcall GetDebugInfo(uint32_t nDataSize, uint32_t * pDebugData, D2FogDebugModuleEntryStrc * pModuleInfoOut) {
     uint8_t bVar1;
     if (nDataSize < 4) {
       return 0;
@@ -459,12 +459,6 @@ static uint8_t ExtractDebugInfo(CV_INFO_PDB70 * pDebugRecord, D2FogDebugModuleEn
 } // namespace Fog::_3rdparty::crashy
 
 #endif
-
-namespace Fog::_3rdparty::crashy {
-
-static void * keep_004048c0 = (0 ? (GetDebugInfo(*(uint32_t *)0, *(uint32_t * *)0, *(D2FogDebugModuleEntryStrc * *)0), (void *)0) : (void *)0);
-
-} // namespace Fog::_3rdparty::crashy
 
 #if defined(_WIN32)
 namespace Fog::_3rdparty::crashy {
