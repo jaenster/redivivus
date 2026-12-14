@@ -68,13 +68,13 @@ D2MonEquipTxt * __fastcall GetVelocityAndSpreadForMissile(int32_t nMonStatsId) {
     return D2Common::ITEMS::Items::sgptDataTable->pTxtMonEquip + nMonEquipId;
 }
 
-using ::D2Common::Units::GetTypeInline;
+using ::D2Common::Units::GetType;
 
 // 1.14d mac: 00248596
 BOOL __fastcall SrvStFuncPsychicHammer(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2UnitStrc* pTarget = UNIT::SUnit::GetTargetEx(pGame, pUnit);
     if (pTarget && !D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(D2Common::Units::UnitGetRoom(pUnit)) && !D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(D2Common::Units::UnitGetRoom(pTarget))) {
-      return GetTypeInline(pTarget) <= UNIT_MONSTER;
+      return GetType(pTarget) <= UNIT_MONSTER;
     }
 
     return 0;
@@ -1388,7 +1388,7 @@ D2UnitStrc * __fastcall CreateSummon(::SGAMEDATA * pGame, D2UnitStrc * pUnit, ui
       nSpawnY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
     }
 
-    while (D2Common::Units::GetTypeInline(pUnit) == UNIT_MONSTER) {
+    while (D2Common::Units::GetType(pUnit) == UNIT_MONSTER) {
       pUnit = Ai::AiGeneral::GetOwnerUnit(pUnit);
       if (!pUnit) {
         return nullptr;
@@ -1834,7 +1834,7 @@ BOOL __fastcall SrvStFuncBladeFury(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2S
 
       int32_t nExpireFrame = pGame->dwGameFrame + 21;
       int32_t nUnitGUID = D2Common::Units::GetGUIDInline(pUnit);
-      eD2UnitType eUnitType = D2Common::Units::GetTypeInline(pUnit);
+      eD2UnitType eUnitType = D2Common::Units::GetType(pUnit);
       pStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, nExpireFrame, eUnitType, nUnitGUID);
       if (!pStatList) {
         return 0;

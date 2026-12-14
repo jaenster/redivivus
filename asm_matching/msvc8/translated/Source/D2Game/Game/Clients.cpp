@@ -455,7 +455,7 @@ static void __stdcall sOnClientRoomChange(D2RoomStrc * pRoom, D2ClientStrc * pCl
 
 // Inserts a player unit into a client's bounded nearest-units list kept sorted by Manhattan distance. Computes |nX-unitX|+|nY-unitY| using the unit's static (objects) or dynamic path position, then maintains an intrusive singly-linked sorted list of up to nMaxSlots entries (each entry = {pUnit, dist, nextLink}, head link at pSortList[2]; current count at pClient->nPacketBuffer+500). If full and the new unit is nearer than the farthest, evicts the tail; otherwise allocates the next free slot. Splices the entry into distance order and updates *ppnMaxDist (the running worst kept distance). Only acts on UNIT_PLAYER units. Custom calling convention: nX in EAX, pSortList in ESI, rest on stack.
 static void __stdcall sAddUnitToProximitySortedList(int32_t nX, D2UnitStrc * pUnit, int32_t nY, int32_t * ppnMaxDist, D2ClientStrc * pClient, uint32_t nMaxSlots, D2UnitProximityNodeStrc * pNodes) {
-    if (D2Common::Units::GetTypeInline(pUnit) != UNIT_PLAYER) {
+    if (D2Common::Units::GetType(pUnit) != UNIT_PLAYER) {
       return;
     }
 
@@ -1523,12 +1523,12 @@ D2PlayerBasicsData * __fastcall GetPlayerBasicsData(D2ClientStrc * pClient) {
     return (D2PlayerBasicsData*)&pClient->pPlayerBasicsData;
 }
 
-using ::D2Common::Units::GetTypeInline;
+using ::D2Common::Units::GetType;
 
 // @sourcefile .\GAME\Clients.cpp
 // 1.14d mac: 001aabae
 void __fastcall RecordSyncWarpTimestamp(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    if (GetTypeInline(pUnit) != UNIT_PLAYER) {
+    if (GetType(pUnit) != UNIT_PLAYER) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd1b);
       exit(-1);
     }
@@ -1550,7 +1550,7 @@ void __fastcall RecordSyncWarpTimestamp(::SGAMEDATA * pGame, D2UnitStrc * pUnit)
 // @sourcefile .\GAME\Clients.cpp
 // 1.14d mac: 001aac62
 BOOL __fastcall CheckSyncWarpRateExceeded(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    if (GetTypeInline(pUnit) != UNIT_PLAYER) {
+    if (GetType(pUnit) != UNIT_PLAYER) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd2d);
       exit(-1);
     }
@@ -2153,14 +2153,14 @@ void __fastcall ClientJoinGame(D2ClientStrc * pClient, int nClass) {
     return;
 }
 
-using ::D2Common::Units::GetTypeInline;
+using ::D2Common::Units::GetType;
 void __fastcall ClientJoinGame2(::SGAMEDATA * pGame, D2ClientStrc * pClient, uint8_t bActNo) {
     D2UnitStrc* pUnit = ClientGetControlUnit(pClient, 0);
     D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     pClient->nClass = bActNo;
     int nSpawnX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
     int nSpawnY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
-    D2Common::DUNGEON::Dungeon::AllocDrlgDelete(D2Common::Units::UnitGetRoom(pUnit), GetTypeInline(pUnit), GetGUIDInline(pUnit));
+    D2Common::DUNGEON::Dungeon::AllocDrlgDelete(D2Common::Units::UnitGetRoom(pUnit), GetType(pUnit), GetGUIDInline(pUnit));
     UNIT::SUnit::FreeServerUnit(pGame, pUnit);
     LoadCharacterAndSendGameData(pClient, pGame, 0, pRoom, nSpawnX, nSpawnY);
     PlacePlayerInRoom(pClient, pClient->pPlayer, pGame, pRoom, nSpawnX, nSpawnY);
@@ -2218,7 +2218,7 @@ void __fastcall FreePendingDrlgDeletes(::SGAMEDATA * pGame) {
 // Clears a player's or monster's target when it is pUnit.
 // 0053aa70 is the out-of-line copy, with no callers; MovementUpdateForClient expands it.
 static inline void ClearTargetIfMatch(::SGAMEDATA * pGame, D2UnitStrc * pRoomUnit, D2UnitStrc * pUnit) {
-    switch (D2Common::Units::GetTypeInline(pRoomUnit)) {
+    switch (D2Common::Units::GetType(pRoomUnit)) {
       case UNIT_PLAYER:
         {
           PLAYER::Player::ClearTargetIfMatch(pGame, pRoomUnit, pUnit);

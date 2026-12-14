@@ -39,7 +39,7 @@ static D2_FORCEINLINE int32_t TXT_MonStats_GetBaseIdInline(int32_t nClassId) {
 
 // A monster unit's base class id, -1 for other units and for a base outside the MonStats table.
 static D2_FORCEINLINE int32_t TXT_MonStats_GetUnitBaseIdInline(D2UnitStrc * pUnit) {
-    if (Units::GetTypeInline(pUnit) == UNIT_MONSTER) {
+    if (Units::GetType(pUnit) == UNIT_MONSTER) {
       const int32_t nBaseId = TXT_MonStats_GetBaseIdInline(pUnit->nClassId);
       if (nBaseId >= 0 && nBaseId < ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
         return nBaseId;

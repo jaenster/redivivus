@@ -245,7 +245,7 @@ namespace D2Game::Monster::AI {
 
 using ::D2Common::Units::GetClassId;
 using ::D2Common::Units::GetGUIDInline;
-using ::D2Common::Units::GetTypeInline;
+using ::D2Common::Units::GetType;
 using ::D2Common::Units::GetXPosFromDynamicPathUnitInline;
 using ::D2Common::Units::GetYPosFromDynamicPathUnitInline;
 using ::D2Common::Units::GetAnimMode;
@@ -4846,7 +4846,7 @@ int32_t __fastcall DiabloDecideAction(D2AiGeneralStrc * pDiabloAiCtx, D2UnitStrc
     pArenaMarkerUnit = 0;
     BOOL bMarkerNearArenaCenter;
     bMarkerNearArenaCenter = false;
-    if (GetTypeInline(pTargetEnemyUnit) == UNIT_PLAYER) {
+    if (GetType(pTargetEnemyUnit) == UNIT_PLAYER) {
       nGuidOrCollisionDist = PLAYER::Player::GetPlayerUniqueId(pTargetEnemyUnit);
       pArenaPlayerMarker = UNIT::SUnit::FindUnitFromTable(pGameFromTarget, UNIT_OBJECT, nGuidOrCollisionDist);
       pArenaMarkerUnit = pArenaPlayerMarker;
@@ -5346,7 +5346,7 @@ void __fastcall ThinkDiablo(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamSt
         break;
       case 15:
         {
-          if (GetTypeInline(pTarget) != UNIT_PLAYER) {
+          if (GetType(pTarget) != UNIT_PLAYER) {
             PlanNextAiMove(pGame, pUnit, 3);
             break;
           }
@@ -5447,7 +5447,7 @@ int32_t __fastcall BaalChooseCombatAction(D2AiGeneralStrc * nAiContext, D2UnitSt
     pArenaMarkerUnit = 0;
     BOOL bMarkerNearArenaCenter;
     bMarkerNearArenaCenter = false;
-    if (GetTypeInline(pTargetUnit) == UNIT_PLAYER) {
+    if (GetType(pTargetUnit) == UNIT_PLAYER) {
       nGuidOrCollisionDist = PLAYER::Player::GetPlayerUniqueId(pTargetUnit);
       pArenaPlayerMarker = UNIT::SUnit::FindUnitFromTable(pGameFromTarget, UNIT_OBJECT, nGuidOrCollisionDist);
       pArenaMarkerUnit = pArenaPlayerMarker;
@@ -6519,7 +6519,7 @@ uint32_t __fastcall IsValidResurrectionTarget(D2UnitStrc * pUnit, D2UnitStrc * p
     if (pUnit == pUnit2) {
       return 0;
     }
-    if (GetTypeInline(pUnit2) != UNIT_MONSTER) {
+    if (GetType(pUnit2) != UNIT_MONSTER) {
       return 0;
     }
 
@@ -6568,7 +6568,7 @@ D2UnitStrc * __fastcall ShadowMasterScanCallback(::SGAMEDATA * pGame, D2UnitStrc
     if (!(!bIsAlly && pOtherUnit)) {
       return 0;
     }
-    if (GetTypeInline(pOtherUnit) == UNIT_MONSTER) {
+    if (GetType(pOtherUnit) == UNIT_MONSTER) {
       eD2MonsterClassId nBaseId;
       bIsAlly = D2Common::PATH::Path::IsAllyOf(pUnit, pOtherUnit);
       if (bIsAlly) {
@@ -8572,7 +8572,7 @@ void __fastcall ThinkBaalThrone(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiPar
         TransformMonsterClass(pGame, pUnit, 0x22f, 1);
         AttachCorrectAiFuncToMonster(pGame, pUnit, UNIT::Monster::GetAiGeneral(pUnit), 0);
         D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_changeclass, 1);
-        D2StatListExStrc* pStatsEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 0, 0, GetTypeInline(pUnit), GetGUIDInline(pUnit));
+        D2StatListExStrc* pStatsEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 0, 0, GetType(pUnit), GetGUIDInline(pUnit));
         if (pStatsEx) {
           D2Common::Stats::StatsEx::AttachStatListToUnit(pUnit, pStatsEx, 1);
           D2Common::Stats::StatsEx::SetState(pStatsEx, STATE_changeclass);

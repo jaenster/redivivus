@@ -33,7 +33,7 @@
 #include "Source/D2Headers/D2UnitAccess.h"
 #include "Source/D2Game/Game/GameType.h"
 
-using ::D2Common::Units::GetTypeInline;
+using ::D2Common::Units::GetType;
 
 using ::D2Common::Units::GetGUIDInline;
 
@@ -258,7 +258,7 @@ BOOL __fastcall SrvStFuncIsRevivableCorpse(::SGAMEDATA * pGame, D2UnitStrc * pUn
     return bIsRevivable;
 }
 
-using ::D2Common::Units::GetTypeInline;
+using ::D2Common::Units::GetType;
 
 // 1.14d mac: 00262b10
 void __fastcall OnCurseExpire(D2UnitStrc * pUnit, eD2States eState, D2StatListExStrc * dwParam) {
@@ -267,8 +267,8 @@ void __fastcall OnCurseExpire(D2UnitStrc * pUnit, eD2States eState, D2StatListEx
     }
 
     UNIT::SUnitEvent::RemoveEventsByQueueAndOwner(UNIT::SUnit::GetGamePointer(pUnit), pUnit, 1, eState);
-    if (GetTypeInline(pUnit) == UNIT_MONSTER) {
-      D2UnitDataMonsterStrc* pMonsterData = GetTypeInline(pUnit) == UNIT_MONSTER ? pUnit->pUnitData.pUnitDataMonster : nullptr;
+    if (GetType(pUnit) == UNIT_MONSTER) {
+      D2UnitDataMonsterStrc* pMonsterData = GetType(pUnit) == UNIT_MONSTER ? pUnit->pUnitData.pUnitDataMonster : nullptr;
       D2AiGeneralStrc* pAiGeneral = pMonsterData ? pMonsterData->pAiGeneralOrClientFlags.pAiGeneral : nullptr;
       Monster::AI::AttachCorrectAiFuncToMonster(UNIT::SUnit::GetGamePointer(pUnit), pUnit, pAiGeneral, 0);
     }
@@ -306,7 +306,7 @@ uint32_t __fastcall CheckAttackableTarget(::SGAMEDATA * pGame, D2UnitStrc * pUni
     if (!pTarget) {
       return 0;
     }
-    if (GetTypeInline(pTarget) == UNIT_MONSTER) {
+    if (GetType(pTarget) == UNIT_MONSTER) {
       if (!D2Common::DATATBLS::MonsterTbls::GetSomeMonsterStatFlag(UnitGetClass(pTarget), 2)) {
         return 0;
       }
@@ -644,7 +644,7 @@ BOOL __fastcall SrvDoFuncCastCorpseSkill(::SGAMEDATA * pGame, D2UnitStrc * pUnit
     sCorpseEventArg.eSkill = eSkill;
     sCorpseEventArg.nSkillLvl = nSkillLvl;
     sCorpseEventArg.nDuration = nLength;
-    sCorpseEventArg.nCorpseUnitType = D2Common::Units::GetTypeInline(pCorpse);
+    sCorpseEventArg.nCorpseUnitType = D2Common::Units::GetType(pCorpse);
     sCorpseEventArg.nCorpseGUID = D2Common::Units::GetGUIDInline(pCorpse);
     SkillsServer::ApplyEffectToUnitsInRange(pGame, pSkillsTxt->aurafilter, pUnit, nRadius, (pfnSkillRangeCb)CorpseTargetCheckAndScheduleEvent, &sCorpseEventArg);
     D2StateExArgStrc sStateExArg;
@@ -1712,7 +1712,7 @@ BOOL __fastcall SrvDoFuncBonePrison(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2
           pFirstMinion = pMinion;
           Ai::AiGeneral::AssignMinionOwner(pGame, pMinion, D2Common::Units::GetGUID(pUnit), D2Common::Units::GetType(pUnit), 0, 1);
         } else {
-          Ai::AiGeneral::AssignMinionOwner(pGame, pMinion, GetGUIDInline(pFirstMinion), GetTypeInline(pFirstMinion), 0, 0);
+          Ai::AiGeneral::AssignMinionOwner(pGame, pMinion, GetGUIDInline(pFirstMinion), GetType(pFirstMinion), 0, 0);
           Ai::AiGeneral::AddMinionToList(pGame, pFirstMinion, pMinion);
         }
 
@@ -1818,7 +1818,7 @@ BOOL __fastcall ItemEventAuraThornsWithLifeSteal(::SGAMEDATA * pGame, uint32_t n
     sDamage.dwHitClass = pSkillTxt->HitClass;
     UNIT::SUnitDmg::DamageApplyDamageToUnit(pGame, pTarget, pUnit, 1, &sDamage);
     UNIT::SUnitDmg::GetHitCalculation(pGame, pTarget, pUnit, &sDamage);
-    if (GetTypeInline(pTarget) != UNIT_MONSTER || UnitGetClass(pTarget) != 0x122) {
+    if (GetType(pTarget) != UNIT_MONSTER || UnitGetClass(pTarget) != 0x122) {
       return 1;
     }
 
@@ -2105,7 +2105,7 @@ BOOL __fastcall ItemEventBloodGolemLifeSteal(::SGAMEDATA * pGame, uint32_t nUnit
     return 1;
 }
 
-using ::D2Common::Units::GetTypeInline;
+using ::D2Common::Units::GetType;
 // Item-event callback that drains life from a revived necromancer minion back to its owner. Fires when pUnit is a monster with pParam->offset_0x4c damage dealt. Looks up the owner via GetOwnerUnit, checks owner is alive and above 0xFF HP, reads the monster's Skill1 leech rate from MonStats.txt via GetSkillParam4, subtracts a percentage of the dealt damage from owner HP (floor 0x100), and reduces the tracked damage value in pParam.
 // 1.14d mac: 002676d5
 BOOL __fastcall ItemEventBloodGolemShareDamage(::SGAMEDATA * pGame, uint32_t nUnitEvent, D2UnitStrc * pUnit, D2UnitStrc * pTarget, D2DamageStrc * pDamage, eD2Skills eSkill, int32_t nSkillLvl) {
@@ -2114,7 +2114,7 @@ BOOL __fastcall ItemEventBloodGolemShareDamage(::SGAMEDATA * pGame, uint32_t nUn
       return 0;
     }
 
-    if (GetTypeInline(pUnit) != UNIT_MONSTER) {
+    if (GetType(pUnit) != UNIT_MONSTER) {
       return 0;
     }
 

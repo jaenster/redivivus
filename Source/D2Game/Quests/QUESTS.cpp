@@ -69,7 +69,7 @@
 #include "Source/D2Game/Quests/A2Q7.inline.h"
 #include "Source/D2Headers/D2UnitAccess.h"
 
-using ::D2Common::Units::GetTypeInline;
+using ::D2Common::Units::GetType;
 
 using ::D2Common::Units::GetClassId;
 
@@ -879,7 +879,7 @@ uint32_t __fastcall NpcWantsInteract(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
       exit(-1);
     }
 
-    if (D2Common::Units::GetTypeInline(pNpcUnit) != UNIT_MONSTER) {
+    if (D2Common::Units::GetType(pNpcUnit) != UNIT_MONSTER) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7ed);
       exit(-1);
     }
@@ -1711,7 +1711,7 @@ void __fastcall SendNpcGossipPacket(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2U
     sDispatchBroadcast(true, '\x01', &sQuestArgsBuf);
     sPacket0x27Buf.nId = 0x27;
     sPacket0x27Buf.nUnitGUID = D2Common::Units::GetGUIDInline(pTarget);
-    sPacket0x27Buf.eUnitType = (uint8_t)D2Common::Units::GetTypeInline(pTarget);
+    sPacket0x27Buf.eUnitType = (uint8_t)D2Common::Units::GetType(pTarget);
     D2Common::Text::BuildPacket0x27Messages(pTxtMsg, &sPacket0x27Buf.nMessageCount);
     GAME::SCmd::SendNpcInfo(pClient, &sPacket0x27Buf);
     D2Common::Text::FreeTxtMessageForPacket0x27(pTxtMsg);
@@ -2585,7 +2585,7 @@ BOOL __fastcall CheckNearbyPrisoners(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
       D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pRoom, &ppAdjacentRooms, (int*)&nRoomCount);
       for (uint32_t nRoomIndex = 0; nRoomIndex < nRoomCount; ++nRoomIndex) {
         for (D2UnitStrc* pIterUnit = ppAdjacentRooms[nRoomIndex]->pUnitList; pIterUnit; pIterUnit = pIterUnit->pRoomNext) {
-          if (GetTypeInline(pIterUnit) == UNIT_MONSTER && GetClassId(pIterUnit) == 0x1b2 && GetAnimMode(pIterUnit) == eD2MonsterAnimMode_ns::Dead) {
+          if (GetType(pIterUnit) == UNIT_MONSTER && GetClassId(pIterUnit) == 0x1b2 && GetAnimMode(pIterUnit) == eD2MonsterAnimMode_ns::Dead) {
             return 1;
           }
         }

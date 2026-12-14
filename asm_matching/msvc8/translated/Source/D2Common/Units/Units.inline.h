@@ -19,12 +19,11 @@
 namespace D2Common { namespace Units {
 
 inline eD2UnitType __fastcall GetType(D2UnitStrc * pUnit) {
-    eD2UnitType eUnitType = UNIT_COUNT;
-    if (pUnit) {
-      eUnitType = pUnit->eUnitType;
+    if (!pUnit) {
+      return UNIT_COUNT;
     }
 
-    return eUnitType;
+    return pUnit->eUnitType;
 }
 
 inline uint32_t __fastcall CheckFlags(D2UnitStrc * pUnit, eD2UnitFlags nFlagsC4) {

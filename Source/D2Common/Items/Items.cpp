@@ -252,7 +252,7 @@ void __stdcall SetModSeed(D2UnitStrc * pUnit, int32_t nModSeed) {
 // expand this body. Neither form has an assert, so nothing tells an inline function from a macro;
 // a function is the default.
 static inline int ITEMS_GetItemQuality(D2UnitStrc * pUnit) {
-    if (Units::GetTypeInline(pUnit) == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
+    if (Units::GetType(pUnit) == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
       return pUnit->pUnitData.pUnitDataItem->eQuality;
     }
 
@@ -261,7 +261,7 @@ static inline int ITEMS_GetItemQuality(D2UnitStrc * pUnit) {
 
 // 1.14d mac: 0016fa01
 int __stdcall GetItemQuality(D2UnitStrc * pUnit) {
-    if (Units::GetTypeInline(pUnit) == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
+    if (Units::GetType(pUnit) == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
       return pUnit->pUnitData.pUnitDataItem->eQuality;
     }
 
@@ -477,11 +477,11 @@ int32_t __stdcall GetItemDataItemLevel(D2UnitStrc * pUnit) {
     return 1;
 }
 
-using ::D2Common::Units::GetTypeInline;
+using ::D2Common::Units::GetType;
 
 // 1.14d mac: 0016fc73
 D2_INLINE void __stdcall SetItemDataItemLevel(D2UnitStrc * pUnit, int32_t nLevel) {
-    if (!(GetTypeInline(pUnit) == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem)) {
+    if (!(GetType(pUnit) == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem)) {
       return;
     }
     if (nLevel < 1) {
@@ -1481,7 +1481,7 @@ BOOL __stdcall GetHavInv(uint32_t nItemClassId) {
 // Returns a full 32-bit value: every return path writes all of EAX (MOV EAX,imm32 / XOR EAX,EAX / MOVZX EAX,<narrow>).
 // 1.14d mac: 001740ea
 D2_INLINE int32_t __stdcall GetItemsTxtHasInv(D2UnitStrc * pUnit) {
-    if (Units::GetTypeInline(pUnit) != UNIT_ITEM) {
+    if (Units::GetType(pUnit) != UNIT_ITEM) {
       return 0;
     }
 
@@ -2122,7 +2122,7 @@ static inline D2UnitDataItemStrc * GetItemDataInline(D2UnitStrc * pUnit) {
 
 // 1.14d mac: 00175c1f
 D2SetItemsTxt * __stdcall GetSetItemsLine(D2UnitStrc * pUnit) {
-    if (!(GetTypeInline(pUnit) == UNIT_ITEM && GetItemDataInline(pUnit) && GetItemDataInline(pUnit)->eQuality == QUALITY_SET)) {
+    if (!(GetType(pUnit) == UNIT_ITEM && GetItemDataInline(pUnit) && GetItemDataInline(pUnit)->eQuality == QUALITY_SET)) {
       return nullptr;
     }
 
@@ -2136,7 +2136,7 @@ D2SetItemsTxt * __stdcall GetSetItemsLine(D2UnitStrc * pUnit) {
 
 // 1.14d mac: 00175c78
 D2_INLINE BOOL __stdcall CheckIfItemIsNotBrokenAndNotDisabled(D2UnitStrc * pUnit) {
-    if (pUnit && !(GetTypeInline(pUnit) == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem ? pUnit->pUnitData.pUnitDataItem->dwItemFlags & ITEMFLAG_BROKEN : 0) && !(GetTypeInline(pUnit) == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem ? pUnit->pUnitData.pUnitDataItem->dwItemFlags & ITEMFLAG_DISABLED : 0)) {
+    if (pUnit && !(GetType(pUnit) == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem ? pUnit->pUnitData.pUnitDataItem->dwItemFlags & ITEMFLAG_BROKEN : 0) && !(GetType(pUnit) == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem ? pUnit->pUnitData.pUnitDataItem->dwItemFlags & ITEMFLAG_DISABLED : 0)) {
       return 1;
     }
 
@@ -2145,7 +2145,7 @@ D2_INLINE BOOL __stdcall CheckIfItemIsNotBrokenAndNotDisabled(D2UnitStrc * pUnit
 
 // CheckItemFlag as the game inlines it at its call sites (CanBeRepaired 0062e660).
 static inline BOOL CheckItemFlagInline(D2UnitStrc * pUnit, eD2ItemFlag eItemFlag) {
-    D2UnitDataItemStrc* pItemData = GetTypeInline(pUnit) == UNIT_ITEM ? pUnit->pUnitData.pUnitDataItem : nullptr;
+    D2UnitDataItemStrc* pItemData = GetType(pUnit) == UNIT_ITEM ? pUnit->pUnitData.pUnitDataItem : nullptr;
     if (pItemData) {
       return pItemData->dwItemFlags & eItemFlag;
     }
@@ -2264,7 +2264,7 @@ void __stdcall SetItemDataItemVersion(D2UnitStrc * pUnit, int16_t wItemVersion) 
 // Calculates frames-per-attack for a weapon held by pUnit. Builds the COF path from unit/inventory state, looks up frame count and animation speed via ANIMDATA, then computes (frames&lt;&lt;8) / (((IAS+baseAttackRate+100)*animSpeed)/100). Halts with internal error if item is not a weapon or COF data is missing.
 // 1.14d mac: 00175ee3
 int __stdcall CalcWeaponAttackSpeed(D2UnitStrc * pUnit, D2UnitStrc * pItem) {
-    if (Units::GetTypeInline(pItem) != UNIT_ITEM) {
+    if (Units::GetType(pItem) != UNIT_ITEM) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x151d);
       exit(-1);
     }
@@ -2283,7 +2283,7 @@ int __stdcall CalcWeaponAttackSpeed(D2UnitStrc * pUnit, D2UnitStrc * pItem) {
     uint32_t nTrigger = 0;
     int32_t nWClass = GetItemsTxtWClass(pItem);
 
-    COMPOSIT::Composit::BuildCofPath(pUnit, Units::GetClassId(pUnit), 7, Units::GetTypeInline(pUnit), pUnit->pInventory, szCofPath, &nWClass, 0, 0);
+    COMPOSIT::Composit::BuildCofPath(pUnit, Units::GetClassId(pUnit), 7, Units::GetType(pUnit), pUnit->pInventory, szCofPath, &nWClass, 0, 0);
     if (!DATATBLS::AnimTbls::AnimDataGetFramesSpeedAndTrigger(szCofPath, &nFrames, &nAnimSpeed, &nTrigger)) {
       return 45;
     }
@@ -2669,7 +2669,7 @@ static void __stdcall SerializeSimpleItem(D2UnitStrc * pItem, D2BitBufferStrc * 
 
 // 1.14d mac: 001795d5
 int32_t __stdcall GetTxtSetItemsSetIndex(D2UnitStrc * pUnit) {
-    if (!(GetTypeInline(pUnit) == UNIT_ITEM && GetItemDataInline(pUnit) && GetItemDataInline(pUnit)->eQuality == QUALITY_SET)) {
+    if (!(GetType(pUnit) == UNIT_ITEM && GetItemDataInline(pUnit) && GetItemDataInline(pUnit)->eQuality == QUALITY_SET)) {
       return -1;
     }
 
@@ -2688,7 +2688,7 @@ D2_INLINE eD2ItemTypes __stdcall GetItemDataType(D2UnitStrc * pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x67d);
       exit(-1);
     }
-    if (GetTypeInline(pUnit) != UNIT_ITEM) {
+    if (GetType(pUnit) != UNIT_ITEM) {
       return ITEMTYPE_None1;
     }
 
@@ -2946,7 +2946,7 @@ int __stdcall GetSpellIcon(D2UnitStrc * pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xdac);
       exit(-1);
     }
-    if (Units::GetTypeInline(pUnit) != UNIT_ITEM) {
+    if (Units::GetType(pUnit) != UNIT_ITEM) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xdad);
       exit(-1);
     }
@@ -3017,7 +3017,7 @@ uint8_t __stdcall GetMaxSockCount(D2UnitStrc * pUnit) {
 // Determines and assigns the socket count for an item unit during socketing. Computes the maximum allowed sockets from the item's grid area (width*height, capped at 6), then clamps further by item quality (magic=4, rare=2, crafted/tampered=3, set/unique use existing stat or force 1). Calls GetMaxSockCount for a hard cap, rolls the final count, sets ITEMFLAG_SOCKETED, and writes UNITSTAT_item_numsockets via SetUnitStat.
 // 1.14d mac: 001742ac D2Common::ITEMS::Items::RollSocketCount
 void __stdcall RollSocketCount(D2UnitStrc * pUnit, int nMaxSocksRandom) {
-    if (GetTypeInline(pUnit) != UNIT_ITEM) {
+    if (GetType(pUnit) != UNIT_ITEM) {
       return;
     }
 
@@ -3079,7 +3079,7 @@ void __stdcall RollSocketCount(D2UnitStrc * pUnit, int nMaxSocksRandom) {
 // Sets the socket count on an item, clamping to [1, min(6, itemArea, GetMaxSockCount)]. Only acts on UNIT_ITEM with nonzero grid area (width*height). Sets ITEMFLAG_SOCKETED on item flags and writes UNITSTAT_item_numsockets via SetUnitStat.
 // 1.14d mac: 001743fc
 void __stdcall SetSocketCount(D2UnitStrc * pUnit, int nSockCount) {
-    if (GetTypeInline(pUnit) != UNIT_ITEM) {
+    if (GetType(pUnit) != UNIT_ITEM) {
       return;
     }
 
@@ -3120,7 +3120,7 @@ D2RuneTableStrc * __stdcall CalcRunewordByItem(D2UnitStrc * pItem) {
       return nullptr;
     }
 
-    if (GetTypeInline(pItem) == UNIT_ITEM && pItem->pUnitData.pUnitDataItem) {
+    if (GetType(pItem) == UNIT_ITEM && pItem->pUnitData.pUnitDataItem) {
       switch (pItem->pUnitData.pUnitDataItem->eQuality) {
       case QUALITY_MAGIC:
       case QUALITY_SET:
@@ -4472,7 +4472,7 @@ int32_t __stdcall LoadFromSaveData(D2UnitStrc * pUnit, uint8_t * pSaveData, size
     }
     if (pUnit) {
       eD2ItemFlag* pItemFlags;
-      if (GetTypeInline(pUnit) == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
+      if (GetType(pUnit) == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
         pUnit->pUnitData.pUnitDataItem->dwItemFlags = ~(ITEMFLAG_TAGGED | ITEMFLAG_DROW | ITEMFLAG_CURSED | ITEMFLAG_STAFFMODS | ITEMFLAG_MAGICAL | ITEMFLAG_RUNEWORD | ITEMFLAG_CRUDE | ITEMFLAG_PLAYERNAME | ITEMFLAG_SAVED | ITEMFLAG_ETHEREAL | ITEMFLAG_COMPACT | ITEMFLAG_100000 | ITEMFLAG_SERVER | ITEMFLAG_RESTRICT | ITEMFLAG_BEGINNER | ITEMFLAG_BODYPART | ITEMFLAG_HARDCORE | ITEMFLAG_DISABLED | ITEMFLAG_NEW | ITEMFLAG_MONSTER | ITEMFLAG_SOCKETED | ITEMFLAG_SORTED | ITEMFLAG_RESTORED | ITEMFLAG_BROKEN | ITEMFLAG_TAKEN | ITEMFLAG_ADDED | ITEMFLAG_REMOVED | ITEMFLAG_IDENTIFIED | ITEMFLAG_IGNORE | ITEMFLAG_CURSOR | ITEMFLAG_BOUGHT | ITEMFLAG_RELOAD);
       }
       if (UnitGetType(pUnit) == UNIT_ITEM) {
@@ -5472,7 +5472,7 @@ static D2_FORCEINLINE D2UnitDataItemStrc * ITEMS_GetItemDataInline(D2UnitStrc * 
 }
 
 static D2_FORCEINLINE D2UnitDataItemStrc * ITEMS_GetItemDataByTypeInline(D2UnitStrc * pUnit) {
-    if (Units::GetTypeInline(pUnit) == UNIT_ITEM) {
+    if (Units::GetType(pUnit) == UNIT_ITEM) {
       return pUnit->pUnitData.pUnitDataItem;
     }
 
@@ -5485,7 +5485,7 @@ static D2_FORCEINLINE uint16_t ITEMS_GetItemVersionInline(D2UnitStrc * pUnit) {
       exit(-1);
     }
 
-    if (Units::GetTypeInline(pUnit) != UNIT_ITEM) {
+    if (Units::GetType(pUnit) != UNIT_ITEM) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1505);
       exit(-1);
     }
@@ -5776,7 +5776,7 @@ static void __stdcall SerializeComplexItem(D2UnitStrc * pItemUnit, D2BitBufferSt
     }
 
     int32_t nStatLists = 0;
-    if (Units::GetTypeInline(pItemUnit) == UNIT_ITEM && ITEMS_GetItemQuality(pItemUnit) == QUALITY_SET) {
+    if (Units::GetType(pItemUnit) == UNIT_ITEM && ITEMS_GetItemQuality(pItemUnit) == QUALITY_SET) {
       uint32_t nSetMask = 0;
       for (int32_t i = 0; i < (int32_t)_countof(aSetItemsStateList); ++i) {
         if (Stats::StatsEx::GetStatList(pItemUnit, aSetItemsStateList[i], 0x2040) || Stats::StatsEx::GetStatList(pItemUnit, aSetItemsStateList[i], 0x40)) {

@@ -1633,7 +1633,7 @@ BOOL __fastcall SrvStFuncKick(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills
     return 1;
 }
 
-using ::D2Common::Units::GetTypeInline;
+using ::D2Common::Units::GetType;
 using ::D2Common::Units::GetGUIDInline;
 // 1.14d mac: 0026aa6e
 BOOL __fastcall SrvStFuncUnsummon(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
@@ -1641,7 +1641,7 @@ BOOL __fastcall SrvStFuncUnsummon(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Sk
     if (!pTarget) {
       return 0;
     }
-    if (GetTypeInline(pTarget) != UNIT_MONSTER) {
+    if (GetType(pTarget) != UNIT_MONSTER) {
       return 0;
     }
     if ((pUnit ? UnitGetType(pUnit) : UNIT_COUNT) != UNIT_PLAYER) {
@@ -2750,7 +2750,7 @@ void __fastcall InitAnimTimerPercent(D2UnitStrc * pUnit, int32_t nPercent) {
     UNIT::SUnit::InitAnimTimerEventsFromPercent(UNIT::SUnit::GetGamePointer(pUnit), pUnit, nPercent);
 }
 
-using ::D2Common::Units::GetTypeInline;
+using ::D2Common::Units::GetType;
 
 using ::D2Common::Units::GetGUIDInline;
 
@@ -2776,7 +2776,7 @@ BOOL __fastcall ForceAttackTarget(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Uni
       switch (UnitGetType(pUnit)) {
         case UNIT_PLAYER:
           {
-            PLAYER::PlayerModes::StartModeID(pGame, pUnit, pSkill, 7, GetTypeInline(pTarget), GetGUIDInline(pTarget), 1);
+            PLAYER::PlayerModes::StartModeID(pGame, pUnit, pSkill, 7, GetType(pTarget), GetGUIDInline(pTarget), 1);
             break;
           }
         case UNIT_MONSTER:
@@ -3488,7 +3488,7 @@ static void __stdcall sSetTimeoutEffect(::SGAMEDATA * pGame, int32_t timeoutFram
 
     D2StatListExStrc* pStatsEx = D2Common::Stats::StatsEx::GetStatsByState(pUnit, STATE_skilldelay);
     if (!pStatsEx) {
-      pStatsEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, nFrame, GetTypeInline(pUnit), GetGUIDInline(pUnit));
+      pStatsEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, nFrame, GetType(pUnit), GetGUIDInline(pUnit));
       if (!pStatsEx) {
         return;
       }
@@ -3621,7 +3621,7 @@ BOOL __fastcall SrvDoFuncGenericMeleeHit(::SGAMEDATA * pGame, D2UnitStrc * pAtta
         int nExpireFrame = pGame->dwGameFrame + (nAuraLength < 1 ? 1 : nAuraLength);
         D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatsByState(pTarget, pSkillsTxt->auratargetstate);
         if (!pStatList) {
-          pStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, nExpireFrame, GetTypeInline(pTarget), GetGUIDInline(pTarget));
+          pStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, nExpireFrame, GetType(pTarget), GetGUIDInline(pTarget));
           if (!pStatList) {
             return 1;
           }
@@ -3639,7 +3639,7 @@ BOOL __fastcall SrvDoFuncGenericMeleeHit(::SGAMEDATA * pGame, D2UnitStrc * pAtta
     if (pSkillsTxt->aurastate > 0 && pSkillsTxt->aurastate < D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize) {
       D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatsByState(pAttacker, pSkillsTxt->aurastate);
       if (!pStatList) {
-        pStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 4, 0, GetTypeInline(pAttacker), GetGUIDInline(pAttacker));
+        pStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 4, 0, GetType(pAttacker), GetGUIDInline(pAttacker));
         if (!pStatList) {
           return 1;
         }
@@ -3773,7 +3773,7 @@ BOOL __fastcall SrvStartSkill(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills
       pRoom = D2Common::Units::UnitGetRoom(pUnit);
       if (!pRoom || (bHasLOS = D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom) , bHasLOS != 0)) {
         D2Common::Units::SetCurrentSkill(pUnit, nullptr);
-        if (GetTypeInline(pUnit) != UNIT_PLAYER) {
+        if (GetType(pUnit) != UNIT_PLAYER) {
           return 0;
         }
 
@@ -3983,7 +3983,7 @@ int32_t __fastcall StartCurrentSkill(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     if (!(pSkillsTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0])) {
       if (D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(D2Common::Units::UnitGetRoom(pUnit))) {
         D2Common::Units::SetCurrentSkill(pUnit, nullptr);
-        switch (GetTypeInline(pUnit)) {
+        switch (GetType(pUnit)) {
           case UNIT_PLAYER:
             PLAYER::PlayerModes::PlrModesMoveToLocation(pGame, pUnit, nullptr, 5, 0, 0, 1);
             break;
@@ -4206,12 +4206,12 @@ void __fastcall SelectSkill(D2UnitStrc * pUnit, int32_t leftOrRight, eD2Skills e
 
     ownerId = -1;
     D2Common::Skills::GetSkillData(pSkill, (int32_t*)&ownerId, nullptr, nullptr, nullptr);
-    if (GetTypeInline(pUnit) == UNIT_PLAYER) {
+    if (GetType(pUnit) == UNIT_PLAYER) {
       dwPlayerGUID = GetGUIDInline(pUnit);
       nHandedness = leftOrRight;
       ePrevSkillId = eSkill;
       dwSkillOwnerId = ownerId;
-      GAME::SCmd::SendSetSkill(UNIT::SUnit::UnitGetClient(pUnit, ".\\SKILLS\\Skills.cpp", 0xdab), (uint8_t)GetTypeInline(pUnit), dwPlayerGUID, (uint8_t)nHandedness, (uint16_t)ePrevSkillId, dwSkillOwnerId);
+      GAME::SCmd::SendSetSkill(UNIT::SUnit::UnitGetClient(pUnit, ".\\SKILLS\\Skills.cpp", 0xdab), (uint8_t)GetType(pUnit), dwPlayerGUID, (uint8_t)nHandedness, (uint16_t)ePrevSkillId, dwSkillOwnerId);
     }
     if (leftOrRight) {
       return;
@@ -4302,7 +4302,7 @@ void __fastcall ApplyStunState(::SGAMEDATA * pGame, D2UnitStrc * pAttacker, D2Un
     if (!pStatListEx) {
       uint32_t dwStunExpireFrame;
       dwStunExpireFrame = pGame->dwGameFrame + 100;
-      pStatListEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, dwStunExpireFrame, GetTypeInline(pUnit), GetGUIDInline(pUnit));
+      pStatListEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, dwStunExpireFrame, GetType(pUnit), GetGUIDInline(pUnit));
       pGame = pGameSaved;
       if (pStatListEx) {
         GAME::Event::SetEvent(pGameSaved, pUnit, 0xc, dwStunExpireFrame, 0, 0);
@@ -4336,7 +4336,7 @@ void __fastcall StunExpireAndRestoreAi(D2UnitStrc * pUnit, eD2States eState, D2S
     if (eUninterruptState) {
       return;
     }
-    if (GetTypeInline(pUnit) == UNIT_MONSTER) {
+    if (GetType(pUnit) == UNIT_MONSTER) {
       D2AiGeneralStrc* pAiGeneral = GetMonsterDataInline(pUnit) ? GetMonsterDataInline(pUnit)->pAiGeneralOrClientFlags.pAiGeneral : nullptr;
       Monster::AI::AttachCorrectAiFuncToMonster(pGame, pUnit, pAiGeneral, 0);
     }

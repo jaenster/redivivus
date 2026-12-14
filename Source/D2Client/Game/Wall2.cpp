@@ -345,7 +345,7 @@ void __fastcall DrawWorldUnit(D2UnitStrc * pUnit, uint32_t nGamma, uint32_t bFor
       return;
     }
 
-    const eD2UnitType eUnitType = D2Common::Units::GetTypeInline(pUnit);
+    const eD2UnitType eUnitType = D2Common::Units::GetType(pUnit);
     if (bPerspective) {
       BOOL bOrder = 0;
       if (pUnit && UnitGetType(pUnit) == UNIT_OBJECT) {

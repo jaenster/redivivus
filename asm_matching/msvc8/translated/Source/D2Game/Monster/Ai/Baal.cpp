@@ -452,7 +452,7 @@ static int32_t __stdcall sSelectActionWeighted(::SGAMEDATA * pGame, D2AiGeneralS
     return sSelectWeightedAction(anWeights, 16, pUnit2);
 }
 
-using ::D2Common::Units::GetTypeInline;
+using ::D2Common::Units::GetType;
 
 // Evaluates and returns the next combat action index for Baal's AI. When nCombatAiState==0 and no target (pUnit2 null): checks collision at Baal's current position and returns 4 if blocked, else 1 with 8% chance or 1. When a target is present: determines if the target's player-object is in the Throne Room within 75 units, measures distance to anchor point, tests melee range and wall collision, then delegates to sCloneChooseAction (melee), sSelectActionWeighted (wall), or sThroneRoomChooseAction. Returns the chosen action index.
 // 1.14d mac: 0019ff05
@@ -513,7 +513,7 @@ static int32_t __stdcall sEvaluateCombatAction(D2UnitStrc * pUnit, ::SGAMEDATA *
     }
 
     _bInThroneRoom = 0;
-    if (GetTypeInline(pUnit2) == UNIT_PLAYER) {
+    if (GetType(pUnit2) == UNIT_PLAYER) {
       nFoundGUID = PLAYER::Player::GetPlayerUniqueId(pUnit2);
       pFoundUnit = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_OBJECT, nFoundGUID);
       if (pFoundUnit) {
@@ -599,9 +599,9 @@ static bool __stdcall sSpawnClone(::SGAMEDATA * pGame, D2AiGeneralStrc * pAiGene
     if (pClone) {
       pClone->eUnitFlags |= UNITFLAG_NOXP | UNITFLAG_NOTC;
       RestartAiThink(pGame, pClone, 15);
-      Ai::AiGeneral::AssignMinionOwner(pGame, pUnit, D2Common::Units::GetGUIDInline(pUnit), D2Common::Units::GetTypeInline(pUnit), 1, 0);
+      Ai::AiGeneral::AssignMinionOwner(pGame, pUnit, D2Common::Units::GetGUIDInline(pUnit), D2Common::Units::GetType(pUnit), 1, 0);
       Ai::AiGeneral::AddMinionToList(pGame, pUnit, pClone);
-      Ai::AiGeneral::AssignMinionOwner(pGame, pClone, D2Common::Units::GetGUIDInline(pUnit), D2Common::Units::GetTypeInline(pUnit), 1, 0);
+      Ai::AiGeneral::AssignMinionOwner(pGame, pClone, D2Common::Units::GetGUIDInline(pUnit), D2Common::Units::GetType(pUnit), 1, 0);
       D2Common::Stats::StatsEx::SetUnitStat(pClone, UNITSTAT_maxhp, D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pUnit) / 3, 0);
       D2Common::Stats::StatsEx::SetUnitStat(pClone, UNITSTAT_hitpoints, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_hitpoints, 0) / 3, 0);
       D2Common::Stats::StatsEx::SetUnitStat(pClone, UNITSTAT_hpregen, 0, 0);

@@ -621,7 +621,7 @@ static inline D2InventoryStrc* ITEMMODE_GetInventoryInline(D2UnitStrc * pUnit) {
 // @blizzard sITEMSAddStatsList
 // 1.14d mac: 001b6823
 void __fastcall sITEMSAddStatsList(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pUnit2, int32_t nApply) {
-    if (!pUnit2 || D2Common::Units::GetTypeInline(pUnit) != UNIT_ITEM) {
+    if (!pUnit2 || D2Common::Units::GetType(pUnit) != UNIT_ITEM) {
       return;
     }
     if (UnitGetType(pUnit2) == UNIT_PLAYER && D2Common::DATATBLS::ItemStats::StatsGetState(pUnit2, STATE_playerbody)) {
@@ -665,7 +665,7 @@ void __fastcall sITEMSAddStatsList(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Un
     }
 
     ApplyItemToOwner(pUnit2, pUnit);
-    const eD2UnitType eOwnerType = D2Common::Units::GetTypeInline(pUnit2);
+    const eD2UnitType eOwnerType = D2Common::Units::GetType(pUnit2);
     D2UnitStrc* pEquippedWeapon = nullptr;
     if (eOwnerType == UNIT_PLAYER) {
       pEquippedWeapon = D2Common::INVENTORY::Inventory::GetEquipedWeapon(ITEMMODE_GetInventoryInline(pUnit2));
@@ -903,7 +903,7 @@ void __fastcall UnequipItemStats(::SGAMEDATA * pGame, D2UnitStrc * pItem, D2Unit
       D2Common::ProcessSetItemEquip(pUnit, pItem, 1, 0);
     }
 
-    const eD2UnitType eUnitType = D2Common::Units::GetTypeInline(pUnit);
+    const eD2UnitType eUnitType = D2Common::Units::GetType(pUnit);
     D2UnitStrc* pOffhandWeapon = 0;
     if (eUnitType == UNIT_PLAYER) {
       pOffhandWeapon = D2Common::INVENTORY::Inventory::GetEquipedWeapon(ITEMMODE_GetInventoryInline(pUnit));
@@ -955,7 +955,7 @@ static void __stdcall sPickingGold(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Un
       }
     }
 
-    D2Common::DUNGEON::Dungeon::AllocDrlgDelete(D2Common::Units::UnitGetRoom(pUnit), D2Common::Units::GetTypeInline(pUnit), D2Common::Units::GetGUIDInline(pUnit));
+    D2Common::DUNGEON::Dungeon::AllocDrlgDelete(D2Common::Units::UnitGetRoom(pUnit), D2Common::Units::GetType(pUnit), D2Common::Units::GetGUIDInline(pUnit));
     D2Common::Units::RemoveCollisionVector(pUnit);
     D2Common::Unit::RemoveUnitFromRoom(pUnit);
     if (pUnit) {
@@ -1337,7 +1337,7 @@ static BOOL __stdcall sAutoStackItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
 
           D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit2);
           if (pRoom) {
-            D2Common::DUNGEON::Dungeon::AllocDrlgDelete(pRoom, D2Common::Units::GetTypeInline(pUnit2), D2Common::Units::GetGUIDInline(pUnit2));
+            D2Common::DUNGEON::Dungeon::AllocDrlgDelete(pRoom, D2Common::Units::GetType(pUnit2), D2Common::Units::GetGUIDInline(pUnit2));
             D2Common::Units::RemoveCollisionVector(pUnit2);
             D2Common::Unit::RemoveUnitFromRoom(pUnit2);
           }
@@ -1440,7 +1440,7 @@ BOOL __stdcall CheckAutoStack(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStr
     }
 }
 
-using ::D2Common::Units::GetTypeInline;
+using ::D2Common::Units::GetType;
 
 // Fills a 10-element flag array (pdwParam[0..9]) describing the weapon/item type of pUnit for use by item-mode evaluation. Flags: [0]=Bow, [1]=Crossbow, [2]=BowQuiver, [3]=CrossbowQuiver, [4]=AnyShield, [5]=Weapon, [6]=TwoHanded, [7]=Assassin-HTH or Druid special, [8]=Throwable, [9]=Ring. pnParam supplies the player unit for class checks; halts with error if either pointer is NULL.
 // 1.14d mac: 001b7b07
@@ -1457,10 +1457,10 @@ static void sGetItemTypeFlags(D2UnitStrc * pUnit, int32_t * pnTypeFlags, D2UnitS
     }
 
     memset(pnTypeFlags, 0, 10 * sizeof(pnTypeFlags[0]));
-    if (GetTypeInline(pOwner) == UNIT_PLAYER && UnitGetClass(pOwner) == 4) {
+    if (GetType(pOwner) == UNIT_PLAYER && UnitGetClass(pOwner) == 4) {
       pnTypeFlags[7] = 1;
     }
-    if (GetTypeInline(pOwner) == UNIT_PLAYER && UnitGetClass(pOwner) == 6) {
+    if (GetType(pOwner) == UNIT_PLAYER && UnitGetClass(pOwner) == 6) {
       bIsOfType = D2Common::ITEMS::Items::ITEMSIsA(pUnit, ITEMTYPE_HandtoHand);
       if (bIsOfType) {
         pnTypeFlags[7] = 1;
@@ -1811,7 +1811,7 @@ void __fastcall RecalcEquippedItemStates(::SGAMEDATA * pGame, D2UnitStrc * pUnit
       return;
     }
 
-    if (GetTypeInline(pUnit) != UNIT_PLAYER && !D2Common::Units::CheckFlags(pUnit, UNITFLAG_ISMERC)) {
+    if (GetType(pUnit) != UNIT_PLAYER && !D2Common::Units::CheckFlags(pUnit, UNITFLAG_ISMERC)) {
       return;
     }
 
@@ -2807,7 +2807,7 @@ D2UnitStrc * __fastcall CanEquipOnBodyLoc(D2InventoryStrc * pInventory, D2UnitSt
 // Decides whether item pUnit2 can be equipped to body-loc *pdwParam on unit pUnit given up-to-two items (*ppConflict1/*ppConflict2) already occupying the slot/alt-slot. Normalizes which conflict is "the other hand" (swapping to the alternate body-loc via GetAlternateBodyLoc when needed). For arm slots (R/L/swapped R/L) it enforces missile-weapon rules: bow/xbow ("shoots") needs a matching-ammo conflict, quiver/arrows must match the other hand's shoots type, and two one-handed weapons may coexist only for dual-wield-capable units (monster, class 4 = Barbarian, or class 6 with two hand-to-hand weapons), rejecting illegal two-handed combos via IsTwoHanded/BARBARIAN_CheckItemData. Returns 1 if the equip is allowed, 0 otherwise. Note: pSwappedConflict is read before assignment (likely intended NULL) — minor decompiler artifact.
 // 1.14d mac: 001c016d
 uint32_t __fastcall ResolveEquipConflict(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, D2UnitStrc * * ppConflict1, D2UnitStrc * * ppConflict2, eD2BodyLocDWORD * peBodyLoc) {
-    if (!pUnit || !pUnit2 || GetTypeInline(pUnit2) != UNIT_ITEM) {
+    if (!pUnit || !pUnit2 || GetType(pUnit2) != UNIT_ITEM) {
       return 0;
     }
 
@@ -2873,7 +2873,7 @@ uint32_t __fastcall ResolveEquipConflict(D2UnitStrc * pUnit, D2UnitStrc * pUnit2
           uint32_t bConflictIsWeapon = D2Common::ITEMS::Items::ITEMSIsA(*ppConflict2, ITEMTYPE_Weapon);
           if (bIsWeapon) {
             if (bConflictIsWeapon) {
-              if (GetTypeInline(pUnit) == UNIT_MONSTER) {
+              if (GetType(pUnit) == UNIT_MONSTER) {
                 return 1;
               }
 
@@ -4004,7 +4004,7 @@ BOOL __fastcall TakeItemFromBodyLoc(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2
       *pbBadParams = 0;
       return 0;
     }
-    if (GetTypeInline(pEquippedItem) != UNIT_ITEM) {
+    if (GetType(pEquippedItem) != UNIT_ITEM) {
       return 0;
     }
 
@@ -4692,10 +4692,10 @@ BOOL __fastcall UseItemOnItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t n
       *bResult = 0;
       return 0;
     }
-    if (D2Common::Units::GetTypeInline(pTargetItem) != UNIT_ITEM || UnitGetType(pScrollItem) != UNIT_ITEM) {
+    if (D2Common::Units::GetType(pTargetItem) != UNIT_ITEM || UnitGetType(pScrollItem) != UNIT_ITEM) {
       return 0;
     }
-    if (D2Common::Units::GetTypeInline(pTargetItem) != D2Common::Units::GetTypeInline(pScrollItem)) {
+    if (D2Common::Units::GetType(pTargetItem) != D2Common::Units::GetType(pScrollItem)) {
       SendStackableUsagePackets(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x1004);
       return 0;
     }
@@ -4730,7 +4730,7 @@ BOOL __fastcall UseItemOnItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t n
     if (D2Common::ITEMS::Items::GetItemDataType(pScrollItem) == ITEMTYPE_Book && D2Common::Stats::StatsEx::StatsGetCurrentStat(pScrollItem, UNITSTAT_quantity, 0) <= 0) {
       SendStackableUsagePackets(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x1023);
       const uint32_t nScrollGUIDOut = D2Common::Units::GetGUIDInline(pScrollItem);
-      const eD2UnitType eScrollType = D2Common::Units::GetTypeInline(pScrollItem);
+      const eD2UnitType eScrollType = D2Common::Units::GetType(pScrollItem);
       GAME::SCmd::SendCmdByteInt(UNIT::SUnit::UnitGetClient(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x1024), 0x7c, eScrollType, nScrollGUIDOut);
       return 0;
     }
@@ -4743,7 +4743,7 @@ BOOL __fastcall UseItemOnItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t n
           ConsumeItemAndRemove(pGame, pUnit, pScrollItem);
         } else {
           const uint32_t nScrollGUIDOut = D2Common::Units::GetGUIDInline(pScrollItem);
-          const eD2UnitType eScrollType = D2Common::Units::GetTypeInline(pScrollItem);
+          const eD2UnitType eScrollType = D2Common::Units::GetType(pScrollItem);
           GAME::SCmd::SendCmdByteInt(UNIT::SUnit::UnitGetClient(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x1032), 0x7c, eScrollType, nScrollGUIDOut);
         }
 
@@ -4761,7 +4761,7 @@ BOOL __fastcall UseItemOnItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t n
             GAME::SCmd::SendUpdateItemStats(UNIT::SUnit::UnitGetClient(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x103c), pScrollItem, true, UNITSTAT_quantity, D2Common::Stats::StatsEx::StatsGetCurrentStat(pScrollItem, UNITSTAT_quantity, 0), 0);
             sDecrementBookSkillQuantity(eSkillId, pUnit);
             const uint32_t nScrollGUIDOut = D2Common::Units::GetGUIDInline(pScrollItem);
-            const eD2UnitType eScrollType = D2Common::Units::GetTypeInline(pScrollItem);
+            const eD2UnitType eScrollType = D2Common::Units::GetType(pScrollItem);
             GAME::SCmd::SendCmdByteInt(UNIT::SUnit::UnitGetClient(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x104a), 0x7c, eScrollType, nScrollGUIDOut);
             SendStackableUsagePackets(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x104c);
             return 1;
@@ -4859,7 +4859,7 @@ BOOL __fastcall UseItemAtCoords(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD n
       return 0;
     }
 
-    if (D2Common::Units::GetTypeInline(pItem) != UNIT_ITEM) {
+    if (D2Common::Units::GetType(pItem) != UNIT_ITEM) {
       return 0;
     }
 
@@ -5105,7 +5105,7 @@ BOOL __fastcall PlaceItemInCube(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t
       return 0;
     }
 
-    if (GetTypeInline(pCube) == UNIT_ITEM) {
+    if (GetType(pCube) == UNIT_ITEM) {
       if (GetAnimMode(pCube) != eD2ItemAnimMode_ns::Container) {
         *eResult = 1;
         return 0;
@@ -5548,7 +5548,7 @@ void __fastcall RemoveItemFromCurrentLocation(::SGAMEDATA * pGame, D2UnitStrc * 
       return;
     }
 
-    if (GetTypeInline(pItem) != UNIT_ITEM) {
+    if (GetType(pItem) != UNIT_ITEM) {
       return;
     }
 
@@ -5561,7 +5561,7 @@ void __fastcall RemoveItemFromCurrentLocation(::SGAMEDATA * pGame, D2UnitStrc * 
       case Container:
         {
           D2Common::ITEMS::Items::SetItemDataPreviousPage(pItem, D2Common::ITEMS::Items::GetContainingInventoryPage(pItem));
-          if (GetTypeInline(pPlayer) == UNIT_PLAYER) {
+          if (GetType(pPlayer) == UNIT_PLAYER) {
             D2ClientStrc* pClient = UNIT::SUnit::UnitGetClient(pPlayer, ".\\ITEMS\\ItemMode.cpp", 0x1a75);
             if (pClient) {
               uint32_t nFlags = 0;
@@ -5648,7 +5648,7 @@ BOOL __fastcall PickToInventory(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD i
 
           D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pItem);
           if (pRoom) {
-            D2Common::DUNGEON::Dungeon::AllocDrlgDelete(pRoom, GetTypeInline(pItem), GetGUIDInline(pItem));
+            D2Common::DUNGEON::Dungeon::AllocDrlgDelete(pRoom, GetType(pItem), GetGUIDInline(pItem));
             D2Common::Units::RemoveCollisionVector(pItem);
             D2Common::Unit::RemoveUnitFromRoom(pItem);
           }
@@ -5659,7 +5659,7 @@ BOOL __fastcall PickToInventory(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD i
           }
         } else if (D2Common::ITEMS::Items::GetTxtItemTypesBeltable(pItem) && D2Common::ITEMS::Items::InventoryCheckIfItemCanBeAutoBelted(pPlayerInv, pItem) && D2Common::INVENTORY::Inventory::PlacePotionInBelt(pPlayerInv, pItem)) {
           if (D2Common::Units::UnitGetRoom(pItem)) {
-            D2Common::DUNGEON::Dungeon::AllocDrlgDelete(D2Common::Units::UnitGetRoom(pItem), GetTypeInline(pItem), GetGUIDInline(pItem));
+            D2Common::DUNGEON::Dungeon::AllocDrlgDelete(D2Common::Units::UnitGetRoom(pItem), GetType(pItem), GetGUIDInline(pItem));
             D2Common::Units::RemoveCollisionVector(pItem);
             D2Common::Unit::RemoveUnitFromRoom(pItem);
           }

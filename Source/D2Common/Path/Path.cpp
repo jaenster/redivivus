@@ -470,7 +470,7 @@ static BOOL sFindAlternateAroundObstacle(D2PathTypeArg * pPathState) {
     D2RoomStrc* pRoom = pPathState->pRoom;
     eD2CollisionShapeType nCollisionPattern = pPathState->nCollisionPattern;
     int32_t nCollisionMask = pPathState->nCollisionMask;
-    eD2UnitType nUnitType = Units::GetTypeInline(pDynamicPath->pOwner);
+    eD2UnitType nUnitType = Units::GetType(pDynamicPath->pOwner);
 
     D2PathPointStrc aTestPoints[3];
     aTestPoints[0].nX = nTargetX;

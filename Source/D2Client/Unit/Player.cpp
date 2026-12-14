@@ -266,7 +266,7 @@ void __fastcall OnStatChanged(uint32_t dwUnused, D2UnitStrc * pUnit, D2UnitStrc 
       case UNITSTAT_item_nonclassskill:
 
       case UNITSTAT_item_singleskill:
-        if (D2Common::Units::GetTypeInline(pUnit) == UNIT_PLAYER) {
+        if (D2Common::Units::GetType(pUnit) == UNIT_PLAYER) {
           int nSkillId = (uint16_t)dwStatIdAndSubIndex;
           D2SkillStrc* pSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, nSkillId, -1);
           if (!nValue) {
@@ -282,7 +282,7 @@ void __fastcall OnStatChanged(uint32_t dwUnused, D2UnitStrc * pUnit, D2UnitStrc 
         }
         break;
       case UNITSTAT_item_charged_skill:
-        if (D2Common::Units::GetTypeInline(pUnit) == UNIT_PLAYER) {
+        if (D2Common::Units::GetType(pUnit) == UNIT_PLAYER) {
           int nLayer = (uint16_t)dwStatIdAndSubIndex;
           int nSkillId = nLayer >> D2Common::ITEMS::Items::sgptDataTable->nChargedSkillLevelBits;
           int nSkillLevel = nLayer & D2Common::ITEMS::Items::sgptDataTable->dwChargedSkillLevelMask;
@@ -778,7 +778,7 @@ static void __stdcall sExecuteModeBasedAction(int32_t nActionContext, D2UnderMou
     }
 
     if (nActionContext == 1) {
-      eD2UnitType eTargetType = D2Common::Units::GetTypeInline(pUnderMouse->pTarget);
+      eD2UnitType eTargetType = D2Common::Units::GetType(pUnderMouse->pTarget);
       int32_t nTargetGUID = D2Common::Units::GetGUIDInline(pUnderMouse->pTarget);
       if (pUnderMouse->flags & 1) {
         if (pUnderMouse->flags & 0x20) {
@@ -1045,12 +1045,12 @@ static void __stdcall sExecuteSkillAtUnit(eD2UnitType eTargetUnitType, int32_t n
     sExecuteModeBasedAction(1, pUnderMouse);
 }
 
-using ::D2Common::Units::GetTypeInline;
+using ::D2Common::Units::GetType;
 
 // 1.14d mac: 00124498
 BOOL __stdcall CheckPendingInteraction(int32_t nTargetType, int32_t nTargetGUID) {
     D2UnitStrc* pPlayer = GetPlayerUnitUI();
-    if (GetTypeInline(pPlayer) != UNIT_PLAYER) {
+    if (GetType(pPlayer) != UNIT_PLAYER) {
       return 0;
     }
 
@@ -1059,8 +1059,8 @@ BOOL __stdcall CheckPendingInteraction(int32_t nTargetType, int32_t nTargetGUID)
       return 0;
     }
 
-    int nQueuedTargetType = GetTypeInline(pPlayer) == UNIT_PLAYER ? pPlayerData->eTargetUnitType : 0;
-    int nQueuedTargetGUID = GetTypeInline(pPlayer) == UNIT_PLAYER ? pPlayerData->nTargetUnitGUID : 0;
+    int nQueuedTargetType = GetType(pPlayer) == UNIT_PLAYER ? pPlayerData->eTargetUnitType : 0;
+    int nQueuedTargetGUID = GetType(pPlayer) == UNIT_PLAYER ? pPlayerData->nTargetUnitGUID : 0;
     if (nQueuedTargetType == nTargetType && nQueuedTargetGUID == nTargetGUID) {
       return 1;
     }
@@ -2106,7 +2106,7 @@ static void sCancelRunAndWalk(D2UnitStrc * pUnit) {
     D2DynamicPathStrc* pDynamicPath = pUnit->pPath.pDynamicPath;
     D2UnitStrc* pTargetUnit = CUnit::GetConfirmedTargetUnit(pUnit);
     if (D2Common::PATH::DynamicPath::GetTargetUnit(pDynamicPath)) {
-      tMessage.nSkillId = D2Common::Units::GetTypeInline(pTargetUnit);
+      tMessage.nSkillId = D2Common::Units::GetType(pTargetUnit);
       tMessage.nItemId = D2Common::Units::GetGUIDInline(pTargetUnit);
       PlayerMessage(0, pUnit, &tMessage, 0);
       return;
@@ -2301,7 +2301,7 @@ void __fastcall UnitProcessPlayerModeSimulation(D2UnitStrc * pUnit) {
         D2Common::PATH::Path::SnapPositionToTile(pDynamicPath);
         D2Common::PATH::DynamicPath::RestoreVelocityAndPathType(pDynamicPath);
         PlayerMessage(6, pUnit, &tMessage, 1);
-      } else if (!(D2Common::Units::GetTypeInline(pUnit) == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer ? pUnit->pUnitData.pUnitDataPlayer->eQueuedSkillId : 0)) {
+      } else if (!(D2Common::Units::GetType(pUnit) == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer ? pUnit->pUnitData.pUnitDataPlayer->eQueuedSkillId : 0)) {
         PlayerMessage(7, pUnit, nullptr, 1);
       } else if (UnitGetType(pUnit) == UNIT_PLAYER) {
         pUnit->pUnitData.pUnitDataPlayer->bHasPendingInteract = 1;

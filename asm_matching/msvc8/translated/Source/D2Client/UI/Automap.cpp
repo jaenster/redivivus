@@ -1299,7 +1299,7 @@ static D2AutomapLayerStrc * sAddLayer(int32_t nLayer) {
 void __stdcall RevealUnitsInRoom(D2RoomStrc * pRoom, D2AutomapCellStrc * * pAutomapCell) {
     for (D2UnitStrc* pUnit = pRoom->pUnitList; pUnit; pUnit = pUnit->pRoomNext) {
       uint32_t bOnAutomap = D2Common::Units::CheckFlagsInline(pUnit, UNITFLAG_AUTOMAP);
-      eD2UnitType eUnitType = D2Common::Units::GetTypeInline(pUnit);
+      eD2UnitType eUnitType = D2Common::Units::GetType(pUnit);
       if (!bAutoMapRevealAll) {
         if (!bOnAutomap) {
           continue;
@@ -1959,7 +1959,7 @@ void __stdcall DrawMap() {
 // Source: .\\UI\\automap.cpp
 // @sourcefile .\UI\automap.cpp
 static uint32_t sGetUnitColor(D2UnitStrc * pUnit, uint8_t * pbColorOut) {
-    switch (D2Common::Units::GetTypeInline(pUnit)) {
+    switch (D2Common::Units::GetType(pUnit)) {
       case UNIT_PLAYER:
         {
           if (pUnit && UnitGetMode(pUnit) == eD2PlayerAnimMode_ns::Dead) {
@@ -2008,7 +2008,7 @@ static uint32_t sGetUnitColor(D2UnitStrc * pUnit, uint8_t * pbColorOut) {
             return 1;
           }
 
-          eD2UnitType eTransformType = D2Common::Units::GetTypeInline(pUnit);
+          eD2UnitType eTransformType = D2Common::Units::GetType(pUnit);
           int nTransformClassId = D2Common::Units::GetClassId(pUnit);
           int nTransformMode = D2Common::Units::GetAnimMode(pUnit);
           D2Common::Skills::GetStateTransformGfx(pUnit, &eTransformType, &nTransformClassId, &nTransformMode, ".\\UI\\automap.cpp", 0x92d);
@@ -2620,7 +2620,7 @@ static void sDrawUnitMarker(D2UnitStrc * pUnit) {
         }
 
         if (AutoMapPartyNames && nAutoMapParty) {
-          eD2UnitType eGfxType = D2Common::Units::GetTypeInline(pUnit);
+          eD2UnitType eGfxType = D2Common::Units::GetType(pUnit);
           int nGfxClass = D2Common::Units::GetClassId(pUnit);
           int nGfxMode = D2Common::Units::GetAnimMode(pUnit);
           D2Common::Skills::GetStateTransformGfx(pUnit, &eGfxType, &nGfxClass, &nGfxMode, ".\\UI\\automap.cpp", 0xa15);

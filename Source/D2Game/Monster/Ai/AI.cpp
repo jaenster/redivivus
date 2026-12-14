@@ -242,7 +242,7 @@ namespace D2Game::Monster::AI {
 
 using ::D2Common::Units::GetClassId;
 using ::D2Common::Units::GetGUIDInline;
-using ::D2Common::Units::GetTypeInline;
+using ::D2Common::Units::GetType;
 using ::D2Common::Units::GetXPosFromDynamicPathUnitInline;
 using ::D2Common::Units::GetYPosFromDynamicPathUnitInline;
 using ::D2Common::Units::GetAnimMode;
@@ -1013,7 +1013,7 @@ void __fastcall ThinkGoatman(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamS
 // Unit-iteration callback used to locate a dead Fallen corpse eligible for revival by a Fallen Shaman. Accepts pCandidate if: it is a different monster unit; its base MonStats ID is 0x13 (Fallen) or 0x3A (Carver); alignment is neutral (0) and the corpse-dead flag (eUnitFlags bit 1) is set; has no passive or light state active; is in death animation mode (Kick); and is within the search radius stored in pOutResult[3]. On match, stores candidate in pOutResult[0], distance in pOutResult[2], and increments count at pOutResult[1].
 // 1.14d mac: 0028ef46
 D2UnitStrc * __fastcall FindFallenForRevival(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pCandidate, D2AiCorpseScanStrc * pScan) {
-    if (pUnit != pCandidate && GetTypeInline(pCandidate) == UNIT_MONSTER) {
+    if (pUnit != pCandidate && GetType(pCandidate) == UNIT_MONSTER) {
       int32_t nBaseId = D2Common::DATATBLS::MonsterTbls::CheckClassId(D2Common::DATATBLS::MonsterTbls::MonStatsGetBaseId(pCandidate));
       if ((nBaseId == 0x13 || nBaseId == 0x3a)
         && !D2Common::Stats::StatsEx::StatsGetAlignment(pCandidate) && D2Common::Units::CheckFlags(pCandidate, UNITFLAG_TARGETABLE)
@@ -2180,7 +2180,7 @@ void __fastcall ThinkMosquito(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParam
 
 // 1.14d mac: 00291de9
 uint32_t __fastcall IsSpecificMonsterAlive(D2UnitStrc * pUnit, D2UnitFindArgStrc * pUnitFindArg) {
-    if (GetTypeInline(pUnit) != UNIT_MONSTER) {
+    if (GetType(pUnit) != UNIT_MONSTER) {
       return 0;
     }
 
@@ -2329,7 +2329,7 @@ void __fastcall ThinkWillOWisp(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiPara
       PlanNextAiMove(pGame, pUnit, 337 - pGame->dwGameFrame % 337);
       if (pTarget && UnitGetType(pTarget) == UNIT_PLAYER && !UnitIsDead(pTarget)) {
         int32_t nExpireFrame = pGame->dwGameFrame + 1728000;
-        D2StatListExStrc* pStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, nExpireFrame, GetTypeInline(pTarget), GetGUIDInline(pTarget));
+        D2StatListExStrc* pStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, nExpireFrame, GetType(pTarget), GetGUIDInline(pTarget));
         if (pStatList) {
           D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatList, UNITSTAT_item_magicbonus, 50 * (pGame->nDifficulty + 1), 0);
           D2Common::Stats::StatsEx::SetStatListTimeout(pStatList, nExpireFrame);
@@ -5012,7 +5012,7 @@ void __fastcall ThinkFetishShaman(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiP
         D2MonsterAiCmdStrc aiCmdArgs;
         aiCmdArgs.nCmdArg[0] = 1;
         aiCmdArgs.nCmdArg[1] = GetGUIDInline(pTarget);
-        aiCmdArgs.nCmdArg[2] = GetTypeInline(pTarget);
+        aiCmdArgs.nCmdArg[2] = GetType(pTarget);
 
         Ai::AiGeneral::CreateMinion(pGame, pUnit, &aiCmdArgs);
         UnitCastSkill(pGame, pUnit, pMonStats->aSkMode[0], (int)pMonStats->aSkill[0], pTarget, 0, 0);

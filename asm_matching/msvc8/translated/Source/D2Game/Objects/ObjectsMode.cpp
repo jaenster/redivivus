@@ -180,7 +180,7 @@
 #include "Source/D2Game/Objects/ObjectsMode.inline.h"
 #include "Source/D2Headers/D2UnitAccess.h"
 
-using ::D2Common::Units::GetTypeInline;
+using ::D2Common::Units::GetType;
 
 using ::D2Common::Units::GetGUIDInline;
 
@@ -610,7 +610,7 @@ void __fastcall ObjmodeUpdateProximityStateMachine(::SGAMEDATA * pGame, D2UnitSt
           D2UnitStrc* pTarget = pRoom->pUnitList;
           if (pTarget) {
             do {
-              const eD2UnitType eTargetType = GetTypeInline(pTarget);
+              const eD2UnitType eTargetType = GetType(pTarget);
               const eD2PlayerAnimMode eTargetMode = GetAnimMode(pTarget);
               if (eTargetType == UNIT_PLAYER && eTargetMode != eD2PlayerAnimMode_ns::Dead && D2Common::Collision::GetCollisionDistance(pUnit, pTarget) <= 0) {
                 if (bArmed) {
@@ -749,7 +749,7 @@ BOOL __fastcall OperateFuncUseTeleportPad(D2ObjectOperateFnArg * pOperation) {
       const int nTargetClassId = GetClassId(pOperation->sArg.pVictim);
 
       D2UnitStrc* pUnit = pRoom->pUnitList;
-      while (pUnit && (GetTypeInline(pUnit) != UNIT_OBJECT || pUnit == pOperation->sArg.pVictim || GetClassId(pUnit) != nTargetClassId)) {
+      while (pUnit && (GetType(pUnit) != UNIT_OBJECT || pUnit == pOperation->sArg.pVictim || GetClassId(pUnit) != nTargetClassId)) {
         pUnit = pUnit->pRoomNext;
       }
 
@@ -764,7 +764,7 @@ BOOL __fastcall OperateFuncUseTeleportPad(D2ObjectOperateFnArg * pOperation) {
       for (uint32_t i = 0; i < nAdjRoomCount; ++i) {
         if (pAdjRooms[i] != pRoom) {
           pUnit = pAdjRooms[i]->pUnitList;
-          while (pUnit && (GetTypeInline(pUnit) != UNIT_OBJECT || pUnit == pOperation->sArg.pVictim || GetClassId(pUnit) != nTargetClassId)) {
+          while (pUnit && (GetType(pUnit) != UNIT_OBJECT || pUnit == pOperation->sArg.pVictim || GetClassId(pUnit) != nTargetClassId)) {
             pUnit = pUnit->pRoomNext;
           }
 
@@ -894,7 +894,7 @@ BOOL __fastcall OperateFuncUseStairway(D2ObjectOperateFnArg * pOperation) {
     return 1;
 }
 
-using ::D2Common::Units::GetTypeInline;
+using ::D2Common::Units::GetType;
 
 // Object operate-fn for waygate interaction. If the waygate is in Death mode (inactive/just activated), marks it updated and schedules its opening animation. If in Walk mode (active), searches the waygate's room and adjacent rooms for the first UNIT_WARP and calls TakeStairs on the attacking player to warp them. Returns 1 on success.
 // 1.14d mac: 001ef401
@@ -931,7 +931,7 @@ BOOL __fastcall OperateFuncUseWaygate(D2ObjectOperateFnArg * pOperation) {
       case Opened:
         {
           for (pWarpUnit = pRoom->pUnitList; pWarpUnit; pWarpUnit = pWarpUnit->pRoomNext) {
-            if (GetTypeInline(pWarpUnit) == UNIT_WARP) {
+            if (GetType(pWarpUnit) == UNIT_WARP) {
               use_found_warp:
               UNIT::SUnit::TakeStairs(pOperation->sArg.pGame, pOperation->pAttacker, pWarpUnit);
               return 1;
@@ -944,7 +944,7 @@ BOOL __fastcall OperateFuncUseWaygate(D2ObjectOperateFnArg * pOperation) {
             do {
               if (pAdjRooms[uAdjRoomIdx] != pRoom) {
                 for (pWarpUnit = pAdjRooms[uAdjRoomIdx]->pUnitList; pWarpUnit; pWarpUnit = pWarpUnit->pRoomNext) {
-                  if (GetTypeInline(pWarpUnit) == UNIT_WARP) {
+                  if (GetType(pWarpUnit) == UNIT_WARP) {
                     goto use_found_warp;
                   }
                 }
@@ -2387,7 +2387,7 @@ static int sObjmodeApplyCounterAttackToNearbyUnits(D2ObjectOperateFnArg * ppGame
     POINT ptPos;
     D2Common::Units::GetCoords(ppGame->sArg.pVictim, &ptPos);
     for (D2UnitStrc* pTarget = D2Common::Units::UnitGetRoom(ppGame->sArg.pVictim)->pUnitList; pTarget; pTarget = pTarget->pRoomNext) {
-      const eD2UnitType eUnitType = GetTypeInline(pTarget);
+      const eD2UnitType eUnitType = GetType(pTarget);
       const uint32_t nAnimMode = GetAnimMode(pTarget);
       if (pTarget != ppGame->sArg.pVictim && eUnitType != UNIT_WARP) {
         if (eUnitType == UNIT_PLAYER) {
@@ -2682,7 +2682,7 @@ BOOL __fastcall OperateFuncPortal(D2ObjectOperateFnArg * pOperation) {
       }
     }
 
-    if (GetTypeInline(pOperation->pAttacker) != UNIT_PLAYER) {
+    if (GetType(pOperation->pAttacker) != UNIT_PLAYER) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xed8);
       exit(-1);
     }
@@ -2758,7 +2758,7 @@ BOOL __fastcall OperateFuncPortal(D2ObjectOperateFnArg * pOperation) {
     D2ClientStrc* pClient = UNIT::SUnit::UnitGetClient(pOperation->pAttacker, ".\\OBJECTS\\ObjMode.cpp", 0xf54);
     UNIT::SUnit::InitUpdateEventAttachEventSound(pOperation->pAttacker, UNITEVENTCALLBACK_PERIODICSKILLS, nullptr);
     PLAYER::PlayerModes::PlrModesMoveToLocation(pOperation->sArg.pGame, pOperation->pAttacker, nullptr, 2, nDestX + 5, nDestY + 5, 0);
-    GAME::SCmd::SendUnitChangeXY(pClient, 0x0d, GetTypeInline(pOperation->pAttacker), GetGUIDInline(pOperation->pAttacker), 1, (short int)(nDestX + 5), (short int)(nDestY + 5), 0, 0);
+    GAME::SCmd::SendUnitChangeXY(pClient, 0x0d, GetType(pOperation->pAttacker), GetGUIDInline(pOperation->pAttacker), 1, (short int)(nDestX + 5), (short int)(nDestY + 5), 0, 0);
     int32_t nPortalClassId = GetClassId(pOperation->sArg.pVictim);
     if (pPairedPortal && (uint16_t)nPortalClassId != 0x3c) {
       if (PLAYER::Player::GetPlayerUniqueId(pOperation->pAttacker) == UnitGetId(pPairedPortal)) {
@@ -2779,7 +2779,7 @@ BOOL __fastcall OperateFuncPortal(D2ObjectOperateFnArg * pOperation) {
     }
 
     uint32_t nEventFrame = pOperation->sArg.pGame->dwGameFrame + 75;
-    D2StatListExStrc* pStatsEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pOperation->sArg.pGame->pMemoryPool, 2, nEventFrame, UNIT_PLAYER, GetTypeInline(pOperation->pAttacker));
+    D2StatListExStrc* pStatsEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pOperation->sArg.pGame->pMemoryPool, 2, nEventFrame, UNIT_PLAYER, GetType(pOperation->pAttacker));
     if (pStatsEx) {
       GAME::Event::SetEvent(pOperation->sArg.pGame, pOperation->pAttacker, 0xc, nEventFrame, 0, 0);
       D2Common::DATATBLS::ItemStats::SetState(pOperation->pAttacker, STATE_just_portaled, 1);
@@ -2794,7 +2794,7 @@ BOOL __fastcall OperateFuncPortal(D2ObjectOperateFnArg * pOperation) {
 // Object-operate callback that activates a portal object (e.g. Duriel's lair portal or a Rift). Only processes UNIT_PLAYER attackers; halts otherwise. Sets portal flags |= 5 on the victim object. Determines destination level (LEVEL_DurielsLair for classId 100, or Components[0] for classId 0x179). Calls SpawnUnit on the destination act, finds free collision-safe coordinates, then relocates the attacking player to that position via RelocateUnit. Halts with an internal error if the act index is out of range, no room is found, or relocation fails.
 // 1.14d mac: 001f2c16
 BOOL __fastcall OperateFuncActivatePortalObject(D2ObjectOperateFnArg * pOperation) {
-    if (GetTypeInline(pOperation->pAttacker) != UNIT_PLAYER) {
+    if (GetType(pOperation->pAttacker) != UNIT_PLAYER) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xfb3);
       exit(-1);
     }
