@@ -120,6 +120,68 @@
           "Stack[0x4]:4"
         ]
       ]
+    },
+    {
+      "name": "PacketUpdateForClient",
+      "address": "00598220",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00598220"
+        }
+      ],
+      "namespace": "D2Game::UNIT::Item",
+      "calledFunctions": [
+        "PacketUpdateForClient",
+        "GetYPos",
+        "GetXPos",
+        "SendWarpXY",
+        "UpdateRoomClientVisibility",
+        "SendUpdateToClient",
+        "UnitQueuePacketSend",
+        "PlayerSendHoverTextToClient",
+        "ClientGetControlUnit",
+        "NpcStateIs2",
+        "SendProxyItemsToClient",
+        "GetMercType",
+        "GetOwnerUnit",
+        "SendUpdatedItemsToClient",
+        "SendSoundPacketToClient",
+        "sMonsterSendNpcHealthUpdate",
+        "StatesHasAnyGfxFlag",
+        "PlayerSendStateUpdate",
+        "IsOverlayPending",
+        "PlayerSendOverlayToClient",
+        "sMonsterSendNpcEnchantsToClient"
+      ],
+      "usedTypes": [
+        "D2ClientStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "eD2UnitType",
+        "int32_t",
+        "uint16_t",
+        "uint32_t"
+      ],
+      "dh": "035ec5e3",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ],
+        [
+          "pClient",
+          "Stack[0x4]:4"
+        ],
+        [
+          "nIsNew",
+          "Stack[0x8]:4"
+        ]
+      ]
     }
   ]
 }
