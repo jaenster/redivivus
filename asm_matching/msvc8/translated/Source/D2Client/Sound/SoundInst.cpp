@@ -1014,8 +1014,6 @@ void __fastcall StopUnitSoundByIndex(int32_t nChannelHandle, D2UnitStrc * pUnit,
     sStopUnitSound(nChanDataPtr);
 }
 
-static void * keep_004b9eb0 = (0 ? (PlayRandomSound(), (void *)0) : (void *)0);
-
 // 1.14d mac: 00095f61
 void __fastcall StopById(int32_t nChannelHandle) {
     D2SoundChannelStrc* nChanDataPtr;
