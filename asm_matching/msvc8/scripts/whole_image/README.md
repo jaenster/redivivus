@@ -365,9 +365,9 @@ Each row is a candidate for a later change to the tree.
 [coff.py](coff.py) checks that the instruction bytes in each object copy
 survive symbol and section edits. [crashy.py](crashy.py) compiles the
 five LTCG sources in both forms. [widgets.py](widgets.py)
-models six virtual destructors. [unwind.py](unwind.py) resolves the CRT
-entry to the game entry point, checks fingerprints before sharing cleanup
-functions and updates the unwind references. [exception_order.py](exception_order.py)
+models six virtual destructors. [unwind.py](unwind.py) checks
+fingerprints before sharing cleanup functions and updates the unwind
+references. [exception_order.py](exception_order.py)
 orders 60 game and 99 runtime records by COFF subsection name. It verifies
 all 159 addresses, the following import directory and every byte of the
 exception range from VA `00700a70` up to `0070244c`.

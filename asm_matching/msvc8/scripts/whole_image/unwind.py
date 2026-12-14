@@ -1,28 +1,10 @@
-"""Give the CRT and unwind tables their original, shared entry points."""
+"""Give the unwind tables their original, shared cleanup functions."""
 
 import struct
 from pathlib import Path
 
 import coff
 from compare import evidence
-
-
-def bind_entry(obj):
-    # In Source/Game/Main.cpp the sole action of the extern "C" wrapper
-    # is to forward all four arguments to the stdcall function. It was
-    # discarded by the probe before the CRT's reference had been seen.
-    names = {
-        obj.name(at): (at, s) for at, v, s, t, c, _ in obj.symbols() if not v and s > 0 and t == 32 and c == 2
-    }
-    at, old = names["_WinMain@16"]
-    _, new = names["?WinMain@Main@Game@@YGHPAUHINSTANCE__@@0PADH@Z"]
-    if not obj.uint(obj.headers[old - 1] + 36) & 0x800 or obj.uint(obj.headers[new - 1] + 36) & 0x800:
-        raise ValueError("Unexpected CRT entry wrapper")
-    # Even a removed COMDAT still needs its own section key.
-    if (at - obj.table) // 18 in obj.references():
-        raise ValueError("Unexpected internal reference to C wrapper")
-    struct.pack_into("<8s", obj.data, at, b"_winwrap")
-    obj.external("_WinMain@16", new, kind=32)
 
 
 def fingerprint(obj, sec):
@@ -63,7 +45,7 @@ def share(link):
     objects = {}
     signatures = {}
     pruned = 0
-    patterns = tuple(n.encode("ascii") for n in keys | set(private) | {"_WinMain@16"})
+    patterns = tuple(n.encode("ascii") for n in keys | set(private))
     for idx, _, tu in link.units:
         raw = Path(link.args[idx]).read_bytes()
         if not any(k in raw for k in patterns):
@@ -84,9 +66,6 @@ def share(link):
             elif s > 0 and cl == 3 and t == 32 and key.startswith(private):
                 if obj.data[obj.headers[s - 1] : obj.headers[s - 1] + 8] == b".text$zz":
                     unused.append(s)
-        if b"_WinMain@16" in raw:
-            bind_entry(obj)
-            selected.add(idx)
         if unused:
             for s in unused:
                 for h in obj.headers:
