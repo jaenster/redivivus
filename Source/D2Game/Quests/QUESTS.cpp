@@ -162,31 +162,10 @@ static BOOL __stdcall sAttachToUnit(::SGAMEDATA * pGame, D2QuestDataStrc * pQues
     return 1;
 }
 
-// GetQuestDataByQuestNoInternal as its callers expanded it.
-static D2_FORCEINLINE D2QuestDataStrc * GetQuestDataInline(::SGAMEDATA * pGame, eD2QuestsInternal eQuestNoInternal) {
-    D2QuestControlStrc* pQuestControl = pGame->pQuestControl;
-    if ((int)eQuestNoInternal < 0) {
-      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x77);
-      exit(-1);
-    }
-
-    if (!pQuestControl) {
-      return nullptr;
-    }
-
-    for (D2QuestDataStrc* pQuestData = pQuestControl->pQuestData; pQuestData; pQuestData = pQuestData->pPrev) {
-      if (pQuestData->nQuestNoInternal == eQuestNoInternal) {
-        return pQuestData;
-      }
-    }
-
-    return nullptr;
-}
-
 using ::D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline;
 
 // 1.14d mac: 0021326f
-D2QuestDataStrc * __fastcall GetQuestDataByQuestNoInternal(::SGAMEDATA * pGame, eD2QuestsInternal eQuestNoInternal) {
+inline D2QuestDataStrc * __fastcall GetQuestDataByQuestNoInternal(::SGAMEDATA * pGame, eD2QuestsInternal eQuestNoInternal) {
     D2QuestDataStrc* pQuestData;
     struct D2QuestControlStrc* t2_c0 = pGame->pQuestControl;
     if ((int)eQuestNoInternal < 0) {
@@ -471,7 +450,7 @@ void __fastcall OnPlayerDisconnect(::SGAMEDATA * pGame, D2UnitStrc * pPlayer) {
       D2UnitStrc* pCarriedItem = D2Common::INVENTORY::Inventory::GetCarriedItem(pItem);
       D2ItemsTxt* pItemTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(GetClassIdInline(pCarriedItem));
       if (pItemTxt && pItemTxt->bQuest) {
-        D2QuestDataStrc* pMatchedQuestData = GetQuestDataInline(pGame, (eD2QuestsInternal)(pItemTxt->bQuest - 1));
+        D2QuestDataStrc* pMatchedQuestData = GetQuestDataByQuestNoInternal(pGame, (eD2QuestsInternal)(pItemTxt->bQuest - 1));
         questArg2.pTarget = pCarriedItem;
         if (pMatchedQuestData && pMatchedQuestData->sStateFunctions.fpQuestStateHandler[9]) {
           if (IsBadCodePtr((FARPROC)pMatchedQuestData->sStateFunctions.fpQuestStateHandler[9])) {
@@ -724,7 +703,7 @@ void __fastcall RemoveQuestItemFromPlayer(::SGAMEDATA * pGame, D2UnitStrc * pUni
 // Sends a 0x5D QuestState packet to the client for a specific quest identified by nInternalQuestNo. Looks up the matching D2QuestDataStrc, verifies the player is in the correct act, assembles the packet (quest flags + optional status-filter callback), appends extra data for Den of Evil (monsters remaining) or Rescue on Mount Arreat (prisoners remaining), then calls SendQuestState.
 // @sourcefile .\QUESTS\QUESTS.CPP
 void __fastcall SendQuestUpdateToPlayer(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nInternalQuestNo) {
-    D2QuestDataStrc* pQuestData = GetQuestDataInline(pGame, (eD2QuestsInternal)(uint8_t)nInternalQuestNo);
+    D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, (eD2QuestsInternal)(uint8_t)nInternalQuestNo);
     if (!pQuestData) {
       return;
     }
@@ -1324,7 +1303,7 @@ void __fastcall CheckGoldenBirdDrop(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
       return;
     }
 
-    D2QuestDataStrc* pQuestData = GetQuestDataInline(pGame, QUESTINT_TheGoldenBird);
+    D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheGoldenBird);
     if (!pUnit) {
       return;
     }
@@ -2264,35 +2243,35 @@ void __fastcall OnPlayerJoinGame(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_
         }
       }
 
-      D2QuestDataStrc* pDenOfEvil = GetQuestDataInline(pGame, QUESTINT_DenOfEvil);
+      D2QuestDataStrc* pDenOfEvil = GetQuestDataByQuestNoInternal(pGame, QUESTINT_DenOfEvil);
       if (IsBadCodePtr((FARPROC)pDenOfEvil->fpSequenceFilter)) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x64d);
         exit(-1);
       }
 
       pDenOfEvil->fpSequenceFilter(pDenOfEvil);
-      D2QuestDataStrc* pRadamentsLair = GetQuestDataInline(pGame, QUESTINT_RadamentsLair);
+      D2QuestDataStrc* pRadamentsLair = GetQuestDataByQuestNoInternal(pGame, QUESTINT_RadamentsLair);
       if (IsBadCodePtr((FARPROC)pRadamentsLair->fpSequenceFilter)) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x650);
         exit(-1);
       }
 
       pRadamentsLair->fpSequenceFilter(pRadamentsLair);
-      D2QuestDataStrc* pGoldenBird = GetQuestDataInline(pGame, QUESTINT_TheGoldenBird);
+      D2QuestDataStrc* pGoldenBird = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheGoldenBird);
       if (IsBadCodePtr((FARPROC)pGoldenBird->fpSequenceFilter)) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x653);
         exit(-1);
       }
 
       pGoldenBird->fpSequenceFilter(pGoldenBird);
-      D2QuestDataStrc* pFallenAngel = GetQuestDataInline(pGame, QUESTINT_TheFallenAngel);
+      D2QuestDataStrc* pFallenAngel = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheFallenAngel);
       if (IsBadCodePtr((FARPROC)pFallenAngel->fpSequenceFilter)) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x656);
         exit(-1);
       }
 
       pFallenAngel->fpSequenceFilter(pFallenAngel);
-      D2QuestDataStrc* pSiege = GetQuestDataInline(pGame, QUESTINT_SiegeOnHaggorath);
+      D2QuestDataStrc* pSiege = GetQuestDataByQuestNoInternal(pGame, QUESTINT_SiegeOnHaggorath);
       if (IsBadCodePtr((FARPROC)pSiege->fpSequenceFilter)) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x65a);
         exit(-1);
@@ -2319,7 +2298,7 @@ void __fastcall OnPlayerJoinGame(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_
     D2SCmdQuestPicksStrc sPacket0x5E;
     sPacket0x5E.nPacketId = 0x5e;
     for (int i = 0; i < nQuestDataExtendedSize; ++i) {
-      D2QuestDataStrc* pQuestData = GetQuestDataInline(pGame, aQuestInitDataExtended[i].nQuestNoInternal);
+      D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, aQuestInitDataExtended[i].nQuestNoInternal);
       if (!pQuestData) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x67c);
         exit(-1);
@@ -2332,7 +2311,7 @@ void __fastcall OnPlayerJoinGame(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_
     GAME::SCmd::SendQuestPickS(pClient, &sPacket0x5E);
     SendQuestInfoToUnit(pGame, pUnit);
     SendGameQuestRecordPrepare(pGame, pClient);
-    D2QuestDataStrc* pDenOfEvil = GetQuestDataInline(pGame, QUESTINT_DenOfEvil);
+    D2QuestDataStrc* pDenOfEvil = GetQuestDataByQuestNoInternal(pGame, QUESTINT_DenOfEvil);
     if (pDenOfEvil && A1Q2::QuestDataBool(pDenOfEvil)) {
       D2SCmdQuestEventTriggerStrc sPacket0x89;
       sPacket0x89.nPacketId = 0x89;
