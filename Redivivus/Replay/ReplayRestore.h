@@ -20,9 +20,9 @@
 
 namespace Replay {
 
-// The function IDs of a log and the functions of this build. Empty: the log was recorded by this
-// build (IDs are distances from an anchor, FunctionId). Otherwise each ID is looked up (a recording
-// of another build, 1.14d's own: the IDs are its addresses).
+// The function IDs of a log and the functions of this build. A function ID is the function's 1.14d
+// address (FunctionId). Empty: each ID is looked up in this tree's function table
+// (ReplayTreeHost.h). Otherwise in this table.
 struct FunctionTable {
     std::vector<std::pair<int64_t, const void *>> aEntries;  // sorted by ID
     const void * Find(int64_t nId) const;
@@ -55,7 +55,8 @@ struct RestoreResult {
 RestoreResult Restore(const Schema & tSchema, const std::vector<Object> & aObjects, const std::vector<std::vector<uint8_t>> & aBlobs,
     void * pRoot, const RestoreHooks & tHooks);
 
-// The function of this build with this build's function ID (the inverse of FunctionId).
+// The function of this tree with this 1.14d address (the inverse of FunctionId with the tree's
+// host); null when the tree has none.
 const void * FunctionFromId(int64_t nId);
 
 }  // namespace Replay

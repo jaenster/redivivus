@@ -96,6 +96,13 @@ void Recorder::WriteShared(bool bAll) {
     m_tLog.Write(Tag::Shared, s);
 }
 
+void Recorder::ClockRead(uint32_t nClock, uint64_t nValue) {
+    Bytes c;
+    c.U8((uint8_t)nClock);
+    c.U64(nValue);
+    m_tLog.Write(Tag::Clock, c);
+}
+
 void Recorder::FrameZero(const void * pGame, uint32_t nGameFrame, const std::vector<SharedGlobal> & aShared) {
     m_aShared = aShared;
     WriteShared(true);
@@ -108,13 +115,11 @@ void Recorder::FrameZero(const void * pGame, uint32_t nGameFrame, const std::vec
         b.Raw(a.data(), a.size());
     }
     m_tLog.Write(Tag::FrameZero, b);
+    if (!bCaptureClock) {
+        return;
+    }
     m_bClock = true;
-    Clock::StartRecording([this](uint32_t nClock, uint64_t nValue) {
-        Bytes c;
-        c.U8((uint8_t)nClock);
-        c.U64(nValue);
-        m_tLog.Write(Tag::Clock, c);
-    });
+    Clock::StartRecording([this](uint32_t nClock, uint64_t nValue) { ClockRead(nClock, nValue); });
 }
 
 void Recorder::BeginFrame(uint32_t nGameFrame) {
@@ -124,12 +129,15 @@ void Recorder::BeginFrame(uint32_t nGameFrame) {
     m_tLog.Write(Tag::Tick, b);
 }
 
-void Recorder::Packet(uint32_t nClientId, const uint8_t * pBuffer, uint32_t nSize) {
+void Recorder::Packet(uint32_t nClientId, const uint8_t * pBuffer, uint32_t nSize, uint8_t nForm) {
     WriteShared(false);
     Bytes b;
     b.U32(nClientId);
     b.U32(nSize);
     b.Raw(pBuffer, kPacketBufferSize);
+    if (nForm) {
+        b.U8(nForm);
+    }
     m_tLog.Write(Tag::PacketIn, b);
 }
 
@@ -347,6 +355,7 @@ bool Player::NextFrame(FrameInputs * pInputs) {
             if (b) {
                 memcpy(p.aBuffer, b, kPacketBufferSize);
             }
+            p.nForm = r.Done() ? 0 : r.U8();
             pInputs->aPackets.push_back(p);
             break;
         }

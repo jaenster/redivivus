@@ -14,9 +14,12 @@
 // from it would.
 #include "Redivivus/Replay/ReplayClock.h"
 #include "Redivivus/Replay/ReplayGame.h"
+#include "Redivivus/Replay/ReplayHost.h"
 #include "Redivivus/Replay/ReplaySchema.h"
 #include "Redivivus/Replay/ReplaySession.h"
 #include "Redivivus/Replay/ReplayState.h"
+#include "Redivivus/Replay/ReplayTreeHost.h"
+#include "Redivivus/Replay/recorder/redivivus_recorder.h"
 
 #include "Source/globals/globals.h"
 #include "Source/D2Client/D2ClientStrc.h"
@@ -42,9 +45,11 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include <algorithm>
 #include <map>
 #include <memory>
 #include <string>
+#include <type_traits>
 #include <vector>
 
 namespace {
@@ -177,10 +182,14 @@ struct Session {
     // The packet as the receive path leaves it: copied over the front of the buffer, the rest kept.
     // A recorder logs it before the server handles it, as the replay feeds it: the shared globals
     // logged with it are the ones the handler starts from, not the ones it leaves.
-    void Feed(const uint8_t * p, uint32_t n, Replay::Recorder * pRecorder = nullptr) {
+    // pRecorder (TreeRecorder, DllRecorder): logs the packet before the server handles it.
+    template <class R = void>
+    void Feed(const uint8_t * p, uint32_t n, R * pRecorder = nullptr) {
         memcpy(aReceive, p, n);
-        if (pRecorder) {
-            pRecorder->Packet(kClientId, aReceive, n);
+        if constexpr (!std::is_void<R>::value) {
+            if (pRecorder) {
+                pRecorder->Packet(aReceive, n);
+            }
         }
         D2Game::PLAYER::PlayerMsg::HandleIncomingPacketAfterClientCheck(pGame, pUnit, (char *)aReceive, n);
     }
@@ -271,6 +280,7 @@ struct SessionTrace {
     uint32_t nMonsters = 0;             // in the unit hash table at the end
     size_t nObjects = 0;                // objects in the last snapshot
     uint64_t nOutBytes = 0;             // bytes the server sent the client
+    uint32_t nUnknownFunctions = 0;     // code pointers in frame zero with no 1.14d address
     bool bClosed = false;
 };
 
@@ -284,19 +294,39 @@ uint32_t CountUnits(const ::SGAMEDATA * pGame, int nRow) {
     return n;
 }
 
-// Records the session; returns the path, or empty.
-std::string Record(uint32_t * pnFrames, uint64_t * pnBytes, SessionTrace * pTrace) {
-    const std::string sPath = LogPath("session");
+// The recorder of this tree, as Record drives it.
+struct TreeRecorder {
     Replay::Recorder r;
-    if (!r.Open(sPath, Config())) {
+    bool Open(const std::string & sPath) { return r.Open(sPath, Config()); }
+    void FrameZero(const ::SGAMEDATA * pGame) { r.FrameZero(pGame, (uint32_t)pGame->dwGameFrame, Replay::Game::SharedGlobals()); }
+    void BeginFrame(const ::SGAMEDATA * pGame) { r.BeginFrame((uint32_t)pGame->dwGameFrame); }
+    void Packet(const uint8_t * p, uint32_t n) { r.Packet(kClientId, p, n); }
+    void Outgoing(const std::vector<uint8_t> & a) { r.Outgoing(kClientId, a); }
+    void EndFrame(const ::SGAMEDATA * pGame) { r.EndFrame(pGame, (uint32_t)pGame->dwGameFrame); }
+    uint32_t UnknownFunctions() const { return r.Last().tStats.nUnknownFunctions; }
+    size_t Objects() const { return r.Last().aObjects.size(); }
+    void End(uint32_t * pnFrames, uint64_t * pnBytes) {
+        r.End();
+        *pnFrames = r.Frames();
+        *pnBytes = r.LogBytes();
+    }
+};
+
+// Records the session; returns the path, or empty.
+template <class R = TreeRecorder>
+std::string Record(uint32_t * pnFrames, uint64_t * pnBytes, SessionTrace * pTrace, const char * szName = "session") {
+    const std::string sPath = LogPath(szName);
+    R r;
+    if (!r.Open(sPath)) {
         return std::string();
     }
     Session s;
     if (!s.Join("replay-rec")) {
-        r.End();
+        r.End(pnFrames, pnBytes);
         return std::string();
     }
-    r.FrameZero(s.pGame, (uint32_t)s.pGame->dwGameFrame, Replay::Game::SharedGlobals());
+    r.FrameZero(s.pGame);
+    pTrace->nUnknownFunctions = r.UnknownFunctions();
     D2UnitStrc * pItem = nullptr;
     const auto aScript = Script(s, &pItem);
     pTrace->bItem = pItem != nullptr;
@@ -304,7 +334,7 @@ std::string Record(uint32_t * pnFrames, uint64_t * pnBytes, SessionTrace * pTrac
     pTrace->nStartY = s.Y();
     size_t nNext = 0;
     for (int f = 0; f < kFrames; f++) {
-        r.BeginFrame((uint32_t)s.pGame->dwGameFrame);
+        r.BeginFrame(s.pGame);
         while (nNext < aScript.size() && aScript[nNext].first == f) {
             const std::vector<uint8_t> & a = aScript[nNext].second.a;
             s.Feed(a.data(), (uint32_t)a.size(), &r);
@@ -313,8 +343,8 @@ std::string Record(uint32_t * pnFrames, uint64_t * pnBytes, SessionTrace * pTrac
         s.Frame();
         const std::vector<uint8_t> aOut = s.Drain();
         pTrace->nOutBytes += aOut.size();
-        r.Outgoing(kClientId, aOut);
-        r.EndFrame(s.pGame, (uint32_t)s.pGame->dwGameFrame);
+        r.Outgoing(aOut);
+        r.EndFrame(s.pGame);
         if (f == 69) {
             pTrace->nMovedX = s.X();
             pTrace->nMovedY = s.Y();
@@ -327,10 +357,8 @@ std::string Record(uint32_t * pnFrames, uint64_t * pnBytes, SessionTrace * pTrac
         }
     }
     pTrace->nMonsters = CountUnits(s.pGame, UNIT_MONSTER);
-    pTrace->nObjects = r.Last().aObjects.size();
-    r.End();
-    *pnFrames = r.Frames();
-    *pnBytes = r.LogBytes();
+    pTrace->nObjects = r.Objects();
+    r.End(pnFrames, pnBytes);
     pTrace->bClosed = s.Leave();
     return sPath;
 }
@@ -518,8 +546,38 @@ TEST_CASE("replay: the serializer's layout agrees with 1.14d") {
 // One recorded game and one replay game, each closed when done (the engine holds
 // RD_ENGINE_MAX_GAMES (7) games and Fog eight pool systems; the other cases keep theirs). The replay changes one field after frame kAt ran; every other frame must
 // compare clean.
+// The host environment the replay cases run with: this tree's, given back when the case ends.
+struct TreeHostScope {
+    TreeHostScope() : tPrev(Replay::Host()) { Replay::SetHost(Replay::TreeHost()); }
+    ~TreeHostScope() { Replay::SetHost(tPrev); }
+    Replay::HostEnv tPrev;
+};
+
+// A function ID is the function's 1.14d Game.exe address: both ways through the generated table.
+TEST_CASE("replay: function IDs are 1.14d addresses") {
+    TreeHostScope tHost;
+    uint32_t n = 0;
+    const Replay::FunctionName * a = Replay::Functions(&n);
+    REQUIRE(n > 0);
+    uint32_t nRoundTrip = 0;
+    for (uint32_t i = 0; i < n; i++) {
+        if (i) {
+            CHECK(a[i - 1].nAddress < a[i].nAddress);
+        }
+        const void * p = Replay::TreeFunctionAt(a[i].nAddress);
+        REQUIRE(p != nullptr);
+        nRoundTrip += Replay::FunctionId(p) == a[i].nAddress;
+        CHECK(Replay::FunctionNameAt(a[i].nAddress) == a[i].szName);
+    }
+    CHECK(nRoundTrip == n);
+    // A function outside the table (not game code) has no ID.
+    CHECK(Replay::FunctionId((const void *)&Replay::FunctionNameAt) == 0);
+    CHECK(Replay::FunctionNameAt(0) == nullptr);
+}
+
 TEST_CASE("replay: a recorded session replays clean, and a changed field is reported and restored") {
     ENGINE_TEST_REQUIRE_DATA();
+    TreeHostScope tHost;
     uint32_t nFrames = 0;
     uint64_t nBytes = 0;
     SessionTrace t;
@@ -535,6 +593,8 @@ TEST_CASE("replay: a recorded session replays clean, and a changed field is repo
     CHECK(t.bItemCarried);
     CHECK(t.nMonsters > 0);
     CHECK(t.bClosed);
+    // Every code pointer of frame zero has its 1.14d address in the function table.
+    CHECK(t.nUnknownFunctions == 0);
     constexpr int kAt = 150;
     ReplayRun r = Play(sLog, "replay-play", kAt, PerturbPlayer);
     MESSAGE(r.sRestore);
@@ -595,6 +655,7 @@ TEST_CASE("replay: a recorded session replays clean, and a changed field is repo
 
 TEST_CASE("replay: a game restored from a log runs on with live input, and saves") {
     ENGINE_TEST_REQUIRE_DATA();
+    TreeHostScope tHost;
     uint32_t nFrames = 0;
     uint64_t nBytes = 0;
     SessionTrace t;
@@ -658,3 +719,196 @@ TEST_CASE("replay: a game restored from a log runs on with live input, and saves
         remove(sLog.c_str());
     }
 }
+#if defined(_WIN32) && defined(__i386__)
+// The recorder DLL (Redivivus/Replay/recorder), loaded as a host that is not this tree loads it,
+// with this tree's host environment through its C ABI.
+struct DllRecorder {
+    HMODULE hDll = nullptr;
+    rr_recorder * r = nullptr;
+    rr_host tHost = {};
+    decltype(&rr_open) pfnOpen = nullptr;
+    decltype(&rr_frame_zero) pfnFrameZero = nullptr;
+    decltype(&rr_frame) pfnFrame = nullptr;
+    decltype(&rr_packet_in) pfnPacketIn = nullptr;
+    decltype(&rr_packet_out) pfnPacketOut = nullptr;
+    decltype(&rr_get_stats) pfnStats = nullptr;
+    decltype(&rr_close) pfnClose = nullptr;
+    rr_stats tStats = {};
+
+    static int TxtRange(void *, uint32_t nTable, const void ** ppBase, uint32_t * pnCount) {
+        const Replay::HostEnv & h = Replay::TreeHost();
+        return h.pfnTxtRange(h.pUser, nTable, ppBase, pnCount) ? 1 : 0;
+    }
+    static uint32_t FunctionAddress(void *, const void * p) {
+        const Replay::HostEnv & h = Replay::TreeHost();
+        return h.pfnFunctionAddress(h.pUser, p);
+    }
+    static const void * DataTables(void *) { return Replay::TreeDataTables(); }
+    static int AssetKey(void *, const char * szKind, const void * p, char * szName, uint32_t nNameSize, uint32_t * pnIndex,
+        uint32_t * pnOffset) {
+        std::string sName;
+        if (!Replay::AssetKey(szKind, p, &sName, pnIndex, pnOffset) || sName.size() >= nNameSize) {
+            return 0;
+        }
+        memcpy(szName, sName.c_str(), sName.size() + 1);
+        return 1;
+    }
+    template <class T>
+    void Get(T * pfn, const char * szName) {
+        *pfn = (T)(void *)GetProcAddress(hDll, szName);
+    }
+    bool Open(const std::string & sPath) {
+        hDll = LoadLibraryA("redivivus_recorder.dll");
+        if (!hDll) {
+            return false;
+        }
+        Get(&pfnOpen, "rr_open");
+        Get(&pfnFrameZero, "rr_frame_zero");
+        Get(&pfnFrame, "rr_frame");
+        Get(&pfnPacketIn, "rr_packet_in");
+        Get(&pfnPacketOut, "rr_packet_out");
+        Get(&pfnStats, "rr_get_stats");
+        Get(&pfnClose, "rr_close");
+        if (!pfnOpen || !pfnFrameZero || !pfnFrame || !pfnPacketIn || !pfnPacketOut || !pfnStats || !pfnClose) {
+            return false;
+        }
+        tHost.size = sizeof(tHost);
+        tHost.txt_range = TxtRange;
+        tHost.function_address = FunctionAddress;
+        tHost.data_tables = DataTables;
+        tHost.asset_key = AssetKey;
+        std::vector<std::string> aKeys, aValues;
+        for (const auto & kv : Config()) {
+            aKeys.push_back(kv.first);
+            aValues.push_back(kv.second);
+        }
+        std::vector<const char *> k, v;
+        for (size_t i = 0; i < aKeys.size(); i++) {
+            k.push_back(aKeys[i].c_str());
+            v.push_back(aValues[i].c_str());
+        }
+        r = pfnOpen(sPath.c_str(), &tHost, k.data(), v.data(), (uint32_t)k.size());
+        return r != nullptr;
+    }
+    void FrameZero(const ::SGAMEDATA * pGame) {
+        const std::vector<Replay::SharedGlobal> aGlobals = Replay::Game::SharedGlobals();
+        std::vector<rr_shared> aShared;
+        for (const Replay::SharedGlobal & g : aGlobals) {
+            aShared.push_back(rr_shared{g.sName.c_str(), g.pAddr, g.nSize});
+        }
+        pfnFrameZero(r, pGame, (uint32_t)pGame->dwGameFrame, aShared.data(), (uint32_t)aShared.size());
+        pfnStats(r, &tStats);
+    }
+    void BeginFrame(const ::SGAMEDATA *) {}
+    void Packet(const uint8_t * p, uint32_t n) { pfnPacketIn(r, kClientId, p, n, 0); }
+    void Outgoing(const std::vector<uint8_t> & a) {
+        if (!a.empty()) {
+            pfnPacketOut(r, kClientId, a.data(), (uint32_t)a.size());
+        }
+    }
+    void EndFrame(const ::SGAMEDATA * pGame) {
+        pfnFrame(r, pGame, (uint32_t)pGame->dwGameFrame);
+        pfnStats(r, &tStats);
+    }
+    uint32_t UnknownFunctions() const { return tStats.unknown_functions; }
+    size_t Objects() const { return tStats.objects; }
+    void End(uint32_t * pnFrames, uint64_t * pnBytes) {
+        if (r) {
+            pfnStats(r, &tStats);
+            pfnClose(r);
+            r = nullptr;
+        }
+        *pnFrames = tStats.frames;
+        *pnBytes = tStats.bytes;
+    }
+    ~DllRecorder() {
+        if (r) {
+            pfnClose(r);
+        }
+        if (hDll) {
+            FreeLibrary(hDll);
+        }
+    }
+};
+
+// The DLL writes what the tree's recorder writes: the same session recorded both ways gives the
+// same records in the same order (the shared globals' aside), the same inputs and the same frame-zero objects (the state
+// itself differs only where the live clock fed it: this build has no clock capture), and the
+// DLL's log replays clean but for those fields.
+TEST_CASE("replay: the recorder DLL records what the tree's recorder records") {
+    ENGINE_TEST_REQUIRE_DATA();
+    TreeHostScope tHost;
+    uint32_t nFrames = 0, nDllFrames = 0;
+    uint64_t nBytes = 0, nDllBytes = 0;
+    SessionTrace t, tDll;
+    const std::string sLog = Record(&nFrames, &nBytes, &t, "tree");
+    REQUIRE(!sLog.empty());
+    const std::string sDll = Record<DllRecorder>(&nDllFrames, &nDllBytes, &tDll, "dll");
+    REQUIRE_MESSAGE(!sDll.empty(), "redivivus_recorder.dll did not load or open (build the redivivus_recorder target)");
+    CHECK(nDllFrames == nFrames);
+    CHECK(tDll.nUnknownFunctions == 0);
+    Replay::LogHeader a, b;
+    std::vector<Replay::LogRecord> ra, rb;
+    std::string sError;
+    REQUIRE_MESSAGE(Replay::ReadLog(sLog, &a, &ra, &sError), sError);
+    REQUIRE_MESSAGE(Replay::ReadLog(sDll, &b, &rb, &sError), sError);
+    CHECK(a.nSchemaHash == b.nSchemaHash);
+    CHECK(a.aRecordNames == b.aRecordNames);
+    CHECK(b.Get("recorder").find("redivivus_recorder.dll") == 0);
+    // The shared globals' records follow the wall clock too (Fog's timer base is refreshed after
+    // 30 s), so the two runs may log them at different places: they are left out here.
+    auto NoShared = [](std::vector<Replay::LogRecord> & r) {
+        r.erase(std::remove_if(r.begin(), r.end(), [](const Replay::LogRecord & x) { return x.eTag == Replay::Tag::Shared; }), r.end());
+    };
+    NoShared(ra);
+    NoShared(rb);
+    REQUIRE(ra.size() == rb.size());
+    size_t nTags = 0, nInputs = 0, nInputsSame = 0;
+    for (size_t i = 0; i < ra.size(); i++) {
+        nTags += ra[i].eTag == rb[i].eTag;
+        if (ra[i].eTag == Replay::Tag::Tick || ra[i].eTag == Replay::Tag::PacketIn) {
+            nInputs++;
+            nInputsSame += ra[i].aPayload == rb[i].aPayload;
+        }
+    }
+    CHECK(nTags == ra.size());
+    CHECK(nInputs > (size_t)kFrames);
+    CHECK(nInputsSame == nInputs);
+    // Frame zero: the game frame and the object table (record and count of every object).
+    auto Table = [](const std::vector<Replay::LogRecord> & r) {
+        for (const Replay::LogRecord & x : r) {
+            if (x.eTag == Replay::Tag::FrameZero) {
+                Replay::Reader p(x.aPayload);
+                std::vector<uint32_t> a{p.U32()};
+                for (uint32_t i = 0, n = p.U32(); i < n && !p.Bad(); i++) {
+                    a.push_back(p.U16());
+                    a.push_back(p.U32());
+                }
+                return a;
+            }
+        }
+        return std::vector<uint32_t>();
+    };
+    const std::vector<uint32_t> aTable = Table(ra);
+    CHECK(aTable.size() > 100);
+    CHECK(aTable == Table(rb));
+    ReplayRun x = Play(sDll, "replay-dll", -1, nullptr);
+    REQUIRE(x.aResults.size() == (size_t)kFrames);
+    CHECK_MESSAGE(!x.tFrameZero.tState.bShape, x.tFrameZero.Report(20));
+    uint32_t nClean = 0;
+    std::string sFirst;
+    for (const Replay::FrameResult & y : x.aResults) {
+        if (y.tState.nFields == y.tState.aMismatches.size() && !y.tState.bShape && !y.nPacketMismatches && Others(y).empty()) {
+            nClean++;
+        } else if (sFirst.empty()) {
+            sFirst = y.Report(20);
+        }
+    }
+    CHECK_MESSAGE(nClean == (uint32_t)kFrames, sFirst);
+    CHECK(x.bClosed);
+    if (!getenv("REPLAY_KEEP_LOG")) {
+        remove(sLog.c_str());
+        remove(sDll.c_str());
+    }
+}
+#endif

@@ -9,7 +9,11 @@
 #include <algorithm>
 #include <map>
 
+#include "Redivivus/Replay/ReplayHost.h"
+
 namespace Replay {
+
+WalkCursor gtWalkCursor;
 
 namespace {
 
@@ -333,6 +337,7 @@ private:
     void VisitRecord(uint16_t nRecord, uintptr_t p, const std::string & sPath) {
         const RecordDesc & R = S.pRecords[nRecord];
         for (uint32_t i = 0; i < R.nFields; i++) {
+            gtWalkCursor = WalkCursor{R.szName, R.pFields[i].szName, p};
             VisitField(R.pFields[i], p, sPath);
         }
     }
@@ -410,6 +415,7 @@ private:
     void EncodeRecord(uint16_t nRecord, uintptr_t p, std::vector<uint8_t> & a) {
         const RecordDesc & R = S.pRecords[nRecord];
         for (uint32_t i = 0; i < R.nFields; i++) {
+            gtWalkCursor = WalkCursor{R.szName, R.pFields[i].szName, p};
             EncodeField(R.pFields[i], p, a);
         }
     }
@@ -452,11 +458,16 @@ private:
         case FieldKind::Func:
             for (uint32_t i = 0; i < f.nCount; i++) {
                 const uintptr_t q = ReadPtr(p + (uintptr_t)i * f.nElemSize);
+                const uint32_t nId = q ? FunctionId((const void *)q) : 0;
                 if (!q) {
                     Put8(a, 0);
+                } else if (!nId) {
+                    Put8(a, 5);
+                    m_tSnap.tStats.nUnresolved++;
+                    m_tSnap.tStats.nUnknownFunctions++;
                 } else {
                     Put8(a, 4);
-                    Put64(a, (uint64_t)FunctionId((const void *)q));
+                    Put64(a, nId);
                 }
             }
             break;
@@ -484,7 +495,7 @@ private:
         if (f.eLabel == Label::Asset) {
             std::string sName;
             uint32_t nIndex = 0, nOffset = 0;
-            if (f.nTxt >= 0 && (uint32_t)f.nTxt < S.nAssetKinds && AssetKey(S.pAssetKinds[f.nTxt], (const void *)q, &sName, &nIndex, &nOffset)) {
+            if (f.nTxt >= 0 && (uint32_t)f.nTxt < S.nAssetKinds && HostAssetKey(S.pAssetKinds[f.nTxt], (const void *)q, &sName, &nIndex, &nOffset)) {
                 Put8(a, 6);
                 Put16(a, (uint16_t)f.nTxt);
                 Put16(a, (uint16_t)sName.size());
@@ -586,7 +597,8 @@ std::string FormatRef(const Schema & S, const uint8_t * p) {
     case 4: {
         uint64_t v = 0;
         for (int i = 0; i < 8; i++) v |= (uint64_t)p[1 + i] << (8 * i);
-        snprintf(sz, sizeof(sz), "function %+lld", (long long)(int64_t)v);
+        const char * szName = FunctionNameAt((uint32_t)v);
+        snprintf(sz, sizeof(sz), "function %08llx%s%s", (unsigned long long)v, szName ? " " : "", szName ? szName : "");
         return sz;
     }
     case 5: return "unresolved";
@@ -815,8 +827,9 @@ private:
 
 }  // namespace
 
-int64_t FunctionId(const void * pFunction) {
-    return (int64_t)((intptr_t)pFunction - (intptr_t)(const void *)&FunctionId);
+uint32_t FunctionId(const void * pFunction) {
+    const HostEnv & h = Host();
+    return h.pfnFunctionAddress ? h.pfnFunctionAddress(h.pUser, pFunction) : 0;
 }
 
 Snapshot Take(const Schema & tSchema, const void * pRoot, const WalkOptions & tOptions) {

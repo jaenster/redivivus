@@ -67,7 +67,7 @@ std::string CallbackTableSlots();
 constexpr const char * kCallbackTableKey = "callbacks";
 
 // Builds the game in pGame (EmptyForRestore'd) from the player's frame zero (Player::Open, before
-// the first NextFrame). pFunctions: the log's function IDs (null: recorded by this build).
+// the first NextFrame). pFunctions: the log's function IDs (null: this tree's table).
 RestoreReport RestoreFrameZero(Player & tPlayer, ::SGAMEDATA * pGame, const FunctionTable * pFunctions = nullptr);
 
 }  // namespace Game

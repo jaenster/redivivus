@@ -20,8 +20,9 @@
 //   1 object: u32 ID, u32 byte offset into it
 //   2 unit: u32 type, u32 GUID
 //   3 txt row: u16 table, u32 row, u32 byte offset into the row
-//   4 function: i64 distance from an anchor function of this build
-//   5 unresolved: points at nothing the walk found and no table (no value written)
+//   4 function: i64, the function's 1.14d Game.exe address (ReplayHost.h)
+//   5 unresolved: points at nothing the walk found and no table, or a function the host does not
+//     know (no value written)
 //   6 asset: u16 kind, u16 name length, name, u32 index, u32 byte offset (ReplaySchema.h AssetKey)
 // A union writes one byte first: the member index the rule picked, 0xFE for none, 0xFF for raw
 // bytes. Skipped fields write nothing.
@@ -58,7 +59,17 @@ struct WalkStats {
     uint32_t nLenClamped = 0;   // own_array lengths over the cap
     uint32_t nSkipped = 0;      // fields not written (infra, client, undefined, vtable)
     uint32_t nInside = 0;       // objects inside another object's bytes
+    uint32_t nUnknownFunctions = 0;  // code pointers the host has no address for (in nUnresolved)
 };
+
+// Where the walk is: the record and field it reads now and the record's address. For a host that
+// reports a fault inside a walk (the recorder DLL in a process whose memory it does not own).
+struct WalkCursor {
+    const char * szRecord;
+    const char * szField;
+    uintptr_t nAddr;
+};
+extern WalkCursor gtWalkCursor;
 
 struct Snapshot {
     std::vector<Object> aObjects;
@@ -108,8 +119,8 @@ CompareResult Compare(const Schema & tSchema, const std::vector<Object> & aRecOb
 // The report as compiler-style lines, at most nMax mismatches.
 std::string FormatReport(const CompareResult & tResult, uint32_t nFrame, uint32_t nMax);
 
-// A stable function ID of this build: the distance from an anchor function.
-int64_t FunctionId(const void * pFunction);
+// A function's ID: its 1.14d Game.exe address, from the host (ReplayHost.h); 0 when unknown.
+uint32_t FunctionId(const void * pFunction);
 
 // A length (or a capacity, or a limit) of a field of the record at nOwner, for its pointer nIndex.
 uint64_t EvalLen(const Schema & tSchema, const LenDesc & tLen, uintptr_t nOwner, uint32_t nIndex);

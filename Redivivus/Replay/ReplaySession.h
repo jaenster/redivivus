@@ -38,6 +38,7 @@ struct PacketIn {
     SharedValues aShared;  // the shared globals that changed since the last record, set before it
     uint32_t nClientId = 0;
     uint32_t nSize = 0;
+    uint8_t nForm = 0;
     uint8_t aBuffer[kPacketBufferSize] = {};
 };
 
@@ -61,13 +62,19 @@ public:
     void FrameZero(const void * pGame, uint32_t nGameFrame, const std::vector<SharedGlobal> & aShared = {});
     void BeginFrame(uint32_t nGameFrame);
     // A packet as the server's receive path hands it on: the whole buffer and the size it read.
-    void Packet(uint32_t nClientId, const uint8_t * pBuffer, uint32_t nSize);
+    // nForm: 0, or 1 + the dequeue mode for a buffer taken at the dequeue (ReplayLog.h).
+    void Packet(uint32_t nClientId, const uint8_t * pBuffer, uint32_t nSize, uint8_t nForm = 0);
     void FileRead(const std::string & sName, const void * p, uint32_t n);
     void FileWrite(const std::string & sName, const void * p, uint32_t n);
     void Outgoing(uint32_t nClientId, const std::vector<uint8_t> & aBytes);
+    // A clock read the host captured itself (with bCaptureClock off): clock ID, value.
+    void ClockRead(uint32_t nClock, uint64_t nValue);
     // The state delta of the frame just run.
     void EndFrame(const void * pGame, uint32_t nGameFrame);
     void End();
+
+    // Off: the host logs the clock with ClockRead (a process with no capture hook, e.g. 1.14d).
+    bool bCaptureClock = true;
 
     uint32_t Frames() const { return m_nFrames; }
     uint64_t LogBytes() const { return m_tLog.Size(); }

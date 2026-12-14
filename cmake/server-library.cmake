@@ -231,6 +231,27 @@ if(D2_SERVER_LIB_SETUP)
             message(STATUS "Engine test: no d2drlg library beside ${REDIVIVUS_LIBD2_DIR}; the libd2 map case is left out")
         endif()
     endif()
+    # The recorder as a DLL with a C ABI (Redivivus/Replay/recorder/redivivus_recorder.h), for a
+    # host that is not this tree: the original 1.14d Game.exe through a patch DLL. The serializer,
+    # the log and the schema's layouts, and no game code: the host fills in the txt tables and the
+    # function addresses (Redivivus/Replay/ReplayHost.h). 32-bit Windows only, like Game.exe.
+    if(WIN32 AND CMAKE_SIZEOF_VOID_P EQUAL 4)
+        add_library(redivivus_recorder SHARED EXCLUDE_FROM_ALL
+            "${CMAKE_SOURCE_DIR}/Redivivus/Replay/recorder/RecorderDll.cpp"
+            "${CMAKE_SOURCE_DIR}/Redivivus/Replay/ReplayClock.cpp"
+            "${CMAKE_SOURCE_DIR}/Redivivus/Replay/ReplayHost.cpp"
+            "${CMAKE_SOURCE_DIR}/Redivivus/Replay/ReplayLog.cpp"
+            "${CMAKE_SOURCE_DIR}/Redivivus/Replay/ReplaySession.cpp"
+            "${CMAKE_SOURCE_DIR}/Redivivus/Replay/ReplayState.cpp"
+            "${CMAKE_SOURCE_DIR}/Redivivus/Replay/generated/ReplaySchema.gen.cpp"
+            "${CMAKE_SOURCE_DIR}/Redivivus/Replay/generated/ReplayFunctions.gen.cpp")
+        cmake_language(CALL ${D2_SERVER_LIB_SETUP} redivivus_recorder)
+        target_include_directories(redivivus_recorder PRIVATE "${CMAKE_SOURCE_DIR}")
+        set_target_properties(redivivus_recorder PROPERTIES PREFIX "" OUTPUT_NAME redivivus_recorder)
+        target_link_options(redivivus_recorder PRIVATE -static -static-libgcc -static-libstdc++)
+        # The engine test records a session through it too (replay_test.cpp), from beside the exe.
+        add_dependencies(redivivus_engine_test redivivus_recorder)
+    endif()
     include("${CMAKE_SOURCE_DIR}/cmake/tests.cmake")
     d2_add_test(redivivus_engine_test redivivus_engine_test DATA
         ENV "RD_ITEMROLL_GOLDEN=${D2_SERVER_LIB_DIR}/test/engine/itemroll.golden"

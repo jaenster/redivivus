@@ -2,6 +2,7 @@
 //
 // Restoring a state from its writing (ReplayRestore.h).
 #include "Redivivus/Replay/ReplayRestore.h"
+#include "Redivivus/Replay/ReplayTreeHost.h"
 
 #include <stdio.h>
 #include <string.h>
@@ -13,7 +14,7 @@
 namespace Replay {
 
 const void * FunctionFromId(int64_t nId) {
-    return (const void *)((intptr_t)(const void *)&FunctionId + (intptr_t)nId);
+    return nId > 0 && nId <= (int64_t)UINT32_MAX ? TreeFunctionAt((uint32_t)nId) : nullptr;
 }
 
 const void * FunctionTable::Find(int64_t nId) const {

@@ -15,7 +15,7 @@ const TAGS: Record<number, string> = {
   7: "packet-out", 8: "file-write", 9: "delta", 10: "end",
 };
 const CLOCKS: Record<number, string> = {
-  1: "GetTickCount", 2: "timeGetTime", 3: "QueryPerformanceCounter", 5: "GetSystemTime", 6: "GetLocalTime",
+  1: "GetTickCount", 2: "timeGetTime", 3: "QueryPerformanceCounter", 5: "GetSystemTime", 6: "GetLocalTime", 7: "_time32",
 };
 
 class R {
@@ -99,6 +99,13 @@ if (!mode || mode === "--objects") {
   console.log(`records    ${[...byTag].map(([t, n]) => `${TAGS[t] ?? t} ${n}`).join(", ")}`);
   console.log(`frame zero game frame ${zeroFrame}, ${zeroTable.length} objects`);
   if (frames.length) console.log(`frames     ${frames.length}, game frames ${frames[0].game}..${frames[frames.length - 1].game}`);
+  if (frames.length) {
+    // A gap: a frame whose game frame is not one after the last, or a frame with no delta.
+    const gaps: string[] = [];
+    for (let i = 1; i < frames.length; i++) if (frames[i].game !== frames[i - 1].game + 1) gaps.push(`${frames[i - 1].game}->${frames[i].game}`);
+    const open = frames.filter(f => !f.recs.some(x => x.tag === 9)).map(f => String(f.game));
+    console.log(`gaps       ${gaps.length}${gaps.length ? ` (${gaps.slice(0, 8).join(", ")}${gaps.length > 8 ? ", ..." : ""})` : ""}; frames with no delta ${open.length}${open.length ? ` (${open.slice(0, 8).join(", ")})` : ""}`);
+  }
   if (!recs.some(x => x.tag === 10)) console.log("note       no end record: the recording stopped early");
   if (mode === "--objects") {
     const per = new Map<number, { objs: number; elems: number }>();
@@ -127,7 +134,7 @@ if (!mode || mode === "--objects") {
   for (const x of f.recs) {
     const p = at(x);
     switch (x.tag) {
-      case 3: { const c = p.u32(), n = p.u32(); const b = p.raw(512); console.log(`  packet-in  client ${c.toString(16)} size ${n}: ${hex(b, Math.min(n, 64))}`); break; }
+      case 3: { const c = p.u32(), n = p.u32(); const b = p.raw(512); const form = p.at < p.end ? p.u8() : 0; console.log(`  packet-in  client ${c.toString(16)} size ${n}${form ? ` (dequeue mode ${form - 1})` : ""}: ${hex(b, Math.min(n, 64))}`); break; }
       case 4: { const c = p.u8(); console.log(`  clock      ${CLOCKS[c] ?? c} = ${p.u64()}`); break; }
       case 5: case 8: { const s = p.str(), n = p.u32(); console.log(`  ${TAGS[x.tag].padEnd(10)} ${s}: ${n} bytes`); break; }
       case 6: { for (let i = 0, n = p.u32(); i < n; i++) { const s = p.str(), k = p.u32(); console.log(`  shared     ${s}: ${hex(p.raw(k))}`); } break; }
