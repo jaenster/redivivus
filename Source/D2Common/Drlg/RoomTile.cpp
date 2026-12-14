@@ -1492,7 +1492,6 @@ void __fastcall SubTypeWpShrine(D2DrlgWallLayerGridsStrc * pWallLayerGrids) {
 
 namespace D2Common::Drlg::RoomTile {
 
-static void * keep_0066dc10 = (0 ? (sWorldToTileScreenPos(*(D2DrlgTileDataStrc * *)0, *(D2RoomExStrc * *)0, *(int *)0, *(int *)0), (void *)0) : (void *)0);
 static void * keep_0066f180 = (0 ? (ClearSelectTileListsInline(*(D2RoomExStrc * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Common::Drlg::RoomTile
