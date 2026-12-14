@@ -501,7 +501,7 @@ int32_t __fastcall SetPartyNames(int32_t nAutoMapPartyNames) {
 }
 
 // Takes the automap scroll off a point.
-static void SubtractScroll(int * pX, int * pY) {
+static inline void SubtractScroll(int * pX, int * pY) {
     *pX -= nAutoMapScrollX;
     *pY -= nAutoMapScrollY;
 }
@@ -1698,8 +1698,7 @@ void __fastcall DrawCellTree(D2AutomapCellStrc * pCell, D2AutomapDrawCtxStrc * a
 
     int nPosX = pCell->xPixel * 10 / nAutoMapZoomDivisor;
     int nPosY = pCell->yPixel * 10 / nAutoMapZoomDivisor;
-    nPosX -= nAutoMapScrollX;
-    nPosY -= nAutoMapScrollY;
+    SubtractScroll(&nPosX, &nPosY);
     if (nPosY >= apDC6Layers->nClipTop) {
       DrawCellTree(pCell->pLess, apDC6Layers);
     }
@@ -2791,7 +2790,6 @@ BOOL __stdcall GetPartyForEscMenuItem() {
 
 static void * keep_00457e40 = (0 ? (AddCellByCoords(*(int16_t *)0, *(int16_t *)0, *(int16_t *)0, *(D2AutomapCellStrc * * *)0, *(BOOL *)0), (void *)0) : (void *)0);
 static void * keep_00457450 = (0 ? (GetAbsoluteValue(*(int *)0), (void *)0) : (void *)0);
-static void * keep_00457810 = (0 ? (SubtractScroll(*(int * *)0, *(int * *)0), (void *)0) : (void *)0);
 static void * keep_00457830 = (0 ? (ApplyScaleAndScroll(*(int * *)0, *(int * *)0), (void *)0) : (void *)0);
 
 #ifdef REDIVIVUS_DEV
