@@ -1471,7 +1471,7 @@ static inline BOOL __stdcall IsGridOffsetEmpty(D2UnitStrc * pUnit, int32_t nArg)
     return TRUE;
 }
 
-static int32_t __stdcall sPlrMsgCheckWeaponSlotEmpty(D2UnitStrc * pUnit, int32_t nBodyLoc) {
+static inline int32_t __stdcall sPlrMsgCheckWeaponSlotEmpty(D2UnitStrc * pUnit, int32_t nBodyLoc) {
     if (nBodyLoc != 4 && nBodyLoc != 5) {
       return 3;
     }
@@ -2931,17 +2931,12 @@ eD2ServerIncomingStatus __fastcall ReceiveEquipToWeaponSwap(::SGAMEDATA * pGame,
     if (eStatus != SERVERSTATUS_OK) {
       return eStatus;
     }
-    if (nGridOffset != 4 && nGridOffset != 5) {
-      return SERVERSTATUS_BAD_PARAMS;
+    eStatus = (eD2ServerIncomingStatus)sPlrMsgCheckWeaponSlotEmpty(pUnit, nGridOffset);
+    if (eStatus != SERVERSTATUS_OK) {
+      return eStatus;
     }
 
     D2UnitStrc* pItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pUnit->pInventory, nGridOffset);
-    eStatus = (eD2ServerIncomingStatus)(1 + (pItem ? -1 : 0));
-    if (eStatus != SERVERSTATUS_OK) {
-      return (eD2ServerIncomingStatus)eStatus;
-    }
-
-    pItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pUnit->pInventory, nGridOffset);
     uint32_t bCanMoveItem = Player::CheckItemMovePermission(pGame, pUnit, pItem);
     if (bCanMoveItem) {
       BOOL nResult;
@@ -4972,7 +4967,6 @@ void __fastcall SendPlayerStopAndAtributeUpdate(::SGAMEDATA * pGame, D2UnitStrc 
     SendAttributeUpdate(pUnit, 0xaf, nGoldLost, pUnit);
 }
 
-static void * keep_005492c0 = (0 ? (sPlrMsgCheckWeaponSlotEmpty(*(D2UnitStrc * *)0, *(int32_t *)0), (void *)0) : (void *)0);
 
 #if !defined(_WIN32) && D2_OS_MAC
 // 1.14d mac: 00205604
