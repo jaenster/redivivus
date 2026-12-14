@@ -745,7 +745,7 @@ static void sSetDrawMode(int32_t nDrawMode) {
 }
 
 // TRUE when a sprite at (nPosX, nPosY) lies wholly outside the window. Expanded inline by the draw
-// functions; 1.14d also keeps an unreferenced out-of-line copy (keep_ below).
+// functions; 1.14d also keeps an unreferenced out-of-line copy.
 static inline BOOL IsSpriteOffscreen(GlideTexInfoStrc * pTexInfo, int32_t nPosX, int32_t nPosY) {
     nPosX += pTexInfo->nLeft;
     if (nPosX > RENDERER_nWindowWidth || nPosX + pTexInfo->nWidth < 0) {
@@ -1146,7 +1146,6 @@ void __stdcall InitSpriteCache() {
     }
 }
 
-static void * keep_0050ac90 = (0 ? (IsSpriteOffscreen(*(GlideTexInfoStrc * *)0, *(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
 static void * keep_0050a220 = (0 ? (CalcLodLog2(*(int32_t *)0), (void *)0) : (void *)0);
 
 static void * keep_0050a1e0 = (0 ? (RoundUpToTextureSize(*(int32_t *)0), (void *)0) : (void *)0);
