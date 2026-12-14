@@ -3680,7 +3680,7 @@ void __stdcall InitEmblemColorTables() {
 
 // Whether the class takes the male form of the hardcore and expansion titles: every class but the
 // Amazon, the Sorceress, the Assassin and class 9. Expanded inline by GetTitlePrefix; 1.14d
-// also keeps an unreferenced out-of-line copy (keep_ below).
+// also keeps an unreferenced out-of-line copy.
 static inline BOOL IsMaleTitleClass(uint32_t nCharClass) {
     switch (nCharClass) {
       case CLASS_AMAZON:
@@ -4232,6 +4232,5 @@ D2CharSelCompStrc * __stdcall AllocCharSelectComponent(uint32_t nPlayerClassId, 
     }
 }
 
-static void * keep_00503f70 = (0 ? (IsMaleTitleClass(*(uint32_t *)0), (void *)0) : (void *)0);
 } // namespace D2Win::Src::D2Comp
 
