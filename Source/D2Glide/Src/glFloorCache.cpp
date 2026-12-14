@@ -86,8 +86,9 @@ static void sAppendNodeToTail(GlFloorCacheStrc * pCache, GlFloorCacheNodeStrc * 
     pCache->pActiveTail = pNode;
 }
 
-// Appends a node to the tail of the free list. Unreferenced in 1.14d.
-static void AppendNodeToFreeTail(GlFloorCacheStrc * pCache, GlFloorCacheNodeStrc * pNode) {
+// Appends a node to the tail of the free list.
+// 0050f4f0 is the out-of-line copy, with no callers; EvictLRU and InvalidateByIndex expand it.
+static inline void AppendNodeToFreeTail(GlFloorCacheStrc * pCache, GlFloorCacheNodeStrc * pNode) {
     if (!pCache->pFreeHead) {
       pCache->pFreeHead = pNode;
     } else {
@@ -273,16 +274,7 @@ void __fastcall EvictLRU(GlFloorCacheStrc * pCache) {
 
       pEvictNode->pTile->nTextureCacheIndex = 0;
       pEvictNode->pTile = 0;
-      if (!pCache->pFreeHead) {
-        pCache->nUsedCount--;
-        pCache->pFreeHead = pEvictNode;
-        pCache->pFreeTail = pEvictNode;
-        return;
-      }
-
-      pCache->pFreeTail->pNext = pEvictNode;
-      pEvictNode->pPrev = pCache->pFreeTail;
-      pCache->pFreeTail = pEvictNode;
+      AppendNodeToFreeTail(pCache, pEvictNode);
     }
 
     pCache->nUsedCount--;
@@ -306,16 +298,7 @@ void __fastcall InvalidateByIndex(GlFloorCacheStrc * pCache, int nNodeIndex) {
 
       pNode->pTile->nTextureCacheIndex = 0;
       pNode->pTile = 0;
-      if (!pCache->pFreeHead) {
-        pCache->nUsedCount--;
-        pCache->pFreeHead = pNode;
-        pCache->pFreeTail = pNode;
-        return;
-      }
-
-      pCache->pFreeTail->pNext = pNode;
-      pNode->pPrev = pCache->pFreeTail;
-      pCache->pFreeTail = pNode;
+      AppendNodeToFreeTail(pCache, pNode);
     }
 
     pCache->nUsedCount--;
@@ -355,7 +338,6 @@ short __fastcall EnsureCapacity(GlFloorCacheStrc * pCache) {
     return (short int)nNodeIndex;
 }
 
-static void * keep_0050f4f0 = (0 ? (AppendNodeToFreeTail(*(GlFloorCacheStrc * *)0, *(GlFloorCacheNodeStrc * *)0), (void *)0) : (void *)0);
 static void * keep_0050f510 = (0 ? (PopActiveHead(*(GlFloorCacheStrc * *)0), (void *)0) : (void *)0);
 static void * keep_0050f540 = (0 ? (PopFreeHead(*(GlFloorCacheStrc * *)0), (void *)0) : (void *)0);
 } // namespace D2Glide::glFloorCache
