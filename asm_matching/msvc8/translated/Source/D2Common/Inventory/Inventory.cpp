@@ -4937,7 +4937,6 @@ void __stdcall Unknown8(D2InventoryStrc * pInventory) {
 
 }
 
-static void * keep_0063af20 = (0 ? (sAppendItemToList(*(D2InventoryStrc * *)0, *(D2UnitStrc * *)0), (void *)0) : (void *)0);
 static void * keep_0063b300 = (0 ? (sCheckItemFitsInGrid(*(D2InventoryGridInfoStrc * *)0, *(int32_t *)0, *(int32_t *)0, *(uint8_t *)0, *(uint8_t *)0), (void *)0) : (void *)0);
 static void * keep_0063db90 = (0 ? (sCalcSwapActionCode(*(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
 
