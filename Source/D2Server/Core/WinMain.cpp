@@ -74,7 +74,8 @@ static const LaunchSwitchHandler g_aStaticInitTable[45] = {          // 1.00 D2S
 };
 
 // The callbacks D2Game is given; it keeps the pointer, so the table is static. The
-// 1.00 table was 0x40 bytes; 1.14d's is 0x64 and calls the slot at 0x54
+// 1.00 table fills 0x00-0x2C and is followed by twelve zero slots before the next
+// object (10024af0), so it was most likely 0x60 bytes; ours is 0x68. 1.14d calls the slot at 0x54
 // (fpGetDatabaseFileTime) on a Battle.net server, which 1.00 had no function for.
 #define D2SERVER_CALLBACK(slot, pfn) reinterpret_cast<decltype(D2BattleNetEventCallbackTable::slot)>(pfn)
 static D2BattleNetEventCallbackTable g_serverCallbackTable = {       // 1.00 D2Server: 10024a90
