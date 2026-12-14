@@ -464,15 +464,6 @@ static D2UnitStrc * __stdcall sSpawnMonsterWithCollisionObj(::SGAMEDATA * pGame,
 
 // High-level monster-spawn dispatcher resolving a presets/level "monster code" (nMonCode) into one or more actual monster spawns. If nMonCode indexes past MonStats it is treated as a unique-monster or super-unique index (SpawnUniqueMonster). For a plain monster id it applies quest/difficulty class overrides (e.g. Bloody Foothills siege/Nihlathak cases, classIds 0x1F2/0x205/0x1C5/0x211) then spawns via sSpawnMonsterWithCollisionObj. For special preset codes it switches: code 2 = roll+spawn a random unique pack for the room's monster region; 3 = champion boss with minions; 4/5/8 = fixed classIds; 10/0xB = swamp/sewer critter by area+difficulty; 0x18/0x1A = act-boss minion groups (normal only); 0x11..0x20 = scripted named/boss spawns (with resurrect/event handling for classIds 0x1B6 etc, setting UNITFLAG_ISRESURRECT). Returns the spawned D2UnitStrc* (or null for group/pack codes and on failure).
 // 1.14d mac: 001de3b6
-// SPAWN_SanitizeClassId: a monstats class id, or -1 when it is out of range; inlined into its callers.
-static inline int SPAWN_SanitizeClassId(int nClassId) {
-    if (nClassId < 0 || nClassId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
-      return -1;
-    }
-
-    return nClassId;
-}
-
 D2UnitStrc * __fastcall SpawnMonster(::SGAMEDATA * pGame, D2RoomStrc * pRoom, int32_t nMonCode, int32_t nX, int32_t nY, int32_t nAnimMode) {
     if (nMonCode < 0) {
       return nullptr;
@@ -493,21 +484,21 @@ D2UnitStrc * __fastcall SpawnMonster(::SGAMEDATA * pGame, D2RoomStrc * pRoom, in
 
     eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     if (bMonStatsId == TRUE) {
-      switch (SPAWN_SanitizeClassId(nMonCode)) {
+      switch (D2Common::DATATBLS::MonsterTbls::CheckClassId(nMonCode)) {
         case 0x1f2:
           if (Quests::QUESTS::CheckIntroductionFlagByInternalQuestId(pGame, QUESTINT_SiegeOnHaggorath) && D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom) == LEVEL_BloodyFoothills) {
-            nMonCode = SPAWN_SanitizeClassId(0x1f3);
+            nMonCode = D2Common::DATATBLS::MonsterTbls::CheckClassId(0x1f3);
           }
           break;
         case 0x205:
           if (Quests::QUESTS::CheckIntroductionFlagByInternalQuestId(pGame, QUESTINT_SiegeOnHaggorath) && D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom) == LEVEL_BloodyFoothills) {
-            nMonCode = SPAWN_SanitizeClassId(0x206);
+            nMonCode = D2Common::DATATBLS::MonsterTbls::CheckClassId(0x206);
           }
           break;
       }
 
       if (pGame->nDifficulty > 0) {
-        switch (SPAWN_SanitizeClassId(nMonCode)) {
+        switch (D2Common::DATATBLS::MonsterTbls::CheckClassId(nMonCode)) {
           case 0x1c5:
           case 0x211:
             if (eLevelId == LEVEL_BloodyFoothills) {
@@ -550,12 +541,12 @@ D2UnitStrc * __fastcall SpawnMonster(::SGAMEDATA * pGame, D2RoomStrc * pRoom, in
               break;
           }
 
-          int nClassId = D2Common::Monsters::MONSTERS::GetMonsterClassByDifficulty(SPAWN_SanitizeClassId(0x105), nDifficultySteps);
+          int nClassId = D2Common::Monsters::MONSTERS::GetMonsterClassByDifficulty(D2Common::DATATBLS::MonsterTbls::CheckClassId(0x105), nDifficultySteps);
           pMonster = Monster::Create::SpawnMonsterAtRoomPos(pGame, pRoom, nX, nY, nClassId, nAnimMode, -1, nSpawnFlags);
           break;
         }
       case 5:
-        pMonster = Monster::Create::SpawnMonsterAtRoomPos(pGame, pRoom, nX, nY, SPAWN_SanitizeClassId(0x10b), nAnimMode, -1, 0);
+        pMonster = Monster::Create::SpawnMonsterAtRoomPos(pGame, pRoom, nX, nY, D2Common::DATATBLS::MonsterTbls::CheckClassId(0x10b), nAnimMode, -1, 0);
         break;
       case 2:
         {
