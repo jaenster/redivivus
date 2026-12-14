@@ -313,8 +313,9 @@ static void __stdcall sSetGridDoorFlags(D2DrlgGridStrc * pGrid, D2RoomExStrc * p
     }
 }
 
-// The wall-tile test as the original expands it in SetGridWallFlags.
-static inline int DRLGLOGIC_IsPlainWallTileInline(D2DrlgTileDataStrc * pTileData) {
+// The wall-tile test. SetGridWallFlags expands it; 0066c840 is the out-of-line copy,
+// unreferenced in 1.14d.
+inline int __fastcall IsPlainWallTile(D2DrlgTileDataStrc * pTileData) {
     if ((pTileData->nFlags & 0x1c000U) != 0x4000) {
       return 0;
     }
@@ -325,16 +326,12 @@ static inline int DRLGLOGIC_IsPlainWallTileInline(D2DrlgTileDataStrc * pTileData
     return ~((uint32_t)pTileData->nFlags >> 0xb) & 1;
 }
 
-int __fastcall IsPlainWallTile(D2DrlgTileDataStrc * pTileData) {
-    return DRLGLOGIC_IsPlainWallTileInline(pTileData);
-}
-
 // Two-pass wall flagging for DRLG layout grids. First pass: iterates pRoomEx's own wall tile array and calls AlterGridFlag for tiles that are standard left-side wall type (nFlags bits 0x1c000==0x4000, tileType!=15, non-special). Second pass: checks neighbouring rooms' map-link tile chains for matching wall tiles that project into pRoomEx bounds, flagging them with coordinate-transformed positions.
 void __stdcall SetGridWallFlags(D2RoomExStrc * pRoomEx, D2DrlgGridStrc * pGrid) {
     D2DrlgRoomTilesStrc* pRoomTiles = &pRoomEx->pRoomTiles->sRoomTiles;
     for (uint32_t nTileIndex = 0; nTileIndex < (uint32_t)pRoomTiles->nWallTilesCount; nTileIndex++) {
       D2DrlgTileDataStrc* pWallTile = &pRoomTiles->pWallTiles[nTileIndex];
-      if (DRLGLOGIC_IsPlainWallTileInline(pWallTile)) {
+      if (IsPlainWallTile(pWallTile)) {
         DrlgGrid::AlterGridFlag(pGrid, pWallTile->nPosX, pWallTile->nPosY, 1, 0);
       }
     }
@@ -345,7 +342,7 @@ void __stdcall SetGridWallFlags(D2RoomExStrc * pRoomEx, D2DrlgGridStrc * pGrid) 
         for (D2DrlgTileLinkStrc* pMapLink = pNearRoomEx->pRoomTiles->pMapLinks; pMapLink; pMapLink = pMapLink->pNext) {
           if (!*(int*)pMapLink) {
             for (D2DrlgTileDataStrc* pTileData = pMapLink->pTileData; pTileData; pTileData = pTileData->pNext) {
-              if (DRLGLOGIC_IsPlainWallTileInline(pTileData)) {
+              if (IsPlainWallTile(pTileData)) {
                 int nX = pNearRoomEx->sCoords.WorldPosition.x + pTileData->nPosX;
                 int nY = pNearRoomEx->sCoords.WorldPosition.y + pTileData->nPosY;
                 if (DrlgRoom::IsPointInside(&pRoomEx->sCoords, nX, nY)) {
