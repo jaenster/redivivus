@@ -193,8 +193,3 @@ namespace D2Common::Drlg::DrlgWarp {
 
 } // namespace D2Common::Drlg::DrlgWarp
 
-namespace D2Common::Drlg::DrlgRoom {
-
-static void * keep_0066aff0 = (0 ? (FindRoomExWithWarpSlotInline(*(D2DrlgLevelStrc * *)0, *(int *)0), (void *)0) : (void *)0);
-
-} // namespace D2Common::Drlg::DrlgRoom
