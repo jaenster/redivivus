@@ -318,9 +318,9 @@ set(D2_MODULE_D2Launch_GENERATED ON)
 set(D2_MODULE_D2Launch_DATA "Source/globals/D2Launch.cpp")
 set(D2_MODULE_D2Launch_UNIT_ORDER "original-address")
 set(D2_MODULE_D2Launch_UNITS
-    Source/D2Launch/D2LaunchRoot.cpp  # 0042e590, 3 runs
+    Source/D2Launch/D2LaunchRoot.cpp  # 0042e590, 2 runs
     Source/D2Launch/Src/MainMenus.cpp  # 0042e5c0, 9 runs
-    Source/D2Launch/Src/BnetDialogs.cpp  # 00436ac0, 2 runs
+    Source/D2Launch/Src/BnetDialogs.cpp  # 00436ac0, 3 runs
     Source/D2Launch/Src/CharSel.cpp  # 004379c0, 3 runs
     Source/D2Launch/Launcher.cpp  # 0043b490, 1 run
     Source/D2Launch/SaveFile.cpp  # 0043c530, 2 runs

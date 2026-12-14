@@ -40,12 +40,6 @@ void StrstrThunk(char * szText1, char * szText2) {
     strstr(szText1, szText2);
 }
 
-BOOL __stdcall MainMenuOnPressSkipEmailAddress(D2ControlStrc * pControl) {
-    Launcher::gpBNetCallbacks->pfnSendSetEmail("");
-    D2Win::Src::D2WinMain::ClearMessageLoopFlag();
-    return 1;
-}
-
 BOOL __stdcall UIMenuMainMenuAgainThunk(D2ControlStrc * pControl) {
     MainMenus::UIMenuMainMenuAgain();
     return 1;

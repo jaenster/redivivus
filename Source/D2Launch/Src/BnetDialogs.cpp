@@ -82,6 +82,20 @@ void __stdcall BnetConnectionProgress() {
     D2Win::Src::D2WinTextBox::SetTextFromAnsiSimple(gpCtlBnetProgressText, szDots);
 }
 
+} // namespace D2Launch::MainMenus
+
+namespace D2Launch {
+
+BOOL __stdcall MainMenuOnPressSkipEmailAddress(D2ControlStrc * pControl) {
+    Launcher::gpBNetCallbacks->pfnSendSetEmail("");
+    D2Win::Src::D2WinMain::ClearMessageLoopFlag();
+    return 1;
+}
+
+} // namespace D2Launch
+
+namespace D2Launch::MainMenus {
+
 // 1.14d mac: 002bb344
 int __stdcall BnetConnectionPollCallback(int nFrameIndex) {
     BnetConnectionProgress();
