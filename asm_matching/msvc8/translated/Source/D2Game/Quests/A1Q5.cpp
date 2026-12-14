@@ -80,7 +80,7 @@ static BOOL __stdcall sRemovePlayerFromTrackingList(int32_t nListSelector, D2Que
 }
 
 // Quest item drop and callback functions for A1Q4 (Search for Cain), A1Q5 (Forgotten Tower), and A1Q6 (Sisters to the Slaughter)
-static uint32_t __stdcall sIsPlayerGUIDInTrackingList(D2QuestDataA1Q5Strc * pListBase, int32_t nListSelector, int32_t nPlayerGUID) {
+static inline uint32_t __stdcall sIsPlayerGUIDInTrackingList(D2QuestDataA1Q5Strc * pListBase, int32_t nListSelector, int32_t nPlayerGUID) {
     if (nListSelector) {
       for (int i = 0; i < pListBase->nPlayersForRewardCount; i++) {
         if (pListBase->aPlayersForRewardGUIDs[i] == nPlayerGUID) {
@@ -322,36 +322,18 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
     }
 
     D2QuestDataA1Q5Strc* pA1Q5Data = pQuestData->pQuestSpecificData.pA1Q5;
-    if (pQuestData->nStateFlag >= 4) {
-      for (int i = 0; i < pA1Q5Data->nPlayersForRewardCount; i++) {
-        if (pA1Q5Data->aPlayersForRewardGUIDs[i] == nPlayerGUID) {
-          goto pick_gossip;
-        }
-      }
-
-      for (int i = 0; i < pA1Q5Data->nPlayersInTowerCount; i++) {
-        if (pA1Q5Data->aPlayersInTowerGUIDs[i] == nPlayerGUID) {
-          goto pick_gossip;
-        }
-      }
-
+    if (pQuestData->nStateFlag >= 4 && !sIsPlayerGUIDInTrackingList(pA1Q5Data, 1, nPlayerGUID) && !sIsPlayerGUIDInTrackingList(pA1Q5Data, 0, nPlayerGUID)) {
       return;
     }
 
-    pick_gossip:
-    for (int i = 0; i < pA1Q5Data->nPlayersForRewardCount; i++) {
-      if (pA1Q5Data->aPlayersForRewardGUIDs[i] == nPlayerGUID) {
-        AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nNpcClassId, 2);
-        return;
-      }
+    if (sIsPlayerGUIDInTrackingList(pA1Q5Data, 1, nPlayerGUID)) {
+      AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nNpcClassId, 2);
+      return;
     }
 
     if (bCompleted == 1 && bJustCompleted == 1) {
-      for (int i = 0; i < pA1Q5Data->nPlayersInTowerCount; i++) {
-        if (pA1Q5Data->aPlayersInTowerGUIDs[i] == nPlayerGUID) {
-          AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nNpcClassId, 3);
-          return;
-        }
+      if (sIsPlayerGUIDInTrackingList(pA1Q5Data, 0, nPlayerGUID)) {
+        AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nNpcClassId, 3);
       }
 
       return;
@@ -989,7 +971,6 @@ void __fastcall InitFuncTowerTome(D2ObjectInitFnArg * pInitArg) {
     exit(-1);
 }
 
-static void * keep_005947e0 = (0 ? (sIsPlayerGUIDInTrackingList(*(D2QuestDataA1Q5Strc * *)0, *(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
 static void * keep_00594fd0 = (0 ? (OnTowerComplete(*(D2QuestDataStrc * *)0), (void *)0) : (void *)0);
 
 }}}} // namespace D2Game::Quests::QUESTS::A1Q5
