@@ -96,7 +96,7 @@ uint32_t __stdcall GetLinesCountFromBinFieldExcel(D2BinFieldExcelStrc * pBinFiel
 }
 
 // The Storm hash of szName (EAX), as ParseBinField keys its columns. Nothing in 1.14d calls it.
-static uint32_t HashFieldName(char * szName) {
+static inline uint32_t HashFieldName(char * szName) {
     return Storm::Source::SSTR::SStrHash(szName, 0, 0);
 }
 
@@ -145,7 +145,7 @@ static __declspec(noinline) int __stdcall ParseBinField(short * pOutMapping, D2B
         nFieldCount++;
         D2BinFieldHashNodeStrc* pNode = pNextFreeNode++;
         char* szFieldName = pField->szName;
-        uint32_t nHash = Storm::Source::SSTR::SStrHash(szFieldName, 0, 0);
+        uint32_t nHash = HashFieldName(szFieldName);
         uint32_t nBucket = ((nHash >> 8 ^ nHash) >> 0x10 ^ nHash >> 8 ^ nHash) & 0xff;
         pNode->nHash = nHash;
         pNode->pField = pField;
@@ -157,7 +157,7 @@ static __declspec(noinline) int __stdcall ParseBinField(short * pOutMapping, D2B
 
     char* szColumnName = pBinFieldExcel->pD2Archive;
     for (uint32_t nColumnIndex = 0; nColumnIndex < pBinFieldExcel->nColumnCount; nColumnIndex++) {
-      uint32_t nHash = Storm::Source::SSTR::SStrHash(szColumnName, 0, 0);
+      uint32_t nHash = HashFieldName(szColumnName);
       uint32_t nBucket = (((nHash >> 8 ^ nHash) >> 8 ^ nHash) >> 8 ^ nHash) & 0xff;
       // codegen-chosen: the match written in the search loop with a goto past the miss, as the original lays it out
       for (D2BinFieldHashNodeStrc* pNode = aHashBuckets[nBucket]; pNode; pNode = pNode->pNext) {
@@ -1084,7 +1084,6 @@ int FOG_GetStringFromLinkIndex(D2ExcelLinkerStrc* pLinker, int nIndex, char* szC
 }
 #endif
 
-static void * keep_006bcdf0 = (0 ? (HashFieldName(*(char * *)0), (void *)0) : (void *)0);
 static void * keep_006bce00 = (0 ? (HashBucket(*(uint32_t *)0), (void *)0) : (void *)0);
 
 }}} // namespace Fog::Src::Excel
