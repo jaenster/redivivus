@@ -1207,23 +1207,23 @@ check_range:
     UnitMode::ExecuteSkillAction(UNITMODEACTION_ITEM_INTERACT, pUnderMouse->pPlayer, eTargetUnitType, nTargetGUID, 0);
 }
 
-// codegen-chosen: the queued-skill accessors are forced inline and each tests the unit afresh, as the original expands them
-static D2_FORCEINLINE int PLAYER_GetQueuedSkill(D2UnitStrc * pUnit) {
+// codegen-chosen: the queued-skill accessors are inline and each tests the unit afresh, as the original expands them
+static inline int PLAYER_GetQueuedSkill(D2UnitStrc * pUnit) {
     if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer) {
       return pUnit->pUnitData.pUnitDataPlayer->eQueuedSkillId;
     }
     return 0;
 }
 
-static D2_FORCEINLINE int PLAYER_GetQueuedTargetType(D2UnitStrc * pUnit) {
+static inline int PLAYER_GetQueuedTargetType(D2UnitStrc * pUnit) {
     return pUnit ? (UnitGetType(pUnit) == UNIT_PLAYER ? (pUnit->pUnitData.pUnitDataPlayer ? pUnit->pUnitData.pUnitDataPlayer->eTargetUnitType : 0) : 0) : 0;
 }
 
-static D2_FORCEINLINE int PLAYER_GetQueuedTargetGUID(D2UnitStrc * pUnit) {
+static inline int PLAYER_GetQueuedTargetGUID(D2UnitStrc * pUnit) {
     return pUnit ? (UnitGetType(pUnit) == UNIT_PLAYER ? (pUnit->pUnitData.pUnitDataPlayer ? pUnit->pUnitData.pUnitDataPlayer->nTargetUnitGUID : 0) : 0) : 0;
 }
 
-static D2_FORCEINLINE void PLAYER_ClearQueuedSkill(D2UnitStrc * pUnit) {
+static inline void PLAYER_ClearQueuedSkill(D2UnitStrc * pUnit) {
     if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer) {
       pUnit->pUnitData.pUnitDataPlayer->bHasPendingInteract = 0;
       pUnit->pUnitData.pUnitDataPlayer->eQueuedSkillId = 0;
