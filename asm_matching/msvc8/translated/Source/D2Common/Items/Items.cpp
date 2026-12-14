@@ -5542,14 +5542,6 @@ static D2_FORCEINLINE void ITEMS_SetQualityByTypeInline(D2UnitStrc * pUnit, eD2I
     }
 }
 
-static D2_FORCEINLINE uint8_t ITEMS_GetBodyLocInline(D2UnitStrc * pUnit) {
-    if (pUnit && UnitGetType(pUnit) == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
-      return pUnit->pUnitData.pUnitDataItem->eBodyLoc;
-    }
-
-    return BODYLOC_NONE;
-}
-
 static D2_FORCEINLINE uint8_t ITEMS_GetInvPageInline(D2UnitStrc * pUnit) {
     if (pUnit && UnitGetType(pUnit) == UNIT_ITEM) {
       D2UnitDataItemStrc* pItemData = pUnit->pUnitData.pUnitDataItem;
@@ -5611,7 +5603,7 @@ static void __stdcall SerializeComplexItem(D2UnitStrc * pItemUnit, D2BitBufferSt
     ITEMS_WriteBitsInline(pBitBuffer, ITEMS_GetItemVersionInline(pItemUnit), 10);
     ITEMS_WriteBitsInline(pBitBuffer, Units::GetAnimMode(pItemUnit), 3);
     if (!ITEMS_IsOnGroundInline(pItemUnit)) {
-      ITEMS_WriteBitsInline(pBitBuffer, ITEMS_GetBodyLocInline(pItemUnit), 4);
+      ITEMS_WriteBitsInline(pBitBuffer, GetBodyLocation(pItemUnit), 4);
       // min(max(x, 0), 15) with the first of its four reads expanded and the others called.
       ITEMS_WriteBitsInline(pBitBuffer, (((uint32_t)Units::GetXPosFromDynamicPathUnitInline(pItemUnit) > 0u ? (uint32_t)Units::GetXPosFromDynamicPathUnit(pItemUnit) : 0u) < 15u) ? ((uint32_t)Units::GetXPosFromDynamicPathUnit(pItemUnit) > 0u ? (uint32_t)Units::GetXPosFromDynamicPathUnit(pItemUnit) : 0u) : 15u, 4);
       ITEMS_WriteBitsInline(pBitBuffer, (((uint32_t)Units::GetYPosFromDynamicPathUnitInline(pItemUnit) > 0u ? (uint32_t)Units::GetYPosFromDynamicPathUnit(pItemUnit) : 0u) < 15u) ? ((uint32_t)Units::GetYPosFromDynamicPathUnit(pItemUnit) > 0u ? (uint32_t)Units::GetYPosFromDynamicPathUnit(pItemUnit) : 0u) : 15u, 4);
