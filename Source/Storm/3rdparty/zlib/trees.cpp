@@ -3268,6 +3268,4 @@ void __fastcall _tr_flush_block(deflate_state * s, char * buf, uint32_t stored_l
     }
 }
 
-static void * keep_0042cbc0 = (0 ? (bi_windup(*(deflate_state * *)0), (void *)0) : (void *)0);
-
 } // namespace Storm::_3rdparty::zlib::trees
