@@ -1939,23 +1939,4 @@ void __fastcall TransformCdKeyToken(char * nCdKeyValue, uint32_t * pOutPublic, u
     }
 }
 
-void __fastcall GenerateRandomString(char * szOutBuf, int32_t nLength) {
-    srand(0x150b);
-    int nCharIdx = 0;
-    if (nLength - 1 > 0) {
-      int nRandByte;
-      do {
-        nRandByte = rand();
-        if ((char)nRandByte != '\0') {
-          szOutBuf[nCharIdx] = (char)nRandByte;
-          nCharIdx++;
-        }
-      } while (nCharIdx < nLength - 1);
-    }
-
-    uint32_t _Seed = (uint32_t)time(nullptr);
-    srand(_Seed);
-    szOutBuf[nLength - 1] = '\0';
-}
-
 } // namespace Bnclient::_net_sid

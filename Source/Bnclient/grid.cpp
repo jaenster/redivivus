@@ -36,6 +36,29 @@ struct D2BnEncodedTrailerStrc {
     /* 0x06 */ uint16_t wReserved;
 };
 
+// Fills szOutBuf with nLength - 1 nonzero rand() bytes from a fixed seed, then
+// reseeds from time(). The first function of grid's object (00522bc0), after its
+// own copy of time(); sDecodeAndCheckBuffer calls it.
+// 1.14d mac: 0005ad9f
+void __fastcall GenerateRandomString(char * szOutBuf, int32_t nLength) {
+    srand(0x150b);
+    int nCharIdx = 0;
+    if (nLength - 1 > 0) {
+      int nRandByte;
+      do {
+        nRandByte = rand();
+        if ((char)nRandByte != '\0') {
+          szOutBuf[nCharIdx] = (char)nRandByte;
+          nCharIdx++;
+        }
+      } while (nCharIdx < nLength - 1);
+    }
+
+    uint32_t _Seed = (uint32_t)time(nullptr);
+    srand(_Seed);
+    szOutBuf[nLength - 1] = '\0';
+}
+
 // 1.14d mac: 0005b050
 // codegen-chosen: the seed parameter volatile, so each key setup reads it from the frame as the original does
 void __thiscall InitializeKeys(char * pThis, volatile int32_t nSeed) {
