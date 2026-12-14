@@ -31,6 +31,11 @@ void __fastcall SetLoggingFlag(D2IniConfigStrc * nLoggingFlag) {
 
 namespace Bnclient {
 
+// JMP thunk
+void __stdcall ShutdownThunk() {
+    ::Bnclient::Shutdown();
+}
+
 void * __stdcall GetBnetLogFilestream() {
     if (!(Bnet::gbBnetLogInitialized & 1)) {
       Bnet::gbBnetLogInitialized |= 1;

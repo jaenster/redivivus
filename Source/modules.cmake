@@ -548,13 +548,13 @@ set(D2_MODULE_Bnclient_UNIT_ORDER "original-address")
 set(D2_MODULE_Bnclient_UNITS
     Source/Bnclient/BNetGW.cpp  # 00517e60, 1 run
     Source/Bnclient/Debug.cpp  # 00518ba0, 4 runs
-    Source/Bnclient/BnMessQueue.cpp  # 00518c20, 2 runs
     Source/Bnclient/Bnet.cpp  # 00518c70, 3 runs
     Source/Bnclient/Cache.cpp  # 00518de0, 3 runs
     Source/Bnclient/BnSend.cpp  # 0051a490, 5 runs
     Source/Bnclient/BNNews.cpp  # 0051d260, 1 run
     Source/Bnclient/CDKey.cpp  # 0051dc70, 1 run
     Source/Bnclient/BnDownload.cpp  # 0051e440, 3 runs
+    Source/Bnclient/BnMessQueue.cpp  # 005201e0, 1 run
     Source/Bnclient/net_sid.cpp  # 005205f0, 1 run
     Source/Bnclient/SidAuth.cpp  # 00521b40, 1 run
     Source/Bnclient/grid.cpp  # 00522bb0, 2 runs
