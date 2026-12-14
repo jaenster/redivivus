@@ -335,7 +335,7 @@ static void __fastcall BuildInversePaletteFromBitmask(D2CodecPaletteMapStrc * pP
 }
 
 // The bits per pixel code of a cell: how many of its first value pairs differ. Expanded inline by
-// sDecodeFramePixels; 1.14d also keeps an unreferenced out-of-line copy (keep_ below).
+// sDecodeFramePixels; 1.14d also keeps an unreferenced out-of-line copy.
 static inline int GetRunBits(uint8_t * pValues) {
     int nBits;
     for (nBits = 0; (1 << nBits) + 1 <= 4; ++nBits) {
@@ -890,7 +890,6 @@ void * __fastcall DecompressAllFrames(uint32_t * pdwCompressedData, D2PoolManage
 }
 
 static void * keep_0060b280 = (0 ? (sReadBitsWithTransparency(*(uint32_t *)0, *(D2CodecBitStateStrc * *)0, *(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
-static void * keep_0060b780 = (0 ? (GetRunBits(*(uint8_t * *)0), (void *)0) : (void *)0);
 
 static void * keep_0060bd90 = (0 ? (RemapBytes(*(D2CodecRemapBufferStrc * *)0, *(uint8_t * *)0), (void *)0) : (void *)0);
 
