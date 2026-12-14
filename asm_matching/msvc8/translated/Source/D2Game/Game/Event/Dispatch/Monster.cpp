@@ -155,23 +155,6 @@ static inline int32_t MONSTER_GetClassBaseIdInline(int32_t nClassId) {
     return nBaseId;
 }
 
-// Fifteen indices and their number, then nine six-word rows that begin with a boss monster class, preceded by
-// their length in words. No code reads them.
-int INT_ARRAY_0073c5b4[15] = { 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 45, 46, 47 }; D2_GLOBAL_GUARD(INT_ARRAY_0073c5b4, "INT_ARRAY_0073c5b4");
-int INT_0073c5f0 = _countof(INT_ARRAY_0073c5b4); D2_GLOBAL_GUARD(INT_0073c5f0, "INT_0073c5f0");
-int INT_0073c5f4 = 9 * 6; D2_GLOBAL_GUARD(INT_0073c5f4, "INT_0073c5f4");
-int INT_ARRAY_0073c5f8[9][6] = {
-    { MonsterUnitAndariel, 58, 4, 6, 6, 4 },
-    { MonsterUnitBloodraven, 59, 3, 2, 2, 4 },
-    { MonsterUnitDuriel, 61, 4, 13, 14, 4 },
-    { MonsterUnitSummoner, 60, 4, 12, 13, 4 },
-    { MonsterUnitMephisto, 62, 4, 20, 22, 4 },
-    { MonsterUnitIzual, 63, 4, 22, 25, 4 },
-    { MonsterUnitDiablo, 64, 4, 23, 26, 4 },
-    { MonsterUnitNihlathakNPC, 94, 4, 34, 38, 4 },
-    { MonsterUnitCrab, 95, 4, 36, 40, 4 }
-}; D2_GLOBAL_GUARD(INT_ARRAY_0073c5f8, "INT_ARRAY_0073c5f8");
-
 // 1.14d mac: 001dc03f
 void __fastcall EndOfFrameAiDispatch(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     // Static local variables (originally global data)

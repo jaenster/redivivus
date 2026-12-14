@@ -17,7 +17,7 @@ Source/globals/globals	?gnCompCompositTokenCount@@3HA	0072e148	4
 Source/globals/globals	?gaCompArmorClassTokens@@3PAIA	0072e14c	12
 Source/globals/globals	?gnCompArmorClassTokenCount@@3HA	0072e158	4
 Source/globals/globals	?gnCompDefaultCompositeItemCount@@3HA	0072ef24	4
-Source/D2Game/Game/Event/Dispatch/Monster	?INT_0073c5f4@Monster@Dispatch@Event@GAME@D2Game@@3HA	0073c5f4	4
+Source/D2Game/Monster/MonsterMode	?INT_0073c5f4@Monster@Dispatch@Event@GAME@D2Game@@3HA	0073c5f4	4
 Source/D2Game/Skills/SkillItem	?gComponentTokenLists_007415f4@@3UD2ComponentTokenListsStrc@@A	007415f4	348
 Source/D2Common/Inventory/Inventory	?gnInventoryItemCodeCount@@3HA	007447cc	4
 Source/D2Common/Inventory/Inventory	?gaInventoryItemCodes@@3PAIA	007447d0	1240
