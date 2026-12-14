@@ -103,6 +103,7 @@ struct D2BattleNetEventCallbackTable {
     /* 0x58 */ uint8_t * fpReserved8; // slot 22, offset 0x58 - never referenced in Game.exe
     /* 0x5C */ uint8_t * fpReserved9; // slot 23, offset 0x5C - never referenced in Game.exe
     /* 0x60 */ uint8_t * fpReserved10; // slot 24, offset 0x60 - never referenced in Game.exe
+    /* 0x64 */ uint8_t * fpReserved11; // slot 25, offset 0x64 - never referenced in Game.exe; the game-server library header declares 16 named slots plus ten reserved debug slots, 0x68 bytes
 };
 
 #endif // D2_DEFINED_D2BattleNetEventCallbackTable
