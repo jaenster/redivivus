@@ -291,24 +291,22 @@ D2RosterPartyListStrc * __fastcall FindPartyList(uint16_t nPartyId) {
 }
 
 // @sourcefile .\GAME\Roster.cpp
-static void sAllocRosterPartyList(uint16_t nPartyId) {
-    D2RosterPartyListStrc* pNewParty;
-    D2RosterPartyListStrc* pPartyIter = pRosterPartyList;
-    while (true) {
-      if (!pPartyIter) {
-        pNewParty = D2_NEW_AT(D2RosterPartyListStrc, ".\\GAME\\Roster.cpp", 0x1fc);
-        memset(pNewParty, 0, sizeof(*pNewParty));
-        pNewParty->nPartyId = nPartyId;
-        pNewParty->pNext = pRosterPartyList;
-        pRosterPartyList = pNewParty;
-        return;
-      }
-      if (pPartyIter->nPartyId == nPartyId) {
-        break;
+static inline D2RosterPartyListStrc * sAllocRosterPartyList(uint16_t nPartyId) {
+    D2RosterPartyListStrc* pParty = pRosterPartyList;
+    while (pParty) {
+      if (pParty->nPartyId == nPartyId) {
+        return pParty;
       }
 
-      pPartyIter = pPartyIter->pNext;
+      pParty = pParty->pNext;
     }
+
+    pParty = D2_NEW_AT(D2RosterPartyListStrc, ".\\GAME\\Roster.cpp", 0x1fc);
+    memset(pParty, 0, offsetof(D2RosterPartyListStrc, pNext));
+    pParty->nPartyId = nPartyId;
+    pParty->pNext = pRosterPartyList;
+    pRosterPartyList = pParty;
+    return pParty;
 }
 
 // @sourcefile .\GAME\Roster.cpp
@@ -419,25 +417,7 @@ static void __stdcall MoveRosterPlayerToFrontOfParty(int32_t nRosterGUID, uint16
 // @sourcefile .\GAME\Roster.cpp
 void __stdcall GroupPlayersIntoParties() {
     while (gpRosterPlayers) {
-      const uint16_t nPartyId = gpRosterPlayers->nPartyId;
-      D2RosterPartyListStrc* pRosterPartyList = Roster::pRosterPartyList;
-      while (pRosterPartyList) {
-        if (pRosterPartyList->nPartyId == nPartyId) {
-          break;
-        }
-
-        pRosterPartyList = pRosterPartyList->pNext;
-      }
-
-      if (!pRosterPartyList) {
-        pRosterPartyList = D2_NEW_AT(D2RosterPartyListStrc, ".\\GAME\\Roster.cpp", 0x1fc);
-        memset(pRosterPartyList, 0, offsetof(D2RosterPartyListStrc, pNext));
-        pRosterPartyList->nPartyId = nPartyId;
-        pRosterPartyList->pNext = Roster::pRosterPartyList;
-        Roster::pRosterPartyList = pRosterPartyList;
-      }
-
-      sCollectPartiesIntoPartyList(pRosterPartyList);
+      sCollectPartiesIntoPartyList(sAllocRosterPartyList(gpRosterPlayers->nPartyId));
     }
 }
 
@@ -1466,6 +1446,5 @@ void __fastcall PlayerLeft(int32_t nPlayerUid) {
 }
 
 static void * keep_004792c0 = (0 ? (HasLinkedGUID(*(D2RosterStrc * *)0, *(int32_t *)0), (void *)0) : (void *)0);
-static void * keep_00479770 = (0 ? (sAllocRosterPartyList(*(uint16_t *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Client::GAME::Roster
