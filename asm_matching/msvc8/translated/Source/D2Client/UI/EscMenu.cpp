@@ -59302,14 +59302,6 @@ void __fastcall LoadLocalizedImages(int * pMenuHeader, D2EscMenuItemStrc * pMenu
     }
 }
 
-// Shared fatal tail of LoadLocalizedImages: every failing check pushes its source line and enters here; reports UnrecoverableInternalErrorHalt("", ip, nLine) and exits.
-// Provenance: 1.14d asm 0047dbce (entered by fall-through from the first check and by JMP from 0047dbf1,0047dd56,0047dd60).
-// 1.14d mac: 000d9aa9
-void __stdcall LoadLocalizedImagesHaltTail(int nLine) {
-    Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), nLine);
-    exit(-1);
-}
-
 // Initializes escape menu system. Loads all DC6 images for 5 menu tables (main, options, help, and two save/exit variants for classic vs expansion). Loads widget decorations (OptBar progress bar, OptBarC colored bar, OptSkull slider marker). Measures rotating star cursor icon to determine maximum frame width for centering calculations. Sets gpEscMenuItemCount and gpEscMenuCurrentTable to main menu.
 // 1.14d mac: 000d9d91
 void __stdcall Init() {

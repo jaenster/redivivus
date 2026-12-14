@@ -1387,8 +1387,7 @@
         "TablesGetLangAbbreviation",
         "D2CheckExpansionGame",
         "sprintf",
-        "ImageLoadDC6Ex",
-        "LoadLocalizedImagesHaltTail"
+        "ImageLoadDC6Ex"
       ],
       "usedTypes": [
         "D2EscMenuItemStrc",
@@ -1404,30 +1403,6 @@
         [
           "pMenuTable",
           "EDX:4"
-        ]
-      ]
-    },
-    {
-      "name": "LoadLocalizedImagesHaltTail",
-      "address": "0047dbce",
-      "lines": [
-        {
-          "line": 1,
-          "address": "0047dbce"
-        }
-      ],
-      "namespace": "D2Client::UI::EscMenu",
-      "calledFunctions": [
-        "UnrecoverableInternalErrorHalt",
-        "LoadLocalizedImagesHaltTail",
-        "GetInstructionPointer",
-        "exit"
-      ],
-      "dh": "c21d85b7",
-      "paramStorage": [
-        [
-          "nLine",
-          "Stack[0x0]:4"
         ]
       ]
     },
