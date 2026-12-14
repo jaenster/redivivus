@@ -25,7 +25,6 @@ import records
 import regions
 import supplement
 import unwind
-import widgets
 import zerofill
 from build import CACHE, KB971090, ORDERED, response, run
 from compare import OUTPUT, evidence
@@ -580,8 +579,7 @@ def verify_result(result, original, image):
 
 def main():
     scratch = palette.shared_palette(PROBES / "palette")
-    replacements = widgets.compile_units(PROBES)
-    replacements.update(pkware.probe(PROBES / "pkware"))
+    replacements = pkware.probe(PROBES / "pkware")
     replacements[d2hell.UNIT] = CACHE / "obj" / (d2hell.UNIT + ".obj")
     targets = {
         int(row["start"], 16): (row["tu"], row["symbol"])

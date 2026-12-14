@@ -13,20 +13,6 @@ from tables import adjacent
 import zerofill
 from build import find_lib, run
 
-# Source vtables have no RTTI locator. Match their owner names to the
-# single-inheritance graph and to the nine addresses from dataextent.
-WIDGETS = {
-    "UIWidget": 0x6DA6C0,
-    "ButtonImplementation": 0x6DA6F4,
-    "ButtonWrapper": 0x6DA72C,
-    "EditBoxImplementation": 0x6DA77C,
-    "EditBoxWrapper": 0x6DA7CC,
-    "SpinnerImplementation": 0x6DA83C,
-    "SpinnerWrapper": 0x6DA874,
-    "ListBoxWrapper": 0x6DAAA4,
-    "ListBoxImplementation": 0x6DAAEC,
-}
-
 
 def type_order(original, probe, text):
     """Map RTTI records by following VC8's class hierarchy in each image.
@@ -229,7 +215,7 @@ def add(link, files, parts):
         if s <= 0 or aux:
             continue
         key = b.name(at)
-        if not key.startswith(("??_R", "??_7")):
+        if not key.startswith("??_R"):
             continue
         h = b.headers[s - 1]
         sec = bytes(b.data[h : h + 8]).rstrip(bytes(1))
@@ -241,16 +227,7 @@ def add(link, files, parts):
             if t != 6:
                 raise ValueError(key)
             refs.append((v, b.name(b.table + k * 18)))
-        if key.startswith("??_7"):
-            name = key[4:-5]
-            target = WIDGETS[name] - 4
-            if value != 4 or refs[0] != (0, "??_R4" + name + "@@6B@") or target + 4 not in existing:
-                raise ValueError(key)
-            key = "_rtti_" + name
-            addresses[key] = target
-            blob = blob[:4]
-            refs = refs[:1]
-        elif key.startswith("??_R0"):
+        if key.startswith("??_R0"):
             # Treat pre-existing decorated name arrays as the trailing
             # field. Their symbols and all existing references stay valid.
             if refs != [(0, "??_7type_info@@6B@")]:
@@ -272,7 +249,7 @@ def add(link, files, parts):
                     raise ValueError(key)
                 blob = blob[:8]
         records.append((key, sec, blob, refs))
-    if len(records) != 81 or len(addresses) != 45:
+    if len(records) != 27 or len(addresses) != 27:
         raise ValueError("Unexpected RTTI output")
     tables, locations = table_records(pe)
     records.extend(tables)
