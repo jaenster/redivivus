@@ -3612,6 +3612,10 @@ template<class T> struct List {
     }
 };
 
+void * __fastcall Advance(void * p, int offset) {
+    return (char*)p + offset;
+}
+
 struct Message;
 template struct Link<void>;
 template Link<Message>::Link();
