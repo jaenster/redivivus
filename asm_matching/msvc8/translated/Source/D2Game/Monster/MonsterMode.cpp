@@ -89,6 +89,7 @@
 #include "Source/D2Common/Merc.h"
 #include "Source/D2Common/Skills/Skills.h"
 #include "Source/D2Common/Unit.h"
+#include "Source/D2Game/D2Game.globals.h"
 #include "Source/D2Game/D2QuestDataStrc.h"
 #include "Source/D2Game/Game/Arena.h"
 #include "Source/D2Game/Game/Task.h"
@@ -1715,12 +1716,56 @@ void __fastcall AiClearSwitchAiTargetParamsCallback(::SGAMEDATA * pGame, D2UnitS
     D2Game::Monster::MonsterAI::AiClearSwitchAiTargetParams(pUnit);
 }
 
+// Server-side monster timer-event dispatcher. Routes a fired timer event (eTimerType) to the appropriate handler in pTimerMethods.fpFunctionExByType[]. For freeze-sensitive event types (STATREGEN, TRAP, ACTIVESTATE, PERIODICSKILLS, REMOVESTATE), dispatches unconditionally. For all other types, first checks that the monster is not frozen (STATE_freeze) or is in mode-zero-death before dispatching. Events beyond UNITEVENTCALLBACK_REMOVESKILLCOOLDOWN are silently ignored.
+// 1.14d mac: 001db9ff
+D2_INLINE void __fastcall DefaultCallback(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2TimerTypeDWORD eTimerType, int32_t nArg1, int32_t nArg2) {
+    if (eTimerType > UNITEVENTCALLBACK_REMOVESKILLCOOLDOWN) {
+      return;
+    }
+
+    switch (eTimerType) {
+      case UNITEVENTCALLBACK_STATREGEN:
+      case UNITEVENTCALLBACK_TRAP:
+      case UNITEVENTCALLBACK_ACTIVESTATE:
+      case UNITEVENTCALLBACK_PERIODICSKILLS:
+      case UNITEVENTCALLBACK_REMOVESTATE:
+        break;
+      default:
+        if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_freeze) && !UnitIsDead(pUnit)) {
+          return;
+        }
+        break;
+    }
+
+    if (pTimerMethods.fpFunctionExByType[eTimerType]) {
+      pTimerMethods.fpFunctionExByType[eTimerType](pGame, pUnit, nArg1, nArg2);
+    }
+}
+
 // 1.14d mac: 001dbd76
 void __fastcall BarbFindItemSkill(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pAttacker, uint32_t dwParam) {
     D2ModeChangeStrc sModeChange;
     sModeChange.pTargetUnit = pAttacker;
     sModeChange.pUnit = pUnit;
     D2Game::Monster::MonsterMode::ItemDecideDrops(pGame, pUnit, 1, &sModeChange);
+}
+
+// END-OF-FRAME AI DISPATCHER:
+// Called from movement mode processors (walk/run/skill cast)
+// Special cases for bosses: Baal(0x76,0xe6,0xe7), Diablo(0x6e), Duriel(0xf7), Mephisto(0x88), Baal2(0x193)
+// Executes AI at specific animation frames (SplEndGeneric flag)
+// Clears uninterruptable state and resets to neutral on completion
+// The BaseId of a MonStats line as this function expands it; a class id without a line is its own base.
+static inline int32_t MONSTER_GetClassBaseIdInline(int32_t nClassId) {
+    const D2MonStatsTxt* pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(nClassId);
+    int32_t nBaseId;
+    if (!pMonStatsTxt) {
+      nBaseId = nClassId;
+    } else {
+      nBaseId = pMonStatsTxt->BaseId;
+    }
+
+    return nBaseId;
 }
 
 // Fifteen indices and their number, then nine six-word rows that begin with a boss monster class, preceded by
@@ -1739,5 +1784,85 @@ int INT_ARRAY_0073c5f8[9][6] = {
     { MonsterUnitNihlathakNPC, 94, 4, 34, 38, 4 },
     { MonsterUnitCrab, 95, 4, 36, 40, 4 }
 }; D2_GLOBAL_GUARD(INT_ARRAY_0073c5f8, "INT_ARRAY_0073c5f8");
+
+// 1.14d mac: 001dc03f
+void __fastcall EndOfFrameAiDispatch(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+    // Static local variables (originally global data)
+    static uint8_t UnknownModeValueArray[16] = {
+    0x0,
+    0x0,
+    0x1,
+    0x0,
+    0x0,
+    0x0,
+    0x0,
+    0x0,
+    0x0,
+    0x0,
+    0x0,
+    0x0,
+    0x0,
+    0x0,
+    0x0,
+    0x1
+}; D2_STATIC_GUARD(UnknownModeValueArray, "D2Game::GAME::Event::Dispatch::Monster::EndOfFrameAiDispatch::UnknownModeValueArray");
+
+    const eD2MonsterAnimMode eAnimMode = !pUnit ? eD2MonsterAnimMode_ns::Death : UnitGetMode(pUnit);
+    const int32_t nClassBaseId = D2Common::Units::GetType(pUnit) == UNIT_MONSTER ? MONSTER_GetClassBaseIdInline(UnitGetClass(pUnit)) : -1;
+    const int32_t nBaseId = D2Common::DATATBLS::MonsterTbls::CheckClassId(nClassBaseId);
+    const D2MonStatsTxt* pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(nClassBaseId);
+    if (pMonStatsTxt->SplEndGeneric) {
+      if (nBaseId == MonsterUnitCarrionBird1) {
+        if (eAnimMode == eD2MonsterAnimMode_ns::Skill1) {
+          DefaultCallback(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, 0, 0);
+          return;
+        }
+      } else if (nBaseId == MonsterUnitDweller) {
+        if (eAnimMode == eD2MonsterAnimMode_ns::Sequence) {
+          DefaultCallback(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, 0, 0);
+          return;
+        }
+      } else if (nBaseId == MonsterUnitDesertWing) {
+        if (eAnimMode == eD2MonsterAnimMode_ns::Skill3 || eAnimMode == eD2MonsterAnimMode_ns::Skill4) {
+          DefaultCallback(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, 0, 0);
+          return;
+        }
+      } else if (nBaseId == 230 || nBaseId == 231) {
+        // monstats lines 230 and 231 (firebeast, iceglobe) have no enumerator
+        DefaultCallback(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, 0, 0);
+        return;
+      } else if (nBaseId == MonsterUnitGloam1) {
+        if (eAnimMode == eD2MonsterAnimMode_ns::Walk) {
+          DefaultCallback(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, 0, 0);
+          return;
+        }
+      } else if (nBaseId == MonsterUnitTrappedSoul1) {
+        DefaultCallback(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, 0, 0);
+        return;
+      }
+    }
+
+    if (UnknownModeValueArray[eAnimMode]) {
+      D2Common::Units::ChangeAnimMode(pUnit, eD2MonsterAnimMode_ns::Neutral);
+      DefaultCallback(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, 0, 0);
+      return;
+    }
+
+    if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_uninterruptable)) {
+      UNIT::SUnit::SetUninterruptableState(pUnit, 0);
+      if (UnitIsDead(pUnit)) {
+        return;
+      }
+    }
+
+    D2Common::Units::SetCurrentSkill(pUnit, nullptr);
+    D2ModeChangeStrc sModeChange;
+    memset(&sModeChange, 0, sizeof(sModeChange));
+    sModeChange.nUnitMode = eD2MonsterAnimMode_ns::Neutral;
+    sModeChange.pUnit = pUnit;
+    sModeChange.nAnimatedMode2 = PATH_TYPE_NONE;
+    sModeChange.pTargetUnit = UNIT::SUnit::GetTargetEx(pGame, pUnit);
+    D2Game::Monster::MonsterMode::ExecuteLifecycleTransition(pGame, &sModeChange, 1);
+}
 
 }}}}} // namespace D2Game::GAME::Event::Dispatch::Monster
