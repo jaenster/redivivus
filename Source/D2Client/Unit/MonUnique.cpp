@@ -38,7 +38,7 @@ namespace D2Client::UNIT::MonUnique {
 // 004ac730 is the out-of-line copy, with no callers; GetMonUModList and the name-seed and boss-id
 // getters and setters expand it.
 D2_INLINE D2UnitDataMonsterStrc * __fastcall GetMonsterData(D2UnitStrc * pUnit) {
-    return pUnit && UnitGetType(pUnit) == UNIT_MONSTER ? pUnit->pUnitData.pUnitDataMonster : nullptr;
+    return D2Common::Units::GetType(pUnit) == UNIT_MONSTER ? pUnit->pUnitData.pUnitDataMonster : nullptr;
 }
 
 // 1.14d mac: 0011c888 D2Client::UNIT::MonUnique::GetMonUModList
@@ -454,22 +454,9 @@ void __fastcall SetResistances(D2UnitStrc * pUnit, int32_t eModifier, int32_t bA
     }
 }
 
-// codegen-chosen: the monster-data and type-flag reads are forced inline and take the unit type through a
-// local that starts at UNIT_COUNT, as the original expands them
-static D2_FORCEINLINE int MONUNIQUE_GetUnitTypeOrCount(D2UnitStrc * pUnit) {
-    int nType = UNIT_COUNT;
-    if (pUnit) {
-      nType = UnitGetType(pUnit);
-    }
-    return nType;
-}
-
-static D2_FORCEINLINE D2UnitDataMonsterStrc * MONUNIQUE_GetMonsterDataOfType(D2UnitStrc * pUnit) {
-    return MONUNIQUE_GetUnitTypeOrCount(pUnit) == UNIT_MONSTER ? pUnit->pUnitData.pUnitDataMonster : nullptr;
-}
-
+// The monster type flag as ApplyModifierEffects and MonUniqueDispatchModifierByIndex expand it.
 static D2_FORCEINLINE uint32_t MONUNIQUE_TestMonTypeFlag(D2UnitStrc * pUnit, uint8_t nFlag) {
-    D2UnitDataMonsterStrc* pMonData = MONUNIQUE_GetMonsterDataOfType(pUnit);
+    D2UnitDataMonsterStrc* pMonData = GetMonsterData(pUnit);
     if (!pMonData) {
       return 0;
     }
@@ -532,7 +519,7 @@ void __fastcall ApplyModifierEffects(D2UnitStrc * pUnit) {
 }; D2_STATIC_GUARD(gapMonUniqueModInitFuncs, "D2Client::UNIT::MonUnique::ApplyModifierEffects::gapMonUniqueModInitFuncs");
 
     uint32_t bApply;
-    D2UnitDataMonsterStrc* pMonData = MONUNIQUE_GetMonsterDataOfType(pUnit);
+    D2UnitDataMonsterStrc* pMonData = GetMonsterData(pUnit);
     if (!pMonData) {
       return;
     }
@@ -1290,7 +1277,7 @@ void __stdcall MonUniqueDispatchModifierByIndex(D2UnitStrc * pUnit, D2UnitStrc *
 }; D2_STATIC_GUARD(gapMonUniqueModDispatchTable, "D2Client::UNIT::Monster::MonUniqueDispatchModifierByIndex::gapMonUniqueModDispatchTable");
 
     // codegen-chosen: the mod list and the champion flag come from forced-inline accessors that each test the unit afresh
-    D2UnitDataMonsterStrc* pMonData = UNIT::MonUnique::MONUNIQUE_GetMonsterDataOfType(pUnit);
+    D2UnitDataMonsterStrc* pMonData = UNIT::MonUnique::GetMonsterData(pUnit);
     uint8_t* pUModList = pMonData ? pMonData->MonUModList : nullptr;
     if (!pUModList) {
       return;
