@@ -1005,10 +1005,6 @@ void __fastcall SetPerspectiveMode(uint32_t bCompactLineSpacingMode) {
     gbGlidePerspectiveMode = bCompactLineSpacingMode;
 }
 
-BOOL __stdcall AreBlendedShadowsEnabled() {
-    return pD2GFXRenderedDataStrc->bBlendedShadows;
-}
-
 void __fastcall DrawSolidSquare(POINT * pPoint, BYTE nSize, int32_t nPaletteIndex) {
     tagRECT rcSquare;
     if (nSize) {

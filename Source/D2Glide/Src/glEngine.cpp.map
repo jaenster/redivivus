@@ -115,6 +115,21 @@
       ]
     },
     {
+      "name": "AreBlendedShadowsEnabled",
+      "address": "0050bf40",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0050bf40"
+        }
+      ],
+      "namespace": "D2Glide::Renderer::Glide",
+      "calledFunctions": [
+        "AreBlendedShadowsEnabled"
+      ],
+      "dh": "dbcde2e1"
+    },
+    {
       "name": "DrawSolidRectEx",
       "address": "0050bf50",
       "lines": [

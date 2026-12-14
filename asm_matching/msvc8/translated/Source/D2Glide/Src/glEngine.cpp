@@ -339,6 +339,10 @@ void __fastcall DrawLight(DWORD * pLight, DWORD * pPlayerLight, int32_t nPosX, i
     DrawLightMap();
 }
 
+BOOL __stdcall AreBlendedShadowsEnabled() {
+    return pD2GFXRenderedDataStrc->bBlendedShadows;
+}
+
 // Draws a solid rectangle using Glide API with blend mode
 void __fastcall DrawSolidRectEx(int32_t nXStart, int32_t nYStart, int32_t nXEnd, int32_t nYEnd, BYTE dwColor, int32_t nDrawMode) {
     D2GlideVertexStrc aVertices[4];
