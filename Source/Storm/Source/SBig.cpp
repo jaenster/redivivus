@@ -2095,7 +2095,7 @@ static __forceinline uint32_t DigitBuffer_ChunkFor(TSGrowableArray_Uc * pArray, 
     return 0x100;
 }
 
-static __forceinline uint32_t DigitBuffer_RoundUp(uint32_t nValue, uint32_t nChunk) {
+static inline uint32_t DigitBuffer_RoundUp(uint32_t nValue, uint32_t nChunk) {
     const uint32_t nRemainder = nValue % nChunk;
     if (nRemainder) {
       nValue += nChunk - nRemainder;
@@ -2122,7 +2122,7 @@ static __forceinline void DigitBuffer_Append(TSGrowableArray_Uc * pArray, uint32
     pArray->nLen += nCount;
 }
 
-static __forceinline uint8_t * DigitBuffer_New(TSGrowableArray_Uc * pArray) {
+static inline uint8_t * DigitBuffer_New(TSGrowableArray_Uc * pArray) {
     uint32_t nNeeded = pArray->nLen + 1;
     if (nNeeded > pArray->nCapacity) {
       const uint32_t nChunk = pArray->nGrowStep ? pArray->nGrowStep : TSGrowableArrayUcCalcChunkSize((BigBuffer*)pArray, nNeeded);
