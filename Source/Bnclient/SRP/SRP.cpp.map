@@ -4,7 +4,7 @@
   "file": "Source/Bnclient/SRP/SRP.cpp",
   "functions": [
     {
-      "name": "GetTime32",
+      "name": "time",
       "address": "00527db0",
       "lines": [
         {
@@ -12,18 +12,15 @@
           "address": "00527db0"
         }
       ],
-      "namespace": "Bnclient::SRP",
       "calledFunctions": [
-        "_time32",
-        "GetTime32"
+        "_time32"
       ],
       "usedTypes": [
-        "__time32_t"
+        "time_t"
       ],
-      "dh": "432af834",
       "paramStorage": [
         [
-          "pTime",
+          "_Time",
           "EAX:4"
         ]
       ]
@@ -63,7 +60,7 @@
       ],
       "namespace": "Bnclient::SRP",
       "calledFunctions": [
-        "_time32",
+        "time",
         "rand",
         "srand",
         "InitRandomState",
