@@ -268,6 +268,4 @@ void __fastcall DrawPerspectiveImage(D2GfxDataStrc * pData, int32_t nPosX, int32
     ddSprite::DrawImage(pData, nPosX, nPosY, dwGamma, nDrawMode, pPalette);
 }
 
-static void * keep_00511e10 = (0 ? (sRendererIsDC6OffScreen(*(int32_t *)0, *(int32_t *)0, *(int32_t *)0, *(DC6Block * *)0), (void *)0) : (void *)0);
-
 }} // namespace D2DDraw::ddSprite
