@@ -16,38 +16,6 @@
 namespace D2Common { namespace Merc {
 
 // 2022.01.09 - dzik
-// 1.14d mac: 0014b1ba
-void __stdcall AnimGetSequenceFrameInfo(D2MonSeqTxt * pSeqData, int32_t nStartFrame, int32_t nEndFrame, uint32_t * pnMode, uint32_t * pnFrame, uint32_t * pnDirection, uint32_t * pnEvent) {
-    if (!pSeqData) {
-      *pnMode = 0;
-      *pnFrame = 0;
-      *pnDirection = 0;
-      *pnEvent = 0;
-      return;
-    }
-
-    D2MonSeqTxt* pTargetSeq = &pSeqData[nStartFrame >> 8];
-    *pnMode = pTargetSeq->mode;
-    *pnFrame = pTargetSeq->frame;
-    *pnDirection = pTargetSeq->dir;
-
-    if (nStartFrame == nEndFrame) {
-      *pnEvent = pTargetSeq->event;
-      return;
-    }
-
-    *pnEvent = 0;
-    int32_t nTargetIdx = nStartFrame >> 8;
-    int32_t nIdx = (nEndFrame >> 8) + 1;
-    D2MonSeqTxt* pSeq = &pSeqData[nIdx];
-    for (; nIdx <= nTargetIdx; ++nIdx, ++pSeq) {
-      if (pSeq->event) {
-        *pnEvent = pSeq->event;
-      }
-    }
-}
-
-// 2022.01.09 - dzik
 // 1.14d mac: 0014b258
 void __stdcall AnimGetEventFrame(D2MonSeqTxt * pSeqData, int32_t nFrameIdx, int32_t * pnEvent) {
     if (!pSeqData) {
