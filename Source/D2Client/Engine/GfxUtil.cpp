@@ -1242,19 +1242,21 @@ static BOOL __stdcall sBuildCofParams(D2UnitStrc * pUnit, D2GfxDataStrc * pGfxDa
         pGfxData->nArmorToken = 0x2074696c;
         pGfxData->nUnitToken = GetUnitToken(pUnit, pGfxData->eUnitType, pGfxData->nClassId);
 
-        // codegen-chosen: the layer search leaves through a goto when it finds the component, as the original's loop does
         D2CofLayerDisk* pLayer = (D2CofLayerDisk*)(pCofData + sizeof(D2CofHeaderDisk));
+        D2CofLayerDisk* pFound = nullptr;
         for (int i = 0; i < *pCofData; ++i, ++pLayer) {
           if (pLayer->nComponent >= 0x10) {
             return 0;
           }
           if (pLayer->nComponent == pGfxData->nComponentType) {
-            goto found_layer;
+            pFound = pLayer;
+            break;
           }
         }
-        return 0;
+        if (!pFound) {
+          return 0;
+        }
 
-found_layer:
         switch (eUnitType) {
           case UNIT_PLAYER: {
             if (pUnit == UNIT::Player::GetPlayerUnitUI()) {
