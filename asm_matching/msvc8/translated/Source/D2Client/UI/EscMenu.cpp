@@ -59021,7 +59021,7 @@ static int32_t sGetItemIndexFromMouseY(int32_t nParam) {
     return nFoundIndex;
 }
 
-static void SelectItemFromMouseY(int32_t nMouseY) {
+static inline void SelectItemFromMouseY(int32_t nMouseY) {
     int32_t nItemIndex = sGetItemIndexFromMouseY(nMouseY);
     if (nItemIndex == -1) {
       return;
@@ -59122,11 +59122,7 @@ void __stdcall InputEscMenuMouseDown(D2UIMouseMsgStrc * pMsg) {
     uint32_t nMouseX;
     uint32_t nMouseY = (uint32_t)pMsg->uLParam.sMousePos.nMouseY;
     uint32_t nMouseXPos = pMsg->uLParam.sMousePos.nMouseX;
-    int32_t nHitIndex = sGetItemIndexFromMouseY(nMouseY);
-    if (nHitIndex != -1) {
-      gnEscMenuSelectedIndex = nHitIndex;
-    }
-
+    SelectItemFromMouseY(nMouseY);
     sHandleSliderDrag(nMouseXPos, nMouseY);
     gbEscMenuSliderDragging = 1;
     pMsg->bHandled = 1;
@@ -59577,10 +59573,7 @@ void __stdcall DrawEscMenu() {
       if (gbEscMenuSliderDragging) {
         sHandleSliderDrag(nMouseX, nMouseY);
       } else {
-        int nSelectedIndex = sGetItemIndexFromMouseY(nMouseY);
-        if (nSelectedIndex != -1) {
-          gnEscMenuSelectedIndex = nSelectedIndex;
-        }
+        SelectItemFromMouseY(nMouseY);
       }
     }
 
@@ -59722,8 +59715,6 @@ void __fastcall SwitchToOptionsMenu(D2EscMenuItemStrc * pItem, D2UIMouseMsgStrc 
     gpEscMenuCurrentTable = gaEscMenuOptionsTable;
     gnEscMenuSelectedIndex = gaEscMenuHeaderOptions.nItemCount - 1;
 }
-
-static void * keep_0047d5b0 = (0 ? (SelectItemFromMouseY(*(int32_t *)0), (void *)0) : (void *)0);
 
 #if !defined(_WIN32) && D2_OS_MAC
 // 00450410: set by the quit-to-desktop item, cleared by its cancel item, read by SendExitGameRequest.
