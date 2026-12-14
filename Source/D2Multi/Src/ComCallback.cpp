@@ -1067,21 +1067,8 @@ extern "C" void _ReadWriteBarrier(void);
 #define COMCALLBACK_SET_STATE_BIT(dwState, nBit, bCondition) if (bCondition) dwState |= Fog::BitBuffer::gadwBitMasks[nBit]; else dwState &= Fog::BitBuffer::gadwInvBitMasks[nBit]
 
 // The progress tier of a channel user's character: 0 to 3 by its title level, on the expansion or classic scale.
-// codegen-chosen: the flags read through a bitfield view, as the original re-reads the word for the tier
-#if defined(_MSC_VER)
-#define COMCALLBACK_MAY_ALIAS
-#else
-#define COMCALLBACK_MAY_ALIAS __attribute__((may_alias))
-#endif
-struct COMCALLBACK_MAY_ALIAS D2ChannelUserFlagBits {
-    uint16_t nLow : 5;
-    uint16_t bExpansion : 1;
-    uint16_t nMid : 2;
-    uint16_t nTitleLevel : 5;
-};
-
 static inline int COMCALLBACK_GetTitleTier(D2ChannelUserStrc * pUser) {
-    const D2ChannelUserFlagBits* pBits = (const D2ChannelUserFlagBits*)&pUser->nFlags;
+    const D2ChannelUserFlagBits* pBits = &pUser->tFlagBits;
     const int nLevel = pBits->nTitleLevel;
     if (pBits->bExpansion) {
       if (nLevel >= 15) {

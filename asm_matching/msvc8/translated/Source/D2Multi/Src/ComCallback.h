@@ -42,6 +42,16 @@ struct D2ChannelUserNameNodeStrc {
 };
 
 #endif // D2_DEFINED_D2ChannelUserNameNodeStrc
+#ifndef D2_DEFINED_D2ChannelUserFlagBits
+#define D2_DEFINED_D2ChannelUserFlagBits
+// The bits of D2ChannelUserStrc::nFlags.
+struct D2ChannelUserFlagBits {
+    uint16_t nLow : 5; // 0x4 squelch, 0x8 moderator
+    uint16_t bExpansion : 1;
+    uint16_t nMid : 2;
+    uint16_t nTitleLevel : 5;
+};
+#endif // D2_DEFINED_D2ChannelUserFlagBits
 #ifndef D2_DEFINED_D2ChannelUserStrc
 #define D2_DEFINED_D2ChannelUserStrc
 struct D2ChannelUserStrc {
@@ -52,7 +62,10 @@ struct D2ChannelUserStrc {
     /* 0x76 */ char szCharItems[16]; // Item/equipment string data
     /* 0x86 */ uint8_t nCharClassId; // Character class ID passed to AllocCharSelectComponent; 7=unknown
     /* 0x87 */ uint8_t abCharLevel[3]; // +0 padding after nCharClassId, +1..+2 the uint16 character level
-    /* 0x8A */ uint16_t nFlags; // Bits: 0x8=moderator, 0x4=squelch, 0x20=expansion, 0x1F00=level tier
+    /* 0x8A */ union {
+        uint16_t nFlags; // Bits: 0x8=moderator, 0x4=squelch, 0x20=expansion, 0x1F00=level tier
+        D2ChannelUserFlagBits tFlagBits;
+    };
     /* 0x8C */ int nCharLevel; // Char level/progress (low short) from ReadEncodedInt14Bit(+4)
     /* 0x90 */ uint32_t nStatusFlags; // Bits: 0x1=DND, 0x2=away, 0x8=channel op, 0x20=friend
     /* 0x94 */ bool bIsLadder; // Is a ladder character
