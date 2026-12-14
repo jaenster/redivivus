@@ -1187,8 +1187,6 @@ static D2_FORCEINLINE void SKILLDESC_AddPoisonDamage(D2UnitStrc * pUnit, int * p
       *pnColor = 2;
       *pnMinDamage += nPoisonMin;
       *pnMaxDamage += nPoisonMax;
-    } else {
-      // codegen-chosen: an empty else arm, which orders the pointer reloads on that path as the original does
     }
 }
 
