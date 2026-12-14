@@ -89,6 +89,10 @@ static D2SSCompDeflateBlockEntryStrc configuration_table[10] = {
 
 namespace Storm { namespace _3rdparty { namespace zlib { namespace deflate {
 
+// zlib's notice. No code reads it.
+extern const char deflate_copyright[];
+const char deflate_copyright[] = " deflate 1.2.8 Copyright 1995-2013 Jean-loup Gailly and Mark Adler ";
+
 int __fastcall deflateResetKeep(z_stream * strm) {
     deflate_state *s;
     if (strm == 0 || (*(deflate_state **)&strm->state) == 0 ||
