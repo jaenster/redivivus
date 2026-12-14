@@ -277,14 +277,6 @@ D2UnitStrc * __fastcall FindServerSideUnit(int32_t nUnitGUID, eD2UnitType eUnitT
     return pUnit;
 }
 
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_10(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlagsEx >> 10 & 1;
-}
-
 // 1.14d mac: 000fc68a
 D2UnitStrc * __fastcall MissileGetOwnerUnit(D2UnitStrc * pUnit) {
     uint32_t nUnitGUID;
@@ -294,7 +286,7 @@ D2UnitStrc * __fastcall MissileGetOwnerUnit(D2UnitStrc * pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x83);
       exit(-1);
     }
-    if (FlagBit_D2UnitStrc_eUnitFlagsEx_10(pUnit)) {
+    if (D2Common::Units::CheckFlagWithMask(pUnit, UNITFLAGEX_STOREOWNERINFO)) {
       eD2UnitType eUnitType;
       eUnitType = pUnit->eOwnerType;
       nUnitGUID = pUnit->nOwnerGUID;
@@ -1996,7 +1988,7 @@ uint32_t __fastcall CanInteractWith(D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
 
       uint32_t bOwned = 0;
       if (pUnit) {
-        bOwned = FlagBit_D2UnitStrc_eUnitFlagsEx_10(pUnit);
+        bOwned = D2Common::Units::CheckFlagWithMask(pUnit, UNITFLAGEX_STOREOWNERINFO);
       }
 
       if (bOwned && pUnit2->eOwnerType == UNIT_PLAYER) {
@@ -2014,7 +2006,7 @@ uint32_t __fastcall CanInteractWith(D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
 
       uint32_t bOwned = 0;
       if (pUnit2) {
-        bOwned = FlagBit_D2UnitStrc_eUnitFlagsEx_10(pUnit2);
+        bOwned = D2Common::Units::CheckFlagWithMask(pUnit2, UNITFLAGEX_STOREOWNERINFO);
       }
 
       if (bOwned && pUnit2->eOwnerType == UNIT_PLAYER) {
@@ -2471,14 +2463,6 @@ void __fastcall CreateUnitsForMissiles(D2RoomStrc * pRoom) {
     }
 }
 
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_7(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlagsEx >> 7 & 1;
-}
-
 // Client-side hit-test: determines whether a screen-space click at (nClickX,nClickY) lands on the given unit and whether that unit is a valid selection/interaction target for the local player. Honors split-screen border halves, skips uninteractable/hidden units, validates interactability (CanInteractWith / owned-pet / allied / active-skill select proc), then performs geometric containment using monster hit-test rectangle (monstats2 noGfxHitTest box), object collision/door sprite bounds, item run-mode + hold-alt rules, warp click areas, or per-piece sprite-bounds iteration for multi-piece gfx. Returns nonzero if the click selects the unit, 0 otherwise. pObjectsTxt out-param scratch.
 // @sourcefile .\UNIT\CUnit.cpp
 // 1.14d mac: 000fe9d5
@@ -2525,7 +2509,7 @@ uint32_t __fastcall HitTestScreen(D2UnitStrc * pUnit, int32_t nClickX, int32_t n
       }
     }
 
-    if (!FlagBit_D2UnitStrc_eUnitFlagsEx_7(pUnit) || !bSelectable) {
+    if (!D2Common::Units::CheckFlagWithMask(pUnit, UNITFLAGEX_ISINLOS) || !bSelectable) {
       return 0;
     }
     if (!pObjectsTxt) {
