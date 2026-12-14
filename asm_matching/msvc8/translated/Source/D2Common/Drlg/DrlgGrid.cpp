@@ -159,15 +159,11 @@ static inline eD2GridCellFlags * __stdcall sGetCellAddress(D2DrlgGridStrc * pDrl
     return pDrlgGrid->pCellsFlags + pDrlgGrid->pCellsRowOffsets[nY] + nX;
 }
 
-// AlterGridFlag (0067c4f0) as the original expands it in SetEdgeGridFlags (0067c760).
-static inline void AlterGridFlagInline(D2DrlgGridStrc * pDrlgGrid, int32_t nX, int32_t nY, int32_t nFlag, int32_t eOperation) {
-    (*apFlagOperations[eOperation])((int*)sGetCellAddress(pDrlgGrid, nY, nX), nFlag);
-}
-
-// Applies a flag operation (set/clear/xor) to a single grid cell (nX,nY).
+// Applies a flag operation (set/clear/xor) to a single grid cell (nX,nY). Other files call it;
+// the edge and rectangle functions of this file expand it.
 // 1.14d mac: 0014defe
-void __fastcall AlterGridFlag(D2DrlgGridStrc * pDrlgGrid, int32_t nX, int32_t nY, int32_t nFlag, int32_t eOperation) {
-    AlterGridFlagInline(pDrlgGrid, nX, nY, nFlag, eOperation);
+D2_INLINE void __fastcall AlterGridFlag(D2DrlgGridStrc * pDrlgGrid, int32_t nX, int32_t nY, int32_t nFlag, int32_t eOperation) {
+    (*apFlagOperations[eOperation])((int*)sGetCellAddress(pDrlgGrid, nY, nX), nFlag);
 }
 
 // Applies a flag operation (set, clear, or, and, etc.) to a specific grid cell. Uses the apFlagOperations function pointer table indexed by the operation type. The grid cell is located via the row pointer array.
@@ -244,7 +240,7 @@ void __fastcall ApplyFlagToBorderCells(D2DrlgGridStrc * pDrlgGrid, int nFlag, in
 void __fastcall SetEdgeGridFlags(D2DrlgGridStrc * pDrlgGrid, D2DrlgVertexStrc * pEdge, int nFlag, int eOperation, BOOL bIncludeEndpoints) {
     D2DrlgVertexStrc* pNext = pEdge->pNext;
     if (pEdge->nPosX == pNext->nPosX && pEdge->nPosY == pNext->nPosY) {
-      AlterGridFlagInline(pDrlgGrid, pEdge->nPosX, pEdge->nPosY, nFlag, eOperation);
+      AlterGridFlag(pDrlgGrid, pEdge->nPosX, pEdge->nPosY, nFlag, eOperation);
       return;
     }
 
@@ -284,7 +280,7 @@ void __fastcall SetEdgeGridFlags(D2DrlgGridStrc * pDrlgGrid, D2DrlgVertexStrc * 
     }
 
     while (nX != nEndX || nY != nEndY) {
-      AlterGridFlagInline(pDrlgGrid, nX, nY, nFlag, eOperation);
+      AlterGridFlag(pDrlgGrid, nX, nY, nFlag, eOperation);
       if (bHorizontal) {
         ++nX;
       } else {
@@ -292,9 +288,9 @@ void __fastcall SetEdgeGridFlags(D2DrlgGridStrc * pDrlgGrid, D2DrlgVertexStrc * 
       }
     }
 
-    AlterGridFlagInline(pDrlgGrid, pEdge->nPosX, pEdge->nPosY, nFlag, eOperation);
+    AlterGridFlag(pDrlgGrid, pEdge->nPosX, pEdge->nPosY, nFlag, eOperation);
     if (bIncludeEndpoints) {
-      AlterGridFlagInline(pDrlgGrid, pEdge->pNext->nPosX, pEdge->pNext->nPosY, nFlag, eOperation);
+      AlterGridFlag(pDrlgGrid, pEdge->pNext->nPosX, pEdge->pNext->nPosY, nFlag, eOperation);
     }
 }
 
@@ -326,7 +322,7 @@ void __fastcall SetLineFlagsWithWidth(D2DrlgGridStrc * pDrlgGrid, D2DrlgVertexSt
     if (nDx < nDy) {
       for (int i = 0; i < nLineWidth; ++i) {
         if (DrlgRoom::AreXYInsideCoordinates(pDrlgCoords, nX + i, nY)) {
-          AlterGridFlagInline(pDrlgGrid, nGridX + i, nGridY, nFlag, eOperation);
+          AlterGridFlag(pDrlgGrid, nGridX + i, nGridY, nFlag, eOperation);
         }
       }
 
@@ -342,14 +338,14 @@ void __fastcall SetLineFlagsWithWidth(D2DrlgGridStrc * pDrlgGrid, D2DrlgVertexSt
         nGridY = nY - pDrlgCoords->WorldPosition.y;
         for (int i = 0; i < nLineWidth; ++i) {
           if (DrlgRoom::AreXYInsideCoordinates(pDrlgCoords, nX + i, nY)) {
-            AlterGridFlagInline(pDrlgGrid, nGridX + i, nGridY, nFlag, eOperation);
+            AlterGridFlag(pDrlgGrid, nGridX + i, nGridY, nFlag, eOperation);
           }
         }
       }
     } else {
       for (int i = 0; i < nLineWidth; ++i) {
         if (DrlgRoom::AreXYInsideCoordinates(pDrlgCoords, nX, nY + i)) {
-          AlterGridFlagInline(pDrlgGrid, nGridX, nGridY + i, nFlag, eOperation);
+          AlterGridFlag(pDrlgGrid, nGridX, nGridY + i, nFlag, eOperation);
         }
       }
 
@@ -365,7 +361,7 @@ void __fastcall SetLineFlagsWithWidth(D2DrlgGridStrc * pDrlgGrid, D2DrlgVertexSt
         nGridY = nY - pDrlgCoords->WorldPosition.y;
         for (int i = 0; i < nLineWidth; ++i) {
           if (DrlgRoom::AreXYInsideCoordinates(pDrlgCoords, nX, nY + i)) {
-            AlterGridFlagInline(pDrlgGrid, nGridX, nGridY + i, nFlag, eOperation);
+            AlterGridFlag(pDrlgGrid, nGridX, nGridY + i, nFlag, eOperation);
           }
         }
       }
