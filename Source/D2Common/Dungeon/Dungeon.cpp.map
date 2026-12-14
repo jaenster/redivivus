@@ -1994,7 +1994,6 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "DrlgRoomRemoveClientFromRoomHaltTail",
         "DrlgRoomCheckClientList",
         "sDrlgRoomSortClientList"
       ],
@@ -2013,30 +2012,6 @@
         [
           "nClientId",
           "Stack[0x8]:4"
-        ]
-      ]
-    },
-    {
-      "name": "DrlgRoomRemoveClientFromRoomHaltTail",
-      "address": "0061a710",
-      "lines": [
-        {
-          "line": 1,
-          "address": "0061a710"
-        }
-      ],
-      "namespace": "D2Common::DUNGEON::Dungeon",
-      "calledFunctions": [
-        "DrlgRoomRemoveClientFromRoomHaltTail",
-        "GetInstructionPointer",
-        "UnrecoverableInternalErrorHalt",
-        "exit"
-      ],
-      "dh": "63965364",
-      "paramStorage": [
-        [
-          "nLine",
-          "Stack[0x0]:4"
         ]
       ]
     },

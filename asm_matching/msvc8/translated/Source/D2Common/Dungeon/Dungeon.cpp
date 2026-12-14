@@ -1053,7 +1053,7 @@ void __stdcall DrlgRoomAddClientToRoom(D2RoomStrc * pRoom, D2ClientStrc * nClien
     }
 }
 
-// Removes nClientId from the room's pClients array by linear search. Fills the vacated slot with the last element, decrements nClientsCount, then re-sorts the client list. Halts if the room pointer is null, the client ID is zero, the client is not found (assertion 0x490), or validation fails. Each halt pushes its __LINE__ and enters the shared tail DrlgRoomRemoveClientFromRoomHaltTail.
+// Removes nClientId from the room's pClients array by linear search. Fills the vacated slot with the last element, decrements nClientsCount, then re-sorts the client list. Halts if the room pointer is null, the client ID is zero, the client is not found (assertion 0x490), or validation fails. Each halt pushes its __LINE__ and enters the shared halt tail.
 void __stdcall DrlgRoomRemoveClientFromRoom(D2RoomStrc * pRoom, D2ClientStrc * nClientId) {
     if (!pRoom) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x487);
@@ -1083,12 +1083,6 @@ void __stdcall DrlgRoomRemoveClientFromRoom(D2RoomStrc * pRoom, D2ClientStrc * n
     pRoom->pClients[i] = pRoom->pClients[pRoom->nClientsCount - 1];
     pRoom->nClientsCount--;
     sDrlgRoomSortClientList(pRoom);
-}
-
-// 1.14d mac: 00165fb1
-void __stdcall DrlgRoomRemoveClientFromRoomHaltTail(int nLine) {
-    Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), nLine);
-    exit(-1);
 }
 
 // 1.14d mac: 00166071

@@ -116,7 +116,7 @@ void __stdcall DrlgRoomSetUnitInactiveProcessed(struct D2RoomStrc * pRoom, BOOL 
 // Adds nClientId to the room's pClients array. Grows the array by 4 slots via ReAllocServerMemory when at capacity (nClientsMax). Appends the client ID, increments nClientsCount, then re-sorts the client list. Validates the room and client ID are non-null/non-zero before proceeding; halts on assertion failure. Called when a client enters a room's visibility range.
 // @sourcefile .\DUNGEON\Dungeon.cpp
 void __stdcall DrlgRoomAddClientToRoom(struct D2RoomStrc * pRoom, struct D2ClientStrc * nClientId);
-// Removes nClientId from the room's pClients array by linear search. Fills the vacated slot with the last element, decrements nClientsCount, then re-sorts the client list. Halts if the room pointer is null, the client ID is zero, the client is not found (assertion 0x490), or validation fails. Each halt pushes its __LINE__ and enters the shared tail DrlgRoomRemoveClientFromRoomHaltTail.
+// Removes nClientId from the room's pClients array by linear search. Fills the vacated slot with the last element, decrements nClientsCount, then re-sorts the client list. Halts if the room pointer is null, the client ID is zero, the client is not found (assertion 0x490), or validation fails. Each halt pushes its __LINE__ and enters the shared halt tail.
 void __stdcall DrlgRoomRemoveClientFromRoom(struct D2RoomStrc * pRoom, struct D2ClientStrc * nClientId);
 int32_t __stdcall DrlgRoomGetIdleTicks(struct D2RoomStrc * pRoom);
 // Unlinks pRoom from pDrlgAct's room linked list and removes it from the adjacency lists of all neighboring rooms. After unlinking, frees the room's DrlgRoomEx data and the room itself via FreeRoom. Halts with an internal error if pRoom is null or not found in the act's list.
@@ -190,7 +190,6 @@ struct D2RoomStrc * __stdcall DrlgRoomGetActMiscSubA0FromAct(struct D2DrlgActStr
 // Gets ActMiscSubA0 data for a specific room by extracting pRoomEx from pRoom and calling DrlgRoomExGetSubA0ForRoom.
 struct D2RoomStrc * __stdcall DrlgRoomGetActMiscSubA0FromRoom(struct D2DrlgActStrc * pDrlgAct, struct D2RoomStrc * pRoom);
 uint32_t __stdcall Is0x44Above2(struct D2RoomStrc * pRoom);
-void __stdcall DrlgRoomRemoveClientFromRoomHaltTail(int nLine);
 // Checks whether room2's client list contains any client ID not present in room1's list. Returns 1 if a unique client is found, 0 otherwise.
 BOOL __fastcall DrlgRoomHasUniqueClient(struct D2RoomStrc * pRoom1, struct D2RoomStrc * pRoom2);
 // @sourcefile .\DUNGEON\Dungeon.cpp
