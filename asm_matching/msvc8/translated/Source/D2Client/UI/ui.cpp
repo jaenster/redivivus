@@ -4583,8 +4583,10 @@ void __fastcall DrawMonsterHealthBar(D2UnitStrc * pUnit) {
     BOOL bDead = 0;
     D2MonStats2Txt* pMonStats2;
     uint16_t wszNameBuf[0x800];
-    for (int i = 0; i < (int)_countof(wszNameBuf); i++) {
+    int i = 0;
+    while (i < (int)_countof(wszNameBuf)) {
       wszNameBuf[i] = 0;
+      i++;
     }
     if (!(Fog::BitBuffer::gadwBitMasks[1] & pMonStats->aFlagBytes[1]) && (Fog::BitBuffer::gadwBitMasks[7] & pMonStats->aFlagBytes[1]) && pMonStats->NameStr) {
       pMonStats2 = D2Common::DATATBLS::MonsterTbls::MonStatsGetMonStats2(!pUnit ? -1 : UnitGetClass(pUnit));
