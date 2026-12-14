@@ -3449,7 +3449,8 @@ static void __stdcall sParseCommandArgument(int32_t nMaxLen, char * szSource, ch
     *szDest = '\0';
 }
 
-static void __stdcall SafeDefaultChannel(char * pszChannel) {
+// 0043f8a0 is the out-of-line copy, with no callers; HandleChatCommands expands it.
+static inline void __stdcall SafeDefaultChannel(char * pszChannel) {
     Storm::Source::SReg::SRegSaveString("Diablo II", "Default Channel", 0, pszChannel);
 }
 
@@ -5247,7 +5248,7 @@ void __fastcall HandleChatCommands(char * szText) {
     if (!sSomeStrCompare(szText, "/homechannel ") || !sSomeStrCompare(szText, "/defaultchannel ") || !sSomeStrCompare(szText, "/home ")) {
       char szChannelName[0x20];
       sParseCommandArgument(0x20, szText, szChannelName);
-      Storm::Source::SReg::SRegSaveString("Diablo II", "Default Channel", 0, szChannelName);
+      SafeDefaultChannel(szChannelName);
       return;
     }
 
@@ -5353,7 +5354,5 @@ void StaticInitGbChatLobbyInitialize() {
 
     gbChatLobbyInitialize = Storm::Source::SSTR::SStrHash("Game Time", 0, 0);
 }
-
-static void * keep_0043f8a0 = (0 ? (SafeDefaultChannel(*(char * *)0), (void *)0) : (void *)0);
 
 }} // namespace D2Multi::ChatDlg
