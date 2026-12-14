@@ -3621,7 +3621,6 @@ void __stdcall FillSkillsList(D2UnitStrc * pUnit) {
     SelectSkillRight(pUnit, 0, -1);
 }
 
-static void * keep_006437e0 = (0 ? (FindSkillByIdAndOwner(*(D2UnitStrc * *)0, *(eD2Skills *)0, *(int32_t *)0), (void *)0) : (void *)0);
 static void * keep_006454c0 = (0 ? (sCheckMonsterCorpseSelectable(*(int32_t *)0, *(D2UnitStrc * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Common::Skills
