@@ -30,21 +30,21 @@ struct IgnoreSlotListStorage {
 
 // The link's next element, or 0 at the end.
 template<class T>
-static D2_FORCEINLINE intptr_t IgnoreSlotLinkNext(TSLink<T>* pLink) {
+static inline intptr_t IgnoreSlotLinkNext(TSLink<T>* pLink) {
     const intptr_t nNext = pLink->m_next <= 0 ? 0 : pLink->m_next;
     return nNext;
 }
 
 // The list's first node, or 0 when it is empty.
 template<class T>
-static D2_FORCEINLINE intptr_t IgnoreSlotListHead(TSExplicitList<T, -572662307>* pList) {
+static inline intptr_t IgnoreSlotListHead(TSExplicitList<T, -572662307>* pList) {
     return IgnoreSlotLinkNext(&pList->m_terminator);
 }
 
 // The link after nNode's in pList (the terminator's when nNode is 0).
 // codegen-chosen: forced inline with the null test written out, Ptr steps through it
 template<class T>
-static D2_FORCEINLINE intptr_t IgnoreSlotListRawNext(TSExplicitList<T, -572662307>* pList, intptr_t nNode) {
+static inline intptr_t IgnoreSlotListRawNext(TSExplicitList<T, -572662307>* pList, intptr_t nNode) {
     TSLink<T>* pLink = nNode ? (TSLink<T>*)(nNode + pList->m_linkoffset) : &pList->m_terminator;
     return pLink->m_next;
 }
@@ -52,7 +52,7 @@ static D2_FORCEINLINE intptr_t IgnoreSlotListRawNext(TSExplicitList<T, -57266230
 // Links nNode at the tail of pList: takes it out of whatever list holds it, then puts it before the terminator.
 // codegen-chosen: forced inline, GrowListArray expands it at both call sites
 template<class T>
-static D2_FORCEINLINE void IgnoreSlotListLinkToTail(TSExplicitList<T, -572662307>* pList, intptr_t nNode) {
+static inline void IgnoreSlotListLinkToTail(TSExplicitList<T, -572662307>* pList, intptr_t nNode) {
     TSLink<T>* pLink = (TSLink<T>*)(nNode + pList->m_linkoffset);
     pLink->Unlink();
     TSLink<T>* pPrevLink = pList->m_terminator.m_prevlink;
@@ -288,14 +288,14 @@ static inline char * IGNORELIST_LinkNext(TSLink<::StringEntryNode> * pLink) {
 }
 
 // The node after pNode in a list whose links sit nLinkOffset bytes into each node.
-static D2_FORCEINLINE char * IGNORELIST_NextNode(char * pNode, int nLinkOffset) {
+static inline char * IGNORELIST_NextNode(char * pNode, int nLinkOffset) {
     pNode += nLinkOffset;
     TSLink<::StringEntryNode>* pLink = (TSLink<::StringEntryNode>*)pNode;
     return IGNORELIST_LinkNext(pLink);
 }
 
 // The first node of a list, read through its terminator link.
-static D2_FORCEINLINE char * IGNORELIST_Head(TSLink<::StringEntryNode> * pTerminator) {
+static inline char * IGNORELIST_Head(TSLink<::StringEntryNode> * pTerminator) {
     char* pHead = IGNORELIST_LinkNext(pTerminator);
     return pHead;
 }
@@ -1141,7 +1141,7 @@ void __thiscall SetCount2(TSGrowableArray<TSExplicitList<MappingEntryNode, -5726
 }
 
 // The first element a list link points at, or 0 when it points at the terminator.
-template<class T> static D2_FORCEINLINE intptr_t IGNORELIST_FirstEntry(TSLink<T>* pLink) {
+template<class T> static inline intptr_t IGNORELIST_FirstEntry(TSLink<T>* pLink) {
     char* const pFirst = pLink->m_next <= 0 ? nullptr : (char*)pLink->m_next;
     return (intptr_t)pFirst;
 }
