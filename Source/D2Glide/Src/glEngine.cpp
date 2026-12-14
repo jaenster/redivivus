@@ -236,6 +236,97 @@ typedef void (__stdcall *fnBinkFrameCallback)();
 namespace D2Glide::Renderer::Glide {
 
 
+static void sDrawLightRadialPoints(int32_t nPosX, GrColor_t nColor, int32_t nPosY) {
+    // Static local variables (originally global data)
+    static int gnGlideRadialLightPtr2[8] = { 0x1, 0x2, 0x0, 0x1, 0x2, 0x3, 0x1, 0x2 }; D2_STATIC_GUARD(gnGlideRadialLightPtr2, "D2Glide::Renderer::Glide::sDrawLightRadialPoints::gnGlideRadialLightPtr2");
+    static int gnGlideRadialLightPtr[8] = { 0x0, 0x0, 0x1, 0x1, 0x1, 0x1, 0x2, 0x2 }; D2_STATIC_GUARD(gnGlideRadialLightPtr, "D2Glide::Renderer::Glide::sDrawLightRadialPoints::gnGlideRadialLightPtr");
+
+    D2GlideVertexStrc fPointX;
+    (*GLIDEDLL_grConstantColorValue_4)(nColor);
+    int nByteOffset = 0;
+    do {
+      fPointX.fX = (float)(gnGlideRadialLightPtr2[nByteOffset] + nPosX);
+      fPointX.fY = (float)(gnGlideRadialLightPtr[nByteOffset] + nPosY);
+      (*GLIDEDLL_grDrawPoint_4)(&fPointX);
+      nByteOffset++;
+    } while (nByteOffset < 8);
+}
+
+void __stdcall DrawLightGradient() {
+    // Static local variables (originally global data)
+    static uint32_t gColorDebugGradientGlide[18] = {
+    0x0,
+    0x11111100,
+    0x22222200,
+    0x33333300,
+    0x44444400,
+    0x55555500,
+    0x66666600,
+    0x77777700,
+    0x88888800,
+    0x99999900,
+    0xaaaaaa00,
+    0xbbbbbb00,
+    0xcccccc00,
+    0xdddddd00,
+    0xeeeeee00,
+    0xffffff00,
+    0xffffff00,
+    0x0
+}; D2_STATIC_GUARD(gColorDebugGradientGlide, "D2Glide::Renderer::Glide::DrawLightGradient::gColorDebugGradientGlide");
+
+    (*GLIDEDLL_grColorCombine_20)(1, 0, 1, 2, 0);
+    (*GLIDEDLL_grChromakeyMode_4)(0);
+    // codegen-chosen: the band counters and the point coordinates grouped in local structs (frame layout)
+    struct {
+      int nColCount;
+      int nBandX;
+      int nBandY;
+    } sBand;
+    sBand.nBandY = 0;
+    uint32_t* pGradientIdx = gaGlideColorDebugGradientIndices;
+    for (sBand.nBandX = 100; sBand.nBandX < 0xa4; sBand.nBandX += 2, ++sBand.nBandY) {
+      struct {
+        int nX;
+        int nY;
+      } sPoint;
+      sPoint.nX = (0x113 - sBand.nBandY) * 2;
+      sPoint.nY = sBand.nBandX;
+      sBand.nColCount = 0x20;
+      do {
+        sDrawLightRadialPoints(sPoint.nX, gColorDebugGradientGlide[*pGradientIdx], sPoint.nY);
+        pGradientIdx++;
+        sPoint.nY += 2;
+        sPoint.nX += 2;
+      } while (--sBand.nColCount);
+    }
+
+    (*GLIDEDLL_grColorCombine_20)(3, 1, 0, 1, 0);
+    (*GLIDEDLL_grChromakeyMode_4)(1);
+}
+
+void __stdcall DrawLightMap() {
+    (*GLIDEDLL_grColorCombine_20)(1, 0, 1, 2, 0);
+    (*GLIDEDLL_grChromakeyMode_4)(0);
+    for (int nCol = 0; nCol < 0x30; nCol++) {
+      for (int nRow = 0; nRow < 0x30; nRow++) {
+        const int nPosX = nRow * 2 + 100 - (nCol << 1);
+        const int nPosY = (nCol + nRow + 0x32) * 2;
+        if (nCol == 0x18 && nRow == nCol) {
+          sDrawLightRadialPoints(nPosX, 0, nPosY);
+        } else {
+          const uint8_t* pCell = &gpnLightmapRowPointers[nCol][nRow * 8];
+          const uint32_t nAlpha = pCell[4];
+          const GrColor_t nLightColor = ((pCell[5] * nAlpha / 256 * 256 + pCell[6] * nAlpha / 256) * 256 + pCell[7] * nAlpha / 256) * 256;
+          sDrawLightRadialPoints(nPosX, nLightColor, nPosY);
+        }
+      }
+    }
+
+    (*GLIDEDLL_grColorCombine_20)(3, 1, 0, 1, 0);
+    (*GLIDEDLL_grChromakeyMode_4)(1);
+}
+
 // Draws a solid rectangle using Glide API with blend mode
 void __fastcall DrawSolidRectEx(int32_t nXStart, int32_t nYStart, int32_t nXEnd, int32_t nYEnd, BYTE dwColor, int32_t nDrawMode) {
     D2GlideVertexStrc aVertices[4];
