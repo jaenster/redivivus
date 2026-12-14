@@ -622,7 +622,7 @@ int32_t __fastcall PropFuncApplyRolledStatAndMaximize(int32_t nType, D2UnitStrc 
 }
 
 // Alternative wrapper for simple stat application via sPropertyFuncSimpleStat.
-static void __stdcall sPropertyFuncSimpleStatThunk2(int32_t nFastCallECX, int32_t pPropData, int32_t nType, D2UnitStrc * pUnit, int32_t nState, eD2UnitStat eUnitStat, D2UnitStrc * pUnit2, uint32_t dwStatListFlags) {
+static inline void __stdcall sPropertyFuncSimpleStatThunk2(int32_t nFastCallECX, int32_t pPropData, int32_t nType, D2UnitStrc * pUnit, int32_t nState, eD2UnitStat eUnitStat, D2UnitStrc * pUnit2, uint32_t dwStatListFlags) {
     sPropertyFuncSimpleStat(nType, pUnit, pPropData, nFastCallECX, 1, nState, pUnit2, eUnitStat, dwStatListFlags);
 }
 
@@ -859,8 +859,8 @@ int32_t __fastcall PropertyFuncEnhancedDamage(int32_t nType, D2UnitStrc * pUnit,
         return eStatCode;
       }
 
-      sPropertyFuncSimpleStat(nType, pUnit, nValue, bClearStat, 1, nState, pItemUnit, UNITSTAT_item_maxdamage_percent, dwStatListFlags);
-      sPropertyFuncSimpleStat(nType, pUnit, nValue, bClearStat, 1, nState, pItemUnit, UNITSTAT_item_mindamage_percent, dwStatListFlags);
+      sPropertyFuncSimpleStatThunk2(bClearStat, nValue, nType, pUnit, nState, UNITSTAT_item_maxdamage_percent, pItemUnit, dwStatListFlags);
+      sPropertyFuncSimpleStatThunk2(bClearStat, nValue, nType, pUnit, nState, UNITSTAT_item_mindamage_percent, pItemUnit, dwStatListFlags);
       return eStatCode;
     }
 
@@ -3528,7 +3528,5 @@ void __stdcall ApplyRunewordProperties(D2UnitStrc * pUnit, D2SetsTxtFStrc * pPro
 int GetPropertiesTxtCount() {
     return Items::sgptDataTable->nTxtPropertiesSize;
 }
-
-static void * keep_0065d2e0 = (0 ? (sPropertyFuncSimpleStatThunk2(*(int32_t *)0, *(int32_t *)0, *(int32_t *)0, *(D2UnitStrc * *)0, *(int32_t *)0, *(eD2UnitStat *)0, *(D2UnitStrc * *)0, *(uint32_t *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Common::ITEMS::ItemMods
