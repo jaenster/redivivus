@@ -297,7 +297,7 @@ void __stdcall CmdToggleSkillSelect() {
 // Skill hotkey slot nSlot (ESI): ignored while exiting or dead, and slots above 8 need the expansion. With the skill-select UI open it calls HandleSkillSelection, otherwise ActivateSkillSlot. The range assert (View.cpp line 252) tests nSlot < 0 && nSlot > 15 and can never fire.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 // 1.14d mac: 000a3180
-static void __stdcall CmdSelectSkillHotkeySlot(int nSlot) {
+static inline void __stdcall CmdSelectSkillHotkeySlot(int nSlot) {
     BOOL bResult = GAME::Game::GetExitFlag3();
     if (bResult) {
       return;
@@ -330,373 +330,82 @@ static void __stdcall CmdSelectSkillHotkeySlot(int nSlot) {
 
 // 1.14d mac: 000a0adb
 void __stdcall CmdActivateSkillSlotF1() {
-    BOOL bResult = GAME::Game::GetExitFlag3();
-    if (bResult) {
-      return;
-    }
-
-    uint32_t bIsDead = UNIT::Player::IsPlayerDead();
-    if (bIsDead) {
-      return;
-    }
-
-    bResult = UI::ui::GetUIFlag(UI_SKILLSELECT);
-    if (bResult) {
-      UI::SpellSel::HandleSkillSelection(0);
-      return;
-    }
-
-    UI::SpellSel::ActivateSkillSlot(0);
+    CmdSelectSkillHotkeySlot(0);
 }
 
 // 1.14d mac: 000a0ae6
 void __stdcall CmdActivateSkillSlotF2() {
-    BOOL bResult = GAME::Game::GetExitFlag3();
-    if (bResult) {
-      return;
-    }
-
-    uint32_t bIsDead = UNIT::Player::IsPlayerDead();
-    if (bIsDead) {
-      return;
-    }
-
-    bResult = UI::ui::GetUIFlag(UI_SKILLSELECT);
-    if (bResult) {
-      UI::SpellSel::HandleSkillSelection(1);
-      return;
-    }
-
-    UI::SpellSel::ActivateSkillSlot(1);
+    CmdSelectSkillHotkeySlot(1);
 }
 
 // 1.14d mac: 000a0af4
 void __stdcall CmdActivateSkillSlotF3() {
-    BOOL bResult = GAME::Game::GetExitFlag3();
-    if (bResult) {
-      return;
-    }
-
-    uint32_t bIsDead = UNIT::Player::IsPlayerDead();
-    if (bIsDead) {
-      return;
-    }
-
-    bResult = UI::ui::GetUIFlag(UI_SKILLSELECT);
-    if (bResult) {
-      UI::SpellSel::HandleSkillSelection(2);
-      return;
-    }
-
-    UI::SpellSel::ActivateSkillSlot(2);
+    CmdSelectSkillHotkeySlot(2);
 }
 
 // 1.14d mac: 000a0b02
 void __stdcall CmdActivateSkillSlotF4() {
-    BOOL bResult = GAME::Game::GetExitFlag3();
-    if (bResult) {
-      return;
-    }
-
-    uint32_t bIsDead = UNIT::Player::IsPlayerDead();
-    if (bIsDead) {
-      return;
-    }
-
-    bResult = UI::ui::GetUIFlag(UI_SKILLSELECT);
-    if (bResult) {
-      UI::SpellSel::HandleSkillSelection(3);
-      return;
-    }
-
-    UI::SpellSel::ActivateSkillSlot(3);
+    CmdSelectSkillHotkeySlot(3);
 }
 
 // 1.14d mac: 000a0b10
 void __stdcall CmdActivateSkillSlotF5() {
-    BOOL bResult = GAME::Game::GetExitFlag3();
-    if (bResult) {
-      return;
-    }
-
-    uint32_t bIsDead = UNIT::Player::IsPlayerDead();
-    if (bIsDead) {
-      return;
-    }
-
-    bResult = UI::ui::GetUIFlag(UI_SKILLSELECT);
-    if (bResult) {
-      UI::SpellSel::HandleSkillSelection(4);
-      return;
-    }
-
-    UI::SpellSel::ActivateSkillSlot(4);
+    CmdSelectSkillHotkeySlot(4);
 }
 
 // 1.14d mac: 000a0b1e
 void __stdcall CmdActivateSkillSlotF6() {
-    BOOL bResult = GAME::Game::GetExitFlag3();
-    if (bResult) {
-      return;
-    }
-
-    uint32_t bIsDead = UNIT::Player::IsPlayerDead();
-    if (bIsDead) {
-      return;
-    }
-
-    bResult = UI::ui::GetUIFlag(UI_SKILLSELECT);
-    if (bResult) {
-      UI::SpellSel::HandleSkillSelection(5);
-      return;
-    }
-
-    UI::SpellSel::ActivateSkillSlot(5);
+    CmdSelectSkillHotkeySlot(5);
 }
 
 // 1.14d mac: 000a0b2c
 void __stdcall CmdActivateSkillSlotF7() {
-    BOOL bResult = GAME::Game::GetExitFlag3();
-    if (bResult) {
-      return;
-    }
-
-    uint32_t bIsDead = UNIT::Player::IsPlayerDead();
-    if (bIsDead) {
-      return;
-    }
-
-    bResult = UI::ui::GetUIFlag(UI_SKILLSELECT);
-    if (bResult) {
-      UI::SpellSel::HandleSkillSelection(6);
-      return;
-    }
-
-    UI::SpellSel::ActivateSkillSlot(6);
+    CmdSelectSkillHotkeySlot(6);
 }
 
 // 1.14d mac: 000a0b3a
 void __stdcall CmdActivateSkillSlotF8() {
-    BOOL bResult = GAME::Game::GetExitFlag3();
-    if (bResult) {
-      return;
-    }
-
-    uint32_t bIsDead = UNIT::Player::IsPlayerDead();
-    if (bIsDead) {
-      return;
-    }
-
-    bResult = UI::ui::GetUIFlag(UI_SKILLSELECT);
-    if (bResult) {
-      UI::SpellSel::HandleSkillSelection(7);
-      return;
-    }
-
-    UI::SpellSel::ActivateSkillSlot(7);
+    CmdSelectSkillHotkeySlot(7);
 }
 
 // 1.14d mac: 000a0e7a
 void __stdcall CmdActivateSkillSlotF9() {
-    BOOL bResult = GAME::Game::GetExitFlag3();
-    if (bResult) {
-      return;
-    }
-
-    uint32_t bIsDead = UNIT::Player::IsPlayerDead();
-    if (bIsDead) {
-      return;
-    }
-
-    bResult = UI::ui::GetUIFlag(UI_SKILLSELECT);
-    if (bResult) {
-      UI::SpellSel::HandleSkillSelection(8);
-      return;
-    }
-
-    UI::SpellSel::ActivateSkillSlot(8);
+    CmdSelectSkillHotkeySlot(8);
 }
 
 // 1.14d mac: 000a0e88
 void __stdcall CmdActivateSkillSlotF10() {
-    BOOL bResult = GAME::Game::GetExitFlag3();
-    if (bResult) {
-      return;
-    }
-
-    uint32_t bIsDead = UNIT::Player::IsPlayerDead();
-    if (bIsDead) {
-      return;
-    }
-
-    bResult = GAME::Game::CheckExpansion();
-    if (!bResult) {
-      return;
-    }
-
-    bResult = UI::ui::GetUIFlag(UI_SKILLSELECT);
-    if (bResult) {
-      UI::SpellSel::HandleSkillSelection(9);
-      return;
-    }
-
-    UI::SpellSel::ActivateSkillSlot(9);
+    CmdSelectSkillHotkeySlot(9);
 }
 
 // 1.14d mac: 000a0e96
 void __stdcall CmdActivateSkillSlotF11() {
-    BOOL bResult = GAME::Game::GetExitFlag3();
-    if (bResult) {
-      return;
-    }
-
-    uint32_t bIsDead = UNIT::Player::IsPlayerDead();
-    if (bIsDead) {
-      return;
-    }
-
-    bResult = GAME::Game::CheckExpansion();
-    if (!bResult) {
-      return;
-    }
-
-    bResult = UI::ui::GetUIFlag(UI_SKILLSELECT);
-    if (bResult) {
-      UI::SpellSel::HandleSkillSelection(10);
-      return;
-    }
-
-    UI::SpellSel::ActivateSkillSlot(10);
+    CmdSelectSkillHotkeySlot(10);
 }
 
 // 1.14d mac: 000a0ea4
 void __stdcall CmdActivateSkillSlotF12() {
-    BOOL bResult = GAME::Game::GetExitFlag3();
-    if (bResult) {
-      return;
-    }
-
-    uint32_t bIsDead = UNIT::Player::IsPlayerDead();
-    if (bIsDead) {
-      return;
-    }
-
-    bResult = GAME::Game::CheckExpansion();
-    if (!bResult) {
-      return;
-    }
-
-    bResult = UI::ui::GetUIFlag(UI_SKILLSELECT);
-    if (bResult) {
-      UI::SpellSel::HandleSkillSelection(0xb);
-      return;
-    }
-
-    UI::SpellSel::ActivateSkillSlot(0xb);
+    CmdSelectSkillHotkeySlot(11);
 }
 
 // 1.14d mac: 000a0eb2
 void __stdcall CmdActivateSkillSlotF13() {
-    BOOL bResult = GAME::Game::GetExitFlag3();
-    if (bResult) {
-      return;
-    }
-
-    uint32_t bIsDead = UNIT::Player::IsPlayerDead();
-    if (bIsDead) {
-      return;
-    }
-
-    bResult = GAME::Game::CheckExpansion();
-    if (!bResult) {
-      return;
-    }
-
-    bResult = UI::ui::GetUIFlag(UI_SKILLSELECT);
-    if (bResult) {
-      UI::SpellSel::HandleSkillSelection(0xc);
-      return;
-    }
-
-    UI::SpellSel::ActivateSkillSlot(0xc);
+    CmdSelectSkillHotkeySlot(12);
 }
 
 // 1.14d mac: 000a0ec0
 void __stdcall CmdActivateSkillSlotF14() {
-    BOOL bResult = GAME::Game::GetExitFlag3();
-    if (bResult) {
-      return;
-    }
-
-    uint32_t bIsDead = UNIT::Player::IsPlayerDead();
-    if (bIsDead) {
-      return;
-    }
-
-    bResult = GAME::Game::CheckExpansion();
-    if (!bResult) {
-      return;
-    }
-
-    bResult = UI::ui::GetUIFlag(UI_SKILLSELECT);
-    if (bResult) {
-      UI::SpellSel::HandleSkillSelection(0xd);
-      return;
-    }
-
-    UI::SpellSel::ActivateSkillSlot(0xd);
+    CmdSelectSkillHotkeySlot(13);
 }
 
 // 1.14d mac: 000a0ece
 void __stdcall CmdActivateSkillSlotF15() {
-    BOOL bResult = GAME::Game::GetExitFlag3();
-    if (bResult) {
-      return;
-    }
-
-    uint32_t bIsDead = UNIT::Player::IsPlayerDead();
-    if (bIsDead) {
-      return;
-    }
-
-    bResult = GAME::Game::CheckExpansion();
-    if (!bResult) {
-      return;
-    }
-
-    bResult = UI::ui::GetUIFlag(UI_SKILLSELECT);
-    if (bResult) {
-      UI::SpellSel::HandleSkillSelection(0xe);
-      return;
-    }
-
-    UI::SpellSel::ActivateSkillSlot(0xe);
+    CmdSelectSkillHotkeySlot(14);
 }
 
 // 1.14d mac: 000a0edc
 void __stdcall CmdActivateSkillSlotF16() {
-    BOOL bResult = GAME::Game::GetExitFlag3();
-    if (bResult) {
-      return;
-    }
-
-    uint32_t bIsDead = UNIT::Player::IsPlayerDead();
-    if (bIsDead) {
-      return;
-    }
-
-    bResult = GAME::Game::CheckExpansion();
-    if (!bResult) {
-      return;
-    }
-
-    bResult = UI::ui::GetUIFlag(UI_SKILLSELECT);
-    if (bResult) {
-      UI::SpellSel::HandleSkillSelection(0xf);
-      return;
-    }
-
-    UI::SpellSel::ActivateSkillSlot(0xf);
+    CmdSelectSkillHotkeySlot(15);
 }
 
 namespace UI { namespace ui {
@@ -3131,7 +2840,5 @@ using ::D2Common::Units::GetClassIdInline;
 void __fastcall SkillsAssStatExpireCallbackClearState(D2UnitStrc * pUnit, eD2States eState, D2StatListExStrc * nParam) {
     D2Common::DATATBLS::ItemStats::SetState(pUnit, eState, 0);
 }
-
-static void * keep_00468b20 = (0 ? (CmdSelectSkillHotkeySlot(*(int *)0), (void *)0) : (void *)0);
 
 } // namespace D2Client
