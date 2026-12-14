@@ -1244,6 +1244,10 @@ static void sProcessSkillAnimation(D2UnitStrc * pUnit) {
 
 // Called when a monster's skill/action animation completes (eAnimMode is one of the Skill1-3/attack/cast modes). Looks up the monster's base MonStats id and, with per-class special-case logic, decides the next animation mode. Skill1 (non-class-0x4e) snaps the unit's dynamic path to tile, restores velocity/path type and switches to Run. Otherwise it faces the confirmed target, and depending on the current anim mode and class id either: loops the current animation (returns without change for certain classes), transitions caster class 0x88 from Cast to Throw, fires special missiles for class 0x1f1 on GetHit (ExplodeOwnerMissile + SpawnRandomAttachedMissile), or transitions classes 0x193/0x194 into Attack2. Default fallthrough sets Neutral and re-inits the anim (InitAnimMode). No return; mutates unit anim state.
 static void sHandleSkillAnimEnd(D2UnitStrc * pUnit) {
+    if (!pUnit) {
+      return;
+    }
+
     if (D2Common::Units::GetType(pUnit) != UNIT_MONSTER) {
       return;
     }
