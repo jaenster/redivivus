@@ -1061,8 +1061,9 @@ D2QuestLogStrc gQuestLog = {}; D2_GLOBAL_GUARD(gQuestLog, "gQuestLog");
 
 namespace D2Client::UI::QuestLog {
 
-// Sets the quest log's active act (its argument arrives in eax). Unreferenced in 1.14d.
-static void SetQuestLogActiveAct(uint32_t nActiveAct) {
+// Sets the quest log's active act. Every store to it goes through here; the
+// out-of-line copy (argument in eax) has no caller in 1.14d.
+static inline void SetQuestLogActiveAct(uint32_t nActiveAct) {
     gQuestLog.nQuestLogActiveAct = nActiveAct;
 }
 
@@ -1399,7 +1400,7 @@ static void sSetActiveAct(int32_t nActIndex) {
         }
     }
 
-    gQuestLog.nQuestLogActiveAct = -1;
+    SetQuestLogActiveAct(-1);
     gQuestLog.nQuestLogSelectedIcon = -1;
     for (int i = 0; i < (int)(sizeof(gQuestLog.aQuestLogIconLastTick) / sizeof(gQuestLog.aQuestLogIconLastTick[0])); i++) {
       gQuestLog.aQuestLogIconLastTick[i] = gQuestLog.aQuestLogIconFrame[i] = 0;
@@ -1438,7 +1439,7 @@ void __stdcall SetActiveActFromPlayerRoom() {
     gQuestLog.aQuestLogIconLastTick[4] = 0;
     gQuestLog.aQuestLogIconFrame[5] = 0;
     gQuestLog.aQuestLogIconLastTick[5] = 0;
-    gQuestLog.nQuestLogActiveAct = -1;
+    SetQuestLogActiveAct(-1);
     gQuestLog.nQuestLogSelectedIcon = -1;
 }
 
@@ -2061,7 +2062,7 @@ void __fastcall HandleQuestStatePacket(uint32_t dwUnused, D2SCmdQuestAlertStrc *
           if (gQuestLog.bQuestLogButtonDown == '\0') {
             D2QuestLogInfoStrc* pQuestInfo = &gaQuestInfoTable[nQuestIndex];
             if ((uint32_t)pQuestInfo->nAct == gQuestLog.nQuestLogActiveAct_b) {
-              gQuestLog.nQuestLogActiveAct = (uint32_t)pQuestInfo->nQuestIndexInAct;
+              SetQuestLogActiveAct((uint32_t)pQuestInfo->nQuestIndexInAct);
             }
           }
         }
@@ -2242,7 +2243,7 @@ void __stdcall LoadQuestIconsForAct(int nActIndex, int32_t bResetSelection) {
     int nSlotIndex = 0;
     int nVisibleCount = 0;
     uint32_t nFallbackQuest = -1;
-    gQuestLog.nQuestLogActiveAct = -1;
+    SetQuestLogActiveAct(-1);
     if ((!Fog::D2CheckExpansionGame() || !GAME::Game::CheckExpansion()) && nActIndex == 4) {
       return;
     }
@@ -2257,7 +2258,7 @@ void __stdcall LoadQuestIconsForAct(int nActIndex, int32_t bResetSelection) {
 
     uint32_t nSelectedQuest = gQuestLogSelectedQuestByAct[nActIndex];
     if (nSelectedQuest != -1) {
-      gQuestLog.nQuestLogActiveAct = nSelectedQuest;
+      SetQuestLogActiveAct(nSelectedQuest);
       if (bResetSelection) {
         gQuestLogSelectedQuestByAct[0] = -1;
         gQuestLogSelectedQuestByAct[1] = -1;
@@ -2281,7 +2282,7 @@ void __stdcall LoadQuestIconsForAct(int nActIndex, int32_t bResetSelection) {
         sPopulateQuestEntry(&sQuestEntry);
         if (sQuestEntry.bStepAdvanced || !sQuestEntry.nDisplayState) {
           nSlotIndex = 0x29;
-          gQuestLog.nQuestLogActiveAct = sQuestEntry.nQuestTableIndex;
+          SetQuestLogActiveAct(sQuestEntry.nQuestTableIndex);
         }
         if (sQuestEntry.nDisplayState == 1 || sQuestEntry.nDisplayState == 2 || sQuestEntry.nDisplayState == 3) {
           if (sQuestEntry.nDisplayState != 2 && sQuestEntry.nDisplayState != 1 && nFallbackQuest == -1) {
@@ -2306,7 +2307,7 @@ void __stdcall LoadQuestIconsForAct(int nActIndex, int32_t bResetSelection) {
         nSelectedQuest = nFallbackQuest;
       }
       if (nSelectedQuest != -1) {
-        gQuestLog.nQuestLogActiveAct = nSelectedQuest;
+        SetQuestLogActiveAct(nSelectedQuest);
       }
     }
     if (bResetSelection) {
@@ -2829,7 +2830,7 @@ void __stdcall OnMouseUp(D2UIMouseMsgStrc * pMsg) {
           bHitIcon = sHitTestQuestIcon(nPanelRelX, nPanelRelY);
           if (bHitIcon == gQuestLog.nQuestLogSelectedIcon) {
             gQuestLog.aQuestLogSelectedQuestByAct[gQuestLog.nQuestLogActiveAct_b] = bHitIcon;
-            gQuestLog.nQuestLogActiveAct = bHitIcon;
+            SetQuestLogActiveAct(bHitIcon);
           }
         } else {
           if (gQuestLog.bQuestLogCloseBtnPressed == '\x01' && nPanelRelX >= 0xe6 && nPanelRelX <= 0x103 && nPanelRelY >= 0x187 && nPanelRelY <= 0x1a7 && gQuestLog.nQuestLogActiveAct != -1) {
@@ -2898,6 +2899,5 @@ void __stdcall QUESTLOG_ClearOpenState1() {
 }
 #endif
 
-static void * keep_004a18e0 = (0 ? (SetQuestLogActiveAct(*(uint32_t *)0), (void *)0) : (void *)0);
 
 } // namespace D2Client::UI::QuestLog
