@@ -162,7 +162,7 @@ static BOOL __stdcall sAttachToUnit(::SGAMEDATA * pGame, D2QuestDataStrc * pQues
     return 1;
 }
 
-using ::D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline;
+using ::D2Common::DATATBLS::MonsterTbls::MonStatsGetLine;
 
 // 1.14d mac: 0021326f
 inline D2QuestDataStrc * __fastcall GetQuestDataByQuestNoInternal(::SGAMEDATA * pGame, eD2QuestsInternal eQuestNoInternal) {
@@ -885,7 +885,7 @@ uint32_t __fastcall NpcWantsInteract(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
     }
 
     const int32_t nNpcClassId = UnitGetClass(pNpcUnit);
-    if (!D2Common::DATATBLS::MonsterTbls::MONSTATS_TestFlagInline(D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(nNpcClassId), TxtMonStatsField0x0c_ns::interact)) {
+    if (!D2Common::DATATBLS::MonsterTbls::MONSTATS_TestFlagInline(D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(nNpcClassId), TxtMonStatsField0x0c_ns::interact)) {
       return 0;
     }
 
@@ -1308,7 +1308,7 @@ void __fastcall CheckGoldenBirdDrop(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
       return;
     }
 
-    D2MonStatsTxt* pMonStatsTxt = TXT_MonStats_GetLineInline(UnitGetClass(pUnit));
+    D2MonStatsTxt* pMonStatsTxt = MonStatsGetLine(UnitGetClass(pUnit));
     if (pMonStatsTxt && pQuestData && pQuestData->bIsNotIntroduction == 1 && UnitGetClass(pUnit) != 0x197 && !(pMonStatsTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[6])) {
       A3Q5::CheckGoldenBirdDropConditions(pQuestData, pUnit);
     }

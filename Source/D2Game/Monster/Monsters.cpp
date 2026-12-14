@@ -860,7 +860,7 @@ int32_t __fastcall GetBossNo2(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
 // MonsterTbls.twin.inline.h gives: the lookup halts on a bad id, and VC8 then refuses plain inline.
 static D2_FORCEINLINE uint32_t MONSTER_TestMonStatsFlagInline(int32_t nClassId, TxtMonStatsField0x0c nFlag) {
     const uint32_t dwMask = Fog::BitBuffer::gadwBitMasks[nFlag & 7]; // steer-ok: the asm loads the mask before the record
-    const D2MonStatsTxt * pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(nClassId);
+    const D2MonStatsTxt * pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(nClassId);
     if (!pMonStatsTxt) {
       return 0;
     }

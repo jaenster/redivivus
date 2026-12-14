@@ -29,7 +29,7 @@ static D2_FORCEINLINE D2MonStats2Txt * TXT_MonStats_GetMonStats2Inline(int32_t n
 
 // The BaseId of a MonStats line; a class id without a line is its own base.
 static D2_FORCEINLINE int32_t TXT_MonStats_GetBaseIdInline(int32_t nClassId) {
-    D2MonStatsTxt* pMonStatsTxt = TXT_MonStats_GetLineInline(nClassId);
+    D2MonStatsTxt* pMonStatsTxt = MonStatsGetLine(nClassId);
     if (!pMonStatsTxt) {
       return nClassId;
     }

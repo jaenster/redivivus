@@ -621,7 +621,7 @@ static bool __stdcall sSpawnClone(::SGAMEDATA * pGame, D2AiGeneralStrc * pAiGene
 void __fastcall ExecuteAction(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiGeneralStrc * nParam, D2UnitStrc * pTarget, int nAction, D2MonsterAiCmdStrc * pClientSideData) {
     D2MonStatsTxt* pMonStats = nullptr;
     if (pUnit) {
-      pMonStats = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(UnitGetClass(pUnit));
+      pMonStats = D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(UnitGetClass(pUnit));
     }
 
     if (!pMonStats) {

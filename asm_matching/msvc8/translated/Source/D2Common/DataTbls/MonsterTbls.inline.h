@@ -29,15 +29,6 @@ inline D2MonStatsTxt * __fastcall MonStatsGetLine(int32_t nMonStatsId) {
 }
 #endif // D2_DEFINED_INLINE_00451f80
 
-// MonStatsGetLine as the game inlines it at its call sites.
-static inline D2MonStatsTxt * TXT_MonStats_GetLineInline(int32_t nMonStatsId) {
-    if (nMonStatsId >= 0 && nMonStatsId < ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
-      return ITEMS::Items::sgptDataTable->pTxtMonStats + nMonStatsId;
-    }
-
-    return nullptr;
-}
-
 __declspec(noinline) inline D2MonStats2Txt * __fastcall MonStatsGetMonStats2(int32_t nClassId) {
     if (nClassId >= 0 && nClassId < ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
       int nMonStats2Id;

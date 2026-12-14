@@ -1122,7 +1122,7 @@ void __stdcall BuildNpcItemTables(int32_t nNpcIndex) {
 void __stdcall InitAllNpcItemTables() {
     const int32_t nMonStatsCount = D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize;
     for (int32_t nMonIdx = 0; nMonIdx < nMonStatsCount; ++nMonIdx) {
-      if (D2Common::DATATBLS::MonsterTbls::MONSTATS_TestFlagInline(D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(nMonIdx), interact)) {
+      if (D2Common::DATATBLS::MonsterTbls::MONSTATS_TestFlagInline(D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(nMonIdx), interact)) {
         switch (nMonIdx) {
           case MonsterUnitHalbu:
             BuildNpcItemTables(12);

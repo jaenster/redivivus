@@ -1245,7 +1245,7 @@ D2UnitStrc * __fastcall FindUnitAtPositionByBaseId(uint32_t nUnused, D2RoomStrc 
       if (D2Common::Units::GetType(pUnitIter) != UNIT_MONSTER) {
         continue;
       }
-      D2MonStatsTxt* pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(UnitGetClass(pUnitIter));
+      D2MonStatsTxt* pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(UnitGetClass(pUnitIter));
       const int nBaseId = !pMonStatsTxt ? UnitGetClass(pUnitIter) : pMonStatsTxt->BaseId;
       // codegen-chosen: a dead test of the class id with two identical arms, as the original compiles it
       if (UnitGetClass(pUnitIter)) {

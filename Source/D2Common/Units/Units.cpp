@@ -1353,7 +1353,7 @@ static BOOL __stdcall sCanAnimModeUseVelocityModifier(eD2UnitType eUnitType, int
         pAnimModeEntry = gaPlayerAnimModeCheckTable + nAnimMode * 5;
         break;
       case UNIT_MONSTER:
-        if (DATATBLS::MonsterTbls::MONSTATS_TestFlagInline(DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(nClassId), npc)) {
+        if (DATATBLS::MonsterTbls::MONSTATS_TestFlagInline(DATATBLS::MonsterTbls::MonStatsGetLine(nClassId), npc)) {
           return IsWalkOrRunMode(nAnimMode);
         }
 

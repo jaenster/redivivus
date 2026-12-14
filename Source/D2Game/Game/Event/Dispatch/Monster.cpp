@@ -185,7 +185,7 @@ void __fastcall BarbFindItemSkill(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Uni
 // Clears uninterruptable state and resets to neutral on completion
 // The BaseId of a MonStats line as this function expands it; a class id without a line is its own base.
 static inline int32_t MONSTER_GetClassBaseIdInline(int32_t nClassId) {
-    const D2MonStatsTxt* pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(nClassId);
+    const D2MonStatsTxt* pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(nClassId);
     int32_t nBaseId;
     if (!pMonStatsTxt) {
       nBaseId = nClassId;
@@ -238,7 +238,7 @@ void __fastcall EndOfFrameAiDispatch(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     const eD2MonsterAnimMode eAnimMode = !pUnit ? eD2MonsterAnimMode_ns::Death : UnitGetMode(pUnit);
     const int32_t nClassBaseId = D2Common::Units::GetType(pUnit) == UNIT_MONSTER ? MONSTER_GetClassBaseIdInline(UnitGetClass(pUnit)) : -1;
     const int32_t nBaseId = D2Common::DATATBLS::MonsterTbls::CheckClassId(nClassBaseId);
-    const D2MonStatsTxt* pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(nClassBaseId);
+    const D2MonStatsTxt* pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(nClassBaseId);
     if (pMonStatsTxt->SplEndGeneric) {
       if (nBaseId == MonsterUnitCarrionBird1) {
         if (eAnimMode == eD2MonsterAnimMode_ns::Skill1) {

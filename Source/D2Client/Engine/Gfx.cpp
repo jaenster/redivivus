@@ -1191,7 +1191,7 @@ static uint8_t sGetUnitHealthBarColor(D2UnitStrc * pUnit) {
       return gbHealthBarColorGreen;
     }
 
-    D2MonStatsTxt* pMonStats = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(nClassId);
+    D2MonStatsTxt* pMonStats = D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(nClassId);
     if (pMonStats->aFlagBytes[1] & Fog::BitBuffer::gadwBitMasks[1]) {
       return gbHealthBarColorBlue;
     }
@@ -1505,18 +1505,18 @@ static void __stdcall sBuildMonsterCofPath(uint32_t nModeId, LPSTR szOutputPath,
 }; D2_STATIC_GUARD(gnMonsterCofPathBuildTotalItems, "D2Client::Engine::Gfx::sBuildMonsterCofPath::gnMonsterCofPathBuildTotalItems");
     static uint32_t gnMonsterCofPathCount = 0x1; D2_STATIC_GUARD(gnMonsterCofPathCount, "D2Client::Engine::Gfx::sBuildMonsterCofPath::gnMonsterCofPathCount");
 
-    if (!D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(nMonsterClassId)) {
+    if (!D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(nMonsterClassId)) {
       return;
     }
 
-    int nMonStatsExId = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(nMonsterClassId)->MonStatsEx;
+    int nMonStatsExId = D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(nMonsterClassId)->MonStatsEx;
     D2MonStats2Txt* pMonStatsEx = nMonStatsExId >= 0 && nMonStatsExId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsExSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStatsEx + nMonStatsExId : nullptr;
     if (!pMonStatsEx) {
       return;
     }
 
     char szRawMonCode[4];
-    memcpy(szRawMonCode, D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(nMonsterClassId)->Code, sizeof(szRawMonCode));
+    memcpy(szRawMonCode, D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(nMonsterClassId)->Code, sizeof(szRawMonCode));
     D2MonModeTxt* pMonMode = D2Common::DATATBLS::TokTbls::TxtGetMonModeLine(nModeId, 1);
     if (!pMonMode) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0xe86);

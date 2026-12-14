@@ -1903,7 +1903,7 @@ int32_t __fastcall ProcessCastFromPacket(D2UnitStrc * pUnit, int * pnCastArgs) {
     D2MonStatsTxt* pMonStatsTxt = nullptr;
     const eD2UnitType eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_MONSTER) {
-      pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(UnitGetClass(pUnit));
+      pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(UnitGetClass(pUnit));
     } else if (eUnitType == UNIT_PLAYER) {
       pMonStatsTxt = nullptr;
     }

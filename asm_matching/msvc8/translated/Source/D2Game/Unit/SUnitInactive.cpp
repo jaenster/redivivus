@@ -417,7 +417,7 @@ static inline D2InactiveUnitListStrc * __stdcall sAllocInactiveListForRoom(::SGA
     return sAllocOrFindInactiveList(pGame, nAct, sRoomCoords.dwYStart, bCreate, sRoomCoords.dwXStart);
 }
 
-using ::D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline;
+using ::D2Common::DATATBLS::MonsterTbls::MonStatsGetLine;
 
 static inline int GetMonBaseIdInline(int nMonsterId) {
     if (nMonsterId >= 0 && nMonsterId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
@@ -441,7 +441,7 @@ static inline uint8_t GetComponent10Inline(D2UnitStrc * pUnit) {
 // Restores a monster's AI/quest state when re-activating it from an inactive (saved/persisted) record. Reads the MonStats line by pnParam[1]; for NPC/interact/inTown monsters (re)creates AI command 10 and seeds its args from the inactive record's nAiArgument/nAiArgument2, and transfers the saved map-AI file via DRLGPRESET_TakeFileFromDrlgMap. Special-cases certain class ids (0x10b/0xf3, super-unique boss flag, plus BaseId 0x44/0x21f via SetAiArgument, and 0x137/0x138 byte fields) to re-apply per-monster AI arguments, and patches monster state flags when the AI-argument pointer equals the DEADEAD sentinel. pnParam is the monster D2UnitStrc.
 static void __stdcall sRestoreMonsterStateFromInactive(::SGAMEDATA * pGame, D2InactiveMonsterRecordStrc * pInactiveMonRec, D2UnitStrc * pUnit) {
     const int nClassId = UnitGetClass(pUnit);
-    D2MonStatsTxt* pMonStatsTxt = TXT_MonStats_GetLineInline(nClassId);
+    D2MonStatsTxt* pMonStatsTxt = MonStatsGetLine(nClassId);
     if (Fog::BitBuffer::gadwBitMasks[1] & (uint32_t)pMonStatsTxt->aFlagBytes[1] || Fog::BitBuffer::gadwBitMasks[0] & (uint32_t)pMonStatsTxt->aFlagBytes[1] || Fog::BitBuffer::gadwBitMasks[2] & (uint32_t)pMonStatsTxt->aFlagBytes[1]) {
       D2MonsterAiCmdStrc* pAiCmd = Ai::AiGeneral::CreateCmdIfNotExists(pGame, pUnit, 10, 0);
       if (pAiCmd) {
@@ -506,7 +506,7 @@ static void __stdcall sRestoreMonsterStateFromInactive(::SGAMEDATA * pGame, D2In
 // Serializes a monster's transient state into an inactive-unit save record (nParam1 = destination record, pnParam = the D2UnitStrc). Writes a DEADEAD death marker + state flag masks when the corresponding mode flags are set, persists NPC/interact AI command args and any preset map-AI file reference, and stores special-case AI arguments for certain monster base ids (0x44, 0x21f) and class ids (0x10b, 0xf3). For super-unique boss types (0x137/0x138) saves a byte from the monster's extra data, else zeroes the saved arg field. Uses register-passed params (EDI/EBX/EAX).
 static void sSaveMonsterStateToInactive(D2InactiveMonsterRecordStrc * pInactiveMonsterRecord, ::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     const int nClassId = UnitGetClass(pUnit);
-    D2MonStatsTxt* pMonStatsTxt = TXT_MonStats_GetLineInline(nClassId);
+    D2MonStatsTxt* pMonStatsTxt = MonStatsGetLine(nClassId);
     if (D2Common::Units::CheckFlags(pUnit, UNITFLAG_NOXP)) {
       pInactiveMonsterRecord->nAiArgument = gpInactiveMonsterStateFlagSentinel;
       pInactiveMonsterRecord->nAiArgument2 |= gnMonsterStateFlagMask1;
@@ -725,7 +725,7 @@ static void __stdcall sRoomInitMonsters(::SGAMEDATA * pGame, D2RoomStrc * pRoom)
         if (nTypeFlags & 0x400 && (nTypeFlags & 0x100 || nTypeFlags & 0x80)) {
           goto free_record;
         }
-        if (D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(nClassId)->aFlagBytes[TxtMonStatsField0x0c_ns::flying >> 3] & Fog::BitBuffer::gadwBitMasks[TxtMonStatsField0x0c_ns::flying & 7]) {
+        if (D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(nClassId)->aFlagBytes[TxtMonStatsField0x0c_ns::flying >> 3] & Fog::BitBuffer::gadwBitMasks[TxtMonStatsField0x0c_ns::flying & 7]) {
           nSpawnFlags |= 0x80;
         }
 

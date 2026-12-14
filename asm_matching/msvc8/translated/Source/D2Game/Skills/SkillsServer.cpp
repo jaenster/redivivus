@@ -2772,10 +2772,10 @@ BOOL __fastcall ForceAttackTarget(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Uni
     }
 }
 
-using ::D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline;
+using ::D2Common::DATATBLS::MonsterTbls::MonStatsGetLine;
 
 static inline int GetMonBaseIdInline(int nMonsterId) {
-    D2MonStatsTxt* pMonStatsTxt = TXT_MonStats_GetLineInline(nMonsterId);
+    D2MonStatsTxt* pMonStatsTxt = MonStatsGetLine(nMonsterId);
     if (pMonStatsTxt) {
       return pMonStatsTxt->BaseId;
     }

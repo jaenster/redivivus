@@ -523,7 +523,7 @@ int32_t __fastcall MonRegionRollRandomMonsterType(::SGAMEDATA * pGame, D2Monster
       D2LevelsTxt* pLevelsTxt = D2Common::DATATBLS::LvlTbls::LevelsGetLine(pMonsterRegion->eLevelId);
       if (pLevelsTxt->nValidUMonCount) {
         const int32_t nMonsterId = pLevelsTxt->umon[D2Common::Seed::RandomRandomNumberSelector(pSeed, (uint8_t)pLevelsTxt->nValidUMonCount)];
-        *ppMonStatLine = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(nMonsterId);
+        *ppMonStatLine = D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(nMonsterId);
         return nMonsterId;
       }
 
@@ -548,14 +548,14 @@ int32_t __fastcall MonRegionRollRandomMonsterType(::SGAMEDATA * pGame, D2Monster
     }
 
     short nMonsterId = pMonData->nClassId;
-    D2MonStatsTxt* pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(nMonsterId);
+    D2MonStatsTxt* pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(nMonsterId);
     if (pMonStatsTxt && pMonStatsTxt->spawn >= 0 && pMonStatsTxt->aFlagBytes[2] & (uint8_t)Fog::BitBuffer::gadwBitMasks[7]) {
       if ((int)(D2_SeedRoll(pSeed) % 100) > byBaseClassChance) {
         nMonsterId = pMonStatsTxt->spawn;
       }
     }
 
-    *ppMonStatLine = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(nMonsterId);
+    *ppMonStatLine = D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(nMonsterId);
     return nMonsterId;
 }
 

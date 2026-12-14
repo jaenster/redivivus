@@ -464,7 +464,7 @@ void __stdcall BuildCofPath(D2UnitStrc * pUnit, uint32_t nPlrClass, uint32_t nIt
         char szWeapon[4];
         char szType[4];
         char szMode[4];
-        D2MonStatsTxt* pMonStatsTxt = DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(nPlrClass);
+        D2MonStatsTxt* pMonStatsTxt = DATATBLS::MonsterTbls::MonStatsGetLine(nPlrClass);
         if (!pMonStatsTxt) {
           return;
         }

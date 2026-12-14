@@ -521,7 +521,7 @@ int32_t __stdcall GetStatValueForDisplay(int32_t nUnit) {
     }
 
     int nMonStatsId = GAME::Select::GetConstant13X();
-    D2MonStatsTxt* pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(nMonStatsId);
+    D2MonStatsTxt* pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(nMonStatsId);
     if (!pMonStatsTxt) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x193);
       exit(-1);

@@ -89,7 +89,7 @@ static void __stdcall sPopulateMonsterTypes(D2SeedStrc * pSeed, BOOL bIsNotNorma
       short nMonClassId = aMonIdPool[nPick];
       if (!i && pTxtLevels->rangedspawn) {
         for (int nTry = 0; nTry < 20; ++nTry) {
-          if (MONREGION_TestMonStatsFlag(D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(nMonClassId), rangedtype)) {
+          if (MONREGION_TestMonStatsFlag(D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(nMonClassId), rangedtype)) {
             break;
           }
 
@@ -103,7 +103,7 @@ static void __stdcall sPopulateMonsterTypes(D2SeedStrc * pSeed, BOOL bIsNotNorma
         memmove(&aMonIdPool[nPick], &aMonIdPool[nPick + 1], (nAvailable - nPick) * sizeof(aMonIdPool[0]));
       }
 
-      D2MonStatsTxt* pMonStats = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(nMonClassId);
+      D2MonStatsTxt* pMonStats = D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(nMonClassId);
       if (MONREGION_TestMonStatsFlag(pMonStats, isSpawn)) {
         pMonField->nClassId = nMonClassId;
         pMonField->nRarity = pMonStats->Rarity;

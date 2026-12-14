@@ -110,7 +110,7 @@ static void __fastcall OnCreateAttachQuests(D2UnknownCreateMonsterStrc * pQuestE
     ::SGAMEDATA* pGame = pQuestEventArg->pGame;
     D2RoomStrc* pRoom = pQuestEventArg->pRoom;
     int32_t nClassId = pQuestEventArg->nClassId;
-    D2MonStatsTxt* pMonStats = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(nClassId);
+    D2MonStatsTxt* pMonStats = D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(nClassId);
     int32_t nBaseId;
     if (!pMonStats) {
       nBaseId = nClassId;

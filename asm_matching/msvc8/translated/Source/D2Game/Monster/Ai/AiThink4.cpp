@@ -1540,7 +1540,7 @@ void __fastcall ThinkSpecialMounting(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
       return;
     }
 
-    D2MonStatsTxt* pMountMonStats[2] = { D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(492), D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(493) };
+    D2MonStatsTxt* pMountMonStats[2] = { D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(492), D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(493) };
     D2SeedStrc* pSeed = &pUnit->sSeed;
     if (nDistance > 24 || UnitIsDead(pOwner) || D2Common::Stats::StatsEx::StatsGetAlignment(pOwner) || !pAiGeneral->nArgs[1]) {
       CastSkillAtRandomOffset(pUnit, pMountMonStats[0]->aip[1][pGame->nDifficulty], pMountMonStats[0]->aSkill[0], pMountMonStats[0]->aSkMode[0]);
@@ -1584,10 +1584,10 @@ void __fastcall ThinkImp(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc 
     D2AiGeneralStrc* pAiGeneral = pAiParam->pMonsterAiGeneral;
     D2MonStatsTxt* pMonStats = pAiParam->pMonStats;
     D2MonStatsTxt* apImpMonStats[4] = {
-      D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(MonsterUnitImp1),
-      D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(MonsterUnitImp2),
-      D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(MonsterUnitImp3),
-      D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(MonsterUnitImp4),
+      D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(MonsterUnitImp1),
+      D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(MonsterUnitImp2),
+      D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(MonsterUnitImp3),
+      D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(MonsterUnitImp4),
     };
     if (pAiGeneral->nArgs[0] != -1 && !D2Common::Stats::StatsEx::StatsGetAlignment(pUnit)) {
       // codegen-chosen: the summoner GUID as its own temporary
@@ -2533,7 +2533,7 @@ void __fastcall ThinkNecroPet(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParam
 // Hireling (merc) AI: chooses and casts a skill from the hireling's level-appropriate Hireling.txt row. Validates nMonStatIdx against MonStats table. Looks up the row via GetHirelingText (expansion, type, merc level), then for each of up to 6 listed skills computes a weighted chance (defaultchance + per-level-diff scaling), skipping skills the unit lacks, aura skills whose state is already active, and Inferno when the target is out of range. Rolls the merc seed (*pnParam) modulo the cumulative chance and selects the matching skill; casts it via UnitCastSkill (or SelectSkill for flagged skills). If no weighted skill fires, falls back by MonStat id to a default skill cast, melee approach (CalledOnEndAiFunction1) when in range, or PlanNextAiMove otherwise.
 // 1.14d mac: 002a244d
 void __fastcall HirelingSelectAndCastSkill(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nMonStatIdx, int nHirelingType, D2UnitStrc * pUnit2, D2SeedStrc * pSeed) {
-    D2MonStatsTxt* pMonStats = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(nMonStatIdx);
+    D2MonStatsTxt* pMonStats = D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(nMonStatIdx);
     if (!pMonStats) {
       return;
     }
