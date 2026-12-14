@@ -5798,12 +5798,6 @@ static void __stdcall sRemoveItemsFromCube(::SGAMEDATA * pGame, D2UnitStrc * pCu
     }
 }
 
-// 1.14d mac: 001b8e66
-void __stdcall RemoveItemsFromCubeHaltTail(int nLine) {
-    Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), nLine);
-    exit(-1);
-}
-
 // Server handler: drops an item (located by GUID) from the player onto the ground. Validates the item is in GetHit mode (held by player), finds a nearby free tile via FindBestSpotToSpawnItem, calls DropItem to place it in the world, frees the player's inventory slot, sets ITEMFLAG_RELOAD if socketed, clears ITEMFLAG_DISABLED, and removes Horadric Cube contents via sRemoveItemsFromCube.
 // @sourcefile .\ITEMS\ItemMode.cpp
 void __fastcall DropItemFromPlayer(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD nItemGUID) {

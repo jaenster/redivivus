@@ -5364,7 +5364,6 @@
         "UnitGetClient",
         "SendRemoveItemFromContainer",
         "RemoveItem",
-        "RemoveItemsFromCubeHaltTail",
         "GetInventoryRecordId",
         "GetYPos",
         "GetXPos",
@@ -5420,30 +5419,6 @@
         [
           "pUnit2",
           "EBX:4"
-        ]
-      ]
-    },
-    {
-      "name": "RemoveItemsFromCubeHaltTail",
-      "address": "00563864",
-      "lines": [
-        {
-          "line": 1,
-          "address": "00563864"
-        }
-      ],
-      "namespace": "D2Game::ITEMS::ItemMode",
-      "calledFunctions": [
-        "RemoveItemsFromCubeHaltTail",
-        "GetInstructionPointer",
-        "UnrecoverableInternalErrorHalt",
-        "exit"
-      ],
-      "dh": "4a243c5c",
-      "paramStorage": [
-        [
-          "nLine",
-          "Stack[0x0]:4"
         ]
       ]
     },
