@@ -2,6 +2,8 @@
 
 #include "Source/Bnclient/Bnet.h"
 #include "Source/Bnclient/BnclientRoot.h"
+#include "Source/Bnclient/BnMessQueue.h"
+#include "Source/Bnclient/Debug.h"
 #include "Source/Storm/Storm.h"
 #include "Source/Bnclient/Bnclient.globals.h"
 #include "Source/D2Headers/d2_platform.h"
@@ -10,6 +12,18 @@
 
 
 static _RTL_CRITICAL_SECTION gBnetLogCritSect = {}; D2_STATIC_GUARD(gBnetLogCritSect, "gBnetLogCritSect");
+
+namespace Bnclient::Debug {
+
+// 1.14d mac: 0005aacf
+void __fastcall SetLoggingFlag(D2IniConfigStrc * nLoggingFlag) {
+    // Static local variables (originally global data)
+    static D2IniConfigStrc * g_nDebugLoggingFlag; D2_STATIC_GUARD_BSS(g_nDebugLoggingFlag, "Bnclient::Debug::SetLoggingFlag::g_nDebugLoggingFlag");
+
+    g_nDebugLoggingFlag = nLoggingFlag;
+}
+
+} // namespace Bnclient::Debug
 
 namespace Bnclient::Bnet {
 

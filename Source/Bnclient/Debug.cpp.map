@@ -70,30 +70,6 @@
           "Stack[0x4]:4"
         ]
       ]
-    },
-    {
-      "name": "SetLoggingFlag",
-      "address": "00518bc0",
-      "lines": [
-        {
-          "line": 1,
-          "address": "00518bc0"
-        }
-      ],
-      "namespace": "Bnclient::Debug",
-      "calledFunctions": [
-        "SetLoggingFlag"
-      ],
-      "usedTypes": [
-        "D2IniConfigStrc"
-      ],
-      "dh": "acbfde5d",
-      "paramStorage": [
-        [
-          "nLoggingFlag",
-          "ECX:4"
-        ]
-      ]
     }
   ]
 }

@@ -21,12 +21,4 @@ void __thiscall LogFormattedMessage(void * pThis, char * szMessage) {
     Storm::Source::SLog::SLogWrite(*(uint32_t*)pThis, szMessage);
 }
 
-// 1.14d mac: 0005aacf
-void __fastcall SetLoggingFlag(D2IniConfigStrc * nLoggingFlag) {
-    // Static local variables (originally global data)
-    static D2IniConfigStrc * g_nDebugLoggingFlag; D2_STATIC_GUARD_BSS(g_nDebugLoggingFlag, "Bnclient::Debug::SetLoggingFlag::g_nDebugLoggingFlag");
-
-    g_nDebugLoggingFlag = nLoggingFlag;
-}
-
 } // namespace Bnclient::Debug
