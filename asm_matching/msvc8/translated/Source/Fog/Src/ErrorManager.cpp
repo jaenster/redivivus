@@ -618,6 +618,10 @@ int __fastcall Unknown4(intptr_t pBase) {
     return *(int*)(pBase + 0x808);
 }
 
+int32_t __fastcall CalcBufferOffset(int32_t pThis, int, int32_t nBufferOffset) {
+    return nBufferOffset * 0x400 + 0x80c + pThis;
+}
+
 }}} // namespace Fog::Source::SFile
 namespace Fog { namespace Src { namespace ErrorManager {
 

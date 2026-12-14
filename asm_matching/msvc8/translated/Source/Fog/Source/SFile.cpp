@@ -16,10 +16,6 @@ static double gdFogJulianDaysPerYear = 365.25; D2_STATIC_GUARD(gdFogJulianDaysPe
 static double gdFogJulianDaysPerMonth = 30.6001000000000; D2_STATIC_GUARD(gdFogJulianDaysPerMonth, "gdFogJulianDaysPerMonth");
 namespace Fog { namespace Source { namespace SFile {
 
-int32_t __fastcall CalcBufferOffset(int32_t pThis, int, int32_t nBufferOffset) {
-    return nBufferOffset * 0x400 + 0x80c + pThis;
-}
-
 char * ErrorManagerSprintfToBuffer(char * szText1, char * szText2, ...) {
     va_list __va;
     va_start(__va, szText2);

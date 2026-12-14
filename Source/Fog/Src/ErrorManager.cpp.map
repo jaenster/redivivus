@@ -835,6 +835,34 @@
       ]
     },
     {
+      "name": "CalcBufferOffset",
+      "address": "004072a0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004072a0"
+        }
+      ],
+      "namespace": "Fog::Source::SFile",
+      "calledFunctions": [
+        "CalcBufferOffset"
+      ],
+      "usedTypes": [
+        "int32_t"
+      ],
+      "dh": "72e1a0a2",
+      "paramStorage": [
+        [
+          "pThis",
+          "ECX:4"
+        ],
+        [
+          "nBufferOffset",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
       "name": "Unknown5",
       "address": "004072c0",
       "lines": [
