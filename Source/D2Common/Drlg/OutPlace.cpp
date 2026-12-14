@@ -1288,7 +1288,7 @@ static unsigned int gdwDrlgLevelPlacementFlags; D2_STATIC_GUARD_BSS(gdwDrlgLevel
 // nDirection = direction (0=South, 1=West, 2=North, 3=East),
 // pOutCoords = output rect {x, y, w, h} (its size is read, its position written).
 // Adjusts position by +/-16 or +/-8 based on sub-variant.
-// UNREFERENCED - likely dead code or cut from final build.
+// Expanded at every call site; the out-of-line copy is unreferenced in 1.14d.
 // 1.14d mac: 0015b242
 static D2_INLINE void __stdcall sCalcEdgeBorderCoords(D2DrlgCoordsStrc * pOutCoords, D2DrlgCoordsStrc * pLevelCoords, int32_t nVariant, int32_t nDirection) {
     switch (nDirection) {
@@ -1935,8 +1935,6 @@ void __fastcall SetWildernessLevelFlags(D2DrlgLevelStrc * pLevel, int nNodeOffse
       }
     }
 }
-
-static void * keep_00675de0 = (0 ? (sCalcEdgeBorderCoords(*(D2DrlgCoordsStrc * *)0, *(D2DrlgCoordsStrc * *)0, *(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
 
 } // namespace D2Common::Drlg
 
