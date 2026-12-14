@@ -349,7 +349,7 @@ set(D2_MODULE_D2Multi_UNITS
     Source/D2Multi/D2MultiRoot.cpp  # 0043cbe0, 1 run
     Source/D2Multi/Src/ChatDlg.cpp  # 0043cc30, 1 run
     Source/D2Multi/OOGUtilities.cpp  # 0043da50, 10 runs
-    Source/D2Multi/Src/ComCallback.cpp  # 00446b70, 3 runs
+    Source/D2Multi/Src/ComCallback.cpp  # 00446b70, 2 runs
 )
 
 # D2MCPClient -> Storm (import): 1.13d D2MCPClient import table: 2 symbol(s) from Storm; also in 1.13c, 1.10f
@@ -368,7 +368,7 @@ set(D2_MODULE_D2MCPClient_GENERATED ON)
 set(D2_MODULE_D2MCPClient_DATA "Source/globals/D2MCPClient.cpp")
 set(D2_MODULE_D2MCPClient_UNIT_ORDER "original-address")
 set(D2_MODULE_D2MCPClient_UNITS
-    Source/D2MCPClient/Src/McpConnect.cpp  # 00449ac0, 4 runs
+    Source/D2MCPClient/Src/McpConnect.cpp  # 00449ac0, 3 runs
     Source/D2MCPClient/Src/ToMCP.cpp  # 0044a170, 1 run
 )
 

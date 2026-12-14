@@ -742,6 +742,18 @@ static inline int CompareAccountNames(char * szUserName, char * szOtherUserName)
     return strcmp(szAccountName, COMCALLBACK_GetAccountName(szOtherUserName));
 }
 
+} // namespace D2Multi::ComCallback
+
+namespace D2MCPClient::McpConnect {
+
+BOOL __fastcall IncomingReturn2(char * pBytes, uint32_t nSize) {
+    return 1;
+}
+
+} // namespace D2MCPClient::McpConnect
+
+namespace D2Multi::ComCallback {
+
 // Adds or updates a channel user in gpChannelUserLinkedListHead sorted list. Allocates 0x48-byte node, copies username and raw BNet data. Updates existing entry if username matches.
 // 1.14d mac: 002d62e5
 void __fastcall AddOrUpdateChannelUser(char * szUsername, uint8_t * pbRawData) {
