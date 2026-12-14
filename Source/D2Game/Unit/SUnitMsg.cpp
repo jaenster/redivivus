@@ -1038,7 +1038,6 @@ void __fastcall SendInitUnitPacket(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Cl
     }
 }
 
-static void * keep_00570870 = (0 ? (PlayerBroadcastPartyInfo(*(::SGAMEDATA * *)0, *(D2UnitStrc * *)0), (void *)0) : (void *)0);
 static void * keep_00570a50 = (0 ? (PlayerSpendStatPointsOnStrength(*(D2UnitStrc * *)0, *(int32_t *)0), (void *)0) : (void *)0);
 static void * keep_00570b30 = (0 ? (PlayerSpendStatPointsOnDexterity(*(D2UnitStrc * *)0, *(int32_t *)0), (void *)0) : (void *)0);
 static void * keep_00570e10 = (0 ? (GetStateFlagWordCount(), (void *)0) : (void *)0);
