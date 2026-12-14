@@ -158,6 +158,12 @@ BOOL __fastcall Win32CloseHandle(HANDLE hObject) {
     return bResult;
 }
 
+// 1.14d mac: 002ef58c
+BOOL __fastcall ReadFileThunk(HANDLE hFile, LPVOID lpBuffer, DWORD nNumberOfBytesToRead, LPDWORD lpNumberOfBytesRead, LPOVERLAPPED lpOverlapped) {
+    BOOL bResult = ReadFile(hFile, lpBuffer, nNumberOfBytesToRead, lpNumberOfBytesRead, lpOverlapped);
+    return bResult;
+}
+
 // 1.14d mac: 002ef8fd
 BOOL __stdcall GetUseDirectCommand() {
     return D2Ini_bUseDirect;
