@@ -368,6 +368,11 @@ static RECT gWindowRect = {0}; D2_STATIC_GUARD(gWindowRect, "D2Win::D2GFX::SetVi
     return 1;
 }
 
+// JMP thunk
+void __stdcall ClearCachesThunk() {
+    ::D2gfx::D2GFX::ClearCaches();
+}
+
 }} // namespace D2Win::D2GFX
 namespace D2Win { namespace Src { namespace D2WinMain {
 
