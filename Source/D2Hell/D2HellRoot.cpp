@@ -3241,9 +3241,8 @@ int __fastcall StringLength(char * szText) {
     return nLength;
 }
 
-uint32_t __fastcall FogParseFieldValue(char * szText, char * * ppszCursor, int * pnOut) {
-    // Static local variables (originally global data)
-    static uint8_t gaCharTypeFlags[256] = {
+// The character classes of the helpers below: bit 0 is white space and bit 1 a decimal digit.
+static uint8_t gaCharTypeFlags[256] = {
     '\x00',
     '\x00',
     '\x00',
@@ -3500,28 +3499,22 @@ uint32_t __fastcall FogParseFieldValue(char * szText, char * * ppszCursor, int *
     '\x00',
     '\x00',
     '\x00'
-}; D2_STATIC_GUARD(gaCharTypeFlags, "D2Hell::FogParseFieldValue::gaCharTypeFlags");
+}; D2_STATIC_GUARD(gaCharTypeFlags, "D2Hell::gaCharTypeFlags");
 
-    bool uResult;
-    uint32_t bParsed;
-    char cCur = *szText;
-    if (!(gaCharTypeFlags[cCur] & 2)) {
-      bParsed = 0;
-    } else {
-      int iAccum;
-      iAccum = 0;
-      while (cCur != '\0' && gaCharTypeFlags[cCur] & 2) {
-        szText++;
-        iAccum = iAccum * 10 - 0x30 + (int)cCur;
-        cCur = *szText;
-      }
-
-      *pnOut = iAccum;
-      bParsed = 1;
+uint32_t __fastcall FogParseFieldValue(char * szText, char * * ppszCursor, int * pnOut) {
+    if (!(gaCharTypeFlags[*szText] & 2)) {
+      *ppszCursor = szText;
+      return 0;
     }
 
+    int nValue = 0;
+    while (*szText && (gaCharTypeFlags[*szText] & 2)) {
+      nValue = nValue * 10 + *szText++ - '0';
+    }
+
+    *pnOut = nValue;
     *ppszCursor = szText;
-    return bParsed;
+    return 1;
 }
 
 char * __fastcall FogFindCharInString(char * szText, char cSearchChar) {
