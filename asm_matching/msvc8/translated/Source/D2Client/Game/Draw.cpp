@@ -587,6 +587,4 @@ void __fastcall DShadowPass(D2GameViewStrc * pGameView) {
     }
 }
 
-static void * keep_004df4b0 = (0 ? (DrawShadowNode(*(D2GameViewStrc * *)0, *(D2Wall2DrawEntryStrc * *)0, *(uint32_t *)0), (void *)0) : (void *)0);
-
 }}} // namespace D2Client::GAME::Draw
