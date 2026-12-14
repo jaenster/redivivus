@@ -1975,6 +1975,4 @@ void __fastcall GenerateRandomString(char * szOutBuf, int32_t nLength) {
 static void * keep_00521b40 = (0 ? (GetTime32(*(__time32_t * *)0), (void *)0) : (void *)0);
 static void * keep_00522bb0 = (0 ? (GetTime32B(*(__time32_t * *)0), (void *)0) : (void *)0);
 
-static void * keep_00520a80 = (0 ? (IsValidStringTail(*(const char * *)0, *(uint32_t *)0, *(uint32_t *)0, *(uint32_t *)0), (void *)0) : (void *)0);
-
 } // namespace Bnclient::_net_sid
