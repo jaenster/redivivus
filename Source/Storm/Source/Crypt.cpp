@@ -29,7 +29,7 @@
 namespace Storm::Source::SSignature {
 
 
-// Rotates a word left. Expanded inline by the SHA-1 rounds; 1.14d also keeps an unreferenced out-of-line copy (keep_ below).
+// Rotates a word left. Expanded inline by the SHA-1 rounds; 1.14d also keeps an unreferenced out-of-line copy.
 inline uint32_t __fastcall SHA1Rotl(uint32_t nValue, int nBits) {
     return _rotl(nValue, nBits);
 }
@@ -131,7 +131,6 @@ void __fastcall Sha1Pump(uint32_t * pHashState, uint8_t * pBuffer) {
     pHashState[4] += nE;
 }
 
-static void * keep_00425720 = (0 ? (SHA1Rotl(*(uint32_t *)0, *(int *)0), (void *)0) : (void *)0);
 static void * keep_00425730 = (0 ? (SHA1Round1(*(uint32_t *)0, *(uint32_t * *)0, *(uint32_t *)0, *(uint32_t *)0, *(uint32_t * *)0, *(uint32_t * *)0), (void *)0) : (void *)0);
 static void * keep_00425770 = (0 ? (SHA1Round2(*(uint32_t *)0, *(uint32_t * *)0, *(uint32_t *)0, *(uint32_t *)0, *(uint32_t * *)0, *(uint32_t * *)0), (void *)0) : (void *)0);
 static void * keep_004257b0 = (0 ? (SHA1Round3(*(uint32_t *)0, *(uint32_t * *)0, *(uint32_t *)0, *(uint32_t *)0, *(uint32_t * *)0, *(uint32_t * *)0), (void *)0) : (void *)0);
