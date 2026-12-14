@@ -513,9 +513,9 @@ template<> ::CELLIST * TSHashTableReuse<CELLIST, HASHKEY_NONE, 0>::InternalNew(T
 }
 
 // Check load factor; if chain too long trigger a rehash of the CelList hash table
-// The link's next element, or 0 at the end; forced inline so MonitorFullness takes the link's address first.
-// codegen-chosen: forced-inline next-element read
-static D2_FORCEINLINE intptr_t CelCmpSlotLinkNext(TSLink<::CELLIST>* pLink) {
+// The link's next element, or 0 at the end; inline so MonitorFullness takes the link's address first.
+// codegen-chosen: inline next-element read
+static inline intptr_t CelCmpSlotLinkNext(TSLink<::CELLIST>* pLink) {
     const intptr_t nNext = pLink->m_next <= 0 ? 0 : pLink->m_next;
     return nNext;
 }
