@@ -97,7 +97,7 @@ static D2_INLINE int32_t sCalcSizeClassIndex(int32_t nSize) {
 }
 
 // The slot size of pool nPoolIndex (EAX): 16 bytes for pool 0, then 1 << (index + 4). Nothing in 1.14d calls it.
-static int32_t GetPoolBlockSize(int32_t nPoolIndex) {
+static inline int32_t GetPoolBlockSize(int32_t nPoolIndex) {
     if (!nPoolIndex) {
       return 0x10;
     }
@@ -723,12 +723,7 @@ int InitPoolSystem(D2PoolManagerStrc * * pPoolManager, char * szName, int32_t nM
     pNewManager->pBlocks = nullptr;
     for (int nPoolIndex = 0; nPoolIndex < nPoolCount; ++nPoolIndex) {
       InitializeCriticalSection(&pNewManager->pPools[nPoolIndex].pSync);
-      int nBlockSize;
-      if (nPoolIndex == 0) {
-        nBlockSize = 0x10;
-      } else {
-        nBlockSize = 1 << (nPoolIndex + 4);
-      }
+      int nBlockSize = GetPoolBlockSize(nPoolIndex);
       pNewManager->pPools[nPoolIndex].nBlockSize = nBlockSize;
       if (nBlockSize > 1000000 || (nBlockSize << 8) >= 0x40000) {
         nValue = 0x80000 / nBlockSize;
@@ -985,7 +980,6 @@ int32_t MEMORY_HookReturnsZeroB() {
 }
 #endif
 
-static void * keep_00409200 = (0 ? (GetPoolBlockSize(*(int32_t *)0), (void *)0) : (void *)0);
 static void * keep_004099c0 = (0 ? (GetPoolManagerOrGlobal(*(D2PoolManagerStrc * *)0), (void *)0) : (void *)0);
 
 } // namespace Fog::Memory
