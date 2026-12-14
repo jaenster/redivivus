@@ -2509,7 +2509,8 @@ static D2ChatDlgUnknown_0x10 * __stdcall sStoreChatMsg(int32_t nColor, int32_t n
 }
 
 // @sourcefile .\Src\ChatDlg.cpp
-static void sFreeChatMsgNode(void * * pChatNode) {
+// 0043e2e0 is the out-of-line copy, with no callers; ProcessPendingMessages expands it.
+static inline void sFreeChatMsgNode(void * * pChatNode) {
     if (!pChatNode) {
       return;
     }
@@ -2570,12 +2571,9 @@ void __stdcall ProcessPendingMessages() {
       }
       if (pMemoryToFree->pszText) {
         sAddMultiLineText(gpChatMessagesTextBox, 0, pMemoryToFree->pszText, pMemoryToFree->nColor);
-        if (pMemoryToFree->pszText) {
-          D2_FREE_AT(pMemoryToFree->pszText, ".\\Src\\ChatDlg.cpp", 0xc38);
-        }
       }
 
-      D2_FREE_AT(pMemoryToFree, ".\\Src\\ChatDlg.cpp", 0xc39);
+      sFreeChatMsgNode((void**)pMemoryToFree);
       D2Win::Src::D2WinTextBox::ScrollToLine(gpChatMessagesTextBox, 0);
     }
 }
@@ -5356,7 +5354,6 @@ void StaticInitGbChatLobbyInitialize() {
     gbChatLobbyInitialize = Storm::Source::SSTR::SStrHash("Game Time", 0, 0);
 }
 
-static void * keep_0043e2e0 = (0 ? (sFreeChatMsgNode(*(void * * *)0), (void *)0) : (void *)0);
 static void * keep_0043f8a0 = (0 ? (SafeDefaultChannel(*(char * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Multi::ChatDlg
