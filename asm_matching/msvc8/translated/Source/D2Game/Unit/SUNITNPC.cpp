@@ -2887,6 +2887,5 @@ int __fastcall UseMenu(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2QuestState pQ
     return 0;
 }
 
-static void * keep_00576320 = (0 ? (GetItemStorePage(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Game::UNIT::SUNITNPC
