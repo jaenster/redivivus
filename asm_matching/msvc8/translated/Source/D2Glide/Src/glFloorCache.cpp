@@ -120,8 +120,9 @@ static inline GlFloorCacheNodeStrc * PopActiveHead(GlFloorCacheStrc * pCache) {
     return pNode;
 }
 
-// Unlinks and returns the head of the free list, or NULL when it is empty. Unreferenced in 1.14d.
-static GlFloorCacheNodeStrc * PopFreeHead(GlFloorCacheStrc * pCache) {
+// Unlinks and returns the head of the free list, or NULL when it is empty.
+// 0050f540 is the out-of-line copy, with no callers; sAllocNode expands it.
+static inline GlFloorCacheNodeStrc * PopFreeHead(GlFloorCacheStrc * pCache) {
     GlFloorCacheNodeStrc* pNode = pCache->pFreeHead;
     if (!pNode) {
       return nullptr;
@@ -181,19 +182,8 @@ static int sAllocNode(GlFloorCacheStrc * pCache) {
       return 0;
     }
 
-    GlFloorCacheNodeStrc* pNode = pCache->pFreeHead;
+    GlFloorCacheNodeStrc* pNode = PopFreeHead(pCache);
     if (pNode) {
-      GlFloorCacheNodeStrc* pNextFree;
-      pNextFree = pNode->pNext;
-      pCache->pFreeHead = pNextFree;
-      if (pNextFree) {
-        pNextFree->pPrev = 0;
-      } else {
-        pCache->pFreeTail = 0;
-      }
-
-      pNode->pNext = 0;
-      pNode->pPrev = 0;
       if (!pCache->pActiveHead) {
         pCache->nUsedCount++;
         pCache->pActiveHead = pNode;
@@ -322,5 +312,4 @@ short __fastcall EnsureCapacity(GlFloorCacheStrc * pCache) {
     return (short int)nNodeIndex;
 }
 
-static void * keep_0050f540 = (0 ? (PopFreeHead(*(GlFloorCacheStrc * *)0), (void *)0) : (void *)0);
 }} // namespace D2Glide::glFloorCache
