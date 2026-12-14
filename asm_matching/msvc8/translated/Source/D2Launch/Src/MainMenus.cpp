@@ -9200,12 +9200,6 @@ void __stdcall UIMenuYouWereDisconnectedFromBattleNet() {
     ShowDisconnectMessage();
 }
 
-// 1.14d mac: 002bc46e
-BOOL __stdcall OnPressReturnToMainMenuAgainForBnetDisconnected2(D2ControlMsg * pControlMsg) {
-    UIMenuMainMenuAgain();
-    return 1;
-}
-
 // 1.14d mac: 002bc498
 void __stdcall ShowDisconnectMessage2() {
     char szField1[256];

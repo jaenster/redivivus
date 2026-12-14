@@ -5786,31 +5786,6 @@
       "dh": "f850afa7"
     },
     {
-      "name": "OnPressReturnToMainMenuAgainForBnetDisconnected2",
-      "address": "004371d0",
-      "lines": [
-        {
-          "line": 1,
-          "address": "004371d0"
-        }
-      ],
-      "namespace": "D2Launch::MainMenus",
-      "calledFunctions": [
-        "OnPressReturnToMainMenuAgainForBnetDisconnected2",
-        "UIMenuMainMenuAgain"
-      ],
-      "usedTypes": [
-        "D2ControlMsg"
-      ],
-      "dh": "e12a6226",
-      "paramStorage": [
-        [
-          "pControlMsg",
-          "Stack[0x4]:4"
-        ]
-      ]
-    },
-    {
       "name": "ShowDisconnectMessage2",
       "address": "004371e0",
       "lines": [

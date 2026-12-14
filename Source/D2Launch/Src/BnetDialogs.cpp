@@ -175,6 +175,12 @@ BOOL __stdcall OnPressShowDisconnectedFromBattleNet(D2ControlMsg * pControlMsg) 
     return 1;
 }
 
+// 1.14d mac: 002bc46e
+BOOL __stdcall OnPressReturnToMainMenuAgainForBnetDisconnected2(D2ControlMsg * pControlMsg) {
+    UIMenuMainMenuAgain();
+    return 1;
+}
+
 // 1.14d mac: 002bb344
 int __stdcall BnetConnectionPollCallback(int nFrameIndex) {
     BnetConnectionProgress();
