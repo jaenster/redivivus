@@ -2990,7 +2990,7 @@ static inline int __stdcall GetUnitSfxFlag(D2UnitStrc * pUnit) {
     return (uint32_t)pUnit->uSideData.pClientSide.bUnitSfx;
 }
 
-static void __stdcall sSetUnitSfx(uint8_t bParam, D2UnitStrc * pUnit) {
+static inline void __stdcall sSetUnitSfx(uint8_t bParam, D2UnitStrc * pUnit) {
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xc9a);
       exit(-1);
@@ -3002,7 +3002,7 @@ static void __stdcall sSetUnitSfx(uint8_t bParam, D2UnitStrc * pUnit) {
 // Returns pUnit's client-side nSfxMode (+0x74); halts (UnitSnd.cpp line 3237) on NULL.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 // 1.14d mac: 00129c3d
-static uint32_t __stdcall GetSfxMode(D2UnitStrc * pUnit) {
+static inline uint32_t __stdcall GetSfxMode(D2UnitStrc * pUnit) {
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xca5);
       exit(-1);
@@ -3011,7 +3011,7 @@ static uint32_t __stdcall GetSfxMode(D2UnitStrc * pUnit) {
     return pUnit->uSideData.pClientSide.nSfxMode;
 }
 
-static void __stdcall sSetSfxMode(uint32_t dwParam, D2UnitStrc * pUnit) {
+static inline void __stdcall sSetSfxMode(uint32_t dwParam, D2UnitStrc * pUnit) {
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xcb0);
       exit(-1);
@@ -3556,7 +3556,7 @@ void __fastcall UpdateUnitSfxOnModeChange(D2UnitStrc * pUnit) {
           }
         }
       }
-      if (GetUnitSfxFlag(pUnit) && nUnitMode == pUnit->uSideData.pClientSide.nSfxMode) {
+      if (GetUnitSfxFlag(pUnit) && nUnitMode == GetSfxMode(pUnit)) {
         return;
       }
 
@@ -3575,14 +3575,14 @@ void __fastcall UpdateUnitSfxOnModeChange(D2UnitStrc * pUnit) {
         bIsClass3b = TRUE;
       }
       if (pUnit->uSideData.pClientSide.bUnitSfx || bIsClass3b) {
-        eSpecialSound = sGetModeChangeSound(pUnit->uSideData.pClientSide.nSfxMode, pUnit, nUnitMode);
+        eSpecialSound = sGetModeChangeSound(GetSfxMode(pUnit), pUnit, nUnitMode);
         if (eSpecialSound != SOUND_NONE) {
           Sound::SoundPlaySound(eSpecialSound, pUnit, 0, 0, 0);
         }
       }
 
-      pUnit->uSideData.pClientSide.nSfxMode = nUnitMode;
-      pUnit->uSideData.pClientSide.bUnitSfx = 1;
+      sSetSfxMode(nUnitMode, pUnit);
+      sSetUnitSfx(1, pUnit);
       return;
     }
 
@@ -4529,9 +4529,6 @@ void __fastcall DispatchModeChangeSound(D2UnitStrc * pUnit, int32_t nAnimMode, i
     PlayAttackSound(pUnit, nAttackMode, 1);
 }
 
-static void * keep_004caaa0 = (0 ? (sSetUnitSfx(*(uint8_t *)0, *(D2UnitStrc * *)0), (void *)0) : (void *)0);
-static void * keep_004caad0 = (0 ? (GetSfxMode(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
-static void * keep_004cab00 = (0 ? (sSetSfxMode(*(uint32_t *)0, *(D2UnitStrc * *)0), (void *)0) : (void *)0);
 static void * keep_004cac00 = (0 ? (GetSfxStepTicks(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
 static void * keep_004caca0 = (0 ? (sSetHasActiveSound(*(D2UnitStrc * *)0, *(BOOL *)0), (void *)0) : (void *)0);
 static void * keep_004cb170 = (0 ? (GetNeutralSound(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
