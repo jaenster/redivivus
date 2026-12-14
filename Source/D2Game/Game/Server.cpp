@@ -3395,7 +3395,6 @@ void StaticInitFramesTimeBetweenFrames() {
     Frames_TimeBetweenFrames = (int)(1000 / Frames_PerSecond);
 }
 
-static void * keep_0052e260 = (0 ? (SendPendingSaveFile(*(::SGAMEDATA * *)0, *(D2ClientStrc * *)0), (void *)0) : (void *)0);
 static void * keep_0052d2e0 = (0 ? (FreeActDungeons(*(::SGAMEDATA * *)0), (void *)0) : (void *)0);
 static void * keep_0052f160 = (0 ? (GetUnitList(*(uint16_t *)0, *(D2Game_Line0x13af * *)0, *(uint32_t *)0), (void *)0) : (void *)0);
 
