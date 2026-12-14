@@ -1008,7 +1008,7 @@ static void __stdcall QServerCleanupUnitChain(D2UnitStrc * * pUnitHead, ::SGAMED
 }
 
 // NOTE: Callee-saved register params inferred (medium confidence): pRoomStrc (ESI): D2RoomStrc*, pGameStrc (EDI): SGAMEDATA*
-static void __stdcall PopulateRoom(::SGAMEDATA * pGameStrc, D2RoomStrc * pRoomStrc) {
+static inline void __stdcall PopulateRoom(::SGAMEDATA * pGameStrc, D2RoomStrc * pRoomStrc) {
     UNIT::SUnit::SpawnPresetUnitsForRoom(pGameStrc, pRoomStrc);
     UNIT::SUnitInactive::RoomInit(pGameStrc, pRoomStrc);
     Objects::PopulateRoomObjects(pGameStrc, pRoomStrc);
@@ -1019,10 +1019,7 @@ static void __stdcall PopulateRoom(::SGAMEDATA * pGameStrc, D2RoomStrc * pRoomSt
 void __fastcall SetSomeRoomFlags(::SGAMEDATA * pGame, D2RoomStrc * pRoom) {
     Monsters::Spawn::TrySpawnWanderingMonster(pGame, pRoom);
     if (!(pRoom->eFlags & 1)) {
-      UNIT::SUnit::SpawnPresetUnitsForRoom(pGame, pRoom);
-      UNIT::SUnitInactive::RoomInit(pGame, pRoom);
-      Objects::PopulateRoomObjects(pGame, pRoom);
-      Monsters::Spawn::SpawnRoomMonsters(pGame, pRoom);
+      PopulateRoom(pGame, pRoom);
       pRoom->eFlags |= 1;
       D2Common::DUNGEON::Dungeon::DrlgRoomSetUnitInactiveProcessed(pRoom, 1);
       return;
@@ -1055,10 +1052,7 @@ static void sInitNewRooms(::SGAMEDATA * pGame) {
         for (pRoomLoop = D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomFromAct(pAct); pRoomLoop; pRoomLoop = pRoomLoop->pDrlgRoomNext) {
           Monsters::Spawn::TrySpawnWanderingMonster(pGame, pRoomLoop);
           if (!(pRoomLoop->eFlags & 1)) {
-            UNIT::SUnit::SpawnPresetUnitsForRoom(pGame, pRoomLoop);
-            UNIT::SUnitInactive::RoomInit(pGame, pRoomLoop);
-            Objects::PopulateRoomObjects(pGame, pRoomLoop);
-            Monsters::Spawn::SpawnRoomMonsters(pGame, pRoomLoop);
+            PopulateRoom(pGame, pRoomLoop);
             pRoomLoop->eFlags |= 1;
             D2Common::DUNGEON::Dungeon::DrlgRoomSetUnitInactiveProcessed(pRoomLoop, 1);
           } else {
@@ -3412,7 +3406,6 @@ static void * keep_0052c7c0 = (0 ? (ClearGameToken(*(uint32_t *)0), (void *)0) :
 static void * keep_0052e260 = (0 ? (SendPendingSaveFile(*(::SGAMEDATA * *)0, *(D2ClientStrc * *)0), (void *)0) : (void *)0);
 static void * keep_0052d2e0 = (0 ? (FreeActDungeons(*(::SGAMEDATA * *)0), (void *)0) : (void *)0);
 static void * keep_0052d090 = (0 ? (QServerCleanupUnitChain(*(D2UnitStrc * * *)0, *(::SGAMEDATA * *)0), (void *)0) : (void *)0);
-static void * keep_0052d0c0 = (0 ? (PopulateRoom(*(::SGAMEDATA * *)0, *(D2RoomStrc * *)0), (void *)0) : (void *)0);
 static void * keep_0052f160 = (0 ? (GetUnitList(*(uint16_t *)0, *(D2Game_Line0x13af * *)0, *(uint32_t *)0), (void *)0) : (void *)0);
 
 } // namespace D2Game::GAME::Server
