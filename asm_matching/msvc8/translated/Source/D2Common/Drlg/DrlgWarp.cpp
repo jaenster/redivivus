@@ -195,7 +195,6 @@ namespace D2Common { namespace Drlg { namespace DrlgWarp {
 
 namespace D2Common { namespace Drlg { namespace DrlgRoom {
 
-static void * keep_0066af10 = (0 ? (GetWarpsIdInline(*(D2DrlgLevelStrc * *)0), (void *)0) : (void *)0);
 static void * keep_0066afb0 = (0 ? (sFindNthVisEntryForLevel(*(D2DrlgStrc * *)0, *(eD2LevelId *)0, *(eD2LevelId *)0, *(int *)0), (void *)0) : (void *)0);
 static void * keep_0066aff0 = (0 ? (FindRoomExWithWarpSlotInline(*(D2DrlgLevelStrc * *)0, *(int *)0), (void *)0) : (void *)0);
 
