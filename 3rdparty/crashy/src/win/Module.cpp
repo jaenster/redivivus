@@ -70,8 +70,9 @@ static uint32_t CheckPE32(short * nMagic) {
 #if defined(_WIN32)
 namespace Fog::_3rdparty::crashy {
 
-// Whether pDosHeader (ESI) is readable and carries the MZ signature. Nothing in 1.14d calls it.
-static bool CheckDosHeader(IMAGE_DOS_HEADER * pDosHeader) {
+// Whether pDosHeader is readable and carries the MZ signature. GetModuleDebugInfo expands it;
+// 00404760 is the copy the code generator keeps.
+inline bool CheckDosHeader(IMAGE_DOS_HEADER * pDosHeader) {
     if (IsBadReadPtr(pDosHeader, sizeof(IMAGE_DOS_HEADER))) {
       return false;
     }
@@ -82,8 +83,9 @@ static bool CheckDosHeader(IMAGE_DOS_HEADER * pDosHeader) {
     return true;
 }
 
-// Whether pNtHeader (ESI) is readable, carries the PE signature and has a known optional header. Nothing in 1.14d calls it.
-static bool CheckNtHeaders(IMAGE_NT_HEADERS32 * pNtHeader) {
+// Whether pNtHeader is readable, carries the PE signature and has a known optional header.
+// GetModuleDebugInfo expands it; 00404780 is the copy the code generator keeps.
+inline bool CheckNtHeaders(IMAGE_NT_HEADERS32 * pNtHeader) {
     if (IsBadReadPtr(pNtHeader, sizeof(pNtHeader->Signature))) {
       return false;
     }
@@ -232,44 +234,13 @@ static uint8_t __stdcall GetFirstDebugInfo(uint32_t nCount, uint8_t * nBaseAddre
 #if defined(_WIN32)
 namespace Fog::_3rdparty::crashy {
 
-// codegen-chosen: forced-inline twins of CheckDosHeader and CheckNtHeaders, which the
-// original expands into GetModuleDebugInfo with a return block of its own after each
-__forceinline bool DEBUG_IsValidDosHeaderInline(IMAGE_DOS_HEADER * pDosHeader) {
-    if (IsBadReadPtr(pDosHeader, sizeof(IMAGE_DOS_HEADER))) {
-      return false;
-    }
-    if (pDosHeader->e_magic != IMAGE_DOS_SIGNATURE) {
-      return false;
-    }
-    return true;
-}
-
-__forceinline bool DEBUG_IsValidNtHeadersInline(IMAGE_NT_HEADERS32 * pNtHeader) {
-    if (IsBadReadPtr(pNtHeader, sizeof(pNtHeader->Signature))) {
-      return false;
-    }
-    if (pNtHeader->Signature != IMAGE_NT_SIGNATURE) {
-      return false;
-    }
-    if (IsBadReadPtr(&pNtHeader->FileHeader, sizeof(pNtHeader->FileHeader))) {
-      return false;
-    }
-    if (IsBadReadPtr(&pNtHeader->OptionalHeader, pNtHeader->FileHeader.SizeOfOptionalHeader)) {
-      return false;
-    }
-    if (!CheckPE32((short*)&pNtHeader->OptionalHeader)) {
-      return false;
-    }
-    return true;
-}
-
 static uint8_t __stdcall GetModuleDebugInfo(D2FogDebugModuleEntryStrc * ppModuleBase, short * pModuleBase) {
     ppModuleBase->pImageBase = pModuleBase;
-    if (!DEBUG_IsValidDosHeaderInline((IMAGE_DOS_HEADER*)pModuleBase)) {
+    if (!CheckDosHeader((IMAGE_DOS_HEADER*)pModuleBase)) {
       return 0;
     }
     IMAGE_NT_HEADERS32* pNtHeader = (IMAGE_NT_HEADERS32*)((char*)pModuleBase + ((IMAGE_DOS_HEADER*)pModuleBase)->e_lfanew);
-    if (!DEBUG_IsValidNtHeadersInline(pNtHeader)) {
+    if (!CheckNtHeaders(pNtHeader)) {
       return 0;
     }
 
@@ -552,10 +523,6 @@ static void * keep_004046e0 = (0 ? (internal::GetPathLeaf(*(char * *)0), (void *
 
 #if defined(_WIN32)
 namespace Fog::_3rdparty::crashy {
-
-static void * keep_00404760 = (0 ? (CheckDosHeader(*(IMAGE_DOS_HEADER * *)0), (void *)0) : (void *)0);
-
-static void * keep_00404780 = (0 ? (CheckNtHeaders(*(IMAGE_NT_HEADERS32 * *)0), (void *)0) : (void *)0);
 
 static void * keep_00404860 = (0 ? (CopySignature(*(D2FogDebugModuleEntryStrc * *)0, *(CV_INFO_PDB20 * *)0), (void *)0) : (void *)0);
 
