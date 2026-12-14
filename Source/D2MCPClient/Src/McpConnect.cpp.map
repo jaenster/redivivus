@@ -22,31 +22,6 @@
       "dh": "2aad2aa2"
     },
     {
-      "name": "IncomingReturn",
-      "address": "0043f840",
-      "lines": [
-        {
-          "line": 1,
-          "address": "0043f840"
-        }
-      ],
-      "namespace": "D2MCPClient::McpConnect",
-      "calledFunctions": [
-        "IncomingReturn"
-      ],
-      "dh": "c145b905",
-      "paramStorage": [
-        [
-          "pBytes",
-          "ECX:4"
-        ],
-        [
-          "nSize",
-          "EDX:4"
-        ]
-      ]
-    },
-    {
       "name": "IncomingReturn2",
       "address": "004473f0",
       "lines": [

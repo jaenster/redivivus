@@ -3397,6 +3397,18 @@ void __stdcall FreePlayerNameList() {
     gpChatPlayerNameListHead = 0;
 }
 
+} // namespace D2Multi::ChatDlg
+
+namespace D2MCPClient::McpConnect {
+
+BOOL __fastcall IncomingReturn(char * pBytes, uint32_t nSize) {
+    return 1;
+}
+
+} // namespace D2MCPClient::McpConnect
+
+namespace D2Multi::ChatDlg {
+
 // 1.14d mac: 002d1f3f
 int __stdcall CancelGameCreate() {
     D2MCPClient::McpConnect::SendCancelGameCreate();
