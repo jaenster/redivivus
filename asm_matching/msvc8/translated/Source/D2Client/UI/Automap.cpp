@@ -1951,14 +1951,6 @@ void __stdcall DrawMap() {
     DrawCellTree(sgpAutomapLayerEx->pExtras, &pDC6);
 }
 
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_21(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlags >> 21 & 1;
-}
-
 // sGetUnitColor - Determines the automap marker color for a unit.
 // Players: blue=self, green=party, red=hostile, magenta=corpse.
 // Monsters: white=NPC, teal=own pet/merc, dark green=ally pet, red=hostile transformed.
@@ -1999,7 +1991,7 @@ static uint32_t sGetUnitColor(D2UnitStrc * pUnit, uint8_t * pbColorOut) {
             if (UnitGetMode(pUnit) == eD2MonsterAnimMode_ns::Dead) {
               return 0;
             }
-            if (FlagBit_D2UnitStrc_eUnitFlags_21(pUnit)) {
+            if (D2Common::Units::CheckFlags(pUnit, UNITFLAG_ISASYNC)) {
               return 0;
             }
           }
