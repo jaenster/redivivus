@@ -166,20 +166,20 @@ int * __fastcall ParseWavHeader(int * pWavData, uint32_t * pDataSize, WAVEFORMAT
     return nullptr;
 }
 
-// codegen-chosen: the distance, attenuation and float math helpers are forced-inline, as the original expands them here
-static D2_FORCEINLINE float SOUNDSMP_SqrtF(float fValue) {
+// codegen-chosen: the distance, attenuation and float math helpers are inline, as the original expands them here
+static inline float SOUNDSMP_SqrtF(float fValue) {
     return (float)sqrt((double)fValue);
 }
 
-static D2_FORCEINLINE float SOUNDSMP_LogF(float fValue) {
+static inline float SOUNDSMP_LogF(float fValue) {
     return log(fValue);
 }
 
-static D2_FORCEINLINE float SOUNDSMP_Log2F(float fValue) {
+static inline float SOUNDSMP_Log2F(float fValue) {
     return SOUNDSMP_LogF(fValue) / 0.6931472f;
 }
 
-static D2_FORCEINLINE float SOUNDSMP_GetDistance(float fDeltaX, float fDeltaY, float fDeltaZ) {
+static inline float SOUNDSMP_GetDistance(float fDeltaX, float fDeltaY, float fDeltaZ) {
     return SOUNDSMP_SqrtF(fDeltaX * fDeltaX + fDeltaY * fDeltaY + fDeltaZ * fDeltaZ);
 }
 
