@@ -108,7 +108,7 @@ bool Report::is_open() {
 
 // Bounded copies as the attachment code inlines them; each returns the end of the source string.
 // codegen-chosen: forceinline copy helpers with a separate fixed-size form for the directory prefix
-static __forceinline const char * ReportCopyFixed(char * szDest, const char * szSrc) {
+__forceinline const char * ReportCopyFixed(char * szDest, const char * szSrc) {
     const char* pSrc = szSrc;
     uint32_t nLeft = 0x3ff;
     do {
@@ -129,7 +129,7 @@ static __forceinline const char * ReportCopyFixed(char * szDest, const char * sz
     return pSrc;
 }
 
-static __forceinline void ReportCopyBounded(char * szDest, const char * szSrc, uint32_t nSize) {
+__forceinline void ReportCopyBounded(char * szDest, const char * szSrc, uint32_t nSize) {
     const char* pSrc = szSrc;
     if (nSize) {
       if (--nSize) {
