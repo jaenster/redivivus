@@ -2638,11 +2638,6 @@ void __fastcall BitStreamAlignToByte(D2CodecBitStateStrc * pBitState) {
     pBitState->pCurWord += nAligned >> 5;
 }
 
-// The bit position: 32 bits per word walked, plus the offset into the current word. 0060b1f0 has no callers; a sibling of BitStreamAdvanceBits.
-int __fastcall BitStreamGetBitPosition(D2CodecBitStateStrc * pBitState) {
-    return (pBitState->pCurWord - pBitState->pStreamStart) * 32 + pBitState->nBitOffset;
-}
-
 void __stdcall GfxInitGlobalCriticalSection() {
     LONG nTmp = InterlockedIncrement(&lpAddend_008f03e4);
     if (nTmp != 1) {

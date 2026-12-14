@@ -4,6 +4,17 @@
   "file": "Source/D2CMP/Src/Codec.cpp",
   "functions": [
     {
+      "name": "BitStreamGetBitPosition",
+      "address": "0060b1f0",
+      "lines": [
+        {
+          "line": 439,
+          "address": "0060b1f0"
+        }
+      ],
+      "namespace": "D2CMP::SRC::Codec"
+    },
+    {
       "name": "sReadBits",
       "address": "0060b200",
       "lines": [

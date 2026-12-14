@@ -435,8 +435,8 @@ static D2_FORCEINLINE uint32_t CODEC_TestPixelBit(const uint32_t * pBits, int nB
     return pBits[nBit >> 5] & Fog::BitBuffer::gadwBitMasks[nBit & 0x1f];
 }
 
-// The stream's position in bits.
-static D2_FORCEINLINE int CODEC_GetBitPosition(const D2CodecBitStateStrc * pBitState) {
+// The stream's position in bits. 0060b1f0 is the out-of-line copy, with no callers.
+inline int __fastcall BitStreamGetBitPosition(D2CodecBitStateStrc * pBitState) {
     return (int)(pBitState->pCurWord - pBitState->pStreamStart) * 32 + pBitState->nBitOffset;
 }
 
@@ -444,7 +444,7 @@ static D2_FORCEINLINE int CODEC_GetBitPosition(const D2CodecBitStateStrc * pBitS
 void __stdcall DecompressFrameData(D2CodecFrameBoundsStrc * nCodecState, D2CodecPixelBufferEntryStrc * pBitState1, D2CodecBitStateStrc * nBits1, D2CodecBitStateStrc * pBitState2, D2CodecBitStateStrc * nBits2, D2CodecBitStateStrc * pBitState3, D2CodecBitStateStrc * pBitOffsets, uint8_t * * ppOutBuffer, int * pBitsRead) {
     D2CodecFrameIterStrc iterState;
     uint8_t* pOutPixel = *ppOutBuffer;
-    const int nStartBitPos = CODEC_GetBitPosition(pBitOffsets);
+    const int nStartBitPos = BitStreamGetBitPosition(pBitOffsets);
     if (CODEC_BeginFrameIteratorInline(nCodecState, &iterState)) {
       do {
         uint32_t nPixelMask = 0xf;
@@ -527,7 +527,7 @@ void __stdcall DecompressFrameData(D2CodecFrameBoundsStrc * nCodecState, D2Codec
       } while (sAdvanceFrameIterator(nCodecState, &iterState));
     }
 
-    *pBitsRead = CODEC_GetBitPosition(pBitOffsets) - nStartBitPos;
+    *pBitsRead = BitStreamGetBitPosition(pBitOffsets) - nStartBitPos;
     ppOutBuffer[1] = (uint8_t*)(pOutPixel - *ppOutBuffer);
 }
 

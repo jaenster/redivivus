@@ -1459,17 +1459,6 @@
       "namespace": "D2CMP::SRC::CelCmp"
     },
     {
-      "name": "BitStreamGetBitPosition",
-      "address": "0060b1f0",
-      "lines": [
-        {
-          "line": 2642,
-          "address": "0060b1f0"
-        }
-      ],
-      "namespace": "D2CMP::SRC::CelCmp"
-    },
-    {
       "name": "GfxInitGlobalCriticalSection",
       "address": "0060cd30",
       "lines": [
