@@ -22,8 +22,6 @@ namespace Bnclient::Debug {
 // Function declarations
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Bnclient)
-void BnclientDebugTrace(char * str);
-void BnclientDebugTrace2(char * str);
 void __thiscall LogFormattedMessage(void * pThis, char * szMessage);
 void __fastcall SetLoggingFlag(struct D2IniConfigStrc * nLoggingFlag);
 // The trace is compiled out: its empty body is inline here, so callers keep their

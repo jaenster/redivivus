@@ -806,6 +806,21 @@
       "dh": "504e6e82"
     },
     {
+      "name": "Unknown2",
+      "address": "00515ed0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00515ed0"
+        }
+      ],
+      "namespace": "D2Sound::Src::D2SoundSmp",
+      "calledFunctions": [
+        "Unknown2"
+      ],
+      "dh": "3845054b"
+    },
+    {
       "name": "Stop",
       "address": "00515ee0",
       "lines": [

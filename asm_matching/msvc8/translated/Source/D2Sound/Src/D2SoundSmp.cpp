@@ -680,6 +680,10 @@ void Unknown1() {
 
 }
 
+void Unknown2() {
+
+}
+
 // 1.14d mac: 002e8ac3
 D2_INLINE void __fastcall Stop(D2SoundSmpStrc * ppnParam) {
     if (ppnParam && ppnParam->pDSBuffer) {

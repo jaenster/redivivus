@@ -506,7 +506,7 @@ set(D2_MODULE_D2Sound_UNITS
     Source/D2Sound/D2SoundRoot.cpp  # 00513a20, 4 runs
     Source/D2Sound/Sound.cpp  # 00513af0, 5 runs
     Source/D2Sound/Src/D2SoundFast.cpp  # 00514710, 2 runs
-    Source/D2Sound/Src/D2SoundSmp.cpp  # 00515180, 2 runs
+    Source/D2Sound/Src/D2SoundSmp.cpp  # 00515180, 1 run
     Source/D2Sound/D2SoundUntil.cpp  # 00516950, 1 run
 )
 
@@ -547,7 +547,6 @@ set(D2_MODULE_Bnclient_DATA "Source/globals/Bnclient.cpp")
 set(D2_MODULE_Bnclient_UNIT_ORDER "original-address")
 set(D2_MODULE_Bnclient_UNITS
     Source/Bnclient/BNetGW.cpp  # 00517e60, 1 run
-    Source/Bnclient/Debug.cpp  # 00518ba0, 4 runs
     Source/Bnclient/Bnet.cpp  # 00518b60, 4 runs
     Source/Bnclient/Cache.cpp  # 00518de0, 3 runs
     Source/Bnclient/BnSend.cpp  # 0051a490, 5 runs
