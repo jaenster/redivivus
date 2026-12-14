@@ -27,6 +27,7 @@
 #include "Source/D2Win/D2WinScrollbar.h"
 #include "Source/D2Win/D2WinTimer.h"
 #include "Source/D2Launch/Src/MainMenus.h"
+#include "Source/D2Lang/Unicode/UnicodeChar.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -2372,8 +2373,7 @@ void __stdcall UIMenuCantTestItBeacuseItCrash() {
     gpCtlConfirmDialog = (::D2WinTextBox*)D2Win::Src::D2WinMain::FormsCreateAnyForm(OOGUtilities::gaPredefinedForms_b + 0x13);
     // codegen-chosen: the character record read once, ahead of the buffers, for the title lookup
     D2IniConfigStrc* pCharData = OOGUtilities::D2IniData_multiplayer;
-    // codegen-chosen: wide buffers of a one-field character type whose constructor clears it, as the original's arrays are
-    ChatDlgWideChar aClassName[100];
+    UnicodeChar aClassName[100];
     uint16_t* wszClassName = &aClassName[0].wChar;
     char szText[100];
     szText[0] = '\0';
@@ -2389,9 +2389,9 @@ void __stdcall UIMenuCantTestItBeacuseItCrash() {
     strcat(szText, OOGUtilities::D2IniData_multiplayer->szNAME);
     D2Win::Src::D2WinTextBox::SetTextFromAnsi(gpCtlConfirmDialog, szText, OOGUtilities::D2IniData_multiplayer->neD2PlayerStatus >> 2 & 1);
     sLauncherGetDifficultyNameStringId(OOGUtilities::D2IniData_multiplayer->eCTEMP_eD2PlayerClassID, wszClassName);
-    ChatDlgWideChar aLevelLine[100];
+    UnicodeChar aLevelLine[100];
     uint16_t* wszLevelLine = &aLevelLine[0].wChar;
-    ChatDlgWideChar aLevel[10];
+    UnicodeChar aLevel[10];
     uint16_t* wszLevel = &aLevel[0].wChar;
     uint8_t nLevel = OOGUtilities::D2IniData_multiplayer->nSelCharLevel;
     sprintf(szText, " %d ", nLevel ? nLevel : 1);
