@@ -9244,7 +9244,6 @@ void StaticInitGpInvRecipeScrollImage() {
     }
 }
 
-static void * keep_00486640 = (0 ? (FormatCharmDesc(*(uint16_t * *)0), (void *)0) : (void *)0);
 static void * keep_00487ba0 = (0 ? (sHandleShopAction(*(DWORD *)0, *(D2UnitStrc * *)0, *(D2UnitStrc * *)0, *(DWORD *)0, *(DWORD *)0, *(DWORD *)0, *(DWORD *)0), (void *)0) : (void *)0);
 static void * keep_0048b640 = (0 ? (GetMercenaryUnit(), (void *)0) : (void *)0);
 
