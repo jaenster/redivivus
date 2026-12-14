@@ -309,4 +309,154 @@ D2MonSeqTxt D2MonSeqTxt_ARRAY_007466dc[7] = {
     }
 }; D2_GLOBAL_GUARD(D2MonSeqTxt_ARRAY_007466dc, "D2Common::Merc::D2MonSeqTxt_ARRAY_007466dc");
 
+D2MonSeqTxt gaPlayerSeqJab[21] = {
+    {
+        /* .sequence = */ 0x0,
+        /* .mode = */ 0x7,
+        /* .frame = */ 0x2,
+        /* .dir = */ 0x0,
+        /* .event = */ 0x0
+    },
+    {
+        /* .sequence = */ 0x0,
+        /* .mode = */ 0x7,
+        /* .frame = */ 0x7,
+        /* .dir = */ 0x0,
+        /* .event = */ 0x3
+    },
+    {
+        /* .sequence = */ 0x0,
+        /* .mode = */ 0x7,
+        /* .frame = */ 0x9,
+        /* .dir = */ 0x0,
+        /* .event = */ 0x0
+    },
+    {
+        /* .sequence = */ 0x0,
+        /* .mode = */ 0x7,
+        /* .frame = */ 0xa,
+        /* .dir = */ 0x0,
+        /* .event = */ 0x1
+    },
+    {
+        /* .sequence = */ 0x0,
+        /* .mode = */ 0x7,
+        /* .frame = */ 0xc,
+        /* .dir = */ 0x0,
+        /* .event = */ 0x0
+    },
+    {
+        /* .sequence = */ 0x0,
+        /* .mode = */ 0x7,
+        /* .frame = */ 0xd,
+        /* .dir = */ 0x0,
+        /* .event = */ 0x0
+    },
+    {
+        /* .sequence = */ 0x0,
+        /* .mode = */ 0x7,
+        /* .frame = */ 0xf,
+        /* .dir = */ 0x0,
+        /* .event = */ 0x0
+    },
+    {
+        /* .sequence = */ 0x0,
+        /* .mode = */ 0x8,
+        /* .frame = */ 0x4,
+        /* .dir = */ 0x0,
+        /* .event = */ 0x0
+    },
+    {
+        /* .sequence = */ 0x0,
+        /* .mode = */ 0x8,
+        /* .frame = */ 0x6,
+        /* .dir = */ 0x0,
+        /* .event = */ 0x3
+    },
+    {
+        /* .sequence = */ 0x0,
+        /* .mode = */ 0x8,
+        /* .frame = */ 0x9,
+        /* .dir = */ 0x0,
+        /* .event = */ 0x0
+    },
+    {
+        /* .sequence = */ 0x0,
+        /* .mode = */ 0x8,
+        /* .frame = */ 0xa,
+        /* .dir = */ 0x0,
+        /* .event = */ 0x1
+    },
+    {
+        /* .sequence = */ 0x0,
+        /* .mode = */ 0x7,
+        /* .frame = */ 0xc,
+        /* .dir = */ 0x0,
+        /* .event = */ 0x0
+    },
+    {
+        /* .sequence = */ 0x0,
+        /* .mode = */ 0x7,
+        /* .frame = */ 0xd,
+        /* .dir = */ 0x0,
+        /* .event = */ 0x0
+    },
+    {
+        /* .sequence = */ 0x0,
+        /* .mode = */ 0x7,
+        /* .frame = */ 0xf,
+        /* .dir = */ 0x0,
+        /* .event = */ 0x0
+    },
+    {
+        /* .sequence = */ 0x0,
+        /* .mode = */ 0x8,
+        /* .frame = */ 0x4,
+        /* .dir = */ 0x0,
+        /* .event = */ 0x0
+    },
+    {
+        /* .sequence = */ 0x0,
+        /* .mode = */ 0x8,
+        /* .frame = */ 0x6,
+        /* .dir = */ 0x0,
+        /* .event = */ 0x3
+    },
+    {
+        /* .sequence = */ 0x0,
+        /* .mode = */ 0x8,
+        /* .frame = */ 0x9,
+        /* .dir = */ 0x0,
+        /* .event = */ 0x0
+    },
+    {
+        /* .sequence = */ 0x0,
+        /* .mode = */ 0x8,
+        /* .frame = */ 0xa,
+        /* .dir = */ 0x0,
+        /* .event = */ 0x1
+    },
+    {
+        /* .sequence = */ 0x0,
+        /* .mode = */ 0x8,
+        /* .frame = */ 0xb,
+        /* .dir = */ 0x0,
+        /* .event = */ 0x0
+    },
+    {
+        /* .sequence = */ 0x0,
+        /* .mode = */ 0x8,
+        /* .frame = */ 0xd,
+        /* .dir = */ 0x0,
+        /* .event = */ 0x0
+    },
+    {
+        /* .sequence = */ 0x0,
+        /* .mode = */ 0x8,
+        /* .frame = */ 0xf,
+        /* .dir = */ 0x0,
+        /* .event = */ 0x0
+    }
+}; D2_GLOBAL_GUARD(gaPlayerSeqJab, "D2Common::Merc::gaPlayerSeqJab");
+
 } // namespace D2Common::Merc
