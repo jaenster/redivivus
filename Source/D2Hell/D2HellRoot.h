@@ -181,7 +181,7 @@ void __stdcall D2FileReadFileHaltTail(int nLine);
 uint32_t __fastcall D2FileOpenAndReadFile(struct D2PoolManagerStrc * pMemory, char * szText, void * pBuffer, uint32_t nBufSize);
 void __stdcall FaultTerminateCurrentProcess();
 int __fastcall FaultShowErrorAndTerminate(LPCSTR szText);
-void __fastcall FaultFormatAndShowError(LPCSTR szFile, int nLine, LPCSTR szExpression);
+int __fastcall FaultFormatAndShowError(LPCSTR szFile, int nLine, LPCSTR szExpression);
 struct StormLinkStrc * __thiscall LinkedListGetNodePointer(struct StormLinkStrc * pLink, intptr_t nLinkOffset);
 // TSLink<TMESSAGESOURCE>::Unlink: removes one link from its list and clears it.
 // Named per redivivus issue #35; a TSLink member used by every TSList<TMESSAGESOURCE> operation.

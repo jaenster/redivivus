@@ -441,17 +441,20 @@ int __fastcall FaultShowErrorMessageBox(LPCSTR szText) {
 #endif
 
 #if defined(_WIN32) || !D2_MAC_CARBON
-void __fastcall FaultFormatAndShowError(LPCSTR szFile, int nLine, LPCSTR szExpression) {
+int __fastcall FaultFormatAndShowError(LPCSTR szFile, int nLine, LPCSTR szExpression) {
     char szBuffer[512];
     if (g_pfnFaultErrorCallback) {
       (*g_pfnFaultErrorCallback)(szFile, nLine, szExpression);
     }
 
     /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szBuffer, "An assertion has failed.\n\nFile:\t\t%s\nLine:\t\t%d\nExpression:\t%s\n\nAbort to exit, Retry to break, Ignore to continue", szFile, nLine, szExpression);
-    int nMsgBoxResult = MessageBoxA((HWND)0x0, szBuffer, "Diablo 2.EXE", 0x52212);
+    int nMsgBoxResult = MessageBoxA((HWND)0x0, szBuffer, lpCaption_006cc848, 0x52212);
     if (nMsgBoxResult == 3) {
       FaultTerminateCurrentProcess();
+      return 1;
     }
+
+    return nMsgBoxResult == 4;
 }
 #endif
 
