@@ -1854,6 +1854,15 @@ void __fastcall KillMonster(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc 
     sDamageRemoveObjectAtSameCoords(0x23c, pUnit);
 }
 
+#if !defined(_MSC_VER) || _MSC_VER >= 1900
+// At file scope in the host builds (the same storage, a static), so the replay can set it before
+// each frame and packet (Redivivus/Replay/ReplayGlobals.cpp); a function static in the VC8 build.
+static uint8_t gnElementalDamageTypeCallCount; D2_STATIC_GUARD_BSS(gnElementalDamageTypeCallCount, "D2Game::UNIT::SUnitDmg::sDamageGetElementalDamageTypeFlags::gnElementalDamageTypeCallCount");
+uint8_t * HostElementalDamageTypeCallCount() {
+    return &gnElementalDamageTypeCallCount;
+}
+#endif
+
 // Determines the elemental damage type flag for a unit's current attack by round-robining through up to 4 elemental damage types (indexed via gnElementalDamageTypeCallCount mod 4). Checks nParam2 damage ranges; if none are positive falls back to a fire-type flag (0x10 if bit 0x2000 set) or default type 0xD. Returns combined flags ORed with nParam.
 static uint32_t sDamageGetElementalDamageTypeFlags(uint32_t dwHitClass, D2DamageStrc * pDamage) {
     // Static local variables (originally global data)
@@ -1875,7 +1884,9 @@ static uint32_t sDamageGetElementalDamageTypeFlags(uint32_t dwHitClass, D2Damage
     0x28,
     0x50
 }; D2_STATIC_GUARD(gaDamageTypeStatOffsets, "D2Game::UNIT::SUnitDmg::sDamageGetElementalDamageTypeFlags::gaDamageTypeStatOffsets");
+#if defined(_MSC_VER) && _MSC_VER < 1900
     static uint8_t gnElementalDamageTypeCallCount; D2_STATIC_GUARD_BSS(gnElementalDamageTypeCallCount, "D2Game::UNIT::SUnitDmg::sDamageGetElementalDamageTypeFlags::gnElementalDamageTypeCallCount");
+#endif
 
     uint32_t uDmgTypeFlags = 0;
     uint32_t uDmgTypeIdx = (int)gnElementalDamageTypeCallCount % 4;

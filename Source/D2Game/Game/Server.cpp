@@ -107,6 +107,18 @@ static uint32_t Frames_TimeBetweenFrames = 0; D2_STATIC_GUARD(Frames_TimeBetween
 
 namespace D2Game::GAME::Server {
 
+#if !defined(_MSC_VER) || _MSC_VER >= 1900
+// Host builds only: the replay sets the game-token allocator before each frame and packet
+// (Redivivus/Replay/ReplayGlobals.cpp). The VC8 build never sees these.
+unsigned short * HostQServerNextToken() {
+    return &QServerNextToken;
+}
+uint32_t * HostQServerGameTokens(uint32_t * pnCount) {
+    *pnCount = (uint32_t)(sizeof(gaQServerGameTokens) / sizeof(gaQServerGameTokens[0]));
+    return gaQServerGameTokens;
+}
+#endif
+
 void * __fastcall QServerGetTaskQueuePointer(uint8_t * pObject) {
     return *(void**)(pObject + 4);
 }

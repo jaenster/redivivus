@@ -3638,11 +3638,22 @@ bool __fastcall PlayerNpcInteraction(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
     return true;
 }
 
+#if !defined(_MSC_VER) || _MSC_VER >= 1900
+// At file scope in the host builds (the same storage, a static), so the replay can set it before
+// each frame and packet (Redivivus/Replay/ReplayGlobals.cpp); a function static in the VC8 build.
+static int gnMonsterAiCommandCounter; D2_STATIC_GUARD_BSS(gnMonsterAiCommandCounter, "D2Game::Monster::AI::ExecuteAiCommands::gnMonsterAiCommandCounter");
+int * HostMonsterAiCommandCounter() {
+    return &gnMonsterAiCommandCounter;
+}
+#endif
+
 // Server-side AI command-script executor for a monster unit. Polls the unit's queued monster-AI command slots (FindMonsterAiCmd ids 4=walk-to-coords, 5=random-walk, 7=animation-sequence) and advances whichever is active: walks toward a target tile (alternating attack/skill stance on parity), performs RNG random-walk offsets, or plays a forced anim/path-direction sequence (special cases per nClassId for act bosses/minions). Decrements the slot's remaining-step counter each tick and calls PlanNextAiMove to schedule the next think. Returns nonzero (low byte 1) if it consumed an action this tick, 0 if idle.
 // 1.14d mac: 002a4b1a
 bool __fastcall ExecuteAiCommands(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
+#if defined(_MSC_VER) && _MSC_VER < 1900
     // Static local variables (originally global data)
     static int gnMonsterAiCommandCounter; D2_STATIC_GUARD_BSS(gnMonsterAiCommandCounter, "D2Game::Monster::AI::ExecuteAiCommands::gnMonsterAiCommandCounter");
+#endif
 
     uint32_t nDist;
     uint32_t nRandPercent;

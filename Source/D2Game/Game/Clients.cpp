@@ -162,6 +162,16 @@ static CRITICAL_SECTION gQServerClientByNameCs = {}; D2_STATIC_GUARD(gQServerCli
 
 namespace D2Game::GAME::Clients {
 
+#if !defined(_MSC_VER) || _MSC_VER >= 1900
+// Host builds only: the by-name client table and its lock, for a host that puts a client it
+// restored (Redivivus/Replay/ReplayGame.cpp) where CreateClient would have. The VC8 build never
+// sees this.
+D2ClientStrc ** HostClientBucketByName(CRITICAL_SECTION ** ppLock) {
+    *ppLock = &gQServerClientByNameCs;
+    return QServerClientBucketByName;
+}
+#endif
+
 void __stdcall QServerClearAll() {
     int nBucketIdx;
     D2ClientStrc** pBucketEntry;

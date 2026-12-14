@@ -179,6 +179,14 @@ static uint32_t gnSeedCounter = 0; D2_STATIC_GUARD(gnSeedCounter, "gnSeedCounter
 
 namespace D2Game::UNIT::SUnit {
 
+#if !defined(_MSC_VER) || _MSC_VER >= 1900
+// Host builds only: the replay sets this process-wide counter before each frame and packet
+// (Redivivus/Replay/ReplayGlobals.cpp). The VC8 build never sees it.
+uint32_t * HostSeedCounter() {
+    return &gnSeedCounter;
+}
+#endif
+
 // Stores pNext in pUnit->pListNext, the field GetNextUnit returns; halts (line 211) on NULL.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 void __fastcall SetNextUnit(D2UnitStrc * pUnit, D2UnitStrc * pNext) {

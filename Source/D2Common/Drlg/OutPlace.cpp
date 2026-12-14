@@ -1282,6 +1282,13 @@ void __fastcall PlaceAct1245OutdoorBorders(D2DrlgLevelStrc * pLevel) {
 namespace D2Common::Drlg {
 
 static unsigned int gdwDrlgLevelPlacementFlags; D2_STATIC_GUARD_BSS(gdwDrlgLevelPlacementFlags, "D2Common::Drlg::gdwDrlgLevelPlacementFlags");
+#if !defined(_MSC_VER) || _MSC_VER >= 1900
+// Host builds only: the replay sets this process-wide flag word before each frame and packet
+// (Redivivus/Replay/ReplayGlobals.cpp). The VC8 build never sees it.
+unsigned int * HostDrlgLevelPlacementFlags() {
+    return &gdwDrlgLevelPlacementFlags;
+}
+#endif
 
 // Computes output coordinates for edge border placement (normal orientation).
 // pLevelCoords = source rect {x, y, w, h}, nVariant = sub-variant (0-3),
