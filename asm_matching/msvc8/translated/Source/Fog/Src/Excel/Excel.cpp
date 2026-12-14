@@ -159,17 +159,20 @@ static __declspec(noinline) int __stdcall ParseBinField(short * pOutMapping, D2B
     for (uint32_t nColumnIndex = 0; nColumnIndex < pBinFieldExcel->nColumnCount; nColumnIndex++) {
       uint32_t nHash = HashFieldName(szColumnName);
       uint32_t nBucket = HashBucket(nHash);
-      // codegen-chosen: the match written in the search loop with a goto past the miss, as the original lays it out
-      for (D2BinFieldHashNodeStrc* pNode = aHashBuckets[nBucket]; pNode; pNode = pNode->pNext) {
+      D2BinFieldHashNodeStrc* pNode;
+      for (pNode = aHashBuckets[nBucket]; pNode; pNode = pNode->pNext) {
         if (pNode->nHash == nHash && !Storm::Source::SSTR::SStrCmpI(szColumnName, pNode->pField->szName, 0x7fffffff)) {
-          pNode->nHash = 0;
-          pOutMapping[nOutputIndex++] = (short)(pNode->pField - pBinFieldInput);
-          goto NextColumn;
+          break;
         }
       }
 
-      pOutMapping[nOutputIndex++] = 0x7fff;
-NextColumn:
+      if (pNode) {
+        pNode->nHash = 0;
+        pOutMapping[nOutputIndex++] = (short)(pNode->pField - pBinFieldInput);
+      } else {
+        pOutMapping[nOutputIndex++] = 0x7fff;
+      }
+
       while (*szColumnName) {
         szColumnName++;
       }
