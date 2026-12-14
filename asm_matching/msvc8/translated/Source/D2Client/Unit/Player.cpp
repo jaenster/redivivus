@@ -592,10 +592,12 @@ static uint32_t __stdcall sCheckSkillMessage(int * pnUsabilityCode, D2UnitStrc *
     return 1;
 }
 
+#ifdef REDIVIVUS_DEV
 // Extern entry for hand-written callers: sCheckSkillMessage itself keeps its unit's linkage.
 uint32_t __stdcall PLAYER_ValidateSkillMessage_Extern(int * pnUsabilityCode, D2UnitStrc * pUnit, D2ServerMessageHandleStrc * pServerMessageHandle) {
     return ::D2Client::UNIT::Player::sCheckSkillMessage(pnUsabilityCode, pUnit, pServerMessageHandle);
 }
+#endif
 
 // The flag bit as the original's header getter returns it: a value of its own, tested in a register.
 static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_6(D2UnitStrc * p) {
