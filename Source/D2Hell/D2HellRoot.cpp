@@ -646,6 +646,15 @@ void AtexitCleanupFreeLinkedListAndCritSec() {
     gbFaultHandlerListInitialized = 0;
 }
 
+// The initialization that FaultRegisterErrorHandler performs, out of line at 00517788. No code calls it.
+void InitializeFaultHandlerList() {
+    if (!gbFaultHandlerListInitialized) {
+      InitializeCriticalSection(&gcsErrorHandlerList);
+      atexit(AtexitCleanupFreeLinkedListAndCritSec);
+      gbFaultHandlerListInitialized = 1;
+    }
+}
+
 void __fastcall FaultRegisterErrorHandler(pfnStormErrorHandler pfnHandler) {
     if (!gbFaultHandlerListInitialized) {
       /* LPCRITICAL_SECTION lpCriticalSection for InitializeCriticalSection */ InitializeCriticalSection(&gcsErrorHandlerList);

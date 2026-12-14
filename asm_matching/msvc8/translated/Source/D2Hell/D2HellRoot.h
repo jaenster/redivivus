@@ -212,6 +212,7 @@ void __fastcall TSListTMessageSourceDestructor2(struct StormLinkedListStrc * pLi
 void __fastcall TSListTMessageSourceClear(struct StormLinkedListStrc * pListHead);
 intptr_t __fastcall LinkedListFindNode(int * pList, int, void * pNode);
 void AtexitCleanupFreeLinkedListAndCritSec();
+void InitializeFaultHandlerList();
 void __fastcall FaultFindErrorString(uint32_t nErrorCode, char * szText, int32_t nMaxLen);
 int FaultShowFormattedError(uint32_t nErrorCode, ...);
 void FaultShowFormattedErrorAndTerminate(uint32_t nErrorCode, ...);
