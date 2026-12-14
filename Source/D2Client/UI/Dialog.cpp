@@ -1254,6 +1254,4 @@ void __stdcall ClearReceivedQuestAvailabilityPacket() {
     bReceivedQuestAvailabilityPacket = 0;
 }
 
-static void * keep_004b7150 = (0 ? (SelectFirstClickableLine(*(D2DialogStrc * *)0), (void *)0) : (void *)0);
-
 } // namespace D2Client::UI::Dialog
