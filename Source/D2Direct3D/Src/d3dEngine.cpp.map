@@ -130,6 +130,39 @@
       ]
     },
     {
+      "name": "DrawLight",
+      "address": "006b76c0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006b76c0"
+        }
+      ],
+      "namespace": "D2Direct3D::Renderer::Direct3D",
+      "calledFunctions": [
+        "DrawLight"
+      ],
+      "dh": "8e7e0a46",
+      "paramStorage": [
+        [
+          "pLight",
+          "ECX:4"
+        ],
+        [
+          "pPlayerLight",
+          "EDX:4"
+        ],
+        [
+          "nPosX",
+          "Stack[0x4]:4"
+        ],
+        [
+          "nPosY",
+          "Stack[0x8]:4"
+        ]
+      ]
+    },
+    {
       "name": "InitFontSystem",
       "address": "006b76d0",
       "lines": [

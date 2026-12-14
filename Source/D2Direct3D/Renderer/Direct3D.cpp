@@ -1672,8 +1672,4 @@ void __stdcall ReleaseFontTextures() {
     } while (nByteOffset < 96);
 }
 
-void __fastcall DrawLight(DWORD * pLight, DWORD * pPlayerLight, int nPosX, int nPosY) {
-
-}
-
 } // namespace D2Direct3D::Renderer

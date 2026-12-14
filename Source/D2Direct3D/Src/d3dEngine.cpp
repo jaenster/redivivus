@@ -205,6 +205,10 @@ void __fastcall DrawString(int nPosX, int nPosY, char * szFormat, va_list va) {
     }
 }
 
+void __fastcall DrawLight(DWORD * pLight, DWORD * pPlayerLight, int nPosX, int nPosY) {
+
+}
+
 int __fastcall InitFontSystem(int nBaseOffset) {
     CreateFontTextures();
     gD3DFontVertex0[0].fX = 0.0;
