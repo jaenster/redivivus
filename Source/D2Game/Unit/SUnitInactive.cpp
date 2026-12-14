@@ -1384,7 +1384,6 @@ void __fastcall SaveOrFreeUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     }
 }
 
-static void * keep_00541890 = (0 ? (sFreeInactiveMonster(*(::SGAMEDATA * *)0, *(D2InactiveMonsterRecordStrc * *)0), (void *)0) : (void *)0);
 static void * keep_00541de0 = (0 ? (sAllocInactiveListForRoom(*(::SGAMEDATA * *)0, *(int32_t *)0, *(D2RoomStrc * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Game::UNIT::SUnitInactive
