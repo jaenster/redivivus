@@ -3690,18 +3690,10 @@ void __fastcall SrvDmgFuncElementalBonusVsUndeadDemon(::SGAMEDATA * pGame, D2Uni
     AddElementalDamageBonus(pGame, pUnit, pTarget, pDamage, nElemDamage);
 }
 
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_9(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlags >> 9 & 1;
-}
-
 // 1.14d mac: 001d561d
 void __fastcall SrvDmgFuncSetTargetNotControlled(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarget, D2DamageStrc * pDamage) {
     D2UnitStrc* pOwner = UNIT::SUnit::GetOwnerUnit(pGame, pUnit);
-    if (!(pOwner && !FlagBit_D2UnitStrc_eUnitFlags_9(pOwner) && pTarget)) {
+    if (!(pOwner && !D2Common::Units::CheckFlags(pOwner, UNITFLAG_ISMERC) && pTarget)) {
       return;
     }
 
