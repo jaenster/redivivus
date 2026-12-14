@@ -187,23 +187,18 @@ uint16_t * __fastcall strstri(uint16_t * pwszHaystack, uint16_t * pwszNeedle) {
       return nullptr;
     }
 
-    // codegen-chosen: the scan characters are held in a one-field struct, so VC8 keeps them as 16-bit values
-    struct WideChar {
-      uint16_t wChar;
-    };
-
     // the haystack character is carried across passes and not reloaded after a partial match: the original's behaviour
-    WideChar wHayCur = *(WideChar*)pwszHaystack;
+    UnicodeChar wHayCur = *(UnicodeChar*)pwszHaystack;
     while (true) {
-      const WideChar wNeedleFirst = *(WideChar*)pwszNeedle;
+      const UnicodeChar wNeedleFirst = *(UnicodeChar*)pwszNeedle;
       while (true) {
-        const uint16_t wHayMapped = wHayCur.wChar < 0x100 ? CharacterLookupTable[wHayCur.wChar] : wHayCur.wChar;
-        const uint16_t wNeedleMapped = wNeedleFirst.wChar < 0x100 ? CharacterLookupTable[wNeedleFirst.wChar] : wNeedleFirst.wChar;
+        const uint16_t wHayMapped = wHayCur.toUpper().wChar;
+        const uint16_t wNeedleMapped = wNeedleFirst.toUpper().wChar;
         if (wHayMapped == wNeedleMapped) {
           break;
         }
 
-        wHayCur = *(WideChar*)++pwszHaystack;
+        wHayCur = *(UnicodeChar*)++pwszHaystack;
         if (wHayCur.wChar == L'\0') {
           return nullptr;
         }
