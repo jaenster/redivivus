@@ -91,7 +91,12 @@ def combine_il(args, dest):
     for name in names:
         units = build.CACHE / "obj/3rdparty/crashy/src/win"
         options.add(tuple((units / (name + ".flags")).read_text().split()))
-        path = Path(select(args, name + ".il.obj")[1]).with_suffix("").with_suffix(".cpp")
+        obj = Path(select(args, name + ".il.obj")[1])
+        # An object that layout.py did not recompile has its source in the cache.
+        if build.CACHE in obj.parents:
+            path = build.CACHE / "src/3rdparty/crashy/src/win" / (name + ".cpp")
+        else:
+            path = obj.with_suffix("").with_suffix(".cpp")
         sources.append(path.read_bytes())
     (flags,) = options
     src = dest / "Logging.cpp"

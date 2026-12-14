@@ -201,12 +201,11 @@ def expose_il(link):
         if int(row["start"], 16) < HEAD_END and row["symbol"] in private
     }
     tags = {n[1:].split("@")[0] for n in names}
-    if len(names) != 30 or len(tags) != 27:
+    if len(names) != 16 or len(tags) != 15:
         raise ValueError("Review the set of private LTCG functions")
     rx = re.compile(r"^static +(?=[^=;\r\n{}]*\b(" + "|".join(sorted(map(re.escape, tags))) + r")\()", re.M)
     vc = Path(os.environ["VC8_NATIVE_CL"])
     seen = []
-    anchors = 0
     for i, f in link.objects:
         if not f.name.endswith(".il.obj") or CACHE not in f.parents:
             continue
@@ -216,12 +215,7 @@ def expose_il(link):
         src = CACHE / "src" / (tu + ".cpp")
         text = src.read_bytes().decode("latin1")
         hits = rx.findall(text)
-        # The ordinary isolated audit has unused, null keep_ pointers.
-        # Their 17 words follow the CRT's last COMMON in a combined
-        # link. With /OPT:NOREF the complete link keeps the code itself.
-        text, removed = re.subn(r"^static void \* keep_[0-9a-f]{8} = \(0 \? .+?;\r?\n", "", text, flags=re.M)
-        anchors += removed
-        if not hits and not removed:
+        if not hits:
             continue
         if tu.endswith("/Logging_StackTrace"):
             # In the combined link both copies of the stack walk belong
@@ -243,9 +237,7 @@ def expose_il(link):
         )
         link.args[i] = str(obj)
         seen.extend(hits)
-    if anchors != 17:
-        raise ValueError(f"Expected 17 crashy audit pointers, found {anchors}")
-    if set(seen) != tags or len(seen) != 34:
+    if set(seen) != tags or len(seen) != 20:
         raise ValueError("Unexpected number of declarations")
     # The anonymous namespace of this constructor depends on source path.
     # Resolve it from the probe instead of carrying over the old name.
