@@ -3,6 +3,12 @@
 
 #include "3rdparty/crashy/src/win/WinUtils.h"
 
+// Three pointers that no code reads, in front of the process handle (0074c6e4-0074c6ef): the error
+// reporter's check host and the minidump thread's name and file stem.
+const char* gszInternalCheckHost = "internalcheck.corp.blizzard.net"; D2_GLOBAL_GUARD(gszInternalCheckHost, "gszInternalCheckHost");
+const char* gszMiniDumpThreadName = "MiniDump Thread"; D2_GLOBAL_GUARD(gszMiniDumpThreadName, "gszMiniDumpThreadName");
+const char* gszMiniDumpName = "MiniDump"; D2_GLOBAL_GUARD(gszMiniDumpName, "gszMiniDumpName");
+
 #if defined(_WIN32)
 
 HANDLE ghCurrentProcessHandle = INVALID_HANDLE_VALUE; D2_GLOBAL_GUARD(ghCurrentProcessHandle, "ghCurrentProcessHandle");
