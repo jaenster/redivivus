@@ -1841,22 +1841,11 @@ void __stdcall SkilltreeFreeResources() {
       return;
     }
 
-    int nSkillIdx = 0;
-    uint32_t nClassId = D2Common::Units::GetClassId(pUnit);
-    int32_t nSkillCount = D2Common::Skills::AmountOfSkillsByClassId(nClassId);
-    if (nSkillCount <= 0) {
-      return;
-    }
-
-    do {
+    for (int nSkillIdx = 0; nSkillIdx < D2Common::Skills::AmountOfSkillsByClassId(D2Common::Units::GetClassId(pUnit)); nSkillIdx++) {
       if (gaSpellSelSkillTreeState[nSkillIdx] == 1) {
         gaSpellSelSkillTreeState[nSkillIdx] = 0;
       }
-
-      nSkillIdx++;
-      nClassId = D2Common::Units::GetClassId(pUnit);
-      nSkillCount = D2Common::Skills::AmountOfSkillsByClassId(nClassId);
-    } while (nSkillIdx < nSkillCount);
+    }
 }
 
 static void __stdcall SkilltreeDrawSkillNode(eD2Skills eSkill, D2SkillsTxt * pSkillTxt, int32_t nDisplayLevel, int32_t nSkillIconState, GLOBALPALLETE nGlobalPaletteShift) {
