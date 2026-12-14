@@ -62,7 +62,7 @@ INLINE = (
     "?ReportCopyBounded@",
     "?DEBUG_ReadDebugDirectoryEntry@",
     "?StackTraceSymbolsReady@",
-    "??0CDbgHelpLock@NDebugHelp@crashy@_3rdparty@Fog@@QAE@P",
+    "??0CDbgHelpLock@NDebugHelp@crashy@@QAE@P",
     "?DebuggerAttached@",
 )
 

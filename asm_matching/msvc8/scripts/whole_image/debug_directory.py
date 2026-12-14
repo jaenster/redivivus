@@ -22,7 +22,7 @@ PDB = Path("../diablo2/Diablo2/Exe/Release/Game.pdb")
 SYMBOL_LOCATION = PureWindowsPath("d:/", *PDB.parts[1:])
 FIRST = "??_C@_02JODNFKLN@14?$AA@"
 EMPTY = "??_C@_00CNPNBAHC@?$AA@"
-REPORT = "??_7Report@crashy@_3rdparty@Fog@@6B@"
+REPORT = "??_7Report@crashy@@6B@"
 
 
 MSF = b"Microsoft C/C++ MSF 7.00\r\n\x1aDS\0\0\0"

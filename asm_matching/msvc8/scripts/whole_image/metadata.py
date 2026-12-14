@@ -29,14 +29,10 @@ def type_order(original, probe, text):
     def typename(image, va):
         return image.get_string_at_rva(ptr(image, va + 12) + 8 - 0x400000)
 
-    namespaces = {
-        b".?AVReport@crashy@_3rdparty@Fog@@": b".?AVReport@crashy@@",
-    }
     classes = {}
     for va, name in labels.items():
         if name.startswith("??_R4"):
-            key = typename(probe, va)
-            classes[namespaces.get(key, key)] = va
+            classes[typename(probe, va)] = va
     order = {}
     for pos in sorted(compare.relocations(original)):
         va = pos + 0x400000 - 12

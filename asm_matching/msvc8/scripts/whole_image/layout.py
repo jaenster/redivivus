@@ -388,7 +388,7 @@ def place_initializers(link):
             struct.pack_into("<8s", obj.data, defs[s], key)
         if sections:
             link.save(i, tu, obj)
-    if set(order) - done != {"?StaticInitS_mainThread@crashy@_3rdparty@Fog@@YGXXZ"}:
+    if set(order) - done != {"?StaticInitS_mainThread@crashy@@YGXXZ"}:
         raise ValueError("Changed exception or startup subsections")
     # Leave the support library's vector destructor after the handlers.
     # Its 0x45 bytes otherwise displace the first ordered group by 0x50.
@@ -448,7 +448,7 @@ def split_initializer(link):
     a = raw.index(b"void __stdcall StaticInitS_mainThread() {")
     z = raw.index(b"\n}", a) + 2
     intro = raw.index(b"uint32_t __stdcall IsDebuggerPresent()")
-    outro = raw.index(b"}}} // namespace", z)
+    outro = raw.index(b"} // namespace crashy", z)
     work = link.out / "init"
     work.mkdir(exist_ok=True)
     vc = Path(os.environ["VC8_NATIVE_CL"])

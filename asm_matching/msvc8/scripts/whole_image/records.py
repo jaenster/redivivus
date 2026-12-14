@@ -102,23 +102,21 @@ def atl(link):
 
 
 def tail(link, early, handle, pointers):
-    """Compile the old type spelling ahead of DebugHelp's nonzero storage."""
-    src = Path(__file__).with_name("report.cpp")
-    b = compile_data(link.out, src, ["/GR"])
-    h = b.headers[section_for(b, "??_R0?AVReport@crashy@@@8") - 1]
-    start = b.uint(h + 20)
-    buf = bytes(b.data[start : start + b.uint(h + 16)]).ljust(28, b"\0")
-    if len(buf) != 28 or not buf[8:].startswith(b".?AVReport@crashy@@\0") or len(early) != 56:
+    """Put crashy::Report's type descriptor ahead of DebugHelp's nonzero storage."""
+    name = "??_R0?AVReport@crashy@@@8"
+    # The descriptor VC8 emits: the type_info vftable, a null spare
+    # pointer and the decorated name, padded to the next record.
+    buf = (bytes(8) + b"." + name[5:-2].encode("ascii") + b"\0").ljust(28, b"\0")
+    if len(buf) != 28 or len(early) != 56:
         raise ValueError("Unexpected VC8 type record")
     early[:28] = buf
-    name = "??_R0?AVReport@crashy@_3rdparty@Fog@@@8"
     refs = [(0, "??_7type_info@@6B@")]
     refs += [(28 + 4 * j, target) for j, (_, target) in enumerate(pointers)]
     obj = metadata.pack([(name, b".data", early, refs)])
     for j, (symbol, _) in enumerate(pointers):
         obj.external(symbol, 1, 28 + 4 * j)
     obj.external(handle, 1, 40)
-    obj.data[obj.table + 32] = 6  # SELECT_LARGEST over the qualified LTCG record
+    obj.data[obj.table + 32] = 6  # SELECT_LARGEST over the LTCG record of the same name
     path = link.out / "report.obj"
     obj.write(path)
     link.args.append(str(path))

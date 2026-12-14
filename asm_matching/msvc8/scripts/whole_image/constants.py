@@ -352,7 +352,7 @@ def order_il(link, active):
     keys = []
     for addr, name in sorted(placements.items()):
         if addr == 0x6FF988:
-            keys.append("??_7Report@crashy@_3rdparty@Fog@@6B@")
+            keys.append("??_7Report@crashy@@6B@")
         if addr in gaps:
             keys.append(gaps[addr])
         keys.append(name)
