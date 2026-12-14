@@ -18,7 +18,7 @@ namespace Fog::Src::LogManager {
 // The Mac build keeps no atomic 64-bit timestamp: the start time and tick are two plain stores.
 void InitHighResTimer() {
     InitializeCriticalSection(&gHighResTimerCS);
-    __time32_t nStartSeconds = _time32(nullptr);
+    __time32_t nStartSeconds = (__time32_t)time(nullptr);
     gHighResTimerInitTimestamp.dwTick = GetTickCount();
     gHighResTimerInitTimestamp.nSeconds = nStartSeconds;
 }
@@ -36,7 +36,7 @@ void InitHighResTimer() {
     }
 
     D2HighResTimestampStrc tInitTimestamp;
-    tInitTimestamp.nSeconds = _time32(nullptr);
+    tInitTimestamp.nSeconds = (uint32_t)time(nullptr);
     tInitTimestamp.dwTick = GetTickCount();
     Atomic64Store((int64_t*)&gHighResTimerInitTimestamp, (int64_t*)&tInitTimestamp);
 }
@@ -62,7 +62,7 @@ uint32_t GetHighResolutionTime() {
 #endif
 
       D2HighResTimestampStrc tRefresh;
-      tRefresh.nSeconds = _time32(nullptr);
+      tRefresh.nSeconds = (uint32_t)time(nullptr);
       tRefresh.dwTick = GetTickCount();
 #if D2_OS_MAC
       gHighResTimerInitTimestamp = tRefresh;

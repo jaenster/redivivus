@@ -1602,31 +1602,6 @@
       "dh": "9e987a3d"
     },
     {
-      "name": "GetTime32",
-      "address": "00410790",
-      "lines": [
-        {
-          "line": 1,
-          "address": "00410790"
-        }
-      ],
-      "namespace": "Fog::Src::LogManager",
-      "calledFunctions": [
-        "_time32",
-        "GetTime32"
-      ],
-      "usedTypes": [
-        "__time32_t"
-      ],
-      "dh": "c8915cca",
-      "paramStorage": [
-        [
-          "pTime",
-          "EAX:4"
-        ]
-      ]
-    },
-    {
       "name": "DeleteHighResTimerLock",
       "address": "004107a0",
       "lines": [

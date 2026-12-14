@@ -4,6 +4,28 @@
   "file": "Source/Fog/Src/HighResTimer.cpp",
   "functions": [
     {
+      "name": "time",
+      "address": "00410790",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00410790"
+        }
+      ],
+      "calledFunctions": [
+        "_time32"
+      ],
+      "usedTypes": [
+        "time_t"
+      ],
+      "paramStorage": [
+        [
+          "_Time",
+          "EAX:4"
+        ]
+      ]
+    },
+    {
       "name": "InitHighResTimer",
       "address": "004109d0",
       "lines": [
@@ -17,7 +39,7 @@
         "InitHighResTimer",
         "Atomic64Store",
         "Atomic64Load",
-        "_time32",
+        "time",
         "GetTickCount",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -44,7 +66,7 @@
         "GetHighResolutionTime",
         "GetTickCount",
         "Atomic64Load",
-        "_time32",
+        "time",
         "Atomic64Store"
       ],
       "usedTypes": [
