@@ -1530,7 +1530,7 @@
       ]
     },
     {
-      "name": "GetTime32",
+      "name": "time",
       "address": "00521b40",
       "lines": [
         {
@@ -1538,18 +1538,15 @@
           "address": "00521b40"
         }
       ],
-      "namespace": "Bnclient::_net_sid",
       "calledFunctions": [
-        "_time32",
-        "GetTime32"
+        "_time32"
       ],
       "usedTypes": [
-        "__time32_t"
+        "time_t"
       ],
-      "dh": "e834c5a4",
       "paramStorage": [
         [
-          "pTime",
+          "_Time",
           "EAX:4"
         ]
       ]
@@ -1649,7 +1646,7 @@
       "calledFunctions": [
         "SendAuthCheck",
         "memset",
-        "_time32",
+        "time",
         "GetTickCount",
         "HasPatchFilename",
         "GetReadyFlag",
@@ -2318,7 +2315,7 @@
         "GenerateRandomString",
         "srand",
         "rand",
-        "_time32"
+        "time"
       ],
       "usedTypes": [
         "int32_t"

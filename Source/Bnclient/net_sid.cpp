@@ -1215,13 +1215,6 @@ BOOL __fastcall IncomingPacketHandler(uint8_t nPacketId, char * pBytes, uint32_t
     return bResult;
 }
 
-// Returns _time32(pTime) with pTime passed in EAX (CRT inline time() copy).
-// Provenance: asm 00521b40..00521b49; unreferenced in 1.14d.
-static __time32_t __stdcall GetTime32(__time32_t * pTime) {
-    __time32_t _Var1 = _time32(pTime);
-    return _Var1;
-}
-
 // Initializes the SRP context by calling SetParameters with the Battle.net N (safe prime) and g (generator) values, then seeds the RNG with GetTickCount() for ephemeral key generation. Must be called before any SRP logon/create/change flow.
 void __stdcall InitSRP() {
     // Static local variables (originally global data)
@@ -1375,7 +1368,7 @@ int32_t __stdcall SendAuthCheck() {
 
     D2SidAuthCheckPacketStrc tPacket;
     memset(&tPacket, 0, sizeof(tPacket));
-    const __time32_t nTime = _time32(nullptr);
+    const __time32_t nTime = (__time32_t)time(nullptr);
     g_dwCdKeyClientToken += GetTickCount() + nTime;
     tPacket.dwClientToken = g_dwCdKeyClientToken;
     if (!BnDownload::HasPatchFilename()) {
@@ -1967,12 +1960,11 @@ void __fastcall GenerateRandomString(char * szOutBuf, int32_t nLength) {
       } while (nCharIdx < nLength - 1);
     }
 
-    uint32_t _Seed = _time32(nullptr);
+    uint32_t _Seed = (uint32_t)time(nullptr);
     srand(_Seed);
     szOutBuf[nLength - 1] = '\0';
 }
 
-static void * keep_00521b40 = (0 ? (GetTime32(*(__time32_t * *)0), (void *)0) : (void *)0);
 static void * keep_00522bb0 = (0 ? (GetTime32B(*(__time32_t * *)0), (void *)0) : (void *)0);
 
 } // namespace Bnclient::_net_sid
