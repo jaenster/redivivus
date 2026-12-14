@@ -1121,21 +1121,13 @@ D2UnitStrc * __fastcall CreateMerc(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint
     return pNewMerc;
 }
 
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_4(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlagsEx >> 4 & 1;
-}
-
 D2UnitStrc * __fastcall GetBuyableStackSize(D2UnitStrc * pNpcUnit, int32_t nTargetClassId) {
     if (pNpcUnit->pInventory) {
       D2UnitStrc* pNextItem;
       for (D2UnitStrc* pCurItem = D2Common::INVENTORY::Inventory::GetFirstItem(pNpcUnit->pInventory); pCurItem; pCurItem = pNextItem) {
         D2UnitStrc* pCarriedItem = D2Common::INVENTORY::Inventory::GetCarriedItem(pCurItem);
         pNextItem = D2Common::INVENTORY::Inventory::GetNextItem(pCurItem);
-        if ((!pCarriedItem ? -1 : UnitGetClass(pCarriedItem)) == nTargetClassId && (!pCarriedItem || !FlagBit_D2UnitStrc_eUnitFlagsEx_4(pCarriedItem))) {
+        if ((!pCarriedItem ? -1 : UnitGetClass(pCarriedItem)) == nTargetClassId && (!pCarriedItem || !D2Common::Units::CheckFlagWithMask(pCarriedItem, UNITFLAGEX_ITEMINIT))) {
           return pCarriedItem;
         }
       }
