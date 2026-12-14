@@ -1572,21 +1572,13 @@ void __fastcall DeactivateAura(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t 
     GAME::Event::RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_PERIODICSTATS, nOwnerGUID);
 }
 
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_2(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlags >> 2 & 1;
-}
-
 // 1.14d mac: 0025919b
 BOOL __fastcall ItemEventPhysDamageOnAttacked(::SGAMEDATA * pGame, uint32_t nUnitEvent, D2UnitStrc * pUnit, D2UnitStrc * pTarget, D2DamageStrc * pDamage, uint32_t eSkill, int32_t nSkillLvl) {
     D2DamageStrc sDamage;
     if (!pUnit || !pTarget) {
       return 0;
     }
-    if (!FlagBit_D2UnitStrc_eUnitFlags_2(pTarget)) {
+    if (!D2Common::Units::CheckFlags(pTarget, UNITFLAG_CANBEATTACKED)) {
       return 0;
     }
 
@@ -1610,7 +1602,7 @@ BOOL __fastcall ItemEventLightningDamageOnAttacked(::SGAMEDATA * pGame, uint32_t
     if (!pUnit || !pTarget) {
       return 0;
     }
-    if (!FlagBit_D2UnitStrc_eUnitFlags_2(pTarget)) {
+    if (!D2Common::Units::CheckFlags(pTarget, UNITFLAG_CANBEATTACKED)) {
       return 0;
     }
 
@@ -1634,7 +1626,7 @@ BOOL __fastcall ItemEventFireDamageOnAttacked(::SGAMEDATA * pGame, uint32_t nUni
     if (!pUnit || !pTarget) {
       return 0;
     }
-    if (!FlagBit_D2UnitStrc_eUnitFlags_2(pTarget)) {
+    if (!D2Common::Units::CheckFlags(pTarget, UNITFLAG_CANBEATTACKED)) {
       return 0;
     }
 
@@ -1659,7 +1651,7 @@ BOOL __fastcall ItemEventColdDamageWithFreezeLength(::SGAMEDATA * pGame, uint32_
     if (!pUnit || !pTarget) {
       return 0;
     }
-    if (!FlagBit_D2UnitStrc_eUnitFlags_2(pTarget)) {
+    if (!D2Common::Units::CheckFlags(pTarget, UNITFLAG_CANBEATTACKED)) {
       return 0;
     }
 
