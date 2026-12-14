@@ -622,7 +622,7 @@ static uint32_t __stdcall sCanTargetUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit
     return _bAttackable;
 }
 
-static uint32_t __stdcall sIsValidTarget(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
+static inline uint32_t __stdcall sIsValidTarget(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
     uint32_t _bCanAttack;
     bool bCanAttack;
     if (!(pUnit2 && (int)UnitGetType(pUnit2) >= 0 && (int)UnitGetType(pUnit2) <= 1)) {
@@ -650,26 +650,7 @@ D2UnitStrc * __fastcall ScanTargetsByThreatCallback(::SGAMEDATA * pGame, D2UnitS
     if (!pOther) {
       return 0;
     }
-    if ((int)UnitGetType(pOther) < 0 || (int)UnitGetType(pOther) > 1 || (_bIsDead = UnitIsDead(pOther) , _bIsDead != 0) || !FlagBit_D2UnitStrc_eUnitFlags_2(pOther) || (_bCanAttack = UNIT::SUnit::CheckIfCanAttackTarget(pGame, pUnit, pOther) , !_bCanAttack)) {
-      int32_t nOtherY;
-      if (UnitGetType(pOther) == UNIT_MONSTER && (!pUnit || UnitGetType(pUnit) != UNIT_PLAYER)) {
-        nOtherY = D2Common::Stats::StatsEx::StatsGetAlignment(pUnit);
-        if (!nOtherY && pScan->bNeedLOS) {
-          _bIsDead = D2Common::Monsters::MONSTERS::CheckIfMonsterIsDead(pOther);
-          if (!_bIsDead) {
-            pAiGeneral = UNIT::Monster::GetAiGeneral(pOther);
-            if (pAiGeneral->nAiFlags & 8) {
-              pGridIndex = D2Common::Units::GetYPosFromDynamicPathUnit(pOther);
-              pGridIndex = D2Common::DUNGEON::Dungeon::GetGridIndex(D2Common::Units::UnitGetRoom(pOther), D2Common::Units::GetXPosFromDynamicPathUnit(pOther), pGridIndex);
-              if (pScan->nGridIndex == pGridIndex) {
-                *(uint16_t*)&pAiGeneral->nAiFlags |= 8;
-                pScan->bNeedLOS = 0;
-              }
-            }
-          }
-        }
-      }
-    } else {
+    if (sIsValidTarget(pGame, pUnit, pOther)) {
       pGridIndex = AI::GetDistance(pOther, pUnit);
       if (pGridIndex <= pScan->nMaxScanRadius) {
         _bCanAttack = GetThreatLevel(pOther);
@@ -692,6 +673,25 @@ D2UnitStrc * __fastcall ScanTargetsByThreatCallback(::SGAMEDATA * pGame, D2UnitS
           pScan->pLowThreatUnit = pOther;
           pScan->nLowThreatDistance = pGridIndex;
           return 0;
+        }
+      }
+    } else {
+      int32_t nOtherY;
+      if (UnitGetType(pOther) == UNIT_MONSTER && (!pUnit || UnitGetType(pUnit) != UNIT_PLAYER)) {
+        nOtherY = D2Common::Stats::StatsEx::StatsGetAlignment(pUnit);
+        if (!nOtherY && pScan->bNeedLOS) {
+          _bIsDead = D2Common::Monsters::MONSTERS::CheckIfMonsterIsDead(pOther);
+          if (!_bIsDead) {
+            pAiGeneral = UNIT::Monster::GetAiGeneral(pOther);
+            if (pAiGeneral->nAiFlags & 8) {
+              pGridIndex = D2Common::Units::GetYPosFromDynamicPathUnit(pOther);
+              pGridIndex = D2Common::DUNGEON::Dungeon::GetGridIndex(D2Common::Units::UnitGetRoom(pOther), D2Common::Units::GetXPosFromDynamicPathUnit(pOther), pGridIndex);
+              if (pScan->nGridIndex == pGridIndex) {
+                *(uint16_t*)&pAiGeneral->nAiFlags |= 8;
+                pScan->bNeedLOS = 0;
+              }
+            }
+          }
         }
       }
     }
@@ -1767,6 +1767,5 @@ void __fastcall ApplyTerrorToMonster(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
     GAME::Event::SetEvent(pGame, pTargetMonster, 2, pGame->dwGameFrame + 1, 0, 0);
 }
 
-static void * keep_005dca20 = (0 ? (sIsValidTarget(*(::SGAMEDATA * *)0, *(D2UnitStrc * *)0, *(D2UnitStrc * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Game::Monster::AI
