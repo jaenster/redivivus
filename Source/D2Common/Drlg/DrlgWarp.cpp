@@ -147,17 +147,13 @@ static inline D2RoomExStrc * FindRoomExWithWarpSlotInline(D2DrlgLevelStrc * pLev
     return nullptr;
 }
 
-static inline D2PresetUnitStrc * DRLGROOMEX_FindWarpPresetUnitInline(D2RoomExStrc * pRoomEx) {
+// InitWarpConnectionsBetweenLevels expands it; 0066b010 is the out-of-line copy, unreferenced
+// in 1.14d.
+inline void __fastcall FindWarpPresetUnit(D2RoomExStrc * pRoomEx) {
     D2PresetUnitStrc* pPresetUnit = GetPresetUnits(pRoomEx);
     while (pPresetUnit && pPresetUnit->eType != UNIT_WARP) {
       pPresetUnit = pPresetUnit->pPresetUnitNext;
     }
-
-    return pPresetUnit;
-}
-
-void __fastcall FindWarpPresetUnit(D2RoomExStrc * pRoomEx) {
-    DRLGROOMEX_FindWarpPresetUnitInline(pRoomEx);
 }
 
 // Ensure both levels are allocated+initialized. For each matching visibility-slot pair between eLevel and eLevelTarget, find a room in each level with the corresponding warp flag bit (slot+4), init both rooms, and locate UNIT_WARP preset units. Repeats up to 8 pairs; returns if no matching vis slots.
@@ -186,8 +182,8 @@ void __fastcall InitWarpConnectionsBetweenLevels(D2DrlgStrc * pDrlg, uint8_t nAc
       D2RoomExStrc* pDstRoomEx = FindRoomExWithWarpSlotInline(pDstLevel, nDstVisSlot);
       DUNGEON::Dungeon::InitRoomEx(pSrcRoomEx);
       DUNGEON::Dungeon::InitRoomEx(pDstRoomEx);
-      DRLGROOMEX_FindWarpPresetUnitInline(pSrcRoomEx);
-      DRLGROOMEX_FindWarpPresetUnitInline(pDstRoomEx);
+      FindWarpPresetUnit(pSrcRoomEx);
+      FindWarpPresetUnit(pDstRoomEx);
     }
 }
 
