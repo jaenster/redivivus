@@ -1662,7 +1662,7 @@ void __fastcall Unknown3(D2UnitStrc * pUnit, D2UnitStrc * pItem, int32_t nUnused
 }
 
 // 1.14d mac: 001ba02e
-static void __stdcall sGetItemGoldValue(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
+static inline void __stdcall sGetItemGoldValue(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
     D2Common::INVENTORY::Inventory::SwapPrimaryWeaponOnRemoval(pUnit2->pInventory, pUnit);
     int32_t nSeqMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
     if (nSeqMode != 1) {
@@ -1873,11 +1873,7 @@ void __fastcall RecalcEquippedItemStates(::SGAMEDATA * pGame, D2UnitStrc * pUnit
       }
 
       D2Common::ITEMS::Items::EditItemDataItemFlag(pItem, ITEMFLAG_DISABLED, 1);
-      D2Common::INVENTORY::Inventory::SwapPrimaryWeaponOnRemoval(pUnit->pInventory, pItem);
-      int nMode = D2Common::Units::GetAnimOrSeqMode(pItem);
-      if (nMode == 1) {
-        UnequipItemStats(pGame, pItem, pUnit, nMode, nMode);
-      }
+      sGetItemGoldValue(pGame, pItem, pUnit);
     }
 
     int bAnyItemReenabled;
@@ -3083,11 +3079,7 @@ D2UnitStrc * __fastcall HandleItemDurability(uint32_t dwParam, D2UnitStrc * pUni
 void __fastcall BreakItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pItem) {
     D2InventoryStrc* pInventory = pUnit->pInventory;
     D2Common::ITEMS::Items::EditItemDataItemFlag(pItem, ITEMFLAG_BROKEN, 1);
-    D2Common::INVENTORY::Inventory::SwapPrimaryWeaponOnRemoval(pUnit->pInventory, pItem);
-    eD2UnitStat eStatId = D2Common::Units::GetAnimOrSeqMode(pItem);
-    if (eStatId == UNITSTAT_energy) {
-      UnequipItemStats(pGame, pItem, pUnit, 1, 1);
-    }
+    sGetItemGoldValue(pGame, pItem, pUnit);
 
     RecalcEquippedItemStates(pGame, pUnit, 0);
     D2Common::INVENTORY::Inventory::UpsertToUpdateList(pInventory, pItem);
@@ -6068,7 +6060,6 @@ BOOL __stdcall RemoveStackItem2(uint32_t dwParam1, uint32_t dwParam2) {
     return 0;
 }
 
-static void * keep_0055d940 = (0 ? (sGetItemGoldValue(*(::SGAMEDATA * *)0, *(D2UnitStrc * *)0, *(D2UnitStrc * *)0), (void *)0) : (void *)0);
 static void * keep_00580260 = (0 ? (IsSkillUsableCheck(*(D2UnitStrc * *)0, *(D2SkillStrc * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Game::ITEMS::ItemMode
