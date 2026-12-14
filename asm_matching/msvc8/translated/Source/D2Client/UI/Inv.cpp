@@ -1053,80 +1053,75 @@ void __stdcall DrawInventoryContent(D2UnitStrc * pUnit) {
     }
 
     int32_t nGridIndex = D2Common::Units::GetInventoryRecordId(pUnit, CurrentInventoryPage, GAME::Game::CheckExpansion());
-    // A walk with one shared advance at next_node, except the page check, which advances on its
-    // own: that is the block layout of the original. codegen-chosen: while loop with goto
+    // codegen-chosen: the page check advances on its own
     D2UnitStrc* pNode = D2Common::INVENTORY::Inventory::GetFirstItem(pInventory);
     while (pNode) {
       D2UnitStrc* pItem = D2Common::INVENTORY::Inventory::GetCarriedItem(pNode);
-      if (!pItem || D2Common::INVENTORY::Inventory::ItemGetItemDataD2InventoryGridType(pNode) != 1) {
-        goto next_node;
-      }
-
-      int nX;
-      // codegen-chosen: signed unit-type switch
-      switch ((int)UnitGetType(pItem)) {
-        case UNIT_OBJECT:
-        case UNIT_ITEM:
-        case UNIT_WARP:
-          nX = pItem->pPath.pStaticPath->nPosX;
-          break;
-        default:
-          nX = pItem->pPath.pDynamicPath ? D2Common::PATH::DynamicPath::GetXPos(pItem->pPath.pDynamicPath) : 0;
-          break;
-      }
-
-      int nY;
-      // codegen-chosen: signed unit-type switch
-      switch ((int)UnitGetType(pItem)) {
-        case UNIT_OBJECT:
-        case UNIT_ITEM:
-        case UNIT_WARP:
-          nY = pItem->pPath.pStaticPath->nPosY;
-          break;
-        default:
-          nY = pItem->pPath.pDynamicPath ? D2Common::PATH::DynamicPath::GetYPos(pItem->pPath.pDynamicPath) : 0;
-          break;
-      }
-      uint8_t nItemWidth;
-      uint8_t nItemHeight;
-      D2Common::ITEMS::Items::GetItemsTxtWidthAndHeight(pItem, (char*)&nItemWidth, (char*)&nItemHeight, "d:\\diablo2\\Diablo2\\Source\\D2Common/CmnItems.h", 0x6dc);
-      if (D2Common::ITEMS::Items::GetContainingInventoryPage(pItem) != CurrentInventoryPage) {
-        pNode = D2Common::INVENTORY::Inventory::GetNextItem(pNode);
-        continue;
-      }
-
-      if (pItem == pItemToDescribe && gbInvItemUnderCursorExists) {
-        if (Cursor::GetItemType() != 8 || D2Common::ITEMS::Items::CheckItemsTxtTransmogrify(pItemToDescribe)) {
-          sDrawItemSolidBackground(pCoords, nX, nY, nItemWidth, nItemHeight, 1);
-        } else {
-          sDrawItemSolidBackground(pCoords, nX, nY, nItemWidth, nItemHeight, 0);
+      if (pItem && D2Common::INVENTORY::Inventory::ItemGetItemDataD2InventoryGridType(pNode) == 1) {
+        int nX;
+        // codegen-chosen: signed unit-type switch
+        switch ((int)UnitGetType(pItem)) {
+          case UNIT_OBJECT:
+          case UNIT_ITEM:
+          case UNIT_WARP:
+            nX = pItem->pPath.pStaticPath->nPosX;
+            break;
+          default:
+            nX = pItem->pPath.pDynamicPath ? D2Common::PATH::DynamicPath::GetXPos(pItem->pPath.pDynamicPath) : 0;
+            break;
         }
 
-        Engine::Gfx::DrawItemGfx(pItem, (uint32_t)pCoords->nCellWidth * nX + pCoords->nPixelLeft, (uint32_t)pCoords->nCellHeight * nY + pCoords->nTop);
-        if (D2Common::ITEMS::Items::GetItemsTxtHasInv(pItem) && D2Common::ITEMS::Items::GetMaxSockCount(pItem) > 0 && D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEMFLAG_SOCKETED, 0x51c, ".\\UI\\inv.cpp")) {
-          DrawSocketedItems(pItem, pCoords, (uint32_t)pCoords->nCellWidth * nX + pCoords->nPixelLeft, (uint32_t)pCoords->nCellHeight * nY + pCoords->nTop);
+        int nY;
+        // codegen-chosen: signed unit-type switch
+        switch ((int)UnitGetType(pItem)) {
+          case UNIT_OBJECT:
+          case UNIT_ITEM:
+          case UNIT_WARP:
+            nY = pItem->pPath.pStaticPath->nPosY;
+            break;
+          default:
+            nY = pItem->pPath.pDynamicPath ? D2Common::PATH::DynamicPath::GetYPos(pItem->pPath.pDynamicPath) : 0;
+            break;
         }
-        goto next_node;
-      }
+        uint8_t nItemWidth;
+        uint8_t nItemHeight;
+        D2Common::ITEMS::Items::GetItemsTxtWidthAndHeight(pItem, (char*)&nItemWidth, (char*)&nItemHeight, "d:\\diablo2\\Diablo2\\Source\\D2Common/CmnItems.h", 0x6dc);
+        if (D2Common::ITEMS::Items::GetContainingInventoryPage(pItem) != CurrentInventoryPage) {
+          pNode = D2Common::INVENTORY::Inventory::GetNextItem(pNode);
+          continue;
+        }
 
-      if (D2Common::ITEMS::Items::CheckEquipRequirements(pItem, pPlayer, 0, nullptr, nullptr, nullptr) && !D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEMFLAG_CURSOR, 0x53d, ".\\UI\\inv.cpp") && !UNIT::PlayerIsUnInterruptable(pItem) && D2Common::ITEMS::Items::CheckIfItemIsNotBrokenAndNotDisabled(pItem)) {
-        if (!D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEMFLAG_IDENTIFIED, 0x541, ".\\UI\\inv.cpp")) {
-          sDrawItemSolidBackground(pCoords, nX, nY, nItemWidth, nItemHeight, 4);
-        } else {
-          const int nClassId = UnitGetClass(pItem);
-          D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(nClassId);
-          int nColor = 2;
-          if (pItemsTxt->bQuest && sIsQuestItemConsumable(pItemsTxt)) {
-            nColor = 0;
+        if (pItem == pItemToDescribe && gbInvItemUnderCursorExists) {
+          if (Cursor::GetItemType() != 8 || D2Common::ITEMS::Items::CheckItemsTxtTransmogrify(pItemToDescribe)) {
+            sDrawItemSolidBackground(pCoords, nX, nY, nItemWidth, nItemHeight, 1);
+          } else {
+            sDrawItemSolidBackground(pCoords, nX, nY, nItemWidth, nItemHeight, 0);
           }
-          sDrawItemSolidBackground(pCoords, nX, nY, nItemWidth, nItemHeight, nColor);
-        }
-      } else {
-        sDrawItemSolidBackground(pCoords, nX, nY, nItemWidth, nItemHeight, 0);
-      }
 
-      Engine::Gfx::DrawItemGfx(pItem, (uint32_t)pCoords->nCellWidth * nX + pCoords->nPixelLeft, (uint32_t)pCoords->nCellHeight * nY + pCoords->nTop);
-    next_node:
+          Engine::Gfx::DrawItemGfx(pItem, (uint32_t)pCoords->nCellWidth * nX + pCoords->nPixelLeft, (uint32_t)pCoords->nCellHeight * nY + pCoords->nTop);
+          if (D2Common::ITEMS::Items::GetItemsTxtHasInv(pItem) && D2Common::ITEMS::Items::GetMaxSockCount(pItem) > 0 && D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEMFLAG_SOCKETED, 0x51c, ".\\UI\\inv.cpp")) {
+            DrawSocketedItems(pItem, pCoords, (uint32_t)pCoords->nCellWidth * nX + pCoords->nPixelLeft, (uint32_t)pCoords->nCellHeight * nY + pCoords->nTop);
+          }
+        } else {
+          if (D2Common::ITEMS::Items::CheckEquipRequirements(pItem, pPlayer, 0, nullptr, nullptr, nullptr) && !D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEMFLAG_CURSOR, 0x53d, ".\\UI\\inv.cpp") && !UNIT::PlayerIsUnInterruptable(pItem) && D2Common::ITEMS::Items::CheckIfItemIsNotBrokenAndNotDisabled(pItem)) {
+            if (!D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEMFLAG_IDENTIFIED, 0x541, ".\\UI\\inv.cpp")) {
+              sDrawItemSolidBackground(pCoords, nX, nY, nItemWidth, nItemHeight, 4);
+            } else {
+              const int nClassId = UnitGetClass(pItem);
+              D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(nClassId);
+              int nColor = 2;
+              if (pItemsTxt->bQuest && sIsQuestItemConsumable(pItemsTxt)) {
+                nColor = 0;
+              }
+              sDrawItemSolidBackground(pCoords, nX, nY, nItemWidth, nItemHeight, nColor);
+            }
+          } else {
+            sDrawItemSolidBackground(pCoords, nX, nY, nItemWidth, nItemHeight, 0);
+          }
+
+          Engine::Gfx::DrawItemGfx(pItem, (uint32_t)pCoords->nCellWidth * nX + pCoords->nPixelLeft, (uint32_t)pCoords->nCellHeight * nY + pCoords->nTop);
+        }
+      }
       pNode = D2Common::INVENTORY::Inventory::GetNextItem(pNode);
     }
 
