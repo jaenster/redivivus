@@ -548,9 +548,4 @@ void __fastcall SendWardenResponse(void * pData, uint32_t nLen) {
     exit(-1);
 }
 
-void __stdcall SendWardenResponseHaltTail(int nLine) {
-    Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), nLine);
-    exit(-1);
-}
-
 }}} // namespace D2Client::GAME::Msg
