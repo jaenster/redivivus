@@ -598,14 +598,6 @@ uint32_t __stdcall PLAYER_ValidateSkillMessage_Extern(int * pnUsabilityCode, D2U
 }
 #endif
 
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_6(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlags >> 6 & 1;
-}
-
 static void __stdcall sApplyCurrentSkillFlags(int32_t bIsLocalPlayer, D2UnitStrc * pUnit) {
     D2SkillStrc* pSkill = D2Common::Units::GetCurrentSkill(pUnit);
     if (!pSkill) {
@@ -618,7 +610,7 @@ static void __stdcall sApplyCurrentSkillFlags(int32_t bIsLocalPlayer, D2UnitStrc
       SKILLS::Skills::CltSetSkillFromCurrent(pUnit);
       return;
     }
-    if (!(!bIsLocalPlayer && (!pUnit || !FlagBit_D2UnitStrc_eUnitFlags_6(pUnit)))) {
+    if (!(!bIsLocalPlayer && (!pUnit || !D2Common::Units::CheckFlags(pUnit, UNITFLAG_SKSRVDOFUNC)))) {
       return;
     }
 
@@ -2125,14 +2117,6 @@ static void sCancelRunAndWalk(D2UnitStrc * pUnit) {
     PlayerMessage(1, pUnit, &tMessage, 0);
 }
 
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_14(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlags >> 14 & 1;
-}
-
 // Per-frame client-side state machine driving a player unit's current animation mode. Uses gaPlayerInitStats[playerMode] flag columns to decide behavior: steps the path and plays footstep sounds for moving modes, advances/handles the skill cast step (setting skill flags and re-issuing the current skill) for action modes, and advances or clamps the animation frame per the mode's loop/freeze attribute. On animation completion it transitions the mode: KnockBack restores position/velocity and reverts to GetHit; players with a queued skill set a pending-interact flag; otherwise it clears the current skill, frees the light map, and reverts to Neutral/TownNeutral. Also reloads the COF when needed, handles room-change updates, interpolates facing direction, cancels run/walk, applies active damage-state skill effects, and resolves player collision.
 // @blizzard UnitProcessPlayerModeSimulation
 // 1.14d mac: 001214e5
@@ -2261,7 +2245,7 @@ void __fastcall UnitProcessPlayerModeSimulation(D2UnitStrc * pUnit) {
         }
 
         int32_t nActionFrame = pUnit->nActionFrame;
-        if (bSetFromCurrent && !FlagBit_D2UnitStrc_eUnitFlags_6(pUnit) && (nActionFrame == 1 || nActionFrame == 2 || nActionFrame == 3)) {
+        if (bSetFromCurrent && !D2Common::Units::CheckFlags(pUnit, UNITFLAG_SKSRVDOFUNC) && (nActionFrame == 1 || nActionFrame == 2 || nActionFrame == 3)) {
           SKILLS::Skills::CltSetSkillFromCurrent(pUnit);
         }
       }
@@ -2290,7 +2274,7 @@ void __fastcall UnitProcessPlayerModeSimulation(D2UnitStrc * pUnit) {
         break;
     }
 
-    if (UnitGetMode(pUnit) == eD2PlayerAnimMode_ns::Sequence && FlagBit_D2UnitStrc_eUnitFlags_14(pUnit)) {
+    if (UnitGetMode(pUnit) == eD2PlayerAnimMode_ns::Sequence && D2Common::Units::CheckFlags(pUnit, UNITFLAG_SQGFXCHANGE)) {
       Engine::Gfx::LoadUnitModeCof(pUnit, 0);
     }
 
