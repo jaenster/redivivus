@@ -1247,6 +1247,4 @@ int __fastcall ApproximateDistance(int nDeltaX, int nDeltaY) {
     return (uint32_t)(nAbsY * 0x3d7 + nAbsX * 0x197) >> 10;
 }
 
-static void * keep_00472530 = (0 ? (SetBlizzardState(*(int *)0), (void *)0) : (void *)0);
-
 } // namespace D2Client::Draw::Weather
