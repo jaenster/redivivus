@@ -321,7 +321,8 @@ set(D2_MODULE_D2Launch_UNITS
     Source/D2Launch/Src/MainMenus.cpp  # 0042e5c0, 4 runs
     Source/D2Launch/Src/BnetDialogs.cpp  # 00436ac0, 1 run
     Source/D2Launch/Src/CharSel.cpp  # 004379c0, 3 runs
-    Source/D2Launch/Launcher.cpp  # 0043b490, 1 run
+    Source/D2Launch/Launcher.cpp  # 0043b7a0, 1 run
+    Source/D2Launch/LogoScreen.cpp  # 0043c4f0, 1 run
     Source/D2Launch/SaveFile.cpp  # 0043c530, 2 runs
 )
 

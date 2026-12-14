@@ -649,13 +649,4 @@ int __fastcall EnterEmailMessagePumper(D2IniConfigStrc * pIniConfig, int32_t bCr
     return 0;
 }
 
-void __stdcall UIMenuMainMenuWithoutMenuButWithDiabloLogo() {
-    MainMenus::FormsFreeLists();
-    MainMenus::FormsCreateAnyFormFromListExEx(8);
-    MainMenus::FormsCreateAnyFormFromListExEx(6);
-    MainMenus::FormsCreateAnyFormFromListExEx(7);
-    MainMenus::SetPaletteForDraw(CharSel::gaFrontEndPaletteFiles[2], CharSel::gaFrontEndPaletteFiles[3]);
-    MainMenus::AdjustFormsForKorean();
-}
-
 } // namespace D2Launch::Launcher
