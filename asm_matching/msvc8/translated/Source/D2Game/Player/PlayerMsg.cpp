@@ -1915,10 +1915,12 @@ static eD2ServerIncomingStatus __stdcall sCastSkillOnLocation(D2UnitStrc * pUnit
     return SERVERSTATUS_BAD_DATA;
 }
 
+#ifdef REDIVIVUS_DEV
 // Extern entry for hand-written callers: CastSkillOnLocation itself keeps its unit's linkage.
 eD2ServerIncomingStatus __stdcall CastSkillOnLocation_Extern(D2UnitStrc * pUnit, ::SGAMEDATA * pGame, int32_t nTargetX, int32_t nTargetY, D2SkillStrc * pSkill) {
     return ::D2Game::PLAYER::PlayerMsg::sCastSkillOnLocation(pUnit, pGame, pSkill, nTargetX, nTargetY);
 }
+#endif
 
 // Server-side skill dispatch for player targeting an entity. Resolves dual-swing substitution, checks skill usability (CanUseSkill), and if a skill is blocked by a flags4 condition falls back to SKILL_Attack. On usability==0 with a valid mode, looks up the target unit, follows attached-unit ownership, validates melee/range weapon class against target proximity, then routes to StartModeID or StartModeID. Returns 0 on success, 2 on failure.
 // @sourcefile .\PLAYER\PlrMsg.cpp
