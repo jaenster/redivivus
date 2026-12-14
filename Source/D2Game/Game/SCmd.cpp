@@ -2253,14 +2253,6 @@ static inline int32_t UnitIdOrMinusOne(D2UnitStrc * p) {
     return UnitGetId(p);
 }
 
-// The stat's ItemStatCost record, or null for an id outside the table.
-static D2_FORCEINLINE D2ItemStatCostTxt * AddMonster_GetItemStatCostTxt(int nStat) {
-    if (nStat >= 0 && nStat < D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
-      return &D2Common::ITEMS::Items::sgptDataTable->pTxtItemStatCost[nStat];
-    }
-    return 0;
-}
-
 // The 0xAC add-monster packet: a fixed head, then the bit stream of mode, components, unique info and stats.
 #pragma pack(push, 1)
 struct D2SCmdNewMonsterExStrc {
@@ -2400,8 +2392,8 @@ void __fastcall SendAddMonster(D2ClientStrc * pClient, D2UnitStrc * pUnit) {
           uint16_t nLayer = aStats[i].uKey.sKey.wSubIndex;
           int nStat = aStats[i].uKey.sKey.wStatIndex;
           int nValue = aStats[i].nStatValue;
-          // codegen-chosen: the record looked up from the buffer's stat id again, through a forced-inline getter
-          D2ItemStatCostTxt* pItemStatCostTxt = AddMonster_GetItemStatCostTxt(aStats[i].uKey.sKey.wStatIndex);
+          // codegen-chosen: the record looked up from the buffer's stat id again
+          D2ItemStatCostTxt* pItemStatCostTxt = D2Common::DATATBLS::ItemStats::ItemStatCostGetLine(aStats[i].uKey.sKey.wStatIndex);
           if (pItemStatCostTxt && pItemStatCostTxt->aItemStatFlags[0] & Fog::BitBuffer::gadwBitMasks[0] && pItemStatCostTxt->sendBits > 0) {
             if (!bStatsSent) {
               bStatsSent = TRUE;
