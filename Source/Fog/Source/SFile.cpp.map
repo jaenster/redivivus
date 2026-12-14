@@ -20,50 +20,6 @@
       "dh": "13254a47"
     },
     {
-      "name": "CreateExecutableFolder",
-      "address": "00407540",
-      "lines": [
-        {
-          "line": 1,
-          "address": "00407540"
-        }
-      ],
-      "namespace": "Fog::Source::SFile"
-    },
-    {
-      "name": "DeleteOldLogFiles",
-      "address": "00407570",
-      "lines": [
-        {
-          "line": 1,
-          "address": "00407570"
-        }
-      ],
-      "namespace": "Fog::Source::SFile",
-      "calledFunctions": [
-        "DeleteOldLogFiles",
-        "FileToolsGetExecutableFolderPath",
-        "SStrPack",
-        "SafeCreateDirectoryTree",
-        "JulianDayNumber",
-        "GregorianCalendarFromJulian",
-        "SStrPrintf",
-        "__security_check_cookie"
-      ],
-      "usedTypes": [
-        "_SYSTEMTIME",
-        "int32_t",
-        "uint32_t"
-      ],
-      "dh": "ed4bac10",
-      "paramStorage": [
-        [
-          "szLogPrefix",
-          "ECX:4"
-        ]
-      ]
-    },
-    {
       "name": "LogFileStoreGameStartupInfo",
       "address": "004076b0",
       "lines": [

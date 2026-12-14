@@ -1,6 +1,6 @@
 // Redivivus' own code, not recovered from any Blizzard binary.
 //
-// Fog's old-log sweep (Source/SFile.cpp DeleteOldLogFiles): in the executable's folder it deletes
+// Fog's old-log sweep (Src/ErrorManager.cpp DeleteOldLogFiles): in the executable's folder it deletes
 // <prefix>YYMMDD.txt for the ten days from 5 to 14 days ago. The case makes empty files of its own
 // prefix for days 4, 5, 14 and 15 back and deletes what is left. Pure: no tables.
 #include "Source/Fog/Source/SFile.h"

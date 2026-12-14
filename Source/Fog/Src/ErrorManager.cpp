@@ -482,6 +482,36 @@ void __fastcall GregorianCalendarFromJulian(int32_t nJulianDay, int * pYear, int
     }
 }
 
+// Puts the executable's folder and a trailing '\' into szPath (ESI, nSize bytes in EDI) and creates it. Nothing in 1.14d calls it.
+static inline void CreateExecutableFolder(char * szPath, DWORD nSize) {
+    *szPath = '\0';
+    if (Debug::FileToolsGetExecutableFolderPath(szPath, nSize)) {
+      Storm::Source::SSTR::SStrPack(szPath, "\\", nSize);
+      SafeCreateDirectoryTree(szPath);
+    }
+}
+
+void __fastcall DeleteOldLogFiles(char * szLogPrefix) {
+    _SYSTEMTIME systemTime;
+    char szFilePath[4096];
+    char szLogDir[4096];
+    char* szFileNamePrefix = szLogPrefix;
+    /* LPSYSTEMTIME lpSystemTime for GetLocalTime */ GetLocalTime(&systemTime);
+    CreateExecutableFolder(szLogDir, sizeof(szLogDir));
+
+    uint32_t nYear = (uint32_t)systemTime.wYear;
+    uint32_t nMonth = (uint32_t)systemTime.wMonth;
+    uint32_t nDay = (uint32_t)systemTime.wDay;
+    int32_t nTodayJulian = JulianDayNumber(nYear, nMonth, nDay);
+    int nJulianDay = nTodayJulian - 5;
+    for (int iCount = 0; iCount < 10; iCount++) {
+      GregorianCalendarFromJulian(nJulianDay, (int*)&nYear, (int*)&nMonth, (int*)&nDay);
+      Storm::Source::SSTR::SStrPrintf(szFilePath, sizeof(szFilePath), "%s%s%02d%02d%02d.txt", szLogDir, szFileNamePrefix, (int)nYear % 100, nMonth, nDay);
+      /* LPCSTR lpFileName for DeleteFileA */ DeleteFileA(szFilePath);
+      nJulianDay--;
+    }
+}
+
 } // namespace Fog::Source::SFile
 namespace Fog::Src::ErrorManager {
 
