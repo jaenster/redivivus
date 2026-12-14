@@ -1,5 +1,5 @@
 // crashy src/win/DebugHelp.cpp: the dbghelp wrappers (NDebugHelp) and the minidump writer.
-// 1.14d 00401a40-00402b55, and the unwind handlers at 006ca570-006ca6ea; the functions are in 1.14d address order.
+// 1.14d 00401a60-00402b55 (00401a40 is the lock's constructor in src/win/DbgHelpLock.h), and the unwind handlers at 006ca570-006ca6ea; the functions are in 1.14d address order.
 
 #include "3rdparty/crashy/src/win/WinUtils.h"
 
@@ -69,11 +69,7 @@ namespace Fog { namespace _3rdparty { namespace crashy {
 // strrchr(char *, int), the COMDAT every object that calls strrchr on a char * emits.
 // crashy is built /GL, and link.exe takes the copy of an ordinary object over the code
 // generator's, so the image holds the plain overload with its frame and tail jump.
-
-LPCRITICAL_SECTION __stdcall SYSTEM_EnterCriticalSection(LPCRITICAL_SECTION lpCriticalSection) {
-    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gDbgHelpCritSect);
-    return lpCriticalSection;
-}
+// 00401a40 is CDbgHelpLock's constructor (src/win/DbgHelpLock.h).
 
 void __stdcall LeaveCriticalSection_System() {
     /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gDbgHelpCritSect);
@@ -288,18 +284,7 @@ void __stdcall UnloadSymbols() {
 
 #endif
 
-namespace Fog { namespace _3rdparty { namespace crashy { namespace NDebugHelp {
-
-// Holds the dbghelp critical section for its scope. Every dbghelp wrapper below takes it on entry
-// and releases it on each return; the C++ EH frame and unwind entry of each wrapper are its
-// destructor (00402280 and its siblings: state 0 once EnterCriticalSection returns).
-class CDbgHelpLock {
-  public:
-    CDbgHelpLock() { EnterCriticalSection(&gDbgHelpCritSect); }
-    ~CDbgHelpLock() { LeaveCriticalSection(&gDbgHelpCritSect); }
-};
-
-}}}} // namespace Fog::_3rdparty::crashy::NDebugHelp
+#include "3rdparty/crashy/src/win/DbgHelpLock.h"
 
 #if defined(_WIN32)
 namespace Fog { namespace _3rdparty { namespace crashy { namespace NDebugHelp {

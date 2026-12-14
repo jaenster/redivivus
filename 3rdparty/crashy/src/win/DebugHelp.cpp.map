@@ -4,7 +4,7 @@
   "file": "3rdparty/crashy/src/win/DebugHelp.cpp",
   "functions": [
     {
-      "name": "SYSTEM_EnterCriticalSection",
+      "name": "CDbgHelpLock",
       "address": "00401a40",
       "lines": [
         {
@@ -12,17 +12,16 @@
           "address": "00401a40"
         }
       ],
-      "namespace": "Fog::_3rdparty::crashy",
+      "namespace": "Fog::_3rdparty::crashy::NDebugHelp::CDbgHelpLock",
       "calledFunctions": [
-        "SYSTEM_EnterCriticalSection"
+        "CDbgHelpLock"
       ],
       "usedTypes": [
-        "LPCRITICAL_SECTION"
+        "CDbgHelpLock"
       ],
-      "dh": "0a8db65c",
       "paramStorage": [
         [
-          "lpCriticalSection",
+          "this",
           "Stack[0x4]:4"
         ]
       ]

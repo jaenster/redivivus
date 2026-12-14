@@ -87,16 +87,9 @@ static pfnStackTraceGetSymFromAddr & pStackTraceGetSymFromAddr = *(pfnStackTrace
 static _RTL_CRITICAL_SECTION & lpStackTraceLockEnter = gDbgHelpCritSect;
 #endif
 
+#include "3rdparty/crashy/src/win/DbgHelpLock.h"
+
 namespace Fog::_3rdparty::crashy::NDebugHelp {
-// codegen-chosen: in an unnamed namespace, so the lock's members are inline functions of this unit alone
-namespace {
-class CStackTraceLock {
-  public:
-    CStackTraceLock() { EnterCriticalSection(&gDbgHelpCritSect); }
-    explicit CStackTraceLock(LPCRITICAL_SECTION pLock) { EnterCriticalSection(pLock); }
-    ~CStackTraceLock() { LeaveCriticalSection(&gDbgHelpCritSect); }
-};
-} // namespace
 
 
 static uint8_t __stdcall StackTraceStackRegion(LPCVOID * ppStackBase, LPCVOID pAddress, LPCVOID * ppStackTop) {
@@ -173,7 +166,7 @@ static char __stdcall StackTraceThreadStack(int * pStackSize, DWORD dwThreadId, 
 static __attribute__((noinline)) bool __stdcall GetAddressModule(uintptr_t dwQueryAddr, char * szModuleName, uintptr_t * pdwModuleBase) {
     szModuleName[0] = '\0';
     *pdwModuleBase = 0;
-    CStackTraceLock tLock;
+    CDbgHelpLock tLock;
     if ((Debug::hDbgHelpDll || LoadLibrary()) && (bDebugSymbolsInitialized || LoadSymbols())) {
       pfnStackTraceGetModuleInfo pfnGetModuleInfo = pStackTraceGetModuleInfo;
       if (pfnGetModuleInfo) {
@@ -197,7 +190,7 @@ static __attribute__((noinline)) bool __stdcall GetAddressModule(uintptr_t dwQue
 static __attribute__((noinline)) bool __stdcall GetAddressSymbol(char * szSymbolName, DWORD_PTR dwQueryAddr, uint32_t * pdwSymDisplacement) {
     szSymbolName[0] = '\0';
     *pdwSymDisplacement = 0;
-    CStackTraceLock tLock(&lpStackTraceLockEnter);
+    CDbgHelpLock tLock(&lpStackTraceLockEnter);
     if ((Debug::hDbgHelpDll || LoadLibrary()) && (bDebugSymbolsInitialized || LoadSymbols())) {
       if (pStackTraceGetSymFromAddr) {
         D2ImagehlpSymbol64BufStrc sSymbol;
@@ -239,7 +232,7 @@ static __attribute__((noinline)) bool __stdcall GetAddressFileAndLine(uintptr_t 
     DWORD dwDisplacement;
     szFileName[0] = '\0';
     *pdwLineNumber = 0;
-    CStackTraceLock tLock;
+    CDbgHelpLock tLock;
     if (StackTraceSymbolsReady()) {
       pfnStackTraceGetLine pfnGetLine = pStackTraceGetLine;
       if (pfnGetLine) {
