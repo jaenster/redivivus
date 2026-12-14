@@ -3344,7 +3344,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct mcp0x03data {
     /* 0x20 */ char szGameDescription[32];
     /* 0x40 */ int nGameFlags;
     /* 0x44 */ uint8_t nAlways1;
-    /* 0x45 */ char nDifference;
+    /* 0x45 */ uint8_t nDifference;
     /* 0x46 */ char nMaxPlayers;
 }; __pragma(pack(pop)) D2_PACKED_END
 #endif // D2_DEFINED_mcp0x03data
