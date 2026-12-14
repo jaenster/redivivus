@@ -1012,10 +1012,6 @@ static inline uint8_t ITEMMODE_GetQuestIndexInline(const D2ItemsTxt * pItemsTxt)
     return nQuest;
 }
 
-static inline BOOL ITEMMODE_IsItemInline(D2UnitStrc * pUnit) {
-    return pUnit && UnitGetType(pUnit) == UNIT_ITEM;
-}
-
 // Scans a unit's carried-item list (pUnit2 chain via GetNextItem) to detect whether picking up the quest/unique item pUnit would create a forbidden duplicate. Returns 1 if a duplicate is found, 0 otherwise. Matches on (a) the same unique-item id (when pUnit is a carry-restricted unique, quality 7), or (b) quest-item code collisions against the txt row pointed to by nParam, including a hardcoded table of equivalent/exclusive 4-char quest item codes (e.g. j33/g33 keys, bks/bkd books, htsh/msf/pivt scrolls) and the fq2-pair checks via CheckQuestItemCodePair. Skips corpse-page items. Stops when reaching pUnit itself in the chain.
 // 1.14d mac: 001b70a4
 static BOOL __stdcall sCheckDuplicateQuestItem(D2UnitStrc * pUnit, D2ItemsTxt * pOtherItemsTxt, D2UnitStrc * pUnit2) {
@@ -1034,7 +1030,7 @@ static BOOL __stdcall sCheckDuplicateQuestItem(D2UnitStrc * pUnit, D2ItemsTxt * 
         break;
       }
 
-      if (!ITEMMODE_IsItemInline(pInvItem)) {
+      if (D2Common::Units::GetType(pInvItem) != UNIT_ITEM) {
         pUnit2 = pNext;
         continue;
       }
