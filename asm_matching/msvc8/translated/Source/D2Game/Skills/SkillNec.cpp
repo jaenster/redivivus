@@ -757,9 +757,7 @@ BOOL __fastcall SrvDoFuncCastConvertAoE(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
     int iAuraStatIdx;
     D2SkillsTxt* pSkillsTxt;
     D2SkillAuraCtxStrc pGameArg;
-    int* pAuraStatCalc;
     short int wCurAuraStatId;
-    short int* pSkill;
     pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (pSkillsTxt && pSkillsTxt->aurastat[0] >= -1 && (int)pSkillsTxt->aurastat[0] < D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize && pSkillsTxt->auratargetstate >= 0 && (int)pSkillsTxt->auratargetstate < D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize) {
       int32_t nRadius;
@@ -777,11 +775,8 @@ BOOL __fastcall SrvDoFuncCastConvertAoE(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
       pGameArg.eSkill = eSkill;
       pGameArg.nSkillLvl = nSkillLvl;
       pGameArg.bUpdateAnimRate = 0;
-      iAuraStatIdx = 1;
-      pAuraStatCalc = &pSkillsTxt->aurastatcalc[1];
-      pSkill = (short int*)&pSkillsTxt->aurastat[1];
-      do {
-        wCurAuraStatId = *pSkill;
+      for (iAuraStatIdx = 1; iAuraStatIdx < 6; iAuraStatIdx++) {
+        wCurAuraStatId = pSkillsTxt->aurastat[iAuraStatIdx];
         if (wCurAuraStatId < 0 || (int)wCurAuraStatId >= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
           pGameArg.anStatIds[iAuraStatIdx] = -1;
           break;
@@ -795,13 +790,10 @@ BOOL __fastcall SrvDoFuncCastConvertAoE(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
           pGameArg.bUpdateAnimRate = 1;
         }
 
-        pGameArg.anStatIds[iAuraStatIdx] = (int)*pSkill;
-        nDurationCalc = D2Common::Skills::D2GetSkillCalc(pUnit, *pAuraStatCalc, eSkill, nSkillLvl);
+        pGameArg.anStatIds[iAuraStatIdx] = (int)pSkillsTxt->aurastat[iAuraStatIdx];
+        nDurationCalc = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->aurastatcalc[iAuraStatIdx], eSkill, nSkillLvl);
         pGameArg.anStatValues[iAuraStatIdx] = nDurationCalc;
-        iAuraStatIdx++;
-        pSkill++;
-        pAuraStatCalc++;
-      } while (iAuraStatIdx < 6);
+      }
 
       pGameArg.eAuraState = (int32_t)pSkillsTxt->auratargetstate;
       bResult = SkillsServer::ApplyEffectToUnitsInRange(pGame, pSkillsTxt->aurafilter, pUnit, nRadius, (pfnSkillRangeCb)ApplyConvertToUnit, &pGameArg);
