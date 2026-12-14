@@ -16,10 +16,6 @@ static double gdFogJulianDaysPerYear = 365.25; D2_STATIC_GUARD(gdFogJulianDaysPe
 static double gdFogJulianDaysPerMonth = 30.6001000000000; D2_STATIC_GUARD(gdFogJulianDaysPerMonth, "gdFogJulianDaysPerMonth");
 namespace Fog { namespace Source { namespace SFile {
 
-void __fastcall DeleteFileAThunk(LPCSTR szText) {
-    /* LPCSTR lpFileName for DeleteFileA */ DeleteFileA(szText);
-}
-
 // @wasnamed CloseHandle - a function named after the Win32 API it calls, so the body read as infinite
 // recursion (bResult = ::CloseHandle(hObject)).
 // @evidence Whole body is PUSH ECX; CALL dword ptr [0x006cc134]; RET - a one-instruction forward to

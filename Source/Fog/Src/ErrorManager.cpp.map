@@ -317,6 +317,27 @@
       ]
     },
     {
+      "name": "DeleteFileAThunk",
+      "address": "00406990",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00406990"
+        }
+      ],
+      "namespace": "Fog::Source::SFile",
+      "calledFunctions": [
+        "DeleteFileAThunk"
+      ],
+      "dh": "9207da53",
+      "paramStorage": [
+        [
+          "szText",
+          "ECX:4"
+        ]
+      ]
+    },
+    {
       "name": "GetUseDirectCommand",
       "address": "00406d20",
       "lines": [

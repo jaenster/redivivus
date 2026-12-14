@@ -143,6 +143,10 @@ HANDLE __fastcall CreateFileAThunk(LPCSTR lpFileName, DWORD dwDesiredAccess, DWO
     return hFile;
 }
 
+void __fastcall DeleteFileAThunk(LPCSTR szText) {
+    /* LPCSTR lpFileName for DeleteFileA */ DeleteFileA(szText);
+}
+
 // 1.14d mac: 002ef8fd
 BOOL __stdcall GetUseDirectCommand() {
     return D2Ini_bUseDirect;
