@@ -1409,13 +1409,13 @@ void __fastcall RemoveFromOwnerInventory(::SGAMEDATA * pGame, D2UnitStrc * pUnit
     sInventoryRemoveItemFromOwner(pUnit->pInventory, pItem);
 }
 
-static void sIterateAllUnitsThunk(::SGAMEDATA * pGame, uint32_t * pArgs) {
-    UNIT::SUnit::IterateAllUnits(pGame, (fpSUnitIterateCallback)RemoveFromOwnerInventory, pArgs);
+static inline void sIterateAllUnitsThunk(::SGAMEDATA * pGame, D2UnitStrc * pItem) {
+    UNIT::SUnit::IterateAllUnits(pGame, (fpSUnitIterateCallback)RemoveFromOwnerInventory, pItem);
 }
 
 // 1.14d mac: 001c5503
 void __fastcall DeleteItemAndFreeUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    UNIT::SUnit::IterateAllUnits(pGame, (fpSUnitIterateCallback)RemoveFromOwnerInventory, pUnit);
+    sIterateAllUnitsThunk(pGame, pUnit);
     UNIT::SUnit::FreeServerUnit(pGame, pUnit);
 }
 
@@ -2057,7 +2057,7 @@ inline void __fastcall FreeGroundItem(::SGAMEDATA * pGame, D2UnitStrc * pItem) {
     }
 
     pItem->eUnitFlags &= ~UNITFLAG_TARGETABLE;
-    UNIT::SUnit::IterateAllUnits(pGame, (fpSUnitIterateCallback)RemoveFromOwnerInventory, pItem);
+    sIterateAllUnitsThunk(pGame, pItem);
     UNIT::SUnit::FreeServerUnit(pGame, pItem);
 }
 
@@ -3283,7 +3283,6 @@ void __fastcall GiveGoldOrDrop(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t 
 
 static void * keep_00555d00 = (0 ? (sGetDropListEntry(*(int32_t *)0, *(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
 static void * keep_00557a70 = (0 ? (sRollVariantGraphic(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
-static void * keep_00557fc0 = (0 ? (sIterateAllUnitsThunk(*(::SGAMEDATA * *)0, *(uint32_t * *)0), (void *)0) : (void *)0);
 static void * keep_00558b40 = (0 ? (FreeGroundItem(*(::SGAMEDATA * *)0, *(D2UnitStrc * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Game::ITEMS::Items::Drop
