@@ -3574,16 +3574,8 @@ void __stdcall InitNpcButtonsByClass() {
           TypeOfShopMaybe = 3;
           sSetNpcButtonBuy(0);
           sSetNpcButtonSell(1);
-          // codegen-chosen: the repair buttons written out field by field, as the original expands them
-          gaNpcShopButtons[2].wStringId = 0xd0a;
-          gaNpcShopButtons[2].nActionType = 4;
-          gaNpcShopButtons[2].nIconId = 1;
-          gaNpcShopButtons[2].wCurrentSelection = 6;
-          gaNpcShopButtons[2].nSelectedState = 1;
-          gaNpcShopButtons[3].wStringId = 0x276f;
-          gaNpcShopButtons[3].nActionType = 1;
-          gaNpcShopButtons[3].nIconId = 8;
-          gaNpcShopButtons[3].wCurrentSelection = 0x12;
+          SetNpcButtonRepair(2);
+          SetNpcButtonRepairAll(3);
           gaNpcShopButtonTable[0] = 4;
           bFourthButtonSet = 1;
           break;
@@ -9256,8 +9248,6 @@ static void * keep_00483c20 = (0 ? (IsInTransmogrifyBoxScreenRange(*(int32_t *)0
 static void * keep_00486640 = (0 ? (FormatCharmDesc(*(uint16_t * *)0), (void *)0) : (void *)0);
 static void * keep_00487ba0 = (0 ? (sHandleShopAction(*(DWORD *)0, *(D2UnitStrc * *)0, *(D2UnitStrc * *)0, *(DWORD *)0, *(DWORD *)0, *(DWORD *)0, *(DWORD *)0), (void *)0) : (void *)0);
 static void * keep_0048b640 = (0 ? (GetMercenaryUnit(), (void *)0) : (void *)0);
-static void * keep_00487da0 = (0 ? (SetNpcButtonRepairAll(*(int32_t *)0), (void *)0) : (void *)0);
-static void * keep_00487de0 = (0 ? (SetNpcButtonRepair(*(int32_t *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Client::UI::Inv
 
