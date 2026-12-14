@@ -30,15 +30,25 @@ def output_directory(run):
 OUTPUT = output_directory(os.getenv("REDIVIVUS_IMAGE_RUN", "whole-image"))
 
 
+def renames():
+    """Names that changed in the tree after the evidence tables were made."""
+    with Path(__file__).with_name("renames.tsv").open(encoding="utf-8") as f:
+        return {row["old"]: row["current"] for row in csv.DictReader(f, delimiter="\t")}
+
+
 def evidence(name):
     with (ROOT / f"evidence/{name}.tsv").open(encoding="utf-8-sig", newline="") as f:
-        return list(csv.DictReader(f, delimiter="\t"))
+        rows = list(csv.DictReader(f, delimiter="\t"))
+    if name == "funcmap":
+        names = renames()
+        for row in rows:
+            row["symbol"] = names.get(row["symbol"], row["symbol"])
+    return rows
 
 
 def data_symbols():
     """Follow the global renames in 0ea5f0eac since the last data audit."""
-    with Path(__file__).with_name("renames.tsv").open(encoding="utf-8") as f:
-        names = {row["old"]: row["current"] for row in csv.DictReader(f, delimiter="\t")}
+    names = renames()
     rows = evidence("data-audit")
     for row in rows:
         symbol = row["symbol"]
@@ -298,13 +308,6 @@ def game_rows(pe):
 
 def compare_functions(original, built, link_map, report):
     symbols = function_map(link_map)
-    # The combined LTCG build emits the common lock's two members under
-    # their own C++ names. Resolve by symbol only. Addresses and bytes
-    # are checked below in exactly the same way as for other functions.
-    lock_members = {
-        "?SYSTEM_EnterCriticalSection@crashy@_3rdparty@Fog@@YGPAU_RTL_CRITICAL_SECTION@@PAU4@@Z": "??0CDbgHelpLock@NDebugHelp@crashy@_3rdparty@Fog@@QAE@XZ",
-        "?LeaveCriticalSection_System@crashy@_3rdparty@Fog@@YGXXZ": "??1CDbgHelpLock@NDebugHelp@crashy@_3rdparty@Fog@@QAE@XZ",
-    }
     count = size_sum = same_va = exact = equal_bytes = unknown = 0
     original_game, linked_game = hashlib.sha256(), hashlib.sha256()
     previous_end = same_file_positions = 0
@@ -337,8 +340,6 @@ def compare_functions(original, built, link_map, report):
             previous_end = start + size
             name = row["symbol"]
             candidates = symbols.get(f"_r{start:06x}") or symbols.get(name, [])
-            if not candidates and name in lock_members:
-                candidates = symbols.get(lock_members[name], [])
             if not candidates and name.startswith("??0EnumModuleData@"):
                 candidates = [
                     va for key in symbols if key.startswith("??0EnumModuleData@") for va in symbols[key]
