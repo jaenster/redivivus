@@ -885,16 +885,6 @@ void * __fastcall ReAlloc(D2PoolManagerStrc * pMemory, void * pMemoryToRealloc, 
     exit(-1);
 }
 
-// 1.14d mac: 002f3336
-void * __fastcall AllocClientMemory(size_t nAllocSize, char * szFile, int32_t nLine, int32_t nNull) {
-    void* pMemory = Memory::Alloc(nullptr, nAllocSize, szFile, nLine);
-    if (!pMemory) {
-      Src::ErrorManager::ErrorHandler(ERROR_OutOfMemoryError, szFile, nLine, "");
-    }
-
-    return pMemory;
-}
-
 // 1.14d mac: 002f333f
 BOOL __fastcall FreeClientMemory(void * pMemoryToFree, char * szFile, int32_t nLine, int32_t nNull) {
     void* pMemPtr = pMemoryToFree;
