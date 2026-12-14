@@ -45,6 +45,41 @@ static uint32_t g_bBinkDDrawVideoQuitRequested = 0; D2_STATIC_GUARD(g_bBinkDDraw
 
 namespace D2DDraw { namespace Renderer { namespace DirectDraw {
 
+BOOL __fastcall DrawTransWallTile(D2TileLibraryEntryStrc * pTile, int32_t nPosX, int32_t nPosY, D2GfxLightStrc * pLight, int32_t nScreenPanels, int32_t nAlpha) {
+    BOOL bAnyDrawn = 0;
+    if (D2CMP::SRC::SpriteCache::AllocEntry(pTile, 1, 0)) {
+      int nClipLeft = -0x20;
+      int nClipRight = RENDERER_nWindowWidth;
+      const int nClipBottom = RENDERER_nWindowHeight + 0x20;
+      switch (nScreenPanels) {
+        case 1:
+          nClipRight -= RENDERER_nWindowWidth / 2;
+          break;
+        case 2:
+          nClipLeft = RENDERER_nWindowWidth / 2 - 0x20;
+          break;
+      }
+
+      for (int i = 0; i < pTile->nSubTiles; i++) {
+        const int nSubtileX = pTile->pSubTiles[i].nOffsetX + nPosX;
+        const int nSubtileY = pTile->pSubTiles[i].nOffsetY + nPosY;
+        if (nSubtileX >= nClipLeft && nSubtileX < nClipRight && nSubtileY >= -0x20 && nSubtileY < nClipBottom) {
+          const int nLightIndex = pTile->pSubTiles[i].nOffsetX >> 5;
+          D2GroundSubTileStrc* pSubTile = i + pTile->pSubTiles; // steer-ok: placement kept from the matching body
+          int32_t aCornerLight[4];
+          bAnyDrawn = 1;
+          aCornerLight[0] = pLight[nLightIndex].nIntensity;
+          aCornerLight[3] = pLight[nLightIndex].nIntensity;
+          aCornerLight[1] = pLight[nLightIndex + 1].nIntensity;
+          aCornerLight[2] = pLight[nLightIndex + 1].nIntensity;
+          D2GfxRendereInitFunctionsStrc->nfpDrawRoofTile(pSubTile->pPixelData, nSubtileX, nSubtileY, aCornerLight, (uint8_t)nAlpha);
+        }
+      }
+    }
+
+    return bAnyDrawn;
+}
+
 BOOL __fastcall DrawWallTile(D2TileLibraryEntryStrc * pTile, int32_t nPosX, int32_t nPosY, D2GfxLightStrc * pLight, int32_t nScreenPanels) {
     BOOL bAnyDrawn = 0;
     if (D2CMP::SRC::SpriteCache::AllocEntry(pTile, 1, 0)) {
