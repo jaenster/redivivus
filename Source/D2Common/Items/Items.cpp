@@ -5536,12 +5536,6 @@ static D2_FORCEINLINE int ITEMS_GetQualityByTypeInline(D2UnitStrc * pUnit) {
     return QUALITY_NORMAL;
 }
 
-static D2_FORCEINLINE void ITEMS_SetQualityByTypeInline(D2UnitStrc * pUnit, eD2ItemQuality eItemQuality) {
-    if (Units::GetTypeInline(pUnit) == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
-      pUnit->pUnitData.pUnitDataItem->eQuality = eItemQuality;
-    }
-}
-
 static D2_FORCEINLINE uint8_t ITEMS_GetInvPageInline(D2UnitStrc * pUnit) {
     if (pUnit && UnitGetType(pUnit) == UNIT_ITEM) {
       D2UnitDataItemStrc* pItemData = pUnit->pUnitData.pUnitDataItem;
@@ -5698,7 +5692,7 @@ static void __stdcall SerializeComplexItem(D2UnitStrc * pItemUnit, D2BitBufferSt
         break;
       default:
         if (ITEMS_GetQualityByTypeInline(pItemUnit) != QUALITY_NORMAL) {
-          ITEMS_SetQualityByTypeInline(pItemUnit, QUALITY_NORMAL);
+          SetItemQuality(pItemUnit, QUALITY_NORMAL);
           bQualityReset = TRUE;
         }
 
