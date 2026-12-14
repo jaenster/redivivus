@@ -473,19 +473,11 @@ static int __stdcall sPlrSaveRestoreItemToBodyLoc(D2UnitStrc * pUnit, ::SGAMEDAT
     return 0;
 }
 
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_15(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlagsEx >> 15 & 1;
-}
-
 // Registers: pGame (ECX) and pUnit (EDX) are passed by the callers but not read.
 int32_t __fastcall SaveSerializeItemIfValid(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pItem, char * szText, size_t nSize, int32_t bUseTradeCopy, int32_t bCheckCanSave, int32_t bSizingPass) {
     BOOL bTaskResult;
     int32_t nSerializeResult;
-    if (!pItem || FlagBit_D2UnitStrc_eUnitFlagsEx_15(pItem) || !bUseTradeCopy && bCheckCanSave && !bSizingPass && (bTaskResult = GAME::Task::CanSaveItem(pItem) , !bTaskResult)) {
+    if (!pItem || D2Common::Units::CheckFlagWithMask(pItem, 0x8000) || !bUseTradeCopy && bCheckCanSave && !bSizingPass && (bTaskResult = GAME::Task::CanSaveItem(pItem) , !bTaskResult)) {
       nSerializeResult = 0;
     } else {
       nSerializeResult = D2Common::ITEMS::Items::SerializeItem(pItem, (uint8_t*)szText, nSize, (D2StatListExStrc*)0x1, 1, 0);
