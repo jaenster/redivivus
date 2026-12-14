@@ -559,7 +559,7 @@ void __fastcall MakeFireExposionAttack(D2UnitStrc * pUnit, int32_t nUMod, int32_
     }
 
     D2Common::Units::GetShiftedFrameMetrics(pUnit, &bApply, &nFrameCount);
-    if (!((!pUnit || UnitGetMode(pUnit) == Death) && bApply == 4)) {
+    if (!(D2Common::Units::GetAnimMode(pUnit) == Death && bApply == 4)) {
       return;
     }
 
