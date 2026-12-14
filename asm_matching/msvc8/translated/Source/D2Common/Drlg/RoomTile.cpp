@@ -686,7 +686,7 @@ static D2DrlgTileDataStrc * __stdcall sAddTileData(D2PoolManagerStrc * pPoolMana
 }
 
 // Wall tile types 8 and 9 carry a door.
-static D2_FORCEINLINE bool DRLGROOMTILE_IsDoorWallType(int nTileType) {
+static inline bool DRLGROOMTILE_IsDoorWallType(int nTileType) {
     return nTileType == 9 || nTileType == 8;
 }
 
