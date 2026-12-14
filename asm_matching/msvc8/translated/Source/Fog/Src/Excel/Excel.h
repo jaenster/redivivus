@@ -70,8 +70,6 @@ struct D2BinFieldExcelStrc * __stdcall CreateBinFieldExcelAndFillData(char * pD2
 void __stdcall ParseDataAndPutIntoStructure(struct D2BinFieldExcelStrc * pBinFieldExcel, struct D2BinFieldInputStrc * pBinFieldInput, char * pRecord, uint32_t nLinesCount, int nEndOffset);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Fog)
-// codegen-chosen: ParseBinField is file-static in Excel.cpp; this unused declaration keeps the header's declaration count
-int __stdcall FOG_ParseBinField_PhaseSlot();
 // @sourcefile .\Src\Excel\Excel.cpp
 void __fastcall FreeTxtLinkNode(struct D2TxtLinkNodeStrc * pTxtLinkNode);
 char * __fastcall GetRecordField(struct D2TxtLinkNodeStrc * pClientSideData, int nLinkIndex);
