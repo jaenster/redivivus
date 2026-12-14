@@ -344,7 +344,7 @@ void __fastcall FreeClientList(::SGAMEDATA * pGame) {
 }
 
 // Updates the player's portal-visited bitmask: gets the level ID of the player's current room, maps it to the corresponding portal flag, and OR's it into the player's persistent portal flags. No-op if room or player unit is null.
-static void __stdcall UpdatePortalFlags(D2ClientStrc * gameContext) {
+static inline void __stdcall UpdatePortalFlags(D2ClientStrc * gameContext) {
     if (!(gameContext->pRoom && gameContext->pPlayer)) {
       return;
     }
@@ -450,14 +450,7 @@ static void __stdcall sOnClientRoomChange(D2RoomStrc * pRoom, D2ClientStrc * pCl
     }
 
     pClient->pRoom = pRoom;
-    if (!(pRoom && pClient->pPlayer)) {
-      return;
-    }
-
-    eD2LevelId eNewLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
-    uint32_t dwCurrentPortalFlags = D2Common::Units::GetPlayerPortalFlags(pClient->pPlayer);
-    dwCurrentPortalFlags |= D2Common::DUNGEON::Dungeon::GetPortalFlagFromLevelId(eNewLevelId);
-    D2Common::Units::SetPlayerPortalFlags(pClient->pPlayer, dwCurrentPortalFlags);
+    UpdatePortalFlags(pClient);
 }
 
 // Inserts a player unit into a client's bounded nearest-units list kept sorted by Manhattan distance. Computes |nX-unitX|+|nY-unitY| using the unit's static (objects) or dynamic path position, then maintains an intrusive singly-linked sorted list of up to nMaxSlots entries (each entry = {pUnit, dist, nextLink}, head link at pSortList[2]; current count at pClient->nPacketBuffer+500). If full and the new unit is nearer than the farthest, evicts the tail; otherwise allocates the next free slot. Splices the entry into distance order and updates *ppnMaxDist (the running worst kept distance). Only acts on UNIT_PLAYER units. Custom calling convention: nX in EAX, pSortList in ESI, rest on stack.
@@ -2299,7 +2292,6 @@ void __stdcall Unknown2(uint32_t dwParam) {
 
 }
 
-static void * keep_00537b00 = (0 ? (UpdatePortalFlags(*(D2ClientStrc * *)0), (void *)0) : (void *)0);
 static void * keep_0053a6a0 = (0 ? (SendRoomUnitUpdates(*(D2RoomStrc * *)0, *(D2ClientStrc * *)0), (void *)0) : (void *)0);
 
 static void * keep_0053aa70 = (0 ? (ClearTargetIfMatch(*(::SGAMEDATA * *)0, *(D2UnitStrc * *)0, *(D2UnitStrc * *)0), (void *)0) : (void *)0);
