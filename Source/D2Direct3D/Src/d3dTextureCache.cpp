@@ -94,8 +94,9 @@ static void __fastcall InsertNodeAtTail(D3DTextureCacheNodeStrc * pNode, D3DText
     pCache->pUsedTail = pNode;
 }
 
-// Appends a node to the tail of the free list. Unreferenced in 1.14d.
-static void AppendNodeToFreeTail(D3DTextureCacheStrc * pCache, D3DTextureCacheNodeStrc * pNode) {
+// Appends a node to the tail of the free list.
+// 006ba5e0 is the out-of-line copy, with no callers; InvalidateByTilePtr and EnsureAvailableNode expand it.
+static inline void AppendNodeToFreeTail(D3DTextureCacheStrc * pCache, D3DTextureCacheNodeStrc * pNode) {
     if (!pCache->pFreeHead) {
       pCache->pFreeHead = pNode;
     } else {
@@ -255,16 +256,7 @@ void __fastcall InvalidateByTilePtr(D3DTextureCacheStrc * pCache) {
         pUsedNode->pAssociatedTilePtr->aModes[pUsedNode->nTileSlotIndex].nCacheNode = 0;
         pUsedNode->pAssociatedTilePtr = 0;
       }
-      if (!pCache->pFreeHead) {
-        pCache->nUsedCount--;
-        pCache->pFreeHead = pUsedNode;
-        pCache->pFreeTail = pUsedNode;
-        return;
-      }
-
-      pCache->pFreeTail->pNext = pUsedNode;
-      pUsedNode->pPrev = pCache->pFreeTail;
-      pCache->pFreeTail = pUsedNode;
+      AppendNodeToFreeTail(pCache, pUsedNode);
     }
 
     pCache->nUsedCount--;
@@ -332,14 +324,7 @@ int32_t __fastcall EnsureAvailableNode(D3DTextureCacheStrc * pCache) {
             pEvictNode->pAssociatedTilePtr->aModes[pEvictNode->nTileSlotIndex].nCacheNode = 0;
             pEvictNode->pAssociatedTilePtr = 0;
           }
-          if (!pCache->pFreeHead) {
-            pCache->pFreeHead = pEvictNode;
-          } else {
-            pCache->pFreeTail->pNext = pEvictNode;
-            pEvictNode->pPrev = pCache->pFreeTail;
-          }
-
-          pCache->pFreeTail = pEvictNode;
+          AppendNodeToFreeTail(pCache, pEvictNode);
         }
 
         pCache->nUsedCount--;
@@ -351,6 +336,5 @@ int32_t __fastcall EnsureAvailableNode(D3DTextureCacheStrc * pCache) {
     return bAllocated;
 }
 
-static void * keep_006ba5e0 = (0 ? (AppendNodeToFreeTail(*(D3DTextureCacheStrc * *)0, *(D3DTextureCacheNodeStrc * *)0), (void *)0) : (void *)0);
 static void * keep_006ba600 = (0 ? (PopUsedHead(*(D3DTextureCacheStrc * *)0), (void *)0) : (void *)0);
 } // namespace D2Direct3D::d3dTextureCache
