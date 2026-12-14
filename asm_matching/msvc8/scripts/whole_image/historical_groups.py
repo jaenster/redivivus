@@ -41,7 +41,7 @@ def modules(args, root):
 
 def skip_empty(args, units):
     """Omit inactive units whose only live section repeats default libraries."""
-    empty = {units[n] for n in ("Source/globals/D2Multi", "Source/globals/D2Win", "Redivivus/ghidra_version")}
+    empty = {units[n] for n in ("Source/globals/D2Win", "Redivivus/ghidra_version")}
     defaults = {
         b'/DEFAULTLIB:"libcpmt"',
         b'/DEFAULTLIB:"uuid.lib"',
@@ -74,7 +74,7 @@ def skip_empty(args, units):
         if len(directives) != 1 or not set(directives[0].split()) <= defaults:
             raise ValueError(f"Unexpected directives in inactive unit {path.name}")
         skipped.add(path)
-    if len(skipped) != 22 or not empty <= skipped:
+    if len(skipped) != 21 or not empty <= skipped:
         raise ValueError(f"Unexpected inactive units: {sorted(p.name for p in skipped)}")
     args[:] = [k for k in args if Path(k) not in skipped]
     return sorted(p.name for p in skipped)

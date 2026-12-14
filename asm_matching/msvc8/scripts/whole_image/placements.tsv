@@ -12,6 +12,7 @@ Source/globals/globals	?gszServiceDisplayName@@3PADA	007065e8	17
 Source/globals/globals	?gszLogPrefix_007066b8@@3PADA	007066b8	4096
 Source/D2Launch/Src/MainMenus	?INT_0070cb84@@3HA	0070cb84	4
 Source/D2Multi/Src/ChatDlg	?INT_0070cd78@@3HA	0070cd78	4
+Source/globals/D2Multi	?gWaitInLineTextBox_0070eb00@OOGUtilities@D2Multi@@3UFORMS_PredefinedFormStrc@@A	0070eb00	48
 Source/D2Client/Game/Game	?INT_0070f12c@@3HA	0070f12c	4
 Source/D2Client/Game/Game	?g_UIFlagInitMouseWheel_0070f378@@3UD2UIFlagInitStrc@@A	0070f378	12
 Source/D2Client/Engine/Cursor	?gaCursorPathOffsets_007120d8@@3PAY01HA	007120d8	256

@@ -344,8 +344,8 @@ Each row is a candidate for a later change to the tree.
 | Six widget destructors | [widgets.py](widgets.py) compiles them as members of a genuine virtual base and renames the results. | The widget classes as real C++ classes with virtual destructors and compiler-made tables, in place of the hand-written table arrays. |
 | The crashy units | [crashy.py](crashy.py) rebuilds five units with one shared lock class, reordered lookups and inline helpers that fix the unwind table order. | The lock constructor and destructor at `00401a40` and `00401a60` as members of one class. The reordering and helpers could move as they are. |
 | Functions outside the game census | [d2hell.py](d2hell.py) removes three inline copies of list members that the original lacks. [report.cpp](report.cpp) for one type descriptor. | A form of the list classes that leaves no extra copies. Entries in the function map for all of them. |
-| Data with no definition in the tree | [tables.py](tables.py) (the three zlib notices), [records.py](records.py) and [queue_form.cpp](queue_form.cpp) (ATL parser constants, an unused form record, crash report labels), [metadata.py](metadata.py) and [types.cpp](types.cpp) (type records for classes whose names or virtual tables are separate in the sources), and the repeated language name table in [initialized.py](initialized.py). | Definitions beside their neighbors, as was done for the Warden block and the game tables. The language table needs the original's division into source files, [as described below](#data-and-debug-information). |
-| Names and owners | [renames.tsv](renames.tsv) for 104 symbols, [owners.tsv](owners.tsv) for 32 global fragments, [sdk-guids.tsv](sdk-guids.tsv) for 84 SDK identifiers and [placements.tsv](placements.tsv) for the 60 definitions that are newer than the data audit or that it lists at another address. | The current names and addresses in the evidence tables. |
+| Data with no definition in the tree | [tables.py](tables.py) (the three zlib notices), [records.py](records.py) (ATL parser constants, crash report labels), [metadata.py](metadata.py) and [types.cpp](types.cpp) (type records for classes whose names or virtual tables are separate in the sources), and the repeated language name table in [initialized.py](initialized.py). | Definitions beside their neighbors, as was done for the Warden block and the game tables. The language table needs the original's division into source files, [as described below](#data-and-debug-information). |
+| Names and owners | [renames.tsv](renames.tsv) for 104 symbols, [owners.tsv](owners.tsv) for 32 global fragments, [sdk-guids.tsv](sdk-guids.tsv) for 84 SDK identifiers and [placements.tsv](placements.tsv) for the 61 definitions that are newer than the data audit or that it lists at another address. | The current names and addresses in the evidence tables. |
 | Link order and addresses of functions, data and zero-filled storage | The function and data maps, applied with `/ORDER` and section names by [layout.py](layout.py), [coff.py](coff.py), [initialized.py](initialized.py), [zerofill.py](zerofill.py), [constants.py](constants.py), [exception_order.py](exception_order.py) and [import_order.py](import_order.py). The ordinary module-order link in `native/` has 7.8% of the file's positions. | The original's object and library order. The record cannot fully identify it. |
 | Icons, version record, manifest and export names | The 1.14c update through [release_interface.py](release_interface.py). | A resource script, manifest and export list in the tree. The icon images are Blizzard's and stay outside. |
 
@@ -678,10 +678,12 @@ Neither step copies the original Rich block or supplies product IDs.
   the twelve whole-program objects of the record. LIB creates four
   indexed archives. The builder checks each member against the input,
   uses the actual anonymous
-  constructor name in the order file and excludes 22 units with no live
+  constructor name in the order file and excludes 21 units with no live
   payload. [owners.tsv](owners.tsv) groups 16 global data fragments and
-  16 template fragments with units in the same modules. Nine additional
-  sections or groups from earlier layout steps go with their data owners.
+  16 template fragments with units in the same modules. The D2Multi data
+  fragment stays an object of its own, and with it the link has the 512
+  C++ objects of the record. Nine additional sections or groups from
+  earlier layout steps go with their data owners.
 * [contributions.py](contributions.py) updates section and symbol indices,
   long names, weak aliases, auxiliary records and relocations. It rejects
   conflicting duplicate definitions and checks every retained code section.
@@ -813,8 +815,8 @@ information, follows class relationships in the probe and orders 144
 object locators, hierarchies, base arrays and descriptors.
 [sdk-guids.tsv](sdk-guids.tsv) identifies 84 GUIDs by library and symbol.
 Each comes from an installed SDK object and must match in all 16 bytes.
-[records.py](records.py) compiles ATL metadata and the queue form and
-reconstructs the second compression library notice.
+[records.py](records.py) compiles ATL metadata and reconstructs the
+second compression library notice.
 
 [tables.py](tables.py) writes the three zlib notices from the version
 and credits in this checkout. The image holds the read-only sections of

@@ -238,25 +238,12 @@ def record(obj, name, size):
 
 
 def extra(link):
-    from build import CACHE
-
-    # One unused form and a VC8 linker compatibility object are both live
-    # in the original data. Keep their relocations to the font and vtable.
-    src = Path(__file__).with_name("queue_form.cpp")
-    dest = link.out / "queue_form.obj"
-    run(
-        [os.environ["VC8_NATIVE_CL"], "@" + str(CACHE / "cl.rsp"), "/Y-", "/Fo" + str(dest), src],
-        link.out / "queue_form.log",
-        cwd=link.out,
-    )
-    queue = coff.Object(dest.read_bytes())
-    form = record(queue, "_WaitInLineTextBox", 48)
+    # A VC8 linker compatibility object is live in the original data.
+    # Keep its relocation to the vtable.
     atlobj = coff.Object((link.out / "atl-metadata.obj").read_bytes())
     clash = record(atlobj, "?clash@Define_the_symbol__ATL_MIXED@@3UThank_you@1@A", 4)
-    if form[3] != [(40, "?gaMultiFormFontParamsFont1@OOGUtilities@D2Multi@@3PAHA")] or clash[3] != [
-        (0, "??_7Thank_you@Define_the_symbol__ATL_MIXED@@6B@")
-    ]:
-        raise ValueError("Unexpected form or ATL data relocation")
+    if clash[3] != [(0, "??_7Thank_you@Define_the_symbol__ATL_MIXED@@6B@")]:
+        raise ValueError("Unexpected ATL data relocation")
 
     # The two 1.11 notices differ only by the period before the line
     # ending. Keep both copies, using the string compiled from globals.cpp.
@@ -274,10 +261,8 @@ def extra(link):
     if len(text) != 193:
         raise ValueError("Changed PKWARE notice")
     version = ("_ExplodeNotice", b".data", text.ljust(200, b"\0"), [])
-    wait = private_key(link, "?FORMS_PredefinedFormStrc_0070ead0@?1??UIMenuWaitInLine@OOGUtilities@D2Multi@@")
     widths = private_key(link, "?gaCRT_PKWareHuffCodeWidths@?1??GenAscTabs@explode@PKWARE@")
     groups = [
-        ("Source/D2Multi/OOGUtilities", wait, 48, form),
         ("Source/D2Direct3D/Renderer/Direct3D", "??_R0?AVCAtlException@ATL@@@8", 32, clash),
         ("Source/Storm/3rdparty/PKWARE/explode", widths, 512, version),
     ]
@@ -292,13 +277,4 @@ def extra(link):
         link.order.insert(pos, entry[0].removeprefix("_"))
     path = link.out / "supplemental-data.obj"
     metadata.pack([clash, version]).write(path)
-    # queue_form.cpp defines just this one global. Link its own object,
-    # including the compiler and debug records. /ORDER requires a COMDAT.
-    sec = section_for(queue, form[0])
-    header = queue.headers[sec - 1]
-    if queue.uint(header + 36) != 0xC0300040:
-        raise ValueError("Expected a writable queue form")
-    queue.put(header + 36, queue.uint(header + 36) | coff.COMDAT)
-    queue.data[queue.definition(sec) + 32] = 2
-    queue.write(dest)
-    link.args.extend([str(path), str(dest)])
+    link.args.append(str(path))
