@@ -187,7 +187,7 @@ static inline void sDrlgRoomExSetPriority0(D2RoomExStrc * pRoomEx) {
 }
 
 // Sets RoomEx activation priority to 1. Wrapper for sDrlgRoomExMoveToActivationList(pRoomEx, 1).
-static void __stdcall DrlgRoomExSetPriority1(D2RoomExStrc * pRoom) {
+static inline void __stdcall DrlgRoomExSetPriority1(D2RoomExStrc * pRoom) {
     sDrlgRoomExMoveToActivationList(pRoom, 1);
 }
 
@@ -215,7 +215,7 @@ void __fastcall DrlgRoomExActivateRoomEx(D2RoomExStrc * pRoomEx) {
       return;
     }
 
-    sDrlgRoomExMoveToActivationList(pRoomEx, 1);
+    DrlgRoomExSetPriority1(pRoomEx);
 }
 
 // Ensure tile data and monster presets are initialized for RoomEx. If fRoomStatus > 3, move room into activation list (decompiler omits args).
@@ -659,7 +659,6 @@ static void __stdcall sDrlgRoomSetArreatSummitColors(D2DrlgEnvironmentStrc * pAm
 
 namespace D2Common::DUNGEON::Dungeon {
 
-static void * keep_0061b2a0 = (0 ? (DrlgRoomExSetPriority1(*(D2RoomExStrc * *)0), (void *)0) : (void *)0);
 static void * keep_0061b2b0 = (0 ? (DrlgRoomExSetPriority3(*(D2RoomExStrc * *)0), (void *)0) : (void *)0);
 static void * keep_0061ba10 = (0 ? (LevelIsNotTownAndNotArreatSummit(*(eD2LevelId *)0), (void *)0) : (void *)0);
 static void * keep_0061baf0 = (0 ? (sDrlgRoomExDemoteAndActivate(*(D2RoomExStrc * *)0), (void *)0) : (void *)0);
