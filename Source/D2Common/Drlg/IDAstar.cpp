@@ -168,8 +168,8 @@ static inline D2DrlgRoomAStarNodeStrc * AllocAStarNodeInline(D2DrlgAStarContextS
     return pNode;
 }
 
-static uint8_t * __stdcall sGetDirectionDeltaTable(int32_t nDirFrom, int32_t nDirTo) {
-    return (uint8_t*)(gnDrlgLevelSeed + (nDirTo - nDirFrom & 7U) * 8);
+static inline int * __stdcall sGetDirectionDeltaTable(int32_t nDirFrom, int32_t nDirTo) {
+    return gnDrlgLevelSeed + (nDirTo - nDirFrom & 7U) * 8;
 }
 
 // Checks if a packed coordinate (X|Y) is within the bounding rectangle of the path search area. Returns 1 if inside bounds, 0 otherwise.
@@ -288,7 +288,7 @@ static D2DrlgRoomAStarNodeStrc * __stdcall sAStarExpandNode(int32_t nMaxCost, D2
             pCurNode->nFCost = nFCost;
             pCurNode->nFlags = 0;
             const int nDirection = GetPathDirectionPacked(tNeighbor, tTarget);
-            pCurNode->pSeedPtr = &gnDrlgLevelSeed[((nDirection - pCurNode->pParent->nDirection) & 7) * 8];
+            pCurNode->pSeedPtr = sGetDirectionDeltaTable(pCurNode->pParent->nDirection, nDirection);
             if (pAStarCtx->bRandomizeDirection) {
               const uint32_t nRand = D2_SeedRoll(pAStarCtx->pSeed);
               pCurNode->nDirection = (gnDrlgMemoryMax[nRand & 0x1f] + pCurNode->pParent->nDirection + *pCurNode->pSeedPtr) & 7;
@@ -439,7 +439,5 @@ int32_t __thiscall FindPathAStar(D2DrlgRoomCoordsStrc * pRoomCoords, D2PathTypeA
 
 
 namespace D2Common::Drlg::Path {
-
-static void * keep_0067a5d0 = (0 ? (sGetDirectionDeltaTable(*(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
 
 } // namespace D2Common::Drlg::Path
