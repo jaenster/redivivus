@@ -855,10 +855,12 @@ static BOOL __stdcall sMovePlayerToPosition(int32_t nSkillActionMode, D2UnitStrc
     return 1;
 }
 
+#ifdef REDIVIVUS_DEV
 // Extern entry for hand-written callers: sMovePlayerToPosition itself keeps its unit's linkage.
 BOOL __stdcall CLIENT_MovePlayerToPosition_Extern(D2UnitStrc * pUnit, int16_t nX, int16_t nY, int32_t nSkillActionMode) {
     return ::D2Client::UNIT::Player::sMovePlayerToPosition(nSkillActionMode, pUnit, nX, nY);
 }
+#endif
 
 // Client-side handler for a player attempting to interact with a world object (by unit ID nParam1). Looks up the object, checks the just_portaled curse state for waypoints (classId 0x3b). If within range and line-of-sight, executes UNITMODEACTION_ITEM_INTERACT; otherwise moves the player toward the object's tile position. Stores last skill hit via D2Client for the interaction. Returns without action if object not found.
 static void __stdcall sInteractWithObject(int32_t nObjectGUID, D2UnderMouseStrc * pUnderMouse) {
