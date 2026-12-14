@@ -62,6 +62,29 @@ export function dump(t: Target, includes: string[], o: DumpOptions): { text: str
   return { text: r.stdout, ok: r.status === 0, err: r.stderr };
 }
 
+// Evaluates integer constant expressions for one target: `prelude` (includes, aliases) is compiled
+// with `extern "C" const unsigned rp_probe[] = {exprs}` to LLVM IR, and the array's initializer is
+// read back. Exact sizeof/offsetof values of that target, whatever the host compiler is.
+export function evalConsts(t: Target, prelude: string, exprs: string[], o: DumpOptions): { values: number[]; ok: boolean; err: string } {
+  if (!exprs.length) return { values: [], ok: true, err: "" };
+  mkdirSync(o.workDir, { recursive: true });
+  const src = join(o.workDir, `consts-${t}.cpp`);
+  writeFileSync(src, `${prelude}\nextern "C" const unsigned rp_probe[] = {\n${exprs.map(e => `  (unsigned)(${e}),`).join("\n")}\n};\n`);
+  const argv = [
+    `--target=${t}-w64-mingw32`, `--sysroot=${o.sysrootPrefix}${t}`, "-std=c++17", "-fms-extensions", "-w",
+    "-D__INTRINSIC_DEFINED__rotl16",
+    ...o.defines.map(d => `-D${d}`),
+    `-I${o.src}`, "-S", "-emit-llvm", "-O0", "-o", "-", src,
+  ];
+  const r = spawnSync(o.clang, argv, { maxBuffer: 1 << 30, encoding: "utf8" });
+  if (r.error || r.status !== 0) return { values: [], ok: false, err: r.error ? String(r.error) : r.stderr.split("\n").filter(l => /error/.test(l)).slice(0, 8).join("\n") };
+  const m = r.stdout.match(/@rp_probe = [^\n]*?\[(\d+) x i32\] (zeroinitializer|\[([^\]]*)\])/);
+  if (!m || +m[1] !== exprs.length) return { values: [], ok: false, err: "rp_probe not found in the IR" };
+  const values = m[2] === "zeroinitializer" ? exprs.map(() => 0) : m[3].split(",").map(s => +s.trim().replace(/^i32\s+/, ""));
+  if (values.length !== exprs.length || values.some(v => !Number.isFinite(v))) return { values: [], ok: false, err: "rp_probe initializer not read" };
+  return { values, ok: true, err: "" };
+}
+
 function splitTypeName(s: string): { type: string; name: string; tags: string[] } {
   const tags: string[] = [];
   let m: RegExpMatchArray | null;

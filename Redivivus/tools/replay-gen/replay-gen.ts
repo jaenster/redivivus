@@ -25,7 +25,7 @@ import { existsSync, readFileSync, writeFileSync, mkdtempSync, mkdirSync } from 
 import { join, dirname, resolve } from "node:path";
 import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
-import { buildModel, TARGETS, type Field, type Rec } from "./layout.ts";
+import { buildModel, evalConsts, TARGETS, type Field, type Rec } from "./layout.ts";
 import { takenFunctions } from "./functions.ts";
 import { parseSchema, normName, SchemaError, WALK_LABELS, SKIP_LABELS, type Label, type Len, type Schema, type When } from "./schema.ts";
 
@@ -94,6 +94,8 @@ function labelOf(rec: string, f: Field): Label | undefined {
   return L;
 }
 
+const stripCv = (t: string) => t.replace(/^(const|volatile)\s+/, "").replace(/\s+(const|volatile)$/, "").trim();
+const classifyElem = (f: Field) => (f.type.match(/^(.*?)\s*(?:\[\d+\])+$/)?.[1] ?? f.type);
 const isRecTarget = (f: Field) => !!f.target && recs.has(f.target);
 
 // A scalar field of rec named by a path through its embedded records (a.b.c).
@@ -287,6 +289,12 @@ function lenCxx(T: string, L: Len | undefined, where: string): string {
 
 const labelCxxAll: Record<string, string> = { ...labelCxx, ref: "Label::Ref", data: "Label::Data", asset: "Label::Asset" };
 const assetKinds: string[] = [];     // asset kinds, by index (FieldDesc::nTxt of an asset pointer)
+// The i686 layout of every field (FieldLayout32): offset, element size and pointee element size as
+// expressions, evaluated by clang for i686 after the walk (evalConsts), and whether the scalar is signed.
+const probe: string[] = [];
+const layout32: { at: number; signed: boolean }[][] = [];
+const usingLines: string[] = [];
+const SIGNED = /^(signed char|char|short|int|long|long long|__int64)$/;
 for (const e of synthetic.values()) out.push(`struct ${e.name} { ${cxx(e.target)} * p; };`);
 if (synthetic.size) out.push("");
 
@@ -294,6 +302,8 @@ reach.forEach((n, ri) => {
   const R = recs.get(n)!;
   const T = `R${ri}`;
   const rows: string[] = [];
+  const lay: { at: number; signed: boolean }[] = [];
+  layout32.push(lay);
   for (const f of R.fields) {
     const k = elem(f);
     const count = f.kind === "array" ? f.count! : 1;
@@ -346,12 +356,15 @@ reach.forEach((n, ri) => {
         if (L.cap) cap = lenCxx(T, L.cap, `${n}.${f.name}`);
       }
     }
+    lay.push({ at: probe.length, signed: kind === "kScalar" && label !== "Label::Data" && SIGNED.test(stripCv(f.kind === "array" ? classifyElem(f) : (f.target ?? ""))) });
+    probe.push(off, size, tsize);
     rows.push(`    {"${name}", ${off}, ${size}, ${count}, {${dims.join(", ")}}, ${kind}, ${label}, ${target}, ${tsize}, ${rule}, ${txt}, ${len}, ${poly}, ${first}, ${limit}, ${cap}},`);
     shape.push(`${n}.${f.name}:${kind}:${label}:${target}:${count}`);
   }
   if (!rows.length) rows.push(`    {"<empty>", 0, 0, 0, {0, 0, 0}, kSkip, Label::None, -1, 0, -1, -1, ${NOLEN}, -1, 0, 0, 0, 0, ${NOLEN}, ${NOLEN}},`);
   out.push(`// ${ri}: ${n} (i686 ${R.size.i686}, x86_64 ${R.size.x86_64})`);
   out.splice(out.length - 1, 0, `using R${ri} = ${cxx(n)};`);
+  usingLines.push(`using R${ri} = ${cxx(n)};`);
   out.push(`const F kFields${ri}[] = {`);
   out.push(...rows);
   out.push("};");
@@ -375,12 +388,33 @@ rules.forEach((r, i) => {
   out.push(`const UnionCase kCases${i}[] = {${cs.join(", ")}};  // ${r.owner}.${r.w.field}`);
 });
 out.push("");
+const recSize32At = probe.length;
+for (const n of reach) probe.push(`sizeof(${cxx(n)})`);
+const txtSize32At = probe.length;
+for (const t of S.txt) probe.push(`sizeof(${cxx(t.rec)})`);
+const prelude = [
+  ...S.includes.map(h => `#include "${h}"`), "#include <stddef.h>", "#include <stdint.h>",
+  "#pragma clang diagnostic ignored \"-Winvalid-offsetof\"",
+  "#define RP_OFF(T, m) ((uint32_t)offsetof(T, m))", "#define RP_SIZE(T, m) ((uint32_t)sizeof(((T *)nullptr)->m))",
+  ...[...synthetic.values()].map(e => `struct ${e.name} { ${cxx(e.target)} * p; };`), ...usingLines,
+].join("\n");
+const c32 = evalConsts("i686", prelude, probe, { clang: CLANG, sysrootPrefix: SYSROOT, src: SRC, workDir: work, defines: S.defines });
+if (!c32.ok) fail(`the i686 layout values do not compile:\n${c32.err}`);
+const v32 = c32.values;
+reach.forEach((n, ri) => {
+  out.push(`const FieldLayout32 kLayout32_${ri}[] = {`);
+  const lay = layout32[ri];
+  if (!lay.length) out.push("    {0, 0, 0, 0},");
+  for (const l of lay) out.push(`    {${v32[l.at]}, ${v32[l.at + 1]}, ${v32[l.at + 2]}, ${l.signed ? 1 : 0}},`);
+  out.push("};");
+});
+out.push("");
 out.push("const RecordDesc kRecords[] = {");
 reach.forEach((n, ri) => {
   const R = recs.get(n)!;
   const flags = [S.always.has(n) ? "kRecordAlways" : "", R.tag === "union" ? "kRecordUnion" : ""].filter(Boolean).join(" | ") || "0";
   const nf = Math.max(1, R.fields.length);
-  out.push(`    {"${esc(n)}", (uint32_t)sizeof(${cxx(n)}), kFields${ri}, ${R.fields.length ? nf : 0}, (uint8_t)(${flags})},`);
+  out.push(`    {"${esc(n)}", (uint32_t)sizeof(${cxx(n)}), kFields${ri}, ${R.fields.length ? nf : 0}, (uint8_t)(${flags}), kLayout32_${ri}, ${v32[recSize32At + ri]}u},`);
 });
 out.push("};");
 out.push("");
@@ -393,8 +427,8 @@ if (!rules.length) out.push("    {\"\", 0, 0, 0, nullptr, 0},");
 out.push("};");
 out.push("");
 out.push("const TxtTableDesc kTxt[] = {");
-for (const t of S.txt) out.push(`    {"${esc(t.name)}", "${esc(t.rec)}", (uint32_t)sizeof(${cxx(t.rec)})},`);
-if (!S.txt.length) out.push("    {\"\", \"\", 0},");
+S.txt.forEach((t, i) => out.push(`    {"${esc(t.name)}", "${esc(t.rec)}", (uint32_t)sizeof(${cxx(t.rec)}), ${v32[txtSize32At + i]}u},`));
+if (!S.txt.length) out.push("    {\"\", \"\", 0, 0},");
 out.push("};");
 out.push("");
 out.push(`const char * const kAssetKinds[] = {${assetKinds.map(k => `"${k}"`).join(", ") || "nullptr"}};`);

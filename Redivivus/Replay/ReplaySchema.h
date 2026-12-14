@@ -109,6 +109,17 @@ struct UnionRule {
     uint32_t nCases;
 };
 
+// A field as the i686 build lays it out (the build a 32-bit recorder, Charon's in the 1.14d
+// Game.exe included, writes with), evaluated by clang for i686 when the schema is generated. A
+// build of another width reads such a log through these (ReplayWidth.h): scalars written at their
+// i686 size, and byte offsets into objects measured in the i686 layout.
+struct FieldLayout32 {
+    uint32_t nOffset;
+    uint32_t nElemSize;
+    uint32_t nTargetElemSize;  // Pointer: one pointee element (FieldDesc::nTargetElemSize)
+    uint8_t bSigned;           // a signed integer scalar (sign-extended when widened)
+};
+
 enum RecordFlags : uint8_t {
     kRecordAlways = 1,   // written in full every frame
     kRecordUnion = 2,
@@ -120,12 +131,15 @@ struct RecordDesc {
     const FieldDesc * pFields;
     uint32_t nFields;
     uint8_t nFlags;
+    const FieldLayout32 * pFields32;  // nFields entries, in the order of pFields
+    uint32_t nSize32;
 };
 
 struct TxtTableDesc {
     const char * szName;
     const char * szRecord;
     uint32_t nRowSize;
+    uint32_t nRowSize32;  // in the i686 layout
 };
 
 struct Schema {

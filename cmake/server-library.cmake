@@ -243,6 +243,7 @@ if(D2_SERVER_LIB_SETUP)
             "${CMAKE_SOURCE_DIR}/Redivivus/Replay/ReplayLog.cpp"
             "${CMAKE_SOURCE_DIR}/Redivivus/Replay/ReplaySession.cpp"
             "${CMAKE_SOURCE_DIR}/Redivivus/Replay/ReplayState.cpp"
+            "${CMAKE_SOURCE_DIR}/Redivivus/Replay/ReplayWidth.cpp"
             "${CMAKE_SOURCE_DIR}/Redivivus/Replay/generated/ReplaySchema.gen.cpp"
             "${CMAKE_SOURCE_DIR}/Redivivus/Replay/generated/ReplayFunctions.gen.cpp")
         cmake_language(CALL ${D2_SERVER_LIB_SETUP} redivivus_recorder)

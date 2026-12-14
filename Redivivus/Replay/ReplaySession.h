@@ -26,6 +26,7 @@
 
 #include "Redivivus/Replay/ReplayLog.h"
 #include "Redivivus/Replay/ReplayState.h"
+#include "Redivivus/Replay/ReplayWidth.h"
 
 namespace Replay {
 
@@ -125,6 +126,10 @@ public:
     // The log has no end record (the recorder's process exited or was killed): NextFrame stops at
     // its last whole frame; Header().sTruncated says where the log stops.
     bool Truncated() const { return m_tHeader.bTruncated; }
+    // The log was written by a recorder of another width (a 32-bit one, read by a 64-bit build):
+    // Open rewrote its writings into this build's layout (ReplayWidth.h), and Width() says how.
+    bool Widened() const { return m_bWidened; }
+    const WidthStats & Width() const { return m_tWidth; }
     uint32_t RecordedFrameZeroGameFrame() const { return m_nFrameZeroGameFrame; }
     // Writes the frame-zero values of the shared globals back (those named in aShared).
     void RestoreShared(const std::vector<SharedGlobal> & aShared);
@@ -147,6 +152,8 @@ private:
     void StopClock();
 
     LogHeader m_tHeader;
+    bool m_bWidened = false;
+    WidthStats m_tWidth;
     bool m_bClock = false;
     std::vector<LogRecord> m_aRecords;
     size_t m_nAt = 0;

@@ -249,6 +249,17 @@ bool Player::Open(const std::string & sPath, std::string * psError) {
         *psError = sPath + ": recorded with another schema (regenerate or replay with the build that recorded it)";
         return false;
     }
+    std::string sWidth;
+    if (NeedsWidening(m_tHeader, &sWidth)) {
+        if (!Widen(GeneratedSchema(), m_aRecords, &m_tWidth, &sWidth)) {
+            *psError = sPath + ": " + sWidth;
+            return false;
+        }
+        m_bWidened = true;
+    } else if (!sWidth.empty()) {
+        *psError = sPath + ": " + sWidth;
+        return false;
+    }
     for (m_nAt = 0; m_nAt < m_aRecords.size(); m_nAt++) {
         const LogRecord & rec = m_aRecords[m_nAt];
         Reader r(rec.aPayload);
