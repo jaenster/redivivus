@@ -90,10 +90,6 @@ int16_t __stdcall SFileGetSearchLocale() {
     return gnSFileSearchLocale;
 }
 
-BOOL __fastcall IncomingReturn3(char * pBytes, uint32_t nSize) {
-    return 1;
-}
-
 HANDLE __stdcall GetMCPThread() {
     return MCPThread;
 }

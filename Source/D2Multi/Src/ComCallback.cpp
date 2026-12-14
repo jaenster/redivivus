@@ -848,6 +848,18 @@ void __fastcall FormatChatMessage(char * szText1, char * szText2, char * szForma
     Storm::Source::SSTR::SStrCopy(szFormattedOutput, szText1, 0x7fffffff);
 }
 
+} // namespace D2Multi::ComCallback
+
+namespace D2MCPClient::McpConnect {
+
+BOOL __fastcall IncomingReturn3(char * pBytes, uint32_t nSize) {
+    return 1;
+}
+
+} // namespace D2MCPClient::McpConnect
+
+namespace D2Multi::ComCallback {
+
 // 1.14d mac: 002d66da
 BOOL __fastcall HandleGameListError(uint32_t dwCbArg1, uint32_t dwCbArg2, uint32_t dwParam1, char * szChannelName) {
     pNetworkUnknown->pfnSendJoinChannel(szChannelName, 1, 0);
