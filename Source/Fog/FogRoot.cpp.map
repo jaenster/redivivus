@@ -423,6 +423,52 @@
       ]
     },
     {
+      "name": "ReAllocServerMemory",
+      "address": "0040b4b0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0040b4b0"
+        }
+      ],
+      "namespace": "Fog::Memory",
+      "calledFunctions": [
+        "ReAllocServerMemory",
+        "ReAlloc",
+        "ErrorHandler"
+      ],
+      "usedTypes": [
+        "D2PoolManagerStrc"
+      ],
+      "dh": "3fbcaa22",
+      "paramStorage": [
+        [
+          "pPoolManagerStrc",
+          "ECX:4"
+        ],
+        [
+          "pMemory",
+          "EDX:4"
+        ],
+        [
+          "nNewSize",
+          "Stack[0x4]:4"
+        ],
+        [
+          "szFile",
+          "Stack[0x8]:4"
+        ],
+        [
+          "nLine",
+          "Stack[0xc]:4"
+        ],
+        [
+          "nUnused",
+          "Stack[0x10]:4"
+        ]
+      ]
+    },
+    {
       "name": "ThreadingDeleteCriticalSectionThunk",
       "address": "0040eb60",
       "lines": [
