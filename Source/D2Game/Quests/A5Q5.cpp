@@ -1464,6 +1464,5 @@ BOOL __fastcall OperateFuncWorldstoneStairPortal(D2ObjectOperateFnArg * pOperati
     return 0;
 }
 
-static void * keep_0058d1d0 = (0 ? (PlayLockedSound(*(D2ObjectOperateFnArg * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Game::Quests::QUESTS::A5Q5
