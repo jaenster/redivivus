@@ -4445,12 +4445,12 @@ static void __stdcall sSetEquippedItemAppearance(D2UnitStrc * pUnit, char * szTe
     }
 }
 
-static int32_t __stdcall sCalcSwapActionCode(int32_t nParam1, int32_t nParam2) {
-    if (nParam1) {
-      return nParam2 != 0 ? 0x5U : 0x1U;
+static inline int32_t __stdcall sCalcSwapActionCode(D2UnitStrc * pItem, D2UnitStrc * pSlotItem) {
+    if (pItem) {
+      return pSlotItem != 0 ? 0x5U : 0x1U;
     }
 
-    return nParam2 ? 3 : 0;
+    return pSlotItem ? 3 : 0;
 }
 
 // Decides whether an item can be equipped alongside the unit's current weapon for dual-wield. pUnit=currently-equipped weapon item, pItem1=item being equipped, pCharUnit=the character. Returns 1 if compatible/allowed, 0 if not. Rejects shoots+ammo mismatches and quivers; blocks two-handers unless the Barbarian's 2H-as-1H check passes; otherwise requires both to be weapons and gates on class (Barbarian dual-wield, Assassin/Druid hand-to-hand) via ValidateClassId. Used by item-equip placement logic.
@@ -4606,11 +4606,7 @@ int32_t __stdcall GetEquipActionForBodySlot(D2UnitStrc * pUnit, eD2BodyLocDWORD 
     }
 
     pCurrentSlotItem = GetItemByGridOffset(pInventory, nBodyLoc);
-    if (pItem) {
-      return pCurrentSlotItem != 0 ? 0x5U : 0x1U;
-    }
-
-    return pCurrentSlotItem ? 3 : 0;
+    return sCalcSwapActionCode(pItem, pCurrentSlotItem);
 }
 
 using ::D2Common::Units::GetTypeInline;
@@ -4932,7 +4928,5 @@ void __stdcall Unknown7(D2InventoryStrc * pInventory) {
 void __stdcall Unknown8(D2InventoryStrc * pInventory) {
 
 }
-
-static void * keep_0063db90 = (0 ? (sCalcSwapActionCode(*(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
 
 } // namespace D2Common::INVENTORY::Inventory
