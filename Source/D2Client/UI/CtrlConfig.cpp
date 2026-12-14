@@ -466,9 +466,11 @@ void __stdcall InitStatDescriptionPointers() {
 #define UI_CTRLCFG_TRACK_SPAN() (UI_CTRLCFG_TRACK_BOTTOM() - UI_CTRLCFG_TRACK_TOP() - UI_CTRLCFG_THUMB_HEIGHT())
 #define UI_CTRLCFG_VISIBLE_LINES() (((UI_CTRLCFG_LIST_TOP() + 0x136) - (UI_CTRLCFG_LIST_TOP() + 0x28)) / 0x12)
 
+// The scroll steps of the key-binding list. Its own scroll handlers call it;
+// ControlConfigCalcColumnBounds expands it.
 inline int __stdcall GetControlConfigRowCount() {
     int nRows = gnUICtrlConfigTotalRows;
-    for (int i = 0; i < UI_CTRLCFG_VISIBLE_LINES(); i++) {
+    for (int i = 0; i < UI_GetConfigVisibleLines(); i++) {
       if (--nRows <= 0) {
         return 0;
       }
@@ -892,18 +894,6 @@ void ControlConfigRevertAndClose() {
 }
 
 // 1.14d mac: 000cc609
-// codegen-chosen: a forced-inline twin of GetControlConfigRowCount, which the original expands here
-static __forceinline int UI_GetControlConfigRowCountInline() {
-    int nRows = gnUICtrlConfigTotalRows;
-    for (int i = 0; i < UI_GetConfigVisibleLines(); i++) {
-      if (--nRows <= 0) {
-        return 0;
-      }
-    }
-
-    return nRows;
-}
-
 void __stdcall ControlConfigCalcColumnBounds() {
     const int32_t nPrevFont = D2Win::Src::D2WinFont::SetAndReturnLastFont(0xd);
     // codegen-chosen: the panel geometry recomputed per column; the column count divides unsigned
@@ -917,7 +907,7 @@ void __stdcall ControlConfigCalcColumnBounds() {
     }
     D2Win::Src::D2WinFont::SetAndReturnLastFont(nPrevFont);
 
-    gnUICtrlConfigScrollPosition = (UI_GetConfigListRows() * 0x12 - gnUICtrlConfigScrollMaxLines * 12 - 0x4e) * gnUICtrlConfigScrollOffset / UI_GetControlConfigRowCountInline() + UI_GetConfigListTop() + 0x2f;
+    gnUICtrlConfigScrollPosition = (UI_GetConfigListRows() * 0x12 - gnUICtrlConfigScrollMaxLines * 12 - 0x4e) * gnUICtrlConfigScrollOffset / GetControlConfigRowCount() + UI_GetConfigListTop() + 0x2f;
 }
 
 // 1.14d mac: 000cc533
