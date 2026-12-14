@@ -315,14 +315,18 @@ static void __stdcall sDamageApplyBurning(D2UnitStrc * pUnit, D2UnitStrc * pUnit
     }
 }
 
-// Whether a cold hit may shatter pUnit: a monster whose MonStats2 deadCol flag is clear. Unreferenced in 1.14d;
-// sDamageApplyCold spells out the same check before setting STATE_shatter.
+// Whether a cold hit may shatter pUnit: a monster whose MonStats2 deadCol flag is clear. sDamageApplyCold
+// asks it before setting STATE_shatter; that call is expanded, so the out-of-line copy is unreferenced in 1.14d.
 static inline BOOL DamageCanShatter(D2UnitStrc * pUnit) {
     if (GetType(pUnit) != UNIT_MONSTER) {
       return FALSE;
     }
 
-    return !D2Common::DATATBLS::MonsterTbls::MonStatsMonStats2GetFlagsByBitOffset(D2Common::Units::GetClassId(pUnit), deadCol);
+    if (D2Common::DATATBLS::MonsterTbls::MonStatsMonStats2GetFlagsByBitOffset(D2Common::Units::GetClassId(pUnit), deadCol)) {
+      return FALSE;
+    }
+
+    return TRUE;
 }
 
 // 1.14d mac: 0027b58c
@@ -389,7 +393,7 @@ static void __stdcall sDamageApplyCold(D2UnitStrc * pUnit, int32_t nColdLength, 
       GAME::Event::SetEvent(pGame, pUnit2, 0xc, nExpireFrame, 0, 0);
     }
 
-    if ((int)(D2_SeedRoll(&pUnit2->sSeed) % 100) < 0x14 && pUnit2 && UnitGetType(pUnit2) == UNIT_MONSTER && !D2Common::DATATBLS::MonsterTbls::MonStatsMonStats2GetFlagsByBitOffset(UnitGetClass(pUnit2), deadCol)) {
+    if ((int)(D2_SeedRoll(&pUnit2->sSeed) % 100) < 0x14 && DamageCanShatter(pUnit2)) {
       D2Common::DATATBLS::ItemStats::SetState(pUnit2, STATE_shatter, 1);
       return;
     }
@@ -3355,6 +3359,5 @@ uint16_t __fastcall DamageCalcHitCheck(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
     return wHitFlags;
 }
 
-static void * keep_0057af00 = (0 ? (DamageCanShatter(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Game::UNIT::SUnitDmg
