@@ -130,7 +130,7 @@ void CopySignature(D2FogDebugModuleEntryStrc * pModuleInfo, CV_INFO_PDB20 * pDeb
 }
 
 // An RSDS record's GUID (EAX) into pModuleInfo. Nothing in 1.14d calls it.
-static void CopySignature(D2FogDebugModuleEntryStrc * pModuleInfo, CV_INFO_PDB70 * pDebugRecord) {
+void CopySignature(D2FogDebugModuleEntryStrc * pModuleInfo, CV_INFO_PDB70 * pDebugRecord) {
     pModuleInfo->guidPdb = pDebugRecord->Signature;
 }
 
@@ -480,12 +480,3 @@ namespace Fog::_3rdparty::crashy {
 static void * keep_00404f60 = (0 ? (GetDebugDirectoryDetails(*(uint32_t *)0, *(uint32_t * *)0, *(uint32_t * *)0, *(IMAGE_OPTIONAL_HEADER32 * *)0), (void *)0) : (void *)0);
 
 } // namespace Fog::_3rdparty::crashy
-
-#if defined(_WIN32)
-namespace Fog::_3rdparty::crashy {
-
-static void * keep_00404890 = (0 ? (CopySignature(*(D2FogDebugModuleEntryStrc * *)0, *(CV_INFO_PDB70 * *)0), (void *)0) : (void *)0);
-
-} // namespace Fog::_3rdparty::crashy
-
-#endif
