@@ -311,21 +311,13 @@ static uint32_t __stdcall DrawWorldIsUnitInLineOfSight(D2UnitStrc * pOtherUnit) 
     return 1;
 }
 
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_18(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlagsEx >> 18 & 1;
-}
-
 // Client-side world-render entry for a single unit. Performs visibility culling first: skips drawing if the no-draw flag is set, a dead player whose body has no playerbody state, or a player/merc with attached/invis state; honors perspective bounds and a line-of-sight check. Computes screen X/Y (perspective-scaled with world offsets, or target X/Y otherwise) then dispatches by unit type to the gfx draw routine DrawWorldUnit1: players run the whip/leap skill-trail pre/post hooks; monsters pass an IsMonsterGhostly palette-shift flag and run charge-trail hooks; missiles apply the MissilesTxt x/y/z offsets. On a successful draw sets UNITFLAG_AUTOMAP on the unit. Restores the default perspective factor on exit when perspective was active.
 // 1.14d mac: 00126ea2
 void __fastcall DrawWorldUnit(D2UnitStrc * pUnit, uint32_t nGamma, uint32_t bForce) {
     int nY;
     int nScaledY;
     int nX;
-    if (!bForce && FlagBit_D2UnitStrc_eUnitFlagsEx_18(pUnit)) {
+    if (!bForce && D2Common::Units::CheckFlagWithMask(pUnit, UNITFLAGEX_NODRAW)) {
       return;
     }
 
@@ -1071,12 +1063,18 @@ static void __stdcall sInsertUnitShadowDraw(D2Wall2DrawListStrc * pDrawList, D2W
     pTail->pNext = pEntry;
 }
 
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_7(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
+// The draw grid cell at grid-relative (nX,nY); halts when either is outside the grid.
+static D2_INLINE D2Wall2CellStrc* sGetDrawGridCell(D2Wall2DrawListStrc * pDrawList, int nX, int nY) {
+    if (nX < 0 || nX >= pDrawList->nWall2GridDim) {
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x300);
+      exit(-1);
     }
-    return p->eUnitFlagsEx >> 7 & 1;
+    if (nY < 0 || nY >= pDrawList->nWall2GridDim) {
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x301);
+      exit(-1);
+    }
+
+    return &pDrawList->pWall2[nX + pDrawList->nWall2GridDim * nY];
 }
 
 // Client-side draw-list builder for a single dungeon room within the wall2 (low-perspective wall/roof culling) view. Given pRoom and pnParam (game-view ptr + screen cull rectangle), early-rejects rooms outside the minimap rect, then walks the room's wall tiles and roof tiles: for each on-screen tile it computes iso grid coords (OrthToIsoCoordsDiv160), clears the grid cell's dwFlags, and dispatches to sAddShadowPassTile/AddRoofTile/AddLowerWallTile/AddWallTile by tile type/flags. Then (when pnParam[6]==0) inserts each unit in the room into its grid cell (draw/draw-below/shadow) based on alive state and unit flags. Halts via Fog error if a unit's grid index is out of range. Always returns 1.
@@ -1190,22 +1188,14 @@ BOOL __stdcall CollectRoomTilesAndUnits(D2RoomStrc * pRoom, D2Wall2DrawContextSt
       }
       nIsoX -= pWall2->nWall2GridOriginX;
       nIsoY -= pWall2->nWall2GridOriginY;
-      if (nIsoX < 0 || nIsoX >= pWall2->nWall2GridDim) {
-        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x300);
-        exit(-1);
-      }
-      if (nIsoY < 0 || nIsoY >= pWall2->nWall2GridDim) {
-        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x301);
-        exit(-1);
-      }
-      D2Wall2CellStrc* pCell = &pWall2->pWall2[nIsoX + pWall2->nWall2GridDim * nIsoY];
+      D2Wall2CellStrc* pCell = sGetDrawGridCell(pWall2, nIsoX, nIsoY);
       if (UNIT::CUnit::IsAlive(pUnit)) {
         sInsertUnitDraw(pWall2, pCell, pUnit);
       } else if (D2Common::Units::CheckFlags(pUnit, UNITFLAG_PREDRAW)) {
         sInsertUnitDraw(pWall2, pCell, pUnit);
       } else {
         sInsertUnitDrawBelow(pWall2, pUnit, pCell);
-        if (FlagBit_D2UnitStrc_eUnitFlagsEx_7(pUnit)) {
+        if (D2Common::Units::CheckFlagWithMask(pUnit, UNITFLAGEX_ISINLOS)) {
           sInsertUnitShadowDraw(pWall2, pCell, pUnit);
         }
       }
