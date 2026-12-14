@@ -1621,8 +1621,8 @@ void __fastcall PlrModesBroadcastAllyAndPartyInfo(::SGAMEDATA * pGame, D2UnitStr
 
 // Per-frame server mode tick for a player in Walk/Run mode. Refreshes target, runs Blaze trail if STATE_blaze is set, drains stamina (downgrading Run->Walk on empty), and advances movement via ProcessUnitMovement. Maintains the anti-teleport-hack trail: every ~25ms it records the player's path coords into a ring of 20 slots and, if movement exceeded a distance threshold, advances the slot. When movement completes (mode==2) it resolves any pending interact/queued skill: with no queued skill -> idle + InteractOrPick on the target unit; with a queued skill -> GetSkill/GetSkillMode then StartModeID to begin the skill. Clears bHasPendingInteract. Returns the resulting mode code.
 // 1.14d mac: 001fbe38
-// codegen-chosen: forced-inline reads of the pending interaction, in the shapes the original expands.
-static D2_FORCEINLINE BOOL PLRMODES_HasPendingInteract(D2UnitStrc * pUnit) {
+// codegen-chosen: inline reads of the pending interaction, in the shapes the original expands.
+static inline BOOL PLRMODES_HasPendingInteract(D2UnitStrc * pUnit) {
     if (pUnit) {
       switch (UnitGetType(pUnit)) {
         case UNIT_PLAYER:
@@ -1641,19 +1641,19 @@ static D2_FORCEINLINE BOOL PLRMODES_HasPendingInteract(D2UnitStrc * pUnit) {
     return 0;
 }
 
-static D2_FORCEINLINE int32_t PLRMODES_GetQueuedSkill(D2UnitStrc * pUnit) {
+static inline int32_t PLRMODES_GetQueuedSkill(D2UnitStrc * pUnit) {
     return UnitGetType(pUnit) == UNIT_PLAYER ? (int32_t)pUnit->pUnitData.pUnitDataPlayer->eQueuedSkillId : 0;
 }
 
-static D2_FORCEINLINE uint32_t PLRMODES_GetPendingTargetType(D2UnitStrc * pUnit) {
+static inline uint32_t PLRMODES_GetPendingTargetType(D2UnitStrc * pUnit) {
     return UnitGetType(pUnit) == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer ? pUnit->pUnitData.pUnitDataPlayer->eTargetUnitType : 0;
 }
 
-static D2_FORCEINLINE uint32_t PLRMODES_GetPendingTargetGUID(D2UnitStrc * pUnit) {
+static inline uint32_t PLRMODES_GetPendingTargetGUID(D2UnitStrc * pUnit) {
     return UnitGetType(pUnit) == UNIT_PLAYER ? (pUnit->pUnitData.pUnitDataPlayer ? pUnit->pUnitData.pUnitDataPlayer->nTargetUnitGUID : 0) : 0;
 }
 
-static D2_FORCEINLINE void PLRMODES_ClearPendingInteract(D2UnitStrc * pUnit) {
+static inline void PLRMODES_ClearPendingInteract(D2UnitStrc * pUnit) {
     if (UnitGetType(pUnit) == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer) {
       pUnit->pUnitData.pUnitDataPlayer->bHasPendingInteract = 0;
     }
