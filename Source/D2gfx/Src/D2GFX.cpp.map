@@ -37,6 +37,21 @@
       ]
     },
     {
+      "name": "ClearCurrentRenderedFuncs",
+      "address": "004f5020",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004f5020"
+        }
+      ],
+      "namespace": "D2Win::Src::D2WinMain",
+      "calledFunctions": [
+        "ClearCurrentRenderedFuncs"
+      ],
+      "dh": "62392b61"
+    },
+    {
       "name": "ResetViewportThunk",
       "address": "004f5030",
       "lines": [],

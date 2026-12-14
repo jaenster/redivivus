@@ -154,6 +154,19 @@ BOOL __stdcall CheckGammaForGammaItem() {
     return ::D2gfx::D2GFX::CheckGamma();
 }
 
+}} // namespace D2gfx::D2GFX
+
+namespace D2Win { namespace Src { namespace D2WinMain {
+
+BOOL __stdcall ClearCurrentRenderedFuncs() {
+    RENDERER_CurrentRenderedFunctions = 0;
+    return 1;
+}
+
+}}} // namespace D2Win::Src::D2WinMain
+
+namespace D2gfx { namespace D2GFX {
+
 // JMP thunk
 #if D2_MAC_CARBON
 // 1.14d mac: 002b4b33

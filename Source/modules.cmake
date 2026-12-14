@@ -391,7 +391,7 @@ set(D2_MODULE_D2gfx_GENERATED ON)
 set(D2_MODULE_D2gfx_DATA "Source/globals/D2gfx.cpp")
 set(D2_MODULE_D2gfx_UNIT_ORDER "original-address")
 set(D2_MODULE_D2gfx_UNITS
-    Source/D2gfx/Src/D2GFX.cpp  # 004f5030, 6 runs
+    Source/D2gfx/Src/D2GFX.cpp  # 004f4ff0, 5 runs
 )
 
 # D2Win -> Storm (import): 1.13d D2Win import table: 18 symbol(s) from Storm; also in 1.13c, 1.10f
@@ -414,7 +414,7 @@ set(D2_MODULE_D2Win_DATA "Source/globals/D2Win.cpp")
 set(D2_MODULE_D2Win_UNIT_ORDER "original-address")
 set(D2_MODULE_D2Win_UNITS
     Source/D2Win/D2GFX.cpp  # 004f8fe0, 1 run
-    Source/D2Win/Src/D2WinMain.cpp  # 004f9140, 2 runs
+    Source/D2Win/Src/D2WinMain.cpp  # 004f9140, 1 run
     Source/D2Win/Src/D2WinArchive.cpp  # 004fa9b0, 1 run
     Source/D2Win/Src/D2WinPalette.cpp  # 004fb010, 1 run
     Source/D2Win/Src/D2WinTextBox.cpp  # 004fb5a0, 1 run

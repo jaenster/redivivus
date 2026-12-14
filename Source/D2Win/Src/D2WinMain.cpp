@@ -255,11 +255,6 @@ static unsigned int gdwLastScreenshotTick = {}; D2_STATIC_GUARD(gdwLastScreensho
 
 namespace D2Win::Src::D2WinMain {
 
-BOOL __stdcall ClearCurrentRenderedFuncs() {
-    RENDERER_CurrentRenderedFunctions = 0;
-    return 1;
-}
-
 // Sets gnWindowInitState background DC6 pointer, returns 1
 // 1.14d mac: 0004a5ab
 BOOL __stdcall SetBackgroundDC6(DC6 * pBackgroundDC6) {
