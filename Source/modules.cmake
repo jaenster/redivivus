@@ -582,7 +582,7 @@ set(D2_MODULE_D2Lang_DATA "Source/globals/D2Lang.cpp")
 set(D2_MODULE_D2Lang_UNIT_ORDER "original-address")
 set(D2_MODULE_D2Lang_UNITS
     Source/D2Lang/StrTable/strtable.cpp  # 00524930, 1 run
-    Source/D2Lang/D2LangRoot.cpp  # 00525fb0, 1 run
+    Source/D2Lang/D2LangRoot.cpp  # 00526100, 1 run
     Source/D2Lang/Unicode/UNISYS.cpp  # 005264f0, 1 run
 )
 

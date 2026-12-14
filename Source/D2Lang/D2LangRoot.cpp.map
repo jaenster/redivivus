@@ -4,47 +4,6 @@
   "file": "Source/D2Lang/D2LangRoot.cpp",
   "functions": [
     {
-      "name": "UIFormatNumberWithCommas",
-      "address": "00525fb0",
-      "lines": [
-        {
-          "line": 1,
-          "address": "00525fb0"
-        }
-      ],
-      "namespace": "D2Lang",
-      "calledFunctions": [
-        "UIFormatNumberWithCommas",
-        "GetInstructionPointer",
-        "UnrecoverableInternalErrorHalt",
-        "exit",
-        "_itoa",
-        "__security_check_cookie",
-        "toUnicode",
-        "strcpy"
-      ],
-      "usedTypes": [
-        "WCHAR",
-        "int32_t",
-        "uint32_t"
-      ],
-      "dh": "34d04455",
-      "paramStorage": [
-        [
-          "wszText",
-          "Stack[0x4]:4"
-        ],
-        [
-          "nNumber",
-          "Stack[0x8]:4"
-        ],
-        [
-          "nMaxLen",
-          "Stack[0xc]:4"
-        ]
-      ]
-    },
-    {
       "name": "Utf8DecodeNextChar",
       "address": "00526100",
       "lines": [
