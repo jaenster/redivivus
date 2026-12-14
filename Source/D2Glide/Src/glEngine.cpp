@@ -597,4 +597,8 @@ void __fastcall DrawSolidSquare(POINT * pPoint, BYTE nSize, int32_t nPaletteInde
     }
 }
 
+void __fastcall ClearScreen(BOOL bPartial) {
+    (*GLIDEDLL_grBufferClear_12)(0, '\0', 0);
+}
+
 } // namespace D2Glide::Renderer::Glide
