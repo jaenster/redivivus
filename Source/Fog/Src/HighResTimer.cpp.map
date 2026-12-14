@@ -119,6 +119,30 @@
       "dh": "19808b8c"
     },
     {
+      "name": "GetGlobalMemoryStatus",
+      "address": "00410930",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00410930"
+        }
+      ],
+      "namespace": "Fog::Src::LogManager",
+      "calledFunctions": [
+        "GetGlobalMemoryStatus"
+      ],
+      "usedTypes": [
+        "LPMEMORYSTATUS"
+      ],
+      "dh": "e665ea82",
+      "paramStorage": [
+        [
+          "pMemoryStatus",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
       "name": "InitHighResTimer",
       "address": "004109d0",
       "lines": [

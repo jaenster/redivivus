@@ -134,6 +134,14 @@ ULONGLONG __stdcall GetFreeDiskSpaceForSavePath() {
 }
 #endif
 
+#if defined(_WIN32)
+void GetGlobalMemoryStatus(LPMEMORYSTATUS pMemoryStatus) {
+    memset(pMemoryStatus, 0, sizeof(*pMemoryStatus));
+    /* LPMEMORYSTATUS lpBuffer for GlobalMemoryStatus */ pMemoryStatus->dwLength = sizeof(*pMemoryStatus);
+    GlobalMemoryStatus(pMemoryStatus);
+}
+#endif
+
 #if D2_OS_MAC
 // 1.14d mac: 002f7257
 // The Mac build keeps no atomic 64-bit timestamp: the start time and tick are two plain stores.

@@ -1631,14 +1631,6 @@ void LogWithCategoryVarArgs(char * szText1, char * szText2, ...) {
 }
 
 #if defined(_WIN32)
-void GetGlobalMemoryStatus(LPMEMORYSTATUS pMemoryStatus) {
-    memset(pMemoryStatus, 0, sizeof(*pMemoryStatus));
-    /* LPMEMORYSTATUS lpBuffer for GlobalMemoryStatus */ pMemoryStatus->dwLength = sizeof(*pMemoryStatus);
-    GlobalMemoryStatus(pMemoryStatus);
-}
-#endif
-
-#if defined(_WIN32)
 int __stdcall IsWindowsNT() {
     _OSVERSIONINFOA sVersionInfo;
     memset(&sVersionInfo, 0, sizeof(sVersionInfo));
