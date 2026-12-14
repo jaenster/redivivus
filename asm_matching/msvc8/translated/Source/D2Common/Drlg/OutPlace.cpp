@@ -1662,48 +1662,10 @@ BOOL __fastcall Adjacent4DirMirrored(D2DrlgLevelPlacementStrc * pLevelPlacement)
     int nPrevNode = pLevelPlacement->pLevelData->aEntry[pLevelPlacement->nCurrentNode].nNodeLevelEntryIdPrev;
     D2DrlgCoordsStrc* pCurNode = &pLevelPlacement->aCoordsAndSize[pLevelPlacement->nCurrentNode];
     if (D2_SeedRoll(&pLevelPlacement->sSeed) & 1) {
-      D2DrlgCoordsStrc* pPrevNode = &pLevelPlacement->aCoordsAndSize[nPrevNode];
-      switch (pLevelPlacement->aCurrentDir[pLevelPlacement->nCurrentNode]) {
-        case 0:
-          pCurNode->WorldPosition.x = pPrevNode->WorldPosition.x;
-          pCurNode->WorldPosition.y = pPrevNode->WorldSize.y + pPrevNode->WorldPosition.y;
-          break;
-        case 1:
-          pCurNode->WorldPosition.x = pPrevNode->WorldPosition.x - pCurNode->WorldSize.x;
-          pCurNode->WorldPosition.y = pPrevNode->WorldPosition.y;
-          break;
-        case 2:
-          pCurNode->WorldPosition.x = pPrevNode->WorldSize.x - pCurNode->WorldSize.x + pPrevNode->WorldPosition.x;
-          pCurNode->WorldPosition.y = pPrevNode->WorldPosition.y - pCurNode->WorldSize.y;
-          break;
-        case 3:
-          pCurNode->WorldPosition.x = pPrevNode->WorldSize.x + pPrevNode->WorldPosition.x;
-          pCurNode->WorldPosition.y = pPrevNode->WorldSize.y - pCurNode->WorldSize.y + pPrevNode->WorldPosition.y + 8;
-          break;
-      }
-
+      sCalcEdgeBorderCoords(pCurNode, &pLevelPlacement->aCoordsAndSize[nPrevNode], 3, pLevelPlacement->aCurrentDir[pLevelPlacement->nCurrentNode]);
       gdwDrlgLevelPlacementFlags = 0x800000;
     } else {
-      D2DrlgCoordsStrc* pPrevNode = &pLevelPlacement->aCoordsAndSize[nPrevNode];
-      switch (pLevelPlacement->aCurrentDir[pLevelPlacement->nCurrentNode]) {
-        case 0:
-          pCurNode->WorldPosition.x = pPrevNode->WorldSize.x - pCurNode->WorldSize.x + pPrevNode->WorldPosition.x;
-          pCurNode->WorldPosition.y = pPrevNode->WorldSize.y + pPrevNode->WorldPosition.y;
-          break;
-        case 1:
-          pCurNode->WorldPosition.x = pPrevNode->WorldPosition.x - pCurNode->WorldSize.x;
-          pCurNode->WorldPosition.y = pPrevNode->WorldSize.y - pCurNode->WorldSize.y + pPrevNode->WorldPosition.y;
-          break;
-        case 2:
-          pCurNode->WorldPosition.x = pPrevNode->WorldPosition.x;
-          pCurNode->WorldPosition.y = pPrevNode->WorldPosition.y - pCurNode->WorldSize.y;
-          break;
-        case 3:
-          pCurNode->WorldPosition.x = pPrevNode->WorldSize.x + pPrevNode->WorldPosition.x;
-          pCurNode->WorldPosition.y = pPrevNode->WorldPosition.y - 8;
-          break;
-      }
-
+      sCalcEdgeBorderCoordsFlipped(pCurNode, &pLevelPlacement->aCoordsAndSize[nPrevNode], 3, pLevelPlacement->aCurrentDir[pLevelPlacement->nCurrentNode]);
       gdwDrlgLevelPlacementFlags = 0x400000;
     }
 
