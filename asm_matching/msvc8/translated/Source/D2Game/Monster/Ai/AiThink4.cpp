@@ -8526,8 +8526,8 @@ void __fastcall InitBaalThrone(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiPara
 
 }
 
-// codegen-chosen: the superunique row's monster class, forced inline as the original expands it
-static D2_FORCEINLINE int32_t BaalThroneGetWaveClass(int32_t nSuperUnique) {
+// codegen-chosen: the superunique row's monster class, inline as the original expands it
+static inline int32_t BaalThroneGetWaveClass(int32_t nSuperUnique) {
     D2SuperUniquesTxt* pSuperUniqTxt = D2Common::DATATBLS::MonsterTbls::SuperUniquesGetLine(nSuperUnique);
     if (!pSuperUniqTxt) {
       return -1;
