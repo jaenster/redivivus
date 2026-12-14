@@ -325,8 +325,8 @@ void __fastcall InitLevelDifficultyScaling(::SGAMEDATA * pGame, D2MonsterLevelDa
 }
 
 // The monster's component bytes, or null for a missing unit, a non-monster or no monster data.
-// codegen-chosen: forced-inline getter with its own null-unit test
-static D2_FORCEINLINE uint8_t * MonsterComponentsOrNull(D2UnitStrc * pUnit) {
+// codegen-chosen: inline getter with its own null-unit test
+static inline uint8_t * MonsterComponentsOrNull(D2UnitStrc * pUnit) {
     if (!pUnit || UnitGetType(pUnit) != UNIT_MONSTER) {
       return nullptr;
     }
