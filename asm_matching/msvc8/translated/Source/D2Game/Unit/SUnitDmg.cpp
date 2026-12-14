@@ -1736,15 +1736,6 @@ static void __stdcall sDamageRemoveObjectAtSameCoords(int32_t nClassId, D2UnitSt
     } while (true);
 }
 
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-// steer-ok: generated-form FlagBit getter
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_31(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlags >> 31 & 1;
-}
-
 // Server-side kill handler for player and monster units. Guards against already-dead or unkillable units (MonStats killable flag). For monsters: optionally removes the unit from its owner's pet list, awards kill XP and arena credit to the attacker, fires the Death lifecycle transition (computing facing direction from attacker position), triggers quest callbacks, and handles objCol-flagged monster cleanup (e.g. removing companion objects at coords 0x23B/0x23C). No-ops on invalid unit types.
 // 1.14d mac: 0027e888
 void __fastcall KillMonster(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pAttacker, BOOL bRemoveFromOwner) {
@@ -1820,7 +1811,7 @@ void __fastcall KillMonster(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc 
     pMonsterKill.nAnimatedMode1 = nDirection;
     pMonsterKill.pTargetUnit = pAttacker;
     D2Game::Monster::MonsterMode::ExecuteLifecycleTransition(pGame, &pMonsterKill, 1);
-    if (!FlagBit_D2UnitStrc_eUnitFlags_31(pUnit)) {
+    if (!D2Common::Units::CheckFlags(pUnit, UNITFLAG_ISREVIVE)) {
       Quests::QUESTS::OnMonsterKilled(pGame, pUnit, pAttacker);
     }
 
