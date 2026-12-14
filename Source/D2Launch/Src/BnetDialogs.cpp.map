@@ -1,0 +1,103 @@
+{
+  "source": "Redivivus, https://github.com/jaenster/redivivus (MIT, the Redivivus contributors)",
+  "version": 2,
+  "file": "Source/D2Launch/Src/BnetDialogs.cpp",
+  "functions": [
+    {
+      "name": "ClearBnetProgressBarAndTimer",
+      "address": "00436ac0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00436ac0"
+        }
+      ],
+      "namespace": "D2Launch::MainMenus",
+      "calledFunctions": [
+        "ClearBnetProgressBarAndTimer"
+      ],
+      "dh": "619712a7"
+    },
+    {
+      "name": "BnetConnectionProgress",
+      "address": "00436ad0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00436ad0"
+        }
+      ],
+      "namespace": "D2Launch::MainMenus",
+      "calledFunctions": [
+        "BnetConnectionProgress",
+        "ClearAllLines",
+        "GetLocaleString",
+        "SetText",
+        "GetTickCount",
+        "sprintf",
+        "SetTextFromAnsiSimple"
+      ],
+      "usedTypes": [
+        "WCHAR",
+        "int32_t"
+      ],
+      "dh": "271b4ef2"
+    },
+    {
+      "name": "BnetConnectionPollCallback",
+      "address": "004374f0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004374f0"
+        }
+      ],
+      "namespace": "D2Launch::MainMenus",
+      "calledFunctions": [
+        "BnetConnectionPollCallback",
+        "BnetConnectionProgress",
+        "ClearBusyFlag",
+        "ClearMessageLoopFlag",
+        "GetBusyFlag"
+      ],
+      "dh": "48ee70a5",
+      "paramStorage": [
+        [
+          "nFrameIndex",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "UIMenuConnectinToBattleNetWitProgressDots",
+      "address": "00437550",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00437550"
+        }
+      ],
+      "namespace": "D2Launch::MainMenus",
+      "calledFunctions": [
+        "UIMenuConnectinToBattleNetWitProgressDots",
+        "GetTickCount",
+        "FormsFreeList",
+        "SetGlobalFlag",
+        "FormsCreateAnyFormFromList",
+        "FormsSetGlobalFormImage",
+        "SetUnsetFlag0x08",
+        "GetLocaleString",
+        "SetText",
+        "SetGlobalValue1",
+        "BnetConnectionProgress"
+      ],
+      "usedTypes": [
+        "D2ControlStrc",
+        "D2WinTextBox",
+        "WCHAR",
+        "int32_t"
+      ],
+      "dh": "4b5e5d76"
+    }
+  ]
+}

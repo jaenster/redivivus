@@ -4216,11 +4216,6 @@ static int gnRealmListCount = 0; D2_STATIC_GUARD(gnRealmListCount, "gnRealmListC
 static uint32_t gnBnetConnectionSuccessFlag = 0; D2_STATIC_GUARD(gnBnetConnectionSuccessFlag, "gnBnetConnectionSuccessFlag");
 static uint32_t gnMCPConnectThreadHandle = 0; D2_STATIC_GUARD(gnMCPConnectThreadHandle, "gnMCPConnectThreadHandle");
 static D2ControlStrc * gpCtlBnetProgressBar2 = 0; D2_STATIC_GUARD(gpCtlBnetProgressBar2, "gpCtlBnetProgressBar2");
-static ::D2WinTextBox * gpCtlBnetProgressBar = 0; D2_STATIC_GUARD(gpCtlBnetProgressBar, "gpCtlBnetProgressBar");
-static ::D2WinTextBox * gpCtlBnetProgressText = 0; D2_STATIC_GUARD(gpCtlBnetProgressText, "gpCtlBnetProgressText");
-static int gbBnetProgressActive = 0; D2_STATIC_GUARD(gbBnetProgressActive, "gbBnetProgressActive");
-static HANDLE ghBnetConnectHandle = 0; D2_STATIC_GUARD(ghBnetConnectHandle, "ghBnetConnectHandle");
-static unsigned int gbBNetConnectionProgressFlag = {0}; D2_STATIC_GUARD(gbBNetConnectionProgressFlag, "gbBNetConnectionProgressFlag");
 static ::D2WinEditBox * gpCharSelAccountNameInputControl = 0; D2_STATIC_GUARD(gpCharSelAccountNameInputControl, "gpCharSelAccountNameInputControl");
 static ::D2WinEditBox * gpCtlDisconnectMessage1 = 0; D2_STATIC_GUARD(gpCtlDisconnectMessage1, "gpCtlDisconnectMessage1");
 static ::D2WinEditBox * gpCtlDisconnectMessage2 = 0; D2_STATIC_GUARD(gpCtlDisconnectMessage2, "gpCtlDisconnectMessage2");
@@ -9080,57 +9075,6 @@ BOOL __stdcall OnPressCreateCharacterOk(D2ControlStrc * pControl) {
     return 1;
 }
 
-void __stdcall ClearBnetProgressBarAndTimer() {
-    gpCtlBnetProgressBar = 0;
-    gpCtlBnetProgressText = 0;
-}
-
-// 1.14d mac: 002bb3b7
-void __stdcall BnetConnectionProgress() {
-    char szDots[256];
-    int nConnectionState;
-    if (!gpCtlBnetProgressBar) {
-      return;
-    }
-
-    Launcher::gpBNetCallbacks->pfnGetConnectionState(&nConnectionState);
-    switch (nConnectionState) {
-      case 0:
-        gbBnetProgressActive = 0x1433;
-      break;
-      case 1:
-        gbBnetProgressActive = 0x1434;
-      break;
-      case 2:
-        gbBnetProgressActive = 0x1435;
-      break;
-      case 3:
-        gbBnetProgressActive = 0x1436;
-      break;
-      case 4:
-        gbBnetProgressActive = 0x1437;
-      break;
-      case 5:
-        gbBnetProgressActive = 0x1438;
-      break;
-      case 6:
-        gbBnetProgressActive = 0x1439;
-      break;
-      default:
-        gbBnetProgressActive = -1;
-    }
-
-    D2Win::Src::D2WinTextBox::ClearAllLines(gpCtlBnetProgressBar);
-    if (gbBnetProgressActive >= 0) {
-      D2Win::Src::D2WinTextBox::SetText(gpCtlBnetProgressBar, D2Lang::StrTable::strtable::GetLocaleString((uint16_t)gbBnetProgressActive), 0, false, 0);
-    }
-
-    DWORD dwTickCount = GetTickCount();
-    sprintf(szDots, "%.*s", (int)((dwTickCount - gbBNetConnectionProgressFlag) / 0xfa % 0x14) + 1, "....................");
-    D2Win::Src::D2WinTextBox::ClearAllLines(gpCtlBnetProgressText);
-    D2Win::Src::D2WinTextBox::SetTextFromAnsiSimple(gpCtlBnetProgressText, szDots);
-}
-
 // 1.14d mac: 002bb7fc
 static BOOL sIsValidEmailAddress(char * szText) {
     uint32_t nTextLen;
@@ -9417,57 +9361,6 @@ void __stdcall UIMenuYouWereDisconnectedFromBattleNet3() {
 BOOL __stdcall OnPressShowDisconnectedFromBattleNet2ForBnetDisconnected3(D2ControlMsg * pControlMsg) {
     UIMenuYouWereDisconnectedFromBattleNet2();
     return 1;
-}
-
-// 1.14d mac: 002bb344
-int __stdcall BnetConnectionPollCallback(int nFrameIndex) {
-    BnetConnectionProgress();
-    if (!ghBnetConnectHandle) {
-      Launcher::ClearBusyFlag();
-      ghBnetConnectHandle = Launcher::gpBNetCallbacks->pfnConnectToBattleNet();
-      if (!ghBnetConnectHandle) {
-        goto stop_message_loop;
-      }
-    }
-
-    DWORD dwWaitResult;
-    dwWaitResult = WaitForSingleObject(ghBnetConnectHandle, 0);
-    if (!dwWaitResult) {
-      D2Win::Src::D2WinMain::ClearMessageLoopFlag();
-    }
-
-    BOOL bBusy;
-    bBusy = Launcher::GetBusyFlag();
-    if (!bBusy) {
-      return 1;
-    }
-
-    Launcher::gpBNetCallbacks->pfnDisconnect();
-    stop_message_loop:
-    D2Win::Src::D2WinMain::ClearMessageLoopFlag();
-    return 1;
-}
-
-void __stdcall UIMenuConnectinToBattleNetWitProgressDots() {
-    gbBNetConnectionProgressFlag = GetTickCount();
-    FormsFreeList();
-    SetGlobalFlag(1);
-    D2ControlStrc* pBackgroundControl = FormsCreateAnyFormFromList(0xe2);
-    D2Win::Src::D2WinMain::FormsSetGlobalFormImage(pBackgroundControl, 0);
-    D2Win::Src::D2WinMain::SetUnsetFlag0x08(pBackgroundControl, 1);
-    pBackgroundControl = FormsCreateAnyFormFromList(0xe3);
-    D2Win::Src::D2WinMain::SetUnsetFlag0x08(pBackgroundControl, 1);
-    ::D2WinTextBox* pTextBox = (::D2WinTextBox*)FormsCreateAnyFormFromList(0xe4);
-    D2Win::Src::D2WinMain::SetUnsetFlag0x08((D2ControlStrc*)pTextBox, 1);
-    D2Win::Src::D2WinTextBox::SetText(pTextBox, D2Lang::StrTable::strtable::GetLocaleString(0x1433), 0, false, 0);
-    gpCtlBnetProgressBar = (::D2WinTextBox*)FormsCreateAnyFormFromList(0xe5);
-    D2Win::Src::D2WinMain::SetUnsetFlag0x08((D2ControlStrc*)gpCtlBnetProgressBar, 1);
-    gpCtlBnetProgressText = (::D2WinTextBox*)FormsCreateAnyFormFromList(0xe6);
-    D2Win::Src::D2WinMain::SetUnsetFlag0x08((D2ControlStrc*)gpCtlBnetProgressText, 1);
-    gbBnetProgressActive = -1;
-    ghBnetConnectHandle = (HANDLE)0x0;
-    SetGlobalValue1(Launcher::SetBusyFlag);
-    BnetConnectionProgress();
 }
 
 // pfnOnPress1 at Stack[-0x118] is declared OnPress * although the decompiler reports it
