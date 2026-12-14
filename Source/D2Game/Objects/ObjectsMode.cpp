@@ -3324,11 +3324,6 @@ void __fastcall ObjmodeFinalizePortalLink(::SGAMEDATA * pGame, D2UnitStrc * pOwn
     D2Common::Units::SetObjectPortalFlags(pBluePortal, byPortalFlags);
 }
 
-void __stdcall ObjmodeFinalizePortalLinkHaltTail(int nLine) {
-    Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), nLine);
-    exit(-1);
-}
-
 // 1.14d mac: 001f3a53
 void __fastcall HandleUnitRevival(::SGAMEDATA * pGame, D2UnitStrc * pOwner, D2UnitStrc * pUnit, bool * pbRevived) {
     int nCurHp = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_hitpoints, 0);
