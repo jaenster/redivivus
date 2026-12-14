@@ -295,3 +295,20 @@ int32_t __stdcall ReadHuffmanValue(D2BitBufferStrc * pBitBuffer, int32_t * pHuff
 }
 
 }} // namespace Fog::BitBuffer
+
+namespace Fog { namespace Save {
+
+// 1.14d mac: 002eca03
+DWORD __stdcall CalcChecksum(uint8_t * pSaveFile, int32_t nSize) {
+    int nIndex;
+    DWORD dwChecksum = 0;
+    for (nIndex = 0; nIndex < nSize; nIndex++) {
+      uint8_t* pbCur;
+      pbCur = pSaveFile + nIndex;
+      dwChecksum = (uint32_t)*pbCur + (uint32_t)((int)dwChecksum < 0) + dwChecksum * 2;
+    }
+
+    return dwChecksum;
+}
+
+}} // namespace Fog::Save

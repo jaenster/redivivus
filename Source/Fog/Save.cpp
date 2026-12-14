@@ -8,19 +8,6 @@
 
 namespace Fog::Save {
 
-// 1.14d mac: 002eca03
-DWORD __stdcall CalcChecksum(uint8_t * pSaveFile, int32_t nSize) {
-    int nIndex;
-    DWORD dwChecksum = 0;
-    for (nIndex = 0; nIndex < nSize; nIndex++) {
-      uint8_t* pbCur;
-      pbCur = pSaveFile + nIndex;
-      dwChecksum = (uint32_t)*pbCur + (uint32_t)((int)dwChecksum < 0) + dwChecksum * 2;
-    }
-
-    return dwChecksum;
-}
-
 // Computes the .d2s save-file checksum-style accumulator over nSize bytes at pbData: sums gnGameSaveDataVersion[byte] for each input byte (the global is a 256-entry weight/lookup table indexed by byte value, not a literal version int). Returns the accumulated int. __stdcall. Used to validate/seed integrity of save data blocks.
 int32_t __stdcall CalcChecksum2(uint8_t * pbData, int32_t nSize) {
     // Static local variables (originally global data)
