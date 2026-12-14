@@ -139,6 +139,28 @@
       ]
     },
     {
+      "name": "EditboxCallbackMainMenuShowDisconnectMessage",
+      "address": "00436f20",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00436f20"
+        }
+      ],
+      "namespace": "D2Launch::MainMenus",
+      "calledFunctions": [
+        "EditboxCallbackMainMenuShowDisconnectMessage",
+        "ShowDisconnectMessage"
+      ],
+      "dh": "f861fbec",
+      "paramStorage": [
+        [
+          "pUnknown",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
       "name": "BnetConnectionPollCallback",
       "address": "004374f0",
       "lines": [

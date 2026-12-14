@@ -118,6 +118,13 @@ int __stdcall EnterEmailAddressPump(int nFrameIndex) {
     return 1;
 }
 
+// Edit-box change callback installed via D2WINEDITBOX_SetInputMode @004fdb00 into D2WinEditBox+0x26c (fpChangeCallback). Signature proven by RET 0x4 (1 stack arg, callee cleans) and MOV EAX,1.
+// 1.14d mac: 002bbd8d
+int __stdcall EditboxCallbackMainMenuShowDisconnectMessage(void * pUnknown) {
+    ShowDisconnectMessage();
+    return 1;
+}
+
 // 1.14d mac: 002bb344
 int __stdcall BnetConnectionPollCallback(int nFrameIndex) {
     BnetConnectionProgress();
