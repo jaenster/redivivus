@@ -440,7 +440,6 @@ int32_t __thiscall FindPathAStar(D2DrlgRoomCoordsStrc * pRoomCoords, D2PathTypeA
 
 namespace D2Common::Drlg::Path {
 
-static void * keep_0067a590 = (0 ? (AllocAStarNodeInline(*(D2DrlgAStarContextStrc * *)0), (void *)0) : (void *)0);
 static void * keep_0067a5d0 = (0 ? (sGetDirectionDeltaTable(*(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
 
 } // namespace D2Common::Drlg::Path
