@@ -1579,7 +1579,7 @@ void __stdcall SetQuantity(D2SkillStrc * pSkill, int32_t nQuantity) {
     pSkill->nQuantity = nQuantity;
 }
 
-static uint32_t __stdcall sGetAnimModeIndex(int32_t nPlayerClass, int32_t nMonMode) {
+static inline uint32_t __stdcall sGetAnimModeIndex(int32_t nPlayerClass, int32_t nMonMode) {
     if (nPlayerClass == 6 && nMonMode == 4) {
       return 0xc;
     }
@@ -1677,8 +1677,7 @@ void __stdcall GetStateTransformGfx(D2UnitStrc * pUnit, eD2UnitType * pUnitType,
               int32_t nGfxClass = pStatesTxt->gfxclass;
               *pGfxClass = nGfxClass;
               if (UnitGetType(pUnit) == UNIT_MONSTER) {
-                int32_t nAnimMode = *pAnimMode;
-                *pAnimMode = nGfxClass == 6 && nAnimMode == 4 ? 12 : INT_ARRAY_006eb308[nAnimMode];
+                *pAnimMode = sGetAnimModeIndex(nGfxClass, *pAnimMode);
               }
               return;
             }
@@ -3631,7 +3630,6 @@ void __stdcall FillSkillsList(D2UnitStrc * pUnit) {
 }
 
 static void * keep_006437e0 = (0 ? (FindSkillByIdAndOwner(*(D2UnitStrc * *)0, *(eD2Skills *)0, *(int32_t *)0), (void *)0) : (void *)0);
-static void * keep_00645160 = (0 ? (sGetAnimModeIndex(*(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
 static void * keep_006454c0 = (0 ? (sCheckMonsterCorpseSelectable(*(int32_t *)0, *(D2UnitStrc * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Common::Skills
