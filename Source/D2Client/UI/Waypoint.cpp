@@ -658,6 +658,4 @@ void __stdcall InputWaypointMouseDown(D2UIMouseMsgStrc * pMsg) {
     }
 }
 
-static void * keep_0049c470 = (0 ? (IsOnCloseButton(*(int *)0, *(int *)0), (void *)0) : (void *)0);
-
 } // namespace D2Client::UI::Waypoint
