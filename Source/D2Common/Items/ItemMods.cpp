@@ -314,7 +314,7 @@ static D2StatListExStrc * __stdcall sGetOrCreateStatList(D2UnitStrc * pUnit, D2U
     return pStatList;
 }
 
-static BOOL __stdcall IsEnhancedPercentStat(int32_t nValue) {
+static inline BOOL __stdcall IsEnhancedPercentStat(int32_t nValue) {
     switch (nValue) {
       case 0x10:
       case 0x11:
@@ -496,7 +496,7 @@ int32_t __fastcall PropertyFuncSimpleStatWithContext(int32_t nType, D2UnitStrc *
     if (!nValue) {
       return 0;
     }
-    if ((int)eStatCode >= 0x10 && (int)eStatCode <= 0x12 || nType == 1) {
+    if (IsEnhancedPercentStat(eStatCode) || nType == 1) {
       sMaximizeStatForEnhanced(eStatCode, pItemUnit);
     }
 
@@ -3529,7 +3529,6 @@ int GetPropertiesTxtCount() {
     return Items::sgptDataTable->nTxtPropertiesSize;
 }
 
-static void * keep_0065cca0 = (0 ? (IsEnhancedPercentStat(*(int32_t *)0), (void *)0) : (void *)0);
 static void * keep_0065d1f0 = (0 ? (sPropertyFuncSimpleStatThunk1(*(int32_t *)0, *(int32_t *)0, *(int32_t *)0, *(D2UnitStrc * *)0, *(int32_t *)0, *(eD2UnitStat *)0, *(D2UnitStrc * *)0, *(uint32_t *)0), (void *)0) : (void *)0);
 static void * keep_0065d2e0 = (0 ? (sPropertyFuncSimpleStatThunk2(*(int32_t *)0, *(int32_t *)0, *(int32_t *)0, *(D2UnitStrc * *)0, *(int32_t *)0, *(eD2UnitStat *)0, *(D2UnitStrc * *)0, *(uint32_t *)0), (void *)0) : (void *)0);
 
