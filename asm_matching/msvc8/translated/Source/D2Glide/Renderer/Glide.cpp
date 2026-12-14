@@ -1518,8 +1518,8 @@ BOOL __fastcall DrawWallTile(D2TileLibraryEntryStrc * pTile, int32_t nPosX, int3
     return bResult;
 }
 
-// codegen-chosen: the texture coordinate as one double sum scaled and truncated, forced inline as the original expands it
-static D2_FORCEINLINE float GLIDE_TruncTexCoord(double dBias, double dPos, double dScale) {
+// codegen-chosen: the texture coordinate as one double sum scaled and truncated, inline as the original expands it
+static inline float GLIDE_TruncTexCoord(double dBias, double dPos, double dScale) {
     return (float)(int)((dBias + dPos) * dScale);
 }
 
