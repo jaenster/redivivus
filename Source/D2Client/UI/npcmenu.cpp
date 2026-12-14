@@ -4649,24 +4649,19 @@ uint32_t __stdcall IsShopActive() {
     return (uint32_t)(gNpcMenuState.eNpcUiState != NPCUI_NONE);
 }
 
-static int32_t sFindMenuIndexByNpcId(D2UnitStrc * pNpcUnit) {
+// The NPC's row in D2NpcMenuOptions: -1 for no NPC, row 0 for an NPC without one. OnScrollComplete calls it;
+// OpenInteractionDialog expands it.
+static inline int32_t sFindMenuIndexByNpcId(D2UnitStrc * pNpcUnit) {
     if (!pNpcUnit) {
       return -1;
     }
 
-    int t2_c0 = UnitGetClass(pNpcUnit);
-    int nMenuIndex = 0;
-    if (NPC::D2NpcMenuOptionsCount <= 0) {
-      return 0;
-    }
-
-    do {
-      if (NPC::D2NpcMenuOptions[nMenuIndex].nNpcId == t2_c0) {
-        return nMenuIndex;
+    const int nClassId = UnitGetClass(pNpcUnit);
+    for (int nIndex = 0; nIndex < NPC::D2NpcMenuOptionsCount; ++nIndex) {
+      if (NPC::D2NpcMenuOptions[nIndex].nNpcId == nClassId) {
+        return nIndex;
       }
-
-      nMenuIndex++;
-    } while (nMenuIndex < NPC::D2NpcMenuOptionsCount);
+    }
 
     return 0;
 }
@@ -5158,22 +5153,6 @@ static inline D2UnitStrc * NPCMENU_GetInteractedNpcInline() {
     return gNpcMenuState.bInteractingWithNpc ? UNIT::CUnit::UnitGetFromId(gNpcMenuState.nCurrentInteractedNpcGUID, UNIT_MONSTER) : nullptr;
 }
 
-// The NPC's row in D2NpcMenuOptions: -1 for no NPC, row 0 for an NPC without one.
-static inline int NPCMENU_FindMenuIndexInline(D2UnitStrc * pNpcUnit) {
-    if (!pNpcUnit) {
-      return -1;
-    }
-
-    const int nClassId = UnitGetClass(pNpcUnit);
-    for (int nIndex = 0; nIndex < NPC::D2NpcMenuOptionsCount; ++nIndex) {
-      if (NPC::D2NpcMenuOptions[nIndex].nNpcId == nClassId) {
-        return nIndex;
-      }
-    }
-
-    return 0;
-}
-
 // 1.14d mac: 000c52ad
 D2_INLINE void __stdcall CloseAndResetAll() {
     gNpcMenuState.eNpcUiState = NPCUI_NONE;
@@ -5641,7 +5620,7 @@ void __stdcall OpenInteractionDialog() {
     D2Lang::Unicode::UNISYS::strcpy(wszNpcName, UNIT::CUnit::GetName(NPCMENU_GetInteractedNpcInline()));
     D2Lang::Unicode::UNISYS::strlen(wszNpcName);
     Dialog::AddStringData(gNpcMenuState.pInteractionDialog, wszNpcName, 0x15, 0, 4, 1, nullptr, 0);
-    const int nMenuIndex = NPCMENU_FindMenuIndexInline(NPCMENU_GetInteractedNpcInline());
+    const int nMenuIndex = sFindMenuIndexByNpcId(NPCMENU_GetInteractedNpcInline());
     if (nMenuIndex < 0 || nMenuIndex >= NPC::D2NpcMenuOptionsCount) {
       return;
     }
