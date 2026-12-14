@@ -4476,7 +4476,6 @@ void __fastcall BuildSkillShortTooltip(D2UnitStrc * pUnit, eD2Skills eSkill, int
 }
 
 static void * keep_004e7610 = (0 ? (FormatDecimalRange(*(uint16_t * *)0, *(int32_t *)0, *(int32_t *)0, *(int32_t *)0, *(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
-static void * keep_004e6de0 = (0 ? (sGetSkillLongDescription(*(eD2Skills *)0), (void *)0) : (void *)0);
 static void * keep_004e83b0 = (0 ? (AppendLongDescription(*(eD2Skills *)0, *(uint16_t * *)0), (void *)0) : (void *)0);
 static void * keep_004ed530 = (0 ? (IsSkillGrantedOnly(*(D2UnitStrc * *)0, *(eD2Skills *)0), (void *)0) : (void *)0);
 
