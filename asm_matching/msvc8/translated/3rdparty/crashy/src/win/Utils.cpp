@@ -6,7 +6,7 @@
 namespace Fog { namespace _3rdparty { namespace crashy { namespace internal {
 
 // snprintf on a va_list: formats into szDest (EDI) of nDestSize (ESI) bytes and always terminates. Nothing in 1.14d calls it.
-static int vsnprintf(char * szDest, int32_t nDestSize, char * szFormat, va_list args) {
+int vsnprintf(char * szDest, int32_t nDestSize, char * szFormat, va_list args) {
     int nWritten = ::_vsnprintf(szDest, nDestSize - 1, szFormat, args);
     szDest[nDestSize - 1] = '\0';
     return nWritten;
@@ -192,9 +192,3 @@ bool __stdcall MakeDir(LPCSTR szPathName) {
 }}}} // namespace Fog::_3rdparty::crashy::internal
 
 #endif
-
-namespace Fog { namespace _3rdparty { namespace crashy {
-
-static void * keep_004041d0 = (0 ? (internal::vsnprintf(*(char * *)0, *(int32_t *)0, *(char * *)0, *(va_list *)0), (void *)0) : (void *)0);
-
-}}} // namespace Fog::_3rdparty::crashy
