@@ -11,9 +11,6 @@
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
-
-static double gdFogJulianDaysPerYear = 365.25; D2_STATIC_GUARD(gdFogJulianDaysPerYear, "gdFogJulianDaysPerYear");
-static double gdFogJulianDaysPerMonth = 30.6001000000000; D2_STATIC_GUARD(gdFogJulianDaysPerMonth, "gdFogJulianDaysPerMonth");
 namespace Fog { namespace Source { namespace SFile {
 
 char * ErrorManagerSnprintfTerminated(char * szText1, size_t nSize, char * szText2, ...) {
@@ -22,66 +19,6 @@ char * ErrorManagerSnprintfTerminated(char * szText1, size_t nSize, char * szTex
     vsnprintf(szText1, nSize, szText2, __va);
     szText1[nSize - 1] = '\0';
     return szText1;
-}
-
-int32_t __fastcall JulianDayNumber(int32_t nYear, int32_t nMonth, int32_t nDay) {
-    int fpTmp;
-    int fpTmp2;
-    int nTmp;
-    int nTmp2;
-    int nJulian;
-    int32_t nYearAdj = nYear;
-    if (!nYearAdj) {
-      return 0;
-    }
-
-    if (nYear < 0) {
-      nYearAdj = nYear + 1;
-    }
-    if (nMonth > 2) {
-      nJulian = nMonth + 1;
-    } else {
-      nYearAdj--;
-      nJulian = nMonth + 0xd;
-    }
-
-    const double fAdjustedYear = static_cast<double>(nYearAdj);
-    long double fMonthDays = floor((double)nJulian * 30.6001);
-    long double fYearDays = floor(fAdjustedYear * 365.25);
-    nJulian = (int)(fYearDays + (long double)(double)fMonthDays + (long double)nDay + (long double)1720995.0);
-    if ((nMonth + nYear * 0xc) * 0x1f + nDay >= 0x8fc1d) {
-      int nCentury;
-      nCentury = (int)(fAdjustedYear * 0.01);
-      nJulian += 2 - (int)((double)nCentury * -0.25) - nCentury;
-    }
-
-    return nJulian;
-}
-
-void __fastcall GregorianCalendarFromJulian(int32_t nJulianDay, int * pYear, int * pMonth, int * pDay) {
-    int nAdjustedDay = nJulianDay;
-    if (nJulianDay >= 0x8fc1d) {
-      int nCenturies = (int)(((double)(nJulianDay - 1867216) - 0.25) / 36524.25);
-      nAdjustedDay = nJulianDay + 1 + nCenturies - (int)(0.25 * nCenturies);
-    }
-
-    int nShiftedDay = nAdjustedDay + 1524;
-    int nYearCount = (int)(6680.0 + ((double)(nShiftedDay - 2439870) - 122.1) / 365.25);
-    int nDaysBeforeYear = (int)(365 * nYearCount + (0.25 * nYearCount));
-    int nMonthIndex = (int)((nShiftedDay - nDaysBeforeYear) / 30.6001);
-    *pDay = nShiftedDay - nDaysBeforeYear - (int)(30.6001 * nMonthIndex);
-    *pMonth = nMonthIndex - 1;
-    if (*pMonth > 12) {
-      *pMonth -= 12;
-    }
-
-    *pYear = nYearCount - 4715;
-    if (*pMonth > 2) {
-      --*pYear;
-    }
-    if (*pYear <= 0) {
-      --*pYear;
-    }
 }
 
 // Puts the executable's folder and a trailing '\' into szPath (ESI, nSize bytes in EDI) and creates it. Nothing in 1.14d calls it.

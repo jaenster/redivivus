@@ -1037,6 +1037,75 @@
       "dh": "5ca848a3"
     },
     {
+      "name": "JulianDayNumber",
+      "address": "00407370",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00407370"
+        }
+      ],
+      "namespace": "Fog::Source::SFile",
+      "calledFunctions": [
+        "JulianDayNumber",
+        "CRT_Floor"
+      ],
+      "usedTypes": [
+        "int32_t"
+      ],
+      "dh": "946f5b37",
+      "paramStorage": [
+        [
+          "nYear",
+          "ECX:4"
+        ],
+        [
+          "nMonth",
+          "EDX:4"
+        ],
+        [
+          "nDay",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "GregorianCalendarFromJulian",
+      "address": "00407440",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00407440"
+        }
+      ],
+      "namespace": "Fog::Source::SFile",
+      "calledFunctions": [
+        "GregorianCalendarFromJulian"
+      ],
+      "usedTypes": [
+        "int32_t"
+      ],
+      "dh": "d121ebfe",
+      "paramStorage": [
+        [
+          "nJulianDay",
+          "ECX:4"
+        ],
+        [
+          "pYear",
+          "EDX:4"
+        ],
+        [
+          "pMonth",
+          "Stack[0x4]:4"
+        ],
+        [
+          "pDay",
+          "Stack[0x8]:4"
+        ]
+      ]
+    },
+    {
       "name": "CrashGame",
       "address": "00407970",
       "lines": [
