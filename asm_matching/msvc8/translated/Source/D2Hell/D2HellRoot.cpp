@@ -81,6 +81,9 @@ char * gaszFaultMessages_006dec58[2] = {
 // directly. Other compilers keep their own global operator new, so there the array new goes
 // through a tagged placement form to Game::Main::OperatorNewShim, the same function by name;
 // VC8 emits the checked count multiply (mul/seto/or) for both.
+// The blocks go back through the global operator delete, Game.exe's 004053f0 (STORM.H's), which
+// D2Hell calls out of line. Under VC8 `D2HELL_DELETE(p)` is that plain call; elsewhere the C
+// runtime's operator delete must not free Storm's blocks, so it is Storm's OperatorDeleteShim.
 namespace {
 enum D2HellNewArray { D2HELL_NEW_ARRAY };
 }
@@ -89,8 +92,10 @@ inline void * operator new[](size_t nSize, D2HellNewArray) {
 }
 #if defined(_MSC_VER) && _MSC_VER < 1800
 #define D2HELL_NEW new
+#define D2HELL_DELETE ::operator delete
 #else
 #define D2HELL_NEW new (D2HELL_NEW_ARRAY)
+#define D2HELL_DELETE Storm::Source::SMem::OperatorDeleteShim
 #endif
 
 namespace D2Hell {
@@ -605,7 +610,7 @@ void * __fastcall LinkedListAllocAndInsertNode(StormLinkedListStrc * pList, int,
 FILE * __fastcall LinkedListDetachNode(FILE * pFile, int, uint8_t bFree) {
     TSLinkTMessageSourceUnlink((StormLinkStrc*)pFile);
     if (bFree & 1) {
-      Storm::Source::SMem::OperatorDeleteShim(pFile);
+      D2HELL_DELETE(pFile);
     }
 
     return pFile;
@@ -1036,7 +1041,7 @@ int32_t __fastcall D2FileVerifySignatureWinTrust(LPCSTR szText) {
           nVerifyResult = dwLastError != 0x800b0100 ? 2 : 1;
         }
 
-        Storm::Source::SMem::OperatorDeleteShim(pWideStr);
+        D2HELL_DELETE(pWideStr);
         return nVerifyResult;
       }
     }
@@ -1100,7 +1105,7 @@ bool __fastcall D2FileGetSignerOrganization(LPCSTR szFilePath, LPSTR szOrgOut, i
                     }
                   }
 
-                  Storm::Source::SMem::OperatorDeleteShim(wszOrgName);
+                  D2HELL_DELETE(wszOrgName);
                 }
               }
             }

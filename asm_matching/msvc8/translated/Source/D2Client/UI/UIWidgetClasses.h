@@ -15,15 +15,30 @@
 #include "Source/Storm/Source/SMem.h"
 #include "Source/D2Headers/d2_platform.h"
 
+#if defined(_MSC_VER) && _MSC_VER < 1800
+// STORM.H's inline global operator delete, Game.exe's replacement of the C runtime's (004053f0).
+// The widgets' scalar deleting destructors expand it (SMemFree with the "delete" tag, skipped for
+// null), while the unwind funclet of a `new` that throws calls its out-of-line copy, as funclets
+// never expand a call. Units that do not include this header (Storm, D2Hell, D2Common, crashy and
+// the C runtime) call that copy too. Only VC8 gets the replacement, as with Game::Main's operator
+// new; a replacement global operator delete may not be inline in later C++, and elsewhere it would
+// free every block of the program through Storm.
+inline void __cdecl operator delete(void * pMem) {
+    if (pMem) {
+      Storm::Source::SMem::SMemFree(pMem, "delete", -1, 0);
+    }
+}
+#endif
+
 // UIWidget: the base of every widget. Each derived constructor installs its own vtable once the base
 // is built, as the compiler stores a real vfptr (UIWidget's own constructor store is dead there). Its
 // destructor is UIWidget's (004be080), which a constructor's unwind funclet calls.
 //
 // The blocks come from Storm: its header's inline operator new allocates with the "new" tag. The
 // widgets get it as a class member here, so `new` of a widget allocates the same way in every build;
-// the operator delete that frees the block when a constructor throws stays the global one, which in
-// the original is Storm's (004053f0). Packed like the packed widgets that derive from it, so GCC
-// does not round their size up to the base's alignment.
+// the operator delete that frees the block when a constructor throws stays the global one
+// (above). Packed like the packed widgets that derive from it, so GCC does not round their size
+// up to the base's alignment.
 D2_PACKED_BEGIN __pragma(pack(push, 1)) struct UIWidgetBase {
     UIWidgetVtable* pVtable;
     int (__fastcall *pfnCharFilter)(::UIWidget *, struct D2UIMouseMsgStrc *);

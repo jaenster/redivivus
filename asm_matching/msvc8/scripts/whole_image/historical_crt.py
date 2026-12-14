@@ -110,7 +110,7 @@ def restore_storage(root, work, args, dest):
             find_section(obj, coff.Object(candidate.read_bytes()), path, where[path.stem], addresses)
         )
     blocks.sort(key=lambda block: block[0])
-    if len(members) != 267 or len(blocks) != 43 or len(addresses) != 2424:
+    if len(members) != 266 or len(blocks) != 43 or len(addresses) != 2424:
         raise ValueError("Unexpected CRT inventory")
     begin = end = blocks[0][0]
     for address, size, alignment, path, *_ in blocks:

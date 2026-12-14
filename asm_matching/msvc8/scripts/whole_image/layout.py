@@ -251,7 +251,7 @@ def place_head(link):
     early[0x402FE0] = ctor
     if len(early) != 109 or any(len(names[k]) != 1 for k in early.values()):
         raise ValueError("Missing or ambiguous crashy symbols")
-    pos = next(i for i, n in enumerate(link.order) if n.startswith("?OperatorDeleteShim@SMem"))
+    pos = link.order.index("??3@YAXPAX@Z")
     link.order[:pos] = [k.removeprefix("_") for _, k in sorted(early.items())]
     for i, f in link.objects:
         if f.name == "d2_static_init.obj":
@@ -259,7 +259,7 @@ def place_head(link):
     for i, f, tu in link.units:
         b = coff.Object(f.read_bytes())
         for at, _, s, ty, _, _ in b.symbols():
-            if s in b.text and ty == 32 and b.name(at).startswith("?OperatorDeleteShim@SMem"):
+            if s in b.text and ty == 32 and b.name(at) == "??3@YAXPAX@Z":
                 # With the complete crashy order, restore 16-byte alignment.
                 h = b.text[s]
                 b.put(h + 36, (b.uint(h + 36) & ~0xF00000) | 0x500000)

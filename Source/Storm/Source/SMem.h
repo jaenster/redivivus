@@ -128,9 +128,9 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2FogLargeBlockHdrStrc {
 namespace Storm::Source::SMem {
 
 // Function declarations
-// Global operator delete: frees p through Storm SMemFree with the delete source tag, and ignores null. Counterpart of OperatorNewShim.
-// The CRT and std scalar deleting destructors call it, so it is the linked global operator delete.
-__attribute__((noinline)) inline void OperatorDeleteShim(void * p);
+// Frees p as Game.exe's global operator delete (004053f0) does: SMemFree with the delete source tag, null ignored.
+// Other compilers keep the C runtime's operator delete, so Storm and D2Hell free their blocks through this there.
+inline void OperatorDeleteShim(void * p);
 int32_t __stdcall SMemFindNextBlock(HSHEAP nHeapId, uint8_t * pPrevBlock, uint8_t * * ppOutBlock, int * pnInfo);
 int32_t __stdcall SMemFindNextHeap(HSHEAP nCurHeapId, HSHEAP * pnNextHeapId, struct SMemHeapDetailsStrc * pHeapDetails);
 #if !defined(_WIN32) && D2_MAC_CARBON

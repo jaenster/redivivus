@@ -13,6 +13,16 @@ static_assert(sizeof(void*) != 4 || sizeof(StormBreakCmdStrc) == 0xc, "SMemAlloc
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
+// The handler nodes and event records come from SMemAlloc and go back through the global
+// operator delete, Game.exe's 004053f0 (STORM.H's), which SEVT calls out of line. Under VC8
+// `SEVT_DELETE(p)` is that plain call; elsewhere the C runtime's operator delete must not free
+// Storm's blocks, so it is SMem::OperatorDeleteShim.
+#if defined(_MSC_VER) && _MSC_VER < 1800
+#define SEVT_DELETE ::operator delete
+#else
+#define SEVT_DELETE SMem::OperatorDeleteShim
+#endif
+
 
 #ifndef RECON_FPTD_pfnSEvtHandler
 #define RECON_FPTD_pfnSEvtHandler
@@ -419,7 +429,7 @@ BOOL __stdcall SEvtUnregisterHandler(uint32_t nEventId, uintptr_t nSubId, uint32
         if ((*ppNext)->dwKey == dwKey && (!pfnHandler || (*ppNext)->pfnHandler == pfnHandler)) {
           D2SevtHandlerNodeStrc* pCur = *ppNext;
           *ppNext = pCur->pNext;
-          SMem::OperatorDeleteShim(pCur);
+          SEVT_DELETE(pCur);
           gnSevtSnapshotActive = 1;
           bSuccess = TRUE;
           --pTypeEntry->pHandlerTable->nHandlerCount;
@@ -466,7 +476,7 @@ BOOL __stdcall SEvtUnregisterType(uint32_t nEventId, uintptr_t nSubId) {
         if (*ppNext == pTypeEntry) {
           D2SevtTypeEntryStrc* pCur = *ppNext;
           *ppNext = pCur->pNext;
-          SMem::OperatorDeleteShim(pCur);
+          SEVT_DELETE(pCur);
           --gnSevtRegisteredEventCount;
         } else {
           ppNext = &(*ppNext)->pNext;

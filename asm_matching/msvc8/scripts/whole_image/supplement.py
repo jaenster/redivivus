@@ -21,19 +21,6 @@ def runtime(link):
     (idx,) = [i for i, path in link.objects if path.name == "d2_crt_impl.obj"]
     link.args[idx] = "/alternatename:__eh_vector_constructor_iterator_@20=??_L@YGXPAXIHP6EX0@Z1@Z"
     link.args.append("/alternatename:__eh_vector_destructor_iterator_@16=??_M@YGXPAXIHP6EX0@Z@Z")
-    # Storm already supplies the program's global deallocator at 004053f0.
-    # Give it its C++ name as well to prevent a second definition in delete.obj.
-    name = "??3@YAXPAX@Z"
-    i, _, tu = next(unit for unit in link.units if unit[2] == "Source/Storm/Source/SEVT")
-    obj = coff.Object(Path(link.args[i]).read_bytes())
-    (sec,) = [
-        s
-        for j, v, s, t, _, _ in obj.symbols()
-        if not v and s in obj.text and t == 32 and obj.name(j).startswith("?OperatorDeleteShim@")
-    ]
-    obj.external(name, sec, kind=32)
-    link.order.remove(name)
-    link.save(i, tu, obj)
 
 
 def constructors(link):
