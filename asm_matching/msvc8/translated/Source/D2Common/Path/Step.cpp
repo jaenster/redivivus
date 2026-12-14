@@ -52,14 +52,6 @@ static uint32_t gnPathCalcDirectionVectorY_Pad0 = 0x0; D2_STATIC_GUARD(gnPathCal
 
 namespace D2Common { namespace PATH { namespace Path {
 
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_21(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlags >> 21 & 1;
-}
-
 // Moves the path's owner from its current room to pRoom: unlinks it from the old room (kept in
 // pRoomNext), flags the room change and links it into pRoom. Unreferenced out-of-line copy at
 // 0064faa0; sDrlgPathUpdateUnitRoom expands it.
@@ -693,7 +685,7 @@ BOOL __fastcall CheckPathCollision(D2UnitStrc * pUnit, D2DynamicPathStrc * pDyna
     switch (eOwnerType) {
       case UNIT_MONSTER:
         {
-          if (pDynamicPath->nFlags & 0x10 && (!pUnit || !FlagBit_D2UnitStrc_eUnitFlags_21(pUnit))) {
+          if (pDynamicPath->nFlags & 0x10 && (!pUnit || !Units::CheckFlags(pUnit, UNITFLAG_ISASYNC))) {
             return 0;
           }
         }
