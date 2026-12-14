@@ -511,4 +511,28 @@ BOOL __stdcall NewsLoadCachedNews() {
     return bLoadSuccess;
 }
 
+// 1.14d mac: 0005c2ca
+int __fastcall SendNewsInfo(pfnNewsEntryCallback pfnMotdCallback, pfnVoidNoArgCallback pfnNewsCallback) {
+    g_pfnNewsChannelCallback = 1;
+    g_pfnMotdCallback = pfnMotdCallback;
+    g_pfnNewsCallback = pfnNewsCallback;
+    if (g_nNewsMaxCacheSize.pEntries) {
+      Storm::Source::SMem::SMemFree(g_nNewsMaxCacheSize.pEntries, gszTypeNameNewsTableItem, -2, 0);
+    }
+
+    g_nNewsMaxCacheSize.nCapacity = 0;
+    g_nNewsMaxCacheSize.nCount = 0;
+    g_nNewsMaxCacheSize.pEntries = 0;
+    g_dwNewsTimestamp = 0;
+    g_nFirstUnreadNewsIndex = 0;
+    BOOL bCacheLoaded = NewsLoadCachedNews();
+    if (bCacheLoaded) {
+      NewsInvokeCallbacks();
+    }
+
+    uint32_t dwTimestampPacket = g_dwNewsTimestamp;
+    Send(0x46, (char*)&dwTimestampPacket, 4);
+    return 1;
+}
+
 }} // namespace Bnclient::BnSend

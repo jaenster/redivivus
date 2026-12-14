@@ -577,6 +577,40 @@
         "uint32_t"
       ],
       "dh": "6866f8c4"
+    },
+    {
+      "name": "SendNewsInfo",
+      "address": "0051dbf0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0051dbf0"
+        }
+      ],
+      "namespace": "Bnclient::BnSend",
+      "calledFunctions": [
+        "SendNewsInfo",
+        "SMemFree",
+        "NewsLoadCachedNews",
+        "NewsInvokeCallbacks",
+        "Send"
+      ],
+      "usedTypes": [
+        "pfnNewsEntryCallback",
+        "pfnVoidNoArgCallback",
+        "uint32_t"
+      ],
+      "dh": "46a05df5",
+      "paramStorage": [
+        [
+          "pfnMotdCallback",
+          "ECX:4"
+        ],
+        [
+          "pfnNewsCallback",
+          "EDX:4"
+        ]
+      ]
     }
   ]
 }
