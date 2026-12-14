@@ -297,6 +297,4 @@ void __fastcall DrawPerspectiveImage(D2GfxDataStrc * pData, int nPosX, int nPosY
     Windowed::DrawImage(pData, nPosX, nPosY, dwGamma, nDrawMode, pPalette);
 }
 
-static void * keep_006c8310 = (0 ? (CheckDC6Visibility(*(DC6Block * *)0, *(int *)0, *(int *)0, *(int *)0), (void *)0) : (void *)0);
-
 } // namespace D2Gdi::Renderer::Windowed
