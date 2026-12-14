@@ -591,7 +591,7 @@ uint32_t __fastcall DamageCalcPhysicalDamage(D2UnitStrc * pUnit, int32_t bUseWea
     return nDamage;
 }
 
-static void __stdcall sDamageApplyDemonBonus(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, D2DamageStrc * pDamage) {
+static inline void __stdcall sDamageApplyDemonBonus(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, D2DamageStrc * pDamage) {
     uint32_t bIsDemon = D2Common::Monsters::MONSTERS::IsDemon(pUnit2);
     if (!bIsDemon) {
       return;
@@ -688,12 +688,7 @@ void __fastcall DamageCalcOffensiveDamage(::SGAMEDATA * pGame, D2UnitStrc * pUni
     pDmgStrc->dwHitFlags |= 0x20;
     if ((eAttackerType == UNIT_PLAYER || D2Common::Stats::StatsEx::StatsGetAlignment(pUnit) == 2) && eTargetType == UNIT_MONSTER) {
       DamageApplyTargetArmorClassReduction(pUnit, pTarget);
-      if (D2Common::Monsters::MONSTERS::IsDemon(pTarget)) {
-        int32_t nDemonDamagePct = D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pUnit, UNITSTAT_item_demondamage_percent, 0);
-        if (nDemonDamagePct > 0) {
-          pDmgStrc->dwEnDmgPct += nDemonDamagePct;
-        }
-      }
+      sDamageApplyDemonBonus(pUnit, pTarget, pDmgStrc);
       sDamageApplyUndeadBonusDamage(pDmgStrc, pUnit, pTarget);
       sDamageApplyMonsterTypeBonusDamage(pUnit, pDmgStrc, pTarget);
     }
@@ -3375,7 +3370,6 @@ uint16_t __fastcall DamageCalcHitCheck(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
     return wHitFlags;
 }
 
-static void * keep_0057b630 = (0 ? (sDamageApplyDemonBonus(*(D2UnitStrc * *)0, *(D2UnitStrc * *)0, *(D2DamageStrc * *)0), (void *)0) : (void *)0);
 static void * keep_0057a950 = (0 ? (DamageApplyLifeDamage(*(D2UnitStrc * *)0, *(int32_t *)0), (void *)0) : (void *)0);
 static void * keep_0057b7a0 = (0 ? (DamageApplyTargetArmorClassReduction(*(D2UnitStrc * *)0, *(D2UnitStrc * *)0), (void *)0) : (void *)0);
 static void * keep_0057cea0 = (0 ? (DamageSetDefaultHitClass(*(D2UnitStrc * *)0, *(D2DamageStrc * *)0), (void *)0) : (void *)0);
