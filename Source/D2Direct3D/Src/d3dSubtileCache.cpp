@@ -107,7 +107,7 @@ static void AppendNodeToFreeTail(D3DSubtileCacheStrc * pCache, D3DSubtileCacheNo
     pCache->pFreeTail = pNode;
 }
 
-// Expanded inline by its callers; 1.14d also keeps an unreferenced out-of-line copy (keep_ below).
+// Expanded inline by its callers; 1.14d also keeps an unreferenced out-of-line copy.
 static inline D3DSubtileCacheNodeStrc* PopFreeHeadInline(D3DSubtileCacheStrc * pCache) {
     D3DSubtileCacheNodeStrc* pNode = pCache->pFreeHead;
     if (!pNode) {
@@ -370,6 +370,5 @@ int32_t __fastcall EnsureAvailableNode(D3DSubtileCacheStrc * pCache) {
     return nAllocResult;
 }
 
-static void * keep_006baba0 = (0 ? (PopFreeHeadInline(*(D3DSubtileCacheStrc * *)0), (void *)0) : (void *)0);
 static void * keep_006bab50 = (0 ? (AppendNodeToFreeTail(*(D3DSubtileCacheStrc * *)0, *(D3DSubtileCacheNodeStrc * *)0), (void *)0) : (void *)0);
 } // namespace D2Direct3D::d3dSubtileCache
