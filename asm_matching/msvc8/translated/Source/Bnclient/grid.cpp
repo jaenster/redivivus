@@ -476,6 +476,5 @@ char * __fastcall GetCdKeyByType(int32_t nProductType) {
     return pKey;
 }
 
-static void * keep_00523350 = (0 ? (CopyKeys(*(char * * *)0, *(char * * *)0), (void *)0) : (void *)0);
 static void * keep_00523420 = (0 ? (FreeKeyStrings(*(char * *)0, *(char * *)0), (void *)0) : (void *)0);
 }} // namespace Bnclient::_net_sid
