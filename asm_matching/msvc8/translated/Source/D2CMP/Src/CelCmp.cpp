@@ -2612,11 +2612,6 @@ static void __fastcall BitStreamCopyState(D2CodecBitStateStrc * dest, D2CodecBit
     dest->nBitOffset = src->nBitOffset;
 }
 
-uint8_t * __fastcall BitStreamGetByteOffset(D2CodecBitStateStrc * pBitState) {
-    int nBitPosAligned = pBitState->nBitOffset + 7;
-    return (uint8_t*)(nBitPosAligned / 8 + (char*)pBitState->pCurWord);
-}
-
 void __fastcall BitStreamAdvanceBits(D2CodecBitStateStrc * pThis, int, int32_t nBitCount) {
     uint32_t nNewBitPos = pThis->nBitOffset + nBitCount;
     pThis->nBitOffset = nNewBitPos & 0x1f;

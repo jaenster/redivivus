@@ -1359,31 +1359,6 @@
       ]
     },
     {
-      "name": "BitStreamGetByteOffset",
-      "address": "0060b180",
-      "lines": [
-        {
-          "line": 1,
-          "address": "0060b180"
-        }
-      ],
-      "namespace": "D2CMP::SRC::CelCmp",
-      "calledFunctions": [
-        "BitStreamGetByteOffset"
-      ],
-      "usedTypes": [
-        "D2CodecBitStateStrc",
-        "uint8_t"
-      ],
-      "dh": "d5566bd6",
-      "paramStorage": [
-        [
-          "pBitState",
-          "ECX:4"
-        ]
-      ]
-    },
-    {
       "name": "BitStreamAdvanceBits",
       "address": "0060b1a0",
       "lines": [

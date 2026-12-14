@@ -146,6 +146,15 @@ static_assert(sizeof(void*) != 4 || sizeof(gaCodecFrameDecodeBuffer) == 0x1b774,
 static_assert(sizeof(void*) != 4 || sizeof(D2CodecFrameIterStrc) == 0x3c, "memset(sizeof(D2CodecFrameIterStrc)): the 32-bit layout must be the 0x3c bytes 1.14d clears");
 static LONG lpAddend_008f03e4 = 0; D2_STATIC_GUARD(lpAddend_008f03e4, "lpAddend_008f03e4");
 
+namespace D2CMP::SRC::CelCmp {
+
+uint8_t * __fastcall BitStreamGetByteOffset(D2CodecBitStateStrc * pBitState) {
+    int nBitPosAligned = pBitState->nBitOffset + 7;
+    return (uint8_t*)(nBitPosAligned / 8 + (char*)pBitState->pCurWord);
+}
+
+} // namespace D2CMP::SRC::CelCmp
+
 namespace D2CMP::SRC::Codec {
 
 static inline uint32_t sReadBits(D2CodecBitStateStrc * pBitState, int nNumBits) {
