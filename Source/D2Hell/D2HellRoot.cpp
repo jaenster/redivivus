@@ -283,8 +283,9 @@ void * __fastcall D2FileAllocAndLoadD2File(D2PoolManagerStrc * pMemory, char * s
 }
 
 #if defined(_WIN32) || !D2_MAC_CARBON
-static int __stdcall sFindMPQOnCd(char * pszMpqName, uint32_t nPriority, D2ArchiveStrc * * ppArchive, LPSTR szText) {
-    // First the directory the game was started from.
+// The directory the game was started from. sFindMPQOnCd expands it inline, and the 1.14d image
+// keeps the copy at 005170e7 that no code calls. That copy takes szText in EAX.
+static inline void sGetModuleDirectory(LPSTR szText) {
     GetModuleFileNameA(nullptr, szText, MAX_PATH);
     szText[MAX_PATH - 1] = '\0';
     char* pszLastSlash = szText;
@@ -293,6 +294,11 @@ static int __stdcall sFindMPQOnCd(char * pszMpqName, uint32_t nPriority, D2Archi
     }
 
     *pszLastSlash = '\0';
+}
+
+static int __stdcall sFindMPQOnCd(char * pszMpqName, uint32_t nPriority, D2ArchiveStrc * * ppArchive, LPSTR szText) {
+    // First the directory the game was started from.
+    sGetModuleDirectory(szText);
     Storm::Source::SSTR::SStrPack(szText, "\\", 0x7fffffff);
     Storm::Source::SSTR::SStrPack(szText, pszMpqName, 0x7fffffff);
     if (Storm::Source::SFile::SFileOpenArchive(szText, nPriority, 2, ppArchive)) {
