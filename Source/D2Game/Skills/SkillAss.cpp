@@ -2035,16 +2035,6 @@ BOOL __fastcall SrvDoFuncSummonShadowClone(::SGAMEDATA * pGame, D2UnitStrc * pUn
 
 using ::D2Common::Skills::TXT_Skills_GetLineInline;
 
-
-static inline int GetSkillParam4Inline(eD2Skills eSkill) {
-    D2SkillsTxt* pSkillsTxt = TXT_Skills_GetLineInline(eSkill);
-    if (pSkillsTxt) {
-      return pSkillsTxt->Param[3];
-    }
-
-    return 0;
-}
-
 // 1.14d mac: 0024cc82
 BOOL __fastcall SrvStFuncDragonTail(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillsTxt* pSkillsTxt = TXT_Skills_GetLineInline(eSkill);
@@ -2052,7 +2042,7 @@ BOOL __fastcall SrvStFuncDragonTail(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2
       return 0;
     }
 
-    SkillsServer::ApplyAttackRateBuff(pUnit, GetSkillParam4Inline(eSkill));
+    SkillsServer::ApplyAttackRateBuff(pUnit, D2Common::Skills::GetSkilParam3(eSkill));
     D2UnitStrc* pTarget = UNIT::SUnit::GetTargetEx(pGame, pUnit);
     if (!pTarget) {
       return 0;

@@ -5168,7 +5168,7 @@ inline int32_t __fastcall MissileGetBoltSpeed(int32_t nSkillId, int32_t nSkillLe
 __declspec(noinline) inline int32_t __fastcall GetSkillRange(eD2Skills eSkill, int32_t pnSkillLevel);
 inline int32_t __fastcall GetSkilParam1(eD2Skills eSkill);
 __declspec(noinline) inline int32_t __fastcall GetSkilParam2(eD2Skills eSkill);
-__declspec(noinline) inline int32_t __fastcall GetSkilParam3(eD2Skills eSkill);
+inline int32_t __fastcall GetSkilParam3(eD2Skills eSkill);
 inline int32_t __fastcall GetSkillParam4(int32_t nSkillId, int32_t nSkillLevel);
 __declspec(noinline) inline int32_t __fastcall GetTxtSkillParam5(int32_t nSkillId);
 // Returns the passivestate field from D2SkillsTxt for the given skill ID. Returns 0 if invalid or no passive state.
@@ -5950,7 +5950,7 @@ __declspec(noinline) inline int32_t __fastcall GetSkilParam2(eD2Skills eSkill) {
 #endif // D2_DEFINED_INLINE_004efc50
 #ifndef D2_DEFINED_INLINE_004efc80
 #define D2_DEFINED_INLINE_004efc80
-__declspec(noinline) inline int32_t __fastcall GetSkilParam3(eD2Skills eSkill) {
+inline int32_t __fastcall GetSkilParam3(eD2Skills eSkill) {
     D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < ITEMS::Items::sgptDataTable->nTxtSkillsCount ? ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillsTxt) {
       return 0;
