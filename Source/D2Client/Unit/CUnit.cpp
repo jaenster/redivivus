@@ -2710,8 +2710,6 @@ void __fastcall FreeInventory(D2UnitStrc * pUnit, int32_t bCheckInventory) {
     }
 }
 
-static void * keep_00464e20 = (0 ? (PlayOverlaySound(*(D2UnitStrc * *)0, *(eOverlayId *)0), (void *)0) : (void *)0);
-
 } // namespace D2Client::UNIT::CUnit
 
 namespace D2Client::UNIT::Player {
