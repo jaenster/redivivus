@@ -155,7 +155,7 @@ static int gnActCount = 0x5; D2_STATIC_GUARD(gnActCount, "gnActCount");
 
 namespace D2Game { namespace UNIT { namespace SUnitMsg {
 
-static void __stdcall sPlayerSetStartingLevelForAct(uint8_t nAct, ::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+static inline void __stdcall sPlayerSetStartingLevelForAct(uint8_t nAct, ::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     if (nAct >= 5) {
       nAct = 4;
     }
@@ -204,15 +204,8 @@ void __fastcall PlayerInitBaseStats(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uin
     if (nAct <= 0) {
       return;
     }
-    uint8_t nActIndex = nAct;
-    if (nActIndex >= 5) {
-      nActIndex = 4;
-    }
-    if ((int)nActIndex >= gnActCount) {
-      nActIndex = 0;
-    }
 
-    SUnitDmg::DamageSetUnitToLevel(pGame, pUnit, gaStartingLevelByAct[nActIndex]);
+    sPlayerSetStartingLevelForAct(nAct, pGame, pUnit);
 }
 
 // 1.14d mac: 001fb62c
@@ -1045,7 +1038,6 @@ void __fastcall SendInitUnitPacket(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Cl
     }
 }
 
-static void * keep_005706a0 = (0 ? (sPlayerSetStartingLevelForAct(*(uint8_t *)0, *(::SGAMEDATA * *)0, *(D2UnitStrc * *)0), (void *)0) : (void *)0);
 static void * keep_00570870 = (0 ? (PlayerBroadcastPartyInfo(*(::SGAMEDATA * *)0, *(D2UnitStrc * *)0), (void *)0) : (void *)0);
 static void * keep_00570a50 = (0 ? (PlayerSpendStatPointsOnStrength(*(D2UnitStrc * *)0, *(int32_t *)0), (void *)0) : (void *)0);
 static void * keep_00570b30 = (0 ? (PlayerSpendStatPointsOnDexterity(*(D2UnitStrc * *)0, *(int32_t *)0), (void *)0) : (void *)0);
