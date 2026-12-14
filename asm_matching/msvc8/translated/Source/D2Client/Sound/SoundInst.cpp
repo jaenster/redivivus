@@ -610,7 +610,7 @@ D2_INLINE void PlayRandomSound() {
 }
 
 // 1.14d mac: 0009647a
-void __fastcall StopChannelGracefully(int32_t nSoundId, int32_t nFadeTarget, int32_t nFadeDelay, uint32_t nFadeDuration) {
+inline void __fastcall StopChannelGracefully(int32_t nSoundId, int32_t nFadeTarget, int32_t nFadeDelay, uint32_t nFadeDuration) {
     if (!nSoundId) {
       return;
     }
@@ -1159,86 +1159,6 @@ void __stdcall DebugPrintChannels() {
     }
 }
 
-// codegen-chosen: a forced-inline twin of StopChannelGracefully (SoundInst.cpp), which the
-// original expands here although it calls the out-of-line copy everywhere else
-static __forceinline void SOUND_StopChannelGracefullyInline(int32_t nSoundId, int32_t nFadeTarget, int32_t nFadeDelay, uint32_t nFadeDuration) {
-    if (!nSoundId) {
-      return;
-    }
-
-    D2SoundChannelNodeStrc* pHead = gpActiveSoundChannelsHead;
-    D2SoundChannelNodeStrc* pNode = pHead;
-    if (!pHead) {
-      return;
-    }
-
-    D2SoundChannelStrc* pChannel;
-    for (; pNode; pNode = pNode->pNext) {
-      pChannel = pNode->pChannel;
-      if (pChannel->nChannelHandle == nSoundId) {
-        break;
-      }
-    }
-
-    if (!pNode) {
-      return;
-    }
-
-    for (pNode = pHead; pNode; pNode = pNode->pNext) {
-      D2SoundChannelStrc* pOther = pNode->pChannel;
-      if (pOther->nChannelHandle == nSoundId) {
-        D2SoundListNodeStrc* pUnitList = pOther->pUnitList;
-        if (pUnitList && pUnitList->pNext) {
-          return;
-        }
-
-        break;
-      }
-    }
-
-    D2SoundsTxt* pSoundsTxt = SoundHdr::SoundsGetLineBySoundId(pChannel->nSoundId);
-    if (nFadeTarget == 0xff) {
-      if (pSoundsTxt->Fade_In > nFadeDuration) {
-        nFadeDuration = pSoundsTxt->Fade_In;
-      }
-    } else if (!nFadeTarget) {
-      if (pSoundsTxt->Fade_Out > nFadeDuration) {
-        nFadeDuration = pSoundsTxt->Fade_Out;
-      }
-    }
-
-    if (pChannel->bFadeActive) {
-      if (nFadeTarget == pChannel->nFadeDir && SoundHdr::GetGlobal3() + nFadeDelay + nFadeDuration >= pChannel->nFadeEndTime) {
-        return;
-      }
-
-      if (!pChannel->nFadeDir && nFadeTarget) {
-        return;
-      }
-    }
-
-    if (!nFadeTarget) {
-      pChannel->bStopFlag = 1;
-    }
-
-    if (!nFadeDuration) {
-      if (nFadeDelay) {
-        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x25c);
-        exit(-1);
-      }
-
-      SetChannelPriority(nSoundId, nFadeTarget);
-      return;
-    }
-
-    int nStartTime = SoundHdr::GetGlobal3() + nFadeDelay;
-    pChannel->nFadeStartTime = nStartTime;
-    pChannel->nFadeInitialVolume = pChannel->nPriority;
-    pChannel->nFadeDir = nFadeTarget;
-    pChannel->nFadeEndTime = nStartTime + nFadeDuration;
-    pChannel->bFadeActive = 1;
-}
-
 // 1.14d mac: 0009677b
 void __stdcall ShutdownSystem() {
     for (D2SoundChannelNodeStrc* pChanNode = gpActiveSoundChannelsHead; pChanNode; pChanNode = pChanNode->pNext) {
@@ -1247,7 +1167,7 @@ void __stdcall ShutdownSystem() {
       pStopChannel->bStopFlag = 1;
       uint8_t byFadeOut = pSoundsTxtLine->Fade_Out;
       if (byFadeOut && pStopChannel->nPlayMode == 1) {
-        SOUND_StopChannelGracefullyInline(pStopChannel->nChannelHandle, 0, 0, byFadeOut);
+        StopChannelGracefully(pStopChannel->nChannelHandle, 0, 0, byFadeOut);
       }
     }
 }
