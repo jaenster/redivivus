@@ -1339,16 +1339,10 @@ found_layer:
         sSetMissileCelFile(pGfxData, pUnit);
         return 1;
 
-      case UNIT_COUNT: {
-        // codegen-chosen: the overlay row looked up in place, as the original expands it
-        const int32_t nOverlayId = pGfxData->nOverlayId;
+      case UNIT_COUNT:
         pGfxData->dwFlags |= 2;
-        D2OverlayTxt* pOverlayTxt = nOverlayId >= 0 && nOverlayId < D2Common::ITEMS::Items::sgptDataTable->nTxtOverlaySize ? D2Common::ITEMS::Items::sgptDataTable->pTxtOverlay + nOverlayId : nullptr;
-        if (pOverlayTxt) {
-          pGfxData->szFilename = pOverlayTxt->Filename;
-        }
+        SetOverlayGfxFile(pGfxData);
         return 1;
-      }
     }
 
     return 0;
@@ -1559,7 +1553,5 @@ void * __fastcall Unknown1(void * pData) {
 void * __fastcall Unknown2(void * pData) {
     return pData;
 }
-
-static void * keep_004dad20 = (0 ? (SetOverlayGfxFile(*(D2GfxDataStrc * *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Client::Engine::GfxUtil
