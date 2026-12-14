@@ -21,6 +21,7 @@
 #include "Source/D2Common/Items/Items.inline.h"
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Headers/D2UnitAccess.h"
+#include "Source/D2Lang/Unicode/UnicodeChar.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -1776,9 +1777,8 @@ static void __stdcall sBuildChargeSkillDesc(D2UnitStrc * pUnit, uint16_t * wszOu
 
 // 1.14d mac: 000c28e9
 void __fastcall BuildStatBuffDesc(D2UnitStrc * pUnit, uint16_t * wszOutputBuffer, int32_t nMaxBufferSize, int32_t bIncludeUndeadDamage, eD2States eState, eD2States eState2, uint32_t eStatListFlags, int32_t bAppendNewline) {
-    // codegen-chosen: both lines are constructor-cleared UTF-16 units, as in sBuildChargeSkillDesc
-    ChargeDescCharStrc wszDescLineBuf[128];
-    ChargeDescCharStrc wszTempBufferBuf[128];
+    UnicodeChar wszDescLineBuf[128];
+    UnicodeChar wszTempBufferBuf[128];
     uint16_t* const wszDescLine = (uint16_t*)wszDescLineBuf;
     uint16_t* const wszTempBuffer = (uint16_t*)wszTempBufferBuf;
     int anStatValues[42];
