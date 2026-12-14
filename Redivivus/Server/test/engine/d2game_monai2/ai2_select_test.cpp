@@ -1,6 +1,6 @@
 // Redivivus' own code, not recovered from any Blizzard binary.
 //
-// The weighted action pickers of Baal and Diablo (BaalChooseCombatAction, DiabloDecideAction) and
+// The weighted action pickers of Uber Diablo and Diablo (UberDiabloDecideAction, DiabloDecideAction) and
 // the AI scan helpers of Monster/Ai/AiUtil (CountNearbyMinionsByClass, FindUnitAtPositionByBaseId),
 // called on monsters beside a player in the Cold Plains. The pick is predicted from the weight
 // tables in the asm and the game's seed step.
@@ -53,11 +53,11 @@ struct Picker {
     int32_t aOpen[17];
 };
 
-// BaalChooseCombatAction 0x005e9750 and DiabloDecideAction 0x005e8810: the melee table and the
-// open-field table each copies before its adjustments (Baal's stores at 005e9a23..005e9a41 and
-// 005e9be3..005e9bfe). They differ in slot 5.
+// UberDiabloDecideAction 0x005e9750 and DiabloDecideAction 0x005e8810: the melee table and the
+// open-field table each copies before its adjustments (Uber Diablo's stores at 005e9a23..005e9a41
+// and 005e9be3..005e9bfe). They differ in slot 5.
 const Picker kPickers[2] = {
-    {"baal", &AI::BaalChooseCombatAction,
+    {"uber_diablo", &AI::UberDiabloDecideAction,
      {0, 0, 40, 70, 0, 75, 24, 40, 15, 0, 0, 0, 0, 0, 0, 0, 0},
      {0, 0, 0, 0, 0, 5, 25, 0, 15, 20, 10, 0, 20, 0, 0, 0, 0}},
     {"diablo", &AI::DiabloDecideAction,
