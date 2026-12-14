@@ -229,7 +229,7 @@ static D2DrlgRoomAStarNodeStrc * __stdcall sAdvancePathNodeChain(D2DrlgAStarCont
 
 // codegen-chosen: the bounds test takes the coordinate by value; reading it once as a dword
 // sets the register choice that keeps the two direction arms' tails apart, as the original has them
-static D2_FORCEINLINE int DRLGPATH_IsOutsideSearchArea(const D2DrlgAStarContextStrc * pAStarCtx, D2PathPointStrc tCoord) {
+static inline int DRLGPATH_IsOutsideSearchArea(const D2DrlgAStarContextStrc * pAStarCtx, D2PathPointStrc tCoord) {
     return tCoord.nX < pAStarCtx->nMinX || tCoord.nX > pAStarCtx->nMaxX || tCoord.nY < pAStarCtx->nMinY || tCoord.nY > pAStarCtx->nMaxY;
 }
 
