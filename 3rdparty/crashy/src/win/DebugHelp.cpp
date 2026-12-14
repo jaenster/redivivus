@@ -591,16 +591,10 @@ void __stdcall PurgeSymbols() {
 }
 
 // Sets the process handle the symbol engine works on (EAX). Nothing in 1.14d calls it.
-static void SetProcessHandle(HANDLE hProcess) {
+void SetProcessHandle(HANDLE hProcess) {
     ghCurrentProcessHandle = hProcess;
 }
 
 } // namespace Fog::_3rdparty::crashy::NDebugHelp
-
-namespace Fog::_3rdparty::crashy {
-
-static void * keep_00402b50 = (0 ? (NDebugHelp::SetProcessHandle(*(HANDLE *)0), (void *)0) : (void *)0);
-
-} // namespace Fog::_3rdparty::crashy
 
 #endif
