@@ -66,7 +66,7 @@ inline void __fastcall SHA1Round4(uint32_t nA, uint32_t * pnB, uint32_t nC, uint
     *pnW = 0;
 }
 
-// Loads a big-endian 32-bit word. Expanded inline by Sha1Pump; 1.14d also keeps an unreferenced out-of-line copy (keep_ below).
+// Loads a big-endian 32-bit word. Expanded inline by Sha1Pump; 1.14d also keeps an unreferenced out-of-line copy.
 inline void __fastcall LoadBigEndian32(uint32_t * pValue, uint8_t * pBytes) {
     *pValue = (((pBytes[0] << 8 | pBytes[1]) << 8 | pBytes[2]) << 8) | pBytes[3];
 }
@@ -130,8 +130,6 @@ void __fastcall Sha1Pump(uint32_t * pHashState, uint8_t * pBuffer) {
     pHashState[3] += nD;
     pHashState[4] += nE;
 }
-
-static void * keep_00425830 = (0 ? (LoadBigEndian32(*(uint32_t * *)0, *(uint8_t * *)0), (void *)0) : (void *)0);
 
 // Storm SBig SHA-1 implementation - init, update, and finalize functions
 // @oracle 2026-08-28 pass 5. Oracle: Mac PPC 1.10b Storm.
