@@ -1047,9 +1047,9 @@ D2_INLINE int32_t __fastcall GetAdjacentRoadPresetId(int32_t nDirX, int32_t nDir
 }
 
 // The road style of a level type: the original expands it twice in PlaceAct1245OutdoorBorders (00675850);
-// forced, VC8 does not expand it as plain inline there. Its out-of-line copy (006757e0) has external
+// its out-of-line copy (006757e0) has external
 // linkage and tests the flag as a byte.
-D2_FORCEINLINE int32_t __fastcall GetRoadTypeInline(D2DrlgLevelStrc * pLevel, bool bAlternate) {
+inline int32_t __fastcall GetRoadTypeInline(D2DrlgLevelStrc * pLevel, bool bAlternate) {
     switch (pLevel->nLevelType) {
       case 2:
         return !bAlternate;
