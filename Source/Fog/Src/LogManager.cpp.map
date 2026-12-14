@@ -1602,34 +1602,6 @@
       "dh": "9e987a3d"
     },
     {
-      "name": "Atomic64Load",
-      "address": "004107d0",
-      "lines": [
-        {
-          "line": 1,
-          "address": "004107d0"
-        }
-      ],
-      "namespace": "Fog::Src::LogManager",
-      "calledFunctions": [
-        "Atomic64Load"
-      ],
-      "usedTypes": [
-        "int64_t"
-      ],
-      "dh": "a2c1c061",
-      "paramStorage": [
-        [
-          "pllResult",
-          "ECX:4"
-        ],
-        [
-          "pllSource",
-          "EDX:4"
-        ]
-      ]
-    },
-    {
       "name": "GetFreeDiskSpaceForSavePath",
       "address": "004107f0",
       "lines": [
