@@ -646,7 +646,7 @@ void __fastcall RegenAndPsnDecreaser(::SGAMEDATA * pGame, D2UnitStrc * pUnit, in
 
 // Queries whether a monster supports a given animation mode (eAnimMode, 0..0xF). Consults the global gnMonsterAnimModeSequenceFlags table: returns 1 if that mode has sequence flags set, or if its alt-flags are clear and it requires MonStats it checks the unit's MonStats2 movement-flag bit ((&byMvFlags0)[mode>>3] & bitmask[mode&7]). Returns nonzero if the anim mode is available for this unit, 0 otherwise (incl. null unit or mode>=0x10). Pure lookup, no side effects.
 // 1.14d mac: 001db803
-static uint32_t sHasAnimModeSequence(D2UnitStrc * pUnit, eD2MonsterAnimMode eAnimMode) {
+static uint32_t sHasAnimModeSequence(D2UnitStrc * pUnit, int32_t eAnimMode) {
     // Static local variables (originally global data)
     static D2MonsterAnimModeFlagsStrc gnMonsterAnimModeSequenceFlags[16] = {
     {
@@ -731,7 +731,7 @@ static uint32_t sHasAnimModeSequence(D2UnitStrc * pUnit, eD2MonsterAnimMode eAni
     }
 }; D2_STATIC_GUARD(gnMonsterAnimModeSequenceFlags, "D2Game::Monster::MonsterMode::sHasAnimModeSequence::gnMonsterAnimModeSequenceFlags");
 
-    if (!(pUnit && (int)eAnimMode < 0x10)) {
+    if (!(pUnit && eAnimMode < 0x10)) {
       return 0;
     }
 
@@ -745,7 +745,7 @@ static uint32_t sHasAnimModeSequence(D2UnitStrc * pUnit, eD2MonsterAnimMode eAni
 
     D2MonStats2Txt* pMonStats2 = D2Common::DATATBLS::MonsterTbls::MonStatsGetMonStats2(UnitGetClass(pUnit));
     if (pMonStats2) {
-      return (uint32_t)pMonStats2->A1mv[(int)eAnimMode >> 3] & Fog::BitBuffer::gadwBitMasks[eAnimMode & eD2MonsterAnimMode_ns::Cast];
+      return (uint32_t)pMonStats2->A1mv[eAnimMode >> 3] & Fog::BitBuffer::gadwBitMasks[eAnimMode & 7];
     }
 
     return 0;
