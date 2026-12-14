@@ -71,8 +71,8 @@ static DWORD dwDebugThreadId; D2_STATIC_GUARD_BSS(dwDebugThreadId, "dwDebugThrea
 
 namespace Fog::_3rdparty::crashy::NDebugHelp {
 
-// Whether a debugger is attached to the process; DebuggerSetThreadName asks it.
-// codegen-chosen: a helper for the query, which puts DebuggerSetThreadName's SEH scope
+// Whether a debugger is attached to the process; DebuggerSetThreadName and Initialize ask it.
+// codegen-chosen: one helper for the two queries, which puts DebuggerSetThreadName's SEH scope
 // table (00702290) after the lock holders' EH records, as the original's /LTCG link orders them
 inline BOOL DebuggerAttached() { return ::IsDebuggerPresent(); }
 
@@ -534,7 +534,7 @@ void __stdcall Initialize() {
     /* LPCWSTR lpName for CreateEventW */ /* BOOL bInitialState for CreateEventW */ /* BOOL bManualReset for CreateEventW */ /* LPSECURITY_ATTRIBUTES lpEventAttributes for CreateEventW */ hCrashDumpRequestEvent = CreateEventW((LPSECURITY_ATTRIBUTES)0x0, 0, 0, (LPCWSTR)0x0);
     /* LPCWSTR lpName for CreateEventW */ /* BOOL bInitialState for CreateEventW */ /* BOOL bManualReset for CreateEventW */ /* LPSECURITY_ATTRIBUTES lpEventAttributes for CreateEventW */ hCrashDumpCompleteEvent = CreateEventW((LPSECURITY_ATTRIBUTES)0x0, 0, 0, (LPCWSTR)0x0);
     /* LPDWORD lpThreadId for CreateThread */ /* DWORD dwCreationFlags for CreateThread */ /* LPVOID lpParameter for CreateThread */ /* LPTHREAD_START_ROUTINE lpStartAddress for CreateThread */ /* SIZE_T dwStackSize for CreateThread */ /* LPSECURITY_ATTRIBUTES lpThreadAttributes for CreateThread */ hDebugThread = CreateThread((LPSECURITY_ATTRIBUTES)0x0, 0x40000, (LPTHREAD_START_ROUTINE)MiniDumpThreadProc, (LPVOID)0x0, 0x10000, &dwDebugThreadId);
-    BOOL bDebuggerPresent = ::IsDebuggerPresent();
+    BOOL bDebuggerPresent = DebuggerAttached();
     bEnableCrashDumps = bDebuggerPresent != 1;
 }
 
