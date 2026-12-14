@@ -162,12 +162,23 @@ static char __stdcall StackTraceThreadStack(int * pStackSize, DWORD dwThreadId, 
     return bResult;
 }
 
+// dbghelp loaded and its symbol handler initialised, loading and initialising as needed.
+D2_FORCEINLINE bool StackTraceSymbolsReady() {
+    if (!Debug::hDbgHelpDll && !LoadLibrary()) {
+      return false;
+    }
+    if (!bDebugSymbolsInitialized && !LoadSymbols()) {
+      return false;
+    }
+    return true;
+}
+
 // codegen-chosen: the name second and the base third, the parameter order of the original's caller
 static __declspec(noinline) bool __stdcall GetAddressModule(uintptr_t dwQueryAddr, char * szModuleName, uintptr_t * pdwModuleBase) {
     szModuleName[0] = '\0';
     *pdwModuleBase = 0;
     CDbgHelpLock tLock;
-    if ((Debug::hDbgHelpDll || LoadLibrary()) && (bDebugSymbolsInitialized || LoadSymbols())) {
+    if (StackTraceSymbolsReady()) {
       pfnStackTraceGetModuleInfo pfnGetModuleInfo = pStackTraceGetModuleInfo;
       if (pfnGetModuleInfo) {
         IMAGEHLP_MODULE64 sModuleInfo;
@@ -215,17 +226,6 @@ static __declspec(noinline) bool __stdcall GetAddressSymbol(char * szSymbolName,
       }
     }
     return false;
-}
-
-// dbghelp loaded and its symbol handler initialised, loading and initialising as needed.
-static D2_FORCEINLINE bool StackTraceSymbolsReady() {
-    if (!Debug::hDbgHelpDll && !LoadLibrary()) {
-      return false;
-    }
-    if (!bDebugSymbolsInitialized && !LoadSymbols()) {
-      return false;
-    }
-    return true;
 }
 
 static __declspec(noinline) bool __stdcall GetAddressFileAndLine(uintptr_t dwQueryAddr, char * szFileName, uint32_t * pdwLineNumber) {
