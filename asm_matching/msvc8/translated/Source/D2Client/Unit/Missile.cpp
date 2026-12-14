@@ -611,28 +611,12 @@ int __stdcall GetQualityLevel() {
     return gnLightmapQualityLastCheck;
 }
 
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_3(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlags >> 3 & 1;
-}
-
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_2(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlags >> 2 & 1;
-}
-
 // 1.14d mac: 00116233
 static uint32_t __stdcall sCanHitTarget(D2UnitStrc * pUnit, D2UnitStrc * pUnit1, D2MissilesTxt * pMissileTxt, D2UnitStrc * pUnit2) {
-    if (!FlagBit_D2UnitStrc_eUnitFlags_3(pUnit1)) {
+    if (!D2Common::Units::CheckFlags(pUnit1, UNITFLAG_ISVALIDTARGET)) {
       return 0;
     }
-    if (!FlagBit_D2UnitStrc_eUnitFlags_2(pUnit1)) {
+    if (!D2Common::Units::CheckFlags(pUnit1, UNITFLAG_CANBEATTACKED)) {
       return 0;
     }
     if (pMissileTxt->NextHit && D2Common::DATATBLS::ItemStats::StatsGetState(pUnit1, STATE_justhit)) {
@@ -837,14 +821,6 @@ static int sCheckAndDecrementPierce(D2UnitStrc * pUnit) {
     return nResult;
 }
 
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_21(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlags >> 21 & 1;
-}
-
 }}} // namespace D2Client::UNIT::Missile
 
 namespace D2Client {
@@ -882,7 +858,7 @@ void __fastcall RemoveClientSide(D2UnitStrc * pUnit) {
     if (pLightMap) {
       Draw::LightMap::CheckAndReset(pLightMap);
     }
-    if (FlagBit_D2UnitStrc_eUnitFlags_21(pUnit)) {
+    if (D2Common::Units::CheckFlags(pUnit, UNITFLAG_ISASYNC)) {
       CUnit::RemoveFromClientHashTable(UnitGetId(pUnit), UnitGetType(pUnit));
       return;
     }
@@ -4768,7 +4744,7 @@ D2UnitStrc * __fastcall ClientHitExplode(D2UnitStrc * pUnit, D2UnitStrc * pTarge
         }
 
         D2Common::Units::Missile::SetOwner(pUnit, pTarget);
-        if (!FlagBit_D2UnitStrc_eUnitFlags_2(pTarget)) {
+        if (!D2Common::Units::CheckFlags(pTarget, UNITFLAG_CANBEATTACKED)) {
           return nullptr;
         }
 
@@ -4841,7 +4817,7 @@ D2UnitStrc * __fastcall ClientHitExplode(D2UnitStrc * pUnit, D2UnitStrc * pTarge
       }
 
       if (nPierceResult & 1) {
-        const uint32_t bClientOnly = FlagBit_D2UnitStrc_eUnitFlags_21(pUnit); // steer-ok: the original reads the flag before the type and GUID
+        const uint32_t bClientOnly = D2Common::Units::CheckFlags(pUnit, UNITFLAG_ISASYNC); // steer-ok: the original reads the flag before the type and GUID
         const eD2UnitType eUnitType = UnitGetType(pUnit);
         const uint32_t nUnitGUID = UnitGetId(pUnit);
         if (bClientOnly) {
