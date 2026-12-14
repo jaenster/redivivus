@@ -43,7 +43,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2DrlgCoordListStrc {
 #ifndef D2_DEFINED_D2DrlgRoomExDataUnion
 #define D2_DEFINED_D2DrlgRoomExDataUnion
 union D2DrlgRoomExDataUnion {
-    operator uint32_t() const { return *reinterpret_cast<const uint32_t*>(this); }
+    operator uintptr_t() const { return *reinterpret_cast<const uintptr_t*>(this); }
 
     /* 0x00 */ struct D2DrlgOutdoorRoomStrc * pRoomExDataOutdoorRoom; // nPresetType == 1: outdoor room (AllocOutdoorRoomData)
     /* 0x00 */ struct D2DrlgPresetRoomStrc * pRoomExDataPreset; // nPresetType == 2: maze and preset rooms

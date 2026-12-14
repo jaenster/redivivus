@@ -23,7 +23,7 @@ struct D2RoomExStrc;
 #ifndef D2_DEFINED_D2DrlgOrthLinkUnion
 #define D2_DEFINED_D2DrlgOrthLinkUnion
 union D2DrlgOrthLinkUnion {
-    operator uint32_t() const { return *reinterpret_cast<const uint32_t*>(this); }
+    operator uintptr_t() const { return *reinterpret_cast<const uintptr_t*>(this); }
 
     /* 0x00 */ struct D2RoomExStrc * pRoomEx; // nType==1: linked room
     /* 0x00 */ struct D2DrlgLevelStrc * pLevel; // nType==0: linked level
