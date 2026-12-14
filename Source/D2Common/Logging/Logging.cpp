@@ -136,6 +136,4 @@ void __stdcall CloseLogging() {
     pLOGFILE = 0;
 }
 
-static void * keep_00624730 = (0 ? (CloseFile(*(FILE * *)0), (void *)0) : (void *)0);
-
 } // namespace D2Common::Logging
