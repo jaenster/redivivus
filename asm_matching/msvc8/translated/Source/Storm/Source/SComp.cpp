@@ -3976,6 +3976,20 @@ D2CompressEncoderStrc * __fastcall HuffmanConstructor(D2CompressEncoderStrc * pE
     return pEncoder;
 }
 
+}}} // namespace Storm::Source::SComp
+
+namespace D2Launch { namespace MainMenus {
+
+#if !D2_MAC_CARBON
+void __fastcall FormsFreeEncoderContextThunk(uint32_t * pEncoder) {
+    Storm::Source::SComp::CompressDestroyEncoderContext((D2CompressEncoderStrc*)pEncoder);
+}
+#endif
+
+}} // namespace D2Launch::MainMenus
+
+namespace Storm { namespace Source { namespace SComp {
+
 D2HuffmanContextStrc * __fastcall HuffmanConstructorWithTable(D2HuffmanContextStrc * pHuffCtx) {
     HuffmanInitContext((D2CompressEncoderStrc*)pHuffCtx);
     D2HuffQuickEntryStrc* pQuickEntry = pHuffCtx->aQuickTable;

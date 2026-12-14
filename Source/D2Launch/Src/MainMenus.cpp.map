@@ -4,31 +4,6 @@
   "file": "Source/D2Launch/Src/MainMenus.cpp",
   "functions": [
     {
-      "name": "FormsFreeEncoderContextThunk",
-      "address": "0041f930",
-      "lines": [
-        {
-          "line": 1,
-          "address": "0041f930"
-        }
-      ],
-      "namespace": "D2Launch::MainMenus",
-      "calledFunctions": [
-        "FormsFreeEncoderContextThunk",
-        "CompressDestroyEncoderContext"
-      ],
-      "usedTypes": [
-        "uint32_t"
-      ],
-      "dh": "13aee83d",
-      "paramStorage": [
-        [
-          "pEncoder",
-          "ECX:4"
-        ]
-      ]
-    },
-    {
       "name": "FormsFreeEncoderContextThunk2",
       "address": "0041f940",
       "lines": [
