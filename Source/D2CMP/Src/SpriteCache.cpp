@@ -397,7 +397,6 @@ static D2_FORCEINLINE BOOL SPRITECACHE_BuildFlatPath(LPSTR szOut, const char* sz
 }
 
 static BOOL __stdcall sLoadDC6(char * szText, D2GfxDataStrc * pGfxData, LPSTR szText2) {
-    // codegen-chosen: every unhandled case breaks to the one failure tail, as the original lays out its blocks
     if (!szText[0]) {
       *szText2 = '\0';
       return 0;
@@ -490,7 +489,12 @@ static BOOL __stdcall sLoadDC6(char * szText, D2GfxDataStrc * pGfxData, LPSTR sz
               break;
 
             default:
-              goto fail;
+              szBasePath = nullptr;
+              break;
+          }
+
+          if (!szBasePath) {
+            break;
           }
 
           char szUnitToken[4];
@@ -513,7 +517,6 @@ static BOOL __stdcall sLoadDC6(char * szText, D2GfxDataStrc * pGfxData, LPSTR sz
         }
     }
 
-fail:
     *szText2 = '\0';
     return 0;
 }
