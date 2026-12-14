@@ -427,6 +427,4 @@ BOOL __stdcall CheckUnitHasStateFlagIndex(D2UnitStrc * pUnit, uint32_t nFlagArra
     return 0;
 }
 
-static void * keep_0063a110 = (0 ? (StatesGetFlagWordCount(), (void *)0) : (void *)0);
-
 } // namespace D2Common::DATATBLS::ItemStats
