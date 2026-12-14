@@ -99,8 +99,9 @@ static inline void AppendNodeToFreeTail(GlFloorCacheStrc * pCache, GlFloorCacheN
     pCache->pFreeTail = pNode;
 }
 
-// Unlinks and returns the head of the active list, or NULL when it is empty. Unreferenced in 1.14d.
-static GlFloorCacheNodeStrc * PopActiveHead(GlFloorCacheStrc * pCache) {
+// Unlinks and returns the head of the active list, or NULL when it is empty.
+// 0050f510 is the out-of-line copy, with no callers; EvictLRU expands it.
+static inline GlFloorCacheNodeStrc * PopActiveHead(GlFloorCacheStrc * pCache) {
     GlFloorCacheNodeStrc* pNode = pCache->pActiveHead;
     if (!pNode) {
       return nullptr;
@@ -243,28 +244,11 @@ void __fastcall PromoteNodeToMRU(GlFloorCacheStrc * pCache, int nNodeIndex1Based
 // 0xd3 if pTile is null.
 // Provenance: 1.14d asm 0050f6d0 (MOV word [EDX+0x42] through node+8 at 0050f71d).
 void __fastcall EvictLRU(GlFloorCacheStrc * pCache) {
-    GlFloorCacheNodeStrc* pNextNode;
     if (!pCache->nUsedCount) {
       return;
     }
 
-    GlFloorCacheNodeStrc* pEvictNode;
-    GlFloorCacheNodeStrc* pActiveHead = pCache->pActiveHead;
-    if (!pActiveHead) {
-      pEvictNode = nullptr;
-    } else {
-      pNextNode = pActiveHead->pNext;
-      pCache->pActiveHead = pNextNode;
-      if (pNextNode) {
-        pNextNode->pPrev = 0;
-      } else {
-        pCache->pActiveTail = 0;
-      }
-
-      pActiveHead->pNext = 0;
-      pActiveHead->pPrev = 0;
-      pEvictNode = pActiveHead;
-    }
+    GlFloorCacheNodeStrc* pEvictNode = PopActiveHead(pCache);
 
     if (pEvictNode) {
       if (!pEvictNode->pTile) {
@@ -338,6 +322,5 @@ short __fastcall EnsureCapacity(GlFloorCacheStrc * pCache) {
     return (short int)nNodeIndex;
 }
 
-static void * keep_0050f510 = (0 ? (PopActiveHead(*(GlFloorCacheStrc * *)0), (void *)0) : (void *)0);
 static void * keep_0050f540 = (0 ? (PopFreeHead(*(GlFloorCacheStrc * *)0), (void *)0) : (void *)0);
 } // namespace D2Glide::glFloorCache
