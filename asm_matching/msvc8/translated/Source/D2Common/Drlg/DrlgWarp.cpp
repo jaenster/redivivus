@@ -150,6 +150,96 @@ void __fastcall UpdateWarpRoomExDeselect(D2RoomExStrc * pRoomEx, eD2LevelId eLev
     }
 }
 
+// The seed roll of SEED_RollLimitedRandomNumber, written with the high word read first.
+// codegen-chosen: this operand order decides the spawn point walk's registers below
+static D2_FORCEINLINE uint32_t DRLGSPAWN_RollSeedLimited(D2SeedStrc * pSeed, int nMax) {
+    if (nMax <= 0) {
+      return 0;
+    }
+
+    const uint32_t nHigh = pSeed->nSeedHigh;
+    if ((nMax - 1) & nMax) {
+      const uint64_t lSeed = nHigh + 0x6AC690C5ull * (uint32_t)pSeed->nSeedLow;
+      pSeed->nSeedHigh = (uint32_t)(lSeed >> 32);
+      pSeed->nSeedLow = (uint32_t)lSeed;
+      return (uint32_t)lSeed % nMax;
+    }
+
+    const uint64_t lSeed = nHigh + 0x6AC690C5ull * (uint32_t)pSeed->nSeedLow;
+    pSeed->nSeedHigh = (uint32_t)(lSeed >> 32);
+    pSeed->nSeedLow = (uint32_t)lSeed;
+    return (uint32_t)lSeed & (nMax - 1);
+}
+
+// Picks a random spawn point from the level's preset unit array.
+// Counts entries matching the given type (or its group via gaSpawnPointGroupTable),
+// rolls a seeded random index, then outputs the X/Y coordinates.
+// Also initializes the room at those coordinates.
+// Called by FindSpawnLocationInLevel.
+D2RoomExStrc * __fastcall GetRandomPresetSpawnPoint(D2DrlgLevelStrc * pLevel, int, int32_t nSpawnType, int * pnOutX, int * pnOutY) {
+    // Static local variables (originally global data)
+    static int gaSpawnPointGroupTable[28] = {
+    0x1,
+    0x0,
+    0x0,
+    0x0,
+    0x0,
+    0x0,
+    0x0,
+    0x0,
+    0x0,
+    0x0,
+    0x1,
+    0x1,
+    0x0,
+    0x1,
+    0x0,
+    0x1,
+    0x0,
+    0x1,
+    0x0,
+    0x1,
+    0x0,
+    0x2,
+    0x0,
+    0x3,
+    0x0,
+    0x4,
+    0x0,
+    0x5
+}; D2_STATIC_GUARD(gaSpawnPointGroupTable, "D2Common::Drlg::DrlgRoom::GetRandomPresetSpawnPoint::gaSpawnPointGroupTable");
+
+    int nMatchingCount = 0;
+    for (int i = 0; i < pLevel->nSpawnPointCount; ++i) {
+      const int nOtherType = pLevel->aSpawnPoints[i].nSpawnType;
+      if (nSpawnType == nOtherType || gaSpawnPointGroupTable[nSpawnType * 2] && gaSpawnPointGroupTable[nSpawnType * 2 + 1] == gaSpawnPointGroupTable[nOtherType * 2 + 1]) {
+        ++nMatchingCount;
+      }
+    }
+
+    int nSelected;
+    if (nMatchingCount) {
+      nSelected = DRLGSPAWN_RollSeedLimited(&pLevel->sSeed, nMatchingCount) + 1;
+    } else {
+      nSelected = 0;
+    }
+
+    int nSpawnPointIdx = 0;
+    for (; nSpawnPointIdx < pLevel->nSpawnPointCount; ++nSpawnPointIdx) {
+      const int nOtherType = pLevel->aSpawnPoints[nSpawnPointIdx].nSpawnType;
+      if (nSpawnType == nOtherType || gaSpawnPointGroupTable[nSpawnType * 2] && gaSpawnPointGroupTable[nSpawnType * 2 + 1] == gaSpawnPointGroupTable[nOtherType * 2 + 1]) {
+        --nSelected;
+      }
+      if (nSelected <= 0) {
+        break;
+      }
+    }
+
+    *pnOutX = pLevel->aSpawnPoints[nSpawnPointIdx].nX;
+    *pnOutY = pLevel->aSpawnPoints[nSpawnPointIdx].nY;
+    return GetRoomOfCoords(*pnOutX, *pnOutY, pLevel->pDrlg, nullptr, pLevel);
+}
+
 // Returns warp-id array for a level. Prefer pDrlg->pWarpsInfo override list; otherwise use LevelDefs.txt Warp[]. Halts if warps list exists but lacks terminator.
 // 1.14d mac: 00151356
 int * __fastcall GetWarpsIdIfExists(D2DrlgStrc * pDrlg, eD2LevelId eLevel) {

@@ -136,6 +136,48 @@
       ]
     },
     {
+      "name": "GetRandomPresetSpawnPoint",
+      "address": "0066ac40",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0066ac40"
+        }
+      ],
+      "namespace": "D2Common::Drlg::DrlgRoom",
+      "calledFunctions": [
+        "GetRandomPresetSpawnPoint",
+        "GetRoomOfCoords"
+      ],
+      "usedTypes": [
+        "D2DrlgLevelStrc",
+        "D2RoomExStrc",
+        "D2SeedStrc",
+        "int32_t",
+        "uint32_t",
+        "uint64_t"
+      ],
+      "dh": "797ac4bb",
+      "paramStorage": [
+        [
+          "pLevel",
+          "ECX:4"
+        ],
+        [
+          "nSpawnType",
+          "Stack[0x4]:4"
+        ],
+        [
+          "pnOutX",
+          "Stack[0x8]:4"
+        ],
+        [
+          "pnOutY",
+          "Stack[0xc]:4"
+        ]
+      ]
+    },
+    {
       "name": "GetWarpsIdIfExists",
       "address": "0066aec0",
       "lines": [
