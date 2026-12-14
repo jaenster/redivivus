@@ -131,7 +131,6 @@ void __fastcall Sha1Pump(uint32_t * pHashState, uint8_t * pBuffer) {
     pHashState[4] += nE;
 }
 
-static void * keep_004257b0 = (0 ? (SHA1Round3(*(uint32_t *)0, *(uint32_t * *)0, *(uint32_t *)0, *(uint32_t *)0, *(uint32_t * *)0, *(uint32_t * *)0), (void *)0) : (void *)0);
 static void * keep_004257f0 = (0 ? (SHA1Round4(*(uint32_t *)0, *(uint32_t * *)0, *(uint32_t *)0, *(uint32_t *)0, *(uint32_t * *)0, *(uint32_t * *)0), (void *)0) : (void *)0);
 static void * keep_00425830 = (0 ? (LoadBigEndian32(*(uint32_t * *)0, *(uint8_t * *)0), (void *)0) : (void *)0);
 
