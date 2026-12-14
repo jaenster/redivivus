@@ -167,7 +167,7 @@ D2MonsterPathParamStrc * __fastcall GetAiParamFromUnit(D2UnitStrc * pUnit) {
     return nullptr;
 }
 
-static void __stdcall sConsumeStoredPosition(int * pX, int * pY, char * szText, D2MonsterPathParamStrc * pMonData) {
+static inline void __stdcall sConsumeStoredPosition(int * pX, int * pY, uint8_t * pSteps, D2MonsterPathParamStrc * pMonData) {
     if (pMonData->nPathTypeOverride) {
       *pX = pMonData->nPathTypeOverride;
     }
@@ -175,7 +175,7 @@ static void __stdcall sConsumeStoredPosition(int * pX, int * pY, char * szText, 
       *pY = pMonData->nVelocityOverride;
     }
     if (pMonData->nStepsOverride != '\0') {
-      *szText = pMonData->nStepsOverride;
+      *pSteps = pMonData->nStepsOverride;
     }
 
     pMonData->nPathTypeOverride = 0;
@@ -288,19 +288,7 @@ static void sSetVelocityPercent(D2UnitStrc * pUnit, D2MonsterPathParamStrc * pPa
 // Updates per-game path-use counters (pGame->nPathCount[n] and nPathCountCount) after resolving the effective path type and velocity from pPathParam overrides. Calls GetPathCount to compute the path, sets nDistanceToTarget=10 if a target unit exists and the path succeeded, resets pPathParam combat/stat fields. Central accounting point for monster movement pathfinding statistics.
 static void __stdcall sAddGamePathCount(int32_t ePathTypeOrEngaged, uint8_t byMonStat2OrDist, ::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nMonStatOrVelocity, D2MonsterPathParamStrc * pPathParam) {
     eD2PathTypes nPathCount;
-    if (pPathParam->nPathTypeOverride != PATHTYPE_IDASTAR) {
-      ePathTypeOrEngaged = pPathParam->nPathTypeOverride;
-    }
-    if (pPathParam->nVelocityOverride) {
-      nMonStatOrVelocity = pPathParam->nVelocityOverride;
-    }
-    if (pPathParam->nStepsOverride) {
-      byMonStat2OrDist = pPathParam->nStepsOverride;
-    }
-
-    pPathParam->nPathTypeOverride = 0;
-    pPathParam->nVelocityOverride = 0;
-    pPathParam->nStepsOverride = '\0';
+    sConsumeStoredPosition(&ePathTypeOrEngaged, &nMonStatOrVelocity, &byMonStat2OrDist, pPathParam);
     D2DynamicPathStrc* pDynamicPath = pUnit->pPath.pDynamicPath;
     int32_t nDistToTarget = -1;
     if (ePathTypeOrEngaged == PATH_TYPE_NONE) {
@@ -1682,7 +1670,6 @@ void __stdcall MonmodeInitModeChange(D2UnitStrc * pUnit, eD2MonsterAnimMode nUni
     pModeChange->nAnimatedMode2 = ePathType;
 }
 
-static void * keep_005a61b0 = (0 ? (sConsumeStoredPosition(*(int * *)0, *(int * *)0, *(char * *)0, *(D2MonsterPathParamStrc * *)0), (void *)0) : (void *)0);
 static void * keep_005a64f0 = (0 ? (IsActionFrame(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
 
 #if !defined(_WIN32) && D2_OS_MAC
