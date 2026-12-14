@@ -255,8 +255,7 @@ static inline uint32_t ExtractLowPart(uint64_t * pnAccum) {
     return nLow;
 }
 // The same for a borrow: the remaining high part is sign-extended.
-// 00420f00 is the out-of-line copy, with no callers; BigBufferSubUi expands it (BigBufferSub its
-// reference-taking twin SBigSubLowPart).
+// 00420f00 is the out-of-line copy, with no callers; BigBufferSubUi and BigBufferSub expand it.
 static inline uint32_t ExtractLowPartSigned(uint64_t * pnAccum) {
     uint32_t nLow = (uint32_t)*pnAccum;
     *pnAccum >>= 32;
@@ -1869,16 +1868,6 @@ struct SBigSubNum {
 // the digit array is packed so that a 64-bit target adds no tail padding before the start offset
 static_assert(sizeof(SBigSubNum) == sizeof(BigBuffer) && offsetof(SBigSubNum, nStart) == offsetof(BigBuffer, nStartWord), "SBigSubNum is a view of BigBuffer");
 
-// The low limb of a borrow accumulator, the remaining high part sign-extended.
-static inline uint32_t SBigSubLowPart(uint64_t & nBorrow) {
-    uint32_t nLow = (uint32_t)nBorrow;
-    nBorrow >>= 32;
-    if (nBorrow >= 0x80000000) {
-      nBorrow |= 0xFFFFFFFF00000000ULL;
-    }
-    return nLow;
-}
-
 // @renamed-from SBIG_Sub (2026-08-28, Storm PowerPC oracle pass 4)
 // @oracle Mac PPC 1.10b Storm mangled symbol .Sub__FR9BigBufferRC9BigBufferRC9BigBuffer @1009bd70 -- sole target of SBigSub's forwarder; also called by .Div, .InvMod and .FindPrime.
 // @oracle-note Internal, NOT an export: absent from the 337-name export table by design. The real symbol is the free function without a class qualifier; the BigBuffer_ prefix is a local disambiguator, and _Ui / _Ux are the MWCC mangling tokens for the scalar overloads.
@@ -1890,7 +1879,7 @@ static void __stdcall BigBufferSub(BigBuffer * pResult, BigBuffer * pLhs, BigBuf
     uint32_t i = 0;
     for (; tLhs.IsUsed(i) || tRhs.IsUsed(i); i++) {
       nBorrow += (uint64_t)tLhs[i] - tRhs[i];
-      tResult[i] = SBigSubLowPart(nBorrow);
+      tResult[i] = ExtractLowPartSigned(&nBorrow);
     }
     tResult.SetCount(i);
 }
@@ -3363,7 +3352,6 @@ BigBuffer * __fastcall TSBaseArrayUcAltConstructor9(BigBuffer * pBitSet) {
     return pBitSet;
 }
 
-static void * keep_00420f00 = (0 ? (ExtractLowPartSigned(*(uint64_t * *)0), (void *)0) : (void *)0);
 static void * keep_00420f30 = (0 ? (AccumulatorMulAndAdd(*(uint32_t * *)0, *(uint32_t *)0), (void *)0) : (void *)0);
 static void * keep_00420f60 = (0 ? (AccumulatorCalcOffset(*(uint32_t *)0, *(uint32_t *)0), (void *)0) : (void *)0);
 
