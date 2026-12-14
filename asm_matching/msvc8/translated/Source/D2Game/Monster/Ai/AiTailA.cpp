@@ -337,7 +337,7 @@ uint32_t __fastcall CheckSkillAtPosition(::SGAMEDATA * pGame, D2UnitStrc * pUnit
     }
 
     if (pSkillTxt->aFlagBytes[4] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0]) {
-      if (!pTargetUnit || !FlagBit_D2UnitStrc_eUnitFlags_1(pTargetUnit)) {
+      if (!pTargetUnit || !D2Common::Units::CheckFlags(pTargetUnit, UNITFLAG_TARGETABLE)) {
         return 0;
       }
 

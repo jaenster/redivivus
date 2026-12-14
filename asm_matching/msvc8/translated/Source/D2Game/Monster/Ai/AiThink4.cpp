@@ -6613,7 +6613,7 @@ D2UnitStrc * __fastcall ShadowMasterScanCallback(::SGAMEDATA * pGame, D2UnitStrc
         }
       }
     }
-    if (!FlagBit_D2UnitStrc_eUnitFlags_2(pOtherUnit)) {
+    if (!D2Common::Units::CheckFlags(pOtherUnit, UNITFLAG_CANBEATTACKED)) {
       return 0;
     }
 
@@ -6719,7 +6719,7 @@ int __fastcall CastSkillOnTarget(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Unit
       return 0;
     }
     if (pSkillTarget) {
-      if (!FlagBit_D2UnitStrc_eUnitFlags_2(pSkillTarget)) {
+      if (!D2Common::Units::CheckFlags(pSkillTarget, UNITFLAG_CANBEATTACKED)) {
         return 0;
       }
 

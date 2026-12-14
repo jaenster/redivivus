@@ -630,7 +630,7 @@ static inline uint32_t __stdcall sIsValidTarget(::SGAMEDATA * pGame, D2UnitStrc 
     }
 
     BOOL bIsDead = UnitIsDead(pUnit2);
-    if (!bIsDead && FlagBit_D2UnitStrc_eUnitFlags_2(pUnit2)) {
+    if (!bIsDead && D2Common::Units::CheckFlags(pUnit2, UNITFLAG_CANBEATTACKED)) {
       _bCanAttack = UNIT::SUnit::CheckIfCanAttackTarget(pGame, pUnit, pUnit2);
       return _bCanAttack;
     }
@@ -809,7 +809,7 @@ D2UnitStrc * __fastcall FindOwnMinionCorpseCallback(::SGAMEDATA * pGame, D2UnitS
     int _bHasPassiveState;
     bool bHasPassiveState;
     int32_t pDistAsUnit = AI::GetDistance(pUnit, pOther);
-    if (pDistAsUnit <= pScan->nMaxScanRadius && (pOther ? UnitGetType(pOther) : UNIT_COUNT) == UNIT_MONSTER && UnitGetMode(pOther) == Kick && FlagBit_D2UnitStrc_eUnitFlags_1(pOther)) {
+    if (pDistAsUnit <= pScan->nMaxScanRadius && (pOther ? UnitGetType(pOther) : UNIT_COUNT) == UNIT_MONSTER && UnitGetMode(pOther) == Kick && D2Common::Units::CheckFlags(pOther, UNITFLAG_TARGETABLE)) {
       D2UnitStrc* pOwner;
       _bHasPassiveState = D2Common::DATATBLS::ItemStats::StatesHasUdeadFlagState(pOther);
       if (!_bHasPassiveState) {

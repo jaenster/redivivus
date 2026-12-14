@@ -1016,7 +1016,7 @@ D2UnitStrc * __fastcall FindFallenForRevival(::SGAMEDATA * pGame, D2UnitStrc * p
     if (pUnit != pCandidate && GetTypeInline(pCandidate) == UNIT_MONSTER) {
       int32_t nBaseId = D2Common::DATATBLS::MonsterTbls::ValidateClassIdInline(D2Common::DATATBLS::MonsterTbls::MonStatsGetBaseId(pCandidate));
       if ((nBaseId == 0x13 || nBaseId == 0x3a)
-        && !D2Common::Stats::StatsEx::StatsGetAlignment(pCandidate) && FlagBit_D2UnitStrc_eUnitFlags_1(pCandidate)
+        && !D2Common::Stats::StatsEx::StatsGetAlignment(pCandidate) && D2Common::Units::CheckFlags(pCandidate, UNITFLAG_TARGETABLE)
         && !D2Common::DATATBLS::ItemStats::StatesHasUdeadFlagState(pCandidate) && GetAnimModeInline(pCandidate) == Kick
         && !D2Common::DATATBLS::ItemStats::StatesHasHideFlagState(pCandidate)) {
         int32_t nDistToUnit = GetDistanceBetween(pUnit, pCandidate);
@@ -1676,7 +1676,7 @@ D2UnitStrc * __fastcall FindMonsterToResurrect(::SGAMEDATA * dwUnused, D2UnitStr
     }
 
     int32_t nDistance = D2Common::Stats::StatsEx::StatsGetAlignment(pCandidate);
-    if (!(nDistance != 2 && FlagBit_D2UnitStrc_eUnitFlags_1(pCandidate))) {
+    if (!(nDistance != 2 && D2Common::Units::CheckFlags(pCandidate, UNITFLAG_TARGETABLE))) {
       return 0;
     }
 
@@ -4000,7 +4000,7 @@ D2UnitStrc * __fastcall CollectMephistoTargetInfo(::SGAMEDATA * pGame, D2UnitStr
     if (pUnit != pTarget) {
       BOOL bIsDead;
       bIsDead = UnitIsDead(pTarget);
-      if (!bIsDead && pTarget && FlagBit_D2UnitStrc_eUnitFlags_2(pTarget)) {
+      if (!bIsDead && pTarget && D2Common::Units::CheckFlags(pTarget, UNITFLAG_CANBEATTACKED)) {
         bCanAttack = UNIT::SUnit::CheckIfCanAttackTarget(pGame, pUnit, pTarget);
         if (bCanAttack) {
           nDistance = GetDistanceBetween(pUnit, pTarget);
@@ -4949,7 +4949,7 @@ void __fastcall FetishShamanAiClearInfernoState(::SGAMEDATA * pGame, D2UnitStrc 
 D2UnitStrc * __fastcall FetishShamanFindFetishCallback(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pCandidateUnit, D2AiSummonScanStrc * pScan) {
     D2UnitStrc* pOwnerOrDist;
     uint32_t bIsMonsterType;
-    if (!(pUnit != pCandidateUnit && (pCandidateUnit ? UnitGetType(pCandidateUnit) : UNIT_COUNT) == UNIT_MONSTER && FlagBit_D2UnitStrc_eUnitFlags_1(pCandidateUnit))) {
+    if (!(pUnit != pCandidateUnit && (pCandidateUnit ? UnitGetType(pCandidateUnit) : UNIT_COUNT) == UNIT_MONSTER && D2Common::Units::CheckFlags(pCandidateUnit, UNITFLAG_TARGETABLE))) {
       return 0;
     }
 
@@ -5327,7 +5327,7 @@ D2UnitStrc * __fastcall FindCorpseForRaising(int pGame, D2UnitStrc * pUnit, D2Un
     int32_t nAlignmentResult;
     BOOL bIsDead;
     uint32_t pDistToUnit;
-    if (pUnit != pCandidate && (pCandidate ? UnitGetType(pCandidate) : UNIT_COUNT) == UNIT_MONSTER && !FlagBit_D2UnitStrc_eUnitFlags_9(pCandidate) && FlagBit_D2UnitStrc_eUnitFlags_1(pCandidate)) {
+    if (pUnit != pCandidate && (pCandidate ? UnitGetType(pCandidate) : UNIT_COUNT) == UNIT_MONSTER && !FlagBit_D2UnitStrc_eUnitFlags_9(pCandidate) && D2Common::Units::CheckFlags(pCandidate, UNITFLAG_TARGETABLE)) {
       int bHasPassiveState;
       bIsDead = D2Common::Monsters::MONSTERS::CheckIfMonsterIsDead(pCandidate);
       if (bIsDead) {
@@ -5606,7 +5606,7 @@ D2UnitStrc * __fastcall OblivionKnightScanCallback(::SGAMEDATA * pGame, D2UnitSt
     }
 
     BOOL bIsAlly = D2Common::Monsters::MONSTERS::CheckIfMonsterIsDead(pCandidate);
-    if (!(!bIsAlly && FlagBit_D2UnitStrc_eUnitFlags_1(pCandidate))) {
+    if (!(!bIsAlly && D2Common::Units::CheckFlags(pCandidate, UNITFLAG_TARGETABLE))) {
       return 0;
     }
 
