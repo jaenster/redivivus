@@ -49,7 +49,8 @@ float LogToLinearNoParam(float fValue) {
     return (float)dResult;
 }
 
-float LinearToLogNoParam(float fValue, float fValue2) {
+// The volume calculation expands it; 005165d0 is the out-of-line copy, unreferenced in 1.14d.
+inline float LinearToLogNoParam(float fValue, float fValue2) {
     long double dResult = pow((double)fValue, (double)fValue2);
     return (float)dResult;
 }
@@ -178,10 +179,6 @@ static D2_FORCEINLINE float SOUNDSMP_Log2F(float fValue) {
     return SOUNDSMP_LogF(fValue) / 0.6931472f;
 }
 
-static D2_FORCEINLINE float SOUNDSMP_PowF(float fBase, float fExponent) {
-    return pow(fBase, fExponent);
-}
-
 static D2_FORCEINLINE float SOUNDSMP_GetDistance(float fDeltaX, float fDeltaY, float fDeltaZ) {
     return SOUNDSMP_SqrtF(fDeltaX * fDeltaX + fDeltaY * fDeltaY + fDeltaZ * fDeltaZ);
 }
@@ -203,7 +200,7 @@ void __fastcall CalcVolumeAndPan(uint32_t * pnVolume, uint32_t * pnPan, float fD
     *(volatile float*)&fDeltaY = SOUNDSMP_GetDistance(fDeltaX, fDeltaY, fDeltaZ);
     const float fAttenuation = SOUNDSMP_GetAttenuation(*(volatile float*)&fDeltaY);
 
-    int nVolume = (int)(255.0f / SOUNDSMP_PowF(10.0f, fAttenuation / 20.0f));
+    int nVolume = (int)(255.0f / LinearToLogNoParam(10.0f, fAttenuation / 20.0f));
     nVolume = nVolume > 0 ? nVolume : 0;
     if (nVolume >= 0xff) {
       nVolume = 0xff;
