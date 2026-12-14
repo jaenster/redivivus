@@ -2313,14 +2313,6 @@ void __fastcall DispatchSrvDoFunc(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint3
     (*SKILLSRVDOFUNCS[nSrvDoFuncIdx])(pGame, pUnit, eSkill, nSkillLvl);
 }
 
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_8(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlagsEx >> 8 & 1;
-}
-
 static void sClearNecroPet(D2UnitStrc * pUnit, ::SGAMEDATA * pGame) {
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xfa8);
@@ -2330,7 +2322,7 @@ static void sClearNecroPet(D2UnitStrc * pUnit, ::SGAMEDATA * pGame) {
     uint32_t dwFindGUID = UNIT::SUnit::GetNecroPet(pUnit);
     D2UnitStrc* pUnit_00 = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, dwFindGUID);
     if (pUnit_00) {
-      if (FlagBit_D2UnitStrc_eUnitFlagsEx_8(pUnit_00)) {
+      if (D2Common::Units::CheckFlagWithMask(pUnit_00, UNITFLAGEX_HASBEENDELETED)) {
         UNIT::SUnit::FreeServerUnit(pGame, pUnit_00);
         UNIT::SUnit::SetNecroPet(pUnit, -1);
         return;
