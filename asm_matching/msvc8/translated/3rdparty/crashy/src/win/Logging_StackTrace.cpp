@@ -202,7 +202,7 @@ static __declspec(noinline) bool __stdcall GetAddressSymbol(char * szSymbolName,
     szSymbolName[0] = '\0';
     *pdwSymDisplacement = 0;
     CDbgHelpLock tLock(&lpStackTraceLockEnter);
-    if ((Debug::hDbgHelpDll || LoadLibrary()) && (bDebugSymbolsInitialized || LoadSymbols())) {
+    if (StackTraceSymbolsReady()) {
       if (pStackTraceGetSymFromAddr) {
         D2ImagehlpSymbol64BufStrc sSymbol;
         memset(&sSymbol, 0, sizeof(sSymbol));
