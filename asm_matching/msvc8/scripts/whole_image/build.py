@@ -78,6 +78,12 @@ def compile_objects(oracle, vc, force=False):
     run([oracle, "map", "--root", ROOT, "--out", funcmap], OUTPUT / "map.log", cwd=REPO)
     audit = [oracle, "audit", "--root", ROOT, "--funcmap", funcmap, "--out", run_table("current")]
     run(audit, OUTPUT / "audit.log", cwd=REPO)
+    # Pair the data definitions with the original's data items as well. The
+    # tracked data audit predates later names; this run's names the rest.
+    globals_obj = f"{EXTRA / 'obj' / 'Source' / 'globals'}=Source/globals"
+    data = [oracle, "data", "audit", "--root", ROOT, "--obj", CACHE / "obj", "--obj", globals_obj]
+    data += ["--datamap", run_table("datamap"), "--out", run_table("data-audit")]
+    run(data, OUTPUT / "data-audit.log", cwd=REPO)
     objects = {}
     for folder in (CACHE, EXTRA):
         with (folder / "compile_status.tsv").open(encoding="utf-8-sig", newline="") as f:

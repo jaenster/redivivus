@@ -146,7 +146,9 @@ libraries and checks local.
 `audit/funcmap.tsv` and `audit/current.tsv` of the run as soon as the
 oracle build ends. Every later step reads that map and the audit's
 `audit/datamap.tsv`, the address of each global that aligned code uses,
-so a function or such a global renamed in the tree needs no stand-in. The tracked
+so a function or such a global renamed in the tree needs no stand-in. It
+also runs the data audit into `audit/data-audit.tsv`, which pairs the
+definitions named after the tracked `evidence/data-audit.tsv` was made. The tracked
 `evidence/funcmap.tsv` only lists the addresses that the run's map must
 pair again. Anonymous namespace names can differ between directories:
 a map from another checkout can name the constructor at `00402fe0`
@@ -157,6 +159,7 @@ audit by hand, with `VC8_ORACLE` set to the executable, run
 New-Item -ItemType Directory -Force "$out/audit" | Out-Null
 & $env:VC8_ORACLE map --root asm_matching/msvc8 --out "$out/audit/funcmap.tsv"
 & $env:VC8_ORACLE audit --root asm_matching/msvc8 --funcmap "$out/audit/funcmap.tsv" --out "$out/audit/current.tsv"
+& $env:VC8_ORACLE data audit --root asm_matching/msvc8 --obj asm_matching/msvc8/build/obj --obj "$out/globals/obj/Source/globals=Source/globals" --datamap "$out/audit/datamap.tsv" --out "$out/audit/data-audit.tsv"
 python -I -B "$tools/tests/verify.py" "$out/packaged" --audit "$out/audit/current.tsv" --summary
 python -I -B "$tools/tests/test_compare.py"
 ```
@@ -352,7 +355,7 @@ Each row is a candidate for a later change to the tree.
 | Copies of inline helpers | [layout.py](layout.py) removes 1,173 function sections that nothing references and the original lacks. All but the copies of two ordinary functions are out-of-line copies of inline helpers. [crashy.py](crashy.py) removes six more copies from the whole-program units. | The original was linked with `/OPT:NOREF` and without `/OPT:ICF`: it keeps 367 unreferenced COMDAT functions of the C runtime and 337 unreferenced inline and template functions of the game. So its compiler never emitted these copies. The helpers model code that the original had at the call site, or a real function that it expanded. The two ordinary functions are the palette converter's private copy (above) and a file-static helper of the skill description that its one caller expands. |
 | The crashy units | [crashy.py](crashy.py) compiles four units as the tree has them, once as IL for the link and once as ordinary objects, and gives the link the out-of-line inline copies from the ordinary objects so that it can remove them. It changes no source text. | The same as for the copies of inline helpers: the original's compiler never emitted them. The helpers have external linkage only so that this step finds their copies by name. |
 | Data with no definition in the tree | [records.py](records.py) (ATL parser constants), [metadata.py](metadata.py) and [types.cpp](types.cpp) (type descriptors that the sources name only through `typeid` or a template), and the repeated language name table in [initialized.py](initialized.py). | Definitions beside their neighbors, as was done for the Warden block and the game tables. The language table needs the original's division into source files, [as described below](#data-and-debug-information). |
-| Names and owners | [renames.tsv](renames.tsv) for 58 data symbols that no aligned code names, [owners.tsv](owners.tsv) for 32 global fragments, [sdk-guids.tsv](sdk-guids.tsv) for 84 SDK identifiers and [placements.tsv](placements.tsv) for the 45 definitions that are newer than the data audit, that it lists at another address or under an older decorated name, and whose name does not carry their address. The run's own function map and datamap supply every other current name, and an external name such as `INT_0070cb84` gives its own address, as the data audit reads it. | A data audit made from the tree in each run. Its extents and names come from a Ghidra export, `evidence/dataextent.tsv`, so a definition that no aligned code uses and whose name does not carry its address would still need a row. |
+| Names and owners | [renames.tsv](renames.tsv) for 58 data symbols that no aligned code names, [owners.tsv](owners.tsv) for 32 global fragments, [sdk-guids.tsv](sdk-guids.tsv) for 84 SDK identifiers and [placements.tsv](placements.tsv) for the 38 definitions that neither data audit pairs at their address and size: newer definitions whose name the Ghidra export lacks, ranges it lists at another address or divides differently, and older decorated names. The run's own function map, datamap and data audit supply every other current name, and an external name such as `INT_0070cb84` gives its own address, as the data audit reads it. | Ghidra names and extents for these definitions. The run's data audit takes its names and extents from a Ghidra export, `evidence/dataextent.tsv`, so a definition that no aligned code uses, that the export does not name and whose name does not carry its address still needs a row. |
 | Link order and addresses of functions, data and zero-filled storage | The function and data maps, applied with `/ORDER` and section names by [layout.py](layout.py), [coff.py](coff.py), [initialized.py](initialized.py), [zerofill.py](zerofill.py), [constants.py](constants.py), [exception_order.py](exception_order.py) and [import_order.py](import_order.py). The ordinary module-order link in `native/` has 7.8% of the file's positions. | The original's object and library order. The record cannot fully identify it. |
 
 ## How to audit the layout
@@ -867,9 +870,10 @@ them, or in `Source/globals` where the owner is not known or where a new
 global changes that unit's code. The names of the unread ones describe
 their content or carry their address. What the original source called
 them is unknown. An external name that carries the address places its
-definition, as it does in the data audit. [placements.tsv](placements.tsv) gives
-the addresses of the others, because the data audit predates them, and
-of the five whose object is longer than the original's range. It also
+definition, as it does in the data audit. The run's own data audit pairs
+the definitions whose name the Ghidra export has, which the tracked audit
+predates. [placements.tsv](placements.tsv) gives the addresses of the others
+and of the five whose object is longer than the original's range. It also
 gives the addresses of 16 older definitions whose decorated names
 changed after the audit, or whose range the audit divides differently.
 

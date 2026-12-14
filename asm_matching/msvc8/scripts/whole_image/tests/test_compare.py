@@ -650,6 +650,29 @@ class CompareTests(unittest.TestCase):
         self.assertEqual(initialized.addr(owner, "?INT_0070cb84@@3HA", {}, unique, {}), (0x70CB84, 0))
         self.assertEqual(initialized.addr(owner, "_FLOAT_006d9108", {}, unique, {}, False), (0, 0))
 
+    def test_run_data_audit_pairs_newer_names(self):
+        tracked = [
+            {"symbol": "_gOld", "address": "006d0000"},
+            {"symbol": "", "address": "006d0004"},
+            {"symbol": "_gKept", "address": "006d0008"},
+        ]
+        fresh = [
+            {"symbol": "_gNew", "address": "006d0010"},
+            {"symbol": "_gKept", "address": "006d0020"},
+            {"symbol": "_gAdded", "address": "006d0030"},
+            {"symbol": "", "address": "006d0040"},
+        ]
+        with (
+            patch.object(compare, "renames", return_value={"gOld": "gNew"}),
+            patch.object(compare, "evidence", return_value=tracked),
+            patch.object(compare, "run_rows", return_value=fresh),
+        ):
+            rows = compare.data_symbols()
+        self.assertEqual(
+            [(row["symbol"], row["address"]) for row in rows],
+            [("_gNew", "006d0000"), ("", "006d0004"), ("_gKept", "006d0008"), ("_gAdded", "006d0030")],
+        )
+
     def test_storage_requires_distinct_addresses(self):
         base = zerofill.BSS_START
 

@@ -76,7 +76,11 @@ def evidence(name):
 
 
 def data_symbols():
-    """Follow the global renames in 0ea5f0eac since the last data audit."""
+    """The tracked data audit under today's names, and what only this run's audit pairs.
+
+    The tracked audit follows the global renames in 0ea5f0eac. A name newer than
+    the tracked audit is paired by the run's own data audit, which build.py makes.
+    """
     names = renames()
     rows = evidence("data-audit")
     for row in rows:
@@ -85,6 +89,8 @@ def data_symbols():
             old = symbol[1:].split("@", 1)[0]
             if old in names:
                 row["symbol"] = symbol[0] + names[old] + symbol[1 + len(old) :]
+    known = {row["symbol"] for row in rows if row["symbol"]}
+    rows += [row for row in run_rows("data-audit") if row["symbol"] and row["symbol"] not in known]
     return rows
 
 
