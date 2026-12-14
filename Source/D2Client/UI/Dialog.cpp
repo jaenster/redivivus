@@ -163,7 +163,7 @@ static void sScrollNpcMenuList(D2DialogStrc * pDialog, int32_t nScrollDelta) {
 }
 
 // Selects the dialog's first line that can be clicked.
-static D2_FORCEINLINE void SelectFirstClickableLine(D2DialogStrc * pDialog) {
+static inline void SelectFirstClickableLine(D2DialogStrc * pDialog) {
     for (int nLine = 0; nLine < pDialog->nSubCounter; nLine++) {
       if (pDialog->aStringData[nLine].nCallbackParam) {
         pDialog->nSelectedLine = nLine;
