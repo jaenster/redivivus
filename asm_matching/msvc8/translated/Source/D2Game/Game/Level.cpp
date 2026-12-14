@@ -112,14 +112,6 @@
 
 namespace D2Game { namespace GAME { namespace Level {
 
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_4(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlags >> 4 & 1;
-}
-
 // Routes a per-frame unit visibility update to the appropriate type-specific packet handler. If the unit's "new" flag is set and it is not the client's own player, sends an init-unit packet first (skipping missiles). Then dispatches by eUnitType: UNIT_PLAYER to PlayerModes::PacketUpdateForClient, UNIT_MONSTER to Item::PacketUpdateForClient, UNIT_OBJECT to ObjectsMode::PacketUpdateForClient, UNIT_ITEM to ItemMode::PacketUpdateForClient. Halts fatally if pUnit is null.
 static void __stdcall sDispatchUnitUpdate(::SGAMEDATA * pGame, D2ClientStrc * pClient, D2UnitStrc * pUnit) {
     D2UnitStrc* pPlayerUnit_lcl;
@@ -130,7 +122,7 @@ static void __stdcall sDispatchUnitUpdate(::SGAMEDATA * pGame, D2ClientStrc * pC
 
     eD2UnitType eUnitType = UnitGetType(pUnit);
     BOOL nIsNew = 0;
-    if (FlagBit_D2UnitStrc_eUnitFlags_4(pUnit)) {
+    if (D2Common::Units::CheckFlags(pUnit, UNITFLAG_INITSEEDSET)) {
       pPlayerUnit_lcl = Clients::ClientGetControlUnit(pClient, 0);
       if (pPlayerUnit_lcl != pUnit) {
         if (eUnitType == UNIT_MISSILE) {
