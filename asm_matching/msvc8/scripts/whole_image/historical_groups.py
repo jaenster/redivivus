@@ -232,7 +232,7 @@ def recover_units(args, dest, units):
             group(select(args, name + ".obj")[1], original)
     with (HERE / "owners.tsv").open(encoding="utf-8") as f:
         pairs = list(csv.DictReader(f, delimiter="\t"))
-    if len(pairs) != 32 or len({item["fragment"] for item in pairs}) != 32:
+    if len(pairs) != 33 or len({item["fragment"] for item in pairs}) != 33:
         raise ValueError("Unexpected fragment inventory")
     for row in pairs:
         # Template fragments, and a global fragment that defines an object of

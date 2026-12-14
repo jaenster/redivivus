@@ -3,6 +3,7 @@ Source/globals/Fog	Source/Fog/FogRoot
 Source/globals/Storm	Source/Storm/StormRoot
 Source/globals/D2Client	Source/D2Client/D2ClientRoot
 Source/globals/D2Launch	Source/D2Launch/D2LaunchRoot
+Source/globals/D2Multi	Source/D2Multi/OOGUtilities
 Source/globals/D2gfx	Source/D2gfx/Src/D2GFX
 Source/globals/D2Glide	Source/D2Glide/Renderer/Glide
 Source/globals/D2DDraw	Source/D2DDraw/Renderer/DirectDraw
