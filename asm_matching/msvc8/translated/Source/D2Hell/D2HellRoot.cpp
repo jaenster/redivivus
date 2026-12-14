@@ -3669,7 +3669,9 @@ template<class T> struct List {
     }
 
     List() {
-        Reset();
+        offset = 0;
+        head.pPrevLink = &head;
+        head.pNext = ~(intptr_t)&head;
     }
 };
 
