@@ -579,6 +579,11 @@ void __stdcall LogFileStoreGameStartupInfo() {
     Src::LogManager::LogFileWriteStringToFile("");
 }
 
+// JMP thunk
+void __fastcall FileToolsSetLogFilePathWithoutDateAndExtension2(char * szSuffix) {
+    ::Fog::Src::LogManager::FileToolsSetLogFilePathWithoutDateAndExtension2(szSuffix);
+}
+
 } // namespace Fog::Source::SFile
 namespace Fog::Src::ErrorManager {
 

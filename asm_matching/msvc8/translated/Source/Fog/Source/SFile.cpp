@@ -21,9 +21,4 @@ char * ErrorManagerSnprintfTerminated(char * szText1, size_t nSize, char * szTex
     return szText1;
 }
 
-// JMP thunk
-void __fastcall FileToolsSetLogFilePathWithoutDateAndExtension2(char * szSuffix) {
-    ::Fog::Src::LogManager::FileToolsSetLogFilePathWithoutDateAndExtension2(szSuffix);
-}
-
 }}} // namespace Fog::Source::SFile

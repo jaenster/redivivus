@@ -18,21 +18,6 @@
         "_vsnprintf"
       ],
       "dh": "13254a47"
-    },
-    {
-      "name": "FileToolsSetLogFilePathWithoutDateAndExtension2",
-      "address": "00407960",
-      "lines": [],
-      "namespace": "Fog::Source::SFile",
-      "calledFunctions": [
-        "FileToolsSetLogFilePathWithoutDateAndExtension2"
-      ],
-      "paramStorage": [
-        [
-          "szSuffix",
-          "ECX:4"
-        ]
-      ]
     }
   ]
 }

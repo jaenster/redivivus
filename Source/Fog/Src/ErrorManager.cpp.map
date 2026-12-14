@@ -1174,6 +1174,21 @@
       "dh": "52e3c4de"
     },
     {
+      "name": "FileToolsSetLogFilePathWithoutDateAndExtension2",
+      "address": "00407960",
+      "lines": [],
+      "namespace": "Fog::Source::SFile",
+      "calledFunctions": [
+        "FileToolsSetLogFilePathWithoutDateAndExtension2"
+      ],
+      "paramStorage": [
+        [
+          "szSuffix",
+          "ECX:4"
+        ]
+      ]
+    },
+    {
       "name": "CrashGame",
       "address": "00407970",
       "lines": [
