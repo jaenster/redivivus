@@ -20,12 +20,6 @@
 
 namespace D2Win { namespace D2GFX {
 
-// 1.14d mac: 0004a28c
-int __stdcall InitSetWndProcBGlobalPointer(::WndProcB pWndProcB) {
-    D2GFX::pWndProcB = pWndProcB;
-    return 1;
-}
-
 BOOL __stdcall UIInit() {
     Src::D2WinFont::InitFontSystem();
     Src::D2WinFont::SetAndReturnLastFont(1);

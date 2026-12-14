@@ -35,6 +35,30 @@
       ]
     },
     {
+      "name": "InitSetWndProcBGlobalPointer",
+      "address": "004f8fc0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004f8fc0"
+        }
+      ],
+      "namespace": "D2Win::D2GFX",
+      "calledFunctions": [
+        "InitSetWndProcBGlobalPointer"
+      ],
+      "usedTypes": [
+        "WndProcB"
+      ],
+      "dh": "49975b97",
+      "paramStorage": [
+        [
+          "pWndProcB",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
       "name": "ShutdownSpriteCacheAndWindow",
       "address": "004f9030",
       "lines": [

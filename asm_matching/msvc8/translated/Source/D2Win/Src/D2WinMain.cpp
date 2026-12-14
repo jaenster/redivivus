@@ -287,6 +287,12 @@ BOOL __stdcall CreateWindowWithChecks(BOOL bWindowed, int32_t nResolutionMode) {
     return 1;
 }
 
+// 1.14d mac: 0004a28c
+int __stdcall InitSetWndProcBGlobalPointer(::WndProcB pWndProcB) {
+    D2GFX::pWndProcB = pWndProcB;
+    return 1;
+}
+
 // 1.14d mac: 0004a317
 BOOL __stdcall ShutdownSpriteCacheAndWindow() {
     gbGfxWindowCreated = 0;
