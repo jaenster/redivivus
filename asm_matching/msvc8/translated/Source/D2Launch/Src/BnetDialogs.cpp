@@ -251,4 +251,10 @@ BOOL __stdcall OnPressShowDisconnectedFromBattleNet2ForBnetDisconnected(D2Contro
     return 1;
 }
 
+// 1.14d mac: 002bc164
+BOOL __stdcall UIMenuYouWereDisconnectedFromBattleNet3Thunk(D2ControlMsg * pControlMsg) {
+    UIMenuYouWereDisconnectedFromBattleNet3();
+    return 1;
+}
+
 }} // namespace D2Launch::MainMenus

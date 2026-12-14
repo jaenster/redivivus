@@ -9318,12 +9318,6 @@ BOOL __stdcall OnPressSubmitEmailAddress(D2ControlMsg * pControlMsg) {
     return 1;
 }
 
-// 1.14d mac: 002bc164
-BOOL __stdcall UIMenuYouWereDisconnectedFromBattleNet3Thunk(D2ControlMsg * pControlMsg) {
-    UIMenuYouWereDisconnectedFromBattleNet3();
-    return 1;
-}
-
 // 1.14d mac: 002bc5a9
 BOOL __stdcall HandleEmailChange(D2ControlStrc * pControl) {
     uint16_t* pwszOldEmail;

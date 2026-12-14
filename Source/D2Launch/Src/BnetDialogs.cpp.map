@@ -412,6 +412,31 @@
           "Stack[0x4]:4"
         ]
       ]
+    },
+    {
+      "name": "UIMenuYouWereDisconnectedFromBattleNet3Thunk",
+      "address": "00437720",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00437720"
+        }
+      ],
+      "namespace": "D2Launch::MainMenus",
+      "calledFunctions": [
+        "UIMenuYouWereDisconnectedFromBattleNet3Thunk",
+        "UIMenuYouWereDisconnectedFromBattleNet3"
+      ],
+      "usedTypes": [
+        "D2ControlMsg"
+      ],
+      "dh": "d4b6e432",
+      "paramStorage": [
+        [
+          "pControlMsg",
+          "Stack[0x4]:4"
+        ]
+      ]
     }
   ]
 }
