@@ -411,7 +411,7 @@ void __stdcall GetDebugDirectoryDetails(uint32_t dwParam, uint32_t * pnRVA, uint
 
 namespace Fog::_3rdparty::crashy {
 
-static void __stdcall GetDebugDirectoryDetails(uint32_t dwUnused, uint32_t * pnRVA, uint32_t * pnSize, IMAGE_OPTIONAL_HEADER32 * pOptHeader) {
+void __stdcall GetDebugDirectoryDetails(uint32_t dwUnused, uint32_t * pnRVA, uint32_t * pnSize, IMAGE_OPTIONAL_HEADER32 * pOptHeader) {
     if (pOptHeader->NumberOfRvaAndSizes > 6) {
       IMAGE_DATA_DIRECTORY dir = pOptHeader->DataDirectory[6];
       *pnRVA = dir.VirtualAddress;
@@ -459,9 +459,3 @@ static uint8_t ExtractDebugInfo(CV_INFO_PDB70 * pDebugRecord, D2FogDebugModuleEn
 } // namespace Fog::_3rdparty::crashy
 
 #endif
-
-namespace Fog::_3rdparty::crashy {
-
-static void * keep_00404f60 = (0 ? (GetDebugDirectoryDetails(*(uint32_t *)0, *(uint32_t * *)0, *(uint32_t * *)0, *(IMAGE_OPTIONAL_HEADER32 * *)0), (void *)0) : (void *)0);
-
-} // namespace Fog::_3rdparty::crashy
