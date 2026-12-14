@@ -18,7 +18,7 @@
 struct D2PoolManagerStrc;
 #ifndef RECON_FPTD_pfnBlizzardError
 #define RECON_FPTD_pfnBlizzardError
-typedef void (__fastcall *pfnBlizzardError)(char * szMessage, char * szTitle, char * * ppszButtonText, uint32_t dwFlags, uint32_t dwErrorCode, bool bIsFatal);
+typedef void (__fastcall *pfnBlizzardError)(const char * szMessage, const char * szTitle, const char * * const ppszButtonText, uint32_t dwFlags, uint32_t dwErrorCode, bool bIsFatal);
 #endif
 
 struct D2PoolStrc;

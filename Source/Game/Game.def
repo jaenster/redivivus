@@ -1,12 +1,7 @@
-; Game.exe's exports. The sources declare 23 of the 24 names
+; Game.exe's module definition. The sources declare all 24 exports
 ; __declspec(dllexport): the members of Battle.net's BNGatewayAccess class,
-; its compiler-made copy assignment included, and the initial window
-; rectangle. LINK takes them from the objects and numbers every export in
-; name order, as the release does. The Storm error callback added in
-; 1.14d (SErr.h) is exported with read-only string parameters, but the
-; tree defines it in its Storm namespace with the error callback type the
-; whole tree uses, so this entry binds the exported name to that
-; definition after "=".
+; its compiler-made copy assignment included, the initial window
+; rectangle and Storm's error callback setter (SErr.h). LINK takes them
+; from the objects and numbers every export in name order, as the release
+; does.
 NAME Game.exe
-EXPORTS
-    ?SErrSetBlizzardErrorFunction@@YIXP6IXPBD0QAPBDII_N@Z@Z=?SErrSetBlizzardErrorFunction@SErr@Source@Storm@@YIXP6IXPAD0PAPADII_N@Z@Z

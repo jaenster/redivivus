@@ -33,7 +33,7 @@ BOOL __stdcall HandlerB(uint32_t, char *, void * pObject, int32_t, char *) {
     gsObject = pObject ? (const char *)pObject : "";
     return FALSE;
 }
-void __fastcall Blizzard(char *, char * szFull, char **, uint32_t, uint32_t, bool) {
+void __fastcall Blizzard(const char *, const char * szFull, const char ** const, uint32_t, uint32_t, bool) {
     gnBlizzard++;
     gsFull = szFull ? szFull : "";
 }
@@ -51,7 +51,7 @@ using namespace stormfog4;
 TEST_CASE("storm: SErrDisplayError undecorates only a .?AU name with an @ and strips trailing underscores") {
     ResetSeen();
     E::SErrRegisterHandler(HandlerB);
-    E::SErrSetBlizzardErrorFunction(Blizzard);
+    ::SErrSetBlizzardErrorFunction(Blizzard);
     // UndecorateObjectName: at least 6 characters, '.' first and 'U' fourth, and an '?' or '@'
     // after them; the name is cut there, trailing '_' dropped, and the original appended.
     const struct {
@@ -82,7 +82,7 @@ TEST_CASE("storm: SErrDisplayError undecorates only a .?AU name with an @ and st
     CHECK(gnHandlerB == 7);
     CHECK(gnBlizzard == 7);
     E::SErrUnregisterHandler(HandlerB);
-    E::SErrSetBlizzardErrorFunction(nullptr);
+    ::SErrSetBlizzardErrorFunction(nullptr);
 }
 
 TEST_CASE("storm: SErrDestroy drops every handler and SErr starts again afterwards") {
@@ -94,7 +94,7 @@ TEST_CASE("storm: SErrDestroy drops every handler and SErr starts again afterwar
     // A second destroy has nothing left to do.
     CHECK(E::SErrDestroy() == 1);
     E::SErrRegisterHandler(HandlerB);
-    E::SErrSetBlizzardErrorFunction(Blizzard);
+    ::SErrSetBlizzardErrorFunction(Blizzard);
     CHECK(E::SErrDisplayError(0x8510007f, nullptr, 0, nullptr, 1, 1) == 1);
     CHECK(gnHandlerA == 0);
     CHECK(gnHandlerB == 1);
@@ -103,7 +103,7 @@ TEST_CASE("storm: SErrDestroy drops every handler and SErr starts again afterwar
     CHECK(E::SErrDisplayError(0x8510007f, nullptr, 0, nullptr, 1, 1) == 1);
     CHECK(gnHandlerB == 2);
     E::SErrUnregisterHandler(HandlerB);
-    E::SErrSetBlizzardErrorFunction(nullptr);
+    ::SErrSetBlizzardErrorFunction(nullptr);
     E::SErrPrepareAppFatal(nullptr, 0);
 }
 
@@ -112,7 +112,7 @@ TEST_CASE("storm: a resource leak is not reported while the Debug Memory option 
     // it, so the report goes nowhere.
     ResetSeen();
     E::SErrRegisterHandler(HandlerA);
-    E::SErrSetBlizzardErrorFunction(Blizzard);
+    ::SErrSetBlizzardErrorFunction(Blizzard);
     char szLeak[] = "SFILE handle";
     char szName[] = "d2data.mpq";
     E::SErrReportNamedResourceLeak(szLeak, szName);
@@ -120,5 +120,5 @@ TEST_CASE("storm: a resource leak is not reported while the Debug Memory option 
     CHECK(gnHandlerA == 0);
     CHECK(gnBlizzard == 0);
     E::SErrUnregisterHandler(HandlerA);
-    E::SErrSetBlizzardErrorFunction(nullptr);
+    ::SErrSetBlizzardErrorFunction(nullptr);
 }

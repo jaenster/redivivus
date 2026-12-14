@@ -411,13 +411,8 @@ class CompareTests(unittest.TestCase):
         self.assertEqual(len(manifest), 86)
         self.assertEqual(manifest.count(b"\r\n"), 1)
         lines = (source / "Game.def").read_text(encoding="ascii").splitlines()
-        entries = [line.split() for line in lines if line.startswith("    ")]
-        self.assertEqual(lines[lines.index("EXPORTS") - 1], "NAME Game.exe")
-        # The objects export the other 23 names; LINK numbers all 24 in name order.
-        self.assertEqual(
-            [entry[0].split("=")[0] for entry in entries],
-            ["?SErrSetBlizzardErrorFunction@@YIXP6IXPBD0QAPBDII_N@Z@Z"],
-        )
+        # The objects export all 24 names; LINK numbers them in name order.
+        self.assertEqual([line for line in lines if not line.startswith(";")], ["NAME Game.exe"])
 
     def test_product_records_include_empty_rows_and_padding(self):
         reference, linked = self.sample_release()

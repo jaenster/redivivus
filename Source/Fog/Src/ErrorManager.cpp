@@ -5235,7 +5235,7 @@ void __fastcall InitErrorManager(char * dwUnused1, char * szText, BOOL bLogGameS
 
       atexit(ExitAtExit);
       Debug::LoadStackCrawlDbgHelp();
-      Storm::Source::SErr::SErrSetBlizzardErrorFunction((pfnBlizzardError)CrashFillupCrashTxt);
+      SErrSetBlizzardErrorFunction((pfnBlizzardError)CrashFillupCrashTxt);
     }
 }
 #endif

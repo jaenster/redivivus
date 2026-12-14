@@ -552,7 +552,7 @@ typedef void (__fastcall *fpServerInitFunctions)(D2IniConfigStrc * pIni);
 typedef void (__fastcall *fpTimerFunctionEx)(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int nArg1, int nArg2);
 typedef void (__fastcall *fpUmodInit)(D2UnitStrc * pUnit, int32_t nIndex, BOOL bUnknown);
 typedef void (__fastcall *fpUnknown)(int a1, int a2, int a3, int a4);
-typedef void (__fastcall *pfnBlizzardError)(char * szMessage, char * szTitle, char * * ppszButtonText, uint32_t dwFlags, uint32_t dwErrorCode, bool bIsFatal);
+typedef void (__fastcall *pfnBlizzardError)(const char * szMessage, const char * szTitle, const char * * const ppszButtonText, uint32_t dwFlags, uint32_t dwErrorCode, bool bIsFatal);
 typedef void (__fastcall *pfnCelPixelDataFree)(int * pPixelData);
 typedef void (__fastcall *pfnEscMenuItemAction)(D2EscMenuItemStrc * pItem, D2UIMouseMsgStrc * pMsg);
 typedef void (__fastcall *pfnLruFreeEntry)(void * pEntry);

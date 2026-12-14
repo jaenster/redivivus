@@ -71,7 +71,7 @@ BOOL __stdcall SecondHandler(uint32_t, char *, void *, int32_t, char *) {
     return FALSE;
 }
 
-void __fastcall BlizzardError(char * szMessage, char * szTitle, char ** ppszButtons, uint32_t, uint32_t, bool) {
+void __fastcall BlizzardError(const char * szMessage, const char * szTitle, const char ** const ppszButtons, uint32_t, uint32_t, bool) {
     (void)ppszButtons;
     gSeen.nBlizzardCalls++;
     gSeen.sSummary = szMessage ? szMessage : "";
@@ -80,7 +80,7 @@ void __fastcall BlizzardError(char * szMessage, char * szTitle, char ** ppszButt
 
 // The server never runs Fog's InitErrorManager (only Game/Main.cpp does), so the Blizzard error
 // function starts and ends null.
-void RestoreBlizzardError() { E::SErrSetBlizzardErrorFunction(nullptr); }
+void RestoreBlizzardError() { ::SErrSetBlizzardErrorFunction(nullptr); }
 
 // Handlers for the SMsg cases.
 struct MsgSeen {
@@ -143,7 +143,7 @@ TEST_CASE("storm: SErrDisplayError formats the report and stops at a handler tha
     gnSecondCalls = 0;
     E::SErrRegisterHandler(SecondHandler);
     E::SErrRegisterHandler(Handler);
-    E::SErrSetBlizzardErrorFunction(BlizzardError);
+    ::SErrSetBlizzardErrorFunction(BlizzardError);
     CHECK(W::SErrIsErrorDialogActive() == 0);
 
     // nMessageFlags 1 asks "terminate?"; the handler's FALSE leaves IDNO, so it returns 1.
