@@ -19,7 +19,11 @@ from compare import ROOT, evidence
 
 
 def placements():
-    """Addresses of definitions that are newer than the data audit, or that it lists elsewhere."""
+    """Addresses of definitions that are newer than the data audit, or that it lists elsewhere.
+
+    This includes symbols whose decorated names changed after the audit
+    and ranges that the audit divides differently from the tree.
+    """
     with Path(__file__).with_name("placements.tsv").open(encoding="utf-8") as f:
         return {
             (row["unit"], row["symbol"]): (int(row["address"], 16), int(row["size"]))
@@ -33,60 +37,6 @@ PLACED = placements()
 def addr(tu, n, table, unique, byname):
     if (tu, n) in PLACED:
         return PLACED[tu, n]
-    # These file-local variables changed their decorated names after
-    # the data audit. The referenced storage and owners have not moved.
-    if tu == "Source/Storm/3rdparty/PKWARE/explode" and "??explode@1PKWARE@" in n:
-        # The private declaration used by pkware.py returns a 32-bit status.
-        n = n.replace("@@YAIP6A", "@@YAEP6A")
-    if (
-        tu == "Source/D2Game/Monster/Ai/AiThink4"
-        and n.startswith("?gaMapAiDirectionHandlers@?1??ExecuteMapAiBehavior@")
-        and (tu, n) not in table
-    ):
-        # The seven-entry table now uses D2AiParamStrc* (backreference 2)
-        # for argument three. Older data audits still name it void*.
-        n = n.replace("@4PAP6I_N012PAU", "@4PAP6I_N01PAXPAU")
-    if n.startswith("?paSCompCompressCodecTable@?1??"):
-        return 0x6CFE9C, 40
-    if tu == "Source/D2Client/UI/Waypoint":
-        # data-audit has a single 55-int range. The first word is the
-        # act count and the remaining 54 are nine six-int layout rows.
-        if n == "_gnWaypointActCount":
-            return 0x7224E4, 4
-        if n == "_gaWaypointRowLayout":
-            return 0x7224E8, 216
-    if tu == "Source/D2Client/UI/npcmenu" and n == "_gNPCMenuSelectionPtrTable":
-        return 0x7253DC, 4
-    if n.startswith("?gaFontCharValidBits@?1??IsFontCharacterValid@"):
-        return 0x6DC9B8, 32
-    if n.startswith("?gaFloodFillData@?1??FloodFillGridCoords@"):
-        # One array since c45aed10d: eight deltas, a zero word and the
-        # 5x5 flag table that the data audit lists from its second word.
-        return 0x6EEE14, 136
-    # The two references to the direction table have a 16-byte addend.
-    if n == "?gaPathDirectionLookupTable@@3PAHA":
-        return 0x6F1E18, 36
-    if n.startswith("?gaPathDualScanDirTableY_B@?1??FindPathDualScan@"):
-        return 0x6F1E40, 64
-    if n.startswith("?gaMonsterEquipTable@D2Game@@"):
-        # EquipFromClassTable indexes 8-byte entries by class ID - 540.
-        return 0x6E1BB0 + 540 * 8, 96
-    if n == "_gszSpriteCacheItemsFormat":
-        return 0x6E35D4, 16
-    if tu == "Source/D2Launch/Src/MainMenus":
-        if n == "_dwIntroFrameRate_24_36":
-            return 0x6D4214, 8
-        if n == "_dwIntroFrameRate_29_32":
-            return 0x6D421C, 8
-    if tu == "Source/Fog/Src/ErrorManager":
-        if n.startswith("?gaLanguageNames@?1??WriteCrashReportProcessInfo@"):
-            return 0x706618, 60
-        if n.startswith("?nCrashTxtReentryCount@?1??CrashFillupCrashTxt@"):
-            return 0x7076BC, 4
-    if n == "?D2NPCSpeechCount@@3HA":
-        # Eight accesses to the four-byte count immediately before the
-        # speech bank. The previous audit missed this renamed symbol.
-        return 0x72554C, 4
     row = table.get((tu, n))
     if not row and len(unique[n]) == 1 and (n.startswith("?") or len(n) > 13):
         row = unique[n][0]

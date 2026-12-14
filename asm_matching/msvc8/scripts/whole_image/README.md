@@ -347,7 +347,7 @@ Each row is a candidate for a later change to the tree.
 | The crashy units | [crashy.py](crashy.py) compiles five units as the tree has them, once as IL for the link and once as ordinary objects, and gives the link the out-of-line inline copies from the ordinary objects so that it can remove them. It changes no source text. | The same as for the copies of inline helpers: the original's compiler never emitted them. The helpers have external linkage only so that this step finds their copies by name. |
 | One type descriptor of the crash reporter | [report.cpp](report.cpp) compiles a class named `crashy::Report`, the name in the original's record. The tree's class is `Fog::_3rdparty::crashy::Report`. | The class under its original name. |
 | Data with no definition in the tree | [records.py](records.py) (ATL parser constants, crash report labels), [metadata.py](metadata.py) and [types.cpp](types.cpp) (type records for classes whose names or virtual tables are separate in the sources), and the repeated language name table in [initialized.py](initialized.py). | Definitions beside their neighbors, as was done for the Warden block and the game tables. The language table needs the original's division into source files, [as described below](#data-and-debug-information). |
-| Names and owners | [renames.tsv](renames.tsv) for 104 data symbols and two functions, [owners.tsv](owners.tsv) for 32 global fragments, [sdk-guids.tsv](sdk-guids.tsv) for 84 SDK identifiers and [placements.tsv](placements.tsv) for the 64 definitions that are newer than the data audit or that it lists at another address. | The current names and addresses in the evidence tables. |
+| Names and owners | [renames.tsv](renames.tsv) for 104 data symbols and two functions, [owners.tsv](owners.tsv) for 32 global fragments, [sdk-guids.tsv](sdk-guids.tsv) for 84 SDK identifiers and [placements.tsv](placements.tsv) for the 86 definitions that are newer than the data audit, that it lists at another address or under an older decorated name. | The current names and addresses in the evidence tables. |
 | Export aliases | [Game.def](../../../../Source/Game/Game.def) binds the 23 `BNGatewayAccess` member names to free functions with an explicit gateway pointer, and the Storm callback's global name to its namespaced definition, after `=`. | `BNGatewayAccess` as a class whose members carry the exported names, and the callback under its exported name and parameter types. Then the export list needs no `=` part. |
 | Link order and addresses of functions, data and zero-filled storage | The function and data maps, applied with `/ORDER` and section names by [layout.py](layout.py), [coff.py](coff.py), [initialized.py](initialized.py), [zerofill.py](zerofill.py), [constants.py](constants.py), [exception_order.py](exception_order.py) and [import_order.py](import_order.py). The ordinary module-order link in `native/` has 7.8% of the file's positions. | The original's object and library order. The record cannot fully identify it. |
 
@@ -854,8 +854,10 @@ tables that no code reads, and records that a symbol entered part of the
 way through. Each stands beside its neighbors in the unit that owns
 them, or in `Source/globals` where the owner is not known or where a new
 global changes that unit's code. [placements.tsv](placements.tsv) gives
-their addresses, because the data audit predates them. The names of the
-unread ones describe their content or carry their address. What the
+their addresses, because the data audit predates them. It also gives
+the addresses of 22 older definitions whose decorated names changed after
+the audit, or whose range the audit divides differently. The names of
+the unread ones describe their content or carry their address. What the
 original source called them is unknown.
 
 The five 256-entry tables at `007420d8` are written out in

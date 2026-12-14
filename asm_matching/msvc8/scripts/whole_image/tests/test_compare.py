@@ -613,13 +613,15 @@ class CompareTests(unittest.TestCase):
 
     def test_typed_map_ai_uses_the_original_table_owner(self):
         owner = "Source/D2Game/Monster/Ai/AiThink4"
-        stem = "?gaMapAiDirectionHandlers@?1??ExecuteMapAiBehavior@"
-        new = stem + "@4PAP6I_N012PAU"
-        old = stem + "@4PAP6I_N01PAXPAU"
+        new = (
+            "?gaMapAiDirectionHandlers@?1??ExecuteMapAiBehavior@AI@Monster@D2Game@@"
+            "YI_NPAUSGAMEDATA@@PAUD2UnitStrc@@PAUD2AiParamStrc@@@Z@4PAP6I_N012PAUD2PathPosStrc@@@ZA"
+        )
+        old = new.replace("@4PAP6I_N012PAU", "@4PAP6I_N01PAXPAU")
         table = {(owner, old): {"address": "00741d74", "ours_size": "28"}}
         self.assertEqual(initialized.addr(owner, new, table, {}, {}), (0x741D74, 28))
         table[owner, new] = {"address": "00741d78", "ours_size": "28"}
-        self.assertEqual(initialized.addr(owner, new, table, {}, {}), (0x741D78, 28))
+        self.assertEqual(initialized.addr(owner, new, table, {}, {}), (0x741D74, 28))
         self.assertEqual(initialized.addr("other", new, table, {new: []}, {}), (0, 0))
 
     def test_storage_requires_distinct_addresses(self):
