@@ -3375,4 +3375,113 @@ D2MonSeqTxt gaPlayerSeqDragonTalon[20] = {
     }
 }; D2_GLOBAL_GUARD(gaPlayerSeqDragonTalon, "D2Common::Merc::gaPlayerSeqDragonTalon");
 
+D2MonSeqTxt gaPlayerSeqArcticBlast[16] = {
+    {
+        /* .sequence = */ 0x0,
+        /* .mode = */ 0xd,
+        /* .frame = */ 0x0,
+        /* .dir = */ 0x0,
+        /* .event = */ 0x0
+    },
+    {
+        /* .sequence = */ 0x0,
+        /* .mode = */ 0xd,
+        /* .frame = */ 0x1,
+        /* .dir = */ 0x0,
+        /* .event = */ 0x0
+    },
+    {
+        /* .sequence = */ 0x0,
+        /* .mode = */ 0xd,
+        /* .frame = */ 0x2,
+        /* .dir = */ 0x0,
+        /* .event = */ 0x0
+    },
+    {
+        /* .sequence = */ 0x0,
+        /* .mode = */ 0xd,
+        /* .frame = */ 0x3,
+        /* .dir = */ 0x0,
+        /* .event = */ 0x0
+    },
+    {
+        /* .sequence = */ 0x0,
+        /* .mode = */ 0xd,
+        /* .frame = */ 0x4,
+        /* .dir = */ 0x0,
+        /* .event = */ 0x0
+    },
+    {
+        /* .sequence = */ 0x0,
+        /* .mode = */ 0xd,
+        /* .frame = */ 0x5,
+        /* .dir = */ 0x0,
+        /* .event = */ 0x0
+    },
+    {
+        /* .sequence = */ 0x0,
+        /* .mode = */ 0xd,
+        /* .frame = */ 0x6,
+        /* .dir = */ 0x0,
+        /* .event = */ 0x0
+    },
+    {
+        /* .sequence = */ 0x0,
+        /* .mode = */ 0xd,
+        /* .frame = */ 0x7,
+        /* .dir = */ 0x0,
+        /* .event = */ 0x0
+    },
+    {
+        /* .sequence = */ 0x0,
+        /* .mode = */ 0xd,
+        /* .frame = */ 0x8,
+        /* .dir = */ 0x0,
+        /* .event = */ 0x0
+    },
+    {
+        /* .sequence = */ 0x0,
+        /* .mode = */ 0xd,
+        /* .frame = */ 0x9,
+        /* .dir = */ 0x0,
+        /* .event = */ 0x0
+    },
+    {
+        /* .sequence = */ 0x0,
+        /* .mode = */ 0xd,
+        /* .frame = */ 0x9,
+        /* .dir = */ 0x0,
+        /* .event = */ 0x1
+    },
+    {
+        /* .sequence = */ 0x0,
+        /* .mode = */ 0xd,
+        /* .frame = */ 0xa,
+        /* .dir = */ 0x0,
+        /* .event = */ 0x0
+    },
+    {
+        /* .sequence = */ 0x0,
+        /* .mode = */ 0xd,
+        /* .frame = */ 0xb,
+        /* .dir = */ 0x0,
+        /* .event = */ 0x0
+    },
+    {
+        /* .sequence = */ 0x0,
+        /* .mode = */ 0xd,
+        /* .frame = */ 0xc,
+        /* .dir = */ 0x0,
+        /* .event = */ 0x0
+    },
+    {
+        /* .sequence = */ 0x0,
+        /* .mode = */ 0xd,
+        /* .frame = */ 0xd,
+        /* .dir = */ 0x0,
+        /* .event = */ 0x0
+    },
+    {}
+}; D2_GLOBAL_GUARD(gaPlayerSeqArcticBlast, "D2Common::Merc::gaPlayerSeqArcticBlast");
+
 } // namespace D2Common::Merc
