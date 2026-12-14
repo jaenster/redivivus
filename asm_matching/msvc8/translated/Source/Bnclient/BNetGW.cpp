@@ -651,14 +651,4 @@ D2BNetClientCallbacksStrc * __stdcall GetCallbackTable() {
     return &sgBNetClientCallbacks;
 }
 
-void * __stdcall GetBnetLogFilestream() {
-    if (!(Bnet::gbBnetLogInitialized & 1)) {
-      Bnet::gbBnetLogInitialized |= 1;
-      Storm::Source::SLog::SLogCreate("BnetLog.txt", 0, &Bnet::gnBnetLogFileHandle);
-      atexit(Bnet::StaticFiniGnBnetLogFileHandle);
-    }
-
-    return &Bnet::gnBnetLogFileHandle;
-}
-
 } // namespace Bnclient

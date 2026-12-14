@@ -748,23 +748,6 @@
         "D2BNetClientCallbacksStrc"
       ],
       "dh": "a4e5874c"
-    },
-    {
-      "name": "GetBnetLogFilestream",
-      "address": "00518c30",
-      "lines": [
-        {
-          "line": 1,
-          "address": "00518c30"
-        }
-      ],
-      "namespace": "Bnclient",
-      "calledFunctions": [
-        "GetBnetLogFilestream",
-        "SLogCreate",
-        "atexit"
-      ],
-      "dh": "d1103e3b"
     }
   ]
 }

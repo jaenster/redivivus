@@ -29,6 +29,20 @@ void __fastcall SetLoggingFlag(D2IniConfigStrc * nLoggingFlag) {
 
 }} // namespace Bnclient::Debug
 
+namespace Bnclient {
+
+void * __stdcall GetBnetLogFilestream() {
+    if (!(Bnet::gbBnetLogInitialized & 1)) {
+      Bnet::gbBnetLogInitialized |= 1;
+      Storm::Source::SLog::SLogCreate("BnetLog.txt", 0, &Bnet::gnBnetLogFileHandle);
+      atexit(Bnet::StaticFiniGnBnetLogFileHandle);
+    }
+
+    return &Bnet::gnBnetLogFileHandle;
+}
+
+} // namespace Bnclient
+
 namespace Bnclient { namespace Bnet {
 
 // 1.14d mac: 0005ab96
