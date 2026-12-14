@@ -6227,16 +6227,10 @@ void __stdcall CloseMessageUI() {
     ui::SetUIFlag(UI_MSGLOG, UI_SET, 0);
 }
 
-// codegen-chosen: one UTF-16 unit stored through a constructor, which makes the reader loop unroll as the original's does
-struct TextLineCharStrc {
-    uint16_t wChar;
-    inline TextLineCharStrc(uint16_t wValue) : wChar(wValue) {}
-};
-
 // codegen-chosen: the line reader is a forced-inline helper the original expands at both call sites
-static D2_FORCEINLINE const uint16_t * TEXT_ReadTextLine(TextLineCharStrc * pLine, const uint16_t * pwszInput) {
+static D2_FORCEINLINE const uint16_t * TEXT_ReadTextLine(UnicodeChar * pLine, const uint16_t * pwszInput) {
     int iLineLen = 0;
-    memset(pLine, 0, 100 * sizeof(TextLineCharStrc));
+    memset(pLine, 0, 100 * sizeof(UnicodeChar));
     for (; iLineLen < 100 && *pwszInput != L'\n'; iLineLen++) {
       pLine[iLineLen] = *pwszInput++;
     }
@@ -6256,7 +6250,7 @@ D2TextLineStrc * __stdcall ParseMultilineString(uint16_t * wszText, int * pnLine
     D2TextLineStrc* pHead = 0;
     BOOL bIsFirstLine = TRUE;
     while (*pwszInput) {
-      pwszInput = TEXT_ReadTextLine((TextLineCharStrc*)wszLineBuf, pwszInput);
+      pwszInput = TEXT_ReadTextLine((UnicodeChar*)wszLineBuf, pwszInput);
       D2TextLineStrc* pNewNode = D2_NEW_AT(D2TextLineStrc, ".\\UI\\text.cpp", 0x5b8);
       if (bIsFirstLine == TRUE) {
         const int32_t nLineWStrLen = D2Lang::Unicode::UNISYS::strlen(wszLineBuf);
@@ -6278,7 +6272,7 @@ D2TextLineStrc * __stdcall ParseMultilineString(uint16_t * wszText, int * pnLine
         }
 
         bIsFirstLine = FALSE;
-        pwszInput = TEXT_ReadTextLine((TextLineCharStrc*)wszLineBuf, pwszInput);
+        pwszInput = TEXT_ReadTextLine((UnicodeChar*)wszLineBuf, pwszInput);
       }
 
       const int32_t nLineWStrLen = D2Lang::Unicode::UNISYS::strlen(wszLineBuf);
