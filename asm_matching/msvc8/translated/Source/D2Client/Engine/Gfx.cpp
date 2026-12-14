@@ -3243,7 +3243,6 @@ int __stdcall GetWeatherCurrentTransitionState() {
     return gnWeatherCurrentTransitionState;
 }
 
-static void * keep_0046ea80 = (0 ? (ClearPlayerGfxComponents(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
 static void * keep_0046eaa0 = (0 ? (ClearMonsterGfxComponents(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
 static void * keep_0046eb50 = (0 ? (ClearObjectGfxComponents(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
 static void * keep_00470040 = (0 ? (PrecachePlayerModeSprites(*(int32_t *)0, *(D2UnitStrc * *)0), (void *)0) : (void *)0);
