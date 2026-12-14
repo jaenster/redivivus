@@ -662,7 +662,6 @@ namespace D2Common { namespace DUNGEON { namespace Dungeon {
 static void * keep_0061b290 = (0 ? (sDrlgRoomExSetPriority0(*(D2RoomExStrc * *)0), (void *)0) : (void *)0);
 static void * keep_0061b2a0 = (0 ? (DrlgRoomExSetPriority1(*(D2RoomExStrc * *)0), (void *)0) : (void *)0);
 static void * keep_0061b2b0 = (0 ? (DrlgRoomExSetPriority3(*(D2RoomExStrc * *)0), (void *)0) : (void *)0);
-static void * keep_0061b360 = (0 ? (DrlgRoomExActivateIfUnreferencedInline(*(D2RoomExStrc * *)0, *(int *)0), (void *)0) : (void *)0);
 static void * keep_0061b5a0 = (0 ? (DrlgRoomExRunDeactivationHandlerInline(*(D2RoomExStrc * *)0, *(uint8_t *)0), (void *)0) : (void *)0);
 static void * keep_0061b610 = (0 ? (DrlgRoomExReleaseRefInline(*(D2RoomExStrc * *)0, *(uint8_t *)0), (void *)0) : (void *)0);
 static void * keep_0061b810 = (0 ? (DrlgActMiscGetFirstInStatusListInline(*(D2DrlgStrc * *)0, *(uint8_t *)0), (void *)0) : (void *)0);
