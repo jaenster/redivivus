@@ -415,6 +415,10 @@ char * ErrorManagerSprintfToBuffer(char * szText1, char * szText2, ...) {
     return szText1;
 }
 
+D2SystemInfoStrc * __stdcall GetGlobalPointer() {
+    return gSystemInfo.bInitialized ? (D2SystemInfoStrc*)&gSystemInfo : nullptr;
+}
+
 } // namespace Fog::Source::SFile
 namespace Fog::Src::ErrorManager {
 

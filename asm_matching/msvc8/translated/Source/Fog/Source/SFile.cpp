@@ -24,10 +24,6 @@ char * ErrorManagerSnprintfTerminated(char * szText1, size_t nSize, char * szTex
     return szText1;
 }
 
-D2SystemInfoStrc * __stdcall GetGlobalPointer() {
-    return gSystemInfo.bInitialized ? (D2SystemInfoStrc*)&gSystemInfo : nullptr;
-}
-
 int32_t __fastcall JulianDayNumber(int32_t nYear, int32_t nMonth, int32_t nDay) {
     int fpTmp;
     int fpTmp2;

@@ -20,24 +20,6 @@
       "dh": "13254a47"
     },
     {
-      "name": "GetGlobalPointer",
-      "address": "00407360",
-      "lines": [
-        {
-          "line": 1,
-          "address": "00407360"
-        }
-      ],
-      "namespace": "Fog::Source::SFile",
-      "calledFunctions": [
-        "GetGlobalPointer"
-      ],
-      "usedTypes": [
-        "D2SystemInfoStrc"
-      ],
-      "dh": "5ca848a3"
-    },
-    {
       "name": "JulianDayNumber",
       "address": "00407370",
       "lines": [
