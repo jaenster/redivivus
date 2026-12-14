@@ -1685,12 +1685,6 @@ static int __stdcall sBuildStatDescription(eD2UnitStat eUnitStat, uint16_t * wsz
     return bAppend;
 }
 
-// codegen-chosen: one UTF-16 unit with a clearing constructor, so every text buffer below starts zeroed as the original's do
-struct ChargeDescCharStrc {
-    uint16_t wChar;
-    inline ChargeDescCharStrc() : wChar(0) {}
-};
-
 static void __stdcall sBuildChargeSkillDesc(D2UnitStrc * pUnit, uint16_t * wszOutputBuffer, D2SkillChargeDescStrc * pnStatData) {
     // Static local variables (originally global data)
     static uint32_t gnSkillChargeDescCount = 0x6; D2_STATIC_GUARD(gnSkillChargeDescCount, "D2Client::UI::SkillDesc::sBuildChargeSkillDesc::gnSkillChargeDescCount");
@@ -1704,8 +1698,8 @@ static void __stdcall sBuildChargeSkillDesc(D2UnitStrc * pUnit, uint16_t * wszOu
       uint16_t* wszSpace;
     } sLocals;
     struct {
-      ChargeDescCharStrc wszTooltipLine[128];
-      ChargeDescCharStrc wszValueFormatted[128];
+      UnicodeChar wszTooltipLine[128];
+      UnicodeChar wszValueFormatted[128];
     } sText;
     sLocals.wszNewline = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
     sLocals.wszSpace = D2Lang::StrTable::strtable::GetLocaleString(0xf9b);
@@ -1740,7 +1734,7 @@ static void __stdcall sBuildChargeSkillDesc(D2UnitStrc * pUnit, uint16_t * wszOu
           }
 
           if (nStatValue) {
-            ChargeDescCharStrc wszValueStrBuf[10];
+            UnicodeChar wszValueStrBuf[10];
             uint16_t* const wszValueStr = (uint16_t*)wszValueStrBuf;
             char szValueBuffer[10];
             Storm::Source::SSTR::SStrPrintf(szValueBuffer, sizeof(szValueBuffer), "%i", nStatValue);
