@@ -502,7 +502,7 @@ uint16_t * __fastcall StringConvertCharToWchar(uint16_t * pwszBuffer, char * psz
 }
 
 // 1.14d mac: 002b7ac0
-uint16_t * __fastcall win2Unicode(uint16_t * pDestination, char * szSource, int32_t nSize) {
+inline uint16_t * __fastcall win2Unicode(uint16_t * pDestination, char * szSource, int32_t nSize) {
     int i;
     for (i = 0; i < nSize && szSource[i]; i++) {
       pDestination[i] = (uint16_t)(uint8_t)szSource[i];
@@ -633,19 +633,6 @@ static bool sCheckLeadingPunctuation(char * pszTable, uint16_t * wszText) {
     return false;
 }
 
-// codegen-chosen: a forced-inline copy of the ASCII-to-wide copy for the default joiner, which the original expands
-static D2_FORCEINLINE void UNICODE_WidenAsciiInl(uint16_t * pwszDest, const char * szSource, int32_t nMax) {
-    int i;
-    for (i = 0; i < nMax && szSource[i] != '\0'; ++i) {
-      pwszDest[i] = (uint8_t)szSource[i];
-    }
-    if (szSource[i] != '\0') {
-      pwszDest[i - 1] = L'\0';
-    } else {
-      pwszDest[i] = L'\0';
-    }
-}
-
 // 1.14d mac: 002b7b38
 void __fastcall Personalize(uint16_t * wszText1, uint16_t * wszText2, uint16_t * wszSuffix, int32_t nMaxChars, int32_t nLang) {
     const int32_t nOwnerLen = strlen(wszText2);
@@ -748,14 +735,14 @@ void __fastcall Personalize(uint16_t * wszText1, uint16_t * wszText2, uint16_t *
         wszChar[1] = L'\0';
         char szChar[2];
         ::strcpy(szChar, "(");
-        UNICODE_WidenAsciiInl(wszChar, szChar, 2);
+        win2Unicode(wszChar, szChar, 2);
         strcpy(wszText1, wszChar);
         toUnicode(wszText1, wszText2);
         ::strcpy(szChar, ")");
-        UNICODE_WidenAsciiInl(wszChar, szChar, 2);
+        win2Unicode(wszChar, szChar, 2);
         toUnicode(wszText1, wszChar);
         ::strcpy(szChar, " ");
-        UNICODE_WidenAsciiInl(wszChar, szChar, 2);
+        win2Unicode(wszChar, szChar, 2);
         toUnicode(wszText1, wszChar);
         toUnicode(wszText1, wszSuffix);
         break;
