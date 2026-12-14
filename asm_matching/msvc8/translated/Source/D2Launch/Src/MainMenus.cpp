@@ -9278,12 +9278,6 @@ void __stdcall UIMenuYouWereDisconnectedFromBattleNet3() {
     ShowDisconnectMessage2();
 }
 
-// 1.14d mac: 002bc7be
-BOOL __stdcall OnPressShowDisconnectedFromBattleNet2ForBnetDisconnected3(D2ControlMsg * pControlMsg) {
-    UIMenuYouWereDisconnectedFromBattleNet2();
-    return 1;
-}
-
 // pfnOnPress1 at Stack[-0x118] is declared OnPress * although the decompiler reports it
 // "should be unmapped": MSVC spills DismissPopup there and then folds the value,
 // so the slot has one and only one stored value and that value is an OnPress. Without a

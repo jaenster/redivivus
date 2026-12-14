@@ -5843,31 +5843,6 @@
       "dh": "0e49e1d2"
     },
     {
-      "name": "OnPressShowDisconnectedFromBattleNet2ForBnetDisconnected3",
-      "address": "004374e0",
-      "lines": [
-        {
-          "line": 1,
-          "address": "004374e0"
-        }
-      ],
-      "namespace": "D2Launch::MainMenus",
-      "calledFunctions": [
-        "OnPressShowDisconnectedFromBattleNet2ForBnetDisconnected3",
-        "UIMenuYouWereDisconnectedFromBattleNet2"
-      ],
-      "usedTypes": [
-        "D2ControlMsg"
-      ],
-      "dh": "74e1de0f",
-      "paramStorage": [
-        [
-          "pControlMsg",
-          "Stack[0x4]:4"
-        ]
-      ]
-    },
-    {
       "name": "OnPressSubmitEmailAddress",
       "address": "00437620",
       "lines": [

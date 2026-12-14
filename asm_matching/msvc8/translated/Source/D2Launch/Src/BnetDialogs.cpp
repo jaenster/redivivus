@@ -188,6 +188,12 @@ int __stdcall EditboxCallbackMainMenuShowDisconnectMessage2(void * pUnknown) {
     return 1;
 }
 
+// 1.14d mac: 002bc7be
+BOOL __stdcall OnPressShowDisconnectedFromBattleNet2ForBnetDisconnected3(D2ControlMsg * pControlMsg) {
+    UIMenuYouWereDisconnectedFromBattleNet2();
+    return 1;
+}
+
 // 1.14d mac: 002bb344
 int __stdcall BnetConnectionPollCallback(int nFrameIndex) {
     BnetConnectionProgress();
