@@ -2211,6 +2211,5 @@ int __fastcall COMCALLBACK_CompareUserNames(char * szName1, char * szName2) {
 
 static void * keep_00446d30 = (0 ? (GetUserSortRank(*(D2ChannelUserStrc * *)0), (void *)0) : (void *)0);
 static void * keep_00449320 = (0 ? (AddChannelUserEntry(*(char * *)0, *(uint32_t * *)0, *(uint32_t *)0), (void *)0) : (void *)0);
-static void * keep_00447390 = (0 ? (CompareAccountNames(*(char * *)0, *(char * *)0), (void *)0) : (void *)0);
 static void * keep_00449840 = (0 ? (ToHexDigit(*(uint32_t *)0), (void *)0) : (void *)0);
 }} // namespace D2Multi::ComCallback
