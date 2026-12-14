@@ -310,17 +310,9 @@ D2UnitStrc * __fastcall MissileGetOwnerUnit(D2UnitStrc * pUnit) {
     return nullptr;
 }
 
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_21(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlags >> 21 & 1;
-}
-
 // Inserts pUnit into the appropriate global unit hash table (server-side or client-side, selected by UNITFLAG bit 0x21). Computes bucket from nUnitGUID &amp; 0x7f and inserts in ascending GUID order. Halts (UnrecoverableInternalErrorHalt) if the unit already exists in the table. Returns 1 on successful insert, 0 if the unit was already present (duplicate path).
 static uint32_t sInsertIntoHashTable(D2UnitStrc * pUnit) {
-    if (FlagBit_D2UnitStrc_eUnitFlags_21(pUnit)) {
+    if (D2Common::Units::CheckFlags(pUnit, UNITFLAG_ISASYNC)) {
       if (UnitGetFromClientId(ClientSideUnitHashTables[UnitGetType(pUnit)], UnitGetId(pUnit) & 0x7f, UnitGetType(pUnit), UnitGetId(pUnit))) {
         return 0;
       }
@@ -345,7 +337,7 @@ static uint32_t sInsertIntoHashTable(D2UnitStrc * pUnit) {
     eD2UnitType eUnitType = UnitGetType(pUnit);
     D2UnitStrc** ppHashTable;
     uint32_t nHashBucket;
-    if (FlagBit_D2UnitStrc_eUnitFlags_21(pUnit)) {
+    if (D2Common::Units::CheckFlags(pUnit, UNITFLAG_ISASYNC)) {
       nHashBucket = nUnitGUID & 0x7f;
       ppHashTable = ClientSideUnitHashTables[eUnitType];
     } else {
@@ -2110,7 +2102,7 @@ static D2UnitStrc * sFinalizeCreation(D2UnitStrc * pUnit) {
         exit(-1);
       }
       if (pExisting) {
-        if (FlagBit_D2UnitStrc_eUnitFlags_21(pExisting)) {
+        if (D2Common::Units::CheckFlags(pExisting, UNITFLAG_ISASYNC)) {
           RemoveFromClientHashTable(UnitGetId(pExisting), UnitGetType(pExisting));
         } else {
           RemoveObjectFromServerObjectTable(UnitGetId(pExisting), UnitGetType(pExisting));
@@ -2480,14 +2472,6 @@ void __fastcall CreateUnitsForMissiles(D2RoomStrc * pRoom) {
 }
 
 // The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_1(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlags >> 1 & 1;
-}
-
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
 static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_7(D2UnitStrc * p) {
     if (!p) {
         return 0;
@@ -2516,7 +2500,7 @@ uint32_t __fastcall HitTestScreen(D2UnitStrc * pUnit, int32_t nClickX, int32_t n
     }
 
     D2UnitStrc* pPlayer = pPlayerUnit;
-    if (pUnit && FlagBit_D2UnitStrc_eUnitFlags_21(pUnit)) {
+    if (pUnit && D2Common::Units::CheckFlags(pUnit, UNITFLAG_ISASYNC)) {
       return 0;
     }
 
@@ -2529,14 +2513,14 @@ uint32_t __fastcall HitTestScreen(D2UnitStrc * pUnit, int32_t nClickX, int32_t n
       if (!pUnit) {
         return 0;
       }
-      if (FlagBit_D2UnitStrc_eUnitFlags_1(pUnit) || (UnitGetType(pUnit) == UNIT_MONSTER && IsActive(pUnit) && D2Common::Units::CheckFlags(pUnit, UNITFLAG_CANBEATTACKED))) {
+      if (D2Common::Units::CheckFlags(pUnit, UNITFLAG_TARGETABLE) || (UnitGetType(pUnit) == UNIT_MONSTER && IsActive(pUnit) && D2Common::Units::CheckFlags(pUnit, UNITFLAG_CANBEATTACKED))) {
         bSelectable = 1;
       }
     } else {
       if (!pUnit) {
         return 0;
       }
-      if (FlagBit_D2UnitStrc_eUnitFlags_1(pUnit)) {
+      if (D2Common::Units::CheckFlags(pUnit, UNITFLAG_TARGETABLE)) {
         bSelectable = 1;
       }
     }
