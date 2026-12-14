@@ -3710,17 +3710,9 @@ int32_t __fastcall IsMonsterUnit(D2UnitStrc * pUnit) {
     }
 }
 
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_26(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlags >> 26 & 1;
-}
-
 // 1.14d mac: 001d9c0d
 void __fastcall AwardKillExperience(D2UnitStrc * pUnit, D2UnitStrc * pVictim, ::SGAMEDATA * pGame) {
-    if (!(pUnit && pVictim && !FlagBit_D2UnitStrc_eUnitFlags_26(pVictim))) {
+    if (!(pUnit && pVictim && !D2Common::Units::CheckFlags(pVictim, UNITFLAG_NOXP))) {
       return;
     }
 
