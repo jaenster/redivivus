@@ -312,21 +312,13 @@ D2UnitStrc * __fastcall FindUnitFromTable(::SGAMEDATA * pGame, eD2UnitType eUnit
     return pUnit;
 }
 
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_10(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlagsEx >> 10 & 1;
-}
-
 // Returns the owner unit (parent) of the given unit. Checks eUnitFlagsEx bit 10 (has owner flag), then looks up eOwnerType/nOwnerGUID via FindUnitFromTable.
 // 1.14d mac: 002790d0 D2Game::UNIT::SUnit::GetOwnerUnit
 D2UnitStrc * __fastcall GetOwnerUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     if (!pUnit) {
       return nullptr;
     }
-    if (!FlagBit_D2UnitStrc_eUnitFlagsEx_10(pUnit)) {
+    if (!D2Common::Units::CheckFlagWithMask(pUnit, UNITFLAGEX_STOREOWNERINFO)) {
       return nullptr;
     }
 
@@ -1270,7 +1262,7 @@ uint32_t __fastcall CheckIfCanAttackTarget(::SGAMEDATA * pGame, D2UnitStrc * pUn
       D2UnitStrc* pOwnerUnit = nullptr;
       if (UnitGetType(pUnit) == UNIT_MONSTER) {
         pOwnerUnit = Ai::AiGeneral::GetOwnerUnit(pUnit);
-      } else if (UnitGetType(pUnit) == UNIT_MISSILE && FlagBit_D2UnitStrc_eUnitFlagsEx_10(pUnit)) {
+      } else if (UnitGetType(pUnit) == UNIT_MISSILE && D2Common::Units::CheckFlagWithMask(pUnit, UNITFLAGEX_STOREOWNERINFO)) {
         pOwnerUnit = FindUnitFromTable(pGame, pUnit->eOwnerType, pUnit->nOwnerGUID);
       }
 
