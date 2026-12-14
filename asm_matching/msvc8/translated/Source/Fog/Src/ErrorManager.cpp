@@ -122,6 +122,13 @@ int __fastcall ErrorManagerFReadFile(D2MPQFileStrc * pFileHandle, void * pOutput
     return nResult;
 }
 
+// Thunk to Storm's SFILE_GetFileSize. PUSH EDX; PUSH ECX; CALL 00416370; RET - it tail-calls and returns that DWORD in EAX. Typed void, its callers dropped the result and tested an unassigned local, which fired the line-95 assert in the file-size path non-deterministically.
+// 1.14d mac: 002ef55f
+DWORD __fastcall ErrorManagerFGetFileSize(D2MPQFileStrc * pFileHandle, LPDWORD pdwFileSize) {
+    DWORD dwResult = Storm::Source::SFile::SFileGetFileSize(pFileHandle, pdwFileSize);
+    return dwResult;
+}
+
 // 1.14d mac: 002ef8fd
 BOOL __stdcall GetUseDirectCommand() {
     return D2Ini_bUseDirect;

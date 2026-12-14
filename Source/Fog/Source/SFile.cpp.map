@@ -4,36 +4,6 @@
   "file": "Source/Fog/Source/SFile.cpp",
   "functions": [
     {
-      "name": "ErrorManagerFGetFileSize",
-      "address": "00406930",
-      "lines": [
-        {
-          "line": 1,
-          "address": "00406930"
-        }
-      ],
-      "namespace": "Fog::Source::SFile",
-      "calledFunctions": [
-        "ErrorManagerFGetFileSize",
-        "SFileGetFileSize"
-      ],
-      "usedTypes": [
-        "D2MPQFileStrc",
-        "LPDWORD"
-      ],
-      "dh": "da86ead9",
-      "paramStorage": [
-        [
-          "pFileHandle",
-          "ECX:4"
-        ],
-        [
-          "pdwFileSize",
-          "EDX:4"
-        ]
-      ]
-    },
-    {
       "name": "SetFilePointerThunk",
       "address": "00406940",
       "lines": [
