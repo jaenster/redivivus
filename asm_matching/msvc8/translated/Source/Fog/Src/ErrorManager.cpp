@@ -104,6 +104,12 @@ void __fastcall InitFileSystem(BOOL bResult, BOOL bSeekOptimization) {
     Storm::Source::SSystem::SetSystemOption(3, dwSysOptionBuf + 1, 4);
 }
 
+// 1.14d mac: 002ef50d
+int32_t __fastcall SFileOpenFileThunk(char * szFilename, D2MPQFileStrc * * ppFile) {
+    int32_t nResult = Storm::Source::SFile::SFileOpenFile(szFilename, ppFile);
+    return nResult;
+}
+
 // 1.14d mac: 002ef8fd
 BOOL __stdcall GetUseDirectCommand() {
     return D2Ini_bUseDirect;

@@ -93,6 +93,36 @@
       ]
     },
     {
+      "name": "SFileOpenFileThunk",
+      "address": "004068e0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004068e0"
+        }
+      ],
+      "namespace": "Fog::Source::SFile",
+      "calledFunctions": [
+        "SFileOpenFileThunk",
+        "SFileOpenFile"
+      ],
+      "usedTypes": [
+        "D2MPQFileStrc *",
+        "int32_t"
+      ],
+      "dh": "98113b31",
+      "paramStorage": [
+        [
+          "szFilename",
+          "ECX:4"
+        ],
+        [
+          "ppFile",
+          "EDX:4"
+        ]
+      ]
+    },
+    {
       "name": "GetUseDirectCommand",
       "address": "00406d20",
       "lines": [
