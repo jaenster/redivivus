@@ -1014,7 +1014,7 @@ void __fastcall ThinkGoatman(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamS
 // 1.14d mac: 0028ef46
 D2UnitStrc * __fastcall FindFallenForRevival(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pCandidate, D2AiCorpseScanStrc * pScan) {
     if (pUnit != pCandidate && GetTypeInline(pCandidate) == UNIT_MONSTER) {
-      int32_t nBaseId = D2Common::DATATBLS::MonsterTbls::ValidateClassIdInline(D2Common::DATATBLS::MonsterTbls::MonStatsGetBaseId(pCandidate));
+      int32_t nBaseId = D2Common::DATATBLS::MonsterTbls::CheckClassId(D2Common::DATATBLS::MonsterTbls::MonStatsGetBaseId(pCandidate));
       if ((nBaseId == 0x13 || nBaseId == 0x3a)
         && !D2Common::Stats::StatsEx::StatsGetAlignment(pCandidate) && D2Common::Units::CheckFlags(pCandidate, UNITFLAG_TARGETABLE)
         && !D2Common::DATATBLS::ItemStats::StatesHasUdeadFlagState(pCandidate) && GetAnimMode(pCandidate) == Kick
@@ -1751,7 +1751,7 @@ void __fastcall ThinkGreaterMummy(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiP
     sScan.nMaxScanRadius = nScanRadius * nScanRadius;
     sScan.bUndeadOnly = 0;
     sScan.bAllowType8 = 0;
-    if (D2Common::Units::GetClassIdInline(pUnit) == D2Common::DATATBLS::MonsterTbls::ValidateClassIdInline(MonsterUnitRadament)) {
+    if (D2Common::Units::GetClassIdInline(pUnit) == D2Common::DATATBLS::MonsterTbls::CheckClassId(MonsterUnitRadament)) {
       Quests::QUESTS::A2Q2::AICallbackGreaterMummy(pGame, pUnit);
       sScan.nMaxScanRadius = (pMonStats->aip[4][pGame->nDifficulty] + 10) * (pMonStats->aip[4][pGame->nDifficulty] + 10);
       sScan.bUndeadOnly = 1;
