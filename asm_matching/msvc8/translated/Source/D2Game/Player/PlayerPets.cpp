@@ -164,14 +164,6 @@ void __fastcall SendSummonLog(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2PetArgS
     GAME::SCmd::SendUpdatePet(UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlayerPets.cpp", 0x43), '\0', pPetArgs->nPetType, pPetArgs->nPetGUID, pPetArgs->nOwnerGUID, pPetArgs->nPetClassId);
 }
 
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_8(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlagsEx >> 8 & 1;
-}
-
 // 1.14d mac: 001f95b3
 static void sKillHandlerPet(DWORD nUid, ::SGAMEDATA * pGame) {
     D2ModeChangeStrc killData;
@@ -180,7 +172,7 @@ static void sKillHandlerPet(DWORD nUid, ::SGAMEDATA * pGame) {
     if (!pUnit) {
       return;
     }
-    if (FlagBit_D2UnitStrc_eUnitFlagsEx_8(pUnit)) {
+    if (D2Common::Units::CheckFlagWithMask(pUnit, UNITFLAGEX_HASBEENDELETED)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x5a);
       exit(-1);
     }
