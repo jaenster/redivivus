@@ -694,7 +694,10 @@ void __stdcall ApplyDifficultyScaling(D2UnitStrc * pUnit, int32_t bExpansion, ui
     int nDivisor;
     int32_t nValue;
     int nPercent;
-    if (!(!bExpansion && byDifficulty && (pUnit ? UnitGetType(pUnit) : UNIT_COUNT) == UNIT_MONSTER)) {
+    if (bExpansion || !byDifficulty) {
+      return;
+    }
+    if (!pUnit || Units::GetType(pUnit) != UNIT_MONSTER) {
       return;
     }
 
