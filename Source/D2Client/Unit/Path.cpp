@@ -281,18 +281,20 @@ void __fastcall MoveUnitToPoint(D2UnitStrc * pUnit, uint16_t nX, uint16_t nY, ui
         break;
     }
 
-    int32_t nDeltaX = nX - nCurX;
+    int32_t nTargetX = nX;
+    int32_t nDeltaX = nTargetX - nCurX;
     if ((nDeltaX < 0 ? -nDeltaX : nDeltaX) > nArriveThreshold) {
       bMove = 1;
     }
-    int32_t nDeltaY = nY - nCurY;
+    int32_t nTargetY = nY;
+    int32_t nDeltaY = nTargetY - nCurY;
     if ((nDeltaY < 0 ? -nDeltaY : nDeltaY) > nArriveThreshold) {
       bMove = 1;
     }
 
     if (bMove) {
       if (!eMoveType && nPrevTargetX > 0) {
-        const int32_t nDistToClick = D2Common::PATH::DynamicPath::GetDistanceSquaredXY(nCurX, nCurY, nX, nY);
+        const int32_t nDistToClick = D2Common::PATH::DynamicPath::GetDistanceSquaredXY(nCurX, nCurY, nTargetX, nTargetY);
         if (nDistToClick < 100 && D2Common::PATH::DynamicPath::GetDistanceSquaredXY(nCurX, nCurY, nPrevTargetX, nPrevTargetY) < nDistToClick) {
           bMove = 0;
         }
@@ -302,10 +304,10 @@ void __fastcall MoveUnitToPoint(D2UnitStrc * pUnit, uint16_t nX, uint16_t nY, ui
     if (!bMove) {
       const int32_t nUnitScreenX = D2Common::Units::GetScreenX(pUnit);
       const int32_t nUnitScreenY = D2Common::Units::GetScreenY(pUnit);
-      int32_t nScreenX = nX;
-      int32_t nScreenY = nY;
+      int32_t nScreenX = nTargetX;
+      int32_t nScreenY = nTargetY;
       D2Common::Drlg::Transform::CoordsMapToScreen(&nScreenX, &nScreenY);
-      if (nX != nCurX && nY != nCurY && !Engine::GfxUtil::IsUnitSpriteOnScreen(pUnit, nUnitScreenX, nUnitScreenY) && !Engine::GfxUtil::IsUnitSpriteOnScreen(pUnit, nScreenX, nScreenY)) {
+      if (nTargetX != nCurX && nTargetY != nCurY && !Engine::GfxUtil::IsUnitSpriteOnScreen(pUnit, nUnitScreenX, nUnitScreenY) && !Engine::GfxUtil::IsUnitSpriteOnScreen(pUnit, nScreenX, nScreenY)) {
         bMove = 1;
       }
       if (!bMove) {
@@ -313,9 +315,9 @@ void __fastcall MoveUnitToPoint(D2UnitStrc * pUnit, uint16_t nX, uint16_t nY, ui
       }
     }
 
-    D2RoomStrc* pNewRoom = D2Common::Collision::DungeonFindRoomGame(pRoom, nX, nY);
+    D2RoomStrc* pNewRoom = D2Common::Collision::DungeonFindRoomGame(pRoom, nTargetX, nTargetY);
     if (!pNewRoom) {
-      pNewRoom = D2Common::DUNGEON::Dungeon::FindRoomBySubtileCoordinates(GAME::Game::sgpDrlgAct, nX, nY);
+      pNewRoom = D2Common::DUNGEON::Dungeon::FindRoomBySubtileCoordinates(GAME::Game::sgpDrlgAct, nTargetX, nTargetY);
       if (!pNewRoom) {
         return;
       }
@@ -327,10 +329,9 @@ void __fastcall MoveUnitToPoint(D2UnitStrc * pUnit, uint16_t nX, uint16_t nY, ui
     }
 
     if (UnitGetType(pUnit) == UNIT_PLAYER) {
-      // codegen-chosen: the coordinates go out as full words through a cast of the callee; it reads only the low half
-      ((void (__fastcall *)(D2UnitStrc *, D2RoomStrc *, int32_t, int32_t))&Player::WarpPlayerAndContinueMove)(pUnit, pNewRoom, nX, nY);
+      Player::WarpPlayerAndContinueMove(pUnit, pNewRoom, nTargetX, nTargetY);
     } else {
-      ((BOOL (__stdcall *)(D2DynamicPathStrc *, D2UnitStrc *, D2RoomStrc *, int32_t, int32_t))&D2Common::PATH::Path::MoveUnitToRoomPosition)(pUnit->pPath.pDynamicPath, pUnit, pNewRoom, nX, nY);
+      D2Common::PATH::Path::MoveUnitToRoomPosition(pUnit->pPath.pDynamicPath, pUnit, pNewRoom, nTargetX, nTargetY);
     }
 }
 
