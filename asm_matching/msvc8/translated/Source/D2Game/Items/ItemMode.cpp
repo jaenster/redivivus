@@ -622,8 +622,8 @@ void __fastcall ApplyItemToOwner(D2UnitStrc * pOwner, D2UnitStrc * pItem) {
 
 // The unit's inventory with the null guard the original's accessor keeps; the equipped-weapon
 // lookups below expand it in place.
-// codegen-chosen: forced-inline null-guarded accessor at the expanded sites
-static D2_FORCEINLINE D2InventoryStrc* ITEMMODE_GetInventoryInline(D2UnitStrc * pUnit) {
+// codegen-chosen: inline null-guarded accessor at the expanded sites
+static inline D2InventoryStrc* ITEMMODE_GetInventoryInline(D2UnitStrc * pUnit) {
     D2InventoryStrc* pInventory = nullptr;
     if (pUnit) {
       pInventory = pUnit->pInventory;
@@ -1010,7 +1010,7 @@ uint32_t __fastcall CheckQuestItemCodePair(D2ItemsTxt * pItemsTxt1, D2ItemsTxt *
 }
 
 // codegen-chosen: CheckQuestItemCodePair as the original expands it at its first five call sites
-static D2_FORCEINLINE uint32_t ITEMMODE_CheckQuestItemCodePairInline(D2ItemsTxt * pItemsTxt1, D2ItemsTxt * pItemsTxt2, int32_t nCode1, int32_t nCode2) {
+static inline uint32_t ITEMMODE_CheckQuestItemCodePairInline(D2ItemsTxt * pItemsTxt1, D2ItemsTxt * pItemsTxt2, int32_t nCode1, int32_t nCode2) {
     if (!(pItemsTxt1->dwCode != nCode1 || pItemsTxt2->dwCode != nCode2)) {
       return 1;
     }
@@ -1021,8 +1021,8 @@ static D2_FORCEINLINE uint32_t ITEMMODE_CheckQuestItemCodePairInline(D2ItemsTxt 
     return 0;
 }
 
-// codegen-chosen: the quest index read with its own null guard, forced inline as the original expands it
-static D2_FORCEINLINE uint8_t ITEMMODE_GetQuestIndexInline(const D2ItemsTxt * pItemsTxt) {
+// codegen-chosen: the quest index read with its own null guard, inline as the original expands it
+static inline uint8_t ITEMMODE_GetQuestIndexInline(const D2ItemsTxt * pItemsTxt) {
     uint8_t nQuest = 0;
     if (pItemsTxt) {
       nQuest = pItemsTxt->bQuest;
@@ -1038,7 +1038,7 @@ static D2_FORCEINLINE D2UniqueItemsTxt * ITEMMODE_GetUniqueItemsLineInline(int32
     return nullptr;
 }
 
-static D2_FORCEINLINE BOOL ITEMMODE_IsItemInline(D2UnitStrc * pUnit) {
+static inline BOOL ITEMMODE_IsItemInline(D2UnitStrc * pUnit) {
     return pUnit && UnitGetType(pUnit) == UNIT_ITEM;
 }
 
@@ -3501,7 +3501,7 @@ static BOOL __stdcall sPlaceItemInInventoryPage(::SGAMEDATA * pGame, int32_t bRe
     }
 }
 
-static D2_FORCEINLINE int ITEMMODE_ItemToInventoryInline(char* szSourceFile, int32_t nLine, ::SGAMEDATA* pGame, D2UnitStrc* pUnit, int32_t nItemGUID, int32_t nDestX, int32_t nDestY, int32_t bAutoPlace, int32_t bSendUpdate, D2InventoryStrc* pInventory) {
+static inline int ITEMMODE_ItemToInventoryInline(char* szSourceFile, int32_t nLine, ::SGAMEDATA* pGame, D2UnitStrc* pUnit, int32_t nItemGUID, int32_t nDestX, int32_t nDestY, int32_t bAutoPlace, int32_t bSendUpdate, D2InventoryStrc* pInventory) {
     if (!pGame || !pUnit) {
       return 0;
     }
