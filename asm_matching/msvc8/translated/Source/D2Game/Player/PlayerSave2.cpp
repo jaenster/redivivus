@@ -33,13 +33,6 @@
 
 namespace D2Game { namespace PLAYER { namespace PlayerSave2 {
 
-// Returns _time32(pTime) with pTime passed in EAX (CRT inline time() copy).
-// Provenance: asm 00568d60..00568d69; unreferenced in 1.14d.
-static __time32_t __stdcall PlrSaveGetTime32(__time32_t * pTime) {
-    __time32_t tTime = _time32(pTime);
-    return tTime;
-}
-
 int GetSkillCountMaxPerClass() {
     return D2Common::ITEMS::Items::sgptDataTable->nSkillCountMaxPerClass;
 }
@@ -175,7 +168,7 @@ int32_t __fastcall SaveHeader(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint8_t *
     sSaveHeader.nPlayerClassId = (uint8_t)GAME::Clients::GetPlayerClassId(pClient);
     sSaveHeader.bCharacterLevel = (uint8_t)D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0);
     sSaveHeader.nCreateTime = GAME::Clients::GetCreateTime(pClient);
-    sSaveHeader.nTime32 = _time32(nullptr);
+    sSaveHeader.nTime32 = (int)time(nullptr);
     sSaveHeader.nTimeEx = GAME::Clients::ReturnFFFFFFFF(pClient);
     sSaveHeader.nInitSeed = pGame->pInitSeed.nSeedLow;
     sSaveHeader.nConst16 = 0x10;
@@ -1610,7 +1603,5 @@ int32_t __fastcall LoadModernFormat(::SGAMEDATA * pGame, D2ClientStrc * pClient,
     SetStatsAndHotkeys(pGame, pUnit, nSavedHitpoints, nSavedMana);
     return 0;
 }
-
-static void * keep_00568d60 = (0 ? (PlrSaveGetTime32(*(__time32_t * *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Game::PLAYER::PlayerSave2
