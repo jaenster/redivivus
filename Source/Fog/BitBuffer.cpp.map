@@ -568,6 +568,35 @@
           "Stack[0x8]:4"
         ]
       ]
+    },
+    {
+      "name": "CalcChecksum2",
+      "address": "00411170",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00411170"
+        }
+      ],
+      "namespace": "Fog::Save",
+      "calledFunctions": [
+        "CalcChecksum2"
+      ],
+      "usedTypes": [
+        "int32_t",
+        "uint8_t"
+      ],
+      "dh": "7b374e0d",
+      "paramStorage": [
+        [
+          "pbData",
+          "Stack[0x4]:4"
+        ],
+        [
+          "nSize",
+          "Stack[0x8]:4"
+        ]
+      ]
     }
   ]
 }
