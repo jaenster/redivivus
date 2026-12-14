@@ -1,58 +1,15 @@
 """Additional compiler and CRT contributions outside the game-function census."""
 
-import os
 import struct
 from pathlib import Path
 
 import coff
 import metadata
-import records
-from build import CACHE, run
 from compare import evidence
 
-HERE = Path(__file__).resolve().parent
 
-
-def d2hell(link):
-    # The small helpers use the size-optimized D2HellRoot flags. VC8 passes
-    # the directory argument in EAX only in the whole-program link.
-    flags = (CACHE / "obj/Source/D2Hell/D2HellRoot.flags").read_text().split()
-    for name, opts in [("tokens", flags + ["/Oi"]), ("directory", ["/Y-", "/GL", "/O1", "/Ob1", "/Oy-"])]:
-        src = HERE / (name + ".cpp")
-        obj = link.out / (name + (".il.obj" if "/GL" in opts else ".obj"))
-        run(
-            [os.environ["VC8_NATIVE_CL"], "@" + str(CACHE / "cl.rsp"), *opts, "/Fo" + str(obj), src],
-            link.out / (name + ".log"),
-            cwd=link.out,
-        )
-        link.args.append(str(obj))
-    b = coff.Object((link.out / "tokens.obj").read_bytes())
-    names = {}
-    for at, offset, s, t, _, _ in b.symbols():
-        if offset or s not in b.text or t != 32:
-            continue
-        key = b.name(at)
-        if key.startswith("?") and "@D2Hell@" in key:
-            names[key[1:].split("@")[0]] = key, b.uint(b.text[s] + 16)
-    expected = [
-        ("StringEqual", 34),
-        ("IsDigit", 14),
-        ("ParseFieldValue", 67),
-        ("IsSpace", 14),
-        ("SkipSpace", 24),
-        ("CopyToken", 32),
-        ("FindCharInString", 24),
-        ("PathDirname", 25),
-        ("PathFilename", 21),
-        ("TrimTrailingSlash", 37),
-    ]
-    if {name: length for name, (_, length) in names.items()} != dict(expected):
-        raise ValueError(f"Changed D2Hell helper lengths: {names}")
-    after = next(j for j, k in enumerate(link.order) if k.startswith("?StringLength@D2Hell@")) + 1
-    link.order[after:after] = [names[k][0] for k, _ in expected]
-    flags = records.private_key(link, "?gaCharTypeFlags@?1??FogParseFieldValue@D2Hell@@")
-    link.args.append("/alternatename:_gaCharTypeFlags=" + flags)
-    link.order.insert(link.order.index("r517128"), "?GetModuleDirectory@D2Hell@@YAXPAD@Z")
+def completion_thunk(link):
+    # Name the jump thunk of this import, not its address slot. LINK then keeps the thunk.
     link.args[link.args.index("/INCLUDE:__imp__GetQueuedCompletionStatus@20")] = (
         "/INCLUDE:_GetQueuedCompletionStatus@20"
     )

@@ -83,8 +83,9 @@ def skip_empty(args, units):
 def combine_il(args, dest):
     compiler = os.environ["VC8_NATIVE_CL"]
     response = "@" + str(build.CACHE / "cl.rsp")
-    # The original Logging.cpp is split across three oracle objects.
-    names = ("Logging_StackTrace", "Logging", "Logging_ModuleDump")
+    # The image records twelve objects of this kind and the oracle has thirteen.
+    # These two parts of Logging.cpp are compiled as one file again.
+    names = ("Logging", "Logging_ModuleDump")
     sources = []
     options = set()
     for name in names:
@@ -103,24 +104,6 @@ def combine_il(args, dest):
             args[index] = str(output)
         else:
             args.pop(index)
-    src = dest / "paths.cpp"
-    src.write_bytes(b"\n".join((HERE / name).read_bytes() for name in ("directory.cpp", "tokens.cpp")))
-    output = src.with_suffix(".il.obj")
-    build.run(
-        [compiler, response, "/Y-", "/GL", "/O1", "/Ob1", "/Oy-", "/Oi", "/Fo" + str(output), src],
-        dest / "paths.log",
-        cwd=dest,
-    )
-    index, _ = select(args, "directory.il.obj")
-    args[index] = str(output)
-    idx, path = select(args, "tokens.obj")
-    obj = coff.Object(Path(path).read_bytes())
-    args.pop(idx)
-    names = [obj.name(j) for j, _, s, t, c, _ in obj.symbols() if c == 2 and t == 32 and s in obj.text]
-    if len(names) != 10:
-        raise ValueError("Unexpected token exports")
-    include = next(i for i, k in enumerate(args) if k.startswith("/INCLUDE:"))
-    args[include:include] = ["/INCLUDE:" + x for x in names]
 
 
 def archive(dest, name, items):

@@ -85,14 +85,19 @@ class Link:
             raise ValueError(f"Unexpected LINK warning in {log}")
 
 
-def tail_symbols(text):
-    """Unordered contributions between the last ordered key and .text$x."""
+def tail_symbols(text, ordered=()):
+    """Unordered contributions between StringLength and .text$x."""
     end = 0x401000 + int(re.search(r"^ 0001:(\w+) \w+H \.text\$x ", text, re.M)[1], 16)
     # A preliminary link can move an entire alignment group. Use its
     # actual last ordered entry, not that entry's address in the final PE.
     symbols = FUNCTION.findall(text)
     (last,) = [int(va, 16) for name, va, _ in symbols if name.startswith("?StringLength@D2Hell@")]
-    return sorted((int(va, 16), name, src.strip()) for name, va, src in symbols if last < int(va, 16) < end)
+    keys = set(ordered)
+    return sorted(
+        (int(va, 16), name, src.strip())
+        for name, va, src in symbols
+        if last < int(va, 16) < end and name not in keys
+    )
 
 
 def discard_unused(link):
@@ -114,7 +119,7 @@ def discard_unused(link):
         )
     candidates = {
         name
-        for _, name, src in tail_symbols(link.map)
+        for _, name, src in tail_symbols(link.map, link.order)
         if name not in live
         and "CIL" not in src
         and ".il." not in src
@@ -348,7 +353,7 @@ def place_initializers(link):
         if int(row["start"], 16) >= 0x6CA6F0
     }
     order = {n: (".text$" + ("y" if j < 62 else "z") + tags[j % 62]).encode() for j, n in enumerate(init)}
-    excess = {n for _, n, _ in tail_symbols(link.map) if n not in init and len(symbols[n]) == 1}
+    excess = {n for _, n, _ in tail_symbols(link.map, link.order) if n not in init and len(symbols[n]) == 1}
     # Each handler shares a section with its unwind funclets. Order each
     # group by the handler's VA. The CRT's CallUnexpected handler belongs
     # at 006ca4fc (runtime.py), between Ignorelist and the final three.
@@ -520,13 +525,12 @@ def finish(root=OUTPUT):
     import_order.place(final, original, probe)
     final.order.extend(metadata.type_order(original, probe, final.map))
     planned = zerofill.place(final)
-    d2hell.align_root(final)
     fold_equal(final, final=True)
     split_initializer(final)
     exception_order.game(final)
     supplement.runtime(final)
     unwind.share(final)
-    supplement.d2hell(final)
+    supplement.completion_thunk(final)
     supplement.constructors(final)
     pkware.place(final)
     records.atl(final)
@@ -586,18 +590,20 @@ def main():
     scratch = palette.shared_palette(PROBES / "palette")
     replacements = widgets.compile_units(PROBES)
     replacements.update(pkware.probe(PROBES / "pkware"))
-    replacements.update(d2hell.compile_unit(PROBES / "support"))
+    replacements.update(d2hell.unit_object(PROBES / "support"))
     targets = {
         int(row["start"], 16): (row["tu"], row["symbol"])
         for row in evidence("funcmap")
         if row["tu"] in replacements
     }
+    targets.update(d2hell.PRIVATE)
     paths, _ = coff.game_objects(list(replacements.items()), targets, PROBES / "support-order")
     scratch.update(dict(zip(replacements, paths, strict=True)))
     trim = Link(ORDERED, PROBES / "trim", scratch)
     trim.order = [pkware.wide(name) for name in trim.order]
     d2hell.order(trim)
     discard_unused(trim)
+    d2hell.align_root(trim)
     expose_il(trim)
     trim.link()
     grouped = Link(trim.out, PROBES / "startup")

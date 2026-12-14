@@ -47,16 +47,20 @@ def check(out, portable=False):
     # Keep the test driver and the routine in separate translation units
     # so the calls cannot be inlined. LINK resolves the entire list of
     # externals in D2HellRoot even when the other functions are discarded.
+    text = (CACHE / "src/Source/D2Hell/D2HellRoot.cpp").read_text("latin1")
+    start = text.index("BOOL __fastcall D2MemCompareBytes(")
+    routine = text[start : text.index("\n}", start) + 2]
+    x86 = "#if defined(_MSC_VER) && defined(_M_IX86)"
+    if routine.count(x86) != 1:
+        raise ValueError("Expected one x86 block in D2MemCompareBytes")
+    if portable:
+        routine = routine.replace(x86, "#if 0")
     source = directory / "comparison.cpp"
-    source.write_text(
-        '#include <string.h>\nnamespace D2Hell {\n#include "compare_bytes.inl"\n}\n', encoding="ascii"
-    )
+    source.write_text("namespace D2Hell {\n" + routine + "\n}\n", encoding="latin1")
     obj = source.with_suffix(".obj")
     flags = (CACHE / "obj/Source/D2Hell/D2HellRoot.flags").read_text("ascii").split()
-    if portable:
-        flags += ["/DD2HELL_PORTABLE_COMPARE", "/Oi"]
     run(
-        [cc, "@" + str(CACHE / "cl.rsp"), *flags, "/I" + str(HERE.parent), "/Fo" + str(obj), source],
+        [cc, "@" + str(CACHE / "cl.rsp"), *flags, "/Fo" + str(obj), source],
         directory / "comparison.log",
         cwd=directory,
     )

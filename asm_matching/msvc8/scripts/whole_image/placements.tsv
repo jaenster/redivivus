@@ -58,3 +58,4 @@ Source/D2Direct3D/Renderer/Direct3D	?gaD3DEnumDisplayModeWidths@?1??EnumDisplayM
 Source/D2Direct3D/Renderer/Direct3D	?gaD3DEnumDisplayModeHeights@?1??EnumDisplayModeCallback@Renderer@D2Direct3D@@YGJPAUDDSURFACEDESC2@@PAUD2D3DDeviceSlotStrc@@@Z@4PAIA	0074c010	16
 Source/globals/D2Gdi	?gaWindowedModeWidths_0074c580@Windowed@Renderer@D2Gdi@@3PAIA	0074c580	16
 Source/globals/D2Gdi	?gaWindowedModeHeights_0074c590@Windowed@Renderer@D2Gdi@@3PAIA	0074c590	16
+Source/D2Hell/D2HellRoot	_gaCharTypeFlags	0074c5c8	256

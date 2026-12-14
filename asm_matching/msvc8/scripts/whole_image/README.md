@@ -214,10 +214,11 @@ python -I -B "$tools/tests/test_pkware.py"
 python -I -B "$tools/tests/test_archive.py"
 ```
 
-* [test_compare_bytes.py](tests/test_compare_bytes.py) compares the
-  standalone x86 routine with all 133 bytes in both the layout build and
-  the reference. It then tests that routine and the portable C++ version
-  separately for equality, alignments, lengths and individual differences.
+* [test_compare_bytes.py](tests/test_compare_bytes.py) compiles the
+  tree's byte comparison alone and compares its x86 form with all 133
+  bytes in both the layout build and the reference. It then tests that
+  form and the portable C++ form separately for equality, alignments,
+  lengths and individual differences.
 * [test_pkware.py](tests/test_pkware.py) links the ordinary objects
   and the actual layout objects into separate console programs. They
   exercise copy and fill, stable bucket sorting, decode tables, headers
@@ -342,9 +343,9 @@ Each row is a candidate for a later change to the tree.
 | One call to the palette converter | [palette.py](palette.py) resolves the call in `BuildAllPaletteTables` to the shared converter in the object copy. The tree calls a private copy with the opposite loop direction, chosen for the caller's argument order. | The original loads ECX before EDX for its single call to `00604df0`. A direct `__fastcall` call loads EDX first. About 250 file-local forms of the converter made VC8 choose other registers than the original's. The source form is unknown. |
 | Six widget destructors | [widgets.py](widgets.py) compiles them as members of a genuine virtual base and renames the results. | The widget classes as real C++ classes with virtual destructors and compiler-made tables, in place of the hand-written table arrays. |
 | The crashy units | [crashy.py](crashy.py) rebuilds five units with one shared lock class, reordered lookups and inline helpers that fix the unwind table order. | The lock constructor and destructor at `00401a40` and `00401a60` as members of one class. The reordering and helpers could move as they are. |
-| Functions outside the game census | [tokens.cpp](tokens.cpp), [directory.cpp](directory.cpp), [message_list.cpp](message_list.cpp) and [compare_bytes.inl](compare_bytes.inl) in D2Hell. [report.cpp](report.cpp) for one type descriptor. | The same functions in the tree, with entries in the function map. |
+| Functions outside the game census | [d2hell.py](d2hell.py) removes three inline copies of list members that the original lacks. [report.cpp](report.cpp) for one type descriptor. | A form of the list classes that leaves no extra copies. Entries in the function map for all of them. |
 | Data with no definition in the tree | [tables.py](tables.py) (the three zlib notices), [records.py](records.py) and [queue_form.cpp](queue_form.cpp) (ATL parser constants, an unused form record, crash report labels), [metadata.py](metadata.py) and [types.cpp](types.cpp) (type records for classes whose names or virtual tables are separate in the sources), and the repeated language name table in [initialized.py](initialized.py). | Definitions beside their neighbors, as was done for the Warden block and the game tables. The language table needs the original's division into source files, [as described below](#data-and-debug-information). |
-| Names and owners | [renames.tsv](renames.tsv) for 104 symbols, [owners.tsv](owners.tsv) for 32 global fragments, [sdk-guids.tsv](sdk-guids.tsv) for 84 SDK identifiers and [placements.tsv](placements.tsv) for the 59 definitions that are newer than the data audit or that it lists at another address. | The current names and addresses in the evidence tables. |
+| Names and owners | [renames.tsv](renames.tsv) for 104 symbols, [owners.tsv](owners.tsv) for 32 global fragments, [sdk-guids.tsv](sdk-guids.tsv) for 84 SDK identifiers and [placements.tsv](placements.tsv) for the 60 definitions that are newer than the data audit or that it lists at another address. | The current names and addresses in the evidence tables. |
 | Link order and addresses of functions, data and zero-filled storage | The function and data maps, applied with `/ORDER` and section names by [layout.py](layout.py), [coff.py](coff.py), [initialized.py](initialized.py), [zerofill.py](zerofill.py), [constants.py](constants.py), [exception_order.py](exception_order.py) and [import_order.py](import_order.py). The ordinary module-order link in `native/` has 7.8% of the file's positions. | The original's object and library order. The record cannot fully identify it. |
 | Icons, version record, manifest and export names | The 1.14c update through [release_interface.py](release_interface.py). | A resource script, manifest and export list in the tree. The icon images are Blizzard's and stay outside. |
 
@@ -362,21 +363,31 @@ orders 60 game and 99 runtime records by COFF subsection name. It verifies
 all 159 addresses, the following import directory and every byte of the
 exception range from VA `00700a70` up to `0070244c`.
 
-[d2hell.py](d2hell.py) and [supplement.py](supplement.py) build additional
-functions outside the game census. These include list and token operations,
-directory handling, initialization and CRT helpers.
+`Source/D2Hell/D2HellRoot.cpp` defines the D2Hell functions outside the
+game census: the fault dialogs with their return values, the out-of-line
+list members and list initialization, the byte comparison, and ten text
+and path helpers after `StringLength` that no code calls. [d2hell.py](d2hell.py)
+gives them their link order. [supplement.py](supplement.py) substitutes
+the CRT's own vector iterators.
 
-The [byte comparison](compare_bytes.inl) at `00517a36` sits between
-`D2MemCopyRows` and `D2MemFindLowestSetBit`. It falls outside the reference
-function list. Commit `999d2c32f` restored the hand-written x86 blocks of
-both neighbors. The comparison has the same spills of fastcall arguments
-to the frame as the row copy, followed by the same one-, two- and
-three-byte prefixes. Here the word operation is `repe cmpsd`. If there are
-no words, the comparison retains the zero flag set by the count shift.
-The isolated x86 translation uses that loop with C++ returns. VC8 emits
-the frame, both return values and the epilogue. The portable control
-uses fixed-size copies for unaligned words. The full section check covers
-this routine even though the game census does not.
+The directory helper at `005170e7` is a private inline function of the
+same file. `sFindMPQOnCd` at `00517128` expands it, and VC8 still emits
+the copy that no code calls, with its argument in EAX. The file is an
+ordinary compile: `D2FileOpenAndReadFile` at `00517015` has no caller
+either and keeps its declared registers, which a whole-program compile
+would not.
+
+The byte comparison at `00517a36` sits between `D2MemCopyRows` and
+`D2MemFindLowestSetBit`. It falls outside the reference function list.
+Commit `999d2c32f` restored the hand-written x86 blocks of both neighbors.
+The comparison has the same spills of fastcall arguments to the frame as
+the row copy, followed by the same one-, two- and three-byte prefixes.
+Here the word operation is `repe cmpsd`. If there are no words, the
+comparison retains the zero flag set by the count shift. The x86 block
+uses that loop with C++ returns. VC8 emits the frame, both return values
+and the epilogue. The tree's portable form compares whole words in a
+loop. The full section check covers this routine even though the game
+census does not.
 
 Earlier versions of this experiment recompiled 25 units from temporary
 copies with corrected operands. Those corrections are now in the source
@@ -662,10 +673,11 @@ Neither step copies the original Rich block or supplies product IDs.
   import libraries supply descriptors and thunks. The Bink library
   needs seven name hints recalculated from the project's sorted DEF
   names. Only a private copy changes. The Smacker hints already agree.
-* [historical_groups.py](historical_groups.py) rebuilds the three
-  logging fragments as one translation unit and compiles the directory
-  and token sources together. LIB creates four indexed archives. The
-  builder checks each member against the input, uses the actual anonymous
+* [historical_groups.py](historical_groups.py) rebuilds two of the three
+  whole-program logging fragments as one translation unit. That leaves
+  the twelve whole-program objects of the record. LIB creates four
+  indexed archives. The builder checks each member against the input,
+  uses the actual anonymous
   constructor name in the order file and excludes 22 units with no live
   payload. [owners.tsv](owners.tsv) groups 16 global data fragments and
   16 template fragments with units in the same modules. Nine additional
@@ -681,6 +693,18 @@ material from more than one compilation. The [module grouping](owners.tsv)
 is one experimentally verified solution. Reproducing all 14 recorded
 entries, their order and the checksum does not identify a unique original
 source tree. See also the repository's [toolchain evidence](../../evidence/toolchain.md).
+
+In these links LINK lists the products in reverse order of first use,
+and it reads the objects on its command line before any library member.
+The whole-program entry stands between the C objects and the older
+import libraries, so the first object of that kind came from a library.
+The block ends with one to three zero quadwords:
+`8 * ((checksum >> 5) % 3 + 1)` bytes. A link with other object counts
+can therefore start its PE header at `0x110`, `0x118` or `0x120`.
+[compare.py](compare.py) compares such an intermediate link with its
+headers moved to the reference offset, and [tests/verify.py](tests/verify.py)
+does the same with its own code for the two controls it reads. The final
+link gets no such step. Its block must equal the original's.
 
 Each `inputs.json` records source and control digests, library membership,
 excluded units and the resulting product counts. The independent verifier
