@@ -429,13 +429,9 @@ D2SkillStrc * __fastcall GetCurrentSkill(D2SkillListStrc * pSkillsList) {
     return pSkillsList->pCurrentSkill;
 }
 
+// Other files call it; AdjustSkillLevelBonus expands it (the Mac build calls it there).
 // 1.14d mac: 0018693f
-D2SkillStrc * __fastcall GetSkillByIdAndOwner(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nOwnerGUID) {
-    return FindSkillByIdAndOwner(pUnit, eSkill, nOwnerGUID);
-}
-
-// GetSkillByIdAndOwner's inline twin for the call sites that expand it (the Mac build calls GetSkillByIdAndOwner there).
-static D2_INLINE D2SkillStrc * GetSkillByIdAndOwnerInline(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nOwnerGUID) {
+D2_INLINE D2SkillStrc * __fastcall GetSkillByIdAndOwner(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nOwnerGUID) {
     return FindSkillByIdAndOwner(pUnit, eSkill, nOwnerGUID);
 }
 
@@ -3426,7 +3422,7 @@ void __stdcall SetSkillLevelBonus(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t 
 // Adjusts the +skill-level bonus (nLevelBonus) for the given skill on a unit's innate skill list (owner GUID -1). Searches the unit's skill list for the matching skill; if absent and nDelta>0, allocates it (initializing nLevel to 0 and updating passive stats). Adds nDelta to nLevelBonus, clamping the result to a floor of 0. No-op for negative delta when the skill isn't present.
 // 1.14d mac: 00187d68
 void __stdcall AdjustSkillLevelBonus(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nDelta) {
-    D2SkillStrc* pFoundSkill = GetSkillByIdAndOwnerInline(pUnit, eSkill, -1);
+    D2SkillStrc* pFoundSkill = GetSkillByIdAndOwner(pUnit, eSkill, -1);
     if (!pFoundSkill) {
       if (nDelta <= 0) {
         return;
