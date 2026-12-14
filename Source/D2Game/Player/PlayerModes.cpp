@@ -2002,6 +2002,5 @@ void __fastcall DefaultCallback(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Time
     }
 }
 
-static void * keep_0057fc60 = (0 ? (PlrModesIsPvpKill(*(D2UnitStrc * *)0, *(D2UnitStrc * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Game::PLAYER::PlayerModes
