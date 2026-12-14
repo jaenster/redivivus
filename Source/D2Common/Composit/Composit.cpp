@@ -42,6 +42,7 @@
 #include "Source/Storm/H/stpl.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Common/DataTbls/MonsterTbls.inline.h"
+#include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Headers/D2UnitAccess.h"
 
 #ifndef D2_DEFINED_D2CofPathOverrideStrc
@@ -292,14 +293,6 @@ uint32_t __stdcall ResolveWeaponClass(D2UnitStrc * pUnit, int32_t nUnitType, int
     }
 }
 
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_3(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlagsEx >> 3 & 1;
-}
-
 // @sourcefile .\COMPOSIT\Composit.cpp
 // 1.14d mac: 00139aa0
 uint32_t __stdcall GetWeaponClassWithTransform(D2UnitStrc * pUnit, D2InventoryStrc * pInventory, uint32_t * pnWeaponClassIndex, int32_t nMode, int32_t bIgnoreTransform) {
@@ -313,7 +306,7 @@ uint32_t __stdcall GetWeaponClassWithTransform(D2UnitStrc * pUnit, D2InventorySt
     if (nMode == -1) {
       nMode = Units::GetAnimOrSeqMode(pOrigUnit);
     }
-    if (FlagBit_D2UnitStrc_eUnitFlagsEx_3(pOrigUnit)) {
+    if (Units::CheckFlagWithMask(pOrigUnit, UNITFLAGEX_ISSHAPESHIFTED)) {
       int32_t nAnimMode = nMode;
       Skills::GetStateTransformGfx(pOrigUnit, &eUnitType, &nUnit, &nMode, ".\\COMPOSIT\\Composit.cpp", 0x236);
       if (!bIgnoreTransform) {
@@ -344,7 +337,7 @@ BOOL __stdcall HasWeaponDrawn(D2UnitStrc * pUnit) {
     D2InventoryStrc* pInventory = pUnit->pInventory;
     int32_t nUnit = UnitGetClass(pUnit);
     nAnimMode = Units::GetAnimOrSeqMode(pOrigUnit);
-    if (FlagBit_D2UnitStrc_eUnitFlagsEx_3(pOrigUnit)) {
+    if (Units::CheckFlagWithMask(pOrigUnit, UNITFLAGEX_ISSHAPESHIFTED)) {
       Skills::GetStateTransformGfx(pOrigUnit, &eUnitType, &nUnit, &nAnimMode, ".\\COMPOSIT\\Composit.cpp", 0x236);
     }
 
