@@ -369,8 +369,8 @@ void __stdcall FreeSelectedChar() {
 }
 
 static uint32_t sGetDaysUntilExpiry(uint32_t nExpiryTime) {
-    __time32_t nTimeBuf;
-    uint32_t dwNow = _time32(&nTimeBuf);
+    time_t nTimeBuf;
+    uint32_t dwNow = (uint32_t)time(&nTimeBuf);
     if (nExpiryTime <= dwNow) {
       return 0;
     }
@@ -488,8 +488,8 @@ void __stdcall DrawLocalCharsInSelectionScreen() {
           // before the clock, as an argument is) and calls 004380b0 from
           // DrawLocalCharsInSelectionScreen0.
           const uint32_t nExpiryTime = pCharSel->dwRealmParam;
-          __time32_t nTimeBuf;
-          const uint32_t nNow = _time32(&nTimeBuf);
+          time_t nTimeBuf;
+          const uint32_t nNow = (uint32_t)time(&nTimeBuf);
           uint32_t nDaysUntilExpire;
           if (nExpiryTime <= nNow) {
             nDaysUntilExpire = 0;

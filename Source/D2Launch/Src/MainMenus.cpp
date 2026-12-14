@@ -9586,13 +9586,6 @@ BOOL __stdcall OnSubmitResetPassword(D2ControlStrc * pControl) {
     return 1;
 }
 
-// Returns __time32(pTime) with pTime passed in EAX.
-// Provenance: asm 004379c0..004379c9; unreferenced in 1.14d.
-static __time32_t __stdcall GetTime32(__time32_t * pTime) {
-    __time32_t _Var1 = _time32(pTime);
-    return _Var1;
-}
-
 // Returns dwFlags & 0x20.
 // Provenance: asm 004379d0..004379d5; unreferenced in 1.14d.
 uint32_t __fastcall TestFlag0x20(uint32_t dwFlags) {
@@ -9629,8 +9622,6 @@ int __stdcall PollBNConnectionPump(int nFrameIndex) {
     D2Win::Src::D2WinMain::ClearMessageLoopFlag();
     return 1;
 }
-
-static void * keep_004379c0 = (0 ? (GetTime32(*(__time32_t * *)0), (void *)0) : (void *)0);
 
 #if !defined(_WIN32) && D2_OS_MAC
 // 1.14d mac: 002c7efd
