@@ -32,11 +32,11 @@ def script(name, *args):
 
 
 def audit(oracle, out):
-    path = out / "audit"
-    path.mkdir(exist_ok=True)
-    mapping = path / "funcmap.tsv"
+    # build.py mapped the functions after the oracle build. The audit
+    # judges the same pairs that the layout used.
+    mapping = checked_path(compare.run_table("funcmap", out))
+    path = mapping.parent
     result = path / "current.tsv"
-    run(oracle, "map", "--root", compare.ROOT, "--out", mapping)
     run(oracle, "audit", "--root", compare.ROOT, "--funcmap", mapping, "--out", result)
     summary = result.with_suffix(".tsv.summary").read_text("utf-8")
     if "Without the C runtime: 14887 of 14887 functions MATCH" not in summary:

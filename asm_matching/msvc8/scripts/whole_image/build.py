@@ -20,6 +20,7 @@ from compare import (
     read_pe,
     reference,
     resources,
+    run_table,
 )
 
 REPO = ROOT.parents[1]
@@ -69,6 +70,10 @@ def compile_objects(oracle, vc, force=False):
     cmd = [oracle, "build", "--root", ROOT, "-j", "1", "--with-data", "--extra", EXTRA, *rebuild]
     print("Building game objects and global definitions with one worker", flush=True)
     run(cmd, OUTPUT / "build.log", cwd=REPO)
+    # Name every function as the tree now does, before any link uses it.
+    funcmap = run_table("funcmap")
+    funcmap.parent.mkdir(exist_ok=True)
+    run([oracle, "map", "--root", ROOT, "--out", funcmap], OUTPUT / "map.log", cwd=REPO)
     objects = {}
     for folder in (CACHE, EXTRA):
         with (folder / "compile_status.tsv").open(encoding="utf-8-sig", newline="") as f:

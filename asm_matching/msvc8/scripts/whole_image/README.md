@@ -142,10 +142,14 @@ libraries and checks local.
 
 ## Verification
 
-Regenerate the ordinary object map for this checkout. Anonymous namespace
-names can differ between directories. For example, a stale constructor
-name at `00402fe0` can cause an 86-byte function to appear missing.
-With `VC8_ORACLE` set to the executable, run
+`build.py` maps the functions of this checkout into `audit/funcmap.tsv`
+of the run as soon as the oracle build ends, and every later step reads
+that map, so a function renamed in the tree needs no stand-in. The tracked
+`evidence/funcmap.tsv` only lists the addresses that the run's map must
+pair again. Anonymous namespace names can differ between directories:
+a map from another checkout can name the constructor at `00402fe0`
+differently and make an 86-byte function appear missing. To repeat the
+audit by hand, with `VC8_ORACLE` set to the executable, run
 
 ```powershell
 New-Item -ItemType Directory -Force "$out/audit" | Out-Null
@@ -273,7 +277,7 @@ reports to `verification.previous.md`, `compression.previous.json` and
   `/GL` units. LINK performs whole-program optimization. This is the
   control for the layout experiment.
 * **ordered/** gives private functions external order keys in copies of
-  the COFF objects. LINK uses the function map, D2Hell source boundaries,
+  the COFF objects. LINK uses the run's function map, D2Hell source boundaries,
   `libmap.tsv`, CRT members selected by the native link and three runs of
   import jumps. The link retains the original `CharNextA` import.
 * **layout/** is the direct VC8 LINK result. The links under **probes/**
@@ -347,7 +351,7 @@ Each row is a candidate for a later change to the tree.
 | The crashy units | [crashy.py](crashy.py) compiles five units as the tree has them, once as IL for the link and once as ordinary objects, and gives the link the out-of-line inline copies from the ordinary objects so that it can remove them. It changes no source text. | The same as for the copies of inline helpers: the original's compiler never emitted them. The helpers have external linkage only so that this step finds their copies by name. |
 | One type descriptor of the crash reporter | [report.cpp](report.cpp) compiles a class named `crashy::Report`, the name in the original's record. The tree's class is `Fog::_3rdparty::crashy::Report`. | The class under its original name. |
 | Data with no definition in the tree | [records.py](records.py) (ATL parser constants, crash report labels), [metadata.py](metadata.py) and [types.cpp](types.cpp) (type records for classes whose names or virtual tables are separate in the sources), and the repeated language name table in [initialized.py](initialized.py). | Definitions beside their neighbors, as was done for the Warden block and the game tables. The language table needs the original's division into source files, [as described below](#data-and-debug-information). |
-| Names and owners | [renames.tsv](renames.tsv) for 104 data symbols, three functions and one virtual table, [owners.tsv](owners.tsv) for 32 global fragments, [sdk-guids.tsv](sdk-guids.tsv) for 84 SDK identifiers and [placements.tsv](placements.tsv) for the 87 definitions that are newer than the data audit, that it lists at another address or under an older decorated name. | The current names and addresses in the evidence tables. |
+| Names and owners | [renames.tsv](renames.tsv) for 104 data symbols and one virtual table, [owners.tsv](owners.tsv) for 32 global fragments, [sdk-guids.tsv](sdk-guids.tsv) for 84 SDK identifiers and [placements.tsv](placements.tsv) for the 87 definitions that are newer than the data audit, that it lists at another address or under an older decorated name. | The current names and addresses in the evidence tables. |
 | Export aliases | [Game.def](../../../../Source/Game/Game.def) binds the 23 `BNGatewayAccess` member names to free functions with an explicit gateway pointer, and the Storm callback's global name to its namespaced definition, after `=`. | `BNGatewayAccess` as a class whose members carry the exported names, and the callback under its exported name and parameter types. Then the export list needs no `=` part. |
 | Link order and addresses of functions, data and zero-filled storage | The function and data maps, applied with `/ORDER` and section names by [layout.py](layout.py), [coff.py](coff.py), [initialized.py](initialized.py), [zerofill.py](zerofill.py), [constants.py](constants.py), [exception_order.py](exception_order.py) and [import_order.py](import_order.py). The ordinary module-order link in `native/` has 7.8% of the file's positions. | The original's object and library order. The record cannot fully identify it. |
 

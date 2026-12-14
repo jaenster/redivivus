@@ -79,6 +79,24 @@ class CompareTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     compare.output_directory(name)
 
+    def test_function_map_comes_from_the_run(self):
+        header = "start\tend\tname\ttu\tsymbol\tmethod\tdetail\n"
+        (self.root / "evidence/funcmap.tsv").write_text(
+            header + "00401000\t00401008\told\tunit\t_old\tname\t\n00401010\t00401018\tb\tunit\t_b\tname\t\n"
+        )
+        out = self.root / "build-exe/run"
+        with patch.object(compare, "ROOT", self.root), patch.object(compare, "OUTPUT", out):
+            with self.assertRaisesRegex(ValueError, "Missing"):
+                compare.evidence("funcmap")
+            path = compare.run_table("funcmap")
+            path.parent.mkdir(parents=True)
+            path.write_text(header + "00401000\t00401008\tnew\tunit\t_new\tname\t\n")
+            with self.assertRaisesRegex(ValueError, "00401010"):
+                compare.evidence("funcmap")
+            with path.open("a") as f:
+                f.write("00401010\t00401018\tb\tunit\t_b\tname\t\n")
+            self.assertEqual([r["symbol"] for r in compare.evidence("funcmap")], ["_new", "_b"])
+
     def test_non_overlapping_ranges(self):
         self.ranges.append((self.start + 7, 1, self.ranges[0][2]))
         with self.assertRaisesRegex(ValueError, "overlapping"):

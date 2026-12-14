@@ -31,15 +31,42 @@ OUTPUT = output_directory(os.getenv("REDIVIVUS_IMAGE_RUN", "whole-image"))
 
 
 def renames():
-    """Names that changed in the tree after the evidence tables were made."""
+    """Data names that changed in the tree after the data audit."""
     with Path(__file__).with_name("renames.tsv").open(encoding="utf-8") as f:
         return {row["old"]: row["current"] for row in csv.DictReader(f, delimiter="\t")}
 
 
+def run_table(name, output=None):
+    """A table the oracle writes for one run from the tree as it is."""
+    return (output or OUTPUT) / "audit" / f"{name}.tsv"
+
+
+def read_table(path):
+    with path.open(encoding="utf-8-sig", newline="") as f:
+        return list(csv.DictReader(f, delimiter="\t"))
+
+
+def function_rows():
+    """The function map that build.py made for this run."""
+    path = run_table("funcmap")
+    if not path.is_file():
+        raise ValueError(f"Missing {path}. build.py maps the functions after the oracle build")
+    rows = read_table(path)
+    # A function of the original keeps its address under any name. The
+    # layout needs every one that the tracked map pairs.
+    mapped = {row["start"] for row in rows}
+    lost = [row["start"] for row in read_table(ROOT / "evidence/funcmap.tsv") if row["start"] not in mapped]
+    if lost:
+        raise ValueError(f"No function of the tree at {', '.join(lost[:8])}. See {path}.unmapped")
+    return rows
+
+
 def evidence(name):
-    with (ROOT / f"evidence/{name}.tsv").open(encoding="utf-8-sig", newline="") as f:
-        rows = list(csv.DictReader(f, delimiter="\t"))
-    if name in ("funcmap", "datamap"):
+    """A tracked evidence table, except the function map made for this run."""
+    if name == "funcmap":
+        return function_rows()
+    rows = read_table(ROOT / f"evidence/{name}.tsv")
+    if name == "datamap":
         names = renames()
         for row in rows:
             row["symbol"] = names.get(row["symbol"], row["symbol"])
