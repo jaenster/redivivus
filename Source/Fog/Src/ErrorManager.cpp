@@ -5240,6 +5240,37 @@ void __fastcall InitErrorManager(char * dwUnused1, char * szText, BOOL bLogGameS
 }
 #endif
 
+} // namespace Fog::Src::ErrorManager
+
+namespace Fog {
+
+BOOL __stdcall D2CheckExpansionGame() {
+    // Static local variables (originally global data)
+    static BOOL MPQ_d2expMpq_Exists; D2_STATIC_GUARD_BSS(MPQ_d2expMpq_Exists, "Fog::D2CheckExpansionGame::MPQ_d2expMpq_Exists");
+    static uint32_t gbExpansionCheckDone; D2_STATIC_GUARD_BSS(gbExpansionCheckDone, "Fog::D2CheckExpansionGame::gbExpansionCheckDone");
+
+    char szMpqPath[MAX_PATH];
+    if (!gbExpansionCheckDone) {
+      gbExpansionCheckDone = 1;
+      Source::SFile::GetInstallPath(szMpqPath, sizeof(szMpqPath));
+      Storm::Source::SSTR::SStrPack(szMpqPath, "d2exp.mpq", sizeof(szMpqPath));
+      BOOL bFound = GetFileAttributesA(szMpqPath) != -1;
+      if (!bFound) {
+        Storm::Source::SSTR::SStrCopy(szMpqPath, "d2exp.mpq", sizeof(szMpqPath));
+        bFound = GetFileAttributesA(szMpqPath) != -1;
+      }
+      if (bFound) {
+        MPQ_d2expMpq_Exists = TRUE;
+      }
+    }
+
+    return MPQ_d2expMpq_Exists;
+}
+
+} // namespace Fog
+
+namespace Fog::Src::ErrorManager {
+
 void __fastcall Unknown17(int32_t nReserved) {
 
 }

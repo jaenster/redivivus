@@ -1269,6 +1269,28 @@
       ]
     },
     {
+      "name": "D2CheckExpansionGame",
+      "address": "00408f20",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00408f20"
+        }
+      ],
+      "namespace": "Fog",
+      "calledFunctions": [
+        "D2CheckExpansionGame",
+        "__security_check_cookie",
+        "GetInstallPath",
+        "SStrPack",
+        "SStrCopy"
+      ],
+      "usedTypes": [
+        "uint32_t"
+      ],
+      "dh": "79239757"
+    },
+    {
       "name": "Unknown17",
       "address": "004095d0",
       "lines": [

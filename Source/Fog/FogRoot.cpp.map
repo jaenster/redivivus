@@ -4,28 +4,6 @@
   "file": "Source/Fog/FogRoot.cpp",
   "functions": [
     {
-      "name": "D2CheckExpansionGame",
-      "address": "00408f20",
-      "lines": [
-        {
-          "line": 1,
-          "address": "00408f20"
-        }
-      ],
-      "namespace": "Fog",
-      "calledFunctions": [
-        "D2CheckExpansionGame",
-        "__security_check_cookie",
-        "GetInstallPath",
-        "SStrPack",
-        "SStrCopy"
-      ],
-      "usedTypes": [
-        "uint32_t"
-      ],
-      "dh": "79239757"
-    },
-    {
       "name": "Unknown1",
       "address": "00409c70",
       "lines": [
