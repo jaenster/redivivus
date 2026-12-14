@@ -3589,10 +3589,35 @@ template<class T> struct Link : StormLinkStrc {
     }
 };
 
+template<class T> struct List {
+    int offset;
+    Link<T> head;
+
+    void ResetHead() {
+        head.pPrevLink = &head;
+        head.pNext = ~(intptr_t)&head;
+    }
+
+    T * Front() const {
+        return head.pNext > 0 ? (T*)head.pNext : NULL;
+    }
+
+    void Reset() {
+        offset = 0;
+        ResetHead();
+    }
+
+    List() {
+        Reset();
+    }
+};
+
 struct Message;
 template struct Link<void>;
 template Link<Message>::Link();
 template Link<Message>::~Link();
+template struct List<void>;
+template List<Message>::List();
 
 } // namespace MessageList
 } // namespace D2Hell
