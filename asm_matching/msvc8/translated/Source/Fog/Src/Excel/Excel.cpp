@@ -1094,3 +1094,53 @@ int FOG_GetStringFromLinkIndex(D2ExcelLinkerStrc* pLinker, int nIndex, char* szC
 #endif
 
 }}} // namespace Fog::Src::Excel
+
+namespace Fog { namespace Src { namespace DataArrays {
+
+void __fastcall FillArrayWithRandomInts(int nArrayOffset, uint32_t * pArrayData, double fParam, int nElementSize, int nCount, int nMaxValue) {
+    if (nElementSize != 1 && nElementSize != 2 && nElementSize != 4) {
+      ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0xe);
+      exit(-1);
+    }
+
+    if (nArrayOffset < 0) {
+      ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0xf);
+      exit(-1);
+    }
+
+    if (!(fParam >= 0.0 && fParam <= 100.0)) {
+      ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x10);
+      exit(-1);
+    }
+
+    uint8_t* pByteOut = (uint8_t*)pArrayData;
+    uint16_t* pWordOut = (uint16_t*)pArrayData;
+    uint32_t* pDwordOut = pArrayData;
+    double fCurveWeight = 100.0 - fParam;
+    double fLinearScale = (double)nArrayOffset / 100.0;
+    double fCurveExponent = 100.0 / (double)nArrayOffset;
+    double fLast = (double)nCount - 1.0;
+    double fMax = (double)nMaxValue;
+    for (double fIndex = 0.0; fIndex <= fLast; fIndex += 1.0) {
+      double fLinear = fIndex * fLinearScale * fMax / fLast;
+      double fClamped = fLinear < fMax ? fLinear : fMax;
+      double fCurve = pow(fIndex / fLast, fCurveExponent);
+      int nOutValue = (int)((fClamped * fParam + fCurve * fMax * fCurveWeight) / 100.0);
+      switch (nElementSize) {
+        case 1:
+          *pByteOut = (uint8_t)nOutValue;
+          pByteOut++;
+          break;
+        case 2:
+          *pWordOut = (uint16_t)nOutValue;
+          pWordOut++;
+          break;
+        case 4:
+          *pDwordOut = (uint32_t)nOutValue;
+          pDwordOut++;
+          break;
+      }
+    }
+}
+
+}}} // namespace Fog::Src::DataArrays
