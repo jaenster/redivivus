@@ -75,16 +75,6 @@ float __stdcall CalcPanning(float fParam1, float fParam2, float fParam3) {
     return min(fLow, fParam3); // steer-ok: windef.h min/max macros
 }
 
-// 1.14d mac: 00097310
-void __stdcall SoundChaosDebug() {
-    gbSoundChaosEnabled = (uint32_t)!gbSoundChaosEnabled;
-    if (gbSoundChaosEnabled) {
-      return;
-    }
-
-    DebugPrintChannels();
-}
-
 // 1.14d mac: 00094630
 int32_t __fastcall ToggleSoundMixerBinary() {
     if (!GAME::Sound::pAudioMixerInterface || gnSoundMixerBusy) {

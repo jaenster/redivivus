@@ -1172,6 +1172,16 @@ void __stdcall ShutdownSystem() {
     }
 }
 
+// 1.14d mac: 00097310
+void __stdcall SoundChaosDebug() {
+    gbSoundChaosEnabled = (uint32_t)!gbSoundChaosEnabled;
+    if (gbSoundChaosEnabled) {
+      return;
+    }
+
+    DebugPrintChannels();
+}
+
 } // namespace D2Client::Sound
 
 
