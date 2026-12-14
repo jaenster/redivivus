@@ -558,6 +558,5 @@ void __fastcall InitAct5OutdoorLevel(D2DrlgLevelStrc * pLevel) {
 }
 
 static void * keep_0067db00 = (0 ? (sSpawnPresetIfGridFlagged(*(D2DrlgLevelStrc * *)0, *(D2DrlgLevelDataWildernessLevel * *)0, *(int *)0, *(int *)0, *(int *)0), (void *)0) : (void *)0);
-static void * keep_0067e210 = (0 ? (SpawnFoothillsVariantInline(*(D2DrlgLevelStrc * *)0, *(int *)0, *(int *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Common::Drlg::OutSiege
