@@ -4,6 +4,50 @@
   "file": "Source/D2DDraw/Src/ddSmack.cpp",
   "functions": [
     {
+      "name": "DrawWallTile",
+      "address": "005131b0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005131b0"
+        }
+      ],
+      "namespace": "D2DDraw::Renderer::DirectDraw",
+      "calledFunctions": [
+        "DrawWallTile",
+        "AllocEntry"
+      ],
+      "usedTypes": [
+        "D2GfxLightStrc",
+        "D2TileLibraryEntryStrc",
+        "int32_t",
+        "uint32_t"
+      ],
+      "dh": "e6269537",
+      "paramStorage": [
+        [
+          "pTile",
+          "ECX:4"
+        ],
+        [
+          "nPosX",
+          "EDX:4"
+        ],
+        [
+          "nPosY",
+          "Stack[0x4]:4"
+        ],
+        [
+          "pLight",
+          "Stack[0x8]:4"
+        ],
+        [
+          "nScreenPanels",
+          "Stack[0xc]:4"
+        ]
+      ]
+    },
+    {
       "name": "DrawGroundTile",
       "address": "005132c0",
       "lines": [
