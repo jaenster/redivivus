@@ -297,7 +297,7 @@ static BOOL sHasPowerfulSkill(D2UnitStrc * pUnit) {
 
 // Weighted random action selector for Baal AI. Sums the nWeightCount weights in pnWeights, draws a random value from the unit's RNG seed (using bitmask fast-path when sum is a power of two), then walks the weight array to find which bucket the value falls in. Returns the index of the selected action (0-based); returns 1 as fallback if total weight is zero.
 // 1.14d mac: 001a116a
-static int32_t __stdcall sSelectWeightedAction(int * pnWeights, int32_t nWeightCount, D2UnitStrc * pUnit) {
+static inline int32_t __stdcall sSelectWeightedAction(int * pnWeights, int32_t nWeightCount, D2UnitStrc * pUnit) {
     int nTotalWeight = 0;
     int* pWeight = pnWeights;
     for (int i = 0; i < nWeightCount; i++) {
@@ -345,27 +345,7 @@ static int32_t __stdcall sCloneChooseAction(::SGAMEDATA * pGame, D2UnitStrc * pU
       anWeights[0xc] = 0;
     }
 
-    int nTotalWeight = 0;
-    int* pWeight = anWeights;
-    for (int i = 0; i < 16; i++) {
-      nTotalWeight += *pWeight;
-      pWeight++;
-    }
-
-    int nRandRoll = D2_SeedRollLimited(&pUnit2->sSeed, nTotalWeight);
-
-    int nWeightAccum = 0;
-    pWeight = anWeights;
-    for (int i = 0; i < 16; i++) {
-      nWeightAccum += *pWeight;
-      if (nRandRoll < nWeightAccum) {
-        return i;
-      }
-
-      pWeight++;
-    }
-
-    return 1;
+    return sSelectWeightedAction(anWeights, 16, pUnit2);
 }
 
 // Weighted random action selector for Baal's throne-room fight (custom regs: stack params pGame/pUnit/nParam2..4, ESI=pUnit2=Baal). Builds a 16-entry weight table seeded with base action weights, boosting the "act" entry by (100-Baal's life pct) plus a difficulty-dependent base (125 on Normal else 100), and adjusting entries based on the flags nParam2 (wave count <2), nParam3, sHasPowerfulSkill, and nParam4. Sums total weight, draws a roll from pUnit2->sSeed (power-of-two fast path uses mask, else modulo), advancing the seed LCG, then walks the table accumulating weights and returns the index of the first bucket exceeding the roll (defaults to 1 if none). Return value is the chosen Baal action/skill index; no other side effects besides advancing Baal's seed.
@@ -394,27 +374,7 @@ static int32_t __stdcall sThroneRoomChooseAction(::SGAMEDATA * pGame, D2UnitStrc
       anWeights[5] = 0x3c;
     }
 
-    int nTotalWeight = 0;
-    int* pWeight = anWeights;
-    for (int i = 0; i < 16; i++) {
-      nTotalWeight += *pWeight;
-      pWeight++;
-    }
-
-    int nRandRoll = D2_SeedRollLimited(&pUnit2->sSeed, nTotalWeight);
-
-    int nWeightAccum = 0;
-    pWeight = anWeights;
-    for (int i = 0; i < 16; i++) {
-      nWeightAccum += *pWeight;
-      if (nRandRoll < nWeightAccum) {
-        return i;
-      }
-
-      pWeight++;
-    }
-
-    return 1;
+    return sSelectWeightedAction(anWeights, 16, pUnit2);
 }
 
 // Baal AI decision: builds a 16-entry weight table for Baal's possible actions and returns the chosen action index via weighted RNG roll. Initializes base weights (skills, summons, teleport, etc.), with difficulty adjustment (normal lowers some), distance-to-target tweaks (GetDistance: >0x23 and >0x19 thresholds shift melee/ranged weights), a life-based weight (anWeights[1] = base + (100 - target life%)), and context flags (nParam2 phase count, nParam6, level-difficulty scaling, sHasPowerfulSkill, nParam3/4/5). Sums all weights, rolls target's seed modulo total (power-of-two fast path), then walks the table accumulating until the roll is exceeded and returns that index (fallback 1).
@@ -489,27 +449,7 @@ static int32_t __stdcall sSelectActionWeighted(::SGAMEDATA * pGame, D2AiGeneralS
       anWeights[7] = 0;
     }
 
-    int nTotalWeight = 0;
-    int* pWeight = anWeights;
-    for (int i = 0; i < 16; i++) {
-      nTotalWeight += *pWeight;
-      pWeight++;
-    }
-
-    int nRandRoll = D2_SeedRollLimited(&pUnit2->sSeed, nTotalWeight);
-
-    int nWeightAccum = 0;
-    pWeight = anWeights;
-    for (int i = 0; i < 16; i++) {
-      nWeightAccum += *pWeight;
-      if (nRandRoll < nWeightAccum) {
-        return i;
-      }
-
-      pWeight++;
-    }
-
-    return 1;
+    return sSelectWeightedAction(anWeights, 16, pUnit2);
 }
 
 using ::D2Common::Units::GetTypeInline;
@@ -980,6 +920,5 @@ void __fastcall ThinkBaalCrabClone(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Ai
     UNIT::SUnitDmg::KillMonster(pGame, pUnit, nullptr, 1);
 }
 
-static void * keep_005fc130 = (0 ? (sSelectWeightedAction(*(int * *)0, *(int32_t *)0, *(D2UnitStrc * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Game::Monster::AI::Baal
