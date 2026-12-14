@@ -358,14 +358,6 @@ uint32_t __fastcall StepAndCreateTrailEffects(D2UnitStrc * pUnit) {
     return (uint32_t)!bPathAdvanced;
 }
 
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_5(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlagsEx >> 5 & 1;
-}
-
 // Per-frame client-side unit update dispatcher. Skips units with a pending-removal flag and sends packet 0x4B if flagged. For valid units: removes timed-out stat lists, updates particle position and overlay animations, then dispatches to the per-type frame handler (player mode, monster nameplate, object, missile, or item animation). After dispatch, resolves the unit via client/server hash table and flushes its incoming packet buffer.
 // 1.14d mac: 00127b18
 void __fastcall UpdateUnitFrame(D2UnitStrc * pDynamicPath) {
@@ -413,7 +405,7 @@ void __fastcall UpdateUnitFrame(D2UnitStrc * pDynamicPath) {
         GAME::SCmd::ProcessIncomingPacketBuffer(pPlayerUnit_lcl);
       }
     } else {
-      if (FlagBit_D2UnitStrc_eUnitFlagsEx_5(pDynamicPath)) {
+      if (D2Common::Units::CheckFlagWithMask(pDynamicPath, 0x20)) {
         GAME::Msg::D2GSSendIntInt(0x4b, !pDynamicPath ? UNIT_COUNT : UnitGetType(pDynamicPath), !pDynamicPath ? -1 : UnitGetId(pDynamicPath));
         pDynamicPath->eUnitFlags &= -8388609;
         pDynamicPath->eUnitFlagsEx &= -33;
