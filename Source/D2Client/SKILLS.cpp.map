@@ -55,46 +55,6 @@
       ]
     },
     {
-      "name": "CltDoFuncDualMissileAtCoords",
-      "address": "004f1f20",
-      "lines": [
-        {
-          "line": 1,
-          "address": "004f1f20"
-        }
-      ],
-      "namespace": "D2Client::SKILLS",
-      "calledFunctions": [
-        "CltDoFuncDualMissileAtCoords",
-        "GetCooordinates",
-        "memset",
-        "CreateMissile",
-        "SetTargetX"
-      ],
-      "usedTypes": [
-        "D2SkillArgStrc",
-        "D2SkillsTxt",
-        "D2UnitStrc",
-        "eD2Skills",
-        "int32_t"
-      ],
-      "dh": "3a60e526",
-      "paramStorage": [
-        [
-          "pUnit",
-          "ECX:4"
-        ],
-        [
-          "eSkill",
-          "EDX:4"
-        ],
-        [
-          "nSkillLvl",
-          "Stack[0x4]:4"
-        ]
-      ]
-    },
-    {
       "name": "CltStFuncCheckTargetIsMonsterOrPlayer",
       "address": "004f2870",
       "lines": [

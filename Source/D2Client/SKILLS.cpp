@@ -124,51 +124,6 @@ BOOL __fastcall CltDoFuncBaalCorpseExplosion(D2UnitStrc * pUnit, eD2Skills eSkil
     return 1;
 }
 
-// Client skill do-function: resolves the cast target coordinates then fires two missiles defined by SkillsTxt cltmissilea and cltmissileb at those coordinates. For the second missile, if it spawns successfully, seeds its targetX with the caster's nInitSeed (used for synchronized randomness). Returns TRUE on success, FALSE if coords or skill entry are invalid.
-// 1.14d mac: 0008a4cc
-BOOL __fastcall CltDoFuncDualMissileAtCoords(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    D2SkillArgStrc sSkillArg;
-    int nCoordY;
-    int nCoordX;
-    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
-    if (!pSkillTxt) {
-      return 0;
-    }
-
-    BOOL bGotCoords = Skills::GetCooordinates(pUnit, &nCoordX, &nCoordY);
-    if (!bGotCoords) {
-      return 0;
-    }
-
-    memset(&sSkillArg, 0, sizeof(sSkillArg));
-    sSkillArg.nFlags = 1;
-    sSkillArg.pOwner = pUnit;
-    sSkillArg.nX = nCoordX;
-    sSkillArg.nY = nCoordY;
-    sSkillArg.eSkillNo = eSkill;
-    sSkillArg.nSkillLevel = nSkillLvl;
-    if (pSkillTxt->cltmissile[1] >= 0) {
-      if ((int)(eMissilesId)pSkillTxt->cltmissile[1] < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize) {
-        sSkillArg.nMissileTxtNo = (eMissilesId)pSkillTxt->cltmissile[1];
-        UNIT::Missile::CreateMissile(&sSkillArg);
-      }
-    }
-    if (pSkillTxt->cltmissile[2] < 0) {
-      return 1;
-    }
-    if ((int)(eMissilesId)pSkillTxt->cltmissile[2] >= D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize) {
-      return 1;
-    }
-
-    sSkillArg.nMissileTxtNo = (eMissilesId)pSkillTxt->cltmissile[2];
-    D2UnitStrc* pUnit_00 = UNIT::Missile::CreateMissile(&sSkillArg);
-    if (pUnit_00) {
-      D2Common::Units::Missile::SetTargetX(pUnit_00, pUnit->nInitSeed);
-    }
-
-    return 1;
-}
-
 // 1.14d mac: 000865e3
 BOOL __fastcall CltStFuncCheckTargetIsMonsterOrPlayer(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2UnitStrc* pTargetUnit = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
