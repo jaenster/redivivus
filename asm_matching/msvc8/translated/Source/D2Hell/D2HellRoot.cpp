@@ -426,9 +426,10 @@ void __stdcall FaultTerminateCurrentProcess() {
 #endif
 
 #if defined(_WIN32) || !D2_MAC_CARBON
-void __fastcall FaultShowErrorAndTerminate(LPCSTR szText) {
-    /* UINT uType for MessageBoxA */ /* LPCSTR lpCaption for MessageBoxA */ /* LPCSTR lpText for MessageBoxA */ /* HWND hWnd for MessageBoxA */ MessageBoxA((HWND)0x0, szText, "Diablo 2.EXE", 0x2010);
+int __fastcall FaultShowErrorAndTerminate(LPCSTR szText) {
+    /* UINT uType for MessageBoxA */ /* LPCSTR lpCaption for MessageBoxA */ /* LPCSTR lpText for MessageBoxA */ /* HWND hWnd for MessageBoxA */ MessageBoxA((HWND)0x0, szText, lpCaption_006cc848, 0x2010);
     FaultTerminateCurrentProcess();
+    return 0;
 }
 #endif
 
