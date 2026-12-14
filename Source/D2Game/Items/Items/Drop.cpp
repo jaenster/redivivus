@@ -3270,7 +3270,6 @@ void __fastcall GiveGoldOrDrop(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t 
     UNIT::Party::ChangeGoldForPlayer(pUnit, UNITSTAT_gold, nGoldAmount);
 }
 
-static void * keep_00557a70 = (0 ? (sRollVariantGraphic(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
 static void * keep_00558b40 = (0 ? (FreeGroundItem(*(::SGAMEDATA * *)0, *(D2UnitStrc * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Game::ITEMS::Items::Drop
