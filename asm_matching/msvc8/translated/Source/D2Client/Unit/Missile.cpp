@@ -8045,6 +8045,4 @@ void __fastcall CltDoFuncHurricane(D2UnitStrc * pUnit) {
     CltDoFuncBasicMissile(pUnit);
 }
 
-static void * keep_004cd290 = (0 ? (UpdateHfSpiritSpeed(*(D2UnitStrc * *)0, *(int32_t *)0), (void *)0) : (void *)0);
-
 }}} // namespace D2Client::UNIT::Missile
