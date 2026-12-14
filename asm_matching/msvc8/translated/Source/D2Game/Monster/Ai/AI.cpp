@@ -1014,8 +1014,8 @@ void __fastcall ThinkGoatman(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamS
 // 1.14d mac: 0028ef46
 D2UnitStrc * __fastcall FindFallenForRevival(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pCandidate, D2AiCorpseScanStrc * pScan) {
     if (pUnit != pCandidate && GetTypeInline(pCandidate) == UNIT_MONSTER) {
-      int32_t nBaseId = D2Common::DATATBLS::MonsterTbls::MonStatsGetBaseId(pCandidate);
-      if (nBaseId >= 0 && nBaseId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize && (nBaseId == 0x13 || nBaseId == 0x3a)
+      int32_t nBaseId = D2Common::DATATBLS::MonsterTbls::ValidateClassIdInline(D2Common::DATATBLS::MonsterTbls::MonStatsGetBaseId(pCandidate));
+      if ((nBaseId == 0x13 || nBaseId == 0x3a)
         && !D2Common::Stats::StatsEx::StatsGetAlignment(pCandidate) && FlagBit_D2UnitStrc_eUnitFlags_1(pCandidate)
         && !D2Common::DATATBLS::ItemStats::StatesHasUdeadFlagState(pCandidate) && GetAnimModeInline(pCandidate) == Kick
         && !D2Common::DATATBLS::ItemStats::StatesHasHideFlagState(pCandidate)) {
