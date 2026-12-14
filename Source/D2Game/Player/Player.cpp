@@ -249,22 +249,25 @@ static uint32_t __stdcall sPlaceItemInBelt(::SGAMEDATA * pGame, int32_t bAutoPla
     BOOL bBeltPlaced;
     int32_t dwGUID;
     int32_t* pnBeltSlot;
+    DWORD nItemGUID;
     if (!pUnit2) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd8);
       exit(-1);
-    } else {
-      DWORD nItemGUID;
-      if (!pUnit) {
-        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd9);
-        exit(-1);
-      }
+    }
+    if (!pUnit) {
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd9);
+      exit(-1);
+    }
 
+    if (pUnit2) {
       nItemGUID = UnitGetId(pUnit2);
       pnBeltSlot = &bAutoPlace;
       dwGUID = bAutoPlace;
       bBeltPlaced = ITEMS::ItemMode::TryPlaceInBelt(pGame, pUnit, nItemGUID, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit2), dwGUID, pnBeltSlot);
       return (uint32_t)(bBeltPlaced != 0);
     }
+
+    return 0;
 }
 
 static D2UnitStrc * __stdcall sCreateStartItemUnit(::SGAMEDATA * pGame, int32_t nItemIndex, int32_t nItemClassId, D2CharStatsTxt * pTemplateTxt, D2UnitStrc * pUnit) {
