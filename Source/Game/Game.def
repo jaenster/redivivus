@@ -1,0 +1,34 @@
+; Game.exe's exports: the 1.14d export table, by name and ordinal.
+;
+; The names are those of the original's public interface: the members of
+; Battle.net's BNGatewayAccess class, the Storm error callback added in
+; 1.14d (SErr.h) and the initial window rectangle. The tree defines the
+; gateway members as free functions and the callback in its Storm
+; namespace, so each entry names its compiled definition after "=". The
+; ordinals are the linker's own, in name order.
+NAME Game.exe
+EXPORTS
+    ??4BNGatewayAccess@@QAEAAV0@ABV0@@Z=?operator_@BNGatewayAccess@D2Client@@YIPAUD2BNetGatewayAccessStr@@PAU3@H0@Z @1
+    ?CurGateway@BNGatewayAccess@@QAGHXZ=?CurGateway@BNGatewayAccess@D2Client@@YGHPAUD2BNetGatewayAccessStr@@@Z @2
+    ?DNS@BNGatewayAccess@@QAGPBDH@Z=?DNS@BNGatewayAccess@Bnclient@@YGPADPAUD2BNetGatewayAccessStr@@H@Z @3
+    ?FindKey@BNGatewayAccess@@AAEPADPADPBD@Z=?FindKey@BNGatewayAccess@Bnclient@@YIPADPAUD2BNetGatewayAccessStr@@HPAD1@Z @4
+    ?FindSection@BNGatewayAccess@@AAEPADPADPBD@Z=?FindSection@BNGatewayAccess@Bnclient@@YIPADPAUD2BNetGatewayAccessStr@@HPAD1@Z @5
+    ?GMT@BNGatewayAccess@@QAGHH@Z=?GMT@BNGatewayAccess@Bnclient@@YGHPAUD2BNetGatewayAccessStr@@H@Z @6
+    ?GetBattlenetGatewayList@BNGatewayAccess@@AAEXXZ=?GetBattlenetGatewayList@BNGatewayAccess@Bnclient@@YIXPAUD2BNetGatewayAccessStr@@@Z @7
+    ?GetBattlenetRealmsList@BNGatewayAccess@@AAEXXZ=?GetBattlenetRealmsList@BNGatewayAccess@Bnclient@@YIXPAUD2BNetGatewayAccessStr@@@Z @8
+    ?GetGatewayList@BNGatewayAccess@@AAEXPBD@Z=?GetGatewayList@BNGatewayAccess@Bnclient@@YIXPAUD2BNetGatewayAccessStr@@HPAD@Z @9
+    ?GetSystemTimeZone@BNGatewayAccess@@AAEHXZ=?GetSystemTimeZone@BNGatewayAccess@Bnclient@@YIHPAUD2BNetGatewayAccessStr@@H@Z @10
+    ?Load@BNGatewayAccess@@QAGXXZ=?Load@BNGatewayAccess@Bnclient@@YGXPAUD2BNetGatewayAccessStr@@@Z @11
+    ?Name@BNGatewayAccess@@QAGPBDH@Z=?Name@BNGatewayAccess@Bnclient@@YGPADPAUD2BNetGatewayAccessStr@@H@Z @12
+    ?Nth@BNGatewayAccess@@AAEPBDH@Z=?Nth@BNGatewayAccess@Bnclient@@YIPADPAUD2BNetGatewayAccessStr@@HH@Z @13
+    ?NumGateways@BNGatewayAccess@@QAGHXZ=?NumGateways@BNGatewayAccess@D2Client@@YGHPAUD2BNetGatewayAccessStr@@@Z @14
+    ?PickClosestZone@BNGatewayAccess@@AAEXH@Z=?PickClosestZone@BNGatewayAccess@Bnclient@@YIXPAUD2BNetGatewayAccessStr@@HH@Z @15
+    ?Realm@BNGatewayAccess@@QAGPBDH@Z=?Realm@BNGatewayAccess@Bnclient@@YGPADPAUD2BNetGatewayAccessStr@@H@Z @16
+    ?SErrSetBlizzardErrorFunction@@YIXP6IXPBD0QAPBDII_N@Z@Z=?SErrSetBlizzardErrorFunction@SErr@Source@Storm@@YIXP6IXPAD0PAPADII_N@Z@Z @17
+    ?SaveAndUnload@BNGatewayAccess@@QAGXXZ=?SaveAndUnload@BNGatewayAccess@Bnclient@@YGXPAUD2BNetGatewayAccessStr@@@Z @18
+    ?SetCurGateway@BNGatewayAccess@@QAGXH@Z=?SetCurGateway@BNGatewayAccess@Bnclient@@YGXPAUD2BNetGatewayAccessStr@@H@Z @19
+    ?SkipEOL@BNGatewayAccess@@AAEPADPAD0@Z=?SkipEOL@BNGatewayAccess@Bnclient@@YIPADPAUD2BNetGatewayAccessStr@@HPAD1@Z @20
+    ?SkipToEOL@BNGatewayAccess@@AAEPADPAD0@Z=?SkipToEOL@BNGatewayAccess@Bnclient@@YIPADPAUD2BNetGatewayAccessStr@@HPAD1@Z @21
+    ?UpdateGatewaysFromIni@BNGatewayAccess@@QAGXPAD@Z=?UpdateGatewaysFromIni@BNGatewayAccess@Bnclient@@YGXPAUD2BNetGatewayAccessStr@@PAD@Z @22
+    ?WriteDefaultGatewayList@BNGatewayAccess@@AAEXXZ=?WriteDefaultGatewayList@BNGatewayAccess@Bnclient@@YIXPAD@Z @23
+    ?rInitialWindowRect@@3UtagRECT@@A @24 DATA
