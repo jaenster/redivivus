@@ -301,9 +301,9 @@ uintptr_t __fastcall RemoveNode(StormLinkedListStrc * pThis, int, StormLinkStrc 
 #if !D2_MAC_CARBON
 // NOTE: Callee-saved register params inferred (medium confidence): param_esi (ESI): LPOVERLAPPED, param_edi (EDI): LPOVERLAPPED, param_ebx (EBX): LPOVERLAPPED
 // @sourcefile SOURCE\D2HELL\Src\Archive.cpp
-// codegen-chosen: the heap-record list's accessors as forced-inline helpers, the shape the original's list
+// codegen-chosen: the heap-record list's accessors as inline helpers, the shape the original's list
 // template expands to; the list is built and torn down by hand because the tree compiles with /EHsc
-static D2_FORCEINLINE void ARCHIVE_UnlinkLink(StormLinkStrc* pLink) {
+static inline void ARCHIVE_UnlinkLink(StormLinkStrc* pLink) {
     if (pLink->pPrevLink) {
       *(StormLinkStrc**)D2_StormNextLink(pLink, -1) = pLink->pPrevLink;
       pLink->pPrevLink->pNext = pLink->pNext;
@@ -312,15 +312,15 @@ static D2_FORCEINLINE void ARCHIVE_UnlinkLink(StormLinkStrc* pLink) {
     }
 }
 
-static D2_FORCEINLINE TALLOCREC* ARCHIVE_HeadRec(StormLinkedListStrc* pList) {
+static inline TALLOCREC* ARCHIVE_HeadRec(StormLinkedListStrc* pList) {
     return pList->head.pNext <= 0 ? 0 : (TALLOCREC*)pList->head.pNext;
 }
 
-static D2_FORCEINLINE TALLOCREC* ARCHIVE_NextRec(TALLOCREC* pRec) {
+static inline TALLOCREC* ARCHIVE_NextRec(TALLOCREC* pRec) {
     return pRec->m_link.m_next <= 0 ? 0 : (TALLOCREC*)pRec->m_link.m_next;
 }
 
-static D2_FORCEINLINE void ARCHIVE_LinkRecToHead(StormLinkedListStrc* pList, TALLOCREC* pRec) {
+static inline void ARCHIVE_LinkRecToHead(StormLinkedListStrc* pList, TALLOCREC* pRec) {
     StormLinkStrc* pLink = (StormLinkStrc*)&pRec->m_link;
     ARCHIVE_UnlinkLink(pLink);
     pLink->pPrevLink = &pList->head;
