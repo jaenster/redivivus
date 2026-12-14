@@ -1514,7 +1514,9 @@ uint32_t __stdcall CheckIfItemHasDurability(D2UnitStrc * pUnit) {
     return 0;
 }
 
-uint8_t __stdcall GetGemSockets(uint32_t nItemClassId) {
+// The byte, or 0 without a record. GetMaxSockCount expands it; 00629990 is the out-of-line
+// copy, unreferenced in 1.14d.
+inline uint8_t __stdcall GetGemSockets(uint32_t nItemClassId) {
     D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::ItemsGetLine(nItemClassId);
     if (!pItemsTxt) {
       return 0;
@@ -3005,15 +3007,6 @@ D2_INLINE int32_t __stdcall GetTxtItemTypesStaffmods(D2UnitStrc * pUnit) {
     return CLASS_COUNT;
 }
 
-// GetGemSockets as its callers inlined it: the byte, or 0 without a record.
-static inline uint8_t GetGemSocketsInline(int nClassId) {
-    D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::ItemsGetLine(nClassId);
-    if (!pItemsTxt) {
-        return 0;
-    }
-    return pItemsTxt->bGemSockets;
-}
-
 // 1.14d mac: 00174179
 uint8_t __stdcall GetMaxSockCount(D2UnitStrc * pUnit) {
     if (pUnit && UnitGetType(pUnit) == UNIT_ITEM) {
@@ -3023,7 +3016,7 @@ uint8_t __stdcall GetMaxSockCount(D2UnitStrc * pUnit) {
         return 0;
       }
 
-      int nMaxSockets = GetGemSocketsInline(UnitGetClass(pUnit));
+      int nMaxSockets = GetGemSockets(UnitGetClass(pUnit));
       int nLevel = GetItemDataItemLevel(pUnit);
       int nLvlMaxSock;
       if (nLevel <= 25) {
