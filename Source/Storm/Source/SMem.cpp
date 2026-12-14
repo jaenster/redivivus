@@ -323,7 +323,7 @@ static BOOL CheckValidBlock(void * pObject, int32_t bReportError, char * szSourc
 }
 
 // The free bin a block of nSize bytes (EAX) goes in: one per 32 bytes, the last for everything larger. Nothing in 1.14d calls it.
-static uint32_t FreeBinIndex(uint32_t nSize) {
+static inline uint32_t FreeBinIndex(uint32_t nSize) {
     uint32_t nBinIndex = nSize >> 5;
     if (nBinIndex >= 8) {
       nBinIndex = 8;
@@ -405,10 +405,7 @@ static void FreeHeapBlock(D2FogHeapBlockHdrStrc * pwBlock, D2FogHeapDescStrc * n
     } else {
       uint32_t uBinIndex;
       pBlockEnd->byFlags |= 0x10;
-      uBinIndex = (uint32_t)(pwBlock->wBlockSize >> 5);
-      if (uBinIndex >= 8) {
-        uBinIndex = 8;
-      }
+      uBinIndex = FreeBinIndex(pwBlock->wBlockSize);
 
       pwBlock->uLink.pNextFree = nHeap->aFreeBins[uBinIndex];
 #if D2_ARCH_X64 || D2_ARCH_ARM64
@@ -502,12 +499,9 @@ static void __stdcall CoalesceFreeBlocks(int * pnFreeTotal, D2FogHeapDescStrc * 
       uint16_t* pFreeBlock;
       pFreeBlock = (uint16_t*)((intptr_t)&pBlock->wBlockSize + nUsedSizeSnap);
       *pFreeBlock = (short int)nFreeSize;
-      nFreeSize = (uint32_t)(uint16_t)nFreeSize >> 5;
       *(uint8_t*)(pFreeBlock + 1) = 0;
       ((D2FogHeapBlockHdrStrc*)pFreeBlock)->byFlags = 2;
-      if (nFreeSize >= 8) {
-        nFreeSize = 8;
-      }
+      nFreeSize = FreeBinIndex((uint16_t)nFreeSize);
 
       *(D2SMemLink*)(pFreeBlock + 2) = pHeap->aFreeBins[nFreeSize];
 #if D2_ARCH_X64 || D2_ARCH_ARM64
@@ -583,10 +577,7 @@ static void CombineFreeBlocks(D2FogHeapDescStrc * pHeap) {
             continue;
           }
 
-          uint32_t nBinIndex = nPrevSize >> 5;
-          if (nBinIndex >= 8) {
-            nBinIndex = 8;
-          }
+          uint32_t nBinIndex = FreeBinIndex(nPrevSize);
 
 #if D2_ARCH_X64 || D2_ARCH_ARM64
           *ppBinTails[nBinIndex] = SMEM_LinkFromBlock(pHeap, pPrevFree);
@@ -601,10 +592,7 @@ static void CombineFreeBlocks(D2FogHeapDescStrc * pHeap) {
     }
 
     if (pPrevFree) {
-      uint32_t nBinIndex = *pPrevFree >> 5;
-      if (nBinIndex >= 8) {
-        nBinIndex = 8;
-      }
+      uint32_t nBinIndex = FreeBinIndex(*pPrevFree);
 
 #if D2_ARCH_X64 || D2_ARCH_ARM64
       *ppBinTails[nBinIndex] = SMEM_LinkFromBlock(pHeap, pPrevFree);
@@ -1630,6 +1618,5 @@ void * __stdcall SMemReAlloc(void * pBlock, uint32_t nSize, char * szSourceFile,
 }
 
 static void * keep_00411660 = (0 ? (HeapHashFromBlock(*(D2FogHeapBlockHdrStrc * *)0), (void *)0) : (void *)0);
-static void * keep_004119a0 = (0 ? (FreeBinIndex(*(uint32_t *)0), (void *)0) : (void *)0);
 
 } // namespace Storm::Source::SMem
