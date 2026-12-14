@@ -930,22 +930,6 @@ BOOL __fastcall DrawWallTile(D2TileLibraryEntryStrc * pTile, int32_t nPosX, int3
     return bAnyDrawn;
 }
 
-void __fastcall DrawGroundTile(D2TileLibraryEntryStrc * pTile, D2GfxLightExStrc * pLight, int32_t nPosX, int32_t nPosY, int32_t nWorldXpos, int32_t nWorldYpos, BYTE nAlpha, int32_t nScreenPanels, void * pTileData) {
-    if (D2CMP::SRC::SpriteCache::AllocEntry(pTile, 1, 0)) {
-      nPosX -= 0x50;
-      switch (nScreenPanels) {
-        case 1:
-          nPosX -= RENDERER_nWindowWidth / 4;
-          break;
-        case 2:
-          nPosX += RENDERER_nWindowWidth / 4;
-          break;
-      }
-
-      D2GfxRendereInitFunctionsStrc->nfpDrawGroundTile(pTile, nPosX, nPosY, pLight);
-    }
-}
-
 BOOL __fastcall ActivateWindow2() {
     return 0;
 }

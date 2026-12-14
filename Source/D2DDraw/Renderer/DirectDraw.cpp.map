@@ -1087,65 +1087,6 @@
       ]
     },
     {
-      "name": "DrawGroundTile",
-      "address": "005132c0",
-      "lines": [
-        {
-          "line": 1,
-          "address": "005132c0"
-        }
-      ],
-      "namespace": "D2DDraw::Renderer::DirectDraw",
-      "calledFunctions": [
-        "DrawGroundTile",
-        "AllocEntry"
-      ],
-      "usedTypes": [
-        "D2GfxLightExStrc",
-        "D2TileLibraryEntryStrc",
-        "int32_t"
-      ],
-      "dh": "1c0b9a15",
-      "paramStorage": [
-        [
-          "pTile",
-          "ECX:4"
-        ],
-        [
-          "pLight",
-          "EDX:4"
-        ],
-        [
-          "nPosX",
-          "Stack[0x4]:4"
-        ],
-        [
-          "nPosY",
-          "Stack[0x8]:4"
-        ],
-        [
-          "nWorldXpos",
-          "Stack[0xc]:4"
-        ],
-        [
-          "nWorldYpos",
-          "Stack[0x10]:4"
-        ],
-        [
-          "nAlpha",
-          "Stack[0x14]:1"
-        ],
-        [
-          "nScreenPanels",
-          "Stack[0x18]:4"
-        ],
-        [
-          "pTileData",
-          "Stack[0x1c]:4"
-        ]
-      ]
-    },
-    {
       "name": "ActivateWindow2",
       "address": "00513b80",
       "lines": [

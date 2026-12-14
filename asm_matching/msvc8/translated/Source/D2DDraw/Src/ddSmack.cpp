@@ -45,6 +45,22 @@ static uint32_t g_bBinkDDrawVideoQuitRequested = 0; D2_STATIC_GUARD(g_bBinkDDraw
 
 namespace D2DDraw { namespace Renderer { namespace DirectDraw {
 
+void __fastcall DrawGroundTile(D2TileLibraryEntryStrc * pTile, D2GfxLightExStrc * pLight, int32_t nPosX, int32_t nPosY, int32_t nWorldXpos, int32_t nWorldYpos, BYTE nAlpha, int32_t nScreenPanels, void * pTileData) {
+    if (D2CMP::SRC::SpriteCache::AllocEntry(pTile, 1, 0)) {
+      nPosX -= 0x50;
+      switch (nScreenPanels) {
+        case 1:
+          nPosX -= RENDERER_nWindowWidth / 4;
+          break;
+        case 2:
+          nPosX += RENDERER_nWindowWidth / 4;
+          break;
+      }
+
+      D2GfxRendereInitFunctionsStrc->nfpDrawGroundTile(pTile, nPosX, nPosY, pLight);
+    }
+}
+
 // @sourcefile .\Src\ddSmack.cpp
 void __fastcall CloseSmacker(D2SmackerContextStrc * pContext) {
     if (gpSmackerImageBuffer) {
