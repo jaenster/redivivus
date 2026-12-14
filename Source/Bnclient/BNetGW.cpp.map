@@ -711,43 +711,6 @@
           "Stack[0x4]:1"
         ]
       ]
-    },
-    {
-      "name": "GetCallbacks",
-      "address": "00518c00",
-      "lines": [
-        {
-          "line": 1,
-          "address": "00518c00"
-        }
-      ],
-      "namespace": "Bnclient",
-      "calledFunctions": [
-        "GetCallbacks",
-        "Init"
-      ],
-      "usedTypes": [
-        "D2BNetClientCallbacksStrc"
-      ],
-      "dh": "c74b1799"
-    },
-    {
-      "name": "GetCallbackTable",
-      "address": "00518c10",
-      "lines": [
-        {
-          "line": 1,
-          "address": "00518c10"
-        }
-      ],
-      "namespace": "Bnclient",
-      "calledFunctions": [
-        "GetCallbackTable"
-      ],
-      "usedTypes": [
-        "D2BNetClientCallbacksStrc"
-      ],
-      "dh": "a4e5874c"
     }
   ]
 }
