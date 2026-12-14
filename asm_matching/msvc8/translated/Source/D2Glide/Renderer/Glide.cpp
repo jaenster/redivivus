@@ -1005,15 +1005,6 @@ void __fastcall SetPerspectiveMode(uint32_t bCompactLineSpacingMode) {
     gbGlidePerspectiveMode = bCompactLineSpacingMode;
 }
 
-void __fastcall DrawSolidSquare(POINT * pPoint, BYTE nSize, int32_t nPaletteIndex) {
-    tagRECT rcSquare;
-    if (nSize) {
-      nSize--;
-      /* int yBottom for SetRect */ /* int xRight for SetRect */ /* int yTop for SetRect */ /* int xLeft for SetRect */ /* LPRECT lprc for SetRect */ SetRect(&rcSquare, pPoint->x - nSize, pPoint->y - nSize, pPoint->x + 1 + nSize, pPoint->y + 1 + nSize);
-      Glide::DrawSolidRectEx(rcSquare.left, rcSquare.top, rcSquare.right, rcSquare.bottom, (uint8_t)nPaletteIndex, 5);
-    }
-}
-
 void __fastcall ClearScreen(BOOL bPartial) {
     (*GLIDEDLL_grBufferClear_12)(0, '\0', 0);
 }

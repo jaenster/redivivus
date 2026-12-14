@@ -198,42 +198,6 @@
       ]
     },
     {
-      "name": "DrawSolidSquare",
-      "address": "0050c630",
-      "lines": [
-        {
-          "line": 1,
-          "address": "0050c630"
-        }
-      ],
-      "namespace": "D2Glide::Renderer::Glide",
-      "calledFunctions": [
-        "DrawSolidSquare",
-        "DrawSolidRectEx"
-      ],
-      "usedTypes": [
-        "POINT",
-        "int32_t",
-        "tagRECT",
-        "uint32_t"
-      ],
-      "dh": "b2b76916",
-      "paramStorage": [
-        [
-          "pPoint",
-          "ECX:4"
-        ],
-        [
-          "nSize",
-          "DL:1"
-        ],
-        [
-          "nPaletteIndex",
-          "Stack[0x4]:4"
-        ]
-      ]
-    },
-    {
       "name": "ClearScreen",
       "address": "0050c680",
       "lines": [
