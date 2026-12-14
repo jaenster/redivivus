@@ -307,10 +307,12 @@ static uint32_t sCanInterruptSkill(D2UnitStrc * pUnit) {
     return 1;
 }
 
+#ifdef REDIVIVUS_DEV
 // Extern entry for hand-written callers: sCanInterruptSkill itself keeps its unit's linkage.
 uint32_t UNITMODE_CanInterruptSkill_Extern(D2UnitStrc * pUnit) {
     return ::D2Client::UNIT::UnitMode::sCanInterruptSkill(pUnit);
 }
+#endif
 
 // 1.14d mac: 001279ca
 BOOL __fastcall HandleMessage(int32_t nMessageType, D2UnitStrc * pUnit, D2ServerMessageHandleStrc * pMessage, int32_t eNeutralMode) {
