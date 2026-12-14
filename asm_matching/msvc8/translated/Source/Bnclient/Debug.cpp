@@ -29,8 +29,4 @@ void __fastcall SetLoggingFlag(D2IniConfigStrc * nLoggingFlag) {
     g_nDebugLoggingFlag = nLoggingFlag;
 }
 
-void BnclientDebugTrace3(char * str, ...) {
-
-}
-
 }} // namespace Bnclient::Debug

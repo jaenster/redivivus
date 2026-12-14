@@ -26,6 +26,21 @@
       ]
     },
     {
+      "name": "BnclientDebugTrace3",
+      "address": "0051a480",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0051a480"
+        }
+      ],
+      "namespace": "Bnclient::Debug",
+      "calledFunctions": [
+        "BnclientDebugTrace3"
+      ],
+      "dh": "a863fce5"
+    },
+    {
       "name": "SendClientId2",
       "address": "0051a490",
       "lines": [
