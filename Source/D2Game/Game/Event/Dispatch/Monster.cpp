@@ -111,29 +111,6 @@
 
 namespace D2Game::GAME::Event::Dispatch::Monster {
 
-// 1.14d mac: 001db978
-void __fastcall MonmodeUpdateHoverTextExpiry(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nArg1, int32_t nArg2) {
-    if (!pUnit) {
-      return;
-    }
-
-    D2HoverTextStrc* pHover = pUnit->pHoverText;
-    if (!pHover) {
-      return;
-    }
-
-    uint32_t nExpireFrame = D2Common::Chat::GetExpireFrame(pHover);
-    if (nExpireFrame <= (uint32_t)pGame->dwGameFrame) {
-      D2Common::Chat::Free(pGame->pMemoryPool, pHover);
-      pUnit->pHoverText = 0;
-      D2Common::Unit::RoomLinkUnitToUpdateList(pUnit);
-      pUnit->eUnitFlags |= UNITFLAG_HASTXTMSG;
-      return;
-    }
-
-    SetEvent(pGame, pUnit, 6, nExpireFrame, 0, 0);
-}
-
 // 1.14d mac: 001dbd60
 void __fastcall AiClearSwitchAiTargetParamsCallback(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nArg1, int32_t nArg2) {
     D2Game::Monster::MonsterAI::AiClearSwitchAiTargetParams(pUnit);
