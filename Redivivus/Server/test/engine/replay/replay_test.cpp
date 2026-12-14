@@ -32,6 +32,7 @@
 #include "Source/D2Common/Seed.h"
 #include "Source/D2Common/Stats/StatsEx.h"
 #include "Source/D2Common/Units/Units.h"
+#include "Source/D2Game/Game/CCmd.h"
 #include "Source/D2Game/Game/Clients.h"
 #include "Source/D2Game/Game/SCmd.h"
 #include "Source/D2Game/Game/Server.h"
@@ -41,6 +42,7 @@
 #include "Source/D2Game/Unit/PlayerList.h"
 #include "Source/D2Game/Quests/QUESTS.h"
 #include "Source/D2Headers/D2UnitAccess.h"
+#include "Source/D2Net/D2Net.h"
 #include "Source/Fog/Src/LogManager.h"
 #include "Redivivus/Server/test/engine/d2game_players/player_fixture.h"
 #include "Redivivus/Server/test/engine/engine_test.h"
@@ -560,6 +562,58 @@ TEST_CASE("replay: the serializer's layout agrees with 1.14d") {
             CHECK(S.pRecords[i].nSize == 0xF4);
         }
     }
+#endif
+}
+
+// The i686 layout the schema carries for reading a 32-bit log on another width (ReplayWidth.h):
+// the 1.14d offsets on every build, and on a 32-bit build the very layout the build itself has.
+TEST_CASE("replay: the schema's i686 layout is the 1.14d layout") {
+    const Replay::Schema & S = Replay::GeneratedSchema();
+    REQUIRE(S.nRoot >= 0);
+    const Replay::RecordDesc & G = S.pRecords[S.nRoot];
+    REQUIRE(G.pFields32 != nullptr);
+    auto Off32 = [&](const Replay::RecordDesc & R, const char * szField) -> int64_t {
+        for (uint32_t i = 0; i < R.nFields; i++) {
+            if (strcmp(R.pFields[i].szName, szField) == 0) {
+                return R.pFields32[i].nOffset;
+            }
+        }
+        return -1;
+    };
+    // The anchors of the serializer case above, read from the i686 layout on any build.
+    CHECK(G.nSize32 == 0x1DF4);
+    CHECK(Off32(G, "dwGameFrame") == 0xA8);
+    CHECK(Off32(G, "pUnitList") == 0x1120);
+    CHECK(Off32(G, "pAct") == 0xBC);
+    CHECK(Off32(G, "pClient") == 0x88);
+    for (uint32_t i = 0; i < S.nRecords; i++) {
+        if (strcmp(S.pRecords[i].szName, "D2UnitStrc") == 0) {
+            CHECK(S.pRecords[i].nSize32 == 0xF4);
+        }
+    }
+#if defined(__i386__)
+    uint32_t nDiffer = 0;
+    std::string sFirst;
+    for (uint32_t r = 0; r < S.nRecords; r++) {
+        const Replay::RecordDesc & R = S.pRecords[r];
+        if (R.nSize32 != R.nSize && sFirst.empty()) {
+            sFirst = std::string(R.szName) + " size";
+        }
+        nDiffer += R.nSize32 != R.nSize;
+        for (uint32_t i = 0; i < R.nFields; i++) {
+            const Replay::FieldDesc & f = R.pFields[i];
+            const Replay::FieldLayout32 & l = R.pFields32[i];
+            const bool bSame = l.nOffset == f.nOffset && l.nElemSize == f.nElemSize && l.nTargetElemSize == f.nTargetElemSize;
+            if (!bSame && sFirst.empty()) {
+                sFirst = std::string(R.szName) + "." + f.szName;
+            }
+            nDiffer += !bSame;
+        }
+    }
+    for (uint32_t t = 0; t < S.nTxt; t++) {
+        nDiffer += S.pTxt[t].nRowSize32 != S.pTxt[t].nRowSize;
+    }
+    CHECK_MESSAGE(nDiffer == 0, "first: " << sFirst);
 #endif
 }
 
@@ -1190,10 +1244,13 @@ void Count(std::map<std::string, Cause> & t, const std::string & sKey, uint32_t 
 // The game is restored from frame zero and every frame is replayed and compared, state and
 // outgoing packets, with no resync: a field that goes wrong stays wrong, and the first frame it
 // shows in is the finding. The frame is fed as SrvProcessAllGames runs it in single player
-// (dwStatsTick 0x400, then ServerGameLoop) and followed by the flush. A packet dequeued in game
-// (form 1 + mode 1) goes in as CCmd::ProcessClientMessage hands it on, minus the server's client
-// table lookup a restored game has no entry in: the client's dwTimeOut from the clock, then
-// HandleIncomingPacketAfterClientCheck on the bytes after the client ID.
+// (dwStatsTick 0x400, then ServerGameLoop) and followed by the flush. Each packet goes in where
+// HandleAnyIncomingPacket hands it on from the queue it was dequeued from, with the buffer as it
+// was dequeued: setup (form 1 + mode 0) to CCmd::ProcessClientMessageGameSetup, in game (mode 1)
+// to CCmd::ProcessClientMessage, system (mode 2) to ProcessClientMessageSystem. The restore puts
+// the client in the server's tables as the join does, so their lookups find the restored game.
+// A log written by a 32-bit recorder is widened to this build's layout when it is read
+// (ReplayWidth.h).
 // REDIVIVUS_ORIGINAL_REPLAY_FRAMES limits the frames; REDIVIVUS_ORIGINAL_REPLAY_REPORT names a file
 // for the full report (the mismatches by cause, the first frames in full).
 TEST_CASE("replay: a log recorded from the original Game.exe") {
@@ -1211,9 +1268,16 @@ TEST_CASE("replay: a log recorded from the original Game.exe") {
     p.tOptions.nMaxReport = 0xffffffffu;
     REQUIRE_MESSAGE(p.Open(szLog, &sError), sError);
     std::string sOut = "log " + std::string(szLog) + (p.Truncated() ? " (truncated)" : "") + "\n";
+    if (p.Widened()) {
+        sOut += p.Width().Text() + "\n";
+        MESSAGE(p.Width().Text());
+    }
     sOut += "callbacks: recorded '" + p.Header().Get(Replay::Game::kCallbackTableKey) + "', this build '" +
         Replay::Game::CallbackTableSlots() + "'\n";
 
+    // The restore points the client's ID at the restored game in D2Net's table (the join's
+    // AssignClientToToken); single player's ID 0 is D2Net's default token, put back at the end.
+    const uint32_t nDefaultToken = D2Net::Game::Server::QServerGetClientGameToken(0);
     Session s;
     s.pGame = EngineTest::CreateGame("replay-original", 0, true, 1);
     REQUIRE(s.pGame);
@@ -1226,6 +1290,11 @@ TEST_CASE("replay: a log recorded from the original Game.exe") {
     s.pClient = s.pGame->pClient;
     REQUIRE_MESSAGE(s.pClient, "the restored game has no client");
     const uint32_t nClientId = s.pClient->nClientNo;
+    {
+        ::SGAMEDATA * pFound = D2Game::GAME::Server::FindGameByClientId((int32_t)nClientId);
+        REQUIRE_MESSAGE(pFound == s.pGame, "the server does not find the restored game by the client ID " << nClientId);
+        D2Game::GAME::Server::Unlock(pFound);
+    }
 
     const Replay::FrameResult tZero = p.FrameZero(s.pGame, false);
     sOut += "frame zero against the recording: " + std::to_string(tZero.tState.nFields) + " fields differ" +
@@ -1242,12 +1311,14 @@ TEST_CASE("replay: a log recorded from the original Game.exe") {
         for (const Replay::PacketIn & pk : in.aPackets) {
             Replay::Player::SetShared(pk.aShared, aShared);
             memcpy(s.aReceive, pk.aBuffer, sizeof(s.aReceive));
-            if (pk.nForm == 2 && pk.nClientId == nClientId) {
-                s.pClient->dwTimeOut = Replay::Clock::TickCount();
-                D2UnitStrc * pUnit = Clients::ClientGetControlUnit(s.pClient, 0);
-                if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER) {
-                    D2Game::PLAYER::PlayerMsg::HandleIncomingPacketAfterClientCheck(s.pGame, pUnit, (char *)s.aReceive + 4, pk.nSize);
-                }
+            if (pk.nForm == 1) {
+                D2Game::GAME::CCmd::ProcessClientMessageGameSetup((D2GSClientMsgEnvelopeStrc *)s.aReceive, (int32_t)pk.nSize);
+                nPackets++;
+            } else if (pk.nForm == 2) {
+                D2Game::GAME::CCmd::ProcessClientMessage((char *)s.aReceive, pk.nSize);
+                nPackets++;
+            } else if (pk.nForm == 3) {
+                D2Game::GAME::Server::ProcessClientMessageSystem(s.aReceive, (int32_t)pk.nSize);
                 nPackets++;
             } else {
                 nSkipped++;
@@ -1325,6 +1396,7 @@ TEST_CASE("replay: a log recorded from the original Game.exe") {
     s.pClient = nullptr;
     const bool bClosed = EngineTest::CloseGame(s.pGame);
     s.pGame = nullptr;
+    D2Net::Game::Server::AssignClientToToken(0, nDefaultToken);
     CHECK(bClosed);
     CHECK_MESSAGE(tZero.Green(), "frame zero differs from the recording after the restore");
     CHECK_MESSAGE(nGreen == nFrames, "frames that differ from the recording: " << nFrames - nGreen);

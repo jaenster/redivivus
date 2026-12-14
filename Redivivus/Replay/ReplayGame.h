@@ -35,7 +35,9 @@ struct RestoreReport {
     std::string sError;
     RestoreResult tCore;
     uint32_t nPoolFields = 0;      // allocator fields pointed at the game's pool
-    uint32_t nClients = 0;         // clients put in the server's client tables
+    uint32_t nClients = 0;         // clients put in the server's client tables and D2Net's
+                                   // client-to-game table (single player's ID 0: D2Net's default
+                                   // token, which stays pointed at this game until changed)
     uint32_t nRoomTileProjects = 0;  // rooms whose tile projects were loaded again
     std::string Text() const;
 };

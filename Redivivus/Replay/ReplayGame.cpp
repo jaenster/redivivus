@@ -486,7 +486,12 @@ RestoreReport RestoreFrameZero(Player & tPlayer, ::SGAMEDATA * pGame, const Func
             rep.nPoolFields += PointPools(S, o.nRecord, aAddr[i] + (uintptr_t)e * S.pRecords[o.nRecord].nSize, pGame->pMemoryPool);
         }
     }
-    // The server's client tables by ID and by name (CreateClient's insertion, Clients.cpp).
+    // The server's client tables by ID and by name (CreateClient's insertion, Clients.cpp), and
+    // D2Net's client-to-game table, which the join fills before it creates the client
+    // (SrvJoinGame's and CreateSingleplayerGame's AssignClientToToken): FindGameByClientId finds a
+    // game through it, so the packet handlers and the pong find the restored one. Single player's
+    // client ID 0 is D2Net's default token. The token is the game's key in the server's game table
+    // (its hash value, which QServerFindAndLockGame looks up), not the 16-bit nServerToken.
     CRITICAL_SECTION * pByNameLock = nullptr;
     D2ClientStrc ** pByName = D2Game::GAME::Clients::HostClientBucketByName(&pByNameLock);
     for (D2ClientStrc * p = pGame->pClient; p; p = p->pNext) {
@@ -500,6 +505,7 @@ RestoreReport RestoreFrameZero(Player & tPlayer, ::SGAMEDATA * pGame, const Func
         p->pNextInListByName = pByName[nBucket];
         pByName[nBucket] = p;
         LeaveCriticalSection(pByNameLock);
+        D2Net::Game::Server::AssignClientToToken((int32_t)p->nClientNo, pGame->m_hashval);
         rep.nClients++;
     }
     rep.bOk = true;
