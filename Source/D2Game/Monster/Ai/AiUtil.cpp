@@ -1279,7 +1279,7 @@ D2UnitStrc * __fastcall FindUnitAtPositionByBaseId(uint32_t nUnused, D2RoomStrc 
 
 // Returns TRUE if eState can be applied to pUnit as a debuff. Guards: pUnit is a living monster, eState &lt; 0x14, unit is not already STATE_uninterruptable, CanSwitchAI is true, unit is attackable or alive, monster type != 10 (cold-immune-like flag), and AI_CanApplyColdState approves (unless eState is STATE_weaken). Used to gate AI debuff skill usage.
 // 1.14d mac: 001a6b69
-BOOL __fastcall CanSwitchAi2(D2UnitStrc * pUnit, int32_t nAiSpecialState) {
+D2_INLINE BOOL __fastcall CanSwitchAi2(D2UnitStrc * pUnit, int32_t nAiSpecialState) {
     if (!pUnit) {
       return 0;
     }
@@ -1711,37 +1711,7 @@ D2UnitStrc * __fastcall FindTargetAndDistance(::SGAMEDATA * pGame, D2UnitStrc * 
 // 1.14d mac: 001a6a60
 void __fastcall ApplyTerrorToMonster(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTargetMonster, uint32_t nUnused, uint32_t nUnused2, int32_t nTerrorDurationFrames) {
     D2AiGeneralStrc* pMonsterAiGeneral;
-    BOOL bIsDead = UnitIsDead(pTargetMonster);
-    if (!(!bIsDead && (pTargetMonster ? UnitGetType(pTargetMonster) : UNIT_COUNT) == UNIT_MONSTER)) {
-      return;
-    }
-
-    bIsDead = D2Common::DATATBLS::ItemStats::StatsGetState(pTargetMonster, STATE_uninterruptable);
-    if (bIsDead) {
-      return;
-    }
-
-    bIsDead = D2Common::Units::CanSwitchAI(UnitGetClass(pTargetMonster));
-    if (!bIsDead) {
-      return;
-    }
-
-    uint32_t nCheckResult = D2Common::Units::CheckFlags(pTargetMonster, UNITFLAG_CANBEATTACKED);
-    if (!nCheckResult) {
-      bIsDead = UnitIsDead(pTargetMonster);
-      if (!bIsDead) {
-        return;
-      }
-    }
-
-    nCheckResult = Monsters::CheckMonsterType(pTargetMonster, 10);
-    if (nCheckResult) {
-      return;
-    }
-
-    D2MonStatsTxt* pMonStatsTxtRecord = D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(UnitGetClass(pTargetMonster));
-    nCheckResult = CanSwitchAi(pTargetMonster, pMonStatsTxtRecord, 0xb, 1);
-    if (!nCheckResult) {
+    if (UnitIsDead(pTargetMonster) || !CanSwitchAi2(pTargetMonster, 0xb)) {
       return;
     }
 
