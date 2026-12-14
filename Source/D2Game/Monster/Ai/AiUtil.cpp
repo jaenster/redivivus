@@ -770,27 +770,15 @@ D2UnitStrc * __fastcall AltHighThreatTargetCallback(::SGAMEDATA * pGame, D2UnitS
 
 // 1.14d mac: 001a5d07
 D2UnitStrc * __fastcall AltHittableTargetCallback(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pOther, D2MonsterAiParameterStruct * ppResults) {
-    bool bCanHit;
-    uint32_t nThreatLevel;
     int32_t nDist;
     uint32_t nThreatLevelOther;
-    if (pOther != ppResults->pLOSFlagOrSecondary && pOther && (int)UnitGetType(pOther) >= 0 && (int)UnitGetType(pOther) <= 1) {
-      BOOL bIsDead;
-      bIsDead = UnitIsDead(pOther);
-      if (!bIsDead && FlagBit_D2UnitStrc_eUnitFlags_2(pOther)) {
-        nThreatLevel = UNIT::SUnit::CheckIfCanAttackTarget(pGame, pUnit, pOther);
-        if (nThreatLevel) {
-          nDist = AI::GetDistance(pOther, pUnit);
-          if (nDist <= 0x30) {
-            nThreatLevelOther = GetThreatLevel(pOther);
-            if ((int)nThreatLevelOther > 1 && nDist < (int)ppResults->nBestDistance) {
-              bIsDead = TestIfMonsterCanHitTarget(pUnit, pOther);
-              if (bIsDead) {
-                ppResults->pBestUnit = pOther;
-                ppResults->nBestDistance = nDist;
-              }
-            }
-          }
+    if (pOther != ppResults->pLOSFlagOrSecondary && sIsValidTarget(pGame, pUnit, pOther)) {
+      nDist = AI::GetDistance(pOther, pUnit);
+      if (nDist <= 0x30) {
+        nThreatLevelOther = GetThreatLevel(pOther);
+        if ((int)nThreatLevelOther > 1 && nDist < (int)ppResults->nBestDistance && TestIfMonsterCanHitTarget(pUnit, pOther)) {
+          ppResults->pBestUnit = pOther;
+          ppResults->nBestDistance = nDist;
         }
       }
     }
