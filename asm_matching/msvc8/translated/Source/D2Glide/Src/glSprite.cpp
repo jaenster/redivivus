@@ -289,8 +289,9 @@ void __fastcall PixelDataFreeCallbackClearCacheNodes(int * pCacheIndices) {
     }
 }
 
-// Rounds a sprite dimension up to the Glide texture size that holds it, 8 to 256. Unreferenced in 1.14d.
-static int32_t RoundUpToTextureSize(int32_t nSize) {
+// Rounds a sprite dimension up to the Glide texture size that holds it, 8 to 256.
+// 0050a1e0 is the out-of-line copy, with no callers; sCalcTextureSize expands it twice.
+static inline int32_t RoundUpToTextureSize(int32_t nSize) {
     if (nSize > 0x80) {
       return 0x100;
     }
@@ -351,32 +352,10 @@ static void sCalcTextureSize(GlideTexInfoStrc * pTexInfo) {
     static int gnGlideCacheSizeB[4] = { 0x0, -0x1, -0x2, -0x3 }; D2_STATIC_GUARD(gnGlideCacheSizeB, "D2Glide::Renderer::Glide::sCalcTextureSize::gnGlideCacheSizeB");
     static int gnGlideCacheSizeA[4] = { 0x0, 0x1, 0x2, 0x3 }; D2_STATIC_GUARD(gnGlideCacheSizeA, "D2Glide::Renderer::Glide::sCalcTextureSize::gnGlideCacheSizeA");
 
-    int nTexWidthPow2;
-    if (pTexInfo->nWidth > 0x80) {
-      nTexWidthPow2 = 0x100;
-    } else if (pTexInfo->nWidth > 0x40) {
-      nTexWidthPow2 = 0x80;
-    } else if (pTexInfo->nWidth > 0x20) {
-      nTexWidthPow2 = 0x40;
-    } else if (pTexInfo->nWidth > 0x10) {
-      nTexWidthPow2 = 0x20;
-    } else {
-      nTexWidthPow2 = pTexInfo->nWidth > 8 ? 0x10 : 8;
-    }
+    int nTexWidthPow2 = RoundUpToTextureSize(pTexInfo->nWidth);
 
     pTexInfo->nTexWidth = nTexWidthPow2;
-    int nTexHeightPow2;
-    if (pTexInfo->nHeight > 0x80) {
-      nTexHeightPow2 = 0x100;
-    } else if (pTexInfo->nHeight > 0x40) {
-      nTexHeightPow2 = 0x80;
-    } else if (pTexInfo->nHeight > 0x20) {
-      nTexHeightPow2 = 0x40;
-    } else if (pTexInfo->nHeight > 0x10) {
-      nTexHeightPow2 = 0x20;
-    } else {
-      nTexHeightPow2 = pTexInfo->nHeight > 8 ? 0x10 : 8;
-    }
+    int nTexHeightPow2 = RoundUpToTextureSize(pTexInfo->nHeight);
 
     pTexInfo->nTexHeight = nTexHeightPow2;
     const int nMaxDimPow2 = nTexWidthPow2 > nTexHeightPow2 ? nTexWidthPow2 : nTexHeightPow2;
@@ -1148,5 +1127,4 @@ void __stdcall InitSpriteCache() {
 
 static void * keep_0050a220 = (0 ? (CalcLodLog2(*(int32_t *)0), (void *)0) : (void *)0);
 
-static void * keep_0050a1e0 = (0 ? (RoundUpToTextureSize(*(int32_t *)0), (void *)0) : (void *)0);
 }}} // namespace D2Glide::Renderer::Glide
