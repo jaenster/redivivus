@@ -1670,7 +1670,6 @@ void __stdcall MonmodeInitModeChange(D2UnitStrc * pUnit, eD2MonsterAnimMode nUni
     pModeChange->nAnimatedMode2 = ePathType;
 }
 
-static void * keep_005a64f0 = (0 ? (IsActionFrame(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
 
 #if !defined(_WIN32) && D2_OS_MAC
 // Puts the monster into its first skill mode against its current target, runs the lifecycle
