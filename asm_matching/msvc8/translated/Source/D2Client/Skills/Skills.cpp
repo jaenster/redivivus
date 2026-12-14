@@ -845,7 +845,7 @@ uint32_t __fastcall GetTargetTypeForSkill(D2UnitStrc * pUnit, D2UnitStrc * pTarg
     return (uint32_t)(bInSameParty != 0);
 }
 
-using ::D2Common::Units::GetTypeInline;
+using ::D2Common::Units::GetType;
 
 using ::D2Common::Units::GetGUIDInline;
 
@@ -864,7 +864,7 @@ uint32_t __fastcall CheckTarget(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, uint32_
     eD2PlayerAnimMode ePlayerMode;
     D2UnitStrc* pCasterForY;
     D2UnitStrc* pCasterSaved = pUnit;
-    switch (GetTypeInline(pUnit2)) {
+    switch (GetType(pUnit2)) {
       case UNIT_PLAYER:
         if (!(nTargetFlags & 1)) {
           return 0;
@@ -1475,7 +1475,7 @@ static int32_t __stdcall sCastSkillClient(D2UnitStrc * pUnit, eD2Skills eSkill, 
       }
 
       const short nClassSound = pSkillTxt->stsoundclass;
-      if ((nOwnerGUID == -1 || pSkillTxt->ItemCastSound <= 0) && nClassSound > 0 && D2Common::Units::GetTypeInline(pUnit) == UNIT_PLAYER && D2Common::Units::GetClassIdInline(pUnit) == (uint8_t)pSkillTxt->charclass) {
+      if ((nOwnerGUID == -1 || pSkillTxt->ItemCastSound <= 0) && nClassSound > 0 && D2Common::Units::GetType(pUnit) == UNIT_PLAYER && D2Common::Units::GetClassIdInline(pUnit) == (uint8_t)pSkillTxt->charclass) {
         if (pSkillTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[5]) {
           const uint32_t nHitClass = D2Common::Units::GetHitClassForPlayerOrMonster(pUnit);
           UNIT::UnitSnd::GetSkillStartSound(pUnit, nHitClass);
@@ -1729,7 +1729,7 @@ void __fastcall ExecuteClientProgressWithAura(D2UnitStrc * pUnit, D2UnitStrc * p
 
     D2StatListExStrc* pAuraStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, (int)nAuraState);
     if (!pAuraStatList) {
-      pAuraStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(nullptr, 0, 0, GetTypeInline(pUnit), GetGUIDInline(pUnit));
+      pAuraStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(nullptr, 0, 0, GetType(pUnit), GetGUIDInline(pUnit));
       if (!pAuraStatList) {
         return;
       }

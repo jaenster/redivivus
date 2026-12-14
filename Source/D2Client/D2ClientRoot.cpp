@@ -125,7 +125,7 @@ int __fastcall SkillSelectProcIsSelectableCorpse2(D2UnitStrc * pUnit, D2UnitStrc
     return bIsSelectableCorpse;
 }
 
-using ::D2Common::Units::GetTypeInline;
+using ::D2Common::Units::GetType;
 
 // SelectProc=4 handler: target must be a corpse valid for revive (Necromancer Revive). Thunk forwarding to IsCorpseValidForRevive. pUnit (ECX) is the caster and is not read; pTargetUnit (EDX) is the unit under the cursor, which sSkillCheckActiveSkillSelectProc puts in EDX (00464335) and sSkillExecuteSelectProc passes through to the CALL at 004642f1.
 // 1.14d mac: 000fe952

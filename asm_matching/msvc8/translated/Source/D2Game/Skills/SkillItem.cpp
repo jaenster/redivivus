@@ -1368,7 +1368,7 @@ BOOL __fastcall CastExplosivePotionSkill(::SGAMEDATA * pGame, D2UnitStrc * pUnit
     return bResult;
 }
 
-using ::D2Common::Units::GetTypeInline;
+using ::D2Common::Units::GetType;
 using ::D2Common::Units::GetClassIdInline;
 // Resolves and invokes the item-spell handler for using a book/scroll/charged item. Determines the spell index: for Book/Scroll item types it reads the Books.txt line (via magic-suffix) else falls back to Items.txt dwPSpell. Indexes the global ITEMSPELLFUNCS table; if not flagged ITEMFLAG_CURSOR runs the pSpellInit callback, otherwise sets the cursor flag and runs pSpellDestroy. Clears the cursor flag and notifies the client when a callback returns 0. Returns 0 on early reject/handled-init; returns the destroy callback result otherwise.
 // @sourcefile .\SKILLS\SkillItem.cpp
@@ -1388,7 +1388,7 @@ int32_t __fastcall DispatchItemSpell(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
     if (UnitGetType(pUnit) != UNIT_PLAYER && UnitGetType(pUnit) != UNIT_MONSTER) {
       return 0;
     }
-    if (!pItem || GetTypeInline(pItem) != UNIT_ITEM) {
+    if (!pItem || GetType(pItem) != UNIT_ITEM) {
       return 0;
     }
 
@@ -1689,7 +1689,7 @@ BOOL __fastcall ItemEventKnockback(::SGAMEDATA * pGame, uint32_t nUnitEvent, D2U
     }
 
     int nSizeThreshMask = 0x40;
-    if (GetTypeInline(pTarget) == UNIT_MONSTER) {
+    if (GetType(pTarget) == UNIT_MONSTER) {
       D2MonStats2Txt* pMonStats2;
       pMonStats2 = D2Common::DATATBLS::MonsterTbls::MonStatsGetMonStats2(GetClassIdInline(pTarget));
       if (pMonStats2) {
@@ -1772,7 +1772,7 @@ BOOL __fastcall ItemEventChanceToDimVision(::SGAMEDATA * pGame, uint32_t nUnitEv
 
 // 1.14d mac: 002597f3
 BOOL __fastcall ItemEventDamageToMana(::SGAMEDATA * pGame, uint32_t nUnitEvent, D2UnitStrc * pUnit, D2UnitStrc * pTarget, D2DamageStrc * pDamage, uint32_t eSkill, int32_t nSkillLvl) {
-    if (!pUnit || GetTypeInline(pUnit) != UNIT_PLAYER) {
+    if (!pUnit || GetType(pUnit) != UNIT_PLAYER) {
       return 0;
     }
 
@@ -2272,7 +2272,7 @@ BOOL __fastcall ItemEventSetRestInPeace(::SGAMEDATA * pGame, uint32_t nUnitEvent
     return 0;
 }
 
-using ::D2Common::Units::GetTypeInline;
+using ::D2Common::Units::GetType;
 using ::D2Common::Units::GetGUIDInline;
 // Item reanimate event callback (not the Necromancer Revive skill): validates the corpse (consumable check, MonStats bounds), removes its collision, spawns a monster of class nMonsterClassId in a nearby room, sets ISREVIVE flags and STATE_revive, attaches minion AI, assigns the owner (GUID in nOwnerGUID) and schedules AI-think and expiry events. Returns 1 on success, 0 on any validation failure.
 // 1.14d mac: 0025a83e
@@ -2320,7 +2320,7 @@ BOOL __fastcall ReanimateMonsterCallback(::SGAMEDATA * pGame, uint32_t nUnitEven
     pRevived->eUnitFlags |= UNITFLAG_NOXP | UNITFLAG_NOTC | UNITFLAG_ISVALIDTARGET | UNITFLAG_CANBEATTACKED | UNITFLAG_TARGETABLE;
     Monster::AI::AttachCorrectAiFuncToMonster(pGame, pRevived, UNIT::Monster::GetAiGeneral(pRevived), 0);
     Monster::RescheduleThink(pGame, pRevived);
-    Ai::AiGeneral::AssignMinionOwner(pGame, pRevived, GetGUIDInline(pOwnerUnit), GetTypeInline(pOwnerUnit), 0, 0);
+    Ai::AiGeneral::AssignMinionOwner(pGame, pRevived, GetGUIDInline(pOwnerUnit), GetType(pOwnerUnit), 0, 0);
     Monster::AI::SetOwnerGUIDAndType(pRevived, pOwnerUnit);
     GAME::Event::RemoveUnitTimersByType(pGame, pRevived, UNITEVENTCALLBACK_AITHINK, 0);
     GAME::Event::SetEvent(pGame, pRevived, 2, pGame->dwGameFrame + 0x19, 0, 0);
@@ -2351,7 +2351,7 @@ BOOL __fastcall ReanimateMonsterCallback(::SGAMEDATA * pGame, uint32_t nUnitEven
 // Takes the address of a function whose signature changed in the 1167 issue batch.
 // 1.14d mac: 0025ad22
 BOOL __fastcall ItemEventReviveMonster(::SGAMEDATA * pGame, uint32_t nUnitEvent, D2UnitStrc * pUnit, D2UnitStrc * pTarget, D2DamageStrc * pDamage, uint32_t eSkill, int32_t nSkillLvl) {
-    if (!pUnit || !pTarget || D2Common::Units::GetTypeInline(pTarget) != UNIT_MONSTER) {
+    if (!pUnit || !pTarget || D2Common::Units::GetType(pTarget) != UNIT_MONSTER) {
       return 0;
     }
     if (Monsters::CheckMonsterType(pTarget, 0xc)) {
@@ -2367,7 +2367,7 @@ BOOL __fastcall ItemEventReviveMonster(::SGAMEDATA * pGame, uint32_t nUnitEvent,
     }
 
     while (pUnit) {
-      if (D2Common::Units::GetTypeInline(pUnit) == UNIT_PLAYER) {
+      if (D2Common::Units::GetType(pUnit) == UNIT_PLAYER) {
         const int32_t nOwnerGUID = UnitGetId(pUnit);
         // codegen-chosen: volatile read-backs reload the target and the game from their frame slots, as the original does.
         D2UnitStrc* pEventTarget = static_cast<D2UnitStrc* const volatile&>(pTarget);

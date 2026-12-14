@@ -362,7 +362,7 @@ static inline void UNITS_GetIsReviveInline(D2UnitStrc * pUnit, BOOL * pbIsRevive
 }
 
 uint32_t __fastcall CanBeInTown(D2UnitStrc * pUnit) {
-    if (Units::GetTypeInline(pUnit) != UNIT_MONSTER) {
+    if (Units::GetType(pUnit) != UNIT_MONSTER) {
       return 0;
     }
 
@@ -524,7 +524,7 @@ void __stdcall OnInitMonster3(D2UnitStrc * pUnit, uint32_t dwParam2) {
 
 // The monster components array, as the game expands its getter.
 static inline uint8_t * MONSTERS_GetComponentsInline(D2UnitStrc * pUnit) {
-    if (Units::GetTypeInline(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
+    if (Units::GetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
       return pUnit->pUnitData.pUnitDataMonster->Components;
     }
 
@@ -534,7 +534,7 @@ static inline uint8_t * MONSTERS_GetComponentsInline(D2UnitStrc * pUnit) {
 // Iterates the 16 component overlay slots of a monster unit (which may carry equipment like a SuperUnique), looks up each component's item code in items.txt, and returns the maximum bLightRadius value found across all equipped components. Returns 0 for non-monster units or monsters without component data.
 // 1.14d mac: 0017d404
 uint8_t __stdcall GetMaxLightRadiusFromEquipment(D2UnitStrc * pUnit) {
-    if (Units::GetTypeInline(pUnit) == UNIT_MONSTER) {
+    if (Units::GetType(pUnit) == UNIT_MONSTER) {
       uint8_t nMaxLightRadius = 0;
       uint8_t* pComponents = MONSTERS_GetComponentsInline(pUnit);
       if (!pComponents) {
@@ -640,7 +640,7 @@ void __stdcall GetUpgradeSkillsAndCount(D2UnitStrc * pUnit, uint32_t * pdwAnimFl
     }
 }; D2_STATIC_GUARD(gdwMonStatAnimFlagsTable, "D2Common::Monsters::MONSTERS::GetUpgradeSkillsAndCount::gdwMonStatAnimFlagsTable");
 
-    if (Units::GetTypeInline(pUnit) != UNIT_MONSTER) {
+    if (Units::GetType(pUnit) != UNIT_MONSTER) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 700);
       exit(-1);
     }

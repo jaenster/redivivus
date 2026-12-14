@@ -1068,7 +1068,7 @@ void __fastcall RemoveStateFromUnit(D2UnitStrc * pUnit, eD2States eState) {
     D2Common::Units::UpdateAnimSpeed(pUnit, ".\\UNIT\\PlrSkills.cpp", 0x59c);
 }
 
-using ::D2Common::Units::GetTypeInline;
+using ::D2Common::Units::GetType;
 using ::D2Common::Units::GetGUIDInline;
 // @sourcefile .\UNIT\PlrSkills.cpp
 // 1.14d mac: 00126a61
@@ -1085,7 +1085,7 @@ D2StatListExStrc * __fastcall D2GSHandleAddSTatUnit(D2UnitStrc * pUnit, D2StatLi
       int nBaseStatVal;
       pStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, eState);
       if (!pStatList) {
-        pStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(nullptr, 0, 0, GetTypeInline(pUnit), GetGUIDInline(pUnit));
+        pStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(nullptr, 0, 0, GetType(pUnit), GetGUIDInline(pUnit));
         D2Common::Stats::StatsEx::SetState(pStatList, eState);
         D2Common::Stats::StatsEx::AttachStatListToUnit(pUnit, pStatList, 1);
       } else {

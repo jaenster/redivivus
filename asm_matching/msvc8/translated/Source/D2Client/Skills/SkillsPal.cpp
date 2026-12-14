@@ -128,7 +128,7 @@ BOOL __fastcall CltDoFuncPalBlessedHammer(D2UnitStrc * pUnit, eD2Skills eSkill, 
     return 0;
 }
 
-using ::D2Common::Units::GetTypeInline;
+using ::D2Common::Units::GetType;
 using ::D2Common::Units::GetGUIDInline;
 // 1.14d mac: 00091172
 BOOL __fastcall CltDoFuncPalFistOfHeavens(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
@@ -167,7 +167,7 @@ BOOL __fastcall CltDoFuncPalFistOfHeavens(D2UnitStrc * pUnit, eD2Skills eSkill, 
       return 0;
     }
 
-    D2Common::Units::Missile::SetTargetX(pMissileUnit, GetTypeInline(pTarget));
+    D2Common::Units::Missile::SetTargetX(pMissileUnit, GetType(pTarget));
     D2Common::Units::Missile::SetTargetY(pMissileUnit, GetGUIDInline(pTarget));
     return 1;
 }
@@ -324,15 +324,15 @@ BOOL __fastcall CltStFuncInitHolyChargeMovement(D2UnitStrc * pUnit, eD2Skills eS
     }
 
     D2UnitStrc* pTarget = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
-    if (D2Common::Units::GetTypeInline(pUnit) == UNIT_PLAYER && pTarget && D2Common::Units::IsInMeleeRange(pUnit, pTarget, 0)) {
+    if (D2Common::Units::GetType(pUnit) == UNIT_PLAYER && pTarget && D2Common::Units::IsInMeleeRange(pUnit, pTarget, 0)) {
       return Skills::StartNormalAttackOnTarget(pUnit, pTarget);
     }
 
-    if (D2Common::Units::GetTypeInline(pUnit) == UNIT_PLAYER) {
+    if (D2Common::Units::GetType(pUnit) == UNIT_PLAYER) {
       if (pSkillsTxt->dosounda > 0) {
         Sound::SoundPlaySound((eD2Sounds)pSkillsTxt->dosounda, pUnit, 0, 0, 0);
       }
-    } else if (D2Common::Units::GetTypeInline(pUnit) == UNIT_MONSTER) {
+    } else if (D2Common::Units::GetType(pUnit) == UNIT_MONSTER) {
       int32_t nSound = CalcChargeSkillDuration(pUnit, eSkill);
       if (nSound > 0) {
         Sound::SoundPlaySound((eD2Sounds)nSound, pUnit, 0, 0, 0);
@@ -341,7 +341,7 @@ BOOL __fastcall CltStFuncInitHolyChargeMovement(D2UnitStrc * pUnit, eD2Skills eS
 
     if (pTarget) {
       if (!D2Common::DATATBLS::ItemStats::StatsGetState(pTarget, STATE_uninterruptable)) {
-        D2Common::Skills::SetParam1(pSkill, D2Common::Units::GetTypeInline(pTarget));
+        D2Common::Skills::SetParam1(pSkill, D2Common::Units::GetType(pTarget));
         D2Common::Skills::SetParam2(pSkill, D2Common::Units::GetGUIDInline(pTarget));
       } else {
         D2Common::Skills::SetParam1(pSkill, UNIT_COUNT);
@@ -354,7 +354,7 @@ BOOL __fastcall CltStFuncInitHolyChargeMovement(D2UnitStrc * pUnit, eD2Skills eS
 
     int32_t nVelocity = 0x100;
     D2Common::Skills::SetParam4(pSkill, 7);
-    if (D2Common::Units::GetTypeInline(pUnit) == UNIT_PLAYER) {
+    if (D2Common::Units::GetType(pUnit) == UNIT_PLAYER) {
       D2CharStatsTxt* pCharStatsTxt = D2Common::DATATBLS::DataTbls::InvGetCharStatsTxtLine(UnitGetClass(pUnit));
       if (pCharStatsTxt) {
         nVelocity = pCharStatsTxt->RunVelocity << 8;
@@ -457,7 +457,7 @@ BOOL __fastcall CltDoFuncPalCharge(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t
             bInMeleeRange = D2Common::Units::IsInMeleeRange(pUnit, pFindResult, 0);
             if (bInMeleeRange) {
               D2Common::Skills::SetFlags(pSkill, 0);
-              D2Common::Skills::SetParam1(pSkill, GetTypeInline(pFindResult));
+              D2Common::Skills::SetParam1(pSkill, GetType(pFindResult));
               D2Common::Skills::SetParam2(pSkill, GetGUIDInline(pFindResult));
               return 1;
             }

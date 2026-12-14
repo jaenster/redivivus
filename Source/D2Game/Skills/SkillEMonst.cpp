@@ -249,7 +249,7 @@ BOOL __fastcall SrvStFuncSuckBlood(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2S
     return 1;
 }
 
-using ::D2Common::Units::GetTypeInline;
+using ::D2Common::Units::GetType;
 using ::D2Common::Skills::TXT_Skills_GetLineInline;
 
 // Server skill handler for Nihlathak's Corpse Explosion (skill 127). Finds the target unit via GetTargetEx, sets UNITFLAG_SKSRVDOFUNC, then checks for an existing combat entry. If the kill flag (bit 0 of entry+4) is set, heals the owner (or Nihlathak himself if no owner) by calc[0]% of the damage dealt, clamped to [1, max-hp]. Then processes the combat queue entry to apply the actual explosion damage. Returns TRUE if the combat entry existed.
@@ -276,7 +276,7 @@ BOOL __fastcall SrvDoFuncSuckBlood(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2S
 
     if (pDamage->wResultFlags & 1) {
       D2UnitStrc* pOwner = nullptr;
-      if (GetTypeInline(pUnit) == UNIT_MONSTER) {
+      if (GetType(pUnit) == UNIT_MONSTER) {
         pOwner = Ai::AiGeneral::GetOwnerUnit(pUnit);
         if (!pOwner) {
           pOwner = pUnit;
@@ -295,7 +295,7 @@ BOOL __fastcall SrvDoFuncSuckBlood(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2S
     return 1;
 }
 
-using ::D2Common::Units::GetTypeInline;
+using ::D2Common::Units::GetType;
 // SrvDoFunc 128: monster-side summon skill. Gets the skill's target unit, calculates a game-frame deadline via calc[0], issues CreateMinion AI command, and optionally applies srvoverlay to the target. Returns FALSE if no valid target or caster is not a monster.
 // 1.14d mac: 002567c6
 BOOL __fastcall SrvDoFuncMonsterCreateMinion(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
@@ -310,7 +310,7 @@ BOOL __fastcall SrvDoFuncMonsterCreateMinion(::SGAMEDATA * pGame, D2UnitStrc * p
       return 0;
     }
 
-    if (GetTypeInline(pUnit) != UNIT_MONSTER) {
+    if (GetType(pUnit) != UNIT_MONSTER) {
       return 0;
     }
 
@@ -569,7 +569,7 @@ static void __stdcall sTransformMonsterClass(D2UnitStrc * pUnit, DWORD dwParam, 
     }
 
     int32_t nNewClassId = SkillsServer::GetSummonMonsterClassId(pUnit, 0, nSkillId, dwParam, (int*)&dwParam, nullptr, nullptr);
-    if (nNewClassId < 0 || GetTypeInline(pUnit2) != UNIT_MONSTER) {
+    if (nNewClassId < 0 || GetType(pUnit2) != UNIT_MONSTER) {
       return;
     }
 

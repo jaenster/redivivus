@@ -132,7 +132,7 @@
 #include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Headers/D2UnitAccess.h"
 
-using ::D2Common::Units::GetTypeInline;
+using ::D2Common::Units::GetType;
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -857,7 +857,7 @@ BOOL __fastcall CheckDeadMonsterAtCoords(::SGAMEDATA * pGame, D2RoomStrc * pRoom
 
     if (pTargetRoom) {
       for (D2UnitStrc* pUnit = pTargetRoom->pUnitList; pUnit; pUnit = pUnit->pRoomNext) {
-        if (GetTypeInline(pUnit) == UNIT_MONSTER && UnitGetClass(pUnit) == nClassId && UnitIsDead(pUnit)) {
+        if (GetType(pUnit) == UNIT_MONSTER && UnitGetClass(pUnit) == nClassId && UnitIsDead(pUnit)) {
           return TRUE;
         }
       }

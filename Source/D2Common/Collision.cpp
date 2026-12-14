@@ -280,7 +280,7 @@ static BOOL sCoordIsInRoom(D2RoomStrc * pRoom, int32_t nX, int32_t nY, int32_t n
 
 // Whether a unit can be hit by a proximity scan: living players and monsters, and every missile.
 static inline BOOL IsUnitTargetable(D2UnitStrc * pUnit) {
-    switch (Units::GetTypeInline(pUnit)) {
+    switch (Units::GetType(pUnit)) {
       case UNIT_PLAYER:
         return UnitGetMode(pUnit) != eD2PlayerAnimMode_ns::Death && UnitGetMode(pUnit) != eD2PlayerAnimMode_ns::Dead;
       case UNIT_MONSTER:

@@ -216,7 +216,7 @@ int __stdcall GetConstant13Y() {
     return gnSelectConstant13_Y;
 }
 
-using ::D2Common::Units::GetTypeInline;
+using ::D2Common::Units::GetType;
 
 using ::D2Common::Units::GetGUIDInline;
 

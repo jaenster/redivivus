@@ -2612,7 +2612,7 @@ static eD2UnitType sGetSndUnitType(D2UnitStrc * pUnit) {
 
 // 1.14d mac: 0012962f
 static int32_t sGetSndUnitMode(D2UnitStrc * pUnit) {
-    eD2UnitType eUnitType = D2Common::Units::GetTypeInline(pUnit);
+    eD2UnitType eUnitType = D2Common::Units::GetType(pUnit);
     int nClassId = D2Common::Units::GetClassIdInline(pUnit);
     int32_t nAnimMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
     if (eUnitType == UNIT_PLAYER) {

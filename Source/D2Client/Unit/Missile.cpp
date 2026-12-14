@@ -4761,7 +4761,7 @@ D2UnitStrc * __fastcall ClientHitExplode(D2UnitStrc * pUnit, D2UnitStrc * pTarge
 
       if ((pTarget || bForceExplode || pMissileTxt->AlwaysExplode) && (nPierceResult & 2)) {
         if (pMissileTxt->NextHit && pTarget) {
-          D2StatListExStrc* pStatsEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(nullptr, 2, (uint32_t)pMissileTxt->NextDelay, D2Common::Units::GetTypeInline(pTarget), D2Common::Units::GetGUIDInline(pTarget));
+          D2StatListExStrc* pStatsEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(nullptr, 2, (uint32_t)pMissileTxt->NextDelay, D2Common::Units::GetType(pTarget), D2Common::Units::GetGUIDInline(pTarget));
           if (pStatsEx) {
             D2Common::Stats::StatsEx::SetState(pStatsEx, STATE_justhit);
             D2Common::Stats::StatsEx::SetExpireFunc(pStatsEx, MissilesStatExpireCallbackClearState);

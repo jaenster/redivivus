@@ -59,7 +59,7 @@ static void sOnInfernoExpire(D2UnitStrc * pUnit, ::SGAMEDATA * pGame) {
     GAME::Event::SetEvent(pGame, pUnit, 1, pGame->dwGameFrame + nFrames, 0, 0);
 }
 
-using ::D2Common::Units::GetTypeInline;
+using ::D2Common::Units::GetType;
 
 // Per-tick server handler for the Sorceress Inferno skill. Validates the skill/missile records, retrieves the cursor target position, then spawns an Inferno missile each tick for as many frames as the calc specifies. For monsters using Inferno it manages the inferno state and schedules the end-anim event via SetEvent; for players it sets up the anim timer events.
 BOOL __fastcall InfernoCastInfernoTick(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl2, eMissilesId eMissileId) {
@@ -100,7 +100,7 @@ BOOL __fastcall InfernoCastInfernoTick(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
     }
 
     D2Common::Skills::SetParam1(pSkill, 1);
-    if (GetTypeInline(pUnit) != UNIT_MONSTER) {
+    if (GetType(pUnit) != UNIT_MONSTER) {
       UNIT::SUnit::InitAnimTimerEventsWithDelay(pGame, pUnit, 1);
       return 1;
     }
@@ -183,7 +183,7 @@ BOOL __fastcall SrvStFuncInfernoChannel(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
     return bResult;
 }
 
-using ::D2Common::Units::GetTypeInline;
+using ::D2Common::Units::GetType;
 // Server aura stay-function (SrvStFunc 12): tests whether the caster's current target is within the aura's range and eligible to be attacked. Retrieves the target via GetTargetEx, calculates aura range from aurarangecalc, computes squared distance between caster and target, and returns TRUE only if distance^2 <= range^2, target is attackable (CheckIfCanAttackTarget), and neither unit is in town. Returns FALSE if no valid target or out of range.
 // 1.14d mac: 0026f39f
 BOOL __fastcall SrvStFuncTargetInAuraRange(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
@@ -242,7 +242,7 @@ BOOL __fastcall SrvStFuncTargetInAuraRange(::SGAMEDATA * pGame, D2UnitStrc * pUn
     if (nDistSq > nAuraRange) {
       return 0;
     }
-    if (GetTypeInline(pTarget) > UNIT_MONSTER || UNIT::SUnit::CheckIfCanAttackTarget(pGame, pUnit, pTarget) && !D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(D2Common::Units::UnitGetRoom(pTarget)) && !D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(D2Common::Units::UnitGetRoom(pUnit))) {
+    if (GetType(pTarget) > UNIT_MONSTER || UNIT::SUnit::CheckIfCanAttackTarget(pGame, pUnit, pTarget) && !D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(D2Common::Units::UnitGetRoom(pTarget)) && !D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(D2Common::Units::UnitGetRoom(pUnit))) {
       return 1;
     }
 
@@ -543,7 +543,7 @@ BOOL __fastcall SrvDoFuncTelekenis(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2S
     pUnit->eUnitFlags |= UNITFLAG_SKSRVDOFUNC;
     uint32_t nPickupFlags = 0;
     int32_t nInteractResult;
-    switch (D2Common::Units::GetTypeInline(pTarget)) {
+    switch (D2Common::Units::GetType(pTarget)) {
       case UNIT_PLAYER:
       case UNIT_MONSTER: {
         if (!UNIT::SUnit::CheckIfCanAttackTarget(pGame, pUnit, pTarget)) {
@@ -595,7 +595,7 @@ BOOL __fastcall SrvDoFuncTelekenis(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2S
         ITEMS::ItemMode::PickToInventory(pGame, pUnit, D2Common::Units::GetGUIDInline(pTarget), &nPickupFlags);
         return 1;
       case UNIT_OBJECT:
-        Objects::ObjectsMode::InteractWithObject(pGame, pUnit, D2Common::Units::GetTypeInline(pTarget), D2Common::Units::GetGUIDInline(pTarget), &nInteractResult);
+        Objects::ObjectsMode::InteractWithObject(pGame, pUnit, D2Common::Units::GetType(pTarget), D2Common::Units::GetGUIDInline(pTarget), &nInteractResult);
         break;
     }
 

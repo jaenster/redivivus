@@ -40,7 +40,7 @@
 #include "Source/D2Game/Objects/Objects.data.h"
 #include "Source/D2Headers/D2UnitAccess.h"
 
-using ::D2Common::Units::GetTypeInline;
+using ::D2Common::Units::GetType;
 
 using ::D2Common::Units::GetGUIDInline;
 
@@ -1694,7 +1694,7 @@ void __fastcall RemoveObject(D2ClientStrc * pClient, D2UnitStrc * pUnit) {
       }
 
       if (pUnitRoom == pRoom) {
-        SCmd::SendRemoveUnit(pClient, 10, GetTypeInline(pUnit), GetGUIDInline(pUnit));
+        SCmd::SendRemoveUnit(pClient, 10, GetType(pUnit), GetGUIDInline(pUnit));
         return;
       }
     }

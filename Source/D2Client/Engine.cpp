@@ -598,7 +598,7 @@ int __fastcall GetPlayerTargetUnitGUID(D2UnitStrc * pUnit) {
     return 0;
 }
 
-using ::D2Common::Units::GetTypeInline;
+using ::D2Common::Units::GetType;
 
 // 1.14d mac: 00121391
 void __stdcall PreloadMonsterCofsInAdjacentRooms() {
@@ -619,7 +619,7 @@ void __stdcall PreloadMonsterCofsInAdjacentRooms() {
     D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pRoom, &pAdjacentRooms, (int*)&nRoomCount);
     for (nCount = 0; nCount < nRoomCount; nCount++) {
       for (pUnit = pAdjacentRooms[nCount]->pUnitList; pUnit; pUnit = pUnit->pRoomNext) {
-        if (GetTypeInline(pUnit) == UNIT_MONSTER) {
+        if (GetType(pUnit) == UNIT_MONSTER) {
           eState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_dopplezon);
           if (eState) {
             Gfx::LoadUnitModeCof(pUnit, 0);

@@ -212,7 +212,7 @@ BOOL __fastcall CltStFuncCheckTargetInAuraRange(D2UnitStrc * pUnit, eD2Skills eS
       return 0;
     }
 
-    if (D2Common::Units::GetTypeInline(pTargetUnit) <= UNIT_MONSTER) {
+    if (D2Common::Units::GetType(pTargetUnit) <= UNIT_MONSTER) {
       D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
       if (!pRoom || D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom)) {
         return 0;

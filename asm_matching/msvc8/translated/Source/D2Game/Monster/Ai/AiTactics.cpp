@@ -243,7 +243,7 @@ namespace D2Game { namespace Monster { namespace AI {
 
 using ::D2Common::Units::GetClassIdInline;
 using ::D2Common::Units::GetGUIDInline;
-using ::D2Common::Units::GetTypeInline;
+using ::D2Common::Units::GetType;
 using ::D2Common::Units::GetXPosFromDynamicPathUnitInline;
 using ::D2Common::Units::GetYPosFromDynamicPathUnitInline;
 using ::D2Common::Units::GetAnimModeInline;
@@ -261,7 +261,7 @@ D2UnitStrc * __fastcall FindTargetInRange(::SGAMEDATA * pGame, D2UnitStrc * pUni
 
 // 1.14d mac: 001a2971
 D2UnitStrc * __fastcall TargetCallbackFindNearbyPlayer(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pPlayerCandidate, D2MonsterAiParameterStruct * pSearchData) {
-    if (GetTypeInline(pPlayerCandidate) != UNIT_PLAYER) {
+    if (GetType(pPlayerCandidate) != UNIT_PLAYER) {
       return nullptr;
     }
 

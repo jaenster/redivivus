@@ -165,7 +165,7 @@ void __stdcall DrlgRoomSetWarpTileSelect(D2RoomStrc * pRoom, BOOL bSelect) {
     Drlg::DrlgRoom::SetAllWarpTilesSelectValue(pRoom->pRoomEx, bSelect);
 }
 
-using ::D2Common::Units::GetTypeInline;
+using ::D2Common::Units::GetType;
 
 using ::D2Common::Units::GetClassIdInline;
 
@@ -187,7 +187,7 @@ D2UnitStrc * __stdcall TakeStairsInternal(D2RoomStrc * pRoom, eD2LevelId eLevelI
 
     D2UnitStrc* pWarp;
     for (pWarp = pDestRoom->pUnitList; pWarp; pWarp = pWarp->pRoomNext) {
-      eD2UnitType eType = GetTypeInline(pWarp);
+      eD2UnitType eType = GetType(pWarp);
       int nClassId = GetClassIdInline(pWarp); // steer-ok: the original reads the type and the class id together, before the type test
       if (eType == UNIT_WARP && nClassId == nOrth) {
         break;

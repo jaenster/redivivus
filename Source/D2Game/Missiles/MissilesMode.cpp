@@ -1968,7 +1968,7 @@ BOOL __fastcall SrvHitFuncApplyAuraStateToTarget(::SGAMEDATA * pGame, D2UnitStrc
 
     D2StatListExStrc* pExistingStatList = D2Common::Stats::StatsEx::GetStatsByState(pTarget, (int)pSkillTxt->auratargetstate);
     if (!pExistingStatList) {
-      D2StatListExStrc* pStatsEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, nDuration + pGame->dwGameFrame, D2Common::Units::GetTypeInline(pOwnerUnit), GetGUIDInline(pOwnerUnit));
+      D2StatListExStrc* pStatsEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, nDuration + pGame->dwGameFrame, D2Common::Units::GetType(pOwnerUnit), GetGUIDInline(pOwnerUnit));
       if (!pStatsEx) {
         return 1;
       }

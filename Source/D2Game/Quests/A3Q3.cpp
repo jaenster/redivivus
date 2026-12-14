@@ -13,7 +13,7 @@
 #include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Headers/D2UnitAccess.h"
 
-using ::D2Common::Units::GetTypeInline;
+using ::D2Common::Units::GetType;
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -878,7 +878,7 @@ uint8_t __fastcall QuestUpdate(::SGAMEDATA * pGame, D2QuestDataStrc * pQuestData
           D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pSpawnRoom, &ppAdjacentRooms, (int*)&nAdjacentCount);
           for (uint32_t nRoomIdx = 0; nRoomIdx < nAdjacentCount; ++nRoomIdx) {
             for (D2UnitStrc* pIterUnit = ppAdjacentRooms[nRoomIdx]->pUnitList; pIterUnit; pIterUnit = pIterUnit->pRoomNext) {
-              if (GetTypeInline(pIterUnit) == UNIT_PLAYER) {
+              if (GetType(pIterUnit) == UNIT_PLAYER) {
                 sSpawnUniqueSerpent(pGame, pSpawnRoom, pQuestSpecific);
                 pQuestData->sStateFunctions.fpQuestStateHandler[8] = MonsterKilledCallback;
                 return 1;

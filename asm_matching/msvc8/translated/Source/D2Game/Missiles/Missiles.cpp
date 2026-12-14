@@ -122,7 +122,7 @@ D2UnitStrc * __fastcall CreatingMissile(::SGAMEDATA * pGame, D2SkillArgStrc * pA
       return nullptr;
     }
 
-    if (D2Common::Units::GetTypeInline(pArgs->pOwner) != UNIT_PLAYER && D2Common::Units::GetTypeInline(pArgs->pOwner) != UNIT_MONSTER) {
+    if (D2Common::Units::GetType(pArgs->pOwner) != UNIT_PLAYER && D2Common::Units::GetType(pArgs->pOwner) != UNIT_MONSTER) {
       return nullptr;
     }
 
@@ -324,7 +324,7 @@ D2UnitStrc * __fastcall CreatingMissile(::SGAMEDATA * pGame, D2SkillArgStrc * pA
     return pUnit;
 }
 
-using ::D2Common::Units::GetTypeInline;
+using ::D2Common::Units::GetType;
 
 // Sends packet 0x73 (MissileData) to the given client for a missile unit, but only if the missile's txt-row has the network-visible flag (0x20) set. Packs classId, current position, optional target coords, animation frame, owner type/GUID, missile level, and pierce index into the packet buffer.
 // 1.14d mac: 001cb225
@@ -356,7 +356,7 @@ void __fastcall SendMissilePacket(D2ClientStrc * pClient, ::SGAMEDATA * pGame, D
     }
 
     sPacket.nCurrentFrame = D2Common::Units::Missile::GetCurrentFrame(pUnit);
-    sPacket.nOwnerType = GetTypeInline(pOwnerUnit);
+    sPacket.nOwnerType = GetType(pOwnerUnit);
     sPacket.nOwnerGUID = UnitGetId(pOwnerUnit);
     sPacket.nSkillLevel = D2Common::Units::Missile::GetLevel(pUnit);
     sPacket.nPierceIdxValue = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_pierce_idx, 0);

@@ -285,14 +285,14 @@ static uint8_t gaOutRoomPathDirectionDelta[24] = {
 
 namespace D2Common::Drlg {
 
-using ::D2Common::Units::GetTypeInline;
+using ::D2Common::Units::GetType;
 
 void __fastcall PlayerSetSkillHitFlagAndStoreTarget(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nUnitType, int32_t nUid) {
-    if (GetTypeInline(pUnit) != UNIT_PLAYER) {
+    if (GetType(pUnit) != UNIT_PLAYER) {
       return;
     }
 
-    D2UnitDataPlayerStrc* pPlayerData = GetTypeInline(pUnit) == UNIT_PLAYER ? pUnit->pUnitData.pUnitDataPlayer : nullptr;
+    D2UnitDataPlayerStrc* pPlayerData = GetType(pUnit) == UNIT_PLAYER ? pUnit->pUnitData.pUnitDataPlayer : nullptr;
     if (pPlayerData) {
       pPlayerData->bHasPendingInteract = 1;
     }

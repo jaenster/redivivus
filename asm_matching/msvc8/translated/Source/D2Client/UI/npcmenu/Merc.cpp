@@ -186,7 +186,7 @@ int __stdcall ShowMercResurrectDialog() {
     return 0;
 }
 
-using ::D2Common::Units::GetTypeInline;
+using ::D2Common::Units::GetType;
 using ::D2Common::Units::GetGUIDInline;
 void __fastcall ClearHireInventory(D2UnitStrc * pUnit) {
     D2UnitStrc* pCarried;
@@ -215,7 +215,7 @@ void __fastcall ClearHireInventory(D2UnitStrc * pUnit) {
       pNextItem = D2Common::INVENTORY::Inventory::GetNextItem(pCurrentItem);
       pCarried = D2Common::INVENTORY::Inventory::GetCarriedItem(pCurrentItem);
       if (pCarried) {
-        UNIT::CUnit::RemoveObjectFromServerObjectTable(GetGUIDInline(pCarried), GetTypeInline(pCarried));
+        UNIT::CUnit::RemoveObjectFromServerObjectTable(GetGUIDInline(pCarried), GetType(pCarried));
       }
 
       pCurrentItem = pNextItem;

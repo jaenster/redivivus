@@ -242,7 +242,7 @@ namespace D2Game { namespace Monster { namespace AI {
 
 using ::D2Common::Units::GetClassIdInline;
 using ::D2Common::Units::GetGUIDInline;
-using ::D2Common::Units::GetTypeInline;
+using ::D2Common::Units::GetType;
 using ::D2Common::Units::GetXPosFromDynamicPathUnitInline;
 using ::D2Common::Units::GetYPosFromDynamicPathUnitInline;
 using ::D2Common::Units::GetAnimModeInline;

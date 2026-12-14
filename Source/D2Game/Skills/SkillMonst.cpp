@@ -1630,7 +1630,7 @@ BOOL __fastcall SrvDoFuncFireRandomMultiMissile(::SGAMEDATA * pGame, D2UnitStrc 
 
 using ::D2Common::Units::GetGUIDInline;
 
-using ::D2Common::Units::GetTypeInline;
+using ::D2Common::Units::GetType;
 
 // Monster skill server start-func 54: records the target unit for a delayed missile-fire skill. Stores target GUID and type into skill Param1/Param2 via SKILL_SetParam, clears the dynamic path target, then writes the target's world position into the caster's path SP1 for later use by the do-func.
 // 1.14d mac: 00260635
@@ -1649,7 +1649,7 @@ BOOL __fastcall SrvStFuncDiabRun(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Ski
 
     D2Common::Skills::SetFlags(pSkill, 0);
     D2Common::Skills::SetParam1(pSkill, GetGUIDInline(pTarget));
-    D2Common::Skills::SetParam2(pSkill, GetTypeInline(pTarget));
+    D2Common::Skills::SetParam2(pSkill, GetType(pTarget));
     D2Common::PATH::DynamicPath::SetTarget(pUnit->pPath.pDynamicPath, nullptr);
     eD2UnitType eUnitType = UnitGetType(pTarget);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {

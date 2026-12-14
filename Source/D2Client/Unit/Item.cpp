@@ -194,7 +194,7 @@ static void __stdcall sApplySocketableAndEquipStats(D2UnitStrc * pItem, D2UnitSt
     }
 
     if (D2Common::ITEMS::Items::ITEMSIsA(pItem, ITEMTYPE_Gem)) {
-      if (D2Common::Units::GetTypeInline(pUnit) != UNIT_ITEM) {
+      if (D2Common::Units::GetType(pUnit) != UNIT_ITEM) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x30);
         exit(-1);
       }
@@ -213,7 +213,7 @@ static void __stdcall sApplySocketableAndEquipStats(D2UnitStrc * pItem, D2UnitSt
 
       D2Common::ITEMS::ItemMods::ApplyRuneAndGemStats(2, nullptr, pItem, (D2MagicAffixTxt*)pGemsTxt, D2Common::ITEMS::Items::GetItemsTxtGemApplyType(pUnit), 0);
     } else if (D2Common::ITEMS::Items::ITEMSIsA(pItem, ITEMTYPE_Rune)) {
-      if (D2Common::Units::GetTypeInline(pUnit) != UNIT_ITEM) {
+      if (D2Common::Units::GetType(pUnit) != UNIT_ITEM) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3a);
         exit(-1);
       }
@@ -239,7 +239,7 @@ static void __stdcall sApplySocketableAndEquipStats(D2UnitStrc * pItem, D2UnitSt
       return;
     }
 
-    if (D2Common::Units::GetTypeInline(pUnit) == UNIT_PLAYER) {
+    if (D2Common::Units::GetType(pUnit) == UNIT_PLAYER) {
       D2InventoryStrc* pInventory = pUnit->pInventory;
       D2UnitStrc* pEquippedWeapon = D2Common::INVENTORY::Inventory::GetEquipedWeapon(pInventory);
       if (D2Common::Units::CanDualWield(pUnit)) {
@@ -521,7 +521,7 @@ static void sRecalcAllEquippedItemsEBX(D2UnitStrc * pUnit) {
     if (!pUnit) {
       return;
     }
-    if (D2Common::Units::GetTypeInline(pUnit) != UNIT_PLAYER && !D2Common::Units::CheckFlags(pUnit, UNITFLAG_ISMERC)) {
+    if (D2Common::Units::GetType(pUnit) != UNIT_PLAYER && !D2Common::Units::CheckFlags(pUnit, UNITFLAG_ISMERC)) {
       return;
     }
 

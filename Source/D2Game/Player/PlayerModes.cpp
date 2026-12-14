@@ -830,7 +830,7 @@ void __fastcall PlrModesPickupCorpse(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
 
     if (ITEMS::ItemMode::EquipCorpseItems(pGame, pUnit, pCorpseUnit)) {
       D2Common::INVENTORY::Inventory::RemoveCorpse(pUnit->pInventory, D2Common::Units::GetGUIDInline(pCorpseUnit), 1);
-      D2Common::DUNGEON::Dungeon::AllocDrlgDelete(D2Common::Units::UnitGetRoom(pCorpseUnit), D2Common::Units::GetTypeInline(pCorpseUnit), D2Common::Units::GetGUIDInline(pCorpseUnit));
+      D2Common::DUNGEON::Dungeon::AllocDrlgDelete(D2Common::Units::UnitGetRoom(pCorpseUnit), D2Common::Units::GetType(pCorpseUnit), D2Common::Units::GetGUIDInline(pCorpseUnit));
       GAME::SCmd::SendCorpseAssignSender(pGame, UnitGetId(pUnit), D2Common::Units::GetGUIDInline(pCorpseUnit), false);
       D2Common::Units::RemoveCollisionVector(pCorpseUnit);
       UNIT::SUnit::FreeServerUnit(pGame, pCorpseUnit);

@@ -175,7 +175,7 @@ void __fastcall SendQuestStatePacket(D2UnitStrc * pUnit) {
     GAME::SCmd::SendQuestState(pClient, &aPacketBuf);
 }
 
-using ::D2Common::Units::GetTypeInline;
+using ::D2Common::Units::GetType;
 
 // OnFrozenAnyaKilled (PrisonOfIce): iterator callback over the frozen-Anya monster placeholder (classId 0x20f).
 // If it still has an AI sub, clears it (SendQuestStatePacket cb). Otherwise forces Dead skill + lifecycle transition
@@ -187,7 +187,7 @@ BOOL __fastcall OnFrozenAnyaKilled(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void
     if (!pUnit || UnitGetClass(pUnit) != 0x20f) {
       return 0;
     }
-    if (GetTypeInline(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
+    if (GetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
       pMonsterAi = pUnit->pUnitData.pUnitDataMonster->pMonsterAi;
     } else {
       pMonsterAi = 0;

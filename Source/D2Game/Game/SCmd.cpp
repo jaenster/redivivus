@@ -913,7 +913,7 @@ void __fastcall SendPlayerCommonStatChangeSmall(D2ClientStrc * pClient, uint16_t
     sQueuePacketForClient(pClient, pktBuf, nSize);
 }
 
-using ::D2Common::Units::GetTypeInline;
+using ::D2Common::Units::GetType;
 // @sourcefile .\GAME\SCmd.cpp
 // 1.14d mac: 001b1972
 void __fastcall SendSetSkillLevel(D2ClientStrc * pClient, D2UnitStrc * pUnit, uint16_t eSkill, uint8_t nBaseAmount, uint8_t bRemove)
@@ -942,7 +942,7 @@ void __fastcall SendSetSkillLevel(D2ClientStrc * pClient, D2UnitStrc * pUnit, ui
       }
     }
 
-    packet.unitType = (uint8_t)GetTypeInline(pUnit);
+    packet.unitType = (uint8_t)GetType(pUnit);
     packet.bRemove = bRemove;
     packet.skill = (uint16_t)eSkill;
     packet.packetId = 0x21;
@@ -1251,7 +1251,7 @@ static BOOL __stdcall sShouldSendPetLifeUpdate(D2UnitStrc * pRecipient, D2UnitSt
     if (pOwner != pRecipient) {
       return 0;
     }
-    D2UnitDataMonsterStrc* pMonsterData = GetTypeInline(pPet) == UNIT_MONSTER ? pPet->pUnitData.pUnitDataMonster : nullptr;
+    D2UnitDataMonsterStrc* pMonsterData = GetType(pPet) == UNIT_MONSTER ? pPet->pUnitData.pUnitDataMonster : nullptr;
     if (!pMonsterData) {
       return 0;
     }

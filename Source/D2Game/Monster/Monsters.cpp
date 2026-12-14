@@ -691,7 +691,7 @@ D2_INLINE void __fastcall SetMonsterDataFlags(D2UnitStrc * pUnit, uint16_t nFlag
 
 // SetBossNo as SpawnMonster expands it.
 static inline void MONSTER_SetBossNoInline(D2UnitStrc * pUnit, int16_t nBossNo) {
-    if (::D2Common::Units::GetTypeInline(pUnit) != UNIT_MONSTER) {
+    if (::D2Common::Units::GetType(pUnit) != UNIT_MONSTER) {
       return;
     }
 
@@ -746,7 +746,7 @@ int32_t __fastcall CountActiveUMods(uint8_t * pUModList) {
 }
 
 int32_t __fastcall GetChampionUMod(D2UnitStrc * pUnit) {
-    if (!(::D2Common::Units::GetTypeInline(pUnit) == UNIT_MONSTER ? pUnit->pUnitData.pUnitDataMonster : nullptr)) {
+    if (!(::D2Common::Units::GetType(pUnit) == UNIT_MONSTER ? pUnit->pUnitData.pUnitDataMonster : nullptr)) {
       return 0;
     }
 
@@ -819,12 +819,12 @@ static void __stdcall sSetUniqueMonsterType(::SGAMEDATA * pGame, D2UnitStrc * pU
     *eMonsterType |= MONTYPE_UNIQUE;
 }
 
-using ::D2Common::Units::GetTypeInline;
+using ::D2Common::Units::GetType;
 
 // 2022.01.09 - dzik
 // 1.14d mac: 001e348b
 uint32_t __fastcall CheckMonUModList(D2UnitStrc * pUnit) {
-    if (!(GetTypeInline(pUnit) == UNIT_MONSTER ? pUnit->pUnitData.pUnitDataMonster : 0)) {
+    if (!(GetType(pUnit) == UNIT_MONSTER ? pUnit->pUnitData.pUnitDataMonster : 0)) {
       return 0;
     }
 
@@ -832,7 +832,7 @@ uint32_t __fastcall CheckMonUModList(D2UnitStrc * pUnit) {
 }
 
 static inline D2UnitDataMonsterStrc * GetMonsterDataInline(D2UnitStrc * pUnit) {
-    if (GetTypeInline(pUnit) == UNIT_MONSTER) {
+    if (GetType(pUnit) == UNIT_MONSTER) {
         return pUnit->pUnitData.pUnitDataMonster;
     }
     return nullptr;
@@ -840,7 +840,7 @@ static inline D2UnitDataMonsterStrc * GetMonsterDataInline(D2UnitStrc * pUnit) {
 
 // 1.14d mac: 001e34af
 int32_t __fastcall GetBossNo2(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    if (GetTypeInline(pUnit) != UNIT_MONSTER) {
+    if (GetType(pUnit) != UNIT_MONSTER) {
       return -1;
     }
 
@@ -1008,7 +1008,7 @@ static void __stdcall RollAndAssignUMods(::SGAMEDATA * pGame, D2UnitStrc * pUnit
     if (!pGame || pGame->nDifficulty >= 3) {
       return;
     }
-    if (D2Common::Units::GetTypeInline(pUnit) != UNIT_MONSTER) {
+    if (D2Common::Units::GetType(pUnit) != UNIT_MONSTER) {
       return;
     }
 
@@ -1395,12 +1395,12 @@ void __fastcall MonumodApplyChampionStats(D2UnitStrc * pUnit, int32_t nIndex, BO
     }
 }
 
-using ::D2Common::Units::GetTypeInline;
+using ::D2Common::Units::GetType;
 
 // Applies the Ghostly monster modifier (umod) to pUnit. Validates the unit is a live UNIT_MONSTER with a game pointer and that bUnknown (apply flag) is set, then ORs 0x40 into the monster-data type flags, sets a 80% (0x50) damage-resist stat, applies champion stats, and adds cold min/max damage scaled from monlvl.txt DM[] by difficulty (clamped 0-2) using GetUmodConstant(diff+0x16/+0x19) percentages, plus a fixed 150-frame (0x96) cold length. No-op if unit/game null or apply flag clear. Server-side monster spawn modifier.
 // 1.14d mac: 001e65e0
 void __fastcall MonumodApplyGhostly(D2UnitStrc * pUnit, int32_t nIndex, BOOL bUnknown) {
-    if (GetTypeInline(pUnit) != UNIT_MONSTER) {
+    if (GetType(pUnit) != UNIT_MONSTER) {
       return;
     }
 
@@ -1454,10 +1454,10 @@ void __fastcall MonumodApplyFanatic(D2UnitStrc * pUnit, int32_t nIndex, BOOL bUn
 
 // 1.14d mac: 001e6819
 void __fastcall MonumodApplyPossessed(D2UnitStrc * pUnit, int32_t nIndex, BOOL bUnique) {
-    if (!(GetTypeInline(pUnit) == UNIT_MONSTER && bUnique)) {
+    if (!(GetType(pUnit) == UNIT_MONSTER && bUnique)) {
       return;
     }
-    D2UnitDataMonsterStrc* pMonsterData = GetTypeInline(pUnit) == UNIT_MONSTER ? pUnit->pUnitData.pUnitDataMonster : nullptr;
+    D2UnitDataMonsterStrc* pMonsterData = GetType(pUnit) == UNIT_MONSTER ? pUnit->pUnitData.pUnitDataMonster : nullptr;
     if (pMonsterData) {
       pMonsterData->eMonsterType |= MONTYPE_POSSESSED;
     }
@@ -1512,7 +1512,7 @@ void __fastcall MonumodSetEventTimer(D2UnitStrc * pUnit, int32_t nIndex, BOOL bU
 // 1.14d mac: 001e558b
 int __fastcall MagicResist(D2UnitStrc * pUnit, int32_t nIndex, BOOL bUnknown) {
     // codegen-chosen: the body nested under the type and immunity tests, and under VC8 no value on the paths that fall off the end, as the original.
-    if (D2Common::Units::GetTypeInline(pUnit) == UNIT_MONSTER && bUnknown) {
+    if (D2Common::Units::GetType(pUnit) == UNIT_MONSTER && bUnknown) {
       if (nIndex == 0x1c) {
         const int nDefense = 2 * D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_armorclass, 0);
         D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_armorclass, nDefense, 0);
@@ -1864,7 +1864,7 @@ void __fastcall FireEnchanted(D2UnitStrc * pUnit, int32_t nIndex, BOOL bUnique) 
     if (!pUnit) {
       return;
     }
-    if (GetTypeInline(pUnit) != UNIT_MONSTER) {
+    if (GetType(pUnit) != UNIT_MONSTER) {
       return;
     }
 
@@ -1892,7 +1892,7 @@ void __fastcall LightningEnchanted(D2UnitStrc * pUnit, int32_t nIndex, BOOL bUni
     if (!pUnit) {
       return;
     }
-    if (GetTypeInline(pUnit) != UNIT_MONSTER) {
+    if (GetType(pUnit) != UNIT_MONSTER) {
       return;
     }
 
@@ -1912,7 +1912,7 @@ void __fastcall LightningEnchanted(D2UnitStrc * pUnit, int32_t nIndex, BOOL bUni
     MagicResist(pUnit, nIndex, bUnique);
 }
 
-using ::D2Common::Units::GetTypeInline;
+using ::D2Common::Units::GetType;
 
 // Monster modifier (umod) application for the Cold Enchanted boss affix. For a UNIT_MONSTER, derives difficulty index (0/1/2) and a single-vs-multiplayer index, reads the level-scaled damage base from MonLvl.txt DM[], and using GetUmodConstant scalars computes and adds cold min/max damage (UNITSTAT_coldmindam/coldmaxdam) and a cold-length stat. Picks the normal vs alternate (bUnknown) constant set. Then chains into MagicResist for the affix's resistance component. No return value.
 // 1.14d mac: 001e5fb3
@@ -1922,7 +1922,7 @@ void __fastcall ColdEnchanted(D2UnitStrc * pUnit, int32_t nIndex, BOOL bUnique) 
     if (!pUnit) {
       return;
     }
-    if (GetTypeInline(pUnit) != UNIT_MONSTER) {
+    if (GetType(pUnit) != UNIT_MONSTER) {
       return;
     }
 
@@ -1951,7 +1951,7 @@ void __fastcall PoisonEnchanted(D2UnitStrc * pUnit, int32_t nIndex, BOOL bUnique
     if (!pUnit) {
       return;
     }
-    if (GetTypeInline(pUnit) != UNIT_MONSTER) {
+    if (GetType(pUnit) != UNIT_MONSTER) {
       return;
     }
 
@@ -1980,7 +1980,7 @@ void __fastcall ManaBurn(D2UnitStrc * pUnit, int32_t nIndex, BOOL bUnique) {
     if (!pUnit) {
       return;
     }
-    if (GetTypeInline(pUnit) != UNIT_MONSTER) {
+    if (GetType(pUnit) != UNIT_MONSTER) {
       return;
     }
 
@@ -3038,7 +3038,7 @@ void __fastcall UmodSetLevelAndAttackRating(::SGAMEDATA * pGame, D2UnitStrc * pU
 
     D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_level, nMonLevel, 0);
     D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_tohit, nToHit, 0);
-    if (GetTypeInline(pUnit) != UNIT_MONSTER) {
+    if (GetType(pUnit) != UNIT_MONSTER) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xc42);
       exit(-1);
     }
@@ -3301,7 +3301,7 @@ D2UnitStrc * __fastcall SpawnMonster(::SGAMEDATA * pGame, D2RoomStrc * pRoom, in
     if (!pUnit) {
       return nullptr;
     }
-    if (::D2Common::Units::GetTypeInline(pUnit) == UNIT_MONSTER) {
+    if (::D2Common::Units::GetType(pUnit) == UNIT_MONSTER) {
       D2UnitDataMonsterStrc* pMonsterData = pUnit->pUnitData.pUnitDataMonster;
       uint8_t* pUModList = pMonsterData ? pMonsterData->MonUModList : nullptr;
       if (pUModList) {
@@ -3481,7 +3481,7 @@ void __fastcall InitUmods(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nInde
 
 // 1.14d mac: 001e5066
 void __fastcall AddUniqueModifier(::SGAMEDATA * pGame, D2UnitStrc * pUnit, char uMod) {
-    if (GetTypeInline(pUnit) != UNIT_MONSTER) {
+    if (GetType(pUnit) != UNIT_MONSTER) {
       return;
     }
 
@@ -3519,7 +3519,7 @@ void __fastcall AddUniqueModifier(::SGAMEDATA * pGame, D2UnitStrc * pUnit, char 
 
 // 1.14d mac: 001e510d
 void __fastcall PromoteToUnique(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    if (GetTypeInline(pUnit) != UNIT_MONSTER) {
+    if (GetType(pUnit) != UNIT_MONSTER) {
       return;
     }
 
@@ -3528,7 +3528,7 @@ void __fastcall PromoteToUnique(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
       return;
     }
 
-    pMonsterData = GetTypeInline(pUnit) == UNIT_MONSTER ? pUnit->pUnitData.pUnitDataMonster : nullptr;
+    pMonsterData = GetType(pUnit) == UNIT_MONSTER ? pUnit->pUnitData.pUnitDataMonster : nullptr;
     if (pMonsterData) {
       pMonsterData->eMonsterType |= 1;
     }
@@ -3577,7 +3577,7 @@ D2UnitStrc * __fastcall SpawnUniqueMonster(::SGAMEDATA * pGame, D2RoomStrc * pRo
     }
 
     pGame->nBossFlagList[nClassId >> 3] |= (uint8_t)Fog::BitBuffer::gadwBitMasks[nClassId & 7];
-    if (D2Common::Units::GetTypeInline(pUnit) == UNIT_MONSTER) {
+    if (D2Common::Units::GetType(pUnit) == UNIT_MONSTER) {
       D2UnitDataMonsterStrc* pMonsterData = pUnit->pUnitData.pUnitDataMonster;
       if (pMonsterData) {
         pMonsterData->eMonsterType |= 2;
@@ -3750,7 +3750,7 @@ int32_t __fastcall CalcCorpseBombDamage(::SGAMEDATA * pGame, int32_t nPlayerCoun
 // 1.14d mac: 001d9c45
 void __fastcall RecalculateCombatStats(D2UnitStrc * pUnit, int32_t eMode) {
     D2MonStatsTxt* pMonStats = nullptr;
-    if (D2Common::Units::GetTypeInline(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
+    if (D2Common::Units::GetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
       pMonStats = pUnit->pUnitData.pUnitDataMonster->pMonStatsTxt;
     }
 
@@ -3931,7 +3931,7 @@ void __fastcall SetSandLeaperHitResultFlag(::SGAMEDATA * pGame, D2UnitStrc * pAt
       return;
     }
 
-    if (GetTypeInline(pUnit) != UNIT_MONSTER) {
+    if (GetType(pUnit) != UNIT_MONSTER) {
       return;
     }
 

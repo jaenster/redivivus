@@ -544,7 +544,7 @@ static void __stdcall sMonsterSendNpcHealthUpdate(D2ClientStrc * pClient, D2Unit
     GAME::SCmd::SendUnitChange(pClient, '\f', '\x01', GetGUIDInline(pUnit), '\x13', nHitClass, byHpPct);
 }
 
-using ::D2Common::Units::GetTypeInline;
+using ::D2Common::Units::GetType;
 
 // The flag bit as the original's header getter returns it: a value of its own, tested in a register.
 // steer-ok: generated-form FlagBit getter
@@ -569,7 +569,7 @@ void __fastcall PacketUpdateForClient(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
       if (FlagBit_D2UnitStrc_eUnitFlagsEx_16(pUnit)) {
         wPosY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
         wPosX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
-        GAME::SCmd::SendWarpXY(pClient, '\x15', GetTypeInline(pUnit), GetGUIDInline(pUnit), wPosX, wPosY, '\x01');
+        GAME::SCmd::SendWarpXY(pClient, '\x15', GetType(pUnit), GetGUIDInline(pUnit), wPosX, wPosY, '\x01');
         SUnit::UpdateRoomClientVisibility(pGame, pUnit, nullptr);
       }
       if (D2Common::Units::CheckFlags(pUnit, UNITFLAG_DOUPDATE)) {

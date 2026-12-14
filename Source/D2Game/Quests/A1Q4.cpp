@@ -407,7 +407,7 @@ void __fastcall SendQuestStatePacket(D2UnitStrc * pUnit) {
     GAME::SCmd::SendQuestState(pClient, &abyPacketBuf);
 }
 
-using ::D2Common::Units::GetTypeInline;
+using ::D2Common::Units::GetType;
 
 // A1Q4 — Q04_DespawnRogueGuards (per-monster iterate callback).
 // For each Rogue guard monster (classId 0x92) escorting/blocking near Tristram:
@@ -421,7 +421,7 @@ BOOL __fastcall RemoveCainFromTristram(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
     if (!pUnit || UnitGetClass(pUnit) != 0x92) {
       return 0;
     }
-    if (GetTypeInline(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
+    if (GetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
       pMonsterAi = pUnit->pUnitData.pUnitDataMonster->pMonsterAi;
     } else {
       pMonsterAi = 0;

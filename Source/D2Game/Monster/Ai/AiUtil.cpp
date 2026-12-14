@@ -242,13 +242,13 @@ namespace D2Game::Monster::AI {
 
 using ::D2Common::Units::GetClassIdInline;
 using ::D2Common::Units::GetGUIDInline;
-using ::D2Common::Units::GetTypeInline;
+using ::D2Common::Units::GetType;
 using ::D2Common::Units::GetXPosFromDynamicPathUnitInline;
 using ::D2Common::Units::GetYPosFromDynamicPathUnitInline;
 using ::D2Common::Units::GetAnimModeInline;
 
 static inline BOOL sIsUnitType(D2UnitStrc* pUnit, eD2UnitType eType) {
-    if (GetTypeInline(pUnit) == eType) {
+    if (GetType(pUnit) == eType) {
       return TRUE;
     }
 
@@ -1076,7 +1076,7 @@ D2UnitStrc * __fastcall ForEach(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Monst
 
 // ForEach callback: for each living monster pOther within pCountBuf[3] distance of pUnit, increments a bucket in pCountBuf based on classId. Buckets 0-7 track specific Pandemonium-era minion classes (0x2C0, 0x2C1, 0x2C5, 0x2C7, 0x2C8, 0x2DB/DC/DD, plus a generic overflow bucket). Used to tally nearby minion composition for AI decisions.
 uint32_t __fastcall CountNearbyMinionsByClass(uint32_t nUnused, D2UnitStrc * pUnit, D2UnitStrc * pOther, int * pCountBuf) {
-    if (!(GetTypeInline(pOther) == UNIT_MONSTER)) {
+    if (!(GetType(pOther) == UNIT_MONSTER)) {
       return 0;
     }
 
@@ -1242,7 +1242,7 @@ D2UnitStrc * __fastcall FindUnitAtPositionByBaseId(uint32_t nUnused, D2RoomStrc 
     }
 
     for (D2UnitStrc* pUnitIter = pRoom->pUnitList; pUnitIter; pUnitIter = pUnitIter->pRoomNext) {
-      if (D2Common::Units::GetTypeInline(pUnitIter) != UNIT_MONSTER) {
+      if (D2Common::Units::GetType(pUnitIter) != UNIT_MONSTER) {
         continue;
       }
       D2MonStatsTxt* pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(UnitGetClass(pUnitIter));
@@ -1272,7 +1272,7 @@ D2_INLINE BOOL __fastcall CanSwitchAi2(D2UnitStrc * pUnit, int32_t nAiSpecialSta
       return 0;
     }
 
-    if (GetTypeInline(pUnit) != UNIT_MONSTER) {
+    if (GetType(pUnit) != UNIT_MONSTER) {
       return 0;
     }
 
@@ -1369,7 +1369,7 @@ static BOOL __stdcall sCheckSwitchTarget(D2UnitStrc * * ppUnit, int * pDistance,
 static BOOL __stdcall sFindSwitchAiTarget(int32_t bNeedLOS, int32_t bRequireLOS, D2UnitStrc * * ppOutUnit, int * pOutDistance, ::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     D2UnitStrc* pTarget = nullptr;
     int nDistance = 0;
-    if (GetTypeInline(pUnit) != UNIT_MONSTER) {
+    if (GetType(pUnit) != UNIT_MONSTER) {
       return 0;
     }
 

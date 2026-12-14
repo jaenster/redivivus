@@ -245,7 +245,7 @@ namespace D2Game::Monster::AI {
 
 using ::D2Common::Units::GetClassIdInline;
 using ::D2Common::Units::GetGUIDInline;
-using ::D2Common::Units::GetTypeInline;
+using ::D2Common::Units::GetType;
 using ::D2Common::Units::GetXPosFromDynamicPathUnitInline;
 using ::D2Common::Units::GetYPosFromDynamicPathUnitInline;
 using ::D2Common::Units::GetAnimModeInline;
@@ -356,7 +356,7 @@ void __fastcall AttachCorrectAiFuncToMonster(::SGAMEDATA * pGame, D2UnitStrc * p
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1a6);
       exit(-1);
     }
-    if (!pGame || !pUnit || !pMonsterAiGeneral || nFunctionId >= 0x12 || D2Common::Units::GetTypeInline(pUnit) != UNIT_MONSTER) {
+    if (!pGame || !pUnit || !pMonsterAiGeneral || nFunctionId >= 0x12 || D2Common::Units::GetType(pUnit) != UNIT_MONSTER) {
       return;
     }
 

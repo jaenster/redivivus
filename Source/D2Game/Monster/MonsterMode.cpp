@@ -183,10 +183,10 @@ static inline void __stdcall sConsumeStoredPosition(int * pX, int * pY, uint8_t 
     pMonData->nStepsOverride = '\0';
 }
 
-using ::D2Common::Units::GetTypeInline;
+using ::D2Common::Units::GetType;
 // 1.14d mac: 001da750
 void __fastcall ResetEngagedCombatAndStats(D2UnitStrc * pUnit) {
-    D2MonsterPathParamStrc* pAiParam = GetTypeInline(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster ? pUnit->pUnitData.pUnitDataMonster->pPathParamOrName.pPathParam : nullptr;
+    D2MonsterPathParamStrc* pAiParam = GetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster ? pUnit->pUnitData.pUnitDataMonster->pPathParamOrName.pPathParam : nullptr;
     pAiParam->nPathTypeOverride = 0;
     pAiParam->nVelocityOverride = 0;
     pAiParam->nStepsOverride = '\0';
@@ -828,7 +828,7 @@ BOOL __fastcall MonmodeRemoveModeChangeTimer(::SGAMEDATA * pGame, D2UnitStrc * p
     return 1;
 }
 
-using ::D2Common::Units::GetTypeInline;
+using ::D2Common::Units::GetType;
 
 // Damages each live player within distance 2 of the dying monster pUnit (after a collision test) for 1/32 of that player's hit points, through DamageApplyDamageToUnit. Called once from OnDeathDispatch (0x005a70d8).
 static void sApplyDeathAreaDamage(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
@@ -840,7 +840,7 @@ static void sApplyDeathAreaDamage(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     D2UnitStrc* pTarget;
     D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     for (pTarget = pRoom->pUnitList; pTarget; pTarget = pTarget->pRoomNext) {
-      if (GetTypeInline(pTarget) == UNIT_PLAYER && UnitGetMode(pTarget) != eD2PlayerAnimMode_ns::Dead) {
+      if (GetType(pTarget) == UNIT_PLAYER && UnitGetMode(pTarget) != eD2PlayerAnimMode_ns::Dead) {
         nDamage = D2Common::Collision::GetCollisionDistance(pUnit, pTarget);
         if (nDamage <= 2) {
           _bInRange = D2Common::Units::TestCollisionBetweenInteractingUnits(pTarget, pUnit, 0x3c01);
@@ -1539,7 +1539,7 @@ void __fastcall MonmodeEventEndAnimation(::SGAMEDATA * pGame, D2UnitStrc * pUnit
 // 1.14d mac: 001db226
 int32_t __stdcall ExecuteLifecycleTransition(::SGAMEDATA * pGame, D2ModeChangeStrc * pMonsterKill, int32_t bResetSkillOnSameMode) {
     D2UnitStrc* pUnit = pMonsterKill->pUnit;
-    if (D2Common::Units::GetTypeInline(pUnit) != UNIT_MONSTER) {
+    if (D2Common::Units::GetType(pUnit) != UNIT_MONSTER) {
       return 0;
     }
 

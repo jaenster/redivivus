@@ -274,7 +274,7 @@ static uint32_t __stdcall sNPCBeginInteraction(::SGAMEDATA * pGame, D2MonsterAiS
     Quests::QUESTS::OnNpcInteraction(pClient, pPlayer, pNpcUnit, pTxtMsg);
     npcInfoPkt.nUnitGUID = UnitGetId(pNpcUnit);
     npcInfoPkt.nId = 0x27;
-    npcInfoPkt.eUnitType = (uint8_t)D2Common::Units::GetTypeInline(pNpcUnit);
+    npcInfoPkt.eUnitType = (uint8_t)D2Common::Units::GetType(pNpcUnit);
     D2Common::Text::BuildPacket0x27Messages(pTxtMsg, &npcInfoPkt.nMessageCount);
     GAME::SCmd::SendNpcInfo(pClient, &npcInfoPkt);
     D2Common::Text::FreeTxtMessageForPacket0x27(pTxtMsg);
@@ -500,17 +500,17 @@ static BOOL __stdcall sUnitHasSwitchAiSet(D2UnitStrc * pMonster) {
     return 0;
 }
 
-using ::D2Common::Units::GetTypeInline;
+using ::D2Common::Units::GetType;
 
 // nParam arrives in EDX, survives the UnitHasSwitchAiSet call (that callee clobbers only EAX/ECX) and is stored to nAiRelated2.
 // 1.14d mac: 001d930b
 BOOL __fastcall AiSetSwitchAiTargetParams(D2UnitStrc * pUnit, int32_t nSwitchAiMode, uint32_t nTargetGUID) {
-    if (GetTypeInline(pUnit) != UNIT_MONSTER || nSwitchAiMode >= 5) {
+    if (GetType(pUnit) != UNIT_MONSTER || nSwitchAiMode >= 5) {
       return 0;
     }
 
     if (sUnitHasSwitchAiSet(pUnit)) {
-      if (GetTypeInline(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
+      if (GetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
         D2UnitDataMonsterStrc* pMonsterData = pUnit->pUnitData.pUnitDataMonster;
         pMonsterData->nAiRelated2 = nSwitchAiMode;
         pMonsterData->nAiRelated1 = nTargetGUID;
@@ -530,7 +530,7 @@ static inline D2UnitDataMonsterStrc * GetMonsterDataInline(D2UnitStrc * pUnit) {
 
 // 1.14d mac: 001d938f
 int32_t __fastcall AiGetSwitchAiParam1(D2UnitStrc * pUnit) {
-    if (GetTypeInline(pUnit) == UNIT_MONSTER) {
+    if (GetType(pUnit) == UNIT_MONSTER) {
       D2UnitDataMonsterStrc* pMonsterData = GetMonsterDataInline(pUnit);
       if (pMonsterData) {
         return pMonsterData->nAiRelated2;
@@ -541,7 +541,7 @@ int32_t __fastcall AiGetSwitchAiParam1(D2UnitStrc * pUnit) {
 
 // 1.14d mac: 001d93ac
 uint32_t __fastcall AiGetSwitchAiParam2(D2UnitStrc * pUnit) {
-    if (GetTypeInline(pUnit) == UNIT_MONSTER) {
+    if (GetType(pUnit) == UNIT_MONSTER) {
       D2UnitDataMonsterStrc* pMonsterData = GetMonsterDataInline(pUnit);
       if (pMonsterData) {
         return pMonsterData->nAiRelated1;
@@ -552,7 +552,7 @@ uint32_t __fastcall AiGetSwitchAiParam2(D2UnitStrc * pUnit) {
 
 // 1.14d mac: 001d93c9
 void __fastcall AiClearSwitchAiTargetParams(D2UnitStrc * pUnit) {
-    if (GetTypeInline(pUnit) != UNIT_MONSTER) {
+    if (GetType(pUnit) != UNIT_MONSTER) {
       return;
     }
 
@@ -565,7 +565,7 @@ void __fastcall AiClearSwitchAiTargetParams(D2UnitStrc * pUnit) {
     pMonsterData->nAiRelated1 = 0;
 }
 
-using ::D2Common::Units::GetTypeInline;
+using ::D2Common::Units::GetType;
 // 1.14d mac: 001d93ef
 uint32_t __fastcall NpcStateIsntZero(D2UnitStrc * pUnit, D2UnitStrc * pPlayer) {
     if (!pUnit) {
@@ -573,7 +573,7 @@ uint32_t __fastcall NpcStateIsntZero(D2UnitStrc * pUnit, D2UnitStrc * pPlayer) {
     }
 
     D2MonsterAiStrc* pMonsterAi = nullptr;
-    if (GetTypeInline(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
+    if (GetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
       pMonsterAi = pUnit->pUnitData.pUnitDataMonster->pMonsterAi;
     }
     if (!pMonsterAi) {

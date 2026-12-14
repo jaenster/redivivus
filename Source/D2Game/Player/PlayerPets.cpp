@@ -1351,7 +1351,7 @@ static BOOL __stdcall sKillPetOnRecast(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
 // Handles re-cast of a summoning skill onto an existing pet unit (pPet may be null for a fresh summon). Removes conflicting pets by group, trims excess via PetsSetMaxAndTrimExcess, checks for valid recast via KillPetOnRecast, then iterates all units calling SummonAndAssign to bind the new/existing minion to the owner. pPet==null summons a fresh minion; non-null re-assigns the specified monster.
 // 1.14d mac: 001f9b42
 void __fastcall SkillResummonPet(::SGAMEDATA * pGame, D2UnitStrc * pOwner, D2UnitStrc * pPet, int32_t nPetTypeId, int32_t nSkillCalc) {
-    if (D2Common::Units::GetTypeInline(pOwner) != UNIT_PLAYER) {
+    if (D2Common::Units::GetType(pOwner) != UNIT_PLAYER) {
       return;
     }
 

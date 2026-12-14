@@ -543,7 +543,7 @@ int __fastcall IsUnitItem(D2UnitStrc * pUnit) {
 // Removes an item unit from its owning D2InventoryStrc. Validates inventory signature (0x1020304), removes the item from its grid slot, clears the cursor-item pointer or unlinks it from the item list, zeroes the item's inventory/grid references, clears the owner's stat bonuses via RemoveFromOwnerAndRecalc, and clears dwPrimaryWeaponGUID if it matched. Returns 1 on success, 0 on any validation failure.
 // 1.14d mac: 001670b9
 BOOL __fastcall RemoveItemFromInventory(D2UnitStrc * pItem) {
-    if (Units::GetTypeInline(pItem) == UNIT_ITEM) {
+    if (Units::GetType(pItem) == UNIT_ITEM) {
       D2ItemInventoryNodeStrc* pItemNode = sGetItemInventoryNode(pItem);
       if (!pItemNode) {
         return 0;
@@ -871,7 +871,7 @@ static BOOL __stdcall sPlaceItemInGrid(D2InventoryStrc * pInventory, D2UnitStrc 
 
     if (Units::GetAnimModeInline(pUnit) == eD2ItemAnimMode_ns::Ground && Units::UnitGetRoom(pUnit)) {
       if (Units::CheckFlagWithMask(pUnit, UNITFLAGEX_SERVERUNIT)) {
-        DUNGEON::Dungeon::AllocDrlgDelete(Units::UnitGetRoom(pUnit), Units::GetTypeInline(pUnit), Units::GetGUIDInline(pUnit));
+        DUNGEON::Dungeon::AllocDrlgDelete(Units::UnitGetRoom(pUnit), Units::GetType(pUnit), Units::GetGUIDInline(pUnit));
       }
 
       Units::RemoveCollisionVector(pUnit);
@@ -932,7 +932,7 @@ BOOL __stdcall PutItemInInventory(D2InventoryStrc * pInventory, D2UnitStrc * pUn
     if (!pUnit || (eItemType = UnitGetType(pUnit)) != UNIT_ITEM) {
       return 0;
     }
-    if (Units::GetTypeInline(pOwner) != eItemType) {
+    if (Units::GetType(pOwner) != eItemType) {
       return 1;
     }
 
@@ -1220,7 +1220,7 @@ BOOL __stdcall AutoPlaceItemInGrid(D2InventoryStrc * pInventory, D2UnitStrc * pU
     if (!pInventory) {
       return 0;
     }
-    if (Units::GetTypeInline(pUnit) == UNIT_ITEM) {
+    if (Units::GetType(pUnit) == UNIT_ITEM) {
       if (!FindItemGridPosition(pInventory, pUnit, eInvPage, &nFoundX, &nFoundY, nPage)) {
         return 0;
       }
@@ -1242,7 +1242,7 @@ BOOL __stdcall CheckGridCollisions(D2InventoryStrc * pInventory, D2UnitStrc * pU
     if (pInventory->nSignatureMagic != 0x1020304) {
       return 0;
     }
-    if (Units::GetTypeInline(pUnit) != UNIT_ITEM) {
+    if (Units::GetType(pUnit) != UNIT_ITEM) {
       return 0;
     }
     if (nPage == 0xff) {
@@ -2784,7 +2784,7 @@ void __stdcall UpdatePrimaryWeapon(D2InventoryStrc * pInventory, D2UnitStrc * pU
     if (!pInventory) {
       return;
     }
-    if (Units::GetTypeInline(pUnit) != UNIT_ITEM) {
+    if (Units::GetType(pUnit) != UNIT_ITEM) {
       return;
     }
     if (!ITEMS::Items::ITEMSIsA(pUnit, ITEMTYPE_Weapon)) {
@@ -2821,7 +2821,7 @@ void __stdcall UpdatePrimaryWeapon(D2InventoryStrc * pInventory, D2UnitStrc * pU
 // 1.14d mac: 001695eb
 void __stdcall SwapPrimaryWeaponOnRemoval(D2InventoryStrc * pInventory, D2UnitStrc * pUnit) {
     D2UnitStrc* pOtherArmWeapon;
-    if (!pInventory || !pUnit || Units::GetTypeInline(pUnit) != UNIT_ITEM || !ITEMS::Items::ITEMSIsA(pUnit, ITEMTYPE_Weapon)) {
+    if (!pInventory || !pUnit || Units::GetType(pUnit) != UNIT_ITEM || !ITEMS::Items::ITEMSIsA(pUnit, ITEMTYPE_Weapon)) {
       return;
     }
 
@@ -4609,14 +4609,14 @@ int32_t __stdcall GetEquipActionForBodySlot(D2UnitStrc * pUnit, eD2BodyLocDWORD 
     return sCalcSwapActionCode(pItem, pCurrentSlotItem);
 }
 
-using ::D2Common::Units::GetTypeInline;
+using ::D2Common::Units::GetType;
 
 // 1.14d mac: 00169f41
 D2_INLINE D2UnitStrc * __stdcall GetNextItem(D2UnitStrc * pUnit) {
     if (!pUnit) {
       return nullptr;
     }
-    if (GetTypeInline(pUnit) != UNIT_ITEM) {
+    if (GetType(pUnit) != UNIT_ITEM) {
       return nullptr;
     }
 
@@ -4635,7 +4635,7 @@ D2_INLINE D2UnitStrc * __stdcall GetCarriedItem(D2UnitStrc * pUnit) {
       return nullptr;
     }
 
-    return GetTypeInline(pUnit) != UNIT_ITEM ? nullptr : pUnit;
+    return GetType(pUnit) != UNIT_ITEM ? nullptr : pUnit;
 }
 
 // 1.14d mac: 0016a184
@@ -4656,7 +4656,7 @@ int32_t __stdcall ItemGetItemDataD2InventoryGridType(D2UnitStrc * pUnit) {
     if (!pUnit) {
       return 0;
     }
-    if (GetTypeInline(pUnit) != UNIT_ITEM) {
+    if (GetType(pUnit) != UNIT_ITEM) {
       return 0;
     }
 
@@ -4676,7 +4676,7 @@ static inline D2UnitDataItemStrc * GetItemDataInline(D2UnitStrc * pUnit) {
 }
 
 D2UnitStrc * __stdcall IsItemOwnedBy(D2InventoryStrc * pInventory, D2UnitStrc * pUnit) {
-    if (pInventory && GetTypeInline(pUnit) == UNIT_ITEM && GetItemDataInline(pUnit)) {
+    if (pInventory && GetType(pUnit) == UNIT_ITEM && GetItemDataInline(pUnit)) {
       D2ItemInventoryNodeStrc* ppTradeCopyInventory;
       ppTradeCopyInventory = &GetItemDataInline(pUnit)->sInvNode;
       if (ppTradeCopyInventory) {

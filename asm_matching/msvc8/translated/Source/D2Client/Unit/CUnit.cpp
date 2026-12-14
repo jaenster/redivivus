@@ -559,7 +559,7 @@ int __fastcall SkillSelectProcIsCorpseConsumableBasic(D2UnitStrc * pUnit, D2Unit
     return bConsumable;
 }
 
-using ::D2Common::Units::GetTypeInline;
+using ::D2Common::Units::GetType;
 
 // SelectProc=3 handler: target must be a consumable corpse that can be converted and is not monsterId 0x4e (Bone Golem/special). Used for Raise Skeleton-type skills. pUnit (ECX) is the caster and is not read; pTargetUnit (EDX) is the unit under the cursor, which sSkillCheckActiveSkillSelectProc puts in EDX (00464335) and sSkillExecuteSelectProc passes through to the CALL at 004642f1.
 // 1.14d mac: 000fe8c2
@@ -577,7 +577,7 @@ int __fastcall SkillSelectProcIsConvertibleCorpse(D2UnitStrc * pUnit, D2UnitStrc
     if (!bCanBeConverted) {
       return 0;
     }
-    if (GetTypeInline(pTargetUnit) != UNIT_MONSTER) {
+    if (GetType(pTargetUnit) != UNIT_MONSTER) {
       return 0;
     }
 
@@ -1261,7 +1261,7 @@ using ::D2Common::Units::GetGUIDInline;
 // 1.14d mac: 000ff2f2
 uint32_t __fastcall SkillIsTargetOwnedPet(D2UnitStrc * pUnit, D2UnitStrc * pTarget) {
     BOOL bHasPetSkill = FALSE;
-    if (!pUnit || !pTarget || GetTypeInline(pUnit) != UNIT_PLAYER && pTarget->eUnitType != UNIT_MONSTER) {
+    if (!pUnit || !pTarget || GetType(pUnit) != UNIT_PLAYER && pTarget->eUnitType != UNIT_MONSTER) {
       return 0;
     }
 
@@ -1296,7 +1296,7 @@ uint32_t __fastcall SkillIsTargetAlliedUnit(D2UnitStrc * pUnit, D2UnitStrc * pTa
     if (!pUnit || !pTarget) {
       return 0;
     }
-    if (GetTypeInline(pUnit) != UNIT_PLAYER && pTarget->eUnitType != UNIT_PLAYER && pTarget->eUnitType != UNIT_MONSTER) {
+    if (GetType(pUnit) != UNIT_PLAYER && pTarget->eUnitType != UNIT_PLAYER && pTarget->eUnitType != UNIT_MONSTER) {
       return 0;
     }
 

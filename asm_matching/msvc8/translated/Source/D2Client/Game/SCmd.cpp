@@ -1935,7 +1935,7 @@ void __fastcall SCmdGameQuestRecord(D2SCmdGameQuestRecordStrc * pBytes) {
     UI::npcmenu::ReadGameQuestRecord(pBytes->szQuestBits);
 }
 
-using ::D2Common::Units::GetTypeInline;
+using ::D2Common::Units::GetType;
 using ::D2Common::Units::GetGUIDInline;
 // Constructs a fake S2C 0x47 packet from a unit's type/GUID and feeds it directly to CltRecalcAllEquippedItems. Used client-side when stat changes are detected locally (e.g., level-up via sHandleStatChangeEffect) without waiting for the server packet.
 // 1.14d mac: 0007ab03
@@ -1945,7 +1945,7 @@ static void sItemCltRecalcEquippedFromUnit(D2UnitStrc * pUnit) {
       return;
     }
 
-    sFakePacket.eUnitType = (uint8_t)GetTypeInline(pUnit);
+    sFakePacket.eUnitType = (uint8_t)GetType(pUnit);
     sFakePacket.nPacketId = 0x47;
     sFakePacket.nUnitGUID = GetGUIDInline(pUnit);
     UNIT::CltRecalcAllEquippedItems(&sFakePacket, 0);
@@ -2644,7 +2644,7 @@ void __fastcall SCmdUpdateEnvironment(D2SCmdActTimeOfDayStrc * pBytes) {
       return;
     }
 
-    recalcPacket.eUnitType = (uint8_t)GetTypeInline(pPlayer);
+    recalcPacket.eUnitType = (uint8_t)GetType(pPlayer);
     recalcPacket.nUnitGUID = UnitGetId(pPlayer);
     recalcPacket.nPacketId = 0x47;
     UNIT::CltRecalcAllEquippedItems(&recalcPacket, 0);

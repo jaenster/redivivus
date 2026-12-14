@@ -191,7 +191,7 @@ static int gArmTypeTokens[3] = {0}; D2_STATIC_GUARD(gArmTypeTokens, "gArmTypeTok
 namespace D2Client { namespace Engine { namespace GfxUtil {
 
 using ::D2Common::Units::GetClassIdInline;
-using ::D2Common::Units::GetTypeInline;
+using ::D2Common::Units::GetType;
 
 static void sPadTokenString(char * szText1, char * szText2) {
     const char cInput0 = szText1[0];
@@ -673,7 +673,7 @@ BOOL __fastcall UnitHasAnimMode(D2UnitStrc * pUnit, uint32_t nMode) {
       return 0;
     }
 
-    eD2UnitType eType = GetTypeInline(pUnit);
+    eD2UnitType eType = GetType(pUnit);
     nClassId = GetClassIdInline(pUnit);
     int32_t nAnimMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
     D2Common::Skills::GetStateTransformGfx(pUnit, &eType, &nClassId, &nAnimMode, ".\\ENGINE\\GfxUtil.cpp", 0x25b);
@@ -885,7 +885,7 @@ static void __stdcall sUpdateDirectionForMode(uint32_t nDirection, int32_t nAnim
       return;
     }
 
-    eD2UnitType eType = GetTypeInline(pUnit);
+    eD2UnitType eType = GetType(pUnit);
     nClassId = GetClassIdInline(pUnit);
 
     nAnimMode = D2Common::Units::GetAnimOrSeqMode(pUnit);

@@ -409,7 +409,7 @@ void __fastcall PlayerSendStateListToClient(D2UnitStrc * pUnit, D2ClientStrc * p
     memcpy(aStateFlags, pStateFlags, nFlagWordCount * sizeof(aStateFlags[0]));
     D2SCmdUnitStateAllExStrc sPacket;
     sPacket.nPacketId = 0xaa;
-    sPacket.nUnitType = D2Common::Units::GetTypeInline(pUnit);
+    sPacket.nUnitType = D2Common::Units::GetType(pUnit);
     sPacket.nUnitGUID = UnitGetId(pUnit);
     Fog::BitBuffer::InitBitBuffer(&sBitBuffer, sPacket.aBitStream, sizeof(sPacket.aBitStream));
     for (int i = 0, nStateBase = 0; i < nFlagWordCount; i++, nStateBase += 32) {
@@ -594,7 +594,7 @@ void __fastcall PlayerSendHoverTextToClient(D2UnitStrc * pUnit, D2ClientStrc * p
       memset(&sPacket, 0, sizeof(sPacket));
 #endif
       sPacket.nUnitGUID = D2Common::Units::GetGUIDInline(pUnit);
-      const eD2UnitType eUnitType = D2Common::Units::GetTypeInline(pUnit);
+      const eD2UnitType eUnitType = D2Common::Units::GetType(pUnit);
       sPacket.nPacketId = 0x26;
       sPacket.nMsgSubType = (uint8_t)eUnitType;
       sPacket.szName[0] = '\0';
@@ -608,7 +608,7 @@ void __fastcall PlayerSendHoverTextToClient(D2UnitStrc * pUnit, D2ClientStrc * p
     }
 }
 
-using ::D2Common::Units::GetTypeInline;
+using ::D2Common::Units::GetType;
 
 void __fastcall SendSoundPacketToClient(D2UnitStrc * pUnit, D2ClientStrc * pClient) {
     D2SCmdPlaySoundStrc sPacket;
@@ -624,7 +624,7 @@ void __fastcall SendSoundPacketToClient(D2UnitStrc * pUnit, D2ClientStrc * pClie
     sPacket.nUnitGUID = UnitGetId(pUnit);
     sPacket.nSoundId = (uint16_t)pUnit->uSideData.pServerSide.nEventSound;
     sPacket.nPacketId = ',';
-    sPacket.nUnitType = GetTypeInline(pUnit);
+    sPacket.nUnitType = GetType(pUnit);
     GAME::SCmd::SendPlaySound(pClient, &sPacket);
 }
 
@@ -763,12 +763,12 @@ void __fastcall SendUnitMessagePacket(D2UnitStrc * pUnit, D2UnitStrc * pTarget, 
     pMsg->uArgs.sA3.nProgressParam = byParam;
     pMsg->uArgs.sA3.nSkillId = wArg1;
     pMsg->uArgs.sA3.nSkillLevel = wArg2;
-    pMsg->uArgs.sA3.eUnitType = D2Common::Units::GetTypeInline(pUnit);
+    pMsg->uArgs.sA3.eUnitType = D2Common::Units::GetType(pUnit);
     pMsg->uArgs.sA3.nUnitGUID = D2Common::Units::GetGUIDInline(pUnit);
     pMsg->uArgs.sA3.dwParam1 = dwParam1;
     pMsg->uArgs.sA3.dwParam2 = dwParam2;
     if (pTarget) {
-      pMsg->uArgs.sA3.eTargetType = D2Common::Units::GetTypeInline(pTarget);
+      pMsg->uArgs.sA3.eTargetType = D2Common::Units::GetType(pTarget);
       pMsg->uArgs.sA3.nTargetGUID = D2Common::Units::GetGUIDInline(pTarget);
     } else {
       pMsg->uArgs.sA3.nTargetGUID = -1;

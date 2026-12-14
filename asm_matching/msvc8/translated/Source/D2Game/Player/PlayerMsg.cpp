@@ -728,7 +728,7 @@ void __fastcall UpgradeLifeAndHitClass(D2UnitStrc * pUnit, D2ClientStrc * pClien
 
 using ::D2Common::Units::GetGUIDInline;
 
-using ::D2Common::Units::GetTypeInline;
+using ::D2Common::Units::GetType;
 
 // 1.14d mac: 001fee3d
 void __fastcall SendReassignPlayer(D2UnitStrc * pUnitStrc, D2ClientStrc * pClient, uint8_t bWarpFade) {
@@ -752,7 +752,7 @@ void __fastcall SendReassignPlayer(D2UnitStrc * pUnitStrc, D2ClientStrc * pClien
       wPosX = 0;
     }
 
-    GAME::SCmd::SendWarpXY(pClient, '\x15', GetTypeInline(pUnitStrc), GetGUIDInline(pUnitStrc), (uint16_t)wPosX, (uint16_t)wPosY, bWarpFade);
+    GAME::SCmd::SendWarpXY(pClient, '\x15', GetType(pUnitStrc), GetGUIDInline(pUnitStrc), (uint16_t)wPosX, (uint16_t)wPosY, bWarpFade);
 }
 
 // Broadcasts the player's current skill cast to nearby clients. If the skill has a valid target unit visible to the client, sends packet 0x4C (target-entity cast). Otherwise sends packet 0x4D (XY cast) using the caster's SP1 path coordinates. Skips if the skill has flag bit 2 set and the caster is the client's own player unit.
@@ -778,7 +778,7 @@ void __fastcall SendUnitCast0x4d(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Clie
     uint8_t nSkillLevel = D2Common::Skills::GetSkillLevel(pUnit, pSkill, 1);
     if (pTarget && GAME::Clients::IsUnitNearClient(pTarget, pClient)) {
       uint32_t dwTargetGUID = UnitGetId(pTarget); // steer-ok: the original reads the target GUID before its type
-      GAME::SCmd::SendUnitCastSkillTarget0x4DUnitCastSkillXY(pClient, '\0', dwCasterGUID, GetTypeInline(pTarget), dwTargetGUID, (uint16_t)eSkillId, 0, nSkillLevel, 0);
+      GAME::SCmd::SendUnitCastSkillTarget0x4DUnitCastSkillXY(pClient, '\0', dwCasterGUID, GetType(pTarget), dwTargetGUID, (uint16_t)eSkillId, 0, nSkillLevel, 0);
     } else {
       GAME::SCmd::SendSkillXY(pClient, 0, dwCasterGUID, D2Common::PATH::DynamicPath::GetXSP1(pUnit->pPath.pDynamicPath), D2Common::PATH::DynamicPath::GetYSP1(pUnit->pPath.pDynamicPath), (uint16_t)eSkillId, 0, nSkillLevel, 0);
     }

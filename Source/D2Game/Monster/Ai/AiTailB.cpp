@@ -242,7 +242,7 @@ namespace D2Game::Monster::AI {
 
 using ::D2Common::Units::GetClassIdInline;
 using ::D2Common::Units::GetGUIDInline;
-using ::D2Common::Units::GetTypeInline;
+using ::D2Common::Units::GetType;
 using ::D2Common::Units::GetXPosFromDynamicPathUnitInline;
 using ::D2Common::Units::GetYPosFromDynamicPathUnitInline;
 using ::D2Common::Units::GetAnimModeInline;
@@ -307,7 +307,7 @@ BOOL __fastcall AcquireKillerAsTarget(::SGAMEDATA * pGame, D2UnitStrc * pUnit, u
       D2UnitStrc* pKiller = UNIT::SUnit::GetKillerUnit(pGame, pUnit);
       D2Common::Units::SetTargetUnitForDynamicUnit(pUnit, pKiller);
       if (peUnitType) {
-        *peUnitType = GetTypeInline(pKiller);
+        *peUnitType = GetType(pKiller);
         *pTargetGUID = GetGUIDInline(pKiller);
       }
     }

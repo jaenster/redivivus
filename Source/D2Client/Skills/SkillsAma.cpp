@@ -82,7 +82,7 @@ BOOL __fastcall CltStFuncCheckAmmoFindClosestTarget(D2UnitStrc * pUnit, eD2Skill
 
     D2Common::Skills::SetParam1(pSkill, pFoundTarget);
     if (pConfirmedTarget) {
-      D2Common::Skills::SetParam2(pSkill, D2Common::Units::GetTypeInline(pConfirmedTarget));
+      D2Common::Skills::SetParam2(pSkill, D2Common::Units::GetType(pConfirmedTarget));
       D2Common::Skills::SetParam3(pSkill, D2Common::Units::GetGUIDInline(pConfirmedTarget));
     } else {
       D2Common::Skills::SetParam2(pSkill, 1);
@@ -96,7 +96,7 @@ BOOL __fastcall CltStFuncCheckAmmoFindClosestTarget(D2UnitStrc * pUnit, eD2Skill
     return 1;
 }
 
-using ::D2Common::Units::GetTypeInline;
+using ::D2Common::Units::GetType;
 using ::D2Common::Units::GetGUIDInline;
 // Client Start handler for Amazon melee skills. Finds the closest valid melee target within GetMeleeRangePlusFour: uses the confirmed target if available, otherwise FindClosestTargetWithStats. Caps the travel distance to the skill's calc[0] value, sets SKILL param1 (distance), then writes the target's position into the path direction and stores the target type/GUID into SKILL param2/param3. Returns TRUE on success.
 // 1.14d mac: 000847c8
@@ -150,7 +150,7 @@ BOOL __fastcall CltStFuncFindClosestMeleeTargetSetParams(D2UnitStrc * pUnit, eD2
     }
 
     D2Common::PATH::DynamicPath::SetDirectionToTarget(pUnit->pPath.pDynamicPath, nTargetX, nSkillLvl, 0);
-    D2Common::Skills::SetParam2(pSkill, GetTypeInline(pConfirmedTarget));
+    D2Common::Skills::SetParam2(pSkill, GetType(pConfirmedTarget));
     D2Common::Skills::SetParam3(pSkill, GetGUIDInline(pConfirmedTarget));
     return 1;
 }
@@ -202,7 +202,7 @@ BOOL __fastcall CltStFuncFindMeleeTargetSetCalcParam(D2UnitStrc * pUnit, eD2Skil
     }
 
     D2Common::PATH::DynamicPath::SetDirectionToTarget(pUnit->pPath.pDynamicPath, nTargetX, nSkillLvl, 0);
-    D2Common::Skills::SetParam2(pSkill, GetTypeInline(pConfirmedTarget));
+    D2Common::Skills::SetParam2(pSkill, GetType(pConfirmedTarget));
     D2Common::Skills::SetParam3(pSkill, GetGUIDInline(pConfirmedTarget));
     return 1;
 }
@@ -468,7 +468,7 @@ BOOL __fastcall CltDoFuncAmaStrafe(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t
     return 1;
 }
 
-using ::D2Common::Units::GetTypeInline;
+using ::D2Common::Units::GetType;
 // Client do-func 21: Fend, also used by Zeal and Fury. Each call advances one hit of the multi-hit sequence: re-targets the nearest valid melee target when the stored one is out of range, decrements the remaining hit count (param 1), rotates the path toward the next target, applies the per-hit damage reduction and plays the hit sound. Returns 1 while hits remain.
 // Slot from skills.txt cltdofunc 21.
 // @sourcefile .\SKILLS\SkillsAma.cpp
@@ -514,7 +514,7 @@ BOOL __fastcall CltDoFuncAmaFend(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t n
     }
 
     D2Common::PATH::DynamicPath::SetDirectionToTarget(pUnit->pPath.pDynamicPath, D2Common::Units::GetXPosFromDynamicPathUnit(pNextTarget), D2Common::Units::GetYPosFromDynamicPathUnit(pNextTarget), 0);
-    D2Common::Skills::SetParam2(pSkill, GetTypeInline(pNextTarget));
+    D2Common::Skills::SetParam2(pSkill, GetType(pNextTarget));
     D2Common::Skills::SetParam3(pSkill, GetGUIDInline(pNextTarget));
     eD2Skills eCurrentSkill = D2Common::Skills::GetSkillId(pSkill, ".\\SKILLS\\SkillsAma.cpp", 0x250);
     nShotsLeft = D2Common::Skills::GetSkilParam1(eCurrentSkill);
