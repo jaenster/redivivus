@@ -630,35 +630,6 @@
       "dh": "2614c197"
     },
     {
-      "name": "SIDSendThunk",
-      "address": "0051b1b6",
-      "lines": [
-        {
-          "line": 1,
-          "address": "0051b1b6"
-        }
-      ],
-      "namespace": "Bnclient::BnSend",
-      "calledFunctions": [
-        "SIDSendThunk",
-        "Send"
-      ],
-      "usedTypes": [
-        "uint8_t"
-      ],
-      "dh": "9d3aa98e",
-      "paramStorage": [
-        [
-          "nPacketId",
-          "CL:1"
-        ],
-        [
-          "szText",
-          "EDX:4"
-        ]
-      ]
-    },
-    {
       "name": "SendLeaveGame",
       "address": "0051b1d0",
       "lines": [

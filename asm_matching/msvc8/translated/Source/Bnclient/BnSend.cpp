@@ -510,12 +510,6 @@ DWORD __stdcall SendKeepAlive() {
     return 1;
 }
 
-uint32_t __fastcall SIDSendThunk(uint8_t nPacketId, char * szText) {
-    uint32_t nPayloadSize;
-    Send(nPacketId, szText, nPayloadSize);
-    return 1;
-}
-
 // 1.14d mac: 00056dc6
 int __stdcall SendLeaveGame() {
     ::IgnoreList* ppIgnoreList = D2Common::Chat::Ignorelist::GetIgnorelist();
