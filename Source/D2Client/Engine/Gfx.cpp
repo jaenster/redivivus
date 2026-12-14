@@ -762,11 +762,6 @@ void __stdcall DrawUnitStates(D2UnitStrc * pUnit, int32_t nBlendMode, int32_t bS
     }
 }
 
-void __stdcall DrawUnitStatesHaltTail(int nLine) {
-    Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), nLine);
-    exit(-1);
-}
-
 // 1.14d mac: 000649f0
 D2_INLINE uint8_t * __fastcall GetGfxInfoCofData(D2UnitStrc * pUnit, int32_t pAnimMode) {
     D2GfxInfoUnkStrc* pCur;

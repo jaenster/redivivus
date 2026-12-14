@@ -463,7 +463,6 @@
         "GetX",
         "GetY",
         "GetScreenZ",
-        "DrawUnitStatesHaltTail",
         "memset",
         "GetDirection",
         "DC6AssignParams",
@@ -507,30 +506,6 @@
         [
           "bRaiseY",
           "Stack[0x18]:4"
-        ]
-      ]
-    },
-    {
-      "name": "DrawUnitStatesHaltTail",
-      "address": "0046e31d",
-      "lines": [
-        {
-          "line": 1,
-          "address": "0046e31d"
-        }
-      ],
-      "namespace": "D2Client::Engine::Gfx",
-      "calledFunctions": [
-        "DrawUnitStatesHaltTail",
-        "GetInstructionPointer",
-        "UnrecoverableInternalErrorHalt",
-        "exit"
-      ],
-      "dh": "562891c0",
-      "paramStorage": [
-        [
-          "nLine",
-          "Stack[0x0]:4"
         ]
       ]
     },
