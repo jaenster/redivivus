@@ -1,6 +1,6 @@
 // Redivivus' own code, not recovered from any Blizzard binary.
 //
-// Fog's Win32 file thunks (Source/SFile.cpp) on a file of the case's own in the system temporary
+// Fog's Win32 file thunks (Src/ErrorManager.cpp) on a file of the case's own in the system temporary
 // folder (GetTempPathA: TMPDIR on POSIX), deleted at the end, and SafeCreateDirectoryTree on the
 // paths it refuses before creating anything. Pure: no tables.
 #include "Source/Fog/Source/SFile.h"

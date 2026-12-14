@@ -477,6 +477,33 @@
       ]
     },
     {
+      "name": "SafeCreateDirectoryTree",
+      "address": "00406a10",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00406a10"
+        }
+      ],
+      "namespace": "Fog::Source::SFile",
+      "calledFunctions": [
+        "SafeCreateDirectoryTree",
+        "__security_check_cookie",
+        "SStrChr",
+        "memcpy"
+      ],
+      "usedTypes": [
+        "uint32_t"
+      ],
+      "dh": "70036178",
+      "paramStorage": [
+        [
+          "szPath",
+          "ECX:4"
+        ]
+      ]
+    },
+    {
       "name": "GetUseDirectCommand",
       "address": "00406d20",
       "lines": [

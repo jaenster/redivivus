@@ -180,6 +180,35 @@ DWORD __fastcall Win32SetFilePointer(HANDLE hFile, LONG lDistanceToMove, PLONG l
     return dwFilePointer;
 }
 
+// 1.14d mac: 002ef5a7
+int __fastcall SafeCreateDirectoryTree(char * szPath) {
+    char szPartialPath[260];
+    int bResult = 1;
+    if (!szPath || *szPath == '\0') {
+      return 0;
+    }
+
+    for (char* pNextSep = Storm::Source::SSTR::SStrChr(szPath + 1, '\\'); pNextSep; pNextSep = Storm::Source::SSTR::SStrChr(pNextSep + 1, '\\')) {
+      uint32_t nSegmentLen = (uint32_t)(pNextSep - szPath);
+      if (nSegmentLen >= 0x104) {
+        bResult = 0;
+        break;
+      }
+
+      memcpy(szPartialPath, szPath, nSegmentLen);
+      szPartialPath[nSegmentLen] = '\0';
+      if (!CreateDirectoryA(szPartialPath, NULL)) {
+        DWORD dwError = GetLastError();
+        if (dwError != 0xb7 && dwError != 5 || !(GetFileAttributesA(szPartialPath) & 0x10)) {
+          bResult = 0;
+          break;
+        }
+      }
+    }
+
+    return bResult;
+}
+
 // 1.14d mac: 002ef8fd
 BOOL __stdcall GetUseDirectCommand() {
     return D2Ini_bUseDirect;
