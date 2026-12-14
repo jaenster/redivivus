@@ -399,26 +399,6 @@ static void __stdcall sDecodeFramePixels(D2CodecPixelBufferEntryStrc * pCurIterS
     *ppPixelValues += 4;
 }
 
-// codegen-chosen: the fixed-width reads of the frame decoder expanded in place, as the original folds them;
-// the one-bit flag reads stay calls to sReadBits
-static D2_FORCEINLINE uint32_t CODEC_ReadBitsExpanded(D2CodecBitStateStrc * pBitState, int nNumBits) {
-    int nBitsAvail = 32 - pBitState->nBitOffset;
-    uint32_t nResult;
-    if (nNumBits <= nBitsAvail) {
-        nResult = gaCodecLookupTable[nNumBits] & (*pBitState->pCurWord >> pBitState->nBitOffset);
-        pBitState->nBitOffset += nNumBits;
-        if (pBitState->nBitOffset == 32) {
-            ++pBitState->pCurWord;
-            pBitState->nBitOffset = 0;
-        }
-    } else {
-        nResult = gaCodecLookupTable[nBitsAvail] & (*pBitState->pCurWord++ >> pBitState->nBitOffset);
-        pBitState->nBitOffset = nNumBits - nBitsAvail;
-        nResult |= (gaCodecLookupTable[pBitState->nBitOffset] & *pBitState->pCurWord) << nBitsAvail;
-    }
-    return nResult;
-}
-
 // Tests bit nBit of a bit array.
 static inline uint32_t CODEC_TestPixelBit(const uint32_t * pBits, int nBit) {
     return pBits[nBit >> 5] & Fog::BitBuffer::gadwBitMasks[nBit & 0x1f];
@@ -442,7 +422,7 @@ void __stdcall DecompressFrameData(D2CodecFrameBoundsStrc * nCodecState, D2Codec
           if (nBits1 && sReadBits(nBits1, 1)) {
             continue;
           }
-          nPixelMask = CODEC_ReadBitsExpanded(pBitState2, 4);
+          nPixelMask = sReadBits(pBitState2, 4);
         }
 
         int bUseColorStream = 0;
@@ -457,13 +437,13 @@ void __stdcall DecompressFrameData(D2CodecFrameBoundsStrc * nCodecState, D2Codec
           if (CODEC_TestPixelBit(&nPixelMask, nSlot)) {
             uint8_t byColor;
             if (bUseColorStream) {
-              byColor = (uint8_t)CODEC_ReadBitsExpanded(pBitState3, 8);
+              byColor = (uint8_t)sReadBits(pBitState3, 8);
               pOutPixel[nSlot] = byColor;
             } else {
               byColor = byPrevColor;
               uint32_t nStep = 0xf;
               while (nStep == 0xf) {
-                nStep = CODEC_ReadBitsExpanded(pBitOffsets, 4);
+                nStep = sReadBits(pBitOffsets, 4);
                 byColor += (uint8_t)nStep;
               }
               pOutPixel[nSlot] = byColor;
