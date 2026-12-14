@@ -498,7 +498,7 @@ BOOL __fastcall MarkCompleteForPlayersInTower(::SGAMEDATA * pGame, D2UnitStrc * 
 // state to QUESTSTATE_JustCompleted via SetQuestRecordState. Finally inspects quest-data: if a
 // sub-counter (+0x64) is nonzero it schedules the Q05_Callback_10 continuation (death-effect /
 // loot sequence still pending); otherwise it clears a busy flag (+0xa) marking the handler finished.
-static void __fastcall OnTowerComplete(D2QuestDataStrc * pQuestData) {
+static inline void __fastcall OnTowerComplete(D2QuestDataStrc * pQuestData) {
     UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)MarkCompleteForPlayersInTower);
     SetQuestRecordState(pQuestData->pGame, QUEST_ForgottenTower, QUESTSTATE_JustCompleted);
     if (!pQuestData->pQuestSpecificData.pA1Q5->nPlayersForRewardCount) {
@@ -845,13 +845,7 @@ void __fastcall MonsterKilledCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
       pQuestData->sStateFunctions.fpQuestStateHandler[2] = (QUESTCALLBACKFN)0x0;
       SetStateFlag(pQuestData, 5, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a1q5.cpp", 0x3b3);
       pA1Q5Data->bQuestCompleted = true;
-      UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)MarkCompleteForPlayersInTower);
-      SetQuestRecordState(pQuestData->pGame, QUEST_ForgottenTower, QUESTSTATE_JustCompleted);
-      if (!pQuestData->pQuestSpecificData.pA1Q5->nPlayersForRewardCount) {
-        pQuestData->bIsActive = '\0';
-      } else {
-        pQuestData->sStateFunctions.fpQuestStateHandler[10] = PlayerLeavesGameCallback;
-      }
+      OnTowerComplete(pQuestData);
 
       pA1Q5Data->bRewardDistributed = true;
       nQuestId = pQuestData->nQuestIdReal;
@@ -971,6 +965,5 @@ void __fastcall InitFuncTowerTome(D2ObjectInitFnArg * pInitArg) {
     exit(-1);
 }
 
-static void * keep_00594fd0 = (0 ? (OnTowerComplete(*(D2QuestDataStrc * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Game::Quests::QUESTS::A1Q5
