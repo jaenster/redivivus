@@ -1127,14 +1127,14 @@ void __stdcall LoadDefaultKeyBindings(DWORD bUseInstallDir) {
 }
 
 // Loads the default key bindings and nothing else.
-static void LoadDefaultKeyBindingsOnly(DWORD bUseInstallDir) {
+static inline void LoadDefaultKeyBindingsOnly(DWORD bUseInstallDir) {
     LoadDefaultKeyBindings(bUseInstallDir);
 }
 
 // 1.14d mac: 000a14f7
 void __fastcall ResetKeyBindingsToDefaults(DWORD bUseInstallDir) {
     int nCount;
-    LoadDefaultKeyBindings(bUseInstallDir);
+    LoadDefaultKeyBindingsOnly(bUseInstallDir);
     uint16_t* pWKeyCode = &g_KeyBindingsTable[0].wKeyCode;
     do {
       *pWKeyCode = 0xffff;
@@ -2177,8 +2177,6 @@ void StaticInitGwKeyNameBuffer() {
     gwKeyNameBuffer[2] = L'\0';
     gwKeyNameBuffer[3] = L'\0';
 }
-
-static void * keep_00469a50 = (0 ? (LoadDefaultKeyBindingsOnly(*(DWORD *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Client::UI::CmdTbl
 
