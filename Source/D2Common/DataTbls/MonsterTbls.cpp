@@ -942,7 +942,7 @@ void __stdcall TcGenerateAutoItemTypeTreasureClasses() {
     }
 }
 
-static char * __stdcall StripQuotes(char * szText) {
+static inline char * __stdcall StripQuotes(char * szText) {
     if (*szText == '\"') {
       szText++;
     }
@@ -990,18 +990,7 @@ static int32_t __stdcall sTcParseTreasureClassEntry(D2ParsedTreasureClassStrc * 
       return 0;
     }
 
-    char* szItem = szItemCode;
-    if (*szItem == '\"') {
-      ++szItem;
-    }
-
-    char* pChar = szItem;
-    while (*pChar) {
-      if (*pChar == '\"') {
-        *pChar = '\0';
-      }
-      ++pChar;
-    }
+    char* szItem = StripQuotes(szItemCode);
 
     char* pCursor = strchr(szItem, ',');
     if (pCursor) {
@@ -2660,8 +2649,6 @@ void __fastcall AllocMonsterTables(D2PoolManagerStrc * pMemory) {
     AllocTxtNpc(pMemory);
     AllocTxtMonEquip(pMemory);
 }
-
-static void * keep_006543c0 = (0 ? (StripQuotes(*(char * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Common::DATATBLS::MonsterTbls
 
