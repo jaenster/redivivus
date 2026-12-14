@@ -997,8 +997,8 @@ void HandleAnyIncomingPacket() {
 // Body continues at 0052d0b4, the JZ target of 0052d095 - a branch, not a call. Ghidra had a CALL_RETURN flow override there and a separate function named '_NullSub0'; that made EBP look like a parameter and turned this frame's locals into wild pointers.
 // Retired notes from '_NullSub0':
 // NOTE: Callee-saved register params inferred (medium confidence): pGameStrc (EDI): SGAMEDATA*
-static void __stdcall QServerCleanupUnitChain(D2UnitStrc * * pUnitHead, ::SGAMEDATA * pGame) {
-    D2UnitStrc* pUnit = pUnitHead[0x1d];
+static inline void __stdcall QServerCleanupUnitChain(D2RoomStrc * pRoom, ::SGAMEDATA * pGame) {
+    D2UnitStrc* pUnit = pRoom->pUnitList;
     while (pUnit) {
       D2UnitStrc* pNextUnit;
       pNextUnit = pUnit->pRoomNext;
@@ -1081,8 +1081,6 @@ void __stdcall FreeIdleRooms(::SGAMEDATA * pGame) {
     int32_t nIdleTicks;
     BOOL bCanUntile;
     D2RoomStrc* pRoom;
-    D2UnitStrc* pUnit;
-    D2UnitStrc* pUnitNext;
     D2DrlgActStrc** ppActLoop = pGame->pAct;
     int nActRemaining = 5;
     do {
@@ -1094,12 +1092,7 @@ void __stdcall FreeIdleRooms(::SGAMEDATA * pGame) {
           if (nIdleTicks > 10) {
             bCanUntile = D2Common::DUNGEON::Dungeon::DrlgRoomTestRoomCanUntile(*ppActLoop, pRoom);
             if (bCanUntile) {
-              pUnit = pRoom->pUnitList;
-              while (pUnit) {
-                pUnitNext = pUnit->pRoomNext;
-                UNIT::SUnitInactive::SaveOrFreeUnit(pGame, pUnit);
-                pUnit = pUnitNext;
-              }
+              QServerCleanupUnitChain(pRoom, pGame);
 
               D2Common::DUNGEON::Dungeon::DrlgRoomRemoveRoomFromAct(*ppActLoop, pRoom);
             }
@@ -3405,7 +3398,6 @@ void StaticInitFramesTimeBetweenFrames() {
 static void * keep_0052c7c0 = (0 ? (ClearGameToken(*(uint32_t *)0), (void *)0) : (void *)0);
 static void * keep_0052e260 = (0 ? (SendPendingSaveFile(*(::SGAMEDATA * *)0, *(D2ClientStrc * *)0), (void *)0) : (void *)0);
 static void * keep_0052d2e0 = (0 ? (FreeActDungeons(*(::SGAMEDATA * *)0), (void *)0) : (void *)0);
-static void * keep_0052d090 = (0 ? (QServerCleanupUnitChain(*(D2UnitStrc * * *)0, *(::SGAMEDATA * *)0), (void *)0) : (void *)0);
 static void * keep_0052f160 = (0 ? (GetUnitList(*(uint16_t *)0, *(D2Game_Line0x13af * *)0, *(uint32_t *)0), (void *)0) : (void *)0);
 
 } // namespace D2Game::GAME::Server
