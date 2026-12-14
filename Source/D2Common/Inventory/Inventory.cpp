@@ -977,16 +977,12 @@ D2UnitStrc * __stdcall GetLastItem(D2InventoryStrc * pInventory) {
 
 // 1.14d mac: 0016a9d4
 // Whether a byWidth x byHeight item fits inside the grid at (nX, nY) on empty cells.
-static inline BOOL INVENTORY_CanItemBePlacedAtPosInline(D2InventoryGridInfoStrc * pGridInfo, int32_t nX, int32_t nY, uint8_t byWidth, uint8_t byHeight) {
+static inline BOOL __stdcall sCheckItemFitsInGrid(D2InventoryGridInfoStrc * pGridInfo, int32_t nX, int32_t nY, uint8_t byWidth, uint8_t byHeight) {
     if (byWidth + nX > pGridInfo->bWidth || byHeight + nY > pGridInfo->bHeight) {
       return FALSE;
     }
 
     return sIsGridRectEmpty(pGridInfo, nX, nY, byWidth, byHeight);
-}
-
-static BOOL __stdcall sCheckItemFitsInGrid(D2InventoryGridInfoStrc * pGridInfo, int32_t nX, int32_t nY, uint8_t byWidth, uint8_t byHeight) {
-    return INVENTORY_CanItemBePlacedAtPosInline(pGridInfo, nX, nY, byWidth, byHeight);
 }
 
 // Scores a candidate inventory grid placement for an item of dimensions (byItemWidth x byItemHeight) at grid position (nStartRow, nStartCol). Counts occupied neighbouring cells on all four sides (left column, right column, top row, bottom row) of the placement rectangle; adds byItemWidth or byItemHeight when the rectangle touches a grid boundary. Returns the score (lower = more isolated = better fit); returns 0xFF if the score equals or exceeds the item perimeter, indicating a fully surrounded or impossible placement. byItemHeight is a single byte: the prologue does MOVZX EDX, CL, so the upper 24 bits of ECX are dead and callers set only CL.
@@ -1050,7 +1046,7 @@ static BOOL __stdcall sFindBestPlacementWithScore(D2InventoryGridInfoStrc * pGri
     uint8_t nBestScore = 0;
     for (int nX = pGridInfo->bWidth - 1; nX >= 0; nX--) {
       for (int nY = pGridInfo->bHeight - 1; nY >= 0; nY--) {
-        if (!pGridInfo->pGridCells[nX + nY * pGridInfo->bWidth] && INVENTORY_CanItemBePlacedAtPosInline(pGridInfo, nX, nY, byWidth, byHeight)) {
+        if (!pGridInfo->pGridCells[nX + nY * pGridInfo->bWidth] && sCheckItemFitsInGrid(pGridInfo, nX, nY, byWidth, byHeight)) {
           const uint8_t nScore = sCalcGridPlacementScore(pGridInfo, nX, byWidth, byHeight, nY);
           if (nScore > nBestScore) {
             nBestScore = nScore;
@@ -1072,7 +1068,7 @@ static BOOL __stdcall sFindBestPlacementWithScore(D2InventoryGridInfoStrc * pGri
 static BOOL __stdcall sFindFirstEmptySlot(D2InventoryGridInfoStrc * pGridInfo, int * pnOutX, int * pnOutY, uint8_t byWidth, uint8_t byHeight) {
     for (int nX = pGridInfo->bWidth - 1; nX >= 0; nX--) {
       for (int nY = 0; nY < pGridInfo->bHeight; nY++) {
-        if (!pGridInfo->pGridCells[nX + nY * pGridInfo->bWidth] && INVENTORY_CanItemBePlacedAtPosInline(pGridInfo, nX, nY, byWidth, byHeight)) {
+        if (!pGridInfo->pGridCells[nX + nY * pGridInfo->bWidth] && sCheckItemFitsInGrid(pGridInfo, nX, nY, byWidth, byHeight)) {
           *pnOutX = nX;
           *pnOutY = nY;
           return TRUE;
@@ -1103,7 +1099,7 @@ static BOOL __stdcall sFindBestGridPosition(D2InventoryGridInfoStrc * pGridInfo,
     uint8_t nBestScore = 0;
     for (nY = 0; nY < pGridInfo->bHeight; nY++) {
       for (nX = 0; nX < pGridInfo->bWidth; nX++) {
-        if (!pGridInfo->pGridCells[nX + nY * pGridInfo->bWidth] && INVENTORY_CanItemBePlacedAtPosInline(pGridInfo, nX, nY, byWidth, byHeight)) {
+        if (!pGridInfo->pGridCells[nX + nY * pGridInfo->bWidth] && sCheckItemFitsInGrid(pGridInfo, nX, nY, byWidth, byHeight)) {
           const uint8_t nScore = sCalcGridPlacementScore(pGridInfo, nX, byWidth, byHeight, nY);
           if (nScore > nBestScore) {
             nBestScore = nScore;
@@ -1124,7 +1120,7 @@ static BOOL __stdcall sFindBestGridPosition(D2InventoryGridInfoStrc * pGridInfo,
 static BOOL __stdcall sFindBestGridPositionNonPlayer(D2InventoryGridInfoStrc * pGridInfo, int * pnOutX, int * pnOutY, uint8_t byWidth, uint8_t byHeight) {
     for (int nX = 0; nX < pGridInfo->bWidth; nX++) {
       for (int nY = 0; nY < pGridInfo->bHeight; nY++) {
-        if (!pGridInfo->pGridCells[nX + nY * pGridInfo->bWidth] && INVENTORY_CanItemBePlacedAtPosInline(pGridInfo, nX, nY, byWidth, byHeight)) {
+        if (!pGridInfo->pGridCells[nX + nY * pGridInfo->bWidth] && sCheckItemFitsInGrid(pGridInfo, nX, nY, byWidth, byHeight)) {
           *pnOutX = nX;
           *pnOutY = nY;
           return TRUE;
@@ -4937,7 +4933,6 @@ void __stdcall Unknown8(D2InventoryStrc * pInventory) {
 
 }
 
-static void * keep_0063b300 = (0 ? (sCheckItemFitsInGrid(*(D2InventoryGridInfoStrc * *)0, *(int32_t *)0, *(int32_t *)0, *(uint8_t *)0, *(uint8_t *)0), (void *)0) : (void *)0);
 static void * keep_0063db90 = (0 ? (sCalcSwapActionCode(*(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
 
 } // namespace D2Common::INVENTORY::Inventory
