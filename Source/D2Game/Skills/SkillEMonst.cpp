@@ -141,7 +141,7 @@ BOOL __fastcall SrvStFuncImpInferno(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2
 }
 
 // Ends an inferno channel: drops the pending mode change and lets the AI think again thirteen frames on.
-static D2_FORCEINLINE void EndInfernoChannel(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+static inline void EndInfernoChannel(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     GAME::Event::RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_MODECHANGE, 0);
     GAME::Event::SetEvent(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, pGame->dwGameFrame + 0xd, 0, 0);
 }
