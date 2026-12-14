@@ -100,8 +100,8 @@ Source/D2Client/Warden/WardenClient.cpp	817	NOTWIN	Win: Warden LoadModule writes
 Source/D2Client/Warden/WardenMac.cpp	12	NOTWIN	Mac: Update/Cleanup/Initialize/HandleServerPacket empty stubs = portable no-Warden replacement
 Source/D2Common/DataTbls/DataTbls.cpp	2195	MAC	Mac: DATATBLS_SwapTableRecords -> Fog TXT_SwapTableRecords (shared Fog Excel); no Carbon
 Source/D2Common/DataTbls/DataTbls.h	159	MAC	Mac: decl DATATBLS_SwapTableRecords
-Source/D2Common/DataTbls/MonsterTbls.cpp	463	MAC	Mac: monstats DATATBLS_SwapTableRecords fix-up
-Source/D2Common/DataTbls/MonsterTbls.cpp	2422	MAC	Mac: monpreset DATATBLS_SwapTableRecords fix-up
+Source/D2Common/DataTbls/MonsterTbls.cpp	454	MAC	Mac: monstats DATATBLS_SwapTableRecords fix-up
+Source/D2Common/DataTbls/MonsterTbls.cpp	2292	MAC	Mac: monpreset DATATBLS_SwapTableRecords fix-up
 Source/D2Common/Txt/Cube.cpp	851	MAC	Mac: cubemain DATATBLS_SwapTableRecords fix-up
 Source/D2Game/Game/Server.cpp	2611	CARBON	Win: QServerPlayerMessageThread + CreateThread; absent from Mac binary; CreateThread is Win32PosixKernel.h
 Source/D2Game/Game/Task.cpp	590	CARBON	Win: StaticInitTaskQueueCriticalSections (_eh_vector_constructor_iterator_ shimmed in d2_platform.h, InitCriticalSection); modern needs CS init
