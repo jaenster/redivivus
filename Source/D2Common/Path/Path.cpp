@@ -1521,21 +1521,19 @@ static uint32_t sBuildDirectPathToTarget(D2DynamicPathStrc * pDynamicPath) {
 // Registers a unit's collision footprint into the room's collision map. Dispatches to AddCollisionType (players/monsters using dynamic path width), AddCollisionVector (objects using full size X/Y), or AddCollisionWidth (all other unit types) depending on eUnitType and path type.
 // 1.14d mac: 0017f104
 void __stdcall AddUnitCollision(D2UnitStrc * pUnit) {
-    if (pUnit) {
-      switch ((int)UnitGetType(pUnit)) {
-        case UNIT_PLAYER:
-        case UNIT_MONSTER: {
-          int32_t nUnitWidth = pUnit->pPath.pDynamicPath->nCollisionPattern;
-          int32_t nPosY = Units::GetYPosFromDynamicPathUnitInline(pUnit);
-          int32_t nPosX = Units::GetXPosFromDynamicPathUnitInline(pUnit);
-          Collision::AddCollisionType(Units::UnitGetRoom(pUnit), nPosX, nPosY, nUnitWidth, Units::GetCollisionType(pUnit));
-          return;
-        }
-        case UNIT_OBJECT: {
-          int32_t nCollisionType = Units::GetCollisionType(pUnit);
-          Collision::AddCollisionVector(Units::UnitGetRoom(pUnit), Units::GetXPosFromDynamicPathUnit(pUnit), Units::GetYPosFromDynamicPathUnit(pUnit), Units::GetUnitSizeX(pUnit), Units::GetUnitSizeY(pUnit), nCollisionType);
-          return;
-        }
+    switch ((int)Units::GetType(pUnit)) {
+      case UNIT_PLAYER:
+      case UNIT_MONSTER: {
+        int32_t nUnitWidth = pUnit->pPath.pDynamicPath->nCollisionPattern;
+        int32_t nPosY = Units::GetYPosFromDynamicPathUnitInline(pUnit);
+        int32_t nPosX = Units::GetXPosFromDynamicPathUnitInline(pUnit);
+        Collision::AddCollisionType(Units::UnitGetRoom(pUnit), nPosX, nPosY, nUnitWidth, Units::GetCollisionType(pUnit));
+        return;
+      }
+      case UNIT_OBJECT: {
+        int32_t nCollisionType = Units::GetCollisionType(pUnit);
+        Collision::AddCollisionVector(Units::UnitGetRoom(pUnit), Units::GetXPosFromDynamicPathUnit(pUnit), Units::GetYPosFromDynamicPathUnit(pUnit), Units::GetUnitSizeX(pUnit), Units::GetUnitSizeY(pUnit), nCollisionType);
+        return;
       }
     }
 
