@@ -6098,6 +6098,5 @@ BOOL __fastcall SrvHitFuncUnknown4(::SGAMEDATA * pGame, D2UnitStrc * pMissile, D
     return 1;
 }
 
-static void * keep_005a94c0 = (0 ? (sCheckCollisionAtOffset(*(int32_t *)0, *(int32_t *)0, *(int32_t *)0, *(D2RoomStrc * *)0, *(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Game::MISSILES::MissilesMode
