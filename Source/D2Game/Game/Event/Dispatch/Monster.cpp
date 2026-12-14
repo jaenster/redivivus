@@ -111,39 +111,6 @@
 
 namespace D2Game::GAME::Event::Dispatch::Monster {
 
-// Processes the get-hit recovery event for a monster. Restores path velocity, checks monster's GetHit stat flag; if absent, schedules a delayed re-event instead. Special-cases monster base ID 0x4E (Diablo) with longer stun-dependent recovery delays. Otherwise clears current skill and transitions the monster to GetHit mode via ExecuteLifecycleTransition.
-// 1.14d mac: 001dcf53
-void __fastcall MonmodeEndKnockback(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    D2Common::PATH::DynamicPath::RestoreVelocityAndPathType(pUnit->pPath.pDynamicPath);
-    const int32_t nClassId = UnitGetClass(pUnit);
-    if (!D2Common::DATATBLS::MonsterTbls::GetSomeMonsterStatFlag(nClassId, eD2MonsterAnimMode_ns::GetHit)) {
-      SetEvent(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, pGame->dwGameFrame + 1, 0, 0);
-      return;
-    }
-
-    switch (D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetUnitBaseIdInline(pUnit)) {
-      case MonsterUnitSandLeaper: {
-        int32_t nFrame;
-        if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_stunned)) {
-          nFrame = pGame->dwGameFrame + 45;
-        } else {
-          nFrame = pGame->dwGameFrame + 15;
-        }
-        SetEvent(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, nFrame, 0, 0);
-        return;
-      }
-    }
-
-    D2Common::Units::SetCurrentSkill(pUnit, nullptr);
-    D2ModeChangeStrc sModeChange;
-    memset(&sModeChange, 0, sizeof(sModeChange));
-    sModeChange.nUnitMode = eD2MonsterAnimMode_ns::GetHit;
-    sModeChange.pUnit = pUnit;
-    sModeChange.nAnimatedMode2 = PATH_TYPE_NONE;
-    pUnit->dwLastHitClass = 0xa0;
-    D2Game::Monster::MonsterMode::ExecuteLifecycleTransition(pGame, &sModeChange, 1);
-}
-
 // 1.14d mac: 001dcf06
 BOOL __fastcall MonmodeUpdateKnockback(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     UNIT::SUnit::ProcessUnitMovement(pGame, pUnit);

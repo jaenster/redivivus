@@ -2151,6 +2151,44 @@
           "EDX:4"
         ]
       ]
+    },
+    {
+      "name": "MonmodeEndKnockback",
+      "address": "005a8520",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005a8520"
+        }
+      ],
+      "namespace": "D2Game::GAME::Event::Dispatch::Monster",
+      "calledFunctions": [
+        "MonmodeEndKnockback",
+        "RestoreVelocityAndPathType",
+        "GetSomeMonsterStatFlag",
+        "SetEvent",
+        "StatsGetState",
+        "SetCurrentSkill",
+        "ExecuteLifecycleTransition"
+      ],
+      "usedTypes": [
+        "D2ModeChangeStrc",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "int32_t",
+        "uint32_t"
+      ],
+      "dh": "972eda51",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ]
+      ]
     }
   ]
 }
