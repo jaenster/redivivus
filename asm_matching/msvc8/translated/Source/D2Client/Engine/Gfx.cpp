@@ -1320,12 +1320,16 @@ void __fastcall SetParticle(D2UnitStrc * pUnit, D2ParticleStrc * pParticle) {
 }
 
 // Overlays may be drawn on any unit but a monster whose MonStats2 row sets noOvly.
-static BOOL CanUnitShowOverlays(D2UnitStrc * pUnit) {
+static inline BOOL CanUnitShowOverlays(D2UnitStrc * pUnit) {
     if (D2Common::Units::GetTypeInline(pUnit) != UNIT_MONSTER) {
       return TRUE;
     }
 
-    return !D2Common::DATATBLS::MonsterTbls::MonStatsMonStats2GetFlagsByBitOffset(D2Common::Units::GetClassIdInline(pUnit), noOvly);
+    if (D2Common::DATATBLS::MonsterTbls::MonStatsMonStats2GetFlagsByBitOffset(D2Common::Units::GetClassIdInline(pUnit), noOvly)) {
+      return FALSE;
+    }
+
+    return TRUE;
 }
 
 // nPreDraw is never read here; every caller still loads EDX (12 pass 0, AddOverlayToUnit passes pOverlayTxt->PreDraw).
@@ -2068,11 +2072,8 @@ void __fastcall AddOverlayToUnit(D2UnitStrc * pUnit, eOverlayId eOverlay, int32_
       if (FlagBit_D2UnitStrc_eUnitFlagsEx_18(pUnit)) {
         return;
       }
-      if (UnitGetType(pUnit) == UNIT_MONSTER) {
-        bResultFlag = D2Common::DATATBLS::MonsterTbls::MonStatsMonStats2GetFlagsByBitOffset(UnitGetClass(pUnit), noOvly);
-        if (bResultFlag) {
-          return;
-        }
+      if (!CanUnitShowOverlays(pUnit)) {
+        return;
       }
     }
     if (nOverlayType == 8) {
@@ -3245,7 +3246,6 @@ int __stdcall GetWeatherCurrentTransitionState() {
 static void * keep_0046ea80 = (0 ? (ClearPlayerGfxComponents(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
 static void * keep_0046eaa0 = (0 ? (ClearMonsterGfxComponents(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
 static void * keep_0046eb50 = (0 ? (ClearObjectGfxComponents(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
-static void * keep_0046f090 = (0 ? (CanUnitShowOverlays(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
 static void * keep_00470040 = (0 ? (PrecachePlayerModeSprites(*(int32_t *)0, *(D2UnitStrc * *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Client::Engine::Gfx
