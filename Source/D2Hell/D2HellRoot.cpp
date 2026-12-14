@@ -3544,6 +3544,15 @@ char * __fastcall SkipSpace(char * szText) {
     return szText;
 }
 
+char * __fastcall CopyToken(char * szDest, char * szSrc) {
+    while (*szSrc && !(gaCharTypeFlags[*szSrc] & 1)) {
+      *szDest++ = *szSrc++;
+    }
+
+    *szDest = 0;
+    return szSrc;
+}
+
 char * __fastcall FogFindCharInString(char * szText, char cSearchChar) {
     char* pLastMatch = 0;
     char cChar = *szText;
