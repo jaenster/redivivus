@@ -1038,6 +1038,5 @@ void __fastcall SendInitUnitPacket(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Cl
     }
 }
 
-static void * keep_00571790 = (0 ? (AppendMessage(*(D2UnitStrc * *)0, *(D2SUnitMsgStrc * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Game::UNIT::SUnitMsg
