@@ -107,7 +107,6 @@ LONG CRegKey::SetStringValue(LPCSTR pszValueName, LPCSTR pszValue, DWORD dwType)
 } // namespace ATL
 
 static void * keep_006b1a00 = (0 ? (Define_the_symbol__ATL_MIXED::Thank_you(), (void *)0) : (void *)0);
-static void * keep_006b1a20 = (0 ? (ATL::CAtlException(*(HRESULT *)0), (void *)0) : (void *)0);
 static void * keep_006b1a70 = (0 ? ((*(ATL::CRegKey *)0).Close(), (void *)0) : (void *)0);
 #endif
 
