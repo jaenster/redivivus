@@ -1410,44 +1410,19 @@ void __fastcall PlrModesPeriodicStatRegen(::SGAMEDATA * pGame, D2UnitStrc * pUni
     sPlrModesRegenMana(pUnit);
 }
 
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_16(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlagsEx >> 16 & 1;
-}
-
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_11(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlagsEx >> 11 & 1;
-}
-
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-// steer-ok: generated-form FlagBit getter
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_0(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlagsEx >> 0 & 1;
-}
-
 // Flushes all pending per-unit network state to a single client after a mode change. Sends ReassignPlayer if the unit is warping or is a remote player. If bSendItems is set, sends updated inventory items (0x9C packet) plus two equipped-item-recalc packets (0x47, 0x48). Dispatches the mode-change net message if DOUPDATE is flagged. Then drains the unit's packet queue, sends pending sound/hover-text/life-class/state/overlay packets, and fires attribute-update callbacks for velocity, attack-rate, level, strength, and dexterity stats that changed.
 void __fastcall PacketUpdateForClient(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2ClientStrc * pClient, BOOL bSendItems) {
     D2UnitStrc* pLocalPlayer = GAME::Clients::ClientGetControlUnit(pClient, 0);
     if (pUnit) {
-      if (FlagBit_D2UnitStrc_eUnitFlagsEx_16(pUnit)) {
+      if (D2Common::Units::CheckFlagWithMask(pUnit, UNITFLAGEX_TELEPORTED)) {
         PlayerMsg::SendReassignPlayer(pUnit, pClient, 1);
-      } else if (FlagBit_D2UnitStrc_eUnitFlagsEx_11(pUnit) && pUnit != pLocalPlayer) {
+      } else if (D2Common::Units::CheckFlagWithMask(pUnit, 0x800) && pUnit != pLocalPlayer) {
         PlayerMsg::SendReassignPlayer(pUnit, pClient, 0);
       }
     }
 
     if (bSendItems || pUnit) {
-      if (!bSendItems && FlagBit_D2UnitStrc_eUnitFlagsEx_0(pUnit)) {
+      if (!bSendItems && D2Common::Units::CheckFlagWithMask(pUnit, UNITFLAGEX_HASINV)) {
         UNIT::SendUpdatedItemsToClient(pGame, pUnit, pClient, nullptr);
         GAME::SCmd::SendItemUpdateModifiers(pClient, pUnit);
         GAME::SCmd::SendItemUpdateRequirementsMet(pClient, pUnit, '\0');
