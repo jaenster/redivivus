@@ -5638,33 +5638,6 @@
       ]
     },
     {
-      "name": "OnPressConfirmSkipEmailPopup",
-      "address": "00436c90",
-      "lines": [
-        {
-          "line": 1,
-          "address": "00436c90"
-        }
-      ],
-      "namespace": "D2Launch::MainMenus",
-      "calledFunctions": [
-        "OnPressConfirmSkipEmailPopup",
-        "GetLocaleString",
-        "CreateMessageBox"
-      ],
-      "usedTypes": [
-        "D2ControlMsg",
-        "OnPress"
-      ],
-      "dh": "0f0dadee",
-      "paramStorage": [
-        [
-          "pControlMsg",
-          "Stack[0x4]:4"
-        ]
-      ]
-    },
-    {
       "name": "OnPressAcceptEmailAddress",
       "address": "00436cd0",
       "lines": [

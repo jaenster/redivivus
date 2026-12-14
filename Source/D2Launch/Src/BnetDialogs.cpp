@@ -96,6 +96,16 @@ BOOL __stdcall MainMenuOnPressSkipEmailAddress(D2ControlStrc * pControl) {
 
 namespace D2Launch::MainMenus {
 
+// 1.14d mac: 002bb861
+BOOL __stdcall OnPressConfirmSkipEmailPopup(D2ControlMsg * pControlMsg) {
+    int32_t bSingleButtonEscape = 1;
+    int32_t bEnableHotkeys = 0;
+    OnPress pfnOnPress2 = (OnPress)DismissPopup;
+    OnPress pfnOnPress1 = (OnPress)MainMenuOnPressSkipEmailAddress;
+    CreateMessageBox(nullptr, D2Lang::StrTable::strtable::GetLocaleString(0x2b5e), 0x2b61, 0x13ef, pfnOnPress1, pfnOnPress2, bEnableHotkeys, bSingleButtonEscape);
+    return 1;
+}
+
 // 1.14d mac: 002bb344
 int __stdcall BnetConnectionPollCallback(int nFrameIndex) {
     BnetConnectionProgress();
