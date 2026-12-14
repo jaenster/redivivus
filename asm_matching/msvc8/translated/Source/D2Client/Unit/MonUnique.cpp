@@ -583,7 +583,7 @@ void __fastcall MakeMonsterCorpseExplodeAttack(D2UnitStrc * pUnit, int32_t nUMod
     }
 
     D2Common::Units::GetShiftedFrameMetrics(pUnit, &nCurFrame, &nFrameCount);
-    if (!((!pUnit || UnitGetMode(pUnit) == Death) && nCurFrame == 4)) {
+    if (!(D2Common::Units::GetAnimMode(pUnit) == Death && nCurFrame == 4)) {
       return;
     }
 
