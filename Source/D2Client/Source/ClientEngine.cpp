@@ -2251,6 +2251,4 @@ void __fastcall WardenFreeModuleLibrariesThunk2(D2WardenModuleStrc * pWardenModu
 }
 #endif
 
-static void * keep_0046bd20 = (0 ? (GetDiabloSpawnLightIntensity(*(char * *)0, *(char * *)0, *(char * *)0), (void *)0) : (void *)0);
-
 } // namespace D2Client::Source::ClientEngine
