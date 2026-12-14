@@ -1761,13 +1761,10 @@ void __fastcall KillMonster(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc 
     switch (eVictimType) {
       case UNIT_PLAYER:
         {
-          if (!pUnit) {
+          if (D2Common::Units::GetAnimMode(pUnit) == Death) {
             return;
           }
-          if (UnitGetMode(pUnit) == Death) {
-            return;
-          }
-          if (UnitGetMode(pUnit) == eD2PlayerAnimMode_ns::Dead) {
+          if (D2Common::Units::GetAnimMode(pUnit) == eD2PlayerAnimMode_ns::Dead) {
             return;
           }
 
@@ -1779,13 +1776,10 @@ void __fastcall KillMonster(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc 
         }
       case UNIT_MONSTER:
         {
-          if (!pUnit) {
+          if (D2Common::Units::GetAnimMode(pUnit) == Death) {
             return;
           }
-          if (UnitGetMode(pUnit) == Death) {
-            return;
-          }
-          if (UnitGetMode(pUnit) == Kick) {
+          if (D2Common::Units::GetAnimMode(pUnit) == Kick) {
             return;
           }
 
