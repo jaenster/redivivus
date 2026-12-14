@@ -8674,10 +8674,11 @@ void __fastcall ThinkBaalTaunt(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiPara
 
       if (!bTargetNeutral || bTaunt) {
         pAiParam->pMonsterAiGeneral->nArgs[0] = 0;
-        if (bTaunt) {
-          UnitCastSkill(pGame, pUnit, 4, SKILL_BaalTaunt, pTarget, 0, 0);
-          return;
-        }
+      }
+
+      if (bTaunt) {
+        UnitCastSkill(pGame, pUnit, 4, SKILL_BaalTaunt, pTarget, 0, 0);
+        return;
       }
 
       if (nDistanceToTarget > pMonStats->aip[2][pGame->nDifficulty] && UNIT::SUnit::RelocateUnit(pGame, pUnit, D2Common::Units::UnitGetRoom(pTarget), D2Common::Units::GetXPosFromDynamicPathUnit(pTarget), D2Common::Units::GetYPosFromDynamicPathUnit(pTarget), 0, 0)) {
