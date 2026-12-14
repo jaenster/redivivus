@@ -433,86 +433,85 @@ BOOL __fastcall CltDoFuncPalCharge(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t
     }
 
     int32_t nEventFrame = GetSequenceEventFrame(pUnit);
-    if (!pUnit || UnitGetType(pUnit) != UNIT_PLAYER && UnitGetType(pUnit) != UNIT_MONSTER || pUnit->nActionFrame != 3) {
-      int32_t pSavedTarget;
-      pCurrentTarget = 0;
-      eUnitType = D2Common::Skills::GetParam1(pSkill);
-      pSavedTarget = D2Common::Skills::GetParam2(pSkill);
-      if (eUnitType != UNIT_COUNT) {
-        pCurrentTarget = UNIT::CUnit::UnitGetFromId(pSavedTarget, eUnitType);
+    if ((GetType(pUnit) == UNIT_PLAYER || GetType(pUnit) == UNIT_MONSTER) && pUnit->nActionFrame == 3) {
+      UNIT::UnitSnd::PlayAttackSound(pUnit, UnitGetMode(pUnit), 0);
+      return 0;
+    }
+
+    int32_t pSavedTarget;
+    pCurrentTarget = 0;
+    eUnitType = D2Common::Skills::GetParam1(pSkill);
+    pSavedTarget = D2Common::Skills::GetParam2(pSkill);
+    if (eUnitType != UNIT_COUNT) {
+      pCurrentTarget = UNIT::CUnit::UnitGetFromId(pSavedTarget, eUnitType);
+    }
+    if (nSkillFlags & 1) {
+      if (pCurrentTarget) {
+        bInMeleeRange = D2Common::Units::IsInMeleeRange(pUnit, pCurrentTarget, 0);
+        if (bInMeleeRange) {
+          D2Common::Skills::SetFlags(pSkill, 0);
+          D2Common::Units::SetSequenceFrame(pUnit, nEventFrame + 1);
+          pUnit->nFrameCount = nFrameRate << 8;
+          return 1;
+        }
       }
-      if (nSkillFlags & 1) {
-        if (pCurrentTarget) {
-          bInMeleeRange = D2Common::Units::IsInMeleeRange(pUnit, pCurrentTarget, 0);
+      if (nSkillFlags & 2) {
+        pFindResult = FindClosestTargetExcludingGUID(pUnit, pSavedTarget);
+        if (pFindResult) {
+          bInMeleeRange = D2Common::Units::IsInMeleeRange(pUnit, pFindResult, 0);
           if (bInMeleeRange) {
             D2Common::Skills::SetFlags(pSkill, 0);
-            D2Common::Units::SetSequenceFrame(pUnit, nEventFrame + 1);
-            pUnit->nFrameCount = nFrameRate << 8;
+            D2Common::Skills::SetParam1(pSkill, GetType(pFindResult));
+            D2Common::Skills::SetParam2(pSkill, GetGUIDInline(pFindResult));
             return 1;
           }
         }
-        if (nSkillFlags & 2) {
-          pFindResult = FindClosestTargetExcludingGUID(pUnit, pSavedTarget);
-          if (pFindResult) {
-            bInMeleeRange = D2Common::Units::IsInMeleeRange(pUnit, pFindResult, 0);
-            if (bInMeleeRange) {
-              D2Common::Skills::SetFlags(pSkill, 0);
-              D2Common::Skills::SetParam1(pSkill, GetType(pFindResult));
-              D2Common::Skills::SetParam2(pSkill, GetGUIDInline(pFindResult));
-              return 1;
-            }
+
+        D2Common::Skills::SetFlags(pSkill, 0);
+        if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER) {
+          nFrameRate = D2Common::DATATBLS::MonsterTbls::MonStatsGetBaseId(pUnit);
+          nFrameRate = D2Common::DATATBLS::MonsterTbls::CheckClassId(nFrameRate);
+          switch (nFrameRate) {
+            case 0x1b4:
+              {
+                return 1;
+              }
+            case 0x1b9:
+              {
+                return 1;
+              }
           }
-
-          D2Common::Skills::SetFlags(pSkill, 0);
-          if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER) {
-            nFrameRate = D2Common::DATATBLS::MonsterTbls::MonStatsGetBaseId(pUnit);
-            nFrameRate = D2Common::DATATBLS::MonsterTbls::CheckClassId(nFrameRate);
-            switch (nFrameRate) {
-              case 0x1b4:
-                {
-                  return 1;
-                }
-              case 0x1b9:
-                {
-                  return 1;
-                }
-            }
-          }
-
-          pUnit->nFrameCount = 0x100;
-          return 1;
-        }
-        if (pUnit->nSeqFrame >> 8 >= nEventFrame) {
-          D2Common::Units::SetSequenceFrame(pUnit, 0);
-          pUnit->nFrameCount = nFrameRate << 8;
-          D2Common::Skills::SetFlags(pSkill, 1);
         }
 
-        pUnit->eUnitFlags &= ~UNITFLAG_SKSRVDOFUNC;
-        nFrameRate = D2Common::Skills::GetParam3(pSkill);
-        if (nFrameRate < 2) {
-          nFrameRate++;
-        }
-
-        D2Common::Skills::SetParam3(pSkill, nFrameRate);
+        pUnit->nFrameCount = 0x100;
         return 1;
       }
-
-      D2Common::Skills::SetFlags(pSkill, 0);
-      D2Common::Skills::SetParam1(pSkill, 0);
-      D2Common::Skills::SetParam2(pSkill, 0);
-      pUnit->nFrameCount = (nFrameRate - (pUnit->nSeqFrame >> 8)) * 0x100;
-      if (!pCurrentTarget && !(pCurrentTarget = Skills::FindClosestTargetWithStats(pUnit, 0, 0, 3, 3, -1, nullptr))) {
-        return 0;
+      if (pUnit->nSeqFrame >> 8 >= nEventFrame) {
+        D2Common::Units::SetSequenceFrame(pUnit, 0);
+        pUnit->nFrameCount = nFrameRate << 8;
+        D2Common::Skills::SetFlags(pSkill, 1);
       }
 
-      D2Common::PATH::DynamicPath::SetDirectionToTarget(pUnit->pPath.pDynamicPath, D2Common::Units::GetXPosFromDynamicPathUnit(pCurrentTarget), D2Common::Units::GetYPosFromDynamicPathUnit(pCurrentTarget), 0);
+      pUnit->eUnitFlags &= ~UNITFLAG_SKSRVDOFUNC;
+      nFrameRate = D2Common::Skills::GetParam3(pSkill);
+      if (nFrameRate < 2) {
+        nFrameRate++;
+      }
+
+      D2Common::Skills::SetParam3(pSkill, nFrameRate);
       return 1;
-    } else {
-      UNIT::UnitSnd::PlayAttackSound(pUnit, UnitGetMode(pUnit), 0);
     }
 
-    return 0;
+    D2Common::Skills::SetFlags(pSkill, 0);
+    D2Common::Skills::SetParam1(pSkill, 0);
+    D2Common::Skills::SetParam2(pSkill, 0);
+    pUnit->nFrameCount = (nFrameRate - (pUnit->nSeqFrame >> 8)) * 0x100;
+    if (!pCurrentTarget && !(pCurrentTarget = Skills::FindClosestTargetWithStats(pUnit, 0, 0, 3, 3, -1, nullptr))) {
+      return 0;
+    }
+
+    D2Common::PATH::DynamicPath::SetDirectionToTarget(pUnit->pPath.pDynamicPath, D2Common::Units::GetXPosFromDynamicPathUnit(pCurrentTarget), D2Common::Units::GetYPosFromDynamicPathUnit(pCurrentTarget), 0);
+    return 1;
 }
 
 // 1.14d mac: 00091f95
