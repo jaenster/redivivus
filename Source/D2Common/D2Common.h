@@ -5404,7 +5404,7 @@ void __stdcall DrlgRoomClearUnitRoomLink(struct D2UnitStrc * pUnit);
 } // namespace D2Common::Unit
 namespace D2Common::Units {
 inline eD2UnitType __fastcall GetType(struct D2UnitStrc * pUnit);
-__attribute__((noinline)) inline uint32_t __fastcall CheckFlags(struct D2UnitStrc * pUnit, eD2UnitFlags nFlagsC4);
+inline uint32_t __fastcall CheckFlags(struct D2UnitStrc * pUnit, eD2UnitFlags nFlagsC4);
 __attribute__((noinline)) inline int32_t __fastcall GetGUID(struct D2UnitStrc * pUnit);
 __attribute__((noinline)) inline int32_t __fastcall GetClassId(struct D2UnitStrc * pUnit);
 inline eD2PlayerAnimMode __fastcall GetAnimMode(struct D2UnitStrc * pUnit);

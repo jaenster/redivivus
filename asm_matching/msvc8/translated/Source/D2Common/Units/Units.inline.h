@@ -27,7 +27,7 @@ inline eD2UnitType __fastcall GetType(D2UnitStrc * pUnit) {
     return eUnitType;
 }
 
-__declspec(noinline) inline uint32_t __fastcall CheckFlags(D2UnitStrc * pUnit, eD2UnitFlags nFlagsC4) {
+inline uint32_t __fastcall CheckFlags(D2UnitStrc * pUnit, eD2UnitFlags nFlagsC4) {
     if (!pUnit) {
       return 0;
     }
