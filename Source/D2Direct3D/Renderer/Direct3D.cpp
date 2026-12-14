@@ -1651,25 +1651,4 @@ BOOL __fastcall Init(HINSTANCE hInstance) {
     return 1;
 }
 
-void __stdcall ReleaseFontTextures() {
-    IDirectDrawSurface7* pFontHandle;
-    int nByteOffset = 0;
-    do {
-      IDirectDrawSurface7* pFontSurface;
-      pFontHandle = (IDirectDrawSurface7*)g_pFontTextureHandle[nByteOffset];
-      if (pFontHandle) {
-        pFontHandle->Release();
-        g_pFontTextureHandle[nByteOffset] = 0;
-      }
-
-      pFontSurface = (IDirectDrawSurface7*)g_pFontTextureSurface[nByteOffset];
-      if (pFontSurface) {
-        pFontSurface->Release();
-        g_pFontTextureSurface[nByteOffset] = 0;
-      }
-
-      nByteOffset++;
-    } while (nByteOffset < 96);
-}
-
 } // namespace D2Direct3D::Renderer

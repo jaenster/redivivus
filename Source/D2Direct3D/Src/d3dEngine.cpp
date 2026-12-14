@@ -76,6 +76,27 @@ static int g_pFontTextureBuffer[96] = {}; D2_STATIC_GUARD(g_pFontTextureBuffer, 
 
 namespace D2Direct3D::Renderer {
 
+void __stdcall ReleaseFontTextures() {
+    IDirectDrawSurface7* pFontHandle;
+    int nByteOffset = 0;
+    do {
+      IDirectDrawSurface7* pFontSurface;
+      pFontHandle = (IDirectDrawSurface7*)g_pFontTextureHandle[nByteOffset];
+      if (pFontHandle) {
+        pFontHandle->Release();
+        g_pFontTextureHandle[nByteOffset] = 0;
+      }
+
+      pFontSurface = (IDirectDrawSurface7*)g_pFontTextureSurface[nByteOffset];
+      if (pFontSurface) {
+        pFontSurface->Release();
+        g_pFontTextureSurface[nByteOffset] = 0;
+      }
+
+      nByteOffset++;
+    } while (nByteOffset < 96);
+}
+
 void __stdcall CreateFontTextures() {
     // Static local variables (originally global data)
     static uint32_t gnD3DFontTextColor = 0xffffff; D2_STATIC_GUARD(gnD3DFontTextColor, "D2Direct3D::Renderer::CreateFontTextures::gnD3DFontTextColor");

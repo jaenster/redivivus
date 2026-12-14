@@ -898,10 +898,10 @@ set(D2_MODULE_D2Direct3D_GENERATED ON)
 set(D2_MODULE_D2Direct3D_DATA "Source/globals/D2Direct3D.cpp")
 set(D2_MODULE_D2Direct3D_UNIT_ORDER "original-address")
 set(D2_MODULE_D2Direct3D_UNITS
-    Source/D2Direct3D/Renderer/Direct3D.cpp  # 006b1b60, 4 runs
+    Source/D2Direct3D/Renderer/Direct3D.cpp  # 006b1b60, 3 runs
     Source/D2Direct3D/Src/d3dCore.cpp  # 006b4fd0, 1 run
     Source/D2Direct3D/Src/d3dSprite.cpp  # 006b5b10, 1 run
-    Source/D2Direct3D/Src/d3dEngine.cpp  # 006b72a0, 1 run
+    Source/D2Direct3D/Src/d3dEngine.cpp  # 006b7250, 1 run
     Source/D2Direct3D/Src/d3dWall.cpp  # 006b7f20, 1 run
     Source/D2Direct3D/Src/d3dVertex.cpp  # 006b96c0, 1 run
     Source/D2Direct3D/Src/d3dPerspective.cpp  # 006b97d0, 1 run
