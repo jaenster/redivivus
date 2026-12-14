@@ -23,11 +23,23 @@
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
+static D2ControlStrc * gpCtlBnetProgressBar2 = 0; D2_STATIC_GUARD(gpCtlBnetProgressBar2, "gpCtlBnetProgressBar2");
 static ::D2WinTextBox * gpCtlBnetProgressBar = 0; D2_STATIC_GUARD(gpCtlBnetProgressBar, "gpCtlBnetProgressBar");
 static ::D2WinTextBox * gpCtlBnetProgressText = 0; D2_STATIC_GUARD(gpCtlBnetProgressText, "gpCtlBnetProgressText");
 static int gbBnetProgressActive = 0; D2_STATIC_GUARD(gbBnetProgressActive, "gbBnetProgressActive");
 static HANDLE ghBnetConnectHandle = 0; D2_STATIC_GUARD(ghBnetConnectHandle, "ghBnetConnectHandle");
 static unsigned int gbBNetConnectionProgressFlag = {}; D2_STATIC_GUARD(gbBNetConnectionProgressFlag, "gbBNetConnectionProgressFlag");
+static ::D2WinEditBox * gpCharSelAccountNameInputControl = 0; D2_STATIC_GUARD(gpCharSelAccountNameInputControl, "gpCharSelAccountNameInputControl");
+static ::D2WinEditBox * gpCtlDisconnectMessage1 = 0; D2_STATIC_GUARD(gpCtlDisconnectMessage1, "gpCtlDisconnectMessage1");
+static ::D2WinEditBox * gpCtlDisconnectMessage2 = 0; D2_STATIC_GUARD(gpCtlDisconnectMessage2, "gpCtlDisconnectMessage2");
+static ::D2WinEditBox * gpCtlDisconnectMessage3 = 0; D2_STATIC_GUARD(gpCtlDisconnectMessage3, "gpCtlDisconnectMessage3");
+static ::D2WinEditBox * gpnEmailBuffer = 0; D2_STATIC_GUARD(gpnEmailBuffer, "gpnEmailBuffer");
+static ::D2WinEditBox * gpCtlEnterEmailInput = 0; D2_STATIC_GUARD(gpCtlEnterEmailInput, "gpCtlEnterEmailInput");
+static D2ControlStrc * gpCtlEmailConfirmButton = 0; D2_STATIC_GUARD(gpCtlEmailConfirmButton, "gpCtlEmailConfirmButton");
+static uint32_t gbEmailAddressScreenReady = 0; D2_STATIC_GUARD(gbEmailAddressScreenReady, "gbEmailAddressScreenReady");
+static ::D2WinEditBox * gpCharSelPasswordInputControl = 0; D2_STATIC_GUARD(gpCharSelPasswordInputControl, "gpCharSelPasswordInputControl");
+static ::D2WinEditBox * gpCtlDisconnectDialog = 0; D2_STATIC_GUARD(gpCtlDisconnectDialog, "gpCtlDisconnectDialog");
+static D2ControlStrc * gpCtlBnetPasswordOkButton = 0; D2_STATIC_GUARD(gpCtlBnetPasswordOkButton, "gpCtlBnetPasswordOkButton");
 
 namespace D2Launch::MainMenus {
 
@@ -82,6 +94,29 @@ void __stdcall BnetConnectionProgress() {
     D2Win::Src::D2WinTextBox::SetTextFromAnsiSimple(gpCtlBnetProgressText, szDots);
 }
 
+// 1.14d mac: 002bb7fc
+static BOOL sIsValidEmailAddress(char * szText) {
+    uint32_t nTextLen;
+    if (!szText) {
+      return 0;
+    }
+
+    BOOL bIsValidEmail = 0;
+    char* pszAtSign = Storm::Source::SSTR::SStrChr(szText, '@');
+    if (pszAtSign) {
+      char* pszDot;
+      pszDot = Storm::Source::SSTR::SStrChr(pszAtSign, '.');
+      if (pszDot && pszAtSign > szText && pszDot > pszAtSign + 1) {
+        nTextLen = Storm::Source::SSTR::SStrLen(szText);
+        if ((int)nTextLen > (int)(pszDot - szText + 1)) {
+          bIsValidEmail = 1;
+        }
+      }
+    }
+
+    return bIsValidEmail;
+}
+
 } // namespace D2Launch::MainMenus
 
 namespace D2Launch {
@@ -106,6 +141,22 @@ BOOL __stdcall OnPressConfirmSkipEmailPopup(D2ControlMsg * pControlMsg) {
     return 1;
 }
 
+// 1.14d mac: 002bb8fb
+BOOL __stdcall OnPressAcceptEmailAddress(D2ControlMsg * pControlMsg) {
+    gbEmailAddressScreenReady = 1;
+    D2Win::Src::D2WinMain::ClearMessageLoopFlag();
+    return 1;
+}
+
+// 1.14d mac: 002bbae3
+void __stdcall EnterEmailCleanup() {
+    uint16_t* wszEmail = D2Win::Src::D2WinEditBox::FormsTextInputGetValue(&gpnEmailBuffer->sControl);
+    uint16_t* wszEmailConfirm = D2Win::Src::D2WinEditBox::FormsTextInputGetValue(&gpCtlEnterEmailInput->sControl);
+    BOOL bVisible = D2Lang::Unicode::UNISYS::strlen(wszEmail) > 0;
+    bVisible |= D2Lang::Unicode::UNISYS::strlen(wszEmailConfirm) > 0;
+    D2Win::Src::D2WinMain::SetControlVisible(gpCtlEmailConfirmButton, bVisible);
+}
+
 // Edit-box change callback installed via D2WINEDITBOX_SetInputMode @004fdb00 into D2WinEditBox+0x26c (fpChangeCallback). Signature proven by RET 0x4 (1 stack arg, callee cleans) and MOV EAX,1.
 // 1.14d mac: 002bbace
 int __stdcall EditboxCallbackMainMenuEnterEmailCleanup(void * pUnknown) {
@@ -113,9 +164,57 @@ int __stdcall EditboxCallbackMainMenuEnterEmailCleanup(void * pUnknown) {
     return 1;
 }
 
+// 1.14d mac: 002bb91d
+void __stdcall UIMenuEnterEmailAddress() {
+    gbEmailAddressScreenReady = 0;
+    Launcher::UIMenuMainMenuWithoutMenuButWithDiabloLogo();
+    ::D2WinTextBox* pTextBox = (::D2WinTextBox*)FormsCreateAnyFormFromListExEx(0x122);
+    D2Win::Src::D2WinTextBox::SetText(pTextBox, D2Lang::StrTable::strtable::GetLocaleString(0x2b55), 0, false, 0);
+    pTextBox = (::D2WinTextBox*)FormsCreateAnyFormFromListExEx(0x123);
+    D2Win::Src::D2WinTextBox::SetText(pTextBox, D2Lang::StrTable::strtable::GetLocaleString(0x2b56), 0, false, 0);
+    FormsCreateAnyFormFromListExEx(0x120);
+    pTextBox = (::D2WinTextBox*)FormsCreateAnyFormFromListExEx(0x124);
+    uint16_t* wszLabel = D2Lang::StrTable::strtable::GetLocaleString(0x2b57);
+    D2Win::Src::D2WinImage::SetTextW(pTextBox, wszLabel);
+    gpnEmailBuffer = (::D2WinEditBox*)FormsCreateAnyFormFromListExEx(0x126);
+    D2Win::Src::D2WinEditBox::SetChangeCallback(gpnEmailBuffer, EditboxCallbackMainMenuEnterEmailCleanup);
+    FormsCreateAnyFormFromListExEx(0x121);
+    pTextBox = (::D2WinTextBox*)FormsCreateAnyFormFromListExEx(0x125);
+    wszLabel = D2Lang::StrTable::strtable::GetLocaleString(0x2b58);
+    D2Win::Src::D2WinImage::SetTextW(pTextBox, wszLabel);
+    gpCtlEnterEmailInput = (::D2WinEditBox*)FormsCreateAnyFormFromListExEx(0x127);
+    D2Win::Src::D2WinEditBox::SetChangeCallback(gpCtlEnterEmailInput, EditboxCallbackMainMenuEnterEmailCleanup);
+    gpCtlEmailConfirmButton = FormsCreateAnyFormFromListExEx(0x128);
+    FormsCreateAnyFormFromListExEx(0x129);
+    FormsCreateAnyFormFromListExEx(0x12a);
+    D2Win::Src::D2WinMain::SetFocusedControl(&gpnEmailBuffer->sControl);
+    D2Win::Src::D2WinEditBox::LinkTabOrder(gpnEmailBuffer, gpCtlEnterEmailInput);
+    D2Win::Src::D2WinEditBox::LinkTabOrder(gpCtlEnterEmailInput, gpnEmailBuffer);
+    EnterEmailCleanup();
+}
+
 // 1.14d mac: 002bbb4d
 int __stdcall EnterEmailAddressPump(int nFrameIndex) {
     return 1;
+}
+
+// 1.14d mac: 002bbb57
+BOOL __stdcall EnterEmailCallback() {
+    return gbEmailAddressScreenReady;
+}
+
+// 1.14d mac: 002bbda2
+void __stdcall ShowDisconnectMessage() {
+    uint16_t* pwszText = D2Win::Src::D2WinEditBox::FormsTextInputGetValue(&gpCharSelPasswordInputControl->sControl);
+    BOOL bEnableOk = D2Lang::Unicode::UNISYS::strlen(pwszText) > 0;
+    if (bEnableOk) {
+      char szPassword[256];
+      pwszText = D2Win::Src::D2WinEditBox::FormsTextInputGetValue(&gpCtlDisconnectDialog->sControl);
+      D2Lang::WideCharToUTF8(szPassword, (const UnicodeChar*)pwszText, 0x100);
+      bEnableOk = sIsValidEmailAddress(szPassword);
+    }
+
+    D2Win::Src::D2WinMain::SetControlVisible(gpCtlBnetPasswordOkButton, bEnableOk);
 }
 
 // Edit-box change callback installed via D2WINEDITBOX_SetInputMode @004fdb00 into D2WinEditBox+0x26c (fpChangeCallback). Signature proven by RET 0x4 (1 stack arg, callee cleans) and MOV EAX,1.
@@ -123,6 +222,44 @@ int __stdcall EnterEmailAddressPump(int nFrameIndex) {
 int __stdcall EditboxCallbackMainMenuShowDisconnectMessage(void * pUnknown) {
     ShowDisconnectMessage();
     return 1;
+}
+
+// 1.14d mac: 002bbb69
+void __stdcall UIMenuYouWereDisconnectedFromBattleNet() {
+    uint16_t* pwszText;
+    BOOL bConnected = Launcher::gpBNetCallbacks->pfnIsSocketConnected();
+    if (!bConnected) {
+      pwszText = D2Lang::StrTable::strtable::GetLocaleString(0x14e3);
+      ShowPopupWithCancel(pwszText, UIMenuMainMenu);
+      return;
+    }
+
+    Launcher::UIMenuMainMenuWithoutMenuButWithDiabloLogo();
+    ::D2WinTextBox* pControl = (::D2WinTextBox*)FormsCreateAnyFormFromListExEx(299);
+    D2Win::Src::D2WinTextBox::SetText(pControl, D2Lang::StrTable::strtable::GetLocaleString(0x2b6a), 0, false, 0);
+    pControl = (::D2WinTextBox*)FormsCreateAnyFormFromListExEx(0x12e);
+    D2Win::Src::D2WinTextBox::SetText(pControl, D2Lang::StrTable::strtable::GetLocaleString(0x2b5f), 0, false, 0);
+    FormsCreateAnyFormFromListExEx(0x12f);
+    pControl = (::D2WinTextBox*)FormsCreateAnyFormFromListExEx(0x130);
+    pwszText = D2Lang::StrTable::strtable::GetLocaleString(0x1468);
+    D2Win::Src::D2WinImage::SetTextW(pControl, pwszText);
+    gpCharSelPasswordInputControl = (::D2WinEditBox*)FormsCreateAnyFormFromListExEx(0x131);
+    D2Win::Src::D2WinEditBox::SetMaxLength(gpCharSelPasswordInputControl, 0x10);
+    D2Win::Src::D2WinEditBox::SetFilterCallback(gpCharSelPasswordInputControl, EditBoxFilterCheckCharNameForBnetDisconnect);
+    D2Win::Src::D2WinEditBox::SetChangeCallback(gpCharSelPasswordInputControl, EditboxCallbackMainMenuShowDisconnectMessage);
+    FormsCreateAnyFormFromListExEx(0x132);
+    pControl = (::D2WinTextBox*)FormsCreateAnyFormFromListExEx(0x133);
+    pwszText = D2Lang::StrTable::strtable::GetLocaleString(0x2b57);
+    D2Win::Src::D2WinImage::SetTextW(pControl, pwszText);
+    gpCtlDisconnectDialog = (::D2WinEditBox*)FormsCreateAnyFormFromListExEx(0x134);
+    D2Win::Src::D2WinEditBox::SetChangeCallback(gpCtlDisconnectDialog, EditboxCallbackMainMenuShowDisconnectMessage);
+    D2Win::Src::D2WinEditBox::SetTextFromAnsi(gpCharSelPasswordInputControl, D2IniData_launcher->szLastBnetAccount);
+    D2Win::Src::D2WinMain::SetFocusedControl(&gpCharSelPasswordInputControl->sControl);
+    D2Win::Src::D2WinEditBox::LinkTabOrder(gpCharSelPasswordInputControl, gpCtlDisconnectDialog);
+    D2Win::Src::D2WinEditBox::LinkTabOrder(gpCtlDisconnectDialog, gpCharSelPasswordInputControl);
+    gpCtlBnetPasswordOkButton = FormsCreateAnyFormFromListExEx(300);
+    FormsCreateAnyFormFromListExEx(0x12d);
+    ShowDisconnectMessage();
 }
 
 } // namespace D2Launch::MainMenus
@@ -181,11 +318,89 @@ BOOL __stdcall OnPressReturnToMainMenuAgainForBnetDisconnected2(D2ControlMsg * p
     return 1;
 }
 
+// 1.14d mac: 002bc498
+void __stdcall ShowDisconnectMessage2() {
+    char szField1[256];
+    char szField3[256];
+    char szField2[256];
+    uint16_t* pwszText = D2Win::Src::D2WinEditBox::FormsTextInputGetValue(&gpCharSelAccountNameInputControl->sControl);
+    BOOL bVisible = D2Lang::Unicode::UNISYS::strlen(pwszText) > 2;
+    if (bVisible) {
+      pwszText = D2Win::Src::D2WinEditBox::FormsTextInputGetValue(&gpCtlDisconnectMessage1->sControl);
+      D2Lang::WideCharToUTF8(szField1, (const UnicodeChar*)pwszText, 0x100);
+      bVisible = sIsValidEmailAddress(szField1);
+      if (bVisible) {
+        pwszText = D2Win::Src::D2WinEditBox::FormsTextInputGetValue(&gpCtlDisconnectMessage3->sControl);
+        D2Lang::WideCharToUTF8(szField3, (const UnicodeChar*)pwszText, 0x100);
+        bVisible = sIsValidEmailAddress(szField3);
+        if (bVisible) {
+          pwszText = D2Win::Src::D2WinEditBox::FormsTextInputGetValue(&gpCtlDisconnectMessage2->sControl);
+          D2Lang::WideCharToUTF8(szField2, (const UnicodeChar*)pwszText, 0x100);
+          bVisible = sIsValidEmailAddress(szField2);
+        }
+      }
+    }
+
+    D2Win::Src::D2WinMain::SetControlVisible(gpCtlBnetProgressBar2, bVisible);
+}
+
 // Edit-box change callback installed via D2WINEDITBOX_SetInputMode @004fdb00 into D2WinEditBox+0x26c (fpChangeCallback). Signature proven by RET 0x4 (1 stack arg, callee cleans) and MOV EAX,1.
 // 1.14d mac: 002bc483
 int __stdcall EditboxCallbackMainMenuShowDisconnectMessage2(void * pUnknown) {
     ShowDisconnectMessage2();
     return 1;
+}
+
+// 1.14d mac: 002bc179
+void __stdcall UIMenuYouWereDisconnectedFromBattleNet3() {
+    uint16_t* pwszText;
+    BOOL bConnected = Launcher::gpBNetCallbacks->pfnIsSocketConnected();
+    if (!bConnected) {
+      pwszText = D2Lang::StrTable::strtable::GetLocaleString(0x14e3);
+      ShowPopupWithCancel(pwszText, UIMenuMainMenu);
+      return;
+    }
+
+    Launcher::UIMenuMainMenuWithoutMenuButWithDiabloLogo();
+    ::D2WinTextBox* pControl = (::D2WinTextBox*)FormsCreateAnyFormFromListExEx(0x13d);
+    D2Win::Src::D2WinTextBox::SetText(pControl, D2Lang::StrTable::strtable::GetLocaleString(0x2b6c), 0, false, 0);
+    pControl = (::D2WinTextBox*)FormsCreateAnyFormFromListExEx(0x13e);
+    D2Win::Src::D2WinTextBox::SetText(pControl, D2Lang::StrTable::strtable::GetLocaleString(0x2b70), 0, false, 0);
+    FormsCreateAnyFormFromListExEx(0x13f);
+    pControl = (::D2WinTextBox*)FormsCreateAnyFormFromListExEx(0x140);
+    pwszText = D2Lang::StrTable::strtable::GetLocaleString(0x1468);
+    D2Win::Src::D2WinImage::SetTextW(pControl, pwszText);
+    gpCharSelAccountNameInputControl = (::D2WinEditBox*)FormsCreateAnyFormFromListExEx(0x141);
+    D2Win::Src::D2WinEditBox::SetTextFromAnsi(gpCharSelAccountNameInputControl, D2IniData_launcher->szLastBnetAccount);
+    D2Win::Src::D2WinEditBox::SetMaxLength(gpCharSelAccountNameInputControl, 0x10);
+    D2Win::Src::D2WinEditBox::SetFilterCallback(gpCharSelAccountNameInputControl, EditBoxFilterCheckCharNameForBnetDisconnect);
+    D2Win::Src::D2WinEditBox::SetChangeCallback(gpCharSelAccountNameInputControl, EditboxCallbackMainMenuShowDisconnectMessage2);
+    FormsCreateAnyFormFromListExEx(0x142);
+    pControl = (::D2WinTextBox*)FormsCreateAnyFormFromListExEx(0x143);
+    pwszText = D2Lang::StrTable::strtable::GetLocaleString(0x2b6d);
+    D2Win::Src::D2WinImage::SetTextW(pControl, pwszText);
+    gpCtlDisconnectMessage1 = (::D2WinEditBox*)FormsCreateAnyFormFromListExEx(0x144);
+    D2Win::Src::D2WinEditBox::SetChangeCallback(gpCtlDisconnectMessage1, EditboxCallbackMainMenuShowDisconnectMessage2);
+    FormsCreateAnyFormFromListExEx(0x145);
+    pControl = (::D2WinTextBox*)FormsCreateAnyFormFromListExEx(0x146);
+    pwszText = D2Lang::StrTable::strtable::GetLocaleString(0x2b6e);
+    D2Win::Src::D2WinImage::SetTextW(pControl, pwszText);
+    gpCtlDisconnectMessage3 = (::D2WinEditBox*)FormsCreateAnyFormFromListExEx(0x147);
+    D2Win::Src::D2WinEditBox::SetChangeCallback(gpCtlDisconnectMessage3, EditboxCallbackMainMenuShowDisconnectMessage2);
+    FormsCreateAnyFormFromListExEx(0x148);
+    pControl = (::D2WinTextBox*)FormsCreateAnyFormFromListExEx(0x149);
+    pwszText = D2Lang::StrTable::strtable::GetLocaleString(0x2b6f);
+    D2Win::Src::D2WinImage::SetTextW(pControl, pwszText);
+    gpCtlDisconnectMessage2 = (::D2WinEditBox*)FormsCreateAnyFormFromListExEx(0x14a);
+    D2Win::Src::D2WinEditBox::SetChangeCallback(gpCtlDisconnectMessage2, EditboxCallbackMainMenuShowDisconnectMessage2);
+    gpCtlBnetProgressBar2 = FormsCreateAnyFormFromListExEx(0x14b);
+    FormsCreateAnyFormFromListExEx(0x14c);
+    D2Win::Src::D2WinMain::SetFocusedControl(&gpCharSelAccountNameInputControl->sControl);
+    D2Win::Src::D2WinEditBox::LinkTabOrder(gpCharSelAccountNameInputControl, gpCtlDisconnectMessage1);
+    D2Win::Src::D2WinEditBox::LinkTabOrder(gpCtlDisconnectMessage1, gpCtlDisconnectMessage3);
+    D2Win::Src::D2WinEditBox::LinkTabOrder(gpCtlDisconnectMessage3, gpCtlDisconnectMessage2);
+    D2Win::Src::D2WinEditBox::LinkTabOrder(gpCtlDisconnectMessage2, gpCharSelAccountNameInputControl);
+    ShowDisconnectMessage2();
 }
 
 // 1.14d mac: 002bc7be
@@ -245,6 +460,46 @@ void __stdcall UIMenuConnectinToBattleNetWitProgressDots() {
     BnetConnectionProgress();
 }
 
+// pfnOnPress1 at Stack[-0x118] is declared OnPress * although the decompiler reports it
+// "should be unmapped": MSVC spills DismissPopup there and then folds the value,
+// so the slot has one and only one stored value and that value is an OnPress. Without a
+// declared variable the slot surfaces as an untyped pointer and renders as code *, which no
+// OnPress parameter will accept. Do not delete it to silence the warning.
+// 1.14d mac: 002bb6b2
+BOOL __stdcall OnPressSubmitEmailAddress(D2ControlMsg * pControlMsg) {
+    char szEmail[256];
+    OnPress pfnOnPress1;
+    int32_t nMsgBoxArg5;
+    int32_t nMsgBoxArg7;
+    int32_t nMsgBoxArg8;
+    BOOL bEmailValid;
+    uint16_t* pwszEmail1 = D2Win::Src::D2WinEditBox::FormsTextInputGetValue(&gpnEmailBuffer->sControl);
+    uint16_t* pwszEmail2 = D2Win::Src::D2WinEditBox::FormsTextInputGetValue(&gpCtlEnterEmailInput->sControl);
+    int32_t nEmailCmp = D2Lang::Unicode::UNISYS::StringCompareWideStrings(pwszEmail1, pwszEmail2);
+    if (!nEmailCmp) {
+      D2Lang::WideCharToUTF8(szEmail, (const UnicodeChar*)pwszEmail1, 0x100);
+      bEmailValid = sIsValidEmailAddress(szEmail);
+      if (!bEmailValid) {
+        OnPress pfnBtn1Press;
+        nMsgBoxArg5 = 1;
+        nEmailCmp = 0x13ee;
+        pfnBtn1Press = (OnPress)DismissPopup;
+        CreateMessageBox(D2Lang::StrTable::strtable::GetLocaleString(0x2b5c), D2Lang::StrTable::strtable::GetLocaleString(0x2b5d), nEmailCmp, 0, pfnBtn1Press, nullptr, nMsgBoxArg5, 0);
+        return 1;
+      }
+
+      Launcher::gpBNetCallbacks->pfnSendSetEmail(szEmail);
+      D2Win::Src::D2WinMain::ClearMessageLoopFlag();
+      return 1;
+    }
+
+    nMsgBoxArg8 = 0;
+    nMsgBoxArg7 = 1;
+    pfnOnPress1 = (OnPress)DismissPopup;
+    CreateMessageBox(nullptr, D2Lang::StrTable::strtable::GetLocaleString(0x2b5b), 0x13ee, 0, pfnOnPress1, nullptr, nMsgBoxArg7, nMsgBoxArg8);
+    return 1;
+}
+
 // 1.14d mac: 002bbf9d
 BOOL __stdcall OnPressShowDisconnectedFromBattleNet2ForBnetDisconnected(D2ControlMsg * pControlMsg) {
     UIMenuYouWereDisconnectedFromBattleNet2();
@@ -254,6 +509,122 @@ BOOL __stdcall OnPressShowDisconnectedFromBattleNet2ForBnetDisconnected(D2Contro
 // 1.14d mac: 002bc164
 BOOL __stdcall UIMenuYouWereDisconnectedFromBattleNet3Thunk(D2ControlMsg * pControlMsg) {
     UIMenuYouWereDisconnectedFromBattleNet3();
+    return 1;
+}
+
+// 1.14d mac: 002bc5a9
+BOOL __stdcall HandleEmailChange(D2ControlStrc * pControl) {
+    uint16_t* pwszOldEmail;
+    uint16_t* pwszNewEmail1;
+    uint16_t* pwszNewEmail2;
+    int32_t nEmailCmp;
+    BOOL bResult;
+    uint16_t nStrId;
+    uint16_t aBuffer[256];
+    char szNewEmail1[256];
+    char szAccount[256];
+    char szOldEmail[256];
+    OnPress pfnBtn1Press;
+    int32_t nMsgBoxArg5;
+    int32_t nMsgBoxArg7;
+    int32_t nMsgBoxArg8;
+    OnPress pfnBtn2Press;
+    if (!pControl) {
+      UIMenuYouWereDisconnectedFromBattleNet2();
+    } else {
+      uint16_t* pwszAccount;
+      bResult = D2Win::Src::D2WinMain::GetControlVisible(gpCtlBnetProgressBar2);
+      if (bResult) {
+        pwszAccount = D2Win::Src::D2WinEditBox::FormsTextInputGetValue(&gpCharSelAccountNameInputControl->sControl);
+        pwszOldEmail = D2Win::Src::D2WinEditBox::FormsTextInputGetValue(&gpCtlDisconnectMessage1->sControl);
+        pwszNewEmail1 = D2Win::Src::D2WinEditBox::FormsTextInputGetValue(&gpCtlDisconnectMessage3->sControl);
+        pwszNewEmail2 = D2Win::Src::D2WinEditBox::FormsTextInputGetValue(&gpCtlDisconnectMessage2->sControl);
+        nEmailCmp = D2Lang::Unicode::UNISYS::StringCompareWideStrings(pwszNewEmail1, pwszNewEmail2);
+        if (!nEmailCmp) {
+          nEmailCmp = D2Lang::Unicode::UNISYS::StringCompareWideStrings(pwszOldEmail, pwszNewEmail1);
+          if (nEmailCmp) {
+            D2Lang::WideCharToUTF8(szAccount, (const UnicodeChar*)pwszAccount, 0x100);
+            D2Lang::WideCharToUTF8(szOldEmail, (const UnicodeChar*)pwszOldEmail, 0x100);
+            D2Lang::WideCharToUTF8(szNewEmail1, (const UnicodeChar*)pwszNewEmail1, 0x100);
+            D2Lang::WideCharToUTF8((char*)(aBuffer + 0x80), (const UnicodeChar*)pwszNewEmail1, 0x100);
+            bResult = Launcher::gpBNetCallbacks->pfnIsSocketConnected();
+            if (bResult) {
+              bResult = Launcher::gpBNetCallbacks->pfnSendChangeEmail(szAccount, szOldEmail, szNewEmail1);
+              if (bResult) {
+                UIMenuMainMenuAgain();
+                return 1;
+              }
+            }
+
+            pwszAccount = D2Lang::StrTable::strtable::GetLocaleString(0x14e3);
+            ShowPopupWithCancel(pwszAccount, UIMenuMainMenu);
+            return 0;
+          }
+
+          Fog::File::CONTAINER_InitializeBuffer(aBuffer, 2, 0x100, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
+          nStrId = 0x2b71;
+        } else {
+          Fog::File::CONTAINER_InitializeBuffer(aBuffer, 2, 0x100, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
+          nStrId = 0x2b72;
+        }
+
+        nMsgBoxArg8 = 0;
+        nMsgBoxArg7 = 1;
+        pfnBtn2Press = 0;
+        nMsgBoxArg5 = 0;
+        nEmailCmp = 0x13ee;
+        pfnBtn1Press = (OnPress)DismissPopup;
+        CreateMessageBox(nullptr, D2Lang::StrTable::strtable::GetLocaleString(nStrId), nEmailCmp, nMsgBoxArg5, pfnBtn1Press, pfnBtn2Press, nMsgBoxArg7, nMsgBoxArg8);
+        return 1;
+      }
+    }
+
+    return 1;
+}
+
+// 1.14d mac: 002bbe39
+BOOL __stdcall OnSubmitResetPassword(D2ControlStrc * pControl) {
+    uint16_t* pwszPassword;
+    BOOL bResult;
+    char szAccount[256];
+    char szPassword[256];
+    OnPress pfnBtn1Press;
+    int32_t nMsgBoxArg5;
+    int32_t nMsgBoxArg7;
+    int32_t nMsgBoxArg8;
+    int32_t nMsgBoxTitleId;
+    OnPress pfnBtn2Press;
+    if (!pControl) {
+      UIMenuYouWereDisconnectedFromBattleNet2();
+    } else {
+      uint16_t* pwszAccount;
+      bResult = D2Win::Src::D2WinMain::GetControlVisible(gpCtlBnetPasswordOkButton);
+      if (bResult) {
+        pwszAccount = D2Win::Src::D2WinEditBox::FormsTextInputGetValue(&gpCharSelPasswordInputControl->sControl);
+        pwszPassword = D2Win::Src::D2WinEditBox::FormsTextInputGetValue(&gpCtlDisconnectDialog->sControl);
+        D2Lang::WideCharToUTF8(szAccount, (const UnicodeChar*)pwszAccount, 0x100);
+        D2Lang::WideCharToUTF8(szPassword, (const UnicodeChar*)pwszPassword, 0x100);
+        bResult = Launcher::gpBNetCallbacks->pfnIsSocketConnected();
+        if (bResult) {
+          bResult = Launcher::gpBNetCallbacks->pfnSendResetPassword(szAccount, szPassword);
+          if (bResult) {
+            nMsgBoxArg8 = 0;
+            nMsgBoxArg7 = 1;
+            pfnBtn2Press = 0;
+            nMsgBoxArg5 = 0;
+            nMsgBoxTitleId = 0x13ee;
+            pfnBtn1Press = (OnPress)UIMenuMainMenuAgainThunk;
+            CreateMessageBox(nullptr, D2Lang::StrTable::strtable::GetLocaleString(0x2b60), nMsgBoxTitleId, nMsgBoxArg5, pfnBtn1Press, pfnBtn2Press, nMsgBoxArg7, nMsgBoxArg8);
+            return 1;
+          }
+        }
+
+        pwszAccount = D2Lang::StrTable::strtable::GetLocaleString(0x14e3);
+        ShowPopupWithCancel(pwszAccount, UIMenuMainMenu);
+        return 0;
+      }
+    }
+
     return 1;
 }
 

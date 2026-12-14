@@ -44,6 +44,32 @@
       "dh": "271b4ef2"
     },
     {
+      "name": "sIsValidEmailAddress",
+      "address": "00436c10",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00436c10"
+        }
+      ],
+      "namespace": "D2Launch::MainMenus",
+      "calledFunctions": [
+        "sIsValidEmailAddress",
+        "SStrChr",
+        "SStrLen"
+      ],
+      "usedTypes": [
+        "uint32_t"
+      ],
+      "dh": "c1ee1ba7",
+      "paramStorage": [
+        [
+          "szText",
+          "EBX:4"
+        ]
+      ]
+    },
+    {
       "name": "MainMenuOnPressSkipEmailAddress",
       "address": "00436c70",
       "lines": [
@@ -96,6 +122,53 @@
       ]
     },
     {
+      "name": "OnPressAcceptEmailAddress",
+      "address": "00436cd0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00436cd0"
+        }
+      ],
+      "namespace": "D2Launch::MainMenus",
+      "calledFunctions": [
+        "OnPressAcceptEmailAddress",
+        "ClearMessageLoopFlag"
+      ],
+      "usedTypes": [
+        "D2ControlMsg"
+      ],
+      "dh": "746535f5",
+      "paramStorage": [
+        [
+          "pControlMsg",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "EnterEmailCleanup",
+      "address": "00436cf0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00436cf0"
+        }
+      ],
+      "namespace": "D2Launch::MainMenus",
+      "calledFunctions": [
+        "EnterEmailCleanup",
+        "FormsTextInputGetValue",
+        "strlen",
+        "SetControlVisible"
+      ],
+      "usedTypes": [
+        "WCHAR",
+        "int32_t"
+      ],
+      "dh": "b17fc060"
+    },
+    {
       "name": "EditboxCallbackMainMenuEnterEmailCleanup",
       "address": "00436d40",
       "lines": [
@@ -116,6 +189,35 @@
           "Stack[0x4]:4"
         ]
       ]
+    },
+    {
+      "name": "UIMenuEnterEmailAddress",
+      "address": "00436d50",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00436d50"
+        }
+      ],
+      "namespace": "D2Launch::MainMenus",
+      "calledFunctions": [
+        "UIMenuEnterEmailAddress",
+        "UIMenuMainMenuWithoutMenuButWithDiabloLogo",
+        "FormsCreateAnyFormFromListExEx",
+        "GetLocaleString",
+        "SetText",
+        "SetTextW",
+        "SetChangeCallback",
+        "SetFocusedControl",
+        "LinkTabOrder",
+        "EnterEmailCleanup"
+      ],
+      "usedTypes": [
+        "D2WinTextBox",
+        "WCHAR",
+        "int32_t"
+      ],
+      "dh": "74b03213"
     },
     {
       "name": "EnterEmailAddressPump",
@@ -139,6 +241,45 @@
       ]
     },
     {
+      "name": "EnterEmailCallback",
+      "address": "00436ea0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00436ea0"
+        }
+      ],
+      "namespace": "D2Launch::MainMenus",
+      "calledFunctions": [
+        "EnterEmailCallback"
+      ],
+      "dh": "013f03cf"
+    },
+    {
+      "name": "ShowDisconnectMessage",
+      "address": "00436eb0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00436eb0"
+        }
+      ],
+      "namespace": "D2Launch::MainMenus",
+      "calledFunctions": [
+        "ShowDisconnectMessage",
+        "FormsTextInputGetValue",
+        "strlen",
+        "WideCharToUTF8",
+        "sIsValidEmailAddress",
+        "SetControlVisible"
+      ],
+      "usedTypes": [
+        "WCHAR",
+        "int32_t"
+      ],
+      "dh": "3b4863a9"
+    },
+    {
       "name": "EditboxCallbackMainMenuShowDisconnectMessage",
       "address": "00436f20",
       "lines": [
@@ -159,6 +300,39 @@
           "Stack[0x4]:4"
         ]
       ]
+    },
+    {
+      "name": "UIMenuYouWereDisconnectedFromBattleNet",
+      "address": "00436f30",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00436f30"
+        }
+      ],
+      "namespace": "D2Launch::MainMenus",
+      "calledFunctions": [
+        "UIMenuYouWereDisconnectedFromBattleNet",
+        "GetLocaleString",
+        "ShowPopupWithCancel",
+        "UIMenuMainMenuWithoutMenuButWithDiabloLogo",
+        "FormsCreateAnyFormFromListExEx",
+        "SetText",
+        "SetTextW",
+        "SetMaxLength",
+        "SetFilterCallback",
+        "SetChangeCallback",
+        "SetTextFromAnsi",
+        "SetFocusedControl",
+        "LinkTabOrder",
+        "ShowDisconnectMessage"
+      ],
+      "usedTypes": [
+        "D2WinTextBox",
+        "WCHAR",
+        "int32_t"
+      ],
+      "dh": "f850afa7"
     },
     {
       "name": "UIMenuMainMenuAgainThunk",
@@ -286,6 +460,30 @@
       ]
     },
     {
+      "name": "ShowDisconnectMessage2",
+      "address": "004371e0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004371e0"
+        }
+      ],
+      "namespace": "D2Launch::MainMenus",
+      "calledFunctions": [
+        "ShowDisconnectMessage2",
+        "FormsTextInputGetValue",
+        "strlen",
+        "WideCharToUTF8",
+        "sIsValidEmailAddress",
+        "SetControlVisible"
+      ],
+      "usedTypes": [
+        "WCHAR",
+        "int32_t"
+      ],
+      "dh": "b3936786"
+    },
+    {
       "name": "EditboxCallbackMainMenuShowDisconnectMessage2",
       "address": "004372a0",
       "lines": [
@@ -306,6 +504,39 @@
           "Stack[0x4]:4"
         ]
       ]
+    },
+    {
+      "name": "UIMenuYouWereDisconnectedFromBattleNet3",
+      "address": "004372b0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004372b0"
+        }
+      ],
+      "namespace": "D2Launch::MainMenus",
+      "calledFunctions": [
+        "UIMenuYouWereDisconnectedFromBattleNet3",
+        "GetLocaleString",
+        "ShowPopupWithCancel",
+        "UIMenuMainMenuWithoutMenuButWithDiabloLogo",
+        "FormsCreateAnyFormFromListExEx",
+        "SetText",
+        "SetTextW",
+        "SetTextFromAnsi",
+        "SetMaxLength",
+        "SetFilterCallback",
+        "SetChangeCallback",
+        "SetFocusedControl",
+        "LinkTabOrder",
+        "ShowDisconnectMessage2"
+      ],
+      "usedTypes": [
+        "D2WinTextBox",
+        "WCHAR",
+        "int32_t"
+      ],
+      "dh": "0e49e1d2"
     },
     {
       "name": "OnPressShowDisconnectedFromBattleNet2ForBnetDisconnected3",
@@ -389,6 +620,40 @@
       "dh": "4b5e5d76"
     },
     {
+      "name": "OnPressSubmitEmailAddress",
+      "address": "00437620",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00437620"
+        }
+      ],
+      "namespace": "D2Launch::MainMenus",
+      "calledFunctions": [
+        "OnPressSubmitEmailAddress",
+        "FormsTextInputGetValue",
+        "StringCompareWideStrings",
+        "GetLocaleString",
+        "CreateMessageBox",
+        "WideCharToUTF8",
+        "sIsValidEmailAddress",
+        "ClearMessageLoopFlag"
+      ],
+      "usedTypes": [
+        "D2ControlMsg",
+        "OnPress",
+        "WCHAR",
+        "int32_t"
+      ],
+      "dh": "7c780d0d",
+      "paramStorage": [
+        [
+          "pControlMsg",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
       "name": "OnPressShowDisconnectedFromBattleNet2ForBnetDisconnected",
       "address": "00437710",
       "lines": [
@@ -434,6 +699,76 @@
       "paramStorage": [
         [
           "pControlMsg",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "HandleEmailChange",
+      "address": "00437730",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00437730"
+        }
+      ],
+      "namespace": "D2Launch::MainMenus",
+      "calledFunctions": [
+        "HandleEmailChange",
+        "UIMenuYouWereDisconnectedFromBattleNet2",
+        "GetControlVisible",
+        "FormsTextInputGetValue",
+        "StringCompareWideStrings",
+        "WideCharToUTF8",
+        "UIMenuMainMenuAgain",
+        "GetLocaleString",
+        "ShowPopupWithCancel",
+        "CONTAINER_InitializeBuffer",
+        "CreateMessageBox"
+      ],
+      "usedTypes": [
+        "OnPress",
+        "WCHAR",
+        "int32_t",
+        "uint16_t"
+      ],
+      "dh": "61f95c6c",
+      "paramStorage": [
+        [
+          "bSubmit",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "OnSubmitResetPassword",
+      "address": "004378d0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004378d0"
+        }
+      ],
+      "namespace": "D2Launch::MainMenus",
+      "calledFunctions": [
+        "OnSubmitResetPassword",
+        "UIMenuYouWereDisconnectedFromBattleNet2",
+        "GetControlVisible",
+        "FormsTextInputGetValue",
+        "WideCharToUTF8",
+        "GetLocaleString",
+        "CreateMessageBox",
+        "ShowPopupWithCancel"
+      ],
+      "usedTypes": [
+        "OnPress",
+        "WCHAR",
+        "int32_t"
+      ],
+      "dh": "33a3a9c0",
+      "paramStorage": [
+        [
+          "bSubmit",
           "Stack[0x4]:4"
         ]
       ]

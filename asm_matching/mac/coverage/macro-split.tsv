@@ -181,8 +181,8 @@ Source/D2Launch/Src/MainMenus.cpp	30	CARBON	Mac: #include MacShell/MacShell.h
 Source/D2Launch/Src/MainMenus.cpp	4175	MAC	Mac: gbCinematicsMenuShown/fpInsertPlayCd uint8_t vs uint32_t (1.14d Mac data layout)
 Source/D2Launch/Src/MainMenus.cpp	4184	MAC	Mac: fpLoadAllMediaMpqCallback global vs Win static (1.14d Mac linkage)
 Source/D2Launch/Src/MainMenus.cpp	4190	MAC	Mac: gbCdCheckPassed uint8_t[25] vs uint32_t[25]
-Source/D2Launch/Src/MainMenus.cpp	4233	CARBON	Win: thunk -> Storm CompressDestroyEncoderContext (Windows Storm only, not StormMac)
-Source/D2Launch/Src/MainMenus.cpp	4239	CARBON	Win: thunk -> Storm CompressDestroyEncoderContext (Windows Storm only, not StormMac)
+Source/D2Launch/Src/MainMenus.cpp	4221	CARBON	Win: thunk -> Storm CompressDestroyEncoderContext (Windows Storm only, not StormMac)
+Source/D2Launch/Src/MainMenus.cpp	4227	CARBON	Win: thunk -> Storm CompressDestroyEncoderContext (Windows Storm only, not StormMac)
 Source/D2Launch/Src/MainMenus.cpp	5722	MAC	Mac: szFileNameBase[15] for "MacCredits.txt"
 Source/D2Launch/Src/MainMenus.cpp	5730	MAC	Mac: memcpy "MacCredits.txt" vs "Credits.txt"
 Source/D2Launch/Src/MainMenus.cpp	6099	CARBON	Mac: MAC_ProcessEvents (MacShell)
