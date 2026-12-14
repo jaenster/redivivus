@@ -399,39 +399,6 @@
         "AdjustFormsForKorean"
       ],
       "dh": "24772fa7"
-    },
-    {
-      "name": "UpdateSaveFileToExpansion",
-      "address": "0043caa0",
-      "lines": [
-        {
-          "line": 1,
-          "address": "0043caa0"
-        }
-      ],
-      "namespace": "D2Launch::Launcher",
-      "calledFunctions": [
-        "UpdateSaveFileToExpansion",
-        "GetAndCreateSavePath",
-        "sprintf",
-        "CreateFileAThunk",
-        "ReadFileThunk",
-        "Win32SetFilePointer",
-        "CalcChecksum",
-        "WriteFileThunk",
-        "Win32CloseHandle"
-      ],
-      "usedTypes": [
-        "D2SaveFileBufferStrc",
-        "uint32_t"
-      ],
-      "dh": "387d1270",
-      "paramStorage": [
-        [
-          "szCharname",
-          "ECX:4"
-        ]
-      ]
     }
   ]
 }

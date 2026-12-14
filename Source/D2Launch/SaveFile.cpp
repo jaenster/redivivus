@@ -240,4 +240,55 @@ close_file:
     return nResult;
 }
 
+// 1.14d mac: 002cbafd
+BOOL __fastcall UpdateSaveFileToExpansion(char * szCharname) {
+    // Frame slots -16..-4 are ONE object: &dwExpansionFlag is passed out and the callee reaches the rest by byte offset.
+    // Separate locals let the compiler reorder them, so the run is one struct.
+    struct __frame0_t {
+      uint32_t dwExpansionFlag;
+      DWORD dwBytesWritten;
+      DWORD dwBytesRead;
+    };
+    static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 12, "frame group __frame0_t must reproduce the Ghidra frame layout");
+    __frame0_t __frame0;
+    D2SaveFileBufferStrc sSaveFile;
+    char szSavePathBuffer[1024];
+    char szFilePath[500];
+    Fog::Source::SFile::GetAndCreateSavePath(szSavePathBuffer, 0x400);
+    sprintf(szFilePath, "%s%s.d2s", szSavePathBuffer, szCharname);
+    HANDLE hFile = Fog::Source::SFile::CreateFileAThunk(szFilePath, 0xc0000000, 0, (LPSECURITY_ATTRIBUTES)0x0, 3, 0x8000000, (HANDLE)0x0);
+    if (!hFile) {
+      return 0;
+    }
+
+    Fog::Source::SFile::ReadFileThunk(hFile, &sSaveFile, 0x2000, &__frame0.dwBytesRead, (LPOVERLAPPED)0x0);
+    if (__frame0.dwBytesRead < 8 || sSaveFile.sHeader.dwHeader != 0xaa55aa55) {
+      return 0;
+    }
+
+    BOOL bWriteSuccess;
+    if (sSaveFile.sHeader.dwFileVersion <= 0x5b) {
+      if (__frame0.dwBytesRead < 0x82) {
+        return 0;
+      }
+
+      __frame0.dwExpansionFlag = *(uint32_t*)((char*)&sSaveFile.sHeader.szCharacterName + 4) | 0x20;
+      Fog::Source::SFile::Win32SetFilePointer(hFile, 0x18, (PLONG)0x0, 0);
+      bWriteSuccess = Fog::Source::SFile::WriteFileThunk(hFile, &__frame0.dwExpansionFlag, 4, &__frame0.dwBytesWritten, nullptr);
+    } else {
+      if (__frame0.dwBytesRead < 0x14f) {
+        return 0;
+      }
+
+      sSaveFile.sHeader.dwCharacterStatus |= 0x20;
+      sSaveFile.sHeader.dwChecksum = 0;
+      sSaveFile.sHeader.dwChecksum = Fog::Save::CalcChecksum((uint8_t*)&sSaveFile, __frame0.dwBytesRead);
+      Fog::Source::SFile::Win32SetFilePointer(hFile, 0, (PLONG)0x0, 0);
+      bWriteSuccess = Fog::Source::SFile::WriteFileThunk(hFile, &sSaveFile, __frame0.dwBytesRead, &__frame0.dwBytesWritten, nullptr);
+    }
+
+    Fog::Source::SFile::Win32CloseHandle(hFile);
+    return bWriteSuccess;
+}
+
 } // namespace D2Launch::Launcher

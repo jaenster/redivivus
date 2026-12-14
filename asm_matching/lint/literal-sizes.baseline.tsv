@@ -211,8 +211,7 @@
 1	Source/D2Glide/Src/glVertex.cpp
 1	Source/D2Headers/d2_platform.h
 9	Source/D2Hell/D2HellRoot.cpp
-1	Source/D2Launch/Launcher.cpp
-7	Source/D2Launch/SaveFile.cpp
+8	Source/D2Launch/SaveFile.cpp
 13	Source/D2Launch/Src/CharSel.cpp
 2	Source/D2Launch/Src/MainMenus.cpp
 1	Source/D2MCPClient/Src/McpConnect.cpp
