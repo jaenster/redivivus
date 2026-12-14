@@ -228,6 +228,7 @@ char * __fastcall SkipSpace(char * szText);
 char * __fastcall CopyToken(char * szDest, char * szSrc);
 char * __fastcall FogFindCharInString(char * szText, char cSearchChar);
 char * __fastcall PathDirname(char * szPath);
+char * __fastcall PathFilename(char * szPath);
 // @evidence MOV EAX,0x72fa18 / NOT EAX / MOV [0x72fa1c],EAX - writes the
 // end-of-list terminator into gFaultHandlerList.head.pNext. The .data image
 // already carries head.pPrevLink = &gFaultHandlerList.head (0x0072fa18); only
