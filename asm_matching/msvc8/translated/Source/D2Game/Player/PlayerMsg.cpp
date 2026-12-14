@@ -1462,9 +1462,13 @@ static inline eD2ServerIncomingStatus PlrMsgCheckBodyLoc(uint32_t nBodyLoc) {
     return SERVERSTATUS_OK;
 }
 
-static BOOL __stdcall IsGridOffsetEmpty(D2UnitStrc * pUnit, int32_t nArg) {
+static inline BOOL __stdcall IsGridOffsetEmpty(D2UnitStrc * pUnit, int32_t nArg) {
     D2UnitStrc* pItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pUnit->pInventory, nArg);
-    return (uint32_t)!pItem;
+    if (pItem) {
+      return FALSE;
+    }
+
+    return TRUE;
 }
 
 static int32_t __stdcall sPlrMsgCheckWeaponSlotEmpty(D2UnitStrc * pUnit, int32_t nBodyLoc) {
@@ -1472,8 +1476,7 @@ static int32_t __stdcall sPlrMsgCheckWeaponSlotEmpty(D2UnitStrc * pUnit, int32_t
       return 3;
     }
 
-    D2UnitStrc* pBodyItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pUnit->pInventory, nBodyLoc);
-    return (uint32_t)!pBodyItem;
+    return IsGridOffsetEmpty(pUnit, nBodyLoc);
 }
 
 // 1.14d mac: 00205ab6
@@ -4969,7 +4972,6 @@ void __fastcall SendPlayerStopAndAtributeUpdate(::SGAMEDATA * pGame, D2UnitStrc 
     SendAttributeUpdate(pUnit, 0xaf, nGoldLost, pUnit);
 }
 
-static void * keep_005492a0 = (0 ? (IsGridOffsetEmpty(*(D2UnitStrc * *)0, *(int32_t *)0), (void *)0) : (void *)0);
 static void * keep_005492c0 = (0 ? (sPlrMsgCheckWeaponSlotEmpty(*(D2UnitStrc * *)0, *(int32_t *)0), (void *)0) : (void *)0);
 
 #if !defined(_WIN32) && D2_OS_MAC
