@@ -213,14 +213,6 @@ int CalcPingDelay() {
 }
 
 // Client-side: requests a unit to move toward a clicked subtile (nX,nY low words), with eMoveType selecting an arrival threshold (1=walk:10, 2=run:0, else ping-scaled for the local player, or per-monster-anim for others). Records the click coords on the unit. Suppresses the move if already within the threshold or (for eMoveType 0) the previous target is closer than the click and the endpoints are on-screen. Otherwise finds the destination room (nearby or by subtile) and either: for the local player sends move packet 0x5f with current X/Y; for other players warps and continues the move; else updates the dynamic path collision flags. No return.
-// codegen-chosen: the animation mode read through a forced-inline null-tested accessor, as the original expands it
-static D2_FORCEINLINE int32_t PATH_GetAnimModeForced(D2UnitStrc * pUnit) {
-    if (pUnit) {
-      return (int32_t)UnitGetMode(pUnit);
-    }
-    return 0;
-}
-
 // codegen-chosen: written top to bottom in the original's order; the threshold takes its base per mode and the ping once
 void __fastcall MoveUnitToPoint(D2UnitStrc * pUnit, uint16_t nX, uint16_t nY, uint32_t eMoveType, int32_t nPrevTargetX, int32_t nPrevTargetY) {
     if (!nX || !nY) {
@@ -246,7 +238,7 @@ void __fastcall MoveUnitToPoint(D2UnitStrc * pUnit, uint16_t nX, uint16_t nY, ui
         break;
       default:
         if (pUnit == Player::GetPlayerUnitUI()) {
-          switch (PATH_GetAnimModeForced(pUnit)) {
+          switch (D2Common::Units::GetAnimMode(pUnit)) {
             case eD2PlayerAnimMode_ns::Neutral:
               nArriveThreshold = 3;
               break;
@@ -261,7 +253,7 @@ void __fastcall MoveUnitToPoint(D2UnitStrc * pUnit, uint16_t nX, uint16_t nY, ui
         } else {
           nArriveThreshold = 0xf;
           if (UnitGetType(pUnit) == UNIT_MONSTER) {
-            switch (PATH_GetAnimModeForced(pUnit)) {
+            switch (D2Common::Units::GetAnimMode(pUnit)) {
               case eD2PlayerAnimMode_ns::Run:
               case eD2PlayerAnimMode_ns::GetHit:
               case TownNeutral:
