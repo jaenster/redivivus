@@ -465,31 +465,15 @@ D2ClientStrc * __fastcall UnitGetClient(D2UnitStrc * pUnit, char * szFile, int32
     return nullptr;
 }
 
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_4(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlags >> 4 & 1;
-}
-
 void __fastcall SendUnitUpdateToClient(D2UnitStrc * pUnit, D2ClientStrc * pClient) {
     uint32_t _bNeedsRoomUpdate;
     bool bNeedsRoomUpdate;
     _bNeedsRoomUpdate = D2Common::Units::NeedsRoomUpdate(pUnit);
-    if (!(_bNeedsRoomUpdate && (!pUnit || !FlagBit_D2UnitStrc_eUnitFlags_4(pUnit)))) {
+    if (!(_bNeedsRoomUpdate && (!pUnit || !D2Common::Units::CheckFlags(pUnit, UNITFLAG_INITSEEDSET)))) {
       return;
     }
 
     GAME::Clients::InitUnitForClient(pClient, pUnit);
-}
-
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_11(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlags >> 11 & 1;
 }
 
 // Prepares a unit for reuse/recycling after removal from the game. Clears changed-stat flags, frees queued packets, clears animation mode and selected unit flags, processes pending inventory updates, and frees child stat lists. Per-type cleanup: resets player last-exp and arena dirty; for monsters clears summoner flags and teleport flag; for items clears REMOVED and NEW item flags. Halts if pUnit is null.
@@ -531,7 +515,7 @@ void __fastcall ClearUpdateData(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
         return;
         case UNIT_MONSTER:
           pUnit->eUnitFlags &= ~UNITFLAG_HASTXTMSG;
-        if (FlagBit_D2UnitStrc_eUnitFlags_11(pUnit)) {
+        if (D2Common::Units::CheckFlags(pUnit, UNITFLAG_SUMMONER)) {
           pUnit->eUnitFlags &= ~UNITFLAG_SUMMONER;
           D2Game::Monster::SetUnsetSummonerFlags(pUnit, 1, 0);
         }
