@@ -126,7 +126,7 @@ static D3DTextureCacheNodeStrc * PopUsedHead(D3DTextureCacheStrc * pCache) {
     return pNode;
 }
 
-// Expanded inline by its callers; 1.14d also keeps an unreferenced out-of-line copy (keep_ below).
+// Expanded inline by its callers; 1.14d also keeps an unreferenced out-of-line copy.
 static inline D3DTextureCacheNodeStrc* PopFreeHeadInline(D3DTextureCacheStrc * pCache) {
     D3DTextureCacheNodeStrc* pNode = pCache->pFreeHead;
     if (!pNode) {
@@ -351,7 +351,6 @@ int32_t __fastcall EnsureAvailableNode(D3DTextureCacheStrc * pCache) {
     return bAllocated;
 }
 
-static void * keep_006ba630 = (0 ? (PopFreeHeadInline(*(D3DTextureCacheStrc * *)0), (void *)0) : (void *)0);
 static void * keep_006ba5e0 = (0 ? (AppendNodeToFreeTail(*(D3DTextureCacheStrc * *)0, *(D3DTextureCacheNodeStrc * *)0), (void *)0) : (void *)0);
 static void * keep_006ba600 = (0 ? (PopUsedHead(*(D3DTextureCacheStrc * *)0), (void *)0) : (void *)0);
 } // namespace D2Direct3D::d3dTextureCache
