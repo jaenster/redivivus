@@ -3641,7 +3641,8 @@ template<class T> struct Link : StormLinkStrc {
     }
 
     Link() {
-        Reset();
+        pPrevLink = NULL;
+        pNext = 0;
     }
 
     ~Link() {
