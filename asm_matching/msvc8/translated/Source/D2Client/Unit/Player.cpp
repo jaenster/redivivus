@@ -1068,14 +1068,6 @@ BOOL __stdcall CheckPendingInteraction(int32_t nTargetType, int32_t nTargetGUID)
     return 0;
 }
 
-// codegen-chosen: the monstats line lookup as the original expands it in the shared range check
-static D2_FORCEINLINE D2MonStatsTxt * PLAYER_GetMonStatsLineInline(int nClassId) {
-    if (nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
-      return &D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nClassId];
-    }
-    return 0;
-}
-
 // Client-side: resolve and act on the local player's pending interaction with a target unit, dispatching on the target's unit type. PLAYER: if out of melee range or blocked, walk toward it (ExecuteSkillAction), else attack. MONSTER: NPCs (interact/npc flag) send the 0x59 NPC-interact request and face the player; non-interactive monsters fall through to a generic ranged/melee skill action with range 5. OBJECT: range/collision-checked interaction (with a special just_portaled guard for type-0x3B objects), moving the player into range or executing the interact skill. ITEM: pickup-range interact or move-to. WARP: rate-limited (500-tick cooldown via GAMEDATA_Get/SetValue007a04c8) move-or-use-portal. Common path issues NET_D2GS_CLIENT skill/interact messages and StoreLastSkillHit. Param: pSkillCtx (EAX) carries the interacting unit (dwStartLight), target (nPaletteIndex), and skill ticks. __thiscall-ish custom-reg convention.
 static void __stdcall sInteractWithUnitByType(eD2UnitType eTargetUnitType, int32_t nTargetGUID, D2UnderMouseStrc * pUnderMouse) {
     D2UnitStrc* pPlayerUnit = GetPlayerUnitUI();
@@ -1166,7 +1158,7 @@ static void __stdcall sInteractWithUnitByType(eD2UnitType eTargetUnitType, int32
     nInteractRange = 5;
 check_range:
     if (pTarget && UnitGetType(pTarget) == UNIT_MONSTER) {
-      D2MonStatsTxt* pMonStatsTxt = PLAYER_GetMonStatsLineInline(!pTargetUnit ? -1 : UnitGetClass(pTargetUnit));
+      D2MonStatsTxt* pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(!pTargetUnit ? -1 : UnitGetClass(pTargetUnit));
       if (pMonStatsTxt && (pMonStatsTxt->aFlagBytes[1] & Fog::BitBuffer::gadwBitMasks[1]) && (pMonStatsTxt->aFlagBytes[1] & Fog::BitBuffer::gadwBitMasks[0])) {
         if (pTarget->pPath.pDynamicPath) {
           D2Common::PATH::DynamicPath::ZeroPathPointsSize(pTarget->pPath.pDynamicPath);
