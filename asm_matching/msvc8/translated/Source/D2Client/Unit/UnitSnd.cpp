@@ -3060,7 +3060,7 @@ static void __stdcall sSetSfxAsyncTicks(uint32_t dwSfxAsyncTicks, D2UnitStrc * p
 
 // Returns pUnit's client-side dwSfxStepTicks (+0x84, the field SetSfxStepTicks writes); halts (UnitSnd.cpp line 3303) on NULL.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
-static uint32_t __stdcall GetSfxStepTicks(D2UnitStrc * pUnit) {
+static inline uint32_t __stdcall GetSfxStepTicks(D2UnitStrc * pUnit) {
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xce7);
       exit(-1);
@@ -3297,7 +3297,7 @@ void __fastcall PlayUnitFootstepSound(D2UnitStrc * pUnit) {
 
     uint32_t nRecordingIdx = GAME::Game::GnRecordingIndex();
     uint32_t nStepInterval = nFrameCount / (nFsCount * nAnimSpeed);
-    uint32_t nElapsedTicks = nRecordingIdx - pUnit->uSideData.pClientSide.dwSfxStepTicks;
+    uint32_t nElapsedTicks = nRecordingIdx - GetSfxStepTicks(pUnit);
     if (nFsCount > 1 && nElapsedTicks < nStepInterval * 2 / 3) {
       return;
     }
@@ -4529,7 +4529,6 @@ void __fastcall DispatchModeChangeSound(D2UnitStrc * pUnit, int32_t nAnimMode, i
     PlayAttackSound(pUnit, nAttackMode, 1);
 }
 
-static void * keep_004cac00 = (0 ? (GetSfxStepTicks(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
 static void * keep_004caca0 = (0 ? (sSetHasActiveSound(*(D2UnitStrc * *)0, *(BOOL *)0), (void *)0) : (void *)0);
 static void * keep_004cb170 = (0 ? (GetNeutralSound(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
 static void * keep_004cb180 = (0 ? (GetTauntSound(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
