@@ -3343,14 +3343,14 @@ static void __stdcall sApplyPropertyToUnitStats(uint32_t nType, D2UnitStrc * pUn
 
 // codegen-chosen: the partial-set flag and state each read through a helper that returns early when
 // addFunc is clear; expanded in ApplyRuneAndGemStats they give the original's single test
-static __forceinline uint32_t SetBonusStatListFlags(const D2SetItemsTxt* pSetItemLine, const uint32_t* pFlags, int nIndex) {
+static inline uint32_t SetBonusStatListFlags(const D2SetItemsTxt* pSetItemLine, const uint32_t* pFlags, int nIndex) {
     if (!pSetItemLine->addFunc) {
       return 0x40;
     }
     return pFlags[nIndex];
 }
 
-static __forceinline int SetBonusState(const D2SetItemsTxt* pSetItemLine, const int* pStates, int nIndex) {
+static inline int SetBonusState(const D2SetItemsTxt* pSetItemLine, const int* pStates, int nIndex) {
     if (!pSetItemLine->addFunc) {
       return 0;
     }
