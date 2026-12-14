@@ -822,7 +822,7 @@ static void __stdcall sEvictOldest(int32_t bPriority, D2GfxMemoryStrc * pGfxMemo
 }
 
 // Appends an entry to the tail of the free list. Unreferenced in 1.14d.
-static void AppendToFreeTail(D2GfxMemoryStrc * pGfxMemory, D2SpriteCacheEntryStrc * pEntry) {
+static inline void AppendToFreeTail(D2GfxMemoryStrc * pGfxMemory, D2SpriteCacheEntryStrc * pEntry) {
     if (!pGfxMemory->pFreeTail) {
       pGfxMemory->pFreeHead = pEntry;
     } else {
@@ -1101,16 +1101,8 @@ D2SpriteCacheEntryStrc * __fastcall EvictEntry(D2GfxMemoryStrc * pGfxMemory, D2S
       pCandidate->pData = 0;
     }
 
-    if (!pGfxMemory->pFreeTail) {
-      pGfxMemory->nCounter--;
-      pGfxMemory->pFreeHead = pCandidate;
-      pGfxMemory->pFreeTail = pCandidate;
-    } else {
-      pGfxMemory->pFreeTail->pNext = pCandidate;
-      pCandidate->pPrev = pGfxMemory->pFreeTail;
-      pGfxMemory->nCounter--;
-      pGfxMemory->pFreeTail = pCandidate;
-    }
+    AppendToFreeTail(pGfxMemory, pCandidate);
+    pGfxMemory->nCounter--;
 
     return pCandidate;
 }
@@ -1955,7 +1947,6 @@ BOOL __stdcall PrecacheSpriteSync(D2GfxDataStrc * pGfxData) {
     return sLoadCelAndCache(pCodecHeader, nFrames, nDirections, szFileName, pGfxData);
 }
 
-static void * keep_005ff0d0 = (0 ? (AppendToFreeTail(*(D2GfxMemoryStrc * *)0, *(D2SpriteCacheEntryStrc * *)0), (void *)0) : (void *)0);
 }}} // namespace D2CMP::SRC::SpriteCache
 #if !defined(_WIN32) && D2_MAC_CARBON
 
