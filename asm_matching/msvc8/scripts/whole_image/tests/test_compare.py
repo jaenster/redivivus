@@ -347,24 +347,18 @@ class CompareTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "size"):
             release_interface.icon_group(parts, data, 1033)
 
-    def test_export_order_uses_the_current_names_and_compiled_symbols(self):
-        methods = [f"Method{i:02d}" for i in range(21)]
-        names = {f"?{name}@BNGatewayAccess@@X" for name in methods}
-        names |= {"??4BNGatewayAccess@@Y", "?rInitialWindowRect@@3UtagRECT@@A"}
-        symbols = [f"?{name}@BNGatewayAccess@Bnclient@@W" for name in ["operator_", *methods]]
-        symbols.append("?SErrSetBlizzardErrorFunction@SErr@Source@Storm@@X")
-        lines = release_interface.definition(names, symbols).splitlines()
-        self.assertEqual(len(lines), 26)
-        self.assertIn("??4BNGatewayAccess@@Y=?operator_@BNGatewayAccess@Bnclient@@W @1", lines[2])
-        self.assertIn("=?SErrSetBlizzardErrorFunction@SErr@Source@Storm@@X @23", lines[-2])
-        self.assertTrue(lines[-1].endswith("@24 DATA"))
-        for bad in (symbols[1:], symbols + symbols[:1]):
-            with self.assertRaises(ValueError):
-                release_interface.definition(names, bad)
-        with self.assertRaises(ValueError):
-            release_interface.definition(set(), symbols)
+    def test_resource_script_names_three_icon_files(self):
+        script = (
+            '#include <windows.h>\n101 ICON "Game.ico"\n102 ICON "Diablo2.ico"\n103 ICON "Expansion.ico"\n'
+        )
+        self.assertEqual(
+            release_interface.icon_files(script), {101: "Game.ico", 102: "Diablo2.ico", 103: "Expansion.ico"}
+        )
+        for bad in (script.replace("103", "102"), script.replace('"Game.ico"', '"..\\Game.ico"'), ""):
+            with self.assertRaisesRegex(ValueError, "three icon groups"):
+                release_interface.icon_files(bad)
 
-    def test_version_info_uses_source_build_and_both_product_versions(self):
+    def test_version_record_must_match_the_source_build(self):
         cmake = self.root / "cmake/mac-modern.cmake"
         source = self.root / "Source/Fog/Src/ErrorManager.cpp"
         for p in (cmake, source):
@@ -373,19 +367,38 @@ class CompareTests(unittest.TestCase):
         source.write_text('printf("<Game.Build> %s\\n", "' + "ab" * 20 + '");')
         version, tag = release_interface.build_id(self.root)
         self.assertEqual((version, tag), ((1, 14, 3, 71), "abababa"))
-        fields = {b"FileVersion": b"1.14.2.70", b"ProductVersion": b"1, 14, 2, 257 (1811497)"}
-        strings = SimpleNamespace(Key=b"StringFileInfo", StringTable=[SimpleNamespace(entries=fields)])
-        fixed = SimpleNamespace(
-            ProductVersionLS=0x20100, FileFlagsMask=63, FileFlags=0, FileOS=4, FileType=1, FileSubtype=0
+        script = (
+            " FILEVERSION 1,14,3,71\n PRODUCTVERSION 1,14,3,256\n"
+            '    VALUE "FileVersion", "1.14.3.71"\n'
+            '    VALUE "ProductVersion", "1, 14, 3, 257 (abababa)"\n'
         )
-        prior = SimpleNamespace(FileInfo=[[strings]], VS_FIXEDFILEINFO=[fixed])
-        rc = release_interface.version_info(prior, version, tag)
-        self.assertIn(" FILEVERSION 1,14,3,71", rc)
-        self.assertIn(" PRODUCTVERSION 1,14,3,256", rc)
-        self.assertIn('   VALUE "ProductVersion", "1, 14, 3, 257 (abababa)"', rc)
-        fields[b"Invalid"] = b'"'
-        with self.assertRaisesRegex(ValueError, "characters"):
-            release_interface.version_info(prior, version, tag)
+        release_interface.check_version(script, version, tag)
+        for old, new in (
+            ("3,71", "3,70"),
+            ("3,256", "2,256"),
+            ("(abababa)", "(abababb)"),
+            ("1.14.3", "1.14.2"),
+        ):
+            with self.subTest(old=old), self.assertRaisesRegex(ValueError, "disagrees"):
+                release_interface.check_version(script.replace(old, new), version, tag)
+
+    def test_tree_interface_files_agree_with_the_checkout(self):
+        repo = Path(__file__).resolve().parents[5]
+        source = repo / release_interface.SOURCE
+        script = (source / "Game.rc").read_text(encoding="ascii")
+        release_interface.check_version(script, *release_interface.build_id(repo))
+        self.assertEqual(sorted(release_interface.icon_files(script)), [101, 102, 103])
+        self.assertIn('1 RT_MANIFEST "Game.manifest"', script)
+        manifest = (source / "Game.manifest").read_bytes()
+        self.assertEqual(len(manifest), 86)
+        self.assertEqual(manifest.count(b"\r\n"), 1)
+        lines = (source / "Game.def").read_text(encoding="ascii").splitlines()
+        entries = [line.split() for line in lines if line.startswith("    ")]
+        self.assertEqual(lines[lines.index("EXPORTS") - 1], "NAME Game.exe")
+        names = [entry[0].split("=")[0] for entry in entries]
+        self.assertEqual(names, sorted(names))
+        self.assertEqual([entry[1] for entry in entries], [f"@{i}" for i in range(1, 25)])
+        self.assertEqual([entry[2:] for entry in entries if entry[2:]], [["DATA"]])
 
     def test_product_records_include_empty_rows_and_padding(self):
         reference, linked = self.sample_release()

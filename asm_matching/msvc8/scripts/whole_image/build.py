@@ -7,7 +7,6 @@ import json
 import os
 import re
 import shutil
-import struct
 import subprocess
 from pathlib import Path
 
@@ -17,7 +16,6 @@ from compare import (
     ROOT,
     compare,
     evidence,
-    exports,
     imports,
     read_pe,
     reference,
@@ -143,28 +141,11 @@ def imports_for_vc8(vc):
     return libs + aliases
 
 
-def interface(pe):
-    symbols = {int(row["start"], 16): row["symbol"] for row in evidence("funcmap")}
-    lines = ["NAME Game.exe", "EXPORTS"]
-    for (name, ordinal), rva in exports(pe).items():
-        key = name.decode("ascii")
-        if key == "?rInitialWindowRect@@3UtagRECT@@A":
-            lines.append(f"    {key} @{ordinal} DATA")
-        else:
-            lines.append(f"    {key}={symbols[0x400000 + rva]} @{ordinal}")
-    (OUTPUT / "Game.def").write_text("\n".join(lines) + "\n", encoding="ascii")
+def interface(pe, vc):
+    """Compile the tree's export list and resource script with the reference's icon images."""
+    import release_interface
 
-    def record(kind, name, lang, body):
-        flags = 0 if not kind else 0x1010 if kind in (3, 14) else 0x30
-        header = struct.pack("<IIHHHHIHHII", len(body), 32, 65535, kind, 65535, name, 0, flags, lang, 0, 0)
-        return header + body + bytes(-len(body) % 4)
-
-    with (OUTPUT / "Game.res").open("wb") as stream:
-        stream.write(record(0, 0, 0, b""))
-        for (kind, name, lang), data in resources(pe):
-            if kind not in (3, 14, 16, 24):
-                raise ValueError(f"Unexpected resource type {kind}")
-            stream.write(record(kind, name, lang, data))
+    release_interface.compile_resources(dict(resources(pe)), REPO, vc, OUTPUT)
 
 
 def link(vc, directory, objects, support, third_party, options=()):
@@ -368,7 +349,7 @@ def main():
 
         release_interface.compile_interface(prior_release, REPO, vc, OUTPUT)
     else:
-        interface(pe)
+        interface(pe, vc)
         (OUTPUT / "interface.json").unlink(missing_ok=True)
     third_party = imports_for_vc8(vc)
     link(vc, NATIVE, [path for _, path in objects], support, third_party)

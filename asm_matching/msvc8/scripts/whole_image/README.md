@@ -111,7 +111,7 @@ in the builder.
 | `kb971090/` | x86 VC8 CRT libraries and PDBs described above |
 | `pkware-dcl-1.11/IMPLODE.LIB` | [Two matching Win32 compression members](#win32-pkware-library) |
 | `compiler-inputs/` | [Six SDK libraries and the upstream zlib archive](#historical-linker-inputs) |
-| `patch-inputs/LODPatch_114c.exe` | [Previous release](#earlier-release-input) with unchanged icons, manifest and export names |
+| `patch-inputs/LODPatch_114c.exe` | [Previous release](#earlier-release-input) with the unchanged icon images |
 | `patch-inputs/LODPatch_114d.exe` | [Original release](#archival-reconstruction) for archival metadata only |
 
 The separately installed `Game.exe` is the comparison target. Its sibling
@@ -303,11 +303,11 @@ reports to `verification.previous.md`, `compression.previous.json` and
   and a strict comparison against the installed retail file. It is
   absent after `--no-archive`.
 
-The project supplies the vendor import definitions. With no update
-specified, the reference supplies the export interface and 11 icon,
-group icon, version and manifest payloads. With `--interface-patch`, the
-builder uses the earlier release and project sources for these inputs
-in every link. LINK accepts `Game.res` directly. The Windows
+The project supplies the vendor import definitions. Every link uses
+the export list and resource script in
+[Source/Game](../../../../Source/Game). The six icon images come from
+the earlier release with `--interface-patch` and from the reference
+without it. LINK accepts `Game.res` directly. The Windows
 resource writer repacks the payloads in directory order on four-byte
 boundaries when it updates the manifest. The unsigned build never transplants code,
 data sections, relocation blocks, the debug ID or signing certificate
@@ -332,6 +332,7 @@ named files, their parts of the image are identical.
 | The sixteen compression routines | The builder's own `IMPLODE.LIB` from the PKWARE Data Compression Library. [pkware.inl](pkware.inl) and [pkware_writer.inl](pkware_writer.inl) are a C++ control only. |
 | C runtime, zlib and import libraries | The KB971090 runtime, the zlib 1.2.8 C release and the period SDK libraries, placed by the four `historical_*.py` modules. |
 | Four XACT class and interface IDs | They lie among `dxguid.lib`'s identifiers at `006ff628`, and the Windows 10 SDK's library lacks them. [tables.py](tables.py) supplies their public values. |
+| Six icon images | Blizzard's artwork, kept out of the tree. [Game.rc](../../../../Source/Game/Game.rc) names them `Game.ico`, `Diablo2.ico` and `Expansion.ico`. [release_interface.py](release_interface.py) writes those files from the three icon groups of the 1.14c update, or of the reference without `--interface-patch`. |
 | Link time, debug identifier, checksum and signature | Copied from the release by the optional [archival reconstruction](#archival-reconstruction). A new link cannot produce these 6,154 bytes. `--no-archive` leaves the step out, and the unsigned link is always kept. |
 
 ### Steps that stand in for missing source
@@ -346,8 +347,8 @@ Each row is a candidate for a later change to the tree.
 | One type descriptor of the crash reporter | [report.cpp](report.cpp) compiles a class named `crashy::Report`, the name in the original's record. The tree's class is `Fog::_3rdparty::crashy::Report`. | The class under its original name. |
 | Data with no definition in the tree | [records.py](records.py) (ATL parser constants, crash report labels), [metadata.py](metadata.py) and [types.cpp](types.cpp) (type records for classes whose names or virtual tables are separate in the sources), and the repeated language name table in [initialized.py](initialized.py). | Definitions beside their neighbors, as was done for the Warden block and the game tables. The language table needs the original's division into source files, [as described below](#data-and-debug-information). |
 | Names and owners | [renames.tsv](renames.tsv) for 104 symbols, [owners.tsv](owners.tsv) for 32 global fragments, [sdk-guids.tsv](sdk-guids.tsv) for 84 SDK identifiers and [placements.tsv](placements.tsv) for the 64 definitions that are newer than the data audit or that it lists at another address. | The current names and addresses in the evidence tables. |
+| Export aliases | [Game.def](../../../../Source/Game/Game.def) binds the 23 `BNGatewayAccess` member names to free functions with an explicit gateway pointer, and the Storm callback's global name to its namespaced definition, after `=`. | `BNGatewayAccess` as a class whose members carry the exported names, and the callback under its exported name and parameter types. Then the export list needs no `=` part. |
 | Link order and addresses of functions, data and zero-filled storage | The function and data maps, applied with `/ORDER` and section names by [layout.py](layout.py), [coff.py](coff.py), [initialized.py](initialized.py), [zerofill.py](zerofill.py), [constants.py](constants.py), [exception_order.py](exception_order.py) and [import_order.py](import_order.py). The ordinary module-order link in `native/` has 7.8% of the file's positions. | The original's object and library order. The record cannot fully identify it. |
-| Icons, version record, manifest and export names | The 1.14c update through [release_interface.py](release_interface.py). | A resource script, manifest and export list in the tree. The icon images are Blizzard's and stay outside. |
 
 ## How to audit the layout
 
@@ -548,25 +549,33 @@ is compiled from the array in
 Earlier versions of this experiment took its last 4,601 bytes from
 1.14c, because the source array stopped after 185 bytes.
 
-[release_interface.py](release_interface.py) uses this verified
-update to compile the Windows resources with the VC8 `rc.exe` tool.
-Six icons, three group records and the manifest are unchanged. The
-1.14d version fields come from the bundle build in
+[release_interface.py](release_interface.py) compiles
+[Game.rc](../../../../Source/Game/Game.rc) with the VC8 `rc.exe` tool
+and passes [Game.def](../../../../Source/Game/Game.def) to LINK. The
+resource script holds the version record and refers to
+[Game.manifest](../../../../Source/Game/Game.manifest). Only the six
+icon images come from this verified update: the script writes each
+icon group the resource script names as an `.ico` file in RC's working
+directory. RC numbers the images in the order of the three `ICON`
+statements, as in the release. The step checks that the version record
+names the bundle build in
 [mac-modern.cmake](../../../../cmake/mac-modern.cmake) and the commit ID
 logged by [ErrorManager.cpp](../../../../Source/Fog/Src/ErrorManager.cpp).
 As in 1.14c, the binary product version ends in 256 while the display
 string ends in 257 and a seven-character build ID. The export list
 extends the earlier 23 public names with the single callback documented
-in [SErr.h](../../../../Source/Storm/Source/SErr.h). It resolves those
-names to translated definitions by symbol, independent of the target
-export addresses.
+in [SErr.h](../../../../Source/Storm/Source/SErr.h). Each name is bound
+to the tree's compiled definition after `=`, because the tree defines
+the `BNGatewayAccess` members as free functions.
 
 `interface.json` stores the input and compiler digests. The verifier
 parses the compiled `.res` records, checks all 11 payloads against the
 local and original PE resources, and confirms only the version record
 changed from the earlier release. It also checks all 24 export names,
-ordinals and addresses. No icon, executable, patch, library or certificate
-payload is included in these tools.
+ordinals and addresses, that the names are the earlier 23 and the Storm
+callback, and that LINK received the tree's module definition. No
+icon, executable, patch, library or certificate payload is included in
+these tools.
 
 To run the build by hand, keep the library and update in ignored
 directories and use the same VC8 environment as above.

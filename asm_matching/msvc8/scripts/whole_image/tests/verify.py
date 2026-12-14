@@ -550,9 +550,12 @@ def check_interface(root, earlier, reference, local):
     exports = compare.exports(b)
     if len(exports) != 24 or compare.exports(a) != exports:
         raise ValueError("Different exports or export addresses")
-    names = {name.decode("ascii") for name, _ in compare.exports(earlier)}
-    definition = release_interface.definition(names, [r["symbol"] for r in compare.evidence("funcmap")])
-    if (root / "Game.def").read_text(encoding="ascii") != definition:
+    # The 1.14c names and the single callback documented in SErr.h.
+    names = {name for name, _ in compare.exports(earlier)}
+    if {name for name, _ in exports} != names | {b"?SErrSetBlizzardErrorFunction@@YIXP6IXPBD0QAPBDII_N@Z@Z"}:
+        raise ValueError("Expected the earlier exports and the Storm error callback")
+    module = ROOT.parents[1] / release_interface.SOURCE / "Game.def"
+    if (root / "Game.def").read_bytes() != module.read_bytes():
         raise ValueError("Different module definition")
     print("Verified 11 compiled resources and 24 exports from the earlier release and project")
     return hashes
@@ -584,7 +587,7 @@ def write_summary(
     result = "identical" if stats["identical"] else "different"
     interface = release.interface if release else None
     source = (
-        "The earlier update and the project's release and symbol information supply the resources and exports. "
+        "The project's resource script and export list compile with the earlier update's icons. "
         if interface
         else "The resource and export inputs are documented separately in the build instructions. "
     )
@@ -683,11 +686,11 @@ def write_summary(
                 "## Compiled resources and public interface",
                 "",
                 "The resource compiler produced the same 11 payloads as the installed 1.14d file. "
-                "Six icons, three icon groups and a manifest came from the 1.14c update. "
-                f"The new version record uses file version {interface['version']} and build "
-                f"ID {interface['build']} from this checkout. All 24 exports agree in name, "
-                "ordinal and address. The 23 previous public names and one additional Storm export "
-                "were bound by name to the translated symbols.",
+                "Six icons in three icon groups came from the 1.14c update. The version record, "
+                "manifest and export list are Source/Game files. The version record names file "
+                f"version {interface['version']} and build ID {interface['build']} from this "
+                "checkout. All 24 exports agree in name, ordinal and address: the 23 previous "
+                "public names and one additional Storm export.",
                 "",
                 f"* Resource compiler SHA-256 {interface['rc.exe']}",
                 f"* Compiled resource file SHA-256 {interface['Game.res']}",
