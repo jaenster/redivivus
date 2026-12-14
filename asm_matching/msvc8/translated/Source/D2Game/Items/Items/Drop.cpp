@@ -75,12 +75,12 @@ void __fastcall AddToDropList(int * pnDropCount, uint32_t * pDropListArr, uint32
     (*pnDropCount)++;
 }
 
-static int32_t __stdcall sGetDropListEntry(int32_t pDropListBase, int32_t nEntryIdx, int32_t nMaxEntries) {
+static inline D2ItemClassCandidateStrc * __stdcall sGetDropListEntry(D2ItemClassCandidateStrc * pDropList, int32_t nEntryIdx, int32_t nMaxEntries) {
     if (nEntryIdx > nMaxEntries) {
-      return 0;
+      return nullptr;
     }
 
-    return pDropListBase + nEntryIdx * 8;
+    return &pDropList[nEntryIdx];
 }
 
 // 1.14d mac: 001c17d4
@@ -180,11 +180,7 @@ int32_t __fastcall RollArmorItemClass(::SGAMEDATA * pGame, D2SeedStrc * pSeed, i
     } else {
       nRandIndex = D2_SeedRollLimited(pSeed, nCandidates);
     }
-    if (nRandIndex > nCandidates) {
-      return -1;
-    }
-
-    D2ItemClassCandidateStrc* pCandidate = &aCandidates[nRandIndex];
+    D2ItemClassCandidateStrc* pCandidate = sGetDropListEntry(aCandidates, nRandIndex, nCandidates);
     if (!pCandidate) {
       return -1;
     }
@@ -219,11 +215,7 @@ int32_t __fastcall RollWeaponItemClass(::SGAMEDATA * pGame, D2SeedStrc * pSeed, 
     } else {
       nRandIndex = D2_SeedRollLimited(pSeed, nCandidates);
     }
-    if (nRandIndex > nCandidates) {
-      return -1;
-    }
-
-    D2ItemClassCandidateStrc* pCandidate = &aCandidates[nRandIndex];
+    D2ItemClassCandidateStrc* pCandidate = sGetDropListEntry(aCandidates, nRandIndex, nCandidates);
     if (!pCandidate) {
       return -1;
     }
@@ -254,10 +246,7 @@ int32_t __fastcall RollMiscItemClass(::SGAMEDATA * pGame, D2SeedStrc * pSeed, in
     }
 
     int nRandIndex = nCandidateCount <= 0 ? 0 : D2_SeedRollLimited(pSeed, nCandidateCount);
-    if (nRandIndex > nCandidateCount) {
-      return -1;
-    }
-    D2ItemClassCandidateStrc* pCandidate = &aiCandidateArr[nRandIndex];
+    D2ItemClassCandidateStrc* pCandidate = sGetDropListEntry(aiCandidateArr, nRandIndex, nCandidateCount);
     if (!pCandidate) {
       return -1;
     }
@@ -3281,7 +3270,6 @@ void __fastcall GiveGoldOrDrop(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t 
     UNIT::Party::ChangeGoldForPlayer(pUnit, UNITSTAT_gold, nGoldAmount);
 }
 
-static void * keep_00555d00 = (0 ? (sGetDropListEntry(*(int32_t *)0, *(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
 static void * keep_00557a70 = (0 ? (sRollVariantGraphic(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
 static void * keep_00558b40 = (0 ? (FreeGroundItem(*(::SGAMEDATA * *)0, *(D2UnitStrc * *)0), (void *)0) : (void *)0);
 
