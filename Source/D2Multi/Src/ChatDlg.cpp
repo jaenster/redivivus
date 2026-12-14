@@ -5048,26 +5048,6 @@ namespace D2Multi::ChatDlg {
 
 // Handles the /reply command for out-of-game chat. Parses the reply target from gszOogReplyCommandBuffer, validates token count is exactly 2 (command + message), and formats a whisper message ("/w *target message") to send via the network interface. Shows error messages if no reply target exists or if command syntax is incorrect.
 // 1.14d mac: 002d42cf
-// The second space-separated token of the typed line, located in a scratch copy and mapped back
-// into the line; 0 when the line has fewer than two tokens.
-// codegen-chosen: a forceinline token helper, as the reply handler inlines it
-static __forceinline int OOGUTIL_FindReplyMessage(char * szText, char * szCopy, char ** ppMessage) {
-    strcpy(szCopy, szText);
-    char szDelimiter[2] = " ";
-    char* pToken = strtok(szCopy, szDelimiter);
-    int nTokenCount = 0;
-    while (pToken) {
-      if (++nTokenCount == 2) {
-        *ppMessage = szText + (pToken - szCopy);
-        return 1;
-      }
-
-      pToken = strtok(nullptr, szDelimiter);
-    }
-
-    return 0;
-}
-
 // codegen-chosen: the typed line first and the command second, the original's register order
 static uint32_t sHandleReplyCommand(char * szText, char * szCommand) {
     const size_t nCommandLen = strlen(szCommand);
@@ -5090,7 +5070,22 @@ static uint32_t sHandleReplyCommand(char * szText, char * szCommand) {
         sprintf(szCommandBuffer, "%s ", szCommand);
         char szTokenBuffer[0x100];
         char* szMessage;
-        if (!OOGUTIL_FindReplyMessage(szText, szTokenBuffer, &szMessage)) {
+        strcpy(szTokenBuffer, szText);
+        char szDelimiter[2] = " ";
+        char* pToken = strtok(szTokenBuffer, szDelimiter);
+        int nTokenCount = 0;
+        BOOL bFound = FALSE;
+        while (pToken) {
+          if (++nTokenCount == 2) {
+            szMessage = szText + (pToken - szTokenBuffer);
+            bFound = TRUE;
+            break;
+          }
+
+          pToken = strtok(nullptr, szDelimiter);
+        }
+
+        if (!bFound) {
           uint16_t wszOutputBuffer[0x100];
           Fog::File::CONTAINER_InitializeBuffer(wszOutputBuffer, 2, 0x100, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
           sprintf(szMessageBuffer, "Correct usage is: %s (message)", szCommand);
