@@ -602,17 +602,6 @@ static void sSpawnMinionGroup(D2UnknownCreateMonsterStrc * pGame, D2UnitStrc * p
     }
 }
 
-static D2_FORCEINLINE D2MonStats2Txt * CreateMonster_GetMonStats2Txt(int nClassId) {
-    if (nClassId < 0 || nClassId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
-      return nullptr;
-    }
-    const int nIndex = D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nClassId].MonStatsEx;
-    if (nIndex < 0 || nIndex >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsExSize) {
-      return nullptr;
-    }
-    return &D2Common::ITEMS::Items::sgptDataTable->pTxtMonStatsEx[nIndex];
-}
-
 static D2_FORCEINLINE uint32_t CreateMonster_RollSeed(D2SeedStrc * pSeed) {
     const uint64_t lSeed = (uint64_t)pSeed->nSeedHigh + (uint64_t)0x6ac690c5 * (uint32_t)pSeed->nSeedLow;
     pSeed->nSeedHigh = (uint32_t)(lSeed >> 32);
@@ -627,7 +616,7 @@ D2UnitStrc * __fastcall CreateMonster(D2UnknownCreateMonsterStrc * pMonsterSpawn
     if (!pMonStatsTxt) {
       return nullptr;
     }
-    D2MonStats2Txt* pMonStats2 = CreateMonster_GetMonStats2Txt(pMonsterSpawnData->nClassId);
+    D2MonStats2Txt* pMonStats2 = D2Common::DATATBLS::MonsterTbls::MonStatsGetMonStats2(pMonsterSpawnData->nClassId);
     if (!pMonStats2) {
       return nullptr;
     }
