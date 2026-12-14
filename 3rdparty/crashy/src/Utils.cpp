@@ -7,7 +7,7 @@ namespace Fog::_3rdparty::crashy::internal {
 
 static size_t strlcpy(char * szDest, char * szSrc, int32_t nDestSize);
 
-static bool __stdcall FileDirname(char * szDest, uint32_t nDestSize, char * szSrcPath) {
+bool __stdcall FileDirname(char * szDest, uint32_t nDestSize, char * szSrcPath) {
     char* pLastSep = 0;
     char* pSep = strrchr(szSrcPath, 0x2f);
     if (pSep > pLastSep) {
@@ -150,9 +150,3 @@ size_t __stdcall strlcat(char * szDest, int32_t nDestSize, char * szSrc) {
 }
 
 } // namespace Fog::_3rdparty::crashy::internal
-
-namespace Fog::_3rdparty::crashy {
-
-static void * keep_00403fa0 = (0 ? (internal::FileDirname(*(char * *)0, *(uint32_t *)0, *(char * *)0), (void *)0) : (void *)0);
-
-} // namespace Fog::_3rdparty::crashy
