@@ -4,6 +4,39 @@
   "file": "Source/D2Sound/Sound.cpp",
   "functions": [
     {
+      "name": "DetectLegacySoundDrivers",
+      "address": "00513a20",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00513a20"
+        }
+      ],
+      "namespace": "D2Sound",
+      "calledFunctions": [
+        "DetectLegacySoundDrivers"
+      ],
+      "dh": "56ff57f1",
+      "paramStorage": [
+        [
+          "nUnused",
+          "Stack[0x4]:4"
+        ],
+        [
+          "szDeviceName",
+          "Stack[0x8]:4"
+        ],
+        [
+          "szDriverVxd",
+          "Stack[0xc]:4"
+        ],
+        [
+          "dwUnused",
+          "Stack[0x10]:4"
+        ]
+      ]
+    },
+    {
       "name": "ReleaseEAXInterfaces",
       "address": "00513af0",
       "lines": [
@@ -18,6 +51,21 @@
         "ReleaseEAXInterfaces"
       ],
       "dh": "da837f1b"
+    },
+    {
+      "name": "GetHardwareAccelerationFlag",
+      "address": "00513bb0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00513bb0"
+        }
+      ],
+      "namespace": "D2Sound",
+      "calledFunctions": [
+        "GetHardwareAccelerationFlag"
+      ],
+      "dh": "702556d2"
     },
     {
       "name": "ApplyEAXEnvironment",

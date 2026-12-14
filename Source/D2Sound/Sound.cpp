@@ -47,6 +47,54 @@ uint32_t g_bSoundDriverScanComplete = 0; D2_GLOBAL_GUARD(g_bSoundDriverScanCompl
 static uint32_t gbDirectSoundDelayWorkaround = 0; D2_STATIC_GUARD(gbDirectSoundDelayWorkaround, "gbDirectSoundDelayWorkaround");
 #endif
 
+#if !defined(_WIN32) && D2_MAC_CARBON
+// The 1.14d Mac keeps the inverse as a byte nothing writes: GetHardwareAccelerationFlag (002e76e9)
+// returns it XOR 1, and the Mac has no driver scan to clear it.
+static bool gbSoundHardwareAccelerationOff = false; D2_STATIC_GUARD(gbSoundHardwareAccelerationOff, "gbSoundHardwareAccelerationOff");
+#else
+static uint32_t gnSoundHardwareAcceleration = 0x1; D2_STATIC_GUARD(gnSoundHardwareAcceleration, "gnSoundHardwareAcceleration");
+#endif
+
+namespace D2Sound {
+
+// Not in the 1.14d Mac binary: the DirectSoundEnumerate callback of the Windows driver scan.
+#if defined(_WIN32)
+BOOL __stdcall DetectLegacySoundDrivers(int nUnused, char * szDeviceName, char * szDriverVxd, DWORD dwUnused) {
+    if (!nUnused || g_bSoundDriverScanComplete) {
+      return 1;
+    }
+
+    bool bMatch = !strcmp(szDriverVxd, "EMU10K1.VXD");
+    if (bMatch) {
+      gbHasLegacyEMU10K1Driver = 1;
+    }
+
+    bMatch = !strcmp(szDriverVxd, "es197x.vxd");
+    if (bMatch) {
+      gbHasLegacySoundDriverCrlds3d = 1;
+    }
+
+    bMatch = !strcmp(szDeviceName, "Crystal SoundFusion(tm)");
+    if (bMatch) {
+      gbHasLegacySoundDriverCrlds3d = 1;
+    }
+
+    bMatch = !strcmp(szDriverVxd, "YDSXG.VXD");
+    if (bMatch) {
+      gnSoundHardwareAcceleration = 0;
+    }
+
+    bMatch = !strcmp(szDriverVxd, "RIPTIDE.VXD");
+    if (bMatch) {
+      gnSoundHardwareAcceleration = 0;
+    }
+
+    g_bSoundDriverScanComplete = 1;
+    return 1;
+}
+#endif
+
+} // namespace D2Sound
 namespace D2Sound::Sound {
 
 // Releases EAX interface objects. Calls Release() on gpDirectSoundEAXInterface and two related EAX globals (gpEAXInterface1, gpEAXInterface2), nulling pointers after release. Part of DirectSound shutdown sequence.
@@ -69,6 +117,21 @@ void __stdcall ReleaseEAXInterfaces() {
     gpEAXInterface2->Release();
     gpEAXInterface2 = 0;
 }
+
+} // namespace D2Sound::Sound
+namespace D2Sound {
+
+// 1.14d mac: 002e76e9
+DWORD __stdcall GetHardwareAccelerationFlag() {
+#if !defined(_WIN32) && D2_MAC_CARBON
+    return gbSoundHardwareAccelerationOff ^ 1;
+#else
+    return gnSoundHardwareAcceleration;
+#endif
+}
+
+} // namespace D2Sound
+namespace D2Sound::Sound {
 
 // Applies EAX environment parameters to gpDirectSoundEAXInterface. Two modes: gnSoundQualityMode==1 (simple: vol/distance/flags), ==2 (full: 14 reverb properties including decay, reflections, room size). Calls Set() on EAX property GUIDs for each param.
 // 1.14d mac: 002e77fe

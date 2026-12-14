@@ -10,53 +10,7 @@
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
-
-#if !defined(_WIN32) && D2_MAC_CARBON
-// The 1.14d Mac keeps the inverse as a byte nothing writes: GetHardwareAccelerationFlag (002e76e9)
-// returns it XOR 1, and the Mac has no driver scan to clear it.
-static bool gbSoundHardwareAccelerationOff = false; D2_STATIC_GUARD(gbSoundHardwareAccelerationOff, "gbSoundHardwareAccelerationOff");
-#else
-static uint32_t gnSoundHardwareAcceleration = 0x1; D2_STATIC_GUARD(gnSoundHardwareAcceleration, "gnSoundHardwareAcceleration");
-#endif
-
 namespace D2Sound {
-
-// Not in the 1.14d Mac binary: the DirectSoundEnumerate callback of the Windows driver scan.
-#if defined(_WIN32)
-BOOL __stdcall DetectLegacySoundDrivers(int nUnused, char * szDeviceName, char * szDriverVxd, DWORD dwUnused) {
-    if (!nUnused || g_bSoundDriverScanComplete) {
-      return 1;
-    }
-
-    bool bMatch = !strcmp(szDriverVxd, "EMU10K1.VXD");
-    if (bMatch) {
-      gbHasLegacyEMU10K1Driver = 1;
-    }
-
-    bMatch = !strcmp(szDriverVxd, "es197x.vxd");
-    if (bMatch) {
-      gbHasLegacySoundDriverCrlds3d = 1;
-    }
-
-    bMatch = !strcmp(szDeviceName, "Crystal SoundFusion(tm)");
-    if (bMatch) {
-      gbHasLegacySoundDriverCrlds3d = 1;
-    }
-
-    bMatch = !strcmp(szDriverVxd, "YDSXG.VXD");
-    if (bMatch) {
-      gnSoundHardwareAcceleration = 0;
-    }
-
-    bMatch = !strcmp(szDriverVxd, "RIPTIDE.VXD");
-    if (bMatch) {
-      gnSoundHardwareAcceleration = 0;
-    }
-
-    g_bSoundDriverScanComplete = 1;
-    return 1;
-}
-#endif
 
 DWORD __stdcall GetLanguageCode() {
     return LanguageCode;
@@ -98,15 +52,6 @@ DWORD __stdcall GetEAXEnabledFlag() {
     return g_bEAXEnabled;
 }
 #endif
-
-// 1.14d mac: 002e76e9
-DWORD __stdcall GetHardwareAccelerationFlag() {
-#if !defined(_WIN32) && D2_MAC_CARBON
-    return gbSoundHardwareAccelerationOff ^ 1;
-#else
-    return gnSoundHardwareAcceleration;
-#endif
-}
 
 // Toggles EAX environment preset. Sets gpDirectSoundEAXInterface property based on param (1=generic, else=custom -10000 volume). Calls IDirectSound3DListener::Set() with EAX property GUIDs. Returns success flag.
 // 1.14d mac: 002e76fe
