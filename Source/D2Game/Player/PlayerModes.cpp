@@ -1078,28 +1078,31 @@ static void sPlrModesCheckSwapWeaponSkill(eD2Skills * peSkillId, D2UnitStrc * pU
     *peSkillId = SKILL_Attack;
 }
 
+static inline BOOL IsSkillUsableCheck(D2UnitStrc * pUnit, D2SkillStrc * pSkill) {
+    int32_t nUsable = D2Common::Skills::CanUseSkill(pUnit, pSkill);
+    switch (nUsable) {
+      case 2:
+        case 7:
+          {
+            return 0;
+          }
+      default:
+        {
+          return 1;
+        }
+    }
+}
+
 // After a weapon swap or action completes, restores the player's left and right skill slots to their pre-swap values (stored in peSkillId[0..3]: right skill id, left skill id, right owner, left owner). Skips SKILL_Attack (default). Calls SelectSkill only if the skill is known, not currently selected, and is usable (excludes error codes 2 and 7).
 static void sPlrModesRestoreSwappedSkill(D2UnitStrc * pUnit, eD2Skills * peSkillId) {
     D2SkillStrc* pSkill;
     D2SkillStrc* pCurrentSkill;
-    int32_t nCanUse;
     if (peSkillId[1] != SKILL_Attack) {
       pSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, peSkillId[1], peSkillId[3]);
       if (pSkill) {
         pCurrentSkill = D2Common::Units::GetLeftSkill(pUnit);
-        if (pSkill != pCurrentSkill) {
-          nCanUse = D2Common::Skills::CanUseSkill(pUnit, pSkill);
-          switch (nCanUse) {
-            default:
-              {
-                SKILLS::SkillsServer::SelectSkill(pUnit, 1, peSkillId[1], peSkillId[3]);
-              }
-            case 2:
-              case 7:
-                {
-                  break;
-                }
-          }
+        if (pSkill != pCurrentSkill && IsSkillUsableCheck(pUnit, pSkill)) {
+          SKILLS::SkillsServer::SelectSkill(pUnit, 1, peSkillId[1], peSkillId[3]);
         }
       }
     }
@@ -1117,17 +1120,8 @@ static void sPlrModesRestoreSwappedSkill(D2UnitStrc * pUnit, eD2Skills * peSkill
       return;
     }
 
-    nCanUse = D2Common::Skills::CanUseSkill(pUnit, pSkill);
-    switch (nCanUse) {
-      default:
-        {
-          SKILLS::SkillsServer::SelectSkill(pUnit, 0, *peSkillId, peSkillId[2]);
-        }
-      case 2:
-        case 7:
-          {
-            break;
-          }
+    if (IsSkillUsableCheck(pUnit, pSkill)) {
+      SKILLS::SkillsServer::SelectSkill(pUnit, 0, *peSkillId, peSkillId[2]);
     }
 }
 

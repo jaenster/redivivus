@@ -6041,25 +6041,8 @@ void __fastcall Unknown4(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t dwPar
 
 }
 
-static BOOL IsSkillUsableCheck(D2UnitStrc * pUnit, D2SkillStrc * pSkill) {
-    int32_t nUsable = D2Common::Skills::CanUseSkill(pUnit, pSkill);
-    switch (nUsable) {
-      case 2:
-        case 7:
-          {
-            return 0;
-          }
-      default:
-        {
-          return 1;
-        }
-    }
-}
-
 BOOL __stdcall RemoveStackItem2(uint32_t dwParam1, uint32_t dwParam2) {
     return 0;
 }
-
-static void * keep_00580260 = (0 ? (IsSkillUsableCheck(*(D2UnitStrc * *)0, *(D2SkillStrc * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Game::ITEMS::ItemMode

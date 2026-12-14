@@ -1446,6 +1446,36 @@
       ]
     },
     {
+      "name": "IsSkillUsableCheck",
+      "address": "00580260",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00580260"
+        }
+      ],
+      "namespace": "D2Game::PLAYER::PlayerModes",
+      "calledFunctions": [
+        "IsSkillUsableCheck",
+        "CanUseSkill"
+      ],
+      "usedTypes": [
+        "D2SkillStrc",
+        "D2UnitStrc"
+      ],
+      "dh": "9beca8ce",
+      "paramStorage": [
+        [
+          "pUnit",
+          "ECX:4"
+        ],
+        [
+          "pSkill",
+          "EAX:4"
+        ]
+      ]
+    },
+    {
       "name": "sPlrModesRestoreSwappedSkill",
       "address": "00580280",
       "lines": [
