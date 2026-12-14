@@ -687,15 +687,6 @@ void __fastcall SendStateToClient(D2UnitStrc * pUnit, D2ClientStrc * pClient) {
     }
 }
 
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-// steer-ok: generated-form FlagBit getter
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_0(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlagsEx >> 0 & 1;
-}
-
 // 1.14d mac: 001ef346 D2Game::Objects::ObjectsMode::PacketUpdateForClient
 void __fastcall PacketUpdateForClient(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2ClientStrc * pClient) {
     if (pUnit) {
@@ -708,7 +699,7 @@ void __fastcall PacketUpdateForClient(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
       if (D2Common::Units::CheckFlags(pUnit, UNITFLAG_HASTXTMSG)) {
         UNIT::SUnitMsg::PlayerSendHoverTextToClient(pUnit, pClient);
       }
-      if (FlagBit_D2UnitStrc_eUnitFlagsEx_0(pUnit)) {
+      if (D2Common::Units::CheckFlagWithMask(pUnit, UNITFLAGEX_HASINV)) {
         UNIT::SendUpdatedItemsToClient(pGame, pUnit, pClient, nullptr);
       }
     }
