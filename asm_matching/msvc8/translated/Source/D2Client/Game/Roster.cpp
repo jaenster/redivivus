@@ -1445,6 +1445,4 @@ void __fastcall PlayerLeft(int32_t nPlayerUid) {
     UI::Party::ResetPartyUi();
 }
 
-static void * keep_004792c0 = (0 ? (HasLinkedGUID(*(D2RosterStrc * *)0, *(int32_t *)0), (void *)0) : (void *)0);
-
 }}} // namespace D2Client::GAME::Roster
