@@ -2108,7 +2108,6 @@ BOOL __fastcall FindPathBetweenExits(D2DrlgLevelStrc * pLevel, int32_t nExitInde
 
     return FALSE;
 }
-static void * keep_0067d7b0 = (0 ? (SetOrientedSizeInline(*(D2DrlgCoordsStrc * *)0, *(int *)0), (void *)0) : (void *)0);
 static void * keep_0067d7e0 = (0 ? (sInitRoomCoordsFromTable(*(D2DrlgCoordsStrc * *)0, *(D2DrlgCoordsStrc * *)0, *(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
 static void * keep_00680950 = (0 ? (sSlideGridNeighborBuffer(*(D2DrlgGridStrc * *)0, *(int32_t *)0, *(int32_t *)0, *(int * *)0), (void *)0) : (void *)0);
 static void * keep_00681490 = (0 ? (AllocPathNodeInline(*(D2DrlgOutRoomPathPoolStrc * *)0), (void *)0) : (void *)0);
