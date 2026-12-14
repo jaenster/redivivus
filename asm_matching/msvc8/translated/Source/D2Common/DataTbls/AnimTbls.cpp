@@ -211,6 +211,4 @@ BOOL __stdcall AnimDataGetFramesSpeedAndTrigger(char * pszName, uint32_t * pnFra
 
 static void * keep_0066a890 = (0 ? (AnimDataCompareNames(*(uint32_t * *)0, *(uint32_t * *)0), (void *)0) : (void *)0);
 
-static void * keep_0066a870 = (0 ? (AnimDataHashName(*(LPSTR *)0), (void *)0) : (void *)0);
-
 }}} // namespace D2Common::DATATBLS::AnimTbls
