@@ -831,7 +831,7 @@ set(D2_MODULE_D2Common_UNITS
     Source/D2Common/DataTbls/ObjectTbls.cpp  # 0063f690, 1 run
     Source/D2Common/Collision.cpp  # 00641530, 3 runs
     Source/D2Common/Drlg/Drlg.cpp  # 00641f20, 17 runs
-    Source/D2Common/Txt/Cube.cpp  # 006429d0, 11 runs
+    Source/D2Common/Txt/Cube.cpp  # 006429d0, 9 runs
     Source/D2Common/Drlg/Transform.cpp  # 00643260, 1 run
     Source/D2Common/Skills/Skills.cpp  # 00643580, 7 runs
     Source/D2Common/Path/Path.cpp  # 00647fb0, 3 runs
@@ -852,7 +852,7 @@ set(D2_MODULE_D2Common_UNITS
     Source/D2Common/Text/Text.cpp  # 00661240, 1 run
     Source/D2Common/DataTbls/MissileTbls.cpp  # 006617b0, 1 run
     Source/D2Common/DataTbls/SequenceTbls.cpp  # 006632c0, 1 run
-    Source/D2Common/Merc.cpp  # 006634f0, 2 runs
+    Source/D2Common/Merc.cpp  # 006634f0, 1 run
     Source/D2Common/Item.cpp  # 00663a20, 1 run
     Source/D2Common/Units/MisStream.cpp  # 00663d40, 1 run
     Source/D2Common/DataTbls/OverlayTbls.cpp  # 00664150, 1 run

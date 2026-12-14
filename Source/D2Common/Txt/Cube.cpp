@@ -61,10 +61,6 @@ void __fastcall FieldTblsFreePlayerData7(D2UnitStrc * pUnit) {
 
 }
 
-void __stdcall FieldTblsAllocPlayerData(D2UnitStrc * dwUnused) {
-
-}
-
 int32_t __stdcall GetCharTemplateTxtRecordCount() {
     return nTxtCharTemplateSize;
 }

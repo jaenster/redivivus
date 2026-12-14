@@ -391,6 +391,18 @@ uint16_t * __fastcall GetMercTypeString(uint32_t nIndex) {
     return nullptr;
 }
 
+}} // namespace D2Common::Merc
+
+namespace D2Common { namespace Txt { namespace Cube {
+
+void __stdcall FieldTblsAllocPlayerData(D2UnitStrc * dwUnused) {
+
+}
+
+}}} // namespace D2Common::Txt::Cube
+
+namespace D2Common { namespace Merc {
+
 // 2022.01.09 - dzik
 // 1.14d mac: 0017be64
 int32_t __fastcall GetMercAct(BOOL bIsExpansion, int32_t nClassId, uint16_t nMercNameId) {

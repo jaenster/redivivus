@@ -172,30 +172,6 @@
       ]
     },
     {
-      "name": "FieldTblsAllocPlayerData",
-      "address": "00663740",
-      "lines": [
-        {
-          "line": 1,
-          "address": "00663740"
-        }
-      ],
-      "namespace": "D2Common::Txt::Cube",
-      "calledFunctions": [
-        "FieldTblsAllocPlayerData"
-      ],
-      "usedTypes": [
-        "D2UnitStrc"
-      ],
-      "dh": "fcecab4b",
-      "paramStorage": [
-        [
-          "dwUnused",
-          "Stack[0x4]:4"
-        ]
-      ]
-    },
-    {
       "name": "GetCharTemplateTxtRecordCount",
       "address": "00665760",
       "lines": [
