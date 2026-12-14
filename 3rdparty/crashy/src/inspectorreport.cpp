@@ -198,8 +198,6 @@ int32_t Report::printf(char * szFormat, ...) {
     return nWritten;
 }
 
-static void * keep_00401020 = (0 ? (Report::set_errors_directory(*(char * *)0), (void *)0) : (void *)0);
-
 } // namespace Fog::_3rdparty::crashy
 
 #endif
