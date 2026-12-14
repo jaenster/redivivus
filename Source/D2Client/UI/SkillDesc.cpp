@@ -3745,12 +3745,8 @@ BOOL __fastcall ProcessDescLine(D2UnitStrc * pUnit, uint16_t * pwszOutput, D2Ski
       case 18:
         Fog::File::CONTAINER_InitializeBuffer(wszLine, 2, 0x100, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
         D2Lang::Unicode::UNISYS::strcpy(wszLine, D2Lang::StrTable::strtable::GetLocaleString(nTextA));
-        {
-          // codegen-chosen: the level read through a block-scoped copy in this case
-          const int nLevel = nCalcA;
-          if (nLevel > 0) {
-            ui::AppendAsWideChar(wszLine, nLevel);
-          }
+        if (nCalcA > 0) {
+          ui::AppendAsWideChar(wszLine, nCalcA);
         }
 
         D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, wszLine);
@@ -3795,12 +3791,8 @@ BOOL __fastcall ProcessDescLine(D2UnitStrc * pUnit, uint16_t * pwszOutput, D2Ski
         if ((uint16_t)nTextB != 0x1506) {
           D2Lang::Unicode::UNISYS::toUnicode(wszLine, D2Lang::StrTable::strtable::GetLocaleString(nTextB));
         }
-        {
-          // codegen-chosen: the level read through a block-scoped copy in this case
-          const int nLevel = nCalcA;
-          if (nLevel > 0) {
-            ui::AppendAsWideChar(wszLine, nLevel);
-          }
+        if (nCalcA > 0) {
+          ui::AppendAsWideChar(wszLine, nCalcA);
         }
 
         D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, wszLine);
