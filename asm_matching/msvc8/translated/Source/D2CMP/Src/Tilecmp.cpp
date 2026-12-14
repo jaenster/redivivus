@@ -1155,6 +1155,4 @@ static void * keep_00609500 = (0 ? (sFreeTileNode(*(D2TileCmpTileNodeStrc * *)0)
 static void * keep_00609bf0 = (0 ? (MoveNodeToSubTile(*(D2GroundSubTileStrc * *)0, *(D2TileCmpTileNodeStrc * *)0), (void *)0) : (void *)0);
 static void * keep_00609d60 = (0 ? (sExportCacheToBuffer(*(D2TileCmpTileSetListStrc * *)0, *(D2TileLibraryHeaderStrc * * *)0, *(DWORD *)0), (void *)0) : (void *)0);
 
-static void * keep_0060a620 = (0 ? (IsSubTileBlank(*(D2GroundSubTileStrc * *)0), (void *)0) : (void *)0);
-
 }}} // namespace D2CMP::SRC::Tilecmp
