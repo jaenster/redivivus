@@ -546,17 +546,6 @@ BOOL __stdcall UIShowPopupDialog() {
     return bResult;
 }
 
-// Sets draw function mode, registers event handlers, runs game loop with custom fpGameLoopFunction, then cleans up
-BOOL __fastcall RunDrawModeGameLoop(int32_t nDrawMode) {
-    GAME::Game::SetDrawFunc(nDrawMode);
-    _Message::RegisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gsUIEngineFlagInit, 4);
-    _Message::MessageGameLoop((::fpGameLoopFunction)GameLoopFunc);
-    _Message::UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gsUIEngineFlagInit, 4);
-    GAME::Game::SetDrawFunc(0);
-    LoaderFreePopupImages();
-    return 1;
-}
-
 // Alternate draw mode game loop with different event handler table and loop function
 // 1.14d mac: 000aaffc
 static uint32_t RunDrawModeGameLoopAlt(int32_t nDrawMode, uint32_t dwRetVal) {
