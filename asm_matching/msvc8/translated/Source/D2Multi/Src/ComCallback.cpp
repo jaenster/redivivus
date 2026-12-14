@@ -2064,6 +2064,30 @@ D2_INLINE int __fastcall HexDigitValue(char cHexDigit) {
     return cLower >= 'a' ? cLower - 0x57 : cLower - 0x30;
 }
 
+}} // namespace D2Multi::ComCallback
+
+namespace D2Client { namespace ComCallback {
+
+void __fastcall UpdateUserFlags(uint8_t * pbHexChar, int byKeyByte, uint32_t * pdwShiftReg) {
+    int nUpper = toupper((int)(char)*pbHexChar);
+    uint8_t byUpper = (uint8_t)nUpper;
+    *pbHexChar = byUpper;
+    if ((char)byUpper <= '7') {
+      *pbHexChar = (uint8_t)*pdwShiftReg & 7 ^ byUpper;
+      *pdwShiftReg >>= 3;
+      return;
+    }
+    if ((char)byUpper >= 'A') {
+      return;
+    }
+
+    *pbHexChar = (uint8_t)byKeyByte & 1 ^ byUpper;
+}
+
+}} // namespace D2Client::ComCallback
+
+namespace D2Multi { namespace ComCallback {
+
 // Whether every character of a string is one a CD key can hold.
 // 00449860 is the out-of-line copy, with no callers; DetectCDKeyInMessage expands it.
 D2_INLINE BOOL __fastcall IsCDKeyText(const uint8_t * pbText) {

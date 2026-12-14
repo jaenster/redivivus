@@ -189,7 +189,6 @@ set(D2_MODULE_D2Client_DATA "Source/globals/D2Client.cpp")
 set(D2_MODULE_D2Client_UNIT_ORDER "original-address")
 set(D2_MODULE_D2Client_UNITS
     Source/D2Client/BNGatewayAccess.cpp  # 0042e680 (outside the module's runs), 2 runs
-    Source/D2Client/ComCallback.cpp  # 004497f0 (outside the module's runs), 1 run
     Source/D2Client/McpConnect.cpp  # 0044b1f0 (outside the module's runs), 1 run
     Source/D2Client/ClientModeInGame.cpp  # 0044b430, 5 runs
     Source/D2Client/Core/WINMAIN.cpp  # 0044b440, 1 run
@@ -349,7 +348,7 @@ set(D2_MODULE_D2Multi_UNITS
     Source/D2Multi/D2MultiRoot.cpp  # 0043cbe0, 1 run
     Source/D2Multi/Src/ChatDlg.cpp  # 0043cc30, 2 runs
     Source/D2Multi/OOGUtilities.cpp  # 0043da50, 10 runs
-    Source/D2Multi/Src/ComCallback.cpp  # 0043db90, 5 runs
+    Source/D2Multi/Src/ComCallback.cpp  # 00446b70, 3 runs
 )
 
 # D2MCPClient -> Storm (import): 1.13d D2MCPClient import table: 2 symbol(s) from Storm; also in 1.13c, 1.10f
