@@ -99,6 +99,39 @@ namespace Bnclient { namespace BnSend {
 
 static D2NetDataStrc* __stdcall CompareExchangeSocketData(D2NetDataStrc* nExchange, D2NetDataStrc* nComparand);
 
+int __stdcall SendClientId2() {
+    SID_C2S_ClientId2 abPacketBuf;
+    Storm::Source::SReg::SRegLoadValue("Configuration", "Registration Version", 2, (int32_t*)&abPacketBuf.dwRegVersion);
+    Storm::Source::SReg::SRegLoadValue("Configuration", "Registration Authority", 2, (int32_t*)&abPacketBuf.dwRegAuthority);
+    Storm::Source::SReg::SRegLoadValue("Configuration", "Client ID", 2, (int32_t*)&abPacketBuf.dwClientId);
+    Storm::Source::SReg::SRegLoadValue("Configuration", "Client Token", 2, (int32_t*)&abPacketBuf.dwClientToken);
+    abPacketBuf.dwServerVersion = 1;
+    abPacketBuf.szComputerName[0] = '\0';
+    abPacketBuf.szUserName[0] = '\0';
+    Send(0x1e, (char*)&abPacketBuf, 0x16);
+    return 1;
+}
+
+// 1.14d mac: 00056253
+void __fastcall SetServerToken(uint32_t nServerToken) {
+    g_nBNetServerToken = nServerToken;
+}
+
+// Returns cached Battle.net server token (g_nBNetServerToken) received from SID_AUTH_INFO. Used during CD key authentication.
+uint32_t __stdcall GetServerToken() {
+    return g_nBNetServerToken;
+}
+
+// 1.14d mac: 00056278
+void __fastcall SetClientToken(DWORD nClientToken) {
+    g_nBNetClientToken = nClientToken;
+}
+
+// 1.14d mac: 0005628c
+DWORD __stdcall GetBNetClientToken() {
+    return g_nBNetClientToken;
+}
+
 int __fastcall SendLogonResponse(char * szText1, char * szText2) {
     SID_C2S_LogonResponse dwClientToken;
     BnDoubleHashInput dwTickCount;
