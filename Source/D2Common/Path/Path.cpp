@@ -435,14 +435,6 @@ static void sExtendPathEndpoint(D2PathTypeArg * pPathData)
 
 namespace D2Common::PATH::DynamicPath {
 
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_13(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlagsEx >> 13 & 1;
-}
-
 // sFindAlternateAroundObstacle - Attempts to find an alternate path around an obstacle using directional triplets (left/right alternatives). Checks primary, secondary, and tertiary directions until a collision-free direction is found. Returns 1 if an alternate path was found.
 static BOOL sFindAlternateAroundObstacle(D2PathTypeArg * pPathState) {
     // Static local variables (originally global data)
@@ -1427,7 +1419,7 @@ void __stdcall SetOrClearFlag0x2000(D2UnitStrc * pUnit, int32_t bSet) {
 void __stdcall PeriodicPathRecalc(D2UnitStrc * pUnit) {
     BOOL _bHasReachedTarget;
     bool bHasReachedTarget;
-    if (!(pUnit && !Units::CheckFlags(pUnit, UNITFLAG_ISASYNC) && FlagBit_D2UnitStrc_eUnitFlagsEx_13(pUnit))) {
+    if (!(pUnit && !Units::CheckFlags(pUnit, UNITFLAG_ISASYNC) && Units::CheckFlagWithMask(pUnit, 0x2000))) {
       return;
     }
 
