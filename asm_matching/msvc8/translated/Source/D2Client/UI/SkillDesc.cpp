@@ -3569,7 +3569,7 @@ static uint32_t __stdcall sFormatValueWithSign(uint16_t * wszText, uint16_t wStr
     return 1;
 }
 
-static uint32_t FormatValueWithPlusSign(int32_t nValue, uint16_t wStrId, uint16_t * wszText) {
+static inline uint32_t FormatValueWithPlusSign(int32_t nValue, uint16_t wStrId, uint16_t * wszText) {
     return sFormatValueWithSign(wszText, wStrId, nValue, 1);
 }
 
@@ -3985,7 +3985,7 @@ BOOL __fastcall ProcessDescLine(D2UnitStrc * pUnit, uint16_t * pwszOutput, D2Ski
         DescLineBonusList(SpellSel::FindChargedSkill4(pUnit, eSkill), nTextA);
         break;
       case 57:
-        sFormatValueWithSign(pwszOutput, nTextA, nCalcA, 1);
+        FormatValueWithPlusSign(nCalcA, nTextA, pwszOutput);
         break;
       case 58:
         sFormatMinMaxRangeLabelsFirst(nTextA, nTextB, pwszOutput, 1, nCalcA, nCalcB);
@@ -4492,6 +4492,5 @@ static void * keep_004e75b0 = (0 ? (sFormatDamageRangeWithCalc(*(int32_t *)0, *(
 static void * keep_004e83b0 = (0 ? (AppendLongDescription(*(eD2Skills *)0, *(uint16_t * *)0), (void *)0) : (void *)0);
 static void * keep_004e94e0 = (0 ? (sCalcDualWieldDmg(*(D2SkillStrc * *)0, *(int32_t * *)0, *(D2UnitStrc * *)0, *(int32_t * *)0, *(int32_t * *)0, *(int32_t * *)0, *(int32_t *)0), (void *)0) : (void *)0);
 static void * keep_004ed530 = (0 ? (IsSkillGrantedOnly(*(D2UnitStrc * *)0, *(eD2Skills *)0), (void *)0) : (void *)0);
-static void * keep_004edc30 = (0 ? (FormatValueWithPlusSign(*(int32_t *)0, *(uint16_t *)0, *(uint16_t * *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Client::UI::SkillDesc
