@@ -695,7 +695,7 @@ void * OperatorNewShim(uint32_t nSize) {
 
 #if !D2_MAC_CARBON
 // Builds the path of D2.ini beside the executable. Expanded inline by GetValueFromD2Ini;
-// 1.14d also keeps an unreferenced out-of-line copy (keep_ below).
+// 1.14d also keeps the unreferenced out-of-line copy that VC8 emits for it.
 static inline void GetD2IniPath(char * szIniPath) {
     Fog::Source::SFile::GetExecutableDirectory(szIniPath, MAX_PATH);
     Storm::Source::SSTR::SStrPack(szIniPath, "D2.ini", MAX_PATH);
@@ -1900,7 +1900,6 @@ int32_t __stdcall WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lp
     return 0;
 }
 
-static void * keep_00405430 = (0 ? (GetD2IniPath(*(char * *)0), (void *)0) : (void *)0);
 static void * keep_00406190 = (0 ? (sErrorManagerTryGetProcAddress(*(HMODULE *)0, *(FARPROC * *)0, *(LPCSTR *)0), (void *)0) : (void *)0);
 static void * keep_00406470 = (0 ? (OpenDiablo2Service(*(SC_HANDLE * *)0, *(SC_HANDLE * *)0), (void *)0) : (void *)0);
 #endif
