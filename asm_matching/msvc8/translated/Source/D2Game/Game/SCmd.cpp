@@ -2261,8 +2261,8 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_10(D2UnitStrc * p
 }
 
 // The unit's id, or -1 without a unit, as the original's header getter returns it.
-// codegen-chosen: forced-inline null-guarded id read
-static D2_FORCEINLINE int32_t UnitIdOrMinusOne(D2UnitStrc * p) {
+// codegen-chosen: inline null-guarded id read
+static inline int32_t UnitIdOrMinusOne(D2UnitStrc * p) {
     if (!p) {
       return -1;
     }
