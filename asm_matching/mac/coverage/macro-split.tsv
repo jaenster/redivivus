@@ -250,7 +250,7 @@ Source/D2Sound/Src/D2SoundStrm.cpp	63	MAC	Mac: SOUND_AMBIENT_ENTRY_COUNT compile
 Source/D2Sound/Src/D2SoundStrm.cpp	75	MAC	Mac: folded ambient count check in sGetAmbientSoundEntry; Win: runtime count compare; both portable
 Source/D2Sound/Src/D2SoundStrm.cpp	191	MAC	Mac: ResetAmbientSoundFlags loop over compile-time count; portable, 1.14d Mac shape
 Source/D2Sound/Src/D2SoundStrm.cpp	280	MAC	Mac: PlayNextAmbientSound via PlayMusicFile, rand(); portable 1.14d Mac shape
-Source/D2Sound/Src/D2SoundFast.cpp	56	MAC	SOUND_MIXER_TYPE_COUNT 4 on Mac vs 3: the Mac 'Sound Mixer' pref limit (SRegLoadValue)
+Source/D2Sound/Src/D2SoundSettings.cpp	42	MAC	SOUND_MIXER_TYPE_COUNT 4 on Mac vs 3: the Mac 'Sound Mixer' pref limit (SRegLoadValue)
 Source/D2Sound/Src/D2SoundSmp.cpp	30	CARBON	static_assert D2SoundSmpStrc 0x58 on Mac vs 0x60: no 3D/EAX pointers, Win32Mac DirectSound shape
 Source/D2Sound/Src/D2SoundSmp.cpp	195	CARBON	Mac: sCreateSoundBuffer without 3D caps/QueryInterface (Win32Mac DS, clang fastcc); Win: QueryInterface/QuerySupport
 Source/D2Sound/Src/D2SoundSmp.cpp	459	CARBON	Win: pDS3DBuffer->SetPosition; Win32Mac DirectSound has no IDirectSound3DBuffer
