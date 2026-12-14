@@ -648,7 +648,7 @@ void __fastcall RegenAndPsnDecreaser(::SGAMEDATA * pGame, D2UnitStrc * pUnit, in
 // 1.14d mac: 001db803
 static uint32_t sHasAnimModeSequence(D2UnitStrc * pUnit, int32_t eAnimMode) {
     // Static local variables (originally global data)
-    static D2MonsterAnimModeFlagsStrc gnMonsterAnimModeSequenceFlags[16] = {
+    static const D2MonsterAnimModeFlagsStrc gnMonsterAnimModeSequenceFlags[16] = {
     {
         /* .nSequenceFlags = */ 0x0,
         /* .nAltFlags = */ 0x1,
@@ -735,7 +735,7 @@ static uint32_t sHasAnimModeSequence(D2UnitStrc * pUnit, int32_t eAnimMode) {
       return 0;
     }
 
-    D2MonsterAnimModeFlagsStrc* t2_r0 = &gnMonsterAnimModeSequenceFlags[eAnimMode];
+    const D2MonsterAnimModeFlagsStrc* t2_r0 = &gnMonsterAnimModeSequenceFlags[eAnimMode];
     if (t2_r0->nSequenceFlags) {
       return 1;
     }
