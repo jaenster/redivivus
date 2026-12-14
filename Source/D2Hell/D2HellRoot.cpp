@@ -3561,6 +3561,42 @@ void StaticFiniGFaultHandlerList() {
 
 } // namespace D2Hell
 
+// The TSLink and TSList members that 1.14d has out of line among the functions above. No code in this file
+// uses the classes, so the explicit instantiations below produce the members.
+namespace D2Hell {
+namespace MessageList {
+
+template<class T> struct Link : StormLinkStrc {
+    T * Front() const {
+        return pNext > 0 ? (T*)pNext : NULL;
+    }
+
+    intptr_t Next() const {
+        return pNext;
+    }
+
+    void Reset() {
+        pPrevLink = NULL;
+        pNext = 0;
+    }
+
+    Link() {
+        Reset();
+    }
+
+    ~Link() {
+        TSLinkTMessageSourceUnlink(this);
+    }
+};
+
+struct Message;
+template struct Link<void>;
+template Link<Message>::Link();
+template Link<Message>::~Link();
+
+} // namespace MessageList
+} // namespace D2Hell
+
 // The Mac-only walk over the mounted volumes that the archive code runs before it opens the game
 // archives. The binary's file-map puts it in Bnclient/D2Hell/SRC/Archive.cpp, between
 // D2FileAllocAndLoadD2File and ArchiveLoadMPQ.
