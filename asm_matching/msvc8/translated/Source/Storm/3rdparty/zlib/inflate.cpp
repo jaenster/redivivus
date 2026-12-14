@@ -4103,6 +4103,4 @@ int32_t __fastcall inflateMark(z_stream * strm) {
                                          : (state->mode == 24 /* MATCH */ ? state->was - state->length : 0));
 }
 
-static void * keep_00429aa0 = (0 ? (fixedtables(*(inflate_state * *)0), (void *)0) : (void *)0);
-
 }}}} // namespace Storm::_3rdparty::zlib::inflate
