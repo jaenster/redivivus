@@ -19,16 +19,8 @@ namespace Fog { namespace Engine { namespace Application {
 
 }}} // namespace Fog::Engine::Application
 
-#if defined(_WIN32)
-namespace Fog { namespace Engine { namespace Application {
-
-struct _TEB * Unknown1() {
-    return NtCurrentTeb();
-}
-
-}}} // namespace Fog::Engine::Application
-
-#endif
+// 004046d0 is not a crashy function: it is the copy of winnt.h's inline NtCurrentTeb that the
+// code generator keeps. EnumModuleDebugInfo_Undocumented expands it.
 
 namespace Fog { namespace _3rdparty { namespace crashy { namespace internal {
 
