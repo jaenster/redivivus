@@ -1192,6 +1192,4 @@ void __stdcall Shutdown3() {
     Bnclient::_net_sid::ShaDestroy();
 }
 
-static void * keep_00482c70 = (0 ? (GetVersionFlag(*(uint8_t *)0), (void *)0) : (void *)0);
-
 }}} // namespace D2Client::Sound::SoundHdr
