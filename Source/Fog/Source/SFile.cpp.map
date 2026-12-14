@@ -4,22 +4,6 @@
   "file": "Source/Fog/Source/SFile.cpp",
   "functions": [
     {
-      "name": "ErrorManagerSprintfToBuffer",
-      "address": "00407310",
-      "lines": [
-        {
-          "line": 1,
-          "address": "00407310"
-        }
-      ],
-      "namespace": "Fog::Source::SFile",
-      "calledFunctions": [
-        "ErrorManagerSprintfToBuffer",
-        "vsprintf"
-      ],
-      "dh": "6997d80a"
-    },
-    {
       "name": "ErrorManagerSnprintfTerminated",
       "address": "00407330",
       "lines": [

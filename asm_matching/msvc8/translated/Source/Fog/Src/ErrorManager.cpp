@@ -405,6 +405,19 @@ void __fastcall Unknown9(uint32_t dwThreadId, HANDLE hThread) {
 
 }
 
+}}} // namespace Fog::Src::ErrorManager
+namespace Fog { namespace Source { namespace SFile {
+
+char * ErrorManagerSprintfToBuffer(char * szText1, char * szText2, ...) {
+    va_list __va;
+    va_start(__va, szText2);
+    vsprintf(szText1, szText2, __va);
+    return szText1;
+}
+
+}}} // namespace Fog::Source::SFile
+namespace Fog { namespace Src { namespace ErrorManager {
+
 // 1.14d mac: 002ee3ad
 void __stdcall CrashGame() {
     volatile uint32_t* pNull = 0;

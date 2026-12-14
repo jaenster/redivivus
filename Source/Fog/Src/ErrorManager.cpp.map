@@ -1003,6 +1003,22 @@
       ]
     },
     {
+      "name": "ErrorManagerSprintfToBuffer",
+      "address": "00407310",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00407310"
+        }
+      ],
+      "namespace": "Fog::Source::SFile",
+      "calledFunctions": [
+        "ErrorManagerSprintfToBuffer",
+        "vsprintf"
+      ],
+      "dh": "6997d80a"
+    },
+    {
       "name": "CrashGame",
       "address": "00407970",
       "lines": [
