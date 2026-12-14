@@ -1,5 +1,5 @@
 /**
- * Data defined in Bnclient/BnSend.cpp that other translation units name.
+ * Data defined in Bnclient/BnSend.cpp and BNNews.cpp that other units name.
  * Binary: Game.exe
  */
 

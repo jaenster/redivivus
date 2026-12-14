@@ -2362,38 +2362,6 @@
         "BnclientDebugTrace3"
       ],
       "dh": "55d1a6e1"
-    },
-    {
-      "name": "StaticInitGpBNetNewsCache",
-      "address": "006caec0",
-      "lines": [
-        {
-          "line": 1,
-          "address": "006caec0"
-        }
-      ],
-      "namespace": "Bnclient::BnSend",
-      "calledFunctions": [
-        "StaticInitGpBNetNewsCache",
-        "atexit"
-      ],
-      "dh": "c9ef10fc"
-    },
-    {
-      "name": "StaticFiniGpBNetNewsCache",
-      "address": "006cb450",
-      "lines": [
-        {
-          "line": 1,
-          "address": "006cb450"
-        }
-      ],
-      "namespace": "Bnclient::BnSend",
-      "calledFunctions": [
-        "StaticFiniGpBNetNewsCache",
-        "SMemFree"
-      ],
-      "dh": "9c3a448c"
     }
   ]
 }

@@ -43,34 +43,6 @@ typedef void (__fastcall *pfnNewsEntryCallback)(uint32_t dwEntryId, char * szMes
 typedef void (__stdcall *pfnVoidNoArgCallback)();
 #endif
 
-namespace Bnclient { namespace BnSend {
-char gszTypeNameNewsTableItem[24] = {
-    '.',
-    '?',
-    'A',
-    'U',
-    'I',
-    't',
-    'e',
-    'm',
-    '@',
-    'N',
-    'e',
-    'w',
-    's',
-    'T',
-    'a',
-    'b',
-    'l',
-    'e',
-    '@',
-    '@',
-    '\x00',
-    '\x00',
-    '\x00',
-    '\x00'
-}; D2_GLOBAL_GUARD(gszTypeNameNewsTableItem, "Bnclient::BnSend::gszTypeNameNewsTableItem");
-}} // namespace Bnclient::BnSend
 uint32_t g_nBNetServerToken = 0; D2_GLOBAL_GUARD(g_nBNetServerToken, "g_nBNetServerToken");
 uint32_t g_nBNetClientToken = 0; D2_GLOBAL_GUARD(g_nBNetClientToken, "g_nBNetClientToken");
 static char * g_pBNetChannelListData = 0; D2_STATIC_GUARD(g_pBNetChannelListData, "g_pBNetChannelListData");
@@ -88,12 +60,6 @@ static LONG gbBnetDisconnectRequested = 0; D2_STATIC_GUARD(gbBnetDisconnectReque
 // also labelled: lpAddend_00881c00
 static LONG gnBnetConnectInProgress = 0; D2_STATIC_GUARD(gnBnetConnectInProgress, "gnBnetConnectInProgress");
 static uint32_t g_nBNetThreadInitFlag = 0; D2_STATIC_GUARD(g_nBNetThreadInitFlag, "g_nBNetThreadInitFlag");
-uint32_t g_pfnNewsChannelCallback = 0; D2_GLOBAL_GUARD(g_pfnNewsChannelCallback, "g_pfnNewsChannelCallback");
-pfnNewsEntryCallback g_pfnMotdCallback = (pfnNewsEntryCallback)0; D2_GLOBAL_GUARD(g_pfnMotdCallback, "g_pfnMotdCallback");
-pfnVoidNoArgCallback g_pfnNewsCallback = (pfnVoidNoArgCallback)0; D2_GLOBAL_GUARD(g_pfnNewsCallback, "g_pfnNewsCallback");
-D2BnNewsTableStrc g_nNewsMaxCacheSize = {0}; D2_GLOBAL_GUARD(g_nNewsMaxCacheSize, "g_nNewsMaxCacheSize");
-uint32_t g_nFirstUnreadNewsIndex = 0; D2_GLOBAL_GUARD(g_nFirstUnreadNewsIndex, "g_nFirstUnreadNewsIndex");
-uint32_t g_dwNewsTimestamp = 0; D2_GLOBAL_GUARD(g_dwNewsTimestamp, "g_dwNewsTimestamp");
 
 namespace Bnclient { namespace BnSend {
 
@@ -1848,18 +1814,6 @@ HANDLE __fastcall ConnectingToBattleNet() {
     }
 
     return (HANDLE)0x0;
-}
-
-void StaticInitGpBNetNewsCache() {
-    atexit(StaticFiniGpBNetNewsCache);
-}
-
-void StaticFiniGpBNetNewsCache() {
-    if (!g_nNewsMaxCacheSize.pEntries) {
-      return;
-    }
-
-    Storm::Source::SMem::SMemFree(g_nNewsMaxCacheSize.pEntries, gszTypeNameNewsTableItem, -2, 0);
 }
 
 }} // namespace Bnclient::BnSend
