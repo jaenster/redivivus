@@ -37,10 +37,11 @@ namespace D2Client { namespace UI { namespace Waypoint {
 static uint8_t gbWaypointButtonPressed = 0; D2_STATIC_GUARD(gbWaypointButtonPressed, "D2Client::UI::Waypoint::gbWaypointButtonPressed");
 static uint32_t ClickingDownOnWaypointEntry = 0; D2_STATIC_GUARD(ClickingDownOnWaypointEntry, "D2Client::UI::Waypoint::ClickingDownOnWaypointEntry");
 }}} // namespace D2Client::UI::Waypoint
+struct D2WaypointStrc;
+struct DC6;
 static DC6 * WaypointWayGateBackGround = 0; D2_STATIC_GUARD(WaypointWayGateBackGround, "WaypointWayGateBackGround");
 static DC6 * WaypointWayGateTabs = 0; D2_STATIC_GUARD(WaypointWayGateTabs, "WaypointWayGateTabs");
 static DC6 * WaypointWaygateIcons = 0; D2_STATIC_GUARD(WaypointWaygateIcons, "WaypointWaygateIcons");
-struct D2WaypointStrc;
 namespace D2Client { namespace Waypoint {
 int32_t nWaypointSignature = 0; D2_GLOBAL_GUARD(nWaypointSignature, "D2Client::Waypoint::nWaypointSignature");
 D2WaypointStrc * pWaypoint = 0; D2_GLOBAL_GUARD(pWaypoint, "D2Client::Waypoint::pWaypoint");
