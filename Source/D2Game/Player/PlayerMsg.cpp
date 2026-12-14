@@ -4969,7 +4969,6 @@ void __fastcall SendPlayerStopAndAtributeUpdate(::SGAMEDATA * pGame, D2UnitStrc 
     SendAttributeUpdate(pUnit, 0xaf, nGoldLost, pUnit);
 }
 
-static void * keep_00549080 = (0 ? (PlrMsgCheckLeftSkill(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
 static void * keep_005490a0 = (0 ? (PlrMsgCheckRightSkill(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
 static void * keep_005494e0 = (0 ? (PlrMsgCheckOwnedSkill(*(D2UnitStrc * *)0, *(int *)0, *(uint32_t *)0), (void *)0) : (void *)0);
 static void * keep_00549290 = (0 ? (PlrMsgCheckBodyLoc(*(uint32_t *)0), (void *)0) : (void *)0);
