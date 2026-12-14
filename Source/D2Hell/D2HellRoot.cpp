@@ -421,9 +421,7 @@ pfnFaultError __fastcall RegisterExitFunc(pfnFaultError pfnNewCallback) {
 
 #if defined(_WIN32) || !D2_MAC_CARBON
 void __stdcall FaultTerminateCurrentProcess() {
-    UINT uExitCode = -1;
-    HANDLE hProcess = GetCurrentProcess();
-    /* HANDLE hProcess for TerminateProcess */ TerminateProcess(hProcess, uExitCode);
+    TerminateProcess(GetCurrentProcess(), -1);
 }
 #endif
 
