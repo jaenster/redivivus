@@ -2011,24 +2011,13 @@ void __fastcall AttachToUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2RoomStrc
     PLAYER::PlayerMsg::PrepareClientMessage(pGame, "Error attaching to unit", '\x04');
 }
 
-static void __stdcall sInitQuestDataStruct(::SGAMEDATA * pGame, uint32_t nQuestNoInternal, bool bIsNotIntroduction, D2QuestDataStrc * pQuestData) {
+static inline void __stdcall sInitQuestDataStruct(::SGAMEDATA * pGame, uint32_t nQuestNoInternal, uint8_t nAct, D2QuestDataStrc * pQuestData) {
     memset(pQuestData, 0, sizeof(*pQuestData));
     pQuestData->nQuestNoInternal = nQuestNoInternal;
     pQuestData->pGame = pGame;
     pQuestData->bIsActive = '\0';
     pQuestData->nStateFlagPrev = 0;
     pQuestData->bIsNotIntroduction = '\x01';
-    pQuestData->nAct = bIsNotIntroduction;
-    pQuestData->sQuestGUID.nPlayerCount = 0;
-}
-
-static D2_FORCEINLINE void InitQuestDataInline(D2QuestDataStrc * pQuestData, ::SGAMEDATA * pGame, eD2QuestsInternal eQuestNoInternal, uint8_t nAct) {
-    memset(pQuestData, 0, sizeof(*pQuestData));
-    pQuestData->nQuestNoInternal = eQuestNoInternal;
-    pQuestData->pGame = pGame;
-    pQuestData->bIsActive = 0;
-    pQuestData->nStateFlagPrev = 0;
-    pQuestData->bIsNotIntroduction = 1;
     pQuestData->nAct = nAct;
     pQuestData->sQuestGUID.nPlayerCount = 0;
 }
@@ -2063,7 +2052,7 @@ void __fastcall AllocQuestControl(::SGAMEDATA * pGame) {
     int nIndex;
     for (nIndex = 0; nIndex < nQuestDataExtendedSize; ++nIndex) {
       pQuestData = D2_NEW_POOL_AT(pGame->pMemoryPool, D2QuestDataStrc, ".\\QUESTS\\QUESTS.CPP", 0x195);
-      InitQuestDataInline(pQuestData, pGame, aQuestInitDataExtended[nIndex].nQuestNoInternal, aQuestInitDataExtended[nIndex].nAct);
+      sInitQuestDataStruct(pGame, aQuestInitDataExtended[nIndex].nQuestNoInternal, aQuestInitDataExtended[nIndex].nAct, pQuestData);
       pQuestData->pPrev = pQuestDataPrev;
       pQuestDataPrev = pQuestData;
       if (aQuestInitDataExtended[nIndex].fpQuestInit) {
@@ -2628,7 +2617,6 @@ BOOL __fastcall CheckNearbyPrisoners(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
 }
 
 static void * keep_00543560 = (0 ? (GetSuperUniqueHcIdx(*(int *)0), (void *)0) : (void *)0);
-static void * keep_00545d40 = (0 ? (sInitQuestDataStruct(*(::SGAMEDATA * *)0, *(uint32_t *)0, *(bool *)0, *(D2QuestDataStrc * *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Game::Quests::QUESTS
 
