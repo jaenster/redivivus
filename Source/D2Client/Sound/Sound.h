@@ -250,7 +250,6 @@ int32_t __fastcall ToggleSoundMixerBinary();
 BOOL __stdcall IsEaxAvailableForEaxItem();
 void __fastcall CycleSoundMixerModeForEaxItem(struct D2EscMenuItemStrc * pItem, struct D2UIMouseMsgStrc * pMsg);
 int32_t __fastcall CycleSoundMixerMode();
-BOOL __fastcall FileExists(char * szFileName);
 float __stdcall CalcAngle1(float fParam1, float fParam2);
 float __stdcall CalcAngle2(float fParam1, float fParam2);
 float __stdcall CalcPanning(float fParam1, float fParam2, float fParam3);

@@ -949,13 +949,7 @@ void __fastcall UpdateRegistryVersion(int32_t nSoundHeaderIndex) {
 namespace D2Client::Sound {
 
 // 1.14d mac: 0005da71
-// The original expands this where it is used and keeps an uncalled copy that uses EDX as its
-// scratch register, which VC8 does only for a file-local function it sees called.
-// codegen-chosen: file-local under VC8 with an added caller
-#if defined(_MSC_VER) && _MSC_VER < 1800
-static __attribute__((noinline))
-#endif
-BOOL __fastcall FileExists(char * szFileName) {
+static inline BOOL __fastcall FileExists(char * szFileName) {
     D2MPQFileStrc* pFile;
     int bOpened = Storm::Source::SFile::SFileOpenFileEx(nullptr, szFileName, 0, (void**)&pFile);
     if (!bOpened) {
@@ -966,12 +960,6 @@ BOOL __fastcall FileExists(char * szFileName) {
     return 1;
 }
 
-#if defined(_MSC_VER) && _MSC_VER < 1800
-void __fastcall SOUND_KeepFileExists(char * szFileName) {
-    FileExists(szFileName);
-}
-#endif
-
 } // namespace D2Client::Sound
 
 namespace D2Client {
@@ -980,28 +968,19 @@ static void sSoundLocalizeSoundPath(char * pszOutPath, char * szFormat, char * p
     char szLangAbbrev[4];
     D2Lang::StrTable::strtable::TablesGetLangAbbreviation(szLangAbbrev, 0);
     sprintf(pszOutPath, szFormat, "DATA\\LOCAL", szLangAbbrev, pTmp);
-    {
-      D2MPQFileStrc* pFile;
-      if (Storm::Source::SFile::SFileOpenFileEx(nullptr, pszOutPath, 0, (void**)&pFile)) {
-        Storm::Source::SFile::SFileCloseFile(pFile);
-        return;
-      }
+    if (Sound::FileExists(pszOutPath)) {
+      return;
     }
 
     uint32_t dwLanguageCode = D2Lang::StrTable::strtable::GetLanguageCode();
     if (dwLanguageCode) {
       sprintf(pszOutPath, szFormat, "DATA\\LOCAL", "ENG", pTmp);
-      D2MPQFileStrc* pFile;
-      if (Storm::Source::SFile::SFileOpenFileEx(nullptr, pszOutPath, 0, (void**)&pFile)) {
-        Storm::Source::SFile::SFileCloseFile(pFile);
+      if (Sound::FileExists(pszOutPath)) {
         return;
       }
     } else {
       sprintf(pszOutPath, szFormat, "DATA\\LOCAL", "CHI", pTmp);
-      D2MPQFileStrc* pFile;
-      if (Storm::Source::SFile::SFileOpenFileEx(nullptr, pszOutPath, 0, (void**)&pFile)) {
-        Storm::Source::SFile::SFileCloseFile(pFile);
-      }
+      Sound::FileExists(pszOutPath);
     }
 }
 
