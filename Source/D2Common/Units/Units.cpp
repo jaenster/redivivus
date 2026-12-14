@@ -1969,17 +1969,10 @@ void __stdcall FreePlayerData(D2PoolManagerStrc * pMemory, D2UnitStrc * pUnit) {
         exit(-1);
       }
 
-      iActIdx = 0x1c;
-      do {
-#if D2_ARCH_X86
-        QuestRecord::FreeQuestRecordPool(pMemory, *(D2BitBufferStrc**)(pUnit->pUnitData.pUnitDataPlayer->szCharName + iActIdx - 0xc));
-        Waypoints::Free(pMemory, *(D2WaypointStrc**)(pUnit->pUnitData.pUnitDataPlayer->szCharName + iActIdx));
-#elif D2_ARCH_X64 || D2_ARCH_ARM64
-        QuestRecord::FreeQuestRecordPool(pMemory, pUnit->pUnitData.pUnitDataPlayer->pQuestRecord[(iActIdx - 0x1c) / 4]);
-        Waypoints::Free(pMemory, pUnit->pUnitData.pUnitDataPlayer->pWaypoint[(iActIdx - 0x1c) / 4]);
-#endif
-        iActIdx += 4;
-      } while (iActIdx < 0x28);
+      for (iActIdx = 0; iActIdx < (int)_countof(pUnit->pUnitData.pUnitDataPlayer->pQuestRecord); iActIdx++) {
+        QuestRecord::FreeQuestRecordPool(pMemory, pUnit->pUnitData.pUnitDataPlayer->pQuestRecord[iActIdx]);
+        Waypoints::Free(pMemory, pUnit->pUnitData.pUnitDataPlayer->pWaypoint[iActIdx]);
+      }
 
       Txt::Cube::FieldTblsFreePlayerData8(pUnit);
       D2_FREE_POOL_AT(pMemory, pUnit->pUnitData.pUnitDataPlayer, ".\\UNITS\\Units.cpp", 0xf76);
