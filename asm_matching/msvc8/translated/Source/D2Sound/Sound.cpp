@@ -145,6 +145,16 @@ DWORD __stdcall GetSound3DFlag() {
     return gbSound3DEnabled;
 }
 
+// 1.14d mac: 002e76d5
+// On the Mac the quality is a byte that is set only for EAX 2; the getter doubles it.
+DWORD __stdcall GetSoundQualityFlag() {
+#if !defined(_WIN32) && D2_MAC_CARBON
+    return gnSoundQualityMode * 2;
+#else
+    return gnSoundQualityMode;
+#endif
+}
+
 // 1.14d mac: 002e76e9
 DWORD __stdcall GetHardwareAccelerationFlag() {
 #if !defined(_WIN32) && D2_MAC_CARBON

@@ -116,6 +116,21 @@
       "dh": "3b46ea94"
     },
     {
+      "name": "GetSoundQualityFlag",
+      "address": "00513b90",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00513b90"
+        }
+      ],
+      "namespace": "D2Sound",
+      "calledFunctions": [
+        "GetSoundQualityFlag"
+      ],
+      "dh": "757b8fa6"
+    },
+    {
       "name": "GetHardwareAccelerationFlag",
       "address": "00513bb0",
       "lines": [

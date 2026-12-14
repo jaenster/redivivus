@@ -12,16 +12,6 @@
 
 namespace D2Sound {
 
-// 1.14d mac: 002e76d5
-// On the Mac the quality is a byte that is set only for EAX 2; the getter doubles it.
-DWORD __stdcall GetSoundQualityFlag() {
-#if !defined(_WIN32) && D2_MAC_CARBON
-    return gnSoundQualityMode * 2;
-#else
-    return gnSoundQualityMode;
-#endif
-}
-
 // Not in the 1.14d Mac binary: its only reader, SetEaxRoomLevel, does not read it there.
 #if !(!defined(_WIN32) && D2_MAC_CARBON)
 DWORD __stdcall GetEAXEnabledFlag() {
