@@ -415,7 +415,7 @@ static inline BOOL StoreBannerText(char * szText) {
 // The user's place in the channel list order: operator 4, speaker 3, admin 2, else the squelch bit.
 // 00446d30 is the out-of-line copy, with no callers; UpdateChannelUserList expands it
 // twice, as the Mac (002d4bac) does.
-static inline uint32_t GetUserSortRank(D2ChannelUserStrc * pUser) {
+static inline int GetUserSortRank(D2ChannelUserStrc * pUser) {
     uint32_t dwFlags = pUser->nStatusFlags;
     if (dwFlags & 2) {
       return 4;
@@ -1066,25 +1066,6 @@ extern "C" void _ReadWriteBarrier(void);
 // Sets or clears bit nBit of dwState by bCondition, through the shared bit tables.
 #define COMCALLBACK_SET_STATE_BIT(dwState, nBit, bCondition) if (bCondition) dwState |= Fog::BitBuffer::gadwBitMasks[nBit]; else dwState &= Fog::BitBuffer::gadwInvBitMasks[nBit]
 
-// The sort rank of a channel user's status: away 4, operator 3, do-not-disturb 2, squelched 1.
-// codegen-chosen: the status copied into a local and the last test made on its low byte, as the list refresh expands it
-static inline int COMCALLBACK_GetStatusRank(const uint32_t* pStatusFlags) {
-    const uint32_t dwFlags = *pStatusFlags;
-    if (dwFlags & 2) {
-      return 4;
-    }
-    if (dwFlags & 8) {
-      return 3;
-    }
-    if (dwFlags & 1) {
-      return 2;
-    }
-    if ((uint8_t)dwFlags & 4) {
-      return 1;
-    }
-    return 0;
-}
-
 // The progress tier of a channel user's character: 0 to 3 by its title level, on the expansion or classic scale.
 // codegen-chosen: the flags read through a bitfield view, as the original re-reads the word for the tier
 #if defined(_MSC_VER)
@@ -1132,12 +1113,12 @@ void __stdcall UpdateChannelUserList() {
       COMCALLBACK_COMPILER_BARRIER();
       *ppNext = 0;
       while (pPending) {
-        nIndex = COMCALLBACK_GetStatusRank(&pPending->nStatusFlags);
+        nIndex = GetUserSortRank(pPending);
         D2ChannelUserStrc* pPrev = 0;
         BOOL bInserted = 0;
         D2ChannelUserStrc* pScan = pSorted;
         while (pScan && !bInserted) {
-          if (nIndex > COMCALLBACK_GetStatusRank(&pScan->nStatusFlags)) {
+          if (nIndex > GetUserSortRank(pScan)) {
             D2ChannelUserStrc* pInsert = pPending;
             pPending = pInsert->pNext;
             pInsert->pNext = pScan;
@@ -2209,6 +2190,5 @@ int __fastcall COMCALLBACK_CompareUserNames(char * szName1, char * szName2) {
 }
 #endif
 
-static void * keep_00446d30 = (0 ? (GetUserSortRank(*(D2ChannelUserStrc * *)0), (void *)0) : (void *)0);
 static void * keep_00449320 = (0 ? (AddChannelUserEntry(*(char * *)0, *(uint32_t * *)0, *(uint32_t *)0), (void *)0) : (void *)0);
 } // namespace D2Multi::ComCallback
