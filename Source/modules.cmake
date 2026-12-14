@@ -812,7 +812,7 @@ set(D2_MODULE_D2Common_UNITS
     Source/D2Common/Drlg/stpl_MappingEntryNode.cpp  # 0060e300, 9 runs
     Source/D2Common/Chat/Ignorelist/MappingEntryNode.cpp  # 0060ed30, 3 runs
     Source/D2Common/Chat/Ignorelist/StringEntryNode.cpp  # 0060f160, 1 run
-    Source/D2Common/Logging/ProfCore.cpp  # 00611600, 4 runs
+    Source/D2Common/Logging/ProfCore.cpp  # 00611600, 3 runs
     Source/D2Common/Inventory/Inventory.cpp  # 00611610, 11 runs
     Source/D2Common/DataTbls/DataTbls.cpp  # 00611760, 2 runs
     Source/D2Common/Dungeon/Dungeon.cpp  # 006194a0, 2 runs
@@ -840,7 +840,7 @@ set(D2_MODULE_D2Common_UNITS
     Source/D2Common/Collisn/Collisn.cpp  # 0064c4c0, 2 runs
     Source/D2Common/Composit/Composit.cpp  # 0064efe0, 1 run
     Source/D2Common/Path/Step.cpp  # 0064fad0, 1 run
-    Source/D2Common/DataTbls/MonsterTbls.cpp  # 00650eb0, 4 runs
+    Source/D2Common/DataTbls/MonsterTbls.cpp  # 00650eb0, 2 runs
     Source/D2Common/Units/UnitFinds.cpp  # 0065a590, 1 run
     Source/D2Common/DataTbls/TokTbls.cpp  # 0065adc0, 2 runs
     Source/D2Common/DataTbls/InvTbls.cpp  # 0065b660, 1 run

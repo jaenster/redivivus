@@ -2660,8 +2660,4 @@ void __stdcall DumpAndReset() {
     }
 }
 
-void __stdcall FreeParsedTCThunk() {
-    DATATBLS::MonsterTbls::FreeParsedTC();
-}
-
 }}} // namespace D2Common::Logging::ProfCore

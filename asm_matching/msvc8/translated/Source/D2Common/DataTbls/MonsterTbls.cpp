@@ -1244,6 +1244,20 @@ D2ParsedTreasureClassStrc * __stdcall GetChestTreasureClass(int32_t nDifficulty,
     return sgtDataTable.pParsedTreasureClassDiffActChestABC.Difficulty[nClampedDiff].Act[nClampedAct].Chest[nClampedChest];
 }
 
+}}} // namespace D2Common::DATATBLS::MonsterTbls
+
+// ProfCore's FreeParsedTCThunk keeps its name and namespace; nothing calls it, and its
+// address lies between GetChestTreasureClass and Unknown1.
+namespace D2Common { namespace Logging { namespace ProfCore {
+
+void __stdcall FreeParsedTCThunk() {
+    DATATBLS::MonsterTbls::FreeParsedTC();
+}
+
+}}} // namespace D2Common::Logging::ProfCore
+
+namespace D2Common { namespace DATATBLS { namespace MonsterTbls {
+
 // Body is only the halt at line 1710.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 void __stdcall Unknown1() {
