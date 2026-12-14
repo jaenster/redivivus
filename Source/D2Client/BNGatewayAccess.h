@@ -20,7 +20,7 @@
 // whole class, its compiler-made copy assignment included, under these decorated names
 // (??4BNGatewayAccess@@QAEAAV0@ABV0@@Z, ?Load@BNGatewayAccess@@QAGXXZ, ...): the public
 // members are __stdcall, the private ones __thiscall. Bnclient's BNetGW.cpp defines all
-// but NumGateways and CurGateway, which D2Client's BNGatewayAccess.cpp defines.
+// but NumGateways and CurGateway, which D2Launch's MainMenus.cpp defines.
 class __declspec(dllexport) BNGatewayAccess {
 public:
     /* 0x00 */ int nCurrentGateway; // Selected gateway index (1-based); stored as char-sized int

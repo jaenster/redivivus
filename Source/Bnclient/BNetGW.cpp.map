@@ -4,6 +4,31 @@
   "file": "Source/Bnclient/BNetGW.cpp",
   "functions": [
     {
+      "name": "operator=",
+      "address": "00517e40",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00517e40"
+        }
+      ],
+      "namespace": "BNGatewayAccess",
+      "usedTypes": [
+        "BNGatewayAccess"
+      ],
+      "dh": "08a97868",
+      "paramStorage": [
+        [
+          "pDst",
+          "ECX:4"
+        ],
+        [
+          "pSrc",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
       "name": "GetSystemTimeZone",
       "address": "00517e60",
       "lines": [

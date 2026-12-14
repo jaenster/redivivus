@@ -188,7 +188,6 @@ set(D2_MODULE_D2Client_GENERATED ON)
 set(D2_MODULE_D2Client_DATA "Source/globals/D2Client.cpp")
 set(D2_MODULE_D2Client_UNIT_ORDER "original-address")
 set(D2_MODULE_D2Client_UNITS
-    Source/D2Client/BNGatewayAccess.cpp  # 0042e690 (outside the module's runs), 2 runs
     Source/D2Client/McpConnect.cpp  # 0044b1f0 (outside the module's runs), 1 run
     Source/D2Client/ClientModeInGame.cpp  # 0044b430, 5 runs
     Source/D2Client/Core/WINMAIN.cpp  # 0044b440, 1 run
@@ -319,7 +318,7 @@ set(D2_MODULE_D2Launch_DATA "Source/globals/D2Launch.cpp")
 set(D2_MODULE_D2Launch_UNIT_ORDER "original-address")
 set(D2_MODULE_D2Launch_UNITS
     Source/D2Launch/D2LaunchRoot.cpp  # 0042e590, 1 run
-    Source/D2Launch/Src/MainMenus.cpp  # 0042e5c0, 5 runs
+    Source/D2Launch/Src/MainMenus.cpp  # 0042e5c0, 4 runs
     Source/D2Launch/Src/BnetDialogs.cpp  # 00436ac0, 1 run
     Source/D2Launch/Src/CharSel.cpp  # 004379c0, 3 runs
     Source/D2Launch/Launcher.cpp  # 0043b490, 1 run
@@ -547,7 +546,7 @@ set(D2_MODULE_Bnclient_GENERATED ON)
 set(D2_MODULE_Bnclient_DATA "Source/globals/Bnclient.cpp")
 set(D2_MODULE_Bnclient_UNIT_ORDER "original-address")
 set(D2_MODULE_Bnclient_UNITS
-    Source/Bnclient/BNetGW.cpp  # 00517e60, 1 run
+    Source/Bnclient/BNetGW.cpp  # 00517e40, 1 run
     Source/Bnclient/Bnet.cpp  # 00518b60, 4 runs
     Source/Bnclient/Cache.cpp  # 00518de0, 3 runs
     Source/Bnclient/BnSend.cpp  # 0051a470, 1 run
