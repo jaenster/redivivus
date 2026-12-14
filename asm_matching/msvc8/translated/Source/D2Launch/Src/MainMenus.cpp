@@ -9200,12 +9200,6 @@ void __stdcall UIMenuYouWereDisconnectedFromBattleNet() {
     ShowDisconnectMessage();
 }
 
-// 1.14d mac: 002bc13a
-BOOL __stdcall OnPressChangePassword2(D2ControlMsg * pControlMsg) {
-    UIMenuChangePassword();
-    return 1;
-}
-
 // 1.14d mac: 002bc14f
 BOOL __stdcall OnPressShowDisconnectedFromBattleNet(D2ControlMsg * pControlMsg) {
     UIMenuYouWereDisconnectedFromBattleNet();

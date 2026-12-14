@@ -163,6 +163,12 @@ void __stdcall UIMenuYouWereDisconnectedFromBattleNet2() {
     FormsCreateAnyFormFromListExEx(0x13c);
 }
 
+// 1.14d mac: 002bc13a
+BOOL __stdcall OnPressChangePassword2(D2ControlMsg * pControlMsg) {
+    UIMenuChangePassword();
+    return 1;
+}
+
 // 1.14d mac: 002bb344
 int __stdcall BnetConnectionPollCallback(int nFrameIndex) {
     BnetConnectionProgress();
