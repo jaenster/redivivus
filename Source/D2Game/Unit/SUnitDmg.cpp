@@ -3371,6 +3371,5 @@ uint16_t __fastcall DamageCalcHitCheck(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
 }
 
 static void * keep_0057af00 = (0 ? (DamageCanShatter(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
-static void * keep_0057bdd0 = (0 ? (DamageApplyResistPierce(*(D2ResistTableEntry * *)0, *(D2DamageContext * *)0, *(int32_t *)0), (void *)0) : (void *)0);
 
 } // namespace D2Game::UNIT::SUnitDmg
