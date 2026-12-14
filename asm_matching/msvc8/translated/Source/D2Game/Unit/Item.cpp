@@ -104,22 +104,6 @@
 
 namespace D2Game { namespace UNIT {
 
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_2(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlagsEx >> 2 & 1;
-}
-
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_4(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlagsEx >> 4 & 1;
-}
-
 // Server-side item-action dispatcher: given an item and the player that just acted on it, determines the pending item command (via CheckItemDataD2ItemCmd) and sends the matching 0x9C/0x9D item-state network packet to the client. Handles the full item-interaction matrix: shop buy/sell trade-screen open (0x9C with '8'/'9' when the targeted NPC matches the interacted NPC), ground pickup, copy-to-cursor, put/take in inventory container, equip/unequip/swap body-loc items, stack quantity, swap-in-container, belt put/take/swap, set-to-cursor, weapon switch, auto-unequip, and move-to-bodyloc. For broken/restored/reload item flags it instead sends a 0x7D set-item-flags or generic update-item packet, gated on the item's anim mode (Neutral/Walk/Death) and whether pUnit is the acting player. Most actions require pUnit==pPlayer. Returns 1 when a packet was sent/handled, 0 otherwise. __fastcall-style register params (pClient EBX, pUnit EDI, pItem ESI).
 // @sourcefile .\INVENTORY\InvMode.cpp
 static BOOL sPre0x9DAnd0x9CPacket(D2ClientStrc * pClient, D2UnitStrc * pUnit, D2UnitStrc * pItem) {
@@ -128,7 +112,7 @@ static BOOL sPre0x9DAnd0x9CPacket(D2ClientStrc * pClient, D2UnitStrc * pUnit, D2
     ::SGAMEDATA* pGame = GAME::Clients::GetGame(pClient);
     D2UnitStrc* pNpc = SUnit::GetInteractedNpc(pGame, pPlayer);
     if (pItem) {
-      if (FlagBit_D2UnitStrc_eUnitFlagsEx_2(pItem)) {
+      if (D2Common::Units::CheckFlagWithMask(pItem, UNITFLAGEX_ISVENDORITEM)) {
         if (pNpc != pUnit) {
           return 1;
         }
@@ -141,7 +125,7 @@ static BOOL sPre0x9DAnd0x9CPacket(D2ClientStrc * pClient, D2UnitStrc * pUnit, D2
         GAME::SCmd::SendItemHandleInShop(pClient, pUnit, pItem, '8');
         return 1;
       }
-      if (FlagBit_D2UnitStrc_eUnitFlagsEx_4(pItem)) {
+      if (D2Common::Units::CheckFlagWithMask(pItem, UNITFLAGEX_ITEMINIT)) {
         if (pNpc != pUnit) {
           return 1;
         }
@@ -405,25 +389,9 @@ void __fastcall ClearFlagsAndCommands(::SGAMEDATA * pGameStrc, D2UnitStrc * pUni
     }
 }
 
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_22(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlagsEx >> 22 & 1;
-}
-
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_23(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlagsEx >> 23 & 1;
-}
-
 // 1.14d mac: 001b58ac
 BOOL __fastcall HasPendingInventoryUpdates(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    if (!FlagBit_D2UnitStrc_eUnitFlagsEx_22(pUnit) && !FlagBit_D2UnitStrc_eUnitFlagsEx_23(pUnit)) {
+    if (!D2Common::Units::CheckFlagWithMask(pUnit, 0x400000) && !D2Common::Units::CheckFlagWithMask(pUnit, 0x800000)) {
       D2InventoryToBeUpdatedStrc* pUpdateEntry = D2Common::INVENTORY::Inventory::GetUpdates(pUnit->pInventory);
       while (pUpdateEntry) {
         D2UnitStrc* pFoundItem = SUnit::FindUnitFromTable(pGame, UNIT_ITEM, D2Common::INVENTORY::Inventory::GetUpdatesUUid(pUpdateEntry));
@@ -450,15 +418,6 @@ static inline void __stdcall ClearBodyLocForPendingCmd(D2UnitStrc * pItem) {
     }
 }
 
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-// steer-ok: generated-form FlagBit getter
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_0(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlagsEx >> 0 & 1;
-}
-
 // Drains the pending-update queue on pUnit's inventory. For each queued GUID, looks up the item unit and clears body-loc overrides for TAKE/SET/EXCHANGE commands, then calls ClearFlagsAndCommands. Recursively processes socketed-item sub-inventories. Finally deletes items marked ITEMCMD_DELETE. Called server-side after inventory transactions to apply deferred state changes.
 // @sourcefile .\INVENTORY\InvMode.cpp
 // 1.14d mac: 001b5919
@@ -476,7 +435,7 @@ void __fastcall ProcessInventoryUpdates(::SGAMEDATA * pGame, D2UnitStrc * pUnit)
       }
       ClearBodyLocForPendingCmd(pItem);
       ClearFlagsAndCommands(pGame, pItem);
-      if (FlagBit_D2UnitStrc_eUnitFlagsEx_0(pItem)) {
+      if (D2Common::Units::CheckFlagWithMask(pItem, UNITFLAGEX_HASINV)) {
         D2Common::Units::RefreshInventory(pItem, 0);
         D2InventoryStrc* pSubInventory = pItem->pInventory;
         if (!pSubInventory) {
