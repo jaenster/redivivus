@@ -2458,20 +2458,18 @@ D2UnitStrc * __fastcall CreateMissileOrMonster(int32_t nMonstatId, int32_t nX, i
     return pCreatedUnit;
 }
 
-static void sRoomSpawnPresetUnitAtCoords(D2RoomStrc * pRoom, int * pPresetUnit) {
+static inline void sRoomSpawnPresetUnitAtCoords(D2RoomStrc * pRoom, D2PresetUnitStrc * pPresetUnit) {
     D2DrlgRoomCoordsStrc sRoomCoords;
     D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pRoom, &sRoomCoords);
-    CreateMissileOrMonster(pPresetUnit[1], pPresetUnit[2] + sRoomCoords.dwXStart, pPresetUnit[6] + sRoomCoords.dwYStart, pPresetUnit[5], *pPresetUnit);
+    CreateMissileOrMonster(pPresetUnit->nClassId, pPresetUnit->nPosX + sRoomCoords.dwXStart, pPresetUnit->nPosY + sRoomCoords.dwYStart, pPresetUnit->eType, pPresetUnit->nMode);
 }
 
 // 1.14d mac: 000fdb83
 void __fastcall CreateUnitsForMissiles(D2RoomStrc * pRoom) {
     D2PresetUnitStrc* pPresetUnit;
-    D2DrlgRoomCoordsStrc sRoomCoords;
     for (pPresetUnit = D2Common::DUNGEON::Dungeon::GetPresetUnitsFromRoom(pRoom); pPresetUnit; pPresetUnit = pPresetUnit->pPresetUnitNext) {
       if (pPresetUnit->nFlags & 1) {
-        D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pRoom, &sRoomCoords);
-        CreateMissileOrMonster(pPresetUnit->nClassId, pPresetUnit->nPosX + sRoomCoords.dwXStart, pPresetUnit->nPosY + sRoomCoords.dwYStart, pPresetUnit->eType, pPresetUnit->nMode);
+        sRoomSpawnPresetUnitAtCoords(pRoom, pPresetUnit);
       }
     }
 }
@@ -2717,7 +2715,6 @@ void __fastcall FreeInventory(D2UnitStrc * pUnit, int32_t bCheckInventory) {
 
 static void * keep_00463c60 = (0 ? (RemoveWarpFromRoom(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
 static void * keep_00464e20 = (0 ? (PlayOverlaySound(*(D2UnitStrc * *)0, *(eOverlayId *)0), (void *)0) : (void *)0);
-static void * keep_004667f0 = (0 ? (sRoomSpawnPresetUnitAtCoords(*(D2RoomStrc * *)0, *(int * *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Client::UNIT::CUnit
 
