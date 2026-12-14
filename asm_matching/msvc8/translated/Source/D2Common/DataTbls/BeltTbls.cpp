@@ -152,6 +152,4 @@ void __stdcall GetInvRectFromBeltsTxt(int32_t nIndex, int32_t bHigherRes, int32_
     pInvRect[3] = pBeltEntry->nBottom;
 }
 
-static void * keep_00660c70 = (0 ? (BeltsGetLine(*(int *)0), (void *)0) : (void *)0);
-
 }}} // namespace D2Common::DATATBLS::BeltsTbls
