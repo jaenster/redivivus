@@ -47,6 +47,7 @@ const r = new R(buf);
 const magic = r.raw(8).toString("latin1");
 if (magic !== "D2RPLAY\0") { process.stderr.write(`${args[0]}: not a replay log\n`); process.exit(1); }
 const version = r.u32();
+if (version !== 2) { process.stderr.write(`${args[0]}: log format ${version}, this tool reads 2\n`); process.exit(1); }
 const hash = r.u64();
 const names: string[] = [];
 for (let i = 0, n = r.u32(); i < n; i++) names.push(r.str());
@@ -75,9 +76,10 @@ for (const x of recs) {
 const hex = (b: Buffer, n = b.length) => [...b.subarray(0, n)].map(v => v.toString(16).padStart(2, "0")).join(" ");
 const count = (f: Frame, tag: number) => f.recs.filter(x => x.tag === tag).length;
 
+// Per object: u16 record, u32 count, u32 capacity, u32 parent object (0xFFFFFFFF none), u32 offset.
 function table(p: R): { rec: number; count: number }[] {
   const out: { rec: number; count: number }[] = [];
-  for (let i = 0, n = p.u32(); i < n; i++) out.push({ rec: p.u16(), count: p.u32() });
+  for (let i = 0, n = p.u32(); i < n; i++) { out.push({ rec: p.u16(), count: p.u32() }); p.u32(); p.u32(); p.u32(); }
   return out;
 }
 const recName = (i: number) => i === 0xffff ? "<bytes>" : names[i] ?? `#${i}`;

@@ -6,6 +6,7 @@
 #include <stdio.h>
 #include <string.h>
 
+#include <algorithm>
 #include <map>
 
 namespace Replay {
@@ -91,6 +92,52 @@ int PickMember(const Schema & S, const FieldDesc & f, uintptr_t nOwner, int * pn
     return r.bRawOtherwise ? -2 : -1;
 }
 
+}  // namespace
+
+uint64_t EvalLen(const Schema & S, const LenDesc & L, uintptr_t nOwner, uint32_t nIndex) {
+    uint64_t n = 1;
+    for (int i = 0; i < L.nTerms; i++) {
+        const LenTerm & t = L.aTerms[i];
+        int64_t v = 0;
+        switch (t.bField) {
+        case kLenConst:
+            v = (int64_t)t.nValue;
+            break;
+        case kLenField:
+            v = t.nSize < 4 ? (int64_t)ReadUnsigned(nOwner + t.nValue, t.nSize) : ReadInt(nOwner + t.nValue, t.nSize);
+            break;
+        case kLenIndexedField: {
+            const uintptr_t a = nOwner + t.nValue + (uintptr_t)nIndex * t.nSize;
+            v = t.nSize < 4 ? (int64_t)ReadUnsigned(a, t.nSize) : ReadInt(a, t.nSize);
+            break;
+        }
+        case kLenExpr:
+            v = S.pfnExpr ? (int64_t)(int32_t)S.pfnExpr(t.nValue, nIndex, (const void *)nOwner) : 0;
+            break;
+        default:
+            break;
+        }
+        if (v <= 0) {
+            return 0;
+        }
+        n *= (uint64_t)v;
+    }
+    if (L.nDivisor > 1) {
+        n = (n + L.nDivisor - 1) / L.nDivisor;
+    }
+    return n;
+}
+
+uint32_t Limit(const Schema & S, const FieldDesc & f, uintptr_t nOwner) {
+    if (!f.tLimit.nTerms) {
+        return f.nCount;
+    }
+    const uint64_t n = EvalLen(S, f.tLimit, nOwner, 0);
+    return n < f.nCount ? (uint32_t)n : f.nCount;
+}
+
+namespace {
+
 class Walker {
 public:
     Walker(const Schema & s, const WalkOptions & o, Snapshot & snap) : S(s), O(o), m_tSnap(snap) {}
@@ -113,6 +160,10 @@ public:
                 VisitRecord(o.nRecord, o.nAddr + (uintptr_t)e * o.nElemSize, sPath);
             }
         }
+        Contain();
+        if (Prune()) {
+            Contain();
+        }
         m_tSnap.aBlobs.resize(m_tSnap.aObjects.size());
         for (size_t i = 0; i < m_tSnap.aObjects.size(); i++) {
             const Object & o = m_tSnap.aObjects[i];
@@ -128,34 +179,141 @@ public:
         }
     }
 
-    // The object holding address p, or -1.
+    // The object holding address p, or -1: the one starting last at or before p that covers it
+    // (objects nest: a timer in its pool, a grid's cells in its block).
     int Find(uintptr_t p) const {
         auto it = m_tByAddr.upper_bound(p);
-        if (it == m_tByAddr.begin()) {
-            return -1;
+        while (it != m_tByAddr.begin()) {
+            --it;
+            if (it->first + m_nMaxBytes < p) {
+                break;
+            }
+            const Object & o = m_tSnap.aObjects[it->second];
+            const uintptr_t nEnd = o.nAddr + (uintptr_t)o.nCapacity * o.nElemSize;
+            if (p < nEnd || p == o.nAddr) {
+                return (int)it->second;
+            }
         }
-        --it;
-        const Object & o = m_tSnap.aObjects[it->second];
-        const uintptr_t nEnd = o.nAddr + (uintptr_t)o.nCount * o.nElemSize;
-        return p < nEnd || (p == o.nAddr) ? (int)it->second : -1;
+        return -1;
     }
 
 private:
-    void Add(uintptr_t p, uint16_t nRecord, uint32_t nCount, uint32_t nElemSize, std::string sPath) {
-        if (!p || !nCount || Find(p) >= 0 || m_tSnap.aObjects.size() >= O.nMaxObjects) {
+    // bRunsPast: add it even when it starts inside a known object, if it runs past that object's
+    // end (an array in the tail of the block its record starts). An array is added with no
+    // elements too: the game allocates arrays of a count that can be 0 (an NPC's empty trade
+    // list), and such a pointer is not null.
+    void Add(uintptr_t p, uint16_t nRecord, uint32_t nCount, uint32_t nElemSize, std::string sPath, uint32_t nCapacity = 0,
+        bool bRunsPast = false) {
+        if (!p || (!nCount && !bRunsPast) || m_tSnap.aObjects.size() >= O.nMaxObjects) {
             return;
+        }
+        const uint32_t nElem = nElemSize ? nElemSize : 1;
+        const uint64_t nBytes = (uint64_t)(nCapacity > nCount ? nCapacity : nCount) * nElem;
+        auto it = m_tByAddr.find(p);
+        if (it != m_tByAddr.end()) {
+            // One start, two objects: the walk met the first element of a block (a timer, the
+            // first slot of its pool) before the block. The larger one is the allocation; the
+            // other lies inside it (Contain).
+            const Object & c = m_tSnap.aObjects[it->second];
+            if (nBytes <= (uint64_t)c.nCapacity * c.nElemSize) {
+                return;
+            }
+        }
+        const int nIn = it != m_tByAddr.end() ? -1 : Find(p);
+        if (nIn >= 0) {
+            const Object & c = m_tSnap.aObjects[nIn];
+            const uintptr_t nEnd = c.nAddr + (uintptr_t)c.nCapacity * c.nElemSize;
+            if (!bRunsPast || p + (uintptr_t)nCount * (nElemSize ? nElemSize : 1) <= nEnd) {
+                return;
+            }
         }
         Object o;
         o.nAddr = p;
         o.nRecord = nRecord;
         o.nCount = nCount;
+        o.nCapacity = nCapacity > nCount ? nCapacity : nCount;
         o.nElemSize = nElemSize ? nElemSize : 1;
         o.sPath = std::move(sPath);
+        m_nMaxBytes = std::max<uintptr_t>(m_nMaxBytes, (uintptr_t)o.nCapacity * o.nElemSize);
         m_tByAddr[p] = (uint32_t)m_tSnap.aObjects.size();
         m_tSnap.aObjects.push_back(std::move(o));
     }
 
-    uint32_t Length(const FieldDesc & f, uintptr_t nOwner, uintptr_t q) {
+    // Each object's outermost container, by a sweep in address order (larger first at one start).
+    void Contain() {
+        std::vector<uint32_t> a(m_tSnap.aObjects.size());
+        for (uint32_t i = 0; i < a.size(); i++) {
+            a[i] = i;
+        }
+        auto Size = [&](uint32_t i) { return (uintptr_t)m_tSnap.aObjects[i].nCapacity * m_tSnap.aObjects[i].nElemSize; };
+        std::sort(a.begin(), a.end(), [&](uint32_t x, uint32_t y) {
+            const Object & ox = m_tSnap.aObjects[x];
+            const Object & oy = m_tSnap.aObjects[y];
+            return ox.nAddr != oy.nAddr ? ox.nAddr < oy.nAddr : Size(x) > Size(y);
+        });
+        uint32_t nOuter = kNoParent;
+        uintptr_t nEnd = 0;
+        for (uint32_t i : a) {
+            Object & o = m_tSnap.aObjects[i];
+            if (nOuter != kNoParent && o.nAddr < nEnd) {
+                o.nParent = nOuter;
+                o.nParentOffset = (uint32_t)(o.nAddr - m_tSnap.aObjects[nOuter].nAddr);
+                m_tSnap.tStats.nInside++;
+                if (o.nAddr + Size(i) > nEnd) {
+                    nEnd = o.nAddr + Size(i);
+                }
+                continue;
+            }
+            nOuter = i;
+            nEnd = o.nAddr + Size(i);
+        }
+    }
+
+    // Drops the objects whose bytes their container's writing already holds (a timer the walk met
+    // through a link before its pool, a sub-grid's cells inside the grid's): which slot of a pool a
+    // timer holds changes every frame, the pool does not. Pointers to them are written as their
+    // container's ID and an offset. Objects in the tail of a container (past its record) stay.
+    bool Prune() {
+        std::vector<Object> & a = m_tSnap.aObjects;
+        std::vector<bool> aDrop(a.size(), false);
+        bool bAny = false;
+        for (size_t i = 1; i < a.size(); i++) {
+            const Object & o = a[i];
+            if (o.nParent == kNoParent) {
+                continue;
+            }
+            const Object & c = a[o.nParent];
+            const uint64_t nWritten = (uint64_t)c.nCount * c.nElemSize;
+            if ((uint64_t)o.nParentOffset + (uint64_t)o.nCapacity * o.nElemSize <= nWritten) {
+                aDrop[i] = true;
+                bAny = true;
+            }
+        }
+        if (!bAny) {
+            return false;
+        }
+        std::vector<Object> aKept;
+        aKept.reserve(a.size());
+        for (size_t i = 0; i < a.size(); i++) {
+            if (!aDrop[i]) {
+                aKept.push_back(std::move(a[i]));
+                aKept.back().nParent = kNoParent;
+                aKept.back().nParentOffset = 0;
+            }
+        }
+        a = std::move(aKept);
+        m_tByAddr.clear();
+        for (size_t i = 0; i < a.size(); i++) {
+            auto it = m_tByAddr.find(a[i].nAddr);
+            if (it == m_tByAddr.end() || (uint64_t)a[it->second].nCapacity * a[it->second].nElemSize < (uint64_t)a[i].nCapacity * a[i].nElemSize) {
+                m_tByAddr[a[i].nAddr] = (uint32_t)i;
+            }
+        }
+        m_tSnap.tStats.nInside = 0;
+        return true;
+    }
+
+    uint32_t Length(const FieldDesc & f, uintptr_t nOwner, uintptr_t q, uint32_t nIndex) {
         if (f.tLen.bCstr) {
             const uint32_t nSize = f.nTargetElemSize ? f.nTargetElemSize : 1;
             uint32_t n = 0;
@@ -164,21 +322,7 @@ private:
             }
             return n + 1;
         }
-        uint64_t n = 1;
-        for (int i = 0; i < f.tLen.nTerms; i++) {
-            const LenTerm & t = f.tLen.aTerms[i];
-            int64_t v = t.bField ? ReadInt(nOwner + t.nValue, t.nSize) : (int64_t)t.nValue;
-            if (t.bField && t.nSize < 4) {
-                v = (int64_t)ReadUnsigned(nOwner + t.nValue, t.nSize);
-            }
-            if (v <= 0) {
-                return 0;
-            }
-            n *= (uint64_t)v;
-        }
-        if (f.tLen.nDivisor > 1) {
-            n = (n + f.tLen.nDivisor - 1) / f.tLen.nDivisor;
-        }
+        uint64_t n = EvalLen(S, f.tLen, nOwner, nIndex);
         if (n > O.nMaxArray) {
             m_tSnap.tStats.nLenClamped++;
             n = O.nMaxArray;
@@ -215,28 +359,45 @@ private:
                 }
             }
             break;
-        case FieldKind::Pointer:
+        case FieldKind::Pointer: {
             if (!IsWalked(f.eLabel)) {
                 break;
             }
-            for (uint32_t i = 0; i < f.nCount; i++) {
+            const uint32_t nEndAt = Limit(S, f, nOwner);
+            for (uint32_t i = f.nFirst; i < nEndAt; i++) {
                 const uintptr_t q = ReadPtr(p + (uintptr_t)i * f.nElemSize);
-                if (!q || Find(q) >= 0) {
+                if (!q) {
                     continue;
                 }
-                const uint32_t n = f.eLabel == Label::OwnArray ? Length(f, nOwner, q) : 1;
-                const uint16_t nRecord = f.nTarget >= 0 ? (uint16_t)f.nTarget : kBytesRecord;
-                const uint32_t nElem = f.nTarget >= 0 ? S.pRecords[f.nTarget].nSize : f.nTargetElemSize;
+                const bool bArray = f.eLabel == Label::OwnArray;
+                // A pointer into a known object adds nothing (Add), unless it is the start of a
+                // larger one.
+                const int nKnown = Find(q);
+                if (nKnown >= 0 && !bArray && m_tSnap.aObjects[nKnown].nAddr != q) {
+                    continue;
+                }
+                const uint32_t n = bArray ? Length(f, nOwner, q, i) : 1;
+                uint16_t nRecord = f.nTarget >= 0 ? (uint16_t)f.nTarget : kBytesRecord;
+                if (f.nPolyTarget >= 0 && (ReadUnsigned(q + f.nPolyOffset, f.nPolySize) & f.nPolyMask) != 0) {
+                    nRecord = (uint16_t)f.nPolyTarget;
+                }
+                const uint32_t nElem = nRecord != kBytesRecord ? S.pRecords[nRecord].nSize : f.nTargetElemSize;
                 if (!nElem) {
                     continue;
+                }
+                uint32_t nCap = 0;
+                if (bArray && f.tCap.nTerms) {
+                    const uint64_t c = EvalLen(S, f.tCap, nOwner, i);
+                    nCap = c > O.nMaxArray ? O.nMaxArray : (uint32_t)c;
                 }
                 std::string sChild;
                 if (O.bPaths) {
                     sChild = Join(sPath, f, i);
                 }
-                Add(q, nRecord, n, nElem, std::move(sChild));
+                Add(q, nRecord, n, nElem, std::move(sChild), nCap, bArray);
             }
             break;
+        }
         default:
             break;
         }
@@ -299,17 +460,41 @@ private:
                 }
             }
             break;
-        case FieldKind::Pointer:
+        case FieldKind::Pointer: {
+            const uint32_t nEndAt = Limit(S, f, nOwner);
             for (uint32_t i = 0; i < f.nCount; i++) {
-                EncodeRef(f, ReadPtr(p + (uintptr_t)i * f.nElemSize), a);
+                const uintptr_t q = ReadPtr(p + (uintptr_t)i * f.nElemSize);
+                if (i < f.nFirst || i >= nEndAt) {
+                    // Not a pointer the game keeps there (never written): only whether it is null.
+                    Put8(a, q ? 5 : 0);
+                    continue;
+                }
+                EncodeRef(f, q, a);
             }
             break;
+        }
         }
     }
 
     void EncodeRef(const FieldDesc & f, uintptr_t q, std::vector<uint8_t> & a) {
         if (!q) {
             Put8(a, 0);
+            return;
+        }
+        if (f.eLabel == Label::Asset) {
+            std::string sName;
+            uint32_t nIndex = 0, nOffset = 0;
+            if (f.nTxt >= 0 && (uint32_t)f.nTxt < S.nAssetKinds && AssetKey(S.pAssetKinds[f.nTxt], (const void *)q, &sName, &nIndex, &nOffset)) {
+                Put8(a, 6);
+                Put16(a, (uint16_t)f.nTxt);
+                Put16(a, (uint16_t)sName.size());
+                a.insert(a.end(), sName.begin(), sName.end());
+                Put32(a, nIndex);
+                Put32(a, nOffset);
+                return;
+            }
+            Put8(a, 5);
+            m_tSnap.tStats.nUnresolved++;
             return;
         }
         if (f.eLabel == Label::Unit || (S.nUnitRecord >= 0 && f.nTarget == S.nUnitRecord)) {
@@ -368,16 +553,19 @@ private:
     const WalkOptions & O;
     Snapshot & m_tSnap;
     std::map<uintptr_t, uint32_t> m_tByAddr;
+    uintptr_t m_nMaxBytes = 0;   // the largest object, which bounds the search for a container
 };
 
 // ---------- compare ----------
 
-size_t RefSize(uint8_t nTag) {
-    switch (nTag) {
+// The bytes after a reference's tag (p at the tag, n bytes available from it).
+size_t RefSize(const uint8_t * p, size_t n) {
+    switch (p[0]) {
     case 1: return 8;
     case 2: return 8;
     case 3: return 10;
     case 4: return 8;
+    case 6: return n >= 5 ? 2 + 2 + (size_t)(p[3] | (p[4] << 8)) + 8 : 0;
     default: return 0;
     }
 }
@@ -402,6 +590,14 @@ std::string FormatRef(const Schema & S, const uint8_t * p) {
         return sz;
     }
     case 5: return "unresolved";
+    case 6: {
+        const uint16_t k = (uint16_t)(p[1] | (p[2] << 8));
+        const uint16_t n = (uint16_t)(p[3] | (p[4] << 8));
+        const uint8_t * q = p + 5 + n;
+        snprintf(sz, sizeof(sz), "%s %.*s[%u]+%u", k < S.nAssetKinds ? S.pAssetKinds[k] : "?", (int)(n > 100 ? 100 : n), (const char *)p + 5,
+            Get32(q), Get32(q + 4));
+        return sz;
+    }
     default: return "?";
     }
 }
@@ -556,7 +752,10 @@ private:
                 }
                 const uint8_t * a = m_pRec + m_nRecAt;
                 const uint8_t * b = m_pLive + m_nLiveAt;
-                const size_t na = 1 + RefSize(a[0]), nb = 1 + RefSize(b[0]);
+                const size_t na = 1 + RefSize(a, m_nRecEnd - m_nRecAt), nb = 1 + RefSize(b, m_nLiveEnd - m_nLiveAt);
+                if (m_nRecAt + na > m_nRecEnd || m_nLiveAt + nb > m_nLiveEnd) {
+                    return false;
+                }
                 if (na != nb || memcmp(a, b, na) != 0) {
                     Shape(sField + Index(f, i), FormatRef(S, a), FormatRef(S, b));
                 }
@@ -638,9 +837,17 @@ CompareResult Compare(const Schema & tSchema, const std::vector<Object> & aRecOb
     for (size_t i = 0; i < n; i++) {
         const Object & a = aRecObjects[i];
         const Object & b = tLive.aObjects[i];
-        if (a.nRecord != b.nRecord || a.nCount != b.nCount) {
+        if (a.nRecord != b.nRecord || a.nCount != b.nCount || a.nCapacity != b.nCapacity || a.nParent != b.nParent ||
+            a.nParentOffset != b.nParentOffset) {
             auto Name = [&](const Object & o) {
-                return std::string(o.nRecord == kBytesRecord ? "bytes" : tSchema.pRecords[o.nRecord].szName) + " x" + std::to_string(o.nCount);
+                std::string s = std::string(o.nRecord == kBytesRecord ? "bytes" : tSchema.pRecords[o.nRecord].szName) + " x" + std::to_string(o.nCount);
+                if (o.nCapacity != o.nCount) {
+                    s += " (capacity " + std::to_string(o.nCapacity) + ")";
+                }
+                if (o.nParent != kNoParent) {
+                    s += " inside #" + std::to_string(o.nParent) + "+" + std::to_string(o.nParentOffset);
+                }
+                return s;
             };
             r.bShape = true;
             r.sShape = "object #" + std::to_string(i) + " (" + b.sPath + "): recorded " + Name(a) + ", live " + Name(b);

@@ -15,6 +15,7 @@
 
 #include <deque>
 #include <functional>
+#include <string>
 #include <utility>
 
 namespace Replay {
@@ -30,8 +31,9 @@ void StartRecording(Sink fnSink);
 
 // Serves each read of the calling thread from the front of *pQueue. A read whose clock differs
 // from the queued one, or a read with the queue empty, gets the real value and counts in
-// *pnMismatches.
-void StartServing(std::deque<std::pair<uint32_t, uint64_t>> * pQueue, uint32_t * pnMismatches);
+// *pnMismatches; the first one is described in *psFirst (which read, which clock, what the log
+// held, and the call stack that asked) when psFirst is given.
+void StartServing(std::deque<std::pair<uint32_t, uint64_t>> * pQueue, uint32_t * pnMismatches, std::string * psFirst = nullptr);
 
 void Stop();
 

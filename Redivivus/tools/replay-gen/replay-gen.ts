@@ -21,7 +21,7 @@ import { join, dirname, resolve } from "node:path";
 import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
 import { buildModel, TARGETS, type Field, type Rec } from "./layout.ts";
-import { parseSchema, normName, SchemaError, WALK_LABELS, SKIP_LABELS, type Label, type Schema, type When } from "./schema.ts";
+import { parseSchema, normName, SchemaError, WALK_LABELS, SKIP_LABELS, type Label, type Len, type Schema, type When } from "./schema.ts";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2);
@@ -33,7 +33,7 @@ const CLANG = opt("--clang", process.env.REPLAY_GEN_CLANG || "/opt/homebrew/opt/
 const SYSROOT = opt("--sysroot-prefix", process.env.REPLAY_GEN_SYSROOT || "/opt/homebrew/Cellar/mingw-w64/13.0.0_2/toolchain-");
 const CHECK = args.includes("--check");
 const TODO = args.includes("--todo");
-const GENERATOR_VERSION = 1;
+const GENERATOR_VERSION = 2;
 
 function fail(msg: string, code = 1): never { process.stderr.write(`replay-gen: ${msg}\n`); process.exit(code); }
 
@@ -98,6 +98,29 @@ function scalarPath(rec: string, path: string): boolean {
   return false;
 }
 
+// The element record of an own_array of pointers: one pointer field `p`, labelled as the array's
+// 'of' says. Emitted as `struct RpPtr<n> { T * p; }`.
+const synthetic = new Map<string, { name: string; target: string }>();
+function synth(kind: string, target: string, line: number): string {
+  const key = `${kind}:${target}`;
+  let e = synthetic.get(key);
+  if (!e) {
+    e = { name: `RpPtr${synthetic.size}`, target };
+    synthetic.set(key, e);
+    recs.set(e.name, { name: e.name, tag: "struct", size: { i686: 4, x86_64: 8 }, align: { i686: 4, x86_64: 8 },
+      fields: [{ name: "p", type: `${target} *`, kind: "pointer", ptrDepth: 1, target, inUnion: false, off: { i686: 0, x86_64: 0 } }] });
+    S.labels.set(`${e.name}.p`, { kind: kind as Label["kind"], line, note: "element of an own_array of pointers" });
+  }
+  return e.name;
+}
+
+// An array of scalars of rec (a length term field[i]).
+function arrayPath(rec: string, path: string): boolean {
+  const R = recs.get(rec);
+  const f = R?.fields.find(g => g.name === path);
+  return !!f && f.kind === "array" && f.elemKind === "scalar";
+}
+
 need(S.root);
 for (let i = 0; i < reach.length; i++) {
   const n = reach[i];
@@ -124,6 +147,26 @@ for (let i = 0; i < reach.length; i++) {
     if (k === "pointer" || k === "funcptr" || intPtr(f)) {
       const L = labelOf(n, f);
       if (!L) { problems.push(`${where}: ${f.type}: no label`); continue; }
+      if (L.kind === "data") continue;
+      if (L.first !== undefined || L.limit) {
+        if (f.kind !== "array") problems.push(`${where}: first=/limit= need an array of pointers`);
+        for (const t of L.limit?.terms ?? []) if ("field" in t && !scalarPath(n, t.field)) problems.push(`${where}: limit field '${t.field}' is not a scalar field of ${n}`);
+      }
+      if (L.poly) {
+        if (!recs.has(L.poly.ifSet)) problems.push(`${where}: poly record ${L.poly.ifSet} has no layout`);
+        else need(L.poly.ifSet);
+        const base = L.as ?? f.target!;
+        if (!scalarPath(base, L.poly.field)) problems.push(`${where}: poly field '${L.poly.field}' is not a scalar field of ${base}`);
+      }
+      if (L.of) {
+        if (L.kind !== "own_array" || (f.ptrDepth ?? 1) !== 2) { problems.push(`${where}: 'of' needs own_array on a pointer to pointers`); continue; }
+        const t = L.of.target ?? f.target!;
+        if (WALK_LABELS.includes(L.of.kind) && !recs.has(t)) problems.push(`${where}: element record ${t} has no layout`);
+        if (L.of.kind === "unit" && t !== S.unit?.rec) problems.push(`${where}: unit elements of ${t}`);
+        need(synth(L.of.kind, t, L.line));
+        for (const tt of L.len!.terms) if ("field" in tt && !scalarPath(n, tt.field)) problems.push(`${where}: length field '${tt.field}' is not a scalar field of ${n}`);
+        continue;
+      }
       if (k === "funcptr" && !(L.kind === "func" || SKIP_LABELS.includes(L.kind))) problems.push(`${where}: a code pointer takes func or a skip label`);
       if (intPtr(f) && !SKIP_LABELS.includes(L.kind)) problems.push(`${where}: a pointer held in an integer takes a skip label`);
       if (k === "pointer" && WALK_LABELS.includes(L.kind)) {
@@ -134,7 +177,7 @@ for (let i = 0; i < reach.length; i++) {
           if (recs.has(L.as)) need(L.as);
         } else if (isRecTarget(f)) need(f.target!);
         else if (f.target === "void") problems.push(`${where}: void * walked needs 'as <type>'`);
-        if (L.kind === "own_array") for (const t of L.len!.terms) if ("field" in t && !scalarPath(n, t.field))
+        if (L.kind === "own_array") for (const t of L.len!.terms) if ("field" in t && !(t.indexed ? arrayPath(n, t.field) : scalarPath(n, t.field)))
           problems.push(`${where}: length field '${t.field}' is not a scalar field of ${n}`);
       }
       if (k === "pointer" && L.kind === "unit" && f.target !== S.unit?.rec) problems.push(`${where}: unit label on a pointer to ${f.target}`);
@@ -210,6 +253,31 @@ const labelCxx: Record<string, string> = {
   txt: "Label::Txt", func: "Label::Func", infra: "Label::Infra", client: "Label::Client", undefined: "Label::Undefined",
 };
 
+const exprs: string[] = [];          // C++ length expressions, by index (Schema::pfnExpr)
+const NOLEN = "{0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}";
+function lenCxx(T: string, L: Len | undefined, where: string): string {
+  if (!L) return NOLEN;
+  if (L.terms.length > 2) fail(`${where}: at most two length terms`);
+  const terms = L.terms.map(t => {
+    if ("const" in t) return `{0, 0, ${t.const}u}`;
+    if ("expr" in t) {
+      const e = t.expr.replace(/%i/g, "nIndex").replace(/\$/g, `((const ${T} *)pOwner)`);
+      let i = exprs.indexOf(e);
+      if (i < 0) { i = exprs.length; exprs.push(e); }
+      return `{3, 4, ${i}u}`;
+    }
+    if (t.indexed) return `{2, (uint8_t)sizeof(((${T} *)nullptr)->${t.field}[0]), RP_OFF(${T}, ${t.field})}`;
+    return `{1, (uint8_t)RP_SIZE(${T}, ${t.field}), RP_OFF(${T}, ${t.field})}`;
+  });
+  while (terms.length < 2) terms.push("{0, 0, 0}");
+  return `{${L.terms.length}, ${L.cstr ? 1 : 0}, {${terms.join(", ")}}, ${L.div ?? 0}u}`;
+}
+
+const labelCxxAll: Record<string, string> = { ...labelCxx, ref: "Label::Ref", data: "Label::Data", asset: "Label::Asset" };
+const assetKinds: string[] = [];     // asset kinds, by index (FieldDesc::nTxt of an asset pointer)
+for (const e of synthetic.values()) out.push(`struct ${e.name} { ${cxx(e.target)} * p; };`);
+if (synthetic.size) out.push("");
+
 reach.forEach((n, ri) => {
   const R = recs.get(n)!;
   const T = `R${ri}`;
@@ -222,12 +290,13 @@ reach.forEach((n, ri) => {
     const name = esc(f.name);
     const off = f.kind === "base" ? "0" : `RP_OFF(${T}, ${f.name})`;
     const size = f.kind === "base" ? `(uint32_t)sizeof(${cxx(f.target!)})` : `RP_SIZE(${T}, ${f.name}) / ${count}`;
-    let kind = "kScalar", label = "Label::None", target = -1, tsize = "0", rule = -1, txt = -1, len = "{0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}";
+    let kind = "kScalar", label = "Label::None", target = -1, tsize = "0", rule = -1, txt = -1, len = NOLEN;
+    let poly = "-1, 0, 0, 0", first = 0, limit = NOLEN, cap = NOLEN;
     if (f.kind === "base" && (f.off.i686 !== 0 || f.off.x86_64 !== 0)) fail(`${n}: base ${f.target} not at offset 0`);
     if (f.kind === "vfptr") { kind = "kSkip"; label = "Label::Infra"; }
     else if (f.kind === "base" || k === "struct" || k === "union") {
       const L = S.labels.get(`${normName(n)}.${f.name}`);
-      if (L) { kind = "kSkip"; label = labelCxx[L.kind]; bump(L.kind); }
+      if (L) { kind = "kSkip"; label = labelCxxAll[L.kind]; bump(L.kind); }
       else {
         kind = k === "union" ? "kUnion" : "kStruct";
         target = index.get(f.target!)!;
@@ -237,33 +306,38 @@ reach.forEach((n, ri) => {
       }
     } else if (!(k === "pointer" || k === "funcptr" || intPtr(f))) {
       const L = S.labels.get(`${normName(n)}.${f.name}`);
-      if (L) { kind = "kSkip"; label = labelCxx[L.kind]; bump(L.kind); }
+      if (L) { kind = "kSkip"; label = labelCxxAll[L.kind]; bump(L.kind); }
     } else {
       const L = S.labels.get(`${normName(n)}.${f.name}`)!;
-      label = labelCxx[L.kind];
+      label = labelCxxAll[L.kind];
       bump(L.kind);
-      if (SKIP_LABELS.includes(L.kind)) kind = "kSkip";
+      if (L.kind === "data") kind = "kScalar";
+      else if (SKIP_LABELS.includes(L.kind)) kind = "kSkip";
       else if (k === "funcptr") kind = "kFunc";
       else {
         kind = "kPointer";
         const idx = "[0]".repeat(f.kind === "array" ? (f.dims || []).length : 0);
-        if (L.as) { tsize = `(uint32_t)sizeof(${cxx(L.as)})`; if (recs.has(L.as)) target = index.get(L.as)!; }
+        if (L.of) { const sn = synthetic.get(`${L.of.kind}:${L.of.target ?? f.target!}`)!.name; target = index.get(sn)!; tsize = `(uint32_t)sizeof(${sn})`; }
+        else if (L.as) { tsize = `(uint32_t)sizeof(${cxx(L.as)})`; if (recs.has(L.as)) target = index.get(L.as)!; }
         else if (WALK_LABELS.includes(L.kind) && isRecTarget(f)) { target = index.get(f.target!)!; tsize = `(uint32_t)sizeof(${cxx(f.target!)})`; }
         else if (f.target !== "void" && (WALK_LABELS.includes(L.kind))) tsize = `(uint32_t)sizeof(*(((${T} *)nullptr)->${f.name}${idx}))`;
         if (L.kind === "unit") target = index.get(S.unit!.rec)!;
         if (L.kind === "txt") txt = S.txt.findIndex(t => t.rec === f.target);
-        if (L.len) {
-          const terms = L.len.terms.slice(0, 2).map(t => "field" in t ? `{1, (uint8_t)RP_SIZE(${T}, ${t.field}), RP_OFF(${T}, ${t.field})}` : `{0, 0, ${t.const}u}`);
-          if (L.len.terms.length > 2) fail(`${n}.${f.name}: at most two length terms`);
-          while (terms.length < 2) terms.push("{0, 0, 0}");
-          len = `{${L.len.terms.length}, ${L.len.cstr ? 1 : 0}, {${terms.join(", ")}}, ${L.len.div ?? 0}u}`;
+        if (L.kind === "asset") { txt = assetKinds.indexOf(L.asset!); if (txt < 0) { txt = assetKinds.length; assetKinds.push(L.asset!); } }
+        if (L.len) len = lenCxx(T, L.len, `${n}.${f.name}`);
+        if (L.poly) {
+          const base = cxx(L.as ?? f.target!);
+          poly = `${index.get(L.poly.ifSet)}, RP_OFF(${base}, ${L.poly.field}), (uint8_t)RP_SIZE(${base}, ${L.poly.field}), ${L.poly.mask}u`;
         }
+        if (L.first !== undefined) first = L.first;
+        if (L.limit) limit = lenCxx(T, L.limit, `${n}.${f.name}`);
+        if (L.cap) cap = lenCxx(T, L.cap, `${n}.${f.name}`);
       }
     }
-    rows.push(`    {"${name}", ${off}, ${size}, ${count}, {${dims.join(", ")}}, ${kind}, ${label}, ${target}, ${tsize}, ${rule}, ${txt}, ${len}},`);
+    rows.push(`    {"${name}", ${off}, ${size}, ${count}, {${dims.join(", ")}}, ${kind}, ${label}, ${target}, ${tsize}, ${rule}, ${txt}, ${len}, ${poly}, ${first}, ${limit}, ${cap}},`);
     shape.push(`${n}.${f.name}:${kind}:${label}:${target}:${count}`);
   }
-  if (!rows.length) rows.push(`    {"<empty>", 0, 0, 0, {0, 0, 0}, kSkip, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},`);
+  if (!rows.length) rows.push(`    {"<empty>", 0, 0, 0, {0, 0, 0}, kSkip, Label::None, -1, 0, -1, -1, ${NOLEN}, -1, 0, 0, 0, 0, ${NOLEN}, ${NOLEN}},`);
   out.push(`// ${ri}: ${n} (i686 ${R.size.i686}, x86_64 ${R.size.x86_64})`);
   out.splice(out.length - 1, 0, `using R${ri} = ${cxx(n)};`);
   out.push(`const F kFields${ri}[] = {`);
@@ -326,6 +400,17 @@ out.push("    default: return false;");
 out.push("    }");
 out.push("}");
 out.push("");
+out.push(`const char * const kAssetKinds[] = {${assetKinds.map(k => `"${k}"`).join(", ") || "nullptr"}};`);
+out.push("");
+out.push("uint32_t Expr(uint32_t nExpr, uint32_t nIndex, const void * pOwner) {");
+out.push("    (void)nIndex;");
+out.push("    (void)pOwner;");
+out.push("    switch (nExpr) {");
+exprs.forEach((e, i) => out.push(`    case ${i}: return (uint32_t)(${e});`));
+out.push("    default: return 0;");
+out.push("    }");
+out.push("}");
+out.push("");
 out.push("void UnitKey(const void * pUnit, uint32_t * pnType, uint32_t * pnGuid) {");
 if (S.unit) {
   out.push(`    const ${cxx(S.unit.rec)} * p = (const ${cxx(S.unit.rec)} *)pUnit;`);
@@ -340,7 +425,7 @@ const hash = fnv(`v${GENERATOR_VERSION}\n${normSchema}\n${shape.join("\n")}`);
 out.push("const Schema & GeneratedSchema() {");
 out.push("    static const Schema s = {");
 out.push(`        kRecords, ${reach.length}, kRules, ${rules.length}, kTxt, ${S.txt.length}, ${index.get(S.root)}, ${S.unit ? index.get(S.unit.rec) : -1},`);
-out.push(`        0x${hash.toString(16).padStart(16, "0")}ull, TxtRange, UnitKey};`);
+out.push(`        0x${hash.toString(16).padStart(16, "0")}ull, TxtRange, UnitKey, Expr, kAssetKinds, ${assetKinds.length}};`);
 out.push("    return s;");
 out.push("}");
 out.push("");

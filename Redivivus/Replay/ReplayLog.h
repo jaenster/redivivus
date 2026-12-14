@@ -10,14 +10,17 @@
 //
 // Payloads:
 //   kFrameZero  u32 game frame, the object table, the writings (ReplayState.h)
-//                 table: u32 objects, per object u16 record, u32 count
+//                 table: u32 objects, per object u16 record, u32 count, u32 capacity,
+//                        u32 parent object (0xFFFFFFFF: none), u32 offset in it (ReplayState.h)
 //                 writings: per object u32 length, bytes
 //   kTick       u32 game frame about to run: the inputs after it are that frame's
 //   kPacketIn   u32 client ID, u32 size, the whole 512-byte receive buffer (the handler may read
 //               past size into an earlier packet's bytes)
 //   kClock      u8 clock (Win32PosixClockId), u64 value
 //   kFileRead   str name, u32 length, bytes
-//   kShared     u32 entries, per entry: str name, u32 length, bytes (process-wide globals)
+//   kShared     u32 entries, per entry: str name, u32 length, bytes (process-wide globals): all of
+//               them before frame zero, then those that changed before a kTick or a kPacketIn,
+//               which a replay sets before that frame's packets or that packet
 //   kPacketOut  u32 client ID, u32 length, bytes
 //   kFileWrite  str name, u32 length, bytes
 //   kDelta      u32 game frame, u8 table follows, [the object table], u32 writings, per writing:
@@ -35,7 +38,7 @@
 
 namespace Replay {
 
-constexpr uint32_t kLogVersion = 1;
+constexpr uint32_t kLogVersion = 2;
 constexpr uint32_t kPacketBufferSize = 512;
 
 enum class Tag : uint8_t {

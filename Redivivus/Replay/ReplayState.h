@@ -9,6 +9,11 @@
 // pointer into an object already found (its start or inside it) is not a new object. Embedded
 // records and the live member of a union are part of their owner.
 //
+// Objects that lie inside another object's bytes (a pointer into a block found before the block
+// itself, or an array that runs past the end of the record it starts in) keep their own ID and
+// name the outermost object they lie in and where (Object::nParent): restoring them places them
+// there rather than allocating them.
+//
 // The writing of one object is its fields in schema order: scalars as their bytes, pointers as
 // a tag and a stable ID (never an address), embedded records in place:
 //   0 null
@@ -17,6 +22,7 @@
 //   3 txt row: u16 table, u32 row, u32 byte offset into the row
 //   4 function: i64 distance from an anchor function of this build
 //   5 unresolved: points at nothing the walk found and no table (no value written)
+//   6 asset: u16 kind, u16 name length, name, u32 index, u32 byte offset (ReplaySchema.h AssetKey)
 // A union writes one byte first: the member index the rule picked, 0xFE for none, 0xFF for raw
 // bytes. Skipped fields write nothing.
 #pragma once
@@ -30,20 +36,28 @@
 
 namespace Replay {
 
+constexpr uint16_t kBytesRecord = 0xFFFF;
+constexpr uint32_t kNoParent = 0xFFFFFFFFu;
+
 struct Object {
     uintptr_t nAddr = 0;
     uint16_t nRecord = 0;     // the record index, kBytesRecord for a scalar array
-    uint32_t nCount = 1;      // elements
+    uint32_t nCount = 1;      // elements written
+    uint32_t nCapacity = 1;   // elements allocated (a capacity the game grows into), >= nCount
     uint32_t nElemSize = 0;   // the size of one element
+    // The object whose bytes this one lies in (the outermost one, an allocation of its own), and
+    // where: a pointer into another object's block (a list head inside its owner, a sub-grid's
+    // cells inside the parent grid's) found before that block. kNoParent: an allocation of its own.
+    uint32_t nParent = kNoParent;
+    uint32_t nParentOffset = 0;
     std::string sPath;        // how the walk first reached it (only when asked for)
 };
-
-constexpr uint16_t kBytesRecord = 0xFFFF;
 
 struct WalkStats {
     uint32_t nUnresolved = 0;   // pointers to nothing found
     uint32_t nLenClamped = 0;   // own_array lengths over the cap
     uint32_t nSkipped = 0;      // fields not written (infra, client, undefined, vtable)
+    uint32_t nInside = 0;       // objects inside another object's bytes
 };
 
 struct Snapshot {
@@ -96,5 +110,11 @@ std::string FormatReport(const CompareResult & tResult, uint32_t nFrame, uint32_
 
 // A stable function ID of this build: the distance from an anchor function.
 int64_t FunctionId(const void * pFunction);
+
+// A length (or a capacity, or a limit) of a field of the record at nOwner, for its pointer nIndex.
+uint64_t EvalLen(const Schema & tSchema, const LenDesc & tLen, uintptr_t nOwner, uint32_t nIndex);
+
+// The end of the range of an array of pointers that holds pointers (FieldDesc::tLimit).
+uint32_t Limit(const Schema & tSchema, const FieldDesc & tField, uintptr_t nOwner);
 
 }  // namespace Replay

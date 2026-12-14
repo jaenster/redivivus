@@ -17,6 +17,9 @@ void PutTable(Bytes & b, const std::vector<Object> & a) {
     for (const Object & o : a) {
         b.U16(o.nRecord);
         b.U32(o.nCount);
+        b.U32(o.nCapacity);
+        b.U32(o.nParent);
+        b.U32(o.nParentOffset);
     }
 }
 
@@ -25,8 +28,12 @@ void GetTable(Reader & r, std::vector<Object> * pa) {
     pa->clear();
     pa->resize(n);
     for (uint32_t i = 0; i < n && !r.Bad(); i++) {
-        (*pa)[i].nRecord = r.U16();
-        (*pa)[i].nCount = r.U32();
+        Object & o = (*pa)[i];
+        o.nRecord = r.U16();
+        o.nCount = r.U32();
+        o.nCapacity = r.U32();
+        o.nParent = r.U32();
+        o.nParentOffset = r.U32();
     }
 }
 
@@ -35,7 +42,8 @@ bool SameTable(const std::vector<Object> & a, const std::vector<Object> & b) {
         return false;
     }
     for (size_t i = 0; i < a.size(); i++) {
-        if (a[i].nRecord != b[i].nRecord || a[i].nCount != b[i].nCount) {
+        if (a[i].nRecord != b[i].nRecord || a[i].nCount != b[i].nCount || a[i].nCapacity != b[i].nCapacity ||
+            a[i].nParent != b[i].nParent || a[i].nParentOffset != b[i].nParentOffset) {
             return false;
         }
     }
@@ -64,17 +72,33 @@ bool Recorder::Open(const std::string & sPath, const std::vector<std::pair<std::
     return true;
 }
 
-void Recorder::FrameZero(const void * pGame, uint32_t nGameFrame, const std::vector<SharedGlobal> & aShared) {
-    if (!aShared.empty()) {
-        Bytes s;
-        s.U32((uint32_t)aShared.size());
-        for (const SharedGlobal & g : aShared) {
-            s.Str(g.sName);
-            s.U32(g.nSize);
-            s.Raw(g.pAddr, g.nSize);
+void Recorder::WriteShared(bool bAll) {
+    std::vector<size_t> aChanged;
+    m_aSharedLast.resize(m_aShared.size());
+    for (size_t i = 0; i < m_aShared.size(); i++) {
+        const SharedGlobal & g = m_aShared[i];
+        std::vector<uint8_t> & a = m_aSharedLast[i];
+        if (bAll || a.size() != g.nSize || memcmp(a.data(), g.pAddr, g.nSize)) {
+            a.assign((const uint8_t *)g.pAddr, (const uint8_t *)g.pAddr + g.nSize);
+            aChanged.push_back(i);
         }
-        m_tLog.Write(Tag::Shared, s);
     }
+    if (aChanged.empty()) {
+        return;
+    }
+    Bytes s;
+    s.U32((uint32_t)aChanged.size());
+    for (size_t i : aChanged) {
+        s.Str(m_aShared[i].sName);
+        s.U32(m_aShared[i].nSize);
+        s.Raw(m_aSharedLast[i].data(), m_aSharedLast[i].size());
+    }
+    m_tLog.Write(Tag::Shared, s);
+}
+
+void Recorder::FrameZero(const void * pGame, uint32_t nGameFrame, const std::vector<SharedGlobal> & aShared) {
+    m_aShared = aShared;
+    WriteShared(true);
     m_tPrev = Take(GeneratedSchema(), pGame);
     Bytes b;
     b.U32(nGameFrame);
@@ -94,12 +118,14 @@ void Recorder::FrameZero(const void * pGame, uint32_t nGameFrame, const std::vec
 }
 
 void Recorder::BeginFrame(uint32_t nGameFrame) {
+    WriteShared(false);
     Bytes b;
     b.U32(nGameFrame);
     m_tLog.Write(Tag::Tick, b);
 }
 
 void Recorder::Packet(uint32_t nClientId, const uint8_t * pBuffer, uint32_t nSize) {
+    WriteShared(false);
     Bytes b;
     b.U32(nClientId);
     b.U32(nSize);
@@ -199,6 +225,9 @@ std::string FrameResult::Report(uint32_t nMax) const {
         snprintf(sz, sizeof(sz), "frame %u: error: clock reads out of order %u, logged reads not made %u\n", nGameFrame, nClockMismatches,
             nClockLeft);
         s += sz;
+        if (!sClockFirst.empty()) {
+            s += "frame " + std::to_string(nGameFrame) + ": error: " + sClockFirst + "\n";
+        }
     }
     return s;
 }
@@ -249,6 +278,21 @@ void Player::RestoreShared(const std::vector<SharedGlobal> & aShared) {
     }
 }
 
+uint32_t Player::SetShared(const SharedValues & aValues, const std::vector<SharedGlobal> & aShared) {
+    uint32_t nDiffer = 0;
+    for (const SharedGlobal & g : aShared) {
+        for (const auto & kv : aValues) {
+            if (kv.first == g.sName && kv.second.size() == g.nSize) {
+                if (memcmp(g.pAddr, kv.second.data(), g.nSize)) {
+                    memcpy(g.pAddr, kv.second.data(), g.nSize);
+                    nDiffer++;
+                }
+            }
+        }
+    }
+    return nDiffer;
+}
+
 FrameResult Player::FrameZero(const void * pGame, bool bResync) {
     WalkOptions w;
     w.bPaths = true;
@@ -263,6 +307,8 @@ FrameResult Player::FrameZero(const void * pGame, bool bResync) {
 
 bool Player::NextFrame(FrameInputs * pInputs) {
     pInputs->aPackets.clear();
+    pInputs->aShared.clear();
+    SharedValues aShared;
     m_aExpectedOut.clear();
     m_aClock.clear();
     m_nClockMismatches = 0;
@@ -278,9 +324,23 @@ bool Player::NextFrame(FrameInputs * pInputs) {
             }
             bTick = true;
             m_nFrame = pInputs->nGameFrame = r.U32();
+            pInputs->aShared = std::move(aShared);
+            aShared.clear();
             break;
+        case Tag::Shared: {
+            const uint32_t n = r.U32();
+            for (uint32_t i = 0; i < n && !r.Bad(); i++) {
+                std::string sName = r.Str();
+                const uint32_t nSize = r.U32();
+                const uint8_t * p = r.Raw(nSize);
+                aShared.emplace_back(sName, p ? std::vector<uint8_t>(p, p + nSize) : std::vector<uint8_t>());
+            }
+            break;
+        }
         case Tag::PacketIn: {
             PacketIn p;
+            p.aShared = std::move(aShared);
+            aShared.clear();
             p.nClientId = r.U32();
             p.nSize = r.U32();
             const uint8_t * b = r.Raw(kPacketBufferSize);
@@ -310,7 +370,8 @@ bool Player::NextFrame(FrameInputs * pInputs) {
             m_pDelta = &rec;
             m_nAt++;
             m_bClock = true;
-            Clock::StartServing(&m_aClock, &m_nClockMismatches);
+            m_sClockFirst.clear();
+            Clock::StartServing(&m_aClock, &m_nClockMismatches, &m_sClockFirst);
             return bTick;
         default:
             break;
@@ -325,6 +386,7 @@ FrameResult Player::EndFrame(const void * pGame, const std::vector<PacketOut> & 
     res.nGameFrame = m_nFrame;
     res.nClockMismatches = m_nClockMismatches;
     res.nClockLeft = (uint32_t)m_aClock.size();
+    res.sClockFirst = m_sClockFirst;
     if (m_pDelta) {
         Reader r(m_pDelta->aPayload);
         r.U32();

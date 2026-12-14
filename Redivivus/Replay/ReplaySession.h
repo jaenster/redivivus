@@ -31,7 +31,11 @@ struct SharedGlobal {
     uint32_t nSize;
 };
 
+// Recorded values of shared globals, by name.
+using SharedValues = std::vector<std::pair<std::string, std::vector<uint8_t>>>;
+
 struct PacketIn {
+    SharedValues aShared;  // the shared globals that changed since the last record, set before it
     uint32_t nClientId = 0;
     uint32_t nSize = 0;
     uint8_t aBuffer[kPacketBufferSize] = {};
@@ -53,6 +57,7 @@ public:
     // Writes the header.
     bool Open(const std::string & sPath, const std::vector<std::pair<std::string, std::string>> & aConfig);
     // The frame-zero snapshot of pGame and the shared globals' values; starts logging the clock.
+    // From here on BeginFrame and Packet log the shared globals that changed before their record.
     void FrameZero(const void * pGame, uint32_t nGameFrame, const std::vector<SharedGlobal> & aShared = {});
     void BeginFrame(uint32_t nGameFrame);
     // A packet as the server's receive path hands it on: the whole buffer and the size it read.
@@ -70,14 +75,18 @@ public:
 
 private:
     void StopClock();
+    void WriteShared(bool bAll);
 
     LogWriter m_tLog;
     Snapshot m_tPrev;
+    std::vector<SharedGlobal> m_aShared;
+    std::vector<std::vector<uint8_t>> m_aSharedLast;
     uint32_t m_nFrames = 0;
     bool m_bClock = false;
 };
 
 struct FrameInputs {
+    SharedValues aShared;  // the shared globals that changed, set before the frame's packets
     uint32_t nGameFrame = 0;
     std::vector<PacketIn> aPackets;
 };
@@ -89,6 +98,7 @@ struct FrameResult {
     std::string sPacketReport;
     uint32_t nClockMismatches = 0;     // clock reads the log could not serve in order
     uint32_t nClockLeft = 0;           // logged clock reads the replay did not make
+    std::string sClockFirst;           // the first clock read the log could not serve, and from where
     bool Green() const { return tState.nFields == 0 && !tState.bShape && !nPacketMismatches && !nClockMismatches && !nClockLeft; }
     std::string Report(uint32_t nMax) const;
 };
@@ -102,8 +112,10 @@ public:
     bool Open(const std::string & sPath, std::string * psError);
     const LogHeader & Header() const { return m_tHeader; }
     uint32_t RecordedFrameZeroGameFrame() const { return m_nFrameZeroGameFrame; }
-    // Writes the recorded shared globals back (those named in aShared).
+    // Writes the frame-zero values of the shared globals back (those named in aShared).
     void RestoreShared(const std::vector<SharedGlobal> & aShared);
+    // Sets the shared globals to recorded values; returns how many held another value.
+    static uint32_t SetShared(const SharedValues & aValues, const std::vector<SharedGlobal> & aShared);
     // Compares the fresh game with frame zero; with bResync restores the recorded scalars.
     FrameResult FrameZero(const void * pGame, bool bResync);
     // The next frame's inputs; false at the end of the log. Serves the frame's clock reads from
@@ -126,10 +138,11 @@ private:
     size_t m_nAt = 0;
     std::vector<Object> m_aObjects;
     std::vector<std::vector<uint8_t>> m_aBlobs;
-    std::vector<std::pair<std::string, std::vector<uint8_t>>> m_aShared;
+    SharedValues m_aShared;
     std::vector<PacketOut> m_aExpectedOut;
     std::deque<std::pair<uint32_t, uint64_t>> m_aClock;
     uint32_t m_nClockMismatches = 0;
+    std::string m_sClockFirst;
     uint32_t m_nFrame = 0;
     uint32_t m_nFrameZeroGameFrame = 0;
     const LogRecord * m_pDelta = nullptr;

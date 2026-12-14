@@ -5,13 +5,20 @@
 
 import { readFileSync } from "node:fs";
 
-export type LabelKind = "own" | "own_array" | "link" | "backref" | "unit" | "txt" | "func" | "infra" | "client" | "undefined";
+export type LabelKind = "own" | "own_array" | "link" | "backref" | "unit" | "txt" | "func" | "ref" | "data" | "asset" | "infra" | "client" | "undefined";
+export const ALL_LABELS: LabelKind[] = ["own", "own_array", "link", "backref", "unit", "txt", "func", "ref", "data", "asset", "infra", "client", "undefined"];
 export const WALK_LABELS: LabelKind[] = ["own", "own_array", "link", "backref"];
 export const SKIP_LABELS: LabelKind[] = ["infra", "client", "undefined"];
 
-export type LenTerm = { const: number } | { field: string };
+// A length factor: a constant, a sibling field (field[i]: element i of a sibling array, i the index
+// of the pointer in its array), or a C++ expression evaluated when the snapshot is taken (%i the
+// pointer's index, $ the record holding the pointer).
+export type LenTerm = { const: number } | { field: string; indexed?: boolean } | { expr: string };
 export interface Len { cstr?: boolean; terms: LenTerm[]; div?: number }   // product of the terms, over div rounded up
-export interface Label { kind: LabelKind; len?: Len; as?: string; line: number; note: string }
+// poly: the pointee's record is picked by a flag of it: (field & mask) != 0 -> ifSet, else the
+// pointer's own (or 'as') record. of: own_array of pointers, each element labelled so.
+export interface Poly { field: string; mask: number; ifSet: string }
+export interface Label { kind: LabelKind; asset?: string; len?: Len; as?: string; of?: { kind: LabelKind; target?: string }; poly?: Poly; first?: number; limit?: Len; cap?: Len; line: number; note: string }
 export interface Case { values: number[]; members: string[] }
 export interface When { owner: string; field: string; on: string; cases: Case[]; otherwise: "skip" | "raw"; line: number }
 export interface TxtTable { rec: string; name: string; base: string; count: string; line: number }
@@ -41,7 +48,12 @@ function parseLen(s: string, line: number): Len {
   let div: number | undefined;
   const dm = s.match(/^(.*)\/(0x[0-9a-fA-F]+|\d+)$/);
   if (dm) { s = dm[1]; div = Number(dm[2]); if (!div) throw new SchemaError(`line ${line}: length divided by zero`); }
-  const terms = s.split("*").map(t => t.trim()).map(t => /^(0x[0-9a-fA-F]+|\d+)$/.test(t) ? { const: Number(t) } : { field: t });
+  const terms: LenTerm[] = s.split("*").map(t => t.trim()).map(t => {
+    if (/^(0x[0-9a-fA-F]+|\d+)$/.test(t)) return { const: Number(t) };
+    if (t.startsWith("@")) return { expr: t.slice(1) };
+    if (t.endsWith("[i]")) return { field: t.slice(0, -3), indexed: true };
+    return { field: t };
+  });
   for (const t of terms) if ("field" in t && !/^[A-Za-z_][\w.]*$/.test(t.field)) throw new SchemaError(`line ${line}: bad length term '${t.field}'`);
   return div ? { terms, div } : { terms };
 }
@@ -108,13 +120,30 @@ export function parseSchema(path: string): Schema {
     if (!/^[^.\s]+\.[^\s]+$/.test(key)) throw new SchemaError(`line ${line}: unknown line '${body}'`);
     dup(s.labels, key);
     const kind = words[1] as LabelKind;
-    const kinds: LabelKind[] = ["own", "own_array", "link", "backref", "unit", "txt", "func", "infra", "client", "undefined"];
-    if (!kinds.includes(kind)) throw new SchemaError(`line ${line}: unknown label '${words[1]}'`);
+    if (!ALL_LABELS.includes(kind)) throw new SchemaError(`line ${line}: unknown label '${words[1]}'`);
     const L: Label = { kind, line, note };
-    for (let j = 2; j < words.length; j++) {
-      if (words[j].startsWith("len=")) L.len = parseLen(words[j].slice(4), line);
-      else if (words[j] === "as") L.as = words.slice(j + 1).join(" "), j = words.length;
-      else throw new SchemaError(`line ${line}: unexpected '${words[j]}'`);
+    // C++ expressions (len=@...) may hold spaces: the options are split on the words that start them.
+    if (kind === "asset") {
+      if (!/^\w+$/.test(words[2] ?? "")) throw new SchemaError(`line ${line}: asset <kind>`);
+      L.asset = words[2];
+      words.splice(2, 1);
+    }
+    const rest = words.slice(2).join(" ").split(/\s+(?=(?:len|limit|first|poly|cap)=|of\s|as\s)/);
+    for (const w of rest.filter(Boolean)) {
+      if (w.startsWith("len=")) L.len = parseLen(w.slice(4), line);
+      else if (w.startsWith("limit=")) L.limit = parseLen(w.slice(6), line);
+      else if (w.startsWith("cap=")) L.cap = parseLen(w.slice(4), line);
+      else if (w.startsWith("first=")) L.first = Number(w.slice(6));
+      else if (w.startsWith("poly=")) {
+        const m = w.slice(5).match(/^([\w.]+)&(0x[0-9a-fA-F]+|\d+):(\S+)$/);
+        if (!m) throw new SchemaError(`line ${line}: poly=<field>&<mask>:<Record>`);
+        L.poly = { field: m[1], mask: Number(m[2]), ifSet: m[3] };
+      } else if (w.startsWith("of ")) {
+        const [k, t] = w.slice(3).trim().split(/\s+/);
+        if (!ALL_LABELS.includes(k as LabelKind)) throw new SchemaError(`line ${line}: of <label>`);
+        L.of = { kind: k as LabelKind, target: t };
+      } else if (w.startsWith("as ")) L.as = w.slice(3).trim();
+      else throw new SchemaError(`line ${line}: unexpected '${w}'`);
     }
     if (kind === "own_array" && !L.len) throw new SchemaError(`line ${line}: own_array needs len=`);
     if (!note && !SKIP_LABELS.includes(kind)) throw new SchemaError(`line ${line}: ${key} needs its evidence after '#'`);

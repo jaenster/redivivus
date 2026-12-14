@@ -10,6 +10,8 @@
 #include <stddef.h>
 #include <stdint.h>
 
+#include <string>
+
 namespace Replay {
 
 enum class FieldKind : uint8_t {
@@ -30,16 +32,31 @@ enum class Label : uint8_t {
     Unit,      // a unit, written as (type, GUID), not walked
     Txt,       // a row of a loaded txt table, written as (table, row), not walked
     Func,      // a function, written as a function ID
+    Ref,       // a pointer that may dangle: written as an object reference when it points into an
+               // object the walk found, else as unresolved; never walked
+    Data,      // a pointer-typed field that holds no pointer (always null, or data stored in place):
+               // written as its bytes
+    Asset,     // into data the process loads once and shares between games (a DT1 tile, a DS1
+               // preset file, an AnimData record): written as (kind, name, index, offset) by
+               // AssetKey and found again by AssetFind
     Infra,     // locks, pools, the allocator: skipped
     Client,    // client-only: skipped
     Undefined, // ownership not established: skipped and counted
 };
 
-// One factor of a length: a constant, or an unsigned sibling field of the record holding the pointer.
+// One factor of a length: a constant, a sibling field of the record holding the pointer, element
+// i of a sibling array (i the pointer's index in its own array), or a generated expression.
+enum LenTermKind : uint8_t {
+    kLenConst = 0,
+    kLenField = 1,
+    kLenIndexedField = 2,
+    kLenExpr = 3,
+};
+
 struct LenTerm {
-    uint8_t bField;
-    uint8_t nSize;
-    uint32_t nValue;  // the constant, or the field's offset
+    uint8_t bField;   // a LenTermKind
+    uint8_t nSize;    // the field's (or one element's) size
+    uint32_t nValue;  // the constant, the field's offset, or the expression's index
 };
 
 struct LenDesc {
@@ -62,6 +79,19 @@ struct FieldDesc {
     int16_t nRule;       // Union: the rule index, -1 for none
     int16_t nTxt;        // Txt: the first table of this row type, -1 for none
     LenDesc tLen;        // OwnArray
+    // A walked pointer whose pointee's record depends on a flag of the pointee: when
+    // (pointee[nPolyOffset] & nPolyMask) != 0 the pointee is a nPolyTarget, else a nTarget.
+    int16_t nPolyTarget;
+    uint32_t nPolyOffset;
+    uint8_t nPolySize;
+    uint32_t nPolyMask;
+    // An array of pointers of which only [nFirst, tLimit) hold pointers (tLimit unset: to nCount);
+    // the others are not read.
+    uint16_t nFirst;
+    LenDesc tLimit;
+    // OwnArray: the elements allocated when more than written (a capacity the game grows into);
+    // unset: tLen.
+    LenDesc tCap;
 };
 
 struct UnionCase {
@@ -112,7 +142,19 @@ struct Schema {
     bool (*pfnTxtRange)(uint32_t nTable, const void ** ppBase, uint32_t * pnCount);
     // The unit's (type, GUID).
     void (*pfnUnitKey)(const void * pUnit, uint32_t * pnType, uint32_t * pnGuid);
+    // A length expression of the schema (len=@...): nIndex is the pointer's index in its array,
+    // pOwner the record holding the pointer.
+    uint32_t (*pfnExpr)(uint32_t nExpr, uint32_t nIndex, const void * pOwner);
+    const char * const * pAssetKinds;  // the asset kinds, by FieldDesc::nTxt of an Asset pointer
+    uint32_t nAssetKinds;
 };
+
+// Asset pointers (Label::Asset), defined by the game side of the replay (ReplayGame.cpp): the key of
+// p in the shared data of its kind (false: not in it), and the address of a key in this process
+// (loading what it is in when it is not loaded yet; null: not found). bAcquire: the pointer is about
+// to be stored in a restored game, which will release it as its own (a reference count to take).
+bool AssetKey(const char * szKind, const void * p, std::string * psName, uint32_t * pnIndex, uint32_t * pnOffset);
+void * AssetFind(const char * szKind, const std::string & sName, uint32_t nIndex, uint32_t nOffset, bool bAcquire);
 
 const Schema & GeneratedSchema();
 
