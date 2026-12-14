@@ -20,19 +20,6 @@
 
 namespace D2Win::D2GFX {
 
-BOOL __stdcall UIInit() {
-    Src::D2WinFont::InitFontSystem();
-    Src::D2WinFont::SetAndReturnLastFont(1);
-    Src::D2WinList::LoadPentSpinCursor();
-    Src::D2Comp::LoadAllItemPalettes();
-    int32_t nMsgCount = 0x21;
-    pWndProcB = 0;
-    Forms::RegisterWindowHandlerArray(D2gfx::D2GFX::GetHwnd(), gaUIWindowHandlers, nMsgCount);
-    Src::D2WinPalette::LoadActPalette(0);
-    gpfnExitCallback = 0;
-    return 1;
-}
-
 // JMP thunk
 void __stdcall ClearCachesThunk() {
     ::D2gfx::D2GFX::ClearCaches();

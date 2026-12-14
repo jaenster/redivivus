@@ -412,8 +412,8 @@ set(D2_MODULE_D2Win_GENERATED ON)
 set(D2_MODULE_D2Win_DATA "Source/globals/D2Win.cpp")
 set(D2_MODULE_D2Win_UNIT_ORDER "original-address")
 set(D2_MODULE_D2Win_UNITS
-    Source/D2Win/D2GFX.cpp  # 004f8fe0, 2 runs
-    Source/D2Win/Src/D2WinMain.cpp  # 004f9140, 3 runs
+    Source/D2Win/D2GFX.cpp  # 004f9130, 1 run
+    Source/D2Win/Src/D2WinMain.cpp  # 004f9140, 2 runs
     Source/D2Win/Src/D2WinArchive.cpp  # 004fa9b0, 1 run
     Source/D2Win/Src/D2WinPalette.cpp  # 004fb010, 1 run
     Source/D2Win/Src/D2WinTextBox.cpp  # 004fb5a0, 1 run

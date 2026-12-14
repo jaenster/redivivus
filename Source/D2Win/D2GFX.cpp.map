@@ -4,31 +4,6 @@
   "file": "Source/D2Win/D2GFX.cpp",
   "functions": [
     {
-      "name": "UIInit",
-      "address": "004f8fe0",
-      "lines": [
-        {
-          "line": 1,
-          "address": "004f8fe0"
-        }
-      ],
-      "namespace": "D2Win::D2GFX",
-      "calledFunctions": [
-        "UIInit",
-        "InitFontSystem",
-        "SetAndReturnLastFont",
-        "LoadPentSpinCursor",
-        "LoadAllItemPalettes",
-        "GetHwnd",
-        "RegisterWindowHandlerArray",
-        "LoadActPalette"
-      ],
-      "usedTypes": [
-        "int32_t"
-      ],
-      "dh": "aa47b7fa"
-    },
-    {
       "name": "ClearCachesThunk",
       "address": "004f9130",
       "lines": [],

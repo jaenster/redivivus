@@ -293,6 +293,19 @@ int __stdcall InitSetWndProcBGlobalPointer(::WndProcB pWndProcB) {
     return 1;
 }
 
+BOOL __stdcall UIInit() {
+    Src::D2WinFont::InitFontSystem();
+    Src::D2WinFont::SetAndReturnLastFont(1);
+    Src::D2WinList::LoadPentSpinCursor();
+    Src::D2Comp::LoadAllItemPalettes();
+    int32_t nMsgCount = 0x21;
+    pWndProcB = 0;
+    Forms::RegisterWindowHandlerArray(D2gfx::D2GFX::GetHwnd(), gaUIWindowHandlers, nMsgCount);
+    Src::D2WinPalette::LoadActPalette(0);
+    gpfnExitCallback = 0;
+    return 1;
+}
+
 // 1.14d mac: 0004a317
 BOOL __stdcall ShutdownSpriteCacheAndWindow() {
     gbGfxWindowCreated = 0;
