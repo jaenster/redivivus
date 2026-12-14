@@ -1523,6 +1523,4 @@ void StaticInitGnUICtrlConfigScrollPosition() {
     gnUICtrlConfigScrollPosition = (WindowSizeY - 0x1a4) / 2 + 0x2f;
 }
 
-static void * keep_004a4aa0 = (0 ? (AreOtherControlConfigRegionsIdle(*(int32_t *)0), (void *)0) : (void *)0);
-
 }}} // namespace D2Client::UI::ui
