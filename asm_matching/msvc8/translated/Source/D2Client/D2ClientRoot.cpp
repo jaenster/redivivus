@@ -869,24 +869,6 @@ void __stdcall DrawWorldClearWarpFadeTimer() {
     gdwWarpFadeExpireTime = 0;
 }
 
-// 1.14d mac: 0012b5ca
-int __fastcall CUnitEventDispatchCallbacks(int nClientEvent, D2UnitStrc * pOwnerUnit, D2UnitStrc * pMissile, uint32_t dwParam4) {
-    if (!pOwnerUnit) {
-      return 0;
-    }
-
-    int32_t dwResult = 0;
-    D2CUnitEventStrc* pEvent = pOwnerUnit->uSideData.pClientSide.pCUnitEventList;
-    while (pEvent) {
-      D2CUnitEventStrc* pNextCallback = pEvent->pPrev;
-      if (pEvent->nClientEvent == nClientEvent) {
-        dwResult = pEvent->pfnCallback(nClientEvent, pOwnerUnit, pMissile, dwParam4, pEvent->dwEventData1, pEvent->dwEventData2);
-      }
-      pEvent = pNextCallback;
-    }
-    return dwResult;
-}
-
 // 1.14d mac: 0011ed04
 int32_t __fastcall UIGetDialogLineCount(int16_t nDialogId) {
     // Static local variables (originally global data)

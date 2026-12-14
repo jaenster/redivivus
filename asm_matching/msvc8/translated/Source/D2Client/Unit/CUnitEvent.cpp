@@ -103,3 +103,25 @@ void __fastcall RemoveByTypeAndState(D2UnitStrc * pUnit, int32_t nEventType, int
 }
 
 }}} // namespace D2Client::UNIT::CUnitEvent
+
+namespace D2Client {
+
+// 1.14d mac: 0012b5ca
+int __fastcall CUnitEventDispatchCallbacks(int nClientEvent, D2UnitStrc * pOwnerUnit, D2UnitStrc * pMissile, uint32_t dwParam4) {
+    if (!pOwnerUnit) {
+      return 0;
+    }
+
+    int32_t dwResult = 0;
+    D2CUnitEventStrc* pEvent = pOwnerUnit->uSideData.pClientSide.pCUnitEventList;
+    while (pEvent) {
+      D2CUnitEventStrc* pNextCallback = pEvent->pPrev;
+      if (pEvent->nClientEvent == nClientEvent) {
+        dwResult = pEvent->pfnCallback(nClientEvent, pOwnerUnit, pMissile, dwParam4, pEvent->dwEventData1, pEvent->dwEventData2);
+      }
+      pEvent = pNextCallback;
+    }
+    return dwResult;
+}
+
+} // namespace D2Client
