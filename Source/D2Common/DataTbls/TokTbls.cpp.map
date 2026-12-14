@@ -369,34 +369,6 @@
           "Stack[0x4]:4"
         ]
       ]
-    },
-    {
-      "name": "sGetTokenIndex",
-      "address": "0065c300",
-      "lines": [
-        {
-          "line": 1,
-          "address": "0065c300"
-        }
-      ],
-      "namespace": "D2Common::DATATBLS::TokTbls",
-      "calledFunctions": [
-        "sGetTokenIndex"
-      ],
-      "usedTypes": [
-        "int32_t"
-      ],
-      "dh": "29b59c2c",
-      "paramStorage": [
-        [
-          "nParam1",
-          "EAX:4"
-        ],
-        [
-          "nParam2",
-          "Stack[0x4]:4"
-        ]
-      ]
     }
   ]
 }

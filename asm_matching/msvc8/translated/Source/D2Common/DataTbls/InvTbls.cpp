@@ -130,9 +130,14 @@ static inline D2InventoryTxt * __stdcall InventoryGetLine(uint32_t nIndex) {
     return pTxtInventory + nIndex;
 }
 
+// The txt row of an inventory page in a screen mode: 16 pages per mode.
+static inline int32_t __stdcall sGetTokenIndex(int32_t nParam1, int32_t nParam2) {
+    return nParam1 * 0x10 + nParam2;
+}
+
 // 1.14d mac: 0014235a
 void __stdcall GetInvDimensions(int32_t neInventoryPage, int32_t nScreenMode, D2InventoryScreenCoordinates * pOutput) {
-    uint32_t nTxtIndex = nScreenMode * 0x10 + neInventoryPage;
+    uint32_t nTxtIndex = sGetTokenIndex(nScreenMode, neInventoryPage);
     D2InventoryTxt* pTxtEntry = InventoryGetLine(nTxtIndex);
     if (!pTxtEntry) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8c);
@@ -148,7 +153,7 @@ void __stdcall GetInvDimensions(int32_t neInventoryPage, int32_t nScreenMode, D2
 // Fills a D2GridScreenCoordinates struct with grid layout data for the given inventory page and screen mode. Indexes pTxtInventory by (nScreenMode*16 + eInventoryPage) and copies gridX/Y, pixel bounds (left/right/top/bottom), and cell size (width/height). Halts with an internal error if the table is null or index is out of range.
 // 1.14d mac: 00142413
 void __stdcall GetGridDimensions(int32_t neInventoryPage, int32_t nScreenMode, D2GridScreenCoordinates * pOutput) {
-    uint32_t nTxtIndex = nScreenMode * 0x10 + neInventoryPage;
+    uint32_t nTxtIndex = sGetTokenIndex(nScreenMode, neInventoryPage);
     D2InventoryTxt* pTxtEntry = InventoryGetLine(nTxtIndex);
     if (!pTxtEntry) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x97);
@@ -163,7 +168,7 @@ void __stdcall GetBodyDimensions(int32_t neInventoryPage, int32_t nScreenMode, D
     D2InventoryEntryStrc* pBodyEntry;
     uint8_t byHeight;
     uint16_t wPadCopy;
-    uint32_t nTxtIndex = nScreenMode * 0x10 + neInventoryPage;
+    uint32_t nTxtIndex = sGetTokenIndex(nScreenMode, neInventoryPage);
     D2InventoryTxt* pRow = InventoryGetLine(nTxtIndex);
     if (!pRow) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa3);
