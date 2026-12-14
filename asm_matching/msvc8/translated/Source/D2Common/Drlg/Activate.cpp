@@ -659,7 +659,6 @@ static void __stdcall sDrlgRoomSetArreatSummitColors(D2DrlgEnvironmentStrc * pAm
 
 namespace D2Common { namespace DUNGEON { namespace Dungeon {
 
-static void * keep_0061b1d0 = (0 ? (DrlgRoomExUnlinkFromStatusListInline(*(D2RoomExStrc * *)0), (void *)0) : (void *)0);
 static void * keep_0061b290 = (0 ? (sDrlgRoomExSetPriority0(*(D2RoomExStrc * *)0), (void *)0) : (void *)0);
 static void * keep_0061b2a0 = (0 ? (DrlgRoomExSetPriority1(*(D2RoomExStrc * *)0), (void *)0) : (void *)0);
 static void * keep_0061b2b0 = (0 ? (DrlgRoomExSetPriority3(*(D2RoomExStrc * *)0), (void *)0) : (void *)0);
