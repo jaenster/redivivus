@@ -1781,7 +1781,7 @@ void __stdcall ClickOnScreenSkillWindow(D2UIMouseMsgStrc * pMsg) {
             if (nClickY > nRowY - 0x30 && nClickY < nRowY) {
               const int32_t nColumnX = sGetSkillTreeColumnOffset(pSkillDesc->skillcolumn);
               if (nClickX > nColumnX && nClickX < nColumnX + 0x30 && gaSpellSelSkillTreeState[skillIdOfClass] == 1) {
-                // codegen-chosen: an unaffordable skill jumps to the shared release block
+                int bCanLearn = 1;
                 if (pSkillTxt->skpoints != -1) {
                   int32_t nSkillLevel = 0;
                   D2SkillStrc* pSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, eSkill, -1);
@@ -1790,11 +1790,11 @@ void __stdcall ClickOnScreenSkillWindow(D2UIMouseMsgStrc * pMsg) {
                   }
 
                   if (D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->skpoints, eSkill, nSkillLevel) > nNewSkills) {
-                    goto release_pressed_node;
+                    bCanLearn = 0;
                   }
                 }
 
-                {
+                if (bCanLearn) {
                   int32_t nSkillLevel = 0;
                   D2SkillStrc* pSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, eSkill, -1);
                   if (pSkill) {
@@ -1807,7 +1807,6 @@ void __stdcall ClickOnScreenSkillWindow(D2UIMouseMsgStrc * pMsg) {
                   }
                 }
 
-              release_pressed_node:
                 gaSpellSelSkillTreeState[skillIdOfClass] = 0;
                 gbSpellSelSkillTreeNodeHovered[skillIdOfClass] = 0;
                 pMsg->bHandled = 1;
