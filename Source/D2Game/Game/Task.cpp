@@ -50,10 +50,14 @@ BOOL __fastcall TaskIsListEmpty(D2LinkNodeStrc * pHead) {
 }
 
 // Returns the node before pHead (the list's last node), or NULL when the list is empty.
-// Unreferenced out-of-line copy at 005641f0; the queue readers expand it.
+// Out-of-line copy at 005641f0; the queue readers expand it.
 D2_INLINE D2LinkNodeStrc * __fastcall LinkListGetLast(D2LinkNodeStrc * pHead) {
     D2LinkNodeStrc* pLast = pHead->pPrev;
-    return pLast != pHead ? pLast : nullptr;
+    if (pLast != pHead) {
+      return pLast;
+    }
+
+    return nullptr;
 }
 
 // Returns the node after pHead (the list's first node), or NULL when the list is empty.
@@ -552,10 +556,8 @@ int32_t __fastcall DequeueReadyTask(uint32_t nSlotToken, D2TaskNodeStrc * * ppTa
       return nResult;
     }
 
-    // codegen-chosen: the list head held in a local
-    PD2TaskNodeLink const pListHead = &pQueueSlot->sTaskList;
-    PD2TaskNodeLink pReadyTask = pListHead->pPrev;
-    if (pReadyTask != pListHead && pReadyTask) {
+    PD2TaskNodeLink pReadyTask = LinkListGetLast(&pQueueSlot->sTaskList);
+    if (pReadyTask) {
       D2TaskNodeStrc* pTask = (D2TaskNodeStrc*)((char*)pReadyTask - offsetof(D2TaskNodeStrc, sLink));
       uint32_t nNow = GetTimestamp();
       nResult = pTask->dwTimestamp - nNow;
@@ -577,10 +579,8 @@ int __fastcall GetTimeUntilNextTask(uint32_t nQueueSlot) {
       return nTimeDelta;
     }
 
-    // codegen-chosen: the list head held in a local
-    PD2TaskNodeLink const pListHead = &pTaskSlot->sTaskList;
-    PD2TaskNodeLink pFirstTask = pListHead->pPrev;
-    if (pFirstTask != pListHead && pFirstTask) {
+    PD2TaskNodeLink pFirstTask = LinkListGetLast(&pTaskSlot->sTaskList);
+    if (pFirstTask) {
       uint32_t nNow = GetTimestamp();
       nTimeDelta = ((D2TaskNodeStrc*)((char*)pFirstTask - offsetof(D2TaskNodeStrc, sLink)))->dwTimestamp - nNow;
     }
@@ -632,7 +632,6 @@ void StaticFiniTaskQueueCriticalSections() {
 }
 #endif
 
-static void * keep_005641f0 = (0 ? (LinkListGetLast(*(D2LinkNodeStrc * *)0), (void *)0) : (void *)0);
 static void * keep_00564200 = (0 ? (LinkListGetFirst(*(D2LinkNodeStrc * *)0), (void *)0) : (void *)0);
 static void * keep_00564390 = (0 ? (EnterQueueCriticalSection(*(uint32_t *)0), (void *)0) : (void *)0);
 static void * keep_005643c0 = (0 ? (LeaveQueueCriticalSection(*(D2TaskQueueSlotStrc * *)0), (void *)0) : (void *)0);
