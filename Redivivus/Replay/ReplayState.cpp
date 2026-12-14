@@ -476,8 +476,10 @@ private:
             for (uint32_t i = 0; i < f.nCount; i++) {
                 const uintptr_t q = ReadPtr(p + (uintptr_t)i * f.nElemSize);
                 if (i < f.nFirst || i >= nEndAt) {
-                    // Not a pointer the game keeps there (never written): only whether it is null.
-                    Put8(a, q ? 5 : 0);
+                    // Not a slot the game keeps a pointer in (never written, whatever the memory
+                    // held before): not state, written as null. Logs that wrote 5 for a slot
+                    // holding something are read alike: the compare skips these slots.
+                    Put8(a, 0);
                     continue;
                 }
                 EncodeRef(f, q, a);
@@ -757,7 +759,10 @@ private:
             }
             return true;
         case FieldKind::Func:
-        case FieldKind::Pointer:
+        case FieldKind::Pointer: {
+            // Slots outside [nFirst, limit) are no state (ReplayState.h, the writing of a pointer
+            // array with first= / limit=), whatever a log holds there.
+            const uint32_t nEndAt = f.eKind == FieldKind::Pointer ? Limit(S, f, nOwner) : f.nCount;
             for (uint32_t i = 0; i < f.nCount; i++) {
                 if (m_nRecAt >= m_nRecEnd || m_nLiveAt >= m_nLiveEnd) {
                     return false;
@@ -768,6 +773,11 @@ private:
                 if (m_nRecAt + na > m_nRecEnd || m_nLiveAt + nb > m_nLiveEnd) {
                     return false;
                 }
+                if (f.eKind == FieldKind::Pointer && (i < f.nFirst || i >= nEndAt)) {
+                    m_nRecAt += na;
+                    m_nLiveAt += nb;
+                    continue;
+                }
                 if (na != nb || memcmp(a, b, na) != 0) {
                     Shape(sField + Index(f, i), FormatRef(S, a), FormatRef(S, b));
                 }
@@ -775,6 +785,7 @@ private:
                 m_nLiveAt += nb;
             }
             return true;
+        }
         }
         return true;
     }

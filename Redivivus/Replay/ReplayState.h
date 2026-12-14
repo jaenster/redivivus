@@ -24,7 +24,9 @@
 //   5 unresolved: points at nothing the walk found and no table, or a function the host does not
 //     know (no value written)
 //   6 asset: u16 kind, u16 name length, name, u32 index, u32 byte offset (ReplaySchema.h AssetKey)
-// A union writes one byte first: the member index the rule picked, 0xFE for none, 0xFF for raw
+// A slot of a pointer array outside its first= / limit= range is no state and writes 0 (logs
+// written before that wrote 5 when the slot held something; readers treat either as null). A
+// union writes one byte first: the member index the rule picked, 0xFE for none, 0xFF for raw
 // bytes. Skipped fields write nothing.
 #pragma once
 

@@ -149,7 +149,10 @@ private:
             }
             return true;
         case FieldKind::Func:
-        case FieldKind::Pointer:
+        case FieldKind::Pointer: {
+            // Slots outside [nFirst, limit) hold no state: null, whatever a log wrote there. The
+            // limit is read now, from what is restored so far (txt counts, earlier fields).
+            const uint32_t nEndAt = f.eKind == FieldKind::Pointer ? Limit(S, f, nOwner) : f.nCount;
             for (uint32_t i = 0; i < f.nCount; i++) {
                 if (!Take(1, &b)) {
                     return false;
@@ -175,7 +178,7 @@ private:
                     return false;
                 }
                 const uintptr_t at = p + (uintptr_t)i * f.nElemSize;
-                if (*pTag == 0) {
+                if (*pTag == 0 || (f.eKind == FieldKind::Pointer && (i < f.nFirst || i >= nEndAt))) {
                     PutPtr(at, 0);
                     continue;
                 }
@@ -187,6 +190,7 @@ private:
                 aPending.push_back(Pending{at, m_nId, &f, pTag});
             }
             return true;
+        }
         }
         return true;
     }
