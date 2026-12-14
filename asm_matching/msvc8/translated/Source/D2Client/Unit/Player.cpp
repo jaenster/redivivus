@@ -556,19 +556,11 @@ static uint32_t __stdcall sCheckSkillUsability(D2SkillStrc * * ppSkill, int * pn
     return 0;
 }
 
-// The skill check over an under-mouse record. Its callers expand it; the original also keeps an
-// uncalled copy, which VC8 gives the original's register convention only as a file-local function
-// it sees called, so that copy exists for VC8 with a keeper that calls it.
-// codegen-chosen: file-local under VC8 with an added caller
-#if defined(_MSC_VER) && _MSC_VER < 1800
-static __declspec(noinline) uint32_t __stdcall CheckUnderMouseSkill(D2UnderMouseStrc * pUnderMouse, int * pnUsabilityCode) {
+// The skill check over an under-mouse record. Its callers expand it, and the original keeps
+// the out-of-line copy too.
+static inline uint32_t __stdcall CheckUnderMouseSkill(D2UnderMouseStrc * pUnderMouse, int * pnUsabilityCode) {
     return sCheckSkillUsability(&pUnderMouse->pSkill, pnUsabilityCode, pUnderMouse->pPlayer);
 }
-
-void __fastcall PLAYER_KeepCheckUnderMouseSkill(D2UnderMouseStrc * pUnderMouse, int * pnUsabilityCode) {
-    CheckUnderMouseSkill(pUnderMouse, pnUsabilityCode);
-}
-#endif
 
 // Extern entry for hand-written callers: sCheckSkillUsability itself keeps its unit's linkage.
 uint32_t __stdcall PLAYER_CheckSkillUsability_Extern(int * pnUsabilityCode, D2UnitStrc * pUnit, D2SkillStrc * * ppSkill) {
@@ -1009,7 +1001,7 @@ static int sExecuteSkillWithAura(D2UnderMouseStrc * pUnderMouse, eD2UnitType eTa
 // 1.14d mac: 00123acd
 static void __stdcall sExecuteSkillAtUnit(eD2UnitType eTargetUnitType, int32_t nTargetGUID, D2UnderMouseStrc * pUnderMouse) {
     D2SkillStrc** ppSkill = &pUnderMouse->pSkill;
-    uint32_t bUsable = sCheckSkillUsability(ppSkill, nullptr, pUnderMouse->pPlayer);
+    uint32_t bUsable = CheckUnderMouseSkill(pUnderMouse, nullptr);
     if (!bUsable) {
       return;
     }
@@ -1474,7 +1466,7 @@ cast_or_move_to_point:
       const uint32_t bNoTarget = dwFlags & 0x20;
       if (bNoTarget || ((dwFlags & 2) && nWeaponClass != 1)) {
         int nUseState = 0;
-        if (!sCheckSkillUsability(ppSkill, &nUseState, pUnderMouse->pPlayer)) {
+        if (!CheckUnderMouseSkill(pUnderMouse, &nUseState)) {
           return;
         }
         D2SkillStrc* pSkill = *ppSkill;
@@ -1520,7 +1512,7 @@ use_on_target_unit:
         if (pSkill) {
           D2SkillsTxt* pSkillsTxt2 = D2Common::Skills::GetSkillsTxt(pSkill);
           if (pSkillsTxt2 && (pSkillsTxt2->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[3])) {
-            if (!sCheckSkillUsability(ppSkill, nullptr, pUnderMouse->pPlayer)) {
+            if (!CheckUnderMouseSkill(pUnderMouse, nullptr)) {
               return;
             }
             sExecuteModeBasedAction(1, pUnderMouse);
@@ -1564,7 +1556,7 @@ use_on_target_unit:
         }
 
         if (dwFlags & 0x20) {
-          if (!sCheckSkillUsability(ppSkill, nullptr, pUnderMouse->pPlayer)) {
+          if (!CheckUnderMouseSkill(pUnderMouse, nullptr)) {
             return;
           }
           sExecuteModeBasedAction(0, pUnderMouse);
