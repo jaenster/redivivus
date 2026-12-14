@@ -2386,6 +2386,18 @@ BOOL __stdcall ChatDlgDestroyFormsAndJoinGame(D2ControlMsg * pControlMsg) {
     return 1;
 }
 
+// OnPress of the chat-lobby CREATE button gpCtlLobbyCreateButton (gaPredefinedForms_b[6], string 0x14c0): destroys the lobby side forms, opens the create-game dialog (OpenCreateGameDialog) and releases the CHANNEL, JOIN and LADDER buttons; returns 1.
+// Provenance: asm 004467d0; fpOnPressCallback of record 0070cf70.
+// 1.14d mac: 002daabf
+BOOL __stdcall ChatDlgDestroyFormsAndOpenCreateGameDialog(D2ControlMsg * pControlMsg) {
+    ChatDlg::FreeAllForms();
+    OOGUtilities::OpenCreateGameDialog();
+    D2Win::Src::D2WinButton::SetPressed(gpLobbyForm0.pCtlLobbyChannelButton, 0);
+    D2Win::Src::D2WinButton::SetPressed(gpLobbyForm0.pCtlLobbyJoinButton, 0);
+    D2Win::Src::D2WinButton::SetPressed(gpLobbyForm0.pCtlLobbyLadderButton, 0);
+    return 1;
+}
+
 } // namespace D2Multi
 
 namespace D2Multi::OOGUtilities {

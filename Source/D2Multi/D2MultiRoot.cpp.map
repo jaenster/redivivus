@@ -4,33 +4,6 @@
   "file": "Source/D2Multi/D2MultiRoot.cpp",
   "functions": [
     {
-      "name": "ChatDlgDestroyFormsAndOpenCreateGameDialog",
-      "address": "004467d0",
-      "lines": [
-        {
-          "line": 1,
-          "address": "004467d0"
-        }
-      ],
-      "namespace": "D2Multi",
-      "calledFunctions": [
-        "ChatDlgDestroyFormsAndOpenCreateGameDialog",
-        "FreeAllForms",
-        "OpenCreateGameDialog",
-        "SetPressed"
-      ],
-      "usedTypes": [
-        "D2ControlMsg"
-      ],
-      "dh": "b9eebb26",
-      "paramStorage": [
-        [
-          "pControlMsg",
-          "Stack[0x4]:4"
-        ]
-      ]
-    },
-    {
       "name": "ChatDlgOpenChatCommandsDialogRestoreFocus",
       "address": "00446950",
       "lines": [
