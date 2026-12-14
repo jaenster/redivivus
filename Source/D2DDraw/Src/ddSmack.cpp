@@ -22,6 +22,8 @@
 #include "Source/D2Client/UI/Help.data.h"
 #include "Source/D2DDraw/Renderer/DirectDraw.data.h"
 
+static_assert(sizeof(void*) != 4 || sizeof(DDSURFACEDESC) == 0x6c, "DDSURFACEDESC: dwSize and the clear after it must be the 0x6c bytes 1.14d uses");
+
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
 #ifndef D2_FREE_AT
@@ -35,6 +37,11 @@
 uint8_t gaSmackerPaletteRemap[256] = {}; D2_GLOBAL_GUARD(gaSmackerPaletteRemap, "gaSmackerPaletteRemap");
 static void * gpSmackerImageBuffer = 0; D2_STATIC_GUARD(gpSmackerImageBuffer, "gpSmackerImageBuffer");
 uint32_t gbSmackerPaletteDirty = 0; D2_GLOBAL_GUARD(gbSmackerPaletteDirty, "gbSmackerPaletteDirty");
+static uint32_t gnBinkDDrawYOffset = 0; D2_STATIC_GUARD(gnBinkDDrawYOffset, "gnBinkDDrawYOffset");
+static uint32_t gnBinkDDrawXOffset = 0; D2_STATIC_GUARD(gnBinkDDrawXOffset, "gnBinkDDrawXOffset");
+static BINK * gpBinkVideoDirectDraw = 0; D2_STATIC_GUARD(gpBinkVideoDirectDraw, "gpBinkVideoDirectDraw");
+static uint32_t gnBinkDDrawSurfaceType = 0; D2_STATIC_GUARD(gnBinkDDrawSurfaceType, "gnBinkDDrawSurfaceType");
+static uint32_t g_bBinkDDrawVideoQuitRequested = 0; D2_STATIC_GUARD(g_bBinkDDrawVideoQuitRequested, "g_bBinkDDrawVideoQuitRequested");
 
 namespace D2DDraw::Renderer::DirectDraw {
 
@@ -189,6 +196,150 @@ void __fastcall PlayerSmacker(D2SmackerContextStrc * pContext) {
         return;
       }
     }
+}
+
+void __stdcall BinkDrawVideoFrame() {
+    DDSURFACEDESC nDDSurfDescSize;
+    if (!gnGlideWindowHandle) {
+      return;
+    }
+
+    BinkDoFrame(gpBinkVideoDirectDraw);
+    if (!RENDERER_SelectedRendererCore) {
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x42);
+      exit(-1);
+    }
+
+    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&RENDERER_SelectedRendererCore->sLock);
+    nDDSurfDescSize.dwSize = sizeof(nDDSurfDescSize);
+    memset(&nDDSurfDescSize.dwFlags, 0, sizeof(nDDSurfDescSize) - sizeof(nDDSurfDescSize.dwSize));
+    HRESULT hLockResult = gpDDrawPrimarySurface->Lock(nullptr, &nDDSurfDescSize, 0x21, (HANDLE)0x0);
+    if (!hLockResult) {
+      BinkCopyToBuffer(gpBinkVideoDirectDraw, nDDSurfDescSize.lpSurface, nDDSurfDescSize.lPitch, gpBinkVideoDirectDraw->Height, gnBinkDDrawXOffset, gnBinkDDrawYOffset, gnBinkDDrawSurfaceType);
+      gpDDrawPrimarySurface->Unlock((LPVOID)0x0);
+    }
+
+    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&RENDERER_SelectedRendererCore->sLock);
+    if (gpBinkVideoDirectDraw->FrameNum == gpBinkVideoDirectDraw->Frames) {
+      g_bBinkDDrawVideoQuitRequested = 1;
+      return;
+    }
+
+    BinkNextFrame(gpBinkVideoDirectDraw);
+}
+
+void __fastcall BinkPlayVideoFile(char * szFileName, int32_t nParam, fnBinkFrameCallback pfnFrameCallback) {
+    // Static local variables (originally global data)
+    static uint32_t gbBinkDDrawVideoExitRequested; D2_STATIC_GUARD_BSS(gbBinkDDrawVideoExitRequested, "D2DDraw::Renderer::DirectDraw::BinkPlayVideoFile::gbBinkDDrawVideoExitRequested");
+    static unsigned int gdwBinkVideoLastClickTick; D2_STATIC_GUARD_BSS(gdwBinkVideoLastClickTick, "D2DDraw::Renderer::DirectDraw::BinkPlayVideoFile::gdwBinkVideoLastClickTick");
+
+    uint32_t nOpenFlags;
+    tagMSG msgPeek;
+    HANDLE pFileHandle;
+    int bClickedToSkip;
+    bClickedToSkip = 0;
+    g_bBinkDDrawVideoQuitRequested = 0;
+    if (!(!gpBinkVideoDirectDraw && !gnRenderState)) {
+      return;
+    }
+
+    gnBinkDDrawSurfaceType = BinkDDSurfaceType(gpDDrawPrimarySurface);
+    BinkSetSoundSystem(BinkOpenDirectSound, 0);
+    uint32_t nFileOpenMode;
+    nFileOpenMode = 4;
+    BOOL bDirectCommand;
+    bDirectCommand = Fog::Source::SFile::GetUseDirectCommand();
+    if (bDirectCommand) {
+      nFileOpenMode = 5;
+    }
+
+    Storm::Source::SFile::SFileOpenFileEx(nullptr, szFileName, nFileOpenMode, &pFileHandle);
+    if (pFileHandle) {
+      DWORD dwEndTick;
+      nOpenFlags = 0x800000;
+      switch (nParam) {
+        case 1:
+          {
+            nOpenFlags = 0x30800000;
+            break;
+          }
+        case 2:
+          {
+            nOpenFlags = 0x10800000;
+            break;
+          }
+        case 3:
+          {
+            nOpenFlags = 0x40800000;
+            break;
+          }
+      }
+
+      gpBinkVideoDirectDraw = (BINK*)BinkOpen(pFileHandle, nOpenFlags);
+      if (!gpBinkVideoDirectDraw) {
+        /* HANDLE hObject for CloseHandle */ CloseHandle(pFileHandle);
+      } else {
+        gnBinkDDrawXOffset = RENDERER_nWindowWidth - gpBinkVideoDirectDraw->Width >> 1;
+        if (gnBinkDDrawXOffset & 3) {
+          gnBinkDDrawXOffset = (gnBinkDDrawXOffset | 3) + 1;
+        }
+
+        gnBinkDDrawYOffset = RENDERER_nWindowHeight - gpBinkVideoDirectDraw->Height >> 1;
+        dwEndTick = GetTickCount() + 500;
+        while ((!g_bBinkDDrawVideoQuitRequested || GetTickCount() < dwEndTick) && !gnRenderState) {
+          if (pfnFrameCallback) {
+            (*pfnFrameCallback)();
+          }
+          if (bClickedToSkip) {
+            break;
+          }
+
+          /* UINT wRemoveMsg for PeekMessageA */ /* UINT wMsgFilterMax for PeekMessageA */ /* UINT wMsgFilterMin for PeekMessageA */ /* HWND hWnd for PeekMessageA */ /* LPMSG lpMsg for PeekMessageA */ if (PeekMessageA(&msgPeek, (HWND)0x0, 0, 0, 1)) {
+            switch (msgPeek.message) {
+              case 0x12:
+                g_bBinkDDrawVideoQuitRequested = 1;
+                gbBinkDDrawVideoExitRequested = 1;
+                break;
+              case 0x102:
+              case 0x201:
+              case 0x204:
+              case 0x207:
+                bClickedToSkip = 1;
+                gdwBinkVideoLastClickTick = GetTickCount();
+                break;
+            }
+
+            /* MSG * lpMsg for TranslateMessage */ TranslateMessage(&msgPeek);
+            /* MSG * lpMsg for DispatchMessageA */ DispatchMessageA(&msgPeek);
+          } else {
+            if (!BinkWait(gpBinkVideoDirectDraw)) {
+              BinkDrawVideoFrame();
+            } else {
+              /* DWORD dwMilliseconds for Sleep */ Sleep(1);
+            }
+          }
+        }
+
+        if (gpBinkVideoDirectDraw) {
+          D2Sound::Src::D2SoundSmp::SetGlobalVolume(0);
+          BinkClose(gpBinkVideoDirectDraw);
+          /* HANDLE hObject for CloseHandle */ CloseHandle(pFileHandle);
+          D2Sound::Src::D2SoundSmp::SetGlobalVolume(0xff);
+          gpBinkVideoDirectDraw = 0;
+        }
+        if (!gbBinkDDrawVideoExitRequested) {
+          return;
+        }
+
+        exit(-1);
+      }
+    }
+    if (!gpBinkVideoDirectDraw) {
+      return;
+    }
+
+    BinkClose(gpBinkVideoDirectDraw);
+    gpBinkVideoDirectDraw = 0;
 }
 
 } // namespace D2DDraw::Renderer::DirectDraw
