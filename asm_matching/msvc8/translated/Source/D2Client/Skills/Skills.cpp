@@ -845,22 +845,6 @@ uint32_t __fastcall GetTargetTypeForSkill(D2UnitStrc * pUnit, D2UnitStrc * pTarg
     return (uint32_t)(bInSameParty != 0);
 }
 
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_2(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlags >> 2 & 1;
-}
-
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_3(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlags >> 3 & 1;
-}
-
 using ::D2Common::Units::GetTypeInline;
 
 using ::D2Common::Units::GetGUIDInline;
@@ -971,7 +955,7 @@ uint32_t __fastcall CheckTarget(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, uint32_
       break;
     }
 
-    if ((!(nTargetFlags & 0x80) || FlagBit_D2UnitStrc_eUnitFlags_2(pUnit2)) && (!(nTargetFlags & 0x400) || FlagBit_D2UnitStrc_eUnitFlags_3(pUnit2))) {
+    if ((!(nTargetFlags & 0x80) || D2Common::Units::CheckFlags(pUnit2, UNITFLAG_CANBEATTACKED)) && (!(nTargetFlags & 0x400) || D2Common::Units::CheckFlags(pUnit2, UNITFLAG_ISVALIDTARGET))) {
       D2RoomStrc* pCasterRoom;
       if (nTargetFlags & 0x100) {
         pCasterRoom = D2Common::Units::UnitGetRoom(pUnit2);
