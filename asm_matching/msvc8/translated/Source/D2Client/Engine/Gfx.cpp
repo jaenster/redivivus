@@ -2715,18 +2715,10 @@ static BOOL __stdcall sDrawUnitComponents(int32_t nWorldX, uint32_t nLightColor,
     return 1;
 }
 
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_5(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlags >> 5 & 1;
-}
-
 // @sourcefile .\ENGINE\Gfx.cpp
 // 1.14d mac: 0006530e
 BOOL __fastcall DrawUnitShadow(D2UnitStrc * pUnit) {
-    if (FlagBit_D2UnitStrc_eUnitFlags_5(pUnit) || D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_invis)) {
+    if (D2Common::Units::CheckFlags(pUnit, UNITFLAG_DRAWSHADOW) || D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_invis)) {
       return 0;
     }
 
