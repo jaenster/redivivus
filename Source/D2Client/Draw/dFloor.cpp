@@ -44,7 +44,7 @@ BOOL __stdcall DrawShouldDrawEdges(int32_t nParam) {
 // TRUE when left <= nX < right and top <= nY < bottom; halts (dFloor.cpp line 118, ptRect) on a NULL rect.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 // 1.14d mac: 0005fdfe
-static BOOL __stdcall DfloorIsPointInRect(RECT * pRect, int nX, int nY) {
+static inline BOOL __stdcall DfloorIsPointInRect(RECT * pRect, int nX, int nY) {
     if (!pRect) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x76);
       exit(-1);
@@ -55,8 +55,6 @@ static BOOL __stdcall DfloorIsPointInRect(RECT * pRect, int nX, int nY) {
 
     return 0;
 }
-
-static void * keep_004dde40 = (0 ? (DfloorIsPointInRect(*(RECT * *)0, *(int *)0, *(int *)0), (void *)0) : (void *)0);
 
 } // namespace D2Client
 
@@ -290,12 +288,7 @@ void __thiscall DrawFloorTile(D2DrawFloorStrc * pFloor, D2DrlgTileDataStrc * pTi
       return;
     }
 
-    RECT* pExtendedView = &pFloor->pGameView->rcExtendedView;
-    if (!pExtendedView) {
-      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x76);
-      exit(-1);
-    }
-    if (nScreenX < pExtendedView->left || nScreenX >= pExtendedView->right || nScreenY < pExtendedView->top || nScreenY >= pExtendedView->bottom) {
+    if (!DfloorIsPointInRect(&pFloor->pGameView->rcExtendedView, nScreenX, nScreenY)) {
       return;
     }
 
