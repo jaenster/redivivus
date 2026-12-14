@@ -745,19 +745,19 @@ struct CelSlotListStorage {
 typedef TSExplicitList<::CELLIST, -572662307> CelSlotList;
 
 // The link's next element, or 0 at the end.
-static D2_FORCEINLINE intptr_t CelSlotLinkNext(TSLink<::CELLIST>* pLink) {
+static inline intptr_t CelSlotLinkNext(TSLink<::CELLIST>* pLink) {
     const intptr_t nNext = pLink->m_next <= 0 ? 0 : pLink->m_next;
     return nNext;
 }
 
 // The list's first node, or 0 when it is empty.
-static D2_FORCEINLINE intptr_t CelSlotListHead(CelSlotList* pList) {
+static inline intptr_t CelSlotListHead(CelSlotList* pList) {
     return CelSlotLinkNext(&pList->m_terminator);
 }
 
 // Links nNode at the tail of pList: takes it out of whatever list holds it, then puts it before the terminator.
-// codegen-chosen: forced inline, GrowListArray expands it at both call sites
-static D2_FORCEINLINE void CelSlotListLinkToTail(CelSlotList* pList, intptr_t nNode) {
+// codegen-chosen: inline, GrowListArray expands it at both call sites
+static inline void CelSlotListLinkToTail(CelSlotList* pList, intptr_t nNode) {
     TSLink<::CELLIST>* pLink = (TSLink<::CELLIST>*)(nNode + pList->m_linkoffset);
     pLink->Unlink();
     TSLink<::CELLIST>* pPrevLink = pList->m_terminator.m_prevlink;
