@@ -3788,7 +3788,7 @@ D2MPQFileStrc * * __fastcall AllocFileRecord4(int * * ppArchive, int, int32_t nI
 }
 
 // Drops one reference on an MPQ file record (ESI); at zero frees it. Nothing in 1.14d calls it.
-static void ReleaseFileRecord(D2MPQFileStrc * pFile) {
+static inline void ReleaseFileRecord(D2MPQFileStrc * pFile) {
     if (pFile && !--pFile->nRefCount) {
       FreeFileRecord(pFile);
       SMem::SMemFree(pFile, "delete", -1, 0);
@@ -3912,11 +3912,7 @@ int32_t __stdcall SFileOpenFile(char * szFilename, D2MPQFileStrc * * ppFile) {
 // Provenance: 004199ca..00419a34 field accesses on the 0x50-byte stream record.
 // Name from the PowerPC 1.13c Storm traceback table (AUDIOSTREAM::~AUDIOSTREAM @1001d280).
 AUDIOSTREAM::~AUDIOSTREAM() {
-    D2MPQFileStrc* pFile = pMpqFile;
-    if (pFile && !--pFile->nRefCount) {
-      Storm::Source::SFile::FreeFileRecord(pFile);
-      Storm::Source::SMem::SMemFree(pFile, "delete", -1, 0);
-    }
+    Storm::Source::SFile::ReleaseFileRecord(pMpqFile);
     if (pStream && bAllocatedStream) {
       pStream->Release();
     }
@@ -4155,11 +4151,7 @@ BOOL __stdcall SFileDdaDestroy() {
 
 // The async request's destructor: drops its references to its file record (+0xc) and parent audio stream (+0x30), freeing either at zero; its TSLinkedNode base then unlinks it from its list. Provenance: 1.14d asm 0041a04a/0041a077.
 REQUEST::~REQUEST() {
-    D2MPQFileStrc* pRequestFile = pFile;
-    if (pRequestFile && !--pRequestFile->nRefCount) {
-      Storm::Source::SFile::FreeFileRecord(pRequestFile);
-      Storm::Source::SMem::SMemFree(pRequestFile, "delete", -1, 0);
-    }
+    Storm::Source::SFile::ReleaseFileRecord(pFile);
 
     AUDIOSTREAM* pStream = pParentStream;
     if (pStream && !--pStream->nRefCount) {
@@ -5352,7 +5344,6 @@ void StaticFiniGSFileStreamRecordList() {
 static void * keep_00419bd0 = (0 ? (ReleaseAudioStream(*(D2StormAudioStreamRec * *)0), (void *)0) : (void *)0);
 static void * keep_00415740 = (0 ? (AddRefFileRecord(*(D2MPQFileStrc * *)0), (void *)0) : (void *)0);
 static void * keep_00415750 = (0 ? (AddRefAudioStream(*(D2StormAudioStreamRec * *)0), (void *)0) : (void *)0);
-static void * keep_00419760 = (0 ? (ReleaseFileRecord(*(D2MPQFileStrc * *)0), (void *)0) : (void *)0);
 static void * keep_00417ee0 = (0 ? (Unknown7(*(uint32_t * *)0), (void *)0) : (void *)0);
 
 }}} // namespace Storm::Source::SFile
