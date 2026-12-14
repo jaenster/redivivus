@@ -17,6 +17,22 @@
 #endif
 
 
+namespace D2CMP::SRC::CelCmp {
+
+void __fastcall ApplyColorKeyToAllPixels(void * pFrameData, pfnTilecmpPixelCallback pfnPixelCallback, uint32_t dwColorKey) {
+    uint32_t dwColorKeyRGB = (((uint8_t)(dwColorKey >> 0x10) << 8) + (uint8_t)(dwColorKey >> 8) << 8) + (uint8_t)dwColorKey;
+    uint8_t* pPixel = (uint8_t*)pFrameData + sizeof(DC6Block);
+    for (dwColorKey = 0; dwColorKey < (uint32_t)(((DC6Block*)pFrameData)->nWidth * ((DC6Block*)pFrameData)->nHeight); dwColorKey++) {
+      uint32_t dwPixelRGB = ((pPixel[2] << 8) + pPixel[1] << 8) + pPixel[0];
+      pPixel += 3;
+      if (dwPixelRGB != dwColorKeyRGB) {
+        (*pfnPixelCallback)(dwPixelRGB);
+      }
+    }
+}
+
+} // namespace D2CMP::SRC::CelCmp
+
 namespace D2CMP::SRC::Raw {
 
 void __fastcall CreateCelFrames(::CELLIST * pRawFile, DC6 * pCelFile) {
