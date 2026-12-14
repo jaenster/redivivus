@@ -5362,8 +5362,9 @@ int __stdcall CheckCharacterName(::D2WinEditBox * pEditBox, int nTextLen, char *
     return 0;
 }
 
-// Counts the '-' and '_' separators in the first nLength characters of a character name. Unreferenced in 1.14d.
-static int32_t CountNameSeparators(const char * szName, int32_t nLength) {
+// Counts the '-' and '_' separators in the first nLength characters of a character name.
+// 00430600 is the out-of-line copy, with no callers; CheckCharacterNameCallback expands it.
+static inline int32_t CountNameSeparators(const char * szName, int32_t nLength) {
     int32_t nCount = 0;
     for (int32_t i = 0; i < nLength; i++) {
       if (szName[i] == '-' || szName[i] == '_') {
@@ -5377,8 +5378,6 @@ static int32_t CountNameSeparators(const char * szName, int32_t nLength) {
 // Validates complete character name and shows/hides submit button. Retrieves name from gpaCharNameBuffers text input, checks: length 2-15, no leading/trailing '-' or '_', at most 1 special char ('-' or '_') total. Sets bCharacterCreationInProgress control visibility based on validation result (1=valid, 0=invalid).
 // 1.14d mac: 002c77c8
 void __stdcall CheckCharacterNameCallback() {
-    int nCharIndex;
-    int nSpecialCharCount;
     char szNameBuffer[32];
     uint16_t* wszString;
     wszString = D2Win::Src::D2WinEditBox::FormsTextInputGetValue(&gpaCharNameBuffers->sControl);
@@ -5389,28 +5388,12 @@ void __stdcall CheckCharacterNameCallback() {
       nNameLength = D2Lang::Unicode::UNISYS::strlen(wszString);
       D2Lang::WideCharToUTF8(szNameBuffer, (const UnicodeChar*)wszString, 0x20);
       if (nNameLength >= 0x2 && nNameLength <= 0xf && szNameBuffer[nNameLength - 1] != '_' && szNameBuffer[0] != '_' && szNameBuffer[nNameLength - 1] != '-' && szNameBuffer[0] != '-') {
-        nSpecialCharCount = 0;
-        nCharIndex = 0;
-        if (nNameLength > 0) {
-          bIsValid = 0;
-          do {
-            if (szNameBuffer[nCharIndex] == '-' || szNameBuffer[nCharIndex] == '_') {
-              nSpecialCharCount++;
-            }
-
-            nCharIndex++;
-          } while (nCharIndex < nNameLength);
-
-          if (nSpecialCharCount >= 2) {
-            goto apply_validity;
-          }
+        if (CountNameSeparators(szNameBuffer, nNameLength) < 2) {
+          bIsValid = 1;
         }
-
-        bIsValid = 1;
       }
     }
 
-    apply_validity:
     D2Win::Src::D2WinMain::SetControlVisible(bCharacterCreationInProgress, bIsValid);
 }
 
@@ -9658,7 +9641,6 @@ int __stdcall PollBNConnectionPump(int nFrameIndex) {
     return 1;
 }
 
-static void * keep_00430600 = (0 ? (CountNameSeparators(*(const char * *)0, *(int32_t *)0), (void *)0) : (void *)0);
 static void * keep_004313a0 = (0 ? (GetCinematicsLevel(*(uint8_t *)0), (void *)0) : (void *)0);
 static void * keep_004379c0 = (0 ? (GetTime32(*(__time32_t * *)0), (void *)0) : (void *)0);
 
