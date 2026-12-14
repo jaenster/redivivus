@@ -239,7 +239,6 @@ void __fastcall ToggleHasPortalFlag(struct D2RoomExStrc * pRoomEx, BOOL bReset);
 char __fastcall Get0x44FromRoomEx(struct D2RoomExStrc * pRoomEx);
 // Conditionally demotes a RoomEx to priority 2 if tile data (flag 0x1000000) and presets (type 2 + flag 0x2000000) are already initialized, and current priority is above 2. Then activates if init ref count is non-zero.
 void __fastcall DrlgRoomExDemoteIfReady(struct D2RoomExStrc * pRoomEx);
-void __fastcall DrlgRoomExActivateRoomExThunk(struct D2RoomExStrc * pRoomEx);
 #endif // D2_MODULE_D2Common
 // 13 internal functions (defined in .cpp)
 

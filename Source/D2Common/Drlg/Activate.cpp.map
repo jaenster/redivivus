@@ -969,24 +969,6 @@
       ]
     },
     {
-      "name": "DrlgRoomExActivateRoomExThunk",
-      "address": "0061bb44",
-      "lines": [],
-      "namespace": "D2Common::DUNGEON::Dungeon",
-      "calledFunctions": [
-        "DrlgRoomExActivateRoomEx"
-      ],
-      "usedTypes": [
-        "D2RoomExStrc"
-      ],
-      "paramStorage": [
-        [
-          "pRoomEx",
-          "ECX:4"
-        ]
-      ]
-    },
-    {
       "name": "sDrlgRoomSetArreatSummitColors",
       "address": "0061bb60",
       "lines": [
