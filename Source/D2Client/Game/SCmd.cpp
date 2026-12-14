@@ -2200,7 +2200,7 @@ void __fastcall SCmdSetPlayerStat(D2SCmdStatChangePlayerStrc * pBytes) {
     sHandleStatChangeEffect(pUnit, (eD2UnitStat)eStatAttribute, nValue);
 }
 
-static void __stdcall sDecodeRelativeCoordinates(uint8_t nByteX, uint8_t nByteY, int16_t nBaseX, int16_t nBaseY, short * pOutX, short * pOutY) {
+static inline void __stdcall sDecodeRelativeCoordinates(uint8_t nByteX, uint8_t nByteY, int16_t nBaseX, int16_t nBaseY, short * pOutX, short * pOutY) {
     int nDeltaX = nByteX;
     int nDeltaY = nByteY;
     if (nDeltaX > 0x80) {
@@ -2255,16 +2255,10 @@ void __fastcall SCmdPlayerCommonStatChangeBig(char * pBytes) {
     D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_stamina, sDecoded.nStamina << 8, 0);
     D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_hpregen, sDecoded.nHPRegen, 0);
     D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_manarecovery, sDecoded.nMPRegen, 0);
-    int nDeltaX = sDecoded.dX;
-    int nDeltaY = sDecoded.dY;
-    if (nDeltaX > 0x80) {
-      nDeltaX -= 0x100;
-    }
-    if (nDeltaY > 0x80) {
-      nDeltaY -= 0x100;
-    }
-
-    UNIT::Path::MoveUnitToPoint(pUnit, sDecoded.nX, sDecoded.nY, 0, (uint16_t)(sDecoded.nX + nDeltaX), (uint16_t)(sDecoded.nY + nDeltaY));
+    short nTargetX;
+    short nTargetY;
+    sDecodeRelativeCoordinates(sDecoded.dX, sDecoded.dY, sDecoded.nX, sDecoded.nY, &nTargetX, &nTargetY);
+    UNIT::Path::MoveUnitToPoint(pUnit, sDecoded.nX, sDecoded.nY, 0, (uint16_t)nTargetX, (uint16_t)nTargetY);
     if (!(nHitpoints && UnitGetMode(pUnit) == eD2PlayerAnimMode_ns::Dead)) {
       return;
     }
@@ -2308,16 +2302,10 @@ void __fastcall SCmdPlayerCommonStatChangeMedium(char * pBytes) {
     D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_hitpoints, nHitpoints, 0);
     D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_mana, sDecoded.nMP << 8, 0);
     D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_stamina, sDecoded.nStamina << 8, 0);
-    int nDeltaX = sDecoded.dX;
-    int nDeltaY = sDecoded.dY;
-    if (nDeltaX > 0x80) {
-      nDeltaX -= 0x100;
-    }
-    if (nDeltaY > 0x80) {
-      nDeltaY -= 0x100;
-    }
-
-    UNIT::Path::MoveUnitToPoint(pUnit, sDecoded.nX, sDecoded.nY, 0, (uint16_t)(sDecoded.nX + nDeltaX), (uint16_t)(sDecoded.nY + nDeltaY));
+    short nTargetX;
+    short nTargetY;
+    sDecodeRelativeCoordinates(sDecoded.dX, sDecoded.dY, sDecoded.nX, sDecoded.nY, &nTargetX, &nTargetY);
+    UNIT::Path::MoveUnitToPoint(pUnit, sDecoded.nX, sDecoded.nY, 0, (uint16_t)nTargetX, (uint16_t)nTargetY);
     if (nHitpoints && UnitGetMode(pUnit) == eD2PlayerAnimMode_ns::Dead) {
       UNIT::UnitMode::SetAnimMode(pUnit, TownNeutral);
       UNIT::CUnit::ClearDeadSetAttackable(pUnit);
@@ -2352,16 +2340,10 @@ void __fastcall SCmdUpdateStaminaAndPosition(char * pBytes) {
     }
 
     D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_stamina, sDecoded.nStamina << 8, 0);
-    int nDeltaX = sDecoded.dX;
-    int nDeltaY = sDecoded.dY;
-    if (nDeltaX > 0x80) {
-      nDeltaX -= 0x100;
-    }
-    if (nDeltaY > 0x80) {
-      nDeltaY -= 0x100;
-    }
-
-    UNIT::Path::MoveUnitToPoint(pUnit, sDecoded.nX, sDecoded.nY, 0, (uint16_t)(sDecoded.nX + nDeltaX), (uint16_t)(sDecoded.nY + nDeltaY));
+    short nTargetX;
+    short nTargetY;
+    sDecodeRelativeCoordinates(sDecoded.dX, sDecoded.dY, sDecoded.nX, sDecoded.nY, &nTargetX, &nTargetY);
+    UNIT::Path::MoveUnitToPoint(pUnit, sDecoded.nX, sDecoded.nY, 0, (uint16_t)nTargetX, (uint16_t)nTargetY);
 }
 
 // @sourcefile .\GAME\SCmd.cpp
@@ -3761,7 +3743,5 @@ void __fastcall ProcessIncomingPacketBuffer(D2UnitStrc * pUnit) {
 
     pServerCmd->nUsedBuffersCount = 0;
 }
-
-static void * keep_0045d8c0 = (0 ? (sDecodeRelativeCoordinates(*(uint8_t *)0, *(uint8_t *)0, *(int16_t *)0, *(int16_t *)0, *(short * *)0, *(short * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Client::GAME::SCmd
