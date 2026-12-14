@@ -181,8 +181,8 @@ static D2_INLINE D2RoomExStrc * __stdcall sSetRoomPresetDirect(D2RoomExStrc * pR
     return pRoomEx;
 }
 
-// Sets the maze room's preset file. No callers.
-static void SetPickedFile(D2RoomExStrc * pRoomEx, int nPickedFile) {
+// Sets the maze room's preset file. Uncalled in 1.14d: RollArcaneTypePath expands it.
+static inline void SetPickedFile(D2RoomExStrc * pRoomEx, int nPickedFile) {
     pRoomEx->pRoomExData.pRoomExDataPreset->nPickedFile = nPickedFile;
 }
 
@@ -791,11 +791,11 @@ void __fastcall RollArcaneTypePath(D2DrlgLevelStrc * pLevel) {
 
     for (int j = 0; j < (int)_countof(pRooms); ++j) {
       if (pRooms[j]) {
-        pRooms[j]->pRoomExData.pRoomExDataPreset->nPickedFile = (j / 15 + nRand) % 4;
+        SetPickedFile(pRooms[j], (j / 15 + nRand) % 4);
       }
     }
 
-    pFirstRoomEx->pRoomExData.pRoomExDataPreset->nPickedFile = 4;
+    SetPickedFile(pFirstRoomEx, 4);
 }
 
 // Tests whether a new maze room can be placed adjacent to pRoomEx in the given direction. Allocates a temporary RoomEx, calls ReplaceRoomWithNewRoom to check placement; on failure frees the temp and returns 0. On success links nodes, registers the room in the level, picks a preset, then immediately frees the room — this is a probe-only check, not a commit. Returns 1 if placement would succeed, 0 otherwise.
@@ -3090,7 +3090,5 @@ void __fastcall ResetMazeRecord(D2DrlgLevelStrc * pLevel, BOOL bKeepRecord) {
 
     pLevel->pDrlgLevelData.pTxtLvlMaze = 0;
 }
-
-static void * keep_006709a0 = (0 ? (SetPickedFile(*(D2RoomExStrc * *)0, *(int *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Common::Drlg::Maze
