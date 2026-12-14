@@ -56,8 +56,8 @@ static D2MagixAffixModStrc * sMagixaffixesGetModEntry(D2MagicAffixTxt * pMagicAf
 }
 
 // Returns pTxtLine + 0xc + nMod * 0x10 (nMod in EAX, the line in ECX); halts (ItemMods.cpp line 129, nMod < MAX_UNIQUE_ITEM_PROPERTIES && nMod >= 0) when nMod >= 12.
-// Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
-static void * __stdcall UniqueItemsGetModEntry(void * pTxtLine, uint32_t nMod) {
+// Uncalled in 1.14d: sGetPropertyFromAffix expands it. Lines from docs/data/win-assert-oracle.tsv.
+static inline void * __stdcall UniqueItemsGetModEntry(void * pTxtLine, uint32_t nMod) {
     if (nMod < 0xc) {
       return (void*)(nMod * 0x10 + 0xc + (char*)pTxtLine);
     }
@@ -94,18 +94,7 @@ static intptr_t sGetPropertyFromAffix(uint32_t nSelector, D2MagicAffixTxt * pMag
         pModEntry = sMagixaffixesGetModEntry(pMagicAffixLine, nNumber);
       return (intptr_t)pModEntry;
       case 1:
-        if (nNumber < 0xc) {
-          // pMagicAffixLine is a QualityItems.txt row here: &mod[-2].min and &mod[-1].min of an
-          // affix line are its two mods at +0x0C and +0x1C. nNumber is unsigned, so nNumber - 2
-          // wraps; in 32 bits the address wraps with it, in 64 bits it lands 64 GiB past the row.
-#if D2_ARCH_X86
-          return (intptr_t)&pMagicAffixLine->mod[nNumber - 2].min;
-#else
-          return (intptr_t)&pMagicAffixLine->mod[(int32_t)nNumber - 2].min;
-#endif
-        }
-      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x81);
-      exit(-1);
+        return (intptr_t)UniqueItemsGetModEntry(pMagicAffixLine, nNumber);
       // codegen-chosen: the gem arm written twice; the second use of nGemModType makes VC8 pass it in EDX
       // as the original does, and the two arms are merged again in the object
       case 2:
@@ -3540,7 +3529,6 @@ int GetPropertiesTxtCount() {
     return Items::sgptDataTable->nTxtPropertiesSize;
 }
 
-static void * keep_0065c6a0 = (0 ? (UniqueItemsGetModEntry(*(void * *)0, *(uint32_t *)0), (void *)0) : (void *)0);
 static void * keep_0065cca0 = (0 ? (IsEnhancedPercentStat(*(int32_t *)0), (void *)0) : (void *)0);
 static void * keep_0065d1f0 = (0 ? (sPropertyFuncSimpleStatThunk1(*(int32_t *)0, *(int32_t *)0, *(int32_t *)0, *(D2UnitStrc * *)0, *(int32_t *)0, *(eD2UnitStat *)0, *(D2UnitStrc * *)0, *(uint32_t *)0), (void *)0) : (void *)0);
 static void * keep_0065d2e0 = (0 ? (sPropertyFuncSimpleStatThunk2(*(int32_t *)0, *(int32_t *)0, *(int32_t *)0, *(D2UnitStrc * *)0, *(int32_t *)0, *(eD2UnitStat *)0, *(D2UnitStrc * *)0, *(uint32_t *)0), (void *)0) : (void *)0);
