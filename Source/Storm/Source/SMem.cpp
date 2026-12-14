@@ -1629,7 +1629,6 @@ void * __stdcall SMemReAlloc(void * pBlock, uint32_t nSize, char * szSourceFile,
     return pResult;
 }
 
-static void * keep_00411640 = (0 ? (BlockFromObject(*(void * *)0), (void *)0) : (void *)0);
 static void * keep_00411660 = (0 ? (HeapHashFromBlock(*(D2FogHeapBlockHdrStrc * *)0), (void *)0) : (void *)0);
 static void * keep_004119a0 = (0 ? (FreeBinIndex(*(uint32_t *)0), (void *)0) : (void *)0);
 
