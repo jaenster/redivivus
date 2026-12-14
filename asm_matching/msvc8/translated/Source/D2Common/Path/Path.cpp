@@ -394,7 +394,7 @@ void __fastcall CheckPathPointsInRoom(D2DynamicPathStrc * pPath) {
     pPath->nFlags |= 1;
 }
 
-static void __stdcall sGetTargetCoordinates(int32_t nDirIndex, int32_t * pnOutX, int32_t * pnOutY, int32_t nStepIndex) {
+static inline void __stdcall sGetTargetCoordinates(int32_t nDirIndex, int32_t * pnOutX, int32_t * pnOutY, int32_t nStepIndex) {
     *pnOutY = (&gaPathDirectionStepDeltas[40])[nDirIndex + nStepIndex * 9];
     *pnOutX = (&gaPathDirectionStepDeltas[40])[nStepIndex + nDirIndex * 9];
 }
@@ -412,8 +412,9 @@ static void sExtendPathEndpoint(D2PathTypeArg * pPathData)
       int nX = pPathData->tTargetCoord.nX;
       int32_t nCollisionPattern = pPathData->nCollisionPattern;
       int32_t nCollisionMask = pPathData->nCollisionMask;
-      int nOffsetX = (&gaPathDirectionStepDeltas[40])[nDeltaX + nDeltaY * 9];
-      int nOffsetY = (&gaPathDirectionStepDeltas[40])[nDeltaY + nDeltaX * 9];
+      int nOffsetX;
+      int nOffsetY;
+      sGetTargetCoordinates(nDeltaX, &nOffsetY, &nOffsetX, nDeltaY);
       nY = pPathData->tTargetCoord.nY;
       int nDistance = nAbsDeltaX > nAbsDeltaY ? nAbsDeltaX : nAbsDeltaY;
       while (nDistance < 5) {
@@ -2067,9 +2068,3 @@ void __stdcall AddUnitCollisionThunk(D2UnitStrc * pUnit) {
 }
 
 }}} // namespace D2Common::PATH::DynamicPath
-
-namespace D2Common { namespace PATH { namespace Path {
-
-static void * keep_00648020 = (0 ? (sGetTargetCoordinates(*(int32_t *)0, *(int32_t * *)0, *(int32_t * *)0, *(int32_t *)0), (void *)0) : (void *)0);
-
-}}} // namespace D2Common::PATH::Path
