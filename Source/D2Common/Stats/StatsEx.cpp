@@ -2582,6 +2582,4 @@ int32_t __fastcall UnitsGetStatValueByType(eD2UnitStat eUnitStat, int32_t nQuery
     return 0;
 }
 
-static void * keep_00624c60 = (0 ? (FindStatByKeyInline(*(int32_t *)0, *(D2StatInfoStrc * *)0), (void *)0) : (void *)0);
-
 } // namespace D2Common::Stats::StatsEx
