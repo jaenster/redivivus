@@ -223,7 +223,7 @@ def recover_units(args, dest, units):
         placed[original] = target
 
     for owner, parts in (
-        ("globals", ("storage", "types", "startup", "atlvalues", "supplemental-data", "interval")),
+        ("globals", ("storage", "types", "startup", "atlvalues", "interval")),
         ("crashy", ("literals", "crashy-inline")),
         ("CrashStorage", ("report",)),
     ):

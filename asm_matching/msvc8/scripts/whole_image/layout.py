@@ -526,7 +526,6 @@ def finish(root=OUTPUT):
     pkware.place(final)
     records.atl(final)
     records.unplaced(final)
-    records.extra(final)
     crashy.rebuild(final)
     debug_directory.place(final)
     final.args.insert(final.objects[0][0], str(final.out / "storage.obj"))
