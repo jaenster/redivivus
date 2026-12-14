@@ -2209,7 +2209,6 @@ int __fastcall COMCALLBACK_CompareUserNames(char * szName1, char * szName2) {
 }
 #endif
 
-static void * keep_00446d00 = (0 ? (StoreBannerText(*(char * *)0), (void *)0) : (void *)0);
 static void * keep_00446d60 = (0 ? (IsMaleClass(*(int *)0), (void *)0) : (void *)0);
 static void * keep_00446d30 = (0 ? (GetUserSortRank(*(D2ChannelUserStrc * *)0), (void *)0) : (void *)0);
 static void * keep_00449320 = (0 ? (AddChannelUserEntry(*(char * *)0, *(uint32_t * *)0, *(uint32_t *)0), (void *)0) : (void *)0);
