@@ -239,7 +239,7 @@ static int16_t sGetAltSkillDescription(eD2Skills eSkillId) {
 }
 
 // The value divided by the current difficulty's AiCurseDivisor, when that is positive.
-static int ApplyAiCurseDivisor(int nValue) {
+static inline int ApplyAiCurseDivisor(int nValue) {
     D2DifficultyLevelsTxt* pDifficultyTxt = D2Common::DATATBLS::DataTbls::GetDifficultyLevels(GAME::Game::GetDificulity());
     int nDivisor = pDifficultyTxt->AiCurseDivisor;
     return nDivisor > 0 ? nValue / nDivisor : nValue;
@@ -3864,12 +3864,8 @@ BOOL __fastcall ProcessDescLine(D2UnitStrc * pUnit, uint16_t * pwszOutput, D2Ski
         sFormatValueWithSign(pwszOutput, nTextA, nFrames, 0);
         break;
       case 31:
-      {
-        D2DifficultyLevelsTxt* pDifficultyTxt = D2Common::DATATBLS::DataTbls::GetDifficultyLevels(GAME::Game::GetDificulity());
-        int nDivisor = pDifficultyTxt->AiCurseDivisor;
-        sFormatValueWithSign(pwszOutput, nTextA, nDivisor > 0 ? nCalcA / nDivisor : nCalcA, 0);
+        sFormatValueWithSign(pwszOutput, nTextA, ApplyAiCurseDivisor(nCalcA), 0);
         break;
-      }
       case 32:
         D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(nTextA));
         sFormatSignedRangeOrValue(pwszOutput, nTextB, 0x10b3, 1, nCalcA);
@@ -4527,7 +4523,6 @@ static void * keep_004e7610 = (0 ? (FormatDecimalRange(*(uint16_t * *)0, *(int32
 static void * keep_004e6d40 = (0 ? (GetSkillNameDescription(*(eD2Skills *)0), (void *)0) : (void *)0);
 static void * keep_004e6d90 = (0 ? (GetSkillShortDescription(*(eD2Skills *)0), (void *)0) : (void *)0);
 static void * keep_004e6de0 = (0 ? (sGetSkillLongDescription(*(eD2Skills *)0), (void *)0) : (void *)0);
-static void * keep_004e6e80 = (0 ? (ApplyAiCurseDivisor(*(int *)0), (void *)0) : (void *)0);
 static void * keep_004e75b0 = (0 ? (sFormatDamageRangeWithCalc(*(int32_t *)0, *(int32_t *)0, *(int32_t *)0, *(uint16_t * *)0), (void *)0) : (void *)0);
 static void * keep_004e7900 = (0 ? (AppendStringLine(*(uint16_t *)0, *(uint16_t * *)0), (void *)0) : (void *)0);
 static void * keep_004e83b0 = (0 ? (AppendLongDescription(*(eD2Skills *)0, *(uint16_t * *)0), (void *)0) : (void *)0);
