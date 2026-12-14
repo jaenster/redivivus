@@ -327,7 +327,7 @@ void __fastcall AppearenceItems2(D2ClientStrc * pClient, D2UnitStrc * pUnit, uin
     exit(-1);
 }
 
-static void SwapRooms(D2RoomStrc * pRoom2, D2RoomStrc * pRoom1) {
+static inline void SwapRooms(D2RoomStrc * pRoom2, D2RoomStrc * pRoom1) {
     D2Common::DUNGEON::Dungeon::DrlgRoomSwapRoomDataForRoomEx(pRoom1, pRoom2);
     D2Common::DUNGEON::Dungeon::DrlgRoomSwapActiveRoomExBetweenLevels(pRoom1, pRoom2);
 }
@@ -369,8 +369,7 @@ static void __stdcall sOnClientRoomChange(D2RoomStrc * pRoom, D2ClientStrc * pCl
       return;
     }
 
-    D2Common::DUNGEON::Dungeon::DrlgRoomSwapRoomDataForRoomEx(pRoom_00, pRoom);
-    D2Common::DUNGEON::Dungeon::DrlgRoomSwapActiveRoomExBetweenLevels(pRoom_00, pRoom);
+    SwapRooms(pRoom, pRoom_00);
     D2RoomStrc** ppNewAdjacentRooms;
     ppNewAdjacentRooms = 0;
     int nNewRoomCountTmp;
@@ -2300,7 +2299,6 @@ void __stdcall Unknown2(uint32_t dwParam) {
 
 }
 
-static void * keep_00537ab0 = (0 ? (SwapRooms(*(D2RoomStrc * *)0, *(D2RoomStrc * *)0), (void *)0) : (void *)0);
 static void * keep_00537b00 = (0 ? (UpdatePortalFlags(*(D2ClientStrc * *)0), (void *)0) : (void *)0);
 static void * keep_0053a6a0 = (0 ? (SendRoomUnitUpdates(*(D2RoomStrc * *)0, *(D2ClientStrc * *)0), (void *)0) : (void *)0);
 
