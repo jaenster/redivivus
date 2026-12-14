@@ -240,7 +240,6 @@
         "exit",
         "ErrorManagerFReadFile",
         "SFileGetFileName",
-        "D2FileReadFileHaltTail",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -265,30 +264,6 @@
         [
           "nBytesToRead",
           "Stack[0x8]:4"
-        ]
-      ]
-    },
-    {
-      "name": "D2FileReadFileHaltTail",
-      "address": "00516faa",
-      "lines": [
-        {
-          "line": 1,
-          "address": "00516faa"
-        }
-      ],
-      "namespace": "D2Hell",
-      "calledFunctions": [
-        "D2FileReadFileHaltTail",
-        "GetInstructionPointer",
-        "UnrecoverableInternalErrorHalt",
-        "exit"
-      ],
-      "dh": "c3b877a3",
-      "paramStorage": [
-        [
-          "nLine",
-          "Stack[0x0]:4"
         ]
       ]
     },

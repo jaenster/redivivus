@@ -155,7 +155,7 @@ BOOL __fastcall CheckIfFileExists(struct D2PoolManagerStrc * pMemory, char * szF
 // Provenance: 1.14d asm 00516e84..00516ea6.
 void __fastcall D2FileCloseFile(struct D2PoolManagerStrc * pMemory, struct D2MPQFileStrc * pFile);
 DWORD __fastcall D2FileSeekFile(struct D2PoolManagerStrc * pMemory, struct D2MPQFileStrc * pFile, int32_t nDistanceToMove, int * pnNewPos, DWORD dwMoveMethod);
-// Reads nBytesToRead from an open MPQ file into pBuffer and halts if the handle is null or the read is short. ESI is callee-saved scratch (00516f98 PUSH ESI, 00516f99 MOV ESI,EDX), not an argument. Each halt pushes its __LINE__ (0x87 at 00516fa5, 0x8f at 00516fef, 0x92 at 00517000) and enters the shared tail D2FileReadFileHaltTail at 00516faa.
+// Reads nBytesToRead from an open MPQ file into pBuffer and halts if the handle is null or the read is short. ESI is callee-saved scratch (00516f98 PUSH ESI, 00516f99 MOV ESI,EDX), not an argument. Each halt pushes its __LINE__ (0x87 at 00516fa5, 0x8f at 00516fef, 0x92 at 00517000) and enters the shared halt tail at 00516faa.
 void __fastcall D2FileReadFile(struct D2PoolManagerStrc * pMemory, struct D2MPQFileStrc * pFile, void * pBuffer, uint32_t nBytesToRead);
 // @sourcefile .\SRC\Archive.cpp
 void * __fastcall D2FileAllocAndLoadD2File(struct D2PoolManagerStrc * pMemory, char * szFilename, uint32_t * pSize, char * szFile, int32_t nLine);
@@ -177,7 +177,6 @@ int __fastcall StringLength(char * szText);
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Hell)
 // Gets a file size from a Storm handle. Returns the size in EAX via its GuardStack tail; D2FileAllocAndLoadD2File reads it with MOV ESI,EAX at 005170a0 and uses it as the allocation size. Typed void, that caller allocated from an unassigned register and malloc failed.
 DWORD __fastcall D2FileGetFileSize(struct D2PoolManagerStrc * pMemory, struct D2MPQFileStrc * pFile, LPDWORD pFileSizeOut);
-void __stdcall D2FileReadFileHaltTail(int nLine);
 uint32_t __fastcall D2FileOpenAndReadFile(struct D2PoolManagerStrc * pMemory, char * szText, void * pBuffer, uint32_t nBufSize);
 void __stdcall FaultTerminateCurrentProcess();
 int __fastcall FaultShowErrorAndTerminate(LPCSTR szText);

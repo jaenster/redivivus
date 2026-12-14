@@ -217,7 +217,7 @@ DWORD __fastcall D2FileSeekFile(D2PoolManagerStrc * pMemory, D2MPQFileStrc * pFi
     exit(-1);
 }
 
-// Reads nBytesToRead from an open MPQ file into pBuffer and halts if the handle is null or the read is short. ESI is callee-saved scratch (00516f98 PUSH ESI, 00516f99 MOV ESI,EDX), not an argument. Each halt pushes its __LINE__ (0x87 at 00516fa5, 0x8f at 00516fef, 0x92 at 00517000) and enters the shared tail D2FileReadFileHaltTail at 00516faa.
+// Reads nBytesToRead from an open MPQ file into pBuffer and halts if the handle is null or the read is short. ESI is callee-saved scratch (00516f98 PUSH ESI, 00516f99 MOV ESI,EDX), not an argument. Each halt pushes its __LINE__ (0x87 at 00516fa5, 0x8f at 00516fef, 0x92 at 00517000) and enters the shared halt tail at 00516faa.
 // 1.14d mac: 002b678f
 void __fastcall D2FileReadFile(D2PoolManagerStrc * pMemory, D2MPQFileStrc * pFile, void * pBuffer, uint32_t nBytesToRead) {
     uint32_t nBytesRead;
@@ -237,11 +237,6 @@ void __fastcall D2FileReadFile(D2PoolManagerStrc * pMemory, D2MPQFileStrc * pFil
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x92);
       exit(-1);
     }
-}
-
-void __stdcall D2FileReadFileHaltTail(int nLine) {
-    Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), nLine);
-    exit(-1);
 }
 
 uint32_t __fastcall D2FileOpenAndReadFile(D2PoolManagerStrc * pMemory, char * szText, void * pBuffer, uint32_t nBufSize) {
