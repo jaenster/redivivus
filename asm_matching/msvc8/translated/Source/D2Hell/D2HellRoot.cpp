@@ -3555,14 +3555,10 @@ char * __fastcall CopyToken(char * szDest, char * szSrc) {
 
 char * __fastcall FogFindCharInString(char * szText, char cSearchChar) {
     char* pLastMatch = 0;
-    char cChar = *szText;
-    while (cChar != '\0') {
-      if (cChar == cSearchChar) {
-        pLastMatch = szText;
+    for (char* p = szText; *p; ++p) {
+      if (*p == cSearchChar) {
+        pLastMatch = p;
       }
-
-      szText++;
-      cChar = *szText;
     }
 
     return pLastMatch;
