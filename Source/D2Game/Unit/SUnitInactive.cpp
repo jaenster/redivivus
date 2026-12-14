@@ -249,15 +249,17 @@ static D2UnitStrc * __stdcall sRestoreInactiveItem(::SGAMEDATA * pGame, D2RoomSt
     return pUnit;
 }
 
-// Unreferenced: true when the item record has no despawn frame (0) or that frame has not
-// passed yet. sRestoreInactiveItemList writes the same test inline, in a
-// branching form this helper does not inline to.
+// True when the item record has no despawn frame (0) or that frame has not passed yet.
+// sRestoreInactiveItemList and FreeUnusedItems expand it.
 static inline BOOL ShouldRestoreItem(::SGAMEDATA * pGame, D2InactiveItemRecordStrc * pItemRecord) {
     if (!pItemRecord->nDespawnTimer) {
       return TRUE;
     }
+    if (pGame->dwGameFrame <= pItemRecord->nDespawnTimer) {
+      return TRUE;
+    }
 
-    return pGame->dwGameFrame <= pItemRecord->nDespawnTimer;
+    return FALSE;
 }
 
 // @sourcefile .\UNIT\SUnitInactive.cpp
@@ -265,7 +267,7 @@ static void __stdcall sRestoreInactiveItemList(::SGAMEDATA * pGame, D2RoomStrc *
     while (pItemRecord) {
       D2InactiveItemRecordStrc* pNextRecord;
       pNextRecord = pItemRecord->pNext;
-      if (!pItemRecord->nDespawnTimer || pGame->dwGameFrame <= pItemRecord->nDespawnTimer) {
+      if (ShouldRestoreItem(pGame, pItemRecord)) {
         sRestoreInactiveItem(pGame, pRoom, pItemRecord);
       }
 
@@ -898,7 +900,7 @@ void __fastcall FreeUnusedItems(::SGAMEDATA * pGame, int32_t nAct) {
       D2InactiveItemRecordStrc* pItemRec = pCurList->pInactiveItems;
       while (pItemRec) {
         D2InactiveItemRecordStrc* pNextItemRec = pItemRec->pNext;
-        if (pItemRec->nDespawnTimer && pGame->dwGameFrame > pItemRec->nDespawnTimer) {
+        if (!ShouldRestoreItem(pGame, pItemRec)) {
           if (pPrevItemRec) {
             pPrevItemRec->pNext = pNextItemRec;
           } else {
@@ -1384,6 +1386,5 @@ void __fastcall SaveOrFreeUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
 
 static void * keep_00541890 = (0 ? (sFreeInactiveMonster(*(::SGAMEDATA * *)0, *(D2InactiveMonsterRecordStrc * *)0), (void *)0) : (void *)0);
 static void * keep_00541de0 = (0 ? (sAllocInactiveListForRoom(*(::SGAMEDATA * *)0, *(int32_t *)0, *(D2RoomStrc * *)0), (void *)0) : (void *)0);
-static void * keep_00541970 = (0 ? (ShouldRestoreItem(*(::SGAMEDATA * *)0, *(D2InactiveItemRecordStrc * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Game::UNIT::SUnitInactive
