@@ -2230,7 +2230,6 @@ void StaticFiniDrlgFileCriticalSection() {
     DeleteCriticalSection(&gDrlgFileCritSect);
 }
 
-static void * keep_00665900 = (0 ? (MapTileTypes(*(int * *)0, *(int *)0), (void *)0) : (void *)0);
 static void * keep_00666070 = (0 ? (FindCachedFile(*(D2DrlgFileStrc * * *)0, *(D2DrlgFileCacheNodeStrc * * *)0, *(D2DrlgFileCacheNodeStrc * * *)0), (void *)0) : (void *)0);
 static void * keep_00666170 = (0 ? (sCreatePresetObject(*(int32_t *)0, *(int32_t *)0, *(D2PoolManagerStrc * *)0, *(int32_t *)0, *(D2DrlgMapStrc * *)0), (void *)0) : (void *)0);
 
