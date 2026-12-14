@@ -3387,7 +3387,7 @@ static __forceinline D2MonStats2Txt* SCMD_GetMonStats2TxtInline(int nMonStatsId)
     return nullptr;
 }
 
-static __forceinline int SCMD_ComponentBitsInline(int nChoices) {
+static inline int SCMD_ComponentBitsInline(int nChoices) {
     return nChoices < 3 ? 1 : Fog::Memory::BitLength(nChoices - 1);
 }
 
