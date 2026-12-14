@@ -4,32 +4,6 @@
   "file": "Source/Fog/Source/SFile.cpp",
   "functions": [
     {
-      "name": "GetExecutableDirectory",
-      "address": "00406b60",
-      "lines": [
-        {
-          "line": 1,
-          "address": "00406b60"
-        }
-      ],
-      "namespace": "Fog::Source::SFile",
-      "calledFunctions": [
-        "GetExecutableDirectory",
-        "SStrChrR"
-      ],
-      "dh": "20e55b9a",
-      "paramStorage": [
-        [
-          "szText",
-          "ECX:4"
-        ],
-        [
-          "nSize",
-          "EDX:4"
-        ]
-      ]
-    },
-    {
       "name": "GetInstallPath",
       "address": "00406ba0",
       "lines": [

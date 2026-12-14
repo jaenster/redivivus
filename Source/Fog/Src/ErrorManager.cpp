@@ -227,6 +227,22 @@ int __fastcall EnsurePathEndsWithBackslash(char * szText1, uint32_t nMaxLen) {
     return 1;
 }
 
+// 1.14d mac: 002ef6ec
+int __fastcall GetExecutableDirectory(char * szText, DWORD nSize) {
+    DWORD dwLength = GetModuleFileNameA((HMODULE)0x0, szText, nSize);
+    if (dwLength && dwLength != nSize) {
+      char* pszLastSlash;
+      pszLastSlash = Storm::Source::SSTR::SStrChrR(szText, '\\');
+      if (pszLastSlash) {
+        pszLastSlash[1] = '\0';
+      }
+
+      return 1;
+    }
+
+    return 0;
+}
+
 // 1.14d mac: 002ef8fd
 BOOL __stdcall GetUseDirectCommand() {
     return D2Ini_bUseDirect;

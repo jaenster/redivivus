@@ -16,22 +16,6 @@ static double gdFogJulianDaysPerYear = 365.25; D2_STATIC_GUARD(gdFogJulianDaysPe
 static double gdFogJulianDaysPerMonth = 30.6001000000000; D2_STATIC_GUARD(gdFogJulianDaysPerMonth, "gdFogJulianDaysPerMonth");
 namespace Fog::Source::SFile {
 
-// 1.14d mac: 002ef6ec
-int __fastcall GetExecutableDirectory(char * szText, DWORD nSize) {
-    DWORD dwLength = GetModuleFileNameA((HMODULE)0x0, szText, nSize);
-    if (dwLength && dwLength != nSize) {
-      char* pszLastSlash;
-      pszLastSlash = Storm::Source::SSTR::SStrChrR(szText, '\\');
-      if (pszLastSlash) {
-        pszLastSlash[1] = '\0';
-      }
-
-      return 1;
-    }
-
-    return 0;
-}
-
 int __fastcall GetInstallPath(LPSTR lpFilename, DWORD nSize) {
     int32_t bRegistryOk;
     bRegistryOk = Storm::Source::SReg::SRegLoadString("Diablo II", "InstallPath", 0, lpFilename, nSize);
