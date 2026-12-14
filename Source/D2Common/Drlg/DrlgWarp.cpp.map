@@ -178,6 +178,41 @@
       ]
     },
     {
+      "name": "GetRoomAtLevelCenterOffset",
+      "address": "0066ae30",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0066ae30"
+        }
+      ],
+      "namespace": "D2Common::Drlg::DrlgRoom",
+      "calledFunctions": [
+        "GetRoomAtLevelCenterOffset",
+        "GetRoomOfCoord"
+      ],
+      "usedTypes": [
+        "D2DrlgLevelStrc",
+        "D2RoomExStrc",
+        "int32_t"
+      ],
+      "dh": "a8ccdc9b",
+      "paramStorage": [
+        [
+          "pLevel",
+          "ECX:4"
+        ],
+        [
+          "nOffsetX",
+          "Stack[0x4]:4"
+        ],
+        [
+          "nOffsetY",
+          "Stack[0x8]:4"
+        ]
+      ]
+    },
+    {
       "name": "GetWarpsIdIfExists",
       "address": "0066aec0",
       "lines": [
