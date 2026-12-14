@@ -259,3 +259,28 @@ void __fastcall DrawSubtileToTexture(D2GroundSubTileStrc * pSubTile) {
 }
 
 } // namespace D2Direct3D::d3dFloorCache
+
+namespace D2Direct3D::d3dFloorCache {
+
+void __fastcall InvalidateTileCachesForEntry(D2TileLibraryEntryStrc * pTile) {
+    if (pTile->nTextureCacheIndex > 0) {
+      InvalidateByIndex(&gD3DFloorTextureCache, (int)(short int)(pTile->nTextureCacheIndex - 1));
+    }
+
+    int nOpEntryIndex = 0;
+    if (pTile->nSubTiles <= 0) {
+      return;
+    }
+
+    do {
+      short int wSubtileId;
+      wSubtileId = pTile->pSubTiles[nOpEntryIndex].nTextureCacheIndex;
+      if (wSubtileId > 0) {
+        d3dSubtileCache::InvalidateByIndex(&gD3DSubtileTextureCache, (int)(short int)(wSubtileId - 1));
+      }
+
+      nOpEntryIndex++;
+    } while (nOpEntryIndex < pTile->nSubTiles);
+}
+
+} // namespace D2Direct3D::d3dFloorCache

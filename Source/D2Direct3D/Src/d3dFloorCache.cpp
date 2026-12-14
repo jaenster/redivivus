@@ -378,27 +378,6 @@ int32_t __fastcall EnsureAvailableNode(D3DFloorCacheStrc * pCache) {
     return nAllocResult;
 }
 
-void __fastcall InvalidateTileCachesForEntry(D2TileLibraryEntryStrc * pTile) {
-    if (pTile->nTextureCacheIndex > 0) {
-      InvalidateByIndex(&gD3DFloorTextureCache, (int)(short int)(pTile->nTextureCacheIndex - 1));
-    }
-
-    int nOpEntryIndex = 0;
-    if (pTile->nSubTiles <= 0) {
-      return;
-    }
-
-    do {
-      short int wSubtileId;
-      wSubtileId = pTile->pSubTiles[nOpEntryIndex].nTextureCacheIndex;
-      if (wSubtileId > 0) {
-        d3dSubtileCache::InvalidateByIndex(&gD3DSubtileTextureCache, (int)(short int)(wSubtileId - 1));
-      }
-
-      nOpEntryIndex++;
-    } while (nOpEntryIndex < pTile->nSubTiles);
-}
-
 void __stdcall DrawBinkVideoFrame() {
     DDSURFACEDESC2 dwSurfDescSize;
     if (!gnGlideWindowHandle) {

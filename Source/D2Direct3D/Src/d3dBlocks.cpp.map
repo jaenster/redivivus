@@ -178,6 +178,32 @@
           "ECX:4"
         ]
       ]
+    },
+    {
+      "name": "InvalidateTileCachesForEntry",
+      "address": "006bbb90",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006bbb90"
+        }
+      ],
+      "namespace": "D2Direct3D::d3dFloorCache",
+      "calledFunctions": [
+        "InvalidateTileCachesForEntry",
+        "InvalidateByIndex",
+        "InvalidateByIndex"
+      ],
+      "usedTypes": [
+        "D2TileLibraryEntryStrc"
+      ],
+      "dh": "44d0a3a5",
+      "paramStorage": [
+        [
+          "pTile",
+          "ECX:4"
+        ]
+      ]
     }
   ]
 }
