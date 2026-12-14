@@ -31,6 +31,41 @@ static_assert(sizeof(void*) != 4 || sizeof(::D2GroundSubTileStrc) == 0x14, "D2_N
 typedef uint8_t (__stdcall *pfnRGBToPaletteIndex)(uint8_t nRed, uint8_t nGreen, uint8_t nBlue);
 #endif
 
+namespace D2CMP {
+
+int32_t __fastcall CountRunLength(char * pDataStart, char * pDataEnd, int32_t nMaxRunLength, BOOL * pIsAtEndFlag, uint32_t * pIsExactMatchFlag) {
+    int32_t nLine;
+    if (pDataStart >= pDataEnd) {
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x19);
+      exit(-1);
+    }
+
+    char cFirst = *pDataStart;
+    nLine = 0;
+    do {
+      if (cFirst != *pDataStart || nLine >= nMaxRunLength) {
+        break;
+      }
+
+      pDataStart++;
+      nLine++;
+    } while (pDataStart < pDataEnd);
+
+    if (pDataStart == pDataEnd) {
+      *pIsAtEndFlag = 1;
+      *pIsExactMatchFlag = 0;
+      return nLine;
+    }
+
+    *pIsAtEndFlag = 0;
+    for (; pDataStart < pDataEnd && cFirst == *pDataStart; pDataStart++) {}
+
+    *pIsExactMatchFlag = (uint32_t)(pDataStart == pDataEnd);
+    return nLine;
+}
+
+} // namespace D2CMP
+
 namespace D2CMP { namespace SRC { namespace SubTile {
 
 int __fastcall CountRunLength(char byRunValue, char * pCur, char * pEnd, int32_t nMaxRunLen, BOOL * pbAtEnd, uint32_t * pbExactMatch) {

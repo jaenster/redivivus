@@ -235,50 +235,6 @@
       ]
     },
     {
-      "name": "CountRunLength",
-      "address": "0060d280",
-      "lines": [
-        {
-          "line": 1,
-          "address": "0060d280"
-        }
-      ],
-      "namespace": "D2CMP",
-      "calledFunctions": [
-        "CountRunLength",
-        "GetInstructionPointer",
-        "UnrecoverableInternalErrorHalt",
-        "exit"
-      ],
-      "usedTypes": [
-        "int32_t",
-        "uint32_t"
-      ],
-      "dh": "24c34631",
-      "paramStorage": [
-        [
-          "pDataStart",
-          "ECX:4"
-        ],
-        [
-          "pDataEnd",
-          "EDX:4"
-        ],
-        [
-          "nMaxRunLength",
-          "Stack[0x4]:4"
-        ],
-        [
-          "pIsAtEndFlag",
-          "Stack[0x8]:4"
-        ],
-        [
-          "pIsExactMatchFlag",
-          "Stack[0xc]:4"
-        ]
-      ]
-    },
-    {
       "name": "SubtileCountRunLengthForByte",
       "address": "0060d3a0",
       "lines": [
