@@ -1096,8 +1096,8 @@ static inline int32_t FindQuestIndexByQuestId(int32_t nQuestId) {
 }
 
 // Populates quest log entry description text based on quest state. Scans gQuestIconsPerActTable to identify act, reads quest completion/reward/step states via GetQuestState, and formats locale strings based on 20+ quest-specific branches. For Den of Evil (quest 0xe82), appends monster count to description using a 10-wchar buffer and sprintf("%d"). Handles special cases: Prison of Ice step 8/9, Arcane Sanctuary completion, Betrayal of Haggorath step 4, and singleplayer vs multiplayer text variants.
-// codegen-chosen: the Den of Evil count read through a forced-inline helper, as the original expands it
-static D2_FORCEINLINE int QUESTLOG_GetDenMonstersLeft(const uint16_t * pTexts) {
+// codegen-chosen: the Den of Evil count read through an inline helper, as the original expands it
+static inline int QUESTLOG_GetDenMonstersLeft(const uint16_t * pTexts) {
     if (pTexts[0] == 0xe82) {
       return gQuestLog.MonstersleftInDenOfEvil;
     }
