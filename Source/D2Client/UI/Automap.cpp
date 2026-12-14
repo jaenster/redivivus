@@ -507,8 +507,8 @@ static inline void SubtractScroll(int * pX, int * pY) {
 }
 
 // Scales a point down by the zoom, moves it eight pixels right and up, and takes the scroll off.
-// Unreferenced in 1.14d (keep_ below).
-static void ApplyScaleAndScroll(int * pX, int * pY) {
+// Unreferenced in 1.14d: the roster marker draw expands it.
+static inline void ApplyScaleAndScroll(int * pX, int * pY) {
     const int nDivisor = nAutoMapZoomDivisor;
     *pX /= nDivisor;
     *pY /= nDivisor;
@@ -2679,8 +2679,7 @@ static void sDrawPartyMember(D2RosterStrc * pRoster) {
 
     GAME::Roster::GetRosterPosition(pRoster, &nScreenX, &nScreenY);
     D2Common::Drlg::Transform::CoordsMapToScreen(&nScreenX, &nScreenY);
-    nScreenX = nScreenX / nAutoMapZoomDivisor - nAutoMapScrollX + 8;
-    nScreenY = nScreenY / nAutoMapZoomDivisor - nAutoMapScrollY - 8;
+    ApplyScaleAndScroll(&nScreenX, &nScreenY);
     if (!(nScreenX >= gnAutomapClipLeft && nScreenX <= gnAutomapClipRight && nScreenY >= gnAutomapClipTop && nScreenY <= gnAutomapClipBottom)) {
       return;
     }
@@ -2790,7 +2789,6 @@ BOOL __stdcall GetPartyForEscMenuItem() {
 
 static void * keep_00457e40 = (0 ? (AddCellByCoords(*(int16_t *)0, *(int16_t *)0, *(int16_t *)0, *(D2AutomapCellStrc * * *)0, *(BOOL *)0), (void *)0) : (void *)0);
 static void * keep_00457450 = (0 ? (GetAbsoluteValue(*(int *)0), (void *)0) : (void *)0);
-static void * keep_00457830 = (0 ? (ApplyScaleAndScroll(*(int * *)0, *(int * *)0), (void *)0) : (void *)0);
 
 #ifdef REDIVIVUS_DEV
 // Not in 1.14d: the scroll for the control channel, which cannot name the file-static.
