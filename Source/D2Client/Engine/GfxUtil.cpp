@@ -591,14 +591,6 @@ static int32_t sGetOverlayNumDirections(int32_t nOverlayId) {
     return (uint32_t)pOverlayTxt->NumDirections;
 }
 
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_3(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlagsEx >> 3 & 1;
-}
-
 static int32_t sGetBodyLocWeaponToken(int32_t nBodyLoc, D2UnitStrc * pUnit) {
     D2UnitStrc* pWeaponUnit;
     D2UnitStrc* pQuiverItem;
@@ -609,7 +601,7 @@ static int32_t sGetBodyLocWeaponToken(int32_t nBodyLoc, D2UnitStrc * pUnit) {
     if (nBodyLoc >= 0x10) {
       return 0x2074696c;
     }
-    if (!pUnit || !FlagBit_D2UnitStrc_eUnitFlagsEx_3(pUnit)) {
+    if (!pUnit || !D2Common::Units::CheckFlagWithMask(pUnit, UNITFLAGEX_ISSHAPESHIFTED)) {
       pInventory = pUnit->pInventory;
     } else {
       int nWeaponClass;
@@ -1014,7 +1006,7 @@ BOOL __fastcall GetEtherealTransparency(D2UnitStrc * pUnit, int32_t nComponent, 
     if (eUnitType != UNIT_PLAYER) {
       return 0;
     }
-    if (!pUnit || !FlagBit_D2UnitStrc_eUnitFlagsEx_3(pUnit) || (_bIsEthereal = D2Common::DATATBLS::ItemStats::CheckUnitHasStateFlagIndex(pUnit, 0x25) , !_bIsEthereal || (pValue = UNIT::CUnit::MissileGetOwnerUnit(pUnit) , !pValue))) {
+    if (!pUnit || !D2Common::Units::CheckFlagWithMask(pUnit, UNITFLAGEX_ISSHAPESHIFTED) || (_bIsEthereal = D2Common::DATATBLS::ItemStats::CheckUnitHasStateFlagIndex(pUnit, 0x25) , !_bIsEthereal || (pValue = UNIT::CUnit::MissileGetOwnerUnit(pUnit) , !pValue))) {
       pInventory = pUnit->pInventory;
     } else {
       pInventory = pValue->pInventory;
@@ -1081,7 +1073,7 @@ uint8_t * __fastcall GetItemColorForBodyLoc(D2UnitStrc * pUnit, int32_t nBodyLoc
       return pDefaultColor;
     }
     if (pUnit && Source::ClientEngine::GetEffectiveUnitType(pUnit) == UNIT_PLAYER) {
-      if (!FlagBit_D2UnitStrc_eUnitFlagsEx_3(pUnit) || (bHasState = D2Common::DATATBLS::ItemStats::CheckUnitHasStateFlagIndex(pUnit, 0x25) , !bHasState || (pOwnerUnit = UNIT::CUnit::MissileGetOwnerUnit(pUnit) , !pOwnerUnit))) {
+      if (!D2Common::Units::CheckFlagWithMask(pUnit, UNITFLAGEX_ISSHAPESHIFTED) || (bHasState = D2Common::DATATBLS::ItemStats::CheckUnitHasStateFlagIndex(pUnit, 0x25) , !bHasState || (pOwnerUnit = UNIT::CUnit::MissileGetOwnerUnit(pUnit) , !pOwnerUnit))) {
         pInventory = pUnit->pInventory;
       } else {
         pInventory = pOwnerUnit->pInventory;
@@ -1165,7 +1157,7 @@ uint32_t __fastcall GetUnitCofDirectionOnScreen(D2UnitStrc * pUnit, uint32_t nUn
     if (!pGfxInfo) {
       return 0;
     }
-    if (!pUnit || !FlagBit_D2UnitStrc_eUnitFlagsEx_3(pUnit) || (bHasState0x25 = D2Common::DATATBLS::ItemStats::CheckUnitHasStateFlagIndex(pUnit, 0x25) , !bHasState0x25) || (pOwnerUnit = UNIT::CUnit::MissileGetOwnerUnit(pUnit) , !pOwnerUnit)) {
+    if (!pUnit || !D2Common::Units::CheckFlagWithMask(pUnit, UNITFLAGEX_ISSHAPESHIFTED) || (bHasState0x25 = D2Common::DATATBLS::ItemStats::CheckUnitHasStateFlagIndex(pUnit, 0x25) , !bHasState0x25) || (pOwnerUnit = UNIT::CUnit::MissileGetOwnerUnit(pUnit) , !pOwnerUnit)) {
       pInventory = pUnit->pInventory;
     } else {
       pInventory = pOwnerUnit->pInventory;
