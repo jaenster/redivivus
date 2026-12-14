@@ -165,60 +165,6 @@
       ]
     },
     {
-      "name": "AddListItemFromCharName",
-      "address": "005077f0",
-      "lines": [
-        {
-          "line": 1,
-          "address": "005077f0"
-        }
-      ],
-      "namespace": "D2Win::Forms",
-      "calledFunctions": [
-        "AddListItemFromCharName",
-        "win2Unicode",
-        "AddListItem"
-      ],
-      "usedTypes": [
-        "D2WinList",
-        "WCHAR",
-        "fpListEntryCallback",
-        "int32_t",
-        "uint8_t"
-      ],
-      "dh": "5e544de4",
-      "paramStorage": [
-        [
-          "pList",
-          "ECX:4"
-        ],
-        [
-          "szCharName",
-          "EDX:4"
-        ],
-        [
-          "nItemData",
-          "Stack[0x4]:4"
-        ],
-        [
-          "bItemFlags",
-          "Stack[0x8]:1"
-        ],
-        [
-          "nUserData",
-          "Stack[0xc]:4"
-        ],
-        [
-          "bPrepend",
-          "Stack[0x10]:4"
-        ],
-        [
-          "bSelect",
-          "Stack[0x14]:4"
-        ]
-      ]
-    },
-    {
       "name": "ProgressBarSetProgress",
       "address": "00507d70",
       "lines": [

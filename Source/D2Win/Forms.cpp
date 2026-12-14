@@ -116,19 +116,6 @@ void __fastcall UnregisterWindowHandlerArray(HWND hHandle, D2WinWndHandlerStrc *
     }
 }
 
-// Adds list item from narrow character string. Converts szCharName to wide string (max 256 chars), forwards to AddListItem.
-void __fastcall AddListItemFromCharName(::D2WinList * pList, char * szCharName, fpListEntryCallback nItemData, uint8_t bItemFlags, int32_t nUserData, int32_t bPrepend, int32_t bSelect) {
-    int nStrLen;
-    uint16_t* pWideStrBuf;
-    uint16_t wszCharName[256];
-    for (nStrLen = 0; nStrLen < (int)_countof(wszCharName); nStrLen++) {
-      wszCharName[nStrLen] = L'\0';
-    }
-
-    D2Lang::Unicode::UNISYS::win2Unicode(wszCharName, szCharName, _countof(wszCharName));
-    Src::D2WinList::AddListItem(pList, wszCharName, nItemData, bItemFlags, nUserData, bPrepend, bSelect);
-}
-
 // Sets custom user data field 0x10 on D2WinTextBox. Validates form type FORM_TextBox (10).
 BOOL __stdcall ProgressBarSetProgress(::D2WinProgressBar * pProgressBar, float fProgress) {
     if (pProgressBar->sControl.neD2FormType != FORM_ProgressBar) {
