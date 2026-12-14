@@ -111,11 +111,6 @@
 
 namespace D2Game { namespace GAME { namespace Event { namespace Dispatch { namespace Monster {
 
-// 1.14d mac: 001db955
-void __fastcall RemoveStatListFromUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nArg1, int32_t nArg2) {
-    D2Common::Stats::StatsEx::RemoveStatListAfterTimeout(pUnit, pGame->dwGameFrame);
-}
-
 // 1.14d mac: 001db978
 void __fastcall MonmodeUpdateHoverTextExpiry(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nArg1, int32_t nArg2) {
     if (!pUnit) {

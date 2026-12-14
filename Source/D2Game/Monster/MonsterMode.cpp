@@ -1678,3 +1678,12 @@ void MONMODE_EnterSkill1AndThink2(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
 #endif
 
 } // namespace D2Game::Monster::MonsterMode
+
+namespace D2Game::GAME::Event::Dispatch::Monster {
+
+// 1.14d mac: 001db955
+void __fastcall RemoveStatListFromUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nArg1, int32_t nArg2) {
+    D2Common::Stats::StatsEx::RemoveStatListAfterTimeout(pUnit, pGame->dwGameFrame);
+}
+
+} // namespace D2Game::GAME::Event::Dispatch::Monster

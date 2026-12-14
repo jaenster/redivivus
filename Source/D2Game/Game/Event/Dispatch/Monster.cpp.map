@@ -4,45 +4,6 @@
   "file": "Source/D2Game/Game/Event/Dispatch/Monster.cpp",
   "functions": [
     {
-      "name": "RemoveStatListFromUnit",
-      "address": "005a7ef0",
-      "lines": [
-        {
-          "line": 1,
-          "address": "005a7ef0"
-        }
-      ],
-      "namespace": "D2Game::GAME::Event::Dispatch::Monster",
-      "calledFunctions": [
-        "RemoveStatListFromUnit",
-        "RemoveStatListAfterTimeout"
-      ],
-      "usedTypes": [
-        "D2UnitStrc",
-        "SGAMEDATA",
-        "int32_t"
-      ],
-      "dh": "b8ac9f5c",
-      "paramStorage": [
-        [
-          "pGame",
-          "ECX:4"
-        ],
-        [
-          "pUnit",
-          "EDX:4"
-        ],
-        [
-          "nArg1",
-          "Stack[0x4]:4"
-        ],
-        [
-          "nArg2",
-          "Stack[0x8]:4"
-        ]
-      ]
-    },
-    {
       "name": "MonmodeUpdateHoverTextExpiry",
       "address": "005a7f00",
       "lines": [
