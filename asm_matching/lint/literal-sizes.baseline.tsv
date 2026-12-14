@@ -252,9 +252,9 @@
 4	Source/D2Win/Src/D2WinPalette.cpp
 1	Source/D2Win/Src/D2WinTextBox.cpp
 1	Source/D2gfx/Mac/D2GFXMacHelper.cpp
-1	Source/Fog/Source/SFile.cpp
 1	Source/Fog/Source/SSComp.cpp
 1	Source/Fog/Src/D2QSSocket.cpp
+1	Source/Fog/Src/ErrorManager.cpp
 1	Source/Fog/Src/QServer/QServer.cpp
 1	Source/Game/Main.cpp
 5	Source/MacSpecific/Source/CD2Textures/CD2Textures.cpp

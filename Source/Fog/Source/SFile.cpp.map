@@ -4,27 +4,6 @@
   "file": "Source/Fog/Source/SFile.cpp",
   "functions": [
     {
-      "name": "Unknown4",
-      "address": "00407290",
-      "lines": [
-        {
-          "line": 1,
-          "address": "00407290"
-        }
-      ],
-      "namespace": "Fog::Source::SFile",
-      "calledFunctions": [
-        "Unknown4"
-      ],
-      "dh": "cc07008c",
-      "paramStorage": [
-        [
-          "param_1",
-          "ECX:4"
-        ]
-      ]
-    },
-    {
       "name": "CalcBufferOffset",
       "address": "004072a0",
       "lines": [

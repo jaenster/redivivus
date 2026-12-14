@@ -614,6 +614,10 @@ int __fastcall Unknown3(int nBase) {
     return nBase + 0x408;
 }
 
+int __fastcall Unknown4(intptr_t pBase) {
+    return *(int*)(pBase + 0x808);
+}
+
 }}} // namespace Fog::Source::SFile
 namespace Fog { namespace Src { namespace ErrorManager {
 
