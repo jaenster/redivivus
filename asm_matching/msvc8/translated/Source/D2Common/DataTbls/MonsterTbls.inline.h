@@ -98,12 +98,11 @@ __declspec(noinline) inline BOOL __fastcall MonStatsMonStats2GetFlagsByBitOffset
 
 #ifndef D2_DEFINED_INLINE_00463900
 #define D2_DEFINED_INLINE_00463900
-__declspec(noinline) inline int32_t __fastcall CheckClassId(int32_t nClassId) {
-    if (!(nClassId < 0 || nClassId >= ITEMS::Items::sgptDataTable->nTxtMonStatsSize)) {
-      return nClassId;
+inline int32_t __fastcall CheckClassId(int32_t nClassId) {
+    if (nClassId < 0 || nClassId >= ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
+      return -1;
     }
 
-    nClassId = -1;
     return nClassId;
 }
 #endif // D2_DEFINED_INLINE_00463900

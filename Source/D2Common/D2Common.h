@@ -4477,7 +4477,7 @@ inline BOOL __fastcall MonStatsGetFlagsByBitOffset(int32_t nMonStatsId, TxtMonSt
 __attribute__((noinline)) inline int32_t __fastcall MonStatsGetBaseId(struct D2UnitStrc * pUnit);
 // The parameter arrives in a whole register; typing it from the single byte the body reads made the decompiler splice the indeterminate upper bytes back in as an uninitialised local, which then indexed an array with garbage in its high bits.
 __attribute__((noinline)) inline BOOL __fastcall MonStatsMonStats2GetFlagsByBitOffset(int32_t nMonStatsId, TXTMonStats2Field0x04DWORD nBitOffset);
-__attribute__((noinline)) inline int32_t __fastcall CheckClassId(int32_t nClassId);
+inline int32_t __fastcall CheckClassId(int32_t nClassId);
 inline uint32_t __fastcall GetSomeMonsterStatFlag(int32_t nMonsterClassId, uint32_t nStatBitIndex);
 inline int32_t __fastcall CheckMonStatId(int32_t nMonStatsId);
 int32_t __stdcall GetUpgradeDataByMonStatsId(int32_t nMonStatsId, uint32_t * pnMaxChainId, int32_t * pnChainId);
@@ -5768,12 +5768,11 @@ inline BOOL __fastcall MonStatsGetFlagsByBitOffset(int32_t nMonStatsId, TxtMonSt
 #endif // D2_DEFINED_INLINE_00457490
 #ifndef D2_DEFINED_INLINE_00463900
 #define D2_DEFINED_INLINE_00463900
-__attribute__((noinline)) inline int32_t __fastcall CheckClassId(int32_t nClassId) {
-    if (!(nClassId < 0 || nClassId >= ITEMS::Items::sgptDataTable->nTxtMonStatsSize)) {
-      return nClassId;
+inline int32_t __fastcall CheckClassId(int32_t nClassId) {
+    if (nClassId < 0 || nClassId >= ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
+      return -1;
     }
 
-    nClassId = -1;
     return nClassId;
 }
 #endif // D2_DEFINED_INLINE_00463900

@@ -447,7 +447,7 @@ static D2UnitStrc * __stdcall sSpawnMonsterWithCollisionObj(::SGAMEDATA * pGame,
     if (!_bObjColFlag) {
       return pMonster;
     }
-    if (nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize && nClassId == 0x1b0) {
+    if (D2Common::DATATBLS::MonsterTbls::CheckClassId(nClassId) == 0x1b0) {
       _bRescueQuestDone = 0;
       UNIT::SUnit::CreateUnit(UNIT_OBJECT, 0x23b, D2Common::Units::GetXPosFromDynamicPathUnit(pMonster), D2Common::Units::GetYPosFromDynamicPathUnit(pMonster), pGame, pRoom, true, 0, _bRescueQuestDone);
       return pMonster;

@@ -195,9 +195,6 @@ static __inline int __stdcall sCheckAndClampField(uint32_t eFieldType, int nMinV
     return nValue;
 }
 
-// codegen-chosen: one unused declaration sets VC8's symbol phase for the field table's register constants
-extern int gnMissileTblsSymbolPhase0;
-
 // Builds the 147-column field-descriptor table for Missiles.txt (boolean bit-flags packed at offset 4, client/server Do/Hit/Dmg function-pointer columns, param/calc columns wired through MissileCalcLinker, sub-missile and overlay name links, damage/elemental-damage-by-level rows, velocity/accel, graphics, and collision columns) and compiles it into sgtDataTable.pTxtMissiles via CompileTxt (row stride 0x1a4). Post-compile: clamps each row's CollideType into 0..8. Finally serializes the compiled missile code table to a bin file via SaveTableToBinFile ("misscode"). __fastcall, pMemory = data-table pool. Called once at data-table load.
 // @sourcefile .\DATATBLS\MissileTbls.cpp
 // 1.14d mac: 001469f9
