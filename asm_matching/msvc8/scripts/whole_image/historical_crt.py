@@ -228,7 +228,7 @@ def restore_alias(args, dest, crt):
         updated = folder / "ordered" / output.name
         obj.write(updated)
         args[idx] = str(updated)
-    if calls != 8 or blocks != 218:
+    if calls != 8 or blocks != 217:
         raise ValueError(f"Unexpected CRT alias usage: {calls} calls in {blocks} code blocks")
     (payload,) = [v for k, v in coff.archive(crt / "libcmt.lib") if k == "vsnprintf.obj"]
     if b"_vsnprintf" not in payload or b"__vsnprintf" not in payload:
