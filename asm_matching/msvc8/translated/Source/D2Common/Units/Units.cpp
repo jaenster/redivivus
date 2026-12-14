@@ -3926,6 +3926,4 @@ int32_t __stdcall ChangeAnimMode(D2UnitStrc * pUnit, int32_t nMode) {
     return 0;
 }
 
-static void * keep_00621480 = (0 ? (IsWalkOrRunMode(*(int32_t *)0), (void *)0) : (void *)0);
-
 }} // namespace D2Common::Units
