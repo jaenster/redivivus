@@ -1699,34 +1699,6 @@ static D2ChatPlayerNameNodeStrc * gpChatPlayerNameListHead = 0; D2_STATIC_GUARD(
 
 namespace D2Multi { namespace ChatDlg {
 
-// App mode multiplayer init: stash module handle and return pointer to AppModeMultiplayerReturnAppModeCaller.
-fnAppModeRun * (__fastcall AppModeMultiplayerInit)(HMODULE hModule) {
-    // Static local variables (originally global data)
-    static fnAppModeRun gpfnMultiplayerAppModeRun = &D2Multi::OOGUtilities::AppModeMultiplayerReturnAppModeCaller; D2_STATIC_GUARD(gpfnMultiplayerAppModeRun, "D2Multi::ChatDlg::AppModeMultiplayerInit::gpfnMultiplayerAppModeRun");
-    static HMODULE gbChatRoomListUIActive; D2_STATIC_GUARD_BSS(gbChatRoomListUIActive, "D2Multi::ChatDlg::AppModeMultiplayerInit::gbChatRoomListUIActive");
-
-    gbChatRoomListUIActive = hModule;
-    return &gpfnMultiplayerAppModeRun;
-}
-
-// Multiplayer app mode shutdown (no-op).
-void __stdcall AppModeMultiplayerShutdown() {
-
-}
-
-void __fastcall LauncherStringManipUtility(char * szText, char cSeparator, int32_t bFindLast) {
-    if (bFindLast) {
-      Storm::Source::SSTR::SStrChrR(szText, cSeparator);
-      return;
-    }
-
-    Storm::Source::SSTR::SStrChr(szText, cSeparator);
-}
-
-int __fastcall Unknown1(int nFlags) {
-    return nFlags & 4;
-}
-
 // Loads all predefined DC6 image resources for the Battle.net launcher UI. Constructs resource paths using sprintf into a reusable buffer, then loads each DC6 file via ImageLoadDC6 and stores the pointers in global variables (PTR_0077bc*). Resources include popup backgrounds, buttons, tabs for each character class, scrollbars, and selection/squelch auras.
 // 1.14d mac: 002ceb18
 void __stdcall ImageLoadPredefinedImagesExEx() {

@@ -346,6 +346,7 @@ set(D2_MODULE_D2Multi_GENERATED ON)
 set(D2_MODULE_D2Multi_DATA "Source/globals/D2Multi.cpp")
 set(D2_MODULE_D2Multi_UNIT_ORDER "original-address")
 set(D2_MODULE_D2Multi_UNITS
+    Source/D2Multi/D2MultiRoot.cpp  # 0043cbe0, 1 run
     Source/D2Multi/Src/ChatDlg.cpp  # 0043cc30, 16 runs
     Source/D2Multi/OOGUtilities.cpp  # 0043da50, 10 runs
     Source/D2Multi/Src/ComCallback.cpp  # 0043db90, 5 runs
