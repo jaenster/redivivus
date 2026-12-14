@@ -4,39 +4,6 @@
   "file": "Source/Fog/Source/SFile.cpp",
   "functions": [
     {
-      "name": "GetBlizzardAppDataPath",
-      "address": "00406c40",
-      "lines": [
-        {
-          "line": 1,
-          "address": "00406c40"
-        }
-      ],
-      "namespace": "Fog::Source::SFile",
-      "calledFunctions": [
-        "GetBlizzardAppDataPath",
-        "SStrPack",
-        "SStrLen",
-        "SafeCreateDirectoryTree",
-        "SStrCopy",
-        "__security_check_cookie"
-      ],
-      "usedTypes": [
-        "uint32_t"
-      ],
-      "dh": "be31726e",
-      "paramStorage": [
-        [
-          "szOutPath",
-          "ECX:4"
-        ],
-        [
-          "nMaxLen",
-          "EDX:4"
-        ]
-      ]
-    },
-    {
       "name": "sGetSaveGamePath",
       "address": "00406d30",
       "lines": [
