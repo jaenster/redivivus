@@ -5520,14 +5520,6 @@ static D2_FORCEINLINE uint32_t ITEMS_CheckItemFlagInline(D2UnitStrc * pUnit, uin
     return 0;
 }
 
-static D2_FORCEINLINE int ITEMS_GetQualityInline(D2UnitStrc * pUnit) {
-    if (D2UnitDataItemStrc* pItemData = ITEMS_GetItemDataInline(pUnit)) {
-      return pItemData->eQuality;
-    }
-
-    return QUALITY_NORMAL;
-}
-
 static D2_FORCEINLINE int ITEMS_GetQualityByTypeInline(D2UnitStrc * pUnit) {
     if (D2UnitDataItemStrc* pItemData = ITEMS_GetItemDataByTypeInline(pUnit)) {
       return pItemData->eQuality;
@@ -5606,7 +5598,7 @@ static void __stdcall SerializeComplexItem(D2UnitStrc * pItemUnit, D2BitBufferSt
     }
 
     ITEMS_WriteBitsInline(pBitBuffer, min(ITEMS_GetItemLevel(pItemUnit), 99), 7);
-    ITEMS_WriteBitsInline(pBitBuffer, ITEMS_GetQualityInline(pItemUnit), 4);
+    ITEMS_WriteBitsInline(pBitBuffer, ITEMS_GetItemQuality(pItemUnit), 4);
     ITEMS_WriteBitsInline(pBitBuffer, GetTxtItemTypesVarinvgfx(pItemUnit) != 0, 1);
     if (GetTxtItemTypesVarinvgfx(pItemUnit)) {
       ITEMS_WriteBitsInline(pBitBuffer, GetItemDataVariant(pItemUnit), 3);
@@ -5792,7 +5784,7 @@ static void __stdcall SerializeComplexItem(D2UnitStrc * pItemUnit, D2BitBufferSt
     }
 
     int32_t nStatLists = 0;
-    if (Units::GetTypeInline(pItemUnit) == UNIT_ITEM && ITEMS_GetQualityInline(pItemUnit) == QUALITY_SET) {
+    if (Units::GetTypeInline(pItemUnit) == UNIT_ITEM && ITEMS_GetItemQuality(pItemUnit) == QUALITY_SET) {
       uint32_t nSetMask = 0;
       for (int32_t i = 0; i < (int32_t)_countof(aSetItemsStateList); ++i) {
         if (Stats::StatsEx::GetStatList(pItemUnit, aSetItemsStateList[i], 0x2040) || Stats::StatsEx::GetStatList(pItemUnit, aSetItemsStateList[i], 0x40)) {
