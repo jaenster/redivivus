@@ -1516,6 +1516,5 @@ int __fastcall deflateInit_(z_stream * strm, uint32_t level, char * version, int
 }
 
 static void * keep_00427700 = (0 ? (read_buf(*(z_stream * *)0, *(uint8_t * *)0, *(uint32_t *)0), (void *)0) : (void *)0);
-static void * keep_00427420 = (0 ? (putShortMSB(*(deflate_state * *)0, *(uint32_t *)0), (void *)0) : (void *)0);
 
 } // namespace Storm::_3rdparty::zlib::deflate
