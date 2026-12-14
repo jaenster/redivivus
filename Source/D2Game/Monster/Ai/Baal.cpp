@@ -575,7 +575,7 @@ static bool __stdcall sSpawnClone(::SGAMEDATA * pGame, D2AiGeneralStrc * pAiGene
       return false;
     }
 
-    int nCloneClassId = D2Common::DATATBLS::MonsterTbls::ValidateClassIdInline(MonsterUnitClone);
+    int nCloneClassId = D2Common::DATATBLS::MonsterTbls::CheckClassId(MonsterUnitClone);
     uint32_t nSpawnX;
     uint32_t nSpawnY;
     eD2MonsterAnimMode eSpawnMode = eD2MonsterAnimMode_ns::Neutral;
