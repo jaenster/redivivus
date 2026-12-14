@@ -1077,6 +1077,4 @@ BOOL __stdcall IsAllyOf(D2UnitStrc * pUnit, D2UnitStrc * pRosterUnit) {
     return 0;
 }
 
-static void * keep_0064faa0 = (0 ? (DrlgPathMoveUnitToRoom(*(D2DynamicPathStrc * *)0, *(D2RoomStrc * *)0), (void *)0) : (void *)0);
-
 } // namespace D2Common::PATH::Path
