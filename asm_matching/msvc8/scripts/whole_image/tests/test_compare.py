@@ -629,7 +629,7 @@ class CompareTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 initialized.path_steps(inputs(target, steps, sizes))
 
-    def test_typed_map_ai_uses_the_original_table_owner(self):
+    def test_run_datamap_places_a_renamed_table(self):
         owner = "Source/D2Game/Monster/Ai/AiThink4"
         new = (
             "?gaMapAiDirectionHandlers@?1??ExecuteMapAiBehavior@AI@Monster@D2Game@@"
@@ -637,10 +637,11 @@ class CompareTests(unittest.TestCase):
         )
         old = new.replace("@4PAP6I_N012PAU", "@4PAP6I_N01PAXPAU")
         table = {(owner, old): {"address": "00741d74", "ours_size": "28"}}
-        self.assertEqual(initialized.addr(owner, new, table, {}, {}), (0x741D74, 28))
+        unique = {new: []}
+        self.assertEqual(initialized.addr(owner, new, table, unique, {}), (0, 0))
+        self.assertEqual(initialized.addr(owner, new, table, unique, {new: 0x741D74}), (0x741D74, 0))
         table[owner, new] = {"address": "00741d78", "ours_size": "28"}
-        self.assertEqual(initialized.addr(owner, new, table, {}, {}), (0x741D74, 28))
-        self.assertEqual(initialized.addr("other", new, table, {new: []}, {}), (0, 0))
+        self.assertEqual(initialized.addr(owner, new, table, unique, {new: 0x741D74}), (0x741D78, 28))
 
     def test_storage_requires_distinct_addresses(self):
         base = zerofill.BSS_START

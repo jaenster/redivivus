@@ -31,13 +31,11 @@ def script(name, *args):
     run(sys.executable, *flags, "-B", "-u", HERE / name, *args)
 
 
-def audit(oracle, out):
-    # build.py mapped the functions after the oracle build. The audit
-    # judges the same pairs that the layout used.
-    mapping = checked_path(compare.run_table("funcmap", out))
-    path = mapping.parent
-    result = path / "current.tsv"
-    run(oracle, "audit", "--root", compare.ROOT, "--funcmap", mapping, "--out", result)
+def audit(out):
+    # build.py mapped and audited the functions after the oracle build.
+    # The layout used that map and the datamap the audit wrote.
+    result = checked_path(compare.run_table("current", out))
+    path = result.parent
     summary = result.with_suffix(".tsv.summary").read_text("utf-8")
     if "Without the C runtime: 14887 of 14887 functions MATCH" not in summary:
         raise ValueError(f"Unexpected result of the ordinary object audit in {path}")
@@ -102,7 +100,7 @@ def reproduce(options):
         )
     os.environ["LIB"] = str(crt) + ";" + os.environ["LIB"]
     script("historical.py", "--root", out, "--inputs", sdk, "--crt-dir", crt)
-    current = audit(oracle, out)
+    current = audit(out)
     checked = out / "historical/packaged"
     script("compare.py", checked, "--require-game-identical", "--require-code-identical")
     for test in ("test_compare", "test_historical"):

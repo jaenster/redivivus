@@ -46,12 +46,17 @@ def read_table(path):
         return list(csv.DictReader(f, delimiter="\t"))
 
 
+def run_rows(name):
+    path = run_table(name)
+    if not path.is_file():
+        raise ValueError(f"Missing {path}. build.py maps and audits the functions after the oracle build")
+    return read_table(path)
+
+
 def function_rows():
     """The function map that build.py made for this run."""
     path = run_table("funcmap")
-    if not path.is_file():
-        raise ValueError(f"Missing {path}. build.py maps the functions after the oracle build")
-    rows = read_table(path)
+    rows = run_rows("funcmap")
     # A function of the original keeps its address under any name. The
     # layout needs every one that the tracked map pairs.
     mapped = {row["start"] for row in rows}
@@ -62,15 +67,12 @@ def function_rows():
 
 
 def evidence(name):
-    """A tracked evidence table, except the function map made for this run."""
+    """A tracked evidence table, except the function map and datamap made for this run."""
     if name == "funcmap":
         return function_rows()
-    rows = read_table(ROOT / f"evidence/{name}.tsv")
     if name == "datamap":
-        names = renames()
-        for row in rows:
-            row["symbol"] = names.get(row["symbol"], row["symbol"])
-    return rows
+        return run_rows("datamap")
+    return read_table(ROOT / f"evidence/{name}.tsv")
 
 
 def data_symbols():

@@ -70,10 +70,14 @@ def compile_objects(oracle, vc, force=False):
     cmd = [oracle, "build", "--root", ROOT, "-j", "1", "--with-data", "--extra", EXTRA, *rebuild]
     print("Building game objects and global definitions with one worker", flush=True)
     run(cmd, OUTPUT / "build.log", cwd=REPO)
-    # Name every function as the tree now does, before any link uses it.
+    # Name every function, and every global that aligned code uses, as the
+    # tree now does, before any link uses them. The audit writes the
+    # globals' addresses into datamap.tsv beside its result.
     funcmap = run_table("funcmap")
     funcmap.parent.mkdir(exist_ok=True)
     run([oracle, "map", "--root", ROOT, "--out", funcmap], OUTPUT / "map.log", cwd=REPO)
+    audit = [oracle, "audit", "--root", ROOT, "--funcmap", funcmap, "--out", run_table("current")]
+    run(audit, OUTPUT / "audit.log", cwd=REPO)
     objects = {}
     for folder in (CACHE, EXTRA):
         with (folder / "compile_status.tsv").open(encoding="utf-8-sig", newline="") as f:
