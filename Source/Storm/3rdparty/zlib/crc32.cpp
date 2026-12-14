@@ -2291,6 +2291,4 @@ uint32_t __fastcall crc32(uint32_t crc, uint8_t * buf, uint32_t len) {
     return crc ^ 0xffffffffUL;
 }
 
-static void * keep_0042d700 = (0 ? (crc32_big(*(uint32_t *)0, *(uint8_t * *)0, *(uint32_t *)0), (void *)0) : (void *)0);
-
 } // namespace Storm::_3rdparty::zlib::crc32
