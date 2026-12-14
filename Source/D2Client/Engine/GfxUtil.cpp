@@ -1190,9 +1190,9 @@ uint32_t __fastcall GetUnitCofDirectionOnScreen(D2UnitStrc * pUnit, uint32_t nUn
     return nResult;
 }
 
-// codegen-chosen: the unit's composite inventory through a forced-inline wrapper whose owner flag is its own
+// codegen-chosen: the unit's composite inventory through an inline wrapper whose owner flag is its own
 // local, as the original expands it
-static D2_FORCEINLINE D2InventoryStrc* GFXUTIL_GetCompositeInventory(D2UnitStrc* pUnit) {
+static inline D2InventoryStrc* GFXUTIL_GetCompositeInventory(D2UnitStrc* pUnit) {
     int nInventoryOwner;
     return Gfx::GetEffectiveInventory(pUnit, &nInventoryOwner);
 }
