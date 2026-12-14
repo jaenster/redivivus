@@ -182,7 +182,7 @@ static D2RoomExStrc * sDrlgRoomExMoveToActivationList(D2RoomExStrc * pRoomEx, ui
 }
 
 // Sets RoomEx activation priority to 0 (highest). Wrapper for sDrlgRoomExMoveToActivationList(pRoomEx, 0).
-static void sDrlgRoomExSetPriority0(D2RoomExStrc * pRoomEx) {
+static inline void sDrlgRoomExSetPriority0(D2RoomExStrc * pRoomEx) {
     sDrlgRoomExMoveToActivationList(pRoomEx, 0);
 }
 
@@ -200,7 +200,7 @@ static D2RoomExStrc * __stdcall DrlgRoomExSetPriority3(D2RoomExStrc * pRoomExStr
 // Alternate entry point to set RoomEx activation priority to 0 (highest). Uses fastcall convention. Wrapper for sDrlgRoomExMoveToActivationList(pRoomEx, 0).
 // 1.14d mac: 0014c29f
 void __fastcall ActivationHandler0SetRoomExPriority0(D2RoomExStrc * pRoomEx) {
-    sDrlgRoomExMoveToActivationList(pRoomEx, 0);
+    sDrlgRoomExSetPriority0(pRoomEx);
 }
 
 // Activates a RoomEx if it has no D2RoomStrc allocated and is not flagged 0x100000. Calls sDrlgRoomExInitRoomExData to fully initialize room data, then resets the activation cooldown timer based on client/server mode.
@@ -659,7 +659,6 @@ static void __stdcall sDrlgRoomSetArreatSummitColors(D2DrlgEnvironmentStrc * pAm
 
 namespace D2Common::DUNGEON::Dungeon {
 
-static void * keep_0061b290 = (0 ? (sDrlgRoomExSetPriority0(*(D2RoomExStrc * *)0), (void *)0) : (void *)0);
 static void * keep_0061b2a0 = (0 ? (DrlgRoomExSetPriority1(*(D2RoomExStrc * *)0), (void *)0) : (void *)0);
 static void * keep_0061b2b0 = (0 ? (DrlgRoomExSetPriority3(*(D2RoomExStrc * *)0), (void *)0) : (void *)0);
 static void * keep_0061ba10 = (0 ? (LevelIsNotTownAndNotArreatSummit(*(eD2LevelId *)0), (void *)0) : (void *)0);
