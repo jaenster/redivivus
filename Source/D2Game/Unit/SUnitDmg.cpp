@@ -3370,7 +3370,6 @@ uint16_t __fastcall DamageCalcHitCheck(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
     return wHitFlags;
 }
 
-static void * keep_0057a950 = (0 ? (DamageApplyLifeDamage(*(D2UnitStrc * *)0, *(int32_t *)0), (void *)0) : (void *)0);
 static void * keep_0057b7a0 = (0 ? (DamageApplyTargetArmorClassReduction(*(D2UnitStrc * *)0, *(D2UnitStrc * *)0), (void *)0) : (void *)0);
 static void * keep_0057cea0 = (0 ? (DamageSetDefaultHitClass(*(D2UnitStrc * *)0, *(D2DamageStrc * *)0), (void *)0) : (void *)0);
 static void * keep_0057cec0 = (0 ? (DamageSetElementalHitClass(*(D2DamageStrc * *)0), (void *)0) : (void *)0);
