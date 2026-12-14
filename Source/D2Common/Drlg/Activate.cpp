@@ -638,23 +638,11 @@ void __fastcall DrlgRoomExDemoteIfReady(D2RoomExStrc * pRoomEx) {
     sDrlgRoomExDemoteAndActivate(pRoomEx);
 }
 
-// Sets special RGB color values (0xF5, 0xF0, 0xFF) for the Arreat Summit level environment. Only applies when the level ID matches LEVEL_ArreatSummit.
-static void __stdcall sDrlgRoomSetArreatSummitColors(D2DrlgEnvironmentStrc * pAmbientColorBytes, eD2LevelId nLevelId) {
-    if (nLevelId != LEVEL_ArreatSummit) {
-      return;
-    }
-
-    pAmbientColorBytes->nGlobalLightRed = 0xf5;
-    pAmbientColorBytes->nGlobalLightGreen = 0xf0;
-    pAmbientColorBytes->nGlobalLightBlue = 0xff;
-}
-
 } // namespace D2Common::DUNGEON::Dungeon
 
 
 namespace D2Common::DUNGEON::Dungeon {
 
 static void * keep_0061ba10 = (0 ? (LevelIsNotTownAndNotArreatSummit(*(eD2LevelId *)0), (void *)0) : (void *)0);
-static void * keep_0061bb60 = (0 ? (sDrlgRoomSetArreatSummitColors(*(D2DrlgEnvironmentStrc * *)0, *(eD2LevelId *)0), (void *)0) : (void *)0);
 
 } // namespace D2Common::DUNGEON::Dungeon

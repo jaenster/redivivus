@@ -4,6 +4,35 @@
   "file": "Source/D2Common/Environment.cpp",
   "functions": [
     {
+      "name": "sDrlgRoomSetArreatSummitColors",
+      "address": "0061bb60",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0061bb60"
+        }
+      ],
+      "namespace": "D2Common::Environment::Environment",
+      "calledFunctions": [
+        "sDrlgRoomSetArreatSummitColors"
+      ],
+      "usedTypes": [
+        "D2DrlgEnvironmentStrc",
+        "eD2LevelId"
+      ],
+      "dh": "88d71adc",
+      "paramStorage": [
+        [
+          "pAmbientColorBytes",
+          "EAX:4"
+        ],
+        [
+          "nLevelId",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
       "name": "sDrlgEnvUpdateLightIntensity",
       "address": "0061bb80",
       "lines": [
