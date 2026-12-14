@@ -562,7 +562,6 @@ static uint32_t gaCelCmpDirectionLookupByDirectionAndFrame[512] = {
     0x3f
 }; D2_STATIC_GUARD(gaCelCmpDirectionLookupByDirectionAndFrame, "gaCelCmpDirectionLookupByDirectionAndFrame");
 static pfnCelPixelDataFree gpCelPixelDataFreeCallback = (pfnCelPixelDataFree)0; D2_STATIC_GUARD(gpCelPixelDataFreeCallback, "gpCelPixelDataFreeCallback");
-static LONG lpAddend_008f03e4 = 0; D2_STATIC_GUARD(lpAddend_008f03e4, "lpAddend_008f03e4");
 
 namespace D2CMP::SRC::CelCmp {
 
@@ -2622,24 +2621,6 @@ void __thiscall BitStreamAdvanceBits(D2CodecBitStateStrc * pThis, int32_t nBitCo
     uint32_t nNewBitPos = pThis->nBitOffset + nBitCount;
     pThis->nBitOffset = nNewBitPos & 0x1f;
     pThis->pCurWord += (int)nNewBitPos / 32;
-}
-
-void __stdcall GfxInitGlobalCriticalSection() {
-    LONG nTmp = InterlockedIncrement(&lpAddend_008f03e4);
-    if (nTmp != 1) {
-      return;
-    }
-
-    /* LPCRITICAL_SECTION lpCriticalSection for InitializeCriticalSection */ InitializeCriticalSection(&gCelDecompressCritSect);
-}
-
-void __stdcall GfxFreeGlobalCriticalSection() {
-    LONG nTmp = InterlockedDecrement(&lpAddend_008f03e4);
-    if (nTmp) {
-      return;
-    }
-
-    /* LPCRITICAL_SECTION lpCriticalSection for DeleteCriticalSection */ DeleteCriticalSection(&gCelDecompressCritSect);
 }
 
 void __fastcall ApplyColorKeyToAllPixels(void * pFrameData, pfnTilecmpPixelCallback pfnPixelCallback, uint32_t dwColorKey) {

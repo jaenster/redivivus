@@ -144,6 +144,7 @@ D2CodecPixelBufferEntryStrc gaCodecFrameDecodeBuffer[5625] = {}; D2_GLOBAL_GUARD
 static_assert(sizeof(void*) != 4 || sizeof(D2CodecPixelBufferEntryStrc) == 0x14, "memset(n * sizeof(D2CodecPixelBufferEntryStrc)): the 32-bit layout must be the 0x14 bytes 1.14d clears per block");
 static_assert(sizeof(void*) != 4 || sizeof(gaCodecFrameDecodeBuffer) == 0x1b774, "memset(sizeof(gaCodecFrameDecodeBuffer)): the 32-bit table must be the 0x1b774 bytes 1.14d clears");
 static_assert(sizeof(void*) != 4 || sizeof(D2CodecFrameIterStrc) == 0x3c, "memset(sizeof(D2CodecFrameIterStrc)): the 32-bit layout must be the 0x3c bytes 1.14d clears");
+static LONG lpAddend_008f03e4 = 0; D2_STATIC_GUARD(lpAddend_008f03e4, "lpAddend_008f03e4");
 
 namespace D2CMP::SRC::Codec {
 
@@ -840,3 +841,25 @@ void * __fastcall DecompressAllFrames(uint32_t * pdwCompressedData, D2PoolManage
 }
 
 } // namespace D2CMP::SRC::Codec
+
+namespace D2CMP::SRC::CelCmp {
+
+void __stdcall GfxInitGlobalCriticalSection() {
+    LONG nTmp = InterlockedIncrement(&lpAddend_008f03e4);
+    if (nTmp != 1) {
+      return;
+    }
+
+    /* LPCRITICAL_SECTION lpCriticalSection for InitializeCriticalSection */ InitializeCriticalSection(&gCelDecompressCritSect);
+}
+
+void __stdcall GfxFreeGlobalCriticalSection() {
+    LONG nTmp = InterlockedDecrement(&lpAddend_008f03e4);
+    if (nTmp) {
+      return;
+    }
+
+    /* LPCRITICAL_SECTION lpCriticalSection for DeleteCriticalSection */ DeleteCriticalSection(&gCelDecompressCritSect);
+}
+
+} // namespace D2CMP::SRC::CelCmp

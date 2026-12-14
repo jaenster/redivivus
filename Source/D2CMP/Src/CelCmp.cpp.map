@@ -1414,36 +1414,6 @@
       ]
     },
     {
-      "name": "GfxInitGlobalCriticalSection",
-      "address": "0060cd30",
-      "lines": [
-        {
-          "line": 1,
-          "address": "0060cd30"
-        }
-      ],
-      "namespace": "D2CMP::SRC::CelCmp",
-      "calledFunctions": [
-        "GfxInitGlobalCriticalSection"
-      ],
-      "dh": "23df428f"
-    },
-    {
-      "name": "GfxFreeGlobalCriticalSection",
-      "address": "0060cd50",
-      "lines": [
-        {
-          "line": 1,
-          "address": "0060cd50"
-        }
-      ],
-      "namespace": "D2CMP::SRC::CelCmp",
-      "calledFunctions": [
-        "GfxFreeGlobalCriticalSection"
-      ],
-      "dh": "45d25af4"
-    },
-    {
       "name": "ApplyColorKeyToAllPixels",
       "address": "0060d110",
       "lines": [
