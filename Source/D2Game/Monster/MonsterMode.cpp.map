@@ -2045,6 +2045,45 @@
           "EDX:4"
         ]
       ]
+    },
+    {
+      "name": "MonmodeEndTrappedSoulSkill",
+      "address": "005a83e0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005a83e0"
+        }
+      ],
+      "namespace": "D2Game::GAME::Event::Dispatch::Monster",
+      "calledFunctions": [
+        "MonmodeEndTrappedSoulSkill",
+        "SetCurrentSkill",
+        "MonStatsGetMonStats2",
+        "GetTargetEx",
+        "ExecuteLifecycleTransition",
+        "StatsGetState",
+        "CheckForModeZeroDeath",
+        "ExecuteAiFunc"
+      ],
+      "usedTypes": [
+        "D2ModeChangeStrc",
+        "D2MonStats2Txt",
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "uint8_t"
+      ],
+      "dh": "a848cc9c",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ]
+      ]
     }
   ]
 }
