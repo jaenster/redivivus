@@ -911,7 +911,7 @@ void __fastcall AllocDrlgFile(D2DrlgFileStrc * * ppDrlgFile, D2PoolManagerStrc *
 
 // Finds the file cache's node of a loaded preset file, and the node before it (nullptr when it is the first).
 // *ppCurrent is nullptr when the file is not in the cache.
-static D2_FORCEINLINE void FindCachedFile(D2DrlgFileStrc * * ppDrlgFile, D2DrlgFileCacheNodeStrc * * ppPrevious, D2DrlgFileCacheNodeStrc * * ppCurrent) {
+static inline void FindCachedFile(D2DrlgFileStrc * * ppDrlgFile, D2DrlgFileCacheNodeStrc * * ppPrevious, D2DrlgFileCacheNodeStrc * * ppCurrent) {
     *ppPrevious = nullptr;
     for (*ppCurrent = gpDrlgFileCache; *ppCurrent; *ppCurrent = (*ppCurrent)->pNext) {
       if ((*ppCurrent)->pDrlgFile == *ppDrlgFile) {
