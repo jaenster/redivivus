@@ -101,15 +101,6 @@ static inline void SetMagixPrefixInline(D2UnitStrc * pUnit, int32_t wMagicPrefix
     }
 }
 
-// Whether an item lies on the floor (on the ground or still dropping).
-static inline BOOL ITEMS_IsOnGroundInline(D2UnitStrc * pItem) {
-    if (pItem && (pItem->eAnimMode.eItemMode == Ground || pItem->eAnimMode.eItemMode == Dropped)) {
-      return TRUE;
-    }
-
-    return FALSE;
-}
-
 // GetLine (D2Common::ITEMS::Items) as the game inlines it: sGetItemQuality 00558640.
 static inline D2ItemTypesTxt * ItemTypes_GetLineInline(int32_t nItemType) {
     if (nItemType >= 0 && nItemType < sgptDataTable->nTxtItemTypesSize) {
