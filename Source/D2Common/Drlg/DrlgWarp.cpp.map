@@ -105,6 +105,37 @@
       ]
     },
     {
+      "name": "UpdateWarpRoomExDeselect",
+      "address": "0066abe0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0066abe0"
+        }
+      ],
+      "namespace": "D2Common::Drlg::DrlgRoom",
+      "calledFunctions": [
+        "UpdateWarpRoomExDeselect"
+      ],
+      "usedTypes": [
+        "D2DrlgRoomExRoomTileNodeStrc",
+        "D2DrlgTileDataStrc",
+        "D2RoomExStrc",
+        "eD2LevelId"
+      ],
+      "dh": "56eaf0fc",
+      "paramStorage": [
+        [
+          "pRoomEx",
+          "ECX:4"
+        ],
+        [
+          "eLevel",
+          "EDX:4"
+        ]
+      ]
+    },
+    {
       "name": "GetWarpsIdIfExists",
       "address": "0066aec0",
       "lines": [

@@ -58,35 +58,6 @@ static inline D2RoomStrc * InitAndGetRoomInline(D2RoomExStrc * pRoomEx) {
     return pRoomEx->pRoom;
 }
 
-void __fastcall UpdateWarpRoomExDeselect(D2RoomExStrc * pRoomEx, eD2LevelId eLevel) {
-    D2DrlgRoomExRoomTileNodeStrc* pTileGrid = pRoomEx->pRoomTileNodes;
-    while (pTileGrid) {
-      if (pTileGrid->pLvlWarpTxt->Id == eLevel) {
-        break;
-      }
-
-      pTileGrid = pTileGrid->pRoomTileNext;
-    }
-
-    if (!pTileGrid) {
-      return;
-    }
-
-    D2DrlgTileDataStrc* pFloorTile = pTileGrid->pTileListSetOnSelect;
-    if (!pFloorTile) {
-      return;
-    }
-
-    do {
-      pFloorTile->nFlags &= -9;
-      pFloorTile = pFloorTile->pNext;
-    } while (pFloorTile);
-
-    for (pFloorTile = pTileGrid->pTileListClearedOnSelect; pFloorTile; pFloorTile = pFloorTile->pNext) {
-      pFloorTile->nFlags |= 8;
-    }
-}
-
 // The seed roll of SEED_RollLimitedRandomNumber, written with the high word read first.
 // codegen-chosen: this operand order decides the spawn point walk's registers below
 static D2_FORCEINLINE uint32_t DRLGSPAWN_RollSeedLimited(D2SeedStrc * pSeed, int nMax) {
