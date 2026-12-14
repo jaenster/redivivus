@@ -320,7 +320,7 @@ static void __stdcall sSetMinionsForBoss(D2RoomCoordListStrc * pRoomCoordList, i
     } while (nLeft);
 }
 
-static uint32_t __stdcall sSpawnUniquePackInRoom(D2RoomStrc * pRoom, ::SGAMEDATA * pGame, D2RoomCoordListStrc * pCoordList, uint32_t nClassId) {
+static inline uint32_t __stdcall sSpawnUniquePackInRoom(D2RoomStrc * pRoom, ::SGAMEDATA * pGame, D2RoomCoordListStrc * pCoordList, uint32_t nClassId) {
     D2UnitStrc* pUnit = SpawnUniquePack(pGame, pRoom, pCoordList, nClassId, 1, 0, 0, 1);
     if (!pUnit) {
       return 0;
@@ -774,9 +774,7 @@ void __fastcall SpawnRoomMonsters(::SGAMEDATA * pGame, D2RoomStrc * pRoom) {
               switch (nSpawnType) {
                 case 0: {
                   const int nUniqueClassId = SKILLS::SkillItem::MonRegionRollRandomMonsterType(pGame, pMonsterRegion, pRoom, &pMonStatLine, 0, 1);
-                  D2UnitStrc* pBoss = SpawnUniquePack(pGame, pRoom, pCoordList, nUniqueClassId, 1, 0, 0, 1);
-                  if (pBoss) {
-                    sSetMinionsForBoss(pCoordList, nUniqueClassId, pGame, pBoss);
+                  if (sSpawnUniquePackInRoom(pRoom, pGame, pCoordList, nUniqueClassId)) {
                     bSpawned = TRUE;
                   }
                   break;
@@ -896,6 +894,5 @@ void __fastcall TrySpawnWanderingMonster(::SGAMEDATA * pGame, D2RoomStrc * pRoom
     }
 }
 
-static void * keep_0054e260 = (0 ? (sSpawnUniquePackInRoom(*(D2RoomStrc * *)0, *(::SGAMEDATA * *)0, *(D2RoomCoordListStrc * *)0, *(uint32_t *)0), (void *)0) : (void *)0);
 
 } // namespace D2Game::Monsters::Spawn
