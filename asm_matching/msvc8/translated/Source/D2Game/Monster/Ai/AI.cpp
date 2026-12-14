@@ -5314,20 +5314,12 @@ void __fastcall ThinkFingerMage(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiPar
     PlanNextAiMove(pGame, pUnit, 0xf);
 }
 
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_9(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlags >> 9 & 1;
-}
-
 // 1.14d mac: 0029a66b
 D2UnitStrc * __fastcall FindCorpseForRaising(int pGame, D2UnitStrc * pUnit, D2UnitStrc * pCandidate, D2MonsterAiParameterStruct * ppSearchParams) {
     int32_t nAlignmentResult;
     BOOL bIsDead;
     uint32_t pDistToUnit;
-    if (pUnit != pCandidate && (pCandidate ? UnitGetType(pCandidate) : UNIT_COUNT) == UNIT_MONSTER && !FlagBit_D2UnitStrc_eUnitFlags_9(pCandidate) && D2Common::Units::CheckFlags(pCandidate, UNITFLAG_TARGETABLE)) {
+    if (pUnit != pCandidate && (pCandidate ? UnitGetType(pCandidate) : UNIT_COUNT) == UNIT_MONSTER && !D2Common::Units::CheckFlags(pCandidate, UNITFLAG_ISMERC) && D2Common::Units::CheckFlags(pCandidate, UNITFLAG_TARGETABLE)) {
       int bHasPassiveState;
       bIsDead = D2Common::Monsters::MONSTERS::CheckIfMonsterIsDead(pCandidate);
       if (bIsDead) {
