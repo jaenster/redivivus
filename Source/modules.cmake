@@ -323,7 +323,7 @@ set(D2_MODULE_D2Launch_UNITS
     Source/D2Launch/D2LaunchRoot.cpp  # 0042f7a0, 7 runs
     Source/D2Launch/Src/CharSel.cpp  # 004379c0, 3 runs
     Source/D2Launch/Launcher.cpp  # 0043b490, 1 run
-    Source/D2Launch/SaveFile.cpp  # 0043c530, 1 run
+    Source/D2Launch/SaveFile.cpp  # 0043c530, 2 runs
 )
 
 # D2Multi -> Storm (import): 1.13d D2Multi import table: 11 symbol(s) from Storm; also in 1.13c, 1.10f
@@ -347,7 +347,7 @@ set(D2_MODULE_D2Multi_DATA "Source/globals/D2Multi.cpp")
 set(D2_MODULE_D2Multi_UNIT_ORDER "original-address")
 set(D2_MODULE_D2Multi_UNITS
     Source/D2Multi/D2MultiRoot.cpp  # 0043cbe0, 1 run
-    Source/D2Multi/Src/ChatDlg.cpp  # 0043cc30, 16 runs
+    Source/D2Multi/Src/ChatDlg.cpp  # 0043cc30, 2 runs
     Source/D2Multi/OOGUtilities.cpp  # 0043da50, 10 runs
     Source/D2Multi/Src/ComCallback.cpp  # 0043db90, 5 runs
 )

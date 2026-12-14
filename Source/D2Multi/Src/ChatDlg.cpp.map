@@ -3688,38 +3688,6 @@
           "EDX:4"
         ]
       ]
-    },
-    {
-      "name": "StaticInitChatMultiplayerUIActive",
-      "address": "006ca960",
-      "lines": [
-        {
-          "line": 1,
-          "address": "006ca960"
-        }
-      ],
-      "namespace": "D2Multi::ChatDlg",
-      "calledFunctions": [
-        "StaticInitChatMultiplayerUIActive",
-        "SStrHash"
-      ],
-      "dh": "a767c6a7"
-    },
-    {
-      "name": "StaticInitGbChatLobbyInitialize",
-      "address": "006ca980",
-      "lines": [
-        {
-          "line": 1,
-          "address": "006ca980"
-        }
-      ],
-      "namespace": "D2Multi::ChatDlg",
-      "calledFunctions": [
-        "StaticInitGbChatLobbyInitialize",
-        "SStrHash"
-      ],
-      "dh": "49685c70"
     }
   ]
 }

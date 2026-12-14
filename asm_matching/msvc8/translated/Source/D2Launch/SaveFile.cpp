@@ -292,3 +292,25 @@ BOOL __fastcall UpdateSaveFileToExpansion(char * szCharname) {
 }
 
 }} // namespace D2Launch::Launcher
+
+// The two name hashes are this file's: their .bss (0077ad60, 0077ad64) follows SAVEFILE
+// and precedes D2Multi's first object (0077ad68), and the Mac build computes both in the
+// static initializer that ends its save-file code (002cbd10). They keep the names and the
+// namespace the tree gave them.
+namespace D2Multi { namespace ChatDlg {
+
+void StaticInitChatMultiplayerUIActive() {
+    // Static local variables (originally global data)
+    static unsigned int gbChatMultiplayerUIActive; D2_STATIC_GUARD_BSS(gbChatMultiplayerUIActive, "D2Multi::ChatDlg::StaticInitChatMultiplayerUIActive::gbChatMultiplayerUIActive");
+
+    gbChatMultiplayerUIActive = Storm::Source::SSTR::SStrHash("Header", 0, 0);
+}
+
+void StaticInitGbChatLobbyInitialize() {
+    // Static local variables (originally global data)
+    static unsigned int gbChatLobbyInitialize; D2_STATIC_GUARD_BSS(gbChatLobbyInitialize, "D2Multi::ChatDlg::StaticInitGbChatLobbyInitialize::gbChatLobbyInitialize");
+
+    gbChatLobbyInitialize = Storm::Source::SSTR::SStrHash("Game Time", 0, 0);
+}
+
+}} // namespace D2Multi::ChatDlg

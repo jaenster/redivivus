@@ -5301,18 +5301,4 @@ int __fastcall SendChatMessage(char * szText, int32_t bUseChannelPrefix) {
     return OOGUtilities::ChatSendOutOfGameMessage();
 }
 
-void StaticInitChatMultiplayerUIActive() {
-    // Static local variables (originally global data)
-    static unsigned int gbChatMultiplayerUIActive; D2_STATIC_GUARD_BSS(gbChatMultiplayerUIActive, "D2Multi::ChatDlg::StaticInitChatMultiplayerUIActive::gbChatMultiplayerUIActive");
-
-    gbChatMultiplayerUIActive = Storm::Source::SSTR::SStrHash("Header", 0, 0);
-}
-
-void StaticInitGbChatLobbyInitialize() {
-    // Static local variables (originally global data)
-    static unsigned int gbChatLobbyInitialize; D2_STATIC_GUARD_BSS(gbChatLobbyInitialize, "D2Multi::ChatDlg::StaticInitGbChatLobbyInitialize::gbChatLobbyInitialize");
-
-    gbChatLobbyInitialize = Storm::Source::SSTR::SStrHash("Game Time", 0, 0);
-}
-
 } // namespace D2Multi::ChatDlg
