@@ -634,6 +634,17 @@ void * __fastcall ReAllocClientMemory(void * pMemory, size_t nSize, char * szFil
     return pNewMemory;
 }
 
+// Allocates server-side memory from the pool manager. Returns void* to allocated memory. Calls ErrorHandler on allocation failure.
+// 1.14d mac: 002f3348
+void * __fastcall AllocServerMemory(D2PoolManagerStrc * pPoolManagerStrc, size_t nSize, char * szFile, int32_t nLine, int32_t nNull) {
+    void* pMemory = Memory::Alloc(gpServerMemHeap ? (D2PoolManagerStrc*)pPoolManagerStrc : nullptr, nSize, szFile, nLine);
+    if (!pMemory) {
+      Src::ErrorManager::ErrorHandler(ERROR_OutOfMemoryError, szFile, nLine, "");
+    }
+
+    return pMemory;
+}
+
 }} // namespace Fog::Memory
 
 namespace Fog {

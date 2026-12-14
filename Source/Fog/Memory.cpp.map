@@ -783,49 +783,6 @@
       ]
     },
     {
-      "name": "AllocServerMemory",
-      "address": "0040b430",
-      "lines": [
-        {
-          "line": 1,
-          "address": "0040b430"
-        }
-      ],
-      "namespace": "Fog::Memory",
-      "calledFunctions": [
-        "AllocServerMemory",
-        "Alloc",
-        "ErrorHandler"
-      ],
-      "usedTypes": [
-        "D2PoolManagerStrc",
-        "int32_t"
-      ],
-      "dh": "ccd885fb",
-      "paramStorage": [
-        [
-          "pPoolManagerStrc",
-          "ECX:4"
-        ],
-        [
-          "nSize",
-          "EDX:4"
-        ],
-        [
-          "szFile",
-          "Stack[0x4]:4"
-        ],
-        [
-          "nLine",
-          "Stack[0x8]:4"
-        ],
-        [
-          "nNull",
-          "Stack[0xc]:4"
-        ]
-      ]
-    },
-    {
       "name": "FreeServerMemory",
       "address": "0040b480",
       "lines": [
