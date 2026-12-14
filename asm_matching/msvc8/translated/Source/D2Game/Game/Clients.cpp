@@ -618,14 +618,6 @@ void __fastcall CollectNearbyUnitPositions(D2ClientStrc * pClient, uint32_t nUni
     }
 }
 
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_21(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlagsEx >> 21 & 1;
-}
-
 // Per-frame update for one connected client. Sends remove-object packets for stale adjacent rooms, sends adjacent-room unit updates, flushes changed stats to the player, recalculates inventory if the refresh flag is set, increments the room ticker, and on a room change fires quest and NPC-intro callbacks and calls sOnClientRoomChange. Finishes by linking the player unit into the update list.
 void __fastcall UpdateSingleClient(::SGAMEDATA * pGame, D2ClientStrc * pClient) {
     eD2LevelId eLevelIdTwo;
@@ -643,7 +635,7 @@ void __fastcall UpdateSingleClient(::SGAMEDATA * pGame, D2ClientStrc * pClient) 
     Level::SendRemoveObjectsForAdjacentRooms(pOldRoom, pClient);
     Level::SendAdjacentRoomUpdates(pGame, pOldRoom, pClient);
     D2Common::Stats::StatsEx::IterateChangedStats(pUnit, pUnit, PLAYER::PlayerMsg::SendAttributeUpdate);
-    if (FlagBit_D2UnitStrc_eUnitFlagsEx_21(pUnit)) {
+    if (D2Common::Units::CheckFlagWithMask(pUnit, 0x200000)) {
       ITEMS::ItemMode::RecalcAndRefreshInventory(pGame, pUnit, 1, 1);
       ITEMS::ItemMode::OnInventoryRefreshed(pGame, pUnit, 1);
     }
