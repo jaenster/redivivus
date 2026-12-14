@@ -5897,8 +5897,9 @@ BOOL __stdcall InitCreditsScreen(D2ControlMsg * pControlMsg) {
     return 1;
 }
 
-// The cinematics level unlocked by the "Aux Battle.net" version flags. Unreferenced in 1.14d.
-static uint8_t GetCinematicsLevel(uint8_t nFlags) {
+// The cinematics level unlocked by the "Aux Battle.net" version flags.
+// 004313a0 is the out-of-line copy, with no callers; ShowCinematicsMenu expands it.
+static inline uint8_t GetCinematicsLevel(uint8_t nFlags) {
     if (nFlags & 1) {
       return 7;
     }
@@ -5996,19 +5997,7 @@ BOOL __stdcall ShowCinematicsMenu(D2ControlMsg * pControlMsg) {
       long int nVerBuild;
       long int nVerFlags = 0x22;
       sscanf(szRegVersion, "%ld.%ld.%ld.%ld", &nVerMajor, &nVerMinor, &nVerBuild, &nVerFlags);
-      if (nVerFlags & 1) {
-        byCineLevel = 7;
-      } else if (nVerFlags & 0x80) {
-        byCineLevel = 6;
-      } else if (nVerFlags & 0x10) {
-        byCineLevel = 5;
-      } else if (nVerFlags & 8) {
-        byCineLevel = 4;
-      } else if (nVerFlags & 0x40) {
-        byCineLevel = 3;
-      } else {
-        byCineLevel = (nVerFlags & 4) != 0 ? 2 : 1;
-      }
+      byCineLevel = GetCinematicsLevel(nVerFlags);
     } else {
       byCineLevel = 1;
       sprintf(szRegVersion, "%d.%d.%d.%d", 0xd8, 0x94, 0xf6, 0x22);
@@ -9641,7 +9630,6 @@ int __stdcall PollBNConnectionPump(int nFrameIndex) {
     return 1;
 }
 
-static void * keep_004313a0 = (0 ? (GetCinematicsLevel(*(uint8_t *)0), (void *)0) : (void *)0);
 static void * keep_004379c0 = (0 ? (GetTime32(*(__time32_t * *)0), (void *)0) : (void *)0);
 
 #if !defined(_WIN32) && D2_OS_MAC
