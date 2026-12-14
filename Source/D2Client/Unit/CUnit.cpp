@@ -556,7 +556,6 @@ static uint32_t __stdcall sCalcSpriteBounds(D2UnitStrc * pUnit, uint32_t nAnimMo
     return 0;
 }
 
-static void * keep_00463920 = (0 ? (GetServerSideHashTable(*(eD2UnitType *)0), (void *)0) : (void *)0);
 static void * keep_00463930 = (0 ? (GetClientSideHashTable(*(eD2UnitType *)0), (void *)0) : (void *)0);
 
 } // namespace D2Client::UNIT::CUnit
