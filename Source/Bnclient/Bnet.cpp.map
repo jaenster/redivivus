@@ -4,6 +4,32 @@
   "file": "Source/Bnclient/Bnet.cpp",
   "functions": [
     {
+      "name": "LogFormattedMessage",
+      "address": "00518ba0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00518ba0"
+        }
+      ],
+      "namespace": "Bnclient::Debug",
+      "calledFunctions": [
+        "LogFormattedMessage",
+        "SLogWrite"
+      ],
+      "dh": "5732fd85",
+      "paramStorage": [
+        [
+          "pThis",
+          "ECX:4 (auto)"
+        ],
+        [
+          "szMessage",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
       "name": "SetLoggingFlag",
       "address": "00518bc0",
       "lines": [

@@ -17,8 +17,4 @@ void BnclientDebugTrace2(char * str) {
 
 }
 
-void __thiscall LogFormattedMessage(void * pThis, char * szMessage) {
-    Storm::Source::SLog::SLogWrite(*(uint32_t*)pThis, szMessage);
-}
-
 } // namespace Bnclient::Debug

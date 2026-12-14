@@ -15,6 +15,10 @@ static _RTL_CRITICAL_SECTION gBnetLogCritSect = {}; D2_STATIC_GUARD(gBnetLogCrit
 
 namespace Bnclient::Debug {
 
+void __thiscall LogFormattedMessage(void * pThis, char * szMessage) {
+    Storm::Source::SLog::SLogWrite(*(uint32_t*)pThis, szMessage);
+}
+
 // 1.14d mac: 0005aacf
 void __fastcall SetLoggingFlag(D2IniConfigStrc * nLoggingFlag) {
     // Static local variables (originally global data)
