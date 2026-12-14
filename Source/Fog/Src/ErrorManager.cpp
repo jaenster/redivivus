@@ -598,6 +598,14 @@ int FOG_GetSavePath(char * szPath, size_t nSize) {
 }
 #endif
 
+uint32_t * __fastcall Unknown1(uint32_t * pData) {
+    *pData = 0;
+    pData[1] = 0;
+    pData[2] = 0;
+    pData[3] = 0;
+    return pData;
+}
+
 } // namespace Fog::Source::SFile
 namespace Fog::Src::ErrorManager {
 

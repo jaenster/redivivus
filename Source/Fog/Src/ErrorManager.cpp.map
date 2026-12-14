@@ -748,6 +748,30 @@
       ]
     },
     {
+      "name": "Unknown1",
+      "address": "00407260",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00407260"
+        }
+      ],
+      "namespace": "Fog::Source::SFile",
+      "calledFunctions": [
+        "Unknown1"
+      ],
+      "usedTypes": [
+        "uint32_t"
+      ],
+      "dh": "1d4fa5eb",
+      "paramStorage": [
+        [
+          "pData",
+          "ECX:4"
+        ]
+      ]
+    },
+    {
       "name": "Unknown5",
       "address": "004072c0",
       "lines": [
