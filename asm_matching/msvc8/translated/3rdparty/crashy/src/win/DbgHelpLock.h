@@ -1,7 +1,7 @@
 // crashy src/win/DbgHelpLock.h: the lock around crashy's calls into dbghelp, which is not
 // thread-safe. src/win/DebugHelp.cpp and the stack trace lookups (src/win/Logging_StackTrace.cpp)
 // hold it.
-// 1.14d 00401a40 (the constructor).
+// 1.14d 00401a40 (the constructor) and 00401a60 (the destructor).
 //
 // The binary shows one class, not two free functions: 00401a40 returns its stack argument
 // (mov eax,[ebp+8]; ret 4), a constructor returning this, and 00401a60 is the target of the bare

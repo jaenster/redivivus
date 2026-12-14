@@ -1,5 +1,5 @@
 // crashy src/win/DebugHelp.cpp: the dbghelp wrappers (NDebugHelp) and the minidump writer.
-// 1.14d 00401a60-00402b55 (00401a40 is the lock's constructor in src/win/DbgHelpLock.h), and the unwind handlers at 006ca570-006ca6ea; the functions are in 1.14d address order.
+// 1.14d 00401a70-00402b55 (00401a40 and 00401a60 are the lock of src/win/DbgHelpLock.h), and the unwind handlers at 006ca570-006ca6ea; the functions are in 1.14d address order.
 
 #include "3rdparty/crashy/src/win/WinUtils.h"
 
@@ -63,19 +63,11 @@ static HANDLE hDebugThread; D2_STATIC_GUARD_BSS(hDebugThread, "hDebugThread");
 static DWORD dwDebugThreadId; D2_STATIC_GUARD_BSS(dwDebugThreadId, "dwDebugThreadId");
 
 #if defined(_WIN32)
-namespace Fog { namespace _3rdparty { namespace crashy {
-
 // 00401a30 is not a crashy function: it is <string.h>'s inline C++ overload
 // strrchr(char *, int), the COMDAT every object that calls strrchr on a char * emits.
 // crashy is built /GL, and link.exe takes the copy of an ordinary object over the code
 // generator's, so the image holds the plain overload with its frame and tail jump.
-// 00401a40 is CDbgHelpLock's constructor (src/win/DbgHelpLock.h).
-
-void __stdcall LeaveCriticalSection_System() {
-    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gDbgHelpCritSect);
-}
-
-}}} // namespace Fog::_3rdparty::crashy
+// 00401a40 and 00401a60 are CDbgHelpLock's constructor and destructor (src/win/DbgHelpLock.h).
 
 namespace Fog { namespace _3rdparty { namespace crashy { namespace NDebugHelp {
 

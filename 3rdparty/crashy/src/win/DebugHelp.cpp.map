@@ -27,7 +27,7 @@
       ]
     },
     {
-      "name": "LeaveCriticalSection_System",
+      "name": "~CDbgHelpLock",
       "address": "00401a60",
       "lines": [
         {
@@ -35,11 +35,13 @@
           "address": "00401a60"
         }
       ],
-      "namespace": "Fog::_3rdparty::crashy",
+      "namespace": "Fog::_3rdparty::crashy::NDebugHelp::CDbgHelpLock",
       "calledFunctions": [
-        "LeaveCriticalSection_System"
+        "~CDbgHelpLock"
       ],
-      "dh": "edccac54"
+      "usedTypes": [
+        "CDbgHelpLock"
+      ]
     },
     {
       "name": "DebuggerSetThreadName",
