@@ -1601,18 +1601,6 @@ static void sHandleBurrowTransition(D2UnitStrc * pUnit, int32_t nMsgType) {
     }
 }
 
-// The monstats2.txt row a class id's MonStatsEx column names, or null when either id is out of range.
-static inline D2MonStats2Txt * MONSTER_GetMonStats2Txt(int32_t nClassId) {
-    if (nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
-      const int32_t nMonStats2Id = D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nClassId].MonStatsEx;
-      if (nMonStats2Id >= 0 && nMonStats2Id < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsExSize) {
-        return &D2Common::ITEMS::Items::sgptDataTable->pTxtMonStatsEx[nMonStats2Id];
-      }
-    }
-
-    return nullptr;
-}
-
 // Nonzero when the monster's client type-flag word (the same word GetNameModifierStringId tests) has bit 0 set.
 static inline uint32_t MONSTER_HasTypeFlag1(D2UnitStrc * pUnit) {
     if (UnitGetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
@@ -1660,7 +1648,7 @@ void __fastcall MonsterMessage(int32_t nMessageType, D2UnitStrc * pUnit, D2Serve
       return;
     }
 
-    pMonStats2 = MONSTER_GetMonStats2Txt(UnitGetClass(pUnit));
+    pMonStats2 = D2Common::DATATBLS::MonsterTbls::MonStatsGetMonStats2(UnitGetClass(pUnit));
     if (!pMonStats2) {
       return;
     }
