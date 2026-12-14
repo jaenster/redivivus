@@ -4969,7 +4969,6 @@ void __fastcall SendPlayerStopAndAtributeUpdate(::SGAMEDATA * pGame, D2UnitStrc 
     SendAttributeUpdate(pUnit, 0xaf, nGoldLost, pUnit);
 }
 
-static void * keep_00549290 = (0 ? (PlrMsgCheckBodyLoc(*(uint32_t *)0), (void *)0) : (void *)0);
 static void * keep_005492a0 = (0 ? (IsGridOffsetEmpty(*(D2UnitStrc * *)0, *(int32_t *)0), (void *)0) : (void *)0);
 static void * keep_005492c0 = (0 ? (sPlrMsgCheckWeaponSlotEmpty(*(D2UnitStrc * *)0, *(int32_t *)0), (void *)0) : (void *)0);
 
