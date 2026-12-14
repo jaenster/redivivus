@@ -3395,6 +3395,5 @@ void StaticInitFramesTimeBetweenFrames() {
     Frames_TimeBetweenFrames = (int)(1000 / Frames_PerSecond);
 }
 
-static void * keep_0052f160 = (0 ? (GetUnitList(*(uint16_t *)0, *(D2Game_Line0x13af * *)0, *(uint32_t *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Game::GAME::Server
