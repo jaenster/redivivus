@@ -1,0 +1,524 @@
+// Redivivus' own code, not recovered from any Blizzard binary.
+//
+// Record and replay of a server game (Redivivus/Replay): a scripted single-player session in a
+// game of its own (join, walk, run, attacks and a skill, an item dropped and picked up, a few
+// hundred frames) is recorded to a log in the temp directory, then replayed in a fresh game from
+// frame zero. The replay compares the whole state under SGAMEDATA and the outgoing packets each
+// frame. A second replay changes one live field mid-way and checks the report names it, the
+// resync restores it and the frames after it compare clean again.
+//
+// The packets go in where the engine tests feed the server (HandleIncomingPacketAfterClientCheck,
+// the dispatcher ProcessClientMessage calls), through one 512-byte receive buffer that is never
+// cleared, as HandleAnyIncomingPacket's is. Frames run as the server's game tick runs them
+// (dwStatsTick 0x400, then ServerGameLoop), each client's dwTimeOut refreshed first as a packet
+// from it would.
+#include "Redivivus/Replay/ReplayClock.h"
+#include "Redivivus/Replay/ReplaySchema.h"
+#include "Redivivus/Replay/ReplaySession.h"
+#include "Redivivus/Replay/ReplayState.h"
+
+#include "Source/globals/globals.h"
+#include "Source/D2Client/D2ClientStrc.h"
+#include "Source/D2Client/Game/Game/SGAMEDATA.h"
+#include "Source/D2Common/D2UnitStrc.h"
+#include "Source/D2Common/Inventory/Inventory.h"
+#include "Source/D2Common/Items/Items.h"
+#include "Source/D2Common/Units/Units.h"
+#include "Source/D2Game/Game/Clients.h"
+#include "Source/D2Game/Game/SCmd.h"
+#include "Source/D2Game/Game/Server.h"
+#include "Source/D2Game/Items/ItemMode.h"
+#include "Source/D2Game/Player/PlayerMsg.h"
+#include "Source/D2Game/Unit/PlayerList.h"
+#include "Source/D2Game/Quests/Quests.h"
+#include "Source/D2Headers/D2UnitAccess.h"
+#include "Redivivus/Server/test/engine/d2game_players/player_fixture.h"
+#include "Redivivus/Server/test/engine/engine_test.h"
+#include "Redivivus/Server/test/engine/engine_world.h"
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+#include <memory>
+#include <string>
+#include <vector>
+
+namespace {
+
+namespace Clients = D2Game::GAME::Clients;
+namespace Inv = D2Common::INVENTORY::Inventory;
+
+// A client id no other case and no network connection uses; the recorded game's player leaves
+// before the replay's joins with the same id.
+constexpr uint32_t kClientId = 0x7e10;
+constexpr int32_t kInitSeed = 0x5eed;
+constexpr int kFrames = 320;
+
+// The temp directory (TMPDIR, TEMP or TMP; /tmp), never the game's save folder.
+std::string LogPath(const char * szName) {
+    const char * szDir = nullptr;
+    for (const char * szVar : {"TMPDIR", "TEMP", "TMP"}) {
+        szDir = getenv(szVar);
+        if (szDir && *szDir) {
+            break;
+        }
+    }
+#ifdef _WIN32
+    const char * szSep = "\\";
+#else
+    const char * szSep = "/";
+#endif
+    std::string s = szDir && *szDir ? szDir : "/tmp";
+    if (s.back() != szSep[0]) {
+        s += szSep;
+    }
+    return s + "redivivus-replay-" + szName + "-" + std::to_string((unsigned)GetCurrentProcessId()) + ".log";
+}
+
+// The quest set a first joiner picks (as engine_test_main.cpp's shared game does).
+void PickQuestSet(::SGAMEDATA * pGame) {
+    pGame->pQuestControl->bPickedSet = 1;
+    static const eD2QuestsInternal aHeads[] = {QUESTINT_DenOfEvil, QUESTINT_RadamentsLair, QUESTINT_TheGoldenBird,
+                                               QUESTINT_TheFallenAngel, QUESTINT_SiegeOnHaggorath};
+    for (eD2QuestsInternal nQuest : aHeads) {
+        D2QuestDataStrc * pQuest = D2Game::Quests::QUESTS::GetQuestDataByQuestNoInternal(pGame, nQuest);
+        if (pQuest && pQuest->fpSequenceFilter) {
+            pQuest->fpSequenceFilter(pQuest);
+        }
+    }
+}
+
+// A new sorceress joined into pGame through the engine's join path (as TestPlayer joins the shared
+// game), then moved to the Blood Moor.
+struct Session {
+    ::SGAMEDATA * pGame = nullptr;
+    D2ClientStrc * pClient = nullptr;
+    D2UnitStrc * pUnit = nullptr;
+    std::unique_ptr<EngineTest::WildernessScope> pWild;
+    uint8_t aReceive[Replay::kPacketBufferSize] = {};
+
+    bool Join(const char * szGame) {
+        // A forced game seed (the -seed path of RollSeed): the game seed, and the monster region's
+        // seed rolled from it while the game is made, would otherwise come from the clock, and the
+        // two games would spawn different monsters before frame zero.
+        D2Game::GAME::Server::SetForcedGameSeed((uint32_t)kInitSeed);
+        pGame = EngineTest::CreateGame(szGame, 0, true, kInitSeed);
+        D2Game::GAME::Server::SetForcedGameSeed((uint32_t)-1);
+        if (!pGame) {
+            return false;
+        }
+        PickQuestSet(pGame);
+        char szChar[16] = "Replayer";
+        char szAccount[16] = "test";
+        pClient = Clients::CreateClient(pGame, kClientId, 1, szChar, szAccount, 0, 0, 0, 0);
+        if (!pClient) {
+            return false;
+        }
+        Clients::SetFileFlags(pClient, 0x20);
+        Clients::SetAct(pClient, 0);
+        if (Clients::LoadCharacterAndSendGameData(pClient, pGame, 0, nullptr, 0, 0)) {
+            return false;
+        }
+        D2Game::GAME::Server::LoadActAndSetState2(pGame, pClient);
+        pUnit = Clients::ClientGetControlUnit(pClient, 1);
+        Clients::PlacePlayerInRoom(pClient, pUnit, pGame, nullptr, 0, 0);
+        Clients::SetConnectionState(pClient, 3);
+        Clients::UpdateSingleClient(pGame, pClient);
+        D2Game::GAME::SCmd::SendStateCommand(pClient, 4);
+        Clients::SetConnectionState(pClient, 4);
+        D2Game::ITEMS::ItemMode::RecalcAndRefreshInventory(pGame, pUnit, 0, 1);
+        D2Game::GAME::Server::BroadcastPlayerJoin(pGame, pClient);
+        D2Game::UNIT::PlayerList::PartyBroadcastPlayerToAllUnits(pGame, pUnit);
+        pWild.reset(new EngineTest::WildernessScope(pGame, pUnit, 2));
+        if (!pWild->Ok()) {
+            return false;
+        }
+        // Ten frames to settle: the rooms around the player come up and populate.
+        for (int i = 0; i < 10; i++) {
+            Frame();
+        }
+        Drain();
+        return true;
+    }
+
+    // The player leaves and the game is closed: each holds one of the engine's game slots
+    // (RD_ENGINE_MAX_GAMES) and one of Fog's eight pool systems while it lives.
+    bool Leave() {
+        if (!pClient) {
+            return pGame == nullptr;
+        }
+        // Not back to town: the frames freed the town rooms the scope would move the player back to
+        // (FreeIdleRooms), and the game is never used again. The scope is let go undestroyed.
+        (void)pWild.release();
+        Drain();
+        D2GamePlayersTest::ClearUnitCollision(pUnit);
+        Clients::CleanUpClient(pGame, kClientId, 0);
+        pClient = nullptr;
+        const bool bClosed = EngineTest::CloseGame(pGame);
+        pGame = nullptr;
+        return bClosed;
+    }
+
+    void Frame() {
+        const uint32_t nNow = (uint32_t)GetTickCount();
+        for (D2ClientStrc * p = pGame->pClient; p; p = p->pNext) {
+            p->dwTimeOut = nNow;
+        }
+        pGame->dwStatsTick = 0x400;
+        D2Game::GAME::Server::ServerGameLoop(pGame);
+    }
+
+    // The packet as the receive path leaves it: copied over the front of the buffer, the rest kept.
+    void Feed(const uint8_t * p, uint32_t n) {
+        memcpy(aReceive, p, n);
+        D2Game::PLAYER::PlayerMsg::HandleIncomingPacketAfterClientCheck(pGame, pUnit, (char *)aReceive, n);
+    }
+
+    std::vector<uint8_t> Drain() {
+        std::vector<uint8_t> aBytes;
+        D2PacketListStrc * pList = pClient->pDispatchList;
+        while (pList) {
+            D2PacketListStrc * pNext = pList->pNext;
+            aBytes.insert(aBytes.end(), (const uint8_t *)pList->pBytes, (const uint8_t *)pList->pBytes + pList->nSize);
+            pList->nSize = 0;
+            pList->pNext = pClient->pEmpty;
+            pClient->pEmpty = pList;
+            pList = pNext;
+        }
+        pClient->pDispatchList = nullptr;
+        pClient->pPacketList = nullptr;
+        return aBytes;
+    }
+
+    int32_t X() const { return pWild->X(); }
+    int32_t Y() const { return pWild->Y(); }
+};
+
+struct Pkt {
+    std::vector<uint8_t> a;
+    explicit Pkt(uint8_t nOpcode) { a.push_back(nOpcode); }
+    Pkt & U16(uint32_t n) { a.push_back((uint8_t)n); a.push_back((uint8_t)(n >> 8)); return *this; }
+    Pkt & U32(uint32_t n) { for (int i = 0; i < 4; i++) a.push_back((uint8_t)(n >> (8 * i))); return *this; }
+};
+
+// The script: which packets go in before which frame (frames counted from frame zero).
+std::vector<std::pair<int, Pkt>> Script(const Session & s, D2UnitStrc ** ppItem) {
+    std::vector<std::pair<int, Pkt>> a;
+    const uint32_t x = (uint32_t)s.X(), y = (uint32_t)s.Y();
+    a.push_back({5, Pkt(0x01).U16(x + 6).U16(y)});         // walk
+    a.push_back({40, Pkt(0x03).U16(x + 6).U16(y + 6)});    // run
+    a.push_back({70, Pkt(0x05).U16(x + 9).U16(y + 6)});    // left skill (attack) on a location
+    a.push_back({90, Pkt(0x05).U16(x + 9).U16(y + 7)});
+    a.push_back({110, Pkt(0x0c).U16(x + 10).U16(y + 6)});  // right skill on a location
+    a.push_back({130, Pkt(0x03).U16(x).U16(y)});           // run back
+    // An item lifted from the grid to the cursor, dropped, and picked up again.
+    D2UnitStrc * pItem = nullptr;
+    // The identify scroll every new character carries in its grid (msg_items_test.cpp lifts it the same way).
+    uint32_t nIsc = 0x20202020;
+    memcpy(&nIsc, "isc", 3);
+    for (D2UnitStrc * p = Inv::GetFirstItem(s.pUnit->pInventory); p; p = Inv::GetNextItem(p)) {
+        if (D2Common::ITEMS::Items::GetItemsTxtCode(p) == nIsc) {
+            pItem = p;
+        }
+    }
+    *ppItem = pItem;
+    if (pItem) {
+        const uint32_t nGuid = UnitGetId(pItem);
+        a.push_back({170, Pkt(0x19).U32(nGuid)});
+        a.push_back({175, Pkt(0x17).U32(nGuid)});
+        a.push_back({200, Pkt(0x16).U32(UNIT_ITEM).U32(nGuid).U32(0)});  // to the inventory, not the cursor
+    }
+    a.push_back({240, Pkt(0x01).U16(x + 3).U16(y + 3)});
+    return a;
+}
+
+std::vector<std::pair<std::string, std::string>> Config() {
+    return {
+        {"game_version", "1.14d"},
+        {"recording_build", std::string("redivivus engine test ") + __DATE__ + " " + __TIME__},
+        {"target", sizeof(void *) == 8 ? "64-bit" : "32-bit"},
+        {"clock_captured", Replay::Clock::Available() ? "yes" : "no"},
+        {"seed", std::to_string(kInitSeed)},
+        {"nosave", "1"},
+        {"act", "1"},
+        {"frame_rate", "25"},
+        {"expansion", "1"},
+        {"players", "1"},
+        {"tables", "MPQ txt (engine test server)"},
+    };
+}
+
+// What the recorded session did, read from the game as it ran (so a replay of a session that did
+// nothing cannot pass for one).
+struct SessionTrace {
+    int32_t nStartX = 0, nStartY = 0;
+    int32_t nMovedX = 0, nMovedY = 0;   // after the walk and the run
+    bool bItem = false;
+    bool bItemOnFloor = false;          // after the drop
+    bool bItemCarried = false;          // after the pick-up
+    uint32_t nMonsters = 0;             // in the unit hash table at the end
+    size_t nObjects = 0;                // objects in the last snapshot
+    bool bClosed = false;
+};
+
+uint32_t CountUnits(const ::SGAMEDATA * pGame, int nRow) {
+    uint32_t n = 0;
+    for (D2UnitStrc * p : pGame->pUnitList[nRow]) {
+        for (; p; p = p->pListNext) {
+            n++;
+        }
+    }
+    return n;
+}
+
+// Records the session; returns the path, or empty.
+std::string Record(uint32_t * pnFrames, uint64_t * pnBytes, SessionTrace * pTrace) {
+    const std::string sPath = LogPath("session");
+    Replay::Recorder r;
+    if (!r.Open(sPath, Config())) {
+        return std::string();
+    }
+    Session s;
+    if (!s.Join("replay-rec")) {
+        r.End();
+        return std::string();
+    }
+    r.FrameZero(s.pGame, (uint32_t)s.pGame->dwGameFrame);
+    D2UnitStrc * pItem = nullptr;
+    const auto aScript = Script(s, &pItem);
+    pTrace->bItem = pItem != nullptr;
+    pTrace->nStartX = s.X();
+    pTrace->nStartY = s.Y();
+    size_t nNext = 0;
+    for (int f = 0; f < kFrames; f++) {
+        r.BeginFrame((uint32_t)s.pGame->dwGameFrame);
+        while (nNext < aScript.size() && aScript[nNext].first == f) {
+            const std::vector<uint8_t> & a = aScript[nNext].second.a;
+            s.Feed(a.data(), (uint32_t)a.size());
+            r.Packet(kClientId, s.aReceive, (uint32_t)a.size());
+            nNext++;
+        }
+        s.Frame();
+        r.Outgoing(kClientId, s.Drain());
+        r.EndFrame(s.pGame, (uint32_t)s.pGame->dwGameFrame);
+        if (f == 69) {
+            pTrace->nMovedX = s.X();
+            pTrace->nMovedY = s.Y();
+        } else if (f == 195 && pItem) {
+            pTrace->bItemOnFloor = D2Common::Units::UnitGetRoom(pItem) != nullptr;
+        } else if (f == kFrames - 1 && pItem) {
+            for (D2UnitStrc * p = Inv::GetFirstItem(s.pUnit->pInventory); p; p = Inv::GetNextItem(p)) {
+                pTrace->bItemCarried |= p == pItem && D2Common::Units::UnitGetRoom(pItem) == nullptr;
+            }
+        }
+    }
+    pTrace->nMonsters = CountUnits(s.pGame, UNIT_MONSTER);
+    pTrace->nObjects = r.Last().aObjects.size();
+    r.End();
+    *pnFrames = r.Frames();
+    *pnBytes = r.LogBytes();
+    pTrace->bClosed = s.Leave();
+    return sPath;
+}
+
+struct ReplayRun {
+    uint32_t nFrames = 0;
+    uint32_t nGreen = 0;
+    std::string sFirstReport;
+    std::vector<Replay::FrameResult> aResults;
+    Replay::FrameResult tFrameZero;
+    uint32_t nPlayerGuid = 0;
+    uint32_t nPerturbFrame = 0;
+    bool bClosed = false;
+};
+
+// Replays the log in a fresh game. pfnPerturb, when given, changes the live state after frame
+// nPerturbAt ran and before it is compared.
+ReplayRun Play(const std::string & sPath, const char * szGame, int nPerturbAt, void (*pfnPerturb)(Session &)) {
+    ReplayRun out;
+    Replay::Player p;
+    std::string sError;
+    REQUIRE_MESSAGE(p.Open(sPath, &sError), sError);
+    Session s;
+    REQUIRE(s.Join(szGame));
+    out.nPlayerGuid = UnitGetId(s.pUnit);
+    out.tFrameZero = p.FrameZero(s.pGame, true);
+    Replay::FrameInputs in;
+    int f = 0;
+    while (p.NextFrame(&in)) {
+        for (const Replay::PacketIn & pk : in.aPackets) {
+            REQUIRE(pk.nClientId == kClientId);
+            memcpy(s.aReceive, pk.aBuffer, sizeof(s.aReceive));
+            D2Game::PLAYER::PlayerMsg::HandleIncomingPacketAfterClientCheck(s.pGame, s.pUnit, (char *)s.aReceive, pk.nSize);
+        }
+        s.Frame();
+        std::vector<Replay::PacketOut> aOut;
+        std::vector<uint8_t> aBytes = s.Drain();
+        if (!aBytes.empty()) {
+            aOut.push_back(Replay::PacketOut{kClientId, std::move(aBytes)});
+        }
+        if (f == nPerturbAt && pfnPerturb) {
+            pfnPerturb(s);
+            out.nPerturbFrame = in.nGameFrame;
+        }
+        Replay::FrameResult r = p.EndFrame(s.pGame, aOut, true);
+        if (r.Green()) {
+            out.nGreen++;
+        } else if (out.sFirstReport.empty()) {
+            out.sFirstReport = r.Report(20);
+        }
+        out.aResults.push_back(std::move(r));
+        out.nFrames++;
+        f++;
+    }
+    out.bClosed = s.Leave();
+    return out;
+}
+
+constexpr uint32_t kPerturbValue = 0x5a5a5a5au;
+
+// The fields the clock feeds each frame, by their last name: SGAMEDATA.dwTickCount and
+// dwCycleCount/dwCycleLastSecond (ServerGameLoop from GetTickCount), dwLastActivityTime
+// (GetHighResolutionTime), D2ClientStrc.dwTimeOut (the harness, GetTickCount), and
+// D2UnitDataPlayerStrc.dwPosHistoryTick (GetTickCount on a move).
+bool ClockFed(const std::string & sPath) {
+    static const char * const aNames[] = {"dwTickCount", "dwCycleCount", "dwCycleLastSecond", "dwLastActivityTime", "dwTimeOut",
+                                          "dwPosHistoryTick"};
+    const size_t k = sPath.find_last_of(">.");
+    const std::string sName = k == std::string::npos ? sPath : sPath.substr(k + 1);
+    for (const char * sz : aNames) {
+        if (sName == sz) {
+            return true;
+        }
+    }
+    return false;
+}
+
+// A frame's mismatches but the clock-fed ones.
+std::vector<Replay::Mismatch> Others(const Replay::FrameResult & r) {
+    std::vector<Replay::Mismatch> a;
+    for (const Replay::Mismatch & m : r.tState.aMismatches) {
+        if (!ClockFed(m.sPath)) {
+            a.push_back(m);
+        }
+    }
+    return a;
+}
+
+void PerturbPlayer(Session & s) {
+    // Restored before the next frame reads it, so nothing after this frame changes.
+    s.pUnit->eUnitFlagsEx = (eD2UnitFlagsEx)((uint32_t)s.pUnit->eUnitFlagsEx ^ kPerturbValue);
+}
+
+}  // namespace
+
+TEST_CASE("replay: the serializer's layout agrees with 1.14d") {
+    const Replay::Schema & S = Replay::GeneratedSchema();
+    REQUIRE(S.nRoot >= 0);
+    const Replay::RecordDesc & G = S.pRecords[S.nRoot];
+    CHECK(std::string(G.szName) == "SGAMEDATA");
+    auto Off = [&](const Replay::RecordDesc & R, const char * szField) -> int64_t {
+        for (uint32_t i = 0; i < R.nFields; i++) {
+            if (strcmp(R.pFields[i].szName, szField) == 0) {
+                return R.pFields[i].nOffset;
+            }
+        }
+        return -1;
+    };
+    // Every field the descriptors name sits where the compiler puts it (self-consistency).
+    CHECK(Off(G, "dwGameFrame") == (int64_t)offsetof(::SGAMEDATA, dwGameFrame));
+    CHECK(Off(G, "pUnitList") == (int64_t)offsetof(::SGAMEDATA, pUnitList));
+    CHECK(G.nSize == sizeof(::SGAMEDATA));
+#if defined(_WIN32) && defined(__i386__)
+    // 1.14d: sizeof(SGAMEDATA) 0x1DF4; ServerGameLoop's callee 0052d310 reads dwGameFrame at
+    // [EDI+0xa8]; the unit hash table starts at 0x1120 (ganUnitHashTableBaseOffsets - 0x1120 in
+    // FindUnit); pAct at 0xBC, pClient at 0x88 (SGAMEDATA.h, offsets checked against the asm).
+    CHECK(G.nSize == 0x1DF4);
+    CHECK(Off(G, "dwGameFrame") == 0xA8);
+    CHECK(Off(G, "pUnitList") == 0x1120);
+    CHECK(Off(G, "pAct") == 0xBC);
+    CHECK(Off(G, "pClient") == 0x88);
+    for (uint32_t i = 0; i < S.nRecords; i++) {
+        if (strcmp(S.pRecords[i].szName, "D2UnitStrc") == 0) {
+            CHECK(S.pRecords[i].nSize == 0xF4);
+        }
+    }
+#endif
+}
+
+// One recorded game and one replay game, each closed when done (the engine holds
+// RD_ENGINE_MAX_GAMES (7) games and Fog eight pool systems; the other cases keep theirs). The replay changes one field after frame kAt ran; every other frame must
+// compare clean.
+TEST_CASE("replay: a recorded session replays clean, and a changed field is reported and restored") {
+    ENGINE_TEST_REQUIRE_DATA();
+    uint32_t nFrames = 0;
+    uint64_t nBytes = 0;
+    SessionTrace t;
+    const std::string sLog = Record(&nFrames, &nBytes, &t);
+    REQUIRE_MESSAGE(!sLog.empty(), "the session could not be recorded");
+    MESSAGE("replay: recorded " << nFrames << " frames, " << nBytes << " bytes, " << t.nObjects << " objects in the last frame, "
+                                << t.nMonsters << " monsters, to " << sLog);
+    REQUIRE(nFrames == (uint32_t)kFrames);
+    // The session did what the script asked.
+    CHECK((t.nMovedX != t.nStartX || t.nMovedY != t.nStartY));
+    REQUIRE(t.bItem);
+    CHECK(t.bItemOnFloor);
+    CHECK(t.bItemCarried);
+    CHECK(t.nMonsters > 0);
+    CHECK(t.bClosed);
+    constexpr int kAt = 150;
+    ReplayRun r = Play(sLog, "replay-play", kAt, PerturbPlayer);
+    MESSAGE("replay: frame zero differed in " << r.tFrameZero.tState.nFields << " fields before the resync:\n"
+                                              << r.tFrameZero.Report(12));
+    CHECK_MESSAGE(!r.tFrameZero.tState.bShape, r.tFrameZero.Report(20));
+    REQUIRE(r.aResults.size() == (size_t)kFrames);
+    // Without the clock capture (a Windows build: ReplayClock.h) the frames read the live clock, and
+    // the fields it feeds differ every frame; those are left out there, and only there.
+    const bool bClock = Replay::Clock::Available();
+    if (!bClock) {
+        MESSAGE("replay: no clock capture in this build; the clock-fed fields are not compared");
+    }
+    uint32_t nClean = 0;
+    std::string sFirst;
+    for (size_t i = 0; i < r.aResults.size(); i++) {
+        if (i == (size_t)kAt) {
+            continue;
+        }
+        const Replay::FrameResult & x = r.aResults[i];
+        const bool bClean = bClock ? x.Green() : (x.tState.nFields == x.tState.aMismatches.size() && !x.tState.bShape && !x.nPacketMismatches && Others(x).empty());
+        if (bClean) {
+            nClean++;
+        } else if (sFirst.empty()) {
+            sFirst = x.Report(20);
+        }
+    }
+    CHECK_MESSAGE(nClean == (uint32_t)kFrames - 1, sFirst);
+    // The changed frame: one field, named by its path, restored.
+    const Replay::FrameResult & tHit = r.aResults[(size_t)kAt];
+    CHECK(r.bClosed);
+    CHECK_FALSE(tHit.tState.bShape);
+    const std::vector<Replay::Mismatch> aHit = bClock ? tHit.tState.aMismatches : Others(tHit);
+    if (bClock) {
+        CHECK(tHit.tState.nFields == 1);
+        CHECK(tHit.tState.nRestored == 1);
+    } else {
+        CHECK(tHit.tState.nRestored == tHit.tState.nFields);
+    }
+    REQUIRE(aHit.size() == 1);
+    const Replay::Mismatch & m = aHit[0];
+    // The player is the only unit of row 0 (players) of the unit hash table, in slot GUID & 0x7f
+    // (FindUnit at SUnit.cpp: pUnitList[(base - 0x1120) / 0x200][nUnitGUID & 0x7f]).
+    const std::string sSlot = "pGame->pUnitList[0][" + std::to_string(r.nPlayerGuid & 0x7f) + "]->eUnitFlagsEx";
+    CHECK_MESSAGE(m.sPath == sSlot, m.sPath);
+    const std::string sReport = tHit.Report(50);
+    CHECK_MESSAGE(sReport.find("frame " + std::to_string(tHit.nGameFrame) + ": mismatch: " + sSlot) != std::string::npos, sReport);
+    if (bClock) {
+        CHECK_MESSAGE(sReport.find("frame " + std::to_string(tHit.nGameFrame) + ": mismatch: " + sSlot) == 0, sReport);
+    }
+    CHECK(tHit.nGameFrame == r.nPerturbFrame);
+    // REPLAY_KEEP_LOG keeps it for a look with Redivivus/tools/replay-gen/replay-dump.ts.
+    if (!getenv("REPLAY_KEEP_LOG")) {
+        remove(sLog.c_str());
+    }
+}

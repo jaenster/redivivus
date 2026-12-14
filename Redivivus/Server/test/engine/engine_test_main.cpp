@@ -157,6 +157,17 @@ std::string HostPath(const char * szPath) {
     return pGame;
 }
 
+bool CloseGame(::SGAMEDATA * pGame) {
+    const rd_game_id nGameId = pGame->nServerToken;
+    D2Game::GAME::Server::Unlock(pGame);
+    const rd_result eClose = rd_game_close(gpServer, nGameId);
+    if (eClose != RD_OK) {
+        fprintf(stderr, "engine test: rd_game_close: %s\n", rd_result_string(eClose));
+        return false;
+    }
+    return true;
+}
+
 namespace {
 
 // The quest set a brand-new character picks as the game's first joiner (OnPlayerJoinGame @00546270

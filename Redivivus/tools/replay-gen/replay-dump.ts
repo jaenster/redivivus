@@ -1,0 +1,146 @@
+// Redivivus' own code, not recovered from any Blizzard binary.
+//
+// Prints a replay log (Redivivus/Replay/ReplayLog.h has the format).
+//
+//   node --experimental-strip-types replay-dump.ts <log>              the header and a summary
+//   node --experimental-strip-types replay-dump.ts <log> --frames     one line per frame
+//   node --experimental-strip-types replay-dump.ts <log> --frame <n>  one frame in full (n: the
+//                                                                     game frame, or #k for the k-th)
+//   --objects   with no --frame: the frame-zero object table, record by record
+
+import { readFileSync } from "node:fs";
+
+const TAGS: Record<number, string> = {
+  1: "frame-zero", 2: "tick", 3: "packet-in", 4: "clock", 5: "file-read", 6: "shared",
+  7: "packet-out", 8: "file-write", 9: "delta", 10: "end",
+};
+const CLOCKS: Record<number, string> = {
+  1: "GetTickCount", 2: "timeGetTime", 3: "QueryPerformanceCounter", 5: "GetSystemTime", 6: "GetLocalTime",
+};
+
+class R {
+  at = 0;
+  b: Buffer;
+  end: number;
+  constructor(b: Buffer, end = b.length) { this.b = b; this.end = end; }
+  need(n: number) { if (this.at + n > this.end) throw new Error(`cut short at ${this.at}`); }
+  u8() { this.need(1); return this.b[this.at++]; }
+  u16() { this.need(2); const v = this.b.readUInt16LE(this.at); this.at += 2; return v; }
+  u32() { this.need(4); const v = this.b.readUInt32LE(this.at); this.at += 4; return v; }
+  u64() { this.need(8); const v = this.b.readBigUInt64LE(this.at); this.at += 8; return v; }
+  str() { const n = this.u16(); this.need(n); const s = this.b.toString("latin1", this.at, this.at + n); this.at += n; return s; }
+  raw(n: number) { this.need(n); const s = this.b.subarray(this.at, this.at + n); this.at += n; return s; }
+}
+
+interface Rec { tag: number; off: number; len: number }
+interface Frame { game: number; recs: Rec[] }
+
+function usage(): never {
+  process.stderr.write("usage: replay-dump.ts <log> [--frames | --frame <n> | --objects]\n");
+  process.exit(2);
+}
+
+const args = process.argv.slice(2);
+if (!args.length || args[0].startsWith("--")) usage();
+const buf = readFileSync(args[0]);
+const r = new R(buf);
+const magic = r.raw(8).toString("latin1");
+if (magic !== "D2RPLAY\0") { process.stderr.write(`${args[0]}: not a replay log\n`); process.exit(1); }
+const version = r.u32();
+const hash = r.u64();
+const names: string[] = [];
+for (let i = 0, n = r.u32(); i < n; i++) names.push(r.str());
+const config: [string, string][] = [];
+for (let i = 0, n = r.u32(); i < n; i++) config.push([r.str(), r.str()]);
+
+const recs: Rec[] = [];
+while (r.at < buf.length) {
+  const tag = r.u8();
+  const len = r.u32();
+  recs.push({ tag, off: r.at, len });
+  r.at += len;
+  if (r.at > buf.length) { process.stderr.write(`${args[0]}: the last record is cut short\n`); break; }
+}
+
+const at = (x: Rec) => Object.assign(new R(buf, x.off + x.len), { at: x.off });
+
+// Frames: a tick opens one, its delta closes it.
+const frames: Frame[] = [];
+let cur: Frame | null = null;
+for (const x of recs) {
+  if (x.tag === 2) { cur = { game: at(x).u32(), recs: [] }; frames.push(cur); continue; }
+  if (cur) cur.recs.push(x);
+  if (x.tag === 9) cur = null;
+}
+const hex = (b: Buffer, n = b.length) => [...b.subarray(0, n)].map(v => v.toString(16).padStart(2, "0")).join(" ");
+const count = (f: Frame, tag: number) => f.recs.filter(x => x.tag === tag).length;
+
+function table(p: R): { rec: number; count: number }[] {
+  const out: { rec: number; count: number }[] = [];
+  for (let i = 0, n = p.u32(); i < n; i++) out.push({ rec: p.u16(), count: p.u32() });
+  return out;
+}
+const recName = (i: number) => i === 0xffff ? "<bytes>" : names[i] ?? `#${i}`;
+
+let zeroTable: { rec: number; count: number }[] = [];
+let zeroFrame = 0;
+const fz = recs.find(x => x.tag === 1);
+if (fz) { const p = at(fz); zeroFrame = p.u32(); zeroTable = table(p); }
+
+const mode = args[1];
+if (!mode || mode === "--objects") {
+  console.log(`log        ${args[0]} (${buf.length} bytes)`);
+  console.log(`format     ${version}, schema hash ${hash.toString(16).padStart(16, "0")}, ${names.length} record types`);
+  for (const [k, v] of config) console.log(`config     ${k} = ${v}`);
+  const byTag = new Map<number, number>();
+  for (const x of recs) byTag.set(x.tag, (byTag.get(x.tag) ?? 0) + 1);
+  console.log(`records    ${[...byTag].map(([t, n]) => `${TAGS[t] ?? t} ${n}`).join(", ")}`);
+  console.log(`frame zero game frame ${zeroFrame}, ${zeroTable.length} objects`);
+  if (frames.length) console.log(`frames     ${frames.length}, game frames ${frames[0].game}..${frames[frames.length - 1].game}`);
+  if (!recs.some(x => x.tag === 10)) console.log("note       no end record: the recording stopped early");
+  if (mode === "--objects") {
+    const per = new Map<number, { objs: number; elems: number }>();
+    for (const o of zeroTable) { const e = per.get(o.rec) ?? { objs: 0, elems: 0 }; e.objs++; e.elems += o.count; per.set(o.rec, e); }
+    for (const [rec, e] of [...per].sort((a, b) => b[1].objs - a[1].objs)) console.log(`  ${String(e.objs).padStart(6)} x ${recName(rec)}${e.elems !== e.objs ? ` (${e.elems} elements)` : ""}`);
+  }
+} else if (mode === "--frames") {
+  console.log("frame   in  clock  out  out-bytes  changed  table");
+  for (const f of frames) {
+    const out = f.recs.filter(x => x.tag === 7).reduce((s, x) => s + at(x).raw(8).readUInt32LE(4), 0);
+    const d = f.recs.find(x => x.tag === 9);
+    let changed = 0, tbl = "";
+    if (d) {
+      const p = at(d); p.u32();
+      if (p.u8()) { tbl = String(table(p).length); }
+      changed = p.u32();
+    }
+    console.log(`${String(f.game).padStart(5)} ${String(count(f, 3)).padStart(4)} ${String(count(f, 4)).padStart(6)} ${String(count(f, 7)).padStart(4)} ${String(out).padStart(10)} ${String(changed).padStart(8)}  ${tbl}`);
+  }
+} else if (mode === "--frame") {
+  const want = args[2] ?? usage();
+  const f = want.startsWith("#") ? frames[+want.slice(1)] : frames.find(x => x.game === +want);
+  if (!f) { process.stderr.write(`no frame ${want}\n`); process.exit(1); }
+  console.log(`game frame ${f.game}`);
+  let objTable = zeroTable;
+  for (const x of f.recs) {
+    const p = at(x);
+    switch (x.tag) {
+      case 3: { const c = p.u32(), n = p.u32(); const b = p.raw(512); console.log(`  packet-in  client ${c.toString(16)} size ${n}: ${hex(b, Math.min(n, 64))}`); break; }
+      case 4: { const c = p.u8(); console.log(`  clock      ${CLOCKS[c] ?? c} = ${p.u64()}`); break; }
+      case 5: case 8: { const s = p.str(), n = p.u32(); console.log(`  ${TAGS[x.tag].padEnd(10)} ${s}: ${n} bytes`); break; }
+      case 6: { for (let i = 0, n = p.u32(); i < n; i++) { const s = p.str(), k = p.u32(); console.log(`  shared     ${s}: ${hex(p.raw(k))}`); } break; }
+      case 7: { const c = p.u32(), n = p.u32(); const b = p.raw(n); console.log(`  packet-out client ${c.toString(16)} ${n} bytes: ${hex(b, Math.min(n, 48))}${n > 48 ? " ..." : ""}`); break; }
+      case 9: {
+        p.u32();
+        if (p.u8()) { objTable = table(p); console.log(`  delta      new object table: ${objTable.length} objects`); }
+        const n = p.u32();
+        console.log(`  delta      ${n} objects changed`);
+        const per = new Map<string, number>();
+        for (let i = 0; i < n; i++) { const id = p.u32(); const k = p.u32(); p.raw(k); const nm = recName(objTable[id]?.rec ?? -1); per.set(nm, (per.get(nm) ?? 0) + 1); }
+        for (const [nm, k] of [...per].sort((a, b) => b[1] - a[1])) console.log(`    ${String(k).padStart(6)} x ${nm}`);
+        break;
+      }
+      default: console.log(`  ${TAGS[x.tag] ?? `tag ${x.tag}`} (${x.len} bytes)`);
+    }
+  }
+} else usage();

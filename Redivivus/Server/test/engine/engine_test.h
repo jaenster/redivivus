@@ -36,6 +36,10 @@ std::string HostPath(const char * szPath);
 // nInitSeed before any act is loaded. Null, with the reason printed, when the engine refused.
 ::SGAMEDATA * CreateGame(const char * szName, uint32_t nDifficulty, bool bExpansion, int32_t nInitSeed);
 
+// Ends a game CreateGame made (its lock released, then rd_game_close): its slot and its memory
+// pool are free again. The game must have no clients left. False when the server refused.
+bool CloseGame(::SGAMEDATA * pGame);
+
 // One process holds at most RD_ENGINE_MAX_GAMES (7) games and a test game is never closed, so
 // cases that only need some game share this one: normal, expansion, init seed 1, created on first
 // use, with its quest set picked as a brand-new first joiner picks it (OnPlayerJoinGame). A case that
