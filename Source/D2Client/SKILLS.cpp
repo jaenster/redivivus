@@ -298,36 +298,6 @@ static void __stdcall sCltCreateMissileAtTarget(uint32_t dwSeed, uint32_t pUnit,
     } while (nSpreadTableOffset < 0x100);
 }
 
-static __forceinline int SKILLSCLT_GetUnitXInline(D2UnitStrc* pUnit) {
-    int nX;
-    switch ((int)UnitGetType(pUnit)) {
-      case UNIT_OBJECT:
-      case UNIT_ITEM:
-      case UNIT_WARP:
-        nX = pUnit->pPath.pStaticPath->nPosX;
-        break;
-      default:
-        nX = pUnit->pPath.pDynamicPath ? D2Common::PATH::DynamicPath::GetXPos(pUnit->pPath.pDynamicPath) : 0;
-        break;
-    }
-    return nX;
-}
-
-static __forceinline int SKILLSCLT_GetUnitYInline(D2UnitStrc* pUnit) {
-    int nY;
-    switch ((int)UnitGetType(pUnit)) {
-      case UNIT_OBJECT:
-      case UNIT_ITEM:
-      case UNIT_WARP:
-        nY = pUnit->pPath.pStaticPath->nPosY;
-        break;
-      default:
-        nY = pUnit->pPath.pDynamicPath ? D2Common::PATH::DynamicPath::GetYPos(pUnit->pPath.pDynamicPath) : 0;
-        break;
-    }
-    return nY;
-}
-
 // Builds a serpentine (weaving) pre-computed path for a missile unit, used by skills like Guided Arrow. Caps the path at 0x4D frames, sets path type 10, then for each frame advances the direction by a randomly-seeded amplitude and sign (flipping every gapSkillDamageDescFuncTable[0x89] frames), samples gnSkillSynergiesTableIndex/Offset for X/Y deltas, and writes each resulting (nX, nY) into the missile's path-point array via GetPathPoint.
 // 1.14d mac: 000874e7
 void __fastcall SetMissilePathExtended(D2UnitStrc * pUnit, intptr_t nInitSeed) {
@@ -341,8 +311,8 @@ void __fastcall SetMissilePathExtended(D2UnitStrc * pUnit, intptr_t nInitSeed) {
     int nPathFrameIdx;
     int32_t nSerpentineAmp;
     D2PathPointStrc* pPathPoints;
-    int32_t nCurY;
-    int32_t nCurX;
+    uint32_t nCurY;
+    uint32_t nCurX;
     D2SeedStrc sSeedNext;
     if (!pUnit) {
       return;
@@ -361,9 +331,8 @@ void __fastcall SetMissilePathExtended(D2UnitStrc * pUnit, intptr_t nInitSeed) {
     D2Common::PATH::DynamicPath::SetPathType(pDynamicPath, 10);
     D2Common::PATH::DynamicPath::OverwriteDistanceAndMaxDistance(pDynamicPath, (uint8_t)nTotalFrames);
     D2Common::PATH::DynamicPath::GetPathPoint(pDynamicPath, &pPathPoints);
-    // codegen-chosen: the position read through forced-inline helpers that return it
-    nCurX = SKILLSCLT_GetUnitXInline(pUnit);
-    nCurY = SKILLSCLT_GetUnitYInline(pUnit);
+    nCurX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+    nCurY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
 
     uint32_t nSP1Y = D2Common::PATH::DynamicPath::GetYSP1(pUnit->pPath.pDynamicPath);
     int nCurDir = (uint8_t)D2Common::Units::GetDirectionToCoords(pUnit, D2Common::PATH::DynamicPath::GetXSP1(pUnit->pPath.pDynamicPath), nSP1Y);
