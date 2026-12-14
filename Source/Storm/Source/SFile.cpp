@@ -2404,7 +2404,7 @@ void __thiscall TSListUnlinkNode(StormLinkedListStrc * pThis, StormLinkStrc * pL
 }
 
 // The first node of a Storm list, or null when the head link holds the end marker (a non-positive value).
-static D2_FORCEINLINE uint32_t * SFILE_ListFirstNode(StormLinkStrc * pHead) {
+static inline uint32_t * SFILE_ListFirstNode(StormLinkStrc * pHead) {
     return (uint32_t*)(pHead->pNext <= 0 ? 0 : pHead->pNext);
 }
 
@@ -3542,14 +3542,14 @@ D2ArchiveStrc * __thiscall FreeArchiveRecord3(D2ArchiveStrc * pArchive, uint8_t 
 }
 
 // A fresh archive record starts unlinked.
-static D2_FORCEINLINE D2ArchiveStrc* SFILE_ConstructArchiveRec(D2ArchiveStrc* pRecord) {
+static inline D2ArchiveStrc* SFILE_ConstructArchiveRec(D2ArchiveStrc* pRecord) {
     pRecord->pPrevLink = 0;
     pRecord->pNext = 0;
     return pRecord;
 }
 
 // Moves an archive record into the archive list just before pBefore, or to the end when pBefore is 0.
-static D2_FORCEINLINE void SFILE_LinkArchiveBefore(D2ArchiveStrc* pRecord, D2ArchiveStrc* pBefore) {
+static inline void SFILE_LinkArchiveBefore(D2ArchiveStrc* pRecord, D2ArchiveStrc* pBefore) {
     D2ArchiveStrc* pPrev = pRecord->pPrevLink;
     if (pPrev) {
       *(D2ArchiveStrc**)D2_StormNextLink(pRecord, -1) = pPrev;
@@ -3571,7 +3571,7 @@ static D2_FORCEINLINE void SFILE_LinkArchiveBefore(D2ArchiveStrc* pRecord, D2Arc
 }
 
 // The item after a link, or 0 at the end of the list.
-static D2_FORCEINLINE char* SFILE_LinkNext(const StormLinkStrc* pLink) {
+static inline char* SFILE_LinkNext(const StormLinkStrc* pLink) {
     return pLink->pNext <= 0 ? nullptr : (char*)pLink->pNext;
 }
 
