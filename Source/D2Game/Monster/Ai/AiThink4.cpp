@@ -2336,14 +2336,6 @@ int __fastcall PetEvaluateMovementPriority(::SGAMEDATA * pGame, D2UnitStrc * pUn
     return 0;
 }
 
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_30(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlags >> 30 & 1;
-}
-
 // Per-tick combat+follow AI for a summoned pet/minion (server-side; returns BOOL from the chosen movement helper). Resolves the owning player via GetOwnerUnit (caching its GUID in pMonsterAiGeneral->nArgs[2]); if the owner is gone it tries to re-find the player by GUID and trails it, else replans. If owner distance >0x32 it just follows; within 0x1D it actively fights: picks the best target (FindBestTarget, skipping units flagged uninteractable) and a nearby melee target (FindTargetInRange dist<=6/0x24), confirms line of sight via TestIfMonsterCanHitTarget, rolls the seed to pick a near/far follow radius, then delegates to PetEvaluateMovementPriority. In-town vs. dungeon checks (DrlgRoomIsRoomInTown) decide whether to flee, end-attack, or replan. Otherwise it follows the owner with a random offset. Side effects: issues movement/combat commands, schedules next think.
 // 1.14d mac: 002a1d9d
 void __fastcall PetThinkCombatAndFollow(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
@@ -2388,7 +2380,7 @@ void __fastcall PetThinkCombatAndFollow(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
     int32_t nOwnerTargetDistance;
     BOOL bOwnerCombat;
     D2UnitStrc* pOwnerTarget = FindBestTarget(pGame, pOwner, pAiGeneral, &nOwnerTargetDistance, &bOwnerCombat);
-    if (pOwnerTarget && FlagBit_D2UnitStrc_eUnitFlags_30(pOwnerTarget)) {
+    if (pOwnerTarget && D2Common::Units::CheckFlags(pOwnerTarget, UNITFLAG_PETIGNORE)) {
       pOwnerTarget = nullptr;
     }
 
@@ -2472,7 +2464,7 @@ void __fastcall PetThinkCastSkillAndFollow(::SGAMEDATA * pGame, D2UnitStrc * pUn
     int32_t nOwnerTargetDistance;
     BOOL bOwnerCombat;
     D2UnitStrc* pOwnerTarget = FindBestTarget(pGame, pOwner, pAiGeneral, &nOwnerTargetDistance, &bOwnerCombat);
-    if (pOwnerTarget && FlagBit_D2UnitStrc_eUnitFlags_30(pOwnerTarget)) {
+    if (pOwnerTarget && D2Common::Units::CheckFlags(pOwnerTarget, UNITFLAG_PETIGNORE)) {
       pOwnerTarget = nullptr;
     }
 
