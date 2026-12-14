@@ -2468,13 +2468,6 @@ static inline int DAMAGE_GetUnitType(D2UnitStrc * pUnit) {
     return pUnit ? UnitGetType(pUnit) : UNIT_COUNT;
 }
 
-static inline D2MonStatsTxt * DAMAGE_GetMonStatsTxt(D2UnitStrc * pUnit) {
-    if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER) {
-      return D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(UnitGetClass(pUnit));
-    }
-    return nullptr;
-}
-
 // TO-HIT CALCULATION: AR vs AC formula with level penalty.
 // Formula:
 //   AR_final = AR + (AR * ToHit_bonus%)
@@ -2513,8 +2506,8 @@ BOOL __fastcall DamageRollAttackHit(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, int
       }
 
       nToHitBonus += nToHitBonusExtra + D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pUnit, UNITSTAT_item_tohit_percent, 0);
-      {
-        D2MonStatsTxt* pMonStatsTxt = DAMAGE_GetMonStatsTxt(pUnit2);
+      if (UnitGetType(pUnit2) == UNIT_MONSTER) {
+        D2MonStatsTxt* pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(UnitGetClass(pUnit2));
         if (pMonStatsTxt && pMonStatsTxt->MonType > 0) {
           const int nMonType = pMonStatsTxt->MonType;
           D2StatStrc aMonTypeStatEntries[128];
