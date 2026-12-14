@@ -696,7 +696,6 @@ void Unknown1() {
 }
 
 #if defined(_WIN32) || !D2_OS_MAC
-static void * keep_005147d0 = (0 ? (PlayMusicFile(*(char * *)0, *(int32_t *)0), (void *)0) : (void *)0);
 #endif
 
 }}} // namespace D2Sound::Src::D2SoundFast
