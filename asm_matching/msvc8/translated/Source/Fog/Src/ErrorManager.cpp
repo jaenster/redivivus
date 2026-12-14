@@ -5,6 +5,7 @@
 #include "3rdparty/crashy/src/Utils.h"
 #include "3rdparty/crashy/include/crashy/crashy.h"
 #include "Source/Fog/Debug.h"
+#include "Source/Fog/Engine/Application.h"
 #include "Source/Fog/File.h"
 #include "Source/Fog/Memory.h"
 #include "Source/Fog/SMem.h"
@@ -351,6 +352,36 @@ BOOL __stdcall GetUseDirectCommand() {
     return D2Ini_bUseDirect;
 }
 
+#if defined(_WIN32)
+static bool sGetSaveGamePath(LPSTR szOutPath, uint32_t nMaxLen) {
+    int nResult;
+    char szAppDataPath[260];
+    if (!nMaxLen) {
+      return false;
+    }
+    if (!szOutPath) {
+      Src::ErrorManager::UnrecoverableInternalErrorHalt("", Src::ErrorManager::GetInstructionPointer(), 0x44);
+      exit(-1);
+    }
+
+    bool bGotKnownFolder = Engine::Application::PathGetKnownFolderPath(szOutPath, nMaxLen);
+    if (bGotKnownFolder) {
+      EnsurePathEndsWithBackslash(szOutPath, nMaxLen);
+      Storm::Source::SSTR::SStrPack(szOutPath, "Diablo II", nMaxLen);
+    } else {
+      nResult = SHGetFolderPathA(0, 5, 0, 0, szAppDataPath);
+      if (nResult) {
+        return false;
+      }
+
+      EnsurePathEndsWithBackslash(szOutPath, nMaxLen);
+      Storm::Source::SSTR::SStrPack(szOutPath, "Diablo II\\Save", nMaxLen);
+    }
+
+    return true;
+}
+#endif
+
 }}} // namespace Fog::Source::SFile
 namespace Fog { namespace Src { namespace ErrorManager {
 
@@ -409,6 +440,103 @@ DWORD __fastcall GetParentProcessId(int32_t nProcessId) {
     return dwParentProcessId;
 }
 #endif
+
+}}} // namespace Fog::Src::ErrorManager
+namespace Fog { namespace Source { namespace SFile {
+
+// Appends a backslash unless the path already ends in one or has no room left for it. On Windows
+// it is file-local and GetAndCreateSavePath expands it at all three of its sites (an extern inline
+// copy is not expanded at the first one); the Mac keeps it out of line for its ErrorManager caller.
+// 1.14d mac: 002ef69a
+#if defined(_WIN32)
+static inline
+#endif
+BOOL FOG_AppendBackslash(char * szPath, size_t nSize) {
+    if (!szPath || !nSize) {
+      return 0;
+    }
+
+    uint32_t nLength = Storm::Source::SSTR::SStrLen(szPath);
+    if (nLength > 0 && szPath[nLength - 1] == '\\') {
+      return 1;
+    }
+
+    if (nLength + 1 == nSize) {
+      return 0;
+    }
+
+    szPath[nLength] = '\\';
+    szPath[nLength + 1] = '\0';
+    return 1;
+}
+
+#if defined(_WIN32)
+int __fastcall GetAndCreateSavePath(char * pBuffer, uint32_t nSize) {
+    char szNewSavePath[MAX_PATH];
+    char szOldSavePath[MAX_PATH];
+    *pBuffer = '\0';
+    if (!Storm::Source::SReg::SRegLoadString("Diablo II", "NewSavePath", 1, pBuffer, nSize)
+        && GetLastError() == ERROR_FILE_NOT_FOUND
+        && Storm::Source::SReg::SRegLoadString("Diablo II", "Save Path", 0, szOldSavePath, sizeof(szOldSavePath))) {
+      char* pLast = &szOldSavePath[strlen(szOldSavePath) - 1];
+      if (*pLast == '\\') {
+        *pLast = '\0';
+      }
+
+      DWORD dwAttributes = GetFileAttributesA(szOldSavePath);
+      if (dwAttributes != INVALID_FILE_ATTRIBUTES && dwAttributes & FILE_ATTRIBUTE_DIRECTORY && sGetSaveGamePath(szNewSavePath, sizeof(szNewSavePath))) {
+        if (MoveDirectoryRecursive(szOldSavePath, szNewSavePath) == 1) {
+          Storm::Source::SSTR::SStrCopy(pBuffer, szOldSavePath, nSize);
+        } else {
+          FOG_AppendBackslash(szNewSavePath, sizeof(szNewSavePath));
+          Storm::Source::SReg::SRegSaveString("Diablo II", "NewSavePath", 1, szNewSavePath);
+          Storm::Source::SSTR::SStrCopy(pBuffer, szNewSavePath, nSize);
+        }
+      }
+    }
+
+    if (GetFileAttributesA(pBuffer) == INVALID_FILE_ATTRIBUTES) {
+      *pBuffer = '\0';
+    }
+
+    if (!*pBuffer) {
+      sGetSaveGamePath(pBuffer, nSize);
+      FOG_AppendBackslash(pBuffer, nSize);
+      Storm::Source::SReg::SRegSaveString("Diablo II", "NewSavePath", 1, pBuffer);
+    }
+
+    if (!FOG_AppendBackslash(pBuffer, nSize)) {
+      return 0;
+    }
+
+    return SafeCreateDirectoryTree(pBuffer);
+}
+#endif
+
+#if !defined(_WIN32) && (D2_MAC_CARBON || D2_BACKEND_POSIX)  // the non-Windows side runs on a Win32 layer: Win32Mac or Win32Posix
+// 1.14d mac: 002ef740
+BOOL FOG_GetInstallPath(char * szPath, size_t nSize) {
+    if (!GetExecutableDirectory(szPath, nSize)) {
+      return 0;
+    }
+
+    return FOG_AppendBackslash(szPath, nSize);
+}
+
+// 1.14d mac: 002ef76c
+int FOG_GetSavePath(char * szPath, size_t nSize) {
+    if (FOG_GetInstallPath(szPath, nSize)) {
+        Storm::Source::SSTR::SStrPack(szPath, "Save\\", nSize);
+        if (FOG_AppendBackslash(szPath, nSize)) {
+            return SafeCreateDirectoryTree(szPath);
+        }
+    }
+    return 0;
+}
+#endif
+
+}}} // namespace Fog::Source::SFile
+namespace Fog { namespace Src { namespace ErrorManager {
 
 #if defined(_WIN32)
 uint8_t __fastcall GetModuleFileNameForProcess(DWORD nProcessId, LPSTR szText, DWORD nBufferSize) {
