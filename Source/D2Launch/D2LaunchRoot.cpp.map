@@ -69,36 +69,6 @@
       ]
     },
     {
-      "name": "MainMenuConnectViaTCPIPAndSelectChar",
-      "address": "00435d80",
-      "lines": [
-        {
-          "line": 1,
-          "address": "00435d80"
-        }
-      ],
-      "namespace": "D2Launch",
-      "calledFunctions": [
-        "MainMenuConnectViaTCPIPAndSelectChar",
-        "GetLocalIp",
-        "SaveFileFindAllSaveFiles",
-        "UIMenuCreateHeroSinglePlayer",
-        "FadeOutAllSoundEffects",
-        "FormsFreeLists",
-        "UIMenuCharacterSelectAllGameTypes"
-      ],
-      "usedTypes": [
-        "D2ControlMsg"
-      ],
-      "dh": "dd153309",
-      "paramStorage": [
-        [
-          "pControlMsg",
-          "Stack[0x4]:4"
-        ]
-      ]
-    },
-    {
       "name": "MainMenuOnPressSkipEmailAddress",
       "address": "00436c70",
       "lines": [

@@ -8594,6 +8594,41 @@ BOOL __stdcall OnPressRealmList(D2ControlMsg * pMsg) {
     return 1;
 }
 
+} // namespace D2Launch::MainMenus
+
+namespace D2Launch {
+
+// 1.14d mac: 002c3bf2
+BOOL __stdcall MainMenuConnectViaTCPIPAndSelectChar(D2ControlMsg * pControlMsg) {
+    char cCurChar;
+    MainMenus::D2IniData_launcher->nGAMETYPE = GAMETYPE_LAN_HOST;
+    char* pszLocalIp = Fog::Src::Safesock::GetLocalIp();
+    char* pszServerIp = MainMenus::D2IniData_launcher->szSERVERIP;
+    do {
+      cCurChar = *pszLocalIp;
+      *pszServerIp = cCurChar;
+      pszLocalIp++;
+      pszServerIp++;
+    } while (cCurChar != '\0');
+
+    MainMenus::OogCurrentCharSelectionMode = CHAR_SELECTION_TCP_IP;
+    MainMenus::D2IniData_launcher->eArenaFlags = ARENAFLAG_ClientUpdate;
+    BOOL bHasSaveFiles = MainMenus::SaveFileFindAllSaveFiles();
+    if (!bHasSaveFiles) {
+      MainMenus::UIMenuCreateHeroSinglePlayer();
+    } else {
+      D2Sound::Src::D2SoundFast::FadeOutAllSoundEffects();
+      MainMenus::FormsFreeLists();
+      CharSel::UIMenuCharacterSelectAllGameTypes();
+    }
+
+    return 1;
+}
+
+} // namespace D2Launch
+
+namespace D2Launch::MainMenus {
+
 // 1.14d mac: 002c2a93
 uint32_t __stdcall UIMenuCreateHeroSinglePlayerThunk(D2ControlMsg * pControlMsg) {
     UIMenuCreateHeroSinglePlayer();
