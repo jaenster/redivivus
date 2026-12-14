@@ -1616,7 +1616,7 @@ static void __stdcall sCreateStructure0xc(::SGAMEDATA * pGame, int nUID, uint32_
 }
 
 // Walks pUnit's trade copy item-pair list to its end without acting on any entry.
-static D2_FORCEINLINE void WalkUidPairs(D2UnitStrc * pUnit) {
+static inline void WalkUidPairs(D2UnitStrc * pUnit) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
     if (pPlayerData && pPlayerData->pTradeCopyInventory) {
       for (D2TradeItemUidPairStrc* pUidPair = pPlayerData->pTradeCopyInventory->pUidPairList; pUidPair; pUidPair = pUidPair->pNext) {}
