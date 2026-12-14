@@ -1,0 +1,295 @@
+{
+  "source": "Redivivus, https://github.com/jaenster/redivivus (MIT, the Redivivus contributors)",
+  "version": 2,
+  "file": "Source/Bnclient/CdKeyTransform.cpp",
+  "functions": [
+    {
+      "name": "ExtractCDKeyNibble",
+      "address": "00522500",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00522500"
+        }
+      ],
+      "namespace": "Bnclient::_net_sid",
+      "calledFunctions": [
+        "ExtractCDKeyNibble"
+      ],
+      "usedTypes": [
+        "int8_t",
+        "uint32_t"
+      ],
+      "dh": "0000274e",
+      "paramStorage": [
+        [
+          "pCdKeyData",
+          "ECX:4"
+        ],
+        [
+          "nNibbleIndex",
+          "EDX:4"
+        ]
+      ]
+    },
+    {
+      "name": "SetCDKeyNibble",
+      "address": "00522530",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00522530"
+        }
+      ],
+      "namespace": "Bnclient::_net_sid",
+      "calledFunctions": [
+        "SetCDKeyNibble"
+      ],
+      "usedTypes": [
+        "int8_t",
+        "uint32_t",
+        "uint8_t"
+      ],
+      "dh": "78e26985",
+      "paramStorage": [
+        [
+          "pCdKeyData",
+          "ECX:4"
+        ],
+        [
+          "nNibbleIndex",
+          "EDX:4"
+        ],
+        [
+          "nNibbleValue",
+          "Stack[0x4]:1"
+        ]
+      ]
+    },
+    {
+      "name": "GetCDKeyBit",
+      "address": "00522570",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00522570"
+        }
+      ],
+      "namespace": "Bnclient::_net_sid",
+      "calledFunctions": [
+        "GetCDKeyBit"
+      ],
+      "usedTypes": [
+        "uint32_t"
+      ],
+      "dh": "5ebf54c9",
+      "paramStorage": [
+        [
+          "pBits",
+          "ECX:4"
+        ],
+        [
+          "nBitIndex",
+          "EDX:4"
+        ]
+      ]
+    },
+    {
+      "name": "SetCDKeyBit",
+      "address": "005225a0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005225a0"
+        }
+      ],
+      "namespace": "Bnclient::_net_sid",
+      "calledFunctions": [
+        "SetCDKeyBit"
+      ],
+      "usedTypes": [
+        "uint32_t",
+        "uint8_t"
+      ],
+      "dh": "c39bab12",
+      "paramStorage": [
+        [
+          "pCdKeyData",
+          "ECX:4"
+        ],
+        [
+          "nBitIndex",
+          "EDX:4"
+        ],
+        [
+          "nBitValue",
+          "Stack[0x4]:1"
+        ]
+      ]
+    },
+    {
+      "name": "BigNumMultiplyAccumulate",
+      "address": "005225e0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005225e0"
+        }
+      ],
+      "namespace": "Bnclient::_net_sid",
+      "calledFunctions": [
+        "BigNumMultiplyAccumulate",
+        "_allmul"
+      ],
+      "usedTypes": [
+        "int32_t",
+        "int64_t",
+        "uint32_t",
+        "uint64_t"
+      ],
+      "dh": "66078654",
+      "paramStorage": [
+        [
+          "nWords",
+          "ECX:4"
+        ],
+        [
+          "multiplier",
+          "EDX:4"
+        ],
+        [
+          "pSrc",
+          "Stack[0x4]:4"
+        ],
+        [
+          "pDst",
+          "Stack[0x8]:4"
+        ],
+        [
+          "carryIn",
+          "Stack[0xc]:4"
+        ]
+      ]
+    },
+    {
+      "name": "ExpandCdKeyToBase5",
+      "address": "00522650",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00522650"
+        }
+      ],
+      "namespace": "Bnclient::_net_sid",
+      "calledFunctions": [
+        "ExpandCdKeyToBase5"
+      ],
+      "usedTypes": [
+        "uint32_t",
+        "uint8_t"
+      ],
+      "dh": "3cf3459e",
+      "paramStorage": [
+        [
+          "pCdKeyString",
+          "ECX:4"
+        ],
+        [
+          "pOutBase5",
+          "EDX:4"
+        ]
+      ]
+    },
+    {
+      "name": "PermuteBitsLFSR",
+      "address": "005226d0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005226d0"
+        }
+      ],
+      "namespace": "Bnclient::_net_sid",
+      "calledFunctions": [
+        "PermuteBitsLFSR"
+      ],
+      "usedTypes": [
+        "uint32_t"
+      ],
+      "dh": "2285a1dc",
+      "paramStorage": [
+        [
+          "pToken",
+          "EDX:4"
+        ]
+      ]
+    },
+    {
+      "name": "SubstitutionBoxShuffle",
+      "address": "00522980",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00522980"
+        }
+      ],
+      "namespace": "Bnclient::_net_sid",
+      "calledFunctions": [
+        "SubstitutionBoxShuffle"
+      ],
+      "usedTypes": [
+        "int8_t",
+        "uint32_t"
+      ],
+      "dh": "470d8873",
+      "paramStorage": [
+        [
+          "pToken",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "TransformCdKeyToken",
+      "address": "00522ae0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00522ae0"
+        }
+      ],
+      "namespace": "Bnclient::_net_sid",
+      "calledFunctions": [
+        "TransformCdKeyToken",
+        "ExpandCdKeyToBase5",
+        "BigNumMultiplyAccumulate",
+        "SubstitutionBoxShuffle",
+        "PermuteBitsLFSR",
+        "__security_check_cookie"
+      ],
+      "usedTypes": [
+        "uint32_t",
+        "uint8_t"
+      ],
+      "dh": "056df5c2",
+      "paramStorage": [
+        [
+          "nCdKeyValue",
+          "ECX:4"
+        ],
+        [
+          "pOutPublic",
+          "EDX:4"
+        ],
+        [
+          "pOutProduct",
+          "Stack[0x4]:4"
+        ],
+        [
+          "pOutHash",
+          "Stack[0x8]:4"
+        ]
+      ]
+    }
+  ]
+}

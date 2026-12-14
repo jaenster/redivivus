@@ -556,6 +556,7 @@ set(D2_MODULE_Bnclient_UNITS
     Source/Bnclient/BnMessQueue.cpp  # 005201e0, 1 run
     Source/Bnclient/net_sid.cpp  # 005205f0, 1 run
     Source/Bnclient/SidAuth.cpp  # 00521b40, 1 run
+    Source/Bnclient/CdKeyTransform.cpp  # 00522500, 1 run
     Source/Bnclient/grid.cpp  # 00522bb0, 2 runs
     Source/Bnclient/XSha1.cpp  # 00523ac0, 1 run
     Source/Bnclient/Idea.cpp  # 005242c0, 1 run
