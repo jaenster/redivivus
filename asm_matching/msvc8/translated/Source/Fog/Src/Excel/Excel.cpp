@@ -586,6 +586,31 @@ D2BinFieldExcelStrc * __stdcall CreateBinFieldExcelAndFillData(char * pD2Archive
     } \
   }
 
+// Copies a code of up to four characters from szText1 to szText2, padding the characters after its
+// end with spaces.
+static inline void PadItemCodeString(char * szText1, char * szText2) {
+    if (!szText1[0]) {
+      szText2[0] = ' '; szText2[1] = ' '; szText2[2] = ' '; szText2[3] = ' ';
+    } else {
+      szText2[0] = szText1[0];
+      if (!szText1[1]) {
+        szText2[1] = ' '; szText2[2] = ' '; szText2[3] = ' ';
+      } else {
+        szText2[1] = szText1[1];
+        if (!szText1[2]) {
+          szText2[2] = ' '; szText2[3] = ' ';
+        } else {
+          szText2[2] = szText1[2];
+          if (!szText1[3]) {
+            szText2[3] = ' ';
+          } else {
+            szText2[3] = szText1[3];
+          }
+        }
+      }
+    }
+}
+
 // Two passes over the txt rows: pass 1 resolves link-type columns (CODE*/NAME_I*), pass 2 parses every
 // mapped column into the record and pass 2b default-fills the mapped fields that had no column.
 void __stdcall ParseDataAndPutIntoStructure(D2BinFieldExcelStrc * pBinFieldExcel, D2BinFieldInputStrc * pBinFieldInput, char * pRecord, uint32_t nLinesCount, int nEndOffset) {
@@ -738,26 +763,7 @@ void __stdcall ParseDataAndPutIntoStructure(D2BinFieldExcelStrc * pBinFieldExcel
             break;
           case FIELDTYPE_RAW4:
             TXT_READ_CODE(pCursor, szCell);
-            if (!szCell[0]) {
-              pDst[0] = ' '; pDst[1] = ' '; pDst[2] = ' '; pDst[3] = ' ';
-            } else {
-              pDst[0] = szCell[0];
-              if (!szCell[1]) {
-                pDst[1] = ' '; pDst[2] = ' '; pDst[3] = ' ';
-              } else {
-                pDst[1] = szCell[1];
-                if (!szCell[2]) {
-                  pDst[2] = ' '; pDst[3] = ' ';
-                } else {
-                  pDst[2] = szCell[2];
-                  if (!szCell[3]) {
-                    pDst[3] = ' ';
-                  } else {
-                    pDst[3] = szCell[3];
-                  }
-                }
-              }
-            }
+            PadItemCodeString(szCell, pDst);
             break;
           case FIELDTYPE_CODE4:
           case FIELDTYPE_CODE1:

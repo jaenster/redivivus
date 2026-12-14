@@ -733,41 +733,6 @@ void __stdcall FieldTblsFreeTables2() {
 
 }
 
-static void PadItemCodeString(char * szText1, char * szText2) {
-    char cChar;
-    if (*szText1 == '\0') {
-      cChar = ' ';
-      *szText2 = ' ';
-      szText2[1] = ' ';
-      szText2[2] = ' ';
-    } else {
-      *szText2 = *szText1;
-      if (szText1[1] == '\0') {
-        szText2[1] = ' ';
-        szText2[2] = ' ';
-        szText2[3] = ' ';
-        return;
-      }
-
-      szText2[1] = szText1[1];
-      if (szText1[2] == '\0') {
-        szText2[2] = ' ';
-        szText2[3] = ' ';
-        return;
-      }
-
-      szText2[2] = szText1[2];
-      cChar = szText1[3];
-      if (cChar == '\0') {
-        szText2[3] = ' ';
-        return;
-      }
-    }
-
-    szText2[3] = cChar;
-}
-
-static void * keep_006bcd50 = (0 ? (PadItemCodeString(*(char * *)0, *(char * *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Common::Txt::Cube
 

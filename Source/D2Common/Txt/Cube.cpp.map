@@ -796,31 +796,6 @@
         "FieldTblsFreeTables2"
       ],
       "dh": "518edfdb"
-    },
-    {
-      "name": "PadItemCodeString",
-      "address": "006bcd50",
-      "lines": [
-        {
-          "line": 1,
-          "address": "006bcd50"
-        }
-      ],
-      "namespace": "D2Common::Txt::Cube",
-      "calledFunctions": [
-        "PadItemCodeString"
-      ],
-      "dh": "0cbea488",
-      "paramStorage": [
-        [
-          "szText1",
-          "ECX:4"
-        ],
-        [
-          "szText2",
-          "EAX:4"
-        ]
-      ]
     }
   ]
 }
