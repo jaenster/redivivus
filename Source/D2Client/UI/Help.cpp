@@ -311,7 +311,7 @@ void __stdcall HideMiniPanel() {
     gbMiniPanel = 0;
 }
 
-static BOOL __stdcall sMouseIsInRange(int32_t nX, int32_t nY, int32_t nSizeX, int32_t nSizeY) {
+static inline BOOL __stdcall sMouseIsInRange(int32_t nX, int32_t nY, int32_t nSizeX, int32_t nSizeY) {
     int nMouseX = Cursor::GetMouseX();
     int nMouseY = Cursor::GetMouseY();
     if (nMouseX >= nX && nMouseX <= nX + nSizeX && nMouseY >= nY - nSizeY && nMouseY <= nY) {
@@ -386,11 +386,7 @@ void __stdcall InputHelpScrollButtonDown(D2UIMouseMsgStrc * pMsg) {
       return;
     }
 
-    int nBottomY = Inv::ScreenSizeY - 0xa0;
-    int nLeftX = ui::ScreenSizeX - 0x4b;
-    int nMouseX = Cursor::GetMouseX();
-    int nMouseY = Cursor::GetMouseY();
-    if (nMouseX < nLeftX || nMouseX > nLeftX + 0x23 || nMouseY < nBottomY - 0x24 || nMouseY > nBottomY) {
+    if (!sMouseIsInRange(ui::ScreenSizeX - 0x4b, Inv::ScreenSizeY - 0xa0, 0x23, 0x24)) {
       return;
     }
 
@@ -406,11 +402,7 @@ void __stdcall InputHelpScrollButtonUp(D2UIMouseMsgStrc * pMsg) {
       return;
     }
 
-    int nBottomY = Inv::ScreenSizeY - 0xa0;
-    int nLeftX = ui::ScreenSizeX - 0x4b;
-    int nMouseX = Cursor::GetMouseX();
-    int nMouseY = Cursor::GetMouseY();
-    if (nMouseX < nLeftX || nMouseX > nLeftX + 0x23 || nMouseY < nBottomY - 0x24 || nMouseY > nBottomY) {
+    if (!sMouseIsInRange(ui::ScreenSizeX - 0x4b, Inv::ScreenSizeY - 0xa0, 0x23, 0x24)) {
       return;
     }
 
@@ -943,7 +935,5 @@ void __stdcall OnEscapeOrSpace(D2UIMouseMsgStrc * pMsg) {
 void __stdcall MiniPanelKey2(D2UIMouseMsgStrc * pMsg) {
 
 }
-
-static void * keep_00494ff0 = (0 ? (sMouseIsInRange(*(int32_t *)0, *(int32_t *)0, *(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
 
 } // namespace D2Client::UI::Help
