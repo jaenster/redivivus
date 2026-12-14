@@ -310,7 +310,7 @@ void __fastcall ThinkMosquitoNest(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiP
       }
 
       if (pMonStats->aSkill[0] >= 0 && pGame->dwGameFrame > pAiGeneral->nArgs[0]
-        && CanSpawnMonsterAt(D2Common::DATATBLS::MonsterTbls::ValidateClassIdInline(MonsterUnitSuckerNest), D2Common::Units::UnitGetRoom(pUnit), D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit), 0)) {
+        && CanSpawnMonsterAt(D2Common::DATATBLS::MonsterTbls::CheckClassId(MonsterUnitSuckerNest), D2Common::Units::UnitGetRoom(pUnit), D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit), 0)) {
         pAiGeneral->nArgs[0] = pGame->dwGameFrame + pMonStats->aip[2][pGame->nDifficulty];
         ++pAiGeneral->nArgs[1];
         UnitCastSkill(pGame, pUnit, pMonStats->aSkMode[0], pMonStats->aSkill[0], pAttacker, 0, 0);
@@ -926,7 +926,7 @@ D2UnitStrc * __fastcall FindUnassignedImpInRange(::SGAMEDATA * pGame, D2UnitStrc
     if (D2Common::Monsters::MONSTERS::CheckIfMonsterIsDead(pCandidate)) {
       return nullptr;
     }
-    if (D2Common::DATATBLS::MonsterTbls::MonStatsGetBaseId(pCandidate) != D2Common::DATATBLS::MonsterTbls::ValidateClassIdInline(MonsterUnitImp1)) {
+    if (D2Common::DATATBLS::MonsterTbls::MonStatsGetBaseId(pCandidate) != D2Common::DATATBLS::MonsterTbls::CheckClassId(MonsterUnitImp1)) {
       return nullptr;
     }
     if (!D2Common::PATH::Path::IsAllyOf(pUnit, pCandidate)) {
@@ -2607,7 +2607,7 @@ void __fastcall HirelingSelectAndCastSkill(::SGAMEDATA * pGame, D2UnitStrc * pUn
       }
     }
 
-    switch (D2Common::DATATBLS::MonsterTbls::ValidateClassIdInline(nMonStatIdx)) {
+    switch (D2Common::DATATBLS::MonsterTbls::CheckClassId(nMonStatIdx)) {
       case MonsterUnitRogueScout:
         UnitCastSkill(pGame, pUnit, pMonStats->aSkMode[0], pMonStats->aSkill[0], pUnit2, 0, 0);
         return;
@@ -8198,9 +8198,9 @@ void __fastcall ThinkNihlathak(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiPara
         }
 
         if (pMonStats->aSkill[4] > 0) {
-          int32_t nMonsterId = D2Common::DATATBLS::MonsterTbls::ValidateClassIdInline(528);
+          int32_t nMonsterId = D2Common::DATATBLS::MonsterTbls::CheckClassId(528);
           if (CanSpawnMonsterAt(nMonsterId, D2Common::Units::UnitGetRoom(pUnit), D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit), 0)) {
-            pAiParam->pMonsterAiGeneral->nMinionSpawnClassId = D2Common::Monsters::MONSTERS::GetMonsterBaseId(D2Common::Units::UnitGetRoom(pUnit), D2Common::DATATBLS::MonsterTbls::ValidateClassIdInline(453));
+            pAiParam->pMonsterAiGeneral->nMinionSpawnClassId = D2Common::Monsters::MONSTERS::GetMonsterBaseId(D2Common::Units::UnitGetRoom(pUnit), D2Common::DATATBLS::MonsterTbls::CheckClassId(453));
             UnitCastSkill(pGame, pUnit, pMonStats->aSkMode[4], (int)pMonStats->aSkill[4], pTarget, 0, 0);
             return;
           }
