@@ -260,14 +260,6 @@ static int gnGfxThrottleUpdateFrameCountDynamic = 0; D2_STATIC_GUARD(gnGfxThrott
 
 namespace D2Client::Engine::Gfx {
 
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_3(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlagsEx >> 3 & 1;
-}
-
 // 1.14d mac: 000695f4
 static uint32_t sHashTextureName(char * pArchive) {
     char nChar;
@@ -893,7 +885,7 @@ static uint8_t * __stdcall sLoadCompositCof(uint8_t * * pnOutCofData, uint32_t n
 
     D2UnitStrc* pOwner;
     D2InventoryStrc* pInventory;
-    if (pUnit && FlagBit_D2UnitStrc_eUnitFlagsEx_3(pUnit) && D2Common::DATATBLS::ItemStats::CheckUnitHasStateFlagIndex(pUnit, 0x25) && (pOwner = UNIT::CUnit::MissileGetOwnerUnit(pUnit)) != nullptr) {
+    if (pUnit && D2Common::Units::CheckFlagWithMask(pUnit, UNITFLAGEX_ISSHAPESHIFTED) && D2Common::DATATBLS::ItemStats::CheckUnitHasStateFlagIndex(pUnit, 0x25) && (pOwner = UNIT::CUnit::MissileGetOwnerUnit(pUnit)) != nullptr) {
       pInventory = pOwner->pInventory;
     } else {
       pInventory = pUnit->pInventory;
@@ -1781,7 +1773,7 @@ static int __stdcall AsyncLoadUnitSprites(int32_t nAsyncBlockId, D2UnitStrc * pU
     int nResult = 1;
     D2UnitStrc* pOwner;
     D2InventoryStrc* pInventory;
-    if (pUnit && FlagBit_D2UnitStrc_eUnitFlagsEx_3(pUnit) && D2Common::DATATBLS::ItemStats::CheckUnitHasStateFlagIndex(pUnit, 0x25) && (pOwner = UNIT::CUnit::MissileGetOwnerUnit(pUnit)) != nullptr) {
+    if (pUnit && D2Common::Units::CheckFlagWithMask(pUnit, UNITFLAGEX_ISSHAPESHIFTED) && D2Common::DATATBLS::ItemStats::CheckUnitHasStateFlagIndex(pUnit, 0x25) && (pOwner = UNIT::CUnit::MissileGetOwnerUnit(pUnit)) != nullptr) {
       pInventory = pOwner->pInventory;
     } else {
       pInventory = pUnit->pInventory;
@@ -2043,14 +2035,6 @@ void __fastcall ProcessGameGfxLists(int32_t bShowLoadingUi) {
     gnGfxThrottleUpdateFrame = GetTickCount();
 }
 
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_18(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlagsEx >> 18 & 1;
-}
-
 // @sourcefile .\ENGINE\Gfx.cpp
 void __fastcall AddOverlayToUnit(D2UnitStrc * pUnit, eOverlayId eOverlay, int32_t nOverlayType, int32_t nColorScale, uint32_t nValue0, int32_t nValue1, int32_t nValue2, int32_t nRandomMod) {
     D2LightMapStrc* pLightMap;
@@ -2069,7 +2053,7 @@ void __fastcall AddOverlayToUnit(D2UnitStrc * pUnit, eOverlayId eOverlay, int32_
 
     D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
     if (pUnit) {
-      if (FlagBit_D2UnitStrc_eUnitFlagsEx_18(pUnit)) {
+      if (D2Common::Units::CheckFlagWithMask(pUnit, UNITFLAGEX_NODRAW)) {
         return;
       }
       if (!CanUnitShowOverlays(pUnit)) {
@@ -2221,7 +2205,7 @@ void __fastcall GetUnitSpriteOffset(D2UnitStrc * pUnit, int byComponent, int32_t
     int nClassId = UnitGetClass(pUnit);
     int32_t pSeqMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
     D2Common::Skills::GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &pSeqMode, ".\\ENGINE\\Gfx.cpp", 0xd4d);
-    if (!FlagBit_D2UnitStrc_eUnitFlagsEx_3(pUnit) || (nFrameShifted = D2Common::DATATBLS::ItemStats::CheckUnitHasStateFlagIndex(pUnit, 0x25) , !nFrameShifted) || (pOwnerUnit = UNIT::CUnit::MissileGetOwnerUnit(pUnit) , !pOwnerUnit)) {
+    if (!D2Common::Units::CheckFlagWithMask(pUnit, UNITFLAGEX_ISSHAPESHIFTED) || (nFrameShifted = D2Common::DATATBLS::ItemStats::CheckUnitHasStateFlagIndex(pUnit, 0x25) , !nFrameShifted) || (pOwnerUnit = UNIT::CUnit::MissileGetOwnerUnit(pUnit) , !pOwnerUnit)) {
       pInventoryUsed = pUnit->pInventory;
     } else {
       pInventoryUsed = pOwnerUnit->pInventory;
@@ -2266,7 +2250,7 @@ BOOL __fastcall IsUnitInsideBounds(D2UnitStrc * pUnit, int32_t nOriginX, int32_t
     D2InventoryStrc* pInventoryUsed;
     D2CofHeaderDisk* pCofHeader;
     int32_t nTransformGfx;
-    if (!pUnit || !FlagBit_D2UnitStrc_eUnitFlagsEx_3(pUnit) || (nCofIdentity = D2Common::DATATBLS::ItemStats::CheckUnitHasStateFlagIndex(pUnit, 0x25) , !nCofIdentity) || (pOwnerUnit = UNIT::CUnit::MissileGetOwnerUnit(pUnit) , !pOwnerUnit)) {
+    if (!pUnit || !D2Common::Units::CheckFlagWithMask(pUnit, UNITFLAGEX_ISSHAPESHIFTED) || (nCofIdentity = D2Common::DATATBLS::ItemStats::CheckUnitHasStateFlagIndex(pUnit, 0x25) , !nCofIdentity) || (pOwnerUnit = UNIT::CUnit::MissileGetOwnerUnit(pUnit) , !pOwnerUnit)) {
       pInventoryUsed = pUnit->pInventory;
     } else {
       pInventoryUsed = pOwnerUnit->pInventory;
@@ -2304,7 +2288,7 @@ BOOL __fastcall IsUnitOnScreen(D2UnitStrc * pUnit, int32_t nOriginX, int32_t nOr
     D2UnitStrc* pOwner;
     D2InventoryStrc* pInventory;
     // codegen-chosen: no null test on pUnit; it is read unconditionally below
-    if (FlagBit_D2UnitStrc_eUnitFlagsEx_3(pUnit) && D2Common::DATATBLS::ItemStats::CheckUnitHasStateFlagIndex(pUnit, 0x25) && (pOwner = UNIT::CUnit::MissileGetOwnerUnit(pUnit)) != nullptr) {
+    if (D2Common::Units::CheckFlagWithMask(pUnit, UNITFLAGEX_ISSHAPESHIFTED) && D2Common::DATATBLS::ItemStats::CheckUnitHasStateFlagIndex(pUnit, 0x25) && (pOwner = UNIT::CUnit::MissileGetOwnerUnit(pUnit)) != nullptr) {
       pInventory = pOwner->pInventory;
     } else {
       pInventory = pUnit->pInventory;
@@ -2593,7 +2577,7 @@ static BOOL __stdcall sDrawUnitComponents(int32_t nWorldX, uint32_t nLightColor,
 
     D2InventoryStrc* pInventory;
     D2UnitStrc* pOwner;
-    if (FlagBit_D2UnitStrc_eUnitFlagsEx_3(pUnit) && D2Common::DATATBLS::ItemStats::CheckUnitHasStateFlagIndex(pUnit, 0x25) && (pOwner = UNIT::CUnit::MissileGetOwnerUnit(pUnit)) != nullptr) {
+    if (D2Common::Units::CheckFlagWithMask(pUnit, UNITFLAGEX_ISSHAPESHIFTED) && D2Common::DATATBLS::ItemStats::CheckUnitHasStateFlagIndex(pUnit, 0x25) && (pOwner = UNIT::CUnit::MissileGetOwnerUnit(pUnit)) != nullptr) {
       pInventory = pOwner->pInventory;
     } else {
       pInventory = pUnit->pInventory;
@@ -2879,7 +2863,7 @@ int32_t __fastcall DrawUnitShadows(D2UnitStrc * pUnit) {
     nMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
     D2Common::Skills::GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nMode, ".\\ENGINE\\Gfx.cpp", 0x926);
     D2Common::Units::GetShiftedFrameMetrics(pUnit, &nFrame, &nFrameCount);
-    if (pUnit && FlagBit_D2UnitStrc_eUnitFlagsEx_3(pUnit) && D2Common::DATATBLS::ItemStats::CheckUnitHasStateFlagIndex(pUnit, 0x25) && (pOwner = UNIT::CUnit::MissileGetOwnerUnit(pUnit)) != nullptr) {
+    if (D2Common::Units::CheckFlagWithMask(pUnit, UNITFLAGEX_ISSHAPESHIFTED) && D2Common::DATATBLS::ItemStats::CheckUnitHasStateFlagIndex(pUnit, 0x25) && (pOwner = UNIT::CUnit::MissileGetOwnerUnit(pUnit)) != nullptr) {
       pInventory = pOwner->pInventory;
     } else {
       pInventory = pUnit->pInventory;
@@ -3037,7 +3021,7 @@ BOOL __fastcall DrawUnitSelectionShape(D2UnitStrc * pUnit) {
       D2Common::Units::GetShiftedFrameMetrics(pUnit, &nFrame, &nFrameCount);
       D2InventoryStrc* pInventory;
       D2UnitStrc* pOwner;
-      if (FlagBit_D2UnitStrc_eUnitFlagsEx_3(pUnit) && D2Common::DATATBLS::ItemStats::CheckUnitHasStateFlagIndex(pUnit, 0x25) && (pOwner = UNIT::CUnit::MissileGetOwnerUnit(pUnit)) != nullptr) {
+      if (D2Common::Units::CheckFlagWithMask(pUnit, UNITFLAGEX_ISSHAPESHIFTED) && D2Common::DATATBLS::ItemStats::CheckUnitHasStateFlagIndex(pUnit, 0x25) && (pOwner = UNIT::CUnit::MissileGetOwnerUnit(pUnit)) != nullptr) {
         pInventory = pOwner->pInventory;
       } else {
         pInventory = pUnit->pInventory;
