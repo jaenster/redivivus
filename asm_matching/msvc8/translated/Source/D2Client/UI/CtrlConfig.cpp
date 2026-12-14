@@ -711,7 +711,7 @@ static int sIsMouseBelowScrollThumb(int32_t nMouseX, int32_t nMouseY) {
 
 // Returns TRUE when (nMouseX, nMouseY) is over one of the control-config tabs: sGetControlConfigTabIndex(nMouseX@ESI, nMouseY@EDX) != 3 (SETNZ at 004a4a0a).
 // Was code outside any function; no direct reference reaches it in 1.14d.
-static BOOL IsMouseOverControlConfigTab(int32_t nMouseX, int32_t nMouseY) {
+static inline BOOL IsMouseOverControlConfigTab(int32_t nMouseX, int32_t nMouseY) {
     int32_t nTabIndex = sGetControlConfigTabIndex(nMouseX, nMouseY);
     return (uint32_t)(nTabIndex != 3);
 }
@@ -778,7 +778,7 @@ void __stdcall UpdateConfigControlsState(int32_t nMouseXStack, int32_t nMouseYSt
     int bAboveThumb = sIsMouseOnScrollBar(nMouseXStack, nMouseYStack);
     int bOnThumb = sIsMouseOnScrollThumb(nMouseXStack, nMouseYStack);
     int bBelowThumb = sIsMouseBelowScrollThumb(nMouseXStack, nMouseYStack);
-    int bOnButton = sGetControlConfigTabIndex(nMouseXStack, nMouseYStack) != 3;
+    int bOnButton = IsMouseOverControlConfigTab(nMouseXStack, nMouseYStack);
     if (AreOtherControlConfigRegionsIdle(7) && !bInList && !bOnUpArrow && !bOnDownArrow && !bAboveThumb && !bOnThumb && !bBelowThumb && !bOnButton) {
       gnUICtrlConfigButton3State = gnUICtrlConfigMouseButtonState;
       return;
@@ -1528,7 +1528,6 @@ void StaticInitGnUICtrlConfigScrollPosition() {
     gnUICtrlConfigScrollPosition = (WindowSizeY - 0x1a4) / 2 + 0x2f;
 }
 
-static void * keep_004a4a00 = (0 ? (IsMouseOverControlConfigTab(*(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
 static void * keep_004a4a80 = (0 ? (IsMouseOverActiveControlConfigButton(*(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
 static void * keep_004a4aa0 = (0 ? (AreOtherControlConfigRegionsIdle(*(int32_t *)0), (void *)0) : (void *)0);
 
