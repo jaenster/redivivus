@@ -166,7 +166,7 @@ static inline void __stdcall sPlayerSetStartingLevelForAct(uint8_t nAct, ::SGAME
     SUnitDmg::DamageSetUnitToLevel(pGame, pUnit, gaStartingLevelByAct[nAct]);
 }
 
-using ::D2Common::Units::GetClassIdInline;
+using ::D2Common::Units::GetClassId;
 
 // Sets all base stats for a newly created player unit from CharStats.txt (str, dex, vit, energy, HP, mana, stamina at fixed-point *256, level=1, nextexp for level 1, attack/velocity/animrate=100). If nAct != 0, also raises the unit to gaStartingLevelByAct[nAct] via DamageSetUnitToLevel. The third argument is the act (both call sites pass D2Game::Game::Clients::GetAct(pClient)), not a character class.
 // 1.14d mac: 001faa79
@@ -197,7 +197,7 @@ void __fastcall PlayerInitBaseStats(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uin
     D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_stamina, nStatValue, 0);
     D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_maxstamina, nStatValue, 0);
     D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_level, 1, 0);
-    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_nextexp, D2Common::DATATBLS::DataTbls::ExperienceGetLineLevel(GetClassIdInline(pUnit), 1), 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_nextexp, D2Common::DATATBLS::DataTbls::ExperienceGetLineLevel(GetClassId(pUnit), 1), 0);
     D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_attackrate, 100, 0);
     D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_velocitypercent, 100, 0);
     D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_other_animrate, 100, 0);
@@ -220,7 +220,7 @@ static inline void PlayerBroadcastPartyInfo(::SGAMEDATA * pGame, D2UnitStrc * pU
 
 // Server-side level-up handler: recomputes pUnit's level from accumulated experience, updates UNITSTAT_level and UNITSTAT_nextexp, then — if the unit gained one or more levels — scales up max HP/mana/stamina (and restores them to max), awards stat points and skill points, refreshes NPC gamble inventories, broadcasts party info (0x75) to all players, recalculates equipped item stats, and calls the BattleNet UpdateGameInformation callback. Called from the SUnitMsg message-processing layer.
 void __fastcall PlayerStatsLevelUp(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    const int nClassId = D2Common::Units::GetClassIdInline(pUnit);
+    const int nClassId = D2Common::Units::GetClassId(pUnit);
     const int32_t nPreviousLevel = D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_level, 0);
     const int nLevel = D2Common::DATATBLS::DataTbls::GetLevelFromExperience(nClassId, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_experience, 0));
     D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_level, nLevel, 0);

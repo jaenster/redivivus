@@ -654,7 +654,7 @@ BOOL __fastcall CltDoFuncEMonMissileAtParam(D2UnitStrc * pUnit, eD2Skills eSkill
     return 1;
 }
 
-using ::D2Common::Units::GetClassIdInline;
+using ::D2Common::Units::GetClassId;
 
 // 1.14d mac: 0008bd4e
 BOOL __fastcall CltStFuncCheckReviveCorpseSetParams(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
@@ -675,7 +675,7 @@ BOOL __fastcall CltStFuncCheckReviveCorpseSetParams(D2UnitStrc * pUnit, eD2Skill
       D2Common::Skills::SetParam1(pSkill, nPos);
       nPos = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit_00);
       D2Common::Skills::SetParam2(pSkill, nPos);
-      D2Common::Skills::SetParam3(pSkill, GetClassIdInline(pUnit_00));
+      D2Common::Skills::SetParam3(pSkill, GetClassId(pUnit_00));
       return 1;
     }
 
@@ -725,7 +725,7 @@ BOOL __fastcall CltDoFuncEMonHomingToOwner(D2UnitStrc * pUnit, eD2Skills eSkill,
 
 namespace D2Client {
 
-using ::D2Common::Units::GetClassIdInline;
+using ::D2Common::Units::GetClassId;
 
 // 1.14d mac: 0008c2b8
 int __fastcall SkillsCltCheckSkillIsValid(D2UnitStrc * pUnit, ::SGAMEDATA * pGame) {
@@ -733,7 +733,7 @@ int __fastcall SkillsCltCheckSkillIsValid(D2UnitStrc * pUnit, ::SGAMEDATA * pGam
       return 0;
     }
 
-    return (uint32_t)(GetClassIdInline(pUnit) == 0x1d4);
+    return (uint32_t)(GetClassId(pUnit) == 0x1d4);
 }
 
 } // namespace D2Client

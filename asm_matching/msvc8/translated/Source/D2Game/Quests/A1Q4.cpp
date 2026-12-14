@@ -18,7 +18,7 @@
 #include "Source/D2Game/Quests/QUESTS.inline.h"
 #include "Source/D2Headers/D2UnitAccess.h"
 
-using ::D2Common::Units::GetClassIdInline;
+using ::D2Common::Units::GetClassId;
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -1085,7 +1085,7 @@ BOOL __fastcall OperateFuncOpenCainGibbet(D2ObjectOperateFnArg * pOperation) {
 void __fastcall InitFuncCairnStone(D2ObjectInitFnArg * pInitArg) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pInitArg->pGame, QUESTINT_TheSearchForCain);
     if (pQuestData) {
-      int32_t nClassId = GetClassIdInline(pInitArg->pObject);
+      int32_t nClassId = GetClassId(pInitArg->pObject);
       D2QuestDataA1Q4Strc* pA1Q4Data = pQuestData->pQuestSpecificData.pA1Q4;
       if (pQuestData->bIsNotIntroduction && !pA1Q4Data->sSub.bStonesRestorePending) {
         if (pA1Q4Data->sSub.bStonesSolved) {

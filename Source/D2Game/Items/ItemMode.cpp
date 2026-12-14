@@ -633,7 +633,7 @@ void __fastcall sITEMSAddStatsList(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Un
         return;
       }
 
-      D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(D2Common::Units::GetClassIdInline(pUnit));
+      D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(D2Common::Units::GetClassId(pUnit));
       if (!pItemsTxt) {
         return;
       }
@@ -649,7 +649,7 @@ void __fastcall sITEMSAddStatsList(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Un
         return;
       }
 
-      D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(D2Common::Units::GetClassIdInline(pUnit));
+      D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(D2Common::Units::GetClassId(pUnit));
       if (!pItemsTxt) {
         return;
       }
@@ -1108,7 +1108,7 @@ BOOL __fastcall CheckIfPickable(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitS
       return 0;
     }
 
-    D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(D2Common::Units::GetClassIdInline(pItem));
+    D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(D2Common::Units::GetClassId(pItem));
     if (!pItemsTxt) {
       return 0;
     }
@@ -2266,7 +2266,7 @@ static void __stdcall sMergeStackableItems(::SGAMEDATA * pGame, D2UnitStrc * pUn
     }
 }
 
-using ::D2Common::Units::GetClassIdInline;
+using ::D2Common::Units::GetClassId;
 // Server handler for stacking a stackable/socketable item onto another. Validates game and player unit, sends stackable-usage packets, then looks up both source and destination item units. If the destination is on the merc inventory page the operation is silently skipped. If IsItemSocketable confirms compatibility and class IDs match, calls sMergeStackableItems, marks the destination with ITEMCMD_CURSOR_STACK_ITEM, upserts it in the update list, and refreshes the inventory. Returns 1 on success/handled, 0 if not applicable; calls ERROR_Halt on null game/player.
 // @sourcefile .\ITEMS\ItemMode.cpp
 // 1.14d mac: 001bd884
@@ -2309,7 +2309,7 @@ BOOL __fastcall StackItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD nItemGU
 
             bIsSocketable = D2Common::ITEMS::Items::AreStackablesEqual(pSrcItem, pDstItem);
             if (bIsSocketable) {
-              if (GetClassIdInline(pSrcItem) == GetClassIdInline(pDstItem)) {
+              if (GetClassId(pSrcItem) == GetClassId(pDstItem)) {
                 sMergeStackableItems(pGame, pSrcItem, pDstItem, pUnit);
                 D2Common::ITEMS::Items::EditItemDataD2ItemCmd(pDstItem, ITEMCMD_CURSOR_STACK_ITEM, 1);
                 D2Common::INVENTORY::Inventory::UpsertToUpdateList(pUnit->pInventory, pDstItem);
@@ -4563,7 +4563,7 @@ int __fastcall ExchangeInventoryItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DW
         gbBoxItemClassIdCached = 1;
       }
 
-      if (GetClassIdInline(pSrcItem) == gnBoxItemClassId) {
+      if (GetClassId(pSrcItem) == gnBoxItemClassId) {
         return 0;
       }
     } else if (eSrcInvPage == INVPAGE_TRADEGRID2) {

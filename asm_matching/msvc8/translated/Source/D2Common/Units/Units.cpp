@@ -1914,7 +1914,7 @@ BOOL __stdcall IsSoftMonster(D2UnitStrc * pUnit) {
       return 0;
     }
 
-    BOOL bResult = DATATBLS::MonsterTbls::MonStatsMonStats2GetFlagsByBitOffset(GetClassIdInline(pUnit), TXTMonStats2Field0x04DWORD_ns::soft);
+    BOOL bResult = DATATBLS::MonsterTbls::MonStatsMonStats2GetFlagsByBitOffset(GetClassId(pUnit), TXTMonStats2Field0x04DWORD_ns::soft);
     return (uint32_t)(bResult != 0);
 }
 
@@ -2246,7 +2246,7 @@ BOOL __fastcall HasShield(D2UnitStrc * pUnit) {
     static uint32_t gaHasShieldItemCodes[1] = { 0x20686374 }; D2_STATIC_GUARD(gaHasShieldItemCodes, "D2Common::Units::HasShield::gaHasShieldItemCodes");
     static unsigned int UINT_00744584 = 0x1; D2_STATIC_GUARD(UINT_00744584, "D2Common::Units::HasShield::UINT_00744584");
 
-    switch (DATATBLS::MonsterTbls::CheckClassId(GetClassIdInline(pUnit))) {
+    switch (DATATBLS::MonsterTbls::CheckClassId(GetClassId(pUnit))) {
       case MonsterUnitDiablo:
       case MonsterUnitDoomKnight:
       case MonsterUnitDiabloClone:
@@ -3384,7 +3384,7 @@ uint32_t __stdcall GetFrameBonus(D2UnitStrc * pUnit) {
     0x0
 }; D2_STATIC_GUARD(gaClassWeaponFrameBonus, "D2Common::Units::GetFrameBonus::gaClassWeaponFrameBonus");
     eD2UnitType eUnitType = GetType(pUnit);
-    int nClassId = GetClassIdInline(pUnit);
+    int nClassId = GetClassId(pUnit);
     int nAnimMode = GetAnimMode(pUnit);
     Skills::GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nAnimMode, ".\\UNITS\\Units.cpp", 0x118a);
     if (eUnitType != UNIT_PLAYER) {
@@ -3813,7 +3813,7 @@ BOOL __stdcall InitAnimMode(D2UnitStrc * pUnitArg) {
     pUnitArg->nGfxCurrentFrame = GetFrameBonus(pUnitArg) << 8;
     eD2UnitType eUnitType = GetType(pUnitArg);
     int nAnimMode = GetAnimMode(pUnitArg);
-    int nClassId = GetClassIdInline(pUnitArg);
+    int nClassId = GetClassId(pUnitArg);
     Skills::GetStateTransformGfx(pUnitArg, &eUnitType, &nClassId, &nAnimMode, ".\\UNITS\\Units.cpp", 0x958);
     switch (eUnitType) {
       case UNIT_PLAYER:

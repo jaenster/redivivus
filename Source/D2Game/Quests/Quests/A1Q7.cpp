@@ -17,7 +17,7 @@
 
 namespace D2Game::Quests::QUESTS::A1Q7 {
 
-using ::D2Common::Units::GetClassIdInline;
+using ::D2Common::Units::GetClassId;
 
 // A1Q7 (hidden slot, nQuestIdReal=QUEST_UnknownDuplicate2): SpokeTo-Akara gossip pseudo-quest, NOT the Cow Level. Q07_Callback_00 = idle-gossip handler (state index 0). Target must be Akara (nClassId 0x10a). Drives Akara's chatter that is gated on the Den of Evil (Q1) progress: if Q1 not yet Completed/JustCompleted/RewardAwaits for this player AND not flagged JustCompleted-in-game AND Q1 is past its intro -> emit a seeded gossip line (modulo-2 variant). Otherwise advance player RNG seed and emit a different seeded gossip line (modulo-3 +2). No quest state is ever WRITTEN here; this slot only reads Q1 state to pick flavor text. Sets no rewards, spawns nothing.
 // 1.14d mac: 0022032d
@@ -26,7 +26,7 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
     uint32_t nGossipVariantMod2;
     D2BitBufferStrc* pBitBuffer;
     ::SGAMEDATA* pGame;
-    if (GetClassIdInline(pQuestArgs->pTarget) != 0x10a) {
+    if (GetClassId(pQuestArgs->pTarget) != 0x10a) {
       return;
     }
 

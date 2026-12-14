@@ -482,7 +482,7 @@ BOOL __fastcall PetsResummonPetByUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
           memset(&sPetArgs, 0, sizeof(sPetArgs));
           sPetArgs.nPetType = nPetType;
           sPetArgs.nPetGUID = pPet->nPetGUID;
-          sPetArgs.nPetClassId = (uint16_t)D2Common::Units::GetClassIdInline(pPetUnit);
+          sPetArgs.nPetClassId = (uint16_t)D2Common::Units::GetClassId(pPetUnit);
           sPetArgs.nOwnerGUID = D2Common::Units::GetGUIDInline(pUnit);
           sPetArgs.nSeed = pPet->pPetData.nSeed;
           sPetArgs.nNameId = pPet->pPetData.nNameId;
@@ -1372,7 +1372,7 @@ void __fastcall SkillResummonPet(::SGAMEDATA * pGame, D2UnitStrc * pOwner, D2Uni
       memset(&sPetArgs, 0, sizeof(sPetArgs));
       sPetArgs.nPetType = nPetTypeId;
       sPetArgs.nPetGUID = D2Common::Units::GetGUIDInline(pPet);
-      sPetArgs.nPetClassId = (uint16_t)D2Common::Units::GetClassIdInline(pPet);
+      sPetArgs.nPetClassId = (uint16_t)D2Common::Units::GetClassId(pPet);
       sPetArgs.nOwnerGUID = UnitGetId(pOwner);
       UNIT::SUnit::IterateAllUnits(pGame, (fpSUnitIterateCallback)SendPetUpdateCallback, &sPetArgs);
     }

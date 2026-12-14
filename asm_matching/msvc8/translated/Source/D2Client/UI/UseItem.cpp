@@ -135,7 +135,7 @@ void __fastcall TextHandleItemUse(int32_t nMouseX, int32_t nMouseY) {
     }
 }
 
-using ::D2Common::Units::GetClassIdInline;
+using ::D2Common::Units::GetClassId;
 // @sourcefile .\UI\UseItem.cpp
 // 1.14d mac: 000fa813
 void __stdcall InputUseItemClick(D2UIMouseMsgStrc * pMsg) {
@@ -178,7 +178,7 @@ void __stdcall InputUseItemClick(D2UIMouseMsgStrc * pMsg) {
       return;
     }
 
-    D2ItemsTxt* pItemTxtRow = D2Common::DATATBLS::ItemTbls::ItemsGetLine(GetClassIdInline(pItem));
+    D2ItemsTxt* pItemTxtRow = D2Common::DATATBLS::ItemTbls::ItemsGetLine(GetClassId(pItem));
     if (!pItemTxtRow) {
       return;
     }

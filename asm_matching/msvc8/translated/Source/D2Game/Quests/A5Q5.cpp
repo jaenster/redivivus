@@ -437,7 +437,7 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
     D2UnitStrc* pPlayer = pQuestArgs->pPlayer; // steer-ok: the original loads pPlayer after spilling pA5Q5Data, so eax carries it to GetPlayerData
     D2BitBufferStrc* pQuestRecord = D2Common::Units::GetPlayerData(pPlayer)->pQuestRecord[pGame->nDifficulty];
     const BOOL bCompleted = D2Common::QuestRecord::GetQuestState(pQuestRecord, pQuestData->nQuestIdReal, QUESTSTATE_Completed);
-    const eD2MonsterClassId nNpcId = D2Common::Units::GetClassIdInline(pQuestArgs->pTarget);
+    const eD2MonsterClassId nNpcId = D2Common::Units::GetClassId(pQuestArgs->pTarget);
     if (!pQuestData->bIsNotIntroduction) {
       return;
     }

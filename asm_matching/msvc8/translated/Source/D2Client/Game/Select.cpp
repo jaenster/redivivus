@@ -272,7 +272,7 @@ static void sSetSelectedUnitI(D2UnitStrc * pUnit) {
     switch (_Selection::eSelectedUnitType) {
       case UNIT_WARP:
         if (!bSameUnitAsLast) {
-          D2Common::DUNGEON::Dungeon::UpdateWarpRoomSelect(D2Common::Units::UnitGetRoom(pUnit), D2Common::Units::GetClassIdInline(pUnit));
+          D2Common::DUNGEON::Dungeon::UpdateWarpRoomSelect(D2Common::Units::UnitGetRoom(pUnit), D2Common::Units::GetClassId(pUnit));
           View::SetFlag0x1(Game::D2GameView);
         }
         break;
@@ -385,7 +385,7 @@ static BOOL sHandleMouseInput(int * pnMouseX, int * pnMouseY) {
         if (_Selection::bHasSelectedUnit && _Selection::eSelectedUnitType == UNIT_WARP) {
           D2UnitStrc* pWarp = UNIT::CUnit::UnitGetFromId(_Selection::nSelectedUnitGUID, UNIT_WARP);
           if (pWarp) {
-            D2Common::DUNGEON::Dungeon::UpdateWarpRoomDeselect(D2Common::Units::UnitGetRoom(pWarp), D2Common::Units::GetClassIdInline(pWarp));
+            D2Common::DUNGEON::Dungeon::UpdateWarpRoomDeselect(D2Common::Units::UnitGetRoom(pWarp), D2Common::Units::GetClassId(pWarp));
             View::SetFlag0x1(Game::D2GameView);
           }
         }

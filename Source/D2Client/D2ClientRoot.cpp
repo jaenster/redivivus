@@ -2816,7 +2816,7 @@ void __fastcall SkillsSorStatExpireCallbackClearState(D2UnitStrc * pUnit, eD2Sta
     D2Common::DATATBLS::ItemStats::SetState(pUnit, eState, 0);
 }
 
-using ::D2Common::Units::GetClassIdInline;
+using ::D2Common::Units::GetClassId;
 
 // 1.14d mac: 000861ed
 void __fastcall SkillsAssStatExpireCallbackClearState(D2UnitStrc * pUnit, eD2States eState, D2StatListExStrc * nParam) {

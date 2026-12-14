@@ -179,7 +179,7 @@ D2MonsterRegionStrc * __fastcall ReturnMonsterRegionEntryForLevel(D2MonsterRegio
 // Looks up a monster's entry in the region spawn table by class ID, or registers a new entry if the monster qualifies as a multi-piece champion (TxtMonStatsEx.TotalPieces > 2). Returns a pointer to the matching D2MonsterRegionFieldStrc, or NULL if the monster is a special-cased superunique (IDs 0xC3, 0xC4, 0x126, 0x128) or the table is full. Rolls champion-pack seed via SeedRollChampionPack on insertion.
 // 1.14d mac: 001dffe7
 D2MonsterRegionFieldStrc * __fastcall InitSpawnCount(D2MonsterRegionStrc * * ppMonsterRegion, D2RoomStrc * pRoom, D2UnitStrc * pUnit) {
-    int32_t nClassId = D2Common::Units::GetClassIdInline(pUnit);
+    int32_t nClassId = D2Common::Units::GetClassId(pUnit);
     int nMonStatId = (int)(short int)nClassId;
     switch (D2Common::DATATBLS::MonsterTbls::CheckClassId(nMonStatId)) {
       case 0xc3:

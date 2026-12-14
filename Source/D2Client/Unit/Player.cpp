@@ -275,7 +275,7 @@ void __fastcall OnStatChanged(uint32_t dwUnused, D2UnitStrc * pUnit, D2UnitStrc 
             }
           } else if (!pSkill) {
             D2SkillsTxt* pSkillsTxt = D2Common::Skills::GetLine((eD2Skills)nSkillId);
-            if (eUnitStat == UNITSTAT_item_nonclassskill || pSkillsTxt && (int)pSkillsTxt->charclass == D2Common::Units::GetClassIdInline(pUnit)) {
+            if (eUnitStat == UNITSTAT_item_nonclassskill || pSkillsTxt && (int)pSkillsTxt->charclass == D2Common::Units::GetClassId(pUnit)) {
               D2Common::Skills::AddSkill(pUnit, nSkillId, 0, 0, ".\\UNIT\\Player.cpp", 0xe8);
             }
           }
@@ -860,13 +860,13 @@ static void __stdcall sInteractWithObject(int32_t nObjectGUID, D2UnderMouseStrc 
       return;
     }
 
-    if (!D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(D2Common::Units::GetClassIdInline(pObject))) {
+    if (!D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(D2Common::Units::GetClassId(pObject))) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4c4);
       exit(-1);
     }
 
     BOOL bCanInteract = TRUE;
-    if (D2Common::Units::GetClassIdInline(pObject) == 0x3b && D2Common::DATATBLS::ItemStats::StatsGetState(GetPlayerUnitUI(), STATE_just_portaled)) {
+    if (D2Common::Units::GetClassId(pObject) == 0x3b && D2Common::DATATBLS::ItemStats::StatsGetState(GetPlayerUnitUI(), STATE_just_portaled)) {
       bCanInteract = FALSE;
     }
 

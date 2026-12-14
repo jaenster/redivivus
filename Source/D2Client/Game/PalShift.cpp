@@ -288,7 +288,7 @@ D2GamePalShiftRandTransformStrc * * __fastcall GetMonsterTransform(D2UnitStrc * 
     return nullptr;
 }
 
-using ::D2Common::Units::GetClassIdInline;
+using ::D2Common::Units::GetClassId;
 
 // 1.14d mac: 000743c6
 int32_t __fastcall GenerateShiftDuration(D2UnitStrc * pUnitSeedBase, uint16_t nSeedInput) {
@@ -297,7 +297,7 @@ int32_t __fastcall GenerateShiftDuration(D2UnitStrc * pUnitSeedBase, uint16_t nS
     }
 
     D2SeedStrc* pSeed = &pUnitSeedBase->sSeed;
-    D2Common::Seed::InitSeedParam666(pSeed, (uint32_t)nSeedInput + GetClassIdInline(pUnitSeedBase));
+    D2Common::Seed::InitSeedParam666(pSeed, (uint32_t)nSeedInput + GetClassId(pUnitSeedBase));
     uint32_t qwRandState = D2_SeedRoll(pSeed);
     return qwRandState % 0x1e + 9;
 }

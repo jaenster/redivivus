@@ -1221,7 +1221,7 @@ static void sProcessSkillAnimation(D2UnitStrc * pUnit) {
             return;
 
           case 0x98: {
-            D2MonStats2Txt* pMonStats2 = D2Common::DATATBLS::MonsterTbls::MonStatsGetMonStats2(D2Common::Units::GetClassIdInline(pUnit));
+            D2MonStats2Txt* pMonStats2 = D2Common::DATATBLS::MonsterTbls::MonStatsGetMonStats2(D2Common::Units::GetClassId(pUnit));
             if (pMonStats2 && D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_inferno)) {
               int nCurrentFrame = pUnit->nGfxCurrentFrame >> 8;
               if (nCurrentFrame >= pMonStats2->byInfernoAnim) {

@@ -559,7 +559,7 @@ static void __stdcall sApplyAuraBuff(D2UnitStrc * pUnit, D2UnitStrc * pTarget, e
     SkillDruid::D2SetAurastatsFromSkills(pUnit, pStatList, pSkillRecord, eSkill, nSkillLvl);
 }
 
-using ::D2Common::Units::GetClassIdInline;
+using ::D2Common::Units::GetClassId;
 
 // Transforms a target monster into a new class derived from the skill's summon monster class (difficulty-scaled). Calls TransformMonsterClass, reattaches AI, fires lifecycle transition, applies STATE_changeclass, attaches a stat list (UNITSTAT_shortparam1 = new class id), and initialises sumumod umod slots on the target.
 static void __stdcall sTransformMonsterClass(D2UnitStrc * pUnit, DWORD dwParam, ::SGAMEDATA * pGame, D2UnitStrc * pUnit2, int32_t nSkillId) {
@@ -574,7 +574,7 @@ static void __stdcall sTransformMonsterClass(D2UnitStrc * pUnit, DWORD dwParam, 
     }
 
     int32_t nDifficulty;
-    D2Common::DATATBLS::MonsterTbls::GetUpgradeDataByMonStatsId(GetClassIdInline(pUnit2), nullptr, &nDifficulty);
+    D2Common::DATATBLS::MonsterTbls::GetUpgradeDataByMonStatsId(GetClassId(pUnit2), nullptr, &nDifficulty);
     DWORD nUpgradedClassId = D2Common::Monsters::MONSTERS::GetMonsterClassByDifficulty(nNewClassId, nDifficulty);
     Monster::TransformMonsterClass(pGame, pUnit2, nUpgradedClassId, dwParam);
     D2AiGeneralStrc* pMonsterAiGeneral;

@@ -17,7 +17,7 @@
 
 namespace D2Game { namespace Quests { namespace QUESTS { namespace A4Q4 {
 
-using ::D2Common::Units::GetClassIdInline;
+using ::D2Common::Units::GetClassId;
 
 // Q30_Callback_00 — gossip handler for Tyrael (MonStats 0x198) in Act 4 Pandemonium Fortress.
 // This file is the internal Q30 "Spoke to Malachai" pseudo-quest (nQuestIdReal=QUEST_SpokeToMalachai),
@@ -29,7 +29,7 @@ using ::D2Common::Units::GetClassIdInline;
 // show the post-forge "go kill Diablo / move to Act 5" gossip line (idx 1). Reads only; no state writes.
 // 1.14d mac: 002391df
 void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
-    if (!(GetClassIdInline(pQuestArgs->pTarget) == 0x198)) {
+    if (!(GetClassId(pQuestArgs->pTarget) == 0x198)) {
       return;
     }
 

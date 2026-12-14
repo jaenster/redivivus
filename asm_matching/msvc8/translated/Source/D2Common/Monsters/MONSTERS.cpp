@@ -646,7 +646,7 @@ void __stdcall GetUpgradeSkillsAndCount(D2UnitStrc * pUnit, uint32_t * pdwAnimFl
     }
 
     int32_t nUpgradeIndex;
-    DATATBLS::MonsterTbls::GetUpgradeDataByMonStatsId(Units::GetClassIdInline(pUnit), nullptr, &nUpgradeIndex);
+    DATATBLS::MonsterTbls::GetUpgradeDataByMonStatsId(Units::GetClassId(pUnit), nullptr, &nUpgradeIndex);
     if (nUpgradeIndex >= 4) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2c8);
       exit(-1);
@@ -742,7 +742,7 @@ void __stdcall GetSpawnParameters(D2UnitStrc * pUnit, int * pnMonId, uint32_t * 
 
     switch (CheckClassId(nBaseId)) {
       case MonsterUnitFoulCrowNest:
-        DATATBLS::MonsterTbls::GetUpgradeDataByMonStatsId(Units::GetClassIdInline(pUnit), nullptr, &nChainId);
+        DATATBLS::MonsterTbls::GetUpgradeDataByMonStatsId(Units::GetClassId(pUnit), nullptr, &nChainId);
         *pnMonId = GetMonsterClassByDifficulty(CheckClassId(MonsterUnitFoulCrow), nChainId);
         *pnPosX = Units::GetXPosFromDynamicPathUnit(pUnit);
         *pnPosY = Units::GetYPosFromDynamicPathUnit(pUnit) + 3;
@@ -765,7 +765,7 @@ void __stdcall GetSpawnParameters(D2UnitStrc * pUnit, int * pnMonId, uint32_t * 
         return;
 
       case MonsterUnitSandMaggotQueen:
-        DATATBLS::MonsterTbls::GetUpgradeDataByMonStatsId(Units::GetClassIdInline(pUnit), nullptr, &nChainId);
+        DATATBLS::MonsterTbls::GetUpgradeDataByMonStatsId(Units::GetClassId(pUnit), nullptr, &nChainId);
         *pnMonId = GetMonsterClassByDifficulty(CheckClassId(MonsterUnitSandMaggot), nChainId);
         *pnPosX = Units::GetXPosFromDynamicPathUnit(pUnit) + 8;
         *pnPosY = Units::GetYPosFromDynamicPathUnit(pUnit);
@@ -784,7 +784,7 @@ void __stdcall GetSpawnParameters(D2UnitStrc * pUnit, int * pnMonId, uint32_t * 
         return;
 
       case MonsterUnitFleshSpawner1:
-        DATATBLS::MonsterTbls::GetUpgradeDataByMonStatsId(Units::GetClassIdInline(pUnit), nullptr, &nChainId);
+        DATATBLS::MonsterTbls::GetUpgradeDataByMonStatsId(Units::GetClassId(pUnit), nullptr, &nChainId);
         *pnMonId = GetMonsterClassByDifficulty(CheckClassId(MonsterUnitFleshBeast1), nChainId);
         pDynamicPath = pUnit->pPath.pDynamicPath;
         *pnPosX = PATH::DynamicPath::GetXSP1(pDynamicPath);
@@ -793,7 +793,7 @@ void __stdcall GetSpawnParameters(D2UnitStrc * pUnit, int * pnMonId, uint32_t * 
         return;
 
       case MonsterUnitSuckerNest:
-        DATATBLS::MonsterTbls::GetUpgradeDataByMonStatsId(Units::GetClassIdInline(pUnit), nullptr, &nChainId);
+        DATATBLS::MonsterTbls::GetUpgradeDataByMonStatsId(Units::GetClassId(pUnit), nullptr, &nChainId);
         *pnMonId = GetMonsterClassByDifficulty(CheckClassId(MonsterUnitSucker), nChainId);
         *pnPosX = Units::GetXPosFromDynamicPathUnitInline(pUnit) - 2;
         *pnPosY = Units::GetYPosFromDynamicPathUnitInline(pUnit) - 2;
@@ -801,7 +801,7 @@ void __stdcall GetSpawnParameters(D2UnitStrc * pUnit, int * pnMonId, uint32_t * 
         return;
 
       case MonsterUnitMinionSpawner:
-        DATATBLS::MonsterTbls::GetUpgradeDataByMonStatsId(Units::GetClassIdInline(pUnit), nullptr, &nChainId);
+        DATATBLS::MonsterTbls::GetUpgradeDataByMonStatsId(Units::GetClassId(pUnit), nullptr, &nChainId);
         *pnMonId = GetMonsterClassByDifficulty(CheckClassId(MonsterUnitMinionexp), nChainId);
         *pnPosX = Units::GetXPosFromDynamicPathUnit(pUnit);
         *pnPosY = Units::GetYPosFromDynamicPathUnit(pUnit) + 3;
@@ -825,7 +825,7 @@ void __stdcall GetSpawnParameters(D2UnitStrc * pUnit, int * pnMonId, uint32_t * 
         return;
 
       case MonsterUnitAncientStatue1:
-        DATATBLS::MonsterTbls::GetUpgradeDataByMonStatsId(Units::GetClassIdInline(pUnit), nullptr, &nChainId);
+        DATATBLS::MonsterTbls::GetUpgradeDataByMonStatsId(Units::GetClassId(pUnit), nullptr, &nChainId);
         *pnMonId = GetMonsterClassByDifficulty(CheckClassId(540), nChainId); // ancient barbarian
         *pnPosX = Units::GetXPosFromDynamicPathUnit(pUnit);
         *pnPosY = Units::GetYPosFromDynamicPathUnit(pUnit) + 2;

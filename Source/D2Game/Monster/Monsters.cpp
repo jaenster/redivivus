@@ -3044,7 +3044,7 @@ void __fastcall UmodSetLevelAndAttackRating(::SGAMEDATA * pGame, D2UnitStrc * pU
     }
 
     D2StatListExStrc* pStatsEx = D2Common::Stats::StatsEx::GetStatsByFlags(pUnit, 1);
-    switch (D2Common::Units::GetClassIdInline(pUnit)) {
+    switch (D2Common::Units::GetClassId(pUnit)) {
       case 0x146:
         D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_mindamage, 0, 0);
         D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_maxdamage, 0, 0);

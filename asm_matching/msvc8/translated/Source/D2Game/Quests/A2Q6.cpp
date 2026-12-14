@@ -75,7 +75,7 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
     static uint32_t gdwQ12QuestStateMessages[6] = { 0xffffffff, 0x0, 0x1, 0x2, 0x3, 0x4 }; D2_STATIC_GUARD(gdwQ12QuestStateMessages, "D2Game::Quests::QUESTS::A2Q6::NpcActivateCallback::gdwQ12QuestStateMessages");
 
     D2BitBufferStrc* pQuestRecord = GetQuestBitBuffer(pQuestArgs->pGame, pQuestArgs->pPlayer);
-    const int nNpcClassId = D2Common::Units::GetClassIdInline(pQuestArgs->pTarget);
+    const int nNpcClassId = D2Common::Units::GetClassId(pQuestArgs->pTarget);
     if (nNpcClassId == 0xfb) {
       if (pQuestData->pQuestSpecificData.pA2Q6->nDurielState == 2) {
         AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nNpcClassId, 2);
@@ -1041,7 +1041,7 @@ uint32_t __fastcall GetNextFalseTombPortalClassIdForGame(::SGAMEDATA * pGame) {
     return 0x133;
 }
 
-using ::D2Common::Units::GetClassIdInline;
+using ::D2Common::Units::GetClassId;
 // A2Q7 (The Tainted Sun) timer callback that creates the two warp portals after the Horadric Staff is placed. If the pending-create flag (offset +0xd) is set: waits for the orifice object to reach Death/open anim and fires its open event; spawns the red town-portal object (class 100) in a nearby room and toggles HasPortal flags on both rooms. On success sets portal-created flag (+0xb=1) and clears the pending flag. No quest-record state change.
 // 1.14d mac: 00229bff
 uint8_t __fastcall TimerCreatePortal(::SGAMEDATA * pGame, D2QuestDataStrc * pQuestData) {
@@ -1063,7 +1063,7 @@ uint8_t __fastcall TimerCreatePortal(::SGAMEDATA * pGame, D2QuestDataStrc * pQue
               D2Common::Units::ChangeAnimMode(pChamberObject, 2);
             } else {
               D2Common::Units::ChangeAnimMode(pChamberObject, 1);
-              pOrificeTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(GetClassIdInline(pChamberObject));
+              pOrificeTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(GetClassId(pChamberObject));
               GAME::Event::SetEvent(pQuestData->pGame, pChamberObject, 1, (pOrificeTxt->FrameCnt[1] >> 8) + pQuestData->pGame->dwGameFrame, 0, 0);
             }
           }

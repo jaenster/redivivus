@@ -918,7 +918,7 @@ BOOL __fastcall OnDeathDispatch(::SGAMEDATA * pGame, D2ModeChangeStrc * pMonster
     TryDropTreasure(pGame, pMonsterKill, 0);
     MonsterRegion::IncreaseMonKillCount(pGame->pMonsterRegion, pUnit);
     D2Common::DUNGEON::Dungeon::SaveKilledUnitGUID(D2Common::Units::UnitGetRoom(pUnit), D2Common::Units::GetGUIDInline(pUnit));
-    D2MonStatsTxt* pMonStats = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(D2Common::Units::GetClassIdInline(pUnit));
+    D2MonStatsTxt* pMonStats = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(D2Common::Units::GetClassId(pUnit));
     if (!D2Common::DATATBLS::MonsterTbls::MONSTATS_TestFlagInline(pMonStats, TxtMonStatsField0x0c_ns::deathDmg)) {
       return 1;
     }

@@ -240,7 +240,7 @@ typedef int (__fastcall *UNITFINDTEST)(D2UnitStrc * pUnit, D2UnitFindArgStrc * p
 
 namespace D2Game { namespace Monster { namespace AI {
 
-using ::D2Common::Units::GetClassIdInline;
+using ::D2Common::Units::GetClassId;
 using ::D2Common::Units::GetGUIDInline;
 using ::D2Common::Units::GetTypeInline;
 using ::D2Common::Units::GetXPosFromDynamicPathUnitInline;
@@ -1751,7 +1751,7 @@ void __fastcall ThinkGreaterMummy(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiP
     sScan.nMaxScanRadius = nScanRadius * nScanRadius;
     sScan.bUndeadOnly = 0;
     sScan.bAllowType8 = 0;
-    if (D2Common::Units::GetClassIdInline(pUnit) == D2Common::DATATBLS::MonsterTbls::CheckClassId(MonsterUnitRadament)) {
+    if (D2Common::Units::GetClassId(pUnit) == D2Common::DATATBLS::MonsterTbls::CheckClassId(MonsterUnitRadament)) {
       Quests::QUESTS::A2Q2::AICallbackGreaterMummy(pGame, pUnit);
       sScan.nMaxScanRadius = (pMonStats->aip[4][pGame->nDifficulty] + 10) * (pMonStats->aip[4][pGame->nDifficulty] + 10);
       sScan.bUndeadOnly = 1;

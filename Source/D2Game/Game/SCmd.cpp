@@ -2289,7 +2289,7 @@ void __fastcall SendAddMonster(D2ClientStrc * pClient, D2UnitStrc * pUnit) {
     D2SCmdNewMonsterExStrc tPacket;
     tPacket.nPacketId = 0xac;
     tPacket.nUnitGUID = UnitGetId(pUnit);
-    tPacket.nClassId = (uint16_t)D2Common::Units::GetClassIdInline(pUnit);
+    tPacket.nClassId = (uint16_t)D2Common::Units::GetClassId(pUnit);
     int nPosX;
     switch ((int)UnitGetType(pUnit)) {
       case UNIT_OBJECT:

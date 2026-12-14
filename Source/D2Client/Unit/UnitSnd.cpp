@@ -2613,7 +2613,7 @@ static eD2UnitType sGetSndUnitType(D2UnitStrc * pUnit) {
 // 1.14d mac: 0012962f
 static int32_t sGetSndUnitMode(D2UnitStrc * pUnit) {
     eD2UnitType eUnitType = D2Common::Units::GetType(pUnit);
-    int nClassId = D2Common::Units::GetClassIdInline(pUnit);
+    int nClassId = D2Common::Units::GetClassId(pUnit);
     int32_t nAnimMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
     if (eUnitType == UNIT_PLAYER) {
       D2Common::Skills::GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nAnimMode, ".\\UNIT\\UnitSnd.cpp", 0xb19);
@@ -3853,7 +3853,7 @@ static void sPlayFleeSound(D2UnitStrc * pUnit) {
 // Plays the appropriate player/character sound effect for a given animation-mode/event code (nAnimModeParam, low 16 bits). Looks up the per-class sound table (gaUnitSoundTableByClassId indexed by nClassId 0-6); aborts loudly for invalid units. Maps the code into one of three ranges: anim modes 0x19-0x20 (footstep/run sounds gated by channel availability), special scheduled sequences 0x21-0x53 (ScheduleSoundSequence for timed multi-part sounds), and small codes 1-0x18 (cursor/UI/item sounds and the class voice/attack sounds from the table, with duplicate-suppression within ~75ms via gnSoundLastPlayerAnimModeTime). Plays via SoundPlaySound and routes the result to overhead-text display. Skips if the local player is dead.
 // 1.14d mac: 0012a5cd
 void __fastcall PlayPlayerSound(D2UnitStrc * pUnit, uint16_t nAnimModeParam) {
-    int* pSoundTable = sGetBaseSoundId(D2Common::Units::GetClassIdInline(pUnit));
+    int* pSoundTable = sGetBaseSoundId(D2Common::Units::GetClassId(pUnit));
     if (!pSoundTable) {
       return;
     }

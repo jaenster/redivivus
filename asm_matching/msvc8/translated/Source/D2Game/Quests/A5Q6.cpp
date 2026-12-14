@@ -189,7 +189,7 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
 
     ::SGAMEDATA* pGame = pQuestData->pGame;
     D2BitBufferStrc* pQuestRecord = GetQuestBitBuffer(pGame, pQuestArgs->pPlayer);
-    const int32_t nNpcId = D2Common::Units::GetClassIdInline(pQuestArgs->pTarget);
+    const int32_t nNpcId = D2Common::Units::GetClassId(pQuestArgs->pTarget);
     D2QuestDataA5Q6Strc* pA5Q6Data = pQuestData->pQuestSpecificData.pA5Q6;
     switch (nNpcId) {
       case MonsterUnitAncientStatue1:

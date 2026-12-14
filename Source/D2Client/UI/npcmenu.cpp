@@ -4370,7 +4370,7 @@ void __stdcall ExecuteShopTransaction(int32_t bSkipConfirm, uint8_t byMode) {
         nItemMode = (uint32_t)(uint16_t)nItemMode << 16;
       }
       if (byMode & 4) {
-        D2ItemsTxt* pItemTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(D2Common::Units::GetClassIdInline(pUnit));
+        D2ItemsTxt* pItemTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(D2Common::Units::GetClassId(pUnit));
         if (pItemTxt && pItemTxt->bMultibuy) {
           nItemMode |= 0x80000000;
         }
@@ -5025,7 +5025,7 @@ int __fastcall ShopAction(D2UnitStrc * pUnit, D2UnitStrc * pItem, DWORD dwSell, 
 
       gbNpcMenuTransactionPending = 1;
       gnNpcMenuTransactionItemGUID = D2Common::Units::GetGUIDInline(pItem);
-      gbNpcMenuTransactionConfirmed = D2Common::Units::GetClassIdInline(pItem);
+      gbNpcMenuTransactionConfirmed = D2Common::Units::GetClassId(pItem);
       GAME::Select::UpdateUnitSelection(nullptr);
       if (!((gNpcMenuState.nTransactionType == 2 && _2) || (gNpcMenuState.nTransactionType == 1 && _2))) {
         Sound::SoundPlaySound(SOUND_CURSOR_PASS, nullptr, 0, 0, 0);

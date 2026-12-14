@@ -933,7 +933,7 @@ static uint8_t * __stdcall sLoadCompositCof(uint8_t * * pnOutCofData, uint32_t n
 
 using ::D2Common::Units::GetTypeInline;
 
-using ::D2Common::Units::GetClassIdInline;
+using ::D2Common::Units::GetClassId;
 
 // @sourcefile .\ENGINE\Gfx.cpp
 // 1.14d mac: 00069a64
@@ -943,7 +943,7 @@ static uint32_t sLoadMonsterModeCof(D2UnitStrc * pUnit, uint32_t nComponent) {
     int nClassId;
 
     eUnitType = GetTypeInline(pUnit);
-    nClassId = GetClassIdInline(pUnit);
+    nClassId = GetClassId(pUnit);
     nAnimMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
     D2Common::Skills::GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nAnimMode, ".\\ENGINE\\Gfx.cpp", 0x464);
     if (D2Common::DATATBLS::MonsterTbls::GetSomeMonsterStatFlag(nClassId, nComponent)) {
@@ -973,7 +973,7 @@ static uint32_t sLoadObjectModeCof(D2UnitStrc * pUnit, uint32_t nComponent) {
     int nClassId;
 
     eUnitType = GetTypeInline(pUnit);
-    nClassId = GetClassIdInline(pUnit);
+    nClassId = GetClassId(pUnit);
     nAnimMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
     D2Common::Skills::GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nAnimMode, ".\\ENGINE\\Gfx.cpp", 0x4be);
     D2ObjectsTxt* pObjectsTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(nClassId);
@@ -1184,7 +1184,7 @@ static uint8_t sGetUnitHealthBarColor(D2UnitStrc * pUnit) {
     }
 
     eD2UnitType eUnitType = GetTypeInline(pUnit);
-    int nClassId = GetClassIdInline(pUnit);
+    int nClassId = GetClassId(pUnit);
     int32_t nAnimMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
     D2Common::Skills::GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nAnimMode, ".\\ENGINE\\Gfx.cpp", 0x991);
     if (eUnitType != UNIT_MONSTER) {
@@ -1317,7 +1317,7 @@ static inline BOOL CanUnitShowOverlays(D2UnitStrc * pUnit) {
       return TRUE;
     }
 
-    if (D2Common::DATATBLS::MonsterTbls::MonStatsMonStats2GetFlagsByBitOffset(D2Common::Units::GetClassIdInline(pUnit), noOvly)) {
+    if (D2Common::DATATBLS::MonsterTbls::MonStatsMonStats2GetFlagsByBitOffset(D2Common::Units::GetClassId(pUnit), noOvly)) {
       return FALSE;
     }
 
@@ -1738,7 +1738,7 @@ D2GfxInfoUnkStrc * __fastcall EnsureUnitCofLoaded(D2UnitStrc * pUnit, int32_t nW
     int nClassId;
 
     eUnitType = GetTypeInline(pUnit);
-    nClassId = GetClassIdInline(pUnit);
+    nClassId = GetClassId(pUnit);
     nModeDefault = D2Common::Units::GetAnimOrSeqMode(pUnit);
     D2Common::Skills::GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nModeDefault, ".\\ENGINE\\Gfx.cpp", 0x502);
     if (nAnimMode == -1) {
@@ -1850,7 +1850,7 @@ static int __stdcall AsyncLoadUnitSprites(int32_t nAsyncBlockId, D2UnitStrc * pU
 // @sourcefile .\ENGINE\Gfx.cpp
 static void __stdcall sAsyncLoadMonsterSprites(int32_t nAsyncBlockId, int32_t nModeIndex, D2UnitStrc * pUnit) {
     eD2UnitType eUnitType = GetTypeInline(pUnit);
-    int nClassId = GetClassIdInline(pUnit);
+    int nClassId = GetClassId(pUnit);
     int32_t nSeqMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
     D2Common::Skills::GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nSeqMode, ".\\ENGINE\\Gfx.cpp", 0x70a);
     if (nClassId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize || g_pMonsterSpriteCofStatusTable[nClassId].nModeLoadStatus[nModeIndex]) {
@@ -1897,7 +1897,7 @@ static void __stdcall sPrecacheMonsterModeSprites(int32_t nAsyncBlockId, D2UnitS
 // @sourcefile .\ENGINE\Gfx.cpp
 static void __stdcall sAsyncLoadPlayerSprites(int32_t nAsyncBlockId, int32_t nModeIndex, D2UnitStrc * pUnit) {
     eD2UnitType eUnitType = GetTypeInline(pUnit);
-    int nClassId = GetClassIdInline(pUnit);
+    int nClassId = GetClassId(pUnit);
     int32_t nSeqMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
     D2Common::Skills::GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nSeqMode, ".\\ENGINE\\Gfx.cpp", 0x751);
     if (gaSpriteLoadStatusTable[nClassId].aLoaded[nModeIndex]) {
@@ -1951,7 +1951,7 @@ static void sUpdateNearbyUnitGfx(int32_t bShowLoadingUi) {
 
       for (D2UnitStrc* pUnit = ppAdjacentRooms[nRoomIdx]->pUnitList; pUnit; pUnit = pUnit->pRoomNext) {
         eD2UnitType eUnitType = GetTypeInline(pUnit);
-        int nClassId = GetClassIdInline(pUnit);
+        int nClassId = GetClassId(pUnit);
         int nSeqMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
         D2Common::Skills::GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nSeqMode, ".\\ENGINE\\Gfx.cpp", 0x7aa);
         if (eUnitType == UNIT_MONSTER) {
@@ -2169,7 +2169,7 @@ void __fastcall LoadUnitModeCof(D2UnitStrc * pUnit, int32_t nUnused) {
     int nClassId;
 
     eUnitType = GetTypeInline(pUnit);
-    nClassId = GetClassIdInline(pUnit);
+    nClassId = GetClassId(pUnit);
     nSeqMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
     D2Common::Skills::GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nSeqMode, ".\\ENGINE\\Gfx.cpp", 0xd17);
     switch (eUnitType) {
@@ -2362,7 +2362,7 @@ void __fastcall UpdateGfxThrottled(int32_t nAct) {
 // 1.14d mac: 00068c86
 void __fastcall AnimResetMonsterFrameCache(D2UnitStrc * pUnit) {
     eD2UnitType eUnitType = GetTypeInline(pUnit);
-    int nClassId = GetClassIdInline(pUnit);
+    int nClassId = GetClassId(pUnit);
     int nSeqMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
     D2Common::Skills::GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nSeqMode, ".\\ENGINE\\Gfx.cpp", 0x1072);
     switch (eUnitType) {
@@ -2707,7 +2707,7 @@ BOOL __fastcall DrawUnitShadow(D2UnitStrc * pUnit) {
     }
 
     eD2UnitType eUnitType = D2Common::Units::GetTypeInline(pUnit);
-    int nClassId = D2Common::Units::GetClassIdInline(pUnit);
+    int nClassId = D2Common::Units::GetClassId(pUnit);
     int32_t nSeqMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
     D2Common::Skills::GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nSeqMode, ".\\ENGINE\\Gfx.cpp", 0x86f);
     uint32_t bPerspective = D2gfx::D2GFX::IsPerspectiveActive();
@@ -2835,7 +2835,7 @@ int32_t __fastcall DrawUnitShadows(D2UnitStrc * pUnit) {
     nDrawX = nScreenX - UI::Path::DrawGetWorldOffsetX() - 2;
     nDrawY = nScreenY - UI::Path::DrawGetWorldOffsetY();
     if (pUnit && UnitGetType(pUnit) == UNIT_OBJECT) {
-      D2ObjectsTxt* pObjectsTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(D2Common::Units::GetClassIdInline(pUnit));
+      D2ObjectsTxt* pObjectsTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(D2Common::Units::GetClassId(pUnit));
       nDrawX += pObjectsTxt->Xoffset;
       nDrawY += pObjectsTxt->Yoffset;
     }
@@ -2859,7 +2859,7 @@ int32_t __fastcall DrawUnitShadows(D2UnitStrc * pUnit) {
     }
 
     eUnitType = D2Common::Units::GetTypeInline(pUnit);
-    nClassId = D2Common::Units::GetClassIdInline(pUnit);
+    nClassId = D2Common::Units::GetClassId(pUnit);
     nMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
     D2Common::Skills::GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nMode, ".\\ENGINE\\Gfx.cpp", 0x926);
     D2Common::Units::GetShiftedFrameMetrics(pUnit, &nFrame, &nFrameCount);
@@ -2925,7 +2925,7 @@ BOOL __fastcall DrawUnitColoredShape(D2UnitStrc * pUnit) {
     int nOffsetX = 0;
     int nOffsetY = 0;
     eD2UnitType eUnitType = GetTypeInline(pUnit);
-    int nClassId = GetClassIdInline(pUnit);
+    int nClassId = GetClassId(pUnit);
     int32_t nSeqMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
     D2Common::Skills::GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nSeqMode, ".\\ENGINE\\Gfx.cpp", 0x9b6);
     const uint32_t bPerspective = D2gfx::D2GFX::IsPerspectiveActive();
@@ -3085,7 +3085,7 @@ BOOL __fastcall DrawWorldUnit1(D2UnitStrc * pUnit, uint32_t nGamma, int32_t nX, 
     }
 
     eD2UnitType eUnitType = D2Common::Units::GetTypeInline(pUnit);
-    int nClassId = D2Common::Units::GetClassIdInline(pUnit);
+    int nClassId = D2Common::Units::GetClassId(pUnit);
     int32_t nAnimMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
     D2Common::Skills::GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nAnimMode, ".\\ENGINE\\Gfx.cpp", 0xaf0);
 

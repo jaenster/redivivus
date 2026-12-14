@@ -921,7 +921,7 @@ int __fastcall IsActive(D2UnitStrc * pUnit) {
     return 0;
 }
 
-using ::D2Common::Units::GetClassIdInline;
+using ::D2Common::Units::GetClassId;
 
 // Returns true if the unit is in a "dead/dying" animation state, per unit type: player=Dead anim, monster=Kick anim (unless unflatDead flag set), object=DrawUnder flags or Walk+flag, missile=UNITFLAG_ISDEAD, item=Run anim. Returns false for null unit or no match.
 // 1.14d mac: 000ffe13
@@ -933,7 +933,7 @@ int32_t __fastcall IsAlive(D2UnitStrc * pUnit) {
     eD2ObjectAnimMode nAnimMode = UnitGetMode(pUnit);
     switch (UnitGetType(pUnit)) {
       case UNIT_OBJECT:
-        pObjectsTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(GetClassIdInline(pUnit));
+        pObjectsTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(GetClassId(pUnit));
       if (pObjectsTxt->DrawUnder & 2U || nAnimMode == Opened && pObjectsTxt->DrawUnder & 1U) {
         return 1;
       }
@@ -2754,7 +2754,7 @@ void __fastcall HandshakeSetClientPlayerUnit(D2UnitStrc * pUnit) {
     }
     if (pUnit) {
       D2Common::PATH::DynamicPath::SetDirectionAndNewDirection(pUnit->pPath.pDynamicPath, 0);
-      nD2PlayerClassID = (eD2PlayerClassID)CUnit::GetClassIdInline(pUnit);
+      nD2PlayerClassID = (eD2PlayerClassID)CUnit::GetClassId(pUnit);
       GAME::Game::SetClickModifier(0);
       UI::ui::LoadAllPanelAssets();
     }

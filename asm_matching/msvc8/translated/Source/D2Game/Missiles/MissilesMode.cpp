@@ -496,7 +496,7 @@ int32_t __fastcall CalcElementalDamage(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
       return 0;
     }
 
-    switch (D2Common::Units::Missile::GetElemTypeFromMissileId(D2Common::Units::GetClassIdInline(pUnit))) {
+    switch (D2Common::Units::Missile::GetElemTypeFromMissileId(D2Common::Units::GetClassId(pUnit))) {
       case ELEMENTAL_NONE: {
         pDamage->dwPhysDamage = sRollElementalDamage(pUnit, UNITSTAT_mindamage, ~UNITSTAT_strength, UNITSTAT_maxdamage);
         if (pTarget) {
@@ -1317,7 +1317,7 @@ BOOL __fastcall SrvHitFuncWallHitDelegateToAreaDamage(::SGAMEDATA * pGame, D2Uni
     return 0;
 }
 
-using ::D2Common::Units::GetClassIdInline;
+using ::D2Common::Units::GetClassId;
 using ::D2Common::DATATBLS::MissileTbls::GetMissleByIdInline;
 
 using ::D2Common::Skills::TXT_Skills_GetLineInline;
@@ -1328,7 +1328,7 @@ BOOL __fastcall SrvHitFuncHealTarget(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
     BOOL nMissileClassId;
     uint32_t dwTmp;
     int nMissileId;
-    D2MissilesTxt* pMissileTxt = GetMissleByIdInline(GetClassIdInline(pUnit));
+    D2MissilesTxt* pMissileTxt = GetMissleByIdInline(GetClassId(pUnit));
     if (!pMissileTxt) {
       return 1;
     }
@@ -1474,7 +1474,7 @@ BOOL __fastcall SrvHitFuncAreaDamageWithSpawnPattern(::SGAMEDATA * pGame, D2Unit
         }
       }
 
-      nSubMissileParam = D2Common::Units::Missile::EvalMissileCalc(pUnit, pOwnerUnit, pMissileTxtLine->SHitCalc1, GetClassIdInline(pUnit), nSkillLvl);
+      nSubMissileParam = D2Common::Units::Missile::EvalMissileCalc(pUnit, pOwnerUnit, pMissileTxtLine->SHitCalc1, GetClassId(pUnit), nSkillLvl);
       SpawnAreaPattern(pGame, pUnit, nClassId, (int)pMissileTxtLine->HitSubMissile1, nSubMissileParam);
     }
 
@@ -1646,7 +1646,7 @@ BOOL __fastcall SrvHitFuncPierceOrExplodeOnWall(::SGAMEDATA * pGame, D2UnitStrc 
 // Server hit function for chain/pierce missiles with bounce (e.g. Chain Lightning). On hit: if TargetX (remaining chain count) &gt; 1, reads missile position, determines chain radius from MissileTxt.sHitPar1 (or from skill aurarangecalc if &lt; 1), finds a new target via FindNextUnitInAreaByGUID (excluding original pTarget). If a distinct chain target is found, spawns a new missile via CreatingMissile with same skill/level, setting TargetX = chainCount - 1. Always returns 3 (pierce/continue). Returns 1 if missile class is out of bounds. Returns 3 immediately if owner or target is null.
 // 1.14d mac: 001d1500
 BOOL __fastcall SrvHitFuncChainPierceWithBounce(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarget) {
-    D2MissilesTxt* pMissileTxt = GetMissleByIdInline(GetClassIdInline(pUnit));
+    D2MissilesTxt* pMissileTxt = GetMissleByIdInline(GetClassId(pUnit));
     if (!pMissileTxt) {
       return 1;
     }
@@ -2364,7 +2364,7 @@ BOOL __fastcall SrvHitFuncSpawnDirectionalSubMissiles(::SGAMEDATA * pGame, D2Uni
 // 1.14d mac: 001d337d
 BOOL __fastcall SrvHitFuncSpawnStationarySubMissileAtPos(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarget) {
     D2SkillArgStrc sSkillArg;
-    D2MissilesTxt* pMissileTxt = GetMissleByIdInline(GetClassIdInline(pUnit));
+    D2MissilesTxt* pMissileTxt = GetMissleByIdInline(GetClassId(pUnit));
     if (!pMissileTxt || pMissileTxt->HitSubMissile1 < 0) {
       return 1;
     }
@@ -2854,7 +2854,7 @@ BOOL __fastcall SrvHitFuncSetRoomPortalFlag(::SGAMEDATA * pGame, D2UnitStrc * pU
     return 0;
 }
 
-using ::D2Common::Units::GetClassIdInline;
+using ::D2Common::Units::GetClassId;
 
 // 1.14d mac: 001d3c38
 BOOL __fastcall SrvHitFuncActivateObjectOnWallHit(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarget) {
@@ -2875,7 +2875,7 @@ BOOL __fastcall SrvHitFuncActivateObjectOnWallHit(::SGAMEDATA * pGame, D2UnitStr
     if (UnitGetMode(pUnit_00) == Death) {
       D2ObjectsTxt* pObjTxt;
       D2Common::Units::ChangeAnimMode(pUnit_00, 1);
-      pObjTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(GetClassIdInline(pUnit_00));
+      pObjTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(GetClassId(pUnit_00));
       if (pObjTxt) {
         GAME::Event::SetEvent(pGame, pUnit_00, 1, (pObjTxt->FrameCnt[1] >> 8) + pGame->dwGameFrame, 0, 0);
       }
@@ -2886,7 +2886,7 @@ BOOL __fastcall SrvHitFuncActivateObjectOnWallHit(::SGAMEDATA * pGame, D2UnitStr
 
 // 1.14d mac: 001d3cfe
 BOOL __fastcall SrvHitFuncSpawnSubMissileAtWallHit(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarget) {
-    D2MissilesTxt* pMissileTxt = GetMissleByIdInline(GetClassIdInline(pUnit));
+    D2MissilesTxt* pMissileTxt = GetMissleByIdInline(GetClassId(pUnit));
     if (!pMissileTxt || pMissileTxt->HitSubMissile1 < 0) {
       return 1;
     }
@@ -3111,7 +3111,7 @@ BOOL __fastcall SrvHitFuncSpawnFixedMissileStar(::SGAMEDATA * pGame, D2UnitStrc 
 // Server-side missile collision/hit handler. Validates the missile class against MissilesTxt, resolves the owner unit, and ignores impacts on non-"large" monsters (returns 2). On a valid hit it builds a D2DamageStrc via SetDamage, computes the area radius from MissilesTxt sHitPar1 or, if unset, from the skill's aurarangecalc, applies area damage to all units in range (ApplyAreaDamage), then spawns a radial burst of sub-missiles (sSpawnRadialPattern18 using HitSubMissile1, count from sHitPar2). Returns a BOOL/result code (1 = stop, 2 = pass-through, 3 = no targets hit but burst spawned).
 // 1.14d mac: 001d45d0
 BOOL __fastcall SrvHitFuncAreaDamageLargeMonstersAndRadialBurst(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarget) {
-    D2MissilesTxt* pMissileTxt = GetMissleByIdInline(GetClassIdInline(pUnit));
+    D2MissilesTxt* pMissileTxt = GetMissleByIdInline(GetClassId(pUnit));
     if (!pMissileTxt) {
       return 1;
     }
@@ -3581,7 +3581,7 @@ void __fastcall SrvDmgFuncPhysToElementalByCalc1(::SGAMEDATA * pGame, D2UnitStrc
 
 // 1.14d mac: 001d6895
 void __fastcall SrvDmgFuncRecalcElementalWithClear(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarget, D2DamageStrc * pDamage) {
-    D2MissilesTxt* pMissilesTxt = GetMissleByIdInline(GetClassIdInline(pUnit));
+    D2MissilesTxt* pMissilesTxt = GetMissleByIdInline(GetClassId(pUnit));
     if (!pMissilesTxt) {
       return;
     }
@@ -4234,7 +4234,7 @@ static void sHitWithArmorReduction(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Un
 // @sourcefile .\MISSILES\MissMode.cpp
 // 1.14d mac: 001d2ca7
 BOOL __fastcall SrvHitFuncSpawnSubMissileInvertFrameInArea(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarget) {
-    D2MissilesTxt* pMissilesTxt = GetMissleByIdInline(GetClassIdInline(pUnit));
+    D2MissilesTxt* pMissilesTxt = GetMissleByIdInline(GetClassId(pUnit));
     if (!pMissilesTxt || pMissilesTxt->HitSubMissile1 < 0) {
       return 1;
     }
@@ -4299,7 +4299,7 @@ int __fastcall Hits(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarge
     // Static local variables (originally global data)
     static int MISSILESSRVDMGFUNCS_SIZE = 0x1f; D2_STATIC_GUARD(MISSILESSRVDMGFUNCS_SIZE, "D2Game::MISSILES::MissilesMode::Hits::MISSILESSRVDMGFUNCS_SIZE");
 
-    D2MissilesTxt* pMissilesTxt = GetMissleByIdInline(GetClassIdInline(pUnit));
+    D2MissilesTxt* pMissilesTxt = GetMissleByIdInline(GetClassId(pUnit));
     D2UnitStrc* pOwner = UNIT::SUnit::GetOwnerUnit(pGame, pUnit);
     uint32_t nKillFlags = 2;
     uint32_t nHitResult = 3;
@@ -4403,7 +4403,7 @@ constexpr uint32_t MISSILE_COLLIDE_BARRIER = 6;
 
 // 1.14d mac: 001cc5a8
 int __fastcall SrvDoFuncBasicMissile(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    D2MissilesTxt* pMissileTxt = GetMissleByIdInline(GetClassIdInline(pUnit));
+    D2MissilesTxt* pMissileTxt = GetMissleByIdInline(GetClassId(pUnit));
     if (!pMissileTxt) {
       return Hits(pGame, pUnit, nullptr, 1);
     }
@@ -4524,7 +4524,7 @@ int __fastcall SrvDoFuncStationaryCloud(::SGAMEDATA * pGame, D2UnitStrc * pUnit)
 // Server-side missile per-frame update function (SrvDoFunc index 5): handles looping/sub-animation frame cycling for missiles that use SubStart/SubStop animation ranges. Registers a width-based collision entry each frame. When the frame reaches SubStart-1, picks a random sub-frame in [SubStart,SubStop) via the missile's PRNG; on SubStart itself, rewinds to SubStart-3; otherwise decrements the frame by 2 (floored at 0). Delegates to Missiles_SrvDoFunc_001 for the base per-frame logic.
 // 1.14d mac: 001ccf9d
 int __fastcall SrvDoFuncFireWall(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    D2MissilesTxt* pMissilesTxt = GetMissleByIdInline(GetClassIdInline(pUnit));
+    D2MissilesTxt* pMissilesTxt = GetMissleByIdInline(GetClassId(pUnit));
     if (!pMissilesTxt) {
       return SrvDoFuncBasicMissile(pGame, pUnit);
     }
@@ -4685,7 +4685,7 @@ int __fastcall SrvDoFuncBatLightningBolt(::SGAMEDATA * pGame, D2UnitStrc * pUnit
     D2MissilesTxt* pMissilesTxt;
     eD2UnitType eUnitType;
     int32_t nUnitPosY;
-    pMissilesTxt = GetMissleByIdInline(GetClassIdInline(pUnit));
+    pMissilesTxt = GetMissleByIdInline(GetClassId(pUnit));
     if (!pMissilesTxt && pMissilesTxt->SubMissile1 < 0) {
       return 2;
     }
@@ -5130,7 +5130,7 @@ int __fastcall SrvDoFuncFrozenOrb(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
 // 1.14d mac: 001ce22f
 int __fastcall SrvDoFuncFrozenOrbNova(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     int nMissileClassId;
-    D2MissilesTxt* pMissilesTxt = GetMissleByIdInline(GetClassIdInline(pUnit));
+    D2MissilesTxt* pMissilesTxt = GetMissleByIdInline(GetClassId(pUnit));
     if (!pMissilesTxt) {
       return 2;
     }
@@ -5320,7 +5320,7 @@ int __fastcall SrvDoFuncDistraction(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
 // Server missile tick function 022. On the final frames of a missile's life, redirects the SubMissile1 spawn direction using the missile's stored waypoint (SP1 X/Y). Each tick where the path's 8-flags field is set, spawns a mirrored pair of SubMissile1 missiles (normal + negated X/Y direction) at the missile's current position using CreatingMissile. Falls through to SrvDoFunc_001 for standard processing. Used by forking/splitting missile types.
 // 1.14d mac: 001ceb12
 int __fastcall SrvDoFuncLightningTrailingJavelin(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    D2MissilesTxt* pMissilesTxt = GetMissleByIdInline(GetClassIdInline(pUnit));
+    D2MissilesTxt* pMissilesTxt = GetMissleByIdInline(GetClassId(pUnit));
     D2DynamicPathStrc* pDynamicPath;
     if (!pMissilesTxt || !pMissilesTxt->SubMissile1 || (pDynamicPath = pUnit->pPath.pDynamicPath) == nullptr) {
       return 2;
@@ -5422,7 +5422,7 @@ int __fastcall SrvDoFuncEruptionCenter(::SGAMEDATA * pGame, D2UnitStrc * pUnit) 
 // Per-tick server update: every Param1 frames (minimum 1) spawns SubMissile1 at the missile's current position via CreateMissileAtTarget using the owning unit and missile's skill+level. Delegates to SrvDoFunc_001.
 // 1.14d mac: 001cefbb
 int __fastcall SrvDoFuncVines(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    D2MissilesTxt* pMissileTxt = GetMissleByIdInline(GetClassIdInline(pUnit));
+    D2MissilesTxt* pMissileTxt = GetMissleByIdInline(GetClassId(pUnit));
     if (!pMissileTxt || pMissileTxt->SubMissile1 == 0) {
       return 2;
     }
@@ -5485,7 +5485,7 @@ int __fastcall SrvDoFuncTornado(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
 // Server per-frame tick for missile type 028 (periodic scatter spawner). Within a frame window [Param3, Param4], every Param1 (or aurarangecalc) frames, spawns a sub-missile (SubMissile1) at a random offset (±Param2 radius, or aura skill calc) around the missile's current position. Uses the missile's seed state for RNG. Delegates motion/hit to Missiles_SrvDoFunc_001.
 // 1.14d mac: 001cf32d
 int __fastcall SrvDoFuncVolcano(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    D2MissilesTxt* pMissileTxt = GetMissleByIdInline(GetClassIdInline(pUnit));
+    D2MissilesTxt* pMissileTxt = GetMissleByIdInline(GetClassId(pUnit));
     if (!pMissileTxt || pMissileTxt->SubMissile1 < 0) {
       return 2;
     }
@@ -5551,7 +5551,7 @@ int __fastcall SrvDoFuncRecyclerDelay(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     int nValue;
     int nMaxValue;
     short int nProgOverlay;
-    D2MissilesTxt* pMissileTxt = GetMissleByIdInline(GetClassIdInline(pUnit));
+    D2MissilesTxt* pMissileTxt = GetMissleByIdInline(GetClassId(pUnit));
     if (!pMissileTxt) {
       return 2;
     }
@@ -5595,7 +5595,7 @@ int __fastcall SrvDoFuncVineRecyclerDelay(::SGAMEDATA * pGame, D2UnitStrc * pUni
     int nValue;
     int nMaxValue;
     short int nProgOverlay;
-    D2MissilesTxt* pMissileTxt = GetMissleByIdInline(GetClassIdInline(pUnit));
+    D2MissilesTxt* pMissileTxt = GetMissleByIdInline(GetClassId(pUnit));
     if (!pMissileTxt) {
       return 2;
     }
@@ -5635,7 +5635,7 @@ int __fastcall SrvDoFuncVineRecyclerDelay(::SGAMEDATA * pGame, D2UnitStrc * pUni
 // Server per-frame tick for missile type 030 (aura-linked orbiting sub-missile spawner). Each Param1 frames, spawns a sub-missile (SubMissile1) at a random offset (±Param2) around the target unit. If the owner has an aura target-state, threads the aura stat-list pointer into the spawned missile's TargetX slot. Calls Missiles_SrvDoFunc_001 for standard motion/hit processing each frame.
 // 1.14d mac: 001cfaed
 int __fastcall SrvDoFuncRabiesPlague(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    D2MissilesTxt* pMissileTxt = GetMissleByIdInline(GetClassIdInline(pUnit));
+    D2MissilesTxt* pMissileTxt = GetMissleByIdInline(GetClassId(pUnit));
     if (!pMissileTxt || pMissileTxt->SubMissile1 < 0) {
       return 2;
     }
@@ -5852,7 +5852,7 @@ int __fastcall SrvDoFuncBaalTauntControl(::SGAMEDATA * pGame, D2UnitStrc * pUnit
 // Server per-frame update for missile type 035 (oscillating/zigzag movement). Every Param1 frames, reads the stored target X/Y as a direction vector, randomly inverts one axis component via RNG, adds a 4x bias, then updates the missile's dynamic-path waypoint (SetSP1) and recalculates the path. Saves the new seed state and updated direction back into the missile's TargetX/Y fields. Falls through to Missiles_SrvDoFunc_001 each frame for standard processing.
 // 1.14d mac: 001d01ac
 int __fastcall SrvDoFuncRoyalStrikeChaosIce(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    D2MissilesTxt* pMissilesTxt = GetMissleByIdInline(GetClassIdInline(pUnit));
+    D2MissilesTxt* pMissilesTxt = GetMissleByIdInline(GetClassId(pUnit));
     if (!pMissilesTxt) {
       return 2;
     }
@@ -6049,7 +6049,7 @@ int __fastcall SrvDoFuncBaalFxControl(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
 // Server-side missile per-frame do-function for missile type 037. On each frame, checks up to three sub-missiles (SubMissile1/2/3 from the missile txt row): if the missile's remaining frames match the corresponding ParamN threshold, spawns the sub-missile at the missile's current position via CreateMissileAtTarget, inheriting the owner, skill ID, and level. After sub-missile checks, calls Missiles_SrvDoFunc_001 for standard movement/collision processing.
 // 1.14d mac: 001d5e74
 int __fastcall SrvDoFuncTimedSubMissiles(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    D2MissilesTxt* pMissileTxt = GetMissleByIdInline(GetClassIdInline(pUnit));
+    D2MissilesTxt* pMissileTxt = GetMissleByIdInline(GetClassId(pUnit));
     if (!pMissileTxt) {
       return 2;
     }

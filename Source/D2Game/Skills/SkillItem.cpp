@@ -763,7 +763,7 @@ BOOL __fastcall TownPortalScrollSpell(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
 // Applies a consumed potion/consumable item's effects to pUnit. Looks up the item's ItemsTxt line, computes the effect duration (ITEMS_SearchItemCodeTable) and its state, then iterates the item's up-to-3 stat columns: each stat value is difficulty-scaled (potion value/regen), optionally doubled by a random crit roll vs the relevant attribute, and value-shifted. Instant stats (hp/mana) are added directly (capped at maxstat, with blood-golem leech for life); over-time stats are blended into a state-backed timed stat list (allocating/attaching one and scheduling regen/expire events). If HP changed on a player it sends the 0xAB hp-percent update when the delta exceeds 4. pItem is the consumed item unit (its +4 nClassId selects the ItemsTxt row).
 // 1.14d mac: 0025b174
 BOOL __fastcall ItemApplyConsumableEffects(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pItem, D2UnitStrc * pTarget, int nX, int nY, eD2Skills eSkill) {
-    D2ItemsTxt* pItemTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(D2Common::Units::GetClassIdInline(pItem));
+    D2ItemsTxt* pItemTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(D2Common::Units::GetClassId(pItem));
     if (!pItemTxt) {
       return FALSE;
     }
@@ -909,7 +909,7 @@ BOOL __fastcall ItemApplyConsumableEffects(::SGAMEDATA * pGame, D2UnitStrc * pUn
 // Applies a consumable/charm item's regen-and-stat effects to a unit. Reads the item's ItemsTxt (state + up to 3 stat entries), scales each value by valshift (mana/hp regen pre-shifted by 8), and either adds the stat instantly (clamped to its maxstat) or, for timed buffs, allocates/refreshes a state stat-list on the unit averaging the new value with any remaining buff. Player hitpoint/hpregen gains route through BloodGolemLifeLeech; on hp change for players, sends a 0xAB hp-percent update packet. Server-side. Returns bApplied: TRUE if any stat was applied (EAX from [EBP-0x1c] at 005beaa6).
 // 1.14d mac: 0025b6ab
 BOOL __fastcall ItemApplyConsumableEffectsSimple(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pItem, D2UnitStrc * pTarget, int nX, int nY, eD2Skills eSkill) {
-    D2ItemsTxt* pItemTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(D2Common::Units::GetClassIdInline(pItem));
+    D2ItemsTxt* pItemTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(D2Common::Units::GetClassId(pItem));
     if (!pItemTxt) {
       return FALSE;
     }
@@ -1038,7 +1038,7 @@ static D2_FORCEINLINE D2ItemStatCostTxt * SKILLITEM_GetItemStatCostLine(int nSta
 // Item-skill handler that restores a percentage of capped stats (e.g. healing/mana/rejuvenation potions). Looks up the item's ItemsTxt row, reads its state (wState) and a duration via ITEMS_SearchItemCodeTable. Iterates up to 3 stat slots encoded in the item's szCode block: for each, scales the stat's max value by a percent (D2ApplyPercent), applies BloodGolemLifeLeech adjustment when restoring HP/HP-regen on a player. If duration<=0 the restore is instant (AddUnitStat, clamped to max). If duration>0 it instead attaches/refreshes a timed state-list, blending the buffed amount over remaining frames and registering regen timer events. After processing all slots, if HP was modified on a player it sends the new HP-percent (UnitQueuePacket 0xAB) and updates UNITSTAT_last_sent_hp_pct. Returns bApplied: TRUE if any stat was applied (EAX from [EBP-0x24] at 005bed90).
 // 1.14d mac: 0025bb09
 BOOL __fastcall ItemApplyPercentRestoration(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pItem, D2UnitStrc * pTarget, int nX, int nY, eD2Skills eSkill) {
-    D2ItemsTxt* pItemTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(D2Common::Units::GetClassIdInline(pItem));
+    D2ItemsTxt* pItemTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(D2Common::Units::GetClassId(pItem));
     if (!pItemTxt) {
       return 0;
     }
@@ -1369,7 +1369,7 @@ BOOL __fastcall CastExplosivePotionSkill(::SGAMEDATA * pGame, D2UnitStrc * pUnit
 }
 
 using ::D2Common::Units::GetType;
-using ::D2Common::Units::GetClassIdInline;
+using ::D2Common::Units::GetClassId;
 // Resolves and invokes the item-spell handler for using a book/scroll/charged item. Determines the spell index: for Book/Scroll item types it reads the Books.txt line (via magic-suffix) else falls back to Items.txt dwPSpell. Indexes the global ITEMSPELLFUNCS table; if not flagged ITEMFLAG_CURSOR runs the pSpellInit callback, otherwise sets the cursor flag and runs pSpellDestroy. Clears the cursor flag and notifies the client when a callback returns 0. Returns 0 on early reject/handled-init; returns the destroy callback result otherwise.
 // @sourcefile .\SKILLS\SkillItem.cpp
 // 1.14d mac: 00258a80
@@ -1408,7 +1408,7 @@ int32_t __fastcall DispatchItemSpell(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
     }
 
     D2ItemsTxt* pItemTxt;
-    pItemTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(GetClassIdInline(pUnit_00));
+    pItemTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(GetClassId(pUnit_00));
     if (pItemTxt) {
       nSpellIdx = pItemTxt->dwPSpell;
     }
@@ -1691,7 +1691,7 @@ BOOL __fastcall ItemEventKnockback(::SGAMEDATA * pGame, uint32_t nUnitEvent, D2U
     int nSizeThreshMask = 0x40;
     if (GetType(pTarget) == UNIT_MONSTER) {
       D2MonStats2Txt* pMonStats2;
-      pMonStats2 = D2Common::DATATBLS::MonsterTbls::MonStatsGetMonStats2(GetClassIdInline(pTarget));
+      pMonStats2 = D2Common::DATATBLS::MonsterTbls::MonStatsGetMonStats2(GetClassId(pTarget));
       if (pMonStats2) {
         if (Fog::BitBuffer::gadwBitMasks[3] & pMonStats2->aFlagBytes[1]) {
           nSizeThreshMask = 0x20;

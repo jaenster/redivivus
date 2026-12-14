@@ -1469,10 +1469,10 @@ D2UnitStrc * __fastcall CreatePeriodicTrail(D2UnitStrc * pUnit, int32_t nRadius,
     return pOwner;
 }
 
-using ::D2Common::Units::GetClassIdInline;
+using ::D2Common::Units::GetClassId;
 // 1.14d mac: 001090ac
 void __fastcall InitFallingZPos(D2UnitStrc * pUnit) {
-    int nMissileId = GetClassIdInline(pUnit);
+    int nMissileId = GetClassId(pUnit);
     D2MissilesTxt* pMissileTxt = nMissileId >= 0 && nMissileId < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMissiles + nMissileId : nullptr;
     if (!pMissileTxt) {
       RemoveClientSide(pUnit);
@@ -2110,7 +2110,7 @@ int32_t __fastcall CltHitFuncHolyBolt(D2UnitStrc * pUnit, D2UnitStrc * pTarget) 
     return 1;
 }
 
-using ::D2Common::Units::GetClassIdInline;
+using ::D2Common::Units::GetClassId;
 
 // Client missile hit callback that spawns an area-of-effect burst of up to three sub-missiles listed in CltHitSubMissile1-3 of the missile txt record. Computes the spawn radius from SHitCalc1 (falling back to Range + LevRange*(level-1)) and the sub-missile count from cHitPar1 (or skill calc[0] if cHitPar1 &lt; 1). Calls SpawnAreaOfEffect to place them. Always returns 1.
 // 1.14d mac: 0010e862
@@ -2150,7 +2150,7 @@ int32_t __fastcall CltHitFuncImmolationArrow(D2UnitStrc * pUnit, D2UnitStrc * pT
         }
       }
 
-      int nRange = D2Common::Units::Missile::EvalMissileCalc(pUnit, CUnit::MissileGetOwnerUnit(pUnit), pMissileTxt->SHitCalc1, GetClassIdInline(pUnit), nSkillLevel);
+      int nRange = D2Common::Units::Missile::EvalMissileCalc(pUnit, CUnit::MissileGetOwnerUnit(pUnit), pMissileTxt->SHitCalc1, GetClassId(pUnit), nSkillLevel);
       if (nRange <= 0) {
         nRange = (int)pMissileTxt->LevRange * (nSkillLevel - 1) + (int)pMissileTxt->Range;
       }
@@ -2239,7 +2239,7 @@ int32_t __fastcall CltHitFuncIceShatter(D2UnitStrc * pUnit, D2UnitStrc * pTarget
 // Client-side hit function for chain/bouncing missile types. On impact, reads the remaining bounce count from targetX; if > 1, searches for the nearest valid enemy (excluding the just-hit target) within the range defined by cHitPar1 or aurarangecalc, then spawns a new missile aimed at it with the bounce counter decremented by 1 and SetOwner set to the struck target. Applies ProgOverlay to the target if configured. Always returns 1.
 // 1.14d mac: 0010efaf
 int32_t __fastcall CltHitFuncChainLightning(D2UnitStrc * pUnit, D2UnitStrc * pTarget) {
-    D2MissilesTxt* pMissileTxt = D2Common::DATATBLS::MissileTbls::GetMissleByIdInline(D2Common::Units::GetClassIdInline(pUnit));
+    D2MissilesTxt* pMissileTxt = D2Common::DATATBLS::MissileTbls::GetMissleByIdInline(D2Common::Units::GetClassId(pUnit));
     if (!pMissileTxt) {
       return 1;
     }
@@ -3481,7 +3481,7 @@ static inline int32_t MISSILE_IsLargeMonsterOrNone(D2UnitStrc * pTarget) {
 // Client hit handler for missile 052 (flying rock / boulder type). On impact with a large monster (MonStats2 large flag), spawns CltHitSubMissile1 via CastAttack at impact position, then calls sCreateFlyingRockDebris using HitPar1/2/SubMissile2/3. Returns 0 immediately if target is not a large monster.
 // 1.14d mac: 00111198
 int32_t __fastcall CltHitFuncMoltenBoulder(D2UnitStrc * pUnit, D2UnitStrc * pTarget) {
-    D2MissilesTxt* pMissileTxt = D2Common::DATATBLS::MissileTbls::GetMissleByIdInline(D2Common::Units::GetClassIdInline(pUnit));
+    D2MissilesTxt* pMissileTxt = D2Common::DATATBLS::MissileTbls::GetMissleByIdInline(D2Common::Units::GetClassId(pUnit));
     if (!pMissileTxt) {
       return 1;
     }
@@ -4728,7 +4728,7 @@ D2UnitStrc * __fastcall ClientHitExplode(D2UnitStrc * pUnit, D2UnitStrc * pTarge
     nullptr
 }; D2_STATIC_GUARD(MISSILESCLTHITFUNCS, "D2Client::UNIT::Missile::ClientHitExplode::MISSILESCLTHITFUNCS");
 
-    D2MissilesTxt* pMissileTxt = D2Common::DATATBLS::MissileTbls::GetMissleByIdInline(D2Common::Units::GetClassIdInline(pUnit));
+    D2MissilesTxt* pMissileTxt = D2Common::DATATBLS::MissileTbls::GetMissleByIdInline(D2Common::Units::GetClassId(pUnit));
     const int nExplosionMissile = pMissileTxt->ExplosionMissile;
     uint32_t nPierceResult = 3;
     D2UnitStrc* pOwner = CUnit::MissileGetOwnerUnit(pUnit);
@@ -5316,7 +5316,7 @@ void __fastcall CltDoFuncMeteorCenter(D2UnitStrc * pUnit) {
 // Client per-frame handler for trail-spawning missiles (010). Selects a random sub-missile ID from the CltSubMissile1–2 range, computes trail step count and delay from the skill level and CltParam2/3, then spawns a periodic trail missile via CreatePeriodicTrail and sets up its falling Z position. Removes client-side if missile TXT is invalid.
 // 1.14d mac: 0010918c
 void __fastcall CltDoFuncMonBlizzCenter(D2UnitStrc * pUnit) {
-    D2MissilesTxt* pMissileTxt = D2Common::DATATBLS::MissileTbls::GetMissleByIdInline(D2Common::Units::GetClassIdInline(pUnit));
+    D2MissilesTxt* pMissileTxt = D2Common::DATATBLS::MissileTbls::GetMissleByIdInline(D2Common::Units::GetClassId(pUnit));
     if (!pMissileTxt || pMissileTxt->CltSubMissile1 < 0) {
       RemoveClientSide(pUnit);
       return;

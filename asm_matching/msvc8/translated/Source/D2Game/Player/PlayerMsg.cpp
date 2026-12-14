@@ -1110,7 +1110,7 @@ eD2ServerIncomingStatus __fastcall InteractOrPick(D2UnitStrc * pUnit, eD2UnitTyp
         if (!pObject) {
           return SERVERSTATUS_BAD_TARGET;
         }
-        if (!D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(D2Common::Units::GetClassIdInline(pObject))) {
+        if (!D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(D2Common::Units::GetClassId(pObject))) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2bf);
           exit(-1);
         }
@@ -4615,7 +4615,7 @@ static int32_t __stdcall sMercCanEquipItem(D2UnitStrc * pUnit, ::SGAMEDATA * pGa
       bCanEquip = TRUE;
     }
 
-    const uint32_t nMercClassId = D2Common::Units::GetClassIdInline(pUnit);
+    const uint32_t nMercClassId = D2Common::Units::GetClassId(pUnit);
     switch (nMercClassId) {
       case 0x10f:
         if (D2Common::ITEMS::Items::ITEMSIsA(pUnit2, ITEMTYPE_Bow)) {

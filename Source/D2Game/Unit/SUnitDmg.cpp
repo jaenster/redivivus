@@ -322,7 +322,7 @@ static inline BOOL DamageCanShatter(D2UnitStrc * pUnit) {
       return FALSE;
     }
 
-    return !D2Common::DATATBLS::MonsterTbls::MonStatsMonStats2GetFlagsByBitOffset(D2Common::Units::GetClassIdInline(pUnit), deadCol);
+    return !D2Common::DATATBLS::MonsterTbls::MonStatsMonStats2GetFlagsByBitOffset(D2Common::Units::GetClassId(pUnit), deadCol);
 }
 
 // 1.14d mac: 0027b58c
@@ -1386,7 +1386,7 @@ static void __stdcall sDamageApplyLifeAndManaLeech(::SGAMEDATA * pGame, D2UnitSt
       eD2UnitType eAttackerType;
       {
         eD2UnitType eTransformType = D2Common::Units::GetTypeInline(pAttacker);
-        int nAttackerClassId = D2Common::Units::GetClassIdInline(pAttacker);
+        int nAttackerClassId = D2Common::Units::GetClassId(pAttacker);
         int nAttackerMode = D2Common::Units::GetAnimMode(pAttacker);
         D2Common::Skills::GetStateTransformGfx(pAttacker, &eTransformType, &nAttackerClassId, &nAttackerMode, ".\\UNIT\\SUnitDmg.cpp", 0x64c);
         eAttackerType = eTransformType;

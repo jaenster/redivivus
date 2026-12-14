@@ -1721,7 +1721,7 @@ int32_t __fastcall CopyInventory(D2UnitStrc * pUnit, uint8_t * pBuffer, int32_t 
     return pTradeCopy->nSaveSize;
 }
 
-using ::D2Common::Units::GetClassIdInline;
+using ::D2Common::Units::GetClassId;
 // Server-side guard and initiator for a player-to-player trade session. Verifies both parties are alive (flag 0x800000 clear), Diablo has not been killed (classic trade restriction), the other player's trade inventory exists, and no prohibited item (monster-dropped or quest item with the "box" cube exception) is being offered. On success sets both players' dwTradeState to 7, fires event 0xD on the next frame for each, and sends NET packet 0x77 opcode 6 (TradeAccepted) to both clients. Returns 1 if the offered item needs re-validation, 0 if trade is blocked, or <5 trade-state guard on early-out paths.
 // @sourcefile .\PLAYER\PlrTrade.cpp
 // 1.14d mac: 0021254a
@@ -1775,7 +1775,7 @@ uint32_t __fastcall PlrTradeCheckAndInitiateTrade(::SGAMEDATA * pGame, D2UnitStr
           bTradeAllowed = 0;
         }
         if (pItemUnit && UnitGetType(pItemUnit) == UNIT_ITEM) {
-          pItemTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(GetClassIdInline(pItemUnit));
+          pItemTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(GetClassId(pItemUnit));
           if (pItemTxt->bQuest != '\0') {
             /* box */ if (pItemTxt->dwCode == 0x20786f62) {
               _bInteractValid = sCubeHasAnyItemsInCube(pUnit);

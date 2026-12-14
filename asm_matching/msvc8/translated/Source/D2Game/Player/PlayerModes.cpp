@@ -404,7 +404,7 @@ void __fastcall PlrModesSetMoveTargetPosition(::SGAMEDATA * pGame, D2UnitStrc * 
     sPlrModesStartPathAndChangeMode(pGame, eMode, pUnit);
 }
 
-using ::D2Common::Units::GetClassIdInline;
+using ::D2Common::Units::GetClassId;
 
 // Drains stamina for one run-tick. Returns 1 immediately if player is in town (no drain). Computes base drain from CharStats.RunDrain*2, multiplies by armor speed factor (torso item Speed/10+1), then adjusts by UNITSTAT_item_staminadrainpct. Subtracts the result from stamina; if stamina reaches 0, clamps it to 0 and returns 0 (caller should switch to walk). Returns 1 while stamina remains.
 static BOOL sPlrModesDrainStamina(D2UnitStrc * pUnit) {
@@ -433,7 +433,7 @@ static BOOL sPlrModesDrainStamina(D2UnitStrc * pUnit) {
     D2UnitStrc* pArmorItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pUnit->pInventory, 3);
     if (pArmorItem) {
       D2ItemsTxt* pArmorTxt;
-      pArmorTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(GetClassIdInline(pArmorItem));
+      pArmorTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(GetClassId(pArmorItem));
       if (pArmorTxt) {
         nStaminaDrain *= pArmorTxt->dwSpeed / 10 + 1;
       }
@@ -1032,14 +1032,14 @@ static void __stdcall sPlrModesHandleDepletedAmmoOrThrowable(::SGAMEDATA * pGame
       if (bReload) {
         D2UnitStrc* pReloadItem = nullptr;
         while ((pReloadItem = D2Common::INVENTORY::Inventory::FindItemByType(pWeaponOwner->pInventory, eItemType, pReloadItem)) != nullptr) {
-          int nReloadClassId = D2Common::Units::GetClassIdInline(pReloadItem);
+          int nReloadClassId = D2Common::Units::GetClassId(pReloadItem);
           if (D2Common::Units::GetClassId(pUnit) == nReloadClassId && !D2Common::ITEMS::Items::CheckItemFlag(pReloadItem, ITEMFLAG_BROKEN, 0x531, ".\\PLAYER\\PlrModes.cpp")) {
             break;
           }
         }
 
         if (pReloadItem) {
-          if (D2Common::Units::GetClassIdInline(pUnit) == UnitGetClass(pReloadItem) && !D2Common::INVENTORY::Inventory::GetItemByGridOffset(pWeaponOwner->pInventory, nBodyLoc) && ITEMS::ItemMode::EquipStoredItem(pGame, pWeaponOwner, D2Common::Units::GetGUIDInline(pReloadItem), nBodyLoc)) {
+          if (D2Common::Units::GetClassId(pUnit) == UnitGetClass(pReloadItem) && !D2Common::INVENTORY::Inventory::GetItemByGridOffset(pWeaponOwner->pInventory, nBodyLoc) && ITEMS::ItemMode::EquipStoredItem(pGame, pWeaponOwner, D2Common::Units::GetGUIDInline(pReloadItem), nBodyLoc)) {
             return;
           }
         }

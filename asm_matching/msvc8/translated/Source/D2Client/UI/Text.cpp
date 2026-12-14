@@ -6158,7 +6158,7 @@ void __stdcall ClearChatMessages() {
     }
 }
 
-using ::D2Common::Units::GetClassIdInline;
+using ::D2Common::Units::GetClassId;
 // 1.14d mac: 000f391e
 void __fastcall SetUnitOverheadFromSoundTable(D2UnitStrc * pUnitAnim, uint32_t nSoundId) {
     // Static local variables (originally global data)
@@ -6191,7 +6191,7 @@ void __fastcall SetUnitOverheadFromSoundTable(D2UnitStrc * pUnitAnim, uint32_t n
     }
     if (UnitGetType(pUnitAnim) == UNIT_PLAYER) {
       uint32_t dwScratch;
-      D2SoundStringKeyStrc* pKeys = gnTextAnimState[GetClassIdInline(pUnitAnim)];
+      D2SoundStringKeyStrc* pKeys = gnTextAnimState[GetClassId(pUnitAnim)];
       for (nTableIdx = 0; nTableIdx < 0x4a; nTableIdx++) {
         if (pKeys[nTableIdx].nSoundId == nSoundId) {
           sprintf(szSoundText, "%c%c%d", -1, -1, (uint32_t)pKeys[nTableIdx].nStringKey);
@@ -6891,7 +6891,7 @@ void __fastcall ShowStaticTextPopup(uint16_t wStringId) {
     gTextState.aTextStaticPopupRect[0] = 0x140 - (uint32_t)(gpStaticTextPopup->nWidth >> 1);
 }
 
-using ::D2Common::Units::GetClassIdInline;
+using ::D2Common::Units::GetClassId;
 void __fastcall HandleOverheadTextPacket(D2SCmdPresetTalkStrc * pPacket) {
     D2UnitStrc* pUnit;
     char szMsgBuffer[20];
@@ -6927,7 +6927,7 @@ void __fastcall HandleOverheadTextPacket(D2SCmdPresetTalkStrc * pPacket) {
       gTextState.nOverHeadUnitClassId = 0;
       gTextState.nOverHeadUnitGUID = pPacket->nUnitGUID;
       if (pUnit) {
-        gTextState.nOverHeadUnitClassId = GetClassIdInline(pUnit);
+        gTextState.nOverHeadUnitClassId = GetClassId(pUnit);
       }
 
       ShowScrollingText(pPacket->aMessages[0].nMessage, 0, 1);

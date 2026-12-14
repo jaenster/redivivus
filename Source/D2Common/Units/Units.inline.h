@@ -43,7 +43,7 @@ __attribute__((noinline)) inline int32_t __fastcall GetGUID(D2UnitStrc * pUnit) 
     return pUnit->nUnitGUID;
 }
 
-__attribute__((noinline)) inline int32_t __fastcall GetClassId(D2UnitStrc * pUnit) {
+inline int32_t __fastcall GetClassId(D2UnitStrc * pUnit) {
     if (!pUnit) {
       return -1;
     }

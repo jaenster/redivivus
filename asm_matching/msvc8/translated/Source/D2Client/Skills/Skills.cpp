@@ -1475,7 +1475,7 @@ static int32_t __stdcall sCastSkillClient(D2UnitStrc * pUnit, eD2Skills eSkill, 
       }
 
       const short nClassSound = pSkillTxt->stsoundclass;
-      if ((nOwnerGUID == -1 || pSkillTxt->ItemCastSound <= 0) && nClassSound > 0 && D2Common::Units::GetType(pUnit) == UNIT_PLAYER && D2Common::Units::GetClassIdInline(pUnit) == (uint8_t)pSkillTxt->charclass) {
+      if ((nOwnerGUID == -1 || pSkillTxt->ItemCastSound <= 0) && nClassSound > 0 && D2Common::Units::GetType(pUnit) == UNIT_PLAYER && D2Common::Units::GetClassId(pUnit) == (uint8_t)pSkillTxt->charclass) {
         if (pSkillTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[5]) {
           const uint32_t nHitClass = D2Common::Units::GetHitClassForPlayerOrMonster(pUnit);
           UNIT::UnitSnd::GetSkillStartSound(pUnit, nHitClass);

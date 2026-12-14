@@ -1241,7 +1241,7 @@ void __fastcall RemovePlayerProxyInventory(::SGAMEDATA * pGame, D2UnitStrc * pPr
     }
 }
 
-using ::D2Common::Units::GetClassIdInline;
+using ::D2Common::Units::GetClassId;
 
 // Refreshes all NPC proxies that belong to act nAct. When bResult==0 and 240 s have elapsed since last update, marks the proxy dirty. When bResult!=0, verifies the backing live monster still exists with the correct class; if not, resets the proxy inventory; if yes and no AI-counted monsters remain, resets via ResetNpcProxy; otherwise marks proxy dirty. Iterates pGame->pNpcControl->pNpc using GetTickCount for time checks.
 // 1.14d mac: 0028c553
@@ -1263,7 +1263,7 @@ void __stdcall UpdateNpcProxiesForAct(::SGAMEDATA * pGame, char nAct, BOOL bResu
       if (pTrade && pTrade->nAct == (uint8_t)nAct && pTrade->bHasStore == 1 && pNpc->bTrading == 1 && pTrade->bStoreFilled == 1) {
         if (bResult) {
           pLiveUnit = SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, pNpc->nNpcGUID);
-          if (!pLiveUnit || GetClassIdInline(pLiveUnit) != pNpc->nMonStatsId) {
+          if (!pLiveUnit || GetClassId(pLiveUnit) != pNpc->nMonStatsId) {
             sFreeNpcProxyData(pGame, pNpc);
             pTrade->bStoreFilled = 0;
             pTrade->dwLastTradeTick = 0;

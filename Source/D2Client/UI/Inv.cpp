@@ -3225,7 +3225,7 @@ void __stdcall HandleMouseMove(D2UIMouseMsgStrc * pMsg) {
     gnItemDescTitleMaxWidth = 0;
 }
 
-using ::D2Common::Units::GetClassIdInline;
+using ::D2Common::Units::GetClassId;
 
 // 1.14d mac: 000b5ded
 static int32_t __stdcall sClickItemRight(int32_t nMouseX, int32_t nMouseY, uint8_t nPage, D2UnitStrc * pPlayer, D2InventoryStrc * pInventory) {
@@ -3293,7 +3293,7 @@ static int32_t __stdcall sClickItemRight(int32_t nMouseX, int32_t nMouseY, uint8
         return 1;
       }
     } else if (D2Common::ITEMS::Items::IsUnique(pItem)) {
-      D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(GetClassIdInline(pItem));
+      D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(GetClassId(pItem));
       int nItemCode = pItemsTxt->dwCode;
       if (nItemCode == 0x20737274 || nItemCode == 0x20736b62 || nItemCode == 0x20646b62) {
         Text::OpenQuestScroll(pItem, pItemsTxt);
@@ -8062,7 +8062,7 @@ uint32_t __fastcall EquipItemRight(D2UnitStrc * pUnit, D2InventoryStrc * pInvent
         if (pItem) {
           if (D2Common::INVENTORY::Inventory::GetEquipActionForBodySlot(pUnit, nBodySlot, pItem, 1)) {
             const eD2PlayerClassIDDWORD eItemClass = D2Common::ITEMS::Items::ItemTypesGetClass(pItem);
-            if (eItemClass == CLASS_COUNT || eItemClass == D2Common::Units::GetClassIdInline(pUnit)) {
+            if (eItemClass == CLASS_COUNT || eItemClass == D2Common::Units::GetClassId(pUnit)) {
               UNIT::UnitSnd::PlayPlayerSound(pUnit, 0x14);
               return 1;
             }
@@ -8167,7 +8167,7 @@ uint32_t __fastcall EquipItemLeft(D2UnitStrc * pUnit, D2InventoryStrc * pInvento
         if (pItem) {
           if (D2Common::INVENTORY::Inventory::GetEquipActionForBodySlot(pUnit, nBodySlot, pItem, 1)) {
             const eD2PlayerClassIDDWORD eItemClass = D2Common::ITEMS::Items::ItemTypesGetClass(pItem);
-            if (eItemClass == CLASS_COUNT || eItemClass == D2Common::Units::GetClassIdInline(pUnit)) {
+            if (eItemClass == CLASS_COUNT || eItemClass == D2Common::Units::GetClassId(pUnit)) {
               UNIT::UnitSnd::PlayPlayerSound(pUnit, 0x14);
               return 1;
             }
@@ -8270,7 +8270,7 @@ uint32_t __fastcall EquipItemDefault(D2UnitStrc * pUnit, D2InventoryStrc * pInve
           if (pItem) {
             if (D2Common::INVENTORY::Inventory::GetEquipActionForBodySlot(pUnit, bodyLocation, pItem, 1)) {
               eD2PlayerClassIDDWORD eItemClass = D2Common::ITEMS::Items::ItemTypesGetClass(pItem);
-              if (eItemClass == CLASS_COUNT || eItemClass == D2Common::Units::GetClassIdInline(pUnit)) {
+              if (eItemClass == CLASS_COUNT || eItemClass == D2Common::Units::GetClassId(pUnit)) {
                 UNIT::UnitSnd::PlayPlayerSound(pUnit, 0x14);
                 return 1;
               }

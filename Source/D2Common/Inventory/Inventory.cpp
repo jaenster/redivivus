@@ -1339,7 +1339,7 @@ BOOL __stdcall CheckGridOccupancy(D2InventoryStrc * pInventory, D2UnitStrc * pUn
         D2UnitStrc* pGridItem = pGridInfo->pGridCells[nX + nY * pGridInfo->bWidth];
         if (pGridItem) {
           *pnOutItem = pGridItem;
-          D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::ItemsGetLine(Units::GetClassIdInline(pGridItem));
+          D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::ItemsGetLine(Units::GetClassId(pGridItem));
           if (bCheckBox && pItemsTxt->dwCode == 0x20786f62) {
             return 0;
           }
@@ -1899,7 +1899,7 @@ void __stdcall OnBeltChanged(D2InventoryStrc * pInventory, uint32_t dwParam2) {
 
 }
 
-using ::D2Common::Units::GetClassIdInline;
+using ::D2Common::Units::GetClassId;
 
 // 1.14d mac: 00168cda
 BOOL __stdcall CanAutoBeltItem(D2InventoryStrc * pInventory, D2UnitStrc * pItem) {
@@ -1916,7 +1916,7 @@ BOOL __stdcall CanAutoBeltItem(D2InventoryStrc * pInventory, D2UnitStrc * pItem)
       return 0;
     }
 
-    D2ItemsTxt* pItemsTxtLine = DATATBLS::ItemTbls::ItemsGetLine(GetClassIdInline(pItem));
+    D2ItemsTxt* pItemsTxtLine = DATATBLS::ItemTbls::ItemsGetLine(GetClassId(pItem));
     if (!(pItemsTxtLine && pItemsTxtLine->dwCode != 0x20637369 && pItemsTxtLine->dwCode != 0x20637374)) {
       return 0;
     }
@@ -1995,7 +1995,7 @@ BOOL __stdcall FindBeltSlotForPotion(D2InventoryStrc * pInventory, D2UnitStrc * 
       }
     }
 
-    pItemsTxtLine = DATATBLS::ItemTbls::ItemsGetLine(GetClassIdInline(pUnit));
+    pItemsTxtLine = DATATBLS::ItemTbls::ItemsGetLine(GetClassId(pUnit));
     if (pItemsTxtLine && pItemsTxtLine->bAutoBelt) {
       for (nSlotIndex = 0; nSlotIndex < 4; nSlotIndex++) {
         if (!pGridInfo->pGridCells[nSlotIndex]) {
@@ -2570,7 +2570,7 @@ D2UnitStrc * __stdcall FindItemByCodeInMain(D2InventoryStrc * pInventory, uint32
       scan_for_match:
       if (pGridInfo) {
         while (true) {
-          if (GetClassIdInline(pGridInfo) == nInventory) {
+          if (GetClassId(pGridInfo) == nInventory) {
             eUnitType = UnitGetType(pGridInfo);
             if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
               nPosX = pGridInfo->pPath.pStaticPath->nPosX;
@@ -2662,7 +2662,7 @@ D2UnitStrc * __stdcall FindItemByCodeInStash(D2InventoryStrc * pInventory, uint3
       search_from_item:
       if (pCurItem) {
         while (true) {
-          if (GetClassIdInline(pCurItem) == nInventory) {
+          if (GetClassId(pCurItem) == nInventory) {
             eUnitType = UnitGetType(pCurItem);
             if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
               nPosX = pCurItem->pPath.pStaticPath->nPosX;
@@ -4874,7 +4874,7 @@ void __stdcall SaveCharAppearance(D2UnitStrc * pUnit, char * pArray1, char * pAr
 
     do {
       if (UnitGetType(pItem) == UNIT_ITEM && UnitGetMode(pItem) == eD2ItemAnimMode_ns::Equipment) {
-        D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::ItemsGetLine(Units::GetClassIdInline(pItem));
+        D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::ItemsGetLine(Units::GetClassId(pItem));
         if (!pItemsTxt) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1446);
           exit(-1);

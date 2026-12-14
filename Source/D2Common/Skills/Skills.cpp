@@ -629,14 +629,14 @@ eD2Skills __stdcall GetSkillId(D2SkillStrc * pSkill, char * szName, int32_t nLin
 }
 
 using ::D2Common::Units::GetType;
-using ::D2Common::Units::GetClassIdInline;
+using ::D2Common::Units::GetClassId;
 // 1.14d mac: 00187343
 uint32_t __fastcall GetSequenceId(D2UnitStrc * pUnit, D2SkillStrc * pSkill) {
     if (!pUnit || !pSkill) {
       return 0;
     }
     eD2UnitType eUnitType = GetType(pUnit);
-    int nClassId = GetClassIdInline(pUnit);
+    int nClassId = GetClassId(pUnit);
     if (eUnitType == UNIT_PLAYER) {
       return (uint32_t)(uint8_t)pSkill->pRecord->seqnum;
     }
@@ -890,7 +890,7 @@ static int32_t __stdcall sGetLevelBonus(D2SkillStrc * pSkill, D2UnitStrc * pUnit
 
         D2SkillDescTxt* pSkillDesc = GetSkillDescription((eD2Skills)nSkillId);
         if (pSkillDesc->skillpage) {
-          int32_t nTab = GetClassIdInline(pUnit) * 8 + pSkillDesc->skillpage - 1;
+          int32_t nTab = GetClassId(pUnit) * 8 + pSkillDesc->skillpage - 1;
           nSkillLevel += Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_item_addskill_tab, nTab);
         }
 
@@ -2390,7 +2390,7 @@ void __stdcall CalcKickDamage(D2UnitStrc * pUnit, int * pnMinDamage, int * pnMax
 
     D2UnitStrc* pBoots = INVENTORY::Inventory::GetItemByGridOffset(pInventory, BODYLOC_FEET);
     if (pBoots && UnitGetType(pBoots) == UNIT_ITEM) {
-      D2ItemsTxt* pBootsTxt = DATATBLS::ItemTbls::ItemsGetLine(GetClassIdInline(pBoots));
+      D2ItemsTxt* pBootsTxt = DATATBLS::ItemTbls::ItemsGetLine(GetClassId(pBoots));
       if (pBootsTxt) {
         int32_t nMinDamage = nKickDamage + pBootsTxt->nMinDam;
         int32_t nMaxDamage = nKickDamage + pBootsTxt->nMaxDam;

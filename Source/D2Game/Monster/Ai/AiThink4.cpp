@@ -243,7 +243,7 @@ typedef int (__fastcall *UNITFINDTEST)(D2UnitStrc * pUnit, D2UnitFindArgStrc * p
 
 namespace D2Game::Monster::AI {
 
-using ::D2Common::Units::GetClassIdInline;
+using ::D2Common::Units::GetClassId;
 using ::D2Common::Units::GetGUIDInline;
 using ::D2Common::Units::GetTypeInline;
 using ::D2Common::Units::GetXPosFromDynamicPathUnitInline;
@@ -2705,7 +2705,7 @@ void __fastcall NihlathakMercAiClearInfernoState(::SGAMEDATA * pGame, D2UnitStrc
 // Per-tick AI for hireable mercenary monsters. Resolves the owning unit; if none / owner not a player, re-attaches the appropriate non-hireling AI (mode 5 for class 0x10f, else 6) and idles. With a player owner: clears inferno state, then does follow logic by distance bands (warp/teleport at >100, run-follow / walk-follow at configurable min/max bands via HirelingFollowOwnerAction) and, when idle (Neutral), checks collision, looks for a combat target outside town (FindTargetAndDistance -> HirelingCombatThink within range 0x19), or wanders/repositions near the owner. Schedules the next think via PlanNextAiMove. No return.
 // 1.14d mac: 002a2b2a
 void __fastcall ThinkHireable(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
-    int32_t nClassId = D2Common::Units::GetClassIdInline(pUnit);
+    int32_t nClassId = D2Common::Units::GetClassId(pUnit);
     D2UnitStrc* pOwner = Ai::AiGeneral::GetOwnerUnit(pUnit);
     if (!pOwner) {
       if (nClassId == MonsterUnitRogueScout) {
@@ -3908,7 +3908,7 @@ void __fastcall ThinkNpc(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc 
     }
 
     D2CoordStrc sQuestCoord;
-    switch (D2Common::Units::GetClassIdInline(pUnit)) {
+    switch (D2Common::Units::GetClassId(pUnit)) {
       case MonsterUnitOrmus:
         if (Quests::QUESTS::A3Q3::GetSerpentLocation(pGame, (uint32_t*)&sQuestCoord.nX)) {
           if (GetDistanceToCoords(pUnit, sQuestCoord.nX, sQuestCoord.nY) > 3) {

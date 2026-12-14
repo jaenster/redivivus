@@ -167,7 +167,7 @@ void __stdcall DrlgRoomSetWarpTileSelect(D2RoomStrc * pRoom, BOOL bSelect) {
 
 using ::D2Common::Units::GetType;
 
-using ::D2Common::Units::GetClassIdInline;
+using ::D2Common::Units::GetClassId;
 
 // The unit-list search loop leaves its found (or NULL) D2UnitStrc* result in EAX at the fallthrough return, unused by the body itself; caller evidence names the read pStaircaseUnit.
 // 1.14d mac: 00164e75
@@ -188,7 +188,7 @@ D2UnitStrc * __stdcall TakeStairsInternal(D2RoomStrc * pRoom, eD2LevelId eLevelI
     D2UnitStrc* pWarp;
     for (pWarp = pDestRoom->pUnitList; pWarp; pWarp = pWarp->pRoomNext) {
       eD2UnitType eType = GetType(pWarp);
-      int nClassId = GetClassIdInline(pWarp); // steer-ok: the original reads the type and the class id together, before the type test
+      int nClassId = GetClassId(pWarp); // steer-ok: the original reads the type and the class id together, before the type test
       if (eType == UNIT_WARP && nClassId == nOrth) {
         break;
       }

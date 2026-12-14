@@ -349,7 +349,7 @@ void __fastcall DrawWorldUnit(D2UnitStrc * pUnit, uint32_t nGamma, uint32_t bFor
     if (bPerspective) {
       BOOL bOrder = 0;
       if (pUnit && UnitGetType(pUnit) == UNIT_OBJECT) {
-        D2ObjectsTxt* pObjectsTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(D2Common::Units::GetClassIdInline(pUnit));
+        D2ObjectsTxt* pObjectsTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(D2Common::Units::GetClassId(pUnit));
         const int32_t nAnimMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
         if (pObjectsTxt->OrderFlag[nAnimMode] == 2) {
           bOrder = 1;
@@ -385,7 +385,7 @@ void __fastcall DrawWorldUnit(D2UnitStrc * pUnit, uint32_t nGamma, uint32_t bFor
         UNIT::PlrSkills::DrawChargeTrailIfSecondary(pUnit, nGamma);
         break;
       case UNIT_MISSILE: {
-        D2MissilesTxt* pMissilesTxt = D2Common::DATATBLS::MissileTbls::GetMissleById(D2Common::Units::GetClassIdInline(pUnit));
+        D2MissilesTxt* pMissilesTxt = D2Common::DATATBLS::MissileTbls::GetMissleById(D2Common::Units::GetClassId(pUnit));
         if (!pMissilesTxt) {
           break;
         }

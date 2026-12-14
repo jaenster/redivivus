@@ -243,7 +243,7 @@ typedef int (__fastcall *UNITFINDTEST)(D2UnitStrc * pUnit, D2UnitFindArgStrc * p
 
 namespace D2Game::Monster::AI {
 
-using ::D2Common::Units::GetClassIdInline;
+using ::D2Common::Units::GetClassId;
 using ::D2Common::Units::GetGUIDInline;
 using ::D2Common::Units::GetType;
 using ::D2Common::Units::GetXPosFromDynamicPathUnitInline;
@@ -418,7 +418,7 @@ BOOL __fastcall MonsterNeedsToOpenDoor(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
         params.nBestDistance = 9;
         ForEach(pGame, pUnit, &params, nullptr, 8);
         D2UnitStrc* pDoor = params.pBestUnit;
-        if (pDoor && D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(GetClassIdInline(pDoor))->MonsterOK) {
+        if (pDoor && D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(GetClassId(pDoor))->MonsterOK) {
           Objects::ObjectsMode::Interact(pGame, pUnit, 2, GetGUIDInline(pDoor));
           PlanNextAiMove(pGame, pUnit, 5);
           return 1;

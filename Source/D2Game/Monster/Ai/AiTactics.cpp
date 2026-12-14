@@ -241,7 +241,7 @@ typedef int (__fastcall *UNITFINDTEST)(D2UnitStrc * pUnit, D2UnitFindArgStrc * p
 
 namespace D2Game::Monster::AI {
 
-using ::D2Common::Units::GetClassIdInline;
+using ::D2Common::Units::GetClassId;
 using ::D2Common::Units::GetGUIDInline;
 using ::D2Common::Units::GetType;
 using ::D2Common::Units::GetXPosFromDynamicPathUnitInline;
@@ -729,7 +729,7 @@ D2UnitStrc * __fastcall GetTargetHidden(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
     nY = D2Common::Collision::CheckCollisionBlockPlayerType(D2Common::Units::UnitGetRoom(pUnit), nX, nY, nUnitWidth, 0x40);
     if (nY) {
       uint32_t bHasWanderFlag;
-      bHasWanderFlag = D2Common::DATATBLS::MonsterTbls::GetSomeMonsterStatFlag(GetClassIdInline(pUnit), 2);
+      bHasWanderFlag = D2Common::DATATBLS::MonsterTbls::GetSomeMonsterStatFlag(GetClassId(pUnit), 2);
       if (bHasWanderFlag) {
         WalkRandomOffset(pGame, pUnit, 5);
         return nullptr;

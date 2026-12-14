@@ -1327,7 +1327,7 @@ void __stdcall RevealUnitsInRoom(D2RoomStrc * pRoom, D2AutomapCellStrc * * pAuto
           break;
         case UNIT_OBJECT:
           {
-            int nClassId = D2Common::Units::GetClassIdInline(pUnit);
+            int nClassId = D2Common::Units::GetClassId(pUnit);
             D2ObjectsTxt* pObjectTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(nClassId);
             int nAutomapCel = pObjectTxt->AutoMap;
             if (!nAutomapCel) {
@@ -1996,7 +1996,7 @@ static uint32_t sGetUnitColor(D2UnitStrc * pUnit, uint8_t * pbColorOut) {
             }
           }
 
-          if (D2Common::DATATBLS::MonsterTbls::MonStatsGetFlagsByBitOffset(D2Common::Units::GetClassIdInline(pUnit), interact)) {
+          if (D2Common::DATATBLS::MonsterTbls::MonStatsGetFlagsByBitOffset(D2Common::Units::GetClassId(pUnit), interact)) {
             if (pUnit) {
               int nClassId = UnitGetClass(pUnit);
               if (nClassId == 0x219 || nClassId == 0x21a || nClassId == 0x21b) {
@@ -2009,7 +2009,7 @@ static uint32_t sGetUnitColor(D2UnitStrc * pUnit, uint8_t * pbColorOut) {
           }
 
           eD2UnitType eTransformType = D2Common::Units::GetTypeInline(pUnit);
-          int nTransformClassId = D2Common::Units::GetClassIdInline(pUnit);
+          int nTransformClassId = D2Common::Units::GetClassId(pUnit);
           int nTransformMode = D2Common::Units::GetAnimMode(pUnit);
           D2Common::Skills::GetStateTransformGfx(pUnit, &eTransformType, &nTransformClassId, &nTransformMode, ".\\UI\\automap.cpp", 0x92d);
           if (eTransformType == UNIT_PLAYER && D2Common::DATATBLS::ItemStats::CheckUnitHasStateFlagIndex(pUnit, 0x25) && UNIT::CUnit::MissileGetOwnerUnit(pUnit)) {
@@ -2047,7 +2047,7 @@ static uint32_t sGetUnitColor(D2UnitStrc * pUnit, uint8_t * pbColorOut) {
           return 1;
         }
       case UNIT_OBJECT:
-        switch (D2Common::Units::GetClassIdInline(pUnit)) {
+        switch (D2Common::Units::GetClassId(pUnit)) {
           case 0x3b:
             *pbColorOut = nAutoMapColorShrine;
             return 1;
@@ -2612,7 +2612,7 @@ static void sDrawUnitMarker(D2UnitStrc * pUnit) {
           break;
         }
 
-        if (D2Common::DATATBLS::MonsterTbls::MonStatsGetFlagsByBitOffset(D2Common::Units::GetClassIdInline(pUnit), interact)) {
+        if (D2Common::DATATBLS::MonsterTbls::MonStatsGetFlagsByBitOffset(D2Common::Units::GetClassId(pUnit), interact)) {
           int32_t nPrevFont = D2Win::Src::D2WinFont::SetAndReturnLastFont(6);
           uint16_t* wszName = UNIT::CUnit::GetName(pUnit);
           D2Win::Src::D2WinFont::D2WinFontDrawText(wszName, nX - D2Win::Src::D2WinFont::DrawText0(wszName) / 2, nY - 10, 4, 0);
@@ -2621,7 +2621,7 @@ static void sDrawUnitMarker(D2UnitStrc * pUnit) {
 
         if (AutoMapPartyNames && nAutoMapParty) {
           eD2UnitType eGfxType = D2Common::Units::GetTypeInline(pUnit);
-          int nGfxClass = D2Common::Units::GetClassIdInline(pUnit);
+          int nGfxClass = D2Common::Units::GetClassId(pUnit);
           int nGfxMode = D2Common::Units::GetAnimMode(pUnit);
           D2Common::Skills::GetStateTransformGfx(pUnit, &eGfxType, &nGfxClass, &nGfxMode, ".\\UI\\automap.cpp", 0xa15);
           if (eGfxType || !D2Common::DATATBLS::ItemStats::CheckUnitHasStateFlagIndex(pUnit, 0x25)) {

@@ -194,7 +194,7 @@ void __fastcall DefineSuperMonster(D2UnitStrc * pUnit, int32_t eModifier, int32_
       return;
     }
 
-    const int nClassId = D2Common::Units::GetClassIdInline(pUnit);
+    const int nClassId = D2Common::Units::GetClassId(pUnit);
     if (Monster::IsMonsterChampion(pUnit)) {
       int nChampTitleIdx = 0;
       for (; nChampTitleIdx < 4; nChampTitleIdx++) {
