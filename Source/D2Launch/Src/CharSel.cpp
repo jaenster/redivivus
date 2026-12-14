@@ -2312,7 +2312,6 @@ void __stdcall CHARSEL_ClearSelectionScreen() {
 }
 #endif
 
-static void * keep_00437a00 = (0 ? (MainMenuGetRealmNameIfValid(*(int *)0), (void *)0) : (void *)0);
 static void * keep_00437c90 = (0 ? (ResetRealmLineColors(), (void *)0) : (void *)0);
 
 } // namespace D2Launch::CharSel
