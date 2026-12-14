@@ -1077,18 +1077,14 @@ D2UnitStrc * __stdcall GetTargetUnit(D2DynamicPathStrc * pDynamicPath) {
     return pDynamicPath->pTargetUnit;
 }
 
-// GetCollisionType as its callers expand it (00649ff0): a null path reads as 0xffff.
-static inline int32_t GetCollisionTypeInline(D2DynamicPathStrc * pDynamicPath) {
+// 1.14d mac: 00180baf D2Common::PATH::DynamicPath::GetCollisionType
+// A null path reads as 0xffff. Other files call it; 00649ff0 in this file expands it.
+D2_INLINE int32_t __stdcall GetCollisionType(D2DynamicPathStrc * pDynamicPath) {
     if (!pDynamicPath) {
       return 0xffff;
     }
 
     return pDynamicPath->nCollisionFlag;
-}
-
-// 1.14d mac: 00180baf D2Common::PATH::DynamicPath::GetCollisionType
-int32_t __stdcall GetCollisionType(D2DynamicPathStrc * pDynamicPath) {
-    return GetCollisionTypeInline(pDynamicPath);
 }
 
 // 1.14d mac: 001809a8
@@ -2033,7 +2029,7 @@ void __stdcall RestoreMonsterCollision(D2UnitStrc * pUnit, int32_t bSkip) {
     }
 
     D2DynamicPathStrc* pDynamicPath = pUnit->pPath.pDynamicPath;
-    if (GetCollisionTypeInline(pDynamicPath) != 0x8000) {
+    if (GetCollisionType(pDynamicPath) != 0x8000) {
       return;
     }
 
