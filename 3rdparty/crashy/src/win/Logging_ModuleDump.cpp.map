@@ -12,7 +12,7 @@
           "address": "00402c60"
         }
       ],
-      "namespace": "Fog::_3rdparty::crashy",
+      "namespace": "crashy",
       "calledFunctions": [
         "FormatModuleDebugInfo",
         "__snprintf_s",
@@ -43,7 +43,7 @@
           "address": "00402ee0"
         }
       ],
-      "namespace": "Fog::_3rdparty::crashy",
+      "namespace": "crashy",
       "calledFunctions": [
         "LogModules",
         "Constructor",
@@ -82,7 +82,7 @@
           "address": "00402fe0"
         }
       ],
-      "namespace": "Fog::_3rdparty::crashy::EnumModuleData",
+      "namespace": "crashy::EnumModuleData",
       "calledFunctions": [
         "Constructor"
       ],
@@ -109,7 +109,7 @@
           "address": "00404c60"
         }
       ],
-      "namespace": "Fog::_3rdparty::crashy",
+      "namespace": "crashy",
       "calledFunctions": [
         "EnumModuleDebugInfo_PSAPI",
         "DEBUG_AddModuleToList",
@@ -139,7 +139,7 @@
           "address": "00404dc0"
         }
       ],
-      "namespace": "Fog::_3rdparty::crashy",
+      "namespace": "crashy",
       "calledFunctions": [
         "EnumModuleDebugInfo_TH32",
         "DEBUG_AddModuleToList",
@@ -165,7 +165,7 @@
           "address": "00404f20"
         }
       ],
-      "namespace": "Fog::_3rdparty::crashy",
+      "namespace": "crashy",
       "calledFunctions": [
         "EnumerateModules",
         "EnumModuleDebugInfo_PSAPI",

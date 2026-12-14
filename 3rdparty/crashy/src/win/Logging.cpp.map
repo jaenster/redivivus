@@ -12,7 +12,7 @@
           "address": "00402b80"
         }
       ],
-      "namespace": "Fog::_3rdparty::crashy::GUID",
+      "namespace": "crashy::GUID",
       "calledFunctions": [
         "Constructor"
       ],
@@ -33,7 +33,7 @@
           "address": "00402ba0"
         }
       ],
-      "namespace": "Fog::_3rdparty::crashy::GUID",
+      "namespace": "crashy::GUID",
       "calledFunctions": [
         "Zero"
       ],
@@ -54,7 +54,7 @@
           "address": "00402c10"
         }
       ],
-      "namespace": "Fog::_3rdparty::crashy",
+      "namespace": "crashy",
       "calledFunctions": [
         "sModuleCompareProc"
       ],
@@ -116,7 +116,7 @@
           "address": "00403070"
         }
       ],
-      "namespace": "Fog::_3rdparty::crashy",
+      "namespace": "crashy",
       "calledFunctions": [
         "LogStackTrace",
         "StackTrace",
@@ -170,7 +170,7 @@
           "address": "004032f0"
         }
       ],
-      "namespace": "Fog::_3rdparty::crashy",
+      "namespace": "crashy",
       "calledFunctions": [
         "LogThreadRegisters",
         "GetThreadContext",
@@ -209,7 +209,7 @@
           "address": "00403a20"
         }
       ],
-      "namespace": "Fog::_3rdparty::crashy",
+      "namespace": "crashy",
       "calledFunctions": [
         "LogAllThreads",
         "LogStackTrace"

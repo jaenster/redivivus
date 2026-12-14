@@ -88,7 +88,7 @@ bool StorePath(char* pSlot, size_t nSlotSize, const std::string& s) {
 
 }  // namespace
 
-namespace Fog { namespace _3rdparty { namespace crashy {
+namespace crashy {
 
 Report::Report() {
     pFile = nullptr;
@@ -177,6 +177,6 @@ uint32_t __stdcall IsDebuggerPresent() {
     return ::IsDebuggerPresent() ? 1 : 0;
 }
 
-}}}  // namespace Fog::_3rdparty::crashy
+}  // namespace crashy
 
 #endif  // !defined(_WIN32) && D2_BACKEND_POSIX

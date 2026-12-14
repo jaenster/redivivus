@@ -5,7 +5,7 @@
 #include "3rdparty/crashy/src/win/WinUtils.h"
 
 // ModuleInfo's constructor, built as a free function in a namespace named after the class.
-namespace Fog::_3rdparty::crashy::ModuleInfo {
+namespace crashy::ModuleInfo {
 D2SkillsTxt * __fastcall ModuleInfo(D2SkillsTxt * pSkillsTxt) {
     *(uint32_t*)pSkillsTxt = 0;
     *(uint32_t*)pSkillsTxt->aFlagBytes = 0;
@@ -22,4 +22,4 @@ D2SkillsTxt * __fastcall ModuleInfo(D2SkillsTxt * pSkillsTxt) {
     *(uint8_t*)&pSkillsTxt->tgtoverlay = 0;
     return pSkillsTxt;
 }
-} // namespace Fog::_3rdparty::crashy::ModuleInfo
+} // namespace crashy::ModuleInfo

@@ -47,7 +47,7 @@ struct _MEMORY_BASIC_INFORMATION {
 #undef LoadLibrary
 #endif
 
-namespace Fog::_3rdparty::crashy {
+namespace crashy {
 
 // Function declarations
 // Module-private: no other module references these
@@ -71,21 +71,21 @@ bool __fastcall EnumModuleDebugInfo_Undocumented(int * pModuleList);
 bool __stdcall GetSymbol(uintptr_t nAddress, struct D2FogAddressInfoStrc * pOutput);
 #endif // D2_MODULE_crashy
 
-} // namespace Fog::_3rdparty::crashy
+} // namespace crashy
 
 // Classes the tree builds as free functions: each namespace is the attested class, each function its
 // member, with the convention the original's code shows (see the definitions).
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_crashy)
-namespace Fog::_3rdparty::crashy::StackFrame {
+namespace crashy::StackFrame {
 uint32_t * __fastcall StackFrame(uint32_t * pStruct);
-} // namespace Fog::_3rdparty::crashy::StackFrame
-namespace Fog::_3rdparty::crashy::ModuleInfo {
+} // namespace crashy::StackFrame
+namespace crashy::ModuleInfo {
 struct D2SkillsTxt * __fastcall ModuleInfo(struct D2SkillsTxt * pSkillsTxt);
-} // namespace Fog::_3rdparty::crashy::ModuleInfo
+} // namespace crashy::ModuleInfo
 #endif
 
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_crashy)
-namespace Fog::_3rdparty::crashy::NDebugHelp {
+namespace crashy::NDebugHelp {
 bool __stdcall LoadLibrary();
 void __stdcall UnloadLibrary();
 bool __stdcall LoadSymbols();
@@ -106,5 +106,5 @@ void __stdcall Terminate();
 uint32_t __stdcall IsLoaded();
 bool __stdcall GetDbgHelpModuleAddress(LPVOID * ppBaseOfDll, DWORD * pdwSizeOfImage);
 void __stdcall PurgeSymbols();
-} // namespace Fog::_3rdparty::crashy::NDebugHelp
+} // namespace crashy::NDebugHelp
 #endif

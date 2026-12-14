@@ -12,7 +12,7 @@
           "address": "004041d0"
         }
       ],
-      "namespace": "Fog::_3rdparty::crashy::internal"
+      "namespace": "crashy::internal"
     },
     {
       "name": "snprintf",
@@ -23,7 +23,7 @@
           "address": "004041f0"
         }
       ],
-      "namespace": "Fog::_3rdparty::crashy::internal",
+      "namespace": "crashy::internal",
       "calledFunctions": [
         "snprintf",
         "_vsnprintf"
@@ -42,7 +42,7 @@
           "address": "00404210"
         }
       ],
-      "namespace": "Fog::_3rdparty::crashy::internal",
+      "namespace": "crashy::internal",
       "calledFunctions": [
         "LaunchApplication",
         "memset",
@@ -75,7 +75,7 @@
           "address": "00404330"
         }
       ],
-      "namespace": "Fog::_3rdparty::crashy::internal",
+      "namespace": "crashy::internal",
       "calledFunctions": [
         "FileExists",
         "__security_check_cookie"
@@ -102,7 +102,7 @@
           "address": "004043c0"
         }
       ],
-      "namespace": "Fog::_3rdparty::crashy::internal",
+      "namespace": "crashy::internal",
       "calledFunctions": [
         "FileOpen",
         "_wfopen",
@@ -130,7 +130,7 @@
           "address": "00404450"
         }
       ],
-      "namespace": "Fog::_3rdparty::crashy::internal",
+      "namespace": "crashy::internal",
       "calledFunctions": [
         "FileCopy",
         "__security_check_cookie"
@@ -160,7 +160,7 @@
           "address": "004044f0"
         }
       ],
-      "namespace": "Fog::_3rdparty::crashy::internal",
+      "namespace": "crashy::internal",
       "calledFunctions": [
         "GetTempDir",
         "__security_check_cookie"
@@ -186,7 +186,7 @@
           "address": "00404560"
         }
       ],
-      "namespace": "Fog::_3rdparty::crashy::internal",
+      "namespace": "crashy::internal",
       "calledFunctions": [
         "MakeDirRecursive",
         "wcsrchr"
@@ -208,7 +208,7 @@
           "address": "004045f0"
         }
       ],
-      "namespace": "Fog::_3rdparty::crashy::internal",
+      "namespace": "crashy::internal",
       "calledFunctions": [
         "MakeDir",
         "__security_check_cookie",

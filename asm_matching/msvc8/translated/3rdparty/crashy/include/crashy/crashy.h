@@ -24,7 +24,7 @@ struct D2BlizzardErrorArgument;
 // The line writer the Log* functions hand each formatted line to.
 #ifndef RECON_FPTD_fnCrashOutputLine
 #define RECON_FPTD_fnCrashOutputLine
-typedef void (__fastcall *fnCrashOutputLine)(::Fog::_3rdparty::crashy::Report * pReport, char * szString);
+typedef void (__fastcall *fnCrashOutputLine)(::crashy::Report * pReport, char * szString);
 #endif
 #ifndef RECON_FPTD_pfnFogExceptionFilter
 #define RECON_FPTD_pfnFogExceptionFilter
@@ -41,7 +41,7 @@ typedef int (__fastcall *pfnFogExceptionFilter)(struct D2CrashReportStrc * pExce
 // Inside these namespaces IsDebuggerPresent, TerminateProcess and GetCurrentThreadId name crashy's
 // own functions: a call meant for Win32 is written ::IsDebuggerPresent and so on.
 struct D2CrashFrameStrc;
-namespace Fog { namespace _3rdparty { namespace crashy {
+namespace crashy {
 uint32_t __stdcall IsDebuggerPresent();
 // @evidence PUSH ECX; CALL GetCurrentProcess [0x006cc13c]; PUSH EAX; CALL TerminateProcess [0x006cc274].
 // ECX is pushed as the second stdcall argument, i.e. uExitCode, and is read before ever being written -
@@ -64,14 +64,14 @@ void __fastcall LogThreadRegisters(DWORD dwThreadId, fnCrashOutputLine pOutputCa
 void __fastcall LogAllThreads(fnCrashOutputLine pOutputCallback, Report * pReport, DWORD dwSkipThreadId);
 void __fastcall SetExceptionHandler(pfnFogExceptionFilter pfnFilter, void * pContext, uint32_t nUnused);
 #endif
-}}} // namespace Fog::_3rdparty::crashy
+} // namespace crashy
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Fog) || defined(D2_MODULE_crashy)
-namespace Fog { namespace _3rdparty { namespace crashy { namespace NDebugHelp {
+namespace crashy { namespace NDebugHelp {
 bool __fastcall WriteMiniDump(LPCSTR szDumpPath, char * szComment, struct _EXCEPTION_POINTERS * pExceptionPointers, DWORD dwThreadId);
-}}}} // namespace Fog::_3rdparty::crashy::NDebugHelp
+}} // namespace crashy::NDebugHelp
 #endif
 
 // Globals
-namespace Fog { namespace _3rdparty { namespace crashy {
+namespace crashy {
 extern uint32_t dwCurrentThreadId;
-}}} // namespace Fog::_3rdparty::crashy
+} // namespace crashy

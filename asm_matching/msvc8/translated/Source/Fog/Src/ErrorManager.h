@@ -17,7 +17,7 @@
 // Forward declarations
 struct EHExceptionRecord;
 struct EHRegistrationNode;
-namespace Fog { namespace _3rdparty { namespace crashy { class Report; }}}
+namespace crashy { class Report; }
 typedef int _EXCEPTION_DISPOSITION;
 #ifndef _WIN32  // provided by the Win32 SDK / CRT on Windows
 struct _CONTEXT;
@@ -95,15 +95,15 @@ void __fastcall Unknown6(uint32_t dwThreadId, HANDLE hThread);
 void __fastcall Unknown7(uint32_t dwThreadId, HANDLE hThread);
 void __fastcall Unknown8(uint32_t dwThreadId, HANDLE hThread);
 void __fastcall Unknown9(uint32_t dwThreadId, HANDLE hThread);
-void __fastcall FileToolsWriteOneStringToFile(::Fog::_3rdparty::crashy::Report * pReport, char * szString);
+void __fastcall FileToolsWriteOneStringToFile(::crashy::Report * pReport, char * szString);
 DWORD __fastcall GetParentProcessId(int32_t nProcessId);
 uint8_t __fastcall GetModuleFileNameForProcess(DWORD nProcessId, LPSTR szText, DWORD nBufferSize);
 // Writes process metadata to crash report: application name, inspector tags, admin status via AllocateAndInitializeSid (SECURITY_BUILTIN_DOMAIN_RID + DOMAIN_ALIAS_RID_ADMINS), process/parent/grandparent paths, game/system locale from gaLocaleCodeStrings, and attaches log files (21 slots from InitLogFilePathPointers). Locale lookup uses GetLanguageCode and GetRegistryLanguage.
 #if !defined(_WIN32)
 // The Mac body returns nothing (1.14d mac).
-void __fastcall WriteCrashReportProcessInfo(::Fog::_3rdparty::crashy::Report * pReport);
+void __fastcall WriteCrashReportProcessInfo(::crashy::Report * pReport);
 #else
-bool __fastcall WriteCrashReportProcessInfo(::Fog::_3rdparty::crashy::Report * pReport);
+bool __fastcall WriteCrashReportProcessInfo(::crashy::Report * pReport);
 #endif
 uint8_t Unknown10();
 void __stdcall InitSystemInfo();

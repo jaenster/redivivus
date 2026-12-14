@@ -1220,7 +1220,7 @@ fn judge(img: *const pe_mod.Image, relocs: []const u32, it: *const Item, u: *con
 
 fn moduleOf(tu0: Str) Str {
     var tu = tu0;
-    if (startsWith(tu, "3rdparty/crashy/")) return "Fog"; // its namespace, Fog::_3rdparty::crashy
+    if (startsWith(tu, "3rdparty/crashy/")) return "Fog"; // counted with Fog, whose crash reporter it is
     if (startsWith(tu, "Source/") or startsWith(tu, "3rdparty/")) tu = tu[std.mem.indexOfScalar(u8, tu, '/').? + 1 ..];
     const top = tu[0 .. std.mem.indexOfScalar(u8, tu, '/') orelse tu.len];
     if (eql(top, "globals") and std.mem.indexOfScalar(u8, tu, '/') != null) {

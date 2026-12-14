@@ -12,7 +12,7 @@
           "address": "00401a40"
         }
       ],
-      "namespace": "Fog::_3rdparty::crashy::NDebugHelp::CDbgHelpLock",
+      "namespace": "crashy::NDebugHelp::CDbgHelpLock",
       "calledFunctions": [
         "CDbgHelpLock"
       ],
@@ -35,7 +35,7 @@
           "address": "00401a60"
         }
       ],
-      "namespace": "Fog::_3rdparty::crashy::NDebugHelp::CDbgHelpLock",
+      "namespace": "crashy::NDebugHelp::CDbgHelpLock",
       "calledFunctions": [
         "~CDbgHelpLock"
       ],
@@ -52,7 +52,7 @@
           "address": "00401a70"
         }
       ],
-      "namespace": "Fog::_3rdparty::crashy::NDebugHelp",
+      "namespace": "crashy::NDebugHelp",
       "calledFunctions": [
         "DebuggerSetThreadName"
       ],
@@ -71,7 +71,7 @@
           "address": "00401b00"
         }
       ],
-      "namespace": "Fog::_3rdparty::crashy::NDebugHelp",
+      "namespace": "crashy::NDebugHelp",
       "calledFunctions": [
         "LoadLibrary"
       ],
@@ -86,7 +86,7 @@
           "address": "00401c80"
         }
       ],
-      "namespace": "Fog::_3rdparty::crashy::NDebugHelp",
+      "namespace": "crashy::NDebugHelp",
       "calledFunctions": [
         "UnloadLibrary"
       ],
@@ -101,7 +101,7 @@
           "address": "00401cb0"
         }
       ],
-      "namespace": "Fog::_3rdparty::crashy::NDebugHelp",
+      "namespace": "crashy::NDebugHelp",
       "calledFunctions": [
         "LoadSymbols",
         "__security_check_cookie",
@@ -119,7 +119,7 @@
           "address": "00401dd0"
         }
       ],
-      "namespace": "Fog::_3rdparty::crashy::NDebugHelp",
+      "namespace": "crashy::NDebugHelp",
       "calledFunctions": [
         "UnloadSymbols"
       ],
@@ -134,7 +134,7 @@
           "address": "004021d0"
         }
       ],
-      "namespace": "Fog::_3rdparty::crashy::NDebugHelp",
+      "namespace": "crashy::NDebugHelp",
       "calledFunctions": [
         "EnumerateModules",
         "LoadLibrary"
@@ -163,7 +163,7 @@
           "address": "00402280"
         }
       ],
-      "namespace": "Fog::_3rdparty::crashy::NDebugHelp",
+      "namespace": "crashy::NDebugHelp",
       "calledFunctions": [
         "SymSetSearchPath",
         "strncpy_s",
@@ -190,7 +190,7 @@
           "address": "00402370"
         }
       ],
-      "namespace": "Fog::_3rdparty::crashy::NDebugHelp",
+      "namespace": "crashy::NDebugHelp",
       "calledFunctions": [
         "SymFindFileInPathProc"
       ],
@@ -215,7 +215,7 @@
           "address": "00402380"
         }
       ],
-      "namespace": "Fog::_3rdparty::crashy::NDebugHelp",
+      "namespace": "crashy::NDebugHelp",
       "calledFunctions": [
         "SymFindFileInPath",
         "LoadLibrary",
@@ -274,7 +274,7 @@
           "address": "00402460"
         }
       ],
-      "namespace": "Fog::_3rdparty::crashy::NDebugHelp",
+      "namespace": "crashy::NDebugHelp",
       "calledFunctions": [
         "SymLoadModule64",
         "LoadLibrary",
@@ -321,7 +321,7 @@
           "address": "00402530"
         }
       ],
-      "namespace": "Fog::_3rdparty::crashy::NDebugHelp",
+      "namespace": "crashy::NDebugHelp",
       "calledFunctions": [
         "SymUnloadModule64",
         "LoadLibrary",
@@ -352,7 +352,7 @@
           "address": "004025f0"
         }
       ],
-      "namespace": "Fog::_3rdparty::crashy::NDebugHelp",
+      "namespace": "crashy::NDebugHelp",
       "calledFunctions": [
         "StackWalk64",
         "LoadLibrary",
@@ -386,7 +386,7 @@
           "address": "004026d0"
         }
       ],
-      "namespace": "Fog::_3rdparty::crashy::NDebugHelp",
+      "namespace": "crashy::NDebugHelp",
       "calledFunctions": [
         "MiniDumpThreadWrite"
       ],
@@ -408,7 +408,7 @@
           "address": "004027c0"
         }
       ],
-      "namespace": "Fog::_3rdparty::crashy::NDebugHelp",
+      "namespace": "crashy::NDebugHelp",
       "calledFunctions": [
         "MiniDumpThreadProc",
         "DebuggerSetThreadName",
@@ -432,7 +432,7 @@
           "address": "00402820"
         }
       ],
-      "namespace": "Fog::_3rdparty::crashy::NDebugHelp",
+      "namespace": "crashy::NDebugHelp",
       "calledFunctions": [
         "WriteMiniDump",
         "__security_check_cookie",
@@ -475,7 +475,7 @@
           "address": "00402980"
         }
       ],
-      "namespace": "Fog::_3rdparty::crashy::NDebugHelp",
+      "namespace": "crashy::NDebugHelp",
       "calledFunctions": [
         "Initialize"
       ],
@@ -490,7 +490,7 @@
           "address": "004029f0"
         }
       ],
-      "namespace": "Fog::_3rdparty::crashy::NDebugHelp"
+      "namespace": "crashy::NDebugHelp"
     },
     {
       "name": "IsLoaded",
@@ -501,7 +501,7 @@
           "address": "00402a80"
         }
       ],
-      "namespace": "Fog::_3rdparty::crashy::NDebugHelp",
+      "namespace": "crashy::NDebugHelp",
       "calledFunctions": [
         "IsLoaded"
       ],
@@ -519,7 +519,7 @@
           "address": "00402a90"
         }
       ],
-      "namespace": "Fog::_3rdparty::crashy::NDebugHelp",
+      "namespace": "crashy::NDebugHelp",
       "calledFunctions": [
         "GetDbgHelpModuleAddress"
       ],
@@ -547,7 +547,7 @@
           "address": "00402ae0"
         }
       ],
-      "namespace": "Fog::_3rdparty::crashy::NDebugHelp",
+      "namespace": "crashy::NDebugHelp",
       "calledFunctions": [
         "PurgeSymbols"
       ],
@@ -565,10 +565,10 @@
           "address": "00402b50"
         }
       ],
-      "namespace": "Fog::_3rdparty::crashy::NDebugHelp"
+      "namespace": "crashy::NDebugHelp"
     },
     {
-      "name": "_unwindfunclet$?PurgeSymbols@NDebugHelp@crashy@_3rdparty@Fog@@YGXXZ$0",
+      "name": "_unwindfunclet$?PurgeSymbols@NDebugHelp@crashy@@YGXXZ$0",
       "address": "006ca570",
       "lines": [
         {
@@ -579,7 +579,7 @@
       "namespace": ""
     },
     {
-      "name": "_ehhandler$?PurgeSymbols@NDebugHelp@crashy@_3rdparty@Fog@@YGXXZ",
+      "name": "_ehhandler$?PurgeSymbols@NDebugHelp@crashy@@YGXXZ",
       "address": "006ca575",
       "lines": [
         {
@@ -590,7 +590,7 @@
       "namespace": ""
     },
     {
-      "name": "_unwindfunclet$?MiniDumpThreadWrite@NDebugHelp@crashy@_3rdparty@Fog@@YGXXZ$0",
+      "name": "_unwindfunclet$?MiniDumpThreadWrite@NDebugHelp@crashy@@YGXXZ$0",
       "address": "006ca590",
       "lines": [
         {
@@ -601,7 +601,7 @@
       "namespace": ""
     },
     {
-      "name": "_ehhandler$?MiniDumpThreadWrite@NDebugHelp@crashy@_3rdparty@Fog@@YGXXZ",
+      "name": "_ehhandler$?MiniDumpThreadWrite@NDebugHelp@crashy@@YGXXZ",
       "address": "006ca595",
       "lines": [
         {
@@ -612,7 +612,7 @@
       "namespace": ""
     },
     {
-      "name": "_unwindfunclet$?EnumerateModules@NDebugHelp@crashy@_3rdparty@Fog@@YG_NPAX0@Z$0",
+      "name": "_unwindfunclet$?EnumerateModules@NDebugHelp@crashy@@YG_NPAX0@Z$0",
       "address": "006ca5b0",
       "lines": [
         {
@@ -623,7 +623,7 @@
       "namespace": ""
     },
     {
-      "name": "_ehhandler$?EnumerateModules@NDebugHelp@crashy@_3rdparty@Fog@@YG_NPAX0@Z",
+      "name": "_ehhandler$?EnumerateModules@NDebugHelp@crashy@@YG_NPAX0@Z",
       "address": "006ca5b5",
       "lines": [
         {
@@ -634,7 +634,7 @@
       "namespace": ""
     },
     {
-      "name": "_unwindfunclet$?StackWalk64@NDebugHelp@crashy@_3rdparty@Fog@@YG_NPAX00@Z$0",
+      "name": "_unwindfunclet$?StackWalk64@NDebugHelp@crashy@@YG_NPAX00@Z$0",
       "address": "006ca5d0",
       "lines": [
         {
@@ -645,7 +645,7 @@
       "namespace": ""
     },
     {
-      "name": "_ehhandler$?StackWalk64@NDebugHelp@crashy@_3rdparty@Fog@@YG_NPAX00@Z",
+      "name": "_ehhandler$?StackWalk64@NDebugHelp@crashy@@YG_NPAX00@Z",
       "address": "006ca5d5",
       "lines": [
         {
@@ -656,7 +656,7 @@
       "namespace": ""
     },
     {
-      "name": "_unwindfunclet$?SymUnloadModule64@NDebugHelp@crashy@_3rdparty@Fog@@YGIII@Z$0",
+      "name": "_unwindfunclet$?SymUnloadModule64@NDebugHelp@crashy@@YGIII@Z$0",
       "address": "006ca5f0",
       "lines": [
         {
@@ -667,7 +667,7 @@
       "namespace": ""
     },
     {
-      "name": "_ehhandler$?SymUnloadModule64@NDebugHelp@crashy@_3rdparty@Fog@@YGIII@Z",
+      "name": "_ehhandler$?SymUnloadModule64@NDebugHelp@crashy@@YGIII@Z",
       "address": "006ca5f5",
       "lines": [
         {
@@ -678,7 +678,7 @@
       "namespace": ""
     },
     {
-      "name": "_unwindfunclet$?SymLoadModule64@NDebugHelp@crashy@_3rdparty@Fog@@YG_KPAXPAD1III@Z$0",
+      "name": "_unwindfunclet$?SymLoadModule64@NDebugHelp@crashy@@YG_KPAXPAD1III@Z$0",
       "address": "006ca610",
       "lines": [
         {
@@ -689,7 +689,7 @@
       "namespace": ""
     },
     {
-      "name": "_ehhandler$?SymLoadModule64@NDebugHelp@crashy@_3rdparty@Fog@@YG_KPAXPAD1III@Z",
+      "name": "_ehhandler$?SymLoadModule64@NDebugHelp@crashy@@YG_KPAXPAD1III@Z",
       "address": "006ca615",
       "lines": [
         {
@@ -700,7 +700,7 @@
       "namespace": ""
     },
     {
-      "name": "_unwindfunclet$?SymFindFileInPath@NDebugHelp@crashy@_3rdparty@Fog@@YIHPAXHPAD10III10@Z$0",
+      "name": "_unwindfunclet$?SymFindFileInPath@NDebugHelp@crashy@@YIHPAXHPAD10III10@Z$0",
       "address": "006ca630",
       "lines": [
         {
@@ -711,7 +711,7 @@
       "namespace": ""
     },
     {
-      "name": "_ehhandler$?SymFindFileInPath@NDebugHelp@crashy@_3rdparty@Fog@@YIHPAXHPAD10III10@Z",
+      "name": "_ehhandler$?SymFindFileInPath@NDebugHelp@crashy@@YIHPAXHPAD10III10@Z",
       "address": "006ca635",
       "lines": [
         {
@@ -722,7 +722,7 @@
       "namespace": ""
     },
     {
-      "name": "_unwindfunclet$?SymSetSearchPath@NDebugHelp@crashy@_3rdparty@Fog@@YIHPAD@Z$0",
+      "name": "_unwindfunclet$?SymSetSearchPath@NDebugHelp@crashy@@YIHPAD@Z$0",
       "address": "006ca650",
       "lines": [
         {
@@ -733,7 +733,7 @@
       "namespace": ""
     },
     {
-      "name": "_ehhandler$?SymSetSearchPath@NDebugHelp@crashy@_3rdparty@Fog@@YIHPAD@Z",
+      "name": "_ehhandler$?SymSetSearchPath@NDebugHelp@crashy@@YIHPAD@Z",
       "address": "006ca655",
       "lines": [
         {

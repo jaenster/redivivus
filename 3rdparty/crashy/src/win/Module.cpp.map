@@ -27,7 +27,7 @@
           "address": "004046e0"
         }
       ],
-      "namespace": "Fog::_3rdparty::crashy::internal"
+      "namespace": "crashy::internal"
     },
     {
       "name": "CheckPE32",
@@ -38,7 +38,7 @@
           "address": "00404730"
         }
       ],
-      "namespace": "Fog::_3rdparty::crashy",
+      "namespace": "crashy",
       "calledFunctions": [
         "CheckPE32"
       ],
@@ -62,7 +62,7 @@
           "address": "00404760"
         }
       ],
-      "namespace": "Fog::_3rdparty::crashy"
+      "namespace": "crashy"
     },
     {
       "name": "CheckNtHeaders",
@@ -73,7 +73,7 @@
           "address": "00404780"
         }
       ],
-      "namespace": "Fog::_3rdparty::crashy"
+      "namespace": "crashy"
     },
     {
       "name": "GetDebugDirectoryRVA",
@@ -84,7 +84,7 @@
           "address": "004047d0"
         }
       ],
-      "namespace": "Fog::_3rdparty::crashy",
+      "namespace": "crashy",
       "calledFunctions": [
         "GetDebugDirectoryRVA"
       ],
@@ -140,7 +140,7 @@
           "address": "00404860"
         }
       ],
-      "namespace": "Fog::_3rdparty::crashy"
+      "namespace": "crashy"
     },
     {
       "name": "CopySignature",
@@ -151,7 +151,7 @@
           "address": "00404890"
         }
       ],
-      "namespace": "Fog::_3rdparty::crashy"
+      "namespace": "crashy"
     },
     {
       "name": "GetDebugInfo",
@@ -162,7 +162,7 @@
           "address": "004048c0"
         }
       ],
-      "namespace": "Fog::_3rdparty::crashy",
+      "namespace": "crashy",
       "calledFunctions": [
         "GetDebugInfo",
         "ExtractDebugInfo<CV_INFO_PDB20>",
@@ -198,7 +198,7 @@
           "address": "00404900"
         }
       ],
-      "namespace": "Fog::_3rdparty::crashy",
+      "namespace": "crashy",
       "calledFunctions": [
         "GetFirstDebugInfo",
         "ExtractDebugInfo<CV_INFO_PDB20>",
@@ -239,7 +239,7 @@
           "address": "004049a0"
         }
       ],
-      "namespace": "Fog::_3rdparty::crashy",
+      "namespace": "crashy",
       "calledFunctions": [
         "GetModuleDebugInfo",
         "CheckPE32",
@@ -272,7 +272,7 @@
           "address": "00404ab0"
         }
       ],
-      "namespace": "Fog::_3rdparty::crashy::DEBUG_ModuleImage",
+      "namespace": "crashy::DEBUG_ModuleImage",
       "calledFunctions": [
         "DEBUG_AddModuleToList",
         "strrchr",
@@ -313,7 +313,7 @@
           "address": "00404e60"
         }
       ],
-      "namespace": "Fog::_3rdparty::crashy",
+      "namespace": "crashy",
       "calledFunctions": [
         "EnumModuleDebugInfo_Undocumented",
         "DEBUG_AddModuleToList"
@@ -338,7 +338,7 @@
           "address": "00404f40"
         }
       ],
-      "namespace": "Fog::_3rdparty::crashy",
+      "namespace": "crashy",
       "calledFunctions": [
         "GetDebugDirectoryDetails<_IMAGE_OPTIONAL_HEADER64*>"
       ],
@@ -375,7 +375,7 @@
           "address": "00404f60"
         }
       ],
-      "namespace": "Fog::_3rdparty::crashy",
+      "namespace": "crashy",
       "calledFunctions": [
         "GetDebugDirectoryDetails<_IMAGE_OPTIONAL_HEADER*>"
       ],
@@ -412,7 +412,7 @@
           "address": "00404f80"
         }
       ],
-      "namespace": "Fog::_3rdparty::crashy",
+      "namespace": "crashy",
       "calledFunctions": [
         "ExtractDebugInfo<CV_INFO_PDB20>",
         "strncpy_s"
@@ -443,7 +443,7 @@
           "address": "00404ff0"
         }
       ],
-      "namespace": "Fog::_3rdparty::crashy",
+      "namespace": "crashy",
       "calledFunctions": [
         "ExtractDebugInfo<CV_INFO_PDB70>",
         "strncpy_s"

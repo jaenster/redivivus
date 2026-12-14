@@ -6,7 +6,7 @@
 // GUID's constructor and Zero, which the tree builds as free functions in a namespace named after
 // the class (the original's GUID class is not reconstructed). The two are told apart by order only.
 
-namespace Fog { namespace _3rdparty { namespace crashy { namespace GUID {
+namespace crashy { namespace GUID {
 
 void __stdcall GUID(void * pStruct) {
     *(uint32_t*)pStruct = 0;
@@ -24,9 +24,9 @@ void __stdcall Zero(void * pStruct) {
     *(uint32_t*)((char*)pStruct + 0xc) = 0;
 }
 
-}}}} // namespace Fog::_3rdparty::crashy::GUID
+}} // namespace crashy::GUID
 
-namespace Fog { namespace _3rdparty { namespace crashy {
+namespace crashy {
 
 int sModuleCompareProc(LPCVOID pLeft, LPCVOID pRight) {
     if (*(uint32_t*)pLeft > *(uint32_t*)pRight) {
@@ -36,7 +36,7 @@ int sModuleCompareProc(LPCVOID pLeft, LPCVOID pRight) {
     return (*(uint32_t*)pLeft < *(uint32_t*)pRight) ? -1 : 0;
 }
 
-}}} // namespace Fog::_3rdparty::crashy
+} // namespace crashy
 
 namespace Fog { namespace File {
 
@@ -50,9 +50,9 @@ void __stdcall CONTAINER_InitializeBuffer(void * pBuffer, int32_t nTypeSize, int
 }} // namespace Fog::File
 
 #if defined(_WIN32)
-namespace Fog { namespace _3rdparty { namespace crashy {
+namespace crashy {
 
-void __fastcall LogStackTrace(DWORD dwThreadId, void * pContext, fnCrashOutputLine pOutputCallback, ::Fog::_3rdparty::crashy::Report * pReport, char bIncludeThreadName, char bIncludeStackInfo, uint32_t nMaxFrames) {
+void __fastcall LogStackTrace(DWORD dwThreadId, void * pContext, fnCrashOutputLine pOutputCallback, ::crashy::Report * pReport, char bIncludeThreadName, char bIncludeStackInfo, uint32_t nMaxFrames) {
     D2CrashFrameStrc aFrames[128];
     int nFrameCountClamped = 0x7f;
     D2CrashFrameStrc* pFrame = aFrames;
@@ -78,20 +78,20 @@ void __fastcall LogStackTrace(DWORD dwThreadId, void * pContext, fnCrashOutputLi
     LogStackFrames(dwThreadId, aFrames, nFrameCount, pOutputCallback, pReport, bIncludeThreadName, bIncludeStackInfo);
 }
 
-}}} // namespace Fog::_3rdparty::crashy
+} // namespace crashy
 
 #endif
 
-namespace Fog { namespace _3rdparty { namespace crashy {
+namespace crashy {
 
 // The crash-handler entry points, thread enumeration and wide-character path functions are Windows-only: the 1.14d Mac binary hands UTF-8 paths straight to the C library and has a Mach exception server for crashes. That code is under `#if defined(_WIN32)`.
 
-}}} // namespace Fog::_3rdparty::crashy
+} // namespace crashy
 
 #if defined(_WIN32)
-namespace Fog { namespace _3rdparty { namespace crashy {
+namespace crashy {
 
-void __fastcall LogThreadRegisters(DWORD dwThreadId, fnCrashOutputLine pOutputCallback, ::Fog::_3rdparty::crashy::Report * pReport) {
+void __fastcall LogThreadRegisters(DWORD dwThreadId, fnCrashOutputLine pOutputCallback, ::crashy::Report * pReport) {
     CONTEXT sContext;
     char szLine[0x400];
     if (!GetThreadContext(dwThreadId, &sContext)) {
@@ -175,7 +175,7 @@ void __fastcall LogThreadRegisters(DWORD dwThreadId, fnCrashOutputLine pOutputCa
     }
 }
 
-void __fastcall LogAllThreads(fnCrashOutputLine pOutputCallback, ::Fog::_3rdparty::crashy::Report * pReport, DWORD dwSkipThreadId) {
+void __fastcall LogAllThreads(fnCrashOutputLine pOutputCallback, ::crashy::Report * pReport, DWORD dwSkipThreadId) {
     uint32_t dwCurrentPid;
     THREADENTRY32 threadEntry;
     memset(&threadEntry, 0, sizeof(threadEntry));
@@ -199,6 +199,6 @@ void __fastcall LogAllThreads(fnCrashOutputLine pOutputCallback, ::Fog::_3rdpart
     /* HANDLE hObject for CloseHandle */ CloseHandle(hObject);
 }
 
-}}} // namespace Fog::_3rdparty::crashy
+} // namespace crashy
 
 #endif

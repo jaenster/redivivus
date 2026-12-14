@@ -179,7 +179,7 @@ typedef _EXCEPTION_DISPOSITION (*pfnEHHandlerRoutine)(EHExceptionRecord * pExcep
 #endif
 #ifndef RECON_FPTD_fnCrashOutputLine
 #define RECON_FPTD_fnCrashOutputLine
-typedef void (__fastcall *fnCrashOutputLine)(::Fog::_3rdparty::crashy::Report * pReport, char * szString);
+typedef void (__fastcall *fnCrashOutputLine)(::crashy::Report * pReport, char * szString);
 #endif
 #ifndef RECON_FPTD_pfnCreateToolhelp32Snapshot
 #define RECON_FPTD_pfnCreateToolhelp32Snapshot

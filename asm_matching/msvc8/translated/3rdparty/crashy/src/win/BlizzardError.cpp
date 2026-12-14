@@ -4,7 +4,7 @@
 #include "3rdparty/crashy/src/win/WinUtils.h"
 
 #if defined(_WIN32)
-namespace Fog { namespace _3rdparty { namespace crashy {
+namespace crashy {
 
 uint32_t __stdcall IsDebuggerPresent() {
     BOOL bPresent = ::IsDebuggerPresent();
@@ -143,6 +143,6 @@ void __stdcall StaticInitS_mainThread() {
     dwCurrentThreadId = ::GetCurrentThreadId();
 }
 
-}}} // namespace Fog::_3rdparty::crashy
+} // namespace crashy
 
 #endif

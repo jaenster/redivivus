@@ -12,7 +12,7 @@
           "address": "004013a0"
         }
       ],
-      "namespace": "Fog::_3rdparty::crashy",
+      "namespace": "crashy",
       "calledFunctions": [
         "IsDebuggerPresent"
       ],
@@ -30,7 +30,7 @@
           "address": "004013c0"
         }
       ],
-      "namespace": "Fog::_3rdparty::crashy",
+      "namespace": "crashy",
       "calledFunctions": [
         "TerminateProcess"
       ],
@@ -54,7 +54,7 @@
           "address": "004013d0"
         }
       ],
-      "namespace": "Fog::_3rdparty::crashy",
+      "namespace": "crashy",
       "calledFunctions": [
         "GetThreadCount",
         "memset",
@@ -74,7 +74,7 @@
           "address": "00401480"
         }
       ],
-      "namespace": "Fog::_3rdparty::crashy",
+      "namespace": "crashy",
       "calledFunctions": [
         "GetStackAddresses"
       ],
@@ -107,7 +107,7 @@
           "address": "00401540"
         }
       ],
-      "namespace": "Fog::_3rdparty::crashy",
+      "namespace": "crashy",
       "calledFunctions": [
         "GetThreadStackInfo",
         "GetStackAddresses",
@@ -146,7 +146,7 @@
           "address": "00401640"
         }
       ],
-      "namespace": "Fog::_3rdparty::crashy",
+      "namespace": "crashy",
       "calledFunctions": [
         "GetThreadName",
         "strncpy_s"
@@ -175,7 +175,7 @@
           "address": "00401680"
         }
       ],
-      "namespace": "Fog::_3rdparty::crashy",
+      "namespace": "crashy",
       "calledFunctions": [
         "GetMainThreadId"
       ],
@@ -186,7 +186,7 @@
       "name": "GetCurrentThreadId",
       "address": "00401690",
       "lines": [],
-      "namespace": "Fog::_3rdparty::crashy"
+      "namespace": "crashy"
     },
     {
       "name": "StaticInitS_mainThread",
@@ -197,7 +197,7 @@
           "address": "006ca6f0"
         }
       ],
-      "namespace": "Fog::_3rdparty::crashy",
+      "namespace": "crashy",
       "calledFunctions": [
         "StaticInitS_mainThread"
       ],

@@ -3,7 +3,7 @@
 
 #include "3rdparty/crashy/src/win/WinUtils.h"
 
-namespace Fog::_3rdparty::crashy::internal {
+namespace crashy::internal {
 
 static size_t strlcpy(char * szDest, char * szSrc, int32_t nDestSize);
 
@@ -94,12 +94,12 @@ bool PathAppend(char * szPath) {
     return strlcpy(szPath, "BlizzardError", 0x400) < 0x400;
 }
 
-} // namespace Fog::_3rdparty::crashy::internal
+} // namespace crashy::internal
 
 // 00404100 is not a crashy function: it is the copy of <wchar.h>'s inline C++ overload
 // wcsrchr(wchar_t *, wchar_t) that the code generator keeps. MakeDirRecursive expands it.
 
-namespace Fog::_3rdparty::crashy::internal {
+namespace crashy::internal {
 
 static size_t strlcpy(char * szDest, char * szSrc, int32_t nDestSize) {
     char* pSrcScan = szSrc;
@@ -149,4 +149,4 @@ size_t __stdcall strlcat(char * szDest, int32_t nDestSize, char * szSrc) {
     return nDestLen + (pSrcCur - szSrc);
 }
 
-} // namespace Fog::_3rdparty::crashy::internal
+} // namespace crashy::internal

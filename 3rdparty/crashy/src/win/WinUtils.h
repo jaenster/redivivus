@@ -216,7 +216,7 @@ typedef _EXCEPTION_DISPOSITION (*pfnEHHandlerRoutine)(EHExceptionRecord * pExcep
 #endif
 #ifndef RECON_FPTD_fnCrashOutputLine
 #define RECON_FPTD_fnCrashOutputLine
-typedef void (__fastcall *fnCrashOutputLine)(::Fog::_3rdparty::crashy::Report * pReport, char * szString);
+typedef void (__fastcall *fnCrashOutputLine)(::crashy::Report * pReport, char * szString);
 #endif
 #ifndef RECON_FPTD_pfnCreateToolhelp32Snapshot
 #define RECON_FPTD_pfnCreateToolhelp32Snapshot
@@ -338,7 +338,7 @@ typedef void (__fastcall *CONTAINER_TypeInitialValue)(void * pBuffer);
 #endif
 #ifndef RECON_FPTD_fnCrashOutputLine
 #define RECON_FPTD_fnCrashOutputLine
-typedef void (__fastcall *fnCrashOutputLine)(::Fog::_3rdparty::crashy::Report * pReport, char * szString);
+typedef void (__fastcall *fnCrashOutputLine)(::crashy::Report * pReport, char * szString);
 #endif
 #ifndef RECON_FPTD_pfnFogExceptionFilter
 #define RECON_FPTD_pfnFogExceptionFilter
@@ -385,7 +385,7 @@ typedef HRESULT (__stdcall *pfnSHGetKnownFolderPath)(GUID * rfid, DWORD dwFlags,
 #endif
 
 
-namespace Fog::_3rdparty::crashy::internal {
+namespace crashy::internal {
 size_t __stdcall strlcat(char * szDest, int32_t nDestSize, char * szSrc);
 bool __stdcall FileBasename(char * szDest, char * szSrcPath, uint32_t nDestSize);
 bool __stdcall FileCopy(LPCSTR szSrcPath, LPCSTR szDestPath);
@@ -418,13 +418,13 @@ inline char * GetPathLeaf(char * szPath) {
 
     return pSeparator ? pSeparator + 1 : szPath;
 }
-} // namespace Fog::_3rdparty::crashy::internal
+} // namespace crashy::internal
 #if defined(_WIN32)
-namespace Fog::_3rdparty::crashy {
+namespace crashy {
 int __stdcall StackTrace(CONTEXT * pContext, DWORD dwThreadId, struct D2CrashFrameStrc * pFrameArray, uint32_t nSkipFrames);
 char __stdcall GetThreadStackInfo(int * pStackSize, DWORD dwThreadId, LPCVOID * pnStackTop, LPCVOID * ppEsp);
 bool GetThreadContext(uint32_t dwThreadId, LPCONTEXT pContext);
-} // namespace Fog::_3rdparty::crashy
+} // namespace crashy
 #endif
 
 // The module walk.
@@ -445,9 +445,9 @@ typedef DWORD (__stdcall *pfnGetModuleBaseNameW)(HANDLE hProcess, void * hModule
 extern HMODULE gaEnumProcessModuleHandles[1024];
 #endif
 
-namespace Fog::_3rdparty::crashy {
+namespace crashy {
 // Adds one loaded module to a walker's table (00404ab0). Only crashy's own /LTCG code calls it, so
 // VC8 picks its convention: the image base in ECX, the other three on the stack, ret 0xc.
 // codegen-chosen: __stdcall with the table before the image base, the declaration that link turns into it
 bool __stdcall ExecuteEnumCallback(int * pModuleList, short * pModuleBase, LPCWSTR szModulePath, int32_t nPathLength);
-} // namespace Fog::_3rdparty::crashy
+} // namespace crashy

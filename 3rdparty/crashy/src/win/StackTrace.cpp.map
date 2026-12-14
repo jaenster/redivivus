@@ -12,7 +12,7 @@
           "address": "00405060"
         }
       ],
-      "namespace": "Fog::_3rdparty::crashy",
+      "namespace": "crashy",
       "calledFunctions": [
         "StackTrace",
         "GetThreadStackInfo",

@@ -15,7 +15,7 @@
 #include <cstddef>
 #include "Source/D2Headers/d2_platform.h"
 
-namespace Fog { namespace _3rdparty { namespace crashy {
+namespace crashy {
 extern uint32_t dwCurrentThreadId;
-}}} // namespace Fog::_3rdparty::crashy
+} // namespace crashy
 

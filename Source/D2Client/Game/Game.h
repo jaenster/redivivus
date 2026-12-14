@@ -123,9 +123,9 @@ extern D2ClientGameDataStrc gClientGameData;
 
 // Declared here, where it stood before it moved to crashy: two D2Client units (DrawWaypoint,
 // TextDrawCashDisplay) break VC8 register ties by the declaration count and match only with it.
-namespace Fog::_3rdparty::crashy::NDebugHelp {
+namespace crashy::NDebugHelp {
 uint32_t __stdcall IsLoaded();
-} // namespace Fog::_3rdparty::crashy::NDebugHelp
+} // namespace crashy::NDebugHelp
 
 namespace D2Client::GAME::Game {
 

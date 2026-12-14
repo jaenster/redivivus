@@ -12,7 +12,7 @@
           "address": "00403fa0"
         }
       ],
-      "namespace": "Fog::_3rdparty::crashy::internal",
+      "namespace": "crashy::internal",
       "calledFunctions": [
         "FileDirname",
         "strrchr",
@@ -46,7 +46,7 @@
           "address": "00404010"
         }
       ],
-      "namespace": "Fog::_3rdparty::crashy::internal",
+      "namespace": "crashy::internal",
       "calledFunctions": [
         "FileBasename",
         "strrchr"
@@ -79,7 +79,7 @@
           "address": "004040b0"
         }
       ],
-      "namespace": "Fog::_3rdparty::crashy::internal",
+      "namespace": "crashy::internal",
       "calledFunctions": [
         "PathAppend",
         "strlcpy"
@@ -129,7 +129,7 @@
           "address": "00404110"
         }
       ],
-      "namespace": "Fog::_3rdparty::crashy::internal",
+      "namespace": "crashy::internal",
       "calledFunctions": [
         "strlcpy"
       ],
@@ -161,7 +161,7 @@
           "address": "00404150"
         }
       ],
-      "namespace": "Fog::_3rdparty::crashy::internal",
+      "namespace": "crashy::internal",
       "calledFunctions": [
         "strlcat"
       ],

@@ -90,7 +90,7 @@ static _RTL_CRITICAL_SECTION & lpStackTraceLockEnter = gDbgHelpCritSect;
 
 #include "3rdparty/crashy/src/win/DbgHelpLock.h"
 
-namespace Fog { namespace _3rdparty { namespace crashy { namespace NDebugHelp {
+namespace crashy { namespace NDebugHelp {
 
 static uint8_t __stdcall StackTraceStackRegion(LPCVOID * ppStackBase, LPCVOID pAddress, LPCVOID * ppStackTop) {
     _MEMORY_BASIC_INFORMATION mbi;
@@ -164,7 +164,7 @@ static char __stdcall StackTraceThreadStack(int * pStackSize, DWORD dwThreadId, 
 
 // dbghelp loaded and its symbol handler initialised, loading and initialising as needed.
 D2_FORCEINLINE bool StackTraceSymbolsReady() {
-    if (!Debug::hDbgHelpDll && !LoadLibrary()) {
+    if (!Fog::Debug::hDbgHelpDll && !LoadLibrary()) {
       return false;
     }
     if (!bDebugSymbolsInitialized && !LoadSymbols()) {
@@ -249,9 +249,9 @@ static __declspec(noinline) bool __stdcall GetAddressFileAndLine(uintptr_t dwQue
     return false;
 }
 
-}}}} // namespace Fog::_3rdparty::crashy::NDebugHelp
+}} // namespace crashy::NDebugHelp
 
-namespace Fog { namespace _3rdparty { namespace crashy {
+namespace crashy {
 static __declspec(noinline) bool __stdcall GetSymbol(uintptr_t nAddress, D2FogAddressInfoStrc * pOutput) {
     char szPath[0x100];
     uintptr_t nModuleBase;
@@ -299,7 +299,7 @@ static __declspec(noinline) void __fastcall FormatFunctionInfo(D2CrashFrameStrc 
     }
 }
 
-void __fastcall LogStackFrames(DWORD dwThreadId, D2CrashFrameStrc * aFrameAddrs, int32_t nNumFrames, fnCrashOutputLine pOutputCallback, ::Fog::_3rdparty::crashy::Report * pReport, char bIncludeThreadName, char bIncludeStackInfo) {
+void __fastcall LogStackFrames(DWORD dwThreadId, D2CrashFrameStrc * aFrameAddrs, int32_t nNumFrames, fnCrashOutputLine pOutputCallback, ::crashy::Report * pReport, char bIncludeThreadName, char bIncludeStackInfo) {
     char szThreadName[0x80];
     char szLine[0x400];
     if (bIncludeStackInfo) {
@@ -342,5 +342,5 @@ void __fastcall LogStackFrames(DWORD dwThreadId, D2CrashFrameStrc * aFrameAddrs,
       (*pOutputCallback)(pReport, szLine);
     }
 }
-}}} // namespace Fog::_3rdparty::crashy
+} // namespace crashy
 #endif

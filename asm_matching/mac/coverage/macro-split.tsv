@@ -429,7 +429,7 @@ Source/Fog/Src/ErrorManager.cpp	53	CARBON	Win: _RTL_CRITICAL_SECTION field initi
 Source/Fog/Src/ErrorManager.cpp	132	NOTWIN	Win: GetParentProcessId via CreateToolhelp32Snapshot/Process32First/Next (ToolHelp)
 Source/Fog/Src/ErrorManager.cpp	156	NOTWIN	Win: OpenProcess, GetModuleFileNameExA (process module query)
 Source/Fog/Src/ErrorManager.cpp	171	NOTWIN	Win: WriteCrashReportProcessInfo: AllocateAndInitializeSid, CheckTokenMembership, parent process (crash report)
-Source/Fog/Src/ErrorManager.cpp	277	MIXED	split: CRASHY_* prototypes CARBON; gaMacLanguageNames + portable WriteCrashReportProcessInfo NOTWIN (!defined(_WIN32)). Mac: CRASHY_* decls (Mac crash lib) + portable WriteCrashReportProcessInfo via _3rdparty::crashy::Printf
+Source/Fog/Src/ErrorManager.cpp	277	MIXED	split: CRASHY_* prototypes CARBON; gaMacLanguageNames + portable WriteCrashReportProcessInfo NOTWIN (!defined(_WIN32)). Mac: CRASHY_* decls (Mac crash lib) + portable WriteCrashReportProcessInfo via crashy::Printf
 Source/Fog/Src/ErrorManager.cpp	347	NOTWIN	Win: InitializeSystemInfo: GetVersionExA, GlobalMemoryStatus(Ex), GetSystemInfo (OS/version queries)
 Source/Fog/Src/ErrorManager.cpp	540	CARBON	Win: OutputDebugStringIfCapsLock: GetAsyncKeyState, OutputDebugStringA (in Win32Mac and Win32Posix); absent from Mac bin
 Source/Fog/Src/ErrorManager.cpp	569	NOTWIN	Win: Fog exception filter DumpLog: CRASH_DumpRegisters, CRASH_EnumerateThreads, CRASH_FormatStackTrace, CrashDumpWriterThread

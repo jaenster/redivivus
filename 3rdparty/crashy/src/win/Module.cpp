@@ -5,13 +5,13 @@
 
 HMODULE gaEnumProcessModuleHandles[1024] = {}; D2_GLOBAL_GUARD(gaEnumProcessModuleHandles, "gaEnumProcessModuleHandles");
 
-namespace Fog::_3rdparty::crashy {
+namespace crashy {
 
 static uint8_t ExtractDebugInfo(CV_INFO_PDB20 * pDebugRecord, D2FogDebugModuleEntryStrc * pModuleInfo);
 
 static uint8_t ExtractDebugInfo(CV_INFO_PDB70 * pDebugRecord, D2FogDebugModuleEntryStrc * pModuleInfo);
 
-} // namespace Fog::_3rdparty::crashy
+} // namespace crashy
 
 namespace Fog::Engine::Application {
 
@@ -22,7 +22,7 @@ namespace Fog::Engine::Application {
 // 004046d0 is not a crashy function: it is the copy of winnt.h's inline NtCurrentTeb that the
 // code generator keeps. EnumModuleDebugInfo_Undocumented expands it.
 
-namespace Fog::_3rdparty::crashy {
+namespace crashy {
 
 static uint32_t CheckPE32(short * nMagic) {
     if (*nMagic == 0x10b) {
@@ -32,10 +32,10 @@ static uint32_t CheckPE32(short * nMagic) {
     return *nMagic == 0x20b ? 0x2 : 0;
 }
 
-} // namespace Fog::_3rdparty::crashy
+} // namespace crashy
 
 #if defined(_WIN32)
-namespace Fog::_3rdparty::crashy {
+namespace crashy {
 
 // Whether pDosHeader is readable and carries the MZ signature. GetModuleDebugInfo expands it;
 // 00404760 is the copy the code generator keeps.
@@ -108,7 +108,7 @@ static bool GetDebugDirectoryRVA(short * pOptHeader, int * pnRVA, uint32_t * pnS
     return pHeader32->NumberOfRvaAndSizes > 6 && DEBUG_ReadDebugDirectoryEntry(&pHeader32->DataDirectory[IMAGE_DIRECTORY_ENTRY_DEBUG], (uint32_t*)pnRVA, pnSize);
 }
 
-} // namespace Fog::_3rdparty::crashy
+} // namespace crashy
 
 #endif
 
@@ -121,7 +121,7 @@ bool __stdcall DEBUG_IsValidDebugDirectorySize(uint32_t nDirSize) {
 } // namespace Fog::Engine::Application
 
 #if defined(_WIN32)
-namespace Fog::_3rdparty::crashy {
+namespace crashy {
 
 // An NB10 record's signature into pModuleInfo (EAX), with no GUID. Nothing in 1.14d calls it.
 void CopySignature(D2FogDebugModuleEntryStrc * pModuleInfo, CV_INFO_PDB20 * pDebugRecord) {
@@ -134,11 +134,11 @@ void CopySignature(D2FogDebugModuleEntryStrc * pModuleInfo, CV_INFO_PDB70 * pDeb
     pModuleInfo->guidPdb = pDebugRecord->Signature;
 }
 
-} // namespace Fog::_3rdparty::crashy
+} // namespace crashy
 
 #endif
 
-namespace Fog::_3rdparty::crashy {
+namespace crashy {
 
 uint8_t __fastcall GetDebugInfo(uint32_t nDataSize, uint32_t * pDebugData, D2FogDebugModuleEntryStrc * pModuleInfoOut) {
     uint8_t bVar1;
@@ -191,10 +191,10 @@ static uint8_t __stdcall GetFirstDebugInfo(uint32_t nCount, uint8_t * nBaseAddre
     return 0;
 }
 
-} // namespace Fog::_3rdparty::crashy
+} // namespace crashy
 
 #if defined(_WIN32)
-namespace Fog::_3rdparty::crashy {
+namespace crashy {
 
 static uint8_t __stdcall GetModuleDebugInfo(D2FogDebugModuleEntryStrc * ppModuleBase, short * pModuleBase) {
     ppModuleBase->pImageBase = pModuleBase;
@@ -312,11 +312,11 @@ bool __stdcall ExecuteEnumCallback(int * pModuleList, short * pModuleBase, LPCWS
     return true;
 }
 
-} // namespace Fog::_3rdparty::crashy
+} // namespace crashy
 
 #endif
 
-namespace Fog::_3rdparty::crashy {
+namespace crashy {
 
 // The loader structures EnumModuleDebugInfo_Undocumented walks, declared up to the last field it reads.
 // The VC8 Platform SDK's winternl.h hides every one of these fields behind Reserved arrays.
@@ -326,10 +326,10 @@ struct D2LdrUnicodeStringStrc {
     LPCWSTR wszBuffer;
 };
 
-} // namespace Fog::_3rdparty::crashy
+} // namespace crashy
 
 #if defined(_WIN32)
-namespace Fog::_3rdparty::crashy {
+namespace crashy {
 
 // LDR_DATA_TABLE_ENTRY seen from its InMemoryOrderLinks member, which is what the list links point at.
 struct D2LdrMemOrderEntryStrc {
@@ -405,11 +405,11 @@ void __stdcall GetDebugDirectoryDetails(uint32_t dwParam, uint32_t * pnRVA, uint
     }
 }
 
-} // namespace Fog::_3rdparty::crashy
+} // namespace crashy
 
 #endif
 
-namespace Fog::_3rdparty::crashy {
+namespace crashy {
 
 void __stdcall GetDebugDirectoryDetails(uint32_t dwUnused, uint32_t * pnRVA, uint32_t * pnSize, IMAGE_OPTIONAL_HEADER32 * pOptHeader) {
     if (pOptHeader->NumberOfRvaAndSizes > 6) {
@@ -419,10 +419,10 @@ void __stdcall GetDebugDirectoryDetails(uint32_t dwUnused, uint32_t * pnRVA, uin
     }
 }
 
-} // namespace Fog::_3rdparty::crashy
+} // namespace crashy
 
 #if defined(_WIN32)
-namespace Fog::_3rdparty::crashy {
+namespace crashy {
 
 static uint8_t ExtractDebugInfo(CV_INFO_PDB20 * pDebugRecord, D2FogDebugModuleEntryStrc * pModuleInfo) {
     BOOL bIsBadPtr = IsBadReadPtr(pDebugRecord, 0x14);
@@ -456,6 +456,6 @@ static uint8_t ExtractDebugInfo(CV_INFO_PDB70 * pDebugRecord, D2FogDebugModuleEn
     return 1;
 }
 
-} // namespace Fog::_3rdparty::crashy
+} // namespace crashy
 
 #endif

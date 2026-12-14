@@ -4,7 +4,7 @@
 #include "3rdparty/crashy/src/win/WinUtils.h"
 
 #if defined(_WIN32)
-namespace Fog::_3rdparty::crashy {
+namespace crashy {
 static bool EnumModuleDebugInfo_TH32(int * pModuleList);
 
 namespace {
@@ -45,7 +45,7 @@ static void FormatModuleDebugInfo(char * szText, D2FogDebugModuleEntryStrc * pMo
     __snprintf_s(szText, 0x400, -1, "DBG-MODULE<%p %08x \"%s\" \"%s\" %u %s %u %u%s>", pModule->pImageBase, pModule->nImageSize, pModule->szModuleName, pModule->szImagePath, pModule->dwPdbSignature, szGuidStr, pModule->dwPdbAge, pModule->dwImageTimeDateStamp, szTimeStampSuffix);
 }
 
-void __fastcall LogModules(fnCrashOutputLine pOutputCallback, ::Fog::_3rdparty::crashy::Report * pReport) {
+void __fastcall LogModules(fnCrashOutputLine pOutputCallback, ::crashy::Report * pReport) {
     EnumModuleData sModuleTable;
     char szLine[1024];
     sModuleTable.nCount = 0;
@@ -157,5 +157,5 @@ bool __stdcall EnumerateModules(int * pModuleList) {
 
     return bVar1;
 }
-} // namespace Fog::_3rdparty::crashy
+} // namespace crashy
 #endif

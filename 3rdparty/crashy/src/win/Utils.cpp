@@ -3,7 +3,7 @@
 
 #include "3rdparty/crashy/src/win/WinUtils.h"
 
-namespace Fog::_3rdparty::crashy::internal {
+namespace crashy::internal {
 
 // snprintf on a va_list: formats into szDest (EDI) of nDestSize (ESI) bytes and always terminates. Nothing in 1.14d calls it.
 int vsnprintf(char * szDest, int32_t nDestSize, char * szFormat, va_list args) {
@@ -21,10 +21,10 @@ int snprintf(char * szDest, int32_t nDestSize, char * szFormat, ...) {
     return nWritten;
 }
 
-} // namespace Fog::_3rdparty::crashy::internal
+} // namespace crashy::internal
 
 #if defined(_WIN32)
-namespace Fog::_3rdparty::crashy::internal {
+namespace crashy::internal {
 
 bool __fastcall LaunchApplication(LPCSTR lpApplicationName, LPCSTR szCommandLine) {
     int nConverted;
@@ -56,12 +56,12 @@ bool __fastcall LaunchApplication(LPCSTR lpApplicationName, LPCSTR szCommandLine
     return false;
 }
 
-} // namespace Fog::_3rdparty::crashy::internal
+} // namespace crashy::internal
 
 #endif
 
 #if !defined(_WIN32)
-namespace Fog::_3rdparty::crashy::internal {
+namespace crashy::internal {
 
 // 1.14d mac: 00008850
 // UTF-8 paths go straight to stat; there is no wide-character conversion.
@@ -70,12 +70,12 @@ bool __stdcall FileExists(LPCSTR lpMultiByteStr) {
     return stat(lpMultiByteStr, &tStat) != -1;
 }
 
-} // namespace Fog::_3rdparty::crashy::internal
+} // namespace crashy::internal
 
 #endif
 
 #if defined(_WIN32)
-namespace Fog::_3rdparty::crashy::internal {
+namespace crashy::internal {
 
 bool __stdcall FileExists(LPCSTR lpMultiByteStr) {
     _WIN32_FIND_DATAW findData;
@@ -189,6 +189,6 @@ bool __stdcall MakeDir(LPCSTR szPathName) {
     return bCreated;
 }
 
-} // namespace Fog::_3rdparty::crashy::internal
+} // namespace crashy::internal
 
 #endif

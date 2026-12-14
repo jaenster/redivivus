@@ -12,7 +12,7 @@
           "address": "00402b60"
         }
       ],
-      "namespace": "Fog::_3rdparty::crashy::StackFrame",
+      "namespace": "crashy::StackFrame",
       "calledFunctions": [
         "Constructor"
       ],

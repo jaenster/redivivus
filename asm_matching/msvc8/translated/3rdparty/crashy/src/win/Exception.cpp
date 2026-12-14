@@ -8,7 +8,7 @@ pfnFogExceptionFilter gpCurrentExceptionFilter = (pfnFogExceptionFilter)0; D2_GL
 void * gpCurrentExceptionContext = 0; D2_GLOBAL_GUARD(gpCurrentExceptionContext, "gpCurrentExceptionContext");
 
 #if defined(_WIN32)
-namespace Fog { namespace _3rdparty { namespace crashy {
+namespace crashy {
 
 static void GetExceptionNameWin32(char * szText, DWORD dwExceptionCode) {
     DWORD nMsgLen;
@@ -137,11 +137,11 @@ LONG __stdcall CrashyExceptionFilter(_EXCEPTION_POINTERS * pExceptionPointers) {
     return nFilterResult != 1 ? 0x1U : 0xffffffff;
 }
 
-}}} // namespace Fog::_3rdparty::crashy
+} // namespace crashy
 
 #endif
 
-namespace Fog { namespace _3rdparty { namespace crashy {
+namespace crashy {
 
 // Empty in 1.14d (a bare RET); the signature is the one the tree had for it. Inside crashy the Win32
 // RaiseException is ::RaiseException.
@@ -149,10 +149,10 @@ void __fastcall RaiseException(uint32_t dwThreadId, HANDLE hThread) {
 
 }
 
-}}} // namespace Fog::_3rdparty::crashy
+} // namespace crashy
 
 #if defined(_WIN32)
-namespace Fog { namespace _3rdparty { namespace crashy {
+namespace crashy {
 
 void __fastcall SetExceptionHandler(pfnFogExceptionFilter pfnFilter, void * pContext, uint32_t nUnused) {
     // Static local variables (originally global data)
@@ -173,6 +173,6 @@ void __fastcall SetExceptionHandler(pfnFogExceptionFilter pfnFilter, void * pCon
     }
 }
 
-}}} // namespace Fog::_3rdparty::crashy
+} // namespace crashy
 
 #endif

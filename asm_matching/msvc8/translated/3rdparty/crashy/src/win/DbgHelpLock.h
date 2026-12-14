@@ -15,7 +15,7 @@
 
 #include "3rdparty/crashy/src/win/WinUtils.h"
 
-namespace Fog { namespace _3rdparty { namespace crashy { namespace NDebugHelp {
+namespace crashy { namespace NDebugHelp {
 
 // Holds the dbghelp critical section for its scope. Every dbghelp wrapper takes it on entry and
 // releases it on each return; the C++ EH frame and unwind entry of each holder are its destructor.
@@ -28,4 +28,4 @@ class CDbgHelpLock {
     ~CDbgHelpLock() { LeaveCriticalSection(&gDbgHelpCritSect); }
 };
 
-}}}} // namespace Fog::_3rdparty::crashy::NDebugHelp
+}} // namespace crashy::NDebugHelp
