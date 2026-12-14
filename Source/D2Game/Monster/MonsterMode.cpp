@@ -2011,4 +2011,35 @@ BOOL __fastcall MonmodeUpdateKnockback(::SGAMEDATA * pGame, D2UnitStrc * pUnit) 
     return 1;
 }
 
+// 1.14d mac: 001dd10c
+BOOL __fastcall UpdateSkillCastAnimation(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+    uint32_t bAtEndOfFrame = D2Common::Units::IsAtEndOfFrameCycle(pUnit);
+    if (bAtEndOfFrame) {
+      EndOfFrameAiDispatch(pGame, pUnit);
+      return 2;
+    }
+
+    D2SkillStrc* pSkill = D2Common::Units::GetCurrentSkill(pUnit);
+    uint32_t dwSkillFlags = D2Common::Skills::GetFlags(pSkill);
+    BOOL bShouldSpawnSkill = 1;
+    if (dwSkillFlags & 1) {
+      int32_t nMoveStatus;
+      UNIT::SUnit::GetTarget(pGame, pUnit);
+      nMoveStatus = UNIT::SUnit::ProcessUnitMovement(pGame, pUnit);
+      if (nMoveStatus == 2) {
+        D2Common::Skills::SetFlags(pSkill, dwSkillFlags | 2);
+        SKILLS::SkillsServer::PeriodicSkillSpawnAndTimer(pGame, pUnit);
+        bShouldSpawnSkill = 0;
+      }
+    }
+
+    int32_t byCurrentActionFrame = pUnit->nActionFrame;
+    if (byCurrentActionFrame == 4 || bShouldSpawnSkill && !D2Common::Units::CheckFlags(pUnit, UNITFLAG_SKSRVDOFUNC) && (byCurrentActionFrame == 1 || byCurrentActionFrame == 2)) {
+      SKILLS::SkillsServer::PeriodicSkillSpawnAndTimer(pGame, pUnit);
+    }
+
+    D2Common::Units::AdvanceAnimFrame(pUnit);
+    return 1;
+}
+
 } // namespace D2Game::GAME::Event::Dispatch::Monster

@@ -698,7 +698,6 @@ set(D2_MODULE_D2Game_UNITS
     Source/D2Game/Monster/Monsters.cpp  # 005a0000, 3 runs
     Source/D2Game/Player/PlayerScreen.cpp  # 005a5690, 1 run
     Source/D2Game/Monster/MonsterMode.cpp  # 005a6190, 2 runs
-    Source/D2Game/Game/Event/Dispatch/Monster.cpp  # 005a7ef0, 1 run
     Source/D2Game/Missiles/MissilesMode/SrvDoFunc.cpp  # 005a8730, 1 run
     Source/D2Game/Missiles/MissilesMode.cpp  # 005a88e0, 3 runs
     Source/D2Game/Monster/Ai/AiThink.cpp  # 005b0bd0, 1 run
