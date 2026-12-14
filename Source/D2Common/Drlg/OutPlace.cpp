@@ -1333,7 +1333,7 @@ static D2_INLINE void __stdcall sCalcEdgeBorderCoords(D2DrlgCoordsStrc * pOutCoo
 // Same signature as CalcEdgeBorderCoords but with mirrored X/Y logic per direction.
 // pLevelCoords = source rect, nVariant = sub-variant (0-3),
 // nDirection = direction (0-3), pOutCoords = output rect.
-// UNREFERENCED - likely dead code or cut from final build.
+// LDE3 expands it; the out-of-line copy is unreferenced in 1.14d.
 // 1.14d mac: 0015b300
 static D2_INLINE void __stdcall sCalcEdgeBorderCoordsFlipped(D2DrlgCoordsStrc * pOutCoords, D2DrlgCoordsStrc * pLevelCoords, int32_t nVariant, int32_t nDirection) {
     switch (nDirection) {
@@ -2034,7 +2034,6 @@ void __fastcall SetWildernessLevelFlags(D2DrlgLevelStrc * pLevel, int nNodeOffse
 }
 
 static void * keep_00675de0 = (0 ? (sCalcEdgeBorderCoords(*(D2DrlgCoordsStrc * *)0, *(D2DrlgCoordsStrc * *)0, *(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
-static void * keep_00675eb0 = (0 ? (sCalcEdgeBorderCoordsFlipped(*(D2DrlgCoordsStrc * *)0, *(D2DrlgCoordsStrc * *)0, *(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
 
 } // namespace D2Common::Drlg
 
