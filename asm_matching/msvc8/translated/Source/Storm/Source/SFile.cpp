@@ -414,7 +414,7 @@ void __fastcall AddRefArchiveRecord(D2ArchiveStrc * pArchive) {
 }
 
 // Takes one reference on an MPQ file record (EAX); nothing in 1.14d calls it.
-static void AddRefFileRecord(D2MPQFileStrc * pFile) {
+static inline void AddRefFileRecord(D2MPQFileStrc * pFile) {
     if (pFile) {
       pFile->nRefCount++;
     }
@@ -3847,7 +3847,7 @@ static D2StormAsyncOpStrc * __stdcall IssueRequest(D2MPQFileStrc * pMPQFile, uin
     pRequest->nBytesToRead = nChunkSize;
     pRequest->bAutoFree = bQueueImmediately;
     pRequest->pCompletion = pCompletion;
-    pMPQFile->nRefCount++;
+    AddRefFileRecord(pMPQFile);
     AddRefAudioStream(pParentStream);
 
     /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gSFileCritSect);
@@ -4971,7 +4971,7 @@ BOOL __stdcall SFileDdaBeginEx(D2MPQFileStrc * hFile, uint32_t dwBufferBytes, ui
           pAudioStreamRec->bAllocatedStream = bAllocatedStream;
           pAudioStreamRec->bIs16Bit = sWaveFormat.wBitsPerSample == 8 ? 0x80 : 0;
           pAudioStreamRec->nRefCount = 1;
-          pValidatedFile->nRefCount++;
+          AddRefFileRecord(pValidatedFile);
           lpDSB->SetCurrentPosition(0);
           pValidatedFile->bStreamActive = 1;
           LeaveCriticalSection(&gSFileCritSect);
@@ -5335,7 +5335,6 @@ void StaticFiniGSFileStreamRecordList() {
     gSFileStreamRecordList.head.pNext = 0;
 }
 
-static void * keep_00415740 = (0 ? (AddRefFileRecord(*(D2MPQFileStrc * *)0), (void *)0) : (void *)0);
 static void * keep_00417ee0 = (0 ? (Unknown7(*(uint32_t * *)0), (void *)0) : (void *)0);
 
 }}} // namespace Storm::Source::SFile
