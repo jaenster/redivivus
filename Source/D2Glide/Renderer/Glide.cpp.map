@@ -77,27 +77,6 @@
       "dh": "7bd595ba"
     },
     {
-      "name": "SetPerspectiveMode",
-      "address": "00509660",
-      "lines": [
-        {
-          "line": 1,
-          "address": "00509660"
-        }
-      ],
-      "namespace": "D2Glide::Renderer::Glide",
-      "calledFunctions": [
-        "SetPerspectiveMode"
-      ],
-      "dh": "2755333b",
-      "paramStorage": [
-        [
-          "bCompactLineSpacingMode",
-          "ECX:4"
-        ]
-      ]
-    },
-    {
       "name": "sDrawDebugChar",
       "address": "0050bba0",
       "lines": [

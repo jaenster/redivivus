@@ -675,10 +675,6 @@ BOOL __fastcall CheckCutScene() {
     return gbPlayingCutScene;
 }
 
-void __fastcall SetPerspectiveMode(uint32_t bCompactLineSpacingMode) {
-    gbGlidePerspectiveMode = bCompactLineSpacingMode;
-}
-
 }}} // namespace D2Glide::Renderer::Glide
 
 // =============================================================================

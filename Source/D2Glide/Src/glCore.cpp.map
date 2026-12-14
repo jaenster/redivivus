@@ -449,6 +449,27 @@
       "dh": "caa86a58"
     },
     {
+      "name": "SetPerspectiveMode",
+      "address": "00509660",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00509660"
+        }
+      ],
+      "namespace": "D2Glide::Renderer::Glide",
+      "calledFunctions": [
+        "SetPerspectiveMode"
+      ],
+      "dh": "2755333b",
+      "paramStorage": [
+        [
+          "bCompactLineSpacingMode",
+          "ECX:4"
+        ]
+      ]
+    },
+    {
       "name": "InitTextureMemory",
       "address": "00509670",
       "lines": [

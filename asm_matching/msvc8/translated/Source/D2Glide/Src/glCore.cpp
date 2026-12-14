@@ -491,6 +491,10 @@ BOOL __stdcall IsPerspectiveMode() {
     return gbGlidePerspectiveMode;
 }
 
+void __fastcall SetPerspectiveMode(uint32_t bCompactLineSpacingMode) {
+    gbGlidePerspectiveMode = bCompactLineSpacingMode;
+}
+
 // Per-TMU texture memory range from grTexMinAddress/grTexMaxAddress. Plain globals, not
 // function statics: only external linkage reproduces the original's register use here.
 uint32_t gnGlideTexMemBaseAddress[3] = {0}; D2_GLOBAL_GUARD(gnGlideTexMemBaseAddress, "gnGlideTexMemBaseAddress");
