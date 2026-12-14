@@ -62,8 +62,6 @@ void __fastcall localtime_s(uint8_t * pLocalTime, uint32_t * pTime);
 // six loose dwords with invented names. No callers, so the rename is local.
 int __stdcall GetThreadCount();
 bool __stdcall IsHostOnBlizzardInternalNetwork();
-LPCRITICAL_SECTION __stdcall SYSTEM_EnterCriticalSection(LPCRITICAL_SECTION lpCriticalSection);
-void __stdcall LeaveCriticalSection_System();
 void __stdcall StaticInitS_mainThread();
 void __fastcall FormatFunctionInfo(struct D2CrashFrameStrc * pAddrInfo, struct D2FogAddressInfoStrc * pSymInfo, char * szOutput);
 bool __fastcall CollectModulesCallback(struct D2FogDebugModuleEntryStrc * pSrcEntry, struct D2FogDebugModuleTableStrc * pTable);
