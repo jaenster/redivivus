@@ -505,18 +505,16 @@ void __stdcall BNGatewayAccess::Load() {
 // @sourcefile .\BNetGW.cpp
 // 1.14d mac: 0005521e
 void __stdcall BNGatewayAccess::UpdateGatewaysFromIni(char * szText) {
-    // codegen-chosen: the original's nested blocks, its line/text record and its cursor arithmetic, which set the frame and the spills
+    // codegen-chosen: the original's nested blocks and its cursor arithmetic, which set the frame and the spills
     int nGatewayIdx = 0;
     char szKeyBuf[16];
-    struct {
-      char* pLine;
-      char* szIni;
-    } sCursor;
-    sCursor.szIni = szText;
-    sCursor.pLine = 0;
-    char* pIniEnd = strlen(sCursor.szIni) + sCursor.szIni;
+    char* pLine;
+    char* szIni;
+    szIni = szText;
+    pLine = 0;
+    char* pIniEnd = strlen(szIni) + szIni;
 
-    char* pBuffer = FindSection(sCursor.szIni, "Server List Version");
+    char* pBuffer = FindSection(szIni, "Server List Version");
     if (!pBuffer) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x277);
       exit(-1);
@@ -551,7 +549,7 @@ void __stdcall BNGatewayAccess::UpdateGatewaysFromIni(char * szText) {
           bIsOverride = 0;
           bDirty = 1;
 
-          const int nSize = 2 * strlen(sCursor.szIni);
+          const int nSize = 2 * strlen(szIni);
           pBuffer = (char*)Storm::Source::SMem::SMemAlloc(nSize, ".\\BNetGW.cpp", 0x297, 0);
           sprintf(pBuffer, "%d", nIniVersion);
           pOut = pBuffer + Storm::Source::SSTR::SStrLen(pBuffer) + 1;
@@ -560,16 +558,16 @@ void __stdcall BNGatewayAccess::UpdateGatewaysFromIni(char * szText) {
           *pOut++ = '0';
           *pOut = '\0';
           pOut++;
-          char* pGatewaysSection = FindSection(sCursor.szIni, "Server Gateways");
+          char* pGatewaysSection = FindSection(szIni, "Server Gateways");
           nGatewayIdx = 1;
           sprintf(szKeyBuf, "%d", nGatewayIdx);
-          sCursor.pLine = FindKey(pGatewaysSection, szKeyBuf);
-          if (sCursor.pLine) {
+          pLine = FindKey(pGatewaysSection, szKeyBuf);
+          if (pLine) {
             while (1) {
-              int nLen = SkipToEOL(sCursor.pLine, pIniEnd) - sCursor.pLine;
-              Storm::Source::SSTR::SStrCopy(pOut, sCursor.pLine, nLen + 1);
+              int nLen = SkipToEOL(pLine, pIniEnd) - pLine;
+              Storm::Source::SSTR::SStrCopy(pOut, pLine, nLen + 1);
               szGatewayName = pOut;
-              char* pGatewaySection = FindSection(sCursor.szIni, szGatewayName);
+              char* pGatewaySection = FindSection(szIni, szGatewayName);
               if (pGatewaySection) {
                 pOut += 1;
                 pOut += nLen;
@@ -596,8 +594,8 @@ void __stdcall BNGatewayAccess::UpdateGatewaysFromIni(char * szText) {
 
               nGatewayIdx = nGatewayIdx + 1;
               sprintf(szKeyBuf, "%d", nGatewayIdx);
-              sCursor.pLine = FindKey(pGatewaysSection, szKeyBuf);
-              if (!sCursor.pLine) {
+              pLine = FindKey(pGatewaysSection, szKeyBuf);
+              if (!pLine) {
                 break;
               }
             }
