@@ -116,8 +116,9 @@ static inline GlTextureCacheNodeStrc * GlTexCachePopActiveHead(GlTextureCacheStr
     return pNode;
 }
 
-// Unlinks and returns the head of the free list, or NULL when it is empty. Unreferenced in 1.14d.
-static GlTextureCacheNodeStrc * GlTexCachePopFreeHead(GlTextureCacheStrc * pCache) {
+// Unlinks and returns the head of the free list, or NULL when it is empty.
+// 0050eab0 is the out-of-line copy, with no callers; sGlTexCacheAllocNode expands it.
+static inline GlTextureCacheNodeStrc * GlTexCachePopFreeHead(GlTextureCacheStrc * pCache) {
     GlTextureCacheNodeStrc* pNode = pCache->pFreeHead;
     if (!pNode) {
       return nullptr;
@@ -177,19 +178,8 @@ static int sGlTexCacheAllocNode(GlTextureCacheStrc * pCache) {
       return 0;
     }
 
-    GlTextureCacheNodeStrc* pNode = pCache->pFreeHead;
+    GlTextureCacheNodeStrc* pNode = GlTexCachePopFreeHead(pCache);
     if (pNode) {
-      GlTextureCacheNodeStrc* pNewFreeHead;
-      pNewFreeHead = pNode->pNext;
-      pCache->pFreeHead = pNewFreeHead;
-      if (pNewFreeHead) {
-        pNewFreeHead->pPrev = 0;
-      } else {
-        pCache->pFreeTail = 0;
-      }
-
-      pNode->pNext = 0;
-      pNode->pPrev = 0;
       if (!pCache->pActiveHead) {
         pCache->nUsedCount++;
         pCache->pActiveHead = pNode;
@@ -297,5 +287,4 @@ int __fastcall GlTexCacheEnsureCapacity(GlTextureCacheStrc * pCache) {
     return nAllocResult;
 }
 
-static void * keep_0050eab0 = (0 ? (GlTexCachePopFreeHead(*(GlTextureCacheStrc * *)0), (void *)0) : (void *)0);
 } // namespace D2Glide::glTextureCache
