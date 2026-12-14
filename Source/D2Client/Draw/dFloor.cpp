@@ -83,7 +83,7 @@ void __thiscall UpdateTileVisibilityBounds(D2DrawFloorStrc * pDrawFloor, D2DrlgT
 }
 
 // Lights every cell of an 8x8 floor light grid at full white.
-static D2_FORCEINLINE void SetFloorLightGridFullBright(D2GfxLightExStrc * pLightGrid) {
+static inline void SetFloorLightGridFullBright(D2GfxLightExStrc * pLightGrid) {
     for (int nRow = 0; nRow < 8; nRow++) {
       for (int nCol = 0; nCol < 8; nCol++) {
         pLightGrid->sLight.nIntensity = 0xff;
