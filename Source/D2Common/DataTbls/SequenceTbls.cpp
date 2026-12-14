@@ -236,4 +236,15 @@ void __stdcall AnimGetSequenceFrameInfo(D2MonSeqTxt * pSeqData, int32_t nStartFr
     }
 }
 
+// 2022.01.09 - dzik
+// 1.14d mac: 0014b258
+void __stdcall AnimGetEventFrame(D2MonSeqTxt * pSeqData, int32_t nFrameIdx, int32_t * pnEvent) {
+    if (!pSeqData) {
+      *pnEvent = 0;
+      return;
+    }
+
+    *pnEvent = pSeqData[nFrameIdx >> 8].event;
+}
+
 } // namespace D2Common::Merc

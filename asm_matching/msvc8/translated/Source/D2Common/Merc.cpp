@@ -15,17 +15,6 @@
 
 namespace D2Common { namespace Merc {
 
-// 2022.01.09 - dzik
-// 1.14d mac: 0014b258
-void __stdcall AnimGetEventFrame(D2MonSeqTxt * pSeqData, int32_t nFrameIdx, int32_t * pnEvent) {
-    if (!pSeqData) {
-      *pnEvent = 0;
-      return;
-    }
-
-    *pnEvent = pSeqData[nFrameIdx >> 8].event;
-}
-
 // The value that precedes the first base and variance pair of GenerateStatsFromSeed. The same value follows
 // each of the first two pairs, where it is the fifth element of the variance array. No code reads it.
 int gnMercRollGroupSize = 6; D2_GLOBAL_GUARD(gnMercRollGroupSize, "D2Common::Merc::gnMercRollGroupSize");

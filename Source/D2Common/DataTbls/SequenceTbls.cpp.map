@@ -198,6 +198,40 @@
           "Stack[0x1c]:4"
         ]
       ]
+    },
+    {
+      "name": "AnimGetEventFrame",
+      "address": "006634c0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006634c0"
+        }
+      ],
+      "namespace": "D2Common::Merc",
+      "calledFunctions": [
+        "AnimGetEventFrame"
+      ],
+      "usedTypes": [
+        "D2MonSeqTxt",
+        "int32_t",
+        "uint32_t"
+      ],
+      "dh": "ce9c5b1a",
+      "paramStorage": [
+        [
+          "pSeqData",
+          "Stack[0x4]:4"
+        ],
+        [
+          "nFrameIdx",
+          "Stack[0x8]:4"
+        ],
+        [
+          "pnEvent",
+          "Stack[0xc]:4"
+        ]
+      ]
     }
   ]
 }
