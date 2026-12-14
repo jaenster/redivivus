@@ -183,22 +183,20 @@ static inline float SOUNDSMP_GetDistance(float fDeltaX, float fDeltaY, float fDe
     return SOUNDSMP_SqrtF(fDeltaX * fDeltaX + fDeltaY * fDeltaY + fDeltaZ * fDeltaZ);
 }
 
-static D2_FORCEINLINE float SOUNDSMP_GetAttenuation(float fDistance) {
-    if (fDistance > 100.0) {
-      fDistance = gnSoundQuality_Low;
-    }
-    if (fDistance < 2.0f) {
-      return 0.0f;
-    }
-
-    return SOUNDSMP_Log2F(fDistance * 0.5f) * 6.0f;
-}
-
 // 1.14d mac: 002e9ee5
 void __fastcall CalcVolumeAndPan(uint32_t * pnVolume, uint32_t * pnPan, float fDeltaX, float fDeltaY, float fDeltaZ) {
     // codegen-chosen: volatile stores through the parameter slots, which the original reuses for the distance and the pan
     *(volatile float*)&fDeltaY = SOUNDSMP_GetDistance(fDeltaX, fDeltaY, fDeltaZ);
-    const float fAttenuation = SOUNDSMP_GetAttenuation(*(volatile float*)&fDeltaY);
+    float fDistance = *(volatile float*)&fDeltaY;
+    if (fDistance > 100.0) {
+      fDistance = gnSoundQuality_Low;
+    }
+    float fAttenuation;
+    if (fDistance < 2.0f) {
+      fAttenuation = 0.0f;
+    } else {
+      fAttenuation = SOUNDSMP_Log2F(fDistance * 0.5f) * 6.0f;
+    }
 
     int nVolume = (int)(255.0f / LinearToLogNoParam(10.0f, fAttenuation / 20.0f));
     nVolume = nVolume > 0 ? nVolume : 0;
