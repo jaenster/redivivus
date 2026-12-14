@@ -330,15 +330,10 @@ void sprintf(int32_t nMaxChars, uint16_t * wszDst, uint16_t * wszFmt, ...) {
       return;
     }
 
-    // codegen-chosen: the conversion character in a one-field struct, so VC8 keeps it as a 16-bit value
-    struct WideChar {
-      uint16_t wChar;
-    };
-
     uint16_t wszPercent[2];
     wszPercent[0] = L'%';
     wszPercent[1] = L'\0';
-    WideChar wSpec;
+    UnicodeChar wSpec;
 #if !defined(_WIN32) && D2_OS_LINUX
     intptr_t* pnArgCur = (intptr_t*)apVarArgs;
 #else
@@ -349,7 +344,7 @@ void sprintf(int32_t nMaxChars, uint16_t * wszDst, uint16_t * wszFmt, ...) {
       uint16_t* pNext = strstr(wszFmt, wszPercent);
       if (pNext) {
         pFmtSpecPos = pNext;
-        wSpec = *(WideChar*)&pNext[1];
+        wSpec = *(UnicodeChar*)&pNext[1];
       }
 
       while (wszFmt != pFmtSpecPos && *wszFmt != L'\0') {
