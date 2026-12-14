@@ -4,39 +4,6 @@
   "file": "Source/Fog/Source/SFile.cpp",
   "functions": [
     {
-      "name": "InitFileSystem",
-      "address": "00406870",
-      "lines": [
-        {
-          "line": 1,
-          "address": "00406870"
-        }
-      ],
-      "namespace": "Fog::Source::SFile",
-      "calledFunctions": [
-        "InitFileSystem",
-        "SFileSetBasePath",
-        "SFileEnableDirectAccess",
-        "SFileSetIoErrorMode",
-        "SFileEnableSeekOptimization",
-        "SetSystemOption"
-      ],
-      "usedTypes": [
-        "uint32_t"
-      ],
-      "dh": "2917e559",
-      "paramStorage": [
-        [
-          "bResult",
-          "ECX:4"
-        ],
-        [
-          "bSeekOptimization",
-          "EDX:4"
-        ]
-      ]
-    },
-    {
       "name": "SFileOpenFileThunk",
       "address": "004068e0",
       "lines": [
@@ -567,21 +534,6 @@
           "EDX:4"
         ]
       ]
-    },
-    {
-      "name": "GetUseDirectCommand",
-      "address": "00406d20",
-      "lines": [
-        {
-          "line": 1,
-          "address": "00406d20"
-        }
-      ],
-      "namespace": "Fog::Source::SFile",
-      "calledFunctions": [
-        "GetUseDirectCommand"
-      ],
-      "dh": "f685f9c0"
     },
     {
       "name": "sGetSaveGamePath",

@@ -14,23 +14,7 @@
 
 static double gdFogJulianDaysPerYear = 365.25; D2_STATIC_GUARD(gdFogJulianDaysPerYear, "gdFogJulianDaysPerYear");
 static double gdFogJulianDaysPerMonth = 30.6001000000000; D2_STATIC_GUARD(gdFogJulianDaysPerMonth, "gdFogJulianDaysPerMonth");
-static BOOL D2Ini_bUseDirect = 0x0; D2_STATIC_GUARD(D2Ini_bUseDirect, "D2Ini_bUseDirect");
-
 namespace Fog::Source::SFile {
-
-void __fastcall InitFileSystem(BOOL bResult, BOOL bSeekOptimization) {
-    uint32_t dwSysOptionBuf[2];
-    Storm::Source::SFile::SFileSetBasePath(".\\");
-    Storm::Source::SFile::SFileEnableDirectAccess(bResult);
-    Storm::Source::SFile::SFileSetIoErrorMode(0, nullptr);
-    Storm::Source::SFile::SFileEnableSeekOptimization(bSeekOptimization);
-    D2Ini_bUseDirect = bResult;
-    dwSysOptionBuf[0] = 0x8000;
-    Storm::Source::SSystem::SetSystemOption(2, dwSysOptionBuf, 4);
-    dwSysOptionBuf[1] = 1;
-    Storm::Source::SSystem::SetSystemOption(1, dwSysOptionBuf + 1, 4);
-    Storm::Source::SSystem::SetSystemOption(3, dwSysOptionBuf + 1, 4);
-}
 
 // 1.14d mac: 002ef50d
 int32_t __fastcall SFileOpenFileThunk(char * szFilename, D2MPQFileStrc * * ppFile) {
@@ -273,11 +257,6 @@ int __fastcall GetBlizzardAppDataPath(char * szOutPath, uint32_t nMaxLen) {
     return Storm::Source::SSTR::SStrLen(szOutPath) == Storm::Source::SSTR::SStrLen(szSupportPath);
 }
 #endif
-
-// 1.14d mac: 002ef8fd
-BOOL __stdcall GetUseDirectCommand() {
-    return D2Ini_bUseDirect;
-}
 
 #if defined(_WIN32)
 static bool sGetSaveGamePath(LPSTR szOutPath, uint32_t nMaxLen) {

@@ -32,6 +32,8 @@ static_assert(sizeof(void*) != 4 || sizeof(D2BlizzardErrorArgument) == 0x54, "D2
 typedef _EXCEPTION_DISPOSITION (*pfnEHHandlerRoutine)(EHExceptionRecord * pExceptionRecord, EHRegistrationNode * pRegistrationNode, _CONTEXT * pContext, void * pDispatcherContext);
 #endif
 
+static BOOL D2Ini_bUseDirect = 0x0; D2_STATIC_GUARD(D2Ini_bUseDirect, "D2Ini_bUseDirect");
+
 static char * gaErrorTypeNames[12] = {
     (char*)"No Error",
     (char*)"Unknown Error",
@@ -84,6 +86,31 @@ void __fastcall Unknown3(uint32_t dwThreadId, HANDLE hThread) {
 void __fastcall Unknown4(uint32_t dwThreadId, HANDLE hThread) {
 
 }
+
+} // namespace Fog::Src::ErrorManager
+namespace Fog::Source::SFile {
+
+void __fastcall InitFileSystem(BOOL bResult, BOOL bSeekOptimization) {
+    uint32_t dwSysOptionBuf[2];
+    Storm::Source::SFile::SFileSetBasePath(".\\");
+    Storm::Source::SFile::SFileEnableDirectAccess(bResult);
+    Storm::Source::SFile::SFileSetIoErrorMode(0, nullptr);
+    Storm::Source::SFile::SFileEnableSeekOptimization(bSeekOptimization);
+    D2Ini_bUseDirect = bResult;
+    dwSysOptionBuf[0] = 0x8000;
+    Storm::Source::SSystem::SetSystemOption(2, dwSysOptionBuf, 4);
+    dwSysOptionBuf[1] = 1;
+    Storm::Source::SSystem::SetSystemOption(1, dwSysOptionBuf + 1, 4);
+    Storm::Source::SSystem::SetSystemOption(3, dwSysOptionBuf + 1, 4);
+}
+
+// 1.14d mac: 002ef8fd
+BOOL __stdcall GetUseDirectCommand() {
+    return D2Ini_bUseDirect;
+}
+
+} // namespace Fog::Source::SFile
+namespace Fog::Src::ErrorManager {
 
 void __fastcall Unknown5(uint32_t dwThreadId, HANDLE hThread) {
 
