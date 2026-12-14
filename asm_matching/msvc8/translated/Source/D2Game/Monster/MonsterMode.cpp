@@ -500,14 +500,6 @@ void __stdcall ItemDecideDrops(::SGAMEDATA * pGame, D2UnitStrc * pUnit, BOOL bIs
     }
 }
 
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_17(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlags >> 17 & 1;
-}
-
 // Drops the dead monster's treasure: validates the victim unit from pUnitKill->pUnit, skips units with flag bit 0x11 set and classId 0x158 (bonewall), checks COLLISION_ITEMS at the victim's position, then calls ItemDecideDrops. Called once from OnDeathDispatch (0x005a7027).
 // 1.14d mac: 001da845
 void __fastcall TryDropTreasure(::SGAMEDATA * pGame, D2ModeChangeStrc * pUnitKill, uint32_t dwParam) {
@@ -520,7 +512,7 @@ void __fastcall TryDropTreasure(::SGAMEDATA * pGame, D2ModeChangeStrc * pUnitKil
       exit(-1);
     } else {
       eCollisionFlags eCollision;
-      if (FlagBit_D2UnitStrc_eUnitFlags_17(pVictim)) {
+      if (D2Common::Units::CheckFlags(pVictim, UNITFLAG_NOTC)) {
         return;
       }
       /* bonewall */ if (UnitGetClass(pVictim) == 0x158) {
@@ -805,14 +797,6 @@ void __stdcall MissileSpawnFromMaggot(::SGAMEDATA * pGame, D2UnitStrc * pUnit, e
     D2Common::PATH::DynamicPath::SetTarget(pDynamicPath, pTarget);
 }
 
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_9(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlags >> 9 & 1;
-}
-
 // 1.14d mac: 001dacb7
 BOOL __fastcall FireSpecialMissile(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nSkillLevel) {
     if (!pUnit) {
@@ -826,7 +810,7 @@ BOOL __fastcall FireSpecialMissile(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int3
 
     D2DifficultyLevelsTxt* pDifficultyLvl = D2Common::DATATBLS::DataTbls::GetDifficultyLevels((uint32_t)pGame->nDifficulty);
     int32_t nSkillBonus = pDifficultyLvl->MonsterSkillBonus + 1;
-    if (FlagBit_D2UnitStrc_eUnitFlags_9(pUnit)) {
+    if (D2Common::Units::CheckFlags(pUnit, UNITFLAG_ISMERC)) {
       nSkillBonus = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0);
     }
 
