@@ -511,22 +511,6 @@ D2SkillSrvDoFunc SKILLSRVDOFUNCS[191] = {
 
 namespace D2Game::SKILLS::SkillsServer {
 
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_2(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlags >> 2 & 1;
-}
-
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_3(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlags >> 3 & 1;
-}
-
 // Tests whether candidate unit pUnit2 is a valid target for caster pUnit under the skill's nTargetFlags bitmask. Returns 1 if all selected conditions pass, else 0. First gates on unit type (player/monster/object/missile/item via bits 1/2/0x10/8/0x20) and animation mode (alive vs dead/dying, with 0x1000 requiring a dead/corpse target). Then applies optional filters: undead-only (4), boss-exclude (0x4000), monstat-flag (0x40000), corpse/selectable flags, not-in-town (0x100), can-target-ally (0x10000, also rejecting NPCs), can-attack-enemy (0x8000), in-melee-range (0x20000), just-hit state (0x80000), and line-of-sight wall check (0x200). For missile casters it resolves the missile's owner before alliance/attack checks.
 // 1.14d mac: 00267cec
 uint32_t __fastcall CheckTargetFlags(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, uint32_t nTargetFlags) {
@@ -543,9 +527,7 @@ uint32_t __fastcall CheckTargetFlags(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, ui
     POINT ptDst;
     eD2PlayerAnimMode eAnimMode;
     D2UnitStrc* pTargetUnit;
-    if (pUnit2) {
-
-    switch (UnitGetType(pUnit2)) {
+    switch (D2Common::Units::GetType(pUnit2)) {
       case UNIT_PLAYER:
         if (!(nTargetFlags & 1)) {
           return 0;
@@ -636,7 +618,7 @@ uint32_t __fastcall CheckTargetFlags(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, ui
       break;
     }
 
-    if ((!(nTargetFlags & 0x80) || FlagBit_D2UnitStrc_eUnitFlags_2(pUnit2)) && (!(nTargetFlags & 0x400) || FlagBit_D2UnitStrc_eUnitFlags_3(pUnit2))) {
+    if ((!(nTargetFlags & 0x80) || D2Common::Units::CheckFlags(pUnit2, UNITFLAG_CANBEATTACKED)) && (!(nTargetFlags & 0x400) || D2Common::Units::CheckFlags(pUnit2, UNITFLAG_ISVALIDTARGET))) {
       D2RoomStrc* pRoom;
       if (nTargetFlags & 0x100) {
         pRoom = D2Common::Units::UnitGetRoom(pUnit2);
@@ -724,8 +706,6 @@ uint32_t __fastcall CheckTargetFlags(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, ui
           }
         }
       }
-    }
-
     }
 
     return 0;
