@@ -3584,6 +3584,15 @@ char * __fastcall PathFilename(char * szPath) {
     return pLast + 1;
 }
 
+char * __fastcall TrimTrailingSlash(char * szPath) {
+    char* pLast = FogFindCharInString(szPath, '\\');
+    if (pLast && !*CharNextA(pLast)) {
+      *pLast = 0;
+    }
+
+    return szPath;
+}
+
 // @evidence MOV EAX,0x72fa18 / NOT EAX / MOV [0x72fa1c],EAX - writes the
 // end-of-list terminator into gFaultHandlerList.head.pNext. The .data image
 // already carries head.pPrevLink = &gFaultHandlerList.head (0x0072fa18); only
