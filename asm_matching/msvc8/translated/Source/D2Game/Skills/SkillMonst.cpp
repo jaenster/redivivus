@@ -1418,51 +1418,53 @@ BOOL __fastcall SrvDoFuncFireMissileRing8Dir(::SGAMEDATA * pGame, D2UnitStrc * p
     }
 
     eMissilesId eSrvMissileId = (eMissilesId)pSkillsTxt->srvmissile[1];
-    pMissileTxt = (int)eSrvMissileId >= 0 && (int)eSrvMissileId < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMissiles + eSrvMissileId : nullptr;
-    if (pMissileTxt) {
-      int32_t nMissileCount;
-      if (pUnit) {
-        pUnit->eUnitFlags |= UNITFLAG_SKSRVDOFUNC;
-      }
+    if ((int)eSrvMissileId >= 0 && (int)eSrvMissileId < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize) {
+      pMissileTxt = D2Common::ITEMS::Items::sgptDataTable->pTxtMissiles + eSrvMissileId;
+      if (pMissileTxt) {
+        int32_t nMissileCount;
+        if (pUnit) {
+          pUnit->eUnitFlags |= UNITFLAG_SKSRVDOFUNC;
+        }
 
-      memset(&sSkillArg, 0, sizeof(sSkillArg));
-      sSkillArg.nFlags = 0x1f;
-      sSkillArg.pOwner = pUnit;
-      sSkillArg.pMissile = pUnit;
-      sSkillArg.nMissileTxtNo = eSrvMissileId;
-      sSkillArg.nX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-      sSkillArg.nY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
-      sSkillArg.nSkillLevel = nSkillLvl;
-      sSkillArg.nSubLoopMult = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->calc[0], eSkill, nSkillLvl);
-      sSkillArg.nVelocityOverride = pMissileTxt->Param1 << 6;
-      nMissileCount = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->calc[1], eSkill, nSkillLvl);
-      if (nMissileCount < 1) {
-        nMissileCount = 1;
-      }
+        memset(&sSkillArg, 0, sizeof(sSkillArg));
+        sSkillArg.nFlags = 0x1f;
+        sSkillArg.pOwner = pUnit;
+        sSkillArg.pMissile = pUnit;
+        sSkillArg.nMissileTxtNo = eSrvMissileId;
+        sSkillArg.nX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+        sSkillArg.nY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+        sSkillArg.nSkillLevel = nSkillLvl;
+        sSkillArg.nSubLoopMult = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->calc[0], eSkill, nSkillLvl);
+        sSkillArg.nVelocityOverride = pMissileTxt->Param1 << 6;
+        nMissileCount = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->calc[1], eSkill, nSkillLvl);
+        if (nMissileCount < 1) {
+          nMissileCount = 1;
+        }
 
-      nDirIndex = 0;
-      do {
-        sSkillArg.nUnitX = *(int*)((char*)gnSkillMissileCount_FireRing + nDirIndex);
-        sSkillArg.nUnitY = *(int*)((char*)gnSkillMissileCount_FireOrb + nDirIndex);
-        MISSILES::Missiles::CreatingMissile(pGame, &sSkillArg);
-        nDirIndex += 8;
-      } while (nDirIndex < 0x40);
+        nDirIndex = 0;
+        do {
+          sSkillArg.nUnitX = *(int*)((char*)gnSkillMissileCount_FireRing + nDirIndex);
+          sSkillArg.nUnitY = *(int*)((char*)gnSkillMissileCount_FireOrb + nDirIndex);
+          MISSILES::Missiles::CreatingMissile(pGame, &sSkillArg);
+          nDirIndex += 8;
+        } while (nDirIndex < 0x40);
 
-      sSkillArg.nVelocityOverride = pMissileTxt->Param2 << 6;
-      if (nMissileCount <= 1) {
+        sSkillArg.nVelocityOverride = pMissileTxt->Param2 << 6;
+        if (nMissileCount <= 1) {
+          return 1;
+        }
+
+        const uint32_t nByteStride = (uint32_t)nMissileCount * 4;
+        nDirIndex = 0;
+        do {
+          sSkillArg.nUnitX = *(int*)((char*)gnSkillMissileCount_FireRing + nDirIndex + 4);
+          sSkillArg.nUnitY = *(int*)((char*)gnSkillMissileCount_FireOrb + nDirIndex + 4);
+          MISSILES::Missiles::CreatingMissile(pGame, &sSkillArg);
+          nDirIndex += nByteStride;
+        } while (nDirIndex < 0x3c);
+
         return 1;
       }
-
-      const uint32_t nByteStride = (uint32_t)nMissileCount * 4;
-      nDirIndex = 0;
-      do {
-        sSkillArg.nUnitX = *(int*)((char*)gnSkillMissileCount_FireRing + nDirIndex + 4);
-        sSkillArg.nUnitY = *(int*)((char*)gnSkillMissileCount_FireOrb + nDirIndex + 4);
-        MISSILES::Missiles::CreatingMissile(pGame, &sSkillArg);
-        nDirIndex += nByteStride;
-      } while (nDirIndex < 0x3c);
-
-      return 1;
     }
 
     return 0;
