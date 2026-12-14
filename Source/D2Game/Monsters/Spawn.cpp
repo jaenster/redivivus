@@ -729,7 +729,7 @@ static BOOL sCanSpawnInRoom(::SGAMEDATA * pGame, D2RoomStrc * pRoom) {
 }
 
 BOOL __fastcall CheckIfBaseIsFallenOrScarabAndSet(int32_t nMonstatId) {
-    const int32_t nBaseId = D2Common::DATATBLS::MonsterTbls::ValidateClassIdInline(D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetBaseIdInline(nMonstatId));
+    const int32_t nBaseId = D2Common::DATATBLS::MonsterTbls::CheckClassId(D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetBaseIdInline(nMonstatId));
     return nBaseId == MonsterUnitFallen || nBaseId == MonsterUnitDungSoldier;
 }
 
