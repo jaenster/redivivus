@@ -3512,6 +3512,10 @@ int __fastcall StringEqual(const char * szLeft, const char * szRight) {
     return *szLeft == *szRight;
 }
 
+int __fastcall IsDigit(char cChar) {
+    return gaCharTypeFlags[cChar] & 2;
+}
+
 uint32_t __fastcall FogParseFieldValue(char * szText, char * * ppszCursor, int * pnOut) {
     if (!(gaCharTypeFlags[*szText] & 2)) {
       *ppszCursor = szText;

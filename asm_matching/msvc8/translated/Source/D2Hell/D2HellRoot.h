@@ -221,6 +221,7 @@ int32_t __fastcall D2FileVerifySignatureWinTrust(LPCSTR szText);
 // Extracts signer organization from signed file's certificate. Converts file path to wide char, queries certificate store, retrieves X.509 certificate, extracts organization field (OID 2.5.4.10), converts back to ANSI.
 bool __fastcall D2FileGetSignerOrganization(LPCSTR szFilePath, LPSTR szOrgOut, int32_t nOrgMaxLen);
 int __fastcall StringEqual(const char * szLeft, const char * szRight);
+int __fastcall IsDigit(char cChar);
 uint32_t __fastcall FogParseFieldValue(char * szText, char * * ppszCursor, int * pnOut);
 char * __fastcall FogFindCharInString(char * szText, char cSearchChar);
 // @evidence MOV EAX,0x72fa18 / NOT EAX / MOV [0x72fa1c],EAX - writes the
