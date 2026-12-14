@@ -299,24 +299,6 @@ void __stdcall MoveTasksToSlotAndLinkSlot(D2TaskQueueSlotStrc * pSlot) {
     gsTaskQueueListHead.pPrev = pSlotLink;
 }
 
-// codegen-chosen: the empty-game expiry test, forced inline as the original expands it into the tick
-static D2_FORCEINLINE BOOL TASK_IsEmptyGameExpired(::SGAMEDATA * pGame) {
-    BOOL bExpired = FALSE;
-    const DWORD dwTick = GetTickCount();
-    if (!pGame->nClientsCount) {
-      if (!pGame->dwLastUpdateTick) {
-        pGame->dwLastUpdateTick = dwTick;
-      }
-      if (dwTick - pGame->dwLastUpdateTick > 300000 || pGame->dwGameFrame > 0x5dc && pGame->dwGameFrame < 0x1d4c) {
-        bExpired = TRUE;
-      }
-    } else {
-      pGame->dwLastUpdateTick = 0;
-    }
-
-    return bExpired;
-}
-
 // Scheduled-task callback that drives one game's server tick. Looks up+locks the game by token (pTaskNode->dwUserData), runs ServerGameLoop and FlushAllClientPackets, then either reschedules itself in the per-bucket task queue (nParam&0x1f) for the next tick, or — if the game is empty/expired (idle >300s or frame in the shutdown window) — disconnects all clients (0xB0 ConnectionTerminated + cleanup), destroys the game by token, and unlinks/frees its task node. Uses the task-queue critical sections; halts via Fog ErrorManager on queue-invariant violations.
 // @sourcefile .\GAME\Task.cpp
 void __stdcall GameTickCallback(uint32_t nParam, D2TaskNodeStrc * pTaskNode) {
@@ -350,23 +332,38 @@ io_timeout:
         Server::ServerCmd::SendSingleBytePacket(pClient->nClientNo);
         Clients::CleanUpClient(pGame, pClient->nClientNo, 0);
       }
-    } else if (!TASK_IsEmptyGameExpired(pGame)) {
-      Server::Unlock(pGame);
-      /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(aTaskQueueCriticalSections + (nParam & 0x1f));
-      pSlot = gaTaskQueueHeadArray[nParam & 0x1f];
-      if (!pSlot) {
-        /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(aTaskQueueCriticalSections + (nParam & 0x1f));
+    } else {
+      BOOL bExpired = FALSE;
+      const DWORD dwTick = GetTickCount();
+      if (!pGame->nClientsCount) {
+        if (!pGame->dwLastUpdateTick) {
+          pGame->dwLastUpdateTick = dwTick;
+        }
+        if (dwTick - pGame->dwLastUpdateTick > 300000 || pGame->dwGameFrame > 0x5dc && pGame->dwGameFrame < 0x1d4c) {
+          bExpired = TRUE;
+        }
+      } else {
+        pGame->dwLastUpdateTick = 0;
+      }
+
+      if (!bExpired) {
+        Server::Unlock(pGame);
+        /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(aTaskQueueCriticalSections + (nParam & 0x1f));
+        pSlot = gaTaskQueueHeadArray[nParam & 0x1f];
+        if (!pSlot) {
+          /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(aTaskQueueCriticalSections + (nParam & 0x1f));
+          return;
+        }
+
+        sInsertTaskAtTimestamp(pSlot, pTaskNode, 0x28);
+        if (!(pSlot->nSlotIndex < 0x20)) {
+          Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x97);
+          exit(-1);
+        }
+
+        /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(aTaskQueueCriticalSections + pSlot->nSlotIndex);
         return;
       }
-
-      sInsertTaskAtTimestamp(pSlot, pTaskNode, 0x28);
-      if (!(pSlot->nSlotIndex < 0x20)) {
-        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x97);
-        exit(-1);
-      }
-
-      /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(aTaskQueueCriticalSections + pSlot->nSlotIndex);
-      return;
     }
 
     Server::Unlock(pGame);
