@@ -26,6 +26,21 @@
       ]
     },
     {
+      "name": "DeleteHighResTimerLock",
+      "address": "004107a0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004107a0"
+        }
+      ],
+      "namespace": "Fog::Src::LogManager",
+      "calledFunctions": [
+        "DeleteHighResTimerLock"
+      ],
+      "dh": "c267d746"
+    },
+    {
       "name": "InitHighResTimer",
       "address": "004109d0",
       "lines": [

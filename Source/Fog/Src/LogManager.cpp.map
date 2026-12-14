@@ -1602,21 +1602,6 @@
       "dh": "9e987a3d"
     },
     {
-      "name": "DeleteHighResTimerLock",
-      "address": "004107a0",
-      "lines": [
-        {
-          "line": 1,
-          "address": "004107a0"
-        }
-      ],
-      "namespace": "Fog::Src::LogManager",
-      "calledFunctions": [
-        "DeleteHighResTimerLock"
-      ],
-      "dh": "c267d746"
-    },
-    {
       "name": "Atomic64Store",
       "address": "004107b0",
       "lines": [

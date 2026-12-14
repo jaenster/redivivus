@@ -13,6 +13,11 @@
 
 namespace Fog::Src::LogManager {
 
+// Deletes the high-res timer critical section at 0x0075e880. Takes no arguments: the body pushes that address as a hard-coded constant and ends in a bare RET (a __stdcall with one dword arg would RET 4); the only caller, ExitAtExit at 0x00407f43, pushes nothing.
+void DeleteHighResTimerLock() {
+    /* LPCRITICAL_SECTION lpCriticalSection for DeleteCriticalSection */ DeleteCriticalSection(&gHighResTimerCS);
+}
+
 #if D2_OS_MAC
 // 1.14d mac: 002f7257
 // The Mac build keeps no atomic 64-bit timestamp: the start time and tick are two plain stores.
