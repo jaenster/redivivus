@@ -171,6 +171,36 @@ DWORD __stdcall GetHardwareAccelerationFlag() {
 #endif
 }
 
+// Toggles EAX environment preset. Sets gpDirectSoundEAXInterface property based on param (1=generic, else=custom -10000 volume). Calls IDirectSound3DListener::Set() with EAX property GUIDs. Returns success flag.
+// 1.14d mac: 002e76fe
+BOOL __fastcall ToggleEAXEnvironmentPreset(int nPresetType) {
+    HRESULT hResult;
+    if (!Sound::gpDirectSoundEAXInterface) {
+      return 0;
+    }
+    if (nPresetType == 1) {
+      float fPropertyValue = 0.0f;
+      hResult = Sound::gpDirectSoundEAXInterface->Set(gEAXPropertyGuid_Reserved1, 2, nullptr, 0, &fPropertyValue, 4);
+      if (hResult < 0) {
+        return 0;
+      }
+    } else {
+      int32_t nPropertyValue = -10000;
+      hResult = Sound::gpDirectSoundEAXInterface->Set(Sound::gEAXPropertyGuid_Reserved2, 2, nullptr, 0, &nPropertyValue, 4);
+      if (hResult < 0) {
+        return 0;
+      }
+
+      hResult = Sound::gpDirectSoundEAXInterface->Set(Sound::gEAXPropertyGuid_Reserved2, 3, nullptr, 0, &nPropertyValue, 4);
+      if (hResult < 0) {
+        return 0;
+      }
+    }
+
+    g_bEAXEnabled = 1;
+    return 1;
+}
+
 } // namespace D2Sound
 namespace D2Sound { namespace Sound {
 

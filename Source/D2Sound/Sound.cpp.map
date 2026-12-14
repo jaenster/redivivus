@@ -161,6 +161,30 @@
       "dh": "702556d2"
     },
     {
+      "name": "ToggleEAXEnvironmentPreset",
+      "address": "00513bc0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00513bc0"
+        }
+      ],
+      "namespace": "D2Sound",
+      "calledFunctions": [
+        "ToggleEAXEnvironmentPreset"
+      ],
+      "usedTypes": [
+        "uint8_t"
+      ],
+      "dh": "9bb8d16e",
+      "paramStorage": [
+        [
+          "nPresetType",
+          "ECX:4"
+        ]
+      ]
+    },
+    {
       "name": "ApplyEAXEnvironment",
       "address": "00513c50",
       "lines": [

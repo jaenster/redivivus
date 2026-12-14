@@ -4,30 +4,6 @@
   "file": "Source/D2Sound/D2SoundRoot.cpp",
   "functions": [
     {
-      "name": "ToggleEAXEnvironmentPreset",
-      "address": "00513bc0",
-      "lines": [
-        {
-          "line": 1,
-          "address": "00513bc0"
-        }
-      ],
-      "namespace": "D2Sound",
-      "calledFunctions": [
-        "ToggleEAXEnvironmentPreset"
-      ],
-      "usedTypes": [
-        "uint8_t"
-      ],
-      "dh": "9bb8d16e",
-      "paramStorage": [
-        [
-          "nPresetType",
-          "ECX:4"
-        ]
-      ]
-    },
-    {
       "name": "GetDirectSoundErrorString",
       "address": "00513ed0",
       "lines": [
