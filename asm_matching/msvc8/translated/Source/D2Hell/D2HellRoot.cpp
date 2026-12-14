@@ -834,6 +834,64 @@ void __fastcall D2MemCopyRows(char * pCharSelComp, uint8_t * pSrc, int32_t nDstS
 }
 
 BOOL __fastcall D2MemCompareBytes(uint8_t * pBuf1, uint8_t * pBuf2, uint32_t nByteCount) {
+#if defined(_MSC_VER) && defined(_M_IX86)
+    // Like D2MemCopyRows, the original spills the two fastcall arguments and handles the leading bytes before
+    // the whole words. With no whole words CMPSD does not run, so JNE tests the result of SHR.
+    __asm {
+      mov edi, pBuf1
+      mov esi, pBuf2
+      mov edx, nByteCount
+      mov ecx, edx
+      and edx, 3
+      jz CompareDwords
+      cmp edx, 1
+      jz CompareOne
+      cmp edx, 2
+      jz CompareTwo
+
+      mov al, [esi]
+      mov bl, [edi]
+      cmp al, bl
+      jne Different
+      mov al, [esi+1]
+      mov bl, [edi+1]
+      cmp al, bl
+      jne Different
+      mov al, [esi+2]
+      mov bl, [edi+2]
+      cmp al, bl
+      jne Different
+      add edi, 3
+      add esi, 3
+      jmp CompareDwords
+    CompareTwo:
+      mov al, [esi]
+      mov bl, [edi]
+      cmp al, bl
+      jne Different
+      mov al, [esi+1]
+      mov bl, [edi+1]
+      cmp al, bl
+      jne Different
+      add edi, 2
+      add esi, 2
+      jmp CompareDwords
+    CompareOne:
+      mov al, [esi]
+      mov bl, [edi]
+      cmp al, bl
+      jne Different
+      inc edi
+      inc esi
+    CompareDwords:
+      shr ecx, 2
+      repe cmpsd
+      jne Different
+    }
+    return TRUE;
+Different:
+    return FALSE;
+#else
     uint32_t nRemainder = nByteCount & 3;
     if (nRemainder) {
       switch (nRemainder) {
@@ -896,6 +954,7 @@ BOOL __fastcall D2MemCompareBytes(uint8_t * pBuf1, uint8_t * pBuf2, uint32_t nBy
     }
 
     return 0;
+#endif
 }
 
 // 1.14d mac: 002b6eb6
