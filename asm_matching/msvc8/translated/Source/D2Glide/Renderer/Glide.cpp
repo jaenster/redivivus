@@ -975,11 +975,6 @@ BOOL __stdcall LoadLibrarySymbols() {
     return 1;
 }
 
-void __stdcall LoadLibrarySymbolsHaltTail(int nLine) {
-    Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), nLine);
-    exit(-1);
-}
-
 BOOL __fastcall Init(HINSTANCE hInstance) {
     BOOL nLoadResult = LoadLibrarySymbols();
     if (!nLoadResult) {

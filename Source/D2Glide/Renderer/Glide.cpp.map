@@ -17,34 +17,9 @@
         "LoadLibrarySymbols",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
-        "exit",
-        "LoadLibrarySymbolsHaltTail"
-      ],
-      "dh": "857a6a25"
-    },
-    {
-      "name": "LoadLibrarySymbolsHaltTail",
-      "address": "005089a2",
-      "lines": [
-        {
-          "line": 1,
-          "address": "005089a2"
-        }
-      ],
-      "namespace": "D2Glide::Renderer::Glide",
-      "calledFunctions": [
-        "LoadLibrarySymbolsHaltTail",
-        "GetInstructionPointer",
-        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
-      "dh": "07d15a8e",
-      "paramStorage": [
-        [
-          "nLine",
-          "Stack[0x0]:4"
-        ]
-      ]
+      "dh": "857a6a25"
     },
     {
       "name": "Init",
