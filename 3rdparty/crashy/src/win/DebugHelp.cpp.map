@@ -568,12 +568,34 @@
       "namespace": "Fog::_3rdparty::crashy::NDebugHelp"
     },
     {
+      "name": "_unwindfunclet$?PurgeSymbols@NDebugHelp@crashy@_3rdparty@Fog@@YGXXZ$0",
+      "address": "006ca570",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006ca570"
+        }
+      ],
+      "namespace": ""
+    },
+    {
       "name": "_ehhandler$?PurgeSymbols@NDebugHelp@crashy@_3rdparty@Fog@@YGXXZ",
       "address": "006ca575",
       "lines": [
         {
           "line": 1,
           "address": "006ca575"
+        }
+      ],
+      "namespace": ""
+    },
+    {
+      "name": "_unwindfunclet$?MiniDumpThreadWrite@NDebugHelp@crashy@_3rdparty@Fog@@YGXXZ$0",
+      "address": "006ca590",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006ca590"
         }
       ],
       "namespace": ""
@@ -590,12 +612,34 @@
       "namespace": ""
     },
     {
+      "name": "_unwindfunclet$?EnumerateModules@NDebugHelp@crashy@_3rdparty@Fog@@YG_NPAX0@Z$0",
+      "address": "006ca5b0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006ca5b0"
+        }
+      ],
+      "namespace": ""
+    },
+    {
       "name": "_ehhandler$?EnumerateModules@NDebugHelp@crashy@_3rdparty@Fog@@YG_NPAX0@Z",
       "address": "006ca5b5",
       "lines": [
         {
           "line": 1,
           "address": "006ca5b5"
+        }
+      ],
+      "namespace": ""
+    },
+    {
+      "name": "_unwindfunclet$?StackWalk64@NDebugHelp@crashy@_3rdparty@Fog@@YG_NPAX00@Z$0",
+      "address": "006ca5d0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006ca5d0"
         }
       ],
       "namespace": ""
@@ -612,12 +656,34 @@
       "namespace": ""
     },
     {
+      "name": "_unwindfunclet$?SymUnloadModule64@NDebugHelp@crashy@_3rdparty@Fog@@YGIII@Z$0",
+      "address": "006ca5f0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006ca5f0"
+        }
+      ],
+      "namespace": ""
+    },
+    {
       "name": "_ehhandler$?SymUnloadModule64@NDebugHelp@crashy@_3rdparty@Fog@@YGIII@Z",
       "address": "006ca5f5",
       "lines": [
         {
           "line": 1,
           "address": "006ca5f5"
+        }
+      ],
+      "namespace": ""
+    },
+    {
+      "name": "_unwindfunclet$?SymLoadModule64@NDebugHelp@crashy@_3rdparty@Fog@@YG_KPAXPAD1III@Z$0",
+      "address": "006ca610",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006ca610"
         }
       ],
       "namespace": ""
@@ -634,12 +700,34 @@
       "namespace": ""
     },
     {
+      "name": "_unwindfunclet$?SymFindFileInPath@NDebugHelp@crashy@_3rdparty@Fog@@YIHPAXHPAD10III10@Z$0",
+      "address": "006ca630",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006ca630"
+        }
+      ],
+      "namespace": ""
+    },
+    {
       "name": "_ehhandler$?SymFindFileInPath@NDebugHelp@crashy@_3rdparty@Fog@@YIHPAXHPAD10III10@Z",
       "address": "006ca635",
       "lines": [
         {
           "line": 1,
           "address": "006ca635"
+        }
+      ],
+      "namespace": ""
+    },
+    {
+      "name": "_unwindfunclet$?SymSetSearchPath@NDebugHelp@crashy@_3rdparty@Fog@@YIHPAD@Z$0",
+      "address": "006ca650",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006ca650"
         }
       ],
       "namespace": ""
