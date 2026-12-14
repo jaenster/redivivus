@@ -3129,7 +3129,6 @@ void __fastcall TSIntrusiveListClear15(StormLinkedListStrc * pListHead) {
     pListHead->head.pNext = ~(uintptr_t)pHeadLink;
 }
 
-static void * keep_0044c100 = (0 ? (InputIsPointInLeftPanel(*(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
 static void * keep_0044c140 = (0 ? (InputIsPointInRightPanel(*(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
 static void * keep_0044d320 = (0 ? (sIsMouseInRect(*(int32_t *)0, *(int32_t *)0, *(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
 
