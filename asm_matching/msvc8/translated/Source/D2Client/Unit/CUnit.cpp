@@ -2130,6 +2130,17 @@ static D2UnitStrc * sFinalizeCreation(D2UnitStrc * pUnit) {
 
 // Client-side unit initialisation, counterpart to the server's CreateUnit. Populates a pre-allocated D2UnitStrc with GUID, class, type, expansion flag, seeds, and act/room from map coordinates. Dispatches to type-specific init routines (JoinRoomSetup for players, AllocObjectData for objects, InitMissileUnit for missiles, SetAnimModeAndPlace for items, static-path + collision for warps). Monsters are not supported client-side and halt with an error. Finalises via FinalizeCreation and adds visual overlays for objects.
 // @sourcefile .\UNIT\CUnit.cpp
+// Marks a warp unit targetable, gives it its static path and collision, and links it into pRoom.
+static inline void __stdcall sPlaceUnitInRoom(int32_t nX, D2RoomStrc * pRoom, D2UnitStrc * pUnit, int32_t nY) {
+    if (pUnit) {
+      pUnit->eUnitFlags |= UNITFLAG_DRAWSHADOW | UNITFLAG_TARGETABLE;
+    }
+
+    D2Common::Units::InitStaticPath(pUnit, pRoom, nX, nY);
+    D2Common::Units::BlockCollisionPath(pUnit, pRoom, nX, nY);
+    D2Common::Unit::DrlgRoomAddUnitToRoom(pUnit, pRoom);
+}
+
 static D2UnitStrc * __stdcall sInitCommonData(D2UnitStrc * pUnit, int32_t nUnitGUID, int32_t nClassId, int32_t nX, int32_t nY, eD2UnitType eUnitType, int32_t nItemAnimMode, uint32_t nObjectAnimMode) {
     BOOL bIsExpansion = GAME::Game::CheckExpansion();
     D2RoomStrc* pRoom = nullptr;
@@ -2184,10 +2195,7 @@ static D2UnitStrc * __stdcall sInitCommonData(D2UnitStrc * pUnit, int32_t nUnitG
         break;
       case UNIT_WARP:
         D2Common::Units::AllocStaticPath(pUnit);
-        pUnit->eUnitFlags |= UNITFLAG_DRAWSHADOW | UNITFLAG_TARGETABLE;
-        D2Common::Units::InitStaticPath(pUnit, pRoom, nX, nY);
-        D2Common::Units::BlockCollisionPath(pUnit, pRoom, nX, nY);
-        D2Common::Unit::DrlgRoomAddUnitToRoom(pUnit, pRoom);
+        sPlaceUnitInRoom(nX, pRoom, pUnit, nY);
         break;
     }
 
@@ -2730,16 +2738,6 @@ uint16_t * __fastcall GetMonsterOwnerId(D2UnitStrc * pUnit) {
     return nullptr;
 }
 
-static void __stdcall sPlaceUnitInRoom(int32_t nX, D2RoomStrc * pRoom, D2UnitStrc * pUnit, int32_t nY) {
-    if (pUnit) {
-      pUnit->eUnitFlags |= UNITFLAG_DRAWSHADOW | UNITFLAG_TARGETABLE;
-    }
-
-    D2Common::Units::InitStaticPath(pUnit, pRoom, nX, nY);
-    D2Common::Units::BlockCollisionPath(pUnit, pRoom, nX, nY);
-    D2Common::Unit::DrlgRoomAddUnitToRoom(pUnit, pRoom);
-}
-
 // 1.14d mac: 000fdb30
 void __fastcall UpdateMonsterAllegiance(D2UnitStrc * pUnit, uint8_t byOldAllegiance, uint8_t byNewAllegiance) {
     int nOldAllegiance = byOldAllegiance;
@@ -2837,6 +2835,5 @@ uint32_t __stdcall IsPlayerDead() {
     return (uint32_t)(UnitGetMode(CUnit::pPlayerUnit) == eD2PlayerAnimMode_ns::Dead);
 }
 
-static void * keep_00463bc0 = (0 ? (sPlaceUnitInRoom(*(int32_t *)0, *(D2RoomStrc * *)0, *(D2UnitStrc * *)0, *(int32_t *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Client::UNIT::Player

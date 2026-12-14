@@ -296,7 +296,7 @@
           "address": "00463bc0"
         }
       ],
-      "namespace": "D2Client::UNIT::Player",
+      "namespace": "D2Client::UNIT::CUnit",
       "calledFunctions": [
         "sPlaceUnitInRoom",
         "InitStaticPath",
