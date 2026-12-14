@@ -4,24 +4,6 @@
   "file": "Source/D2Sound/D2SoundRoot.cpp",
   "functions": [
     {
-      "name": "GetDirectSoundDevice",
-      "address": "00513b50",
-      "lines": [
-        {
-          "line": 1,
-          "address": "00513b50"
-        }
-      ],
-      "namespace": "D2Sound",
-      "calledFunctions": [
-        "GetDirectSoundDevice"
-      ],
-      "usedTypes": [
-        "IDirectSound"
-      ],
-      "dh": "65b408d9"
-    },
-    {
       "name": "GetPrimaryBufferModeFlag",
       "address": "00513b60",
       "lines": [

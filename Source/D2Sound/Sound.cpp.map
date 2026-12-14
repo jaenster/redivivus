@@ -68,6 +68,24 @@
       "dh": "da837f1b"
     },
     {
+      "name": "GetDirectSoundDevice",
+      "address": "00513b50",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00513b50"
+        }
+      ],
+      "namespace": "D2Sound",
+      "calledFunctions": [
+        "GetDirectSoundDevice"
+      ],
+      "usedTypes": [
+        "IDirectSound"
+      ],
+      "dh": "65b408d9"
+    },
+    {
       "name": "GetHardwareAccelerationFlag",
       "address": "00513bb0",
       "lines": [

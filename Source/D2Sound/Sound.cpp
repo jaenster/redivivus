@@ -125,6 +125,11 @@ void __stdcall ReleaseEAXInterfaces() {
 } // namespace D2Sound::Sound
 namespace D2Sound {
 
+// 1.14d mac: 002e76ab
+IDirectSound * __stdcall GetDirectSoundDevice() {
+    return gpDirectSound;
+}
+
 // 1.14d mac: 002e76e9
 DWORD __stdcall GetHardwareAccelerationFlag() {
 #if !defined(_WIN32) && D2_MAC_CARBON

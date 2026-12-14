@@ -12,11 +12,6 @@
 
 namespace D2Sound {
 
-// 1.14d mac: 002e76ab
-IDirectSound * __stdcall GetDirectSoundDevice() {
-    return gpDirectSound;
-}
-
 // 1.14d mac: 002e76bc
 // The Mac has no primary-buffer 3D mode.
 DWORD __stdcall GetPrimaryBufferModeFlag() {
