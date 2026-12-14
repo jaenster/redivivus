@@ -657,32 +657,6 @@
       ]
     },
     {
-      "name": "InitFilestream",
-      "address": "00518b60",
-      "lines": [
-        {
-          "line": 1,
-          "address": "00518b60"
-        }
-      ],
-      "namespace": "Bnclient",
-      "calledFunctions": [
-        "InitFilestream",
-        "SLogCreate"
-      ],
-      "dh": "8236a2aa",
-      "paramStorage": [
-        [
-          "pStream",
-          "ECX:4"
-        ],
-        [
-          "szFilePath",
-          "Stack[0x4]:4"
-        ]
-      ]
-    },
-    {
       "name": "FreeCompressor",
       "address": "00518bd0",
       "lines": [

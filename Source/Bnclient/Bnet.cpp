@@ -76,6 +76,15 @@ static D2BNetClientCallbacksStrc sgBNetClientCallbacks = {
     /* .pfnReserved = */ nullptr
 }; D2_STATIC_GUARD(sgBNetClientCallbacks, "sgBNetClientCallbacks");
 
+namespace Bnclient {
+
+int * __thiscall InitFilestream(int * pStream, char * szFilePath) {
+    Storm::Source::SLog::SLogCreate(szFilePath, 0, pStream);
+    return pStream;
+}
+
+} // namespace Bnclient
+
 namespace Bnclient::Debug {
 
 void __thiscall LogFormattedMessage(void * pThis, char * szMessage) {

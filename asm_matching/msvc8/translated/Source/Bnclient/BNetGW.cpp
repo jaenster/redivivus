@@ -569,11 +569,6 @@ void __stdcall BNGatewayAccess::UpdateGatewaysFromIni(char * szText) {
 
 namespace Bnclient {
 
-int * __fastcall InitFilestream(int * pStream, int, char * szFilePath) {
-    Storm::Source::SLog::SLogCreate(szFilePath, 0, pStream);
-    return pStream;
-}
-
 void * __fastcall FreeCompressor(void * pCompressor, int, uint8_t bFreeMemory) {
     Storm::Source::SLog::SLogClose(*(uint32_t*)pCompressor);
     if (bFreeMemory & 1) {
