@@ -164,6 +164,12 @@ BOOL __fastcall ReadFileThunk(HANDLE hFile, LPVOID lpBuffer, DWORD nNumberOfByte
     return bResult;
 }
 
+// 1.14d mac: 002ef595
+BOOL __fastcall WriteFileThunk(HANDLE hFile, LPCVOID lpBuffer, DWORD nNumberOfBytesToWrite, LPDWORD lpNumberOfBytesWritten, LPOVERLAPPED lpOverlapped) {
+    BOOL bResult = WriteFile(hFile, lpBuffer, nNumberOfBytesToWrite, lpNumberOfBytesWritten, lpOverlapped);
+    return bResult;
+}
+
 // 1.14d mac: 002ef8fd
 BOOL __stdcall GetUseDirectCommand() {
     return D2Ini_bUseDirect;

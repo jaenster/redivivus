@@ -16,12 +16,6 @@ static double gdFogJulianDaysPerYear = 365.25; D2_STATIC_GUARD(gdFogJulianDaysPe
 static double gdFogJulianDaysPerMonth = 30.6001000000000; D2_STATIC_GUARD(gdFogJulianDaysPerMonth, "gdFogJulianDaysPerMonth");
 namespace Fog { namespace Source { namespace SFile {
 
-// 1.14d mac: 002ef595
-BOOL __fastcall WriteFileThunk(HANDLE hFile, LPCVOID lpBuffer, DWORD nNumberOfBytesToWrite, LPDWORD lpNumberOfBytesWritten, LPOVERLAPPED lpOverlapped) {
-    BOOL bResult = WriteFile(hFile, lpBuffer, nNumberOfBytesToWrite, lpNumberOfBytesWritten, lpOverlapped);
-    return bResult;
-}
-
 // @wasnamed SetFilePointer - named after the Win32 API it calls; the body read as infinite recursion.
 // @evidence Body forwards ECX,EDX and two stack slots to the import at [0x006cc1ac] and RET 8.
 // @abi __fastcall(HANDLE hFile @ECX, LONG lDistanceToMove @EDX, PLONG lpDistanceToMoveHigh @Stack[0x4],

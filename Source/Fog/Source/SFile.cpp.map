@@ -4,47 +4,6 @@
   "file": "Source/Fog/Source/SFile.cpp",
   "functions": [
     {
-      "name": "WriteFileThunk",
-      "address": "004069d0",
-      "lines": [
-        {
-          "line": 1,
-          "address": "004069d0"
-        }
-      ],
-      "namespace": "Fog::Source::SFile",
-      "calledFunctions": [
-        "WriteFileThunk"
-      ],
-      "usedTypes": [
-        "LPDWORD",
-        "LPOVERLAPPED"
-      ],
-      "dh": "802262e8",
-      "paramStorage": [
-        [
-          "hFile",
-          "ECX:4"
-        ],
-        [
-          "lpBuffer",
-          "EDX:4"
-        ],
-        [
-          "nNumberOfBytesToWrite",
-          "Stack[0x4]:4"
-        ],
-        [
-          "lpNumberOfBytesWritten",
-          "Stack[0x8]:4"
-        ],
-        [
-          "lpOverlapped",
-          "Stack[0xc]:4"
-        ]
-      ]
-    },
-    {
       "name": "Win32SetFilePointer",
       "address": "004069f0",
       "lines": [
