@@ -2285,6 +2285,5 @@ void __stdcall Unknown2(uint32_t dwParam) {
 }
 
 
-static void * keep_0053aa70 = (0 ? (ClearTargetIfMatch(*(::SGAMEDATA * *)0, *(D2UnitStrc * *)0, *(D2UnitStrc * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Game::GAME::Clients
