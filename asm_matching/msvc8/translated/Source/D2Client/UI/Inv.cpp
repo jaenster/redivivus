@@ -240,8 +240,6 @@ static uint32_t gbInvPanelButtonPressed = 0; D2_STATIC_GUARD(gbInvPanelButtonPre
 static int gnInvUnusedClearedOnClick = 0; D2_STATIC_GUARD(gnInvUnusedClearedOnClick, "gnInvUnusedClearedOnClick");
 static uint32_t gShopTradeUIState = 0; D2_STATIC_GUARD(gShopTradeUIState, "gShopTradeUIState");
 uint32_t gnInvMercBodySlot2 = 0; D2_GLOBAL_GUARD(gnInvMercBodySlot2, "gnInvMercBodySlot2");
-static uint32_t gbInvRecipeScrollOpen = 0; D2_STATIC_GUARD(gbInvRecipeScrollOpen, "gbInvRecipeScrollOpen");
-static uint16_t gpInvRecipeScrollImage[4096] = {0}; D2_STATIC_GUARD(gpInvRecipeScrollImage, "gpInvRecipeScrollImage");
 
 namespace D2Client { namespace UI { namespace Inv {
 
@@ -3999,6 +3997,13 @@ void __stdcall HandleShopLeftClick(D2UIMouseMsgStrc * pMsg) {
     }
 }
 
+}}} // namespace D2Client::UI::Inv
+// codegen-chosen: the recipe scroll state is defined here, not with the other file data; this
+// place gives DrawRecipeScroll the original registers over a wide range of header sizes
+static uint32_t gbInvRecipeScrollOpen = 0; D2_STATIC_GUARD(gbInvRecipeScrollOpen, "gbInvRecipeScrollOpen");
+static uint16_t gpInvRecipeScrollImage[4096] = {0}; D2_STATIC_GUARD(gpInvRecipeScrollImage, "gpInvRecipeScrollImage");
+namespace D2Client { namespace UI { namespace Inv {
+
 // 1.14d mac: 000b78ca
 void __stdcall ConsumeInputEvent(D2UIMouseMsgStrc * pMsg) {
     pMsg->bHandled = 1;
@@ -4073,16 +4078,6 @@ void __stdcall HandleShopReturnAction() {
       }
     }
 }
-
-// codegen-chosen: an unused enum moves VC8's symbol phase back into the window DrawRecipeScroll needs
-enum eInvSymbolPhasePad {
-    INV_SYMBOL_PHASE_PAD_0, INV_SYMBOL_PHASE_PAD_1, INV_SYMBOL_PHASE_PAD_2, INV_SYMBOL_PHASE_PAD_3, INV_SYMBOL_PHASE_PAD_4, INV_SYMBOL_PHASE_PAD_5, INV_SYMBOL_PHASE_PAD_6, INV_SYMBOL_PHASE_PAD_7,
-    INV_SYMBOL_PHASE_PAD_8, INV_SYMBOL_PHASE_PAD_9, INV_SYMBOL_PHASE_PAD_10, INV_SYMBOL_PHASE_PAD_11, INV_SYMBOL_PHASE_PAD_12, INV_SYMBOL_PHASE_PAD_13, INV_SYMBOL_PHASE_PAD_14, INV_SYMBOL_PHASE_PAD_15,
-    INV_SYMBOL_PHASE_PAD_16, INV_SYMBOL_PHASE_PAD_17, INV_SYMBOL_PHASE_PAD_18, INV_SYMBOL_PHASE_PAD_19, INV_SYMBOL_PHASE_PAD_20, INV_SYMBOL_PHASE_PAD_21, INV_SYMBOL_PHASE_PAD_22, INV_SYMBOL_PHASE_PAD_23,
-    INV_SYMBOL_PHASE_PAD_24, INV_SYMBOL_PHASE_PAD_25, INV_SYMBOL_PHASE_PAD_26, INV_SYMBOL_PHASE_PAD_27, INV_SYMBOL_PHASE_PAD_28, INV_SYMBOL_PHASE_PAD_29, INV_SYMBOL_PHASE_PAD_30, INV_SYMBOL_PHASE_PAD_31,
-    INV_SYMBOL_PHASE_PAD_32, INV_SYMBOL_PHASE_PAD_33, INV_SYMBOL_PHASE_PAD_34, INV_SYMBOL_PHASE_PAD_35, INV_SYMBOL_PHASE_PAD_36, INV_SYMBOL_PHASE_PAD_37, INV_SYMBOL_PHASE_PAD_38, INV_SYMBOL_PHASE_PAD_39,
-    INV_SYMBOL_PHASE_PAD_40, INV_SYMBOL_PHASE_PAD_41, INV_SYMBOL_PHASE_PAD_42, INV_SYMBOL_PHASE_PAD_43
-};
 
 BOOL __stdcall HandleInventoryMouseMove(D2UIMouseMsgStrc * pMsg) {
     int nX = pMsg->uLParam.sMousePos.nMouseX;
