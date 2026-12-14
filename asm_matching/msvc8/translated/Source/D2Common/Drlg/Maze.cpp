@@ -3091,7 +3091,6 @@ void __fastcall ResetMazeRecord(D2DrlgLevelStrc * pLevel, BOOL bKeepRecord) {
     pLevel->pDrlgLevelData.pTxtLvlMaze = 0;
 }
 
-static void * keep_00670860 = (0 ? (SetRoomSizeFromMazeTxtInline(*(D2RoomExStrc * *)0), (void *)0) : (void *)0);
 static void * keep_00670960 = (0 ? (IsPresetUnsetInline(*(D2RoomExStrc * *)0), (void *)0) : (void *)0);
 static void * keep_00670970 = (0 ? (sSetRoomPresetDirect(*(D2RoomExStrc * *)0, *(int *)0, *(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
 static void * keep_006709a0 = (0 ? (SetPickedFile(*(D2RoomExStrc * *)0, *(int *)0), (void *)0) : (void *)0);
