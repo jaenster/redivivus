@@ -111,17 +111,6 @@
 
 namespace D2Game { namespace GAME { namespace Event { namespace Dispatch { namespace Monster {
 
-// 1.14d mac: 001dd228
-BOOL __fastcall MonmodeProcessRunMovement(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    int32_t nMoveResult = UNIT::SUnit::ProcessUnitMovement(pGame, pUnit);
-    if (nMoveResult == 2) {
-      EndOfFrameAiDispatch(pGame, pUnit);
-      return 2;
-    }
-
-    return 1;
-}
-
 // Processes the get-hit recovery event for a monster. Restores path velocity, checks monster's GetHit stat flag; if absent, schedules a delayed re-event instead. Special-cases monster base ID 0x4E (Diablo) with longer stun-dependent recovery delays. Otherwise clears current skill and transitions the monster to GetHit mode via ExecuteLifecycleTransition.
 // 1.14d mac: 001dcf53
 void __fastcall MonmodeEndKnockback(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {

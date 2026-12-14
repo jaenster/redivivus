@@ -1954,4 +1954,15 @@ BOOL __fastcall MonmodeProcessWalkWithTrails(::SGAMEDATA * pGame, D2UnitStrc * p
     return 1;
 }
 
+// 1.14d mac: 001dd228
+BOOL __fastcall MonmodeProcessRunMovement(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+    int32_t nMoveResult = UNIT::SUnit::ProcessUnitMovement(pGame, pUnit);
+    if (nMoveResult == 2) {
+      EndOfFrameAiDispatch(pGame, pUnit);
+      return 2;
+    }
+
+    return 1;
+}
+
 } // namespace D2Game::GAME::Event::Dispatch::Monster
