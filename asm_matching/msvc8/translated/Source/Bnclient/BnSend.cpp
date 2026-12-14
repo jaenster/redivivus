@@ -1873,8 +1873,9 @@ static inline void __stdcall sNewsTransformCDKeyCharacter(int nKeyIndex, uint32_
     *pOutChar = nKeyIndex & 1 ^ bUpperChar;
 }
 
-// Returns the upper-case hex digit for the low nibble of nValue. Unreferenced in 1.14d.
-static int32_t NibbleToHexDigit(uint32_t nValue) {
+// Returns the upper-case hex digit for the low nibble of nValue.
+// 0051dd10 is the out-of-line copy, with no callers; sCalcCDKeyChecksum expands it twice.
+static inline int32_t NibbleToHexDigit(uint32_t nValue) {
     const uint32_t nNibble = nValue & 0xf;
     if (nNibble >= 10) {
       return nNibble + 'A' - 10;
@@ -2172,10 +2173,8 @@ static void sCalcCDKeyChecksum(char * szCDKey, uint32_t * pOutChecksum) {
         *pOutChecksum |= nBitFlag;
       }
 
-      uint32_t nNibble = nByteVal >> 4 & 0xf;
-      pKeyPair[-1] = nNibble >= 10 ? nNibble + 0x37 : nNibble + 0x30;
-      nNibble = nByteVal & 0xf;
-      *pKeyPair = nNibble >= 10 ? nNibble + 0x37 : nNibble + 0x30;
+      pKeyPair[-1] = NibbleToHexDigit(nByteVal >> 4);
+      *pKeyPair = NibbleToHexDigit(nByteVal);
       pKeyPair += 2;
       nBitFlag *= 2;
     } while (--nPairCount);
@@ -2437,7 +2436,6 @@ void StaticFiniGpBNetNewsCache() {
 }
 
 static void * keep_0051dc70 = (0 ? (GetTime32(*(__time32_t * *)0), (void *)0) : (void *)0);
-static void * keep_0051dd10 = (0 ? (NibbleToHexDigit(*(uint32_t *)0), (void *)0) : (void *)0);
 static void * keep_0051dd20 = (0 ? (HexDigitToNibble(*(char *)0), (void *)0) : (void *)0);
 
 }} // namespace Bnclient::BnSend
