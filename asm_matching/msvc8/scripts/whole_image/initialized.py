@@ -258,6 +258,17 @@ def extents():
     return result
 
 
+def padded(extent, room):
+    """Whether a definition of this Ghidra size and extent fills the room.
+
+    An object pads a definition to the alignment of the next one in the
+    same file, so a following definition of another object may start a
+    few bytes before the padded end. Allow less than a word of padding
+    after the exact size.
+    """
+    return extent is not None and extent[0] == extent[1] and room - 4 < extent[0] <= room
+
+
 def derive(parts):
     ps = nameparts(parts)
     sizes = extents()
@@ -279,7 +290,7 @@ def derive(parts):
                     room < 1
                     or prev.size - room > 15
                     or (
-                        sizes.get(prev.target) != (room, room)
+                        not padded(sizes.get(prev.target), room)
                         and (prev.target, room) not in ((0x74C044, 20), (0x731BBD, 3))
                     )
                     or any(prev.blob[room:])
