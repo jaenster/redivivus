@@ -462,3 +462,17 @@ void __fastcall HandleIncomingBufferAndCreatePacket(char * pBytes, size_t pBytes
 }
 
 }}} // namespace D2Net::SRC::Client
+
+namespace D2Net { namespace SRC { namespace D2Net {
+
+// Gets local IP address as string. Calls getsockname on CLIENT_SocketToServer, converts sockaddr to string via inet_ntoa, copies to output buffer.
+void __stdcall GetLocalIPAddressString(char * szIpAddressOut) {
+    sockaddr_in sSockAddr;
+    memset(&sSockAddr, 0, sizeof(sSockAddr));
+    int nAddrLen = 0x10;
+    getsockname(::D2Net::SRC::Client::CLIENT_SocketToServer, (sockaddr*)&sSockAddr, &nAddrLen);
+    char* szInetNtoaResult = inet_ntoa((in_addr)sSockAddr.sin_addr);
+    Storm::Source::SSTR::SStrCopy(szIpAddressOut, szInetNtoaResult, 0x7fffffff);
+}
+
+}}} // namespace D2Net::SRC::D2Net

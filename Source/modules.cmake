@@ -602,7 +602,7 @@ set(D2_MODULE_D2Net_DATA "Source/globals/D2Net.cpp")
 set(D2_MODULE_D2Net_UNIT_ORDER "original-address")
 set(D2_MODULE_D2Net_UNITS
     Source/D2Net/Src/Client.cpp  # 0052a610, 1 run
-    Source/D2Net/Src/D2Net.cpp  # 0052afe0, 3 runs
+    Source/D2Net/Src/D2Net.cpp  # 0052b820, 2 runs
     Source/D2Net/Src/Server.cpp  # 0052b050, 1 run
 )
 

@@ -440,6 +440,32 @@
           "EDX:4"
         ]
       ]
+    },
+    {
+      "name": "GetLocalIPAddressString",
+      "address": "0052afe0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0052afe0"
+        }
+      ],
+      "namespace": "D2Net::SRC::D2Net",
+      "calledFunctions": [
+        "GetLocalIPAddressString",
+        "SStrCopy",
+        "__security_check_cookie"
+      ],
+      "usedTypes": [
+        "sockaddr_in"
+      ],
+      "dh": "2bd40388",
+      "paramStorage": [
+        [
+          "szIpAddressOut",
+          "Stack[0x4]:4"
+        ]
+      ]
     }
   ]
 }

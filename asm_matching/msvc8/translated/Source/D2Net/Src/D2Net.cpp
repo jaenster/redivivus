@@ -16,16 +16,6 @@
 
 namespace D2Net { namespace SRC { namespace D2Net {
 
-// Gets local IP address as string. Calls getsockname on CLIENT_SocketToServer, converts sockaddr to string via inet_ntoa, copies to output buffer.
-void __stdcall GetLocalIPAddressString(char * szIpAddressOut) {
-    sockaddr_in sSockAddr;
-    memset(&sSockAddr, 0, sizeof(sSockAddr));
-    int nAddrLen = 0x10;
-    getsockname(::D2Net::SRC::Client::CLIENT_SocketToServer, (sockaddr*)&sSockAddr, &nAddrLen);
-    char* szInetNtoaResult = inet_ntoa((in_addr)sSockAddr.sin_addr);
-    Storm::Source::SSTR::SStrCopy(szIpAddressOut, szInetNtoaResult, 0x7fffffff);
-}
-
 // @sourcefile .\SRC\D2Net.cpp
 // 1.14d mac: 002dd7d1
 uint32_t __fastcall ExtractPacketSize(LPCRITICAL_SECTION * lpCriticalSection, D2OnePacketClientStrc * * pD2OnePacketClient, char * pBytes, uint32_t nSize) {
