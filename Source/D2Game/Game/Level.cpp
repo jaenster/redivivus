@@ -582,7 +582,6 @@ int __fastcall CountRoomsInAct(::SGAMEDATA * pGame, uint8_t nAct) {
     return nCount;
 }
 
-static void * keep_0053a880 = (0 ? (RescheduleRoomMonsterThink(*(::SGAMEDATA * *)0, *(D2RoomStrc * *)0), (void *)0) : (void *)0);
 static void * keep_0053a8b0 = (0 ? (RemoveRoomMonsterTimers(*(::SGAMEDATA * *)0, *(D2RoomStrc * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Game::GAME::Level
