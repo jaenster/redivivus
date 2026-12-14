@@ -302,7 +302,8 @@ static uint16_t __stdcall sGetDamageTypeLocale(int32_t nElemType) {
     }
 }
 
-static uint32_t __stdcall sElemTypeToColorIndex(eD2ElementalDamageTypeDWORD nElemType) {
+// Most functions of this file call it; sCalcSkillElemDamage expands it.
+static inline uint32_t __stdcall sElemTypeToColorIndex(eD2ElementalDamageTypeDWORD nElemType) {
     switch (nElemType) {
       case ELEMENTAL_FIRE:
         return 1;
@@ -405,22 +406,6 @@ int __stdcall AccumulateAuraBonusDmg(D2UnitStrc * pUnit, int * pnMinDmgAcc, int 
     return 1;
 }
 
-// codegen-chosen: a forced-inline twin of sElemTypeToColorIndex, which sCalcSkillElemDamage expands
-static D2_FORCEINLINE uint32_t SKILLDESC_ElemTypeToColorIndexInline(int nElemType) {
-    switch (nElemType) {
-      case ELEMENTAL_FIRE:
-        return 1;
-      case ELEMENTAL_LIGHTNING:
-        return 9;
-      case ELEMENTAL_MAGIC:
-      case ELEMENTAL_COLD:
-        return 3;
-      case ELEMENTAL_POISON:
-        return 2;
-    }
-    return 0;
-}
-
 // 1.14d mac: 000e879f
 static void __stdcall sCalcSkillElemDamage(D2UnitStrc * pUnit, int * pnMinDmgAcc, int * pnMaxDmgAcc, int32_t * pdwColorIdx, D2SkillsTxt * pSkillDescTxt, int32_t nSkillLevel) {
     int nMinDmg;
@@ -439,7 +424,7 @@ static void __stdcall sCalcSkillElemDamage(D2UnitStrc * pUnit, int * pnMinDmgAcc
     }
 
     if (pdwColorIdx) {
-      const uint32_t nColorIdx = SKILLDESC_ElemTypeToColorIndexInline(pSkillDescTxt->EType);
+      const uint32_t nColorIdx = sElemTypeToColorIndex((eD2ElementalDamageTypeDWORD)pSkillDescTxt->EType);
       if (nColorIdx) {
         *pdwColorIdx = nColorIdx;
       }
