@@ -30,7 +30,7 @@
 #include "Source/D2Game/Items/ItemMode.h"
 #include "Source/D2Game/Player/PlayerMsg.h"
 #include "Source/D2Game/Unit/PlayerList.h"
-#include "Source/D2Game/Quests/Quests.h"
+#include "Source/D2Game/Quests/QUESTS.h"
 #include "Source/D2Headers/D2UnitAccess.h"
 #include "Redivivus/Server/test/engine/d2game_players/player_fixture.h"
 #include "Redivivus/Server/test/engine/engine_test.h"
