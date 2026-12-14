@@ -16,50 +16,6 @@ static double gdFogJulianDaysPerYear = 365.25; D2_STATIC_GUARD(gdFogJulianDaysPe
 static double gdFogJulianDaysPerMonth = 30.6001000000000; D2_STATIC_GUARD(gdFogJulianDaysPerMonth, "gdFogJulianDaysPerMonth");
 namespace Fog { namespace Source { namespace SFile {
 
-int __fastcall GetInstallPath(LPSTR lpFilename, DWORD nSize) {
-    int32_t bRegistryOk;
-    bRegistryOk = Storm::Source::SReg::SRegLoadString("Diablo II", "InstallPath", 0, lpFilename, nSize);
-    if (!bRegistryOk) {
-      *lpFilename = '\0';
-    }
-
-    DWORD dwAttributes;
-    dwAttributes = GetFileAttributesA(lpFilename);
-    if (dwAttributes == -1) {
-      *lpFilename = '\0';
-    } else if (*lpFilename != '\0') {
-      goto ensure_trailing_backslash;
-    }
-
-    /* DWORD nSize for GetModuleFileNameA */ /* LPSTR lpFilename for GetModuleFileNameA */ /* HMODULE hModule for GetModuleFileNameA */ dwAttributes = GetModuleFileNameA((HMODULE)0x0, lpFilename, nSize);
-    if (!dwAttributes || dwAttributes == nSize) {
-      return 0;
-    }
-
-    char* pszSlashOrEnd;
-    pszSlashOrEnd = Storm::Source::SSTR::SStrChrR(lpFilename, '\\');
-    if (pszSlashOrEnd) {
-      pszSlashOrEnd[1] = '\0';
-    }
-
-    Storm::Source::SReg::SRegSaveString("Diablo II", "InstallPath", 0, lpFilename);
-    ensure_trailing_backslash:
-    if (!nSize) {
-      return 0;
-    }
-    uint32_t nLen = Storm::Source::SSTR::SStrLen(lpFilename);
-    if (!(nLen <= 0 || lpFilename[nLen - 1] != '\\')) {
-      return 1;
-    }
-    if (nLen + 1 == nSize) {
-      return 0;
-    }
-
-    lpFilename[nLen] = '\\';
-    lpFilename[nLen + 1] = '\0';
-    return 1;
-}
-
 // The Blizzard application-data path, save-game path and directory move use Windows shell and file calls the Win32 layer does not implement. They are under `#if defined(_WIN32)`.
 #if defined(_WIN32)
 int __fastcall GetBlizzardAppDataPath(char * szOutPath, uint32_t nMaxLen) {

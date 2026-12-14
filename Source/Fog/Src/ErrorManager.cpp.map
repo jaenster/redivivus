@@ -559,6 +559,39 @@
       ]
     },
     {
+      "name": "GetInstallPath",
+      "address": "00406ba0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00406ba0"
+        }
+      ],
+      "namespace": "Fog::Source::SFile",
+      "calledFunctions": [
+        "GetInstallPath",
+        "SRegLoadString",
+        "SStrChrR",
+        "SRegSaveString",
+        "SStrLen"
+      ],
+      "usedTypes": [
+        "int32_t",
+        "uint32_t"
+      ],
+      "dh": "36af7adb",
+      "paramStorage": [
+        [
+          "lpFilename",
+          "ECX:4"
+        ],
+        [
+          "nSize",
+          "EDX:4"
+        ]
+      ]
+    },
+    {
       "name": "GetUseDirectCommand",
       "address": "00406d20",
       "lines": [
