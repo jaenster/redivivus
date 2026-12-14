@@ -224,6 +224,7 @@ int __fastcall StringEqual(const char * szLeft, const char * szRight);
 int __fastcall IsDigit(char cChar);
 uint32_t __fastcall FogParseFieldValue(char * szText, char * * ppszCursor, int * pnOut);
 int __fastcall IsSpace(char cChar);
+char * __fastcall SkipSpace(char * szText);
 char * __fastcall FogFindCharInString(char * szText, char cSearchChar);
 // @evidence MOV EAX,0x72fa18 / NOT EAX / MOV [0x72fa1c],EAX - writes the
 // end-of-list terminator into gFaultHandlerList.head.pNext. The .data image

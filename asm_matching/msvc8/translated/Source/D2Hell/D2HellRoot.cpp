@@ -3536,6 +3536,14 @@ int __fastcall IsSpace(char cChar) {
     return gaCharTypeFlags[cChar] & 1;
 }
 
+char * __fastcall SkipSpace(char * szText) {
+    while (*szText && (gaCharTypeFlags[*szText] & 1)) {
+      ++szText;
+    }
+
+    return szText;
+}
+
 char * __fastcall FogFindCharInString(char * szText, char cSearchChar) {
     char* pLastMatch = 0;
     char cChar = *szText;
