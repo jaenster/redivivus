@@ -872,13 +872,6 @@ void __fastcall TransformToClassId(D2UnitStrc * pUnit, int32_t nClassId) {
     CUnit::SetPalShiftIndex(pUnit, nPalShiftIdx);
 }
 
-static D2_FORCEINLINE D2MonStatsTxt * MONSTER_GetMonStatsLineForced(int32_t nClassId) {
-    if (nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
-      return D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId;
-    }
-    return nullptr;
-}
-
 // Spawns a spread of missiles for Fetish monsters (BaseId 0x3f). Reads the difficulty-scaled count from MonStatsTxt TreasureClass, seeds an RNG from the unit GUID, and fires nMissileId missiles at alternating X/Y offsets (±5 tiles) around (nTargetX, nTargetY) via MakeMissile.
 void __stdcall SpawnFetishMissileSpread(D2UnitStrc * pUnit, eMissilesId nMissileId, int32_t nTargetX, int32_t nTargetY) {
     if (D2Common::Units::GetType(pUnit) != UNIT_MONSTER) {
@@ -886,11 +879,11 @@ void __stdcall SpawnFetishMissileSpread(D2UnitStrc * pUnit, eMissilesId nMissile
     }
 
     const int32_t nBaseId = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetBaseIdInline(UnitGetClass(pUnit));
-    if (nBaseId < 0 || nBaseId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize || nBaseId != MonsterUnitQuillRat1) {
+    if (D2Common::DATATBLS::MonsterTbls::CheckClassId(nBaseId) != MonsterUnitQuillRat1) {
       return;
     } else {
-      // codegen-chosen: the else arm of the base test and a forced-inline record lookup; VC8 then re-reads the table size
-      D2MonStatsTxt* pMonStatsTxt = MONSTER_GetMonStatsLineForced(UnitGetClass(pUnit));
+      // codegen-chosen: the else arm of the base test; without it VC8 lays the lookup out differently
+      D2MonStatsTxt* pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(UnitGetClass(pUnit));
       if (!pMonStatsTxt) {
         return;
       }
