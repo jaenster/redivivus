@@ -16,6 +16,4 @@
 // Forward declarations
 struct D2SoundChannelNodeStrc;
 
-// codegen-chosen: gpActiveSoundChannelsHead is file-static in SoundInst.cpp; this unused declaration keeps the header's declaration count
-extern D2SoundChannelNodeStrc * gpActiveSoundChannelsHead_PhaseSlot;
 extern uint32_t gbSoundChaosEnabled;
