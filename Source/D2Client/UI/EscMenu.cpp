@@ -59391,13 +59391,6 @@ void __fastcall FreeLoadedImages(int * pnItemCount, D2EscMenuItemStrc * pMenuTab
     }
 }
 
-// Shared fatal tail of FreeLoadedImages: every failing check pushes its source line and enters here; reports UnrecoverableInternalErrorHalt("", ip, nLine) and exits.
-// Provenance: 1.14d asm 0047df15 (entered by fall-through from the first check and by JMP from 0047df38,0047dfc2).
-void __stdcall FreeLoadedImagesHaltTail(int nLine) {
-    Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), nLine);
-    exit(-1);
-}
-
 // Shuts down escape menu system. Clears gpEscMenuItemCount and gpEscMenuCurrentTable pointers, frees all loaded DC6 images from all menu tables (main, options, save/exit variants), releases skull and bar decoration images.
 // 1.14d mac: 000da135
 void __stdcall Shutdown() {
