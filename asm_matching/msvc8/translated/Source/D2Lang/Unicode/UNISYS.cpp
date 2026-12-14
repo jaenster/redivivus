@@ -281,8 +281,8 @@ uint16_t * __fastcall strstr(uint16_t * pwszHaystack, uint16_t * pwszNeedle) {
     }
 }
 
-// codegen-chosen: forced-inline wide length and copy, which the original expands at each conversion
-static D2_FORCEINLINE int UNICODE_WideLenInl(const uint16_t * pwszText) {
+// codegen-chosen: inline wide length and copy, which the original expands at each conversion
+static inline int UNICODE_WideLenInl(const uint16_t * pwszText) {
     int nLen = 0;
     if (pwszText) {
       while (*pwszText) {
@@ -293,7 +293,7 @@ static D2_FORCEINLINE int UNICODE_WideLenInl(const uint16_t * pwszText) {
     return nLen;
 }
 
-static D2_FORCEINLINE void UNICODE_WideCopyInl(uint16_t * pwszDest, const uint16_t * pwszSource) {
+static inline void UNICODE_WideCopyInl(uint16_t * pwszDest, const uint16_t * pwszSource) {
     do {
       *pwszDest++ = *pwszSource;
     } while (*pwszSource++);
