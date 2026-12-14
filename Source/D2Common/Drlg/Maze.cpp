@@ -3092,7 +3092,6 @@ void __fastcall ResetMazeRecord(D2DrlgLevelStrc * pLevel, BOOL bKeepRecord) {
 }
 
 static void * keep_006709a0 = (0 ? (SetPickedFile(*(D2RoomExStrc * *)0, *(int *)0), (void *)0) : (void *)0);
-static void * keep_00670e70 = (0 ? (sAllocRoomAndPickPreset(*(D2RoomExStrc * *)0, *(int *)0, *(eDrlgDirection *)0), (void *)0) : (void *)0);
 static void * keep_00673af0 = (0 ? (InitLevelRoomsInline(*(D2DrlgLevelStrc * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Common::Drlg::Maze
