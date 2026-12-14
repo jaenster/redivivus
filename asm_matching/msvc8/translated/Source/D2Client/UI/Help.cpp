@@ -941,18 +941,6 @@ void __stdcall OnEscapeOrSpace(D2UIMouseMsgStrc * pMsg) {
     gbMiniPanel = 0;
 }
 
-// 1.14d mac: 000a8680
-void __fastcall SetUIVarW(eD2UIvars eUIVar, eD2UIvarsSetType eUIVarSetType, uint32_t dwArg1) {
-    DWORD dwUnused;
-    ui::SetUIFlag(eUIVar, eUIVarSetType, dwUnused);
-    if (!gbMiniPanel) {
-      return;
-    }
-
-    ui::SetUIFlag(UI_MINIPANEL, UI_RESET, 0);
-    gbMiniPanel = 0;
-}
-
 void __stdcall MiniPanelKey2(D2UIMouseMsgStrc * pMsg) {
 
 }

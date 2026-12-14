@@ -620,40 +620,6 @@
       ]
     },
     {
-      "name": "SetUIVarW",
-      "address": "004967aa",
-      "lines": [
-        {
-          "line": 1,
-          "address": "004967aa"
-        }
-      ],
-      "namespace": "D2Client::UI::Help",
-      "calledFunctions": [
-        "SetUIVarW",
-        "SetUIFlag"
-      ],
-      "usedTypes": [
-        "eD2UIvars",
-        "eD2UIvarsSetType"
-      ],
-      "dh": "fdd403f4",
-      "paramStorage": [
-        [
-          "eUIVar",
-          "ECX:4"
-        ],
-        [
-          "eUIVarSetType",
-          "EDX:4"
-        ],
-        [
-          "dwArg1",
-          "Stack[0x4]:4"
-        ]
-      ]
-    },
-    {
       "name": "MiniPanelKey2",
       "address": "004e4040",
       "lines": [
