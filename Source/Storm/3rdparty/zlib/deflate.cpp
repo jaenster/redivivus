@@ -466,26 +466,7 @@ static void fill_window(deflate_state * s) {
       if (s->strm->avail_in == 0) {
         break;
       }
-      z_stream* pStream = s->strm;
-
-      uint8_t* pDest = s->window + (s->lookahead + s->strstart);
-      uint32_t nRead = pStream->avail_in;
-      if (nRead > nMore) {
-        nRead = nMore;
-      }
-      if (nRead) {
-        pStream->avail_in -= nRead;
-        memcpy(pDest, pStream->next_in, nRead);
-        const int nWrap = static_cast<deflate_state*>(pStream->state)->wrap;
-        if (nWrap == 1) {
-          pStream->adler = adler32::adler32(pStream->adler, pDest, nRead);
-        } else if (nWrap == 2) {
-          pStream->adler = crc32::crc32(pStream->adler, pDest, nRead);
-        }
-        pStream->next_in += nRead;
-        pStream->total_in += nRead;
-      }
-
+      uint32_t nRead = read_buf(s->strm, s->window + s->strstart + s->lookahead, nMore);
       s->lookahead += nRead;
       if (s->lookahead + s->insert >= 3) {
         uint32_t nInsertPosition = s->strstart - s->insert;
@@ -1514,7 +1495,5 @@ int __fastcall deflateInit_(z_stream * strm, uint32_t level, char * version, int
     return deflateInit2_(strm, level, 8, 15, 8, 0, version, stream_size);
     /* To do: ignore strm->next_in if we use it as window */
 }
-
-static void * keep_00427700 = (0 ? (read_buf(*(z_stream * *)0, *(uint8_t * *)0, *(uint32_t *)0), (void *)0) : (void *)0);
 
 } // namespace Storm::_3rdparty::zlib::deflate
