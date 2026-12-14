@@ -5877,31 +5877,6 @@
       ]
     },
     {
-      "name": "OnPressShowDisconnectedFromBattleNet2ForBnetDisconnected",
-      "address": "00437710",
-      "lines": [
-        {
-          "line": 1,
-          "address": "00437710"
-        }
-      ],
-      "namespace": "D2Launch::MainMenus",
-      "calledFunctions": [
-        "OnPressShowDisconnectedFromBattleNet2ForBnetDisconnected",
-        "UIMenuYouWereDisconnectedFromBattleNet2"
-      ],
-      "usedTypes": [
-        "D2ControlMsg"
-      ],
-      "dh": "7623b0a0",
-      "paramStorage": [
-        [
-          "pControlMsg",
-          "Stack[0x4]:4"
-        ]
-      ]
-    },
-    {
       "name": "UIMenuYouWereDisconnectedFromBattleNet3Thunk",
       "address": "00437720",
       "lines": [

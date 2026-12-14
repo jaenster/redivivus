@@ -245,4 +245,10 @@ void __stdcall UIMenuConnectinToBattleNetWitProgressDots() {
     BnetConnectionProgress();
 }
 
+// 1.14d mac: 002bbf9d
+BOOL __stdcall OnPressShowDisconnectedFromBattleNet2ForBnetDisconnected(D2ControlMsg * pControlMsg) {
+    UIMenuYouWereDisconnectedFromBattleNet2();
+    return 1;
+}
+
 }} // namespace D2Launch::MainMenus
