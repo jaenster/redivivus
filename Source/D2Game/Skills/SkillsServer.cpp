@@ -1682,14 +1682,6 @@ BOOL __fastcall SrvDoFuncRemovePetBySkillParam(::SGAMEDATA * pGame, D2UnitStrc *
     return 1;
 }
 
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_1(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlags >> 1 & 1;
-}
-
 using ::D2Common::Skills::TXT_Skills_GetLineInline;
 
 static BOOL __stdcall sCheckSkillTarget(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill) {
@@ -1709,7 +1701,7 @@ static BOOL __stdcall sCheckSkillTarget(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
       }
     }
 
-    if (!FlagBit_D2UnitStrc_eUnitFlags_1(pTarget)) {
+    if (!D2Common::Units::CheckFlags(pTarget, UNITFLAG_TARGETABLE)) {
       D2Common::Units::SetTargetUnitForDynamicUnit(pUnit, nullptr);
     } else if (UnitGetType(pTarget) == UNIT_MONSTER && UnitGetMode(pTarget) == eD2MonsterAnimMode_ns::Dead) {
       if (!(pSkillTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0])) {
