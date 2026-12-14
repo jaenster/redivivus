@@ -224,10 +224,6 @@ extern int nSoundVolumeRightChannel;
 extern int32_t gnAmbienceLevelId;
 extern uint32_t gnActiveSoundChannelCount;
 }} // namespace D2Client::Sound
-namespace D2Client { namespace UI {
-// const UIWidget::vftable
-extern void * vftable[12];
-}} // namespace D2Client::UI
 namespace D2Client { namespace UI { namespace Automap {
 extern int nAutoMapZoomDivisor;
 extern D2AutomapLayerStrc * sgpAutomapLayer;
@@ -238,14 +234,6 @@ extern int nAutoMapScrollX;
 // The vertical scroll is file-static in Automap.cpp; read it through this.
 int AUTOMAP_GetScrollY();
 }}} // namespace D2Client::UI::Automap
-namespace D2Client { namespace UI { namespace Button { namespace ButtonImplementation {
-// const ButtonImplementation::vftable
-extern void * vftable[13];
-}}}} // namespace D2Client::UI::Button::ButtonImplementation
-namespace D2Client { namespace UI { namespace Button { namespace ButtonWrapper {
-// const ButtonWrapper::vftable
-extern void * vftable[13];
-}}}} // namespace D2Client::UI::Button::ButtonWrapper
 namespace D2Client { namespace UI { namespace Chat {
 // wchar16[257] - the chat input line. Was typed LPCWSTR (4 bytes). Size proven three ways: ClearInput (0047bdc0) does memset(this, 0, 0x202) = 514 bytes = 257 wide chars; CHAT_* callers pass it to strncpy with a 0x100 char limit and to WideCharToMultiByte with cbMultiByte 0x100 (256 chars + terminator); InputHandleChatCharInput indexes it as *(uint16_t*)(base + i*2). Next symbol gaChatHistoryBuffer is 520 bytes away, so 514 fits. Declared as 4 bytes, every keystroke in the chat box wrote past the symbol.
 extern uint16_t gwszChatInputText[257];
@@ -262,14 +250,6 @@ extern D2UIFlagInitStrc g_UIFlagInitDrawMouseDown[4];
 extern D2UIFlagStrc GFX_bShowUIFlag;
 extern D2UIFlagDescStrc gaUIFlagDescsClient[3];
 }}} // namespace D2Client::UI::Draw
-namespace D2Client { namespace UI { namespace Editbox { namespace EditBoxImplementation {
-// const EditBoxImplementation::vftable
-extern void * vftable[19];
-}}}} // namespace D2Client::UI::Editbox::EditBoxImplementation
-namespace D2Client { namespace UI { namespace Editbox { namespace EditBoxWrapper {
-// const EditBoxWrapper::vftable
-extern void * vftable[19];
-}}}} // namespace D2Client::UI::Editbox::EditBoxWrapper
 namespace D2Client { namespace UI { namespace Inv {
 extern int ScreenSizeY;
 extern int32_t gpInventoryContextUi;
@@ -279,14 +259,6 @@ extern int g_nCurrentInventoryPage;
 extern uint32_t gbInvExpansionTabVisible;
 extern uint32_t gpInvItemDescPending;
 }}} // namespace D2Client::UI::Inv
-namespace D2Client { namespace UI { namespace ListBox { namespace ListBoxImplementation {
-// const ListBoxImplementation::vftable
-extern void * vftable[16];
-}}}} // namespace D2Client::UI::ListBox::ListBoxImplementation
-namespace D2Client { namespace UI { namespace ListBox { namespace ListBoxWrapper {
-// const ListBoxWrapper::vftable
-extern void * vftable[16];
-}}}} // namespace D2Client::UI::ListBox::ListBoxWrapper
 namespace D2Client { namespace UI { namespace npcmenu {
 extern D2UnitStrc * gnMonsterSpecialType;
 extern uint32_t gnNpcMenuMercHireCost1;
@@ -314,14 +286,6 @@ extern uint16_t gaQuestDescData_TheSummoner[32];
 namespace D2Client { namespace UI { namespace SpellSel {
 extern int WindowSizeX;
 }}} // namespace D2Client::UI::SpellSel
-namespace D2Client { namespace UI { namespace Spinner { namespace SpinnerImplementation {
-// const SpinnerImplementation::vftable
-extern void * vftable[13];
-}}}} // namespace D2Client::UI::Spinner::SpinnerImplementation
-namespace D2Client { namespace UI { namespace Spinner { namespace SpinnerWrapper {
-// const SpinnerWrapper::vftable
-extern void * vftable[13];
-}}}} // namespace D2Client::UI::Spinner::SpinnerWrapper
 namespace D2Client { namespace UI { namespace Trade {
 extern uint32_t gdwTradeThrottleTimestamp;
 extern bool gbTradeResetFlag;
