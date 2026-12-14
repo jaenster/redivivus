@@ -2795,10 +2795,12 @@ static void * keep_00457450 = (0 ? (GetAbsoluteValue(*(int *)0), (void *)0) : (v
 static void * keep_00457810 = (0 ? (SubtractScroll(*(int * *)0, *(int * *)0), (void *)0) : (void *)0);
 static void * keep_00457830 = (0 ? (ApplyScaleAndScroll(*(int * *)0, *(int * *)0), (void *)0) : (void *)0);
 
+#ifdef REDIVIVUS_DEV
 // Not in 1.14d: the scroll for the control channel, which cannot name the file-static.
 int AUTOMAP_GetScrollY() {
     return nAutoMapScrollY;
 }
+#endif
 
 // The current layer for the debug control channel (Redivivus/d2_control.cpp); not in the original.
 D2AutomapLayerStrc * __stdcall AUTOMAP_GetCurrentLayerForDebug() {
