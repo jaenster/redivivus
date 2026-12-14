@@ -7077,6 +7077,5 @@ static void * keep_004b17d0 = (0 ? (SetUiState(*(eD2NpcUiState *)0), (void *)0) 
 static void * keep_004b17e0 = (0 ? (SetShopOwnerUnit(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
 static void * keep_004b17f0 = (0 ? (SetShopOpened(*(short *)0), (void *)0) : (void *)0);
 static void * keep_004b1800 = (0 ? (IsMessageUnhandled(*(uint16_t *)0), (void *)0) : (void *)0);
-static void * keep_004b15f0 = (0 ? (((UnicodeChar *)0)->toLower(), (void *)0) : (void *)0);
 
 } // namespace D2Client::UI::npcmenu
