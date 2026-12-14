@@ -13,6 +13,7 @@
 // (dwStatsTick 0x400, then ServerGameLoop), each client's dwTimeOut refreshed first as a packet
 // from it would.
 #include "Redivivus/Replay/ReplayClock.h"
+#include "Redivivus/Replay/ReplayGame.h"
 #include "Redivivus/Replay/ReplaySchema.h"
 #include "Redivivus/Replay/ReplaySession.h"
 #include "Redivivus/Replay/ReplayState.h"
@@ -29,6 +30,7 @@
 #include "Source/D2Game/Game/Server.h"
 #include "Source/D2Game/Items/ItemMode.h"
 #include "Source/D2Game/Player/PlayerMsg.h"
+#include "Source/D2Game/Player/PlayerSave.h"
 #include "Source/D2Game/Unit/PlayerList.h"
 #include "Source/D2Game/Quests/QUESTS.h"
 #include "Source/D2Headers/D2UnitAccess.h"
@@ -40,6 +42,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include <map>
 #include <memory>
 #include <string>
 #include <vector>
@@ -146,7 +149,9 @@ struct Session {
     // (RD_ENGINE_MAX_GAMES) and one of Fog's eight pool systems while it lives.
     bool Leave() {
         if (!pClient) {
-            return pGame == nullptr;
+            const bool bClosed = !pGame || EngineTest::CloseGame(pGame);
+            pGame = nullptr;
+            return bClosed;
         }
         // Not back to town: the frames freed the town rooms the scope would move the player back to
         // (FreeIdleRooms), and the game is never used again. The scope is let go undestroyed.
@@ -246,6 +251,7 @@ std::vector<std::pair<std::string, std::string>> Config() {
         {"expansion", "1"},
         {"players", "1"},
         {"tables", "MPQ txt (engine test server)"},
+        {Replay::Game::kCallbackTableKey, Replay::Game::CallbackTableSlots()},
     };
 }
 
@@ -259,6 +265,7 @@ struct SessionTrace {
     bool bItemCarried = false;          // after the pick-up
     uint32_t nMonsters = 0;             // in the unit hash table at the end
     size_t nObjects = 0;                // objects in the last snapshot
+    uint64_t nOutBytes = 0;             // bytes the server sent the client
     bool bClosed = false;
 };
 
@@ -284,7 +291,7 @@ std::string Record(uint32_t * pnFrames, uint64_t * pnBytes, SessionTrace * pTrac
         r.End();
         return std::string();
     }
-    r.FrameZero(s.pGame, (uint32_t)s.pGame->dwGameFrame);
+    r.FrameZero(s.pGame, (uint32_t)s.pGame->dwGameFrame, Replay::Game::SharedGlobals());
     D2UnitStrc * pItem = nullptr;
     const auto aScript = Script(s, &pItem);
     pTrace->bItem = pItem != nullptr;
@@ -300,7 +307,9 @@ std::string Record(uint32_t * pnFrames, uint64_t * pnBytes, SessionTrace * pTrac
             nNext++;
         }
         s.Frame();
-        r.Outgoing(kClientId, s.Drain());
+        const std::vector<uint8_t> aOut = s.Drain();
+        pTrace->nOutBytes += aOut.size();
+        r.Outgoing(kClientId, aOut);
         r.EndFrame(s.pGame, (uint32_t)s.pGame->dwGameFrame);
         if (f == 69) {
             pTrace->nMovedX = s.X();
@@ -327,28 +336,83 @@ struct ReplayRun {
     uint32_t nGreen = 0;
     std::string sFirstReport;
     std::vector<Replay::FrameResult> aResults;
-    Replay::FrameResult tFrameZero;
+    Replay::FrameResult tFrameZero;     // the restored game against the recording: must be equal
+    std::string sRestore;               // the restore's report
     uint32_t nPlayerGuid = 0;
     uint32_t nPerturbFrame = 0;
+    uint32_t nSharedSet = 0;            // shared globals the log set to another value than they held
     bool bClosed = false;
 };
 
-// Replays the log in a fresh game. pfnPerturb, when given, changes the live state after frame
-// nPerturbAt ran and before it is compared.
+// The replay's game, from the log alone: the host's game record (a name, a token, a pool and a
+// slot in the server, via rd_game_create), emptied of everything the engine put in it, then built
+// from frame zero. No join, no act load, no character load.
+bool Restore(Replay::Player & p, const char * szGame, Session & s, std::string * psReport) {
+    s.pGame = EngineTest::CreateGame(szGame, 0, true, 1);
+    if (!s.pGame) {
+        *psReport = "the host could not make a game record";
+        return false;
+    }
+    Replay::Game::EmptyForRestore(s.pGame);
+    const Replay::Game::RestoreReport r = Replay::Game::RestoreFrameZero(p, s.pGame);
+    *psReport = r.Text();
+    if (getenv("REPLAY_VERBOSE")) {
+        fprintf(stderr, "%s", psReport->c_str());
+        const Replay::Schema & S = Replay::GeneratedSchema();
+        const std::vector<Replay::Object> & a = p.ExpectedObjects();
+        auto Name = [&](uint16_t n) { return n == Replay::kBytesRecord ? "bytes" : S.pRecords[n].szName; };
+        std::map<std::string, uint32_t> tCount;
+        for (const Replay::Object & o : a) {
+            tCount[Name(o.nRecord)]++;
+        }
+        for (const auto & kv : tCount) {
+            fprintf(stderr, "objects: %s %u\n", kv.first.c_str(), kv.second);
+        }
+        for (size_t i = 0; i < a.size(); i++) {
+            if (a[i].nParent != Replay::kNoParent) {
+                fprintf(stderr, "inside: #%zu %s x%u in #%u %s x%u (cap %u) at +%u\n", i, Name(a[i].nRecord), a[i].nCount, a[i].nParent,
+                    Name(a[a[i].nParent].nRecord), a[a[i].nParent].nCount, a[a[i].nParent].nCapacity, a[i].nParentOffset);
+            }
+        }
+    }
+    if (!r.bOk) {
+        return false;
+    }
+    p.RestoreShared(Replay::Game::FrameGlobals());
+    s.pClient = s.pGame->pClient;
+    if (!s.pClient || s.pClient->nClientNo != kClientId) {
+        *psReport += "restore: no client " + std::to_string(kClientId);
+        return false;
+    }
+    s.pUnit = Clients::ClientGetControlUnit(s.pClient, 1);
+    return s.pUnit != nullptr;
+}
+
+// Replays the log in a game restored from it. pfnPerturb, when given, changes the live state after
+// frame nPerturbAt ran and before it is compared.
 ReplayRun Play(const std::string & sPath, const char * szGame, int nPerturbAt, void (*pfnPerturb)(Session &)) {
     ReplayRun out;
     Replay::Player p;
     std::string sError;
     REQUIRE_MESSAGE(p.Open(sPath, &sError), sError);
+    // The callback table the recording ran with is the one the replay runs with.
+    REQUIRE(p.Header().Get(Replay::Game::kCallbackTableKey) == Replay::Game::CallbackTableSlots());
     Session s;
-    REQUIRE(s.Join(szGame));
+    const bool bRestored = Restore(p, szGame, s, &out.sRestore);
+    REQUIRE_MESSAGE(bRestored, out.sRestore);
     out.nPlayerGuid = UnitGetId(s.pUnit);
-    out.tFrameZero = p.FrameZero(s.pGame, true);
+    out.tFrameZero = p.FrameZero(s.pGame, false);
+    if (getenv("REPLAY_VERBOSE")) {
+        fprintf(stderr, "frame zero after the restore: %u fields differ\n%s", out.tFrameZero.tState.nFields, out.tFrameZero.Report(40).c_str());
+    }
+    const std::vector<Replay::SharedGlobal> aShared = Replay::Game::FrameGlobals();
     Replay::FrameInputs in;
     int f = 0;
     while (p.NextFrame(&in)) {
+        out.nSharedSet += Replay::Player::SetShared(in.aShared, aShared);
         for (const Replay::PacketIn & pk : in.aPackets) {
             REQUIRE(pk.nClientId == kClientId);
+            out.nSharedSet += Replay::Player::SetShared(pk.aShared, aShared);
             memcpy(s.aReceive, pk.aBuffer, sizeof(s.aReceive));
             D2Game::PLAYER::PlayerMsg::HandleIncomingPacketAfterClientCheck(s.pGame, s.pUnit, (char *)s.aReceive, pk.nSize);
         }
@@ -469,9 +533,11 @@ TEST_CASE("replay: a recorded session replays clean, and a changed field is repo
     CHECK(t.bClosed);
     constexpr int kAt = 150;
     ReplayRun r = Play(sLog, "replay-play", kAt, PerturbPlayer);
-    MESSAGE("replay: frame zero differed in " << r.tFrameZero.tState.nFields << " fields before the resync:\n"
-                                              << r.tFrameZero.Report(12));
+    MESSAGE(r.sRestore);
+    // The restored game is the recorded one: every object, every field, every pointer.
+    CHECK_MESSAGE(r.tFrameZero.tState.nFields == 0, r.tFrameZero.Report(20));
     CHECK_MESSAGE(!r.tFrameZero.tState.bShape, r.tFrameZero.Report(20));
+    MESSAGE("replay: the log set " << r.nSharedSet << " shared globals to another value than the restored game held");
     REQUIRE(r.aResults.size() == (size_t)kFrames);
     // Without the clock capture (a Windows build: ReplayClock.h) the frames read the live clock, and
     // the fields it feeds differ every frame; those are left out there, and only there.
@@ -518,6 +584,72 @@ TEST_CASE("replay: a recorded session replays clean, and a changed field is repo
     }
     CHECK(tHit.nGameFrame == r.nPerturbFrame);
     // REPLAY_KEEP_LOG keeps it for a look with Redivivus/tools/replay-gen/replay-dump.ts.
+    if (!getenv("REPLAY_KEEP_LOG")) {
+        remove(sLog.c_str());
+    }
+}
+
+TEST_CASE("replay: a game restored from a log runs on with live input, and saves") {
+    ENGINE_TEST_REQUIRE_DATA();
+    uint32_t nFrames = 0;
+    uint64_t nBytes = 0;
+    SessionTrace t;
+    const std::string sLog = Record(&nFrames, &nBytes, &t);
+    REQUIRE_MESSAGE(!sLog.empty(), "the session could not be recorded");
+    REQUIRE(t.bClosed);
+    MESSAGE("replay: the recorded session sent " << t.nOutBytes << " bytes");
+    Replay::Player p;
+    std::string sError;
+    REQUIRE_MESSAGE(p.Open(sLog, &sError), sError);
+    Session s;
+    std::string sReport;
+    const bool bRestored = Restore(p, "replay-live", s, &sReport);
+    REQUIRE_MESSAGE(bRestored, sReport);
+    const uint32_t nFrame0 = (uint32_t)s.pGame->dwGameFrame;
+    // Live from here: the real clock, packets made now (not from the log), the frames the engine runs.
+    POINT tAt = {0, 0};
+    D2Common::Units::GetCoords(s.pUnit, &tAt);
+    const int32_t nX = tAt.x, nY = tAt.y;
+    constexpr int kLive = 200;
+    const auto aLive = std::vector<std::pair<int, Pkt>>{
+        {5, Pkt(0x03).U16((uint32_t)nX + 8).U16((uint32_t)nY)},
+        {60, Pkt(0x05).U16((uint32_t)nX + 10).U16((uint32_t)nY + 2)},
+        {100, Pkt(0x01).U16((uint32_t)nX).U16((uint32_t)nY + 6)},
+        {150, Pkt(0x03).U16((uint32_t)nX).U16((uint32_t)nY)},
+    };
+    size_t nNext = 0;
+    uint32_t nOutBytes = 0;
+    POINT tMoved = {0, 0};
+    for (int f = 0; f < kLive; f++) {
+        while (nNext < aLive.size() && aLive[nNext].first == f) {
+            s.Feed(aLive[nNext].second.a.data(), (uint32_t)aLive[nNext].second.a.size());
+            nNext++;
+        }
+        s.Frame();
+        nOutBytes += (uint32_t)s.Drain().size();
+        if (f == 99) {
+            D2Common::Units::GetCoords(s.pUnit, &tMoved);
+        }
+    }
+    CHECK((uint32_t)s.pGame->dwGameFrame == nFrame0 + kLive);
+    POINT tEnd = {0, 0};
+    D2Common::Units::GetCoords(s.pUnit, &tEnd);
+    // The run and the attack moved the restored player; the walk and the run back bring it home.
+    MESSAGE("replay: the restored player at " << nX << "," << nY << ", " << tMoved.x << "," << tMoved.y << " after the run, "
+                                              << tEnd.x << "," << tEnd.y << " at the end");
+    CHECK((tMoved.x != nX || tMoved.y != nY));
+    // A save of the restored character: the open-game path serializes it into the client's save
+    // buffer (sSaveToBuffer), which writes no file.
+    const eD2HostGameType eType = s.pGame->nGameType;
+    s.pGame->nGameType = SGAMETYPE_OBNET_HOST;
+    char szName[16] = "Replayer";
+    CHECK(D2Game::PLAYER::PlayerSave::SaveGameAllGameTypes(s.pGame, s.pUnit, szName, 0) == 1);
+    s.pGame->nGameType = eType;
+    const uint32_t nSave = Clients::GetSaveGameSize(s.pClient);
+    MESSAGE(sReport << "replay: " << kLive << " live frames after the restore, " << nOutBytes << " bytes sent, a " << nSave
+                    << "-byte save");
+    CHECK(nSave > 0);
+    CHECK(s.Leave());
     if (!getenv("REPLAY_KEEP_LOG")) {
         remove(sLog.c_str());
     }
