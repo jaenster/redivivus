@@ -3532,6 +3532,10 @@ uint32_t __fastcall FogParseFieldValue(char * szText, char * * ppszCursor, int *
     return 1;
 }
 
+int __fastcall IsSpace(char cChar) {
+    return gaCharTypeFlags[cChar] & 1;
+}
+
 char * __fastcall FogFindCharInString(char * szText, char cSearchChar) {
     char* pLastMatch = 0;
     char cChar = *szText;
