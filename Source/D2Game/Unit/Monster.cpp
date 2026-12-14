@@ -23,6 +23,4 @@ void __fastcall Unknown1(uint8_t * pObject, uint32_t dwValue) {
     *(uint32_t*)(*(uint8_t**)(pObject + 0x14) + 0x24) = dwValue;
 }
 
-static void * keep_00541830 = (0 ? (SetComponent(*(D2UnitStrc * *)0, *(uint8_t *)0, *(uint8_t *)0), (void *)0) : (void *)0);
-
 } // namespace D2Game::UNIT::Monster
