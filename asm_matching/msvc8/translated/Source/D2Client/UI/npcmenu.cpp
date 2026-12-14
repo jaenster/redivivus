@@ -4124,7 +4124,7 @@ void __stdcall CloseAllDialogs() {
 // Shrinks NPC menu row nRowIndex (EAX) to 2 options: nOptionsCount = 2 and option slot 2 cleared (string id 0, callback NULL).
 // No code or data refers to it; InitMenuOptions has the same stores inlined (rows 11, 13, 15, 21, 43). One of a run of three such helpers (004b21c0 count 2, 004b21e0 count 3, 004b2200 count 4).
 // Register argument in EAX, returns nothing.
-static void __stdcall RemoveRowOptionSlot2(int nRowIndex) {
+static inline void __stdcall RemoveRowOptionSlot2(int nRowIndex) {
     NPC::D2NpcMenuOptions[nRowIndex].nOptionsCount = 2;
     NPC::D2NpcMenuOptions[nRowIndex].nOptionStringId[2] = 0;
     NPC::D2NpcMenuOptions[nRowIndex].nOptionCallback[2] = 0;
@@ -4133,7 +4133,7 @@ static void __stdcall RemoveRowOptionSlot2(int nRowIndex) {
 // Shrinks NPC menu row nRowIndex (EAX) to 3 options: nOptionsCount = 3 and option slot 3 cleared (string id 0, callback NULL).
 // No code or data refers to it; InitMenuOptions has the same stores inlined (rows 3 and 39). One of a run of three such helpers (004b21c0 count 2, 004b21e0 count 3, 004b2200 count 4).
 // Register argument in EAX, returns nothing.
-static void __stdcall RemoveRowOptionSlot3(int nRowIndex) {
+static inline void __stdcall RemoveRowOptionSlot3(int nRowIndex) {
     NPC::D2NpcMenuOptions[nRowIndex].nOptionsCount = 3;
     NPC::D2NpcMenuOptions[nRowIndex].nOptionStringId[3] = 0;
     NPC::D2NpcMenuOptions[nRowIndex].nOptionCallback[3] = 0;
@@ -4142,7 +4142,7 @@ static void __stdcall RemoveRowOptionSlot3(int nRowIndex) {
 // Shrinks NPC menu row nRowIndex (EAX) to 4 options: nOptionsCount = 4 and option slot 4 cleared (string id 0, callback NULL).
 // No code or data refers to it; InitMenuOptions has the same stores inlined (row 41). One of a run of three such helpers (004b21c0 count 2, 004b21e0 count 3, 004b2200 count 4).
 // Register argument in EAX, returns nothing.
-static void __stdcall RemoveRowOptionSlot4(int nRowIndex) {
+static inline void __stdcall RemoveRowOptionSlot4(int nRowIndex) {
     NPC::D2NpcMenuOptions[nRowIndex].nOptionsCount = 4;
     NPC::D2NpcMenuOptions[nRowIndex].nOptionStringId[4] = 0;
     NPC::D2NpcMenuOptions[nRowIndex].nOptionCallback[4] = 0;
@@ -4151,58 +4151,32 @@ static void __stdcall RemoveRowOptionSlot4(int nRowIndex) {
 // Adds Cain's "Identify Items" (4020 NPCIdentify1) option to NPC menu row nRowIndex (EAX): slot 1 = CainIdentifyOptionCallback, nOptionsCount = 3.
 // No code or data refers to it; InitMenuOptions has the same stores inlined for the Cain rows 16, 17, 18, 19 and 38.
 // Register argument in EAX, returns nothing.
-static void __stdcall EnableCainIdentifyOption(int nRowIndex) {
+static inline void __stdcall EnableCainIdentifyOption(int nRowIndex) {
     NPC::D2NpcMenuOptions[nRowIndex].nOptionStringId[1] = 0xfb4;
     NPC::D2NpcMenuOptions[nRowIndex].nOptionCallback[1] = CainIdentifyOptionCallback;
     NPC::D2NpcMenuOptions[nRowIndex].nOptionsCount = 3;
 }
 
 void __stdcall InitMenuOptions() {
-    NPC::D2NpcMenuOptions[0xb].nOptionsCount = 2;
-    NPC::D2NpcMenuOptions[0xb].nOptionStringId[2] = 0;
-    NPC::D2NpcMenuOptions[0xb].nOptionCallback[2] = 0;
-    NPC::D2NpcMenuOptions[0xd].nOptionsCount = 2;
-    NPC::D2NpcMenuOptions[0xd].nOptionStringId[2] = 0;
-    NPC::D2NpcMenuOptions[0xd].nOptionCallback[2] = 0;
-    NPC::D2NpcMenuOptions[0xf].nOptionsCount = 2;
-    NPC::D2NpcMenuOptions[0xf].nOptionStringId[2] = 0;
-    NPC::D2NpcMenuOptions[0xf].nOptionCallback[2] = 0;
-    NPC::D2NpcMenuOptions[3].nOptionsCount = 3;
-    NPC::D2NpcMenuOptions[3].nOptionStringId[3] = 0;
-    NPC::D2NpcMenuOptions[3].nOptionCallback[3] = 0;
-    NPC::D2NpcMenuOptions[0x2b].nOptionsCount = 2;
-    NPC::D2NpcMenuOptions[0x2b].nOptionStringId[2] = 0;
-    NPC::D2NpcMenuOptions[0x2b].nOptionCallback[2] = 0;
+    RemoveRowOptionSlot2(0xb);
+    RemoveRowOptionSlot2(0xd);
+    RemoveRowOptionSlot2(0xf);
+    RemoveRowOptionSlot3(3);
+    RemoveRowOptionSlot2(0x2b);
     if (NPC::D2NpcMenuOptions[0x2b].nOptionCallback[1] == RequestMercResurrect) {
       NPC::D2NpcMenuOptions[0x2b].nOptionsCount = 3;
     }
 
-    NPC::D2NpcMenuOptions[0x27].nOptionStringId[3] = 0;
-    NPC::D2NpcMenuOptions[0x27].nOptionCallback[3] = 0;
-    NPC::D2NpcMenuOptions[0x29].nOptionStringId[4] = 0;
-    NPC::D2NpcMenuOptions[0x29].nOptionCallback[4] = 0;
-    NPC::D2NpcMenuOptions[0x15].nOptionsCount = 2;
-    NPC::D2NpcMenuOptions[0x15].nOptionStringId[2] = 0;
-    NPC::D2NpcMenuOptions[0x15].nOptionCallback[2] = 0;
+    RemoveRowOptionSlot3(0x27);
+    RemoveRowOptionSlot4(0x29);
+    RemoveRowOptionSlot2(0x15);
     NPC::D2NpcMenuOptions[0x15].nOptionStringId[1] = 0;
     NPC::D2NpcMenuOptions[0x15].nOptionCallback[1] = 0;
-    NPC::D2NpcMenuOptions[0x27].nOptionsCount = 3;
-    NPC::D2NpcMenuOptions[0x29].nOptionsCount = 4;
-    NPC::D2NpcMenuOptions[0x10].nOptionStringId[1] = 0xfb4;
-    NPC::D2NpcMenuOptions[0x10].nOptionCallback[1] = CainIdentifyOptionCallback;
-    NPC::D2NpcMenuOptions[0x10].nOptionsCount = 3;
-    NPC::D2NpcMenuOptions[0x11].nOptionStringId[1] = 0xfb4;
-    NPC::D2NpcMenuOptions[0x11].nOptionCallback[1] = CainIdentifyOptionCallback;
-    NPC::D2NpcMenuOptions[0x11].nOptionsCount = 3;
-    NPC::D2NpcMenuOptions[0x12].nOptionStringId[1] = 0xfb4;
-    NPC::D2NpcMenuOptions[0x12].nOptionCallback[1] = CainIdentifyOptionCallback;
-    NPC::D2NpcMenuOptions[0x12].nOptionsCount = 3;
-    NPC::D2NpcMenuOptions[0x13].nOptionStringId[1] = 0xfb4;
-    NPC::D2NpcMenuOptions[0x13].nOptionCallback[1] = CainIdentifyOptionCallback;
-    NPC::D2NpcMenuOptions[0x13].nOptionsCount = 3;
-    NPC::D2NpcMenuOptions[0x26].nOptionStringId[1] = 0xfb4;
-    NPC::D2NpcMenuOptions[0x26].nOptionCallback[1] = CainIdentifyOptionCallback;
-    NPC::D2NpcMenuOptions[0x26].nOptionsCount = 3;
+    EnableCainIdentifyOption(0x10);
+    EnableCainIdentifyOption(0x11);
+    EnableCainIdentifyOption(0x12);
+    EnableCainIdentifyOption(0x13);
+    EnableCainIdentifyOption(0x26);
 }
 
 // 1.14d mac: 000c5ddc
@@ -7104,10 +7078,6 @@ static void * keep_004b17e0 = (0 ? (SetShopOwnerUnit(*(D2UnitStrc * *)0), (void 
 static void * keep_004b17f0 = (0 ? (SetShopOpened(*(short *)0), (void *)0) : (void *)0);
 static void * keep_004b1800 = (0 ? (IsMessageUnhandled(*(uint16_t *)0), (void *)0) : (void *)0);
 static void * keep_004b1f60 = (0 ? (sIsItemIdentified(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
-static void * keep_004b21c0 = (0 ? (RemoveRowOptionSlot2(*(int *)0), (void *)0) : (void *)0);
-static void * keep_004b21e0 = (0 ? (RemoveRowOptionSlot3(*(int *)0), (void *)0) : (void *)0);
-static void * keep_004b2200 = (0 ? (RemoveRowOptionSlot4(*(int *)0), (void *)0) : (void *)0);
-static void * keep_004b2220 = (0 ? (EnableCainIdentifyOption(*(int *)0), (void *)0) : (void *)0);
 static void * keep_004b15f0 = (0 ? (((UnicodeChar *)0)->toLower(), (void *)0) : (void *)0);
 
 }}} // namespace D2Client::UI::npcmenu
