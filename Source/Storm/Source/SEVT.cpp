@@ -899,19 +899,19 @@ static inline void* STORMLIST_Head(const StormLinkedListStrc* pList) {
 }
 
 // The item after a link, or 0 at the end of the list.
-static D2_FORCEINLINE char* SEVT_LinkNext(const StormLinkStrc* pLink) {
+static inline char* SEVT_LinkNext(const StormLinkStrc* pLink) {
     return pLink->pNext <= 0 ? nullptr : (char*)pLink->pNext;
 }
 
 // The first break command, or 0.
 // codegen-chosen: the head read through a local of its own, so it stays a value and is not folded into the loop test
-static D2_FORCEINLINE char* SEVT_BreakCmdHead() {
+static inline char* SEVT_BreakCmdHead() {
     char* pHead = SEVT_LinkNext(&gpSevtBreakCmdListHead.head);
     return pHead;
 }
 
 // Takes a break command out of the list and frees it, returning the node after it.
-static D2_FORCEINLINE BREAKCMD* SEVT_DeleteBreakCmdInline(BREAKCMD* pBreakCmd) {
+static inline BREAKCMD* SEVT_DeleteBreakCmdInline(BREAKCMD* pBreakCmd) {
     StormLinkStrc* pLink = pBreakCmd ? &pBreakCmd->m_link : &gpSevtBreakCmdListHead.head;
     BREAKCMD* pNext = pLink->pNext > 0 ? (BREAKCMD*)pLink->pNext : nullptr;
     StormLinkStrc* pPrev = pBreakCmd->m_link.pPrevLink;
