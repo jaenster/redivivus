@@ -715,7 +715,7 @@ void __fastcall SetBossNo(D2UnitStrc * pUnit, int16_t nBossNo) {
     MONSTER_SetBossNoInline(pUnit, nBossNo);
 }
 
-static int __fastcall GetDurielUnk(D2UnitStrc * pUnit) {
+static inline int __fastcall GetDurielUnk(D2UnitStrc * pUnit) {
     if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER ? pUnit->pUnitData.pUnitDataMonster : 0)) {
       return 0;
     }
@@ -1223,7 +1223,6 @@ static void __stdcall sSpawnMinionsForBoss(D2RoomCoordListStrc * pCoordList, int
     }
 }
 
-static void * keep_005a0220 = (0 ? (GetDurielUnk(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
 static void * keep_005a0240 = (0 ? (SetDurielUnk(*(D2UnitStrc * *)0, *(int *)0), (void *)0) : (void *)0);
 
 } // namespace D2Game::Monsters
@@ -2332,13 +2331,7 @@ void __fastcall CastLightningUniqueBolts(::SGAMEDATA * pGame, D2UnitStrc * pUnit
     if (!bShouldTrigger) {
       return;
     }
-    if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER ? pUnit->pUnitData.pUnitDataMonster : 0)) {
-      nSkillLevel = 0;
-    } else {
-      nSkillLevel = pUnit->pUnitData.pUnitDataMonster->nDurielUnk;
-    }
-
-    nSkillLevel = pGame->dwGameFrame - nSkillLevel;
+    nSkillLevel = pGame->dwGameFrame - GetDurielUnk(pUnit);
     if (nSkillLevel < 0) {
       nSkillLevel = -nSkillLevel;
     }
