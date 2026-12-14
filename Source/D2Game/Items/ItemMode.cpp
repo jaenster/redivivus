@@ -1012,14 +1012,6 @@ static inline uint8_t ITEMMODE_GetQuestIndexInline(const D2ItemsTxt * pItemsTxt)
     return nQuest;
 }
 
-// codegen-chosen: the unique-items row and the item test, forced inline as the original expands them
-static D2_FORCEINLINE D2UniqueItemsTxt * ITEMMODE_GetUniqueItemsLineInline(int32_t nFileIndex) {
-    if (nFileIndex >= 0 && nFileIndex < D2Common::ITEMS::Items::sgptDataTable->nTxtUniqueItemsSize) {
-      return &D2Common::ITEMS::Items::sgptDataTable->pTxtUniqueItems[nFileIndex];
-    }
-    return nullptr;
-}
-
 static inline BOOL ITEMMODE_IsItemInline(D2UnitStrc * pUnit) {
     return pUnit && UnitGetType(pUnit) == UNIT_ITEM;
 }
@@ -1028,8 +1020,8 @@ static inline BOOL ITEMMODE_IsItemInline(D2UnitStrc * pUnit) {
 // 1.14d mac: 001b70a4
 static BOOL __stdcall sCheckDuplicateQuestItem(D2UnitStrc * pUnit, D2ItemsTxt * pOtherItemsTxt, D2UnitStrc * pUnit2) {
     int32_t nUniqueId = -1;
-    if (pUnit && UnitGetType(pUnit) == UNIT_ITEM && D2Common::ITEMS::Items::GetItemQuality(pUnit) == QUALITY_UNIQUE && D2Common::ITEMS::Items::GetItemDataFileIndex(pUnit) >= 0) {
-      D2UniqueItemsTxt* pUniqueTxt = ITEMMODE_GetUniqueItemsLineInline(D2Common::ITEMS::Items::GetItemDataFileIndex(pUnit));
+    if (D2Common::Units::GetType(pUnit) == UNIT_ITEM && D2Common::ITEMS::Items::GetItemQuality(pUnit) == QUALITY_UNIQUE && D2Common::ITEMS::Items::GetItemDataFileIndex(pUnit) >= 0) {
+      D2UniqueItemsTxt* pUniqueTxt = D2Common::DATATBLS::ItemTbls::InvGetUniqueItemsTxtLine(D2Common::ITEMS::Items::GetItemDataFileIndex(pUnit));
       if (pUniqueTxt && pUniqueTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[2]) {
         nUniqueId = pUniqueTxt->wId;
       }
