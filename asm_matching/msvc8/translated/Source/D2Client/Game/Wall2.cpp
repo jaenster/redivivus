@@ -1072,14 +1072,6 @@ static void __stdcall sInsertUnitShadowDraw(D2Wall2DrawListStrc * pDrawList, D2W
 }
 
 // The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_20(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlags >> 20 & 1;
-}
-
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
 static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_7(D2UnitStrc * p) {
     if (!p) {
         return 0;
@@ -1209,7 +1201,7 @@ BOOL __stdcall CollectRoomTilesAndUnits(D2RoomStrc * pRoom, D2Wall2DrawContextSt
       D2Wall2CellStrc* pCell = &pWall2->pWall2[nIsoX + pWall2->nWall2GridDim * nIsoY];
       if (UNIT::CUnit::IsAlive(pUnit)) {
         sInsertUnitDraw(pWall2, pCell, pUnit);
-      } else if (FlagBit_D2UnitStrc_eUnitFlags_20(pUnit)) {
+      } else if (D2Common::Units::CheckFlags(pUnit, UNITFLAG_PREDRAW)) {
         sInsertUnitDraw(pWall2, pCell, pUnit);
       } else {
         sInsertUnitDrawBelow(pWall2, pUnit, pCell);
