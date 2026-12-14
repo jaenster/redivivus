@@ -284,19 +284,22 @@ uint16_t __stdcall RollMagicAffixLegacy(D2UnitStrc * pUnit, int32_t bSpawnableOn
       if (nForcedAffix > 0) {
         nForcedAffix += nBaseIndex;
         if (nForcedAffix > 0) {
-          // codegen-chosen: a found candidate leaves the search through a goto past the not-found reset, as the original lays it out.
+          D2MagicAffixCandidateStrc* pFound = nullptr;
           for (int i = 0; i < nCandidates; i++) {
             D2MagicAffixCandidateStrc* pCurrent = &aCandidates[i];
             if (pCurrent->nAffixIndex == nForcedAffix - 1) {
-              nAffixIndex = pCurrent->nAffixIndex;
-              pCandidate = pCurrent;
-              goto ApplyStats;
+              pFound = pCurrent;
+              break;
             }
           }
-          nAffixIndex = -1;
+          if (pFound) {
+            nAffixIndex = pFound->nAffixIndex;
+            pCandidate = pFound;
+          } else {
+            nAffixIndex = -1;
+          }
         }
       }
-ApplyStats:
       if (bApplyStats) {
         D2Common::ITEMS::ItemMods::ApplyRuneAndGemStats(0, nullptr, pUnit, pCandidate->pAffixTxt, 0, 0);
       }
