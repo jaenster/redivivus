@@ -674,7 +674,7 @@ Neither step copies the original Rich block or supplies product IDs.
   It requires contiguous placement with the original alignment and
   verifies 2,424 symbol addresses in the resulting map. Compiling five
   users with the project compatibility macro for `vsnprintf` removed
-  preserves all 224 code blocks. The ordered objects use that public
+  preserves all 218 code blocks. The ordered objects use that public
   spelling at the same eight calls. VC8 resolves the weak alias through
   its own `vsnprintf.obj`.
 * [historical_zlib.py](historical_zlib.py) checks all 16 project C and
