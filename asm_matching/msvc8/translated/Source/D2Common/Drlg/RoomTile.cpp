@@ -1490,12 +1490,6 @@ void __fastcall SubTypeWpShrine(D2DrlgWallLayerGridsStrc * pWallLayerGrids) {
 
 }} // namespace D2Common::Drlg
 
-namespace D2Common { namespace Drlg { namespace RoomTile {
-
-static void * keep_0066f180 = (0 ? (ClearSelectTileListsInline(*(D2RoomExStrc * *)0), (void *)0) : (void *)0);
-
-}}} // namespace D2Common::Drlg::RoomTile
-
 namespace D2Common { namespace Drlg {
 
 static void * keep_0066f350 = (0 ? (sGetSecondaryFloorGridFlags(*(int32_t *)0, *(int32_t *)0, *(D2LvlSubTxt * *)0), (void *)0) : (void *)0);
