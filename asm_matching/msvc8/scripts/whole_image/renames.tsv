@@ -105,3 +105,5 @@ s___AV__TSExplicitList_UStringEntr_0074366c	gszTypeNameExplicitListStringEntryNo
 s___AV__TSHashObjectChunk_UCELLIST_00741fb4	gszTypeNameHashObjectChunkCELLIST
 ?SYSTEM_EnterCriticalSection@crashy@_3rdparty@Fog@@YGPAU_RTL_CRITICAL_SECTION@@PAU4@@Z	??0CDbgHelpLock@NDebugHelp@crashy@_3rdparty@Fog@@QAE@XZ
 ?LeaveCriticalSection_System@crashy@_3rdparty@Fog@@YGXXZ	??1CDbgHelpLock@NDebugHelp@crashy@_3rdparty@Fog@@QAE@XZ
+??0Library@@QAE@XZ	??0Library@NWardenClient@@QAE@XZ
+??_7Library@@6B@	??_7Library@NWardenClient@@6B@

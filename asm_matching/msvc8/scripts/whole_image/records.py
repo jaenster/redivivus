@@ -141,29 +141,6 @@ def read_only_tree(link, obj, sec):
     link.order.insert(link.order.index(lengths.removeprefix("_")) + 1, counts.removeprefix("_"))
 
 
-def library_type(obj, sec):
-    # The old unqualified name occurs only in read-only RTTI records.
-    old = "??_R0?AULibrary@@@8"
-    (source,) = [
-        (at - obj.table) // 18 for at, _, s, _, _, _ in obj.symbols() if s == sec and obj.name(at) == old
-    ]
-    target = obj.external("??_R0?AULibrary@NWardenClient@@@8")
-    count = 0
-    for h in obj.headers:
-        if obj.data[h : h + 6] == b".debug":
-            continue
-        for j in range(obj.uint(h + 32) & 65535):
-            pos = obj.uint(h + 24) + 10 * j + 4
-            if obj.uint(pos) == source:
-                if obj.data[h : h + 6] != b".rdata":
-                    raise ValueError("Unexpected Library type reference")
-                obj.put(pos, target)
-                count += 1
-    if count != 2:
-        raise ValueError("Unexpected Library RTTI")
-    obj.discard(sec)
-
-
 def unplaced(link):
     """Audit every initialized section left out of the address order.
 
@@ -200,9 +177,6 @@ def unplaced(link):
             if tu.endswith("/trees") and tree in names:
                 read_only_tree(link, obj, s)
                 special.append("tree")
-            elif tu.endswith("/WardenClient") and "??_R0?AULibrary@@@8" in names:
-                library_type(obj, s)
-                special.append("rtti")
             else:
                 if used is None:
                     used = obj.references()
@@ -216,7 +190,7 @@ def unplaced(link):
     (link.out / "unused-data.tsv").write_text(
         "tu\tsection\tsize\tnames\n" + "\n".join(removed) + "\n", encoding="utf-8"
     )
-    if len(removed) != 49 or sorted(special) != ["rtti", "tree"]:
+    if len(removed) != 49 or special != ["tree"]:
         raise ValueError(f"Unordered data changed: {len(removed)} removed, {special}")
 
 

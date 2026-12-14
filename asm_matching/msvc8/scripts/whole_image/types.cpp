@@ -19,7 +19,6 @@ class __declspec(dllexport) ListBoxImplementation : public UIWidget {};
 namespace LogManager { struct Message {}; }
 namespace Storm { namespace SFile {struct ARCHIVEREC {};}}
 namespace NewsTable { struct Item {}; }
-namespace NWardenClient { struct Library {}; }
 struct FILEREC {};struct EVENTREC {}; struct REQUEST {}; struct AUDIOSTREAM {};
 struct HANDLER {}; struct WNDREC {}; struct BREAKCMD {}; struct SGAMEDATA {};
 struct TALLOCREC {}; struct TMESSAGESOURCE {}; struct TCELENTRY {}; struct CELLIST {};
@@ -33,7 +32,7 @@ const type_info* descriptors[] = {
     &typeid(WNDREC), &typeid(unsigned int), &typeid(unsigned char), &typeid(char),
     &typeid(BREAKCMD), &typeid(SGAMEDATA), &typeid(TSExplicitList<SGAMEDATA>),
     &typeid(TSHashObjectChunk<SGAMEDATA,HASHKEY_NONE>), &typeid(TALLOCREC),
-    &typeid(NWardenClient::Library), &typeid(TMESSAGESOURCE), &typeid(NewsTable::Item),
+    &typeid(TMESSAGESOURCE), &typeid(NewsTable::Item),
     &typeid(TCELENTRY), &typeid(CELLIST), &typeid(TSExplicitList<CELLIST>),
     &typeid(TSHashObjectChunk<CELLIST,HASHKEY_NONE>), &typeid(MappingEntryNode),
     &typeid(StringEntryNode), &typeid(TSExplicitList<StringEntryNode>),

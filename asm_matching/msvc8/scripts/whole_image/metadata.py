@@ -44,7 +44,6 @@ def type_order(original, probe, text):
         return image.get_string_at_rva(ptr(image, va + 12) + 8 - 0x400000)
 
     namespaces = {
-        b".?AULibrary@@": b".?AULibrary@NWardenClient@@",
         b".?AVReport@crashy@_3rdparty@Fog@@": b".?AVReport@crashy@@",
     }
     classes = {}
@@ -273,7 +272,7 @@ def add(link, files, parts):
                     raise ValueError(key)
                 blob = blob[:8]
         records.append((key, sec, blob, refs))
-    if len(records) != 82 or len(addresses) != 46:
+    if len(records) != 81 or len(addresses) != 45:
         raise ValueError("Unexpected RTTI output")
     tables, locations = table_records(pe)
     records.extend(tables)

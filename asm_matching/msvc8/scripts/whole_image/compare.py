@@ -39,7 +39,7 @@ def renames():
 def evidence(name):
     with (ROOT / f"evidence/{name}.tsv").open(encoding="utf-8-sig", newline="") as f:
         rows = list(csv.DictReader(f, delimiter="\t"))
-    if name == "funcmap":
+    if name in ("funcmap", "datamap"):
         names = renames()
         for row in rows:
             row["symbol"] = names.get(row["symbol"], row["symbol"])
