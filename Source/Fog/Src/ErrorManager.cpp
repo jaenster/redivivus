@@ -425,7 +425,7 @@ void __fastcall Unknown12(int32_t nReserved) {
 
 // Unreferenced in 1.14d. The category arrives in ECX and the text in EAX, both passed on to the
 // log call: push eax; push "%s"; push ecx.
-static void __stdcall sLogStringConditional(char * szCategory, char * szText, int32_t nLogLevel) {
+static inline void __stdcall sLogStringConditional(char * szCategory, char * szText, int32_t nLogLevel) {
     if (nLogLevel) {
       LogManager::LogWithCategory(szCategory, "%s", szText);
       return;
@@ -433,7 +433,6 @@ static void __stdcall sLogStringConditional(char * szCategory, char * szText, in
 
     LogManager::LogWithCategoryVarArgs(szCategory, "%s", szText);
 }
-static void * keep_00407fc0 = (0 ? (sLogStringConditional(*(char * *)0, *(char * *)0, *(int32_t *)0), (void *)0) : (void *)0);
 
 // 1.14d mac: 002ef339
 uint32_t __stdcall GetErrorState() {
@@ -525,7 +524,7 @@ static void __stdcall sFormatDebugOutput(int bFlags, char * szText, va_list vaAr
       /* LPCSTR lpOutputString for OutputDebugStringA */ OutputDebugStringA(szOutputBuffer);
     }
     if (bFlags & 1) {
-      LogManager::LogWithCategoryVarArgs("LOG", "%s", szOutputBuffer);
+      sLogStringConditional("LOG", szOutputBuffer, 0);
     }
     if (bFlags & 0x18) {
       /* int nVirtKey for GetKeyState */ GetKeyState(0x14);
@@ -966,7 +965,7 @@ void ErrorHandler(eFOG_ErrorType eErrorType, char * szFile, int32_t nLine, char 
         szReasonFormat = "<no reason given>";
       }
 
-      LogManager::LogWithCategoryVarArgs("", "%s", "---finished error callback---\n");
+      sLogStringConditional("", "---finished error callback---\n", 0);
       LogManager::ExitOrCrashCleanUpJmp();
       bIsFatalErrorType = eErrorType == ERROR_AssertionFailure || eErrorType == ERROR_Halt || eErrorType == ERROR_OutOfMemoryError; // steer-ok: the original evaluates the fatal-type test before the debugger check and the message calls
 
@@ -1027,7 +1026,7 @@ void __fastcall ShowUnrecoverableErrorDialog(int32_t eErrorType, char * szText, 
     char szTitleBuffer[256];
     if (szText) {
       Storm::Source::SSTR::SStrPrintf(szFormattedMessageBuffer, sizeof(szFormattedMessageBuffer), "--------  FILE: %s    LINE: %d  --------\n\n", StripPathPrefixToRelative(szText), nLine);
-      LogManager::LogWithCategory("", "%s", szFormattedMessageBuffer);
+      sLogStringConditional("", szFormattedMessageBuffer, 1);
     }
     if (!szSourceFile) {
       void* pAddress = GetInstructionPointer();
@@ -1048,7 +1047,7 @@ void __fastcall ShowUnrecoverableErrorDialog(int32_t eErrorType, char * szText, 
     Storm::Source::SSTR::SStrPrintf(szTitleBuffer, sizeof(szTitleBuffer), "%s Error", "Diablo II");
     strcpy(szMessageBoxBuffer, szFinalErrorMessage);
     strcat(szFinalErrorMessage, "\n");
-    LogManager::LogWithCategoryVarArgs("", "%s", szFinalErrorMessage);
+    sLogStringConditional("", szFinalErrorMessage, 0);
     LogManager::ExitOrCrashCleanUpJmp();
     MessageBoxA(NULL, szMessageBoxBuffer, szTitleBuffer, 0x30);
 }
