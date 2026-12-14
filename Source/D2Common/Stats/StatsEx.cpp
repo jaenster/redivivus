@@ -1834,11 +1834,13 @@ void __stdcall AttachStatListToUnit(D2UnitStrc * pOp45Owner, D2StatListExStrc * 
     }
 
     DetachAndRecalc(pStatsEx);
-    for (D2StatListExStrc* pAncestor = pUnitStatsEx; pAncestor; pAncestor = pAncestor->sStatList.pParent) {
+    D2StatListExStrc* pAncestor = pUnitStatsEx;
+    do {
       if (pStatsEx == pAncestor) {
         return;
       }
-    }
+      pAncestor = pAncestor->sStatList.pParent;
+    } while (pAncestor);
 
     if (pStatsEx->sStatList.nFlags & 4) {
       pUnitStatsEx->sStatList.nFlags |= 2;
@@ -1876,12 +1878,13 @@ void __stdcall AttachStatListToUnit(D2UnitStrc * pOp45Owner, D2StatListExStrc * 
       D2StatStrc* pStat = pEffectiveStats->pStatInfo;
       D2StatStrc* pStatEnd = &pStat[pEffectiveStats->wStatCount];
       int32_t nOp45Count = 0;
-      for (; pStat < pStatEnd; pStat++) {
+      while (pStat < pStatEnd) {
         int32_t nPackedStatId = pStat->uKey.nPackedStatId;
         D2ItemStatCostTxt* pItemStatCostTxt = ITEMS::Items::TXT_ItemStatCost_GetLineInline(nPackedStatId >> 16 & 0xffff);
         if (pItemStatCostTxt && pItemStatCostTxt->bHasOp4Or5Dependency) {
           anOp45Stats[nOp45Count++] = nPackedStatId;
         }
+        pStat++;
       }
 
       for (int32_t nOp45Idx = 0; nOp45Idx < nOp45Count; nOp45Idx++) {
