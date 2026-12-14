@@ -1268,6 +1268,5 @@ D2UnitStrc * __fastcall FindNearbyCorpse(::SGAMEDATA * pGame, D2UnitStrc * pUnit
 }
 
 
-static void * keep_005d1080 = (0 ? (GetThornsPercent(*(D2UnitStrc * *)0, *(D2UnitStrc * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Game::SKILLS::SkillEMonst
