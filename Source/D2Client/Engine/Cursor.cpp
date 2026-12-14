@@ -210,7 +210,7 @@ static int32_t sUIGetCursorMaxFrames(int32_t nCursorIndex) {
 }
 
 // Switches the cursor to another entry of the cursor table, from its first frame.
-static void SetCursorDataIndex(int32_t nIndex) {
+static inline void SetCursorDataIndex(int32_t nIndex) {
     nCursorDataIndex = nIndex;
     gCursorAnimationFrame = 0;
 }
@@ -242,8 +242,7 @@ void __stdcall UIHandleCursorMouseMove(D2UIMouseMsgStrc * pMsgEvent) {
       if (CursorData[nCursorDataIndex].bKeyPressSwitch) {
         pMsgEvent->bHandled = 0;
         ItemTypeOnHand = nButtonMode;
-        nCursorDataIndex = 4;
-        gCursorAnimationFrame = 0;
+        SetCursorDataIndex(4);
         return;
       }
       pMsgEvent->bHandled = 0;
@@ -331,8 +330,7 @@ int __fastcall UIInitCursor(int32_t nCursorType) {
 
     gnCursorInitialized = 1;
     ItemTypeOnHand = 1;
-    nCursorDataIndex = 5;
-    gCursorAnimationFrame = 0;
+    SetCursorDataIndex(5);
     gwCursorAnimUnknownField = 0;
     gnCursorAnimStartTick = GetTickCount();
     MouseX = UI::ui::ScreenSizeX / 2;
@@ -385,14 +383,12 @@ void __stdcall UIAnimateCursorForward() {
     }
     if (ItemTypeOnHand == 2) {
       ItemTypeOnHand = 4;
-      nCursorDataIndex = 3;
-      gCursorAnimationFrame = 0;
+      SetCursorDataIndex(3);
       return;
     }
     if (ItemTypeOnHand == 5) {
       ItemTypeOnHand = 1;
-      nCursorDataIndex = 5;
-      gCursorAnimationFrame = 0;
+      SetCursorDataIndex(5);
       return;
     }
 
@@ -416,8 +412,7 @@ void __stdcall UIAnimateCursorBackward() {
     }
 
     ItemTypeOnHand = 1;
-    nCursorDataIndex = 5;
-    gCursorAnimationFrame = 0;
+    SetCursorDataIndex(5);
 }
 
 // 1.14d mac: 00063674
@@ -439,8 +434,7 @@ void __stdcall UIUpdateCursorAnimation() {
     }
 
     ItemTypeOnHand = 2;
-    nCursorDataIndex = 2;
-    gCursorAnimationFrame = 0;
+    SetCursorDataIndex(2);
     return;
 }
 
@@ -635,16 +629,13 @@ void __stdcall UIHandleMousePositionUpdate(D2UIMouseMsgStrc * pMsg) {
     gnCursorAnimStartTick = GetTickCount();
     if (ItemTypeOnHand == 4 || ItemTypeOnHand == 2) {
       ItemTypeOnHand = 3;
-      nCursorDataIndex = 2;
-      gCursorAnimationFrame = 0;
+      SetCursorDataIndex(2);
       gCursorAnimationFrame = sUIGetCursorMaxFrames(2) - 0x100;
     }
 
     pMsg->bHandled = 0;
     pMsg->dwResult = 0;
 }
-
-static void * keep_00467ee0 = (0 ? (SetCursorDataIndex(*(int32_t *)0), (void *)0) : (void *)0);
 
 } // namespace D2Client::Cursor
 
