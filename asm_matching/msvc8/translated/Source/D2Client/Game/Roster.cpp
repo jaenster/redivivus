@@ -144,7 +144,7 @@ static void __stdcall InitFields(D2RosterStrc * pRoster, char * szPlayerName, ch
 
 // @sourcefile .\GAME\Roster.cpp
 // 1.14d mac: 00075273
-static void sFreeRosterLinkList(D2RosterStrc * pRoster) {
+static inline void sFreeRosterLinkList(D2RosterStrc * pRoster) {
     D2RosterLinkListStrc* pRosterLinkList = pRoster->pRosterLinkList;
     while (pRosterLinkList) {
       D2RosterLinkListStrc* pNext;
@@ -161,21 +161,12 @@ static void sFreeRosterLinkList(D2RosterStrc * pRoster) {
 // 1.14d mac: 000752c5
 void __stdcall ClearBothRosterLists() {
     D2RosterStrc* pNextOther;
-    D2RosterLinkListStrc* pNextOtherLink;
-    D2RosterLinkListStrc* pOtherLink;
     D2RosterStrc* pOther = gpRosterPlayers;
     while (pOther) {
       pNextOther = pOther->pNext;
       UNIT::PlayerList::FreePlayerList(pOther->pPlayerList);
       pOther->pPlayerList = 0;
-      pOtherLink = pOther->pRosterLinkList;
-      while (pOtherLink) {
-        pNextOtherLink = pOtherLink->pNext;
-        D2_FREE_AT(pOtherLink, ".\\GAME\\Roster.cpp", 0x110);
-        pOtherLink = pNextOtherLink;
-      }
-
-      pOther->pRosterLinkList = 0;
+      sFreeRosterLinkList(pOther);
       D2_FREE_AT(pOther, ".\\GAME\\Roster.cpp", 0x14d);
       pOther = pNextOther;
     }
@@ -186,14 +177,7 @@ void __stdcall ClearBothRosterLists() {
       pNextOther = pOther->pNext;
       UNIT::PlayerList::FreePlayerList(pOther->pPlayerList);
       pOther->pPlayerList = 0;
-      pOtherLink = pOther->pRosterLinkList;
-      while (pOtherLink) {
-        pNextOtherLink = pOtherLink->pNext;
-        D2_FREE_AT(pOtherLink, ".\\GAME\\Roster.cpp", 0x110);
-        pOtherLink = pNextOtherLink;
-      }
-
-      pOther->pRosterLinkList = 0;
+      sFreeRosterLinkList(pOther);
       D2_FREE_AT(pOther, ".\\GAME\\Roster.cpp", 0x159);
       pOther = pNextOther;
     }
@@ -1482,7 +1466,6 @@ void __fastcall PlayerLeft(int32_t nPlayerUid) {
 }
 
 static void * keep_004792c0 = (0 ? (HasLinkedGUID(*(D2RosterStrc * *)0, *(int32_t *)0), (void *)0) : (void *)0);
-static void * keep_00479470 = (0 ? (sFreeRosterLinkList(*(D2RosterStrc * *)0), (void *)0) : (void *)0);
 static void * keep_00479770 = (0 ? (sAllocRosterPartyList(*(uint16_t *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Client::GAME::Roster
