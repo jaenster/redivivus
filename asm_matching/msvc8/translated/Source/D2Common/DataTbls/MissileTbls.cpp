@@ -393,6 +393,4 @@ int32_t __stdcall CalcVelocity(int32_t nMissileId, int32_t nLevel) {
     return 0;
 }
 
-static void * keep_00661a30 = (0 ? (sCheckAndClampField(*(uint32_t *)0, *(int *)0, *(int *)0, *(int32_t *)0, *(D2BinFieldInputStrc * *)0, *(int32_t *)0), (void *)0) : (void *)0);
-
 }}} // namespace D2Common::DATATBLS::MissileTbls
