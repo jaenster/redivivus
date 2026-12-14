@@ -863,10 +863,6 @@ int __fastcall IniParseCommandLineArg(uint8_t * pbArgName, char * szCmdLine, cha
     return nConfigIdx;
 }
 
-void __stdcall CloseDiablo() {
-    exit(-1);
-}
-
 void __fastcall ParseCommandLineAndPutIntoD2IniData(char * szText, int, D2IniConfigStrc * pD2IniData) {
     long int nConfigIdx;
     int nDstOffset;

@@ -42,7 +42,6 @@ void __fastcall ConvertToLowercase(char * szString);
 int32_t __stdcall IniFindConfigValueIndex(uint8_t * pbArgName);
 uint32_t __fastcall IniIsDelimiterChar(char cChar);
 int __fastcall IniParseCommandLineArg(uint8_t * pbArgName, char * szCmdLine, char * pOutValue);
-void __stdcall CloseDiablo();
 void __fastcall ParseCommandLineAndPutIntoD2IniData(char * szText, int, struct D2IniConfigStrc * pD2IniData);
 void __fastcall InitD2IniAndIgnorelist(struct D2IniConfigStrc * D2IniData, char * szCommandLine);
 // Dispatch current app mode via ApplicationBootstrapArray: init -> run -> shutdown for selected mode.
