@@ -33,12 +33,12 @@ static int32_t __stdcall sSetDispatchTableEntry(D2MagicAffixCandidateStrc * pCan
     return nCount;
 }
 
-static int32_t __stdcall sGetDispatchTableRange(int32_t pDispatchTable, int32_t nCount, int32_t nIndex) {
+static inline D2RareAffixCandidateStrc * __stdcall sGetDispatchTableRange(D2RareAffixCandidateStrc * pCandidates, int32_t nCount, int32_t nIndex) {
     if (nIndex >= nCount) {
-      return 0;
+      return nullptr;
     }
 
-    return pDispatchTable + nIndex * 8;
+    return &pCandidates[nIndex];
 }
 
 // Returns max(nValue * nPercent / 100, nMinimum): nValue in EAX, nMinimum in ESI, nPercent on the stack (RET 4); the throw-damage scaling of the crude-quality item mods. Was named SKILLITEMS_NoOp.
@@ -545,7 +545,7 @@ uint16_t __fastcall GetMaxAffixGroupClassic(int32_t pThis, int, D2UnitStrc * pUn
     }
 
     int nPick = Seed::RollBetweenMinAndMax(D2Common::ITEMS::Items::GetItemSeed(pUnit), 0, nCandidateCount);
-    D2RareAffixCandidateStrc* pCandidate = nPick < nCandidateCount ? &aCandidates[nPick] : nullptr;
+    D2RareAffixCandidateStrc* pCandidate = sGetDispatchTableRange(aCandidates, nCandidateCount, nPick);
     if (!pCandidate) {
       return 0;
     }
@@ -590,7 +590,7 @@ uint16_t __fastcall GetMaxToRoll(int32_t pThis, int, D2UnitStrc * pUnit) {
     }
 
     int nPick = Seed::RollBetweenMinAndMax(D2Common::ITEMS::Items::GetItemSeed(pUnit), 0, nCandidateCount);
-    D2RareAffixCandidateStrc* pCandidate = nPick < nCandidateCount ? &aCandidates[nPick] : nullptr;
+    D2RareAffixCandidateStrc* pCandidate = sGetDispatchTableRange(aCandidates, nCandidateCount, nPick);
     if (!pCandidate) {
       return 0;
     }
@@ -1366,6 +1366,5 @@ int Unknown1() {
     return 0x2b;
 }
 
-static void * keep_005c0d20 = (0 ? (sGetDispatchTableRange(*(int32_t *)0, *(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Game::SKILLS::Items
