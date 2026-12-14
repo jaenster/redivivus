@@ -3,6 +3,8 @@
 #include "Source/D2Common/Drlg/DrlgWarp.h"
 #include "Source/D2Common/Drlg/D2DrlgLevelStrc.h"
 #include "Source/D2Common/Drlg/DrlgRoom.h"
+#include "Source/D2Common/Seed.h"
+#include "Source/D2Common/DataTbls/ObjectTbls.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Common/D2UnitStrc.h"
 #include "Source/D2Common/DataTbls/LvlTbls.h"
@@ -119,6 +121,13 @@ void __fastcall UpdateWarpRoomExSelect(D2RoomExStrc * pRoomEx, eD2LevelId eLevel
     for (pTileData = pTileGrid->pTileListSetOnSelect; pTileData; pTileData = pTileData->pNext) {
       pTileData->nFlags |= 8;
     }
+}
+
+// 1.14d mac: 00150f0a
+// Initializes the room's runtime data and returns its room.
+static inline D2RoomStrc * InitAndGetRoomInline(D2RoomExStrc * pRoomEx) {
+    DUNGEON::Dungeon::InitRoomEx(pRoomEx);
+    return pRoomEx->pRoom;
 }
 
 void __fastcall UpdateWarpRoomExDeselect(D2RoomExStrc * pRoomEx, eD2LevelId eLevel) {
@@ -240,12 +249,77 @@ D2RoomExStrc * __fastcall GetRandomPresetSpawnPoint(D2DrlgLevelStrc * pLevel, in
     return GetRoomOfCoords(*pnOutX, *pnOutY, pLevel->pDrlg, nullptr, pLevel);
 }
 
+// Finds a waypoint room in a level. Iterates rooms checking waypoint flags,
+// then scans preset units for UNIT_OBJECT with SubClass waypoint bit (0x40).
+// Outputs waypoint world coordinates into pX/pY.
+// Called by FindSpawnLocationInLevel.
+static D2RoomExStrc * __stdcall sFindWaypointRoomAndCoords(int * pX, int * pY, D2DrlgLevelStrc * pLevel) {
+    D2ObjectsTxt* pObjectTxt;
+    D2RoomExStrc* pRoomEx = pLevel->pRoomExFirst;
+    while (true) {
+      uint32_t nWaypointFlags;
+      if (!pRoomEx) {
+        return nullptr;
+      }
+
+      nWaypointFlags = GetWaypointFlags(pRoomEx);
+      if (nWaypointFlags) {
+        break;
+      }
+
+      pRoomEx = pRoomEx->pRoomExNext;
+    }
+
+    DUNGEON::Dungeon::InitRoomEx(pRoomEx);
+    D2PresetUnitStrc* pPresetUnit = pRoomEx->pPresetUnit;
+    if (!pPresetUnit) {
+      return pRoomEx;
+    }
+
+    while (pPresetUnit->eType != UNIT_OBJECT || pPresetUnit->nClassId >= 0x23d || (pObjectTxt = DATATBLS::ObjectTbls::ObjectsGetLine(pPresetUnit->nClassId) , !(pObjectTxt->SubClass & 0x40U))) {
+      pPresetUnit = pPresetUnit->pPresetUnitNext;
+      if (!pPresetUnit) {
+        return pRoomEx;
+      }
+    }
+
+    *pX = pPresetUnit->nPosX / 5 + pRoomEx->sCoords.WorldPosition.x;
+    *pY = pPresetUnit->nPosY / 5 + pRoomEx->sCoords.WorldPosition.y;
+    return pRoomEx;
+}
+
 // Gets the room at the level's center position offset by (nOffsetX, nOffsetY).
 // Computes center as (WorldPos + WorldSize/2 - 2) plus the offsets.
 D2RoomExStrc * __fastcall GetRoomAtLevelCenterOffset(D2DrlgLevelStrc * pLevel, int, int32_t nOffsetX, int32_t nOffsetY) {
     int nX = pLevel->sCoordinatesAndSize.WorldSize.x / 2 + pLevel->sCoordinatesAndSize.WorldPosition.x - 2 + nOffsetX; // steer-ok: the original computes the x coordinate before the y coordinate
     int nY = pLevel->sCoordinatesAndSize.WorldSize.y / 2 + pLevel->sCoordinatesAndSize.WorldPosition.y - 2 + nOffsetY;
     return GetRoomOfCoord(pLevel, nX, nY);
+}
+
+// Selects a random room from the level's room list.
+// Asserts that the level and its room list are non-null.
+// Uses RandomRandomNumberSelector with the level seed and room count.
+// Called by FindSpawnLocationInLevel as fallback.
+static D2RoomExStrc * sGetRandomRoomFromLevel(D2DrlgLevelStrc * pLevel) {
+    uint32_t nRandomIndex;
+    if (!pLevel) {
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x13e);
+      exit(-1);
+    } else {
+      D2RoomExStrc* pRoomEx;
+      if (!pLevel->pRoomExFirst) {
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x13f);
+        exit(-1);
+      }
+
+      nRandomIndex = Seed::RandomRandomNumberSelector(&pLevel->sSeed, pLevel->nRoomExCount);
+      pRoomEx = pLevel->pRoomExFirst;
+      for (; nRandomIndex; nRandomIndex--) {
+        pRoomEx = pRoomEx->pRoomExNext;
+      }
+
+      return pRoomEx;
+    }
 }
 
 // Returns warp-id array for a level. Prefer pDrlg->pWarpsInfo override list; otherwise use LevelDefs.txt Warp[]. Halts if warps list exists but lacks terminator.
@@ -398,3 +472,92 @@ namespace D2Common { namespace Drlg { namespace DrlgWarp {
 
 }}} // namespace D2Common::Drlg::DrlgWarp
 
+namespace D2Common { namespace Drlg { namespace DrlgRoom {
+
+// Validates that warp flags on room tiles match the vis array entries for the level. Iterates room extensions checking warp tile destinations against expected vis connections.
+static D2RoomExStrc * sCheckWarpFlagsAgainstVis(D2DrlgLevelStrc * pLevel) {
+    for (D2RoomExStrc* pRoomEx = pLevel->pRoomExFirst; pRoomEx; pRoomEx = pRoomEx->pRoomExNext) {
+      if (pRoomEx->eRoomExFlags & 0xff0) {
+        uint32_t nRoomFlagMask = 0x10;
+        uint8_t nWarpIndex = 0;
+        for (; nRoomFlagMask & 0xff0; nRoomFlagMask <<= 1) {
+          if (pRoomEx->eRoomExFlags & nRoomFlagMask) {
+            int* pWarpArray;
+            D2DrlgActWarpsInfoStrc* pWarpsInfo = pLevel->pDrlg->pWarpsInfo;
+            eD2LevelId eLevel = pLevel->eD2LevelId;
+            for (; pWarpsInfo; pWarpsInfo = pWarpsInfo->pNext) {
+              if (pWarpsInfo->nLevelId == LEVEL_None) {
+                Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1a2);
+                exit(-1);
+              }
+              if (eLevel == pWarpsInfo->nLevelId) {
+                break;
+              }
+            }
+
+            pWarpArray = pWarpsInfo ? pWarpsInfo->nWarpId : DATATBLS::LvlTbls::LevelDefsGetLine(eLevel)->Warp;
+            if (pWarpArray[nWarpIndex] != -1) {
+              return pRoomEx;
+            }
+          }
+
+          nWarpIndex++;
+        }
+      }
+    }
+
+    return nullptr;
+}
+
+// Main entry point for finding a spawn location in a level.
+// Strategy depends on LevelDefs Position field:
+// - If Position != 0: uses waypoint room (type 0xD) or random preset spawn.
+// - If Position == 0: tries waypoint, then validates warps, then level center,
+//   then random room as fallback.
+// Outputs world X/Y and returns the D2RoomStrc.
+// Callers: FindActSpawnLocation, SpawnUnit
+// 1.14d mac: 00150f4c
+D2RoomStrc * __fastcall FindSpawnLocationInLevel(D2DrlgStrc * pDrlg, eD2LevelId eLevel, int32_t nSpawnTypeOrMode, int * pX, int * pY) {
+    D2RoomExStrc* pFoundRoomEx;
+    D2LevelDefsTxt* pLevelDefs = DATATBLS::LvlTbls::LevelDefsGetLine(eLevel);
+    *pX = -1;
+    *pY = -1;
+    D2DrlgLevelStrc* pLevel = GetLevelAndAlloc(pDrlg, eLevel);
+    if (!pLevel->pRoomExFirst) {
+      D2Common::Drlg::InitLevel(pLevel);
+    }
+    if (pLevelDefs->Position) {
+      if (nSpawnTypeOrMode == 0xd) {
+        pFoundRoomEx = sFindWaypointRoomAndCoords(pX, pY, pLevel);
+        return InitAndGetRoomInline(pFoundRoomEx);
+      }
+
+      pFoundRoomEx = vc8_thiscall(GetRandomPresetSpawnPoint)(pLevel, nSpawnTypeOrMode, pX, pY);
+      return InitAndGetRoomInline(pFoundRoomEx);
+    }
+
+    pFoundRoomEx = sFindWaypointRoomAndCoords(pX, pY, pLevel);
+    if (!pFoundRoomEx) {
+      pFoundRoomEx = sCheckWarpFlagsAgainstVis(pLevel);
+    }
+    if (!pFoundRoomEx) {
+      int nCenterX = pLevel->sCoordinatesAndSize.WorldSize.x / 2 - 2 + pLevel->sCoordinatesAndSize.WorldPosition.x; // steer-ok: the original computes the centre x before the centre y
+      int nCenterY = pLevel->sCoordinatesAndSize.WorldSize.y / 2 - 2 + pLevel->sCoordinatesAndSize.WorldPosition.y;
+      pFoundRoomEx = GetRoomOfCoord(pLevel, nCenterX, nCenterY);
+    }
+    if (!pFoundRoomEx) {
+      pFoundRoomEx = sGetRandomRoomFromLevel(pLevel);
+    }
+    if (pFoundRoomEx) {
+      if (*pX == -1 || *pY == -1) {
+        *pX = pFoundRoomEx->sCoords.WorldSize.x / 2 + pFoundRoomEx->sCoords.WorldPosition.x;
+        *pY = pFoundRoomEx->sCoords.WorldSize.y / 2 + pFoundRoomEx->sCoords.WorldPosition.y;
+      }
+
+      return InitAndGetRoomInline(pFoundRoomEx);
+    }
+
+    return nullptr;
+}
+
+}}} // namespace D2Common::Drlg::DrlgRoom
