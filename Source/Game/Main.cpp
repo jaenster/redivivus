@@ -736,18 +736,14 @@ void __stdcall GetValueFromD2Ini(D2IniConfigStrc * pD2IniData) {
 }
 #endif
 
-// Lower-cases an ASCII string in place. IniParseCommandLineArg expands it; the copy below is
-// unreferenced in 1.14d.
-static inline void INI_ToLowerInline(char * szString) {
+// Lower-cases an ASCII string in place. IniParseCommandLineArg expands it; 00405550 is the
+// out-of-line copy, unreferenced in 1.14d.
+inline void __fastcall ConvertToLowercase(char * szString) {
     for (int i = 0; szString[i]; i++) {
       if (szString[i] >= 'A' && szString[i] <= 'Z') {
         szString[i] += 'a' - 'A';
       }
     }
-}
-
-void __fastcall ConvertToLowercase(char * szString) {
-    INI_ToLowerInline(szString);
 }
 
 int32_t __stdcall IniFindConfigValueIndex(uint8_t * pbArgName) {
@@ -845,7 +841,7 @@ int __fastcall IniParseCommandLineArg(uint8_t * pbArgName, char * szCmdLine, cha
     strcpy((char*)pbArgName, szArgName);
     int nNameLen = strlen((char*)pbArgName);
     BOOL bSearching = TRUE;
-    INI_ToLowerInline((char*)pbArgName);
+    ConvertToLowercase((char*)pbArgName);
     for (; nNameLen != 0 && bSearching; nNameLen--) {
       pbArgName[nNameLen] = '\0';
       nConfigIdx = IniFindConfigValueIndex(pbArgName);
