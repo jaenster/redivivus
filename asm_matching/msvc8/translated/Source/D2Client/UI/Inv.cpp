@@ -430,7 +430,7 @@ static BOOL sIsInTransmogrifyScreenRange(int32_t nX, int32_t nY) {
 }
 
 // The point lies on the cube's transmogrify box, measured from the top of the screen.
-static D2_FORCEINLINE BOOL IsInTransmogrifyBoxScreenRange(int32_t nX, int32_t nY) {
+static inline BOOL IsInTransmogrifyBoxScreenRange(int32_t nX, int32_t nY) {
     if (nX >= pTranspogrifyBoxScreenCoordinates.nLeft && nX < pTranspogrifyBoxScreenCoordinates.nRight && nY >= 0 && nY <= pTranspogrifyBoxScreenCoordinates.nBottom) {
       return 1;
     }
@@ -8590,7 +8590,7 @@ void __stdcall SelectDefaultTabForNPC() {
 
 // 1.14d mac: 000b67e1
 // codegen-chosen: the shop-page range test as the original expands it, with an early return per bound
-static D2_FORCEINLINE int INV_IsShopPageInline(int nPage) {
+static inline int INV_IsShopPageInline(int nPage) {
     if (nPage < 2) {
       return 0;
     }
