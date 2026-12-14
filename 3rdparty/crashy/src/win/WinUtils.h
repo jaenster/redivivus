@@ -397,6 +397,27 @@ bool __fastcall LaunchApplication(LPCSTR lpApplicationName, LPCSTR szCommandLine
 bool __stdcall FileExists(LPCSTR lpMultiByteStr);
 FILE * __stdcall FileOpen(LPCSTR lpMultiByteStr);
 bool __stdcall MakeDir(LPCSTR szPathName);
+// The file-name part of szPath: what follows the last '/', '\' or ':'. The stack trace's
+// address describer (00405250) expands it; 004046e0 is the copy the code generator keeps.
+inline char * GetPathLeaf(char * szPath) {
+    char* pSeparator = 0;
+    char* pFound = strrchr(szPath, '/');
+    if (pFound && pFound > pSeparator) {
+      pSeparator = pFound;
+    }
+
+    pFound = strrchr(szPath, '\\');
+    if (pFound && pFound > pSeparator) {
+      pSeparator = pFound;
+    }
+
+    pFound = strrchr(szPath, ':');
+    if (pFound && pFound > pSeparator) {
+      pSeparator = pFound;
+    }
+
+    return pSeparator ? pSeparator + 1 : szPath;
+}
 } // namespace Fog::_3rdparty::crashy::internal
 #if defined(_WIN32)
 namespace Fog::_3rdparty::crashy {

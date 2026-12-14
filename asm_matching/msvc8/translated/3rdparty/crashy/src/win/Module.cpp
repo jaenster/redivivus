@@ -22,31 +22,6 @@ namespace Fog { namespace Engine { namespace Application {
 // 004046d0 is not a crashy function: it is the copy of winnt.h's inline NtCurrentTeb that the
 // code generator keeps. EnumModuleDebugInfo_Undocumented expands it.
 
-namespace Fog { namespace _3rdparty { namespace crashy { namespace internal {
-
-// The file-name part of szPath (EDI): what follows the last '/', '\' or ':'. Nothing in 1.14d calls it.
-static char * GetPathLeaf(char * szPath) {
-    char* pSeparator = 0;
-    char* pFound = strrchr(szPath, '/');
-    if (pFound && pFound > pSeparator) {
-      pSeparator = pFound;
-    }
-
-    pFound = strrchr(szPath, '\\');
-    if (pFound && pFound > pSeparator) {
-      pSeparator = pFound;
-    }
-
-    pFound = strrchr(szPath, ':');
-    if (pFound && pFound > pSeparator) {
-      pSeparator = pFound;
-    }
-
-    return pSeparator ? pSeparator + 1 : szPath;
-}
-
-}}}} // namespace Fog::_3rdparty::crashy::internal
-
 namespace Fog { namespace _3rdparty { namespace crashy {
 
 static uint32_t CheckPE32(short * nMagic) {
@@ -503,8 +478,6 @@ static void * keep_00404f40 = (0 ? (GetDebugDirectoryDetails(*(uint32_t *)0, *(u
 namespace Fog { namespace _3rdparty { namespace crashy {
 
 static void * keep_00404f60 = (0 ? (GetDebugDirectoryDetails(*(uint32_t *)0, *(uint32_t * *)0, *(uint32_t * *)0, *(IMAGE_OPTIONAL_HEADER32 * *)0), (void *)0) : (void *)0);
-
-static void * keep_004046e0 = (0 ? (internal::GetPathLeaf(*(char * *)0), (void *)0) : (void *)0);
 
 }}} // namespace Fog::_3rdparty::crashy
 

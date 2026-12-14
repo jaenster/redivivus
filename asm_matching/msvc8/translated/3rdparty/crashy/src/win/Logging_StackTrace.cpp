@@ -38,6 +38,7 @@
 #include <sys/stat.h>
 #endif
 #include "Source/Storm/Storm.h"
+#include "3rdparty/crashy/src/win/WinUtils.h"
 #undef GetSymbol
 #undef FormatFunctionInfo
 
@@ -90,7 +91,6 @@ static _RTL_CRITICAL_SECTION & lpStackTraceLockEnter = gDbgHelpCritSect;
 #include "3rdparty/crashy/src/win/DbgHelpLock.h"
 
 namespace Fog { namespace _3rdparty { namespace crashy { namespace NDebugHelp {
-
 
 static uint8_t __stdcall StackTraceStackRegion(LPCVOID * ppStackBase, LPCVOID pAddress, LPCVOID * ppStackTop) {
     _MEMORY_BASIC_INFORMATION mbi;
@@ -249,24 +249,6 @@ static __declspec(noinline) bool __stdcall GetAddressFileAndLine(uintptr_t dwQue
     return false;
 }
 
-// The file name part of a path: what follows the last '/', '\\' or ':'.
-D2_FORCEINLINE const char * StackTraceFileName(const char * szPath) {
-    const char * pLast = 0;
-    const char * pSep = strrchr(szPath, '/');
-    if (pSep && pSep > pLast) {
-      pLast = pSep;
-    }
-    pSep = strrchr(szPath, '\\');
-    if (pSep && pSep > pLast) {
-      pLast = pSep;
-    }
-    pSep = strrchr(szPath, ':');
-    if (pSep && pSep > pLast) {
-      pLast = pSep;
-    }
-    return pLast ? pLast + 1 : szPath;
-}
-
 }}}} // namespace Fog::_3rdparty::crashy::NDebugHelp
 
 namespace Fog { namespace _3rdparty { namespace crashy {
@@ -280,17 +262,16 @@ static __declspec(noinline) bool __stdcall GetSymbol(uintptr_t nAddress, D2FogAd
     pOutput->szModule[0] = '\0';
     nModuleBase = 0;
     if (NDebugHelp::GetAddressModule(nAddress, szPath, &nModuleBase)) {
-      strncpy_s(pOutput->szModule, sizeof(pOutput->szModule), NDebugHelp::StackTraceFileName(szPath), -1);
+      strncpy_s(pOutput->szModule, sizeof(pOutput->szModule), internal::GetPathLeaf(szPath), -1);
     } else {
       pOutput->szModule[0] = '\0';
     }
 
     NDebugHelp::GetAddressSymbol(pOutput->szSymbol, nAddress, &pOutput->dwSymbolDisplacement);
     NDebugHelp::GetAddressFileAndLine(nAddress, szPath, &pOutput->nSourceLine);
-    strncpy_s(pOutput->szSourceFile, sizeof(pOutput->szSourceFile), NDebugHelp::StackTraceFileName(szPath), -1);
+    strncpy_s(pOutput->szSourceFile, sizeof(pOutput->szSourceFile), internal::GetPathLeaf(szPath), -1);
     return true;
 }
-
 
 static __declspec(noinline) void __fastcall FormatFunctionInfo(D2CrashFrameStrc * pAddrInfo, D2FogAddressInfoStrc * pSymInfo, char * szOutput) {
     char szParamDetail[80];
