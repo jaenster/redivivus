@@ -1,7 +1,9 @@
 // The DirectDraw renderer's video playback: Smacker cutscenes and Bink movies. The original
 // compiled it as an object of its own after ddDebugFont: CloseSmacker and DecodeSmacker pass
 // `.\Src\ddSmack.cpp` (006de20c) to the allocator, its strings follow ddDebugFont's in .rdata,
-// and its data is a .bss block of its own (008815b0..008816d7) after ddDebugFont's.
+// and its data is a .bss block of its own (008815b0..008816d7) after ddDebugFont's. The tile
+// entry points at its head (00512f90..00513325) are part of the same run of code and have no
+// data of their own.
 
 #include "Source/D2DDraw/DDrawInterfaces.h"
 #include "Source/D2DDraw/Renderer/DirectDraw.h"
@@ -44,6 +46,39 @@ static uint32_t gnBinkDDrawSurfaceType = 0; D2_STATIC_GUARD(gnBinkDDrawSurfaceTy
 static uint32_t g_bBinkDDrawVideoQuitRequested = 0; D2_STATIC_GUARD(g_bBinkDDrawVideoQuitRequested, "g_bBinkDDrawVideoQuitRequested");
 
 namespace D2DDraw::Renderer::DirectDraw {
+
+BOOL __fastcall DrawShadowTile(D2TileLibraryEntryStrc * pTile, int32_t nPosX, int32_t nPosY, int32_t nDrawMode, int32_t nScreenPanels) {
+    BOOL bAnyDrawn = 0;
+    if (D2CMP::SRC::SpriteCache::AllocEntry(pTile, 1, 0)) {
+      int nClipLeft = -0x20;
+      int nClipRight = RENDERER_nWindowWidth;
+      const int nClipBottom = RENDERER_nWindowHeight + 0x20;
+      switch (nScreenPanels) {
+        case 1:
+          nClipRight -= RENDERER_nWindowWidth / 2;
+          break;
+        case 2:
+          nClipLeft = RENDERER_nWindowWidth / 2 - 0x20;
+          break;
+      }
+
+      for (int i = 0; i < pTile->nSubTiles; i++) {
+        D2GroundSubTileStrc* pSubTile = &pTile->pSubTiles[i];
+        const int nSubtileX = pSubTile->nOffsetX + nPosX;
+        const int nSubtileY = pTile->pSubTiles[i].nOffsetY + nPosY;
+        if (nSubtileX >= nClipLeft && nSubtileX < nClipRight && nSubtileY >= -0x20 && nSubtileY < nClipBottom) {
+          bAnyDrawn = 1;
+          if (AreBlendedShadowsEnabled()) {
+            D2GfxRendereInitFunctionsStrc->nfpDrawBlendedVisTile(pTile->pSubTiles[i].pPixelData, nSubtileX, nSubtileY, 0xc0);
+          } else {
+            D2GfxRendereInitFunctionsStrc->nfpDrawVisTile(pTile->pSubTiles[i].pPixelData, nSubtileX, nSubtileY);
+          }
+        }
+      }
+    }
+
+    return bAnyDrawn;
+}
 
 BOOL __fastcall DrawTransWallTile(D2TileLibraryEntryStrc * pTile, int32_t nPosX, int32_t nPosY, D2GfxLightStrc * pLight, int32_t nScreenPanels, int32_t nAlpha) {
     BOOL bAnyDrawn = 0;

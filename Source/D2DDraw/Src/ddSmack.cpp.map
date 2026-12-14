@@ -4,6 +4,49 @@
   "file": "Source/D2DDraw/Src/ddSmack.cpp",
   "functions": [
     {
+      "name": "DrawShadowTile",
+      "address": "00512f90",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00512f90"
+        }
+      ],
+      "namespace": "D2DDraw::Renderer::DirectDraw",
+      "calledFunctions": [
+        "DrawShadowTile",
+        "AllocEntry",
+        "AreBlendedShadowsEnabled"
+      ],
+      "usedTypes": [
+        "D2TileLibraryEntryStrc",
+        "int32_t"
+      ],
+      "dh": "0777b4b3",
+      "paramStorage": [
+        [
+          "pTile",
+          "ECX:4"
+        ],
+        [
+          "nPosX",
+          "EDX:4"
+        ],
+        [
+          "nPosY",
+          "Stack[0x4]:4"
+        ],
+        [
+          "nDrawMode",
+          "Stack[0x8]:4"
+        ],
+        [
+          "nScreenPanels",
+          "Stack[0xc]:4"
+        ]
+      ]
+    },
+    {
       "name": "DrawTransWallTile",
       "address": "005130a0",
       "lines": [

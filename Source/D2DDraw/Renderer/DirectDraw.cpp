@@ -828,40 +828,6 @@ BOOL __fastcall InitPerspective(D2GfxSettingsStrc * pSettings, ::D2GfxHelperStrc
     return 1;
 }
 
-
-BOOL __fastcall DrawShadowTile(D2TileLibraryEntryStrc * pTile, int32_t nPosX, int32_t nPosY, int32_t nDrawMode, int32_t nScreenPanels) {
-    BOOL bAnyDrawn = 0;
-    if (D2CMP::SRC::SpriteCache::AllocEntry(pTile, 1, 0)) {
-      int nClipLeft = -0x20;
-      int nClipRight = RENDERER_nWindowWidth;
-      const int nClipBottom = RENDERER_nWindowHeight + 0x20;
-      switch (nScreenPanels) {
-        case 1:
-          nClipRight -= RENDERER_nWindowWidth / 2;
-          break;
-        case 2:
-          nClipLeft = RENDERER_nWindowWidth / 2 - 0x20;
-          break;
-      }
-
-      for (int i = 0; i < pTile->nSubTiles; i++) {
-        D2GroundSubTileStrc* pSubTile = &pTile->pSubTiles[i];
-        const int nSubtileX = pSubTile->nOffsetX + nPosX;
-        const int nSubtileY = pTile->pSubTiles[i].nOffsetY + nPosY;
-        if (nSubtileX >= nClipLeft && nSubtileX < nClipRight && nSubtileY >= -0x20 && nSubtileY < nClipBottom) {
-          bAnyDrawn = 1;
-          if (AreBlendedShadowsEnabled()) {
-            D2GfxRendereInitFunctionsStrc->nfpDrawBlendedVisTile(pTile->pSubTiles[i].pPixelData, nSubtileX, nSubtileY, 0xc0);
-          } else {
-            D2GfxRendereInitFunctionsStrc->nfpDrawVisTile(pTile->pSubTiles[i].pPixelData, nSubtileX, nSubtileY);
-          }
-        }
-      }
-    }
-
-    return bAnyDrawn;
-}
-
 BOOL __fastcall ActivateWindow2() {
     return 0;
 }
