@@ -3350,7 +3350,7 @@ static inline int GetNeutralSound(D2UnitStrc * pUnit) {
     return pMonSoundsTxt->Neutral;
 }
 
-static int GetTauntSound(D2UnitStrc * pUnit) {
+static inline int GetTauntSound(D2UnitStrc * pUnit) {
     D2MonSoundsTxt* pMonSoundsTxt = sTxtGetSoundIdLineFromUnit(pUnit);
     if (!pMonSoundsTxt) {
       return 0;
@@ -4104,8 +4104,7 @@ void __fastcall PlaySoundForMercenary(int32_t nUnitGUID, uint8_t eUnitType, int3
         return;
       case 0x10:
         if (sGetSndUnitType(pMercUnit) == UNIT_MONSTER) {
-          D2MonSoundsTxt* pMonSoundsLine = sTxtGetSoundIdLineFromUnit(pMercUnit);
-          Sound::SoundPlaySound(!pMonSoundsLine ? SOUND_NONE : pMonSoundsLine->Taunt, pMercUnit, 0, 0, 0);
+          Sound::SoundPlaySound((eD2Sounds)GetTauntSound(pMercUnit), pMercUnit, 0, 0, 0);
         }
         return;
       case 0x11:
@@ -4524,7 +4523,6 @@ void __fastcall DispatchModeChangeSound(D2UnitStrc * pUnit, int32_t nAnimMode, i
     PlayAttackSound(pUnit, nAttackMode, 1);
 }
 
-static void * keep_004cb180 = (0 ? (GetTauntSound(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
 static void * keep_004cc250 = (0 ? (IsLevelInMusicSet(*(int * *)0, *(eD2LevelId *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Client::UNIT::UnitSnd
