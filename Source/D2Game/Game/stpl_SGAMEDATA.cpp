@@ -109,12 +109,12 @@ static inline void SGAMEDATA_HashBarrier() { __asm__ __volatile__("" ::: "memory
 #endif
 
 // codegen-chosen: the bucket list's head and raw next as the original inlines them, through a pointer to the list
-static D2_FORCEINLINE ::SGAMEDATA * SGAMEDATA_ListHead(TSExplicitList<SGAMEDATA, -572662307> * pList) {
+static inline ::SGAMEDATA * SGAMEDATA_ListHead(TSExplicitList<SGAMEDATA, -572662307> * pList) {
     TSLink<::SGAMEDATA>* pTerminator = &pList->m_terminator;
     return (intptr_t)pTerminator->m_next <= 0 ? nullptr : (::SGAMEDATA*)pTerminator->m_next;
 }
 
-static D2_FORCEINLINE ::SGAMEDATA * SGAMEDATA_ListRawNext(TSExplicitList<SGAMEDATA, -572662307> * pList, ::SGAMEDATA * pNode) {
+static inline ::SGAMEDATA * SGAMEDATA_ListRawNext(TSExplicitList<SGAMEDATA, -572662307> * pList, ::SGAMEDATA * pNode) {
     TSLink<::SGAMEDATA>* pLink = pNode ? (TSLink<::SGAMEDATA>*)((char*)pNode + pList->m_linkoffset) : &pList->m_terminator;
     return (::SGAMEDATA*)pLink->m_next;
 }
@@ -173,9 +173,9 @@ template<> ::SGAMEDATA * TSExportTableSync<SGAMEDATA, HSGAMEDATA__*, HSGAMEDATAL
 // QServer game-token hash-table resize/rehash. Grows the game-token bucket array (pGameTokenHashBuckets) to 2*(old mask+1) entries via TSExplicitListArray_EnsureCount, detaching all existing intrusive list nodes into a temporary pending list, re-initializing every new bucket as an empty self-linked intrusive list, updating nGameTokenHashMask, then re-inserting each pending node into its new bucket by (token & newMask). Operates on the QServer (game-gateway) token->game lookup map using the engine's TSIntrusiveList helpers; the heavy negated-pointer arithmetic is the intrusive-list back-link idiom. Internal hash-map maintenance; no network I/O.
 // [override: patch]
 // 1.14d mac: 001af368
-// The link's next element, or 0 at the end; forced inline so MonitorFullness takes the link's address first.
-// codegen-chosen: forced-inline next-element read
-static D2_FORCEINLINE intptr_t SlotLinkNext(TSLink<::SGAMEDATA>* pLink) {
+// The link's next element, or 0 at the end; inline so MonitorFullness takes the link's address first.
+// codegen-chosen: inline next-element read
+static inline intptr_t SlotLinkNext(TSLink<::SGAMEDATA>* pLink) {
     const intptr_t nNext = pLink->m_next <= 0 ? 0 : pLink->m_next;
     return nNext;
 }
@@ -183,8 +183,8 @@ static D2_FORCEINLINE intptr_t SlotLinkNext(TSLink<::SGAMEDATA>* pLink) {
 typedef TSExplicitList<::SGAMEDATA, -572662307> SGameSlotList;
 
 // Links pNode at the tail of pList: takes it out of whatever list holds it, then puts it before the terminator.
-// codegen-chosen: forced inline, GrowListArray expands it at both call sites
-static D2_FORCEINLINE void SlotListLinkToTail(SGameSlotList* pList, intptr_t nNode) {
+// codegen-chosen: inline, GrowListArray expands it at both call sites
+static inline void SlotListLinkToTail(SGameSlotList* pList, intptr_t nNode) {
     TSLink<::SGAMEDATA>* pLink = (TSLink<::SGAMEDATA>*)(nNode + pList->m_linkoffset);
     pLink->Unlink();
     TSLink<::SGAMEDATA>* pPrevLink = pList->m_terminator.m_prevlink;
@@ -195,7 +195,7 @@ static D2_FORCEINLINE void SlotListLinkToTail(SGameSlotList* pList, intptr_t nNo
 }
 
 // The list's first node, or 0 when it is empty.
-static D2_FORCEINLINE intptr_t SlotListHead(SGameSlotList* pList) {
+static inline intptr_t SlotListHead(SGameSlotList* pList) {
     return SlotLinkNext(&pList->m_terminator);
 }
 
