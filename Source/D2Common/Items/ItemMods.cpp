@@ -3540,7 +3540,6 @@ int GetPropertiesTxtCount() {
     return Items::sgptDataTable->nTxtPropertiesSize;
 }
 
-static void * keep_0065c5e0 = (0 ? (RollPropertyValueInline(*(D2UnitStrc * *)0, *(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
 static void * keep_0065c6a0 = (0 ? (UniqueItemsGetModEntry(*(void * *)0, *(uint32_t *)0), (void *)0) : (void *)0);
 static void * keep_0065cca0 = (0 ? (IsEnhancedPercentStat(*(int32_t *)0), (void *)0) : (void *)0);
 static void * keep_0065d1f0 = (0 ? (sPropertyFuncSimpleStatThunk1(*(int32_t *)0, *(int32_t *)0, *(int32_t *)0, *(D2UnitStrc * *)0, *(int32_t *)0, *(eD2UnitStat *)0, *(D2UnitStrc * *)0, *(uint32_t *)0), (void *)0) : (void *)0);
