@@ -119,8 +119,9 @@ GlSubtileCacheNodeStrc * __fastcall RemoveNodeFromHead(GlSubtileCacheNodeStrc * 
     return pHeadNode;
 }
 
-// Unlinks and returns the head of the free list, or NULL when it is empty. Unreferenced in 1.14d.
-static GlSubtileCacheNodeStrc * PopFreeHead(GlSubtileCacheStrc * pCache) {
+// Unlinks and returns the head of the free list, or NULL when it is empty.
+// 0050efb0 is the out-of-line copy, with no callers; sAllocNode expands it.
+static inline GlSubtileCacheNodeStrc * PopFreeHead(GlSubtileCacheStrc * pCache) {
     GlSubtileCacheNodeStrc* pNode = pCache->pFreeHead;
     if (!pNode) {
       return nullptr;
@@ -176,18 +177,8 @@ static int sAllocNode(GlSubtileCacheStrc * pCache) {
       return 0;
     }
 
-    GlSubtileCacheNodeStrc* pNode = pCache->pFreeHead;
+    GlSubtileCacheNodeStrc* pNode = PopFreeHead(pCache);
     if (pNode) {
-      GlSubtileCacheNodeStrc* pNextFree = pNode->pNext;
-      pCache->pFreeHead = pNextFree;
-      if (pNextFree) {
-        pNextFree->pPrev = nullptr;
-      } else {
-        pCache->pFreeTail = 0;
-      }
-
-      pNode->pNext = 0;
-      pNode->pPrev = 0;
       if (!pCache->pActiveHead) {
         pCache->nUsedCount++;
         pCache->pActiveHead = pNode;
@@ -318,5 +309,4 @@ int __fastcall EnsureCapacity(GlSubtileCacheStrc * pCache) {
     return nNodeIndex;
 }
 
-static void * keep_0050efb0 = (0 ? (PopFreeHead(*(GlSubtileCacheStrc * *)0), (void *)0) : (void *)0);
 } // namespace D2Glide::glSubtileCache
