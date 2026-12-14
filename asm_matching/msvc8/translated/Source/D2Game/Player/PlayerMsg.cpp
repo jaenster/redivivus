@@ -878,8 +878,8 @@ void __fastcall SendAttributeUpdate(D2UnitStrc * pUnit, int nStatId, uint32_t dw
 }
 
 // The health-potion stat list's regen per frame, with the null guard the original's accessor keeps.
-// codegen-chosen: forced-inline null-guarded accessor at the expanded site
-static D2_FORCEINLINE int GetHPRegenPerFrameInline(D2StatListExStrc * pStatList) {
+// codegen-chosen: inline null-guarded accessor at the expanded site
+static inline int GetHPRegenPerFrameInline(D2StatListExStrc * pStatList) {
     if (pStatList) {
       return D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_hpregen, 0);
     }
