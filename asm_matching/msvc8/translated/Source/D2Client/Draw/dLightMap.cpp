@@ -1217,8 +1217,6 @@ namespace D2Client { namespace Draw { namespace LightMap {
 
 D2LightMapCellStrc gaLightMapCells[2304] = {0}; D2_GLOBAL_GUARD(gaLightMapCells, "D2Client::Draw::LightMap::gaLightMapCells");
 
-static void * keep_00474a30 = (0 ? (GetCellCollision(*(int *)0, *(int *)0), (void *)0) : (void *)0);
-
 }}} // namespace D2Client::Draw::LightMap
 
 namespace D2Client { namespace GAME { namespace View {
