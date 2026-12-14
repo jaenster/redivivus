@@ -1368,7 +1368,11 @@ static inline eD2ServerIncomingStatus PlrMsgCheckRightSkill(D2UnitStrc * pUnit) 
 // Rejects chat text that fills the whole 256-byte buffer or carries a 0xFF colour-escape byte.
 static inline eD2ServerIncomingStatus PlrMsgCheckChatText(char * szMessage) {
     if (szMessage[0xff] == '\0') {
-      return Storm::Source::SSTR::SStrChr(szMessage, -1) ? SERVERSTATUS_BAD_DATA : SERVERSTATUS_OK;
+      if (Storm::Source::SSTR::SStrChr(szMessage, -1)) {
+        return SERVERSTATUS_BAD_DATA;
+      }
+
+      return SERVERSTATUS_OK;
     }
 
     return SERVERSTATUS_BAD_DATA;
@@ -2458,11 +2462,7 @@ eD2ServerIncomingStatus __fastcall ReceiveChatMessage(::SGAMEDATA * pGame, D2Uni
     BOOL bIsWhisper = nTargetLen >= 1 && nTargetLen <= 0xf;
     sPacket.nColor = (uint8_t)D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0);
     sChatMsg.szTarget[0xf] = '\0';
-    if (sChatMsg.szMessage[0xff] == '\0') {
-      if (Storm::Source::SSTR::SStrChr(sChatMsg.szMessage, -1)) {
-        return SERVERSTATUS_OK;
-      }
-    } else {
+    if (PlrMsgCheckChatText(sChatMsg.szMessage)) {
       return SERVERSTATUS_OK;
     }
 
@@ -4973,7 +4973,6 @@ static void * keep_00549080 = (0 ? (PlrMsgCheckLeftSkill(*(D2UnitStrc * *)0), (v
 static void * keep_005490a0 = (0 ? (PlrMsgCheckRightSkill(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
 static void * keep_005494e0 = (0 ? (PlrMsgCheckOwnedSkill(*(D2UnitStrc * *)0, *(int *)0, *(uint32_t *)0), (void *)0) : (void *)0);
 static void * keep_00549290 = (0 ? (PlrMsgCheckBodyLoc(*(uint32_t *)0), (void *)0) : (void *)0);
-static void * keep_005490c0 = (0 ? (PlrMsgCheckChatText(*(char * *)0), (void *)0) : (void *)0);
 static void * keep_005492a0 = (0 ? (IsGridOffsetEmpty(*(D2UnitStrc * *)0, *(int32_t *)0), (void *)0) : (void *)0);
 static void * keep_005492c0 = (0 ? (sPlrMsgCheckWeaponSlotEmpty(*(D2UnitStrc * *)0, *(int32_t *)0), (void *)0) : (void *)0);
 
