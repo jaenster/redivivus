@@ -35,7 +35,7 @@ static inline void PushValue(D2CalcValueStackStrc * pStack, int nValue) {
     }
 }
 
-// Expanded inline by EvaluateCalcExpression; 1.14d also keeps an unreferenced out-of-line copy (keep_ below).
+// Expanded inline by EvaluateCalcExpression; 1.14d also keeps an unreferenced out-of-line copy.
 static inline int __fastcall PopValue(D2CalcValueStackStrc * pStack) {
     if (pStack->nCount <= 0) {
       return 0;
@@ -234,8 +234,6 @@ uint32_t __stdcall EvaluateCalcExpression(uint32_t * pFormula, int nFormulaSize,
 lDone:
     return 0;
 }
-
-static void * keep_006c0ba0 = (0 ? (PopValue(*(D2CalcValueStackStrc * *)0), (void *)0) : (void *)0);
 
 // *pTokenType out is eD2SkillCalcToken:
 // 0=TOKEN_PAREN_OPEN '(' 1=TOKEN_PAREN_CLOSE ')' 2=TOKEN_COMMA ',' 3=TOKEN_PLUS '+'
