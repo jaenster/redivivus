@@ -65,7 +65,7 @@ D2SoundChannelStrc * __fastcall FindChannelByHandle(int nChannelHandle) {
 }
 
 // Drops the channel from the sound records of every unit on its list, then frees the list.
-static D2_FORCEINLINE void FreeChannelUnitList(D2SoundChannelStrc * pChannel) {
+static inline void FreeChannelUnitList(D2SoundChannelStrc * pChannel) {
     for (D2SoundListNodeStrc* pSfxNode = pChannel->pUnitList; pSfxNode; pSfxNode = pSfxNode->pNext) {
       UNIT::UnitSnd::FreeSfxData((D2UnitStrc*)pSfxNode->nItemKey, pChannel->nChannelHandle);
     }
