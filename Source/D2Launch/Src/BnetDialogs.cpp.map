@@ -236,6 +236,31 @@
       ]
     },
     {
+      "name": "OnPressShowDisconnectedFromBattleNet",
+      "address": "004371c0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004371c0"
+        }
+      ],
+      "namespace": "D2Launch::MainMenus",
+      "calledFunctions": [
+        "OnPressShowDisconnectedFromBattleNet",
+        "UIMenuYouWereDisconnectedFromBattleNet"
+      ],
+      "usedTypes": [
+        "D2ControlMsg"
+      ],
+      "dh": "c85ace71",
+      "paramStorage": [
+        [
+          "pControlMsg",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
       "name": "BnetConnectionPollCallback",
       "address": "004374f0",
       "lines": [

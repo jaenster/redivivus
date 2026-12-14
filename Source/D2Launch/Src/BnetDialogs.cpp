@@ -169,6 +169,12 @@ BOOL __stdcall OnPressChangePassword2(D2ControlMsg * pControlMsg) {
     return 1;
 }
 
+// 1.14d mac: 002bc14f
+BOOL __stdcall OnPressShowDisconnectedFromBattleNet(D2ControlMsg * pControlMsg) {
+    UIMenuYouWereDisconnectedFromBattleNet();
+    return 1;
+}
+
 // 1.14d mac: 002bb344
 int __stdcall BnetConnectionPollCallback(int nFrameIndex) {
     BnetConnectionProgress();
