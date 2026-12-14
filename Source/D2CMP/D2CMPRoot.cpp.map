@@ -4,33 +4,6 @@
   "file": "Source/D2CMP/D2CMPRoot.cpp",
   "functions": [
     {
-      "name": "SpriteCacheLRUFreeEntryCallback",
-      "address": "005fde50",
-      "lines": [
-        {
-          "line": 1,
-          "address": "005fde50"
-        }
-      ],
-      "namespace": "D2CMP",
-      "calledFunctions": [
-        "SpriteCacheLRUFreeEntryCallback",
-        "GetInstructionPointer",
-        "UnrecoverableInternalErrorHalt",
-        "exit"
-      ],
-      "usedTypes": [
-        "D2LRUCacheNodeStrc"
-      ],
-      "dh": "f9dc009c",
-      "paramStorage": [
-        [
-          "pEntry",
-          "ECX:4"
-        ]
-      ]
-    },
-    {
       "name": "SpriteCacheLRURemoveCacheEntryCallback",
       "address": "005fe1d0",
       "lines": [

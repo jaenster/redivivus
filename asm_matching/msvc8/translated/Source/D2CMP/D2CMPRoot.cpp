@@ -19,24 +19,6 @@
 
 namespace D2CMP {
 
-// 1.14d mac: 00134c52
-void __fastcall SpriteCacheLRUFreeEntryCallback(D2LRUCacheNodeStrc * pEntry) {
-    D2TileLibraryEntryStrc* pCacheData = (D2TileLibraryEntryStrc*)pEntry->pUserData;
-    if (gpfnSpriteCacheFreeEntry) {
-      BOOL bBadPtr;
-      bBadPtr = IsBadCodePtr((FARPROC)gpfnSpriteCacheFreeEntry);
-      if (bBadPtr) {
-        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb4);
-        exit(-1);
-      }
-
-      (*gpfnSpriteCacheFreeEntry)(pCacheData);
-    }
-
-    pCacheData->pSubTiles = 0;
-    pCacheData->pLruNode = 0;
-}
-
 // 1.14d mac: 00132439
 void __fastcall SpriteCacheLRURemoveCacheEntryCallback(D2LRUCacheNodeStrc * pEntry) {
     D2CelDataHashEntryStrc* pEntry_00 = (D2CelDataHashEntryStrc*)pEntry->pUserData;

@@ -106,6 +106,33 @@ void __stdcall Init(BOOL bFreeAll) {
 
     TileProjects::Free();
 }
+
+}}} // namespace D2CMP::SRC::SpriteCache
+
+namespace D2CMP {
+
+// 1.14d mac: 00134c52
+void __fastcall SpriteCacheLRUFreeEntryCallback(D2LRUCacheNodeStrc * pEntry) {
+    D2TileLibraryEntryStrc* pCacheData = (D2TileLibraryEntryStrc*)pEntry->pUserData;
+    if (gpfnSpriteCacheFreeEntry) {
+      BOOL bBadPtr;
+      bBadPtr = IsBadCodePtr((FARPROC)gpfnSpriteCacheFreeEntry);
+      if (bBadPtr) {
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb4);
+        exit(-1);
+      }
+
+      (*gpfnSpriteCacheFreeEntry)(pCacheData);
+    }
+
+    pCacheData->pSubTiles = 0;
+    pCacheData->pLruNode = 0;
+}
+
+} // namespace D2CMP
+
+namespace D2CMP { namespace SRC { namespace SpriteCache {
+
 // 1.14d mac: 00134d0f
 BOOL __stdcall AllocEntry(D2TileLibraryEntryStrc * pTile, uint32_t dwFlags, uint32_t dwReserved) {
     D2TileLibraryEntryStrc* pTileSlot;

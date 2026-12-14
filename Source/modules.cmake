@@ -757,8 +757,8 @@ set(D2_MODULE_D2CMP_GENERATED ON)
 set(D2_MODULE_D2CMP_DATA "Source/globals/D2CMP.cpp")
 set(D2_MODULE_D2CMP_UNIT_ORDER "original-address")
 set(D2_MODULE_D2CMP_UNITS
-    Source/D2CMP/Src/SpriteCache.cpp  # 005fde10, 5 runs
-    Source/D2CMP/D2CMPRoot.cpp  # 005fde50, 4 runs
+    Source/D2CMP/Src/SpriteCache.cpp  # 005fde10, 4 runs
+    Source/D2CMP/D2CMPRoot.cpp  # 005fe1d0, 3 runs
     Source/D2CMP/Src/TileProjects.cpp  # 006006b0, 1 run
     Source/D2CMP/Pallete.cpp  # 006008d0, 1 run
     Source/D2CMP/Src/CelCmp.cpp  # 00600c90, 10 runs
