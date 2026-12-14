@@ -1884,7 +1884,8 @@ static inline int32_t NibbleToHexDigit(uint32_t nValue) {
     return nNibble + '0';
 }
 
-static int32_t __stdcall HexDigitToNibble(char cHexDigit) {
+// 0051dd20 is the out-of-line copy, with no callers; DecodeCDKeyString expands it.
+static inline int32_t __stdcall HexDigitToNibble(char cHexDigit) {
     int nLower = tolower((int)cHexDigit);
     char cLower = (char)nLower;
     if (cLower >= 'a') {
@@ -2198,9 +2199,7 @@ int __fastcall DecodeCDKeyString(uint32_t * pOutProduct, uint32_t * pOutPublic, 
 
     uint32_t nChecksum = 3;
     for (uint32_t i = 0; i < 0x10; ++i) {
-      char chLower = tolower(szKeyBuf[i]);
-      int nDigit = chLower >= 'a' ? chLower - ('a' - 10) : chLower - '0';
-      nChecksum += (nChecksum * 2) ^ nDigit;
+      nChecksum += (nChecksum * 2) ^ HexDigitToNibble(szKeyBuf[i]);
     }
 
     if ((uint8_t)nChecksum != nValue) {
@@ -2436,6 +2435,5 @@ void StaticFiniGpBNetNewsCache() {
 }
 
 static void * keep_0051dc70 = (0 ? (GetTime32(*(__time32_t * *)0), (void *)0) : (void *)0);
-static void * keep_0051dd20 = (0 ? (HexDigitToNibble(*(char *)0), (void *)0) : (void *)0);
 
 }} // namespace Bnclient::BnSend
