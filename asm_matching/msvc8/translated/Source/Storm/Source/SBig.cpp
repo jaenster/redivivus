@@ -90,9 +90,8 @@ static inline void __stdcall AccumulatorMulAndAdd(uint32_t * pnAccumulator, uint
 // @module-history Pass 5 established the module (contiguous SBig.cpp COMDAT run 00420eb0-00421d80, moved out of D2Client::WindowHandle with a mechanical WND_ -> SBIG_ prefix swap, tail unverified). Pass 6 bound 35 of the 45 tails to oracle template methods; this one is among the 10 it did not.
 // @caution THE TAIL IS ACTIVELY MISLEADING and pass 6 deliberately did NOT rename it. It computes no offset; it assembles a 64-bit value from a high and a low word, MAKE64(hi, lo). No oracle counterpart exists. Read the body before trusting this name.
 // @struct The container header is {+0 m_alloc, +4 m_count, +8 m_data, +0xc m_chunk}. BigBuffer extends it with {+0x10 m_offset}, proven by the oracle's .Count__9BigBuffer being m_count - m_offset. The Ghidra type still called D2WndBitSetStrc IS BigBuffer, not a bitset. Chunk cap = 256/sizeof(element).
-static int64_t __stdcall AccumulatorCalcOffset(uint32_t nMultiplicand, uint32_t nAddend) {
-    int64_t u64Product = _allmul(nMultiplicand, 0, 0, 1);
-    return u64Product + (uint64_t)nAddend;
+static inline int64_t __stdcall AccumulatorCalcOffset(uint32_t nMultiplicand, uint32_t nAddend) {
+    return (uint64_t)nMultiplicand * 0x100000000ULL + nAddend;
 }
 
 // @was SBIG_DecodeVariableLengthInt (pass 6, 2026.08.28)
@@ -2588,8 +2587,7 @@ static void __stdcall BigBufferDiv(BigBuffer * pQuotient, BigBuffer * pRemainder
       } else {
         const uint32_t & nHigh = SBigRef(pnRem, nDivisorLen);
         const uint32_t & nLow = SBigRef(pnRem, nLastDigit);
-        uint64_t nWide = (uint64_t)nHigh * 0x100000000ULL;
-        nWide += nLow;
+        uint64_t nWide = AccumulatorCalcOffset(nHigh, nLow);
         SBigRef(pQuotient, 0) = (uint32_t)(nWide / nTop);
       }
       if (SBigRef(pQuotient, 0)) {
@@ -3351,7 +3349,5 @@ BigBuffer * __fastcall TSBaseArrayUcAltConstructor9(BigBuffer * pBitSet) {
     pBitSet->pData = 0;
     return pBitSet;
 }
-
-static void * keep_00420f60 = (0 ? (AccumulatorCalcOffset(*(uint32_t *)0, *(uint32_t *)0), (void *)0) : (void *)0);
 
 }}} // namespace Storm::Source::SBig
