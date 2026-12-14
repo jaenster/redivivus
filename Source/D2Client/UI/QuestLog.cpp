@@ -1336,14 +1336,12 @@ static void sPopulateQuestEntry(D2QuestLogEntryStrc * pEntry) {
     }
 
     uint16_t nStringId;
+    int bPrintNone = 0;
     if (D2Common::QuestRecord::GetQuestState(pQuestHistory, gaQuestInfoTable[nIndex].nQuestId, QUESTSTATE_JustCompleted)) {
       if (pEntry->eQuestId == QUEST_TheBlackenedTemple && !D2Common::QuestRecord::GetQuestState(pQuestInfo, QUEST_TheBlackenedTemple, QUESTSTATE_Completed) && D2Common::QuestRecord::GetQuestState(pQuestInfo, QUEST_TheBlackenedTemple, QUESTSTATE_Step0x04) == 1) {
         nStringId = 0x3dd;
-        // codegen-chosen: the shared print reached by goto, as the original lays it out
-        goto PrintNoneText;
-      }
-
-      if (!bJustCompleted && !D2Common::QuestRecord::GetQuestState(pQuestInfo, gaQuestInfoTable[nIndex].nQuestId, QUESTSTATE_RewardAwaits)) {
+        bPrintNone = 1;
+      } else if (!bJustCompleted && !D2Common::QuestRecord::GetQuestState(pQuestInfo, gaQuestInfoTable[nIndex].nQuestId, QUESTSTATE_RewardAwaits)) {
         uint16_t nNoneStringId = 0xe92;
         if (geGameType == GAMETYPE_SINGLEPLAYER) {
           nNoneStringId = 0xe91;
@@ -1362,7 +1360,10 @@ static void sPopulateQuestEntry(D2QuestLogEntryStrc * pEntry) {
       if (geGameType == GAMETYPE_SINGLEPLAYER) {
         nStringId = 0xe91;
       }
-PrintNoneText:
+      bPrintNone = 1;
+    }
+
+    if (bPrintNone) {
       D2Lang::Unicode::UNISYS::strncpy(pEntry->wszDescription, D2Lang::StrTable::strtable::GetLocaleString(nStringId), (sizeof(pEntry->wszDescription) / sizeof(pEntry->wszDescription[0])));
       pEntry->wszDescription[299] = L'\0';
       pEntry->wDescStringId = 0xe8d;
