@@ -4,42 +4,6 @@
   "file": "Source/Fog/Source/SFile.cpp",
   "functions": [
     {
-      "name": "Win32SetFilePointer",
-      "address": "004069f0",
-      "lines": [
-        {
-          "line": 1,
-          "address": "004069f0"
-        }
-      ],
-      "namespace": "Fog::Source::SFile",
-      "calledFunctions": [
-        "Win32SetFilePointer"
-      ],
-      "usedTypes": [
-        "PLONG"
-      ],
-      "dh": "eeb92c0c",
-      "paramStorage": [
-        [
-          "hFile",
-          "ECX:4"
-        ],
-        [
-          "lDistanceToMove",
-          "EDX:4"
-        ],
-        [
-          "lpDistanceToMoveHigh",
-          "Stack[0x4]:4"
-        ],
-        [
-          "dwMoveMethod",
-          "Stack[0x8]:4"
-        ]
-      ]
-    },
-    {
       "name": "SafeCreateDirectoryTree",
       "address": "00406a10",
       "lines": [

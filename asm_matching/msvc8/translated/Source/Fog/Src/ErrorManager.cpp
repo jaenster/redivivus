@@ -170,6 +170,16 @@ BOOL __fastcall WriteFileThunk(HANDLE hFile, LPCVOID lpBuffer, DWORD nNumberOfBy
     return bResult;
 }
 
+// @wasnamed SetFilePointer - named after the Win32 API it calls; the body read as infinite recursion.
+// @evidence Body forwards ECX,EDX and two stack slots to the import at [0x006cc1ac] and RET 8.
+// @abi __fastcall(HANDLE hFile @ECX, LONG lDistanceToMove @EDX, PLONG lpDistanceToMoveHigh @Stack[0x4],
+// DWORD dwMoveMethod @Stack[0x8]) -> DWORD. Arity and storage were already correct; only the name was.
+// 1.14d mac: 002ef59e
+DWORD __fastcall Win32SetFilePointer(HANDLE hFile, LONG lDistanceToMove, PLONG lpDistanceToMoveHigh, DWORD dwMoveMethod) {
+    DWORD dwFilePointer = SetFilePointer(hFile, lDistanceToMove, lpDistanceToMoveHigh, dwMoveMethod);
+    return dwFilePointer;
+}
+
 // 1.14d mac: 002ef8fd
 BOOL __stdcall GetUseDirectCommand() {
     return D2Ini_bUseDirect;
