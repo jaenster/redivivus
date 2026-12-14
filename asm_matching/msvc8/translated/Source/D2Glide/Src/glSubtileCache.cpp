@@ -250,7 +250,7 @@ static inline GlSubtileCacheNodeStrc* GLSUBTILE_RemoveNodeFromHeadInline(GlSubti
     return pHeadNode;
 }
 
-// Expanded inline by its callers; 1.14d also keeps an unreferenced out-of-line copy (keep_ below).
+// Expanded inline by its callers; 1.14d also keeps an unreferenced out-of-line copy.
 static inline void EvictLRUInline(GlSubtileCacheStrc* pCache) {
     if (!pCache->nUsedCount) {
       return;
@@ -333,7 +333,6 @@ int __fastcall EnsureCapacity(GlSubtileCacheStrc * pCache) {
     return nNodeIndex;
 }
 
-static void * keep_0050f150 = (0 ? (EvictLRUInline(*(GlSubtileCacheStrc * *)0), (void *)0) : (void *)0);
 static void * keep_0050ef60 = (0 ? (AppendNodeToFreeTail(*(GlSubtileCacheStrc * *)0, *(GlSubtileCacheNodeStrc * *)0), (void *)0) : (void *)0);
 static void * keep_0050efb0 = (0 ? (PopFreeHead(*(GlSubtileCacheStrc * *)0), (void *)0) : (void *)0);
 }} // namespace D2Glide::glSubtileCache
