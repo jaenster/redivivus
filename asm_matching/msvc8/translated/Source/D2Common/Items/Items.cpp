@@ -2615,7 +2615,7 @@ static void __stdcall SerializeSimpleItem(D2UnitStrc * pItem, D2BitBufferStrc * 
 
     WriteClampedValueToBitBuffer(pBitBuffer, GetItemDataItemVersion(pItem), 10);
     WriteClampedValueToBitBuffer(pBitBuffer, Units::GetAnimMode(pItem), 3);
-    if (!ITEMS_IsOnGroundInline(pItem)) {
+    if (Units::GetAnimMode(pItem) != Ground && Units::GetAnimMode(pItem) != Dropped) {
       WriteClampedValueToBitBuffer(pBitBuffer, GetBodyLocation(pItem), 4);
       WriteClampedValueToBitBuffer(pBitBuffer, min(max((uint32_t)Units::GetXPosFromDynamicPathUnit(pItem), 0), 15), 4);
       WriteClampedValueToBitBuffer(pBitBuffer, min(max((uint32_t)Units::GetYPosFromDynamicPathUnit(pItem), 0), 15), 4);
