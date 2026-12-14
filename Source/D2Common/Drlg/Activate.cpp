@@ -662,7 +662,6 @@ namespace D2Common::DUNGEON::Dungeon {
 static void * keep_0061b290 = (0 ? (sDrlgRoomExSetPriority0(*(D2RoomExStrc * *)0), (void *)0) : (void *)0);
 static void * keep_0061b2a0 = (0 ? (DrlgRoomExSetPriority1(*(D2RoomExStrc * *)0), (void *)0) : (void *)0);
 static void * keep_0061b2b0 = (0 ? (DrlgRoomExSetPriority3(*(D2RoomExStrc * *)0), (void *)0) : (void *)0);
-static void * keep_0061b810 = (0 ? (DrlgActMiscGetFirstInStatusListInline(*(D2DrlgStrc * *)0, *(uint8_t *)0), (void *)0) : (void *)0);
 static void * keep_0061b8b0 = (0 ? (DrlgActMiscCopyRoomStatsInline(*(D2DrlgStrc * *)0), (void *)0) : (void *)0);
 static void * keep_0061ba10 = (0 ? (LevelIsNotTownAndNotArreatSummit(*(eD2LevelId *)0), (void *)0) : (void *)0);
 static void * keep_0061baf0 = (0 ? (sDrlgRoomExDemoteAndActivate(*(D2RoomExStrc * *)0), (void *)0) : (void *)0);
