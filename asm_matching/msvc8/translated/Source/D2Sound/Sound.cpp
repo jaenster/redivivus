@@ -247,6 +247,54 @@ void __fastcall ApplyEAXEnvironment(D2SoundEaxEnvironStrc * pEnviron) {
     g_bEAXEnabled = (uint32_t)(pEnviron->nRoom == -10000);
 }
 
+}} // namespace D2Sound::Sound
+namespace D2Sound {
+
+// 1.14d mac: 002e7bbd
+char * __fastcall GetDirectSoundErrorString(int hResult) {
+    switch (hResult) {
+      case -0x7787fff6:
+        return "DSERR_ALLOCATED";
+      case -0x7787ff7e:
+        return "DSERR_ALREADYINITIALIZED";
+      case -0x7787ff9c:
+        return "DSERR_BADFORMAT";
+      case -0x7787ff6a:
+        return "DSERR_BUFFERLOST";
+      case -0x7787ffe2:
+        return "DSERR_CONTROLUNAVAIL";
+      case -0x7fffbffb:
+        return "DSERR_GENERIC";
+      case -0x7787ffce:
+        return "DSERR_INVALIDCALL";
+      case -0x7ff8ffa9:
+        return "DSERR_INVALIDPARAM";
+      case -0x7ffbfef0:
+        return "DSERR_NOAGGREGATION";
+      case -0x7787ff88:
+        return "DSERR_NODRIVER";
+      case -0x7fffbffe:
+        return "DSERR_NOINTERFACE";
+      case -0x7787ff60:
+        return "DSERR_OTHERAPPHASPRIO";
+      case -0x7ff8fff2:
+        return "DSERR_OUTOFMEMORY";
+      case -0x7787ffba:
+        return "DSERR_PRIOLEVELNEEDED";
+      case -0x7787ff56:
+        return "DSERR_UNINITIALIZED";
+      case -0x7fffbfff:
+        return "DSERR_UNSUPPORTED";
+      case 0:
+        return "DS_OK";
+    }
+
+    return nullptr;
+}
+
+} // namespace D2Sound
+namespace D2Sound { namespace Sound {
+
 void __stdcall ShutdownDirectSound() {
     gnDirectSoundInitialized = 0;
     Src::D2SoundSmp::SetGlobalVolume(0);

@@ -30,7 +30,7 @@ def modules(args, root):
     objects = [Path(k) for k in args if k.endswith(".obj")]
     first = next(i for i, x in enumerate(objects) if x.name == "inspectorreport.il.obj")
     paths = [p for p in objects[first:] if p.name != "types.obj"][: len(entries)]
-    if len(entries) != 527 or len(paths) != len(set(entries)) or len(set(paths)) != len(paths):
+    if len(entries) != 526 or len(paths) != len(set(entries)) or len(set(paths)) != len(paths):
         raise ValueError("Unexpected module list")
     for unit, path in zip(entries, paths):
         name = "explode-tables" if unit == "Source/Storm/3rdparty/PKWARE/implode" else Path(unit).name

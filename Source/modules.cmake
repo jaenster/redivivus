@@ -504,8 +504,7 @@ set(D2_MODULE_D2Sound_GENERATED ON)
 set(D2_MODULE_D2Sound_DATA "Source/globals/D2Sound.cpp")
 set(D2_MODULE_D2Sound_UNIT_ORDER "original-address")
 set(D2_MODULE_D2Sound_UNITS
-    Source/D2Sound/D2SoundRoot.cpp  # 00513a20, 4 runs
-    Source/D2Sound/Sound.cpp  # 00513af0, 5 runs
+    Source/D2Sound/Sound.cpp  # 00513a20, 3 runs
     Source/D2Sound/Src/D2SoundFast.cpp  # 00514710, 2 runs
     Source/D2Sound/Src/D2SoundSmp.cpp  # 00515180, 1 run
     Source/D2Sound/D2SoundUntil.cpp  # 00516950, 1 run
