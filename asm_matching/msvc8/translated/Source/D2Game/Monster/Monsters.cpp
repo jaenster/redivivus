@@ -723,7 +723,7 @@ static inline int __fastcall GetDurielUnk(D2UnitStrc * pUnit) {
     return pUnit->pUnitData.pUnitDataMonster->nDurielUnk;
 }
 
-static void __fastcall SetDurielUnk(D2UnitStrc * pUnit, int nValue) {
+static inline void __fastcall SetDurielUnk(D2UnitStrc * pUnit, int nValue) {
     if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster)) {
       return;
     }
@@ -1223,7 +1223,6 @@ static void __stdcall sSpawnMinionsForBoss(D2RoomCoordListStrc * pCoordList, int
     }
 }
 
-static void * keep_005a0240 = (0 ? (SetDurielUnk(*(D2UnitStrc * *)0, *(int *)0), (void *)0) : (void *)0);
 
 }} // namespace D2Game::Monsters
 
@@ -2343,14 +2342,10 @@ void __fastcall CastLightningUniqueBolts(::SGAMEDATA * pGame, D2UnitStrc * pUnit
       }
     } else {
       int nMissileSpawnIdx;
-      if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER) {
-        if (pUnit->pUnitData.pUnitDataMonster) {
-          pUnit->pUnitData.pUnitDataMonster->nDurielUnk = pGame->dwGameFrame;
-        }
-        if (UnitGetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
-          pMonType = &pUnit->pUnitData.pUnitDataMonster->eMonsterType;
-          *pMonType |= 0x100;
-        }
+      SetDurielUnk(pUnit, pGame->dwGameFrame);
+      if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
+        pMonType = &pUnit->pUnitData.pUnitDataMonster->eMonsterType;
+        *pMonType |= 0x100;
       }
 
       nSkillLevel = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0);
