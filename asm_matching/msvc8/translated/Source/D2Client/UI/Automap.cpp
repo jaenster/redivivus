@@ -2802,10 +2802,12 @@ int AUTOMAP_GetScrollY() {
 }
 #endif
 
+#ifdef REDIVIVUS_DEV
 // The current layer for the debug control channel (Redivivus/d2_control.cpp); not in the original.
 D2AutomapLayerStrc * __stdcall AUTOMAP_GetCurrentLayerForDebug() {
     return sgpAutomapLayerEx;
 }
+#endif
 
 }}} // namespace D2Client::UI::Automap
 
