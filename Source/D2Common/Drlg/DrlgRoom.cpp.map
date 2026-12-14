@@ -4,37 +4,6 @@
   "file": "Source/D2Common/Drlg/DrlgRoom.cpp",
   "functions": [
     {
-      "name": "UpdateWarpRoomExSelect",
-      "address": "0066ab90",
-      "lines": [
-        {
-          "line": 1,
-          "address": "0066ab90"
-        }
-      ],
-      "namespace": "D2Common::Drlg::DrlgRoom",
-      "calledFunctions": [
-        "UpdateWarpRoomExSelect"
-      ],
-      "usedTypes": [
-        "D2DrlgRoomExRoomTileNodeStrc",
-        "D2DrlgTileDataStrc",
-        "D2RoomExStrc",
-        "eD2LevelId"
-      ],
-      "dh": "c7c10097",
-      "paramStorage": [
-        [
-          "pRoomEx",
-          "ECX:4"
-        ],
-        [
-          "eLevel",
-          "EDX:4"
-        ]
-      ]
-    },
-    {
       "name": "UpdateWarpRoomExDeselect",
       "address": "0066abe0",
       "lines": [

@@ -51,36 +51,6 @@ static_assert(sizeof(void*) != 4 || sizeof(::D2PresetUnitStrc) == 0x20, "D2_NEW_
 
 namespace D2Common { namespace Drlg { namespace DrlgRoom {
 
-// 1.14d mac: 00150ec8
-void __fastcall UpdateWarpRoomExSelect(D2RoomExStrc * pRoomEx, eD2LevelId eLevel) {
-    D2DrlgRoomExRoomTileNodeStrc* pTileGrid = pRoomEx->pRoomTileNodes;
-    while (pTileGrid) {
-      if (pTileGrid->pLvlWarpTxt->Id == eLevel) {
-        break;
-      }
-
-      pTileGrid = pTileGrid->pRoomTileNext;
-    }
-
-    if (!pTileGrid) {
-      return;
-    }
-
-    D2DrlgTileDataStrc* pTileData = pTileGrid->pTileListClearedOnSelect;
-    if (!pTileData) {
-      return;
-    }
-
-    do {
-      pTileData->nFlags &= -9;
-      pTileData = pTileData->pNext;
-    } while (pTileData);
-
-    for (pTileData = pTileGrid->pTileListSetOnSelect; pTileData; pTileData = pTileData->pNext) {
-      pTileData->nFlags |= 8;
-    }
-}
-
 // 1.14d mac: 00150f0a
 // Initializes the room's runtime data and returns its room.
 static inline D2RoomStrc * InitAndGetRoomInline(D2RoomExStrc * pRoomEx) {

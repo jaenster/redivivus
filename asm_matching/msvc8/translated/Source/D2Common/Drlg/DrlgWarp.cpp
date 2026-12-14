@@ -91,6 +91,36 @@ void __fastcall SetAllWarpTilesSelectValue(D2RoomExStrc * pRoomEx, BOOL nSelectV
     }
 }
 
+// 1.14d mac: 00150ec8
+void __fastcall UpdateWarpRoomExSelect(D2RoomExStrc * pRoomEx, eD2LevelId eLevel) {
+    D2DrlgRoomExRoomTileNodeStrc* pTileGrid = pRoomEx->pRoomTileNodes;
+    while (pTileGrid) {
+      if (pTileGrid->pLvlWarpTxt->Id == eLevel) {
+        break;
+      }
+
+      pTileGrid = pTileGrid->pRoomTileNext;
+    }
+
+    if (!pTileGrid) {
+      return;
+    }
+
+    D2DrlgTileDataStrc* pTileData = pTileGrid->pTileListClearedOnSelect;
+    if (!pTileData) {
+      return;
+    }
+
+    do {
+      pTileData->nFlags &= -9;
+      pTileData = pTileData->pNext;
+    } while (pTileData);
+
+    for (pTileData = pTileGrid->pTileListSetOnSelect; pTileData; pTileData = pTileData->pNext) {
+      pTileData->nFlags |= 8;
+    }
+}
+
 // Returns warp-id array for a level. Prefer pDrlg->pWarpsInfo override list; otherwise use LevelDefs.txt Warp[]. Halts if warps list exists but lacks terminator.
 // 1.14d mac: 00151356
 int * __fastcall GetWarpsIdIfExists(D2DrlgStrc * pDrlg, eD2LevelId eLevel) {
