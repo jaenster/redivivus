@@ -441,7 +441,7 @@ int __stdcall SendCheckAd() {
     BOOL bIsExpansion = BnSend::D2CheckExpansionGame();
     aGameTag.dwProductId = bIsExpansion ? 0x44325850 : 0x44324456;
     aGameTag.dwLastAdId = g_dwLastAdId;
-    aGameTag.dwTimestamp = _time32(nullptr);
+    aGameTag.dwTimestamp = (uint32_t)time(nullptr);
     Send(0x15, (char*)&aGameTag, 0x10);
     return 1;
 }
@@ -1841,13 +1841,6 @@ int __fastcall SendNewsInfo(pfnNewsEntryCallback pfnMotdCallback, pfnVoidNoArgCa
     return 1;
 }
 
-// Returns _time32(pTime) with pTime passed in EAX (CRT inline time() copy).
-// Provenance: asm 0051dc70..0051dc79; unreferenced in 1.14d.
-static __time32_t __stdcall GetTime32(__time32_t * pTime) {
-    __time32_t _Var1 = _time32(pTime);
-    return _Var1;
-}
-
 // Hashes CD key data using Storm SBig (SHA-1-like) algorithm. Used for both 16-char and 26-char CD keys. Produces 20-byte hash output.
 void __fastcall HashCDKeyData(void * pOutHash, void * pTokenData, uint32_t nDataLength) {
     D2Sha1ContextStrc aSHA1Ctx;
@@ -2312,7 +2305,7 @@ BOOL __stdcall SendCDKey3() {
     char* szClassicKey = _net_sid::GetCdKeyByType(0);
     char* szExpansionKey = _net_sid::GetCdKeyByType(1);
     uint32_t dwExeHash = _net_sid::GetProductId();
-    gnBNetCDKeyHashSize += _time32(nullptr);
+    gnBNetCDKeyHashSize += (uint32_t)time(nullptr);
     gnBNetCDKeyHashSize += GetTickCount();
     if (BnSend::D2CheckExpansionGame()) {
       BnAuthCheckExpansionPacket tPacket;
@@ -2433,7 +2426,5 @@ void StaticFiniGpBNetNewsCache() {
 
     Storm::Source::SMem::SMemFree(g_nNewsMaxCacheSize.pEntries, gszTypeNameNewsTableItem, -2, 0);
 }
-
-static void * keep_0051dc70 = (0 ? (GetTime32(*(__time32_t * *)0), (void *)0) : (void *)0);
 
 }} // namespace Bnclient::BnSend

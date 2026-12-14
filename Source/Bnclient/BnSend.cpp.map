@@ -532,7 +532,7 @@
       "calledFunctions": [
         "SendCheckAd",
         "D2CheckExpansionGame",
-        "_time32",
+        "time",
         "Send"
       ],
       "usedTypes": [
@@ -2262,7 +2262,7 @@
       ]
     },
     {
-      "name": "GetTime32",
+      "name": "time",
       "address": "0051dc70",
       "lines": [
         {
@@ -2270,18 +2270,15 @@
           "address": "0051dc70"
         }
       ],
-      "namespace": "Bnclient::BnSend",
       "calledFunctions": [
-        "_time32",
-        "GetTime32"
+        "_time32"
       ],
       "usedTypes": [
-        "__time32_t"
+        "time_t"
       ],
-      "dh": "9302d741",
       "paramStorage": [
         [
-          "pTime",
+          "_Time",
           "EAX:4"
         ]
       ]
@@ -2593,7 +2590,7 @@
         "GetCdKeyOwner",
         "GetCdKeyByType",
         "GetProductId",
-        "_time32",
+        "time",
         "GetTickCount",
         "D2CheckExpansionGame",
         "GetServerToken",
