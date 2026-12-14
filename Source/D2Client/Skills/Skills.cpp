@@ -1519,10 +1519,12 @@ static int32_t __stdcall sCastSkillClient(D2UnitStrc * pUnit, eD2Skills eSkill, 
     return eSkillResult;
 }
 
+#ifdef REDIVIVUS_DEV
 // Extern entry for hand-written callers: sCastSkillClient itself keeps its unit's linkage.
 int32_t __stdcall SKILLS_CastSkillClient_Extern(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nOwnerGUID, uint32_t nSkillLevel) {
     return ::D2Client::SKILLS::Skills::sCastSkillClient(pUnit, eSkill, nOwnerGUID, nSkillLevel);
 }
+#endif
 
 // 1.14d mac: 00081f19
 int32_t __fastcall CastSkillClientArgsReversed(D2UnitStrc * pUnit, eD2Skills eSkill, uint32_t nSkillLevel, int32_t nOwnerGUID) {
