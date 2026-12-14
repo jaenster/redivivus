@@ -15,7 +15,6 @@ from contributions import relocation_list
 BSS_START = 0x74C700
 FORMAT_USERS = (
     "Source/Fog/Src/ErrorManager",
-    "Source/Fog/Source/SFile",
     "Source/Fog/Src/LogManager",
     "Source/Storm/Source/SSTR",
     "Source/Bnclient/Bnet",
@@ -181,7 +180,7 @@ def undefined(obj):
 
 
 def restore_alias(args, dest, crt):
-    """Try the public VC8 declaration first. Require exact instructions in all five users."""
+    """Try the public VC8 declaration first. Require exact instructions in all four users."""
     folder = dest / "format"
     folder.mkdir(exist_ok=True)
     compiler = Path(os.environ["VC8_NATIVE_CL"])

@@ -418,6 +418,14 @@ char * ErrorManagerSprintfToBuffer(char * szText1, char * szText2, ...) {
     return szText1;
 }
 
+char * ErrorManagerSnprintfTerminated(char * szText1, size_t nSize, char * szText2, ...) {
+    va_list __va;
+    va_start(__va, szText2);
+    vsnprintf(szText1, nSize, szText2, __va);
+    szText1[nSize - 1] = '\0';
+    return szText1;
+}
+
 D2SystemInfoStrc * __stdcall GetGlobalPointer() {
     return gSystemInfo.bInitialized ? (D2SystemInfoStrc*)&gSystemInfo : nullptr;
 }

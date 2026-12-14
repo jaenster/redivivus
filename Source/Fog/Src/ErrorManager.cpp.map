@@ -1019,6 +1019,22 @@
       "dh": "6997d80a"
     },
     {
+      "name": "ErrorManagerSnprintfTerminated",
+      "address": "00407330",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00407330"
+        }
+      ],
+      "namespace": "Fog::Source::SFile",
+      "calledFunctions": [
+        "ErrorManagerSnprintfTerminated",
+        "_vsnprintf"
+      ],
+      "dh": "13254a47"
+    },
+    {
       "name": "GetGlobalPointer",
       "address": "00407360",
       "lines": [

@@ -675,7 +675,7 @@ Neither step copies the original Rich block or supplies product IDs.
 * [historical_crt.py](historical_crt.py) gives 101 symbols in 43
   uninitialized data blocks back to their KB971090 library members.
   It requires contiguous placement with the original alignment and
-  verifies 2,424 symbol addresses in the resulting map. Compiling five
+  verifies 2,424 symbol addresses in the resulting map. Compiling four
   users with the project compatibility macro for `vsnprintf` removed
   preserves all 217 code blocks. The ordered objects use that public
   spelling at the same eight calls. VC8 resolves the weak alias through

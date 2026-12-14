@@ -66,10 +66,9 @@ set(D2_MODULE_Fog_GENERATED ON)
 set(D2_MODULE_Fog_DATA "Source/globals/Fog.cpp")
 set(D2_MODULE_Fog_UNIT_ORDER "original-address")
 set(D2_MODULE_Fog_UNITS
-    Source/Fog/Src/ErrorManager.cpp  # 004016b0, 9 runs
+    Source/Fog/Src/ErrorManager.cpp  # 00406870, 5 runs
     Source/Fog/Debug.cpp  # 00401a70, 7 runs
     Source/Fog/Engine/Application.cpp  # 004046d0, 2 runs
-    Source/Fog/Source/SFile.cpp  # 00406870, 2 runs
     Source/Fog/Src/QServer/QServer.cpp  # 004080a0, 4 runs
     Source/Fog/FogRoot.cpp  # 00409c70, 9 runs
     Source/Fog/Memory.cpp  # 00409020, 5 runs
