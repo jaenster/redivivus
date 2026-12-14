@@ -611,7 +611,7 @@ static int __stdcall sFormatRangeDivided(uint16_t * wszText, uint16_t nMinLabel,
 }
 
 // Appends the string and a line break.
-static int AppendStringLine(uint16_t nStringId, uint16_t * wszText) {
+static inline int AppendStringLine(uint16_t nStringId, uint16_t * wszText) {
     D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::GetLocaleString(nStringId));
     D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
     return 1;
@@ -625,8 +625,7 @@ static int __stdcall sFormatStringWithCalc(uint16_t * wszText, int pStatValues, 
     }
 
     if (nFormatStringId == 0x1506) {
-      D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::GetLocaleString(0x1506));
-      D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
+      AppendStringLine(0x1506, wszText);
     } else {
       D2Lang::Unicode::UNISYS::sprintf(0x100, wszResultBuf, D2Lang::StrTable::strtable::GetLocaleString(nFormatStringId), pStatValues);
       D2Lang::Unicode::UNISYS::toUnicode(wszResultBuf, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
@@ -3260,8 +3259,7 @@ static int sDescLine2DSkillPassive(int32_t nSkillId, int32_t nSkillLevel, uint16
       D2SkillsTxt* pSkillsTxt = nSkillId >= 0 && nSkillId < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + nSkillId : nullptr;
 
       sFormatValuePercentage(wszText, 0x10d5, SKILLDESC_GetPassivePct(pSkillsTxt, nLevel), 0);
-      D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::GetLocaleString(0x110d));
-      D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
+      AppendStringLine(0x110d, wszText);
     }
 
     return 1;
@@ -4491,7 +4489,6 @@ static void * keep_004e7480 = (0 ? (FormatIntOrDecimal(*(uint16_t * *)0, *(int32
 static void * keep_004e7610 = (0 ? (FormatDecimalRange(*(uint16_t * *)0, *(int32_t *)0, *(int32_t *)0, *(int32_t *)0, *(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
 static void * keep_004e6de0 = (0 ? (sGetSkillLongDescription(*(eD2Skills *)0), (void *)0) : (void *)0);
 static void * keep_004e75b0 = (0 ? (sFormatDamageRangeWithCalc(*(int32_t *)0, *(int32_t *)0, *(int32_t *)0, *(uint16_t * *)0), (void *)0) : (void *)0);
-static void * keep_004e7900 = (0 ? (AppendStringLine(*(uint16_t *)0, *(uint16_t * *)0), (void *)0) : (void *)0);
 static void * keep_004e83b0 = (0 ? (AppendLongDescription(*(eD2Skills *)0, *(uint16_t * *)0), (void *)0) : (void *)0);
 static void * keep_004e94e0 = (0 ? (sCalcDualWieldDmg(*(D2SkillStrc * *)0, *(int32_t * *)0, *(D2UnitStrc * *)0, *(int32_t * *)0, *(int32_t * *)0, *(int32_t * *)0, *(int32_t *)0), (void *)0) : (void *)0);
 static void * keep_004ed530 = (0 ? (IsSkillGrantedOnly(*(D2UnitStrc * *)0, *(eD2Skills *)0), (void *)0) : (void *)0);
