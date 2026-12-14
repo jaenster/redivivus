@@ -1856,7 +1856,8 @@ void __fastcall HashCDKeyData(void * pOutHash, void * pTokenData, uint32_t nData
     Storm::Source::SSignature::Sha1Finalize(&aSHA1Ctx, (uint8_t*)pOutHash);
 }
 
-static void __stdcall sNewsTransformCDKeyCharacter(int nKeyIndex, uint32_t * pValue, uint8_t * pOutChar) {
+// 0051dcd0 is the out-of-line copy, with no callers; DecodeCDKeyString expands it.
+static inline void __stdcall sNewsTransformCDKeyCharacter(int nKeyIndex, uint32_t * pValue, uint8_t * pOutChar) {
     int nUpperChar = toupper((int)(char)*pOutChar);
     uint8_t bUpperChar = (uint8_t)nUpperChar;
     *pOutChar = bUpperChar;
@@ -2216,14 +2217,7 @@ int __fastcall DecodeCDKeyString(uint32_t * pOutProduct, uint32_t * pOutPublic, 
 
     nValue = 0x13ac9741;
     for (int i = 15; i >= 0; --i) {
-      char chUpper = toupper(szKeyBuf[i]);
-      szKeyBuf[i] = chUpper;
-      if (chUpper <= '7') {
-        szKeyBuf[i] = (nValue & 7) ^ chUpper;
-        nValue >>= 3;
-      } else if (chUpper < 'A') {
-        szKeyBuf[i] = (i & 1) ^ chUpper;
-      }
+      sNewsTransformCDKeyCharacter(i, &nValue, (uint8_t*)&szKeyBuf[i]);
     }
 
     char szPublicBuf[7];
@@ -2443,7 +2437,6 @@ void StaticFiniGpBNetNewsCache() {
 }
 
 static void * keep_0051dc70 = (0 ? (GetTime32(*(__time32_t * *)0), (void *)0) : (void *)0);
-static void * keep_0051dcd0 = (0 ? (sNewsTransformCDKeyCharacter(*(int *)0, *(uint32_t * *)0, *(uint8_t * *)0), (void *)0) : (void *)0);
 static void * keep_0051dd10 = (0 ? (NibbleToHexDigit(*(uint32_t *)0), (void *)0) : (void *)0);
 static void * keep_0051dd20 = (0 ? (HexDigitToNibble(*(char *)0), (void *)0) : (void *)0);
 
