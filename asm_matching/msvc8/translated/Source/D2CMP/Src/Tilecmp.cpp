@@ -76,7 +76,7 @@ D2TileCmpTileNodeStrc * __stdcall AllocTileNode() {
 }
 
 // @sourcefile .\SRC\Tilecmp.cpp
-static void sFreeTileNode(D2TileCmpTileNodeStrc * pTileNode) {
+static inline void sFreeTileNode(D2TileCmpTileNodeStrc * pTileNode) {
     if (!pTileNode) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x31);
       exit(-1);
@@ -113,11 +113,7 @@ static void sFreeTileSet(D2TileCmpTileSetStrc * pTileSet) {
     D2TileCmpTileNodeStrc* pMemoryToFree = pTileSet->pNodeHead;
     while (pMemoryToFree) {
       pNextNode = pMemoryToFree->pNext;
-      if (pMemoryToFree->pPixelBuf) {
-        D2_FREE_AT(pMemoryToFree->pPixelBuf, ".\\SRC\\Tilecmp.cpp", 0x35);
-      }
-
-      D2_FREE_AT(pMemoryToFree, ".\\SRC\\Tilecmp.cpp", 0x38);
+      sFreeTileNode(pMemoryToFree);
       pMemoryToFree = pNextNode;
     }
 
@@ -1151,7 +1147,6 @@ void __stdcall ShallowCopyZeroPointers(D2TileLibraryHeaderStrc * pSrcDt1, void *
     }
 }
 
-static void * keep_00609500 = (0 ? (sFreeTileNode(*(D2TileCmpTileNodeStrc * *)0), (void *)0) : (void *)0);
 static void * keep_00609bf0 = (0 ? (MoveNodeToSubTile(*(D2GroundSubTileStrc * *)0, *(D2TileCmpTileNodeStrc * *)0), (void *)0) : (void *)0);
 static void * keep_00609d60 = (0 ? (sExportCacheToBuffer(*(D2TileCmpTileSetListStrc * *)0, *(D2TileLibraryHeaderStrc * * *)0, *(DWORD *)0), (void *)0) : (void *)0);
 
