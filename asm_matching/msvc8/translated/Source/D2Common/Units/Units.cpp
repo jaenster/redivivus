@@ -2246,7 +2246,7 @@ BOOL __fastcall HasShield(D2UnitStrc * pUnit) {
     static uint32_t gaHasShieldItemCodes[1] = { 0x20686374 }; D2_STATIC_GUARD(gaHasShieldItemCodes, "D2Common::Units::HasShield::gaHasShieldItemCodes");
     static unsigned int UINT_00744584 = 0x1; D2_STATIC_GUARD(UINT_00744584, "D2Common::Units::HasShield::UINT_00744584");
 
-    switch (DATATBLS::MonsterTbls::ValidateClassIdInline(GetClassIdInline(pUnit))) {
+    switch (DATATBLS::MonsterTbls::CheckClassId(GetClassIdInline(pUnit))) {
       case MonsterUnitDiablo:
       case MonsterUnitDoomKnight:
       case MonsterUnitDiabloClone:
