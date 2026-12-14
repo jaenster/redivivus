@@ -230,8 +230,9 @@ static BOOL sAdvanceFrameIterator(D2CodecFrameBoundsStrc * pFrameBounds, D2Codec
 }
 
 // Starts a walk over the frame's blocks: clears the iterator and steps to the first block. Returns 0 when the
-// frame has no components. Unreferenced in 1.14d.
-static BOOL BeginFrameIterator(D2CodecFrameBoundsStrc * pFrameBounds, D2CodecFrameIterStrc * pIterState) {
+// frame has no components. DecompressFrameData expands it; 0060b480 is the out-of-line copy, unreferenced in
+// 1.14d.
+static inline BOOL BeginFrameIterator(D2CodecFrameBoundsStrc * pFrameBounds, D2CodecFrameIterStrc * pIterState) {
     if (!pFrameBounds->nFrameCount) {
       return 0;
     }
@@ -398,18 +399,6 @@ static void __stdcall sDecodeFramePixels(D2CodecPixelBufferEntryStrc * pCurIterS
     *ppPixelValues += 4;
 }
 
-// codegen-chosen: the frame walk's start expanded in place, as the original's decoder has it; the
-// out-of-line BeginFrameIterator stays for its own address
-static D2_FORCEINLINE BOOL CODEC_BeginFrameIteratorInline(D2CodecFrameBoundsStrc * pFrameBounds, D2CodecFrameIterStrc * pIterState) {
-    if (!pFrameBounds->nFrameCount) {
-      return 0;
-    }
-
-    memset(pIterState, 0, sizeof(*pIterState));
-    pIterState->nFrameIndex = -1;
-    return sAdvanceFrameIterator(pFrameBounds, pIterState);
-}
-
 // codegen-chosen: the fixed-width reads of the frame decoder expanded in place, as the original folds them;
 // the one-bit flag reads stay calls to sReadBits
 static D2_FORCEINLINE uint32_t CODEC_ReadBitsExpanded(D2CodecBitStateStrc * pBitState, int nNumBits) {
@@ -445,7 +434,7 @@ void __stdcall DecompressFrameData(D2CodecFrameBoundsStrc * nCodecState, D2Codec
     D2CodecFrameIterStrc iterState;
     uint8_t* pOutPixel = *ppOutBuffer;
     const int nStartBitPos = BitStreamGetBitPosition(pBitOffsets);
-    if (CODEC_BeginFrameIteratorInline(nCodecState, &iterState)) {
+    if (BeginFrameIterator(nCodecState, &iterState)) {
       do {
         uint32_t nPixelMask = 0xf;
         uint8_t* pPrevPixels = pBitState1[iterState.nBlockIndex].pPrevPixels;
@@ -900,7 +889,6 @@ void * __fastcall DecompressAllFrames(uint32_t * pdwCompressedData, D2PoolManage
     return pOutBuffer;
 }
 
-static void * keep_0060b480 = (0 ? (BeginFrameIterator(*(D2CodecFrameBoundsStrc * *)0, *(D2CodecFrameIterStrc * *)0), (void *)0) : (void *)0);
 static void * keep_0060b280 = (0 ? (sReadBitsWithTransparency(*(uint32_t *)0, *(D2CodecBitStateStrc * *)0, *(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
 static void * keep_0060b5f0 = (0 ? (sBuildInversePalette(*(CodecInversePaletteArg *)0, *(const uint8_t * *)0, *(D2CodecPaletteMapStrc * *)0), (void *)0) : (void *)0);
 static void * keep_0060b780 = (0 ? (GetRunBits(*(uint8_t * *)0), (void *)0) : (void *)0);
