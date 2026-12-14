@@ -7048,7 +7048,6 @@ void StaticInitGnTextBoxExclusionX() {
     gnTextBoxExclusionX = (ui::ScreenSizeX - 0x145) / 2;
 }
 
-static void * keep_0049d590 = (0 ? (Unknown1(*(int *)0), (void *)0) : (void *)0);
 static void * keep_0049e250 = (0 ? (IsLanguageCompatible(*(uint32_t *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Client::UI::Text
