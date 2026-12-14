@@ -331,7 +331,8 @@ def aggregate(files, link, planned):
     Every relocation keeps its input symbol index. A previously local
     symbol gets a private-to-this-link external name. Its definition now
     lives in the aggregate, leaving an undefined external in the source.
-    Only the process handle has a nonzero initializer in the first range.
+    Only the process handle and three string pointers have a nonzero
+    initializer in the first range.
     """
     start = BSS_START
     size = planned[-1].dest + planned[-1].size - start
@@ -341,26 +342,40 @@ def aggregate(files, link, planned):
     log = []
     early = bytearray(BSS_START - EARLY)
     handle = None
+    # DebugHelp's three unread string pointers and the process handle are
+    # the only nonzero crashy storage. They follow the type descriptor.
+    stored = (
+        "?gszInternalCheckHost@@3PBDB",
+        "?gszMiniDumpThreadName@@3PBDB",
+        "?gszMiniDumpName@@3PBDB",
+        "?ghCurrentProcessHandle@@3PAXA",
+    )
     for _, tu, b, _ in files:
         if tu != "crashy/CrashStorage":
             continue
-        (at,) = [
-            at
-            for at, v, s, _, _, _ in b.symbols()
-            if s > 0 and not v and b.name(at) == "?ghCurrentProcessHandle@@3PAXA"
-        ]
+        found = {b.name(at): (at, v) for at, v, s, _, cl, _ in b.symbols() if s > 0 and cl == 2}
+        if [found[n][1] for n in stored if n in found] != [0, 4, 8, 12]:
+            raise ValueError("Unexpected crashy pointer storage")
+        at = found[stored[-1]][0]
         h = b.headers[struct.unpack_from("<h", b.data, at + 12)[0] - 1]
-        if b.uint(h + 16) != 4 or b.uint(h + 32) or b.data[h : h + 5] != b".data":
+        if b.uint(h + 16) != 16 or b.uint(h + 32) != 3 or b.data[h : h + 5] != b".data":
             raise ValueError("Unexpected process handle storage")
-        handle = b.name(at)
+        pointers = []
+        for j in range(3):
+            pos, idx, kind = struct.unpack_from("<IIH", b.data, b.uint(h + 24) + j * 10)
+            if kind != 6 or pos != 4 * j:
+                raise ValueError("Expected an x86 DIR32 pointer")
+            pointers.append((stored[j], b.name(b.table + 18 * idx)))
+        handle = stored[-1]
         pos = b.uint(h + 20)
-        early[PROCESS_HANDLE - EARLY : PROCESS_HANDLE - EARLY + 4] = b.data[pos : pos + 4]
+        early[PROCESS_HANDLE - EARLY : PROCESS_HANDLE - EARLY + 4] = b.data[pos + 12 : pos + 16]
         b.put(h + 36, b.uint(h + 36) | 0x800)
         b.data[h : h + 8] = b".dropdat"
-        struct.pack_into("<Ih", b.data, at + 8, 0, 0)
+        for n in stored:
+            struct.pack_into("<Ih", b.data, found[n][0] + 8, 0, 0)
     if not handle:
         raise ValueError("Missing process handle")
-    descriptor = records.tail(link, early, handle)
+    descriptor = records.tail(link, early, handle, pointers)
     log.extend([(handle, PROCESS_HANDLE), (descriptor, EARLY)])
     with (link.base / "parts.tsv").open(encoding="utf-8") as f:
         key = next(
@@ -743,7 +758,7 @@ def crash_storage(link):
         opts = (CACHE / "obj" / (tu + ".flags")).read_text().split()
         run([vc, "@" + str(CACHE / "cl.rsp"), *opts, "/Fo" + str(obj), cpp], cpp.with_suffix(".log"), cwd=out)
         link.args[i] = str(obj)
-    if len(declarations) != 34:
+    if len(declarations) != 37:
         raise ValueError("Review crashy zero-initialized declarations")
     cpp = out / "CrashStorage.cpp"
     cpp.write_text(

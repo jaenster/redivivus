@@ -340,14 +340,13 @@ def order_il(link, active):
                 continue
             choices = [hit + 0x400000]
         placements[choices[0]] = name
-    if len(placements) != 104:
+    if len(placements) != 105:
         raise ValueError("Check the LTCG literal pool")
 
     # Compiler constants interleaved with the later crashy string pool.
     gaps = {
         0x6FF940: "crashLengths",
         0x6FF9B8: "crashLoopback",
-        0x6FFA34: "crashMiniDump",
         0x6FFBAC: "crashMachine",
     }
     keys = []

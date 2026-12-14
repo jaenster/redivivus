@@ -290,15 +290,14 @@ def add(link, files, parts):
         records.append((name, b".rdata", bytes(size), []))
         addresses[name] = target
     # These scalar records follow the DirectDraw GUIDs or sit between the
-    # LTCG strings. They correspond to two size constants, IPv4 loopback,
-    # the crash report thread name, and IMAGE_FILE_MACHINE_I386.
+    # LTCG strings. They correspond to two size constants, IPv4 loopback
+    # and IMAGE_FILE_MACHINE_I386.
     import socket
 
     records.extend(
         [
             ("_crashLengths", b".rdata", struct.pack("<II", 16, 1024), []),
             ("_crashLoopback", b".rdata", socket.inet_aton("127.0.0.1"), []),
-            ("_crashMiniDump", b".rdata", b"MiniDump\0".ljust(12, b"\0"), []),
             ("_crashMachine", b".rdata", struct.pack("<I", 0x14C), []),
         ]
     )

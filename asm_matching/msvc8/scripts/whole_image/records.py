@@ -101,8 +101,8 @@ def atl(link):
     link.args.append(str(dest))
 
 
-def tail(link, early, handle):
-    """Compile the old type spelling and retain three crash report labels."""
+def tail(link, early, handle, pointers):
+    """Compile the old type spelling ahead of DebugHelp's nonzero storage."""
     src = Path(__file__).with_name("report.cpp")
     b = compile_data(link.out, src, ["/GR"])
     h = b.headers[section_for(b, "??_R0?AVReport@crashy@@@8") - 1]
@@ -112,13 +112,11 @@ def tail(link, early, handle):
         raise ValueError("Unexpected VC8 type record")
     early[:28] = buf
     name = "??_R0?AVReport@crashy@_3rdparty@Fog@@@8"
-    refs = [
-        (0, "??_7type_info@@6B@"),
-        (28, "??_C@_0CA@DMKKPAFO@internalcheck?4corp?4blizzard?4net?$AA@"),
-        (32, "??_C@_0BA@KLJDPPFO@MiniDump?5Thread?$AA@"),
-        (36, "_crashMiniDump"),
-    ]
+    refs = [(0, "??_7type_info@@6B@")]
+    refs += [(28 + 4 * j, target) for j, (_, target) in enumerate(pointers)]
     obj = metadata.pack([(name, b".data", early, refs)])
+    for j, (symbol, _) in enumerate(pointers):
+        obj.external(symbol, 1, 28 + 4 * j)
     obj.external(handle, 1, 40)
     obj.data[obj.table + 32] = 6  # SELECT_LARGEST over the qualified LTCG record
     path = link.out / "report.obj"

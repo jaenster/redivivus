@@ -140,13 +140,15 @@ def ordinary(link, sources):
     # The IL empty string is also used in ErrorManager's language table.
     i = next(i for i, _, tu in link.units if tu == "Source/Fog/Src/ErrorManager")
     yield coff.Object(Path(link.args[i]).read_bytes())
+    # DebugHelp's "MiniDump" is defined with its pointer in the crash storage object.
+    yield coff.Object(Path(next(a for a in link.args if str(a).endswith("CrashStorage.obj"))).read_bytes())
 
 
 def literals(link):
-    """Give the compiler's 105 strings and one vftable orderable sections."""
+    """Give the compiler's 106 strings and one vftable orderable sections."""
     pairs = re.findall(r"^ 0002:\w+ +(\?\?_[C7]\S+) +\w+ +(\S+\.il\.obj)\s*$", link.map, re.M)
     names = {name for name, _ in pairs}
-    if len(names) != 106 or not {REPORT, EMPTY} <= names:
+    if len(names) != 107 or not {REPORT, EMPTY} <= names:
         raise ValueError("Review LTCG read-only data")
     records = {}
     flags = {}
