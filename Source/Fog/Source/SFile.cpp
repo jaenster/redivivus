@@ -16,24 +16,6 @@ static double gdFogJulianDaysPerYear = 365.25; D2_STATIC_GUARD(gdFogJulianDaysPe
 static double gdFogJulianDaysPerMonth = 30.6001000000000; D2_STATIC_GUARD(gdFogJulianDaysPerMonth, "gdFogJulianDaysPerMonth");
 namespace Fog::Source::SFile {
 
-int __fastcall EnsurePathEndsWithBackslash(char * szText1, uint32_t nMaxLen) {
-    if (!(szText1 && nMaxLen)) {
-      return 0;
-    }
-
-    uint32_t nLength = Storm::Source::SSTR::SStrLen(szText1);
-    if (!(nLength <= 0 || szText1[nLength - 1] != '\\')) {
-      return 1;
-    }
-    if (nLength + 1 == nMaxLen) {
-      return 0;
-    }
-
-    szText1[nLength] = '\\';
-    szText1[nLength + 1] = '\0';
-    return 1;
-}
-
 // 1.14d mac: 002ef6ec
 int __fastcall GetExecutableDirectory(char * szText, DWORD nSize) {
     DWORD dwLength = GetModuleFileNameA((HMODULE)0x0, szText, nSize);

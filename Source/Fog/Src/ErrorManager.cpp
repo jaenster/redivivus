@@ -209,6 +209,24 @@ int __fastcall SafeCreateDirectoryTree(char * szPath) {
     return bResult;
 }
 
+int __fastcall EnsurePathEndsWithBackslash(char * szText1, uint32_t nMaxLen) {
+    if (!(szText1 && nMaxLen)) {
+      return 0;
+    }
+
+    uint32_t nLength = Storm::Source::SSTR::SStrLen(szText1);
+    if (!(nLength <= 0 || szText1[nLength - 1] != '\\')) {
+      return 1;
+    }
+    if (nLength + 1 == nMaxLen) {
+      return 0;
+    }
+
+    szText1[nLength] = '\\';
+    szText1[nLength + 1] = '\0';
+    return 1;
+}
+
 // 1.14d mac: 002ef8fd
 BOOL __stdcall GetUseDirectCommand() {
     return D2Ini_bUseDirect;

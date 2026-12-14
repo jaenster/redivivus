@@ -504,6 +504,35 @@
       ]
     },
     {
+      "name": "EnsurePathEndsWithBackslash",
+      "address": "00406b20",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00406b20"
+        }
+      ],
+      "namespace": "Fog::Source::SFile",
+      "calledFunctions": [
+        "EnsurePathEndsWithBackslash",
+        "SStrLen"
+      ],
+      "usedTypes": [
+        "uint32_t"
+      ],
+      "dh": "de99b0c9",
+      "paramStorage": [
+        [
+          "szText1",
+          "ECX:4"
+        ],
+        [
+          "nMaxLen",
+          "EDX:4"
+        ]
+      ]
+    },
+    {
       "name": "GetUseDirectCommand",
       "address": "00406d20",
       "lines": [
