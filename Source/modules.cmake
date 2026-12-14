@@ -758,7 +758,7 @@ set(D2_MODULE_D2CMP_DATA "Source/globals/D2CMP.cpp")
 set(D2_MODULE_D2CMP_UNIT_ORDER "original-address")
 set(D2_MODULE_D2CMP_UNITS
     Source/D2CMP/Src/SpriteCache.cpp  # 005fde10, 5 runs
-    Source/D2CMP/D2CMPRoot.cpp  # 005fde50, 5 runs
+    Source/D2CMP/D2CMPRoot.cpp  # 005fde50, 4 runs
     Source/D2CMP/Src/TileProjects.cpp  # 006006b0, 1 run
     Source/D2CMP/Pallete.cpp  # 006008d0, 1 run
     Source/D2CMP/Src/CelCmp.cpp  # 00600c90, 10 runs
@@ -779,7 +779,7 @@ set(D2_MODULE_D2CMP_UNITS
     Source/D2CMP/Src/Codec.cpp  # 0060b140, 1 run
     Source/D2CMP/Src/FindTiles.cpp  # 0060cd70, 1 run
     Source/D2CMP/Src/Raw.cpp  # 0060d110, 1 run
-    Source/D2CMP/Src/SubTile.cpp  # 0060d280, 2 runs
+    Source/D2CMP/Src/SubTile.cpp  # 0060d280, 1 run
 )
 
 # D2Common -> Storm (import): 1.13d D2Common import table: 19 symbol(s) from Storm; also in 1.13c, 1.10f

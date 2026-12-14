@@ -96,6 +96,54 @@
       ]
     },
     {
+      "name": "SubtileCountRunLengthForByte",
+      "address": "0060d3a0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0060d3a0"
+        }
+      ],
+      "namespace": "D2CMP",
+      "calledFunctions": [
+        "SubtileCountRunLengthForByte",
+        "GetInstructionPointer",
+        "UnrecoverableInternalErrorHalt",
+        "exit"
+      ],
+      "usedTypes": [
+        "int32_t",
+        "uint32_t"
+      ],
+      "dh": "b3fcad13",
+      "paramStorage": [
+        [
+          "pCur",
+          "ECX:4"
+        ],
+        [
+          "pEnd",
+          "EDX:4"
+        ],
+        [
+          "cSkipByte",
+          "Stack[0x4]:1"
+        ],
+        [
+          "nMaxRunLen",
+          "Stack[0x8]:4"
+        ],
+        [
+          "pbAtEnd",
+          "Stack[0xc]:4"
+        ],
+        [
+          "pbExactMatch",
+          "Stack[0x10]:4"
+        ]
+      ]
+    },
+    {
       "name": "CompressToRLE",
       "address": "0060d430",
       "lines": [

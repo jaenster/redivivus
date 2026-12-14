@@ -127,34 +127,4 @@ double __stdcall MinDouble(double fParam1, double fParam2) {
     return fParam2;
 }
 
-int32_t __fastcall SubtileCountRunLengthForByte(char * pCur, char * pEnd, char cSkipByte, int32_t nMaxRunLen, BOOL * pbAtEnd, uint32_t * pbExactMatch) {
-    int32_t nLine;
-    if (pCur >= pEnd) {
-      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6f);
-      exit(-1);
-    }
-
-    nLine = 0;
-    do {
-      if (*pCur == cSkipByte || nLine >= nMaxRunLen) {
-        break;
-      }
-
-      pCur++;
-      nLine++;
-    } while (pCur < pEnd);
-
-    if (pCur == pEnd) {
-      *pbAtEnd = 1;
-      *pbExactMatch = 0;
-      return nLine;
-    }
-
-    *pbAtEnd = 0;
-    for (; pCur < pEnd && *pCur == cSkipByte; pCur++) {}
-
-    *pbExactMatch = (uint32_t)(pCur == pEnd);
-    return nLine;
-}
-
 } // namespace D2CMP

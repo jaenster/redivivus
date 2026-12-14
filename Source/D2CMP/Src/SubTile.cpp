@@ -97,6 +97,44 @@ int __fastcall CountRunLength(char byRunValue, char * pCur, char * pEnd, int32_t
     return nCount;
 }
 
+} // namespace D2CMP::SRC::SubTile
+
+namespace D2CMP {
+
+int32_t __fastcall SubtileCountRunLengthForByte(char * pCur, char * pEnd, char cSkipByte, int32_t nMaxRunLen, BOOL * pbAtEnd, uint32_t * pbExactMatch) {
+    int32_t nLine;
+    if (pCur >= pEnd) {
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6f);
+      exit(-1);
+    }
+
+    nLine = 0;
+    do {
+      if (*pCur == cSkipByte || nLine >= nMaxRunLen) {
+        break;
+      }
+
+      pCur++;
+      nLine++;
+    } while (pCur < pEnd);
+
+    if (pCur == pEnd) {
+      *pbAtEnd = 1;
+      *pbExactMatch = 0;
+      return nLine;
+    }
+
+    *pbAtEnd = 0;
+    for (; pCur < pEnd && *pCur == cSkipByte; pCur++) {}
+
+    *pbExactMatch = (uint32_t)(pCur == pEnd);
+    return nLine;
+}
+
+} // namespace D2CMP
+
+namespace D2CMP::SRC::SubTile {
+
 char * __fastcall CompressToRLE(char * pDataStart, uint32_t * ppCompressedEnd) {
     char* pWorkBuf = (char*)D2_ALLOC_AT(0xc20, ".\\SRC\\SubTile.cpp", 0x1c);
     char* pDstPtr = pWorkBuf;
