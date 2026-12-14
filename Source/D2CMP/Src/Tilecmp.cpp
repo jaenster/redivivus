@@ -775,7 +775,7 @@ void __thiscall DeserializeAndFixup(int32_t pThis, D2TileLibraryHeaderStrc * pTi
 // Turns each subtile's pPixelData from an offset into the tile's block data into a pointer by adding
 // pBlockData, and returns the bytes the tile takes in the image: its subtile records plus every
 // subtile's pixel data. Expanded inline by FixupPointersInPlace; 1.14d also keeps an
-// unreferenced out-of-line copy (keep_ below).
+// unreferenced out-of-line copy.
 static inline int RelocateBlockPixelData(D2TileLibraryEntryStrc * pTile, uint8_t * pBlockData) {
     int nTileDataSize = pTile->nSubTiles * sizeof(D2GroundSubTileStrc);
     for (int iSubTile = 0; iSubTile < pTile->nSubTiles; iSubTile++) {
@@ -1152,7 +1152,6 @@ void __stdcall ShallowCopyZeroPointers(D2TileLibraryHeaderStrc * pSrcDt1, void *
 }
 
 static void * keep_00609500 = (0 ? (sFreeTileNode(*(D2TileCmpTileNodeStrc * *)0), (void *)0) : (void *)0);
-static void * keep_0060a260 = (0 ? (RelocateBlockPixelData(*(D2TileLibraryEntryStrc * *)0, *(uint8_t * *)0), (void *)0) : (void *)0);
 static void * keep_00609bf0 = (0 ? (MoveNodeToSubTile(*(D2GroundSubTileStrc * *)0, *(D2TileCmpTileNodeStrc * *)0), (void *)0) : (void *)0);
 static void * keep_00609d60 = (0 ? (sExportCacheToBuffer(*(D2TileCmpTileSetListStrc * *)0, *(D2TileLibraryHeaderStrc * * *)0, *(DWORD *)0), (void *)0) : (void *)0);
 
