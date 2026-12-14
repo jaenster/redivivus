@@ -1726,10 +1726,14 @@ static BOOL __stdcall sLoadCelAndCache(D2CelFileCacheEntryStrc * pCelEntry, int3
     return 0;
 }
 
-// Whether a sprite is loaded in a second, converted direction set: not for players in the plain modes
-// (or with conversion off), never for a frame group past the first or a single-frame sprite.
-// codegen-chosen: a forced-inline helper with an unsigned flag, as the original tests it
-static D2_FORCEINLINE int SPRITECACHE_ShouldLoadConverted(D2GfxDataStrc * pGfxData, int32_t nFrameGroupIndex, uint32_t nFrameStep) {
+// codegen-chosen: parameter order; VC8 then gives the cel entry ECX in this static's register convention, as the original
+static void __stdcall sLoadSpriteWithConversion(int32_t nFrameGroupIndex, uint32_t nFrameStep, char * szText, int32_t bLoadAsCel, D2GfxDataStrc * pGfxData, D2CelFileCacheEntryStrc * pCelEntry, LPSTR szText2) {
+    if (!pCelEntry || !pGfxData) {
+      return;
+    }
+
+    // a second, converted direction set: not for players in the plain modes (or with conversion
+    // off), never for a frame group past the first or a single-frame sprite
     uint32_t bNeedsConversion = 1;
     if (!(pGfxData->eUnitType == UNIT_COUNT && (pGfxData->dwFlags & 2))) {
       if (pGfxData->eUnitType == UNIT_PLAYER && (!(pGfxData->dwFlags & 8) || !pGfxData->nMode || pGfxData->nMode == 0x11 || gbSpriteCacheConversionEnabled)) {
@@ -1738,19 +1742,6 @@ static D2_FORCEINLINE int SPRITECACHE_ShouldLoadConverted(D2GfxDataStrc * pGfxDa
     }
 
     if (nFrameGroupIndex || nFrameStep <= 1 || !bNeedsConversion) {
-      return 0;
-    }
-
-    return 1;
-}
-
-// codegen-chosen: parameter order; VC8 then gives the cel entry ECX in this static's register convention, as the original
-static void __stdcall sLoadSpriteWithConversion(int32_t nFrameGroupIndex, uint32_t nFrameStep, char * szText, int32_t bLoadAsCel, D2GfxDataStrc * pGfxData, D2CelFileCacheEntryStrc * pCelEntry, LPSTR szText2) {
-    if (!pCelEntry || !pGfxData) {
-      return;
-    }
-
-    if (!SPRITECACHE_ShouldLoadConverted(pGfxData, nFrameGroupIndex, nFrameStep)) {
       return;
     }
 
