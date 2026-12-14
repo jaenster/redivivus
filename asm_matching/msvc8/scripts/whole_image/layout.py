@@ -590,7 +590,7 @@ def main():
     scratch = palette.shared_palette(PROBES / "palette")
     replacements = widgets.compile_units(PROBES)
     replacements.update(pkware.probe(PROBES / "pkware"))
-    replacements.update(d2hell.unit_object(PROBES / "support"))
+    replacements[d2hell.UNIT] = CACHE / "obj" / (d2hell.UNIT + ".obj")
     targets = {
         int(row["start"], 16): (row["tu"], row["symbol"])
         for row in evidence("funcmap")

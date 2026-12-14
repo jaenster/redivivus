@@ -6,7 +6,6 @@ D2HellRoot.cpp defines them. The function census lists only some.
 from pathlib import Path
 
 import coff
-from build import CACHE
 
 UNIT = "Source/D2Hell/D2HellRoot"
 HELPERS = (
@@ -23,26 +22,6 @@ HELPERS = (
 )
 # sFindMPQOnCd's directory helper is a private function, like its two neighbours.
 PRIVATE = {0x5170E7: (UNIT, "?sGetModuleDirectory@D2Hell@@YAXPAD@Z")}
-
-
-def unit_object(work):
-    """Copy the unit's object without the weak inline copies of two list members."""
-    file = work / (UNIT + ".obj")
-    file.parent.mkdir(parents=True, exist_ok=True)
-    obj = coff.Object((CACHE / "obj" / (UNIT + ".obj")).read_bytes())
-    # VC8 emits the inline Reset methods as weak COMDATs too. Their
-    # non-specialized copies are already retained by the explicit instance.
-    used = obj.references()
-    for at, value, section, typ, _, _ in obj.symbols():
-        if section not in obj.text or value or typ != 32:
-            continue
-        key = obj.name(at)
-        if key.startswith(("?ResetHead@", "?Reset@")) and "@UMessage@MessageList@D2Hell@" in key:
-            if (at - obj.table) // 18 in used:
-                raise ValueError(key)
-            obj.discard(section)
-    obj.write(file)
-    return {UNIT: file}
 
 
 def order(c):
