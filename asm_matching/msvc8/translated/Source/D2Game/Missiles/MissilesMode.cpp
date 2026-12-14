@@ -5809,18 +5809,12 @@ int __fastcall SrvDoFuncBaalTauntControl(::SGAMEDATA * pGame, D2UnitStrc * pUnit
     }
 
     int32_t nRemainingFrames = D2Common::Units::Missile::GetRemainingFrames(pUnit);
-    uint32_t nSelectedIndex = 0;
-    int* pIntervalPtr = &pMissileTxt->Param2;
-    short int* pSubMissilePtr = &pMissileTxt->SubMissile1;
-    do {
-      if (*pSubMissilePtr < 0 || *pIntervalPtr <= 0) {
+    uint32_t nSelectedIndex;
+    for (nSelectedIndex = 0; (int)nSelectedIndex < 3; nSelectedIndex++) {
+      if ((&pMissileTxt->SubMissile1)[nSelectedIndex] < 0 || (&pMissileTxt->Param2)[nSelectedIndex] <= 0) {
         break;
       }
-
-      nSelectedIndex++;
-      pSubMissilePtr++;
-      pIntervalPtr++;
-    } while ((int)nSelectedIndex < 3);
+    }
 
     if ((int)nSelectedIndex <= 0) {
       return 2;
