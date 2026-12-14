@@ -100,6 +100,12 @@
           "EDX:4"
         ]
       ]
+    },
+    {
+      "name": "WSAGetLastError",
+      "address": "0052b910",
+      "lines": [],
+      "namespace": "D2Net::Game::Server"
     }
   ]
 }

@@ -568,12 +568,6 @@ void __fastcall SetD2GSConnectionType(eD2GSConnectionType neD2GSConnectionType) 
     nD2GSConnectionType = neD2GSConnectionType;
 }
 
-// JMP thunk
-// 1.14d mac: 002dd8ec
-int __stdcall WSAGetLastError() {
-    return ::WSAGetLastError();
-}
-
 // The string that follows szString in a packet's run of NUL-terminated strings.
 static inline char* NET_D2GS_NextPacketString(char* szString) {
     return szString + Storm::Source::SSTR::SStrLen(szString) + 1;

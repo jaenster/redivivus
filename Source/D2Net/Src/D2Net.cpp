@@ -65,3 +65,13 @@ BOOL __fastcall FreeAllClientD2Packets(LPCRITICAL_SECTION lpCriticalSection, D2O
 
 
 } // namespace D2Net::SRC::D2Net
+
+namespace D2Net::Game::Server {
+
+// JMP thunk
+// 1.14d mac: 002dd8ec
+int __stdcall WSAGetLastError() {
+    return ::WSAGetLastError();
+}
+
+} // namespace D2Net::Game::Server

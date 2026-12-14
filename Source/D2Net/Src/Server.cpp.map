@@ -1058,12 +1058,6 @@
       ]
     },
     {
-      "name": "WSAGetLastError",
-      "address": "0052b910",
-      "lines": [],
-      "namespace": "D2Net::Game::Server"
-    },
-    {
       "name": "GetIncomingPacketSizeFromTableAndVariableSize",
       "address": "0052b920",
       "lines": [
