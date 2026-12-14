@@ -8,6 +8,10 @@
 // (Outgoing, FileWrite) and EndFrame, which writes the state delta. The clock reads in between are
 // logged by the capture itself.
 //
+// The frame's outputs are the packets the server sends from its first packet through the flush
+// after it (Game::Network, Game::Flush: the original's loop flushes after each frame), the vital
+// stats it queues there included.
+//
 // A replay of it: Open, FrameZero (compare a fresh game, made and joined the same way, with the
 // recording, and restore the recorded scalars), then per frame NextFrame (the inputs to feed; the clock is served from
 // the log while the frame runs) and EndFrame (compare the state and the outgoing packets).
@@ -118,6 +122,9 @@ public:
     ~Player();
     bool Open(const std::string & sPath, std::string * psError);
     const LogHeader & Header() const { return m_tHeader; }
+    // The log has no end record (the recorder's process exited or was killed): NextFrame stops at
+    // its last whole frame; Header().sTruncated says where the log stops.
+    bool Truncated() const { return m_tHeader.bTruncated; }
     uint32_t RecordedFrameZeroGameFrame() const { return m_nFrameZeroGameFrame; }
     // Writes the frame-zero values of the shared globals back (those named in aShared).
     void RestoreShared(const std::vector<SharedGlobal> & aShared);

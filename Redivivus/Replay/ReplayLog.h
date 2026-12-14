@@ -31,6 +31,10 @@
 //               u32 object ID, u32 length, bytes (every object whose writing changed, and every
 //               object of an `always` record)
 //   kEnd        nothing
+//
+// A log ends with kEnd. One without it was cut short (the process exited without closing it, or
+// was killed): it is read up to its last whole record and marked truncated. The writer flushes
+// after every frame's delta, so a killed recorder leaves every frame up to the last one whole.
 #pragma once
 
 #include <stdint.h>
@@ -64,6 +68,9 @@ struct LogHeader {
     uint64_t nSchemaHash = 0;
     std::vector<std::string> aRecordNames;
     std::vector<std::pair<std::string, std::string>> aConfig;
+    // No end record: the log stops after its last whole record (sTruncated says where and how).
+    bool bTruncated = false;
+    std::string sTruncated;
 
     std::string Get(const std::string & sKey) const;
 };
@@ -93,6 +100,7 @@ public:
     const uint8_t * Raw(size_t n) { if (!Take(n)) return nullptr; return m_p + m_at - n; }
     bool Bad() const { return m_bBad; }
     bool Done() const { return m_at >= m_n; }
+    size_t At() const { return m_at; }
 
 private:
     bool Take(size_t n) {
@@ -111,6 +119,8 @@ public:
     ~LogWriter() { Close(); }
     bool Open(const std::string & sPath, const LogHeader & tHeader);
     void Write(Tag eTag, const Bytes & tPayload);
+    // Puts what was written so far in the file (the frame boundary a killed process keeps).
+    void Flush();
     void Close();
     bool IsOpen() const { return m_pFile != nullptr; }
     uint64_t Size() const { return m_nSize; }
@@ -125,7 +135,8 @@ struct LogRecord {
     std::vector<uint8_t> aPayload;
 };
 
-// Reads a whole log. False (with sError) when it is not a log or is cut short.
+// Reads a whole log. False (with sError) when it is not a log or its header is cut short; a log with
+// no end record is read up to its last whole record and marked truncated (pHeader->bTruncated).
 bool ReadLog(const std::string & sPath, LogHeader * pHeader, std::vector<LogRecord> * pRecords, std::string * psError);
 
 }  // namespace Replay

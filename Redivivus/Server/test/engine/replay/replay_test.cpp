@@ -11,7 +11,9 @@
 // the dispatcher ProcessClientMessage calls), through one 512-byte receive buffer that is never
 // cleared, as HandleAnyIncomingPacket's is. Frames run as the server's game tick runs them
 // (dwStatsTick 0x400, then ServerGameLoop), each client's dwTimeOut refreshed first as a packet
-// from it would.
+// from it would, and each frame is followed by the flush the server loop runs after it
+// (Replay::Game::Flush). What the server sends from the frame's first packet through that flush
+// (Replay::Game::Network) is the frame's outgoing packets.
 #include "Redivivus/Replay/ReplayClock.h"
 #include "Redivivus/Replay/ReplayGame.h"
 #include "Redivivus/Replay/ReplayHost.h"
@@ -27,6 +29,8 @@
 #include "Source/D2Common/D2UnitStrc.h"
 #include "Source/D2Common/Inventory/Inventory.h"
 #include "Source/D2Common/Items/Items.h"
+#include "Source/D2Common/Seed.h"
+#include "Source/D2Common/Stats/StatsEx.h"
 #include "Source/D2Common/Units/Units.h"
 #include "Source/D2Game/Game/Clients.h"
 #include "Source/D2Game/Game/SCmd.h"
@@ -37,6 +41,7 @@
 #include "Source/D2Game/Unit/PlayerList.h"
 #include "Source/D2Game/Quests/QUESTS.h"
 #include "Source/D2Headers/D2UnitAccess.h"
+#include "Source/Fog/Src/LogManager.h"
 #include "Redivivus/Server/test/engine/d2game_players/player_fixture.h"
 #include "Redivivus/Server/test/engine/engine_test.h"
 #include "Redivivus/Server/test/engine/engine_world.h"
@@ -171,7 +176,8 @@ struct Session {
     }
 
     void Frame() {
-        const uint32_t nNow = (uint32_t)GetTickCount();
+        // A read on the game's behalf: captured like the game's own (ReplayClock.h).
+        const uint32_t nNow = Replay::Clock::TickCount();
         for (D2ClientStrc * p = pGame->pClient; p; p = p->pNext) {
             p->dwTimeOut = nNow;
         }
@@ -192,6 +198,12 @@ struct Session {
             }
         }
         D2Game::PLAYER::PlayerMsg::HandleIncomingPacketAfterClientCheck(pGame, pUnit, (char *)aReceive, n);
+    }
+
+    // The flush after the frame, and what was sent since the frame's first packet.
+    std::vector<Replay::PacketOut> Flush(Replay::Game::Network & tNet) {
+        Replay::Game::Flush(pGame);
+        return tNet.Take();
     }
 
     std::vector<uint8_t> Drain() {
@@ -280,6 +292,7 @@ struct SessionTrace {
     uint32_t nMonsters = 0;             // in the unit hash table at the end
     size_t nObjects = 0;                // objects in the last snapshot
     uint64_t nOutBytes = 0;             // bytes the server sent the client
+    uint32_t nVitalFrames = 0;          // frames whose flush sent the vital stats (0x95)
     uint32_t nUnknownFunctions = 0;     // code pointers in frame zero with no 1.14d address
     bool bClosed = false;
 };
@@ -301,7 +314,11 @@ struct TreeRecorder {
     void FrameZero(const ::SGAMEDATA * pGame) { r.FrameZero(pGame, (uint32_t)pGame->dwGameFrame, Replay::Game::SharedGlobals()); }
     void BeginFrame(const ::SGAMEDATA * pGame) { r.BeginFrame((uint32_t)pGame->dwGameFrame); }
     void Packet(const uint8_t * p, uint32_t n) { r.Packet(kClientId, p, n); }
-    void Outgoing(const std::vector<uint8_t> & a) { r.Outgoing(kClientId, a); }
+    void Outgoing(const std::vector<Replay::PacketOut> & a) {
+        for (const Replay::PacketOut & p : a) {
+            r.Outgoing(p.nClientId, p.aBytes);
+        }
+    }
     void EndFrame(const ::SGAMEDATA * pGame) { r.EndFrame(pGame, (uint32_t)pGame->dwGameFrame); }
     uint32_t UnknownFunctions() const { return r.Last().tStats.nUnknownFunctions; }
     size_t Objects() const { return r.Last().aObjects.size(); }
@@ -334,6 +351,7 @@ std::string Record(uint32_t * pnFrames, uint64_t * pnBytes, SessionTrace * pTrac
     pTrace->nStartY = s.Y();
     size_t nNext = 0;
     for (int f = 0; f < kFrames; f++) {
+        Replay::Game::Network tNet;
         r.BeginFrame(s.pGame);
         while (nNext < aScript.size() && aScript[nNext].first == f) {
             const std::vector<uint8_t> & a = aScript[nNext].second.a;
@@ -341,8 +359,13 @@ std::string Record(uint32_t * pnFrames, uint64_t * pnBytes, SessionTrace * pTrac
             nNext++;
         }
         s.Frame();
-        const std::vector<uint8_t> aOut = s.Drain();
-        pTrace->nOutBytes += aOut.size();
+        const std::vector<Replay::PacketOut> aOut = s.Flush(tNet);
+        std::vector<uint8_t> aStream;
+        for (const Replay::PacketOut & p : aOut) {
+            aStream.insert(aStream.end(), p.aBytes.begin(), p.aBytes.end());
+        }
+        pTrace->nOutBytes += aStream.size();
+        pTrace->nVitalFrames += !D2GamePlayersTest::FindFramedPacket(aStream, 0x95, 13).empty();
         r.Outgoing(aOut);
         r.EndFrame(s.pGame);
         if (f == 69) {
@@ -441,6 +464,7 @@ ReplayRun Play(const std::string & sPath, const char * szGame, int nPerturbAt, v
     Replay::FrameInputs in;
     int f = 0;
     while (p.NextFrame(&in)) {
+        Replay::Game::Network tNet;
         out.nSharedSet += Replay::Player::SetShared(in.aShared, aShared);
         for (const Replay::PacketIn & pk : in.aPackets) {
             REQUIRE(pk.nClientId == kClientId);
@@ -449,11 +473,7 @@ ReplayRun Play(const std::string & sPath, const char * szGame, int nPerturbAt, v
             D2Game::PLAYER::PlayerMsg::HandleIncomingPacketAfterClientCheck(s.pGame, s.pUnit, (char *)s.aReceive, pk.nSize);
         }
         s.Frame();
-        std::vector<Replay::PacketOut> aOut;
-        std::vector<uint8_t> aBytes = s.Drain();
-        if (!aBytes.empty()) {
-            aOut.push_back(Replay::PacketOut{kClientId, std::move(aBytes)});
-        }
+        const std::vector<Replay::PacketOut> aOut = s.Flush(tNet);
         if (f == nPerturbAt && pfnPerturb) {
             pfnPerturb(s);
             out.nPerturbFrame = in.nGameFrame;
@@ -593,6 +613,10 @@ TEST_CASE("replay: a recorded session replays clean, and a changed field is repo
     CHECK(t.bItemCarried);
     CHECK(t.nMonsters > 0);
     CHECK(t.bClosed);
+    // The flush after each frame sent the player's vital stats (SendPlayerVitalStats, queued in
+    // the flush itself): those frames are logged and compared with them.
+    MESSAGE("replay: " << t.nVitalFrames << " frames sent the vital stats in their flush");
+    CHECK(t.nVitalFrames > 0);
     // Every code pointer of frame zero has its 1.14d address in the function table.
     CHECK(t.nUnknownFunctions == 0);
     constexpr int kAt = 150;
@@ -719,6 +743,211 @@ TEST_CASE("replay: a game restored from a log runs on with live input, and saves
         remove(sLog.c_str());
     }
 }
+
+// The byte offsets where each record of a log ends (the header first), read as ReplayLog.h lays it out.
+static std::vector<std::pair<Replay::Tag, size_t>> RecordEnds(const std::vector<uint8_t> & a, size_t * pnHeader) {
+    Replay::Reader r(a);
+    r.Raw(8);
+    r.U32();
+    r.U64();
+    for (uint32_t i = 0, n = r.U32(); i < n; i++) {
+        r.Str();
+    }
+    for (uint32_t i = 0, n = r.U32(); i < n; i++) {
+        r.Str();
+        r.Str();
+    }
+    *pnHeader = r.At();
+    std::vector<std::pair<Replay::Tag, size_t>> out;
+    while (!r.Done() && !r.Bad()) {
+        const Replay::Tag e = (Replay::Tag)r.U8();
+        r.Raw(r.U32());
+        if (!r.Bad()) {
+            out.emplace_back(e, r.At());
+        }
+    }
+    return out;
+}
+
+static bool WriteBytes(const std::string & sPath, const std::vector<uint8_t> & a, size_t n) {
+    FILE * f = fopen(sPath.c_str(), "wb");
+    if (!f) {
+        return false;
+    }
+    const bool bOk = fwrite(a.data(), 1, n, f) == n;
+    fclose(f);
+    return bOk;
+}
+
+// A recorder whose process exits without closing the log, or is killed, leaves no end record: the
+// log is read to its last whole record, marked truncated, and replays to its last whole frame.
+TEST_CASE("replay: a log cut short is read as truncated and replays to its last whole frame") {
+    ENGINE_TEST_REQUIRE_DATA();
+    TreeHostScope tHost;
+    uint32_t nFrames = 0;
+    uint64_t nBytes = 0;
+    SessionTrace t;
+    const std::string sLog = Record(&nFrames, &nBytes, &t, "whole");
+    REQUIRE(!sLog.empty());
+    std::vector<uint8_t> a;
+    {
+        FILE * f = fopen(sLog.c_str(), "rb");
+        REQUIRE(f != nullptr);
+        uint8_t buf[65536];
+        size_t n;
+        while ((n = fread(buf, 1, sizeof(buf), f)) > 0) {
+            a.insert(a.end(), buf, buf + n);
+        }
+        fclose(f);
+    }
+    size_t nHeader = 0;
+    const auto aEnds = RecordEnds(a, &nHeader);
+    REQUIRE(!aEnds.empty());
+    CHECK(aEnds.back().first == Replay::Tag::End);
+    CHECK(aEnds.back().second == a.size());
+    // The end of the 100th frame (its delta), and of the records of the 101st before its delta.
+    constexpr uint32_t kWhole = 100;
+    size_t nDelta = 0, nAt = 0, nCut = 0;
+    for (size_t i = 0; i < aEnds.size(); i++) {
+        if (aEnds[i].first == Replay::Tag::Delta && ++nDelta == kWhole) {
+            nAt = i;
+            break;
+        }
+    }
+    REQUIRE(nAt > 0);
+    for (size_t i = nAt + 1; i < aEnds.size() && aEnds[i].first != Replay::Tag::Delta; i++) {
+        nCut = aEnds[i].second;
+    }
+    REQUIRE(nCut > aEnds[nAt].second);
+    const std::string sBoundary = LogPath("cut-boundary"), sInside = LogPath("cut-inside");
+    // At a record boundary inside frame 101 (its tick and inputs, no delta), and inside a record.
+    REQUIRE(WriteBytes(sBoundary, a, nCut));
+    REQUIRE(WriteBytes(sInside, a, aEnds[nAt].second + 3));
+    {
+        Replay::LogHeader h;
+        std::vector<Replay::LogRecord> aRecords;
+        std::string sError;
+        REQUIRE_MESSAGE(Replay::ReadLog(sLog, &h, &aRecords, &sError), sError);
+        CHECK_FALSE(h.bTruncated);
+        aRecords.clear();
+        REQUIRE_MESSAGE(Replay::ReadLog(sInside, &h, &aRecords, &sError), sError);
+        CHECK(h.bTruncated);
+        CHECK_MESSAGE(h.sTruncated.find("cut short") != std::string::npos, h.sTruncated);
+        CHECK(aRecords.size() == nAt + 1);
+        // Not a log at all, or a header cut short: still an error.
+        REQUIRE(WriteBytes(sInside + ".h", a, nHeader - 2));
+        CHECK_FALSE(Replay::ReadLog(sInside + ".h", &h, &aRecords, &sError));
+        remove((sInside + ".h").c_str());
+    }
+    // The cut at a record boundary: the player stops after frame 100.
+    {
+        Replay::Player p;
+        std::string sError;
+        REQUIRE_MESSAGE(p.Open(sBoundary, &sError), sError);
+        CHECK(p.Truncated());
+        MESSAGE("replay: " << p.Header().sTruncated);
+        Replay::FrameInputs in;
+        uint32_t n = 0;
+        while (p.NextFrame(&in)) {
+            n++;
+        }
+        CHECK(n == kWhole);
+    }
+    // The cut inside a record: replayed in a restored game, 100 frames, each as clean as the whole log's.
+    ReplayRun x = Play(sInside, "replay-cut", -1, nullptr);
+    CHECK(x.aResults.size() == (size_t)kWhole);
+    uint32_t nClean = 0;
+    std::string sFirst;
+    for (const Replay::FrameResult & y : x.aResults) {
+        const bool bClean = Replay::Clock::Available() ? y.Green() : (!y.tState.bShape && !y.nPacketMismatches && Others(y).empty());
+        if (bClean) {
+            nClean++;
+        } else if (sFirst.empty()) {
+            sFirst = y.Report(20);
+        }
+    }
+    CHECK_MESSAGE(nClean == kWhole, sFirst);
+    CHECK(x.bClosed);
+    remove(sBoundary.c_str());
+    remove(sInside.c_str());
+    remove(sLog.c_str());
+}
+
+// The flush after a frame sends each queued list; a send that fails is not sent (no outgoing
+// record), the game keeps the list and counts the failure, and its next flush sends it.
+TEST_CASE("replay: a send that fails is no outgoing packet, and the next flush sends the list") {
+    ENGINE_TEST_REQUIRE_DATA();
+    TreeHostScope tHost;
+    Session s;
+    REQUIRE(s.Join("replay-flush"));
+    const Pkt tWalk = Pkt(0x01).U16((uint32_t)s.X() + 4).U16((uint32_t)s.Y());
+    Replay::Game::Network tNet;
+    s.Feed(tWalk.a.data(), (uint32_t)tWalk.a.size());
+    s.Frame();
+    // Half the player's life, and the ticker at 0x14: the flush queues the vital stats
+    // (SendPlayerVitalStats, as loop4's flush case): something to send.
+    const int32_t nMax = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(s.pUnit);
+    const int32_t nHp = D2Common::Stats::StatsEx::GetUnitStat(s.pUnit, UNITSTAT_hitpoints, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(s.pUnit, UNITSTAT_hitpoints, (nMax / 2) & ~0xff, 0);
+    s.pClient->dwRoomTicker = 0x14;
+    s.pClient->dwPacketsInList = 0;
+    tNet.Fail(1);
+    CHECK(s.Flush(tNet).empty());
+    CHECK(s.pClient->dwPacketsInList == 1);
+    REQUIRE(s.pClient->pDispatchList != nullptr);
+    const std::vector<uint8_t> aKept((const uint8_t *)s.pClient->pDispatchList->pBytes,
+        (const uint8_t *)s.pClient->pDispatchList->pBytes + s.pClient->pDispatchList->nSize);
+    s.Frame();
+    const std::vector<Replay::PacketOut> aOut = s.Flush(tNet);
+    REQUIRE(!aOut.empty());
+    // The kept list goes first, once; the frame's own packets and its vital stats after it.
+    CHECK(aOut[0].nClientId == kClientId);
+    CHECK(aOut[0].aBytes == aKept);
+    uint32_t nSame = 0;
+    for (const Replay::PacketOut & p : aOut) {
+        nSame += p.aBytes == aKept;
+    }
+    CHECK(nSame == 1);
+    CHECK(s.pClient->dwPacketsInList == 0);
+    CHECK(s.pClient->pDispatchList == nullptr);
+    D2Common::Stats::StatsEx::SetUnitStat(s.pUnit, UNITSTAT_hitpoints, nHp, 0);
+    CHECK(s.Leave());
+}
+
+// The clock reads a recording logs and a replay serves are server code's (ReplayClock.h): the
+// same set the 1.14d recorder logs from Game.exe.
+TEST_CASE("replay: only the clock reads of server code are captured") {
+    if (!Replay::Clock::Available()) {
+        MESSAGE("replay: no clock capture in this build");
+        return;
+    }
+    auto In = [](auto pfn) { return (const void *)((const char *)(void *)pfn + 8); };
+    CHECK(Replay::Clock::Captures(In(&D2Game::GAME::Server::ServerGameLoop), nullptr));
+    CHECK(Replay::Clock::Captures(In(&D2Common::Seed::GenerateRandomSeed), nullptr));
+    CHECK_FALSE(Replay::Clock::Captures(In(&D2Game::GAME::Server::SrvProcessAllGames), nullptr));
+    CHECK_FALSE(Replay::Clock::Captures(In(&D2Game::GAME::Server::QServerDispatchAndCleanup), nullptr));
+    CHECK_FALSE(Replay::Clock::Captures(In(&Fog::Src::LogManager::InitHighResTimer), nullptr));
+    // Fog's seconds clock by its caller.
+    CHECK(Replay::Clock::Captures(In(&Fog::Src::LogManager::GetHighResolutionTime), In(&D2Game::GAME::Server::ServerGameLoop)));
+    CHECK_FALSE(Replay::Clock::Captures(In(&Fog::Src::LogManager::GetHighResolutionTime), In(&Fog::Src::LogManager::InitHighResTimer)));
+    CHECK_FALSE(Replay::Clock::Captures(In(&Fog::Src::LogManager::GetHighResolutionTime), nullptr));
+    // Live: D2Common's seed reads _time32 and GetTickCount; Fog's seconds clock read by this test
+    // (not server code) is not captured; a read on the game's behalf is.
+    std::vector<std::pair<uint32_t, uint64_t>> a;
+    Replay::Clock::StartRecording([&a](uint32_t nClock, uint64_t nValue) { a.emplace_back(nClock, nValue); });
+    (void)D2Common::Seed::GenerateRandomSeed(0);
+    const size_t nSeed = a.size();
+    (void)Fog::Src::LogManager::GetHighResolutionTime();
+    const size_t nHighRes = a.size();
+    (void)Replay::Clock::TickCount();
+    Replay::Clock::Stop();
+    REQUIRE(nSeed == 2);
+    CHECK(a[0].first == 7u);
+    CHECK(a[1].first == 1u);
+    CHECK(nHighRes == nSeed);
+    REQUIRE(a.size() == nSeed + 1);
+    CHECK(a.back().first == 1u);
+}
 #if defined(_WIN32) && defined(__i386__)
 // The recorder DLL (Redivivus/Replay/recorder), loaded as a host that is not this tree loads it,
 // with this tree's host environment through its C ABI.
@@ -801,9 +1030,9 @@ struct DllRecorder {
     }
     void BeginFrame(const ::SGAMEDATA *) {}
     void Packet(const uint8_t * p, uint32_t n) { pfnPacketIn(r, kClientId, p, n, 0); }
-    void Outgoing(const std::vector<uint8_t> & a) {
-        if (!a.empty()) {
-            pfnPacketOut(r, kClientId, a.data(), (uint32_t)a.size());
+    void Outgoing(const std::vector<Replay::PacketOut> & a) {
+        for (const Replay::PacketOut & p : a) {
+            pfnPacketOut(r, p.nClientId, p.aBytes.data(), (uint32_t)p.aBytes.size());
         }
     }
     void EndFrame(const ::SGAMEDATA * pGame) {

@@ -107,9 +107,10 @@ constexpr clockid_t CLOCK_UPTIME_RAW = CLOCK_MONOTONIC;
 #endif
 
 namespace {
-uint64_t Hooked(uint32_t nClock, uint64_t nValue) {
+// pCaller: the return address of the clock function the game called (who read the clock).
+uint64_t Hooked(uint32_t nClock, uint64_t nValue, const void * pCaller) {
     Win32PosixClockHook pfnHook = gpfnWin32PosixClockHook;
-    return pfnHook ? pfnHook(nClock, nValue) : nValue;
+    return pfnHook ? pfnHook(nClock, nValue, pCaller) : nValue;
 }
 
 DWORD TickCountNow() {
@@ -117,11 +118,11 @@ DWORD TickCountNow() {
 }
 
 // The real-time clock in FILETIME units, through the hook, and back to a timespec.
-struct timespec RealTimeNow(uint32_t nClock) {
+struct timespec RealTimeNow(uint32_t nClock, const void * pCaller) {
     struct timespec t;
     clock_gettime(CLOCK_REALTIME, &t);
     if (gpfnWin32PosixClockHook) {
-        const uint64_t n = Hooked(nClock, (uint64_t)(kUnixEpochTicks + (int64_t)t.tv_sec * kTicksPerSecond + t.tv_nsec / 100));
+        const uint64_t n = Hooked(nClock, (uint64_t)(kUnixEpochTicks + (int64_t)t.tv_sec * kTicksPerSecond + t.tv_nsec / 100), pCaller);
         const int64_t nUnix = (int64_t)n - kUnixEpochTicks;
         t.tv_sec = (time_t)(nUnix / kTicksPerSecond);
         t.tv_nsec = (long)((nUnix % kTicksPerSecond) * 100);
@@ -131,16 +132,16 @@ struct timespec RealTimeNow(uint32_t nClock) {
 }  // namespace
 
 extern "C" DWORD GetTickCount() {
-    return (DWORD)Hooked(kWin32PosixClockGetTickCount, TickCountNow());
+    return (DWORD)Hooked(kWin32PosixClockGetTickCount, TickCountNow(), __builtin_return_address(0));
 }
 
 DWORD timeGetTime(void) {
-    return (DWORD)Hooked(kWin32PosixClockTimeGetTime, TickCountNow());
+    return (DWORD)Hooked(kWin32PosixClockTimeGetTime, TickCountNow(), __builtin_return_address(0));
 }
 
 extern "C" BOOL QueryPerformanceCounter(LARGE_INTEGER* lpPerformanceCount) {
     lpPerformanceCount->QuadPart =
-        (LONGLONG)Hooked(kWin32PosixClockQueryPerformanceCounter, clock_gettime_nsec_np(CLOCK_UPTIME_RAW) / 100);
+        (LONGLONG)Hooked(kWin32PosixClockQueryPerformanceCounter, clock_gettime_nsec_np(CLOCK_UPTIME_RAW) / 100, __builtin_return_address(0));
     return TRUE;
 }
 
@@ -150,17 +151,26 @@ extern "C" BOOL QueryPerformanceFrequency(LARGE_INTEGER* lpFrequency) {
 }
 
 void GetSystemTime(LPSYSTEMTIME lpSystemTime) {
-    struct timespec t = RealTimeNow(kWin32PosixClockGetSystemTime);
+    struct timespec t = RealTimeNow(kWin32PosixClockGetSystemTime, __builtin_return_address(0));
     struct tm tm;
     gmtime_r(&t.tv_sec, &tm);
     SystemTimeFromTm(tm, t.tv_nsec, lpSystemTime);
 }
 
 void GetLocalTime(LPSYSTEMTIME lpSystemTime) {
-    struct timespec t = RealTimeNow(kWin32PosixClockGetLocalTime);
+    struct timespec t = RealTimeNow(kWin32PosixClockGetLocalTime, __builtin_return_address(0));
     struct tm tm;
     localtime_r(&t.tv_sec, &tm);
     SystemTimeFromTm(tm, t.tv_nsec, lpSystemTime);
+}
+
+// The C library's 32-bit time, as d2_platform.h's _time32 reads it on LP64 (time_t is 64-bit there).
+extern "C" int32_t Win32PosixTime32(int32_t* pTime) {
+    const int32_t nTime = (int32_t)(uint32_t)Hooked(kWin32PosixClockTime32, (uint32_t)time(nullptr), __builtin_return_address(0));
+    if (pTime) {
+        *pTime = nTime;
+    }
+    return nTime;
 }
 
 LONG CompareFileTime(const FILETIME* lpFileTime1, const FILETIME* lpFileTime2) {

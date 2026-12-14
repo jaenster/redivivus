@@ -50,8 +50,8 @@ struct RestoreReport {
 // every game and thread of the process, so a replay that ran with the base the process holds
 // would see a logged tick from before the base (any refresh after it, in the recording itself or
 // anywhere else) as nearly 2^32 ms past it, refresh where the recording did not, and ask for a
-// clock read the log does not hold. A refresh's seconds come from _time32, which is not captured;
-// the logged base replaces the replay's own at the next packet or frame.
+// clock read the log does not hold. The logged base replaces the replay's own at the next packet
+// or frame.
 std::vector<SharedGlobal> SharedGlobals();
 
 // Those of them a replay sets: all but the game-token allocator (QServerNextToken and
@@ -64,6 +64,36 @@ std::vector<SharedGlobal> FrameGlobals();
 // table is installed (Game.exe's own single player: 16 sites branch on the pointer), otherwise the
 // offsets of its filled slots ("0x18,0x34,...").
 std::string CallbackTableSlots();
+
+// The network, as a recording or a replay stands in for it: while a Network lives, every packet the
+// server sends a client (D2Net's SendPacketToClient: the flush's lists, and the packets sent at
+// once, as the state commands are) is one outgoing record, in send order, and the send succeeds as
+// single player's loopback always does. Fail(n) fails the next n sends instead (a failed send is
+// not sent: the flush keeps the list for its next run and counts the failure in dwPacketsInList).
+// One at a time; on the game thread.
+class Network {
+public:
+    Network();
+    ~Network();
+    Network(const Network &) = delete;
+    Network & operator=(const Network &) = delete;
+    void Fail(uint32_t nSends) { m_nFail = nSends; }
+    // The records since the last Take.
+    std::vector<PacketOut> Take();
+
+private:
+    friend int32_t NetworkSend(uint8_t, int32_t, const char *, uint32_t);
+    std::vector<PacketOut> m_aSent;
+    uint32_t m_nFail = 0;
+};
+
+// The flush that follows every frame in the original's server loop (QServerDispatchAndCleanup
+// after SrvProcessAllGames), as the game's own code runs it for one game (FlushAllClientPackets):
+// sFlushClientPackets for each client with the status updates on, so the player's vital stats and
+// the nearby unit positions are queued, and every queued list is sent. A frame's outgoing packets
+// are those sent from its first packet through this flush: what a recording logs for the frame
+// and a replay compares.
+void Flush(::SGAMEDATA * pGame);
 constexpr const char * kCallbackTableKey = "callbacks";
 
 // Builds the game in pGame (EmptyForRestore'd) from the player's frame zero (Player::Open, before

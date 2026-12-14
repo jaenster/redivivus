@@ -38,6 +38,21 @@ namespace {
 
 rr_recorder * gpWalking = nullptr;  // the recorder whose walk runs now (for the fault note)
 
+// The logs open now. A host that never calls rr_close (its process exits in game: Charon has no
+// exit hook) still leaves a whole log: when the DLL is unloaded, at FreeLibrary or at process exit,
+// each one gets its end record. A process that is killed runs nothing; its log stops after the
+// last frame the recorder flushed, and readers take it as truncated (ReplayLog.h).
+struct OpenLogs {
+    std::vector<rr_recorder *> a;
+    ~OpenLogs() {
+        for (rr_recorder * r : a) {
+            r->tRecorder.End();
+        }
+        a.clear();
+    }
+};
+OpenLogs gtOpen;
+
 #if defined(_WIN32)
 
 // An access violation inside a walk: the walk read memory of the host's game through a pointer the
@@ -205,6 +220,7 @@ rr_recorder * rr_open(const char * path, const rr_host * host, const char * cons
         delete r;
         return nullptr;
     }
+    gtOpen.a.push_back(r);
     return r;
 }
 
@@ -280,6 +296,12 @@ void rr_file_write(rr_recorder * r, const char * name, const void * bytes, uint3
 void rr_close(rr_recorder * r) {
     if (!r) {
         return;
+    }
+    for (size_t i = 0; i < gtOpen.a.size(); i++) {
+        if (gtOpen.a[i] == r) {
+            gtOpen.a.erase(gtOpen.a.begin() + (long)i);
+            break;
+        }
     }
     r->tRecorder.End();
     delete r;

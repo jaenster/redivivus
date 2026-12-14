@@ -10,9 +10,22 @@
  *   rr_frame_zero  after the join, with the game (an SGAMEDATA), its frame counter and the shared
  *                  globals (process-wide values game logic reads; the recorder reads them itself)
  *   per frame      rr_packet_in / rr_clock / rr_file_read as they happen,
- *                  rr_packet_out / rr_file_write as the server sends and saves,
- *                  then rr_frame after the frame ran (the state delta)
- *   rr_close       at the end (or when the game goes away)
+ *                  rr_packet_out for every send to a client that succeeded (D2Net's
+ *                  SendPacketToClient, 0052b330: one call, one record; a failed send is not
+ *                  logged, the game sends the list again in a later flush), rr_file_write as the
+ *                  server saves,
+ *                  then rr_frame after the frame ran AND the flush after it ran (Game.exe:
+ *                  QServerDispatchAndCleanup's sFlushClientPackets loop for the game, which
+ *                  queues and sends the vital stats): the state delta. A replay runs the same flush
+ *                  (Replay::Game::Flush), so a frame's packets are those sent through its flush.
+ *   rr_close       at the end (or when the game goes away). A log the host never closes gets its
+ *                  end record when the DLL is unloaded (FreeLibrary, process exit); one whose
+ *                  process is killed stops after the last frame (each frame is flushed to the file)
+ *                  and reads as truncated.
+ * Clocks (rr_clock): the reads of server code only, as Redivivus' own capture takes them
+ * (Redivivus/Replay/ReplayClock.h): made by D2Game or D2Common code but SrvProcessAllGames
+ * (0052fc20) and QServerDispatchAndCleanup (0052fd90), the loop drivers a replay does not run;
+ * and Fog's GetHighResolutionTime (00410a80) reads when its caller is such code.
  * Each record belongs to the frame that runs next: the frame tick is written before the first
  * record after frame zero or after the last rr_frame. The shared globals that changed are written
  * before the tick (their values when the last frame ended) and before each packet (their values

@@ -35,6 +35,13 @@ int32_t __stdcall DequeueModePacketMode0(char * pBytes, uint32_t nSize);
 int __stdcall DequeueModePacketMode2(char * pBytes, uint32_t nSize);
 // Low-level server-to-client packet send. In single-player mode, loops the packet back via HandleIncomingBufferAndCreatePacket. In multiplayer: skips logging/compression for opcode 0xAF (handshake) or nMode==2; otherwise compresses the packet (up to 1032 bytes) and sends via QServer::SendPacketByClientId with a 1- or 2-byte length prefix. Halts if raw packet exceeds 0x204 bytes.
 int32_t __stdcall SendPacketToClient(uint8_t nMode, int32_t nClientId, char * pBytes, uint32_t nSize);
+#if !defined(_MSC_VER) || _MSC_VER >= 1900
+// Redivivus: the network as a host replaces it (Redivivus/Replay records and replays what the
+// server sends here). Null by default; when set, SendPacketToClient hands every packet to it after
+// the size check and returns what it returns (the bytes sent, 0 for a failed send).
+using SendPacketHook = int32_t (*)(uint8_t nMode, int32_t nClientId, const char * pBytes, uint32_t nSize);
+extern SendPacketHook gpfnSendPacketHook;
+#endif
 void __stdcall QServerFindIpAddressByClientIdForQServer(int32_t nClientId, char * szIpAddress, int32_t nBufferSize);
 void __stdcall AddClientToHackList(int32_t nClientId, char * szText, int32_t nBanFlags);
 // @sourcefile .\SRC\Server.cpp

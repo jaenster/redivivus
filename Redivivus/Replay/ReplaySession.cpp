@@ -193,6 +193,7 @@ void Recorder::EndFrame(const void * pGame, uint32_t nGameFrame) {
         b.Raw(s.aBlobs[i].data(), s.aBlobs[i].size());
     }
     m_tLog.Write(Tag::Delta, b);
+    m_tLog.Flush();
     m_tPrev = std::move(s);
     m_nFrames++;
 }

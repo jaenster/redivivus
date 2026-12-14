@@ -209,6 +209,10 @@ static int gbServerRawStream = 0;
 
 namespace D2Net::Game::Server {
 
+#if !defined(_MSC_VER) || _MSC_VER >= 1900
+SendPacketHook gpfnSendPacketHook = nullptr;
+#endif
+
 // 1.14d mac: 002dccb0
 int __stdcall CreateThreadClientSocketOrSingleplayer() {
     BOOL bSinglePlayer = CheckIfConnectionTypeIsSinglePlayer();
@@ -356,6 +360,11 @@ int32_t __stdcall SendPacketToClient(uint8_t nMode, int32_t nClientId, char * pB
       exit(-1);
     }
 
+#if !defined(_MSC_VER) || _MSC_VER >= 1900
+    if (gpfnSendPacketHook) {
+      return gpfnSendPacketHook(nMode, nClientId, (const char*)pPacket, nSize);
+    }
+#endif
     if (CheckIfConnectionTypeIsSinglePlayer()) {
       SRC::Client::HandleIncomingBufferAndCreatePacket((char*)pPacket, nSize);
       return nSize;

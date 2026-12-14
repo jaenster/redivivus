@@ -38,6 +38,8 @@
 #include "Source/Fog/Src/LogManager.h"
 #include "Source/Fog/Src/LogManager.data.h"
 #include "Source/D2Game/Game/Server.data.h"
+#include "Source/D2Game/Game/Server.h"
+#include "Source/D2Net/Src/Server.h"
 
 #include "Source/D2Client/D2BattleNetEventCallbackTable.h"
 
@@ -286,6 +288,40 @@ std::vector<SharedGlobal> FrameGlobals() {
         }
     }
     return a;
+}
+
+namespace {
+Network * gpNetwork = nullptr;
+}  // namespace
+
+int32_t NetworkSend(uint8_t, int32_t nClientId, const char * pBytes, uint32_t nSize) {
+    Network * n = gpNetwork;
+    if (n->m_nFail) {
+        n->m_nFail--;
+        return 0;
+    }
+    n->m_aSent.push_back(PacketOut{(uint32_t)nClientId, std::vector<uint8_t>((const uint8_t *)pBytes, (const uint8_t *)pBytes + nSize)});
+    return (int32_t)nSize;
+}
+
+Network::Network() {
+    gpNetwork = this;
+    D2Net::Game::Server::gpfnSendPacketHook = NetworkSend;
+}
+
+Network::~Network() {
+    D2Net::Game::Server::gpfnSendPacketHook = nullptr;
+    gpNetwork = nullptr;
+}
+
+std::vector<PacketOut> Network::Take() {
+    std::vector<PacketOut> a;
+    a.swap(m_aSent);
+    return a;
+}
+
+void Flush(::SGAMEDATA * pGame) {
+    D2Game::GAME::Server::FlushAllClientPackets(pGame, 0);
 }
 
 std::string CallbackTableSlots() {

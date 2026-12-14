@@ -56,6 +56,12 @@ void LogWriter::Write(Tag eTag, const Bytes & tPayload) {
     m_nSize += h.a.size() + tPayload.a.size();
 }
 
+void LogWriter::Flush() {
+    if (m_pFile) {
+        fflush(m_pFile);
+    }
+}
+
 void LogWriter::Close() {
     if (m_pFile) {
         Write(Tag::End, Bytes());
@@ -88,6 +94,8 @@ bool ReadLog(const std::string & sPath, LogHeader * pHeader, std::vector<LogReco
         return false;
     }
     pHeader->nSchemaHash = r.U64();
+    pHeader->bTruncated = false;
+    pHeader->sTruncated.clear();
     const uint32_t nNames = r.U32();
     for (uint32_t i = 0; i < nNames && !r.Bad(); i++) {
         pHeader->aRecordNames.push_back(r.Str());
@@ -97,7 +105,12 @@ bool ReadLog(const std::string & sPath, LogHeader * pHeader, std::vector<LogReco
         std::string k = r.Str();
         pHeader->aConfig.emplace_back(k, r.Str());
     }
+    if (r.Bad()) {
+        *psError = sPath + ": the header is cut short";
+        return false;
+    }
     bool bEnd = false;
+    size_t nWhole = r.At();  // the end of the last whole record
     while (!r.Done() && !r.Bad()) {
         LogRecord rec;
         rec.eTag = (Tag)r.U8();
@@ -106,6 +119,7 @@ bool ReadLog(const std::string & sPath, LogHeader * pHeader, std::vector<LogReco
         if (!p) {
             break;
         }
+        nWhole = r.At();
         rec.aPayload.assign(p, p + nLen);
         if (rec.eTag == Tag::End) {
             bEnd = true;
@@ -113,9 +127,12 @@ bool ReadLog(const std::string & sPath, LogHeader * pHeader, std::vector<LogReco
         }
         pRecords->push_back(std::move(rec));
     }
-    if (r.Bad() || !bEnd) {
-        *psError = sPath + ": cut short";
-        return false;
+    if (!bEnd) {
+        pHeader->bTruncated = true;
+        pHeader->sTruncated = "no end record: " + std::to_string(pRecords->size()) + " whole records to byte " + std::to_string(nWhole);
+        if (nWhole < a.size()) {
+            pHeader->sTruncated += ", then " + std::to_string(a.size() - nWhole) + " bytes of a record cut short (left out)";
+        }
     }
     return true;
 }

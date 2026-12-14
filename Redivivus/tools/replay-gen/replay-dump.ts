@@ -7,6 +7,9 @@
 //   node --experimental-strip-types replay-dump.ts <log> --frame <n>  one frame in full (n: the
 //                                                                     game frame, or #k for the k-th)
 //   --objects   with no --frame: the frame-zero object table, record by record
+//
+// A log with no end record (the recorder's process exited or was killed) is read to its last whole
+// record and reported as truncated; a frame it cut off before its delta is left out.
 
 import { readFileSync } from "node:fs";
 
@@ -55,13 +58,19 @@ const config: [string, string][] = [];
 for (let i = 0, n = r.u32(); i < n; i++) config.push([r.str(), r.str()]);
 
 const recs: Rec[] = [];
+let wholeEnd = r.at;      // the end of the last whole record
+let cutShort = false;     // bytes of a record cut short follow it
 while (r.at < buf.length) {
+  if (r.at + 5 > buf.length) { cutShort = true; break; }
   const tag = r.u8();
   const len = r.u32();
+  if (r.at + len > buf.length) { cutShort = true; break; }
   recs.push({ tag, off: r.at, len });
   r.at += len;
-  if (r.at > buf.length) { process.stderr.write(`${args[0]}: the last record is cut short\n`); break; }
+  wholeEnd = r.at;
+  if (tag === 10) break;
 }
+const ended = recs.some(x => x.tag === 10);
 
 const at = (x: Rec) => Object.assign(new R(buf, x.off + x.len), { at: x.off });
 
@@ -73,6 +82,9 @@ for (const x of recs) {
   if (cur) cur.recs.push(x);
   if (x.tag === 9) cur = null;
 }
+// The frame a truncated log stops inside: its records are there, its delta is not.
+let cutFrame: Frame | null = null;
+if (!ended && frames.length && !frames[frames.length - 1].recs.some(x => x.tag === 9)) cutFrame = frames.pop() ?? null;
 const hex = (b: Buffer, n = b.length) => [...b.subarray(0, n)].map(v => v.toString(16).padStart(2, "0")).join(" ");
 const count = (f: Frame, tag: number) => f.recs.filter(x => x.tag === tag).length;
 
@@ -106,7 +118,9 @@ if (!mode || mode === "--objects") {
     const open = frames.filter(f => !f.recs.some(x => x.tag === 9)).map(f => String(f.game));
     console.log(`gaps       ${gaps.length}${gaps.length ? ` (${gaps.slice(0, 8).join(", ")}${gaps.length > 8 ? ", ..." : ""})` : ""}; frames with no delta ${open.length}${open.length ? ` (${open.slice(0, 8).join(", ")})` : ""}`);
   }
-  if (!recs.some(x => x.tag === 10)) console.log("note       no end record: the recording stopped early");
+  if (!ended) {
+    console.log(`truncated  no end record: ${recs.length} whole records to byte ${wholeEnd}${cutShort ? `, then ${buf.length - wholeEnd} bytes of a record cut short (left out)` : ""}; ${frames.length} whole frames${cutFrame ? `, frame ${cutFrame.game} cut off before its delta (left out)` : ""}`);
+  }
   if (mode === "--objects") {
     const per = new Map<number, { objs: number; elems: number }>();
     for (const o of zeroTable) { const e = per.get(o.rec) ?? { objs: 0, elems: 0 }; e.objs++; e.elems += o.count; per.set(o.rec, e); }

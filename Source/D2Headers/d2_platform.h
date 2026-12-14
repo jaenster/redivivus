@@ -970,7 +970,12 @@ static inline errno_t _strncpy_s(char* dst, size_t dsz, const char* src, size_t 
 #define _fputs fputs
 #ifndef _WIN32
 #define _time64 time
-#if defined(__LP64__)
+#if defined(__LP64__) && D2_BACKEND_POSIX
+// The Win32Posix layer reads it (KernelTimeAndDate.cpp), where a replay can log or serve it
+// (Win32PosixClock.h) as it does the Win32 clocks.
+extern "C" __time32_t Win32PosixTime32(__time32_t* pTime);
+#define _time32 Win32PosixTime32
+#elif defined(__LP64__)
 static inline __time32_t D2_Time32(__time32_t* pTime) {
     __time32_t nTime = (__time32_t)time(nullptr);
     if (pTime) *pTime = nTime;
