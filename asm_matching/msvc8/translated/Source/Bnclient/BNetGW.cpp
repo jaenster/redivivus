@@ -565,17 +565,3 @@ void __stdcall BNGatewayAccess::UpdateGatewaysFromIni(char * szText) {
       }
     }
 }
-
-
-namespace Bnclient {
-
-void * __fastcall FreeCompressor(void * pCompressor, int, uint8_t bFreeMemory) {
-    Storm::Source::SLog::SLogClose(*(uint32_t*)pCompressor);
-    if (bFreeMemory & 1) {
-      Storm::Source::SMem::SMemFree(pCompressor, "delete", -1, 0);
-    }
-
-    return pCompressor;
-}
-
-} // namespace Bnclient

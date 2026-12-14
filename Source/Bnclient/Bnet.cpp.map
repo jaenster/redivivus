@@ -80,6 +80,36 @@
       ]
     },
     {
+      "name": "FreeCompressor",
+      "address": "00518bd0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00518bd0"
+        }
+      ],
+      "namespace": "Bnclient",
+      "calledFunctions": [
+        "FreeCompressor",
+        "SLogClose",
+        "SMemFree"
+      ],
+      "usedTypes": [
+        "uint8_t"
+      ],
+      "dh": "aae0010b",
+      "paramStorage": [
+        [
+          "pCompressor",
+          "ECX:4"
+        ],
+        [
+          "bFreeMemory",
+          "Stack[0x4]:1"
+        ]
+      ]
+    },
+    {
       "name": "GetCallbacks",
       "address": "00518c00",
       "lines": [

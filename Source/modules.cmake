@@ -548,7 +548,7 @@ set(D2_MODULE_Bnclient_UNIT_ORDER "original-address")
 set(D2_MODULE_Bnclient_UNITS
     Source/Bnclient/BNetGW.cpp  # 00517e60, 1 run
     Source/Bnclient/Debug.cpp  # 00518ba0, 4 runs
-    Source/Bnclient/Bnet.cpp  # 00518c70, 3 runs
+    Source/Bnclient/Bnet.cpp  # 00518b60, 4 runs
     Source/Bnclient/Cache.cpp  # 00518de0, 3 runs
     Source/Bnclient/BnSend.cpp  # 0051a490, 5 runs
     Source/Bnclient/BNNews.cpp  # 0051d260, 1 run
