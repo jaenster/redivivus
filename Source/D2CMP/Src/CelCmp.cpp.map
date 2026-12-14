@@ -1359,36 +1359,6 @@
       ]
     },
     {
-      "name": "BitStreamAdvanceBits",
-      "address": "0060b1a0",
-      "lines": [
-        {
-          "line": 1,
-          "address": "0060b1a0"
-        }
-      ],
-      "namespace": "D2CMP::SRC::CelCmp",
-      "calledFunctions": [
-        "BitStreamAdvanceBits"
-      ],
-      "usedTypes": [
-        "int32_t",
-        "uint32_t",
-        "uint8_t"
-      ],
-      "dh": "74f34784",
-      "paramStorage": [
-        [
-          "pThis",
-          "ECX:4"
-        ],
-        [
-          "nBitCount",
-          "Stack[0x4]:4"
-        ]
-      ]
-    },
-    {
       "name": "ApplyColorKeyToAllPixels",
       "address": "0060d110",
       "lines": [

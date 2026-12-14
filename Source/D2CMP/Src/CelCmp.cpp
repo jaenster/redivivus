@@ -2612,12 +2612,6 @@ static void __fastcall BitStreamCopyState(D2CodecBitStateStrc * dest, D2CodecBit
     dest->nBitOffset = src->nBitOffset;
 }
 
-void __thiscall BitStreamAdvanceBits(D2CodecBitStateStrc * pThis, int32_t nBitCount) {
-    uint32_t nNewBitPos = pThis->nBitOffset + nBitCount;
-    pThis->nBitOffset = nNewBitPos & 0x1f;
-    pThis->pCurWord += (int)nNewBitPos / 32;
-}
-
 void __fastcall ApplyColorKeyToAllPixels(void * pFrameData, pfnTilecmpPixelCallback pfnPixelCallback, uint32_t dwColorKey) {
     uint32_t dwColorKeyRGB = (((uint8_t)(dwColorKey >> 0x10) << 8) + (uint8_t)(dwColorKey >> 8) << 8) + (uint8_t)dwColorKey;
     uint8_t* pPixel = (uint8_t*)pFrameData + sizeof(DC6Block);

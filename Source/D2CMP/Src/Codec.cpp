@@ -153,6 +153,12 @@ uint8_t * __fastcall BitStreamGetByteOffset(D2CodecBitStateStrc * pBitState) {
     return (uint8_t*)(nBitPosAligned / 8 + (char*)pBitState->pCurWord);
 }
 
+void __thiscall BitStreamAdvanceBits(D2CodecBitStateStrc * pThis, int32_t nBitCount) {
+    uint32_t nNewBitPos = pThis->nBitOffset + nBitCount;
+    pThis->nBitOffset = nNewBitPos & 0x1f;
+    pThis->pCurWord += (int)nNewBitPos / 32;
+}
+
 } // namespace D2CMP::SRC::CelCmp
 
 namespace D2CMP::SRC::Codec {
