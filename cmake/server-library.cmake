@@ -163,7 +163,11 @@ if(D2_SERVER_LIB_SETUP)
     # ---- the engine tests: doctest cases on the engine's own tables (test/engine) ----
     # The cases sit in test/engine and, filed by the module they test, its subdirectories.
     file(GLOB_RECURSE _engine_test_sources CONFIGURE_DEPENDS LIST_DIRECTORIES false "${D2_SERVER_LIB_DIR}/test/engine/*.cpp")
-    add_executable(redivivus_engine_test EXCLUDE_FROM_ALL ${_engine_test_sources})
+    # The replay serializer and its generated schema (Redivivus/Replay), which the replay case
+    # records and replays a game with.
+    file(GLOB _replay_sources CONFIGURE_DEPENDS LIST_DIRECTORIES false
+        "${CMAKE_SOURCE_DIR}/Redivivus/Replay/*.cpp" "${CMAKE_SOURCE_DIR}/Redivivus/Replay/generated/*.cpp")
+    add_executable(redivivus_engine_test EXCLUDE_FROM_ALL ${_engine_test_sources} ${_replay_sources})
     cmake_language(CALL ${D2_SERVER_LIB_SETUP} redivivus_engine_test)
     target_include_directories(redivivus_engine_test PRIVATE "${CMAKE_SOURCE_DIR}" "${D2_SERVER_LIB_DIR}/include")
     set_source_files_properties("${D2_SERVER_LIB_DIR}/test/engine/engine_test_main.cpp" PROPERTIES
@@ -234,6 +238,17 @@ if(D2_SERVER_LIB_SETUP)
             "RD_DRLG_GOLDEN=${D2_SERVER_LIB_DIR}/test/engine/drlg.golden")
     d2_add_test(redivivus_drlg_test redivivus_drlg_test DATA
         SKIP_REGULAR_EXPRESSION "redivivus_drlg_test: skipped")
+    # The committed replay schema output is what the generator makes of the schema and the
+    # headers now (Redivivus/tools/replay-gen). It needs node and clang with the mingw sysroots;
+    # without them it reports skipped (exit 77).
+    find_program(REDIVIVUS_NODE NAMES node DOC "Node.js 22.6 or later, for the TypeScript tools")
+    if(REDIVIVUS_NODE)
+        add_test(NAME replay_gen_check
+            COMMAND "${REDIVIVUS_NODE}" --experimental-strip-types --no-warnings
+                "${CMAKE_SOURCE_DIR}/Redivivus/tools/replay-gen/replay-gen.ts" --check --src "${CMAKE_SOURCE_DIR}"
+            WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}")
+        set_tests_properties(replay_gen_check PROPERTIES SKIP_RETURN_CODE 77 LABELS unit)
+    endif()
 endif()
 # The C test against each library. Without the MPQs it checks the API contract only. With them
 # it runs the server and plays joins (POSIX), the character's files kept in a home of its own.

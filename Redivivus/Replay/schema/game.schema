@@ -1,0 +1,759 @@
+# The replay schema: how the game state under SGAMEDATA is walked, written and compared.
+#
+# Read by Redivivus/tools/replay-gen/replay-gen.ts, which reads clang's record layouts of the TU
+# below and writes Redivivus/Replay/generated/ReplaySchema.gen.cpp. The generator refuses to run
+# while a pointer field of a walked record has no label, or a union holding pointers has no rule.
+# Regenerate after editing:
+#   node --experimental-strip-types Redivivus/tools/replay-gen/replay-gen.ts
+#
+# One statement per line; '#' starts a comment. A label's comment is its evidence (the header
+# comment, or where the pointee is allocated and freed), and walked labels must have one.
+#
+#   include <header>     the TU the layouts come from: what a D2Game unit sees, in this order
+#                        (the copy of a twice-defined record that wins here is the canonical one)
+#   root <Record>        where the walk starts
+#   unit <Record> type=<field> guid=<field>
+#                        the unit record and its key: every pointer to it is written as (type, GUID)
+#   txt <Record> <name> | <base> | <count>
+#                        a loaded txt table: pointers to its rows are written as (table, row);
+#                        base and count are C++ expressions evaluated when a snapshot is taken
+#   codeinclude <header> a header only the generated code includes (what the txt expressions name)
+#   always <Record>      write every object of this record in full each frame, changed or not
+#
+#   <Record>.<field> <label>
+#                        how a pointer field (or each element of an array of pointers) is followed.
+#                        Fields of anonymous members are named as the layout dump names them
+#                        (outer.inner for a named member of an unnamed type, flat otherwise).
+#     own                the record owns the pointee: one object, walked
+#     own_array len=<n>|<field>|<a>*<b>|cstr [as <type>]
+#                        owns an array: the length is a constant, an unsigned field of the same
+#                        record, a product of two of those, or up to the NUL; 'as' names the
+#                        element type of a void * or a byte pointer
+#     link               a list link to a node owned elsewhere (walked; the walk visits a node once)
+#     backref            back to an owner (walked; normally seen already)
+#     unit               a unit, written as (type, GUID), not walked
+#     txt                a txt row, written as (table, row), not walked
+#     func               a code pointer, written as a function ID
+#     infra              locks, pools, the allocator, caches: not written
+#     client             client-only state: not written
+#     undefined          ownership not established: not written, counted (see the lane notes)
+#   An embedded record or union field may take infra, client or undefined to leave it out.
+#
+#   when <Record>.<field> on <discriminator> <v>[,<v>]-><member>[+<member>] ... [else=skip|raw]
+#                        the live member of an embedded union, picked by a scalar field of the
+#                        record holding it. else=skip (the default) writes nothing for any other
+#                        value; else=raw writes the union's bytes (only for unions without pointers).
+#   when <Record>.<field> always <member>
+#                        the member is always the live one (a union one side of which only the
+#                        client writes)
+
+include Source/D2Client/Game/Game/SGAMEDATA.h
+include Source/D2Game/D2Game.h
+include Source/D2Common/D2Common.h
+include Source/D2Client/D2ClientStrc.h
+include Source/D2Common/D2UnitStrc.h
+include Source/D2Game/Unit/SUnitInactive.h
+include Source/D2Client/D2UnitPartyControlSub.h
+include Source/D2CMP/D2CMP.h
+include Source/D2Client/D2Client.h
+include Source/D2Game/Unit/SUnitDmg.h
+codeinclude Source/D2Common/D2Common.globals.h
+codeinclude Source/D2Common/DataTbls/ObjectTbls.h
+
+root SGAMEDATA
+
+unit D2UnitStrc type=eUnitType guid=nUnitGUID
+
+# == txt tables ==
+txt D2MonStatsTxt monstats | D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats | D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize
+txt D2MonSeqTxt monseq | D2Common::ITEMS::Items::sgptDataTable->pTxtMonSeq | D2Common::ITEMS::Items::sgptDataTable->nTxtMonSeqSize
+txt D2SkillsTxt skills | D2Common::ITEMS::Items::sgptDataTable->pTxtSkills | D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount
+txt D2ObjectsTxt objects | D2Common::DATATBLS::ObjectTbls::sgpTxtObjects | D2Common::DATATBLS::ObjectTbls::nTxtObjectsSize
+txt D2ShrinesTxt shrines | (D2Common::DATATBLS::ObjectTbls::GetShrinesSize() ? D2Common::DATATBLS::ObjectTbls::ShrinesGetLine(0) : nullptr) | D2Common::DATATBLS::ObjectTbls::GetShrinesSize()
+txt D2LvlPrestTxt lvlprest | D2Common::ITEMS::Items::sgptDataTable->pTxtLvlPrest | D2Common::ITEMS::Items::sgptDataTable->nTxtLvlPrestSize
+txt D2LvlMazeTxt lvlmaze | D2Common::DATATBLS::LvlTbls::sgpTxtLvlMaze | D2Common::DATATBLS::LvlTbls::nTxtLvlMazeSize
+txt D2LvlWarpTxt lvlwarp | D2Common::DATATBLS::LvlTbls::pTxtLvlWarp | D2Common::DATATBLS::LvlTbls::nTxtLvlWarpSize
+
+
+# == D2UnitStrc ==
+D2UnitStrc.pMemory infra # game pool manager
+when D2UnitStrc.pUnitData on eUnitType 0->pUnitDataPlayer 1->pUnitDataMonster 2->pUnitDataObject 3->pUnitDataMissile 4->pUnitDataItem else=skip # warps (5) have no unit data; FreeServerUnit switch SUnit.cpp:2295
+D2UnitStrc.pDrlgAct backref # pGame->pAct[nAct] SUnit.cpp:1620/2100
+when D2UnitStrc.pPath on eUnitType 0,1,3->pDynamicPath 2,4,5->pStaticPath else=skip # Units.cpp GetPrecisionX: dynamic unless OBJECT/ITEM/WARP; FreeServerUnit SUnit.cpp:2301-2332
+D2UnitStrc.pAnimSeq txt # Merc::GetSequenceTxt -> MonSeqMonsterTbls.pMonSeqTxt (row of pTxtMonSeq) Units.cpp:1239
+D2UnitStrc.pAnimData infra # record of the loaded AnimData table (AnimTblsGet), AnimTbls.cpp:163; static file data
+D2UnitStrc.pGfxInfo client # only set in D2Client (Wall2.cpp:211)
+D2UnitStrc.pGfxDataCopy client # only set in D2Client (CUnit.cpp:1168)
+D2UnitStrc.pStatsEx own # alloc StatsEx.cpp:1810 AllocStatListEx / free StatsEx.cpp:1787 FreeStatListMemory from Units::Free Units.cpp:434
+D2UnitStrc.pInventory own # alloc Inventory::CreatePlayerInventory Player.cpp:116 / free Inventory::FreeInventory Player.cpp:161, Monster.cpp:195; NPC (interact) monsters share the sunitproxy inventory (sunitproxy.cpp:1059-1064), live for the game
+when D2UnitStrc.uSideData on eUnitType 0,1,2,3,4,5->pServerSide else=skip # every unit under SGAMEDATA is a server unit; pClientSide is only written by D2Client
+D2UnitStrc.pHoverText own # alloc Chat::Alloc ObjectsMode.cpp:2208, PlayerMsg.cpp:2301, AiTactics.cpp:486 / free Chat::Free Player.cpp:166, Monster.cpp:198, Objects.cpp:2183
+D2UnitStrc.pSkillsList own # alloc Skills::CreateSkillsList Player.cpp:118, Monster.cpp:613 / free Skills::FreeSkillList Units.cpp:435
+D2UnitStrc.pCombat own as D2CombatEntryStrc # D2CombatEntryStrc list head: alloc SUnitDmg.cpp:1624 / free FreeCombat SUnitDmg.cpp:1581 (Player.cpp:158, Monster.cpp:187)
+D2UnitStrc.pUnused0xCC undefined # never read or written in Source/
+D2UnitStrc.pServerCmd client # header: dwSrvTickCount(server) / pPacketList(client); only assigned as a pointer in D2Client CUnit.cpp:894
+D2UnitStrc.pTimerList link # head of the unit's D2TimerStrc chain; timers owned by the game timer pool, FreeAllTimersForUnit on unit free (Player.cpp:169)
+D2UnitStrc.pChangeNextUnit unit # change list next
+D2UnitStrc.pListNext own # unit hash table chain (SGAMEDATA.pUnitList)
+D2UnitStrc.pRoomNext unit # room unit list next (UnitRoom.cpp:123-129)
+D2UnitStrc.pMsgFirst own # queued D2SUnitMsgStrc list: alloc SUnitMsg.cpp:640 / free SUnitMsg::UnitQueuePacketFree SUnit.cpp:2336
+D2UnitStrc.pMsgLast link # tail of the pMsgFirst list
+
+# == D2UnitDataUnion ==
+D2UnitDataUnion.pUnitDataPlayer own # alloc Units::AllocPlayerData Units.cpp:1940 / free Units::FreePlayerData Units.cpp:1985
+D2UnitDataUnion.pUnitDataMonster own # alloc Units::AllocUnit Units.cpp:416 / free Units::Free Units.cpp:438
+D2UnitDataUnion.pUnitDataObject own # alloc SUnit.cpp:2146 / free SUnit.cpp:2319
+D2UnitDataUnion.pUnitDataMissile own # alloc Missile.cpp:61 / free Missiles::ClearMissileUnitData SUnit.cpp:2326
+D2UnitDataUnion.pUnitDataItem own # alloc Items.cpp:166 / free Items::Free SUnit.cpp:2330
+
+# == D2PathUnion ==
+D2PathUnion.pStaticPath own # alloc Units::AllocStaticPath Units.cpp:3012 / free Units::FreeStaticPath SUnit.cpp:2318,2332
+D2PathUnion.pDynamicPath own # alloc Path.cpp:1882 / free DynamicPath::FreePath SUnit.cpp:2302,2310,2323
+
+# == D2GfxInfoStrc ==
+D2GfxInfoStrc.pGfxInfoUnk client # COF/mode cache (client gfx)
+D2GfxInfoStrc.pOverlayList client # overlay list, freed via FreeClientMemory
+D2GfxInfoStrc.pParticle client # particle attachment
+
+# == D2StatListExStrc ==
+D2StatListExStrc.pActiveHead undefined # chain mixes D2StatListExStrc (0x64) and plain D2StatListStrc (0x3c, AllocStatList StatsEx.cpp:424); walking as Ex overreads
+D2StatListExStrc.pInactiveHead undefined # same mixed-size chain as pActiveHead
+D2StatListExStrc.pOwner unit # the owning unit (AllocStatListEx StatsEx.cpp:1819)
+D2StatListExStrc.pStateFlags undefined # alloc StatsEx.cpp:1821 / free StatsEx.cpp:1763; length 2*((nTxtStatesSize+31)/32) ints is not a field of the record
+D2StatListExStrc.fpCallback func # header: only ItemMode::StatsListExFuncCallback
+D2StatListExStrc.pGame backref # game context
+
+# == D2InventoryStrc ==
+D2InventoryStrc.pMemory infra # pool manager
+D2InventoryStrc.pOwner unit # owning unit
+D2InventoryStrc.pFirstItem unit # inventory item link
+D2InventoryStrc.pLastItem unit # inventory item link
+D2InventoryStrc.pGrids own_array len=nGridCount # realloc Inventory.cpp:434 (nGridCount = nNewGridSize+1) / free Inventory.cpp:339
+D2InventoryStrc.pCursorItem unit # item held on cursor
+D2InventoryStrc.pUpdates own # pending-update list head
+D2InventoryStrc.pUpdatesLast link # tail of pUpdates
+D2InventoryStrc.pCorpse own # corpse list head (Player.cpp sFreeAllCorpseUnits walks it)
+D2InventoryStrc.pCorpseLast link # tail of pCorpse
+
+# == D2HoverTextStrc ==
+D2HoverTextStrc.pTextLineList client # only HoverTextSetTextLineList callers are D2Client (UI/Text.cpp); Chat::Alloc nulls it Chat.cpp:46
+
+# == D2SkillListStrc ==
+D2SkillListStrc.pMemory infra # pool manager
+D2SkillListStrc.pFirstSkill own # skill list head, freed by Skills::FreeSkillList
+D2SkillListStrc.pLeftSkill link # node of pFirstSkill list
+D2SkillListStrc.pRightSkill link # node of pFirstSkill list
+D2SkillListStrc.pCurrentSkill link # node of pFirstSkill list
+D2SkillListStrc.pLight client # only SwapLightMap callers are D2Client
+
+# == D2ServerCmdStrc ==
+D2ServerCmdStrc.aBuffers client # D2ServerCmdStrc only allocated by D2Client (CUnit.cpp:894)
+
+# == D2SUnitMsgStrc ==
+D2SUnitMsgStrc.pNext link # list owned through D2UnitStrc.pMsgFirst
+when D2SUnitMsgStrc.uArgs on nOpcode 0x23->s23 0x99->s99 0x9a->s9A 0x9e->s9E 0xa1->sA1 0xa3->sA3 0xa4->sA4 0xa5->sA5 0xab->sAB else=skip # writers SUnitMsg.cpp:659-828 allocate 8+member size only
+
+# == D2MonsterDataMinionList ==
+D2MonsterDataMinionList.pNext link # list owned through D2AiGeneralStrc.pMinionList
+
+# == D2MapAIStrc ==
+D2MapAIStrc.pPosition own_array len=nSize # alloc Preset.cpp:933 CopyMapAI (nSize*sizeof(D2PathPosStrc)) / free Preset::FreeSpawnPointList AiGeneral.cpp:728
+
+# == D2UnitDataPlayerStrc ==
+D2UnitDataPlayerStrc.pQuestRecord own # per difficulty: alloc Units.cpp:1946 / free QuestRecord::FreeQuestRecordPool Units.cpp:1978
+D2UnitDataPlayerStrc.pWaypoint own # per difficulty: alloc Units.cpp:1948 / free Waypoints::Free Units.cpp:1979
+D2UnitDataPlayerStrc.pMonsterAi undefined # void *, never read or written in Source/
+D2UnitDataPlayerStrc.pArena own # alloc Arena::AllocPlayerArena Arena.cpp:79 / free Arena.cpp:95 (Player.cpp:162)
+D2UnitDataPlayerStrc.pPlayerList own # list head: alloc PlayerList.cpp:102 / free PlayerList.cpp:140,532
+D2UnitDataPlayerStrc.pPets own # alloc PlayerPets::AllocPets Player.cpp:128 / free PlayerPets.cpp:303 FreePets
+D2UnitDataPlayerStrc.pTradeCopyInventory own # alloc PlayerTrade.cpp:1307 / free PlayerTrade.cpp:1339 PlrTradeFreeTradeCopyInventory
+D2UnitDataPlayerStrc.pInteractedNPCs own # per difficulty: alloc PlayerIntro::AllocPlayerInteractedNPC Player.cpp:64 / free PlayerIntro::FreeInteractedNPCs Player.cpp:88
+D2UnitDataPlayerStrc.pPartyData own # list via pPrev: free sFreePartyData Player.cpp:42
+D2UnitDataPlayerStrc.pClient link # the game's D2ClientStrc (SGAMEDATA client list), set by SUnit::SetClient SUnit.cpp:451
+
+# == D2UnitDataMonsterStrc ==
+D2UnitDataMonsterStrc.pMonStatsTxt txt # row of pTxtMonStats
+when D2UnitDataMonsterStrc.pAiGeneralOrClientFlags always pAiGeneral # the server only ever stores pAiGeneral (AiGeneral alloc, freed Monster.cpp:203); the client flags are D2Client's
+when D2UnitDataMonsterStrc.pPathParamOrName always pPathParam # the server only ever stores pPathParam (Monster.cpp:674); wszMonsterName is set only via SetSuperUniqueName from D2Client
+D2UnitDataMonsterStrc.pMonsterAi own # free MonsterAI::FreeMonsterAi Monster.cpp:205
+D2UnitDataMonsterStrc.pVision link as D2RoomCoordListStrc # spawn room's DRLG coord list (MonsterSetSpawnCoordList Objects.cpp:2312), cleared on room change SUnit.cpp:1530
+
+# == D2UnitDataObjectStrc ==
+D2UnitDataObjectStrc.pTxtObjectsLine txt # ObjectsGetLine = sgpTxtObjects + nClassId ObjectTbls.cpp:221
+D2UnitDataObjectStrc.pTxtShrinesLine txt # ShrinesGetLine = pTxtShrines + nShrineId ObjectTbls.cpp:313
+
+# == D2UnitDataMissileStrc ==
+D2UnitDataMissileStrc.pStream own # alloc MisStream.cpp:66
+
+# == D2StaticPathStrc ==
+D2StaticPathStrc.pRoom backref # room the static unit is in
+
+# == D2DynamicPathStrc ==
+D2DynamicPathStrc.pRoom backref # room the unit occupies
+D2DynamicPathStrc.pRoomNext undefined # previous room during a transition (Step.cpp:68); not shown to stay valid after the unit leaves it
+D2DynamicPathStrc.pServerPath client # header: server path copy synced by SyncPathFromServer (client)
+D2DynamicPathStrc.pOwner unit # unit that owns this path
+D2DynamicPathStrc.pTargetUnit unit # targeted unit
+
+# == D2GfxInfoUnkStrc ==
+D2GfxInfoUnkStrc.pCofDataArray client # client COF cache
+D2GfxInfoUnkStrc.pNext client # client COF cache list
+
+# == D2GfxUnknown_0xa8 ==
+D2GfxUnknown_0xa8.pLightMap client # client overlay
+D2GfxUnknown_0xa8.pNext client # client overlay list
+
+# == D2StatListStrc ==
+D2StatListStrc.pMemory infra # pool manager
+D2StatListStrc.pUnitAttached unit # unit the list is attached to
+D2StatListStrc.pPrevLink undefined # sibling chain of mixed D2StatListStrc/D2StatListExStrc nodes typed as Ex (FreeAnyStatList StatsEx.cpp:1740)
+D2StatListStrc.pNextLink undefined # same mixed-size sibling chain
+D2StatListStrc.pParent backref # parent stat list (always Ex, flag 0x80000000)
+D2StatListStrc.fpExpire func # expire callback
+
+# == D2StatInfoStrc ==
+D2StatInfoStrc.pStatInfo own_array len=wStatCount # realloc StatsEx.cpp:134,165 (capacity wStatCapacity) / free StatsEx.cpp:1734,1755
+
+# == D2ChangedStatArrayStrc ==
+D2ChangedStatArrayStrc.pChangedStatIds own_array len=wCount # realloc StatsEx.cpp:226 / free StatsEx.cpp:851,1760
+
+# == D2InventoryGridInfoStrc ==
+D2InventoryGridInfoStrc.pFirstItem unit # first item of grid page
+D2InventoryGridInfoStrc.pLastItem unit # last item of grid page
+D2InventoryGridInfoStrc.pGridCells undefined # D2UnitStrc ** cell array (bWidth*bHeight, Inventory.cpp:421); pointer to pointer, derivable from item positions
+
+# == D2InventoryToBeUpdatedStrc ==
+D2InventoryToBeUpdatedStrc.pNext link # list owned through D2InventoryStrc.pUpdates
+
+# == D2CorpseStrc ==
+D2CorpseStrc.pNext link # list owned through D2InventoryStrc.pCorpse
+
+# == D2UnitDataClientSide ==
+D2UnitDataClientSide.pLight client # client light map
+D2UnitDataClientSide.pUnitSfxData client # client sound list
+D2UnitDataClientSide.pCUnitEventList client # client unit events
+
+# == D2UnitDataServerSide ==
+D2UnitDataServerSide.pUpdateUnit unit # unit being updated
+D2UnitDataServerSide.pQuestEventList own # alloc QUESTS.cpp:161 / free QUESTS::FreeQuestDataList SUnit.cpp:2291
+D2UnitDataServerSide.pTimerArgs own # alloc Objects::AllocTimer Objects.cpp:472 (set Units.cpp:2991) / free FrreeTimer Objects.cpp:2187
+D2UnitDataServerSide.pGame backref # game of the unit
+D2UnitDataServerSide.pSrvUnitEventList own # list head: alloc SUnitEvent.cpp:72 / free SUnitEvent::FreeAllEvents SUnit.cpp:2335
+
+# == D2SkillStrc ==
+D2SkillStrc.pRecord txt # row of pTxtSkills
+D2SkillStrc.pNext link # list owned through D2SkillListStrc.pFirstSkill
+
+# == D2LightMapStrc ==
+D2LightMapStrc.pPrev client # client light maps
+D2LightMapStrc.pPixelMap client # client light maps
+
+# == D2UnitPlayerListStrc ==
+D2UnitPlayerListStrc.pNext link # list owned through D2UnitDataPlayerStrc.pPlayerList
+
+# == D2UnitDataPlayerPetsStrc ==
+D2UnitDataPlayerPetsStrc.pPetList undefined # one D2PetListStrc per pet type; count is sgptDataTable->nTxtPetTypeSize (PlayerPets.cpp:340), not a field of the record
+
+# == D2TradeRecordStrc ==
+D2TradeRecordStrc.pSaveBuffer own_array len=nSaveSize as uint8_t # alloc 0x2000 PlayerTrade.cpp:1308, nSaveSize > 0 enforced PlayerTrade.cpp:1312 / free PlayerTrade.cpp:1339
+D2TradeRecordStrc.pUidPairList own # list head walked and freed by PlrTradeFreeTradeCopyInventory
+
+# == D2UnitDataPlayerInteractedNPCStrc ==
+D2UnitDataPlayerInteractedNPCStrc.pIntro own # alloc PlayerIntro.cpp:149 / free PlayerIntro.cpp:163
+D2UnitDataPlayerInteractedNPCStrc.pIntro2 own # alloc PlayerIntro.cpp:154 / free PlayerIntro.cpp:168
+
+# == D2MonsterAiGeneralOrClientFlagsUnion ==
+D2MonsterAiGeneralOrClientFlagsUnion.pAiGeneral own # server AI state, free AiGeneral::FreeMonsterAi AiGeneral.cpp:740 (Monster.cpp:203)
+
+# == D2MonsterPathParamOrNameUnion ==
+D2MonsterPathParamOrNameUnion.wszMonsterName client # SetSuperUniqueName is only called from D2Client
+D2MonsterPathParamOrNameUnion.pPathParam own # alloc Monster.cpp:674 / free MonsterMode::FreeMonsterMode Monster.cpp:204
+
+# == D2MonsterAiStrc ==
+D2MonsterAiStrc.pAiSub own # list head: alloc MonsterAI.cpp:268 / free MonsterAI.cpp:205
+
+# == D2MissileStreamStrc ==
+D2MissileStreamStrc.pStream own_array len=nStreamSize # alloc nStreamSize*sizeof(int) MisStream.cpp:163, realloc MisStream.cpp:167
+
+# == D2ItemInventoryNodeStrc ==
+D2ItemInventoryNodeStrc.pInventory own # socket inventory: alloc CreatePlayerInventory ItemMode.cpp:5043 / free Drop::FreeItemInventoryAndTimers SUnit.cpp:2329
+D2ItemInventoryNodeStrc.pPrevItem unit # inventory item link
+D2ItemInventoryNodeStrc.pNextItem unit # inventory item link
+D2ItemInventoryNodeStrc.pPrevItemInPage unit # inventory item link
+D2ItemInventoryNodeStrc.pNextItemInPage unit # inventory item link
+
+# == D2CofTextureCacheEntryStrc ==
+D2CofTextureCacheEntryStrc.pNext client # client COF cache
+D2CofTextureCacheEntryStrc.pFileData client # client COF file buffer
+
+# == D2SoundListNodeStrc ==
+D2SoundListNodeStrc.pNext client # client sound list
+
+# == D2CUnitEventStrc ==
+D2CUnitEventStrc.pfnCallback client # client unit events
+D2CUnitEventStrc.pNext client # client unit events
+D2CUnitEventStrc.pPrev client # client unit events
+
+# == D2SUnitEventStrc ==
+D2SUnitEventStrc.fpItemEventFunc func # event callback
+D2SUnitEventStrc.pPrev link # list owned through D2UnitDataServerSide.pSrvUnitEventList
+D2SUnitEventStrc.pNext link # list owned through D2UnitDataServerSide.pSrvUnitEventList
+
+# == D2SUnitProxyStrc_Line0x85 ==
+D2SUnitProxyStrc_Line0x85.pUnit unit # item/unit held for the NPC
+D2SUnitProxyStrc_Line0x85.pNext link # header: NPC proxy singly-linked list, freed by sFreeNpc
+
+# == D2PetListStrc ==
+D2PetListStrc.pPets own # pet list head: alloc PlayerPets.cpp:240 / free PlayerPets.cpp:372
+
+# == D2TradeItemUidPairStrc ==
+D2TradeItemUidPairStrc.pNext link # list owned through D2TradeRecordStrc.pUidPairList
+
+# == D2AiGeneralStrc ==
+D2AiGeneralStrc.fpFunction func # AI function
+D2AiGeneralStrc.pCmdCurrent own # AI command list head: alloc AiGeneral.cpp:130 / free sFreeAiCmds AiGeneral.cpp:739
+D2AiGeneralStrc.pCmdLast link # tail of pCmdCurrent list
+D2AiGeneralStrc.pGame backref # game
+D2AiGeneralStrc.pMinionList own # alloc AiGeneral.cpp:460 / free AiGeneral.cpp:735
+D2AiGeneralStrc.pMapAi own # CopyMapAI Preset.cpp:929 / free Preset::FreeSpawnPointList AiGeneral.cpp:728
+
+# == D2MonsterPathParamStrc ==
+D2MonsterPathParamStrc.pLastTarget unit # cached path target unit
+
+# == D2MonsterAiSubStrc ==
+D2MonsterAiSubStrc.pUnit unit # unit tracked by the AI
+D2MonsterAiSubStrc.pNext link # list owned through D2MonsterAiStrc.pAiSub
+
+# == D2PetStrc ==
+D2PetStrc.pNext link # list owned through D2PetListStrc.pPets
+
+# == D2MonsterAiCmdStrc ==
+D2MonsterAiCmdStrc.pNext link # list owned through D2AiGeneralStrc.pCmdCurrent
+D2MonsterAiCmdStrc.pPrev link # list owned through D2AiGeneralStrc.pCmdCurrent
+
+# == D2DrlgActStrc ==
+D2DrlgActStrc.pEnvironment own # alloc Dungeon.cpp:147 DrlgEnvAllocEnvironment / free Dungeon.cpp:1546 DrlgEnvFreeEnvironment
+D2DrlgActStrc.pRoom own # head of act room list: AllocRoom Dungeon.cpp:319 pushes / free loop Dungeon.cpp:1541 FreeRoom
+D2DrlgActStrc.pDrlg own # alloc Dungeon.cpp:141 AllocDrlgActMisc / free Dungeon.cpp:1534 FreeDrlgActMisc
+D2DrlgActStrc.pCallback func # room allocation callback
+D2DrlgActStrc.pMemory infra # server memory pool manager
+
+# == D2RoomStrc ==
+D2RoomStrc.ppRoomList undefined # T** near-room array (alloc Dungeon.cpp:285 / free Dungeon.cpp:1155); rooms reached via D2DrlgActStrc.pRoom chain
+D2RoomStrc.pRoomTiles link # = &pRoomEx->pRoomTiles->sRoomTiles passed to AllocRoom (Drlg.cpp:501, Dungeon.cpp:326); owned by D2DrlgTileGridStrc
+D2RoomStrc.pRoomEx backref # back-pointer to DRLG room (Dungeon.cpp:323)
+D2RoomStrc.pDrlgDelete own # alloc Dungeon.cpp:817 AllocDrlgDelete / free Dungeon.cpp:839 DrlgRoomFreeDrlgDelete
+D2RoomStrc.pUnitUpdate unit # unit update list head
+D2RoomStrc.pCollisionGrid own # alloc Collisn.cpp:215 AllocRoomCollisionGrid / free Collisn.cpp:248 FreeRoomCollisionGrid (from FreeRoom Dungeon.cpp:1149)
+D2RoomStrc.pDrlgAct backref # parent act
+D2RoomStrc.pClients undefined # D2ClientStrc** array (realloc Dungeon.cpp:1044 / free Dungeon.cpp:1152); pointer to pointer
+D2RoomStrc.pUnitList unit # room unit list head
+D2RoomStrc.pDrlgRoomNext link # next room in D2DrlgActStrc.pRoom list (Dungeon.cpp:327)
+
+# == D2DrlgTileDataStrc ==
+D2DrlgTileDataStrc.pRoomCoordList link # entry of the room's D2DrlgCoordListStrc.pCoord list (header comment)
+D2DrlgTileDataStrc.pTileLibraryEntry infra # DT1 tile library entry (loaded tile cache)
+D2DrlgTileDataStrc.pNext link # next tile in list / array, tiles owned by D2DrlgRoomTilesStrc arrays
+
+# == D2DrlgStrc ==
+D2DrlgStrc.apTileProjects infra # DT1 tile library hash slots (TileProjectAllocSlot Drlg.cpp:320); loaded tile cache
+D2DrlgStrc.pWarpsInfo own # alloc Drlg.cpp:788 / free loop Drlg.cpp:428 FreeDrlgActMisc
+D2DrlgStrc.pGame backref # owning game
+D2DrlgStrc.pfAutoMap func # automap callback
+D2DrlgStrc.pActivationIterator undefined # set Activate.cpp:545/559, never cleared when the RoomEx is freed (FreeDrlgRoomEx2); may dangle
+D2DrlgStrc.pDS1MemPool infra # DS1 pool (Drlg.cpp:1054)
+D2DrlgStrc.pAct backref # owning act
+D2DrlgStrc.pMemoryPool infra # drlg memory pool
+D2DrlgStrc.pLevel own # level list head: alloc Drlg.cpp:917 / free Drlg.cpp:417 FreeDrlgActMisc
+D2DrlgStrc.pfTownAutoMap func # town automap callback
+
+# == D2DrlgRoomTilesStrc ==
+D2DrlgRoomTilesStrc.pWallTiles own_array len=nWallTilesCount # alloc RoomTile.cpp:1067 / free RoomTile.cpp:1115 sFreeTileArrays
+D2DrlgRoomTilesStrc.pFloorTiles own_array len=nFloorTilesCount # alloc RoomTile.cpp:1062 / free RoomTile.cpp:1119 sFreeTileArrays
+D2DrlgRoomTilesStrc.pRoofTiles own_array len=nRoofTilesCount # alloc RoomTile.cpp:1072, realloc RoomTile.cpp:422/1086 / free RoomTile.cpp:1125 sFreeTileArrays
+
+# == D2RoomExStrc ==
+D2RoomExStrc.pOrth own # alloc DrlgRoom.cpp:499/617 / free DrlgRoom.cpp:1182 FreeRoomData
+D2RoomExStrc.ppDrlgRoomsExNear undefined # D2RoomExStrc** array (alloc DrlgRoom.cpp:918 / free DrlgRoom.cpp:1150); pointer to pointer
+D2RoomExStrc.pStatusNext link # activation priority list, sentinels in D2DrlgStrc.aSubA0; unlinked Activate.cpp:160-163
+when D2RoomExStrc.pRoomExData on nPresetType 1->pRoomExDataOutdoorRoom 2->pRoomExDataPreset else=skip
+D2RoomExStrc.pRoomExNext link # next RoomEx in D2DrlgLevelStrc.pRoomExFirst list
+D2RoomExStrc.pRoom link # active room, owned by D2DrlgActStrc.pRoom list; NULL when not tiled (DrlgRoom.cpp:1080, Drlg.cpp:502)
+D2RoomExStrc.pRoomTileNodes own # alloc DrlgRoom.cpp:998 sAllocRoomTile / free DrlgRoom.cpp:473 FreeDrlgRoomTile
+D2RoomExStrc.pRoomTiles own # alloc RoomTile.cpp:1048 AllocRoomTileGrid / free RoomTile.cpp:1149 FreeRoomTilesAll
+D2RoomExStrc.pLevel backref # parent level
+D2RoomExStrc.pPresetUnit own # list head, alloc DrlgRoom.cpp:1048 / free loop DrlgRoom.cpp:1158 FreeDrlgRoomEx2
+D2RoomExStrc.pDrlgCoordList own # alloc DrlgLogic.cpp:215/441/600 / free DrlgLogic.cpp:260 FreeDrlgCoordList
+D2RoomExStrc.apTiles infra # D2TileLibraryHashStrc* tile cache slots (header comment)
+D2RoomExStrc.pStatusPrev link # activation priority list back link
+
+# == D2DrlgRoomExDataUnion ==
+D2DrlgRoomExDataUnion.pRoomExDataOutdoorRoom own # alloc OutRoom.cpp:166 / free OutRoom.cpp:148 FreeDrlgOutdoorRoomData
+D2DrlgRoomExDataUnion.pRoomExDataPreset own # alloc Preset.cpp:1121 AllocRoomExDataPresetArea / free Preset.cpp:1107 FreeRoomExDataPresetArea
+
+# == D2DrlgDeleteStrc ==
+D2DrlgDeleteStrc.pNext link # pending-delete list owned by D2RoomStrc.pDrlgDelete
+
+# == D2RoomCollisionGridStrc ==
+D2RoomCollisionGridStrc.pMapStart undefined # = &aMap[0] inside the same block (Collisn.cpp:217); length sCoords.dwXSize*sCoords.dwYSize is a nested field, not expressible
+
+# == D2RoomCoordListStrc ==
+D2RoomCoordListStrc.pNext link # list owned by D2DrlgCoordListStrc.pCoord (free loop DrlgLogic.cpp:252)
+
+# == D2TileLibraryEntryStrc ==
+D2TileLibraryEntryStrc.pSubTiles infra # DT1 subtile block read from file (tile library cache)
+D2TileLibraryEntryStrc.szFilePath infra # DT1 file path
+D2TileLibraryEntryStrc.pLruNode infra # sprite-cache LRU node
+
+# == D2TileLibraryHashStrc ==
+D2TileLibraryHashStrc.pNodes infra # tile library hash buckets
+
+# == D2DrlgActWarpsInfoStrc ==
+D2DrlgActWarpsInfoStrc.pNext link # list owned by D2DrlgStrc.pWarpsInfo (free loop Drlg.cpp:428)
+
+# == D2DrlgLevelStrc ==
+D2DrlgLevelStrc.pRoomExFirst own # alloc DrlgRoom.cpp:421 AllocRoomEx / free loop Drlg.cpp:357 FreeDrlgRoomEx2
+when D2DrlgLevelStrc.pDrlgLevelData on eDrlgType 1->pTxtLvlMaze 2->pDrlgLevelPresetData 3->pDrlgLevelOutdoorsData else=skip
+D2DrlgLevelStrc.pLevelNext link # level list owned by D2DrlgStrc.pLevel (free loop Drlg.cpp:414)
+D2DrlgLevelStrc.pDrlgMapFirst own # alloc Preset.cpp:1448 AllocDrlgMap / free Drlg.cpp:365 FreeDrlgMapList
+D2DrlgLevelStrc.pDrlg backref # owning drlg
+D2DrlgLevelStrc.pAutomapEx undefined # int32 preset cell map (alloc OutPlace.cpp:2447 / free Drlg.cpp:391); length nCellsX*nCellsY not stored in the level
+D2DrlgLevelStrc.pLevelLinkNodeFirst own # alloc Maze.cpp:2815 / Outdoors.cpp:458 / free loop Drlg.cpp:401
+D2DrlgLevelStrc.pRoomExStateFlags own_array len=nRoomExCount # alloc Drlg.cpp:331 / free Drlg.cpp:341; count drops to 0 while kept (safe, short)
+
+# == D2DrlgOrthStrc ==
+when D2DrlgOrthStrc.pLink on nType 0->pLevel 1->pRoomEx else=skip
+D2DrlgOrthStrc.psCoordinatesAndSize link # = &pLevel->sCoordinatesAndSize or &pRoomEx->sCoords of the link target (DrlgRoom.cpp:506/623)
+D2DrlgOrthStrc.pNext link # orth list owned by D2RoomExStrc.pOrth / D2DrlgLevelDataWildernessLevel.pOrthData (FreeRoomData)
+
+# == D2DrlgRoomExRoomTileNodeStrc ==
+D2DrlgRoomExRoomTileNodeStrc.pRoomEx undefined # cross-level warp target RoomEx (DrlgRoom.cpp:1005); not unlinked when the target is freed (FreeDrlgRoomEx2 frees only own nodes)
+D2DrlgRoomExRoomTileNodeStrc.pRoomTileNext link # list owned by D2RoomExStrc.pRoomTileNodes (free loop DrlgRoom.cpp:470)
+D2DrlgRoomExRoomTileNodeStrc.pTileListSetOnSelect link # tile list inside the room's tile arrays (header comment)
+D2DrlgRoomExRoomTileNodeStrc.pLvlWarpTxt txt # LvlWarp row from LvlWarpInit (DrlgWarp.cpp:94, DrlgRoom.cpp:1002)
+D2DrlgRoomExRoomTileNodeStrc.pTileListClearedOnSelect link # tile list inside the room's tile arrays (header comment)
+
+# == D2DrlgTileGridStrc ==
+D2DrlgTileGridStrc.pMapLinks own # alloc RoomTile.cpp:629 / free loop RoomTile.cpp:1134 FreeRoomTilesAll
+D2DrlgTileGridStrc.pAnimTiles own # alloc DrlgAnim.cpp:178 / free loop RoomTile.cpp:1142 FreeRoomTilesAll
+
+# == D2PresetUnitStrc ==
+D2PresetUnitStrc.pPresetUnitNext link # preset list owned by RoomEx / DrlgMap / DrlgFile pPresetUnit head
+D2PresetUnitStrc.pMapAI own # alloc Preset.cpp:856 / free Preset.cpp:2184 FreeDrlgMapList (D2MapAIStrc)
+
+# == D2DrlgCoordListStrc ==
+D2DrlgCoordListStrc.pCoord own # array of nListSize (DrlgLogic.cpp:229/628) or pushed node list (DrlgLogic.cpp:387); one object + pNext chain is the safe walk; free DrlgLogic.cpp:256
+
+# == D2GroundSubTileStrc ==
+D2GroundSubTileStrc.pPixelData infra # DT1 pixel data
+
+# == D2LRUCacheNodeStrc ==
+D2LRUCacheNodeStrc.pBuf infra # LRU cache buffer
+D2LRUCacheNodeStrc.pUserData infra # LRU cache user data
+D2LRUCacheNodeStrc.pNext infra # LRU cache list
+D2LRUCacheNodeStrc.pPrev infra # LRU cache list
+
+# == D2TileLibraryHashNodeStrc ==
+D2TileLibraryHashNodeStrc.pRef infra # tile library hash
+D2TileLibraryHashNodeStrc.pNext infra # tile library hash bucket chain
+
+# == D2DrlgLevelDataUnion ==
+D2DrlgLevelDataUnion.pTxtLvlMaze txt # LvlMazeFindLineByLevelId (Maze.cpp:2855)
+D2DrlgLevelDataUnion.pDrlgLevelPresetData own # alloc Preset.cpp:1653 / free Preset.cpp:1680 FreePresetLevelData
+D2DrlgLevelDataUnion.pDrlgLevelOutdoorsData own # alloc Outdoors.cpp:857 / free Outdoors.cpp:940 FreeOutdoorLevelData
+
+# == D2DrlgMapStrc ==
+D2DrlgMapStrc.pTxtLevelPrest txt # LvlPrest row
+D2DrlgMapStrc.pDrlgFile infra # shared refcounted DS1 cache (gpDrlgFileCache, Preset.cpp:899-905) and low bit used as a tag (Preset.cpp:1146)
+D2DrlgMapStrc.pVertices own # vertex ring, free Preset.cpp:2173 FreeVertices
+D2DrlgMapStrc.pPresetUnit own # list head, free loop Preset.cpp:2175-2186 FreeDrlgMapList
+D2DrlgMapStrc.pPopsIndex own_array len=nPops # alloc Preset.cpp:1861 / free Preset.cpp:2189
+D2DrlgMapStrc.pPopsSubIndex own_array len=nPops # alloc Preset.cpp:1862 / free Preset.cpp:2192
+D2DrlgMapStrc.pPopsOrientation own_array len=nPops # alloc Preset.cpp:1863 / free Preset.cpp:2195
+D2DrlgMapStrc.pPosLocation own_array len=nPops # alloc Preset.cpp:1864 / free Preset.cpp:2198
+D2DrlgMapStrc.pNext link # map list owned by D2DrlgLevelStrc.pDrlgMapFirst (FreeDrlgMapList)
+
+# == D2DrlgLevelLinkNodeStrc ==
+D2DrlgLevelLinkNodeStrc.pNext link # list owned by D2DrlgLevelStrc.pLevelLinkNodeFirst (free loop Drlg.cpp:398)
+
+# == D2DrlgOrthLinkUnion ==
+D2DrlgOrthLinkUnion.pRoomEx link # nType==1: removed both ways by FreeOrthToRoomEx (DrlgRoom.cpp:1177-1178)
+D2DrlgOrthLinkUnion.pLevel link # nType==0: level lives until FreeDrlgActMisc (DrlgRoom.cpp:619)
+
+# == D2DrlgOutdoorRoomStrc ==
+D2DrlgOutdoorRoomStrc.pVertex own_array len=1 as D2DrlgVertexStrc # header: D2DrlgVertexStrc* vertex list; free OutRoom.cpp:135 FreeVertices
+
+# == D2DrlgPresetRoomStrc ==
+D2DrlgPresetRoomStrc.pMap link # map in the level's pDrlgMapFirst list (Preset.cpp:1137)
+D2DrlgPresetRoomStrc.pMazeGrid undefined # mistyped: holds the parent D2DrlgMapStrc*, not a grid (Preset.cpp:1144)
+D2DrlgPresetRoomStrc.pNavigationPoints own_array len=6 # alloc Preset.cpp:1245 (6 POINTs) / free Preset.cpp:1104
+
+# == D2DrlgTileLinkStrc ==
+D2DrlgTileLinkStrc.pTileData link # head of a tile list inside the room tile arrays
+D2DrlgTileLinkStrc.pNext link # list owned by D2DrlgTileGridStrc.pMapLinks
+
+# == D2DrlgAnimTileGridStrc ==
+D2DrlgAnimTileGridStrc.ppTileData undefined # D2DrlgTileDataStrc** frame array (alloc DrlgAnim.cpp:182 / free RoomTile.cpp:1153); pointer to pointer
+D2DrlgAnimTileGridStrc.pNext link # list owned by D2DrlgTileGridStrc.pAnimTiles
+
+# == D2DrlgGridStrc ==
+D2DrlgGridStrc.pCellsFlags undefined # inside the row-offset block (DrlgGrid.cpp:390) or a strided window into a parent grid when bIsSubGrid (DrlgGrid.cpp:449); nWidth*nHeight can overrun
+D2DrlgGridStrc.pCellsRowOffsets own_array len=nHeight # alloc DrlgGrid.cpp:384/421/450 / free DrlgGrid.cpp:482 FreeGrid
+
+# == D2TileLibraryHashRefStrc ==
+D2TileLibraryHashRefStrc.pTile infra # tile library entry
+D2TileLibraryHashRefStrc.pNext infra # tile library ref chain
+
+# == D2DrlgLevelDataPresetArea ==
+D2DrlgLevelDataPresetArea.pDrlgMap link # AllocDrlgMap result (Preset.cpp:2065), owned by pLevel->pDrlgMapFirst; cleared Preset.cpp:1677
+
+# == D2DrlgLevelDataWildernessLevel ==
+D2DrlgLevelDataWildernessLevel.pGridCoordsCellFlags undefined # no writer or free found in Source (only NULL init)
+D2DrlgLevelDataWildernessLevel.pGridCoordsRowOffsets undefined # no writer or free found in Source (only NULL init)
+D2DrlgLevelDataWildernessLevel.pVertices own # vertex ring, free Outdoors.cpp:921 FreeVertices
+D2DrlgLevelDataWildernessLevel.pAdjacentVertices own # alloc Drlg.cpp:2038/2097 AllocVertex / free Outdoors.cpp:922-927 FreeVertices x6
+D2DrlgLevelDataWildernessLevel.pOrthData own # free Outdoors.cpp:939 FreeRoomData
+
+# == D2DrlgFileStrc ==
+D2DrlgFileStrc.pDS1File infra # raw DS1 file buffer, freed Preset.cpp:2111
+D2DrlgFileStrc.pTileTypeLayer infra # points into the DS1 buffer (Preset.cpp:680)
+D2DrlgFileStrc.pWallLayer infra # points into the DS1 buffer
+D2DrlgFileStrc.pFloorLayer infra # points into the DS1 buffer
+D2DrlgFileStrc.pShadowLayer infra # points into the DS1 buffer (Preset.cpp:706)
+D2DrlgFileStrc.pSubstGroupTags infra # points into the DS1 buffer (Preset.cpp:695)
+D2DrlgFileStrc.pSubstGroups own_array len=nSubstGroups # alloc Preset.cpp:827 / free Preset.cpp:2114
+D2DrlgFileStrc.pPresetUnit own # list parsed from DS1, free loop FreeDrlgFile Preset.cpp:2117
+
+# == D2DrlgVertexStrc ==
+D2DrlgVertexStrc.pNext link # circular vertex ring, freed by FreeVertices DrlgVer.cpp:221
+
+# == SGAMEDATA ==
+SGAMEDATA.__base infra # TSHashObject<SGAMEDATA>: the server-wide game hash table's link and the hash of the game name (Storm TSHashTable)
+SGAMEDATA.szGameName infra # the game's name: the key the host finds the game by (QServerFindGameTokenByName); a replay runs under another name
+SGAMEDATA.nServerToken infra # the host's game token (QServerPutNewGameOnTokenList), handed out per process
+SGAMEDATA.lpCriticalSection infra # alloc Server.cpp:3210 / DeleteCriticalSection Server.cpp:720
+SGAMEDATA.pMemoryPool infra # the game's pool allocator; FreeMemoryPool Server.cpp:714
+SGAMEDATA.pBnetGameData infra # pointer in uint32: "Battle.net game data ptr from BattleNetServerService->fpSetGameData()"
+SGAMEDATA.pClient own # head of the game client list: alloc Clients.cpp:1811 / FreeClientList Clients.cpp:337-342 (Server.cpp:695)
+SGAMEDATA.pTimerQueue own # alloc Event.cpp:528 AllocTimerQueue / FreeTimerQueue Event.cpp:516
+SGAMEDATA.pAct own # AllocAct Level.cpp:389 / FreeAct Server.cpp:705-707 (zeroed); EnsureDrlgActLoaded Level.cpp:523 relies on null
+SGAMEDATA.pInactiveUnitList own # alloc SUnitInactive.cpp:392,1072 / free SUnitInactive.cpp:196, FreeAllInactiveLists SUnitInactive.cpp:1143
+SGAMEDATA.pMonsterRegion undefined # only [1,nTxtLevelsSize) allocated (MonsterRegion.cpp:129-130) and freed (:164-169); slot 0 and the tail of [1024] never written, SGAMEDATA comes unzeroed from TSHashTable::New
+SGAMEDATA.pObjectControl own # alloc ObjectsRgn.cpp:53 / free ObjectsRgn.cpp:138
+SGAMEDATA.pQuestControl own # alloc QUESTS.cpp:2131 / FreeQuestControl QUESTS.cpp:313
+SGAMEDATA.pUnitNodes own # alloc Targets.cpp:101 AddNodeToTable / free UnitFreeUnitNodes Targets.cpp:120-142, all 10 slots walked by Targets.cpp:212
+SGAMEDATA.pUnitList own # unit hash table (brief); chained by D2UnitStrc.pListNext
+SGAMEDATA.pWarpTileList own # warp-tile unit chain head via pListNext: linked SUnit.cpp:288,357 / FreeServerUnit loop SUnit.cpp:2350-2357
+SGAMEDATA.pNpcControl own # alloc sunitproxy.cpp:621 / free sunitproxy.cpp:729
+SGAMEDATA.pArenaCtrl own # alloc Arena.cpp:52 / FreeArenaControl Arena.cpp:65
+SGAMEDATA.pPartyControl own # alloc Party.cpp:96 / free Party.cpp:139
+SGAMEDATA.pQServerHashLink infra # pointer in int: "QServer game token hash chain next pointer (TSHashTable intrusive link)"
+SGAMEDATA.pPrev infra # server-wide game list (other games), cleared Server.cpp:3160
+SGAMEDATA.pNext infra # server-wide game list g_pGameListHead (Display.cpp:414), other games; cleared Server.cpp:3161
+# == _RTL_CRITICAL_SECTION ==
+_RTL_CRITICAL_SECTION.DebugInfo infra # OS lock internals
+_RTL_CRITICAL_SECTION.OwningThread infra # OS lock internals
+_RTL_CRITICAL_SECTION.LockSemaphore infra # OS lock internals
+# == _RTL_CRITICAL_SECTION_DEBUG ==
+_RTL_CRITICAL_SECTION_DEBUG.CriticalSection infra # OS lock internals
+# == _LIST_ENTRY ==
+_LIST_ENTRY.Flink infra # OS lock debug list
+_LIST_ENTRY.Blink infra # OS lock debug list
+# == D2PoolManagerStrc ==
+D2PoolManagerStrc.pBlocks infra # memory pool allocator
+D2PoolManagerStrc.pOverflow infra # memory pool allocator
+# == D2PoolStrc ==
+D2PoolStrc.pBlocks infra # memory pool allocator
+D2PoolStrc.pTail infra # memory pool allocator
+# == D2PoolBlockEntryStrc ==
+D2PoolBlockEntryStrc.pBlock infra # memory pool allocator
+D2PoolBlockEntryStrc.pCommit infra # memory pool allocator
+# == D2PoolBlockStrc ==
+D2PoolBlockStrc.pCommit infra # memory pool allocator
+D2PoolBlockStrc.pUsage infra # memory pool allocator
+D2PoolBlockStrc.pPrev infra # memory pool allocator
+D2PoolBlockStrc.pNext infra # memory pool allocator
+D2PoolBlockStrc.pPool infra # memory pool allocator
+# == TSLink<struct SGAMEDATA> ==
+TSLink<struct SGAMEDATA>.m_prevlink infra # Storm hash-table link to other games' slots
+# == D2ClientStrc ==
+D2ClientStrc.pRealm infra # pointer-sized uint, realm handle: Clients.cpp:1529
+D2ClientStrc.pPlayer unit # the client's player unit
+D2ClientStrc.pSaveGame infra # save file buffer: alloc Clients.cpp:1232,1293 / free Clients.cpp:1290,1309
+D2ClientStrc.pGame backref # owning game
+D2ClientStrc.pRoom link # "Current room of player": Clients.cpp:453,708,2177
+D2ClientStrc.pDispatchList infra # queued wire packets: Clients.cpp:1468-1496
+D2ClientStrc.pPacketList infra # queued wire packets: Clients.cpp:1473-1492
+D2ClientStrc.pEmpty infra # "Free packet list pool"
+D2ClientStrc.pPlayerBasicsData undefined # not a pointer: Clients.cpp:1539 returns &pClient->pPlayerBasicsData (data stored in place)
+D2ClientStrc.pNext link # "Next in game client list"; list freed by FreeClientList Clients.cpp:337
+D2ClientStrc.pServerNext infra # "Next in server bucket by ID": server-wide bucket, crosses games (Clients.cpp:1846)
+D2ClientStrc.pNextInListByName infra # "Next in server bucket by name hash": server-wide (Clients.cpp:1852)
+# == D2PacketListStrc ==
+D2PacketListStrc.pNext infra # wire packet queue
+# == D2TimerQueueStrc ==
+D2TimerQueueStrc.pActiveTimersByType link # timers live in D2TimerListStrc pools (Event.cpp:74); unlinked on recycle Event.cpp:138
+D2TimerQueueStrc.pDispatchedTimersByType link # timers live in pools; unlinked on recycle Event.cpp:138
+D2TimerQueueStrc.pTimerListByType link # timers live in pools; GetTimerListBucket Event.cpp:56
+D2TimerQueueStrc.pTimerTemp link # dispatch cursor, advanced on recycle Event.cpp:144-145, reset Event.cpp:276
+D2TimerQueueStrc.pTimerList infra # timer pool chain (600 slots each, free and used): alloc Event.cpp:75 / free Event.cpp:510-516
+# == D2TimerListStrc ==
+D2TimerListStrc.pFirstList infra # pool free list head (Event.cpp:122,132); free timers hold stale pUnit
+D2TimerListStrc.pNextList infra # pool chain (Event.cpp:118-119)
+# == D2TimerStrc ==
+D2TimerStrc.pUnit unit # timer target; FreeAllTimersForUnit Event.cpp:238 on unit free
+D2TimerStrc.pNextTimerList link # bucket/free list link, pool-owned
+D2TimerStrc.pPrevTimerList link # bucket list link, pool-owned
+D2TimerStrc.pNextTimerOnUnit link # per-unit timer chain, pool-owned
+D2TimerStrc.pPrevTimerOnUnit link # per-unit timer chain, pool-owned
+D2TimerStrc.nfpTimerFunction func # timer callback
+# == D2InactiveUnitListStrc ==
+D2InactiveUnitListStrc.pInactiveItems own # alloc SUnitInactive.cpp:288 / free SUnitInactive.cpp:271,922,1166
+D2InactiveUnitListStrc.pInactiveMonsters own # alloc SUnitInactive.cpp:619 / sFreeInactiveMonster SUnitInactive.cpp:165-170
+D2InactiveUnitListStrc.pInactiveUnits own # alloc SUnitInactive.cpp:1092 / free SUnitInactive.cpp:1160
+D2InactiveUnitListStrc.pNext link # list-owned chain: alloc SUnitInactive.cpp:392,1072 / free :196
+# == D2InactiveItemRecordStrc ==
+D2InactiveItemRecordStrc.pNext link # list-owned chain: alloc SUnitInactive.cpp:288 / free :271
+# == D2InactiveMonsterRecordStrc ==
+D2InactiveMonsterRecordStrc.pMinionList own # GetAndRemoveMinionList SUnitInactive.cpp:689-692 / ClearMinionList :336,745,849
+D2InactiveMonsterRecordStrc.pMapAi own # TransferMapAI SUnitInactive.cpp:557 / FreeSpawnPointList SUnitInactive.cpp:166-167
+D2InactiveMonsterRecordStrc.pNext link # list-owned chain: alloc SUnitInactive.cpp:619 / free :170
+# == D2InactiveUnitRecordStrc ==
+when D2InactiveUnitRecordStrc.eAnimMode on eUnitType 0->ePlayerMode 1->eMonsterMode 2->eObjectMode 3->eMissileCollision 4->eItemMode else=raw
+D2InactiveUnitRecordStrc.pNext link # list-owned chain: alloc SUnitInactive.cpp:1092 / free :1160
+# == D2ObjectControlStrc ==
+D2ObjectControlStrc.aLevelsRng undefined # only [1,nTxtLevelsSize) allocated ObjectsRgn.cpp:60-67 / freed :125-126; the control block is not memset, tail of [1024] is garbage
+D2ObjectControlStrc.pSub0x1110 own # "Waypoint activation history list head": alloc ObjectsRgn.cpp:233 / free ObjectsRgn.cpp:116-119,262
+# == D2ObjectRngShrines ==
+D2ObjectRngShrines.aShrinesRng undefined # int32 arrays, alloc ObjectsRgn.cpp:84 / free :132; length per slot is global aShrineClassCounts[i], not expressible
+# == D2ObjectControlSub0x1110 ==
+D2ObjectControlSub0x1110.pRoom undefined # room saved at waypoint activation (ObjectsRgn.cpp:229), only compared later with coord fallback (:247); room lifetime not tied to the entry
+D2ObjectControlSub0x1110.pPrev link # list-owned chain, freed ObjectsRgn.cpp:116-120
+# == D2QuestControlStrc ==
+D2QuestControlStrc.pQuestData own # alloc QUESTS.cpp:2111 / FreeQuestControl QUESTS.cpp:300
+D2QuestControlStrc.pQuestFlags own # CreateBitBuffer QUESTS.cpp:2141 / FreeQuestRecordPool QUESTS.cpp:312
+D2QuestControlStrc.pTimer own # alloc QUESTS.cpp:628 / free QUESTS.cpp:308,599,603
+# == D2QuestDataStrc ==
+D2QuestDataStrc.pGame backref # stamped QUESTS.cpp:2114
+when D2QuestDataStrc.pQuestSpecificData on nQuestNoInternal 1->pA1Q1 2->pA1Q2 3->pA1Q3 4->pA1Q4 5->pA1Q5 6->pA1Q6 7->pA2Q0 8->pA2Q1 9->pA2Q2 10->pA2Q3 11->pA2Q4 12->pA2Q5 13->pA2Q6 26->pA2Q7 27->pA2Q8 14->pA3Q0 15->pA3Q1 16->pA3Q2 17->pA3Q3 18->pA3Q4 19->pA3Q5 20->pA3Q6 28->pA3Q7 22->pA4Q1 23->pA4Q2 24->pA4Q3 31->pA5Q1 32->pA5Q2 33->pA5Q3 34->pA5Q4 35->pA5Q5 36->pA5Q6 else=skip
+D2QuestDataStrc.pNpcMessages infra # static gossip tables in .data (A2Q8.cpp:115, A1Q5.cpp:951)
+D2QuestDataStrc.fpStatusFilter func # quest callback
+D2QuestDataStrc.fpActiveFilter func # quest callback
+D2QuestDataStrc.fpSequenceFilter func # quest callback
+D2QuestDataStrc.pPrev link # quest list owned by D2QuestControlStrc: QUESTS.cpp:2119 / free :294-300
+# == D2QuestSpecificDataUnion ==
+D2QuestSpecificDataUnion.pA1Q1 own # alloc A1Q1 InitData / free QUESTS.cpp:296-297
+D2QuestSpecificDataUnion.pA1Q2 own # alloc A1Q2.cpp InitData / free QUESTS.cpp:297
+D2QuestSpecificDataUnion.pA1Q3 own # alloc A1Q3.cpp InitData / free QUESTS.cpp:297
+D2QuestSpecificDataUnion.pA1Q4 own # alloc A1Q4.cpp InitData / free QUESTS.cpp:297
+D2QuestSpecificDataUnion.pA1Q5 own # alloc A1Q5.cpp InitData / free QUESTS.cpp:297
+D2QuestSpecificDataUnion.pA1Q6 own # alloc A1Q6.cpp InitData / free QUESTS.cpp:297
+D2QuestSpecificDataUnion.pA2Q0 own # alloc A2Q0.cpp InitData / free QUESTS.cpp:297
+D2QuestSpecificDataUnion.pA2Q1 own # alloc A2Q1.cpp InitData / free QUESTS.cpp:297
+D2QuestSpecificDataUnion.pA2Q2 own # alloc A2Q2.cpp InitData / free QUESTS.cpp:297
+D2QuestSpecificDataUnion.pA2Q3 own # alloc A2Q3.cpp InitData / free QUESTS.cpp:297
+D2QuestSpecificDataUnion.pA2Q4 own # alloc A2Q4.cpp InitData / free QUESTS.cpp:297
+D2QuestSpecificDataUnion.pA2Q5 own # alloc A2Q5.cpp InitData / free QUESTS.cpp:297
+D2QuestSpecificDataUnion.pA2Q6 own # alloc A2Q6.cpp InitData / free QUESTS.cpp:297
+D2QuestSpecificDataUnion.pA2Q7 own # alloc A2Q7.cpp InitData / free QUESTS.cpp:297
+D2QuestSpecificDataUnion.pA2Q8 own # alloc A2Q8.cpp InitData / free QUESTS.cpp:297
+D2QuestSpecificDataUnion.pA3Q0 own # alloc A3Q0.cpp InitData / free QUESTS.cpp:297
+D2QuestSpecificDataUnion.pA3Q1 own # alloc A3Q1.cpp InitData / free QUESTS.cpp:297
+D2QuestSpecificDataUnion.pA3Q2 own # alloc A3Q2.cpp InitData / free QUESTS.cpp:297
+D2QuestSpecificDataUnion.pA3Q3 own # alloc A3Q3.cpp InitData / free QUESTS.cpp:297
+D2QuestSpecificDataUnion.pA3Q4 own # alloc A3Q4.cpp InitData / free QUESTS.cpp:297
+D2QuestSpecificDataUnion.pA3Q5 own # alloc A3Q5.cpp InitData / free QUESTS.cpp:297
+D2QuestSpecificDataUnion.pA3Q6 own # alloc A3Q6.cpp InitData / free QUESTS.cpp:297
+D2QuestSpecificDataUnion.pA3Q7 own # alloc A3Q7.cpp InitData / free QUESTS.cpp:297
+D2QuestSpecificDataUnion.pA4Q1 own # alloc A4Q1.cpp InitData / free QUESTS.cpp:297
+D2QuestSpecificDataUnion.pA4Q2 own # alloc A4Q2.cpp InitData / free QUESTS.cpp:297
+D2QuestSpecificDataUnion.pA4Q3 own # alloc A4Q3.cpp InitData / free QUESTS.cpp:297
+D2QuestSpecificDataUnion.pA5Q1 own # alloc A5Q1.cpp InitData / free QUESTS.cpp:297
+D2QuestSpecificDataUnion.pA5Q2 own # alloc A5Q2.cpp InitData / free QUESTS.cpp:297
+D2QuestSpecificDataUnion.pA5Q3 own # alloc A5Q3.cpp InitData / free QUESTS.cpp:297
+D2QuestSpecificDataUnion.pA5Q4 own # alloc A5Q4.cpp InitData / free QUESTS.cpp:297
+D2QuestSpecificDataUnion.pA5Q5 own # alloc A5Q5.cpp InitData / free QUESTS.cpp:297
+D2QuestSpecificDataUnion.pA5Q6 own # alloc A5Q6.cpp InitData / free QUESTS.cpp:297
+D2QuestSpecificDataUnion.pA1Q0 undefined # "added: missing quest union member (assigned =0 in code)"; never selected by the when rule
+D2QuestSpecificDataUnion.pA4Q0 undefined # "added: missing quest union member (assigned =0 in code)"; never selected by the when rule
+D2QuestSpecificDataUnion.pA4Q4 undefined # "added: missing quest union member (assigned =0 in code)"; never selected by the when rule
+# == D2QuestDataCallbacksStrc ==
+D2QuestDataCallbacksStrc.fpQuestStateHandler func # quest state handler table
+# == D2BitBufferStrc ==
+D2BitBufferStrc.pBuffer own_array len=nBitsInBuffer/8 as uint8_t # the bit buffer's bytes; buffers are 0x60 (QuestRecord.cpp:78) or 8 (PlayerIntro.cpp:146), nBitsInBuffer their size in bits
+# == D2QuestTimerStrc ==
+D2QuestTimerStrc.pfUpdate func # quest timer callback
+D2QuestTimerStrc.pQuest link # quest data owned by D2QuestControlStrc.pQuestData list (QUESTS.cpp:628-634)
+D2QuestTimerStrc.pNext link # list-owned chain: alloc QUESTS.cpp:628 / free QUESTS.cpp:305-308
+# == D2UnitQuestDataListStrc ==
+D2UnitQuestDataListStrc.pQuestData link # quest data owned by D2QuestControlStrc (QUESTS.cpp:159)
+D2UnitQuestDataListStrc.pNext link # list-owned chain: alloc QUESTS.cpp:158 / FreeQuestDataList QUESTS.cpp:135-139
+# == D2QuestDataA1Q4SubStrc ==
+D2QuestDataA1Q4SubStrc.pUnit unit # unit pointer
+# == D2QuestDataA2Q1Strc ==
+D2QuestDataA2Q1Strc.pRadamentRoom undefined # room set at kill A2Q1.cpp:432, cleared only on reset :597; room may be freed by DRLG meanwhile
+# == D2QuestDataA2Q3Strc ==
+D2QuestDataA2Q3Strc.pAltarRoom undefined # room saved A2Q3.cpp:598, lifetime not tied to quest data
+# == D2QuestDataA2Q4Strc ==
+D2QuestDataA2Q4Strc.pPortalSpawnRoom undefined # room saved A2Q4.cpp:715, never cleared
+# == D2QuestDataA2Q5Strc ==
+D2QuestDataA2Q5Strc.pSummonerRoom undefined # room saved A2Q5.cpp:377, cleared only on reset :444
+# == D2QuestDataA2Q6Strc ==
+D2QuestDataA2Q6Strc.pTyraelSpawnAnchor unit # NPC unit, A2Q7.cpp:96
+D2QuestDataA2Q6Strc.pDurielKillRoom undefined # room saved A2Q6.cpp:717, never cleared
+# == D2QuestDataA3Q0Strc ==
+D2QuestDataA3Q0Strc.pDrlgMap undefined # stored uncopied by InitHratliMapAi A3Q1.cpp:138 (no direct caller found), source owner unknown; never freed by the quest
+# == D2QuestDataA3Q6Strc ==
+D2QuestDataA3Q6Strc.pDrlgMap undefined # stored uncopied A3Q7.cpp:132, source owner unknown; handed off by TransferMapAI :143
+# == D2QuestDataA4Q1Strc ==
+D2QuestDataA4Q1Strc.pIzualUnit unit # unit pointer (A4Q1.cpp:453, A4Q2.cpp:80)
+# == D2QuestDataA4Q2Strc ==
+D2QuestDataA4Q2Strc.pPlayerUnit unit # unit pointer (A4Q2.cpp:393)
+D2QuestDataA4Q2Strc.pDiabloRoom undefined # room held in a byte pointer (A4Q2.cpp:870), never cleared
+# == D2QuestDataA5Q1Strc ==
+D2QuestDataA5Q1Strc.pPresetDrlgFile own # CopyMapAI A5Q1.cpp:665 / handed to Shenk by TransferMapAI :677, which nulls it (Preset.cpp:947)
+D2QuestDataA5Q1Strc.pShenkRoom undefined # room saved A5Q1.cpp:389, lifetime not tied to quest data
+# == D2QuestDataA5Q3Strc ==
+D2QuestDataA5Q3Strc.pDrlgMap undefined # filled by CopyMapAI A5Q3.cpp:1691 but read as D2DrlgFileStrc (pDS1File) at A5Q3.cpp:269: type conflict
+D2QuestDataA5Q3Strc.pAnyaRescuedDrlgMap own # CopyMapAI A5Q3.cpp:1715 / handed off by TransferMapAI :1302, which nulls it (Preset.cpp:947)
+# == D2QuestDataA5Q4Strc ==
+D2QuestDataA5Q4Strc.pRoomTarget undefined # room held in a byte pointer (A5Q4.cpp:545), lifetime not tied
+# == D2QuestDataA5Q6Strc ==
+D2QuestDataA5Q6Strc.pRoomTarget undefined # room held in a byte pointer (A5Q6.cpp:445), lifetime not tied
+# == D2UnitNodeStrc ==
+D2UnitNodeStrc.pUnit unit # node's unit, Targets.cpp:107
+D2UnitNodeStrc.pUnknown undefined # every caller passes nullptr (SUnitInactive.cpp:821,827, MissilesMode.cpp:4918); type has no known allocation
+D2UnitNodeStrc.pPrev link # table-owned chain: alloc Targets.cpp:101 / free Targets.cpp:130-140
+D2UnitNodeStrc.pNext link # table-owned chain back link, Targets.cpp:112
+# == D2GameNpcControlStrc ==
+D2GameNpcControlStrc.pNpc own # alloc+memset sunitproxy.cpp:462-463 / free sunitproxy.cpp:728
+# == D2GameNpcStrc ==
+D2GameNpcStrc.pInventory own # CreatePlayerInventory sunitproxy.cpp:506 / FreeInventory sunitproxy.cpp:671-672
+D2GameNpcStrc.pProxyInventories own # alloc SUNITNPC.cpp:1711 / free sunitproxy.cpp:663,1236
+D2GameNpcStrc.pHirelingSlots own_array len=69 # alloc sizeof(D2MercForHire)*0x45 SUNITNPC.cpp:238 / free sunitproxy.cpp:721
+D2GameNpcStrc.pProxyQueue own # alloc sunitproxy.cpp:113 / free sunitproxy.cpp:682,965
+D2GameNpcStrc.pPlayerInteractions own # alloc sunitproxy.cpp:1037 / free sunitproxy.cpp:704,997
+# == D2NpcTradeStateStrc ==
+D2NpcTradeStateStrc.pTradeList1 undefined # alloc sunitproxy.cpp:143 / free :713, but its count nTradeList1 is a signed int
+D2NpcTradeStateStrc.pTradeList2 undefined # freed sunitproxy.cpp:717, but its count nTradeList2 is a signed int
+# == D2NpcProxyInventoryStrc ==
+D2NpcProxyInventoryStrc.pInventory own # FreeInventory sunitproxy.cpp:657-660
+D2NpcProxyInventoryStrc.pNext link # list-owned chain: alloc SUNITNPC.cpp:1711 / free sunitproxy.cpp:663
+# == D2NpcPlayerInteractionStrc ==
+D2NpcPlayerInteractionStrc.pNext link # list-owned chain: alloc sunitproxy.cpp:1037 / free :704,997
+# == D2UnitPartyControl ==
+D2UnitPartyControl.pSub own # alloc Party.cpp:180 / free Party.cpp:135
+# == D2UnitPartyControlSub ==
+D2UnitPartyControlSub.pSub own # alloc Party.cpp:317 / free Party.cpp:131,220
+D2UnitPartyControlSub.pPrev link # list-owned chain: alloc Party.cpp:180 / free Party.cpp:127-135
+# == D2UnitPartyControlSubSub ==
+D2UnitPartyControlSubSub.pNext link # list-owned chain: alloc Party.cpp:317 / free Party.cpp:130-131
+# == D2PartyDataStrc ==
+D2PartyDataStrc.pPrev link # player-data party list: alloc SCmd.cpp:1289 / free Player.cpp:78-81
+# == D2TimerArgStrc ==
+D2TimerArgStrc.pTimerList undefined # node type D2ObjectTimerNodeStrc is defined only in Objects.cpp (not in the schema TU); alloc Objects.cpp:475 / free :486
+
+
+# == D2CombatEntryStrc ==
+D2CombatEntryStrc.field_0 backref # owning game, written on insert and never read (SUnitDmg.h:36, SUnitDmg.cpp AddCombat)
+D2CombatEntryStrc.pNext own # next entry of the unit's pCombat list: alloc and unlink with free in SUnitDmg.cpp:1575-1630 (FreeCombat)

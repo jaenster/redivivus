@@ -191,6 +191,9 @@ foreach(list D2_SOURCES D2_HEADERS)
     list(FILTER ${list} EXCLUDE REGEX "^${CMAKE_BINARY_DIR}/")
     # The 64-bit shims are their own target below, never part of the Redivivus module.
     list(FILTER ${list} EXCLUDE REGEX "^${D2_ROOT}/Redivivus/x64/")
+    # The replay serializer is linked only into the engine test (cmake/server-library.cmake),
+    # never into the game or the server library.
+    list(FILTER ${list} EXCLUDE REGEX "^${D2_ROOT}/Redivivus/Replay/")
     # D2Server (the 1.00 game-server host) is its own object library below, never part
     # of the game executable.
     list(FILTER ${list} EXCLUDE REGEX "^${D2_ROOT}/Source/D2Server/")

@@ -1,0 +1,125 @@
+// Redivivus' own code, not recovered from any Blizzard binary.
+//
+// The replay schema file (Redivivus/Replay/schema/game.schema): its parser. The format is
+// described at the top of that file.
+
+import { readFileSync } from "node:fs";
+
+export type LabelKind = "own" | "own_array" | "link" | "backref" | "unit" | "txt" | "func" | "infra" | "client" | "undefined";
+export const WALK_LABELS: LabelKind[] = ["own", "own_array", "link", "backref"];
+export const SKIP_LABELS: LabelKind[] = ["infra", "client", "undefined"];
+
+export type LenTerm = { const: number } | { field: string };
+export interface Len { cstr?: boolean; terms: LenTerm[]; div?: number }   // product of the terms, over div rounded up
+export interface Label { kind: LabelKind; len?: Len; as?: string; line: number; note: string }
+export interface Case { values: number[]; members: string[] }
+export interface When { owner: string; field: string; on: string; cases: Case[]; otherwise: "skip" | "raw"; line: number }
+export interface TxtTable { rec: string; name: string; base: string; count: string; line: number }
+export interface UnitKey { rec: string; type: string; guid: string }
+
+export interface Schema {
+  text: string;
+  includes: string[];
+  codeIncludes: string[];               // headers only the generated code includes (for the txt expressions)
+  defines: string[];
+  root: string;
+  labels: Map<string, Label>;          // "Rec.field"
+  whens: Map<string, When>;            // "Rec.field"
+  txt: TxtTable[];
+  unit?: UnitKey;
+  always: Set<string>;
+}
+
+export class SchemaError extends Error {}
+
+// A record name as the schema spells it: template arguments without spaces or struct/class/union
+// (TSLink<SGAMEDATA> for clang's TSLink<struct SGAMEDATA>).
+export const normName = (n: string) => n.replace(/<[^>]*>/g, m => m.replace(/\b(struct|class|union)\s+/g, "").replace(/\s+/g, ""));
+
+function parseLen(s: string, line: number): Len {
+  if (s === "cstr") return { cstr: true, terms: [] };
+  let div: number | undefined;
+  const dm = s.match(/^(.*)\/(0x[0-9a-fA-F]+|\d+)$/);
+  if (dm) { s = dm[1]; div = Number(dm[2]); if (!div) throw new SchemaError(`line ${line}: length divided by zero`); }
+  const terms = s.split("*").map(t => t.trim()).map(t => /^(0x[0-9a-fA-F]+|\d+)$/.test(t) ? { const: Number(t) } : { field: t });
+  for (const t of terms) if ("field" in t && !/^[A-Za-z_][\w.]*$/.test(t.field)) throw new SchemaError(`line ${line}: bad length term '${t.field}'`);
+  return div ? { terms, div } : { terms };
+}
+
+export function parseSchema(path: string): Schema {
+  const text = readFileSync(path, "utf8");
+  const s: Schema = { text, includes: [], codeIncludes: [], defines: [], root: "", labels: new Map(), whens: new Map(), txt: [], always: new Set() };
+  text.split("\n").forEach((raw, i) => {
+    const line = i + 1;
+    const hash = raw.indexOf("#");
+    const note = hash >= 0 ? raw.slice(hash + 1).trim() : "";
+    const body = normName((hash >= 0 ? raw.slice(0, hash) : raw).trim());
+    if (!body) return;
+    const words = body.split(/\s+/);
+    const dup = (m: Map<string, unknown>, k: string) => { if (m.has(k)) throw new SchemaError(`line ${line}: ${k} given twice`); };
+    switch (words[0]) {
+      case "include": s.includes.push(words[1].replace(/^"|"$/g, "")); return;
+      case "codeinclude": s.codeIncludes.push(words[1].replace(/^"|"$/g, "")); return;
+      case "define": s.defines.push(words[1]); return;
+      case "root": s.root = words[1]; return;
+      case "always": s.always.add(words[1]); return;
+      case "unit": {
+        const kv = Object.fromEntries(words.slice(2).map(w => w.split("=")));
+        if (!kv.type || !kv.guid) throw new SchemaError(`line ${line}: unit needs type= and guid=`);
+        s.unit = { rec: words[1], type: kv.type, guid: kv.guid };
+        return;
+      }
+      case "txt": {
+        const parts = body.slice(3).split("|").map(p => p.trim());
+        const [rec, name] = parts[0].split(/\s+/);
+        if (parts.length !== 3 || !rec || !name) throw new SchemaError(`line ${line}: txt <Rec> <name> | <base> | <count>`);
+        s.txt.push({ rec, name, base: parts[1], count: parts[2], line });
+        return;
+      }
+      case "when": {
+        // when Rec.field on <disc> v[,v]->member[+member] ... [else=skip|raw]
+        // when Rec.field always <member>[+<member>]
+        const key = words[1];
+        const dot = key.indexOf(".");
+        if (dot >= 0 && words[2] === "always" && words.length === 4) {
+          dup(s.whens, key);
+          s.whens.set(key, { owner: key.slice(0, dot), field: key.slice(dot + 1), on: "", cases: [{ values: [0], members: words[3].split("+") }], otherwise: "skip", line });
+          return;
+        }
+        if (dot < 0 || words[2] !== "on") throw new SchemaError(`line ${line}: when Rec.field on <field> v->member ... (or always <member>)`);
+        dup(s.whens, key);
+        const w: When = { owner: key.slice(0, dot), field: key.slice(dot + 1), on: words[3], cases: [], otherwise: "skip", line };
+        for (const c of words.slice(4)) {
+          if (c.startsWith("else=")) {
+            const v = c.slice(5);
+            if (v !== "skip" && v !== "raw") throw new SchemaError(`line ${line}: else=skip or else=raw`);
+            w.otherwise = v; continue;
+          }
+          const m = c.match(/^([-\w,]+)->([\w.+]+)$/);
+          if (!m) throw new SchemaError(`line ${line}: bad case '${c}'`);
+          w.cases.push({ values: m[1].split(",").map(Number), members: m[2].split("+") });
+        }
+        s.whens.set(key, w);
+        return;
+      }
+    }
+    // Rec.field <label> [len=...] [as <type>]
+    const key = words[0];
+    if (!/^[^.\s]+\.[^\s]+$/.test(key)) throw new SchemaError(`line ${line}: unknown line '${body}'`);
+    dup(s.labels, key);
+    const kind = words[1] as LabelKind;
+    const kinds: LabelKind[] = ["own", "own_array", "link", "backref", "unit", "txt", "func", "infra", "client", "undefined"];
+    if (!kinds.includes(kind)) throw new SchemaError(`line ${line}: unknown label '${words[1]}'`);
+    const L: Label = { kind, line, note };
+    for (let j = 2; j < words.length; j++) {
+      if (words[j].startsWith("len=")) L.len = parseLen(words[j].slice(4), line);
+      else if (words[j] === "as") L.as = words.slice(j + 1).join(" "), j = words.length;
+      else throw new SchemaError(`line ${line}: unexpected '${words[j]}'`);
+    }
+    if (kind === "own_array" && !L.len) throw new SchemaError(`line ${line}: own_array needs len=`);
+    if (!note && !SKIP_LABELS.includes(kind)) throw new SchemaError(`line ${line}: ${key} needs its evidence after '#'`);
+    s.labels.set(key, L);
+  });
+  if (!s.root) throw new SchemaError("no root");
+  return s;
+}

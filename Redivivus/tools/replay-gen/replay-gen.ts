@@ -1,0 +1,365 @@
+// Redivivus' own code, not recovered from any Blizzard binary.
+//
+// The replay schema generator. Reads clang's record layouts of the TU the schema names (for
+// i686 and x86_64 mingw) and the schema file, walks the state graph from the root through the
+// embedded records and the walked pointer labels, and writes the field tables the replay
+// serializer runs on (Redivivus/Replay/generated/ReplaySchema.gen.cpp). Every offset and size in
+// the output is offsetof/sizeof of a field name, so each compiler supplies its own.
+//
+// It refuses to write while a reachable pointer (data, code, or a pointer held in an integer
+// named like one) has no label, or a union holding pointers has no rule.
+//
+//   node --experimental-strip-types Redivivus/tools/replay-gen/replay-gen.ts [--check] [--todo]
+//        [--src <tree>] [--schema <file>] [--out <file>] [--clang <clang++>] [--sysroot-prefix <p>]
+//
+// --check  generates into memory and compares with the committed output: exit 0 when equal, 1 when
+//          not (or the schema is incomplete), 77 when clang or the mingw sysroot is missing.
+// --todo   lists every missing label and rule instead of failing on the first batch.
+
+import { existsSync, readFileSync, writeFileSync, mkdtempSync, mkdirSync } from "node:fs";
+import { join, dirname, resolve } from "node:path";
+import { tmpdir } from "node:os";
+import { fileURLToPath } from "node:url";
+import { buildModel, TARGETS, type Field, type Rec } from "./layout.ts";
+import { parseSchema, normName, SchemaError, WALK_LABELS, SKIP_LABELS, type Label, type Schema, type When } from "./schema.ts";
+
+const HERE = dirname(fileURLToPath(import.meta.url));
+const args = process.argv.slice(2);
+const opt = (k: string, d: string) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : d; };
+const SRC = resolve(opt("--src", join(HERE, "..", "..", "..")));
+const SCHEMA = resolve(opt("--schema", join(SRC, "Redivivus/Replay/schema/game.schema")));
+const OUT = resolve(opt("--out", join(SRC, "Redivivus/Replay/generated/ReplaySchema.gen.cpp")));
+const CLANG = opt("--clang", process.env.REPLAY_GEN_CLANG || "/opt/homebrew/opt/llvm/bin/clang++");
+const SYSROOT = opt("--sysroot-prefix", process.env.REPLAY_GEN_SYSROOT || "/opt/homebrew/Cellar/mingw-w64/13.0.0_2/toolchain-");
+const CHECK = args.includes("--check");
+const TODO = args.includes("--todo");
+const GENERATOR_VERSION = 1;
+
+function fail(msg: string, code = 1): never { process.stderr.write(`replay-gen: ${msg}\n`); process.exit(code); }
+
+if (!existsSync(CLANG)) fail(`no clang at ${CLANG} (set REPLAY_GEN_CLANG)`, CHECK ? 77 : 1);
+for (const t of TARGETS) if (!existsSync(SYSROOT + t)) fail(`no mingw sysroot at ${SYSROOT}${t} (set REPLAY_GEN_SYSROOT)`, CHECK ? 77 : 1);
+
+let S: Schema;
+try { S = parseSchema(SCHEMA); } catch (e) { if (e instanceof SchemaError) fail(`${SCHEMA}: ${e.message}`); throw e; }
+
+const work = mkdtempSync(join(tmpdir(), "replay-gen-"));
+const M = buildModel(S.includes, { clang: CLANG, sysrootPrefix: SYSROOT, src: SRC, workDir: work, defines: S.defines });
+for (const t of TARGETS) if (M.errs[t]) fail(`the schema's TU does not compile for ${t}:\n${M.errs[t]}`);
+const recs = M.recs;
+if (!recs.has(S.root)) fail(`root ${S.root} is not in the layout dump`);
+
+// ---------- the walk ----------
+const problems: string[] = [];
+const used = new Set<string>();     // labels and rules the walk looked at
+const reach: string[] = [];         // walked records, in index order
+const index = new Map<string, number>();
+const need = (n: string) => { if (!index.has(n)) { index.set(n, reach.length); reach.push(n); } return index.get(n)!; };
+
+const elem = (f: Field) => f.kind === "array" ? f.elemKind! : f.kind;
+const PTRNAME = /^(p[A-Z]|lp[A-Z]|pp[A-Z]|ptr[A-Z_])/;
+const intPtr = (f: Field) => elem(f) === "scalar" && PTRNAME.test(f.name.split(".").pop()!) && /int|long/.test(f.type) && !/\[/.test(f.type);
+
+// Whether a record holds a data or code pointer anywhere inside (embedded records included).
+const holdsPtrMemo = new Map<string, boolean>();
+function holdsPtr(n: string): boolean {
+  if (holdsPtrMemo.has(n)) return holdsPtrMemo.get(n)!;
+  holdsPtrMemo.set(n, false);
+  const R = recs.get(n);
+  let v = false;
+  for (const f of R ? R.fields : []) {
+    const k = elem(f);
+    if (k === "pointer" || k === "funcptr" || k === "vfptr" || intPtr(f)) v = true;
+    else if ((k === "struct" || k === "union" || f.kind === "base") && f.target && holdsPtr(f.target)) v = true;
+    if (v) break;
+  }
+  holdsPtrMemo.set(n, v);
+  return v;
+}
+
+function labelOf(rec: string, f: Field): Label | undefined {
+  const k = `${normName(rec)}.${f.name}`;
+  const L = S.labels.get(k);
+  if (L) used.add(k);
+  return L;
+}
+
+const isRecTarget = (f: Field) => !!f.target && recs.has(f.target);
+
+// A scalar field of rec named by a path through its embedded records (a.b.c).
+function scalarPath(rec: string, path: string): boolean {
+  const R = recs.get(rec);
+  if (!R) return false;
+  const direct = R.fields.find(g => g.name === path);
+  if (direct) return elem(direct) === "scalar" && direct.kind !== "array";
+  for (const g of R.fields) {
+    if ((g.kind === "struct" || g.kind === "union") && path.startsWith(g.name + ".") && g.target) return scalarPath(g.target, path.slice(g.name.length + 1));
+  }
+  return false;
+}
+
+need(S.root);
+for (let i = 0; i < reach.length; i++) {
+  const n = reach[i];
+  const R = recs.get(n)!;
+  for (const f of R.fields) {
+    const k = elem(f);
+    const where = `${normName(n)}.${f.name}`;
+    if (f.kind === "bitfield") { problems.push(`${where}: bitfield in a walked record (offsetof cannot name it)`); continue; }
+    if (f.kind === "vfptr") continue;
+    if (f.kind === "base" || k === "struct" || k === "union") {
+      if (!f.target || !recs.has(f.target)) { problems.push(`${where}: embedded record ${f.target} has no layout`); continue; }
+      if (/\((anonymous|unnamed)/.test(f.target)) { problems.push(`${where}: array of an unnamed record`); continue; }
+      const L = labelOf(n, f);
+      if (L && !SKIP_LABELS.includes(L.kind)) { problems.push(`${where}: an embedded record takes only a skip label`); continue; }
+      if (L) continue;
+      if (k === "union" && holdsPtr(f.target)) {
+        const w = S.whens.get(where);
+        if (!w) { problems.push(`${where}: union ${f.target} holds pointers and has no 'when' rule (or a skip label)`); continue; }
+        used.add(where);
+      }
+      need(f.target);
+      continue;
+    }
+    if (k === "pointer" || k === "funcptr" || intPtr(f)) {
+      const L = labelOf(n, f);
+      if (!L) { problems.push(`${where}: ${f.type}: no label`); continue; }
+      if (k === "funcptr" && !(L.kind === "func" || SKIP_LABELS.includes(L.kind))) problems.push(`${where}: a code pointer takes func or a skip label`);
+      if (intPtr(f) && !SKIP_LABELS.includes(L.kind)) problems.push(`${where}: a pointer held in an integer takes a skip label`);
+      if (k === "pointer" && WALK_LABELS.includes(L.kind)) {
+        if ((f.ptrDepth ?? 1) > 1) { problems.push(`${where}: pointer to pointer cannot be walked (label it unit/txt/skip)`); continue; }
+        if (L.as) {
+          if (!recs.has(L.as) && !/^(u?int(8|16|32|64)_t|char|unsigned char|signed char|short|unsigned short|int|unsigned int|float|double)$/.test(L.as))
+            problems.push(`${where}: 'as ${L.as}' is neither a record nor a fixed scalar`);
+          if (recs.has(L.as)) need(L.as);
+        } else if (isRecTarget(f)) need(f.target!);
+        else if (f.target === "void") problems.push(`${where}: void * walked needs 'as <type>'`);
+        if (L.kind === "own_array") for (const t of L.len!.terms) if ("field" in t && !scalarPath(n, t.field))
+          problems.push(`${where}: length field '${t.field}' is not a scalar field of ${n}`);
+      }
+      if (k === "pointer" && L.kind === "unit" && f.target !== S.unit?.rec) problems.push(`${where}: unit label on a pointer to ${f.target}`);
+      if (k === "pointer" && L.kind === "txt" && !S.txt.some(t => t.rec === f.target)) problems.push(`${where}: no txt table of ${f.target} in the schema`);
+      continue;
+    }
+    // A plain value: only a skip label (left out of the state, e.g. what names the game to the host).
+    const L = labelOf(n, f);
+    if (L && !SKIP_LABELS.includes(L.kind)) problems.push(`${where}: a value takes only a skip label`);
+  }
+}
+if (S.unit) need(S.unit.rec);
+// Union rules: the discriminator and the members exist.
+for (const [key, w] of S.whens) {
+  if (!used.has(key)) continue;
+  const owner = [...recs.keys()].find(k => normName(k) === w.owner)!;
+  const R = recs.get(owner)!;
+  const f = R.fields.find(g => g.name === w.field)!;
+  const U = recs.get(f.target!)!;
+  if (w.on && !scalarPath(owner, w.on)) problems.push(`${key}: discriminator '${w.on}' is not a scalar field of ${w.owner}`);
+  for (const c of w.cases) for (const m of c.members) if (!U.fields.some(g => g.name === m)) problems.push(`${key}: '${m}' is not a member of ${U.name}`);
+}
+if (problems.length) {
+  const list = TODO ? problems : problems.slice(0, 40);
+  fail(`the schema is incomplete (${problems.length}):\n  ` + list.join("\n  ") + (list.length < problems.length ? `\n  ... (--todo lists all)` : ""));
+}
+const unusedLabels = [...S.labels.keys(), ...S.whens.keys()].filter(k => !used.has(k));
+if (unusedLabels.length) process.stderr.write(`replay-gen: note: ${unusedLabels.length} labels name no walked field: ${unusedLabels.slice(0, 12).join(", ")}${unusedLabels.length > 12 ? ", ..." : ""}\n`);
+
+// ---------- emit ----------
+const cxx = (n: string) => n.replace(/^(struct|class|union)\s+/, "");
+const esc = (s: string) => s.replace(/\\/g, "\\\\").replace(/"/g, '\\"');
+function fnv(s: string): bigint {
+  let h = 0xcbf29ce484222325n;
+  for (const b of Buffer.from(s)) { h ^= BigInt(b); h = (h * 0x100000001b3n) & 0xffffffffffffffffn; }
+  return h;
+}
+const normSchema = S.text.split("\n").map(l => l.replace(/#.*$/, "").trim()).filter(Boolean).join("\n");
+
+const rules: { w: When; owner: string; text: string }[] = [];
+const out: string[] = [];
+const shape: string[] = [];
+const counts: Record<string, number> = {};
+const bump = (k: string) => { counts[k] = (counts[k] || 0) + 1; };
+
+out.push("// Generated by Redivivus/tools/replay-gen/replay-gen.ts from Redivivus/Replay/schema/game.schema.");
+out.push("// Do not edit: change the schema and regenerate (the replay_gen_check test fails when this is stale).");
+out.push("#include \"Redivivus/Replay/ReplaySchema.h\"");
+out.push("");
+for (const h of [...S.includes, ...S.codeIncludes]) out.push(`#include "${h}"`);
+out.push("");
+out.push("#include <stddef.h>");
+out.push("");
+out.push("#if defined(__clang__)");
+out.push("#pragma clang diagnostic ignored \"-Winvalid-offsetof\"");
+out.push("#elif defined(__GNUC__)");
+out.push("#pragma GCC diagnostic ignored \"-Winvalid-offsetof\"");
+out.push("#endif");
+out.push("");
+out.push("#define RP_OFF(T, m) ((uint32_t)offsetof(T, m))");
+out.push("#define RP_SIZE(T, m) ((uint32_t)sizeof(((T *)nullptr)->m))");
+out.push("");
+out.push("namespace Replay {");
+out.push("namespace {");
+out.push("");
+out.push("using F = FieldDesc;");
+out.push("constexpr FieldKind kScalar = FieldKind::Scalar, kPointer = FieldKind::Pointer, kFunc = FieldKind::Func,");
+out.push("    kStruct = FieldKind::Struct, kUnion = FieldKind::Union, kSkip = FieldKind::Skip;");
+out.push("");
+
+const labelCxx: Record<string, string> = {
+  own: "Label::Own", own_array: "Label::OwnArray", link: "Label::Link", backref: "Label::Backref", unit: "Label::Unit",
+  txt: "Label::Txt", func: "Label::Func", infra: "Label::Infra", client: "Label::Client", undefined: "Label::Undefined",
+};
+
+reach.forEach((n, ri) => {
+  const R = recs.get(n)!;
+  const T = `R${ri}`;
+  const rows: string[] = [];
+  for (const f of R.fields) {
+    const k = elem(f);
+    const count = f.kind === "array" ? f.count! : 1;
+    const dims = (f.dims || []).concat([0, 0, 0]).slice(0, 3);
+    if ((f.dims || []).length > 3) fail(`${n}.${f.name}: more than 3 dimensions`);
+    const name = esc(f.name);
+    const off = f.kind === "base" ? "0" : `RP_OFF(${T}, ${f.name})`;
+    const size = f.kind === "base" ? `(uint32_t)sizeof(${cxx(f.target!)})` : `RP_SIZE(${T}, ${f.name}) / ${count}`;
+    let kind = "kScalar", label = "Label::None", target = -1, tsize = "0", rule = -1, txt = -1, len = "{0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}";
+    if (f.kind === "base" && (f.off.i686 !== 0 || f.off.x86_64 !== 0)) fail(`${n}: base ${f.target} not at offset 0`);
+    if (f.kind === "vfptr") { kind = "kSkip"; label = "Label::Infra"; }
+    else if (f.kind === "base" || k === "struct" || k === "union") {
+      const L = S.labels.get(`${normName(n)}.${f.name}`);
+      if (L) { kind = "kSkip"; label = labelCxx[L.kind]; bump(L.kind); }
+      else {
+        kind = k === "union" ? "kUnion" : "kStruct";
+        target = index.get(f.target!)!;
+        const w = S.whens.get(`${normName(n)}.${f.name}`);
+        if (k === "union" && w) { rule = rules.length; rules.push({ w, owner: n, text: "" }); bump("when"); }
+        else if (k === "union" && holdsPtr(f.target!)) fail(`${n}.${f.name}: unreachable`);
+      }
+    } else if (!(k === "pointer" || k === "funcptr" || intPtr(f))) {
+      const L = S.labels.get(`${normName(n)}.${f.name}`);
+      if (L) { kind = "kSkip"; label = labelCxx[L.kind]; bump(L.kind); }
+    } else {
+      const L = S.labels.get(`${normName(n)}.${f.name}`)!;
+      label = labelCxx[L.kind];
+      bump(L.kind);
+      if (SKIP_LABELS.includes(L.kind)) kind = "kSkip";
+      else if (k === "funcptr") kind = "kFunc";
+      else {
+        kind = "kPointer";
+        const idx = "[0]".repeat(f.kind === "array" ? (f.dims || []).length : 0);
+        if (L.as) { tsize = `(uint32_t)sizeof(${cxx(L.as)})`; if (recs.has(L.as)) target = index.get(L.as)!; }
+        else if (WALK_LABELS.includes(L.kind) && isRecTarget(f)) { target = index.get(f.target!)!; tsize = `(uint32_t)sizeof(${cxx(f.target!)})`; }
+        else if (f.target !== "void" && (WALK_LABELS.includes(L.kind))) tsize = `(uint32_t)sizeof(*(((${T} *)nullptr)->${f.name}${idx}))`;
+        if (L.kind === "unit") target = index.get(S.unit!.rec)!;
+        if (L.kind === "txt") txt = S.txt.findIndex(t => t.rec === f.target);
+        if (L.len) {
+          const terms = L.len.terms.slice(0, 2).map(t => "field" in t ? `{1, (uint8_t)RP_SIZE(${T}, ${t.field}), RP_OFF(${T}, ${t.field})}` : `{0, 0, ${t.const}u}`);
+          if (L.len.terms.length > 2) fail(`${n}.${f.name}: at most two length terms`);
+          while (terms.length < 2) terms.push("{0, 0, 0}");
+          len = `{${L.len.terms.length}, ${L.len.cstr ? 1 : 0}, {${terms.join(", ")}}, ${L.len.div ?? 0}u}`;
+        }
+      }
+    }
+    rows.push(`    {"${name}", ${off}, ${size}, ${count}, {${dims.join(", ")}}, ${kind}, ${label}, ${target}, ${tsize}, ${rule}, ${txt}, ${len}},`);
+    shape.push(`${n}.${f.name}:${kind}:${label}:${target}:${count}`);
+  }
+  if (!rows.length) rows.push(`    {"<empty>", 0, 0, 0, {0, 0, 0}, kSkip, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},`);
+  out.push(`// ${ri}: ${n} (i686 ${R.size.i686}, x86_64 ${R.size.x86_64})`);
+  out.splice(out.length - 1, 0, `using R${ri} = ${cxx(n)};`);
+  out.push(`const F kFields${ri}[] = {`);
+  out.push(...rows);
+  out.push("};");
+  if (R.size.i686 !== undefined) {
+    out.push("#if defined(_WIN32) && defined(__i386__)");
+    out.push(`static_assert(sizeof(${T}) == ${R.size.i686}, "${esc(n)}: the i686 layout moved; regenerate the replay schema");`);
+    out.push("#endif");
+  }
+  out.push("");
+});
+
+rules.forEach((r, i) => {
+  const R = recs.get(r.owner)!;
+  const f = R.fields.find(g => g.name === r.w.field)!;
+  const U = recs.get(f.target!)!;
+  const cs = r.w.cases.flatMap(c => c.values.map(v => {
+    const ix = c.members.map(m => U.fields.findIndex(g => g.name === m)).sort((a, b) => a - b);
+    for (let j = 1; j < ix.length; j++) if (ix[j] !== ix[j - 1] + 1) fail(`${r.owner}.${r.w.field}: members ${c.members.join("+")} are not adjacent`);
+    return `{${v}, ${ix[0]}, ${ix[ix.length - 1]}}`;
+  }));
+  out.push(`const UnionCase kCases${i}[] = {${cs.join(", ")}};  // ${r.owner}.${r.w.field}`);
+});
+out.push("");
+out.push("const RecordDesc kRecords[] = {");
+reach.forEach((n, ri) => {
+  const R = recs.get(n)!;
+  const flags = [S.always.has(n) ? "kRecordAlways" : "", R.tag === "union" ? "kRecordUnion" : ""].filter(Boolean).join(" | ") || "0";
+  const nf = Math.max(1, R.fields.length);
+  out.push(`    {"${esc(n)}", (uint32_t)sizeof(${cxx(n)}), kFields${ri}, ${R.fields.length ? nf : 0}, (uint8_t)(${flags})},`);
+});
+out.push("};");
+out.push("");
+out.push("const UnionRule kRules[] = {");
+rules.forEach((r, i) => {
+  const T = `R${index.get(r.owner)}`;
+  out.push(`    {"${esc(r.w.on || "always")}", ${r.w.on ? `RP_OFF(${T}, ${r.w.on})` : "0"}, ${r.w.on ? `(uint8_t)RP_SIZE(${T}, ${r.w.on})` : "0"}, ${r.w.otherwise === "raw" ? 1 : 0}, kCases${i}, ${r.w.cases.reduce((a, c) => a + c.values.length, 0)}},`);
+});
+if (!rules.length) out.push("    {\"\", 0, 0, 0, nullptr, 0},");
+out.push("};");
+out.push("");
+out.push("const TxtTableDesc kTxt[] = {");
+for (const t of S.txt) out.push(`    {"${esc(t.name)}", "${esc(t.rec)}", (uint32_t)sizeof(${cxx(t.rec)})},`);
+if (!S.txt.length) out.push("    {\"\", \"\", 0},");
+out.push("};");
+out.push("");
+out.push("bool TxtRange(uint32_t nTable, const void ** ppBase, uint32_t * pnCount) {");
+out.push("    switch (nTable) {");
+S.txt.forEach((t, i) => {
+  out.push(`    case ${i}: {`);
+  out.push(`        const void * pBase = (const void *)(${t.base});`);
+  out.push(`        if (!pBase) return false;`);
+  out.push(`        *ppBase = pBase;`);
+  out.push(`        *pnCount = (uint32_t)(${t.count});`);
+  out.push(`        return true;`);
+  out.push(`    }`);
+});
+out.push("    default: return false;");
+out.push("    }");
+out.push("}");
+out.push("");
+out.push("void UnitKey(const void * pUnit, uint32_t * pnType, uint32_t * pnGuid) {");
+if (S.unit) {
+  out.push(`    const ${cxx(S.unit.rec)} * p = (const ${cxx(S.unit.rec)} *)pUnit;`);
+  out.push(`    *pnType = (uint32_t)p->${S.unit.type};`);
+  out.push(`    *pnGuid = (uint32_t)p->${S.unit.guid};`);
+} else out.push("    (void)pUnit; *pnType = 0; *pnGuid = 0;");
+out.push("}");
+out.push("");
+out.push("}  // namespace");
+out.push("");
+const hash = fnv(`v${GENERATOR_VERSION}\n${normSchema}\n${shape.join("\n")}`);
+out.push("const Schema & GeneratedSchema() {");
+out.push("    static const Schema s = {");
+out.push(`        kRecords, ${reach.length}, kRules, ${rules.length}, kTxt, ${S.txt.length}, ${index.get(S.root)}, ${S.unit ? index.get(S.unit.rec) : -1},`);
+out.push(`        0x${hash.toString(16).padStart(16, "0")}ull, TxtRange, UnitKey};`);
+out.push("    return s;");
+out.push("}");
+out.push("");
+out.push("}  // namespace Replay");
+out.push("");
+const text = out.join("\n");
+
+const summary = `${reach.length} records, ${reach.reduce((a, n) => a + recs.get(n)!.fields.length, 0)} fields, ${rules.length} union rules; labels: ` +
+  Object.entries(counts).sort().map(([k, v]) => `${k} ${v}`).join(", ");
+if (CHECK) {
+  const cur = existsSync(OUT) ? readFileSync(OUT, "utf8") : "";
+  if (cur !== text) {
+    const a = cur.split("\n"), b = text.split("\n");
+    let i = 0; while (i < a.length && i < b.length && a[i] === b[i]) i++;
+    fail(`${OUT} is stale: first difference at line ${i + 1}\n  committed: ${a[i] ?? "<end>"}\n  generated: ${b[i] ?? "<end>"}\nregenerate with: node --experimental-strip-types Redivivus/tools/replay-gen/replay-gen.ts`);
+  }
+  console.log(`replay-gen: ${OUT} is current (${summary})`);
+} else {
+  mkdirSync(dirname(OUT), { recursive: true });
+  writeFileSync(OUT, text);
+  console.log(`replay-gen: wrote ${OUT} (${summary})`);
+}
