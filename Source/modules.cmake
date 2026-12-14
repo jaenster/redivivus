@@ -188,7 +188,7 @@ set(D2_MODULE_D2Client_GENERATED ON)
 set(D2_MODULE_D2Client_DATA "Source/globals/D2Client.cpp")
 set(D2_MODULE_D2Client_UNIT_ORDER "original-address")
 set(D2_MODULE_D2Client_UNITS
-    Source/D2Client/BNGatewayAccess.cpp  # 0042e680 (outside the module's runs), 2 runs
+    Source/D2Client/BNGatewayAccess.cpp  # 0042e690 (outside the module's runs), 2 runs
     Source/D2Client/McpConnect.cpp  # 0044b1f0 (outside the module's runs), 1 run
     Source/D2Client/ClientModeInGame.cpp  # 0044b430, 5 runs
     Source/D2Client/Core/WINMAIN.cpp  # 0044b440, 1 run

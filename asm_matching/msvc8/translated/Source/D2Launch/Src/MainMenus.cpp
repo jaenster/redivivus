@@ -4273,6 +4273,14 @@ uint16_t * __fastcall CryptoByteSwap64Array(uint16_t * pwIn, int, uint16_t * pwO
     return pwOut;
 }
 
+}} // namespace D2Launch::MainMenus
+
+int32_t __stdcall BNGatewayAccess::NumGateways() {
+    /* 0x2e680  14  ?NumGateways@BNGatewayAccess@@QAGHXZ */ return nGatewayCount;
+}
+
+namespace D2Launch { namespace MainMenus {
+
 // 1.14d mac: 002c4086
 void __fastcall SetGlobalValue1(pfnUIMenuInstance pfnMenuInstance) {
     gpCurrentUIMenuInstance = pfnMenuInstance;

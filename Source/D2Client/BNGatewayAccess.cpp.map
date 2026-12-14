@@ -4,31 +4,6 @@
   "file": "Source/D2Client/BNGatewayAccess.cpp",
   "functions": [
     {
-      "name": "NumGateways",
-      "address": "0042e680",
-      "lines": [
-        {
-          "line": 1,
-          "address": "0042e680"
-        }
-      ],
-      "namespace": "BNGatewayAccess",
-      "calledFunctions": [
-        "NumGateways"
-      ],
-      "usedTypes": [
-        "BNGatewayAccess",
-        "int32_t"
-      ],
-      "dh": "379c3312",
-      "paramStorage": [
-        [
-          "pGatewayAccess",
-          "Stack[0x4]:4"
-        ]
-      ]
-    },
-    {
       "name": "CurGateway",
       "address": "0042e690",
       "lines": [

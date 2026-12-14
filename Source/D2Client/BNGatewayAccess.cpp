@@ -9,10 +9,6 @@
 // The class is exported whole, so the compiler also emits and exports its implicit copy
 // assignment, ??4BNGatewayAccess@@QAEAAV0@ABV0@@Z (00517e40), a nine-dword copy.
 
-int32_t __stdcall BNGatewayAccess::NumGateways() {
-    /* 0x2e680  14  ?NumGateways@BNGatewayAccess@@QAGHXZ */ return nGatewayCount;
-}
-
 int32_t __stdcall BNGatewayAccess::CurGateway() {
     /* 0x2e690  2  ?CurGateway@BNGatewayAccess@@QAGHXZ */ return nCurGatewayIdx;
 }
