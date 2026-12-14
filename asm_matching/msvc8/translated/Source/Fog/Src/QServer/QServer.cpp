@@ -930,7 +930,7 @@ void __stdcall SetHackMode(D2QServerStrc * pQServer, BOOL bUseQServerHack) {
 }
 
 // Sends to pQServerClient (EDX) through the NT or the 98 path unless it is closing. Nothing in 1.14d calls it.
-static BOOL SendToClient(D2QServerStrc * pQServer, D2QServerClientConnectionStrc * pQServerClient, char * pBytes, int nSize) {
+static inline BOOL SendToClient(D2QServerStrc * pQServer, D2QServerClientConnectionStrc * pQServerClient, char * pBytes, int nSize) {
     if (!pQServerClient || pQServerClient->bClosePending) {
       return 0;
     }
@@ -1170,13 +1170,7 @@ int __stdcall BroadcastToAllClients(D2QServerStrc * pQServer, char * pBytes, int
           break;
         }
 
-        if (!pQServerClient->bClosePending) {
-          if (pQServer->bUseNtLocalMode) {
-            QServer::QServerNT::SendToClientLocal(pQServer, pQServerClient, pBytes, nSize);
-          } else {
-            QServer::QServer98::SendToClientOnline(pQServer, pQServerClient, pBytes, nSize);
-          }
-        }
+        SendToClient(pQServer, pQServerClient, pBytes, nSize);
 
         pQServerClient = pQServerClient->pNextByToken;
       } while (pQServerClient);
@@ -1796,7 +1790,6 @@ void __fastcall QSrvProcessMsg(D2QServerStrc * pQServer, D2QServerClientConnecti
     }
 }
 
-static void * keep_006bf500 = (0 ? (SendToClient(*(D2QServerStrc * *)0, *(D2QServerClientConnectionStrc * *)0, *(char * *)0, *(int *)0), (void *)0) : (void *)0);
 static void * keep_006c0140 = (0 ? (SendToClientById(*(D2QServerStrc * *)0, *(int *)0, *(char * *)0, *(int *)0), (void *)0) : (void *)0);
 
 }} // namespace Fog::Src
