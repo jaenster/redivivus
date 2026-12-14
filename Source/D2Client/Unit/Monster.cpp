@@ -602,7 +602,7 @@ void __fastcall InitMonsterUnit(D2UnitStrc * pUnit, D2RoomStrc * pRoom, int32_t 
       return;
     }
 
-    D2MonStats2Txt* pMonStats2 = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2Inline(nClassId);
+    D2MonStats2Txt* pMonStats2 = D2Common::DATATBLS::MonsterTbls::MonStatsGetMonStats2(nClassId);
     if (!pMonStats2) {
       return;
     }
@@ -745,7 +745,7 @@ void __fastcall TransformToClassId(D2UnitStrc * pUnit, int32_t nClassId) {
       return;
     }
 
-    D2MonStats2Txt* pMonStats2Txt = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2Inline(nClassId);
+    D2MonStats2Txt* pMonStats2Txt = D2Common::DATATBLS::MonsterTbls::MonStatsGetMonStats2(nClassId);
     if (!pMonStats2Txt) {
       return;
     }

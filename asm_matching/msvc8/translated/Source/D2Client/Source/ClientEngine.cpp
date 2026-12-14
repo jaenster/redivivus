@@ -1112,7 +1112,7 @@ static void __stdcall sRoomFindSpawnPositionForMonster(D2RoomStrc * pRoom, int32
 // 1.14d mac: 001162c0
 void __fastcall SpawnMonstersAroundUnit(D2UnitStrc * pUnit, int32_t nMonsterClassId, int32_t nSpawnCount) {
     D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
-    D2MonStats2Txt* pMonStats2 = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2Inline(nMonsterClassId);
+    D2MonStats2Txt* pMonStats2 = D2Common::DATATBLS::MonsterTbls::MonStatsGetMonStats2(nMonsterClassId);
     if (!pMonStats2) {
       return;
     }

@@ -136,7 +136,7 @@ D2PalShiftEntryStrc * __fastcall FindPalShiftByToken(int32_t nToken) {
 
 // Remaps the blood-color entries in a monster's palette table to green if the monster uses local blood (MonStats2.byLocalBlood == 2). Copies the base 512-byte palette block to an offset within pPaletteData, then applies the PalShift_GreenBlood lookup table across 8 rows of 256 entries, replacing non-zero mapped indices. No-ops for monsters outside the valid MonStats/MonStatsEx range or without local blood.
 static void sApplyGreenBloodPalette(int32_t nMonsterId, uint8_t * pPaletteData) {
-    D2MonStats2Txt* pMonStats2Txt = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2Inline(nMonsterId);
+    D2MonStats2Txt* pMonStats2Txt = D2Common::DATATBLS::MonsterTbls::MonStatsGetMonStats2(nMonsterId);
     if (!pMonStats2Txt || pMonStats2Txt->byLocalBlood != 2) {
       return;
     }
