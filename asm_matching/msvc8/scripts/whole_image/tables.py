@@ -1,43 +1,13 @@
-"""The zlib notices and four audio identifiers that the tree does not define.
+"""Four audio identifiers that the tree does not define.
 
 No executable is read here. metadata.table_records checks the resulting
 definitions and their sizes against the target before they enter a link.
 """
 
-import re
 from uuid import UUID
-
-from build import REPO
-
-
-def zlib_notices():
-    """Build the zlib notices from the version and credits in this checkout."""
-    headers = REPO / "3rdparty/zlib"
-    version = re.search(rb'#define ZLIB_VERSION\s+"([^"]+)"', (headers / "zlib.h").read_bytes())[1]
-    line = next(
-        s
-        for s in (REPO / "Source/Storm/3rdparty/zlib/deflate.cpp").read_bytes().splitlines()
-        if s.startswith(b"// zlib ")
-    )
-    (release, credit) = line.removeprefix(b"// zlib ").removesuffix(b".").split(b" - Copyright (C) ")
-    if version != release:
-        raise ValueError("zlib version mismatch")
-    deflate = b" deflate " + version + b" Copyright " + credit + b" \0"
-    inflate = (
-        re.search(
-            rb'const char inflate_copyright\[\]\s*=\s*"([^"]+)";', (headers / "inftrees.c").read_bytes()
-        )[1]
-        + b"\0"
-    )
-    if b" " + version + b" " not in inflate:
-        raise ValueError("inflate copyright and version disagree")
-    yield "_deflate_copyright", 0x6D0238, deflate
-    yield "_deflate_release", 0x6D02F8, version + b"\0"
-    yield "_inflate_copyright", 0x6D3878, inflate
 
 
 def adjacent():
-    yield from zlib_notices()
     yield from audio_ids()
 
 

@@ -344,8 +344,8 @@ Each row is a candidate for a later change to the tree.
 | Six widget destructors | [widgets.py](widgets.py) compiles them as members of a genuine virtual base and renames the results. | The widget classes as real C++ classes with virtual destructors and compiler-made tables, in place of the hand-written table arrays. |
 | The crashy units | [crashy.py](crashy.py) rebuilds five units with one shared lock class, reordered lookups and inline helpers that fix the unwind table order. | The lock constructor and destructor at `00401a40` and `00401a60` as members of one class. The reordering and helpers could move as they are. |
 | One type descriptor of the crash reporter | [report.cpp](report.cpp) compiles a class named `crashy::Report`, the name in the original's record. The tree's class is `Fog::_3rdparty::crashy::Report`. | The class under its original name. |
-| Data with no definition in the tree | [tables.py](tables.py) (the three zlib notices), [records.py](records.py) (ATL parser constants, crash report labels), [metadata.py](metadata.py) and [types.cpp](types.cpp) (type records for classes whose names or virtual tables are separate in the sources), and the repeated language name table in [initialized.py](initialized.py). | Definitions beside their neighbors, as was done for the Warden block and the game tables. The language table needs the original's division into source files, [as described below](#data-and-debug-information). |
-| Names and owners | [renames.tsv](renames.tsv) for 104 symbols, [owners.tsv](owners.tsv) for 32 global fragments, [sdk-guids.tsv](sdk-guids.tsv) for 84 SDK identifiers and [placements.tsv](placements.tsv) for the 61 definitions that are newer than the data audit or that it lists at another address. | The current names and addresses in the evidence tables. |
+| Data with no definition in the tree | [records.py](records.py) (ATL parser constants, crash report labels), [metadata.py](metadata.py) and [types.cpp](types.cpp) (type records for classes whose names or virtual tables are separate in the sources), and the repeated language name table in [initialized.py](initialized.py). | Definitions beside their neighbors, as was done for the Warden block and the game tables. The language table needs the original's division into source files, [as described below](#data-and-debug-information). |
+| Names and owners | [renames.tsv](renames.tsv) for 104 symbols, [owners.tsv](owners.tsv) for 32 global fragments, [sdk-guids.tsv](sdk-guids.tsv) for 84 SDK identifiers and [placements.tsv](placements.tsv) for the 64 definitions that are newer than the data audit or that it lists at another address. | The current names and addresses in the evidence tables. |
 | Link order and addresses of functions, data and zero-filled storage | The function and data maps, applied with `/ORDER` and section names by [layout.py](layout.py), [coff.py](coff.py), [initialized.py](initialized.py), [zerofill.py](zerofill.py), [constants.py](constants.py), [exception_order.py](exception_order.py) and [import_order.py](import_order.py). The ordinary module-order link in `native/` has 7.8% of the file's positions. | The original's object and library order. The record cannot fully identify it. |
 | Icons, version record, manifest and export names | The 1.14c update through [release_interface.py](release_interface.py). | A resource script, manifest and export list in the tree. The icon images are Blizzard's and stay outside. |
 
@@ -818,16 +818,13 @@ Each comes from an installed SDK object and must match in all 16 bytes.
 [records.py](records.py) compiles ATL metadata and reconstructs the
 second compression library notice.
 
-[tables.py](tables.py) writes the three zlib notices from the version
-and credits in this checkout. The image holds the read-only sections of
-`deflate.c` and `inftrees.c` whole: the deflate notice at `006d0238`,
-its configuration table 0x48 bytes on and the version string 0xc0 bytes
-on, which are their offsets in the C object. The tree's C++ units have
-the tables and no notices, so the layout keeps the tree's tables and adds
-the notices. [historical_zlib.py](historical_zlib.py) then requires each
-notice to be the bytes that VC8 emits for the zlib 1.2.8 C release.
-The same script writes four XACT identifiers, which belong to a vendor
-library.
+The zlib units define the three zlib notices as the C release does: the
+deflate notice at `006d0238`, the version string at `006d02f8` after the
+configuration table, and the inflate notice at `006d3878`. No code reads
+them. [historical_zlib.py](historical_zlib.py) requires each to be the
+bytes that VC8 emits for the zlib 1.2.8 C release.
+[tables.py](tables.py) writes four XACT identifiers, which belong to a
+vendor library.
 
 The language name table is fifteen string pointers that end with
 "Unknown" and "14". The image has 308 copies in `.data`. VC8 keeps a

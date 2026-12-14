@@ -16,7 +16,6 @@ import coff
 import compare
 import contributions
 import dcl_archive
-import tables
 
 
 def sources(archive, folder):
@@ -241,24 +240,30 @@ def bind(unit, old, new, pairs):
 
 NOTICES = {
     "deflate": {
-        "_deflate_copyright": "_deflate_copyright",
-        "?my_version@?1??deflateInit2_@@9@9": "_deflate_release",
+        "_deflate_copyright": "?deflate_copyright@deflate@zlib@_3rdparty@Storm@@3QBDB",
+        "?my_version@?1??deflateInit2_@@9@9": "?my_version@deflate@zlib@_3rdparty@Storm@@3QBDB",
     },
-    "inftrees": {"_inflate_copyright": "_inflate_copyright"},
+    "inftrees": {"_inflate_copyright": "?inflate_copyright@inftrees@zlib@_3rdparty@Storm@@3QBDB"},
 }
 
 
+def notice(obj, symbol):
+    ((value, s),) = [
+        (v, s) for i, v, s, _, _, aux in obj.symbols() if not aux and s > 0 and obj.name(i) == symbol
+    ]
+    start = obj.uint(obj.headers[s - 1] + 20) + value
+    return bytes(obj.data[start : obj.data.index(0, start) + 1])
+
+
 def notices(unit, new):
-    """Require the linked notices, which tables.py writes, to be what the C compile emits."""
-    written = {key: blob for key, _, blob in tables.zlib_notices()}
-    for symbol, key in NOTICES.get(unit, {}).items():
-        ((value, s),) = [
-            (v, s) for i, v, s, _, _, aux in new.symbols() if not aux and s > 0 and new.name(i) == symbol
-        ]
-        start = new.uint(new.headers[s - 1] + 20) + value
-        if bytes(new.data[start : start + len(written[key])]) != written[key]:
+    """Require the tree's notices to be what the C compile emits."""
+    if unit not in NOTICES:
+        return 0
+    tree = coff.Object((build.CACHE / "obj" / ("Source/Storm/3rdparty/zlib/" + unit + ".obj")).read_bytes())
+    for symbol, key in NOTICES[unit].items():
+        if notice(new, symbol) != notice(tree, key):
             raise ValueError(f"The C compile disagrees with the notice {key}")
-    return len(NOTICES.get(unit, {}))
+    return len(NOTICES[unit])
 
 
 def replace(args, dest, inputs):

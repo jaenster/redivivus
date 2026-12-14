@@ -1,4 +1,7 @@
 unit	symbol	address	size
+Source/Storm/3rdparty/zlib/deflate	?deflate_copyright@deflate@zlib@_3rdparty@Storm@@3QBDB	006d0238	68
+Source/Storm/3rdparty/zlib/deflate	?my_version@deflate@zlib@_3rdparty@Storm@@3QBDB	006d02f8	6
+Source/Storm/3rdparty/zlib/inftrees	?inflate_copyright@inftrees@zlib@_3rdparty@Storm@@3QBDB	006d3878	47
 Source/D2Client/Game/Env	?gaWeatherLightTintData@?1??sGetLightingTint@Weather@Draw@D2Client@@YGXHPAE0@Z@4PAEA	006d6e40	8
 Source/D2Client/Warden/WardenClient	_gaWardenModuleLoadData	006d74b0	4786
 Source/D2Client/Warden/WardenClient	?gWardenProducts_006d8788@@3UD2WardenProductTableStrc@@A	006d8788	1412
