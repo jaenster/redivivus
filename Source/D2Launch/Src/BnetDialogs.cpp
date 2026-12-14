@@ -125,6 +125,19 @@ int __stdcall EditboxCallbackMainMenuShowDisconnectMessage(void * pUnknown) {
     return 1;
 }
 
+} // namespace D2Launch::MainMenus
+
+namespace D2Launch {
+
+BOOL __stdcall UIMenuMainMenuAgainThunk(D2ControlStrc * pControl) {
+    MainMenus::UIMenuMainMenuAgain();
+    return 1;
+}
+
+} // namespace D2Launch
+
+namespace D2Launch::MainMenus {
+
 // 1.14d mac: 002bb344
 int __stdcall BnetConnectionPollCallback(int nFrameIndex) {
     BnetConnectionProgress();

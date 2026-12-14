@@ -40,9 +40,4 @@ void StrstrThunk(char * szText1, char * szText2) {
     strstr(szText1, szText2);
 }
 
-BOOL __stdcall UIMenuMainMenuAgainThunk(D2ControlStrc * pControl) {
-    MainMenus::UIMenuMainMenuAgain();
-    return 1;
-}
-
 } // namespace D2Launch

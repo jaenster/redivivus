@@ -161,6 +161,31 @@
       ]
     },
     {
+      "name": "UIMenuMainMenuAgainThunk",
+      "address": "004370b0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004370b0"
+        }
+      ],
+      "namespace": "D2Launch",
+      "calledFunctions": [
+        "UIMenuMainMenuAgainThunk",
+        "UIMenuMainMenuAgain"
+      ],
+      "usedTypes": [
+        "D2ControlStrc"
+      ],
+      "dh": "7ab556ec",
+      "paramStorage": [
+        [
+          "pControl",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
       "name": "BnetConnectionPollCallback",
       "address": "004374f0",
       "lines": [
