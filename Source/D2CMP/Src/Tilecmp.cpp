@@ -551,13 +551,12 @@ static void __stdcall sSerializeTileSet(D2TileCmpTileSetStrc * pSrcTileSet, D2Ti
 }
 
 // @sourcefile .\SRC\Tilecmp.cpp
-// @note ESI nErrLine is not a real input (ESI is only saved, then overwritten at 00609df0). It stays because the halt tail at 00609d71 is reached at several stack depths (0x224/0x22d/0x239/0x247); without it the decompiler reads the 0x239 line as unaff_ESI.
-static uint32_t __stdcall sExportCacheToBuffer(D2TileCmpTileSetListStrc * pTileSetList, D2TileLibraryHeaderStrc * * ppOutBuffer, DWORD nErrLine) {
+// Nothing in 1.14d calls it: an external function, kept by the /OPT:NOREF link (RET 8, two stack arguments).
+uint32_t __stdcall sExportCacheToBuffer(D2TileCmpTileSetListStrc * pTileSetList, D2TileLibraryHeaderStrc * * ppOutBuffer) {
     D2TileLibraryEntryStrc* pSerialTileSetArray;
     size_t nTileSetArrayBytes;
     D2TileCmpTileSetStrc* pCurTileSetChain;
     int nSerializedTileSets;
-    DWORD nSerialOffset;
     if (!pTileSetList) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x224);
       exit(-1);
@@ -585,7 +584,6 @@ static uint32_t __stdcall sExportCacheToBuffer(D2TileCmpTileSetListStrc * pTileS
         pExportHeader->nTiles = pTileSetList->nTileSetCount;
         pSerialTileSetArray = (D2TileLibraryEntryStrc*)D2_ALLOC_AT(nTileSetArrayBytes, ".\\SRC\\Tilecmp.cpp", 0x238);
         pExportHeader->pTiles = pSerialTileSetArray;
-        nSerialOffset = nErrLine;
         if (!pSerialTileSetArray) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x239);
           exit(-1);
@@ -1148,6 +1146,5 @@ void __stdcall ShallowCopyZeroPointers(D2TileLibraryHeaderStrc * pSrcDt1, void *
 }
 
 static void * keep_00609bf0 = (0 ? (MoveNodeToSubTile(*(D2GroundSubTileStrc * *)0, *(D2TileCmpTileNodeStrc * *)0), (void *)0) : (void *)0);
-static void * keep_00609d60 = (0 ? (sExportCacheToBuffer(*(D2TileCmpTileSetListStrc * *)0, *(D2TileLibraryHeaderStrc * * *)0, *(DWORD *)0), (void *)0) : (void *)0);
 
 } // namespace D2CMP::SRC::Tilecmp
