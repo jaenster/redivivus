@@ -63,17 +63,9 @@ static inline uint32_t ITEM_CheckItemDataFlagInline(D2UnitStrc * pItem, eD2ItemF
     return 0;
 }
 
-static inline D2ItemStatCostTxt * TXT_ItemStatCost_GetLineInline(eD2UnitStat eUnitStat) {
-    if ((int)eUnitStat >= 0 && (int)eUnitStat < sgptDataTable->nTxtItemStatCostSize) {
-      return sgptDataTable->pTxtItemStatCost + eUnitStat;
-    }
-
-    return nullptr;
-}
-
-// Two more stat-cost line getters that DeserializeFromBitBuffer (0062cbe0) expands, each with
-// its own bounds-test order (the asm tells the three apart). The reader halts, so VC8 refuses a
-// plain inline there.
+// Two stat-cost line getters besides ItemStatCostGetLine that DeserializeFromBitBuffer (0062cbe0)
+// expands, each with its own bounds-test order (the asm tells the three apart). The reader halts,
+// so VC8 refuses a plain inline there.
 static D2_FORCEINLINE D2ItemStatCostTxt * ITEMS_GetStatCostRecordInline(eD2UnitStat eUnitStat) {
     if ((int)eUnitStat < sgptDataTable->nTxtItemStatCostSize && (int)eUnitStat >= 0) {
       return sgptDataTable->pTxtItemStatCost + eUnitStat;

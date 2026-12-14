@@ -2084,7 +2084,7 @@ uint32_t __fastcall AddTimedStat(uint32_t nType, D2UnitStrc * pUnit, D2UnitStrc 
     if (!pProperty) {
       return 0;
     }
-    if (!Items::TXT_ItemStatCost_GetLineInline((eD2UnitStat)(int16_t)nStatCode)) {
+    if (!DATATBLS::ItemStats::ItemStatCostGetLine((eD2UnitStat)(int16_t)nStatCode)) {
       return 0;
     }
 

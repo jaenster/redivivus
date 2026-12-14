@@ -439,7 +439,7 @@ void __fastcall PlayerSendStateListToClient(D2UnitStrc * pUnit, D2ClientStrc * p
               const int nStatId = (uint32_t)aStats[j].uKey.sKey >> 16;
               const uint16_t nLayer = aStats[j].uKey.sKey.wSubIndex;
               int nValue = aStats[j].nStatValue;
-              D2ItemStatCostTxt* pItemStatCost = D2Common::ITEMS::Items::TXT_ItemStatCost_GetLineInline(nStatId);
+              D2ItemStatCostTxt* pItemStatCost = D2Common::DATATBLS::ItemStats::ItemStatCostGetLine(nStatId);
               if (pItemStatCost && pItemStatCost->sendBits > 0) {
                 if (pItemStatCost->sendBits < 32) {
                   if (pItemStatCost->aItemStatFlags[0] & Fog::BitBuffer::gadwBitMasks[1]) {
@@ -512,7 +512,7 @@ void __fastcall PlayerSendStateDeltaToClient(D2UnitStrc * pUnit, D2ClientStrc * 
                   const int nStatId = (uint32_t)aStats[j].uKey.sKey >> 16;
                   const uint16_t nLayer = aStats[j].uKey.sKey.wSubIndex;
                   int nValue = aStats[j].nStatValue;
-                  D2ItemStatCostTxt* pItemStatCost = D2Common::ITEMS::Items::TXT_ItemStatCost_GetLineInline(nStatId);
+                  D2ItemStatCostTxt* pItemStatCost = D2Common::DATATBLS::ItemStats::ItemStatCostGetLine(nStatId);
                   if (pItemStatCost && pItemStatCost->sendBits > 0) {
                     if (pItemStatCost->sendBits < 32) {
                       if (pItemStatCost->aItemStatFlags[0] & Fog::BitBuffer::gadwBitMasks[1]) {

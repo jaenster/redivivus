@@ -1153,7 +1153,7 @@ void __fastcall AddStatCostsToPrices(D2UnitStrc * pItem, int * pnSellPrice, int 
         continue;
       }
 
-      pStatCostTxt = TXT_ItemStatCost_GetLineInline(eUnitStat);
+      pStatCostTxt = DATATBLS::ItemStats::ItemStatCostGetLine(eUnitStat);
       if (!pStatCostTxt) {
         continue;
       }
@@ -2411,7 +2411,7 @@ static int __stdcall sDeserializeItemHeader(int32_t bIsOnGround, uint32_t nFileV
       }
 
       if (pItemsTxt->bQuest && pItemsTxt->bQuestDiffCheck) {
-        D2ItemStatCostTxt* pStatCostTxt = TXT_ItemStatCost_GetLineInline(UNITSTAT_questitemdifficulty);
+        D2ItemStatCostTxt* pStatCostTxt = DATATBLS::ItemStats::ItemStatCostGetLine(UNITSTAT_questitemdifficulty);
         if (!pStatCostTxt) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1607);
           exit(-1);
@@ -2642,7 +2642,7 @@ static void __stdcall SerializeSimpleItem(D2UnitStrc * pItem, D2BitBufferStrc * 
     }
 
     if (pItemsTxt->bQuest && pItemsTxt->bQuestDiffCheck) {
-      D2ItemStatCostTxt* pStatCostTxt = TXT_ItemStatCost_GetLineInline(UNITSTAT_questitemdifficulty);
+      D2ItemStatCostTxt* pStatCostTxt = DATATBLS::ItemStats::ItemStatCostGetLine(UNITSTAT_questitemdifficulty);
       if (!pStatCostTxt) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1c7a);
         exit(-1);

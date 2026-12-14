@@ -347,7 +347,7 @@ BOOL __fastcall SaveStats(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint8_t * * p
           int nStatId = (uint32_t)aStats[i].uKey.nPackedStatId >> 16;
           uint16_t nLayer = aStats[i].uKey.sKey.wSubIndex;
           int nValue = aStats[i].nStatValue;
-          D2ItemStatCostTxt* pStatCostTxt = D2Common::ITEMS::Items::TXT_ItemStatCost_GetLineInline((eD2UnitStat)nStatId);
+          D2ItemStatCostTxt* pStatCostTxt = D2Common::DATATBLS::ItemStats::ItemStatCostGetLine((eD2UnitStat)nStatId);
           if (pStatCostTxt && (uint8_t)pStatCostTxt->csvbits > 0) {
             if ((uint8_t)pStatCostTxt->csvbits < 32) {
               if (pStatCostTxt->aItemStatFlags[1] & Fog::BitBuffer::gadwBitMasks[5]) {
@@ -908,7 +908,7 @@ int __fastcall ReadStatsLong(::SGAMEDATA * pGame, D2UnitStrc * pUnit, short * * 
     D2BitBufferStrc bitBuf;
     Fog::BitBuffer::InitBitBuffer(&bitBuf, pData, (uint32_t)((uint8_t*)pEndBuf - pData));
     for (eD2UnitStat eUnitStat = (eD2UnitStat)Fog::BitBuffer::ReadUnsigned(&bitBuf, 9); (int)eUnitStat < 0x1ff; eUnitStat = (eD2UnitStat)Fog::BitBuffer::ReadUnsigned(&bitBuf, 9)) {
-      D2ItemStatCostTxt* pStatCostTxt = D2Common::ITEMS::Items::TXT_ItemStatCost_GetLineInline(eUnitStat);
+      D2ItemStatCostTxt* pStatCostTxt = D2Common::DATATBLS::ItemStats::ItemStatCostGetLine(eUnitStat);
       if (!pStatCostTxt || (uint8_t)pStatCostTxt->csvbits <= 0) {
         return 0x12;
       }

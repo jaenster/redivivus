@@ -792,7 +792,7 @@ BOOL __fastcall ItemApplyConsumableEffects(::SGAMEDATA * pGame, D2UnitStrc * pUn
         break;
       }
 
-      D2ItemStatCostTxt* pStatCost = D2Common::ITEMS::Items::TXT_ItemStatCost_GetLineInline((eD2UnitStat)nStat);
+      D2ItemStatCostTxt* pStatCost = D2Common::DATATBLS::ItemStats::ItemStatCostGetLine((eD2UnitStat)nStat);
       if (!pStatCost) {
         continue;
       }
@@ -937,7 +937,7 @@ BOOL __fastcall ItemApplyConsumableEffectsSimple(::SGAMEDATA * pGame, D2UnitStrc
         break;
       }
 
-      D2ItemStatCostTxt* pStatCost = D2Common::ITEMS::Items::TXT_ItemStatCost_GetLineInline((eD2UnitStat)nStat);
+      D2ItemStatCostTxt* pStatCost = D2Common::DATATBLS::ItemStats::ItemStatCostGetLine((eD2UnitStat)nStat);
       if (!pStatCost) {
         continue;
       }

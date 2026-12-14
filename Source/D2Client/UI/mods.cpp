@@ -987,7 +987,7 @@ BOOL __stdcall CalcStatGroupMinMax(D2UnitStrc * pUnit, D2StatListExStrc * pStatL
     }
 
     for (int32_t nStatId = D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize - 1; nStatId >= 0; --nStatId) {
-      D2ItemStatCostTxt* pStatCostEntry = D2Common::ITEMS::Items::TXT_ItemStatCost_GetLineInline((eD2UnitStat)nStatId);
+      D2ItemStatCostTxt* pStatCostEntry = D2Common::DATATBLS::ItemStats::ItemStatCostGetLine((eD2UnitStat)nStatId);
       if (!pStatCostEntry) {
         return 0;
       }
