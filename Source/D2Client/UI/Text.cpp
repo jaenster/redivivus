@@ -2362,7 +2362,7 @@ D2_INLINE void __stdcall FreeTextBox(D2TextBoxStrc * pTextBox) {
     D2_FREE_AT(pTextBox, ".\\UI\\text.cpp", 0x68e);
 }
 
-static D2_FORCEINLINE void __stdcall TEXT_FreeTextBoxInline(D2TextBoxStrc * pTextBox) {
+static inline void __stdcall TEXT_FreeTextBoxInline(D2TextBoxStrc * pTextBox) {
     if (!pTextBox) {
       return;
     }
@@ -6230,7 +6230,7 @@ void __stdcall CloseMessageUI() {
 // codegen-chosen: one UTF-16 unit stored through a constructor, which makes the reader loop unroll as the original's does
 struct TextLineCharStrc {
     uint16_t wChar;
-    D2_FORCEINLINE TextLineCharStrc(uint16_t wValue) : wChar(wValue) {}
+    inline TextLineCharStrc(uint16_t wValue) : wChar(wValue) {}
 };
 
 // codegen-chosen: the line reader is a forced-inline helper the original expands at both call sites
