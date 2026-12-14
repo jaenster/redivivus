@@ -146,7 +146,7 @@ static void AppendNodeToFreeTail(D3DFloorCacheStrc * pCache, D3DFloorCacheNodeSt
     pCache->pFreeTail = pNode;
 }
 
-// Expanded inline by its callers; 1.14d also keeps an unreferenced out-of-line copy (keep_ below).
+// Expanded inline by its callers; 1.14d also keeps an unreferenced out-of-line copy.
 static inline D3DFloorCacheNodeStrc* PopFreeHeadInline(D3DFloorCacheStrc * pCache) {
     D3DFloorCacheNodeStrc* pNode = pCache->pFreeHead;
     if (!pNode) {
@@ -550,6 +550,5 @@ void __fastcall PlayBinkVideo(char * szVideoPath, int nAudioMode, fnBinkFrameCal
     gpBinkVideoD3D = 0;
 }
 
-static void * keep_006bb1c0 = (0 ? (PopFreeHeadInline(*(D3DFloorCacheStrc * *)0), (void *)0) : (void *)0);
 static void * keep_006bb170 = (0 ? (AppendNodeToFreeTail(*(D3DFloorCacheStrc * *)0, *(D3DFloorCacheNodeStrc * *)0), (void *)0) : (void *)0);
 } // namespace D2Direct3D::d3dFloorCache
