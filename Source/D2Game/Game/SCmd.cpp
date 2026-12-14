@@ -2244,14 +2244,6 @@ void __thiscall WriteBooleanToBitBuffer(void * pThis, int32_t nBoolValue) {
     Fog::BitBuffer::WriteValueToBitBuffer((D2BitBufferStrc*)pThis, (uint32_t)(nBoolValue != 0), 1);
 }
 
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_10(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlagsEx >> 10 & 1;
-}
-
 // The unit's id, or -1 without a unit, as the original's header getter returns it.
 // codegen-chosen: inline null-guarded id read
 static inline int32_t UnitIdOrMinusOne(D2UnitStrc * p) {
@@ -2391,7 +2383,7 @@ void __fastcall SendAddMonster(D2ClientStrc * pClient, D2UnitStrc * pUnit) {
       }
     }
 
-    if (FlagBit_D2UnitStrc_eUnitFlagsEx_10(pUnit) && pUnit->eOwnerType == UNIT_PLAYER) {
+    if (D2Common::Units::CheckFlagWithMask(pUnit, UNITFLAGEX_STOREOWNERINFO) && pUnit->eOwnerType == UNIT_PLAYER) {
       Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, 1, 1);
       Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, pUnit->nOwnerGUID & 0x8fffffff, 31);
     } else {
