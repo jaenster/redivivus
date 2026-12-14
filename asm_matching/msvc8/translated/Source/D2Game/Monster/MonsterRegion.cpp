@@ -181,7 +181,7 @@ D2MonsterRegionStrc * __fastcall ReturnMonsterRegionEntryForLevel(D2MonsterRegio
 D2MonsterRegionFieldStrc * __fastcall InitSpawnCount(D2MonsterRegionStrc * * ppMonsterRegion, D2RoomStrc * pRoom, D2UnitStrc * pUnit) {
     int32_t nClassId = D2Common::Units::GetClassIdInline(pUnit);
     int nMonStatId = (int)(short int)nClassId;
-    switch (D2Common::DATATBLS::MonsterTbls::ValidateClassIdInline(nMonStatId)) {
+    switch (D2Common::DATATBLS::MonsterTbls::CheckClassId(nMonStatId)) {
       case 0xc3:
       case 0xc4:
       case 0x126:
