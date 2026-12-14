@@ -6475,26 +6475,15 @@ void __fastcall InitShadowMaster(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiPa
 
     D2Common::Skills::SelectSkillLeft(pUnit, SKILL_Attack, -1);
     D2Common::Skills::SelectSkillRight(pUnit, 0, -1);
-    int nAiParam = 0x0;
-    uint32_t nClassId = D2Common::Units::GetClassId(pOwner);
-    int32_t nClassSkillCount = D2Common::Skills::AmountOfSkillsByClassId(nClassId);
-    if (nClassSkillCount <= 0) {
-      return;
-    }
-
-    do {
+    for (int nAiParam = 0; nAiParam < D2Common::Skills::AmountOfSkillsByClassId(D2Common::Units::GetClassId(pOwner)); nAiParam++) {
       eSkill = D2Common::Skills::GetClassSkillByIndex(D2Common::Units::GetClassId(pOwner), nAiParam);
       bCanSummonSkill = CanSummonPetType(pGame, pOwner, pUnit, eSkill);
       if (bCanSummonSkill) {
         D2Common::Skills::GetSkillByIdAndOwner(pUnit, eSkill, -1);
-        nClassSkillCount = CalcEffectiveSkillLevel(pGame, pUnit, pOwner, nBaseSkillLevel, eSkill);
-        D2Common::Skills::AddSkill(pUnit, eSkill, nClassSkillCount, 0, ".\\Ai\\AiThink4.cpp", 0xbfd);
+        int32_t nSkillLevel = CalcEffectiveSkillLevel(pGame, pUnit, pOwner, nBaseSkillLevel, eSkill);
+        D2Common::Skills::AddSkill(pUnit, eSkill, nSkillLevel, 0, ".\\Ai\\AiThink4.cpp", 0xbfd);
       }
-
-      nAiParam++;
-      nClassId = D2Common::Units::GetClassId(pOwner);
-      nClassSkillCount = D2Common::Skills::AmountOfSkillsByClassId(nClassId);
-    } while (nAiParam < nClassSkillCount);
+    }
 }
 
 // 1.14d mac: 002aa558
