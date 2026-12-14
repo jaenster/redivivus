@@ -212,7 +212,7 @@ struct D2UniqueNameTablesStrc {
 namespace D2Common { namespace DATATBLS { namespace MonsterTbls {
 
 // Function declarations
-__declspec(noinline) inline struct D2MonStatsTxt * __fastcall MonStatsGetLine(int32_t nMonStatsId);
+inline struct D2MonStatsTxt * __fastcall MonStatsGetLine(int32_t nMonStatsId);
 __declspec(noinline) inline struct D2MonStats2Txt * __fastcall MonStatsGetMonStats2(int32_t nClassId);
 inline BOOL __fastcall MonStatsGetFlagsByBitOffset(int32_t nMonStatsId, TxtMonStatsField0x0c nBitOffset);
 __declspec(noinline) inline int32_t __fastcall MonStatsGetBaseId(struct D2UnitStrc * pUnit);

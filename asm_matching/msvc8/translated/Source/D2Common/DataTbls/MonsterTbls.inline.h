@@ -20,7 +20,7 @@ namespace D2Common { namespace DATATBLS { namespace MonsterTbls {
 
 #ifndef D2_DEFINED_INLINE_00451f80
 #define D2_DEFINED_INLINE_00451f80
-__declspec(noinline) inline D2MonStatsTxt * __fastcall MonStatsGetLine(int32_t nMonStatsId) {
+inline D2MonStatsTxt * __fastcall MonStatsGetLine(int32_t nMonStatsId) {
     if (nMonStatsId >= 0 && nMonStatsId < ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
       return ITEMS::Items::sgptDataTable->pTxtMonStats + nMonStatsId;
     }
