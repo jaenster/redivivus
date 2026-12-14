@@ -1687,7 +1687,7 @@ static int __stdcall sBuildStatDescription(eD2UnitStat eUnitStat, uint16_t * wsz
 // codegen-chosen: one UTF-16 unit with a clearing constructor, so every text buffer below starts zeroed as the original's do
 struct ChargeDescCharStrc {
     uint16_t wChar;
-    D2_FORCEINLINE ChargeDescCharStrc() : wChar(0) {}
+    inline ChargeDescCharStrc() : wChar(0) {}
 };
 
 static void __stdcall sBuildChargeSkillDesc(D2UnitStrc * pUnit, uint16_t * wszOutputBuffer, D2SkillChargeDescStrc * pnStatData) {
