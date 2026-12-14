@@ -1609,27 +1609,9 @@ BOOL __fastcall Adjacent2DirRandom(D2DrlgLevelPlacementStrc * pLevelPlacement) {
     nNodeIdx = pLevelPlacement->nCurrentNode;
     D2DrlgCoordsStrc* pPrevCoordsEntry = pLevelPlacement->aCoordsAndSize + pLevelPlacement->pLevelData->aEntry[nNodeIdx].nNodeLevelEntryIdPrev;
     if (pLevelPlacement->aCurrentDir[nNodeIdx] == 1) {
-      pLevelPlacement->aCoordsAndSize[nNodeIdx].WorldPosition.x = pPrevCoordsEntry->WorldPosition.x - pLevelPlacement->aCoordsAndSize[nNodeIdx].WorldSize.x;
-      pLevelPlacement->aCoordsAndSize[nNodeIdx].WorldPosition.y = pPrevCoordsEntry->WorldPosition.y;
-      return 1;
-    }
-
-    switch (pLevelPlacement->aCurrentDir[nNodeIdx]) {
-      case 0:
-        pLevelPlacement->aCoordsAndSize[nNodeIdx].WorldPosition.x = pPrevCoordsEntry->WorldSize.x - pLevelPlacement->aCoordsAndSize[nNodeIdx].WorldSize.x + pPrevCoordsEntry->WorldPosition.x;
-      pLevelPlacement->aCoordsAndSize[nNodeIdx].WorldPosition.y = pPrevCoordsEntry->WorldSize.y + pPrevCoordsEntry->WorldPosition.y;
-      return 1;
-      case 1:
-        pLevelPlacement->aCoordsAndSize[nNodeIdx].WorldPosition.x = pPrevCoordsEntry->WorldPosition.x - pLevelPlacement->aCoordsAndSize[nNodeIdx].WorldSize.x;
-      pLevelPlacement->aCoordsAndSize[nNodeIdx].WorldPosition.y = pPrevCoordsEntry->WorldSize.y - pLevelPlacement->aCoordsAndSize[nNodeIdx].WorldSize.y + pPrevCoordsEntry->WorldPosition.y;
-      return 1;
-      case 2:
-        pLevelPlacement->aCoordsAndSize[nNodeIdx].WorldPosition.x = pPrevCoordsEntry->WorldPosition.x;
-      pLevelPlacement->aCoordsAndSize[nNodeIdx].WorldPosition.y = pPrevCoordsEntry->WorldPosition.y - pLevelPlacement->aCoordsAndSize[nNodeIdx].WorldSize.y;
-      return 1;
-      case 3:
-        pLevelPlacement->aCoordsAndSize[nNodeIdx].WorldPosition.x = pPrevCoordsEntry->WorldSize.x + pPrevCoordsEntry->WorldPosition.x;
-      pLevelPlacement->aCoordsAndSize[nNodeIdx].WorldPosition.y = pPrevCoordsEntry->WorldPosition.y;
+      sCalcEdgeBorderCoords(&pLevelPlacement->aCoordsAndSize[nNodeIdx], pPrevCoordsEntry, 0, pLevelPlacement->aCurrentDir[nNodeIdx]);
+    } else {
+      sCalcEdgeBorderCoordsFlipped(&pLevelPlacement->aCoordsAndSize[nNodeIdx], pPrevCoordsEntry, 0, pLevelPlacement->aCurrentDir[nNodeIdx]);
     }
 
     return 1;
