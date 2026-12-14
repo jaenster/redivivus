@@ -664,7 +664,7 @@ static inline void __stdcall sBitStreamInitWriter(uint32_t * pBitStream, int32_t
 }
 
 // The first whole byte at or after the bit position.
-static D2_FORCEINLINE uint8_t * CODEC_GetBytePointer(const D2CodecBitStateStrc * pBitState) {
+static inline uint8_t * CODEC_GetBytePointer(const D2CodecBitStateStrc * pBitState) {
     return (uint8_t*)pBitState->pCurWord + (pBitState->nBitOffset + 7) / 8;
 }
 
