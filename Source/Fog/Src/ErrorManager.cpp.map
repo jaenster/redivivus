@@ -793,6 +793,27 @@
       ]
     },
     {
+      "name": "Unknown3",
+      "address": "00407280",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00407280"
+        }
+      ],
+      "namespace": "Fog::Source::SFile",
+      "calledFunctions": [
+        "Unknown3"
+      ],
+      "dh": "bfec597a",
+      "paramStorage": [
+        [
+          "param_1",
+          "ECX:4"
+        ]
+      ]
+    },
+    {
       "name": "Unknown5",
       "address": "004072c0",
       "lines": [

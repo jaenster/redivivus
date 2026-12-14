@@ -16,10 +16,6 @@ static double gdFogJulianDaysPerYear = 365.25; D2_STATIC_GUARD(gdFogJulianDaysPe
 static double gdFogJulianDaysPerMonth = 30.6001000000000; D2_STATIC_GUARD(gdFogJulianDaysPerMonth, "gdFogJulianDaysPerMonth");
 namespace Fog::Source::SFile {
 
-int __fastcall Unknown3(int nBase) {
-    return nBase + 0x408;
-}
-
 int __fastcall Unknown4(intptr_t pBase) {
     return *(int*)(pBase + 0x808);
 }

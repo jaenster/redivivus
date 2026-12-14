@@ -610,6 +610,10 @@ char * __fastcall Unknown2(char * pPathStorage) {
     return pPathStorage + 8;
 }
 
+int __fastcall Unknown3(int nBase) {
+    return nBase + 0x408;
+}
+
 }}} // namespace Fog::Source::SFile
 namespace Fog { namespace Src { namespace ErrorManager {
 
