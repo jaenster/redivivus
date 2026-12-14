@@ -51,6 +51,8 @@
 #include "Source/D2Game/Monster/MonsterRegion.h"
 #include "Source/D2Game/Monster/Monsters.h"
 #include "Source/D2Game/Quests/QUESTS.h"
+#include "Source/D2Game/Skills/SkillMonst.h"
+#include "Source/D2Game/Skills/SkillSor.h"
 #include "Source/D2Game/Skills/SkillsServer.h"
 #include "Source/D2Game/Unit/SUnit.h"
 #include "Source/D2Game/Unit/SUnitDmg.h"
@@ -1929,6 +1931,27 @@ void __fastcall MonmodeEndTrappedSoulSkill(::SGAMEDATA * pGame, D2UnitStrc * pUn
     if (pTimerMethods.fpFunctionExByType[2]) {
       pTimerMethods.fpFunctionExByType[2](pGame, pUnit, 0, 0);
     }
+}
+
+// 1.14d mac: 001dcadb
+BOOL __fastcall MonmodeProcessWalkWithTrails(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+    BOOL eState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_blaze);
+    if (eState) {
+      SKILLS::SkillSor::BlazePath(pGame, pUnit);
+    }
+
+    eState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_spiderlay);
+    if (eState) {
+      SKILLS::SkillMonst::SpiderLayTrail(pGame, pUnit);
+    }
+
+    int32_t nMoveResult = UNIT::SUnit::ProcessUnitMovement(pGame, pUnit);
+    if (nMoveResult == 2) {
+      EndOfFrameAiDispatch(pGame, pUnit);
+      return 2;
+    }
+
+    return 1;
 }
 
 } // namespace D2Game::GAME::Event::Dispatch::Monster

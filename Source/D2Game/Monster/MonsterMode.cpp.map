@@ -2084,6 +2084,41 @@
           "EDX:4"
         ]
       ]
+    },
+    {
+      "name": "MonmodeProcessWalkWithTrails",
+      "address": "005a8490",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005a8490"
+        }
+      ],
+      "namespace": "D2Game::GAME::Event::Dispatch::Monster",
+      "calledFunctions": [
+        "MonmodeProcessWalkWithTrails",
+        "StatsGetState",
+        "BlazePath",
+        "SpiderLayTrail",
+        "ProcessUnitMovement",
+        "EndOfFrameAiDispatch"
+      ],
+      "usedTypes": [
+        "D2UnitStrc",
+        "SGAMEDATA",
+        "int32_t"
+      ],
+      "dh": "ac8b8a05",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EDX:4"
+        ]
+      ]
     }
   ]
 }
