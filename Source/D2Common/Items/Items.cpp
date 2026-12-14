@@ -5555,14 +5555,6 @@ static D2_FORCEINLINE uint8_t ITEMS_GetInvPageInline(D2UnitStrc * pUnit) {
     return INVPAGE_None;
 }
 
-static D2_FORCEINLINE uint16_t ITEMS_GetAutoMagicInline(D2UnitStrc * pUnit) {
-    if (pUnit && UnitGetType(pUnit) == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
-      return pUnit->pUnitData.pUnitDataItem->wAutoMagic;
-    }
-
-    return 0;
-}
-
 static D2_FORCEINLINE uint16_t ITEMS_GetMagicPrefixInline(D2UnitStrc * pUnit, int32_t nIndex) {
     D2UnitDataItemStrc* pItemData = pUnit && UnitGetType(pUnit) == UNIT_ITEM ? pUnit->pUnitData.pUnitDataItem : nullptr;
     return pItemData ? pItemData->wMagicPrefix[nIndex] : 0;
@@ -5634,7 +5626,7 @@ static void __stdcall SerializeComplexItem(D2UnitStrc * pItemUnit, D2BitBufferSt
     D2MagicAffixTableStrc* pMagicAffixTable = DATATBLS::ItemTbls::MagicAffixesGetTableInfo();
     const int32_t nPrefixOffset = pMagicAffixTable->pPrefixStart - pMagicAffixTable->pTable;
     const int32_t nAutoMagicOffset = pMagicAffixTable->pAutoMagicStart - pMagicAffixTable->pTable;
-    uint16_t wAutoMagic = ITEMS_GetAutoMagicInline(pItemUnit);
+    uint16_t wAutoMagic = GetAutoMagic(pItemUnit);
     if (wAutoMagic > nAutoMagicOffset) {
       wAutoMagic -= nAutoMagicOffset;
     }
