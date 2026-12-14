@@ -250,7 +250,7 @@ static __declspec(noinline) bool __stdcall GetAddressFileAndLine(uintptr_t dwQue
 }
 
 // The file name part of a path: what follows the last '/', '\\' or ':'.
-static D2_FORCEINLINE const char * StackTraceFileName(const char * szPath) {
+D2_FORCEINLINE const char * StackTraceFileName(const char * szPath) {
     const char * pLast = 0;
     const char * pSep = strrchr(szPath, '/');
     if (pSep && pSep > pLast) {

@@ -104,13 +104,13 @@ static bool CheckNtHeaders(IMAGE_NT_HEADERS32 * pNtHeader) {
 }
 
 // codegen-chosen: a forced-inline twin of DEBUG_IsValidDebugDirectorySize, which the original expands here
-static __forceinline bool __stdcall DEBUG_IsValidDebugDirectorySizeInline(uint32_t nDirSize) {
+__forceinline bool __stdcall DEBUG_IsValidDebugDirectorySizeInline(uint32_t nDirSize) {
     return nDirSize >= 0x1c ? true : false;
 }
 
 // codegen-chosen: the entry copied whole, both stores volatile so the size is stored first and read back
 // through its pointer, as the original does without knowing the caller's two slots apart
-static __forceinline bool DEBUG_ReadDebugDirectoryEntry(IMAGE_DATA_DIRECTORY * pDir, uint32_t * pnRVA, uint32_t * pnSize) {
+__forceinline bool DEBUG_ReadDebugDirectoryEntry(IMAGE_DATA_DIRECTORY * pDir, uint32_t * pnRVA, uint32_t * pnSize) {
     IMAGE_DATA_DIRECTORY tDir = *pDir;
     *(volatile uint32_t*)pnSize = tDir.Size;
     *(volatile uint32_t*)pnRVA = tDir.VirtualAddress;
@@ -234,7 +234,7 @@ namespace Fog::_3rdparty::crashy {
 
 // codegen-chosen: forced-inline twins of CheckDosHeader and CheckNtHeaders, which the
 // original expands into GetModuleDebugInfo with a return block of its own after each
-static __forceinline bool DEBUG_IsValidDosHeaderInline(IMAGE_DOS_HEADER * pDosHeader) {
+__forceinline bool DEBUG_IsValidDosHeaderInline(IMAGE_DOS_HEADER * pDosHeader) {
     if (IsBadReadPtr(pDosHeader, sizeof(IMAGE_DOS_HEADER))) {
       return false;
     }
@@ -244,7 +244,7 @@ static __forceinline bool DEBUG_IsValidDosHeaderInline(IMAGE_DOS_HEADER * pDosHe
     return true;
 }
 
-static __forceinline bool DEBUG_IsValidNtHeadersInline(IMAGE_NT_HEADERS32 * pNtHeader) {
+__forceinline bool DEBUG_IsValidNtHeadersInline(IMAGE_NT_HEADERS32 * pNtHeader) {
     if (IsBadReadPtr(pNtHeader, sizeof(pNtHeader->Signature))) {
       return false;
     }
