@@ -1540,6 +1540,30 @@
       "dh": "fcf67a07"
     },
     {
+      "name": "UIMenuToggleHardcoreMode",
+      "address": "00430730",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00430730"
+        }
+      ],
+      "namespace": "D2Launch",
+      "calledFunctions": [
+        "UIMenuToggleHardcoreMode"
+      ],
+      "usedTypes": [
+        "D2ControlMsg"
+      ],
+      "dh": "27afbeaa",
+      "paramStorage": [
+        [
+          "pControlMsg",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
       "name": "OnPressToggleLadderFlag",
       "address": "00430750",
       "lines": [

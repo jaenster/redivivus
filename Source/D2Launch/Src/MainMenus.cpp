@@ -5419,6 +5419,20 @@ void __stdcall ValidatePasswordChangeForm() {
     D2Win::Src::D2WinMain::SetControlVisible(gpCtlBNetPasswordChangeButton, bIsValid);
 }
 
+} // namespace D2Launch::MainMenus
+
+namespace D2Launch {
+
+// 1.14d mac: 002c374a
+BOOL __stdcall UIMenuToggleHardcoreMode(D2ControlMsg * pControlMsg) {
+    MainMenus::D2IniData_launcher->eCTEMP_eD2PlayerStatus ^= PLAYERSTATUS_Hardcore;
+    return 1;
+}
+
+} // namespace D2Launch
+
+namespace D2Launch::MainMenus {
+
 // OnPress of the create-hero ladder checkbox (forms 0xc0/0xc2/0xc4): XORs PLAYERSTATUS_Ladder (0x40) into the launcher ini data +0x1ef; returns 1. The checkbox and its label (string 0x2aaf "LADDER CHARACTER") are created only in Battle.net mode.
 // Provenance: asm 00430750..00430762 (RET 4); fpOnPressCallback of gaPredefinedForms[192]/[194]/[196]; label text set at 00435848.
 // 1.14d mac: 002c3768

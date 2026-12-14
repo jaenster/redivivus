@@ -40,12 +40,6 @@ void StrstrThunk(char * szText1, char * szText2) {
     strstr(szText1, szText2);
 }
 
-// 1.14d mac: 002c374a
-BOOL __stdcall UIMenuToggleHardcoreMode(D2ControlMsg * pControlMsg) {
-    MainMenus::D2IniData_launcher->eCTEMP_eD2PlayerStatus ^= PLAYERSTATUS_Hardcore;
-    return 1;
-}
-
 // 1.14d mac: 002c2aa8
 BOOL __stdcall UIMenuDisconnectAndReturnToMainMenu(D2ControlMsg * pControlMsg) {
     Launcher::DisconnectFromBnet();
