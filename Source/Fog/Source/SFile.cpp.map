@@ -4,41 +4,6 @@
   "file": "Source/Fog/Source/SFile.cpp",
   "functions": [
     {
-      "name": "MoveDirectoryRecursive",
-      "address": "00406de0",
-      "lines": [
-        {
-          "line": 1,
-          "address": "00406de0"
-        }
-      ],
-      "namespace": "Fog::Source::SFile",
-      "calledFunctions": [
-        "MoveDirectoryRecursive",
-        "SStrCopy",
-        "strrchr",
-        "SafeCreateDirectoryTree",
-        "__security_check_cookie",
-        "SStrLen",
-        "SStrPrintf"
-      ],
-      "usedTypes": [
-        "_WIN32_FIND_DATAA",
-        "uint32_t"
-      ],
-      "dh": "d616119f",
-      "paramStorage": [
-        [
-          "szSrcRoot",
-          "ECX:4"
-        ],
-        [
-          "szDstRoot",
-          "EDX:4"
-        ]
-      ]
-    },
-    {
       "name": "Unknown1",
       "address": "00407260",
       "lines": [

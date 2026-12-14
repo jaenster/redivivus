@@ -16,69 +16,6 @@ static double gdFogJulianDaysPerYear = 365.25; D2_STATIC_GUARD(gdFogJulianDaysPe
 static double gdFogJulianDaysPerMonth = 30.6001000000000; D2_STATIC_GUARD(gdFogJulianDaysPerMonth, "gdFogJulianDaysPerMonth");
 namespace Fog::Source::SFile {
 
-#if defined(_WIN32)
-int __fastcall MoveDirectoryRecursive(LPCSTR szSrcRoot, LPCSTR szDstRoot) {
-    _WIN32_FIND_DATAA findData;
-    char szDstPath[260];
-    char szSrcPath[260];
-    char szDstDir[260];
-
-    Storm::Source::SSTR::SStrCopy(szDstDir, (char*)szDstRoot, 0x7fffffff);
-    char* pAfterSlash = strrchr(szDstDir, '\\') + 1;
-    char cSaved = *pAfterSlash;
-    *pAfterSlash = '\0';
-    SafeCreateDirectoryTree(szDstDir);
-    *pAfterSlash = cSaved;
-    if (MoveFileA(szSrcRoot, szDstRoot)) {
-      return 2;
-    }
-
-    DWORD dwAttributes = GetFileAttributesA(szSrcRoot);
-    if (dwAttributes == -1) {
-      return GetLastError() != 2 ? 1 : 2;
-    }
-    if (!(dwAttributes & 0x10)) {
-      return 1;
-    }
-
-    dwAttributes = GetFileAttributesA(szDstRoot);
-    if (!(dwAttributes & 0x10)) {
-      return 1;
-    }
-    if (dwAttributes == -1) {
-      if (GetLastError() != 2) {
-        return 1;
-      }
-
-      uint32_t nLen = Storm::Source::SSTR::SStrLen(szDstDir);
-      if ((nLen <= 0 || szDstDir[nLen - 1] != '\\') && nLen + 1 != sizeof(szDstDir)) {
-        szDstDir[nLen] = '\\';
-        szDstDir[nLen + 1] = '\0';
-      }
-
-      SafeCreateDirectoryTree(szDstDir);
-    }
-
-    uint32_t nRecursiveResult = 0;
-    size_t nSrcDirLen = Storm::Source::SSTR::SStrPrintf(szSrcPath, sizeof(szSrcPath), "%s\\*", szSrcRoot) - 1;
-    size_t nDstDirLen = Storm::Source::SSTR::SStrPrintf(szDstPath, sizeof(szDstPath), "%s\\", szDstRoot);
-    HANDLE hFindFile = FindFirstFileA(szSrcPath, &findData);
-    if (hFindFile != (HANDLE)-1) {
-      do {
-        if (strcmp(findData.cFileName, ".") && strcmp(findData.cFileName, "..")) {
-          Storm::Source::SSTR::SStrCopy(szSrcPath + nSrcDirLen, findData.cFileName, sizeof(szSrcPath) - nSrcDirLen);
-          Storm::Source::SSTR::SStrCopy(szDstPath + nDstDirLen, findData.cFileName, sizeof(szDstPath) - nDstDirLen);
-          nRecursiveResult |= MoveDirectoryRecursive(szSrcPath, szDstPath);
-        }
-      } while (FindNextFileA(hFindFile, &findData));
-    }
-
-    FindClose(hFindFile);
-    RemoveDirectoryA(szSrcRoot);
-    return nRecursiveResult;
-}
-#endif
-
 uint32_t * __fastcall Unknown1(uint32_t * pData) {
     *pData = 0;
     pData[1] = 0;
