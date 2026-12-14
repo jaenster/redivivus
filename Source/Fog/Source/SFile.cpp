@@ -567,7 +567,7 @@ void __fastcall GregorianCalendarFromJulian(int32_t nJulianDay, int * pYear, int
 }
 
 // Puts the executable's folder and a trailing '\' into szPath (ESI, nSize bytes in EDI) and creates it. Nothing in 1.14d calls it.
-static void CreateExecutableFolder(char * szPath, DWORD nSize) {
+static inline void CreateExecutableFolder(char * szPath, DWORD nSize) {
     *szPath = '\0';
     if (Debug::FileToolsGetExecutableFolderPath(szPath, nSize)) {
       Storm::Source::SSTR::SStrPack(szPath, "\\", nSize);
@@ -581,12 +581,7 @@ void __fastcall DeleteOldLogFiles(char * szLogPrefix) {
     char szLogDir[4096];
     char* szFileNamePrefix = szLogPrefix;
     /* LPSYSTEMTIME lpSystemTime for GetLocalTime */ GetLocalTime(&systemTime);
-    szLogDir[0] = '\0';
-    BOOL bHaveFolder = Debug::FileToolsGetExecutableFolderPath(szLogDir, 0x1000);
-    if (bHaveFolder) {
-      Storm::Source::SSTR::SStrPack(szLogDir, "\\", sizeof(szLogDir));
-      SafeCreateDirectoryTree(szLogDir);
-    }
+    CreateExecutableFolder(szLogDir, sizeof(szLogDir));
 
     uint32_t nYear = (uint32_t)systemTime.wYear;
     uint32_t nMonth = (uint32_t)systemTime.wMonth;
@@ -672,7 +667,5 @@ void __stdcall LogFileStoreGameStartupInfo() {
 void __fastcall FileToolsSetLogFilePathWithoutDateAndExtension2(char * szSuffix) {
     ::Fog::Src::LogManager::FileToolsSetLogFilePathWithoutDateAndExtension2(szSuffix);
 }
-
-static void * keep_00407540 = (0 ? (CreateExecutableFolder(*(char * *)0, *(DWORD *)0), (void *)0) : (void *)0);
 
 } // namespace Fog::Source::SFile
