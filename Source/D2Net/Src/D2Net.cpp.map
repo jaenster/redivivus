@@ -106,6 +106,77 @@
       "address": "0052b910",
       "lines": [],
       "namespace": "D2Net::Game::Server"
+    },
+    {
+      "name": "GetIncomingPacketSizeFromTableAndVariableSize",
+      "address": "0052b920",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0052b920"
+        }
+      ],
+      "namespace": "D2Net::Game::Server",
+      "calledFunctions": [
+        "GetIncomingPacketSizeFromTableAndVariableSize",
+        "SStrLen"
+      ],
+      "usedTypes": [
+        "uint16_t",
+        "uint32_t",
+        "uint8_t"
+      ],
+      "dh": "97f64363",
+      "paramStorage": [
+        [
+          "pBytes",
+          "ECX:4"
+        ],
+        [
+          "pBytesSize",
+          "EDX:4"
+        ],
+        [
+          "pExpectedSize",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "GetOutgoingPacketSizeFromTableAndVariableSize",
+      "address": "0052bc20",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0052bc20"
+        }
+      ],
+      "namespace": "D2Net::Game::Server",
+      "calledFunctions": [
+        "GetOutgoingPacketSizeFromTableAndVariableSize",
+        "SStrLen"
+      ],
+      "usedTypes": [
+        "int32_t",
+        "uint16_t",
+        "uint32_t",
+        "uint8_t"
+      ],
+      "dh": "ebd8d00f",
+      "paramStorage": [
+        [
+          "pBytes",
+          "ECX:4"
+        ],
+        [
+          "nSize",
+          "EDX:4"
+        ],
+        [
+          "pSize",
+          "Stack[0x4]:4"
+        ]
+      ]
     }
   ]
 }

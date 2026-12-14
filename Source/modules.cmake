@@ -603,7 +603,7 @@ set(D2_MODULE_D2Net_UNIT_ORDER "original-address")
 set(D2_MODULE_D2Net_UNITS
     Source/D2Net/Src/Client.cpp  # 0052a610, 1 run
     Source/D2Net/Src/D2Net.cpp  # 0052afe0, 3 runs
-    Source/D2Net/Src/Server.cpp  # 0052b050, 2 runs
+    Source/D2Net/Src/Server.cpp  # 0052b050, 1 run
 )
 
 # D2Game -> Storm (import): 1.13d D2Game import table: 10 symbol(s) from Storm; also in 1.13c, 1.10f

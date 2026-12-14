@@ -5,6 +5,7 @@
 #include "Source/Fog/Fog.h"
 #include "Source/D2Net/D2Net.globals.h"
 #include "Source/D2Headers/d2_platform.h"
+#include "Source/D2Net/Src/Server.data.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -72,6 +73,367 @@ namespace D2Net::Game::Server {
 // 1.14d mac: 002dd8ec
 int __stdcall WSAGetLastError() {
     return ::WSAGetLastError();
+}
+
+// The string that follows szString in a packet's run of NUL-terminated strings.
+static inline char* NET_D2GS_NextPacketString(char* szString) {
+    return szString + Storm::Source::SSTR::SStrLen(szString) + 1;
+}
+
+// Determines the expected wire size of an inbound D2GS client packet. Reads opcode = pBytes[0]; if 0 bytes or opcode > 0xB4 returns 0 (invalid). Looks up NET_D2GS_CLIENT_INCOMING_SIZE[opcode] into *pExpectedSize: 0 = unknown (return 0), positive = fixed size (return 1). A negative (sentinel) table entry means variable-length: switches on opcode to compute the true size from header fields (e.g. 0x16/0x5b ushort@+1, 0x3e byte@+1, 0xae clamped ushort+3, 0xaf name-length, 0x94 (count+2)*3, 0x26 three SSTR string lengths). Returns 1 if the size was resolved (and the full packet is present in pBytesSize), 0 if truncated/invalid.
+// 1.14d mac: 002dd8fe
+size_t __fastcall GetIncomingPacketSizeFromTableAndVariableSize(char * pBytes, size_t pBytesSize, int * pExpectedSize) {
+    if (pBytesSize < 1) {
+      return 0;
+    }
+
+    const uint8_t byOpcode = (uint8_t)pBytes[0];
+    if (byOpcode >= 0xb5) {
+      return 0;
+    }
+
+    *pExpectedSize = NET_D2GS_CLIENT_INCOMING_SIZE[byOpcode];
+    if (*pExpectedSize == 0) {
+      return 0;
+    }
+
+    if (*pExpectedSize < 0) {
+      switch (byOpcode) {
+        case 0x16:
+          if (pBytesSize < 13) {
+            return 0;
+          }
+          *pExpectedSize = *(uint16_t*)&pBytes[1];
+          break;
+
+        case 0x26: {
+          if ((int)pBytesSize < 10) {
+            return 0;
+          }
+          char* szName = &pBytes[10];
+          int nPacketSize = Storm::Source::SSTR::SStrLen(szName) + 11;
+          if ((int)pBytesSize < nPacketSize) {
+            return 0;
+          }
+          char* szMessage = NET_D2GS_NextPacketString(szName);
+          nPacketSize += Storm::Source::SSTR::SStrLen(szMessage) + 1;
+          if ((int)pBytesSize < nPacketSize) {
+            return 0;
+          }
+          *pExpectedSize = nPacketSize;
+          break;
+        }
+
+        case 0x5b:
+          if (pBytesSize < 34) {
+            return 0;
+          }
+          *pExpectedSize = *(uint16_t*)&pBytes[1];
+          break;
+
+        case 0x94:
+          if (pBytesSize < 9) {
+            return 0;
+          }
+          *pExpectedSize = 3 * ((uint8_t)pBytes[1] + 2);
+          break;
+
+        case 0x9c:
+          if (pBytesSize < 3) {
+            return 0;
+          }
+          *pExpectedSize = (uint8_t)pBytes[2];
+          break;
+
+        case 0x3e:
+          if (pBytesSize < 2) {
+            return 0;
+          }
+          *pExpectedSize = (uint8_t)pBytes[1];
+          break;
+
+        case 0x9d:
+          if (pBytesSize < 3) {
+            return 0;
+          }
+          *pExpectedSize = (uint8_t)pBytes[2];
+          break;
+
+        case 0xa6:
+          if (pBytesSize < 4) {
+            return 0;
+          }
+          *pExpectedSize = *(uint16_t*)&pBytes[2];
+          break;
+
+        case 0xa8:
+          if (pBytesSize < 7) {
+            return 0;
+          }
+          *pExpectedSize = (uint8_t)pBytes[6];
+          break;
+
+        case 0xaa:
+          if (pBytesSize < 7) {
+            return 0;
+          }
+          *pExpectedSize = (uint8_t)pBytes[6];
+          break;
+
+        case 0xac:
+          if (pBytesSize < 13) {
+            return 0;
+          }
+          *pExpectedSize = (uint8_t)pBytes[12];
+          break;
+
+        case 0xae: {
+          if (pBytesSize < 3) {
+            return 0;
+          }
+          uint16_t nDataSize = *(uint16_t*)&pBytes[1];
+          if (nDataSize > 0x1fd) {
+            nDataSize = 0;
+          }
+          *pExpectedSize = nDataSize + 3;
+          break;
+        }
+
+        case 0xaf:
+          if (pBytesSize < 2) {
+            return 0;
+          }
+          if (!pBytes[1]) {
+            *pExpectedSize = 2;
+          } else {
+            *pExpectedSize = (uint8_t)pBytes[1] + 1;
+          }
+          break;
+
+        case 0xb3:
+          if (pBytesSize < 8) {
+            return 0;
+          }
+          *pExpectedSize = (uint8_t)pBytes[1] + 7;
+          break;
+
+        default:
+          *pExpectedSize = 0;
+          break;
+      }
+    }
+
+    return 1;
+}
+
+// Computes the byte length of an outgoing client->server packet from its leading command byte in pBytes (nSize = bytes available). 0xFF returns fixed 16; opcodes >0x70 are invalid (0). Otherwise looks up NET_D2GS_CLIENT_OUTGOING_SIZE[opcode]: a positive entry is the fixed size, negative means variable-length, computed per-opcode (0x14/0x15 sum nested Storm string lengths; 0x66 word length+3 capped at 0x1fd; 0x6c byte length+7). Writes the size to *pSize and returns it (0 = unknown/incomplete/needs more data).
+int32_t __fastcall GetOutgoingPacketSizeFromTableAndVariableSize(char * pBytes, size_t nSize, int * pSize) {
+    // Static local variables (originally global data)
+    static int NET_D2GS_CLIENT_OUTGOING_SIZE[113] = {
+    0x0,
+    0x5,
+    0x9,
+    0x5,
+    0x9,
+    0x5,
+    0x9,
+    0x9,
+    0x5,
+    0x9,
+    0x9,
+    0x1,
+    0x5,
+    0x9,
+    0x9,
+    0x5,
+    0x9,
+    0x9,
+    0x1,
+    0x9,
+    -0x1,
+    -0x1,
+    0xd,
+    0x5,
+    0x11,
+    0x5,
+    0x9,
+    0x9,
+    0x3,
+    0x9,
+    0x9,
+    0x11,
+    0xd,
+    0x9,
+    0x5,
+    0x9,
+    0x5,
+    0x9,
+    0xd,
+    0x9,
+    0x9,
+    0x9,
+    0x9,
+    0x0,
+    0x0,
+    0x1,
+    0x3,
+    0x9,
+    0x9,
+    0x9,
+    0x11,
+    0x11,
+    0x5,
+    0x11,
+    0x9,
+    0x5,
+    0xd,
+    0x5,
+    0x3,
+    0x3,
+    0x9,
+    0x5,
+    0x5,
+    0x3,
+    0x1,
+    0x1,
+    0x1,
+    0x1,
+    0x11,
+    0x9,
+    0xd,
+    0xd,
+    0x1,
+    0x9,
+    0x0,
+    0x9,
+    0x5,
+    0x3,
+    0x0,
+    0x7,
+    0x9,
+    0x9,
+    0x5,
+    0x1,
+    0x1,
+    0x0,
+    0x0,
+    0x0,
+    0x3,
+    0x11,
+    0x0,
+    0x0,
+    0x0,
+    0x7,
+    0x6,
+    0x5,
+    0x1,
+    0x3,
+    0x5,
+    0x5,
+    0x0,
+    0x0,
+    -0x1,
+    0x2e,
+    0x25,
+    0x1,
+    0x1,
+    0x1,
+    -0x1,
+    0xd,
+    0x1,
+    0x0,
+    0x1
+}; D2_STATIC_GUARD(NET_D2GS_CLIENT_OUTGOING_SIZE, "D2Net::Game::Server::GetOutgoingPacketSizeFromTableAndVariableSize::NET_D2GS_CLIENT_OUTGOING_SIZE");
+
+    if (nSize < 1) {
+      return 0;
+    }
+
+    const uint8_t byOpcode = (uint8_t)pBytes[0];
+    if (byOpcode == 0xff) {
+      *pSize = 16;
+      return 1;
+    }
+    if (byOpcode >= 0x71) {
+      return 0;
+    }
+
+    *pSize = NET_D2GS_CLIENT_OUTGOING_SIZE[byOpcode];
+    if (!*pSize) {
+      return 0;
+    }
+
+    if (*pSize < 0) {
+      switch (byOpcode) {
+        case 0x14:
+        case 0x15: {
+#if D2_HARDENED
+          // Three NUL-terminated strings after the 3-byte header, each found within the
+          // received bytes. The shipped code took strlen past them and added the third
+          // string's first (signed) byte instead of its length, so a short packet left the
+          // handler reading the previous packet's bytes in the shared dequeue buffer.
+          if ((int)nSize < 5) {
+            return 0;
+          }
+          int nPacketSize = 3;
+          for (int nString = 0; nString < 3; nString++) {
+            const char* pNul = (const char*)memchr(pBytes + nPacketSize, 0, nSize - nPacketSize);
+            if (!pNul) {
+              return 0;
+            }
+            nPacketSize = (int)(pNul - pBytes) + 1;
+          }
+          *pSize = nPacketSize;
+          break;
+#else
+          if ((int)nSize < 3) {
+            return 0;
+          }
+          char* szName = pBytes + 3;
+          int nPacketSize = Storm::Source::SSTR::SStrLen(szName) + 4;
+          if ((int)nSize < nPacketSize) {
+            return 0;
+          }
+          char* szMessage = NET_D2GS_NextPacketString(szName);
+          nPacketSize += Storm::Source::SSTR::SStrLen(szMessage) + 1;
+          if ((int)nSize < nPacketSize) {
+            return 0;
+          }
+          nPacketSize += *NET_D2GS_NextPacketString(szMessage) + 1;
+          if ((int)nSize < nPacketSize) {
+            return 0;
+          }
+          *pSize = nPacketSize;
+          break;
+#endif
+        }
+
+        case 0x66: {
+          if (nSize < 3) {
+            return 0;
+          }
+          uint16_t nLength = *(uint16_t*)(pBytes + 1);
+          if (nLength > 0x1fd) {
+            nLength = 0;
+          }
+          *pSize = nLength + 3;
+          break;
+        }
+
+        case 0x6c:
+          if (nSize < 6) {
+            return 0;
+          }
+          *pSize = (uint8_t)pBytes[1] + 7;
+          break;
+
+        default:
+          *pSize = 0;
+          break;
+      }
+    }
+
+    return *pSize;
 }
 
 } // namespace D2Net::Game::Server
