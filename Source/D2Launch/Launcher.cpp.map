@@ -401,44 +401,6 @@
       "dh": "24772fa7"
     },
     {
-      "name": "DeleteCharacterFiles",
-      "address": "0043c750",
-      "lines": [
-        {
-          "line": 1,
-          "address": "0043c750"
-        }
-      ],
-      "namespace": "D2Launch::Launcher",
-      "calledFunctions": [
-        "DeleteCharacterFiles",
-        "GetInstructionPointer",
-        "UnrecoverableInternalErrorHalt",
-        "exit",
-        "GetAndCreateSavePath",
-        "SStrPrintf",
-        "SafeCreateDirectoryTree",
-        "SStrCopy",
-        "sprintf"
-      ],
-      "usedTypes": [
-        "D2CharSelStrc",
-        "_WIN32_FIND_DATAA",
-        "int32_t"
-      ],
-      "dh": "d46f1824",
-      "paramStorage": [
-        [
-          "pCharSel",
-          "ECX:4"
-        ],
-        [
-          "szSubdirectory",
-          "EDX:4"
-        ]
-      ]
-    },
-    {
       "name": "UpdateSaveFileToExpansion",
       "address": "0043caa0",
       "lines": [

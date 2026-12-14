@@ -658,48 +658,6 @@ void __stdcall UIMenuMainMenuWithoutMenuButWithDiabloLogo() {
     MainMenus::AdjustFormsForKorean();
 }
 
-// Deletes all files associated with a character in the save directory. Constructs a search pattern "savepath\character.*" and iterates through all matching files, skipping directories, deleting each file found. If a subdirectory is specified, creates and operates within that subdirectory. Halts with unrecoverable error if character name is empty.
-// 1.14d mac: 002cb6f2
-void __fastcall DeleteCharacterFiles(D2CharSelStrc * pCharSel, char * szSubdirectory) {
-    char szSearchPattern[500];
-    char szFullFilePath[500];
-    char szSubdirPath[260];
-    _WIN32_FIND_DATAA findData;
-    char szSavePath[260];
-    if (pCharSel->szCharname[0] == '\0') {
-      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xaf);
-      exit(-1);
-    }
-
-    Fog::Source::SFile::GetAndCreateSavePath(szSavePath, 0x104);
-    if (szSubdirectory && *szSubdirectory != '\0') {
-      Storm::Source::SSTR::SStrPrintf(szSubdirPath, sizeof(szSubdirPath), "%s%s\\", szSavePath, szSubdirectory);
-      Fog::Source::SFile::SafeCreateDirectoryTree(szSubdirPath);
-      Storm::Source::SSTR::SStrCopy(szSavePath, szSubdirPath, sizeof(szSavePath));
-    }
-
-    sprintf(szSearchPattern, "%s%s.*", szSavePath, pCharSel->szCharname);
-    HANDLE hFindFile = FindFirstFileA(szSearchPattern, &findData);
-    if (hFindFile == (HANDLE)-1) {
-      return;
-    }
-
-    do {
-      sprintf(szFullFilePath, "%s%s", szSavePath, findData.cFileName);
-      if (GetFileAttributesA(szFullFilePath) & 0x10) {
-        if (!FindNextFileA(hFindFile, &findData)) {
-          return;
-        }
-      } else {
-        if (!DeleteFileA(szFullFilePath)) {
-          return;
-        }
-
-        hFindFile = FindFirstFileA(szSearchPattern, &findData);
-      }
-    } while (hFindFile != (HANDLE)-1);
-}
-
 // 1.14d mac: 002cbafd
 BOOL __fastcall UpdateSaveFileToExpansion(char * szCharname) {
     // Frame slots -16..-4 are ONE object: &dwExpansionFlag is passed out and the callee reaches the rest by byte offset.
