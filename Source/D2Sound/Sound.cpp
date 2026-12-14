@@ -94,6 +94,10 @@ BOOL __stdcall DetectLegacySoundDrivers(int nUnused, char * szDeviceName, char *
 }
 #endif
 
+DWORD __stdcall GetLanguageCode() {
+    return LanguageCode;
+}
+
 } // namespace D2Sound
 namespace D2Sound::Sound {
 

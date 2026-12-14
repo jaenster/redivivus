@@ -12,10 +12,6 @@
 
 namespace D2Sound {
 
-DWORD __stdcall GetLanguageCode() {
-    return LanguageCode;
-}
-
 // 1.14d mac: 002e76ab
 IDirectSound * __stdcall GetDirectSoundDevice() {
     return gpDirectSound;
