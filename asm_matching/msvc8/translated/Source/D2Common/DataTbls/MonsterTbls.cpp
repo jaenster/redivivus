@@ -2648,7 +2648,6 @@ void __fastcall AllocMonsterTables(D2PoolManagerStrc * pMemory) {
 }
 
 static void * keep_006543c0 = (0 ? (StripQuotes(*(char * *)0), (void *)0) : (void *)0);
-static void * keep_006543f0 = (0 ? (TcSplitNextToken(*(char *)0, *(char * * *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Common::DATATBLS::MonsterTbls
 
