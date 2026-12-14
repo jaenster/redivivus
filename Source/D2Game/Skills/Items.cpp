@@ -335,11 +335,7 @@ static BOOL sHasSufixOrPrefix(D2UnitStrc * pUnit, int32_t nGroupId) {
 // The last five arguments are INTEGERS. They were typed D2ItemsTxt *, which is not merely cosmetic: the decompiler then wrote the loop counter's increment as `pBaseItemTxt->szFlippyFile + 1`, so the emitted C++ advanced it by offsetof(szFlippyFile)+1 instead of by 1, and the group compare became `&pExclude2[-1].pad422 + 1`. Every caller passes small literals - sGenerateRareAffixes passes 1, 0, and a group id read out of the item's own affix table - which is what gave it away.
 // bSpawnableOnly (argument 2) skips rows whose spawnable byte is 0 (row+0x54, tested at 005c16d3); it is not a suffix selector.
 // 1.14d mac: 001c835c
-// codegen-chosen: file-local under VC8, which lets it keep the item in EDI across the group test as the original does.
-#if defined(_MSC_VER) && _MSC_VER < 1800
-static
-#endif
-uint16_t __stdcall RollMagicAffix(D2UnitStrc * pItem, int32_t bSpawnableOnly, int32_t bForceRoll, int32_t bApplyAffixStats, int32_t bIsPrefix, int32_t nForcedAffix, int32_t nAutoMagicGroup) {
+static uint16_t __stdcall RollMagicAffix(D2UnitStrc * pItem, int32_t bSpawnableOnly, int32_t bForceRoll, int32_t bApplyAffixStats, int32_t bIsPrefix, int32_t nForcedAffix, int32_t nAutoMagicGroup) {
     D2MagicAffixTableStrc* pTableInfo = D2Common::DATATBLS::ItemTbls::MagicAffixesGetTableInfo();
     if (!pTableInfo) {
       return 0;
