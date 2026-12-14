@@ -248,6 +248,7 @@
 #include "Source/D2Lang/Unicode/UNISYS.inline.h"
 #include "Source/D2Launch/Src/MainMenus.h"
 #include "Source/D2Headers/D2UnitAccess.h"
+#include "Source/D2Lang/Unicode/UnicodeChar.h"
 
 #ifndef min
 #define min(a, b) (((a) < (b)) ? (a) : (b))
@@ -3256,13 +3257,6 @@ static void sBuildUberBossImmunityString(D2UnitStrc * pUnit) {
     gnImmunityText2Color = 4;
 }
 
-// codegen-chosen: a self-clearing wide character, so VC8 clears the name buffers with rep stosd
-struct UiWideChar {
-    uint16_t wChar;
-
-    UiWideChar(uint16_t wValue = 0) : wChar(wValue) {}
-};
-
 // @sourcefile .\UI\ui.cpp
 // 1.14d mac: 000f5a08
 void __fastcall FormatItemNameWithQuality(D2UnitStrc * pUnit, uint16_t * wszText, int32_t nMaxLength) {
@@ -3312,12 +3306,12 @@ void __fastcall FormatItemNameWithQuality(D2UnitStrc * pUnit, uint16_t * wszText
       nColor = 8;
     }
 
-    UiWideChar aName[0x80] = {0};
+    UnicodeChar aName[0x80] = {0};
     uint16_t* wszName = &aName[0].wChar;
     if (D2Common::ITEMS::Items::GetItemDataType(pUnit) == ITEMTYPE_Gold) {
       char szGold[12];
       int nGold = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_gold, 0);
-      UiWideChar aGold[10];
+      UnicodeChar aGold[10];
       uint16_t* wszGold = &aGold[0].wChar;
       wsprintfA(szGold, "%i", nGold);
       D2Lang::Unicode::UNISYS::win2Unicode(wszGold, szGold, 9);
