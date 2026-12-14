@@ -8,8 +8,14 @@
 
 #include "Source/Fog/Src/LogManager.h"
 #include "Source/Fog/Src/ErrorManager.h"
+#include "Source/Fog/Source/SFile.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/Fog/Src/LogManager.data.h"
+
+#ifndef RECON_FPTD_pfnGetDiskFreeSpaceEx
+#define RECON_FPTD_pfnGetDiskFreeSpaceEx
+typedef BOOL (__stdcall *pfnGetDiskFreeSpaceEx)(LPCSTR lpDirectoryName, ULONGLONG * lpFreeBytesAvailableToCaller, ULONGLONG * lpTotalNumberOfBytes, ULONGLONG * lpTotalNumberOfFreeBytes);
+#endif
 
 namespace Fog { namespace Src { namespace LogManager {
 
@@ -92,6 +98,39 @@ void __fastcall Atomic64Load(int64_t * pllResult, int64_t * pllSource) {
     D2_AtomicCompareExchange((int64_t*)pllSource, &llValue, (int64_t)0); // 004107d8
     *(int64_t*)pllResult = llValue;                                  // 004107dc / 004107de
 #endif
+}
+#endif
+
+#if defined(_WIN32)
+ULONGLONG __stdcall GetFreeDiskSpaceForSavePath() {
+    char szSavePath[1024];
+    Source::SFile::GetAndCreateSavePath(szSavePath, 0x400);
+    HMODULE hModule = LoadLibraryA("kernel32.dll");
+    if (hModule) {
+      pfnGetDiskFreeSpaceEx npfnGetDiskFreeSpaceEx = (pfnGetDiskFreeSpaceEx)GetProcAddress(hModule, "GetDiskFreeSpaceExA");
+      if (npfnGetDiskFreeSpaceEx) {
+        ULONGLONG uTotalFreeBytes = 0;
+        ULONGLONG uTotalBytes = 0;
+        ULONGLONG uFreeBytesAvailable = 0;
+        npfnGetDiskFreeSpaceEx(szSavePath, &uFreeBytesAvailable, &uTotalBytes, &uTotalFreeBytes);
+        FreeLibrary(hModule);
+        return uFreeBytesAvailable;
+      }
+    }
+
+    for (uint32_t nCharIndex = 0; nCharIndex < sizeof(szSavePath); nCharIndex++) {
+      if (szSavePath[nCharIndex] == '\\') {
+        szSavePath[nCharIndex + 1] = '\0';
+        break;
+      }
+    }
+
+    DWORD dwSectorsPerCluster = 0;
+    DWORD dwBytesPerSector = 0;
+    DWORD dwNumberOfFreeClusters = 0;
+    DWORD dwTotalNumberOfClusters = 0;
+    GetDiskFreeSpaceA(szSavePath, &dwSectorsPerCluster, &dwBytesPerSector, &dwNumberOfFreeClusters, &dwTotalNumberOfClusters);
+    return dwNumberOfFreeClusters * dwBytesPerSector * dwSectorsPerCluster;
 }
 #endif
 

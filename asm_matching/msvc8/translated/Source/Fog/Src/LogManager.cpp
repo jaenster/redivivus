@@ -37,10 +37,6 @@ typedef HANDLE (__stdcall *PFN_GetCurrentThread)();
 #define RECON_FPTD_pfnEHHandlerRoutine
 typedef _EXCEPTION_DISPOSITION (*pfnEHHandlerRoutine)(EHExceptionRecord * pExceptionRecord, EHRegistrationNode * pRegistrationNode, _CONTEXT * pContext, void * pDispatcherContext);
 #endif
-#ifndef RECON_FPTD_pfnGetDiskFreeSpaceEx
-#define RECON_FPTD_pfnGetDiskFreeSpaceEx
-typedef BOOL (__stdcall *pfnGetDiskFreeSpaceEx)(LPCSTR lpDirectoryName, ULONGLONG * lpFreeBytesAvailableToCaller, ULONGLONG * lpTotalNumberOfBytes, ULONGLONG * lpTotalNumberOfFreeBytes);
-#endif
 
 static char gszLogFilePath[260] = {
     'D',
@@ -1633,39 +1629,6 @@ void LogWithCategoryVarArgs(char * szText1, char * szText2, ...) {
 
     EnqueueFormattedLogMessage(szText1, 0, 0, szText2, __va);
 }
-
-#if defined(_WIN32)
-ULONGLONG __stdcall GetFreeDiskSpaceForSavePath() {
-    char szSavePath[1024];
-    Source::SFile::GetAndCreateSavePath(szSavePath, 0x400);
-    HMODULE hModule = LoadLibraryA("kernel32.dll");
-    if (hModule) {
-      pfnGetDiskFreeSpaceEx npfnGetDiskFreeSpaceEx = (pfnGetDiskFreeSpaceEx)GetProcAddress(hModule, "GetDiskFreeSpaceExA");
-      if (npfnGetDiskFreeSpaceEx) {
-        ULONGLONG uTotalFreeBytes = 0;
-        ULONGLONG uTotalBytes = 0;
-        ULONGLONG uFreeBytesAvailable = 0;
-        npfnGetDiskFreeSpaceEx(szSavePath, &uFreeBytesAvailable, &uTotalBytes, &uTotalFreeBytes);
-        FreeLibrary(hModule);
-        return uFreeBytesAvailable;
-      }
-    }
-
-    for (uint32_t nCharIndex = 0; nCharIndex < sizeof(szSavePath); nCharIndex++) {
-      if (szSavePath[nCharIndex] == '\\') {
-        szSavePath[nCharIndex + 1] = '\0';
-        break;
-      }
-    }
-
-    DWORD dwSectorsPerCluster = 0;
-    DWORD dwBytesPerSector = 0;
-    DWORD dwNumberOfFreeClusters = 0;
-    DWORD dwTotalNumberOfClusters = 0;
-    GetDiskFreeSpaceA(szSavePath, &dwSectorsPerCluster, &dwBytesPerSector, &dwNumberOfFreeClusters, &dwTotalNumberOfClusters);
-    return dwNumberOfFreeClusters * dwBytesPerSector * dwSectorsPerCluster;
-}
-#endif
 
 #if defined(_WIN32)
 void GetGlobalMemoryStatus(LPMEMORYSTATUS pMemoryStatus) {

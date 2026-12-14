@@ -97,6 +97,28 @@
       ]
     },
     {
+      "name": "GetFreeDiskSpaceForSavePath",
+      "address": "004107f0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004107f0"
+        }
+      ],
+      "namespace": "Fog::Src::LogManager",
+      "calledFunctions": [
+        "GetFreeDiskSpaceForSavePath",
+        "GetAndCreateSavePath",
+        "__security_check_cookie"
+      ],
+      "usedTypes": [
+        "ULONGLONG",
+        "pfnGetDiskFreeSpaceEx",
+        "uint32_t"
+      ],
+      "dh": "19808b8c"
+    },
+    {
       "name": "InitHighResTimer",
       "address": "004109d0",
       "lines": [
