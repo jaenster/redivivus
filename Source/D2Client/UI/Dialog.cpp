@@ -751,17 +751,17 @@ void __stdcall ShutdownSystem() {
     gpDialogActual = 0;
 }
 
-static void InitDialog(D2DialogStrc * pDialog) {
+static inline void InitDialog(D2DialogStrc * pDialog) {
     memset(pDialog, 0, sizeof(*pDialog));
     pDialog->nBackgroundWidth = 0;
     pDialog->nBackgroundHeight = 0;
     pDialog->nSubCounter = 0;
     pDialog->nClickableCount = 0;
+    pDialog->nSelectedLine = -1;
+    pDialog->nHighlightStyle = 2;
     pDialog->pCoords2.x = 0;
     pDialog->pCoords2.y = 0;
     pDialog->pDialogSub = 0;
-    pDialog->nSelectedLine = -1;
-    pDialog->nHighlightStyle = 2;
 }
 
 // 1.14d mac: 000a32a7
@@ -825,16 +825,7 @@ D2DialogStrc * __fastcall AllocDialogStrcWithBackground(int32_t nX, int32_t nY, 
     memset(pDialog, 0, sizeof(*pDialog));
     pDialog->pPrev = gpDialogActual;
     gpDialogActual = pDialog;
-    memset(pDialog, 0, sizeof(*pDialog));
-    pDialog->nBackgroundWidth = 0;
-    pDialog->nBackgroundHeight = 0;
-    pDialog->nSubCounter = 0;
-    pDialog->nClickableCount = 0;
-    pDialog->nSelectedLine = -1;
-    pDialog->nHighlightStyle = 2;
-    pDialog->pCoords2.x = 0;
-    pDialog->pCoords2.y = 0;
-    pDialog->pDialogSub = 0;
+    InitDialog(pDialog);
     pDialog->fpDialogFunc1 = nfpDialogFunc;
     pDialog->fpDialogFunc2 = fpDialogFunc2;
     pDialog->nAutoLayout = 0;
@@ -893,18 +884,12 @@ D2DialogStrc * __fastcall AllocDialogStrc(int32_t nX, int32_t nY, fpDialogFunc f
     memset(pDialog, 0, sizeof(*pDialog));
     pDialog->pPrev = gpDialogActual;
     gpDialogActual = pDialog;
-    memset(pDialog, 0, sizeof(*pDialog));
+    InitDialog(pDialog);
     pDialog->pCoords.x = nX;
     pDialog->pCoords2.x = nX;
     pDialog->fpDialogFunc1 = fpDialogFunc1;
     pDialog->fpDialogFunc2 = fpDialogFunc2;
     pDialog->nAutoLayout = nAutoLayout;
-    pDialog->nBackgroundHeight = 0;
-    pDialog->nSubCounter = 0;
-    pDialog->nClickableCount = 0;
-    pDialog->nSelectedLine = -1;
-    pDialog->nHighlightStyle = 2;
-    pDialog->pDialogSub = 0;
     pDialog->pCoords.y = nY;
     pDialog->pCoords2.y = nY;
     pDialog->nLayoutMode = nLayoutMode;
@@ -1270,6 +1255,5 @@ void __stdcall ClearReceivedQuestAvailabilityPacket() {
 }
 
 static void * keep_004b7150 = (0 ? (SelectFirstClickableLine(*(D2DialogStrc * *)0), (void *)0) : (void *)0);
-static void * keep_004b7bc0 = (0 ? (InitDialog(*(D2DialogStrc * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Client::UI::Dialog
