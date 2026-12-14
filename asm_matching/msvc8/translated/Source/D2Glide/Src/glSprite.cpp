@@ -441,15 +441,14 @@ static int32_t __stdcall sUploadTextureToCache(BYTE * pPalette, uint8_t nOutline
     }
 
     int nSizeClass = pSlot->nSizeClass;
-    // codegen-chosen: the caches indexed by size class from one before the first, as the original addresses them
-    GlTextureCacheStrc* pCache = &(&gGlideVertex0.aTextureCache[-1])[nSizeClass];
+    GlTextureCacheStrc* pCache = &gGlideVertex0.aTextureCache[nSizeClass - 1];
     if (gnGlideSpriteSecondaryTMUEnabled) {
         gnGlideTMUIndex = nSizeClass == 1;
     }
 
     uint32_t dwTmuAddress;
     if (pCellNode->aModes[nMode].nCacheNode && (pCache->pNodes[pCellNode->aModes[nMode].nCacheNode - 1].pPalette == pPalette || nRequestedMode == 4)) {
-        glTextureCache::GlTexCachePromoteNodeToMRU(&(&gGlideVertex0.aTextureCache[-1])[nSizeClass], pSlot->nCacheNode);
+        glTextureCache::GlTexCachePromoteNodeToMRU(&gGlideVertex0.aTextureCache[nSizeClass - 1], pSlot->nCacheNode);
         dwTmuAddress = pCache->pNodes[pSlot->nCacheNode - 1].dwAddress;
     } else {
         if (!pSlot->nCacheNode) {
