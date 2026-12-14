@@ -1427,39 +1427,6 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_11(D2UnitStrc * p
 }
 
 // The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_10(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlags >> 10 & 1;
-}
-
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_8(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlags >> 8 & 1;
-}
-
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_15(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlags >> 15 & 1;
-}
-
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-// steer-ok: generated-form FlagBit getter
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_0(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlags >> 0 & 1;
-}
-
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
 // steer-ok: generated-form FlagBit getter
 static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_0(D2UnitStrc * p) {
     if (!p) {
@@ -1485,20 +1452,20 @@ void __fastcall PacketUpdateForClient(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
         GAME::SCmd::SendItemUpdateModifiers(pClient, pUnit);
         GAME::SCmd::SendItemUpdateRequirementsMet(pClient, pUnit, '\0');
       }
-      if (FlagBit_D2UnitStrc_eUnitFlags_0(pUnit)) {
+      if (D2Common::Units::CheckFlags(pUnit, UNITFLAG_DOUPDATE)) {
         PlayerMsg::DispatchPlayerModeNetMsg(pGame, pUnit, pClient);
       }
     }
 
     UNIT::SUnitMsg::UnitQueuePacketSend(pUnit, pClient);
     if (pUnit) {
-      if (FlagBit_D2UnitStrc_eUnitFlags_10(pUnit)) {
+      if (D2Common::Units::CheckFlags(pUnit, UNITFLAG_HASEVENTSOUND)) {
         UNIT::SUnitMsg::SendSoundPacketToClient(pUnit, pClient);
       }
-      if (FlagBit_D2UnitStrc_eUnitFlags_8(pUnit)) {
+      if (D2Common::Units::CheckFlags(pUnit, UNITFLAG_HASTXTMSG)) {
         UNIT::SUnitMsg::PlayerSendHoverTextToClient(pUnit, pClient);
       }
-      if (FlagBit_D2UnitStrc_eUnitFlags_15(pUnit)) {
+      if (D2Common::Units::CheckFlags(pUnit, UNITFLAG_UPGRLIFENHITCLASS)) {
         PlayerMsg::UpgradeLifeAndHitClass(pUnit, pClient);
       }
     }
