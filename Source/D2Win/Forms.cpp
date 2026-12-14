@@ -116,15 +116,4 @@ void __fastcall UnregisterWindowHandlerArray(HWND hHandle, D2WinWndHandlerStrc *
     }
 }
 
-// Sets custom user data field 0x10 on D2WinTextBox. Validates form type FORM_TextBox (10).
-BOOL __stdcall ProgressBarSetProgress(::D2WinProgressBar * pProgressBar, float fProgress) {
-    if (pProgressBar->sControl.neD2FormType != FORM_ProgressBar) {
-      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3a);
-      exit(-1);
-    }
-
-    pProgressBar->fCurrentProgress = fProgress;
-    return 1;
-}
-
 } // namespace D2Win::Forms

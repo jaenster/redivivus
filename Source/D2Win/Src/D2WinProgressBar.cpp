@@ -27,6 +27,21 @@ static_assert(sizeof(void*) != 4 || sizeof(::D2WinProgressBar) == 0x44, "D2_NEW_
 typedef BOOL (__fastcall *Draw)(D2ControlStrc * pControl);
 #endif
 
+namespace D2Win::Forms {
+
+// Sets custom user data field 0x10 on D2WinTextBox. Validates form type FORM_TextBox (10).
+BOOL __stdcall ProgressBarSetProgress(::D2WinProgressBar * pProgressBar, float fProgress) {
+    if (pProgressBar->sControl.neD2FormType != FORM_ProgressBar) {
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3a);
+      exit(-1);
+    }
+
+    pProgressBar->fCurrentProgress = fProgress;
+    return 1;
+}
+
+} // namespace D2Win::Forms
+
 namespace D2Win::Src::D2WinProgressBar {
 
 // 1.14d mac: 0004c6e6
