@@ -9660,7 +9660,6 @@ int __stdcall PollBNConnectionPump(int nFrameIndex) {
 
 static void * keep_00430600 = (0 ? (CountNameSeparators(*(const char * *)0, *(int32_t *)0), (void *)0) : (void *)0);
 static void * keep_004313a0 = (0 ? (GetCinematicsLevel(*(uint8_t *)0), (void *)0) : (void *)0);
-static void * keep_0042fce0 = (0 ? (CheckFileExists(*(char * *)0), (void *)0) : (void *)0);
 static void * keep_004379c0 = (0 ? (GetTime32(*(__time32_t * *)0), (void *)0) : (void *)0);
 
 #if !defined(_WIN32) && D2_OS_MAC
