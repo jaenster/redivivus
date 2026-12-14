@@ -1106,7 +1106,7 @@ void __stdcall FreeIdleRooms(::SGAMEDATA * pGame) {
 }
 
 // Frees the dungeon data of each of the game's acts that exists.
-static D2_FORCEINLINE void FreeActDungeons(::SGAMEDATA * pGame) {
+static inline void FreeActDungeons(::SGAMEDATA * pGame) {
     for (int nAct = 0; nAct < (int)_countof(pGame->pAct); nAct++) {
       if (pGame->pAct[nAct]) {
         D2Common::DUNGEON::Dungeon::FreeDungeons(pGame->pAct[nAct]);
