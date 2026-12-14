@@ -58,6 +58,7 @@
 #include "Source/D2Game/Unit/SUnit.h"
 #include "Source/D2Game/Unit/SUnitDmg.h"
 #include "Source/D2Game/Unit/SUnitMsg.h"
+#include "Source/D2Game/Unit/Monster.inline.h"
 #include "Source/Fog/Fog.h"
 #include "Source/Fog/D2PoolManagerStrc.h"
 #include "Source/Fog/Memory.h"
@@ -435,21 +436,6 @@ static inline uint8_t GetComponent10Inline(D2UnitStrc * pUnit) {
     return 0;
 }
 
-static inline D2UnitDataMonsterStrc * GetMonsterDataInline(D2UnitStrc * pUnit) {
-    if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER) {
-      return pUnit->pUnitData.pUnitDataMonster;
-    }
-
-    return nullptr;
-}
-
-static inline void SetComponentInline(D2UnitStrc * pUnit, int nComponent, uint8_t nValue) {
-    D2UnitDataMonsterStrc* pMonsterData = GetMonsterDataInline(pUnit);
-    if (pMonsterData) {
-      pMonsterData->Components[nComponent] = nValue;
-    }
-}
-
 // Restores a monster's AI/quest state when re-activating it from an inactive (saved/persisted) record. Reads the MonStats line by pnParam[1]; for NPC/interact/inTown monsters (re)creates AI command 10 and seeds its args from the inactive record's nAiArgument/nAiArgument2, and transfers the saved map-AI file via DRLGPRESET_TakeFileFromDrlgMap. Special-cases certain class ids (0x10b/0xf3, super-unique boss flag, plus BaseId 0x44/0x21f via SetAiArgument, and 0x137/0x138 byte fields) to re-apply per-monster AI arguments, and patches monster state flags when the AI-argument pointer equals the DEADEAD sentinel. pnParam is the monster D2UnitStrc.
 static void __stdcall sRestoreMonsterStateFromInactive(::SGAMEDATA * pGame, D2InactiveMonsterRecordStrc * pInactiveMonRec, D2UnitStrc * pUnit) {
     const int nClassId = UnitGetClass(pUnit);
@@ -497,11 +483,11 @@ static void __stdcall sRestoreMonsterStateFromInactive(::SGAMEDATA * pGame, D2In
 
     if (nClassId == 0x138) {
       const uint8_t nValue = (uint8_t)pInactiveMonRec->nAiArgument;
-      SetComponentInline(pUnit, 10, nValue);
-      SetComponentInline(pUnit, 11, nValue);
+      UNIT::Monster::SetComponent(pUnit, 10, nValue);
+      UNIT::Monster::SetComponent(pUnit, 11, nValue);
     } else if (nClassId == 0x137) {
       const uint8_t nValue = (uint8_t)pInactiveMonRec->nAiArgument;
-      SetComponentInline(pUnit, 10, nValue);
+      UNIT::Monster::SetComponent(pUnit, 10, nValue);
     }
 
     if (pInactiveMonRec->nAiArgument == gpInactiveMonsterStateFlagSentinel) {
