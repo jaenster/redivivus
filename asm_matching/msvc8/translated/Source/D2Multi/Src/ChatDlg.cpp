@@ -5356,7 +5356,6 @@ void StaticInitGbChatLobbyInitialize() {
     gbChatLobbyInitialize = Storm::Source::SSTR::SStrHash("Game Time", 0, 0);
 }
 
-static void * keep_0043e180 = (0 ? (UnixTimeToFileTime(*(uint32_t *)0, *(FILETIME * *)0), (void *)0) : (void *)0);
 static void * keep_0043e2e0 = (0 ? (sFreeChatMsgNode(*(void * * *)0), (void *)0) : (void *)0);
 static void * keep_0043f8a0 = (0 ? (SafeDefaultChannel(*(char * *)0), (void *)0) : (void *)0);
 
