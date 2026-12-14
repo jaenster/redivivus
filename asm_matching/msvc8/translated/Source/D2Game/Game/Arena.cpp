@@ -107,8 +107,8 @@ eD2LevelId __fastcall GetTownLevelFromArenaCtrl(::SGAMEDATA * pGame) {
 
 // pGame in EAX: returns pArenaCtrl->nArenaTxtRecord; halts (Arena.cpp line 108, ptArena) when there is no arena control.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
-// Forced inline: its callers (sApplyScoreModifier, KillHandler) expand it, and VC8 refuses a plain inline into a function that calls exit.
-static D2_FORCEINLINE int __stdcall GetArenaTxtRecord(::SGAMEDATA * pGame) {
+// Inline: its callers (sApplyScoreModifier, KillHandler) expand it.
+static inline int __stdcall GetArenaTxtRecord(::SGAMEDATA * pGame) {
     if (!pGame->pArenaCtrl) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6c);
       exit(-1);
