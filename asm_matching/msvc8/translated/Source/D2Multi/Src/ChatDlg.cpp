@@ -2344,12 +2344,6 @@ static void sLauncherGetDifficultyNameStringId(int32_t nDifficulty, uint16_t * w
     }
 }
 
-// A wide character that starts out cleared.
-struct ChatDlgWideChar {
-    uint16_t wChar;
-    ChatDlgWideChar() : wChar(0) {}
-};
-
 void __stdcall UIMenuCantTestItBeacuseItCrash() {
     // codegen-chosen: the seventeen control slots cleared as one dword array, as the original loops over them
     void** apLobbySlots = (void**)&gpLobbyForm0;
@@ -5081,8 +5075,7 @@ static uint32_t sHandleReplyCommand(char * szText, char * szCommand) {
       if (szText[nCommandLen] == ' ' || !szText[nCommandLen]) {
         char szMessageBuffer[260];
         if (!strlen(gszOogReplyCommandBuffer)) {
-          // codegen-chosen: an array of self-clearing wide characters, which VC8 clears with rep stosd
-          ChatDlgWideChar aOutput[0x100];
+          UnicodeChar aOutput[0x100];
           uint16_t* wszOutputBuffer = &aOutput[0].wChar;
           sprintf(szMessageBuffer, "Nobody to reply to!");
           D2Lang::toUnicode(wszOutputBuffer, szMessageBuffer, _countof(aOutput));
