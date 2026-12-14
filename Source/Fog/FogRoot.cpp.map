@@ -200,6 +200,30 @@
       ]
     },
     {
+      "name": "SetServerMemHeap",
+      "address": "0040b370",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0040b370"
+        }
+      ],
+      "namespace": "Fog::Memory",
+      "calledFunctions": [
+        "SetServerMemHeap"
+      ],
+      "usedTypes": [
+        "pfnBlizzardError"
+      ],
+      "dh": "69514aaa",
+      "paramStorage": [
+        [
+          "pfnFunc",
+          "ECX:4"
+        ]
+      ]
+    },
+    {
       "name": "ThreadingDeleteCriticalSectionThunk",
       "address": "0040eb60",
       "lines": [

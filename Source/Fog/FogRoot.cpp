@@ -5,6 +5,7 @@
 #include "Source/Storm/Storm.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/Fog/FogRoot.data.h"
+#include "Source/Fog/Memory.data.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -524,6 +525,10 @@ float sinTable_f32[512] = {
     -0.012271364219486713
 }; D2_GLOBAL_GUARD(sinTable_f32, "sinTable_f32");
 
+namespace Fog::Memory {
+pfnBlizzardError gpServerMemHeap = (pfnBlizzardError)0x1; D2_GLOBAL_GUARD(gpServerMemHeap, "Fog::Memory::gpServerMemHeap");
+} // namespace Fog::Memory
+
 namespace Fog {
 
 BOOL __stdcall D2CheckExpansionGame() {
@@ -592,6 +597,18 @@ float __stdcall MathSinTableF32GetOffset(int32_t findex) {
 float __stdcall MathSinTableF32Get(uint32_t findex) {
     return sinTable_f32[findex & 0x1ff];
 }
+
+} // namespace Fog
+
+namespace Fog::Memory {
+
+void __fastcall SetServerMemHeap(pfnBlizzardError pfnFunc) {
+    gpServerMemHeap = pfnFunc;
+}
+
+} // namespace Fog::Memory
+
+namespace Fog {
 
 // Element ctor/dtor for the eh-vector iterator over aTaskQueueCriticalSections.
 // The element is a CRITICAL_SECTION, but the iterator's callback slots are void (*)(void*),
