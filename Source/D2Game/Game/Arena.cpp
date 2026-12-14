@@ -444,6 +444,5 @@ BOOL __fastcall IsFlag0x200Set(::SGAMEDATA * pGame) {
     return sTestFlag(pGame, 0x200);
 }
 
-static void * keep_0053f630 = (0 ? (sApplyScoreModifier(*(::SGAMEDATA * *)0, *(D2UnitStrc * *)0, *(D2UnitStrc * *)0, *(int32_t *)0, *(DWORD *)0), (void *)0) : (void *)0);
 
 } // namespace D2Game::GAME::Arena
