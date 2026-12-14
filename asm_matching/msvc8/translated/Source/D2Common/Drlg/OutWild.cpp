@@ -95,7 +95,7 @@ static BOOL sIsGridColumnEmpty(D2DrlgLevelStrc * pLevel, int nX) {
 }
 
 // Returns a preset variant index from a grid cell's flags and preset type. For type 0, checks bit 0x100 to choose variant 0 or 3. For type 7 with flags matching 0x30000, returns variant 3. Otherwise indexes into the variant lookup table at data_006f2680, choosing between two columns based on the bAlternate stack arg.
-static int __stdcall sGetPresetVariantFromGridCell(uint32_t nGridFlags, int nPresetType, int bReturnPresetId) {
+static inline int __stdcall sGetPresetVariantFromGridCell(uint32_t nGridFlags, int nPresetType, int bReturnPresetId) {
     if (nPresetType) {
       if (nPresetType == 7 && (nGridFlags & 0xf0000) == 0x30000) {
         return 3;
@@ -152,28 +152,12 @@ void __stdcall SpawnVerticalBorderPresets(D2DrlgLevelStrc * pLevel, int32_t nCol
       do {
         nGridFlags = DrlgGrid::GetGridFlags(&pWildData->sGridOutdoor, nColumn, nY);
         nVariant = DrlgGrid::GetGridFlags(&pWildData->sGridPreset, nColumn, nY);
-        if (nVariant) {
-          if (nVariant == 7 && (nGridFlags & 0xf0000) == 0x30000) {
-            nVariant = 3;
-          } else {
-            nVariant = (&gaTombCanyonPresetOffsets.aTombEntries[7].nPresetId)[nVariant * 2];
-          }
-        } else {
-          nVariant = nGridFlags & 0x100 ? 0 : 3;
-        }
+        nVariant = sGetPresetVariantFromGridCell(nGridFlags, nVariant, TRUE);
 
         Outdoors::SpawnOutdoorLevelPresetEx(pLevel, nColumn, nY, 0x1a, nVariant, 0);
         nGridFlags = DrlgGrid::GetGridFlags(&pWildData->sGridOutdoor, nX, nY);
         nVariant = DrlgGrid::GetGridFlags(&pWildData->sGridPreset, nX, nY);
-        if (nVariant) {
-          if (nVariant == 7 && (nGridFlags & 0xf0000) == 0x30000) {
-            nVariant = 3;
-          } else {
-            nVariant = (&gaTombCanyonPresetOffsets.aTombEntries[7].nVariant)[nVariant * 2];
-          }
-        } else {
-          nVariant = nGridFlags & 0x100 ? 0 : 3;
-        }
+        nVariant = sGetPresetVariantFromGridCell(nGridFlags, nVariant, FALSE);
 
         Outdoors::SpawnOutdoorLevelPresetEx(pLevel, nX, nY, 0x1b, nVariant, 0);
         nY++;
@@ -522,7 +506,5 @@ void __fastcall InitAct1OutdoorLevel(D2DrlgLevelStrc * pLevel) {
 
     sSpawnAct1LevelPresets(pLevel);
 }
-
-static void * keep_0067fcd0 = (0 ? (sGetPresetVariantFromGridCell(*(uint32_t *)0, *(int *)0, *(int *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Common::Drlg::OutWild
