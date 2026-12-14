@@ -452,8 +452,10 @@ static void __fastcall DrawStatWindowIii(int32_t nX, int32_t nY, int32_t nValue)
       nValue = 0x5f;
     }
 
-    for (iClearIdx = 0; iClearIdx < (int)_countof(wszMessage); iClearIdx++) {
+    iClearIdx = 0;
+    while (iClearIdx < (int)_countof(wszMessage)) {
       wszMessage[iClearIdx] = L'\0';
+      iClearIdx++;
     }
 
     if (!(nX >= Inv::gnPanelOffsetX + 0xad && nX <= Inv::gnPanelOffsetX + 0x137 && nY >= Inv::ScreenSizeY + Inv::gnPanelOffsetY - 0x11e && nY <= Inv::ScreenSizeY + Inv::gnPanelOffsetY - 0x10b)) {
