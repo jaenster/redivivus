@@ -1046,11 +1046,9 @@ BOOL __fastcall sShowStack(HANDLE hThread, CONTEXT * pContext) {
     tStackFrame.AddrFrame.Offset = D2_CONTEXT_FIELD(*pContext, Ebp);
     tStackFrame.AddrFrame.Mode = AddrModeFlat;
 
-    // codegen-chosen: the symbol record used through a pointer
     D2ImagehlpSymbolBufStrc sSymbol;
-    D2ImagehlpSymbolBufStrc* pSymbol = &sSymbol;
-    pSymbol->SizeOfStruct = FOG_IMAGEHLP_SYMBOL_SIZE;
-    pSymbol->MaxNameLength = 0x100;
+    sSymbol.SizeOfStruct = FOG_IMAGEHLP_SYMBOL_SIZE;
+    sSymbol.MaxNameLength = 0x100;
 
     IMAGEHLP_MODULE tModuleInfo;
     char szModulePath[MAX_PATH];
@@ -1070,8 +1068,8 @@ BOOL __fastcall sShowStack(HANDLE hThread, CONTEXT * pContext) {
       IMAGEHLP_LINE tLine;
       memset(&tLine, 0, sizeof(tLine));
       char* szSymbolName;
-      if (pSymGetSymFromAddr(hDupProcess, tStackFrame.AddrPC.Offset, &nSymDisplacement, pSymbol)) {
-        szSymbolName = pSymbol->Name;
+      if (pSymGetSymFromAddr(hDupProcess, tStackFrame.AddrPC.Offset, &nSymDisplacement, &sSymbol)) {
+        szSymbolName = sSymbol.Name;
         DWORD nLineDisplacement = (DWORD)nSymDisplacement;
         tLine.SizeOfStruct = sizeof(tLine);
         if (!sGetSourceLineWithRetry(hDupProcess, tStackFrame.AddrPC.Offset, &nLineDisplacement, &tLine)) {
@@ -1094,7 +1092,7 @@ BOOL __fastcall sShowStack(HANDLE hThread, CONTEXT * pContext) {
       }
 
       Src::LogManager::LogWithCategoryVarArgs("", "%s+%04X ", szSymbolName, nSymDisplacement);
-      if (pSymbol->Flags & 3) {
+      if (sSymbol.Flags & 3) {
         Src::LogManager::LogWithCategoryVarArgs("", "[omap] ");
       }
 
