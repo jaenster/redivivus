@@ -3771,14 +3771,6 @@ eD2ServerIncomingStatus __fastcall ReceiveQuestItemPickup(::SGAMEDATA * pGame, D
     return (eD2ServerIncomingStatus)eStatus;
 }
 
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_10(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlags >> 10 & 1;
-}
-
 // C->S 0x3F Play Emote (3B). Packet: [op:1][emoteId:u16]. Values 0x19-0x20 only. Blocked if unit has flag bit 10.
 // 1.14d mac: 00202d41
 eD2ServerIncomingStatus __fastcall ReceivePlayEmote(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2CCmdPlaySoundStrc * pPacket, uint32_t nSize) {
@@ -3786,7 +3778,7 @@ eD2ServerIncomingStatus __fastcall ReceivePlayEmote(::SGAMEDATA * pGame, D2UnitS
       return SERVERSTATUS_BAD_PARAMS;
     }
     if ((uint32_t)(pPacket->nEmoteId - 0x19) <= 7) {
-      if (!FlagBit_D2UnitStrc_eUnitFlags_10(pUnit)) {
+      if (!D2Common::Units::CheckFlags(pUnit, UNITFLAG_HASEVENTSOUND)) {
         UNIT::SUnit::InitUpdateEventAttachEventSound(pUnit, (eD2TimerTypeDWORD)pPacket->nEmoteId, nullptr);
       } else {
         return SERVERSTATUS_BAD_TARGET;
