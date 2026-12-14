@@ -16,7 +16,7 @@
 
 // Forward declarations
 struct D2UIMouseMsgStrc;
-struct EditBoxImplementation;
+class EditBoxImplementation;
 struct UIWidget;
 #ifndef RECON_FPTD_fpEditBoxOnEnter
 #define RECON_FPTD_fpEditBoxOnEnter
@@ -30,33 +30,12 @@ typedef int (__fastcall *fpUIWidgetCharFilter)(::UIWidget * pWidget, struct D2UI
 namespace D2Client { namespace UI { namespace Editbox { namespace EditBoxImplementation {
 
 // Function declarations
-void __fastcall SetNumericOnly(::EditBoxImplementation * pThis, int, BOOL bNumericOnly);
-void __fastcall Draw(::EditBoxImplementation * pThis, int);
 // Formats nNumber as decimal text and stores it as the edit box text.
 // EditBoxImplementation vtable slot 15.
-void __fastcall SetNumber(::EditBoxImplementation * pThis, int, int nNumber);
 // Converts the narrow string szText to wide text and stores it as the edit box text.
 // EditBoxImplementation vtable slot 14.
-void __fastcall SetText(::EditBoxImplementation * pThis, int, char * szText);
-int __fastcall GetValue(::EditBoxImplementation * pThis, int);
-void __fastcall GetText(::EditBoxImplementation * pThis, int, char * szBuffer);
-int __fastcall GetRepeatDelta(::EditBoxImplementation * pThis, int);
-int __fastcall OnMouseDown(::EditBoxImplementation * pThis, int, struct D2UIMouseMsgStrc * pMsg);
-int __fastcall OnMouseWheel(::EditBoxImplementation * pThis, int, struct D2UIMouseMsgStrc * pMsg);
-int __fastcall OnMouseUp(::EditBoxImplementation * pThis, int, struct D2UIMouseMsgStrc * pMsg);
-int __fastcall OnChar(::EditBoxImplementation * pThis, int, struct D2UIMouseMsgStrc * pMsg);
-int __fastcall OnMouseMove(::EditBoxImplementation * pThis, int, struct D2UIMouseMsgStrc * pMsg);
-int __fastcall OnUpArrow(::EditBoxImplementation * pThis, int, struct D2UIMouseMsgStrc * pMsg);
-int __fastcall OnDownArrow(::EditBoxImplementation * pThis, int, struct D2UIMouseMsgStrc * pMsg);
-void __fastcall SetWidth(::EditBoxImplementation * pThis, int, int nWidth);
-void __fastcall SetKeyRepeat(::EditBoxImplementation * pThis, int, BOOL bAllow);
-int __fastcall OnRightArrow(::EditBoxImplementation * pThis, int, struct D2UIMouseMsgStrc * pMsg);
-int __fastcall OnLeftArrow(::EditBoxImplementation * pThis, int, struct D2UIMouseMsgStrc * pMsg);
-::EditBoxImplementation * __fastcall ScalarDeletingDestructor(::EditBoxImplementation * pThis, int, uint32_t nFlags);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
-void __fastcall Destructor(::EditBoxImplementation * pThis, int);
-void __fastcall SetCharFilter(::EditBoxImplementation * pThis, int, fpUIWidgetCharFilter pfnCharFilter);
 #endif // D2_MODULE_D2Client
 
 }}}} // namespace D2Client::UI::Editbox::EditBoxImplementation

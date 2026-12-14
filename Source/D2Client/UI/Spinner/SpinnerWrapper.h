@@ -17,113 +17,9 @@
 // Forward declarations
 struct D2UIMouseMsgStrc;
 struct DC6;
-struct UIWidget;
-struct SpinnerImplementation;
-struct SpinnerWrapper;
-#ifndef RECON_FPTD_SpinnerImplementation_Draw
-#define RECON_FPTD_SpinnerImplementation_Draw
-typedef void (__thiscall *SpinnerImplementation_Draw)(::SpinnerImplementation * pThis);
-#endif
-#ifndef RECON_FPTD_SpinnerImplementation_GetRepeatDelta
-#define RECON_FPTD_SpinnerImplementation_GetRepeatDelta
-typedef int (__thiscall *SpinnerImplementation_GetRepeatDelta)(::SpinnerImplementation * pThis);
-#endif
-#ifndef RECON_FPTD_SpinnerImplementation_GetValue
-#define RECON_FPTD_SpinnerImplementation_GetValue
-typedef int (__thiscall *SpinnerImplementation_GetValue)(::SpinnerImplementation * pThis);
-#endif
-#ifndef RECON_FPTD_SpinnerImplementation_OnChar
-#define RECON_FPTD_SpinnerImplementation_OnChar
-typedef int (__thiscall *SpinnerImplementation_OnChar)(::SpinnerImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
-#endif
-#ifndef RECON_FPTD_SpinnerImplementation_OnDownArrow
-#define RECON_FPTD_SpinnerImplementation_OnDownArrow
-typedef int (__thiscall *SpinnerImplementation_OnDownArrow)(::SpinnerImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
-#endif
-#ifndef RECON_FPTD_SpinnerImplementation_OnLeftArrow
-#define RECON_FPTD_SpinnerImplementation_OnLeftArrow
-typedef int (__thiscall *SpinnerImplementation_OnLeftArrow)(::SpinnerImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
-#endif
-#ifndef RECON_FPTD_SpinnerImplementation_OnMouseDown
-#define RECON_FPTD_SpinnerImplementation_OnMouseDown
-typedef int (__thiscall *SpinnerImplementation_OnMouseDown)(::SpinnerImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
-#endif
-#ifndef RECON_FPTD_SpinnerImplementation_OnMouseMove
-#define RECON_FPTD_SpinnerImplementation_OnMouseMove
-typedef int (__thiscall *SpinnerImplementation_OnMouseMove)(::SpinnerImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
-#endif
-#ifndef RECON_FPTD_SpinnerImplementation_OnMouseUp
-#define RECON_FPTD_SpinnerImplementation_OnMouseUp
-typedef int (__thiscall *SpinnerImplementation_OnMouseUp)(::SpinnerImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
-#endif
-#ifndef RECON_FPTD_SpinnerImplementation_OnMouseWheel
-#define RECON_FPTD_SpinnerImplementation_OnMouseWheel
-typedef int (__thiscall *SpinnerImplementation_OnMouseWheel)(::SpinnerImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
-#endif
-#ifndef RECON_FPTD_SpinnerImplementation_OnRightArrow
-#define RECON_FPTD_SpinnerImplementation_OnRightArrow
-typedef int (__thiscall *SpinnerImplementation_OnRightArrow)(::SpinnerImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
-#endif
-#ifndef RECON_FPTD_SpinnerImplementation_OnUpArrow
-#define RECON_FPTD_SpinnerImplementation_OnUpArrow
-typedef int (__thiscall *SpinnerImplementation_OnUpArrow)(::SpinnerImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
-#endif
-#ifndef RECON_FPTD_SpinnerImplementation_ScalarDeletingDestructor
-#define RECON_FPTD_SpinnerImplementation_ScalarDeletingDestructor
-typedef ::SpinnerImplementation * (__thiscall *SpinnerImplementation_ScalarDeletingDestructor)(::SpinnerImplementation * pThis, uint32_t nFlags);
-#endif
-#ifndef RECON_FPTD_SpinnerWrapper_Draw
-#define RECON_FPTD_SpinnerWrapper_Draw
-typedef void (__thiscall *SpinnerWrapper_Draw)(::SpinnerWrapper * pThis);
-#endif
-#ifndef RECON_FPTD_SpinnerWrapper_GetRepeatDelta
-#define RECON_FPTD_SpinnerWrapper_GetRepeatDelta
-typedef int (__thiscall *SpinnerWrapper_GetRepeatDelta)(::SpinnerWrapper * pThis, int nUnused);
-#endif
-#ifndef RECON_FPTD_SpinnerWrapper_GetValue
-#define RECON_FPTD_SpinnerWrapper_GetValue
-typedef int (__thiscall *SpinnerWrapper_GetValue)(::SpinnerWrapper * pThis);
-#endif
-#ifndef RECON_FPTD_SpinnerWrapper_OnChar
-#define RECON_FPTD_SpinnerWrapper_OnChar
-typedef int (__thiscall *SpinnerWrapper_OnChar)(::SpinnerWrapper * pThis, struct D2UIMouseMsgStrc * pMsg);
-#endif
-#ifndef RECON_FPTD_SpinnerWrapper_OnDownArrow
-#define RECON_FPTD_SpinnerWrapper_OnDownArrow
-typedef int (__thiscall *SpinnerWrapper_OnDownArrow)(::SpinnerWrapper * pThis, struct D2UIMouseMsgStrc * pMsg);
-#endif
-#ifndef RECON_FPTD_SpinnerWrapper_OnLeftArrow
-#define RECON_FPTD_SpinnerWrapper_OnLeftArrow
-typedef int (__thiscall *SpinnerWrapper_OnLeftArrow)(::SpinnerWrapper * pThis, struct D2UIMouseMsgStrc * pMsg);
-#endif
-#ifndef RECON_FPTD_SpinnerWrapper_OnMouseDown
-#define RECON_FPTD_SpinnerWrapper_OnMouseDown
-typedef int (__thiscall *SpinnerWrapper_OnMouseDown)(::SpinnerWrapper * pThis, struct D2UIMouseMsgStrc * pMsg);
-#endif
-#ifndef RECON_FPTD_SpinnerWrapper_OnMouseMove
-#define RECON_FPTD_SpinnerWrapper_OnMouseMove
-typedef int (__thiscall *SpinnerWrapper_OnMouseMove)(::SpinnerWrapper * pThis, struct D2UIMouseMsgStrc * pMsg);
-#endif
-#ifndef RECON_FPTD_SpinnerWrapper_OnMouseUp
-#define RECON_FPTD_SpinnerWrapper_OnMouseUp
-typedef int (__thiscall *SpinnerWrapper_OnMouseUp)(::SpinnerWrapper * pThis, struct D2UIMouseMsgStrc * pMsg);
-#endif
-#ifndef RECON_FPTD_SpinnerWrapper_OnMouseWheel
-#define RECON_FPTD_SpinnerWrapper_OnMouseWheel
-typedef int (__thiscall *SpinnerWrapper_OnMouseWheel)(::SpinnerWrapper * pThis, struct D2UIMouseMsgStrc * pMsg);
-#endif
-#ifndef RECON_FPTD_SpinnerWrapper_OnRightArrow
-#define RECON_FPTD_SpinnerWrapper_OnRightArrow
-typedef int (__thiscall *SpinnerWrapper_OnRightArrow)(::SpinnerWrapper * pThis, struct D2UIMouseMsgStrc * pMsg);
-#endif
-#ifndef RECON_FPTD_SpinnerWrapper_OnUpArrow
-#define RECON_FPTD_SpinnerWrapper_OnUpArrow
-typedef int (__thiscall *SpinnerWrapper_OnUpArrow)(::SpinnerWrapper * pThis, struct D2UIMouseMsgStrc * pMsg);
-#endif
-#ifndef RECON_FPTD_SpinnerWrapper_ScalarDeletingDestructor
-#define RECON_FPTD_SpinnerWrapper_ScalarDeletingDestructor
-typedef ::SpinnerWrapper * (__thiscall *SpinnerWrapper_ScalarDeletingDestructor)(::SpinnerWrapper * pThis, uint32_t nFlags);
-#endif
+class UIWidget;
+class SpinnerImplementation;
+class SpinnerWrapper;
 #ifndef RECON_FPTD_fpSpinnerRepeatAction
 #define RECON_FPTD_fpSpinnerRepeatAction
 typedef void (*fpSpinnerRepeatAction)();
@@ -133,103 +29,14 @@ typedef void (*fpSpinnerRepeatAction)();
 typedef int (__fastcall *fpUIWidgetCharFilter)(::UIWidget * pWidget, struct D2UIMouseMsgStrc * pMsg);
 #endif
 
-struct SpinnerImplementationVtable;
-struct SpinnerWrapperVtable;
 
 // Data types
-#ifndef D2_DEFINED_SpinnerImplementation
-#define D2_DEFINED_SpinnerImplementation
-struct SpinnerImplementation {
-    /* 0x00 */ struct SpinnerImplementationVtable * pVtable; // virtual function table
-    /* 0x04 */ int (__fastcall *pfnCharFilter)(::UIWidget *, struct D2UIMouseMsgStrc *);
-    /* 0x08 */ uint32_t nX;
-    /* 0x0C */ uint32_t nY;
-    /* 0x10 */ int nUpButtonX; // SPINNER_IsMouseOnUpButton compares mouseX against this and this+nButtonWidth; SPINNER_Draw draws the up image at (this, nUpButtonY)
-    /* 0x14 */ int nUpButtonY; // bottom edge of the up button; SPINNER_IsMouseOnUpButton tests nUpButtonY-nButtonHeight < mouseY <= nUpButtonY
-    /* 0x18 */ int nDownButtonX; // SPINNER_IsMouseOnDownButton / SPINNER_OnMouseDown second hit-test
-    /* 0x1C */ int nDownButtonY;
-    /* 0x20 */ int bSingleStep;
-    /* 0x24 */ int nButtonHeight; // subtracted from nUpButtonY/nDownButtonY in both hit tests
-    /* 0x28 */ int nButtonWidth; // added to nUpButtonX/nDownButtonX in both hit tests
-    /* 0x2C */ uint32_t bHorizontal;
-    /* 0x30 */ int bMouseCaptured; // set by SPINNER_OnMouseDown, required and cleared by SPINNER_OnMouseUp
-    /* 0x34 */ int bUpPressed; // SPINNER_GetActiveButton returns 1 when set; SPINNER_Draw uses it as the up-image frame index (frame = this*2)
-    /* 0x38 */ int bDownPressed; // SPINNER_GetActiveButton returns 2 when set; SPINNER_Draw frame = this*2+1
-    /* 0x3C */ void (*pfnRepeatAction)(); // called with no pushed arguments by SPINNER_Draw (004bbe8c) and SPINNER_OnMouseDown. NOTE: at both call sites ECX still holds this, so the real convention may be __thiscall(struct SpinnerImplementation*) rather than a 0-arg cdecl - not provable from these two sites.
-    /* 0x40 */ int nRepeatStep; // incremented by SPINNER_Draw before each pfnRepeatAction call; SPINNER_GetRepeatDelta scales it by the hold duration; cleared by SPINNER_OnMouseUp
-    /* 0x44 */ uint32_t dwPressStartTick; // GetTickCount at SPINNER_OnMouseDown; SPINNER_GetRepeatDelta measures the hold against it
-    /* 0x48 */ uint32_t dwLastRepeatTick; // GetTickCount of the last repeat; SPINNER_GetRepeatDelta rate-limits to 0x46 ms
-    /* 0x4C */ int bInRepeatAction; // reentrancy guard set around the pfnRepeatAction call in SPINNER_OnMouseDown
-    /* 0x50 */ struct DC6 * pDC6; // image handed to DrawImage as sGfxData.pDC6 by SPINNER_Draw
-};
-
-#endif // D2_DEFINED_SpinnerImplementation
-#ifndef D2_DEFINED_SpinnerWrapper
-#define D2_DEFINED_SpinnerWrapper
-struct SpinnerWrapper {
-    /* 0x00 */ struct SpinnerWrapperVtable * pVtable; // virtual function table
-    /* 0x04 */ uint32_t nUnused04;
-    /* 0x08 */ struct SpinnerImplementation * pImplementation;
-};
-
-#endif // D2_DEFINED_SpinnerWrapper
-#ifndef D2_DEFINED_SpinnerImplementationVtable
-#define D2_DEFINED_SpinnerImplementationVtable
-struct SpinnerImplementationVtable {
-    /* 0x00 */ ::SpinnerImplementation * (__thiscall *ScalarDeletingDestructor)(::SpinnerImplementation *, uint32_t);
-    /* 0x04 */ void (__thiscall *Draw)(::SpinnerImplementation *);
-    /* 0x08 */ int (__thiscall *OnMouseWheel)(::SpinnerImplementation *, struct D2UIMouseMsgStrc *);
-    /* 0x0C */ int (__thiscall *OnMouseDown)(::SpinnerImplementation *, struct D2UIMouseMsgStrc *);
-    /* 0x10 */ int (__thiscall *OnMouseUp)(::SpinnerImplementation *, struct D2UIMouseMsgStrc *);
-    /* 0x14 */ int (__thiscall *OnMouseMove)(::SpinnerImplementation *, struct D2UIMouseMsgStrc *);
-    /* 0x18 */ int (__thiscall *OnChar)(::SpinnerImplementation *, struct D2UIMouseMsgStrc *);
-    /* 0x1C */ int (__thiscall *OnUpArrow)(::SpinnerImplementation *, struct D2UIMouseMsgStrc *);
-    /* 0x20 */ int (__thiscall *OnDownArrow)(::SpinnerImplementation *, struct D2UIMouseMsgStrc *);
-    /* 0x24 */ int (__thiscall *OnRightArrow)(::SpinnerImplementation *, struct D2UIMouseMsgStrc *);
-    /* 0x28 */ int (__thiscall *OnLeftArrow)(::SpinnerImplementation *, struct D2UIMouseMsgStrc *);
-    /* 0x2C */ int (__thiscall *GetValue)(::SpinnerImplementation *);
-    /* 0x30 */ int (__thiscall *GetRepeatDelta)(::SpinnerImplementation *);
-};
-
-#endif // D2_DEFINED_SpinnerImplementationVtable
-#ifndef D2_DEFINED_SpinnerWrapperVtable
-#define D2_DEFINED_SpinnerWrapperVtable
-struct SpinnerWrapperVtable {
-    /* 0x00 */ ::SpinnerWrapper * (__thiscall *ScalarDeletingDestructor)(::SpinnerWrapper *, uint32_t);
-    /* 0x04 */ void (__thiscall *Draw)(::SpinnerWrapper *);
-    /* 0x08 */ int (__thiscall *OnMouseWheel)(::SpinnerWrapper *, struct D2UIMouseMsgStrc *);
-    /* 0x0C */ int (__thiscall *OnMouseDown)(::SpinnerWrapper *, struct D2UIMouseMsgStrc *);
-    /* 0x10 */ int (__thiscall *OnMouseUp)(::SpinnerWrapper *, struct D2UIMouseMsgStrc *);
-    /* 0x14 */ int (__thiscall *OnMouseMove)(::SpinnerWrapper *, struct D2UIMouseMsgStrc *);
-    /* 0x18 */ int (__thiscall *OnChar)(::SpinnerWrapper *, struct D2UIMouseMsgStrc *);
-    /* 0x1C */ int (__thiscall *OnUpArrow)(::SpinnerWrapper *, struct D2UIMouseMsgStrc *);
-    /* 0x20 */ int (__thiscall *OnDownArrow)(::SpinnerWrapper *, struct D2UIMouseMsgStrc *);
-    /* 0x24 */ int (__thiscall *OnRightArrow)(::SpinnerWrapper *, struct D2UIMouseMsgStrc *);
-    /* 0x28 */ int (__thiscall *OnLeftArrow)(::SpinnerWrapper *, struct D2UIMouseMsgStrc *);
-    /* 0x2C */ int (__thiscall *GetValue)(::SpinnerWrapper *);
-    /* 0x30 */ int (__thiscall *GetRepeatDelta)(::SpinnerWrapper *, int);
-};
-
-#endif // D2_DEFINED_SpinnerWrapperVtable
+#include "Source/D2Client/UI/UIWidget.h"
 namespace D2Client::UI::Spinner::SpinnerWrapper {
 
 // Function declarations
-::SpinnerWrapper * __thiscall ScalarDeletingDestructor(::SpinnerWrapper * pThis, uint32_t nFlags);
-int __thiscall OnMouseWheel(::SpinnerWrapper * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnMouseDown(::SpinnerWrapper * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnMouseUp(::SpinnerWrapper * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnMouseMove(::SpinnerWrapper * pThis, struct D2UIMouseMsgStrc * pMsg);
-void __thiscall Draw(::SpinnerWrapper * pThis);
-int __thiscall OnChar(::SpinnerWrapper * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnDownArrow(::SpinnerWrapper * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnUpArrow(::SpinnerWrapper * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnRightArrow(::SpinnerWrapper * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnLeftArrow(::SpinnerWrapper * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall GetValue(::SpinnerWrapper * pThis);
-int __thiscall GetRepeatDelta(::SpinnerWrapper * pThis, int nUnused);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
-void __thiscall Destructor(::SpinnerWrapper * pThis);
 #endif // D2_MODULE_D2Client
 
 } // namespace D2Client::UI::Spinner::SpinnerWrapper

@@ -4,7 +4,7 @@
   "file": "Source/D2Client/UI/Spinner/SpinnerImplementation.cpp",
   "functions": [
     {
-      "name": "Destructor",
+      "name": "~SpinnerImplementation",
       "address": "004bbe10",
       "lines": [
         {
@@ -12,7 +12,7 @@
           "address": "004bbe10"
         }
       ],
-      "namespace": "D2Client::UI::Spinner::SpinnerImplementation",
+      "namespace": "SpinnerImplementation",
       "calledFunctions": [
         "Destructor",
         "DC6FreeAndDelete"
@@ -38,7 +38,7 @@
           "address": "004bbe70"
         }
       ],
-      "namespace": "D2Client::UI::Spinner::SpinnerImplementation",
+      "namespace": "SpinnerImplementation",
       "calledFunctions": [
         "Draw",
         "memset",
@@ -65,7 +65,7 @@
           "address": "004bbef0"
         }
       ],
-      "namespace": "D2Client::UI::Spinner::SpinnerImplementation",
+      "namespace": "SpinnerImplementation",
       "calledFunctions": [
         "IsMouseOnUpButton"
       ],
@@ -95,7 +95,7 @@
           "address": "004bbf40"
         }
       ],
-      "namespace": "D2Client::UI::Spinner::SpinnerImplementation",
+      "namespace": "SpinnerImplementation",
       "calledFunctions": [
         "IsMouseOnDownButton"
       ],
@@ -125,7 +125,7 @@
           "address": "004bbf90"
         }
       ],
-      "namespace": "D2Client::UI::Spinner::SpinnerImplementation",
+      "namespace": "SpinnerImplementation",
       "calledFunctions": [
         "GetValue"
       ],
@@ -149,7 +149,7 @@
           "address": "004bbfb0"
         }
       ],
-      "namespace": "D2Client::UI::Spinner::SpinnerImplementation",
+      "namespace": "SpinnerImplementation",
       "calledFunctions": [
         "GetRepeatDelta",
         "GetTickCount"
@@ -175,7 +175,7 @@
           "address": "004bc050"
         }
       ],
-      "namespace": "D2Client::UI::Spinner::SpinnerImplementation",
+      "namespace": "SpinnerImplementation",
       "calledFunctions": [
         "OnMouseWheel",
         "SMsgBreakHandlerChain"
@@ -205,7 +205,7 @@
           "address": "004bc0a0"
         }
       ],
-      "namespace": "D2Client::UI::Spinner::SpinnerImplementation",
+      "namespace": "SpinnerImplementation",
       "calledFunctions": [
         "OnMouseDown",
         "GetTickCount"
@@ -237,7 +237,7 @@
           "address": "004bc160"
         }
       ],
-      "namespace": "D2Client::UI::Spinner::SpinnerImplementation",
+      "namespace": "SpinnerImplementation",
       "calledFunctions": [
         "OnMouseUp"
       ],
@@ -266,7 +266,7 @@
           "address": "004bc190"
         }
       ],
-      "namespace": "D2Client::UI::Spinner::SpinnerImplementation",
+      "namespace": "SpinnerImplementation",
       "calledFunctions": [
         "OnChar"
       ],
@@ -295,7 +295,7 @@
           "address": "004bc1a0"
         }
       ],
-      "namespace": "D2Client::UI::Spinner::SpinnerImplementation",
+      "namespace": "SpinnerImplementation",
       "calledFunctions": [
         "OnMouseMove"
       ],
@@ -324,7 +324,7 @@
           "address": "004bc1b0"
         }
       ],
-      "namespace": "D2Client::UI::Spinner::SpinnerImplementation",
+      "namespace": "SpinnerImplementation",
       "calledFunctions": [
         "OnUpArrow"
       ],
@@ -353,7 +353,7 @@
           "address": "004bc1c0"
         }
       ],
-      "namespace": "D2Client::UI::Spinner::SpinnerImplementation",
+      "namespace": "SpinnerImplementation",
       "calledFunctions": [
         "OnDownArrow"
       ],
@@ -382,7 +382,7 @@
           "address": "004bc1d0"
         }
       ],
-      "namespace": "D2Client::UI::Spinner::SpinnerImplementation",
+      "namespace": "SpinnerImplementation",
       "calledFunctions": [
         "OnRightArrow"
       ],
@@ -411,7 +411,7 @@
           "address": "004bc1e0"
         }
       ],
-      "namespace": "D2Client::UI::Spinner::SpinnerImplementation",
+      "namespace": "SpinnerImplementation",
       "calledFunctions": [
         "OnLeftArrow"
       ],
@@ -432,7 +432,7 @@
       ]
     },
     {
-      "name": "SpinnerImplementationClass",
+      "name": "SpinnerImplementation",
       "address": "004bc340",
       "lines": [
         {
@@ -440,7 +440,7 @@
           "address": "004bc340"
         }
       ],
-      "namespace": "SpinnerImplementationClass",
+      "namespace": "SpinnerImplementation",
       "calledFunctions": [
         "Constructor",
         "sprintf",
@@ -483,7 +483,7 @@
       ]
     },
     {
-      "name": "ScalarDeletingDestructor",
+      "name": "`scalar deleting dtor`",
       "address": "004bc450",
       "lines": [
         {
@@ -491,7 +491,7 @@
           "address": "004bc450"
         }
       ],
-      "namespace": "D2Client::UI::Spinner::SpinnerImplementation",
+      "namespace": "SpinnerImplementation",
       "calledFunctions": [
         "ScalarDeletingDestructor",
         "Destructor",
@@ -514,7 +514,7 @@
       ]
     },
     {
-      "name": "_ehhandler$?Destructor@SpinnerImplementation@Spinner@UI@D2Client@@YIXPAU1@H@Z",
+      "name": "_ehhandler$??1SpinnerImplementation@@UAE@XZ",
       "address": "006ca198",
       "lines": [
         {
@@ -525,7 +525,7 @@
       "namespace": ""
     },
     {
-      "name": "_ehhandler$??0SpinnerImplementationClass@@QAE@HHHP6AXXZ@Z",
+      "name": "_ehhandler$??0SpinnerImplementation@@QAE@HHHP6AXXZ@Z",
       "address": "006ca1d8",
       "lines": [
         {
@@ -536,7 +536,7 @@
       "namespace": ""
     },
     {
-      "name": "_unwindfunclet$??0SpinnerImplementationClass@@QAE@HHHP6AXXZ@Z$0",
+      "name": "_unwindfunclet$??0SpinnerImplementation@@QAE@HHHP6AXXZ@Z$0",
       "address": "006ca1d0",
       "lines": [
         {

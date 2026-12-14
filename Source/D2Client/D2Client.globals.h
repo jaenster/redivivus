@@ -17,7 +17,7 @@
 #include "Source/globals/globals.h"
 
 // Forward declarations
-struct ButtonWrapper;
+class ButtonWrapper;
 struct D2AutomapLayerStrc;
 struct D2BitBufferStrc;
 struct D2DialogStrc;
@@ -39,8 +39,8 @@ struct D2UIMouseMsgStrc;
 struct D2UnitStrc;
 struct D2WaypointStrc;
 struct DC6;
-struct EditBoxWrapper;
-struct SpinnerWrapper;
+class EditBoxWrapper;
+class SpinnerWrapper;
 typedef int (__stdcall *D2NpcMenuOptionFunc)();
 typedef void (__stdcall *fnD2InitUIFlagFunction)(D2UIMouseMsgStrc * param_1);
 

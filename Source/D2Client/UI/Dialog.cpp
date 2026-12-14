@@ -224,7 +224,7 @@ void __stdcall InputDialogClickHandler(D2UIMouseMsgStrc * pMsg) {
       ::UIWidget* self;
       self = pDialogSubItem->pWidget;
       if (self) {
-        nSubResult = self->pVtable->OnMouseMove(self, pMsg);
+        nSubResult = self->OnMouseMove(pMsg);
         if (nSubResult == 1) {
           pMsg->bHandled = 1;
           pMsg->dwResult = 0;
@@ -267,7 +267,7 @@ void __stdcall InputDialogMouseUp(D2UIMouseMsgStrc * pMsg) {
         while (true) {
           self = pSubEntry->pWidget;
           if (self) {
-            nResult = self->pVtable->OnMouseUp(self, pMsg);
+            nResult = self->OnMouseUp(pMsg);
             if (nResult == 1) {
               break;
             }
@@ -339,7 +339,7 @@ void __stdcall InputDialogMouseDown(D2UIMouseMsgStrc * pMsg) {
     }
 
     for (pDialogSubItem = pDialog->pDialogSub; pDialogSubItem; pDialogSubItem = pDialogSubItem->pNext) {
-      if (pDialogSubItem->pWidget && pDialogSubItem->pWidget->pVtable->OnMouseDown(pDialogSubItem->pWidget, pMsg) == 1) {
+      if (pDialogSubItem->pWidget && pDialogSubItem->pWidget->OnMouseDown(pMsg) == 1) {
         pMsg->bHandled = 1;
         pMsg->dwResult = 0;
         Storm::SMsgBreakHandlerChain(pMsg);
@@ -450,7 +450,7 @@ void __stdcall InputDialogMouseWheel(D2UIMouseMsgStrc * pMsg) {
 
         for (D2DialogSubStrc* pDialogSub = gpDialogActual->pDialogSub; pDialogSub; pDialogSub = pDialogSub->pNext) {
           ::UIWidget* self = pDialogSub->pWidget;
-          if (self && self->pVtable->OnMouseWheel(self, pMsg) == 1) {
+          if (self && self->OnMouseWheel(pMsg) == 1) {
             return;
           }
         }
@@ -520,7 +520,7 @@ void __stdcall InputDialogNavigateUp(D2UIMouseMsgStrc * pMsg) {
 
       self = pDialogSub->pWidget;
       if (self) {
-        nSubResult = self->pVtable->OnRightArrow(self, pMsg);
+        nSubResult = self->OnRightArrow(pMsg);
         if (nSubResult == 1) {
           break;
         }
@@ -552,7 +552,7 @@ void __stdcall InputDialogNavigateDown(D2UIMouseMsgStrc * pMsg) {
 
       self = pDialogSub->pWidget;
       if (self) {
-        nSubResult = self->pVtable->OnLeftArrow(self, pMsg);
+        nSubResult = self->OnLeftArrow(pMsg);
         if (nSubResult == 1) {
           break;
         }
@@ -584,7 +584,7 @@ void __stdcall InputDialogPageUp(D2UIMouseMsgStrc * pMsg) {
 
       self = pDialogSub->pWidget;
       if (self) {
-        nSubResult = self->pVtable->OnUpArrow(self, pMsg);
+        nSubResult = self->OnUpArrow(pMsg);
         if (nSubResult == 1) {
           break;
         }
@@ -616,7 +616,7 @@ void __stdcall InputDialogPageDown(D2UIMouseMsgStrc * pMsg) {
 
       self = pDialogSub->pWidget;
       if (self) {
-        nSubResult = self->pVtable->OnDownArrow(self, pMsg);
+        nSubResult = self->OnDownArrow(pMsg);
         if (nSubResult == 1) {
           break;
         }
@@ -700,7 +700,7 @@ void __stdcall InputDialogKeyHandler(D2UIMouseMsgStrc * pMsg) {
       ::UIWidget* self;
       self = pDialogSub->pWidget;
       if (self) {
-        iResult = self->pVtable->OnChar(self, pMsg);
+        iResult = self->OnChar(pMsg);
         if (iResult) {
           return;
         }
@@ -998,7 +998,7 @@ void __fastcall DrawBackground(D2DialogStrc * pDialog) {
       for (pSub = pDialog->pDialogSub; pSub; pSub = pSub->pNext) {
         self = pSub->pWidget;
         if (self) {
-          self->pVtable->Draw(self);
+          self->Draw();
         }
       }
 

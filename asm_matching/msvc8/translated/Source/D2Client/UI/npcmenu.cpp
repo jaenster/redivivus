@@ -3982,7 +3982,7 @@ void __stdcall HireMerc() {
     if (gNpcMenuState.pMercListDialog) {
       Dialog::FreeDialogStrc(gNpcMenuState.pMercListDialog);
       if (gNpcMenuState.pMercListBox) {
-        vc8_thiscall(gNpcMenuState.pMercListBox->pVtable->ScalarDeletingDestructor)(gNpcMenuState.pMercListBox, 1);
+        delete gNpcMenuState.pMercListBox;
       }
 
       gNpcMenuState.pMercListBox = 0;
@@ -4232,7 +4232,7 @@ void __stdcall Shutdown() {
       gpNpcMenuShopInventoryBuffer = 0;
     }
     if (gNpcMenuState.pMercListBox) {
-      vc8_thiscall(gNpcMenuState.pMercListBox->pVtable->ScalarDeletingDestructor)(gNpcMenuState.pMercListBox, 1);
+      delete gNpcMenuState.pMercListBox;
       gNpcMenuState.pMercListBox = 0;
     }
     if (gNpcMenuState.pTransactionConfirmDialog) {
@@ -6314,7 +6314,7 @@ int __stdcall MercListDrawCallback() {
     if (gNpcMenuState.pMercListDialog) {
       Dialog::FreeDialogStrc(gNpcMenuState.pMercListDialog);
       if (gNpcMenuState.pMercListBox) {
-        vc8_thiscall(gNpcMenuState.pMercListBox->pVtable->ScalarDeletingDestructor)(gNpcMenuState.pMercListBox, 1);
+        delete gNpcMenuState.pMercListBox;
       }
 
       gNpcMenuState.pMercListBox = 0;
@@ -6335,7 +6335,7 @@ int __stdcall BuildMercHireMenu() {
     if (gNpcMenuState.pMercListDialog) {
       Dialog::FreeDialogStrc(gNpcMenuState.pMercListDialog);
       if (gNpcMenuState.pMercListBox) {
-        vc8_thiscall(gNpcMenuState.pMercListBox->pVtable->ScalarDeletingDestructor)(gNpcMenuState.pMercListBox, 1);
+        delete gNpcMenuState.pMercListBox;
       }
 
       gNpcMenuState.pMercListBox = 0;
@@ -6355,7 +6355,7 @@ int __stdcall BuildMercHireMenu() {
     Dialog::AddStringData(gNpcMenuState.pMercListDialog, wszGold, 0x15, 0, 4, 1, nullptr, 0);
     Dialog::AddStringData(gNpcMenuState.pMercListDialog, D2Lang::StrTable::strtable::GetLocaleString(0xd48), 0x13b, 0, 0, 1, MercListDrawCallback, 1);
 
-    gNpcMenuState.pMercListBox = (::ListBoxWrapper*)new ListBoxWrapperClass((ui::ScreenSizeX - 0x1ea) / 2, ui::WindowSizeY / 2 - 0xa0, 0x1ea, 0x118, 6, 0, 1, (fpListBoxItemActivated)Merc::ShowMercResurrectDialog, false);
+    gNpcMenuState.pMercListBox = new ListBoxWrapper((ui::ScreenSizeX - 0x1ea) / 2, ui::WindowSizeY / 2 - 0xa0, 0x1ea, 0x118, 6, 0, 1, (fpListBoxItemActivated)Merc::ShowMercResurrectDialog, false);
     if (!gNpcMenuState.pMercListBox) {
       MercListDrawCallback();
       return 0;
@@ -6458,7 +6458,7 @@ int __stdcall BuildMercHireMenu() {
           D2Lang::Unicode::UNISYS::toUnicode(wszHover, wszDesc);
         }
 
-        vc8_thiscall(gNpcMenuState.pMercListBox->pVtable->AddItem)(gNpcMenuState.pMercListBox, wszText, wszHover, nullptr, nullptr, nullptr, nullptr, nMercIdx, 0, 1, 0xe);
+        gNpcMenuState.pMercListBox->AddItem(wszText, wszHover, nullptr, nullptr, nullptr, nullptr, nMercIdx, 0, 1, 0xe);
         nActiveMercCount++;
       }
 
@@ -6466,9 +6466,18 @@ int __stdcall BuildMercHireMenu() {
     }
 
     if (!nActiveMercCount) {
-      // codegen-chosen: the vtable is held in a local and the slot read at the call, as a virtual call loads it
-      ListBoxWrapperVtable* pListVtable = gNpcMenuState.pMercListBox->pVtable;
-      vc8_thiscall(pListVtable->AddItem)(gNpcMenuState.pMercListBox, D2Lang::StrTable::strtable::GetLocaleString(0xd25), nullptr, nullptr, nullptr, nullptr, nullptr, 10, 0, 1, 0xe);
+#if defined(_MSC_VER) && _MSC_VER < 1800
+      // codegen-chosen: VC8 only, the list box's vtable is held in a local and AddItem (slot 12)
+      // is called through it. The original reads the table before it fetches the string and reads
+      // the slot at the call with the offset in the load (mov edx,[edi+30h]); after the merc loop
+      // VC8 compiles the plain virtual call to add edi,30h and mov edx,[edi] instead. The source
+      // made a plain virtual call: the Mac build calls slot 0x34, after GCC's two destructor slots.
+      typedef void (__fastcall * AddItemSlot)(::ListBoxWrapper * pThis, int, uint16_t * wszLine0, uint16_t * wszLine1, uint16_t * wszLine2, uint16_t * wszLine3, uint16_t * wszLine4, uint16_t * wszLine5, uint32_t dwItemData, int nValue, BOOL bUseDefaultValue, int nAuxData);
+      void * const * pListVtable = *(void * const * const *)gNpcMenuState.pMercListBox;
+      vc8_thiscall((AddItemSlot)pListVtable[12])(gNpcMenuState.pMercListBox, D2Lang::StrTable::strtable::GetLocaleString(0xd25), nullptr, nullptr, nullptr, nullptr, nullptr, 10, 0, 1, 0xe);
+#else
+      gNpcMenuState.pMercListBox->AddItem(D2Lang::StrTable::strtable::GetLocaleString(0xd25), nullptr, nullptr, nullptr, nullptr, nullptr, 10, 0, 1, 0xe);
+#endif
     }
 
     Dialog::SetSelectedLine(gNpcMenuState.pMercListDialog, -1);
@@ -6799,7 +6808,7 @@ void __stdcall RefreshMenuDialog() {
     if (gNpcMenuState.pMercListDialog) {
       Dialog::FreeDialogStrc(gNpcMenuState.pMercListDialog);
       if (gNpcMenuState.pMercListBox) {
-        vc8_thiscall(gNpcMenuState.pMercListBox->pVtable->ScalarDeletingDestructor)(gNpcMenuState.pMercListBox, 1);
+        delete gNpcMenuState.pMercListBox;
       }
 
       gNpcMenuState.pMercListBox = 0;

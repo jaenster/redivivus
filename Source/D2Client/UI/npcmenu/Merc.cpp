@@ -152,7 +152,7 @@ void __stdcall ResurrectMerc() {
     if (gNpcMenuState.pMercListDialog) {
       Dialog::FreeDialogStrc(gNpcMenuState.pMercListDialog);
       if (gNpcMenuState.pMercListBox) {
-        gNpcMenuState.pMercListBox->pVtable->ScalarDeletingDestructor(gNpcMenuState.pMercListBox, 1);
+        delete gNpcMenuState.pMercListBox;
       }
 
       gNpcMenuState.pMercListBox = 0;
@@ -166,13 +166,13 @@ void __stdcall ResurrectMerc() {
 // 1.14d mac: 000ca934
 int __stdcall ShowMercResurrectDialog() {
     Sound::SoundPlaySound(SOUND_CURSOR_SELECT, nullptr, 0, 0, 0);
-    gnNpcMenuMercHireCost1 = gNpcMenuState.pMercListBox->pVtable->GetValue(gNpcMenuState.pMercListBox);
+    gnNpcMenuMercHireCost1 = gNpcMenuState.pMercListBox->GetValue();
     gnNpcMenuMercHireCost2 = gNpcMenuState.nCurrentInteractedNpcGUID;
     if ((int)gnNpcMenuMercHireCost1 >= 10) {
       return 0;
     }
 
-    uint32_t nMercIndex = gNpcMenuState.pMercListBox->pVtable->GetItemUserData(gNpcMenuState.pMercListBox, gnNpcMenuMercHireCost1);
+    uint32_t nMercIndex = gNpcMenuState.pMercListBox->GetItemUserData(gnNpcMenuMercHireCost1);
     if (nMercIndex >= 10) {
       return 0;
     }

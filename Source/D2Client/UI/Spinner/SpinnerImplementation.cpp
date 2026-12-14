@@ -132,7 +132,6 @@
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
-
 #ifndef RECON_FPTD_fpSpinnerRepeatAction
 #define RECON_FPTD_fpSpinnerRepeatAction
 typedef void (*fpSpinnerRepeatAction)();
@@ -142,55 +141,42 @@ typedef void (*fpSpinnerRepeatAction)();
 typedef _EXCEPTION_DISPOSITION (*pfnEHHandlerRoutine)(EHExceptionRecord * pExceptionRecord, EHRegistrationNode * pRegistrationNode, _CONTEXT * pContext, void * pDispatcherContext);
 #endif
 
-namespace D2Client::UI::Spinner::SpinnerImplementation {
-
 // 1.14d mac: 000ee644 D2Client::UI::Spinner::SpinnerImplementation::Destructor
-void __thiscall Destructor(::SpinnerImplementation * pThis) {
-    struct EhState0 {
-      ::SpinnerImplementation* pThis;
-      __forceinline EhState0(::SpinnerImplementation* pThis_) {
-        this->pThis = pThis_;
-        pThis->pVtable = (SpinnerImplementationVtable*)(void*)SpinnerImplementation::vftable;
-      }
-      __forceinline ~EhState0() {
-        ((UIWidgetBase*)pThis)->~UIWidgetBase();
-      }
-    };
-    EhState0 eh0{pThis};
-    Core::Archive::DC6FreeAndDelete(pThis->pDC6);
+SpinnerImplementation::~SpinnerImplementation() {
+    D2Client::Core::Archive::DC6FreeAndDelete(this->pDC6);
 }
 
 // 1.14d mac: 000ee67c D2Client::UI::Spinner::SpinnerImplementation::Draw
-void __thiscall Draw(::SpinnerImplementation * pThis) {
+void SpinnerImplementation::Draw() {
     D2GfxDataStrc sGfxData;
-    if (pThis->bDownPressed || pThis->bUpPressed) {
-      pThis->nRepeatStep++;
-      pThis->pfnRepeatAction();
+    if (this->bDownPressed || this->bUpPressed) {
+      this->nRepeatStep++;
+      this->pfnRepeatAction();
     }
 
     memset(&sGfxData, 0, sizeof(sGfxData));
-    sGfxData.pDC6 = pThis->pDC6;
-    sGfxData.nFrameNumber = pThis->bUpPressed * 2;
+    sGfxData.pDC6 = this->pDC6;
+    sGfxData.nFrameNumber = this->bUpPressed * 2;
     sGfxData.nDirection = 0;
-    D2gfx::D2GFX::DrawImage(&sGfxData, pThis->nUpButtonX, pThis->nUpButtonY, -1, DRAW_SOLID, nullptr);
-    sGfxData.nFrameNumber = pThis->bDownPressed * 2 + 1;
-    D2gfx::D2GFX::DrawImage(&sGfxData, pThis->nDownButtonX, pThis->nDownButtonY, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, this->nUpButtonX, this->nUpButtonY, -1, DRAW_SOLID, nullptr);
+    sGfxData.nFrameNumber = this->bDownPressed * 2 + 1;
+    D2gfx::D2GFX::DrawImage(&sGfxData, this->nDownButtonX, this->nDownButtonY, -1, DRAW_SOLID, nullptr);
 }
 
-BOOL __thiscall IsMouseOnUpButton(::SpinnerImplementation * pThis, D2UIMouseMsgStrc * pMsg) {
+BOOL SpinnerImplementation::IsMouseOnUpButton(D2UIMouseMsgStrc * pMsg) {
     uint32_t nMouseX = (uint32_t)pMsg->uLParam.sMousePos.nMouseX;
     uint32_t nMouseY = (uint32_t)pMsg->uLParam.sMousePos.nMouseY;
-    if ((int)nMouseX > pThis->nUpButtonX && (int)nMouseX < pThis->nButtonWidth + pThis->nUpButtonX && (int)nMouseY > pThis->nUpButtonY - pThis->nButtonHeight && (int)nMouseY <= pThis->nUpButtonY) {
+    if ((int)nMouseX > this->nUpButtonX && (int)nMouseX < this->nButtonWidth + this->nUpButtonX && (int)nMouseY > this->nUpButtonY - this->nButtonHeight && (int)nMouseY <= this->nUpButtonY) {
       return 1;
     }
 
     return 0;
 }
 
-BOOL __thiscall IsMouseOnDownButton(::SpinnerImplementation * pThis, D2UIMouseMsgStrc * pMsg) {
+BOOL SpinnerImplementation::IsMouseOnDownButton(D2UIMouseMsgStrc * pMsg) {
     uint32_t nMouseX = (uint32_t)pMsg->uLParam.sMousePos.nMouseX;
     uint32_t nMouseY = (uint32_t)pMsg->uLParam.sMousePos.nMouseY;
-    if ((int)nMouseX > pThis->nDownButtonX && (int)nMouseX < pThis->nButtonWidth + pThis->nDownButtonX && (int)nMouseY > pThis->nDownButtonY - pThis->nButtonHeight && (int)nMouseY < pThis->nDownButtonY) {
+    if ((int)nMouseX > this->nDownButtonX && (int)nMouseX < this->nButtonWidth + this->nDownButtonX && (int)nMouseY > this->nDownButtonY - this->nButtonHeight && (int)nMouseY < this->nDownButtonY) {
       return 1;
     }
 
@@ -198,49 +184,49 @@ BOOL __thiscall IsMouseOnDownButton(::SpinnerImplementation * pThis, D2UIMouseMs
 }
 
 // 1.14d mac: 000ee7a6 D2Client::UI::Spinner::SpinnerImplementation::GetValue
-int __thiscall GetValue(::SpinnerImplementation * pThis) {
-    if (pThis->bUpPressed) {
+int SpinnerImplementation::GetValue() {
+    if (this->bUpPressed) {
       return 1;
     }
 
-    return pThis->bDownPressed ? 2 : 0;
+    return this->bDownPressed ? 2 : 0;
 }
 
 // 1.14d mac: 000ee7c6 D2Client::UI::Spinner::SpinnerImplementation::GetRepeatDelta
-int __thiscall GetRepeatDelta(::SpinnerImplementation * pThis) {
+int SpinnerImplementation::GetRepeatDelta() {
     uint32_t dwElapsed;
-    if (!pThis->bUpPressed && !pThis->bDownPressed) {
+    if (!this->bUpPressed && !this->bDownPressed) {
       return 0;
     }
-    if (pThis->bSingleStep) {
-      pThis->bUpPressed = 0;
-      pThis->bDownPressed = 0;
-      pThis->bSingleStep = 0;
+    if (this->bSingleStep) {
+      this->bUpPressed = 0;
+      this->bDownPressed = 0;
+      this->bSingleStep = 0;
     } else {
       DWORD dwNow;
       dwNow = GetTickCount();
-      if (pThis->bInRepeatAction) {
-        pThis->dwLastRepeatTick = dwNow;
+      if (this->bInRepeatAction) {
+        this->dwLastRepeatTick = dwNow;
         return 1;
       }
 
-      dwElapsed = dwNow - pThis->dwPressStartTick;
-      if (dwNow - pThis->dwLastRepeatTick < 0x46) {
+      dwElapsed = dwNow - this->dwPressStartTick;
+      if (dwNow - this->dwLastRepeatTick < 0x46) {
         return 0;
       }
 
-      pThis->dwLastRepeatTick = dwNow;
+      this->dwLastRepeatTick = dwNow;
       if (dwElapsed > 0x1000) {
-        return (dwElapsed >> 0xb) * pThis->nRepeatStep;
+        return (dwElapsed >> 0xb) * this->nRepeatStep;
       }
       if (dwElapsed > 3000) {
-        return (uint32_t)pThis->nRepeatStep >> 2;
+        return (uint32_t)this->nRepeatStep >> 2;
       }
       if (dwElapsed > 2000) {
-        return (uint32_t)pThis->nRepeatStep >> 4;
+        return (uint32_t)this->nRepeatStep >> 4;
       }
       if (dwElapsed > 1000) {
-        return (uint32_t)pThis->nRepeatStep >> 5;
+        return (uint32_t)this->nRepeatStep >> 5;
       }
     }
 
@@ -248,22 +234,22 @@ int __thiscall GetRepeatDelta(::SpinnerImplementation * pThis) {
 }
 
 // 1.14d mac: 000ee874 D2Client::UI::Spinner::SpinnerImplementation::OnMouseWheel
-int __thiscall OnMouseWheel(::SpinnerImplementation * pThis, D2UIMouseMsgStrc * pMsg) {
+int SpinnerImplementation::OnMouseWheel(D2UIMouseMsgStrc * pMsg) {
     short int nWheelDelta;
     nWheelDelta = *(short int*)((intptr_t)&pMsg->nWParam + 2);
     if (nWheelDelta > 0) {
-      pThis->bUpPressed = 1;
-      pThis->bDownPressed = 0;
+      this->bUpPressed = 1;
+      this->bDownPressed = 0;
     } else {
       if (nWheelDelta >= 0) {
         goto consume_wheel;
       }
 
-      pThis->bUpPressed = 0;
-      pThis->bDownPressed = 1;
+      this->bUpPressed = 0;
+      this->bDownPressed = 1;
     }
 
-    pThis->bSingleStep = 1;
+    this->bSingleStep = 1;
     consume_wheel:
     pMsg->bHandled = 1;
     pMsg->dwResult = 0;
@@ -272,30 +258,30 @@ int __thiscall OnMouseWheel(::SpinnerImplementation * pThis, D2UIMouseMsgStrc * 
 }
 
 // 1.14d mac: 000ee8d2 D2Client::UI::Spinner::SpinnerImplementation::OnMouseDown
-int __thiscall OnMouseDown(::SpinnerImplementation * pThis, D2UIMouseMsgStrc * pMsg) {
+int SpinnerImplementation::OnMouseDown(D2UIMouseMsgStrc * pMsg) {
     DWORD dwNow;
-    pThis->bMouseCaptured = 1;
+    this->bMouseCaptured = 1;
     int32_t nMouseX = (int32_t)pMsg->uLParam.sMousePos.nMouseX;
     int32_t nMouseY = (int32_t)pMsg->uLParam.sMousePos.nMouseY;
-    if (nMouseX > pThis->nUpButtonX && nMouseX < pThis->nButtonWidth + pThis->nUpButtonX && nMouseY > pThis->nUpButtonY - pThis->nButtonHeight && nMouseY <= pThis->nUpButtonY) {
+    if (nMouseX > this->nUpButtonX && nMouseX < this->nButtonWidth + this->nUpButtonX && nMouseY > this->nUpButtonY - this->nButtonHeight && nMouseY <= this->nUpButtonY) {
       dwNow = GetTickCount();
-      pThis->dwPressStartTick = dwNow;
-      pThis->bUpPressed = 1;
-      pThis->bInRepeatAction = 1;
-      pThis->pfnRepeatAction();
-      pThis->bInRepeatAction = 0;
+      this->dwPressStartTick = dwNow;
+      this->bUpPressed = 1;
+      this->bInRepeatAction = 1;
+      this->pfnRepeatAction();
+      this->bInRepeatAction = 0;
       return 1;
     }
 
     uint32_t nCursorX = LOWORD(pMsg->uLParam.nLParam); // steer-ok: windef.h LOWORD, both words are read again here
     uint32_t nCursorY = HIWORD(pMsg->uLParam.nLParam); // steer-ok: windef.h HIWORD
-    if ((int)nCursorX > pThis->nDownButtonX && (int)nCursorX < pThis->nButtonWidth + pThis->nDownButtonX && (int)nCursorY > pThis->nDownButtonY - pThis->nButtonHeight && (int)nCursorY < pThis->nDownButtonY) {
+    if ((int)nCursorX > this->nDownButtonX && (int)nCursorX < this->nButtonWidth + this->nDownButtonX && (int)nCursorY > this->nDownButtonY - this->nButtonHeight && (int)nCursorY < this->nDownButtonY) {
       dwNow = GetTickCount();
-      pThis->dwPressStartTick = dwNow;
-      pThis->bDownPressed = 1;
-      pThis->bInRepeatAction = 1;
-      pThis->pfnRepeatAction();
-      pThis->bInRepeatAction = 0;
+      this->dwPressStartTick = dwNow;
+      this->bDownPressed = 1;
+      this->bInRepeatAction = 1;
+      this->pfnRepeatAction();
+      this->bInRepeatAction = 0;
       return 1;
     }
 
@@ -303,16 +289,16 @@ int __thiscall OnMouseDown(::SpinnerImplementation * pThis, D2UIMouseMsgStrc * p
 }
 
 // 1.14d mac: 000ee94a D2Client::UI::Spinner::SpinnerImplementation::OnMouseUp
-int __thiscall OnMouseUp(::SpinnerImplementation * pThis, D2UIMouseMsgStrc * pMsg) {
-    if (pThis->bMouseCaptured) {
-      pThis->nRepeatStep = 0;
-      pThis->bMouseCaptured = 0;
-      if (pThis->bUpPressed == 1) {
-        pThis->bUpPressed = 0;
+int SpinnerImplementation::OnMouseUp(D2UIMouseMsgStrc * pMsg) {
+    if (this->bMouseCaptured) {
+      this->nRepeatStep = 0;
+      this->bMouseCaptured = 0;
+      if (this->bUpPressed == 1) {
+        this->bUpPressed = 0;
         return 1;
       }
-      if (pThis->bDownPressed == 1) {
-        pThis->bDownPressed = 0;
+      if (this->bDownPressed == 1) {
+        this->bDownPressed = 0;
         return 1;
       }
     }
@@ -321,44 +307,39 @@ int __thiscall OnMouseUp(::SpinnerImplementation * pThis, D2UIMouseMsgStrc * pMs
 }
 
 // 1.14d mac: 000ee98a D2Client::UI::Spinner::SpinnerImplementation::OnChar
-int __thiscall OnChar(::SpinnerImplementation * pThis, D2UIMouseMsgStrc * pMsg) {
+int SpinnerImplementation::OnChar(D2UIMouseMsgStrc * pMsg) {
     return 0;
 }
 
 // 1.14d mac: 000ee992 D2Client::UI::Spinner::SpinnerImplementation::OnMouseMove
-int __thiscall OnMouseMove(::SpinnerImplementation * pThis, D2UIMouseMsgStrc * pMsg) {
+int SpinnerImplementation::OnMouseMove(D2UIMouseMsgStrc * pMsg) {
     return 0;
 }
 
 // 1.14d mac: 000ee99a D2Client::UI::Spinner::SpinnerImplementation::OnUpArrow
-int __thiscall OnUpArrow(::SpinnerImplementation * pThis, D2UIMouseMsgStrc * pMsg) {
+int SpinnerImplementation::OnUpArrow(D2UIMouseMsgStrc * pMsg) {
     return 0;
 }
 
 // 1.14d mac: 000ee9a2 D2Client::UI::Spinner::SpinnerImplementation::OnDownArrow
-int __thiscall OnDownArrow(::SpinnerImplementation * pThis, D2UIMouseMsgStrc * pMsg) {
+int SpinnerImplementation::OnDownArrow(D2UIMouseMsgStrc * pMsg) {
     return 0;
 }
 
 // 1.14d mac: 000ee9aa D2Client::UI::Spinner::SpinnerImplementation::OnRightArrow
-int __thiscall OnRightArrow(::SpinnerImplementation * pThis, D2UIMouseMsgStrc * pMsg) {
+int SpinnerImplementation::OnRightArrow(D2UIMouseMsgStrc * pMsg) {
     return 0;
 }
 
 // 1.14d mac: 000ee9b2 D2Client::UI::Spinner::SpinnerImplementation::OnLeftArrow
-int __thiscall OnLeftArrow(::SpinnerImplementation * pThis, D2UIMouseMsgStrc * pMsg) {
+int SpinnerImplementation::OnLeftArrow(D2UIMouseMsgStrc * pMsg) {
     return 0;
 }
 
-} // namespace D2Client::UI::Spinner::SpinnerImplementation
-
-static_assert(sizeof(void*) != 4 || sizeof(SpinnerImplementationClass) == sizeof(::SpinnerImplementation), "SpinnerImplementationClass is ::SpinnerImplementation");
-
 // 1.14d mac: 000ee4d6 D2Client::UI::Spinner::SpinnerImplementation::Constructor
-SpinnerImplementationClass::SpinnerImplementationClass(int nPosX, int nPosY, BOOL bHorizontal, void (*pfnRepeatAction)()) {
+SpinnerImplementation::SpinnerImplementation(int nPosX, int nPosY, BOOL bHorizontal, void (*pfnRepeatAction)()) {
     char szPath[260];
     D2GfxDataStrc sGfxData;
-    pVtable = (UIWidgetVtable*)(void*)D2Client::UI::Spinner::SpinnerImplementation::vftable;
     sprintf(szPath, "%s\\ui\\menu\\spinner", "DATA\\GLOBAL");
     DC6* pImage = D2Client::Core::Archive::ImageLoadDC6Ex(szPath, 0);
     nX = nPosX;
@@ -391,15 +372,5 @@ SpinnerImplementationClass::SpinnerImplementationClass(int nPosX, int nPosY, BOO
 }
 
 namespace D2Client::UI::Spinner::SpinnerImplementation {
-
-// 1.14d mac: 000ee620 D2Client::UI::Spinner::SpinnerImplementation::ScalarDeletingDestructor
-::SpinnerImplementation * __thiscall ScalarDeletingDestructor(::SpinnerImplementation * pThis, uint32_t nFlags) {
-    SpinnerImplementation::Destructor(pThis);
-    if (nFlags & 1 && pThis) {
-      Storm::Source::SMem::SMemFree(pThis, "delete", -1, 0);
-    }
-
-    return pThis;
-}
 
 } // namespace D2Client::UI::Spinner::SpinnerImplementation

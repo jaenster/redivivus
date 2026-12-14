@@ -4,7 +4,7 @@
   "file": "Source/D2Client/UI/Button/ButtonWrapper.cpp",
   "functions": [
     {
-      "name": "Destructor",
+      "name": "~ButtonWrapper",
       "address": "004badd0",
       "lines": [
         {
@@ -12,7 +12,7 @@
           "address": "004badd0"
         }
       ],
-      "namespace": "D2Client::UI::Button::ButtonWrapper",
+      "namespace": "ButtonWrapper",
       "calledFunctions": [
         "Destructor"
       ],
@@ -30,7 +30,7 @@
       ]
     },
     {
-      "name": "ScalarDeletingDestructor",
+      "name": "`scalar deleting dtor`",
       "address": "004bae30",
       "lines": [
         {
@@ -38,7 +38,7 @@
           "address": "004bae30"
         }
       ],
-      "namespace": "D2Client::UI::Button::ButtonWrapper",
+      "namespace": "ButtonWrapper",
       "calledFunctions": [
         "ScalarDeletingDestructor",
         "Destructor",
@@ -69,7 +69,7 @@
           "address": "004bae60"
         }
       ],
-      "namespace": "D2Client::UI::Button::ButtonWrapper",
+      "namespace": "ButtonWrapper",
       "calledFunctions": [
         "OnMouseWheel"
       ],
@@ -98,7 +98,7 @@
           "address": "004bae70"
         }
       ],
-      "namespace": "D2Client::UI::Button::ButtonWrapper",
+      "namespace": "ButtonWrapper",
       "calledFunctions": [
         "OnMouseDown"
       ],
@@ -127,7 +127,7 @@
           "address": "004bae80"
         }
       ],
-      "namespace": "D2Client::UI::Button::ButtonWrapper",
+      "namespace": "ButtonWrapper",
       "calledFunctions": [
         "OnMouseUp"
       ],
@@ -156,7 +156,7 @@
           "address": "004bae90"
         }
       ],
-      "namespace": "D2Client::UI::Button::ButtonWrapper",
+      "namespace": "ButtonWrapper",
       "calledFunctions": [
         "OnMouseMove"
       ],
@@ -185,7 +185,7 @@
           "address": "004baea0"
         }
       ],
-      "namespace": "D2Client::UI::Button::ButtonWrapper",
+      "namespace": "ButtonWrapper",
       "calledFunctions": [
         "Draw"
       ],
@@ -209,7 +209,7 @@
           "address": "004baeb0"
         }
       ],
-      "namespace": "D2Client::UI::Button::ButtonWrapper",
+      "namespace": "ButtonWrapper",
       "calledFunctions": [
         "OnChar"
       ],
@@ -238,7 +238,7 @@
           "address": "004baec0"
         }
       ],
-      "namespace": "D2Client::UI::Button::ButtonWrapper",
+      "namespace": "ButtonWrapper",
       "calledFunctions": [
         "OnDownArrow"
       ],
@@ -267,7 +267,7 @@
           "address": "004baed0"
         }
       ],
-      "namespace": "D2Client::UI::Button::ButtonWrapper",
+      "namespace": "ButtonWrapper",
       "calledFunctions": [
         "OnUpArrow"
       ],
@@ -296,7 +296,7 @@
           "address": "004baee0"
         }
       ],
-      "namespace": "D2Client::UI::Button::ButtonWrapper",
+      "namespace": "ButtonWrapper",
       "calledFunctions": [
         "OnRightArrow"
       ],
@@ -325,7 +325,7 @@
           "address": "004baef0"
         }
       ],
-      "namespace": "D2Client::UI::Button::ButtonWrapper",
+      "namespace": "ButtonWrapper",
       "calledFunctions": [
         "OnLeftArrow"
       ],
@@ -354,7 +354,7 @@
           "address": "004baf00"
         }
       ],
-      "namespace": "D2Client::UI::Button::ButtonWrapper",
+      "namespace": "ButtonWrapper",
       "calledFunctions": [
         "GetValue"
       ],
@@ -378,7 +378,7 @@
           "address": "004baf10"
         }
       ],
-      "namespace": "D2Client::UI::Button::ButtonWrapper",
+      "namespace": "ButtonWrapper",
       "calledFunctions": [
         "SetAccelerator"
       ],
@@ -398,7 +398,7 @@
       ]
     },
     {
-      "name": "ButtonWrapperClass",
+      "name": "ButtonWrapper",
       "address": "004bb0f0",
       "lines": [
         {
@@ -406,7 +406,7 @@
           "address": "004bb0f0"
         }
       ],
-      "namespace": "ButtonWrapperClass",
+      "namespace": "ButtonWrapper",
       "calledFunctions": [
         "Constructor",
         "SMemAlloc"
@@ -443,7 +443,7 @@
       ]
     },
     {
-      "name": "_ehhandler$?Destructor@ButtonWrapper@Button@UI@D2Client@@YIXPAU1@H@Z",
+      "name": "_ehhandler$??1ButtonWrapper@@UAE@XZ",
       "address": "006ca0b8",
       "lines": [
         {
@@ -454,7 +454,7 @@
       "namespace": ""
     },
     {
-      "name": "_ehhandler$??0ButtonWrapperClass@@QAE@HHHP6AHXZ@Z",
+      "name": "_ehhandler$??0ButtonWrapper@@QAE@HHHP6AHXZ@Z",
       "address": "006ca103",
       "lines": [
         {
@@ -465,7 +465,7 @@
       "namespace": ""
     },
     {
-      "name": "_unwindfunclet$??0ButtonWrapperClass@@QAE@HHHP6AHXZ@Z$0",
+      "name": "_unwindfunclet$??0ButtonWrapper@@QAE@HHHP6AHXZ@Z$0",
       "address": "006ca0f0",
       "lines": [
         {
@@ -476,7 +476,7 @@
       "namespace": ""
     },
     {
-      "name": "_unwindfunclet$??0ButtonWrapperClass@@QAE@HHHP6AHXZ@Z$1",
+      "name": "_unwindfunclet$??0ButtonWrapper@@QAE@HHHP6AHXZ@Z$1",
       "address": "006ca0f8",
       "lines": [
         {

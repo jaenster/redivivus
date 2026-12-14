@@ -3022,7 +3022,7 @@ void __stdcall FreeStaticTextBox() {
 void __stdcall DrawAllMessageLog() {
     ScreenMessage_t* pMessage;
     for (pMessage = gTextState.tAllMessagesMaybe.pHead; pMessage; pMessage = pMessage->pNext) {
-      gTextState.pTextMessageLogHead->pVtable->AddItem(gTextState.pTextMessageLogHead, pMessage->apwszLines[0], pMessage->apwszLines[1], pMessage->apwszLines[2], pMessage->apwszLines[3], pMessage->apwszLines[4], pMessage->apwszLines[5], 0, pMessage->color, 0, 0xd);
+      gTextState.pTextMessageLogHead->AddItem(pMessage->apwszLines[0], pMessage->apwszLines[1], pMessage->apwszLines[2], pMessage->apwszLines[3], pMessage->apwszLines[4], pMessage->apwszLines[5], 0, pMessage->color, 0, 0xd);
     }
 }
 
@@ -3104,7 +3104,7 @@ void __fastcall PrintGameString(uint16_t * wMessage, uint8_t nColor) {
 
     Sound::SoundPlaySound(SOUND_CURSOR_SWITCH, nullptr, 0, 0, 0);
     if (ui::GetUIFlag(UI_MSGLOG) && gTextState.pTextMessageLogHead) {
-      gTextState.pTextMessageLogHead->pVtable->Clear(gTextState.pTextMessageLogHead);
+      gTextState.pTextMessageLogHead->Clear();
       DrawAllMessageLog();
     }
 
@@ -3192,7 +3192,7 @@ void __fastcall PrintPartyMessage(uint16_t * wszText, uint8_t byColor) {
 
     bIsLineBreak = ui::GetUIFlag(UI_MSGLOG);
     if (bIsLineBreak && gTextState.pTextMessageLogHead) {
-      gTextState.pTextMessageLogHead->pVtable->Clear(gTextState.pTextMessageLogHead);
+      gTextState.pTextMessageLogHead->Clear();
       DrawAllMessageLog();
     }
 
@@ -6128,7 +6128,7 @@ void __stdcall OpenMessageLogDialog() {
       Dialog::SetHighlightStyle(gTextState.pDialogHandle, 1);
       Dialog::AddStringData(gTextState.pDialogHandle, D2Lang::StrTable::strtable::GetLocaleString(0xfc3), 0x15, 0, 4, 1, 0, 0);
       Dialog::AddStringData(gTextState.pDialogHandle, D2Lang::StrTable::strtable::GetLocaleString(0x1030), Inv::ScreenSizeY - 0xa5, 0, 0, 1, CloseMessageLogDialog, 1);
-      gTextState.pTextMessageLogHead = (::ListBoxWrapper*)new ListBoxWrapperClass(5, 0x41, ui::ScreenSizeX - 0x14, Inv::ScreenSizeY - 200, 2, 0, 0xd, nullptr, true);
+      gTextState.pTextMessageLogHead = new ListBoxWrapper(5, 0x41, ui::ScreenSizeX - 0x14, Inv::ScreenSizeY - 200, 2, 0, 0xd, nullptr, true);
       if (gTextState.pTextMessageLogHead) {
         Dialog::AllocDialogSub(gTextState.pDialogHandle, gTextState.pTextMessageLogHead, 0x19, 0x1e);
         DrawAllMessageLog();
@@ -6146,7 +6146,7 @@ void __stdcall FreeMessageLogDialog() {
       return;
     }
 
-    gTextState.pTextMessageLogHead->pVtable->ScalarDeletingDestructor(gTextState.pTextMessageLogHead, 1);
+    delete gTextState.pTextMessageLogHead;
     gTextState.pTextMessageLogHead = 0;
 }
 
@@ -6349,7 +6349,7 @@ void __stdcall FreeEverything() {
       gTextState.pDialogHandle = 0;
     }
     if (gTextState.pTextMessageLogHead) {
-      gTextState.pTextMessageLogHead->pVtable->ScalarDeletingDestructor(gTextState.pTextMessageLogHead, 1);
+      delete gTextState.pTextMessageLogHead;
       gTextState.pTextMessageLogHead = 0;
     }
 

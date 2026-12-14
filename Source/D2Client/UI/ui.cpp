@@ -4133,26 +4133,26 @@ void __stdcall CloseCurrentDialog() {
       gbKeyConfigModeActiveInDialog = 0;
     }
     if (gpDialogDefaultActionCallback) {
-      gnGoldDialogTransactionMode = gpDialogDefaultActionCallback->pVtable->GetValue(gpDialogDefaultActionCallback);
+      gnGoldDialogTransactionMode = gpDialogDefaultActionCallback->GetValue();
     }
     if (Dialog::gpDialog) {
       Dialog::FreeDialogStrc(Dialog::gpDialog);
       Dialog::gpDialog = 0;
     }
     if (gpCurrentDialog) {
-      gpCurrentDialog->pVtable->ScalarDeletingDestructor(gpCurrentDialog, 1);
+      delete gpCurrentDialog;
       gpCurrentDialog = 0;
     }
     if (gpDialogDefaultActionCallback) {
-      gpDialogDefaultActionCallback->pVtable->ScalarDeletingDestructor(gpDialogDefaultActionCallback, 1);
+      delete gpDialogDefaultActionCallback;
       gpDialogDefaultActionCallback = 0;
     }
     if (gpUiGoldTransactionDialog) {
-      gpUiGoldTransactionDialog->pVtable->ScalarDeletingDestructor(gpUiGoldTransactionDialog, 1);
+      delete gpUiGoldTransactionDialog;
       gpUiGoldTransactionDialog = 0;
     }
     if (gpUiGoldDialogCancelButton) {
-      gpUiGoldDialogCancelButton->pVtable->ScalarDeletingDestructor(gpUiGoldDialogCancelButton, 1);
+      delete gpUiGoldDialogCancelButton;
       gpUiGoldDialogCancelButton = 0;
     }
     if (gnGoldDialogTransactionType) {
@@ -4181,10 +4181,10 @@ int GoldInputOnEnterCallback() {
 // 1.14d mac: 000f96b2
 int __stdcall GoldDialogScrollCallback() {
     uint32_t uMaxGoldAvailable;
-    int nScrollDirection = gpCurrentDialog->pVtable->GetValue(gpCurrentDialog);
-    uint32_t uScrollDelta = gpCurrentDialog->pVtable->GetRepeatDelta(gpCurrentDialog, 0);
+    int nScrollDirection = gpCurrentDialog->GetValue();
+    uint32_t uScrollDelta = gpCurrentDialog->GetRepeatDelta(0);
     if (gpDialogDefaultActionCallback) {
-      gnGoldDialogTransactionMode = gpDialogDefaultActionCallback->pVtable->GetValue(gpDialogDefaultActionCallback);
+      gnGoldDialogTransactionMode = gpDialogDefaultActionCallback->GetValue();
     }
 
     uint32_t uGoldAmount = gnGoldDialogTransactionMode;
@@ -4209,7 +4209,7 @@ int __stdcall GoldDialogScrollCallback() {
 
     gnGoldDialogTransactionMode = uGoldAmount;
     if (gpDialogDefaultActionCallback) {
-      gpDialogDefaultActionCallback->pVtable->SetNumber(gpDialogDefaultActionCallback, uGoldAmount);
+      gpDialogDefaultActionCallback->SetNumber(uGoldAmount);
     }
 
     return 0;
@@ -4351,25 +4351,25 @@ void __fastcall ShowGoldTransactionDialog(int32_t nTransactionType) {
         pWordWrapLine = pNextWordWrapLine;
     }
 
-    gpCurrentDialog = (::SpinnerWrapper*)new SpinnerWrapperClass(0xdf, 0xdb, 0, (fpSpinnerRepeatAction)GoldDialogScrollCallback);
+    gpCurrentDialog = new SpinnerWrapper(0xdf, 0xdb, 0, (fpSpinnerRepeatAction)GoldDialogScrollCallback);
     Dialog::AllocDialogSub(Dialog::gpDialog, gpCurrentDialog, 0, 0);
-    gpDialogDefaultActionCallback = (::EditBoxWrapper*)new EditBoxWrapperClass(0x102, 0xe4, 100, 1, pnCurrentGold, 10, GoldInputOnEnterCallback, 1);
+    gpDialogDefaultActionCallback = new EditBoxWrapper(0x102, 0xe4, 100, 1, pnCurrentGold, 10, GoldInputOnEnterCallback, 1);
     Dialog::AllocDialogSub(Dialog::gpDialog, gpDialogDefaultActionCallback, 0, 0);
     if (gpDialogDefaultActionCallback) {
-        gpDialogDefaultActionCallback->pVtable->SetKeyRepeat(gpDialogDefaultActionCallback, 1);
+        gpDialogDefaultActionCallback->SetKeyRepeat(1);
     }
 
-    gpUiGoldTransactionDialog = (::ButtonWrapper*)new ButtonWrapperClass(0xfa, 0x11f, 0, GoldDialogConfirmCallback);
+    gpUiGoldTransactionDialog = new ButtonWrapper(0xfa, 0x11f, 0, GoldDialogConfirmCallback);
     Dialog::AllocDialogSub(Dialog::gpDialog, gpUiGoldTransactionDialog, 0, 0);
-    gpUiGoldTransactionDialog->pVtable->SetAccelerator(gpUiGoldTransactionDialog, 1);
-    gpUiGoldDialogCancelButton = (::ButtonWrapper*)new ButtonWrapperClass(0x163, 0x11f, 1, ButtonCallbackCloseDialog);
+    gpUiGoldTransactionDialog->SetAccelerator(1);
+    gpUiGoldDialogCancelButton = new ButtonWrapper(0x163, 0x11f, 1, ButtonCallbackCloseDialog);
     Dialog::AllocDialogSub(Dialog::gpDialog, gpUiGoldDialogCancelButton, 0, 0);
     if (nTransactionType == 2) {
         Trade::CancelTrade();
         return;
     }
     if ((nTransactionType == 3 || nTransactionType == 7 || nTransactionType == 6) && gpDialogDefaultActionCallback) {
-        gpDialogDefaultActionCallback->pVtable->SetNumber(gpDialogDefaultActionCallback, pnCurrentGold);
+        gpDialogDefaultActionCallback->SetNumber(pnCurrentGold);
     }
 }
 

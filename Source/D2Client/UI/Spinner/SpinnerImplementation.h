@@ -16,7 +16,7 @@
 
 // Forward declarations
 struct D2UIMouseMsgStrc;
-struct SpinnerImplementation;
+class SpinnerImplementation;
 #ifndef RECON_FPTD_fpSpinnerRepeatAction
 #define RECON_FPTD_fpSpinnerRepeatAction
 typedef void (*fpSpinnerRepeatAction)();
@@ -25,24 +25,8 @@ typedef void (*fpSpinnerRepeatAction)();
 namespace D2Client::UI::Spinner::SpinnerImplementation {
 
 // Function declarations
-void __thiscall Draw(::SpinnerImplementation * pThis);
-int __thiscall GetValue(::SpinnerImplementation * pThis);
-int __thiscall GetRepeatDelta(::SpinnerImplementation * pThis);
-int __thiscall OnMouseWheel(::SpinnerImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnMouseDown(::SpinnerImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnMouseUp(::SpinnerImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnChar(::SpinnerImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnMouseMove(::SpinnerImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnUpArrow(::SpinnerImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnDownArrow(::SpinnerImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnRightArrow(::SpinnerImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnLeftArrow(::SpinnerImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
-::SpinnerImplementation * __thiscall ScalarDeletingDestructor(::SpinnerImplementation * pThis, uint32_t nFlags);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
-void __thiscall Destructor(::SpinnerImplementation * pThis);
-BOOL __thiscall IsMouseOnUpButton(::SpinnerImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
-BOOL __thiscall IsMouseOnDownButton(::SpinnerImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
 #endif // D2_MODULE_D2Client
 
 } // namespace D2Client::UI::Spinner::SpinnerImplementation

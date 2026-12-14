@@ -4,7 +4,7 @@
   "file": "Source/D2Client/UI/Spinner/SpinnerWrapper.cpp",
   "functions": [
     {
-      "name": "Destructor",
+      "name": "~SpinnerWrapper",
       "address": "004bc1f0",
       "lines": [
         {
@@ -12,7 +12,7 @@
           "address": "004bc1f0"
         }
       ],
-      "namespace": "D2Client::UI::Spinner::SpinnerWrapper",
+      "namespace": "SpinnerWrapper",
       "calledFunctions": [
         "Destructor"
       ],
@@ -29,7 +29,7 @@
       ]
     },
     {
-      "name": "ScalarDeletingDestructor",
+      "name": "`scalar deleting dtor`",
       "address": "004bc250",
       "lines": [
         {
@@ -37,7 +37,7 @@
           "address": "004bc250"
         }
       ],
-      "namespace": "D2Client::UI::Spinner::SpinnerWrapper",
+      "namespace": "SpinnerWrapper",
       "calledFunctions": [
         "ScalarDeletingDestructor",
         "Destructor",
@@ -68,7 +68,7 @@
           "address": "004bc280"
         }
       ],
-      "namespace": "D2Client::UI::Spinner::SpinnerWrapper",
+      "namespace": "SpinnerWrapper",
       "calledFunctions": [
         "OnMouseWheel"
       ],
@@ -97,7 +97,7 @@
           "address": "004bc290"
         }
       ],
-      "namespace": "D2Client::UI::Spinner::SpinnerWrapper",
+      "namespace": "SpinnerWrapper",
       "calledFunctions": [
         "OnMouseDown"
       ],
@@ -126,7 +126,7 @@
           "address": "004bc2a0"
         }
       ],
-      "namespace": "D2Client::UI::Spinner::SpinnerWrapper",
+      "namespace": "SpinnerWrapper",
       "calledFunctions": [
         "OnMouseUp"
       ],
@@ -155,7 +155,7 @@
           "address": "004bc2b0"
         }
       ],
-      "namespace": "D2Client::UI::Spinner::SpinnerWrapper",
+      "namespace": "SpinnerWrapper",
       "calledFunctions": [
         "OnMouseMove"
       ],
@@ -184,7 +184,7 @@
           "address": "004bc2c0"
         }
       ],
-      "namespace": "D2Client::UI::Spinner::SpinnerWrapper",
+      "namespace": "SpinnerWrapper",
       "calledFunctions": [
         "Draw"
       ],
@@ -208,7 +208,7 @@
           "address": "004bc2d0"
         }
       ],
-      "namespace": "D2Client::UI::Spinner::SpinnerWrapper",
+      "namespace": "SpinnerWrapper",
       "calledFunctions": [
         "OnChar"
       ],
@@ -237,7 +237,7 @@
           "address": "004bc2e0"
         }
       ],
-      "namespace": "D2Client::UI::Spinner::SpinnerWrapper",
+      "namespace": "SpinnerWrapper",
       "calledFunctions": [
         "OnDownArrow"
       ],
@@ -266,7 +266,7 @@
           "address": "004bc2f0"
         }
       ],
-      "namespace": "D2Client::UI::Spinner::SpinnerWrapper",
+      "namespace": "SpinnerWrapper",
       "calledFunctions": [
         "OnUpArrow"
       ],
@@ -295,7 +295,7 @@
           "address": "004bc300"
         }
       ],
-      "namespace": "D2Client::UI::Spinner::SpinnerWrapper",
+      "namespace": "SpinnerWrapper",
       "calledFunctions": [
         "OnRightArrow"
       ],
@@ -324,7 +324,7 @@
           "address": "004bc310"
         }
       ],
-      "namespace": "D2Client::UI::Spinner::SpinnerWrapper",
+      "namespace": "SpinnerWrapper",
       "calledFunctions": [
         "OnLeftArrow"
       ],
@@ -353,7 +353,7 @@
           "address": "004bc320"
         }
       ],
-      "namespace": "D2Client::UI::Spinner::SpinnerWrapper",
+      "namespace": "SpinnerWrapper",
       "calledFunctions": [
         "GetValue"
       ],
@@ -377,7 +377,7 @@
           "address": "004bc330"
         }
       ],
-      "namespace": "D2Client::UI::Spinner::SpinnerWrapper",
+      "namespace": "SpinnerWrapper",
       "calledFunctions": [
         "GetRepeatDelta"
       ],
@@ -397,7 +397,7 @@
       ]
     },
     {
-      "name": "SpinnerWrapperClass",
+      "name": "SpinnerWrapper",
       "address": "004bc480",
       "lines": [
         {
@@ -405,7 +405,7 @@
           "address": "004bc480"
         }
       ],
-      "namespace": "SpinnerWrapperClass",
+      "namespace": "SpinnerWrapper",
       "calledFunctions": [
         "Constructor",
         "SMemAlloc"
@@ -441,7 +441,7 @@
       ]
     },
     {
-      "name": "_ehhandler$?Destructor@SpinnerWrapper@Spinner@UI@D2Client@@YIXPAU1@H@Z",
+      "name": "_ehhandler$??1SpinnerWrapper@@UAE@XZ",
       "address": "006ca1b8",
       "lines": [
         {
@@ -452,7 +452,7 @@
       "namespace": ""
     },
     {
-      "name": "_ehhandler$??0SpinnerWrapperClass@@QAE@HHHP6AXXZ@Z",
+      "name": "_ehhandler$??0SpinnerWrapper@@QAE@HHHP6AXXZ@Z",
       "address": "006ca203",
       "lines": [
         {
@@ -463,7 +463,7 @@
       "namespace": ""
     },
     {
-      "name": "_unwindfunclet$??0SpinnerWrapperClass@@QAE@HHHP6AXXZ@Z$0",
+      "name": "_unwindfunclet$??0SpinnerWrapper@@QAE@HHHP6AXXZ@Z$0",
       "address": "006ca1f0",
       "lines": [
         {
@@ -474,7 +474,7 @@
       "namespace": ""
     },
     {
-      "name": "_unwindfunclet$??0SpinnerWrapperClass@@QAE@HHHP6AXXZ@Z$1",
+      "name": "_unwindfunclet$??0SpinnerWrapper@@QAE@HHHP6AXXZ@Z$1",
       "address": "006ca1f8",
       "lines": [
         {
