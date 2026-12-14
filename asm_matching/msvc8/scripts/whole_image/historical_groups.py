@@ -230,5 +230,7 @@ def recover_units(args, dest, units):
     if len(pairs) != 32 or len({item["fragment"] for item in pairs}) != 32:
         raise ValueError("Unexpected fragment inventory")
     for row in pairs:
-        donor = units[row["fragment"]]
-        group(donor, units[row["unit"]], donor.stem.startswith("stpl_"))
+        # Template fragments, and a global fragment that defines an object of
+        # a dllexport class (Bnclient's gateway access), carry pick-any code
+        # COMDATs; LINK keeps one copy of each. Other code stays an error.
+        group(units[row["fragment"]], units[row["unit"]], allow_comdat=True)
