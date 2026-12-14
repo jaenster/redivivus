@@ -576,8 +576,6 @@ uint32_t __fastcall GetTimerFrame(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Ti
 // 1.14d mac: 001aba72
 static void __stdcall sTriggerTimerInternal(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nTimerType, fpTimerFunctionUnit nfpTimerFunction, int32_t nArg1, int32_t nArg2) {
     eD2UnitType eUnitType;
-    D2TimerStrc* pPrevHead;
-    D2TimerStrc** ppTimerListHead;
     if (nTimerType >= 0xf) {
       return;
     }
@@ -595,15 +593,7 @@ static void __stdcall sTriggerTimerInternal(::SGAMEDATA * pGame, D2UnitStrc * pU
       eUnitType = UnitGetType(pUnit);
     }
 
-    ppTimerListHead = pGame->pTimerQueue->pTimerListByType + Dispatch::aTimerIndexUnitTypeLookupTable[eUnitType];
-    pPrevHead = *ppTimerListHead;
-    pNewTimer->pNextTimerList = pPrevHead;
-    pNewTimer->pPrevTimerList = 0;
-    if (pPrevHead) {
-      pPrevHead->pPrevTimerList = pNewTimer;
-    }
-
-    *ppTimerListHead = pNewTimer;
+    LinkTimerAtHead(pGame->pTimerQueue->pTimerListByType + Dispatch::aTimerIndexUnitTypeLookupTable[eUnitType], pNewTimer);
 }
 
 // Triggers a timer for immediate execution without going through the scheduler. Calls sTriggerTimerInternal with NULL fpFunction (use default callback), nTimerType < 15 enforced. Used when animation ends or mode changes need instant callback invocation.
@@ -691,7 +681,6 @@ void __fastcall SetEventMapReveal(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Ti
 static void * keep_00540b20 = (0 ? (GetTimerQueue(*(::SGAMEDATA * *)0), (void *)0) : (void *)0);
 static void * keep_00540b30 = (0 ? (GetTimerListBucket(*(eD2UnitType *)0, *(int32_t *)0, *(::SGAMEDATA * *)0), (void *)0) : (void *)0);
 static void * keep_00540b70 = (0 ? (sGetDispatchBucketForFrame(*(eD2UnitType *)0, *(uint32_t *)0, *(::SGAMEDATA * *)0), (void *)0) : (void *)0);
-static void * keep_00540c10 = (0 ? (LinkTimerAtHead(*(D2TimerStrc * * *)0, *(D2TimerStrc * *)0), (void *)0) : (void *)0);
 static void * keep_00540ca0 = (0 ? (ReturnTimerToPool(*(D2TimerQueueStrc * *)0, *(D2TimerStrc * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Game::GAME::Event
