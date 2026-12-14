@@ -2597,17 +2597,7 @@ BOOL __stdcall ITEMSReadInfoFromStreamVersioned(uint8_t * pBytesAfterId, size_t 
 }
 
 // codegen-chosen: static with the buffer first, so VC8 gives it its own register convention as the original
-static __attribute__((noinline)) void __stdcall WriteClampedValueToBitBuffer(D2BitBufferStrc * pBitBuffer, uint32_t nValue, int32_t nBits) {
-    if (nBits != 32) {
-      nValue = min(max(nValue, 0), (1 << D2_SHIFT_COUNT(nBits)) - 1); // steer-ok: windef.h min/max macros
-    }
-
-    Fog::BitBuffer::WriteValueToBitBuffer(pBitBuffer, nValue, nBits);
-}
-
-// SerializeSimpleItem expands the clamped write in place, except for the two writes with a
-// variable bit count (gold and quest difficulty), which call the out-of-line copy.
-static D2_FORCEINLINE void ITEMS_WriteClampedValueInline(D2BitBufferStrc * pBitBuffer, uint32_t nValue, int32_t nBits) {
+static inline void __stdcall WriteClampedValueToBitBuffer(D2BitBufferStrc * pBitBuffer, uint32_t nValue, int32_t nBits) {
     if (nBits != 32) {
       nValue = min(max(nValue, 0), (1 << D2_SHIFT_COUNT(nBits)) - 1); // steer-ok: windef.h min/max macros
     }
@@ -2623,30 +2613,30 @@ static void __stdcall SerializeSimpleItem(D2UnitStrc * pItem, D2BitBufferStrc * 
       exit(-1);
     }
 
-    ITEMS_WriteClampedValueInline(pBitBuffer, GetItemDataItemVersion(pItem), 10);
-    ITEMS_WriteClampedValueInline(pBitBuffer, Units::GetAnimModeInline(pItem), 3);
+    WriteClampedValueToBitBuffer(pBitBuffer, GetItemDataItemVersion(pItem), 10);
+    WriteClampedValueToBitBuffer(pBitBuffer, Units::GetAnimModeInline(pItem), 3);
     if (!ITEMS_IsOnGroundInline(pItem)) {
-      ITEMS_WriteClampedValueInline(pBitBuffer, GetBodyLocation(pItem), 4);
-      ITEMS_WriteClampedValueInline(pBitBuffer, min(max((uint32_t)Units::GetXPosFromDynamicPathUnit(pItem), 0), 15), 4);
-      ITEMS_WriteClampedValueInline(pBitBuffer, min(max((uint32_t)Units::GetYPosFromDynamicPathUnit(pItem), 0), 15), 4);
-      ITEMS_WriteClampedValueInline(pBitBuffer, (char)(GetContainingInventoryPage(pItem) + 1), 3);
+      WriteClampedValueToBitBuffer(pBitBuffer, GetBodyLocation(pItem), 4);
+      WriteClampedValueToBitBuffer(pBitBuffer, min(max((uint32_t)Units::GetXPosFromDynamicPathUnit(pItem), 0), 15), 4);
+      WriteClampedValueToBitBuffer(pBitBuffer, min(max((uint32_t)Units::GetYPosFromDynamicPathUnit(pItem), 0), 15), 4);
+      WriteClampedValueToBitBuffer(pBitBuffer, (char)(GetContainingInventoryPage(pItem) + 1), 3);
     } else {
-      ITEMS_WriteClampedValueInline(pBitBuffer, Units::GetXPosFromDynamicPathUnitInline(pItem), 16);
-      ITEMS_WriteClampedValueInline(pBitBuffer, Units::GetYPosFromDynamicPathUnitInline(pItem), 16);
+      WriteClampedValueToBitBuffer(pBitBuffer, Units::GetXPosFromDynamicPathUnitInline(pItem), 16);
+      WriteClampedValueToBitBuffer(pBitBuffer, Units::GetYPosFromDynamicPathUnitInline(pItem), 16);
     }
 
     if (ITEM_GetItemData_eD2ItemFlagInline(pItem) & ITEMFLAG_BODYPART) {
       char* szPlayerName = GetItemDataPlayerName(pItem);
-      ITEMS_WriteClampedValueInline(pBitBuffer, GetItemDataFileIndex(pItem), 3);
-      ITEMS_WriteClampedValueInline(pBitBuffer, GetItemDataEarLevel(pItem), 7);
+      WriteClampedValueToBitBuffer(pBitBuffer, GetItemDataFileIndex(pItem), 3);
+      WriteClampedValueToBitBuffer(pBitBuffer, GetItemDataEarLevel(pItem), 7);
       do {
-        ITEMS_WriteClampedValueInline(pBitBuffer, *szPlayerName, 7);
+        WriteClampedValueToBitBuffer(pBitBuffer, *szPlayerName, 7);
       } while (*szPlayerName++);
     } else {
-      ITEMS_WriteClampedValueInline(pBitBuffer, GetItemsTxtCode(pItem), 32);
+      WriteClampedValueToBitBuffer(pBitBuffer, GetItemsTxtCode(pItem), 32);
       if (ITEMSIsA(pItem, ITEMTYPE_Gold)) {
         int nGold = Stats::StatsEx::StatsGetCurrentStat(pItem, UNITSTAT_gold, 0);
-        ITEMS_WriteClampedValueInline(pBitBuffer, nGold >= 0x1000, 1);
+        WriteClampedValueToBitBuffer(pBitBuffer, nGold >= 0x1000, 1);
         WriteClampedValueToBitBuffer(pBitBuffer, nGold, nGold >= 0x1000 ? 32 : 12);
       }
     }
@@ -2667,12 +2657,12 @@ static void __stdcall SerializeSimpleItem(D2UnitStrc * pItem, D2BitBufferStrc * 
       int nRealmData1 = 0;
       GetUnknown1(pItem, &nRealmData0, &nRealmData1);
       if (nRealmData1) {
-        ITEMS_WriteClampedValueInline(pBitBuffer, 1, 1);
-        ITEMS_WriteClampedValueInline(pBitBuffer, nRealmData0, 32);
-        ITEMS_WriteClampedValueInline(pBitBuffer, nRealmData1, 32);
-        ITEMS_WriteClampedValueInline(pBitBuffer, 0, 32);
+        WriteClampedValueToBitBuffer(pBitBuffer, 1, 1);
+        WriteClampedValueToBitBuffer(pBitBuffer, nRealmData0, 32);
+        WriteClampedValueToBitBuffer(pBitBuffer, nRealmData1, 32);
+        WriteClampedValueToBitBuffer(pBitBuffer, 0, 32);
       } else {
-        ITEMS_WriteClampedValueInline(pBitBuffer, 0, 1);
+        WriteClampedValueToBitBuffer(pBitBuffer, 0, 1);
       }
     }
 }
