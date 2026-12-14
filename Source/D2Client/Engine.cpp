@@ -546,22 +546,6 @@ BOOL __stdcall UIShowPopupDialog() {
     return bResult;
 }
 
-// Alternate draw mode game loop with different event handler table and loop function
-// 1.14d mac: 000aaffc
-static uint32_t RunDrawModeGameLoopAlt(int32_t nDrawMode, uint32_t dwRetVal) {
-    GAME::Game::SetDrawFunc(nDrawMode);
-    _Message::RegisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gsUIEngineFlagInit2, 4);
-    _Message::MessageGameLoop((::fpGameLoopFunction)LoaderPopupGameLoopCallback);
-    if (gbCharScreenCancelPressed) {
-      dwRetVal = 0;
-    }
-
-    _Message::UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gsUIEngineFlagInit2, 4);
-    GAME::Game::SetDrawFunc(0);
-    LoaderFreePopupImages();
-    return dwRetVal;
-}
-
 void __fastcall SetUnitFlag(D2UnitStrc * pUnit, uint16_t wFlag, BOOL bSet) {
     if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster)) {
       return;
@@ -709,6 +693,5 @@ void __fastcall CursorSetInitialized(BOOL bConnectionLost) {
 }
 
 static void * keep_0045fb80 = (0 ? (sUIIsMouseInRect(*(int32_t *)0, *(int32_t *)0, *(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
-static void * keep_004606de = (0 ? (RunDrawModeGameLoopAlt(*(int32_t *)0, *(uint32_t *)0), (void *)0) : (void *)0);
 
 } // namespace D2Client::Engine

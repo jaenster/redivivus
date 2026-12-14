@@ -759,41 +759,6 @@
       "dh": "e97902bd"
     },
     {
-      "name": "RunDrawModeGameLoopAlt",
-      "address": "004606de",
-      "lines": [
-        {
-          "line": 1,
-          "address": "004606de"
-        }
-      ],
-      "namespace": "D2Client::Engine",
-      "calledFunctions": [
-        "RunDrawModeGameLoopAlt",
-        "SetDrawFunc",
-        "GetHwnd",
-        "RegisterEventHandlerBatch",
-        "MessageGameLoop",
-        "UnregisterEventHandlerBatch",
-        "LoaderFreePopupImages"
-      ],
-      "usedTypes": [
-        "int32_t",
-        "uint32_t"
-      ],
-      "dh": "c091746b",
-      "paramStorage": [
-        [
-          "nDrawMode",
-          "ECX:4"
-        ],
-        [
-          "dwRetVal",
-          "ESI:4"
-        ]
-      ]
-    },
-    {
       "name": "SetUnitFlag",
       "address": "00460730",
       "lines": [
