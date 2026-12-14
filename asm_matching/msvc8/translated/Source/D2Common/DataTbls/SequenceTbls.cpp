@@ -2815,4 +2815,91 @@ D2MonSeqTxt gaPlayerSeqLeapAttack[104] = {
     {}
 }; D2_GLOBAL_GUARD(gaPlayerSeqLeapAttack, "D2Common::Merc::gaPlayerSeqLeapAttack");
 
+D2MonSeqTxt gaPlayerSeqDoubleThrow[12] = {
+    {
+        /* .sequence = */ 0x0,
+        /* .mode = */ 0xb,
+        /* .frame = */ 0x2,
+        /* .dir = */ 0x0,
+        /* .event = */ 0x0
+    },
+    {
+        /* .sequence = */ 0x0,
+        /* .mode = */ 0xb,
+        /* .frame = */ 0x3,
+        /* .dir = */ 0x0,
+        /* .event = */ 0x0
+    },
+    {
+        /* .sequence = */ 0x0,
+        /* .mode = */ 0xb,
+        /* .frame = */ 0x4,
+        /* .dir = */ 0x0,
+        /* .event = */ 0x0
+    },
+    {
+        /* .sequence = */ 0x0,
+        /* .mode = */ 0xb,
+        /* .frame = */ 0x6,
+        /* .dir = */ 0x0,
+        /* .event = */ 0x0
+    },
+    {
+        /* .sequence = */ 0x0,
+        /* .mode = */ 0xb,
+        /* .frame = */ 0x7,
+        /* .dir = */ 0x0,
+        /* .event = */ 0x0
+    },
+    {
+        /* .sequence = */ 0x0,
+        /* .mode = */ 0xb,
+        /* .frame = */ 0x8,
+        /* .dir = */ 0x0,
+        /* .event = */ 0x1
+    },
+    {
+        /* .sequence = */ 0x0,
+        /* .mode = */ 0xf,
+        /* .frame = */ 0x2,
+        /* .dir = */ 0x0,
+        /* .event = */ 0x0
+    },
+    {
+        /* .sequence = */ 0x0,
+        /* .mode = */ 0xf,
+        /* .frame = */ 0x4,
+        /* .dir = */ 0x0,
+        /* .event = */ 0x0
+    },
+    {
+        /* .sequence = */ 0x0,
+        /* .mode = */ 0xf,
+        /* .frame = */ 0x5,
+        /* .dir = */ 0x0,
+        /* .event = */ 0x0
+    },
+    {
+        /* .sequence = */ 0x0,
+        /* .mode = */ 0xf,
+        /* .frame = */ 0x7,
+        /* .dir = */ 0x0,
+        /* .event = */ 0x1
+    },
+    {
+        /* .sequence = */ 0x0,
+        /* .mode = */ 0xf,
+        /* .frame = */ 0x8,
+        /* .dir = */ 0x0,
+        /* .event = */ 0x0
+    },
+    {
+        /* .sequence = */ 0x0,
+        /* .mode = */ 0xf,
+        /* .frame = */ 0xa,
+        /* .dir = */ 0x0,
+        /* .event = */ 0x0
+    }
+}; D2_GLOBAL_GUARD(gaPlayerSeqDoubleThrow, "D2Common::Merc::gaPlayerSeqDoubleThrow");
+
 }} // namespace D2Common::Merc
