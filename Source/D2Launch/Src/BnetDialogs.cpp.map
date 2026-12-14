@@ -96,6 +96,28 @@
       ]
     },
     {
+      "name": "EditboxCallbackMainMenuEnterEmailCleanup",
+      "address": "00436d40",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00436d40"
+        }
+      ],
+      "namespace": "D2Launch::MainMenus",
+      "calledFunctions": [
+        "EditboxCallbackMainMenuEnterEmailCleanup",
+        "EnterEmailCleanup"
+      ],
+      "dh": "36a09190",
+      "paramStorage": [
+        [
+          "pUnknown",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
       "name": "BnetConnectionPollCallback",
       "address": "004374f0",
       "lines": [
