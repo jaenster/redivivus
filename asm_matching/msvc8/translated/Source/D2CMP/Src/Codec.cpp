@@ -668,8 +668,8 @@ static D2_FORCEINLINE uint32_t CODEC_ReadSignedBits(int nNumBits, D2CodecBitStat
     return nValue;
 }
 
-// Rounds the bit position up to the next byte.
-static D2_FORCEINLINE void CODEC_AlignBitStateToByte(D2CodecBitStateStrc * pBitState) {
+// Rounds the bit position up to the next byte. 0060b1d0 is the out-of-line copy, with no callers.
+inline void __fastcall BitStreamAlignToByte(D2CodecBitStateStrc * pBitState) {
     const uint32_t nPos = (pBitState->nBitOffset + 7) & ~7u;
     pBitState->nBitOffset = nPos & 0x1f;
     pBitState->pCurWord += nPos / 32;
@@ -771,7 +771,7 @@ void * __fastcall DecompressAllFrames(uint32_t * pdwCompressedData, D2PoolManage
       }
 
       if (nOptTotal) {
-        CODEC_AlignBitStateToByte(&sBitState);
+        BitStreamAlignToByte(&sBitState);
         uint8_t* pOptData = CODEC_GetBytePointer(&sBitState);
         for (D2CodecFrameComponentStrc* pOptComp = gCodecFrameWorkBuffer; pOptComp < pCompEnd; ++pOptComp) {
           if (pOptComp->nDataOffset) {
@@ -882,7 +882,7 @@ void * __fastcall DecompressAllFrames(uint32_t * pdwCompressedData, D2PoolManage
         }
       }
 
-      CODEC_AlignBitStateToByte(&sBitState);
+      BitStreamAlignToByte(&sBitState);
     }
 
     LeaveCriticalSection(&CelCmp::gCelDecompressCritSect);

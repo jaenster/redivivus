@@ -2631,13 +2631,6 @@ void __fastcall BitStreamAdvanceBits(D2CodecBitStateStrc * pThis, int, int32_t n
     pThis->pCurWord += (int)nNewBitPos / 32;
 }
 
-// Rounds the bit position up to a whole byte. 0060b1d0 has no callers; a sibling of BitStreamAdvanceBits.
-void __fastcall BitStreamAlignToByte(D2CodecBitStateStrc * pBitState) {
-    uint32_t nAligned = pBitState->nBitOffset + 7 & ~7;
-    pBitState->nBitOffset = nAligned & 0x1f;
-    pBitState->pCurWord += nAligned >> 5;
-}
-
 void __stdcall GfxInitGlobalCriticalSection() {
     LONG nTmp = InterlockedIncrement(&lpAddend_008f03e4);
     if (nTmp != 1) {

@@ -4,6 +4,17 @@
   "file": "Source/D2CMP/Src/Codec.cpp",
   "functions": [
     {
+      "name": "BitStreamAlignToByte",
+      "address": "0060b1d0",
+      "lines": [
+        {
+          "line": 672,
+          "address": "0060b1d0"
+        }
+      ],
+      "namespace": "D2CMP::SRC::Codec"
+    },
+    {
       "name": "BitStreamGetBitPosition",
       "address": "0060b1f0",
       "lines": [
