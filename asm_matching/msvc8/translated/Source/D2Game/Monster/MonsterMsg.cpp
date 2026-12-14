@@ -298,15 +298,6 @@ void __fastcall SendUpdateToClient(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Cl
 
 namespace D2Game { namespace UNIT {
 
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-// steer-ok: generated-form FlagBit getter
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_0(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlagsEx >> 0 & 1;
-}
-
 static void __stdcall sMonsterSendNpcEnchantsToClient(D2ClientStrc * pClient, D2UnitStrc * pUnit) {
     uint32_t nUnitGUID;
     uint32_t nMonFlags = D2Game::Monster::GetMonsterFlags(pUnit, 1);
@@ -352,15 +343,6 @@ static void __stdcall sMonsterSendNpcHealthUpdate(D2ClientStrc * pClient, D2Unit
 
 using ::D2Common::Units::GetType;
 
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-// steer-ok: generated-form FlagBit getter
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_16(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlagsEx >> 16 & 1;
-}
-
 // Server-side per-unit update flush: emits all pending network packets for one unit to one client (pClient) based on the unit's eUnitFlags/eUnitFlagsEx. Sends a 0x15 reassign packet on UNITFLAGEX_TELEPORTED (with current x/y) and refreshes room visibility; flushes monster update (DOUPDATE), queued unit messages, hover text, proxy/merc inventory items (HASINV), sound, NPC health, and (when nIsNew==0) state/overlay/enchant updates. Reads StatesHasAnyGfxFlag / STATLIST_HasChangedStats to decide state/overlay sends, and clears UNITFLAG_MONMODEISCHANGING.
 // 1.14d mac: 001dd4dd D2Game::UNIT::Item::PacketUpdateForClient
 void __fastcall PacketUpdateForClient(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2ClientStrc * pClient, int32_t nIsNew) {
@@ -372,7 +354,7 @@ void __fastcall PacketUpdateForClient(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
     uint32_t nMercType;
     if (pUnit) {
       int32_t wPosY;
-      if (FlagBit_D2UnitStrc_eUnitFlagsEx_16(pUnit)) {
+      if (D2Common::Units::CheckFlagWithMask(pUnit, UNITFLAGEX_TELEPORTED)) {
         wPosY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
         wPosX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
         GAME::SCmd::SendWarpXY(pClient, '\x15', GetType(pUnit), GetGUIDInline(pUnit), wPosX, wPosY, '\x01');
@@ -390,7 +372,7 @@ void __fastcall PacketUpdateForClient(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
       if (D2Common::Units::CheckFlags(pUnit, UNITFLAG_HASTXTMSG)) {
         SUnitMsg::PlayerSendHoverTextToClient(pUnit, pClient);
       }
-      if (FlagBit_D2UnitStrc_eUnitFlagsEx_0(pUnit)) {
+      if (D2Common::Units::CheckFlagWithMask(pUnit, UNITFLAGEX_HASINV)) {
         pPlayer = GAME::Clients::ClientGetControlUnit(pClient, 0);
         if (pPlayer) {
           bIsInNpcState2 = D2Game::Monster::MonsterAI::NpcStateIs2(pUnit, pPlayer);
