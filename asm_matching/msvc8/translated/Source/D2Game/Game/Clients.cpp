@@ -2185,7 +2185,7 @@ void __fastcall ClientJoinGame2(::SGAMEDATA * pGame, D2ClientStrc * pClient, uin
 
 // pRoom in EAX, pClient in EDI: SendUnitUpdateToClient for every unit in pRoom->pUnitList (pRoomNext chain); halts (line 98) on a NULL room.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
-static void __stdcall SendRoomUnitUpdates(D2RoomStrc * pRoom, D2ClientStrc * pClient) {
+static inline void __stdcall SendRoomUnitUpdates(D2RoomStrc * pRoom, D2ClientStrc * pClient) {
     D2UnitStrc* pUnit;
     if (!pRoom) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x62);
@@ -2207,15 +2207,7 @@ void __fastcall UpdateFuncForUnits(D2RoomStrc * pRoom, D2ClientStrc * pClient) {
 
     D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pRoom, &ppAdjacentRooms, &nRoomCount);
     for (uint32_t nRoomIdx = 0; nRoomIdx < (uint32_t)nRoomCount; nRoomIdx++) {
-      D2RoomStrc* pAdjacentRoom = ppAdjacentRooms[nRoomIdx];
-      if (!pAdjacentRoom) {
-        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x62);
-        exit(-1);
-      }
-
-      for (D2UnitStrc* pUnit = pAdjacentRoom->pUnitList; pUnit; pUnit = pUnit->pRoomNext) {
-        UNIT::SUnit::SendUnitUpdateToClient(pUnit, pClient);
-      }
+      SendRoomUnitUpdates(ppAdjacentRooms[nRoomIdx], pClient);
     }
 }
 
@@ -2292,7 +2284,6 @@ void __stdcall Unknown2(uint32_t dwParam) {
 
 }
 
-static void * keep_0053a6a0 = (0 ? (SendRoomUnitUpdates(*(D2RoomStrc * *)0, *(D2ClientStrc * *)0), (void *)0) : (void *)0);
 
 static void * keep_0053aa70 = (0 ? (ClearTargetIfMatch(*(::SGAMEDATA * *)0, *(D2UnitStrc * *)0, *(D2UnitStrc * *)0), (void *)0) : (void *)0);
 
