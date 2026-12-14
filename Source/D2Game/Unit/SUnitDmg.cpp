@@ -1387,7 +1387,7 @@ static void __stdcall sDamageApplyLifeAndManaLeech(::SGAMEDATA * pGame, D2UnitSt
       {
         eD2UnitType eTransformType = D2Common::Units::GetTypeInline(pAttacker);
         int nAttackerClassId = D2Common::Units::GetClassIdInline(pAttacker);
-        int nAttackerMode = D2Common::Units::GetAnimModeInline(pAttacker);
+        int nAttackerMode = D2Common::Units::GetAnimMode(pAttacker);
         D2Common::Skills::GetStateTransformGfx(pAttacker, &eTransformType, &nAttackerClassId, &nAttackerMode, ".\\UNIT\\SUnitDmg.cpp", 0x64c);
         eAttackerType = eTransformType;
       }

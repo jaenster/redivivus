@@ -4193,7 +4193,7 @@ lFailed:
     return 0;
 }
 
-using ::D2Common::Units::GetAnimModeInline;
+using ::D2Common::Units::GetAnimMode;
 
 // Server-side: equips the item nItemGUID onto body slot eTargetBodyLoc for pUnit, specifically handling the weapon/shield arm-swap case (L_ARM<->R_ARM). Validates the item exists and is in the cursor/GetHit state, that the equip action resolves to slot type 7, and equip requirements pass. Frees the conflicting arm slot: unequips the existing arm item, places it back into the inventory grid (or fails), then equips the new item to the target slot, updating socketed stats, weapon skills, body-loc, page, and item command flags, and recalculates equipped item states. Writes a result token into pOutToken->nToken (1 = blocked). Returns 1 on full success, 0 otherwise; halts (Fog error) on null game/unit or inventory inconsistency.
 // @sourcefile .\ITEMS\ItemMode.cpp
@@ -4246,7 +4246,7 @@ BOOL __fastcall EquipItemToBodyLoc2(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWO
       exit(-1);
     }
 
-    if (GetAnimModeInline(pSwapArmItem) != eD2ItemAnimMode_ns::Equipment) {
+    if (GetAnimMode(pSwapArmItem) != eD2ItemAnimMode_ns::Equipment) {
       *pOutToken = 1;
       return 0;
     }
@@ -4687,7 +4687,7 @@ BOOL __fastcall UseItemOnItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t n
       SendStackableUsagePackets(pUnit, ".\\ITEMS\\ItemMode.cpp", 0xfdd);
       return 0;
     }
-    if (D2Common::Units::GetAnimModeInline(pScrollItem) == eD2ItemAnimMode_ns::Belt && !D2Common::ITEMS::Items::ITEMSIsA(pScrollItem, ITEMTYPE_Scroll)) {
+    if (D2Common::Units::GetAnimMode(pScrollItem) == eD2ItemAnimMode_ns::Belt && !D2Common::ITEMS::Items::ITEMSIsA(pScrollItem, ITEMTYPE_Scroll)) {
       *bResult = 1;
       return 0;
     }
@@ -5083,7 +5083,7 @@ BOOL __fastcall PlaceItemInCube(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t
       return 0;
     }
 
-    if (GetAnimModeInline(pCube) != eD2ItemAnimMode_ns::Container || D2Common::ITEMS::Items::GetItemsTxtCode(pCube) != 0x20786f62) {
+    if (GetAnimMode(pCube) != eD2ItemAnimMode_ns::Container || D2Common::ITEMS::Items::GetItemsTxtCode(pCube) != 0x20786f62) {
       *eResult = 1;
       return 0;
     }
@@ -5109,7 +5109,7 @@ BOOL __fastcall PlaceItemInCube(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t
     }
 
     if (GetTypeInline(pCube) == UNIT_ITEM) {
-      if (GetAnimModeInline(pCube) != eD2ItemAnimMode_ns::Container) {
+      if (GetAnimMode(pCube) != eD2ItemAnimMode_ns::Container) {
         *eResult = 1;
         return 0;
       }

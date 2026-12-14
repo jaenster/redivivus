@@ -414,7 +414,7 @@ static int __stdcall sPlrSaveRestoreEquippedItem(::SGAMEDATA * pGame, D2UnknownI
 // @sourcefile .\PLAYER\PlrSave.cpp
 // 1.14d mac: 0020961b
 static int __stdcall sPlrSaveRestoreItemToBodyLoc(D2UnitStrc * pUnit, ::SGAMEDATA * pGame, D2UnitStrc * pUnit2, D2UnitStrc * pParentItem) {
-    switch (D2Common::Units::GetAnimModeInline(pUnit)) {
+    switch (D2Common::Units::GetAnimMode(pUnit)) {
       case InItem:
         if (pParentItem) {
           D2Common::Units::ChangeAnimMode(pUnit, Cursor);

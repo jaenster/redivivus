@@ -4316,7 +4316,7 @@ int __fastcall Hits(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarge
       }
 
       D2Common::Units::Missile::SetOwner(pUnit, pTarget);
-      if (!sCheckCollisionMode(D2Common::Units::GetAnimModeInline(pUnit), pTarget)) {
+      if (!sCheckCollisionMode(D2Common::Units::GetAnimMode(pUnit), pTarget)) {
         return 1;
       }
       if (pOwner && !UNIT::SUnit::CheckIfCanAttackTarget(pGame, pOwner, pTarget) && !pMissilesTxt->CollideFriend) {
@@ -4418,7 +4418,7 @@ int __fastcall SrvDoFuncBasicMissile(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
       return Hits(pGame, pUnit, nullptr, 1);
     }
 
-    const uint32_t nCollideType = D2Common::Units::GetAnimModeInline(pUnit);
+    const uint32_t nCollideType = D2Common::Units::GetAnimMode(pUnit);
     if (nCollideType != MISSILE_COLLIDE_NONE) {
       D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
       D2DynamicPathStrc* pDynamicPath = pUnit->pPath.pDynamicPath;

@@ -73,7 +73,7 @@ using ::D2Common::Units::GetTypeInline;
 
 using ::D2Common::Units::GetClassIdInline;
 
-using ::D2Common::Units::GetAnimModeInline;
+using ::D2Common::Units::GetAnimMode;
 
 static_assert(sizeof(void*) != 4 || sizeof(D2NPCMessageStrc) == 0xc, "the NPC gossip table rows are 0xc bytes");
 
@@ -1730,7 +1730,7 @@ BOOL __fastcall IsPortalFromDuriel(::SGAMEDATA * pGame, POINT * pPoint, eD2Level
 
 // 1.14d mac: 00216ad5
 BOOL __fastcall OpenQuestChest(D2ObjectOperateFnArg * pOperation) {
-    if (D2Common::Units::GetAnimModeInline(pOperation->sArg.pVictim) == eD2ObjectAnimMode_ns::Neutral) {
+    if (D2Common::Units::GetAnimMode(pOperation->sArg.pVictim) == eD2ObjectAnimMode_ns::Neutral) {
       POINT sCoords;
       D2Common::Units::GetCoords(pOperation->sArg.pVictim, &sCoords);
       D2ObjectsTxt* pObjectsTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(pOperation->nObjectClassId);
@@ -2585,7 +2585,7 @@ BOOL __fastcall CheckNearbyPrisoners(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
       D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pRoom, &ppAdjacentRooms, (int*)&nRoomCount);
       for (uint32_t nRoomIndex = 0; nRoomIndex < nRoomCount; ++nRoomIndex) {
         for (D2UnitStrc* pIterUnit = ppAdjacentRooms[nRoomIndex]->pUnitList; pIterUnit; pIterUnit = pIterUnit->pRoomNext) {
-          if (GetTypeInline(pIterUnit) == UNIT_MONSTER && GetClassIdInline(pIterUnit) == 0x1b2 && GetAnimModeInline(pIterUnit) == eD2MonsterAnimMode_ns::Dead) {
+          if (GetTypeInline(pIterUnit) == UNIT_MONSTER && GetClassIdInline(pIterUnit) == 0x1b2 && GetAnimMode(pIterUnit) == eD2MonsterAnimMode_ns::Dead) {
             return 1;
           }
         }

@@ -248,7 +248,7 @@ using ::D2Common::Units::GetGUIDInline;
 using ::D2Common::Units::GetTypeInline;
 using ::D2Common::Units::GetXPosFromDynamicPathUnitInline;
 using ::D2Common::Units::GetYPosFromDynamicPathUnitInline;
-using ::D2Common::Units::GetAnimModeInline;
+using ::D2Common::Units::GetAnimMode;
 
 static inline int MONSTERAI_ValidateMonStatsId(int nMonStatsId) {
     if (nMonStatsId < 0 || nMonStatsId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
@@ -2734,7 +2734,7 @@ void __fastcall ThinkHireable(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParam
       D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_inferno, 0);
     }
 
-    uint32_t nMode = D2Common::Units::GetAnimModeInline(pUnit);
+    uint32_t nMode = D2Common::Units::GetAnimMode(pUnit);
     if (nMode == eD2MonsterAnimMode_ns::Walk || nMode == eD2MonsterAnimMode_ns::Run) {
       return;
     }
@@ -4330,7 +4330,7 @@ void __fastcall ThinkGoodNpcRanged(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Ai
 // AI Function1 for aggressive-neutral monsters (e.g. Barricade animals). Only acts in Neutral anim and outside town. If a target exists: 80% chance attack via CalledOnEndAiFunction1(4) when in combat range, else 30% walk toward target. Without a target: 20% random wander, else idle for 10 frames.
 // 1.14d mac: 002a62b4
 void __fastcall ThinkSpecialHireNoOwner(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
-    if (D2Common::Units::GetAnimModeInline(pUnit) != eD2MonsterAnimMode_ns::Neutral) {
+    if (D2Common::Units::GetAnimMode(pUnit) != eD2MonsterAnimMode_ns::Neutral) {
       PlanNextAiMove(pGame, pUnit, 5);
       return;
     }

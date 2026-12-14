@@ -2619,7 +2619,7 @@ BOOL __stdcall IsInMovingMode(D2UnitStrc * pUnit) {
         }
       case UNIT_MONSTER:
         {
-          switch (GetAnimModeInline(pUnit)) {
+          switch (GetAnimMode(pUnit)) {
             case Walk:
 
             case eD2PlayerAnimMode_ns::Skill3:
@@ -3385,7 +3385,7 @@ uint32_t __stdcall GetFrameBonus(D2UnitStrc * pUnit) {
 }; D2_STATIC_GUARD(gaClassWeaponFrameBonus, "D2Common::Units::GetFrameBonus::gaClassWeaponFrameBonus");
     eD2UnitType eUnitType = GetType(pUnit);
     int nClassId = GetClassIdInline(pUnit);
-    int nAnimMode = GetAnimModeInline(pUnit);
+    int nAnimMode = GetAnimMode(pUnit);
     Skills::GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nAnimMode, ".\\UNITS\\Units.cpp", 0x118a);
     if (eUnitType != UNIT_PLAYER) {
       return 0;
@@ -3812,7 +3812,7 @@ BOOL __stdcall InitAnimMode(D2UnitStrc * pUnitArg) {
     pUnitArg->nActionFrame = 0;
     pUnitArg->nGfxCurrentFrame = GetFrameBonus(pUnitArg) << 8;
     eD2UnitType eUnitType = GetType(pUnitArg);
-    int nAnimMode = GetAnimModeInline(pUnitArg);
+    int nAnimMode = GetAnimMode(pUnitArg);
     int nClassId = GetClassIdInline(pUnitArg);
     Skills::GetStateTransformGfx(pUnitArg, &eUnitType, &nClassId, &nAnimMode, ".\\UNITS\\Units.cpp", 0x958);
     switch (eUnitType) {

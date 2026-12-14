@@ -1204,7 +1204,7 @@ BOOL __fastcall MonmodeProcessSkillCast(::SGAMEDATA * pGame, D2UnitStrc * pUnit)
       return 1;
     }
 
-    const uint32_t bHasSequence = sHasAnimModeSequence(pUnit, D2Common::Units::GetAnimModeInline(pUnit));
+    const uint32_t bHasSequence = sHasAnimModeSequence(pUnit, D2Common::Units::GetAnimMode(pUnit));
     if (bHasSequence) {
       UNIT::SUnit::ProcessUnitMovement(pGame, pUnit);
       D2Common::Units::AdvanceAnimFrame(pUnit);

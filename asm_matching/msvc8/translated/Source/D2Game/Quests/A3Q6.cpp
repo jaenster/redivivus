@@ -641,7 +641,7 @@ void __fastcall MonsterKilledCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
 void __fastcall TimerCallbackMephistoApproach(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit) {
     D2QuestDataA3Q6Strc* pA3Q6Data = pQuestData->pQuestSpecificData.pA3Q6;
     if (pA3Q6Data->nMephistoApproachMode == 2) {
-      const uint32_t eAnimMode = D2Common::Units::GetAnimModeInline(pUnit);
+      const uint32_t eAnimMode = D2Common::Units::GetAnimMode(pUnit);
       if (eAnimMode == Walk) {
         return;
       }

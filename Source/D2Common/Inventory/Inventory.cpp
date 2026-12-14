@@ -869,7 +869,7 @@ static BOOL __stdcall sPlaceItemInGrid(D2InventoryStrc * pInventory, D2UnitStrc 
       return 0;
     }
 
-    if (Units::GetAnimModeInline(pUnit) == eD2ItemAnimMode_ns::Ground && Units::UnitGetRoom(pUnit)) {
+    if (Units::GetAnimMode(pUnit) == eD2ItemAnimMode_ns::Ground && Units::UnitGetRoom(pUnit)) {
       if (Units::CheckFlagWithMask(pUnit, UNITFLAGEX_SERVERUNIT)) {
         DUNGEON::Dungeon::AllocDrlgDelete(Units::UnitGetRoom(pUnit), Units::GetType(pUnit), Units::GetGUIDInline(pUnit));
       }

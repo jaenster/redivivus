@@ -248,7 +248,7 @@ using ::D2Common::Units::GetGUIDInline;
 using ::D2Common::Units::GetType;
 using ::D2Common::Units::GetXPosFromDynamicPathUnitInline;
 using ::D2Common::Units::GetYPosFromDynamicPathUnitInline;
-using ::D2Common::Units::GetAnimModeInline;
+using ::D2Common::Units::GetAnimMode;
 
 uint32_t __fastcall ReturnFirstArgument2(uint32_t * pdwParam) {
     return *pdwParam;

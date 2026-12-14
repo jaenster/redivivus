@@ -245,7 +245,7 @@ using ::D2Common::Units::GetGUIDInline;
 using ::D2Common::Units::GetTypeInline;
 using ::D2Common::Units::GetXPosFromDynamicPathUnitInline;
 using ::D2Common::Units::GetYPosFromDynamicPathUnitInline;
-using ::D2Common::Units::GetAnimModeInline;
+using ::D2Common::Units::GetAnimMode;
 
 static inline void MONSTERAI_DieInline(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     if (pUnit) {
@@ -1017,7 +1017,7 @@ D2UnitStrc * __fastcall FindFallenForRevival(::SGAMEDATA * pGame, D2UnitStrc * p
       int32_t nBaseId = D2Common::DATATBLS::MonsterTbls::ValidateClassIdInline(D2Common::DATATBLS::MonsterTbls::MonStatsGetBaseId(pCandidate));
       if ((nBaseId == 0x13 || nBaseId == 0x3a)
         && !D2Common::Stats::StatsEx::StatsGetAlignment(pCandidate) && D2Common::Units::CheckFlags(pCandidate, UNITFLAG_TARGETABLE)
-        && !D2Common::DATATBLS::ItemStats::StatesHasUdeadFlagState(pCandidate) && GetAnimModeInline(pCandidate) == Kick
+        && !D2Common::DATATBLS::ItemStats::StatesHasUdeadFlagState(pCandidate) && GetAnimMode(pCandidate) == Kick
         && !D2Common::DATATBLS::ItemStats::StatesHasHideFlagState(pCandidate)) {
         int32_t nDistToUnit = GetDistanceBetween(pUnit, pCandidate);
         if (nDistToUnit <= pScan->nMaxScanRadius && !Monsters::CheckMonsterType(pCandidate, 0xc)) {

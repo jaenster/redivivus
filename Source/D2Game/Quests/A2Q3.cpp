@@ -557,7 +557,7 @@ BOOL __fastcall OperateFuncActivateTaintedSunAltar(D2ObjectOperateFnArg * pOpera
     }
 
     D2UnitStrc* pObject = pOperation->sArg.pVictim;
-    if (D2Common::Units::GetAnimModeInline(pObject) != eD2ObjectAnimMode_ns::Neutral) {
+    if (D2Common::Units::GetAnimMode(pObject) != eD2ObjectAnimMode_ns::Neutral) {
       return 0;
     }
 

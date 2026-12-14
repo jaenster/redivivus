@@ -233,7 +233,7 @@ BOOL PLRMODES_CanInterruptCurrentMode_Extern(uint32_t nNewMode, ::SGAMEDATA * pG
     return ::D2Game::PLAYER::PlayerModes::sPlrModesCanInterruptCurrentMode(nNewMode, pGame, pUnit);
 }
 
-using ::D2Common::Units::GetAnimModeInline;
+using ::D2Common::Units::GetAnimMode;
 
 // Attempts to cancel current player mode and initiate movement to a target location. Validates unit state, checks for blocking modes, and dispatches path-finding for the move.
 // @sourcefile .\PLAYER\PlrModes.cpp
@@ -278,14 +278,14 @@ int __fastcall PlrModesTryCancelModeAndMoveToLocation(::SGAMEDATA * pGame, D2Uni
       } else if (!D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_concentrate)) {
         return 1;
       }
-      if (GetAnimModeInline(pUnit) == eD2PlayerAnimMode_ns::Neutral) {
+      if (GetAnimMode(pUnit) == eD2PlayerAnimMode_ns::Neutral) {
         PlrModesMoveToLocation(pGame, pUnit, nullptr, 1, 0, 0, 1);
         return 1;
       }
 
       return 0;
     }
-    if (GetAnimModeInline(pUnit) == eD2PlayerAnimMode_ns::Neutral) {
+    if (GetAnimMode(pUnit) == eD2PlayerAnimMode_ns::Neutral) {
       PlrModesMoveToLocation(pGame, pUnit, nullptr, 1, 0, 0, 1);
       return 1;
     }
@@ -1954,8 +1954,8 @@ void __fastcall PlrModesProcessPlayerMode(::SGAMEDATA * pGame, D2UnitStrc * pUni
     &D2Game::PLAYER::PlayerModes::PlrModesModeCallbackWalkRunBlock
 }; D2_STATIC_GUARD(gaPlayerModeCallbacks, "D2Game::PLAYER::PlayerModes::PlrModesProcessPlayerMode::gaPlayerModeCallbacks");
 
-    int nAnimMode = GetAnimModeInline(pUnit);
-    if (gaPlayerModeCallbacks[GetAnimModeInline(pUnit)]) {
+    int nAnimMode = GetAnimMode(pUnit);
+    if (gaPlayerModeCallbacks[GetAnimMode(pUnit)]) {
       if (gaPlayerModeCallbacks[nAnimMode](pGame, pUnit, nArg1, nArg2) == 2) {
         PlrModesOnModeComplete(pGame, pUnit, nArg1, nArg2);
       }

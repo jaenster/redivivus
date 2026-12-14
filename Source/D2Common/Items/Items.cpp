@@ -2614,7 +2614,7 @@ static void __stdcall SerializeSimpleItem(D2UnitStrc * pItem, D2BitBufferStrc * 
     }
 
     WriteClampedValueToBitBuffer(pBitBuffer, GetItemDataItemVersion(pItem), 10);
-    WriteClampedValueToBitBuffer(pBitBuffer, Units::GetAnimModeInline(pItem), 3);
+    WriteClampedValueToBitBuffer(pBitBuffer, Units::GetAnimMode(pItem), 3);
     if (!ITEMS_IsOnGroundInline(pItem)) {
       WriteClampedValueToBitBuffer(pBitBuffer, GetBodyLocation(pItem), 4);
       WriteClampedValueToBitBuffer(pBitBuffer, min(max((uint32_t)Units::GetXPosFromDynamicPathUnit(pItem), 0), 15), 4);
@@ -5609,7 +5609,7 @@ static void __stdcall SerializeComplexItem(D2UnitStrc * pItemUnit, D2BitBufferSt
     BOOL bQualityReset = FALSE;
 
     ITEMS_WriteBitsInline(pBitBuffer, ITEMS_GetItemVersionInline(pItemUnit), 10);
-    ITEMS_WriteBitsInline(pBitBuffer, Units::GetAnimModeInline(pItemUnit), 3);
+    ITEMS_WriteBitsInline(pBitBuffer, Units::GetAnimMode(pItemUnit), 3);
     if (!ITEMS_IsOnGroundInline(pItemUnit)) {
       ITEMS_WriteBitsInline(pBitBuffer, ITEMS_GetBodyLocInline(pItemUnit), 4);
       // min(max(x, 0), 15) with the first of its four reads expanded and the others called.

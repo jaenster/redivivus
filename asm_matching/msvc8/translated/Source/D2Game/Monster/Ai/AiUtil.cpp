@@ -245,7 +245,7 @@ using ::D2Common::Units::GetGUIDInline;
 using ::D2Common::Units::GetType;
 using ::D2Common::Units::GetXPosFromDynamicPathUnitInline;
 using ::D2Common::Units::GetYPosFromDynamicPathUnitInline;
-using ::D2Common::Units::GetAnimModeInline;
+using ::D2Common::Units::GetAnimMode;
 
 static inline BOOL sIsUnitType(D2UnitStrc* pUnit, eD2UnitType eType) {
     if (GetType(pUnit) == eType) {

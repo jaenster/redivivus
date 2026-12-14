@@ -1699,7 +1699,7 @@ static void sMonsterIdleApproach(D2UnitStrc * pUnit) {
     int nUnitX;
     int nUnitY;
 
-    if (D2Common::Units::GetAnimModeInline(pUnit) != eD2MonsterAnimMode_ns::Neutral) {
+    if (D2Common::Units::GetAnimMode(pUnit) != eD2MonsterAnimMode_ns::Neutral) {
       return;
     }
 

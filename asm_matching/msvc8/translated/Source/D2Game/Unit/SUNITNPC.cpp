@@ -2248,7 +2248,7 @@ void __fastcall HandleTradeAction(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Uni
 // Handle NPC sell transaction - transfer item from NPC to player inventory with cost calculation
 // @sourcefile .\UNIT\SUNITNPC.CPP
 // 1.14d mac: 00286953
-using ::D2Common::Units::GetAnimModeInline;
+using ::D2Common::Units::GetAnimMode;
 
 eD2ServerIncomingStatus __fastcall SellItem(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, int32_t nNpcGUID, int32_t nItemGUID, uint16_t nMode, int32_t nPrice) {
     if (!pGame) {
@@ -2266,7 +2266,7 @@ eD2ServerIncomingStatus __fastcall SellItem(::SGAMEDATA * pGame, D2UnitStrc * pP
           return SERVERSTATUS_BAD_PARAMS;
         }
 
-        if (GetAnimModeInline(pItem) == nMode) {
+        if (GetAnimMode(pItem) == nMode) {
           if (!D2Common::ITEMS::Items::CheckItemDataD2ItemFlagMonster(pItem)) {
             GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClient(pPlayer, ".\\UNIT\\SUNITNPC.CPP", 0x4de), 0x2a, 9, D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayer, UNITSTAT_gold, 0), -1, 0);
             return SERVERSTATUS_BAD_PARAMS;

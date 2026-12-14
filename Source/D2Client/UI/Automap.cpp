@@ -1344,7 +1344,7 @@ void __stdcall RevealUnitsInRoom(D2RoomStrc * pRoom, D2AutomapCellStrc * * pAuto
                 }
                 break;
               case 0x16e:
-                if (D2Common::Units::GetAnimModeInline(pUnit) == eD2ObjectAnimMode_ns::Opened) {
+                if (D2Common::Units::GetAnimMode(pUnit) == eD2ObjectAnimMode_ns::Opened) {
                   sAddCellForUnit(nAutomapCel, pAutomapCell, pUnit);
                 }
                 break;
@@ -2010,7 +2010,7 @@ static uint32_t sGetUnitColor(D2UnitStrc * pUnit, uint8_t * pbColorOut) {
 
           eD2UnitType eTransformType = D2Common::Units::GetTypeInline(pUnit);
           int nTransformClassId = D2Common::Units::GetClassIdInline(pUnit);
-          int nTransformMode = D2Common::Units::GetAnimModeInline(pUnit);
+          int nTransformMode = D2Common::Units::GetAnimMode(pUnit);
           D2Common::Skills::GetStateTransformGfx(pUnit, &eTransformType, &nTransformClassId, &nTransformMode, ".\\UI\\automap.cpp", 0x92d);
           if (eTransformType == UNIT_PLAYER && D2Common::DATATBLS::ItemStats::CheckUnitHasStateFlagIndex(pUnit, 0x25) && UNIT::CUnit::MissileGetOwnerUnit(pUnit)) {
             uint16_t nMyPartyId = UNIT::CUnit::GetPlayerUnitPartyId(UNIT::Player::GetPlayerUnitUI());
@@ -2622,7 +2622,7 @@ static void sDrawUnitMarker(D2UnitStrc * pUnit) {
         if (AutoMapPartyNames && nAutoMapParty) {
           eD2UnitType eGfxType = D2Common::Units::GetTypeInline(pUnit);
           int nGfxClass = D2Common::Units::GetClassIdInline(pUnit);
-          int nGfxMode = D2Common::Units::GetAnimModeInline(pUnit);
+          int nGfxMode = D2Common::Units::GetAnimMode(pUnit);
           D2Common::Skills::GetStateTransformGfx(pUnit, &eGfxType, &nGfxClass, &nGfxMode, ".\\UI\\automap.cpp", 0xa15);
           if (eGfxType || !D2Common::DATATBLS::ItemStats::CheckUnitHasStateFlagIndex(pUnit, 0x25)) {
             break;

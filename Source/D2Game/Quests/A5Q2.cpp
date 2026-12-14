@@ -14,7 +14,7 @@
 
 using ::D2Common::Units::GetGUIDInline;
 
-using ::D2Common::Units::GetAnimModeInline;
+using ::D2Common::Units::GetAnimMode;
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -976,7 +976,7 @@ void __fastcall PrisonerTimerCallback(D2QuestDataStrc * pQuestData, D2UnitStrc *
     D2QuestDataA5Q2Strc* pA5Q2Data = pQuestData->pQuestSpecificData.pA5Q2;
     for (; nPrisonerGroupIdx < (int)_countof(pA5Q2Data->anBarricadePortalGUID); ++nPrisonerGroupIdx) {
       if (nUnitGUID == pA5Q2Data->anBarricadePortalGUID[nPrisonerGroupIdx]) {
-        switch (GetAnimModeInline(pUnit)) {
+        switch (GetAnimMode(pUnit)) {
           case eD2MonsterAnimMode_ns::Neutral:
             D2Common::Units::ChangeAnimMode(pUnit, Walk);
             break;

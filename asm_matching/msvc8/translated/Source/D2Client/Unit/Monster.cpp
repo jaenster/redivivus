@@ -1276,7 +1276,7 @@ static void sHandleSkillAnimEnd(D2UnitStrc * pUnit) {
     }
 
     if (pMonStatsTxt->SplClientEnd) {
-      switch (D2Common::Units::GetAnimModeInline(pUnit)) {
+      switch (D2Common::Units::GetAnimMode(pUnit)) {
         case eD2MonsterAnimMode_ns::Skill1:
           if (nMonsterId == 0x6e) {
             return;
