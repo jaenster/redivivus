@@ -622,14 +622,6 @@ int __fastcall UnitIsOfTypeMonster(D2UnitStrc * pUnit, ::SGAMEDATA * pGame) {
     return 1;
 }
 
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_2(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlags >> 2 & 1;
-}
-
 // Scans the direction-offset table (gnGameSelectPathState/gnGameSelectGameState) starting from the player's current facing direction to find an interactable unit (monster, object, or NPC) in that direction. Checks collision, unit type, MonStats2 flags (e.g. selectable), and CanInteractWith. Returns the first matching D2UnitStrc* and registers it as the player's dynamic-path target, or null if none found within the table bounds.
 static D2UnitStrc * __stdcall FindTargetInFacingDirection(D2UnitStrc * pPlayerUnit_lcl, D2SkillsTxt * pSkillsTxt) {
     // Static local variables (originally global data)
@@ -667,7 +659,7 @@ static D2UnitStrc * __stdcall FindTargetInFacingDirection(D2UnitStrc * pPlayerUn
       int nY = gnGameSelectGameState[nDirIdx] + nUnitY;
       if (D2Common::Collision::CheckCollisionBlockAllWidth(pRoom, nX, nY, COLLISION_UNIT_SIZE_POINT, 0x180) != COLLIDE_NONE) {
         pTargetUnit = D2Common::Collision::CallCollisionFunc(pRoom, nX, nY, (fpMissileSrvDoFuncData)UnitIsOfTypeMonster, nullptr, 1);
-        if (pTargetUnit && FlagBit_D2UnitStrc_eUnitFlags_2(pTargetUnit)) {
+        if (pTargetUnit && D2Common::Units::CheckFlags(pTargetUnit, UNITFLAG_CANBEATTACKED)) {
           if (!(pSkillsTxt->aFlagBytes[2] & (uint8_t)Fog::BitBuffer::gadwBitMasks[4]) || UnitGetType(pTargetUnit) == UNIT_MONSTER && D2Common::DATATBLS::MonsterTbls::MonStatsMonStats2GetFlagsByBitOffset(UnitGetClass(pTargetUnit), shiftSel) || UNIT::CUnit::CanInteractWith(pPlayerUnit_lcl, pTargetUnit)) {
             D2Common::Units::SetTargetUnitForDynamicUnit(pPlayerUnit_lcl, pTargetUnit);
             return pTargetUnit;
