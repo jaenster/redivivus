@@ -3488,8 +3488,8 @@ int32_t __fastcall CltHitFuncCatapultMeteorBall(D2UnitStrc * pUnit, D2UnitStrc *
     return 1;
 }
 
-// codegen-chosen: the hit test as a forceinline helper with early returns, the flag lookup called without its body in this TU
-static D2_FORCEINLINE int32_t MISSILE_IsLargeMonsterOrNone(D2UnitStrc * pTarget) {
+// codegen-chosen: the hit test as a inline helper with early returns, the flag lookup called without its body in this TU
+static inline int32_t MISSILE_IsLargeMonsterOrNone(D2UnitStrc * pTarget) {
     if (!pTarget) {
       return 1;
     }
@@ -5928,9 +5928,9 @@ void __fastcall CltDoFuncFrozenOrb(D2UnitStrc * pUnit) {
 }
 
 // The target offset turned by 45 degrees and halved, in place, as the frozen orb nova expands it.
-// codegen-chosen: forced-inline rotation through pointers, with an assumption that the negation
+// codegen-chosen: inline rotation through pointers, with an assumption that the negation
 // cannot overflow
-static D2_FORCEINLINE void MISSILE_RotateOffsetHalf(int * pnX, int * pnY) {
+static inline void MISSILE_RotateOffsetHalf(int * pnX, int * pnY) {
     const int nOldX = *pnX;
     const int nNegY = -*pnY;
 #if defined(_MSC_VER)
