@@ -992,7 +992,7 @@ int32_t __fastcall WalkTowardsUnitOffset(::SGAMEDATA * pGame, D2UnitStrc * pUnit
 }
 
 // codegen-chosen: position reads as the original expands them here, the dynamic-path fallback as one conditional
-static D2_FORCEINLINE uint32_t RunAwayGetX(D2UnitStrc * pUnit) {
+static inline uint32_t RunAwayGetX(D2UnitStrc * pUnit) {
     switch ((int32_t)pUnit->eUnitType) {
       case UNIT_OBJECT:
       case UNIT_ITEM:
@@ -1002,7 +1002,7 @@ static D2_FORCEINLINE uint32_t RunAwayGetX(D2UnitStrc * pUnit) {
     return pUnit->pPath.pDynamicPath ? D2Common::PATH::DynamicPath::GetXPos(pUnit->pPath.pDynamicPath) : 0;
 }
 
-static D2_FORCEINLINE uint32_t RunAwayGetY(D2UnitStrc * pUnit) {
+static inline uint32_t RunAwayGetY(D2UnitStrc * pUnit) {
     switch ((int32_t)pUnit->eUnitType) {
       case UNIT_OBJECT:
       case UNIT_ITEM:
