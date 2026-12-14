@@ -212,7 +212,7 @@ void __fastcall SetMouseHandFlag(BOOL bLeftHand) {
     gbSpellSelMouseHandFlag = bLeftHand;
 }
 
-static uint32_t __stdcall sIsMouseInRect(int32_t nRectX, int32_t nRectY, int32_t nWidth, int32_t nHeight) {
+static inline uint32_t __stdcall sIsMouseInRect(int32_t nRectX, int32_t nRectY, int32_t nWidth, int32_t nHeight) {
     int nMouseX = Cursor::GetMouseX();
     int nMouseY = Cursor::GetMouseY();
     if (nMouseX >= nRectX && nMouseX <= nRectX + nWidth && nMouseY >= nRectY - nHeight && nMouseY <= nRectY) {
@@ -242,9 +242,7 @@ void __fastcall DrawSkillTooltip(short * pSkillId, int32_t bShowExpanded, int32_
       bShowExpanded = (bShowExpanded == 1);
     }
 
-    nMouseX = Cursor::GetMouseX();
-    nMouseY = Cursor::GetMouseY();
-    if (!(nMouseX >= nIconX && nMouseX <= nIconX + 0x30 && nMouseY >= nIconY - 0x30 && nMouseY <= nIconY)) {
+    if (!sIsMouseInRect(nIconX, nIconY, 0x30, 0x30)) {
       return;
     }
 
@@ -669,9 +667,7 @@ void __stdcall InputSpellSelectClick(D2UIMouseMsgStrc * pMsg) {
     for (int i = 0; i < (int)_countof(gSpellSelGridRegion.aSkillGridRow2); i++) {
       int nSlotY = gSpellSelGridRegion.aSkillGridRow2[i];
       int nSlotX = gSpellSelGridRegion.aSkillGrid[i];
-      int nMouseX = Cursor::GetMouseX();
-      int nMouseY = Cursor::GetMouseY();
-      if (nMouseX >= nSlotX && nMouseX <= nSlotX + 0x30 && nMouseY >= nSlotY - 0x30 && nMouseY <= nSlotY) {
+      if (sIsMouseInRect(nSlotX, nSlotY, 0x30, 0x30)) {
         D2SkillStrc* pSkill = D2Common::Skills::GetSkillByIdAndOwner(UNIT::Player::GetPlayerUnitUI(), gSpellSelGridRegion.aLeftHandSlots[i], gSpellSelGridRegion.aRightHandSlots[i]);
         if (pSkill) {
           int nChargesLeft;
@@ -913,9 +909,7 @@ void __fastcall DrawSkillRequirementTooltip(short * pwSkillId, int32_t bMouseOve
       bMouseOverIn = 0;
     }
 
-    nMouseX = Cursor::GetMouseX();
-    nMouseY = Cursor::GetMouseY();
-    if (!(nMouseX >= nScreenX && nMouseX <= nScreenX + 0x30 && nMouseY >= nBoxBottomY - 0x30 && nMouseY <= nBoxBottomY)) {
+    if (!sIsMouseInRect(nScreenX, nBoxBottomY, 0x30, 0x30)) {
       return;
     }
 
@@ -2118,8 +2112,6 @@ void __stdcall DrawSkillWindow() {
     SkilltreeDrawSkillTree();
     DrawTabHighlight(nSkillTreeActiveTab);
 }
-
-static void * keep_004a8cf0 = (0 ? (sIsMouseInRect(*(int32_t *)0, *(int32_t *)0, *(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
 
 #if !defined(_WIN32) && D2_OS_MAC
 // 1.14d mac: 000ed666
