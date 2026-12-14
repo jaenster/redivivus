@@ -666,7 +666,7 @@ void __fastcall QuestDispatchObjectActivation(::SGAMEDATA * pGame, D2UnitStrc * 
 
 // Sends the current server-side object state to a single client. Emits SCMD 0x0E (ObjectState) with the object's GUID, active flag (bit 1 of eUnitFlags), and current anim mode. For shrine-subclass objects in Neutral mode also sends SCMD 0x4D (UnitCastSkill) carrying the shrine code and the last activating player GUID. For portal-subclass objects sends SCMD 0x60 (TownPortalState).
 void __fastcall SendStateToClient(D2UnitStrc * pUnit, D2ClientStrc * pClient) {
-    GAME::SCmd::SendUnitChangeID(pClient, '\x0e', '\x02', GetGUIDInline(pUnit), '\x03', D2Common::Units::CheckFlagsInline(pUnit, UNITFLAG_TARGETABLE), (uint16_t)UnitGetMode(pUnit));
+    GAME::SCmd::SendUnitChangeID(pClient, '\x0e', '\x02', GetGUIDInline(pUnit), '\x03', D2Common::Units::CheckFlags(pUnit, UNITFLAG_TARGETABLE), (uint16_t)UnitGetMode(pUnit));
 
     const uint8_t bySubClass = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(GetClassId(pUnit))->SubClass;
     if (bySubClass) {

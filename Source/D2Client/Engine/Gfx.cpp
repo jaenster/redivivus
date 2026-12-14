@@ -2765,7 +2765,7 @@ BOOL __fastcall DrawUnitShadow(D2UnitStrc * pUnit) {
 // Draw shadow sprite layers for a unit. Skips hidden/dead units. Handles perspective view toggling for player unit. Returns 1 if shadow was drawn, 0 if skipped or off-screen.
 // @sourcefile .\ENGINE\Gfx.cpp
 int32_t __fastcall DrawUnitShadows(D2UnitStrc * pUnit) {
-    if (D2Common::Units::CheckFlagsInline(pUnit, UNITFLAG_DRAWSHADOW) || D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_invis)) {
+    if (D2Common::Units::CheckFlags(pUnit, UNITFLAG_DRAWSHADOW) || D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_invis)) {
       return 0;
     }
 

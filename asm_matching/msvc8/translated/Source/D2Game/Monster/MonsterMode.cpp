@@ -339,7 +339,7 @@ void __fastcall FreeMonsterMode(::SGAMEDATA * pGame, D2MonsterPathParamStrc * pP
 // Inline: the game expands it in MonmodeProcessSkillCast; the copy at 005a64f0 has no callers.
 static inline BOOL __fastcall IsActionFrame(D2UnitStrc * pUnit) {
     if (pUnit && UnitGetMode(pUnit) == eD2MonsterAnimMode_ns::Sequence) {
-      return ::D2Common::Units::CheckFlagsInline(pUnit, UNITFLAG_SKSRVDOFUNC);
+      return ::D2Common::Units::CheckFlags(pUnit, UNITFLAG_SKSRVDOFUNC);
     }
     if (pUnit->nActionFrame == 1) {
       return 1;

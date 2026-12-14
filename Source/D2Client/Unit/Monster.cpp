@@ -1334,7 +1334,7 @@ static void sHandleSkillAnimEnd(D2UnitStrc * pUnit) {
       }
     }
 
-    if (D2Common::Units::CheckFlagsInline(pUnit, UNITFLAG_ISASYNC)) {
+    if (D2Common::Units::CheckFlags(pUnit, UNITFLAG_ISASYNC)) {
       UnitMode::SetAnimMode(pUnit, eD2MonsterAnimMode_ns::Neutral);
       D2Common::Units::InitAnimMode(pUnit);
       return;

@@ -1298,13 +1298,13 @@ static D2AutomapLayerStrc * sAddLayer(int32_t nLayer) {
 
 void __stdcall RevealUnitsInRoom(D2RoomStrc * pRoom, D2AutomapCellStrc * * pAutomapCell) {
     for (D2UnitStrc* pUnit = pRoom->pUnitList; pUnit; pUnit = pUnit->pRoomNext) {
-      uint32_t bOnAutomap = D2Common::Units::CheckFlagsInline(pUnit, UNITFLAG_AUTOMAP);
+      uint32_t bOnAutomap = D2Common::Units::CheckFlags(pUnit, UNITFLAG_AUTOMAP);
       eD2UnitType eUnitType = D2Common::Units::GetType(pUnit);
       if (!bAutoMapRevealAll) {
         if (!bOnAutomap) {
           continue;
         }
-        if (D2Common::Units::CheckFlagsInline(pUnit, UNITFLAG_AUTOMAP2)) {
+        if (D2Common::Units::CheckFlags(pUnit, UNITFLAG_AUTOMAP2)) {
           continue;
         }
       }

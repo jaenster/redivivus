@@ -46,15 +46,6 @@ static D2_FORCEINLINE int32_t GetYPosFromDynamicPathUnitInline(D2UnitStrc * pUni
   return 0;
 }
 
-// CheckFlags as the game inlines it at its call sites.
-static inline uint32_t CheckFlagsInline(D2UnitStrc * pUnit, eD2UnitFlags nFlags) {
-    if (!pUnit) {
-      return 0;
-    }
-
-    return (uint32_t)((pUnit->eUnitFlags & nFlags) != 0);
-}
-
 // GetGUID as the game inlines it at its call sites.
 static inline uint32_t GetGUIDInline(D2UnitStrc * pUnit) {
     if (!pUnit) {

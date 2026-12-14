@@ -1235,7 +1235,7 @@ BOOL __fastcall CheckForModeZeroDeath(D2UnitStrc * pUnit) {
     if (!pUnit) {
       return 1;
     }
-    if (D2Common::Units::CheckFlagsInline(pUnit, UNITFLAG_ISDEAD)) {
+    if (D2Common::Units::CheckFlags(pUnit, UNITFLAG_ISDEAD)) {
       return 1;
     }
 
