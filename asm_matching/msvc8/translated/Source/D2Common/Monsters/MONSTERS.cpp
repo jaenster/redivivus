@@ -798,8 +798,8 @@ void __stdcall GetSpawnParameters(D2UnitStrc * pUnit, int * pnMonId, uint32_t * 
       case MonsterUnitSuckerNest:
         DATATBLS::MonsterTbls::GetUpgradeDataByMonStatsId(Units::GetClassId(pUnit), nullptr, &nChainId);
         *pnMonId = GetMonsterClassByDifficulty(CheckClassId(MonsterUnitSucker), nChainId);
-        *pnPosX = Units::GetXPosFromDynamicPathUnitInline(pUnit) - 2;
-        *pnPosY = Units::GetYPosFromDynamicPathUnitInline(pUnit) - 2;
+        *pnPosX = Units::GetXPosFromDynamicPathUnit(pUnit) - 2;
+        *pnPosY = Units::GetYPosFromDynamicPathUnit(pUnit) - 2;
         *pdwSpawnMode = eD2MonsterAnimMode_ns::Neutral;
         return;
 

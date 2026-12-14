@@ -294,9 +294,9 @@ int32_t __stdcall TestUnit(D2UnitStrc * pUnit, D2UnitFindArgStrc * pUnitFindArg)
       return 0;
     }
 
-    nUnitFindArg = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
+    nUnitFindArg = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
 
-    nUnit = D2Common::Units::GetYPosFromDynamicPathUnitInline(pTestUnit);
+    nUnit = D2Common::Units::GetYPosFromDynamicPathUnit(pTestUnit);
 
     int nOffsetX = nUnitFindArg - pArgs->nX;
     int nOffsetY = nUnit - pArgs->nY;

@@ -2325,8 +2325,8 @@ void __fastcall PlrTradeAddItemToTrade(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
     }
 
     D2UnitStrc* pClonedItem = ITEMS::Items::Drop::DuplicateFromSerializedData(pGame, pItem, nullptr, 0);
-    const int32_t nClonePosX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pItem);
-    const int32_t nClonePosY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pItem);
+    const int32_t nClonePosX = D2Common::Units::GetXPosFromDynamicPathUnit(pItem);
+    const int32_t nClonePosY = D2Common::Units::GetYPosFromDynamicPathUnit(pItem);
     D2Common::Units::ChangeAnimMode(pClonedItem, 4);
     D2Common::ITEMS::Items::SetItemDataPage(pClonedItem, INVPAGE_TRADEGRID1);
 

@@ -486,8 +486,8 @@ void __fastcall GetPositionNextToPlayerDirection(D2UnitStrc * pUnit, int32_t * p
     int nDirection = D2Common::Units::GetDirection(pUnit) >> 3;
     int32_t aOffsetsX[8] = { 0, -1, -2, -1, 0, 1, 2, 1 };
     int32_t aOffsetsY[8] = { 2, 1, 0, -1, -2, -1, 0, 1 };
-    *pX = aOffsetsX[nDirection] + D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
-    *pY = aOffsetsY[nDirection] + D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
+    *pX = aOffsetsX[nDirection] + D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+    *pY = aOffsetsY[nDirection] + D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
 }
 
 // Resolves the target coordinates for a skill cast. If pUnit has a confirmed target, returns that target's world position; otherwise uses the unit's sub-tile path SP1 destination (cursor position). If both coordinates are zero, falls back to GetPositionNextToPlayerDirection. Always returns TRUE.
@@ -1046,7 +1046,7 @@ void __fastcall ForEachUnitInRadius(D2UnitStrc * pUnit, int32_t nCenterX, int32_
       while (pTarget) {
         D2UnitStrc* pNext = pTarget->pRoomNext;
         if (pTarget != pUnit
-            && nRadiusSq >= D2Common::PATH::DynamicPath::GetDistanceSquaredXY(nCenterX, nCenterY, D2Common::Units::GetXPosFromDynamicPathUnitInline(pTarget), D2Common::Units::GetYPosFromDynamicPathUnitInline(pTarget))
+            && nRadiusSq >= D2Common::PATH::DynamicPath::GetDistanceSquaredXY(nCenterX, nCenterY, D2Common::Units::GetXPosFromDynamicPathUnit(pTarget), D2Common::Units::GetYPosFromDynamicPathUnit(pTarget))
             && Skills::CheckTarget(pUnit, pTarget, nTargetFlags)
             && (!bExcludeAuraImmune || UnitGetType(pTarget) != UNIT_MONSTER || !D2Common::DATATBLS::MonsterTbls::MonStatsGetFlagsByBitOffset(UnitGetClass(pTarget), noaura))
             && (*fpCallback)(&sCallbackArg, pTarget)) {
@@ -2228,7 +2228,7 @@ uint32_t __fastcall SpawnRandomMissilesInArea(D2UnitStrc * pUnit, eMissilesId pM
     for (int i = 0; i < nCount; i++) {
       nSpawnX = D2_SeedRollLimited(pSeed, nRadius * 2) - nRadius + nBaseX;
       nSpawnY = D2_SeedRollLimited(pSeed, nRadius * 2) - nRadius + nBaseY;
-      if (D2Common::PATH::DynamicPath::GetDistanceSquaredXY(D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit), D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit), nSpawnX, nSpawnY) >= 4) {
+      if (D2Common::PATH::DynamicPath::GetDistanceSquaredXY(D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit), nSpawnX, nSpawnY) >= 4) {
         UNIT::Missile::CreateFromUnitWithOffset(pUnit, pMissileId, 0, 0, nSpawnX, nSpawnY, eSkill, nSkillLevel, 0);
       }
     }

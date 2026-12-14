@@ -246,8 +246,8 @@ namespace D2Game { namespace Monster { namespace AI {
 using ::D2Common::Units::GetClassId;
 using ::D2Common::Units::GetGUIDInline;
 using ::D2Common::Units::GetType;
-using ::D2Common::Units::GetXPosFromDynamicPathUnitInline;
-using ::D2Common::Units::GetYPosFromDynamicPathUnitInline;
+using ::D2Common::Units::GetXPosFromDynamicPathUnit;
+using ::D2Common::Units::GetYPosFromDynamicPathUnit;
 using ::D2Common::Units::GetAnimMode;
 
 static inline int MONSTERAI_ValidateMonStatsId(int nMonStatsId) {
@@ -600,10 +600,10 @@ void __fastcall ThinkDesertTurret(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiP
       return;
     }
 
-    const int32_t nTargetX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pTargetUnit);
-    const int32_t nTargetY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pTargetUnit);
-    const int32_t nUnitX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
-    const int32_t nUnitY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
+    const int32_t nTargetX = D2Common::Units::GetXPosFromDynamicPathUnit(pTargetUnit);
+    const int32_t nTargetY = D2Common::Units::GetYPosFromDynamicPathUnit(pTargetUnit);
+    const int32_t nUnitX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+    const int32_t nUnitY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
     const int32_t nDirection = (uint8_t)D2Common::Units::GetDirectionToCoords(pUnit, nTargetX, nTargetY);
     const int32_t nFireSeqIdx = pAiGeneral->nArgs[2] % 8;
     const int32_t nOctant = D2Common::Monsters::MONSTERS::GetGfxOffsetTable2(nDirection) % 8;
@@ -2013,10 +2013,10 @@ int32_t __fastcall PetExecuteMovementBehavior(::SGAMEDATA * pGame, D2UnitStrc * 
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pOwner);
     int32_t nOwnerTargetX = D2Common::PATH::DynamicPath::GetXSP3(pOwnerPath);
     int32_t nOwnerTargetY = D2Common::PATH::DynamicPath::GetYSP3(pOwnerPath);
-    int32_t nPetX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
-    int32_t nPetY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
-    int32_t nOwnerX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pOwner);
-    int32_t nOwnerY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pOwner);
+    int32_t nPetX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+    int32_t nPetY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+    int32_t nOwnerX = D2Common::Units::GetXPosFromDynamicPathUnit(pOwner);
+    int32_t nOwnerY = D2Common::Units::GetYPosFromDynamicPathUnit(pOwner);
     switch (nBehaviorMode) {
       case 0: {
         uint8_t nDirection = D2Common::Units::GetDirectionToCoords(pOwner, nOwnerTargetX, nOwnerTargetY);
@@ -3382,8 +3382,8 @@ void __fastcall ThinkBloodRaven(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiPar
     if (!pHomeCmd) {
       D2MonsterAiCmdStrc sHomeCmdArgs;
       sHomeCmdArgs.nCmdArg[0] = 10;
-      sHomeCmdArgs.nCmdArg[1] = GetXPosFromDynamicPathUnitInline(pUnit);
-      sHomeCmdArgs.nCmdArg[2] = GetYPosFromDynamicPathUnitInline(pUnit);
+      sHomeCmdArgs.nCmdArg[1] = GetXPosFromDynamicPathUnit(pUnit);
+      sHomeCmdArgs.nCmdArg[2] = GetYPosFromDynamicPathUnit(pUnit);
       Ai::AiGeneral::CreateAiCmdAndFill(pGame, pUnit, &sHomeCmdArgs);
       pHomeCmd = Ai::AiGeneral::FindMonsterAiCmd(pUnit, 10, 0);
     }
@@ -5085,8 +5085,8 @@ D2UnitStrc * __fastcall SelectTarget(::SGAMEDATA * pGame, D2UnitStrc * pUnit, in
     int nBestRisk = 0;
     D2UnitNodeStrc** ppUnitNodes = pGame->pUnitNodes;
     D2UnitNodeStrc* pNode = *ppUnitNodes;
-    const int32_t nUnitPosX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
-    const int32_t nUnitPosY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
+    const int32_t nUnitPosX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+    const int32_t nUnitPosY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
     const eAct eUnitAct = pUnit->nAct;
     for (int nNodeListIdx = 0; nNodeListIdx < 8; ++nNodeListIdx) {
       if (pNode) {
@@ -7812,7 +7812,7 @@ void __fastcall ThinkTotem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStr
     }
 
     const int32_t nDistToOwner = D2Common::Collision::GetCollisionDistance(pUnit, pOwner);
-    if (nDistToOwner > pMonStats->aip[2][pGame->nDifficulty] && UNIT::SUnit::RelocateUnit(pGame, pUnit, D2Common::Units::UnitGetRoom(pOwner), D2Common::Units::GetXPosFromDynamicPathUnitInline(pOwner), D2Common::Units::GetYPosFromDynamicPathUnitInline(pOwner), 0, 0)) {
+    if (nDistToOwner > pMonStats->aip[2][pGame->nDifficulty] && UNIT::SUnit::RelocateUnit(pGame, pUnit, D2Common::Units::UnitGetRoom(pOwner), D2Common::Units::GetXPosFromDynamicPathUnit(pOwner), D2Common::Units::GetYPosFromDynamicPathUnit(pOwner), 0, 0)) {
       PlanNextAiMove(pGame, pUnit, 25);
       return;
     }

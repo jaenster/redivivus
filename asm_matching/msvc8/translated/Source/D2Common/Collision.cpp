@@ -147,9 +147,9 @@ int32_t __stdcall GetDistanceBetweenUnits(D2UnitStrc * pUnit, D2UnitStrc * pUnit
     0xb
 }; D2_STATIC_GUARD(gnCollisionGridMaxNodes, "D2Common::Collision::GetDistanceBetweenUnits::gnCollisionGridMaxNodes");
 
-    int32_t nDistX = Units::GetXPosFromDynamicPathUnitInline(pUnit2) - Units::GetXPosFromDynamicPathUnitInline(pUnit);
+    int32_t nDistX = Units::GetXPosFromDynamicPathUnit(pUnit2) - Units::GetXPosFromDynamicPathUnit(pUnit);
     int32_t nAbsX = nDistX >= 0 ? nDistX : -nDistX;
-    int32_t nAbsY = Units::GetYPosFromDynamicPathUnitInline(pUnit2) - Units::GetYPosFromDynamicPathUnitInline(pUnit);
+    int32_t nAbsY = Units::GetYPosFromDynamicPathUnit(pUnit2) - Units::GetYPosFromDynamicPathUnit(pUnit);
     if (nAbsY < 0) {
       nAbsY = -nAbsY;
     }
@@ -189,9 +189,9 @@ int32_t __stdcall GetDistanceBetweenUnits(D2UnitStrc * pUnit, D2UnitStrc * pUnit
 // Returns an isometric-style distance between two units suitable for collision/range checks. Fetches X and Y world positions for both units (handling static-path objects vs dynamic-path units), subtracts half the sum of their X-sizes to get edge-to-edge gaps, clamps negatives to zero, then applies the D2 diagonal approximation (shorter_axis + 2*longer_axis) / 2.
 // 1.14d mac: 00193551
 int32_t __stdcall GetCollisionDistance(D2UnitStrc * pUnit, D2UnitStrc * pTarget) {
-    int32_t nDistX = Units::GetXPosFromDynamicPathUnitInline(pTarget) - Units::GetXPosFromDynamicPathUnitInline(pUnit);
+    int32_t nDistX = Units::GetXPosFromDynamicPathUnit(pTarget) - Units::GetXPosFromDynamicPathUnit(pUnit);
     int32_t nAbsX = nDistX >= 0 ? nDistX : -nDistX;
-    int32_t nDistY = Units::GetYPosFromDynamicPathUnitInline(pTarget) - Units::GetYPosFromDynamicPathUnitInline(pUnit);
+    int32_t nDistY = Units::GetYPosFromDynamicPathUnit(pTarget) - Units::GetYPosFromDynamicPathUnit(pUnit);
     int32_t nAbsY = nDistY < 0 ? -nDistY : nDistY;
     int32_t nUnitSize = Units::GetUnitSizeX(pUnit);
     int32_t nTargetSize = Units::GetUnitSizeX(pTarget);
@@ -219,9 +219,9 @@ static inline int32_t GetApproxDistance(int32_t nAbsX, int32_t nAbsY) {
 // Returns the Chebyshev-approximated distance from pUnit's current position (static or dynamic path) to the world tile coordinate (nX, nY). Uses the formula max(|dx|,|dy|) blended as (shorter + longer*2)/2. Handles objects/items (static path) vs. moving units (dynamic path).
 // 1.14d mac: 00193679
 int32_t __stdcall GetDistanceToXY(D2UnitStrc * pUnit, int32_t nX, int32_t nY) {
-    int32_t nDistX = nX - Units::GetXPosFromDynamicPathUnitInline(pUnit);
+    int32_t nDistX = nX - Units::GetXPosFromDynamicPathUnit(pUnit);
     int32_t nAbsX = nDistX < 0 ? -nDistX : nDistX;
-    int32_t nDistY = nY - Units::GetYPosFromDynamicPathUnitInline(pUnit);
+    int32_t nDistY = nY - Units::GetYPosFromDynamicPathUnit(pUnit);
     int32_t nAbsY = nDistY < 0 ? -nDistY : nDistY;
     if (nAbsX < 0) {
       nAbsX = 0;
@@ -450,8 +450,8 @@ D2UnitStrc * __stdcall CallCollisionFunc(D2RoomStrc * pRoom, int32_t nX, int32_t
             continue;
           }
 
-          int32_t nUnitX = Units::GetXPosFromDynamicPathUnitInline(pUnit);
-          int32_t nUnitY = Units::GetYPosFromDynamicPathUnitInline(pUnit);
+          int32_t nUnitX = Units::GetXPosFromDynamicPathUnit(pUnit);
+          int32_t nUnitY = Units::GetYPosFromDynamicPathUnit(pUnit);
           BOOL bInRange = FALSE;
           switch (nWidth + nUnitSize) {
             case 1:

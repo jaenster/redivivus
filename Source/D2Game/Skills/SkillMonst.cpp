@@ -2400,8 +2400,8 @@ D2UnitStrc * __fastcall SpiderLayTrail(::SGAMEDATA * pGame, D2UnitStrc * pUnit) 
         D2Common::Monsters::MONSTERS::GetCompositeDimensions(byDirection, &nOffsetX, &nOffsetY);
       }
       int32_t nSkillLevel = D2Common::Skills::GetSkillLevel(pUnit, D2Common::Skills::GetSkillByEnum(pUnit, SKILL_SpiderLay), 1);
-      int32_t nUnitX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
-      int32_t nUnitY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
+      int32_t nUnitX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+      int32_t nUnitY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
       int32_t nPosX = nUnitX + nOffsetX;
       int32_t nPosY = nUnitY + nOffsetY;
       D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);

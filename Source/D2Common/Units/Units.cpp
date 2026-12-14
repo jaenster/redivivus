@@ -3098,10 +3098,10 @@ BOOL __stdcall IsObjectInInteractRange(D2UnitStrc * pUnit, D2UnitStrc * pObject)
       return 1;
     }
 
-    nUnitX = GetXPosFromDynamicPathUnitInline(pUnit);
-    nUnitY = GetYPosFromDynamicPathUnitInline(pUnit);
-    nObjectX = GetXPosFromDynamicPathUnitInline(pObject);
-    nObjectY = GetYPosFromDynamicPathUnitInline(pObject);
+    nUnitX = GetXPosFromDynamicPathUnit(pUnit);
+    nUnitY = GetYPosFromDynamicPathUnit(pUnit);
+    nObjectX = GetXPosFromDynamicPathUnit(pObject);
+    nObjectY = GetYPosFromDynamicPathUnit(pObject);
     nSizeX = GetUnitSizeX(pObject);
     nSizeY = GetUnitSizeY(pObject);
     nLeft = nObjectX - nSizeX / 2;

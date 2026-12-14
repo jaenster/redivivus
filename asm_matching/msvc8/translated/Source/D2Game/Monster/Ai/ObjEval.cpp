@@ -243,8 +243,8 @@ namespace D2Game { namespace Monster { namespace AI {
 using ::D2Common::Units::GetClassId;
 using ::D2Common::Units::GetGUIDInline;
 using ::D2Common::Units::GetType;
-using ::D2Common::Units::GetXPosFromDynamicPathUnitInline;
-using ::D2Common::Units::GetYPosFromDynamicPathUnitInline;
+using ::D2Common::Units::GetXPosFromDynamicPathUnit;
+using ::D2Common::Units::GetYPosFromDynamicPathUnit;
 using ::D2Common::Units::GetAnimMode;
 
 static uint32_t sCalcTrapDamage(D2UnitStrc * pUnit, D2UnitStrc * pVictim, uint32_t nDamageMin, uint32_t nDamageMax, uint32_t nHitRoll) {

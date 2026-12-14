@@ -460,8 +460,8 @@ static int __stdcall sPlrSaveRestoreItemToBodyLoc(D2UnitStrc * pUnit, ::SGAMEDAT
       }
       case Container: {
         D2Common::Units::ChangeAnimMode(pUnit, Cursor);
-        int32_t nY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
-        int32_t nX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
+        int32_t nY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+        int32_t nX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
         int32_t nItemGUID = UnitGetId(pUnit);
         if (ITEMS::ItemMode::ItemToInventory(".\\PLAYER\\PlrSave.cpp", 0x218, pGame, pUnit2, nItemGUID, nX, nY, 0, 0, nullptr)) {
           break;
@@ -706,8 +706,8 @@ int32_t __fastcall PlrSaveSerializeCorpseData(::SGAMEDATA * pGame, D2UnitStrc * 
     }
 
     D2SaveCorpseStrc sCorpse;
-    const int nX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pCorpseUnit);
-    const int nY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pCorpseUnit);
+    const int nX = D2Common::Units::GetXPosFromDynamicPathUnit(pCorpseUnit);
+    const int nY = D2Common::Units::GetYPosFromDynamicPathUnit(pCorpseUnit);
     if (nSize < sizeof(sCorpse)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x97a);
       exit(-1);

@@ -1108,8 +1108,8 @@ static BOOL __stdcall sFindValidLeapTarget(D2UnitStrc * pUnit, int32_t nSkillLvl
       return 0;
     }
 
-    int32_t nSrcX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
-    int32_t nSrcY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
+    int32_t nSrcX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+    int32_t nSrcY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
     int32_t nMaxLeapRange = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->aurarangecalc, eSkill, nSkillLvl);
 
     int32_t nDist = D2Common::Collision::GetDistanceToXY(pUnit, *pnTargetX, *pnTargetY);

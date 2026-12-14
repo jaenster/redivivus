@@ -252,8 +252,8 @@ static void __stdcall sSpawnAnyaAndPortal(D2QuestDataStrc * pQuestData, D2QuestD
 
     D2ObjectInitFnArg sInitArg;
     sInitArg.pRoom = D2Common::Units::UnitGetRoom(pPresetObject);
-    sInitArg.nX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pPresetObject);
-    sInitArg.nY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pPresetObject);
+    sInitArg.nX = D2Common::Units::GetXPosFromDynamicPathUnit(pPresetObject);
+    sInitArg.nY = D2Common::Units::GetYPosFromDynamicPathUnit(pPresetObject);
     if (pA5Q3->bFrozenAnyaSpawned) {
       return;
     }

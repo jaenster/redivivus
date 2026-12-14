@@ -795,8 +795,8 @@ void __fastcall SendPlayerMoveOrObject(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
         GAME::SCmd::SendUnitChangeIDPos(pClient, '\x10', '\0', nUnitGUID, (uint8_t)gaPlayerModeNetMsgTable[nModeIndex].nObjModeByte, (uint8_t)eTargetType, nTargetGUID, (uint16_t)D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), (uint16_t)D2Common::Units::GetYPosFromDynamicPathUnit(pUnit));
       } else {
         D2DynamicPathStrc* pDynamicPath = pUnit->pPath.pDynamicPath;
-        int nY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
-        int nX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
+        int nY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+        int nX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
         int nUnitGUID = UnitGetId(pUnit);
         GAME::SCmd::SendUnitChangeXYPos(pClient, '\x0f', '\0', nUnitGUID, (uint8_t)gaPlayerModeNetMsgTable[nModeIndex].nMoveModeByte, (uint16_t)D2Common::PATH::DynamicPath::GetXSP1(pDynamicPath), (uint16_t)D2Common::PATH::DynamicPath::GetYSP1(pDynamicPath), 0, nX, nY);
       }
@@ -807,8 +807,8 @@ void __fastcall SendPlayerMoveOrObject(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
 void __fastcall SendPlayerMove(::SGAMEDATA * pGame, D2UnitStrc * pUnitRaw, D2ClientStrc * pClient, int32_t nModeIndex) {
     D2DynamicPathStrc* pDynamicPath = pUnitRaw->pPath.pDynamicPath;
     uint8_t byHitClass = (uint8_t)pUnitRaw->dwLastHitClass;
-    int32_t nPosY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnitRaw);
-    int32_t nPosX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnitRaw);
+    int32_t nPosY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnitRaw);
+    int32_t nPosX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnitRaw);
     uint32_t dwUnitGUID = UnitGetId(pUnitRaw); // steer-ok: the original reads the GUID before the GetYSP1/GetXSP1 calls
     GAME::SCmd::SendUnitChangeXYPos(pClient, '\x0f', '\0', dwUnitGUID, (uint8_t)gaPlayerModeNetMsgTable[nModeIndex].nMoveModeByte, D2Common::PATH::DynamicPath::GetXSP1(pDynamicPath), D2Common::PATH::DynamicPath::GetYSP1(pDynamicPath), byHitClass, nPosX, nPosY);
 }
@@ -818,7 +818,7 @@ void __fastcall SendPlayerStop(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Client
     int32_t nMoveMode = gaPlayerModeNetMsgTable[eAnimMode].nMoveModeByte;
     uint8_t nLastHitClass = (uint8_t)pUnit->dwLastHitClass;
     uint8_t nLifePct = (uint8_t)D2Common::Units::GetCurrentLifePercentage(pUnit);
-    GAME::SCmd::SendUnitChangeXY(pClient, '\r', '\0', D2Common::Units::GetGUIDInline(pUnit), (uint8_t)nMoveMode, D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit), D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit), nLastHitClass, nLifePct);
+    GAME::SCmd::SendUnitChangeXY(pClient, '\r', '\0', D2Common::Units::GetGUIDInline(pUnit), (uint8_t)nMoveMode, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit), nLastHitClass, nLifePct);
 }
 
 // 1.14d mac: 00206421
@@ -829,8 +829,8 @@ void __fastcall PlrMsgSendPlayerStopToOtherClient(::SGAMEDATA * pGame, D2UnitStr
 
     uint8_t nLifePct = (uint8_t)D2Common::Units::GetCurrentLifePercentage(pUnit);
     int32_t dwMoveMode = gaPlayerModeNetMsgTable[nModeIndex].nMoveModeByte;
-    int32_t wPosY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
-    int32_t wPosX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
+    int32_t wPosY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+    int32_t wPosX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
     GAME::SCmd::SendUnitChangeXY(pClient, '\r', '\0', GetGUIDInline(pUnit), (uint8_t)dwMoveMode, wPosX, wPosY, '\0', nLifePct);
 }
 
@@ -1667,7 +1667,7 @@ static int32_t __stdcall sPlayerCanInteractWithWaypoint(::SGAMEDATA * pGame, uin
         break;
     }
 
-    const int nY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pWaypointObj);
+    const int nY = D2Common::Units::GetYPosFromDynamicPathUnit(pWaypointObj);
     int nMaxDistance = 10;
     if (pUnit && UnitGetClass(pUnit) == 1) {
       nMaxDistance = 0x16;
@@ -3390,8 +3390,8 @@ void __fastcall LoadAreaOrSpawnPortal(::SGAMEDATA * pGame, D2UnitStrc * pUnit, e
       return;
     }
     if (eTargetAct == eCurrentAct) {
-      const int32_t nSpawnPosX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit) - 5;
-      const int32_t nUnitPosY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
+      const int32_t nSpawnPosX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit) - 5;
+      const int32_t nUnitPosY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
       SKILLS::SkillsServer::SpawnPortal(pGame, pUnit, pRoom, nSpawnPosX, nUnitPosY, eLevel, nullptr, 0x3b, 0);
       return;
     }

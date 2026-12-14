@@ -383,8 +383,8 @@ void __fastcall FreePlayerUnit(D2UnitStrc * pUnit) {
 }
 
 static void sUpdateUnitRoomPops(D2UnitStrc * pUnit) {
-    int32_t nX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
-    int32_t nY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
+    int32_t nX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+    int32_t nY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
     D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     uint32_t bOtherRoom = D2Common::Units::NeedsRoomUpdate(pUnit);
     D2Common::DUNGEON::Dungeon::UpdatePops(pRoom, nX, nY, bOtherRoom);
@@ -877,8 +877,8 @@ static void __stdcall sInteractWithObject(int32_t nObjectGUID, D2UnderMouseStrc 
       return;
     }
 
-    int32_t nY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnderMouse->pTarget);
-    int32_t nX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnderMouse->pTarget);
+    int32_t nY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnderMouse->pTarget);
+    int32_t nX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnderMouse->pTarget);
     sMovePlayerToPosition(pUnderMouse->nMoveActionType, pUnderMouse->pPlayer, nX, nY);
     if (bCanInteract) {
       D2Common::Skills::StoreLastSkillHit(0x13, pUnderMouse->pPlayer, UNIT_OBJECT, nObjectGUID);
@@ -1321,8 +1321,8 @@ static BOOL __stdcall sCalcMovementTarget(D2UnitStrc * pPlayerUnit, D2UnderMouse
     static uint32_t gnLastMovementTargetEntryIndex; D2_STATIC_GUARD_BSS(gnLastMovementTargetEntryIndex, "D2Client::UNIT::Player::sCalcMovementTarget::gnLastMovementTargetEntryIndex");
 
     D2CoordStrc sSrcCoord;
-    sSrcCoord.nX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pPlayerUnit);
-    sSrcCoord.nY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pPlayerUnit);
+    sSrcCoord.nX = D2Common::Units::GetXPosFromDynamicPathUnit(pPlayerUnit);
+    sSrcCoord.nY = D2Common::Units::GetYPosFromDynamicPathUnit(pPlayerUnit);
     int nDeltaX = pMouseCtx->nX - sSrcCoord.nX;
     int nDeltaY = pMouseCtx->nY - sSrcCoord.nY;
     if ((nDeltaX < 0 ? -nDeltaX : nDeltaX) >= 0x100 || (nDeltaY < 0 ? -nDeltaY : nDeltaY) >= 0x100) {
@@ -2288,8 +2288,8 @@ void __fastcall UnitProcessPlayerModeSimulation(D2UnitStrc * pUnit) {
       if (UnitGetMode(pUnit) == KnockBack) {
         D2ServerMessageHandleStrc tMessage;
         memset(&tMessage, 0, sizeof(tMessage));
-        tMessage.nSkillId = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
-        tMessage.nItemId = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
+        tMessage.nSkillId = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+        tMessage.nItemId = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
         D2Common::PATH::Path::SnapPositionToTile(pDynamicPath);
         D2Common::PATH::DynamicPath::RestoreVelocityAndPathType(pDynamicPath);
         PlayerMessage(6, pUnit, &tMessage, 1);

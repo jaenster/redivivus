@@ -1409,16 +1409,16 @@ BOOL __fastcall SrvDoFuncIronGolem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2S
     return 1;
 }
 
-using ::D2Common::Units::GetXPosFromDynamicPathUnitInline;
+using ::D2Common::Units::GetXPosFromDynamicPathUnit;
 
-using ::D2Common::Units::GetYPosFromDynamicPathUnitInline;
+using ::D2Common::Units::GetYPosFromDynamicPathUnit;
 
 // Necromancer Revive skill server handler. Removes the corpse's collision footprint, finds a free spawn coordinate near the corpse via GetFreeCoordinatesWithNeighboorRooms, sets UNITFLAG_TARGETABLE/CANBEATTACKED/etc, triggers mage-think AI, transitions the unit through a Death lifecycle event, frees its minions and clears its right skill, then relocates the unit to the new position — effectively converting a corpse into a living Revived monster.
 static BOOL __stdcall sReviveCorpse(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    D2Common::Collision::RemoveCollisionType(D2Common::Units::UnitGetRoom(pUnit), GetXPosFromDynamicPathUnitInline(pUnit), GetYPosFromDynamicPathUnitInline(pUnit), D2Common::PATH::DynamicPath::GetUnitCollisionPattern(pUnit), 0x8000);
+    D2Common::Collision::RemoveCollisionType(D2Common::Units::UnitGetRoom(pUnit), GetXPosFromDynamicPathUnit(pUnit), GetYPosFromDynamicPathUnit(pUnit), D2Common::PATH::DynamicPath::GetUnitCollisionPattern(pUnit), 0x8000);
     POINT ptRevivePos;
-    ptRevivePos.x = GetXPosFromDynamicPathUnitInline(pUnit);
-    ptRevivePos.y = GetYPosFromDynamicPathUnitInline(pUnit);
+    ptRevivePos.x = GetXPosFromDynamicPathUnit(pUnit);
+    ptRevivePos.y = GetYPosFromDynamicPathUnit(pUnit);
     D2RoomStrc* pRoom = D2Common::Collision::GetFreeCoordinatesWithNeighboorRooms(D2Common::Units::UnitGetRoom(pUnit), &ptRevivePos, D2Common::Units::GetUnitSizeX(pUnit), 0x3c01, 1);
     if (!pRoom) {
       return 0;
@@ -1717,7 +1717,7 @@ BOOL __fastcall SrvDoFuncBonePrison(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2
         }
 
         D2Common::Units::StoreOwner(pMinion, pUnit);
-        D2Common::PATH::DynamicPath::SetDirectionAndNewDirection(pMinion->pPath.pDynamicPath, (uint8_t)D2Common::PATH::Path::DrlgPathGetDirectionFromCoords(GetXPosFromDynamicPathUnitInline(pMinion), GetYPosFromDynamicPathUnitInline(pMinion), nCursorX, nCursorY));
+        D2Common::PATH::DynamicPath::SetDirectionAndNewDirection(pMinion->pPath.pDynamicPath, (uint8_t)D2Common::PATH::Path::DrlgPathGetDirectionFromCoords(GetXPosFromDynamicPathUnit(pMinion), GetYPosFromDynamicPathUnit(pMinion), nCursorX, nCursorY));
       }
     }
 

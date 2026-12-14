@@ -925,8 +925,8 @@ uint32_t __fastcall AreaEffectFindNearestUnit(D2SkillCallbackContextStrc * pCont
       return 0;
     }
 
-    int nDeltaX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pTargetUnit) - pSearchContext->nX;
-    int nDeltaY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pTargetUnit) - pSearchContext->nY;
+    int nDeltaX = D2Common::Units::GetXPosFromDynamicPathUnit(pTargetUnit) - pSearchContext->nX;
+    int nDeltaY = D2Common::Units::GetYPosFromDynamicPathUnit(pTargetUnit) - pSearchContext->nY;
     int nDistSq = nDeltaY * nDeltaY + nDeltaX * nDeltaX;
     if (nDistSq < pSearchContext->nBestDistSq) {
       pSearchContext->nBestDistSq = nDistSq;

@@ -459,9 +459,9 @@ static void __stdcall sAddUnitToProximitySortedList(int32_t nX, D2UnitStrc * pUn
       return;
     }
 
-    const int nDeltaX = nX - D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
+    const int nDeltaX = nX - D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
     const int nAbsDeltaX = nDeltaX < 0 ? -nDeltaX : nDeltaX;
-    const int nDeltaY = nY - D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
+    const int nDeltaY = nY - D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
     const int nAbsDeltaY = nDeltaY < 0 ? -nDeltaY : nDeltaY;
     const uint32_t nDistance = nAbsDeltaY + nAbsDeltaX;
     if (pClient->nPacketBuffer.nCount >= nMaxSlots && nDistance >= (uint32_t)*ppnMaxDist) {
@@ -2158,8 +2158,8 @@ void __fastcall ClientJoinGame2(::SGAMEDATA * pGame, D2ClientStrc * pClient, uin
     D2UnitStrc* pUnit = ClientGetControlUnit(pClient, 0);
     D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     pClient->nClass = bActNo;
-    int nSpawnX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
-    int nSpawnY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
+    int nSpawnX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+    int nSpawnY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
     D2Common::DUNGEON::Dungeon::AllocDrlgDelete(D2Common::Units::UnitGetRoom(pUnit), GetType(pUnit), GetGUIDInline(pUnit));
     UNIT::SUnit::FreeServerUnit(pGame, pUnit);
     LoadCharacterAndSendGameData(pClient, pGame, 0, pRoom, nSpawnX, nSpawnY);

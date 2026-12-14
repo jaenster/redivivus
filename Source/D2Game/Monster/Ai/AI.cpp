@@ -244,8 +244,8 @@ namespace D2Game::Monster::AI {
 using ::D2Common::Units::GetClassId;
 using ::D2Common::Units::GetGUIDInline;
 using ::D2Common::Units::GetType;
-using ::D2Common::Units::GetXPosFromDynamicPathUnitInline;
-using ::D2Common::Units::GetYPosFromDynamicPathUnitInline;
+using ::D2Common::Units::GetXPosFromDynamicPathUnit;
+using ::D2Common::Units::GetYPosFromDynamicPathUnit;
 using ::D2Common::Units::GetAnimMode;
 
 static inline void MONSTERAI_DieInline(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
@@ -2239,8 +2239,8 @@ void __fastcall ThinkWillOWisp(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiPara
 
     if (pAiGeneral->nArgs[0] == 4) {
       D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
-      int32_t nX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
-      int32_t nY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
+      int32_t nX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+      int32_t nY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
 
       D2UnitFindArgStrc sUnitFindArg;
       memset(&sUnitFindArg, 0, sizeof(sUnitFindArg));
@@ -4263,8 +4263,8 @@ D2UnitStrc * __fastcall BaalFindRandomTargetPlayer(::SGAMEDATA * pGame, D2UnitSt
     D2UnitStrc* pFoundPlayer = nullptr;
     D2UnitNodeStrc** ppPlayerUnitNodes = pGame->pUnitNodes;
     D2UnitNodeStrc* pCurUnitNode = *ppPlayerUnitNodes;
-    const int32_t nSelfX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
-    const int32_t nSelfY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
+    const int32_t nSelfX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+    const int32_t nSelfY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
     const eD2LevelId eSelfLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(D2Common::Units::UnitGetRoom(pUnit));
     for (int32_t nPlayerIdx = 0; nPlayerIdx < 8; ++nPlayerIdx) {
       if (pCurUnitNode) {
@@ -4346,7 +4346,7 @@ void __fastcall ThinkFrogDemon(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiPara
         goto emerge_from_state0;
       }
 
-      if (!D2Common::Collision::CheckCollisionBlockPlayerMissile(D2Common::Units::UnitGetRoom(pUnit), D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit), D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit), PLAYER_COLLISION_WW)) {
+      if (!D2Common::Collision::CheckCollisionBlockPlayerMissile(D2Common::Units::UnitGetRoom(pUnit), D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit), PLAYER_COLLISION_WW)) {
         pAiGeneral->nArgs[2] = 2;
       }
 
@@ -4445,8 +4445,8 @@ void __fastcall ThinkSummoner(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParam
     }
 
     BOOL bUseColdSkill = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, UNITSTAT_fireresist, 0) >= D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, UNITSTAT_coldresist, 0);
-    int32_t nTargetX = GetXPosFromDynamicPathUnitInline(pTarget);
-    int32_t nTargetY = GetYPosFromDynamicPathUnitInline(pTarget);
+    int32_t nTargetX = GetXPosFromDynamicPathUnit(pTarget);
+    int32_t nTargetY = GetYPosFromDynamicPathUnit(pTarget);
     if ((int32_t)(D2_SeedRoll(pSeed) % 100) < pMonStats->aip[0][pGame->nDifficulty]) {
       if (pMonStats->aSkill[4] >= 0 && (int32_t)(D2_SeedRoll(pSeed) % 100) < pMonStats->aip[1][pGame->nDifficulty]) {
         UnitCastSkill(pGame, pUnit, pMonStats->aSkMode[4], pMonStats->aSkill[4], pTarget, nTargetX, nTargetY);
@@ -4507,8 +4507,8 @@ void __fastcall ThinkIzual(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStr
     D2UnitStrc* pAttacker = pAiParam->pTarget;
     D2AiGeneralStrc* pAiGeneral = pAiParam->pMonsterAiGeneral;
     D2SeedStrc* pSeed = &pUnit->sSeed;
-    const int32_t nTargetX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pAttacker);
-    const int32_t nTargetY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pAttacker);
+    const int32_t nTargetX = D2Common::Units::GetXPosFromDynamicPathUnit(pAttacker);
+    const int32_t nTargetY = D2Common::Units::GetYPosFromDynamicPathUnit(pAttacker);
     if (!pAiGeneral->nArgs[0]) {
       pAiGeneral->nArgs[0] = 1;
       Quests::QUESTS::A4Q2::NotifyIzualKilledToPlayers(pGame);
@@ -4844,10 +4844,10 @@ void __fastcall ThinkGargoyleTrap(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiP
     }
 
     D2Common::Units::SetTargetUnitForDynamicUnit(pUnit, pTargetUnit);
-    const int nTargetX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pTargetUnit);
-    const int nTargetY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pTargetUnit);
-    const int nSelfX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
-    const int nSelfY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
+    const int nTargetX = D2Common::Units::GetXPosFromDynamicPathUnit(pTargetUnit);
+    const int nTargetY = D2Common::Units::GetYPosFromDynamicPathUnit(pTargetUnit);
+    const int nSelfX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+    const int nSelfY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
     // codegen-chosen: the facing point is a copy of the target, one axis taken from the trap itself
     int nFaceX = nTargetX;
     int nFaceY = nTargetY;
@@ -5099,7 +5099,7 @@ void __fastcall ThinkSandMaggotQueen(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
 // Explicit GuardStack(1) on the successful-cast path, GuardStack(0) after exhausting all 8 directions.
 // 1.14d mac: 00299c9f
 BOOL __fastcall CastDirectionalSkillAtTarget(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTargetUnit, D2MonStatsTxt * pMonStats) {
-    uint8_t nDirIndex = D2Common::Units::GetDirectionToCoords(pUnit, D2Common::Units::GetXPosFromDynamicPathUnitInline(pTargetUnit), D2Common::Units::GetYPosFromDynamicPathUnitInline(pTargetUnit));
+    uint8_t nDirIndex = D2Common::Units::GetDirectionToCoords(pUnit, D2Common::Units::GetXPosFromDynamicPathUnit(pTargetUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pTargetUnit));
     nDirIndex = D2Common::Monsters::MONSTERS::GetGfxOffsetTable2(nDirIndex);
     const uint8_t aDirFrameOffsets[8] = { 6, 4, 2, 2, 2, 0, 6, 6 };
     for (int32_t i = 0; i < 8; ++i) {
@@ -5107,8 +5107,8 @@ BOOL __fastcall CastDirectionalSkillAtTarget(::SGAMEDATA * pGame, D2UnitStrc * p
       int nOffsetX;
       int nOffsetY;
       D2Common::Monsters::MONSTERS::GetCompositeDimensions(aDirFrameOffsets[nDirIndex], &nOffsetX, &nOffsetY);
-      const int32_t nSpawnX = 3 * nOffsetX + D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
-      const int32_t nSpawnY = 3 * nOffsetY + D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
+      const int32_t nSpawnX = 3 * nOffsetX + D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+      const int32_t nSpawnY = 3 * nOffsetY + D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
       const int32_t nSpawnMonsterId = D2Common::DATATBLS::MonsterTbls::CheckMonStatId(MonsterUnitFleshSpawner1);
       if (pMonStats->aSkill[0] >= 0 && CanSpawnMonsterAt(nSpawnMonsterId, D2Common::Units::UnitGetRoom(pUnit), nSpawnX, nSpawnY, 0)) {
         UnitCastSkill(pGame, pUnit, pMonStats->aSkMode[0], pMonStats->aSkill[0], nullptr, nSpawnX, nSpawnY);

@@ -1389,8 +1389,8 @@ void __fastcall SpawnBloodParticles(D2UnitStrc * pUnit, int nDefaultCount, int n
       int nX;
       int nY;
       while (true) {
-        nX = INT_ARRAY_006da610[nDir] + D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
-        nY = INT_ARRAY_006da5f0[nDir] + D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
+        nX = INT_ARRAY_006da610[nDir] + D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+        nY = INT_ARRAY_006da5f0[nDir] + D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
         if (!D2Common::Collision::CheckCollisionBlockPlayerMissile(pRoom, nX, nY, COLLIDE_BLOCK_PLAYER)) {
           break;
         }

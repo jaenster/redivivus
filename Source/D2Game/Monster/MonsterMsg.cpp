@@ -355,8 +355,8 @@ void __fastcall PacketUpdateForClient(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
     if (pUnit) {
       int32_t wPosY;
       if (D2Common::Units::CheckFlagWithMask(pUnit, UNITFLAGEX_TELEPORTED)) {
-        wPosY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
-        wPosX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
+        wPosY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+        wPosX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
         GAME::SCmd::SendWarpXY(pClient, '\x15', GetType(pUnit), GetGUIDInline(pUnit), wPosX, wPosY, '\x01');
         SUnit::UpdateRoomClientVisibility(pGame, pUnit, nullptr);
       }

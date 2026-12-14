@@ -58,7 +58,7 @@ inline eD2PlayerAnimMode __fastcall GetAnimMode(D2UnitStrc * pUnit) {
     return pUnit->eAnimMode.ePlayerMode;
 }
 
-__attribute__((noinline)) inline int32_t __fastcall GetXPosFromDynamicPathUnit(D2UnitStrc * pUnit) {
+inline int32_t __fastcall GetXPosFromDynamicPathUnit(D2UnitStrc * pUnit) {
     eD2UnitType eUnitType = pUnit->eUnitType;
     if (eUnitType != UNIT_OBJECT && ((int)eUnitType <= 3 || (int)eUnitType > 5)) {
       int32_t nXPos;
@@ -73,7 +73,7 @@ __attribute__((noinline)) inline int32_t __fastcall GetXPosFromDynamicPathUnit(D
     return pUnit->pPath.pStaticPath->nPosX;
 }
 
-__attribute__((noinline)) inline int32_t __fastcall GetYPosFromDynamicPathUnit(D2UnitStrc * pUnit) {
+inline int32_t __fastcall GetYPosFromDynamicPathUnit(D2UnitStrc * pUnit) {
     eD2UnitType eUnitType = pUnit->eUnitType;
     if (eUnitType != UNIT_OBJECT && ((int)eUnitType <= 3 || (int)eUnitType > 5)) {
       int32_t nYPos;

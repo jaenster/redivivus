@@ -243,8 +243,8 @@ namespace D2Game::Monster::AI {
 using ::D2Common::Units::GetClassId;
 using ::D2Common::Units::GetGUIDInline;
 using ::D2Common::Units::GetType;
-using ::D2Common::Units::GetXPosFromDynamicPathUnitInline;
-using ::D2Common::Units::GetYPosFromDynamicPathUnitInline;
+using ::D2Common::Units::GetXPosFromDynamicPathUnit;
+using ::D2Common::Units::GetYPosFromDynamicPathUnit;
 using ::D2Common::Units::GetAnimMode;
 
 // Picks a random walkable tile within ±20 units of the monster's current position. Iterates up to 10 times drawing from the unit's RNG seed; for each candidate (x,y) checks collision via CheckCollisionBlockAllType. On first clear tile writes it to DynamicPath SP1 (waypoint) and returns 1; returns 0 if no clear tile found or room is null.
@@ -255,8 +255,8 @@ BOOL __fastcall FindRandomWalkPoint(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2
       return 0;
     }
 
-    const int nUnitX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
-    const int nUnitY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
+    const int nUnitX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+    const int nUnitY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
     D2SeedStrc* pSeed = &pUnit->sSeed;
     if (!pSeed) {
       return 0;

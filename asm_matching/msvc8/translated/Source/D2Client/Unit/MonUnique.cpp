@@ -782,8 +782,8 @@ static void __stdcall sSpawnDirectionalMissiles(D2UnitStrc * pUnit, eMissilesId 
     memset(&sSkillArg, 0, sizeof(sSkillArg));
     sSkillArg.nFlags = 0x21;
     sSkillArg.pOwner = pUnit;
-    sSkillArg.nX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
-    sSkillArg.nY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
+    sSkillArg.nX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+    sSkillArg.nY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
     sSkillArg.eSkillNo = SKILL_Attack;
     sSkillArg.nSkillLevel = nToHit;
     sSkillArg.nMissileTxtNo = eMissileId;
@@ -796,8 +796,8 @@ static void __stdcall sSpawnDirectionalMissiles(D2UnitStrc * pUnit, eMissilesId 
     int nDir = 0;
     do {
       int32_t nMissileCopyIdx;
-      nPosX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
-      nPosY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
+      nPosX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+      nPosY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
 
       nDirX = anDirX[nDir] + nPosX;
       nDirY = anDirY[nDir] + nPosY;

@@ -462,8 +462,8 @@ void __fastcall SendUnitChangeMonsterIDPathEx(D2ClientStrc * pClient, uint8_t nP
     }
 
     D2DynamicPathStrc* pDynamicPath = pUnit->pPath.pDynamicPath;
-    sPacket.wX = (uint16_t)D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
-    sPacket.wY = (uint16_t)D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
+    sPacket.wX = (uint16_t)D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+    sPacket.wY = (uint16_t)D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
     sPacket.nParam1 = nDistance;
     sPacket.nReserved = nHitClass;
     sPacket.nPathType = (uint8_t)D2Common::PATH::DynamicPath::GetPathType(pDynamicPath);

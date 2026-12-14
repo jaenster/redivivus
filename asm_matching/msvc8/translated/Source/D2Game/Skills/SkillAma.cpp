@@ -656,10 +656,10 @@ BOOL __fastcall SrvDoFuncChargedStrike(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
 
     UNIT::SUnitDmg::DamageProcessCombatQueueEntry(pGame, pUnit, pTarget, 0);
     int32_t nChargedBoltCount = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->calc[0], eSkill, nSkillLvl);
-    int nX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pTarget);
-    int nY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pTarget);
-    int nUnitX = nX * 2 - D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
-    int nUnitY = nY * 2 - D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
+    int nX = D2Common::Units::GetXPosFromDynamicPathUnit(pTarget);
+    int nY = D2Common::Units::GetYPosFromDynamicPathUnit(pTarget);
+    int nUnitX = nX * 2 - D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+    int nUnitY = nY * 2 - D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
     eMissilesId eMissileId = SkillAss::GetChargeUpMissile(pUnit, eSkill);
     if ((int)eMissileId < 0 || (int)eMissileId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize) {
       return 0;

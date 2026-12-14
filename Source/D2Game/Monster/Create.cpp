@@ -324,8 +324,8 @@ D2UnitStrc * __fastcall SpawnMonsterAtUnit(::SGAMEDATA * pGame, D2UnitStrc * pUn
     sCreateParams.nFlags = nFlags;
     sCreateParams.pGame = pGame;
     sCreateParams.pCoordList = 0;
-    sCreateParams.nX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
-    sCreateParams.nY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
+    sCreateParams.nX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+    sCreateParams.nY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
     return CreateMonster(&sCreateParams);
 }
 

@@ -3163,8 +3163,8 @@ int32_t __fastcall GetGroundMaterial(D2UnitStrc * pUnit) {
       nFallbackMaterial = pSoundEnvLine->Material_1;
     }
 
-    int nPosX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
-    int nPosY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
+    int nPosX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+    int nPosY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
     D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return 0;

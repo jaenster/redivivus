@@ -1133,9 +1133,9 @@ BOOL __fastcall SrvDoFuncBaalTentacle(::SGAMEDATA * pGame, D2UnitStrc * pUnit, e
     D2Common::Monsters::MONSTERS::GetSpawnParameters(pUnit, (int*)&nMonStatsId, &nOffsetX, &nOffsetY, &eSpawnAnimMode, (uint32_t)pGame->nDifficulty, nullptr);
     D2UnitStrc* pSpawnedMinion;
     pSpawnedMinion = UNIT::SUnit::GetTargetEx(pGame, pUnit);
-    nBaseX = pSpawnedMinion ? D2Common::Units::GetXPosFromDynamicPathUnitInline(pSpawnedMinion) : D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
+    nBaseX = pSpawnedMinion ? D2Common::Units::GetXPosFromDynamicPathUnit(pSpawnedMinion) : D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
     int nSpawnY;
-    nSpawnY = pSpawnedMinion ? D2Common::Units::GetYPosFromDynamicPathUnitInline(pSpawnedMinion) : D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
+    nSpawnY = pSpawnedMinion ? D2Common::Units::GetYPosFromDynamicPathUnit(pSpawnedMinion) : D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
     if (nSpawnCount <= 0) {
       return 1;
     }
@@ -1177,9 +1177,9 @@ BOOL __fastcall BaalWaveFunc(::SGAMEDATA * pGame, D2UnitStrc * pAttacker, D2Unit
 using ::D2Common::Skills::TXT_Skills_GetLineInline;
 
 
-using ::D2Common::Units::GetXPosFromDynamicPathUnitInline;
+using ::D2Common::Units::GetXPosFromDynamicPathUnit;
 
-using ::D2Common::Units::GetYPosFromDynamicPathUnitInline;
+using ::D2Common::Units::GetYPosFromDynamicPathUnit;
 
 static inline int GetLinearParam56Inline(eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillsTxt* pSkillsTxt = TXT_Skills_GetLineInline(eSkill);
@@ -1200,8 +1200,8 @@ BOOL __fastcall SrvDoFuncBaalCorpseExplosionWave(::SGAMEDATA * pGame, D2UnitStrc
     D2BaalWaveParamStrc sBaalWaveParam;
     memset(&sBaalWaveParam, 0, sizeof(sBaalWaveParam));
     sBaalWaveParam.nUnitFindFlags = 0x3002;
-    sBaalWaveParam.nX = GetXPosFromDynamicPathUnitInline(pUnit);
-    sBaalWaveParam.nY = GetYPosFromDynamicPathUnitInline(pUnit);
+    sBaalWaveParam.nX = GetXPosFromDynamicPathUnit(pUnit);
+    sBaalWaveParam.nY = GetYPosFromDynamicPathUnit(pUnit);
     sBaalWaveParam.pAttacker = pUnit;
     sBaalWaveParam.eSkillId = SKILL_BaalCorpseExplode;
     sBaalWaveParam.nSkillLevel = nSkillLvl;

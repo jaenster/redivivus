@@ -2621,8 +2621,8 @@ static void __stdcall SerializeSimpleItem(D2UnitStrc * pItem, D2BitBufferStrc * 
       WriteClampedValueToBitBuffer(pBitBuffer, min(max((uint32_t)Units::GetYPosFromDynamicPathUnit(pItem), 0), 15), 4);
       WriteClampedValueToBitBuffer(pBitBuffer, (char)(GetContainingInventoryPage(pItem) + 1), 3);
     } else {
-      WriteClampedValueToBitBuffer(pBitBuffer, Units::GetXPosFromDynamicPathUnitInline(pItem), 16);
-      WriteClampedValueToBitBuffer(pBitBuffer, Units::GetYPosFromDynamicPathUnitInline(pItem), 16);
+      WriteClampedValueToBitBuffer(pBitBuffer, Units::GetXPosFromDynamicPathUnit(pItem), 16);
+      WriteClampedValueToBitBuffer(pBitBuffer, Units::GetYPosFromDynamicPathUnit(pItem), 16);
     }
 
     if (ITEM_GetItemData_eD2ItemFlagInline(pItem) & ITEMFLAG_BODYPART) {
@@ -5570,12 +5570,12 @@ static void __stdcall SerializeComplexItem(D2UnitStrc * pItemUnit, D2BitBufferSt
     if (Units::GetAnimMode(pItemUnit) != Ground && Units::GetAnimMode(pItemUnit) != Dropped) {
       ITEMS_WriteBitsInline(pBitBuffer, GetBodyLocation(pItemUnit), 4);
       // min(max(x, 0), 15) with the first of its four reads expanded and the others called.
-      ITEMS_WriteBitsInline(pBitBuffer, (((uint32_t)Units::GetXPosFromDynamicPathUnitInline(pItemUnit) > 0u ? (uint32_t)Units::GetXPosFromDynamicPathUnit(pItemUnit) : 0u) < 15u) ? ((uint32_t)Units::GetXPosFromDynamicPathUnit(pItemUnit) > 0u ? (uint32_t)Units::GetXPosFromDynamicPathUnit(pItemUnit) : 0u) : 15u, 4);
-      ITEMS_WriteBitsInline(pBitBuffer, (((uint32_t)Units::GetYPosFromDynamicPathUnitInline(pItemUnit) > 0u ? (uint32_t)Units::GetYPosFromDynamicPathUnit(pItemUnit) : 0u) < 15u) ? ((uint32_t)Units::GetYPosFromDynamicPathUnit(pItemUnit) > 0u ? (uint32_t)Units::GetYPosFromDynamicPathUnit(pItemUnit) : 0u) : 15u, 4);
+      ITEMS_WriteBitsInline(pBitBuffer, (((uint32_t)Units::GetXPosFromDynamicPathUnit(pItemUnit) > 0u ? (uint32_t)Units::GetXPosFromDynamicPathUnit(pItemUnit) : 0u) < 15u) ? ((uint32_t)Units::GetXPosFromDynamicPathUnit(pItemUnit) > 0u ? (uint32_t)Units::GetXPosFromDynamicPathUnit(pItemUnit) : 0u) : 15u, 4);
+      ITEMS_WriteBitsInline(pBitBuffer, (((uint32_t)Units::GetYPosFromDynamicPathUnit(pItemUnit) > 0u ? (uint32_t)Units::GetYPosFromDynamicPathUnit(pItemUnit) : 0u) < 15u) ? ((uint32_t)Units::GetYPosFromDynamicPathUnit(pItemUnit) > 0u ? (uint32_t)Units::GetYPosFromDynamicPathUnit(pItemUnit) : 0u) : 15u, 4);
       ITEMS_WriteBitsInline(pBitBuffer, (char)(ITEMS_GetInvPageInline(pItemUnit) + 1), 3);
     } else {
-      ITEMS_WriteBitsInline(pBitBuffer, Units::GetXPosFromDynamicPathUnitInline(pItemUnit), 16);
-      ITEMS_WriteBitsInline(pBitBuffer, Units::GetYPosFromDynamicPathUnitInline(pItemUnit), 16);
+      ITEMS_WriteBitsInline(pBitBuffer, Units::GetXPosFromDynamicPathUnit(pItemUnit), 16);
+      ITEMS_WriteBitsInline(pBitBuffer, Units::GetYPosFromDynamicPathUnit(pItemUnit), 16);
     }
 
     if (bIncludeNorm) {

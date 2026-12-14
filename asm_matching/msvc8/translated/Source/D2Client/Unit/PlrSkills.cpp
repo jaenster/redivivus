@@ -686,8 +686,8 @@ void __fastcall RemFuncPregnant(D2UnitStrc * pUnit) {
 void __fastcall SetFuncShapeshift(D2UnitStrc * pUnit, eD2States eState) {
     D2ServerMessageHandleStrc sMsg;
     memset(&sMsg, 0, sizeof(sMsg));
-    sMsg.nSkillId = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
-    sMsg.nItemId = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
+    sMsg.nSkillId = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+    sMsg.nItemId = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
     UnitMode::HandleMessage(0x19, pUnit, &sMsg, 0);
     D2Common::PATH::DynamicPath::SetNewDirection(pUnit->pPath.pDynamicPath, 0);
 }

@@ -209,8 +209,8 @@ static void __stdcall sCreateMultiMissileDirected(D2SkillsTxt * pSkillsTxt, eD2S
 
     uint32_t nIndex = D2_SeedRoll(&pUnit->sSeed) & 7;
     D2CoordStrc sUnitCoord;
-    sUnitCoord.nX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
-    sUnitCoord.nY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
+    sUnitCoord.nX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+    sUnitCoord.nY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
     int32_t nOffsetX = gnSkillBaseTableOffset[nIndex];
     int32_t nOffsetY = gnSkillBaseTableIndex[nIndex];
     int32_t nSpawnX = sUnitCoord.nX + nOffsetX;
@@ -252,8 +252,8 @@ static void __stdcall sCreateMultiMissileDirected(D2SkillsTxt * pSkillsTxt, eD2S
 
     int32_t nSpread = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->cltcalc[1], eSkill, nSkillLevel);
     Engine::Particle::SetPosVectorShifted(pMissile, 0, 0, D2Common::Seed::UnitGetModuloFromSeed(&pUnit->sSeed, nSpread));
-    D2Common::Units::Missile::SetTargetX(pMissile, D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit));
-    D2Common::Units::Missile::SetTargetY(pMissile, D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit));
+    D2Common::Units::Missile::SetTargetX(pMissile, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit));
+    D2Common::Units::Missile::SetTargetY(pMissile, D2Common::Units::GetYPosFromDynamicPathUnit(pUnit));
 }
 
 // Client-side do-function for multi-missile directed skills (e.g. Strafe, multi-shot variants). Validates skill id and txt row, checks room/town status, manages the progressive missile sound (plays if out of town, stops if in town). If not in town, evaluates cltcalc[0] for the repeat count and calls sCreateMultiMissileDirected three times per iteration for nSkillLvl calc rounds. Returns 0 if in town or skill invalid, 1 on success.

@@ -1029,7 +1029,7 @@ void __fastcall UpdateHirelingPosition(::SGAMEDATA * pGame, D2UnitStrc * pPlayer
     }
 
     eUnitType = UnitGetType(pPlayer);
-    nPosX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pPlayer);
+    nPosX = D2Common::Units::GetXPosFromDynamicPathUnit(pPlayer);
     PLAYER::PlayerPets::PetsManagePetsByType(pGame, pPlayer, (uint16_t)nPosX, (uint16_t)wPosY);
 }
 
@@ -1762,8 +1762,8 @@ void __fastcall GambleGenerateGambleInventory(::SGAMEDATA * pGame, D2UnitStrc * 
         D2Common::ITEMS::Items::SetItemDataPage(pCreatedItem, INVPAGE_INVENTORY);
         RepairItem(pGame, pCreatedItem, nullptr);
         D2Common::ITEMS::Items::EditItemDataItemFlag(pCreatedItem, ITEMFLAG_IDENTIFIED, 0);
-        int32_t nPosY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pCreatedItem);
-        int32_t nPosX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pCreatedItem);
+        int32_t nPosY = D2Common::Units::GetYPosFromDynamicPathUnit(pCreatedItem);
+        int32_t nPosX = D2Common::Units::GetXPosFromDynamicPathUnit(pCreatedItem);
         if (!ITEMS::ItemMode::ItemToInventory(".\\UNIT\\SUNITNPC.CPP", 0xde4, pGame, pUnit, D2Common::Units::GetGUIDInline(pCreatedItem), nPosX, nPosY, 1, 0, pGambleEntry->pInventory)) {
           ITEMS::Items::Drop::DeleteItemAndFreeUnit(pGame, pCreatedItem);
           return;
@@ -2437,7 +2437,7 @@ void __fastcall ResurrectHireling(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, D2U
     RefreshHirelingItemStats(pHireling);
     
     
-    PLAYER::PlayerPets::PetsManagePetsByType(pGame, pPlayer, (int32_t)(D2Common::Units::GetXPosFromDynamicPathUnitInline(pPlayer)), (int32_t)(D2Common::Units::GetYPosFromDynamicPathUnitInline(pPlayer)));
+    PLAYER::PlayerPets::PetsManagePetsByType(pGame, pPlayer, (int32_t)(D2Common::Units::GetXPosFromDynamicPathUnit(pPlayer)), (int32_t)(D2Common::Units::GetYPosFromDynamicPathUnit(pPlayer)));
     D2Game::Monster::MonsterAI::SendMercPackets(pGame, pPlayer, 0);
 }
 

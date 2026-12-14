@@ -2789,16 +2789,16 @@ void __fastcall QueenPoisonCloudDeath(::SGAMEDATA * pGame, D2UnitStrc * pUnit, u
     memset(&sSkillArg, 0, sizeof(sSkillArg));
     sSkillArg.nFlags = 0x21;
     sSkillArg.pOwner = pUnit;
-    sSkillArg.nX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
-    sSkillArg.nY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
+    sSkillArg.nX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+    sSkillArg.nY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
     sSkillArg.nSkillLevel = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0);
     sSkillArg.nMissileTxtNo = MISSILE_Queenpoisoncloud;
     sSkillArg.fpFunction = SKILLS::SkillSor::InitChargedBoltPath;
     int anDirX[4] = {0, 1, 0, -1};
     int anDirY[4] = {-1, 0, 1, 0};
     for (int nDir = 0; nDir < (int)(sizeof(anDirX) / sizeof(anDirX[0])); nDir++) {
-      int nPosX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
-      int nPosY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
+      int nPosX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+      int nPosY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
       int nTargetX = anDirX[nDir] + nPosX;
       int nTargetY = anDirY[nDir] + nPosY;
       for (int i = 0; i < 2; i++) {
@@ -3175,17 +3175,17 @@ void __fastcall SuicideExplosion(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32
     sDamage.dwPhysDamage = nDamage;
     if (nExplodeType == 1) {
       sDamage.dwFireDmg = nDamage;
-      pMissile = SKILLS::SkillsServer::CreatingAMissile(pGame, MISSILE_Suicidefireexplode, pUnit, SKILL_Attack, 1, 0, 0, D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit), D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit), 1);
+      pMissile = SKILLS::SkillsServer::CreatingAMissile(pGame, MISSILE_Suicidefireexplode, pUnit, SKILL_Attack, 1, 0, 0, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit), 1);
     } else if (nExplodeType >= 2) {
       sDamage.dwColdDmg = nDamage;
       sDamage.dwColdLength = nExplodeType;
-      pMissile = SKILLS::SkillsServer::CreatingAMissile(pGame, MISSILE_Suicideiceexplode, pUnit, SKILL_Attack, 1, 0, 0, D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit), D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit), 1);
+      pMissile = SKILLS::SkillsServer::CreatingAMissile(pGame, MISSILE_Suicideiceexplode, pUnit, SKILL_Attack, 1, 0, 0, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit), 1);
     } else {
-      pMissile = SKILLS::SkillsServer::CreatingAMissile(pGame, MISSILE_Suicidecorpseexplode, pUnit, SKILL_Attack, 1, 0, 0, D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit), D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit), 1);
+      pMissile = SKILLS::SkillsServer::CreatingAMissile(pGame, MISSILE_Suicidecorpseexplode, pUnit, SKILL_Attack, 1, 0, 0, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit), 1);
     }
 
-    int nX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
-    int nY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
+    int nX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+    int nY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
     if (!pMissile) {
       return;
     }

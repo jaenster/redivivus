@@ -150,8 +150,8 @@ void __stdcall DebugDrawUnitShadowBounds(D2UnitStrc * pUnit) {
       return;
     }
 
-    int32_t nX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
-    int32_t nY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
+    int32_t nX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+    int32_t nY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
     D2Common::Drlg::Transform::CoordsMapToScreen(&nX, &nY);
     int32_t nLeft = pLvlWarpTxt->SelectX - MouseXOffset + nX;
     int32_t nTop = pLvlWarpTxt->SelectY - MouseYOffset + nY;
@@ -168,8 +168,8 @@ void __stdcall DebugDrawUnitShadowBounds(D2UnitStrc * pUnit) {
     rect.top = nY - MouseYOffset;
     rect.bottom = nY - MouseYOffset + 0x10;
     D2gfx::D2GFX::DrawRect(&rect, 0xff);
-    nX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
-    nY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
+    nX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+    nY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
     nX += pLvlWarpTxt->ExitWalkX;
     nY += pLvlWarpTxt->ExitWalkY;
     D2Common::Drlg::Transform::CoordsMapToScreen(&nX, &nY);

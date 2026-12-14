@@ -2138,13 +2138,13 @@ uint32_t __stdcall FindTeleportPosition(D2UnitStrc * pUnit, D2UnitStrc * pUnit2,
       return 0;
     }
 
-    int32_t nUnitX = Units::GetXPosFromDynamicPathUnitInline(pUnit);
-    int32_t nUnitY = Units::GetYPosFromDynamicPathUnitInline(pUnit);
+    int32_t nUnitX = Units::GetXPosFromDynamicPathUnit(pUnit);
+    int32_t nUnitY = Units::GetYPosFromDynamicPathUnit(pUnit);
     uint32_t nTargetX;
     uint32_t nTargetY;
     if (pUnit2) {
-      nTargetX = Units::GetXPosFromDynamicPathUnitInline(pUnit2);
-      nTargetY = Units::GetYPosFromDynamicPathUnitInline(pUnit2);
+      nTargetX = Units::GetXPosFromDynamicPathUnit(pUnit2);
+      nTargetY = Units::GetYPosFromDynamicPathUnit(pUnit2);
     } else {
       nTargetX = PATH::DynamicPath::GetXSP1(pUnit->pPath.pDynamicPath);
       nTargetY = PATH::DynamicPath::GetYSP1(pUnit->pPath.pDynamicPath);
@@ -2177,7 +2177,7 @@ uint32_t __stdcall FindTeleportPosition(D2UnitStrc * pUnit, D2UnitStrc * pUnit2,
       nY = ptFreeCoord.y;
     }
 
-    if (!HasLineOfSight(Units::GetXPosFromDynamicPathUnitInline(pUnit), Units::GetYPosFromDynamicPathUnitInline(pUnit), nX, nY, pRoom, 0x804)) {
+    if (!HasLineOfSight(Units::GetXPosFromDynamicPathUnit(pUnit), Units::GetYPosFromDynamicPathUnit(pUnit), nX, nY, pRoom, 0x804)) {
       return 0;
     }
 

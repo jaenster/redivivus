@@ -135,8 +135,8 @@ static D2UnitStrc * __stdcall sSelectTargetBaal(::SGAMEDATA * pGame, int * pBest
     int nCandidateCount = 0;
     D2UnitNodeStrc** ppUnitNodes = pGame->pUnitNodes;
     D2UnitNodeStrc* pNode = *ppUnitNodes;
-    const int32_t nUnitPosX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit2);
-    const int32_t nUnitPosY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit2);
+    const int32_t nUnitPosX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit2);
+    const int32_t nUnitPosY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit2);
     const eAct eUnitAct = pUnit2->nAct;
     for (int nNodeListIdx = 0; nNodeListIdx < 8; ++nNodeListIdx) {
       if (pNode) {
@@ -581,8 +581,8 @@ static bool __stdcall sSpawnClone(::SGAMEDATA * pGame, D2AiGeneralStrc * pAiGene
     eD2MonsterAnimMode eSpawnMode = eD2MonsterAnimMode_ns::Neutral;
     D2Common::Monsters::MONSTERS::GetSpawnParameters(pUnit, &nCloneClassId, &nSpawnX, &nSpawnY, &eSpawnMode, pGame->nDifficulty, nullptr);
     D2UnitStrc* pTarget = UNIT::SUnit::GetTargetEx(pGame, pUnit);
-    int32_t nX = pTarget ? D2Common::Units::GetXPosFromDynamicPathUnitInline(pTarget) : D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
-    int32_t nY = pTarget ? D2Common::Units::GetYPosFromDynamicPathUnitInline(pTarget) : D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
+    int32_t nX = pTarget ? D2Common::Units::GetXPosFromDynamicPathUnit(pTarget) : D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+    int32_t nY = pTarget ? D2Common::Units::GetYPosFromDynamicPathUnit(pTarget) : D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
     D2SeedStrc* pSeed = &pUnit->sSeed;
     D2SeedStrc sSeed = D2_SEED_NEXT(*pSeed);
     nSpawnX = nX + sSeed.nSeedLow % 24 - 12;

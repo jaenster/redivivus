@@ -1180,8 +1180,8 @@ void __fastcall ActCallbackFunc(D2RoomStrc * pRoom) {
 
         D2RoomStrc* pUnitRoom = D2Common::Units::UnitGetRoom(pUnit);
         if (pUnitRoom != pRoom) {
-          uint32_t nUnitX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
-          uint32_t nUnitY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
+          uint32_t nUnitX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+          uint32_t nUnitY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
           int nRadiusCells = pLightMap->nRadiusX >> 3;
           if (D2Common::Collision::DungeonFindRoomGame(pUnitRoom, nUnitX + nRadiusCells, nUnitY) == pRoom) {
             pLightMap->bPixelMapReady = 0;

@@ -2290,7 +2290,7 @@ D2UnitStrc * __fastcall PopulateFuncWaypointShrine(::SGAMEDATA * pGame, D2RoomSt
           ObjectsRgn::IncrementLevelSpawnCount(pGame, eLevelId);
         }
 
-        ObjectsRgn::AddPointsToLevelRngPoints1(pGame, eLevelId, D2Common::Units::GetXPosFromDynamicPathUnitInline(pObject), D2Common::Units::GetYPosFromDynamicPathUnitInline(pObject));
+        ObjectsRgn::AddPointsToLevelRngPoints1(pGame, eLevelId, D2Common::Units::GetXPosFromDynamicPathUnit(pObject), D2Common::Units::GetYPosFromDynamicPathUnit(pObject));
         return pObject;
       }
       --nRetries;

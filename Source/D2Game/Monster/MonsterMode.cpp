@@ -753,8 +753,8 @@ static D2_FORCEINLINE void MISSILE_GetMaggotTargetCoords(D2UnitStrc * pTarget, D
       *pX = D2Common::PATH::DynamicPath::GetXSP1(pDynamicPath);
       *pY = D2Common::PATH::DynamicPath::GetYSP1(pDynamicPath);
     } else {
-      *pX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pTarget);
-      *pY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pTarget);
+      *pX = D2Common::Units::GetXPosFromDynamicPathUnit(pTarget);
+      *pY = D2Common::Units::GetYPosFromDynamicPathUnit(pTarget);
     }
 }
 
@@ -932,8 +932,8 @@ BOOL __fastcall OnDeathDispatch(::SGAMEDATA * pGame, D2ModeChangeStrc * pMonster
         return 1;
       case MonsterUnitRatMan3:
         {
-          int32_t nX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
-          int32_t nY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
+          int32_t nX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+          int32_t nY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
           D2UnitStrc* pMissile = SKILLS::SkillsServer::CreatingAMissile(pGame, MISSILE_Monstercorpseexplode, pUnit, SKILL_Attack, 1, 0, 0, nX, nY, 1);
           if (!pMissile) {
             return 1;

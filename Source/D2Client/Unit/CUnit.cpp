@@ -466,8 +466,8 @@ BOOL __fastcall WarpIsPointInClickArea(D2UnitStrc * pUnit, int32_t nClickX, int3
     D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     D2LvlWarpTxt* pShadowBounds = D2Common::DUNGEON::Dungeon::GetLvlWarpTxtForWarpUnit(pRoom, pUnit);
     if (pShadowBounds) {
-      nPosX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
-      nPosY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
+      nPosX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+      nPosY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
       D2Common::Drlg::Transform::CoordsMapToScreen(&nPosX, &nPosY);
       nAreaLeft = pShadowBounds->SelectX + nPosX;
       nAreaTop = pShadowBounds->SelectY + nPosY;
@@ -481,8 +481,8 @@ BOOL __fastcall WarpIsPointInClickArea(D2UnitStrc * pUnit, int32_t nClickX, int3
 
 // 1.14d mac: 000ff550
 static uint32_t __stdcall sIsClickInSpriteBounds(int32_t nClickY, D2UnitStrc * pUnit, D2ObjectsTxt * pObjectsTxt, int32_t nClickX) {
-    int nPosX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
-    int nPosY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
+    int nPosX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+    int nPosY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
     D2Common::Drlg::Transform::CoordsMapToScreen(&nPosX, &nPosY);
     int nLeft = pObjectsTxt->Left + nPosX;
     int nTop = pObjectsTxt->Top + nPosY;
@@ -684,7 +684,7 @@ void __fastcall FacePlayer(D2UnitStrc * pUnit) {
     }
 
     eUnitType = UnitGetType(pPlayer);
-    nTargetX_00 = D2Common::Units::GetXPosFromDynamicPathUnitInline(pPlayer);
+    nTargetX_00 = D2Common::Units::GetXPosFromDynamicPathUnit(pPlayer);
     D2Common::PATH::DynamicPath::SetDirectionToTarget(pDynamicPath, nTargetX_00, nTargetY, 0);
 }
 
@@ -712,7 +712,7 @@ void __fastcall TurnPlayerToFaceUnit(D2UnitStrc * pUnit) {
       nTargetY = 0;
     }
 
-    nTargetX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
+    nTargetX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
     D2Common::PATH::DynamicPath::SetDirectionToTarget(pDynamicPath, nTargetX, nTargetY, 0);
 }
 

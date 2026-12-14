@@ -3006,8 +3006,8 @@ void __fastcall ExperienceLoopOverPlayers(::SGAMEDATA * pGame, D2UnitStrc * pUni
 
     D2UnitStrc* pVictim = pPartyExp->pVictim;
     if (pVictim) {
-      int32_t nVictimX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pVictim);
-      int32_t nVictimY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pVictim);
+      int32_t nVictimX = D2Common::Units::GetXPosFromDynamicPathUnit(pVictim);
+      int32_t nVictimY = D2Common::Units::GetYPosFromDynamicPathUnit(pVictim);
       if (!nVictimX) {
         return;
       }

@@ -1029,7 +1029,7 @@ void __fastcall UpdateHirelingPosition(::SGAMEDATA * pGame, D2UnitStrc * pPlayer
     }
 
     eUnitType = UnitGetType(pPlayer);
-    nPosX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pPlayer);
+    nPosX = D2Common::Units::GetXPosFromDynamicPathUnit(pPlayer);
     PLAYER::PlayerPets::PetsManagePetsByType(pGame, pPlayer, (uint16_t)nPosX, (uint16_t)wPosY);
 }
 
@@ -1762,8 +1762,8 @@ void __fastcall GambleGenerateGambleInventory(::SGAMEDATA * pGame, D2UnitStrc * 
         D2Common::ITEMS::Items::SetItemDataPage(pCreatedItem, INVPAGE_INVENTORY);
         RepairItem(pGame, pCreatedItem, nullptr);
         D2Common::ITEMS::Items::EditItemDataItemFlag(pCreatedItem, ITEMFLAG_IDENTIFIED, 0);
-        int32_t nPosY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pCreatedItem);
-        int32_t nPosX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pCreatedItem);
+        int32_t nPosY = D2Common::Units::GetYPosFromDynamicPathUnit(pCreatedItem);
+        int32_t nPosX = D2Common::Units::GetXPosFromDynamicPathUnit(pCreatedItem);
         if (!ITEMS::ItemMode::ItemToInventory(".\\UNIT\\SUNITNPC.CPP", 0xde4, pGame, pUnit, D2Common::Units::GetGUIDInline(pCreatedItem), nPosX, nPosY, 1, 0, pGambleEntry->pInventory)) {
           ITEMS::Items::Drop::DeleteItemAndFreeUnit(pGame, pCreatedItem);
           return;
@@ -2435,8 +2435,8 @@ void __fastcall ResurrectHireling(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, D2U
     pHireling->eUnitFlags |= UNITFLAG_NOXP | UNITFLAG_NOTC | UNITFLAG_ISVALIDTARGET | UNITFLAG_CANBEATTACKED | UNITFLAG_TARGETABLE;
     pHireling->eUnitFlagsEx &= ~UNITFLAGEX_NODRAW;
     RefreshHirelingItemStats(pHireling);
-    wPosY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pPlayer);
-    nPosX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pPlayer);
+    wPosY = D2Common::Units::GetYPosFromDynamicPathUnit(pPlayer);
+    nPosX = D2Common::Units::GetXPosFromDynamicPathUnit(pPlayer);
     PLAYER::PlayerPets::PetsManagePetsByType(pGame, pPlayer, nPosX, wPosY);
     D2Game::Monster::MonsterAI::SendMercPackets(pGame, pPlayer, 0);
 }

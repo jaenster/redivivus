@@ -62,8 +62,8 @@ void __fastcall GetMissileTargetPosition(D2PathPointStrc * pOutPos, D2DynamicPat
       exit(-1);
     }
 
-    pOutPos->nX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pDynamicPath->pTargetUnit);
-    pOutPos->nY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pDynamicPath->pTargetUnit);
+    pOutPos->nX = D2Common::Units::GetXPosFromDynamicPathUnit(pDynamicPath->pTargetUnit);
+    pOutPos->nY = D2Common::Units::GetYPosFromDynamicPathUnit(pDynamicPath->pTargetUnit);
     if (pDynamicPath->nMissileOffset) {
       int nAngle = PATH::DynamicPath::GetDirection(pDynamicPath->pTargetUnit->pPath.pDynamicPath) * 8;
       nAngle = (nAngle - (pDynamicPath->nMissileOffset << 8)) & 0x1ff;
@@ -650,8 +650,8 @@ int32_t __fastcall FindPathKnockback(D2PathTypeArg * pPathTypeArg) {
     D2PathPointStrc tFinal;
     if (pDynamicPath->pTargetUnit) {
       tFinal = pPathTypeArg->tStartCoord;
-      const int nTargetX = Units::GetXPosFromDynamicPathUnitInline(pDynamicPath->pTargetUnit);
-      const int nTargetY = Units::GetYPosFromDynamicPathUnitInline(pDynamicPath->pTargetUnit);
+      const int nTargetX = Units::GetXPosFromDynamicPathUnit(pDynamicPath->pTargetUnit);
+      const int nTargetY = Units::GetYPosFromDynamicPathUnit(pDynamicPath->pTargetUnit);
       nDeltaX = pPathTypeArg->tStartCoord.nX - nTargetX;
       nDeltaY = pPathTypeArg->tStartCoord.nY - nTargetY;
       if (const int nMax = (nDeltaX < 0 ? -nDeltaX : nDeltaX) > (nDeltaY < 0 ? -nDeltaY : nDeltaY) ? (nDeltaX < 0 ? -nDeltaX : nDeltaX) : (nDeltaY < 0 ? -nDeltaY : nDeltaY)) {

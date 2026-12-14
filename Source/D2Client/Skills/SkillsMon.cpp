@@ -1919,8 +1919,8 @@ D2UnitStrc * __fastcall CltCreateSpiderLay(D2UnitStrc * pUnit) {
     if (pPath && D2Common::PATH::Path::Get8FlagsFromDynamicPath(pPath)) {
       int32_t nSkillLevel = D2Common::Skills::GetSkillLevel(pUnit, D2Common::Skills::GetSkillByEnum(pUnit, SKILL_SpiderLay), 1);
       D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
-      int32_t nUnitX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
-      int32_t nUnitY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
+      int32_t nUnitX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+      int32_t nUnitY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
       uint8_t nDirOffset[8];
       nDirOffset[0] = 10;
       nDirOffset[1] = 8;

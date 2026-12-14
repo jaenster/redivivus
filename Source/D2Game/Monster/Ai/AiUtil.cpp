@@ -243,8 +243,8 @@ namespace D2Game::Monster::AI {
 using ::D2Common::Units::GetClassId;
 using ::D2Common::Units::GetGUIDInline;
 using ::D2Common::Units::GetType;
-using ::D2Common::Units::GetXPosFromDynamicPathUnitInline;
-using ::D2Common::Units::GetYPosFromDynamicPathUnitInline;
+using ::D2Common::Units::GetXPosFromDynamicPathUnit;
+using ::D2Common::Units::GetYPosFromDynamicPathUnit;
 using ::D2Common::Units::GetAnimMode;
 
 static inline BOOL sIsUnitType(D2UnitStrc* pUnit, eD2UnitType eType) {
@@ -342,8 +342,8 @@ int32_t __fastcall GetDistance(D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
 // Computes a weighted Chebyshev-style distance from pUnit to (nTargetX, nTargetY), subtracting half the unit's X size from each axis delta (clamped to 0). Returns (max*2 + min)/2, biasing toward the dominant axis. Used by monster AI to score approach distance accounting for unit collision size.
 // 1.14d mac: 001a5291
 int32_t __fastcall GetWeightedDistanceToPoint(D2UnitStrc * pUnit, int32_t nTargetX, int32_t nTargetY) {
-    int nDiffX = GetXPosFromDynamicPathUnitInline(pUnit) - nTargetX;
-    int nDiffY = GetYPosFromDynamicPathUnitInline(pUnit) - nTargetY;
+    int nDiffX = GetXPosFromDynamicPathUnit(pUnit) - nTargetX;
+    int nDiffY = GetYPosFromDynamicPathUnit(pUnit) - nTargetY;
     if (nDiffX < 0) {
       nDiffX = -nDiffX;
     }
@@ -373,8 +373,8 @@ int32_t __fastcall GetWeightedDistanceToPoint(D2UnitStrc * pUnit, int32_t nTarge
 
 // 1.14d mac: 001a533d
 int32_t __fastcall GetCollisionDistanceFromXY(D2UnitStrc * pUnit, int32_t nTargetX, int32_t nY) {
-    int nDiffX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit) - nTargetX;
-    int nDiffY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit) - nY;
+    int nDiffX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit) - nTargetX;
+    int nDiffY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit) - nY;
     if (nDiffX < 0) {
       nDiffX = -nDiffX;
     }
@@ -439,10 +439,10 @@ BOOL __fastcall TestIfMonsterCanHitTarget(D2UnitStrc * pUnit, D2UnitStrc * pTarg
       nLOSOffset = aLOSOffsetByDist[nDistance];
     }
 
-    const uint32_t nTargetX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pTarget);
-    const uint32_t nTargetY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pTarget);
-    int32_t nOffsetX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit) - nTargetX;
-    int32_t nOffsetY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit) - nTargetY;
+    const uint32_t nTargetX = D2Common::Units::GetXPosFromDynamicPathUnit(pTarget);
+    const uint32_t nTargetY = D2Common::Units::GetYPosFromDynamicPathUnit(pTarget);
+    int32_t nOffsetX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit) - nTargetX;
+    int32_t nOffsetY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit) - nTargetY;
     if (nOffsetX < 0) {
       nOffsetX = -nLOSOffset;
     } else if (nOffsetX > 0) {
@@ -1257,7 +1257,7 @@ D2UnitStrc * __fastcall FindUnitAtPositionByBaseId(uint32_t nUnused, D2RoomStrc 
           continue;
         }
       }
-      if (D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnitIter) == nTargetX && D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnitIter) == nTargetY) {
+      if (D2Common::Units::GetXPosFromDynamicPathUnit(pUnitIter) == nTargetX && D2Common::Units::GetYPosFromDynamicPathUnit(pUnitIter) == nTargetY) {
         return pUnitIter;
       }
     }

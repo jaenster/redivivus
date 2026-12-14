@@ -743,8 +743,8 @@ void __fastcall SpawnFireballGrid(D2UnitStrc * pUnit, D2UnitStrc * pPlayer, D2Sh
         D2SkillArgStrc sSkillArg;
         memset(&sSkillArg, 0, sizeof(sSkillArg));
         sSkillArg.nFlags = 3;
-        sSkillArg.nX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
-        sSkillArg.nY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
+        sSkillArg.nX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+        sSkillArg.nY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
         sSkillArg.nUnitX = (i & 1) ? 5 * i : -5 * i;
         sSkillArg.nUnitY = (j & 1) ? 5 * j : -5 * j;
         sSkillArg.pOwner = pPlayer;

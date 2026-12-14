@@ -734,7 +734,7 @@ static void __fastcall SpawnMissileRing(uint32_t dwUnused, int32_t pUnit, ::SGAM
 }
 
 // GetXPosFromDynamicPathUnit as BuildSpiralMissilePath expands it: the three arms meet in one
-// result that is stored once, where the D2Common twin GetXPosFromDynamicPathUnitInline stores each arm.
+// result that is stored once, where the D2Common twin GetXPosFromDynamicPathUnit stores each arm.
 static inline int32_t GetXPosFromDynamicPathUnitOneExit(D2UnitStrc * pUnit) {
     int32_t nXPos;
     eD2UnitType eUnitType = pUnit->eUnitType;
@@ -1338,7 +1338,7 @@ BOOL __fastcall CastScatterMissiles(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2U
     for (int i = 0; i < nMissileCount; i++) {
       sSkillArg.nUnitX = D2Common::Seed::RandomRandomNumberSelector(&pUnit->sSeed, nSpread * 2) + (nTargetX - nSpread);
       sSkillArg.nUnitY = D2Common::Seed::RandomRandomNumberSelector(&pUnit->sSeed, nSpread * 2) + (nTargetY - nSpread);
-      if (D2Common::PATH::DynamicPath::GetDistanceSquaredXY(D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit), D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit), sSkillArg.nUnitX, sSkillArg.nUnitY) >= 4) {
+      if (D2Common::PATH::DynamicPath::GetDistanceSquaredXY(D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit), sSkillArg.nUnitX, sSkillArg.nUnitY) >= 4) {
         MISSILES::Missiles::CreatingMissile(pGame, &sSkillArg);
       }
     }
@@ -1384,8 +1384,8 @@ D2UnitStrc * __fastcall CreateSummon(::SGAMEDATA * pGame, D2UnitStrc * pUnit, ui
 
     const uint32_t nPetMax = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->petmax, eSkill, nSkillLvl);
     if (!nX || !nSpawnY) {
-      nX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
-      nSpawnY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
+      nX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+      nSpawnY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
     }
 
     while (D2Common::Units::GetType(pUnit) == UNIT_MONSTER) {

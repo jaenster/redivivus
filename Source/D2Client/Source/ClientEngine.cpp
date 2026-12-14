@@ -660,11 +660,11 @@ void __fastcall SpawnTowerMistEffect(D2UnitStrc * pUnit) {
     uint32_t nX;
     uint32_t nY;
     if (pTarget) {
-      nX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pTarget);
-      nY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pTarget);
+      nX = D2Common::Units::GetXPosFromDynamicPathUnit(pTarget);
+      nY = D2Common::Units::GetYPosFromDynamicPathUnit(pTarget);
     } else {
-      nX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit) - 15;
-      nY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit) - 15;
+      nX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit) - 15;
+      nY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit) - 15;
     }
 
     D2SkillArgStrc sSkillArg;
@@ -690,11 +690,11 @@ void __fastcall SpawnOrbMistEffect(D2UnitStrc * pUnit) {
     uint32_t nY;
     if (pTarget) {
       GAME::Wall2::ScheduleSoundSequence(0x124f, 0, 0x15e, 0, 0, 0, 0);
-      nX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pTarget);
-      nY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pTarget);
+      nX = D2Common::Units::GetXPosFromDynamicPathUnit(pTarget);
+      nY = D2Common::Units::GetYPosFromDynamicPathUnit(pTarget);
     } else {
-      nX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit) - 15;
-      nY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit) - 15;
+      nX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit) - 15;
+      nY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit) - 15;
     }
 
     D2SkillArgStrc sSkillArg;
@@ -1732,12 +1732,12 @@ static void sMonsterIdleApproach(D2UnitStrc * pUnit) {
       nOffsetY = -nOffsetY;
     }
 
-    nTargetX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pTarget);
-    nTargetY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pTarget);
+    nTargetX = D2Common::Units::GetXPosFromDynamicPathUnit(pTarget);
+    nTargetY = D2Common::Units::GetYPosFromDynamicPathUnit(pTarget);
     nTargetX += nOffsetX;
     nTargetY += nOffsetY;
-    nUnitX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
-    nUnitY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
+    nUnitX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+    nUnitY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
     D2Common::PATH::DynamicPath::OverwriteDistanceAndMaxDistance(pUnit->pPath.pDynamicPath, 90);
     sSendMonsterMoveToTargetMessage(1, pUnit, 3 * nTargetX - 2 * nUnitX, 0, 3 * nTargetY - 2 * nUnitY);
 }
@@ -1988,8 +1988,8 @@ static void sSpawnWorldstoneChipDebris(D2UnitStrc * pUnit) {
       rSeed.nSeedLow = sSeed.nSeedLow;
       rSeed.nSeedHigh = sSeed.nSeedHigh;
       nMissileId = (sSeed.nSeedLow & 3) + MISSILE_WorldStoneChip1;
-      nX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit) + D2_SeedRoll(&pUnit->sSeed) % 60 - 30;
-      nY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit) + D2_SeedRoll(&pUnit->sSeed) % 60 - 30;
+      nX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit) + D2_SeedRoll(&pUnit->sSeed) % 60 - 30;
+      nY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit) + D2_SeedRoll(&pUnit->sSeed) % 60 - 30;
       pMissile = UNIT::Missile::CastAttack(pUnit, (eMissilesId)nMissileId, nX, nY, SKILL_Attack, 1);
       if (pMissile) {
         if (D2_SeedRoll(&pUnit->sSeed) & 1) {

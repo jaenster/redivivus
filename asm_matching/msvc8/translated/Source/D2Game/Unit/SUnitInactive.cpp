@@ -556,9 +556,9 @@ static void sSaveMonsterStateToInactive(D2InactiveMonsterRecordStrc * pInactiveM
     }
 }
 
-using ::D2Common::Units::GetXPosFromDynamicPathUnitInline;
+using ::D2Common::Units::GetXPosFromDynamicPathUnit;
 
-using ::D2Common::Units::GetYPosFromDynamicPathUnitInline;
+using ::D2Common::Units::GetYPosFromDynamicPathUnit;
 
 static inline D2AiGeneralStrc * GetAiGeneralInline(D2UnitStrc * pUnit) {
     if (UnitGetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
@@ -591,8 +591,8 @@ static void __stdcall sDeactivateMonster(::SGAMEDATA * pGame, D2UnitStrc * pUnit
     D2InactiveMonsterRecordStrc* pInactiveRec = D2_NEW_POOL_AT(pGame->pMemoryPool, D2InactiveMonsterRecordStrc, ".\\UNIT\\SUnitInactive.cpp", 0x528);
     memset(pInactiveRec, 0, sizeof(*pInactiveRec));
     pInactiveRec->nOwnerId = -1;
-    pInactiveRec->nPosX = GetXPosFromDynamicPathUnitInline(pUnit);
-    pInactiveRec->nPosY = GetYPosFromDynamicPathUnitInline(pUnit);
+    pInactiveRec->nPosX = GetXPosFromDynamicPathUnit(pUnit);
+    pInactiveRec->nPosY = GetYPosFromDynamicPathUnit(pUnit);
     pInactiveRec->nClassId = UnitGetClass(pUnit);
     pInactiveRec->nGameFrame = pGame->dwGameFrame;
     pInactiveRec->nAiCmdType = D2Game::Monster::AI::ReturnFirstArgument((uint32_t*)&GetAiGeneralInline(pUnit)->nFunctionId);
@@ -1063,8 +1063,8 @@ static void __stdcall sSaveInactiveUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit)
 
     D2InactiveUnitRecordStrc* pRecord = D2_NEW_POOL_AT(pGame->pMemoryPool, D2InactiveUnitRecordStrc, ".\\UNIT\\SUnitInactive.cpp", 0x244);
     memset(pRecord, 0, sizeof(*pRecord));
-    pRecord->nPosX = GetXPosFromDynamicPathUnitInline(pUnit);
-    pRecord->nPosY = GetYPosFromDynamicPathUnitInline(pUnit);
+    pRecord->nPosX = GetXPosFromDynamicPathUnit(pUnit);
+    pRecord->nPosY = GetYPosFromDynamicPathUnit(pUnit);
     pRecord->eUnitType = eUnitType;
     pRecord->nClassId = UnitGetClass(pUnit);
     switch (eUnitType) {

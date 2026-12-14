@@ -3931,7 +3931,7 @@ void __fastcall RemoveItemFromBelt(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Un
         exit(-1);
       }
 
-      D2Common::INVENTORY::Inventory::OnBeltChanged(pInventory, D2Common::Units::GetXPosFromDynamicPathUnitInline(pItem));
+      D2Common::INVENTORY::Inventory::OnBeltChanged(pInventory, D2Common::Units::GetXPosFromDynamicPathUnit(pItem));
       D2Common::Units::ChangeAnimMode(pRemoved, 4);
       RemoveItemStates(pUnit, pItem);
       D2Common::ITEMS::Items::SetItemDataPage(pItem, INVPAGE_INVENTORY);
@@ -5728,7 +5728,7 @@ static void __stdcall sRemoveItemsFromCube(::SGAMEDATA * pGame, D2UnitStrc * pCu
 
         eInventoryPage ePage = D2Common::ITEMS::Items::GetContainingInventoryPage(pItem);
         int32_t nInvRecord = D2Common::Units::GetInventoryRecordId(pPlayer, ePage, pGame->bExpansion);
-        D2Common::INVENTORY::Inventory::CheckDebug(".\\ITEMS\\ItemMode.cpp", 0x813, pInventory, D2Common::Units::GetXPosFromDynamicPathUnitInline(pItem), D2Common::Units::GetYPosFromDynamicPathUnitInline(pItem), (eInventoryPage)nInvRecord, 0, ePage);
+        D2Common::INVENTORY::Inventory::CheckDebug(".\\ITEMS\\ItemMode.cpp", 0x813, pInventory, D2Common::Units::GetXPosFromDynamicPathUnit(pItem), D2Common::Units::GetYPosFromDynamicPathUnit(pItem), (eInventoryPage)nInvRecord, 0, ePage);
         D2Common::Units::ChangeAnimMode(pRemoved, 4);
         D2Common::ITEMS::Items::SetItemDataPage(pItem, INVPAGE_INVENTORY);
         if (!ITEMMODE_ItemToInventoryInline(".\\ITEMS\\ItemMode.cpp", 0x817, pGame, pPlayer, UnitGetId(pItem), 0, 0, 1, 1, nullptr)) {

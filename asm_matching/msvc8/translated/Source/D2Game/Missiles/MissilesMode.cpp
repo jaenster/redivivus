@@ -886,9 +886,9 @@ BOOL __fastcall SpawnRadialPattern(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Un
     return 1;
 }
 
-using ::D2Common::Units::GetXPosFromDynamicPathUnitInline;
+using ::D2Common::Units::GetXPosFromDynamicPathUnit;
 
-using ::D2Common::Units::GetYPosFromDynamicPathUnitInline;
+using ::D2Common::Units::GetYPosFromDynamicPathUnit;
 
 // SpawnAreaPattern expands this in place; the original also kept the out-of-line copy at 005a94c0.
 static inline BOOL __stdcall sCheckCollisionAtOffset(int32_t nMaxDistSquared, int32_t nFromX, int32_t nFromY, D2RoomStrc * pRoom, int32_t nOffsetX, int32_t nOffsetY) {
@@ -930,8 +930,8 @@ void __fastcall SpawnAreaPattern(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_
       sSkillArg.nFlags |= 0x8000;
     }
 
-    const int32_t nUnitX = GetXPosFromDynamicPathUnitInline(pUnit);
-    const int32_t nUnitY = GetYPosFromDynamicPathUnitInline(pUnit);
+    const int32_t nUnitX = GetXPosFromDynamicPathUnit(pUnit);
+    const int32_t nUnitY = GetYPosFromDynamicPathUnit(pUnit);
     const int32_t nRadiusSq = nRadiusParam * nRadiusParam;
     for (nOffsetX = -nRadiusParam; nOffsetX <= nRadiusParam; nOffsetX++) {
       for (nOffsetY = -nRadiusParam; nOffsetY <= nRadiusParam; nOffsetY++) {
@@ -1819,8 +1819,8 @@ static void __stdcall sSpawnRadialPattern18(::SGAMEDATA * pGame, eMissilesId eMi
       return;
     }
 
-    const int nCenterX = GetXPosFromDynamicPathUnitInline(pUnit);
-    const int nCenterY = GetYPosFromDynamicPathUnitInline(pUnit);
+    const int nCenterX = GetXPosFromDynamicPathUnit(pUnit);
+    const int nCenterY = GetYPosFromDynamicPathUnit(pUnit);
 
     D2UnitStrc* pOwner = UNIT::SUnit::GetOwnerUnit(pGame, pUnit);
     eD2Skills eSkill = D2Common::Units::Missile::GetSkillId(pUnit);
@@ -4530,7 +4530,7 @@ int __fastcall SrvDoFuncFireWall(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     }
 
     int nGfxFrame = pUnit->nGfxCurrentFrame >> 8;
-    D2Common::Collision::AddCollisionWidth(D2Common::Units::UnitGetRoom(pUnit), GetXPosFromDynamicPathUnitInline(pUnit), GetYPosFromDynamicPathUnitInline(pUnit), D2Common::Units::GetUnitSizeX(pUnit), 0x40);
+    D2Common::Collision::AddCollisionWidth(D2Common::Units::UnitGetRoom(pUnit), GetXPosFromDynamicPathUnit(pUnit), GetYPosFromDynamicPathUnit(pUnit), D2Common::Units::GetUnitSizeX(pUnit), 0x40);
     if (nGfxFrame == pMissilesTxt->SubStart - 1) {
       pUnit->nGfxCurrentFrame = (nGfxFrame + D2Common::Seed::RandomRandomNumberSelector(&pUnit->sSeed, pMissilesTxt->SubStop - pMissilesTxt->SubStart)) << 8;
     } else if (D2Common::Units::Missile::GetCurrentFrame(pUnit) == pMissilesTxt->SubStart) {
@@ -5823,7 +5823,7 @@ int __fastcall SrvDoFuncBaalTauntControl(::SGAMEDATA * pGame, D2UnitStrc * pUnit
       return SrvDoFuncStationaryCloud(pGame, pUnit);
     }
 
-    D2Common::Seed::InitSeedParam666(&pUnit->sSeed, D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit));
+    D2Common::Seed::InitSeedParam666(&pUnit->sSeed, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit));
     nSelectedIndex = D2_SeedRollLimited(&pUnit->sSeed, nSelectedIndex);
     if (nRemainingFrames % (&pMissileTxt->Param2)[nSelectedIndex]) {
       return SrvDoFuncStationaryCloud(pGame, pUnit);
