@@ -378,7 +378,7 @@
       "dh": "24772fa7"
     },
     {
-      "name": "GetTime32",
+      "name": "time",
       "address": "0043c530",
       "lines": [
         {
@@ -386,18 +386,15 @@
           "address": "0043c530"
         }
       ],
-      "namespace": "D2Launch::Launcher",
       "calledFunctions": [
-        "_time32",
-        "GetTime32"
+        "_time32"
       ],
       "usedTypes": [
-        "__time32_t"
+        "time_t"
       ],
-      "dh": "622be803",
       "paramStorage": [
         [
-          "pTime",
+          "_Time",
           "EAX:4"
         ]
       ]
@@ -416,7 +413,7 @@
         "InitNewCharacterSaveFile",
         "memset",
         "SStrCopy",
-        "_time32",
+        "time",
         "WriteEncodedInt14Bit"
       ],
       "usedTypes": [

@@ -649,13 +649,6 @@ void __stdcall UIMenuMainMenuWithoutMenuButWithDiabloLogo() {
     MainMenus::AdjustFormsForKorean();
 }
 
-// Returns _time32(pTime) with pTime passed in EAX (CRT inline time() copy).
-// Provenance: asm 0043c530..0043c539; unreferenced in 1.14d.
-static __time32_t __stdcall GetTime32(__time32_t * pTime) {
-    __time32_t _Var1 = _time32(pTime);
-    return _Var1;
-}
-
 // 1.14d mac: 002cb3dd
 void __fastcall InitNewCharacterSaveFile(char * szCharacterName, BYTE nCharacterClass, uint8_t * pAppearanceBuffer, uint16_t wStatusFlags) {
     memset(&SAVEFILE, 0, sizeof(SAVEFILE));
@@ -665,7 +658,7 @@ void __fastcall InitNewCharacterSaveFile(char * szCharacterName, BYTE nCharacter
     SAVEFILE.nPlayerClassId = nCharacterClass;
     SAVEFILE.bCharacterLevel = 1;
     SAVEFILE.dwCharacterStatus = wStatusFlags | 1;
-    SAVEFILE.nCreateTime = _time32(nullptr);
+    SAVEFILE.nCreateTime = (__time32_t)time(nullptr);
     SAVEFILE.nTime32 = SAVEFILE.nCreateTime;
     SAVEFILE.nFileSize = 0x14f;
     SAVEFILE.nConst16 = 0x10;
@@ -914,7 +907,5 @@ BOOL __fastcall UpdateSaveFileToExpansion(char * szCharname) {
     Fog::Source::SFile::Win32CloseHandle(hFile);
     return bWriteSuccess;
 }
-
-static void * keep_0043c530 = (0 ? (GetTime32(*(__time32_t * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Launch::Launcher
