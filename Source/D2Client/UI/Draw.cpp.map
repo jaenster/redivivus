@@ -95,6 +95,27 @@
       ]
     },
     {
+      "name": "GetAbsoluteValue",
+      "address": "00457450",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00457450"
+        }
+      ],
+      "definedIn": "D2Headers/D2Abs.h",
+      "calledFunctions": [
+        "GetAbsoluteValue"
+      ],
+      "usedTypes": [],
+      "paramStorage": [
+        [
+          "nValue",
+          "ECX:4"
+        ]
+      ]
+    },
+    {
       "name": "PfHandlerCallbackCloseActivePanels",
       "address": "00498c00",
       "lines": [

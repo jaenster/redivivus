@@ -15,6 +15,7 @@
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
+#include "Source/D2Headers/D2Abs.h"
 #include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
@@ -315,10 +316,6 @@ static inline int COLLISION_GetScanUnitY(D2UnitStrc * pUnit) {
     return pUnit->pPath.pDynamicPath ? PATH::DynamicPath::GetYPos(pUnit->pPath.pDynamicPath) : 0;
 }
 
-static D2_FORCEINLINE int COLLISION_ScanAbs(int n) {
-    return n < 0 ? -n : n;
-}
-
 D2UnitStrc * __stdcall FindNearbyUnitByCallback(D2UnitStrc * pUnit, pfnUnitProximityTest pfnCallback, void * pCallbackParam) {
     const int nUnitSizeX = Units::GetUnitSizeX(pUnit);
     if (nUnitSizeX < 1 || nUnitSizeX > 3) {
@@ -366,7 +363,7 @@ D2UnitStrc * __stdcall FindNearbyUnitByCallback(D2UnitStrc * pUnit, pfnUnitProxi
             break;
           case 2:
           case 4:
-            if (COLLISION_ScanAbs(nPosX - nCandidateX) + COLLISION_ScanAbs(nPosY - nCandidateY) <= 1) {
+            if (GetAbsoluteValue(nPosX - nCandidateX) + GetAbsoluteValue(nPosY - nCandidateY) <= 1) {
               bInRange = TRUE;
             }
             break;
@@ -382,21 +379,21 @@ D2UnitStrc * __stdcall FindNearbyUnitByCallback(D2UnitStrc * pUnit, pfnUnitProxi
             break;
           }
           case 5:
-            if (COLLISION_ScanAbs(nPosX - nCandidateX) + COLLISION_ScanAbs(nPosY - nCandidateY) <= 2) {
+            if (GetAbsoluteValue(nPosX - nCandidateX) + GetAbsoluteValue(nPosY - nCandidateY) <= 2) {
               bInRange = TRUE;
             }
             break;
           case 6: {
-            const int nDx = COLLISION_ScanAbs(nPosX - nCandidateX);
-            const int nDy = COLLISION_ScanAbs(nPosY - nCandidateY);
+            const int nDx = GetAbsoluteValue(nPosX - nCandidateX);
+            const int nDy = GetAbsoluteValue(nPosY - nCandidateY);
             if ((nDx <= 2 && nDy <= 1) || (nDy <= 2 && nDx <= 1)) {
               bInRange = TRUE;
             }
             break;
           }
           case 8: {
-            const int nDx = COLLISION_ScanAbs(nPosX - nCandidateX);
-            const int nDy = COLLISION_ScanAbs(nPosY - nCandidateY);
+            const int nDx = GetAbsoluteValue(nPosX - nCandidateX);
+            const int nDy = GetAbsoluteValue(nPosY - nCandidateY);
             if ((nDx <= 2 && nDy <= 1) || (nDy <= 2 && nDx <= 1)) {
               bInRange = TRUE;
             }

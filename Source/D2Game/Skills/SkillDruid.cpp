@@ -18,6 +18,7 @@
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Game/Skills/SkillSor.h"
 #include "Source/D2Common/DataTbls/DataTbls.inline.h"
+#include "Source/D2Headers/D2Abs.h"
 #include "Source/D2Headers/D2UnitAccess.h"
 
 // The clamps use the Windows SDK min/max macros, as windef.h defines them for VC8.
@@ -1112,10 +1113,6 @@ BOOL __fastcall SrvDoFuncArmageddonTick(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
     return 1;
 }
 
-static inline int SKILLDRUID_Abs(int nValue) {
-    return nValue < 0 ? -nValue : nValue;
-}
-
 static int32_t sGetSummonHealthBonus(int * pnAbsorb, int32_t nAbsorbDelta) {
     if (nAbsorbDelta <= *pnAbsorb) {
       *pnAbsorb -= nAbsorbDelta;
@@ -1180,7 +1177,7 @@ BOOL __fastcall ItemEventCycloneArmorAbsorb(::SGAMEDATA * pGame, uint32_t nUnitE
     if (nAbsorb > 0) {
       const int nNewPct = D2Common::DATATBLS::DataTbls::D2ApplyPercent(nAbsorb, 100, nMaxAbsorb);
       const int nOldPct = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_unsentparam1, 0);
-      if (SKILLDRUID_Abs(nNewPct - nOldPct >= 5)) {
+      if (GetAbsoluteValue(nNewPct - nOldPct >= 5)) {
         D2Common::DATATBLS::ItemStats::D2StatesTogglegfx(pUnit, (int)pSkillTxt->aurastate, 1);
         D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatList, UNITSTAT_unsentparam1, nNewPct, 0);
       }

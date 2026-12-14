@@ -26,6 +26,7 @@
 #include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Game/Ai/AiGeneral.h"
 #include "Source/D2Common/Skills/Skills.inline.h"
+#include "Source/D2Headers/D2Abs.h"
 #include "Source/D2Headers/D2UnitAccess.h"
 
 #ifndef min
@@ -847,10 +848,6 @@ BOOL __fastcall SrvDoFuncMeleeHitThenMissile(::SGAMEDATA * pGame, D2UnitStrc * p
     }
 }
 
-static inline int SKILLMONST_Abs(int nValue) {
-    return nValue < 0 ? -nValue : nValue;
-}
-
 // Server do-function for monster skill 093. Fires a leading-aim missile (srvmissilea) that predicts target movement: computes the dominant axis of displacement, steps the target position 4 frames forward along that axis, then places the missile origin 1/6 of the delta behind the caster. Sets UNITFLAG_SKSRVDOFUNC on the caster and returns 1 on success.
 // 1.14d mac: 0025ea73
 BOOL __fastcall SrvDoFuncFireLeadingMissile(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
@@ -880,7 +877,7 @@ BOOL __fastcall SrvDoFuncFireLeadingMissile(::SGAMEDATA * pGame, D2UnitStrc * pU
     int nLeadY = nTargetY;
     int nLeadX = nTargetX;
     int nSteps = 4;
-    if (SKILLMONST_Abs(nTargetX - nUnitX) < SKILLMONST_Abs(nTargetY - nUnitY)) {
+    if (GetAbsoluteValue(nTargetX - nUnitX) < GetAbsoluteValue(nTargetY - nUnitY)) {
       nLeadX = nUnitX;
       do {
         if (nLeadX > nTargetX) {

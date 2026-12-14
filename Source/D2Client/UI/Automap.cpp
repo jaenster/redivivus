@@ -198,6 +198,7 @@
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Game/Monster/Ai/AI.h"
+#include "Source/D2Headers/D2Abs.h"
 #include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
@@ -1674,11 +1675,6 @@ void __stdcall AutoMapAddTown(eD2LevelId eLevel, uint32_t nCellNo, int32_t nX, i
     }
 }
 
-// The absolute value. Unreferenced in 1.14d: DrawCellTree expands it.
-static inline int GetAbsoluteValue(int nValue) {
-    return nValue < 0 ? -nValue : nValue;
-}
-
 // Recursively draws automap cell tree using AVL node traversal. Applies fade effects, draws tiles with alpha based on game state. Checks viewport clipping and player proximity for highlight.
 // 1.14d mac: 0009b92e
 void __fastcall DrawCellTree(D2AutomapCellStrc * pCell, D2AutomapDrawCtxStrc * apDC6Layers) {
@@ -2779,7 +2775,6 @@ BOOL __stdcall GetPartyForEscMenuItem() {
     return ::D2Client::UI::Automap::GetParty();
 }
 
-static void * keep_00457450 = (0 ? (GetAbsoluteValue(*(int *)0), (void *)0) : (void *)0);
 
 #ifdef REDIVIVUS_DEV
 // Not in 1.14d: the scroll for the control channel, which cannot name the file-static.

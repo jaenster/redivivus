@@ -236,6 +236,7 @@ typedef int (__fastcall *UNITFINDTEST)(D2UnitStrc * pUnit, D2UnitFindArgStrc * p
 #endif
 
 #include "Source/D2Game/Monster/Ai/AI.inline.h"
+#include "Source/D2Headers/D2Abs.h"
 #include "Source/D2Headers/D2UnitAccess.h"
 
 namespace D2Game::Monster::AI {
@@ -4760,11 +4761,6 @@ void __fastcall ThinkTentacleHead(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiP
     PlanNextAiMove(pGame, pUnit, pMonStats->aip[4][pGame->nDifficulty]);
 }
 
-// codegen-chosen: a forced-inline branching absolute value, as the original expands it; the abs intrinsic compiles to cdq/xor/sub
-static D2_FORCEINLINE int GargoyleAbs(int nValue) {
-    return nValue < 0 ? -nValue : nValue;
-}
-
 // Monster AI Function1 for a stationary gargoyle-trap monster. If a cooldown is pending (dwArg0>0) it just re-plans for that many frames and clears the cooldown. Otherwise it targets pAiParam->pTarget, computes target vs self tile coords, picks the dominant axis, and faces the target by mapping the direction through the gaGargoyleTrapDirToOctant/gaGargoyleTrapDirRemap lookup tables (SetDirectionAndNewDirection). If the target is within range (not both deltas >5) and within the MonStats range column, and an RNG roll passes, it casts Skill1 (Sk1mode) at the target and sets the next cooldown from the difficulty-indexed MonStats shorts; otherwise re-plans the next think.
 // 1.14d mac: 00298fa8
 void __fastcall ThinkGargoyleTrap(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
@@ -4855,7 +4851,7 @@ void __fastcall ThinkGargoyleTrap(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiP
     // codegen-chosen: the facing point is a copy of the target, one axis taken from the trap itself
     int nFaceX = nTargetX;
     int nFaceY = nTargetY;
-    if (GargoyleAbs(nTargetX - nSelfX) < GargoyleAbs(nTargetY - nSelfY)) {
+    if (GetAbsoluteValue(nTargetX - nSelfX) < GetAbsoluteValue(nTargetY - nSelfY)) {
       nFaceX = nSelfX;
     } else {
       nFaceY = nSelfY;
@@ -4863,7 +4859,7 @@ void __fastcall ThinkGargoyleTrap(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiP
 
     const uint8_t nDirection = (uint8_t)D2Common::Units::GetDirectionToCoords(pUnit, nFaceX, nFaceY);
     D2Common::PATH::DynamicPath::SetDirectionAndNewDirection(pUnit->pPath.pDynamicPath, gaGargoyleTrapDirRemap[gaGargoyleTrapDirToOctant[nDirection]]);
-    if ((GargoyleAbs(nTargetX - nSelfX) < 6 || GargoyleAbs(nTargetY - nSelfY) < 6)
+    if ((GetAbsoluteValue(nTargetX - nSelfX) < 6 || GetAbsoluteValue(nTargetY - nSelfY) < 6)
         && pMonStats->aSkill[0] >= 0 && nDistance < pMonStats->aip[0][pGame->nDifficulty]
         && (int)(D2_SeedRoll(&pUnit->sSeed) % 100) < (int)pMonStats->aip[1][pGame->nDifficulty]) {
       UnitCastSkill(pGame, pUnit, pMonStats->aSkMode[0], (int)pMonStats->aSkill[0], pTargetUnit, 0, 0);
