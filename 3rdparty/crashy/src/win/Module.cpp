@@ -105,11 +105,6 @@ inline bool CheckNtHeaders(IMAGE_NT_HEADERS32 * pNtHeader) {
     return true;
 }
 
-// codegen-chosen: a forced-inline twin of DEBUG_IsValidDebugDirectorySize, which the original expands here
-__forceinline bool __stdcall DEBUG_IsValidDebugDirectorySizeInline(uint32_t nDirSize) {
-    return nDirSize >= 0x1c ? true : false;
-}
-
 // codegen-chosen: the entry copied whole, both stores volatile so the size is stored first and read back
 // through its pointer, as the original does without knowing the caller's two slots apart
 __forceinline bool DEBUG_ReadDebugDirectoryEntry(IMAGE_DATA_DIRECTORY * pDir, uint32_t * pnRVA, uint32_t * pnSize) {
