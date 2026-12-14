@@ -223,14 +223,6 @@ void __stdcall ToggleColorEnabled() {
     gbLightmapColorEnabled = (uint32_t)!gbLightmapColorEnabled;
 }
 
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_21(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlags >> 21 & 1;
-}
-
 // Whether pUnit is a server-side unit (bit 21 of its flags), 0 without a unit. A plain inline
 // helper, not a forced one: its expansion steers AllocLightMap's register choice.
 // codegen-chosen: inline server-side test
