@@ -212,8 +212,8 @@ def gather(link):
             if not raw.startswith(p.blob, p.target - 0x400000):
                 raise ValueError(f"Unexpected floating-point value for {p.sym}")
         # The OS name and the debugger use distinct "unknown" literals.
-        # Keep SFile's own COMDAT instead of folding it with Debug.cpp.
-        if p.tu == "Source/Fog/Source/SFile" and p.sym.startswith("??_C@") and p.blob == b"unknown\0":
+        # Keep ErrorManager's own COMDAT instead of folding it with Debug.cpp.
+        if p.tu == "Source/Fog/Src/ErrorManager" and p.sym.startswith("??_C@") and p.blob == b"unknown\0":
             p.name = p.sym = "_unk_os"
             struct.pack_into("<8s", files[p.obj][1].data, p.at, p.name.encode("ascii"))
             p.target = 0x6CCCE0
