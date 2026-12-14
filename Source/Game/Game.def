@@ -1,33 +1,12 @@
-; Game.exe's exports: the 1.14d export table, by name and ordinal.
-;
-; The names are those of the original's public interface: the members of
-; Battle.net's BNGatewayAccess class, the Storm error callback added in
-; 1.14d (SErr.h) and the initial window rectangle. The tree defines the
-; callback in its Storm namespace, so its entry names its compiled
-; definition after "=". The ordinals are the linker's own, in name order.
+; Game.exe's exports. The sources declare 23 of the 24 names
+; __declspec(dllexport): the members of Battle.net's BNGatewayAccess class,
+; its compiler-made copy assignment included, and the initial window
+; rectangle. LINK takes them from the objects and numbers every export in
+; name order, as the release does. The Storm error callback added in
+; 1.14d (SErr.h) is exported with read-only string parameters, but the
+; tree defines it in its Storm namespace with the error callback type the
+; whole tree uses, so this entry binds the exported name to that
+; definition after "=".
 NAME Game.exe
 EXPORTS
-    ??4BNGatewayAccess@@QAEAAV0@ABV0@@Z @1
-    ?CurGateway@BNGatewayAccess@@QAGHXZ @2
-    ?DNS@BNGatewayAccess@@QAGPBDH@Z @3
-    ?FindKey@BNGatewayAccess@@AAEPADPADPBD@Z @4
-    ?FindSection@BNGatewayAccess@@AAEPADPADPBD@Z @5
-    ?GMT@BNGatewayAccess@@QAGHH@Z @6
-    ?GetBattlenetGatewayList@BNGatewayAccess@@AAEXXZ @7
-    ?GetBattlenetRealmsList@BNGatewayAccess@@AAEXXZ @8
-    ?GetGatewayList@BNGatewayAccess@@AAEXPBD@Z @9
-    ?GetSystemTimeZone@BNGatewayAccess@@AAEHXZ @10
-    ?Load@BNGatewayAccess@@QAGXXZ @11
-    ?Name@BNGatewayAccess@@QAGPBDH@Z @12
-    ?Nth@BNGatewayAccess@@AAEPBDH@Z @13
-    ?NumGateways@BNGatewayAccess@@QAGHXZ @14
-    ?PickClosestZone@BNGatewayAccess@@AAEXH@Z @15
-    ?Realm@BNGatewayAccess@@QAGPBDH@Z @16
-    ?SErrSetBlizzardErrorFunction@@YIXP6IXPBD0QAPBDII_N@Z@Z=?SErrSetBlizzardErrorFunction@SErr@Source@Storm@@YIXP6IXPAD0PAPADII_N@Z@Z @17
-    ?SaveAndUnload@BNGatewayAccess@@QAGXXZ @18
-    ?SetCurGateway@BNGatewayAccess@@QAGXH@Z @19
-    ?SkipEOL@BNGatewayAccess@@AAEPADPAD0@Z @20
-    ?SkipToEOL@BNGatewayAccess@@AAEPADPAD0@Z @21
-    ?UpdateGatewaysFromIni@BNGatewayAccess@@QAGXPAD@Z @22
-    ?WriteDefaultGatewayList@BNGatewayAccess@@AAEXXZ @23
-    ?rInitialWindowRect@@3UtagRECT@@A @24 DATA
+    ?SErrSetBlizzardErrorFunction@@YIXP6IXPBD0QAPBDII_N@Z@Z=?SErrSetBlizzardErrorFunction@SErr@Source@Storm@@YIXP6IXPAD0PAPADII_N@Z@Z

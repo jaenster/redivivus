@@ -311,7 +311,8 @@ reports to `verification.previous.md`, `compression.previous.json` and
 
 The project supplies the vendor import definitions. Every link uses
 the export list and resource script in
-[Source/Game](../../../../Source/Game). The six icon images come from
+[Source/Game](../../../../Source/Game) and the objects'
+`__declspec(dllexport)` declarations. The six icon images come from
 the earlier release with `--interface-patch` and from the reference
 without it. LINK accepts `Game.res` directly. The Windows
 resource writer repacks the payloads in directory order on four-byte
@@ -354,7 +355,7 @@ Each row is a candidate for a later change to the tree.
 | One type descriptor of the crash reporter | [report.cpp](report.cpp) compiles a class named `crashy::Report`, the name in the original's record. The tree's class is `Fog::_3rdparty::crashy::Report`. | The class under its original name. |
 | Data with no definition in the tree | [records.py](records.py) (ATL parser constants, crash report labels), [metadata.py](metadata.py) and [types.cpp](types.cpp) (type records for classes whose names or virtual tables are separate in the sources), and the repeated language name table in [initialized.py](initialized.py). | Definitions beside their neighbors, as was done for the Warden block and the game tables. The language table needs the original's division into source files, [as described below](#data-and-debug-information). |
 | Names and owners | [renames.tsv](renames.tsv) for 58 data symbols that no aligned code names, [owners.tsv](owners.tsv) for 32 global fragments, [sdk-guids.tsv](sdk-guids.tsv) for 84 SDK identifiers and [placements.tsv](placements.tsv) for the 78 definitions that are newer than the data audit, that it lists at another address or under an older decorated name. The run's own function map and datamap supply every other current name. | A data audit made from the tree in each run. Its extents and names come from a Ghidra export, `evidence/dataextent.tsv`, so a definition that no aligned code uses and whose name does not carry its address would still need a row. |
-| Export aliases | [Game.def](../../../../Source/Game/Game.def) binds the 23 `BNGatewayAccess` member names to free functions with an explicit gateway pointer, and the Storm callback's global name to its namespaced definition, after `=`. | `BNGatewayAccess` as a class whose members carry the exported names, and the callback under its exported name and parameter types. Then the export list needs no `=` part. |
+| One export alias | [Game.def](../../../../Source/Game/Game.def) binds the Storm callback's global name, whose parameters are read-only strings, to its definition in the tree's Storm namespace after `=`. | The callback under its exported name and parameter types. A declaration with the new parameter type in the Storm headers changes the register choices of eight functions in other units, so the tree keeps the namespaced definition for now. |
 | Link order and addresses of functions, data and zero-filled storage | The function and data maps, applied with `/ORDER` and section names by [layout.py](layout.py), [coff.py](coff.py), [initialized.py](initialized.py), [zerofill.py](zerofill.py), [constants.py](constants.py), [exception_order.py](exception_order.py) and [import_order.py](import_order.py). The ordinary module-order link in `native/` has 7.8% of the file's positions. | The original's object and library order. The record cannot fully identify it. |
 
 ## How to audit the layout
@@ -569,11 +570,16 @@ names the bundle build in
 [mac-modern.cmake](../../../../cmake/mac-modern.cmake) and the commit ID
 logged by [ErrorManager.cpp](../../../../Source/Fog/Src/ErrorManager.cpp).
 As in 1.14c, the binary product version ends in 256 while the display
-string ends in 257 and a seven-character build ID. The export list
-extends the earlier 23 public names with the single callback documented
-in [SErr.h](../../../../Source/Storm/Source/SErr.h). Each name is bound
-to the tree's compiled definition after `=`, because the tree defines
-the `BNGatewayAccess` members as free functions.
+string ends in 257 and a seven-character build ID. The exports are the
+earlier 23 public names and the single callback documented in
+[SErr.h](../../../../Source/Storm/Source/SErr.h). The objects export the
+23: the `BNGatewayAccess` class in
+[BNGatewayAccess.h](../../../../Source/D2Client/BNGatewayAccess.h), its
+compiler-made copy assignment included, and `rInitialWindowRect` in
+[D2GFX.cpp](../../../../Source/D2gfx/Src/D2GFX.cpp). The module
+definition binds the callback's exported name to the tree's namespaced
+definition after `=`. LINK numbers all 24 in name order, as in the
+release.
 
 `interface.json` stores the input and compiler digests. The verifier
 parses the compiled `.res` records, checks all 11 payloads against the

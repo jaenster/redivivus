@@ -413,10 +413,11 @@ class CompareTests(unittest.TestCase):
         lines = (source / "Game.def").read_text(encoding="ascii").splitlines()
         entries = [line.split() for line in lines if line.startswith("    ")]
         self.assertEqual(lines[lines.index("EXPORTS") - 1], "NAME Game.exe")
-        names = [entry[0].split("=")[0] for entry in entries]
-        self.assertEqual(names, sorted(names))
-        self.assertEqual([entry[1] for entry in entries], [f"@{i}" for i in range(1, 25)])
-        self.assertEqual([entry[2:] for entry in entries if entry[2:]], [["DATA"]])
+        # The objects export the other 23 names; LINK numbers all 24 in name order.
+        self.assertEqual(
+            [entry[0].split("=")[0] for entry in entries],
+            ["?SErrSetBlizzardErrorFunction@@YIXP6IXPBD0QAPBDII_N@Z@Z"],
+        )
 
     def test_product_records_include_empty_rows_and_padding(self):
         reference, linked = self.sample_release()
