@@ -111,19 +111,6 @@
 
 namespace D2Game { namespace GAME { namespace Event { namespace Dispatch { namespace Monster {
 
-// 1.14d mac: 001dcf06
-BOOL __fastcall MonmodeUpdateKnockback(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    UNIT::SUnit::ProcessUnitMovement(pGame, pUnit);
-    D2Common::Units::AdvanceAnimFrame(pUnit);
-    uint32_t bAtEndOfCycle = D2Common::Units::IsAtEndOfFrameCycle(pUnit);
-    if (bAtEndOfCycle) {
-      MonmodeEndKnockback(pGame, pUnit);
-      return 2;
-    }
-
-    return 1;
-}
-
 // 1.14d mac: 001dd10c
 BOOL __fastcall UpdateSkillCastAnimation(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     uint32_t bAtEndOfFrame = D2Common::Units::IsAtEndOfFrameCycle(pUnit);
