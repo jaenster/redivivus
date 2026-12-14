@@ -1641,7 +1641,7 @@ int32_t __stdcall ExecuteLifecycleTransition(::SGAMEDATA * pGame, D2ModeChangeSt
 }
 
 // 1.14d mac: 001db8aa
-void __stdcall MonmodeInitModeChange(D2UnitStrc * pUnit, int32_t nUnitMode, D2ModeChangeStrc * pModeChange) {
+D2_INLINE void __stdcall MonmodeInitModeChange(D2UnitStrc * pUnit, int32_t nUnitMode, D2ModeChangeStrc * pModeChange) {
     if (nUnitMode >= 0x10) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7b8);
       exit(-1);
@@ -1662,15 +1662,6 @@ void __stdcall MonmodeInitModeChange(D2UnitStrc * pUnit, int32_t nUnitMode, D2Mo
 #if !defined(_WIN32) && D2_OS_MAC
 // Puts the monster into its first skill mode against its current target, runs the lifecycle
 // transition and fires the AI-think callback; the Mac binary keeps two identical copies.
-// 1.14d mac: 001dd3f3
-void MONMODE_EnterSkill1AndThink(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    D2ModeChangeStrc sModeChange;
-    MonmodeInitModeChange(pUnit, eD2MonsterAnimMode_ns::Skill1, &sModeChange);
-    sModeChange.pTargetUnit = UNIT::SUnit::GetTargetEx(pGame, pUnit);
-    ExecuteLifecycleTransition(pGame, &sModeChange, 1);
-    GAME::Event::Dispatch::Monster::DefaultCallback(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, 0, 0);
-}
-
 // 1.14d mac: 001dd468
 void MONMODE_EnterSkill1AndThink2(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     D2ModeChangeStrc sModeChange;
@@ -1867,37 +1858,15 @@ void __fastcall EndOfFrameAiDispatch(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     D2Game::Monster::MonsterMode::ExecuteLifecycleTransition(pGame, &sModeChange, 1);
 }
 
-// Kills a monster via a system-generated (non-player) kill. Clears the monster's current skill, builds a D2MonsterKillStrc (attacker from GetTargetEx, death anim mode 'e' for ghosts/non-solid else 'd'), and calls ExecuteLifecycleTransition. If the unit is frozen but not in mode-zero-death, returns early; otherwise triggers ExecuteAiFunc to process death AI.
+// Puts the trapped soul into its first skill mode against its current target, runs the lifecycle
+// transition and fires the AI-think callback when its attack ends.
+// 1.14d mac: 001dd3f3
 void __fastcall MonmodeEndTrappedSoulAttack(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    BOOL bIsModeZeroDeath;
-    D2Common::Units::SetCurrentSkill(pUnit, nullptr);
-    D2ModeChangeStrc sMonsterKill;
-    memset(&sMonsterKill, 0, sizeof(sMonsterKill));
-    sMonsterKill.nUnitMode = eD2MonsterAnimMode_ns::Skill1;
-    sMonsterKill.pUnit = pUnit;
-    int32_t byAnimMode2 = 'd';
-    if (pUnit) {
-      D2MonStats2Txt* pMonStats2;
-      pMonStats2 = D2Common::DATATBLS::MonsterTbls::MonStatsGetMonStats2(UnitGetClass(pUnit));
-      if (pMonStats2 ? (uint32_t)pMonStats2->A1mv[1] & Fog::BitBuffer::gadwBitMasks[0] : 0) {
-        byAnimMode2 = 'e';
-      }
-    }
-
-    sMonsterKill.nAnimatedMode2 = byAnimMode2;
-    sMonsterKill.pTargetUnit = UNIT::SUnit::GetTargetEx(pGame, pUnit);
-    D2Game::Monster::MonsterMode::ExecuteLifecycleTransition(pGame, &sMonsterKill, 1);
-    BOOL eState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_freeze);
-    if (eState) {
-      eState = UnitIsDead(pUnit);
-      if (!eState) {
-        return;
-      }
-    }
-
-    if (pTimerMethods.fpFunctionExByType[2]) {
-      pTimerMethods.fpFunctionExByType[2](pGame, pUnit, 0, 0);
-    }
+    D2ModeChangeStrc sModeChange;
+    D2Game::Monster::MonsterMode::MonmodeInitModeChange(pUnit, eD2MonsterAnimMode_ns::Skill1, &sModeChange);
+    sModeChange.pTargetUnit = UNIT::SUnit::GetTargetEx(pGame, pUnit);
+    D2Game::Monster::MonsterMode::ExecuteLifecycleTransition(pGame, &sModeChange, 1);
+    DefaultCallback(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, 0, 0);
 }
 
 // Handles a monster's death triggered by its attacker. Clears current skill, builds a D2MonsterKillStrc with victim/attacker (via GetTargetEx), selects death animation mode ('d' normal or 'e' for undead via MvFlags1), then calls ExecuteLifecycleTransition. If the monster is frozen and not in mode-0 death it returns early; otherwise drives the monster AI death function.
