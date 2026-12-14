@@ -65,8 +65,7 @@ original. The bar:
   `TRY`/`FINALLY` or a plain return there.
 - House getters are fine where the original inlined the same check; an `inline` on a same-unit
   callee the original inlined is fine too. Test unit flags with `CheckFlags` and
-  `CheckFlagWithMask`. The two `FlagBit_` getters left in SkillsServer's `CheckTargetFlags` stand
-  in for a caller shape not yet recovered; don't add new ones.
+  `CheckFlagWithMask`; don't add per-bit `FlagBit_` getters.
 - **Say when the form was chosen for the bytes.** When nothing but the match supports a choice
   (a parameter order no Mac pair backs, `return 0`/`return 1` instead of returning the comparison,
   one of two equivalent statement orders), add a trailer to the commit message:
