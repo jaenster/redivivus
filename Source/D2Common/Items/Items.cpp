@@ -6053,6 +6053,5 @@ BOOL __stdcall Unknown5(D2UnitStrc * pUnit, D2UnitStrc * pItem) {
 
 // 0062a960 is BitManipReadInline's out-of-line copy, with no callers; sDeserializeItemHeader
 // expands it.
-static void * keep_0062a960 = (0 ? (BitManipReadInline(*(D2BitBufferStrc * *)0, *(int32_t *)0), (void *)0) : (void *)0);
 
 } // namespace D2Common::ITEMS::Items
