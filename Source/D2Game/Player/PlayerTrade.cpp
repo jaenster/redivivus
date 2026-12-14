@@ -2483,6 +2483,5 @@ void __fastcall RestoreInventoryAfterTrade(::SGAMEDATA * pGame, D2UnitStrc * pUn
     GAME::Event::SetEvent(pGame, pUnit, UNITEVENTCALLBACK_REFRESHVENDOR, pGame->dwGameFrame + 1, 0, 0);
 }
 
-static void * keep_005673a0 = (0 ? (WalkUidPairs(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Game::PLAYER::PlayerTrade
