@@ -841,7 +841,7 @@ void __fastcall PlrModesPickupCorpse(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
 }
 
 // Whether pVictim, a player, died to another player: pKiller itself, or a monster that player owns (a summon or hireling).
-static D2_FORCEINLINE BOOL PlrModesIsPvpKill(D2UnitStrc * pVictim, D2UnitStrc * pKiller) {
+static inline BOOL PlrModesIsPvpKill(D2UnitStrc * pVictim, D2UnitStrc * pKiller) {
     if (!pVictim || !pKiller || UnitGetType(pVictim) != UNIT_PLAYER || pVictim == pKiller) {
       return 0;
     }
@@ -1770,25 +1770,16 @@ void __fastcall PlrModesDeath(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD nMo
     if (!bBadPtr) {
       if (pUnit) {
         pUnit->eUnitFlags &= ~UNITFLAG_TARGETABLE;
-        goto check_pvp_ear_drop;
       }
-    } else {
-      check_pvp_ear_drop:
-      if (pUnit) {
-        if (!pTargetUnit) {
-          goto end_player_interaction;
-        }
-        if (PlrModesIsPvpKill(pUnit, pTargetUnit)) {
-          ITEMS::Items::Drop::DropEarOnPvpDeath(pGame, pUnit);
-        }
-      }
+    }
+    if (PlrModesIsPvpKill(pUnit, pTargetUnit)) {
+      ITEMS::Items::Drop::DropEarOnPvpDeath(pGame, pUnit);
     }
     if (pTargetUnit) {
       PlayerMsg::BroadcastPlayerSlain(pGame, pTargetUnit, pUnit);
       GAME::Arena::KillHandler(pGame, pTargetUnit, pUnit);
     }
 
-    end_player_interaction:
     Player::EndInteraction(pGame, pUnit);
 }
 
