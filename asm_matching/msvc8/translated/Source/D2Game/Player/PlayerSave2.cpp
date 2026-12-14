@@ -424,17 +424,20 @@ int __fastcall SaveCorpseItems(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint8_t 
     }
 
     // The corpse whose items are worth the most is the one saved.
-    for (D2CorpseStrc* pRoomCorpse = D2Common::INVENTORY::Inventory::GetCorpse(pUnit->pInventory); pRoomCorpse; pRoomCorpse = D2Common::INVENTORY::Inventory::GetNextCorpse(pRoomCorpse)) {
+    D2CorpseStrc* pRoomCorpse = D2Common::INVENTORY::Inventory::GetCorpse(pUnit->pInventory);
+    while (pRoomCorpse) {
       D2UnitStrc* pCorpse = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_PLAYER, D2Common::INVENTORY::Inventory::RoomCorpseGetGUID(pRoomCorpse));
       D2InventoryStrc* pInventory;
       if (pCorpse && (pInventory = pCorpse->pInventory) != nullptr && (uint32_t)D2Common::INVENTORY::Inventory::ItemItemsInItem(pInventory) > 0) {
         D2UnitStrc* pItem = D2Common::INVENTORY::Inventory::GetFirstItem(pInventory);
         uint32_t nTotalCost = 1;
-        for (; pItem; pItem = D2Common::INVENTORY::Inventory::GetNextItem(pItem)) {
+        while (pItem) {
           D2UnitStrc* pCarriedItem = D2Common::INVENTORY::Inventory::GetCarriedItem(pItem);
           if (!D2Common::ITEMS::Items::ITEMSIsA(pCarriedItem, ITEMTYPE_Gold)) {
             nTotalCost += D2Common::ITEMS::Items::CalcTransactionCostThunk(pUnit, pCarriedItem, 3, Quests::QUESTS::GetQuestBitBuffer(pGame, pUnit), 0x201, 0);
           }
+
+          pItem = D2Common::INVENTORY::Inventory::GetNextItem(pItem);
         }
 
         if (nTotalCost >= nBestCost) {
@@ -442,6 +445,8 @@ int __fastcall SaveCorpseItems(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint8_t 
           pBestCorpse = pCorpse;
         }
       }
+
+      pRoomCorpse = D2Common::INVENTORY::Inventory::GetNextCorpse(pRoomCorpse);
     }
 
     D2UnitStrc* pSavedCorpse = nullptr;
