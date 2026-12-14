@@ -205,8 +205,6 @@ void __fastcall LogAllThreads(fnCrashOutputLine pOutputCallback, ::Fog::_3rdpart
 
 namespace Fog::_3rdparty::crashy {
 
-static void * keep_00402b80 = (0 ? (GUID::GUID(*(void * *)0), (void *)0) : (void *)0);
-
 static void * keep_00402ba0 = (0 ? (GUID::Zero(*(void * *)0), (void *)0) : (void *)0);
 
 } // namespace Fog::_3rdparty::crashy
