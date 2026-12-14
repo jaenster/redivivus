@@ -1333,7 +1333,7 @@ static D2_INLINE void __stdcall sCalcEdgeBorderCoords(D2DrlgCoordsStrc * pOutCoo
 // Same signature as CalcEdgeBorderCoords but with mirrored X/Y logic per direction.
 // pLevelCoords = source rect, nVariant = sub-variant (0-3),
 // nDirection = direction (0-3), pOutCoords = output rect.
-// LDE3 expands it; the out-of-line copy is unreferenced in 1.14d.
+// Expanded at every call site; the out-of-line copy is unreferenced in 1.14d.
 // 1.14d mac: 0015b300
 static D2_INLINE void __stdcall sCalcEdgeBorderCoordsFlipped(D2DrlgCoordsStrc * pOutCoords, D2DrlgCoordsStrc * pLevelCoords, int32_t nVariant, int32_t nDirection) {
     switch (nDirection) {
@@ -1492,7 +1492,6 @@ BOOL __fastcall LevelDataEntry(D2DrlgLevelPlacementStrc * pLevelPlacement) {
 // 1.14d mac: 0015bbea
 BOOL __fastcall LDE4(D2DrlgLevelPlacementStrc * pLevelPlacement) {
     uint32_t nFlipNext;
-    LONG nOffsetX;
     uint32_t sNextSeed;
     int nCurrentNode = pLevelPlacement->nCurrentNode;
     if (pLevelPlacement->aInitialDir[nCurrentNode] == -1) {
@@ -1520,51 +1519,11 @@ BOOL __fastcall LDE4(D2DrlgLevelPlacementStrc * pLevelPlacement) {
     nCurrentNode = pLevelPlacement->nCurrentNode;
     D2DrlgCoordsStrc* pPrevCoordsEntry = pLevelPlacement->aCoordsAndSize + pLevelPlacement->pLevelData->aEntry[nCurrentNode].nNodeLevelEntryIdPrev;
     if (pLevelPlacement->aStepCounter[nCurrentNode] == 1) {
-      switch (pLevelPlacement->aCurrentDir[nCurrentNode]) {
-        case 0:
-          pLevelPlacement->aCoordsAndSize[nCurrentNode].WorldPosition.x = pPrevCoordsEntry->WorldPosition.x;
-        pLevelPlacement->aCoordsAndSize[nCurrentNode].WorldPosition.y = pPrevCoordsEntry->WorldSize.y + pPrevCoordsEntry->WorldPosition.y;
-        return 1;
-        case 1:
-          nOffsetX = pPrevCoordsEntry->WorldPosition.x - pLevelPlacement->aCoordsAndSize[nCurrentNode].WorldSize.x;
-        break;
-        case 2:
-          pLevelPlacement->aCoordsAndSize[nCurrentNode].WorldPosition.x = pPrevCoordsEntry->WorldSize.x - pLevelPlacement->aCoordsAndSize[nCurrentNode].WorldSize.x + pPrevCoordsEntry->WorldPosition.x;
-        pLevelPlacement->aCoordsAndSize[nCurrentNode].WorldPosition.y = pPrevCoordsEntry->WorldPosition.y - pLevelPlacement->aCoordsAndSize[nCurrentNode].WorldSize.y;
-        return 1;
-        case 3:
-          nOffsetX = pPrevCoordsEntry->WorldSize.x + pPrevCoordsEntry->WorldPosition.x;
-        pLevelPlacement->aCoordsAndSize[nCurrentNode].WorldPosition.x = nOffsetX;
-        pLevelPlacement->aCoordsAndSize[nCurrentNode].WorldPosition.y = pPrevCoordsEntry->WorldSize.y - pLevelPlacement->aCoordsAndSize[nCurrentNode].WorldSize.y - 8 + pPrevCoordsEntry->WorldPosition.y;
-        return 1;
-        default:
-          return 1;
-      }
+      sCalcEdgeBorderCoords(&pLevelPlacement->aCoordsAndSize[nCurrentNode], pPrevCoordsEntry, 2, pLevelPlacement->aCurrentDir[nCurrentNode]);
     } else {
-      switch (pLevelPlacement->aCurrentDir[nCurrentNode]) {
-        case 0:
-          pLevelPlacement->aCoordsAndSize[nCurrentNode].WorldPosition.x = pPrevCoordsEntry->WorldSize.x - pLevelPlacement->aCoordsAndSize[nCurrentNode].WorldSize.x + pPrevCoordsEntry->WorldPosition.x;
-        pLevelPlacement->aCoordsAndSize[nCurrentNode].WorldPosition.y = pPrevCoordsEntry->WorldSize.y + pPrevCoordsEntry->WorldPosition.y;
-        return 1;
-        case 1:
-          nOffsetX = pPrevCoordsEntry->WorldPosition.x - pLevelPlacement->aCoordsAndSize[nCurrentNode].WorldSize.x;
-        pLevelPlacement->aCoordsAndSize[nCurrentNode].WorldPosition.x = nOffsetX;
-        pLevelPlacement->aCoordsAndSize[nCurrentNode].WorldPosition.y = pPrevCoordsEntry->WorldSize.y - pLevelPlacement->aCoordsAndSize[nCurrentNode].WorldSize.y - 8 + pPrevCoordsEntry->WorldPosition.y;
-        return 1;
-        case 2:
-          pLevelPlacement->aCoordsAndSize[nCurrentNode].WorldPosition.x = pPrevCoordsEntry->WorldPosition.x;
-        pLevelPlacement->aCoordsAndSize[nCurrentNode].WorldPosition.y = pPrevCoordsEntry->WorldPosition.y - pLevelPlacement->aCoordsAndSize[nCurrentNode].WorldSize.y;
-        return 1;
-        case 3:
-          nOffsetX = pPrevCoordsEntry->WorldSize.x + pPrevCoordsEntry->WorldPosition.x;
-        break;
-        default:
-          return 1;
-      }
+      sCalcEdgeBorderCoordsFlipped(&pLevelPlacement->aCoordsAndSize[nCurrentNode], pPrevCoordsEntry, 2, pLevelPlacement->aCurrentDir[nCurrentNode]);
     }
 
-    pLevelPlacement->aCoordsAndSize[nCurrentNode].WorldPosition.x = nOffsetX;
-    pLevelPlacement->aCoordsAndSize[nCurrentNode].WorldPosition.y = pPrevCoordsEntry->WorldPosition.y + 8;
     return 1;
 }
 
