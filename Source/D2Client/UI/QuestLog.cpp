@@ -2899,6 +2899,5 @@ void __stdcall QUESTLOG_ClearOpenState1() {
 #endif
 
 static void * keep_004a18e0 = (0 ? (SetQuestLogActiveAct(*(uint32_t *)0), (void *)0) : (void *)0);
-static void * keep_004a1930 = (0 ? (FindQuestIndexByQuestId(*(int32_t *)0), (void *)0) : (void *)0);
 
 } // namespace D2Client::UI::QuestLog
