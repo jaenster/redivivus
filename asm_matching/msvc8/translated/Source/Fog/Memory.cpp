@@ -236,7 +236,7 @@ static void __stdcall sInsertBlockIntoSortedArray(D2PoolBlockStrc * pBlock, D2Po
       }
     }
 
-    nManager->dwMemory = nManager->dwMemory + pBlock->pPool->nSize + sizeof(D2PoolBlockStrc) + ((pBlock->pPool->nBlocks + 0x1f) >> 5) * 4;
+    nManager->nMemory = nManager->nMemory + pBlock->pPool->nSize + sizeof(D2PoolBlockStrc) + ((pBlock->pPool->nBlocks + 0x1f) >> 5) * 4;
     nHi = nManager->nBlocks;
     pSortedArray = nManager->pBlocks;
     BYTE* pCommit = pBlock->pCommit;
@@ -291,8 +291,7 @@ found:
 
     nManager->nBlocks--;
     D2PoolStrc* pPool = pBlock->pPool;
-    // codegen-chosen: the memory count and the pool size as signed ints, as the original computes them
-    *(int*)&nManager->dwMemory = (int)nManager->dwMemory - (int)pPool->nSize - (((pPool->nBlocks + 0x1f) >> 5) * 4 + sizeof(D2PoolBlockStrc));
+    nManager->nMemory = nManager->nMemory - pPool->nSize - (((pPool->nBlocks + 0x1f) >> 5) * 4 + sizeof(D2PoolBlockStrc));
     if ((int)nManager->nBlocks + 0x40 < (int)nManager->nTotalBlocks) {
       nManager->nTotalBlocks -= 0x20;
       nManager->pBlocks = (D2PoolBlockEntryStrc*)realloc(nManager->pBlocks, nManager->nTotalBlocks * sizeof(D2PoolBlockEntryStrc));
@@ -750,7 +749,7 @@ DWORD GetMemory(D2PoolManagerStrc * pMemory) {
     pMemory = GetPoolManagerOrGlobal(pMemory);
 
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&pMemory->pSync);
-    DWORD dwMemoryUsed = pMemory->dwMemory;
+    DWORD dwMemoryUsed = pMemory->nMemory;
     /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&pMemory->pSync);
     return dwMemoryUsed;
 }

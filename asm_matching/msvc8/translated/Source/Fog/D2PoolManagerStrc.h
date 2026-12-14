@@ -35,7 +35,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2PoolManagerStrc {
     /* 0x07A4 */ uint32_t nTotalBlocks;
     /* 0x07A8 */ struct D2PoolBlockEntryStrc * pBlocks;
     /* 0x07AC */ BYTE * pOverflow[1023];
-    /* 0x17A8 */ DWORD dwMemory;
+    /* 0x17A8 */ int nMemory;
     /* 0x17AC */ char szName[32];
 }; __pragma(pack(pop)) D2_PACKED_END
 
