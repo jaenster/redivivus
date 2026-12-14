@@ -46,7 +46,7 @@ int32_t __stdcall GetSeenHelpMenuValue() {
     return bSeenHelpMenu;
 }
 
-static void __stdcall SetSeenHelpMenu(BOOL bSeenHelpMenu) {
+static inline void __stdcall SetSeenHelpMenu(BOOL bSeenHelpMenu) {
     Help::bSeenHelpMenu = bSeenHelpMenu;
     Storm::Source::SReg::SRegSaveValue("Diablo II", "Help Menu", 1, bSeenHelpMenu);
 }
@@ -416,8 +416,7 @@ void __stdcall InputHelpScrollButtonUp(D2UIMouseMsgStrc * pMsg) {
 
     ui::SetUIFlag(UI_HELPSCREENBTN, UI_RESET, 0);
     ui::SetUIFlag(UI_HELPSCREEN, UI_TOGGLE, 0);
-    bSeenHelpMenu = 1;
-    Storm::Source::SReg::SRegSaveValue("Diablo II", "Help Menu", 1, 1);
+    SetSeenHelpMenu(1);
     gpHelpScrollButtonDown = 0;
     pMsg->bHandled = 1;
     pMsg->dwResult = 0;
@@ -945,7 +944,6 @@ void __stdcall MiniPanelKey2(D2UIMouseMsgStrc * pMsg) {
 
 }
 
-static void * keep_00494300 = (0 ? (SetSeenHelpMenu(*(BOOL *)0), (void *)0) : (void *)0);
 static void * keep_00494ff0 = (0 ? (sMouseIsInRange(*(int32_t *)0, *(int32_t *)0, *(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Client::UI::Help
