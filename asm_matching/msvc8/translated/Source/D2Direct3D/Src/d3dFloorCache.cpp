@@ -134,8 +134,9 @@ static void __fastcall InsertNodeAtTail(D3DFloorCacheNodeStrc * pNode, D3DFloorC
     pCache->pUsedTail = pNode;
 }
 
-// Appends a node to the tail of the free list. Unreferenced in 1.14d.
-static void AppendNodeToFreeTail(D3DFloorCacheStrc * pCache, D3DFloorCacheNodeStrc * pNode) {
+// Appends a node to the tail of the free list.
+// 006bb170 is the out-of-line copy, with no callers; EvictLRU and InvalidateByIndex expand it.
+static inline void AppendNodeToFreeTail(D3DFloorCacheStrc * pCache, D3DFloorCacheNodeStrc * pNode) {
     if (!pCache->pFreeHead) {
       pCache->pFreeHead = pNode;
     } else {
@@ -277,14 +278,7 @@ inline void __fastcall EvictLRU(D3DFloorCacheStrc * pCache) {
         pEvictNode->pTile->nTextureCacheIndex = 0;
         pEvictNode->pTile = 0;
       }
-      if (!pCache->pFreeHead) {
-        pCache->pFreeHead = pEvictNode;
-      } else {
-        pCache->pFreeTail->pNext = pEvictNode;
-        pEvictNode->pPrev = pCache->pFreeTail;
-      }
-
-      pCache->pFreeTail = pEvictNode;
+      AppendNodeToFreeTail(pCache, pEvictNode);
     }
 
     pCache->nUsedCount--;
@@ -306,16 +300,7 @@ void __fastcall InvalidateByIndex(D3DFloorCacheStrc * pCache, int nTileIndex) {
         pNode->pTile->nTextureCacheIndex = 0;
         pNode->pTile = 0;
       }
-      if (!pCache->pFreeHead) {
-        pCache->nUsedCount--;
-        pCache->pFreeHead = pNode;
-        pCache->pFreeTail = pNode;
-        return;
-      }
-
-      pCache->pFreeTail->pNext = pNode;
-      pNode->pPrev = pCache->pFreeTail;
-      pCache->pFreeTail = pNode;
+      AppendNodeToFreeTail(pCache, pNode);
     }
 
     pCache->nUsedCount--;
@@ -550,5 +535,4 @@ void __fastcall PlayBinkVideo(char * szVideoPath, int nAudioMode, fnBinkFrameCal
     gpBinkVideoD3D = 0;
 }
 
-static void * keep_006bb170 = (0 ? (AppendNodeToFreeTail(*(D3DFloorCacheStrc * *)0, *(D3DFloorCacheNodeStrc * *)0), (void *)0) : (void *)0);
 }} // namespace D2Direct3D::d3dFloorCache
