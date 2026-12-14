@@ -1934,10 +1934,6 @@ void __fastcall FillCharacterPreviewInfo(D2ClientStrc * pClient, uint8_t * pPrev
     }
 }
 
-#if defined(_M_IX86)
-// fpLeaveGame with the experience as the one 64-bit argument it is (two stack slots on x86).
-typedef void (__fastcall *LeaveGameWithExperienceFn)(uint32_t *, int, int, int, int64_t, int, void *, void *, int, int, int, void *, int, int, int, int, int, int, void *);
-#endif
 
 // Removes client from game and cleans up all resources. Optionally saves player (bSavePlayer), removes from hash tables (by ID and name), broadcasts 0x5A PlayerLeave event, frees player unit and pets, notifies quests, frees memory pools. Called on disconnect, timeout, or kick.
 // @sourcefile .\GAME\Clients.cpp
@@ -2057,12 +2053,7 @@ void __fastcall CleanUpClient(::SGAMEDATA * pGame, uint32_t nClientId, int32_t b
           exit(-1);
         }
         if (BattleNetServerService->fpLeaveGame) {
-#if defined(_M_IX86)
-          // codegen-chosen: the experience passed as one 64-bit argument (x86 only: the same two stack slots)
-          ((LeaveGameWithExperienceFn)BattleNetServerService->fpLeaveGame)(&pClient->pRealm, (int)pGame->nServerToken, nClassId, nLevel, nExperience, (int)pClient->nCharacterStatus, pClient->szCharName, (uint8_t*)&pClient->nStartSkill, pClient->dwSave, 0, 0, pClient->szAccName, pClient->dwPlayerData, 0, 0, 0, 0, 0, (uint8_t*)&pClient->ftFileTime);
-#else
-          BattleNetServerService->fpLeaveGame(&pClient->pRealm, (int)pGame->nServerToken, nClassId, nLevel, (int)nExperience, (int)(nExperience >> 32), (int)pClient->nCharacterStatus, pClient->szCharName, (uint8_t*)&pClient->nStartSkill, pClient->dwSave, 0, 0, pClient->szAccName, pClient->dwPlayerData, 0, 0, 0, 0, 0, (uint8_t*)&pClient->ftFileTime);
-#endif
+          BattleNetServerService->fpLeaveGame(&pClient->pRealm, (int)pGame->nServerToken, nClassId, nLevel, nExperience, (int)pClient->nCharacterStatus, pClient->szCharName, (uint8_t*)&pClient->nStartSkill, pClient->dwSave, 0, 0, pClient->szAccName, pClient->dwPlayerData, 0, 0, 0, 0, 0, (uint8_t*)&pClient->ftFileTime);
         }
       }
     } else if (BattleNetServerService) {
@@ -2072,7 +2063,7 @@ void __fastcall CleanUpClient(::SGAMEDATA * pGame, uint32_t nClientId, int32_t b
         exit(-1);
       }
       if (BattleNetServerService->fpLeaveGame) {
-        BattleNetServerService->fpLeaveGame(&pClient->pRealm, (int)pGame->nServerToken, 0, 0, 0, 0, 0, pClient->szCharName, (uint8_t*)&pClient->nStartSkill, pClient->dwSave, 0, 0, pClient->szAccName, pClient->dwPlayerData, 0, 0, 0, 0, 0, (uint8_t*)&pClient->ftFileTime);
+        BattleNetServerService->fpLeaveGame(&pClient->pRealm, (int)pGame->nServerToken, 0, 0, 0, 0, pClient->szCharName, (uint8_t*)&pClient->nStartSkill, pClient->dwSave, 0, 0, pClient->szAccName, pClient->dwPlayerData, 0, 0, 0, 0, 0, (uint8_t*)&pClient->ftFileTime);
       }
     }
 
