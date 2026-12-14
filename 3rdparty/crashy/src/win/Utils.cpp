@@ -97,8 +97,8 @@ bool __stdcall FileExists(LPCSTR lpMultiByteStr) {
 
 FILE * __stdcall FileOpen(LPCSTR lpMultiByteStr) {
     FILE* pFVar1;
-    uint16_t wszPath[260];
-    uint16_t wszMode[32];
+    WCHAR wszPath[260];
+    WCHAR wszMode[32];
     int nConverted = MultiByteToWideChar(0xfde9, 0, lpMultiByteStr, -1, (LPWSTR)wszPath, 0x104);
     if (!nConverted) {
       return nullptr;
