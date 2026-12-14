@@ -523,6 +523,4 @@ uint32_t Unknown1() {
     return 0;
 }
 
-static void * keep_006419a0 = (0 ? (IsUnitTargetable(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
-
 } // namespace D2Common::Collision
