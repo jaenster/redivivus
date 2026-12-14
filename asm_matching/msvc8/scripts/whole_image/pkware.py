@@ -243,7 +243,7 @@ def place(link):
             for row in csv.DictReader(f, delimiter="\t")
             if 0x74B618 <= int(row["target"], 16) < 0x74BE60
         }
-    if len(tables) != 15:
+    if len(tables) != 16:
         raise ValueError("Review compression table boundaries")
     headers(path)
     units = {tu: i for i, _, tu in link.units}

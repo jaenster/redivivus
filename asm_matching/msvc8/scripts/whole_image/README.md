@@ -825,8 +825,10 @@ information, follows class relationships in the probe and orders 144
 object locators, hierarchies, base arrays and descriptors.
 [sdk-guids.tsv](sdk-guids.tsv) identifies 84 GUIDs by library and symbol.
 Each comes from an installed SDK object and must match in all 16 bytes.
-[records.py](records.py) compiles ATL metadata and reconstructs the
-second compression library notice.
+[records.py](records.py) compiles ATL metadata. The explode copyright
+notice at `0074b9e8` is a definition in the tree's explode unit, beside
+its tables. It differs from the implode notice at `0074be60` by one
+period.
 
 The zlib units define the three zlib notices as the C release does: the
 deflate notice at `006d0238`, the version string at `006d02f8` after the

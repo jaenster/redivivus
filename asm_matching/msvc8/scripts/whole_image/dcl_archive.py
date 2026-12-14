@@ -196,7 +196,7 @@ def tables(directory, groups):
             for r in csv.DictReader(f, delimiter="\t")
             if 0x74B618 <= int(r["target"], 16) < 0x74BE60
         }
-    if len(expected) != 15:
+    if len(expected) != 16:
         raise ValueError("Unexpected set of compression tables")
     by_group = {}
     by_member = {"explode.obj": {}, "implode.obj": {}}

@@ -245,36 +245,19 @@ def extra(link):
     if clash[3] != [(0, "??_7Thank_you@Define_the_symbol__ATL_MIXED@@6B@")]:
         raise ValueError("Unexpected ATL data relocation")
 
-    # The two 1.11 notices differ only by the period before the line
-    # ending. Keep both copies, using the string compiled from globals.cpp.
-    def unit(path):
-        return next(
-            (i, tu, coff.Object(Path(link.args[i]).read_bytes())) for i, p, tu in link.units if tu == path
-        )
-
-    _, _, globals_obj = unit("Source/globals/globals")
-    name = private_key(link, "?s_PKWARE_Data_Compression_Library_f_0074be60@@3PADA")
-    _, _, notice, refs = record(globals_obj, name, 200)
-    if refs or notice.count(b"Rights Reserved\r\n") != 1:
-        raise ValueError("Missing PKWARE 1.11 notice")
-    text = notice.rstrip(b"\0").replace(b"Rights Reserved\r\n", b"Rights Reserved.\r\n")
-    if len(text) != 193:
-        raise ValueError("Changed PKWARE notice")
-    version = ("_ExplodeNotice", b".data", text.ljust(200, b"\0"), [])
-    widths = private_key(link, "?gaCRT_PKWareHuffCodeWidths@?1??GenAscTabs@explode@PKWARE@")
-    groups = [
-        ("Source/D2Direct3D/Renderer/Direct3D", "??_R0?AVCAtlException@ATL@@@8", 32, clash),
-        ("Source/Storm/3rdparty/PKWARE/explode", widths, 512, version),
-    ]
-    for stem, n, size, entry in groups:
-        idx, tu, ob = unit(stem)
-        sec = section_for(ob, n)
-        if ob.uint(ob.headers[sec - 1] + 16) != size + len(entry[2]):
-            raise ValueError(f"Expected adjacent space after {n}")
-        ob.trim_zeros(sec, size)
-        link.save(idx, tu, ob)
-        pos = link.order.index(n.removeprefix("_")) + 1
-        link.order.insert(pos, entry[0].removeprefix("_"))
+    idx, tu, ob = next(
+        (i, tu, coff.Object(Path(link.args[i]).read_bytes()))
+        for i, p, tu in link.units
+        if tu == "Source/D2Direct3D/Renderer/Direct3D"
+    )
+    n = "??_R0?AVCAtlException@ATL@@@8"
+    sec = section_for(ob, n)
+    if ob.uint(ob.headers[sec - 1] + 16) != 32 + len(clash[2]):
+        raise ValueError(f"Expected adjacent space after {n}")
+    ob.trim_zeros(sec, 32)
+    link.save(idx, tu, ob)
+    pos = link.order.index(n.removeprefix("_")) + 1
+    link.order.insert(pos, clash[0].removeprefix("_"))
     path = link.out / "supplemental-data.obj"
-    metadata.pack([clash, version]).write(path)
+    metadata.pack([clash]).write(path)
     link.args.append(str(path))
