@@ -646,7 +646,7 @@ void __fastcall RegenAndPsnDecreaser(::SGAMEDATA * pGame, D2UnitStrc * pUnit, in
 
 // Queries whether a monster supports a given animation mode (eAnimMode, 0..0xF). Consults the global gnMonsterAnimModeSequenceFlags table: returns 1 if that mode has sequence flags set, or if its alt-flags are clear and it requires MonStats it checks the unit's MonStats2 movement-flag bit ((&byMvFlags0)[mode>>3] & bitmask[mode&7]). Returns nonzero if the anim mode is available for this unit, 0 otherwise (incl. null unit or mode>=0x10). Pure lookup, no side effects.
 // 1.14d mac: 001db803
-static uint32_t sHasAnimModeSequence(D2UnitStrc * pUnit, int32_t eAnimMode) {
+static inline uint32_t sHasAnimModeSequence(D2UnitStrc * pUnit, int32_t eAnimMode) {
     // Static local variables (originally global data)
     static const D2MonsterAnimModeFlagsStrc gnMonsterAnimModeSequenceFlags[16] = {
     {
