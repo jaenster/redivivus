@@ -447,7 +447,7 @@ void __fastcall ShowElementalHitOverlay(D2UnitStrc * pUnit, int32_t nAnimMode) {
 }
 
 // 1.14d mac: 0012870c
-static BOOL __stdcall sSetModeAndLoadCof(int32_t nAnimMode, D2UnitStrc * pUnit) {
+static inline BOOL __stdcall sSetModeAndLoadCof(int32_t nAnimMode, D2UnitStrc * pUnit) {
     _Utils::OnUnitModeChange(pUnit);
     if (pUnit) {
       pUnit->eUnitFlags &= ~UNITFLAG_SKSRVDOFUNC;
@@ -464,34 +464,17 @@ static BOOL __stdcall sSetModeAndLoadCof(int32_t nAnimMode, D2UnitStrc * pUnit) 
 
 // 1.14d mac: 001286ca
 void __fastcall SetAnimMode(D2UnitStrc * pUnit, eD2PlayerAnimMode nAnimMode) {
-    _Utils::OnUnitModeChange(pUnit);
-    if (pUnit) {
-      pUnit->eUnitFlags &= ~UNITFLAG_SKSRVDOFUNC;
-    }
-
-    int32_t nResult = D2Common::Units::ChangeAnimMode(pUnit, nAnimMode);
-    if (!nResult) {
+    if (!sSetModeAndLoadCof(nAnimMode, pUnit)) {
       return;
     }
 
-    Engine::Gfx::LoadUnitModeCof(pUnit, 0);
     ShowElementalHitOverlay(pUnit, nAnimMode);
     UnitSnd::DispatchModeChangeSound(pUnit, nAnimMode, 0);
 }
 
 // 1.14d mac: 0012875b
 void __fastcall SetAnimModeSilent(D2UnitStrc * pUnit, int32_t nAnimMode) {
-    _Utils::OnUnitModeChange(pUnit);
-    if (pUnit) {
-      pUnit->eUnitFlags &= ~UNITFLAG_SKSRVDOFUNC;
-    }
-
-    int32_t nResult = D2Common::Units::ChangeAnimMode(pUnit, nAnimMode);
-    if (!nResult) {
-      return;
-    }
-
-    Engine::Gfx::LoadUnitModeCof(pUnit, 0);
+    sSetModeAndLoadCof(nAnimMode, pUnit);
 }
 
 // Sends a walk/move message to a unit toward (nTargetX, nTargetY). Computes whether the unit has actually moved (delta > 1 in either axis). For monsters, skips if the class has no-move flag. For the local player unit sends msg ID 1; for remote players optionally calls MoveUnitToPoint (if bUsePathMove) or msg 0x17; monsters get msg with nTargetUnitId=1. If no movement occurred, clears path flag 0x20 instead.
@@ -1037,7 +1020,5 @@ void __fastcall ExecuteDeferredAction(D2UnitStrc * pUnit) {
     ExecuteSkillAction(nActionType, pUnit, eTargetType, nUnitGUID, 0);
 #endif
 }
-
-static void * keep_00480e30 = (0 ? (sSetModeAndLoadCof(*(int32_t *)0, *(D2UnitStrc * *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Client::UNIT::UnitMode
