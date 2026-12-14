@@ -555,7 +555,8 @@ set(D2_MODULE_Bnclient_UNITS
     Source/Bnclient/BNNews.cpp  # 0051d260, 1 run
     Source/Bnclient/CDKey.cpp  # 0051dc70, 1 run
     Source/Bnclient/BnDownload.cpp  # 0051e440, 3 runs
-    Source/Bnclient/net_sid.cpp  # 005205f0, 4 runs
+    Source/Bnclient/net_sid.cpp  # 005205f0, 1 run
+    Source/Bnclient/SidAuth.cpp  # 00521b40, 1 run
     Source/Bnclient/grid.cpp  # 00522bb0, 2 runs
     Source/Bnclient/XSha1.cpp  # 00523af0, 1 run
     Source/Bnclient/Idea.cpp  # 005242c0, 1 run
