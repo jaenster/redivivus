@@ -119,7 +119,7 @@ char __stdcall GetThreadStackInfo(int * pStackSize, DWORD dwThreadId, LPCVOID * 
     return bResult;
 }
 
-static bool __stdcall GetThreadName(int32_t wThreadId, char * pBuffer) {
+bool __stdcall GetThreadName(int32_t wThreadId, char * pBuffer) {
     if (dwCurrentThreadId == wThreadId) {
       strncpy_s(pBuffer, 0x80, "Main Thread", -1);
     } else {
@@ -142,8 +142,6 @@ DWORD __stdcall GetCurrentThreadId() {
 void __stdcall StaticInitS_mainThread() {
     dwCurrentThreadId = ::GetCurrentThreadId();
 }
-
-static void * keep_00401640 = (0 ? (GetThreadName(*(int32_t *)0, *(char * *)0), (void *)0) : (void *)0);
 
 }}} // namespace Fog::_3rdparty::crashy
 
