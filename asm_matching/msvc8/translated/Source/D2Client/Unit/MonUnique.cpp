@@ -267,7 +267,6 @@ void __fastcall DefineSuperMonster(D2UnitStrc * pUnit, int32_t eModifier, int32_
 // 1.14d mac: 0011cdf0
 void __fastcall ApplyModifierBishbosh(D2UnitStrc * pUnit, int32_t eModifier, int32_t bApply) {
     D2LightMapStrc* pLightMap;
-    int nClassId;
     uint64_t uSeedStep1;
     uint64_t uSeedStep4;
     if (!bApply) {
@@ -275,28 +274,22 @@ void __fastcall ApplyModifierBishbosh(D2UnitStrc * pUnit, int32_t eModifier, int
     }
 
     CUnit::FreeLightMap(pUnit);
-    {
-      D2SeedStrc sNewSeed;
-      if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster && pUnit->pUnitData.pUnitDataMonster->eMonsterType & 4) {
-        uSeedStep1 = (uint64_t)pUnit->sSeed.nSeedLow * 0x6ac690c5 + (uint64_t)pUnit->sSeed.nSeedHigh;
-        uSeedStep4 = (uSeedStep1 & 0xffffffff) * 0x6ac690c5 + (uSeedStep1 >> 0x20);
-        sNewSeed = D2_SEED_NEXT_VAL(uSeedStep4);
-        pUnit->sSeed = sNewSeed;
-        pLightMap = Draw::LightMap::AllocLightMap(pUnit, 0, 7, 0xff, (uint8_t)sNewSeed.nSeedLow, (uint8_t)uSeedStep4, (uint8_t)uSeedStep1);
-        goto attach_light;
+    D2UnitDataMonsterStrc* pMonData = GetMonsterData(pUnit);
+    if (pMonData && pMonData->eMonsterType & MONTYPE_CHAMPION) {
+      uSeedStep1 = (uint64_t)pUnit->sSeed.nSeedLow * 0x6ac690c5 + (uint64_t)pUnit->sSeed.nSeedHigh;
+      uSeedStep4 = (uSeedStep1 & 0xffffffff) * 0x6ac690c5 + (uSeedStep1 >> 0x20);
+      D2SeedStrc sNewSeed = D2_SEED_NEXT_VAL(uSeedStep4);
+      pUnit->sSeed = sNewSeed;
+      pLightMap = Draw::LightMap::AllocLightMap(pUnit, 0, 7, 0xff, (uint8_t)sNewSeed.nSeedLow, (uint8_t)uSeedStep4, (uint8_t)uSeedStep1);
+    } else {
+      D2MonStats2Txt* pMonStats2 = D2Common::DATATBLS::MonsterTbls::MonStatsGetMonStats2(!pUnit ? -1 : UnitGetClass(pUnit));
+      if (!pMonStats2) {
+        return;
       }
 
-      nClassId = !pUnit ? -1 : UnitGetClass(pUnit);
+      pLightMap = Draw::LightMap::AllocLightMap(pUnit, 0, 7, 0xff, pMonStats2->byLgtR, pMonStats2->byLgtG, pMonStats2->byLgtB);
     }
 
-    D2MonStats2Txt* pMonStats2;
-    pMonStats2 = D2Common::DATATBLS::MonsterTbls::MonStatsGetMonStats2(nClassId);
-    if (!pMonStats2) {
-      return;
-    }
-
-    pLightMap = Draw::LightMap::AllocLightMap(pUnit, 0, 7, 0xff, pMonStats2->byLgtR, pMonStats2->byLgtG, pMonStats2->byLgtB);
-    attach_light:
     pUnit->uSideData.pClientSide.pLight = pLightMap;
     int32_t nLightRadiusX = Draw::LightMap::GetRadiusX(pLightMap);
     CUnit::SetLightRadius(pUnit, nLightRadiusX);
