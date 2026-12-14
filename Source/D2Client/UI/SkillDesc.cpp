@@ -178,7 +178,7 @@ uint16_t __fastcall GetStatNameString(int32_t nSkillId, int32_t nStatOffset) {
     return 0x1506;
 }
 
-static uint16_t GetSkillNameDescription(eD2Skills eSkill) {
+static inline uint16_t GetSkillNameDescription(eD2Skills eSkill) {
     D2SkillDescTxt* pSkillDescTxt = nullptr;
     D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (pSkillsTxt) {
@@ -193,7 +193,7 @@ static uint16_t GetSkillNameDescription(eD2Skills eSkill) {
     return pSkillDescTxt->strName;
 }
 
-static int16_t GetSkillShortDescription(eD2Skills eSkill) {
+static inline int16_t GetSkillShortDescription(eD2Skills eSkill) {
     D2SkillDescTxt* pSkillDescTxt = nullptr;
     D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (pSkillsTxt) {
@@ -4477,42 +4477,11 @@ void __fastcall BuildSkillShortTooltip(D2UnitStrc * pUnit, eD2Skills eSkill, int
       D2Lang::Unicode::UNISYS::toUnicode(wszTooltipBuf, pWszLocale);
     }
 
-    D2SkillsTxt* pSkillTxt = (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
-    D2SkillDescTxt* pSkillDescTxt = nullptr;
-    if (pSkillTxt) {
-      int nSkillDesc = pSkillTxt->skilldesc;
-      if (nSkillDesc >= 0 && nSkillDesc < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillDescSize) {
-        pSkillDescTxt = D2Common::ITEMS::Items::sgptDataTable->pTxtSkillDesc + nSkillDesc;
-      }
-    }
-
-    uint16_t wStrId;
-    if (!pSkillDescTxt) {
-      wStrId = 0x1506;
-    } else {
-      wStrId = pSkillDescTxt->strShort;
-    }
-
-    pWszLocale = D2Lang::StrTable::strtable::GetLocaleString(wStrId);
+    pWszLocale = D2Lang::StrTable::strtable::GetLocaleString(GetSkillShortDescription(eSkill));
     D2Lang::Unicode::UNISYS::toUnicode(wszTooltipBuf, pWszLocale);
     pWszLocale = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
     D2Lang::Unicode::UNISYS::toUnicode(wszTooltipBuf, pWszLocale);
-    pSkillTxt = (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
-    pSkillDescTxt = nullptr;
-    if (pSkillTxt) {
-      int nSkillDesc = pSkillTxt->skilldesc;
-      if (nSkillDesc >= 0 && nSkillDesc < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillDescSize) {
-        pSkillDescTxt = D2Common::ITEMS::Items::sgptDataTable->pTxtSkillDesc + nSkillDesc;
-      }
-    }
-
-    if (!pSkillDescTxt) {
-      wStrId = 0x1506;
-    } else {
-      wStrId = pSkillDescTxt->strName;
-    }
-
-    pWszLocale = D2Lang::StrTable::strtable::GetLocaleString(wStrId);
+    pWszLocale = D2Lang::StrTable::strtable::GetLocaleString(GetSkillNameDescription(eSkill));
     D2Lang::Unicode::UNISYS::toUnicode(wszTooltipBuf, pWszLocale);
     D2Win::Src::D2WinFont::TextCalcTextDimensions(wszTooltipBuf, &nTooltipWidth, &nTooltipHeight);
     D2Win::Src::D2WinFont::TextTooltipSetAttributes(wszTooltipBuf, nScreenX, nTooltipHeight + 3 + nScreenY, nParam1, 0);
@@ -4520,8 +4489,6 @@ void __fastcall BuildSkillShortTooltip(D2UnitStrc * pUnit, eD2Skills eSkill, int
 
 static void * keep_004e7480 = (0 ? (FormatIntOrDecimal(*(uint16_t * *)0, *(int32_t *)0, *(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
 static void * keep_004e7610 = (0 ? (FormatDecimalRange(*(uint16_t * *)0, *(int32_t *)0, *(int32_t *)0, *(int32_t *)0, *(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
-static void * keep_004e6d40 = (0 ? (GetSkillNameDescription(*(eD2Skills *)0), (void *)0) : (void *)0);
-static void * keep_004e6d90 = (0 ? (GetSkillShortDescription(*(eD2Skills *)0), (void *)0) : (void *)0);
 static void * keep_004e6de0 = (0 ? (sGetSkillLongDescription(*(eD2Skills *)0), (void *)0) : (void *)0);
 static void * keep_004e75b0 = (0 ? (sFormatDamageRangeWithCalc(*(int32_t *)0, *(int32_t *)0, *(int32_t *)0, *(uint16_t * *)0), (void *)0) : (void *)0);
 static void * keep_004e7900 = (0 ? (AppendStringLine(*(uint16_t *)0, *(uint16_t * *)0), (void *)0) : (void *)0);
