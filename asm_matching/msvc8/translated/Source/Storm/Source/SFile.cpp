@@ -421,7 +421,7 @@ static void AddRefFileRecord(D2MPQFileStrc * pFile) {
 }
 
 // Takes one reference on an audio-stream record (EAX); nothing in 1.14d calls it.
-static void AddRefAudioStream(D2StormAudioStreamRec * pAudioStream) {
+static inline void AddRefAudioStream(D2StormAudioStreamRec * pAudioStream) {
     if (pAudioStream) {
       pAudioStream->nRefCount++;
     }
@@ -3848,9 +3848,7 @@ static D2StormAsyncOpStrc * __stdcall IssueRequest(D2MPQFileStrc * pMPQFile, uin
     pRequest->bAutoFree = bQueueImmediately;
     pRequest->pCompletion = pCompletion;
     pMPQFile->nRefCount++;
-    if (pParentStream) {
-      pParentStream->nRefCount++;
-    }
+    AddRefAudioStream(pParentStream);
 
     /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gSFileCritSect);
     if (bIsLastChunk) {
@@ -5338,7 +5336,6 @@ void StaticFiniGSFileStreamRecordList() {
 }
 
 static void * keep_00415740 = (0 ? (AddRefFileRecord(*(D2MPQFileStrc * *)0), (void *)0) : (void *)0);
-static void * keep_00415750 = (0 ? (AddRefAudioStream(*(D2StormAudioStreamRec * *)0), (void *)0) : (void *)0);
 static void * keep_00417ee0 = (0 ? (Unknown7(*(uint32_t * *)0), (void *)0) : (void *)0);
 
 }}} // namespace Storm::Source::SFile
