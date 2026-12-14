@@ -35,6 +35,8 @@
 #include "Source/D2Game/Unit/sunitproxy.h"
 #include "Source/Fog/Memory.h"
 #include "Source/Fog/SMem.h"
+#include "Source/Fog/Src/LogManager.h"
+#include "Source/Fog/Src/LogManager.data.h"
 #include "Source/D2Game/Game/Server.data.h"
 
 #include "Source/D2Client/D2BattleNetEventCallbackTable.h"
@@ -272,6 +274,7 @@ std::vector<SharedGlobal> SharedGlobals() {
         {"QServerNextToken", D2Game::GAME::Server::HostQServerNextToken(), (uint32_t)sizeof(unsigned short)},
         {"gaQServerGameTokens", pTokens, nTokens * (uint32_t)sizeof(uint32_t)},
         {"gdwDrlgLevelPlacementFlags", D2Common::Drlg::HostDrlgLevelPlacementFlags(), (uint32_t)sizeof(unsigned int)},
+        {"gHighResTimerInitTimestamp", &gHighResTimerInitTimestamp, (uint32_t)sizeof(gHighResTimerInitTimestamp)},
     };
 }
 

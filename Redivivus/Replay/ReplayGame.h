@@ -42,7 +42,16 @@ struct RestoreReport {
 
 // The process-wide counters the game reads that live outside the game record: the seed counter
 // of new units, the monster AI command counter, the elemental damage-type round robin, the
-// game-token allocator and the DRLG placement flag word. A recording logs them, a replay sets them.
+// game-token allocator, the DRLG placement flag word, and Fog's high-res timer base
+// (gHighResTimerInitTimestamp). A recording logs them, a replay sets them.
+//
+// The timer base is clock state: GetHighResolutionTime takes a fresh base, with a second
+// GetTickCount, when the tick it reads is more than 30 s past the base's. The base is shared by
+// every game and thread of the process, so a replay that ran with the base the process holds
+// would see a logged tick from before the base (any refresh after it, in the recording itself or
+// anywhere else) as nearly 2^32 ms past it, refresh where the recording did not, and ask for a
+// clock read the log does not hold. A refresh's seconds come from _time32, which is not captured;
+// the logged base replaces the replay's own at the next packet or frame.
 std::vector<SharedGlobal> SharedGlobals();
 
 // Those of them a replay sets: all but the game-token allocator (QServerNextToken and

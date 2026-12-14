@@ -175,8 +175,13 @@ struct Session {
     }
 
     // The packet as the receive path leaves it: copied over the front of the buffer, the rest kept.
-    void Feed(const uint8_t * p, uint32_t n) {
+    // A recorder logs it before the server handles it, as the replay feeds it: the shared globals
+    // logged with it are the ones the handler starts from, not the ones it leaves.
+    void Feed(const uint8_t * p, uint32_t n, Replay::Recorder * pRecorder = nullptr) {
         memcpy(aReceive, p, n);
+        if (pRecorder) {
+            pRecorder->Packet(kClientId, aReceive, n);
+        }
         D2Game::PLAYER::PlayerMsg::HandleIncomingPacketAfterClientCheck(pGame, pUnit, (char *)aReceive, n);
     }
 
@@ -302,8 +307,7 @@ std::string Record(uint32_t * pnFrames, uint64_t * pnBytes, SessionTrace * pTrac
         r.BeginFrame((uint32_t)s.pGame->dwGameFrame);
         while (nNext < aScript.size() && aScript[nNext].first == f) {
             const std::vector<uint8_t> & a = aScript[nNext].second.a;
-            s.Feed(a.data(), (uint32_t)a.size());
-            r.Packet(kClientId, s.aReceive, (uint32_t)a.size());
+            s.Feed(a.data(), (uint32_t)a.size(), &r);
             nNext++;
         }
         s.Frame();

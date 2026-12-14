@@ -36,9 +36,10 @@ uint32_t * gpnMismatches = nullptr;
 std::string * gpsFirst = nullptr;
 uint32_t gnServed = 0;
 
+// By Win32PosixClockId (1, 2, 3, 5, 6).
 const char * ClockName(uint32_t n) {
-    static const char * const a[] = {"GetTickCount", "timeGetTime", "QueryPerformanceCounter", "GetSystemTime", "GetLocalTime"};
-    return n < sizeof(a) / sizeof(a[0]) ? a[n] : "clock";
+    static const char * const a[] = {nullptr, "GetTickCount", "timeGetTime", "QueryPerformanceCounter", nullptr, "GetSystemTime", "GetLocalTime"};
+    return n < sizeof(a) / sizeof(a[0]) && a[n] ? a[n] : "clock";
 }
 
 void DescribeFirst(uint32_t nClock) {
