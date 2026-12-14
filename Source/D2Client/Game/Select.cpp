@@ -961,18 +961,15 @@ void __stdcall UpdateSelectedUnit() {
           nBestPriority = -8;
         }
 
-        // codegen-chosen: the door cases as the original orders them, the plain priority test reached by a goto
-        if (nUnitType != UNIT_OBJECT) {
-          if (nBestType == UNIT_OBJECT) {
-            if (D2Common::Units::IsDoor(pBestUnit)) {
-              if (sIsDoorBlockingUnit(pUnit, pBestUnit)) {
-                pBestUnit = pUnit;
-              }
-              continue;
+        if (nUnitType != UNIT_OBJECT && nBestType == UNIT_OBJECT) {
+          if (D2Common::Units::IsDoor(pBestUnit)) {
+            if (sIsDoorBlockingUnit(pUnit, pBestUnit)) {
+              pBestUnit = pUnit;
             }
-            goto pick_higher_priority;
+          } else if (nBestPriority < nPriority) {
+            pBestUnit = pUnit;
           }
-        } else if (nBestType != UNIT_OBJECT) {
+        } else if (nUnitType == UNIT_OBJECT && nBestType != UNIT_OBJECT) {
           if (D2Common::Units::IsDoor(pUnit)) {
             if (sIsUnitBehindDoor(pBestUnit, pUnit) && nBestPriority < nPriority) {
               pBestUnit = pUnit;
@@ -980,20 +977,11 @@ void __stdcall UpdateSelectedUnit() {
           } else if (nBestPriority < nPriority) {
             pBestUnit = pUnit;
           }
-          continue;
-        }
-
-        if (nBestPriority != nPriority) {
+        } else if (nBestPriority != nPriority) {
           if (nBestPriority < nPriority) {
             pBestUnit = pUnit;
           }
         } else if (sGetDistanceSquared(pPlayerUnit, pUnit) < sGetDistanceSquared(pPlayerUnit, pBestUnit)) {
-          pBestUnit = pUnit;
-        }
-        continue;
-
-pick_higher_priority:
-        if (nBestPriority < nPriority) {
           pBestUnit = pUnit;
         }
       }
