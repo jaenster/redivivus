@@ -402,7 +402,8 @@ D2UnitStrc * __fastcall GenerateNpcItems(D2UnitStrc * pUnit, uint32_t dwItemCode
     }
 
     D2UnitStrc* pItem;
-    for (int nAttempt = 0; nAttempt < 2; ++nAttempt) {
+    int nAttempt = 0;
+    while (nAttempt < 2) {
       BOOL bAccepted;
       int nTry = 0;
       do {
@@ -431,6 +432,8 @@ D2UnitStrc * __fastcall GenerateNpcItems(D2UnitStrc * pUnit, uint32_t dwItemCode
       } else {
         nAttempt = 2;
       }
+
+      ++nAttempt;
     }
 
     if (pItem) {
