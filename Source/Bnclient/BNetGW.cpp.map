@@ -12,14 +12,14 @@
           "address": "00517e60"
         }
       ],
-      "namespace": "Bnclient::BNGatewayAccess",
+      "namespace": "BNGatewayAccess",
       "calledFunctions": [
         "GetSystemTimeZone",
         "SMemZero",
         "__security_check_cookie"
       ],
       "usedTypes": [
-        "D2BNetGatewayAccessStr",
+        "BNGatewayAccess",
         "LANGID",
         "_TIME_ZONE_INFORMATION",
         "int32_t",
@@ -42,7 +42,7 @@
           "address": "00517ed0"
         }
       ],
-      "namespace": "Bnclient::BNGatewayAccess",
+      "namespace": "BNGatewayAccess",
       "calledFunctions": [
         "SaveAndUnload",
         "WriteLine",
@@ -54,7 +54,7 @@
         "SMemFree"
       ],
       "usedTypes": [
-        "D2BNetGatewayAccessStr",
+        "BNGatewayAccess",
         "int32_t",
         "uint32_t"
       ],
@@ -75,7 +75,7 @@
           "address": "00517fd0"
         }
       ],
-      "namespace": "Bnclient::BNGatewayAccess",
+      "namespace": "BNGatewayAccess",
       "calledFunctions": [
         "Nth",
         "SStrLen"
@@ -104,13 +104,13 @@
           "address": "00518040"
         }
       ],
-      "namespace": "Bnclient::BNGatewayAccess",
+      "namespace": "BNGatewayAccess",
       "calledFunctions": [
         "DNS",
         "Nth"
       ],
       "usedTypes": [
-        "D2BNetGatewayAccessStr"
+        "BNGatewayAccess"
       ],
       "dh": "2d91bc43",
       "paramStorage": [
@@ -133,7 +133,7 @@
           "address": "00518060"
         }
       ],
-      "namespace": "Bnclient::BNGatewayAccess",
+      "namespace": "BNGatewayAccess",
       "calledFunctions": [
         "GMT",
         "Nth",
@@ -141,7 +141,7 @@
         "strtol"
       ],
       "usedTypes": [
-        "D2BNetGatewayAccessStr",
+        "BNGatewayAccess",
         "int32_t",
         "uint32_t"
       ],
@@ -166,14 +166,14 @@
           "address": "005180a0"
         }
       ],
-      "namespace": "Bnclient::BNGatewayAccess",
+      "namespace": "BNGatewayAccess",
       "calledFunctions": [
         "Name",
         "Nth",
         "SStrLen"
       ],
       "usedTypes": [
-        "D2BNetGatewayAccessStr",
+        "BNGatewayAccess",
         "uint32_t"
       ],
       "dh": "2000e1e2",
@@ -197,7 +197,7 @@
           "address": "005180e0"
         }
       ],
-      "namespace": "Bnclient::BNGatewayAccess",
+      "namespace": "BNGatewayAccess",
       "calledFunctions": [
         "Realm",
         "Nth",
@@ -205,7 +205,7 @@
         "SStrLen"
       ],
       "usedTypes": [
-        "D2BNetGatewayAccessStr",
+        "BNGatewayAccess",
         "int32_t",
         "uint32_t"
       ],
@@ -230,12 +230,12 @@
           "address": "00518150"
         }
       ],
-      "namespace": "Bnclient::BNGatewayAccess",
+      "namespace": "BNGatewayAccess",
       "calledFunctions": [
         "SetCurGateway"
       ],
       "usedTypes": [
-        "D2BNetGatewayAccessStr",
+        "BNGatewayAccess",
         "int32_t"
       ],
       "dh": "b71f2f05",
@@ -259,7 +259,7 @@
           "address": "00518190"
         }
       ],
-      "namespace": "Bnclient::BNGatewayAccess",
+      "namespace": "BNGatewayAccess",
       "calledFunctions": [
         "GetGatewayList",
         "GetInstructionPointer",
@@ -296,13 +296,13 @@
           "address": "00518270"
         }
       ],
-      "namespace": "Bnclient::BNGatewayAccess",
+      "namespace": "BNGatewayAccess",
       "calledFunctions": [
         "GetBattlenetGatewayList",
         "GetGatewayList"
       ],
       "usedTypes": [
-        "D2BNetGatewayAccessStr"
+        "BNGatewayAccess"
       ],
       "dh": "dfb1a93f",
       "paramStorage": [
@@ -321,7 +321,7 @@
           "address": "005182b0"
         }
       ],
-      "namespace": "Bnclient::BNGatewayAccess",
+      "namespace": "BNGatewayAccess",
       "calledFunctions": [
         "GetBattlenetRealmsList",
         "SFileLoadFile",
@@ -330,7 +330,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2BNetGatewayAccessStr",
+        "BNGatewayAccess",
         "int32_t"
       ],
       "dh": "1320b454",
@@ -350,7 +350,7 @@
           "address": "00518300"
         }
       ],
-      "namespace": "Bnclient::BNGatewayAccess",
+      "namespace": "",
       "calledFunctions": [
         "WritingDefaultGatewayList",
         "SFileLoadFile",
@@ -379,7 +379,7 @@
           "address": "00518360"
         }
       ],
-      "namespace": "Bnclient::BNGatewayAccess",
+      "namespace": "BNGatewayAccess",
       "calledFunctions": [
         "WriteDefaultGatewayList",
         "WriteLine",
@@ -406,12 +406,12 @@
           "address": "00518390"
         }
       ],
-      "namespace": "Bnclient::BNGatewayAccess",
+      "namespace": "BNGatewayAccess",
       "calledFunctions": [
         "SkipToEOL"
       ],
       "usedTypes": [
-        "D2BNetGatewayAccessStr"
+        "BNGatewayAccess"
       ],
       "dh": "51f227d4",
       "paramStorage": [
@@ -438,12 +438,12 @@
           "address": "005183c0"
         }
       ],
-      "namespace": "Bnclient::BNGatewayAccess",
+      "namespace": "BNGatewayAccess",
       "calledFunctions": [
         "SkipEOL"
       ],
       "usedTypes": [
-        "D2BNetGatewayAccessStr"
+        "BNGatewayAccess"
       ],
       "dh": "24028d0a",
       "paramStorage": [
@@ -470,7 +470,7 @@
           "address": "005183f0"
         }
       ],
-      "namespace": "Bnclient::BNGatewayAccess",
+      "namespace": "BNGatewayAccess",
       "calledFunctions": [
         "FindSection",
         "_strnicmp",
@@ -481,7 +481,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2BNetGatewayAccessStr",
+        "BNGatewayAccess",
         "int32_t"
       ],
       "dh": "65c3091b",
@@ -509,13 +509,13 @@
           "address": "005184c0"
         }
       ],
-      "namespace": "Bnclient::BNGatewayAccess",
+      "namespace": "BNGatewayAccess",
       "calledFunctions": [
         "FindKey",
         "_strnicmp"
       ],
       "usedTypes": [
-        "D2BNetGatewayAccessStr"
+        "BNGatewayAccess"
       ],
       "dh": "d3aaefb3",
       "paramStorage": [
@@ -542,7 +542,7 @@
           "address": "00518580"
         }
       ],
-      "namespace": "Bnclient::BNGatewayAccess",
+      "namespace": "BNGatewayAccess",
       "calledFunctions": [
         "PickClosestZone",
         "LogIndent",
@@ -576,7 +576,7 @@
           "address": "005186d0"
         }
       ],
-      "namespace": "Bnclient::BNGatewayAccess",
+      "namespace": "BNGatewayAccess",
       "calledFunctions": [
         "Load",
         "GetBattlenetRealmsList",
@@ -595,7 +595,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2BNetGatewayAccessStr",
+        "BNGatewayAccess",
         "int32_t",
         "uint32_t"
       ],
@@ -616,7 +616,7 @@
           "address": "00518850"
         }
       ],
-      "namespace": "Bnclient::BNGatewayAccess",
+      "namespace": "BNGatewayAccess",
       "calledFunctions": [
         "UpdateGatewaysFromIni",
         "FindSection",
@@ -639,7 +639,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2BNetGatewayAccessStr",
+        "BNGatewayAccess",
         "UpdateGatewaysFromIni_Slotm1c",
         "int32_t",
         "uint32_t"

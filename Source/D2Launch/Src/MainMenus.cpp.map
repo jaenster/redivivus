@@ -2647,7 +2647,7 @@
         "SetTextWithFont"
       ],
       "usedTypes": [
-        "D2BNetGatewayAccessStr",
+        "BNGatewayAccess",
         "WCHAR",
         "int32_t"
       ],
@@ -4355,7 +4355,7 @@
         "UIMenuShowRealmNameOnButton"
       ],
       "usedTypes": [
-        "D2BNetGatewayAccessStr",
+        "BNGatewayAccess",
         "D2ControlMsg",
         "D2WinTextBox",
         "WCHAR",
@@ -4389,7 +4389,7 @@
         "UIMenuMainMenu"
       ],
       "usedTypes": [
-        "D2BNetGatewayAccessStr",
+        "BNGatewayAccess",
         "D2ControlMsg",
         "int32_t"
       ],

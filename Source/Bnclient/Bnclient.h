@@ -16,7 +16,6 @@
 
 // Forward declarations
 struct D2BNetClientCallbacksStrc;
-struct D2BNetGatewayAccessStr;
 struct D2BnNewsEntryStrc;
 
 // Data types
@@ -144,12 +143,3 @@ void __stdcall TransformHash(uint32_t * pShaCtx);
 void __stdcall ShaDestroy();
 void __stdcall IdeaDestroy();
 } // namespace Bnclient::_net_sid
-namespace Bnclient::BNGatewayAccess {
-// @sourcefile .\BNetGW.cpp
-void __stdcall SaveAndUnload(struct D2BNetGatewayAccessStr * pGatewayAccess);
-char * __stdcall Name(struct D2BNetGatewayAccessStr * pGatewayAccess, int nIndex);
-char * __stdcall Realm(struct D2BNetGatewayAccessStr * pGatewayAccess, int32_t nIndex);
-void __stdcall SetCurGateway(struct D2BNetGatewayAccessStr * pGatewayAccess, int32_t nGatewayIdx);
-// BNGatewayAccess::Load — Battle.net gateway-list loader. Asserts (ERROR_Halt, line 0x6c) when the registry gateway list isn't a 3n+1 entry count (missing/contended registry in a shared wineprefix).
-void __stdcall Load(struct D2BNetGatewayAccessStr * pGatewayAccess);
-} // namespace Bnclient::BNGatewayAccess

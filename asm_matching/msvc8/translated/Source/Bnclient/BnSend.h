@@ -16,7 +16,7 @@
 #include "Source/Bnclient/net_sid.h"
 
 // Forward declarations
-struct D2BNetGatewayAccessStr;
+class BNGatewayAccess;
 #ifndef _WIN32  // provided by the Win32 SDK / CRT on Windows
 struct sockaddr;
 #endif // _WIN32
@@ -273,7 +273,7 @@ void __fastcall SetConnectionState(int nConnectionState);
 DWORD __stdcall GetDnsResults(void * lpThreadParam);
 void __fastcall GetDnsRecordSync(char * * ppszDnsOutput, char * nDnsThreadParam2);
 void SendBnserverIniFileTimeRequest();
-struct D2BNetGatewayAccessStr * __stdcall BnetLoadAndReturn();
+BNGatewayAccess * __stdcall BnetLoadAndReturn();
 void __fastcall GetBnetIp(char * szText, int32_t nBufferOutputLength);
 // Returns current Battle.net connection state into output parameter. Validates param is non-null.
 void __fastcall GetConnectionState(uint32_t * pdwOutState);

@@ -14,16 +14,59 @@
 #include <cstdarg>
 #include "Source/D2Headers/d2_platform.h"
 
-// Forward declarations
-struct D2BNetGatewayAccessStr;
+// Data types
+// Battle.net's gateway list: the registry's "Diablo II Battle.net gateways" (or "Override
+// Battle.net gateways") multi-string and Realms.bin, parsed in place. Game.exe exports the
+// whole class, its compiler-made copy assignment included, under these decorated names
+// (??4BNGatewayAccess@@QAEAAV0@ABV0@@Z, ?Load@BNGatewayAccess@@QAGXXZ, ...): the public
+// members are __stdcall, the private ones __thiscall. Bnclient's BNetGW.cpp defines all
+// but NumGateways and CurGateway, which D2Client's BNGatewayAccess.cpp defines.
+class __declspec(dllexport) BNGatewayAccess {
+public:
+    /* 0x00 */ int nCurrentGateway; // Selected gateway index (1-based); stored as char-sized int
+    /* 0x04 */ int bDirty; // 1 = selection was modified and needs to be saved
+    /* 0x08 */ int nGatewayCount; // Number of gateways in the loaded list
+    /* 0x0C */ int nCurGatewayIdx; // Current gateway index; returned by CurGateway(), set by SetCurGateway()
+    /* 0x10 */ char * pGatewayData; // Allocated buffer containing raw registry gateway list data
+    /* 0x14 */ uint32_t nGatewayDataSize; // Size in bytes of pGatewayData buffer
+    /* 0x18 */ uint32_t nFormatVersion; // Parsed version number from list header; must be >= 1000 or list is auto-deleted
+    /* 0x1C */ int bIsOverride; // 1 = loaded from Override Battle.net gateways key; 0 = default Diablo II key
+    /* 0x20 */ void * pRealmsData; // Realms.bin loaded into memory; iterated as double-null-terminated string list
 
-namespace D2Client::BNGatewayAccess {
+    // Load — Battle.net gateway-list loader. Asserts (ERROR_Halt, line 0x6c) when the registry gateway list isn't a 3n+1 entry count (missing/contended registry in a shared wineprefix).
+    void __stdcall Load();
+    void __stdcall SaveAndUnload();
+    // Parses a gateway ini (default via WriteDefaultGatewayList, or server-pushed via ProcessFile)
+    // and writes the registry and the object. Asserts (FindSection @0x5183f0 -> NULL ->
+    // BNetGW.cpp:0x277 at call site 0x5188a7 -> 0xc0000005) on a bad/empty buffer — the crash the
+    // 2nd shared-wineprefix client hits via the BNFTP path.
+    void __stdcall UpdateGatewaysFromIni(char * szText);
+    int32_t __stdcall NumGateways();
+    int32_t __stdcall CurGateway();
+    void __stdcall SetCurGateway(int32_t nGatewayIdx);
+    const char * __stdcall DNS(int nIndex);
+    int32_t __stdcall GMT(int nIndex);
+    const char * __stdcall Name(int nIndex);
+    const char * __stdcall Realm(int32_t nIndex);
 
-// Function declarations
-// Module-private: no other module references these
-#if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
-int32_t __stdcall NumGateways(struct D2BNetGatewayAccessStr * pGatewayAccess);
-int32_t __stdcall CurGateway(struct D2BNetGatewayAccessStr * pGatewayAccess);
-#endif // D2_MODULE_D2Client
-
-} // namespace D2Client::BNGatewayAccess
+private:
+    // Does not read the object.
+    int32_t GetSystemTimeZone();
+    const char * Nth(int nIndex);
+    // Reads the gateway REG_MULTI_SZ via Storm SRegLoadData(key="Configuration",
+    // value=szValueName) into pGatewayData, nGatewayDataSize and nFormatVersion (strtoul of the
+    // first string). Two clients sharing one wineprefix contend on HKCU user.reg -> the 2nd reads
+    // EMPTY -> Load falls to UpdateGatewaysFromIni -> assert (see 0x518850).
+    void GetGatewayList(const char * szValueName);
+    void GetBattlenetGatewayList();
+    void GetBattlenetRealmsList();
+    void WriteDefaultGatewayList();
+    // Does not read the object.
+    char * SkipToEOL(char * szText1, char * szText2);
+    // Does not read the object.
+    char * SkipEOL(char * szText1, char * szText2);
+    char * FindSection(char * szText1, const char * szText2);
+    // Does not read the object.
+    char * FindKey(char * szText1, const char * szText2);
+    void PickClosestZone(int32_t nGmtMinutes);
+};

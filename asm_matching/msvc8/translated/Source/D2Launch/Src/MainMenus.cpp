@@ -2,7 +2,7 @@
 
 #include "Source/D2Launch/Src/MainMenus.h"
 #include "Source/Bnclient/Bnclient.h"
-#include "Source/D2Client/D2BNetGatewayAccessStr.h"
+#include "Source/D2Client/BNGatewayAccess.h"
 #include "Source/D2Client/D2IniConfigStrc.h"
 #include "Source/D2Lang/D2Lang.h"
 #include "Source/D2Launch/Src/CharSel.h"
@@ -6233,11 +6233,11 @@ uint32_t __fastcall DetectDoubleClick(D2ControlMsg * pMsg) {
 
 // 1.14d mac: 002c5543
 void __stdcall UIMenuShowRealmNameOnButton() {
-    D2BNetGatewayAccessStr* pGateway = (D2BNetGatewayAccessStr*)Launcher::gpBNetCallbacks->pfnBnetLoadAndReturn();
+    BNGatewayAccess* pGateway = (BNGatewayAccess*)Launcher::gpBNetCallbacks->pfnBnetLoadAndReturn();
     char szGateway[256];
     // codegen-chosen: the gateway index read into a local ahead of the copy
     const int nGatewayIdx = pGateway->nCurGatewayIdx;
-    Storm::Source::SSTR::SStrCopy(szGateway, Bnclient::BNGatewayAccess::Name(pGateway, nGatewayIdx), sizeof(szGateway));
+    Storm::Source::SSTR::SStrCopy(szGateway, (char*)pGateway->Name(nGatewayIdx), sizeof(szGateway));
 
     uint16_t awGatewayW[256];
     for (int i = 0; i < (int)_countof(awGatewayW); i++) {
@@ -7722,10 +7722,10 @@ BOOL __stdcall OnPressShowGatewaySelect(D2ControlMsg * pControlMsg) {
     gpMainMenuGatewayListTextBox = (::D2WinTextBox*)FormsCreateAnyFormFromListExEx(0x4a);
     FormsCreateAnyFormFromListExEx(0x4b);
     FormsCreateAnyFormFromListExEx(0x4c);
-    D2BNetGatewayAccessStr* pGatewayAccess = (D2BNetGatewayAccessStr*)Launcher::gpBNetCallbacks->pfnBnetLoadAndReturn();
+    BNGatewayAccess* pGatewayAccess = (BNGatewayAccess*)Launcher::gpBNetCallbacks->pfnBnetLoadAndReturn();
     int nSelectedLine = pGatewayAccess->nCurGatewayIdx;
     for (int nGatewayIdx = 1; nGatewayIdx <= pGatewayAccess->nGatewayCount; nGatewayIdx++) {
-      char* pszGatewayName = Bnclient::BNGatewayAccess::Name(pGatewayAccess, nGatewayIdx);
+      char* pszGatewayName = (char*)pGatewayAccess->Name(nGatewayIdx);
       D2Win::Src::D2WinTextBox::SetTextFromAnsiSimple(gpMainMenuGatewayListTextBox, pszGatewayName);
     }
 
@@ -7744,13 +7744,13 @@ BOOL __stdcall OnPressShowGatewaySelect(D2ControlMsg * pControlMsg) {
 
 // 1.14d mac: 002c23c1
 BOOL __stdcall StorePreferedRealmAgain(D2ControlMsg * pControlMsg) {
-    D2BNetGatewayAccessStr* pGatewayAccess = (D2BNetGatewayAccessStr*)Launcher::gpBNetCallbacks->pfnBnetLoadAndReturn();
+    BNGatewayAccess* pGatewayAccess = (BNGatewayAccess*)Launcher::gpBNetCallbacks->pfnBnetLoadAndReturn();
     int32_t nSelectedLine = D2Win::Src::D2WinTextBox::GetSelectedLine(gpMainMenuGatewayListTextBox);
     if (nSelectedLine != -1) {
       char* pszRealmName;
       nSelectedLine += 1;
-      Bnclient::BNGatewayAccess::SetCurGateway(pGatewayAccess, nSelectedLine);
-      pszRealmName = Bnclient::BNGatewayAccess::Realm(pGatewayAccess, nSelectedLine);
+      pGatewayAccess->SetCurGateway(nSelectedLine);
+      pszRealmName = (char*)pGatewayAccess->Realm(nSelectedLine);
       Storm::Source::SReg::SRegSaveString("Diablo II", "Preferred Realm", 0, pszRealmName);
     }
 

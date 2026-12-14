@@ -1484,7 +1484,7 @@
         "Load"
       ],
       "usedTypes": [
-        "D2BNetGatewayAccessStr"
+        "BNGatewayAccess"
       ],
       "dh": "32407d43"
     },

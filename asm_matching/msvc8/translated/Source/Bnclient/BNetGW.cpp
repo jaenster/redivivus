@@ -11,7 +11,7 @@
 #include "Source/Bnclient/net_sid.h"
 #include "Source/Bnclient/Bnclient.globals.h"
 #include "Source/D2Client/D2IniConfigStrc.h"
-#include "Source/D2Client/D2BNetGatewayAccessStr.h"
+#include "Source/D2Client/BNGatewayAccess.h"
 #include "Source/Fog/Fog.h"
 #include "Source/D2Headers/d2_platform.h"
 static_assert(sizeof(void*) != 4 || sizeof(_TIME_ZONE_INFORMATION) == 0xac, "_TIME_ZONE_INFORMATION is 0xac bytes on x86");
@@ -75,11 +75,9 @@ static D2BNetClientCallbacksStrc sgBNetClientCallbacks = {
     /* .pfnReserved = */ nullptr
 }; D2_STATIC_GUARD(sgBNetClientCallbacks, "sgBNetClientCallbacks");
 
-namespace Bnclient { namespace BNGatewayAccess {
-
-// Registers: pGatewayAccess in ECX (__thiscall) is passed by the callers but not read.
+// Does not read the object.
 // 1.14d mac: 00054e6e
-int32_t __fastcall GetSystemTimeZone(D2BNetGatewayAccessStr * pGatewayAccess, int) {
+int32_t BNGatewayAccess::GetSystemTimeZone() {
     int32_t nTimeZoneBias;
     _TIME_ZONE_INFORMATION tziInfo;
     Storm::Source::SMem::SMemZero(&tziInfo, sizeof(_TIME_ZONE_INFORMATION));
@@ -94,69 +92,69 @@ int32_t __fastcall GetSystemTimeZone(D2BNetGatewayAccessStr * pGatewayAccess, in
 
 // @sourcefile .\BNetGW.cpp
 // 1.14d mac: 00054b4c
-void __stdcall SaveAndUnload(D2BNetGatewayAccessStr * pGatewayAccess) {
-    if (pGatewayAccess->bDirty && pGatewayAccess->pGatewayData) {
-      Bnet::WriteLine("Recording gateway list selection");
-      char* pIndexText = pGatewayAccess->pGatewayData;
+void __stdcall BNGatewayAccess::SaveAndUnload() {
+    if (bDirty && pGatewayData) {
+      Bnclient::Bnet::WriteLine("Recording gateway list selection");
+      char* pIndexText = pGatewayData;
       pIndexText += Storm::Source::SSTR::SStrLen(pIndexText) + 1;
-      pIndexText[0] = (char)(pGatewayAccess->nCurGatewayIdx / 10) + '0';
-      pIndexText[1] = (char)(pGatewayAccess->nCurGatewayIdx % 10) + '0';
-      const char* szValueName = pGatewayAccess->bIsOverride ? "Override Battle.net gateways" : "Diablo II Battle.net gateways";
-      if (pGatewayAccess->pGatewayData[pGatewayAccess->nGatewayDataSize - 1] != '\0' || pGatewayAccess->pGatewayData[pGatewayAccess->nGatewayDataSize - 2] != '\0') {
+      pIndexText[0] = (char)(nCurGatewayIdx / 10) + '0';
+      pIndexText[1] = (char)(nCurGatewayIdx % 10) + '0';
+      const char* szValueName = bIsOverride ? "Override Battle.net gateways" : "Diablo II Battle.net gateways";
+      if (pGatewayData[nGatewayDataSize - 1] != '\0' || pGatewayData[nGatewayDataSize - 2] != '\0') {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb9);
         exit(-1);
       }
 
-      Storm::Source::SReg::SRegSaveData("Configuration", szValueName, 0x82, (uint8_t*)pGatewayAccess->pGatewayData, pGatewayAccess->nGatewayDataSize);
+      Storm::Source::SReg::SRegSaveData("Configuration", szValueName, 0x82, (uint8_t*)pGatewayData, nGatewayDataSize);
     }
 
-    if (pGatewayAccess->pGatewayData) {
-      Storm::Source::SMem::SMemFree(pGatewayAccess->pGatewayData, ".\\BNetGW.cpp", 0xc6, 0);
-      pGatewayAccess->pGatewayData = 0;
-      pGatewayAccess->nGatewayDataSize = 0;
+    if (pGatewayData) {
+      Storm::Source::SMem::SMemFree(pGatewayData, ".\\BNetGW.cpp", 0xc6, 0);
+      pGatewayData = 0;
+      nGatewayDataSize = 0;
     }
-    if (!pGatewayAccess->pRealmsData) {
+    if (!pRealmsData) {
       return;
     }
 
-    Storm::Source::SMem::SMemFree(pGatewayAccess->pRealmsData, ".\\BNetGW.cpp", 0xcc, 0);
-    pGatewayAccess->pRealmsData = 0;
+    Storm::Source::SMem::SMemFree(pRealmsData, ".\\BNetGW.cpp", 0xcc, 0);
+    pRealmsData = 0;
 }
 
 // 1.14d mac: 00054f80
-char * __fastcall Nth(D2BNetGatewayAccessStr * pThis, int, int nIndex) {
-    char* szGatewayData = pThis->pGatewayData;
-    if (!szGatewayData || nIndex < 1 || nIndex > pThis->nGatewayCount) {
-      return (char*)pThis;
+const char * BNGatewayAccess::Nth(int nIndex) {
+    char* szGatewayData = pGatewayData;
+    if (!szGatewayData || nIndex < 1 || nIndex > nGatewayCount) {
+      return (const char*)this;
     }
 
     int nFieldIdx = 1;
     int nTargetField = nIndex * 3;
     int nOffset = 0;
     char* szDataCursor = szGatewayData;
-    while (nFieldIdx < nTargetField && nOffset < (int)pThis->nGatewayDataSize) {
+    while (nFieldIdx < nTargetField && nOffset < (int)nGatewayDataSize) {
       int nEntryLen = Storm::Source::SSTR::SStrLen(szDataCursor) + 1;
       nOffset += nEntryLen;
       szDataCursor += nEntryLen;
       nFieldIdx++;
     }
 
-    if (nOffset < (int)pThis->nGatewayDataSize && nFieldIdx <= nTargetField) {
+    if (nOffset < (int)nGatewayDataSize && nFieldIdx <= nTargetField) {
       return szDataCursor;
     }
 
-    return (char*)pThis;
+    return (const char*)this;
 }
 
 // 1.14d mac: 00054f46
-char * __stdcall DNS(D2BNetGatewayAccessStr * pGatewayAccess, int nIndex) {
-    char* pGatewayEntry = vc8_thiscall(Nth)(pGatewayAccess, nIndex);
+const char * __stdcall BNGatewayAccess::DNS(int nIndex) {
+    const char* pGatewayEntry = Nth(nIndex);
     return pGatewayEntry;
 }
 
 // 1.14d mac: 00054efc
-D2_INLINE int32_t __stdcall GMT(D2BNetGatewayAccessStr * pGatewayAccess, int nIndex) {
-    char* szGatewayEntry = vc8_thiscall(Nth)(pGatewayAccess, nIndex);
+D2_INLINE int32_t __stdcall BNGatewayAccess::GMT(int nIndex) {
+    char* szGatewayEntry = (char*)Nth(nIndex);
     if (*szGatewayEntry != '\0') {
       uint32_t nDnsStrLen;
       nDnsStrLen = Storm::Source::SSTR::SStrLen(szGatewayEntry);
@@ -169,8 +167,8 @@ D2_INLINE int32_t __stdcall GMT(D2BNetGatewayAccessStr * pGatewayAccess, int nIn
 }
 
 // 1.14d mac: 00054ff6
-char * __stdcall Name(D2BNetGatewayAccessStr * pGatewayAccess, int nIndex) {
-    char* pEntry = vc8_thiscall(Nth)(pGatewayAccess, nIndex);
+const char * __stdcall BNGatewayAccess::Name(int nIndex) {
+    char* pEntry = (char*)Nth(nIndex);
     if (*pEntry) {
       pEntry += Storm::Source::SSTR::SStrLen(pEntry) + 1;
       if (*pEntry) {
@@ -181,9 +179,9 @@ char * __stdcall Name(D2BNetGatewayAccessStr * pGatewayAccess, int nIndex) {
 }
 
 // 1.14d mac: 00055048
-char * __stdcall Realm(D2BNetGatewayAccessStr * pGatewayAccess, int32_t nIndex) {
-    char* pGatewayEntry = vc8_thiscall(Nth)(pGatewayAccess, nIndex);
-    char* szRealmsCursor = (char*)pGatewayAccess->pRealmsData;
+const char * __stdcall BNGatewayAccess::Realm(int32_t nIndex) {
+    char* pGatewayEntry = (char*)Nth(nIndex);
+    char* szRealmsCursor = (char*)pRealmsData;
     while (*szRealmsCursor != '\0') {
       if (!Storm::Source::SSTR::SStrCmpI(szRealmsCursor, pGatewayEntry, 0x7fffffff)) {
         return szRealmsCursor + Storm::Source::SSTR::SStrLen(szRealmsCursor) + 1;
@@ -201,87 +199,82 @@ char * __stdcall Realm(D2BNetGatewayAccessStr * pGatewayAccess, int32_t nIndex) 
 }
 
 // 1.14d mac: 00054f50
-void __stdcall SetCurGateway(D2BNetGatewayAccessStr * pGatewayAccess, int32_t nGatewayIdx) {
-    /* 0x118150  19  ?SetCurGateway@BNGatewayAccess@@QAGXH@Z */ if (!(pGatewayAccess->pGatewayData && nGatewayIdx >= 1 && nGatewayIdx <= pGatewayAccess->nGatewayCount)) {
+void __stdcall BNGatewayAccess::SetCurGateway(int32_t nGatewayIdx) {
+    /* 0x118150  19  ?SetCurGateway@BNGatewayAccess@@QAGXH@Z */ if (!(pGatewayData && nGatewayIdx >= 1 && nGatewayIdx <= nGatewayCount)) {
       return;
     }
     if (nGatewayIdx > 99) {
       nGatewayIdx = 99;
     }
 
-    pGatewayAccess->nCurGatewayIdx = nGatewayIdx;
-    pGatewayAccess->bDirty = 1;
+    nCurGatewayIdx = nGatewayIdx;
+    bDirty = 1;
 }
 
-// GetGatewayList(this=ECX, szValueName on stack) __thiscall, ret 4. Reads the gateway
-// REG_MULTI_SZ via Storm SSTR_RegistryReadValueEx(key="Configuration", value=szValueName)
-// into this+0x10 (pGatewayData), this+0x14 (size), this+0x18 (version=strtoul of 1st string).
-// Two clients sharing one wineprefix contend on HKCU user.reg -> the 2nd reads EMPTY ->
-// Load falls to UpdateGatewaysFromIni -> assert (see 0x518850).
 // An "Override.." value name sets bIsOverride=1 @0x51827f.
 // @sourcefile .\BNetGW.cpp
 // 1.14d mac: 000550d4
-void __fastcall GetGatewayList(D2BNetGatewayAccessStr * pThis, int, char * szText) {
+void BNGatewayAccess::GetGatewayList(const char * szValueName) {
     bool bRegReadResult;
     DWORD dwRegDataSize;
     int32_t nLine;
     char* pDataCursor;
-    if (pThis->pGatewayData) {
+    if (pGatewayData) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x146);
       exit(-1);
     }
 
-    pDataCursor = szText;
+    pDataCursor = (char*)szValueName;
     dwRegDataSize = 0;
-    nLine = Storm::Source::SReg::SRegLoadData("Configuration", szText, 0x82, (LPBYTE)0x0, 0, &dwRegDataSize);
+    nLine = Storm::Source::SReg::SRegLoadData("Configuration", (char*)szValueName, 0x82, (LPBYTE)0x0, 0, &dwRegDataSize);
     if (!(nLine && dwRegDataSize)) {
       return;
     }
 
-    pThis->nGatewayDataSize = dwRegDataSize;
+    nGatewayDataSize = dwRegDataSize;
     LPBYTE pGatewayBuf = (LPBYTE)Storm::Source::SMem::SMemAlloc(dwRegDataSize, ".\\BNetGW.cpp", 0x156, 0);
-    pThis->pGatewayData = (char*)pGatewayBuf;
-    nLine = Storm::Source::SReg::SRegLoadData("Configuration", pDataCursor, 0x82, pGatewayBuf, pThis->nGatewayDataSize, nullptr);
+    pGatewayData = (char*)pGatewayBuf;
+    nLine = Storm::Source::SReg::SRegLoadData("Configuration", pDataCursor, 0x82, pGatewayBuf, nGatewayDataSize, nullptr);
     if (!nLine) {
-      Storm::Source::SMem::SMemFree(pThis->pGatewayData, ".\\BNetGW.cpp", 0x15e, 0);
-      pThis->pGatewayData = nullptr;
-      pThis->nGatewayDataSize = 0;
+      Storm::Source::SMem::SMemFree(pGatewayData, ".\\BNetGW.cpp", 0x15e, 0);
+      pGatewayData = nullptr;
+      nGatewayDataSize = 0;
     }
 
-    pThis->nFormatVersion = 0;
-    if (!pThis->pGatewayData) {
+    nFormatVersion = 0;
+    if (!pGatewayData) {
       return;
     }
 
-    szText = pThis->pGatewayData;
+    char* pVersionEnd = pGatewayData;
 
-    uint32_t nVersion = strtoul(szText, &szText, 10);
-    pThis->nFormatVersion = nVersion;
-    if (pThis->pGatewayData != szText) {
+    uint32_t nVersion = strtoul(pVersionEnd, &pVersionEnd, 10);
+    nFormatVersion = nVersion;
+    if (pGatewayData != pVersionEnd) {
       return;
     }
 
-    pThis->nFormatVersion = 0;
+    nFormatVersion = 0;
 }
 
 // 1.14d mac: 00054afa
-void __fastcall GetBattlenetGatewayList(D2BNetGatewayAccessStr * nGatewayAccess) {
-    /* 0x118270  7  ?GetBattlenetGatewayList@BNGatewayAccess@@AAEXXZ */ nGatewayAccess->bIsOverride = 0;
-    vc8_thiscall(GetGatewayList)(nGatewayAccess, "Override Battle.net gateways");
-    if (nGatewayAccess->pGatewayData) {
-      nGatewayAccess->bIsOverride = 1;
+void BNGatewayAccess::GetBattlenetGatewayList() {
+    /* 0x118270  7  ?GetBattlenetGatewayList@BNGatewayAccess@@AAEXXZ */ bIsOverride = 0;
+    GetGatewayList("Override Battle.net gateways");
+    if (pGatewayData) {
+      bIsOverride = 1;
       return;
     }
 
-    vc8_thiscall(GetGatewayList)(nGatewayAccess, "Diablo II Battle.net gateways");
+    GetGatewayList("Diablo II Battle.net gateways");
 }
 
 // 1.14d mac: 00054a8e
-void __fastcall GetBattlenetRealmsList(D2BNetGatewayAccessStr * nGatewayAccess) {
+void BNGatewayAccess::GetBattlenetRealmsList() {
     uint32_t _bFileLoaded;
     bool bFileLoaded;
     DWORD dwFileSize = 0;
-    _bFileLoaded = Storm::Source::SFile::SFileLoadFile("Data\\Global\\Realms.bin", &nGatewayAccess->pRealmsData, &dwFileSize, 0, (LPOVERLAPPED)0x0);
+    _bFileLoaded = Storm::Source::SFile::SFileLoadFile("Data\\Global\\Realms.bin", &pRealmsData, &dwFileSize, 0, (LPOVERLAPPED)0x0);
     if (_bFileLoaded) {
       return;
     }
@@ -306,27 +299,27 @@ static uint32_t * __stdcall WritingDefaultGatewayList(DWORD * pdwFileSize) {
 }
 
 // 1.14d mac: 00054cac
-void __fastcall WriteDefaultGatewayList(char * szText) {
+void BNGatewayAccess::WriteDefaultGatewayList() {
     char* szTextCopy;
-    /* 0x118360  23  ?WriteDefaultGatewayList@BNGatewayAccess@@AAEXXZ */ Bnet::WriteLine("Writing default gateway list");
+    /* 0x118360  23  ?WriteDefaultGatewayList@BNGatewayAccess@@AAEXXZ */ Bnclient::Bnet::WriteLine("Writing default gateway list");
     uint32_t* pFileData = WritingDefaultGatewayList((DWORD*)&szTextCopy);
     if (!pFileData) {
       return;
     }
 
-    UpdateGatewaysFromIni((D2BNetGatewayAccessStr*)szText, (char*)pFileData);
+    UpdateGatewaysFromIni((char*)pFileData);
 }
 
-// Registers: pGatewayAccess in ECX (__thiscall) is passed by the callers but not read.
-char * __fastcall SkipToEOL(D2BNetGatewayAccessStr * pGatewayAccess, int, char * szText1, char * szText2) {
+// Does not read the object.
+char * BNGatewayAccess::SkipToEOL(char * szText1, char * szText2) {
     char cCur;
     for (; szText1 < szText2 && (cCur = *szText1 , cCur != '\0') && cCur != '\r' && cCur != '\n'; szText1++) {}
 
     return szText1;
 }
 
-// Registers: pGatewayAccess in ECX (__thiscall) is passed by the callers but not read.
-char * __fastcall SkipEOL(D2BNetGatewayAccessStr * pGatewayAccess, int, char * szText1, char * szText2) {
+// Does not read the object.
+char * BNGatewayAccess::SkipEOL(char * szText1, char * szText2) {
     char cCur;
     /* 0x1183c0  20  ?SkipEOL@BNGatewayAccess@@AAEPADPAD0@Z */ if (szText1 >= szText2) {
       return szText1;
@@ -349,7 +342,7 @@ char * __fastcall SkipEOL(D2BNetGatewayAccessStr * pGatewayAccess, int, char * s
 }
 
 // 1.14d mac: 00055674
-char * __fastcall FindSection(D2BNetGatewayAccessStr * pThis, int, char * szText1, char * szText2) {
+char * BNGatewayAccess::FindSection(char * szText1, const char * szText2) {
     size_t nIniLen = strlen(szText1);
     size_t nSectionNameLen = strlen(szText2);
     char* pCur = szText1;
@@ -364,7 +357,7 @@ char * __fastcall FindSection(D2BNetGatewayAccessStr * pThis, int, char * szText
       }
 
       if (!_strnicmp(pCur + 1, szText2, nSectionNameLen)) {
-        return vc8_thiscall(SkipEOL)(pThis, vc8_thiscall(SkipToEOL)(pThis, pCur + nSectionNameLen + 2, szText1 + nIniLen), szText1 + nIniLen);
+        return SkipEOL(SkipToEOL(pCur + nSectionNameLen + 2, szText1 + nIniLen), szText1 + nIniLen);
       }
 
       pCur += nSectionNameLen;
@@ -373,9 +366,9 @@ char * __fastcall FindSection(D2BNetGatewayAccessStr * pThis, int, char * szText
     return nullptr;
 }
 
-// Registers: pGatewayAccess in ECX (__thiscall) is passed by the callers but not read.
+// Does not read the object.
 // 1.14d mac: 00055762
-char * __fastcall FindKey(D2BNetGatewayAccessStr * pGatewayAccess, int, char * szText1, char * szText2) {
+char * BNGatewayAccess::FindKey(char * szText1, const char * szText2) {
     int nTextLen = strlen(szText1);
     int nKeyLen = strlen(szText2);
     char* pCursor = szText1;
@@ -408,82 +401,82 @@ extern "C" void _ReadWriteBarrier(void);
 #endif
 
 // 1.14d mac: 00054d3a
-void __fastcall PickClosestZone(D2BNetGatewayAccessStr * pThis, int, int32_t nGmtMinutes) {
-    /* 0x118580  15  ?PickClosestZone@BNGatewayAccess@@AAEXH@Z */ Bnet::LogIndent(2, 4);
-    Bnet::WriteLine("Find gateway closest to %02d.%02d", nGmtMinutes / 60, nGmtMinutes % 60);
+void BNGatewayAccess::PickClosestZone(int32_t nGmtMinutes) {
+    /* 0x118580  15  ?PickClosestZone@BNGatewayAccess@@AAEXH@Z */ Bnclient::Bnet::LogIndent(2, 4);
+    Bnclient::Bnet::WriteLine("Find gateway closest to %02d.%02d", nGmtMinutes / 60, nGmtMinutes % 60);
     int nBestGatewayIdx = 1;
     int nBestDiff = 0x564;
-    for (int nGatewayIdx = 1; nGatewayIdx <= pThis->nGatewayCount; ++nGatewayIdx) {
-      int nDiff = abs(GMT(pThis, nGatewayIdx) * 60 - nGmtMinutes);
+    for (int nGatewayIdx = 1; nGatewayIdx <= nGatewayCount; ++nGatewayIdx) {
+      int nDiff = abs(GMT(nGatewayIdx) * 60 - nGmtMinutes);
       if (nDiff < nBestDiff) {
         nBestGatewayIdx = nGatewayIdx;
         nBestDiff = nDiff;
       }
     }
 
-    const int nBestGmt = GMT(pThis, nBestGatewayIdx);
-    const char* szBestEntry = vc8_thiscall(Nth)(pThis, nBestGatewayIdx);
+    const int nBestGmt = GMT(nBestGatewayIdx);
+    const char* szBestEntry = Nth(nBestGatewayIdx);
     // codegen-chosen: a compiler barrier keeps the name lookup ahead of the log call's arguments
     BNETGW_COMPILER_BARRIER();
-    Bnet::WriteLine("Gateway %d (%s at GMT %02d) is closest to %02d.%02d", nBestGatewayIdx, szBestEntry, nBestGmt, nGmtMinutes / 60, nGmtMinutes % 60);
-    Bnet::LogIndent(2, -4);
-    if (pThis->pGatewayData && nBestGatewayIdx >= 1 && nBestGatewayIdx <= pThis->nGatewayCount) {
+    Bnclient::Bnet::WriteLine("Gateway %d (%s at GMT %02d) is closest to %02d.%02d", nBestGatewayIdx, szBestEntry, nBestGmt, nGmtMinutes / 60, nGmtMinutes % 60);
+    Bnclient::Bnet::LogIndent(2, -4);
+    if (pGatewayData && nBestGatewayIdx >= 1 && nBestGatewayIdx <= nGatewayCount) {
       if (nBestGatewayIdx > 99) {
         nBestGatewayIdx = 99;
       }
 
-      pThis->nCurGatewayIdx = nBestGatewayIdx;
-      pThis->bDirty = 1;
+      nCurGatewayIdx = nBestGatewayIdx;
+      bDirty = 1;
     }
 }
 
-// BNGatewayAccess::Load — Battle.net gateway-list loader. Asserts (ERROR_Halt, line 0x6c) when the registry gateway list isn't a 3n+1 entry count (missing/contended registry in a shared wineprefix).
+// Load — Battle.net gateway-list loader. Asserts (ERROR_Halt, line 0x6c) when the registry gateway list isn't a 3n+1 entry count (missing/contended registry in a shared wineprefix).
 // 1.14d mac: 000548a0
-void __stdcall Load(D2BNetGatewayAccessStr * pGatewayAccess) {
-    if (pGatewayAccess->pGatewayData) {
+void __stdcall BNGatewayAccess::Load() {
+    if (pGatewayData) {
       return;
     }
 
-    pGatewayAccess->nGatewayCount = 0;
-    pGatewayAccess->nCurGatewayIdx = 0;
-    pGatewayAccess->pRealmsData = 0;
-    pGatewayAccess->pGatewayData = 0;
-    pGatewayAccess->nGatewayDataSize = 0;
-    pGatewayAccess->nFormatVersion = 0;
-    *(uint8_t*)&pGatewayAccess->nCurrentGateway = 0;
-    GetBattlenetRealmsList(pGatewayAccess);
-    pGatewayAccess->bIsOverride = 0;
-    vc8_thiscall(GetGatewayList)(pGatewayAccess, "Override Battle.net gateways");
-    if (pGatewayAccess->pGatewayData) {
-      pGatewayAccess->bIsOverride = 1;
+    nGatewayCount = 0;
+    nCurGatewayIdx = 0;
+    pRealmsData = 0;
+    pGatewayData = 0;
+    nGatewayDataSize = 0;
+    nFormatVersion = 0;
+    *(uint8_t*)&nCurrentGateway = 0;
+    GetBattlenetRealmsList();
+    bIsOverride = 0;
+    GetGatewayList("Override Battle.net gateways");
+    if (pGatewayData) {
+      bIsOverride = 1;
     } else {
-      vc8_thiscall(GetGatewayList)(pGatewayAccess, "Diablo II Battle.net gateways");
+      GetGatewayList("Diablo II Battle.net gateways");
     }
 
-    if (pGatewayAccess->pGatewayData && pGatewayAccess->nFormatVersion < 1000) {
-      Bnet::WriteLine("Obsolete gateway list (%d) - autodeleting", pGatewayAccess->nFormatVersion);
-      pGatewayAccess->bDirty = 0;
-      SaveAndUnload(pGatewayAccess);
+    if (pGatewayData && nFormatVersion < 1000) {
+      Bnclient::Bnet::WriteLine("Obsolete gateway list (%d) - autodeleting", nFormatVersion);
+      bDirty = 0;
+      SaveAndUnload();
       Storm::Source::SReg::SRegDeleteValue("Configuration", "Diablo II Battle.net gateways", 2);
     }
 
-    if (!pGatewayAccess->pGatewayData) {
-      Bnet::WriteLine("Writing default gateway list");
+    if (!pGatewayData) {
+      Bnclient::Bnet::WriteLine("Writing default gateway list");
       DWORD dwFileSize;
       uint32_t* pFileData = WritingDefaultGatewayList(&dwFileSize);
       if (pFileData) {
-        UpdateGatewaysFromIni(pGatewayAccess, (char*)pFileData);
+        UpdateGatewaysFromIni((char*)pFileData);
       }
     }
 
-    if (pGatewayAccess->nFormatVersion < 1000) {
+    if (nFormatVersion < 1000) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5b);
       exit(-1);
     }
 
-    char* pCur = pGatewayAccess->pGatewayData;
+    char* pCur = pGatewayData;
     int nEntryCount = -2;
-    for (int nOffset = 0; nOffset < (int)pGatewayAccess->nGatewayDataSize; ) {
+    for (int nOffset = 0; nOffset < (int)nGatewayDataSize; ) {
       uint32_t nLen = Storm::Source::SSTR::SStrLen(pCur) + 1;
       pCur += nLen;
       nOffset += nLen;
@@ -496,27 +489,22 @@ void __stdcall Load(D2BNetGatewayAccessStr * pGatewayAccess) {
       exit(-1);
     }
 
-    pGatewayAccess->nGatewayCount = nEntryCount / 3;
-    char* pData = pGatewayAccess->pGatewayData;
+    nGatewayCount = nEntryCount / 3;
+    char* pData = pGatewayData;
     pData += Storm::Source::SSTR::SStrLen(pData) + 1;
     char* pEndPtr;
     int nCurGateway = strtoul(pData, &pEndPtr, 10);
-    pGatewayAccess->nCurGatewayIdx = nCurGateway;
-    pGatewayAccess->bDirty = 0;
-    if (nCurGateway < 1 || nCurGateway > pGatewayAccess->nGatewayCount) {
-      Bnet::WriteLine("Auto-picking gateway based on GMT");
-      vc8_thiscall(PickClosestZone)(pGatewayAccess, vc8_thiscall(GetSystemTimeZone)(pGatewayAccess));
+    nCurGatewayIdx = nCurGateway;
+    bDirty = 0;
+    if (nCurGateway < 1 || nCurGateway > nGatewayCount) {
+      Bnclient::Bnet::WriteLine("Auto-picking gateway based on GMT");
+      PickClosestZone(GetSystemTimeZone());
     }
 }
 
-// UpdateGatewaysFromIni(this, szIni) __stdcall (both args on stack: [ebp+8]=this,
-// [ebp+0xc]=szIni), ret 8. Parses a gateway ini (default via WriteDefaultGatewayList, or
-// server-pushed via ProcessFile) and writes the registry/struct. Asserts
-// (FindSection @0x5183f0 -> NULL -> BNetGW.cpp:0x277 at call site 0x5188a7 -> 0xc0000005)
-// on a bad/empty buffer — the crash the 2nd shared-wineprefix client hits via the BNFTP path.
 // @sourcefile .\BNetGW.cpp
 // 1.14d mac: 0005521e
-void __stdcall UpdateGatewaysFromIni(D2BNetGatewayAccessStr * pClientSideData, char * szText) {
+void __stdcall BNGatewayAccess::UpdateGatewaysFromIni(char * szText) {
     // codegen-chosen: the original's nested blocks, its line/text record and its cursor arithmetic, which set the frame and the spills
     int nGatewayIdx = 0;
     char szKeyBuf[16];
@@ -528,13 +516,13 @@ void __stdcall UpdateGatewaysFromIni(D2BNetGatewayAccessStr * pClientSideData, c
     sCursor.pLine = 0;
     char* pIniEnd = strlen(sCursor.szIni) + sCursor.szIni;
 
-    char* pBuffer = vc8_thiscall(FindSection)(pClientSideData, sCursor.szIni, "Server List Version");
+    char* pBuffer = FindSection(sCursor.szIni, "Server List Version");
     if (!pBuffer) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x277);
       exit(-1);
     }
 
-    pBuffer = vc8_thiscall(FindKey)(pClientSideData, pBuffer, "VER");
+    pBuffer = FindKey(pBuffer, "VER");
     if (!pBuffer) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x27c);
       exit(-1);
@@ -545,23 +533,23 @@ void __stdcall UpdateGatewaysFromIni(D2BNetGatewayAccessStr * pClientSideData, c
     pBuffer = 0;
     {
       char* pOut = 0;
-      if (nIniVersion <= pClientSideData->nFormatVersion) {
+      if (nIniVersion <= nFormatVersion) {
         return;
       } else {
         char* szGatewayName = 0;
         {
           int32_t nGmtMinutes = 0;
-          Bnet::WriteLine("Parsing new gateway list (version %d)", nIniVersion);
-          if (pClientSideData->pGatewayData) {
-            nGmtMinutes = GMT(pClientSideData, pClientSideData->nCurGatewayIdx) * 60;
+          Bnclient::Bnet::WriteLine("Parsing new gateway list (version %d)", nIniVersion);
+          if (pGatewayData) {
+            nGmtMinutes = GMT(nCurGatewayIdx) * 60;
           } else {
-            nGmtMinutes = vc8_thiscall(GetSystemTimeZone)(pClientSideData);
+            nGmtMinutes = GetSystemTimeZone();
           }
-          pClientSideData->bDirty = 0;
-          SaveAndUnload(pClientSideData);
-          pClientSideData->nFormatVersion = nIniVersion;
-          pClientSideData->bIsOverride = 0;
-          pClientSideData->bDirty = 1;
+          bDirty = 0;
+          SaveAndUnload();
+          nFormatVersion = nIniVersion;
+          bIsOverride = 0;
+          bDirty = 1;
 
           const int nSize = 2 * strlen(sCursor.szIni);
           pBuffer = (char*)Storm::Source::SMem::SMemAlloc(nSize, ".\\BNetGW.cpp", 0x297, 0);
@@ -572,22 +560,22 @@ void __stdcall UpdateGatewaysFromIni(D2BNetGatewayAccessStr * pClientSideData, c
           *pOut++ = '0';
           *pOut = '\0';
           pOut++;
-          char* pGatewaysSection = vc8_thiscall(FindSection)(pClientSideData, sCursor.szIni, "Server Gateways");
+          char* pGatewaysSection = FindSection(sCursor.szIni, "Server Gateways");
           nGatewayIdx = 1;
           sprintf(szKeyBuf, "%d", nGatewayIdx);
-          sCursor.pLine = vc8_thiscall(FindKey)(pClientSideData, pGatewaysSection, szKeyBuf);
+          sCursor.pLine = FindKey(pGatewaysSection, szKeyBuf);
           if (sCursor.pLine) {
             while (1) {
-              int nLen = vc8_thiscall(SkipToEOL)(pClientSideData, sCursor.pLine, pIniEnd) - sCursor.pLine;
+              int nLen = SkipToEOL(sCursor.pLine, pIniEnd) - sCursor.pLine;
               Storm::Source::SSTR::SStrCopy(pOut, sCursor.pLine, nLen + 1);
               szGatewayName = pOut;
-              char* pGatewaySection = vc8_thiscall(FindSection)(pClientSideData, sCursor.szIni, szGatewayName);
+              char* pGatewaySection = FindSection(sCursor.szIni, szGatewayName);
               if (pGatewaySection) {
                 pOut += 1;
                 pOut += nLen;
-                char* pValue = vc8_thiscall(FindKey)(pClientSideData, pGatewaySection, "ZONE");
+                char* pValue = FindKey(pGatewaySection, "ZONE");
                 if (pValue) {
-                  nLen = vc8_thiscall(SkipToEOL)(pClientSideData, pValue, pIniEnd) - pValue;
+                  nLen = SkipToEOL(pValue, pIniEnd) - pValue;
                   Storm::Source::SSTR::SStrCopy(pOut, pValue, nLen + 1);
                 } else {
                   nLen = 1;
@@ -595,9 +583,9 @@ void __stdcall UpdateGatewaysFromIni(D2BNetGatewayAccessStr * pClientSideData, c
                 }
                 pOut += nLen;
                 pOut = pOut + 1;
-                pValue = vc8_thiscall(FindKey)(pClientSideData, pGatewaySection, "ENU");
+                pValue = FindKey(pGatewaySection, "ENU");
                 if (pValue) {
-                  nLen = vc8_thiscall(SkipToEOL)(pClientSideData, pValue, pIniEnd) - pValue;
+                  nLen = SkipToEOL(pValue, pIniEnd) - pValue;
                   Storm::Source::SSTR::SStrCopy(pOut, pValue, nLen + 1);
                 } else {
                   nLen = strlen(szGatewayName);
@@ -608,7 +596,7 @@ void __stdcall UpdateGatewaysFromIni(D2BNetGatewayAccessStr * pClientSideData, c
 
               nGatewayIdx = nGatewayIdx + 1;
               sprintf(szKeyBuf, "%d", nGatewayIdx);
-              sCursor.pLine = vc8_thiscall(FindKey)(pClientSideData, pGatewaysSection, szKeyBuf);
+              sCursor.pLine = FindKey(pGatewaysSection, szKeyBuf);
               if (!sCursor.pLine) {
                 break;
               }
@@ -623,11 +611,11 @@ void __stdcall UpdateGatewaysFromIni(D2BNetGatewayAccessStr * pClientSideData, c
             exit(-1);
           }
           if (!pBuffer[nGatewayIdx - 1] && !pBuffer[nGatewayIdx - 2]) {
-            pClientSideData->pGatewayData = pBuffer;
-            pClientSideData->nGatewayDataSize = pOut - pBuffer;
-            vc8_thiscall(PickClosestZone)(pClientSideData, nGmtMinutes);
-            SaveAndUnload(pClientSideData);
-            Load(pClientSideData);
+            pGatewayData = pBuffer;
+            nGatewayDataSize = pOut - pBuffer;
+            PickClosestZone(nGmtMinutes);
+            SaveAndUnload();
+            Load();
           } else {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2e8);
             exit(-1);
@@ -637,7 +625,6 @@ void __stdcall UpdateGatewaysFromIni(D2BNetGatewayAccessStr * pClientSideData, c
     }
 }
 
-}} // namespace Bnclient::BNGatewayAccess
 
 namespace Bnclient {
 

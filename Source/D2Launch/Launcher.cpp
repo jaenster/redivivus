@@ -2,6 +2,7 @@
 
 #include "Source/D2Launch/Launcher.h"
 #include "Source/Bnclient/Bnclient.h"
+#include "Source/D2Client/BNGatewayAccess.h"
 #include "Source/D2Client/D2IniConfigStrc.h"
 #include "Source/D2Lang/D2Lang.h"
 #include "Source/D2Launch/Src/CharSel.h"
@@ -411,7 +412,7 @@ uint32_t __stdcall ConnectToBattleNet() {
 
     uint32_t nErrorResult;
     int nResult;
-    D2BNetGatewayAccessStr* pGatewayAccess;
+    BNGatewayAccess* pGatewayAccess;
     uint32_t bSkipToOpen;
     D2OogErrorDataStrc sBNetConnectState;
     D2OogErrorDataStrc sOogErrorPrepatchFail;
@@ -474,16 +475,16 @@ uint32_t __stdcall ConnectToBattleNet() {
         // 1.14d mac: 002ba6f5 asks the window to close instead of ending the process
         gpBNetCallbacks->pfnDisconnect();
         gnBNetConnectInProgress = 0;
-        pGatewayAccess = (D2BNetGatewayAccessStr*)gpBNetCallbacks->pfnBnetLoadAndReturn();
-        Bnclient::BNGatewayAccess::SaveAndUnload(pGatewayAccess);
+        pGatewayAccess = (BNGatewayAccess*)gpBNetCallbacks->pfnBnetLoadAndReturn();
+        pGatewayAccess->SaveAndUnload();
         PostMessage(D2gfx::D2GFX::GetHwnd(), 0x10, 0, 0);
         return 0;
 #else
         D2Win::D2GFX::ShutdownSpriteCacheAndWindow();
         gpBNetCallbacks->pfnDisconnect();
         gnBNetConnectInProgress = 0;
-        pGatewayAccess = (D2BNetGatewayAccessStr*)gpBNetCallbacks->pfnBnetLoadAndReturn();
-        Bnclient::BNGatewayAccess::SaveAndUnload(pGatewayAccess);
+        pGatewayAccess = (BNGatewayAccess*)gpBNetCallbacks->pfnBnetLoadAndReturn();
+        pGatewayAccess->SaveAndUnload();
         TerminateProcess(GetCurrentProcess(), 0);
         return 0;
 #endif

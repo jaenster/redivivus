@@ -8,7 +8,7 @@
 #include "Source/Bnclient/Cache.h"
 #include "Source/Bnclient/Debug.h"
 #include "Source/D2Headers/D2MinMax.h"
-#include "Source/D2Client/D2BNetGatewayAccessStr.h"
+#include "Source/D2Client/BNGatewayAccess.h"
 #include "Source/D2Common/D2Common.h"
 #include "Source/D2Common/Chat/Ignorelist/IgnoreList.h"
 #include "Source/Fog/Fog.h"
@@ -1086,8 +1086,8 @@ void SendBnserverIniFileTimeRequest() {
 }
 
 // 1.14d mac: 000509c5
-D2BNetGatewayAccessStr * __stdcall BnetLoadAndReturn() {
-    BNGatewayAccess::Load(&ActualRealmInfo);
+BNGatewayAccess * __stdcall BnetLoadAndReturn() {
+    ActualRealmInfo.Load();
     return &ActualRealmInfo;
 }
 
@@ -1095,9 +1095,9 @@ D2BNetGatewayAccessStr * __stdcall BnetLoadAndReturn() {
 void __fastcall GetBnetIp(char * szText, int32_t nBufferOutputLength) {
     char szRegistryBuf[256];
     *szText = '\0';
-    BNGatewayAccess::Load(&ActualRealmInfo);
+    ActualRealmInfo.Load();
     int32_t bHasRegistryOverride = nBufferOutputLength;
-    Storm::Source::SSTR::SStrCopy(szText, BNGatewayAccess::DNS(&ActualRealmInfo, ActualRealmInfo.nCurGatewayIdx), bHasRegistryOverride);
+    Storm::Source::SSTR::SStrCopy(szText, (char*)ActualRealmInfo.DNS(ActualRealmInfo.nCurGatewayIdx), bHasRegistryOverride);
     bHasRegistryOverride = Storm::Source::SReg::SRegLoadString("Diablo II", "BNETIP", 0, szRegistryBuf, sizeof(szRegistryBuf));
     if (bHasRegistryOverride) {
       Storm::Source::SSTR::SStrCopy(szText, szRegistryBuf, nBufferOutputLength);

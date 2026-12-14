@@ -1241,7 +1241,7 @@
         "ShowPopupWithCancel"
       ],
       "usedTypes": [
-        "D2BNetGatewayAccessStr",
+        "BNGatewayAccess",
         "D2WinTextBox",
         "D2WinTimer",
         "WCHAR",
@@ -1731,7 +1731,7 @@
         "SetMusicEnabled"
       ],
       "usedTypes": [
-        "D2BNetGatewayAccessStr",
+        "BNGatewayAccess",
         "D2WinTextBox",
         "D2WinTimer",
         "WCHAR",

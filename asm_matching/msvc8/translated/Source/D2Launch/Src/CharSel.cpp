@@ -2,7 +2,7 @@
 
 #include "Source/D2Launch/Src/CharSel.h"
 #include "Source/Bnclient/Bnclient.h"
-#include "Source/D2Client/D2BNetGatewayAccessStr.h"
+#include "Source/D2Client/BNGatewayAccess.h"
 #include "Source/D2Client/D2IniConfigStrc.h"
 #include "Source/D2Lang/D2Lang.h"
 #include "Source/D2Launch/Launcher.h"
@@ -1515,9 +1515,9 @@ BOOL __stdcall InitRealmSelection() {
           gpControlCharSelList = (::D2WinTextBox*)MainMenus::FormsCreateAnyFormFromListExEx(0x6c);
           D2Win::Src::D2WinTextBox::SetText((::D2WinTextBox*)MainMenus::FormsCreateAnyFormFromListExEx(0x6a), D2Lang::StrTable::strtable::GetLocaleString(0x2b32), 4, false, 0);
           if (!Storm::Source::SReg::SRegLoadString("Diablo II", "Preferred Realm", 0, PreferredClosedRealm, sizeof(PreferredClosedRealm)) || !sFindRealmByName(PreferredClosedRealm)) {
-            D2BNetGatewayAccessStr* pBNetGateway = (D2BNetGatewayAccessStr*)Launcher::gpBNetCallbacks->pfnBnetLoadAndReturn();
+            BNGatewayAccess* pBNetGateway = (BNGatewayAccess*)Launcher::gpBNetCallbacks->pfnBnetLoadAndReturn();
             const int nGatewayIdx = pBNetGateway->nCurGatewayIdx;
-            Storm::Source::SSTR::SStrCopy(PreferredClosedRealm, Bnclient::BNGatewayAccess::Realm(pBNetGateway, nGatewayIdx), 0x7fffffff);
+            Storm::Source::SSTR::SStrCopy(PreferredClosedRealm, (char*)pBNetGateway->Realm(nGatewayIdx), 0x7fffffff);
             Storm::Source::SReg::SRegSaveString("Diablo II", "Preferred Realm", 0, PreferredClosedRealm);
             if (!sFindRealmByName(PreferredClosedRealm)) {
               char* pszRealmName = MainMenus::GetRealmCount() > 0 ? MainMenus::GetRealmName(0) : 0;
@@ -1992,7 +1992,7 @@ void __stdcall UIMenuCharacterSelectAllGameTypes() {
     int nSlotIndex;
     uint16_t* pwszLabel;
     ::D2WinTextBox* pSlotControl;
-    D2BNetGatewayAccessStr* pGatewayAccess;
+    BNGatewayAccess* pGatewayAccess;
     char* szRealmName;
     int nSlotY;
     BOOL bIsExpansion;
@@ -2079,8 +2079,8 @@ void __stdcall UIMenuCharacterSelectAllGameTypes() {
       }
 
       if (bIsExpansion == 0) {
-        pGatewayAccess = (D2BNetGatewayAccessStr*)Launcher::gpBNetCallbacks->pfnBnetLoadAndReturn();
-        Storm::Source::SSTR::SStrCopy(PreferredClosedRealm, Bnclient::BNGatewayAccess::Realm(pGatewayAccess, pGatewayAccess->nCurGatewayIdx), 0x7fffffff);
+        pGatewayAccess = (BNGatewayAccess*)Launcher::gpBNetCallbacks->pfnBnetLoadAndReturn();
+        Storm::Source::SSTR::SStrCopy(PreferredClosedRealm, (char*)pGatewayAccess->Realm(pGatewayAccess->nCurGatewayIdx), 0x7fffffff);
         Storm::Source::SReg::SRegSaveString("Diablo II", "Preferred Realm", 0, PreferredClosedRealm);
         bIsExpansion = sFindRealmByName(PreferredClosedRealm);
       }

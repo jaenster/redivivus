@@ -12,12 +12,12 @@
           "address": "0042e680"
         }
       ],
-      "namespace": "D2Client::BNGatewayAccess",
+      "namespace": "BNGatewayAccess",
       "calledFunctions": [
         "NumGateways"
       ],
       "usedTypes": [
-        "D2BNetGatewayAccessStr",
+        "BNGatewayAccess",
         "int32_t"
       ],
       "dh": "379c3312",
@@ -37,12 +37,12 @@
           "address": "0042e690"
         }
       ],
-      "namespace": "D2Client::BNGatewayAccess",
+      "namespace": "BNGatewayAccess",
       "calledFunctions": [
         "CurGateway"
       ],
       "usedTypes": [
-        "D2BNetGatewayAccessStr",
+        "BNGatewayAccess",
         "int32_t"
       ],
       "dh": "e9d67d55",
@@ -62,9 +62,9 @@
           "address": "00517e40"
         }
       ],
-      "namespace": "D2Client::BNGatewayAccess",
+      "namespace": "BNGatewayAccess",
       "usedTypes": [
-        "D2BNetGatewayAccessStr"
+        "BNGatewayAccess"
       ],
       "dh": "08a97868",
       "paramStorage": [

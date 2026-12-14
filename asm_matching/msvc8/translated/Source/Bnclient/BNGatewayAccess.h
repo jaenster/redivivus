@@ -14,9 +14,6 @@
 #include <cstdarg>
 #include "Source/D2Headers/d2_platform.h"
 
-// Forward declarations
-struct D2BNetGatewayAccessStr;
-
 // Data types
 #if !defined(_WIN32) && !(D2_MAC_CARBON || D2_BACKEND_POSIX)  // the Win32 SDK's on Windows, Win32Mac.h's on the Mac
 
@@ -41,50 +38,3 @@ union UpdateGatewaysFromIni_Slotm1c {
 };
 
 #endif // D2_MODULE_Bnclient
-namespace Bnclient { namespace BNGatewayAccess {
-
-// Function declarations
-// @sourcefile .\BNetGW.cpp
-void __stdcall SaveAndUnload(struct D2BNetGatewayAccessStr * pGatewayAccess);
-char * __stdcall Name(struct D2BNetGatewayAccessStr * pGatewayAccess, int nIndex);
-char * __stdcall Realm(struct D2BNetGatewayAccessStr * pGatewayAccess, int32_t nIndex);
-void __stdcall SetCurGateway(struct D2BNetGatewayAccessStr * pGatewayAccess, int32_t nGatewayIdx);
-// BNGatewayAccess::Load — Battle.net gateway-list loader. Asserts (ERROR_Halt, line 0x6c) when the registry gateway list isn't a 3n+1 entry count (missing/contended registry in a shared wineprefix).
-void __stdcall Load(struct D2BNetGatewayAccessStr * pGatewayAccess);
-// Module-private: no other module references these
-#if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Bnclient)
-// Registers: pGatewayAccess in ECX (__thiscall) is passed by the callers but not read.
-int32_t __fastcall GetSystemTimeZone(struct D2BNetGatewayAccessStr * pGatewayAccess, int);
-char * __fastcall Nth(struct D2BNetGatewayAccessStr * pThis, int, int nIndex);
-char * __stdcall DNS(struct D2BNetGatewayAccessStr * pGatewayAccess, int nIndex);
-int32_t __stdcall GMT(struct D2BNetGatewayAccessStr * pGatewayAccess, int nIndex);
-// GetGatewayList(this=ECX, szValueName on stack) __thiscall, ret 4. Reads the gateway
-// REG_MULTI_SZ via Storm SSTR_RegistryReadValueEx(key="Configuration", value=szValueName)
-// into this+0x10 (pGatewayData), this+0x14 (size), this+0x18 (version=strtoul of 1st string).
-// Two clients sharing one wineprefix contend on HKCU user.reg -> the 2nd reads EMPTY ->
-// Load falls to UpdateGatewaysFromIni -> assert (see 0x518850).
-// An "Override.." value name sets bIsOverride=1 @0x51827f.
-// @sourcefile .\BNetGW.cpp
-void __fastcall GetGatewayList(struct D2BNetGatewayAccessStr * pThis, int, char * szText);
-void __fastcall GetBattlenetGatewayList(struct D2BNetGatewayAccessStr * nGatewayAccess);
-void __fastcall GetBattlenetRealmsList(struct D2BNetGatewayAccessStr * nGatewayAccess);
-void __fastcall WriteDefaultGatewayList(char * szText);
-// Registers: pGatewayAccess in ECX (__thiscall) is passed by the callers but not read.
-char * __fastcall SkipToEOL(struct D2BNetGatewayAccessStr * pGatewayAccess, int, char * szText1, char * szText2);
-// Registers: pGatewayAccess in ECX (__thiscall) is passed by the callers but not read.
-char * __fastcall SkipEOL(struct D2BNetGatewayAccessStr * pGatewayAccess, int, char * szText1, char * szText2);
-char * __fastcall FindSection(struct D2BNetGatewayAccessStr * pThis, int, char * szText1, char * szText2);
-// Registers: pGatewayAccess in ECX (__thiscall) is passed by the callers but not read.
-char * __fastcall FindKey(struct D2BNetGatewayAccessStr * pGatewayAccess, int, char * szText1, char * szText2);
-void __fastcall PickClosestZone(struct D2BNetGatewayAccessStr * pThis, int, int32_t nGmtMinutes);
-// UpdateGatewaysFromIni(this, szIni) __stdcall (both args on stack: [ebp+8]=this,
-// [ebp+0xc]=szIni), ret 8. Parses a gateway ini (default via WriteDefaultGatewayList, or
-// server-pushed via ProcessFile) and writes the registry/struct. Asserts
-// (FindSection @0x5183f0 -> NULL -> BNetGW.cpp:0x277 at call site 0x5188a7 -> 0xc0000005)
-// on a bad/empty buffer — the crash the 2nd shared-wineprefix client hits via the BNFTP path.
-// @sourcefile .\BNetGW.cpp
-void __stdcall UpdateGatewaysFromIni(struct D2BNetGatewayAccessStr * pClientSideData, char * szText);
-#endif // D2_MODULE_Bnclient
-// 1 internal function (defined in .cpp)
-
-}} // namespace Bnclient::BNGatewayAccess
