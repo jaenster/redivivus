@@ -146,7 +146,7 @@ static __attribute__((noinline)) int __stdcall ParseBinField(short * pOutMapping
         D2BinFieldHashNodeStrc* pNode = pNextFreeNode++;
         char* szFieldName = pField->szName;
         uint32_t nHash = HashFieldName(szFieldName);
-        uint32_t nBucket = ((nHash >> 8 ^ nHash) >> 0x10 ^ nHash >> 8 ^ nHash) & 0xff;
+        uint32_t nBucket = HashBucket(nHash);
         pNode->nHash = nHash;
         pNode->pField = pField;
         pNode->pNext = aHashBuckets[nBucket];
@@ -158,7 +158,7 @@ static __attribute__((noinline)) int __stdcall ParseBinField(short * pOutMapping
     char* szColumnName = pBinFieldExcel->pD2Archive;
     for (uint32_t nColumnIndex = 0; nColumnIndex < pBinFieldExcel->nColumnCount; nColumnIndex++) {
       uint32_t nHash = HashFieldName(szColumnName);
-      uint32_t nBucket = (((nHash >> 8 ^ nHash) >> 8 ^ nHash) >> 8 ^ nHash) & 0xff;
+      uint32_t nBucket = HashBucket(nHash);
       // codegen-chosen: the match written in the search loop with a goto past the miss, as the original lays it out
       for (D2BinFieldHashNodeStrc* pNode = aHashBuckets[nBucket]; pNode; pNode = pNode->pNext) {
         if (pNode->nHash == nHash && !Storm::Source::SSTR::SStrCmpI(szColumnName, pNode->pField->szName, 0x7fffffff)) {
@@ -1083,7 +1083,5 @@ int FOG_GetStringFromLinkIndex(D2ExcelLinkerStrc* pLinker, int nIndex, char* szC
     return bResult;
 }
 #endif
-
-static void * keep_006bce00 = (0 ? (HashBucket(*(uint32_t *)0), (void *)0) : (void *)0);
 
 } // namespace Fog::Src::Excel
