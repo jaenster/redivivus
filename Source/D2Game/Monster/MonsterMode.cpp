@@ -1715,4 +1715,12 @@ void __fastcall AiClearSwitchAiTargetParamsCallback(::SGAMEDATA * pGame, D2UnitS
     D2Game::Monster::MonsterAI::AiClearSwitchAiTargetParams(pUnit);
 }
 
+// 1.14d mac: 001dbd76
+void __fastcall BarbFindItemSkill(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pAttacker, uint32_t dwParam) {
+    D2ModeChangeStrc sModeChange;
+    sModeChange.pTargetUnit = pAttacker;
+    sModeChange.pUnit = pUnit;
+    D2Game::Monster::MonsterMode::ItemDecideDrops(pGame, pUnit, 1, &sModeChange);
+}
+
 } // namespace D2Game::GAME::Event::Dispatch::Monster

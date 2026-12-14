@@ -137,14 +137,6 @@ D2_INLINE void __fastcall DefaultCallback(::SGAMEDATA * pGame, D2UnitStrc * pUni
     }
 }
 
-// 1.14d mac: 001dbd76
-void __fastcall BarbFindItemSkill(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pAttacker, uint32_t dwParam) {
-    D2ModeChangeStrc sModeChange;
-    sModeChange.pTargetUnit = pAttacker;
-    sModeChange.pUnit = pUnit;
-    D2Game::Monster::MonsterMode::ItemDecideDrops(pGame, pUnit, 1, &sModeChange);
-}
-
 // END-OF-FRAME AI DISPATCHER:
 // Called from movement mode processors (walk/run/skill cast)
 // Special cases for bosses: Baal(0x76,0xe6,0xe7), Diablo(0x6e), Duriel(0xf7), Mephisto(0x88), Baal2(0x193)
