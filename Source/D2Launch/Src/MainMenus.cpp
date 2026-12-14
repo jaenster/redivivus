@@ -4619,7 +4619,7 @@ void __stdcall ResetFecharPalette() {
 }
 
 // 1.14d mac: 002c42a3
-D2ControlStrc * __fastcall FormsCreateAnyFormFromList(int32_t nFormIndex) {
+inline D2ControlStrc * __fastcall FormsCreateAnyFormFromList(int32_t nFormIndex) {
     if (FORMS_nListCount >= 0x40) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x610);
       exit(-1);
@@ -8024,18 +8024,6 @@ BOOL __stdcall UIMenuAndOneMorePleaseWait(D2ControlMsg * pControlMsg) {
     return nTosResult;
 }
 #else
-// FormsCreateAnyFormFromList as the original expands it in place (forced: VC8 does not inline a callee that halts).
-static D2_FORCEINLINE D2ControlStrc * FORMS_CreateAnyFormFromListInline(int32_t nFormIndex) {
-    if (FORMS_nListCount >= 0x40) {
-      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x610);
-      exit(-1);
-    }
-
-    D2ControlStrc* pForm = D2Win::Src::D2WinMain::FormsCreateAnyForm(gaPredefinedForms + nFormIndex);
-    FORMS_pList[FORMS_nListCount] = pForm;
-    FORMS_nListCount++;
-    return pForm;
-}
 
 // BNet login flow continuation. Checks gbPasswordChangeInProgress flag to determine if showing password change or normal login. Creates UI forms, validates credentials, dispatches to launcher subsystem.
 BOOL __stdcall UIMenuAndOneMorePleaseWait(D2ControlMsg * pControlMsg) {
@@ -8075,15 +8063,15 @@ BOOL __stdcall UIMenuAndOneMorePleaseWait(D2ControlMsg * pControlMsg) {
       FORMS_nListCount = 0;
       ::D2WinTextBox* pTextForm;
       if (gnIsFecharPalette) {
-        pBgForm = FORMS_CreateAnyFormFromListInline(0xf7);
+        pBgForm = FormsCreateAnyFormFromList(0xf7);
         D2Win::Src::D2WinMain::FormsSetGlobalFormImage(pBgForm, 1);
-        pMidForm = FORMS_CreateAnyFormFromListInline(0xf8);
-        pTextForm = (::D2WinTextBox*)FORMS_CreateAnyFormFromListInline(0xf9);
+        pMidForm = FormsCreateAnyFormFromList(0xf8);
+        pTextForm = (::D2WinTextBox*)FormsCreateAnyFormFromList(0xf9);
       } else {
-        pBgForm = FORMS_CreateAnyFormFromListInline(0xde);
+        pBgForm = FormsCreateAnyFormFromList(0xde);
         D2Win::Src::D2WinMain::FormsSetGlobalFormImage(pBgForm, 1);
-        pMidForm = FORMS_CreateAnyFormFromListInline(0xe1);
-        pTextForm = (::D2WinTextBox*)FORMS_CreateAnyFormFromListInline(0xe0);
+        pMidForm = FormsCreateAnyFormFromList(0xe1);
+        pTextForm = (::D2WinTextBox*)FormsCreateAnyFormFromList(0xe0);
       }
 
       D2Win::Src::D2WinMain::SetUnsetFlag0x08(pBgForm, 1);
