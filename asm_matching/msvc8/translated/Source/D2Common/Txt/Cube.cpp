@@ -767,7 +767,6 @@ static void PadItemCodeString(char * szText1, char * szText2) {
     szText2[3] = cChar;
 }
 
-static void * keep_00668560 = (0 ? (StripQuotesInline(*(char * *)0), (void *)0) : (void *)0);
 static void * keep_006bcd50 = (0 ? (PadItemCodeString(*(char * *)0, *(char * *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Common::Txt::Cube
