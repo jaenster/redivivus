@@ -2245,14 +2245,6 @@ void __fastcall WriteBooleanToBitBuffer(void * pThis, int, int32_t nBoolValue) {
 }
 
 // The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_9(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlags >> 9 & 1;
-}
-
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
 static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_10(D2UnitStrc * p) {
     if (!p) {
         return 0;
@@ -2363,7 +2355,7 @@ void __fastcall SendAddMonster(D2ClientStrc * pClient, D2UnitStrc * pUnit) {
       Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, 0, 1);
     }
 
-    if (!Monsters::CheckMonUModList(pUnit) && !FlagBit_D2UnitStrc_eUnitFlags_9(pUnit)) {
+    if (!Monsters::CheckMonUModList(pUnit) && !D2Common::Units::CheckFlags(pUnit, UNITFLAG_ISMERC)) {
       Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, 0, 1);
     } else {
       Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, 1, 1);
