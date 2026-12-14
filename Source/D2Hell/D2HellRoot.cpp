@@ -3501,6 +3501,17 @@ static uint8_t gaCharTypeFlags[256] = {
     '\x00'
 }; D2_STATIC_GUARD(gaCharTypeFlags, "D2Hell::gaCharTypeFlags");
 
+// The 1.14d image has ten text and path helpers after StringLength, from 006c9a46 to 006c9b6a. No code
+// calls them. Their names describe what they do.
+int __fastcall StringEqual(const char * szLeft, const char * szRight) {
+    while (*szLeft && *szRight && *szLeft == *szRight) {
+      ++szLeft;
+      ++szRight;
+    }
+
+    return *szLeft == *szRight;
+}
+
 uint32_t __fastcall FogParseFieldValue(char * szText, char * * ppszCursor, int * pnOut) {
     if (!(gaCharTypeFlags[*szText] & 2)) {
       *ppszCursor = szText;
