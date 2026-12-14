@@ -262,6 +262,43 @@
       ]
     },
     {
+      "name": "FreeClientMemory",
+      "address": "0040b3c0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0040b3c0"
+        }
+      ],
+      "namespace": "Fog::Memory",
+      "calledFunctions": [
+        "FreeClientMemory",
+        "Free"
+      ],
+      "usedTypes": [
+        "int32_t"
+      ],
+      "dh": "84bb7d3c",
+      "paramStorage": [
+        [
+          "pMemoryToFree",
+          "ECX:4"
+        ],
+        [
+          "szFile",
+          "EDX:4"
+        ],
+        [
+          "nLine",
+          "Stack[0x4]:4"
+        ],
+        [
+          "nNull",
+          "Stack[0x8]:4"
+        ]
+      ]
+    },
+    {
       "name": "ThreadingDeleteCriticalSectionThunk",
       "address": "0040eb60",
       "lines": [
