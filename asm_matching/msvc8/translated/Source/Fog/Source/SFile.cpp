@@ -16,11 +16,6 @@ static double gdFogJulianDaysPerYear = 365.25; D2_STATIC_GUARD(gdFogJulianDaysPe
 static double gdFogJulianDaysPerMonth = 30.6001000000000; D2_STATIC_GUARD(gdFogJulianDaysPerMonth, "gdFogJulianDaysPerMonth");
 namespace Fog { namespace Source { namespace SFile {
 
-// 1.14d mac: 002ef516
-void __fastcall ErrorManagerFCloseFile(D2MPQFileStrc * pMPQFile) {
-    Storm::Source::SFile::SFileCloseFile(pMPQFile);
-}
-
 // NOTE: Register params: pFileHandle (ECX): D2MPQFileStrc *, pOutputBuffer (EDX): void *
 // 1.14d mac: 002ef51f
 int __fastcall ErrorManagerFReadFile(D2MPQFileStrc * pFileHandle, void * pOutputBuffer, uint32_t nBytesToRead, uint32_t * pBytesRead, LPOVERLAPPED lpOverlapped, D2StormAsyncCompletionStrc * pCompletion, int dwReadFlags) {

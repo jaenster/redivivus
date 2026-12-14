@@ -123,6 +123,31 @@
       ]
     },
     {
+      "name": "ErrorManagerFCloseFile",
+      "address": "004068f0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004068f0"
+        }
+      ],
+      "namespace": "Fog::Source::SFile",
+      "calledFunctions": [
+        "ErrorManagerFCloseFile",
+        "SFileCloseFile"
+      ],
+      "usedTypes": [
+        "D2MPQFileStrc"
+      ],
+      "dh": "27952375",
+      "paramStorage": [
+        [
+          "pMPQFile",
+          "ECX:4"
+        ]
+      ]
+    },
+    {
       "name": "GetUseDirectCommand",
       "address": "00406d20",
       "lines": [

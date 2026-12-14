@@ -110,6 +110,11 @@ int32_t __fastcall SFileOpenFileThunk(char * szFilename, D2MPQFileStrc * * ppFil
     return nResult;
 }
 
+// 1.14d mac: 002ef516
+void __fastcall ErrorManagerFCloseFile(D2MPQFileStrc * pMPQFile) {
+    Storm::Source::SFile::SFileCloseFile(pMPQFile);
+}
+
 // 1.14d mac: 002ef8fd
 BOOL __stdcall GetUseDirectCommand() {
     return D2Ini_bUseDirect;
