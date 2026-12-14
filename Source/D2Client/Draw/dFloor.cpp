@@ -577,6 +577,4 @@ void __fastcall DRoofDraw(D2GameViewStrc * pGameView) {
     }
 }
 
-static void * keep_004ddec0 = (0 ? (SetFloorLightGridFullBright(*(D2GfxLightExStrc * *)0), (void *)0) : (void *)0);
-
 } // namespace D2Client::GAME::Draw
