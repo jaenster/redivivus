@@ -322,7 +322,7 @@ set(D2_MODULE_D2Launch_UNIT_ORDER "original-address")
 set(D2_MODULE_D2Launch_UNITS
     Source/D2Launch/Src/MainMenus.cpp  # 0042e5d0, 10 runs
     Source/D2Launch/D2LaunchRoot.cpp  # 0042f7a0, 7 runs
-    Source/D2Launch/Src/CharSel.cpp  # 00437a20, 3 runs
+    Source/D2Launch/Src/CharSel.cpp  # 004379c0, 3 runs
     Source/D2Launch/Launcher.cpp  # 0043b490, 2 runs
 )
 

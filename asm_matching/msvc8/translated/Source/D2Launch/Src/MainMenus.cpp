@@ -9574,12 +9574,6 @@ BOOL __stdcall OnSubmitResetPassword(D2ControlStrc * pControl) {
     return 1;
 }
 
-// Returns dwFlags & 0x20.
-// Provenance: asm 004379d0..004379d5; unreferenced in 1.14d.
-uint32_t __fastcall TestFlag0x20(uint32_t dwFlags) {
-    return dwFlags & 0x20;
-}
-
 // Returns (dwFlags >> 8) & 0x1f.
 // Provenance: asm 004379e0..004379e8; unreferenced in 1.14d.
 uint32_t __fastcall GetFlagBits8To12(uint32_t dwFlags) {

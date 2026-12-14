@@ -95,6 +95,16 @@ uint32_t gnCharSelCreateNewButtonClickCount = 0; D2_GLOBAL_GUARD(gnCharSelCreate
 D2RealmCharListCacheEntryStrc * gpRealmCharListCache = 0; D2_GLOBAL_GUARD(gpRealmCharListCache, "gpRealmCharListCache");
 static uint16_t pBetaRealmNames[7][256] = {0}; D2_STATIC_GUARD(pBetaRealmNames, "pBetaRealmNames");
 
+namespace D2Launch { namespace MainMenus {
+
+// Returns dwFlags & 0x20.
+// Provenance: asm 004379d0..004379d5; unreferenced in 1.14d.
+uint32_t __fastcall TestFlag0x20(uint32_t dwFlags) {
+    return dwFlags & 0x20;
+}
+
+}} // namespace D2Launch::MainMenus
+
 namespace D2Launch { namespace CharSel {
 
 // Returns GetRealmName(nIndex) when nIndex < GetRealmCount(), else NULL.
