@@ -2173,6 +2173,4 @@ D2UiPartyStrc * __fastcall FindUiParty(int32_t nRosterGUID) {
     return pUiPartyNode;
 }
 
-static void * keep_00498c10 = (0 ? (CmdUseBeltSlot(*(int *)0), (void *)0) : (void *)0);
-
 } // namespace D2Client::UI::Panel
