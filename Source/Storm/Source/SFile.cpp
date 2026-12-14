@@ -3993,7 +3993,7 @@ D2StormAudioStreamRec * __thiscall AudioStreamListDeleteNode(StormLinkedListStrc
 
 // Drops one reference (nRefCount +0x4c) on pAudioStream (ESI); at zero runs SFILE_DestroyAudioStream and SMemFree.
 // No call, jump or stored pointer reaches it in 1.14d (rel32 and pointer-byte scans of the image are empty); body ends at the RET 0x419bf0 before INT3 padding.
-static void __stdcall ReleaseAudioStream(D2StormAudioStreamRec * pAudioStream) {
+static inline void __stdcall ReleaseAudioStream(D2StormAudioStreamRec * pAudioStream) {
     if (!pAudioStream) {
       return;
     }
@@ -4153,11 +4153,7 @@ BOOL __stdcall SFileDdaDestroy() {
 REQUEST::~REQUEST() {
     Storm::Source::SFile::ReleaseFileRecord(pFile);
 
-    AUDIOSTREAM* pStream = pParentStream;
-    if (pStream && !--pStream->nRefCount) {
-      pStream->~AUDIOSTREAM();
-      Storm::Source::SMem::SMemFree(pStream, "delete", -1, 0);
-    }
+    Storm::Source::SFile::ReleaseAudioStream((D2StormAudioStreamRec*)pParentStream);
 }
 
 namespace Storm::Source::SFile {
@@ -5341,7 +5337,6 @@ void StaticFiniGSFileStreamRecordList() {
     gSFileStreamRecordList.head.pNext = 0;
 }
 
-static void * keep_00419bd0 = (0 ? (ReleaseAudioStream(*(D2StormAudioStreamRec * *)0), (void *)0) : (void *)0);
 static void * keep_00415740 = (0 ? (AddRefFileRecord(*(D2MPQFileStrc * *)0), (void *)0) : (void *)0);
 static void * keep_00415750 = (0 ? (AddRefAudioStream(*(D2StormAudioStreamRec * *)0), (void *)0) : (void *)0);
 static void * keep_00417ee0 = (0 ? (Unknown7(*(uint32_t * *)0), (void *)0) : (void *)0);
