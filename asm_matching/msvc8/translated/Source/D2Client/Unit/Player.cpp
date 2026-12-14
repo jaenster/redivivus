@@ -2344,6 +2344,4 @@ void __fastcall UnitProcessPlayerModeSimulation(D2UnitStrc * pUnit) {
 }
 
 
-static void * keep_00460ff0 = (0 ? (FreeUnitLightMap(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
-
 }}} // namespace D2Client::UNIT::Player
