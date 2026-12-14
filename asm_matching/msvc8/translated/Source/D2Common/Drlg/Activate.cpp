@@ -192,7 +192,7 @@ static inline void __stdcall DrlgRoomExSetPriority1(D2RoomExStrc * pRoom) {
 }
 
 // Sets RoomEx activation priority to 3 (lowest). Wrapper for sDrlgRoomExMoveToActivationList(pRoomEx, 3).
-static D2RoomExStrc * __stdcall DrlgRoomExSetPriority3(D2RoomExStrc * pRoomExStrc) {
+static inline D2RoomExStrc * __stdcall DrlgRoomExSetPriority3(D2RoomExStrc * pRoomExStrc) {
     D2RoomExStrc* pResult = sDrlgRoomExMoveToActivationList(pRoomExStrc, 3);
     return pResult;
 }
@@ -231,7 +231,7 @@ void __fastcall DrlgRoomExInitTileDataAndPresets(D2RoomExStrc * pRoomEx) {
       return;
     }
 
-    sDrlgRoomExMoveToActivationList(pRoomEx, 3);
+    DrlgRoomExSetPriority3(pRoomEx);
 }
 
 static inline BOOL DRLGROOMEX_HasActivationRefInline(D2RoomExStrc * pRoomEx, int nPriority) {
@@ -659,7 +659,6 @@ static void __stdcall sDrlgRoomSetArreatSummitColors(D2DrlgEnvironmentStrc * pAm
 
 namespace D2Common { namespace DUNGEON { namespace Dungeon {
 
-static void * keep_0061b2b0 = (0 ? (DrlgRoomExSetPriority3(*(D2RoomExStrc * *)0), (void *)0) : (void *)0);
 static void * keep_0061ba10 = (0 ? (LevelIsNotTownAndNotArreatSummit(*(eD2LevelId *)0), (void *)0) : (void *)0);
 static void * keep_0061baf0 = (0 ? (sDrlgRoomExDemoteAndActivate(*(D2RoomExStrc * *)0), (void *)0) : (void *)0);
 static void * keep_0061bb60 = (0 ? (sDrlgRoomSetArreatSummitColors(*(D2DrlgEnvironmentStrc * *)0, *(eD2LevelId *)0), (void *)0) : (void *)0);
