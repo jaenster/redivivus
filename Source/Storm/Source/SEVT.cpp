@@ -162,10 +162,11 @@ void __fastcall LinkedListUnlinkSelf4(StormLinkStrc * pNode) {
 }
 
 // Calculates the next power of 2 greater than or equal to a given value passed in ECX. Used for sizing hash tables and event handler arrays. Returns the smallest power of 2 that can contain the input value times 2 plus 2.
-uint32_t __fastcall NextPowerOf2(uint32_t nValue) {
+// SEvtRegisterHandler expands it; 00426160 is the out-of-line copy, unreferenced in 1.14d.
+inline uint32_t __fastcall NextPowerOf2(uint32_t nValue) {
     uint32_t nPowerOf2 = 1;
-    while (nPowerOf2 <= nValue * 2 + 2) {
-      nPowerOf2 *= 2;
+    while (nPowerOf2 <= (nValue + 1) << 1) {
+      nPowerOf2 <<= 1;
     }
 
     return nPowerOf2;
@@ -294,16 +295,6 @@ BOOL __stdcall SEvtPushState(uint32_t nEventId, uintptr_t nSubId) {
     return bSuccess;
 }
 
-// The smallest power of two above twice the current count plus one.
-static inline uint32_t SEVT_ComputeNewTableSize(uint32_t nCurrent) {
-    uint32_t nNewSize = 1;
-    while (nNewSize <= (nCurrent + 1) << 1) {
-      nNewSize <<= 1;
-    }
-
-    return nNewSize;
-}
-
 // Registers an event handler: allocates a handler node keyed by dwKey and links it into the handler table for (dwEventId, dwSubId); pfnHandler must be non-NULL and dwReserved zero. SEvtDispatch matches its key argument against the stored key.
 // Storm export SEvtRegisterHandler (export name list and Mac PPC 1.10b traceback).
 int __stdcall SEvtRegisterHandler(uint32_t dwEventId, uintptr_t dwSubId, uint32_t dwKey, int dwReserved, pfnSEvtHandler pfnHandler) {
@@ -319,7 +310,7 @@ int __stdcall SEvtRegisterHandler(uint32_t dwEventId, uintptr_t dwSubId, uint32_
     if (!pEvent) {
       // Grow the type hash table when it is half full.
       if (gnSevtRegisteredEventCount >= gaEventRegistryHead >> 1) {
-        uint32_t nNewSize = SEVT_ComputeNewTableSize(gnSevtRegisteredEventCount);
+        uint32_t nNewSize = NextPowerOf2(gnSevtRegisteredEventCount);
         D2SevtTypeEntryStrc** pNewBuckets = (D2SevtTypeEntryStrc**)SMem::SMemAlloc(nNewSize * sizeof(D2SevtTypeEntryStrc*), ".\\SOURCE\\SEVT.CPP", 0x143, 8);
         if (gpEventHashBuckets && gaEventRegistryHead) {
           for (uint32_t nBucket = 0; nBucket < gaEventRegistryHead; ++nBucket) {
