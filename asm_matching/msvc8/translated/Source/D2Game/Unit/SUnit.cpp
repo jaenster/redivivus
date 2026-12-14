@@ -2572,6 +2572,5 @@ void StaticInitGnSeedCounter() {
     gnSeedCounter = GetTickCount();
 }
 
-static void * keep_00552f30 = (0 ? (sGetHashTableSlot(*(eD2UnitType *)0, *(::SGAMEDATA * *)0, *(uint32_t *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Game::UNIT::SUnit
