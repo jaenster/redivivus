@@ -562,10 +562,12 @@ static inline uint32_t __stdcall CheckUnderMouseSkill(D2UnderMouseStrc * pUnderM
     return sCheckSkillUsability(&pUnderMouse->pSkill, pnUsabilityCode, pUnderMouse->pPlayer);
 }
 
+#ifdef REDIVIVUS_DEV
 // Extern entry for hand-written callers: sCheckSkillUsability itself keeps its unit's linkage.
 uint32_t __stdcall PLAYER_CheckSkillUsability_Extern(int * pnUsabilityCode, D2UnitStrc * pUnit, D2SkillStrc * * ppSkill) {
     return ::D2Client::UNIT::Player::sCheckSkillUsability(ppSkill, pnUsabilityCode, pUnit);
 }
+#endif
 
 // @sourcefile .\UNIT\Player.cpp
 // 1.14d mac: 001220e4
