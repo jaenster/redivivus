@@ -110,7 +110,7 @@ static uint32_t __stdcall sDamageRollElementalDamageWithBonus(eD2UnitStat eUnitS
 }
 
 // Takes nDamage off pUnit's hitpoints; anything below one point (256) leaves it at zero.
-static D2_FORCEINLINE void DamageApplyLifeDamage(D2UnitStrc * pUnit, int32_t nDamage) {
+static inline void DamageApplyLifeDamage(D2UnitStrc * pUnit, int32_t nDamage) {
     if (nDamage > 0) {
       int32_t nHitpoints = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_hitpoints, 0) - nDamage;
       if (nHitpoints < 0x100) {
@@ -661,7 +661,7 @@ static void __stdcall sDamageApplyMonsterTypeBonusDamage(D2UnitStrc * pUnit, D2D
 }
 
 // Lowers pTarget's armor class by pUnit's item_damagetargetac, never below zero.
-static D2_FORCEINLINE void DamageApplyTargetArmorClassReduction(D2UnitStrc * pUnit, D2UnitStrc * pTarget) {
+static inline void DamageApplyTargetArmorClassReduction(D2UnitStrc * pUnit, D2UnitStrc * pTarget) {
     int32_t nTargetAcReduction = D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pUnit, UNITSTAT_item_damagetargetac, 0);
     if (nTargetAcReduction) {
       int32_t nArmorClass = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, UNITSTAT_armorclass, 0) + nTargetAcReduction;
