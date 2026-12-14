@@ -553,6 +553,7 @@ set(D2_MODULE_Bnclient_UNITS
     Source/Bnclient/Cache.cpp  # 00518de0, 3 runs
     Source/Bnclient/BnSend.cpp  # 0051a490, 5 runs
     Source/Bnclient/BNNews.cpp  # 0051d260, 1 run
+    Source/Bnclient/CDKey.cpp  # 0051dc70, 1 run
     Source/Bnclient/BnDownload.cpp  # 0051e440, 3 runs
     Source/Bnclient/net_sid.cpp  # 005205f0, 4 runs
     Source/Bnclient/grid.cpp  # 00522c30, 1 run

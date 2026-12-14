@@ -138,7 +138,8 @@
 1	Redivivus/x64/d2_smack.cpp
 2	Redivivus/x64/test/x64deps_test.cpp
 3	Source/Bnclient/BNNews.cpp
-7	Source/Bnclient/BnSend.cpp
+6	Source/Bnclient/BnSend.cpp
+1	Source/Bnclient/CDKey.cpp
 3	Source/Bnclient/Idea.cpp
 3	Source/Bnclient/SRP/SRP.cpp
 1	Source/Bnclient/XSha1.cpp
