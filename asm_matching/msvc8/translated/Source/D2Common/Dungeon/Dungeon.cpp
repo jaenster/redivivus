@@ -1117,21 +1117,13 @@ BOOL __fastcall DrlgRoomHasUniqueClient(D2RoomStrc * pRoom1, D2RoomStrc * pRoom2
     return 0;
 }
 
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_22(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlags >> 22 & 1;
-}
-
 // @sourcefile .\DUNGEON\Dungeon.cpp
 // 1.14d mac: 00164d8a
 void __fastcall FreeRoom(D2PoolManagerStrc * pMemory, D2RoomStrc * pRoom) {
     D2UnitStrc* pUnit = pRoom->pUnitList;
     while (pUnit) {
       uint32_t nFlags = pUnit->eUnitFlags;
-      if (!FlagBit_D2UnitStrc_eUnitFlags_22(pUnit)) {
+      if (!Units::CheckFlags(pUnit, UNITFLAG_ISCLIENTUNIT)) {
         pUnit->eUnitFlagsEx |= 0x20;
       }
 
