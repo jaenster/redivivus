@@ -1074,7 +1074,7 @@ void __stdcall ToggleMusicOptions(D2UIMouseMsgStrc * pMsg) {
     pMsg->dwResult = 0;
 }
 
-static BOOL __fastcall IsPointInControl(POINT * pPoint, D2ControlStrc * pControl) {
+static inline BOOL __fastcall IsPointInControl(POINT * pPoint, D2ControlStrc * pControl) {
     if (pControl->fpHitTest) {
       return pControl->fpHitTest(pControl);
     }
@@ -1492,15 +1492,7 @@ void __stdcall InputFormMouseHandler(D2UIMouseMsgStrc * pMsg) {
       case 0x204:
         gbMouseButtonDown = 1;
       for (; pControl; pControl = pControl->pNext) {
-        BOOL bHit;
-        if (pControl->fpHitTest) {
-          bHit = pControl->fpHitTest(pControl);
-        } else {
-          int nLeft = pControl->dwPosX;
-          int nBottom = pControl->dwPosY;
-          bHit = gptMouse.x >= nLeft && gptMouse.y >= nBottom - pControl->dwSizeY && gptMouse.x < pControl->dwSizeX + nLeft && gptMouse.y < nBottom;
-        }
-        if (bHit) {
+        if (IsPointInControl(&gptMouse, pControl)) {
           pMsg->hWnd = (HWND)pControl;
           if (pControl->fpPush) {
             D2WinButton::gnFormControlCount++;
@@ -1536,8 +1528,6 @@ void __stdcall InputFormMouseHandler(D2UIMouseMsgStrc * pMsg) {
 
     Storm::SMsgBreakHandlerChain(pMsg);
 }
-
-static void * keep_004fa1b0 = (0 ? (IsPointInControl(*(POINT * *)0, *(D2ControlStrc * *)0), (void *)0) : (void *)0);
 
 #if !defined(_WIN32) && D2_OS_MAC
 // Called by HandleActivation on the Mac when the application is activated or deactivated.
