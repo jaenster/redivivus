@@ -42,8 +42,14 @@ struct PacketOut {
     std::vector<uint8_t> aBytes;
 };
 
+// Both take the clock capture over while they record or serve it, and give it back in End,
+// EndFrame and their destructors, so a case that fails halfway leaves no hook installed.
 class Recorder {
 public:
+    Recorder() = default;
+    Recorder(const Recorder &) = delete;
+    Recorder & operator=(const Recorder &) = delete;
+    ~Recorder();
     // Writes the header.
     bool Open(const std::string & sPath, const std::vector<std::pair<std::string, std::string>> & aConfig);
     // The frame-zero snapshot of pGame and the shared globals' values; starts logging the clock.
@@ -63,9 +69,12 @@ public:
     const Snapshot & Last() const { return m_tPrev; }
 
 private:
+    void StopClock();
+
     LogWriter m_tLog;
     Snapshot m_tPrev;
     uint32_t m_nFrames = 0;
+    bool m_bClock = false;
 };
 
 struct FrameInputs {
@@ -86,6 +95,10 @@ struct FrameResult {
 
 class Player {
 public:
+    Player() = default;
+    Player(const Player &) = delete;
+    Player & operator=(const Player &) = delete;
+    ~Player();
     bool Open(const std::string & sPath, std::string * psError);
     const LogHeader & Header() const { return m_tHeader; }
     uint32_t RecordedFrameZeroGameFrame() const { return m_nFrameZeroGameFrame; }
@@ -105,7 +118,10 @@ public:
     CompareOptions tOptions;
 
 private:
+    void StopClock();
+
     LogHeader m_tHeader;
+    bool m_bClock = false;
     std::vector<LogRecord> m_aRecords;
     size_t m_nAt = 0;
     std::vector<Object> m_aObjects;

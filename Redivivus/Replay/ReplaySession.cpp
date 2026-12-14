@@ -84,6 +84,7 @@ void Recorder::FrameZero(const void * pGame, uint32_t nGameFrame, const std::vec
         b.Raw(a.data(), a.size());
     }
     m_tLog.Write(Tag::FrameZero, b);
+    m_bClock = true;
     Clock::StartRecording([this](uint32_t nClock, uint64_t nValue) {
         Bytes c;
         c.U8((uint8_t)nClock);
@@ -162,12 +163,34 @@ void Recorder::EndFrame(const void * pGame, uint32_t nGameFrame) {
     m_nFrames++;
 }
 
+Recorder::~Recorder() {
+    End();
+}
+
+void Recorder::StopClock() {
+    if (m_bClock) {
+        Clock::Stop();
+        m_bClock = false;
+    }
+}
+
 void Recorder::End() {
-    Clock::Stop();
+    StopClock();
     m_tLog.Close();
 }
 
 // ---------- Player ----------
+
+Player::~Player() {
+    StopClock();
+}
+
+void Player::StopClock() {
+    if (m_bClock) {
+        Clock::Stop();
+        m_bClock = false;
+    }
+}
 
 std::string FrameResult::Report(uint32_t nMax) const {
     std::string s = FormatReport(tState, nGameFrame, nMax) + sPacketReport;
@@ -286,6 +309,7 @@ bool Player::NextFrame(FrameInputs * pInputs) {
         case Tag::Delta:
             m_pDelta = &rec;
             m_nAt++;
+            m_bClock = true;
             Clock::StartServing(&m_aClock, &m_nClockMismatches);
             return bTick;
         default:
@@ -296,7 +320,7 @@ bool Player::NextFrame(FrameInputs * pInputs) {
 }
 
 FrameResult Player::EndFrame(const void * pGame, const std::vector<PacketOut> & aOutgoing, bool bResync) {
-    Clock::Stop();
+    StopClock();
     FrameResult res;
     res.nGameFrame = m_nFrame;
     res.nClockMismatches = m_nClockMismatches;
