@@ -1035,7 +1035,6 @@
         "GetActNoFromLevelNumber",
         "GetPlayerData",
         "GetQuestLogDisplayState",
-        "SendQuestUpdateToPlayerHaltTail",
         "GetDenMonstersLeftToKillCount",
         "GetRemainingPrisonersCount",
         "SendQuestState"
@@ -1067,30 +1066,6 @@
         [
           "nInternalQuestNo",
           "Stack[0x4]:4"
-        ]
-      ]
-    },
-    {
-      "name": "SendQuestUpdateToPlayerHaltTail",
-      "address": "005441af",
-      "lines": [
-        {
-          "line": 1,
-          "address": "005441af"
-        }
-      ],
-      "namespace": "D2Game::Quests::QUESTS",
-      "calledFunctions": [
-        "SendQuestUpdateToPlayerHaltTail",
-        "GetInstructionPointer",
-        "UnrecoverableInternalErrorHalt",
-        "exit"
-      ],
-      "dh": "086df2c6",
-      "paramStorage": [
-        [
-          "nLine",
-          "Stack[0x0]:4"
         ]
       ]
     },
