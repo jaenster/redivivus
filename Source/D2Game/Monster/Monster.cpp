@@ -238,13 +238,13 @@ void __fastcall RescheduleThink(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     if (eMonAnimMode == eD2MonsterAnimMode_ns::Neutral) {
       GAME::Event::RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, 0);
       GAME::Event::SetEvent(pGame, pUnit, 2, pGame->dwGameFrame + 2, 0, 0);
-    } else {
-      if (eMonAnimMode == eD2MonsterAnimMode_ns::Dead) {
-        return;
-      }
-      if (eMonAnimMode == Death) {
-        return;
-      }
+    }
+
+    if (eMonAnimMode == eD2MonsterAnimMode_ns::Dead) {
+      return;
+    }
+    if (eMonAnimMode == Death) {
+      return;
     }
 
     eD2MonsterClassId nMonBaseId = D2Common::DATATBLS::MonsterTbls::MonStatsGetBaseId(pUnit);
