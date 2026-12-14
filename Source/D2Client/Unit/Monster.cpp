@@ -1601,15 +1601,6 @@ static void sHandleBurrowTransition(D2UnitStrc * pUnit, int32_t nMsgType) {
     }
 }
 
-// The monstats.txt row for a class id, or null when the id is out of range.
-static inline D2MonStatsTxt * MONSTER_GetMonStatsTxt(int32_t nClassId) {
-    if (nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
-      return &D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nClassId];
-    }
-
-    return nullptr;
-}
-
 // The monstats2.txt row a class id's MonStatsEx column names, or null when either id is out of range.
 static inline D2MonStats2Txt * MONSTER_GetMonStats2Txt(int32_t nClassId) {
     if (nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
@@ -1665,7 +1656,7 @@ void __fastcall MonsterMessage(int32_t nMessageType, D2UnitStrc * pUnit, D2Serve
       MonUniqueDispatchModIdle(pUnit);
     }
 
-    if (!MONSTER_GetMonStatsTxt(UnitGetClass(pUnit))) {
+    if (!D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(UnitGetClass(pUnit))) {
       return;
     }
 
