@@ -6882,14 +6882,12 @@ void __fastcall CltDoFuncBaalTauntControl(D2UnitStrc * pUnit) {
     }
 
     int32_t nFrames = D2Common::Units::Missile::GetRemainingFrames(pUnit);
-    int32_t nCount = 0;
-    do {
+    int32_t nCount;
+    for (nCount = 0; nCount < 3; ++nCount) {
       if ((&pMissileTxt->CltSubMissile1)[nCount] < 0 || (&pMissileTxt->CltParam2)[nCount] <= 0) {
         break;
       }
-
-      ++nCount;
-    } while (nCount < 3);
+    }
 
     if (nCount <= 0) {
       ClientHitExplode(pUnit, nullptr, 0);
