@@ -41,6 +41,34 @@
       "dh": "c267d746"
     },
     {
+      "name": "Atomic64Store",
+      "address": "004107b0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004107b0"
+        }
+      ],
+      "namespace": "Fog::Src::LogManager",
+      "calledFunctions": [
+        "Atomic64Store"
+      ],
+      "usedTypes": [
+        "int64_t"
+      ],
+      "dh": "064cf94d",
+      "paramStorage": [
+        [
+          "pllTarget",
+          "ECX:4"
+        ],
+        [
+          "pllValue",
+          "EDX:4"
+        ]
+      ]
+    },
+    {
       "name": "InitHighResTimer",
       "address": "004109d0",
       "lines": [

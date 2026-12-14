@@ -18,6 +18,41 @@ void DeleteHighResTimerLock() {
     /* LPCRITICAL_SECTION lpCriticalSection for DeleteCriticalSection */ DeleteCriticalSection(&gHighResTimerCS);
 }
 
+#if !D2_OS_MAC
+// Atomic 64-bit store of *pllValue into *pllTarget: LOCK CMPXCHG8B retried until it succeeds, so the old value is never kept (ECX=target, EDX=value).
+// @renamed-from AtomicCompareExchange64 (asm 004107be JNZ loops back to the CMPXCHG8B)
+// codegen-chosen: naked hand-written asm on x86 MSVC, like Atomic64Load: InitHighResTimer and
+// GetHighResolutionTime keep every argument store only when the body is opaque to them
+#if defined(_MSC_VER) && defined(_M_IX86)
+__declspec(naked)
+#endif
+void __fastcall Atomic64Store(int64_t * pllTarget, int64_t * pllValue) {
+#if defined(_MSC_VER) && defined(_M_IX86)
+    // The original's assembly takes both arguments straight from ECX and EDX.
+    __asm {
+      push ebx
+      push edi
+      mov edi, ecx
+      mov ebx, [edx]
+      mov ecx, [edx + 4]
+      mov eax, [edi]
+      mov edx, [edi + 4]
+    retry:
+      lock cmpxchg8b qword ptr [edi]
+      jne retry
+      pop edi
+      pop ebx
+      ret
+    }
+#else
+    int64_t llNewValue = *pllValue;
+    int64_t llCurrent = *pllTarget;
+    while (!D2_AtomicCompareExchange(pllTarget, &llCurrent, llNewValue)) {
+    }
+#endif
+}
+#endif
+
 #if D2_OS_MAC
 // 1.14d mac: 002f7257
 // The Mac build keeps no atomic 64-bit timestamp: the start time and tick are two plain stores.
