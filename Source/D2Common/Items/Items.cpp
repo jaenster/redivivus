@@ -5573,11 +5573,6 @@ static D2_FORCEINLINE uint8_t ITEMS_GetEarLevelInline(D2UnitStrc * pUnit) {
     return 1;
 }
 
-static D2_FORCEINLINE char * ITEMS_GetPlayerNameInline(D2UnitStrc * pUnit) {
-    D2UnitDataItemStrc* pItemData = ITEMS_GetItemDataInline(pUnit);
-    return pItemData ? pItemData->szPlayerName : nullptr;
-}
-
 static D2_FORCEINLINE uint16_t ITEMS_GetRunewordNameInline(D2UnitStrc * pUnit) {
     D2RuneTableStrc* pRunewordTxt = CalcRunewordByItem(pUnit);
     return pRunewordTxt ? pRunewordTxt->wNameStr : 0xffff;
@@ -5738,14 +5733,14 @@ static void __stdcall SerializeComplexItem(D2UnitStrc * pItemUnit, D2BitBufferSt
     }
 
     if (ITEMS_GetItemFlagsInline(pItemUnit) & ITEMFLAG_BODYPART) {
-      char* szPlayerName = ITEMS_GetPlayerNameInline(pItemUnit);
+      char* szPlayerName = GetItemDataPlayerName(pItemUnit);
       ITEMS_WriteBitsInline(pBitBuffer, GetItemDataFileIndex(pItemUnit), 3);
       ITEMS_WriteBitsInline(pBitBuffer, ITEMS_GetEarLevelInline(pItemUnit), 7);
       do {
         ITEMS_WriteBitsInline(pBitBuffer, *szPlayerName, 7);
       } while (*szPlayerName++);
     } else if (ITEMS_GetItemFlagsInline(pItemUnit) & ITEMFLAG_PLAYERNAME) {
-      char* szPlayerName = ITEMS_GetPlayerNameInline(pItemUnit);
+      char* szPlayerName = GetItemDataPlayerName(pItemUnit);
       do {
         ITEMS_WriteBitsInline(pBitBuffer, *szPlayerName, 7);
       } while (*szPlayerName++);
