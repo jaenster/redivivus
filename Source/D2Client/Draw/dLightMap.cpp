@@ -1180,11 +1180,7 @@ void __stdcall FreeAll() {
 void __fastcall ActCallbackFunc(D2RoomStrc * pRoom) {
     for (D2LightMapStrc* pLightMap = gpLightMap; pLightMap; pLightMap = pLightMap->pPrev) {
       if (pLightMap->nLightType == 2) {
-        D2UnitStrc* pUnit = nullptr;
-        if (pLightMap->eUnitType != UNIT_COUNT) {
-          int32_t nUnitGUID = pLightMap->nUnitGUID;
-          pUnit = pLightMap->bServerSideUnit ? UNIT::CUnit::FindServerSideUnit(nUnitGUID, pLightMap->eUnitType) : UNIT::CUnit::UnitGetFromId(nUnitGUID, pLightMap->eUnitType);
-        }
+        D2UnitStrc* pUnit = GetLightUnit(pLightMap);
         if (!pUnit) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x591);
           exit(-1);
@@ -1221,7 +1217,6 @@ namespace D2Client::Draw::LightMap {
 
 D2LightMapCellStrc gaLightMapCells[2304] = {}; D2_GLOBAL_GUARD(gaLightMapCells, "D2Client::Draw::LightMap::gaLightMapCells");
 
-static void * keep_00474120 = (0 ? (GetLightUnit(*(D2LightMapStrc * *)0), (void *)0) : (void *)0);
 static void * keep_00474a30 = (0 ? (GetCellCollision(*(int *)0, *(int *)0), (void *)0) : (void *)0);
 
 } // namespace D2Client::Draw::LightMap
