@@ -488,7 +488,7 @@ void __stdcall InitTileSetFromDT1(D2TileCmpTileSetStrc * pTileSet, void * nDT1Da
 
 // Copies a tile-set node into its serialized subtile record and moves the pixel buffer with it: the
 // node gives up pPixelBuf. Expanded inline by sSerializeTileSet; 1.14d also keeps an
-// unreferenced out-of-line copy (keep_ below).
+// unreferenced out-of-line copy.
 static inline void MoveNodeToSubTile(D2GroundSubTileStrc * pDstSubTile, D2TileCmpTileNodeStrc * pSrcNode) {
     pDstSubTile->nOffsetX = pSrcNode->wOffsetX;
     pDstSubTile->nOffsetY = pSrcNode->wOffsetY;
@@ -1144,7 +1144,5 @@ void __stdcall ShallowCopyZeroPointers(D2TileLibraryHeaderStrc * pSrcDt1, void *
       return;
     }
 }
-
-static void * keep_00609bf0 = (0 ? (MoveNodeToSubTile(*(D2GroundSubTileStrc * *)0, *(D2TileCmpTileNodeStrc * *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2CMP::SRC::Tilecmp
