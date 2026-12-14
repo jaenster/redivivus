@@ -4,27 +4,6 @@
   "file": "Source/Bnclient/Debug.cpp",
   "functions": [
     {
-      "name": "BnclientDebugTrace",
-      "address": "00515ec0",
-      "lines": [
-        {
-          "line": 1,
-          "address": "00515ec0"
-        }
-      ],
-      "namespace": "Bnclient::Debug",
-      "calledFunctions": [
-        "BnclientDebugTrace"
-      ],
-      "dh": "504e6e82",
-      "paramStorage": [
-        [
-          "str",
-          "Stack[0x4]:4"
-        ]
-      ]
-    },
-    {
       "name": "BnclientDebugTrace2",
       "address": "00515ed0",
       "lines": [

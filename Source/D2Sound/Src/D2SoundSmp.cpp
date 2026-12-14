@@ -673,6 +673,13 @@ void __fastcall CancelStream(D2SoundSmpStrc * ppnParam) {
     exit(-1);
 }
 
+// 00515ec0 and 00515ed0 are two empty functions between CancelStream and Stop
+// that nothing calls; the link keeps them because they are not static. Their
+// names and parameters are not known.
+void Unknown1() {
+
+}
+
 // 1.14d mac: 002e8ac3
 D2_INLINE void __fastcall Stop(D2SoundSmpStrc * ppnParam) {
     if (ppnParam && ppnParam->pDSBuffer) {

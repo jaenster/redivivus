@@ -9,10 +9,6 @@
 
 namespace Bnclient::Debug {
 
-void BnclientDebugTrace(char * str) {
-
-}
-
 void BnclientDebugTrace2(char * str) {
 
 }
