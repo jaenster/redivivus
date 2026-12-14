@@ -169,7 +169,7 @@ static uint32_t sReadBits(D2CodecBitStateStrc * pBitState, int nNumBits) {
     return nResult;
 }
 
-static uint32_t __stdcall sReadBitsWithTransparency(uint32_t pCharSelComp, D2CodecBitStateStrc * pBitState, int32_t bSigned, int32_t nBitWidthCode) {
+static inline uint32_t __stdcall sReadBitsWithTransparency(uint32_t pCharSelComp, D2CodecBitStateStrc * pBitState, int32_t bSigned, int32_t nBitWidthCode) {
     uint32_t nNumBits = g_aCodecBitMaskLookupTable[nBitWidthCode];
     uint32_t nBitsRead = sReadBits(pBitState, nNumBits);
     if (nNumBits && bSigned && g_aCodecBitMaskLookupTable[nNumBits + 0xf] & nBitsRead) {
@@ -659,15 +659,6 @@ static D2_FORCEINLINE uint32_t CODEC_ReadBitsInline(D2CodecBitStateStrc * pBitSt
     return nResult;
 }
 
-// A signed frame field: the top bit of an nNumBits-wide value extends into the high bits.
-static D2_FORCEINLINE uint32_t CODEC_ReadSignedBits(int nNumBits, D2CodecBitStateStrc * pBitState) {
-    uint32_t nValue = sReadBits(pBitState, nNumBits);
-    if (nNumBits && (nValue & g_aCodecBitMaskLookupTable[nNumBits + 0xf])) {
-      nValue |= gdwD2CMPCodecTab1[nNumBits];
-    }
-    return nValue;
-}
-
 // Rounds the bit position up to the next byte. 0060b1d0 is the out-of-line copy, with no callers.
 inline void __fastcall BitStreamAlignToByte(D2CodecBitStateStrc * pBitState) {
     const uint32_t nPos = (pBitState->nBitOffset + 7) & ~7u;
@@ -758,8 +749,8 @@ void * __fastcall DecompressAllFrames(uint32_t * pdwCompressedData, D2PoolManage
         pComp->nXOffset = sReadBits(&sBitState, g_aCodecBitMaskLookupTable[nFlipBits]);
         pComp->nYOffset = sReadBits(&sBitState, g_aCodecBitMaskLookupTable[nWidthBits]);
         pComp->nWidth = sReadBits(&sBitState, g_aCodecBitMaskLookupTable[nHeightBits]);
-        pComp->nHeight = CODEC_ReadSignedBits(g_aCodecBitMaskLookupTable[nXBits], &sBitState);
-        pComp->nXOffset2 = CODEC_ReadSignedBits(g_aCodecBitMaskLookupTable[nYBits], &sBitState);
+        pComp->nHeight = sReadBitsWithTransparency(0, &sBitState, 1, nXBits);
+        pComp->nXOffset2 = sReadBitsWithTransparency(0, &sBitState, 1, nYBits);
         const uint32_t nOptBytes = sReadBits(&sBitState, g_aCodecBitMaskLookupTable[nOptBits]);
         pComp->nDataOffset = nOptBytes;
         pComp->pData = nullptr;
@@ -888,7 +879,5 @@ void * __fastcall DecompressAllFrames(uint32_t * pdwCompressedData, D2PoolManage
     LeaveCriticalSection(&CelCmp::gCelDecompressCritSect);
     return pOutBuffer;
 }
-
-static void * keep_0060b280 = (0 ? (sReadBitsWithTransparency(*(uint32_t *)0, *(D2CodecBitStateStrc * *)0, *(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
 
 } // namespace D2CMP::SRC::Codec
