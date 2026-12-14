@@ -692,6 +692,4 @@ void __fastcall CursorSetInitialized(BOOL bConnectionLost) {
     Cursor::gnCursorInitialized = bConnectionLost;
 }
 
-static void * keep_0045fb80 = (0 ? (sUIIsMouseInRect(*(int32_t *)0, *(int32_t *)0, *(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
-
 } // namespace D2Client::Engine
