@@ -851,7 +851,8 @@ set(D2_MODULE_D2Common_UNITS
     Source/D2Common/Chat/Chat.cpp  # 00661110, 2 runs
     Source/D2Common/Text/Text.cpp  # 00661240, 1 run
     Source/D2Common/DataTbls/MissileTbls.cpp  # 006617b0, 1 run
-    Source/D2Common/Merc.cpp  # 006632c0, 2 runs
+    Source/D2Common/DataTbls/SequenceTbls.cpp  # 006632c0, 1 run
+    Source/D2Common/Merc.cpp  # 00663410, 2 runs
     Source/D2Common/Item.cpp  # 00663a20, 1 run
     Source/D2Common/Units/MisStream.cpp  # 00663d40, 1 run
     Source/D2Common/DataTbls/OverlayTbls.cpp  # 00664150, 1 run
