@@ -295,7 +295,6 @@ set(D2_MODULE_D2Client_UNITS
     Source/D2Client/Skills/SkillsAss.cpp  # 004f2010, 2 runs
     Source/D2Client/Skills/SkillsNec.cpp  # 004f34d0, 1 run
     Source/D2Client/Skills/SkillsAma.cpp  # 004f4140, 1 run
-    Source/D2Client/net_sid.cpp  # 00523ac0 (outside the module's runs), 2 runs
     Source/D2Client/Renderer/Direct3D.cpp  # 006b1d80 (outside the module's runs), 2 runs
 )
 

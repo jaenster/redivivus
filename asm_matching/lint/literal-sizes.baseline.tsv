@@ -141,6 +141,7 @@
 7	Source/Bnclient/BnSend.cpp
 3	Source/Bnclient/Idea.cpp
 3	Source/Bnclient/SRP/SRP.cpp
+1	Source/Bnclient/XSha1.cpp
 4	Source/D2CMP/Draw.cpp
 3	Source/D2CMP/Src/CelCmp.cpp
 2	Source/D2CMP/Src/Codec.cpp
@@ -168,7 +169,6 @@
 5	Source/D2Client/Unit/Item.cpp
 1	Source/D2Client/Unit/UnitSnd.cpp
 3	Source/D2Client/Warden/WardenClient.cpp
-1	Source/D2Client/net_sid.cpp
 4	Source/D2Common/Collisn/Collisn.cpp
 1	Source/D2Common/DataTbls/AnimTbls.cpp
 13	Source/D2Common/DataTbls/DataTbls.cpp

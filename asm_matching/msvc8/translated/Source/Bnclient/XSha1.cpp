@@ -1,5 +1,5 @@
 // The CD-key hash's SHA-0 contexts: 00523ac0..005242b0 in 1.14d, after grid.cpp's last function
-// (sSHA0Update, an uncalled copy of the run, is still in D2Client/net_sid.cpp),
+// (SHA1Init and sSHA0Update are the uncalled copies of the two inline helpers),
 // and on the Mac a unit apart from both grid.cpp and the IDEA cipher (XSHA1_*, 0005bdb9..), in the
 // other order. The callers in grid.cpp do not see these bodies: the original keeps the copied
 // block in DecodeCDKeyHash across GetSHAState, which VC8 forwards when the callee is in its TU.
@@ -91,6 +91,30 @@ void __stdcall TransformHash(uint32_t * pShaCtx) {
 }
 
 // 1.14d mac: 0005bdb9
+// SHA-0 update: adds to the bit count with signed carry, copies each 64-byte block to ctx+0x1c and calls TransformHash.
+// Name per redivivus issue #36 (asm-verified hash variant).
+static inline void __stdcall sSHA0Update(uint32_t * pnData, uint32_t nLength, uint32_t * pnContext) {
+    uint32_t nBlocksRemaining;
+    uint32_t nNewBitLen = pnContext[5] + nLength * 8;
+    if ((int)nNewBitLen < (int)pnContext[5]) {
+      pnContext[6]++;
+    }
+
+    pnContext[6] += (int)nLength >> 0x1d;
+    pnContext[5] = nNewBitLen;
+    if ((int)nLength < 0x40) {
+      return;
+    }
+
+    nBlocksRemaining = nLength >> 6;
+    do {
+      memcpy(pnContext + 7, pnData, 0x40);
+      TransformHash(pnContext);
+      pnData += 0x10;
+      nBlocksRemaining--;
+    } while (nBlocksRemaining);
+}
+
 void __stdcall ShaDestroy() {
     memset(g_SHA1Contexts, 0, sizeof(g_SHA1Contexts));
 }
@@ -110,15 +134,7 @@ void __fastcall ShaGetLastHash(int32_t nCtxIndex, uint32_t * pdwStateOut) {
 
 // 1.14d mac: 0005be0f
 void __fastcall ShaHash(int32_t nCtxIndex, uint32_t * pdwBlock, uint32_t * pdwOutHash) {
-    D2BnSha1ContextStrc* pCtx = &g_SHA1Contexts[nCtxIndex];
-    int nBitCount = pCtx->nBitCountLow + 0x200;
-    if (nBitCount < (int)pCtx->nBitCountLow) {
-      pCtx->nBitCountHigh++;
-    }
-
-    pCtx->nBitCountLow = nBitCount;
-    memcpy(pCtx->abyBlock, pdwBlock, sizeof(pCtx->abyBlock));
-    TransformHash(pCtx->aState);
+    sSHA0Update(pdwBlock, 0x40, g_SHA1Contexts[nCtxIndex].aState);
     if (!pdwOutHash) {
       return;
     }
