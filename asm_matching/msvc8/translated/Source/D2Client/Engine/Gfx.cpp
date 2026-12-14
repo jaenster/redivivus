@@ -1022,7 +1022,7 @@ static inline uint32_t sLoadGenericModeCof(D2UnitStrc * pUnit, uint32_t nCompone
 }
 
 // Clears the loaded flag of each of a player's twenty component modes.
-static D2_FORCEINLINE void ClearPlayerGfxComponents(D2UnitStrc * pUnit) {
+static inline void ClearPlayerGfxComponents(D2UnitStrc * pUnit) {
     for (uint32_t nComponent = 0; nComponent < 0x14; nComponent++) {
       GfxUtil::SetGfxInfoComponent(pUnit, nComponent, '\0');
     }
@@ -1066,7 +1066,7 @@ static void __stdcall sFreeAllGfxInfoEntries(int32_t nComponentCount, D2UnitStrc
 }
 
 // The same for an object's eight modes.
-static D2_FORCEINLINE void ClearObjectGfxComponents(D2UnitStrc * pUnit) {
+static inline void ClearObjectGfxComponents(D2UnitStrc * pUnit) {
     for (int nComponent = 0; nComponent < 8; nComponent++) {
       GfxUtil::SetGfxInfoComponent(pUnit, nComponent, '\0');
     }
