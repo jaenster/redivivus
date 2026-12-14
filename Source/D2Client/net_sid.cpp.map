@@ -4,27 +4,6 @@
   "file": "Source/D2Client/net_sid.cpp",
   "functions": [
     {
-      "name": "SHA1Init",
-      "address": "00523ac0",
-      "lines": [
-        {
-          "line": 1,
-          "address": "00523ac0"
-        }
-      ],
-      "namespace": "D2Client::_net_sid",
-      "calledFunctions": [
-        "SHA1Init"
-      ],
-      "dh": "6f36231c",
-      "paramStorage": [
-        [
-          "pSha1Context",
-          "EAX:4"
-        ]
-      ]
-    },
-    {
       "name": "sSHA0Update",
       "address": "00524140",
       "lines": [

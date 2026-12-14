@@ -9,16 +9,6 @@
 
 namespace D2Client::_net_sid {
 
-static void __stdcall SHA1Init(uint32_t * pSha1Context) {
-    *pSha1Context = 0x67452301;
-    pSha1Context[1] = 0xefcdab89;
-    pSha1Context[2] = 0x98badcfe;
-    pSha1Context[3] = 0x10325476;
-    pSha1Context[4] = 0xc3d2e1f0;
-    pSha1Context[5] = 0;
-    pSha1Context[6] = 0;
-}
-
 // SHA-0 update: adds to the bit count with signed carry, copies each 64-byte block to ctx+0x1c and calls TransformHash.
 // Name per redivivus issue #36 (asm-verified hash variant).
 static void __stdcall sSHA0Update(uint32_t * pnData, uint32_t nLength, uint32_t * pnContext) {
@@ -43,7 +33,6 @@ static void __stdcall sSHA0Update(uint32_t * pnData, uint32_t nLength, uint32_t 
     } while (nBlocksRemaining);
 }
 
-static void * keep_00523ac0 = (0 ? (SHA1Init(*(uint32_t * *)0), (void *)0) : (void *)0);
 static void * keep_00524140 = (0 ? (sSHA0Update(*(uint32_t * *)0, *(uint32_t *)0, *(uint32_t * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Client::_net_sid
