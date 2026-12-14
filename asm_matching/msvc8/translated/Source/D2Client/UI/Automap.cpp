@@ -2787,7 +2787,6 @@ BOOL __stdcall GetPartyForEscMenuItem() {
     return ::D2Client::UI::Automap::GetParty();
 }
 
-static void * keep_00457e40 = (0 ? (AddCellByCoords(*(int16_t *)0, *(int16_t *)0, *(int16_t *)0, *(D2AutomapCellStrc * * *)0, *(BOOL *)0), (void *)0) : (void *)0);
 static void * keep_00457450 = (0 ? (GetAbsoluteValue(*(int *)0), (void *)0) : (void *)0);
 
 #ifdef REDIVIVUS_DEV
