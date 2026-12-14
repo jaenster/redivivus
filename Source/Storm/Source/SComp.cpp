@@ -3986,6 +3986,12 @@ void __fastcall FormsFreeEncoderContextThunk(uint32_t * pEncoder) {
 }
 #endif
 
+#if !D2_MAC_CARBON
+void __fastcall FormsFreeEncoderContextThunk2(uint32_t * pEncoder) {
+    Storm::Source::SComp::CompressDestroyEncoderContext((D2CompressEncoderStrc*)pEncoder);
+}
+#endif
+
 } // namespace D2Launch::MainMenus
 
 namespace Storm::Source::SComp {

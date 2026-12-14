@@ -4218,12 +4218,6 @@ static uint32_t gnMCPConnectThreadHandle = 0; D2_STATIC_GUARD(gnMCPConnectThread
 
 namespace D2Launch::MainMenus {
 
-#if !D2_MAC_CARBON
-void __fastcall FormsFreeEncoderContextThunk2(uint32_t * pEncoder) {
-    Storm::Source::SComp::CompressDestroyEncoderContext((D2CompressEncoderStrc*)pEncoder);
-}
-#endif
-
 uint16_t __fastcall ByteSwap16(uint16_t nValue) {
     return _rotl16(nValue, 8);
 }

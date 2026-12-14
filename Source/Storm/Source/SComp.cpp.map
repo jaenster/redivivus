@@ -2152,6 +2152,31 @@
       ]
     },
     {
+      "name": "FormsFreeEncoderContextThunk2",
+      "address": "0041f940",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0041f940"
+        }
+      ],
+      "namespace": "D2Launch::MainMenus",
+      "calledFunctions": [
+        "FormsFreeEncoderContextThunk2",
+        "CompressDestroyEncoderContext"
+      ],
+      "usedTypes": [
+        "uint32_t"
+      ],
+      "dh": "1c180de4",
+      "paramStorage": [
+        [
+          "pEncoder",
+          "ECX:4"
+        ]
+      ]
+    },
+    {
       "name": "HuffmanConstructorWithTable",
       "address": "0041f950",
       "lines": [

@@ -140,7 +140,7 @@ set(D2_MODULE_Storm_UNITS
     Source/Storm/Source/SSystem.cpp  # 0041beb0, 5 runs
     Source/Storm/Source/SErr.cpp  # 0041c0e0, 9 runs
     Source/Storm/WindowHandle.cpp  # 0041c2a0, 8 runs
-    Source/Storm/Source/SComp.cpp  # 0041c3d0, 10 runs
+    Source/Storm/Source/SComp.cpp  # 0041c3d0, 9 runs
     Source/Storm/Source/SMemOps.cpp  # 0041d200, 1 run
     Source/Storm/Source/SSignature.cpp  # 0041d320, 3 runs
     Source/Storm/Source/SLog.cpp  # 0041fa40, 1 run
@@ -318,7 +318,7 @@ set(D2_MODULE_D2Launch_DATA "Source/globals/D2Launch.cpp")
 set(D2_MODULE_D2Launch_UNIT_ORDER "original-address")
 set(D2_MODULE_D2Launch_UNITS
     Source/D2Launch/D2LaunchRoot.cpp  # 0042e590, 1 run
-    Source/D2Launch/Src/MainMenus.cpp  # 0042e5c0, 4 runs
+    Source/D2Launch/Src/MainMenus.cpp  # 0042e5c0, 3 runs
     Source/D2Launch/Src/BnetDialogs.cpp  # 00436ac0, 1 run
     Source/D2Launch/Src/CharSel.cpp  # 004379c0, 3 runs
     Source/D2Launch/Launcher.cpp  # 0043b7a0, 1 run
