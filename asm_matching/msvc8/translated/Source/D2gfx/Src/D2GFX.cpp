@@ -108,7 +108,7 @@ BYTE * * gpPaletteTable = 0; D2_GLOBAL_GUARD(gpPaletteTable, "gpPaletteTable");
 BYTE * gpRenderBackBufferBits = 0; D2_GLOBAL_GUARD(gpRenderBackBufferBits, "gpRenderBackBufferBits");
 static LPCSTR gpszWindowClassName = 0; D2_STATIC_GUARD(gpszWindowClassName, "gpszWindowClassName");
 // also labelled: ?rInitialWindowRect@@3UtagRECT@@A, Ordinal_24, lpRect_007c9160
-tagRECT rInitialWindowRect = {0}; D2_GLOBAL_GUARD(rInitialWindowRect, "rInitialWindowRect");
+__declspec(dllexport) tagRECT rInitialWindowRect = {0}; D2_GLOBAL_GUARD(rInitialWindowRect, "rInitialWindowRect");
 static int32_t nWindowSizeY = 0; D2_STATIC_GUARD(nWindowSizeY, "nWindowSizeY");
 static D2GFXWindowPlacementStrc gaD2GFXWindowPlacements[4] = {0}; D2_STATIC_GUARD(gaD2GFXWindowPlacements, "gaD2GFXWindowPlacements");
 static uint32_t ghWndMain = 0; D2_STATIC_GUARD(ghWndMain, "ghWndMain");

@@ -36,5 +36,6 @@ extern BYTE * * gpPaletteTable;
 extern BYTE * gpRenderBackBufferBits;
 // struct tagRECT rInitialWindowRect
 // lpRect parameter of GetWindowRect
-extern tagRECT rInitialWindowRect;
+// Game.exe exports it as data (?rInitialWindowRect@@3UtagRECT@@A).
+extern __declspec(dllexport) tagRECT rInitialWindowRect;
 extern uint32_t EndCutScene2;
