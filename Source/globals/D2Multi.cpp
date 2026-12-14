@@ -5,6 +5,8 @@
 
 #include "Source/D2Multi/D2Multi.globals.h"
 #include "Source/D2Headers/d2_platform.h"
+#include "Source/D2Multi/Src/ChatDlg.h"
+#include "Source/D2Multi/Src/ChatDlg.data.h"
 
 
 // =============================================================================
@@ -549,6 +551,20 @@ namespace D2Multi::OOGUtilities {
 D2IniConfigStrc * D2IniData_multiplayer = 0; D2_GLOBAL_GUARD(D2IniData_multiplayer, "D2Multi::OOGUtilities::D2IniData_multiplayer");
 uint16_t LastGameRequestId = 0; D2_GLOBAL_GUARD(LastGameRequestId, "D2Multi::OOGUtilities::LastGameRequestId");
 int32_t gpChatFormList = 0; D2_GLOBAL_GUARD(gpChatFormList, "D2Multi::OOGUtilities::gpChatFormList");
+
+// A second, shorter text box of the wait-in-line dialog. It lies between the two records that
+// UIMenuWaitInLine passes to FormsCreateAnyForm (0070ead0 and 0070eb30). No code reads it.
+FORMS_PredefinedFormStrc gWaitInLineTextBox_0070eb00 = {
+    /* .neD2FormType = */ FORM_TextBox,
+    /* .aParams = */ { 0x1ab, 0xf3, 0x12c, 0x46 },
+    /* .nExtraParam = */ 0x0,
+    /* .nLabelAsLocaleStringId = */ 0x0,
+    /* .pDC6 = */ nullptr,
+    /* .fpOnPressCallback = */ nullptr,
+    /* .pTypeArg1 = */ nullptr,
+    /* .pTypeArg2 = */ (void*)&D2Multi::OOGUtilities::gaMultiFormFontParamsFont1,
+    /* .nFlagsOrType = */ 0x0
+}; D2_GLOBAL_GUARD(gWaitInLineTextBox_0070eb00, "D2Multi::OOGUtilities::gWaitInLineTextBox_0070eb00");
 
 } // namespace D2Multi::OOGUtilities
 
