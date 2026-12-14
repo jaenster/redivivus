@@ -240,7 +240,6 @@ set(D2_MODULE_D2Client_UNITS
     Source/D2Client/Unit/Path.cpp  # 00480420, 1 run
     Source/D2Client/Unit/UnitMode.cpp  # 00480930, 1 run
     Source/D2Client/Sound/SoundHdr.cpp  # 00481720, 2 runs
-    Source/D2Client/SkillHelpers.cpp  # 004834a0, 1 run
     Source/D2Client/UI/Inv.cpp  # 004835b0, 5 runs
     Source/D2Client/UI/npcmenu.cpp  # 00486e00, 12 runs
     Source/D2Client/UI/Hireables.cpp  # 00492c10, 1 run

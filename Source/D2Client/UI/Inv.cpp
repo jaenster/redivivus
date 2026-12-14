@@ -102,7 +102,6 @@ static D2NpcShopButtonStrc gwInvNpcButton4TextId[4] = { {} }; D2_STATIC_GUARD(gw
 #include "Source/D2Client/Game/Msg.h"
 #include "Source/D2Client/Game/Roster.h"
 #include "Source/D2Client/Game/RosterPets.h"
-#include "Source/D2Client/SkillHelpers.h"
 #include "Source/D2Client/Sound/Sound.h"
 #include "Source/D2Client/UI/CmdTbl.h"
 #include "Source/D2Client/UI/EscMenu.h"
@@ -261,6 +260,30 @@ uint16_t * __fastcall InvSkipColorCodeSuffix(uint16_t * wszText) {
       return wszText + nCharIndex + 1;
     }
     return wszText;
+}
+
+// 1.14d mac: 000ab4ba
+void __fastcall InvSubstituteFormatToken(uint16_t * wszText, int32_t nTokenIndex, uint16_t * wszReplacement) {
+    uint16_t wszWorkBuffer[400];
+    for (int i = 0; i < (int)_countof(wszWorkBuffer); i++) {
+        wszWorkBuffer[i] = L'\0';
+    }
+    int nTokenChar = nTokenIndex + L'0';
+    int nTextLen = D2Lang::Unicode::UNISYS::strlen(wszText);
+    for (int i = 0; i < nTextLen - 1; i++) {
+        if (wszText[i] == L'%' && wszText[i + 1] == nTokenChar) {
+            D2Lang::Unicode::UNISYS::toUnicode(wszWorkBuffer, wszReplacement);
+            uint16_t* pWorkEnd = &wszWorkBuffer[D2Lang::Unicode::UNISYS::strlen(wszWorkBuffer) - 1];
+            if (*pWorkEnd == L' ' && wszText[i + 2] == L' ') {
+                D2Lang::Unicode::UNISYS::toUnicode(wszWorkBuffer, &wszText[i + 3]);
+            } else {
+                D2Lang::Unicode::UNISYS::toUnicode(wszWorkBuffer, &wszText[i + 2]);
+            }
+            D2Lang::Unicode::UNISYS::strcpy(wszText, wszWorkBuffer);
+            return;
+        }
+        wszWorkBuffer[i] = wszText[i];
+    }
 }
 
 } // namespace D2Client::_SkillHelpers
