@@ -3616,23 +3616,22 @@ void __stdcall DrawDeathMessage() {
       for (int i = 0; i < _countof(wszDeathMessage); i++) {
         wszDeathMessage[i] = 0;
       }
-      // codegen-chosen: one shared draw of the first message, skipped by goto when there is none
+      int bHasMessage = 1;
       if (ClientModeInGame::IsHardcoreCharacter()) {
         D2Lang::Unicode::UNISYS::strcpy(wszDeathMessage, D2Lang::StrTable::strtable::GetLocaleString(0x13e8));
+      } else if (!D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_goldlost, 0)) {
+        bHasMessage = 0;
       } else {
-        if (!D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_goldlost, 0)) {
-          goto difficulty_message;
-        }
         D2Lang::Unicode::UNISYS::sprintf(0x100, wszDeathMessage, D2Lang::StrTable::strtable::GetLocaleString(0x13e6), D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_goldlost, 0));
       }
-      nY += 0x30;
-      D2Win::Src::D2WinFont::SetAndReturnLastFont(2);
-      {
+
+      if (bHasMessage) {
+        nY += 0x30;
+        D2Win::Src::D2WinFont::SetAndReturnLastFont(2);
         const int nWidth = D2Win::Src::D2WinFont::DrawText0(wszDeathMessage);
         D2Win::Src::D2WinFont::D2WinFontDrawText(wszDeathMessage, SpellSel::WindowSizeX / 2 - nWidth / 2, nY, 1, 1);
       }
 
-difficulty_message:
       if (GAME::Game::GetDificulity() > DIFFICULTY_NORMAL && !ClientModeInGame::IsHardcoreCharacter()) {
         D2Win::Src::D2WinFont::SetAndReturnLastFont(2);
         const int nWidth = D2Win::Src::D2WinFont::DrawText0(D2Lang::StrTable::strtable::GetLocaleString(0x13e7));
