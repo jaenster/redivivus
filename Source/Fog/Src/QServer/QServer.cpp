@@ -941,7 +941,7 @@ static BOOL SendToClient(D2QServerStrc * pQServer, D2QServerClientConnectionStrc
     return QServer::QServer98::SendToClientOnline(pQServer, pQServerClient, pBytes, nSize);
 }
 
-static void sListen98Nt(D2QServerStrc * pQServer, int pPort) {
+static inline void sListen98Nt(D2QServerStrc * pQServer, int pPort) {
     WSADATA wsaData;
     int nResult = WSAStartup(0x101, &wsaData);
     if (!nResult) {
@@ -1091,7 +1091,6 @@ void __stdcall Unknown7() {
 // @sourcefile .\Src\QServer\QServer.cpp
 // 1.14d mac: 002f3494
 D2QServerStrc * __stdcall QSInit(eD2GSConnectionType neD2GSConnectionType, int nType, int nPort, eD2GSGameType eD2GameType, fpD2QServerPacketClassifier pfnPacketClassifier, fpD2QServerSourceLineHook pfnOnClientAcceptedHook, fpD2QServerSourceLineHook pfnOnClientFreedHook, fpD2QServerSinglePlayerSendHook pfnSinglePlayerSendHook) {
-    WSADATA wsaData;
     D2QServerStrc* pQServer = D2_NEW_AT(D2QServerStrc, ".\\Src\\QServer\\QServer.cpp", 0x94);
     memset(pQServer, 0, sizeof(D2QServerStrc));
     pQServer->nClientBucketCount = TokenHashMapBucketSize;
@@ -1156,13 +1155,7 @@ D2QServerStrc * __stdcall QSInit(eD2GSConnectionType neD2GSConnectionType, int n
 
     pQServer->neD2GSConnectionType = neD2GSConnectionType;
     if (neD2GSConnectionType != CONNECTIONTYPE_SINGLEPLAYER && neD2GSConnectionType != CONNECTIONTYPE_SINGLEPLAYERUNCAPPED) {
-      if (!WSAStartup(0x101, &wsaData)) {
-        if (pQServer->bUseNtLocalMode) {
-          QServer::QServerNT::CreateSocketLocal(pQServer, nPort);
-        } else {
-          QServer::QServer98::CreateSocketOnline(pQServer, (u_short)nPort);
-        }
-      }
+      sListen98Nt(pQServer, nPort);
     }
 
     return pQServer;
@@ -1803,7 +1796,6 @@ void __fastcall QSrvProcessMsg(D2QServerStrc * pQServer, D2QServerClientConnecti
     }
 }
 
-static void * keep_006bf520 = (0 ? (sListen98Nt(*(D2QServerStrc * *)0, *(int *)0), (void *)0) : (void *)0);
 static void * keep_006bf500 = (0 ? (SendToClient(*(D2QServerStrc * *)0, *(D2QServerClientConnectionStrc * *)0, *(char * *)0, *(int *)0), (void *)0) : (void *)0);
 static void * keep_006c0140 = (0 ? (SendToClientById(*(D2QServerStrc * *)0, *(int *)0, *(char * *)0, *(int *)0), (void *)0) : (void *)0);
 
