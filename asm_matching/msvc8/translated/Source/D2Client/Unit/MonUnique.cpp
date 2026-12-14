@@ -713,7 +713,7 @@ void __fastcall SpawnDeathMissile(D2UnitStrc * pUnit, int32_t eModifier, int32_t
     }
 
     D2Common::Units::GetShiftedFrameMetrics(pUnit, &bApply, &nTotalFrames);
-    if (!((!pUnit || UnitGetMode(pUnit) == Death) && bApply == 4)) {
+    if (!(D2Common::Units::GetAnimMode(pUnit) == Death && bApply == 4)) {
       return;
     }
     if (eModifier == 10) {
