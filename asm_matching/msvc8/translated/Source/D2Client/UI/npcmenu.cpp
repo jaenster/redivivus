@@ -4001,7 +4001,7 @@ void __stdcall HireMerc() {
     Dialog::AddStringData(gNpcMenuState.pTransactionWaitDialog, D2Lang::StrTable::strtable::GetLocaleString(0xd19), 0xf, 0, 0, 1, 0, 0);
 }
 
-static BOOL sIsItemIdentified(D2UnitStrc * pUnit) {
+static inline BOOL sIsItemIdentified(D2UnitStrc * pUnit) {
     BOOL bIdentified = D2Common::ITEMS::Items::CheckItemFlag(pUnit, ITEMFLAG_IDENTIFIED, 0x999, ".\\UI\\npcmenu.cpp");
     return bIdentified;
 }
@@ -4539,7 +4539,7 @@ BOOL __fastcall CalcItemTransactionCost(D2UnitStrc * pUnit, int32_t nTransaction
         case 0xf4:
         case 0xf5:
         case 0x109:
-          if (D2Common::ITEMS::Items::CheckItemFlag(pUnit, ITEMFLAG_IDENTIFIED, 0x999, ".\\UI\\npcmenu.cpp") == 1) {
+          if (sIsItemIdentified(pUnit) == 1) {
             memset(pszBuffer, 0, 2 * sizeof(*pszBuffer));
             return 1;
           }
@@ -7077,7 +7077,6 @@ static void * keep_004b17d0 = (0 ? (SetUiState(*(eD2NpcUiState *)0), (void *)0) 
 static void * keep_004b17e0 = (0 ? (SetShopOwnerUnit(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
 static void * keep_004b17f0 = (0 ? (SetShopOpened(*(short *)0), (void *)0) : (void *)0);
 static void * keep_004b1800 = (0 ? (IsMessageUnhandled(*(uint16_t *)0), (void *)0) : (void *)0);
-static void * keep_004b1f60 = (0 ? (sIsItemIdentified(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
 static void * keep_004b15f0 = (0 ? (((UnicodeChar *)0)->toLower(), (void *)0) : (void *)0);
 
 }}} // namespace D2Client::UI::npcmenu
