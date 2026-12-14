@@ -734,7 +734,7 @@ static uint32_t sIsControlConfigCellClickable(int32_t nMousePosX, int32_t nMouse
 
 // Returns TRUE when gnUICtrlConfigActiveButton is not 3 (none) and the tab under (nMouseX@ESI, nMouseY@EDX) is that button (004a4a87, 004a4a91); the same test sConfigHandleMouseClick makes inline at 004a5ead.
 // Was code outside any function; no direct reference reaches it in 1.14d.
-static BOOL IsMouseOverActiveControlConfigButton(int32_t nMouseX, int32_t nMouseY) {
+static inline BOOL IsMouseOverActiveControlConfigButton(int32_t nMouseX, int32_t nMouseY) {
     int nActiveButton = gnUICtrlConfigActiveButton;
     if (gnUICtrlConfigActiveButton != 3) {
       int32_t nTabIndex;
@@ -1278,7 +1278,6 @@ void __stdcall ConfigKeyBindModeCancelAndRevert() {
 // Control config click handler. Reads mouse button from params, updates g_nControlConfigMouseButtonState[0] to track primary button state. Entry point for config UI mouse interaction.
 // ECX is not an argument: first written at 004a5e6e (MOV ECX,EBX) before any read.
 static void sConfigHandleMouseClick(int32_t nMouseX, int32_t nMouseY) {
-    int32_t nTabIndex;
     if (gaControlConfigRegionMouseState[0]) {
       uint32_t bCellClickable;
       bCellClickable = sIsControlConfigCellClickable(nMouseX, nMouseY);
@@ -1288,13 +1287,9 @@ static void sConfigHandleMouseClick(int32_t nMouseX, int32_t nMouseY) {
       }
     }
 
-    int nActiveButton = gnUICtrlConfigActiveButton;
-    if (gaControlConfigRegionMouseState[6] && gnUICtrlConfigActiveButton != 3) {
-      nTabIndex = sGetControlConfigTabIndex(nMouseX, nMouseY);
-      if (nTabIndex == nActiveButton) {
-        g_UIConfigTabTable[nActiveButton].pfnAction();
-        Sound::SoundPlaySound(SOUND_CURSOR_SELECT, nullptr, 0, 0, 0);
-      }
+    if (gaControlConfigRegionMouseState[6] && IsMouseOverActiveControlConfigButton(nMouseX, nMouseY)) {
+      g_UIConfigTabTable[gnUICtrlConfigActiveButton].pfnAction();
+      Sound::SoundPlaySound(SOUND_CURSOR_SELECT, nullptr, 0, 0, 0);
     }
 
     gnUICtrlConfigButton3State = 0;
@@ -1528,7 +1523,6 @@ void StaticInitGnUICtrlConfigScrollPosition() {
     gnUICtrlConfigScrollPosition = (WindowSizeY - 0x1a4) / 2 + 0x2f;
 }
 
-static void * keep_004a4a80 = (0 ? (IsMouseOverActiveControlConfigButton(*(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
 static void * keep_004a4aa0 = (0 ? (AreOtherControlConfigRegionsIdle(*(int32_t *)0), (void *)0) : (void *)0);
 
 } // namespace D2Client::UI::ui
