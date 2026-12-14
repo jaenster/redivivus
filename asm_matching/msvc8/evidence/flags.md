@@ -702,3 +702,28 @@ TriggerManualStackDump (0040d7d0), whose register capture is inline assembly. Un
 frame order follows the block nesting, not the declaration order (all 24 orders of
 LoadMonsterPalShift's four scalars gave the same frame); a static callee's parameter
 order decides which argument is loaded first.
+
+## _USE_32BIT_TIME_T (32-bit time_t) - DONE, adopted for every module
+
+With VC8 a C++ call to `time()` is the `static __inline` function of `<time.inl>`. It calls
+`_time32` when `_USE_32BIT_TIME_T` is defined and `_time64` otherwise, and, being a
+file-static inline, it leaves its out-of-line copy at the head of every object that calls it.
+
+* Every call to the C runtime's clock from game code goes to `_time32` (006850e6): HighResTimer,
+  CharSel, Launcher, BnSend, net_sid, grid, SRP, PlayerSave2 and Seed. No game function calls
+  `_time64`, `_localtime64` or `_gmtime64`; only crashy does (00401010, 00401100), and its source
+  names `_time64` and `__time64_t` itself, so the define does not touch it.
+* Ten functions are that copy, `push eax; call _time32; add esp, 4; ret` (00410790, 004379c0,
+  0043c530, 0051a470, 0051dc70, 00521b40, 00522bb0, 00527db0, 00568d60, 00650dd0). Each is the
+  first function of an original object, and none has a caller.
+
+So the game modules were built with `_USE_32BIT_TIME_T`, as projects carried over from VC6 (where
+time_t had 32 bits) usually were. The define is in `vc8_compat.h`, the header every VC8 compile
+includes first (beside `_WIN32_WINNT`, the other project-wide setting there), rather than in module
+rows: no module of the game uses a 64-bit time_t, and the precompiled header must see it. Measured
+with the precompiled header on the units above and on the 31 other units that include
+`Source/Bnclient/SRP/SRP.h` (two of them also without it): no function changes, and each unit
+that calls `time()` gains the copy, byte-identical at its address. VC8 rejects the define for an
+x64 target (crtdefs.h), so `vc8_compat.h` defines it only without `_WIN64`; the sources build either
+way, since they use `time_t` where the original did and keep `__time32_t` in the 4-byte record
+fields.
