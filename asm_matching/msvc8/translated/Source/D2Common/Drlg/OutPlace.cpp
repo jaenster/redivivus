@@ -2990,7 +2990,6 @@ void __fastcall InitAct3OutdoorLevel(D2DrlgLevelStrc * pLevel) {
     BuildTravincal(pLevel);
 }
 
-static void * keep_006757e0 = (0 ? (GetRoadTypeInline(*(D2DrlgLevelStrc * *)0, *(bool *)0), (void *)0) : (void *)0);
 static void * keep_00677640 = (0 ? (AllocOrthForAdjacentLevel(*(D2DrlgLevelStrc * *)0, *(eD2LevelId *)0), (void *)0) : (void *)0);
 static void * keep_00677870 = (0 ? (Unknown1(*(void * *)0, *(void * *)0), (void *)0) : (void *)0);
 
