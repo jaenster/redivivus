@@ -198,44 +198,6 @@
       ]
     },
     {
-      "name": "DrawLight",
-      "address": "0050bef0",
-      "lines": [
-        {
-          "line": 1,
-          "address": "0050bef0"
-        }
-      ],
-      "namespace": "D2Glide::Renderer::Glide",
-      "calledFunctions": [
-        "DrawLight",
-        "memcpy",
-        "DrawLightMap"
-      ],
-      "usedTypes": [
-        "int32_t"
-      ],
-      "dh": "d5717bcc",
-      "paramStorage": [
-        [
-          "pLight",
-          "ECX:4"
-        ],
-        [
-          "pPlayerLight",
-          "EDX:4"
-        ],
-        [
-          "nPosX",
-          "Stack[0x4]:4"
-        ],
-        [
-          "nPosY",
-          "Stack[0x8]:4"
-        ]
-      ]
-    },
-    {
       "name": "AreBlendedShadowsEnabled",
       "address": "0050bf40",
       "lines": [

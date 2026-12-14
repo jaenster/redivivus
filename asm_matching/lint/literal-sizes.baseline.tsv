@@ -202,9 +202,9 @@
 1	Source/D2Game/Quests/QUESTS.cpp
 3	Source/D2Gdi/Renderer/Windowed.cpp
 1	Source/D2Gdi/Src/gdiDebugFont.cpp
-1	Source/D2Glide/Renderer/Glide.cpp
 9	Source/D2Glide/Src/glBlocks.cpp
 1	Source/D2Glide/Src/glDebugFont.cpp
+1	Source/D2Glide/Src/glEngine.cpp
 1	Source/D2Glide/Src/glPerspective.cpp
 1	Source/D2Glide/Src/glSmack.cpp
 2	Source/D2Glide/Src/glSprite.cpp

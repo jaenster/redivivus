@@ -1005,18 +1005,6 @@ void __fastcall SetPerspectiveMode(uint32_t bCompactLineSpacingMode) {
     gbGlidePerspectiveMode = bCompactLineSpacingMode;
 }
 
-void __fastcall DrawLight(DWORD * pLight, DWORD * pPlayerLight, int32_t nPosX, int32_t nPosY) {
-    // Static local variables (originally global data)
-    static int gnDrawLightSavedPosX; D2_STATIC_GUARD_BSS(gnDrawLightSavedPosX, "D2Glide::Renderer::Glide::DrawLight::gnDrawLightSavedPosX");
-    static int gnDrawLightSavedPosY; D2_STATIC_GUARD_BSS(gnDrawLightSavedPosY, "D2Glide::Renderer::Glide::DrawLight::gnDrawLightSavedPosY");
-
-    gnDrawLightSavedPosX = nPosX;
-    gnDrawLightSavedPosY = nPosY;
-    memcpy(gaGlideColorDebugGradientIndices, pLight, sizeof(gaGlideColorDebugGradientIndices));
-    memcpy(*gpnLightmapRowPointers, pPlayerLight, 0x4800);
-    DrawLightMap();
-}
-
 BOOL __stdcall AreBlendedShadowsEnabled() {
     return pD2GFXRenderedDataStrc->bBlendedShadows;
 }

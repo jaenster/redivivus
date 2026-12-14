@@ -327,6 +327,18 @@ void __stdcall DrawLightMap() {
     (*GLIDEDLL_grChromakeyMode_4)(1);
 }
 
+void __fastcall DrawLight(DWORD * pLight, DWORD * pPlayerLight, int32_t nPosX, int32_t nPosY) {
+    // Static local variables (originally global data)
+    static int gnDrawLightSavedPosX; D2_STATIC_GUARD_BSS(gnDrawLightSavedPosX, "D2Glide::Renderer::Glide::DrawLight::gnDrawLightSavedPosX");
+    static int gnDrawLightSavedPosY; D2_STATIC_GUARD_BSS(gnDrawLightSavedPosY, "D2Glide::Renderer::Glide::DrawLight::gnDrawLightSavedPosY");
+
+    gnDrawLightSavedPosX = nPosX;
+    gnDrawLightSavedPosY = nPosY;
+    memcpy(gaGlideColorDebugGradientIndices, pLight, sizeof(gaGlideColorDebugGradientIndices));
+    memcpy(*gpnLightmapRowPointers, pPlayerLight, 0x4800);
+    DrawLightMap();
+}
+
 // Draws a solid rectangle using Glide API with blend mode
 void __fastcall DrawSolidRectEx(int32_t nXStart, int32_t nYStart, int32_t nXEnd, int32_t nYEnd, BYTE dwColor, int32_t nDrawMode) {
     D2GlideVertexStrc aVertices[4];
