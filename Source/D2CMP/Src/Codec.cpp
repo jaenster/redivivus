@@ -420,7 +420,7 @@ static D2_FORCEINLINE uint32_t CODEC_ReadBitsExpanded(D2CodecBitStateStrc * pBit
 }
 
 // Tests bit nBit of a bit array.
-static D2_FORCEINLINE uint32_t CODEC_TestPixelBit(const uint32_t * pBits, int nBit) {
+static inline uint32_t CODEC_TestPixelBit(const uint32_t * pBits, int nBit) {
     return pBits[nBit >> 5] & Fog::BitBuffer::gadwBitMasks[nBit & 0x1f];
 }
 
@@ -666,7 +666,7 @@ inline void __fastcall BitStreamAlignToByte(D2CodecBitStateStrc * pBitState) {
     pBitState->pCurWord += nPos / 32;
 }
 
-static D2_FORCEINLINE void CODEC_SkipBits(D2CodecBitStateStrc * pBitState, int nNumBits) {
+static inline void CODEC_SkipBits(D2CodecBitStateStrc * pBitState, int nNumBits) {
     const int nPos = pBitState->nBitOffset + nNumBits;
     pBitState->nBitOffset = nPos & 0x1f;
     pBitState->pCurWord += nPos / 32;
