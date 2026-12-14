@@ -181,6 +181,13 @@ BOOL __stdcall OnPressReturnToMainMenuAgainForBnetDisconnected2(D2ControlMsg * p
     return 1;
 }
 
+// Edit-box change callback installed via D2WINEDITBOX_SetInputMode @004fdb00 into D2WinEditBox+0x26c (fpChangeCallback). Signature proven by RET 0x4 (1 stack arg, callee cleans) and MOV EAX,1.
+// 1.14d mac: 002bc483
+int __stdcall EditboxCallbackMainMenuShowDisconnectMessage2(void * pUnknown) {
+    ShowDisconnectMessage2();
+    return 1;
+}
+
 // 1.14d mac: 002bb344
 int __stdcall BnetConnectionPollCallback(int nFrameIndex) {
     BnetConnectionProgress();

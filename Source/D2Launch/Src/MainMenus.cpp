@@ -9226,13 +9226,6 @@ void __stdcall ShowDisconnectMessage2() {
     D2Win::Src::D2WinMain::SetControlVisible(gpCtlBnetProgressBar2, bVisible);
 }
 
-// Edit-box change callback installed via D2WINEDITBOX_SetInputMode @004fdb00 into D2WinEditBox+0x26c (fpChangeCallback). Signature proven by RET 0x4 (1 stack arg, callee cleans) and MOV EAX,1.
-// 1.14d mac: 002bc483
-int __stdcall EditboxCallbackMainMenuShowDisconnectMessage2(void * pUnknown) {
-    ShowDisconnectMessage2();
-    return 1;
-}
-
 // 1.14d mac: 002bc179
 void __stdcall UIMenuYouWereDisconnectedFromBattleNet3() {
     uint16_t* pwszText;
