@@ -124,7 +124,7 @@ bool __stdcall DEBUG_IsValidDebugDirectorySize(uint32_t nDirSize) {
 namespace Fog::_3rdparty::crashy {
 
 // An NB10 record's signature into pModuleInfo (EAX), with no GUID. Nothing in 1.14d calls it.
-static void CopySignature(D2FogDebugModuleEntryStrc * pModuleInfo, CV_INFO_PDB20 * pDebugRecord) {
+void CopySignature(D2FogDebugModuleEntryStrc * pModuleInfo, CV_INFO_PDB20 * pDebugRecord) {
     pModuleInfo->dwPdbSignature = pDebugRecord->Signature;
     memset(&pModuleInfo->guidPdb, 0, sizeof(pModuleInfo->guidPdb));
 }
@@ -483,8 +483,6 @@ static void * keep_00404f60 = (0 ? (GetDebugDirectoryDetails(*(uint32_t *)0, *(u
 
 #if defined(_WIN32)
 namespace Fog::_3rdparty::crashy {
-
-static void * keep_00404860 = (0 ? (CopySignature(*(D2FogDebugModuleEntryStrc * *)0, *(CV_INFO_PDB20 * *)0), (void *)0) : (void *)0);
 
 static void * keep_00404890 = (0 ? (CopySignature(*(D2FogDebugModuleEntryStrc * *)0, *(CV_INFO_PDB70 * *)0), (void *)0) : (void *)0);
 
