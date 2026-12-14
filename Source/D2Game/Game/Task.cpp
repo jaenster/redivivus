@@ -632,7 +632,6 @@ void StaticFiniTaskQueueCriticalSections() {
 }
 #endif
 
-static void * keep_00564390 = (0 ? (EnterQueueCriticalSection(*(uint32_t *)0), (void *)0) : (void *)0);
 static void * keep_005643c0 = (0 ? (LeaveQueueCriticalSection(*(D2TaskQueueSlotStrc * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Game::GAME::Task
