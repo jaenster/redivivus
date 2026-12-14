@@ -2210,10 +2210,6 @@ BOOL __fastcall ItemEventItemSlowTarget(::SGAMEDATA * pGame, uint32_t nUnitEvent
     return 1;
 }
 
-static inline int SKILLNEC_IsBloodGolem(D2UnitStrc * pUnit) {
-    return pUnit && UnitGetType(pUnit) == UNIT_MONSTER && (!pUnit ? -1 : UnitGetClass(pUnit)) == 0x122;
-}
-
 // 1.14d mac: 00267a19
 int32_t __fastcall BloodGolemLifeLeech(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nHealAmount) {
     if (!pUnit) {
@@ -2221,7 +2217,13 @@ int32_t __fastcall BloodGolemLifeLeech(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
     }
 
     D2UnitStrc* pGolem = PLAYER::PlayerPets::GetUnitPetByTypeId(pGame, pUnit, PETTYPE_golem, 0);
-    if (!SKILLNEC_IsBloodGolem(pGolem)) {
+    if (!pGolem) {
+      return nHealAmount;
+    }
+    if (UnitGetType(pGolem) != UNIT_MONSTER) {
+      return nHealAmount;
+    }
+    if (D2Common::Units::GetClassId(pGolem) != 0x122) {
       return nHealAmount;
     }
     if (nHealAmount) {
