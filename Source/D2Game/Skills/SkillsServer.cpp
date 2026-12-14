@@ -1395,13 +1395,12 @@ void __fastcall ApplySkillToHitAndDamage(D2UnitStrc * pUnit, D2UnitStrc * pUnit2
     D2Common::Stats::StatsEx::AddUnitStat(pUnit2, UNITSTAT_damagepercent, nWeaponBonus, 0);
 }
 
-static void __stdcall sGetWeaponBySkillType(int32_t nSkillType, D2InventoryStrc * pInventory) {
+static inline D2UnitStrc * __stdcall sGetWeaponBySkillType(int32_t nSkillType, D2InventoryStrc * pInventory) {
     if (nSkillType == 5) {
-      D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, 4);
-      return;
+      return D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, 4);
     }
 
-    D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, 5);
+    return D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, 5);
 }
 
 // @sourcefile .\SKILLS\Skills.cpp
@@ -3692,13 +3691,7 @@ BOOL __fastcall SrvDoFuncThrow(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skill
     if (bHasWeaponInfo) {
       int32_t nThrowableStatVal;
       if (!nActiveWeaponHand) {
-        if (nActiveWeaponSlot == 5) {
-          nThrowableStatVal = 4;
-          pWeaponItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, 4);
-        } else {
-          nThrowableStatVal = 5;
-          pWeaponItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, 5);
-        }
+        pWeaponItem = sGetWeaponBySkillType(nActiveWeaponSlot, pInventory);
       }
 
       nThrowableStatVal = D2Common::ITEMS::Items::GetTxtItemTypesThrowable(pWeaponItem);
@@ -3745,13 +3738,7 @@ BOOL __fastcall SrvDoFuncLeftHandThrow(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
     if (bHasWeaponInfo) {
       int32_t nThrowableStat;
       if (nWeaponHand) {
-        if (nWeaponSlot == 5) {
-          nThrowableStat = 4;
-          pWeaponItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, 4);
-        } else {
-          nThrowableStat = 5;
-          pWeaponItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, 5);
-        }
+        pWeaponItem = sGetWeaponBySkillType(nWeaponSlot, pInventory);
       }
 
       nThrowableStat = D2Common::ITEMS::Items::GetTxtItemTypesThrowable(pWeaponItem);
@@ -4414,6 +4401,5 @@ void __fastcall CallD2UpdateStateWithOne(uint16_t * wszText, eD2States pfnMenuIn
     D2UpdateState((D2UnitStrc*)wszText, pfnMenuInstance, 1);
 }
 
-static void * keep_0056c670 = (0 ? (sGetWeaponBySkillType(*(int32_t *)0, *(D2InventoryStrc * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Game::SKILLS::SkillsServer
