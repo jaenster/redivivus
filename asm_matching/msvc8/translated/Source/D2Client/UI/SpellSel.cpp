@@ -1867,7 +1867,7 @@ void __stdcall SkilltreeFreeResources() {
 }
 
 static void __stdcall SkilltreeDrawSkillNode(eD2Skills eSkill, D2SkillsTxt * pSkillTxt, int32_t nDisplayLevel, int32_t nSkillIconState, GLOBALPALLETE nGlobalPaletteShift) {
-    D2SkillDescTxt* pSkillDesc = D2Common::Skills::GetSkillDescriptionInline(eSkill);
+    D2SkillDescTxt* pSkillDesc = D2Common::Skills::GetSkillDescription(eSkill);
     if (!pSkillDesc) {
       return;
     }
@@ -1983,7 +1983,7 @@ void __stdcall DrawSkillSkillsWithAvailableSkills() {
         continue;
       }
 
-      D2SkillDescTxt* pSkillDescTxt = D2Common::Skills::GetSkillDescriptionInline(eSkill);
+      D2SkillDescTxt* pSkillDescTxt = D2Common::Skills::GetSkillDescription(eSkill);
       if (!pSkillDescTxt || nSkillTreeActiveTab != pSkillDescTxt->skillpage) {
         continue;
       }
@@ -2072,7 +2072,7 @@ void __stdcall SkilltreeDrawAllSkillNodes() {
         continue;
       }
 
-      D2SkillDescTxt* pSkillDescTxt = D2Common::Skills::GetSkillDescriptionInline(eSkill);
+      D2SkillDescTxt* pSkillDescTxt = D2Common::Skills::GetSkillDescription(eSkill);
       if (!pSkillDescTxt || nSkillTreeActiveTab != pSkillDescTxt->skillpage) {
         continue;
       }

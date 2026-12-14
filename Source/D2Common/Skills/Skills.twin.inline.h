@@ -10,21 +10,6 @@
 
 namespace D2Common::Skills {
 
-// GetSkillDescription as the game inlines it at its call sites. Static inline, and in a header
-// only its callers include, for the reason Units.twin.inline.h gives: unused statics in
-// Skills.inline.h shift VC8's register and frame choices in every TU that includes it.
-static inline D2SkillDescTxt * GetSkillDescriptionInline(eD2Skills eSkillId) {
-    D2SkillsTxt* pSkillsTxt = TXT_Skills_GetLineInline(eSkillId);
-    if (pSkillsTxt) {
-      int nSkillDescIdx = pSkillsTxt->skilldesc;
-      if (nSkillDescIdx >= 0 && nSkillDescIdx < ITEMS::Items::sgptDataTable->nTxtSkillDescSize) {
-        return ITEMS::Items::sgptDataTable->pTxtSkillDesc + nSkillDescIdx;
-      }
-    }
-
-    return nullptr;
-}
-
 // MissileGetBoltSpeed as the game inlines it at its call sites (the client's meteor hit function
 // computes the centre missile's frame count with it in place).
 static inline int32_t MISSILE_GetBoltSpeedInline(eD2Skills eSkill, int32_t nSkillLevel) {
