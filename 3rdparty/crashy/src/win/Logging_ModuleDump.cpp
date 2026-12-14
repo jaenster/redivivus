@@ -143,7 +143,7 @@ static bool EnumModuleDebugInfo_TH32(int * pModuleList) {
 
 // Enumerates loaded modules into pModuleList: tries EnumModuleDebugInfo_PSAPI, then ...ViaToolhelp32, then tail-jumps to ...ViaPEB; returns the first success in AL.
 // Provenance: asm 00404f20..00404f3f; unreferenced in 1.14d (LogModules inlines the same chain at 00402f1f).
-static bool __stdcall EnumerateModules(int * pModuleList) {
+bool __stdcall EnumerateModules(int * pModuleList) {
     bool bVar1 = EnumModuleDebugInfo_PSAPI(pModuleList);
     if (bVar1) {
       return bVar1;
@@ -157,7 +157,5 @@ static bool __stdcall EnumerateModules(int * pModuleList) {
 
     return bVar1;
 }
-// Keeps the unreferenced 00404f20 in the image, as the original has it.
-static void * keep_00404f20 = (0 ? (EnumerateModules(*(int * *)0), (void *)0) : (void *)0);
 } // namespace Fog::_3rdparty::crashy
 #endif
