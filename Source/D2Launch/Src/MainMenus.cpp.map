@@ -4684,6 +4684,32 @@
       ]
     },
     {
+      "name": "UIMenuDisconnectAndReturnToMainMenu",
+      "address": "00434dd0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00434dd0"
+        }
+      ],
+      "namespace": "D2Launch",
+      "calledFunctions": [
+        "UIMenuDisconnectAndReturnToMainMenu",
+        "DisconnectFromBnet",
+        "UIMenuMainMenu"
+      ],
+      "usedTypes": [
+        "D2ControlMsg"
+      ],
+      "dh": "b8892dd9",
+      "paramStorage": [
+        [
+          "pControlMsg",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
       "name": "OnPressReturnToMainMenu",
       "address": "00434df0",
       "lines": [

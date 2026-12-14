@@ -8009,6 +8009,21 @@ BOOL __stdcall UIMenuMainMenuThunk(D2ControlMsg * pControlMsg) {
     return 1;
 }
 
+} // namespace D2Launch::MainMenus
+
+namespace D2Launch {
+
+// 1.14d mac: 002c2aa8
+BOOL __stdcall UIMenuDisconnectAndReturnToMainMenu(D2ControlMsg * pControlMsg) {
+    Launcher::DisconnectFromBnet();
+    MainMenus::UIMenuMainMenu();
+    return 1;
+}
+
+} // namespace D2Launch
+
+namespace D2Launch::MainMenus {
+
 // 1.14d mac: 002c3bdd
 BOOL __stdcall OnPressReturnToMainMenu(D2ControlMsg * pControlMsg) {
     UIMenuMainMenu();

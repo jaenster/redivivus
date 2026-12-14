@@ -40,13 +40,6 @@ void StrstrThunk(char * szText1, char * szText2) {
     strstr(szText1, szText2);
 }
 
-// 1.14d mac: 002c2aa8
-BOOL __stdcall UIMenuDisconnectAndReturnToMainMenu(D2ControlMsg * pControlMsg) {
-    Launcher::DisconnectFromBnet();
-    MainMenus::UIMenuMainMenu();
-    return 1;
-}
-
 // 1.14d mac: 002c3bf2
 BOOL __stdcall MainMenuConnectViaTCPIPAndSelectChar(D2ControlMsg * pControlMsg) {
     char cCurChar;
