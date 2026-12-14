@@ -54,7 +54,7 @@ void __thiscall InitializeKeys(char * pThis, volatile int32_t nSeed) {
       *pRandom++ = (uint8_t)rand();
     }
 
-    srand(_time32(nullptr));
+    srand((unsigned int)time(nullptr));
     int nKeyIdx = 0;
     for (int i = 0; i < (int)sizeof(aBlock); ++i) {
       if (!pThis[nKeyIdx]) {

@@ -1939,13 +1939,6 @@ void __fastcall TransformCdKeyToken(char * nCdKeyValue, uint32_t * pOutPublic, u
     }
 }
 
-// Returns _time32(pTime) with pTime passed in EAX (CRT inline time() copy).
-// Provenance: asm 00522bb0..00522bb9; unreferenced in 1.14d.
-static __time32_t __stdcall GetTime32B(__time32_t * pTime) {
-    __time32_t _Var1 = _time32(pTime);
-    return _Var1;
-}
-
 void __fastcall GenerateRandomString(char * szOutBuf, int32_t nLength) {
     srand(0x150b);
     int nCharIdx = 0;
@@ -1964,7 +1957,5 @@ void __fastcall GenerateRandomString(char * szOutBuf, int32_t nLength) {
     srand(_Seed);
     szOutBuf[nLength - 1] = '\0';
 }
-
-static void * keep_00522bb0 = (0 ? (GetTime32B(*(__time32_t * *)0), (void *)0) : (void *)0);
 
 } // namespace Bnclient::_net_sid

@@ -4,6 +4,28 @@
   "file": "Source/Bnclient/grid.cpp",
   "functions": [
     {
+      "name": "time",
+      "address": "00522bb0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00522bb0"
+        }
+      ],
+      "calledFunctions": [
+        "_time32"
+      ],
+      "usedTypes": [
+        "time_t"
+      ],
+      "paramStorage": [
+        [
+          "_Time",
+          "EAX:4"
+        ]
+      ]
+    },
+    {
       "name": "InitializeKeys",
       "address": "00522c30",
       "lines": [
@@ -20,7 +42,7 @@
         "exit",
         "srand",
         "rand",
-        "_time32",
+        "time",
         "ShaInitialize",
         "ShaHash",
         "ShaDestroy",
