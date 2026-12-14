@@ -38,6 +38,34 @@
       ]
     },
     {
+      "name": "BitStreamCopyState",
+      "address": "0060b160",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0060b160"
+        }
+      ],
+      "namespace": "D2CMP::SRC::CelCmp",
+      "calledFunctions": [
+        "BitStreamCopyState"
+      ],
+      "usedTypes": [
+        "D2CodecBitStateStrc"
+      ],
+      "dh": "d211cb12",
+      "paramStorage": [
+        [
+          "dest",
+          "ECX:4"
+        ],
+        [
+          "src",
+          "EAX:4"
+        ]
+      ]
+    },
+    {
       "name": "BitStreamGetByteOffset",
       "address": "0060b180",
       "lines": [

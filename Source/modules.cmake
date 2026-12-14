@@ -761,7 +761,7 @@ set(D2_MODULE_D2CMP_UNITS
     Source/D2CMP/D2CMPRoot.cpp  # 005fde50, 6 runs
     Source/D2CMP/Src/TileProjects.cpp  # 006006b0, 1 run
     Source/D2CMP/Pallete.cpp  # 006008d0, 1 run
-    Source/D2CMP/Src/CelCmp.cpp  # 00600c90, 12 runs
+    Source/D2CMP/Src/CelCmp.cpp  # 00600c90, 11 runs
     Source/D2CMP/Src/stpl_CELLIST.cpp  # 00601b80, 17 runs
     Source/D2CMP/Src/stpl_TCELENTRY.cpp  # 00601fa0, 6 runs
     Source/D2CMP/Src/CelCmp/TCELENTRY.cpp  # 00602a40, 1 run
@@ -776,7 +776,7 @@ set(D2_MODULE_D2CMP_UNITS
     Source/D2CMP/Src/Tilecmp.cpp  # 006094b0, 1 run
     Source/D2CMP/Src/GfxHash.cpp  # 0060a9d0, 2 runs
     Source/D2CMP/Src/CelDataHash.cpp  # 0060aeb0, 1 run
-    Source/D2CMP/Src/Codec.cpp  # 0060b140, 2 runs
+    Source/D2CMP/Src/Codec.cpp  # 0060b140, 1 run
     Source/D2CMP/Src/FindTiles.cpp  # 0060cd70, 1 run
     Source/D2CMP/Src/Raw.cpp  # 0060d190, 1 run
     Source/D2CMP/Src/SubTile.cpp  # 0060d310, 2 runs

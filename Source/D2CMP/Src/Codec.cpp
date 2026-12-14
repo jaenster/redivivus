@@ -148,6 +148,13 @@ static LONG lpAddend_008f03e4 = 0; D2_STATIC_GUARD(lpAddend_008f03e4, "lpAddend_
 
 namespace D2CMP::SRC::CelCmp {
 
+static void __fastcall BitStreamCopyState(D2CodecBitStateStrc * dest, D2CodecBitStateStrc * src) {
+    dest->pStreamStart = src->pStreamStart;
+    dest->pCurWord = src->pCurWord;
+    dest->nReserved08 = src->nReserved08;
+    dest->nBitOffset = src->nBitOffset;
+}
+
 uint8_t * __fastcall BitStreamGetByteOffset(D2CodecBitStateStrc * pBitState) {
     int nBitPosAligned = pBitState->nBitOffset + 7;
     return (uint8_t*)(nBitPosAligned / 8 + (char*)pBitState->pCurWord);
@@ -876,5 +883,7 @@ void __stdcall GfxFreeGlobalCriticalSection() {
 
     /* LPCRITICAL_SECTION lpCriticalSection for DeleteCriticalSection */ DeleteCriticalSection(&gCelDecompressCritSect);
 }
+
+static void * keep_0060b160 = (0 ? (BitStreamCopyState(*(D2CodecBitStateStrc * *)0, *(D2CodecBitStateStrc * *)0), (void *)0) : (void *)0);
 
 } // namespace D2CMP::SRC::CelCmp

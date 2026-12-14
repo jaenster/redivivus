@@ -2605,13 +2605,6 @@ void __stdcall GfxSetSpriteCacheFreeCallback(pfnLruFreeEntry pfnFreeEntry) {
     SpriteCache::SetFreeEntryCallback(pfnFreeEntry);
 }
 
-static void __fastcall BitStreamCopyState(D2CodecBitStateStrc * dest, D2CodecBitStateStrc * src) {
-    dest->pStreamStart = src->pStreamStart;
-    dest->pCurWord = src->pCurWord;
-    dest->nReserved08 = src->nReserved08;
-    dest->nBitOffset = src->nBitOffset;
-}
-
 void __fastcall ApplyColorKeyToAllPixels(void * pFrameData, pfnTilecmpPixelCallback pfnPixelCallback, uint32_t dwColorKey) {
     uint32_t dwColorKeyRGB = (((uint8_t)(dwColorKey >> 0x10) << 8) + (uint8_t)(dwColorKey >> 8) << 8) + (uint8_t)dwColorKey;
     uint8_t* pPixel = (uint8_t*)pFrameData + sizeof(DC6Block);
@@ -2627,7 +2620,5 @@ void __fastcall ApplyColorKeyToAllPixels(void * pFrameData, pfnTilecmpPixelCallb
 // The cel-list cache: a real object, built by the compiler's dynamic initializer (006cafc0) and
 // destroyed by its atexit destructor (006cb4c0).
 TSExportTableSync<::CELLIST, HCELLIST__*, HLOCKEDCELLIST__*, CCritSect, 0> gCelCmpCacheHandler; D2_GLOBAL_GUARD(gCelCmpCacheHandler, "D2CMP::SRC::CelCmp::gCelCmpCacheHandler");
-
-static void * keep_0060b160 = (0 ? (BitStreamCopyState(*(D2CodecBitStateStrc * *)0, *(D2CodecBitStateStrc * *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2CMP::SRC::CelCmp
