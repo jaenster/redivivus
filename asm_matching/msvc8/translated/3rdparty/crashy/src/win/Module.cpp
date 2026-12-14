@@ -396,7 +396,7 @@ bool __fastcall EnumModuleDebugInfo_Undocumented(int * pModuleList) {
     return true;
 }
 
-static void __stdcall GetDebugDirectoryDetails(uint32_t dwParam, uint32_t * pnRVA, uint32_t * pnSize, uint8_t * pOptHeader) {
+void __stdcall GetDebugDirectoryDetails(uint32_t dwParam, uint32_t * pnRVA, uint32_t * pnSize, uint8_t * pOptHeader) {
     IMAGE_OPTIONAL_HEADER64* pOptHeader64 = (IMAGE_OPTIONAL_HEADER64*)pOptHeader; // steer-ok: winnt.h IMAGE_OPTIONAL_HEADER64
     if (pOptHeader64->NumberOfRvaAndSizes > 6) {
       IMAGE_DATA_DIRECTORY dir = pOptHeader64->DataDirectory[6];
@@ -455,15 +455,6 @@ static uint8_t ExtractDebugInfo(CV_INFO_PDB70 * pDebugRecord, D2FogDebugModuleEn
     pModuleInfo->guidPdb = pDebugRecord->Signature;
     return 1;
 }
-
-}}} // namespace Fog::_3rdparty::crashy
-
-#endif
-
-#if defined(_WIN32)
-namespace Fog { namespace _3rdparty { namespace crashy {
-
-static void * keep_00404f40 = (0 ? (GetDebugDirectoryDetails(*(uint32_t *)0, *(uint32_t * *)0, *(uint32_t * *)0, *(uint8_t * *)0), (void *)0) : (void *)0);
 
 }}} // namespace Fog::_3rdparty::crashy
 
