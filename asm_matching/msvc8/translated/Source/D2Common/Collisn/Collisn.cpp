@@ -574,8 +574,6 @@ static inline D2BoundingBoxStrc * __fastcall BoundingBox(D2BoundingBoxStrc * pBo
     return pBox;
 }
 
-static void * keep_0064d0d0 = (0 ? (BoundingBox(*(D2BoundingBoxStrc * *)0, *(int32_t *)0, *(int32_t *)0, *(uint32_t *)0, *(uint32_t *)0), (void *)0) : (void *)0);
-
 // ORs the collision flags of the center cell plus its four cardinal neighbours (N/S/E/W) at (nX,nY) in the room collision grid, masked by eCollisionFlag. Handles edge/boundary cases by fetching adjacent-room flags via CheckCollision_BlockPlayerMissile_Internal1 when any neighbour lies outside the current room grid. Returns the combined masked flags, or eCollisionFlag if the room/grid is missing.
 // 1.14d mac: 001365d8
 static eCollisionFlags __stdcall sCheckCollisionCross(D2RoomStrc * pRoom, int32_t nX, int32_t nY, int32_t eCollisionFlag)
