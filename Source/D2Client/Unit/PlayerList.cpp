@@ -189,6 +189,4 @@ void __fastcall SetFlag(int32_t nUnitGUID, int32_t nRosterGUID, uint32_t nFlag) 
     pEntry->nFlags |= nFlag;
 }
 
-static void * keep_004dc2f0 = (0 ? (FindEntry(*(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
-
 } // namespace D2Client::UNIT::PlayerList
