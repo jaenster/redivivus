@@ -726,6 +726,35 @@ class CompareTests(unittest.TestCase):
         self.assertFalse(path.exists())
         self.assertEqual(path.with_suffix(".previous.pdb").read_bytes(), data)
 
+    def test_headers_follow_the_product_checksum(self):
+        def image(key):
+            raw = bytearray(0x1400)
+            header = 0x108 + 8 * ((key >> 5) % 3 + 1)
+            struct.pack_into("<I", raw, 0x3C, header)
+            struct.pack_into("<4sI", raw, 0x100, b"Rich", key)
+            struct.pack_into("<4sH", raw, header, b"PE\0\0", 0x14C)
+            struct.pack_into("<I", raw, header + 84, 0x1000)
+            raw[header + 248 : header + 256] = b".text\0\0\0"
+            raw[0x1000:0x1004] = b"code"
+            return bytes(raw)
+
+        ref = image(2 << 5)
+        self.assertEqual(compare.product_block(ref), (2 << 5, 0x120))
+        self.assertIs(compare.at_reference_headers(ref, ref), ref)
+        for key in (0, 1 << 5):
+            moved = compare.at_reference_headers(ref, image(key))
+            self.assertEqual(moved[:0x100] + moved[0x108:], ref[:0x100] + ref[0x108:])
+            self.assertEqual(verify.at_reference_headers(ref, image(key)), moved)
+            self.assertEqual(compare.at_reference_headers(image(key), ref)[0x108:], image(key)[0x108:])
+        other = bytearray(image(0))
+        struct.pack_into("<I", other, 0x104, 2 << 5)
+        with self.assertRaisesRegex(ValueError, "padding"):
+            compare.at_reference_headers(ref, bytes(other))
+        full = bytearray(image(0))
+        full[0xFFF] = 1
+        with self.assertRaisesRegex(ValueError, "No room"):
+            compare.at_reference_headers(ref, bytes(full))
+
     def test_tail_uses_the_probe_address(self):
         for shift in (0, 512):
             va = 0x6C9A38 + shift

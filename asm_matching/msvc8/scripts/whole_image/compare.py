@@ -6,6 +6,7 @@ import hashlib
 import json
 import os
 import re
+import struct
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -92,6 +93,45 @@ def function_map(text):
 
 def matches(left, right):
     return sum(x == y for x, y in zip(left, right))
+
+
+def product_block(raw):
+    """The checksum of LINK's product block and the offset of the PE header behind it."""
+    header = struct.unpack_from("<I", raw, 0x3C)[0]
+    marker = raw.rfind(b"Rich", 0x80, header)
+    if marker < 0:
+        raise ValueError("Missing product block")
+    key = struct.unpack_from("<I", raw, marker + 4)[0]
+    # LINK ends the block with one to three zero quadwords, chosen by the checksum.
+    padding = 8 * ((key >> 5) % 3 + 1)
+    if header != marker + 8 + padding or any(raw[marker + 8 : header]):
+        raise ValueError("Unexpected padding after the product block")
+    return key, header
+
+
+def at_reference_headers(ref, raw):
+    """Return the image with its PE header at the reference offset.
+
+    A link with other objects than the original's has another product
+    checksum, so its headers can start 8 or 16 bytes away. Only such a link
+    is adjusted. The original's own product block fixes the offset.
+    """
+    key, header = product_block(raw)
+    expected, target = product_block(ref)
+    if header == target:
+        return raw
+    if key == expected:
+        raise ValueError("Equal product blocks with different padding")
+    end = struct.unpack_from("<I", raw, header + 84)[0]
+    body = raw[header:end]
+    shift = target - header
+    if shift > 0:
+        if any(body[-shift:]):
+            raise ValueError("No room to move the PE header")
+        moved = raw[:header] + bytes(shift) + body[:-shift]
+    else:
+        moved = raw[: header + shift] + body + bytes(-shift)
+    return moved[:0x3C] + struct.pack("<I", target) + moved[0x40:] + raw[end:]
 
 
 def relocations(image):
@@ -473,7 +513,8 @@ def archive_stale_reports(directory, digest):
 
 def compare(directory):
     ref, original = reference()
-    raw = (directory / "Game.exe").read_bytes()
+    linked = (directory / "Game.exe").read_bytes()
+    raw = at_reference_headers(ref, linked)
     built = read_pe(raw)
     same = matches(ref, raw)
     common = min(len(ref), len(raw))
@@ -508,8 +549,9 @@ def compare(directory):
         )
     stats = dict(
         original_sha256=SHA256,
-        linked_sha256=hashlib.sha256(raw).hexdigest(),
-        identical=ref == raw,
+        linked_sha256=hashlib.sha256(linked).hexdigest(),
+        identical=ref == linked,
+        linked_header_offset=struct.unpack_from("<I", linked, 0x3C)[0],
         original_bytes=len(ref),
         linked_bytes=len(raw),
         equal_file_offsets=same,

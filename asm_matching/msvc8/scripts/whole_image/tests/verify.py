@@ -41,6 +41,40 @@ def image_sections(image):
     return opt, sections
 
 
+def at_reference_headers(reference, image):
+    """Give an intermediate link the PE header offset of the reference.
+
+    LINK ends its toolchain record with one to three zero quadwords, chosen
+    by the record's checksum. Only a link with another checksum may start
+    its PE header elsewhere. The section contents do not move.
+    """
+    if image[60:64] == reference[60:64]:
+        return image
+    found = []
+    for raw in (reference, image):
+        header = struct.unpack_from("<I", raw, 60)[0]
+        marker = raw.rfind(b"Rich", 0x80, header)
+        if marker < 0:
+            raise ValueError("Missing toolchain record")
+        key = struct.unpack_from("<I", raw, marker + 4)[0]
+        if header != marker + 8 + 8 * ((key >> 5) % 3 + 1) or any(raw[marker + 8 : header]):
+            raise ValueError("Unexpected padding after the toolchain record")
+        found.append((key, header))
+    (expected, target), (key, header) = found
+    if key == expected:
+        raise ValueError("Equal toolchain records with different padding")
+    end = struct.unpack_from("<I", image, header + 84)[0]
+    body = image[header:end]
+    shift = target - header
+    if shift > 0:
+        if any(body[-shift:]):
+            raise ValueError("No room to move the PE header")
+        moved = image[:header] + bytes(shift) + body[:-shift]
+    else:
+        moved = image[: header + shift] + body + bytes(-shift)
+    return moved[:60] + struct.pack("<I", target) + moved[64:] + image[end:]
+
+
 def text_section(image):
     opt, sections = image_sections(image)
     base = struct.unpack_from("<I", image, opt + 28)[0]
@@ -425,8 +459,8 @@ def signature_check(directory, stats, original):
 
 def compare_control(directory, control):
     """Isolate the library change, allowing LINK to generate fresh build metadata."""
-    before = (control / "Game.exe").read_bytes()
     after = (directory / "Game.exe").read_bytes()
+    before = at_reference_headers(after, (control / "Game.exe").read_bytes())
     if len(before) != len(after):
         raise ValueError("Compression control and archive link have different lengths")
     allowed = {"PKWARE", "Relocations", "Rich header", "TimeDateStamp", "PDB identity", "CheckSum"}
@@ -454,10 +488,11 @@ def build_root(directory):
 def check_historical_input(directory, reference, built):
     """Isolate the new SDK and grouping inputs from the archive link."""
     base = build_root(directory) / "with-archive/packaged"
-    before = (base / "Game.exe").read_bytes()
+    control = (base / "Game.exe").read_bytes()
+    before = at_reference_headers(reference, control)
     manifest = json.loads((directory.parent / "inputs.json").read_text(encoding="utf-8"))
     if (
-        manifest["baseline_sha256"] != hashlib.sha256(before).hexdigest()
+        manifest["baseline_sha256"] != hashlib.sha256(control).hexdigest()
         or manifest["linked_sha256"] != hashlib.sha256(built).hexdigest()
     ):
         raise ValueError("The historical build inventory belongs to different files")
@@ -860,7 +895,8 @@ def write_summary(
 
 def verify(directory, original, audit):
     left = original.read_bytes()
-    right = (directory / "Game.exe").read_bytes()
+    linked = (directory / "Game.exe").read_bytes()
+    right = at_reference_headers(left, linked)
     if hashlib.sha256(left).hexdigest() != GOLD:
         raise ValueError("Incorrect 1.14d reference")
     if text_section(left) != text_section(right):
@@ -883,14 +919,14 @@ def verify(directory, original, audit):
     stats = json.loads((directory / "comparison.json").read_text(encoding="utf-8"))
     checks = {
         "original_sha256": GOLD,
-        "linked_sha256": hashlib.sha256(right).hexdigest(),
+        "linked_sha256": hashlib.sha256(linked).hexdigest(),
         "original_bytes": len(left),
         "linked_bytes": len(right),
         "equal_file_offsets": min(len(left), len(right)) - diff,
         "different_in_common_prefix": diff,
         "missing_tail": max(0, len(left) - len(right)),
         "extra_tail": max(0, len(right) - len(left)),
-        "identical": left == right,
+        "identical": left == linked,
     }
     for key, value in checks.items():
         if stats[key] != value:
