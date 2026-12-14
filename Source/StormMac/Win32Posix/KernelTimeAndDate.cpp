@@ -13,6 +13,9 @@
 #include <time.h>
 
 #include "Source/StormMac/Win32Posix/Win32PosixKernelPriv.h"
+#include "Source/StormMac/Win32Posix/Win32PosixClock.h"
+
+extern "C" Win32PosixClockHook gpfnWin32PosixClockHook = nullptr;
 
 namespace {
 
@@ -103,16 +106,41 @@ constexpr clockid_t CLOCK_UPTIME_RAW = CLOCK_MONOTONIC;
 }  // namespace
 #endif
 
-extern "C" DWORD GetTickCount() {
+namespace {
+uint64_t Hooked(uint32_t nClock, uint64_t nValue) {
+    Win32PosixClockHook pfnHook = gpfnWin32PosixClockHook;
+    return pfnHook ? pfnHook(nClock, nValue) : nValue;
+}
+
+DWORD TickCountNow() {
     return (DWORD)(clock_gettime_nsec_np(CLOCK_MONOTONIC) / 1000000);
 }
 
+// The real-time clock in FILETIME units, through the hook, and back to a timespec.
+struct timespec RealTimeNow(uint32_t nClock) {
+    struct timespec t;
+    clock_gettime(CLOCK_REALTIME, &t);
+    if (gpfnWin32PosixClockHook) {
+        const uint64_t n = Hooked(nClock, (uint64_t)(kUnixEpochTicks + (int64_t)t.tv_sec * kTicksPerSecond + t.tv_nsec / 100));
+        const int64_t nUnix = (int64_t)n - kUnixEpochTicks;
+        t.tv_sec = (time_t)(nUnix / kTicksPerSecond);
+        t.tv_nsec = (long)((nUnix % kTicksPerSecond) * 100);
+    }
+    return t;
+}
+}  // namespace
+
+extern "C" DWORD GetTickCount() {
+    return (DWORD)Hooked(kWin32PosixClockGetTickCount, TickCountNow());
+}
+
 DWORD timeGetTime(void) {
-    return GetTickCount();
+    return (DWORD)Hooked(kWin32PosixClockTimeGetTime, TickCountNow());
 }
 
 extern "C" BOOL QueryPerformanceCounter(LARGE_INTEGER* lpPerformanceCount) {
-    lpPerformanceCount->QuadPart = (LONGLONG)(clock_gettime_nsec_np(CLOCK_UPTIME_RAW) / 100);
+    lpPerformanceCount->QuadPart =
+        (LONGLONG)Hooked(kWin32PosixClockQueryPerformanceCounter, clock_gettime_nsec_np(CLOCK_UPTIME_RAW) / 100);
     return TRUE;
 }
 
@@ -122,16 +150,14 @@ extern "C" BOOL QueryPerformanceFrequency(LARGE_INTEGER* lpFrequency) {
 }
 
 void GetSystemTime(LPSYSTEMTIME lpSystemTime) {
-    struct timespec t;
-    clock_gettime(CLOCK_REALTIME, &t);
+    struct timespec t = RealTimeNow(kWin32PosixClockGetSystemTime);
     struct tm tm;
     gmtime_r(&t.tv_sec, &tm);
     SystemTimeFromTm(tm, t.tv_nsec, lpSystemTime);
 }
 
 void GetLocalTime(LPSYSTEMTIME lpSystemTime) {
-    struct timespec t;
-    clock_gettime(CLOCK_REALTIME, &t);
+    struct timespec t = RealTimeNow(kWin32PosixClockGetLocalTime);
     struct tm tm;
     localtime_r(&t.tv_sec, &tm);
     SystemTimeFromTm(tm, t.tv_nsec, lpSystemTime);
