@@ -237,7 +237,7 @@ void __fastcall EndOfFrameAiDispatch(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
 
     const eD2MonsterAnimMode eAnimMode = !pUnit ? eD2MonsterAnimMode_ns::Death : UnitGetMode(pUnit);
     const int32_t nClassBaseId = D2Common::Units::GetType(pUnit) == UNIT_MONSTER ? MONSTER_GetClassBaseIdInline(UnitGetClass(pUnit)) : -1;
-    const int32_t nBaseId = D2Common::DATATBLS::MonsterTbls::ValidateClassIdInline(nClassBaseId);
+    const int32_t nBaseId = D2Common::DATATBLS::MonsterTbls::CheckClassId(nClassBaseId);
     const D2MonStatsTxt* pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(nClassBaseId);
     if (pMonStatsTxt->SplEndGeneric) {
       if (nBaseId == MonsterUnitCarrionBird1) {
