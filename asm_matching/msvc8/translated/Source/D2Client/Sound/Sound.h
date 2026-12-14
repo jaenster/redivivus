@@ -262,8 +262,6 @@ int __fastcall StopSound(int32_t nSoundId);
 int32_t __fastcall IsChannelPlaying(int32_t nSoundGroup);
 struct D2SoundChannelStrc * __stdcall SetChannelProperties(int32_t nSoundGroup, intptr_t pListKey, struct D2SoundChannelStrc * nExcludeChannel);
 struct D2SoundChannelStrc * __fastcall CalcDistance(int32_t pThis, int, struct D2SoundChannelStrc * nExcludeChannel);
-// codegen-chosen: sCalcUnitDistance is file-static in SoundInst.cpp; this unused declaration keeps the header's declaration count
-void __stdcall SOUND_CalculateUnitDistance_PhaseSlot();
 void __fastcall PlayEnvironmentSound(int32_t nSoundId, int32_t nPosX, int32_t nPosY, int32_t nPosZ);
 int __fastcall SoundPlaySound(eD2Sounds nSoundId, struct D2UnitStrc * pUnit, int32_t nDelay, int32_t nVolume, int32_t nParam);
 int __fastcall SetMasterVolume(int32_t nSoundId);
