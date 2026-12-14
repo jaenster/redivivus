@@ -1630,29 +1630,6 @@ void LogWithCategoryVarArgs(char * szText1, char * szText2, ...) {
     EnqueueFormattedLogMessage(szText1, 0, 0, szText2, __va);
 }
 
-#if defined(_WIN32)
-int __stdcall IsWindowsNT() {
-    _OSVERSIONINFOA sVersionInfo;
-    memset(&sVersionInfo, 0, sizeof(sVersionInfo));
-    /* LPOSVERSIONINFOA lpVersionInformation for GetVersionExA */ sVersionInfo.dwOSVersionInfoSize = sizeof(sVersionInfo);
-    BOOL bGotVersion = GetVersionExA(&sVersionInfo);
-    if (!bGotVersion) {
-      return 0;
-    }
-
-    return (uint32_t)(sVersionInfo.dwPlatformId == 2);
-}
-#endif
-
-#if !defined(_WIN32)
-// 1.14d mac: 002f731d
-// The Mac build has no Windows NT: the check the init code makes (the error manager, the QServer's
-// local mode) is this stub, always zero.
-int __stdcall IsWindowsNT() {
-    return 0;
-}
-#endif
-
 void __stdcall UnwindDestructor2() {
 
 }

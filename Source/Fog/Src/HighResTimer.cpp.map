@@ -143,6 +143,26 @@
       ]
     },
     {
+      "name": "IsWindowsNT",
+      "address": "00410960",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00410960"
+        }
+      ],
+      "namespace": "Fog::Src::LogManager",
+      "calledFunctions": [
+        "IsWindowsNT",
+        "memset",
+        "__security_check_cookie"
+      ],
+      "usedTypes": [
+        "_OSVERSIONINFOA"
+      ],
+      "dh": "e8d20702"
+    },
+    {
       "name": "InitHighResTimer",
       "address": "004109d0",
       "lines": [

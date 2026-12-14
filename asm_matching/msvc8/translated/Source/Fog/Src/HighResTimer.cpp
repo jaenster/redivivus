@@ -1,10 +1,11 @@
-// The high-res timer's start-up and read side: its own 1.14d object (004109d0..00410b04).
-// InitHighResTimer's assert reports line 60, after LogManager.cpp's last asserts at lines
-// 299..371, so a new file starts before it; and both functions call Atomic64Store and
-// Atomic64Load as opaque functions (the original keeps every argument store), which a caller
-// in LogManager.cpp, where those bodies are, does not. On the Mac the two functions and the
-// timer lock's DeleteCriticalSection are likewise one run (002f7257..002f731c), away from
-// LogManager at 002f02xx. The name is from the content; no __FILE__ names it.
+// The high-res timer and the system queries before it: their own 1.14d object
+// (00410790..00410b04). The object starts with its own out-of-line copy of time() (00410790),
+// so DeleteHighResTimerLock..IsWindowsNT (004107a0..004109cc), which lie between that copy and
+// InitHighResTimer, belong to it. InitHighResTimer's assert reports line 60, after
+// LogManager.cpp's last asserts at lines 299..371, so a new file starts before it. On the Mac
+// the two timer functions, the timer lock's DeleteCriticalSection and the IsWindowsNT stub
+// (002f731d) are likewise one run from 002f7257, away from LogManager at 002f02xx. The name is
+// from the content; no __FILE__ names it.
 
 #include "Source/Fog/Src/LogManager.h"
 #include "Source/Fog/Src/ErrorManager.h"
@@ -139,6 +140,29 @@ void GetGlobalMemoryStatus(LPMEMORYSTATUS pMemoryStatus) {
     memset(pMemoryStatus, 0, sizeof(*pMemoryStatus));
     /* LPMEMORYSTATUS lpBuffer for GlobalMemoryStatus */ pMemoryStatus->dwLength = sizeof(*pMemoryStatus);
     GlobalMemoryStatus(pMemoryStatus);
+}
+#endif
+
+#if defined(_WIN32)
+int __stdcall IsWindowsNT() {
+    _OSVERSIONINFOA sVersionInfo;
+    memset(&sVersionInfo, 0, sizeof(sVersionInfo));
+    /* LPOSVERSIONINFOA lpVersionInformation for GetVersionExA */ sVersionInfo.dwOSVersionInfoSize = sizeof(sVersionInfo);
+    BOOL bGotVersion = GetVersionExA(&sVersionInfo);
+    if (!bGotVersion) {
+      return 0;
+    }
+
+    return (uint32_t)(sVersionInfo.dwPlatformId == 2);
+}
+#endif
+
+#if !defined(_WIN32)
+// 1.14d mac: 002f731d
+// The Mac build has no Windows NT: the check the init code makes (the error manager, the QServer's
+// local mode) is this stub, always zero.
+int __stdcall IsWindowsNT() {
+    return 0;
 }
 #endif
 
