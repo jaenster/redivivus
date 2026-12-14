@@ -367,27 +367,11 @@ uint32_t __fastcall StepAndCreateTrailEffects(D2UnitStrc * pUnit) {
 }
 
 // The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_23(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlags >> 23 & 1;
-}
-
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
 static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_5(D2UnitStrc * p) {
     if (!p) {
         return 0;
     }
     return p->eUnitFlagsEx >> 5 & 1;
-}
-
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_21(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlags >> 21 & 1;
 }
 
 // Per-frame client-side unit update dispatcher. Skips units with a pending-removal flag and sends packet 0x4B if flagged. For valid units: removes timed-out stat lists, updates particle position and overlay animations, then dispatches to the per-type frame handler (player mode, monster nameplate, object, missile, or item animation). After dispatch, resolves the unit via client/server hash table and flushes its incoming packet buffer.
@@ -396,7 +380,7 @@ void __fastcall UpdateUnitFrame(D2UnitStrc * pDynamicPath) {
     eD2UnitType eUnitType;
     int32_t nUnitGUID;
     D2UnitStrc* pPlayerUnit_lcl = Player::GetPlayerUnitUI();
-    if (pPlayerUnit_lcl == pDynamicPath || !pDynamicPath || !FlagBit_D2UnitStrc_eUnitFlags_23(pDynamicPath)) {
+    if (pPlayerUnit_lcl == pDynamicPath || !pDynamicPath || !D2Common::Units::CheckFlags(pDynamicPath, 0x800000)) {
       uint32_t bIsServerSide;
       D2Common::Stats::StatsEx::RemoveStatListAfterTimeout(pDynamicPath, 0);
       Engine::Particle::UpdatePosition(pDynamicPath);
@@ -442,7 +426,7 @@ void __fastcall UpdateUnitFrame(D2UnitStrc * pDynamicPath) {
         pDynamicPath->eUnitFlags &= -8388609;
         pDynamicPath->eUnitFlagsEx &= -33;
       }
-      if (FlagBit_D2UnitStrc_eUnitFlags_21(pDynamicPath)) {
+      if (D2Common::Units::CheckFlags(pDynamicPath, UNITFLAG_ISASYNC)) {
         CUnit::RemoveFromClientHashTable(UnitGetId(pDynamicPath), UnitGetType(pDynamicPath));
         return;
       }
