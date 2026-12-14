@@ -445,6 +445,16 @@ Source/Fog/Src/ErrorManager.h	105	NOTWIN	Mac: void WriteCrashReportProcessInfo (
 Source/Fog/Src/ErrorManager.h	140	CARBON	Mac: void DumpLog prototype = CRASHY_Exit-ending Mac filter; Win: int SEH disposition
 Source/Fog/Src/Excel/Excel.cpp	1344	MAC	Mac: EXCEL_WalkTable20, TXT_SwapTableRecords, FOG_GetStringFromLinkIndex, plain C 1.14d Mac-only functions
 Source/Fog/Src/Excel/Excel.h	82	MAC	Mac: TXT_SwapTableRecords prototype (plain C, 1.14d Mac)
+Source/Fog/Src/HighResTimer.cpp	38	MAC	Win: Atomic64Store (LOCK CMPXCHG8B); 1.14d Mac uses plain stores instead, no Carbon involved
+Source/Fog/Src/HighResTimer.cpp	73	MAC	Win: Atomic64Load (LOCK CMPXCHG8B); 1.14d Mac uses plain loads instead, no Carbon involved
+Source/Fog/Src/HighResTimer.cpp	115	NOTWIN	Win: GetDiskFreeSpaceA, LoadLibraryA/GetProcAddress GetDiskFreeSpaceEx (disk query)
+Source/Fog/Src/HighResTimer.cpp	148	NOTWIN	Win: GlobalMemoryStatus (Windows-only memory query)
+Source/Fog/Src/HighResTimer.cpp	156	NOTWIN	Win: IsWindowsNT via GetVersionExA (version query)
+Source/Fog/Src/HighResTimer.cpp	170	NOTWIN	Mac: IsWindowsNT stub returns 0 (portable replacement for GetVersionExA)
+Source/Fog/Src/HighResTimer.cpp	179	MAC	Mac: InitHighResTimer plain stores (InitializeCriticalSection, GetTickCount, _time32); Win: Atomic64 self-test
+Source/Fog/Src/HighResTimer.cpp	214	MAC	Mac: plain read of gHighResTimerInitTimestamp; Win: Atomic64Load
+Source/Fog/Src/HighResTimer.cpp	220	CARBON	Win: GetThreadPriority/SetThreadPriority (normal Win32; Win32Mac lacks GetThreadPriority)
+Source/Fog/Src/HighResTimer.cpp	230	MAC	Mac: plain store of gHighResTimerInitTimestamp; Win: Atomic64Store
 Source/Fog/Src/LogManager.cpp	5	NOTWIN	Mac: #include Debug.h for FileToolsGetExecutableFolderPath in the Mac logs-folder body (portable replacement) LAYER (pairs with the Mac logs-folder body at 893)
 Source/Fog/Src/LogManager.cpp	545	NOTWIN	Win: GetTimestamp = __rdtsc (Windows-only CPU query, x86)
 Source/Fog/Src/LogManager.cpp	552	NOTWIN	Win: BenchmarkCpuSpeed: QueryPerformanceCounter, rdtsc, thread priority (CPU speed query)
@@ -457,17 +467,6 @@ Source/Fog/Src/LogManager.cpp	1737	NOTWIN	Win: tSehFrame.TryLevel = 0 (SEH)
 Source/Fog/Src/LogManager.cpp	1742	NOTWIN	Win: tSehFrame.TryLevel = -2 (SEH)
 Source/Fog/Src/LogManager.cpp	1781	NOTWIN	Win: ExceptionList restore (SEH)
 Source/Fog/Src/LogManager.cpp	1789	CARBON	Mac: CreateThread with extra "LogThread" name arg (Win32MacKernel.h signature)
-Source/Fog/Src/LogManager.cpp	1885	MAC	Win: Atomic64Store (LOCK CMPXCHG8B); 1.14d Mac uses plain stores instead, no Carbon involved
-Source/Fog/Src/LogManager.cpp	1905	MAC	Win: Atomic64Load (LOCK CMPXCHG8B); 1.14d Mac uses plain loads instead, no Carbon involved
-Source/Fog/Src/LogManager.cpp	1927	NOTWIN	Win: GetDiskFreeSpaceA, LoadLibraryA/GetProcAddress GetDiskFreeSpaceEx (disk query)
-Source/Fog/Src/LogManager.cpp	1960	NOTWIN	Win: GlobalMemoryStatus (Windows-only memory query)
-Source/Fog/Src/LogManager.cpp	1968	NOTWIN	Win: IsWindowsNT via GetVersionExA (version query)
-Source/Fog/Src/LogManager.cpp	1982	MAC	Mac: InitHighResTimer plain stores (InitializeCriticalSection, GetTickCount, _time32); Win: Atomic64 self-test
-Source/Fog/Src/LogManager.cpp	2015	CARBON	Win: nPriority local for Get/SetThreadPriority (GetThreadPriority not in Win32Mac)
-Source/Fog/Src/LogManager.cpp	2021	MAC	Mac: plain read of gHighResTimerInitTimestamp; Win: Atomic64Load
-Source/Fog/Src/LogManager.cpp	2027	CARBON	Win: GetThreadPriority/SetThreadPriority (normal Win32; Win32Mac lacks GetThreadPriority)
-Source/Fog/Src/LogManager.cpp	2039	MAC	Mac: plain store of gHighResTimerInitTimestamp; Win: Atomic64Store
-Source/Fog/Src/LogManager.cpp	2049	NOTWIN	Mac: IsWindowsNT stub returns 0 (portable replacement for GetVersionExA)
 Source/Fog/Src/QServer/QServer.cpp	17	CARBON	Mac: sizeof(D2QServerClientContainerStrc)==0x678, Win32Mac pthread-mutex CRITICAL_SECTION
 Source/Fog/Src/QServer/QServer.cpp	20	CARBON	Win: sizeof(D2QServerClientContainerStrc)==0x664, other half of Win32Mac layout split
 Source/Fog/Src/QServer/QServer.cpp	42	CARBON	Mac: D2_NEW_AT D2QServerStrc 0xc9c, Win32Mac pthread-mutex layout
