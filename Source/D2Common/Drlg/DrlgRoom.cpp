@@ -1272,6 +1272,4 @@ void __fastcall InitNearRoomsAndVisTiles(D2PoolManagerStrc * pMemory, D2RoomExSt
     sFlagRoomExBorderingTown(pRoomEx);
 }
 
-static void * keep_0066ac30 = (0 ? (InitAndGetRoomInline(*(D2RoomExStrc * *)0), (void *)0) : (void *)0);
-
 } // namespace D2Common::Drlg::DrlgRoom
