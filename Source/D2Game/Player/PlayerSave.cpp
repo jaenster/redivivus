@@ -738,10 +738,10 @@ int32_t __fastcall PlrSaveSerializeCorpseData(::SGAMEDATA * pGame, D2UnitStrc * 
     return nWritten + 0x10;
 }
 
-static D2SaveFileHeaderStrc * __stdcall sPlrSaveCreateSaveFileReturnBuffer(int32_t nPlayerId, int32_t nExperiencePoints, ::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2SaveFileHeaderStrc * pSaveFileHeader, int32_t nParam) {
-    D2SaveFileHeaderStrc* pSaveFileResult = 0;
-    PlayerSave2::CreateSaveFile(pGame, pUnit, (uint8_t*)pSaveFileHeader, (int*)&pSaveFileResult, nExperiencePoints, nPlayerId, nParam);
-    return pSaveFileResult;
+static inline int __stdcall sPlrSaveCreateSaveFileReturnBuffer(int32_t bUseTradeCopy, int32_t nBufferSize, ::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint8_t * pSaveBuffer, int32_t bCheckCanSave) {
+    int nSaveSize = 0;
+    PlayerSave2::CreateSaveFile(pGame, pUnit, pSaveBuffer, &nSaveSize, nBufferSize, bUseTradeCopy, bCheckCanSave);
+    return nSaveSize;
 }
 
 void __fastcall ByteToHexChar(char * pszHexOut, uint8_t nByteValue) {
@@ -952,8 +952,7 @@ static void __fastcall SaveToFile(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int n
       FILE* pFile;
       Fog::Source::SFile::GetAndCreateSavePath(szSaveDir, 0x400);
       sprintf(szFilePath, "%s%s.d2s", szSaveDir, pCharName);
-      nSize = 0;
-      PlayerSave2::CreateSaveFile(pGame, pUnit, saveFileBuffer, (int*)&nSize, 0x2000, nParam, nParamExtra);
+      nSize = sPlrSaveCreateSaveFileReturnBuffer(nParam, 0x2000, pGame, pUnit, saveFileBuffer, nParamExtra);
       nBytesWritten = nSize;
       if ((int)nSize > 0) {
         pFile = fopen(szFilePath, "wb");
@@ -976,8 +975,7 @@ static void __stdcall sSaveToBuffer(::SGAMEDATA * pGame, int32_t nSaveParam, D2U
       GAME::Clients::DeleteCurrentSave(pClient);
     }
 
-    uint32_t nSaveSize = 0;
-    PlayerSave2::CreateSaveFile(pGame, pUnit, charSaveBuffer, (int*)&nSaveSize, 0x2000, nSaveParam, 0);
+    uint32_t nSaveSize = sPlrSaveCreateSaveFileReturnBuffer(nSaveParam, 0x2000, pGame, pUnit, charSaveBuffer, 0);
     uint32_t nSizeSave = nSaveSize;
     if ((int)nSaveSize <= 0) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0xb32);
@@ -2380,7 +2378,6 @@ void __stdcall WapperSaveGameAllGameTypes(::SGAMEDATA * pGame, D2UnitStrc * pUni
     SaveGameAllGameTypes(pGame, pUnit, szText, 0);
 }
 
-static void * keep_00531d30 = (0 ? (sPlrSaveCreateSaveFileReturnBuffer(*(int32_t *)0, *(int32_t *)0, *(::SGAMEDATA * *)0, *(D2UnitStrc * *)0, *(D2SaveFileHeaderStrc * *)0, *(int32_t *)0), (void *)0) : (void *)0);
 static void * keep_00532d90 = (0 ? (Unknown1(*(uint32_t * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Game::PLAYER::PlayerSave
