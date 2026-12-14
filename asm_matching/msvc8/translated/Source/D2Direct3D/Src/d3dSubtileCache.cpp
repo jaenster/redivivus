@@ -95,8 +95,9 @@ static void __fastcall InsertNodeAtTail(D3DSubtileCacheNodeStrc * pNode, D3DSubt
     pCache->pUsedTail = pNode;
 }
 
-// Appends a node to the tail of the free list. Unreferenced in 1.14d.
-static void AppendNodeToFreeTail(D3DSubtileCacheStrc * pCache, D3DSubtileCacheNodeStrc * pNode) {
+// Appends a node to the tail of the free list.
+// 006bab50 is the out-of-line copy, with no callers; InvalidateByIndex and EvictLRU expand it.
+static inline void AppendNodeToFreeTail(D3DSubtileCacheStrc * pCache, D3DSubtileCacheNodeStrc * pNode) {
     if (!pCache->pFreeHead) {
       pCache->pFreeHead = pNode;
     } else {
@@ -239,16 +240,7 @@ void __fastcall InvalidateByIndex(D3DSubtileCacheStrc * pCache, int nTileIndex) 
         pNode->pSubTile->nTextureCacheIndex = 0;
         pNode->pSubTile = 0;
       }
-      if (!pCache->pFreeHead) {
-        pCache->nUsedCount--;
-        pCache->pFreeHead = pNode;
-        pCache->pFreeTail = pNode;
-        return;
-      }
-
-      pCache->pFreeTail->pNext = pNode;
-      pNode->pPrev = pCache->pFreeTail;
-      pCache->pFreeTail = pNode;
+      AppendNodeToFreeTail(pCache, pNode);
     }
 
     pCache->nUsedCount--;
@@ -285,14 +277,7 @@ static inline void __fastcall EvictLRU(D3DSubtileCacheStrc * pCache) {
         pNode->pSubTile->nTextureCacheIndex = 0;
         pNode->pSubTile = 0;
       }
-      if (!pCache->pFreeHead) {
-        pCache->pFreeHead = pNode;
-      } else {
-        pCache->pFreeTail->pNext = pNode;
-        pNode->pPrev = pCache->pFreeTail;
-      }
-
-      pCache->pFreeTail = pNode;
+      AppendNodeToFreeTail(pCache, pNode);
     }
 
     pCache->nUsedCount--;
@@ -370,5 +355,4 @@ int32_t __fastcall EnsureAvailableNode(D3DSubtileCacheStrc * pCache) {
     return nAllocResult;
 }
 
-static void * keep_006bab50 = (0 ? (AppendNodeToFreeTail(*(D3DSubtileCacheStrc * *)0, *(D3DSubtileCacheNodeStrc * *)0), (void *)0) : (void *)0);
 }} // namespace D2Direct3D::d3dSubtileCache
