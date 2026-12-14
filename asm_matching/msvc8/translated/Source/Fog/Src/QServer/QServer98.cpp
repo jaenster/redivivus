@@ -275,6 +275,4 @@ BOOL __fastcall CreateSocketOnline(D2QServerStrc * pQServer, u_short nPort) {
     return 1;
 }
 
-static void * keep_006c3440 = (0 ? (AllocConnectionStruct(*(int *)0, *(in_addr *)0, *(D2QServerStrc * *)0), (void *)0) : (void *)0);
-
 }}}} // namespace Fog::Src::QServer::QServer98
