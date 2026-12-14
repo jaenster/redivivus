@@ -18,6 +18,16 @@
 typedef BOOL (__stdcall *pfnGetDiskFreeSpaceEx)(LPCSTR lpDirectoryName, ULONGLONG * lpFreeBytesAvailableToCaller, ULONGLONG * lpTotalNumberOfBytes, ULONGLONG * lpTotalNumberOfFreeBytes);
 #endif
 
+// Atomic64Store and Atomic64Load treat the stamp as one 64-bit word. LOCK CMPXCHG8B takes
+// any address; a 64-bit atomic elsewhere (arm64) faults with SIGBUS unless the word is
+// 8-aligned, and with external linkage in position-independent code the compiler no
+// longer raises the struct's 4-byte alignment on its own.
+#if defined(__GNUC__)
+__attribute__((aligned(8)))
+#endif
+D2HighResTimestampStrc gHighResTimerInitTimestamp = D2HighResTimestampStrc(); D2_STATIC_GUARD(gHighResTimerInitTimestamp, "gHighResTimerInitTimestamp");
+CRITICAL_SECTION gHighResTimerCS = {0}; D2_STATIC_GUARD(gHighResTimerCS, "gHighResTimerCS");
+
 namespace Fog { namespace Src { namespace LogManager {
 
 // Deletes the high-res timer critical section at 0x0075e880. Takes no arguments: the body pushes that address as a hard-coded constant and ends in a bare RET (a __stdcall with one dword arg would RET 4); the only caller, ExitAtExit at 0x00407f43, pushes nothing.
