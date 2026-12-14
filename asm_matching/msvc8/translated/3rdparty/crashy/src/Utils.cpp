@@ -96,17 +96,8 @@ bool PathAppend(char * szPath) {
 
 }}}} // namespace Fog::_3rdparty::crashy::internal
 
-#if defined(_WIN32)
-namespace Fog { namespace File {
-
-static LPWSTR Unknown1(LPWSTR szString, uint16_t wChar) {
-    LPWSTR pszLastChar = wcsrchr(szString, wChar);
-    return pszLastChar;
-}
-
-}} // namespace Fog::File
-
-#endif
+// 00404100 is not a crashy function: it is the copy of <wchar.h>'s inline C++ overload
+// wcsrchr(wchar_t *, wchar_t) that the code generator keeps. MakeDirRecursive expands it.
 
 namespace Fog { namespace _3rdparty { namespace crashy { namespace internal {
 
@@ -165,12 +156,3 @@ namespace Fog { namespace _3rdparty { namespace crashy {
 static void * keep_00403fa0 = (0 ? (internal::FileDirname(*(char * *)0, *(uint32_t *)0, *(char * *)0), (void *)0) : (void *)0);
 
 }}} // namespace Fog::_3rdparty::crashy
-
-#if defined(_WIN32)
-namespace Fog { namespace File {
-
-static void * keep_00404100 = (0 ? (Unknown1(*(LPWSTR *)0, *(uint16_t *)0), (void *)0) : (void *)0);
-
-}} // namespace Fog::File
-
-#endif
