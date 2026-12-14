@@ -8,6 +8,7 @@
 #include "Source/D2Client/UI/EscMenu.h"
 #include "Source/D2Multi/Src/ChatDlg.h"
 #include "Source/D2Sound/D2Sound.h"
+#include "Source/D2Win/D2GFX.h"
 #include "Source/D2Win/D2WinAnimImage.h"
 #include "Source/D2Win/Forms.h"
 #include "Source/D2Win/Src/D2Comp.h"
@@ -245,6 +246,10 @@ namespace D2Win { namespace Src { namespace D2WinMain {
 eD2RendererMode D2GFX_eRendererMode = 0; D2_GLOBAL_GUARD(D2GFX_eRendererMode, "D2Win::Src::D2WinMain::D2GFX_eRendererMode");
 }}} // namespace D2Win::Src::D2WinMain
 static DC6 * gpCursorDC6 = 0; D2_STATIC_GUARD(gpCursorDC6, "gpCursorDC6");
+static HWND ghwndD2GFX_CachedWindow = 0; D2_STATIC_GUARD(ghwndD2GFX_CachedWindow, "ghwndD2GFX_CachedWindow");
+DC6 * gpOutOfGameBackgroundDC6 = 0; D2_GLOBAL_GUARD(gpOutOfGameBackgroundDC6, "gpOutOfGameBackgroundDC6");
+BOOL gbWindowed = 0; D2_GLOBAL_GUARD(gbWindowed, "gbWindowed");
+static int gnResolutionMode = 0; D2_STATIC_GUARD(gnResolutionMode, "gnResolutionMode");
 static uint32_t gbMouseButtonDown = 0; D2_STATIC_GUARD(gbMouseButtonDown, "gbMouseButtonDown");
 static uint32_t gbCtrlKeyDown = 0; D2_STATIC_GUARD(gbCtrlKeyDown, "gbCtrlKeyDown");
 uint32_t gnInitialFormState = 0; D2_GLOBAL_GUARD(gnInitialFormState, "gnInitialFormState");
@@ -253,6 +258,98 @@ static uint32_t gbMouseInWindow = 0; D2_STATIC_GUARD(gbMouseInWindow, "gbMouseIn
 static uint32_t ghwndMsgHook = 0; D2_STATIC_GUARD(ghwndMsgHook, "ghwndMsgHook");
 static unsigned int gdwLastScreenshotTick = {0}; D2_STATIC_GUARD(gdwLastScreenshotTick, "gdwLastScreenshotTick");
 
+namespace D2Win { namespace D2GFX {
+
+// 1.14d mac: 0004a19f
+BOOL __stdcall CreateWindowWithChecks(BOOL bWindowed, int32_t nResolutionMode) {
+    gbGfxWindowCreated = 1;
+    BOOL hWnd = D2gfx::D2GFX::D2GfxCreateWindow(bWindowed, nResolutionMode);
+    if (!hWnd) {
+      return 0;
+    }
+
+    D2CMP::SRC::SpriteCache::GfxInitCelDataCache(nullptr, 0x800000, 0x7d000, 0);
+    ghwndD2GFX_CachedWindow = D2gfx::D2GFX::GetHwnd();
+    gpOutOfGameBackgroundDC6 = 0;
+    Src::D2WinMain::pFormsList = 0;
+    Src::D2WinMain::pFormUnknown = 0;
+    Src::D2WinButton::gnFormControlCount = 0;
+    Src::D2WinMain::pFormTextAndEditBox = 0;
+    Src::D2WinMain::gpEscapeButton = 0;
+    Src::D2WinMain::pFormSecond = 0;
+    pWndProcB = 0;
+    Src::D2WinMain::pFormImage = 0;
+    gnInitialFormState = 0;
+    gnCursorDC6FrameNumber = 0;
+    gpfnExitCallback = 0;
+    gnResolutionMode = nResolutionMode;
+    gbWindowed = bWindowed;
+    return 1;
+}
+
+// 1.14d mac: 0004a317
+BOOL __stdcall ShutdownSpriteCacheAndWindow() {
+    gbGfxWindowCreated = 0;
+    ghwndD2GFX_CachedWindow = (HWND)0x0;
+    D2CMP::SRC::SpriteCache::Shutdown(1);
+    D2gfx::D2GFX::D2GfxDestroyWindow();
+    return 1;
+}
+
+// The whole body is two instructions - MOV dword ptr [gnResolutionMode],0x0 then
+// JMP 004f5d60 - i.e. it forces resolution mode 0 and tail-calls the dispatcher. It is the
+// entry point the cutscene players use (PlaysBlizzardNorthCutScene, sUIMenuPlayCutScene,
+// UIMenuPlayIntroAndReturnToMainScreen, ExitGamePlayCutScene) and it mirrors
+// SetResolutionModeWithEndCutScene @004f9060, which takes the mode as a parameter.
+// 004f5d60 is the driver dispatch through RENDERER_CurrentRenderedFunctions->nfpBeginCutScene
+// (BeginCutScene).
+DWORD __stdcall BeginCutSceneAtResolutionMode0() {
+    gnResolutionMode = 0;
+    DWORD dwResult = D2gfx::D2GFX::BeginCutScene();
+    return dwResult;
+}
+
+void __stdcall SetResolutionModeWithEndCutScene(int32_t nResolutionMode) {
+    gnResolutionMode = nResolutionMode;
+    if (nResolutionMode == 1) {
+      D2CMP::SRC::SpriteCache::Shutdown(1);
+    }
+
+    D2gfx::D2GFX::EndCutScene(nResolutionMode);
+    if (nResolutionMode != 1) {
+      return;
+    }
+
+    D2CMP::SRC::SpriteCache::GfxInitCelDataCache(nullptr, 0x800000, 0x7d000, 0);
+}
+
+// 1.14d mac: 0004a4dc
+BOOL __stdcall SetVideoMode(int32_t nResolutionMode) {
+    // Static local variables (originally global data)
+    // also labelled: WindowRect, lpRect_007d5580
+static RECT gWindowRect = {0}; D2_STATIC_GUARD(gWindowRect, "D2Win::D2GFX::SetVideoMode::gWindowRect");
+
+    if (!gnResolutionMode && !gWindowRect.right) {
+      HWND hWndResult;
+      hWndResult = D2gfx::D2GFX::GetHwnd();
+      D2gfx::D2GFX::GetScreenSize((int*)&gWindowRect.right, (int*)&gWindowRect.bottom);
+      /* LPRECT lpRect for GetWindowRect */ /* HWND hWnd for GetWindowRect */ GetWindowRect(hWndResult, &gWindowRect);
+    }
+
+    gnResolutionMode = nResolutionMode;
+    D2CMP::SRC::SpriteCache::Shutdown(1);
+    BOOL bResult = D2gfx::D2GFX::ResizeWindow(nResolutionMode, 0);
+    if (!bResult) {
+      Fog::Src::LogManager::LogFileWriteStringToFile("Failed to resize window... this is fatal!");
+      exit(-1);
+    }
+
+    Src::D2WinPalette::SetPaletteIndex(0);
+    D2CMP::SRC::SpriteCache::GfxInitCelDataCache(nullptr, 0x800000, 0x7d000, 0);
+    return 1;
+}
+
+}} // namespace D2Win::D2GFX
 namespace D2Win { namespace Src { namespace D2WinMain {
 
 // Sets gnWindowInitState background DC6 pointer, returns 1

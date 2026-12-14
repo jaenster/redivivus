@@ -274,13 +274,13 @@ Source/D2Win/Src/D2WinEditBox.cpp	16	CARBON	Mac: #include <Carbon/Carbon.h>
 Source/D2Win/Src/D2WinEditBox.cpp	116	MIXED	split: Scrap Manager Get/SetClipboardText CARBON, Windows clipboard their !CARBON side; gbSuppressClipboardSet + HandleMenuCommand stay MAC. Mac: Carbon Scrap GetCurrentScrap/GetScrapFlavorData/PutScrapFlavor (CARBON) + D2WINEDITBOX_HandleMenuCommand Edit-menu keys (MAC)
 Source/D2Win/Src/D2WinEditBox.cpp	191	CARBON	Win: clipboard OpenClipboard/GetClipboardData/SetClipboardData/GlobalAlloc; nested in else of D2WinEditBox.cpp:116
 Source/D2Win/Src/D2WinEditBox.h	73	MAC	Mac: decl D2WINEDITBOX_HandleMenuCommand (Edit menu Cmd-X/C/V)
-Source/D2Win/Src/D2WinMain.cpp	40	CARBON	Mac: #include MacShell/MacShell.h
-Source/D2Win/Src/D2WinMain.cpp	845	CARBON	Mac: empty HandleSystemCommand; Win: SC_ handling MonitorFromWindow/GetMonitorInfoA/SetWindowPos/GetWindowPlacement
-Source/D2Win/Src/D2WinMain.cpp	1157	MAC	Mac: D2WIN_HandleEditMenuCommand -> D2WINEDITBOX_HandleMenuCommand, SMsgBreakHandlerChain
-Source/D2Win/Src/D2WinMain.cpp	1340	CARBON	Mac: MAC_ProcessEvents (MacShell)
-Source/D2Win/Src/D2WinMain.cpp	1399	CARBON	Win: tagTRACKMOUSEEVENT local for TrackMouseEvent (Win32Mac lacks it)
-Source/D2Win/Src/D2WinMain.cpp	1404	CARBON	Win: TrackMouseEvent(TME_LEAVE) (Win32Mac lacks it)
-Source/D2Win/Src/D2WinMain.cpp	1567	MAC	Mac: D2WINMAIN_SetActivationCallback + gpfnActivationCallback (app activate/deactivate)
+Source/D2Win/Src/D2WinMain.cpp	42	CARBON	Mac: #include MacShell/MacShell.h
+Source/D2Win/Src/D2WinMain.cpp	946	CARBON	Mac: empty HandleSystemCommand; Win: SC_ handling MonitorFromWindow/GetMonitorInfoA/SetWindowPos/GetWindowPlacement
+Source/D2Win/Src/D2WinMain.cpp	1255	MAC	Mac: D2WIN_HandleEditMenuCommand -> D2WINEDITBOX_HandleMenuCommand, SMsgBreakHandlerChain
+Source/D2Win/Src/D2WinMain.cpp	1421	CARBON	Mac: MAC_ProcessEvents (MacShell)
+Source/D2Win/Src/D2WinMain.cpp	1478	CARBON	Win: tagTRACKMOUSEEVENT local for TrackMouseEvent (Win32Mac lacks it)
+Source/D2Win/Src/D2WinMain.cpp	1478	CARBON	Win: TrackMouseEvent(TME_LEAVE) (Win32Mac lacks it)
+Source/D2Win/Src/D2WinMain.cpp	1632	MAC	Mac: D2WINMAIN_SetActivationCallback + gpfnActivationCallback (app activate/deactivate)
 Source/D2gfx/Mac/D2GFXMac.h	7	CARBON	Mac D2gfx renderer table/surface/tile blitter decls; includes StormMac/H/StormApi.h
 Source/D2gfx/Mac/D2GFXMacForward.cpp	11	CARBON	Mac renderer-table forwarders (pfnSlot2C.. take EventRecord/Point, Carbon types), FUN_002b6035
 Source/D2gfx/Mac/D2GFXMacHelper.cpp	12	CARBON	Mac renderer helper-table slots: surface, palette shift tables (Mac D2gfx renderer architecture)
