@@ -672,12 +672,12 @@ static D2_FORCEINLINE void CODEC_SkipBits(D2CodecBitStateStrc * pBitState, int n
     pBitState->pCurWord += nPos / 32;
 }
 
-// The bit stream over nReadSize bytes, read from its first bit.
-// codegen-chosen: the stream setup and the byte pointer stay helper calls, as in the original
-static D2_FORCEINLINE void CODEC_InitBitState(int32_t nReadSize, uint32_t * pdwData, D2CodecBitStateStrc * pBitState) {
-    pBitState->pStreamStart = pdwData;
-    pBitState->pCurWord = pdwData;
-    pBitState->nReserved08 = nReadSize * 8;
+// The bit stream over nByteSize bytes at pBitStream, read from its first bit. Its out-of-line
+// copy is 0060b140, uncalled: DecompressAllFrames expands it.
+static inline void __stdcall sBitStreamInitWriter(uint32_t * pBitStream, int32_t nByteSize, D2CodecBitStateStrc * pBitState) {
+    pBitState->pStreamStart = pBitStream;
+    pBitState->pCurWord = pBitStream;
+    pBitState->nReserved08 = nByteSize * 8;
     pBitState->nBitOffset = 0;
 }
 
@@ -712,7 +712,7 @@ void * __fastcall DecompressAllFrames(uint32_t * pdwCompressedData, D2PoolManage
     aFrameHeaderInfo[2] = pCelEntry->nDirections;
     aFrameHeaderInfo[3] = pCelEntry->nFramesPerDirection;
     aFrameHeaderInfo[1] = pCelEntry->dwFlags;
-    CODEC_InitBitState(nReadSize, pdwCompressedData, &sBitState);
+    sBitStreamInitWriter(pdwCompressedData, nReadSize, &sBitState);
 
     *pnSize = 0;
     const int nEndFrame = nStartFrame + nFrameCount;

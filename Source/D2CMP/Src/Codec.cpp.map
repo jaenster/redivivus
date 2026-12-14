@@ -4,6 +4,40 @@
   "file": "Source/D2CMP/Src/Codec.cpp",
   "functions": [
     {
+      "name": "sBitStreamInitWriter",
+      "address": "0060b140",
+      "lines": [
+        {
+          "line": 677,
+          "address": "0060b140"
+        }
+      ],
+      "namespace": "D2CMP::SRC::Codec",
+      "calledFunctions": [
+        "sBitStreamInitWriter"
+      ],
+      "usedTypes": [
+        "D2CodecBitStateStrc",
+        "int32_t",
+        "uint32_t"
+      ],
+      "dh": "ab0225dd",
+      "paramStorage": [
+        [
+          "pBitStream",
+          "ECX:4"
+        ],
+        [
+          "nByteSize",
+          "Stack[0x4]:4"
+        ],
+        [
+          "pBitState",
+          "EAX:4"
+        ]
+      ]
+    },
+    {
       "name": "BitStreamAlignToByte",
       "address": "0060b1d0",
       "lines": [
