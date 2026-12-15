@@ -1079,35 +1079,19 @@ D2DrlgStrc * __fastcall AllocDrlgActMisc(D2DrlgActStrc * pAct, eAct nActNo, D2Po
 // 1.14d mac: 0014cad3
 void __fastcall AddActiveCountToDrlgLevel(D2DrlgLevelStrc * pLevel, int32_t nCount) {
     int* pVisLevelIds;
-    D2DrlgLevelStrc* pVisLevel;
-    int32_t i;
-    eD2LevelId nVisLevelId;
     pLevel->nActiveCount += nCount;
     pLevel->dwInactiveFrames = 10;
     pLevel->nActiveCount = (int)pLevel->nActiveCount <= 0 ? 0 : pLevel->nActiveCount;
     pVisLevelIds = DrlgRoom::GetVisArrayFromLevelId(pLevel->pDrlg, pLevel->eD2LevelId);
-    i = 0;
-    do {
-      nVisLevelId = pVisLevelIds[i];
+    for (int i = 0; i < 8; ++i) {
+      const eD2LevelId nVisLevelId = (eD2LevelId) pVisLevelIds[i];
       if (nVisLevelId != LEVEL_None) {
-        for (pVisLevel = pLevel->pDrlg->pLevel; pVisLevel; pVisLevel = pVisLevel->pLevelNext) {
-          if (pVisLevel->eD2LevelId == nVisLevelId) {
-            goto add_vis_active_count;
-          }
-        }
-
-        pVisLevel = AllocDrlgLevel(pLevel->pDrlg, nVisLevelId);
-        add_vis_active_count:
+        D2DrlgLevelStrc* pVisLevel = GetLevelAndAlloc(pLevel->pDrlg, nVisLevelId);
         pVisLevel->nActiveCount += nCount;
         pVisLevel->dwInactiveFrames = 10;
         pVisLevel->nActiveCount = (int)pVisLevel->nActiveCount <= 0 ? 0 : pVisLevel->nActiveCount;
       }
-
-      i++;
-      if (i >= 8) {
-        return;
-      }
-    } while (true);
+    }
 }
 
 // 1.14d mac: 0014cb72
