@@ -1446,8 +1446,8 @@ uint32_t __fastcall AuraCallbackRedemption(D2SkillCallbackContextStrc * pContext
     return bResult;
 }
 
-// codegen-chosen: a forced-inline skills.txt lookup with the bounds tested as two early returns, as the original's accessor writes it.
-static D2_FORCEINLINE D2SkillsTxt * SKILLPAL_GetSkillsTxtLine(int nSkill) {
+// codegen-chosen: test the two skills.txt bounds in separate early returns
+static inline D2SkillsTxt * SKILLPAL_GetSkillsTxtLine(int nSkill) {
     if (!(nSkill >= 0)) {
       return nullptr;
     }
