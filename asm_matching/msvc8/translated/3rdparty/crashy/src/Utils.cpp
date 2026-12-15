@@ -5,8 +5,6 @@
 
 namespace crashy { namespace internal {
 
-size_t strlcpy(char * szDest, char * szSrc, int32_t nDestSize);
-
 bool __stdcall FileDirname(char * szDest, uint32_t nDestSize, char * szSrcPath) {
     char* pLastSep = 0;
     char* pSep = strrchr(szSrcPath, 0x2f);
@@ -26,9 +24,7 @@ bool __stdcall FileDirname(char * szDest, uint32_t nDestSize, char * szSrcPath) 
     if (!pLastSep) {
       *szDest = '\0';
     } else {
-      size_t sVar1;
-      sVar1 = strlcpy(szDest, szSrcPath, nDestSize);
-      if (sVar1 >= nDestSize) {
+      if (strlcpy(szDest, szSrcPath, nDestSize) >= nDestSize) {
         return false;
       }
     }
@@ -36,7 +32,7 @@ bool __stdcall FileDirname(char * szDest, uint32_t nDestSize, char * szSrcPath) 
     return true;
 }
 
-// The name after the last separator, copied with strlcpy expanded in place (00404010 has no call to 00404110).
+// Copy the name after the last separator.
 bool __stdcall FileBasename(char * szDest, char * szSrcPath, uint32_t nDestSize) {
     char* pLastSep = 0;
     char* pSep = strrchr(szSrcPath, '/');
@@ -57,41 +53,24 @@ bool __stdcall FileBasename(char * szDest, char * szSrcPath, uint32_t nDestSize)
       szSrcPath = pLastSep + 1;
     }
 
-    char* pDestCur = szDest;
-    char* pSrcCur = szSrcPath;
-    uint32_t nRemaining = nDestSize;
-    if (nRemaining != 0) {
-      while (--nRemaining != 0) {
-        if ((*pDestCur++ = *pSrcCur++) == '\0') {
-          break;
-        }
-      }
-    }
-    if (nRemaining == 0) {
-      if (nDestSize != 0) {
-        *pDestCur = '\0';
-      }
-      while (*pSrcCur++) {
-      }
-    }
-    if ((uint32_t)(pSrcCur - szSrcPath - 1) >= nDestSize) {
+    if (strlcpy(szDest, szSrcPath, nDestSize) >= nDestSize) {
       return false;
     }
-
     return true;
 }
 
-// Ends szPath with a separator and puts the BlizzardError folder name in it.
-bool PathAppend(char * szPath) {
+// 004040b0 checks for a trailing separator but passes the start of the buffer
+// to strlcpy. The caller supplies the buffer size and "BlizzardError".
+bool PathAppend(char * szPath, size_t nDestSize, const char * szComponent) {
     char* pEnd = szPath + strlen(szPath);
-    if (pEnd == szPath + 0x400) {
+    if (pEnd == szPath + nDestSize) {
       return false;
     }
     if (pEnd != szPath && pEnd[-1] != '/' && pEnd[-1] != '\\') {
       *pEnd = '\\';
     }
 
-    return strlcpy(szPath, "BlizzardError", 0x400) < 0x400;
+    return strlcpy(szPath, szComponent, nDestSize) < nDestSize;
 }
 
 }} // namespace crashy::internal
@@ -100,28 +79,6 @@ bool PathAppend(char * szPath) {
 // wcsrchr(wchar_t *, wchar_t) that the code generator keeps. MakeDirRecursive expands it.
 
 namespace crashy { namespace internal {
-
-size_t strlcpy(char * szDest, char * szSrc, int32_t nDestSize) {
-    char* pSrcScan = szSrc;
-    if (nDestSize != 0) {
-      uint32_t nRemaining = static_cast<uint32_t>(nDestSize) - 1;
-      for (; nRemaining != 0; --nRemaining) {
-        const char cByte = *pSrcScan;
-        *szDest++ = cByte;
-        ++pSrcScan;
-        if (cByte == '\0') {
-          break;
-        }
-      }
-      if (nRemaining != 0) {
-        return pSrcScan - szSrc - 1;
-      }
-      *szDest = '\0';
-    }
-    while (*pSrcScan++ != '\0') {
-    }
-    return pSrcScan - szSrc - 1;
-}
 
 // OpenBSD strlcat: appends szSrc to szDest within nDestSize bytes; returns the length it tried to make.
 size_t __stdcall strlcat(char * szDest, int32_t nDestSize, char * szSrc) {

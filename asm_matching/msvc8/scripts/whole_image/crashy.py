@@ -13,7 +13,6 @@ import coff
 # Out-of-line copies left by /OPT:NOREF, even though all their uses were
 # inlined. A global /OPT:REF would discard dozens of real game functions.
 INLINE = (
-    "?ReportCopyFixed@",
     "?DEBUG_ReadDebugDirectoryEntry@",
     "??0CDbgHelpLock@NDebugHelp@crashy@@QAE@P",
 )

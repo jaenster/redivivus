@@ -19,33 +19,11 @@ __time64_t __cdecl time() {
     return _time64(nullptr);
 }
 
-// Copy a report path, always terminating the destination. Return the source pointer
-// just past its terminator so callers can detect truncation from the full length.
-__forceinline const char * ReportCopyFixed(char (&szBuffer)[1024], const char * szSrc) {
-    char* szDest = szBuffer;
-    const char* pSrc = szSrc;
-    uint32_t nLeft = sizeof(szBuffer) - 1;
-    do {
-      const char c = *pSrc;
-      *szDest++ = c;
-      pSrc++;
-      if (!c) {
-        break;
-      }
-    } while (--nLeft);
-    if (nLeft) {
-      return pSrc;
-    }
-
-    *szDest = '\0';
-    while (*pSrc++) {
-    }
-    return pSrc;
-}
-
 bool __stdcall Report::set_errors_directory(char * pSrc) {
-    // codegen-chosen: the conditional yields SETB for the unsigned length comparison.
-    return (size_t)(ReportCopyFixed(gszCrashLogTempDir, pSrc) - pSrc - 1) < sizeof(gszCrashLogTempDir) ? true : false;
+    if (internal::strlcpy(gszCrashLogTempDir, pSrc, sizeof(gszCrashLogTempDir)) >= sizeof(gszCrashLogTempDir)) {
+      return false;
+    }
+    return true;
 }
 
 Report::Report() {
@@ -74,7 +52,7 @@ bool Report::open(char * szFileName) {
       if (!internal::GetTempDir(gszCrashLogTempDir)) {
         return false;
       }
-      if (!internal::PathAppend(gszCrashLogTempDir)) {
+      if (!internal::PathAppend(gszCrashLogTempDir, sizeof(gszCrashLogTempDir), "BlizzardError")) {
         return false;
       }
     }
@@ -122,8 +100,7 @@ int8_t Report::add_attachment(char * szPath, int8_t bCopyToReportDir) {
         return false;
       }
 
-      const char* szDir = szReportDir;
-      const uint32_t nDirLen = ReportCopyFixed(szPathCopy, szDir) - szDir - 1;
+      size_t nDirLen = internal::strlcpy(szPathCopy, szReportDir, sizeof(szPathCopy));
       if (nDirLen >= sizeof(szPathCopy)) {
         return false;
       }
@@ -144,7 +121,7 @@ int8_t Report::add_attachment(char * szPath, int8_t bCopyToReportDir) {
       szSource = szPath;
     }
 
-    ReportCopyFixed(aszAttachmentPaths[nAttachmentCount], szSource);
+    internal::strlcpy(aszAttachmentPaths[nAttachmentCount], szSource, sizeof(aszAttachmentPaths[0]));
     nAttachmentCount++;
     return true;
 }

@@ -362,11 +362,34 @@ typedef HRESULT (__stdcall *pfnSHGetKnownFolderPath)(GUID * rfid, DWORD dwFlags,
 
 
 namespace crashy { namespace internal {
+// Copy at most nDestSize - 1 bytes and terminate if there is space.
+// Return the source length, including any part that did not fit.
+inline size_t strlcpy(char * szDest, const char * szSrc, size_t nDestSize) {
+    const char* pSrcScan = szSrc;
+    size_t nRemaining = nDestSize;
+    if (nRemaining != 0) {
+      while (--nRemaining != 0) {
+        if ((*szDest++ = *pSrcScan++) == '\0') {
+          break;
+        }
+      }
+    }
+    if (!nRemaining) {
+      if (nDestSize) {
+        *szDest = '\0';
+      }
+      while (*pSrcScan++) {
+      }
+    }
+
+    return pSrcScan - szSrc - 1;
+}
+
 size_t __stdcall strlcat(char * szDest, int32_t nDestSize, char * szSrc);
 bool __stdcall FileBasename(char * szDest, char * szSrcPath, uint32_t nDestSize);
 bool __stdcall FileCopy(LPCSTR szSrcPath, LPCSTR szDestPath);
 bool GetTempDir(LPSTR szDest);
-bool PathAppend(char * szPath);
+bool PathAppend(char * szPath, size_t nDestSize, const char * szComponent);
 // Convention __cdecl_ediesi: the destination and its size arrive in EDI/ESI, the format and its arguments on the stack. A model, not custom storage, because the decompiler drops custom register parameters at a varargs call site.
 int snprintf(char * szDest, int32_t nDestSize, char * szFormat, ...);
 bool __fastcall LaunchApplication(LPCSTR lpApplicationName, LPCSTR szCommandLine);
