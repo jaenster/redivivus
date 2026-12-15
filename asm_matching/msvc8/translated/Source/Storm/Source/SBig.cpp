@@ -2744,19 +2744,11 @@ void __stdcall BigBufferRand(BigBuffer * pnResult, BigBuffer * pnModulus, BigBuf
 
     BigBufferDiv(pnShiftTmp, pnQuotient, pnModulus, pStack, pnQuotient);
     if (pnInput != &tWork) {
-      vc8_thiscall(TSBaseArrayUiCopy)((TSGrowableArray_Ui*)pnInput, tWork.nCount, tWork.pData);
-      pnInput->nGrowStep = tWork.nGrowStep;
-      pnInput->nStartWord = tWork.nStartWord;
+      BigBuffer_Assign(pnInput, &tWork);
       pStack->nUsed--;
     }
     if (pnResult != pnQuotient) {
-      // codegen-chosen: the source digits read into a view struct before the copy
-      SBigDigitView tView;
-      tView.pData = pnQuotient->pData;
-      tView.nCount = pnQuotient->nCount;
-      vc8_thiscall(TSBaseArrayUiCopy)((TSGrowableArray_Ui*)pnResult, tView.nCount, tView.pData);
-      pnResult->nGrowStep = pnQuotient->nGrowStep;
-      pnResult->nStartWord = pnQuotient->nStartWord;
+      BigBuffer_AssignView(pnResult, pnQuotient);
       pStack->nUsed--;
     }
     pStack->nUsed -= 2;
