@@ -8,8 +8,6 @@
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Common/DataTbls/TokTbls.data.h"
 
-#define DEFAULT_SECURITY_COOKIE 0xBB40E64E
-
 #ifndef D2_ALLOC_POOL_AT
 #define D2_ALLOC_POOL_AT(pPool, size, szFile, nLine) Fog::Memory::AllocServerMemory((pPool), (size), (szFile), (nLine), 0)
 #endif
@@ -41,9 +39,9 @@ namespace D2Common::DATATBLS::TokTbls {
 // @sourcefile .\DATATBLS\TokTbls.cpp
 // 1.14d mac: 0014b27b
 void __fastcall AllocTxtPlrmodePlrtype(D2PoolManagerStrc * pMemory) {
-    D2BinFieldInputStrc plr[3] = {
+    D2BinFieldInputStrc plr[] = {
       {"name", FIELDTYPE_ASCII, 0x1f, 0, 0},
-      {"token", FIELDTYPE_RAW4, 0, 0x20, 0},
+      {"token", FIELDTYPE_RAW4, 0, offsetof(D2PlrTypeModeTxt, szToken), 0},
       {"end", FIELDTYPE_END, 0, 0, 0}
     };
     int nTxtPlrTypeSize;
