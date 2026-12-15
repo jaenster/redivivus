@@ -245,11 +245,7 @@ static BOOL __stdcall sEquipItemToBodyLoc(::SGAMEDATA * pGame, D2UnitStrc * pUni
     }
 }
 
-static uint32_t __stdcall sPlaceItemInBelt(::SGAMEDATA * pGame, int32_t bAutoPlace, D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
-    BOOL bBeltPlaced;
-    int32_t dwGUID;
-    int32_t* pnBeltSlot;
-    DWORD nItemGUID;
+static inline uint32_t __stdcall sPlaceItemInBelt(::SGAMEDATA * pGame, int32_t bAutoPlace, D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
     if (!pUnit2) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd8);
       exit(-1);
@@ -259,15 +255,10 @@ static uint32_t __stdcall sPlaceItemInBelt(::SGAMEDATA * pGame, int32_t bAutoPla
       exit(-1);
     }
 
-    if (pUnit2) {
-      nItemGUID = UnitGetId(pUnit2);
-      pnBeltSlot = &bAutoPlace;
-      dwGUID = bAutoPlace;
-      bBeltPlaced = ITEMS::ItemMode::TryPlaceInBelt(pGame, pUnit, nItemGUID, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit2), dwGUID, pnBeltSlot);
-      return (uint32_t)(bBeltPlaced != 0);
-    }
-
-    return 0;
+    BOOL bBadParams;
+    return pUnit2 && ITEMS::ItemMode::TryPlaceInBelt(pGame, pUnit,
+        D2Common::Units::GetGUIDInline(pUnit2), D2Common::Units::GetXPosFromDynamicPathUnit(pUnit2),
+        bAutoPlace, &bBadParams);
 }
 
 static D2UnitStrc * __stdcall sCreateStartItemUnit(::SGAMEDATA * pGame, int32_t nItemIndex, int32_t nItemClassId, D2CharStatsTxt * pTemplateTxt, D2UnitStrc * pUnit) {
@@ -320,20 +311,7 @@ void __fastcall CreateStarterItems(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Ch
       D2Common::ITEMS::Items::EditItemDataItemFlag(pItem, ITEMFLAG_BEGINNER, 1);
       D2Common::ITEMS::Items::SetBodyLoc(pItem, pCharItem->nBodyLoc);
       if (D2Common::ITEMS::Items::GetTxtItemTypesBeltable(pItem)) {
-        if (!pItem) {
-          Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd8);
-          exit(-1);
-        }
-        if (!pUnit) {
-          Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd9);
-          exit(-1);
-        }
-
-        BOOL bBadParams;
-        // codegen-chosen: position and id read into locals first, in this order
-        const int32_t nXPos = D2Common::Units::GetXPosFromDynamicPathUnit(pItem);
-        const int32_t nItemId = UnitGetId(pItem);
-        if (!ITEMS::ItemMode::TryPlaceInBelt(pGame, pUnit, nItemId, nXPos, 1, &bBadParams)) {
+        if (!sPlaceItemInBelt(pGame, 1, pUnit, pItem)) {
           sPlaceItemInInventory(pGame, 1, pUnit, pItem);
         }
       } else if (pCharItem->nBodyLoc) {
@@ -1142,8 +1120,6 @@ void __fastcall WeaponApplyEquippedWeaponStats(D2UnitStrc * pUnit, int32_t bRese
 
     D2Common::Stats::StatsEx::SetItemStatActive(pUnit, pSwitch, 0);
 }
-
-static void * keep_00534c10 = (0 ? (sPlaceItemInBelt(*(::SGAMEDATA * *)0, *(int32_t *)0, *(D2UnitStrc * *)0, *(D2UnitStrc * *)0), (void *)0) : (void *)0);
 
 #if !defined(_WIN32) && D2_OS_MAC
 // Smallest player count the server starts a game with (0..8).
