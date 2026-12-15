@@ -5004,13 +5004,18 @@ int __stdcall SFileOpenArchive(char * szArchiveName, uint32_t nPriority, uint32_
     int bOpened;
     D2ArchiveStrc* pArchive;
     char szFullPath[260];
-    D2_CHECKS_BEGIN;
-    D2_CHECK_ELSE_BLANK(ppArchive, *ppArchive = 0);
-    D2_CHECK(szArchiveName);
+    int nArgsValid = -1;
+    if (!ppArchive) {
+      nArgsValid = 0;
+    } else {
+      *ppArchive = 0;
+    }
+    STORM_CHECK(nArgsValid, szArchiveName);
     D2_CHECKS_ASSUME_(szArchiveName);
-    D2_CHECK(*szArchiveName != '\0');
-    D2_CHECKS_ASSUME_(*szArchiveName != '\0');
-    D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
+    STORM_CHECK(nArgsValid, *szArchiveName != '\0');
+    if (!SErr::CheckParameters(nArgsValid)) {
+      return 0;
+    }
 
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gSFileCritSect);
     Initialize();
