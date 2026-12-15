@@ -7,7 +7,10 @@
 //
 // The capture point is the Win32 clock shim of the POSIX build (Source/StormMac/Win32Posix/
 // Win32PosixClock.h): GetTickCount, timeGetTime, QueryPerformanceCounter, GetSystemTime,
-// GetLocalTime and _time32. A Windows build calls kernel32 itself and Available() is false there.
+// GetLocalTime and _time32. A Windows build built with GCC calls kernel32 itself; there the same
+// clocks are taken from the executable's import table while a recording or a replay runs
+// (ReplayClockWin32.h), and the functions are named by its COFF symbol table. Without one (MSVC, a
+// stripped link) Available() is false.
 //
 // Only the reads of server code are captured, by the code that made the read, the rule the 1.14d
 // recorder (Charon, redivivus_recorder.h) logs Game.exe by, so a log from either replays here:

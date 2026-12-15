@@ -239,6 +239,7 @@ if(D2_SERVER_LIB_SETUP)
         add_library(redivivus_recorder SHARED EXCLUDE_FROM_ALL
             "${CMAKE_SOURCE_DIR}/Redivivus/Replay/recorder/RecorderDll.cpp"
             "${CMAKE_SOURCE_DIR}/Redivivus/Replay/ReplayClock.cpp"
+            "${CMAKE_SOURCE_DIR}/Redivivus/Replay/ReplayClockWin32.cpp"
             "${CMAKE_SOURCE_DIR}/Redivivus/Replay/ReplayHost.cpp"
             "${CMAKE_SOURCE_DIR}/Redivivus/Replay/ReplayLog.cpp"
             "${CMAKE_SOURCE_DIR}/Redivivus/Replay/ReplaySession.cpp"

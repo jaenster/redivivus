@@ -24,9 +24,22 @@
 
 #include "Source/StormMac/Win32Posix/Win32PosixClock.h"
 #define REPLAY_CLOCK_HOOK 1
+#define REPLAY_CLOCK_WIN32 0
 extern "C" uint32_t GetTickCount();
+#elif defined(_WIN32) && defined(__GNUC__)
+// The import table instead of the shim (ReplayClockWin32.h).
+#include <string.h>
+
+#include <mutex>
+#include <unordered_map>
+
+#include "Redivivus/Replay/ReplayClockWin32.h"
+#include "Source/StormMac/Win32Posix/Win32PosixClock.h"
+#define REPLAY_CLOCK_HOOK 1
+#define REPLAY_CLOCK_WIN32 1
 #else
 #define REPLAY_CLOCK_HOOK 0
+#define REPLAY_CLOCK_WIN32 0
 #endif
 
 #if defined(_WIN32)
@@ -92,6 +105,23 @@ bool StartsWith(const std::string & s, const char * szPrefix) {
     return s.compare(0, strlen(szPrefix), szPrefix) == 0;
 }
 
+// The demangled name of the function p lies in ("" when none).
+std::string FunctionAt(const void * p) {
+#if REPLAY_CLOCK_WIN32
+    return Win32::FunctionAt(p);
+#else
+    Dl_info tInfo;
+    if (!p || !dladdr(p, &tInfo) || !tInfo.dli_sname) {
+        return std::string();
+    }
+    int nStatus = 0;
+    char * sz = abi::__cxa_demangle(tInfo.dli_sname, nullptr, nullptr, &nStatus);
+    const std::string s = sz ? sz : tInfo.dli_sname;
+    free(sz);
+    return s;
+#endif
+}
+
 Site Classify(const void * p) {
     static std::mutex tLock;
     static std::unordered_map<const void *, Site> tSites;
@@ -101,12 +131,8 @@ Site Classify(const void * p) {
         return it->second;
     }
     Site e = Site::Other;
-    Dl_info tInfo;
-    if (p && dladdr(p, &tInfo) && tInfo.dli_sname) {
-        int nStatus = 0;
-        char * sz = abi::__cxa_demangle(tInfo.dli_sname, nullptr, nullptr, &nStatus);
-        const std::string s = sz ? sz : tInfo.dli_sname;
-        free(sz);
+    const std::string s = FunctionAt(p);
+    if (!s.empty()) {
         if (StartsWith(s, "D2Game::GAME::Server::SrvProcessAllGames(") || StartsWith(s, "D2Game::GAME::Server::QServerDispatchAndCleanup(")) {
             e = Site::Other;
         } else if (StartsWith(s, "D2Game::") || StartsWith(s, "D2Common::")) {
@@ -121,6 +147,9 @@ Site Classify(const void * p) {
 
 // The return address one frame above pCaller on this thread's stack.
 const void * FrameAbove(const void * pCaller) {
+#if REPLAY_CLOCK_WIN32
+    return Win32::FrameAbove(pCaller);
+#else
     void * a[24];
     const int n = backtrace(a, 24);
     for (int i = 0; i + 1 < n; i++) {
@@ -129,6 +158,7 @@ const void * FrameAbove(const void * pCaller) {
         }
     }
     return nullptr;
+#endif
 }
 
 uint64_t Hook(uint32_t nClock, uint64_t nValue, const void * pCaller) {
@@ -157,19 +187,30 @@ uint64_t Hook(uint32_t nClock, uint64_t nValue, const void * pCaller) {
 }
 #endif
 
+// Points the clocks at Hook.
+void Attach() {
+#if REPLAY_CLOCK_WIN32
+    Win32::Install(Hook);
+#elif REPLAY_CLOCK_HOOK
+    gpfnWin32PosixClockHook = Hook;
+#endif
+}
+
 }  // namespace
 
 bool Available() {
+#if REPLAY_CLOCK_WIN32
+    return Win32::HasSymbols();
+#else
     return REPLAY_CLOCK_HOOK != 0;
+#endif
 }
 
 void StartRecording(Sink fnSink) {
     gfnSink = std::move(fnSink);
     gtThread = std::this_thread::get_id();
     geMode = Mode::Recording;
-#if REPLAY_CLOCK_HOOK
-    gpfnWin32PosixClockHook = Hook;
-#endif
+    Attach();
 }
 
 void StartServing(std::deque<std::pair<uint32_t, uint64_t>> * pQueue, uint32_t * pnMismatches, std::string * psFirst) {
@@ -179,9 +220,7 @@ void StartServing(std::deque<std::pair<uint32_t, uint64_t>> * pQueue, uint32_t *
     gnServed = 0;
     gtThread = std::this_thread::get_id();
     geMode = Mode::Serving;
-#if REPLAY_CLOCK_HOOK
-    gpfnWin32PosixClockHook = Hook;
-#endif
+    Attach();
 }
 
 uint32_t TickCount() {
@@ -203,7 +242,9 @@ bool Captures(const void * pCaller, const void * pNext) {
 }
 
 void Stop() {
-#if REPLAY_CLOCK_HOOK
+#if REPLAY_CLOCK_WIN32
+    Win32::Uninstall();
+#elif REPLAY_CLOCK_HOOK
     gpfnWin32PosixClockHook = nullptr;
 #endif
     geMode = Mode::Off;

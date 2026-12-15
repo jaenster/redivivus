@@ -1340,6 +1340,7 @@ struct DllRecorder {
     decltype(&rr_clock_from) pfnClockFrom = nullptr;
     decltype(&rr_clocks_between_turns) pfnClocksBetweenTurns = nullptr;
     rr_stats tStats = {};
+    bool bClock = false;
 
     static int TxtRange(void *, uint32_t nTable, const void ** ppBase, uint32_t * pnCount) {
         const Replay::HostEnv & h = Replay::TreeHost();
@@ -1409,6 +1410,12 @@ struct DllRecorder {
         }
         pfnFrameZero(r, pGame, (uint32_t)pGame->dwGameFrame, aShared.data(), (uint32_t)aShared.size());
         pfnStats(r, &tStats);
+        // The clock reads as Charon hands them over: the tree's capture takes them (the DLL opens
+        // with its own capture off), the DLL drops those made between turns.
+        if (Replay::Clock::Available()) {
+            Replay::Clock::StartRecording([this](uint32_t nClock, uint64_t nValue) { pfnClockFrom(r, nClock, nValue, 0); });
+            bClock = true;
+        }
     }
     // The turn as Charon marks it: HandleAnyIncomingPacket's start, and after the loop's flush.
     void BeginFrame(const ::SGAMEDATA *) { pfnTurnStart(r); }
@@ -1426,6 +1433,10 @@ struct DllRecorder {
     uint32_t UnknownFunctions() const { return tStats.unknown_functions; }
     size_t Objects() const { return tStats.objects; }
     void End(uint32_t * pnFrames, uint64_t * pnBytes) {
+        if (bClock) {
+            Replay::Clock::Stop();
+            bClock = false;
+        }
         if (r) {
             pfnStats(r, &tStats);
             pfnClose(r);
@@ -1435,6 +1446,9 @@ struct DllRecorder {
         *pnBytes = tStats.bytes;
     }
     ~DllRecorder() {
+        if (bClock) {
+            Replay::Clock::Stop();
+        }
         if (r) {
             pfnClose(r);
         }
@@ -1445,9 +1459,9 @@ struct DllRecorder {
 };
 
 // The DLL writes what the tree's recorder writes: the same session recorded both ways gives the
-// same records in the same order (the shared globals' aside), the same inputs and the same frame-zero objects (the state
-// itself differs only where the live clock fed it: this build has no clock capture), and the
-// DLL's log replays clean but for those fields.
+// same records in the same order (the shared globals and the clock reads aside), the same inputs
+// and the same frame-zero objects, and the DLL's log replays clean (with no clock capture, but for
+// the fields the live clock fed).
 TEST_CASE("replay: the recorder DLL records what the tree's recorder records") {
     ENGINE_TEST_REQUIRE_DATA();
     TreeHostScope tHost;
@@ -1469,9 +1483,18 @@ TEST_CASE("replay: the recorder DLL records what the tree's recorder records") {
     CHECK(a.aRecordNames == b.aRecordNames);
     CHECK(b.Get("recorder").find("redivivus_recorder.dll") == 0);
     // The shared globals' records follow the wall clock too (Fog's timer base is refreshed after
-    // 30 s), so the two runs may log them at different places: they are left out here.
+    // 30 s), so the two runs may log them at different places: they are left out here, and so are
+    // the clock reads (the refresh reads two more), which both logs must hold when the build
+    // captures the clock.
+    auto Count = [](const std::vector<Replay::LogRecord> & r, Replay::Tag e) {
+        return std::count_if(r.begin(), r.end(), [e](const Replay::LogRecord & x) { return x.eTag == e; });
+    };
+    const bool bClock = Replay::Clock::Available();
+    CHECK((Count(ra, Replay::Tag::Clock) > kFrames) == bClock);
+    CHECK((Count(rb, Replay::Tag::Clock) > kFrames) == bClock);
     auto NoShared = [](std::vector<Replay::LogRecord> & r) {
-        r.erase(std::remove_if(r.begin(), r.end(), [](const Replay::LogRecord & x) { return x.eTag == Replay::Tag::Shared; }), r.end());
+        r.erase(std::remove_if(r.begin(), r.end(), [](const Replay::LogRecord & x) { return x.eTag == Replay::Tag::Shared || x.eTag == Replay::Tag::Clock; }),
+            r.end());
     };
     NoShared(ra);
     NoShared(rb);
@@ -1511,7 +1534,8 @@ TEST_CASE("replay: the recorder DLL records what the tree's recorder records") {
     uint32_t nClean = 0;
     std::string sFirst;
     for (const Replay::FrameResult & y : x.aResults) {
-        if (y.tState.nFields == y.tState.aMismatches.size() && !y.tState.bShape && !y.nPacketMismatches && Others(y).empty()) {
+        const bool bClean = bClock ? y.Green() : (y.tState.nFields == y.tState.aMismatches.size() && !y.tState.bShape && !y.nPacketMismatches && Others(y).empty());
+        if (bClean) {
             nClean++;
         } else if (sFirst.empty()) {
             sFirst = y.Report(20);
