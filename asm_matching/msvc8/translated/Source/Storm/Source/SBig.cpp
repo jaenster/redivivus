@@ -2481,7 +2481,7 @@ static inline BOOL SBigIsUsedCopied(BigBuffer * pBig, uint32_t nIndex) {
 }
 
 // BigBuffer's digit nIndex past the offset, 0 beyond the stored digits, through the copied count.
-static D2_FORCEINLINE uint32_t SBigGetCopied(BigBuffer * pBig, uint32_t nIndex) {
+static inline uint32_t SBigGetCopied(BigBuffer * pBig, uint32_t nIndex) {
     return SBigIsUsedCopied(pBig, nIndex) ? pBig->pData[pBig->nStartWord + nIndex] : 0;
 }
 
