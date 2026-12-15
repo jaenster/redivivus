@@ -13,7 +13,6 @@ import coff
 # Out-of-line copies left by /OPT:NOREF, even though all their uses were
 # inlined. A global /OPT:REF would discard dozens of real game functions.
 INLINE = (
-    "?DEBUG_ReadDebugDirectoryEntry@",
     "??0CDbgHelpLock@NDebugHelp@crashy@@QAE@P",
 )
 
@@ -24,7 +23,6 @@ def removed_copies(objects):
     Supply ordinary COMDATs under their actual decorated names. VC8
     prefers these to an IL emission when using SELECT_LARGEST. These
     sections are all LNK_REMOVE. They have no live relocation graph.
-    In particular, importing an external CheckPE32 would change its ABI.
     """
     found = {}
     for obj in objects:

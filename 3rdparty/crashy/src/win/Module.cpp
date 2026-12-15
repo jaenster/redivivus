@@ -1,5 +1,5 @@
 // crashy src/win/Module.cpp: the module walk: PE headers, debug directories, the loader lists.
-// 1.14d 004046d0-0040505a; the functions are in 1.14d address order.
+// 1.14d 004046d0-0040505a.
 
 #include "3rdparty/crashy/src/win/WinUtils.h"
 
@@ -72,23 +72,24 @@ inline bool CheckNtHeaders(IMAGE_NT_HEADERS32 * pNtHeader) {
     return true;
 }
 
-// codegen-chosen: the entry copied whole, both stores volatile so the size is stored first and read back
-// through its pointer, as the original does without knowing the caller's two slots apart
-inline bool DEBUG_ReadDebugDirectoryEntry(IMAGE_DATA_DIRECTORY * pDir, uint32_t * pnRVA, uint32_t * pnSize) {
-    IMAGE_DATA_DIRECTORY tDir = *pDir;
-    *(volatile uint32_t*)pnSize = tDir.Size;
-    *(volatile uint32_t*)pnRVA = tDir.VirtualAddress;
-    return (!tDir.VirtualAddress && !tDir.Size) || (tDir.VirtualAddress && *pnSize >= 0x1c);
+// PE32 and PE32+ store the data directories at different offsets. The two
+// instantiations also survive out of line at 00404f40 and 00404f60.
+template <typename THeader>
+inline void __stdcall GetDebugDirectoryDetails(const THeader * pOptHeader, uint32_t * pnRVA, uint32_t * pnSize) {
+    if (pOptHeader->NumberOfRvaAndSizes > IMAGE_DIRECTORY_ENTRY_DEBUG) {
+      const IMAGE_DATA_DIRECTORY& dir = pOptHeader->DataDirectory[IMAGE_DIRECTORY_ENTRY_DEBUG];
+      *pnRVA = dir.VirtualAddress;
+      *pnSize = dir.Size;
+    }
 }
 
 // codegen-chosen: the header first and the size last, the order /LTCG gives EAX, ESI and EDX as the original
-bool GetDebugDirectoryRVA(short * pOptHeader, int * pnRVA, uint32_t * pnSize) {
-    int nDirRVA;
-    // codegen-chosen: the image kind as one value, 1 or 2 or 0, tested apart, as the original's ECX holds it
+bool GetDebugDirectoryRVA(const WORD * pOptHeader, uint32_t * pnRVA, uint32_t * pnSize) {
+    // codegen-chosen: keep the image kind in ECX through the check for an invalid header
     int nKind;
-    if (*pOptHeader == 0x10b) {
+    if (*pOptHeader == IMAGE_NT_OPTIONAL_HDR32_MAGIC) {
       nKind = 1;
-    } else if (*pOptHeader == 0x20b) {
+    } else if (*pOptHeader == IMAGE_NT_OPTIONAL_HDR64_MAGIC) {
       nKind = 2;
     } else {
       nKind = 0;
@@ -96,16 +97,16 @@ bool GetDebugDirectoryRVA(short * pOptHeader, int * pnRVA, uint32_t * pnSize) {
     if (!nKind) {
       return false;
     }
-    nDirRVA = nKind;
 
+    // A missing slot is invalid. An empty slot has a zero address and size.
     *pnRVA = 0;
-    *pnSize = -1;
-    if (nDirRVA == 2) {
-      IMAGE_OPTIONAL_HEADER64* pHeader64 = (IMAGE_OPTIONAL_HEADER64*)pOptHeader;
-      return pHeader64->NumberOfRvaAndSizes > 6 && DEBUG_ReadDebugDirectoryEntry(&pHeader64->DataDirectory[IMAGE_DIRECTORY_ENTRY_DEBUG], (uint32_t*)pnRVA, pnSize);
+    *pnSize = (uint32_t)-1;
+    if (nKind == 2) {
+      GetDebugDirectoryDetails((const IMAGE_OPTIONAL_HEADER64*)pOptHeader, pnRVA, pnSize);
+    } else {
+      GetDebugDirectoryDetails((const IMAGE_OPTIONAL_HEADER32*)pOptHeader, pnRVA, pnSize);
     }
-    IMAGE_OPTIONAL_HEADER32* pHeader32 = (IMAGE_OPTIONAL_HEADER32*)pOptHeader;
-    return pHeader32->NumberOfRvaAndSizes > 6 && DEBUG_ReadDebugDirectoryEntry(&pHeader32->DataDirectory[IMAGE_DIRECTORY_ENTRY_DEBUG], (uint32_t*)pnRVA, pnSize);
+    return (!*pnRVA && !*pnSize) || (*pnRVA && Fog::Engine::Application::DEBUG_IsValidDebugDirectorySize(*pnSize));
 }
 
 } // namespace crashy
@@ -114,7 +115,7 @@ bool GetDebugDirectoryRVA(short * pOptHeader, int * pnRVA, uint32_t * pnSize) {
 
 namespace Fog::Engine::Application {
 
-bool __stdcall DEBUG_IsValidDebugDirectorySize(uint32_t nDirSize) {
+D2_INLINE bool __stdcall DEBUG_IsValidDebugDirectorySize(uint32_t nDirSize) {
     return nDirSize >= 0x1c ? true : false;
 }
 
@@ -216,16 +217,12 @@ uint8_t __stdcall GetModuleDebugInfo(D2FogDebugModuleEntryStrc * ppModuleBase, s
       }
     }
 
-    int nDirRVA = 0;
+    uint32_t nDirRVA = 0;
     uint32_t nDirSize = 0;
-    bool bVar1 = GetDebugDirectoryRVA((short int*)&pNtHeader->OptionalHeader, &nDirRVA, &nDirSize);
-    uint32_t nCount = nDirSize;
-    if (bVar1 && nDirRVA && nDirSize) {
-      uint8_t* pDebugDir;
-      pDebugDir = (uint8_t*)(nDirRVA + (char*)pModuleBase);
-      BOOL bIsBadPtr = IsBadReadPtr(pDebugDir, nDirSize);
-      if (!bIsBadPtr && nCount >= 0x1c) {
-        GetFirstDebugInfo(nCount, (uint8_t*)pModuleBase, pDebugDir, ppModuleBase);
+    if (GetDebugDirectoryRVA(&pNtHeader->OptionalHeader.Magic, &nDirRVA, &nDirSize) && nDirRVA && nDirSize) {
+      uint8_t * pDebugDir = (uint8_t*)pModuleBase + nDirRVA;
+      if (!IsBadReadPtr(pDebugDir, nDirSize) && Fog::Engine::Application::DEBUG_IsValidDebugDirectorySize(nDirSize)) {
+        GetFirstDebugInfo(nDirSize, (uint8_t*)pModuleBase, pDebugDir, ppModuleBase);
       }
     }
 
@@ -395,34 +392,6 @@ bool __fastcall EnumModuleDebugInfo_Undocumented(int * pModuleList) {
 
     return true;
 }
-
-void __stdcall GetDebugDirectoryDetails(uint32_t dwParam, uint32_t * pnRVA, uint32_t * pnSize, uint8_t * pOptHeader) {
-    IMAGE_OPTIONAL_HEADER64* pOptHeader64 = (IMAGE_OPTIONAL_HEADER64*)pOptHeader; // steer-ok: winnt.h IMAGE_OPTIONAL_HEADER64
-    if (pOptHeader64->NumberOfRvaAndSizes > 6) {
-      IMAGE_DATA_DIRECTORY dir = pOptHeader64->DataDirectory[6];
-      *pnRVA = dir.VirtualAddress;
-      *pnSize = dir.Size;
-    }
-}
-
-} // namespace crashy
-
-#endif
-
-namespace crashy {
-
-void __stdcall GetDebugDirectoryDetails(uint32_t dwUnused, uint32_t * pnRVA, uint32_t * pnSize, IMAGE_OPTIONAL_HEADER32 * pOptHeader) {
-    if (pOptHeader->NumberOfRvaAndSizes > 6) {
-      IMAGE_DATA_DIRECTORY dir = pOptHeader->DataDirectory[6];
-      *pnRVA = dir.VirtualAddress;
-      *pnSize = dir.Size;
-    }
-}
-
-} // namespace crashy
-
-#if defined(_WIN32)
-namespace crashy {
 
 uint8_t ExtractDebugInfo(CV_INFO_PDB20 * pDebugRecord, D2FogDebugModuleEntryStrc * pModuleInfo) {
     BOOL bIsBadPtr = IsBadReadPtr(pDebugRecord, 0x14);
