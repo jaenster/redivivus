@@ -1416,9 +1416,11 @@ int32_t __stdcall SFileSetBasePath(char * szText) {
 // @basis behaviour-confirmed, and a hard contradiction of the old name in BOTH halves. It is a setter, not a getter - it writes its argument into the global. And the value is a chunk size, not a handle count: the argument is rejected unless it is a power of two ((n-1) & n == 0), and downstream the global is used as the read granularity in SFILE_ReadFile (nChunkCount = <global>) and as a byte-rate numerator in SFILE_AsyncIOWorkerThread (<global> * 1000 / gnSFileAsyncIOPriority). A maximum-file-handle count would need neither a power-of-two constraint nor a role in the read loop. NOTE: the global itself is still named gnSFileMaxFileHandles and inherits the same error; it should read gnSFileDataChunkSize.
 // 1.14d mac: 0001553b
 void __stdcall SFileSetDataChunkSize(uint32_t nChunkSize) {
-    D2_CHECKS_BEGIN;
-    D2_CHECK(!(nChunkSize - 1 & nChunkSize));
-    D2_CHECKS_END_VOID(SErr::SErrSetLastError(0x57));
+    int nArgsValid = -1;
+    STORM_CHECK(nArgsValid, !(nChunkSize - 1 & nChunkSize));
+    if (!SErr::CheckParameters(nArgsValid)) {
+      return;
+    }
     gnSFileDataChunkSize = nChunkSize;
 }
 
