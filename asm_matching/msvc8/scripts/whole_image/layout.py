@@ -99,6 +99,32 @@ def tail_symbols(text, ordered=()):
     )
 
 
+def discard_unused_text(obj, candidates):
+    """Drop private and unordered functions once their last caller is gone."""
+    pending = {
+        sec
+        for at, value, sec, kind, storage, aux in obj.symbols()
+        if sec in obj.text
+        and not value
+        and not aux
+        and kind == 32
+        and (storage == 3 or storage == 2 and obj.name(at) in candidates)
+    }
+    removed = 0
+    while pending:
+        # A relocation can name the section symbol, the function, or a local label.
+        used = obj.references(skip_removed=True)
+        live = {struct.unpack_from("<h", obj.data, obj.table + 18 * index + 12)[0] for index in used}
+        unused = pending - live
+        if not unused:
+            break
+        for sec in unused:
+            obj.discard(sec)
+        removed += len(unused)
+        pending -= unused
+    return removed
+
+
 def discard_unused(link):
     """Prune out-of-line copies left over by /OPT:NOREF.
 
@@ -128,28 +154,10 @@ def discard_unused(link):
     removed = 0
     for i, path, tu in link.units:
         obj = coff.Object(path.read_bytes())
-        used = obj.references()
-        entries = {}
-        defs = {}
-        for at, value, s, ty, cls, aux in obj.symbols():
-            if s not in obj.text:
-                continue
-            index = (at - obj.table) // 18
-            if aux:
-                defs[s] = index
-            elif value == 0 and ty == 32 and (cls == 3 or cls == 2 and obj.name(at) in candidates):
-                entries[s] = index
-        changed = False
-        for s, index in entries.items():
-            if index in used or defs[s] in used:
-                continue
-            h = obj.text[s]
-            obj.put(h + 36, obj.uint(h + 36) | 0x800)  # IMAGE_SCN_LNK_REMOVE
-            obj.data[h : h + 8] = b".discard"
-            removed += 1
-            changed = True
-        if changed:
+        count = discard_unused_text(obj, candidates)
+        if count:
             link.save(i, tu, obj)
+            removed += count
     print(f"{removed} unreferenced text contributions removed from layout copies")
 
 

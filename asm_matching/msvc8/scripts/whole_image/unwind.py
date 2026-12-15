@@ -40,20 +40,17 @@ def aliases():
 def share(link):
     targets = aliases()
     keys = set(targets) | set(targets.values())
-    private = ("?STORMLIST_LinkNode@@", "?BigBuffer_GrowToFit@SBig@")
     selected = set()
     objects = {}
     signatures = {}
-    pruned = 0
-    patterns = tuple(n.encode("ascii") for n in keys | set(private))
+    patterns = tuple(n.encode("ascii") for n in keys)
     for idx, _, tu in link.units:
         raw = Path(link.args[idx]).read_bytes()
         if not any(k in raw for k in patterns):
             continue
         obj = coff.Object(raw)
         names = {}
-        unused = []
-        for j, v, s, t, cl, aux in obj.symbols():
+        for j, v, s, _, _, aux in obj.symbols():
             if v or aux:
                 continue
             key = obj.name(j)
@@ -63,25 +60,8 @@ def share(link):
                     sig = fingerprint(obj, s)
                     if signatures.setdefault(key, sig) != sig:
                         raise ValueError(f"Different definitions of {key}")
-            elif s > 0 and cl == 3 and t == 32 and key.startswith(private):
-                if obj.data[obj.headers[s - 1] : obj.headers[s - 1] + 8] == b".text$zz":
-                    unused.append(s)
-        if unused:
-            for s in unused:
-                for h in obj.headers:
-                    if obj.data[h : h + 6] == b".debug" or obj.uint(h + 36) & 0x800:
-                        continue
-                    for j in range(obj.uint(h + 32) & 65535):
-                        symbol = obj.table + 18 * obj.uint(obj.uint(h + 24) + 10 * j + 4)
-                        if struct.unpack_from("<h", obj.data, symbol + 12)[0] == s:
-                            raise ValueError(f"Live private helper in {tu}")
-                obj.discard(s)
-                selected.add(idx)
-                pruned += 1
-        if idx in selected or any(key in names for key in targets):
+        if any(key in names for key in targets):
             objects[idx] = tu, obj, names
-    if not selected or pruned != 2:
-        raise ValueError(f"Expected two unused late helpers, got {pruned}")
     for key, target in targets.items():
         if signatures[key] != signatures[target]:
             raise ValueError(f"Different helpers: {key} vs {target}")

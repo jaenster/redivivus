@@ -819,6 +819,37 @@ class CompareTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "No room"):
             compare.at_reference_headers(ref, bytes(full))
 
+    def test_unused_inline_chain(self):
+        # The uncalled outer routine calls inner, which in turn calls leaf.
+        # A live data reference to a label inside inner must retain both callees.
+        def fixture(root):
+            sections = [b".text", b".text", b".text", b".data", b".debug$S"]
+            relocations = [1, 2, None, root, 0]
+            raw = bytearray(20 + 40 * len(sections))
+            for j, (name, index) in enumerate(zip(sections, relocations, strict=True)):
+                h = 20 + 40 * j
+                struct.pack_into("<8s", raw, h, name)
+                struct.pack_into("<III", raw, h + 16, 4, len(raw), len(raw) + 4)
+                struct.pack_into("<H", raw, h + 32, int(index is not None))
+                struct.pack_into("<I", raw, h + 36, 0x20 if name == b".text" else 0x40)
+                raw.extend(bytes(4))
+                if index is not None:
+                    raw.extend(struct.pack("<IIH", 0, index, 6))
+            struct.pack_into("<HHIIIHH", raw, 0, 0x14C, len(sections), 0, len(raw), 4, 0, 0)
+            for sec, name in enumerate((b"outer", b"inner", b"leaf"), 1):
+                raw.extend(struct.pack("<8sIhHBB", name, 0, sec, 32, 3, 0))
+            raw.extend(struct.pack("<8sIhHBB", b"label", 2, 2, 0, 3, 0))
+            raw.extend(struct.pack("<I", 4))
+            return coff.Object(raw)
+
+        for root, count in ((None, 3), (0, 0), (3, 1)):
+            with self.subTest(root=root):
+                obj = fixture(root)
+                self.assertEqual(layout.discard_unused_text(obj, set()), count)
+                discarded = [s for s, h in obj.text.items() if obj.uint(h + 36) & 0x800]
+                self.assertEqual(discarded, list(range(1, count + 1)))
+                self.assertEqual(obj.code(), obj.original)
+
     def test_tail_uses_the_probe_address(self):
         for shift in (0, 512):
             va = 0x6C9A38 + shift

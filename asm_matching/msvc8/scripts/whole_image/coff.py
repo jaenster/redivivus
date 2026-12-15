@@ -108,11 +108,11 @@ class Object:
         start = self.table + 18 * self.count + self.uint(at + 4)
         return self.data[start : self.data.index(0, start)].decode("latin1")
 
-    def references(self):
+    def references(self, *, skip_removed=False):
         """COFF symbol indices used by non-debug relocations."""
         used = set()
         for h in self.headers:
-            if self.data[h : h + 6] == b".debug":
+            if self.data[h : h + 6] == b".debug" or (skip_removed and self.uint(h + 36) & 0x800):
                 continue
             rel, _, count = struct.unpack_from("<IIH", self.data, h + 24)
             if count == 65535:
