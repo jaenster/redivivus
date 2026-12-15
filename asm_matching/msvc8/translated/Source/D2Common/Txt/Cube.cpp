@@ -285,7 +285,7 @@ static inline char * NextToken(char * * ppszText, const char * szSet) {
     return szToken;
 }
 
-static D2_FORCEINLINE BOOL CUBE_SetOutputItemByCode(D2CubeOutputStrc * pOutput, char * szText) {
+static inline BOOL sSetOutputItemByCode(D2CubeOutputStrc * pOutput, char * szText) {
     int nItemClassId;
     if (strlen(szText) <= 4 && DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(CUBE_StringToCode(szText), &nItemClassId)) {
       pOutput->nType = 0xfc;
@@ -296,80 +296,6 @@ static D2_FORCEINLINE BOOL CUBE_SetOutputItemByCode(D2CubeOutputStrc * pOutput, 
     return FALSE;
 }
 
-static D2_FORCEINLINE BOOL CUBE_SetOutputItemByName(D2CubeOutputStrc * pOutput, char * szText) {
-    int nLinkIndex;
-    if (strlen(szText) <= 4 && (nLinkIndex = Fog::Src::Excel::GetClassIdFromName(DATATBLS::MonsterTbls::sgtDataTable.pTxtItemTypesLink, CUBE_StringToCode(szText), 0)) >= 0) {
-      pOutput->nType = 0xfd;
-      pOutput->nItemClassId = nLinkIndex;
-      return TRUE;
-    }
-
-    nLinkIndex = -1;
-    if (DATATBLS::MonsterTbls::sgtDataTable.pTxtUniqueItemsLink) {
-      nLinkIndex = Fog::Src::Excel::GetLinkNodeIndex(DATATBLS::MonsterTbls::sgtDataTable.pTxtUniqueItemsLink, szText, 0);
-    }
-
-    if (nLinkIndex >= 0) {
-      int nItemClassId;
-      DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(DATATBLS::MonsterTbls::sgtDataTable.pTxtUniqueItems[nLinkIndex].dwItemCode, &nItemClassId);
-      pOutput->wFlagsAndUpgrade |= 8;
-      pOutput->nType = 0xfc;
-      pOutput->nQuality = QUALITY_UNIQUE;
-      pOutput->nUniqueItemId = nLinkIndex + 1;
-      pOutput->nItemClassId = nItemClassId;
-      pOutput->nILvl = DATATBLS::MonsterTbls::sgtDataTable.pTxtUniqueItems[nLinkIndex].lvl;
-      return TRUE;
-    }
-
-    nLinkIndex = -1;
-    if (DATATBLS::MonsterTbls::sgtDataTable.pTxtSetItemsLink) {
-      nLinkIndex = Fog::Src::Excel::GetLinkNodeIndex(DATATBLS::MonsterTbls::sgtDataTable.pTxtSetItemsLink, szText, 0);
-    }
-
-    if (nLinkIndex >= 0) {
-      int nItemClassId;
-      DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(DATATBLS::MonsterTbls::sgtDataTable.pTxtSetItems[nLinkIndex].dwItemCode, &nItemClassId);
-      pOutput->wFlagsAndUpgrade |= 8;
-      pOutput->nType = 0xfc;
-      pOutput->nQuality = QUALITY_SET;
-      pOutput->nUniqueItemId = nLinkIndex + 1;
-      pOutput->nItemClassId = nItemClassId;
-      pOutput->nILvl = DATATBLS::MonsterTbls::sgtDataTable.pTxtSetItems[nLinkIndex].lvl;
-    }
-
-    return FALSE;
-}
-
-static D2_FORCEINLINE BOOL CUBE_SetOutputItemBySpecialName(D2CubeOutputStrc * pOutput, char * szText) {
-    if (!_stricmp(szText, "Cow Portal")) {
-      pOutput->nType = 1;
-      return TRUE;
-    }
-
-    if (!_stricmp(szText, "Pandemonium Portal")) {
-      pOutput->nType = 2;
-      return TRUE;
-    }
-
-    if (!_stricmp(szText, "Pandemonium Finale Portal")) {
-      pOutput->nType = 3;
-      return TRUE;
-    }
-
-    if (!strcmp(szText, "usetype")) {
-      pOutput->nType = 0xff;
-      return TRUE;
-    }
-
-    if (!strcmp(szText, "useitem")) {
-      pOutput->nType = 0xfe;
-      return TRUE;
-    }
-
-    return FALSE;
-}
-
-// sParseOutputItem
 // Parses cubeserver output token into D2CubeOutputStrc (portals/useitem/usetype/item code, qty, pre/suf, quality, flags: eth/sock/mod/uns/rem/reg/exc/eli/rep/rch).
 // 1.14d mac: 001417d2
 static BOOL __stdcall sParseOutputItem(D2CubeOutputStrc * pOutput, char * pszField) {
@@ -383,9 +309,68 @@ static BOOL __stdcall sParseOutputItem(D2CubeOutputStrc * pOutput, char * pszFie
       pszNext = nullptr;
     }
 
-    if (!CUBE_SetOutputItemBySpecialName(pOutput, szText) && !CUBE_SetOutputItemByCode(pOutput, szText) && !CUBE_SetOutputItemByName(pOutput, szText)) {
-      return FALSE;
-    }
+    do {
+      if (!_stricmp(szText, "Cow Portal")) {
+        pOutput->nType = 1;
+        break;
+      }
+
+      if (!_stricmp(szText, "Pandemonium Portal")) {
+        pOutput->nType = 2;
+        break;
+      }
+
+      if (!_stricmp(szText, "Pandemonium Finale Portal")) {
+        pOutput->nType = 3;
+        break;
+      }
+
+      if (!strcmp(szText, "usetype")) {
+        pOutput->nType = 0xff;
+        break;
+      }
+
+      if (!strcmp(szText, "useitem")) {
+        pOutput->nType = 0xfe;
+        break;
+      }
+
+      if (!sSetOutputItemByCode(pOutput, szText)) {
+        int nLinkIndex;
+        if (strlen(szText) <= 4 && (nLinkIndex = Fog::Src::Excel::GetClassIdFromName(DATATBLS::MonsterTbls::sgtDataTable.pTxtItemTypesLink, CUBE_StringToCode(szText), 0)) >= 0) {
+          pOutput->nType = 0xfd;
+          pOutput->nItemClassId = nLinkIndex;
+          break;
+        }
+
+        nLinkIndex = sFindNamedItem(DATATBLS::MonsterTbls::sgtDataTable.pTxtUniqueItemsLink, szText);
+        if (nLinkIndex >= 0) {
+          int nItemClassId;
+          DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(DATATBLS::MonsterTbls::sgtDataTable.pTxtUniqueItems[nLinkIndex].dwItemCode, &nItemClassId);
+          pOutput->wFlagsAndUpgrade |= 8;
+          pOutput->nType = 0xfc;
+          pOutput->nQuality = QUALITY_UNIQUE;
+          pOutput->nUniqueItemId = nLinkIndex + 1;
+          pOutput->nItemClassId = nItemClassId;
+          pOutput->nILvl = DATATBLS::MonsterTbls::sgtDataTable.pTxtUniqueItems[nLinkIndex].lvl;
+          break;
+        }
+
+        // A set name fills the output and returns FALSE before parsing modifiers.
+        nLinkIndex = sFindNamedItem(DATATBLS::MonsterTbls::sgtDataTable.pTxtSetItemsLink, szText);
+        if (nLinkIndex >= 0) {
+          int nItemClassId;
+          DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(DATATBLS::MonsterTbls::sgtDataTable.pTxtSetItems[nLinkIndex].dwItemCode, &nItemClassId);
+          pOutput->wFlagsAndUpgrade |= 8;
+          pOutput->nType = 0xfc;
+          pOutput->nQuality = QUALITY_SET;
+          pOutput->nUniqueItemId = nLinkIndex + 1;
+          pOutput->nItemClassId = nItemClassId;
+          pOutput->nILvl = DATATBLS::MonsterTbls::sgtDataTable.pTxtSetItems[nLinkIndex].lvl;
+        }
+        return FALSE;
+      }
+    } while (false);
 
     uint16_t* pPrefix;
     uint16_t* pSuffix;
