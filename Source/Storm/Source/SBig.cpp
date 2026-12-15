@@ -2081,8 +2081,8 @@ static void BigBufferToBinary(BigBuffer * pBigNum, TSGrowableArray_Uc * pOutBuff
 // @oracle-note Internal, NOT an export: absent from the 337-name export table by design. The real symbol is the free function without a class qualifier; the BigBuffer_ prefix is a local disambiguator, and _Ui / _Ux are the MWCC mangling tokens for the scalar overloads.
 // The byte array's append, inlined into the decimal export as the original has it: grow to the
 // rounded chunk, construct each byte in place, then bump the length.
-// codegen-chosen: forceinline helpers in the shape of the array template's members
-static __forceinline uint32_t DigitBuffer_ChunkFor(TSGrowableArray_Uc * pArray, uint32_t nCount) {
+// codegen-chosen: the array template's growth rule and append operation
+static inline uint32_t DigitBuffer_ChunkFor(TSGrowableArray_Uc * pArray, uint32_t nCount) {
     if (nCount < 0x100) {
       while (nCount & (nCount - 1)) {
         nCount &= nCount - 1;
