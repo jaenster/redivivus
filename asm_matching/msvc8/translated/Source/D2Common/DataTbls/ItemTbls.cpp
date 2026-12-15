@@ -51,7 +51,6 @@ D2GemsTableStrc nTxtGemsSize = {0}; D2_GLOBAL_GUARD(nTxtGemsSize, "D2Common::DAT
 D2RunesTxtTableStrc nTxtRunesSize = {0}; D2_GLOBAL_GUARD(nTxtRunesSize, "D2Common::DATATBLS::ItemTbls::nTxtRunesSize");
 }}} // namespace D2Common::DATATBLS::ItemTbls
 static D2RareAffixTableStrc gsRareAffixTable = {0}; D2_STATIC_GUARD(gsRareAffixTable, "gsRareAffixTable");
-static D2RareAffixTableStrc pTxtRareAffixes = {0}; D2_STATIC_GUARD(pTxtRareAffixes, "pTxtRareAffixes");
 static D2GambleTableStrc nTxtGambleSize = {0}; D2_STATIC_GUARD(nTxtGambleSize, "nTxtGambleSize");
 static int nTxtItemRatioSize = 0; D2_STATIC_GUARD(nTxtItemRatioSize, "nTxtItemRatioSize");
 static D2ItemRatioTxt * pTxtItemRatio = 0; D2_STATIC_GUARD(pTxtItemRatio, "pTxtItemRatio");
@@ -597,7 +596,7 @@ D2MagicAffixTxt * __stdcall MagicaffixesGetLine(int32_t nAffixIndex) {
     return nullptr;
 }
 
-// Loads and compiles the rare-affix data tables. Defines the shared field schema (name, version, itype1-7, etype1-4 with itemtypes linker) and compiles both raresuffix.txt and rareprefix.txt via CompileTxt (row stride 0x48), then allocates one combined buffer (pTxtRareAffixes = suffix rows followed by prefix rows) and frees the temporaries. Finally resolves each row's name string into its string-table id (FindString) stored at row offset 0xc. Populates globals pTxtRareAffixes/pTxtRareSuffix/pTxtRarePrefix and nTxtRareAffixesSize.
+// Combine rare suffixes and prefixes in gsRareAffixTable and resolve each display name.
 // @sourcefile .\DATATBLS\ItemTbls.cpp
 // 1.14d mac: 00143058
 void __fastcall AllocTxtRareAffixes(D2PoolManagerStrc * pMemory) {

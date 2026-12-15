@@ -261,7 +261,7 @@ void __fastcall ParseSkillMonTypeOrStateId(char * szValue, char * pRecord, int32
 void __fastcall AllocTxtMagicAffixes(struct D2PoolManagerStrc * pMemory);
 // @sourcefile .\DATATBLS\ItemTbls.cpp
 void __stdcall FreeMagicAffixes();
-// Loads and compiles the rare-affix data tables. Defines the shared field schema (name, version, itype1-7, etype1-4 with itemtypes linker) and compiles both raresuffix.txt and rareprefix.txt via CompileTxt (row stride 0x48), then allocates one combined buffer (pTxtRareAffixes = suffix rows followed by prefix rows) and frees the temporaries. Finally resolves each row's name string into its string-table id (FindString) stored at row offset 0xc. Populates globals pTxtRareAffixes/pTxtRareSuffix/pTxtRarePrefix and nTxtRareAffixesSize.
+// Combine rare suffixes and prefixes in gsRareAffixTable and resolve each display name.
 // @sourcefile .\DATATBLS\ItemTbls.cpp
 void __fastcall AllocTxtRareAffixes(struct D2PoolManagerStrc * pMemory);
 // @sourcefile .\DATATBLS\ItemTbls.cpp
