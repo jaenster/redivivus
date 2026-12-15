@@ -906,24 +906,17 @@ static BOOL __stdcall SaveToFileBnet(::SGAMEDATA * pGame, D2UnitStrc * pUnit, ch
 
 // Serializes the player unit to a .d2s file on disk (SP/LAN path). Calls MakeSaveFile into a stack buffer, then fopens "%sSaveDir%charName.d2s" in binary-write mode and fwrites the result. Guarded by DontNoSafeGameBool; logs an error if the file cannot be opened. Returns nothing; EAX is left over from fclose or the log call.
 static void __fastcall SaveToFile(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int nParam, int nParamExtra, char * pCharName) {
-    uint32_t dwCookieXor;
-    uint32_t nSaveFileSize;
-    uint32_t nSize;
     uint8_t saveFileBuffer[8192];
     char szSaveDir[1024];
     char szFilePath[500];
-    uint32_t nSecurityCookie;
-    uint32_t nBytesWritten;
     if (gbSaveFileWritingEnabled) {
-      FILE* pFile;
-      Fog::Source::SFile::GetAndCreateSavePath(szSaveDir, 0x400);
+      Fog::Source::SFile::GetAndCreateSavePath(szSaveDir, sizeof(szSaveDir));
       sprintf(szFilePath, "%s%s.d2s", szSaveDir, pCharName);
-      nSize = sPlrSaveCreateSaveFileReturnBuffer(nParam, 0x2000, pGame, pUnit, saveFileBuffer, nParamExtra);
-      nBytesWritten = nSize;
-      if ((int)nSize > 0) {
-        pFile = fopen(szFilePath, "wb");
+      const int nSize = sPlrSaveCreateSaveFileReturnBuffer(nParam, sizeof(saveFileBuffer), pGame, pUnit, saveFileBuffer, nParamExtra);
+      if (nSize > 0) {
+        FILE* pFile = fopen(szFilePath, "wb");
         if (pFile) {
-          fwrite(saveFileBuffer, nBytesWritten, 1, pFile);
+          fwrite(saveFileBuffer, nSize, 1, pFile);
           fclose(pFile);
           return;
         }
