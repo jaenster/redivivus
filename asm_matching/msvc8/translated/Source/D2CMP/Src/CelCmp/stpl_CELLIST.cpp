@@ -520,7 +520,7 @@ static inline intptr_t CelCmpSlotLinkNext(TSLink<::CELLIST>* pLink) {
     return nNext;
 }
 
-template<> __declspec(noinline) inline int32_t TSHashTable<CELLIST, HASHKEY_NONE>::MonitorFullness(uint32_t nSlot) {
+template<> int32_t TSHashTable<CELLIST, HASHKEY_NONE>::MonitorFullness(uint32_t nSlot) {
     TSLink<::CELLIST>* pLink;
     if (this->nSlotMask >= 0x3ff) {
       return 0;
