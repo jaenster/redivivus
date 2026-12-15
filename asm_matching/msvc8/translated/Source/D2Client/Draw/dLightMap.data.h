@@ -18,7 +18,3 @@ struct D2LightMapCellStrc;
 
 extern uint32_t gLightMapBuffer[4096];
 extern uint32_t gnLightmapInterpolationState[257];
-extern D2LightMapCellStrc gLightmapCellData[2304];
-extern D2LightMapCellStrc gLightmapCellDataRed[2304];
-extern D2LightMapCellStrc gLightmapCellDataGreen[2304];
-extern D2LightMapCellStrc gLightmapCellDataBlue[2304];

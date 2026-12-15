@@ -178,10 +178,6 @@ int gnLightmapBufferState = 0; D2_GLOBAL_GUARD(gnLightmapBufferState, "D2Client:
 static int gnLightmapWorldMaxX = 0; D2_STATIC_GUARD(gnLightmapWorldMaxX, "gnLightmapWorldMaxX");
 static int gnLightmapWorldMaxY = 0; D2_STATIC_GUARD(gnLightmapWorldMaxY, "gnLightmapWorldMaxY");
 uint32_t gnLightmapInterpolationState[257] = {0}; D2_GLOBAL_GUARD(gnLightmapInterpolationState, "gnLightmapInterpolationState");
-D2LightMapCellStrc gLightmapCellData[2304] = {0}; D2_GLOBAL_GUARD(gLightmapCellData, "gLightmapCellData");
-D2LightMapCellStrc gLightmapCellDataRed[2304] = {0}; D2_GLOBAL_GUARD(gLightmapCellDataRed, "gLightmapCellDataRed");
-D2LightMapCellStrc gLightmapCellDataGreen[2304] = {0}; D2_GLOBAL_GUARD(gLightmapCellDataGreen, "gLightmapCellDataGreen");
-D2LightMapCellStrc gLightmapCellDataBlue[2304] = {0}; D2_GLOBAL_GUARD(gLightmapCellDataBlue, "gLightmapCellDataBlue");
 
 namespace D2Client { namespace Draw { namespace LightMap {
 
