@@ -776,17 +776,11 @@ static void sCreateOutdoorRoomExGrid(D2DrlgLevelStrc * pLevel) {
         nRoomStyle = 4;
         break;
       case 22:
-        nRoomStyle = 1;
-        break;
       case 27:
-        nRoomStyle = 1;
-        break;
       case 28:
         nRoomStyle = 1;
         break;
       case 30:
-        nRoomStyle = 0x11;
-        break;
       case 31:
         nRoomStyle = 0x11;
         break;
