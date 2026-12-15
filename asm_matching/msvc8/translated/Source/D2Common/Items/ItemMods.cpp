@@ -903,7 +903,7 @@ int32_t __fastcall PropertyFuncCharges(int32_t nType, D2UnitStrc * pUnit, D2Unit
       int nSkillLevel = pProperty->fmax;
       if (!nSkillLevel) {
         nSkillLevel = (Items::GetItemDataItemLevel(pItemUnit) - Skills::GetReqLevel(eSkill)) / 4 + 1;
-        nSkillLevel = (nSkillLevel > 1 ? nSkillLevel : 1) < Skills::GetMaxLevelForSkill(eSkill) ? (nSkillLevel > 1 ? nSkillLevel : 1) : Skills::GetMaxLevelForSkill(eSkill);
+        nSkillLevel = min(max(nSkillLevel, 1), Skills::GetMaxLevelForSkill(eSkill));
       } else if (nSkillLevel < 0) {
         const int nReqLevel = Skills::GetReqLevel(eSkill);
         int nLevelsPerSkillLevel = 99 - nReqLevel;
@@ -930,7 +930,7 @@ int32_t __fastcall PropertyFuncCharges(int32_t nType, D2UnitStrc * pUnit, D2Unit
         nMaxCharges += nMaxCharges * nSkillLevel / 8;
       }
 
-      nMaxCharges = (nMaxCharges > 1 ? nMaxCharges : 1) < 0xff ? (nMaxCharges > 1 ? nMaxCharges : 1) : 0xff;
+      nMaxCharges = min(max(nMaxCharges, 1), 0xff);
 
       const int nCharges = Seed::RandomRandomNumberSelector(Items::GetItemSeed(pItemUnit), nMaxCharges - nMaxCharges / 8) + nMaxCharges / 8 + 1;
       D2StatListExStrc* pStatsEx = sGetOrCreateStatList(pUnit, pItemUnit, nState, dwStatListFlags);
