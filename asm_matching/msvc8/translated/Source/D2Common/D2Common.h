@@ -5167,7 +5167,7 @@ inline int32_t __fastcall GetManaCostMultiplier(int32_t nSkillId);
 inline int32_t __fastcall MissileGetBoltSpeed(int32_t nSkillId, int32_t nSkillLevel);
 inline int32_t __fastcall GetSkillRange(eD2Skills eSkill, int32_t pnSkillLevel);
 inline int32_t __fastcall GetSkilParam1(eD2Skills eSkill);
-__declspec(noinline) inline int32_t __fastcall GetSkilParam2(eD2Skills eSkill);
+int32_t __fastcall GetSkilParam2(eD2Skills eSkill);
 inline int32_t __fastcall GetSkilParam3(eD2Skills eSkill);
 inline int32_t __fastcall GetSkillParam4(int32_t nSkillId, int32_t nSkillLevel);
 inline int32_t __fastcall GetTxtSkillParam5(int32_t nSkillId);
@@ -5894,17 +5894,6 @@ inline int32_t __fastcall GetSkilParam1(eD2Skills eSkill) {
     return pSkillsTxt->Param[1];
 }
 #endif // D2_DEFINED_INLINE_004efc20
-#ifndef D2_DEFINED_INLINE_004efc50
-#define D2_DEFINED_INLINE_004efc50
-__declspec(noinline) inline int32_t __fastcall GetSkilParam2(eD2Skills eSkill) {
-    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < ITEMS::Items::sgptDataTable->nTxtSkillsCount ? ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
-    if (!pSkillsTxt) {
-      return 0;
-    }
-
-    return pSkillsTxt->Param[2];
-}
-#endif // D2_DEFINED_INLINE_004efc50
 #ifndef D2_DEFINED_INLINE_004efc80
 #define D2_DEFINED_INLINE_004efc80
 inline int32_t __fastcall GetSkilParam3(eD2Skills eSkill) {

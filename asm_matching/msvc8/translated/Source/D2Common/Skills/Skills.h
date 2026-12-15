@@ -1294,7 +1294,7 @@ inline int32_t __fastcall GetManaCostMultiplier(int32_t nSkillId);
 inline int32_t __fastcall MissileGetBoltSpeed(int32_t nSkillId, int32_t nSkillLevel);
 inline int32_t __fastcall GetSkillRange(eD2Skills eSkill, int32_t pnSkillLevel);
 inline int32_t __fastcall GetSkilParam1(eD2Skills eSkill);
-__declspec(noinline) inline int32_t __fastcall GetSkilParam2(eD2Skills eSkill);
+int32_t __fastcall GetSkilParam2(eD2Skills eSkill);
 inline int32_t __fastcall GetSkilParam3(eD2Skills eSkill);
 inline int32_t __fastcall GetSkillParam4(int32_t nSkillId, int32_t nSkillLevel);
 inline int32_t __fastcall GetTxtSkillParam5(int32_t nSkillId);

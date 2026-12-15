@@ -144,6 +144,15 @@ static int32_t gnSkillCalcMethodCount = 0x7; D2_STATIC_GUARD(gnSkillCalcMethodCo
 
 namespace D2Common::Skills {
 
+int32_t __fastcall GetSkilParam2(eD2Skills eSkill) {
+    D2SkillsTxt* pSkillsTxt = TXT_Skills_GetLineInline(eSkill);
+    if (!pSkillsTxt) {
+      return 0;
+    }
+
+    return pSkillsTxt->Param[2];
+}
+
 void __fastcall StoreLastSkillHit(eSkillEType pSkill, D2UnitStrc * pUnit, eD2UnitType nUnitType, uint32_t nUid) {
     if (!(pUnit && pUnit->eUnitType == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer)) {
       return;
