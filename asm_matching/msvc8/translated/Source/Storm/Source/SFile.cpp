@@ -4762,10 +4762,11 @@ struct SFileWaveRiffHeader {
 };
 
 BOOL __stdcall SFileDdaBeginEx(D2MPQFileStrc * hFile, uint32_t dwBufferBytes, uint32_t dwFlags, uint32_t dwInitialPos, int32_t lVolume, int32_t lPan, IDirectSoundBuffer * lpDSB) {
-    D2_CHECKS_BEGIN;
-    D2_CHECK(dwBufferBytes);
-    D2_CHECKS_ASSUME_(dwBufferBytes);
-    D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
+    int nArgsValid = -1;
+    STORM_CHECK(nArgsValid, dwBufferBytes);
+    if (!SErr::CheckParameters(nArgsValid)) {
+      return 0;
+    }
     if (!g_pDirectSound) {
       SErr::SErrSetLastError(0x85100071);
       return 0;
