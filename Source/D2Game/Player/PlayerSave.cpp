@@ -948,10 +948,8 @@ static void __stdcall sSaveToBuffer(::SGAMEDATA * pGame, int32_t nSaveParam, D2U
 // @sourcefile .\PLAYER\PlrSave.cpp
 // 1.14d mac: 00207168
 BOOL __fastcall SaveGameAllGameTypes(::SGAMEDATA * pGame, D2UnitStrc * pUnit, char * pCharName, BOOL bUnknown) {
-    BOOL _bHasInteractInfo;
-    bool bHasInteractInfo;
+    BOOL bHasInteractInfo;
     D2ClientStrc* pClient;
-    int nSaveResult;
     uint32_t nInteractUnitGUID;
     uint32_t clientContainer;
     uint32_t nRealm;
@@ -959,8 +957,6 @@ BOOL __fastcall SaveGameAllGameTypes(::SGAMEDATA * pGame, D2UnitStrc * pUnit, ch
     int bSaveSucceeded;
     int bIsInteracting;
     char szAccountName[52];
-    uint32_t nSecurityCookie;
-    char* szCharName = pCharName;
     if (!pUnit) {
       return 0;
     }
@@ -968,8 +964,8 @@ BOOL __fastcall SaveGameAllGameTypes(::SGAMEDATA * pGame, D2UnitStrc * pUnit, ch
     pUnit->eUnitFlagsEx &= ~UNITFLAGEX_UPDATEINV;
     bIsInteracting = 0;
     eInteractUnitType = UNIT_COUNT;
-    _bHasInteractInfo = UNIT::SUnit::GetInteractInfo(pUnit, &eInteractUnitType, &nInteractUnitGUID);
-    if (_bHasInteractInfo && eInteractUnitType == UNIT_PLAYER) {
+    bHasInteractInfo = UNIT::SUnit::GetInteractInfo(pUnit, &eInteractUnitType, &nInteractUnitGUID);
+    if (bHasInteractInfo && eInteractUnitType == UNIT_PLAYER) {
       bIsInteracting = 1;
     }
 
@@ -979,17 +975,14 @@ BOOL __fastcall SaveGameAllGameTypes(::SGAMEDATA * pGame, D2UnitStrc * pUnit, ch
     GAME::Clients::GetRealm(pClient, &nRealm);
     bSaveSucceeded = 1;
     if (pGame->nGameType == SGAMETYPE_OBNET_HOST || pGame->nGameType == SGAMETYPE_LAN_HOST) {
-      ::SGAMEDATA* pGameCopy = pGame;
-      sSaveToBuffer(pGameCopy, bIsInteracting, pUnit, pClient);
+      sSaveToBuffer(pGame, bIsInteracting, pUnit, pClient);
     } else if (BattleNetServerService) {
-      nSaveResult = SaveToFileBnet(pGame, pUnit, szCharName, szAccountName, bIsInteracting, clientContainer, bUnknown, nRealm);
-      bSaveSucceeded = nSaveResult;
+      bSaveSucceeded = SaveToFileBnet(pGame, pUnit, pCharName, szAccountName, bIsInteracting, clientContainer, bUnknown, nRealm);
     } else {
-      PlayerSave::SaveToFile(pGame, pUnit, bIsInteracting, bUnknown, szCharName);
+      PlayerSave::SaveToFile(pGame, pUnit, bIsInteracting, bUnknown, pCharName);
     }
 
-    _bHasInteractInfo = bSaveSucceeded;
-    return _bHasInteractInfo;
+    return bSaveSucceeded;
 }
 
 // 1.14d mac: 00208524
