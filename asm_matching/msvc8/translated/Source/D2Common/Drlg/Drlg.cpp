@@ -1038,16 +1038,13 @@ D2DrlgStrc * __fastcall AllocDrlgActMisc(D2DrlgActStrc * pAct, eAct nActNo, D2Po
     if (nActNo == ACT_II) {
       uint32_t nStaffLevelOffset;
       uint32_t nBossLevelOffset;
-      uint64_t lSeed; // codegen-chosen: both rolls spelled out on one 64-bit temporary
       do {
-        lSeed = (uint64_t)(uint32_t)pDrlgActMisc->nSeed.nSeedLow * 0x6ac690c5u + (uint32_t)pDrlgActMisc->nSeed.nSeedHigh;
-        pDrlgActMisc->nSeed.nSeedHigh = (uint32_t)(lSeed >> 32);
-        pDrlgActMisc->nSeed.nSeedLow = (uint32_t)lSeed;
-        nStaffLevelOffset = (uint32_t)lSeed % 7;
-        lSeed = (uint64_t)(uint32_t)pDrlgActMisc->nSeed.nSeedLow * 0x6ac690c5u + (uint32_t)pDrlgActMisc->nSeed.nSeedHigh;
-        pDrlgActMisc->nSeed.nSeedHigh = (uint32_t)(lSeed >> 32);
-        pDrlgActMisc->nSeed.nSeedLow = (uint32_t)lSeed;
-        nBossLevelOffset = (uint32_t)lSeed % 7;
+        const D2SeedStrc sStaffSeed = D2_SEED_NEXT(pDrlgActMisc->nSeed);
+        nStaffLevelOffset = sStaffSeed.nSeedLow % 7;
+        const D2SeedStrc sBossSeed = D2_SEED_NEXT(sStaffSeed);
+        pDrlgActMisc->nSeed.nSeedHigh = sBossSeed.nSeedHigh;
+        pDrlgActMisc->nSeed.nSeedLow = sBossSeed.nSeedLow;
+        nBossLevelOffset = sBossSeed.nSeedLow % 7;
       } while (nStaffLevelOffset == nBossLevelOffset);
 
       pDrlgActMisc->nStaffTombLevel = nStaffLevelOffset + 0x42;
