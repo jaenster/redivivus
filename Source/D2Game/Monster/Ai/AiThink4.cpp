@@ -3264,8 +3264,6 @@ void __fastcall ThinkSpecialCountess(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
     PlanNextAiMove(pGameLocal, pUnit, (int)pMonStats->aip[1][nDifficulty]);
 }
 
-// The monster class's genericSpawn flag bit, 0 without a MonStats line.
-// codegen-chosen: one forced-inline lookup-and-test, as the original expands it
 // The MonStats line with its two range checks apart, as the original's getter.
 static inline D2MonStatsTxt * MonStatsLineSplitChecks(int nClassId) {
     if (!(nClassId >= 0)) {
@@ -3277,7 +3275,8 @@ static inline D2MonStatsTxt * MonStatsLineSplitChecks(int nClassId) {
     return &D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nClassId];
 }
 
-static D2_FORCEINLINE uint32_t MonStatsGenericSpawnFlag(int nClassId) {
+// The monster class's genericSpawn flag bit, 0 without a MonStats line.
+static inline uint32_t MonStatsGenericSpawnFlag(int nClassId) {
     D2MonStatsTxt* pMonStatsTxt = MonStatsLineSplitChecks(nClassId);
     if (!pMonStatsTxt) {
       return 0;
