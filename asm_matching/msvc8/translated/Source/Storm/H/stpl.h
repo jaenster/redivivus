@@ -728,7 +728,7 @@ template<> void TSHashObject<CELLIST, HASHKEY_NONE>::Destructor();
 template<> void TSHashObject<MappingEntryNode, HASHKEY_STRI>::Destructor();
 
 // TSHashObject<SGAMEDATA, HASHKEY_NONE>
-template<> __declspec(noinline) inline void TSHashObject<SGAMEDATA, HASHKEY_NONE>::Destructor();
+template<> inline void TSHashObject<SGAMEDATA, HASHKEY_NONE>::Destructor();
 
 // TSHashObject<StringEntryNode, HASHKEY_STRI>
 template<> void TSHashObject<StringEntryNode, HASHKEY_STRI>::Destructor();
