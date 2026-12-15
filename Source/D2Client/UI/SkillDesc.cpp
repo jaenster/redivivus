@@ -4152,14 +4152,6 @@ void __fastcall BuildSkillTooltip(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t 
     D2Win::Src::D2WinFont::TextTooltipSetAttributes(wszTooltip, nScreenX - 0x18, nTooltipHeight + 3 + nScreenY, 0, 0);
 }
 
-static inline D2SkillsTxt* SKILLDESC_GetSkillsTxt(eD2Skills eSkill) {
-    if ((int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount) {
-      return &D2Common::ITEMS::Items::sgptDataTable->pTxtSkills[eSkill];
-    }
-
-    return nullptr;
-}
-
 static inline int SKILLDESC_GetMaxSkillLevel(eD2Skills eSkill) {
     if ((int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount) {
       int nMaxLevel = D2Common::ITEMS::Items::sgptDataTable->pTxtSkills[eSkill].maxlvl;
@@ -4181,7 +4173,7 @@ void __fastcall BuildSkillTooltipNoMaxLevelCheck(D2UnitStrc * pUnit, eD2Skills e
       return;
     }
 
-    D2SkillsTxt* pSkillsTxt = SKILLDESC_GetSkillsTxt(eSkill);
+    D2SkillsTxt* pSkillsTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
     if (!pSkillsTxt) {
       return;
     }
