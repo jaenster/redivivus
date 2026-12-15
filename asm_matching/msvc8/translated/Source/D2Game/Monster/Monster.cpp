@@ -473,18 +473,6 @@ void __fastcall KillAllInLevel(::SGAMEDATA * pGame, int32_t nAltMonClassId, int3
 #define min(a, b) (((a) < (b)) ? (a) : (b))
 #endif
 
-// MONSTER_GetMonStats2Txt: the monstats2 record of a monstats class, inlined into its callers.
-static D2_FORCEINLINE D2MonStats2Txt * MONSTER_GetMonStats2Txt(int nClassId) {
-    if (nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
-      int nMonStats2Id = D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nClassId].MonStatsEx;
-      if (nMonStats2Id >= 0 && nMonStats2Id < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsExSize) {
-        return &D2Common::ITEMS::Items::sgptDataTable->pTxtMonStatsEx[nMonStats2Id];
-      }
-    }
-
-    return nullptr;
-}
-
 // MONSTER_GetUnitType: GetType as its callers inlined it: two returns, the value in a register of its own.
 static inline eD2UnitType MONSTER_GetUnitType(D2UnitStrc * pUnit) {
     if (pUnit) {
@@ -514,7 +502,14 @@ static void __stdcall sInitStats(::SGAMEDATA * pGame, D2RoomStrc * pRoom, D2Mons
       return;
     }
 
-    D2MonStats2Txt* pMonStats2Txt = MONSTER_GetMonStats2Txt(UnitGetClass(pUnit));
+    D2MonStats2Txt* pMonStats2Txt = nullptr;
+    const int nMonStatsId = D2Common::DATATBLS::MonsterTbls::CheckClassId(UnitGetClass(pUnit));
+    if (nMonStatsId >= 0) {
+      const D2DataTableTxtStrc* pTables = D2Common::ITEMS::Items::sgptDataTable;
+      const int nMonStats2Id = pTables->pTxtMonStats[nMonStatsId].MonStatsEx;
+      pMonStats2Txt = nMonStats2Id >= 0 && nMonStats2Id < pTables->nTxtMonStatsExSize
+          ? pTables->pTxtMonStatsEx + nMonStats2Id : nullptr;
+    }
     if (!pMonStats2Txt) {
       return;
     }
