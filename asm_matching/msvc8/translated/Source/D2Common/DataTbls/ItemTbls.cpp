@@ -847,7 +847,7 @@ void __fastcall AllocTxtSetitems(D2PoolManagerStrc * pMemory) {
       MonsterTbls::sgtDataTable.pTxtSets = (D2SetsTxt*)DataTbls::WidenBinTable(MonsterTbls::sgtDataTable.pTxtSets, MonsterTbls::sgtDataTable.nTxtSetsSize, 0x128, sizeof(D2SetsTxt), aSetsSpans, 1);
     }
 #endif
-    if (!(MonsterTbls::sgtDataTable.nTxtSetsSize < 0x7fff)) {
+    if (MonsterTbls::sgtDataTable.nTxtSetsSize >= 0x7fff) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3f4);
       exit(-1);
     }
@@ -949,22 +949,17 @@ void __fastcall AllocTxtSetitems(D2PoolManagerStrc * pMemory) {
         {"end", FIELDTYPE_END, 0, 0, 0}
       };
       MonsterTbls::sgtDataTable.pTxtSetItemsLink = Fog::Src::Excel::CreateTxtLinkStrc(".\\DATATBLS\\ItemTbls.cpp", 0x45d);
-      MonsterTbls::sgtDataTable.pTxtSetItems = (D2SetItemsTxt*)DataTbls::CompileTxt(pMemory, "setitems", setitems, &MonsterTbls::sgtDataTable.nTxtSetItemsSize, 0x1b8);
-      if (!(MonsterTbls::sgtDataTable.nTxtSetItemsSize < 0x7fff)) {
+      MonsterTbls::sgtDataTable.pTxtSetItems = (D2SetItemsTxt*)DataTbls::CompileTxt(pMemory, "setitems", setitems, &MonsterTbls::sgtDataTable.nTxtSetItemsSize, sizeof(D2SetItemsTxt));
+      if (MonsterTbls::sgtDataTable.nTxtSetItemsSize >= 0x7fff) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x45f);
         exit(-1);
       }
 
-      int nIdx = 0;
-      if (MonsterTbls::sgtDataTable.nTxtSetItemsSize <= 0) {
-        return;
-      }
-
-      do {
+      for (int nIdx = 0; nIdx < MonsterTbls::sgtDataTable.nTxtSetItemsSize; ++nIdx) {
         D2SetItemsTxt* pCurSetItem = &MonsterTbls::sgtDataTable.pTxtSetItems[nIdx];
-        pCurSetItem->nId = (short int)nIdx;
+        pCurSetItem->nId = (int16_t)nIdx;
         Fog::Src::Excel::ParseStringField(MonsterTbls::sgtDataTable.pTxtSetItemsLink, pCurSetItem->index);
-        uint16_t* pStringLookup = 0;
+        uint16_t* pStringLookup = nullptr;
         pCurSetItem->stringId = D2Lang::StrTable::strtable::FindString((uint8_t*)pCurSetItem->index, &pStringLookup);
         if (!pCurSetItem->stringId) {
           pCurSetItem->stringId = 0x1507;
@@ -974,20 +969,16 @@ void __fastcall AllocTxtSetitems(D2PoolManagerStrc * pMemory) {
           const int nSetIdx = (int)pCurSetItem->set;
           if (nSetIdx < MonsterTbls::sgtDataTable.nTxtSetsSize) {
             D2SetsTxt* pSet = &MonsterTbls::sgtDataTable.pTxtSets[nSetIdx];
-            if (pSet->nTxtSetItemsCount < 6) {
+            if (pSet->nTxtSetItemsCount < (int)_countof(pSet->pTxtSetItems)) {
               pCurSetItem->version = pSet->version;
-              const short int nSetItemSlot = (short int)pSet->nTxtSetItemsCount;
+              const int16_t nSetItemSlot = (int16_t)pSet->nTxtSetItemsCount;
               pCurSetItem->setIndex = nSetItemSlot;
               pSet->pTxtSetItems[nSetItemSlot] = pCurSetItem;
               pSet->nTxtSetItemsCount++;
             }
           }
         }
-
-        nIdx++;
-      } while (nIdx < MonsterTbls::sgtDataTable.nTxtSetItemsSize);
-
-      return;
+      }
     }
 }
 
