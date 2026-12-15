@@ -579,11 +579,10 @@ int32_t __fastcall BuildShadowTileVertices(D2TileLibraryEntryStrc * pTileLibrary
 
 // Renders a shadow tile to texture with perspective projection in Direct3D. Calculates viewport bounds and renders textured quad with shadow blending.
 int __fastcall DrawShadowTileWithPerspective(D2TileLibraryEntryStrc * pTileEntry, int nTilePosX, int32_t nTilePosY, uint8_t byLightRow, uint8_t byAlpha, int32_t nScreenSplitIndex) {
-    // codegen-chosen: the original's shape - the corners projected per subtile, gotos into the draw from the
-    // later corner tests, the row shift through a variable, and the row start re-read through volatile
+    // codegen-chosen: VC8 keeps the two corner calculations separate with a variable row shift.
     int bRendered = 0;
     int nPanelXOffset = 0;
-    int nOne = 1;
+    int nRowShift = 1;
     RECT tViewport;
     CalcViewportRect(nScreenSplitIndex, &tViewport, &nPanelXOffset, 1);
     nTilePosX <<= 13;
@@ -592,7 +591,7 @@ int __fastcall DrawShadowTileWithPerspective(D2TileLibraryEntryStrc * pTileEntry
       const int nSubtileCol = pTileEntry->pSubTiles[nSubtileIndex].nOffsetX >> 5;
       const int nSubtileRow = (pTileEntry->pSubTiles[nSubtileIndex].nOffsetY + 0x60) >> 5;
       const int nCornerX = ((nSubtileCol + 2 * nSubtileRow) << 16) - 0x38000;
-      const int nCornerY = (((nSubtileRow << nOne) - nSubtileCol) << 16) + 0x18000;
+      const int nCornerY = (((nSubtileRow << nRowShift) - nSubtileCol) << 16) + 0x18000;
       int nStartY = nCornerY + nTilePosY;
       int nStartX = nCornerX + nTilePosX;
       int nScreenXAdj;
@@ -608,16 +607,18 @@ int __fastcall DrawShadowTileWithPerspective(D2TileLibraryEntryStrc * pTileEntry
       Renderer::AdjustPerspectivePosition(nTilePosX + nCornerX + 0x10000, nTilePosY + nCornerY - 0x10000, 0, &nScreenXAdj, &nScreenSplitIndex);
       gaD3DPerspectiveStripVertices[2].fX = (float)nScreenXAdj;
       gaD3DPerspectiveStripVertices[2].fY = (float)nScreenSplitIndex;
-      if (D3D_VERTEX_IN_VIEWPORT(gaD3DPerspectiveStripVertices[0], tViewport)) {
-draw_subtile:
+      if (D3D_VERTEX_IN_VIEWPORT(gaD3DPerspectiveStripVertices[0], tViewport)
+          || D3D_VERTEX_IN_VIEWPORT(gaD3DPerspectiveStripVertices[0xc], tViewport)
+          || D3D_VERTEX_IN_VIEWPORT(gaD3DPerspectiveStripVertices[0xe], tViewport)
+          || D3D_VERTEX_IN_VIEWPORT(gaD3DPerspectiveStripVertices[2], tViewport)) {
         d3dFloorCache::DrawSubtileToTexture(&pTileEntry->pSubTiles[nSubtileIndex]);
         const float fPanelXOffset = (float)nPanelXOffset;
         D2D3DVertexStrc* pfVertex = gaD3DPerspectiveStripVertices;
         int nRowY = nStartY;
-        int nRowX = nStartX;
+        int nRow = 0;
         do {
-          int nX = nRowX;
-          int nY = *(volatile int*)&nRowY;
+          int nX = nStartX + nRow * 0x8000;
+          int nY = nRowY;
           for (int nColumn = 0; nColumn < 3; ++nColumn) {
             Renderer::AdjustPerspectivePosition(nX, nY, 0, &nScreenXAdj, &nScreenSplitIndex);
             pfVertex->fY = (float)nScreenSplitIndex;
@@ -628,18 +629,12 @@ draw_subtile:
             nY -= 0x8000;
           }
 
-          nRowX += 0x8000;
+          ++nRow;
           nRowY += 0x8000;
-        } while ((intptr_t)pfVertex < (intptr_t)((char*)&gaD3DPerspectiveStripVertices + sizeof(gaD3DPerspectiveStripVertices)));
+        } while ((intptr_t)pfVertex < (intptr_t)(gaD3DPerspectiveStripVertices + _countof(gaD3DPerspectiveStripVertices)));
 
         g_pD3DDevice->DrawIndexedPrimitive(5, 0x1c4, gaD3DPerspectiveStripVertices, 0xf, gaD3DPerspectiveStripIndices, 0x16, 0x1c);
         bRendered = 1;
-      } else if (D3D_VERTEX_IN_VIEWPORT(gaD3DPerspectiveStripVertices[0xc], tViewport)) {
-        goto draw_subtile;
-      } else if (D3D_VERTEX_IN_VIEWPORT(gaD3DPerspectiveStripVertices[0xe], tViewport)) {
-        goto draw_subtile;
-      } else if (D3D_VERTEX_IN_VIEWPORT(gaD3DPerspectiveStripVertices[2], tViewport)) {
-        goto draw_subtile;
       }
     }
 
