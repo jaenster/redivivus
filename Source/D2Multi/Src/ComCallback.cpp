@@ -1177,10 +1177,8 @@ void __stdcall UpdateChannelUserList() {
           COMCALLBACK_SET_STATE_BIT(dwState, 4, nUserFlags & 8);
           COMCALLBACK_SET_STATE_BIT(dwState, 5, nUserFlags & 4);
           COMCALLBACK_SET_STATE_BIT(dwState, 0xc, nUserFlags & 0x20);
-          // codegen-chosen: the character record read through a volatile pointer
-          const D2IniConfigStrc* pCharData = *(D2IniConfigStrc* volatile*)&OOGUtilities::D2IniData_multiplayer;
-          BOOL bIncompatible = pCharData->isLadder != (uint8_t)pUser->bIsLadder;
-          const uint16_t nStatus = pCharData->eCTEMP_eD2PlayerStatus;
+          BOOL bIncompatible = OOGUtilities::D2IniData_multiplayer->isLadder != (uint8_t)pUser->bIsLadder;
+          const uint16_t nStatus = OOGUtilities::D2IniData_multiplayer->eCTEMP_eD2PlayerStatus;
           bIncompatible |= (nStatus & PLAYERSTATUS_Hardcore) && !pUser->nHardcoreFlag;
           bIncompatible |= !(nStatus & PLAYERSTATUS_Hardcore) && pUser->nHardcoreFlag;
           bIncompatible |= (nStatus & PLAYERSTATUS_Expansion) && !pUser->nExpansionFlag;
