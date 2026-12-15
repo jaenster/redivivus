@@ -2784,9 +2784,7 @@ void __stdcall BigBufferSquare(BigBuffer * pnResult, BigBuffer * pnInput, BigSta
     }
 
     if (pnResult != pnAcc) {
-      TSBaseArrayUiCopy((TSGrowableArray_Ui*)pnResult, pnAcc->nCount, pnAcc->pData);
-      pnResult->nGrowStep = pnAcc->nGrowStep;
-      pnResult->nStartWord = pnAcc->nStartWord;
+      BigBuffer_Assign(pnResult, pnAcc);
       D2_ASSUME(1 <= pStack->nUsed);
       pStack->nUsed--;
     }
