@@ -1190,15 +1190,6 @@ static D2_FORCEINLINE void SKILLDESC_AddPoisonDamage(D2UnitStrc * pUnit, int * p
     }
 }
 
-// codegen-chosen: the poison sum and the range clamp as one forced-inline step, the clamp written on the stored values
-static D2_FORCEINLINE void SKILLDESC_AddPoisonDamageAndClamp(D2UnitStrc * pUnit, int * pnMaxDamage, int * pnMinDamage, uint32_t * pnColor) {
-    SKILLDESC_AddPoisonDamage(pUnit, pnMaxDamage, pnMinDamage, pnColor);
-    if (*pnMaxDamage > 0) {
-      *pnMinDamage = *pnMinDamage < 1 ? 1 : *pnMinDamage;
-      *pnMaxDamage = *pnMinDamage + 1 > *pnMaxDamage ? *pnMinDamage + 1 : *pnMaxDamage;
-    }
-}
-
 // 1.14d mac: 000e7e82
 int __stdcall CalcElemDamageRange(D2UnitStrc * pUnit, int * pnMinDamage, int * pnMaxDamage, uint32_t * pnColor, D2SkillStrc * pSkill) {
     // Static local variables (originally global data)
@@ -1252,22 +1243,24 @@ int __stdcall CalcElemDamageRange(D2UnitStrc * pUnit, int * pnMinDamage, int * p
       pElemDmgTypeTable++;
     } while ((intptr_t)pElemStatTable < (intptr_t)((char*)&gaSkillElemDamageStatTriples + sizeof(gaSkillElemDamageStatTriples) + 8));
 
-    SKILLDESC_AddPoisonDamageAndClamp(pUnit, pnMaxDamage, pnMinDamage, pnColor);
+    SKILLDESC_AddPoisonDamage(pUnit, pnMaxDamage, pnMinDamage, pnColor);
+    if (*pnMaxDamage > 0) {
+      *pnMinDamage = *pnMinDamage < 1 ? 1 : *pnMinDamage;
+      *pnMaxDamage = *pnMinDamage + 1 > *pnMaxDamage ? *pnMinDamage + 1 : *pnMaxDamage;
+    }
+
     if (pSkill) {
-      D2SkillsTxt* pSkillsTxt;
-      pSkillsTxt = D2Common::Skills::GetSkillsTxt(pSkill);
+      D2SkillsTxt* pSkillsTxt = D2Common::Skills::GetSkillsTxt(pSkill);
       if (pSkillsTxt && pSkillsTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[3]) {
         AccumulateAuraBonusDmg(pUnit, pnMinDamage, pnMaxDamage, pnColor);
       }
     }
 
-    BOOL bHasAttackSpeedState = D2Common::DATATBLS::ItemStats::StatesHasDamBlueFlagState(pUnit);
-    if (bHasAttackSpeedState) {
+    if (D2Common::DATATBLS::ItemStats::StatesHasDamBlueFlagState(pUnit)) {
       *pnColor = 3;
     }
 
-    bHasAttackSpeedState = D2Common::DATATBLS::ItemStats::StatesHasDamRedFlagState(pUnit);
-    if (bHasAttackSpeedState) {
+    if (D2Common::DATATBLS::ItemStats::StatesHasDamRedFlagState(pUnit)) {
       *pnColor = 1;
     }
 
