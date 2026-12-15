@@ -2665,8 +2665,8 @@ static void __stdcall BigBufferPow(BigBuffer * pnResult, BigBuffer * pnBase, uin
 }
 
 // BigBuffer::SetCount with the reserve and its chunk size expanded in place.
-// codegen-chosen: forced inline, the reserve written as the count added to the shortfall
-static D2_FORCEINLINE void SBigSetCountExpanded(BigBuffer * pBig, uint32_t nCount) {
+// codegen-chosen: the reserve written as the count added to the shortfall
+static inline void SBigSetCountExpanded(BigBuffer * pBig, uint32_t nCount) {
     const uint32_t nLength = pBig->nStartWord + nCount;
     if (nLength > pBig->nCount) {
       uint32_t nNeeded = nLength - pBig->nCount;
