@@ -646,7 +646,7 @@ template<> void TSExplicitList<CELLIST, -572662307>::Clear() {
     }
 }
 
-template<> __attribute__((noinline)) inline void TSGrowableArray<TSExplicitList<CELLIST, -572662307>>::ReallocData(uint32_t nAlloc) {
+template<> void TSGrowableArray<TSExplicitList<CELLIST, -572662307>>::ReallocData(uint32_t nAlloc) {
     TSExplicitList<::CELLIST, -572662307>* pOldData = this->m_data;
     for (uint32_t i = nAlloc; i < this->m_count; i++) {
       pOldData[i].Destructor();
