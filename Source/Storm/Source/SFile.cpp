@@ -4385,9 +4385,11 @@ void __stdcall CancelAsyncRequestNoReturn(void * nAsyncHandle) {
 
 // Cancels async request and returns status. Validates handle (returns 0 + 0x57 if zero), then calls SFILE_CancelAsyncRequest(param1, 0) and returns its result (1=success, 0=failure).
 int __stdcall CancelAsyncRequestWithStatus(void * nRequestHandle) {
-    D2_CHECKS_BEGIN;
-    D2_CHECK(nRequestHandle);
-    D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
+    int nArgsValid = -1;
+    STORM_CHECK(nArgsValid, nRequestHandle);
+    if (!SErr::CheckParameters(nArgsValid)) {
+      return 0;
+    }
     int nResult = CancelRequest(nRequestHandle, nullptr);
     return nResult;
 }
