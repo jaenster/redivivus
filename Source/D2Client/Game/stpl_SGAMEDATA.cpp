@@ -390,7 +390,7 @@ TSGrowableArray<::SGAMEDATA> * __fastcall Unknown6(TSGrowableArray<::SGAMEDATA> 
     return pArray;
 }
 
-template<> __attribute__((noinline)) inline ::SGAMEDATA * TSGrowableArray<SGAMEDATA>::New() {
+template<> ::SGAMEDATA * TSGrowableArray<SGAMEDATA>::New() {
     uint32_t nNeeded = this->m_count + 1;
     if (nNeeded > this->m_alloc) {
       uint32_t nGranularity;
