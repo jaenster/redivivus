@@ -827,9 +827,11 @@ BOOL __stdcall SCmdGetBool(int nCmdId) {
 // @former-name SCMD_ParseCommandLine (also resolves a duplicate-name collision: 006c4a00 carried the same name)
 // 1.14d mac: 0000d532
 int __stdcall SCmdProcess(char * szCommandLine, int bSkipFirstToken, pfnSCmdUnknownArgCallback pfnUnknownCallback, pfnSCmdErrorCallback pfnErrorCallback) {
-    D2_CHECKS_BEGIN;
-    D2_CHECK(szCommandLine);
-    D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
+    int nArgsValid = -1;
+    STORM_CHECK(nArgsValid, szCommandLine);
+    if (!SErr::CheckParameters(nArgsValid)) {
+      return 0;
+    }
     if (bSkipFirstToken) {
       SSTR::SStrTokenize(&szCommandLine, nullptr, 0, " ,;\"\t\n\r\x1a", nullptr);
     }
