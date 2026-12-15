@@ -52,21 +52,6 @@ int32_t __fastcall MissileCalcVMCallbackGetSpecialParam(uint32_t nCalcOp, D2Miss
     return nSpecialParamValue;
 }
 
-static int __stdcall ItemModRollRandomInRange(int nRangeStart, int nRangeEnd, D2UnitStrc * pUnit) {
-    if (nRangeEnd == nRangeStart) {
-      return nRangeStart;
-    }
-
-    if (nRangeEnd < nRangeStart) {
-      int nSwap = nRangeEnd;
-      nRangeEnd = nRangeStart;
-      nRangeStart = nSwap;
-    }
-
-    uint32_t nSpan = ITEMS::Items::GetItemDataItemVersion(pUnit) >= 1 ? (nRangeEnd - nRangeStart + 1) : (nRangeEnd - nRangeStart);
-    return Seed::RandomRandomNumberSelector(ITEMS::Items::GetItemSeed(pUnit), nSpan) + nRangeStart;
-}
-
 // DrlgPresetGetObjectTableActCount
 // Returns the count of valid entries in the object preset table for a given act.
 // Iterates the global object ID table (gpsPresetObjectTable) in strides of 6, returning
@@ -115,7 +100,5 @@ int32_t __stdcall DrlgPresetGetObjectTableActCount(uint8_t nActNo) {
 int32_t __stdcall DrlgPresetGetObjectIdFromActTable(uint8_t nActNo, int32_t nIndex) {
     return gpsPresetObjectTable[(uint32_t)nActNo * 0x96 + nIndex];
 }
-
-static void * keep_0065c620 = (0 ? (ItemModRollRandomInRange(*(int *)0, *(int *)0, *(D2UnitStrc * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Common

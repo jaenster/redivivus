@@ -15,6 +15,41 @@
       "namespace": "D2Common::ITEMS::ItemMods"
     },
     {
+      "name": "ItemModRollRandomInRange",
+      "address": "0065c620",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0065c620"
+        }
+      ],
+      "namespace": "D2Common",
+      "calledFunctions": [
+        "ItemModRollRandomInRange",
+        "GetItemDataItemVersion",
+        "GetItemSeed",
+        "RandomRandomNumberSelector"
+      ],
+      "usedTypes": [
+        "D2UnitStrc"
+      ],
+      "dh": "2b568e62",
+      "paramStorage": [
+        [
+          "nRangeStart",
+          "EAX:4"
+        ],
+        [
+          "nRangeEnd",
+          "ECX:4"
+        ],
+        [
+          "pUnit",
+          "EBX:4"
+        ]
+      ]
+    },
+    {
       "name": "sMagixaffixesGetModEntry",
       "address": "0065c660",
       "lines": [
