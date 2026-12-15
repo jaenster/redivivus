@@ -1464,12 +1464,8 @@ int32_t __stdcall MinDamage(D2UnitStrc * pUnit, int32_t eSkillId, int32_t nSkill
     int32_t nDamage = GetValueByLevelBreakpoints(nSkillLevel, pSkillTxt->EMinLev);
     nDamage = nDamage + pSkillTxt->EMin << D2_SHIFT_COUNT(pSkillTxt->HitShift);
     uint32_t uCalcResult = pSkillTxt->EDmgSymPerCalc;
-    if (uCalcResult != -1 && (nDamage > 0x100 || pSkillTxt->EMinLev[0]) && ITEMS::Items::sgptDataTable->pSkillsCode && uCalcResult < (uint32_t)ITEMS::Items::sgptDataTable->nSkillsCodeSize) {
-      D2SkillCalcContextStrc sCalcCtx;
-      sCalcCtx.pUnit = pUnit;
-      sCalcCtx.nSkillId = eSkillId;
-      sCalcCtx.nSkillLevel = nSkillLevel;
-      uCalcResult = Fog::Skills::EvaluateCalcExpression((uint32_t*)((uint8_t*)ITEMS::Items::sgptDataTable->pSkillsCode + uCalcResult), ITEMS::Items::sgptDataTable->nSkillsCodeSize - uCalcResult, (fnSkillCalcMethod)DescCalcCallbackEval, gaSkillCalcMethods, gnSkillCalcMethodCount, &sCalcCtx);
+    if (uCalcResult != -1 && (nDamage > 0x100 || pSkillTxt->EMinLev[0])) {
+      uCalcResult = D2GetSkillCalcInline(pUnit, uCalcResult, (eD2Skills)eSkillId, nSkillLevel);
       if (uCalcResult) {
         nElemMasteryBonus = DATATBLS::DataTbls::D2ApplyPercent(nDamage, uCalcResult, 100);
         nDamage += nElemMasteryBonus;
