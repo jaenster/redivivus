@@ -131,7 +131,6 @@ extern D2BeltsTxt * pTxtBelts;
 } // namespace D2Common::DATATBLS::BeltsTbls
 namespace D2Common::DATATBLS::ItemTbls {
 extern D2MagicAffixTableStrc gsMagicAffixTable;
-extern D2MagicAffixTableStrc pTxtMagicAffixes;
 extern D2GemsTableStrc nTxtGemsSize;
 } // namespace D2Common::DATATBLS::ItemTbls
 namespace D2Common::DATATBLS::LvlTbls {

@@ -47,7 +47,6 @@ static D2ItemsTableStrc gsItemsTable = {0}; D2_STATIC_GUARD(gsItemsTable, "gsIte
 uint16_t * gpItemIndexOldToCurrent = 0; D2_GLOBAL_GUARD(gpItemIndexOldToCurrent, "gpItemIndexOldToCurrent");
 namespace D2Common { namespace DATATBLS { namespace ItemTbls {
 D2MagicAffixTableStrc gsMagicAffixTable = {0}; D2_GLOBAL_GUARD(gsMagicAffixTable, "D2Common::DATATBLS::ItemTbls::gsMagicAffixTable");
-D2MagicAffixTableStrc pTxtMagicAffixes = {0}; D2_GLOBAL_GUARD(pTxtMagicAffixes, "D2Common::DATATBLS::ItemTbls::pTxtMagicAffixes");
 D2GemsTableStrc nTxtGemsSize = {0}; D2_GLOBAL_GUARD(nTxtGemsSize, "D2Common::DATATBLS::ItemTbls::nTxtGemsSize");
 D2RunesTxtTableStrc nTxtRunesSize = {0}; D2_GLOBAL_GUARD(nTxtRunesSize, "D2Common::DATATBLS::ItemTbls::nTxtRunesSize");
 }}} // namespace D2Common::DATATBLS::ItemTbls
@@ -498,7 +497,7 @@ void __fastcall ParseSkillMonTypeOrStateId(char * szValue, char * pRecord, int32
     *pIdField = nId;
 }
 
-// Loads and concatenates the magicsuffix/magicprefix/automagic .txt files into a single pTxtMagicAffixes table. Builds a D2BinFieldInputStrc descriptor array (name/spawnable/level/itypeN/etypeN/modNcode..max, etc.), calls DataTbls::CompileTxt for each of the three files (0x90-byte rows), allocates one combined server buffer (count*0x90), memcpys the three blocks in order (suffix, prefix, automagic), frees the temporaries, then resolves each row's display-name string id via FindString. Sets global nTxtMagicAffixesSize/pTxtMagicAffixes. Part of D2Common item-data table initialization.
+// Load suffixes, prefixes and auto magic into gsMagicAffixTable and resolve each display name.
 // @sourcefile .\DATATBLS\ItemTbls.cpp
 // 1.14d mac: 00142d63
 void __fastcall AllocTxtMagicAffixes(D2PoolManagerStrc * pMemory) {
