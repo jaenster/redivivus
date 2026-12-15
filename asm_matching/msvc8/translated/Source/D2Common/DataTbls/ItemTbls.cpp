@@ -778,33 +778,10 @@ void __stdcall FreeUniqueItems() {
     MonsterTbls::sgtDataTable.nTxtUniqueItemsSize = 0;
 }
 
-// codegen-chosen: sixteen unused declarations set VC8's symbol phase for the set tables' register constants
-extern int gnItemTblsSymbolPhase0;
-extern int gnItemTblsSymbolPhase1;
-extern int gnItemTblsSymbolPhase2;
-extern int gnItemTblsSymbolPhase3;
-extern int gnItemTblsSymbolPhase4;
-extern int gnItemTblsSymbolPhase5;
-extern int gnItemTblsSymbolPhase6;
-extern int gnItemTblsSymbolPhase7;
-extern int gnItemTblsSymbolPhase8;
-extern int gnItemTblsSymbolPhase9;
-extern int gnItemTblsSymbolPhase10;
-extern int gnItemTblsSymbolPhase11;
-extern int gnItemTblsSymbolPhase12;
-extern int gnItemTblsSymbolPhase13;
-extern int gnItemTblsSymbolPhase14;
-extern int gnItemTblsSymbolPhase15;
-
 // Builds the field-descriptor tables for SetItems.txt (and the embedded Sets.txt schema) and compiles both into the global sgtDataTable bin tables via CompileTxt. Wires record links (pTxtSets/pTxtSetItems) and property/parameter linkers (ParseSkillMonTypeOrStateId). Post-compile: assigns each set-item record its row id, resolves its display string id (default 0x1507 if missing), and back-links each set-item into its parent Sets record (max 6 per set), copying version. Halts via Fog ErrorManager if a table exceeds 0x7fff rows. Called once at data-table load.
 // @sourcefile .\DATATBLS\ItemTbls.cpp
 // 1.14d mac: 00143470
 void __fastcall AllocTxtSetitems(D2PoolManagerStrc * pMemory) {
-    int nSetIdx;
-    uint16_t* pStringLookup;
-    int nIdx;
-    short int nSetItemSlot;
-    D2SetItemsTxt* pCurSetItem;
     D2BinFieldInputStrc sets[68] = {
       {"index", FIELDTYPE_NAME_I_WORD, 0, 0, &MonsterTbls::sgtDataTable.pTxtSetsLink},
       {"name", FIELDTYPE_KEY_WORD, 0, 2, (void*)DataTbls::FindStringId},
@@ -875,9 +852,8 @@ void __fastcall AllocTxtSetitems(D2PoolManagerStrc * pMemory) {
       {"fmax8", FIELDTYPE_INT, 0, 0x10c, 0},
       {"end", FIELDTYPE_END, 0, 0, 0}
     };
-    D2PoolManagerStrc* pPoolManager = pMemory;
     MonsterTbls::sgtDataTable.pTxtSetsLink = Fog::Src::Excel::CreateTxtLinkStrc(".\\DATATBLS\\ItemTbls.cpp", 0x3f2);
-    MonsterTbls::sgtDataTable.pTxtSets = (D2SetsTxt*)DataTbls::CompileTxt(pPoolManager, "sets", sets, &MonsterTbls::sgtDataTable.nTxtSetsSize, 0x128);
+    MonsterTbls::sgtDataTable.pTxtSets = (D2SetsTxt*)DataTbls::CompileTxt(pMemory, "sets", sets, &MonsterTbls::sgtDataTable.nTxtSetsSize, 0x128);
 #if D2_ARCH_X64 || D2_ARCH_ARM64
     {
       static const DataTbls::D2BinRecordSpanStrc aSetsSpans[] = {
@@ -988,34 +964,34 @@ void __fastcall AllocTxtSetitems(D2PoolManagerStrc * pMemory) {
         {"end", FIELDTYPE_END, 0, 0, 0}
       };
       MonsterTbls::sgtDataTable.pTxtSetItemsLink = Fog::Src::Excel::CreateTxtLinkStrc(".\\DATATBLS\\ItemTbls.cpp", 0x45d);
-      MonsterTbls::sgtDataTable.pTxtSetItems = (D2SetItemsTxt*)DataTbls::CompileTxt(pPoolManager, "setitems", setitems, &MonsterTbls::sgtDataTable.nTxtSetItemsSize, 0x1b8);
+      MonsterTbls::sgtDataTable.pTxtSetItems = (D2SetItemsTxt*)DataTbls::CompileTxt(pMemory, "setitems", setitems, &MonsterTbls::sgtDataTable.nTxtSetItemsSize, 0x1b8);
       if (!(MonsterTbls::sgtDataTable.nTxtSetItemsSize < 0x7fff)) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x45f);
         exit(-1);
       }
 
-      nIdx = 0;
+      int nIdx = 0;
       if (MonsterTbls::sgtDataTable.nTxtSetItemsSize <= 0) {
         return;
       }
 
       do {
-        pCurSetItem = &MonsterTbls::sgtDataTable.pTxtSetItems[nIdx];
+        D2SetItemsTxt* pCurSetItem = &MonsterTbls::sgtDataTable.pTxtSetItems[nIdx];
         pCurSetItem->nId = (short int)nIdx;
         Fog::Src::Excel::ParseStringField(MonsterTbls::sgtDataTable.pTxtSetItemsLink, pCurSetItem->index);
-        pStringLookup = 0;
+        uint16_t* pStringLookup = 0;
         pCurSetItem->stringId = D2Lang::StrTable::strtable::FindString((uint8_t*)pCurSetItem->index, &pStringLookup);
         if (!pCurSetItem->stringId) {
           pCurSetItem->stringId = 0x1507;
         }
 
         if (pCurSetItem->set >= 0) {
-          nSetIdx = (int)pCurSetItem->set;
+          const int nSetIdx = (int)pCurSetItem->set;
           if (nSetIdx < MonsterTbls::sgtDataTable.nTxtSetsSize) {
             D2SetsTxt* pSet = &MonsterTbls::sgtDataTable.pTxtSets[nSetIdx];
             if (pSet->nTxtSetItemsCount < 6) {
               pCurSetItem->version = pSet->version;
-              nSetItemSlot = (short int)pSet->nTxtSetItemsCount;
+              const short int nSetItemSlot = (short int)pSet->nTxtSetItemsCount;
               pCurSetItem->setIndex = nSetItemSlot;
               pSet->pTxtSetItems[nSetItemSlot] = pCurSetItem;
               pSet->nTxtSetItemsCount++;
