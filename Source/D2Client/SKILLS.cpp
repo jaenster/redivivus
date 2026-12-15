@@ -313,7 +313,6 @@ void __fastcall SetMissilePathExtended(D2UnitStrc * pUnit, intptr_t nInitSeed) {
     D2PathPointStrc* pPathPoints;
     uint32_t nCurY;
     uint32_t nCurX;
-    D2SeedStrc sSeedNext;
     if (!pUnit) {
       return;
     }
@@ -336,23 +335,11 @@ void __fastcall SetMissilePathExtended(D2UnitStrc * pUnit, intptr_t nInitSeed) {
 
     uint32_t nSP1Y = D2Common::PATH::DynamicPath::GetYSP1(pUnit->pPath.pDynamicPath);
     int nCurDir = (uint8_t)D2Common::Units::GetDirectionToCoords(pUnit, D2Common::PATH::DynamicPath::GetXSP1(pUnit->pPath.pDynamicPath), nSP1Y);
-    // codegen-chosen: both opening rolls go through a seed copy, each on its own 64-bit temporary; the turn base read through volatile
-    {
-      const uint64_t ullRoll = pSeed->nSeedHigh + 0x6ac690c5LL * pSeed->nSeedLow;
-      sSeedNext.nSeedLow = (uint32_t)ullRoll;
-      sSeedNext.nSeedHigh = (uint32_t)(ullRoll >> 32);
-      nSerpentineSign = ((uint32_t)ullRoll & 1) ? 1 : -1;
-    }
-    uint32_t nRoll;
-    {
-      const uint64_t ullRoll = sSeedNext.nSeedHigh + 0x6ac690c5LL * sSeedNext.nSeedLow;
-      sSeedNext.nSeedLow = (uint32_t)ullRoll;
-      sSeedNext.nSeedHigh = (uint32_t)(ullRoll >> 32);
-      nRoll = (uint32_t)ullRoll;
-    }
-    pSeed->nSeedHigh = sSeedNext.nSeedHigh;
-    pSeed->nSeedLow = sSeedNext.nSeedLow;
-    nSerpentineAmp = nRoll % 3 + *(volatile int32_t*)&gnSkillDescLayoutPos_0072d990;
+    D2SeedStrc sSeedNext = D2_SEED_NEXT(*pSeed);
+    nSerpentineSign = (sSeedNext.nSeedLow & 1) ? 1 : -1;
+    const uint32_t nRoll = D2_SeedRoll(&sSeedNext);
+    *pSeed = sSeedNext;
+    nSerpentineAmp = nRoll % 3 + gnSkillDescLayoutPos_0072d990;
     for (nPathFrameIdx = 0; nPathFrameIdx < nTotalFrames; nPathFrameIdx++) {
       uint8_t byDirIndex;
       nCurDir += nSerpentineAmp * nSerpentineSign;
@@ -363,7 +350,7 @@ void __fastcall SetMissilePathExtended(D2UnitStrc * pUnit, intptr_t nInitSeed) {
       pPathPoints[nPathFrameIdx].nY = (uint16_t)nCurY;
       if (!(nPathFrameIdx % gnSkillDescLayoutPos_0072d98c)) {
         nSerpentineSign = -nSerpentineSign;
-        nSerpentineAmp = D2_SeedRoll(pSeed) % 3 + *(volatile int32_t*)&gnSkillDescLayoutPos_0072d990;
+        nSerpentineAmp = D2_SeedRoll(pSeed) % 3 + gnSkillDescLayoutPos_0072d990;
       }
     }
 
