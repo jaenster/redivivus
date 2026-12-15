@@ -5443,7 +5443,6 @@ BOOL __stdcall OnPressToggleExpansionFlag(D2ControlMsg * pControlMsg) {
 
 // 1.14d mac: 002c799c
 int __fastcall SetClassDescriptionTooltip(int32_t bSetTooltip, int32_t nClassId, uint16_t wPrimaryStrId, uint16_t wSecondaryStrId) {
-    int32_t nUnused;
     if (gnClassDescriptionTooltipState != -1) {
       return 1;
     }
