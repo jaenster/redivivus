@@ -903,8 +903,8 @@ void __fastcall FreeWordWrapList(void * * ppNodeList) {
     }
 }
 
-// codegen-chosen: a forced-inline copy of AllocWordWrapNode for the two word-wrap sites the original expands
-static D2_FORCEINLINE D2TextLineStrc * D2WINFONT_AllocWordWrapNodeInl(uint16_t * pwszText, uint32_t nSize, int32_t bTrimLeadingSpace) {
+// codegen-chosen: an inline copy of AllocWordWrapNode for the two word-wrap sites the original expands
+static inline D2TextLineStrc * D2WINFONT_AllocWordWrapNodeInl(uint16_t * pwszText, uint32_t nSize, int32_t bTrimLeadingSpace) {
     D2TextLineStrc* pNode = D2_NEW_AT(D2TextLineStrc, ".\\Src\\D2WinFont.cpp", 0x588);
     int nLen = nSize;
     uint16_t* pText = pwszText;
