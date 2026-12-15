@@ -1092,19 +1092,20 @@ int ResetFrameStats() {
 }
 
 // 1.14d mac: 0006f3e9
-void __stdcall SendPeriodicPing() {
-    DWORD dwCurrentTick = GetTickCount();
+D2_INLINE void __stdcall SendPeriodicPing() {
+    // 1.14d still checks the hardcore flag, but both modes ping every five seconds.
+    const DWORD dwStandardIntervalMs = 5000;
+    const DWORD dwHardcoreIntervalMs = 5000;
+    const DWORD dwCurrentTick = GetTickCount();
     if (gClientGameData.TickToSendPingToServer >= dwCurrentTick) {
       return;
     }
 
     Msg::SendPing();
     gClientGameData.dwGlobalTickCountD = dwCurrentTick;
-    if (ClientModeInGame::D2IniData_client->eCTEMP_eD2PlayerStatus & 4) {
-      gClientGameData.TickToSendPingToServer = dwCurrentTick + 5000;
-    } else {
-      gClientGameData.TickToSendPingToServer = dwCurrentTick + 5000;
-    }
+    gClientGameData.TickToSendPingToServer = (ClientModeInGame::D2IniData_client->eCTEMP_eD2PlayerStatus & PLAYERSTATUS_Hardcore)
+      ? dwCurrentTick + dwHardcoreIntervalMs
+      : dwCurrentTick + dwStandardIntervalMs;
 }
 
 // 1.14d mac: 0006f41e
@@ -2567,17 +2568,7 @@ uint32_t __stdcall GameLoopFrame(uint32_t dwUnused) {
     }
 
     UpdateMouseModifierKeyState();
-    // Send a ping to the server.
-    DWORD nowTick = GetTickCount();
-    if (gClientGameData.TickToSendPingToServer < nowTick) {
-      Msg::SendPing();
-      gClientGameData.dwGlobalTickCountD = nowTick;
-      if (ClientModeInGame::D2IniData_client->eCTEMP_eD2PlayerStatus & 4) {
-        gClientGameData.TickToSendPingToServer = nowTick + 5000;
-      } else {
-        gClientGameData.TickToSendPingToServer = nowTick + 5000;
-      }
-    }
+    SendPeriodicPing();
 
     gClientGameData.uGlobalTickCountA = GetTickCount();
     if (!gClientGameData.uGlobalElapsed) {
