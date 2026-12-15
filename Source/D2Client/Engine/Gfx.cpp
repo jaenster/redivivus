@@ -529,8 +529,8 @@ static void __stdcall sRemoveStateOverlayAndReprioritize(D2UnitStrc * pUnit, D2G
 
 // @sourcefile .\ENGINE\Gfx.cpp
 // 1.14d mac: 000644e7
-// codegen-chosen: file-static and not inlined; only this file calls it, and as a static the walk compares pOverlay from the frame
-static __attribute__((noinline)) void __stdcall RemoveOverlayFromUnit(D2UnitStrc * pUnit, D2GfxUnknown_0xa8 * pOverlay) {
+// codegen-chosen: file-local so the walk compares pOverlay from the frame
+static void __stdcall RemoveOverlayFromUnit(D2UnitStrc * pUnit, D2GfxUnknown_0xa8 * pOverlay) {
     D2GfxUnknown_0xa8* pMemoryToFree;
     D2GfxInfoStrc* pGfxInfo = UNIT::CUnit::GetGfxInfo(pUnit);
     if (!pGfxInfo) {
