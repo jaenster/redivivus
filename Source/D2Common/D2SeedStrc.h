@@ -19,8 +19,12 @@
 #define D2_DEFINED_D2SeedStrc
 struct D2SeedStrc {
     D2SeedStrc() = default;
-    D2SeedStrc(uint64_t v) { *reinterpret_cast<uint64_t*>(this) = v; }
-    operator uint64_t() const { return *reinterpret_cast<const uint64_t*>(this); }
+    D2SeedStrc(uint64_t v) { std::memcpy(this, &v, sizeof(uint64_t)); }
+    operator uint64_t() const {
+        uint64_t v;
+        std::memcpy(&v, this, sizeof(v));
+        return v;
+    }
     D2SeedStrc(uint32_t a0, uint32_t a1) : nSeedLow(a0), nSeedHigh(a1) {}
 
     /* 0x00 */ uint32_t nSeedLow;
