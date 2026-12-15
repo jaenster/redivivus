@@ -1092,7 +1092,7 @@ BOOL __fastcall SetSummonBaseStats(::SGAMEDATA * pGame, D2UnitStrc * pOwner, D2U
       return 0;
     }
 
-    uint32_t nDifficultyIndex = (pGame->nDifficulty > 0 ? pGame->nDifficulty : 0) < 2 ? (pGame->nDifficulty > 0 ? pGame->nDifficulty : 0) : 2;
+    const uint32_t nDifficultyIndex = min(max(pGame->nDifficulty, 0), 2);
     int nExpansion;
     if (GAME_IsSinglePlayer(pGame)) {
       nExpansion = 0;
