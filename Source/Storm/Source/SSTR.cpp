@@ -1559,9 +1559,11 @@ int32_t __stdcall SStrToInt(char * szText) {
 // @sourcefile-storm .\SOURCE\SSTR.CPP  (first-party: SStrDup's own SMemAlloc call site names it)
 // @wasnamed SSTR_AtoiUnsigned
 uint32_t __stdcall SStrToUnsigned(char * szText) {
-    D2_CHECKS_BEGIN;
-    D2_CHECK(szText);
-    D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
+    int nArgsValid = -1;
+    STORM_CHECK(nArgsValid, szText);
+    if (!SErr::CheckParameters(nArgsValid)) {
+      return 0;
+    }
     uint32_t nValue = (int)*szText - 0x30;
     if (nValue < 10) {
       uint32_t nDigit = (int)*++szText - 0x30;
