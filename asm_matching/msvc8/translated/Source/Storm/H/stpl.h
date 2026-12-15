@@ -880,9 +880,6 @@ template<> void __fastcall TSLink<SGAMEDATA>::LinkedListUnlinkSelf(StormLinkStrc
 // TSLink<StringEntryNode>
 template<> TSLink<::StringEntryNode>* TSLink<StringEntryNode>::NextLink(intptr_t nLinkOffset);
 
-// TSList<ARCHIVEREC, TSGetLink<ARCHIVEREC>>
-template<> __declspec(noinline) inline void TSList<ARCHIVEREC, TSGetLink<ARCHIVEREC>>::UnlinkAll();
-
 // TSList<CMDDEF, TSGetLink<CMDDEF>>
 template<> TSLink<CMDDEF> * TSList<CMDDEF, TSGetLink<CMDDEF>>::Link(CMDDEF * ptr);
 template<> void TSList<CMDDEF, TSGetLink<CMDDEF>>::LinkNode(CMDDEF * ptr, uint32_t nLinkType, CMDDEF * pExisting);

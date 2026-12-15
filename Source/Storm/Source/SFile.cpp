@@ -2920,27 +2920,6 @@ void __fastcall CloseAllOpenFiles1I(D2ArchiveStrc * pArchive) {
 
 } // namespace Storm::Source::SFile
 
-template<> __attribute__((noinline)) inline void TSList<ARCHIVEREC, TSGetLink<ARCHIVEREC>>::UnlinkAll() {
-    TSLink<::ARCHIVEREC>** ppPrevSlot;
-    TSLink<::ARCHIVEREC>* pNode;
-    while (true) {
-      TSLink<::ARCHIVEREC>* pNextNode;
-      pNode = (intptr_t)(TSLink<::ARCHIVEREC>*)this->m_terminator.m_next > 0 ? (TSLink<::ARCHIVEREC>*)this->m_terminator.m_next : 0;
-      if (!pNode) {
-        break;
-      }
-
-      pNextNode = pNode->m_prevlink;
-      if (pNextNode) {
-        ppPrevSlot = (TSLink<::ARCHIVEREC>**)D2_StormNextLink(pNode, -1);
-        *ppPrevSlot = pNextNode;
-        pNode->m_prevlink->m_next = pNode->m_next;
-        pNode->m_prevlink = 0;
-        pNode->m_next = 0;
-      }
-    }
-}
-
 struct REQUEST;
 
 // TSList<REQUEST>::UnlinkAll on the async request queue. T from the 1997 SFILE.CPP list
