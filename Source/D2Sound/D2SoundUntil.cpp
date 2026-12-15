@@ -35,8 +35,7 @@ extern float gnSoundQuality_Low;
 namespace D2Sound::Src::D2SoundSmp {
 
 float __stdcall LogVolumeToLinear(float fVolume) {
-    long double dResult = log((double)fVolume);
-    return (float)dResult;
+    return (float)log((double)fVolume);
 }
 
 float __stdcall LinearToLogVolume(float fLinearValue, float fScale) {
