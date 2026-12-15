@@ -5550,7 +5550,7 @@ static inline uint8_t ITEMS_GetEarLevelInline(D2UnitStrc * pUnit) {
     return 1;
 }
 
-static D2_FORCEINLINE uint16_t ITEMS_GetRunewordNameInline(D2UnitStrc * pUnit) {
+static inline uint16_t ITEMS_GetRunewordNameInline(D2UnitStrc * pUnit) {
     D2RuneTableStrc* pRunewordTxt = CalcRunewordByItem(pUnit);
     return pRunewordTxt ? pRunewordTxt->wNameStr : 0xffff;
 }
