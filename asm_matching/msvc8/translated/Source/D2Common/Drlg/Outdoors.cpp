@@ -118,7 +118,7 @@ static int __stdcall sCheckSubTilePlacement(D2UnkOutdoorStrc * pOutdoorCtx, int 
     pBaseGridY -= pBaseGridY % pSubLvl->GridSize;
     for (int dy = 0; dy < pSubRect->nHeight; dy++) {
       for (int dx = 0; dx < pSubRect->nWidth; dx++) {
-        int nFloorFlags = DRLGOUTDOOR_GetSecondaryFloorGridFlagsInline(pSubRect->nPosX + dx, pSubRect->nPosY + dy, pSubLvl);
+        int nFloorFlags = sGetSecondaryFloorGridFlags(pSubRect->nPosX + dx, pSubRect->nPosY + dy, pSubLvl);
         int nWallFlags = DRLGOUTDOOR_GetPrimaryWallGridFlagsInline(pSubRect->nPosX + dx, pSubRect->nPosY + dy, pSubLvl);
         int nX = pBaseGridX + dx * pSubLvl->GridSize;
         int nY = pBaseGridY + dy * pSubLvl->GridSize;

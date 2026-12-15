@@ -14,8 +14,8 @@
 
 namespace D2Common { namespace Drlg {
 
-// sGetSecondaryFloorGridFlags (0066f350) as the game expands it in sMatchSubTileTypes.
-static inline int DRLGOUTDOOR_GetSecondaryFloorGridFlagsInline(int32_t nGridX, int32_t nGridY, D2LvlSubTxt * pLvlSub) {
+// A sub-tile with no floor layer has no secondary floor flags. (0066f350)
+static inline int __stdcall sGetSecondaryFloorGridFlags(int32_t nGridX, int32_t nGridY, D2LvlSubTxt * pLvlSub) {
     if (pLvlSub->pDrlgFile->nFloorLayers) {
       return DrlgGrid::GetGridFlags(&pLvlSub->pFloorGrid, nGridX, nGridY);
     }
