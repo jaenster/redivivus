@@ -2486,7 +2486,7 @@ static inline uint32_t SBigGetCopied(BigBuffer * pBig, uint32_t nIndex) {
 }
 
 // BigBuffer::SetCount without the shrink test on the count alone: grow when past both the count and the capacity.
-static D2_FORCEINLINE void SBigSetLengthBoth(BigBuffer * pBig, uint32_t nLength) {
+static inline void SBigSetLengthBoth(BigBuffer * pBig, uint32_t nLength) {
     if (nLength > pBig->nCount && nLength > pBig->nCapacity) {
       uint32_t nChunk = pBig->nGrowStep;
       if (!nChunk) {
