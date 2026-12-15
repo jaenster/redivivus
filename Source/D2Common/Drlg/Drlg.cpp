@@ -1457,25 +1457,15 @@ D2_INLINE int __fastcall GetNeighborMask(int * pNeighborBuffer) {
 }
 
 // Shifts 3x3 neighbor buffer up one row and reads new values.
-static void __stdcall sSlideGridNeighborBuffer(D2DrlgGridStrc * pGrid, int32_t nRow, int32_t nCol, int * pNeighborBuffer) {
-    int nGridFlags = pNeighborBuffer[1];
-    pNeighborBuffer[1] = pNeighborBuffer[2];
-    *pNeighborBuffer = nGridFlags;
-    nGridFlags = pNeighborBuffer[4];
-    pNeighborBuffer[2] = pNeighborBuffer[3];
-    pNeighborBuffer[4] = pNeighborBuffer[5];
-    pNeighborBuffer[3] = nGridFlags;
-    nGridFlags = pNeighborBuffer[7];
-    pNeighborBuffer[5] = pNeighborBuffer[6];
-    pNeighborBuffer[7] = pNeighborBuffer[8];
-    int nY = nRow - 1;
-    pNeighborBuffer[6] = nGridFlags;
-    nGridFlags = DrlgGrid::GetGridFlags(pGrid, nCol - 1, nY);
-    pNeighborBuffer[2] = nGridFlags;
-    nGridFlags = DrlgGrid::GetGridFlags(pGrid, nCol, nY);
-    pNeighborBuffer[5] = nGridFlags;
-    nGridFlags = DrlgGrid::GetGridFlags(pGrid, nCol + 1, nY);
-    pNeighborBuffer[8] = nGridFlags;
+static inline void __stdcall sSlideGridNeighborBuffer(D2DrlgGridStrc * pGrid, int32_t nRow, int32_t nCol, int * pNeighborBuffer) {
+    for (int i = 0; i < 8; ++i) {
+      pNeighborBuffer[i] = pNeighborBuffer[i + 1];
+    }
+
+    const int nY = nRow - 1;
+    pNeighborBuffer[2] = DrlgGrid::GetGridFlags(pGrid, nCol - 1, nY);
+    pNeighborBuffer[5] = DrlgGrid::GetGridFlags(pGrid, nCol, nY);
+    pNeighborBuffer[8] = DrlgGrid::GetGridFlags(pGrid, nCol + 1, nY);
 }
 
 // NOTE: Callee-saved register params inferred (medium confidence): peD2GridCellFlags (ESI): eD2GridCellFlags*, pDrlgGridStrc (EDI): D2DrlgGridStrc*
@@ -1534,15 +1524,7 @@ void __stdcall CalcWallOrientations(D2RoomExStrc * pLevel) {
           DrlgGrid::AlterGridFlag(&pOutdoorRoom->pFloorGrid, nX - 1, nRow - 1, (uint32_t)gaWallNeighborOrientTable[nNeighborMask] << 8 | 0x82, 3);
         }
         if (nRow > 1) {
-          aNeighborFlags[0] = aNeighborFlags[1];
-          aNeighborFlags[1] = aNeighborFlags[2];
-          aNeighborFlags[3] = aNeighborFlags[4];
-          aNeighborFlags[4] = aNeighborFlags[5];
-          aNeighborFlags[6] = aNeighborFlags[7];
-          aNeighborFlags[7] = aNeighborFlags[8];
-          aNeighborFlags[2] = DrlgGrid::GetGridFlags(pDrlgGrid, nX - 1, nRow - 2);
-          aNeighborFlags[5] = DrlgGrid::GetGridFlags(pDrlgGrid, nX, nRow - 2);
-          aNeighborFlags[8] = DrlgGrid::GetGridFlags(pDrlgGrid, nX + 1, nRow - 2);
+          sSlideGridNeighborBuffer(pDrlgGrid, nRow - 1, nX, aNeighborFlags);
         }
       }
     }
@@ -2068,7 +2050,6 @@ BOOL __fastcall FindPathBetweenExits(D2DrlgLevelStrc * pLevel, int32_t nExitInde
 
     return FALSE;
 }
-static void * keep_00680950 = (0 ? (sSlideGridNeighborBuffer(*(D2DrlgGridStrc * *)0, *(int32_t *)0, *(int32_t *)0, *(int * *)0), (void *)0) : (void *)0);
 
 static void * keep_00642780 = (0 ? (Unknown2(*(D2DrlgStrc * *)0), (void *)0) : (void *)0);
 
