@@ -130,14 +130,6 @@ typedef void * (__stdcall *pfnSymFunctionTableAccess64)(HANDLE hProcess, DWORD A
 typedef void * (__stdcall *pfnSymFunctionTableAccess64)(HANDLE hProcess, DWORD64 AddrBase);
 #endif
 #endif
-#ifndef RECON_FPTD_pfnSymGetLineFromAddr64
-#define RECON_FPTD_pfnSymGetLineFromAddr64
-#if D2_ARCH_X86
-typedef BOOL (__stdcall *pfnSymGetLineFromAddr64)(HANDLE hProcess, DWORD qwAddrLow, DWORD qwAddrHigh, DWORD * pdwDisplacement, void * pLine64);
-#elif D2_ARCH_X64 || D2_ARCH_ARM64
-typedef BOOL (__stdcall *pfnSymGetLineFromAddr64)(HANDLE hProcess, DWORD64 qwAddr, DWORD * pdwDisplacement, void * pLine64);
-#endif
-#endif
 #ifndef RECON_FPTD_pfnSymGetModuleBase64
 #define RECON_FPTD_pfnSymGetModuleBase64
 #if D2_ARCH_X86
@@ -146,25 +138,9 @@ typedef uint64_t (__stdcall *pfnSymGetModuleBase64)(HANDLE hProcess, DWORD qwAdd
 typedef uint64_t (__stdcall *pfnSymGetModuleBase64)(HANDLE hProcess, DWORD64 qwAddr);
 #endif
 #endif
-#ifndef RECON_FPTD_pfnSymGetModuleInfo64
-#define RECON_FPTD_pfnSymGetModuleInfo64
-#if D2_ARCH_X86
-typedef BOOL (__stdcall *pfnSymGetModuleInfo64)(HANDLE hProcess, DWORD qwAddrLow, DWORD qwAddrHigh, void * pModuleInfo);
-#elif D2_ARCH_X64 || D2_ARCH_ARM64
-typedef BOOL (__stdcall *pfnSymGetModuleInfo64)(HANDLE hProcess, DWORD64 qwAddr, void * pModuleInfo);
-#endif
-#endif
 #ifndef RECON_FPTD_pfnSymGetOptions
 #define RECON_FPTD_pfnSymGetOptions
 typedef DWORD (__stdcall *pfnSymGetOptions)();
-#endif
-#ifndef RECON_FPTD_pfnSymGetSymFromAddr64
-#define RECON_FPTD_pfnSymGetSymFromAddr64
-#if D2_ARCH_X86
-typedef BOOL (__stdcall *pfnSymGetSymFromAddr64)(HANDLE hProcess, DWORD AddressLow, DWORD AddressHigh, void * pDisplacement, void * pSymbol);
-#elif D2_ARCH_X64 || D2_ARCH_ARM64
-typedef BOOL (__stdcall *pfnSymGetSymFromAddr64)(HANDLE hProcess, DWORD64 Address, void * pDisplacement, void * pSymbol);
-#endif
 #endif
 #ifndef RECON_FPTD_pfnSymInitialize
 #define RECON_FPTD_pfnSymInitialize

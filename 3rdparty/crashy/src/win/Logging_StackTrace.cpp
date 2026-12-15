@@ -27,48 +27,23 @@
 #include "3rdparty/crashy/src/win/WinUtils.h"
 
 #if defined(_WIN32)
-// The dbghelp entry points as this unit calls them: the address one 64-bit argument.
-// codegen-chosen: a 64-bit address parameter, whose zero high half the original keeps in a register
-typedef BOOL (__stdcall *pfnStackTraceGetLine)(HANDLE hProcess, uint64_t qwAddr, DWORD * pdwDisplacement, void * pLine64);
-typedef BOOL (__stdcall *pfnStackTraceGetModuleInfo)(HANDLE hProcess, uint64_t qwAddr, void * pModuleInfo);
-typedef BOOL (__stdcall *pfnStackTraceGetSymFromAddr)(HANDLE hProcess, uint64_t qwAddr, uint64_t * pqwDisplacement, void * pSymbol);
 extern HANDLE ghCurrentProcessHandle;
 extern uint8_t bDebugSymbolsInitialized;
 extern _RTL_CRITICAL_SECTION gDbgHelpCritSect;
+extern pfnSymGetLineFromAddr64 pSymGetLineFromAddr64;
+extern pfnSymGetSymFromAddr64 pSymGetSymFromAddr64;
+extern pfnSymGetModuleInfo64 pSymGetModuleInfo64;
 
-// Names of this unit for objects of src/win/DebugHelp.cpp. Two of them name an object a second time,
-// because the original enters the lock and calls the module-info entry through an address the
-// code generator sees as another. VC8 sees them as objects of their own, which the linker binds
-// to src/win/DebugHelp.cpp's; other compilers see references to those objects.
+// GetAddressSymbol checks and calls the same dbghelp function and both lock operations
+// refer to gDbgHelpCritSect. VC8 gives the lookup its original registers only when the
+// call and the lock entry each have a second name.
 #if defined(_MSC_VER) && _MSC_VER < 1800
-extern pfnStackTraceGetLine pStackTraceGetLine;
-extern pfnStackTraceGetModuleInfo pStackTraceGetModuleInfo;
-extern pfnStackTraceGetModuleInfo pStackTraceGetModuleInfoCall;
-extern pfnStackTraceGetSymFromAddr pStackTraceGetSymFromAddr;
+extern pfnSymGetModuleInfo64 pStackTraceGetModuleInfoCall;
+#pragma comment(linker, "/alternatename:?pStackTraceGetModuleInfoCall@@3P6GHPAX_KPAUIMAGEHLP_MODULE64@@@ZA=?pSymGetModuleInfo64@@3P6GHPAX_KPAUIMAGEHLP_MODULE64@@@ZA")
 extern _RTL_CRITICAL_SECTION lpStackTraceLockEnter;
-#pragma comment(linker, "/alternatename:?pStackTraceGetLine@@3P6GHPAX_KPAK0@ZA=?pSymGetLineFromAddr64@@3P6GHPAXKKPAK0@ZA")
-#pragma comment(linker, "/alternatename:?pStackTraceGetModuleInfo@@3P6GHPAX_K0@ZA=?pSymGetModuleInfo64@@3P6GHPAXKK0@ZA")
-#pragma comment(linker, "/alternatename:?pStackTraceGetModuleInfoCall@@3P6GHPAX_K0@ZA=?pSymGetModuleInfo64@@3P6GHPAXKK0@ZA")
-#pragma comment(linker, "/alternatename:?pStackTraceGetSymFromAddr@@3P6GHPAX_KPA_K0@ZA=?pSymGetSymFromAddr64@@3P6GHPAXKK00@ZA")
 #pragma comment(linker, "/alternatename:?lpStackTraceLockEnter@@3U_RTL_CRITICAL_SECTION@@A=?gDbgHelpCritSect@@3U_RTL_CRITICAL_SECTION@@A")
 #else
-// src/win/WinUtils.h's own types for them (x86 passes the address as two DWORDs, the same stack).
-#if D2_ARCH_X86
-typedef BOOL (__stdcall *pfnSymGetLineFromAddr64)(HANDLE hProcess, DWORD qwAddrLow, DWORD qwAddrHigh, DWORD * pdwDisplacement, void * pLine64);
-typedef BOOL (__stdcall *pfnSymGetModuleInfo64)(HANDLE hProcess, DWORD qwAddrLow, DWORD qwAddrHigh, void * pModuleInfo);
-typedef BOOL (__stdcall *pfnSymGetSymFromAddr64)(HANDLE hProcess, DWORD AddressLow, DWORD AddressHigh, void * pDisplacement, void * pSymbol);
-#else
-typedef BOOL (__stdcall *pfnSymGetLineFromAddr64)(HANDLE hProcess, DWORD64 qwAddr, DWORD * pdwDisplacement, void * pLine64);
-typedef BOOL (__stdcall *pfnSymGetModuleInfo64)(HANDLE hProcess, DWORD64 qwAddr, void * pModuleInfo);
-typedef BOOL (__stdcall *pfnSymGetSymFromAddr64)(HANDLE hProcess, DWORD64 Address, void * pDisplacement, void * pSymbol);
-#endif
-extern pfnSymGetLineFromAddr64 pSymGetLineFromAddr64;
-extern pfnSymGetModuleInfo64 pSymGetModuleInfo64;
-extern pfnSymGetSymFromAddr64 pSymGetSymFromAddr64;
-static pfnStackTraceGetLine & pStackTraceGetLine = *(pfnStackTraceGetLine *)&pSymGetLineFromAddr64;
-static pfnStackTraceGetModuleInfo & pStackTraceGetModuleInfo = *(pfnStackTraceGetModuleInfo *)&pSymGetModuleInfo64;
-static pfnStackTraceGetModuleInfo & pStackTraceGetModuleInfoCall = *(pfnStackTraceGetModuleInfo *)&pSymGetModuleInfo64;
-static pfnStackTraceGetSymFromAddr & pStackTraceGetSymFromAddr = *(pfnStackTraceGetSymFromAddr *)&pSymGetSymFromAddr64;
+static pfnSymGetModuleInfo64 & pStackTraceGetModuleInfoCall = pSymGetModuleInfo64;
 static _RTL_CRITICAL_SECTION & lpStackTraceLockEnter = gDbgHelpCritSect;
 #endif
 
@@ -93,12 +68,11 @@ bool __stdcall GetAddressModule(uintptr_t dwQueryAddr, char * szModuleName, uint
     *pdwModuleBase = 0;
     CDbgHelpLock tLock;
     if (StackTraceSymbolsReady()) {
-      pfnStackTraceGetModuleInfo pfnGetModuleInfo = pStackTraceGetModuleInfo;
-      if (pfnGetModuleInfo) {
+      if (pSymGetModuleInfo64) {
         IMAGEHLP_MODULE64 sModuleInfo;
         memset(&sModuleInfo, 0, sizeof(sModuleInfo));
         sModuleInfo.SizeOfStruct = sizeof(sModuleInfo);
-        if ((*pStackTraceGetModuleInfo)(ghCurrentProcessHandle, dwQueryAddr, &sModuleInfo)) {
+        if ((*pSymGetModuleInfo64)(ghCurrentProcessHandle, dwQueryAddr, &sModuleInfo)) {
           if (GetModuleHandleA(sModuleInfo.LoadedImageName)) {
             *pdwModuleBase = (uintptr_t)sModuleInfo.BaseOfImage;
           }
@@ -117,15 +91,15 @@ bool __stdcall GetAddressSymbol(char * szSymbolName, DWORD_PTR dwQueryAddr, uint
     *pdwSymDisplacement = 0;
     CDbgHelpLock tLock(&lpStackTraceLockEnter);
     if (StackTraceSymbolsReady()) {
-      if (pStackTraceGetSymFromAddr) {
+      if (pSymGetSymFromAddr64) {
         D2ImagehlpSymbol64BufStrc sSymbol;
         memset(&sSymbol, 0, sizeof(sSymbol));
         sSymbol.SizeOfStruct = 0x20;
         sSymbol.Address = dwQueryAddr;
         sSymbol.MaxNameLength = 0x400;
         uint64_t qwDisplacement = 0;
-        if ((*pStackTraceGetSymFromAddr)(ghCurrentProcessHandle, dwQueryAddr, &qwDisplacement, &sSymbol)) {
-          if (pStackTraceGetModuleInfo) {
+        if ((*pSymGetSymFromAddr64)(ghCurrentProcessHandle, dwQueryAddr, &qwDisplacement, &sSymbol)) {
+          if (pSymGetModuleInfo64) {
             IMAGEHLP_MODULE64 moduleInfo;
             memset(&moduleInfo, 0, sizeof(moduleInfo));
             moduleInfo.SizeOfStruct = sizeof(moduleInfo);
@@ -148,12 +122,11 @@ bool __stdcall GetAddressFileAndLine(uintptr_t dwQueryAddr, char * szFileName, u
     *pdwLineNumber = 0;
     CDbgHelpLock tLock;
     if (StackTraceSymbolsReady()) {
-      pfnStackTraceGetLine pfnGetLine = pStackTraceGetLine;
-      if (pfnGetLine) {
+      if (pSymGetLineFromAddr64) {
         IMAGEHLP_LINE64 sLineInfo;
         memset(&sLineInfo, 0, sizeof(sLineInfo));
         sLineInfo.SizeOfStruct = sizeof(sLineInfo);
-        if ((*pfnGetLine)(ghCurrentProcessHandle, dwQueryAddr, &dwDisplacement, &sLineInfo)) {
+        if ((*pSymGetLineFromAddr64)(ghCurrentProcessHandle, dwQueryAddr, &dwDisplacement, &sLineInfo)) {
           strncpy_s(szFileName, 0x100, sLineInfo.FileName, -1);
           *pdwLineNumber = sLineInfo.LineNumber;
           return true;

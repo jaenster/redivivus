@@ -405,21 +405,9 @@ typedef BOOL (__stdcall *pfnStackWalk64)(DWORD MachineType, HANDLE hProcess, HAN
 typedef BOOL (__stdcall *pfnSymCleanup)(HANDLE hProcess);
 typedef BOOL (__stdcall *pfnSymEnumerateModules64)(HANDLE hProcess, void * EnumModulesCallback, void * UserContext);
 typedef BOOL (__stdcall *pfnSymFindFileInPath)(HANDLE hProcess, char * SearchPath, char * FileName, void * id, DWORD two, DWORD three, DWORD flags, char * FoundFile, void * callback, void * context);
-#if !(defined(_WIN64) || defined(__LP64__)) // 32-bit stdcall passes each DWORD64 as two DWORDs, low then high
-typedef BOOL (__stdcall *pfnSymGetLineFromAddr64)(HANDLE hProcess, DWORD qwAddrLow, DWORD qwAddrHigh, DWORD * pdwDisplacement, void * pLine64);
-#else
-typedef BOOL (__stdcall *pfnSymGetLineFromAddr64)(HANDLE hProcess, DWORD64 qwAddr, DWORD * pdwDisplacement, void * pLine64);
-#endif
-#if !(defined(_WIN64) || defined(__LP64__)) // 32-bit stdcall passes each DWORD64 as two DWORDs, low then high
-typedef BOOL (__stdcall *pfnSymGetModuleInfo64)(HANDLE hProcess, DWORD qwAddrLow, DWORD qwAddrHigh, void * pModuleInfo);
-#else
-typedef BOOL (__stdcall *pfnSymGetModuleInfo64)(HANDLE hProcess, DWORD64 qwAddr, void * pModuleInfo);
-#endif
-#if !(defined(_WIN64) || defined(__LP64__)) // 32-bit stdcall passes each DWORD64 as two DWORDs, low then high
-typedef BOOL (__stdcall *pfnSymGetSymFromAddr64)(HANDLE hProcess, DWORD AddressLow, DWORD AddressHigh, void * pDisplacement, void * pSymbol);
-#else
-typedef BOOL (__stdcall *pfnSymGetSymFromAddr64)(HANDLE hProcess, DWORD64 Address, void * pDisplacement, void * pSymbol);
-#endif
+typedef BOOL (__stdcall *pfnSymGetLineFromAddr64)(HANDLE hProcess, DWORD64 qwAddr, DWORD * pdwDisplacement, struct IMAGEHLP_LINE64 * pLine64);
+typedef BOOL (__stdcall *pfnSymGetModuleInfo64)(HANDLE hProcess, DWORD64 qwAddr, struct IMAGEHLP_MODULE64 * pModuleInfo);
+typedef BOOL (__stdcall *pfnSymGetSymFromAddr64)(HANDLE hProcess, DWORD64 Address, uint64_t * pDisplacement, struct D2ImagehlpSymbol64BufStrc * pSymbol);
 typedef BOOL (__stdcall *pfnSymInitialize)(HANDLE hProcess, char * UserSearchPath, BOOL fInvadeProcess);
 typedef BOOL (__stdcall *pfnSymSetSearchPath)(HANDLE hProcess, char * SearchPath);
 #if !(defined(_WIN64) || defined(__LP64__)) // 32-bit stdcall passes each DWORD64 as two DWORDs, low then high
