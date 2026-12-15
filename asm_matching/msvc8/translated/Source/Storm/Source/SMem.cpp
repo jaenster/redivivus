@@ -9,6 +9,7 @@
 #include "Source/D2Headers/D2Arch.h"
 #include "Source/Storm/Source/SFile.data.h"
 #include "Source/Storm/Source/SMem.data.h"
+#include "Source/Storm/ParameterChecks.h"
 static_assert(sizeof(void*) != 4 || sizeof(D2FogHeapBlockHdrStrc) == 8, "the block header sits sizeof(D2FogHeapBlockHdrStrc) before the user pointer: 8 bytes on 32-bit");
 static_assert(sizeof(void*) != 4 || sizeof(((D2FogHeapDescStrc*)0)->aFreeBins) == 0x24, "aFreeBins is cleared whole: 9 bins of 4 bytes on 32-bit");
 static_assert(sizeof(void*) != 4 || offsetof(SMemBlockDetailsStrc, pBlock) == 4, "SMemFindNextBlock clears the details after dwSize");
@@ -786,16 +787,15 @@ int32_t __stdcall SMemFindNextBlock(HSHEAP nHeapId, uint8_t * pPrevBlock, uint8_
       }
     }
 #if D2_ARCH_X86
-    D2_CHECKS_BEGIN;
-    D2_CHECK(nHeapId);
-    D2_CHECKS_ASSUME_(nHeapId);
-    D2_CHECK(ppOutBlock);
-    D2_CHECKS_ASSUME_(ppOutBlock);
-    D2_CHECK(pnInfo);
+    int nArgsValid = -1;
+    STORM_CHECK(nArgsValid, nHeapId);
+    STORM_CHECK(nArgsValid, ppOutBlock);
+    STORM_CHECK(nArgsValid, pnInfo);
     D2_CHECKS_ASSUME_(pnInfo);
-    D2_CHECK(*pnInfo == sizeof(SMemBlockDetailsStrc));
-    D2_CHECKS_ASSUME_(*pnInfo == sizeof(SMemBlockDetailsStrc));
-    D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
+    STORM_CHECK(nArgsValid, *pnInfo == sizeof(SMemBlockDetailsStrc));
+    if (!SErr::CheckParameters(nArgsValid)) {
+      return 0;
+    }
 
     SMemZero(pnInfo + 1, *pnInfo - offsetof(SMemBlockDetailsStrc, pBlock));
 #elif D2_ARCH_X64 || D2_ARCH_ARM64
