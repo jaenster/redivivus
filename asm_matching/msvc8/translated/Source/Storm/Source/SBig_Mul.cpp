@@ -62,30 +62,26 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct SBigMulDigits {
         }
         return nValue;
     }
-    void Reserve(uint32_t nCount, BOOL bRound) {
+    void Reserve(uint32_t nCount) {
         nCount += tCount.n;
         if (nCount > nCapacity) {
-          if (bRound) {
-            uint32_t nChunk = nGrowStep ? nGrowStep : ((TSGrowableArray<uint32_t>*)this)->CalcChunkSize(nCount);
-            nCount = RoundToChunk(nCount, nChunk);
-          }
+          uint32_t nChunk = nGrowStep ? nGrowStep : ((TSGrowableArray<uint32_t>*)this)->CalcChunkSize(nCount);
+          nCount = RoundToChunk(nCount, nChunk);
           vc8_thiscall(TSFixedArrayUiReallocData)((BigBuffer*)this, nCount);
         }
     }
     void SetCount(uint32_t nCount) {
         if (nCount > tCount.n) {
-          Reserve(nCount - tCount.n, TRUE);
+          Reserve(nCount - tCount.n);
         }
         tCount.n = nCount;
     }
-    void GrowToFit(uint32_t nIndex, BOOL bZero) {
+    void GrowToFit(uint32_t nIndex) {
         if (nIndex < tCount.n) {
           return;
         }
-        Reserve(nIndex - tCount.n + 1, TRUE);
-        if (bZero) {
-          SMem::SMemZero(&pData[tCount.n], (nIndex - tCount.n + 1) * sizeof(uint32_t));
-        }
+        Reserve(nIndex - tCount.n + 1);
+        SMem::SMemZero(&pData[tCount.n], (nIndex - tCount.n + 1) * sizeof(uint32_t));
         tCount.n = nIndex + 1;
     }
 }; __pragma(pack(pop)) D2_PACKED_END
@@ -104,8 +100,8 @@ struct SBigMulNum {
     uint32_t operator[](uint32_t nIndex) const {
         return InRange(nIndex) ? tDigits.pData[nStart + nIndex] : 0;
     }
-    D2_FORCEINLINE uint32_t & operator[](uint32_t nIndex) {
-        tDigits.GrowToFit(nStart + nIndex, TRUE);
+    uint32_t & operator[](uint32_t nIndex) {
+        tDigits.GrowToFit(nStart + nIndex);
         return tDigits.pData[nStart + nIndex];
     }
     void SetCount(uint32_t nCount) {
