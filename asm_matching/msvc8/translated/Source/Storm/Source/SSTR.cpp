@@ -1114,9 +1114,11 @@ char * __stdcall SStrChrR(char * szText, char cTarget) {
 
 char * __stdcall FindChar(char * szText, char cTarget, int32_t bFromEnd) {
     char* pResult;
-    D2_CHECKS_BEGIN;
-    D2_CHECK(szText);
-    D2_CHECKS_END(SErr::SErrSetLastError(0x57), nullptr);
+    int nArgsValid = -1;
+    STORM_CHECK(nArgsValid, szText);
+    if (!SErr::CheckParameters(nArgsValid)) {
+      return nullptr;
+    }
     if (bFromEnd) {
       pResult = SStrChrR(szText, cTarget);
       return pResult;
