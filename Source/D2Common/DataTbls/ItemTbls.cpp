@@ -134,7 +134,6 @@ void __fastcall CompileItemCodeExpression(char * szExpression, char * pRecord, i
 // @sourcefile .\DATATBLS\ItemTbls.cpp
 // 1.14d mac: 00142777
 void __fastcall AllocTxtItems(D2PoolManagerStrc * pMemory) {
-    int nTxtByteOffset;
     int i;
     D2BinFieldInputStrc items[194] = {
       {"code", FIELDTYPE_CODE4, 0, 0x80, &MonsterTbls::sgtDataTable.sTxtItemsLink},
@@ -333,19 +332,20 @@ void __fastcall AllocTxtItems(D2PoolManagerStrc * pMemory) {
       {"end", FIELDTYPE_END, 0, 0, 0}
     };
     MonsterTbls::sgtDataTable.sTxtItemsLink = Fog::Src::Excel::CreateTxtLinkStrc(".\\DATATBLS\\ItemTbls.cpp", 0x188);
-    D2ItemsTxt* pTxtWeaponsTmp = (D2ItemsTxt*)DataTbls::CompileTxt(pMemory, "weapons", items, &gsItemsTable.nWeaponsSize, 0x1a8);
-    D2ItemsTxt* pTxtArmorTmp = (D2ItemsTxt*)DataTbls::CompileTxt(pMemory, "armor", items, &gsItemsTable.nArmorSize, 0x1a8);
-    D2ItemsTxt* pTxtMiscTmp = (D2ItemsTxt*)DataTbls::CompileTxt(pMemory, "misc", items, &gsItemsTable.nMiscSize, 0x1a8);
+    D2ItemsTxt* pTxtWeaponsTmp = (D2ItemsTxt*)DataTbls::CompileTxt(pMemory, "weapons", items, &gsItemsTable.nWeaponsSize, sizeof(D2ItemsTxt));
+    D2ItemsTxt* pTxtArmorTmp = (D2ItemsTxt*)DataTbls::CompileTxt(pMemory, "armor", items, &gsItemsTable.nArmorSize, sizeof(D2ItemsTxt));
+    D2ItemsTxt* pTxtMiscTmp = (D2ItemsTxt*)DataTbls::CompileTxt(pMemory, "misc", items, &gsItemsTable.nMiscSize, sizeof(D2ItemsTxt));
     gsItemsTable.nSize = gsItemsTable.nWeaponsSize + gsItemsTable.nArmorSize + gsItemsTable.nMiscSize;
-    D2ItemsTxt* pTxtItemsMerged = (D2ItemsTxt*)D2_ALLOC_POOL_AT(nullptr, gsItemsTable.nSize * 0x1a8, ".\\DATATBLS\\ItemTbls.cpp", 399);
-    gsItemsTable.pWeapons = pTxtItemsMerged = gsItemsTable.pItems = pTxtItemsMerged;
-    memcpy(pTxtItemsMerged, pTxtWeaponsTmp, gsItemsTable.nWeaponsSize * 0x1a8);
+    gsItemsTable.pItems = (D2ItemsTxt*)D2_ALLOC_POOL_AT(nullptr, gsItemsTable.nSize * sizeof(D2ItemsTxt), ".\\DATATBLS\\ItemTbls.cpp", 399);
+    D2ItemsTxt* pTxtItemsMerged = gsItemsTable.pItems;
+    gsItemsTable.pWeapons = pTxtItemsMerged;
+    memcpy(pTxtItemsMerged, pTxtWeaponsTmp, gsItemsTable.nWeaponsSize * sizeof(D2ItemsTxt));
     pTxtItemsMerged += gsItemsTable.nWeaponsSize;
     gsItemsTable.pArmor = pTxtItemsMerged;
-    memcpy(pTxtItemsMerged, pTxtArmorTmp, gsItemsTable.nArmorSize * 0x1a8);
+    memcpy(pTxtItemsMerged, pTxtArmorTmp, gsItemsTable.nArmorSize * sizeof(D2ItemsTxt));
     pTxtItemsMerged += gsItemsTable.nArmorSize;
     gsItemsTable.pMisc = pTxtItemsMerged;
-    memcpy(pTxtItemsMerged, pTxtMiscTmp, gsItemsTable.nMiscSize * 0x1a8);
+    memcpy(pTxtItemsMerged, pTxtMiscTmp, gsItemsTable.nMiscSize * sizeof(D2ItemsTxt));
     DataTbls::UnloadBin(pTxtWeaponsTmp);
     DataTbls::UnloadBin(pTxtArmorTmp);
     DataTbls::UnloadBin(pTxtMiscTmp);
@@ -353,28 +353,26 @@ void __fastcall AllocTxtItems(D2PoolManagerStrc * pMemory) {
     if (!MonsterTbls::sgtDataTable.bUseTxt) {
       i = 0;
       if (gsItemsTable.nSize > 0) {
-        nTxtByteOffset = 0;
         do {
-          Fog::Src::Excel::AddTxtLinkRecord(MonsterTbls::sgtDataTable.sTxtItemsLink, *(uint32_t*)(gsItemsTable.pItems->szSetInvFile + (nTxtByteOffset + 0x20)));
+          Fog::Src::Excel::AddTxtLinkRecord(MonsterTbls::sgtDataTable.sTxtItemsLink, gsItemsTable.pItems[i].dwCode);
           i++;
-          nTxtByteOffset += 0x1a8;
         } while (i < gsItemsTable.nSize);
       }
     }
 
-    gpItemIndexOldToCurrent = (uint16_t*)D2_ALLOC_POOL_AT(nullptr, gsItemsTable.nSize * 2, ".\\DATATBLS\\ItemTbls.cpp", 0x1af);
-    memset(gpItemIndexOldToCurrent, 0, gsItemsTable.nSize * 2);
+    gpItemIndexOldToCurrent = (uint16_t*)D2_ALLOC_POOL_AT(nullptr, gsItemsTable.nSize * sizeof(*gpItemIndexOldToCurrent), ".\\DATATBLS\\ItemTbls.cpp", 0x1af);
+    memset(gpItemIndexOldToCurrent, 0, gsItemsTable.nSize * sizeof(*gpItemIndexOldToCurrent));
     i = 0;
     if (gsItemsTable.nSize <= 0) {
       return;
     }
 
     D2ItemsTxt* pRow = gsItemsTable.pItems;
-    nTxtByteOffset = 0;
+    int nClassicItems = 0;
     do {
       if (!pRow->wVersion) {
-        gpItemIndexOldToCurrent[nTxtByteOffset] = (uint16_t)i;
-        nTxtByteOffset++;
+        gpItemIndexOldToCurrent[nClassicItems] = (uint16_t)i;
+        nClassicItems++;
       }
 
       i++;
