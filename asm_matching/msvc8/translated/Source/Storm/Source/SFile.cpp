@@ -3884,10 +3884,8 @@ void __stdcall CheckAudioStreams() {
       return;
     }
 
-    D2StormAudioStreamRec* pRequest;
-    D2StormAudioStreamRec* iterate_delete;
-    // ITERATELIST: the macro's second loop variable iterate_delete is never set here.
-    for (pRequest = (D2StormAudioStreamRec*)STORMLIST_Head(&gSFileStreamRecordList), iterate_delete = nullptr; (intptr_t)pRequest > 0; iterate_delete ? (pRequest = nullptr, iterate_delete = nullptr, pRequest) : pRequest = pRequest->pNext) {
+    STORM_ITERATE_LIST(D2StormAudioStreamRec, pRequest, (D2StormAudioStreamRec*)STORMLIST_Head(&gSFileStreamRecordList),
+                       pRequest->pNext, vc8_thiscall(AudioStreamListDeleteNode)(&gSFileStreamRecordList, pRequest)) {
       if (pRequest->nStreamType == 3 || (pRequest->nStreamType == 2 && pRequest->pMpqFile->nFilePos >= pRequest->nDataChunkSize + pRequest->nDataChunkOffset)) {
         if (pRequest->nNoCleanupFlag) {
           pRequest->pMpqFile->nFilePos = pRequest->nDataChunkOffset;
