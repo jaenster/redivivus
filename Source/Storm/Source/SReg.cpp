@@ -247,20 +247,21 @@ int32_t __stdcall SRegLoadData(char * pszSubKey, char * szValueName, int32_t nFl
 BOOL __stdcall SRegLoadString(char * szSubKey, char * szValueName, int32_t nFlags, LPSTR szOutBuf, DWORD dwOutBufSize) {
     DWORD dwType;
     DWORD dwDataLen;
-    D2_CHECKS_BEGIN;
-    D2_CHECK(szSubKey);
+    int nArgsValid = -1;
+    STORM_CHECK(nArgsValid, szSubKey);
     D2_CHECKS_ASSUME_(szSubKey);
-    D2_CHECK(*szSubKey != '\0');
+    STORM_CHECK(nArgsValid, *szSubKey != '\0');
     D2_CHECKS_ASSUME_(*szSubKey != '\0');
-    D2_CHECK(szValueName);
+    STORM_CHECK(nArgsValid, szValueName);
     D2_CHECKS_ASSUME_(szValueName);
-    D2_CHECK(*szValueName != '\0');
+    STORM_CHECK(nArgsValid, *szValueName != '\0');
     D2_CHECKS_ASSUME_(*szValueName != '\0');
-    D2_CHECK(szOutBuf);
+    STORM_CHECK(nArgsValid, szOutBuf);
     D2_CHECKS_ASSUME_(szOutBuf);
-    D2_CHECK(dwOutBufSize);
-    D2_CHECKS_ASSUME_(dwOutBufSize);
-    D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
+    STORM_CHECK(nArgsValid, dwOutBufSize);
+    if (!SErr::CheckParameters(nArgsValid)) {
+      return 0;
+    }
     if (!InternalLoadEntry(szSubKey, szValueName, (uint8_t)nFlags, &dwType, (LPBYTE)szOutBuf, dwOutBufSize, &dwDataLen)) {
       return 0;
     }
