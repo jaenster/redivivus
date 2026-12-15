@@ -9,7 +9,6 @@
 #include "Source/D2Client/Unit/PlrSkills.h"
 #include "Source/D2Common/D2CharStatsTxt.h"
 #include "Source/D2Common/D2UnitStrc.h"
-#include "Source/D2Game/D2Game.h"
 #include "Source/D2Lang/D2Lang.h"
 #include "Source/D2Lang/Unicode/UnicodeChar.h"
 #include "Source/D2Win/D2Win.h"
@@ -179,12 +178,7 @@ uint16_t __fastcall GetStatNameString(int32_t nSkillId, int32_t nStatOffset) {
 }
 
 static inline uint16_t GetSkillNameDescription(eD2Skills eSkill) {
-    D2SkillDescTxt* pSkillDescTxt = nullptr;
-    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
-    if (pSkillsTxt) {
-      int nSkillDescId = (int)pSkillsTxt->skilldesc;
-      pSkillDescTxt = nSkillDescId >= 0 && nSkillDescId < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillDescSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkillDesc + nSkillDescId : nullptr;
-    }
+    D2SkillDescTxt* pSkillDescTxt = D2Common::Skills::GetSkillDescription(eSkill);
 
     if (!pSkillDescTxt) {
       return 0x1506;
