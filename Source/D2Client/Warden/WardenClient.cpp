@@ -4898,12 +4898,16 @@ void __thiscall RC4Decrypt(D2RC4StateStrc * pState, uint8_t * pData, uint32_t nL
     }
 }
 
-static uint32_t __stdcall sCheckSignatureMagic(int32_t nTotalLen, int32_t nDataLen, uint8_t * pBuffer, int * pnSigOffset) {
+static inline uint32_t __stdcall sCheckSignatureMagic(uint32_t nTotalLen, uint32_t nDataLen, uint8_t* pBuffer, uint32_t* pnSigOffset) {
     *pnSigOffset = nTotalLen - nDataLen - 4;
     if (nTotalLen >= nDataLen + 4U) {
-      int32_t nMagic;
+      uint32_t nMagic;
       Storm::Source::SMem::SMemCopy(&nMagic, pBuffer + *pnSigOffset, sizeof(nMagic));
-      return (uint32_t)(nMagic == 0x5349474e);
+      if (nMagic != 0x5349474e) {
+        return 0;
+      }
+
+      return 1;
     }
 
     return 0;
@@ -4934,23 +4938,12 @@ static BOOL __stdcall sVerifyModuleSignature(uint32_t nTotalLen, char * szModule
       exit(-1);
     }
 
-    uint32_t nSigOffset = nTotalLen - nKeySize - 4;
-    uint8_t* pSignature;
-    // codegen-chosen: both early failures leave through one return, placed after the tag test
-    if (nTotalLen < nKeySize + 4) {
-      goto fail;
+    uint32_t nSigOffset;
+    if (!sCheckSignatureMagic(nTotalLen, nKeySize, pData, &nSigOffset)) {
+      return FALSE;
     }
 
-    pSignature = pData + nSigOffset;
-    {
-      uint32_t nSigMagic;
-      Storm::Source::SMem::SMemCopy(&nSigMagic, pSignature, sizeof(nSigMagic));
-      if (nSigMagic != 0x5349474e) {
-      fail:
-        return 0;
-      }
-    }
-
+    uint8_t* pSignature = pData + nSigOffset;
     uint8_t* pExpectedHash = (uint8_t*)Storm::Source::SMem::SMemAlloc(nKeySize, ".\\WARDEN\\WardenClient.cpp", 0xab, 0);
     Storm::Source::SMem::SMemFill(pExpectedHash, nKeySize, 0xbb);
     pExpectedHash[nKeySize - 1] = '\v';
@@ -5644,7 +5637,5 @@ void __fastcall FreeModuleLibraries(D2WardenModuleStrc * pModule) {
     pModule->pLibrary = (LPVOID)0x0;
     pModule->nImageSize = 0;
 }
-
-static void * keep_0047f950 = (0 ? (sCheckSignatureMagic(*(uint32_t *)0, *(int32_t *)0, *(uint8_t * *)0, *(int * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Client::Warden
