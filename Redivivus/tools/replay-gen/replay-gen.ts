@@ -165,6 +165,7 @@ for (let i = 0; i < reach.length; i++) {
         if (f.kind !== "array") problems.push(`${where}: first=/limit= need an array of pointers`);
         for (const t of L.limit?.terms ?? []) if ("field" in t && !scalarPath(n, t.field)) problems.push(`${where}: limit field '${t.field}' is not a scalar field of ${n}`);
       }
+      if (L.unreadIf && !scalarPath(n, L.unreadIf.field)) problems.push(`${where}: unread_if field '${L.unreadIf.field}' is not a scalar field of ${n}`);
       if (L.poly) {
         if (!recs.has(L.poly.ifSet)) problems.push(`${where}: poly record ${L.poly.ifSet} has no layout`);
         else need(L.poly.ifSet);
@@ -178,6 +179,7 @@ for (let i = 0; i < reach.length; i++) {
         if (L.of.kind === "unit" && t !== S.unit?.rec) problems.push(`${where}: unit elements of ${t}`);
         need(synth(L.of.kind, t, L.line));
         for (const tt of L.len!.terms) if ("field" in tt && !scalarPath(n, tt.field)) problems.push(`${where}: length field '${tt.field}' is not a scalar field of ${n}`);
+        for (const tt of L.used?.terms ?? []) if (!("field" in tt) || tt.indexed || !scalarPath(n, tt.field)) problems.push(`${where}: used= takes a scalar field of ${n}`);
         continue;
       }
       if (k === "funcptr" && !(L.kind === "func" || SKIP_LABELS.includes(L.kind))) problems.push(`${where}: a code pointer takes func or a skip label`);
@@ -239,7 +241,11 @@ function fnv(s: string): bigint {
 const scalarLabelLine = (l: string) => { const w = l.split(/\s+/); return /^[^.\s]+\.\S+$/.test(w[0]) && SCALAR_LABELS.includes(w[1] as Label["kind"]); };
 // Packet masks (packet ... unwritten) likewise change only the compare of the outgoing packets.
 const packetLine = (l: string) => /^packet\s/.test(l);
-const normSchema = S.text.split("\n").map(l => l.replace(/#.*$/, "").trim()).filter(Boolean).filter(l => !scalarLabelLine(l) && !packetLine(l)).join("\n");
+// So do 'unread' after a pointer's label (written as before, not compared) and used= on an own_array
+// of pointers that are not walked (the slots past it are no state: a reader skips them whatever a
+// log holds there, null or the stale pointer an older recorder wrote).
+const compareOnly = (l: string) => /^[^.\s]+\.\S+\s/.test(l) ? l.replace(/\s+used=\S+/, "").replace(/\s+unread_if=\S+/, "").replace(/\s+unread$/, "") : l;
+const normSchema = S.text.split("\n").map(l => l.replace(/#.*$/, "").trim()).filter(Boolean).filter(l => !scalarLabelLine(l) && !packetLine(l)).map(compareOnly).join("\n");
 
 const rules: { w: When; owner: string; text: string }[] = [];
 const out: string[] = [];
@@ -326,7 +332,7 @@ reach.forEach((n, ri) => {
     const off = f.kind === "base" ? "0" : `RP_OFF(${T}, ${f.name})`;
     const size = f.kind === "base" ? `(uint32_t)sizeof(${cxx(f.target!)})` : `RP_SIZE(${T}, ${f.name}) / ${count}`;
     let kind = "kScalar", label = "Label::None", target = -1, tsize = "0", rule = -1, txt = -1, len = NOLEN;
-    let poly = "-1, 0, 0, 0", first = 0, limit = NOLEN, cap = NOLEN, rowsAt = "0", rowLen = NOLEN;
+    let poly = "-1, 0, 0, 0", first = 0, limit = NOLEN, cap = NOLEN, rowsAt = "0", rowLen = NOLEN, unread = 0, used = NOLEN, unreadIf = "";
     if (f.kind === "base" && (f.off.i686 !== 0 || f.off.x86_64 !== 0)) fail(`${n}: base ${f.target} not at offset 0`);
     if (f.kind === "vfptr") { kind = "kSkip"; label = "Label::Infra"; }
     else if (f.kind === "base" || k === "struct" || k === "union") {
@@ -368,11 +374,18 @@ reach.forEach((n, ri) => {
         if (L.limit) limit = lenCxx(T, L.limit, `${n}.${f.name}`);
         if (L.cap) cap = lenCxx(T, L.cap, `${n}.${f.name}`);
         if (L.rows) { rowsAt = `RP_OFF(${T}, ${L.rows.field})`; rowLen = lenCxx(T, L.rows.len, `${n}.${f.name}`); }
+        if (L.unread) { unread = 1; bump("unread"); }
+        if (L.unreadIf) {
+          unread = 2;
+          bump("unread");
+          unreadIf = `, RP_OFF(${T}, ${L.unreadIf.field}), (uint8_t)RP_SIZE(${T}, ${L.unreadIf.field}), ${L.unreadIf.mask >>> 0}u, ${L.unreadIf.value >>> 0}u`;
+        }
+        if (L.used) used = lenCxx(T, L.used, `${n}.${f.name}`);
       }
     }
     lay.push({ at: probe.length, signed: kind === "kScalar" && label !== "Label::Data" && SIGNED.test(stripCv(f.kind === "array" ? classifyElem(f) : (f.target ?? ""))) });
     probe.push(off, size, tsize);
-    rows.push(`    {"${name}", ${off}, ${size}, ${count}, {${dims.join(", ")}}, ${kind}, ${label}, ${target}, ${tsize}, ${rule}, ${txt}, ${len}, ${poly}, ${first}, ${limit}, ${cap}, ${rowsAt}, ${rowLen}},`);
+    rows.push(`    {"${name}", ${off}, ${size}, ${count}, {${dims.join(", ")}}, ${kind}, ${label}, ${target}, ${tsize}, ${rule}, ${txt}, ${len}, ${poly}, ${first}, ${limit}, ${cap}, ${rowsAt}, ${rowLen}${unread || used !== NOLEN ? `, ${unread}, ${used}${unreadIf}` : ""}},`);
     // A scalar label changes the compare, not what is written: the shape (and the hash a log is
     // read by) names such a field as a plain scalar.
     shape.push(`${n}.${f.name}:${kind}:${label === "Label::Unread" ? "Label::None" : label}:${target}:${count}`);

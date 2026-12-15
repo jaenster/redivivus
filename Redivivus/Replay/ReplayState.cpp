@@ -227,7 +227,7 @@ public:
             if (o.nRecord == kBytesRecord) {
                 continue;
             }
-            for (uint32_t e = 0; e < o.nCount; e++) {
+            for (uint32_t e = 0; e < o.nCount && e < o.nUsed; e++) {
                 std::string sPath;
                 if (O.bPaths) {
                     sPath = o.sPath;
@@ -258,6 +258,10 @@ public:
                 continue;
             }
             for (uint32_t e = 0; e < o.nCount; e++) {
+                if (e >= o.nUsed) {
+                    EncodeNull(o.nRecord, a);
+                    continue;
+                }
                 EncodeRecord(o.nRecord, o.nAddr + (uintptr_t)e * o.nElemSize, a);
             }
         }
@@ -294,10 +298,10 @@ private:
     // elements too: the game allocates arrays of a count that can be 0 (an NPC's empty trade
     // list), and such a pointer is not null.
     // nRowLen, nRowStarts: a window of rows (nCapacity its span).
-    void Add(uintptr_t p, uint16_t nRecord, uint32_t nCount, uint32_t nElemSize, std::string sPath, uint32_t nCapacity = 0,
+    bool Add(uintptr_t p, uint16_t nRecord, uint32_t nCount, uint32_t nElemSize, std::string sPath, uint32_t nCapacity = 0,
         bool bRunsPast = false, uint32_t nRowLen = 0, uintptr_t nRowStarts = 0) {
         if (!p || (!nCount && !bRunsPast) || m_tSnap.aObjects.size() >= O.nMaxObjects) {
-            return;
+            return false;
         }
         const uint32_t nElem = nElemSize ? nElemSize : 1;
         const uint64_t nBytes = (uint64_t)(nCapacity > nCount ? nCapacity : nCount) * nElem;
@@ -308,7 +312,7 @@ private:
             // other lies inside it (Contain).
             const Object & c = m_tSnap.aObjects[it->second];
             if (nBytes <= (uint64_t)c.nCapacity * c.nElemSize) {
-                return;
+                return false;
             }
         }
         const int nIn = it != m_tByAddr.end() ? -1 : Find(p);
@@ -317,7 +321,7 @@ private:
             const uintptr_t nEnd = c.nAddr + (uintptr_t)c.nCapacity * c.nElemSize;
             const uint32_t nReach = nRowLen ? nCapacity : nCount;
             if (!bRunsPast || p + (uintptr_t)nReach * (nElemSize ? nElemSize : 1) <= nEnd) {
-                return;
+                return false;
             }
         }
         Object o;
@@ -332,6 +336,7 @@ private:
         m_nMaxBytes = std::max<uintptr_t>(m_nMaxBytes, (uintptr_t)o.nCapacity * o.nElemSize);
         m_tByAddr[p] = (uint32_t)m_tSnap.aObjects.size();
         m_tSnap.aObjects.push_back(std::move(o));
+        return true;
     }
 
     // Each object's outermost container, by a sweep in address order (larger first at one start).
@@ -507,7 +512,10 @@ private:
                 if (O.bPaths) {
                     sChild = Join(sPath, f, i);
                 }
-                Add(q, nRecord, n, nElem, std::move(sChild), nCap, bArray, nRowLen, nRowStarts);
+                if (Add(q, nRecord, n, nElem, std::move(sChild), nCap, bArray, nRowLen, nRowStarts) && bArray && f.tUsed.nTerms) {
+                    const uint64_t u = EvalLen(S, f.tUsed, nOwner, i);
+                    m_tSnap.aObjects.back().nUsed = u < n ? (uint32_t)u : n;
+                }
             }
             break;
         }
@@ -518,6 +526,34 @@ private:
 
     std::string Join(const std::string & sPath, const FieldDesc & f, uint32_t i) const {
         return sPath + "->" + f.szName + Index(f, i);
+    }
+
+    // An element that is no state (past its array's used= count): zero scalars, null pointers, no
+    // union member.
+    void EncodeNull(uint16_t nRecord, std::vector<uint8_t> & a) {
+        const RecordDesc & R = S.pRecords[nRecord];
+        for (uint32_t i = 0; i < R.nFields; i++) {
+            const FieldDesc & f = R.pFields[i];
+            switch (f.eKind) {
+            case FieldKind::Scalar:
+                a.insert(a.end(), (size_t)f.nElemSize * f.nCount, 0);
+                break;
+            case FieldKind::Struct:
+                for (uint32_t k = 0; k < f.nCount; k++) {
+                    EncodeNull((uint16_t)f.nTarget, a);
+                }
+                break;
+            case FieldKind::Union:
+                a.insert(a.end(), f.nCount, 0xFE);
+                break;
+            case FieldKind::Func:
+            case FieldKind::Pointer:
+                a.insert(a.end(), f.nCount, 0);
+                break;
+            case FieldKind::Skip:
+                break;
+            }
+        }
     }
 
     void EncodeRecord(uint16_t nRecord, uintptr_t p, std::vector<uint8_t> & a) {
@@ -789,6 +825,14 @@ public:
             return true;
         }
         for (uint32_t e = 0; e < nCount && bOk; e++) {
+            if (e >= tLive.nUsed) {
+                // No state (ReplayState.h): stepped over in both writings.
+                const RecordDesc & R = S.pRecords[nRecord];
+                for (uint32_t j = 0; j < R.nFields && bOk; j++) {
+                    bOk = Step(R.pFields[j], m_pRec, m_nRecAt, m_nRecEnd) && Step(R.pFields[j], m_pLive, m_nLiveAt, m_nLiveEnd);
+                }
+                continue;
+            }
             const std::string sElem = nCount > 1 ? sPath + "[" + std::to_string(e) + "]" : sPath;
             bOk = Record(nRecord, nAddr + (uintptr_t)e * nElemSize, sElem);
         }
@@ -962,7 +1006,13 @@ private:
                     continue;
                 }
                 if (na != nb || memcmp(a, b, na) != 0) {
-                    Shape(sField + Index(f, i), FormatRef(S, a), FormatRef(S, b));
+                    if (f.bUnread == 1 ||
+                        (f.bUnread == 2 && (ReadUnsigned(nOwner + f.nUnreadIfOffset, f.nUnreadIfSize) & f.nUnreadIfMask) == f.nUnreadIfValue)) {
+                        // A pointer 1.14d never reads (ReplaySchema.h): counted, never a mismatch.
+                        m_tR.nUnread++;
+                    } else {
+                        Shape(sField + Index(f, i), FormatRef(S, a), FormatRef(S, b));
+                    }
                 }
                 m_nRecAt += na;
                 m_nLiveAt += nb;

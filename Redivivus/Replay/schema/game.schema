@@ -51,6 +51,14 @@
 #                        still show it, but left out of the compare. Only for a field proven unread
 #                        in 1.14d's asm; the evidence after '#' names the proof. Not part of the
 #                        schema hash: it changes the compare, not what a log holds.
+#   <Record>.<field> <label> unread
+#                        the same for a pointer that is written and not walked (ref, unit, txt,
+#                        asset, func): written as its label says, never followed, a differing one
+#                        counted and not compared. Not part of the schema hash either.
+#   <Record>.<field> <label> unread_if=<field>&<mask> | unread_if=<field>=<value>
+#                        the same, only in a record whose scalar <field> (the live one) has the
+#                        mask's bits set, or equals the value: a pool slot that is free, whose
+#                        pointers keep what they held when it was in use.
 #
 #   packet <opcode> unwritten <offsets> | after_nul=<first>-<last>
 #                        bytes of an outgoing (server-to-client) packet 1.14d never writes before it
@@ -75,6 +83,11 @@
 #                        of the record). Walked, written and compared row by row; a window that
 #                        lies in no walked object (a DS1 layer) is memory others write too, checked
 #                        for outside writes before each frame (ReplaySession.h)
+#     used=<field>       of an own_array of pointers that are not walked (of ref, of unit, ...): only
+#                        the first <field> elements hold state, the slots past it keep whatever a
+#                        removal left there (1.14d reads only below the count). Those are written as
+#                        null and not compared. Not part of the schema hash: a reader skips them
+#                        whatever a log holds there.
 #     first=<n> limit=<len>
 #                        of an array of pointers, only elements first..limit-1 are pointers
 #     poly=<field>&<mask>:<Record>

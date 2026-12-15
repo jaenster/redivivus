@@ -100,6 +100,19 @@ struct FieldDesc {
     // the window row by row, and nothing between its rows (those cells are other rooms').
     uint32_t nRowsAt;
     LenDesc tRowLen;
+    // A pointer (not walked) 1.14d never reads: written as its label says, never followed, and a
+    // differing one is counted in CompareResult::nUnread rather than compared (the schema's
+    // `<label> unread`). Scalars say this with Label::Unread. 2: only in a record whose scalar at
+    // nUnreadIfOffset (nUnreadIfSize bytes, the live one), masked by nUnreadIfMask, equals
+    // nUnreadIfValue (the schema's `unread_if=`: a pool slot that is free).
+    uint8_t bUnread;
+    // OwnArray of pointers (not walked): only the first tUsed elements hold state; the slots past
+    // it keep what removals left there. Those are written as null and not compared. Unset: all.
+    LenDesc tUsed;
+    uint32_t nUnreadIfOffset;
+    uint8_t nUnreadIfSize;
+    uint32_t nUnreadIfMask;
+    uint32_t nUnreadIfValue;
 };
 
 struct UnionCase {
