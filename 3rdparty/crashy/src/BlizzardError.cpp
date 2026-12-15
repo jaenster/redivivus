@@ -5,8 +5,6 @@
 
 #if defined(_WIN32)
 
-static char gszSystemGlobalString[1024] = {}; D2_STATIC_GUARD(gszSystemGlobalString, "gszSystemGlobalString");
-
 namespace crashy {
 
 // JMP thunk

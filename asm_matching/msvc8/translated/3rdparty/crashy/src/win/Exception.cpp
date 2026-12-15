@@ -3,10 +3,6 @@
 
 #include "3rdparty/crashy/src/win/WinUtils.h"
 
-pfnFogExceptionFilter gpCurrentExceptionFilter = (pfnFogExceptionFilter)0; D2_GLOBAL_GUARD(gpCurrentExceptionFilter, "gpCurrentExceptionFilter");
-
-void * gpCurrentExceptionContext = 0; D2_GLOBAL_GUARD(gpCurrentExceptionContext, "gpCurrentExceptionContext");
-
 #if defined(_WIN32)
 namespace crashy {
 
@@ -155,9 +151,6 @@ void __fastcall RaiseException(uint32_t dwThreadId, HANDLE hThread) {
 namespace crashy {
 
 void __fastcall SetExceptionHandler(pfnFogExceptionFilter pfnFilter, void * pContext, uint32_t nUnused) {
-    // Static local variables (originally global data)
-    static LPTOP_LEVEL_EXCEPTION_FILTER gpPreviousExceptionFilter = nullptr; D2_STATIC_GUARD(gpPreviousExceptionFilter, "Fog::File::SetExceptionHandler::gpPreviousExceptionFilter");
-
     gpCurrentExceptionFilter = pfnFilter;
     gpCurrentExceptionContext = pContext;
     if (!pfnFilter) {

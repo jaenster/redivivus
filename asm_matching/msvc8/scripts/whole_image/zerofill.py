@@ -274,7 +274,7 @@ def aggregate(files, link, planned):
     log = []
     early = bytearray(BSS_START - EARLY)
     handle = None
-    # DebugHelp's three unread string pointers and the process handle are
+    # The three unread string pointers and the process handle are
     # the only nonzero crashy storage. They follow the type descriptor.
     stored = (
         "?gszInternalCheckHost@@3PBDB",
@@ -283,7 +283,7 @@ def aggregate(files, link, planned):
         "?ghCurrentProcessHandle@@3PAXA",
     )
     for _, tu, b, _ in files:
-        if tu != "crashy/CrashStorage":
+        if tu != "3rdparty/crashy/src/win/CrashStorage":
             continue
         found = {b.name(at): (at, v) for at, v, s, _, cl, _ in b.symbols() if s > 0 and cl == 2}
         if [found[n][1] for n in stored if n in found] != [0, 4, 8, 12]:
@@ -460,7 +460,6 @@ def place(link):
             item.size = extent[0]
     predictions(link, [p for _, _, _, pieces in files for p in pieces])
     paths = crt_storage(link, files)
-    files.extend(crash_storage(link))
     allparts = [p for _, _, _, parts in files for p in parts if not redundant_resource(p)]
     # D2Common.h declares the four room counters as the last 16 bytes
     # of D2DataTableTxtStrc. Activate.cpp gives them separate names.
@@ -593,99 +592,3 @@ def save_archive(link, paths):
     # With the definition of __outputformat in storage.obj the archive
     # member would no longer be selected. It also owns two CRT functions.
     link.args.append("/INCLUDE:__get_output_format")
-
-
-def crash_storage(link):
-    """Split zero-initialized definitions out of the crashy IL inputs.
-
-    Recompile the original declarations as ordinary x86 data and keep
-    declarations of the same types in the temporary /GL sources. Two
-    function-local statics with constant initialization become file-scope
-    data. Never copy a value or code from either image.
-    """
-    from build import CACHE, run
-
-    out = link.out / "data"
-    out.mkdir(exist_ok=True)
-    vc = Path(os.environ["VC8_NATIVE_CL"])
-    declarations = []
-    paths = ["inspectorreport", "BlizzardError", "win/DebugHelp", "win/Module", "win/Exception"]
-    for stem in paths:
-        tu = "3rdparty/crashy/src/" + stem
-        i, f = next((i, f) for i, f in link.objects if f.as_posix().endswith(tu + ".il.obj"))
-        path = CACHE / "src" / (tu + ".cpp") if CACHE in f.parents else f.with_suffix("").with_suffix(".cpp")
-        text = path.read_bytes().decode("latin1")
-        extern = []
-
-        def declare(match):
-            declaration = match[1].strip().removeprefix("static ")
-            var = declaration.split("=")[0].strip()
-            declarations.append(declaration + ";")
-            extern.append("extern " + var + ";")
-            return ""
-
-        text = re.sub(
-            r"^([^;\r\n{}]+?(?:= \{0\})?); D2_(?:STATIC|GLOBAL)_GUARD(?:_BSS)?\([^\r\n]+",
-            declare,
-            text,
-            flags=re.M,
-        )
-        if not extern:
-            raise ValueError(tu)
-        at = text.index("\n", text.index('#include "3rdparty/crashy/src/win/WinUtils.h"')) + 1
-        text = text[:at] + "\n".join(extern) + "\n" + text[at:]
-        cpp = out / (Path(stem).name + ".cpp")
-        cpp.write_bytes(text.encode("latin1"))
-        obj = cpp.with_suffix(".il.obj")
-        opts = (CACHE / "obj" / (tu + ".flags")).read_text().split()
-        run([vc, "@" + str(CACHE / "cl.rsp"), *opts, "/Fo" + str(obj), cpp], cpp.with_suffix(".log"), cwd=out)
-        link.args[i] = str(obj)
-    if len(declarations) != 37:
-        raise ValueError("Review crashy zero-initialized declarations")
-    cpp = out / "CrashStorage.cpp"
-    cpp.write_text(
-        '#include "3rdparty/crashy/src/win/WinUtils.h"\n' + "\n".join(declarations) + "\n", encoding="latin1"
-    )
-    if "/GL" not in opts:
-        raise ValueError("Expected crashy IL flags")
-    opts = [k for k in opts if k != "/GL"] + ["/GL-"]
-    byname = {}
-    with (compare.ROOT / "evidence/dataextent.tsv").open(encoding="utf-8-sig") as stream:
-        for r in csv.reader(stream, delimiter="\t"):
-            if not r or not re.fullmatch("[0-9a-fA-F]{8}", r[0]):
-                continue
-            va = int(r[0], 16)
-            if 0x98A280 <= va < 0x993B20 and r[9] == "data":
-                byname[r[3]] = va
-    byname.update(gMiniDumpCritSect=0x98A6C4, gDbgHelpCritSect=0x98A6F0, dwDebugThreadId=0x992B0C)
-    for i, path in [
-        (len(link.args), cpp),
-        (
-            next(i for i, f in link.objects if f.as_posix().endswith("Source/globals/crashy.il.obj")),
-            CACHE / "src/Source/globals/crashy.cpp",
-        ),
-    ]:
-        obj = out / (path.stem + ".obj")
-        run(
-            [vc, "@" + str(CACHE / "cl.rsp"), *opts, "/Fo" + str(obj), path], obj.with_suffix(".log"), cwd=out
-        )
-        if i == len(link.args):
-            link.args.append(str(obj))
-        else:
-            link.args[i] = str(obj)
-        b = coff.Object(obj.read_bytes())
-        tu = "crashy/" + path.stem
-        names = {}
-        for s, h in enumerate(b.headers, 1):
-            if b.data[h : h + 8].rstrip(bytes(1)) == b".bss" and b.uint(h + 16):
-                struct.pack_into("<8s", b.data, h, b".bss$G")
-                for at, v, j, _, cl, aux in b.symbols():
-                    if j != s or aux:
-                        continue
-                    symbol = b.name(at)
-                    bare = symbol[1:].split("@")[0]
-                    names[tu, symbol] = byname[bare]
-        pieces = list(places(tu, b, {}, names, {}))
-        for piece in pieces:
-            piece.fixed = True
-        yield i, tu, b, pieces

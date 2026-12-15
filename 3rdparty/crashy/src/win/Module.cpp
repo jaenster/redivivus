@@ -3,8 +3,6 @@
 
 #include "3rdparty/crashy/src/win/WinUtils.h"
 
-HMODULE gaEnumProcessModuleHandles[1024] = {}; D2_GLOBAL_GUARD(gaEnumProcessModuleHandles, "gaEnumProcessModuleHandles");
-
 namespace crashy {
 
 uint8_t ExtractDebugInfo(CV_INFO_PDB20 * pDebugRecord, D2FogDebugModuleEntryStrc * pModuleInfo);

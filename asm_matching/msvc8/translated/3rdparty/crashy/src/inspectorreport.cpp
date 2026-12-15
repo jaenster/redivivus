@@ -3,8 +3,6 @@
 
 #include "3rdparty/crashy/src/win/WinUtils.h"
 
-char gszCrashLogTempDir[1024] = {0}; D2_GLOBAL_GUARD(gszCrashLogTempDir, "gszCrashLogTempDir");
-
 // crashy's own report file and process calls: the modern builds take them from 3rdparty/modernstubs.
 
 #if defined(_WIN32)

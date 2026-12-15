@@ -790,7 +790,7 @@ def place(link):
     pos = keys.index(after) + 1
     keys[pos:pos] = extra
     link.order.extend(dict.fromkeys(keys))
-    constants.order_il(link, active)
+    constants.order_reporter(link)
     with (link.out / "parts.tsv").open("w", encoding="utf-8", newline="") as f:
         writer = csv.writer(f, delimiter="\t", lineterminator="\n")
         writer.writerow(["target", "span", "order_key", "source_symbol"])

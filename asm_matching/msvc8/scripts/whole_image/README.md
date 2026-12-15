@@ -822,9 +822,12 @@ entries beyond the base encoded in the instruction.
 [zerofill.py](zerofill.py) groups actual zero-initialized storage. Each
 array or structure owns its fields. The inventory image offsets at
 007220b0 are ten signed coordinate pairs in one initialized object.
-The script requires distinct storage addresses. It compiles crashy data
-declarations separately from their temporary IL users. It checks the map
-and the seven zero-initialized symbols with read-only addresses.
+The script requires distinct storage addresses. The crash reporter's
+[process state](../../../../3rdparty/crashy/src/win/CrashStorage.cpp)
+and [thread ID](../../../../Source/globals/crashy.cpp) use ordinary
+objects, so their storage goes through the same placement pass as the
+game's. The script checks the map and the seven zero-initialized
+symbols with read-only addresses.
 The planner rejects any retained group without a valid, non-overlapping
 address. `layout/placements.tsv` lists the retained groups.
 `layout/unused-storage.tsv` lists discarded compiler anchors and

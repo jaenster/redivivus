@@ -300,13 +300,14 @@ def extend(link, parts, active):
     return last.name.removeprefix("_"), [n.removeprefix("_") for n in plan]
 
 
-def order_il(link, active):
-    """Use the startup probe to order literals emitted only at link time.
+def order_reporter(link):
+    """Place the crash reporter literals using the startup probe.
 
     For an ambiguous literal, accept a position only when the reference
-    actually has the complete matching string there. Two shared constants
-    are selected from the crashy IL instead of their earlier COMDAT copies.
+    actually has the complete matching string there.
     """
+    from debug_directory import reporter_constants
+
     ref, _ = compare.reference()
     raw = (link.base / "Game.exe").read_bytes()
     votes = defaultdict(Counter)
@@ -317,10 +318,9 @@ def order_il(link, active):
                     row["references"]
                 )
     placements = {}
-    for name, va, src in re.findall(r"^ 0002:\w+ +(\S+) +(\w+) +([^\r\n]+)", link.map, re.M):
-        if ".il.obj" not in src or not name.startswith("??_C@"):
+    for name, origin, _ in reporter_constants(link):
+        if not name.startswith("??_C@"):
             continue
-        origin = int(va, 16)
         start = origin - 0x400000
         wide = 2 if name.startswith("??_C@_1") else 1
         stop = start
@@ -341,7 +341,7 @@ def order_il(link, active):
             choices = [hit + 0x400000]
         placements[choices[0]] = name
     if len(placements) != 105:
-        raise ValueError("Check the LTCG literal pool")
+        raise ValueError("Check the crash reporter literal pool")
 
     # Compiler constants interleaved with the later crashy string pool.
     gaps = {

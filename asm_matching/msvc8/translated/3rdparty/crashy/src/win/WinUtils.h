@@ -426,6 +426,45 @@ bool GetThreadContext(uint32_t dwThreadId, LPCONTEXT pContext);
 } // namespace crashy
 #endif
 
+// Process state owned by win/CrashStorage.cpp.
+extern pfnSymGetModuleInfo64 pSymGetModuleInfo64;
+extern pfnSymGetSymFromAddr64 pSymGetSymFromAddr64;
+extern uint8_t bDebugSymbolsInitialized;
+extern pfnSymGetLineFromAddr64 pSymGetLineFromAddr64;
+#if defined(_WIN32)
+extern HANDLE ghCurrentProcessHandle;
+
+namespace crashy {
+extern char gszSystemGlobalString[1024];
+extern LPTOP_LEVEL_EXCEPTION_FILTER gpPreviousExceptionFilter;
+} // namespace crashy
+#endif
+
+namespace crashy { namespace NDebugHelp {
+extern pfnSymSetSearchPath pSymSetSearchPath;
+extern pfnSymUnloadModule64 pSymUnloadModule64;
+extern pfnSymFunctionTableAccess64 pSymFunctionTableAccess64;
+extern pfnSymGetModuleBase64 pSymGetModuleBase64;
+extern pfnStackWalk64 pStackWalk64;
+extern pfnEnumerateLoadedModules64 pEnumerateLoadedModules64;
+extern pfnSymInitialize pSymInitializeApi;
+extern pfnSymGetOptions pSymGetOptionsApi;
+extern uint8_t bEnableCrashDumps;
+extern pfnSymSetOptions pSymSetOptionsApi;
+extern pfnSymCleanup pSymCleanupApi;
+extern HANDLE hCrashDumpCompleteEvent;
+extern HANDLE hCrashDumpRequestEvent;
+extern _RTL_CRITICAL_SECTION gMiniDumpCritSect;
+extern pfnSymLoadModule64 pSymLoadModule64;
+extern pfnMiniDumpWriteDump pMiniDumpWriteDumpApi;
+extern pfnSymFindFileInPath pSymFindFileInPath;
+extern HANDLE hDebugThread;
+extern DWORD dwDebugThreadId;
+#if defined(_WIN32)
+extern pfnSymEnumerateModules64 pSymEnumerateModules64;
+#endif
+}} // namespace crashy::NDebugHelp
+
 // The module walk.
 #ifndef RECON_FPTD_pfnEnumProcessModules
 #define RECON_FPTD_pfnEnumProcessModules

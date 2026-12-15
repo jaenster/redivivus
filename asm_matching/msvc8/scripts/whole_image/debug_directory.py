@@ -102,19 +102,30 @@ def check_pdb(out, image, info):
         raise ValueError("CodeView does not identify a fresh local PDB")
 
 
-def ordinary(link, sources):
-    """Read the /GL- counterparts of the LTCG constants from this same build."""
+def reporter_objects(link):
     for (i, _), tu in zip(link.objects, link.modules):
-        path = Path(link.args[i])
+        if tu.startswith("3rdparty/crashy/src/"):
+            yield tu, Path(link.args[i])
+
+
+def reporter_constants(link):
+    """Read the strings and vftable from the units of the crash reporter."""
+    owners = {path.name for _, path in reporter_objects(link)}
+    entries = re.findall(r"^ 0002:\w+ +(\?\?_[C7]\S+) +(\w+) +(\S+)\s*$", link.map, re.M)
+    for name, va, source in entries:
+        if source in owners:
+            yield name, int(va, 16), source
+
+
+def ordinary(link, sources):
+    """Use an ordinary object directly or compile its /GL- counterpart."""
+    for tu, path in reporter_objects(link):
         if path.name not in sources:
             continue
-        if not tu.startswith("3rdparty/crashy/src/") or not path.name.endswith(".il.obj"):
-            raise ValueError(f"Unexpected LTCG source {tu}")
-        src = (
-            CACHE / "src" / (tu + ".cpp")
-            if CACHE in path.parents
-            else path.with_suffix("").with_suffix(".cpp")
-        )
+        if not path.name.endswith(".il.obj"):
+            yield coff.Object(path.read_bytes())
+            continue
+        src = CACHE / "src" / (tu + ".cpp")
         obj = link.out / "literals" / (tu + ".obj")
         obj.parent.mkdir(parents=True, exist_ok=True)
         opts = (CACHE / "obj" / (tu + ".flags")).read_text().split()
@@ -138,16 +149,14 @@ def ordinary(link, sources):
     # The IL empty string is also used in ErrorManager's language table.
     i = next(i for i, _, tu in link.units if tu == "Source/Fog/Src/ErrorManager")
     yield coff.Object(Path(link.args[i]).read_bytes())
-    # DebugHelp's "MiniDump" is defined with its pointer in the crash storage object.
-    yield coff.Object(Path(next(a for a in link.args if str(a).endswith("CrashStorage.obj"))).read_bytes())
 
 
 def inputs(link):
-    """Share the ordinary VC8 objects between the inline and literal passes."""
-    pairs = re.findall(r"^ 0002:\w+ +(\?\?_[C7]\S+) +\w+ +(\S+\.il\.obj)\s*$", link.map, re.M)
+    """Share ordinary VC8 objects between the inline and literal passes."""
+    pairs = [(name, src) for name, _, src in reporter_constants(link)]
     names = {name for name, _ in pairs}
     if len(names) != 107 or not {REPORT, EMPTY} <= names:
-        raise ValueError("Review LTCG read-only data")
+        raise ValueError("Review crash reporter read-only data")
     return names, list(ordinary(link, {p for _, p in pairs}))
 
 
