@@ -37,8 +37,8 @@ static_assert(sizeof(D2D3DDeviceSlotStrc) == 0x3c0 && offsetof(D2D3DDeviceSlotSt
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
 #if defined(_WIN32)
-// Library code, not the program's own: out-of-line ATL members that 1.14d links into this
-// object although nothing calls them (the registry write below expands what it uses).
+// The VC8 ATL pieces used by the video registry writer. Keep this subset local so
+// Windows builds without the ATL headers use the same key operations.
 
 // ATL's check that _ATL_MIXED is set alike in every object.
 namespace Define_the_symbol__ATL_MIXED {
@@ -50,7 +50,6 @@ __declspec(selectany) Thank_you clash = Thank_you();
 } // namespace Define_the_symbol__ATL_MIXED
 
 namespace ATL {
-// The registry key wrapper.
 class CRegKey {
 public:
     HKEY m_hKey;
@@ -58,15 +57,15 @@ public:
     CRegKey();
     operator HKEY() const;
     LONG Close();
-    LONG Create(HKEY hKeyParent, LPCSTR lpszKeyName, LPSTR lpszClass, DWORD dwOptions, REGSAM samDesired, LPSECURITY_ATTRIBUTES lpSecAttr, LPDWORD lpdwDisposition);
+    LONG Create(HKEY hKeyParent, LPCSTR lpszKeyName, LPSTR lpszClass, DWORD dwOptions, REGSAM samDesired, LPSECURITY_ATTRIBUTES lpSecAttr = NULL, LPDWORD lpdwDisposition = NULL);
     LONG SetDWORDValue(LPCSTR pszValueName, DWORD dwValue);
-    LONG SetStringValue(LPCSTR pszValueName, LPCSTR pszValue, DWORD dwType);
+    LONG SetStringValue(LPCSTR pszValueName, LPCSTR pszValue, DWORD dwType = REG_SZ);
 };
 
-CRegKey::CRegKey() : m_hKey(NULL) {
+inline CRegKey::CRegKey() : m_hKey(NULL) {
 }
 
-CRegKey::operator HKEY() const {
+inline CRegKey::operator HKEY() const {
     return m_hKey;
 }
 
@@ -79,7 +78,7 @@ inline LONG CRegKey::Close() {
     return lRes;
 }
 
-LONG CRegKey::Create(HKEY hKeyParent, LPCSTR lpszKeyName, LPSTR lpszClass, DWORD dwOptions, REGSAM samDesired, LPSECURITY_ATTRIBUTES lpSecAttr, LPDWORD lpdwDisposition) {
+inline LONG CRegKey::Create(HKEY hKeyParent, LPCSTR lpszKeyName, LPSTR lpszClass, DWORD dwOptions, REGSAM samDesired, LPSECURITY_ATTRIBUTES lpSecAttr, LPDWORD lpdwDisposition) {
     DWORD dwDisposition;
     HKEY hKey = NULL;
     LONG lRes = RegCreateKeyExA(hKeyParent, lpszKeyName, 0, lpszClass, dwOptions, samDesired, lpSecAttr, &hKey, &dwDisposition);
@@ -93,11 +92,11 @@ LONG CRegKey::Create(HKEY hKeyParent, LPCSTR lpszKeyName, LPSTR lpszClass, DWORD
     return lRes;
 }
 
-LONG CRegKey::SetDWORDValue(LPCSTR pszValueName, DWORD dwValue) {
+inline LONG CRegKey::SetDWORDValue(LPCSTR pszValueName, DWORD dwValue) {
     return RegSetValueExA(m_hKey, pszValueName, 0, REG_DWORD, (const BYTE*)&dwValue, sizeof(DWORD));
 }
 
-LONG CRegKey::SetStringValue(LPCSTR pszValueName, LPCSTR pszValue, DWORD dwType) {
+inline LONG CRegKey::SetStringValue(LPCSTR pszValueName, LPCSTR pszValue, DWORD dwType) {
     if (pszValue == NULL) {
       AtlThrow(E_FAIL);
     }
@@ -554,35 +553,19 @@ void __fastcall SaveDeviceConfigToRegistry(uint32_t nRenderMode, int nDeviceInde
     char szGuidKey[260];
     char szDeviceNameKey[260];
     char szFlagsKey[260];
-    DWORD dwDisposition;
     sprintf(szDeviceNameKey, "DeviceName");
     sprintf(szFlagsKey, "dwFlags");
     sprintf(szGuidKey, "GUID");
-    HKEY hCreatedKey = (HKEY)0x0;
-    LSTATUS nRegResult = RegCreateKeyExA(HKEY_CURRENT_USER, "SOFTWARE\\Blizzard Entertainment\\Diablo II\\VideoConfig", 0, (LPSTR)0x0, 0, 0x20006, (LPSECURITY_ATTRIBUTES)0x0, &hCreatedKey, &dwDisposition);
-    if (nRegResult) {
+    ATL::CRegKey key;
+    if (key.Create(HKEY_CURRENT_USER, "SOFTWARE\\Blizzard Entertainment\\Diablo II\\VideoConfig", NULL, REG_OPTION_NON_VOLATILE, KEY_WRITE) != ERROR_SUCCESS) {
       return;
     }
 
-    HKEY hKey = hCreatedKey;
-    uint32_t dwRegValue = nRenderMode;
-    /* BYTE * lpData for RegSetValueExA */ /* DWORD dwType for RegSetValueExA */ /* DWORD Reserved for RegSetValueExA */ /* LPCSTR lpValueName for RegSetValueExA */ /* HKEY hKey for RegSetValueExA */ RegSetValueExA(hCreatedKey, "Render", 0, 4, (uint8_t*)&dwRegValue, 4);
-    char* lpData = gdwD3DDeviceFlags[nDeviceIndex].szName;
-    if (!lpData) {
-      AtlThrow(0x80004005);
-    }
-
-    int nNameLen = lstrlenA(lpData);
-    nNameLen += 1;
-    /* DWORD cbData for RegSetValueExA */ /* BYTE * lpData for RegSetValueExA */ /* DWORD dwType for RegSetValueExA */ /* DWORD Reserved for RegSetValueExA */ /* LPCSTR lpValueName for RegSetValueExA */ /* HKEY hKey for RegSetValueExA */ RegSetValueExA(hKey, szDeviceNameKey, 0, 1, (uint8_t*)lpData, nNameLen);
-    dwRegValue = gdwD3DDeviceFlags[nDeviceIndex].dwFlags;
-    /* DWORD cbData for RegSetValueExA */ /* BYTE * lpData for RegSetValueExA */ /* DWORD dwType for RegSetValueExA */ /* DWORD Reserved for RegSetValueExA */ /* LPCSTR lpValueName for RegSetValueExA */ /* HKEY hKey for RegSetValueExA */ RegSetValueExA(hKey, szFlagsKey, 0, 4, (uint8_t*)&dwRegValue, 4);
-    /* DWORD cbData for RegSetValueExA */ /* BYTE * lpData for RegSetValueExA */ /* DWORD dwType for RegSetValueExA */ /* DWORD Reserved for RegSetValueExA */ /* LPCSTR lpValueName for RegSetValueExA */ /* HKEY hKey for RegSetValueExA */ RegSetValueExA(hKey, szGuidKey, 0, 3, (uint8_t*)&gdwD3DDeviceFlags[nDeviceIndex].guid, 0x10);
-    if (!hKey) {
-      return;
-    }
-
-    /* HKEY hKey for RegCloseKey */ RegCloseKey(hKey);
+    key.SetDWORDValue("Render", nRenderMode);
+    key.SetStringValue(szDeviceNameKey, gdwD3DDeviceFlags[nDeviceIndex].szName);
+    key.SetDWORDValue(szFlagsKey, gdwD3DDeviceFlags[nDeviceIndex].dwFlags);
+    RegSetValueExA(key, szGuidKey, 0, REG_BINARY, (const BYTE*)&gdwD3DDeviceFlags[nDeviceIndex].guid, sizeof(GUID));
+    key.Close();
 }
 
 void __stdcall AllocTextureCaches() {
