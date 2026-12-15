@@ -120,7 +120,7 @@ template<> ::StringEntryNode * TSExplicitList<StringEntryNode, -572662307>::Next
 }
 
 // 1.14d mac: 00198f16 TSHashTable<StringEntryNode, HASHKEY_STRI>::Unlink
-template<> __declspec(noinline) inline void TSHashTable<StringEntryNode, HASHKEY_STRI>::Unlink(::StringEntryNode * pNode) {
+template<> void TSHashTable<StringEntryNode, HASHKEY_STRI>::Unlink(::StringEntryNode * pNode) {
     if (pNode->m_linktoslot.m_next) {
       TSLink<::StringEntryNode>* pLink = &pNode->m_linktoslot;
       TSLink<::StringEntryNode>* pPrevLink = pLink->m_prevlink;
