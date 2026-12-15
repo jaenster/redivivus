@@ -927,23 +927,13 @@ void __stdcall ParseDataAndPutIntoStructure(D2BinFieldExcelStrc * pBinFieldExcel
             *(uint16_t*)pDst = 0;
             break;
           case FIELDTYPE_CHAR:
-            *pDst = 0;
-            break;
           case FIELDTYPE_BOOL:
-            *pDst = 0;
-            break;
           case FIELDTYPE_BYTE:
-            *pDst = 0;
-            break;
           case FIELDTYPE_ASCII2:
             *pDst = 0;
             break;
           case FIELDTYPE_UINT:
-            *(uint32_t*)pDst = 0;
-            break;
           case FIELDTYPE_RAW4:
-            *(uint32_t*)pDst = 0;
-            break;
           case FIELDTYPE_CODE4:
             *(uint32_t*)pDst = 0;
             break;
@@ -960,12 +950,14 @@ void __stdcall ParseDataAndPutIntoStructure(D2BinFieldExcelStrc * pBinFieldExcel
             *(uint16_t*)pDst = 0;
             break;
           case FIELDTYPE_CODE_SHORT:
+          case FIELDTYPE_NAME_SHORT:
             *(uint16_t*)pDst = 0xffff;
             break;
           case FIELDTYPE_NAME_I:
             *pDst = 0;
             break;
           case FIELDTYPE_NAME_I_WORD:
+          case FIELDTYPE_KEY_WORD:
             *(uint16_t*)pDst = 0;
             break;
           case FIELDTYPE_NAME_I_INT:
@@ -974,14 +966,8 @@ void __stdcall ParseDataAndPutIntoStructure(D2BinFieldExcelStrc * pBinFieldExcel
           case FIELDTYPE_NAME_INT:
             *(uint32_t*)pDst = 0xffffffff;
             break;
-          case FIELDTYPE_NAME_SHORT:
-            *(uint16_t*)pDst = 0xffff;
-            break;
           case FIELDTYPE_NAME_CHAR:
             *pDst = -1;
-            break;
-          case FIELDTYPE_KEY_WORD:
-            *(uint16_t*)pDst = 0;
             break;
           case FIELDTYPE_LINKER_BIT:
           case FIELDTYPE_LINKER_UNK:
