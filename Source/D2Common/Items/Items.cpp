@@ -318,9 +318,8 @@ uint16_t __stdcall GetMagicSuffix(D2UnitStrc * pUnit, int nIndex) {
     return 0;
 }
 
-// GetMagicSuffix as GetSpellIcon, GetItemColor, SerializeComplexItem and the affix loops of
-// CalcRequiredLevel expand it in place.
-static D2_FORCEINLINE uint16_t GetMagicSuffixInline(D2UnitStrc * pUnit, int nIndex) {
+// GetMagicSuffix as GetSpellIcon and GetItemColor expand it.
+static inline uint16_t GetMagicSuffixInline(D2UnitStrc * pUnit, int nIndex) {
     if (pUnit && UnitGetType(pUnit) == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
       return pUnit->pUnitData.pUnitDataItem->wMagicSuffix[nIndex];
     }
