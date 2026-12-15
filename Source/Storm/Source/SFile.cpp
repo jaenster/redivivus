@@ -1675,9 +1675,11 @@ int __fastcall CheckArchiveDontCloseHandle2(intptr_t pArchive) {
 // @sourcefile .\SOURCE\SFILE.CPP
 // @blizzard InternalReadAligned (SFILE.CPP)
 uint32_t __stdcall InternalReadAligned(D2MPQFileStrc * pMPQFile, uint32_t nFileOffset, uint32_t * pDstBuf, uint32_t nReadLen) {
-    D2_CHECKS_BEGIN;
-    D2_CHECK(!((pMPQFile->pArchive->nSectorSize - 1) & nFileOffset));
-    D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
+    int nArgsValid = -1;
+    STORM_CHECK(nArgsValid, !((pMPQFile->pArchive->nSectorSize - 1) & nFileOffset));
+    if (!SErr::CheckParameters(nArgsValid)) {
+      return 0;
+    }
 
     if (!nReadLen) {
       return 0;
