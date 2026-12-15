@@ -27,7 +27,6 @@
 #include "Source/D2Common/DataTbls/DataTbls.inline.h"
 #include "Source/D2Common/DataTbls/MonsterTbls.inline.h"
 #include "Source/D2Common/Units/Units.inline.h"
-#include "Source/D2Common/Skills/Skills.inline.h"
 #include "Source/D2Headers/D2MinMax.h"
 #include "Source/D2Headers/D2UnitAccess.h"
 
@@ -222,7 +221,7 @@ BOOL __fastcall SrvDoFuncFindPotion(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2
 // Applies a War Cry aura buff to pUnit from pCaster. Computes duration via auralencalc, allocates or reuses the aura stat list keyed on aurastate, sets its expiry frame and expire callback (DefaultExpireFunction), attaches it to pUnit, toggles state GFX, schedules a game event (0xC) for expiry, populates aura stats via D2SetAurastatsFromSkills, and refreshes passives/pets.
 // 1.14d mac: 0024f240
 int __fastcall ApplyWarCryBuff(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pCaster, eD2Skills eSkill, int32_t nSkillLevel) {
-    D2SkillsTxt* pSkillsTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
+    D2SkillsTxt* pSkillsTxt = D2Common::Skills::GetLine(eSkill);
     if (!pSkillsTxt) {
       return 0;
     }
@@ -909,7 +908,7 @@ static int32_t __stdcall sCreatePlagueJavelinClouds(::SGAMEDATA * pGame, D2Skill
     return nCloudCount;
 }
 
-using ::D2Common::Skills::TXT_Skills_GetLineInline;
+using ::D2Common::Skills::GetLine;
 
 // Cleans up a transport/charge-type skill on the caster: clears skill flags, removes the uninterruptable state, broadcasts packet 0xA5 (skill end), removes the temporary collision footprint at (nCollideX, nCollideY), and resets the dynamic path's collision type and pattern to the normal player/monster defaults. Also removes and frees any aura stat-list associated with the skill's aurastate.
 // 1.14d mac: 00250b0a
@@ -931,7 +930,7 @@ BOOL __fastcall DeactivateAndRestoreCollision(::SGAMEDATA * pGameStrc, D2UnitStr
 
     D2Common::PATH::DynamicPath::ChangeCollisionType(pDynamicPath, nCollisionFlag);
     D2Common::PATH::DynamicPath::SetMoveTestCollisionMask(pDynamicPath, nMoveTestMask);
-    D2SkillsTxt* pSkillsTxt = TXT_Skills_GetLineInline(eSkill);
+    D2SkillsTxt* pSkillsTxt = GetLine(eSkill);
     if (pSkillsTxt && pSkillsTxt->aurastate >= 0 && pSkillsTxt->aurastate < D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize) {
       D2Common::DATATBLS::ItemStats::SetState(pUnit, pSkillsTxt->aurastate, 0);
       D2StatListExStrc* pAuraStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, pSkillsTxt->aurastate);
@@ -1102,7 +1101,7 @@ BOOL __fastcall SrvStFuncBerserk(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Ski
 
 // For a leap-style skill (Leap/Leap Attack/Teleport-like), clamps and validates the requested target coord (*pnParam1,*pnParam2) to a reachable destination. Clamps the target along the source->target line to the skill's max range (aurarangecalc via D2GetSkillCalc, eSkill@EAX), then tries up to 3 candidate cells (the clamped point and two perpendicular-offset fallbacks) seeking one that is free of player-collision (GetFreeCoordinates/CheckCollision_BlockPlayer), has line-of-sight from source (HasLineOfSight), and is within range. On success overwrites *pnParam1/*pnParam2 with the chosen cell and returns 1; returns 0 if no valid cell or invalid skill. Reads unit position from static/dynamic path.
 static BOOL __stdcall sFindValidLeapTarget(D2UnitStrc * pUnit, int32_t nSkillLvl, int * pnTargetX, int * pnTargetY, eD2Skills eSkill) {
-    D2SkillsTxt* pSkillsTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
+    D2SkillsTxt* pSkillsTxt = D2Common::Skills::GetLine(eSkill);
     if (!pSkillsTxt) {
       return 0;
     }

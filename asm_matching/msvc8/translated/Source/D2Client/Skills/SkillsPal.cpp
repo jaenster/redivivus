@@ -20,7 +20,6 @@
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Client/Skills/SkillsPal.data.h"
 #include "Source/D2Common/DataTbls/DataTbls.inline.h"
-#include "Source/D2Common/Skills/Skills.inline.h"
 #include "Source/D2Common/DataTbls/MonsterTbls.inline.h"
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Headers/D2UnitAccess.h"
@@ -39,7 +38,7 @@ BOOL __fastcall CltDoFuncPalSacrifice(D2UnitStrc * pUnit, eD2Skills eSkill, int3
     // Static local variables (originally global data)
     static int gnPaladinSkillOffsetTable[8] = { 0x2, 0x1, 0x0, -0x1, -0x2, -0x1, 0x0, 0x1 }; D2_STATIC_GUARD(gnPaladinSkillOffsetTable, "D2Client::SKILLS::SkillsPal::CltDoFuncPalSacrifice::gnPaladinSkillOffsetTable");
 
-    D2SkillsTxt* pSkillTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
+    D2SkillsTxt* pSkillTxt = D2Common::Skills::GetLine(eSkill);
     if (!pSkillTxt) {
       return 0;
     }
@@ -179,7 +178,7 @@ BOOL __fastcall CltDoFuncPalRandomRadiusMissileField(D2UnitStrc * pUnit, eD2Skil
       return 0;
     }
 
-    D2SkillsTxt* pSkillTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
+    D2SkillsTxt* pSkillTxt = D2Common::Skills::GetLine(eSkill);
     if (!pSkillTxt) {
       return 0;
     }
@@ -308,7 +307,7 @@ BOOL __fastcall CltStFuncInitHolyChargeMovement(D2UnitStrc * pUnit, eD2Skills eS
       return 0;
     }
 
-    D2SkillsTxt* pSkillsTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
+    D2SkillsTxt* pSkillsTxt = D2Common::Skills::GetLine(eSkill);
     if (!pSkillsTxt) {
       return 0;
     }

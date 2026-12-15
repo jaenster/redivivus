@@ -180,7 +180,6 @@
 #include "Source/D2Common/Items/ItemMods.h"
 #include "Source/D2Common/Monsters/MONSTERS.inline.h"
 #include "Source/D2Common/Seed.inline.h"
-#include "Source/D2Common/Skills/Skills.inline.h"
 #include "Source/D2Game/D2GameRoot.h"
 #include "Source/D2Game/Monster/Ai/Baal.h"
 #include "Source/D2Game/Quests/QUESTS.inline.h"
@@ -2548,7 +2547,7 @@ void __fastcall HirelingSelectAndCastSkill(::SGAMEDATA * pGame, D2UnitStrc * pUn
       }
 
       eD2Skills eSkillId = (eD2Skills)pHirelingTxt->nSkillId[i];
-      D2SkillsTxt* pSkillsTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkillId);
+      D2SkillsTxt* pSkillsTxt = D2Common::Skills::GetLine(eSkillId);
       if (!pSkillsTxt) {
         continue;
       }
@@ -2584,7 +2583,7 @@ void __fastcall HirelingSelectAndCastSkill(::SGAMEDATA * pGame, D2UnitStrc * pUn
       if (i < 6) {
         int32_t nSkillId = pHirelingTxt->nSkillId[i];
         if (nSkillId > 0) {
-          D2SkillsTxt* pSkillsTxt = D2Common::Skills::TXT_Skills_GetLineInline((eD2Skills)nSkillId);
+          D2SkillsTxt* pSkillsTxt = D2Common::Skills::GetLine((eD2Skills)nSkillId);
           // skills.txt flag bit 5: aura
           if (pSkillsTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[5]) {
             SKILLS::SkillsServer::SelectSkill(pUnit, 0, (eD2Skills)nSkillId, -1);
@@ -5965,7 +5964,7 @@ void __fastcall InitBladeCreeper(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiPa
 void __fastcall ThinkBladeCreeper(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
     D2AiGeneralStrc* pAiGeneral = pAiParam->pMonsterAiGeneral;
     const eD2Skills eSkill = pAiParam->pMonStats->aSkill[0];
-    D2SkillsTxt* pSkillTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
+    D2SkillsTxt* pSkillTxt = D2Common::Skills::GetLine(eSkill);
     if (!pSkillTxt) {
       CommandSkillAtPosition(pGame, pUnit, 0, 0, 0);
       return;
@@ -6718,27 +6717,19 @@ int __fastcall CastSkillOnTarget(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Unit
 // Per-frame primary AI for the Assassin Shadow Master/Warrior pet (the non-init/main tick). Handles owner-follow leashing (runs back if too far from owner via PetEvaluateMovementPriority), continues a queued multi-frame skill (dwArg0 countdown), and auto-applies passive/aura skills (aitype 1/6). Acquires a target (own target, owner's target, or a resurrectable corpse/minion found via AI_Baal_FindEnemyAndMinionCallback ForEach scan), then scores every owned skill by aitype/aibonus/reqlevel/resist/life% to build a candidate list, and casts the best one on the chosen target via CastSkillOnTarget. Falls back to PlanNextAiMove on no action. Pure server-side AI think; no return.
 // 1.14d mac: 002aa9cf
 void __fastcall ThinkShadowMaster(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
-    D2MonStatsTxt* pMonStats;
-    pMonStats = pAiParam->pMonStats;
-    D2UnitStrc* pTarget;
-    pTarget = pAiParam->pTarget;
-    BOOL bInCombat;
-    bInCombat = pAiParam->bEngagedInCombat;
-    int nTargetDistance;
-    nTargetDistance = pAiParam->nDistanceToTarget;
-    D2AiGeneralStrc* pAiGeneral;
-    pAiGeneral = pAiParam->pMonsterAiGeneral;
-    D2SkillListStrc* pSkillsList;
-    pSkillsList = pUnit->pSkillsList;
-    D2SeedStrc* pSeed;
-    pSeed = &pUnit->sSeed;
+    D2MonStatsTxt* pMonStats = pAiParam->pMonStats;
+    D2UnitStrc* pTarget = pAiParam->pTarget;
+    BOOL bInCombat = pAiParam->bEngagedInCombat;
+    int nTargetDistance = pAiParam->nDistanceToTarget;
+    D2AiGeneralStrc* pAiGeneral = pAiParam->pMonsterAiGeneral;
+    D2SkillListStrc* pSkillsList = pUnit->pSkillsList;
+    D2SeedStrc* pSeed = &pUnit->sSeed;
     if (!pSkillsList) {
       PlanNextAiMove(pGame, pUnit, 100);
       return;
     }
 
-    D2UnitStrc* pOwner;
-    pOwner = Ai::AiGeneral::GetOwnerUnit(pUnit);
+    D2UnitStrc* pOwner = Ai::AiGeneral::GetOwnerUnit(pUnit);
     GAME::Event::RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, 0);
     if (pOwner) {
       int nOwnerDistance = GetDistanceBetween(pUnit, pOwner);
@@ -6767,13 +6758,13 @@ void __fastcall ThinkShadowMaster(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiP
     if (!pTarget) {
       for (D2SkillStrc* pSkill = D2Common::Skills::GetFirstSkill(pSkillsList); pSkill; pSkill = D2Common::Skills::GetNext(pSkill)) {
         eD2Skills eSkillId = D2Common::Skills::GetSkillId(pSkill, ".\\Ai\\AiThink4.cpp", 0xd73);
-        D2SkillsTxt* pSkillTxt = (int)eSkillId >= 0 && (int)eSkillId < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkillId : nullptr;
+        D2SkillsTxt* pSkillTxt = D2Common::Skills::GetLine(eSkillId);
         if (pSkillTxt) {
           switch (pSkillTxt->aitype) {
             case 1:
               if (pSkillTxt->aitype == 1 && pSkillTxt->aurastate > 0 && !D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, (int)pSkillTxt->aurastate)) {
                 if (!HasConflictingStateInGroup(pUnit, (eD2States)pSkillTxt->aurastate) || (int)D2Common::Seed::UnitGetModuloFromSeed(pSeed, 100) < 4) {
-                  if ((int)D2_SeedRollLimited(&pUnit->sSeed, 100) < 60) {
+                  if ((int)D2_SeedRollLimited(pSeed, 100) < 60) {
                     D2SkillStrc* pUseSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, eSkillId, -1);
                     if (pUseSkill) {
                       int bCommanded;
@@ -6795,7 +6786,7 @@ void __fastcall ThinkShadowMaster(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiP
               }
               break;
             case 6:
-              if (!D2Common::Units::GetLeftSkill(pUnit) && (int)(D2_SeedRoll(&pUnit->sSeed) % 100) < 20) {
+              if (!D2Common::Units::GetLeftSkill(pUnit) && (int)(D2_SeedRoll(pSeed) % 100) < 20) {
                 D2Common::Skills::SelectSkillLeft(pUnit, eSkillId, -1);
               }
               break;
@@ -6804,8 +6795,7 @@ void __fastcall ThinkShadowMaster(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiP
       }
     }
 
-    D2UnitStrc* pOwnerTarget;
-    pOwnerTarget = nullptr;
+    D2UnitStrc* pOwnerTarget = nullptr;
     if (pOwner) {
       pOwnerTarget = UNIT::SUnit::GetTargetEx(pGame, pOwner);
       if (pOwnerTarget) {
@@ -6824,13 +6814,11 @@ void __fastcall ThinkShadowMaster(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiP
       return;
     }
 
-    int nTurns;
-    nTurns = pAiParam->pMonsterAiGeneral->nArgs[2];
+    int nTurns = pAiParam->pMonsterAiGeneral->nArgs[2];
     if (nTurns <= 1) {
       nTurns = 1;
     }
-    int nAttackChance;
-    nAttackChance = pMonStats->aip[2][pGame->nDifficulty] - 2 * nTurns;
+    int nAttackChance = pMonStats->aip[2][pGame->nDifficulty] - 2 * nTurns;
     if (nAttackChance <= 5 || nAttackChance >= 100) {
       if (nAttackChance <= 5) {
         nAttackChance = 5;
@@ -6867,30 +6855,21 @@ void __fastcall ThinkShadowMaster(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiP
       }
     }
 
-    int nLifePercent;
-    nLifePercent = D2Common::Units::GetCurrentLifePercentage(pUnit);
-    int nDistToTarget;
-    nDistToTarget = GetDistanceBetween(pUnit, pTarget);
+    int nLifePercent = D2Common::Units::GetCurrentLifePercentage(pUnit);
+    int nDistToTarget = GetDistanceBetween(pUnit, pTarget);
     BOOL bProgressive;
     if (pMonStats->aip[0][2] > 0 && D2Common::DATATBLS::ItemStats::StatesHasPgsvFlagState(pUnit)) {
       bProgressive = TRUE;
     } else {
       bProgressive = FALSE;
     }
-    BOOL bLineOfSight;
-    bLineOfSight = D2Common::Units::TestCollisionWithUnit(pUnit, pTarget, 4) == 0;
-    D2UnitStrc* pOwnerNearestEnemy;
-    pOwnerNearestEnemy = sScan.pOwnerNearestEnemy;
-    int nMinionCount;
-    nMinionCount = sScan.nMinionCount;
-    int nInRangeCount;
-    nInRangeCount = sScan.nInRangeCount;
-    int nCloseEnemyCount;
-    nCloseEnemyCount = sScan.nCloseEnemyCount;
-    int nNearestEnemyDist;
-    nNearestEnemyDist = sScan.nNearestEnemyDist;
-    int nOwnerCloseEnemyCount;
-    nOwnerCloseEnemyCount = sScan.nOwnerCloseEnemyCount;
+    BOOL bLineOfSight = D2Common::Units::TestCollisionWithUnit(pUnit, pTarget, 4) == 0;
+    D2UnitStrc* pOwnerNearestEnemy = sScan.pOwnerNearestEnemy;
+    int nMinionCount = sScan.nMinionCount;
+    int nInRangeCount = sScan.nInRangeCount;
+    int nCloseEnemyCount = sScan.nCloseEnemyCount;
+    int nNearestEnemyDist = sScan.nNearestEnemyDist;
+    int nOwnerCloseEnemyCount = sScan.nOwnerCloseEnemyCount;
     if (nCloseEnemyCount > 3 && (int)D2Common::Seed::UnitGetModuloFromSeed(pSeed, 32) < 2 * nCloseEnemyCount) {
       if (pOwner && GetDistanceBetween(pUnit, pOwner) > 36) {
         CommandRunToUnitDirect(pGame, pUnit, pOwner);
@@ -6901,28 +6880,25 @@ void __fastcall ThinkShadowMaster(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiP
       }
     }
 
-    int nAuraStatBonus;
-    nAuraStatBonus = 0;
+    int nAuraStatBonus = 0;
     D2AiSkillCandidateStrc aSkillCandidates[48];
     aSkillCandidates[0].eSkillId = SKILL_Attack;
     aSkillCandidates[0].nScore = 0;
     aSkillCandidates[0].pTarget = pTarget;
     aSkillCandidates[0].nUnused0C = 0;
     aSkillCandidates[0].nUnused10 = 0;
-    int nCandidateCount;
-    nCandidateCount = 1;
-    int nRandomRange;
-    nRandomRange = pMonStats->aip[1][0];
+    int nCandidateCount = 1;
+    int nRandomRange = pMonStats->aip[1][0];
     for (D2SkillStrc* pSkill = D2Common::Skills::GetFirstSkill(pSkillsList); pSkill; pSkill = D2Common::Skills::GetNext(pSkill)) {
       eD2Skills eSkillId = D2Common::Skills::GetSkillId(pSkill, ".\\Ai\\AiThink4.cpp", 0xe3d);
-      int nResist = D2Common::Skills::GetSkillLevel(pUnit, pSkill, 1);
-      D2SkillsTxt* pSkillTxt = (int)eSkillId >= 0 && (int)eSkillId < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkillId : nullptr;
+      const int nSkillLevel = D2Common::Skills::GetSkillLevel(pUnit, pSkill, 1);
+      D2SkillsTxt* pSkillTxt = D2Common::Skills::GetLine(eSkillId);
       if (pSkillTxt) {
         D2UnitStrc* pSkillTarget = pTarget;
         int nScore = 0;
         int nBase = pSkillTxt->aibonus;
-        nBase += pSkillTxt->reqlevel / 4 + nResist;
-        nResist = 0;
+        nBase += pSkillTxt->reqlevel / 4 + nSkillLevel;
+        int nResist = 0;
         switch (pSkillTxt->EType) {
           case ELEMENTAL_NONE:
             nResist = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, UNITSTAT_damageresist, 0);
@@ -7164,18 +7140,25 @@ void __fastcall ThinkShadowMaster(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiP
     }
     while (nCandidateCount) {
       --nCandidateCount;
-      if (D2_SeedRoll(&pUnit->sSeed) & 3) {
-        D2UnitStrc* pCastTarget = aSkillCandidates[nCandidateCount].pTarget;
-        eD2Skills eCastSkill = aSkillCandidates[nCandidateCount].eSkillId;
-        BOOL bInMeleeRange = D2Common::Units::IsInMeleeRange(pUnit, pCastTarget, 0);
-        if (CastSkillOnTarget(pGame, pOwner, pUnit, eCastSkill, bInMeleeRange, pCastTarget, aSkillCandidates[nCandidateCount].nUnused0C, aSkillCandidates[nCandidateCount].nUnused10, pAiParam)) {
+      if (!(D2_SeedRoll(pSeed) & 3)) {
+        continue;
+      }
+      D2UnitStrc* pCastTarget = aSkillCandidates[nCandidateCount].pTarget;
+      eD2Skills eCastSkill = aSkillCandidates[nCandidateCount].eSkillId;
+      BOOL bInMeleeRange = D2Common::Units::IsInMeleeRange(pUnit, pCastTarget, 0);
+      if (CastSkillOnTarget(pGame, pOwner, pUnit, eCastSkill, bInMeleeRange, pCastTarget, aSkillCandidates[nCandidateCount].nUnused0C, aSkillCandidates[nCandidateCount].nUnused10, pAiParam)) {
+        do {
           D2SkillsTxt* pCastSkillTxt = D2Common::Skills::GetLine(eCastSkill);
-          if (pCastSkillTxt && pCastSkillTxt->srvdofunc == 0x13) {
-            pAiGeneral->nArgs[1] = eCastSkill;
-            pAiGeneral->nArgs[0] = 25;
+          if (!pCastSkillTxt) {
+            break;
           }
-          return;
-        }
+          if (pCastSkillTxt->srvdofunc != 0x13) {
+            break;
+          }
+          pAiGeneral->nArgs[1] = eCastSkill;
+          pAiGeneral->nArgs[0] = 25;
+        } while (false);
+        return;
       }
     }
     if (pTarget) {

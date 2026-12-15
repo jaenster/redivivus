@@ -228,7 +228,6 @@
 #include "Source/D2Client/Unit/Missile.h"
 #include "Source/D2Common/Items/ItemMods.h"
 #include "Source/D2Common/Seed.inline.h"
-#include "Source/D2Common/Skills/Skills.inline.h"
 #include "Source/D2Common/Unit.h"
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Game/Game/Arena.h"
@@ -2083,7 +2082,7 @@ void __fastcall SCmdProgressiveSkill(D2SCmdProgressiveSkillStrc * pBytes) {
     const int nTargetY = pBytes->dwValue4;
     const short nSkillId = (short)pBytes->wSkillId;
     const short nSkillLevel = (short)pBytes->wSkillLevel;
-    D2SkillsTxt* pSkillsTxt = D2Common::Skills::TXT_Skills_GetLineInline(nSkillId);
+    D2SkillsTxt* pSkillsTxt = D2Common::Skills::GetLine(nSkillId);
     if (!pSkillsTxt) {
       return;
     }

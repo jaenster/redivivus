@@ -25,7 +25,6 @@
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Game/D2GameRoot.h"
 #include "Source/D2Game/Skills/SkillsServer.data.h"
-#include "Source/D2Common/Skills/Skills.inline.h"
 #include "Source/D2Common/DataTbls/DataTbls.inline.h"
 #include "Source/D2Headers/D2UnitAccess.h"
 
@@ -82,7 +81,7 @@ BOOL __fastcall SrvStFuncPsychicHammer(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
 // Server-side hit handler for Assassin Tiger Strike. Validates skill and runs the setup function (SrvStFunc_22), then fetches the current target, applies skill bonus damage, and rolls a critical-hit chance using the unit seed (result flag 0x8). Sets result flag 0x2 if target HP is nearly zero. Selects the skill calc slot based on target class (normal/champion/boss/player) to determine crit percentage. Finalises via GetHitCalculation.
 // 1.14d mac: 002485f3
 BOOL __fastcall SrvDoFuncPsychicHammer(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    D2SkillsTxt* pSkillsTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
+    D2SkillsTxt* pSkillsTxt = D2Common::Skills::GetLine(eSkill);
     if (!pSkillsTxt) {
       return 0;
     }
@@ -290,7 +289,7 @@ static void __stdcall sHandleWarCryStun(D2StatListExStrc * pStatList, D2DamageSt
 // Charge-up leech range accumulator (prgdam==2). Reads the skill id/level and charge count from pStatList; calls GetSkillRange, then adds the result to pDamage->dwLifeLeech (charge 1+) and pDamage->dwManaLeech (charge 2 or 3, doubled at 3).
 static void __stdcall AddChargeUpDamageRange(D2UnitStrc * pUnit, D2StatListExStrc * pStatList, D2DamageStrc * pDamage) {
     const eD2Skills eSkill = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_modifierlist_skill, 0);
-    D2SkillsTxt* pSkillsTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
+    D2SkillsTxt* pSkillsTxt = D2Common::Skills::GetLine(eSkill);
     if (!pSkillsTxt) {
       return;
     }
@@ -1254,7 +1253,7 @@ BOOL __fastcall SrvStFuncDragonTalon(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD
 // Server DoFunc for the Assassin Dragon Talon skill (skill srvdofunc 42). Validates the Skills.txt row, resolves the attack target, releases any charge-up attack and processes the combat queue. Decrements the skill's Param1 (remaining kick count); while kicks remain it keeps the SKSRVDOFUNC flag and re-arms the anim timer. On the final kick it rolls a knockback chance from skill calc[1..3] (selected by target being player/merc, boss, or a specific monster type) against the unit seed, then applies kick damage via D2CalcKickDamage and reprocesses the combat queue. Returns TRUE on success.
 // 1.14d mac: 0024ac9e
 BOOL __fastcall SrvDoFuncDragonTalon(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    D2SkillsTxt* pSkillTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
+    D2SkillsTxt* pSkillTxt = D2Common::Skills::GetLine(eSkill);
     if (!pSkillTxt) {
       return 0;
     }
@@ -1688,7 +1687,7 @@ uint32_t __fastcall ApplyTimedStateWithCurseExpiry(D2SkillCallbackContextStrc * 
 // @sourcefile .\SKILLS\SkillAss.cpp
 // 1.14d mac: 0024bc9a
 BOOL __fastcall SrvDoFuncCloakOfShadows(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    D2SkillsTxt* pSkillTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
+    D2SkillsTxt* pSkillTxt = D2Common::Skills::GetLine(eSkill);
     if (!pSkillTxt || pSkillTxt->aurastate < 0 || pSkillTxt->aurastate >= D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize || D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, pSkillTxt->aurastate)) {
       return 0;
     }
@@ -1811,7 +1810,7 @@ void __fastcall StatExpireCallbackClearStateSetFlag(D2UnitStrc * pUnit, eD2State
 // Server sustain function for the Assassin Blade Sentinel charge-up (skill 26 / STATE_inferno). If the unit already has the inferno state, extends the state timeout and fires another BladeSentinel if the cooldown has elapsed; otherwise checks mana, allocates a new state statlist, attaches it, and marks the skill param. Returns TRUE if the skill fired or state was initiated.
 // 1.14d mac: 0024c23a
 BOOL __fastcall SrvStFuncBladeFury(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    D2SkillsTxt* pSkillTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
+    D2SkillsTxt* pSkillTxt = D2Common::Skills::GetLine(eSkill);
     if (!pSkillTxt) {
       return 0;
     }
@@ -2032,11 +2031,11 @@ BOOL __fastcall SrvDoFuncSummonShadowClone(::SGAMEDATA * pGame, D2UnitStrc * pUn
     return 1;
 }
 
-using ::D2Common::Skills::TXT_Skills_GetLineInline;
+using ::D2Common::Skills::GetLine;
 
 // 1.14d mac: 0024cc82
 BOOL __fastcall SrvStFuncDragonTail(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    D2SkillsTxt* pSkillsTxt = TXT_Skills_GetLineInline(eSkill);
+    D2SkillsTxt* pSkillsTxt = GetLine(eSkill);
     if (!pSkillsTxt) {
       return 0;
     }
@@ -2322,7 +2321,7 @@ BOOL __fastcall SrvDoFuncMindBlast(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2S
 // Server DoFunc for Assassin skill Dragon Flight (skill 52). On the first call (nSeqFrame bit 0x8000 clear) resolves the target position from cursor/target and teleports the unit there via RelocateUnit if the level permits teleportation (Teleport != 0 in LevelsTxt; LOS-wall check for Teleport==2). On subsequent calls (sequence frame flag set, meaning the unit has arrived) performs the melee damage phase: rolls to-hit including UNITSTAT_progressive_tohit, applies Whirlwind-style damage on hit, releases charge-up stacks via ReleaseChargeUpAttack, and processes the combat queue. Returns 1 on success.
 // 1.14d mac: 0024e00e
 BOOL __fastcall SrvDoFuncDragonFlight(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    D2SkillsTxt* pSkillTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
+    D2SkillsTxt* pSkillTxt = D2Common::Skills::GetLine(eSkill);
     if (!pSkillTxt) {
       return 0;
     }

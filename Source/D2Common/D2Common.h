@@ -5159,7 +5159,7 @@ void __fastcall SetSeed(struct D2SeedStrc * pSeed, uint32_t nSeedLow, uint32_t n
 void __fastcall GetSeed(struct D2SeedStrc * pSeed, uint32_t * nSeedLow, uint32_t * nSeedHigh);
 } // namespace D2Common::Seed
 namespace D2Common::Skills {
-__attribute__((noinline)) inline struct D2SkillsTxt * __fastcall GetLine(eD2Skills eSkill);
+inline struct D2SkillsTxt * __fastcall GetLine(eD2Skills eSkill);
 void __fastcall StoreLastSkillHit(eSkillEType pSkill, struct D2UnitStrc * pUnit, eD2UnitType nUnitType, uint32_t nUid);
 inline struct D2SkillDescTxt * __fastcall GetSkillDescription(eD2Skills eSkillId);
 int32_t __fastcall GetMaxLevelForSkill(int32_t skillId);
@@ -5805,7 +5805,7 @@ __attribute__((noinline)) inline uint32_t __fastcall RandomRandomNumberSelector(
 namespace D2Common::Skills {
 #ifndef D2_DEFINED_INLINE_0045c4b0
 #define D2_DEFINED_INLINE_0045c4b0
-__attribute__((noinline)) inline D2SkillsTxt * __fastcall GetLine(eD2Skills eSkill) {
+inline D2SkillsTxt * __fastcall GetLine(eD2Skills eSkill) {
     if ((int)eSkill >= 0 && (int)eSkill < ITEMS::Items::sgptDataTable->nTxtSkillsCount) {
       return ITEMS::Items::sgptDataTable->pTxtSkills + eSkill;
     }

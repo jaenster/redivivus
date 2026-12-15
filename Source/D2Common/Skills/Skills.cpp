@@ -144,7 +144,7 @@ static int32_t gnSkillCalcMethodCount = 0x7; D2_STATIC_GUARD(gnSkillCalcMethodCo
 namespace D2Common::Skills {
 
 int32_t __fastcall GetSkilParam2(eD2Skills eSkill) {
-    D2SkillsTxt* pSkillsTxt = TXT_Skills_GetLineInline(eSkill);
+    D2SkillsTxt* pSkillsTxt = GetLine(eSkill);
     if (!pSkillsTxt) {
       return 0;
     }
@@ -1214,7 +1214,7 @@ int32_t __fastcall GetSkillLevelById(D2UnitStrc * pUnit, eD2Skills eSkill) {
 // Returns 1 if pUnit meets all prerequisites to skill-point-invest in eSkill, 0 otherwise. Checks: skill index in range and txt entry valid; unit level >= required level; up to three prerequisite skills (reqskill[0..2]) each owned and at level >= 1. Used by the skill tree UI/server to gate skill point allocation.
 // 1.14d mac: 00188124
 BOOL __stdcall SkillCalcIfWeCanSkillThisSkill(D2UnitStrc * pUnit, eD2Skills eSkill) {
-    D2SkillsTxt* pSkillTxt = TXT_Skills_GetLineInline(eSkill);
+    D2SkillsTxt* pSkillTxt = GetLine(eSkill);
     if (!pSkillTxt) {
       return 0;
     }
@@ -1229,7 +1229,7 @@ BOOL __stdcall SkillCalcIfWeCanSkillThisSkill(D2UnitStrc * pUnit, eD2Skills eSki
         return 0;
       }
     } else {
-      D2SkillsTxt* pReqSkillTxt = TXT_Skills_GetLineInline((eD2Skills)pSkillTxt->reqskill[0]);
+      D2SkillsTxt* pReqSkillTxt = GetLine((eD2Skills)pSkillTxt->reqskill[0]);
       if (!pReqSkillTxt) {
         return 0;
       }
@@ -1312,7 +1312,7 @@ uint32_t __stdcall CheckRequiredAttributes(D2UnitStrc * pUnit, eD2Skills eSkill)
 
 // 1.14d mac: 00185ef3
 uint32_t __stdcall CalcToHit(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLevel) {
-    D2SkillsTxt* pSkillTxt = TXT_Skills_GetLineInline(eSkill);
+    D2SkillsTxt* pSkillTxt = GetLine(eSkill);
     if (!pSkillTxt) {
       return 0;
     }
@@ -1518,7 +1518,7 @@ int32_t __stdcall MaxDamage(D2UnitStrc * pUnit, int32_t eSkillId, int32_t nSkill
 // 1.14d mac: 00185d88
 int32_t __stdcall GetElementalLength(D2UnitStrc * pUnit, int32_t eSkillId, int32_t nSkillLevel, int32_t nUnused) {
     int nLevelLength;
-    D2SkillsTxt* pSkillTxt = TXT_Skills_GetLineInline((eD2Skills)eSkillId);
+    D2SkillsTxt* pSkillTxt = GetLine((eD2Skills)eSkillId);
     if (!pSkillTxt) {
       return 0;
     }
@@ -2775,7 +2775,7 @@ uint32_t __stdcall EvalDescCalcBytecode(D2UnitStrc * pUnit, uint32_t nCalcOffset
 // Recalculates and applies passive-skill stat bonuses for the given skill on pUnit. If the passive state is not yet set, allocates or retrieves the state stat list and writes all passivestat/passivecalc entries at the current skill level; if the level hasn't changed, returns early. If a conflicting passive aura state exists, removes and frees it instead.
 // 1.14d mac: 00186434
 void __stdcall UpdatePassiveSkillStats(D2UnitStrc * pUnit, eD2Skills eSkill) {
-    D2SkillsTxt* pSkillsTxt = TXT_Skills_GetLineInline(eSkill);
+    D2SkillsTxt* pSkillsTxt = GetLine(eSkill);
     if (!pSkillsTxt) {
       return;
     }

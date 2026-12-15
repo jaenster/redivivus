@@ -24,7 +24,6 @@
 #include "Source/D2Common/DataTbls/MonsterTbls.inline.h"
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Game/Ai/AiGeneral.h"
-#include "Source/D2Common/Skills/Skills.inline.h"
 #include "Source/D2Headers/D2Abs.h"
 #include "Source/D2Headers/D2UnitAccess.h"
 
@@ -128,12 +127,12 @@ static uint8_t BYTE_ARRAY_006e3138[80] = {
 
 namespace D2Game { namespace SKILLS { namespace SkillMonst {
 
-using ::D2Common::Skills::TXT_Skills_GetLineInline;
+using ::D2Common::Skills::GetLine;
 
 // SrvStFunc 42: monster melee-hit skill state tick. If the caster is a player, delegates to Skills_SrvStFunc_32. Otherwise computes to-hit vs the target, rolls hit check, applies skill ResultFlags/HitFlags/HitClass on hit (with combat stat recalc), and calls DamageCalcAndApplyDamage with flag 0x80.
 // 1.14d mac: 0025cd10
 BOOL __fastcall SrvStFuncFireHit(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    D2SkillsTxt* pSkillTxt = TXT_Skills_GetLineInline(eSkill);
+    D2SkillsTxt* pSkillTxt = GetLine(eSkill);
     if (!pSkillTxt) {
       return 0;
     }
@@ -1674,7 +1673,7 @@ BOOL __fastcall SrvStFuncDiabRun(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Ski
 // Server-side skill DoFunc 103: per-frame state machine for a charge-then-melee-strike skill. Reads the unit's current skill; on skill flag bit 2 it resets and jumps the animation to Param[0]/Param[1]. Otherwise it inspects the shifted sequence frame: on Param[2] it sets up the charge by computing a velocity (D2GetSkillCalc * velocitypercent), assigning it to the dynamic path, switching path type and recalculating the path (flag 1). On Param[3] it advances the animation to Param[4]/Param[5]. On the action frame it resolves the stored target GUID; if in melee range it rolls to-hit, builds the damage (HitFlags/HitClass + random skill damage), applies it (DamageApplyDamageToUnit) and computes the hit result. Returns TRUE while active, FALSE on invalid skill/state.
 // 1.14d mac: 00260729
 BOOL __fastcall SrvDoFuncChargeAndMeleeStrike(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    D2SkillsTxt* pSkillsTxt = TXT_Skills_GetLineInline(eSkill);
+    D2SkillsTxt* pSkillsTxt = GetLine(eSkill);
     if (!pSkillsTxt) {
       return 0;
     }

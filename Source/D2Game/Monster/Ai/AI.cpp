@@ -179,7 +179,6 @@
 #include "Source/D2Common/Items/ItemMods.h"
 #include "Source/D2Common/Monsters/MONSTERS.inline.h"
 #include "Source/D2Common/Seed.inline.h"
-#include "Source/D2Common/Skills/Skills.inline.h"
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Game/D2GameRoot.h"
 #include "Source/D2Game/Monster/Ai/Baal.h"
@@ -5671,7 +5670,7 @@ void __fastcall ThinkOblivionKnight(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2A
     D2UnitStrc* pBloodLord = sBloodLordScan.pNearestBloodLord;
     if (nDistanceToTarget < pMonStatsTxt->aip[0][pGame->nDifficulty]) {
       if (pMonStatsTxt->aSkill[3] > 0) {
-        D2SkillsTxt* pSkillsTxt = D2Common::Skills::TXT_Skills_GetLineInline(pMonStatsTxt->aSkill[3]);
+        D2SkillsTxt* pSkillsTxt = D2Common::Skills::GetLine(pMonStatsTxt->aSkill[3]);
         if (pSkillsTxt && pSkillsTxt->auratargetstate > 0 && !D2Common::DATATBLS::ItemStats::StatsGetState(pTarget, pSkillsTxt->auratargetstate)) {
           UnitCastSkill(pGame, pUnit, pMonStatsTxt->aSkMode[3], pMonStatsTxt->aSkill[3], pTarget, 0, 0);
           pAiGeneral->nArgs[0] = pGame->dwGameFrame + pMonStatsTxt->aip[2][pGame->nDifficulty];

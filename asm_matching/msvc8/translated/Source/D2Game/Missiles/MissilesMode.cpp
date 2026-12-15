@@ -144,7 +144,6 @@
 #include "Source/D2Common/DataTbls/MonsterTbls.inline.h"
 #include "Source/D2Common/Items/ItemMods.h"
 #include "Source/D2Common/Seed.inline.h"
-#include "Source/D2Common/Skills/Skills.inline.h"
 #include "Source/D2Common/Unit.h"
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Game/Missiles/MissilesMode.data.h"
@@ -1318,7 +1317,7 @@ BOOL __fastcall SrvHitFuncWallHitDelegateToAreaDamage(::SGAMEDATA * pGame, D2Uni
 using ::D2Common::Units::GetClassId;
 using ::D2Common::DATATBLS::MissileTbls::GetMissleByIdInline;
 
-using ::D2Common::Skills::TXT_Skills_GetLineInline;
+using ::D2Common::Skills::GetLine;
 
 // Server-side missile hit handler for healing projectiles. Validates the missile and target, checks skill-target alignment and CanUseSkillOnTarget. Computes a heal amount from skill calcs (calc[0]/calc[1]) with a random roll, clamps to the target's max HP, sets UNITSTAT_hitpoints, and optionally applies ProgOverlay. Returns 3 (pass-through) if target type/alignment check fails based on sHitPar2 (0=any, 1=undead, 2=demon); returns 4 if target cannot be healed.
 // 1.14d mac: 001d0aa3
@@ -1943,7 +1942,7 @@ BOOL __fastcall SrvHitFuncSpawnStationarySubMissile(::SGAMEDATA * pGame, D2UnitS
 BOOL __fastcall SrvHitFuncApplyAuraStateToTarget(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarget) {
     eD2Skills eSkill = D2Common::Units::Missile::GetSkillId(pUnit);
     int32_t nSkillLvl = D2Common::Units::Missile::GetLevel(pUnit);
-    D2SkillsTxt* pSkillTxt = TXT_Skills_GetLineInline(eSkill);
+    D2SkillsTxt* pSkillTxt = GetLine(eSkill);
     if (!pSkillTxt) {
       return 1;
     }
@@ -1990,7 +1989,7 @@ BOOL __fastcall SrvHitFuncApplyAuraStateToTarget(::SGAMEDATA * pGame, D2UnitStrc
 BOOL __fastcall SrvHitFuncApplyTerrorToMonster(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarget) {
     eD2Skills eSkill = D2Common::Units::Missile::GetSkillId(pUnit);
     int32_t nSkillLvl = D2Common::Units::Missile::GetLevel(pUnit);
-    D2SkillsTxt* pSkillTxt = TXT_Skills_GetLineInline(eSkill);
+    D2SkillsTxt* pSkillTxt = GetLine(eSkill);
     if (!pSkillTxt) {
       return 1;
     }
@@ -2200,7 +2199,7 @@ BOOL __fastcall SrvHitFuncApplyTimedAuraStateFiltered(::SGAMEDATA * pGame, D2Uni
 
     const eD2Skills eSkill = D2Common::Units::Missile::GetSkillId(pUnit);
     const int32_t nSkillLvl = D2Common::Units::Missile::GetLevel(pUnit);
-    D2SkillsTxt* pSkillTxt = TXT_Skills_GetLineInline(eSkill);
+    D2SkillsTxt* pSkillTxt = GetLine(eSkill);
     if (!pSkillTxt || pSkillTxt->auratargetstate < 0 || (int)pSkillTxt->auratargetstate > D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize) {
       return 1;
     }
@@ -2374,7 +2373,7 @@ BOOL __fastcall SrvHitFuncSpawnStationarySubMissileAtPos(::SGAMEDATA * pGame, D2
 
     eD2Skills eSkill = D2Common::Units::Missile::GetSkillId(pUnit);
     int32_t nSkillLvl = D2Common::Units::Missile::GetLevel(pUnit);
-    D2SkillsTxt* pSkillTxt = TXT_Skills_GetLineInline(eSkill);
+    D2SkillsTxt* pSkillTxt = GetLine(eSkill);
     if (pSkillTxt) {
       int nTotalFrames = pMissileTxt->sHitPar1;
       if (nTotalFrames <= 0) {
@@ -4244,7 +4243,7 @@ BOOL __fastcall SrvHitFuncSpawnSubMissileInvertFrameInArea(::SGAMEDATA * pGame, 
 
     const eD2Skills eSkillId = D2Common::Units::Missile::GetSkillId(pUnit);
     const int32_t nSkillLvl = D2Common::Units::Missile::GetLevel(pUnit);
-    D2SkillsTxt* pSkillsTxt = TXT_Skills_GetLineInline(eSkillId);
+    D2SkillsTxt* pSkillsTxt = GetLine(eSkillId);
     if (!pSkillsTxt) {
       return 1;
     }
@@ -5489,7 +5488,7 @@ int __fastcall SrvDoFuncVolcano(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     }
 
     const eD2Skills eSkill = D2Common::Units::Missile::GetSkillId(pUnit);
-    D2SkillsTxt* pSkillTxt = TXT_Skills_GetLineInline(eSkill);
+    D2SkillsTxt* pSkillTxt = GetLine(eSkill);
     if (!pSkillTxt) {
       return 2;
     }
@@ -5555,7 +5554,7 @@ int __fastcall SrvDoFuncRecyclerDelay(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     }
 
     eD2Skills eSkill = D2Common::Units::Missile::GetSkillId(pUnit);
-    D2SkillsTxt* pSkillTxt = TXT_Skills_GetLineInline(eSkill);
+    D2SkillsTxt* pSkillTxt = GetLine(eSkill);
     if (!pSkillTxt) {
       return 2;
     }
@@ -5599,7 +5598,7 @@ int __fastcall SrvDoFuncVineRecyclerDelay(::SGAMEDATA * pGame, D2UnitStrc * pUni
     }
 
     eD2Skills eSkill = D2Common::Units::Missile::GetSkillId(pUnit);
-    D2SkillsTxt* pSkillTxt = TXT_Skills_GetLineInline(eSkill);
+    D2SkillsTxt* pSkillTxt = GetLine(eSkill);
     if (!pSkillTxt) {
       return 2;
     }
@@ -5638,7 +5637,7 @@ int __fastcall SrvDoFuncRabiesPlague(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
       return 2;
     }
 
-    D2SkillsTxt* pSkillTxt = TXT_Skills_GetLineInline(D2Common::Units::Missile::GetSkillId(pUnit));
+    D2SkillsTxt* pSkillTxt = GetLine(D2Common::Units::Missile::GetSkillId(pUnit));
     if (!pSkillTxt) {
       return 2;
     }

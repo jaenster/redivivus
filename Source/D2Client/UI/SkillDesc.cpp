@@ -18,7 +18,6 @@
 #include "Source/D2Client/UI/SkillDesc.data.h"
 #include "Source/D2Common/DataTbls/DataTbls.inline.h"
 #include "Source/D2Common/Units/Units.inline.h"
-#include "Source/D2Common/Skills/Skills.inline.h"
 #include "Source/D2Headers/D2UnitAccess.h"
 
 #ifndef min
@@ -339,7 +338,7 @@ int __stdcall AccumulateAuraBonusDmg(D2UnitStrc * pUnit, int * pnMinDmgAcc, int 
           int nSkillId = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_modifierlist_skill, 0);
           if (nSkillId > 0) {
             eD2Skills eSkill = (eD2Skills)nSkillId;
-            D2SkillsTxt* pSkillsTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
+            D2SkillsTxt* pSkillsTxt = D2Common::Skills::GetLine(eSkill);
             if (pSkillsTxt) {
               int nSkillLevel = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_modifierlist_level, 0);
               if (nSkillLevel > 0) {
@@ -494,10 +493,8 @@ static BOOL __stdcall sFormatRangeWithStrings(uint16_t * wszText, uint16_t nStat
     const int nRatioFrac = nBonusRatio % 0x19 * 10 / 0x19;
     const int nValueInt = nBonusValue / 0x19;
     const int nValueFrac = nBonusValue % 0x19 * 10 / 0x19;
-    if (!nRatioInt) {
-      if (!nRatioFrac && !nValueInt) {
-        return 0;
-      }
+    if (!nRatioInt && !nRatioFrac && !nValueInt) {
+      return 0;
     }
 
     if (nRatioFrac || nValueFrac) {
@@ -1026,7 +1023,7 @@ static BOOL __stdcall sCalcWeaponDamageRange(int * pnMinDamage, int * pnMaxDamag
     int nMaxDmg;
     if (pUnit2) {
       // codegen-chosen: the class read keeps the null test the original's accessor carries
-      D2Common::DATATBLS::ItemTbls::ItemsGetLine(!pUnit2 ? -1 : (int32_t)UnitGetClass(pUnit2));
+      D2Common::DATATBLS::ItemTbls::ItemsGetLine(D2Common::Units::GetClassId(pUnit2));
       if (bUseWeaponStatList) {
         nMinDmg = D2Common::Stats::StatsEx::GetStatForDamageCalc(pUnit, pUnit2, UNITSTAT_mindamage);
         nMaxDmg = D2Common::Stats::StatsEx::GetStatForDamageCalc(pUnit, pUnit2, UNITSTAT_maxdamage);
@@ -2368,7 +2365,7 @@ void __fastcall DrawSkillDmgThrow(D2UnitStrc * pUnit, D2SkillStrc * pSkill, D2Sk
       return;
     }
 
-    D2ItemsTxt* pShieldTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(!pShield ? -1 : UnitGetClass(pShield));
+    D2ItemsTxt* pShieldTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(D2Common::Units::GetClassId(pShield));
     int nMaxDamage = pShieldTxt->nMaxDam;
     int nMinDamage = pShieldTxt->nMinDam;
     D2SkillStrc* pHolyShield = D2Common::Skills::GetSkillByIdAndOwner(pUnit, SKILL_HolyShield, -1);
@@ -2522,7 +2519,7 @@ void __fastcall DrawSkillDmgTrap(D2UnitStrc * pUnit, D2SkillStrc * pSkill, D2Ski
     int32_t nElemType = 0;
     sCalcWeaponDamageRange(&nMinDmgAccum, &nSkillsTxt, &nElemType, 0, pSkill, 0, nullptr, 0, pUnit, 0);
     eD2Skills eSkillId = D2Common::Skills::GetSkillId(pSkill, ".\\UI\\SkillDesc.cpp", 0xd40);
-    D2SkillsTxt* pSkillsTxt2 = (int)eSkillId >= 0 && (int)eSkillId < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkillId : nullptr;
+    D2SkillsTxt* pSkillsTxt2 = D2Common::Skills::GetLine(eSkillId);
     if (!pSkillsTxt2) {
       nTrapDmgBonus = 0;
     } else {
@@ -3178,7 +3175,7 @@ static inline int32_t SKILLDESC_GetPassivePct(D2SkillsTxt * pSkillsTxt, int32_t 
 static int sDescLine2DSkillPassive(int32_t nSkillId, int32_t nSkillLevel, uint16_t * wszText) {
     if (nSkillLevel > 1) {
       const int nLevel = nSkillLevel - 1;
-      D2SkillsTxt* pSkillsTxt = nSkillId >= 0 && nSkillId < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + nSkillId : nullptr;
+      D2SkillsTxt* pSkillsTxt = D2Common::Skills::GetLine((eD2Skills)nSkillId);
 
       sFormatValuePercentage(wszText, 0x10d5, SKILLDESC_GetPassivePct(pSkillsTxt, nLevel), 0);
       AppendStringLine(0x110d, wszText);
@@ -3258,7 +3255,7 @@ int __stdcall HasAnyClassSkill(D2UnitStrc * pUnit) {
     }
 
     for (int nSkillId = 0; nSkillId < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount; nSkillId++) {
-      D2SkillsTxt* pSkillTxt = D2Common::Skills::TXT_Skills_GetLineInline((eD2Skills)nSkillId);
+      D2SkillsTxt* pSkillTxt = D2Common::Skills::GetLine((eD2Skills)nSkillId);
       if (pSkillTxt && pSkillTxt->charclass == (char)D2Common::Units::GetClassId(pUnit)) {
         D2SkillStrc* pSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, (eD2Skills)nSkillId, -1);
         if (pSkill && D2Common::Skills::GetSkillLevel(pUnit, pSkill, 0)) {
@@ -4037,7 +4034,7 @@ void __fastcall BuildSkillTooltip(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t 
       return;
     }
 
-    D2SkillsTxt* pSkillsTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
+    D2SkillsTxt* pSkillsTxt = D2Common::Skills::GetLine(eSkill);
     if (!pSkillsTxt) {
       return;
     }
@@ -4173,7 +4170,7 @@ void __fastcall BuildSkillTooltipNoMaxLevelCheck(D2UnitStrc * pUnit, eD2Skills e
       return;
     }
 
-    D2SkillsTxt* pSkillsTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
+    D2SkillsTxt* pSkillsTxt = D2Common::Skills::GetLine(eSkill);
     if (!pSkillsTxt) {
       return;
     }
@@ -4294,7 +4291,7 @@ void __fastcall BuildSkillShortTooltip(D2UnitStrc * pUnit, eD2Skills eSkill, int
       return;
     }
 
-    D2SkillsTxt* pSkillsTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
+    D2SkillsTxt* pSkillsTxt = D2Common::Skills::GetLine(eSkill);
     if (!pSkillsTxt) {
       return;
     }

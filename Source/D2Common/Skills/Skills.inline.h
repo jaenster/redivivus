@@ -21,7 +21,7 @@ namespace D2Common::Skills {
 
 #ifndef D2_DEFINED_INLINE_0045c4b0
 #define D2_DEFINED_INLINE_0045c4b0
-__attribute__((noinline)) inline D2SkillsTxt * __fastcall GetLine(eD2Skills eSkill) {
+inline D2SkillsTxt * __fastcall GetLine(eD2Skills eSkill) {
     if ((int)eSkill >= 0 && (int)eSkill < ITEMS::Items::sgptDataTable->nTxtSkillsCount) {
       return ITEMS::Items::sgptDataTable->pTxtSkills + eSkill;
     }
@@ -29,15 +29,6 @@ __attribute__((noinline)) inline D2SkillsTxt * __fastcall GetLine(eD2Skills eSki
     return nullptr;
 }
 #endif // D2_DEFINED_INLINE_0045c4b0
-
-// GetLine as the game inlines it at its call sites.
-static inline D2SkillsTxt * TXT_Skills_GetLineInline(eD2Skills eSkill) {
-    if ((int)eSkill >= 0 && (int)eSkill < ITEMS::Items::sgptDataTable->nTxtSkillsCount) {
-      return ITEMS::Items::sgptDataTable->pTxtSkills + eSkill;
-    }
-
-    return nullptr;
-}
 
 #ifndef D2_DEFINED_INLINE_004a89d0
 #define D2_DEFINED_INLINE_004a89d0

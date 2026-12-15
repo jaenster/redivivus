@@ -153,7 +153,6 @@
 #include "Source/D2Common/DataTbls/MissileTbls.inline.h"
 #include "Source/D2Common/DataTbls/MonsterTbls.inline.h"
 #include "Source/D2Common/Seed.inline.h"
-#include "Source/D2Common/Skills/Skills.inline.h"
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Game/Skills/SkillsServer.inline.h"
 #include "Source/D2Game/Skills/SkillAma.h"
@@ -1037,7 +1036,11 @@ void __fastcall UpdatePetMax(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nS
     int nPetMaxCalc;
     eD2Skills eSkill;
     short int* pSkillId;
-    D2SkillsTxt* pSkillTxt = pUnit && UnitGetType(pUnit) == UNIT_PLAYER && nSkillId >= 0 && nSkillId < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + nSkillId : nullptr;
+    if (!pUnit || UnitGetType(pUnit) != UNIT_PLAYER) {
+      return;
+    }
+
+    D2SkillsTxt* pSkillTxt = D2Common::Skills::GetLine((eD2Skills)nSkillId);
     if (!pSkillTxt) {
       return;
     }
@@ -1120,7 +1123,7 @@ static BOOL __stdcall sUseChargedSkillCharge(::SGAMEDATA * pGame, D2SkillStrc * 
     return 1;
 }
 
-using ::D2Common::Skills::TXT_Skills_GetLineInline;
+using ::D2Common::Skills::GetLine;
 
 static inline BOOL IsPlayerInline(D2UnitStrc * pUnit) {
     return pUnit && UnitGetType(pUnit) == UNIT_PLAYER;
@@ -1142,7 +1145,7 @@ BOOL __fastcall CalcManaUse(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills e
       }
     }
 
-    D2SkillsTxt* pSkillTxt = TXT_Skills_GetLineInline(eSkill);
+    D2SkillsTxt* pSkillTxt = GetLine(eSkill);
     if (!pSkillTxt) {
       return 0;
     }
@@ -1661,15 +1664,13 @@ BOOL __fastcall SrvDoFuncRemovePetBySkillParam(::SGAMEDATA * pGame, D2UnitStrc *
     return 1;
 }
 
-using ::D2Common::Skills::TXT_Skills_GetLineInline;
-
 static BOOL __stdcall sCheckSkillTarget(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill) {
     D2UnitStrc* pTarget = UNIT::SUnit::GetTargetEx(pGame, pUnit);
     if (!pTarget) {
       return 1;
     }
 
-    D2SkillsTxt* pSkillTxt = TXT_Skills_GetLineInline(eSkill);
+    D2SkillsTxt* pSkillTxt = GetLine(eSkill);
     if (!pSkillTxt) {
       return 0;
     }
@@ -1703,11 +1704,9 @@ D2_INLINE int32_t __fastcall CalcPerDelayInterval(::SGAMEDATA * pGame, D2UnitStr
     return (pGame->dwGameFrame - 1 + nPerDelay) / nPerDelay * nPerDelay + 1;
 }
 
-using ::D2Common::Skills::TXT_Skills_GetLineInline;
-
 // 1.14d mac: 0026bf10
 BOOL __fastcall SetPeriodicSkillTimer(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLevel, int32_t bReset) {
-    D2SkillsTxt* pSkillTxt = TXT_Skills_GetLineInline(eSkill);
+    D2SkillsTxt* pSkillTxt = GetLine(eSkill);
     if (!pSkillTxt) {
       return 0;
     }
@@ -3560,7 +3559,7 @@ BOOL __fastcall SrvDoFuncShootArrow(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2
 // Server-side skill DoFunc 2: applies on-hit aura/overlay/state effects when an attacker lands a hit. From the skill's SkillsTxt row it (a) sets srvoverlay on the target if the combat-queue entry flags a hit, (b) applies auratargetstate to the target as a timed (auralencalc-duration) stat list with an expire event, and (c) ensures the attacker's own aurastate stat list exists. Aura stats are filled via D2SetAurastatsFromSkills. Marks the attacker with UNITFLAG_SKSRVDOFUNC and processes the combat queue against the current target. Returns BOOL success (0 on missing skill row / target / alloc failure). __fastcall.
 // 1.14d mac: 0026ada8
 BOOL __fastcall SrvDoFuncGenericMeleeHit(::SGAMEDATA * pGame, D2UnitStrc * pAttacker, eD2Skills eSkill, int32_t nSkillLvl) {
-    D2SkillsTxt* pSkillsTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
+    D2SkillsTxt* pSkillsTxt = D2Common::Skills::GetLine(eSkill);
     if (!pSkillsTxt) {
       return 0;
     }
@@ -3819,7 +3818,7 @@ int32_t __fastcall SpawnMissileFunc(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2
     }
 
     int32_t nResult = 0;
-    D2SkillsTxt* pSkillsTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
+    D2SkillsTxt* pSkillsTxt = D2Common::Skills::GetLine(eSkill);
     if (!pSkillsTxt) {
       return 0;
     }
@@ -3947,7 +3946,7 @@ int32_t __fastcall StartCurrentSkill(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
       return 0;
     }
 
-    D2SkillsTxt* pSkillsTxt = TXT_Skills_GetLineInline(eSkill);
+    D2SkillsTxt* pSkillsTxt = GetLine(eSkill);
     if (!pSkillsTxt) {
       return 0;
     }
@@ -4003,7 +4002,7 @@ void __fastcall PeriodicSkillsCallback(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
       if (pSkill) {
         eD2Skills eSkill = D2Common::Skills::GetSkillId(pSkill, ".\\SKILLS\\Skills.cpp", 0xcbb);
         int32_t nSkillLevel = D2Common::Skills::GetSkillLevel(pUnit, pSkill, 1);
-        D2SkillsTxt* pSkillsTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
+        D2SkillsTxt* pSkillsTxt = D2Common::Skills::GetLine(eSkill);
         if (pSkillsTxt && pSkillsTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[5] && !UnitIsDead(pUnit)) {
           SpawnMissileFunc(pGame, pUnit, eSkill, nSkillLevel, 1, 0, 0);
           SetPeriodicSkillTimer(pGame, pUnit, eSkill, nSkillLevel, 1);
@@ -4013,7 +4012,7 @@ void __fastcall PeriodicSkillsCallback(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
 
       GAME::Event::RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_PERIODICSKILLS, -1);
     } else if (nSkillId > 0) {
-      D2SkillsTxt* pSkillsTxt = D2Common::Skills::TXT_Skills_GetLineInline((eD2Skills)nSkillId);
+      D2SkillsTxt* pSkillsTxt = D2Common::Skills::GetLine((eD2Skills)nSkillId);
       if (!pSkillsTxt || pSkillsTxt->aurastate < 0 || (int)pSkillsTxt->aurastate >= D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize) {
         GAME::Event::RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_PERIODICSKILLS, nSkillId);
         return;

@@ -22,7 +22,6 @@
 #include "Source/D2Game/Unit/SUnitDmg.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Common/Units/Units.inline.h"
-#include "Source/D2Common/Skills/Skills.inline.h"
 #include "Source/D2Game/Skills/SkillSor.h"
 #include "Source/D2Headers/D2UnitAccess.h"
 
@@ -186,7 +185,7 @@ BOOL __fastcall SrvStFuncImpale(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skil
 // Server state-start function for the Amazon Strafe skill (SrvStFunc index 8). Checks throwable ammo availability; if present, computes aura range, finds or area-sweeps for a target, clamps the hit count to calc[0]/calc[2] bounds, stores the result and target identity in skill params 1-3, and consumes one ammo unit. If no ammo, triggers weapon durability/break checks and returns FALSE.
 // 1.14d mac: 00246364
 BOOL __fastcall SrvStFuncStrafe(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    D2SkillsTxt* pSkillsTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
+    D2SkillsTxt* pSkillsTxt = D2Common::Skills::GetLine(eSkill);
     if (!pSkillsTxt) {
       return 0;
     }
@@ -687,7 +686,7 @@ BOOL __fastcall SrvDoFuncChargedStrike(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
 // Server do-function continuation for the Amazon Strafe skill (func 012). Each invocation fires one strafe arrow missile toward the current or nearest valid target in the strafe radius, decrements the remaining arrow count (param1), and picks the next target via FindNextUnitInAreaByGUID. Applies AmazonDamagePercentCallback for per-arrow damage scaling. Returns 0 when arrows are exhausted or no target is found.
 // 1.14d mac: 0024769d
 BOOL __fastcall SrvDoFuncStrafeContinue(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    D2SkillsTxt* pSkillTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
+    D2SkillsTxt* pSkillTxt = D2Common::Skills::GetLine(eSkill);
     if (!pSkillTxt) {
       return 0;
     }

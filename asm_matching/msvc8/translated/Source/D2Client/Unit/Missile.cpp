@@ -185,7 +185,6 @@
 #include "Source/D2Common/DataTbls/DataTbls.inline.h"
 #include "Source/D2Common/DataTbls/MissileTbls.inline.h"
 #include "Source/D2Common/Seed.inline.h"
-#include "Source/D2Common/Skills/Skills.inline.h"
 #include "Source/D2Common/Skills/Skills.twin.inline.h"
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Game/Monster/Ai/AI.h"
@@ -2362,7 +2361,7 @@ int32_t __fastcall CltHitFuncMeteorCenter(D2UnitStrc * pUnit, D2UnitStrc * pTarg
 
     const eD2Skills eSkill = D2Common::Units::Missile::GetSkillId(pUnit);
     const int32_t nSkillLevel = D2Common::Units::Missile::GetLevel(pUnit);
-    if (!D2Common::Skills::TXT_Skills_GetLineInline(eSkill)) {
+    if (!D2Common::Skills::GetLine(eSkill)) {
       return 1;
     }
 
@@ -5245,7 +5244,7 @@ void __fastcall CltDoFuncMeteorCenter(D2UnitStrc * pUnit) {
     }
 
     const eD2Skills eSkill = D2Common::Units::Missile::GetSkillId(pUnit);
-    D2SkillsTxt* pSkillTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
+    D2SkillsTxt* pSkillTxt = D2Common::Skills::GetLine(eSkill);
     if (!pSkillTxt) {
       RemoveClientSide(pUnit);
       return;
