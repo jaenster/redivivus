@@ -249,7 +249,7 @@ void __stdcall CopyRunewordRecord(int32_t nRunewordId, char * pSourceRecord);
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Common)
 int32_t __fastcall ParseItemStatCostOrBase(char * szFieldValue, int32_t * pResultType, int32_t nFieldType, int32_t nTableId);
 void __fastcall CompileItemCodeExpression(char * szExpression, char * pRecord, int32_t nOffset, int32_t nSize, int32_t nTxtRow, int32_t nTxtColumn);
-// Loads and compiles items.txt into the engine's runtime ItemsTxt table. Builds the ~194-field D2BinFieldInputStrc schema (code/version/type/damage/req/inv/vendor min-max/quality columns, with code/string/sound/stat/state link resolvers and calc-string compilers), then compiles the weapons, armor and misc .txt files separately and memcpy-merges them into one contiguous sgpTxtItems array (sgpTxtWeapons/sgpTxtArmor/sgpTxtMisc point into it). Registers each item code in the items code link (FillUpTxtLinkSub0x08) unless bUseTxt, saves the itemscode bin, and builds sgpTxtItemsVersion: a short index table of all rows whose version==0 (classic items). __fastcall(pMemory).
+// Merge weapons, armor and miscellaneous items in gsItemsTable, register the codes and index the classic rows.
 // @sourcefile .\DATATBLS\ItemTbls.cpp
 void __fastcall AllocTxtItems(struct D2PoolManagerStrc * pMemory);
 // @sourcefile .\DATATBLS\ItemTbls.cpp
@@ -277,7 +277,7 @@ void __stdcall FreeSetsAndSetItems();
 // Compiles QualityItems.txt into the in-memory pTxtQualityItems table during data-table init. Declares the column schema (nummods, mod1/2 code+param+min+max, effect1/effect2 strings, and the per-equipment-type applicability flags armor/weapon/shield/scepter/wand/staff/bow/boots/gloves/belt) with field types and struct offsets, linking mod codes to the Properties table, then calls DataTbls::CompileTxt (record size 0x70). Post-process: for each row resolves the effect1/effect2 string-table keys via FindString and writes the looked-up string indices back into the record. Side effect: sets the global pTxtQualityItems / nTxtQualityItemsSize. Allocates from pMemory.
 void __fastcall AllocTxtQualityitems(struct D2PoolManagerStrc * pMemory);
 void __stdcall UnloadQualityItemsTxt();
-// Compiles the gems.txt data table into the runtime pTxtGems array via CompileTxt with a 42-field schema (gem name/letter/code plus weapon/helm/shield mod triplets). For each row, resolves the 3-char gem letter code to a string-table index (FindString) stored at +0x2c, and links each gem to its owning item record: writes 0xFFFFFFFF placeholder gem-offset into the item's szCode area (+0x70) and sets sgpTxtItems[code].dwGemOffset to the gem's row index. Called once during item data-table init.
+// Compile the gem rows and store each gem index in the corresponding item in gsItemsTable.
 void __fastcall AllocTxtGems(struct D2PoolManagerStrc * pMemory);
 void __stdcall UnloadGemsTxt();
 void * __stdcall GetGemDataTables();

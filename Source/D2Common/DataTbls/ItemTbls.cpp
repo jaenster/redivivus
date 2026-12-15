@@ -44,7 +44,6 @@ typedef int (__fastcall *CalcGetLinkerIndex_t)(char * szText, int * pOutHasResol
 
 static unsigned int gItemCommon_i_ItemTypeId = 0x646461; D2_STATIC_GUARD(gItemCommon_i_ItemTypeId, "gItemCommon_i_ItemTypeId");
 static D2ItemsTableStrc gsItemsTable = {}; D2_STATIC_GUARD(gsItemsTable, "gsItemsTable");
-static D2ItemsTableStrc sgpTxtItems = {}; D2_STATIC_GUARD(sgpTxtItems, "sgpTxtItems");
 uint16_t * gpItemIndexOldToCurrent = 0; D2_GLOBAL_GUARD(gpItemIndexOldToCurrent, "gpItemIndexOldToCurrent");
 namespace D2Common::DATATBLS::ItemTbls {
 D2MagicAffixTableStrc gsMagicAffixTable = {}; D2_GLOBAL_GUARD(gsMagicAffixTable, "D2Common::DATATBLS::ItemTbls::gsMagicAffixTable");
@@ -134,7 +133,7 @@ void __fastcall CompileItemCodeExpression(char * szExpression, char * pRecord, i
     *(uint32_t*)(pRecord + nOffset) = nCompiledLen;
 }
 
-// Loads and compiles items.txt into the engine's runtime ItemsTxt table. Builds the ~194-field D2BinFieldInputStrc schema (code/version/type/damage/req/inv/vendor min-max/quality columns, with code/string/sound/stat/state link resolvers and calc-string compilers), then compiles the weapons, armor and misc .txt files separately and memcpy-merges them into one contiguous sgpTxtItems array (sgpTxtWeapons/sgpTxtArmor/sgpTxtMisc point into it). Registers each item code in the items code link (FillUpTxtLinkSub0x08) unless bUseTxt, saves the itemscode bin, and builds sgpTxtItemsVersion: a short index table of all rows whose version==0 (classic items). __fastcall(pMemory).
+// Merge weapons, armor and miscellaneous items in gsItemsTable, register the codes and index the classic rows.
 // @sourcefile .\DATATBLS\ItemTbls.cpp
 // 1.14d mac: 00142777
 void __fastcall AllocTxtItems(D2PoolManagerStrc * pMemory) {
@@ -1094,7 +1093,7 @@ D2QualityItemsTxt * __stdcall QualityItemsGetLine(int32_t nIndex) {
     return nullptr;
 }
 
-// Compiles the gems.txt data table into the runtime pTxtGems array via CompileTxt with a 42-field schema (gem name/letter/code plus weapon/helm/shield mod triplets). For each row, resolves the 3-char gem letter code to a string-table index (FindString) stored at +0x2c, and links each gem to its owning item record: writes 0xFFFFFFFF placeholder gem-offset into the item's szCode area (+0x70) and sets sgpTxtItems[code].dwGemOffset to the gem's row index. Called once during item data-table init.
+// Compile the gem rows and store each gem index in the corresponding item in gsItemsTable.
 // 1.14d mac: 0014387c
 void __fastcall AllocTxtGems(D2PoolManagerStrc * pMemory) {
     int nGemsSize;
