@@ -386,7 +386,7 @@ void __fastcall PrepareScene(D2GameViewStrc * pGameView, uint32_t nFlags) {
 }
 
 // One seed step from the given words, stored back high word first.
-static D2_FORCEINLINE uint32_t VIEW_SeedStepFrom(D2SeedStrc * pSeed, uint32_t nLow, uint32_t nHigh) {
+static inline uint32_t VIEW_SeedStepFrom(D2SeedStrc * pSeed, uint32_t nLow, uint32_t nHigh) {
     const uint64_t lNext = nHigh + 0x6ac690c5LL * nLow;
     pSeed->nSeedHigh = (uint32_t)(lNext >> 32);
     pSeed->nSeedLow = (uint32_t)lNext;
