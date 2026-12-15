@@ -148,11 +148,8 @@ static LONG lpAddend_008f03e4 = 0; D2_STATIC_GUARD(lpAddend_008f03e4, "lpAddend_
 
 namespace D2CMP { namespace SRC { namespace CelCmp {
 
-static void __fastcall BitStreamCopyState(D2CodecBitStateStrc * dest, D2CodecBitStateStrc * src) {
-    dest->pStreamStart = src->pStreamStart;
-    dest->pCurWord = src->pCurWord;
-    dest->nReserved08 = src->nReserved08;
-    dest->nBitOffset = src->nBitOffset;
+static inline void __fastcall BitStreamCopyState(D2CodecBitStateStrc* pDest, const D2CodecBitStateStrc* pSrc) {
+    *pDest = *pSrc;
 }
 
 uint8_t * __fastcall BitStreamGetByteOffset(D2CodecBitStateStrc * pBitState) {
@@ -780,21 +777,21 @@ void * __fastcall DecompressAllFrames(uint32_t * pdwCompressedData, D2PoolManage
         BuildInversePaletteFromBitmask(&sPaletteData, aUsedColourBits, &sInversePalette);
       }
 
-      sEqualCellBits = sBitState;
+      CelCmp::BitStreamCopyState(&sEqualCellBits, &sBitState);
       CODEC_SkipBits(&sBitState, nEqualCellSize);
-      sPixelMaskBits = sBitState;
+      CelCmp::BitStreamCopyState(&sPixelMaskBits, &sBitState);
       CODEC_SkipBits(&sBitState, nPixelMaskSize);
-      sEncodingTypeBits = sBitState;
+      CelCmp::BitStreamCopyState(&sEncodingTypeBits, &sBitState);
       CODEC_SkipBits(&sBitState, nEncodingTypeSize);
-      sRawPixelBits = sBitState;
+      CelCmp::BitStreamCopyState(&sRawPixelBits, &sBitState);
       CODEC_SkipBits(&sBitState, nRawPixelSize);
-      sPixelCodeBits = sBitState;
+      CelCmp::BitStreamCopyState(&sPixelCodeBits, &sBitState);
 
       {
         int nBitsUsed = 0;
         sRemapOutput.pData = gaCodecFrameWorkBuffer2;
         sRemapOutput.nSize = 0;
-        sEqualCellBitsPass1 = sEqualCellBits;
+        CelCmp::BitStreamCopyState(&sEqualCellBitsPass1, &sEqualCellBits);
         DecompressFrameData(&sFrameBounds, gaCodecFrameDecodeBuffer, nEqualCellSize ? &sEqualCellBitsPass1 : nullptr, &sPixelMaskBits, nEncodingTypeSize ? &sEncodingTypeBits : nullptr, nRawPixelSize ? &sRawPixelBits : nullptr, &sPixelCodeBits, &sRemapOutput.pData, &nBitsUsed);
         CODEC_SkipBits(&sBitState, nBitsUsed);
       }
@@ -883,7 +880,5 @@ void __stdcall GfxFreeGlobalCriticalSection() {
 
     /* LPCRITICAL_SECTION lpCriticalSection for DeleteCriticalSection */ DeleteCriticalSection(&gCelDecompressCritSect);
 }
-
-static void * keep_0060b160 = (0 ? (BitStreamCopyState(*(D2CodecBitStateStrc * *)0, *(D2CodecBitStateStrc * *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2CMP::SRC::CelCmp
