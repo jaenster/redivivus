@@ -2643,12 +2643,13 @@ BOOL __stdcall SFileDdaSetVolume(D2MPQFileStrc * hFile, int32_t lVolume, int32_t
 }
 
 int __stdcall SFileFileExistsEx(D2ArchiveStrc * pArchive, char * szFileName, uint32_t dwSearchFlags) {
-    D2_CHECKS_BEGIN;
-    D2_CHECK(szFileName);
+    int nArgsValid = -1;
+    STORM_CHECK(nArgsValid, szFileName);
     D2_CHECKS_ASSUME_(szFileName);
-    D2_CHECK(*szFileName != '\0');
-    D2_CHECKS_ASSUME_(*szFileName != '\0');
-    D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
+    STORM_CHECK(nArgsValid, *szFileName != '\0');
+    if (!SErr::CheckParameters(nArgsValid)) {
+      return 0;
+    }
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gSFileCritSect);
     Initialize();
     int nResult = GetFileBlockEntry(pArchive, szFileName, dwSearchFlags, nullptr, nullptr, nullptr);
