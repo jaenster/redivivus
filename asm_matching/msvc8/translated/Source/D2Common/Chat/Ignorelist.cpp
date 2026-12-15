@@ -402,7 +402,7 @@ template<> void TSExplicitList<MappingEntryNode, -572662307>::Constructor3() {
     this->m_terminator.m_next = ~(uintptr_t)pTerminator;
 }
 
-template<> __declspec(noinline) inline void TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>>::ReallocData(uint32_t nAlloc) {
+template<> void TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>>::ReallocData(uint32_t nAlloc) {
     TSExplicitList<::StringEntryNode, -572662307>* pOldData = this->m_data;
     for (uint32_t i = nAlloc; i < this->m_count; i++) {
       pOldData[i].Destructor();
