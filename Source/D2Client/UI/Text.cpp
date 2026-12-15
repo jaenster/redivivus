@@ -2213,9 +2213,6 @@ D2SoundStringKeyStrc gaClassSoundStringKeys[7][74] = {
 static uint16_t gnQuestScrollLine[6] = {}; D2_STATIC_GUARD(gnQuestScrollLine, "gnQuestScrollLine");
 static D2TextBoxStrc * gpTextScrollingBox = 0; D2_STATIC_GUARD(gpTextScrollingBox, "gpTextScrollingBox");
 static RECT gnTextBoxExclusionLeft[16] = {}; D2_STATIC_GUARD(gnTextBoxExclusionLeft, "gnTextBoxExclusionLeft");
-static RECT gnTextBoxExclusionTop[16] = { 0 }; D2_STATIC_GUARD(gnTextBoxExclusionTop, "gnTextBoxExclusionTop");
-static RECT gnTextBoxExclusionRight[16] = { 0 }; D2_STATIC_GUARD(gnTextBoxExclusionRight, "gnTextBoxExclusionRight");
-static RECT gnTextBoxExclusionBottom[16] = { 0 }; D2_STATIC_GUARD(gnTextBoxExclusionBottom, "gnTextBoxExclusionBottom");
 static D2TextBoxStrc * gpStaticTextPopup = 0; D2_STATIC_GUARD(gpStaticTextPopup, "gpStaticTextPopup");
 static uint32_t gdwTextPopupExpireTime = 0; D2_STATIC_GUARD(gdwTextPopupExpireTime, "gdwTextPopupExpireTime");
 // The text UI state: ONE packed 0x9f-byte object. InitTextDisplaySettings clears it with a single
