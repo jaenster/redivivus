@@ -51,6 +51,12 @@
 #   Options after a walked label:
 #     of <label>         the field points to an array of pointers (own_array ... of link): each
 #                        element is followed with that label
+#     rows=<field>:<len>
+#                        of an own_array: it is a window of rows into a larger grid, <len> elements
+#                        each, row r starting field[r] elements past the pointer (field: an int *
+#                        of the record). Walked, written and compared row by row; a window that
+#                        lies in no walked object (a DS1 layer) is memory others write too, checked
+#                        for outside writes before each frame (ReplaySession.h)
 #     first=<n> limit=<len>
 #                        of an array of pointers, only elements first..limit-1 are pointers
 #     poly=<field>&<mask>:<Record>
@@ -516,7 +522,7 @@ D2DrlgAnimTileGridStrc.ppTileData own_array len=nFrames of link # D2DrlgTileData
 D2DrlgAnimTileGridStrc.pNext link # list owned by D2DrlgTileGridStrc.pAnimTiles
 
 # == D2DrlgGridStrc ==
-D2DrlgGridStrc.pCellsFlags own_array len=nWidth*nHeight # right after the row offsets in their block (InitGridCells DrlgGrid.cpp:390), or a window into a parent grid's cells (bIsSubGrid, DrlgGrid.cpp:449: then an object inside that one)
+D2DrlgGridStrc.pCellsFlags own_array len=nWidth*nHeight rows=pCellsRowOffsets:nWidth # right after the row offsets in their block (InitGridCells DrlgGrid.cpp:390), or a window into a parent grid's cells (bIsSubGrid: InitGridFromTileData DrlgGrid.cpp:449, row starts nParentRowStride apart; then an object inside that one), or into a preset map's DS1 layer (InitGridsFromDS1File Preset.cpp:1198: the process-wide DS1 cache, which single player's client writes too)
 D2DrlgGridStrc.pCellsRowOffsets own_array len=nHeight # alloc DrlgGrid.cpp:384/421/450 / free DrlgGrid.cpp:482 FreeGrid
 
 # == D2TileLibraryHashRefStrc ==

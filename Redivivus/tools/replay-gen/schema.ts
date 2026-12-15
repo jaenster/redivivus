@@ -18,7 +18,10 @@ export interface Len { cstr?: boolean; terms: LenTerm[]; div?: number }   // pro
 // poly: the pointee's record is picked by a flag of it: (field & mask) != 0 -> ifSet, else the
 // pointer's own (or 'as') record. of: own_array of pointers, each element labelled so.
 export interface Poly { field: string; mask: number; ifSet: string }
-export interface Label { kind: LabelKind; asset?: string; len?: Len; as?: string; of?: { kind: LabelKind; target?: string }; poly?: Poly; first?: number; limit?: Len; cap?: Len; line: number; note: string }
+// rows: an own_array laid out in rows (a window into a larger grid): field is the record's array of
+// row starts (element offsets from the pointer, one per row), len the elements of one row.
+export interface Rows { field: string; len: Len }
+export interface Label { kind: LabelKind; asset?: string; len?: Len; as?: string; of?: { kind: LabelKind; target?: string }; poly?: Poly; first?: number; limit?: Len; cap?: Len; rows?: Rows; line: number; note: string }
 export interface Case { values: number[]; members: string[] }
 export interface When { owner: string; field: string; on: string; cases: Case[]; otherwise: "skip" | "raw"; line: number }
 export interface TxtTable { rec: string; name: string; base: string; count: string; line: number }
@@ -128,12 +131,17 @@ export function parseSchema(path: string): Schema {
       L.asset = words[2];
       words.splice(2, 1);
     }
-    const rest = words.slice(2).join(" ").split(/\s+(?=(?:len|limit|first|poly|cap)=|of\s|as\s)/);
+    const rest = words.slice(2).join(" ").split(/\s+(?=(?:len|limit|first|poly|cap|rows)=|of\s|as\s)/);
     for (const w of rest.filter(Boolean)) {
       if (w.startsWith("len=")) L.len = parseLen(w.slice(4), line);
       else if (w.startsWith("limit=")) L.limit = parseLen(w.slice(6), line);
       else if (w.startsWith("cap=")) L.cap = parseLen(w.slice(4), line);
       else if (w.startsWith("first=")) L.first = Number(w.slice(6));
+      else if (w.startsWith("rows=")) {
+        const m = w.slice(5).match(/^([A-Za-z_]\w*):(.+)$/);
+        if (!m) throw new SchemaError(`line ${line}: rows=<row starts field>:<row length>`);
+        L.rows = { field: m[1], len: parseLen(m[2], line) };
+      }
       else if (w.startsWith("poly=")) {
         const m = w.slice(5).match(/^([\w.]+)&(0x[0-9a-fA-F]+|\d+):(\S+)$/);
         if (!m) throw new SchemaError(`line ${line}: poly=<field>&<mask>:<Record>`);
@@ -146,6 +154,7 @@ export function parseSchema(path: string): Schema {
       else throw new SchemaError(`line ${line}: unexpected '${w}'`);
     }
     if (kind === "own_array" && !L.len) throw new SchemaError(`line ${line}: own_array needs len=`);
+    if (L.rows && kind !== "own_array") throw new SchemaError(`line ${line}: rows= needs own_array`);
     if (!note && !SKIP_LABELS.includes(kind)) throw new SchemaError(`line ${line}: ${key} needs its evidence after '#'`);
     s.labels.set(key, L);
   });

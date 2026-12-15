@@ -20,7 +20,9 @@
 //               buffer as HandleAnyIncomingPacket dequeued it in its mode n loop (0 setup, 1 in
 //               game, 2 system), the client ID in front of the packet.
 //   kClock      u8 clock (Win32PosixClockId, or kClockTime32: the C library's _time32, seconds),
-//               u64 value
+//               u64 value, [u32 caller]: the 1.14d address the read returned to (the clock call's
+//               return address, or for Fog's GetHighResolutionTime its caller's), when the host
+//               gave it (version 3; 0 or absent: not given)
 //   kFileRead   str name, u32 length, bytes
 //   kShared     u32 entries, per entry: str name, u32 length, bytes (process-wide globals): all of
 //               them at frame zero, then those that changed before a kTick or a kPacketIn,
@@ -31,6 +33,13 @@
 //               u32 object ID, u32 length, bytes (every object whose writing changed, and every
 //               object of an `always` record)
 //   kEnd        nothing
+//   kOutside    u32 entries, per entry: u32 object ID, u32 length, bytes (the object's whole writing):
+//               memory of the state that something other than the server wrote between two
+//               server turns (single player's client, building its own rooms over the DS1 layers
+//               the server's preset rooms are windows into). Written before the record it
+//               precedes (a kTick, a kPacketIn, or the kDelta of a frame whose turn took no
+//               packet); a replay writes it into the live game there and takes it as the
+//               recorded state of those objects.
 //
 // A log ends with kEnd. One without it was cut short (the process exited without closing it, or
 // was killed): it is read up to its last whole record and marked truncated. The writer flushes
@@ -46,8 +55,10 @@
 
 namespace Replay {
 
-// 2: function IDs are 1.14d addresses (ReplayHost.h); 1 had distances from an anchor.
-constexpr uint32_t kLogVersion = 2;
+// 3: kOutside records and the clock's caller. 2: function IDs are 1.14d addresses (ReplayHost.h);
+// 1 had distances from an anchor. Readers take 2 and 3.
+constexpr uint32_t kLogVersion = 3;
+constexpr uint32_t kLogVersionOldest = 2;
 constexpr uint32_t kPacketBufferSize = 512;
 constexpr uint8_t kClockTime32 = 7;
 
@@ -62,9 +73,11 @@ enum class Tag : uint8_t {
     FileWrite = 8,
     Delta = 9,
     End = 10,
+    Outside = 11,
 };
 
 struct LogHeader {
+    uint32_t nVersion = kLogVersion;
     uint64_t nSchemaHash = 0;
     std::vector<std::string> aRecordNames;
     std::vector<std::pair<std::string, std::string>> aConfig;

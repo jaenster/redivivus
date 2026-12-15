@@ -9,6 +9,13 @@
 // pointer into an object already found (its start or inside it) is not a new object. Embedded
 // records and the live member of a union are part of their owner.
 //
+// A window of rows (an own_array with rows=, ReplaySchema.h FieldDesc::tRowLen: a room's grid into
+// the larger grid of its level or preset map) is written row by row, nothing between its rows, and
+// is the allocation of no other object: a pointer finds it only at its start. One that lies in no
+// walked object (a DS1 layer of the process-wide DS1 cache) is memory other code writes too: in
+// single player the client builds its own rooms over the same layers. Those windows are marked
+// (Object::bOutside) for the recorder's outside-write check (ReplaySession.h).
+//
 // Objects that lie inside another object's bytes (a pointer into a block found before the block
 // itself, or an array that runs past the end of the record it starts in) keep their own ID and
 // name the outermost object they lie in and where (Object::nParent): restoring them places them
@@ -54,7 +61,25 @@ struct Object {
     uint32_t nParent = kNoParent;
     uint32_t nParentOffset = 0;
     std::string sPath;        // how the walk first reached it (only when asked for)
+    // Not in the log, only in a live snapshot: a window of rows has nCount / nRowLen rows of nRowLen
+    // elements, row r nRowStarts[r] elements past nAddr (nRowStarts: the live int array of row
+    // starts); nRowLen 0: the elements follow each other. nCapacity of a window is its span (its
+    // last row's start plus a row). bOutside: a window in no walked object (shared memory that
+    // others write).
+    uint32_t nRowLen = 0;
+    uintptr_t nRowStarts = 0;
+    bool bOutside = false;
 };
+
+// The address of element k of a live object (a window's rows taken into account).
+uintptr_t ElementAddr(const Object & o, uint32_t k);
+// A scalar array's writing as the walk takes it (rows of a window in order), and back: aBytes into
+// the live object's elements (false when the length is not the object's).
+void ReadElements(const Object & o, std::vector<uint8_t> * paBytes);
+bool WriteElements(const Object & o, const uint8_t * pBytes, size_t nBytes);
+// The rows of a window as the game laid them: false when the row starts are not a window (no
+// array, not ascending by at least a row, or contiguous: then it is a plain array).
+bool WindowRows(uintptr_t nRowStarts, uint32_t nCount, uint32_t nRowLen, uint32_t * pnSpan);
 
 struct WalkStats {
     uint32_t nUnresolved = 0;   // pointers to nothing found
@@ -62,6 +87,8 @@ struct WalkStats {
     uint32_t nSkipped = 0;      // fields not written (infra, client, undefined, vtable)
     uint32_t nInside = 0;       // objects inside another object's bytes
     uint32_t nUnknownFunctions = 0;  // code pointers the host has no address for (in nUnresolved)
+    uint32_t nWindows = 0;           // windows of rows written as their own object
+    uint32_t nOutside = 0;           // of them, in no walked object (bOutside)
 };
 
 // Where the walk is: the record and field it reads now and the record's address. For a host that

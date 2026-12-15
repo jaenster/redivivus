@@ -46,6 +46,8 @@ struct RestoreResult {
     uint32_t nAllocated = 0;
     uint32_t nInside = 0;
     uint32_t nPointers = 0;
+    uint32_t nWindows = 0;            // windows of rows laid back row by row
+    uint32_t nWindowsLinear = 0;      // windows of a log from before rows: given a block of their span
     uint32_t nUnresolved = 0;         // written unresolved: restored as null
     uint32_t nMissing = 0;            // a unit, txt row, function or asset not found: null
     std::vector<std::string> aMissing;  // the first few, for the report

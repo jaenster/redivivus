@@ -417,9 +417,9 @@ std::string RestoreReport::Text() const {
     char sz[400];
     snprintf(sz, sizeof(sz),
         "restore: %s%s; %u objects allocated, %u inside others, %u pointers (%u unresolved, %u not found); %u allocator fields, %u clients, "
-        "%u rooms' tile projects\n",
+        "%u rooms' tile projects; windows %u by rows, %u from the elements after their start\n",
         bOk ? "ok" : "failed: ", bOk ? "" : sError.c_str(), tCore.nAllocated, tCore.nInside, tCore.nPointers, tCore.nUnresolved, tCore.nMissing,
-        nPoolFields, nClients, nRoomTileProjects);
+        nPoolFields, nClients, nRoomTileProjects, tCore.nWindows, tCore.nWindowsLinear);
     std::string s = sz;
     for (const std::string & m : tCore.aMissing) {
         s += "restore: not found: " + m + "\n";

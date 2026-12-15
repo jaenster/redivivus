@@ -92,6 +92,12 @@ struct FieldDesc {
     // OwnArray: the elements allocated when more than written (a capacity the game grows into);
     // unset: tLen.
     LenDesc tCap;
+    // OwnArray laid out in rows (tRowLen set): a window into a larger grid. The tLen elements are
+    // tLen / tRowLen rows of tRowLen elements; row r starts nRowStarts[r] elements past the pointer,
+    // nRowStarts the int array the record's pointer at nRowsAt holds. The walk reads and writes
+    // the window row by row, and nothing between its rows (those cells are other rooms').
+    uint32_t nRowsAt;
+    LenDesc tRowLen;
 };
 
 struct UnionCase {
@@ -161,6 +167,9 @@ struct Schema {
     uint32_t (*pfnExpr)(uint32_t nExpr, uint32_t nIndex, const void * pOwner);
     const char * const * pAssetKinds;  // the asset kinds, by FieldDesc::nTxt of an Asset pointer
     uint32_t nAssetKinds;
+    // The hash this schema had before own arrays could be laid out in rows: a log of that hash wrote
+    // each window as the elements that follow its start (read so, ReplaySession.h).
+    uint64_t nHashBeforeRows;
 };
 
 // Asset pointers (Label::Asset), defined by the game side of the replay (ReplayGame.cpp): the key of

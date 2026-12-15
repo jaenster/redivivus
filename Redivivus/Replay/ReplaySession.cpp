@@ -37,6 +37,24 @@ void GetTable(Reader & r, std::vector<Object> * pa) {
     }
 }
 
+void ReadOutside(Reader & r, OutsideWrites * pa) {
+    const uint32_t n = r.U32();
+    for (uint32_t i = 0; i < n && !r.Bad(); i++) {
+        const uint32_t nId = r.U32();
+        const uint32_t nLen = r.U32();
+        const uint8_t * p = r.Raw(nLen);
+        if (p) {
+            pa->emplace_back(nId, std::vector<uint8_t>(p, p + nLen));
+        }
+    }
+}
+
+void Append(OutsideWrites * pa, OutsideWrites && b) {
+    for (auto & x : b) {
+        pa->push_back(std::move(x));
+    }
+}
+
 bool SameTable(const std::vector<Object> & a, const std::vector<Object> & b) {
     if (a.size() != b.size()) {
         return false;
@@ -96,11 +114,63 @@ void Recorder::WriteShared(bool bAll) {
     m_tLog.Write(Tag::Shared, s);
 }
 
-void Recorder::ClockRead(uint32_t nClock, uint64_t nValue) {
+void Recorder::ClockRead(uint32_t nClock, uint64_t nValue, uint32_t nCaller) {
     Bytes c;
     c.U8((uint8_t)nClock);
     c.U64(nValue);
+    if (nCaller) {
+        c.U32(nCaller);
+    }
     m_tLog.Write(Tag::Clock, c);
+}
+
+void Recorder::TakeOutsideBase() {
+    m_aOutside.clear();
+    m_aOutsideBase.clear();
+    for (size_t i = 0; i < m_tPrev.aObjects.size(); i++) {
+        if (m_tPrev.aObjects[i].bOutside) {
+            m_aOutside.push_back((uint32_t)i);
+            m_aOutsideBase.push_back(m_tPrev.aBlobs[i]);
+        }
+    }
+}
+
+void Recorder::TurnStart() {
+    if (!m_tLog.IsOpen()) {
+        return;
+    }
+    Bytes body;
+    uint32_t n = 0;
+    std::vector<uint8_t> a;
+    for (size_t k = 0; k < m_aOutside.size(); k++) {
+        const uint32_t nId = m_aOutside[k];
+        ReadElements(m_tPrev.aObjects[nId], &a);
+        if (a == m_aOutsideBase[k]) {
+            continue;
+        }
+        body.U32(nId);
+        body.U32((uint32_t)a.size());
+        body.Raw(a.data(), a.size());
+        m_aOutsideBase[k] = a;
+        // The recorded state of the object is now this: the frame's delta is what the server
+        // changes on top of it (a replay takes the record as that state too).
+        m_tPrev.aBlobs[nId] = a;
+        n++;
+    }
+    if (!n) {
+        return;
+    }
+    Bytes b;
+    b.U32(n);
+    b.Raw(body.a.data(), body.a.size());
+    m_tLog.Write(Tag::Outside, b);
+    m_nOutsideWrites += n;
+}
+
+void Recorder::TurnEnd() {
+    for (size_t k = 0; k < m_aOutside.size(); k++) {
+        ReadElements(m_tPrev.aObjects[m_aOutside[k]], &m_aOutsideBase[k]);
+    }
 }
 
 void Recorder::FrameZero(const void * pGame, uint32_t nGameFrame, const std::vector<SharedGlobal> & aShared) {
@@ -115,6 +185,7 @@ void Recorder::FrameZero(const void * pGame, uint32_t nGameFrame, const std::vec
         b.Raw(a.data(), a.size());
     }
     m_tLog.Write(Tag::FrameZero, b);
+    TakeOutsideBase();
     if (!bCaptureClock) {
         return;
     }
@@ -123,6 +194,7 @@ void Recorder::FrameZero(const void * pGame, uint32_t nGameFrame, const std::vec
 }
 
 void Recorder::BeginFrame(uint32_t nGameFrame) {
+    TurnStart();
     WriteShared(false);
     Bytes b;
     b.U32(nGameFrame);
@@ -195,6 +267,7 @@ void Recorder::EndFrame(const void * pGame, uint32_t nGameFrame) {
     m_tLog.Write(Tag::Delta, b);
     m_tLog.Flush();
     m_tPrev = std::move(s);
+    TakeOutsideBase();
     m_nFrames++;
 }
 
@@ -237,6 +310,9 @@ std::string FrameResult::Report(uint32_t nMax) const {
         if (!sClockFirst.empty()) {
             s += "frame " + std::to_string(nGameFrame) + ": error: " + sClockFirst + "\n";
         }
+        if (!sClockLeftCallers.empty()) {
+            s += "frame " + std::to_string(nGameFrame) + ": note: the reads not made returned to " + sClockLeftCallers + "\n";
+        }
     }
     return s;
 }
@@ -245,7 +321,8 @@ bool Player::Open(const std::string & sPath, std::string * psError) {
     if (!ReadLog(sPath, &m_tHeader, &m_aRecords, psError)) {
         return false;
     }
-    if (m_tHeader.nSchemaHash != GeneratedSchema().nHash) {
+    m_bLinearWindows = m_tHeader.nSchemaHash == GeneratedSchema().nHashBeforeRows && m_tHeader.nSchemaHash != GeneratedSchema().nHash;
+    if (m_tHeader.nSchemaHash != GeneratedSchema().nHash && !m_bLinearWindows) {
         *psError = sPath + ": recorded with another schema (regenerate or replay with the build that recorded it)";
         return false;
     }
@@ -313,22 +390,86 @@ uint32_t Player::SetShared(const SharedValues & aValues, const std::vector<Share
     return nDiffer;
 }
 
+uint32_t Player::ApplyOutside(const OutsideWrites & aWrites) {
+    uint32_t n = 0;
+    for (const auto & x : aWrites) {
+        const uint32_t nId = x.first;
+        if (nId >= m_tLive.aObjects.size() || !WriteElements(m_tLive.aObjects[nId], x.second.data(), x.second.size())) {
+            m_nOutsideFailed++;
+            continue;
+        }
+        n++;
+    }
+    return n;
+}
+
+CompareResult Player::CompareLive(const Snapshot & s, bool bResync) {
+    CompareOptions o = tOptions;
+    o.bResync = bResync;
+    if (!m_bLinearWindows) {
+        return Compare(GeneratedSchema(), m_aObjects, m_aBlobs, s, o);
+    }
+    // A log from before rows: a window's writing there is the nCount elements after its start. Of
+    // the window's cells, those within that run are compared; the others take the live value. Its
+    // run could lie inside another window's run (recorded nested there); a window is never nested
+    // now, so its nesting is taken from the live walk.
+    struct Swapped {
+        size_t i;
+        uint32_t nCapacity, nParent, nParentOffset;
+        std::vector<uint8_t> a;
+    };
+    std::vector<Swapped> aSwapped;
+    const size_t n = m_aObjects.size() < s.aObjects.size() ? m_aObjects.size() : s.aObjects.size();
+    for (size_t i = 0; i < n; i++) {
+        const Object & b = s.aObjects[i];
+        Object & a = m_aObjects[i];
+        if (!b.nRowLen || a.nRecord != kBytesRecord || b.nRecord != kBytesRecord || a.nCount != b.nCount ||
+            m_aBlobs[i].size() != s.aBlobs[i].size()) {
+            continue;
+        }
+        const std::vector<uint8_t> & aRec = m_aBlobs[i];
+        std::vector<uint8_t> aWin = s.aBlobs[i];
+        const size_t e = b.nElemSize;
+        for (uint32_t k = 0; k < b.nCount; k++) {
+            const size_t nAt = (size_t)((ElementAddr(b, k) - b.nAddr) / e);
+            if ((nAt + 1) * e <= aRec.size()) {
+                memcpy(aWin.data() + k * e, aRec.data() + nAt * e, e);
+            }
+        }
+        aSwapped.push_back(Swapped{i, a.nCapacity, a.nParent, a.nParentOffset, std::move(aWin)});
+        a.nCapacity = b.nCapacity;
+        a.nParent = b.nParent;
+        a.nParentOffset = b.nParentOffset;
+        m_aBlobs[i].swap(aSwapped.back().a);
+    }
+    CompareResult r = Compare(GeneratedSchema(), m_aObjects, m_aBlobs, s, o);
+    for (Swapped & x : aSwapped) {
+        m_aBlobs[x.i].swap(x.a);
+        m_aObjects[x.i].nCapacity = x.nCapacity;
+        m_aObjects[x.i].nParent = x.nParent;
+        m_aObjects[x.i].nParentOffset = x.nParentOffset;
+    }
+    return r;
+}
+
 FrameResult Player::FrameZero(const void * pGame, bool bResync) {
     WalkOptions w;
     w.bPaths = true;
-    const Snapshot s = Take(GeneratedSchema(), pGame, w);
-    CompareOptions o = tOptions;
-    o.bResync = bResync;
+    m_tLive = Take(GeneratedSchema(), pGame, w);
     FrameResult r;
     r.nGameFrame = m_nFrameZeroGameFrame;
-    r.tState = Compare(GeneratedSchema(), m_aObjects, m_aBlobs, s, o);
+    r.tState = CompareLive(m_tLive, bResync);
     return r;
 }
 
 bool Player::NextFrame(FrameInputs * pInputs) {
     pInputs->aPackets.clear();
     pInputs->aShared.clear();
+    pInputs->aOutside.clear();
+    pInputs->aOutsideLast.clear();
     SharedValues aShared;
+    OutsideWrites aOutside;
+    m_aClockCallers.clear();
     m_aExpectedOut.clear();
     m_aClock.clear();
     m_nClockMismatches = 0;
@@ -346,7 +487,20 @@ bool Player::NextFrame(FrameInputs * pInputs) {
             m_nFrame = pInputs->nGameFrame = r.U32();
             pInputs->aShared = std::move(aShared);
             aShared.clear();
+            pInputs->aOutside = std::move(aOutside);
+            aOutside.clear();
             break;
+        case Tag::Outside: {
+            // The recorded state of those objects from here on, applied to the live game or not.
+            const size_t nFrom = aOutside.size();
+            ReadOutside(r, &aOutside);
+            for (size_t i = nFrom; i < aOutside.size(); i++) {
+                if (aOutside[i].first < m_aBlobs.size()) {
+                    m_aBlobs[aOutside[i].first] = aOutside[i].second;
+                }
+            }
+            break;
+        }
         case Tag::Shared: {
             const uint32_t n = r.U32();
             for (uint32_t i = 0; i < n && !r.Bad(); i++) {
@@ -361,6 +515,8 @@ bool Player::NextFrame(FrameInputs * pInputs) {
             PacketIn p;
             p.aShared = std::move(aShared);
             aShared.clear();
+            p.aOutside = std::move(aOutside);
+            aOutside.clear();
             p.nClientId = r.U32();
             p.nSize = r.U32();
             const uint8_t * b = r.Raw(kPacketBufferSize);
@@ -374,6 +530,7 @@ bool Player::NextFrame(FrameInputs * pInputs) {
         case Tag::Clock: {
             const uint32_t nClock = r.U8();
             m_aClock.emplace_back(nClock, r.U64());
+            m_aClockCallers.push_back(r.Done() ? 0 : r.U32());
             break;
         }
         case Tag::PacketOut: {
@@ -388,6 +545,7 @@ bool Player::NextFrame(FrameInputs * pInputs) {
             break;
         }
         case Tag::Delta:
+            Append(&pInputs->aOutsideLast, std::move(aOutside));
             m_pDelta = &rec;
             m_nAt++;
             m_bClock = true;
@@ -408,6 +566,15 @@ FrameResult Player::EndFrame(const void * pGame, const std::vector<PacketOut> & 
     res.nClockMismatches = m_nClockMismatches;
     res.nClockLeft = (uint32_t)m_aClock.size();
     res.sClockFirst = m_sClockFirst;
+    // The reads not made are the last ones logged (the log serves them in order).
+    char szCaller[16];
+    for (size_t i = m_aClockCallers.size() - (m_aClock.size() < m_aClockCallers.size() ? m_aClock.size() : m_aClockCallers.size());
+         i < m_aClockCallers.size(); i++) {
+        if (m_aClockCallers[i]) {
+            snprintf(szCaller, sizeof(szCaller), "%s%08x", res.sClockLeftCallers.empty() ? "" : ",", m_aClockCallers[i]);
+            res.sClockLeftCallers += szCaller;
+        }
+    }
     if (m_pDelta) {
         Reader r(m_pDelta->aPayload);
         r.U32();
@@ -427,10 +594,8 @@ FrameResult Player::EndFrame(const void * pGame, const std::vector<PacketOut> & 
     }
     WalkOptions w;
     w.bPaths = true;
-    const Snapshot s = Take(GeneratedSchema(), pGame, w);
-    CompareOptions o = tOptions;
-    o.bResync = bResync;
-    res.tState = Compare(GeneratedSchema(), m_aObjects, m_aBlobs, s, o);
+    m_tLive = Take(GeneratedSchema(), pGame, w);
+    res.tState = CompareLive(m_tLive, bResync);
     // Outgoing packets, in order.
     char sz[200];
     const size_t nOut = aOutgoing.size() > m_aExpectedOut.size() ? aOutgoing.size() : m_aExpectedOut.size();

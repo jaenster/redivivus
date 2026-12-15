@@ -12,6 +12,17 @@
 // after it (Game::Network, Game::Flush: the original's loop flushes after each frame), the vital
 // stats it queues there included.
 //
+// Outside writes. In single player the client runs in the server's process and thread, between the
+// server's turns, and some of the state the server walks is memory the client writes too: a preset
+// room's grids are windows into the DS1 file's layers, and the DS1 cache is one per process, so the
+// client's own rooms over the same layers set their border flags in it (ReplayState.h, windows).
+// The recorder checks that memory (the windows in no walked object) at the start of each server
+// turn against what it held when the last turn ended, and logs what changed as an input
+// (kOutside) that the replay writes into its game before the turn, as it sets the shared globals.
+// Only that memory is checked: everything else the walk reaches is the game's own allocation, which
+// nothing but the server writes. The host marks the turns (TurnStart, TurnEnd); BeginFrame checks
+// too, so a host that marks none checks once per frame.
+//
 // A replay of it: Open, FrameZero (compare a fresh game, made and joined the same way, with the
 // recording, and restore the recorded scalars), then per frame NextFrame (the inputs to feed; the clock is served from
 // the log while the frame runs) and EndFrame (compare the state and the outgoing packets).
@@ -38,9 +49,12 @@ struct SharedGlobal {
 
 // Recorded values of shared globals, by name.
 using SharedValues = std::vector<std::pair<std::string, std::vector<uint8_t>>>;
+// Outside writes (kOutside): object ID, the object's whole writing.
+using OutsideWrites = std::vector<std::pair<uint32_t, std::vector<uint8_t>>>;
 
 struct PacketIn {
     SharedValues aShared;  // the shared globals that changed since the last record, set before it
+    OutsideWrites aOutside;  // outside writes logged before it (Player::ApplyOutside before it)
     uint32_t nClientId = 0;
     uint32_t nSize = 0;
     uint8_t nForm = 0;
@@ -66,14 +80,22 @@ public:
     // From here on BeginFrame and Packet log the shared globals that changed before their record.
     void FrameZero(const void * pGame, uint32_t nGameFrame, const std::vector<SharedGlobal> & aShared = {});
     void BeginFrame(uint32_t nGameFrame);
+    // The server's turn starts (single player: HandleAnyIncomingPacket, before the frame's packets
+    // and the frame): the outside-writable windows that changed since the last turn ended are
+    // logged (kOutside). BeginFrame does this too.
+    void TurnStart();
+    // The server's turn ended (packets taken, the frame and its flush run, or only packets): what
+    // the windows hold now is the server's own writing.
+    void TurnEnd();
     // A packet as the server's receive path hands it on: the whole buffer and the size it read.
     // nForm: 0, or 1 + the dequeue mode for a buffer taken at the dequeue (ReplayLog.h).
     void Packet(uint32_t nClientId, const uint8_t * pBuffer, uint32_t nSize, uint8_t nForm = 0);
     void FileRead(const std::string & sName, const void * p, uint32_t n);
     void FileWrite(const std::string & sName, const void * p, uint32_t n);
     void Outgoing(uint32_t nClientId, const std::vector<uint8_t> & aBytes);
-    // A clock read the host captured itself (with bCaptureClock off): clock ID, value.
-    void ClockRead(uint32_t nClock, uint64_t nValue);
+    // A clock read the host captured itself (with bCaptureClock off): clock ID, value, and the
+    // 1.14d address it returned to (0: not known).
+    void ClockRead(uint32_t nClock, uint64_t nValue, uint32_t nCaller = 0);
     // The state delta of the frame just run.
     void EndFrame(const void * pGame, uint32_t nGameFrame);
     void End();
@@ -82,14 +104,20 @@ public:
     bool bCaptureClock = true;
 
     uint32_t Frames() const { return m_nFrames; }
+    uint32_t OutsideLogged() const { return m_nOutsideWrites; }   // objects logged in kOutside records
+    uint32_t OutsideWindows() const { return (uint32_t)m_aOutside.size(); }  // windows checked now
     uint64_t LogBytes() const { return m_tLog.Size(); }
     const Snapshot & Last() const { return m_tPrev; }
 
 private:
     void StopClock();
     void WriteShared(bool bAll);
+    void TakeOutsideBase();
 
     LogWriter m_tLog;
+    std::vector<uint32_t> m_aOutside;                    // the windows checked (IDs in m_tPrev)
+    std::vector<std::vector<uint8_t>> m_aOutsideBase;    // what each held when the last turn ended
+    uint32_t m_nOutsideWrites = 0;
     Snapshot m_tPrev;
     std::vector<SharedGlobal> m_aShared;
     std::vector<std::vector<uint8_t>> m_aSharedLast;
@@ -99,6 +127,8 @@ private:
 
 struct FrameInputs {
     SharedValues aShared;  // the shared globals that changed, set before the frame's packets
+    OutsideWrites aOutside;      // outside writes before the frame's packets
+    OutsideWrites aOutsideLast;  // outside writes after its packets, before the frame runs
     uint32_t nGameFrame = 0;
     std::vector<PacketIn> aPackets;
 };
@@ -111,6 +141,7 @@ struct FrameResult {
     uint32_t nClockMismatches = 0;     // clock reads the log could not serve in order
     uint32_t nClockLeft = 0;           // logged clock reads the replay did not make
     std::string sClockFirst;           // the first clock read the log could not serve, and from where
+    std::string sClockLeftCallers;     // the 1.14d addresses the reads not made returned to, when logged
     bool Green() const { return tState.nFields == 0 && !tState.bShape && !nPacketMismatches && !nClockMismatches && !nClockLeft; }
     std::string Report(uint32_t nMax) const;
 };
@@ -135,6 +166,15 @@ public:
     void RestoreShared(const std::vector<SharedGlobal> & aShared);
     // Sets the shared globals to recorded values; returns how many held another value.
     static uint32_t SetShared(const SharedValues & aValues, const std::vector<SharedGlobal> & aShared);
+    // Writes outside writes into the live game (the objects of the last snapshot FrameZero or
+    // EndFrame took); returns how many were written. NextFrame has taken them as the recorded
+    // state already: a replay that does not apply them differs there.
+    uint32_t ApplyOutside(const OutsideWrites & aWrites);
+    uint32_t OutsideFailed() const { return m_nOutsideFailed; }  // writes that found no such live object
+    // The log is from before windows were written by rows (Schema::nHashBeforeRows): its windows
+    // hold the elements that followed their start. The compare takes those of a window's cells
+    // (the cells the window shares with that run) and leaves the others out.
+    bool LinearWindows() const { return m_bLinearWindows; }
     // Compares the fresh game with frame zero; with bResync restores the recorded scalars.
     FrameResult FrameZero(const void * pGame, bool bResync);
     // The next frame's inputs; false at the end of the log. Serves the frame's clock reads from
@@ -150,9 +190,14 @@ public:
 
 private:
     void StopClock();
+    CompareResult CompareLive(const Snapshot & tLive, bool bResync);
 
     LogHeader m_tHeader;
     bool m_bWidened = false;
+    bool m_bLinearWindows = false;
+    Snapshot m_tLive;  // the last live snapshot (for ApplyOutside)
+    uint32_t m_nOutsideFailed = 0;
+    std::vector<uint32_t> m_aClockCallers;
     WidthStats m_tWidth;
     bool m_bClock = false;
     std::vector<LogRecord> m_aRecords;

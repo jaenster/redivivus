@@ -32,6 +32,9 @@ struct rr_recorder {
     uint32_t nNextFrame = 0;
     bool bFrameZero = false;
     bool bTickOpen = false;
+    bool bTurns = false;   // the host marks the server's turns (rr_turn_start)
+    bool bInTurn = false;
+    uint32_t nClocksBetweenTurns = 0;
 };
 
 namespace {
@@ -269,12 +272,59 @@ void rr_packet_out(rr_recorder * r, uint32_t client, const void * bytes, uint32_
     r->tRecorder.Outgoing(client, std::vector<uint8_t>((const uint8_t *)bytes, (const uint8_t *)bytes + size));
 }
 
-void rr_clock(rr_recorder * r, uint32_t clock, uint64_t value) {
+void rr_clock_from(rr_recorder * r, uint32_t clock, uint64_t value, uint32_t caller) {
     if (!r || !r->bFrameZero) {
         return;
     }
+    // Between the server's turns only other code runs on the game thread (single player's client,
+    // reading the clock through D2Common): none of it is a server read.
+    if (r->bTurns && !r->bInTurn) {
+        r->nClocksBetweenTurns++;
+        return;
+    }
     Tick(r);
-    r->tRecorder.ClockRead(clock, value);
+    r->tRecorder.ClockRead(clock, value, caller);
+}
+
+void rr_clock(rr_recorder * r, uint32_t clock, uint64_t value) {
+    rr_clock_from(r, clock, value, 0);
+}
+
+void rr_turn_start(rr_recorder * r) {
+    if (!r) {
+        return;
+    }
+    r->bTurns = true;
+    r->bInTurn = true;
+    if (!r->bFrameZero) {
+        return;
+    }
+    // The outside writes go before the tick when it opens now, otherwise before the turn's first
+    // packet (or the frame, when the turn takes none).
+    {
+        Walking w(r);
+        r->tRecorder.TurnStart();
+    }
+    Tick(r);
+}
+
+void rr_turn_end(rr_recorder * r) {
+    if (!r) {
+        return;
+    }
+    r->bInTurn = false;
+    if (r->bFrameZero) {
+        Walking w(r);
+        r->tRecorder.TurnEnd();
+    }
+}
+
+uint32_t rr_outside_writes(const rr_recorder * r) {
+    return r ? r->tRecorder.OutsideLogged() : 0;
+}
+
+uint32_t rr_clocks_between_turns(const rr_recorder * r) {
+    return r ? r->nClocksBetweenTurns : 0;
 }
 
 void rr_file_read(rr_recorder * r, const char * name, const void * bytes, uint32_t size) {

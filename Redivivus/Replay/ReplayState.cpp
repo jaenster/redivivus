@@ -142,6 +142,80 @@ uint32_t Limit(const Schema & S, const FieldDesc & f, uintptr_t nOwner) {
 
 namespace {
 
+int32_t RowStart(uintptr_t nRowStarts, uint32_t r) {
+    int32_t v;
+    memcpy(&v, (const void *)(nRowStarts + (uintptr_t)r * sizeof(int32_t)), sizeof(v));
+    return v;
+}
+
+}  // namespace
+
+bool WindowRows(uintptr_t nRowStarts, uint32_t nCount, uint32_t nRowLen, uint32_t * pnSpan) {
+    if (!nRowStarts || !nRowLen || nCount % nRowLen || nCount / nRowLen < 2) {
+        return false;
+    }
+    const uint32_t nRows = nCount / nRowLen;
+    // The game's row starts begin at 0 (InitGridFromTileData and its siblings, DrlgGrid.cpp).
+    int64_t nPrev = RowStart(nRowStarts, 0);
+    if (nPrev != 0) {
+        return false;
+    }
+    bool bContiguous = true;
+    for (uint32_t r = 1; r < nRows; r++) {
+        const int64_t v = RowStart(nRowStarts, r);
+        if (v < nPrev + nRowLen || v > (int64_t)1 << 24) {
+            return false;
+        }
+        bContiguous = bContiguous && v == (int64_t)r * nRowLen;
+        nPrev = v;
+    }
+    if (bContiguous) {
+        return false;
+    }
+    *pnSpan = (uint32_t)nPrev + nRowLen;
+    return true;
+}
+
+uintptr_t ElementAddr(const Object & o, uint32_t k) {
+    if (!o.nRowLen) {
+        return o.nAddr + (uintptr_t)k * o.nElemSize;
+    }
+    const uint32_t r = k / o.nRowLen, c = k % o.nRowLen;
+    return o.nAddr + ((uintptr_t)(uint32_t)RowStart(o.nRowStarts, r) + c) * o.nElemSize;
+}
+
+void ReadElements(const Object & o, std::vector<uint8_t> * pa) {
+    const uint8_t * p = (const uint8_t *)o.nAddr;
+    if (!o.nRowLen) {
+        pa->assign(p, p + (size_t)o.nCount * o.nElemSize);
+        return;
+    }
+    pa->clear();
+    pa->reserve((size_t)o.nCount * o.nElemSize);
+    const size_t nRow = (size_t)o.nRowLen * o.nElemSize;
+    for (uint32_t r = 0; r < o.nCount / o.nRowLen; r++) {
+        const uint8_t * q = p + (size_t)(uint32_t)RowStart(o.nRowStarts, r) * o.nElemSize;
+        pa->insert(pa->end(), q, q + nRow);
+    }
+}
+
+bool WriteElements(const Object & o, const uint8_t * pBytes, size_t nBytes) {
+    if (o.nRecord != kBytesRecord || nBytes != (size_t)o.nCount * o.nElemSize) {
+        return false;
+    }
+    if (!o.nRowLen) {
+        memcpy((void *)o.nAddr, pBytes, nBytes);
+        return true;
+    }
+    const size_t nRow = (size_t)o.nRowLen * o.nElemSize;
+    for (uint32_t r = 0; r < o.nCount / o.nRowLen; r++) {
+        memcpy((void *)(o.nAddr + (size_t)(uint32_t)RowStart(o.nRowStarts, r) * o.nElemSize), pBytes + r * nRow, nRow);
+    }
+    return true;
+}
+
+namespace {
+
 class Walker {
 public:
     Walker(const Schema & s, const WalkOptions & o, Snapshot & snap) : S(s), O(o), m_tSnap(snap) {}
@@ -168,13 +242,19 @@ public:
         if (Prune()) {
             Contain();
         }
+        for (Object & o : m_tSnap.aObjects) {
+            if (o.nRowLen) {
+                m_tSnap.tStats.nWindows++;
+                o.bOutside = o.nParent == kNoParent;
+                m_tSnap.tStats.nOutside += o.bOutside;
+            }
+        }
         m_tSnap.aBlobs.resize(m_tSnap.aObjects.size());
         for (size_t i = 0; i < m_tSnap.aObjects.size(); i++) {
             const Object & o = m_tSnap.aObjects[i];
             std::vector<uint8_t> & a = m_tSnap.aBlobs[i];
             if (o.nRecord == kBytesRecord) {
-                const uint8_t * p = (const uint8_t *)o.nAddr;
-                a.assign(p, p + (size_t)o.nCount * o.nElemSize);
+                ReadElements(o, &a);
                 continue;
             }
             for (uint32_t e = 0; e < o.nCount; e++) {
@@ -193,6 +273,13 @@ public:
                 break;
             }
             const Object & o = m_tSnap.aObjects[it->second];
+            if (o.nRowLen) {
+                // A window: its span holds other rooms' cells between its rows.
+                if (p == o.nAddr) {
+                    return (int)it->second;
+                }
+                continue;
+            }
             const uintptr_t nEnd = o.nAddr + (uintptr_t)o.nCapacity * o.nElemSize;
             if (p < nEnd || p == o.nAddr) {
                 return (int)it->second;
@@ -206,8 +293,9 @@ private:
     // end (an array in the tail of the block its record starts). An array is added with no
     // elements too: the game allocates arrays of a count that can be 0 (an NPC's empty trade
     // list), and such a pointer is not null.
+    // nRowLen, nRowStarts: a window of rows (nCapacity its span).
     void Add(uintptr_t p, uint16_t nRecord, uint32_t nCount, uint32_t nElemSize, std::string sPath, uint32_t nCapacity = 0,
-        bool bRunsPast = false) {
+        bool bRunsPast = false, uint32_t nRowLen = 0, uintptr_t nRowStarts = 0) {
         if (!p || (!nCount && !bRunsPast) || m_tSnap.aObjects.size() >= O.nMaxObjects) {
             return;
         }
@@ -227,7 +315,8 @@ private:
         if (nIn >= 0) {
             const Object & c = m_tSnap.aObjects[nIn];
             const uintptr_t nEnd = c.nAddr + (uintptr_t)c.nCapacity * c.nElemSize;
-            if (!bRunsPast || p + (uintptr_t)nCount * (nElemSize ? nElemSize : 1) <= nEnd) {
+            const uint32_t nReach = nRowLen ? nCapacity : nCount;
+            if (!bRunsPast || p + (uintptr_t)nReach * (nElemSize ? nElemSize : 1) <= nEnd) {
                 return;
             }
         }
@@ -237,6 +326,8 @@ private:
         o.nCount = nCount;
         o.nCapacity = nCapacity > nCount ? nCapacity : nCount;
         o.nElemSize = nElemSize ? nElemSize : 1;
+        o.nRowLen = nRowLen;
+        o.nRowStarts = nRowStarts;
         o.sPath = std::move(sPath);
         m_nMaxBytes = std::max<uintptr_t>(m_nMaxBytes, (uintptr_t)o.nCapacity * o.nElemSize);
         m_tByAddr[p] = (uint32_t)m_tSnap.aObjects.size();
@@ -263,9 +354,13 @@ private:
                 o.nParent = nOuter;
                 o.nParentOffset = (uint32_t)(o.nAddr - m_tSnap.aObjects[nOuter].nAddr);
                 m_tSnap.tStats.nInside++;
-                if (o.nAddr + Size(i) > nEnd) {
+                if (!o.nRowLen && o.nAddr + Size(i) > nEnd) {
                     nEnd = o.nAddr + Size(i);
                 }
+                continue;
+            }
+            if (o.nRowLen) {
+                // A window holds no other object: the cells between its rows are other rooms'.
                 continue;
             }
             nOuter = i;
@@ -395,11 +490,24 @@ private:
                     const uint64_t c = EvalLen(S, f.tCap, nOwner, i);
                     nCap = c > O.nMaxArray ? O.nMaxArray : (uint32_t)c;
                 }
+                // A window of rows: written row by row, its span the allocation it claims. Row
+                // starts that are no window (contiguous rows: a grid of its own) leave a plain array.
+                uint32_t nRowLen = 0, nSpan = 0;
+                uintptr_t nRowStarts = 0;
+                if (bArray && f.tRowLen.nTerms) {
+                    const uint64_t w = EvalLen(S, f.tRowLen, nOwner, i);
+                    const uintptr_t rs = ReadPtr(nOwner + f.nRowsAt);
+                    if (w && w <= n && WindowRows(rs, n, (uint32_t)w, &nSpan) && nSpan <= O.nMaxArray) {
+                        nRowLen = (uint32_t)w;
+                        nRowStarts = rs;
+                        nCap = nSpan;
+                    }
+                }
                 std::string sChild;
                 if (O.bPaths) {
                     sChild = Join(sPath, f, i);
                 }
-                Add(q, nRecord, n, nElem, std::move(sChild), nCap, bArray);
+                Add(q, nRecord, n, nElem, std::move(sChild), nCap, bArray, nRowLen, nRowStarts);
             }
             break;
         }
@@ -651,8 +759,11 @@ public:
         : S(s), O(o), m_tR(r), m_aRestore(aRestore) {}
 
     // false when the writings stop matching in layout (a union member or a pointer tag differs).
-    bool Object(uint32_t nId, uint16_t nRecord, uint32_t nCount, uint32_t nElemSize, uintptr_t nAddr, const std::vector<uint8_t> & aRec,
-        const std::vector<uint8_t> & aLive, const std::string & sPath) {
+    bool Object(uint32_t nId, const Replay::Object & tLive, const std::vector<uint8_t> & aRec, const std::vector<uint8_t> & aLive) {
+        const uint16_t nRecord = tLive.nRecord;
+        const uint32_t nCount = tLive.nCount, nElemSize = tLive.nElemSize;
+        const uintptr_t nAddr = tLive.nAddr;
+        const std::string & sPath = tLive.sPath;
         m_nId = nId;
         m_pRec = aRec.data();
         m_pLive = aLive.data();
@@ -668,7 +779,11 @@ public:
             }
             for (size_t i = 0; i < aRec.size(); i += nElemSize) {
                 if (memcmp(m_pRec + i, m_pLive + i, nElemSize) != 0) {
-                    Scalar(sPath + "[" + std::to_string(i / nElemSize) + "]", nAddr + i, m_pRec + i, m_pLive + i, nElemSize);
+                    const uint32_t k = (uint32_t)(i / nElemSize);
+                    // A window's cell by [row][column].
+                    const std::string sIx = tLive.nRowLen ? "[" + std::to_string(k / tLive.nRowLen) + "][" + std::to_string(k % tLive.nRowLen) + "]"
+                                                          : "[" + std::to_string(k) + "]";
+                    Scalar(sPath + sIx, ElementAddr(tLive, k), m_pRec + i, m_pLive + i, nElemSize);
                 }
             }
             return true;
@@ -890,7 +1005,7 @@ CompareResult Compare(const Schema & tSchema, const std::vector<Object> & aRecOb
             continue;
         }
         const Object & b = tLive.aObjects[i];
-        if (!d.Object((uint32_t)i, b.nRecord, b.nCount, b.nElemSize, b.nAddr, aRecBlobs[i], tLive.aBlobs[i], b.sPath)) {
+        if (!d.Object((uint32_t)i, b, aRecBlobs[i], tLive.aBlobs[i])) {
             r.bShape = true;
         }
     }

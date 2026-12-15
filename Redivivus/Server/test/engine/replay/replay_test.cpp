@@ -321,7 +321,10 @@ struct TreeRecorder {
             r.Outgoing(p.nClientId, p.aBytes);
         }
     }
-    void EndFrame(const ::SGAMEDATA * pGame) { r.EndFrame(pGame, (uint32_t)pGame->dwGameFrame); }
+    void EndFrame(const ::SGAMEDATA * pGame) {
+        r.EndFrame(pGame, (uint32_t)pGame->dwGameFrame);
+        r.TurnEnd();
+    }
     uint32_t UnknownFunctions() const { return r.Last().tStats.nUnknownFunctions; }
     size_t Objects() const { return r.Last().aObjects.size(); }
     void End(uint32_t * pnFrames, uint64_t * pnBytes) {
@@ -398,6 +401,7 @@ struct ReplayRun {
     uint32_t nPlayerGuid = 0;
     uint32_t nPerturbFrame = 0;
     uint32_t nSharedSet = 0;            // shared globals the log set to another value than they held
+    uint32_t nOutsideApplied = 0;       // outside writes written into the replay's game
     bool bClosed = false;
 };
 
@@ -447,7 +451,8 @@ bool Restore(Replay::Player & p, const char * szGame, Session & s, std::string *
 
 // Replays the log in a game restored from it. pfnPerturb, when given, changes the live state after
 // frame nPerturbAt ran and before it is compared.
-ReplayRun Play(const std::string & sPath, const char * szGame, int nPerturbAt, void (*pfnPerturb)(Session &)) {
+// bOutside false leaves the log's outside writes out (a replay that does not apply them).
+ReplayRun Play(const std::string & sPath, const char * szGame, int nPerturbAt, void (*pfnPerturb)(Session &), bool bOutside = true) {
     ReplayRun out;
     Replay::Player p;
     std::string sError;
@@ -468,12 +473,15 @@ ReplayRun Play(const std::string & sPath, const char * szGame, int nPerturbAt, v
     while (p.NextFrame(&in)) {
         Replay::Game::Network tNet;
         out.nSharedSet += Replay::Player::SetShared(in.aShared, aShared);
+        out.nOutsideApplied += bOutside ? p.ApplyOutside(in.aOutside) : 0;
         for (const Replay::PacketIn & pk : in.aPackets) {
             REQUIRE(pk.nClientId == kClientId);
             out.nSharedSet += Replay::Player::SetShared(pk.aShared, aShared);
+            out.nOutsideApplied += bOutside ? p.ApplyOutside(pk.aOutside) : 0;
             memcpy(s.aReceive, pk.aBuffer, sizeof(s.aReceive));
             D2Game::PLAYER::PlayerMsg::HandleIncomingPacketAfterClientCheck(s.pGame, s.pUnit, (char *)s.aReceive, pk.nSize);
         }
+        out.nOutsideApplied += bOutside ? p.ApplyOutside(in.aOutsideLast) : 0;
         s.Frame();
         const std::vector<Replay::PacketOut> aOut = s.Flush(tNet);
         if (f == nPerturbAt && pfnPerturb) {
@@ -927,6 +935,157 @@ TEST_CASE("replay: a log cut short is read as truncated and replays to its last 
     remove(sLog.c_str());
 }
 
+namespace {
+
+// The tree's recorder with a writer outside the server: before frame kOutsideAt's turn, one cell of
+// a window into a DS1 layer (shared memory, as single player's client writes it) is changed, and
+// before frame kOutsideAt + 7 one cell of another, as the client's room setup sets border flags.
+constexpr int kOutsideAt = 120;
+// What the recorder wrote, kept past its end (the recorder lives inside Record).
+std::vector<uint32_t> gaOutsideWritten;
+uint32_t gnOutsideWindows = 0;
+struct OutsideRecorder : TreeRecorder {
+    int nFrame = 0;
+    uint32_t nWindows = 0;              // outside-writable windows when the first write was made
+    std::vector<uint32_t> aWritten;     // object IDs written
+    std::vector<std::pair<uintptr_t, uint32_t>> aUndo;  // address, value before (put back at the end)
+    void Write(size_t nPick) {
+        const Replay::Snapshot & t = r.Last();
+        std::vector<uint32_t> aIds;
+        for (size_t i = 0; i < t.aObjects.size(); i++) {
+            if (t.aObjects[i].bOutside && t.aObjects[i].nCount >= 2 * t.aObjects[i].nRowLen) {
+                aIds.push_back((uint32_t)i);
+            }
+        }
+        if (!nWindows) {
+            nWindows = (uint32_t)aIds.size();
+        }
+        if (aIds.empty()) {
+            return;
+        }
+        const uint32_t nId = aIds[nPick % aIds.size()];
+        const Replay::Object & o = t.aObjects[nId];
+        // A cell of the second row: past the first row, where a linear read of the window would
+        // have read another room's cells.
+        const uintptr_t a = Replay::ElementAddr(o, o.nRowLen + 1);
+        uint32_t v;
+        memcpy(&v, (const void *)a, 4);
+        aUndo.emplace_back(a, v);
+        v ^= 0x00400000u;
+        memcpy((void *)a, &v, 4);
+        aWritten.push_back(nId);
+    }
+    void BeginFrame(const ::SGAMEDATA * pGame) {
+        if (nFrame == kOutsideAt) {
+            Write(0);
+        } else if (nFrame == kOutsideAt + 7) {
+            Write(3);
+        }
+        nFrame++;
+        TreeRecorder::BeginFrame(pGame);
+    }
+    void End(uint32_t * pnFrames, uint64_t * pnBytes) {
+        gaOutsideWritten = aWritten;
+        gnOutsideWindows = nWindows;
+        TreeRecorder::End(pnFrames, pnBytes);
+    }
+    ~OutsideRecorder() {
+        // The DS1 cache outlives the game: the other cases must not see these writes.
+        for (auto it = aUndo.rbegin(); it != aUndo.rend(); ++it) {
+            memcpy((void *)it->first, &it->second, 4);
+        }
+    }
+};
+
+}  // namespace
+
+// Memory the server walks and another writer changes between two server turns (single player's
+// client, building its own rooms over the DS1 layers the server's preset rooms are windows into)
+// is logged as an input before the next turn (kOutside) and written into the replay's game there:
+// the replay is green. A replay that leaves the outside writes out differs from the frame of the
+// first one on, in that cell.
+TEST_CASE("replay: a write from outside the server between frames is logged and replayed") {
+    ENGINE_TEST_REQUIRE_DATA();
+    TreeHostScope tHost;
+    uint32_t nFrames = 0;
+    uint64_t nBytes = 0;
+    SessionTrace t;
+    const std::string sLog = Record<OutsideRecorder>(&nFrames, &nBytes, &t, "outside");
+    const std::vector<uint32_t> aWritten = gaOutsideWritten;
+    const uint32_t nWindows = gnOutsideWindows;
+    REQUIRE_MESSAGE(!sLog.empty(), "the session could not be recorded");
+    MESSAGE("replay: " << nWindows << " windows into DS1 layers in the recorded game");
+    REQUIRE(nWindows > 0);
+    REQUIRE(aWritten.size() == 2);
+    // The log holds the writes, before the turn of the frame they came before.
+    Replay::LogHeader h;
+    std::vector<Replay::LogRecord> aRecords;
+    std::string sError;
+    REQUIRE_MESSAGE(Replay::ReadLog(sLog, &h, &aRecords, &sError), sError);
+    CHECK(h.nVersion == Replay::kLogVersion);
+    std::vector<uint32_t> aLogged;
+    std::vector<uint32_t> aBeforeFrame;
+    for (size_t i = 0; i < aRecords.size(); i++) {
+        if (aRecords[i].eTag != Replay::Tag::Outside) {
+            continue;
+        }
+        Replay::Reader rd(aRecords[i].aPayload);
+        for (uint32_t k = 0, n = rd.U32(); k < n && !rd.Bad(); k++) {
+            aLogged.push_back(rd.U32());
+            rd.Raw(rd.U32());
+        }
+        for (size_t j = i + 1; j < aRecords.size(); j++) {
+            if (aRecords[j].eTag == Replay::Tag::Tick) {
+                aBeforeFrame.push_back(Replay::Reader(aRecords[j].aPayload).U32());
+                break;
+            }
+        }
+    }
+    CHECK(aLogged == aWritten);
+    REQUIRE(aBeforeFrame.size() == 2);
+    CHECK(aBeforeFrame[1] - aBeforeFrame[0] == 7);
+    // Replayed with them: every frame clean.
+    ReplayRun r = Play(sLog, "replay-outside", -1, nullptr);
+    CHECK_MESSAGE(r.tFrameZero.tState.nFields == 0, r.tFrameZero.Report(20));
+    CHECK(r.nOutsideApplied == 2);
+    REQUIRE(r.aResults.size() == (size_t)kFrames);
+    const bool bClock = Replay::Clock::Available();
+    auto Clean = [&](const Replay::FrameResult & x) {
+        return bClock ? x.Green() : (!x.tState.bShape && !x.nPacketMismatches && Others(x).empty());
+    };
+    uint32_t nClean = 0;
+    std::string sFirst;
+    for (const Replay::FrameResult & x : r.aResults) {
+        if (Clean(x)) {
+            nClean++;
+        } else if (sFirst.empty()) {
+            sFirst = x.Report(20);
+        }
+    }
+    CHECK_MESSAGE(nClean == (uint32_t)kFrames, sFirst);
+    CHECK(r.bClosed);
+    // Replayed without them: the frame of the first write differs, in a cell of that window.
+    ReplayRun n = Play(sLog, "replay-noout", -1, nullptr, false);
+    REQUIRE(n.aResults.size() == (size_t)kFrames);
+    CHECK(n.nOutsideApplied == 0);
+    size_t nFirstRed = n.aResults.size();
+    for (size_t i = 0; i < n.aResults.size(); i++) {
+        if (!Clean(n.aResults[i])) {
+            nFirstRed = i;
+            break;
+        }
+    }
+    REQUIRE(nFirstRed < n.aResults.size());
+    CHECK(n.aResults[nFirstRed].nGameFrame == aBeforeFrame[0]);
+    const std::vector<Replay::Mismatch> aMiss = Others(n.aResults[nFirstRed]);
+    REQUIRE_FALSE(aMiss.empty());
+    CHECK_MESSAGE(aMiss[0].sPath.find("->pCellsFlags[1][1]") != std::string::npos, aMiss[0].sPath);
+    CHECK(aMiss[0].nObject == aWritten[0]);
+    if (!getenv("REPLAY_KEEP_LOG")) {
+        remove(sLog.c_str());
+    }
+}
+
 // The flush after a frame sends each queued list; a send that fails is not sent (no outgoing
 // record), the game keeps the list and counts the failure, and its next flush sends it.
 TEST_CASE("replay: a send that fails is no outgoing packet, and the next flush sends the list") {
@@ -1016,6 +1175,8 @@ struct DllRecorder {
     decltype(&rr_packet_out) pfnPacketOut = nullptr;
     decltype(&rr_get_stats) pfnStats = nullptr;
     decltype(&rr_close) pfnClose = nullptr;
+    decltype(&rr_turn_start) pfnTurnStart = nullptr;
+    decltype(&rr_turn_end) pfnTurnEnd = nullptr;
     rr_stats tStats = {};
 
     static int TxtRange(void *, uint32_t nTable, const void ** ppBase, uint32_t * pnCount) {
@@ -1052,7 +1213,9 @@ struct DllRecorder {
         Get(&pfnPacketOut, "rr_packet_out");
         Get(&pfnStats, "rr_get_stats");
         Get(&pfnClose, "rr_close");
-        if (!pfnOpen || !pfnFrameZero || !pfnFrame || !pfnPacketIn || !pfnPacketOut || !pfnStats || !pfnClose) {
+        Get(&pfnTurnStart, "rr_turn_start");
+        Get(&pfnTurnEnd, "rr_turn_end");
+        if (!pfnTurnStart || !pfnTurnEnd || !pfnOpen || !pfnFrameZero || !pfnFrame || !pfnPacketIn || !pfnPacketOut || !pfnStats || !pfnClose) {
             return false;
         }
         tHost.size = sizeof(tHost);
@@ -1082,7 +1245,8 @@ struct DllRecorder {
         pfnFrameZero(r, pGame, (uint32_t)pGame->dwGameFrame, aShared.data(), (uint32_t)aShared.size());
         pfnStats(r, &tStats);
     }
-    void BeginFrame(const ::SGAMEDATA *) {}
+    // The turn as Charon marks it: HandleAnyIncomingPacket's start, and after the loop's flush.
+    void BeginFrame(const ::SGAMEDATA *) { pfnTurnStart(r); }
     void Packet(const uint8_t * p, uint32_t n) { pfnPacketIn(r, kClientId, p, n, 0); }
     void Outgoing(const std::vector<Replay::PacketOut> & a) {
         for (const Replay::PacketOut & p : a) {
@@ -1091,6 +1255,7 @@ struct DllRecorder {
     }
     void EndFrame(const ::SGAMEDATA * pGame) {
         pfnFrame(r, pGame, (uint32_t)pGame->dwGameFrame);
+        pfnTurnEnd(r);
         pfnStats(r, &tStats);
     }
     uint32_t UnknownFunctions() const { return tStats.unknown_functions; }
@@ -1305,11 +1470,17 @@ TEST_CASE("replay: a log recorded from the original Game.exe") {
     const std::vector<Replay::SharedGlobal> aShared = Replay::Game::FrameGlobals();
     Replay::FrameInputs in;
     uint32_t nFrames = 0, nGreen = 0, nPackets = 0, nSkipped = 0, nFirstRed = 0;
+    // Totals over all frames: differing state fields (of them, cells of a grid), outgoing batches
+    // that differ, clock reads not served in order, logged reads not made.
+    uint64_t nFields = 0, nGridFields = 0, nPacketsOut = 0, nClockOrder = 0, nClockLeft = 0;
+    uint32_t nOutside = 0;  // outside writes the log carries, written into the game
     while (nFrames < nLimit && p.NextFrame(&in)) {
         Replay::Game::Network tNet;
         Replay::Player::SetShared(in.aShared, aShared);
+        nOutside += p.ApplyOutside(in.aOutside);
         for (const Replay::PacketIn & pk : in.aPackets) {
             Replay::Player::SetShared(pk.aShared, aShared);
+            nOutside += p.ApplyOutside(pk.aOutside);
             memcpy(s.aReceive, pk.aBuffer, sizeof(s.aReceive));
             if (pk.nForm == 1) {
                 D2Game::GAME::CCmd::ProcessClientMessageGameSetup((D2GSClientMsgEnvelopeStrc *)s.aReceive, (int32_t)pk.nSize);
@@ -1326,6 +1497,7 @@ TEST_CASE("replay: a log recorded from the original Game.exe") {
                     "client " + std::to_string(pk.nClientId) + " size " + std::to_string(pk.nSize));
             }
         }
+        nOutside += p.ApplyOutside(in.aOutsideLast);
         s.pGame->dwStatsTick = 0x400;
         D2Game::GAME::Server::ServerGameLoop(s.pGame);
         const std::vector<Replay::PacketOut> aOut = s.Flush(tNet);
@@ -1341,7 +1513,12 @@ TEST_CASE("replay: a log recorded from the original Game.exe") {
         if (!nFirstRed) {
             nFirstRed = r.nGameFrame;
         }
+        nFields += r.tState.nFields;
+        nPacketsOut += r.nPacketMismatches;
+        nClockOrder += r.nClockMismatches;
+        nClockLeft += r.nClockLeft;
         for (const Replay::Mismatch & m : r.tState.aMismatches) {
+            nGridFields += m.sPath.find("->pCellsFlags[") != std::string::npos;
             Count(tCauses, "state: " + CauseOf(m.sPath), r.nGameFrame, m.sPath + " recorded " + m.sRecorded + ", live " + m.sLive);
         }
         if (r.tState.bShape) {
@@ -1354,7 +1531,8 @@ TEST_CASE("replay: a log recorded from the original Game.exe") {
             Count(tCauses, "clock: read not served in order", r.nGameFrame, r.sClockFirst);
         }
         if (r.nClockLeft) {
-            Count(tCauses, "clock: logged read not made", r.nGameFrame, std::to_string(r.nClockLeft) + " left");
+            Count(tCauses, "clock: logged read not made", r.nGameFrame,
+                std::to_string(r.nClockLeft) + " left" + (r.sClockLeftCallers.empty() ? std::string() : ", returned to " + r.sClockLeftCallers));
         }
         if (aFirst.size() < 3) {
             aFirst.push_back("game frame " + std::to_string(r.nGameFrame) + ":\n" + r.Report(40));
@@ -1369,6 +1547,14 @@ TEST_CASE("replay: a log recorded from the original Game.exe") {
     snprintf(szLine, sizeof(szLine), "frames %u, green %u, first red game frame %u, packets fed %u, not fed %u\n", nFrames, nGreen,
         nFirstRed, nPackets, nSkipped);
     std::string sSummary = szLine;
+    snprintf(szLine, sizeof(szLine), "log version %u%s, outside writes applied %u (not found %u)\n", p.Header().nVersion,
+        p.LinearWindows() ? ", windows written as the elements after their start (compared where they overlap)" : "", nOutside,
+        p.OutsideFailed());
+    sSummary += szLine;
+    snprintf(szLine, sizeof(szLine), "totals: %llu state fields differ (%llu of them grid cells), %llu outgoing batches, %llu clock reads out of order, %llu logged reads not made\n",
+        (unsigned long long)nFields, (unsigned long long)nGridFields, (unsigned long long)nPacketsOut, (unsigned long long)nClockOrder,
+        (unsigned long long)nClockLeft);
+    sSummary += szLine;
     sSummary += "causes (first frame, frames, cause, first example):\n";
     for (const auto & kv : aCauses) {
         snprintf(szLine, sizeof(szLine), "  %6u %6u  ", kv.second.nFirstFrame, kv.second.nFrames);

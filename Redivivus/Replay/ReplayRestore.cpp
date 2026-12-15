@@ -48,6 +48,8 @@ struct Pending {
     uint32_t nObject;      // whose field (for the report)
     const FieldDesc * pField;
     const uint8_t * pRef;  // the tag and what follows it
+    uintptr_t nOwner;      // the record holding the field
+    uint32_t nIndex;       // the pointer's index in its array
 };
 
 class Decoder {
@@ -187,7 +189,7 @@ private:
                     R.nUnresolved++;
                     continue;
                 }
-                aPending.push_back(Pending{at, m_nId, &f, pTag});
+                aPending.push_back(Pending{at, m_nId, &f, pTag, nOwner, i});
             }
             return true;
         }
@@ -358,6 +360,51 @@ RestoreResult Restore(const Schema & S, const std::vector<Object> & aObjects, co
             break;
         }
         PutPtr(x.nAt, v);
+    }
+    // Windows of rows (ReplayState.h): their writing is the rows in order, read back above as if the
+    // elements followed each other; each row goes to its start now that the row starts are back.
+    // A log from before windows were written by rows (ReplaySession.h) holds the elements that
+    // followed the window's start, and an allocation of that many: the window gets a block of its
+    // span with those elements at its start, where the recording's memory had them.
+    for (const Pending & x : d.aPending) {
+        const FieldDesc & f = *x.pField;
+        if (!f.tRowLen.nTerms || x.pRef[0] != 1) {
+            continue;
+        }
+        const uint32_t nId = Get32(x.pRef + 1);
+        if (nId >= nObjects || Get32(x.pRef + 5) != 0 || aObjects[nId].nRecord != kBytesRecord || aObjects[nId].nParent != kNoParent) {
+            continue;  // a window inside a restored object: that object's writing holds its cells
+        }
+        const Object & o = aObjects[nId];
+        const uint64_t w = EvalLen(S, f.tRowLen, x.nOwner, x.nIndex);
+        uintptr_t nRowStarts = 0;
+        memcpy(&nRowStarts, (const void *)(x.nOwner + f.nRowsAt), sizeof(nRowStarts));
+        uint32_t nSpan = 0;
+        if (!w || !WindowRows(nRowStarts, o.nCount, (uint32_t)w, &nSpan)) {
+            continue;
+        }
+        const size_t e = aElem[nId];
+        const std::vector<uint8_t> & aBlob = aBlobs[nId];
+        Object tWindow = o;
+        tWindow.nElemSize = (uint32_t)e;
+        tWindow.nRowLen = (uint32_t)w;
+        tWindow.nRowStarts = nRowStarts;
+        if ((o.nCapacity > o.nCount ? o.nCapacity : o.nCount) >= nSpan) {
+            tWindow.nAddr = r.aAddr[nId];
+            memset((void *)tWindow.nAddr, 0, (size_t)nSpan * e);
+            WriteElements(tWindow, aBlob.data(), aBlob.size());
+            r.nWindows++;
+            continue;
+        }
+        void * pBlock = H.pfnAlloc(H.pCtx, kBytesRecord, (size_t)nSpan * e);
+        if (!pBlock) {
+            r.sError = "out of memory for the window of object #" + std::to_string(nId);
+            return r;
+        }
+        memcpy(pBlock, aBlob.data(), aBlob.size() < (size_t)nSpan * e ? aBlob.size() : (size_t)nSpan * e);
+        PutPtr(x.nAt, (uintptr_t)pBlock);
+        r.aAddr[nId] = (uintptr_t)pBlock;
+        r.nWindowsLinear++;
     }
     if (H.pfnBeforeAssets) {
         H.pfnBeforeAssets(H.pCtx, r.aAddr);

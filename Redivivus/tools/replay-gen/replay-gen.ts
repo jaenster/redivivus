@@ -191,6 +191,11 @@ for (let i = 0; i < reach.length; i++) {
         else if (f.target === "void") problems.push(`${where}: void * walked needs 'as <type>'`);
         if (L.kind === "own_array") for (const t of L.len!.terms) if ("field" in t && !(t.indexed ? arrayPath(n, t.field) : scalarPath(n, t.field)))
           problems.push(`${where}: length field '${t.field}' is not a scalar field of ${n}`);
+        if (L.rows) {
+          const g = R.fields.find(x => x.name === L.rows!.field);
+          if (!g || g.kind !== "pointer" || !/^(int|unsigned int|int32_t|uint32_t)$/.test(stripCv(g.target ?? ""))) problems.push(`${where}: rows field '${L.rows.field}' is not a pointer to int of ${n}`);
+          for (const t of L.rows.len.terms) if ("field" in t && !scalarPath(n, t.field)) problems.push(`${where}: row length field '${t.field}' is not a scalar field of ${n}`);
+        }
       }
       if (k === "pointer" && L.kind === "unit" && f.target !== S.unit?.rec) problems.push(`${where}: unit label on a pointer to ${f.target}`);
       if (k === "pointer" && L.kind === "txt" && !S.txt.some(t => t.rec === f.target)) problems.push(`${where}: no txt table of ${f.target} in the schema`);
@@ -313,7 +318,7 @@ reach.forEach((n, ri) => {
     const off = f.kind === "base" ? "0" : `RP_OFF(${T}, ${f.name})`;
     const size = f.kind === "base" ? `(uint32_t)sizeof(${cxx(f.target!)})` : `RP_SIZE(${T}, ${f.name}) / ${count}`;
     let kind = "kScalar", label = "Label::None", target = -1, tsize = "0", rule = -1, txt = -1, len = NOLEN;
-    let poly = "-1, 0, 0, 0", first = 0, limit = NOLEN, cap = NOLEN;
+    let poly = "-1, 0, 0, 0", first = 0, limit = NOLEN, cap = NOLEN, rowsAt = "0", rowLen = NOLEN;
     if (f.kind === "base" && (f.off.i686 !== 0 || f.off.x86_64 !== 0)) fail(`${n}: base ${f.target} not at offset 0`);
     if (f.kind === "vfptr") { kind = "kSkip"; label = "Label::Infra"; }
     else if (f.kind === "base" || k === "struct" || k === "union") {
@@ -354,14 +359,15 @@ reach.forEach((n, ri) => {
         if (L.first !== undefined) first = L.first;
         if (L.limit) limit = lenCxx(T, L.limit, `${n}.${f.name}`);
         if (L.cap) cap = lenCxx(T, L.cap, `${n}.${f.name}`);
+        if (L.rows) { rowsAt = `RP_OFF(${T}, ${L.rows.field})`; rowLen = lenCxx(T, L.rows.len, `${n}.${f.name}`); }
       }
     }
     lay.push({ at: probe.length, signed: kind === "kScalar" && label !== "Label::Data" && SIGNED.test(stripCv(f.kind === "array" ? classifyElem(f) : (f.target ?? ""))) });
     probe.push(off, size, tsize);
-    rows.push(`    {"${name}", ${off}, ${size}, ${count}, {${dims.join(", ")}}, ${kind}, ${label}, ${target}, ${tsize}, ${rule}, ${txt}, ${len}, ${poly}, ${first}, ${limit}, ${cap}},`);
+    rows.push(`    {"${name}", ${off}, ${size}, ${count}, {${dims.join(", ")}}, ${kind}, ${label}, ${target}, ${tsize}, ${rule}, ${txt}, ${len}, ${poly}, ${first}, ${limit}, ${cap}, ${rowsAt}, ${rowLen}},`);
     shape.push(`${n}.${f.name}:${kind}:${label}:${target}:${count}`);
   }
-  if (!rows.length) rows.push(`    {"<empty>", 0, 0, 0, {0, 0, 0}, kSkip, Label::None, -1, 0, -1, -1, ${NOLEN}, -1, 0, 0, 0, 0, ${NOLEN}, ${NOLEN}},`);
+  if (!rows.length) rows.push(`    {"<empty>", 0, 0, 0, {0, 0, 0}, kSkip, Label::None, -1, 0, -1, -1, ${NOLEN}, -1, 0, 0, 0, 0, ${NOLEN}, ${NOLEN}, 0, ${NOLEN}},`);
   out.push(`// ${ri}: ${n} (i686 ${R.size.i686}, x86_64 ${R.size.x86_64})`);
   out.splice(out.length - 1, 0, `using R${ri} = ${cxx(n)};`);
   usingLines.push(`using R${ri} = ${cxx(n)};`);
@@ -461,10 +467,14 @@ out.push("");
 out.push("}  // namespace");
 out.push("");
 const hash = fnv(`v${GENERATOR_VERSION}\n${normSchema}\n${shape.join("\n")}`);
+// The hash this schema had before own arrays could be laid out in rows (rows=): a log recorded then
+// wrote each such window as the elements that follow its start, and is read as such (ReplaySession.h).
+const hashBeforeRows = fnv(`v${GENERATOR_VERSION}\n${normSchema.replace(/ rows=\S+/g, "")}\n${shape.join("\n")}`);
 out.push("const Schema & GeneratedSchema() {");
 out.push("    static const Schema s = {");
 out.push(`        kRecords, ${reach.length}, kRules, ${rules.length}, kTxt, ${S.txt.length}, ${index.get(S.root)}, ${S.unit ? index.get(S.unit.rec) : -1},`);
-out.push(`        0x${hash.toString(16).padStart(16, "0")}ull, HostTxtRange, UnitKey, Expr, kAssetKinds, ${assetKinds.length}};`);
+out.push(`        0x${hash.toString(16).padStart(16, "0")}ull, HostTxtRange, UnitKey, Expr, kAssetKinds, ${assetKinds.length},`);
+out.push(`        0x${hashBeforeRows.toString(16).padStart(16, "0")}ull};`);
 out.push("    return s;");
 out.push("}");
 out.push("");

@@ -18,6 +18,15 @@
  *                  QServerDispatchAndCleanup's sFlushClientPackets loop for the game, which
  *                  queues and sends the vital stats): the state delta. A replay runs the same flush
  *                  (Replay::Game::Flush), so a frame's packets are those sent through its flush.
+ *   rr_turn_start  at the start of each server turn (Game.exe: HandleAnyIncomingPacket, 0052cfe0,
+ *                  which the loop calls before SrvProcessAllGames and the flush), and
+ *   rr_turn_end    after it (Game.exe: GameLoopFrame at 0044f167, where the loop goes on to the
+ *                  client's frame): optional, a host without them gets one outside-write check per
+ *                  frame and every clock read logged. With them, the shared memory the state
+ *                  points into that others write (windows into DS1 layers, which single player's
+ *                  client writes) is checked at each turn start and its changes logged as an input
+ *                  (kOutside, Redivivus/Replay/ReplaySession.h), and clock reads between turns
+ *                  (the client's, through D2Common) are not logged.
  *   rr_close       at the end (or when the game goes away). A log the host never closes gets its
  *                  end record when the DLL is unloaded (FreeLibrary, process exit); one whose
  *                  process is killed stops after the last frame (each frame is flushed to the file)
@@ -117,6 +126,15 @@ RR_API void rr_frame(rr_recorder * r, const void * game, uint32_t game_frame);
 RR_API void rr_packet_in(rr_recorder * r, uint32_t client, const void * buffer512, uint32_t size, uint32_t form);
 RR_API void rr_packet_out(rr_recorder * r, uint32_t client, const void * bytes, uint32_t size);
 RR_API void rr_clock(rr_recorder * r, uint32_t clock, uint64_t value);
+/* As rr_clock, with the 1.14d address the read returned to (the clock call's return address, or
+ * for Fog's GetHighResolutionTime its caller's): logged beside the value, so a read can be told
+ * apart by its caller. */
+RR_API void rr_clock_from(rr_recorder * r, uint32_t clock, uint64_t value, uint32_t caller);
+RR_API void rr_turn_start(rr_recorder * r);
+RR_API void rr_turn_end(rr_recorder * r);
+/* Objects logged as outside writes, and clock reads not logged because no turn was open. */
+RR_API uint32_t rr_outside_writes(const rr_recorder * r);
+RR_API uint32_t rr_clocks_between_turns(const rr_recorder * r);
 RR_API void rr_file_read(rr_recorder * r, const char * name, const void * bytes, uint32_t size);
 RR_API void rr_file_write(rr_recorder * r, const char * name, const void * bytes, uint32_t size);
 RR_API void rr_close(rr_recorder * r);

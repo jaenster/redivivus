@@ -89,10 +89,12 @@ bool ReadLog(const std::string & sPath, LogHeader * pHeader, std::vector<LogReco
         *psError = sPath + " is not a replay log";
         return false;
     }
-    if (r.U32() != kLogVersion) {
+    const uint32_t nVersion = r.U32();
+    if (nVersion < kLogVersionOldest || nVersion > kLogVersion) {
         *psError = sPath + ": unknown log version";
         return false;
     }
+    pHeader->nVersion = nVersion;
     pHeader->nSchemaHash = r.U64();
     pHeader->bTruncated = false;
     pHeader->sTruncated.clear();
