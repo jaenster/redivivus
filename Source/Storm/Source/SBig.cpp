@@ -2475,7 +2475,7 @@ struct SBigCountCopy {
 
 // BigBuffer::IsUsed reading the count through its struct copy.
 // codegen-chosen: the count copied into a one-field struct first
-static D2_FORCEINLINE BOOL SBigIsUsedCopied(BigBuffer * pBig, uint32_t nIndex) {
+static inline BOOL SBigIsUsedCopied(BigBuffer * pBig, uint32_t nIndex) {
     const SBigCountCopy tCount = *(const SBigCountCopy*)&pBig->nCount;
     return nIndex + pBig->nStartWord < tCount.nCount;
 }
