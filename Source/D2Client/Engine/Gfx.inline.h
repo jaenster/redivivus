@@ -19,7 +19,7 @@ static inline uint32_t GFX_UnitFlagsEx3Bit(D2UnitStrc * p) {
     return p->eUnitFlagsEx >> 3 & 1;
 }
 
-__attribute__((noinline)) inline D2InventoryStrc * __fastcall GetEffectiveInventory(D2UnitStrc * pUnit, int * pUnit2) {
+inline D2InventoryStrc * __fastcall GetEffectiveInventory(D2UnitStrc * pUnit, int * pUnit2) {
     D2UnitStrc* pOwnerUnit;
     if (!(pUnit && GFX_UnitFlagsEx3Bit(pUnit))) {
       if (pUnit2) {
