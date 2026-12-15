@@ -2064,6 +2064,11 @@ static void __stdcall sPlrTradeExecuteTrade(::SGAMEDATA * pGame, D2UnitStrc * pU
     sPlrTradeResetTradeState(pPlayerData1, pPlayerData2, pUnit2, pGame, pUnit);
 }
 
+static inline void sRecordTradeTick(D2UnitDataPlayerStrc* pPlayerData, D2UnitDataPlayerStrc* pPartnerData, const DWORD dwTick) {
+    pPartnerData->nAcceptTradeTick = dwTick;
+    pPlayerData->nAcceptTradeTick = dwTick;
+}
+
 // Several exits go through GuardStack tails with the status (0, 1 or 3) in AL.
 // 1.14d mac: 00210037
 eD2ServerIncomingStatus __fastcall ClickButton(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint16_t nButtonId, uint32_t nGoldAmount) {
@@ -2104,20 +2109,15 @@ eD2ServerIncomingStatus __fastcall ClickButton(::SGAMEDATA * pGame, D2UnitStrc *
         switch (nButtonId) {
           case 2: {
             if ((pPlayerData->dwTradeState != 2 && pPlayerData->dwTradeState != 1) || (pPartnerData->dwTradeState != 2 && pPartnerData->dwTradeState != 1)) {
-              if (UNIT::HasPendingInventoryUpdates(pGame, pUnit) || UNIT::HasPendingInventoryUpdates(pGame, pTradePartner)) {
-                return SERVERSTATUS_OK;
+              if (!UNIT::HasPendingInventoryUpdates(pGame, pUnit) && !UNIT::HasPendingInventoryUpdates(pGame, pTradePartner)) {
+                PlrTradeCancelTradeAndCleanup(pGame, pUnit, pTradePartner, pPlayerData, pPartnerData, 9);
+                sRecordTradeTick(pPlayerData, pPartnerData, GetTickCount());
               }
-
-              PlrTradeCancelTradeAndCleanup(pGame, pUnit, pTradePartner, pPlayerData, pPartnerData, 9);
-              const DWORD dwTick = GetTickCount();
-              pPartnerData->nAcceptTradeTick = dwTick;
-              pPlayerData->nAcceptTradeTick = dwTick;
-            } else {
-              PlrTradeCancelTradeAndCleanup(pGame, pUnit, pTradePartner, pPlayerData, pPartnerData, 9);
-              const DWORD dwTick = GetTickCount();
-              pPartnerData->nAcceptTradeTick = dwTick;
-              pPlayerData->nAcceptTradeTick = dwTick;
+              break;
             }
+
+            PlrTradeCancelTradeAndCleanup(pGame, pUnit, pTradePartner, pPlayerData, pPartnerData, 9);
+            sRecordTradeTick(pPlayerData, pPartnerData, GetTickCount());
             break;
           }
           case 3: {
@@ -2218,9 +2218,7 @@ eD2ServerIncomingStatus __fastcall ClickButton(::SGAMEDATA * pGame, D2UnitStrc *
               }
 
               sPlrTradeExecuteTrade(pGame, pTradePartner, pPlayerData, pPartnerData, pUnit);
-              const DWORD dwTick = GetTickCount();
-              pPartnerData->nAcceptTradeTick = dwTick;
-              pPlayerData->nAcceptTradeTick = dwTick;
+              sRecordTradeTick(pPlayerData, pPartnerData, GetTickCount());
             } else {
               GAME::SCmd::SendTradeRequest(UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0xbee), 6);
             }
