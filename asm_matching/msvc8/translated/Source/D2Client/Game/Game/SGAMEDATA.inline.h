@@ -234,25 +234,6 @@ template<> inline void TSHashObject<SGAMEDATA, HASHKEY_NONE>::Destructor() {
     pSlotLink->m_next = 0;
 }
 
-template<> inline void TSExplicitList<TSHashObjectChunk<SGAMEDATA, HASHKEY_NONE>, STPL_CHUNK_LINK_OFFSET>::UnlinkAll() {
-    while (true) {
-      intptr_t nNode = this->m_terminator.m_next > 0 ? this->m_terminator.m_next : 0;
-      if (!nNode) {
-        break;
-      }
-
-      TSLink<TSHashObjectChunk<::SGAMEDATA, HASHKEY_NONE>>* pLink = (TSLink<TSHashObjectChunk<::SGAMEDATA, HASHKEY_NONE>>*)(this->m_linkoffset + nNode);
-      TSLink<TSHashObjectChunk<::SGAMEDATA, HASHKEY_NONE>>* pPrevLink = pLink->m_prevlink;
-      if (pPrevLink) {
-        TSLink<TSHashObjectChunk<::SGAMEDATA, HASHKEY_NONE>>** ppNextBack = (TSLink<TSHashObjectChunk<::SGAMEDATA, HASHKEY_NONE>>**)D2_StormNextLink(pLink, -1);
-        *ppNextBack = pPrevLink;
-        pLink->m_prevlink->m_next = pLink->m_next;
-        pLink->m_prevlink = 0;
-        pLink->m_next = 0;
-      }
-    }
-}
-
 template<> inline void TSHashTable<SGAMEDATA, HASHKEY_NONE>::InternalClear(int32_t bUnlinkOnly) {
     this->nFullnessIndicator = 0;
     this->tFullList.UnlinkAll();
