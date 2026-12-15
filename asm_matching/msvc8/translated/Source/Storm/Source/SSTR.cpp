@@ -1731,9 +1731,11 @@ ULONGLONG __stdcall SStrHash64(uint8_t * pszText, uint8_t bCaseSensitive, ULONGL
         0x6f4893ca61636542,
     }; D2_STATIC_GUARD(gaHashSeedTable, "Storm::Source::SSTR::SStrHash64::gaHashSeedTable");
 
-    D2_CHECKS_BEGIN;
-    D2_CHECK(pszText);
-    D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
+    int nArgsValid = -1;
+    STORM_CHECK(nArgsValid, pszText);
+    if (!SErr::CheckParameters(nArgsValid)) {
+      return 0;
+    }
 
     uint64_t qwResult = qwSeed ? qwSeed : 0x7fed7fed7fed7fed;
     uint64_t qwAdjust = 0xeeeeeeeeeeeeeeee;
