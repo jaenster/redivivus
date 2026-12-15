@@ -1123,6 +1123,9 @@ private:
                     m_nLiveAt += nb;
                     continue;
                 }
+                if (*a == 5) {
+                    m_tR.aUnresolved.push_back(sField + Index(f, i));
+                }
                 if (na != nb || memcmp(a, b, na) != 0) {
                     if (f.bUnread == 1 ||
                         (f.bUnread == 2 && (ReadUnsigned(nOwner + f.nUnreadIfOffset, f.nUnreadIfSize) & f.nUnreadIfMask) == f.nUnreadIfValue)) {

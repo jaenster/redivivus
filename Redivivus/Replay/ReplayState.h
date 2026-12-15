@@ -139,6 +139,9 @@ struct CompareResult {
     bool bShape = false;           // the object set or a pointer differs
     std::string sShape;            // what differs in the object set
     std::vector<Mismatch> aMismatches;  // the first nMaxReport
+    // Pointers the recording wrote unresolved (5: to nothing its walk found), compared or not: their
+    // paths, every one.
+    std::vector<std::string> aUnresolved;
 };
 
 struct CompareOptions {

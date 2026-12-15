@@ -2037,6 +2037,11 @@ OriginalGame ReplayOriginal(const std::string & sLog, uint32_t nLimit) {
     uint64_t nFields = 0, nGridFields = 0, nPacketsOut = 0, nClockOrder = 0, nClockLeft = 0;
     uint64_t nPacketMasked = 0, nUnread = 0;  // bytes and fields 1.14d never writes that differ (not compared)
     uint32_t nOutside = 0;  // outside writes the log carries, written into the game
+    // Pointers the recording wrote unresolved, by field (the frames they are in), and those of the
+    // last frame replayed: what the recorder's close line counts.
+    std::map<std::string, Cause> tUnresolved;
+    std::vector<std::string> aLastUnresolved;
+    uint32_t nLastFrame = 0;
     while (g.nFrames < nLimit && p.NextFrame(&in)) {
         Replay::Game::Network tNet;
         Replay::Player::SetShared(in.aShared, aShared);
@@ -2068,6 +2073,11 @@ OriginalGame ReplayOriginal(const std::string & sLog, uint32_t nLimit) {
         g.nFrames++;
         nPacketMasked += r.nPacketMasked;
         nUnread += r.tState.nUnread;
+        for (const std::string & sPath : r.tState.aUnresolved) {
+            Count(tUnresolved, CauseOf(sPath), r.nGameFrame, sPath);
+        }
+        aLastUnresolved = r.tState.aUnresolved;
+        nLastFrame = r.nGameFrame;
 
         // The frame's saves against the recorded ones, in order.
         const std::vector<Replay::FileOut> aWritten = tSaves.Take();
@@ -2151,6 +2161,17 @@ OriginalGame ReplayOriginal(const std::string & sLog, uint32_t nLimit) {
     sSummary += szLine;
     snprintf(szLine, sizeof(szLine), "saves: recorded %u, written %u, equal %u\n", g.nSavesRecorded, g.nSavesWritten, g.nSavesEqual);
     sSummary += szLine + g.sSaves;
+    std::map<std::string, uint32_t> tLast;
+    for (const std::string & sPath : aLastUnresolved) {
+        tLast[CauseOf(sPath)]++;
+    }
+    snprintf(szLine, sizeof(szLine), "recorded unresolved pointers: %zu at the last frame (game frame %u); by field (first frame, frames, at the last frame, first example):\n",
+        aLastUnresolved.size(), nLastFrame);
+    sSummary += szLine;
+    for (const auto & kv : tUnresolved) {
+        snprintf(szLine, sizeof(szLine), "  %6u %6u %4u  ", kv.second.nFirstFrame, kv.second.nFrames, tLast.count(kv.first) ? tLast[kv.first] : 0);
+        sSummary += szLine + kv.first + "\n      " + kv.second.sExample + "\n";
+    }
     sSummary += "causes (first frame, frames, cause, first example):\n";
     for (const auto & kv : aCauses) {
         snprintf(szLine, sizeof(szLine), "  %6u %6u  ", kv.second.nFirstFrame, kv.second.nFrames);
