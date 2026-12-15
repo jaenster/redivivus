@@ -291,7 +291,7 @@ struct StormLinkStrc {
 #endif // D2_DEFINED_StormLinkStrc
 
 // TSLink's constructor: a new link belongs to no list.
-static inline void TSLink_Construct(StormLinkStrc* pLink) {
+inline void TSLink_Construct(StormLinkStrc* pLink) {
     pLink->pPrevLink = 0;
     pLink->pNext = 0;
 }
