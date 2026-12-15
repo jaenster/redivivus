@@ -1265,14 +1265,15 @@ BOOL __stdcall SBmpAllocLoadImage(char * szText, void * pPalette, void * * ppOut
       *pnBpp = 0;
     }
 
-    D2_CHECKS_BEGIN;
-    D2_CHECK(szText);
+    int nArgsValid = -1;
+    STORM_CHECK(nArgsValid, szText);
     D2_CHECKS_ASSUME_(szText);
-    D2_CHECK(*szText != '\0');
+    STORM_CHECK(nArgsValid, *szText != '\0');
     D2_CHECKS_ASSUME_(*szText != '\0');
-    D2_CHECK(ppOutputBuf);
-    D2_CHECKS_ASSUME_(ppOutputBuf);
-    D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
+    STORM_CHECK(nArgsValid, ppOutputBuf);
+    if (!SErr::CheckParameters(nArgsValid)) {
+      return 0;
+    }
     int32_t iOpenResult;
     iOpenResult = SFile::SFileOpenFile(szText, &hArchiveFile);
     if (iOpenResult) {
