@@ -899,11 +899,6 @@ template<> __declspec(noinline) inline void TSList<EVENTREC, TSGetLink<EVENTREC>
 // TSList<FILEREC, TSGetLink<FILEREC>>
 template<> __declspec(noinline) inline void TSList<FILEREC, TSGetLink<FILEREC>>::UnlinkAll();
 
-// TSList<HANDLER, TSGetLink<HANDLER>>
-// TSList<HANDLER>::UnlinkAll on SErr's handler list: unlinks every node without freeing it.
-// Named per redivivus issue #35; T from the list's delete tag .?AUHANDLER@@ (00708434).
-template<> __declspec(noinline) inline void TSList<HANDLER, TSGetLink<HANDLER>>::UnlinkAll();
-
 // TSList<TCELENTRY, TSGetLink<TCELENTRY>>
 template<> TSLink<::TCELENTRY>* TSList<TCELENTRY, TSGetLink<TCELENTRY>>::Link(::TCELENTRY * ptr);
 template<> void TSList<TCELENTRY, TSGetLink<TCELENTRY>>::LinkNode(::TCELENTRY * ptr, uint32_t nLinkType, ::TCELENTRY * pExisting);

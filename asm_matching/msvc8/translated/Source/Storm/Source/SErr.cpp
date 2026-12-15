@@ -409,33 +409,6 @@ void __fastcall LinkedListUnlinkSelf2(StormLinkStrc * pNode) {
     pNode->pNext = 0;
 }
 
-}}} // namespace Storm::Source::SErr
-
-// TSList<HANDLER>::UnlinkAll on SErr's handler list: unlinks every node without freeing it.
-// Named per redivivus issue #35; T from the list's delete tag .?AUHANDLER@@ (00708434).
-template<> __declspec(noinline) inline void TSList<HANDLER, TSGetLink<HANDLER>>::UnlinkAll() {
-    TSLink<::HANDLER>** pPrevLink;
-    TSLink<::HANDLER>* nPrevLink;
-    while (true) {
-      TSLink<::HANDLER>* pNode;
-      pNode = (intptr_t)(TSLink<::HANDLER>*)this->m_terminator.m_next > 0 ? (TSLink<::HANDLER>*)this->m_terminator.m_next : 0;
-      if (!pNode) {
-        break;
-      }
-
-      nPrevLink = pNode->m_prevlink;
-      if (nPrevLink) {
-        pPrevLink = (TSLink<::HANDLER>**)D2_StormNextLink(pNode, -1);
-        *pPrevLink = nPrevLink;
-        pNode->m_prevlink->m_next = pNode->m_next;
-        pNode->m_prevlink = 0;
-        pNode->m_next = 0;
-      }
-    }
-}
-
-namespace Storm { namespace Source { namespace SErr {
-
 // TSList<HANDLER>::~TSList: UnlinkAll, then unlinks the list's terminator link.
 // Named per redivivus issue #35; T from the UnlinkAll it calls (SErr's .?AUHANDLER@@ list).
 void __fastcall TSListHandlerDestructor(StormLinkedListStrc * pList) {
