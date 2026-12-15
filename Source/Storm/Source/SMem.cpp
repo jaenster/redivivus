@@ -1478,9 +1478,11 @@ BOOL __stdcall DumpState(pfnSMemDumpCallback pfnCallback, void * pCallbackArg) {
       }
     }
 
-    D2_CHECKS_BEGIN;
-    D2_CHECK(pfnCallback);
-    D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
+    int nArgsValid = -1;
+    STORM_CHECK(nArgsValid, pfnCallback);
+    if (!SErr::CheckParameters(nArgsValid)) {
+      return 0;
+    }
     heapStats.dwSize = 0x128;
     uint32_t nHeapId = 0;
     int bHasNextHeap = SMemFindNextHeap(0, &nHeapId, &heapStats);
