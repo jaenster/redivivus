@@ -818,7 +818,7 @@ template<> ::StringEntryNode * TSHashTable<StringEntryNode, HASHKEY_STRI>::Inter
 template<> void TSHashTable<StringEntryNode, HASHKEY_STRI>::InternalDelete(::StringEntryNode * pNode);
 // @blizzard TSHashTable<StringEntryNode,HASHKEY_STRI>::Destroy (STORM.H)
 template<> void TSHashTable<StringEntryNode, HASHKEY_STRI>::Destroy();
-template<> __attribute__((noinline)) inline void TSHashTable<StringEntryNode, HASHKEY_STRI>::GrowListArray();
+template<> void TSHashTable<StringEntryNode, HASHKEY_STRI>::GrowListArray();
 template<> TSHashTable<StringEntryNode, HASHKEY_STRI>::TSHashTable();
 // Check load factor and rehash the string entry hash table if chain length exceeds threshold
 template<> __attribute__((noinline)) inline int32_t TSHashTable<StringEntryNode, HASHKEY_STRI>::MonitorFullness(uint32_t nSlot);

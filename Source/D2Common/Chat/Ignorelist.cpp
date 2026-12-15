@@ -953,7 +953,7 @@ template<> void TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>>::S
 }
 
 // [override: patch]
-template<> __attribute__((noinline)) inline void TSHashTable<StringEntryNode, HASHKEY_STRI>::GrowListArray() {
+template<> void TSHashTable<StringEntryNode, HASHKEY_STRI>::GrowListArray() {
     uint32_t nOldCount = this->nSlotMask + 1;
     uint32_t nNewCount = 2 * nOldCount;
     // codegen-chosen: the temporary list built in raw storage and destroyed explicitly
