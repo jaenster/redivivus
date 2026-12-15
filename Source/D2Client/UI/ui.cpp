@@ -5708,83 +5708,36 @@ void __fastcall LoadGame(int32_t bAdvanceFrame) {
     gnLoadScreenAnimFrame++;
 }
 
+static inline BOOL sCanChangePanel() {
+    D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnitUI();
+    return !pUnit || (UnitGetType(pUnit) == UNIT_PLAYER && !UNIT::CUnit::IsActive(pUnit));
+}
+
 void __stdcall ToggleMiniPanel() {
-    int _bRegistryRead;
-    bool bRegistryRead;
-    uint32_t bScrollActive;
-    eD2UIvars eUI;
-    int32_t nInteractGuid;
     int nMiniPanelRegVal;
-    _bRegistryRead = Storm::Source::SReg::SRegLoadValue("Diablo II", "Mini Panel", 1, &nMiniPanelRegVal);
-    if (_bRegistryRead && nMiniPanelRegVal) {
+    if (Storm::Source::SReg::SRegLoadValue("Diablo II", "Mini Panel", 1, &nMiniPanelRegVal) && nMiniPanelRegVal) {
       return;
     }
 
-    BOOL bWasMiniPanelOpen = GFX_bShowUIFlag.MiniPanel;
-    BOOL bIsExpansion = Fog::D2CheckExpansionGame();
-    if (bIsExpansion) {
+    const BOOL bWasMiniPanelOpen = GFX_bShowUIFlag.MiniPanel;
+    if (Fog::D2CheckExpansionGame()) {
       GAME::Game::CheckExpansion();
     }
-    if (gnUIFlagCount != 0x26) {
-      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1397);
-      exit(-1);
-    }
-    if (!GFX_bShowUIFlag.MiniPanel) {
-      bScrollActive = Text::IsScrollingTextActive();
-      if (bScrollActive) {
-        return;
-      }
-
-      eUI = UI_GAME;
-      if (gnUIFlagCount > 0) {
-        do {
-          if ((&GFX_bShowUIFlag.Game)[eUI] == 1) {
-            switch (gUIFlagDismissModeTable[eUI]->anDismissMode[0x15]) {
-              case 0:
-                break;
-              case 4:
-                bIsExpansion = npcmenu::GetInteractedUnitGuid(&nInteractGuid);
-              if (bIsExpansion) {
-                npcmenu::CloseNpcInteraction(nInteractGuid);
-              }
-
-              break;
-              case 1:
-                ui::SetUIFlag(eUI, UI_RESET, 0);
-              break;
-              case 2:
-              case 3:
-                goto skip_toggle;
-              default:
-                goto skip_toggle;
-            }
-          }
-
-          eUI += UI_INVENTORY;
-        } while ((int)eUI < gnUIFlagCount);
-      }
+    if (!ui::sHandleKeyInputAndDismiss(UI_TOGGLE, UI_MINIPANEL)) {
+      return;
     }
 
-    D2UnitStrc* pUnit;
-    pUnit = UNIT::Player::GetPlayerUnitUI();
-    if (!pUnit || UnitGetType(pUnit) == UNIT_PLAYER && (_bRegistryRead = UNIT::CUnit::IsActive(pUnit) , !_bRegistryRead)) {
+    if (sCanChangePanel()) {
       GFX_bShowUIFlag.MiniPanel = (BOOL)!GFX_bShowUIFlag.MiniPanel;
     }
-    if (!bWasMiniPanelOpen) {
-      if (GFX_bShowUIFlag.MiniPanel) {
-        _Message::RegisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), g_UIFlagInitDrawUnknown, 2);
-        Cursor::GetMouseX();
-        Cursor::GetMouseY();
-        return;
-      }
-    } else if (!GFX_bShowUIFlag.MiniPanel) {
-      _Message::UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), g_UIFlagInitDrawUnknown, 2);
+    if (!bWasMiniPanelOpen && GFX_bShowUIFlag.MiniPanel) {
+      ui::SetUiFlagInit(UI_MINIPANEL);
+    } else if (bWasMiniPanelOpen && !GFX_bShowUIFlag.MiniPanel) {
+      ui::UnregisterHandlersForPanel(UI_MINIPANEL);
     }
 
     Cursor::GetMouseX();
     Cursor::GetMouseY();
-skip_toggle:
-    return;
 }
 
 // 1.14d mac: 000f4beb
