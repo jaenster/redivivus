@@ -1404,8 +1404,8 @@ void __stdcall CheckAll(D2DrlgWallLayerGridsStrc * pWallLayerGrids, D2LvlSubTxt 
 }
 
 // DRLG outdoor preset placement - place multiple preset objects without overlap checking all positions
-// codegen-chosen: file-local and never inlined, beside its only caller; as an external function VC8 schedules its entry loads differently
-static __declspec(noinline) void __stdcall DoNotCheckAll(D2DrlgWallLayerGridsStrc * pRoomCtx, D2LvlSubTxt * pSubTxt) {
+// codegen-chosen: file-local beside its only caller so VC8 keeps the entry load order
+static void __stdcall DoNotCheckAll(D2DrlgWallLayerGridsStrc * pRoomCtx, D2LvlSubTxt * pSubTxt) {
     D2RoomExStrc* pRoomEx = pRoomCtx->pRoomEx;
     D2PoolManagerStrc* pMemory = pRoomEx->pLevel->pDrlg->pMemoryPool;
     D2DrlgFileStrc* pDsOneFile = pSubTxt->pDrlgFile;
