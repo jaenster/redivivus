@@ -734,10 +734,12 @@ uint32_t __stdcall SCmdGetString(int dwCmdId, char * szText, int dwBufferSize) {
       *szText = '\0';
     }
 
-    D2_CHECKS_BEGIN;
-    D2_CHECK(szText);
-    D2_CHECK(dwBufferSize);
-    D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
+    int nArgsValid = -1;
+    STORM_CHECK(nArgsValid, szText);
+    STORM_CHECK(nArgsValid, dwBufferSize);
+    if (!SErr::CheckParameters(nArgsValid)) {
+      return 0;
+    }
     int nListIndex = 0;
     do {
       StormLinkedListStrc* pListHead;
