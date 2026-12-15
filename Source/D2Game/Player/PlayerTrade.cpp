@@ -740,7 +740,7 @@ BOOL __fastcall CubeSpecialOutput2(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
 
 // D2ApplyPercent as CubeGenerateOutput expanded it in place.
 // steer-ok: 00565ab0 expands the ratio in place (cmp 0x100000, and -16, cmp 0x640, __alldiv) and has no call to 00483360
-static D2_FORCEINLINE int32_t CUBE_ApplyPercent(int32_t nValue, int32_t nPercent, int32_t n100Percent) {
+static inline int32_t CUBE_ApplyPercent(int32_t nValue, int32_t nPercent, int32_t n100Percent) {
     if (!n100Percent) {
       return 0;
     }
