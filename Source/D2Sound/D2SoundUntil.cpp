@@ -43,8 +43,7 @@ float __stdcall LinearToLogVolume(float fLinearValue, float fScale) {
 }
 
 float LogToLinearNoParam(float fValue) {
-    long double dResult = log((double)fValue);
-    return (float)dResult;
+    return (float)log((double)fValue);
 }
 
 // The volume calculation expands it; 005165d0 is the out-of-line copy, unreferenced in 1.14d.
