@@ -372,7 +372,7 @@ template<> void TSHashTableReuse<CELLIST, HASHKEY_NONE, 0>::InternalDelete(::CEL
 }
 
 // Resize the pool block array to nNewCapacity slots; realloc or alloc+copy; re-init moved nodes
-template<> __declspec(noinline) inline void TSGrowableArray<CELLIST>::ReallocData(uint32_t nAlloc) {
+template<> void TSGrowableArray<CELLIST>::ReallocData(uint32_t nAlloc) {
     ::CELLIST* pOldData = this->m_data;
     for (uint32_t i = nAlloc; i < this->m_count; i++) {
       pOldData[i].Destructor();
