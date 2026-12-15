@@ -63,9 +63,7 @@ static inline uint32_t ITEM_CheckItemDataFlagInline(D2UnitStrc * pItem, eD2ItemF
     return 0;
 }
 
-// Two stat-cost line getters besides ItemStatCostGetLine that DeserializeFromBitBuffer (0062cbe0)
-// expands, each with its own bounds-test order (the asm tells the three apart). The reader halts,
-// so VC8 refuses a plain inline there.
+// DeserializeFromBitBuffer (0062cbe0) expands this size-first test only with forced inlining.
 static D2_FORCEINLINE D2ItemStatCostTxt * ITEMS_GetStatCostRecordInline(eD2UnitStat eUnitStat) {
     if ((int)eUnitStat < sgptDataTable->nTxtItemStatCostSize && (int)eUnitStat >= 0) {
       return sgptDataTable->pTxtItemStatCost + eUnitStat;
@@ -74,7 +72,8 @@ static D2_FORCEINLINE D2ItemStatCostTxt * ITEMS_GetStatCostRecordInline(eD2UnitS
     return nullptr;
 }
 
-static D2_FORCEINLINE D2ItemStatCostTxt * ITEMS_GetItemStatCostTxtInline(eD2UnitStat eUnitStat) {
+// SerializeComplexItem (0062fff0) tests the lower bound first.
+static inline D2ItemStatCostTxt * ITEMS_GetItemStatCostTxtInline(eD2UnitStat eUnitStat) {
     if ((int)eUnitStat < 0 || (int)eUnitStat >= sgptDataTable->nTxtItemStatCostSize) {
       return nullptr;
     }
