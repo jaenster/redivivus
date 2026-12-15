@@ -6774,7 +6774,7 @@ void __fastcall ThinkShadowMaster(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiP
             case 1:
               if (pSkillTxt->aitype == 1 && pSkillTxt->aurastate > 0 && !D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, (int)pSkillTxt->aurastate)) {
                 if (!HasConflictingStateInGroup(pUnit, (eD2States)pSkillTxt->aurastate) || (int)D2Common::Seed::UnitGetModuloFromSeed(pSeed, 100) < 4) {
-                  if ((int)(D2_SeedRoll(&pUnit->sSeed) % 100) < 60) {
+                  if ((int)D2_SeedRollLimited(&pUnit->sSeed, 100) < 60) {
                     D2SkillStrc* pUseSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, eSkillId, -1);
                     if (pUseSkill) {
                       int bCommanded;
@@ -8348,8 +8348,7 @@ void __fastcall ThinkAncientTalic(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiP
     if ((int)eSkill1 > 0 && (int)eSkill1 < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount) {
       pSkillTxt = D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill1;
       if (pSkillTxt && ((nAuraState = pSkillTxt->aurastate , nAuraState <= 0 || (int)nAuraState > D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize) || (bInMeleeRange = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, (int)nAuraState) , !bInMeleeRange)) && ((nAuraState = pSkillTxt->auratargetstate , nAuraState <= 0 || (int)nAuraState > D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize) || (bInMeleeRange = D2Common::DATATBLS::ItemStats::StatsGetState(pTarget, (int)nAuraState) , !bInMeleeRange))) {
-        seedNext = D2_SeedRoll(&pUnit->sSeed);
-        if ((int)(seedNext % 100) < (int)eAuraState->aip[2][pGame->nDifficulty]) {
+        if ((int)D2_SeedRollLimited(&pUnit->sSeed, 100) < (int)eAuraState->aip[2][pGame->nDifficulty]) {
           bInMeleeRange = UnitCastSkill(pGame, pUnit, eAuraState->aSkMode[0], eSkill1, nullptr, 0, 0);
           if (bInMeleeRange) {
             return;

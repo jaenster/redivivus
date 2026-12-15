@@ -133,7 +133,7 @@ BOOL __fastcall CltDoFuncEMonFallingMissileWithZ(D2UnitStrc * pUnit, eD2Skills e
             sSkillArg.nMissileTxtNo = (eMissilesId)nAltMissile;
           }
 
-          sSkillArg.nVelocityOverride = pMissileTxt->Vel + gnSkillEMonFallingMissileZ[D2_SeedRoll(pSeed) % 5];
+          sSkillArg.nVelocityOverride = pMissileTxt->Vel + gnSkillEMonFallingMissileZ[D2_SeedRollLimited(pSeed, 5)];
           D2UnitStrc* pMissile = UNIT::Missile::CreateMissile(&sSkillArg);
           if (pMissile) {
             D2Common::PATH::DynamicPath::OverwriteDistanceAndMaxDistance(pMissile->pPath.pDynamicPath, (uint8_t)nFrames);

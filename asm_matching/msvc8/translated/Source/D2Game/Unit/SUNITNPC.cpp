@@ -723,7 +723,7 @@ int __fastcall RollTradeListItemCode(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
       D2NpcTradeStateStrc* pTradeState = &pGameNpc->sTrade;
       if (pTradeState && pTradeState->bHasStore && pTradeState->nTradeList1 && pTradeState->pTradeList1) {
         int nRollIdx = D2Common::Seed::RandomRandomNumberSelector(pSeed, pTradeState->nTradeList1);
-        D2_SeedRoll(pSeed);
+        *pSeed = D2_SEED_NEXT(*pSeed);
         int nItemClassId;
         D2Common::DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(pTradeState->pTradeList1[nRollIdx].dwItemCode, &nItemClassId);
         D2Common::ITEMS::Items::GetBitFieldAnd0x01(nItemClassId);

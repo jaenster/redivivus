@@ -634,7 +634,7 @@ static void __stdcall sInitStats(::SGAMEDATA * pGame, D2RoomStrc * pRoom, D2Mons
         if (pPropEntry->prop < 0) {
           break;
         }
-        if ((uint8_t)pMonPropTxt->chance[nDifficulty][i] <= 0 || (int)(D2_SeedRoll(&pUnit->sSeed) % 100) < (uint8_t)pMonPropTxt->chance[nDifficulty][i]) {
+        if ((uint8_t)pMonPropTxt->chance[nDifficulty][i] <= 0 || (int)D2_SeedRollLimited(&pUnit->sSeed, 100) < (uint8_t)pMonPropTxt->chance[nDifficulty][i]) {
           D2Common::ITEMS::ItemMods::ApplyPropertyToUnitStatsExpansion(0, nullptr, pUnit, nullptr, 0, 0, (D2SetsTxtFStrc*)pPropEntry, 0, 0x40, nullptr);
         }
       }
