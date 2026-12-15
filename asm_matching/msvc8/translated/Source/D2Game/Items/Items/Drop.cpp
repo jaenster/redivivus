@@ -2916,7 +2916,6 @@ static D2UnitStrc * __stdcall sCreateItemFromClassIdAndQuality(int32_t nItemClas
     POINT ptSpawnPos;
     ::SGAMEDATA* pGameSaved;
     D2ItemGenContextStrc sItemGenCtx;
-    int nUnused;
     if (nItemClassId < 0) {
       return nullptr;
     }
