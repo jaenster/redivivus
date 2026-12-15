@@ -5519,7 +5519,7 @@ static inline int ITEMS_GetQualityByTypeInline(D2UnitStrc * pUnit) {
     return QUALITY_NORMAL;
 }
 
-static D2_FORCEINLINE uint8_t ITEMS_GetInvPageInline(D2UnitStrc * pUnit) {
+static inline uint8_t ITEMS_GetInvPageInline(D2UnitStrc * pUnit) {
     if (pUnit && UnitGetType(pUnit) == UNIT_ITEM) {
       D2UnitDataItemStrc* pItemData = pUnit->pUnitData.pUnitDataItem;
       if (!pItemData) {
