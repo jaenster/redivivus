@@ -325,7 +325,7 @@ TSExplicitList<::SGAMEDATA, -572662307>* __thiscall CopyConstructor2(TSExplicitL
     return pThis;
 }
 
-template<> __attribute__((noinline)) inline void TSGrowableArray<SGAMEDATA>::ReallocData(uint32_t nAlloc) {
+template<> void TSGrowableArray<SGAMEDATA>::ReallocData(uint32_t nAlloc) {
     ::SGAMEDATA* pOldBuffer = this->m_data;
     for (uint32_t i = nAlloc; i < this->m_count; i++) {
       pOldBuffer[i].Destructor();
