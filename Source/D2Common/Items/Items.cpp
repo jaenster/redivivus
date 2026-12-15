@@ -5455,15 +5455,7 @@ static inline uint16_t ITEMS_GetMagicSuffixLocalInline(D2UnitStrc * pUnit, int n
     return pItemData ? pItemData->wMagicSuffix[nIndex] : 0;
 }
 
-static D2_FORCEINLINE D2UnitDataItemStrc * ITEMS_GetItemDataInline(D2UnitStrc * pUnit) {
-    if (pUnit && UnitGetType(pUnit) == UNIT_ITEM) {
-      return pUnit->pUnitData.pUnitDataItem;
-    }
-
-    return nullptr;
-}
-
-static D2_FORCEINLINE D2UnitDataItemStrc * ITEMS_GetItemDataByTypeInline(D2UnitStrc * pUnit) {
+static inline D2UnitDataItemStrc * ITEMS_GetItemDataInline(D2UnitStrc * pUnit) {
     if (Units::GetType(pUnit) == UNIT_ITEM) {
       return pUnit->pUnitData.pUnitDataItem;
     }
@@ -5491,21 +5483,8 @@ static inline uint16_t ITEMS_GetItemVersionInline(D2UnitStrc * pUnit) {
     return pItemData->wItemVersion;
 }
 
-static D2_FORCEINLINE uint32_t ITEMS_GetItemFlagsInline(D2UnitStrc * pUnit) {
-    D2UnitDataItemStrc* pItemData = ITEMS_GetItemDataInline(pUnit);
-    return pItemData ? pItemData->dwItemFlags : 0;
-}
-
-static D2_FORCEINLINE uint32_t ITEMS_CheckItemFlagInline(D2UnitStrc * pUnit, uint32_t dwFlag) {
-    if (pUnit && UnitGetType(pUnit) == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
-      return pUnit->pUnitData.pUnitDataItem->dwItemFlags & dwFlag;
-    }
-
-    return 0;
-}
-
 static inline int ITEMS_GetQualityByTypeInline(D2UnitStrc * pUnit) {
-    if (D2UnitDataItemStrc* pItemData = ITEMS_GetItemDataByTypeInline(pUnit)) {
+    if (D2UnitDataItemStrc* pItemData = ITEMS_GetItemDataInline(pUnit)) {
       return pItemData->eQuality;
     }
 
@@ -5698,18 +5677,18 @@ static void __stdcall SerializeComplexItem(D2UnitStrc * pItemUnit, D2BitBufferSt
         break;
     }
 
-    if (ITEMS_GetItemFlagsInline(pItemUnit) & ITEMFLAG_RUNEWORD) {
+    if (ITEM_GetItemData_eD2ItemFlagInline(pItemUnit) & ITEMFLAG_RUNEWORD) {
       ITEMS_WriteBitsInline(pBitBuffer, ITEMS_GetRunewordNameInline(pItemUnit), 16);
     }
 
-    if (ITEMS_GetItemFlagsInline(pItemUnit) & ITEMFLAG_BODYPART) {
+    if (ITEM_GetItemData_eD2ItemFlagInline(pItemUnit) & ITEMFLAG_BODYPART) {
       char* szPlayerName = GetItemDataPlayerName(pItemUnit);
       ITEMS_WriteBitsInline(pBitBuffer, GetItemDataFileIndex(pItemUnit), 3);
       ITEMS_WriteBitsInline(pBitBuffer, ITEMS_GetEarLevelInline(pItemUnit), 7);
       do {
         ITEMS_WriteBitsInline(pBitBuffer, *szPlayerName, 7);
       } while (*szPlayerName++);
-    } else if (ITEMS_GetItemFlagsInline(pItemUnit) & ITEMFLAG_PLAYERNAME) {
+    } else if (ITEM_GetItemData_eD2ItemFlagInline(pItemUnit) & ITEMFLAG_PLAYERNAME) {
       char* szPlayerName = GetItemDataPlayerName(pItemUnit);
       do {
         ITEMS_WriteBitsInline(pBitBuffer, *szPlayerName, 7);
@@ -5758,17 +5737,17 @@ static void __stdcall SerializeComplexItem(D2UnitStrc * pItemUnit, D2BitBufferSt
       ITEMS_WriteBitsInline(pBitBuffer, Stats::StatsEx::StatsGetCurrentStat(pItemUnit, UNITSTAT_quantity, 0), 9);
     }
 
-    if (ITEMS_GetItemFlagsInline(pItemUnit) & ITEMFLAG_SOCKETED) {
+    if (ITEM_GetItemData_eD2ItemFlagInline(pItemUnit) & ITEMFLAG_SOCKETED) {
       D2ItemStatCostTxt* pStatCostTxt = ITEMS_GetItemStatCostTxtInline(UNITSTAT_item_numsockets);
       ITEMS_WriteBitsInline(pBitBuffer, Stats::StatsEx::GetUnitStat(pItemUnit, UNITSTAT_item_numsockets, 0), pStatCostTxt->saveBits[0]);
     }
 
-    if (!pStatListEx && !(ITEMS_GetItemFlagsInline(pItemUnit) & ITEMFLAG_IDENTIFIED)) {
+    if (!pStatListEx && !(ITEM_GetItemData_eD2ItemFlagInline(pItemUnit) & ITEMFLAG_IDENTIFIED)) {
       return;
     }
 
     int32_t nStatLists = 0;
-    if (Units::GetType(pItemUnit) == UNIT_ITEM && ITEMS_GetItemQuality(pItemUnit) == QUALITY_SET) {
+    if (ITEMS_GetItemQuality(pItemUnit) == QUALITY_SET) {
       uint32_t nSetMask = 0;
       for (int32_t i = 0; i < (int32_t)_countof(aSetItemsStateList); ++i) {
         if (Stats::StatsEx::GetStatList(pItemUnit, aSetItemsStateList[i], 0x2040) || Stats::StatsEx::GetStatList(pItemUnit, aSetItemsStateList[i], 0x40)) {
@@ -5787,7 +5766,7 @@ static void __stdcall SerializeComplexItem(D2UnitStrc * pItemUnit, D2BitBufferSt
     }
 
     BOOL bRuneword = FALSE;
-    if (ITEMS_CheckItemFlagInline(pItemUnit, ITEMFLAG_RUNEWORD)) {
+    if (ITEM_CheckItemDataFlagInline(pItemUnit, ITEMFLAG_RUNEWORD)) {
       ++nStatLists;
       bRuneword = TRUE;
     }
@@ -5809,10 +5788,8 @@ static void __stdcall SerializeComplexItem(D2UnitStrc * pItemUnit, D2BitBufferSt
         memset(anStatSeenValues, 0, sizeof(anStatSeenValues));
         const int32_t nStats = Stats::StatsEx::CopyStatsToBuffer(pStatList, aStat, _countof(aStat));
         for (int32_t i = 0; i < nStats; ++i) {
-          // The id and layer come out of the packed key, which also leaves the original's dead
-          // LEA of the stat record.
           const int nStatId = (uint32_t)aStat[i].uKey.nPackedStatId >> 16;
-          const uint16_t wLayer = (uint16_t)aStat[i].uKey.nPackedStatId;
+          const uint16_t wLayer = (uint16_t)aStat[i].uKey.sKey.wSubIndex;
           D2ItemStatCostTxt* pStatCostTxt;
           // The bounds test as the original lays it out: the negative-id exit is duplicated on both
           // arms of a test on the stat count, and both arms share the null record.
