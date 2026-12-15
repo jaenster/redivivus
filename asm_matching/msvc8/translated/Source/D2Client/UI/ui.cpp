@@ -134,7 +134,6 @@
 #include "Source/D2CMP/Src/Tilecmp.h"
 #include "Source/D2Client/ClientModeInGame.h"
 #include "Source/D2Client/Engine/Cursor.h"
-#include "Source/D2Client/D2BNetGatewayAccessStr.h"
 #include "Source/D2Client/D2Client.globals.h"
 #include "Source/D2Client/D2SCmdTransactionResultsStrc.h"
 #include "Source/D2Client/D2GfxMemoryStrc.h"
@@ -249,6 +248,7 @@
 #include "Source/D2Lang/Unicode/UNISYS.inline.h"
 #include "Source/D2Launch/Src/MainMenus.h"
 #include "Source/D2Headers/D2UnitAccess.h"
+#include "Source/D2Lang/Unicode/UnicodeChar.h"
 
 #ifndef min
 #define min(a, b) (((a) < (b)) ? (a) : (b))
@@ -3151,19 +3151,11 @@ BOOL __fastcall GetUniqueMonsterName(D2UnitStrc * pUnit, uint16_t nNameMode) {
     return 1;
 }
 
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_2(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlags >> 2 & 1;
-}
-
 // 1.14d mac: 000f5938
 int32_t __fastcall GetMonsterHpBarValue(D2UnitStrc * pUnit) {
-    if (D2Common::Units::GetTypeInline(pUnit) == UNIT_MONSTER && !UNIT::CUnit::IsActive(pUnit)) {
+    if (D2Common::Units::GetType(pUnit) == UNIT_MONSTER && !UNIT::CUnit::IsActive(pUnit)) {
       BOOL bInteractable;
-      if (FlagBit_D2UnitStrc_eUnitFlags_2(pUnit) && UNIT::CUnit::CanInteractWith(UNIT::Player::GetPlayerUnitUI(), pUnit)) {
+      if (D2Common::Units::CheckFlags(pUnit, UNITFLAG_CANBEATTACKED) && UNIT::CUnit::CanInteractWith(UNIT::Player::GetPlayerUnitUI(), pUnit)) {
         bInteractable = TRUE;
       } else {
         bInteractable = FALSE;
@@ -3265,13 +3257,6 @@ static void sBuildUberBossImmunityString(D2UnitStrc * pUnit) {
     gnImmunityText2Color = 4;
 }
 
-// codegen-chosen: a self-clearing wide character, so VC8 clears the name buffers with rep stosd
-struct UiWideChar {
-    uint16_t wChar;
-
-    UiWideChar(uint16_t wValue = 0) : wChar(wValue) {}
-};
-
 // @sourcefile .\UI\ui.cpp
 // 1.14d mac: 000f5a08
 void __fastcall FormatItemNameWithQuality(D2UnitStrc * pUnit, uint16_t * wszText, int32_t nMaxLength) {
@@ -3321,12 +3306,12 @@ void __fastcall FormatItemNameWithQuality(D2UnitStrc * pUnit, uint16_t * wszText
       nColor = 8;
     }
 
-    UiWideChar aName[0x80] = {0};
+    UnicodeChar aName[0x80] = {0};
     uint16_t* wszName = &aName[0].wChar;
     if (D2Common::ITEMS::Items::GetItemDataType(pUnit) == ITEMTYPE_Gold) {
       char szGold[12];
       int nGold = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_gold, 0);
-      UiWideChar aGold[10];
+      UnicodeChar aGold[10];
       uint16_t* wszGold = &aGold[0].wChar;
       wsprintfA(szGold, "%i", nGold);
       D2Lang::Unicode::UNISYS::win2Unicode(wszGold, szGold, 9);
@@ -3631,23 +3616,22 @@ void __stdcall DrawDeathMessage() {
       for (int i = 0; i < _countof(wszDeathMessage); i++) {
         wszDeathMessage[i] = 0;
       }
-      // codegen-chosen: one shared draw of the first message, skipped by goto when there is none
+      int bHasMessage = 1;
       if (ClientModeInGame::IsHardcoreCharacter()) {
         D2Lang::Unicode::UNISYS::strcpy(wszDeathMessage, D2Lang::StrTable::strtable::GetLocaleString(0x13e8));
+      } else if (!D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_goldlost, 0)) {
+        bHasMessage = 0;
       } else {
-        if (!D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_goldlost, 0)) {
-          goto difficulty_message;
-        }
         D2Lang::Unicode::UNISYS::sprintf(0x100, wszDeathMessage, D2Lang::StrTable::strtable::GetLocaleString(0x13e6), D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_goldlost, 0));
       }
-      nY += 0x30;
-      D2Win::Src::D2WinFont::SetAndReturnLastFont(2);
-      {
+
+      if (bHasMessage) {
+        nY += 0x30;
+        D2Win::Src::D2WinFont::SetAndReturnLastFont(2);
         const int nWidth = D2Win::Src::D2WinFont::DrawText0(wszDeathMessage);
         D2Win::Src::D2WinFont::D2WinFontDrawText(wszDeathMessage, SpellSel::WindowSizeX / 2 - nWidth / 2, nY, 1, 1);
       }
 
-difficulty_message:
       if (GAME::Game::GetDificulity() > DIFFICULTY_NORMAL && !ClientModeInGame::IsHardcoreCharacter()) {
         D2Win::Src::D2WinFont::SetAndReturnLastFont(2);
         const int nWidth = D2Win::Src::D2WinFont::DrawText0(D2Lang::StrTable::strtable::GetLocaleString(0x13e7));
@@ -3778,156 +3762,34 @@ void __stdcall DrawPlayerNames() {
 }
 
 // 1.14d mac: 000f9f25
-static void __stdcall sSetButtonKeyBinding(D2UIKeyBindingSetStrc * pButtonContainer, uint16_t nDefaultKey, int32_t nCmdCategory, int32_t nButtonIndex, int32_t nCommandId) {
+static inline void __stdcall sSetButtonKeyBinding(D2UIKeyBindingSetStrc * pButtonContainer, uint16_t nDefaultKey, int32_t nCmdCategory, int32_t nButtonIndex, int32_t nCommandId) {
     uint16_t wKey;
-    uint32_t nKey;
     if (nButtonIndex == -1) {
       return;
     }
 
-    if (!CmdTbl::IsCommandBound(nCmdCategory, nCommandId) || (wKey = CmdTbl::GetKeyForCommand(nCmdCategory, nCommandId)) == 0xffff || wKey > 0xdf) {
-      nKey = nDefaultKey;
+    if (CmdTbl::IsCommandBound(nCmdCategory, nCommandId) && (wKey = CmdTbl::GetKeyForCommand(nCmdCategory, nCommandId)) != 0xffff && wKey <= 0xdf) {
+      pButtonContainer->pHandlers[nButtonIndex].nMessageOrKeyCode = wKey;
     } else {
-      nKey = wKey;
+      pButtonContainer->pHandlers[nButtonIndex].nMessageOrKeyCode = nDefaultKey;
     }
-
-    pButtonContainer->pHandlers[nButtonIndex].nMessageOrKeyCode = nKey;
 }
 
 // 1.14d mac: 000f875c
 static void sSetMultipleButtonKeyBindings(D2UIKeyBindingSetStrc * pnButtonIndices) {
-    uint16_t wKeyCode;
-    uint32_t nBoundKey;
-    BOOL bExpansion;
-    int nHandlerIdx;
-    nHandlerIdx = pnButtonIndices->nHandlerIdx_Cmd16_Exp;
-    if (nHandlerIdx != -1) {
-      nBoundKey = CmdTbl::IsCommandBound(0x16, 1);
-      if (nBoundKey) {
-        wKeyCode = CmdTbl::GetKeyForCommand(0x16, 1);
-        if (wKeyCode != 0xffff && wKeyCode <= 0xdf) {
-          pnButtonIndices->pHandlers[nHandlerIdx].nMessageOrKeyCode = (uint32_t)wKeyCode;
-          goto bind_cmd26_slot1;
-        }
-      }
-
-      pnButtonIndices->pHandlers[nHandlerIdx].nMessageOrKeyCode = 0xc0;
+    sSetButtonKeyBinding(pnButtonIndices, 0xc0, 0x16, pnButtonIndices->nHandlerIdx_Cmd16_Exp, 1);
+    sSetButtonKeyBinding(pnButtonIndices, 0x1b, 0x26, pnButtonIndices->nHandlerIdx_Cmd26_Exp, 1);
+    sSetButtonKeyBinding(pnButtonIndices, 0x4e, 0x29, pnButtonIndices->nHandlerIdx_Cmd29_Exp, 1);
+    if (Fog::D2CheckExpansionGame()) {
+      sSetButtonKeyBinding(pnButtonIndices, 0x57, 0x2c, pnButtonIndices->nHandlerIdx_Cmd2C_Exp, 1);
     }
 
-    bind_cmd26_slot1:
-    nHandlerIdx = pnButtonIndices->nHandlerIdx_Cmd26_Exp;
-    if (nHandlerIdx != -1) {
-      nBoundKey = CmdTbl::IsCommandBound(0x26, 1);
-      if (nBoundKey) {
-        wKeyCode = CmdTbl::GetKeyForCommand(0x26, 1);
-        if (wKeyCode != 0xffff && wKeyCode <= 0xdf) {
-          pnButtonIndices->pHandlers[nHandlerIdx].nMessageOrKeyCode = (uint32_t)wKeyCode;
-          goto bind_cmd29_slot1;
-        }
-      }
-
-      pnButtonIndices->pHandlers[nHandlerIdx].nMessageOrKeyCode = 0x1b;
+    sSetButtonKeyBinding(pnButtonIndices, 0xc0, 0x16, pnButtonIndices->nHandlerIdx_Cmd16_Classic, 0);
+    sSetButtonKeyBinding(pnButtonIndices, 0x1b, 0x26, pnButtonIndices->nHandlerIdx_Cmd26_Classic, 0);
+    sSetButtonKeyBinding(pnButtonIndices, 0x4e, 0x29, pnButtonIndices->nHandlerIdx_Cmd29_Classic, 0);
+    if (Fog::D2CheckExpansionGame()) {
+      sSetButtonKeyBinding(pnButtonIndices, 0x57, 0x2c, pnButtonIndices->nHandlerIdx_Cmd2C_Classic, 0);
     }
-
-    bind_cmd29_slot1:
-    nHandlerIdx = pnButtonIndices->nHandlerIdx_Cmd29_Exp;
-    if (nHandlerIdx != -1) {
-      nBoundKey = CmdTbl::IsCommandBound(0x29, 1);
-      if (nBoundKey) {
-        wKeyCode = CmdTbl::GetKeyForCommand(0x29, 1);
-        if (wKeyCode != 0xffff && wKeyCode <= 0xdf) {
-          pnButtonIndices->pHandlers[nHandlerIdx].nMessageOrKeyCode = (uint32_t)wKeyCode;
-          goto bind_cmd2c_slot1;
-        }
-      }
-
-      pnButtonIndices->pHandlers[nHandlerIdx].nMessageOrKeyCode = 0x4e;
-    }
-
-    bind_cmd2c_slot1:
-    bExpansion = Fog::D2CheckExpansionGame();
-    if (bExpansion) {
-      nHandlerIdx = pnButtonIndices->nHandlerIdx_Cmd2C_Exp;
-      if (nHandlerIdx != -1) {
-        nBoundKey = CmdTbl::IsCommandBound(0x2c, 1);
-        if (nBoundKey) {
-          wKeyCode = CmdTbl::GetKeyForCommand(0x2c, 1);
-          if (wKeyCode != 0xffff && wKeyCode <= 0xdf) {
-            pnButtonIndices->pHandlers[nHandlerIdx].nMessageOrKeyCode = (uint32_t)wKeyCode;
-            goto bind_cmd16_slot0;
-          }
-        }
-
-        pnButtonIndices->pHandlers[nHandlerIdx].nMessageOrKeyCode = 0x57;
-      }
-    }
-
-    bind_cmd16_slot0:
-    nHandlerIdx = pnButtonIndices->nHandlerIdx_Cmd16_Classic;
-    if (nHandlerIdx != -1) {
-      nBoundKey = CmdTbl::IsCommandBound(0x16, 0);
-      if (nBoundKey) {
-        wKeyCode = CmdTbl::GetKeyForCommand(0x16, 0);
-        if (wKeyCode != 0xffff && wKeyCode <= 0xdf) {
-          pnButtonIndices->pHandlers[nHandlerIdx].nMessageOrKeyCode = (uint32_t)wKeyCode;
-          goto bind_cmd26_slot0;
-        }
-      }
-
-      pnButtonIndices->pHandlers[nHandlerIdx].nMessageOrKeyCode = 0xc0;
-    }
-
-    bind_cmd26_slot0:
-    nHandlerIdx = pnButtonIndices->nHandlerIdx_Cmd26_Classic;
-    if (nHandlerIdx != -1) {
-      nBoundKey = CmdTbl::IsCommandBound(0x26, 0);
-      if (nBoundKey) {
-        wKeyCode = CmdTbl::GetKeyForCommand(0x26, 0);
-        if (wKeyCode != 0xffff && wKeyCode <= 0xdf) {
-          pnButtonIndices->pHandlers[nHandlerIdx].nMessageOrKeyCode = (uint32_t)wKeyCode;
-          goto bind_cmd29_slot0;
-        }
-      }
-
-      pnButtonIndices->pHandlers[nHandlerIdx].nMessageOrKeyCode = 0x1b;
-    }
-
-    bind_cmd29_slot0:
-    nHandlerIdx = pnButtonIndices->nHandlerIdx_Cmd29_Classic;
-    if (nHandlerIdx != -1) {
-      nBoundKey = CmdTbl::IsCommandBound(0x29, 0);
-      if (nBoundKey) {
-        wKeyCode = CmdTbl::GetKeyForCommand(0x29, 0);
-        if (wKeyCode != 0xffff && wKeyCode <= 0xdf) {
-          pnButtonIndices->pHandlers[nHandlerIdx].nMessageOrKeyCode = (uint32_t)wKeyCode;
-          goto bind_cmd2c_slot0;
-        }
-      }
-
-      pnButtonIndices->pHandlers[nHandlerIdx].nMessageOrKeyCode = 0x4e;
-    }
-
-    bind_cmd2c_slot0:
-    bExpansion = Fog::D2CheckExpansionGame();
-    if (!bExpansion) {
-      return;
-    }
-
-    nHandlerIdx = pnButtonIndices->nHandlerIdx_Cmd2C_Classic;
-    if (nHandlerIdx == -1) {
-      return;
-    }
-
-    nBoundKey = CmdTbl::IsCommandBound(0x2c, 0);
-    if (nBoundKey) {
-      wKeyCode = CmdTbl::GetKeyForCommand(0x2c, 0);
-      if (wKeyCode != 0xffff && wKeyCode <= 0xdf) {
-        pnButtonIndices->pHandlers[nHandlerIdx].nMessageOrKeyCode = (uint32_t)wKeyCode;
-        return;
-      }
-    }
-
-    pnButtonIndices->pHandlers[nHandlerIdx].nMessageOrKeyCode = 0x57;
 }
 
 // 1.14d mac: 000f8f5e
@@ -4256,26 +4118,26 @@ void __stdcall CloseCurrentDialog() {
       gbKeyConfigModeActiveInDialog = 0;
     }
     if (gpDialogDefaultActionCallback) {
-      gnGoldDialogTransactionMode = vc8_thiscall(gpDialogDefaultActionCallback->pVtable->GetValue)(gpDialogDefaultActionCallback);
+      gnGoldDialogTransactionMode = gpDialogDefaultActionCallback->GetValue();
     }
     if (Dialog::gpDialog) {
       Dialog::FreeDialogStrc(Dialog::gpDialog);
       Dialog::gpDialog = 0;
     }
     if (gpCurrentDialog) {
-      vc8_thiscall(gpCurrentDialog->pVtable->ScalarDeletingDestructor)(gpCurrentDialog, 1);
+      delete gpCurrentDialog;
       gpCurrentDialog = 0;
     }
     if (gpDialogDefaultActionCallback) {
-      vc8_thiscall(gpDialogDefaultActionCallback->pVtable->ScalarDeletingDestructor)(gpDialogDefaultActionCallback, 1);
+      delete gpDialogDefaultActionCallback;
       gpDialogDefaultActionCallback = 0;
     }
     if (gpUiGoldTransactionDialog) {
-      vc8_thiscall(gpUiGoldTransactionDialog->pVtable->ScalarDeletingDestructor)(gpUiGoldTransactionDialog, 1);
+      delete gpUiGoldTransactionDialog;
       gpUiGoldTransactionDialog = 0;
     }
     if (gpUiGoldDialogCancelButton) {
-      vc8_thiscall(gpUiGoldDialogCancelButton->pVtable->ScalarDeletingDestructor)(gpUiGoldDialogCancelButton, 1);
+      delete gpUiGoldDialogCancelButton;
       gpUiGoldDialogCancelButton = 0;
     }
     if (gnGoldDialogTransactionType) {
@@ -4304,10 +4166,10 @@ int GoldInputOnEnterCallback() {
 // 1.14d mac: 000f96b2
 int __stdcall GoldDialogScrollCallback() {
     uint32_t uMaxGoldAvailable;
-    int nScrollDirection = vc8_thiscall(gpCurrentDialog->pVtable->GetValue)(gpCurrentDialog);
-    uint32_t uScrollDelta = vc8_thiscall(gpCurrentDialog->pVtable->GetRepeatDelta)(gpCurrentDialog, 0);
+    int nScrollDirection = gpCurrentDialog->GetValue();
+    uint32_t uScrollDelta = gpCurrentDialog->GetRepeatDelta(0);
     if (gpDialogDefaultActionCallback) {
-      gnGoldDialogTransactionMode = vc8_thiscall(gpDialogDefaultActionCallback->pVtable->GetValue)(gpDialogDefaultActionCallback);
+      gnGoldDialogTransactionMode = gpDialogDefaultActionCallback->GetValue();
     }
 
     uint32_t uGoldAmount = gnGoldDialogTransactionMode;
@@ -4332,7 +4194,7 @@ int __stdcall GoldDialogScrollCallback() {
 
     gnGoldDialogTransactionMode = uGoldAmount;
     if (gpDialogDefaultActionCallback) {
-      vc8_thiscall(gpDialogDefaultActionCallback->pVtable->SetNumber)(gpDialogDefaultActionCallback, uGoldAmount);
+      gpDialogDefaultActionCallback->SetNumber(uGoldAmount);
     }
 
     return 0;
@@ -4474,25 +4336,25 @@ void __fastcall ShowGoldTransactionDialog(int32_t nTransactionType) {
         pWordWrapLine = pNextWordWrapLine;
     }
 
-    gpCurrentDialog = (::SpinnerWrapper*)new SpinnerWrapperClass(0xdf, 0xdb, 0, (fpSpinnerRepeatAction)GoldDialogScrollCallback);
+    gpCurrentDialog = new SpinnerWrapper(0xdf, 0xdb, 0, (fpSpinnerRepeatAction)GoldDialogScrollCallback);
     Dialog::AllocDialogSub(Dialog::gpDialog, gpCurrentDialog, 0, 0);
-    gpDialogDefaultActionCallback = (::EditBoxWrapper*)new EditBoxWrapperClass(0x102, 0xe4, 100, 1, pnCurrentGold, 10, GoldInputOnEnterCallback, 1);
+    gpDialogDefaultActionCallback = new EditBoxWrapper(0x102, 0xe4, 100, 1, pnCurrentGold, 10, GoldInputOnEnterCallback, 1);
     Dialog::AllocDialogSub(Dialog::gpDialog, gpDialogDefaultActionCallback, 0, 0);
     if (gpDialogDefaultActionCallback) {
-        vc8_thiscall(gpDialogDefaultActionCallback->pVtable->SetKeyRepeat)(gpDialogDefaultActionCallback, 1);
+        gpDialogDefaultActionCallback->SetKeyRepeat(1);
     }
 
-    gpUiGoldTransactionDialog = (::ButtonWrapper*)new ButtonWrapperClass(0xfa, 0x11f, 0, GoldDialogConfirmCallback);
+    gpUiGoldTransactionDialog = new ButtonWrapper(0xfa, 0x11f, 0, GoldDialogConfirmCallback);
     Dialog::AllocDialogSub(Dialog::gpDialog, gpUiGoldTransactionDialog, 0, 0);
-    vc8_thiscall(gpUiGoldTransactionDialog->pVtable->SetAccelerator)(gpUiGoldTransactionDialog, 1);
-    gpUiGoldDialogCancelButton = (::ButtonWrapper*)new ButtonWrapperClass(0x163, 0x11f, 1, ButtonCallbackCloseDialog);
+    gpUiGoldTransactionDialog->SetAccelerator(1);
+    gpUiGoldDialogCancelButton = new ButtonWrapper(0x163, 0x11f, 1, ButtonCallbackCloseDialog);
     Dialog::AllocDialogSub(Dialog::gpDialog, gpUiGoldDialogCancelButton, 0, 0);
     if (nTransactionType == 2) {
         Trade::CancelTrade();
         return;
     }
     if ((nTransactionType == 3 || nTransactionType == 7 || nTransactionType == 6) && gpDialogDefaultActionCallback) {
-        vc8_thiscall(gpDialogDefaultActionCallback->pVtable->SetNumber)(gpDialogDefaultActionCallback, pnCurrentGold);
+        gpDialogDefaultActionCallback->SetNumber(pnCurrentGold);
     }
 }
 
@@ -4721,8 +4583,10 @@ void __fastcall DrawMonsterHealthBar(D2UnitStrc * pUnit) {
     BOOL bDead = 0;
     D2MonStats2Txt* pMonStats2;
     uint16_t wszNameBuf[0x800];
-    for (int i = 0; i < (int)_countof(wszNameBuf); i++) {
+    int i = 0;
+    while (i < (int)_countof(wszNameBuf)) {
       wszNameBuf[i] = 0;
+      i++;
     }
     if (!(Fog::BitBuffer::gadwBitMasks[1] & pMonStats->aFlagBytes[1]) && (Fog::BitBuffer::gadwBitMasks[7] & pMonStats->aFlagBytes[1]) && pMonStats->NameStr) {
       pMonStats2 = D2Common::DATATBLS::MonsterTbls::MonStatsGetMonStats2(!pUnit ? -1 : UnitGetClass(pUnit));
@@ -6412,20 +6276,6 @@ void __fastcall Unknown4(int32_t nArg1, int32_t nArg2) {
 
 }
 
-static void __stdcall sReadLineFromShortArray(short * pnDest, int32_t nMaxChars, short * * ppnShort) {
-    int i = 0;
-    memset(pnDest, 0, nMaxChars * sizeof(*pnDest));
-    while (i < nMaxChars && **ppnShort != 10) {
-      pnDest[i] = **ppnShort;
-      (*ppnShort)++;
-      i++;
-    }
-
-    if (i < nMaxChars && **ppnShort == 10) {
-      (*ppnShort)++;
-    }
-}
-
 void __stdcall CharFreePanelAssets2() {
 
 }
@@ -6471,8 +6321,5 @@ void StaticInitWindowSizeX() {
 void StaticInitWindowSizeY() {
     WindowSizeY = Inv::ScreenSizeY - 0x28;
 }
-
-static void * keep_004535f0 = (0 ? (sSetButtonKeyBinding(*(D2UIKeyBindingSetStrc * *)0, *(uint16_t *)0, *(int32_t *)0, *(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
-static void * keep_0049d310 = (0 ? (sReadLineFromShortArray(*(short * *)0, *(int32_t *)0, *(short * * *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Client::UI::ui

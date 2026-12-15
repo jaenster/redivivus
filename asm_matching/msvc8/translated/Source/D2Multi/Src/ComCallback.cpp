@@ -415,7 +415,7 @@ static inline BOOL StoreBannerText(char * szText) {
 // The user's place in the channel list order: operator 4, speaker 3, admin 2, else the squelch bit.
 // 00446d30 is the out-of-line copy, with no callers; UpdateChannelUserList expands it
 // twice, as the Mac (002d4bac) does.
-static inline uint32_t GetUserSortRank(D2ChannelUserStrc * pUser) {
+static inline int GetUserSortRank(D2ChannelUserStrc * pUser) {
     uint32_t dwFlags = pUser->nStatusFlags;
     if (dwFlags & 2) {
       return 4;
@@ -742,6 +742,18 @@ static inline int CompareAccountNames(char * szUserName, char * szOtherUserName)
     return strcmp(szAccountName, COMCALLBACK_GetAccountName(szOtherUserName));
 }
 
+}} // namespace D2Multi::ComCallback
+
+namespace D2MCPClient { namespace McpConnect {
+
+BOOL __fastcall IncomingReturn2(char * pBytes, uint32_t nSize) {
+    return 1;
+}
+
+}} // namespace D2MCPClient::McpConnect
+
+namespace D2Multi { namespace ComCallback {
+
 // Adds or updates a channel user in gpChannelUserLinkedListHead sorted list. Allocates 0x48-byte node, copies username and raw BNet data. Updates existing entry if username matches.
 // 1.14d mac: 002d62e5
 void __fastcall AddOrUpdateChannelUser(char * szUsername, uint8_t * pbRawData) {
@@ -835,6 +847,18 @@ void __fastcall FormatChatMessage(char * szText1, char * szText2, char * szForma
 
     Storm::Source::SSTR::SStrCopy(szFormattedOutput, szText1, 0x7fffffff);
 }
+
+}} // namespace D2Multi::ComCallback
+
+namespace D2MCPClient { namespace McpConnect {
+
+BOOL __fastcall IncomingReturn3(char * pBytes, uint32_t nSize) {
+    return 1;
+}
+
+}} // namespace D2MCPClient::McpConnect
+
+namespace D2Multi { namespace ComCallback {
 
 // 1.14d mac: 002d66da
 BOOL __fastcall HandleGameListError(uint32_t dwCbArg1, uint32_t dwCbArg2, uint32_t dwParam1, char * szChannelName) {
@@ -1055,52 +1079,12 @@ static void __stdcall sAppendChatWithUser(char * szUsername, char * szMessage, i
     ChatDlg::AppendTextToTextBoxForComCallback(wszMain, nColor);
 }
 
-#if defined(_MSC_VER)
-extern "C" void _ReadWriteBarrier(void);
-#pragma intrinsic(_ReadWriteBarrier)
-#define COMCALLBACK_COMPILER_BARRIER() _ReadWriteBarrier()
-#else
-#define COMCALLBACK_COMPILER_BARRIER() __asm__ __volatile__("" ::: "memory")
-#endif
-
 // Sets or clears bit nBit of dwState by bCondition, through the shared bit tables.
 #define COMCALLBACK_SET_STATE_BIT(dwState, nBit, bCondition) if (bCondition) dwState |= Fog::BitBuffer::gadwBitMasks[nBit]; else dwState &= Fog::BitBuffer::gadwInvBitMasks[nBit]
 
-// The sort rank of a channel user's status: away 4, operator 3, do-not-disturb 2, squelched 1.
-// codegen-chosen: the status copied into a local and the last test made on its low byte, as the list refresh expands it
-static inline int COMCALLBACK_GetStatusRank(const uint32_t* pStatusFlags) {
-    const uint32_t dwFlags = *pStatusFlags;
-    if (dwFlags & 2) {
-      return 4;
-    }
-    if (dwFlags & 8) {
-      return 3;
-    }
-    if (dwFlags & 1) {
-      return 2;
-    }
-    if ((uint8_t)dwFlags & 4) {
-      return 1;
-    }
-    return 0;
-}
-
 // The progress tier of a channel user's character: 0 to 3 by its title level, on the expansion or classic scale.
-// codegen-chosen: the flags read through a bitfield view, as the original re-reads the word for the tier
-#if defined(_MSC_VER)
-#define COMCALLBACK_MAY_ALIAS
-#else
-#define COMCALLBACK_MAY_ALIAS __attribute__((may_alias))
-#endif
-struct COMCALLBACK_MAY_ALIAS D2ChannelUserFlagBits {
-    uint16_t nLow : 5;
-    uint16_t bExpansion : 1;
-    uint16_t nMid : 2;
-    uint16_t nTitleLevel : 5;
-};
-
 static inline int COMCALLBACK_GetTitleTier(D2ChannelUserStrc * pUser) {
-    const D2ChannelUserFlagBits* pBits = (const D2ChannelUserFlagBits*)&pUser->nFlags;
+    const D2ChannelUserFlagBits* pBits = &pUser->tFlagBits;
     const int nLevel = pBits->nTitleLevel;
     if (pBits->bExpansion) {
       if (nLevel >= 15) {
@@ -1124,22 +1108,19 @@ static inline int COMCALLBACK_GetTitleTier(D2ChannelUserStrc * pUser) {
 void __stdcall UpdateChannelUserList() {
     int nIndex;
     if (gpChannelUserListHead) {
-      // Insertion sort by status rank, highest first.
+      // The global head holds the unsorted suffix until all users have been inserted by rank.
       D2ChannelUserStrc* pSorted = gpChannelUserListHead;
-      D2ChannelUserStrc** ppNext = &gpChannelUserListHead->pNext;
-      D2ChannelUserStrc* pPending = *ppNext;
-      // codegen-chosen: a compiler barrier between reading the rest of the list and cutting it off
-      COMCALLBACK_COMPILER_BARRIER();
-      *ppNext = 0;
-      while (pPending) {
-        nIndex = COMCALLBACK_GetStatusRank(&pPending->nStatusFlags);
-        D2ChannelUserStrc* pPrev = 0;
+      gpChannelUserListHead = pSorted->pNext;
+      pSorted->pNext = nullptr;
+      while (gpChannelUserListHead) {
+        nIndex = GetUserSortRank(gpChannelUserListHead);
+        D2ChannelUserStrc* pPrev = nullptr;
         BOOL bInserted = 0;
         D2ChannelUserStrc* pScan = pSorted;
         while (pScan && !bInserted) {
-          if (nIndex > COMCALLBACK_GetStatusRank(&pScan->nStatusFlags)) {
-            D2ChannelUserStrc* pInsert = pPending;
-            pPending = pInsert->pNext;
+          if (nIndex > GetUserSortRank(pScan)) {
+            D2ChannelUserStrc* pInsert = gpChannelUserListHead;
+            gpChannelUserListHead = pInsert->pNext;
             pInsert->pNext = pScan;
             if (pPrev) {
               pPrev->pNext = pInsert;
@@ -1155,10 +1136,10 @@ void __stdcall UpdateChannelUserList() {
         }
 
         if (!bInserted) {
-          pPrev->pNext = pPending;
-          D2ChannelUserStrc* pLast = pPending;
-          pPending = pLast->pNext;
-          pLast->pNext = 0;
+          pPrev->pNext = gpChannelUserListHead;
+          D2ChannelUserStrc* pLast = gpChannelUserListHead;
+          gpChannelUserListHead = pLast->pNext;
+          pLast->pNext = nullptr;
         }
       }
       gpChannelUserListHead = pSorted;
@@ -1196,10 +1177,8 @@ void __stdcall UpdateChannelUserList() {
           COMCALLBACK_SET_STATE_BIT(dwState, 4, nUserFlags & 8);
           COMCALLBACK_SET_STATE_BIT(dwState, 5, nUserFlags & 4);
           COMCALLBACK_SET_STATE_BIT(dwState, 0xc, nUserFlags & 0x20);
-          // codegen-chosen: the character record read through a volatile pointer
-          const D2IniConfigStrc* pCharData = *(D2IniConfigStrc* volatile*)&OOGUtilities::D2IniData_multiplayer;
-          BOOL bIncompatible = pCharData->isLadder != (uint8_t)pUser->bIsLadder;
-          const uint16_t nStatus = pCharData->eCTEMP_eD2PlayerStatus;
+          BOOL bIncompatible = OOGUtilities::D2IniData_multiplayer->isLadder != (uint8_t)pUser->bIsLadder;
+          const uint16_t nStatus = OOGUtilities::D2IniData_multiplayer->eCTEMP_eD2PlayerStatus;
           bIncompatible |= (nStatus & PLAYERSTATUS_Hardcore) && !pUser->nHardcoreFlag;
           bIncompatible |= !(nStatus & PLAYERSTATUS_Hardcore) && pUser->nHardcoreFlag;
           bIncompatible |= (nStatus & PLAYERSTATUS_Expansion) && !pUser->nExpansionFlag;
@@ -1918,14 +1897,15 @@ D2ChannelUserStrc * __stdcall CreateChannelUserEntry(char * szUsername, uint32_t
     return pUser;
 }
 
-// Creates the channel user entry for a joining user, as AddChannelUser does. Unreferenced in 1.14d.
-static D2ChannelUserStrc * AddChannelUserEntry(char * szUsername, uint32_t * pCharData, uint32_t dwStatusFlags) {
+// Creates the channel user entry for a joining user, as AddChannelUser does.
+// 00449320 is the out-of-line copy, with no callers; AddChannelUser expands it.
+static inline D2ChannelUserStrc * AddChannelUserEntry(char * szUsername, uint32_t * pCharData, uint32_t dwStatusFlags) {
     return CreateChannelUserEntry(szUsername, pCharData, dwStatusFlags);
 }
 
 // 1.14d mac: 002d585d
 BOOL __fastcall AddChannelUser(uint32_t dwStatusFlags, uint32_t dwCbArg2, uint32_t * pszUsername, uint32_t * pCharData) {
-    CreateChannelUserEntry((char*)pszUsername, pCharData, dwStatusFlags);
+    AddChannelUserEntry((char*)pszUsername, pCharData, dwStatusFlags);
     return 1;
 }
 
@@ -2095,6 +2075,30 @@ D2_INLINE int __fastcall HexDigitValue(char cHexDigit) {
     return cLower >= 'a' ? cLower - 0x57 : cLower - 0x30;
 }
 
+}} // namespace D2Multi::ComCallback
+
+namespace D2Client { namespace ComCallback {
+
+void __fastcall UpdateUserFlags(uint8_t * pbHexChar, int byKeyByte, uint32_t * pdwShiftReg) {
+    int nUpper = toupper((int)(char)*pbHexChar);
+    uint8_t byUpper = (uint8_t)nUpper;
+    *pbHexChar = byUpper;
+    if ((char)byUpper <= '7') {
+      *pbHexChar = (uint8_t)*pdwShiftReg & 7 ^ byUpper;
+      *pdwShiftReg >>= 3;
+      return;
+    }
+    if ((char)byUpper >= 'A') {
+      return;
+    }
+
+    *pbHexChar = (uint8_t)byKeyByte & 1 ^ byUpper;
+}
+
+}} // namespace D2Client::ComCallback
+
+namespace D2Multi { namespace ComCallback {
+
 // Whether every character of a string is one a CD key can hold.
 // 00449860 is the out-of-line copy, with no callers; DetectCDKeyInMessage expands it.
 D2_INLINE BOOL __fastcall IsCDKeyText(const uint8_t * pbText) {
@@ -2209,10 +2213,4 @@ int __fastcall COMCALLBACK_CompareUserNames(char * szName1, char * szName2) {
 }
 #endif
 
-static void * keep_00446d00 = (0 ? (StoreBannerText(*(char * *)0), (void *)0) : (void *)0);
-static void * keep_00446d60 = (0 ? (IsMaleClass(*(int *)0), (void *)0) : (void *)0);
-static void * keep_00446d30 = (0 ? (GetUserSortRank(*(D2ChannelUserStrc * *)0), (void *)0) : (void *)0);
-static void * keep_00449320 = (0 ? (AddChannelUserEntry(*(char * *)0, *(uint32_t * *)0, *(uint32_t *)0), (void *)0) : (void *)0);
-static void * keep_00447390 = (0 ? (CompareAccountNames(*(char * *)0, *(char * *)0), (void *)0) : (void *)0);
-static void * keep_00449840 = (0 ? (ToHexDigit(*(uint32_t *)0), (void *)0) : (void *)0);
 }} // namespace D2Multi::ComCallback

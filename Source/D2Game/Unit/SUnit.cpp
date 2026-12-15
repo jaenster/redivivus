@@ -150,7 +150,7 @@
 #include "Source/D2Game/Skills/SkillAss.h"
 #include "Source/D2Headers/D2UnitAccess.h"
 
-using ::D2Common::Units::GetTypeInline;
+using ::D2Common::Units::GetType;
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -312,21 +312,13 @@ D2UnitStrc * __fastcall FindUnitFromTable(::SGAMEDATA * pGame, eD2UnitType eUnit
     return pUnit;
 }
 
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_10(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlagsEx >> 10 & 1;
-}
-
 // Returns the owner unit (parent) of the given unit. Checks eUnitFlagsEx bit 10 (has owner flag), then looks up eOwnerType/nOwnerGUID via FindUnitFromTable.
 // 1.14d mac: 002790d0 D2Game::UNIT::SUnit::GetOwnerUnit
 D2UnitStrc * __fastcall GetOwnerUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     if (!pUnit) {
       return nullptr;
     }
-    if (!FlagBit_D2UnitStrc_eUnitFlagsEx_10(pUnit)) {
+    if (!D2Common::Units::CheckFlagWithMask(pUnit, UNITFLAGEX_STOREOWNERINFO)) {
       return nullptr;
     }
 
@@ -465,31 +457,15 @@ D2ClientStrc * __fastcall UnitGetClient(D2UnitStrc * pUnit, char * szFile, int32
     return nullptr;
 }
 
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_4(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlags >> 4 & 1;
-}
-
 void __fastcall SendUnitUpdateToClient(D2UnitStrc * pUnit, D2ClientStrc * pClient) {
     uint32_t _bNeedsRoomUpdate;
     bool bNeedsRoomUpdate;
     _bNeedsRoomUpdate = D2Common::Units::NeedsRoomUpdate(pUnit);
-    if (!(_bNeedsRoomUpdate && (!pUnit || !FlagBit_D2UnitStrc_eUnitFlags_4(pUnit)))) {
+    if (!(_bNeedsRoomUpdate && (!pUnit || !D2Common::Units::CheckFlags(pUnit, UNITFLAG_INITSEEDSET)))) {
       return;
     }
 
     GAME::Clients::InitUnitForClient(pClient, pUnit);
-}
-
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_11(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlags >> 11 & 1;
 }
 
 // Prepares a unit for reuse/recycling after removal from the game. Clears changed-stat flags, frees queued packets, clears animation mode and selected unit flags, processes pending inventory updates, and frees child stat lists. Per-type cleanup: resets player last-exp and arena dirty; for monsters clears summoner flags and teleport flag; for items clears REMOVED and NEW item flags. Halts if pUnit is null.
@@ -531,7 +507,7 @@ void __fastcall ClearUpdateData(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
         return;
         case UNIT_MONSTER:
           pUnit->eUnitFlags &= ~UNITFLAG_HASTXTMSG;
-        if (FlagBit_D2UnitStrc_eUnitFlags_11(pUnit)) {
+        if (D2Common::Units::CheckFlags(pUnit, UNITFLAG_SUMMONER)) {
           pUnit->eUnitFlags &= ~UNITFLAG_SUMMONER;
           D2Game::Monster::SetUnsetSummonerFlags(pUnit, 1, 0);
         }
@@ -1259,7 +1235,7 @@ BOOL __fastcall CheckForModeZeroDeath(D2UnitStrc * pUnit) {
     if (!pUnit) {
       return 1;
     }
-    if (D2Common::Units::CheckFlagsInline(pUnit, UNITFLAG_ISDEAD)) {
+    if (D2Common::Units::CheckFlags(pUnit, UNITFLAG_ISDEAD)) {
       return 1;
     }
 
@@ -1286,7 +1262,7 @@ uint32_t __fastcall CheckIfCanAttackTarget(::SGAMEDATA * pGame, D2UnitStrc * pUn
       D2UnitStrc* pOwnerUnit = nullptr;
       if (UnitGetType(pUnit) == UNIT_MONSTER) {
         pOwnerUnit = Ai::AiGeneral::GetOwnerUnit(pUnit);
-      } else if (UnitGetType(pUnit) == UNIT_MISSILE && FlagBit_D2UnitStrc_eUnitFlagsEx_10(pUnit)) {
+      } else if (UnitGetType(pUnit) == UNIT_MISSILE && D2Common::Units::CheckFlagWithMask(pUnit, UNITFLAGEX_STOREOWNERINFO)) {
         pOwnerUnit = FindUnitFromTable(pGame, pUnit->eOwnerType, pUnit->nOwnerGUID);
       }
 
@@ -1295,7 +1271,7 @@ uint32_t __fastcall CheckIfCanAttackTarget(::SGAMEDATA * pGame, D2UnitStrc * pUn
       }
     }
 
-    while (GetTypeInline(pTarget) == UNIT_MONSTER) {
+    while (GetType(pTarget) == UNIT_MONSTER) {
       D2UnitStrc* pOwnerUnit = Ai::AiGeneral::GetOwnerUnit(pTarget);
       if (!pOwnerUnit || pOwnerUnit == pTarget) {
         break;
@@ -1315,11 +1291,11 @@ uint32_t __fastcall CheckIfCanAttackTarget(::SGAMEDATA * pGame, D2UnitStrc * pUn
     return !D2Common::PATH::Path::IsAllyOf(pUnit, pTarget);
 }
 
-using ::D2Common::Units::GetTypeInline;
+using ::D2Common::Units::GetType;
 using ::D2Common::Units::GetGUIDInline;
 // 1.14d mac: 0027af78
 BOOL __fastcall CheckSkillTargetAlignment(::SGAMEDATA * pGameStrc, D2UnitStrc * pUnit, D2UnitStrc * pTarget, eD2Skills eSkill) {
-    if (pUnit && pTarget && (GetTypeInline(pUnit) == UNIT_PLAYER || GetTypeInline(pTarget) == UNIT_MONSTER)) {
+    if (pUnit && pTarget && (GetType(pUnit) == UNIT_PLAYER || GetType(pTarget) == UNIT_MONSTER)) {
       D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? &D2Common::ITEMS::Items::sgptDataTable->pTxtSkills[eSkill] : nullptr;
       if (pSkillsTxt && pSkillsTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[1]) {
         // The owner type is written as an int into the low half of the pTarget slot; test only that half.
@@ -1524,7 +1500,7 @@ void __fastcall UpdateRoomClientVisibility(::SGAMEDATA * pGame, D2UnitStrc * pUn
       return;
     }
 
-    if (D2Common::Units::GetTypeInline(pUnit) == UNIT_MONSTER) {
+    if (D2Common::Units::GetType(pUnit) == UNIT_MONSTER) {
       D2UnitDataMonsterStrc* pMonsterData = GetMonsterDataInline(pUnit);
       if (pMonsterData) {
         pMonsterData->pVision = 0;
@@ -1855,7 +1831,7 @@ BOOL __fastcall SkillCanUnitTargetAlly(::SGAMEDATA * pGameStrc, D2UnitStrc * pUn
       }
     }
 
-    if (pOther && D2Common::Units::GetTypeInline(pOther) == UNIT_MONSTER) {
+    if (pOther && D2Common::Units::GetType(pOther) == UNIT_MONSTER) {
       D2UnitStrc* pOwner = Ai::AiGeneral::GetOwnerUnit(pOther);
       if (pOwner) {
         pOther = pOwner;
@@ -1866,7 +1842,7 @@ BOOL __fastcall SkillCanUnitTargetAlly(::SGAMEDATA * pGameStrc, D2UnitStrc * pUn
       return 1;
     }
 
-    if (D2Common::Units::GetTypeInline(pUnit) == UNIT_PLAYER && D2Common::Units::GetTypeInline(pOther) == UNIT_PLAYER) {
+    if (D2Common::Units::GetType(pUnit) == UNIT_PLAYER && D2Common::Units::GetType(pOther) == UNIT_PLAYER) {
       const uint32_t nPartyId = GetPartyId(pUnit);
       const uint32_t nOtherPartyId = GetPartyId(pOther);
       return nPartyId == nOtherPartyId && nOtherPartyId != 0xffff;
@@ -2041,7 +2017,7 @@ void __fastcall TakeStairs(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc *
     bRelocOk = sD2SUnitStairs.pRoomEx->ExitWalkY + bQuestCondMet;
     PLAYER::PlayerModes::PlrModesMoveToLocation(sD2SUnitStairs.pGame, pUnit, nullptr, 2, nFinalX, bRelocOk, 0);
     nLifePct = D2Common::Units::GetCurrentLifePercentage(pUnit);
-    GAME::SCmd::SendUnitChangeXY((D2ClientStrc*)sD2SUnitStairs.pRoom, '\r', GetTypeInline(pUnit), GetGUIDInline(pUnit), '\x01', (uint16_t)nFinalX, (uint16_t)bRelocOk, '\0', nLifePct);
+    GAME::SCmd::SendUnitChangeXY((D2ClientStrc*)sD2SUnitStairs.pRoom, '\r', GetType(pUnit), GetGUIDInline(pUnit), '\x01', (uint16_t)nFinalX, (uint16_t)bRelocOk, '\0', nLifePct);
     return;
 }
 
@@ -2572,7 +2548,5 @@ void StaticInitGnSeedCounter() {
     gnSeedCounter = GetTickCount();
 }
 
-static void * keep_00552de0 = (0 ? (FillWarpData(*(D2UnitStrc * *)0, *(uint32_t *)0), (void *)0) : (void *)0);
-static void * keep_00552f30 = (0 ? (sGetHashTableSlot(*(eD2UnitType *)0, *(::SGAMEDATA * *)0, *(uint32_t *)0), (void *)0) : (void *)0);
 
 } // namespace D2Game::UNIT::SUnit

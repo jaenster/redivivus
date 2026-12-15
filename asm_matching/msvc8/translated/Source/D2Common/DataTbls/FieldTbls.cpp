@@ -184,7 +184,8 @@ uint32_t __stdcall StepFieldTowardsPoint(POINT * pPoint, int * pX, int * pY) {
       exit(-1);
     }
 
-    int bFieldValue = gpFieldDataTable[gnFieldTableHalfWidth + ((*pY - pPoint->y + gnFieldTableHalfHeight) * 0x100 - pPoint->x) + *pX];
+    int nIndex = gnFieldTableHalfWidth + ((*pY - pPoint->y + gnFieldTableHalfHeight) * 0x100 - pPoint->x) + *pX; // steer-ok: the original loads the half width (+0x30) before the table pointer (+0x4c)
+    int bFieldValue = gpFieldDataTable[nIndex];
     *pX = gaFieldStepDeltaX[bFieldValue] + *pX;
     *pY += gaFieldStepDeltaY[bFieldValue];
     return (uint32_t)(gpFieldDataTable[gnFieldTableHalfWidth + ((*pY - pPoint->y + gnFieldTableHalfHeight) * 0x100 - pPoint->x) + *pX] != '\b');

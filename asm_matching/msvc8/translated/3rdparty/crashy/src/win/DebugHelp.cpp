@@ -1,92 +1,29 @@
 // crashy src/win/DebugHelp.cpp: the dbghelp wrappers (NDebugHelp) and the minidump writer.
-// 1.14d 00401a40-00402b55, and the unwind handlers at 006ca570-006ca6ea; the functions are in 1.14d address order.
+// Debugger query (004013a0), lock and dbghelp calls (00401a40-00402b55)
+// and their exception handlers (006ca570-006ca6ea).
 
 #include "3rdparty/crashy/src/win/WinUtils.h"
+#include "3rdparty/crashy/src/win/DbgHelpLock.h"
 
 #if defined(_WIN32)
+namespace crashy {
 
-HANDLE ghCurrentProcessHandle = INVALID_HANDLE_VALUE; D2_GLOBAL_GUARD(ghCurrentProcessHandle, "ghCurrentProcessHandle");
+D2_INLINE uint32_t __stdcall IsDebuggerPresent() {
+    return ::IsDebuggerPresent() == 1;
+}
 
-#endif
-
-pfnSymGetModuleInfo64 pSymGetModuleInfo64 = (pfnSymGetModuleInfo64)0; D2_GLOBAL_GUARD(pSymGetModuleInfo64, "pSymGetModuleInfo64");
-
-pfnSymGetSymFromAddr64 pSymGetSymFromAddr64 = (pfnSymGetSymFromAddr64)0; D2_GLOBAL_GUARD(pSymGetSymFromAddr64, "pSymGetSymFromAddr64");
-
-static pfnSymSetSearchPath pSymSetSearchPath = (pfnSymSetSearchPath)0; D2_STATIC_GUARD(pSymSetSearchPath, "pSymSetSearchPath");
-
-static pfnSymUnloadModule64 pSymUnloadModule64 = (pfnSymUnloadModule64)0; D2_STATIC_GUARD(pSymUnloadModule64, "pSymUnloadModule64");
-
-static pfnSymFunctionTableAccess64 pSymFunctionTableAccess64 = (pfnSymFunctionTableAccess64)0; D2_STATIC_GUARD(pSymFunctionTableAccess64, "pSymFunctionTableAccess64");
-
-static pfnSymGetModuleBase64 pSymGetModuleBase64 = (pfnSymGetModuleBase64)0; D2_STATIC_GUARD(pSymGetModuleBase64, "pSymGetModuleBase64");
-
-static pfnStackWalk64 pStackWalk64 = (pfnStackWalk64)0; D2_STATIC_GUARD(pStackWalk64, "pStackWalk64");
-
-static pfnEnumerateLoadedModules64 pEnumerateLoadedModules64 = (pfnEnumerateLoadedModules64)0; D2_STATIC_GUARD(pEnumerateLoadedModules64, "pEnumerateLoadedModules64");
-
-static pfnSymInitialize pSymInitializeApi = (pfnSymInitialize)0; D2_STATIC_GUARD(pSymInitializeApi, "pSymInitializeApi");
-
-static pfnSymGetOptions pSymGetOptionsApi = (pfnSymGetOptions)0; D2_STATIC_GUARD(pSymGetOptionsApi, "pSymGetOptionsApi");
-
-uint8_t bDebugSymbolsInitialized = 0; D2_GLOBAL_GUARD(bDebugSymbolsInitialized, "bDebugSymbolsInitialized");
-
-static uint8_t bEnableCrashDumps = 0; D2_STATIC_GUARD(bEnableCrashDumps, "bEnableCrashDumps");
-
-static pfnSymSetOptions pSymSetOptionsApi = (pfnSymSetOptions)0; D2_STATIC_GUARD(pSymSetOptionsApi, "pSymSetOptionsApi");
-
-static pfnSymCleanup pSymCleanupApi = (pfnSymCleanup)0; D2_STATIC_GUARD(pSymCleanupApi, "pSymCleanupApi");
-
-static HANDLE hCrashDumpCompleteEvent = 0; D2_STATIC_GUARD(hCrashDumpCompleteEvent, "hCrashDumpCompleteEvent");
-
-static HANDLE hCrashDumpRequestEvent = 0; D2_STATIC_GUARD(hCrashDumpRequestEvent, "hCrashDumpRequestEvent");
-
-static _RTL_CRITICAL_SECTION gMiniDumpCritSect = {0}; D2_STATIC_GUARD(gMiniDumpCritSect, "gMiniDumpCritSect");
-
-static pfnSymLoadModule64 pSymLoadModule64 = (pfnSymLoadModule64)0; D2_STATIC_GUARD(pSymLoadModule64, "pSymLoadModule64");
-
-static pfnMiniDumpWriteDump pMiniDumpWriteDumpApi = (pfnMiniDumpWriteDump)0; D2_STATIC_GUARD(pMiniDumpWriteDumpApi, "pMiniDumpWriteDumpApi");
-
-D2CrashDumpRequestStrc * pCrashDumpInfo = 0; D2_GLOBAL_GUARD(pCrashDumpInfo, "pCrashDumpInfo");
-
-pfnSymGetLineFromAddr64 pSymGetLineFromAddr64 = (pfnSymGetLineFromAddr64)0; D2_GLOBAL_GUARD(pSymGetLineFromAddr64, "pSymGetLineFromAddr64");
-
-static pfnSymFindFileInPath pSymFindFileInPath = (pfnSymFindFileInPath)0; D2_STATIC_GUARD(pSymFindFileInPath, "pSymFindFileInPath");
-
-_RTL_CRITICAL_SECTION gDbgHelpCritSect = {0}; D2_GLOBAL_GUARD(gDbgHelpCritSect, "gDbgHelpCritSect");
-
-char szCustomSymbolSearchPath[32768] = {0}; D2_GLOBAL_GUARD(szCustomSymbolSearchPath, "szCustomSymbolSearchPath");
-
-// The crash-dump request thread NDebugHelp::Initialize starts and NDebugHelp::Terminate joins.
-static HANDLE hDebugThread; D2_STATIC_GUARD_BSS(hDebugThread, "hDebugThread");
-
-static DWORD dwDebugThreadId; D2_STATIC_GUARD_BSS(dwDebugThreadId, "dwDebugThreadId");
-
-#if defined(_WIN32)
-namespace Fog { namespace _3rdparty { namespace crashy {
+} // namespace crashy
 
 // 00401a30 is not a crashy function: it is <string.h>'s inline C++ overload
 // strrchr(char *, int), the COMDAT every object that calls strrchr on a char * emits.
 // crashy is built /GL, and link.exe takes the copy of an ordinary object over the code
 // generator's, so the image holds the plain overload with its frame and tail jump.
+// 00401a40 and 00401a60 are CDbgHelpLock's constructor and destructor (src/win/DbgHelpLock.h).
 
-LPCRITICAL_SECTION __stdcall SYSTEM_EnterCriticalSection(LPCRITICAL_SECTION lpCriticalSection) {
-    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gDbgHelpCritSect);
-    return lpCriticalSection;
-}
-
-void __stdcall LeaveCriticalSection_System() {
-    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gDbgHelpCritSect);
-}
-
-}}} // namespace Fog::_3rdparty::crashy
-
-namespace Fog { namespace _3rdparty { namespace crashy { namespace NDebugHelp {
+namespace crashy { namespace NDebugHelp {
 
 void __stdcall DebuggerSetThreadName() {
-    void* pSavedEsp;
-    BOOL bDebuggerPresent = ::IsDebuggerPresent();
-    if (bDebuggerPresent == 1) {
+    if (crashy::IsDebuggerPresent()) {
       THREADNAME_INFO tThreadNameInfo;
       tThreadNameInfo.dwType = 0x1000;
       tThreadNameInfo.szName = "MiniDump Thread";
@@ -102,10 +39,7 @@ void __stdcall DebuggerSetThreadName() {
 
 // Loads dbghelp.dll once and resolves its 64-bit symbol APIs into globals. Returns true when the library is (already) loaded and every API resolved, in AL.
 bool __stdcall LoadLibrary() {
-    // Static local variables (originally global data)
-    static pfnSymEnumerateModules64 pSymEnumerateModules64; D2_STATIC_GUARD_BSS(pSymEnumerateModules64, "Fog::Debug::LoadLibrary::pSymEnumerateModules64");
-
-    if (Debug::hDbgHelpDll) {
+    if (Fog::Debug::hDbgHelpDll) {
       return true;
     }
 
@@ -211,29 +145,29 @@ bool __stdcall LoadLibrary() {
     }
 
     pMiniDumpWriteDumpApi = (pfnMiniDumpWriteDump)GetProcAddress(hModule, "MiniDumpWriteDump");
-    Debug::hDbgHelpDll = hModule;
+    Fog::Debug::hDbgHelpDll = hModule;
     return true;
 }
 
-}}}} // namespace Fog::_3rdparty::crashy::NDebugHelp
+}} // namespace crashy::NDebugHelp
 
 #endif
 
-namespace Fog { namespace _3rdparty { namespace crashy { namespace NDebugHelp {
+namespace crashy { namespace NDebugHelp {
 
 void __stdcall UnloadLibrary() {
-    if (!(bDebugSymbolsInitialized != '\0' && Debug::hDbgHelpDll)) {
+    if (!(bDebugSymbolsInitialized != '\0' && Fog::Debug::hDbgHelpDll)) {
       return;
     }
 
-    FreeLibrary(Debug::hDbgHelpDll);
-    Debug::hDbgHelpDll = (HMODULE)0x0;
+    FreeLibrary(Fog::Debug::hDbgHelpDll);
+    Fog::Debug::hDbgHelpDll = (HMODULE)0x0;
 }
 
-}}}} // namespace Fog::_3rdparty::crashy::NDebugHelp
+}} // namespace crashy::NDebugHelp
 
 #if defined(_WIN32)
-namespace Fog { namespace _3rdparty { namespace crashy { namespace NDebugHelp {
+namespace crashy { namespace NDebugHelp {
 
 bool __stdcall LoadSymbols() {
     DWORD dwOptions;
@@ -241,7 +175,7 @@ bool __stdcall LoadSymbols() {
     if (bDebugSymbolsInitialized) {
       return true;
     }
-    if (!Debug::hDbgHelpDll) {
+    if (!Fog::Debug::hDbgHelpDll) {
       return false;
     }
     if (!pSymSetOptionsApi) {
@@ -284,29 +218,115 @@ void __stdcall UnloadSymbols() {
     bDebugSymbolsInitialized = '\0';
 }
 
-}}}} // namespace Fog::_3rdparty::crashy::NDebugHelp
+}} // namespace crashy::NDebugHelp
 
 #endif
 
-namespace Fog { namespace _3rdparty { namespace crashy { namespace NDebugHelp {
-
-// Holds the dbghelp critical section for its scope. Every dbghelp wrapper below takes it on entry
-// and releases it on each return; the C++ EH frame and unwind entry of each wrapper are its
-// destructor (00402280 and its siblings: state 0 once EnterCriticalSection returns).
-class CDbgHelpLock {
-  public:
-    CDbgHelpLock() { EnterCriticalSection(&gDbgHelpCritSect); }
-    ~CDbgHelpLock() { LeaveCriticalSection(&gDbgHelpCritSect); }
-};
-
-}}}} // namespace Fog::_3rdparty::crashy::NDebugHelp
-
 #if defined(_WIN32)
-namespace Fog { namespace _3rdparty { namespace crashy { namespace NDebugHelp {
+// GetAddressSymbol checks and calls the same dbghelp function and both lock operations
+// refer to gDbgHelpCritSect. VC8 gives the lookup its original registers only when the
+// call and the lock entry each have a second name.
+#if defined(_MSC_VER) && _MSC_VER < 1800
+extern pfnSymGetModuleInfo64 pStackTraceGetModuleInfoCall;
+#pragma comment(linker, "/alternatename:?pStackTraceGetModuleInfoCall@@3P6GHPAX_KPAUIMAGEHLP_MODULE64@@@ZA=?pSymGetModuleInfo64@@3P6GHPAX_KPAUIMAGEHLP_MODULE64@@@ZA")
+extern _RTL_CRITICAL_SECTION lpStackTraceLockEnter;
+#pragma comment(linker, "/alternatename:?lpStackTraceLockEnter@@3U_RTL_CRITICAL_SECTION@@A=?gDbgHelpCritSect@@3U_RTL_CRITICAL_SECTION@@A")
+#else
+static pfnSymGetModuleInfo64 & pStackTraceGetModuleInfoCall = pSymGetModuleInfo64;
+static _RTL_CRITICAL_SECTION & lpStackTraceLockEnter = gDbgHelpCritSect;
+#endif
+
+namespace crashy { namespace NDebugHelp {
+
+// codegen-chosen: the name second and the base third, the parameter order of the original's caller
+bool __stdcall GetAddressModule(uintptr_t dwQueryAddr, char * szModuleName, uintptr_t * pdwModuleBase) {
+    szModuleName[0] = '\0';
+    *pdwModuleBase = 0;
+    CDbgHelpLock tLock;
+    if (!Fog::Debug::hDbgHelpDll && !LoadLibrary()) {
+      return false;
+    }
+    if (!bDebugSymbolsInitialized && !LoadSymbols()) {
+      return false;
+    }
+    if (pSymGetModuleInfo64) {
+      IMAGEHLP_MODULE64 sModuleInfo;
+      memset(&sModuleInfo, 0, sizeof(sModuleInfo));
+      sModuleInfo.SizeOfStruct = sizeof(sModuleInfo);
+      if ((*pSymGetModuleInfo64)(ghCurrentProcessHandle, dwQueryAddr, &sModuleInfo)) {
+        if (GetModuleHandleA(sModuleInfo.LoadedImageName)) {
+          *pdwModuleBase = (uintptr_t)sModuleInfo.BaseOfImage;
+        }
+        strncpy_s(szModuleName, 0x100, sModuleInfo.ImageName, -1);
+        return true;
+      }
+    }
+    return false;
+}
+
+// codegen-chosen: the lock entered through its second name and the module info read through its
+// second name, which give this function the original's registers
+bool __stdcall GetAddressSymbol(char * szSymbolName, DWORD_PTR dwQueryAddr, uint32_t * pdwSymDisplacement) {
+    szSymbolName[0] = '\0';
+    *pdwSymDisplacement = 0;
+    CDbgHelpLock tLock(&lpStackTraceLockEnter);
+    if (!Fog::Debug::hDbgHelpDll && !LoadLibrary()) {
+      return false;
+    }
+    if (!bDebugSymbolsInitialized && !LoadSymbols()) {
+      return false;
+    }
+    if (pSymGetSymFromAddr64) {
+      D2ImagehlpSymbol64BufStrc sSymbol;
+      memset(&sSymbol, 0, sizeof(sSymbol));
+      sSymbol.SizeOfStruct = 0x20;
+      sSymbol.Address = dwQueryAddr;
+      sSymbol.MaxNameLength = 0x400;
+      uint64_t qwDisplacement = 0;
+      if ((*pSymGetSymFromAddr64)(ghCurrentProcessHandle, dwQueryAddr, &qwDisplacement, &sSymbol)) {
+        if (pSymGetModuleInfo64) {
+          IMAGEHLP_MODULE64 moduleInfo;
+          memset(&moduleInfo, 0, sizeof(moduleInfo));
+          moduleInfo.SizeOfStruct = sizeof(moduleInfo);
+          if ((*pStackTraceGetModuleInfoCall)(ghCurrentProcessHandle, dwQueryAddr, &moduleInfo)
+              && moduleInfo.SymType && moduleInfo.SymType != 4 && moduleInfo.SymType != 5) {
+            strncpy_s(szSymbolName, 0x200, sSymbol.Name, -1);
+            *pdwSymDisplacement = (uint32_t)qwDisplacement;
+            return true;
+          }
+        }
+      }
+    }
+    return false;
+}
+
+bool __stdcall GetAddressFileAndLine(uintptr_t dwQueryAddr, char * szFileName, uint32_t * pdwLineNumber) {
+    DWORD dwDisplacement;
+    szFileName[0] = '\0';
+    *pdwLineNumber = 0;
+    CDbgHelpLock tLock;
+    if (!Fog::Debug::hDbgHelpDll && !LoadLibrary()) {
+      return false;
+    }
+    if (!bDebugSymbolsInitialized && !LoadSymbols()) {
+      return false;
+    }
+    if (pSymGetLineFromAddr64) {
+      IMAGEHLP_LINE64 sLineInfo;
+      memset(&sLineInfo, 0, sizeof(sLineInfo));
+      sLineInfo.SizeOfStruct = sizeof(sLineInfo);
+      if ((*pSymGetLineFromAddr64)(ghCurrentProcessHandle, dwQueryAddr, &dwDisplacement, &sLineInfo)) {
+        strncpy_s(szFileName, 0x100, sLineInfo.FileName, -1);
+        *pdwLineNumber = sLineInfo.LineNumber;
+        return true;
+      }
+    }
+    return false;
+}
 
 bool __stdcall EnumerateModules(void * pfnModuleCallback, void * pUserContext) {
     CDbgHelpLock tLock;
-    if (!Debug::hDbgHelpDll && !LoadLibrary()) {
+    if (!Fog::Debug::hDbgHelpDll && !LoadLibrary()) {
       return false;
     }
     if (!pEnumerateLoadedModules64) {
@@ -323,7 +343,7 @@ BOOL __fastcall SymSetSearchPath(char * szSearchPath) {
     if (bDebugSymbolsInitialized == '\0') {
       return TRUE;
     }
-    if (!Debug::hDbgHelpDll) {
+    if (!Fog::Debug::hDbgHelpDll) {
       bVar1 = LoadLibrary();
       if (!bVar1) {
         return FALSE;
@@ -342,26 +362,26 @@ BOOL __fastcall SymSetSearchPath(char * szSearchPath) {
     return FALSE;
 }
 
-}}}} // namespace Fog::_3rdparty::crashy::NDebugHelp
+}} // namespace crashy::NDebugHelp
 
 #endif
 
-namespace Fog { namespace _3rdparty { namespace crashy { namespace NDebugHelp {
+namespace crashy { namespace NDebugHelp {
 
 // The default SymFindFileInPath callback: no file is ever accepted.
 BOOL __stdcall SymFindFileInPathProc(char * szFileName, void * pContext) {
     return 0;
 }
 
-}}}} // namespace Fog::_3rdparty::crashy::NDebugHelp
+}} // namespace crashy::NDebugHelp
 
 #if defined(_WIN32)
-namespace Fog { namespace _3rdparty { namespace crashy { namespace NDebugHelp {
+namespace crashy { namespace NDebugHelp {
 
 int __fastcall SymFindFileInPath(void * pfnFindCallback, int, char * szSearchPath, char * szFileName, void * nId, uint32_t dwTimestamp, uint32_t nThree, uint32_t dwFlags, char * szFoundFile, void * pUserContext) {
     bool bVar1;
     CDbgHelpLock tLock;
-    if (!Debug::hDbgHelpDll) {
+    if (!Fog::Debug::hDbgHelpDll) {
       bVar1 = LoadLibrary();
       if (!bVar1) {
         return 0;
@@ -382,7 +402,7 @@ int __fastcall SymFindFileInPath(void * pfnFindCallback, int, char * szSearchPat
 uint64_t __stdcall SymLoadModule64(HANDLE hFile, char * szImageName, char * szModuleName, uint32_t dwBaseOfDll, uint32_t dwSizeOfDll, uint32_t dwBaseHigh) {
     bool bVar1;
     CDbgHelpLock tLock;
-    if (!Debug::hDbgHelpDll) {
+    if (!Fog::Debug::hDbgHelpDll) {
       bVar1 = LoadLibrary();
       if (!bVar1) {
         return 0;
@@ -408,7 +428,7 @@ uint64_t __stdcall SymLoadModule64(HANDLE hFile, char * szImageName, char * szMo
 uint32_t __stdcall SymUnloadModule64(uint32_t dwBaseOfDll, uint32_t dwBaseHigh) {
     bool bVar1;
     CDbgHelpLock tLock;
-    if (!Debug::hDbgHelpDll) {
+    if (!Fog::Debug::hDbgHelpDll) {
       bVar1 = LoadLibrary();
       if (!bVar1) {
         return 0;
@@ -431,7 +451,7 @@ uint32_t __stdcall SymUnloadModule64(uint32_t dwBaseOfDll, uint32_t dwBaseHigh) 
 bool __stdcall StackWalk64(HANDLE hThread, void * pStackFrame, void * pContextRecord) {
     bool bVar1;
     CDbgHelpLock tLock;
-    if (!Debug::hDbgHelpDll) {
+    if (!Fog::Debug::hDbgHelpDll) {
       bVar1 = LoadLibrary();
       if (!bVar1) {
         return false;
@@ -515,7 +535,7 @@ bool __fastcall WriteMiniDump(LPCSTR szDumpPath, char * szComment, _EXCEPTION_PO
     }
 
     EnterCriticalSection(&gDbgHelpCritSect);
-    if (!Debug::hDbgHelpDll && !LoadLibrary()) {
+    if (!Fog::Debug::hDbgHelpDll && !LoadLibrary()) {
       LeaveCriticalSection(&gDbgHelpCritSect);
       return false;
     }
@@ -552,8 +572,7 @@ void __stdcall Initialize() {
     /* LPCWSTR lpName for CreateEventW */ /* BOOL bInitialState for CreateEventW */ /* BOOL bManualReset for CreateEventW */ /* LPSECURITY_ATTRIBUTES lpEventAttributes for CreateEventW */ hCrashDumpRequestEvent = CreateEventW((LPSECURITY_ATTRIBUTES)0x0, 0, 0, (LPCWSTR)0x0);
     /* LPCWSTR lpName for CreateEventW */ /* BOOL bInitialState for CreateEventW */ /* BOOL bManualReset for CreateEventW */ /* LPSECURITY_ATTRIBUTES lpEventAttributes for CreateEventW */ hCrashDumpCompleteEvent = CreateEventW((LPSECURITY_ATTRIBUTES)0x0, 0, 0, (LPCWSTR)0x0);
     /* LPDWORD lpThreadId for CreateThread */ /* DWORD dwCreationFlags for CreateThread */ /* LPVOID lpParameter for CreateThread */ /* LPTHREAD_START_ROUTINE lpStartAddress for CreateThread */ /* SIZE_T dwStackSize for CreateThread */ /* LPSECURITY_ATTRIBUTES lpThreadAttributes for CreateThread */ hDebugThread = CreateThread((LPSECURITY_ATTRIBUTES)0x0, 0x40000, (LPTHREAD_START_ROUTINE)MiniDumpThreadProc, (LPVOID)0x0, 0x10000, &dwDebugThreadId);
-    BOOL bDebuggerPresent = ::IsDebuggerPresent();
-    bEnableCrashDumps = bDebuggerPresent != 1;
+    bEnableCrashDumps = !crashy::IsDebuggerPresent();
 }
 
 // Undoes Initialize: wakes and joins the crash-dump request thread, closes its events, deletes the
@@ -580,11 +599,11 @@ uint32_t __stdcall IsLoaded() {
 
 bool __stdcall GetDbgHelpModuleAddress(LPVOID * ppBaseOfDll, DWORD * pdwSizeOfImage) {
     _MODULEINFO moduleInfo;
-    if (!Debug::hDbgHelpDll) {
+    if (!Fog::Debug::hDbgHelpDll) {
       return false;
     }
 
-    if (!GetModuleInformation(GetCurrentProcess(), Debug::hDbgHelpDll, &moduleInfo, sizeof(moduleInfo))) {
+    if (!GetModuleInformation(GetCurrentProcess(), Fog::Debug::hDbgHelpDll, &moduleInfo, sizeof(moduleInfo))) {
       return false;
     }
 
@@ -603,16 +622,10 @@ void __stdcall PurgeSymbols() {
 }
 
 // Sets the process handle the symbol engine works on (EAX). Nothing in 1.14d calls it.
-static void SetProcessHandle(HANDLE hProcess) {
+void SetProcessHandle(HANDLE hProcess) {
     ghCurrentProcessHandle = hProcess;
 }
 
-}}}} // namespace Fog::_3rdparty::crashy::NDebugHelp
-
-namespace Fog { namespace _3rdparty { namespace crashy {
-
-static void * keep_00402b50 = (0 ? (NDebugHelp::SetProcessHandle(*(HANDLE *)0), (void *)0) : (void *)0);
-
-}}} // namespace Fog::_3rdparty::crashy
+}} // namespace crashy::NDebugHelp
 
 #endif

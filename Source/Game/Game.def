@@ -1,0 +1,7 @@
+; Game.exe's module definition. The sources declare all 24 exports
+; __declspec(dllexport): the members of Battle.net's BNGatewayAccess class,
+; its compiler-made copy assignment included, the initial window
+; rectangle and Storm's error callback setter (SErr.h). LINK takes them
+; from the objects and numbers every export in name order, as the release
+; does.
+NAME Game.exe

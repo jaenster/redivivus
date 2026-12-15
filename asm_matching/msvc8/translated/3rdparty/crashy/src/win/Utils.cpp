@@ -3,10 +3,10 @@
 
 #include "3rdparty/crashy/src/win/WinUtils.h"
 
-namespace Fog { namespace _3rdparty { namespace crashy { namespace internal {
+namespace crashy { namespace internal {
 
 // snprintf on a va_list: formats into szDest (EDI) of nDestSize (ESI) bytes and always terminates. Nothing in 1.14d calls it.
-static int vsnprintf(char * szDest, int32_t nDestSize, char * szFormat, va_list args) {
+int vsnprintf(char * szDest, int32_t nDestSize, char * szFormat, va_list args) {
     int nWritten = ::_vsnprintf(szDest, nDestSize - 1, szFormat, args);
     szDest[nDestSize - 1] = '\0';
     return nWritten;
@@ -21,10 +21,10 @@ int snprintf(char * szDest, int32_t nDestSize, char * szFormat, ...) {
     return nWritten;
 }
 
-}}}} // namespace Fog::_3rdparty::crashy::internal
+}} // namespace crashy::internal
 
 #if defined(_WIN32)
-namespace Fog { namespace _3rdparty { namespace crashy { namespace internal {
+namespace crashy { namespace internal {
 
 bool __fastcall LaunchApplication(LPCSTR lpApplicationName, LPCSTR szCommandLine) {
     int nConverted;
@@ -56,12 +56,12 @@ bool __fastcall LaunchApplication(LPCSTR lpApplicationName, LPCSTR szCommandLine
     return false;
 }
 
-}}}} // namespace Fog::_3rdparty::crashy::internal
+}} // namespace crashy::internal
 
 #endif
 
 #if !defined(_WIN32)
-namespace Fog { namespace _3rdparty { namespace crashy { namespace internal {
+namespace crashy { namespace internal {
 
 // 1.14d mac: 00008850
 // UTF-8 paths go straight to stat; there is no wide-character conversion.
@@ -70,12 +70,12 @@ bool __stdcall FileExists(LPCSTR lpMultiByteStr) {
     return stat(lpMultiByteStr, &tStat) != -1;
 }
 
-}}}} // namespace Fog::_3rdparty::crashy::internal
+}} // namespace crashy::internal
 
 #endif
 
 #if defined(_WIN32)
-namespace Fog { namespace _3rdparty { namespace crashy { namespace internal {
+namespace crashy { namespace internal {
 
 bool __stdcall FileExists(LPCSTR lpMultiByteStr) {
     _WIN32_FIND_DATAW findData;
@@ -97,8 +97,8 @@ bool __stdcall FileExists(LPCSTR lpMultiByteStr) {
 
 FILE * __stdcall FileOpen(LPCSTR lpMultiByteStr) {
     FILE* pFVar1;
-    uint16_t wszPath[260];
-    uint16_t wszMode[32];
+    WCHAR wszPath[260];
+    WCHAR wszMode[32];
     int nConverted = MultiByteToWideChar(0xfde9, 0, lpMultiByteStr, -1, (LPWSTR)wszPath, 0x104);
     if (!nConverted) {
       return nullptr;
@@ -189,12 +189,6 @@ bool __stdcall MakeDir(LPCSTR szPathName) {
     return bCreated;
 }
 
-}}}} // namespace Fog::_3rdparty::crashy::internal
+}} // namespace crashy::internal
 
 #endif
-
-namespace Fog { namespace _3rdparty { namespace crashy {
-
-static void * keep_004041d0 = (0 ? (internal::vsnprintf(*(char * *)0, *(int32_t *)0, *(char * *)0, *(va_list *)0), (void *)0) : (void *)0);
-
-}}} // namespace Fog::_3rdparty::crashy

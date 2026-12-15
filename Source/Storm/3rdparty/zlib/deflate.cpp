@@ -89,6 +89,15 @@ static D2SSCompDeflateBlockEntryStrc configuration_table[10] = {
 
 namespace Storm::_3rdparty::zlib::deflate {
 
+// zlib's notice. No code reads it.
+extern const char deflate_copyright[];
+const char deflate_copyright[] = " deflate 1.2.8 Copyright 1995-2013 Jean-loup Gailly and Mark Adler ";
+
+// zlib defines this array inside deflateInit2_, which reads its first character. As C++, VC8 leaves
+// a local array out of the object, and 1.14d has it after the configuration table.
+extern const char my_version[];
+const char my_version[] = "1.2.8";
+
 int __fastcall deflateResetKeep(z_stream * strm) {
     deflate_state *s;
     if (strm == 0 || (*(deflate_state **)&strm->state) == 0 ||
@@ -457,26 +466,7 @@ static void fill_window(deflate_state * s) {
       if (s->strm->avail_in == 0) {
         break;
       }
-      z_stream* pStream = s->strm;
-
-      uint8_t* pDest = s->window + (s->lookahead + s->strstart);
-      uint32_t nRead = pStream->avail_in;
-      if (nRead > nMore) {
-        nRead = nMore;
-      }
-      if (nRead) {
-        pStream->avail_in -= nRead;
-        memcpy(pDest, pStream->next_in, nRead);
-        const int nWrap = static_cast<deflate_state*>(pStream->state)->wrap;
-        if (nWrap == 1) {
-          pStream->adler = adler32::adler32(pStream->adler, pDest, nRead);
-        } else if (nWrap == 2) {
-          pStream->adler = crc32::crc32(pStream->adler, pDest, nRead);
-        }
-        pStream->next_in += nRead;
-        pStream->total_in += nRead;
-      }
-
+      uint32_t nRead = read_buf(s->strm, s->window + s->strstart + s->lookahead, nMore);
       s->lookahead += nRead;
       if (s->lookahead + s->insert >= 3) {
         uint32_t nInsertPosition = s->strstart - s->insert;
@@ -1401,7 +1391,6 @@ uint32_t __fastcall deflate(z_stream * strm, int32_t flush) {
 int32_t __fastcall deflateInit2_(z_stream * strm, uint32_t level, int32_t method, int32_t windowBits, int32_t memLevel, uint32_t strategy, char * version, int32_t stream_size) {
     deflate_state *s;
     int wrap = 1;
-    static const char my_version[] = "1.2.8";
     unsigned short *overlay;
     /* We overlay pending_buf and d_buf+l_buf. This works since the average
      * output size for (length,distance) codes is <= 24 bits.
@@ -1506,8 +1495,5 @@ int __fastcall deflateInit_(z_stream * strm, uint32_t level, char * version, int
     return deflateInit2_(strm, level, 8, 15, 8, 0, version, stream_size);
     /* To do: ignore strm->next_in if we use it as window */
 }
-
-static void * keep_00427700 = (0 ? (read_buf(*(z_stream * *)0, *(uint8_t * *)0, *(uint32_t *)0), (void *)0) : (void *)0);
-static void * keep_00427420 = (0 ? (putShortMSB(*(deflate_state * *)0, *(uint32_t *)0), (void *)0) : (void *)0);
 
 } // namespace Storm::_3rdparty::zlib::deflate

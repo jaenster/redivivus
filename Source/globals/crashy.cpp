@@ -190,15 +190,15 @@ namespace Storm::Source {
 
 } // namespace Storm::Source
 
-namespace Fog::_3rdparty::crashy {
+namespace crashy {
 
 // =============================================================================
 // Initialized scalars
 // =============================================================================
 
-uint32_t dwCurrentThreadId = 0; D2_GLOBAL_GUARD(dwCurrentThreadId, "Fog::_3rdparty::crashy::dwCurrentThreadId");
+uint32_t dwCurrentThreadId = 0; D2_GLOBAL_GUARD(dwCurrentThreadId, "crashy::dwCurrentThreadId");
 
-} // namespace Fog::_3rdparty::crashy
+} // namespace crashy
 
 namespace Fog::Source::SSComp {
 

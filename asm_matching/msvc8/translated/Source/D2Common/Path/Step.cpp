@@ -52,14 +52,6 @@ static uint32_t gnPathCalcDirectionVectorY_Pad0 = 0x0; D2_STATIC_GUARD(gnPathCal
 
 namespace D2Common { namespace PATH { namespace Path {
 
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_21(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlags >> 21 & 1;
-}
-
 // Moves the path's owner from its current room to pRoom: unlinks it from the old room (kept in
 // pRoomNext), flags the room change and links it into pRoom. Unreferenced out-of-line copy at
 // 0064faa0; sDrlgPathUpdateUnitRoom expands it.
@@ -440,7 +432,7 @@ int32_t __fastcall DrlgPathAdvanceAlongPathPoints(D2DynamicPathStrc * pDynamicPa
 // Tests whether a single path step from nParam2 to nParam1 is passable for pDynamicPath's owner. If the path has flag 0x4 (teleport/move-collision update), directly calls UpdateCollisionType and returns 1. Otherwise calls RemoveGetCollisionType or RemoveGetCollisionWidth (based on bbox flag 0x40000), accumulates the result into eCollisionFlag, and returns 1 (passable) or 0 (blocked) depending on collision bits 0x1/0x4.
 static BOOL __stdcall sCheckCollisionOnStep(D2PathPointStrc tNewPos, D2PathPointStrc tOldPos, D2DynamicPathStrc * pDynamicPath) {
     if (pDynamicPath->nFlags & 4) {
-      if (!(Units::GetTypeInline(pDynamicPath->pOwner) == UNIT_PLAYER || Units::GetTypeInline(pDynamicPath->pOwner) == UNIT_MONSTER)) {
+      if (!(Units::GetType(pDynamicPath->pOwner) == UNIT_PLAYER || Units::GetType(pDynamicPath->pOwner) == UNIT_MONSTER)) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x209);
         exit(-1);
       }
@@ -591,7 +583,7 @@ uint32_t __stdcall RecalculatePath(D2UnitStrc * pUnit, int32_t bHasTargetUnit) {
       return 0;
     }
     if (!(pDynamicPath->nFlags & 0x10)) {
-      if (Units::GetTypeInline(pUnit) == UNIT_MONSTER) {
+      if (Units::GetType(pUnit) == UNIT_MONSTER) {
         bPathCalcOk = DynamicPath::GetDistanceCastedToInt(pDynamicPath);
         if (!bPathCalcOk) {
           return 0;
@@ -693,7 +685,7 @@ BOOL __fastcall CheckPathCollision(D2UnitStrc * pUnit, D2DynamicPathStrc * pDyna
     switch (eOwnerType) {
       case UNIT_MONSTER:
         {
-          if (pDynamicPath->nFlags & 0x10 && (!pUnit || !FlagBit_D2UnitStrc_eUnitFlags_21(pUnit))) {
+          if (pDynamicPath->nFlags & 0x10 && (!pUnit || !Units::CheckFlags(pUnit, UNITFLAG_ISASYNC))) {
             return 0;
           }
         }
@@ -1076,7 +1068,5 @@ BOOL __stdcall IsAllyOf(D2UnitStrc * pUnit, D2UnitStrc * pRosterUnit) {
 
     return 0;
 }
-
-static void * keep_0064faa0 = (0 ? (DrlgPathMoveUnitToRoom(*(D2DynamicPathStrc * *)0, *(D2RoomStrc * *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Common::PATH::Path

@@ -3541,7 +3541,6 @@
         "FindUnitFromTable",
         "CheckObjectPortalFlag",
         "FindPortalOwnerUnit",
-        "ObjmodeFinalizePortalLinkHaltTail",
         "GetObjectPortalFlags",
         "SetObjectPortalFlags",
         "ChangeAnimMode",
@@ -3576,30 +3575,6 @@
         [
           "eLevel",
           "Stack[0x8]:4"
-        ]
-      ]
-    },
-    {
-      "name": "ObjmodeFinalizePortalLinkHaltTail",
-      "address": "00585594",
-      "lines": [
-        {
-          "line": 1,
-          "address": "00585594"
-        }
-      ],
-      "namespace": "D2Game::Objects::ObjectsMode",
-      "calledFunctions": [
-        "ObjmodeFinalizePortalLinkHaltTail",
-        "GetInstructionPointer",
-        "UnrecoverableInternalErrorHalt",
-        "exit"
-      ],
-      "dh": "f6cdd7ed",
-      "paramStorage": [
-        [
-          "nLine",
-          "Stack[0x0]:4"
         ]
       ]
     },

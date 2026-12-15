@@ -287,7 +287,7 @@ void __fastcall SetFuncChangeClass(D2UnitStrc * pUnit, eD2States eState) {
     }
 }
 
-static int32_t __stdcall sStatesCalcDamageSeverityTier(int32_t nMax, int32_t nValue) {
+static inline int32_t __stdcall sStatesCalcDamageSeverityTier(int32_t nMax, int32_t nValue) {
     const int32_t nOneThird = nMax / 3;
     const int32_t nTwoThirds = nOneThird * 2; // steer-ok: the two tier boundaries are named side by side; VC8 computes both before the first compare
     int32_t nTier = 3;
@@ -384,15 +384,7 @@ void __fastcall SetFuncBoneArmor(D2UnitStrc * pUnit, eD2States eState) {
     int nOverlay3 = pStatesTxt->overlay[2] >= 0 ? pStatesTxt->overlay[2] : -1;
     int nOverlay4 = pStatesTxt->overlay[3] >= 0 ? pStatesTxt->overlay[3] : -1;
     int nPrevTier = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_shortparam1, 0);
-    int nOneThird = nBoneArmorMax / 3;
-    int nTwoThirds = nOneThird * 2; // steer-ok: the original computes both tier boundaries before the first compare, as in sStatesCalcDamageSeverityTier
-    int nNewTier = 3;
-    if (nBoneArmor < nOneThird) {
-      nNewTier = 2;
-    }
-    if (nBoneArmor < nTwoThirds) {
-      nNewTier--;
-    }
+    int nNewTier = sStatesCalcDamageSeverityTier(nBoneArmorMax, nBoneArmor);
 
     D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatList, UNITSTAT_shortparam1, nNewTier, 0);
     if (nNewTier > nPrevTier) {
@@ -416,7 +408,7 @@ void __fastcall SetFuncBoneArmor(D2UnitStrc * pUnit, eD2States eState) {
     }
 }
 
-static int32_t __stdcall sCalcDamageSeverityTier(int32_t nMaxValue, int32_t nValue) {
+static inline int32_t __stdcall sCalcDamageSeverityTier(int32_t nMaxValue, int32_t nValue) {
     const int32_t nOneThird = nMaxValue / 3;
     const int32_t nTwoThirds = nOneThird * 2; // steer-ok: the two tier boundaries are named side by side; VC8 computes both before the first compare
     int32_t nTier = 3;
@@ -490,15 +482,7 @@ void __fastcall SetFuncCycloneArmor(D2UnitStrc * pUnit, eD2States eState) {
     int nOverlay2 = pStatesTxt->overlay[1] >= 0 ? pStatesTxt->overlay[1] : -1;
     int nOverlay3 = pStatesTxt->overlay[2] >= 0 ? pStatesTxt->overlay[2] : -1;
     int nPrevTier = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_shortparam1, 0);
-    int nOneThird = nBoneArmorMax / 3;
-    int nTwoThirds = nOneThird * 2; // steer-ok: the original computes both tier boundaries before the first compare, as in sStatesCalcDamageSeverityTier
-    int nNewTier = 3;
-    if (nBoneArmor < nOneThird) {
-      nNewTier = 2;
-    }
-    if (nBoneArmor < nTwoThirds) {
-      nNewTier--;
-    }
+    int nNewTier = sCalcDamageSeverityTier(nBoneArmorMax, nBoneArmor);
 
     D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatList, UNITSTAT_shortparam1, nNewTier, 0);
     if (nNewTier > nPrevTier) {
@@ -702,8 +686,8 @@ void __fastcall RemFuncPregnant(D2UnitStrc * pUnit) {
 void __fastcall SetFuncShapeshift(D2UnitStrc * pUnit, eD2States eState) {
     D2ServerMessageHandleStrc sMsg;
     memset(&sMsg, 0, sizeof(sMsg));
-    sMsg.nSkillId = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
-    sMsg.nItemId = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
+    sMsg.nSkillId = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+    sMsg.nItemId = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
     UnitMode::HandleMessage(0x19, pUnit, &sMsg, 0);
     D2Common::PATH::DynamicPath::SetNewDirection(pUnit->pPath.pDynamicPath, 0);
 }
@@ -1084,7 +1068,7 @@ void __fastcall RemoveStateFromUnit(D2UnitStrc * pUnit, eD2States eState) {
     D2Common::Units::UpdateAnimSpeed(pUnit, ".\\UNIT\\PlrSkills.cpp", 0x59c);
 }
 
-using ::D2Common::Units::GetTypeInline;
+using ::D2Common::Units::GetType;
 using ::D2Common::Units::GetGUIDInline;
 // @sourcefile .\UNIT\PlrSkills.cpp
 // 1.14d mac: 00126a61
@@ -1101,7 +1085,7 @@ D2StatListExStrc * __fastcall D2GSHandleAddSTatUnit(D2UnitStrc * pUnit, D2StatLi
       int nBaseStatVal;
       pStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, eState);
       if (!pStatList) {
-        pStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(nullptr, 0, 0, GetTypeInline(pUnit), GetGUIDInline(pUnit));
+        pStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(nullptr, 0, 0, GetType(pUnit), GetGUIDInline(pUnit));
         D2Common::Stats::StatsEx::SetState(pStatList, eState);
         D2Common::Stats::StatsEx::AttachStatListToUnit(pUnit, pStatList, 1);
       } else {
@@ -1267,8 +1251,5 @@ void __fastcall GetParticleFromUnitThunk(D2UnitStrc * pUnit) {
 void __fastcall DrawUnitShadowThunk(D2UnitStrc * pUnit) {
     Engine::Gfx::DrawUnitShadow(pUnit);
 }
-
-static void * keep_004d8a30 = (0 ? (sStatesCalcDamageSeverityTier(*(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
-static void * keep_004d8d60 = (0 ? (sCalcDamageSeverityTier(*(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
 
 } // namespace D2Client::UNIT::PlrSkills

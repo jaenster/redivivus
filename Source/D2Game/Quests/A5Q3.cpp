@@ -175,7 +175,7 @@ void __fastcall SendQuestStatePacket(D2UnitStrc * pUnit) {
     GAME::SCmd::SendQuestState(pClient, &aPacketBuf);
 }
 
-using ::D2Common::Units::GetTypeInline;
+using ::D2Common::Units::GetType;
 
 // OnFrozenAnyaKilled (PrisonOfIce): iterator callback over the frozen-Anya monster placeholder (classId 0x20f).
 // If it still has an AI sub, clears it (SendQuestStatePacket cb). Otherwise forces Dead skill + lifecycle transition
@@ -187,7 +187,7 @@ BOOL __fastcall OnFrozenAnyaKilled(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void
     if (!pUnit || UnitGetClass(pUnit) != 0x20f) {
       return 0;
     }
-    if (GetTypeInline(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
+    if (GetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
       pMonsterAi = pUnit->pUnitData.pUnitDataMonster->pMonsterAi;
     } else {
       pMonsterAi = 0;
@@ -252,8 +252,8 @@ static void __stdcall sSpawnAnyaAndPortal(D2QuestDataStrc * pQuestData, D2QuestD
 
     D2ObjectInitFnArg sInitArg;
     sInitArg.pRoom = D2Common::Units::UnitGetRoom(pPresetObject);
-    sInitArg.nX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pPresetObject);
-    sInitArg.nY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pPresetObject);
+    sInitArg.nX = D2Common::Units::GetXPosFromDynamicPathUnit(pPresetObject);
+    sInitArg.nY = D2Common::Units::GetYPosFromDynamicPathUnit(pPresetObject);
     if (pA5Q3->bFrozenAnyaSpawned) {
       return;
     }

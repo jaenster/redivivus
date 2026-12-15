@@ -31,6 +31,14 @@
 #define _WIN32_WINNT 0x0501
 #define WINVER 0x0501
 
+// The game's time_t has 32 bits: every call to time() in 1.14d goes to _time32, and
+// the objects that call it begin with VC8's out-of-line copy of the <time.inl> inline
+// that calls _time32 (evidence/flags.md, "_USE_32BIT_TIME_T"). VC8 rejects the define
+// for x64 (the x64 count compiles with this header too).
+#ifndef _WIN64
+#define _USE_32BIT_TIME_T
+#endif
+
 // The time-stamp-counter intrinsic (<intrin.h> in VC8).
 extern "C" unsigned __int64 __rdtsc(void);
 #pragma intrinsic(__rdtsc)

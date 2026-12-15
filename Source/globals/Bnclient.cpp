@@ -4,7 +4,7 @@
  */
 
 #include "Source/Bnclient/Bnclient.globals.h"
-#include "Source/D2Client/D2BNetGatewayAccessStr.h"
+#include "Source/D2Client/BNGatewayAccess.h"
 #include "Source/D2Headers/d2_platform.h"
 
 
@@ -109,7 +109,7 @@ namespace Bnclient::BnSend {
 
 uint8_t gaBnSendRawBytesHeader[4] = {}; D2_GLOBAL_GUARD(gaBnSendRawBytesHeader, "Bnclient::BnSend::gaBnSendRawBytesHeader");
 
-D2BNetGatewayAccessStr ActualRealmInfo = {}; D2_GLOBAL_GUARD(ActualRealmInfo, "Bnclient::BnSend::ActualRealmInfo");
+BNGatewayAccess ActualRealmInfo = {}; D2_GLOBAL_GUARD(ActualRealmInfo, "Bnclient::BnSend::ActualRealmInfo");
 
 } // namespace Bnclient::BnSend
 
@@ -680,9 +680,9 @@ namespace Storm::Source {
 
 } // namespace Storm::Source
 
-namespace Fog::_3rdparty::crashy {
+namespace crashy {
 
-} // namespace Fog::_3rdparty::crashy
+} // namespace crashy
 
 namespace Fog::Source::SSComp {
 

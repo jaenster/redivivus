@@ -250,6 +250,4 @@ BOOL __stdcall ProcessSetItemEquip(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, int3
     return 1;
 }
 
-static void * keep_00663a10 = (0 ? (ItemCountSetPieces(*(uint32_t *)0), (void *)0) : (void *)0);
-
 } // namespace D2Common

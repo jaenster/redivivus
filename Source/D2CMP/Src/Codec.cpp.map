@@ -4,6 +4,145 @@
   "file": "Source/D2CMP/Src/Codec.cpp",
   "functions": [
     {
+      "name": "sBitStreamInitWriter",
+      "address": "0060b140",
+      "lines": [
+        {
+          "line": 677,
+          "address": "0060b140"
+        }
+      ],
+      "namespace": "D2CMP::SRC::Codec",
+      "calledFunctions": [
+        "sBitStreamInitWriter"
+      ],
+      "usedTypes": [
+        "D2CodecBitStateStrc",
+        "int32_t",
+        "uint32_t"
+      ],
+      "dh": "ab0225dd",
+      "paramStorage": [
+        [
+          "pBitStream",
+          "ECX:4"
+        ],
+        [
+          "nByteSize",
+          "Stack[0x4]:4"
+        ],
+        [
+          "pBitState",
+          "EAX:4"
+        ]
+      ]
+    },
+    {
+      "name": "BitStreamCopyState",
+      "address": "0060b160",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0060b160"
+        }
+      ],
+      "namespace": "D2CMP::SRC::CelCmp",
+      "calledFunctions": [
+        "BitStreamCopyState"
+      ],
+      "usedTypes": [
+        "D2CodecBitStateStrc"
+      ],
+      "dh": "d211cb12",
+      "paramStorage": [
+        [
+          "dest",
+          "ECX:4"
+        ],
+        [
+          "src",
+          "EAX:4"
+        ]
+      ]
+    },
+    {
+      "name": "BitStreamGetByteOffset",
+      "address": "0060b180",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0060b180"
+        }
+      ],
+      "namespace": "D2CMP::SRC::CelCmp",
+      "calledFunctions": [
+        "BitStreamGetByteOffset"
+      ],
+      "usedTypes": [
+        "D2CodecBitStateStrc",
+        "uint8_t"
+      ],
+      "dh": "d5566bd6",
+      "paramStorage": [
+        [
+          "pBitState",
+          "ECX:4"
+        ]
+      ]
+    },
+    {
+      "name": "BitStreamAdvanceBits",
+      "address": "0060b1a0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0060b1a0"
+        }
+      ],
+      "namespace": "D2CMP::SRC::CelCmp",
+      "calledFunctions": [
+        "BitStreamAdvanceBits"
+      ],
+      "usedTypes": [
+        "int32_t",
+        "uint32_t",
+        "uint8_t"
+      ],
+      "dh": "74f34784",
+      "paramStorage": [
+        [
+          "pThis",
+          "ECX:4"
+        ],
+        [
+          "nBitCount",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "BitStreamAlignToByte",
+      "address": "0060b1d0",
+      "lines": [
+        {
+          "line": 672,
+          "address": "0060b1d0"
+        }
+      ],
+      "namespace": "D2CMP::SRC::Codec"
+    },
+    {
+      "name": "BitStreamGetBitPosition",
+      "address": "0060b1f0",
+      "lines": [
+        {
+          "line": 439,
+          "address": "0060b1f0"
+        }
+      ],
+      "namespace": "D2CMP::SRC::Codec"
+    },
+    {
       "name": "sReadBits",
       "address": "0060b200",
       "lines": [
@@ -548,6 +687,36 @@
           "Stack[0x1c]:4"
         ]
       ]
+    },
+    {
+      "name": "GfxInitGlobalCriticalSection",
+      "address": "0060cd30",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0060cd30"
+        }
+      ],
+      "namespace": "D2CMP::SRC::CelCmp",
+      "calledFunctions": [
+        "GfxInitGlobalCriticalSection"
+      ],
+      "dh": "23df428f"
+    },
+    {
+      "name": "GfxFreeGlobalCriticalSection",
+      "address": "0060cd50",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0060cd50"
+        }
+      ],
+      "namespace": "D2CMP::SRC::CelCmp",
+      "calledFunctions": [
+        "GfxFreeGlobalCriticalSection"
+      ],
+      "dh": "45d25af4"
     }
   ]
 }

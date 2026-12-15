@@ -12,7 +12,7 @@
           "address": "00402bc0"
         }
       ],
-      "namespace": "Fog::_3rdparty::crashy::ModuleInfo",
+      "namespace": "crashy::ModuleInfo",
       "calledFunctions": [
         "Constructor"
       ],

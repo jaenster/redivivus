@@ -115,7 +115,6 @@
 #include "Source/D2CMP/Src/Tilecmp.h"
 #include "Source/D2Client/ClientModeInGame.h"
 #include "Source/D2Client/Engine/Cursor.h"
-#include "Source/D2Client/D2BNetGatewayAccessStr.h"
 #include "Source/D2Client/D2Client.globals.h"
 #include "Source/D2Client/D2SCmdTransactionResultsStrc.h"
 #include "Source/D2Client/D2GfxMemoryStrc.h"
@@ -258,16 +257,16 @@ static D2_INLINE D2UnitStrc * __stdcall UnitGetFromClientId(D2UnitStrc * * ppUni
       pCurUnit = pCurUnit->pListNext;
     }
 
-    if (UnitGetType(pCurUnit) == eUnitType) {
-      return pCurUnit;
+    if (UnitGetType(pCurUnit) != eUnitType) {
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5a);
+      exit(-1);
     }
 
-    Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5a);
-    exit(-1);
+    return pCurUnit;
 }
 
 // 1.14d mac: 000fc5ec
-D2UnitStrc * __fastcall UnitGetFromId(int32_t nUnitGUID, eD2UnitType eUnitType) {
+D2_INLINE D2UnitStrc * __fastcall UnitGetFromId(int32_t nUnitGUID, eD2UnitType eUnitType) {
     D2UnitStrc* pUnit = UnitGetFromClientId(GetServerSideHashTable(eUnitType), nUnitGUID & 0x7f, eUnitType, nUnitGUID);
     return pUnit;
 }
@@ -276,14 +275,6 @@ D2UnitStrc * __fastcall UnitGetFromId(int32_t nUnitGUID, eD2UnitType eUnitType) 
 D2UnitStrc * __fastcall FindServerSideUnit(int32_t nUnitGUID, eD2UnitType eUnitType) {
     D2UnitStrc* pUnit = UnitGetFromClientId(GetClientSideHashTable(eUnitType), nUnitGUID & 0x7f, eUnitType, nUnitGUID);
     return pUnit;
-}
-
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_10(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlagsEx >> 10 & 1;
 }
 
 // 1.14d mac: 000fc68a
@@ -295,7 +286,7 @@ D2UnitStrc * __fastcall MissileGetOwnerUnit(D2UnitStrc * pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x83);
       exit(-1);
     }
-    if (FlagBit_D2UnitStrc_eUnitFlagsEx_10(pUnit)) {
+    if (D2Common::Units::CheckFlagWithMask(pUnit, UNITFLAGEX_STOREOWNERINFO)) {
       eD2UnitType eUnitType;
       eUnitType = pUnit->eOwnerType;
       nUnitGUID = pUnit->nOwnerGUID;
@@ -311,17 +302,9 @@ D2UnitStrc * __fastcall MissileGetOwnerUnit(D2UnitStrc * pUnit) {
     return nullptr;
 }
 
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_21(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlags >> 21 & 1;
-}
-
 // Inserts pUnit into the appropriate global unit hash table (server-side or client-side, selected by UNITFLAG bit 0x21). Computes bucket from nUnitGUID &amp; 0x7f and inserts in ascending GUID order. Halts (UnrecoverableInternalErrorHalt) if the unit already exists in the table. Returns 1 on successful insert, 0 if the unit was already present (duplicate path).
 static uint32_t sInsertIntoHashTable(D2UnitStrc * pUnit) {
-    if (FlagBit_D2UnitStrc_eUnitFlags_21(pUnit)) {
+    if (D2Common::Units::CheckFlags(pUnit, UNITFLAG_ISASYNC)) {
       if (UnitGetFromClientId(ClientSideUnitHashTables[UnitGetType(pUnit)], UnitGetId(pUnit) & 0x7f, UnitGetType(pUnit), UnitGetId(pUnit))) {
         return 0;
       }
@@ -346,7 +329,7 @@ static uint32_t sInsertIntoHashTable(D2UnitStrc * pUnit) {
     eD2UnitType eUnitType = UnitGetType(pUnit);
     D2UnitStrc** ppHashTable;
     uint32_t nHashBucket;
-    if (FlagBit_D2UnitStrc_eUnitFlags_21(pUnit)) {
+    if (D2Common::Units::CheckFlags(pUnit, UNITFLAG_ISASYNC)) {
       nHashBucket = nUnitGUID & 0x7f;
       ppHashTable = ClientSideUnitHashTables[eUnitType];
     } else {
@@ -483,8 +466,8 @@ BOOL __fastcall WarpIsPointInClickArea(D2UnitStrc * pUnit, int32_t nClickX, int3
     D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     D2LvlWarpTxt* pShadowBounds = D2Common::DUNGEON::Dungeon::GetLvlWarpTxtForWarpUnit(pRoom, pUnit);
     if (pShadowBounds) {
-      nPosX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
-      nPosY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
+      nPosX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+      nPosY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
       D2Common::Drlg::Transform::CoordsMapToScreen(&nPosX, &nPosY);
       nAreaLeft = pShadowBounds->SelectX + nPosX;
       nAreaTop = pShadowBounds->SelectY + nPosY;
@@ -498,8 +481,8 @@ BOOL __fastcall WarpIsPointInClickArea(D2UnitStrc * pUnit, int32_t nClickX, int3
 
 // 1.14d mac: 000ff550
 static uint32_t __stdcall sIsClickInSpriteBounds(int32_t nClickY, D2UnitStrc * pUnit, D2ObjectsTxt * pObjectsTxt, int32_t nClickX) {
-    int nPosX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
-    int nPosY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
+    int nPosX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+    int nPosY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
     D2Common::Drlg::Transform::CoordsMapToScreen(&nPosX, &nPosY);
     int nLeft = pObjectsTxt->Left + nPosX;
     int nTop = pObjectsTxt->Top + nPosY;
@@ -557,9 +540,6 @@ static uint32_t __stdcall sCalcSpriteBounds(D2UnitStrc * pUnit, uint32_t nAnimMo
     return 0;
 }
 
-static void * keep_00463920 = (0 ? (GetServerSideHashTable(*(eD2UnitType *)0), (void *)0) : (void *)0);
-static void * keep_00463930 = (0 ? (GetClientSideHashTable(*(eD2UnitType *)0), (void *)0) : (void *)0);
-
 } // namespace D2Client::UNIT::CUnit
 
 namespace D2Client {
@@ -571,7 +551,7 @@ int __fastcall SkillSelectProcIsCorpseConsumableBasic(D2UnitStrc * pUnit, D2Unit
     return bConsumable;
 }
 
-using ::D2Common::Units::GetTypeInline;
+using ::D2Common::Units::GetType;
 
 // SelectProc=3 handler: target must be a consumable corpse that can be converted and is not monsterId 0x4e (Bone Golem/special). Used for Raise Skeleton-type skills. pUnit (ECX) is the caster and is not read; pTargetUnit (EDX) is the unit under the cursor, which sSkillCheckActiveSkillSelectProc puts in EDX (00464335) and sSkillExecuteSelectProc passes through to the CALL at 004642f1.
 // 1.14d mac: 000fe8c2
@@ -589,7 +569,7 @@ int __fastcall SkillSelectProcIsConvertibleCorpse(D2UnitStrc * pUnit, D2UnitStrc
     if (!bCanBeConverted) {
       return 0;
     }
-    if (GetTypeInline(pTargetUnit) != UNIT_MONSTER) {
+    if (GetType(pTargetUnit) != UNIT_MONSTER) {
       return 0;
     }
 
@@ -704,7 +684,7 @@ void __fastcall FacePlayer(D2UnitStrc * pUnit) {
     }
 
     eUnitType = UnitGetType(pPlayer);
-    nTargetX_00 = D2Common::Units::GetXPosFromDynamicPathUnitInline(pPlayer);
+    nTargetX_00 = D2Common::Units::GetXPosFromDynamicPathUnit(pPlayer);
     D2Common::PATH::DynamicPath::SetDirectionToTarget(pDynamicPath, nTargetX_00, nTargetY, 0);
 }
 
@@ -732,7 +712,7 @@ void __fastcall TurnPlayerToFaceUnit(D2UnitStrc * pUnit) {
       nTargetY = 0;
     }
 
-    nTargetX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
+    nTargetX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
     D2Common::PATH::DynamicPath::SetDirectionToTarget(pDynamicPath, nTargetX, nTargetY, 0);
 }
 
@@ -941,7 +921,7 @@ int __fastcall IsActive(D2UnitStrc * pUnit) {
     return 0;
 }
 
-using ::D2Common::Units::GetClassIdInline;
+using ::D2Common::Units::GetClassId;
 
 // Returns true if the unit is in a "dead/dying" animation state, per unit type: player=Dead anim, monster=Kick anim (unless unflatDead flag set), object=DrawUnder flags or Walk+flag, missile=UNITFLAG_ISDEAD, item=Run anim. Returns false for null unit or no match.
 // 1.14d mac: 000ffe13
@@ -953,7 +933,7 @@ int32_t __fastcall IsAlive(D2UnitStrc * pUnit) {
     eD2ObjectAnimMode nAnimMode = UnitGetMode(pUnit);
     switch (UnitGetType(pUnit)) {
       case UNIT_OBJECT:
-        pObjectsTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(GetClassIdInline(pUnit));
+        pObjectsTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(GetClassId(pUnit));
       if (pObjectsTxt->DrawUnder & 2U || nAnimMode == Opened && pObjectsTxt->DrawUnder & 1U) {
         return 1;
       }
@@ -1273,7 +1253,7 @@ using ::D2Common::Units::GetGUIDInline;
 // 1.14d mac: 000ff2f2
 uint32_t __fastcall SkillIsTargetOwnedPet(D2UnitStrc * pUnit, D2UnitStrc * pTarget) {
     BOOL bHasPetSkill = FALSE;
-    if (!pUnit || !pTarget || GetTypeInline(pUnit) != UNIT_PLAYER && pTarget->eUnitType != UNIT_MONSTER) {
+    if (!pUnit || !pTarget || GetType(pUnit) != UNIT_PLAYER && pTarget->eUnitType != UNIT_MONSTER) {
       return 0;
     }
 
@@ -1308,7 +1288,7 @@ uint32_t __fastcall SkillIsTargetAlliedUnit(D2UnitStrc * pUnit, D2UnitStrc * pTa
     if (!pUnit || !pTarget) {
       return 0;
     }
-    if (GetTypeInline(pUnit) != UNIT_PLAYER && pTarget->eUnitType != UNIT_PLAYER && pTarget->eUnitType != UNIT_MONSTER) {
+    if (GetType(pUnit) != UNIT_PLAYER && pTarget->eUnitType != UNIT_PLAYER && pTarget->eUnitType != UNIT_MONSTER) {
       return 0;
     }
 
@@ -1950,7 +1930,7 @@ void __fastcall FaceTarget(D2UnitStrc * pUnit, int32_t bImmediate) {
 // Determines whether pUnit may interact with / target pUnit2 (hostility & targetability check). Returns nonzero if interaction allowed, 0 if not. Resolves pets to their player owner via RosterPets::GetRosterOwnerGUID and charmed/owned units. In town: only allows player-vs-player when CheckPlayerCanLoot permits looting a dead party member. Out of town: rejects self/same-unit; player-vs-player uses loot rights then PlayerList party flag (8); against monsters consults MonStats2 alSel/noSel flags (always-selectable / never-selectable); players may always interact with items and objects; otherwise falls back to Path::IsAllyOf (returns true only if NOT an ally). Also blocks a player from interacting with an enemy pet they don't own.
 // 1.14d mac: 000feff4
 // codegen-chosen: IsActive's body as CanInteractWith expands it in its town test
-static D2_FORCEINLINE int CUNIT_IsActiveInline(D2UnitStrc * pUnit) {
+static inline int CUNIT_IsActiveInline(D2UnitStrc * pUnit) {
     if (pUnit->eUnitFlags & UNITFLAG_ISDEAD) {
       return 1;
     }
@@ -2008,7 +1988,7 @@ uint32_t __fastcall CanInteractWith(D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
 
       uint32_t bOwned = 0;
       if (pUnit) {
-        bOwned = FlagBit_D2UnitStrc_eUnitFlagsEx_10(pUnit);
+        bOwned = D2Common::Units::CheckFlagWithMask(pUnit, UNITFLAGEX_STOREOWNERINFO);
       }
 
       if (bOwned && pUnit2->eOwnerType == UNIT_PLAYER) {
@@ -2026,7 +2006,7 @@ uint32_t __fastcall CanInteractWith(D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
 
       uint32_t bOwned = 0;
       if (pUnit2) {
-        bOwned = FlagBit_D2UnitStrc_eUnitFlagsEx_10(pUnit2);
+        bOwned = D2Common::Units::CheckFlagWithMask(pUnit2, UNITFLAGEX_STOREOWNERINFO);
       }
 
       if (bOwned && pUnit2->eOwnerType == UNIT_PLAYER) {
@@ -2114,7 +2094,7 @@ static D2UnitStrc * sFinalizeCreation(D2UnitStrc * pUnit) {
         exit(-1);
       }
       if (pExisting) {
-        if (FlagBit_D2UnitStrc_eUnitFlags_21(pExisting)) {
+        if (D2Common::Units::CheckFlags(pExisting, UNITFLAG_ISASYNC)) {
           RemoveFromClientHashTable(UnitGetId(pExisting), UnitGetType(pExisting));
         } else {
           RemoveObjectFromServerObjectTable(UnitGetId(pExisting), UnitGetType(pExisting));
@@ -2134,6 +2114,17 @@ static D2UnitStrc * sFinalizeCreation(D2UnitStrc * pUnit) {
 
 // Client-side unit initialisation, counterpart to the server's CreateUnit. Populates a pre-allocated D2UnitStrc with GUID, class, type, expansion flag, seeds, and act/room from map coordinates. Dispatches to type-specific init routines (JoinRoomSetup for players, AllocObjectData for objects, InitMissileUnit for missiles, SetAnimModeAndPlace for items, static-path + collision for warps). Monsters are not supported client-side and halt with an error. Finalises via FinalizeCreation and adds visual overlays for objects.
 // @sourcefile .\UNIT\CUnit.cpp
+// Marks a warp unit targetable, gives it its static path and collision, and links it into pRoom.
+static inline void __stdcall sPlaceUnitInRoom(int32_t nX, D2RoomStrc * pRoom, D2UnitStrc * pUnit, int32_t nY) {
+    if (pUnit) {
+      pUnit->eUnitFlags |= UNITFLAG_DRAWSHADOW | UNITFLAG_TARGETABLE;
+    }
+
+    D2Common::Units::InitStaticPath(pUnit, pRoom, nX, nY);
+    D2Common::Units::BlockCollisionPath(pUnit, pRoom, nX, nY);
+    D2Common::Unit::DrlgRoomAddUnitToRoom(pUnit, pRoom);
+}
+
 static D2UnitStrc * __stdcall sInitCommonData(D2UnitStrc * pUnit, int32_t nUnitGUID, int32_t nClassId, int32_t nX, int32_t nY, eD2UnitType eUnitType, int32_t nItemAnimMode, uint32_t nObjectAnimMode) {
     BOOL bIsExpansion = GAME::Game::CheckExpansion();
     D2RoomStrc* pRoom = nullptr;
@@ -2188,10 +2179,7 @@ static D2UnitStrc * __stdcall sInitCommonData(D2UnitStrc * pUnit, int32_t nUnitG
         break;
       case UNIT_WARP:
         D2Common::Units::AllocStaticPath(pUnit);
-        pUnit->eUnitFlags |= UNITFLAG_DRAWSHADOW | UNITFLAG_TARGETABLE;
-        D2Common::Units::InitStaticPath(pUnit, pRoom, nX, nY);
-        D2Common::Units::BlockCollisionPath(pUnit, pRoom, nX, nY);
-        D2Common::Unit::DrlgRoomAddUnitToRoom(pUnit, pRoom);
+        sPlaceUnitInRoom(nX, pRoom, pUnit, nY);
         break;
     }
 
@@ -2387,7 +2375,15 @@ D2UnitStrc * __fastcall CreateMonster(D2CreateMonsterUnitStrc * pCreateData, uin
       nPalShiftIdx = GAME::PalShift::GenerateShiftDuration(pUnit, (uint16_t)nNameSeed);
     }
 
-    D2MonStats2Txt* pUtransTxt = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2Inline(nClassId);
+    const D2MonStats2Txt* pUtransTxt = nullptr;
+    const int nMonStatsId = D2Common::DATATBLS::MonsterTbls::CheckClassId(nClassId);
+    if (nMonStatsId >= 0) {
+      const D2DataTableTxtStrc* pTables = D2Common::ITEMS::Items::sgptDataTable;
+      const int nMonStats2Id = pTables->pTxtMonStats[nMonStatsId].MonStatsEx;
+      if (nMonStats2Id >= 0 && nMonStats2Id < pTables->nTxtMonStatsExSize) {
+        pUtransTxt = pTables->pTxtMonStatsEx + nMonStats2Id;
+      }
+    }
     if (pUtransTxt && pUtransTxt->byUtrans[GAME::Game::GetDificulity()]) {
       nPalShiftIdx = pUtransTxt->byUtrans[GAME::Game::GetDificulity()];
       if (nPalShiftIdx == 0xff) {
@@ -2459,38 +2455,20 @@ D2UnitStrc * __fastcall CreateMissileOrMonster(int32_t nMonstatId, int32_t nX, i
     return pCreatedUnit;
 }
 
-static void sRoomSpawnPresetUnitAtCoords(D2RoomStrc * pRoom, int * pPresetUnit) {
+static inline void sRoomSpawnPresetUnitAtCoords(D2RoomStrc * pRoom, D2PresetUnitStrc * pPresetUnit) {
     D2DrlgRoomCoordsStrc sRoomCoords;
     D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pRoom, &sRoomCoords);
-    CreateMissileOrMonster(pPresetUnit[1], pPresetUnit[2] + sRoomCoords.dwXStart, pPresetUnit[6] + sRoomCoords.dwYStart, pPresetUnit[5], *pPresetUnit);
+    CreateMissileOrMonster(pPresetUnit->nClassId, pPresetUnit->nPosX + sRoomCoords.dwXStart, pPresetUnit->nPosY + sRoomCoords.dwYStart, pPresetUnit->eType, pPresetUnit->nMode);
 }
 
 // 1.14d mac: 000fdb83
 void __fastcall CreateUnitsForMissiles(D2RoomStrc * pRoom) {
     D2PresetUnitStrc* pPresetUnit;
-    D2DrlgRoomCoordsStrc sRoomCoords;
     for (pPresetUnit = D2Common::DUNGEON::Dungeon::GetPresetUnitsFromRoom(pRoom); pPresetUnit; pPresetUnit = pPresetUnit->pPresetUnitNext) {
       if (pPresetUnit->nFlags & 1) {
-        D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pRoom, &sRoomCoords);
-        CreateMissileOrMonster(pPresetUnit->nClassId, pPresetUnit->nPosX + sRoomCoords.dwXStart, pPresetUnit->nPosY + sRoomCoords.dwYStart, pPresetUnit->eType, pPresetUnit->nMode);
+        sRoomSpawnPresetUnitAtCoords(pRoom, pPresetUnit);
       }
     }
-}
-
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_1(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlags >> 1 & 1;
-}
-
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_7(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlagsEx >> 7 & 1;
 }
 
 // Client-side hit-test: determines whether a screen-space click at (nClickX,nClickY) lands on the given unit and whether that unit is a valid selection/interaction target for the local player. Honors split-screen border halves, skips uninteractable/hidden units, validates interactability (CanInteractWith / owned-pet / allied / active-skill select proc), then performs geometric containment using monster hit-test rectangle (monstats2 noGfxHitTest box), object collision/door sprite bounds, item run-mode + hold-alt rules, warp click areas, or per-piece sprite-bounds iteration for multi-piece gfx. Returns nonzero if the click selects the unit, 0 otherwise. pObjectsTxt out-param scratch.
@@ -2514,7 +2492,7 @@ uint32_t __fastcall HitTestScreen(D2UnitStrc * pUnit, int32_t nClickX, int32_t n
     }
 
     D2UnitStrc* pPlayer = pPlayerUnit;
-    if (pUnit && FlagBit_D2UnitStrc_eUnitFlags_21(pUnit)) {
+    if (pUnit && D2Common::Units::CheckFlags(pUnit, UNITFLAG_ISASYNC)) {
       return 0;
     }
 
@@ -2527,19 +2505,19 @@ uint32_t __fastcall HitTestScreen(D2UnitStrc * pUnit, int32_t nClickX, int32_t n
       if (!pUnit) {
         return 0;
       }
-      if (FlagBit_D2UnitStrc_eUnitFlags_1(pUnit) || (UnitGetType(pUnit) == UNIT_MONSTER && IsActive(pUnit) && D2Common::Units::CheckFlags(pUnit, UNITFLAG_CANBEATTACKED))) {
+      if (D2Common::Units::CheckFlags(pUnit, UNITFLAG_TARGETABLE) || (UnitGetType(pUnit) == UNIT_MONSTER && IsActive(pUnit) && D2Common::Units::CheckFlags(pUnit, UNITFLAG_CANBEATTACKED))) {
         bSelectable = 1;
       }
     } else {
       if (!pUnit) {
         return 0;
       }
-      if (FlagBit_D2UnitStrc_eUnitFlags_1(pUnit)) {
+      if (D2Common::Units::CheckFlags(pUnit, UNITFLAG_TARGETABLE)) {
         bSelectable = 1;
       }
     }
 
-    if (!FlagBit_D2UnitStrc_eUnitFlagsEx_7(pUnit) || !bSelectable) {
+    if (!D2Common::Units::CheckFlagWithMask(pUnit, UNITFLAGEX_ISINLOS) || !bSelectable) {
       return 0;
     }
     if (!pObjectsTxt) {
@@ -2651,28 +2629,6 @@ uint32_t __fastcall HitTestScreen(D2UnitStrc * pUnit, int32_t nClickX, int32_t n
     return 0;
 }
 
-// codegen-chosen: a forced-inline twin of UnitGetFromId, which CleanupInventory expands
-static D2_FORCEINLINE D2UnitStrc * UNITS_FindClientSideUnitInline(int32_t nUnitGUID, eD2UnitType eUnitType) {
-    D2UnitStrc* pCurUnit = GetServerSideHashTable(eUnitType)[nUnitGUID & 0x7f];
-    while (true) {
-      if (!pCurUnit) {
-        return nullptr;
-      }
-      if (UnitGetId(pCurUnit) == nUnitGUID) {
-        break;
-      }
-
-      pCurUnit = pCurUnit->pListNext;
-    }
-
-    if (UnitGetType(pCurUnit) != eUnitType) {
-      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5a);
-      exit(-1);
-    }
-
-    return pCurUnit;
-}
-
 // Removes all items from pUnit's inventory: for each item, strips its stats from the owner via RemoveItemStatsFromOwner, then removes it from the server-side hash table. If bCheckInventory!=0, skips items that are genuinely still in the inventory. Halts on type mismatch or broken inventory linkage.
 // 1.14d mac: 0010037c
 void __fastcall FreeInventory(D2UnitStrc * pUnit, int32_t bCheckInventory) {
@@ -2689,7 +2645,7 @@ void __fastcall FreeInventory(D2UnitStrc * pUnit, int32_t bCheckInventory) {
     D2UnitStrc* pEntry = D2Common::INVENTORY::Inventory::GetFirstItem(pInventory);
     while (pEntry) {
       D2UnitStrc* pNext = D2Common::INVENTORY::Inventory::GetNextItem(pEntry);
-      D2UnitStrc* pItem = UNITS_FindClientSideUnitInline(D2Common::INVENTORY::Inventory::ItemGetGUID(pEntry), UNIT_ITEM);
+      D2UnitStrc* pItem = UnitGetFromId(D2Common::INVENTORY::Inventory::ItemGetGUID(pEntry), UNIT_ITEM);
       if (pItem) {
         BOOL bRemove = TRUE;
         if (bCheckInventory) {
@@ -2716,10 +2672,6 @@ void __fastcall FreeInventory(D2UnitStrc * pUnit, int32_t bCheckInventory) {
     }
 }
 
-static void * keep_00463c60 = (0 ? (RemoveWarpFromRoom(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
-static void * keep_00464e20 = (0 ? (PlayOverlaySound(*(D2UnitStrc * *)0, *(eOverlayId *)0), (void *)0) : (void *)0);
-static void * keep_004667f0 = (0 ? (sRoomSpawnPresetUnitAtCoords(*(D2RoomStrc * *)0, *(int * *)0), (void *)0) : (void *)0);
-
 } // namespace D2Client::UNIT::CUnit
 
 namespace D2Client::UNIT::Player {
@@ -2738,16 +2690,6 @@ uint16_t * __fastcall GetMonsterOwnerId(D2UnitStrc * pUnit) {
     }
 
     return nullptr;
-}
-
-static void __stdcall sPlaceUnitInRoom(int32_t nX, D2RoomStrc * pRoom, D2UnitStrc * pUnit, int32_t nY) {
-    if (pUnit) {
-      pUnit->eUnitFlags |= UNITFLAG_DRAWSHADOW | UNITFLAG_TARGETABLE;
-    }
-
-    D2Common::Units::InitStaticPath(pUnit, pRoom, nX, nY);
-    D2Common::Units::BlockCollisionPath(pUnit, pRoom, nX, nY);
-    D2Common::Unit::DrlgRoomAddUnitToRoom(pUnit, pRoom);
 }
 
 // 1.14d mac: 000fdb30
@@ -2820,7 +2762,7 @@ void __fastcall HandshakeSetClientPlayerUnit(D2UnitStrc * pUnit) {
     }
     if (pUnit) {
       D2Common::PATH::DynamicPath::SetDirectionAndNewDirection(pUnit->pPath.pDynamicPath, 0);
-      nD2PlayerClassID = (eD2PlayerClassID)CUnit::GetClassIdInline(pUnit);
+      nD2PlayerClassID = (eD2PlayerClassID)CUnit::GetClassId(pUnit);
       GAME::Game::SetClickModifier(0);
       UI::ui::LoadAllPanelAssets();
     }
@@ -2847,6 +2789,5 @@ uint32_t __stdcall IsPlayerDead() {
     return (uint32_t)(UnitGetMode(CUnit::pPlayerUnit) == eD2PlayerAnimMode_ns::Dead);
 }
 
-static void * keep_00463bc0 = (0 ? (sPlaceUnitInRoom(*(int32_t *)0, *(D2RoomStrc * *)0, *(D2UnitStrc * *)0, *(int32_t *)0), (void *)0) : (void *)0);
 
 } // namespace D2Client::UNIT::Player

@@ -1837,10 +1837,9 @@ BOOL __stdcall MCPPrepareGameCreatePacket(D2ControlStrc * pControl) {
         if (D2Win::Src::D2WinButton::IsPressed(gUIGameListLevelRestrictionCheckbox)) {
           uint16_t* pwszLevelRestriction = D2Win::Src::D2WinEditBox::FormsTextInputGetValue(&gUILevelRestrictionEditBox->sControl);
           D2Lang::Unicode::UNISYS::WideToMultiByte(szNumberBuffer, pwszLevelRestriction, 3);
-          // codegen-chosen: the level byte stored through an unsigned view (the original field is unsigned)
-          (uint8_t&)sGameCreatePacket.nDifference = atoi(szNumberBuffer);
+          sGameCreatePacket.nDifference = atoi(szNumberBuffer);
         } else {
-          (uint8_t&)sGameCreatePacket.nDifference = 0xff;
+          sGameCreatePacket.nDifference = 0xff;
         }
         D2Lang::Unicode::UNISYS::WideToMultiByte(szNumberBuffer, pwszMaxPlayers, 3);
         sGameCreatePacket.nMaxPlayers = atoi(szNumberBuffer);
@@ -2372,6 +2371,37 @@ void __stdcall OpenCreateGameDialog() {
     OnPressLevelRestrictionCheckbox(nullptr);
 }
 
+} // namespace D2Multi::OOGUtilities
+
+namespace D2Multi {
+
+// 1.14d mac: 002daa52
+BOOL __stdcall ChatDlgDestroyFormsAndJoinGame(D2ControlMsg * pControlMsg) {
+    ChatDlg::FreeAllForms();
+    OOGUtilities::gpChatFormList = 0x3;
+    OOGUtilities::UIMenuJoinGame();
+    D2Win::Src::D2WinButton::SetPressed(gpLobbyForm0.pCtlLobbyChannelButton, 0);
+    D2Win::Src::D2WinButton::SetPressed(gpLobbyForm0.pCtlLobbyCreateButton, 0);
+    D2Win::Src::D2WinButton::SetPressed(gpLobbyForm0.pCtlLobbyLadderButton, 0);
+    return 1;
+}
+
+// OnPress of the chat-lobby CREATE button gpCtlLobbyCreateButton (gaPredefinedForms_b[6], string 0x14c0): destroys the lobby side forms, opens the create-game dialog (OpenCreateGameDialog) and releases the CHANNEL, JOIN and LADDER buttons; returns 1.
+// Provenance: asm 004467d0; fpOnPressCallback of record 0070cf70.
+// 1.14d mac: 002daabf
+BOOL __stdcall ChatDlgDestroyFormsAndOpenCreateGameDialog(D2ControlMsg * pControlMsg) {
+    ChatDlg::FreeAllForms();
+    OOGUtilities::OpenCreateGameDialog();
+    D2Win::Src::D2WinButton::SetPressed(gpLobbyForm0.pCtlLobbyChannelButton, 0);
+    D2Win::Src::D2WinButton::SetPressed(gpLobbyForm0.pCtlLobbyJoinButton, 0);
+    D2Win::Src::D2WinButton::SetPressed(gpLobbyForm0.pCtlLobbyLadderButton, 0);
+    return 1;
+}
+
+} // namespace D2Multi
+
+namespace D2Multi::OOGUtilities {
+
 char * OOGUtilitiesStrChr(uint32_t * szString, int nChar) {
     char* pszFound = strchr((char*)szString, nChar);
     return pszFound;
@@ -2443,6 +2473,21 @@ int __stdcall CheckUsername2(D2ControlMsg * pControlMsg) {
 
     return 1;
 }
+
+} // namespace D2Multi::OOGUtilities
+
+namespace D2Multi {
+
+// 1.14d mac: 002d5394
+BOOL __stdcall ChatDlgOpenChatCommandsDialogRestoreFocus(D2ControlMsg * pControlMsg) {
+    OOGUtilities::UIMenuDialogWindowChatCommands();
+    ChatDlg::LauncherRestoreFocusToControl();
+    return 1;
+}
+
+} // namespace D2Multi
+
+namespace D2Multi::OOGUtilities {
 
 // 1.14d mac: 002d577e
 int __stdcall CheckUsername3(D2ControlMsg * pControlMsg) {

@@ -28,6 +28,19 @@
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
 
+namespace D2Game::Seed {
+
+int32_t __fastcall RollRangeInclusive(D2SeedStrc * pSeed, int32_t nMinValue, int32_t nMaxValue) {
+    if (nMinValue >= nMaxValue) {
+      return nMinValue;
+    }
+
+    uint32_t nRandResult = D2Common::Seed::RandomRandomNumberSelector(pSeed, nMaxValue - nMinValue + 1);
+    return nRandResult + nMinValue;
+}
+
+} // namespace D2Game::Seed
+
 namespace D2Game::Monster::Create {
 
 int32_t __fastcall MonStatsGetBaseIdNoChecks(int32_t nMonsterId) {
@@ -110,7 +123,7 @@ static void __fastcall OnCreateAttachQuests(D2UnknownCreateMonsterStrc * pQuestE
     ::SGAMEDATA* pGame = pQuestEventArg->pGame;
     D2RoomStrc* pRoom = pQuestEventArg->pRoom;
     int32_t nClassId = pQuestEventArg->nClassId;
-    D2MonStatsTxt* pMonStats = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(nClassId);
+    D2MonStatsTxt* pMonStats = D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(nClassId);
     int32_t nBaseId;
     if (!pMonStats) {
       nBaseId = nClassId;
@@ -118,7 +131,7 @@ static void __fastcall OnCreateAttachQuests(D2UnknownCreateMonsterStrc * pQuestE
       nBaseId = pMonStats->BaseId;
     }
 
-    switch (D2Common::DATATBLS::MonsterTbls::ValidateClassIdInline(nBaseId)) {
+    switch (D2Common::DATATBLS::MonsterTbls::CheckClassId(nBaseId)) {
       case MonsterUnitDuriel:
         if (nClassId != MonsterUnitUberDuriel) {
           Quests::QUESTS::AttachToUnitByQuestId(pGame, pMonster, QUESTINT_TheSevenTombs);
@@ -130,7 +143,7 @@ static void __fastcall OnCreateAttachQuests(D2UnknownCreateMonsterStrc * pQuestE
         Monsters::InitUmods(pGame, pMonster, 0x12, 1);
         return;
       case MonsterUnitWarrivAct2:
-        Quests::QUESTS::DispatchMonsterCreateToA2Q4(pGame, pRoom, D2Common::Units::GetXPosFromDynamicPathUnit(pMonster), D2Common::Units::GetYPosFromDynamicPathUnit(pMonster), D2Common::DATATBLS::MonsterTbls::ValidateClassIdInline(MonsterUnitWarrivAct2));
+        Quests::QUESTS::DispatchMonsterCreateToA2Q4(pGame, pRoom, D2Common::Units::GetXPosFromDynamicPathUnit(pMonster), D2Common::Units::GetYPosFromDynamicPathUnit(pMonster), D2Common::DATATBLS::MonsterTbls::CheckClassId(MonsterUnitWarrivAct2));
         return;
       case MonsterUnitSummoner:
         Quests::QUESTS::AttachToUnitByQuestId(pGame, pMonster, QUESTINT_TheSummoner);
@@ -324,8 +337,8 @@ D2UnitStrc * __fastcall SpawnMonsterAtUnit(::SGAMEDATA * pGame, D2UnitStrc * pUn
     sCreateParams.nFlags = nFlags;
     sCreateParams.pGame = pGame;
     sCreateParams.pCoordList = 0;
-    sCreateParams.nX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
-    sCreateParams.nY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
+    sCreateParams.nX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+    sCreateParams.nY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
     return CreateMonster(&sCreateParams);
 }
 
@@ -602,39 +615,14 @@ static void sSpawnMinionGroup(D2UnknownCreateMonsterStrc * pGame, D2UnitStrc * p
     }
 }
 
-static D2_FORCEINLINE D2MonStatsTxt * CreateMonster_GetMonStatsTxt(int nClassId) {
-    if (nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
-      return &D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nClassId];
-    }
-    return nullptr;
-}
-
-static D2_FORCEINLINE D2MonStats2Txt * CreateMonster_GetMonStats2Txt(int nClassId) {
-    if (nClassId < 0 || nClassId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
-      return nullptr;
-    }
-    const int nIndex = D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nClassId].MonStatsEx;
-    if (nIndex < 0 || nIndex >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsExSize) {
-      return nullptr;
-    }
-    return &D2Common::ITEMS::Items::sgptDataTable->pTxtMonStatsEx[nIndex];
-}
-
-static D2_FORCEINLINE uint32_t CreateMonster_RollSeed(D2SeedStrc * pSeed) {
-    const uint64_t lSeed = (uint64_t)pSeed->nSeedHigh + (uint64_t)0x6ac690c5 * (uint32_t)pSeed->nSeedLow;
-    pSeed->nSeedHigh = (uint32_t)(lSeed >> 32);
-    pSeed->nSeedLow = (uint32_t)lSeed;
-    return (uint32_t)lSeed;
-}
-
 // Server-side monster spawner. Validates classId against MonStats/MonStats2 tables, derives the spawn collision mask from MonStats2.spawnCol, and computes the legal spawn rectangle (from the supplied coord-list rect or the room's own coords, transformed room->world). Searches outward in a spiraling ring (radius step 3, up to nSpawnRadius*3), advancing a walk cursor via the room RNG, testing each candidate with PtInRect, optional grid-zone match, CanSpawnMonsterAt and a width collision check; certain class ranges use FindDiagonalNonCollisionCoords instead. On finding a free tile it creates the UNIT_MONSTER (unless flag bit0 set), bumps the region spawn count, assigns AI param, sets alignment from MonStats.Align, applies special umods (unless bit1), attaches quest hooks (OnCreateAttachQuests) and spawns the minion group (unless bit6). Returns the new unit, a sentinel (flag bit0), or NULL on failure.
 // 1.14d mac: 001e103f
 D2UnitStrc * __fastcall CreateMonster(D2UnknownCreateMonsterStrc * pMonsterSpawnData) {
-    D2MonStatsTxt* pMonStatsTxt = CreateMonster_GetMonStatsTxt(pMonsterSpawnData->nClassId);
+    D2MonStatsTxt* pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(pMonsterSpawnData->nClassId);
     if (!pMonStatsTxt) {
       return nullptr;
     }
-    D2MonStats2Txt* pMonStats2 = CreateMonster_GetMonStats2Txt(pMonsterSpawnData->nClassId);
+    D2MonStats2Txt* pMonStats2 = D2Common::DATATBLS::MonsterTbls::MonStatsGetMonStats2(pMonsterSpawnData->nClassId);
     if (!pMonStats2) {
       return nullptr;
     }
@@ -709,7 +697,7 @@ D2UnitStrc * __fastcall CreateMonster(D2UnknownCreateMonsterStrc * pMonsterSpawn
         int nStepX;
         int nStepY;
         // Both arms of each inner test are the same roll; the split only shapes the code.
-        if (CreateMonster_RollSeed(pSeed) & 1) {
+        if (D2_SeedRoll(pSeed) & 1) {
           nOffsetX = nRadius;
           if (nX) {
             nOffsetY = D2Common::Seed::RandomRandomNumberSelector(pSeed, nDiameter >> 1);
@@ -728,10 +716,10 @@ D2UnitStrc * __fastcall CreateMonster(D2UnknownCreateMonsterStrc * pMonsterSpawn
           nStepX = 1;
           nStepY = 0;
         }
-        if (CreateMonster_RollSeed(pSeed) & 1) {
+        if (D2_SeedRoll(pSeed) & 1) {
           nOffsetX = -nOffsetX;
         }
-        if (CreateMonster_RollSeed(pSeed) & 1) {
+        if (D2_SeedRoll(pSeed) & 1) {
           nOffsetY = -nOffsetY;
         }
         nX += nOffsetX;

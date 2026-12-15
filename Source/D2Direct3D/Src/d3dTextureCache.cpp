@@ -94,8 +94,9 @@ static void __fastcall InsertNodeAtTail(D3DTextureCacheNodeStrc * pNode, D3DText
     pCache->pUsedTail = pNode;
 }
 
-// Appends a node to the tail of the free list. Unreferenced in 1.14d.
-static void AppendNodeToFreeTail(D3DTextureCacheStrc * pCache, D3DTextureCacheNodeStrc * pNode) {
+// Appends a node to the tail of the free list.
+// 006ba5e0 is the out-of-line copy, with no callers; InvalidateByTilePtr and EnsureAvailableNode expand it.
+static inline void AppendNodeToFreeTail(D3DTextureCacheStrc * pCache, D3DTextureCacheNodeStrc * pNode) {
     if (!pCache->pFreeHead) {
       pCache->pFreeHead = pNode;
     } else {
@@ -106,8 +107,9 @@ static void AppendNodeToFreeTail(D3DTextureCacheStrc * pCache, D3DTextureCacheNo
     pCache->pFreeTail = pNode;
 }
 
-// Unlinks and returns the head of the used list, or NULL when it is empty. Unreferenced in 1.14d.
-static D3DTextureCacheNodeStrc * PopUsedHead(D3DTextureCacheStrc * pCache) {
+// Unlinks and returns the head of the used list, or NULL when it is empty.
+// 006ba600 is the out-of-line copy, with no callers; InvalidateByTilePtr and EnsureAvailableNode expand it.
+static inline D3DTextureCacheNodeStrc * PopUsedHead(D3DTextureCacheStrc * pCache) {
     D3DTextureCacheNodeStrc* pNode = pCache->pUsedHead;
     if (!pNode) {
       return nullptr;
@@ -126,7 +128,7 @@ static D3DTextureCacheNodeStrc * PopUsedHead(D3DTextureCacheStrc * pCache) {
     return pNode;
 }
 
-// Expanded inline by its callers; 1.14d also keeps an unreferenced out-of-line copy (keep_ below).
+// Expanded inline by its callers; 1.14d also keeps an unreferenced out-of-line copy.
 static inline D3DTextureCacheNodeStrc* PopFreeHeadInline(D3DTextureCacheStrc * pCache) {
     D3DTextureCacheNodeStrc* pNode = pCache->pFreeHead;
     if (!pNode) {
@@ -236,35 +238,14 @@ void __fastcall InvalidateByTilePtr(D3DTextureCacheStrc * pCache) {
       return;
     }
 
-    D3DTextureCacheNodeStrc* pUsedNode = pCache->pUsedHead;
+    D3DTextureCacheNodeStrc* pUsedNode = PopUsedHead(pCache);
     if (pUsedNode) {
-      D3DTextureCacheNodeStrc* pNextUsedNode;
-      pNextUsedNode = pUsedNode->pNext;
-      pCache->pUsedHead = pNextUsedNode;
-      if (pNextUsedNode) {
-        pNextUsedNode->pPrev = 0;
-      } else {
-        pCache->pUsedTail = 0;
-      }
-
-      D3DTextureCacheNodeStrc** ppLink = &pUsedNode->pNext;
-      ppLink[0] = 0;
-      ppLink[1] = 0;
       if (pUsedNode->pAssociatedTilePtr) {
         pUsedNode->pAssociatedTilePtr->aModes[pUsedNode->nTileSlotIndex].nSizeClass = 0;
         pUsedNode->pAssociatedTilePtr->aModes[pUsedNode->nTileSlotIndex].nCacheNode = 0;
         pUsedNode->pAssociatedTilePtr = 0;
       }
-      if (!pCache->pFreeHead) {
-        pCache->nUsedCount--;
-        pCache->pFreeHead = pUsedNode;
-        pCache->pFreeTail = pUsedNode;
-        return;
-      }
-
-      pCache->pFreeTail->pNext = pUsedNode;
-      pUsedNode->pPrev = pCache->pFreeTail;
-      pCache->pFreeTail = pUsedNode;
+      AppendNodeToFreeTail(pCache, pUsedNode);
     }
 
     pCache->nUsedCount--;
@@ -310,36 +291,17 @@ void __fastcall Free(D3DTextureCacheStrc * pCache, BOOL bInvalidateAll) {
 
 int32_t __fastcall EnsureAvailableNode(D3DTextureCacheStrc * pCache) {
     D3DTextureCacheNodeStrc* pEvictNode;
-    D3DTextureCacheNodeStrc* pNextUsedHead;
     int bAllocated = AllocNodeFromFreeList(pCache);
     while (!bAllocated) {
       if (pCache->nUsedCount) {
-        pEvictNode = pCache->pUsedHead;
+        pEvictNode = PopUsedHead(pCache);
         if (pEvictNode) {
-          pNextUsedHead = pEvictNode->pNext;
-          pCache->pUsedHead = pNextUsedHead;
-          if (pNextUsedHead) {
-            pNextUsedHead->pPrev = 0;
-          } else {
-            pCache->pUsedTail = 0;
-          }
-
-          D3DTextureCacheNodeStrc** ppLink = &pEvictNode->pNext;
-          ppLink[0] = 0;
-          ppLink[1] = 0;
           if (pEvictNode->pAssociatedTilePtr) {
             pEvictNode->pAssociatedTilePtr->aModes[pEvictNode->nTileSlotIndex].nSizeClass = 0;
             pEvictNode->pAssociatedTilePtr->aModes[pEvictNode->nTileSlotIndex].nCacheNode = 0;
             pEvictNode->pAssociatedTilePtr = 0;
           }
-          if (!pCache->pFreeHead) {
-            pCache->pFreeHead = pEvictNode;
-          } else {
-            pCache->pFreeTail->pNext = pEvictNode;
-            pEvictNode->pPrev = pCache->pFreeTail;
-          }
-
-          pCache->pFreeTail = pEvictNode;
+          AppendNodeToFreeTail(pCache, pEvictNode);
         }
 
         pCache->nUsedCount--;
@@ -351,7 +313,4 @@ int32_t __fastcall EnsureAvailableNode(D3DTextureCacheStrc * pCache) {
     return bAllocated;
 }
 
-static void * keep_006ba630 = (0 ? (PopFreeHeadInline(*(D3DTextureCacheStrc * *)0), (void *)0) : (void *)0);
-static void * keep_006ba5e0 = (0 ? (AppendNodeToFreeTail(*(D3DTextureCacheStrc * *)0, *(D3DTextureCacheNodeStrc * *)0), (void *)0) : (void *)0);
-static void * keep_006ba600 = (0 ? (PopUsedHead(*(D3DTextureCacheStrc * *)0), (void *)0) : (void *)0);
 } // namespace D2Direct3D::d3dTextureCache

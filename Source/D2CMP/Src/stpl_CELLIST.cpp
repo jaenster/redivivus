@@ -204,7 +204,7 @@ uint32_t * __fastcall InitLink2(uint32_t * pData) {
     return pData;
 }
 
-template<> __attribute__((noinline)) inline void TSHashTable<CELLIST, HASHKEY_NONE>::Unlink(::CELLIST * pNode) {
+template<> void TSHashTable<CELLIST, HASHKEY_NONE>::Unlink(::CELLIST * pNode) {
     if (pNode->m_linktoslot.m_next) {
       TSLink<::CELLIST>* pLink = &pNode->m_linktoslot;
       TSLink<::CELLIST>* pPrevLink = pLink->m_prevlink;
@@ -228,10 +228,7 @@ template<> __attribute__((noinline)) inline void TSHashTable<CELLIST, HASHKEY_NO
     }
 }
 
-template<> ::CELLIST * TSExplicitList<CELLIST, -572662307>::RawNext(::CELLIST * pNode) {
-    TSLink<::CELLIST>* pLink = pNode ? (TSLink<::CELLIST>*)((intptr_t)pNode + this->m_linkoffset) : &this->m_terminator;
-    return (::CELLIST*)pLink->m_next;
-}
+template ::CELLIST * TSExplicitList<CELLIST, -572662307>::RawNext(::CELLIST * pNode);
 
 // stpl-orphan: a COMDAT copy in TSExplicitList<CELLIST, -572662307> that no member owns
 TSLink<::CELLIST>* __thiscall Link2(TSExplicitList<::CELLIST, -572662307>* pThis, ::CELLIST * ptr) {
@@ -395,44 +392,6 @@ template<> void TSHashTable<CELLIST, HASHKEY_NONE>::Delete(::CELLIST * pNode) {
     this->InternalDelete(pNode);
 }
 
-template<> __attribute__((noinline)) inline void TSExplicitList<CELLIST, -572662307>::UnlinkAll() D2_VC8_NOTHROW {
-    while (true) {
-      intptr_t nNode = this->m_terminator.m_next > 0 ? this->m_terminator.m_next : 0;
-      if (!nNode) {
-        break;
-      }
-
-      TSLink<::CELLIST>* pLink = (TSLink<::CELLIST>*)(this->m_linkoffset + nNode);
-      TSLink<::CELLIST>* pPrevLink = pLink->m_prevlink;
-      if (pPrevLink) {
-        TSLink<::CELLIST>** ppNextBack = (TSLink<::CELLIST>**)D2_StormNextLink(pLink, -1);
-        *ppNextBack = pPrevLink;
-        pLink->m_prevlink->m_next = pLink->m_next;
-        pLink->m_prevlink = 0;
-        pLink->m_next = 0;
-      }
-    }
-}
-
-template<> __attribute__((noinline)) inline void TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, STPL_CHUNK_LINK_OFFSET>::UnlinkAll() {
-    while (true) {
-      intptr_t nNode = this->m_terminator.m_next > 0 ? this->m_terminator.m_next : 0;
-      if (!nNode) {
-        break;
-      }
-
-      TSLink<TSHashObjectChunk<::CELLIST, HASHKEY_NONE>>* pLink = (TSLink<TSHashObjectChunk<::CELLIST, HASHKEY_NONE>>*)(this->m_linkoffset + nNode);
-      TSLink<TSHashObjectChunk<::CELLIST, HASHKEY_NONE>>* pPrevLink = pLink->m_prevlink;
-      if (pPrevLink) {
-        TSLink<TSHashObjectChunk<::CELLIST, HASHKEY_NONE>>** ppNextBack = (TSLink<TSHashObjectChunk<::CELLIST, HASHKEY_NONE>>**)D2_StormNextLink(pLink, -1);
-        *ppNextBack = pPrevLink;
-        pLink->m_prevlink->m_next = pLink->m_next;
-        pLink->m_prevlink = 0;
-        pLink->m_next = 0;
-      }
-    }
-}
-
 template void TSExplicitList<CELLIST, -572662307>::ChangeLinkOffset(int32_t nLinkOffset);
 
 // The list constructor: an empty list with link offset 0.
@@ -556,30 +515,7 @@ template<> void TSExportTableSync<CELLIST, HCELLIST__*, HLOCKEDCELLIST__*, CCrit
     /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&this->tSync.m_critsect);
 }
 
-// Walk the chunk list and free all CelList object chunks
-// 1.14d mac: 0012bf30 TSList<TCELENTRY, TSGetLink<TCELENTRY>>::UnlinkAll
-template<> __attribute__((noinline)) inline void TSList<TCELENTRY, TSGetLink<TCELENTRY>>::UnlinkAll() {
-    TSLink<::TCELENTRY>** pBackLink;
-    TSLink<::TCELENTRY>* pNext;
-    while (true) {
-      TSLink<::TCELENTRY>* pNode;
-      pNode = (intptr_t)(TSLink<::TCELENTRY>*)this->m_terminator.m_next > 0 ? (TSLink<::TCELENTRY>*)this->m_terminator.m_next : 0;
-      if (!pNode) {
-        break;
-      }
-
-      pNext = pNode->m_prevlink;
-      if (pNext) {
-        pBackLink = (TSLink<::TCELENTRY>**)D2_StormNextLink(pNode, -1);
-        *pBackLink = pNext;
-        pNode->m_prevlink->m_next = pNode->m_next;
-        pNode->m_prevlink = 0;
-        pNode->m_next = 0;
-      }
-    }
-}
-
-template<> __attribute__((noinline)) inline void TSGrowableArray<CELLIST>::Destructor() {
+template<> void TSGrowableArray<CELLIST>::Destructor() {
     for (uint32_t nIdx = 0; nIdx < this->m_count; nIdx++) {
       this->m_data[nIdx].Destructor();
     }
@@ -591,7 +527,7 @@ template<> __attribute__((noinline)) inline void TSGrowableArray<CELLIST>::Destr
     Storm::Source::SMem::SMemFree(this->m_data, D2CMP::SRC::CelCmp::CELLIST::gszTypeNameCELLIST, -2, 0);
 }
 
-template<> __attribute__((noinline)) inline void TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, STPL_CHUNK_LINK_OFFSET>::Clear() {
+template<> void TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, STPL_CHUNK_LINK_OFFSET>::Clear() {
     while (TSHashObjectChunk<::CELLIST, HASHKEY_NONE>* pObject = (intptr_t)this->m_terminator.m_next > 0 ? (TSHashObjectChunk<::CELLIST, HASHKEY_NONE>*)this->m_terminator.m_next : nullptr) {
       TSLink<TSHashObjectChunk<::CELLIST, HASHKEY_NONE>>* pLink = &pObject->m_link;
       if (pLink->m_prevlink) {
@@ -606,7 +542,7 @@ template<> __attribute__((noinline)) inline void TSExplicitList<TSHashObjectChun
     }
 }
 
-template<> __attribute__((noinline)) inline void TSExplicitList<CELLIST, -572662307>::Clear() {
+template<> void TSExplicitList<CELLIST, -572662307>::Clear() {
     while (true) {
       ::CELLIST* pObject = (intptr_t)this->m_terminator.m_next > 0 ? (::CELLIST*)this->m_terminator.m_next : nullptr;
       if (!pObject) {
@@ -646,7 +582,7 @@ template<> __attribute__((noinline)) inline void TSExplicitList<CELLIST, -572662
     }
 }
 
-template<> __attribute__((noinline)) inline void TSGrowableArray<TSExplicitList<CELLIST, -572662307>>::ReallocData(uint32_t nAlloc) {
+template<> void TSGrowableArray<TSExplicitList<CELLIST, -572662307>>::ReallocData(uint32_t nAlloc) {
     TSExplicitList<::CELLIST, -572662307>* pOldData = this->m_data;
     for (uint32_t i = nAlloc; i < this->m_count; i++) {
       pOldData[i].Destructor();
@@ -668,7 +604,7 @@ template<> __attribute__((noinline)) inline void TSGrowableArray<TSExplicitList<
     }
 }
 
-template<> __attribute__((noinline)) inline void TSGrowableArray<TSExplicitList<CELLIST, -572662307>>::SetCount(uint32_t nCount) {
+template<> void TSGrowableArray<TSExplicitList<CELLIST, -572662307>>::SetCount(uint32_t nCount) {
     if (nCount > this->m_count) {
       uint32_t nGranularity;
       if (nCount > this->m_alloc) {
@@ -724,7 +660,7 @@ template<> __attribute__((noinline)) inline void TSGrowableArray<TSExplicitList<
     this->m_count = nCount;
 }
 
-template<> __attribute__((noinline)) inline TSHashTable<CELLIST, HASHKEY_NONE>::TSHashTable() {
+template<> TSHashTable<CELLIST, HASHKEY_NONE>::TSHashTable() {
     this->tFullList.Constructor();
     this->tSlotListArray.Constructor();
     this->nFullnessIndicator = 0;
@@ -745,19 +681,19 @@ struct CelSlotListStorage {
 typedef TSExplicitList<::CELLIST, -572662307> CelSlotList;
 
 // The link's next element, or 0 at the end.
-static D2_FORCEINLINE intptr_t CelSlotLinkNext(TSLink<::CELLIST>* pLink) {
+static inline intptr_t CelSlotLinkNext(TSLink<::CELLIST>* pLink) {
     const intptr_t nNext = pLink->m_next <= 0 ? 0 : pLink->m_next;
     return nNext;
 }
 
 // The list's first node, or 0 when it is empty.
-static D2_FORCEINLINE intptr_t CelSlotListHead(CelSlotList* pList) {
+static inline intptr_t CelSlotListHead(CelSlotList* pList) {
     return CelSlotLinkNext(&pList->m_terminator);
 }
 
 // Links nNode at the tail of pList: takes it out of whatever list holds it, then puts it before the terminator.
-// codegen-chosen: forced inline, GrowListArray expands it at both call sites
-static D2_FORCEINLINE void CelSlotListLinkToTail(CelSlotList* pList, intptr_t nNode) {
+// codegen-chosen: inline, GrowListArray expands it at both call sites
+static inline void CelSlotListLinkToTail(CelSlotList* pList, intptr_t nNode) {
     TSLink<::CELLIST>* pLink = (TSLink<::CELLIST>*)(nNode + pList->m_linkoffset);
     pLink->Unlink();
     TSLink<::CELLIST>* pPrevLink = pList->m_terminator.m_prevlink;

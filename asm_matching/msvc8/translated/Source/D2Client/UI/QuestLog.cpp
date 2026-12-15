@@ -83,6 +83,40 @@ uint16_t gaQuestDescData_SevenTombs[32] = {
     0x0,
     0x0
 }; D2_GLOBAL_GUARD(gaQuestDescData_SevenTombs, "gaQuestDescData_SevenTombs");
+uint16_t gaQuestDescData_Unused_00723aa4[32] = {
+    0x3a1,
+    0xe8d,
+    0xffff,
+    0x3c7,
+    0x1d1,
+    0xe8d,
+    0xe8d,
+    0xe8d,
+    0xe8d,
+    0xe8d,
+    0xe8d,
+    0xe8d,
+    0xe8d,
+    0xe8d,
+    0xe8d,
+    0xe8d,
+    0xe8d,
+    0xe8d,
+    0xe8d,
+    0xe8d,
+    0xe8d,
+    0xe8d,
+    0xe8d,
+    0xe8d,
+    0xe8d,
+    0xe8d,
+    0xe8d,
+    0xe8d,
+    0xe8d,
+    0x0,
+    0x0,
+    0x0
+}; D2_GLOBAL_GUARD(gaQuestDescData_Unused_00723aa4, "gaQuestDescData_Unused_00723aa4");
 uint16_t gaQuestDescData_LamEsensTome[32] = {
     0x3a2,
     0x234,
@@ -1027,8 +1061,9 @@ D2QuestLogStrc gQuestLog = {0}; D2_GLOBAL_GUARD(gQuestLog, "gQuestLog");
 
 namespace D2Client { namespace UI { namespace QuestLog {
 
-// Sets the quest log's active act (its argument arrives in eax). Unreferenced in 1.14d.
-static void SetQuestLogActiveAct(uint32_t nActiveAct) {
+// Sets the quest log's active act. Every store to it goes through here; the
+// out-of-line copy (argument in eax) has no caller in 1.14d.
+static inline void SetQuestLogActiveAct(uint32_t nActiveAct) {
     gQuestLog.nQuestLogActiveAct = nActiveAct;
 }
 
@@ -1062,8 +1097,8 @@ static inline int32_t FindQuestIndexByQuestId(int32_t nQuestId) {
 }
 
 // Populates quest log entry description text based on quest state. Scans gQuestIconsPerActTable to identify act, reads quest completion/reward/step states via GetQuestState, and formats locale strings based on 20+ quest-specific branches. For Den of Evil (quest 0xe82), appends monster count to description using a 10-wchar buffer and sprintf("%d"). Handles special cases: Prison of Ice step 8/9, Arcane Sanctuary completion, Betrayal of Haggorath step 4, and singleplayer vs multiplayer text variants.
-// codegen-chosen: the Den of Evil count read through a forced-inline helper, as the original expands it
-static D2_FORCEINLINE int QUESTLOG_GetDenMonstersLeft(const uint16_t * pTexts) {
+// codegen-chosen: the Den of Evil count read through an inline helper, as the original expands it
+static inline int QUESTLOG_GetDenMonstersLeft(const uint16_t * pTexts) {
     if (pTexts[0] == 0xe82) {
       return gQuestLog.MonstersleftInDenOfEvil;
     }
@@ -1301,14 +1336,12 @@ static void sPopulateQuestEntry(D2QuestLogEntryStrc * pEntry) {
     }
 
     uint16_t nStringId;
+    int bPrintNone = 0;
     if (D2Common::QuestRecord::GetQuestState(pQuestHistory, gaQuestInfoTable[nIndex].nQuestId, QUESTSTATE_JustCompleted)) {
       if (pEntry->eQuestId == QUEST_TheBlackenedTemple && !D2Common::QuestRecord::GetQuestState(pQuestInfo, QUEST_TheBlackenedTemple, QUESTSTATE_Completed) && D2Common::QuestRecord::GetQuestState(pQuestInfo, QUEST_TheBlackenedTemple, QUESTSTATE_Step0x04) == 1) {
         nStringId = 0x3dd;
-        // codegen-chosen: the shared print reached by goto, as the original lays it out
-        goto PrintNoneText;
-      }
-
-      if (!bJustCompleted && !D2Common::QuestRecord::GetQuestState(pQuestInfo, gaQuestInfoTable[nIndex].nQuestId, QUESTSTATE_RewardAwaits)) {
+        bPrintNone = 1;
+      } else if (!bJustCompleted && !D2Common::QuestRecord::GetQuestState(pQuestInfo, gaQuestInfoTable[nIndex].nQuestId, QUESTSTATE_RewardAwaits)) {
         uint16_t nNoneStringId = 0xe92;
         if (geGameType == GAMETYPE_SINGLEPLAYER) {
           nNoneStringId = 0xe91;
@@ -1327,7 +1360,10 @@ static void sPopulateQuestEntry(D2QuestLogEntryStrc * pEntry) {
       if (geGameType == GAMETYPE_SINGLEPLAYER) {
         nStringId = 0xe91;
       }
-PrintNoneText:
+      bPrintNone = 1;
+    }
+
+    if (bPrintNone) {
       D2Lang::Unicode::UNISYS::strncpy(pEntry->wszDescription, D2Lang::StrTable::strtable::GetLocaleString(nStringId), (sizeof(pEntry->wszDescription) / sizeof(pEntry->wszDescription[0])));
       pEntry->wszDescription[299] = L'\0';
       pEntry->wDescStringId = 0xe8d;
@@ -1365,7 +1401,7 @@ static void sSetActiveAct(int32_t nActIndex) {
         }
     }
 
-    gQuestLog.nQuestLogActiveAct = -1;
+    SetQuestLogActiveAct(-1);
     gQuestLog.nQuestLogSelectedIcon = -1;
     for (int i = 0; i < (int)(sizeof(gQuestLog.aQuestLogIconLastTick) / sizeof(gQuestLog.aQuestLogIconLastTick[0])); i++) {
       gQuestLog.aQuestLogIconLastTick[i] = gQuestLog.aQuestLogIconFrame[i] = 0;
@@ -1404,7 +1440,7 @@ void __stdcall SetActiveActFromPlayerRoom() {
     gQuestLog.aQuestLogIconLastTick[4] = 0;
     gQuestLog.aQuestLogIconFrame[5] = 0;
     gQuestLog.aQuestLogIconLastTick[5] = 0;
-    gQuestLog.nQuestLogActiveAct = -1;
+    SetQuestLogActiveAct(-1);
     gQuestLog.nQuestLogSelectedIcon = -1;
 }
 
@@ -2027,7 +2063,7 @@ void __fastcall HandleQuestStatePacket(uint32_t dwUnused, D2SCmdQuestAlertStrc *
           if (gQuestLog.bQuestLogButtonDown == '\0') {
             D2QuestLogInfoStrc* pQuestInfo = &gaQuestInfoTable[nQuestIndex];
             if ((uint32_t)pQuestInfo->nAct == gQuestLog.nQuestLogActiveAct_b) {
-              gQuestLog.nQuestLogActiveAct = (uint32_t)pQuestInfo->nQuestIndexInAct;
+              SetQuestLogActiveAct((uint32_t)pQuestInfo->nQuestIndexInAct);
             }
           }
         }
@@ -2063,7 +2099,7 @@ void __stdcall ResetQuestSelections2() {
 }
 
 // The quest behind a quest-log icon, or QUEST_ActIntroduced for none.
-static eD2Quests GetQuestIdByIcon(int32_t nQuestIconIndex) {
+static inline eD2Quests GetQuestIdByIcon(int32_t nQuestIconIndex) {
     for (uint32_t i = 0; i < _countof(gaQuestInfoTable); ++i) {
       if (gaQuestInfoTable[i].nStringIndex == nQuestIconIndex) {
         return (eD2Quests)gaQuestInfoTable[i].nQuestId;
@@ -2208,7 +2244,7 @@ void __stdcall LoadQuestIconsForAct(int nActIndex, int32_t bResetSelection) {
     int nSlotIndex = 0;
     int nVisibleCount = 0;
     uint32_t nFallbackQuest = -1;
-    gQuestLog.nQuestLogActiveAct = -1;
+    SetQuestLogActiveAct(-1);
     if ((!Fog::D2CheckExpansionGame() || !GAME::Game::CheckExpansion()) && nActIndex == 4) {
       return;
     }
@@ -2223,7 +2259,7 @@ void __stdcall LoadQuestIconsForAct(int nActIndex, int32_t bResetSelection) {
 
     uint32_t nSelectedQuest = gQuestLogSelectedQuestByAct[nActIndex];
     if (nSelectedQuest != -1) {
-      gQuestLog.nQuestLogActiveAct = nSelectedQuest;
+      SetQuestLogActiveAct(nSelectedQuest);
       if (bResetSelection) {
         gQuestLogSelectedQuestByAct[0] = -1;
         gQuestLogSelectedQuestByAct[1] = -1;
@@ -2247,7 +2283,7 @@ void __stdcall LoadQuestIconsForAct(int nActIndex, int32_t bResetSelection) {
         sPopulateQuestEntry(&sQuestEntry);
         if (sQuestEntry.bStepAdvanced || !sQuestEntry.nDisplayState) {
           nSlotIndex = 0x29;
-          gQuestLog.nQuestLogActiveAct = sQuestEntry.nQuestTableIndex;
+          SetQuestLogActiveAct(sQuestEntry.nQuestTableIndex);
         }
         if (sQuestEntry.nDisplayState == 1 || sQuestEntry.nDisplayState == 2 || sQuestEntry.nDisplayState == 3) {
           if (sQuestEntry.nDisplayState != 2 && sQuestEntry.nDisplayState != 1 && nFallbackQuest == -1) {
@@ -2272,7 +2308,7 @@ void __stdcall LoadQuestIconsForAct(int nActIndex, int32_t bResetSelection) {
         nSelectedQuest = nFallbackQuest;
       }
       if (nSelectedQuest != -1) {
-        gQuestLog.nQuestLogActiveAct = nSelectedQuest;
+        SetQuestLogActiveAct(nSelectedQuest);
       }
     }
     if (bResetSelection) {
@@ -2752,39 +2788,33 @@ BOOL __fastcall IsQuestAvailableForInteraction(int32_t nQuestIconIndex) {
       return 0;
     }
 
-    for (uint32_t i = 0; i < _countof(gaQuestInfoTable); ++i) {
-      if (gaQuestInfoTable[i].nStringIndex == nQuestIconIndex) {
-        eD2Quests eQuestId = gaQuestInfoTable[i].nQuestId;
-        if (eQuestId == QUEST_ActIntroduced) {
-          break;
-        }
+    eD2Quests eQuestId = GetQuestIdByIcon(nQuestIconIndex);
+    if (eQuestId == QUEST_ActIntroduced) {
+      return 0;
+    }
 
-        if (!npcmenu::Merc::GetGameQuestRecord() || D2Common::QuestRecord::GetQuestState(npcmenu::Merc::GetGameQuestRecord(), eQuestId, QUESTSTATE_JustCompleted)) {
-          break;
-        }
+    if (!npcmenu::Merc::GetGameQuestRecord() || D2Common::QuestRecord::GetQuestState(npcmenu::Merc::GetGameQuestRecord(), eQuestId, QUESTSTATE_JustCompleted)) {
+      return 0;
+    }
 
-        if (!npcmenu::GetQuestInfo() || D2Common::QuestRecord::GetQuestState(npcmenu::GetQuestInfo(), eQuestId, QUESTSTATE_RewardAwaits) || D2Common::QuestRecord::GetQuestState(npcmenu::GetQuestInfo(), eQuestId, QUESTSTATE_Completed) || D2Common::QuestRecord::GetQuestState(npcmenu::GetQuestInfo(), eQuestId, QUESTSTATE_CannotCompleteQuestInGame)) {
-          break;
-        }
+    if (!npcmenu::GetQuestInfo() || D2Common::QuestRecord::GetQuestState(npcmenu::GetQuestInfo(), eQuestId, QUESTSTATE_RewardAwaits) || D2Common::QuestRecord::GetQuestState(npcmenu::GetQuestInfo(), eQuestId, QUESTSTATE_Completed) || D2Common::QuestRecord::GetQuestState(npcmenu::GetQuestInfo(), eQuestId, QUESTSTATE_CannotCompleteQuestInGame)) {
+      return 0;
+    }
 
-        if (nQuestIconIndex == 1) {
-          D2QuestLogEntryStrc sQuestEntry;
-          for (int k = 0; k < sizeof(sQuestEntry.wszDescription) / sizeof(sQuestEntry.wszDescription[0]); ++k) {
-            sQuestEntry.wszDescription[k] = 0;
-          }
+    if (nQuestIconIndex == 1) {
+      D2QuestLogEntryStrc sQuestEntry;
+      for (int k = 0; k < sizeof(sQuestEntry.wszDescription) / sizeof(sQuestEntry.wszDescription[0]); ++k) {
+        sQuestEntry.wszDescription[k] = 0;
+      }
 
-          sQuestEntry.eQuestId = eQuestId;
-          sPopulateQuestEntry(&sQuestEntry);
-          if (sQuestEntry.bQuestActive >= 5) {
-            break;
-          }
-        }
-
-        return 1;
+      sQuestEntry.eQuestId = eQuestId;
+      sPopulateQuestEntry(&sQuestEntry);
+      if (sQuestEntry.bQuestActive >= 5) {
+        return 0;
       }
     }
 
-    return 0;
+    return 1;
 }
 
 void __stdcall OnMouseUp(D2UIMouseMsgStrc * pMsg) {
@@ -2801,7 +2831,7 @@ void __stdcall OnMouseUp(D2UIMouseMsgStrc * pMsg) {
           bHitIcon = sHitTestQuestIcon(nPanelRelX, nPanelRelY);
           if (bHitIcon == gQuestLog.nQuestLogSelectedIcon) {
             gQuestLog.aQuestLogSelectedQuestByAct[gQuestLog.nQuestLogActiveAct_b] = bHitIcon;
-            gQuestLog.nQuestLogActiveAct = bHitIcon;
+            SetQuestLogActiveAct(bHitIcon);
           }
         } else {
           if (gQuestLog.bQuestLogCloseBtnPressed == '\x01' && nPanelRelX >= 0xe6 && nPanelRelX <= 0x103 && nPanelRelY >= 0x187 && nPanelRelY <= 0x1a7 && gQuestLog.nQuestLogActiveAct != -1) {
@@ -2870,8 +2900,5 @@ void __stdcall QUESTLOG_ClearOpenState1() {
 }
 #endif
 
-static void * keep_004a18e0 = (0 ? (SetQuestLogActiveAct(*(uint32_t *)0), (void *)0) : (void *)0);
-static void * keep_004a1930 = (0 ? (FindQuestIndexByQuestId(*(int32_t *)0), (void *)0) : (void *)0);
-static void * keep_004a3070 = (0 ? (GetQuestIdByIcon(*(int32_t *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Client::UI::QuestLog

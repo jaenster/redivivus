@@ -31,7 +31,7 @@ template<> TSLink<CMDDEF> * TSList<CMDDEF, TSGetLink<CMDDEF>>::Link(CMDDEF * ptr
     return (TSLink<CMDDEF>*)ptr;
 }
 
-template<> __attribute__((noinline)) inline void TSList<CMDDEF, TSGetLink<CMDDEF>>::LinkNode(CMDDEF * ptr, uint32_t nLinkType, CMDDEF * pExisting) {
+template<> void TSList<CMDDEF, TSGetLink<CMDDEF>>::LinkNode(CMDDEF * ptr, uint32_t nLinkType, CMDDEF * pExisting) {
     CMDDEF* pPrevLink = ptr;
     if (!ptr) {
       pPrevLink = (CMDDEF*)&this->m_terminator;
@@ -103,27 +103,6 @@ template<> CMDDEF * TSList<CMDDEF, TSGetLink<CMDDEF>>::RawNext(CMDDEF * ptr) {
     }
 
     return (CMDDEF*)this->m_terminator.m_next;
-}
-
-template<> __attribute__((noinline)) inline void TSList<CMDDEF, TSGetLink<CMDDEF>>::UnlinkAll() {
-    TSLink<CMDDEF>** piPrevLink;
-    TSLink<CMDDEF>* piNode;
-    while (true) {
-      TSLink<CMDDEF>* pListHead;
-      piNode = (intptr_t)(TSLink<CMDDEF>*)this->m_terminator.m_next > 0 ? (TSLink<CMDDEF>*)this->m_terminator.m_next : 0;
-      if (!piNode) {
-        break;
-      }
-
-      pListHead = piNode->m_prevlink;
-      if (pListHead) {
-        piPrevLink = (TSLink<CMDDEF>**)D2_StormNextLink(piNode, -1);
-        *piPrevLink = pListHead;
-        piNode->m_prevlink->m_next = piNode->m_next;
-        piNode->m_prevlink = 0;
-        piNode->m_next = 0;
-      }
-    }
 }
 
 template void TSList<CMDDEF, TSGetLink<CMDDEF>>::Destructor();

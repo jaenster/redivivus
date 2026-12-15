@@ -6,6 +6,7 @@
 #include "Source/Bnclient/BnSend.h"
 #include "Source/Bnclient/Cache.h"
 #include "Source/Bnclient/Debug.h"
+#include "Source/D2Client/BNGatewayAccess.h"
 #include "Source/D2Hell/D2Hell.h"
 #include "Source/Fog/Fog.h"
 #include "Source/Bnclient/Bnclient.globals.h"
@@ -507,7 +508,7 @@ int __fastcall ProcessPrepatchList(int * pResultOut) {
     }
 
     *pRun = '\0';
-    BNGatewayAccess::SaveAndUnload(&BnSend::ActualRealmInfo);
+    BnSend::ActualRealmInfo.SaveAndUnload();
     if (!sLaunchVerifiedExecutables(szRunList, szModulePath)) {
       *pResultOut = -1;
       return 0;
@@ -688,7 +689,7 @@ int __fastcall ApplyPrepatch(BOOL * pbPatcherLaunched) {
       }
 
       *pExecEnd = '\0';
-      BNGatewayAccess::SaveAndUnload(&BnSend::ActualRealmInfo);
+      BnSend::ActualRealmInfo.SaveAndUnload();
       nResult = 2;
       if (aszExecutables[0] != '\0') {
         MACCURSOR_CallGuardProc(true);
@@ -1128,9 +1129,9 @@ void __fastcall ProcessFile(int32_t nOpcode, uint32_t nDownloadFlags, uint32_t e
         uint32_t nLength = Storm::Source::SSTR::SStrLen((char*)nSize);
         char* szIniText = (char*)Storm::Source::SMem::SMemAlloc(nLength + 1, ".\\BnDownload.cpp", 0x23f, 0);
         Storm::Source::SSTR::SStrCopy(szIniText, (char*)nSize, nLength + 1);
-        BNGatewayAccess::UpdateGatewaysFromIni(&BnSend::ActualRealmInfo, szIniText);
+        BnSend::ActualRealmInfo.UpdateGatewaysFromIni(szIniText);
         Storm::Source::SMem::SMemFree(szIniText, ".\\BnDownload.cpp", 0x245, 0);
-        BNGatewayAccess::SaveAndUnload(&BnSend::ActualRealmInfo);
+        BnSend::ActualRealmInfo.SaveAndUnload();
         break;
       }
     }

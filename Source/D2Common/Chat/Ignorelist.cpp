@@ -28,31 +28,10 @@ struct IgnoreSlotListStorage {
     TSLink<T> m_terminator;
 };
 
-// The link's next element, or 0 at the end.
-template<class T>
-static D2_FORCEINLINE intptr_t IgnoreSlotLinkNext(TSLink<T>* pLink) {
-    const intptr_t nNext = pLink->m_next <= 0 ? 0 : pLink->m_next;
-    return nNext;
-}
-
-// The list's first node, or 0 when it is empty.
-template<class T>
-static D2_FORCEINLINE intptr_t IgnoreSlotListHead(TSExplicitList<T, -572662307>* pList) {
-    return IgnoreSlotLinkNext(&pList->m_terminator);
-}
-
-// The link after nNode's in pList (the terminator's when nNode is 0).
-// codegen-chosen: forced inline with the null test written out, Ptr steps through it
-template<class T>
-static D2_FORCEINLINE intptr_t IgnoreSlotListRawNext(TSExplicitList<T, -572662307>* pList, intptr_t nNode) {
-    TSLink<T>* pLink = nNode ? (TSLink<T>*)(nNode + pList->m_linkoffset) : &pList->m_terminator;
-    return pLink->m_next;
-}
-
 // Links nNode at the tail of pList: takes it out of whatever list holds it, then puts it before the terminator.
 // codegen-chosen: forced inline, GrowListArray expands it at both call sites
 template<class T>
-static D2_FORCEINLINE void IgnoreSlotListLinkToTail(TSExplicitList<T, -572662307>* pList, intptr_t nNode) {
+static inline void IgnoreSlotListLinkToTail(TSExplicitList<T, -572662307>* pList, intptr_t nNode) {
     TSLink<T>* pLink = (TSLink<T>*)(nNode + pList->m_linkoffset);
     pLink->Unlink();
     TSLink<T>* pPrevLink = pList->m_terminator.m_prevlink;
@@ -180,7 +159,7 @@ template void TSExplicitList<StringEntryNode, -572662307>::Destructor();
 template TSExplicitList<::MappingEntryNode, -572662307>* TSExplicitList<MappingEntryNode, -572662307>::Constructor();
 
 // 1.14d mac: 00199f2a TSHashTable<MappingEntryNode, HASHKEY_STRI>::InternalClear
-template<> __attribute__((noinline)) inline void TSHashTable<MappingEntryNode, HASHKEY_STRI>::InternalClear(int32_t bUnlinkOnly) {
+template<> void TSHashTable<MappingEntryNode, HASHKEY_STRI>::InternalClear(int32_t bUnlinkOnly) {
     this->nFullnessIndicator = 0;
     this->tFullList.UnlinkAll();
     for (uint32_t i = 0; i < this->tSlotListArray.m_count; i++) {
@@ -288,14 +267,14 @@ static inline char * IGNORELIST_LinkNext(TSLink<::StringEntryNode> * pLink) {
 }
 
 // The node after pNode in a list whose links sit nLinkOffset bytes into each node.
-static D2_FORCEINLINE char * IGNORELIST_NextNode(char * pNode, int nLinkOffset) {
+static inline char * IGNORELIST_NextNode(char * pNode, int nLinkOffset) {
     pNode += nLinkOffset;
     TSLink<::StringEntryNode>* pLink = (TSLink<::StringEntryNode>*)pNode;
     return IGNORELIST_LinkNext(pLink);
 }
 
 // The first node of a list, read through its terminator link.
-static D2_FORCEINLINE char * IGNORELIST_Head(TSLink<::StringEntryNode> * pTerminator) {
+static inline char * IGNORELIST_Head(TSLink<::StringEntryNode> * pTerminator) {
     char* pHead = IGNORELIST_LinkNext(pTerminator);
     return pHead;
 }
@@ -329,26 +308,7 @@ template<> void TSHashTable<MappingEntryNode, HASHKEY_STRI>::Clear() {
 
 template void TSExplicitList<MappingEntryNode, -572662307>::Destructor();
 
-template<> ::MappingEntryNode * TSHashTable<MappingEntryNode, HASHKEY_STRI>::Ptr(uint32_t dwHashVal, ::HASHKEY_STRI * pKey) {
-    int32_t nCmpResult;
-    // codegen-chosen: the head read through the terminator's address, the next element through the slot list's link
-    ::MappingEntryNode* pEntry = (::MappingEntryNode*)IgnoreSlotListHead(&this->tSlotListArray.m_data[dwHashVal & this->nSlotMask]);
-    while (true) {
-      if ((intptr_t)pEntry <= 0) {
-        return nullptr;
-      }
-      if (pEntry->m_hashval == dwHashVal) {
-        nCmpResult = Storm::Source::SSTR::SStrCmpI(pEntry->m_key.szString, pKey->szString, 0x7fffffff);
-        if (!nCmpResult) {
-          break;
-        }
-      }
-
-      pEntry = (::MappingEntryNode*)IgnoreSlotListRawNext(&this->tSlotListArray.m_data[dwHashVal & this->nSlotMask], (intptr_t)pEntry);
-    }
-
-    return pEntry;
-}
+template ::MappingEntryNode * TSHashTable<MappingEntryNode, HASHKEY_STRI>::Ptr(uint32_t dwHashVal, ::HASHKEY_STRI * pKey);
 
 template TSExplicitList<::StringEntryNode, -572662307>* TSExplicitList<StringEntryNode, -572662307>::Constructor();
 
@@ -402,7 +362,7 @@ template<> void TSExplicitList<MappingEntryNode, -572662307>::Constructor3() {
     this->m_terminator.m_next = ~(uintptr_t)pTerminator;
 }
 
-template<> __attribute__((noinline)) inline void TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>>::ReallocData(uint32_t nAlloc) {
+template<> void TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>>::ReallocData(uint32_t nAlloc) {
     TSExplicitList<::StringEntryNode, -572662307>* pOldData = this->m_data;
     for (uint32_t i = nAlloc; i < this->m_count; i++) {
       pOldData[i].Destructor();
@@ -438,28 +398,9 @@ template<> ::MappingEntryNode * TSHashTable<MappingEntryNode, HASHKEY_STRI>::Ptr
     return this->Ptr(Storm::Source::SSTR::SStrHash(szKey, 0, 0), &key);
 }
 
-template<> ::StringEntryNode * TSHashTable<StringEntryNode, HASHKEY_STRI>::Ptr(uint32_t dwHashVal, ::HASHKEY_STRI * pKey) {
-    int32_t nCmpResult;
-    // codegen-chosen: the head read through the terminator's address, the next element through the slot list's link
-    ::StringEntryNode* pEntry = (::StringEntryNode*)IgnoreSlotListHead(&this->tSlotListArray.m_data[dwHashVal & this->nSlotMask]);
-    while (true) {
-      if ((intptr_t)pEntry <= 0) {
-        return nullptr;
-      }
-      if (pEntry->m_hashval == dwHashVal) {
-        nCmpResult = Storm::Source::SSTR::SStrCmpI(pEntry->m_key.szString, pKey->szString, 0x7fffffff);
-        if (!nCmpResult) {
-          break;
-        }
-      }
+template ::StringEntryNode * TSHashTable<StringEntryNode, HASHKEY_STRI>::Ptr(uint32_t dwHashVal, ::HASHKEY_STRI * pKey);
 
-      pEntry = (::StringEntryNode*)IgnoreSlotListRawNext(&this->tSlotListArray.m_data[dwHashVal & this->nSlotMask], (intptr_t)pEntry);
-    }
-
-    return pEntry;
-}
-
-template<> __attribute__((noinline)) inline void TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>>::Destructor() {
+template<> void TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>>::Destructor() {
     TSExplicitList<::StringEntryNode, -572662307>* pBucket;
     TSLink<::StringEntryNode>* nHead;
     uint32_t nBucketIdx = 0;
@@ -522,7 +463,7 @@ template<> void TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>>::Re
     this->ReallocData(nCount);
 }
 
-template<> __attribute__((noinline)) inline void TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>>::ReallocData(uint32_t nAlloc) {
+template<> void TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>>::ReallocData(uint32_t nAlloc) {
     TSExplicitList<::MappingEntryNode, -572662307>* pOldData = this->m_data;
     for (uint32_t i = nAlloc; i < this->m_count; i++) {
       pOldData[i].Destructor();
@@ -570,7 +511,7 @@ void __thiscall DestructorThunk(TSGrowableArray<TSExplicitList<StringEntryNode, 
 
 template TSGrowableArray<TSExplicitList<::StringEntryNode, -572662307>>* TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>>::Constructor();
 
-template<> __attribute__((noinline)) inline void TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>>::Destructor() {
+template<> void TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>>::Destructor() {
     TSExplicitList<::MappingEntryNode, -572662307>* pBucket;
     TSLink<::MappingEntryNode>* nHead;
     uint32_t nBucketIdx = 0;
@@ -598,7 +539,7 @@ template<> __attribute__((noinline)) inline void TSGrowableArray<TSExplicitList<
     Storm::Source::SMem::SMemFree(this->m_data, D2Common::Chat::Ignorelist::gszTypeNameExplicitListMappingEntryNode, -2, 0);
 }
 
-template<> __attribute__((noinline)) inline void TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>>::SetCount(uint32_t nCount) {
+template<> void TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>>::SetCount(uint32_t nCount) {
     if (nCount > this->m_count) {
       uint32_t nGranularity;
       if (nCount > this->m_alloc) {
@@ -896,7 +837,7 @@ void __thiscall SetCount2(TSGrowableArray<TSExplicitList<StringEntryNode, -57266
 
 template TSGrowableArray<TSExplicitList<::MappingEntryNode, -572662307>>* TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>>::Constructor();
 
-template<> __attribute__((noinline)) inline void TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>>::SetCount(uint32_t nCount) {
+template<> void TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>>::SetCount(uint32_t nCount) {
     if (nCount > this->m_count) {
       uint32_t nGranularity;
       if (nCount > this->m_alloc) {
@@ -953,7 +894,7 @@ template<> __attribute__((noinline)) inline void TSGrowableArray<TSExplicitList<
 }
 
 // [override: patch]
-template<> __attribute__((noinline)) inline void TSHashTable<StringEntryNode, HASHKEY_STRI>::GrowListArray() {
+template<> void TSHashTable<StringEntryNode, HASHKEY_STRI>::GrowListArray() {
     uint32_t nOldCount = this->nSlotMask + 1;
     uint32_t nNewCount = 2 * nOldCount;
     // codegen-chosen: the temporary list built in raw storage and destroyed explicitly
@@ -969,7 +910,7 @@ template<> __attribute__((noinline)) inline void TSHashTable<StringEntryNode, HA
       // codegen-chosen: the slot's address taken into a local before its head is read
       for (;;) {
         TSExplicitList<::StringEntryNode, -572662307>* pSlot = &this->tSlotListArray.m_data[i];
-        nNode = IgnoreSlotListHead(pSlot);
+        nNode = (intptr_t)pSlot->Head();
         if (!nNode) {
           break;
         }
@@ -984,7 +925,7 @@ template<> __attribute__((noinline)) inline void TSHashTable<StringEntryNode, HA
     this->nSlotMask = nNewCount - 1;
 
     intptr_t nNode;
-    while ((nNode = IgnoreSlotListHead(pTempList)) != 0) {
+    while ((nNode = (intptr_t)pTempList->Head()) != 0) {
       IgnoreSlotListLinkToTail(&this->tSlotListArray.m_data[*(uint32_t*)nNode & this->nSlotMask], nNode);
     }
 
@@ -1141,13 +1082,13 @@ void __thiscall SetCount2(TSGrowableArray<TSExplicitList<MappingEntryNode, -5726
 }
 
 // The first element a list link points at, or 0 when it points at the terminator.
-template<class T> static D2_FORCEINLINE intptr_t IGNORELIST_FirstEntry(TSLink<T>* pLink) {
+template<class T> static inline intptr_t IGNORELIST_FirstEntry(TSLink<T>* pLink) {
     char* const pFirst = pLink->m_next <= 0 ? nullptr : (char*)pLink->m_next;
     return (intptr_t)pFirst;
 }
 
 // Check load factor and rehash the string entry hash table if chain length exceeds threshold
-template<> __attribute__((noinline)) inline int32_t TSHashTable<StringEntryNode, HASHKEY_STRI>::MonitorFullness(uint32_t nSlot) {
+template<> int32_t TSHashTable<StringEntryNode, HASHKEY_STRI>::MonitorFullness(uint32_t nSlot) {
     if (this->nSlotMask >= 0x3ff) {
       return 0;
     }
@@ -1176,7 +1117,7 @@ template<> __attribute__((noinline)) inline int32_t TSHashTable<StringEntryNode,
 }
 
 // [override: patch]
-template<> __attribute__((noinline)) inline void TSHashTable<MappingEntryNode, HASHKEY_STRI>::GrowListArray() {
+template<> void TSHashTable<MappingEntryNode, HASHKEY_STRI>::GrowListArray() {
     uint32_t nOldCount = this->nSlotMask + 1;
     uint32_t nNewCount = 2 * nOldCount;
     // codegen-chosen: the temporary list built in raw storage and destroyed explicitly
@@ -1192,7 +1133,7 @@ template<> __attribute__((noinline)) inline void TSHashTable<MappingEntryNode, H
       // codegen-chosen: the slot's address taken into a local before its head is read
       for (;;) {
         TSExplicitList<::MappingEntryNode, -572662307>* pSlot = &this->tSlotListArray.m_data[i];
-        nNode = IgnoreSlotListHead(pSlot);
+        nNode = (intptr_t)pSlot->Head();
         if (!nNode) {
           break;
         }
@@ -1207,7 +1148,7 @@ template<> __attribute__((noinline)) inline void TSHashTable<MappingEntryNode, H
     this->nSlotMask = nNewCount - 1;
 
     intptr_t nNode;
-    while ((nNode = IgnoreSlotListHead(pTempList)) != 0) {
+    while ((nNode = (intptr_t)pTempList->Head()) != 0) {
       IgnoreSlotListLinkToTail(&this->tSlotListArray.m_data[*(uint32_t*)nNode & this->nSlotMask], nNode);
     }
 
@@ -1282,7 +1223,7 @@ template<> ::StringEntryNode * TSHashTable<StringEntryNode, HASHKEY_STRI>::New(u
 }
 
 // Check load factor and rehash the mapping entry hash table if chain length exceeds threshold
-template<> __attribute__((noinline)) inline int32_t TSHashTable<MappingEntryNode, HASHKEY_STRI>::MonitorFullness(uint32_t nSlot) {
+template<> int32_t TSHashTable<MappingEntryNode, HASHKEY_STRI>::MonitorFullness(uint32_t nSlot) {
     if (this->nSlotMask >= 0x3ff) {
       return 0;
     }

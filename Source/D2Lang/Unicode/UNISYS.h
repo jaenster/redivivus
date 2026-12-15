@@ -32,7 +32,7 @@ struct D2UnicodeKamapEntryStrc {
 namespace D2Lang::Unicode::UNISYS {
 
 // Function declarations
-__attribute__((noinline)) inline void __fastcall StringZeroOneWCHAR(void * pBuffer);
+inline void __fastcall StringZeroOneWCHAR(void * pBuffer);
 int32_t __fastcall StringCompareWideStrings(uint16_t * wszText1, uint16_t * wszText2);
 int32_t __fastcall CompareWideStringsN(uint16_t * wszFirst, uint16_t * wszSecond, int32_t nMaxChars);
 int32_t __fastcall CompareWideStringsNoCase(uint16_t * pwszText1, uint16_t * pwszText2);

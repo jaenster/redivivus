@@ -4,6 +4,40 @@
   "file": "Source/D2CMP/Src/Raw.cpp",
   "functions": [
     {
+      "name": "ApplyColorKeyToAllPixels",
+      "address": "0060d110",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0060d110"
+        }
+      ],
+      "namespace": "D2CMP::SRC::CelCmp",
+      "calledFunctions": [
+        "ApplyColorKeyToAllPixels"
+      ],
+      "usedTypes": [
+        "pfnTilecmpPixelCallback",
+        "uint32_t",
+        "uint8_t"
+      ],
+      "dh": "d5c4645f",
+      "paramStorage": [
+        [
+          "pFrameData",
+          "ECX:4"
+        ],
+        [
+          "pfnPixelCallback",
+          "EDX:4"
+        ],
+        [
+          "dwColorKey",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
       "name": "CreateCelFrames",
       "address": "0060d190",
       "lines": [

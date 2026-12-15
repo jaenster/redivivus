@@ -3,11 +3,9 @@
 
 #include "3rdparty/crashy/src/win/WinUtils.h"
 
-namespace Fog::_3rdparty::crashy::internal {
+namespace crashy::internal {
 
-static size_t strlcpy(char * szDest, char * szSrc, int32_t nDestSize);
-
-static bool __stdcall FileDirname(char * szDest, uint32_t nDestSize, char * szSrcPath) {
+bool __stdcall FileDirname(char * szDest, uint32_t nDestSize, char * szSrcPath) {
     char* pLastSep = 0;
     char* pSep = strrchr(szSrcPath, 0x2f);
     if (pSep > pLastSep) {
@@ -26,9 +24,7 @@ static bool __stdcall FileDirname(char * szDest, uint32_t nDestSize, char * szSr
     if (!pLastSep) {
       *szDest = '\0';
     } else {
-      size_t sVar1;
-      sVar1 = strlcpy(szDest, szSrcPath, nDestSize);
-      if (sVar1 >= nDestSize) {
+      if (strlcpy(szDest, szSrcPath, nDestSize) >= nDestSize) {
         return false;
       }
     }
@@ -36,7 +32,7 @@ static bool __stdcall FileDirname(char * szDest, uint32_t nDestSize, char * szSr
     return true;
 }
 
-// The name after the last separator, copied with strlcpy expanded in place (00404010 has no call to 00404110).
+// Copy the name after the last separator.
 bool __stdcall FileBasename(char * szDest, char * szSrcPath, uint32_t nDestSize) {
     char* pLastSep = 0;
     char* pSep = strrchr(szSrcPath, '/');
@@ -57,80 +53,32 @@ bool __stdcall FileBasename(char * szDest, char * szSrcPath, uint32_t nDestSize)
       szSrcPath = pLastSep + 1;
     }
 
-    char* pDestCur = szDest;
-    char* pSrcCur = szSrcPath;
-    uint32_t nRemaining = nDestSize;
-    if (nRemaining != 0) {
-      while (--nRemaining != 0) {
-        if ((*pDestCur++ = *pSrcCur++) == '\0') {
-          break;
-        }
-      }
-    }
-    if (nRemaining == 0) {
-      if (nDestSize != 0) {
-        *pDestCur = '\0';
-      }
-      while (*pSrcCur++) {
-      }
-    }
-    if ((uint32_t)(pSrcCur - szSrcPath - 1) >= nDestSize) {
+    if (strlcpy(szDest, szSrcPath, nDestSize) >= nDestSize) {
       return false;
     }
-
     return true;
 }
 
-// Ends szPath with a separator and puts the BlizzardError folder name in it.
-bool PathAppend(char * szPath) {
+// 004040b0 checks for a trailing separator but passes the start of the buffer
+// to strlcpy. The caller supplies the buffer size and "BlizzardError".
+bool PathAppend(char * szPath, size_t nDestSize, const char * szComponent) {
     char* pEnd = szPath + strlen(szPath);
-    if (pEnd == szPath + 0x400) {
+    if (pEnd == szPath + nDestSize) {
       return false;
     }
     if (pEnd != szPath && pEnd[-1] != '/' && pEnd[-1] != '\\') {
       *pEnd = '\\';
     }
 
-    return strlcpy(szPath, "BlizzardError", 0x400) < 0x400;
+    return strlcpy(szPath, szComponent, nDestSize) < nDestSize;
 }
 
-} // namespace Fog::_3rdparty::crashy::internal
+} // namespace crashy::internal
 
-#if defined(_WIN32)
-namespace Fog::File {
+// 00404100 is not a crashy function: it is the copy of <wchar.h>'s inline C++ overload
+// wcsrchr(wchar_t *, wchar_t) that the code generator keeps. MakeDirRecursive expands it.
 
-static LPWSTR Unknown1(LPWSTR szString, uint16_t wChar) {
-    LPWSTR pszLastChar = wcsrchr(szString, wChar);
-    return pszLastChar;
-}
-
-} // namespace Fog::File
-
-#endif
-
-namespace Fog::_3rdparty::crashy::internal {
-
-static size_t strlcpy(char * szDest, char * szSrc, int32_t nDestSize) {
-    char* pSrcScan = szSrc;
-    if (nDestSize != 0) {
-      uint32_t nRemaining = static_cast<uint32_t>(nDestSize) - 1;
-      for (; nRemaining != 0; --nRemaining) {
-        const char cByte = *pSrcScan;
-        *szDest++ = cByte;
-        ++pSrcScan;
-        if (cByte == '\0') {
-          break;
-        }
-      }
-      if (nRemaining != 0) {
-        return pSrcScan - szSrc - 1;
-      }
-      *szDest = '\0';
-    }
-    while (*pSrcScan++ != '\0') {
-    }
-    return pSrcScan - szSrc - 1;
-}
+namespace crashy::internal {
 
 // OpenBSD strlcat: appends szSrc to szDest within nDestSize bytes; returns the length it tried to make.
 size_t __stdcall strlcat(char * szDest, int32_t nDestSize, char * szSrc) {
@@ -158,19 +106,4 @@ size_t __stdcall strlcat(char * szDest, int32_t nDestSize, char * szSrc) {
     return nDestLen + (pSrcCur - szSrc);
 }
 
-} // namespace Fog::_3rdparty::crashy::internal
-
-namespace Fog::_3rdparty::crashy {
-
-static void * keep_00403fa0 = (0 ? (internal::FileDirname(*(char * *)0, *(uint32_t *)0, *(char * *)0), (void *)0) : (void *)0);
-
-} // namespace Fog::_3rdparty::crashy
-
-#if defined(_WIN32)
-namespace Fog::File {
-
-static void * keep_00404100 = (0 ? (Unknown1(*(LPWSTR *)0, *(uint16_t *)0), (void *)0) : (void *)0);
-
-} // namespace Fog::File
-
-#endif
+} // namespace crashy::internal

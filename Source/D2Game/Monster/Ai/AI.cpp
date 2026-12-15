@@ -236,16 +236,17 @@ typedef int (__fastcall *UNITFINDTEST)(D2UnitStrc * pUnit, D2UnitFindArgStrc * p
 #endif
 
 #include "Source/D2Game/Monster/Ai/AI.inline.h"
+#include "Source/D2Headers/D2Abs.h"
 #include "Source/D2Headers/D2UnitAccess.h"
 
 namespace D2Game::Monster::AI {
 
-using ::D2Common::Units::GetClassIdInline;
+using ::D2Common::Units::GetClassId;
 using ::D2Common::Units::GetGUIDInline;
-using ::D2Common::Units::GetTypeInline;
-using ::D2Common::Units::GetXPosFromDynamicPathUnitInline;
-using ::D2Common::Units::GetYPosFromDynamicPathUnitInline;
-using ::D2Common::Units::GetAnimModeInline;
+using ::D2Common::Units::GetType;
+using ::D2Common::Units::GetXPosFromDynamicPathUnit;
+using ::D2Common::Units::GetYPosFromDynamicPathUnit;
+using ::D2Common::Units::GetAnimMode;
 
 static inline void MONSTERAI_DieInline(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     if (pUnit) {
@@ -1013,11 +1014,11 @@ void __fastcall ThinkGoatman(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamS
 // Unit-iteration callback used to locate a dead Fallen corpse eligible for revival by a Fallen Shaman. Accepts pCandidate if: it is a different monster unit; its base MonStats ID is 0x13 (Fallen) or 0x3A (Carver); alignment is neutral (0) and the corpse-dead flag (eUnitFlags bit 1) is set; has no passive or light state active; is in death animation mode (Kick); and is within the search radius stored in pOutResult[3]. On match, stores candidate in pOutResult[0], distance in pOutResult[2], and increments count at pOutResult[1].
 // 1.14d mac: 0028ef46
 D2UnitStrc * __fastcall FindFallenForRevival(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pCandidate, D2AiCorpseScanStrc * pScan) {
-    if (pUnit != pCandidate && GetTypeInline(pCandidate) == UNIT_MONSTER) {
-      int32_t nBaseId = D2Common::DATATBLS::MonsterTbls::MonStatsGetBaseId(pCandidate);
-      if (nBaseId >= 0 && nBaseId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize && (nBaseId == 0x13 || nBaseId == 0x3a)
-        && !D2Common::Stats::StatsEx::StatsGetAlignment(pCandidate) && FlagBit_D2UnitStrc_eUnitFlags_1(pCandidate)
-        && !D2Common::DATATBLS::ItemStats::StatesHasUdeadFlagState(pCandidate) && GetAnimModeInline(pCandidate) == Kick
+    if (pUnit != pCandidate && GetType(pCandidate) == UNIT_MONSTER) {
+      int32_t nBaseId = D2Common::DATATBLS::MonsterTbls::CheckClassId(D2Common::DATATBLS::MonsterTbls::MonStatsGetBaseId(pCandidate));
+      if ((nBaseId == 0x13 || nBaseId == 0x3a)
+        && !D2Common::Stats::StatsEx::StatsGetAlignment(pCandidate) && D2Common::Units::CheckFlags(pCandidate, UNITFLAG_TARGETABLE)
+        && !D2Common::DATATBLS::ItemStats::StatesHasUdeadFlagState(pCandidate) && GetAnimMode(pCandidate) == Kick
         && !D2Common::DATATBLS::ItemStats::StatesHasHideFlagState(pCandidate)) {
         int32_t nDistToUnit = GetDistanceBetween(pUnit, pCandidate);
         if (nDistToUnit <= pScan->nMaxScanRadius && !Monsters::CheckMonsterType(pCandidate, 0xc)) {
@@ -1676,7 +1677,7 @@ D2UnitStrc * __fastcall FindMonsterToResurrect(::SGAMEDATA * dwUnused, D2UnitStr
     }
 
     int32_t nDistance = D2Common::Stats::StatsEx::StatsGetAlignment(pCandidate);
-    if (!(nDistance != 2 && FlagBit_D2UnitStrc_eUnitFlags_1(pCandidate))) {
+    if (!(nDistance != 2 && D2Common::Units::CheckFlags(pCandidate, UNITFLAG_TARGETABLE))) {
       return 0;
     }
 
@@ -1751,7 +1752,7 @@ void __fastcall ThinkGreaterMummy(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiP
     sScan.nMaxScanRadius = nScanRadius * nScanRadius;
     sScan.bUndeadOnly = 0;
     sScan.bAllowType8 = 0;
-    if (D2Common::Units::GetClassIdInline(pUnit) == D2Common::DATATBLS::MonsterTbls::ValidateClassIdInline(MonsterUnitRadament)) {
+    if (D2Common::Units::GetClassId(pUnit) == D2Common::DATATBLS::MonsterTbls::CheckClassId(MonsterUnitRadament)) {
       Quests::QUESTS::A2Q2::AICallbackGreaterMummy(pGame, pUnit);
       sScan.nMaxScanRadius = (pMonStats->aip[4][pGame->nDifficulty] + 10) * (pMonStats->aip[4][pGame->nDifficulty] + 10);
       sScan.bUndeadOnly = 1;
@@ -2180,7 +2181,7 @@ void __fastcall ThinkMosquito(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParam
 
 // 1.14d mac: 00291de9
 uint32_t __fastcall IsSpecificMonsterAlive(D2UnitStrc * pUnit, D2UnitFindArgStrc * pUnitFindArg) {
-    if (GetTypeInline(pUnit) != UNIT_MONSTER) {
+    if (GetType(pUnit) != UNIT_MONSTER) {
       return 0;
     }
 
@@ -2238,8 +2239,8 @@ void __fastcall ThinkWillOWisp(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiPara
 
     if (pAiGeneral->nArgs[0] == 4) {
       D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
-      int32_t nX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
-      int32_t nY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
+      int32_t nX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+      int32_t nY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
 
       D2UnitFindArgStrc sUnitFindArg;
       memset(&sUnitFindArg, 0, sizeof(sUnitFindArg));
@@ -2329,7 +2330,7 @@ void __fastcall ThinkWillOWisp(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiPara
       PlanNextAiMove(pGame, pUnit, 337 - pGame->dwGameFrame % 337);
       if (pTarget && UnitGetType(pTarget) == UNIT_PLAYER && !UnitIsDead(pTarget)) {
         int32_t nExpireFrame = pGame->dwGameFrame + 1728000;
-        D2StatListExStrc* pStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, nExpireFrame, GetTypeInline(pTarget), GetGUIDInline(pTarget));
+        D2StatListExStrc* pStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, nExpireFrame, GetType(pTarget), GetGUIDInline(pTarget));
         if (pStatList) {
           D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatList, UNITSTAT_item_magicbonus, 50 * (pGame->nDifficulty + 1), 0);
           D2Common::Stats::StatsEx::SetStatListTimeout(pStatList, nExpireFrame);
@@ -4000,7 +4001,7 @@ D2UnitStrc * __fastcall CollectMephistoTargetInfo(::SGAMEDATA * pGame, D2UnitStr
     if (pUnit != pTarget) {
       BOOL bIsDead;
       bIsDead = UnitIsDead(pTarget);
-      if (!bIsDead && pTarget && FlagBit_D2UnitStrc_eUnitFlags_2(pTarget)) {
+      if (!bIsDead && pTarget && D2Common::Units::CheckFlags(pTarget, UNITFLAG_CANBEATTACKED)) {
         bCanAttack = UNIT::SUnit::CheckIfCanAttackTarget(pGame, pUnit, pTarget);
         if (bCanAttack) {
           nDistance = GetDistanceBetween(pUnit, pTarget);
@@ -4262,8 +4263,8 @@ D2UnitStrc * __fastcall BaalFindRandomTargetPlayer(::SGAMEDATA * pGame, D2UnitSt
     D2UnitStrc* pFoundPlayer = nullptr;
     D2UnitNodeStrc** ppPlayerUnitNodes = pGame->pUnitNodes;
     D2UnitNodeStrc* pCurUnitNode = *ppPlayerUnitNodes;
-    const int32_t nSelfX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
-    const int32_t nSelfY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
+    const int32_t nSelfX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+    const int32_t nSelfY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
     const eD2LevelId eSelfLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(D2Common::Units::UnitGetRoom(pUnit));
     for (int32_t nPlayerIdx = 0; nPlayerIdx < 8; ++nPlayerIdx) {
       if (pCurUnitNode) {
@@ -4345,7 +4346,7 @@ void __fastcall ThinkFrogDemon(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiPara
         goto emerge_from_state0;
       }
 
-      if (!D2Common::Collision::CheckCollisionBlockPlayerMissile(D2Common::Units::UnitGetRoom(pUnit), D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit), D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit), PLAYER_COLLISION_WW)) {
+      if (!D2Common::Collision::CheckCollisionBlockPlayerMissile(D2Common::Units::UnitGetRoom(pUnit), D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit), PLAYER_COLLISION_WW)) {
         pAiGeneral->nArgs[2] = 2;
       }
 
@@ -4444,8 +4445,8 @@ void __fastcall ThinkSummoner(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParam
     }
 
     BOOL bUseColdSkill = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, UNITSTAT_fireresist, 0) >= D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, UNITSTAT_coldresist, 0);
-    int32_t nTargetX = GetXPosFromDynamicPathUnitInline(pTarget);
-    int32_t nTargetY = GetYPosFromDynamicPathUnitInline(pTarget);
+    int32_t nTargetX = GetXPosFromDynamicPathUnit(pTarget);
+    int32_t nTargetY = GetYPosFromDynamicPathUnit(pTarget);
     if ((int32_t)(D2_SeedRoll(pSeed) % 100) < pMonStats->aip[0][pGame->nDifficulty]) {
       if (pMonStats->aSkill[4] >= 0 && (int32_t)(D2_SeedRoll(pSeed) % 100) < pMonStats->aip[1][pGame->nDifficulty]) {
         UnitCastSkill(pGame, pUnit, pMonStats->aSkMode[4], pMonStats->aSkill[4], pTarget, nTargetX, nTargetY);
@@ -4506,8 +4507,8 @@ void __fastcall ThinkIzual(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStr
     D2UnitStrc* pAttacker = pAiParam->pTarget;
     D2AiGeneralStrc* pAiGeneral = pAiParam->pMonsterAiGeneral;
     D2SeedStrc* pSeed = &pUnit->sSeed;
-    const int32_t nTargetX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pAttacker);
-    const int32_t nTargetY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pAttacker);
+    const int32_t nTargetX = D2Common::Units::GetXPosFromDynamicPathUnit(pAttacker);
+    const int32_t nTargetY = D2Common::Units::GetYPosFromDynamicPathUnit(pAttacker);
     if (!pAiGeneral->nArgs[0]) {
       pAiGeneral->nArgs[0] = 1;
       Quests::QUESTS::A4Q2::NotifyIzualKilledToPlayers(pGame);
@@ -4760,11 +4761,6 @@ void __fastcall ThinkTentacleHead(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiP
     PlanNextAiMove(pGame, pUnit, pMonStats->aip[4][pGame->nDifficulty]);
 }
 
-// codegen-chosen: a forced-inline branching absolute value, as the original expands it; the abs intrinsic compiles to cdq/xor/sub
-static D2_FORCEINLINE int GargoyleAbs(int nValue) {
-    return nValue < 0 ? -nValue : nValue;
-}
-
 // Monster AI Function1 for a stationary gargoyle-trap monster. If a cooldown is pending (dwArg0>0) it just re-plans for that many frames and clears the cooldown. Otherwise it targets pAiParam->pTarget, computes target vs self tile coords, picks the dominant axis, and faces the target by mapping the direction through the gaGargoyleTrapDirToOctant/gaGargoyleTrapDirRemap lookup tables (SetDirectionAndNewDirection). If the target is within range (not both deltas >5) and within the MonStats range column, and an RNG roll passes, it casts Skill1 (Sk1mode) at the target and sets the next cooldown from the difficulty-indexed MonStats shorts; otherwise re-plans the next think.
 // 1.14d mac: 00298fa8
 void __fastcall ThinkGargoyleTrap(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
@@ -4848,14 +4844,14 @@ void __fastcall ThinkGargoyleTrap(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiP
     }
 
     D2Common::Units::SetTargetUnitForDynamicUnit(pUnit, pTargetUnit);
-    const int nTargetX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pTargetUnit);
-    const int nTargetY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pTargetUnit);
-    const int nSelfX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
-    const int nSelfY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
+    const int nTargetX = D2Common::Units::GetXPosFromDynamicPathUnit(pTargetUnit);
+    const int nTargetY = D2Common::Units::GetYPosFromDynamicPathUnit(pTargetUnit);
+    const int nSelfX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+    const int nSelfY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
     // codegen-chosen: the facing point is a copy of the target, one axis taken from the trap itself
     int nFaceX = nTargetX;
     int nFaceY = nTargetY;
-    if (GargoyleAbs(nTargetX - nSelfX) < GargoyleAbs(nTargetY - nSelfY)) {
+    if (GetAbsoluteValue(nTargetX - nSelfX) < GetAbsoluteValue(nTargetY - nSelfY)) {
       nFaceX = nSelfX;
     } else {
       nFaceY = nSelfY;
@@ -4863,7 +4859,7 @@ void __fastcall ThinkGargoyleTrap(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiP
 
     const uint8_t nDirection = (uint8_t)D2Common::Units::GetDirectionToCoords(pUnit, nFaceX, nFaceY);
     D2Common::PATH::DynamicPath::SetDirectionAndNewDirection(pUnit->pPath.pDynamicPath, gaGargoyleTrapDirRemap[gaGargoyleTrapDirToOctant[nDirection]]);
-    if ((GargoyleAbs(nTargetX - nSelfX) < 6 || GargoyleAbs(nTargetY - nSelfY) < 6)
+    if ((GetAbsoluteValue(nTargetX - nSelfX) < 6 || GetAbsoluteValue(nTargetY - nSelfY) < 6)
         && pMonStats->aSkill[0] >= 0 && nDistance < pMonStats->aip[0][pGame->nDifficulty]
         && (int)(D2_SeedRoll(&pUnit->sSeed) % 100) < (int)pMonStats->aip[1][pGame->nDifficulty]) {
       UnitCastSkill(pGame, pUnit, pMonStats->aSkMode[0], (int)pMonStats->aSkill[0], pTargetUnit, 0, 0);
@@ -4949,7 +4945,7 @@ void __fastcall FetishShamanAiClearInfernoState(::SGAMEDATA * pGame, D2UnitStrc 
 D2UnitStrc * __fastcall FetishShamanFindFetishCallback(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pCandidateUnit, D2AiSummonScanStrc * pScan) {
     D2UnitStrc* pOwnerOrDist;
     uint32_t bIsMonsterType;
-    if (!(pUnit != pCandidateUnit && (pCandidateUnit ? UnitGetType(pCandidateUnit) : UNIT_COUNT) == UNIT_MONSTER && FlagBit_D2UnitStrc_eUnitFlags_1(pCandidateUnit))) {
+    if (!(pUnit != pCandidateUnit && (pCandidateUnit ? UnitGetType(pCandidateUnit) : UNIT_COUNT) == UNIT_MONSTER && D2Common::Units::CheckFlags(pCandidateUnit, UNITFLAG_TARGETABLE))) {
       return 0;
     }
 
@@ -5012,7 +5008,7 @@ void __fastcall ThinkFetishShaman(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiP
         D2MonsterAiCmdStrc aiCmdArgs;
         aiCmdArgs.nCmdArg[0] = 1;
         aiCmdArgs.nCmdArg[1] = GetGUIDInline(pTarget);
-        aiCmdArgs.nCmdArg[2] = GetTypeInline(pTarget);
+        aiCmdArgs.nCmdArg[2] = GetType(pTarget);
 
         Ai::AiGeneral::CreateMinion(pGame, pUnit, &aiCmdArgs);
         UnitCastSkill(pGame, pUnit, pMonStats->aSkMode[0], (int)pMonStats->aSkill[0], pTarget, 0, 0);
@@ -5103,7 +5099,7 @@ void __fastcall ThinkSandMaggotQueen(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
 // Explicit GuardStack(1) on the successful-cast path, GuardStack(0) after exhausting all 8 directions.
 // 1.14d mac: 00299c9f
 BOOL __fastcall CastDirectionalSkillAtTarget(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTargetUnit, D2MonStatsTxt * pMonStats) {
-    uint8_t nDirIndex = D2Common::Units::GetDirectionToCoords(pUnit, D2Common::Units::GetXPosFromDynamicPathUnitInline(pTargetUnit), D2Common::Units::GetYPosFromDynamicPathUnitInline(pTargetUnit));
+    uint8_t nDirIndex = D2Common::Units::GetDirectionToCoords(pUnit, D2Common::Units::GetXPosFromDynamicPathUnit(pTargetUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pTargetUnit));
     nDirIndex = D2Common::Monsters::MONSTERS::GetGfxOffsetTable2(nDirIndex);
     const uint8_t aDirFrameOffsets[8] = { 6, 4, 2, 2, 2, 0, 6, 6 };
     for (int32_t i = 0; i < 8; ++i) {
@@ -5111,8 +5107,8 @@ BOOL __fastcall CastDirectionalSkillAtTarget(::SGAMEDATA * pGame, D2UnitStrc * p
       int nOffsetX;
       int nOffsetY;
       D2Common::Monsters::MONSTERS::GetCompositeDimensions(aDirFrameOffsets[nDirIndex], &nOffsetX, &nOffsetY);
-      const int32_t nSpawnX = 3 * nOffsetX + D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
-      const int32_t nSpawnY = 3 * nOffsetY + D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
+      const int32_t nSpawnX = 3 * nOffsetX + D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+      const int32_t nSpawnY = 3 * nOffsetY + D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
       const int32_t nSpawnMonsterId = D2Common::DATATBLS::MonsterTbls::CheckMonStatId(MonsterUnitFleshSpawner1);
       if (pMonStats->aSkill[0] >= 0 && CanSpawnMonsterAt(nSpawnMonsterId, D2Common::Units::UnitGetRoom(pUnit), nSpawnX, nSpawnY, 0)) {
         UnitCastSkill(pGame, pUnit, pMonStats->aSkMode[0], pMonStats->aSkill[0], nullptr, nSpawnX, nSpawnY);
@@ -5314,20 +5310,12 @@ void __fastcall ThinkFingerMage(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiPar
     PlanNextAiMove(pGame, pUnit, 0xf);
 }
 
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_9(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlags >> 9 & 1;
-}
-
 // 1.14d mac: 0029a66b
 D2UnitStrc * __fastcall FindCorpseForRaising(int pGame, D2UnitStrc * pUnit, D2UnitStrc * pCandidate, D2MonsterAiParameterStruct * ppSearchParams) {
     int32_t nAlignmentResult;
     BOOL bIsDead;
     uint32_t pDistToUnit;
-    if (pUnit != pCandidate && (pCandidate ? UnitGetType(pCandidate) : UNIT_COUNT) == UNIT_MONSTER && !FlagBit_D2UnitStrc_eUnitFlags_9(pCandidate) && FlagBit_D2UnitStrc_eUnitFlags_1(pCandidate)) {
+    if (pUnit != pCandidate && (pCandidate ? UnitGetType(pCandidate) : UNIT_COUNT) == UNIT_MONSTER && !D2Common::Units::CheckFlags(pCandidate, UNITFLAG_ISMERC) && D2Common::Units::CheckFlags(pCandidate, UNITFLAG_TARGETABLE)) {
       int bHasPassiveState;
       bIsDead = D2Common::Monsters::MONSTERS::CheckIfMonsterIsDead(pCandidate);
       if (bIsDead) {
@@ -5606,7 +5594,7 @@ D2UnitStrc * __fastcall OblivionKnightScanCallback(::SGAMEDATA * pGame, D2UnitSt
     }
 
     BOOL bIsAlly = D2Common::Monsters::MONSTERS::CheckIfMonsterIsDead(pCandidate);
-    if (!(!bIsAlly && FlagBit_D2UnitStrc_eUnitFlags_1(pCandidate))) {
+    if (!(!bIsAlly && D2Common::Units::CheckFlags(pCandidate, UNITFLAG_TARGETABLE))) {
       return 0;
     }
 

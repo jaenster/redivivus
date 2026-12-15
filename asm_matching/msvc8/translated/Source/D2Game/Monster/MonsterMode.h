@@ -65,7 +65,7 @@ void __stdcall ItemDecideDrops(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, B
 void __fastcall TryDropTreasure(::SGAMEDATA * pGame, struct D2ModeChangeStrc * pUnitKill, uint32_t dwParam);
 // Periodic server HP-regen/poison-tick event handler for a unit (reschedules itself each game frame). Computes net HP regen (subtracting the server-side hpregen component when a progressive state applies); unless STATE_preventheal blocks healing, applies the delta to UNITSTAT_hitpoints clamped to TxtMaxHp. Town rooms skip damage so you don't die in town. When the HP% changes by more than the threshold it broadcasts packet 0xAB and updates last_sent_hp_pct. If HP reaches zero (and not already dying), it locates the poison/state attacker via GetStatsByState/owner-GUID lookup and either sets STATE_death_delay (if uninterruptable) or calls KillMonster and dispatches death (event 10) and kill-credit (event 9) events.
 void __fastcall RegenAndPsnDecreaser(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int32_t nArg1, int32_t nArg2);
-// Spawns a burst of missiles from a Sand Maggot (BaseId 0x3f) monster. Temporarily clears the unit's path target, seeds an RNG from the unit GUID, then fires a number of missiles (from MonStats TreasureClass field scaled by difficulty) each at a randomly perturbed ±5-tile offset around the target or saved path SP1 position. Restores the original path target after the loop.
+// A quill rat fires at offsets around its target or, without a target, around the saved path point.
 void __stdcall MissileSpawnFromMaggot(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, eMissilesId eMissileId);
 BOOL __fastcall FireSpecialMissile(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int32_t nSkillLevel);
 BOOL __fastcall MonmodeRemoveModeChangeTimer(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
@@ -98,7 +98,7 @@ void __fastcall MonmodeEventModeUpdate(::SGAMEDATA * pGame, struct D2UnitStrc * 
 void __fastcall MonmodeEventEndAnimation(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int32_t nArg1, int32_t nArg2);
 // Server-side monster mode/lifecycle transition driver. Given a D2MonsterKillStrc (victim, attacker/target, requested nUnitMode), validates the victim is a monster, halts on a stuck uninterruptable state, then for non-GetHit modes sets the dynamic-path target/SP and recomputes combat stats & UMod-on-spawn. Looks up the per-mode AI drop/death handler (GetDropHandler) and invokes its pFn1; on a 0 result clears the current skill and schedules execution (PlanExecutionOfMonster). Flags MONMODEISCHANGING, re-inits the anim frame, applies velocity%, dispatches UMod-on-death, then re-resolves the handler for the unit's actual anim mode to (re)arm or clear anim timer events. Returns pFn1's result, or 0 (falling through to MONSTER_InitiateDefaultDeath) when no actual-mode handler exists. __stdcall(pGame,pMonsterKill,nParam).
 int32_t __stdcall ExecuteLifecycleTransition(::SGAMEDATA * pGame, struct D2ModeChangeStrc * pMonsterKill, int32_t bResetSkillOnSameMode);
-void __stdcall MonmodeInitModeChange(struct D2UnitStrc * pUnit, eD2MonsterAnimMode nUnitMode, struct D2ModeChangeStrc * pModeChange);
+void __stdcall MonmodeInitModeChange(struct D2UnitStrc * pUnit, int32_t nUnitMode, struct D2ModeChangeStrc * pModeChange);
 #endif // D2_MODULE_D2Game
 // 9 internal functions (defined in .cpp)
 

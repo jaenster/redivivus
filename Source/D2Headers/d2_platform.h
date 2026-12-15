@@ -830,26 +830,6 @@ static inline intptr_t D2_StormNextLink(const void* pLink, intptr_t nLinkOffset)
 // The same check with the failing test first, as some Storm entry points lay it out.
 #define D2_CHECK_ELSE_BLANK(c, blank) if (!(c)) d2Checks_ = 0; else blank
 
-// Diablo 2 PRNG — LCG with multiplier 0x6AC690C5
-#define D2_SEED_NEXT(seed) ((D2SeedStrc)((uint64_t)(uint32_t)(seed).nSeedLow * 0x6ac690c5u + (uint64_t)(uint32_t)(seed).nSeedHigh))
-#define D2_SEED_NEXT_VAL(sv) ((D2SeedStrc)((uint64_t)(uint32_t)(sv) * 0x6ac690c5u + ((uint64_t)(sv) >> 32)))
-#if defined(_MSC_VER)
-#define D2_SEED_ROLL_INLINE __forceinline
-#else
-#define D2_SEED_ROLL_INLINE inline __attribute__((always_inline))
-#endif
-template <class TSeed> static D2_SEED_ROLL_INLINE uint32_t D2_SeedRoll(TSeed* pSeed) {
-    uint64_t lNext = (uint64_t)(uint32_t)pSeed->nSeedLow * 0x6ac690c5u + (uint64_t)(uint32_t)pSeed->nSeedHigh;
-    pSeed->nSeedHigh = (uint32_t)(lNext >> 32);
-    pSeed->nSeedLow = (uint32_t)lNext;
-    return (uint32_t)lNext;
-}
-template <class TSeed> static D2_SEED_ROLL_INLINE uint32_t D2_SeedRollLimited(TSeed* pSeed, int nMax) {
-    if (nMax <= 0) return 0;
-    if ((nMax - 1) & nMax) return D2_SeedRoll(pSeed) % (uint32_t)nMax;
-    return D2_SeedRoll(pSeed) & (uint32_t)(nMax - 1);
-}
-
 #ifndef D2_FORCEINLINE
 #if defined(_MSC_VER)
 #define D2_FORCEINLINE __forceinline
@@ -857,6 +837,22 @@ template <class TSeed> static D2_SEED_ROLL_INLINE uint32_t D2_SeedRollLimited(TS
 #define D2_FORCEINLINE inline __attribute__((always_inline))
 #endif
 #endif
+
+// Diablo 2 PRNG — LCG with multiplier 0x6AC690C5
+#define D2_SEED_NEXT(seed) ((D2SeedStrc)((uint64_t)(uint32_t)(seed).nSeedLow * 0x6ac690c5u + (uint64_t)(uint32_t)(seed).nSeedHigh))
+#define D2_SEED_NEXT_VAL(sv) ((D2SeedStrc)((uint64_t)(uint32_t)(sv) * 0x6ac690c5u + ((uint64_t)(sv) >> 32)))
+
+template <class TSeed> static inline uint32_t D2_SeedRoll(TSeed* pSeed) {
+    uint64_t lNext = (uint64_t)(uint32_t)pSeed->nSeedLow * 0x6ac690c5u + (uint64_t)(uint32_t)pSeed->nSeedHigh;
+    pSeed->nSeedHigh = (uint32_t)(lNext >> 32);
+    pSeed->nSeedLow = (uint32_t)lNext;
+    return (uint32_t)lNext;
+}
+template <class TSeed> static D2_FORCEINLINE uint32_t D2_SeedRollLimited(TSeed* pSeed, int nMax) {
+    if (nMax <= 0) return 0;
+    if ((nMax - 1) & nMax) return D2_SeedRoll(pSeed) % (uint32_t)nMax;
+    return D2_SeedRoll(pSeed) & (uint32_t)(nMax - 1);
+}
 
 // A function the original marks inline although other files call it too. VC8 (/Ob1) expands it
 // where its heuristics allow and, before /Zc:inline existed, always emits the out-of-line copy the
@@ -887,14 +883,6 @@ template <class TSeed> static D2_SEED_ROLL_INLINE uint32_t D2_SeedRollLimited(TS
 #define D2_VC8_NOTHROW
 #endif
 
-// A function VC8 must know touches no memory but through its pointer arguments, so a caller keeps
-// a value it reads back through one of them in a register, as the original's callers do.
-#if defined(_MSC_VER) && _MSC_VER < 1800
-#define D2_VC8_NOALIAS __declspec(noalias)
-#else
-#define D2_VC8_NOALIAS
-#endif
-
 // One function's code generation as VC8 built it where its module's flags (the oracle's
 // flags.tsv) do not give it: D2_VC8_OPTIMIZE(list, on|off) ahead of the function and
 // D2_VC8_OPTIMIZE_END after it, as #pragma optimize takes them: "y" frame-pointer omission
@@ -914,17 +902,6 @@ template <class TSeed> static D2_SEED_ROLL_INLINE uint32_t D2_SeedRollLimited(TS
 #define D2_ALIGN8 __declspec(align(8))
 #else
 #define D2_ALIGN8 __attribute__((aligned(8)))
-#endif
-
-// D2_FORCEINLINE for a function other modules call through its export: VC8 expands it at every site
-// in its own file and still emits the out-of-line copy the export needs. Elsewhere a plain function,
-// for the same reason as D2_INLINE.
-#ifndef D2_FORCEINLINE_EXPORTED
-#if defined(_MSC_VER) && _MSC_VER < 1800
-#define D2_FORCEINLINE_EXPORTED __forceinline
-#else
-#define D2_FORCEINLINE_EXPORTED
-#endif
 #endif
 
 // A shift count as x86 takes it: SHL/SHR/SAR by CL use its low five bits. The decompiler
@@ -1218,9 +1195,9 @@ public:
     HRESULT m_hr;
 };
 #if defined(_MSC_VER)
-__declspec(noinline) __declspec(noreturn) inline void __stdcall AtlThrowImpl(HRESULT hr) { throw CAtlException(hr); }
+__declspec(noreturn) inline void __stdcall AtlThrowImpl(HRESULT hr) { throw CAtlException(hr); }
 #else
-[[noreturn]] __attribute__((noinline)) inline void __stdcall AtlThrowImpl(HRESULT hr) { throw CAtlException(hr); }
+[[noreturn]] inline void __stdcall AtlThrowImpl(HRESULT hr) { throw CAtlException(hr); }
 #endif
 }  // namespace ATL
 #define AtlThrow ATL::AtlThrowImpl

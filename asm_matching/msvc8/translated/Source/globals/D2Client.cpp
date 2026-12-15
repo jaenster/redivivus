@@ -136,239 +136,6 @@ uint32_t nScreenMode = 0; D2_GLOBAL_GUARD(nScreenMode, "D2Client::UI::Inv::nScre
 
 }}} // namespace D2Client::UI::Inv
 
-namespace D2Client { namespace UI {
-
-// =============================================================================
-// Initialized data (arrays, structs, tables)
-// =============================================================================
-
-void * vftable[12] = {
-    (void*)&_purecall,
-    (void*)&_purecall,
-    (void*)&_purecall,
-    (void*)&_purecall,
-    (void*)&_purecall,
-    (void*)&_purecall,
-    (void*)&_purecall,
-    (void*)&_purecall,
-    (void*)&_purecall,
-    (void*)&_purecall,
-    (void*)&_purecall,
-    (void*)&_purecall
-}; D2_GLOBAL_GUARD(vftable, "D2Client::UI::vftable");
-
-}} // namespace D2Client::UI
-
-namespace D2Client { namespace UI { namespace Button { namespace ButtonImplementation {
-
-// =============================================================================
-// Initialized data (arrays, structs, tables)
-// =============================================================================
-
-void * vftable[13] = {
-    (void*)&D2Client::UI::Button::ButtonImplementation::ScalarDeletingDestructor,
-    (void*)&D2Client::UI::Button::ButtonImplementation::Draw,
-    (void*)&D2Client::UI::Button::ButtonImplementation::OnMouseWheel,
-    (void*)&D2Client::UI::Button::ButtonImplementation::OnMouseDown,
-    (void*)&D2Client::UI::Button::ButtonImplementation::OnMouseUp,
-    (void*)&D2Client::UI::Button::ButtonImplementation::OnMouseMove,
-    (void*)&D2Client::UI::Button::ButtonImplementation::OnChar,
-    (void*)&D2Client::UI::Button::ButtonImplementation::OnUpArrow,
-    (void*)&D2Client::UI::Button::ButtonImplementation::OnDownArrow,
-    (void*)&D2Client::UI::Button::ButtonImplementation::OnRightArrow,
-    (void*)&D2Client::UI::Button::ButtonImplementation::OnLeftArrow,
-    (void*)&D2Client::UI::Button::ButtonImplementation::GetValue,
-    (void*)&D2Client::UI::Button::ButtonImplementation::SetAccelerator
-}; D2_GLOBAL_GUARD(vftable, "D2Client::UI::Button::ButtonImplementation::vftable");
-
-}}}} // namespace D2Client::UI::Button::ButtonImplementation
-
-namespace D2Client { namespace UI { namespace Button { namespace ButtonWrapper {
-
-// =============================================================================
-// Initialized data (arrays, structs, tables)
-// =============================================================================
-
-void * vftable[13] = {
-    (void*)&D2Client::UI::Button::ButtonWrapper::ScalarDeletingDestructor,
-    (void*)&D2Client::UI::Button::ButtonWrapper::Draw,
-    (void*)&D2Client::UI::Button::ButtonWrapper::OnMouseWheel,
-    (void*)&D2Client::UI::Button::ButtonWrapper::OnMouseDown,
-    (void*)&D2Client::UI::Button::ButtonWrapper::OnMouseUp,
-    (void*)&D2Client::UI::Button::ButtonWrapper::OnMouseMove,
-    (void*)&D2Client::UI::Button::ButtonWrapper::OnChar,
-    (void*)&D2Client::UI::Button::ButtonWrapper::OnUpArrow,
-    (void*)&D2Client::UI::Button::ButtonWrapper::OnDownArrow,
-    (void*)&D2Client::UI::Button::ButtonWrapper::OnRightArrow,
-    (void*)&D2Client::UI::Button::ButtonWrapper::OnLeftArrow,
-    (void*)&D2Client::UI::Button::ButtonWrapper::GetValue,
-    (void*)&D2Client::UI::Button::ButtonWrapper::SetAccelerator
-}; D2_GLOBAL_GUARD(vftable, "D2Client::UI::Button::ButtonWrapper::vftable");
-
-}}}} // namespace D2Client::UI::Button::ButtonWrapper
-
-namespace D2Client { namespace UI { namespace Editbox { namespace EditBoxImplementation {
-
-// =============================================================================
-// Initialized data (arrays, structs, tables)
-// =============================================================================
-
-void * vftable[19] = {
-    (void*)&D2Client::UI::Editbox::EditBoxImplementation::ScalarDeletingDestructor,
-    (void*)&D2Client::UI::Editbox::EditBoxImplementation::Draw,
-    (void*)&D2Client::UI::Editbox::EditBoxImplementation::OnMouseWheel,
-    (void*)&D2Client::UI::Editbox::EditBoxImplementation::OnMouseDown,
-    (void*)&D2Client::UI::Editbox::EditBoxImplementation::OnMouseUp,
-    (void*)&D2Client::UI::Editbox::EditBoxImplementation::OnMouseMove,
-    (void*)&D2Client::UI::Editbox::EditBoxImplementation::OnChar,
-    (void*)&D2Client::UI::Editbox::EditBoxImplementation::OnUpArrow,
-    (void*)&D2Client::UI::Editbox::EditBoxImplementation::OnDownArrow,
-    (void*)&D2Client::UI::Editbox::EditBoxImplementation::OnRightArrow,
-    (void*)&D2Client::UI::Editbox::EditBoxImplementation::OnLeftArrow,
-    (void*)&D2Client::UI::Editbox::EditBoxImplementation::GetValue,
-    (void*)&D2Client::UI::Editbox::EditBoxImplementation::GetText,
-    (void*)&D2Client::UI::Editbox::EditBoxImplementation::GetRepeatDelta,
-    (void*)&D2Client::UI::Editbox::EditBoxImplementation::SetText,
-    (void*)&D2Client::UI::Editbox::EditBoxImplementation::SetNumber,
-    (void*)&D2Client::UI::Editbox::EditBoxImplementation::SetWidth,
-    (void*)&D2Client::UI::Editbox::EditBoxImplementation::SetKeyRepeat,
-    (void*)&D2Client::UI::Editbox::EditBoxImplementation::SetNumericOnly
-}; D2_GLOBAL_GUARD(vftable, "D2Client::UI::Editbox::EditBoxImplementation::vftable");
-
-}}}} // namespace D2Client::UI::Editbox::EditBoxImplementation
-
-namespace D2Client { namespace UI { namespace Editbox { namespace EditBoxWrapper {
-
-// =============================================================================
-// Initialized data (arrays, structs, tables)
-// =============================================================================
-
-void * vftable[19] = {
-    (void*)&D2Client::UI::Editbox::EditBoxWrapper::ScalarDeletingDestructor,
-    (void*)&D2Client::UI::Editbox::EditBoxWrapper::Draw,
-    (void*)&D2Client::UI::Editbox::EditBoxWrapper::OnMouseWheel,
-    (void*)&D2Client::UI::Editbox::EditBoxWrapper::OnMouseDown,
-    (void*)&D2Client::UI::Editbox::EditBoxWrapper::OnMouseUp,
-    (void*)&D2Client::UI::Editbox::EditBoxWrapper::OnMouseMove,
-    (void*)&D2Client::UI::Editbox::EditBoxWrapper::OnChar,
-    (void*)&D2Client::UI::Editbox::EditBoxWrapper::OnUpArrow,
-    (void*)&D2Client::UI::Editbox::EditBoxWrapper::OnDownArrow,
-    (void*)&D2Client::UI::Editbox::EditBoxWrapper::OnRightArrow,
-    (void*)&D2Client::UI::Editbox::EditBoxWrapper::OnLeftArrow,
-    (void*)&D2Client::UI::Editbox::EditBoxWrapper::GetValue,
-    (void*)&D2Client::UI::Editbox::EditBoxWrapper::GetRepeatDelta,
-    (void*)&D2Client::UI::Editbox::EditBoxWrapper::SetText,
-    (void*)&D2Client::UI::Editbox::EditBoxWrapper::SetNumber,
-    (void*)&D2Client::UI::Editbox::EditBoxWrapper::GetText,
-    (void*)&D2Client::UI::Editbox::EditBoxWrapper::SetWidth,
-    (void*)&D2Client::UI::Editbox::EditBoxWrapper::SetKeyRepeat,
-    (void*)&D2Client::UI::Editbox::EditBoxWrapper::SetNumericOnly
-}; D2_GLOBAL_GUARD(vftable, "D2Client::UI::Editbox::EditBoxWrapper::vftable");
-
-}}}} // namespace D2Client::UI::Editbox::EditBoxWrapper
-
-namespace D2Client { namespace UI { namespace Spinner { namespace SpinnerImplementation {
-
-// =============================================================================
-// Initialized data (arrays, structs, tables)
-// =============================================================================
-
-void * vftable[13] = {
-    (void*)&D2Client::UI::Spinner::SpinnerImplementation::ScalarDeletingDestructor,
-    (void*)&D2Client::UI::Spinner::SpinnerImplementation::Draw,
-    (void*)&D2Client::UI::Spinner::SpinnerImplementation::OnMouseWheel,
-    (void*)&D2Client::UI::Spinner::SpinnerImplementation::OnMouseDown,
-    (void*)&D2Client::UI::Spinner::SpinnerImplementation::OnMouseUp,
-    (void*)&D2Client::UI::Spinner::SpinnerImplementation::OnMouseMove,
-    (void*)&D2Client::UI::Spinner::SpinnerImplementation::OnChar,
-    (void*)&D2Client::UI::Spinner::SpinnerImplementation::OnUpArrow,
-    (void*)&D2Client::UI::Spinner::SpinnerImplementation::OnDownArrow,
-    (void*)&D2Client::UI::Spinner::SpinnerImplementation::OnRightArrow,
-    (void*)&D2Client::UI::Spinner::SpinnerImplementation::OnLeftArrow,
-    (void*)&D2Client::UI::Spinner::SpinnerImplementation::GetValue,
-    (void*)&D2Client::UI::Spinner::SpinnerImplementation::GetRepeatDelta
-}; D2_GLOBAL_GUARD(vftable, "D2Client::UI::Spinner::SpinnerImplementation::vftable");
-
-}}}} // namespace D2Client::UI::Spinner::SpinnerImplementation
-
-namespace D2Client { namespace UI { namespace Spinner { namespace SpinnerWrapper {
-
-// =============================================================================
-// Initialized data (arrays, structs, tables)
-// =============================================================================
-
-void * vftable[13] = {
-    (void*)&D2Client::UI::Spinner::SpinnerWrapper::ScalarDeletingDestructor,
-    (void*)&D2Client::UI::Spinner::SpinnerWrapper::Draw,
-    (void*)&D2Client::UI::Spinner::SpinnerWrapper::OnMouseWheel,
-    (void*)&D2Client::UI::Spinner::SpinnerWrapper::OnMouseDown,
-    (void*)&D2Client::UI::Spinner::SpinnerWrapper::OnMouseUp,
-    (void*)&D2Client::UI::Spinner::SpinnerWrapper::OnMouseMove,
-    (void*)&D2Client::UI::Spinner::SpinnerWrapper::OnChar,
-    (void*)&D2Client::UI::Spinner::SpinnerWrapper::OnUpArrow,
-    (void*)&D2Client::UI::Spinner::SpinnerWrapper::OnDownArrow,
-    (void*)&D2Client::UI::Spinner::SpinnerWrapper::OnRightArrow,
-    (void*)&D2Client::UI::Spinner::SpinnerWrapper::OnLeftArrow,
-    (void*)&D2Client::UI::Spinner::SpinnerWrapper::GetValue,
-    (void*)&D2Client::UI::Spinner::SpinnerWrapper::GetRepeatDelta
-}; D2_GLOBAL_GUARD(vftable, "D2Client::UI::Spinner::SpinnerWrapper::vftable");
-
-}}}} // namespace D2Client::UI::Spinner::SpinnerWrapper
-
-namespace D2Client { namespace UI { namespace ListBox { namespace ListBoxWrapper {
-
-// =============================================================================
-// Initialized data (arrays, structs, tables)
-// =============================================================================
-
-void * vftable[16] = {
-    (void*)&D2Client::UI::ListBox::ListBoxWrapper::ScalarDeletingDestructor,
-    (void*)&D2Client::UI::ListBox::ListBoxWrapper::Draw,
-    (void*)&D2Client::UI::ListBox::ListBoxWrapper::OnMouseWheel,
-    (void*)&D2Client::UI::ListBox::ListBoxWrapper::OnMouseDown,
-    (void*)&D2Client::UI::ListBox::ListBoxWrapper::OnMouseUp,
-    (void*)&D2Client::UI::ListBox::ListBoxWrapper::OnMouseMove,
-    (void*)&D2Client::UI::ListBox::ListBoxWrapper::OnChar,
-    (void*)&D2Client::UI::ListBox::ListBoxWrapper::OnUpArrow,
-    (void*)&D2Client::UI::ListBox::ListBoxWrapper::OnDownArrow,
-    (void*)&D2Client::UI::ListBox::ListBoxWrapper::OnRightArrow,
-    (void*)&D2Client::UI::ListBox::ListBoxWrapper::OnLeftArrow,
-    (void*)&D2Client::UI::ListBox::ListBoxWrapper::GetValue,
-    (void*)&D2Client::UI::ListBox::ListBoxWrapper::AddItem,
-    (void*)&D2Client::UI::ListBox::ListBoxWrapper::GetItemUserData,
-    (void*)&D2Client::UI::ListBox::ListBoxWrapper::GetItemCount,
-    (void*)&D2Client::UI::ListBox::ListBoxWrapper::Clear
-}; D2_GLOBAL_GUARD(vftable, "D2Client::UI::ListBox::ListBoxWrapper::vftable");
-
-}}}} // namespace D2Client::UI::ListBox::ListBoxWrapper
-
-namespace D2Client { namespace UI { namespace ListBox { namespace ListBoxImplementation {
-
-// =============================================================================
-// Initialized data (arrays, structs, tables)
-// =============================================================================
-
-void * vftable[16] = {
-    (void*)&D2Client::UI::ListBox::ListBoxImplementation::ScalarDeletingDestructor,
-    (void*)&D2Client::UI::ListBox::ListBoxImplementation::Draw,
-    (void*)&D2Client::UI::ListBox::ListBoxImplementation::OnMouseWheel,
-    (void*)&D2Client::UI::ListBox::ListBoxImplementation::OnMouseDown,
-    (void*)&D2Client::UI::ListBox::ListBoxImplementation::OnMouseUp,
-    (void*)&D2Client::UI::ListBox::ListBoxImplementation::OnMouseMove,
-    (void*)&D2Client::UI::ListBox::ListBoxImplementation::OnChar,
-    (void*)&D2Client::UI::ListBox::ListBoxImplementation::OnUpArrow,
-    (void*)&D2Client::UI::ListBox::ListBoxImplementation::OnDownArrow,
-    (void*)&D2Client::UI::ListBox::ListBoxImplementation::OnRightArrow,
-    (void*)&D2Client::UI::ListBox::ListBoxImplementation::OnLeftArrow,
-    (void*)&D2Client::UI::ListBox::ListBoxImplementation::GetValue,
-    (void*)&D2Client::UI::ListBox::ListBoxImplementation::DrawScrollbar,
-    (void*)&D2Client::UI::ListBox::ListBoxImplementation::GetItemCount,
-    (void*)&D2Client::UI::ListBox::ListBoxImplementation::Clear,
-    (void*)&D2Client::UI::ListBox::ListBoxImplementation::AddItem
-}; D2_GLOBAL_GUARD(vftable, "D2Client::UI::ListBox::ListBoxImplementation::vftable");
-
-}}}} // namespace D2Client::UI::ListBox::ListBoxImplementation
-
 namespace D2gfx { namespace D2GFX {
 
 }} // namespace D2gfx::D2GFX
@@ -453,9 +220,9 @@ namespace Storm { namespace Source {
 
 }} // namespace Storm::Source
 
-namespace Fog { namespace _3rdparty { namespace crashy {
+namespace crashy {
 
-}}} // namespace Fog::_3rdparty::crashy
+} // namespace crashy
 
 namespace Fog { namespace Source { namespace SSComp {
 
@@ -624,6 +391,7 @@ namespace D2Client { namespace Draw { namespace LightMap {
 // =============================================================================
 
 uint32_t gbLightmapColorEnabled = 0x1; D2_GLOBAL_GUARD(gbLightmapColorEnabled, "D2Client::Draw::LightMap::gbLightmapColorEnabled");
+char gszRegistration_00712b90[128] = "REGISTRATION_BLOCK"; D2_GLOBAL_GUARD(gszRegistration_00712b90, "D2Client::Draw::LightMap::gszRegistration_00712b90");
 
 }}} // namespace D2Client::Draw::LightMap
 
@@ -634,6 +402,8 @@ namespace D2Client { namespace GAME { namespace Rendering {
 // =============================================================================
 
 int CurrentRendingEngine = 0x3; D2_GLOBAL_GUARD(CurrentRendingEngine, "D2Client::GAME::Rendering::CurrentRendingEngine");
+char gszRegistration_00712cd0[128] = "REGISTRATION_TABLE"; D2_GLOBAL_GUARD(gszRegistration_00712cd0, "D2Client::GAME::Rendering::gszRegistration_00712cd0");
+char gszRegistration_00712d50[128] = "REGISTRATION_BLOCK"; D2_GLOBAL_GUARD(gszRegistration_00712d50, "D2Client::GAME::Rendering::gszRegistration_00712d50");
 uint32_t gnCurrentEngineIndex = 0; D2_GLOBAL_GUARD(gnCurrentEngineIndex, "D2Client::GAME::Rendering::gnCurrentEngineIndex");
 uint32_t fps = 0; D2_GLOBAL_GUARD(fps, "D2Client::GAME::Rendering::fps");
 
@@ -1617,16 +1387,6 @@ D2UnitStrc * ServerSideUnitHashTables[6][128] = {0}; D2_GLOBAL_GUARD(ServerSideU
 // Initialized scalars
 // =============================================================================
 
-D2UnitStrc * ClientSideUnitHashTables_1__0_[6][128] = {0}; D2_GLOBAL_GUARD(ClientSideUnitHashTables_1__0_, "D2Client::UNIT::CUnit::ClientSideUnitHashTables_1__0_");
-D2UnitStrc * ClientSideUnitHashTables_1__1_[6][128] = {0}; D2_GLOBAL_GUARD(ClientSideUnitHashTables_1__1_, "D2Client::UNIT::CUnit::ClientSideUnitHashTables_1__1_");
-D2UnitStrc * ClientSideUnitHashTables_2__0_[6][128] = {0}; D2_GLOBAL_GUARD(ClientSideUnitHashTables_2__0_, "D2Client::UNIT::CUnit::ClientSideUnitHashTables_2__0_");
-D2UnitStrc * ClientSideUnitHashTables_3__0_[6][128] = {0}; D2_GLOBAL_GUARD(ClientSideUnitHashTables_3__0_, "D2Client::UNIT::CUnit::ClientSideUnitHashTables_3__0_");
-D2UnitStrc * ServerSideUnitHashTables_0__1_[6][128] = {0}; D2_GLOBAL_GUARD(ServerSideUnitHashTables_0__1_, "D2Client::UNIT::CUnit::ServerSideUnitHashTables_0__1_");
-D2UnitStrc * ServerSideUnitHashTables_1__0_[6][128] = {0}; D2_GLOBAL_GUARD(ServerSideUnitHashTables_1__0_, "D2Client::UNIT::CUnit::ServerSideUnitHashTables_1__0_");
-D2UnitStrc * ServerSideUnitHashTables_1__1_[6][128] = {0}; D2_GLOBAL_GUARD(ServerSideUnitHashTables_1__1_, "D2Client::UNIT::CUnit::ServerSideUnitHashTables_1__1_");
-D2UnitStrc * ServerSideUnitHashTables_2__0_[6][128] = {0}; D2_GLOBAL_GUARD(ServerSideUnitHashTables_2__0_, "D2Client::UNIT::CUnit::ServerSideUnitHashTables_2__0_");
-D2UnitStrc * ServerSideUnitHashTables_3__0_[6][128] = {0}; D2_GLOBAL_GUARD(ServerSideUnitHashTables_3__0_, "D2Client::UNIT::CUnit::ServerSideUnitHashTables_3__0_");
-D2UnitStrc * ServerSideUnitHashTables_4__0_[6][128] = {0}; D2_GLOBAL_GUARD(ServerSideUnitHashTables_4__0_, "D2Client::UNIT::CUnit::ServerSideUnitHashTables_4__0_");
 D2UnitStrc * pPlayerUnit = 0; D2_GLOBAL_GUARD(pPlayerUnit, "D2Client::UNIT::CUnit::pPlayerUnit");
 
 }}} // namespace D2Client::UNIT::CUnit

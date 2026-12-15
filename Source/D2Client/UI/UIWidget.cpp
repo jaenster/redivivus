@@ -9,16 +9,12 @@
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
 
-namespace D2Client::UI {
 
-::UIWidget * __thiscall Constructor(::UIWidget * pThis) {
-    pThis->pVtable = (UIWidgetVtable*)(void*)UI::vftable;
-    return pThis;
+#if !(defined(_MSC_VER) && _MSC_VER < 1800)
+// UIWidget's pure destructor (004be080). VC8 takes it from the list box sources, which declare it
+// inline (ListBoxImplementation.h) and keep the out-of-line copy their unwind funclets call; the
+// other widgets' destructors call that copy. Other compilers need not keep such a copy, so they
+// get this definition.
+UIWidget::~UIWidget() {
 }
-
-} // namespace D2Client::UI
-
-// 1.14d mac: 000c034c D2Client::UI::UIWidget::Destructor
-UIWidgetBase::~UIWidgetBase() {
-    pVtable = (UIWidgetVtable*)(void*)D2Client::UI::vftable;
-}
+#endif

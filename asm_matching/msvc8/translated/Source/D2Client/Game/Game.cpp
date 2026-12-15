@@ -137,6 +137,7 @@ char string_IpaddressGameserverBattlenet[24] = {
     '\x00',
     '\x00'
 }; D2_GLOBAL_GUARD(string_IpaddressGameserverBattlenet, "string_IpaddressGameserverBattlenet");
+int INT_0070f12c = 1; D2_GLOBAL_GUARD(INT_0070f12c, "INT_0070f12c");
 static uint32_t gnPrimaryClickState = 0x10; D2_STATIC_GUARD(gnPrimaryClickState, "gnPrimaryClickState");
 static int gnMouseButtonEventState = 0x10; D2_STATIC_GUARD(gnMouseButtonEventState, "gnMouseButtonEventState");
 static int gnActTransitionFadeFrames = 0x1; D2_STATIC_GUARD(gnActTransitionFadeFrames, "gnActTransitionFadeFrames");
@@ -169,6 +170,12 @@ static D2UIFlagInitStrc g_UIFlagInitGameDataPanel3[2] = {
         /* .pfHandler = */ &D2Client::GAME::Game::InputHandleScrollToEnd
     }
 }; D2_STATIC_GUARD(g_UIFlagInitGameDataPanel3, "g_UIFlagInitGameDataPanel3");
+// A second mouse wheel record with no message number. No code registers it.
+D2UIFlagInitStrc g_UIFlagInitMouseWheel_0070f378 = {
+    /* .eEventType = */ 0x0,
+    /* .nMessageOrKeyCode = */ 0x0,
+    /* .pfHandler = */ &D2Client::GAME::Game::InputHandleMouseWheel
+}; D2_GLOBAL_GUARD(g_UIFlagInitMouseWheel_0070f378, "g_UIFlagInitMouseWheel_0070f378");
 char RealmName[32] = {0}; D2_GLOBAL_GUARD(RealmName, "RealmName");
 short gnTcpIpJoinId = 0; D2_GLOBAL_GUARD(gnTcpIpJoinId, "gnTcpIpJoinId");
 eD2PlayerClassID nD2PlayerClassID = 0; D2_GLOBAL_GUARD(nD2PlayerClassID, "nD2PlayerClassID");
@@ -198,7 +205,6 @@ int ServerLoadingComplete = 0; D2_GLOBAL_GUARD(ServerLoadingComplete, "D2Client:
 BOOL D2CLIENT_ExitVar3 = 0; D2_GLOBAL_GUARD(D2CLIENT_ExitVar3, "D2CLIENT_ExitVar3");
 BOOL gLevelLoadInProgress = 0; D2_GLOBAL_GUARD(gLevelLoadInProgress, "gLevelLoadInProgress");
 static D2ExitCutsceneState gExitCutsceneState = {0}; D2_STATIC_GUARD(gExitCutsceneState, "gExitCutsceneState");
-static D2ExitCutsceneState gExitCutscenePlayed = {0}; D2_STATIC_GUARD(gExitCutscenePlayed, "gExitCutscenePlayed");
 uint32_t ExitingGame = 0; D2_GLOBAL_GUARD(ExitingGame, "ExitingGame");
 uint32_t EnteringGame = 0; D2_GLOBAL_GUARD(EnteringGame, "EnteringGame");
 static uint32_t gQueuedPrimaryClick = 0; D2_STATIC_GUARD(gQueuedPrimaryClick, "gQueuedPrimaryClick");
@@ -1086,19 +1092,20 @@ int ResetFrameStats() {
 }
 
 // 1.14d mac: 0006f3e9
-void __stdcall SendPeriodicPing() {
-    DWORD dwCurrentTick = GetTickCount();
+D2_INLINE void __stdcall SendPeriodicPing() {
+    // 1.14d still checks the hardcore flag, but both modes ping every five seconds.
+    const DWORD dwStandardIntervalMs = 5000;
+    const DWORD dwHardcoreIntervalMs = 5000;
+    const DWORD dwCurrentTick = GetTickCount();
     if (gClientGameData.TickToSendPingToServer >= dwCurrentTick) {
       return;
     }
 
     Msg::SendPing();
     gClientGameData.dwGlobalTickCountD = dwCurrentTick;
-    if (ClientModeInGame::D2IniData_client->eCTEMP_eD2PlayerStatus & 4) {
-      gClientGameData.TickToSendPingToServer = dwCurrentTick + 5000;
-    } else {
-      gClientGameData.TickToSendPingToServer = dwCurrentTick + 5000;
-    }
+    gClientGameData.TickToSendPingToServer = (ClientModeInGame::D2IniData_client->eCTEMP_eD2PlayerStatus & PLAYERSTATUS_Hardcore)
+      ? dwCurrentTick + dwHardcoreIntervalMs
+      : dwCurrentTick + dwStandardIntervalMs;
 }
 
 // 1.14d mac: 0006f41e
@@ -1428,7 +1435,7 @@ void __stdcall DrawLoadingScreenText() {
     D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0x13ec), nTextX, nTextWidth, 4, 0);
 }
 
-// Set gExitCutscenePlayed flag.
+// Record that the exit cutscene has played.
 // 1.14d mac: 00070e55
 void __stdcall SetExitCutscenePlayed() {
     gExitCutsceneState.cutscenePlayed = 1;
@@ -2063,7 +2070,7 @@ void __stdcall RegisterEventHandlers() {
 }
 
 // 1.14d mac: 000716ca
-void __fastcall ExitGame(int32_t nParam) {
+void __fastcall ExitGame() {
     int nMsgArg;
     ClientModeInGame::SetExitVar1(0);
     D2CLIENT_ExitVar2 = 1;
@@ -2561,17 +2568,7 @@ uint32_t __stdcall GameLoopFrame(uint32_t dwUnused) {
     }
 
     UpdateMouseModifierKeyState();
-    // Send a ping to the server.
-    DWORD nowTick = GetTickCount();
-    if (gClientGameData.TickToSendPingToServer < nowTick) {
-      Msg::SendPing();
-      gClientGameData.dwGlobalTickCountD = nowTick;
-      if (ClientModeInGame::D2IniData_client->eCTEMP_eD2PlayerStatus & 4) {
-        gClientGameData.TickToSendPingToServer = nowTick + 5000;
-      } else {
-        gClientGameData.TickToSendPingToServer = nowTick + 5000;
-      }
-    }
+    SendPeriodicPing();
 
     gClientGameData.uGlobalTickCountA = GetTickCount();
     if (!gClientGameData.uGlobalElapsed) {
@@ -3052,8 +3049,8 @@ void __stdcall FreeLanguage() {
       /* HMODULE hLibModule for FreeLibrary */ FreeLibrary(Lng::ghLngLibrary);
     }
 
-    ghAccelTable = (HACCEL)0x0;
     Lng::ghLngLibrary = (HMODULE)0x0;
+    ghAccelTable = (HACCEL)0x0;
 }
 
 void __fastcall Unknown10(D2IniConfigStrc * pIni) {
@@ -3121,10 +3118,6 @@ void __fastcall TSIntrusiveListClear15(StormLinkedListStrc * pListHead) {
     pListHead->nLinkOffset = 0;
     pListHead->head.pNext = ~(uintptr_t)pHeadLink;
 }
-
-static void * keep_0044c100 = (0 ? (InputIsPointInLeftPanel(*(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
-static void * keep_0044c140 = (0 ? (InputIsPointInRightPanel(*(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
-static void * keep_0044d320 = (0 ? (sIsMouseInRect(*(int32_t *)0, *(int32_t *)0, *(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Client::GAME::Game
 

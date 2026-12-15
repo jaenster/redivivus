@@ -79,7 +79,7 @@ typedef void (__fastcall *fnUpdateGameInformation)(int nGameId, char * szCharNam
 #define D2_DEFINED_D2BattleNetEventCallbackTable
 struct D2BattleNetEventCallbackTable {
     /* 0x00 */ void (__fastcall *fpCloseGame)(uint32_t, uint32_t, uint32_t, uint32_t);
-    /* 0x04 */ void (__fastcall *fpLeaveGame)(uint32_t *, int, int, int, int, int, int, void *, void *, int, int, int, void *, int, int, int, int, int, int, void *); // ECX &pClient->pRealm, EDX pGame->nServerToken; 18 stack arguments, callee pops (CleanUpClient 0053a1bb)
+    /* 0x04 */ void (__fastcall *fpLeaveGame)(uint32_t *, int, int, int, int64_t, int, void *, void *, int, int, int, void *, int, int, int, int, int, int, void *); // ECX &pClient->pRealm, EDX pGame->nServerToken; 17 stack arguments (the experience takes two slots), callee pops (CleanUpClient 0053a1bb)
     /* 0x08 */ void (__fastcall *fpGetDatabaseCharacter)(struct D2ClientStrc *, LPCSTR, DWORD, LPCSTR);
     /* 0x0C */ void (__fastcall *fpSaveDatabaseCharacter)(uint32_t *, char *, char *, void *, int, uint32_t); // offset 0x0C - saves character data to BNet database with account ID, save buffer, size, token
     /* 0x10 */ uint8_t * fpServerLogMessage;

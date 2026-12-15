@@ -16,7 +16,7 @@
 
 // Forward declarations
 struct D2UIMouseMsgStrc;
-struct EditBoxImplementation;
+class EditBoxImplementation;
 struct UIWidget;
 #ifndef RECON_FPTD_fpEditBoxOnEnter
 #define RECON_FPTD_fpEditBoxOnEnter
@@ -30,33 +30,12 @@ typedef int (__fastcall *fpUIWidgetCharFilter)(::UIWidget * pWidget, struct D2UI
 namespace D2Client::UI::Editbox::EditBoxImplementation {
 
 // Function declarations
-void __thiscall SetNumericOnly(::EditBoxImplementation * pThis, BOOL bNumericOnly);
-void __thiscall Draw(::EditBoxImplementation * pThis);
 // Formats nNumber as decimal text and stores it as the edit box text.
 // EditBoxImplementation vtable slot 15.
-void __thiscall SetNumber(::EditBoxImplementation * pThis, int nNumber);
 // Converts the narrow string szText to wide text and stores it as the edit box text.
 // EditBoxImplementation vtable slot 14.
-void __thiscall SetText(::EditBoxImplementation * pThis, char * szText);
-int __thiscall GetValue(::EditBoxImplementation * pThis);
-void __thiscall GetText(::EditBoxImplementation * pThis, char * szBuffer);
-int __thiscall GetRepeatDelta(::EditBoxImplementation * pThis);
-int __thiscall OnMouseDown(::EditBoxImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnMouseWheel(::EditBoxImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnMouseUp(::EditBoxImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnChar(::EditBoxImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnMouseMove(::EditBoxImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnUpArrow(::EditBoxImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnDownArrow(::EditBoxImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
-void __thiscall SetWidth(::EditBoxImplementation * pThis, int nWidth);
-void __thiscall SetKeyRepeat(::EditBoxImplementation * pThis, BOOL bAllow);
-int __thiscall OnRightArrow(::EditBoxImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnLeftArrow(::EditBoxImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
-::EditBoxImplementation * __thiscall ScalarDeletingDestructor(::EditBoxImplementation * pThis, uint32_t nFlags);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
-void __thiscall Destructor(::EditBoxImplementation * pThis);
-void __thiscall SetCharFilter(::EditBoxImplementation * pThis, fpUIWidgetCharFilter pfnCharFilter);
 #endif // D2_MODULE_D2Client
 
 } // namespace D2Client::UI::Editbox::EditBoxImplementation

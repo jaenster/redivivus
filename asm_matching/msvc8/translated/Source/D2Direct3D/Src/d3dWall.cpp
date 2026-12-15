@@ -12,7 +12,6 @@
 #include "Source/D2Gdi/Renderer/Windowed.h"
 #include "Source/D2Glide/Renderer/Glide.h"
 #include "Source/D2Hell/D2Hell.h"
-#include "Source/D2Multi/Src/ChatDlg.h"
 #include "Source/Fog/Fog.h"
 #include "Source/globals/globals.h"
 #include "Source/D2Common/D2Common.h"

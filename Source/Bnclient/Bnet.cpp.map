@@ -4,6 +4,175 @@
   "file": "Source/Bnclient/Bnet.cpp",
   "functions": [
     {
+      "name": "InitFilestream",
+      "address": "00518b60",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00518b60"
+        }
+      ],
+      "namespace": "Bnclient",
+      "calledFunctions": [
+        "InitFilestream",
+        "SLogCreate"
+      ],
+      "dh": "8236a2aa",
+      "paramStorage": [
+        [
+          "pStream",
+          "ECX:4"
+        ],
+        [
+          "szFilePath",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "LogFormattedMessage",
+      "address": "00518ba0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00518ba0"
+        }
+      ],
+      "namespace": "Bnclient::Debug",
+      "calledFunctions": [
+        "LogFormattedMessage",
+        "SLogWrite"
+      ],
+      "dh": "5732fd85",
+      "paramStorage": [
+        [
+          "pThis",
+          "ECX:4 (auto)"
+        ],
+        [
+          "szMessage",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "SetLoggingFlag",
+      "address": "00518bc0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00518bc0"
+        }
+      ],
+      "namespace": "Bnclient::Debug",
+      "calledFunctions": [
+        "SetLoggingFlag"
+      ],
+      "usedTypes": [
+        "D2IniConfigStrc"
+      ],
+      "dh": "acbfde5d",
+      "paramStorage": [
+        [
+          "nLoggingFlag",
+          "ECX:4"
+        ]
+      ]
+    },
+    {
+      "name": "FreeCompressor",
+      "address": "00518bd0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00518bd0"
+        }
+      ],
+      "namespace": "Bnclient",
+      "calledFunctions": [
+        "FreeCompressor",
+        "SLogClose",
+        "SMemFree"
+      ],
+      "usedTypes": [
+        "uint8_t"
+      ],
+      "dh": "aae0010b",
+      "paramStorage": [
+        [
+          "pCompressor",
+          "ECX:4"
+        ],
+        [
+          "bFreeMemory",
+          "Stack[0x4]:1"
+        ]
+      ]
+    },
+    {
+      "name": "GetCallbacks",
+      "address": "00518c00",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00518c00"
+        }
+      ],
+      "namespace": "Bnclient",
+      "calledFunctions": [
+        "GetCallbacks",
+        "Init"
+      ],
+      "usedTypes": [
+        "D2BNetClientCallbacksStrc"
+      ],
+      "dh": "c74b1799"
+    },
+    {
+      "name": "GetCallbackTable",
+      "address": "00518c10",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00518c10"
+        }
+      ],
+      "namespace": "Bnclient",
+      "calledFunctions": [
+        "GetCallbackTable"
+      ],
+      "usedTypes": [
+        "D2BNetClientCallbacksStrc"
+      ],
+      "dh": "a4e5874c"
+    },
+    {
+      "name": "ShutdownThunk",
+      "address": "00518c20",
+      "lines": [],
+      "namespace": "Bnclient::BnMessQueue",
+      "calledFunctions": [
+        "Shutdown"
+      ]
+    },
+    {
+      "name": "GetBnetLogFilestream",
+      "address": "00518c30",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00518c30"
+        }
+      ],
+      "namespace": "Bnclient",
+      "calledFunctions": [
+        "GetBnetLogFilestream",
+        "SLogCreate",
+        "atexit"
+      ],
+      "dh": "d1103e3b"
+    },
+    {
       "name": "LogIndent",
       "address": "00518c70",
       "lines": [

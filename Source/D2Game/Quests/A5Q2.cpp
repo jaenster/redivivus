@@ -14,7 +14,7 @@
 
 using ::D2Common::Units::GetGUIDInline;
 
-using ::D2Common::Units::GetAnimModeInline;
+using ::D2Common::Units::GetAnimMode;
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -249,7 +249,7 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
     D2BitBufferStrc* pBitBuffer = D2Common::Units::GetPlayerData(pQuestArgs->pPlayer)->pQuestRecord[pGame->nDifficulty];
     const BOOL bCompleted = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_Completed);
     const BOOL bJustCompleted = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_JustCompleted);
-    const int nNPCClassId = D2Common::Units::GetClassIdInline(pQuestArgs->pTarget);
+    const int nNPCClassId = D2Common::Units::GetClassId(pQuestArgs->pTarget);
     if (D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_RewardAwaits)) {
       AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nNPCClassId, 3);
       return;
@@ -440,7 +440,7 @@ void __fastcall MonsterKilledCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
         D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pRoom, &ppAdjacentRooms, &nAdjacentRooms);
         for (uint32_t i = 0; i < (uint32_t)nAdjacentRooms; ++i) {
           for (D2UnitStrc* pUnit = ppAdjacentRooms[i]->pUnitList; pUnit; pUnit = pUnit->pRoomNext) {
-            if (D2Common::Units::GetTypeInline(pUnit) == UNIT_MONSTER && UnitGetClass(pUnit) == MonsterUnitPOW && UnitGetMode(pUnit) != eD2MonsterAnimMode_ns::Dead && UnitGetMode(pUnit) != eD2MonsterAnimMode_ns::Death && D2Common::Collision::GetCollisionDistance(pUnit, pQuestArgs->pTarget) < 15) {
+            if (D2Common::Units::GetType(pUnit) == UNIT_MONSTER && UnitGetClass(pUnit) == MonsterUnitPOW && UnitGetMode(pUnit) != eD2MonsterAnimMode_ns::Dead && UnitGetMode(pUnit) != eD2MonsterAnimMode_ns::Death && D2Common::Collision::GetCollisionDistance(pUnit, pQuestArgs->pTarget) < 15) {
               pA5Q2Data->anWussieMonsterGUIDs[pA5Q2Data->nWussieMonsterCount] = D2Common::Units::GetGUIDInline(pUnit);
               pA5Q2Data->nWussieMonsterCount++;
               pA5Q2Data->nPrisonersFreed++;
@@ -861,7 +861,7 @@ void __fastcall OnBarricadeDestroyed(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
       for (uint32_t nRoom = 0; nRoom < nRoomCount; ++nRoom) {
         D2UnitStrc* pPrisoner = ppAdjacentRooms[nRoom]->pUnitList;
         while (pPrisoner) {
-          if (D2Common::Units::GetTypeInline(pPrisoner) == UNIT_MONSTER && UnitGetClass(pPrisoner) == 0x1b2 && UnitGetMode(pPrisoner) == eD2MonsterAnimMode_ns::Dead && D2Common::Collision::GetCollisionDistance(pPrisoner, pBarricadeUnit) < 15) {
+          if (D2Common::Units::GetType(pPrisoner) == UNIT_MONSTER && UnitGetClass(pPrisoner) == 0x1b2 && UnitGetMode(pPrisoner) == eD2MonsterAnimMode_ns::Dead && D2Common::Collision::GetCollisionDistance(pPrisoner, pBarricadeUnit) < 15) {
             break;
           }
 
@@ -976,7 +976,7 @@ void __fastcall PrisonerTimerCallback(D2QuestDataStrc * pQuestData, D2UnitStrc *
     D2QuestDataA5Q2Strc* pA5Q2Data = pQuestData->pQuestSpecificData.pA5Q2;
     for (; nPrisonerGroupIdx < (int)_countof(pA5Q2Data->anBarricadePortalGUID); ++nPrisonerGroupIdx) {
       if (nUnitGUID == pA5Q2Data->anBarricadePortalGUID[nPrisonerGroupIdx]) {
-        switch (GetAnimModeInline(pUnit)) {
+        switch (GetAnimMode(pUnit)) {
           case eD2MonsterAnimMode_ns::Neutral:
             D2Common::Units::ChangeAnimMode(pUnit, Walk);
             break;
@@ -1043,6 +1043,5 @@ void __fastcall OnWussieAllPrisonersFreed(::SGAMEDATA * pGame, D2UnitStrc * pUni
     SetStateAndBroadcast(pQuestData, 5, nullptr, (::fpExecuteOnUnitFunction)NotifyQuestState, 1);
 }
 
-static void * keep_00588010 = (0 ? (IncrementBarricadeGroupKills(*(D2QuestDataStrc * *)0, *(D2UnitStrc * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Game::Quests::QUESTS::A5Q2

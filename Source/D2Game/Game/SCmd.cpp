@@ -462,8 +462,8 @@ void __fastcall SendUnitChangeMonsterIDPathEx(D2ClientStrc * pClient, uint8_t nP
     }
 
     D2DynamicPathStrc* pDynamicPath = pUnit->pPath.pDynamicPath;
-    sPacket.wX = (uint16_t)D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
-    sPacket.wY = (uint16_t)D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
+    sPacket.wX = (uint16_t)D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+    sPacket.wY = (uint16_t)D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
     sPacket.nParam1 = nDistance;
     sPacket.nReserved = nHitClass;
     sPacket.nPathType = (uint8_t)D2Common::PATH::DynamicPath::GetPathType(pDynamicPath);
@@ -913,7 +913,7 @@ void __fastcall SendPlayerCommonStatChangeSmall(D2ClientStrc * pClient, uint16_t
     sQueuePacketForClient(pClient, pktBuf, nSize);
 }
 
-using ::D2Common::Units::GetTypeInline;
+using ::D2Common::Units::GetType;
 // @sourcefile .\GAME\SCmd.cpp
 // 1.14d mac: 001b1972
 void __fastcall SendSetSkillLevel(D2ClientStrc * pClient, D2UnitStrc * pUnit, uint16_t eSkill, uint8_t nBaseAmount, uint8_t bRemove)
@@ -942,7 +942,7 @@ void __fastcall SendSetSkillLevel(D2ClientStrc * pClient, D2UnitStrc * pUnit, ui
       }
     }
 
-    packet.unitType = (uint8_t)GetTypeInline(pUnit);
+    packet.unitType = (uint8_t)GetType(pUnit);
     packet.bRemove = bRemove;
     packet.skill = (uint16_t)eSkill;
     packet.packetId = 0x21;
@@ -1251,7 +1251,7 @@ static BOOL __stdcall sShouldSendPetLifeUpdate(D2UnitStrc * pRecipient, D2UnitSt
     if (pOwner != pRecipient) {
       return 0;
     }
-    D2UnitDataMonsterStrc* pMonsterData = GetTypeInline(pPet) == UNIT_MONSTER ? pPet->pUnitData.pUnitDataMonster : nullptr;
+    D2UnitDataMonsterStrc* pMonsterData = GetType(pPet) == UNIT_MONSTER ? pPet->pUnitData.pUnitDataMonster : nullptr;
     if (!pMonsterData) {
       return 0;
     }
@@ -2244,37 +2244,13 @@ void __thiscall WriteBooleanToBitBuffer(void * pThis, int32_t nBoolValue) {
     Fog::BitBuffer::WriteValueToBitBuffer((D2BitBufferStrc*)pThis, (uint32_t)(nBoolValue != 0), 1);
 }
 
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_9(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlags >> 9 & 1;
-}
-
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_10(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlagsEx >> 10 & 1;
-}
-
 // The unit's id, or -1 without a unit, as the original's header getter returns it.
-// codegen-chosen: forced-inline null-guarded id read
-static D2_FORCEINLINE int32_t UnitIdOrMinusOne(D2UnitStrc * p) {
+// codegen-chosen: inline null-guarded id read
+static inline int32_t UnitIdOrMinusOne(D2UnitStrc * p) {
     if (!p) {
       return -1;
     }
     return UnitGetId(p);
-}
-
-// The stat's ItemStatCost record, or null for an id outside the table.
-static D2_FORCEINLINE D2ItemStatCostTxt * AddMonster_GetItemStatCostTxt(int nStat) {
-    if (nStat >= 0 && nStat < D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
-      return &D2Common::ITEMS::Items::sgptDataTable->pTxtItemStatCost[nStat];
-    }
-    return 0;
 }
 
 // The 0xAC add-monster packet: a fixed head, then the bit stream of mode, components, unique info and stats.
@@ -2305,7 +2281,7 @@ void __fastcall SendAddMonster(D2ClientStrc * pClient, D2UnitStrc * pUnit) {
     D2SCmdNewMonsterExStrc tPacket;
     tPacket.nPacketId = 0xac;
     tPacket.nUnitGUID = UnitGetId(pUnit);
-    tPacket.nClassId = (uint16_t)D2Common::Units::GetClassIdInline(pUnit);
+    tPacket.nClassId = (uint16_t)D2Common::Units::GetClassId(pUnit);
     int nPosX;
     switch ((int)UnitGetType(pUnit)) {
       case UNIT_OBJECT:
@@ -2363,7 +2339,7 @@ void __fastcall SendAddMonster(D2ClientStrc * pClient, D2UnitStrc * pUnit) {
       Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, 0, 1);
     }
 
-    if (!Monsters::CheckMonUModList(pUnit) && !FlagBit_D2UnitStrc_eUnitFlags_9(pUnit)) {
+    if (!Monsters::CheckMonUModList(pUnit) && !D2Common::Units::CheckFlags(pUnit, UNITFLAG_ISMERC)) {
       Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, 0, 1);
     } else {
       Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, 1, 1);
@@ -2399,7 +2375,7 @@ void __fastcall SendAddMonster(D2ClientStrc * pClient, D2UnitStrc * pUnit) {
       }
     }
 
-    if (FlagBit_D2UnitStrc_eUnitFlagsEx_10(pUnit) && pUnit->eOwnerType == UNIT_PLAYER) {
+    if (D2Common::Units::CheckFlagWithMask(pUnit, UNITFLAGEX_STOREOWNERINFO) && pUnit->eOwnerType == UNIT_PLAYER) {
       Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, 1, 1);
       Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, pUnit->nOwnerGUID & 0x8fffffff, 31);
     } else {
@@ -2416,8 +2392,8 @@ void __fastcall SendAddMonster(D2ClientStrc * pClient, D2UnitStrc * pUnit) {
           uint16_t nLayer = aStats[i].uKey.sKey.wSubIndex;
           int nStat = aStats[i].uKey.sKey.wStatIndex;
           int nValue = aStats[i].nStatValue;
-          // codegen-chosen: the record looked up from the buffer's stat id again, through a forced-inline getter
-          D2ItemStatCostTxt* pItemStatCostTxt = AddMonster_GetItemStatCostTxt(aStats[i].uKey.sKey.wStatIndex);
+          // codegen-chosen: the record looked up from the buffer's stat id again
+          D2ItemStatCostTxt* pItemStatCostTxt = D2Common::DATATBLS::ItemStats::ItemStatCostGetLine(aStats[i].uKey.sKey.wStatIndex);
           if (pItemStatCostTxt && pItemStatCostTxt->aItemStatFlags[0] & Fog::BitBuffer::gadwBitMasks[0] && pItemStatCostTxt->sendBits > 0) {
             if (!bStatsSent) {
               bStatsSent = TRUE;

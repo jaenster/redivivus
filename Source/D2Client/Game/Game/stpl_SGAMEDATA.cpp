@@ -78,7 +78,7 @@ void __fastcall PlacementCopyConstructor(StormLinkedListStrc * pList, int32_t * 
     pList->head.pNext = ~(uintptr_t)pHeadLink;
 }
 
-template<> __attribute__((noinline)) inline void TSGrowableArray<SGAMEDATA>::Destructor() {
+template<> void TSGrowableArray<SGAMEDATA>::Destructor() {
     uint32_t nIndex;
     nIndex = 0;
     if (this->m_count > 0) {
@@ -201,7 +201,7 @@ template<> TSHashObjectChunk<::SGAMEDATA, HASHKEY_NONE>* TSHashObjectChunk<SGAME
     return this;
 }
 
-template<> __attribute__((noinline)) inline void TSExplicitList<SGAMEDATA, -572662307>::LinkNode(::SGAMEDATA * pNode, uint32_t nLinkType, ::SGAMEDATA * pExisting) {
+template<> void TSExplicitList<SGAMEDATA, -572662307>::LinkNode(::SGAMEDATA * pNode, uint32_t nLinkType, ::SGAMEDATA * pExisting) {
     TSLink<::SGAMEDATA>* pLink;
     TSLink<::SGAMEDATA>* pNodeLink;
     if (pNode) {

@@ -105,23 +105,11 @@ void __fastcall SetEaxEnvironment(int32_t nEnvId) {
     gnCurrentEaxEnvironmentId = nEnvId;
 }
 
-// Unreferenced in the original. VC8 keeps EDX (the dead slot __thiscall leaves) as its scratch
-// register only in a file-local function that has a caller, so for VC8 the function is static
-// and SOUND_KeepMatchesSoundId calls it.
-// codegen-chosen: file-local under VC8 with an added caller
-#if defined(_MSC_VER) && _MSC_VER < 1800
-static __declspec(noinline)
-#endif
-uint32_t __fastcall MatchesSoundId(intptr_t pSoundEntry, int, int32_t nSoundId) {
+// SoundChannelFind's test of a playing sound. The call is expanded there, and the original keeps
+// the out-of-line copy too.
+static inline uint32_t __fastcall MatchesSoundId(intptr_t pSoundEntry, int, int32_t nSoundId) {
     return (uint32_t)(((D2SoundChannelStrc*)pSoundEntry)->nSoundId == nSoundId);
 }
-
-#if defined(_MSC_VER) && _MSC_VER < 1800
-void __fastcall SOUND_KeepMatchesSoundId(intptr_t pSoundEntry, int32_t nSoundId) {
-    // VC8 sees the translated __fastcall form, with the EDX slot as the middle argument.
-    MatchesSoundId(pSoundEntry, 0, nSoundId);
-}
-#endif
 
 void __fastcall DetachUnit(D2ClientSoundChannelStrc * pSoundEntry) {
     if (!pSoundEntry->pActiveSound) {
@@ -272,7 +260,7 @@ D2ClientSoundChannelStrc * __fastcall SoundChannelFind(int32_t nId) {
       bIsPlaying = D2Sound::Src::D2SoundSmp::IsPlaying(pCur->pSoundSmp);
       if (bIsPlaying) {
         pPlayingSound = *ppActiveSound;
-        if (pPlayingSound && pPlayingSound->nSoundId == nId && (!pBestChannel || pPlayingSound->nScheduledTime < pBestChannel->pActiveSound->nScheduledTime)) {
+        if (pPlayingSound && MatchesSoundId((intptr_t)pPlayingSound, 0, nId) && (!pBestChannel || pPlayingSound->nScheduledTime < pBestChannel->pActiveSound->nScheduledTime)) {
           pBestChannel = pCur;
         }
       }

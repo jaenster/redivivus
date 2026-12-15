@@ -40,7 +40,7 @@
 #include "Source/D2Game/Objects/Objects.data.h"
 #include "Source/D2Headers/D2UnitAccess.h"
 
-using ::D2Common::Units::GetTypeInline;
+using ::D2Common::Units::GetType;
 
 using ::D2Common::Units::GetGUIDInline;
 
@@ -91,6 +91,34 @@ static unsigned short QServerNextToken = 0x1; D2_STATIC_GUARD(QServerNextToken, 
 uint32_t GameSeed = -0x1; D2_GLOBAL_GUARD(GameSeed, "GameSeed");
 static uint32_t dwCycleLastSecond = 0x19; D2_STATIC_GUARD(dwCycleLastSecond, "dwCycleLastSecond");
 static int32_t Frames_PerSecond = 0x19; D2_STATIC_GUARD(Frames_PerSecond, "Frames_PerSecond");
+// The default server callbacks, in the order of their declarations. No code reads the table.
+FARPROC gapServerCallbacks_00731018[25] = {
+    (FARPROC)&D2Game::GAME::Server::CloseGameCallback,
+    (FARPROC)&D2Game::GAME::Server::LeaveGameCallback,
+    (FARPROC)&D2Game::GAME::Server::GetDatabaseCharacterCallback,
+    (FARPROC)&D2Game::GAME::Server::SaveDatabaseCharacterCallback,
+    (FARPROC)&D2Game::GAME::Server::LogMessageCallback,
+    (FARPROC)&D2Game::GAME::Server::EnterGameCallback,
+    (FARPROC)&D2Game::GAME::Server::FindPlayerTokenCallback,
+    (FARPROC)&D2Game::GAME::Server::SaveDatabaseGuildCallback,
+    (FARPROC)&D2Game::GAME::Server::UnlockDatabaseCharacterCallback,
+    (FARPROC)&D2Game::GAME::Server::Unknown7,
+    (FARPROC)&D2Game::GAME::Server::UpdateCharacterLadderCallback,
+    (FARPROC)&D2Game::GAME::Server::UpdateGameInformationCallback,
+    (FARPROC)&D2Game::GAME::Server::SendSystemInfoCallback,
+    (FARPROC)&D2Game::GAME::Server::SetGameDataCallback,
+    (FARPROC)&D2Game::GAME::Server::RelockDatabaseCharacterCallback,
+    (FARPROC)&D2Game::GAME::Server::LoadCompleteCallback,
+    (FARPROC)&D2Game::GAME::Server::Unknown8,
+    (FARPROC)&D2Game::GAME::Server::Unknown9,
+    (FARPROC)&D2Game::GAME::Server::Unknown10,
+    (FARPROC)&D2Game::GAME::Server::Unknown11,
+    (FARPROC)&D2Game::GAME::Server::Unknown12,
+    (FARPROC)&D2Game::GAME::Server::GetDatabaseFileTimeCallback,
+    (FARPROC)&D2Game::GAME::Server::Unknown13,
+    (FARPROC)&D2Game::GAME::Server::Unknown14,
+    (FARPROC)&D2Game::GAME::Server::Unknown15
+}; D2_GLOBAL_GUARD(gapServerCallbacks_00731018, "gapServerCallbacks_00731018");
 static D2UnitIdToNameFunc PFN_UnitTypeCallbackTable[5] = { &D2Game::GAME::Server::GetPlayerClassName, &D2Game::GAME::Server::MonsterIdToName, &D2Game::GAME::Server::ObjectIdToName, &D2Game::GAME::Server::ItemIdToName, &D2Game::GAME::Server::MissileIdToname }; D2_STATIC_GUARD(PFN_UnitTypeCallbackTable, "PFN_UnitTypeCallbackTable");
 // also labelled: lpCritical_GenerateToken, lpCriticalSection_00882d18
 static _RTL_CRITICAL_SECTION gQServerGameListCs = {}; D2_STATIC_GUARD(gQServerGameListCs, "gQServerGameListCs");
@@ -969,8 +997,8 @@ void HandleAnyIncomingPacket() {
 // Body continues at 0052d0b4, the JZ target of 0052d095 - a branch, not a call. Ghidra had a CALL_RETURN flow override there and a separate function named '_NullSub0'; that made EBP look like a parameter and turned this frame's locals into wild pointers.
 // Retired notes from '_NullSub0':
 // NOTE: Callee-saved register params inferred (medium confidence): pGameStrc (EDI): SGAMEDATA*
-static void __stdcall QServerCleanupUnitChain(D2UnitStrc * * pUnitHead, ::SGAMEDATA * pGame) {
-    D2UnitStrc* pUnit = pUnitHead[0x1d];
+static inline void __stdcall QServerCleanupUnitChain(D2RoomStrc * pRoom, ::SGAMEDATA * pGame) {
+    D2UnitStrc* pUnit = pRoom->pUnitList;
     while (pUnit) {
       D2UnitStrc* pNextUnit;
       pNextUnit = pUnit->pRoomNext;
@@ -980,7 +1008,7 @@ static void __stdcall QServerCleanupUnitChain(D2UnitStrc * * pUnitHead, ::SGAMED
 }
 
 // NOTE: Callee-saved register params inferred (medium confidence): pRoomStrc (ESI): D2RoomStrc*, pGameStrc (EDI): SGAMEDATA*
-static void __stdcall PopulateRoom(::SGAMEDATA * pGameStrc, D2RoomStrc * pRoomStrc) {
+static inline void __stdcall PopulateRoom(::SGAMEDATA * pGameStrc, D2RoomStrc * pRoomStrc) {
     UNIT::SUnit::SpawnPresetUnitsForRoom(pGameStrc, pRoomStrc);
     UNIT::SUnitInactive::RoomInit(pGameStrc, pRoomStrc);
     Objects::PopulateRoomObjects(pGameStrc, pRoomStrc);
@@ -991,10 +1019,7 @@ static void __stdcall PopulateRoom(::SGAMEDATA * pGameStrc, D2RoomStrc * pRoomSt
 void __fastcall SetSomeRoomFlags(::SGAMEDATA * pGame, D2RoomStrc * pRoom) {
     Monsters::Spawn::TrySpawnWanderingMonster(pGame, pRoom);
     if (!(pRoom->eFlags & 1)) {
-      UNIT::SUnit::SpawnPresetUnitsForRoom(pGame, pRoom);
-      UNIT::SUnitInactive::RoomInit(pGame, pRoom);
-      Objects::PopulateRoomObjects(pGame, pRoom);
-      Monsters::Spawn::SpawnRoomMonsters(pGame, pRoom);
+      PopulateRoom(pGame, pRoom);
       pRoom->eFlags |= 1;
       D2Common::DUNGEON::Dungeon::DrlgRoomSetUnitInactiveProcessed(pRoom, 1);
       return;
@@ -1027,10 +1052,7 @@ static void sInitNewRooms(::SGAMEDATA * pGame) {
         for (pRoomLoop = D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomFromAct(pAct); pRoomLoop; pRoomLoop = pRoomLoop->pDrlgRoomNext) {
           Monsters::Spawn::TrySpawnWanderingMonster(pGame, pRoomLoop);
           if (!(pRoomLoop->eFlags & 1)) {
-            UNIT::SUnit::SpawnPresetUnitsForRoom(pGame, pRoomLoop);
-            UNIT::SUnitInactive::RoomInit(pGame, pRoomLoop);
-            Objects::PopulateRoomObjects(pGame, pRoomLoop);
-            Monsters::Spawn::SpawnRoomMonsters(pGame, pRoomLoop);
+            PopulateRoom(pGame, pRoomLoop);
             pRoomLoop->eFlags |= 1;
             D2Common::DUNGEON::Dungeon::DrlgRoomSetUnitInactiveProcessed(pRoomLoop, 1);
           } else {
@@ -1059,8 +1081,6 @@ void __stdcall FreeIdleRooms(::SGAMEDATA * pGame) {
     int32_t nIdleTicks;
     BOOL bCanUntile;
     D2RoomStrc* pRoom;
-    D2UnitStrc* pUnit;
-    D2UnitStrc* pUnitNext;
     D2DrlgActStrc** ppActLoop = pGame->pAct;
     int nActRemaining = 5;
     do {
@@ -1072,12 +1092,7 @@ void __stdcall FreeIdleRooms(::SGAMEDATA * pGame) {
           if (nIdleTicks > 10) {
             bCanUntile = D2Common::DUNGEON::Dungeon::DrlgRoomTestRoomCanUntile(*ppActLoop, pRoom);
             if (bCanUntile) {
-              pUnit = pRoom->pUnitList;
-              while (pUnit) {
-                pUnitNext = pUnit->pRoomNext;
-                UNIT::SUnitInactive::SaveOrFreeUnit(pGame, pUnit);
-                pUnit = pUnitNext;
-              }
+              QServerCleanupUnitChain(pRoom, pGame);
 
               D2Common::DUNGEON::Dungeon::DrlgRoomRemoveRoomFromAct(*ppActLoop, pRoom);
             }
@@ -1091,7 +1106,7 @@ void __stdcall FreeIdleRooms(::SGAMEDATA * pGame) {
 }
 
 // Frees the dungeon data of each of the game's acts that exists.
-static D2_FORCEINLINE void FreeActDungeons(::SGAMEDATA * pGame) {
+static inline void FreeActDungeons(::SGAMEDATA * pGame) {
     for (int nAct = 0; nAct < (int)_countof(pGame->pAct); nAct++) {
       if (pGame->pAct[nAct]) {
         D2Common::DUNGEON::Dungeon::FreeDungeons(pGame->pAct[nAct]);
@@ -1679,7 +1694,7 @@ void __fastcall RemoveObject(D2ClientStrc * pClient, D2UnitStrc * pUnit) {
       }
 
       if (pUnitRoom == pRoom) {
-        SCmd::SendRemoveUnit(pClient, 10, GetTypeInline(pUnit), GetGUIDInline(pUnit));
+        SCmd::SendRemoveUnit(pClient, 10, GetType(pUnit), GetGUIDInline(pUnit));
         return;
       }
     }
@@ -3380,11 +3395,5 @@ void StaticInitFramesTimeBetweenFrames() {
     Frames_TimeBetweenFrames = (int)(1000 / Frames_PerSecond);
 }
 
-static void * keep_0052c7c0 = (0 ? (ClearGameToken(*(uint32_t *)0), (void *)0) : (void *)0);
-static void * keep_0052e260 = (0 ? (SendPendingSaveFile(*(::SGAMEDATA * *)0, *(D2ClientStrc * *)0), (void *)0) : (void *)0);
-static void * keep_0052d2e0 = (0 ? (FreeActDungeons(*(::SGAMEDATA * *)0), (void *)0) : (void *)0);
-static void * keep_0052d090 = (0 ? (QServerCleanupUnitChain(*(D2UnitStrc * * *)0, *(::SGAMEDATA * *)0), (void *)0) : (void *)0);
-static void * keep_0052d0c0 = (0 ? (PopulateRoom(*(::SGAMEDATA * *)0, *(D2RoomStrc * *)0), (void *)0) : (void *)0);
-static void * keep_0052f160 = (0 ? (GetUnitList(*(uint16_t *)0, *(D2Game_Line0x13af * *)0, *(uint32_t *)0), (void *)0) : (void *)0);
 
 } // namespace D2Game::GAME::Server

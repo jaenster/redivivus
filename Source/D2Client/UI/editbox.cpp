@@ -29,7 +29,6 @@
 #include "Source/D2CMP/Src/Tilecmp.h"
 #include "Source/D2Client/ClientModeInGame.h"
 #include "Source/D2Client/Engine/Cursor.h"
-#include "Source/D2Client/D2BNetGatewayAccessStr.h"
 #include "Source/D2Client/D2Client.globals.h"
 #include "Source/D2Client/D2SCmdTransactionResultsStrc.h"
 #include "Source/D2Client/D2GfxMemoryStrc.h"
@@ -157,51 +156,29 @@ typedef int (*fpEditBoxOnEnter)();
 typedef _EXCEPTION_DISPOSITION (*pfnEHHandlerRoutine)(EHExceptionRecord * pExceptionRecord, EHRegistrationNode * pRegistrationNode, _CONTEXT * pContext, void * pDispatcherContext);
 #endif
 
-namespace D2Client::UI::Editbox::EditBoxImplementation {
-
-void __thiscall Destructor(::EditBoxImplementation * pThis) {
-    // Frame slots -16..-4 are ONE object: &pPrevExcList is passed out and the callee reaches the rest by byte offset.
-    // Separate locals let the compiler reorder them, so the run is one struct.
-    struct __frame0_t {
-      void* pPrevExcList;
-      PFN_CrtExceptionFilter* pExcHandler;
-      int32_t dwExcState;
-    };
-    static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 12, "frame group __frame0_t must reproduce the Ghidra frame layout");
-    __frame0_t __frame0;
-    struct EhState0 {
-      ::EditBoxImplementation* pThis;
-      __forceinline EhState0(::EditBoxImplementation* pThis_) {
-        this->pThis = pThis_;
-        pThis->pVtable = (EditBoxImplementationVtable*)(void*)EditBoxImplementation::vftable;
-      }
-      __forceinline ~EhState0() {
-        ((UIWidgetBase*)pThis)->~UIWidgetBase();
-      }
-    };
-    EhState0 eh0{pThis};
-    if (pThis->wszString) {
-      D2_FREE_AT(pThis->wszString, ".\\UI\\editbox.cpp", 0x8e);
-      pThis->wszString = 0;
+EditBoxImplementation::~EditBoxImplementation() {
+    if (this->wszString) {
+      D2_FREE_AT(this->wszString, ".\\UI\\editbox.cpp", 0x8e);
+      this->wszString = 0;
     }
-    if (pThis->wszScratch) {
-      D2_FREE_AT(pThis->wszScratch, ".\\UI\\editbox.cpp", 0x93);
-      pThis->wszScratch = 0;
+    if (this->wszScratch) {
+      D2_FREE_AT(this->wszScratch, ".\\UI\\editbox.cpp", 0x93);
+      this->wszScratch = 0;
     }
 
-    Core::Archive::DC6FreeAndDelete((DC6*)pThis->pDC6);
+    D2Client::Core::Archive::DC6FreeAndDelete((DC6*)this->pDC6);
 }
 
-void __thiscall SetNumericOnly(::EditBoxImplementation * pThis, BOOL bNumericOnly) {
-    pThis->bNumericOnly = bNumericOnly;
+void EditBoxImplementation::SetNumericOnly(BOOL bNumericOnly) {
+    this->bNumericOnly = bNumericOnly;
 }
 
-void __thiscall Draw(::EditBoxImplementation * pThis) {
-    pThis->nBlinkTick++;
-    if (pThis->bDrawFrame) {
-      Engine::Gfx::DrawSolidRectExBySize(pThis->nTextX - 10, pThis->nTextY - 0x10, pThis->nWidth, 0x12, 0, DRAW_LESSTRANSPARENT);
+void EditBoxImplementation::Draw() {
+    this->nBlinkTick++;
+    if (this->bDrawFrame) {
+      D2Client::Engine::Gfx::DrawSolidRectExBySize(this->nTextX - 10, this->nTextY - 0x10, this->nWidth, 0x12, 0, DRAW_LESSTRANSPARENT);
     }
-    D2Win::Src::D2WinFont::SetAndReturnLastFont(pThis->nFont);
+    D2Win::Src::D2WinFont::SetAndReturnLastFont(this->nFont);
 
     uint16_t szLineBuf[200];
     for (int i = 0; i < (int)_countof(szLineBuf); i++) {
@@ -215,48 +192,48 @@ void __thiscall Draw(::EditBoxImplementation * pThis) {
     szCursorChar[0] = '_';
     D2Lang::Unicode::UNISYS::win2Unicode(szCursorWchar, szCursorChar, _countof(szCursorWchar));
 
-    if ((pThis->bCursorVisible && pThis->nBlinkTick % 20 == 0) || (!pThis->bCursorVisible && pThis->nBlinkTick % 10 == 0)) {
-      pThis->bCursorVisible = !pThis->bCursorVisible;
+    if ((this->bCursorVisible && this->nBlinkTick % 20 == 0) || (!this->bCursorVisible && this->nBlinkTick % 10 == 0)) {
+      this->bCursorVisible = !this->bCursorVisible;
     }
 
-    if (pThis->nMaxLines == 1) {
+    if (this->nMaxLines == 1) {
       int nStart = 0;
-      if (D2Win::Src::D2WinFont::DrawText0(pThis->wszString) > pThis->nWidth) {
-        const int nLength = D2Lang::Unicode::UNISYS::strlen(pThis->wszString);
+      if (D2Win::Src::D2WinFont::DrawText0(this->wszString) > this->nWidth) {
+        const int nLength = D2Lang::Unicode::UNISYS::strlen(this->wszString);
         for (nStart = 0; nStart < nLength; ++nStart) {
-          if (D2Win::Src::D2WinFont::DrawText0(&pThis->wszString[nStart]) <= pThis->nWidth) {
+          if (D2Win::Src::D2WinFont::DrawText0(&this->wszString[nStart]) <= this->nWidth) {
             break;
           }
         }
       }
 
-      D2Win::Src::D2WinFont::D2WinFontDrawText(&pThis->wszString[nStart], pThis->nTextX, pThis->nTextY, 0, 0);
-      if (pThis->nCursorPos < (int)pThis->nMaxLength && pThis->bCursorVisible && pThis->nCursorPos <= pThis->nTextLength) {
-        if (D2Lang::Unicode::UNISYS::strlen(&pThis->wszString[nStart])) {
-          D2Lang::Unicode::UNISYS::strcpy(pThis->wszScratch, pThis->wszString);
-          pThis->wszScratch[pThis->nCursorPos] = L'\0';
-          D2Win::Src::D2WinFont::D2WinFontDrawText(szCursorWchar, D2Win::Src::D2WinFont::DrawText0(pThis->wszScratch) + pThis->nTextX, pThis->nTextY, 0, 0);
+      D2Win::Src::D2WinFont::D2WinFontDrawText(&this->wszString[nStart], this->nTextX, this->nTextY, 0, 0);
+      if (this->nCursorPos < (int)this->nMaxLength && this->bCursorVisible && this->nCursorPos <= this->nTextLength) {
+        if (D2Lang::Unicode::UNISYS::strlen(&this->wszString[nStart])) {
+          D2Lang::Unicode::UNISYS::strcpy(this->wszScratch, this->wszString);
+          this->wszScratch[this->nCursorPos] = L'\0';
+          D2Win::Src::D2WinFont::D2WinFontDrawText(szCursorWchar, D2Win::Src::D2WinFont::DrawText0(this->wszScratch) + this->nTextX, this->nTextY, 0, 0);
         } else {
-          D2Win::Src::D2WinFont::D2WinFontDrawText(szCursorWchar, pThis->nTextX, pThis->nTextY, 0, 0);
+          D2Win::Src::D2WinFont::D2WinFontDrawText(szCursorWchar, this->nTextX, this->nTextY, 0, 0);
         }
       }
       return;
     }
 
     int nLineCount;
-    D2TextLineStrc* pLine = D2Win::Src::D2WinFont::WordWrapString(pThis->wszString, &nLineCount, pThis->nWidth);
+    D2TextLineStrc* pLine = D2Win::Src::D2WinFont::WordWrapString(this->wszString, &nLineCount, this->nWidth);
     int nLine = 0;
     int nChars = 0;
     int bDone = 0;
     while (pLine) {
-      D2Win::Src::D2WinFont::D2WinFontDrawText(pLine->wszLine, pThis->nTextX, pThis->nTextY + 20 * nLine, 0, 0);
+      D2Win::Src::D2WinFont::D2WinFontDrawText(pLine->wszLine, this->nTextX, this->nTextY + 20 * nLine, 0, 0);
       const int nLength = D2Lang::Unicode::UNISYS::strlen(pLine->wszLine);
       D2TextLineStrc* pNext = pLine->pNext;
       nChars += nLength;
       ++nLine;
-      if (pThis->nCursorPos < (int)pThis->nMaxLength && pThis->bCursorVisible && nChars >= pThis->nCursorPos && !bDone) {
+      if (this->nCursorPos < (int)this->nMaxLength && this->bCursorVisible && nChars >= this->nCursorPos && !bDone) {
         bDone = 1;
-        int nColumn = pThis->nCursorPos - nChars + nLength;
+        int nColumn = this->nCursorPos - nChars + nLength;
         if (nColumn < 0) {
           nColumn = 0;
         }
@@ -266,86 +243,86 @@ void __thiscall Draw(::EditBoxImplementation * pThis) {
           }
           D2Lang::Unicode::UNISYS::strcpy(szLineBuf, pLine->wszLine);
           szLineBuf[nColumn] = L'\0';
-          D2Win::Src::D2WinFont::D2WinFontDrawText(szCursorWchar, D2Win::Src::D2WinFont::DrawText0(szLineBuf) + pThis->nTextX, pThis->nTextY + 20 * (nLine - 1), 0, 0);
+          D2Win::Src::D2WinFont::D2WinFontDrawText(szCursorWchar, D2Win::Src::D2WinFont::DrawText0(szLineBuf) + this->nTextX, this->nTextY + 20 * (nLine - 1), 0, 0);
         } else {
-          D2Win::Src::D2WinFont::D2WinFontDrawText(szCursorWchar, pThis->nTextX, pThis->nTextY + 20 * (nLine - 1), 0, 0);
+          D2Win::Src::D2WinFont::D2WinFontDrawText(szCursorWchar, this->nTextX, this->nTextY + 20 * (nLine - 1), 0, 0);
         }
       }
       D2_FREE_AT(pLine->wszLine, ".\\UI\\editbox.cpp", 0x103);
       D2_FREE_AT(pLine, ".\\UI\\editbox.cpp", 0x104);
       pLine = pNext;
     }
-    if (!nLine && pThis->bCursorVisible) {
-      D2Win::Src::D2WinFont::D2WinFontDrawText(szCursorWchar, pThis->nTextX, pThis->nTextY, 0, 0);
+    if (!nLine && this->bCursorVisible) {
+      D2Win::Src::D2WinFont::D2WinFontDrawText(szCursorWchar, this->nTextX, this->nTextY, 0, 0);
     }
 }
 
 // Formats nNumber as decimal text and stores it as the edit box text.
 // EditBoxImplementation vtable slot 15.
-void __thiscall SetNumber(::EditBoxImplementation * pThis, int nNumber) {
+void EditBoxImplementation::SetNumber(int nNumber) {
     char szNumBuf[20];
     char cCh;
     sprintf(szNumBuf, "%d", nNumber);
     int nLen = (int)strlen(szNumBuf);
-    uint32_t nMaxLen = (uint32_t)pThis->nMaxLength;
+    uint32_t nMaxLen = (uint32_t)this->nMaxLength;
     if ((uint32_t)nLen > nMaxLen) {
       ((uint8_t*)&szNumBuf - 1)[nMaxLen] = 0;
     }
 
-    D2Lang::Unicode::UNISYS::win2Unicode(pThis->wszString, szNumBuf, nMaxLen);
-    int32_t nWideLen = D2Lang::Unicode::UNISYS::strlen(pThis->wszString);
-    pThis->nCursorPos = nWideLen;
-    pThis->nTextLength = nWideLen;
+    D2Lang::Unicode::UNISYS::win2Unicode(this->wszString, szNumBuf, nMaxLen);
+    int32_t nWideLen = D2Lang::Unicode::UNISYS::strlen(this->wszString);
+    this->nCursorPos = nWideLen;
+    this->nTextLength = nWideLen;
 }
 
 // Converts the narrow string szText to wide text and stores it as the edit box text.
 // EditBoxImplementation vtable slot 14.
-void __thiscall SetText(::EditBoxImplementation * pThis, char * szText) {
-    D2Lang::Unicode::UNISYS::win2Unicode(pThis->wszString, szText, (uint32_t)pThis->nMaxLength);
-    int32_t nwszStringSize = D2Lang::Unicode::UNISYS::strlen(pThis->wszString);
-    pThis->nCursorPos = nwszStringSize;
-    pThis->nTextLength = nwszStringSize;
+void EditBoxImplementation::SetText(char * szText) {
+    D2Lang::Unicode::UNISYS::win2Unicode(this->wszString, szText, (uint32_t)this->nMaxLength);
+    int32_t nwszStringSize = D2Lang::Unicode::UNISYS::strlen(this->wszString);
+    this->nCursorPos = nwszStringSize;
+    this->nTextLength = nwszStringSize;
 }
 
-int __thiscall GetValue(::EditBoxImplementation * pThis) {
+int EditBoxImplementation::GetValue() {
     char szUtf8Buf[100];
-    int32_t nWideLen = D2Lang::Unicode::UNISYS::strlen(pThis->wszString);
+    int32_t nWideLen = D2Lang::Unicode::UNISYS::strlen(this->wszString);
     if (!nWideLen) {
       return 0;
     }
 
-    D2Lang::WideCharToUTF8(szUtf8Buf, (const UnicodeChar*)pThis->wszString, (uint32_t)pThis->nMaxLength);
+    D2Lang::WideCharToUTF8(szUtf8Buf, (const UnicodeChar*)this->wszString, (uint32_t)this->nMaxLength);
     uint32_t nResult = atoi(szUtf8Buf);
-    return (int)nResult > pThis->nMaxValue ? 0 : nResult;
+    return (int)nResult > this->nMaxValue ? 0 : nResult;
 }
 
-void __thiscall GetText(::EditBoxImplementation * pThis, char * szBuffer) {
-    D2Lang::WideCharToUTF8(szBuffer, (const UnicodeChar*)pThis->wszString, (uint32_t)pThis->nMaxLength);
+void EditBoxImplementation::GetText(char * szBuffer) {
+    D2Lang::WideCharToUTF8(szBuffer, (const UnicodeChar*)this->wszString, (uint32_t)this->nMaxLength);
 }
 
-int __thiscall GetRepeatDelta(::EditBoxImplementation * pThis) {
+int EditBoxImplementation::GetRepeatDelta() {
     return 0;
 }
 
-int __thiscall OnMouseDown(::EditBoxImplementation * pThis, D2UIMouseMsgStrc * pMsg) {
-    pThis->bHasFocus = 1;
+int EditBoxImplementation::OnMouseDown(D2UIMouseMsgStrc * pMsg) {
+    this->bHasFocus = 1;
     return 0;
 }
 
-int __thiscall OnMouseWheel(::EditBoxImplementation * pThis, D2UIMouseMsgStrc * pMsg) {
+int EditBoxImplementation::OnMouseWheel(D2UIMouseMsgStrc * pMsg) {
     return 0;
 }
 
-int __thiscall OnMouseUp(::EditBoxImplementation * pThis, D2UIMouseMsgStrc * pMsg) {
-    if (pThis->bHasFocus) {
-      pThis->nBlinkTick = 0;
-      pThis->bHasFocus = 0;
+int EditBoxImplementation::OnMouseUp(D2UIMouseMsgStrc * pMsg) {
+    if (this->bHasFocus) {
+      this->nBlinkTick = 0;
+      this->bHasFocus = 0;
     }
 
     return 0;
 }
 
-int __thiscall OnChar(::EditBoxImplementation * pThis, D2UIMouseMsgStrc * pMsg) {
+int EditBoxImplementation::OnChar(D2UIMouseMsgStrc * pMsg) {
     uint32_t nLimit;
     D2TextLineStrc* pMemoryToFree;
     int32_t nWideLen;
@@ -355,7 +332,7 @@ int __thiscall OnChar(::EditBoxImplementation * pThis, D2UIMouseMsgStrc * pMsg) 
     int nLineCount;
     uint32_t nInsertPos;
     D2TextLineStrc* pNextWordWrapNode;
-    if (!pThis->bAllowKeyRepeat && pMsg->uLParam.nLParam & 0x40000000U) {
+    if (!this->bAllowKeyRepeat && pMsg->uLParam.nLParam & 0x40000000U) {
       return 1;
     }
     if (pMsg->nWParam > 0x7f) {
@@ -367,38 +344,38 @@ int __thiscall OnChar(::EditBoxImplementation * pThis, D2UIMouseMsgStrc * pMsg) 
 
     uint8_t nCharCode;
     nCharCode = (uint8_t)pMsg->nWParam;
-    if (pThis->pfnCharFilter) {
-      bIsValidChar = pThis->pfnCharFilter((::UIWidget*)pThis, pMsg);
+    if (this->pfnCharFilter) {
+      bIsValidChar = this->pfnCharFilter((::UIWidget*)this, pMsg);
       apply_char:
       if (nCharCode == 8) {
-        if (pThis->nTextLength > 0) {
-          int nCursor = pThis->nCursorPos;
-          if (nCursor != pThis->nTextLength && nCursor) {
-            for (int i = nCursor - 1; i < (pThis->nTextLength < (int)pThis->nMaxLength ? pThis->nTextLength : (int)pThis->nMaxLength) - 1; i++) {
-              pThis->wszString[i] = pThis->wszString[i + 1];
+        if (this->nTextLength > 0) {
+          int nCursor = this->nCursorPos;
+          if (nCursor != this->nTextLength && nCursor) {
+            for (int i = nCursor - 1; i < (this->nTextLength < (int)this->nMaxLength ? this->nTextLength : (int)this->nMaxLength) - 1; i++) {
+              this->wszString[i] = this->wszString[i + 1];
             }
           }
 
-          pThis->wszString[pThis->nTextLength - 1] = L'\0';
-          pThis->nTextLength--;
+          this->wszString[this->nTextLength - 1] = L'\0';
+          this->nTextLength--;
         }
-        if (pThis->nCursorPos) {
-          pThis->nCursorPos--;
+        if (this->nCursorPos) {
+          this->nCursorPos--;
         }
 
         pMsg->dwResult = 0;
         goto consume_char;
       }
       if (nCharCode == 0x2e) {
-        if (pThis->nTextLength > 0) {
-          int nCursor = pThis->nCursorPos;
-          if (nCursor != pThis->nTextLength) {
-            for (int i = nCursor; i < (pThis->nTextLength < (int)pThis->nMaxLength ? pThis->nTextLength : (int)pThis->nMaxLength); i++) {
-              pThis->wszString[i] = pThis->wszString[i + 1];
+        if (this->nTextLength > 0) {
+          int nCursor = this->nCursorPos;
+          if (nCursor != this->nTextLength) {
+            for (int i = nCursor; i < (this->nTextLength < (int)this->nMaxLength ? this->nTextLength : (int)this->nMaxLength); i++) {
+              this->wszString[i] = this->wszString[i + 1];
             }
 
-            pThis->wszString[pThis->nTextLength - 1] = L'\0';
-            pThis->nTextLength--;
+            this->wszString[this->nTextLength - 1] = L'\0';
+            this->nTextLength--;
           }
         }
 
@@ -406,36 +383,36 @@ int __thiscall OnChar(::EditBoxImplementation * pThis, D2UIMouseMsgStrc * pMsg) 
         goto consume_char;
       }
       if (bIsValidChar) {
-        nTextLen = (uint32_t)pThis->nMaxLength;
-        nLimit = pThis->nTextLength;
+        nTextLen = (uint32_t)this->nMaxLength;
+        nLimit = this->nTextLength;
         if ((int)nLimit < (int)(nTextLen - 1)) {
-          nInsertPos = pThis->nCursorPos;
+          nInsertPos = this->nCursorPos;
           if (nInsertPos == nLimit) {
-            pThis->wszString[nInsertPos] = (short int)(char)nCharCode;
-            pThis->nCursorPos++;
-            pThis->wszString[pThis->nCursorPos] = L'\0';
-            pThis->nTextLength++;
+            this->wszString[nInsertPos] = (short int)(char)nCharCode;
+            this->nCursorPos++;
+            this->wszString[this->nCursorPos] = L'\0';
+            this->nTextLength++;
           } else {
             if ((int)nLimit >= (int)nTextLen) {
               nLimit = nTextLen;
             }
             if ((int)nLimit >= (int)nInsertPos) {
               do {
-                pThis->wszString[nLimit] = pThis->wszString[nLimit - 1];
+                this->wszString[nLimit] = this->wszString[nLimit - 1];
                 nLimit--;
-              } while ((int)nLimit >= pThis->nCursorPos);
+              } while ((int)nLimit >= this->nCursorPos);
             }
-            if (pThis->nTextLength < (int)(uint32_t)pThis->nMaxLength) {
-              pThis->nTextLength++;
+            if (this->nTextLength < (int)(uint32_t)this->nMaxLength) {
+              this->nTextLength++;
             }
 
-            pThis->wszString[pThis->nTextLength] = L'\0';
-            pThis->wszString[pThis->nCursorPos] = (short int)(char)nCharCode;
+            this->wszString[this->nTextLength] = L'\0';
+            this->wszString[this->nCursorPos] = (short int)(char)nCharCode;
           }
         }
-        if (pThis->nTextLength) {
-          D2Win::Src::D2WinFont::SetAndReturnLastFont(pThis->nFont);
-          pMemoryToFree = D2Win::Src::D2WinFont::WordWrapString(pThis->wszString, &nLineCount, pThis->nWidth);
+        if (this->nTextLength) {
+          D2Win::Src::D2WinFont::SetAndReturnLastFont(this->nFont);
+          pMemoryToFree = D2Win::Src::D2WinFont::WordWrapString(this->wszString, &nLineCount, this->nWidth);
           while (pMemoryToFree) {
             pNextWordWrapNode = pMemoryToFree->pNext;
             D2_FREE_AT(pMemoryToFree->wszLine, ".\\UI\\editbox.cpp", 0x203);
@@ -443,30 +420,30 @@ int __thiscall OnChar(::EditBoxImplementation * pThis, D2UIMouseMsgStrc * pMsg) 
             pMemoryToFree = pNextWordWrapNode;
           }
 
-          if (nLineCount > pThis->nMaxLines) {
-            pThis->nTextLength--;
-            pThis->nCursorPos--;
-            pThis->wszString[pThis->nTextLength] = L'\0';
+          if (nLineCount > this->nMaxLines) {
+            this->nTextLength--;
+            this->nCursorPos--;
+            this->wszString[this->nTextLength] = L'\0';
           }
         }
-        if (!pThis->pfnCharFilter) {
-          nWideLen = D2Lang::Unicode::UNISYS::strlen(pThis->wszString);
+        if (!this->pfnCharFilter) {
+          nWideLen = D2Lang::Unicode::UNISYS::strlen(this->wszString);
           if (nWideLen) {
-            if (pThis->bNumericOnly) {
-              D2Lang::WideCharToUTF8(szUtf8Buf, (const UnicodeChar*)pThis->wszString, (uint32_t)pThis->nMaxLength);
-              nLimit = pThis->nMaxValue;
+            if (this->bNumericOnly) {
+              D2Lang::WideCharToUTF8(szUtf8Buf, (const UnicodeChar*)this->wszString, (uint32_t)this->nMaxLength);
+              nLimit = this->nMaxValue;
               nTextLen = atoi(szUtf8Buf);
               if (nTextLen > nLimit) {
                 sprintf(szUtf8Buf, "%d", nLimit);
-                memset(pThis->wszString, 0, (uint32_t)pThis->nMaxLength * sizeof(*pThis->wszString));
-                D2Lang::Unicode::UNISYS::win2Unicode(pThis->wszString, szUtf8Buf, (uint32_t)pThis->nMaxLength);
-                nWideLen = D2Lang::Unicode::UNISYS::strlen(pThis->wszString);
-                pThis->nCursorPos = nWideLen;
-                pThis->nTextLength = nWideLen;
+                memset(this->wszString, 0, (uint32_t)this->nMaxLength * sizeof(*this->wszString));
+                D2Lang::Unicode::UNISYS::win2Unicode(this->wszString, szUtf8Buf, (uint32_t)this->nMaxLength);
+                nWideLen = D2Lang::Unicode::UNISYS::strlen(this->wszString);
+                this->nCursorPos = nWideLen;
+                this->nTextLength = nWideLen;
               }
             } else {
-              nWideLen = D2Lang::Unicode::UNISYS::strlen(pThis->wszString);
-              pThis->nTextLength = nWideLen;
+              nWideLen = D2Lang::Unicode::UNISYS::strlen(this->wszString);
+              this->nTextLength = nWideLen;
             }
           }
         }
@@ -476,7 +453,7 @@ int __thiscall OnChar(::EditBoxImplementation * pThis, D2UIMouseMsgStrc * pMsg) 
         }
       }
     } else {
-      if (pThis->bNumericOnly) {
+      if (this->bNumericOnly) {
         bIsValidChar = isdigit((int)(char)nCharCode);
         goto apply_char;
       }
@@ -486,7 +463,7 @@ int __thiscall OnChar(::EditBoxImplementation * pThis, D2UIMouseMsgStrc * pMsg) 
         goto apply_char;
       }
 
-      pThis->pfnOnEnter();
+      this->pfnOnEnter();
     }
 
     pMsg->dwResult = 0;
@@ -496,180 +473,150 @@ int __thiscall OnChar(::EditBoxImplementation * pThis, D2UIMouseMsgStrc * pMsg) 
     return 1;
 }
 
-int __thiscall OnMouseMove(::EditBoxImplementation * pThis, D2UIMouseMsgStrc * pMsg) {
+int EditBoxImplementation::OnMouseMove(D2UIMouseMsgStrc * pMsg) {
     return 0;
 }
 
-int __thiscall OnUpArrow(::EditBoxImplementation * pThis, D2UIMouseMsgStrc * pMsg) {
+int EditBoxImplementation::OnUpArrow(D2UIMouseMsgStrc * pMsg) {
     return 0;
 }
 
-int __thiscall OnDownArrow(::EditBoxImplementation * pThis, D2UIMouseMsgStrc * pMsg) {
+int EditBoxImplementation::OnDownArrow(D2UIMouseMsgStrc * pMsg) {
     return 0;
 }
 
-void __thiscall SetCharFilter(::EditBoxImplementation * pThis, fpUIWidgetCharFilter pfnCharFilter) {
-    pThis->pfnCharFilter = pfnCharFilter;
+void EditBoxImplementation::SetCharFilter(fpUIWidgetCharFilter pfnCharFilter) {
+    this->pfnCharFilter = pfnCharFilter;
 }
 
-void __thiscall SetWidth(::EditBoxImplementation * pThis, int nWidth) {
-    pThis->nWidth = nWidth;
+void EditBoxImplementation::SetWidth(int nWidth) {
+    this->nWidth = nWidth;
 }
 
-void __thiscall SetKeyRepeat(::EditBoxImplementation * pThis, BOOL bAllow) {
-    pThis->bAllowKeyRepeat = bAllow;
+void EditBoxImplementation::SetKeyRepeat(BOOL bAllow) {
+    this->bAllowKeyRepeat = bAllow;
 }
 
-int __thiscall OnRightArrow(::EditBoxImplementation * pThis, D2UIMouseMsgStrc * pMsg) {
-    if (pThis->nCursorPos < pThis->nTextLength) {
-      pThis->nCursorPos++;
+int EditBoxImplementation::OnRightArrow(D2UIMouseMsgStrc * pMsg) {
+    if (this->nCursorPos < this->nTextLength) {
+      this->nCursorPos++;
     }
 
     return 1;
 }
 
-int __thiscall OnLeftArrow(::EditBoxImplementation * pThis, D2UIMouseMsgStrc * pMsg) {
-    if (pThis->nCursorPos > 0) {
-      pThis->nCursorPos--;
+int EditBoxImplementation::OnLeftArrow(D2UIMouseMsgStrc * pMsg) {
+    if (this->nCursorPos > 0) {
+      this->nCursorPos--;
     }
 
     return 1;
 }
-
-} // namespace D2Client::UI::Editbox::EditBoxImplementation
 
 namespace D2Client::UI::Editbox::EditBoxWrapper {
 
 // Wrapper destructor for EditBoxWrapper; resets vtable, destroys owned implementation, then falls back to ButtonWrapper base cleanup.
-void __thiscall Destructor(::EditBoxWrapper * pThis) {
-    struct EhState0 {
-      ::EditBoxWrapper* pThis;
-      __forceinline EhState0(::EditBoxWrapper* pThis_) {
-        this->pThis = pThis_;
-        pThis->pVtable = (EditBoxWrapperVtable*)(void*)EditBoxWrapper::vftable;
-      }
-      __forceinline ~EhState0() {
-        ((UIWidgetBase*)pThis)->~UIWidgetBase();
-      }
-    };
-    EhState0 eh0{pThis};
-    ::EditBoxImplementation* this_00 = pThis->pImplementation;
-    if (this_00) {
-      this_00->pVtable->ScalarDeletingDestructor(this_00, 1);
+} // namespace
+
+EditBoxWrapper::~EditBoxWrapper() {
+    if (pImplementation) {
+      delete pImplementation;
     }
 }
 
-::EditBoxWrapper * __thiscall ScalarDeletingDestructor(::EditBoxWrapper * pThis, uint32_t nFlags) {
-    EditBoxWrapper::Destructor(pThis);
-    if (nFlags & 1 && pThis) {
-      Storm::Source::SMem::SMemFree(pThis, "delete", -1, 0);
-    }
-
-    return pThis;
-}
-
-int __thiscall OnMouseWheel(::EditBoxWrapper * pThis, D2UIMouseMsgStrc * pMsg) {
-    int nResult = pThis->pImplementation->pVtable->OnMouseWheel(pThis->pImplementation, pMsg);
+int EditBoxWrapper::OnMouseWheel(D2UIMouseMsgStrc * pMsg) {
+    int nResult = this->pImplementation->OnMouseWheel(pMsg);
     return nResult;
 }
 
-int __thiscall OnMouseDown(::EditBoxWrapper * pThis, D2UIMouseMsgStrc * pMsg) {
-    int nResult = pThis->pImplementation->pVtable->OnMouseDown(pThis->pImplementation, pMsg);
+int EditBoxWrapper::OnMouseDown(D2UIMouseMsgStrc * pMsg) {
+    int nResult = this->pImplementation->OnMouseDown(pMsg);
     return nResult;
 }
 
-int __thiscall OnMouseUp(::EditBoxWrapper * pThis, D2UIMouseMsgStrc * pMsg) {
-    int nResult = pThis->pImplementation->pVtable->OnMouseUp(pThis->pImplementation, pMsg);
+int EditBoxWrapper::OnMouseUp(D2UIMouseMsgStrc * pMsg) {
+    int nResult = this->pImplementation->OnMouseUp(pMsg);
     return nResult;
 }
 
-int __thiscall OnMouseMove(::EditBoxWrapper * pThis, D2UIMouseMsgStrc * pMsg) {
-    int nResult = pThis->pImplementation->pVtable->OnMouseMove(pThis->pImplementation, pMsg);
+int EditBoxWrapper::OnMouseMove(D2UIMouseMsgStrc * pMsg) {
+    int nResult = this->pImplementation->OnMouseMove(pMsg);
     return nResult;
 }
 
-void __thiscall Draw(::EditBoxWrapper * pThis) {
-    pThis->pImplementation->pVtable->Draw(pThis->pImplementation);
+void EditBoxWrapper::Draw() {
+    this->pImplementation->Draw();
 }
 
-int __thiscall OnChar(::EditBoxWrapper * pThis, D2UIMouseMsgStrc * pMsg) {
-    int nResult = pThis->pImplementation->pVtable->OnChar(pThis->pImplementation, pMsg);
+int EditBoxWrapper::OnChar(D2UIMouseMsgStrc * pMsg) {
+    int nResult = this->pImplementation->OnChar(pMsg);
     return nResult;
 }
 
-int __thiscall OnDownArrow(::EditBoxWrapper * pThis, D2UIMouseMsgStrc * pMsg) {
-    int nResult = pThis->pImplementation->pVtable->OnDownArrow(pThis->pImplementation, pMsg);
+int EditBoxWrapper::OnDownArrow(D2UIMouseMsgStrc * pMsg) {
+    int nResult = this->pImplementation->OnDownArrow(pMsg);
     return nResult;
 }
 
-int __thiscall OnUpArrow(::EditBoxWrapper * pThis, D2UIMouseMsgStrc * pMsg) {
-    int nResult = pThis->pImplementation->pVtable->OnUpArrow(pThis->pImplementation, pMsg);
+int EditBoxWrapper::OnUpArrow(D2UIMouseMsgStrc * pMsg) {
+    int nResult = this->pImplementation->OnUpArrow(pMsg);
     return nResult;
 }
 
-int __thiscall OnRightArrow(::EditBoxWrapper * pThis, D2UIMouseMsgStrc * pMsg) {
-    int nResult = pThis->pImplementation->pVtable->OnRightArrow(pThis->pImplementation, pMsg);
+int EditBoxWrapper::OnRightArrow(D2UIMouseMsgStrc * pMsg) {
+    int nResult = this->pImplementation->OnRightArrow(pMsg);
     return nResult;
 }
 
-int __thiscall OnLeftArrow(::EditBoxWrapper * pThis, D2UIMouseMsgStrc * pMsg) {
-    int nResult = pThis->pImplementation->pVtable->OnLeftArrow(pThis->pImplementation, pMsg);
+int EditBoxWrapper::OnLeftArrow(D2UIMouseMsgStrc * pMsg) {
+    int nResult = this->pImplementation->OnLeftArrow(pMsg);
     return nResult;
 }
 
-int __thiscall GetValue(::EditBoxWrapper * pThis) {
-    int nResult = pThis->pImplementation->pVtable->GetValue(pThis->pImplementation);
+int EditBoxWrapper::GetValue() {
+    int nResult = this->pImplementation->GetValue();
     return nResult;
 }
 
-int __thiscall GetRepeatDelta(::EditBoxWrapper * pThis, int nUnused) {
-    int nResult = pThis->pImplementation->pVtable->GetRepeatDelta(pThis->pImplementation);
+int EditBoxWrapper::GetRepeatDelta(int nUnused) {
+    int nResult = this->pImplementation->GetRepeatDelta();
     return nResult;
 }
 
 // Forwards SetNumber to the wrapped EditBoxImplementation through vtable slot 15.
-void __thiscall SetNumber(::EditBoxWrapper * pThis, int nNumber) {
-    pThis->pImplementation->pVtable->SetNumber(pThis->pImplementation, nNumber);
+void EditBoxWrapper::SetNumber(int nNumber) {
+    this->pImplementation->SetNumber(nNumber);
 }
 
 // Forwards SetText to the wrapped EditBoxImplementation through vtable slot 14.
-void __thiscall SetText(::EditBoxWrapper * pThis, char * szText) {
-    pThis->pImplementation->pVtable->SetText(pThis->pImplementation, szText);
+void EditBoxWrapper::SetText(char * szText) {
+    this->pImplementation->SetText(szText);
 }
 
-void __thiscall GetText(::EditBoxWrapper * pThis, char * szBuffer) {
-    pThis->pImplementation->pVtable->GetText(pThis->pImplementation, szBuffer);
+void EditBoxWrapper::GetText(char * szBuffer) {
+    this->pImplementation->GetText(szBuffer);
 }
 
-void __thiscall SetCharFilter(::EditBoxWrapper * pThis, fpUIWidgetCharFilter pfnCharFilter) {
-    pThis->pImplementation->pfnCharFilter = pfnCharFilter;
+void EditBoxWrapper::SetCharFilter(fpUIWidgetCharFilter pfnCharFilter) {
+    this->pImplementation->pfnCharFilter = pfnCharFilter;
 }
 
-void __thiscall SetWidth(::EditBoxWrapper * pThis, int nWidth) {
-    pThis->pImplementation->pVtable->SetWidth(pThis->pImplementation, nWidth);
+void EditBoxWrapper::SetWidth(int nWidth) {
+    this->pImplementation->SetWidth(nWidth);
 }
 
-void __thiscall SetKeyRepeat(::EditBoxWrapper * pThis, BOOL bAllow) {
-    pThis->pImplementation->pVtable->SetKeyRepeat(pThis->pImplementation, bAllow);
+void EditBoxWrapper::SetKeyRepeat(BOOL bAllow) {
+    this->pImplementation->SetKeyRepeat(bAllow);
 }
 
-void __thiscall SetNumericOnly(::EditBoxWrapper * pThis, BOOL bNumericOnly) {
-    pThis->pImplementation->pVtable->SetNumericOnly(pThis->pImplementation, bNumericOnly);
+void EditBoxWrapper::SetNumericOnly(BOOL bNumericOnly) {
+    this->pImplementation->SetNumericOnly(bNumericOnly);
 }
 
-} // namespace D2Client::UI::Editbox::EditBoxWrapper
-
-namespace D2Client::UI::Editbox::EditBoxImplementation {
-
-} // namespace D2Client::UI::Editbox::EditBoxImplementation
-
-static_assert(sizeof(void*) != 4 || sizeof(EditBoxImplementationClass) == sizeof(::EditBoxImplementation), "EditBoxImplementationClass is ::EditBoxImplementation");
-
-EditBoxImplementationClass::EditBoxImplementationClass(int nPosX, int nPosY, int nWidth, int nMaxLines, int nMaxValue, uint16_t nMaxLength, int (*pfnOnEnter)(), int nFont) {
+EditBoxImplementation::EditBoxImplementation(int nPosX, int nPosY, int nWidth, int nMaxLines, int nMaxValue, uint16_t nMaxLength, int (*pfnOnEnter)(), int nFont) {
     char szPath[260];
     uint16_t wszDigits[11];
     char szDigits[11];
-    pVtable = (UIWidgetVtable*)(void*)D2Client::UI::Editbox::EditBoxImplementation::vftable;
     sprintf(szPath, "%s\\ui\\menu\\textslid", "DATA\\GLOBAL");
     pDC6 = &D2Client::Core::Archive::ImageLoadDC6Ex(szPath, 0)->nVersion;
     this->nPosX = nPosX;
@@ -712,42 +659,16 @@ EditBoxImplementationClass::EditBoxImplementationClass(int nPosX, int nPosY, int
     pfnCharFilter = 0;
 }
 
-namespace D2Client::UI::Editbox::EditBoxImplementation {
-
-::EditBoxImplementation * __thiscall ScalarDeletingDestructor(::EditBoxImplementation * pThis, uint32_t nFlags) {
-    EditBoxImplementation::Destructor(pThis);
-    if (nFlags & 1 && pThis) {
-      Storm::Source::SMem::SMemFree(pThis, "delete", -1, 0);
-    }
-
-    return pThis;
+EditBoxWrapper::EditBoxWrapper(int nPosX, int nPosY, int nWidth, int nMaxLines, int nMaxValue, uint16_t nMaxLength, int (*pfnOnEnter)(), int nFont) {
+    pImplementation = new EditBoxImplementation(nPosX, nPosY, nWidth, nMaxLines, nMaxValue, nMaxLength, pfnOnEnter, nFont);
 }
-
-} // namespace D2Client::UI::Editbox::EditBoxImplementation
-
-namespace D2Client::UI::Editbox::EditBoxWrapper {
-
-} // namespace D2Client::UI::Editbox::EditBoxWrapper
-
-static_assert(sizeof(void*) != 4 || sizeof(EditBoxWrapperClass) == sizeof(::EditBoxWrapper), "EditBoxWrapperClass is ::EditBoxWrapper");
-
-EditBoxWrapperClass::EditBoxWrapperClass(int nPosX, int nPosY, int nWidth, int nMaxLines, int nMaxValue, uint16_t nMaxLength, int (*pfnOnEnter)(), int nFont) {
-    pVtable = (UIWidgetVtable*)(void*)D2Client::UI::Editbox::EditBoxWrapper::vftable;
-    pImplementation = (::EditBoxImplementation*)new EditBoxImplementationClass(nPosX, nPosY, nWidth, nMaxLines, nMaxValue, nMaxLength, pfnOnEnter, nFont);
-}
-
-namespace D2Client::UI::Editbox::EditBoxWrapper {
-
-} // namespace D2Client::UI::Editbox::EditBoxWrapper
-
-
 
 #if !defined(_WIN32) && D2_OS_MAC
 namespace D2Client::UI::Editbox {
 
 // 1.14d mac: 000a59b6
 void EDITBOX_ConstructWrapper(::EditBoxWrapper * pEditBox, int nPosX, int nPosY, int nWidth, int nMaxLines, int nMaxValue, uint16_t nMaxLength, fpEditBoxOnEnter pfnOnEnter, int nFont) {
-    ::new (pEditBox) EditBoxWrapperClass(nPosX, nPosY, nWidth, nMaxLines, nMaxValue, nMaxLength, pfnOnEnter, nFont);
+    ::new (pEditBox) ::EditBoxWrapper(nPosX, nPosY, nWidth, nMaxLines, nMaxValue, nMaxLength, pfnOnEnter, nFont);
 }
 
 } // namespace D2Client::UI::Editbox

@@ -4,7 +4,7 @@
 #include "3rdparty/crashy/src/win/WinUtils.h"
 
 #if defined(_WIN32)
-namespace Fog { namespace _3rdparty { namespace crashy {
+namespace crashy {
 
 // Unwinds stack frames for crash dumps. Walks EBP chain up to 128 frames, validates stack pointers, skips first N frames. Captures EIP, ESP, EBP for each frame. Handles current thread or remote thread via OpenThread/SuspendThread.
 int __stdcall StackTrace(CONTEXT * pContext, DWORD dwThreadId, D2CrashFrameStrc * pFrameArray, uint32_t nSkipFrames) {
@@ -85,6 +85,6 @@ int __stdcall StackTrace(CONTEXT * pContext, DWORD dwThreadId, D2CrashFrameStrc 
     return nFrames;
 }
 
-}}} // namespace Fog::_3rdparty::crashy
+} // namespace crashy
 
 #endif

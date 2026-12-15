@@ -212,22 +212,6 @@
       ]
     },
     {
-      "name": "CloseDiablo",
-      "address": "0040576f",
-      "lines": [
-        {
-          "line": 1,
-          "address": "0040576f"
-        }
-      ],
-      "namespace": "Game::Main",
-      "calledFunctions": [
-        "CloseDiablo",
-        "exit"
-      ],
-      "dh": "8181f14d"
-    },
-    {
       "name": "ParseCommandLineAndPutIntoD2IniData",
       "address": "004058a0",
       "lines": [
@@ -724,7 +708,7 @@
           "address": "004066e0"
         }
       ],
-      "namespace": "Game::Main",
+      "namespace": "",
       "calledFunctions": [
         "WinMain",
         "StartDiablo2ServerAsService",

@@ -18,17 +18,6 @@
 
 namespace D2Common::DATATBLS::DataTbls {
 
-#ifndef D2_DEFINED_INLINE_00452040
-#define D2_DEFINED_INLINE_00452040
-__attribute__((noinline)) inline D2StatesTxt * __fastcall StatesGetLine(eD2States eState) {
-    if ((int)eState >= 0 && (int)eState < ITEMS::Items::sgptDataTable->nTxtStatesSize) {
-      return ITEMS::Items::sgptDataTable->pTxtStates + eState;
-    }
-
-    return nullptr;
-}
-#endif // D2_DEFINED_INLINE_00452040
-
 // StatesGetLine as the game inlines it at its call sites.
 static inline D2StatesTxt * TXT_States_GetLineInline(eD2States eState) {
     if ((int)eState >= 0 && (int)eState < ITEMS::Items::sgptDataTable->nTxtStatesSize) {

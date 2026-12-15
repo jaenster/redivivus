@@ -2,14 +2,143 @@
 
 #include "Source/Bnclient/Bnet.h"
 #include "Source/Bnclient/BnclientRoot.h"
+#include "Source/Bnclient/BnSend.h"
+#include "Source/Bnclient/BnDownload.h"
+#include "Source/Bnclient/Cache.h"
+#include "Source/Bnclient/net_sid.h"
+#include "Source/Bnclient/BnMessQueue.h"
+#include "Source/Bnclient/Debug.h"
 #include "Source/Storm/Storm.h"
 #include "Source/Bnclient/Bnclient.globals.h"
+#include "Source/D2Client/D2IniConfigStrc.h"
 #include "Source/D2Headers/d2_platform.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
 
 static _RTL_CRITICAL_SECTION gBnetLogCritSect = {0}; D2_STATIC_GUARD(gBnetLogCritSect, "gBnetLogCritSect");
+
+// The interface table GetCallbacks hands out (0072faa0).
+static D2BNetClientCallbacksStrc sgBNetClientCallbacks = {
+    /* .pfnSetLoggingFlag = */ &Bnclient::Debug::SetLoggingFlag,
+    /* .pfnConnectToBattleNet = */ &Bnclient::BnSend::ConnectingToBattleNet,
+    /* .pfnSendLogonRequest = */ &Bnclient::BnSend::SendLogonRequest,
+    /* .pfnWaitForLogonResponse = */ &Bnclient::BnSend::WaitForLogonResponse,
+    /* .pfnDisconnect = */ &Bnclient::BnSend::Disconnect,
+    /* .pfnSendChatCommand = */ &Bnclient::BnSend::SendChatCommand,
+    /* .pfnGetChannelNamePtr = */ &Bnclient::_net_sid::GetChannelNamePtr,
+    /* .pfnSendJoinChannel = */ &Bnclient::BnSend::SendJoinChannel,
+    /* .pfnSendGetChannelList = */ (fnSendGetChannelList)&Bnclient::BnSend::SendGetChannelList,
+    /* .pfnDequeueMessage = */ (fnDequeueMessage)&Bnclient::DequeueMessage,
+    /* .pfnGetStateAndClear = */ &Bnclient::_net_sid::GetStateAndClear,
+    /* .pfnSendGetFileTime = */ (fnSendGetFileTime)&Bnclient::BnSend::SendGetFileTime,
+    /* .pfnSendCheckAd = */ &Bnclient::BnSend::SendCheckAd,
+    /* .pfnSendStartAdvEx3 = */ (fnSendStartAdvEx3)&Bnclient::BnSend::SendStartAdVex3,
+    /* .pfnSendGetAdvListEx = */ &Bnclient::BnSend::SendGetAdvListEx,
+    /* .pfnSendNotifyJoin = */ &Bnclient::BnSend::SendNotifyJoin,
+    /* .pfnSendQueryRealms2 = */ (fnSendQueryRealms2)&Bnclient::BnSend::SendQueryRealms2,
+    /* .pfnSendLogonRealmEx = */ &Bnclient::BnSend::SendLogonRealmEx,
+    /* .pfnApplyPrepatch = */ (fnApplyPrepatch)&Bnclient::BnDownload::ApplyPrepatch,
+    /* .pfnGetDownloadProgress = */ &Bnclient::BnDownload::GetProgress,
+    /* .pfnInitiatePatchDownload = */ (fnInitiatePatchDownload)&Bnclient::BnDownload::InitiatePatchDownload,
+    /* .pfnEnterChatAndJoinChannel = */ &Bnclient::BnSend::EnterChatAndJoinChannel,
+    /* .pfnSendLeaveChat = */ &Bnclient::BnSend::SendLeaveChatThunk,
+    /* .pfnGetGameVersion = */ (fnGetGameVersion)&Bnclient::BnSend::GetGameVersion,
+    /* .pfnSendCreateAccountRequest = */ &Bnclient::BnSend::SendCreateAccountRequest,
+    /* .pfnWaitForCreateAccountResponse = */ &Bnclient::BnSend::WaitForCreateAccountResponse,
+    /* .pfnIsSocketConnected = */ &Bnclient::BnSend::IsSocketConnected,
+    /* .pfnSendClickAd = */ (fnSendClickAd)&Bnclient::BnSend::SendClickAd,
+    /* .pfnSetDownloadCancelFlag = */ &Bnclient::BnDownload::SetCancelFlag,
+    /* .pfnSendWriteUserData = */ &Bnclient::BnSend::SendWriteUserData,
+    /* .pfnSendReadUserData = */ &Bnclient::BnSend::SendReadUserData,
+    /* .pfnGetStoredReadUserData = */ (fnGetStoredReadUserData)&Bnclient::BnSend::GetStoredReadUserData,
+    /* .pfnGetConnectionState = */ (fnGetConnectionState)&Bnclient::BnSend::GetConnectionState,
+    /* .pfnLogWriteLine = */ &Bnclient::Bnet::WriteLine,
+    /* .pfnLogIndent = */ (fnLogIndent)&Bnclient::Bnet::LogIndent,
+    /* .pfnGetEnterChatResponseFlags = */ &Bnclient::BnSend::GetEnterChatResponseFlags,
+    /* .pfnSendKeepAlive = */ &Bnclient::BnSend::SendKeepAlive,
+    /* .pfnDecodeCDKeys = */ &Bnclient::BnSend::NewsDecodeCDKeys,
+    /* .pfnBnetLoadAndReturn = */ (fnBnetLoadAndReturn)&Bnclient::BnSend::BnetLoadAndReturn,
+    /* .pfnSendChangePasswordRequest = */ &Bnclient::BnSend::SendChangePasswordRequest,
+    /* .pfnWaitForChangePasswordResponse = */ &Bnclient::BnSend::WaitForChangePasswordResponse,
+    /* .pfnSendQueryAdURL = */ &Bnclient::BnSend::SendQueryAdURL,
+    /* .pfnSendNewsInfo = */ &Bnclient::BnSend::SendNewsInfo,
+    /* .pfnNewsShutdown = */ &Bnclient::BnSend::NewsShutdown,
+    /* .pfnGetProtocolVersionChar = */ &Bnclient::BnSend::GetProtocolVersionChar,
+    /* .pfnIsEmailRequested = */ &Bnclient::BnSend::GetBNetThreadInitFlag,
+    /* .pfnSendSetEmail = */ &Bnclient::BnSend::SendSetEmail,
+    /* .pfnSendResetPassword = */ &Bnclient::BnSend::SendResetPassword,
+    /* .pfnSendChangeEmail = */ &Bnclient::BnSend::SendChangeEmail,
+    /* .pfnSendLeaveGame = */ &Bnclient::BnSend::SendLeaveGame,
+    /* .pfnCacheFreeMem = */ (fnCacheFreeMem)&Bnclient::Cache::FreeMem,
+    /* .pfnCacheReadData = */ (fnCacheReadData)&Bnclient::Cache::ReadData,
+    /* .pfnCacheWriteData = */ (fnCacheWriteData)&Bnclient::Cache::WriteData,
+    /* .pfnReserved = */ nullptr
+}; D2_STATIC_GUARD(sgBNetClientCallbacks, "sgBNetClientCallbacks");
+
+namespace Bnclient {
+
+int * __fastcall InitFilestream(int * pStream, int, char * szFilePath) {
+    Storm::Source::SLog::SLogCreate(szFilePath, 0, pStream);
+    return pStream;
+}
+
+} // namespace Bnclient
+
+namespace Bnclient { namespace Debug {
+
+void __fastcall LogFormattedMessage(void * pThis, int, char * szMessage) {
+    Storm::Source::SLog::SLogWrite(*(uint32_t*)pThis, szMessage);
+}
+
+// 1.14d mac: 0005aacf
+void __fastcall SetLoggingFlag(D2IniConfigStrc * nLoggingFlag) {
+    // Static local variables (originally global data)
+    static D2IniConfigStrc * g_nDebugLoggingFlag; D2_STATIC_GUARD_BSS(g_nDebugLoggingFlag, "Bnclient::Debug::SetLoggingFlag::g_nDebugLoggingFlag");
+
+    g_nDebugLoggingFlag = nLoggingFlag;
+}
+
+}} // namespace Bnclient::Debug
+
+namespace Bnclient {
+
+void * __fastcall FreeCompressor(void * pCompressor, int, uint8_t bFreeMemory) {
+    Storm::Source::SLog::SLogClose(*(uint32_t*)pCompressor);
+    if (bFreeMemory & 1) {
+      Storm::Source::SMem::SMemFree(pCompressor, "delete", -1, 0);
+    }
+
+    return pCompressor;
+}
+
+// Initializes the BNet lobby chat message queue via Init, then returns a pointer to the global sgBNetClientCallbacks structure used for lobby chat callbacks.
+D2BNetClientCallbacksStrc * __fastcall GetCallbacks() {
+    Init();
+    return &sgBNetClientCallbacks;
+}
+
+// Returns a pointer to the global sgBNetClientCallbacks structure (lobby chat message queue) without initialization; use GetCallbacks on first access.
+D2BNetClientCallbacksStrc * __stdcall GetCallbackTable() {
+    return &sgBNetClientCallbacks;
+}
+
+// JMP thunk
+void __stdcall ShutdownThunk() {
+    ::Bnclient::Shutdown();
+}
+
+void * __stdcall GetBnetLogFilestream() {
+    if (!(Bnet::gbBnetLogInitialized & 1)) {
+      Bnet::gbBnetLogInitialized |= 1;
+      Storm::Source::SLog::SLogCreate("BnetLog.txt", 0, &Bnet::gnBnetLogFileHandle);
+      atexit(Bnet::StaticFiniGnBnetLogFileHandle);
+    }
+
+    return &Bnet::gnBnetLogFileHandle;
+}
+
+} // namespace Bnclient
 
 namespace Bnclient { namespace Bnet {
 

@@ -274,7 +274,7 @@ static uint8_t __stdcall BeginTaintedSun(D2QuestDataStrc * pQuestData) {
 
 // A2Q3 - EndTaintedSun: ends the darkening. Clears the darkened flag, calls DrlgEnvTaintedSunEnd()
 // (restores daylight in Act 2) and iterates players sending SendSunRestoredPacket. No quest-record writes.
-static void __stdcall EndTaintedSun(D2QuestDataStrc * pQuestData, ::SGAMEDATA * pGame) {
+static inline void __stdcall EndTaintedSun(D2QuestDataStrc * pQuestData, ::SGAMEDATA * pGame) {
     if (!pGame->pAct[1]) {
       return;
     }
@@ -557,7 +557,7 @@ BOOL __fastcall OperateFuncActivateTaintedSunAltar(D2ObjectOperateFnArg * pOpera
     }
 
     D2UnitStrc* pObject = pOperation->sArg.pVictim;
-    if (D2Common::Units::GetAnimModeInline(pObject) != eD2ObjectAnimMode_ns::Neutral) {
+    if (D2Common::Units::GetAnimMode(pObject) != eD2ObjectAnimMode_ns::Neutral) {
       return 0;
     }
 
@@ -603,13 +603,7 @@ BOOL __fastcall OperateFuncActivateTaintedSunAltar(D2ObjectOperateFnArg * pOpera
     pQuestSpecific->nViperAmuletUnitGUID = D2Common::Units::GetGUIDInline(pOperation->sArg.pVictim);
     pQuestSpecific->bTaintedSunStartedFailed = true;
     if (pQuestData->bIsNotIntroduction) {
-      ::SGAMEDATA* pQuestGame = pQuestData->pGame;
-      if (pQuestGame->pAct[1]) {
-        pQuestData->pQuestSpecificData.pA2Q3->bSunDarkened = false;
-        D2Common::Environment::DrlgEnvTaintedSunEnd(pQuestGame->pAct[1]);
-        UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestGame, 0, nullptr, (::fpExecuteOnUnitFunction)SendSunRestoredPacket);
-      }
-
+      EndTaintedSun(pQuestData, pQuestData->pGame);
       DebugPrint(pQuestData->pGame, "Finished quest", "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q3.cpp", 0x3df);
       SetStateFlag(pQuestData, 4, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q3.cpp", 0x3e0);
       NotifyPlayersAboutEvent(pQuestData->pGame, 6);
@@ -864,6 +858,5 @@ void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     SetPlayerCountToZero(&pQuestSpecificData->sPlayerGUID);
 }
 
-static void * keep_0059a3c0 = (0 ? (EndTaintedSun(*(D2QuestDataStrc * *)0, *(::SGAMEDATA * *)0), (void *)0) : (void *)0);
 
 }}}} // namespace D2Game::Quests::QUESTS::A2Q3

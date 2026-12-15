@@ -64,47 +64,6 @@ static D2Utf8DecodeRowStrc gaUtf8DecodeTable[7] = {
 
 namespace D2Lang {
 
-void __stdcall UIFormatNumberWithCommas(uint16_t * wszText, int32_t nNumber, int32_t nMaxLen) {
-    char szDigitBuf[64];
-    int nCommaCounter = 0;
-    if (nMaxLen <= 2) {
-      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4b9);
-      exit(-1);
-    }
-    if (nNumber < 0) {
-      *wszText++ = L'-';
-      nMaxLen--;
-      nNumber = -nNumber;
-    }
-
-    _itoa(nNumber, szDigitBuf, 10);
-    int nDigitCount = (int)strlen(szDigitBuf);
-    int nOutPos;
-    if (nDigitCount && (nOutPos = (nDigitCount - 1) / 3 + nDigitCount) >= 1 && nOutPos < nMaxLen - 1) {
-      wszText[nOutPos] = L'\0';
-      while (nDigitCount) {
-        if (!nOutPos) {
-          Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4d3);
-          exit(-1);
-        }
-
-        wszText[--nOutPos] = szDigitBuf[--nDigitCount];
-        if (++nCommaCounter >= 3 && strlen(szDigitBuf) > 3) {
-          nCommaCounter = 0;
-          if (nOutPos > 0) {
-            wszText[--nOutPos] = L',';
-          }
-        }
-      }
-    } else {
-      uint16_t wszFallback[2];
-      wszFallback[0] = L'\0';
-      wszFallback[1] = L'\0';
-      toUnicode(wszFallback, "*", _countof(wszFallback));
-      Unicode::UNISYS::strcpy(wszText, wszFallback);
-    }
-}
-
 // Decodes next UTF-8 character from byte stream. Multi-byte decoding using table at gaUtf8DecodeTable. Returns character width in bytes or -1 on error. Validates continuation bytes (0x80 mask).
 static int32_t __stdcall Utf8DecodeNextChar(uint16_t * pwCharOut, uint8_t * pUtf8, int32_t nMaxBytes) {
     int nByteWidth = 0;

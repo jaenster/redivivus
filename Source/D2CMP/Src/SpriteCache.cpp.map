@@ -28,6 +28,33 @@
       ]
     },
     {
+      "name": "SpriteCacheLRUFreeEntryCallback",
+      "address": "005fde50",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005fde50"
+        }
+      ],
+      "namespace": "D2CMP",
+      "calledFunctions": [
+        "SpriteCacheLRUFreeEntryCallback",
+        "GetInstructionPointer",
+        "UnrecoverableInternalErrorHalt",
+        "exit"
+      ],
+      "usedTypes": [
+        "D2LRUCacheNodeStrc"
+      ],
+      "dh": "f9dc009c",
+      "paramStorage": [
+        [
+          "pEntry",
+          "ECX:4"
+        ]
+      ]
+    },
+    {
       "name": "AllocEntry",
       "address": "005fdea0",
       "lines": [
@@ -296,6 +323,31 @@
       "paramStorage": [
         [
           "pHashEntry",
+          "ECX:4"
+        ]
+      ]
+    },
+    {
+      "name": "SpriteCacheLRURemoveCacheEntryCallback",
+      "address": "005fe1d0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005fe1d0"
+        }
+      ],
+      "namespace": "D2CMP",
+      "calledFunctions": [
+        "SpriteCacheLRURemoveCacheEntryCallback",
+        "GfxRemoveCacheEntry"
+      ],
+      "usedTypes": [
+        "D2LRUCacheNodeStrc"
+      ],
+      "dh": "c25deb3f",
+      "paramStorage": [
+        [
+          "pEntry",
           "ECX:4"
         ]
       ]

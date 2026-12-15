@@ -19,7 +19,7 @@ namespace D2Client { namespace Archive {
 
 #ifndef D2_DEFINED_INLINE_0045bd00
 #define D2_DEFINED_INLINE_0045bd00
-__declspec(noinline) inline void __fastcall ClearList(StormLinkedListStrc * nList) {
+inline void __fastcall ClearList(StormLinkedListStrc * nList) {
     StormLinkStrc** pPrevLink;
     StormLinkStrc* pNode;
     while (true) {

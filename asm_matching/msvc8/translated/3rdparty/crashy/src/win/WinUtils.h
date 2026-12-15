@@ -130,14 +130,6 @@ typedef void * (__stdcall *pfnSymFunctionTableAccess64)(HANDLE hProcess, DWORD A
 typedef void * (__stdcall *pfnSymFunctionTableAccess64)(HANDLE hProcess, DWORD64 AddrBase);
 #endif
 #endif
-#ifndef RECON_FPTD_pfnSymGetLineFromAddr64
-#define RECON_FPTD_pfnSymGetLineFromAddr64
-#if D2_ARCH_X86
-typedef BOOL (__stdcall *pfnSymGetLineFromAddr64)(HANDLE hProcess, DWORD qwAddrLow, DWORD qwAddrHigh, DWORD * pdwDisplacement, void * pLine64);
-#elif D2_ARCH_X64 || D2_ARCH_ARM64
-typedef BOOL (__stdcall *pfnSymGetLineFromAddr64)(HANDLE hProcess, DWORD64 qwAddr, DWORD * pdwDisplacement, void * pLine64);
-#endif
-#endif
 #ifndef RECON_FPTD_pfnSymGetModuleBase64
 #define RECON_FPTD_pfnSymGetModuleBase64
 #if D2_ARCH_X86
@@ -146,25 +138,9 @@ typedef uint64_t (__stdcall *pfnSymGetModuleBase64)(HANDLE hProcess, DWORD qwAdd
 typedef uint64_t (__stdcall *pfnSymGetModuleBase64)(HANDLE hProcess, DWORD64 qwAddr);
 #endif
 #endif
-#ifndef RECON_FPTD_pfnSymGetModuleInfo64
-#define RECON_FPTD_pfnSymGetModuleInfo64
-#if D2_ARCH_X86
-typedef BOOL (__stdcall *pfnSymGetModuleInfo64)(HANDLE hProcess, DWORD qwAddrLow, DWORD qwAddrHigh, void * pModuleInfo);
-#elif D2_ARCH_X64 || D2_ARCH_ARM64
-typedef BOOL (__stdcall *pfnSymGetModuleInfo64)(HANDLE hProcess, DWORD64 qwAddr, void * pModuleInfo);
-#endif
-#endif
 #ifndef RECON_FPTD_pfnSymGetOptions
 #define RECON_FPTD_pfnSymGetOptions
 typedef DWORD (__stdcall *pfnSymGetOptions)();
-#endif
-#ifndef RECON_FPTD_pfnSymGetSymFromAddr64
-#define RECON_FPTD_pfnSymGetSymFromAddr64
-#if D2_ARCH_X86
-typedef BOOL (__stdcall *pfnSymGetSymFromAddr64)(HANDLE hProcess, DWORD AddressLow, DWORD AddressHigh, void * pDisplacement, void * pSymbol);
-#elif D2_ARCH_X64 || D2_ARCH_ARM64
-typedef BOOL (__stdcall *pfnSymGetSymFromAddr64)(HANDLE hProcess, DWORD64 Address, void * pDisplacement, void * pSymbol);
-#endif
 #endif
 #ifndef RECON_FPTD_pfnSymInitialize
 #define RECON_FPTD_pfnSymInitialize
@@ -216,7 +192,7 @@ typedef _EXCEPTION_DISPOSITION (*pfnEHHandlerRoutine)(EHExceptionRecord * pExcep
 #endif
 #ifndef RECON_FPTD_fnCrashOutputLine
 #define RECON_FPTD_fnCrashOutputLine
-typedef void (__fastcall *fnCrashOutputLine)(::Fog::_3rdparty::crashy::Report * pReport, char * szString);
+typedef void (__fastcall *fnCrashOutputLine)(::crashy::Report * pReport, char * szString);
 #endif
 #ifndef RECON_FPTD_pfnCreateToolhelp32Snapshot
 #define RECON_FPTD_pfnCreateToolhelp32Snapshot
@@ -338,7 +314,7 @@ typedef void (__fastcall *CONTAINER_TypeInitialValue)(void * pBuffer);
 #endif
 #ifndef RECON_FPTD_fnCrashOutputLine
 #define RECON_FPTD_fnCrashOutputLine
-typedef void (__fastcall *fnCrashOutputLine)(::Fog::_3rdparty::crashy::Report * pReport, char * szString);
+typedef void (__fastcall *fnCrashOutputLine)(::crashy::Report * pReport, char * szString);
 #endif
 #ifndef RECON_FPTD_pfnFogExceptionFilter
 #define RECON_FPTD_pfnFogExceptionFilter
@@ -385,26 +361,109 @@ typedef HRESULT (__stdcall *pfnSHGetKnownFolderPath)(GUID * rfid, DWORD dwFlags,
 #endif
 
 
-namespace Fog { namespace _3rdparty { namespace crashy { namespace internal {
+namespace crashy { namespace internal {
+// Copy at most nDestSize - 1 bytes and terminate if there is space.
+// Return the source length, including any part that did not fit.
+inline size_t strlcpy(char * szDest, const char * szSrc, size_t nDestSize) {
+    const char* pSrcScan = szSrc;
+    size_t nRemaining = nDestSize;
+    if (nRemaining != 0) {
+      while (--nRemaining != 0) {
+        if ((*szDest++ = *pSrcScan++) == '\0') {
+          break;
+        }
+      }
+    }
+    if (!nRemaining) {
+      if (nDestSize) {
+        *szDest = '\0';
+      }
+      while (*pSrcScan++) {
+      }
+    }
+
+    return pSrcScan - szSrc - 1;
+}
+
 size_t __stdcall strlcat(char * szDest, int32_t nDestSize, char * szSrc);
 bool __stdcall FileBasename(char * szDest, char * szSrcPath, uint32_t nDestSize);
 bool __stdcall FileCopy(LPCSTR szSrcPath, LPCSTR szDestPath);
 bool GetTempDir(LPSTR szDest);
-bool PathAppend(char * szPath);
+bool PathAppend(char * szPath, size_t nDestSize, const char * szComponent);
 // Convention __cdecl_ediesi: the destination and its size arrive in EDI/ESI, the format and its arguments on the stack. A model, not custom storage, because the decompiler drops custom register parameters at a varargs call site.
 int snprintf(char * szDest, int32_t nDestSize, char * szFormat, ...);
 bool __fastcall LaunchApplication(LPCSTR lpApplicationName, LPCSTR szCommandLine);
 bool __stdcall FileExists(LPCSTR lpMultiByteStr);
 FILE * __stdcall FileOpen(LPCSTR lpMultiByteStr);
 bool __stdcall MakeDir(LPCSTR szPathName);
-}}}} // namespace Fog::_3rdparty::crashy::internal
+// The file-name part of szPath: what follows the last '/', '\' or ':'. The stack trace's
+// address describer (00405250) expands it; 004046e0 is the copy the code generator keeps.
+inline char * GetPathLeaf(char * szPath) {
+    char* pSeparator = 0;
+    char* pFound = strrchr(szPath, '/');
+    if (pFound && pFound > pSeparator) {
+      pSeparator = pFound;
+    }
+
+    pFound = strrchr(szPath, '\\');
+    if (pFound && pFound > pSeparator) {
+      pSeparator = pFound;
+    }
+
+    pFound = strrchr(szPath, ':');
+    if (pFound && pFound > pSeparator) {
+      pSeparator = pFound;
+    }
+
+    return pSeparator ? pSeparator + 1 : szPath;
+}
+}} // namespace crashy::internal
 #if defined(_WIN32)
-namespace Fog { namespace _3rdparty { namespace crashy {
+namespace crashy {
 int __stdcall StackTrace(CONTEXT * pContext, DWORD dwThreadId, struct D2CrashFrameStrc * pFrameArray, uint32_t nSkipFrames);
 char __stdcall GetThreadStackInfo(int * pStackSize, DWORD dwThreadId, LPCVOID * pnStackTop, LPCVOID * ppEsp);
 bool GetThreadContext(uint32_t dwThreadId, LPCONTEXT pContext);
-}}} // namespace Fog::_3rdparty::crashy
+} // namespace crashy
 #endif
+
+// Process state owned by win/CrashStorage.cpp.
+extern pfnSymGetModuleInfo64 pSymGetModuleInfo64;
+extern pfnSymGetSymFromAddr64 pSymGetSymFromAddr64;
+extern uint8_t bDebugSymbolsInitialized;
+extern pfnSymGetLineFromAddr64 pSymGetLineFromAddr64;
+#if defined(_WIN32)
+extern HANDLE ghCurrentProcessHandle;
+
+namespace crashy {
+extern char gszSystemGlobalString[1024];
+extern LPTOP_LEVEL_EXCEPTION_FILTER gpPreviousExceptionFilter;
+} // namespace crashy
+#endif
+
+namespace crashy { namespace NDebugHelp {
+extern pfnSymSetSearchPath pSymSetSearchPath;
+extern pfnSymUnloadModule64 pSymUnloadModule64;
+extern pfnSymFunctionTableAccess64 pSymFunctionTableAccess64;
+extern pfnSymGetModuleBase64 pSymGetModuleBase64;
+extern pfnStackWalk64 pStackWalk64;
+extern pfnEnumerateLoadedModules64 pEnumerateLoadedModules64;
+extern pfnSymInitialize pSymInitializeApi;
+extern pfnSymGetOptions pSymGetOptionsApi;
+extern uint8_t bEnableCrashDumps;
+extern pfnSymSetOptions pSymSetOptionsApi;
+extern pfnSymCleanup pSymCleanupApi;
+extern HANDLE hCrashDumpCompleteEvent;
+extern HANDLE hCrashDumpRequestEvent;
+extern _RTL_CRITICAL_SECTION gMiniDumpCritSect;
+extern pfnSymLoadModule64 pSymLoadModule64;
+extern pfnMiniDumpWriteDump pMiniDumpWriteDumpApi;
+extern pfnSymFindFileInPath pSymFindFileInPath;
+extern HANDLE hDebugThread;
+extern DWORD dwDebugThreadId;
+#if defined(_WIN32)
+extern pfnSymEnumerateModules64 pSymEnumerateModules64;
+#endif
+}} // namespace crashy::NDebugHelp
 
 // The module walk.
 #ifndef RECON_FPTD_pfnEnumProcessModules
@@ -424,9 +483,9 @@ typedef DWORD (__stdcall *pfnGetModuleBaseNameW)(HANDLE hProcess, void * hModule
 extern HMODULE gaEnumProcessModuleHandles[1024];
 #endif
 
-namespace Fog { namespace _3rdparty { namespace crashy {
+namespace crashy {
 // Adds one loaded module to a walker's table (00404ab0). Only crashy's own /LTCG code calls it, so
 // VC8 picks its convention: the image base in ECX, the other three on the stack, ret 0xc.
 // codegen-chosen: __stdcall with the table before the image base, the declaration that link turns into it
 bool __stdcall ExecuteEnumCallback(int * pModuleList, short * pModuleBase, LPCWSTR szModulePath, int32_t nPathLength);
-}}} // namespace Fog::_3rdparty::crashy
+} // namespace crashy

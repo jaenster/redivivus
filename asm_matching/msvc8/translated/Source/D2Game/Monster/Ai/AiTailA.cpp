@@ -240,12 +240,12 @@ typedef int (__fastcall *UNITFINDTEST)(D2UnitStrc * pUnit, D2UnitFindArgStrc * p
 
 namespace D2Game { namespace Monster { namespace AI {
 
-using ::D2Common::Units::GetClassIdInline;
+using ::D2Common::Units::GetClassId;
 using ::D2Common::Units::GetGUIDInline;
-using ::D2Common::Units::GetTypeInline;
-using ::D2Common::Units::GetXPosFromDynamicPathUnitInline;
-using ::D2Common::Units::GetYPosFromDynamicPathUnitInline;
-using ::D2Common::Units::GetAnimModeInline;
+using ::D2Common::Units::GetType;
+using ::D2Common::Units::GetXPosFromDynamicPathUnit;
+using ::D2Common::Units::GetYPosFromDynamicPathUnit;
+using ::D2Common::Units::GetAnimMode;
 
 // Server-side: tests whether a monster of nMonsterClassId may be placed at (nX,nY) in pRoom, with size-specific offset/collision rules for a few large/special monsters. Resolves the class to its BaseId, then for known oversized types (e.g. 0xCE, 0xE4, 0x12A, 0x14E, 0x210) it nudges the test coords and finds a better nearby room (DungeonFindRoomGame). Returns 1 (allowed) for ordinary monsters or when bAllowSpecialCase bypasses the 0x12A case; returns 0 if no room found or CheckCollisionBlockAllWidth reports any blocking collision. Pure placement validation, no spawn side effects.
 // 1.14d mac: 001e03a3
@@ -337,7 +337,7 @@ uint32_t __fastcall CheckSkillAtPosition(::SGAMEDATA * pGame, D2UnitStrc * pUnit
     }
 
     if (pSkillTxt->aFlagBytes[4] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0]) {
-      if (!pTargetUnit || !FlagBit_D2UnitStrc_eUnitFlags_1(pTargetUnit)) {
+      if (!pTargetUnit || !D2Common::Units::CheckFlags(pTargetUnit, UNITFLAG_TARGETABLE)) {
         return 0;
       }
 
@@ -420,15 +420,13 @@ uint32_t __fastcall CheckSkillAtPosition(::SGAMEDATA * pGame, D2UnitStrc * pUnit
     spawnPoint.x = nTargetX;
     spawnPoint.y = nTargetY;
     D2RoomStrc* pRoom = D2Common::Collision::GetFreeCoordinatesWithNeighboorRooms(D2Common::Units::UnitGetRoom(pUnit), &spawnPoint, D2Common::Units::GetUnitSizeX(pUnit), 0x3c01, 0);
-    // codegen-chosen: the failed checks jump into the last check's return, which the original lays out inline
     if (!pRoom) {
-      goto reflection_failed;
+      return 0;
     }
     if (D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom)) {
-      goto reflection_failed;
+      return 0;
     }
     if (D2Common::Collision::CheckCollisionBlockPlayerType(pRoom, nTargetX, nTargetY, D2Common::PATH::DynamicPath::GetUnitCollisionPattern(pUnit), 0x3c01)) {
-reflection_failed:
       return 0;
     }
 

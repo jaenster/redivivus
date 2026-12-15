@@ -22,7 +22,7 @@ template<> void TSExportTableSync<SGAMEDATA, HSGAMEDATA__*, HSGAMEDATALOCK__*, C
 
 // Unlinks a SGAMEDATA from up to two intrusive hash-table chains (pHashLink1/pHashLink2 with their corresponding nHashLinkOffset fields). For each non-null link, computes the back-pointer using the stored offset, patches the predecessor's next pointer to skip this node, then zeroes the game's own link field and offset. Called during game teardown to remove the game from name/token lookup tables before freeing memory.
 // 1.14d mac: 001af0c4 TSHashTable<SGAMEDATA, HASHKEY_NONE>::Unlink
-template<> __attribute__((noinline)) inline void TSHashTable<SGAMEDATA, HASHKEY_NONE>::Unlink(::SGAMEDATA * pNode) {
+template<> void TSHashTable<SGAMEDATA, HASHKEY_NONE>::Unlink(::SGAMEDATA * pNode) {
     if (pNode->m_linktoslot.m_next) {
       TSLink<::SGAMEDATA>* pLink = &pNode->m_linktoslot;
       TSLink<::SGAMEDATA>* pPrevLink = pLink->m_prevlink;
@@ -46,10 +46,7 @@ template<> __attribute__((noinline)) inline void TSHashTable<SGAMEDATA, HASHKEY_
     }
 }
 
-template<> ::SGAMEDATA * TSExplicitList<SGAMEDATA, -572662307>::RawNext(::SGAMEDATA * pNode) {
-    TSLink<::SGAMEDATA>* pLink = pNode ? (TSLink<::SGAMEDATA>*)((intptr_t)pNode + this->m_linkoffset) : &this->m_terminator;
-    return (::SGAMEDATA*)pLink->m_next;
-}
+template ::SGAMEDATA * TSExplicitList<SGAMEDATA, -572662307>::RawNext(::SGAMEDATA * pNode);
 
 template<> ::SGAMEDATA * TSExplicitList<SGAMEDATA, -572662307>::Next(::SGAMEDATA * pNode) {
     TSLink<::SGAMEDATA>* pLink = pNode ? (TSLink<::SGAMEDATA>*)((intptr_t)pNode + this->m_linkoffset) : &this->m_terminator;
@@ -99,37 +96,7 @@ template<> ::SGAMEDATA * TSExplicitList<SGAMEDATA, -572662307>::DeleteNode(::SGA
 }
 
 // Register arguments: only this (ECX, the hash table); EDX is first written at 0052e653 from [ECX+0x1c] (1.14d asm).
-#if defined(_MSC_VER)
-extern "C" void _ReadWriteBarrier(void);
-#pragma intrinsic(_ReadWriteBarrier)
-#define SGAMEDATA_HASH_BARRIER() _ReadWriteBarrier()
-#else
-static inline void SGAMEDATA_HashBarrier() { __asm__ __volatile__("" ::: "memory"); }
-#define SGAMEDATA_HASH_BARRIER() SGAMEDATA_HashBarrier()
-#endif
-
-// codegen-chosen: the bucket list's head and raw next as the original inlines them, through a pointer to the list
-static D2_FORCEINLINE ::SGAMEDATA * SGAMEDATA_ListHead(TSExplicitList<SGAMEDATA, -572662307> * pList) {
-    TSLink<::SGAMEDATA>* pTerminator = &pList->m_terminator;
-    return (intptr_t)pTerminator->m_next <= 0 ? nullptr : (::SGAMEDATA*)pTerminator->m_next;
-}
-
-static D2_FORCEINLINE ::SGAMEDATA * SGAMEDATA_ListRawNext(TSExplicitList<SGAMEDATA, -572662307> * pList, ::SGAMEDATA * pNode) {
-    TSLink<::SGAMEDATA>* pLink = pNode ? (TSLink<::SGAMEDATA>*)((char*)pNode + pList->m_linkoffset) : &pList->m_terminator;
-    return (::SGAMEDATA*)pLink->m_next;
-}
-
-template<> __attribute__((noinline)) inline ::SGAMEDATA * TSHashTable<SGAMEDATA, HASHKEY_NONE>::Ptr(uint32_t dwHashVal, HASHKEY_NONE * pKey) {
-    // codegen-chosen: a compiler barrier in the loop test makes each step re-read the bucket, as the original does
-    for (::SGAMEDATA* pGame = SGAMEDATA_ListHead(&this->tSlotListArray.m_data[dwHashVal & this->nSlotMask]); SGAMEDATA_HASH_BARRIER(), (intptr_t)pGame > 0;
-         pGame = SGAMEDATA_ListRawNext(&this->tSlotListArray.m_data[dwHashVal & this->nSlotMask], pGame)) {
-      if (pGame->m_hashval == dwHashVal) {
-        return pGame;
-      }
-    }
-
-    return nullptr;
-}
+template ::SGAMEDATA * TSHashTable<SGAMEDATA, HASHKEY_NONE>::Ptr(uint32_t dwHashVal, HASHKEY_NONE * pKey);
 
 // Looks up a game by 32-bit token in the hash-map without acquiring locks. Calls QSERVER_HashMapLookup with token as both key and unused parameter. Returns SGAMEDATA pointer if found, otherwise NULL. Caller must hold appropriate critical section.
 template<> ::SGAMEDATA * TSExportTableSimple<SGAMEDATA, HSGAMEDATA__*, 0>::Ptr(uint32_t nHandle) {
@@ -138,7 +105,7 @@ template<> ::SGAMEDATA * TSExportTableSimple<SGAMEDATA, HSGAMEDATA__*, 0>::Ptr(u
 }
 
 // Generates a unique 32-bit game token by incrementing nNextGameToken monotonic counter. If counter wraps to zero, sets nTokenCounterWrapped flag and validates uniqueness via hash-map lookup. Returns token only when confirmed not to collide with any existing game in the hash map.
-template<> __attribute__((noinline)) inline uint32_t TSExportTableSimple<SGAMEDATA, HSGAMEDATA__*, 0>::GenerateUniqueHandle() {
+template<> uint32_t TSExportTableSimple<SGAMEDATA, HSGAMEDATA__*, 0>::GenerateUniqueHandle() {
     while (true) {
       uint32_t& nSequence = this->nSequence;
       const uint32_t nHandle = ++nSequence;
@@ -173,9 +140,9 @@ template<> ::SGAMEDATA * TSExportTableSync<SGAMEDATA, HSGAMEDATA__*, HSGAMEDATAL
 // QServer game-token hash-table resize/rehash. Grows the game-token bucket array (pGameTokenHashBuckets) to 2*(old mask+1) entries via TSExplicitListArray_EnsureCount, detaching all existing intrusive list nodes into a temporary pending list, re-initializing every new bucket as an empty self-linked intrusive list, updating nGameTokenHashMask, then re-inserting each pending node into its new bucket by (token & newMask). Operates on the QServer (game-gateway) token->game lookup map using the engine's TSIntrusiveList helpers; the heavy negated-pointer arithmetic is the intrusive-list back-link idiom. Internal hash-map maintenance; no network I/O.
 // [override: patch]
 // 1.14d mac: 001af368
-// The link's next element, or 0 at the end; forced inline so MonitorFullness takes the link's address first.
-// codegen-chosen: forced-inline next-element read
-static D2_FORCEINLINE intptr_t SlotLinkNext(TSLink<::SGAMEDATA>* pLink) {
+// The link's next element, or 0 at the end; inline so MonitorFullness takes the link's address first.
+// codegen-chosen: inline next-element read
+static inline intptr_t SlotLinkNext(TSLink<::SGAMEDATA>* pLink) {
     const intptr_t nNext = pLink->m_next <= 0 ? 0 : pLink->m_next;
     return nNext;
 }
@@ -183,8 +150,8 @@ static D2_FORCEINLINE intptr_t SlotLinkNext(TSLink<::SGAMEDATA>* pLink) {
 typedef TSExplicitList<::SGAMEDATA, -572662307> SGameSlotList;
 
 // Links pNode at the tail of pList: takes it out of whatever list holds it, then puts it before the terminator.
-// codegen-chosen: forced inline, GrowListArray expands it at both call sites
-static D2_FORCEINLINE void SlotListLinkToTail(SGameSlotList* pList, intptr_t nNode) {
+// codegen-chosen: inline, GrowListArray expands it at both call sites
+static inline void SlotListLinkToTail(SGameSlotList* pList, intptr_t nNode) {
     TSLink<::SGAMEDATA>* pLink = (TSLink<::SGAMEDATA>*)(nNode + pList->m_linkoffset);
     pLink->Unlink();
     TSLink<::SGAMEDATA>* pPrevLink = pList->m_terminator.m_prevlink;
@@ -195,7 +162,7 @@ static D2_FORCEINLINE void SlotListLinkToTail(SGameSlotList* pList, intptr_t nNo
 }
 
 // The list's first node, or 0 when it is empty.
-static D2_FORCEINLINE intptr_t SlotListHead(SGameSlotList* pList) {
+static inline intptr_t SlotListHead(SGameSlotList* pList) {
     return SlotLinkNext(&pList->m_terminator);
 }
 
@@ -205,7 +172,7 @@ struct SGameSlotListStorage {
     TSLink<::SGAMEDATA> m_terminator;
 };
 
-template<> __attribute__((noinline)) inline void TSHashTable<SGAMEDATA, HASHKEY_NONE>::GrowListArray() {
+template<> void TSHashTable<SGAMEDATA, HASHKEY_NONE>::GrowListArray() {
     uint32_t nOldCount = this->nSlotMask + 1;
     uint32_t nNewCount = 2 * nOldCount;
     // codegen-chosen: the temporary list built in raw storage and destroyed explicitly
@@ -244,7 +211,7 @@ template<> __attribute__((noinline)) inline void TSHashTable<SGAMEDATA, HASHKEY_
 }
 
 // 1.14d mac: 001af294
-template<> __attribute__((noinline)) inline int32_t TSHashTable<SGAMEDATA, HASHKEY_NONE>::MonitorFullness(uint32_t nSlot) {
+template<> int32_t TSHashTable<SGAMEDATA, HASHKEY_NONE>::MonitorFullness(uint32_t nSlot) {
     TSLink<::SGAMEDATA>* ppBucket;
     /* Seems like 1024 is a hardcoded limit for sim games to be ran on the servers
                           */ if (this->nSlotMask >= 0x3ff) {
@@ -275,7 +242,7 @@ template<> __attribute__((noinline)) inline int32_t TSHashTable<SGAMEDATA, HASHK
 }
 
 // Allocates a new SGAMEDATA in the QServer hash map using nHashVal as key. Rehashes the bucket array if overloaded, then calls the vtable CreateGame factory, splices the new game into the active-game doubly-linked list, and sets pGame->nToken. Returns the new game or NULL on allocation failure.
-template<> __attribute__((noinline)) inline ::SGAMEDATA * TSHashTable<SGAMEDATA, HASHKEY_NONE>::New(uint32_t dwHashVal, HASHKEY_NONE * pKey, uint32_t nExtraBytes, uint32_t dwFlags) {
+template<> ::SGAMEDATA * TSHashTable<SGAMEDATA, HASHKEY_NONE>::New(uint32_t dwHashVal, HASHKEY_NONE * pKey, uint32_t nExtraBytes, uint32_t dwFlags) {
     TSLink<::SGAMEDATA>* ppActiveListLink;
     uint32_t nIdInBucket = dwHashVal & this->nSlotMask;
     int32_t bRehashed = this->MonitorFullness(nIdInBucket);

@@ -10,17 +10,13 @@
 #include "Source/D2Common/DataTbls/ItemTbls.h"
 #include "Source/D2Common/D2UnitStrc.h"
 
-// The property-function helpers of the original's ItemMods.cpp that it expands at their call
-// sites. VC8 at /Ob1 expands only functions marked inline, so the out-of-line copies call these
-// and the callers that the original expanded them in use them directly.
-
 #include "Source/D2Headers/D2MinMax.h"
 
 namespace D2Common::ITEMS::ItemMods {
 
-// The roll of a property's min..max range as the game expands it in each property function: the
-// bounds are swapped when reversed, and items of version 1 and later include the upper bound.
-static D2_FORCEINLINE int32_t RollPropertyValueInline(D2UnitStrc * pItem, int32_t nMin, int32_t nMax) {
+// Roll for sApplyRandomStatValue's maximized path (0065c5e0). The bounds are
+// swapped when reversed. Items of version 1 and later include the upper bound.
+static inline int32_t RollPropertyValueInline(D2UnitStrc * pItem, int32_t nMin, int32_t nMax) {
     if (nMax == nMin) {
       return nMin;
     }

@@ -18,7 +18,6 @@
 #include "Source/D2CMP/Src/Tilecmp.h"
 #include "Source/D2Client/ClientModeInGame.h"
 #include "Source/D2Client/Engine/Cursor.h"
-#include "Source/D2Client/D2BNetGatewayAccessStr.h"
 #include "Source/D2Client/D2Client.globals.h"
 #include "Source/D2Client/D2SCmdTransactionResultsStrc.h"
 #include "Source/D2Client/D2GfxMemoryStrc.h"
@@ -126,7 +125,6 @@
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
-
 #ifndef RECON_FPTD_fpSpinnerRepeatAction
 #define RECON_FPTD_fpSpinnerRepeatAction
 typedef void (*fpSpinnerRepeatAction)();
@@ -136,115 +134,86 @@ typedef void (*fpSpinnerRepeatAction)();
 typedef _EXCEPTION_DISPOSITION (*pfnEHHandlerRoutine)(EHExceptionRecord * pExceptionRecord, EHRegistrationNode * pRegistrationNode, _CONTEXT * pContext, void * pDispatcherContext);
 #endif
 
-namespace D2Client { namespace UI { namespace Spinner { namespace SpinnerWrapper {
-
-void __fastcall Destructor(::SpinnerWrapper * pThis, int) {
-    struct EhState0 {
-      ::SpinnerWrapper* pThis;
-      __forceinline EhState0(::SpinnerWrapper* pThis_) {
-        this->pThis = pThis_;
-        pThis->pVtable = (SpinnerWrapperVtable*)(void*)SpinnerWrapper::vftable;
-      }
-      __forceinline ~EhState0() {
-        ((UIWidgetBase*)pThis)->~UIWidgetBase();
-      }
-    };
-    EhState0 eh0(pThis);
-    ::SpinnerImplementation* this_00 = pThis->pImplementation;
-    if (this_00) {
-      vc8_thiscall(this_00->pVtable->ScalarDeletingDestructor)(this_00, 1);
+SpinnerWrapper::~SpinnerWrapper() {
+    if (pImplementation) {
+      delete pImplementation;
     }
-}
-
-// 1.14d mac: 000ee9ba D2Client::UI::Spinner::SpinnerWrapper::ScalarDeletingDestructor
-::SpinnerWrapper * __fastcall ScalarDeletingDestructor(::SpinnerWrapper * pThis, int, uint32_t nFlags) {
-    vc8_thiscall(SpinnerWrapper::Destructor)(pThis);
-    if (nFlags & 1 && pThis) {
-      Storm::Source::SMem::SMemFree(pThis, "delete", -1, 0);
-    }
-
-    return pThis;
 }
 
 // 1.14d mac: 000eea8e D2Client::UI::Spinner::SpinnerWrapper::OnMouseWheel
-int __fastcall OnMouseWheel(::SpinnerWrapper * pThis, int, D2UIMouseMsgStrc * pMsg) {
-    int nResult = vc8_thiscall(pThis->pImplementation->pVtable->OnMouseWheel)(pThis->pImplementation, pMsg);
+int SpinnerWrapper::OnMouseWheel(D2UIMouseMsgStrc * pMsg) {
+    int nResult = this->pImplementation->OnMouseWheel(pMsg);
     return nResult;
 }
 
 // 1.14d mac: 000eeaae D2Client::UI::Spinner::SpinnerWrapper::OnMouseDown
-int __fastcall OnMouseDown(::SpinnerWrapper * pThis, int, D2UIMouseMsgStrc * pMsg) {
-    int nResult = vc8_thiscall(pThis->pImplementation->pVtable->OnMouseDown)(pThis->pImplementation, pMsg);
+int SpinnerWrapper::OnMouseDown(D2UIMouseMsgStrc * pMsg) {
+    int nResult = this->pImplementation->OnMouseDown(pMsg);
     return nResult;
 }
 
 // 1.14d mac: 000eeace D2Client::UI::Spinner::SpinnerWrapper::OnMouseUp
-int __fastcall OnMouseUp(::SpinnerWrapper * pThis, int, D2UIMouseMsgStrc * pMsg) {
-    int nResult = vc8_thiscall(pThis->pImplementation->pVtable->OnMouseUp)(pThis->pImplementation, pMsg);
+int SpinnerWrapper::OnMouseUp(D2UIMouseMsgStrc * pMsg) {
+    int nResult = this->pImplementation->OnMouseUp(pMsg);
     return nResult;
 }
 
 // 1.14d mac: 000eeaee D2Client::UI::Spinner::SpinnerWrapper::OnMouseMove
-int __fastcall OnMouseMove(::SpinnerWrapper * pThis, int, D2UIMouseMsgStrc * pMsg) {
-    int nResult = vc8_thiscall(pThis->pImplementation->pVtable->OnMouseMove)(pThis->pImplementation, pMsg);
+int SpinnerWrapper::OnMouseMove(D2UIMouseMsgStrc * pMsg) {
+    int nResult = this->pImplementation->OnMouseMove(pMsg);
     return nResult;
 }
 
 // 1.14d mac: 000eeb0e D2Client::UI::Spinner::SpinnerWrapper::Draw
-void __fastcall Draw(::SpinnerWrapper * pThis, int) {
-    vc8_thiscall(pThis->pImplementation->pVtable->Draw)(pThis->pImplementation);
+void SpinnerWrapper::Draw() {
+    this->pImplementation->Draw();
 }
 
 // 1.14d mac: 000eeb28 D2Client::UI::Spinner::SpinnerWrapper::OnChar
-int __fastcall OnChar(::SpinnerWrapper * pThis, int, D2UIMouseMsgStrc * pMsg) {
-    int nResult = vc8_thiscall(pThis->pImplementation->pVtable->OnChar)(pThis->pImplementation, pMsg);
+int SpinnerWrapper::OnChar(D2UIMouseMsgStrc * pMsg) {
+    int nResult = this->pImplementation->OnChar(pMsg);
     return nResult;
 }
 
 // 1.14d mac: 000eeb48 D2Client::UI::Spinner::SpinnerWrapper::OnDownArrow
-int __fastcall OnDownArrow(::SpinnerWrapper * pThis, int, D2UIMouseMsgStrc * pMsg) {
-    int nResult = vc8_thiscall(pThis->pImplementation->pVtable->OnDownArrow)(pThis->pImplementation, pMsg);
+int SpinnerWrapper::OnDownArrow(D2UIMouseMsgStrc * pMsg) {
+    int nResult = this->pImplementation->OnDownArrow(pMsg);
     return nResult;
 }
 
 // 1.14d mac: 000eeb68 D2Client::UI::Spinner::SpinnerWrapper::OnUpArrow
-int __fastcall OnUpArrow(::SpinnerWrapper * pThis, int, D2UIMouseMsgStrc * pMsg) {
-    int nResult = vc8_thiscall(pThis->pImplementation->pVtable->OnUpArrow)(pThis->pImplementation, pMsg);
+int SpinnerWrapper::OnUpArrow(D2UIMouseMsgStrc * pMsg) {
+    int nResult = this->pImplementation->OnUpArrow(pMsg);
     return nResult;
 }
 
 // 1.14d mac: 000eeb88 D2Client::UI::Spinner::SpinnerWrapper::OnRightArrow
-int __fastcall OnRightArrow(::SpinnerWrapper * pThis, int, D2UIMouseMsgStrc * pMsg) {
-    int nResult = vc8_thiscall(pThis->pImplementation->pVtable->OnRightArrow)(pThis->pImplementation, pMsg);
+int SpinnerWrapper::OnRightArrow(D2UIMouseMsgStrc * pMsg) {
+    int nResult = this->pImplementation->OnRightArrow(pMsg);
     return nResult;
 }
 
 // 1.14d mac: 000eeba8 D2Client::UI::Spinner::SpinnerWrapper::OnLeftArrow
-int __fastcall OnLeftArrow(::SpinnerWrapper * pThis, int, D2UIMouseMsgStrc * pMsg) {
-    int nResult = vc8_thiscall(pThis->pImplementation->pVtable->OnLeftArrow)(pThis->pImplementation, pMsg);
+int SpinnerWrapper::OnLeftArrow(D2UIMouseMsgStrc * pMsg) {
+    int nResult = this->pImplementation->OnLeftArrow(pMsg);
     return nResult;
 }
 
 // 1.14d mac: 000eebc8 D2Client::UI::Spinner::SpinnerWrapper::GetValue
-int __fastcall GetValue(::SpinnerWrapper * pThis, int) {
-    int nSpinnerValue = vc8_thiscall(pThis->pImplementation->pVtable->GetValue)(pThis->pImplementation);
+int SpinnerWrapper::GetValue() {
+    int nSpinnerValue = this->pImplementation->GetValue();
     return nSpinnerValue;
 }
 
 // 1.14d mac: 000eebe2 D2Client::UI::Spinner::SpinnerWrapper::GetRepeatDelta
-int __fastcall GetRepeatDelta(::SpinnerWrapper * pThis, int, int nUnused) {
-    int nRepeatDelta = vc8_thiscall(pThis->pImplementation->pVtable->GetRepeatDelta)(pThis->pImplementation);
+int SpinnerWrapper::GetRepeatDelta(int nUnused) {
+    int nRepeatDelta = this->pImplementation->GetRepeatDelta();
     return nRepeatDelta;
 }
 
-}}}} // namespace D2Client::UI::Spinner::SpinnerWrapper
-
-static_assert(sizeof(void*) != 4 || sizeof(SpinnerWrapperClass) == sizeof(::SpinnerWrapper), "SpinnerWrapperClass is ::SpinnerWrapper");
-
 // 1.14d mac: 000eea18 D2Client::UI::Spinner::SpinnerWrapper::Constructor
-SpinnerWrapperClass::SpinnerWrapperClass(int nPosX, int nPosY, BOOL bHorizontal, void (*pfnRepeatAction)()) {
-    pVtable = (UIWidgetVtable*)(void*)D2Client::UI::Spinner::SpinnerWrapper::vftable;
-    pImplementation = (::SpinnerImplementation*)new SpinnerImplementationClass(nPosX, nPosY, bHorizontal, pfnRepeatAction);
+SpinnerWrapper::SpinnerWrapper(int nPosX, int nPosY, BOOL bHorizontal, void (*pfnRepeatAction)()) {
+    pImplementation = new SpinnerImplementation(nPosX, nPosY, bHorizontal, pfnRepeatAction);
 }
 
 namespace D2Client { namespace UI { namespace Spinner { namespace SpinnerWrapper {
@@ -252,7 +221,7 @@ namespace D2Client { namespace UI { namespace Spinner { namespace SpinnerWrapper
 #if !defined(_WIN32) && D2_OS_MAC
 // 1.14d mac: 000eea0e
 void SPINNER_ConstructWrapper(::SpinnerWrapper * pSpinner, int nPosX, int nPosY, BOOL bHorizontal, fpSpinnerRepeatAction pfnRepeatAction) {
-    ::new (pSpinner) SpinnerWrapperClass(nPosX, nPosY, bHorizontal, pfnRepeatAction);
+    ::new (pSpinner) ::SpinnerWrapper(nPosX, nPosY, bHorizontal, pfnRepeatAction);
 }
 #endif
 

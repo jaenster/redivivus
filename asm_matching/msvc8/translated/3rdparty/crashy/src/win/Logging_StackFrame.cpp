@@ -9,7 +9,7 @@
 #include "Source/D2Common/D2Common.h"
 
 // StackFrame's constructor, built as a free function in a namespace named after the class.
-namespace Fog { namespace _3rdparty { namespace crashy { namespace StackFrame {
+namespace crashy { namespace StackFrame {
 uint32_t * __fastcall StackFrame(uint32_t * pStruct) {
     *pStruct = 0;
     pStruct[1] = 0;
@@ -19,4 +19,4 @@ uint32_t * __fastcall StackFrame(uint32_t * pStruct) {
     memset(pStruct + 5, 0, 4 * sizeof(pStruct[0]));
     return pStruct;
 }
-}}}} // namespace Fog::_3rdparty::crashy::StackFrame
+}} // namespace crashy::StackFrame

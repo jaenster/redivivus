@@ -107,8 +107,8 @@ eD2LevelId __fastcall GetTownLevelFromArenaCtrl(::SGAMEDATA * pGame) {
 
 // pGame in EAX: returns pArenaCtrl->nArenaTxtRecord; halts (Arena.cpp line 108, ptArena) when there is no arena control.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
-// Forced inline: its callers (sApplyScoreModifier, KillHandler) expand it, and VC8 refuses a plain inline into a function that calls exit.
-static D2_FORCEINLINE int __stdcall GetArenaTxtRecord(::SGAMEDATA * pGame) {
+// Inline: its callers (sApplyScoreModifier, KillHandler) expand it.
+static inline int __stdcall GetArenaTxtRecord(::SGAMEDATA * pGame) {
     if (!pGame->pArenaCtrl) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6c);
       exit(-1);
@@ -125,7 +125,7 @@ static D2_INLINE void __stdcall sApplyScoreModifier(::SGAMEDATA * pGame, D2UnitS
     D2UnitDataPlayerArenaStrc* pArenaData;
     D2UnitDataPlayerStrc* pPlayerData;
     eD2ArenaFlags* peArenaFlags;
-    if (D2Common::Units::GetTypeInline(pUnit2) != UNIT_PLAYER) {
+    if (D2Common::Units::GetType(pUnit2) != UNIT_PLAYER) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x73);
       exit(-1);
     }
@@ -180,7 +180,7 @@ void __fastcall KillHandler(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc 
       return;
     }
 
-    switch (D2Common::Units::GetTypeInline(pUnit)) {
+    switch (D2Common::Units::GetType(pUnit)) {
       case UNIT_PLAYER:
         if (!D2Common::Units::GetPlayerData(pUnit)->pArena) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xac);
@@ -189,18 +189,18 @@ void __fastcall KillHandler(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc 
 
         if (pUnit == pVictim) {
           sApplyScoreModifier(pGame, pUnit, pUnit, 0, 0);
-        } else if (D2Common::Units::GetTypeInline(pVictim) == UNIT_PLAYER) {
+        } else if (D2Common::Units::GetType(pVictim) == UNIT_PLAYER) {
           sApplyScoreModifier(pGame, pVictim, pUnit, 1, 0);
           sApplyScoreModifier(pGame, pVictim, pUnit, 2, 0);
           sApplyScoreModifier(pGame, pUnit, pVictim, 4, 0);
           sApplyScoreModifier(pGame, pUnit, pVictim, 5, 0);
-        } else if (D2Common::Units::GetTypeInline(pVictim) == UNIT_MONSTER) {
+        } else if (D2Common::Units::GetType(pVictim) == UNIT_MONSTER) {
           sApplyScoreModifier(pGame, pVictim, pUnit, 3, 0);
         }
         break;
 
       case UNIT_MONSTER:
-        if (D2Common::Units::GetTypeInline(pVictim) == UNIT_PLAYER) {
+        if (D2Common::Units::GetType(pVictim) == UNIT_PLAYER) {
           sApplyScoreModifier(pGame, pUnit, pVictim, 6, 0);
         }
         break;
@@ -444,6 +444,5 @@ BOOL __fastcall IsFlag0x200Set(::SGAMEDATA * pGame) {
     return sTestFlag(pGame, 0x200);
 }
 
-static void * keep_0053f630 = (0 ? (sApplyScoreModifier(*(::SGAMEDATA * *)0, *(D2UnitStrc * *)0, *(D2UnitStrc * *)0, *(int32_t *)0, *(DWORD *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Game::GAME::Arena

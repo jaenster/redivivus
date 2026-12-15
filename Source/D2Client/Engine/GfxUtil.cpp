@@ -62,7 +62,6 @@
 #include "Source/D2CMP/Src/Tilecmp.h"
 #include "Source/D2Client/ClientModeInGame.h"
 #include "Source/D2Client/Engine/Cursor.h"
-#include "Source/D2Client/D2BNetGatewayAccessStr.h"
 #include "Source/D2Client/D2Client.globals.h"
 #include "Source/D2Client/D2SCmdTransactionResultsStrc.h"
 #include "Source/D2Client/D2GfxMemoryStrc.h"
@@ -191,8 +190,8 @@ static int gArmTypeTokens[3] = {}; D2_STATIC_GUARD(gArmTypeTokens, "gArmTypeToke
 
 namespace D2Client::Engine::GfxUtil {
 
-using ::D2Common::Units::GetClassIdInline;
-using ::D2Common::Units::GetTypeInline;
+using ::D2Common::Units::GetClassId;
+using ::D2Common::Units::GetType;
 
 static void sPadTokenString(char * szText1, char * szText2) {
     const char cInput0 = szText1[0];
@@ -592,14 +591,6 @@ static int32_t sGetOverlayNumDirections(int32_t nOverlayId) {
     return (uint32_t)pOverlayTxt->NumDirections;
 }
 
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_3(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlagsEx >> 3 & 1;
-}
-
 static int32_t sGetBodyLocWeaponToken(int32_t nBodyLoc, D2UnitStrc * pUnit) {
     D2UnitStrc* pWeaponUnit;
     D2UnitStrc* pQuiverItem;
@@ -610,7 +601,7 @@ static int32_t sGetBodyLocWeaponToken(int32_t nBodyLoc, D2UnitStrc * pUnit) {
     if (nBodyLoc >= 0x10) {
       return 0x2074696c;
     }
-    if (!pUnit || !FlagBit_D2UnitStrc_eUnitFlagsEx_3(pUnit)) {
+    if (!pUnit || !D2Common::Units::CheckFlagWithMask(pUnit, UNITFLAGEX_ISSHAPESHIFTED)) {
       pInventory = pUnit->pInventory;
     } else {
       int nWeaponClass;
@@ -674,8 +665,8 @@ BOOL __fastcall UnitHasAnimMode(D2UnitStrc * pUnit, uint32_t nMode) {
       return 0;
     }
 
-    eD2UnitType eType = GetTypeInline(pUnit);
-    nClassId = GetClassIdInline(pUnit);
+    eD2UnitType eType = GetType(pUnit);
+    nClassId = GetClassId(pUnit);
     int32_t nAnimMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
     D2Common::Skills::GetStateTransformGfx(pUnit, &eType, &nClassId, &nAnimMode, ".\\ENGINE\\GfxUtil.cpp", 0x25b);
     switch (eType) {
@@ -886,8 +877,8 @@ static void __stdcall sUpdateDirectionForMode(uint32_t nDirection, int32_t nAnim
       return;
     }
 
-    eD2UnitType eType = GetTypeInline(pUnit);
-    nClassId = GetClassIdInline(pUnit);
+    eD2UnitType eType = GetType(pUnit);
+    nClassId = GetClassId(pUnit);
 
     nAnimMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
     D2Common::Skills::GetStateTransformGfx(pUnit, &eType, &nClassId, &nAnimMode, ".\\ENGINE\\GfxUtil.cpp", 0x53c);
@@ -1015,7 +1006,7 @@ BOOL __fastcall GetEtherealTransparency(D2UnitStrc * pUnit, int32_t nComponent, 
     if (eUnitType != UNIT_PLAYER) {
       return 0;
     }
-    if (!pUnit || !FlagBit_D2UnitStrc_eUnitFlagsEx_3(pUnit) || (_bIsEthereal = D2Common::DATATBLS::ItemStats::CheckUnitHasStateFlagIndex(pUnit, 0x25) , !_bIsEthereal || (pValue = UNIT::CUnit::MissileGetOwnerUnit(pUnit) , !pValue))) {
+    if (!pUnit || !D2Common::Units::CheckFlagWithMask(pUnit, UNITFLAGEX_ISSHAPESHIFTED) || (_bIsEthereal = D2Common::DATATBLS::ItemStats::CheckUnitHasStateFlagIndex(pUnit, 0x25) , !_bIsEthereal || (pValue = UNIT::CUnit::MissileGetOwnerUnit(pUnit) , !pValue))) {
       pInventory = pUnit->pInventory;
     } else {
       pInventory = pValue->pInventory;
@@ -1082,7 +1073,7 @@ uint8_t * __fastcall GetItemColorForBodyLoc(D2UnitStrc * pUnit, int32_t nBodyLoc
       return pDefaultColor;
     }
     if (pUnit && Source::ClientEngine::GetEffectiveUnitType(pUnit) == UNIT_PLAYER) {
-      if (!FlagBit_D2UnitStrc_eUnitFlagsEx_3(pUnit) || (bHasState = D2Common::DATATBLS::ItemStats::CheckUnitHasStateFlagIndex(pUnit, 0x25) , !bHasState || (pOwnerUnit = UNIT::CUnit::MissileGetOwnerUnit(pUnit) , !pOwnerUnit))) {
+      if (!D2Common::Units::CheckFlagWithMask(pUnit, UNITFLAGEX_ISSHAPESHIFTED) || (bHasState = D2Common::DATATBLS::ItemStats::CheckUnitHasStateFlagIndex(pUnit, 0x25) , !bHasState || (pOwnerUnit = UNIT::CUnit::MissileGetOwnerUnit(pUnit) , !pOwnerUnit))) {
         pInventory = pUnit->pInventory;
       } else {
         pInventory = pOwnerUnit->pInventory;
@@ -1166,7 +1157,7 @@ uint32_t __fastcall GetUnitCofDirectionOnScreen(D2UnitStrc * pUnit, uint32_t nUn
     if (!pGfxInfo) {
       return 0;
     }
-    if (!pUnit || !FlagBit_D2UnitStrc_eUnitFlagsEx_3(pUnit) || (bHasState0x25 = D2Common::DATATBLS::ItemStats::CheckUnitHasStateFlagIndex(pUnit, 0x25) , !bHasState0x25) || (pOwnerUnit = UNIT::CUnit::MissileGetOwnerUnit(pUnit) , !pOwnerUnit)) {
+    if (!pUnit || !D2Common::Units::CheckFlagWithMask(pUnit, UNITFLAGEX_ISSHAPESHIFTED) || (bHasState0x25 = D2Common::DATATBLS::ItemStats::CheckUnitHasStateFlagIndex(pUnit, 0x25) , !bHasState0x25) || (pOwnerUnit = UNIT::CUnit::MissileGetOwnerUnit(pUnit) , !pOwnerUnit)) {
       pInventory = pUnit->pInventory;
     } else {
       pInventory = pOwnerUnit->pInventory;
@@ -1191,9 +1182,9 @@ uint32_t __fastcall GetUnitCofDirectionOnScreen(D2UnitStrc * pUnit, uint32_t nUn
     return nResult;
 }
 
-// codegen-chosen: the unit's composite inventory through a forced-inline wrapper whose owner flag is its own
+// codegen-chosen: the unit's composite inventory through an inline wrapper whose owner flag is its own
 // local, as the original expands it
-static D2_FORCEINLINE D2InventoryStrc* GFXUTIL_GetCompositeInventory(D2UnitStrc* pUnit) {
+static inline D2InventoryStrc* GFXUTIL_GetCompositeInventory(D2UnitStrc* pUnit) {
     int nInventoryOwner;
     return Gfx::GetEffectiveInventory(pUnit, &nInventoryOwner);
 }
@@ -1243,19 +1234,21 @@ static BOOL __stdcall sBuildCofParams(D2UnitStrc * pUnit, D2GfxDataStrc * pGfxDa
         pGfxData->nArmorToken = 0x2074696c;
         pGfxData->nUnitToken = GetUnitToken(pUnit, pGfxData->eUnitType, pGfxData->nClassId);
 
-        // codegen-chosen: the layer search leaves through a goto when it finds the component, as the original's loop does
         D2CofLayerDisk* pLayer = (D2CofLayerDisk*)(pCofData + sizeof(D2CofHeaderDisk));
+        D2CofLayerDisk* pFound = nullptr;
         for (int i = 0; i < *pCofData; ++i, ++pLayer) {
           if (pLayer->nComponent >= 0x10) {
             return 0;
           }
           if (pLayer->nComponent == pGfxData->nComponentType) {
-            goto found_layer;
+            pFound = pLayer;
+            break;
           }
         }
-        return 0;
+        if (!pFound) {
+          return 0;
+        }
 
-found_layer:
         switch (eUnitType) {
           case UNIT_PLAYER: {
             if (pUnit == UNIT::Player::GetPlayerUnitUI()) {
@@ -1340,16 +1333,10 @@ found_layer:
         sSetMissileCelFile(pGfxData, pUnit);
         return 1;
 
-      case UNIT_COUNT: {
-        // codegen-chosen: the overlay row looked up in place, as the original expands it
-        const int32_t nOverlayId = pGfxData->nOverlayId;
+      case UNIT_COUNT:
         pGfxData->dwFlags |= 2;
-        D2OverlayTxt* pOverlayTxt = nOverlayId >= 0 && nOverlayId < D2Common::ITEMS::Items::sgptDataTable->nTxtOverlaySize ? D2Common::ITEMS::Items::sgptDataTable->pTxtOverlay + nOverlayId : nullptr;
-        if (pOverlayTxt) {
-          pGfxData->szFilename = pOverlayTxt->Filename;
-        }
+        SetOverlayGfxFile(pGfxData);
         return 1;
-      }
     }
 
     return 0;
@@ -1560,7 +1547,5 @@ void * __fastcall Unknown1(void * pData) {
 void * __fastcall Unknown2(void * pData) {
     return pData;
 }
-
-static void * keep_004dad20 = (0 ? (SetOverlayGfxFile(*(D2GfxDataStrc * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Client::Engine::GfxUtil

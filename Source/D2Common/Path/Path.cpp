@@ -394,7 +394,7 @@ void __fastcall CheckPathPointsInRoom(D2DynamicPathStrc * pPath) {
     pPath->nFlags |= 1;
 }
 
-static void __stdcall sGetTargetCoordinates(int32_t nDirIndex, int32_t * pnOutX, int32_t * pnOutY, int32_t nStepIndex) {
+static inline void __stdcall sGetTargetCoordinates(int32_t nDirIndex, int32_t * pnOutX, int32_t * pnOutY, int32_t nStepIndex) {
     *pnOutY = (&gaPathDirectionStepDeltas[40])[nDirIndex + nStepIndex * 9];
     *pnOutX = (&gaPathDirectionStepDeltas[40])[nStepIndex + nDirIndex * 9];
 }
@@ -412,8 +412,9 @@ static void sExtendPathEndpoint(D2PathTypeArg * pPathData)
       int nX = pPathData->tTargetCoord.nX;
       int32_t nCollisionPattern = pPathData->nCollisionPattern;
       int32_t nCollisionMask = pPathData->nCollisionMask;
-      int nOffsetX = (&gaPathDirectionStepDeltas[40])[nDeltaX + nDeltaY * 9];
-      int nOffsetY = (&gaPathDirectionStepDeltas[40])[nDeltaY + nDeltaX * 9];
+      int nOffsetX;
+      int nOffsetY;
+      sGetTargetCoordinates(nDeltaX, &nOffsetY, &nOffsetX, nDeltaY);
       nY = pPathData->tTargetCoord.nY;
       int nDistance = nAbsDeltaX > nAbsDeltaY ? nAbsDeltaX : nAbsDeltaY;
       while (nDistance < 5) {
@@ -433,22 +434,6 @@ static void sExtendPathEndpoint(D2PathTypeArg * pPathData)
 } // namespace D2Common::PATH::Path
 
 namespace D2Common::PATH::DynamicPath {
-
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_13(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlagsEx >> 13 & 1;
-}
-
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_21(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlags >> 21 & 1;
-}
 
 // sFindAlternateAroundObstacle - Attempts to find an alternate path around an obstacle using directional triplets (left/right alternatives). Checks primary, secondary, and tertiary directions until a collision-free direction is found. Returns 1 if an alternate path was found.
 static BOOL sFindAlternateAroundObstacle(D2PathTypeArg * pPathState) {
@@ -485,7 +470,7 @@ static BOOL sFindAlternateAroundObstacle(D2PathTypeArg * pPathState) {
     D2RoomStrc* pRoom = pPathState->pRoom;
     eD2CollisionShapeType nCollisionPattern = pPathState->nCollisionPattern;
     int32_t nCollisionMask = pPathState->nCollisionMask;
-    eD2UnitType nUnitType = Units::GetTypeInline(pDynamicPath->pOwner);
+    eD2UnitType nUnitType = Units::GetType(pDynamicPath->pOwner);
 
     D2PathPointStrc aTestPoints[3];
     aTestPoints[0].nX = nTargetX;
@@ -1077,18 +1062,14 @@ D2UnitStrc * __stdcall GetTargetUnit(D2DynamicPathStrc * pDynamicPath) {
     return pDynamicPath->pTargetUnit;
 }
 
-// GetCollisionType as its callers expand it (00649ff0): a null path reads as 0xffff.
-static inline int32_t GetCollisionTypeInline(D2DynamicPathStrc * pDynamicPath) {
+// 1.14d mac: 00180baf D2Common::PATH::DynamicPath::GetCollisionType
+// A null path reads as 0xffff. Other files call it; 00649ff0 in this file expands it.
+D2_INLINE int32_t __stdcall GetCollisionType(D2DynamicPathStrc * pDynamicPath) {
     if (!pDynamicPath) {
       return 0xffff;
     }
 
     return pDynamicPath->nCollisionFlag;
-}
-
-// 1.14d mac: 00180baf D2Common::PATH::DynamicPath::GetCollisionType
-int32_t __stdcall GetCollisionType(D2DynamicPathStrc * pDynamicPath) {
-    return GetCollisionTypeInline(pDynamicPath);
 }
 
 // 1.14d mac: 001809a8
@@ -1438,7 +1419,7 @@ void __stdcall SetOrClearFlag0x2000(D2UnitStrc * pUnit, int32_t bSet) {
 void __stdcall PeriodicPathRecalc(D2UnitStrc * pUnit) {
     BOOL _bHasReachedTarget;
     bool bHasReachedTarget;
-    if (!(pUnit && !FlagBit_D2UnitStrc_eUnitFlags_21(pUnit) && FlagBit_D2UnitStrc_eUnitFlagsEx_13(pUnit))) {
+    if (!(pUnit && !Units::CheckFlags(pUnit, UNITFLAG_ISASYNC) && Units::CheckFlagWithMask(pUnit, 0x2000))) {
       return;
     }
 
@@ -1498,8 +1479,8 @@ static uint32_t sBuildDirectPathToTarget(D2DynamicPathStrc * pDynamicPath) {
     pDynamicPath->nPathPointIndex = 0;
 
     if (pDynamicPath->pTargetUnit) {
-      pDynamicPath->tTargetCoord.nX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pDynamicPath->pTargetUnit);
-      pDynamicPath->tTargetCoord.nY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pDynamicPath->pTargetUnit);
+      pDynamicPath->tTargetCoord.nX = D2Common::Units::GetXPosFromDynamicPathUnit(pDynamicPath->pTargetUnit);
+      pDynamicPath->tTargetCoord.nY = D2Common::Units::GetYPosFromDynamicPathUnit(pDynamicPath->pTargetUnit);
     }
 
     int nXDistance = tOldCoords.nX - pDynamicPath->tTargetCoord.nX;
@@ -1540,26 +1521,24 @@ static uint32_t sBuildDirectPathToTarget(D2DynamicPathStrc * pDynamicPath) {
 // Registers a unit's collision footprint into the room's collision map. Dispatches to AddCollisionType (players/monsters using dynamic path width), AddCollisionVector (objects using full size X/Y), or AddCollisionWidth (all other unit types) depending on eUnitType and path type.
 // 1.14d mac: 0017f104
 void __stdcall AddUnitCollision(D2UnitStrc * pUnit) {
-    if (pUnit) {
-      switch ((int)UnitGetType(pUnit)) {
-        case UNIT_PLAYER:
-        case UNIT_MONSTER: {
-          int32_t nUnitWidth = pUnit->pPath.pDynamicPath->nCollisionPattern;
-          int32_t nPosY = Units::GetYPosFromDynamicPathUnitInline(pUnit);
-          int32_t nPosX = Units::GetXPosFromDynamicPathUnitInline(pUnit);
-          Collision::AddCollisionType(Units::UnitGetRoom(pUnit), nPosX, nPosY, nUnitWidth, Units::GetCollisionType(pUnit));
-          return;
-        }
-        case UNIT_OBJECT: {
-          int32_t nCollisionType = Units::GetCollisionType(pUnit);
-          Collision::AddCollisionVector(Units::UnitGetRoom(pUnit), Units::GetXPosFromDynamicPathUnit(pUnit), Units::GetYPosFromDynamicPathUnit(pUnit), Units::GetUnitSizeX(pUnit), Units::GetUnitSizeY(pUnit), nCollisionType);
-          return;
-        }
+    switch ((int)Units::GetType(pUnit)) {
+      case UNIT_PLAYER:
+      case UNIT_MONSTER: {
+        int32_t nUnitWidth = pUnit->pPath.pDynamicPath->nCollisionPattern;
+        int32_t nPosY = Units::GetYPosFromDynamicPathUnit(pUnit);
+        int32_t nPosX = Units::GetXPosFromDynamicPathUnit(pUnit);
+        Collision::AddCollisionType(Units::UnitGetRoom(pUnit), nPosX, nPosY, nUnitWidth, Units::GetCollisionType(pUnit));
+        return;
+      }
+      case UNIT_OBJECT: {
+        int32_t nCollisionType = Units::GetCollisionType(pUnit);
+        Collision::AddCollisionVector(Units::UnitGetRoom(pUnit), Units::GetXPosFromDynamicPathUnit(pUnit), Units::GetYPosFromDynamicPathUnit(pUnit), Units::GetUnitSizeX(pUnit), Units::GetUnitSizeY(pUnit), nCollisionType);
+        return;
       }
     }
 
-    int32_t nPosY = Units::GetYPosFromDynamicPathUnitInline(pUnit);
-    int32_t nPosX = Units::GetXPosFromDynamicPathUnitInline(pUnit);
+    int32_t nPosY = Units::GetYPosFromDynamicPathUnit(pUnit);
+    int32_t nPosX = Units::GetXPosFromDynamicPathUnit(pUnit);
     Collision::AddCollisionWidth(Units::UnitGetRoom(pUnit), nPosX, nPosY, Units::GetUnitSizeX(pUnit), Units::GetCollisionType(pUnit));
 }
 
@@ -1593,16 +1572,16 @@ BOOL __stdcall RemoveUnitCollision(D2UnitStrc * pUnit, int32_t bForce) {
         break;
       case UNIT_OBJECT:
         if (Units::HasCollision(pUnit) || bForce) {
-          nPosY = Units::GetYPosFromDynamicPathUnitInline(pUnit);
-          nPosX = Units::GetXPosFromDynamicPathUnitInline(pUnit);
+          nPosY = Units::GetYPosFromDynamicPathUnit(pUnit);
+          nPosX = Units::GetXPosFromDynamicPathUnit(pUnit);
           Collision::RemoveCollisionVector(Units::UnitGetRoom(pUnit), nPosX, nPosY, Units::GetUnitSizeX(pUnit), Units::GetUnitSizeY(pUnit), Units::GetCollisionType(pUnit));
           return 1;
         }
         return 0;
       default:
         {
-          nPosY = Units::GetYPosFromDynamicPathUnitInline(pUnit);
-          nPosX = Units::GetXPosFromDynamicPathUnitInline(pUnit);
+          nPosY = Units::GetYPosFromDynamicPathUnit(pUnit);
+          nPosX = Units::GetXPosFromDynamicPathUnit(pUnit);
           Collision::RemoveCollisionWidth(Units::UnitGetRoom(pUnit), nPosX, nPosY, Units::GetUnitSizeX(pUnit), Units::GetCollisionType(pUnit));
           return 1;
         }
@@ -1611,8 +1590,8 @@ BOOL __stdcall RemoveUnitCollision(D2UnitStrc * pUnit, int32_t bForce) {
     if (bForce) {
       remove_type_collision:
       nUnitWidth = pUnit->pPath.pDynamicPath->nCollisionPattern;
-      nPosY = Units::GetYPosFromDynamicPathUnitInline(pUnit);
-      nPosX = Units::GetXPosFromDynamicPathUnitInline(pUnit);
+      nPosY = Units::GetYPosFromDynamicPathUnit(pUnit);
+      nPosX = Units::GetXPosFromDynamicPathUnit(pUnit);
       Collision::RemoveCollisionType(Units::UnitGetRoom(pUnit), nPosX, nPosY, nUnitWidth, Units::GetCollisionType(pUnit));
       return 1;
     }
@@ -1663,7 +1642,7 @@ static uint8_t AimAtDoorSide(D2PathTypeArg * pPathTypeArg) {
     }
 
     if (Units::CheckIfObjectOrientationIs1(pTargetUnit)) {
-      if (pDynamicPath->Coords.tSubtile.nPosY < (uint32_t)D2Common::Units::GetYPosFromDynamicPathUnitInline(pTargetUnit)) {
+      if (pDynamicPath->Coords.tSubtile.nPosY < (uint32_t)D2Common::Units::GetYPosFromDynamicPathUnit(pTargetUnit)) {
         pDynamicPath->tTargetCoord.nY -= 2;
       } else {
         pDynamicPath->tTargetCoord.nY += 2;
@@ -1672,7 +1651,7 @@ static uint8_t AimAtDoorSide(D2PathTypeArg * pPathTypeArg) {
       return 2;
     }
 
-    if ((uint16_t)pDynamicPath->Coords.tSubtile.nPosX < (uint32_t)D2Common::Units::GetXPosFromDynamicPathUnitInline(pTargetUnit)) {
+    if ((uint16_t)pDynamicPath->Coords.tSubtile.nPosX < (uint32_t)D2Common::Units::GetXPosFromDynamicPathUnit(pTargetUnit)) {
       pDynamicPath->tTargetCoord.nX -= 2;
     } else {
       pDynamicPath->tTargetCoord.nX += 2;
@@ -1689,8 +1668,8 @@ static uint8_t sResolveTargetPosition(D2PathTypeArg * pPathTypeArg, int32_t nDis
       return 1;
     }
 
-    pDynamicPath->tTargetCoord.nX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pTargetUnit);
-    pDynamicPath->tTargetCoord.nY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pTargetUnit);
+    pDynamicPath->tTargetCoord.nX = D2Common::Units::GetXPosFromDynamicPathUnit(pTargetUnit);
+    pDynamicPath->tTargetCoord.nY = D2Common::Units::GetYPosFromDynamicPathUnit(pTargetUnit);
     if (!pDynamicPath->tTargetCoord.nX && !pDynamicPath->tTargetCoord.nY) {
       return 0;
     }
@@ -2033,7 +2012,7 @@ void __stdcall RestoreMonsterCollision(D2UnitStrc * pUnit, int32_t bSkip) {
     }
 
     D2DynamicPathStrc* pDynamicPath = pUnit->pPath.pDynamicPath;
-    if (GetCollisionTypeInline(pDynamicPath) != 0x8000) {
+    if (GetCollisionType(pDynamicPath) != 0x8000) {
       return;
     }
 
@@ -2071,9 +2050,3 @@ void __stdcall AddUnitCollisionThunk(D2UnitStrc * pUnit) {
 }
 
 } // namespace D2Common::PATH::DynamicPath
-
-namespace D2Common::PATH::Path {
-
-static void * keep_00648020 = (0 ? (sGetTargetCoordinates(*(int32_t *)0, *(int32_t * *)0, *(int32_t * *)0, *(int32_t *)0), (void *)0) : (void *)0);
-
-} // namespace D2Common::PATH::Path

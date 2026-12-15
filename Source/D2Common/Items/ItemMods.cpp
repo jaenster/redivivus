@@ -39,6 +39,27 @@ struct D2PropertyFuncEntryStrc {
 #endif
 
 
+namespace D2Common {
+
+// The non-maximized roll at 0065c620. The Mac calls 0016f440 at these ten sites
+// and expands the maximized roll in sApplyRandomStatValue separately.
+static inline int __stdcall ItemModRollRandomInRange(int nRangeStart, int nRangeEnd, D2UnitStrc * pUnit) {
+    if (nRangeStart == nRangeEnd) {
+      return nRangeStart;
+    }
+
+    if (nRangeEnd < nRangeStart) {
+      int nSwap = nRangeEnd;
+      nRangeEnd = nRangeStart;
+      nRangeStart = nSwap;
+    }
+
+    uint32_t nSpan = ITEMS::Items::GetItemDataItemVersion(pUnit) >= 1 ? (nRangeEnd - nRangeStart + 1) : (nRangeEnd - nRangeStart);
+    return Seed::RandomRandomNumberSelector(ITEMS::Items::GetItemSeed(pUnit), nSpan) + nRangeStart;
+}
+
+} // namespace D2Common
+
 namespace D2Common::ITEMS::ItemMods {
 
 static D2MagixAffixModStrc * sMagixaffixesGetModEntry(D2MagicAffixTxt * pMagicAffixLine, uint32_t nIndex) {
@@ -56,8 +77,8 @@ static D2MagixAffixModStrc * sMagixaffixesGetModEntry(D2MagicAffixTxt * pMagicAf
 }
 
 // Returns pTxtLine + 0xc + nMod * 0x10 (nMod in EAX, the line in ECX); halts (ItemMods.cpp line 129, nMod < MAX_UNIQUE_ITEM_PROPERTIES && nMod >= 0) when nMod >= 12.
-// Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
-static void * __stdcall UniqueItemsGetModEntry(void * pTxtLine, uint32_t nMod) {
+// Uncalled in 1.14d: sGetPropertyFromAffix expands it. Lines from docs/data/win-assert-oracle.tsv.
+static inline void * __stdcall UniqueItemsGetModEntry(void * pTxtLine, uint32_t nMod) {
     if (nMod < 0xc) {
       return (void*)(nMod * 0x10 + 0xc + (char*)pTxtLine);
     }
@@ -94,18 +115,7 @@ static intptr_t sGetPropertyFromAffix(uint32_t nSelector, D2MagicAffixTxt * pMag
         pModEntry = sMagixaffixesGetModEntry(pMagicAffixLine, nNumber);
       return (intptr_t)pModEntry;
       case 1:
-        if (nNumber < 0xc) {
-          // pMagicAffixLine is a QualityItems.txt row here: &mod[-2].min and &mod[-1].min of an
-          // affix line are its two mods at +0x0C and +0x1C. nNumber is unsigned, so nNumber - 2
-          // wraps; in 32 bits the address wraps with it, in 64 bits it lands 64 GiB past the row.
-#if D2_ARCH_X86
-          return (intptr_t)&pMagicAffixLine->mod[nNumber - 2].min;
-#else
-          return (intptr_t)&pMagicAffixLine->mod[(int32_t)nNumber - 2].min;
-#endif
-        }
-      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x81);
-      exit(-1);
+        return (intptr_t)UniqueItemsGetModEntry(pMagicAffixLine, nNumber);
       // codegen-chosen: the gem arm written twice; the second use of nGemModType makes VC8 pass it in EDX
       // as the original does, and the two arms are merged again in the object
       case 2:
@@ -325,7 +335,7 @@ static D2StatListExStrc * __stdcall sGetOrCreateStatList(D2UnitStrc * pUnit, D2U
     return pStatList;
 }
 
-static BOOL __stdcall IsEnhancedPercentStat(int32_t nValue) {
+static inline BOOL __stdcall IsEnhancedPercentStat(int32_t nValue) {
     switch (nValue) {
       case 0x10:
       case 0x11:
@@ -435,13 +445,11 @@ static void __stdcall ScaleValueForStatType(eD2UnitStat eStatType, int * pnValue
 // Rolls random value from [fmin, fmax] and applies to stat. Classic: exclusive upper bound. Expansion: inclusive upper bound (can hit max!). Uses item seed for deterministic RNG. Scales damage/poison values (shift left 8 bits).
 // 1.14d mac: 0016f4b2
 static int32_t __stdcall sApplyRandomStatValue(int32_t nType, D2UnitStrc * pUnit, D2UnitStrc * pItem, D2SetsTxtFStrc * pProperty, eD2UnitStat eUnitStat, int32_t bClearStat, int32_t bMaximize, int32_t nState, uint32_t dwStatListFlags) {
-    // The roll has a site in each branch: the Mac build expands one and calls
-    // ITEMMOD_RollRangeWithItemSeed from the other, and Windows expands both.
     int32_t nValue;
     if (bMaximize) {
       nValue = RollPropertyValueInline(pItem, pProperty->fmin, pProperty->fmax);
     } else {
-      nValue = RollPropertyValueInline(pItem, pProperty->fmin, pProperty->fmax);
+      nValue = ItemModRollRandomInRange(pProperty->fmin, pProperty->fmax, pItem);
     }
     if (bMaximize || nType == 1) {
       sMaximizeStatForEnhanced(eUnitStat, pItem);
@@ -507,7 +515,7 @@ int32_t __fastcall PropertyFuncSimpleStatWithContext(int32_t nType, D2UnitStrc *
     if (!nValue) {
       return 0;
     }
-    if ((int)eStatCode >= 0x10 && (int)eStatCode <= 0x12 || nType == 1) {
+    if (IsEnhancedPercentStat(eStatCode) || nType == 1) {
       sMaximizeStatForEnhanced(eStatCode, pItemUnit);
     }
 
@@ -547,7 +555,7 @@ int32_t __fastcall PropFuncApplyRolledStat(int32_t nType, D2UnitStrc * pUnit, D2
 }
 
 // Wrapper for simple stat application via sPropertyFuncSimpleStat.
-static void __stdcall sPropertyFuncSimpleStatThunk1(int32_t bClearStat, int32_t nStatValue, int32_t nType, D2UnitStrc * pUnit, int32_t nState, eD2UnitStat eUnitStat, D2UnitStrc * pUnit2, uint32_t dwStatListFlags) {
+static inline void __stdcall sPropertyFuncSimpleStatThunk1(int32_t bClearStat, int32_t nStatValue, int32_t nType, D2UnitStrc * pUnit, int32_t nState, eD2UnitStat eUnitStat, D2UnitStrc * pUnit2, uint32_t dwStatListFlags) {
     sPropertyFuncSimpleStat(nType, pUnit, nStatValue, bClearStat, 0, nState, pUnit2, eUnitStat, dwStatListFlags);
 }
 
@@ -633,7 +641,7 @@ int32_t __fastcall PropFuncApplyRolledStatAndMaximize(int32_t nType, D2UnitStrc 
 }
 
 // Alternative wrapper for simple stat application via sPropertyFuncSimpleStat.
-static void __stdcall sPropertyFuncSimpleStatThunk2(int32_t nFastCallECX, int32_t pPropData, int32_t nType, D2UnitStrc * pUnit, int32_t nState, eD2UnitStat eUnitStat, D2UnitStrc * pUnit2, uint32_t dwStatListFlags) {
+static inline void __stdcall sPropertyFuncSimpleStatThunk2(int32_t nFastCallECX, int32_t pPropData, int32_t nType, D2UnitStrc * pUnit, int32_t nState, eD2UnitStat eUnitStat, D2UnitStrc * pUnit2, uint32_t dwStatListFlags) {
     sPropertyFuncSimpleStat(nType, pUnit, pPropData, nFastCallECX, 1, nState, pUnit2, eUnitStat, dwStatListFlags);
 }
 
@@ -660,11 +668,11 @@ int32_t __fastcall PropertyFuncAllResistances(int32_t nType, D2UnitStrc * pUnit,
         exit(-1);
       }
 
-      int32_t nValue = RollPropertyValueInline(pItemUnit, pProperty->fmin, pProperty->fmax);
-      sPropertyFuncSimpleStat(nType, pUnit, nValue, bClearStat, 0, nState, pItemUnit, UNITSTAT_fireresist, dwStatListFlags);
-      sPropertyFuncSimpleStat(nType, pUnit, nValue, bClearStat, 0, nState, pItemUnit, UNITSTAT_lightresist, dwStatListFlags);
-      sPropertyFuncSimpleStat(nType, pUnit, nValue, bClearStat, 0, nState, pItemUnit, UNITSTAT_coldresist, dwStatListFlags);
-      sPropertyFuncSimpleStat(nType, pUnit, nValue, bClearStat, 0, nState, pItemUnit, UNITSTAT_poisonresist, dwStatListFlags);
+      int32_t nValue = ItemModRollRandomInRange(pProperty->fmin, pProperty->fmax, pItemUnit);
+      sPropertyFuncSimpleStatThunk1(bClearStat, nValue, nType, pUnit, nState, UNITSTAT_fireresist, pItemUnit, dwStatListFlags);
+      sPropertyFuncSimpleStatThunk1(bClearStat, nValue, nType, pUnit, nState, UNITSTAT_lightresist, pItemUnit, dwStatListFlags);
+      sPropertyFuncSimpleStatThunk1(bClearStat, nValue, nType, pUnit, nState, UNITSTAT_coldresist, pItemUnit, dwStatListFlags);
+      sPropertyFuncSimpleStatThunk1(bClearStat, nValue, nType, pUnit, nState, UNITSTAT_poisonresist, pItemUnit, dwStatListFlags);
     } else {
       sApplyRandomStatValue(nType, pUnit, pItemUnit, pProperty, UNITSTAT_fireresist, bClearStat, 0, nState, dwStatListFlags);
       sApplyRandomStatValue(nType, pUnit, pItemUnit, pProperty, UNITSTAT_lightresist, bClearStat, 0, nState, dwStatListFlags);
@@ -684,11 +692,11 @@ int32_t __fastcall PropertyFuncAllMaxResistances(int32_t nType, D2UnitStrc * pUn
         exit(-1);
       }
 
-      int32_t nValue = RollPropertyValueInline(pItemUnit, pProperty->fmin, pProperty->fmax);
-      sPropertyFuncSimpleStat(nType, pUnit, nValue, bClearStat, 0, nState, pItemUnit, UNITSTAT_maxfireresist, dwStatListFlags);
-      sPropertyFuncSimpleStat(nType, pUnit, nValue, bClearStat, 0, nState, pItemUnit, UNITSTAT_maxlightresist, dwStatListFlags);
-      sPropertyFuncSimpleStat(nType, pUnit, nValue, bClearStat, 0, nState, pItemUnit, UNITSTAT_maxcoldresist, dwStatListFlags);
-      sPropertyFuncSimpleStat(nType, pUnit, nValue, bClearStat, 0, nState, pItemUnit, UNITSTAT_maxpoisonresist, dwStatListFlags);
+      int32_t nValue = ItemModRollRandomInRange(pProperty->fmin, pProperty->fmax, pItemUnit);
+      sPropertyFuncSimpleStatThunk1(bClearStat, nValue, nType, pUnit, nState, UNITSTAT_maxfireresist, pItemUnit, dwStatListFlags);
+      sPropertyFuncSimpleStatThunk1(bClearStat, nValue, nType, pUnit, nState, UNITSTAT_maxlightresist, pItemUnit, dwStatListFlags);
+      sPropertyFuncSimpleStatThunk1(bClearStat, nValue, nType, pUnit, nState, UNITSTAT_maxcoldresist, pItemUnit, dwStatListFlags);
+      sPropertyFuncSimpleStatThunk1(bClearStat, nValue, nType, pUnit, nState, UNITSTAT_maxpoisonresist, pItemUnit, dwStatListFlags);
     } else {
       sApplyRandomStatValue(nType, pUnit, pItemUnit, pProperty, UNITSTAT_maxfireresist, bClearStat, 0, nState, dwStatListFlags);
       sApplyRandomStatValue(nType, pUnit, pItemUnit, pProperty, UNITSTAT_maxlightresist, bClearStat, 0, nState, dwStatListFlags);
@@ -717,37 +725,17 @@ int32_t __fastcall PropertyFuncMinDamage(int32_t nType, D2UnitStrc * pUnit, D2Un
       exit(-1);
     }
 
-    int32_t nValue;
-    int32_t nMin = pProperty->fmin;
-    int32_t nMax = pProperty->fmax;
-    if (nMin == nMax) {
-      nValue = nMin;
-    } else {
-      if (nMax < nMin) {
-        int32_t nSwap = nMax;
-        nMax = nMin;
-        nMin = nSwap;
-      }
-
-      int32_t nRange;
-      if (Items::GetItemDataItemVersion(pItemUnit) < 1) {
-        nRange = nMax - nMin;
-      } else {
-        nRange = nMax - nMin + 1;
-      }
-
-      nValue = nMin + Seed::RandomRandomNumberSelector(Items::GetItemSeed(pItemUnit), nRange);
-    }
+    int32_t nValue = ItemModRollRandomInRange(pProperty->fmin, pProperty->fmax, pItemUnit);
 
     D2ItemsTxt* pItemsTxt = GetItemsTxtLineWithFallback(pUnit, pItemUnit);
     if (!Items::ITEMSIsA(pItemUnit, ITEMTYPE_Weapon) || pItemsTxt->nMinDam || !pItemsTxt->n2HandMinDam) {
-      sPropertyFuncSimpleStat(nType, pUnit, nValue, bClearStat, 0, nState, pItemUnit, UNITSTAT_mindamage, dwStatListFlags);
+      sPropertyFuncSimpleStatThunk1(bClearStat, nValue, nType, pUnit, nState, UNITSTAT_mindamage, pItemUnit, dwStatListFlags);
     }
     if (!Items::ITEMSIsA(pItemUnit, ITEMTYPE_Weapon) || pItemsTxt->n2HandMinDam || !pItemsTxt->nMinDam) {
-      sPropertyFuncSimpleStat(nType, pUnit, nValue, bClearStat, 0, nState, pItemUnit, UNITSTAT_secondary_mindamage, dwStatListFlags);
+      sPropertyFuncSimpleStatThunk1(bClearStat, nValue, nType, pUnit, nState, UNITSTAT_secondary_mindamage, pItemUnit, dwStatListFlags);
     }
     if (!Items::ITEMSIsA(pItemUnit, ITEMTYPE_Weapon) || Items::GetTxtItemTypesThrowable(pItemUnit)) {
-      sPropertyFuncSimpleStat(nType, pUnit, nValue, bClearStat, 0, nState, pItemUnit, UNITSTAT_item_throw_mindamage, dwStatListFlags);
+      sPropertyFuncSimpleStatThunk1(bClearStat, nValue, nType, pUnit, nState, UNITSTAT_item_throw_mindamage, pItemUnit, dwStatListFlags);
     }
 
     return 1;
@@ -778,37 +766,17 @@ int32_t __fastcall PropertyFuncMaxDamage(int32_t nType, D2UnitStrc * pUnit, D2Un
       exit(-1);
     }
 
-    int32_t nValue;
-    int32_t nMin = pProperty->fmin;
-    int32_t nMax = pProperty->fmax;
-    if (nMin == nMax) {
-      nValue = nMin;
-    } else {
-      if (nMax < nMin) {
-        int32_t nSwap = nMax;
-        nMax = nMin;
-        nMin = nSwap;
-      }
-
-      int32_t nRange;
-      if (Items::GetItemDataItemVersion(pItemUnit) < 1) {
-        nRange = nMax - nMin;
-      } else {
-        nRange = nMax - nMin + 1;
-      }
-
-      nValue = nMin + Seed::RandomRandomNumberSelector(Items::GetItemSeed(pItemUnit), nRange);
-    }
+    int32_t nValue = ItemModRollRandomInRange(pProperty->fmin, pProperty->fmax, pItemUnit);
 
     D2ItemsTxt* pItemsTxt = GetItemsTxtLineWithFallback(pUnit, pItemUnit);
     if (!Items::ITEMSIsA(pItemUnit, ITEMTYPE_Weapon) || pItemsTxt->nMaxDam || !pItemsTxt->n2HandMaxDam) {
-      sPropertyFuncSimpleStat(nType, pUnit, nValue, bClearStat, 0, nState, pItemUnit, UNITSTAT_maxdamage, dwStatListFlags);
+      sPropertyFuncSimpleStatThunk1(bClearStat, nValue, nType, pUnit, nState, UNITSTAT_maxdamage, pItemUnit, dwStatListFlags);
     }
     if (!Items::ITEMSIsA(pItemUnit, ITEMTYPE_Weapon) || pItemsTxt->n2HandMaxDam || !pItemsTxt->nMinDam) {
-      sPropertyFuncSimpleStat(nType, pUnit, nValue, bClearStat, 0, nState, pItemUnit, UNITSTAT_secondary_maxdamage, dwStatListFlags);
+      sPropertyFuncSimpleStatThunk1(bClearStat, nValue, nType, pUnit, nState, UNITSTAT_secondary_maxdamage, pItemUnit, dwStatListFlags);
     }
     if (!Items::ITEMSIsA(pItemUnit, ITEMTYPE_Weapon) || Items::GetTxtItemTypesThrowable(pItemUnit)) {
-      sPropertyFuncSimpleStat(nType, pUnit, nValue, bClearStat, 0, nState, pItemUnit, UNITSTAT_item_throw_maxdamage, dwStatListFlags);
+      sPropertyFuncSimpleStatThunk1(bClearStat, nValue, nType, pUnit, nState, UNITSTAT_item_throw_maxdamage, pItemUnit, dwStatListFlags);
     }
 
     return 1;
@@ -844,7 +812,7 @@ int32_t __fastcall PropertyFuncEnhancedDamage(int32_t nType, D2UnitStrc * pUnit,
         exit(-1);
       }
 
-      int32_t nValue = RollPropertyValueInline(pItemUnit, pProperty->fmin, pProperty->fmax);
+      int32_t nValue = ItemModRollRandomInRange(pProperty->fmin, pProperty->fmax, pItemUnit);
       D2ItemsTxt* pItemsTxt = GetItemsTxtLineWithFallback(pUnit, pItemUnit);
       if (!pItemsTxt) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 960);
@@ -859,19 +827,19 @@ int32_t __fastcall PropertyFuncEnhancedDamage(int32_t nType, D2UnitStrc * pUnit,
 
       if (Items::ITEMSIsA(pItemUnit, ITEMTYPE_Weapon) && nMaxDam + nValue * nMaxDam / 100 <= nMaxDam) {
         if (pItemsTxt->nMinDam) {
-          sPropertyFuncSimpleStat(nType, pUnit, 1, bClearStat, 0, nState, pItemUnit, UNITSTAT_maxdamage, dwStatListFlags);
+          sPropertyFuncSimpleStatThunk1(bClearStat, 1, nType, pUnit, nState, UNITSTAT_maxdamage, pItemUnit, dwStatListFlags);
         }
         if (pItemsTxt->n2HandMinDam) {
-          sPropertyFuncSimpleStat(nType, pUnit, 1, bClearStat, 0, nState, pItemUnit, UNITSTAT_secondary_maxdamage, dwStatListFlags);
+          sPropertyFuncSimpleStatThunk1(bClearStat, 1, nType, pUnit, nState, UNITSTAT_secondary_maxdamage, pItemUnit, dwStatListFlags);
         }
         if (Items::GetTxtItemTypesThrowable(pItemUnit)) {
-          sPropertyFuncSimpleStat(nType, pUnit, 1, bClearStat, 0, nState, pItemUnit, UNITSTAT_item_throw_maxdamage, dwStatListFlags);
+          sPropertyFuncSimpleStatThunk1(bClearStat, 1, nType, pUnit, nState, UNITSTAT_item_throw_maxdamage, pItemUnit, dwStatListFlags);
         }
         return eStatCode;
       }
 
-      sPropertyFuncSimpleStat(nType, pUnit, nValue, bClearStat, 1, nState, pItemUnit, UNITSTAT_item_maxdamage_percent, dwStatListFlags);
-      sPropertyFuncSimpleStat(nType, pUnit, nValue, bClearStat, 1, nState, pItemUnit, UNITSTAT_item_mindamage_percent, dwStatListFlags);
+      sPropertyFuncSimpleStatThunk2(bClearStat, nValue, nType, pUnit, nState, UNITSTAT_item_maxdamage_percent, pItemUnit, dwStatListFlags);
+      sPropertyFuncSimpleStatThunk2(bClearStat, nValue, nType, pUnit, nState, UNITSTAT_item_mindamage_percent, pItemUnit, dwStatListFlags);
       return eStatCode;
     }
 
@@ -935,7 +903,7 @@ int32_t __fastcall PropertyFuncCharges(int32_t nType, D2UnitStrc * pUnit, D2Unit
       int nSkillLevel = pProperty->fmax;
       if (!nSkillLevel) {
         nSkillLevel = (Items::GetItemDataItemLevel(pItemUnit) - Skills::GetReqLevel(eSkill)) / 4 + 1;
-        nSkillLevel = (nSkillLevel > 1 ? nSkillLevel : 1) < Skills::GetMaxLevelForSkill(eSkill) ? (nSkillLevel > 1 ? nSkillLevel : 1) : Skills::GetMaxLevelForSkill(eSkill);
+        nSkillLevel = min(max(nSkillLevel, 1), Skills::GetMaxLevelForSkill(eSkill));
       } else if (nSkillLevel < 0) {
         const int nReqLevel = Skills::GetReqLevel(eSkill);
         int nLevelsPerSkillLevel = 99 - nReqLevel;
@@ -962,7 +930,7 @@ int32_t __fastcall PropertyFuncCharges(int32_t nType, D2UnitStrc * pUnit, D2Unit
         nMaxCharges += nMaxCharges * nSkillLevel / 8;
       }
 
-      nMaxCharges = (nMaxCharges > 1 ? nMaxCharges : 1) < 0xff ? (nMaxCharges > 1 ? nMaxCharges : 1) : 0xff;
+      nMaxCharges = min(max(nMaxCharges, 1), 0xff);
 
       const int nCharges = Seed::RandomRandomNumberSelector(Items::GetItemSeed(pItemUnit), nMaxCharges - nMaxCharges / 8) + nMaxCharges / 8 + 1;
       D2StatListExStrc* pStatsEx = sGetOrCreateStatList(pUnit, pItemUnit, nState, dwStatListFlags);
@@ -1048,16 +1016,16 @@ int32_t __fastcall PropertyFuncMinMaxDamagePair(int32_t nType, D2UnitStrc * pUni
     if (eStatCode == UNITSTAT_mindamage) {
       D2ItemsTxt* pItemsTxt = GetItemsTxtLineWithFallback(pUnit, pItemUnit);
       if (!Items::ITEMSIsA(pItemUnit, ITEMTYPE_Weapon) || pItemsTxt->nMaxDam || !pItemsTxt->n2HandMaxDam) {
-        sPropertyFuncSimpleStat(nType, pUnit, nMin, bClearStat, 0, nState, pItemUnit, UNITSTAT_mindamage, dwStatListFlags);
-        sPropertyFuncSimpleStat(nType, pUnit, nMax, bClearStat, 0, nState, pItemUnit, UNITSTAT_maxdamage, dwStatListFlags);
+        sPropertyFuncSimpleStatThunk1(bClearStat, nMin, nType, pUnit, nState, UNITSTAT_mindamage, pItemUnit, dwStatListFlags);
+        sPropertyFuncSimpleStatThunk1(bClearStat, nMax, nType, pUnit, nState, UNITSTAT_maxdamage, pItemUnit, dwStatListFlags);
       }
       if (!Items::ITEMSIsA(pItemUnit, ITEMTYPE_Weapon) || pItemsTxt->n2HandMaxDam || !pItemsTxt->nMinDam) {
-        sPropertyFuncSimpleStat(nType, pUnit, nMin, bClearStat, 0, nState, pItemUnit, UNITSTAT_secondary_mindamage, dwStatListFlags);
-        sPropertyFuncSimpleStat(nType, pUnit, nMax, bClearStat, 0, nState, pItemUnit, UNITSTAT_secondary_maxdamage, dwStatListFlags);
+        sPropertyFuncSimpleStatThunk1(bClearStat, nMin, nType, pUnit, nState, UNITSTAT_secondary_mindamage, pItemUnit, dwStatListFlags);
+        sPropertyFuncSimpleStatThunk1(bClearStat, nMax, nType, pUnit, nState, UNITSTAT_secondary_maxdamage, pItemUnit, dwStatListFlags);
       }
       if (Items::GetTxtItemTypesThrowable(pItemUnit)) {
-        sPropertyFuncSimpleStat(nType, pUnit, nMin, bClearStat, 0, nState, pItemUnit, UNITSTAT_item_throw_mindamage, dwStatListFlags);
-        sPropertyFuncSimpleStat(nType, pUnit, nMax, bClearStat, 0, nState, pItemUnit, UNITSTAT_item_throw_maxdamage, dwStatListFlags);
+        sPropertyFuncSimpleStatThunk1(bClearStat, nMin, nType, pUnit, nState, UNITSTAT_item_throw_mindamage, pItemUnit, dwStatListFlags);
+        sPropertyFuncSimpleStatThunk1(bClearStat, nMax, nType, pUnit, nState, UNITSTAT_item_throw_maxdamage, pItemUnit, dwStatListFlags);
       }
     } else {
       D2StatListExStrc* pStatList = sGetOrCreateStatList(pUnit, pItemUnit, nState, dwStatListFlags);
@@ -1122,7 +1090,7 @@ int32_t __fastcall PropertyFuncSingleSkillBonus(int32_t nType, D2UnitStrc * pUni
       return 0;
     }
 
-    int32_t nValue = RollPropertyValueInline(pItemUnit, pProperty->fmin, pProperty->fmax);
+    int32_t nValue = ItemModRollRandomInRange(pProperty->fmin, pProperty->fmax, pItemUnit);
 
     int32_t nSkillId = pProperty->fparam;
     if (nSkillId < 0 || nSkillId >= Items::sgptDataTable->nTxtSkillsCount) {
@@ -1145,27 +1113,7 @@ int32_t __fastcall PropertyFuncSingleSkillBonus(int32_t nType, D2UnitStrc * pUni
 // Property function for +X to Elemental Skills bonus (e.g. +2 to Fire Skills). Rolls value from property min/max range (inclusive for expansion items), then adds UNITSTAT_item_elemskill with hardcoded layer 1 to the item's stat list. Returns 0 if rolled value is zero or stat list unavailable.
 // 1.14d mac: 0016e684
 int32_t __fastcall PropertyFuncElemSkillBonus(int32_t nType, D2UnitStrc * pUnit, D2UnitStrc * pItemUnit, D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, D2UnitStrc * pContextUnit) {
-    int32_t nValue;
-    int32_t nMin = pProperty->fmin;
-    int32_t nMax = pProperty->fmax;
-    if (nMin == nMax) {
-      nValue = nMin;
-    } else {
-      if (nMax < nMin) {
-        int32_t nSwap = nMax;
-        nMax = nMin;
-        nMin = nSwap;
-      }
-
-      int32_t nRange;
-      if (Items::GetItemDataItemVersion(pItemUnit) < 1) {
-        nRange = nMax - nMin;
-      } else {
-        nRange = nMax - nMin + 1;
-      }
-
-      nValue = nMin + Seed::RandomRandomNumberSelector(Items::GetItemSeed(pItemUnit), nRange);
-    }
+    int32_t nValue = ItemModRollRandomInRange(pProperty->fmin, pProperty->fmax, pItemUnit);
 
     if (!nValue) {
       return 0;
@@ -1187,27 +1135,7 @@ int32_t __fastcall PropertyFuncElemSkillBonus(int32_t nType, D2UnitStrc * pUnit,
 // Property function for +X to [Class] Skills bonus (e.g. +2 to Sorceress Skills). Maps property code 0x53-0x57,0xb3-0xb4 to class skill layers 0-6 for UNITSTAT_item_addclassskills. Rolls value from property min/max range.
 // 1.14d mac: 0016e582
 int32_t __fastcall PropertyFuncClassSkillsBonus(int32_t nType, D2UnitStrc * pUnit, D2UnitStrc * pItemUnit, D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, D2UnitStrc * pContextUnit) {
-    int32_t nValue;
-    int32_t nMin = pProperty->fmin;
-    int32_t nMax = pProperty->fmax;
-    if (nMin == nMax) {
-      nValue = nMin;
-    } else {
-      if (nMax < nMin) {
-        int32_t nSwap = nMax;
-        nMax = nMin;
-        nMin = nSwap;
-      }
-
-      int32_t nRange;
-      if (Items::GetItemDataItemVersion(pItemUnit) < 1) {
-        nRange = nMax - nMin;
-      } else {
-        nRange = nMax - nMin + 1;
-      }
-
-      nValue = nMin + Seed::RandomRandomNumberSelector(Items::GetItemSeed(pItemUnit), nRange);
-    }
+    int32_t nValue = ItemModRollRandomInRange(pProperty->fmin, pProperty->fmax, pItemUnit);
 
     if (!nValue) {
       return 0;
@@ -1260,27 +1188,7 @@ int32_t __fastcall PropertyFuncNoStat(int32_t nType, D2UnitStrc * pUnit, D2UnitS
 // Variant of SimpleStatWrapper: rolls a value from property min/max range (with expansion/classic RNG difference) then applies it via sPropertyFuncSimpleStat. Used for properties where the expansion path still needs RNG but not the sApplyRandomStatValue pipeline.
 // 1.14d mac: 0016e529
 int32_t __fastcall PropertyFuncSimpleStatWithRoll(int32_t nType, D2UnitStrc * pUnit, D2UnitStrc * pItemUnit, D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, D2UnitStrc * pContextUnit) {
-    int32_t nValue;
-    int32_t nMin = pProperty->fmin;
-    int32_t nMax = pProperty->fmax;
-    if (nMin == nMax) {
-      nValue = nMin;
-    } else {
-      if (nMax < nMin) {
-        int32_t nSwap = nMax;
-        nMax = nMin;
-        nMin = nSwap;
-      }
-
-      int32_t nRange;
-      if (Items::GetItemDataItemVersion(pItemUnit) < 1) {
-        nRange = nMax - nMin;
-      } else {
-        nRange = nMax - nMin + 1;
-      }
-
-      nValue = nMin + Seed::RandomRandomNumberSelector(Items::GetItemSeed(pItemUnit), nRange);
-    }
+    int32_t nValue = ItemModRollRandomInRange(pProperty->fmin, pProperty->fmax, pItemUnit);
 
     return sPropertyFuncSimpleStat(nType, pUnit, nValue, bClearStat, 0, nState, pItemUnit, eStatCode, dwStatListFlags);
 }
@@ -2095,7 +2003,7 @@ uint32_t __fastcall AddTimedStat(uint32_t nType, D2UnitStrc * pUnit, D2UnitStrc 
     if (!pProperty) {
       return 0;
     }
-    if (!Items::TXT_ItemStatCost_GetLineInline((eD2UnitStat)(int16_t)nStatCode)) {
+    if (!DATATBLS::ItemStats::ItemStatCostGetLine((eD2UnitStat)(int16_t)nStatCode)) {
       return 0;
     }
 
@@ -3354,14 +3262,14 @@ static void __stdcall sApplyPropertyToUnitStats(uint32_t nType, D2UnitStrc * pUn
 
 // codegen-chosen: the partial-set flag and state each read through a helper that returns early when
 // addFunc is clear; expanded in ApplyRuneAndGemStats they give the original's single test
-static __forceinline uint32_t SetBonusStatListFlags(const D2SetItemsTxt* pSetItemLine, const uint32_t* pFlags, int nIndex) {
+static inline uint32_t SetBonusStatListFlags(const D2SetItemsTxt* pSetItemLine, const uint32_t* pFlags, int nIndex) {
     if (!pSetItemLine->addFunc) {
       return 0x40;
     }
     return pFlags[nIndex];
 }
 
-static __forceinline int SetBonusState(const D2SetItemsTxt* pSetItemLine, const int* pStates, int nIndex) {
+static inline int SetBonusState(const D2SetItemsTxt* pSetItemLine, const int* pStates, int nIndex) {
     if (!pSetItemLine->addFunc) {
       return 0;
     }
@@ -3539,12 +3447,5 @@ void __stdcall ApplyRunewordProperties(D2UnitStrc * pUnit, D2SetsTxtFStrc * pPro
 int GetPropertiesTxtCount() {
     return Items::sgptDataTable->nTxtPropertiesSize;
 }
-
-static void * keep_0065c5e0 = (0 ? (RollPropertyValueInline(*(D2UnitStrc * *)0, *(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
-static void * keep_0065c6a0 = (0 ? (UniqueItemsGetModEntry(*(void * *)0, *(uint32_t *)0), (void *)0) : (void *)0);
-static void * keep_0065cca0 = (0 ? (IsEnhancedPercentStat(*(int32_t *)0), (void *)0) : (void *)0);
-static void * keep_0065d1f0 = (0 ? (sPropertyFuncSimpleStatThunk1(*(int32_t *)0, *(int32_t *)0, *(int32_t *)0, *(D2UnitStrc * *)0, *(int32_t *)0, *(eD2UnitStat *)0, *(D2UnitStrc * *)0, *(uint32_t *)0), (void *)0) : (void *)0);
-static void * keep_0065d2e0 = (0 ? (sPropertyFuncSimpleStatThunk2(*(int32_t *)0, *(int32_t *)0, *(int32_t *)0, *(D2UnitStrc * *)0, *(int32_t *)0, *(eD2UnitStat *)0, *(D2UnitStrc * *)0, *(uint32_t *)0), (void *)0) : (void *)0);
-static void * keep_0065e600 = (0 ? (CountEquippedSetPieces(*(uint32_t *)0), (void *)0) : (void *)0);
 
 } // namespace D2Common::ITEMS::ItemMods

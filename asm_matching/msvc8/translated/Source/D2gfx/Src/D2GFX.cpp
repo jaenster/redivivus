@@ -108,7 +108,7 @@ BYTE * * gpPaletteTable = 0; D2_GLOBAL_GUARD(gpPaletteTable, "gpPaletteTable");
 BYTE * gpRenderBackBufferBits = 0; D2_GLOBAL_GUARD(gpRenderBackBufferBits, "gpRenderBackBufferBits");
 static LPCSTR gpszWindowClassName = 0; D2_STATIC_GUARD(gpszWindowClassName, "gpszWindowClassName");
 // also labelled: ?rInitialWindowRect@@3UtagRECT@@A, Ordinal_24, lpRect_007c9160
-tagRECT rInitialWindowRect = {0}; D2_GLOBAL_GUARD(rInitialWindowRect, "rInitialWindowRect");
+__declspec(dllexport) tagRECT rInitialWindowRect = {0}; D2_GLOBAL_GUARD(rInitialWindowRect, "rInitialWindowRect");
 static int32_t nWindowSizeY = 0; D2_STATIC_GUARD(nWindowSizeY, "nWindowSizeY");
 static D2GFXWindowPlacementStrc gaD2GFXWindowPlacements[4] = {0}; D2_STATIC_GUARD(gaD2GFXWindowPlacements, "gaD2GFXWindowPlacements");
 static uint32_t ghWndMain = 0; D2_STATIC_GUARD(ghWndMain, "ghWndMain");
@@ -153,6 +153,19 @@ BOOL __stdcall GetPerspectiveCapableForPerspectiveItem() {
 BOOL __stdcall CheckGammaForGammaItem() {
     return ::D2gfx::D2GFX::CheckGamma();
 }
+
+}} // namespace D2gfx::D2GFX
+
+namespace D2Win { namespace Src { namespace D2WinMain {
+
+BOOL __stdcall ClearCurrentRenderedFuncs() {
+    RENDERER_CurrentRenderedFunctions = 0;
+    return 1;
+}
+
+}}} // namespace D2Win::Src::D2WinMain
+
+namespace D2gfx { namespace D2GFX {
 
 // JMP thunk
 #if D2_MAC_CARBON
@@ -359,8 +372,8 @@ static D2RendererFunctionsStrc * RENDERER_RenderedFunctionsSelector[7] = { nullp
 
 // The renderer selection: log and fail on an empty slot, else make it current. The original
 // expands it into Init and also keeps it as a __fastcall function of its own over the
-// file-scope table (004f4ff0, no callers). codegen-chosen: forced-inline __fastcall selection step
-static D2_FORCEINLINE BOOL __fastcall SelectRendererInline(eD2RendererMode eMode) {
+// file-scope table (004f4ff0, no callers). codegen-chosen: inline __fastcall selection step
+static inline BOOL __fastcall SelectRendererInline(eD2RendererMode eMode) {
     if (!RENDERER_RenderedFunctionsSelector[eMode]) {
       Fog::Src::LogManager::LogFileWriteStringToFile("Unsupported video mode - %d", eMode);
       return 0;

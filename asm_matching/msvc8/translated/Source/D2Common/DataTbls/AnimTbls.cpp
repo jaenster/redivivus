@@ -80,25 +80,39 @@ static inline int AnimDataHashName(LPSTR szName) {
     return nHashValue & 0xff;
 }
 
-// pdwName1 in EDI, pdwName2 in ESI: TRUE when both 8-byte names match as two dwords. Halts (AnimTbls.cpp lines 217/218, StringLength((LPCTSTR)pdwName2) <= 8) on a name longer than 8.
-// Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
-static BOOL __stdcall AnimDataCompareNames(uint32_t * pdwName1, uint32_t * pdwName2) {
-    uint32_t nNameLen = D2Hell::StringLength((char*)pdwName1);
-    if (!(nNameLen <= 8)) {
+static inline uint32_t sReadNameWord(const char* szName) {
+    uint32_t dwWord;
+    memcpy(&dwWord, szName, sizeof(dwWord));
+    return dwWord;
+}
+
+// AnimData keys occupy the full eight bytes, including their padding.
+static inline BOOL __stdcall AnimDataCompareNames(char* szName1, char* szName2) {
+    uint32_t nNameLen = D2Hell::StringLength(szName1);
+    if (nNameLen > 8) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd9);
       exit(-1);
     }
 
-    nNameLen = D2Hell::StringLength((char*)pdwName2);
-    if (!(nNameLen <= 8)) {
+    nNameLen = D2Hell::StringLength(szName2);
+    if (nNameLen > 8) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xda);
       exit(-1);
     }
-    if (*pdwName1 != *pdwName2) {
-      return 0;
+
+    uint32_t dwName1 = sReadNameWord(szName1);
+    uint32_t dwName2 = sReadNameWord(szName2);
+    if (dwName1 != dwName2) {
+      return FALSE;
     }
 
-    return (uint32_t)(pdwName1[1] == pdwName2[1]);
+    dwName1 = sReadNameWord(szName1 + sizeof(uint32_t));
+    dwName2 = sReadNameWord(szName2 + sizeof(uint32_t));
+    if (dwName1 != dwName2) {
+      return FALSE;
+    }
+
+    return TRUE;
 }
 
 // Looks up an AnimData record by name. Uppercases the name, computes a
@@ -120,32 +134,15 @@ static D2AnimDataRecordStrc * sAnimDataGetRecordByNameHash(LPSTR szCofName) {
     D2AnimDataBucketStrc* pBucket = pAnimTbls->pHashTable[AnimDataHashName(szCofName)];
     int nRecordCount = pBucket->nCount;
     D2AnimDataRecordStrc* szRecordName = pBucket->aRecords;
-    uint32_t nNameLen;
-    while (true) {
-      if (nRecordCount <= 0) {
-        return nullptr;
-      }
-
-      nNameLen = D2Hell::StringLength(szCofName);
-      if (nNameLen > 8) {
-        break;
-      }
-
-      nNameLen = D2Hell::StringLength(szRecordName->szAnimDataName);
-      if (nNameLen > 8) {
-        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xda);
-        exit(-1);
-      }
-      if (*(int*)szCofName == *(int*)szRecordName->szAnimDataName && *(int*)(szCofName + 4) == *(int*)(szRecordName->szAnimDataName + 4)) {
+    while (nRecordCount > 0) {
+      if (AnimDataCompareNames(szCofName, szRecordName->szAnimDataName)) {
         return szRecordName;
       }
-
-      nRecordCount--;
-      szRecordName++;
+      --nRecordCount;
+      ++szRecordName;
     }
 
-    Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd9);
-    exit(-1);
+    return nullptr;
 }
 
 // Gets the AnimData record for a unit. Builds the composit animation
@@ -208,9 +205,5 @@ BOOL __stdcall AnimDataGetFramesSpeedAndTrigger(char * pszName, uint32_t * pnFra
     *pnTriggerFrame = *pnFrameCount;
     return 0;
 }
-
-static void * keep_0066a890 = (0 ? (AnimDataCompareNames(*(uint32_t * *)0, *(uint32_t * *)0), (void *)0) : (void *)0);
-
-static void * keep_0066a870 = (0 ? (AnimDataHashName(*(LPSTR *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Common::DATATBLS::AnimTbls

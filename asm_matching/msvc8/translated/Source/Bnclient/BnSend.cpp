@@ -8,7 +8,7 @@
 #include "Source/Bnclient/Cache.h"
 #include "Source/Bnclient/Debug.h"
 #include "Source/D2Headers/D2MinMax.h"
-#include "Source/D2Client/D2BNetGatewayAccessStr.h"
+#include "Source/D2Client/BNGatewayAccess.h"
 #include "Source/D2Common/D2Common.h"
 #include "Source/D2Common/Chat/Ignorelist/IgnoreList.h"
 #include "Source/Fog/Fog.h"
@@ -43,34 +43,6 @@ typedef void (__fastcall *pfnNewsEntryCallback)(uint32_t dwEntryId, char * szMes
 typedef void (__stdcall *pfnVoidNoArgCallback)();
 #endif
 
-namespace Bnclient { namespace BnSend {
-char gszTypeNameNewsTableItem[24] = {
-    '.',
-    '?',
-    'A',
-    'U',
-    'I',
-    't',
-    'e',
-    'm',
-    '@',
-    'N',
-    'e',
-    'w',
-    's',
-    'T',
-    'a',
-    'b',
-    'l',
-    'e',
-    '@',
-    '@',
-    '\x00',
-    '\x00',
-    '\x00',
-    '\x00'
-}; D2_GLOBAL_GUARD(gszTypeNameNewsTableItem, "Bnclient::BnSend::gszTypeNameNewsTableItem");
-}} // namespace Bnclient::BnSend
 uint32_t g_nBNetServerToken = 0; D2_GLOBAL_GUARD(g_nBNetServerToken, "g_nBNetServerToken");
 uint32_t g_nBNetClientToken = 0; D2_GLOBAL_GUARD(g_nBNetClientToken, "g_nBNetClientToken");
 static char * g_pBNetChannelListData = 0; D2_STATIC_GUARD(g_pBNetChannelListData, "g_pBNetChannelListData");
@@ -88,16 +60,43 @@ static LONG gbBnetDisconnectRequested = 0; D2_STATIC_GUARD(gbBnetDisconnectReque
 // also labelled: lpAddend_00881c00
 static LONG gnBnetConnectInProgress = 0; D2_STATIC_GUARD(gnBnetConnectInProgress, "gnBnetConnectInProgress");
 static uint32_t g_nBNetThreadInitFlag = 0; D2_STATIC_GUARD(g_nBNetThreadInitFlag, "g_nBNetThreadInitFlag");
-uint32_t g_pfnNewsChannelCallback = 0; D2_GLOBAL_GUARD(g_pfnNewsChannelCallback, "g_pfnNewsChannelCallback");
-pfnNewsEntryCallback g_pfnMotdCallback = (pfnNewsEntryCallback)0; D2_GLOBAL_GUARD(g_pfnMotdCallback, "g_pfnMotdCallback");
-pfnVoidNoArgCallback g_pfnNewsCallback = (pfnVoidNoArgCallback)0; D2_GLOBAL_GUARD(g_pfnNewsCallback, "g_pfnNewsCallback");
-D2BnNewsTableStrc g_nNewsMaxCacheSize = {0}; D2_GLOBAL_GUARD(g_nNewsMaxCacheSize, "g_nNewsMaxCacheSize");
-uint32_t g_nFirstUnreadNewsIndex = 0; D2_GLOBAL_GUARD(g_nFirstUnreadNewsIndex, "g_nFirstUnreadNewsIndex");
-uint32_t g_dwNewsTimestamp = 0; D2_GLOBAL_GUARD(g_dwNewsTimestamp, "g_dwNewsTimestamp");
 
 namespace Bnclient { namespace BnSend {
 
 static D2NetDataStrc* __stdcall CompareExchangeSocketData(D2NetDataStrc* nExchange, D2NetDataStrc* nComparand);
+
+int __stdcall SendClientId2() {
+    SID_C2S_ClientId2 abPacketBuf;
+    Storm::Source::SReg::SRegLoadValue("Configuration", "Registration Version", 2, (int32_t*)&abPacketBuf.dwRegVersion);
+    Storm::Source::SReg::SRegLoadValue("Configuration", "Registration Authority", 2, (int32_t*)&abPacketBuf.dwRegAuthority);
+    Storm::Source::SReg::SRegLoadValue("Configuration", "Client ID", 2, (int32_t*)&abPacketBuf.dwClientId);
+    Storm::Source::SReg::SRegLoadValue("Configuration", "Client Token", 2, (int32_t*)&abPacketBuf.dwClientToken);
+    abPacketBuf.dwServerVersion = 1;
+    abPacketBuf.szComputerName[0] = '\0';
+    abPacketBuf.szUserName[0] = '\0';
+    Send(0x1e, (char*)&abPacketBuf, 0x16);
+    return 1;
+}
+
+// 1.14d mac: 00056253
+void __fastcall SetServerToken(uint32_t nServerToken) {
+    g_nBNetServerToken = nServerToken;
+}
+
+// Returns cached Battle.net server token (g_nBNetServerToken) received from SID_AUTH_INFO. Used during CD key authentication.
+uint32_t __stdcall GetServerToken() {
+    return g_nBNetServerToken;
+}
+
+// 1.14d mac: 00056278
+void __fastcall SetClientToken(DWORD nClientToken) {
+    g_nBNetClientToken = nClientToken;
+}
+
+// 1.14d mac: 0005628c
+DWORD __stdcall GetBNetClientToken() {
+    return g_nBNetClientToken;
+}
 
 int __fastcall SendLogonResponse(char * szText1, char * szText2) {
     SID_C2S_LogonResponse dwClientToken;
@@ -441,7 +440,7 @@ int __stdcall SendCheckAd() {
     BOOL bIsExpansion = BnSend::D2CheckExpansionGame();
     aGameTag.dwProductId = bIsExpansion ? 0x44325850 : 0x44324456;
     aGameTag.dwLastAdId = g_dwLastAdId;
-    aGameTag.dwTimestamp = _time32(nullptr);
+    aGameTag.dwTimestamp = (uint32_t)time(nullptr);
     Send(0x15, (char*)&aGameTag, 0x10);
     return 1;
 }
@@ -507,12 +506,6 @@ BOOL __fastcall SendStartAdVex3(char * szGameName, char * szGamePassword, char *
 // 1.14d mac: 00056d9a
 DWORD __stdcall SendKeepAlive() {
     Send(2, nullptr, 0);
-    return 1;
-}
-
-uint32_t __fastcall SIDSendThunk(uint8_t nPacketId, char * szText) {
-    uint32_t nPayloadSize;
-    Send(nPacketId, szText, nPayloadSize);
     return 1;
 }
 
@@ -616,7 +609,7 @@ void __fastcall StoreUserProfileData(uint8_t * pbProfileData, uint32_t nDataSize
     }
 
     uint32_t* pHostShortField = (uint32_t*)((char*)gpBNetWriteUserData + 0x18);
-    u_short wNetShort = htons(*(u_short*)((char*)gpBNetWriteUserData + 0x18));
+    u_short wNetShort = ntohs(*(u_short*)((char*)gpBNetWriteUserData + 0x18));
     *pHostShortField = (uint32_t)wNetShort;
 }
 
@@ -1092,8 +1085,8 @@ void SendBnserverIniFileTimeRequest() {
 }
 
 // 1.14d mac: 000509c5
-D2BNetGatewayAccessStr * __stdcall BnetLoadAndReturn() {
-    BNGatewayAccess::Load(&ActualRealmInfo);
+BNGatewayAccess * __stdcall BnetLoadAndReturn() {
+    ActualRealmInfo.Load();
     return &ActualRealmInfo;
 }
 
@@ -1101,9 +1094,9 @@ D2BNetGatewayAccessStr * __stdcall BnetLoadAndReturn() {
 void __fastcall GetBnetIp(char * szText, int32_t nBufferOutputLength) {
     char szRegistryBuf[256];
     *szText = '\0';
-    BNGatewayAccess::Load(&ActualRealmInfo);
+    ActualRealmInfo.Load();
     int32_t bHasRegistryOverride = nBufferOutputLength;
-    Storm::Source::SSTR::SStrCopy(szText, BNGatewayAccess::DNS(&ActualRealmInfo, ActualRealmInfo.nCurGatewayIdx), bHasRegistryOverride);
+    Storm::Source::SSTR::SStrCopy(szText, (char*)ActualRealmInfo.DNS(ActualRealmInfo.nCurGatewayIdx), bHasRegistryOverride);
     bHasRegistryOverride = Storm::Source::SReg::SRegLoadString("Diablo II", "BNETIP", 0, szRegistryBuf, sizeof(szRegistryBuf));
     if (bHasRegistryOverride) {
       Storm::Source::SSTR::SStrCopy(szText, szRegistryBuf, nBufferOutputLength);
@@ -1822,637 +1815,5 @@ HANDLE __fastcall ConnectingToBattleNet() {
 
     return (HANDLE)0x0;
 }
-
-// 1.14d mac: 0005c2ca
-int __fastcall SendNewsInfo(pfnNewsEntryCallback pfnMotdCallback, pfnVoidNoArgCallback pfnNewsCallback) {
-    g_pfnNewsChannelCallback = 1;
-    g_pfnMotdCallback = pfnMotdCallback;
-    g_pfnNewsCallback = pfnNewsCallback;
-    if (g_nNewsMaxCacheSize.pEntries) {
-      Storm::Source::SMem::SMemFree(g_nNewsMaxCacheSize.pEntries, gszTypeNameNewsTableItem, -2, 0);
-    }
-
-    g_nNewsMaxCacheSize.nCapacity = 0;
-    g_nNewsMaxCacheSize.nCount = 0;
-    g_nNewsMaxCacheSize.pEntries = 0;
-    g_dwNewsTimestamp = 0;
-    g_nFirstUnreadNewsIndex = 0;
-    BOOL bCacheLoaded = NewsLoadCachedNews();
-    if (bCacheLoaded) {
-      NewsInvokeCallbacks();
-    }
-
-    uint32_t dwTimestampPacket = g_dwNewsTimestamp;
-    Send(0x46, (char*)&dwTimestampPacket, 4);
-    return 1;
-}
-
-// Returns _time32(pTime) with pTime passed in EAX (CRT inline time() copy).
-// Provenance: asm 0051dc70..0051dc79; unreferenced in 1.14d.
-static __time32_t __stdcall GetTime32(__time32_t * pTime) {
-    __time32_t _Var1 = _time32(pTime);
-    return _Var1;
-}
-
-// Hashes CD key data using Storm SBig (SHA-1-like) algorithm. Used for both 16-char and 26-char CD keys. Produces 20-byte hash output.
-void __fastcall HashCDKeyData(void * pOutHash, void * pTokenData, uint32_t nDataLength) {
-    D2Sha1ContextStrc aSHA1Ctx;
-    Storm::Source::SSignature::Sha1Init(&aSHA1Ctx);
-    vc8_thiscall(Storm::Source::SSignature::Sha1Append)(&aSHA1Ctx, (uint8_t*)pTokenData, nDataLength);
-    vc8_thiscall(Storm::Source::SSignature::Sha1Finalize)(&aSHA1Ctx, (uint8_t*)pOutHash);
-}
-
-static void __stdcall sNewsTransformCDKeyCharacter(int nKeyIndex, uint32_t * pValue, uint8_t * pOutChar) {
-    int nUpperChar = toupper((int)(char)*pOutChar);
-    uint8_t bUpperChar = (uint8_t)nUpperChar;
-    *pOutChar = bUpperChar;
-    if ((char)bUpperChar <= '7') {
-      *pOutChar = (uint8_t)*pValue & 7 ^ bUpperChar;
-      *pValue >>= 3;
-      return;
-    }
-    if ((char)bUpperChar >= 'A') {
-      return;
-    }
-
-    *pOutChar = nKeyIndex & 1 ^ bUpperChar;
-}
-
-// Returns the upper-case hex digit for the low nibble of nValue. Unreferenced in 1.14d.
-static int32_t NibbleToHexDigit(uint32_t nValue) {
-    const uint32_t nNibble = nValue & 0xf;
-    if (nNibble >= 10) {
-      return nNibble + 'A' - 10;
-    }
-
-    return nNibble + '0';
-}
-
-static int32_t __stdcall HexDigitToNibble(char cHexDigit) {
-    int nLower = tolower((int)cHexDigit);
-    char cLower = (char)nLower;
-    if (cLower >= 'a') {
-      return cLower - 0x57;
-    }
-
-    return cLower - 0x30;
-}
-
-// The value of a CD-key character, -1 for a character a key cannot hold.
-// 0051dd40 is the out-of-line copy, with no callers; sCalcCDKeyChecksum expands it.
-static inline int FindCDKeyChar(uint8_t chKey) {
-    // Static local variables (originally global data)
-    static uint8_t gaCDKeyCharLookup[256] = {
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0x0,
-    0xff,
-    0x1,
-    0xff,
-    0x2,
-    0x3,
-    0x4,
-    0x5,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0x6,
-    0x7,
-    0x8,
-    0x9,
-    0xa,
-    0xb,
-    0xc,
-    0xff,
-    0xd,
-    0xe,
-    0xff,
-    0xf,
-    0x10,
-    0xff,
-    0x11,
-    0xff,
-    0x12,
-    0xff,
-    0x13,
-    0xff,
-    0x14,
-    0x15,
-    0x16,
-    0xff,
-    0x17,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0x6,
-    0x7,
-    0x8,
-    0x9,
-    0xa,
-    0xb,
-    0xc,
-    0xff,
-    0xd,
-    0xe,
-    0xff,
-    0xf,
-    0x10,
-    0xff,
-    0x11,
-    0xff,
-    0x12,
-    0xff,
-    0x13,
-    0xff,
-    0x14,
-    0x15,
-    0x16,
-    0xff,
-    0x17,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff,
-    0xff
-}; D2_STATIC_GUARD(gaCDKeyCharLookup, "Bnclient::BnSend::FindCDKeyChar::gaCDKeyCharLookup");
-
-    return (char)gaCDKeyCharLookup[chKey];
-}
-
-// Calculates checksum byte for CD key validation. Uses lookup table at 0x006df238. Iterates through 8 pairs of hex characters, accumulating checksum as bit flags.
-static void sCalcCDKeyChecksum(char * szCDKey, uint32_t * pOutChecksum) {
-    uint32_t nBitFlag = 1;
-    *pOutChecksum = 0;
-    uint8_t* pKeyPair = (uint8_t*)(szCDKey + 1);
-    int nPairCount = 8;
-    do {
-      uint32_t nByteVal = FindCDKeyChar(pKeyPair[-1]) * 0x18 + FindCDKeyChar(*pKeyPair);
-      if (nByteVal >= 0x100) {
-        nByteVal -= 0x100;
-        *pOutChecksum |= nBitFlag;
-      }
-
-      uint32_t nNibble = nByteVal >> 4 & 0xf;
-      pKeyPair[-1] = nNibble >= 10 ? nNibble + 0x37 : nNibble + 0x30;
-      nNibble = nByteVal & 0xf;
-      *pKeyPair = nNibble >= 10 ? nNibble + 0x37 : nNibble + 0x30;
-      pKeyPair += 2;
-      nBitFlag *= 2;
-    } while (--nPairCount);
-}
-
-// Decodes 16-character CD key string into three components (Product: 3 hex digits, Public: 7 hex digits, Private: 9 hex digits). Validates checksum and performs character shuffling/XOR transformations. Returns 1 on success, 0 on failure.
-// 1.14d mac: 00055e50
-int __fastcall DecodeCDKeyString(uint32_t * pOutProduct, uint32_t * pOutPublic, char * szCDKey, uint32_t * pOutPrivate) {
-    *pOutProduct = 0;
-    *pOutPublic = 0;
-    *pOutPrivate = 0;
-    if (!szCDKey) {
-      return 0;
-    }
-
-    char szKeyBuf[0x20];
-    Storm::Source::SSTR::SStrCopy(szKeyBuf, szCDKey, sizeof(szKeyBuf));
-
-    uint32_t nValue;
-    sCalcCDKeyChecksum(szKeyBuf, &nValue);
-
-    uint32_t nChecksum = 3;
-    for (uint32_t i = 0; i < 0x10; ++i) {
-      char chLower = tolower(szKeyBuf[i]);
-      int nDigit = chLower >= 'a' ? chLower - ('a' - 10) : chLower - '0';
-      nChecksum += (nChecksum * 2) ^ nDigit;
-    }
-
-    if ((uint8_t)nChecksum != nValue) {
-      return 0;
-    }
-
-    for (int i = 15; i >= 0; --i) {
-      int j = (i + 7) & 15;
-      char chSwap = szKeyBuf[i];
-      szKeyBuf[i] = szKeyBuf[j];
-      szKeyBuf[j] = chSwap;
-    }
-
-    nValue = 0x13ac9741;
-    for (int i = 15; i >= 0; --i) {
-      char chUpper = toupper(szKeyBuf[i]);
-      szKeyBuf[i] = chUpper;
-      if (chUpper <= '7') {
-        szKeyBuf[i] = (nValue & 7) ^ chUpper;
-        nValue >>= 3;
-      } else if (chUpper < 'A') {
-        szKeyBuf[i] = (i & 1) ^ chUpper;
-      }
-    }
-
-    char szPublicBuf[7];
-    char szPrivateBuf[9];
-    Storm::Source::SSTR::SStrCopy((char*)&nValue, szKeyBuf, 3);
-    Storm::Source::SSTR::SStrCopy(szPublicBuf, &szKeyBuf[2], sizeof(szPublicBuf));
-    Storm::Source::SSTR::SStrCopy(szPrivateBuf, &szKeyBuf[8], sizeof(szPrivateBuf));
-    *pOutProduct = strtoul((char*)&nValue, nullptr, 0x10);
-    *pOutPublic = strtoul(szPublicBuf, nullptr, 0x10);
-    *pOutPrivate = strtoul(szPrivateBuf, nullptr, 0x10);
-    return 1;
-}
-
-BOOL __fastcall NewsDecodeCDKey26Char(char * szCDKey, uint32_t * pOutValue1, uint32_t * pOutValue2, uint16_t * pOutValue3) {
-    if (!szCDKey) {
-      return 0;
-    }
-
-    _net_sid::TransformCdKeyToken(szCDKey, pOutValue2, pOutValue1, pOutValue3);
-    return 1;
-}
-
-// Prepares CD key hash structure for authentication. Supports both 16-char (classic) and 26-char (expansion) CD keys. Output structure contains: key length, public value, product value, and 20-byte SHA-1 hash.
-static int32_t __stdcall sPrepareCDKeyHash(D2CDKeyHashStrc * pOutHash, char * szCDKey, uint32_t nToken, uint32_t nServerToken) {
-    int bDecodeOk;
-    uint32_t aCDKeyHashInput[6];
-    uint32_t nPublic2;
-    BnCDKeyHashInput26 sHashInput26;
-    uint32_t pKeyLenPtr = Storm::Source::SSTR::SStrLen(szCDKey);
-    switch (pKeyLenPtr) {
-      case 0x10:
-        {
-          aCDKeyHashInput[0] = nToken;
-          aCDKeyHashInput[1] = nServerToken;
-          bDecodeOk = DecodeCDKeyString(aCDKeyHashInput + 2, &nPublic2, szCDKey, aCDKeyHashInput + 5);
-          if (!bDecodeOk) {
-            break;
-          }
-
-          aCDKeyHashInput[3] = nPublic2;
-          aCDKeyHashInput[4] = 0;
-          pKeyLenPtr = Storm::Source::SSTR::SStrLen(szCDKey);
-          pOutHash->nProduct = aCDKeyHashInput[3];
-          pOutHash->nKeyLength = pKeyLenPtr;
-          pOutHash->nUnused = aCDKeyHashInput[4];
-          pOutHash->nPublic = aCDKeyHashInput[2];
-          _net_sid::XSHA1((D2XSHA1Strc*)pOutHash->abHash, (char*)aCDKeyHashInput, 0x18);
-          return 1;
-        }
-      case 0x1a:
-        {
-          sHashInput26.dwClientToken = nToken;
-          sHashInput26.dwServerToken = nServerToken;
-          if (szCDKey) {
-            _net_sid::TransformCdKeyToken(szCDKey, &sHashInput26.dwProductId, &nPublic2, (uint16_t*)sHashInput26.abPrivateValue);
-            sHashInput26.dwPublicValue = nPublic2;
-            pKeyLenPtr = Storm::Source::SSTR::SStrLen(szCDKey);
-            pOutHash->nPublic = sHashInput26.dwProductId;
-            pOutHash->nProduct = sHashInput26.dwPublicValue;
-            pOutHash->nKeyLength = pKeyLenPtr;
-            pOutHash->nUnused = 0;
-            HashCDKeyData(pOutHash->abHash, &sHashInput26, 0x1a);
-            return 1;
-          }
-
-          break;
-        }
-    }
-
-    return 0;
-}
-
-// SID_AUTH_CHECK (0x42) payloads: one CD key for classic, two for the expansion; the EXE info string follows the keys.
-struct BnAuthCheckClassicPacket {
-    /* 0x00 */ uint32_t dwClientToken;
-    /* 0x04 */ uint32_t nKeyCount;
-    /* 0x08 */ uint32_t dwExeHash;
-    /* 0x0C */ D2CDKeyHashStrc aKeys[1];
-    /* 0x30 */ char szExeInfo[256];
-};
-struct BnAuthCheckExpansionPacket {
-    /* 0x00 */ uint32_t dwClientToken;
-    /* 0x04 */ uint32_t nKeyCount;
-    /* 0x08 */ uint32_t dwExeHash;
-    /* 0x0C */ D2CDKeyHashStrc aKeys[2];
-    /* 0x54 */ char szExeInfo[256];
-};
-
-BOOL __stdcall SendCDKey3() {
-    // Static local variables (originally global data)
-    static uint32_t gnBNetCDKeyHashSize; D2_STATIC_GUARD_BSS(gnBNetCDKeyHashSize, "Bnclient::BnSend::SendCDKey3::gnBNetCDKeyHashSize");
-
-    char* szExeInfo = _net_sid::GetCdKeyOwner();
-    char* szClassicKey = _net_sid::GetCdKeyByType(0);
-    char* szExpansionKey = _net_sid::GetCdKeyByType(1);
-    uint32_t dwExeHash = _net_sid::GetProductId();
-    gnBNetCDKeyHashSize += _time32(nullptr);
-    gnBNetCDKeyHashSize += GetTickCount();
-    if (BnSend::D2CheckExpansionGame()) {
-      BnAuthCheckExpansionPacket tPacket;
-      if (!sPrepareCDKeyHash(&tPacket.aKeys[0], szClassicKey, gnBNetCDKeyHashSize, GetServerToken())) {
-        return 0;
-      }
-      if (!sPrepareCDKeyHash(&tPacket.aKeys[1], szExpansionKey, gnBNetCDKeyHashSize, GetServerToken())) {
-        return 0;
-      }
-
-      tPacket.dwClientToken = gnBNetCDKeyHashSize;
-      tPacket.nKeyCount = 2;
-      tPacket.dwExeHash = dwExeHash;
-      if (Send(0x42, (char*)&tPacket, Storm::Source::SSTR::SStrCopy(tPacket.szExeInfo, szExeInfo, sizeof(tPacket.szExeInfo)) + offsetof(BnAuthCheckExpansionPacket, szExeInfo) + 1) < 0) {
-        return 0;
-      }
-    } else {
-      BnAuthCheckClassicPacket tPacket;
-      tPacket.dwClientToken = gnBNetCDKeyHashSize;
-      tPacket.nKeyCount = 1;
-      tPacket.dwExeHash = dwExeHash;
-      if (!sPrepareCDKeyHash(&tPacket.aKeys[0], szClassicKey, gnBNetCDKeyHashSize, GetServerToken())) {
-        return 0;
-      }
-
-      if (Send(0x42, (char*)&tPacket, Storm::Source::SSTR::SStrCopy(tPacket.szExeInfo, szExeInfo, sizeof(tPacket.szExeInfo)) + offsetof(BnAuthCheckClassicPacket, szExeInfo) + 1) < 0) {
-        return 0;
-      }
-    }
-
-    return 1;
-}
-
-int DecodeAndSendCDKey3() {
-    _net_sid::DecodeAndLoadKeys();
-    BOOL bSent = SendCDKey3();
-    _net_sid::FreeKeys();
-    if (!bSent) {
-      SetStateFlag1(3);
-    }
-
-    return bSent;
-}
-
-// Decodes the CD key of one type into its product and public values. NewsDecodeCDKeys expands it
-// inline for the classic and the expansion key.
-static inline BOOL BNSEND_DecodeCDKeyOfType(int nCDKeyType, uint32_t * pOutProduct, uint32_t * pOutPublic, uint32_t * pOutPrivate, uint16_t * pOutHash) {
-    char* szCDKey = _net_sid::GetCdKeyByType(nCDKeyType);
-    uint32_t nKeyLength = Storm::Source::SSTR::SStrLen(szCDKey);
-    if (nKeyLength != 16) {
-      if (nKeyLength != 26) {
-        return FALSE;
-      }
-      if (!szCDKey) {
-        return FALSE;
-      }
-
-      _net_sid::TransformCdKeyToken(szCDKey, pOutProduct, pOutPublic, pOutHash);
-      return TRUE;
-    }
-
-    return DecodeCDKeyString(pOutProduct, pOutPublic, szCDKey, pOutPrivate);
-}
-
-// 1.14d mac: 00055d39
-BOOL __stdcall NewsDecodeCDKeys() {
-    uint32_t nProduct;
-    uint32_t nPublic;
-    uint32_t nPrivate;
-    uint16_t aHash[6];
-    _net_sid::DecodeAndLoadKeys();
-    BOOL bResult = BNSEND_DecodeCDKeyOfType(0, &nProduct, &nPublic, &nPrivate, aHash);
-    if (bResult && BnSend::D2CheckExpansionGame()) {
-      bResult = BNSEND_DecodeCDKeyOfType(1, &nProduct, &nPublic, &nPrivate, aHash);
-    }
-    _net_sid::FreeKeys();
-    return bResult;
-}
-
-// High-level CD key hash helper. Gets server token, retrieves CD key by type (0=classic, 1=expansion), and prepares hash structure for SID_AUTH_CHECK.
-void __fastcall HashCDKeyByType(D2CDKeyHashStrc * pOutHash, uint32_t nToken, int32_t nCDKeyType) {
-    sPrepareCDKeyHash(pOutHash, _net_sid::GetCdKeyByType(nCDKeyType), nToken, GetServerToken());
-}
-
-// 1.14d mac: 00052410
-int __fastcall SendRawBytes(void * pBytes, uint32_t nSize) {
-    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&BnDownload::gBnDownloadCritSect);
-    Storm::Source::SMem::SMemCopy(BnDownload::gbBnetFtpFileTransferActive, pBytes, nSize);
-    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ BnDownload::gnNetworkSendState = 0;
-    LeaveCriticalSection(&BnDownload::gBnDownloadCritSect);
-    return 1;
-}
-
-// 1.14d mac: 0005246a
-int __fastcall SendString(char * szString) {
-    Storm::Source::SSTR::SStrCopy(BnDownload::gszBNetChatInputBuffer, szString, 0x104);
-    return 1;
-}
-
-// 1.14d mac: 0005249d
-BOOL __fastcall SendGetFileTime(char * szText, uint32_t dwRequestId) {
-    SID_C2S_GetFileTime dwFileTimeParam;
-    dwFileTimeParam.dwRequestId = dwRequestId;
-    dwFileTimeParam.dwUnknown = 0;
-    char* pEnd = dwFileTimeParam.szFilename + Storm::Source::SSTR::SStrCopy(dwFileTimeParam.szFilename, szText, sizeof(dwFileTimeParam.szFilename)) + 1;
-    Send(0x33, (char*)&dwFileTimeParam, (uint32_t)(pEnd - (char*)&dwFileTimeParam));
-    return 1;
-}
-
-void StaticInitGpBNetNewsCache() {
-    atexit(StaticFiniGpBNetNewsCache);
-}
-
-void StaticFiniGpBNetNewsCache() {
-    if (!g_nNewsMaxCacheSize.pEntries) {
-      return;
-    }
-
-    Storm::Source::SMem::SMemFree(g_nNewsMaxCacheSize.pEntries, gszTypeNameNewsTableItem, -2, 0);
-}
-
-static void * keep_0051dc70 = (0 ? (GetTime32(*(__time32_t * *)0), (void *)0) : (void *)0);
-static void * keep_0051dcd0 = (0 ? (sNewsTransformCDKeyCharacter(*(int *)0, *(uint32_t * *)0, *(uint8_t * *)0), (void *)0) : (void *)0);
-static void * keep_0051dd10 = (0 ? (NibbleToHexDigit(*(uint32_t *)0), (void *)0) : (void *)0);
-static void * keep_0051dd20 = (0 ? (HexDigitToNibble(*(char *)0), (void *)0) : (void *)0);
-
-static void * keep_0051dd40 = (0 ? (FindCDKeyChar(*(uint8_t *)0), (void *)0) : (void *)0);
 
 }} // namespace Bnclient::BnSend

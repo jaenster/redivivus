@@ -16,7 +16,7 @@
 
 // Forward declarations
 struct D2UIMouseMsgStrc;
-struct ListBoxImplementation;
+class ListBoxImplementation;
 #ifndef RECON_FPTD_fpListBoxItemActivated
 #define RECON_FPTD_fpListBoxItemActivated
 typedef void (*fpListBoxItemActivated)();
@@ -30,36 +30,8 @@ typedef uint32_t * PD2ListBoxItemAuxData;
 namespace D2Client { namespace UI { namespace ListBox { namespace ListBoxImplementation {
 
 // Function declarations
-int __fastcall GetItemCount(::ListBoxImplementation * pThis, int);
-void __fastcall Clear(::ListBoxImplementation * pThis, int);
-void __fastcall DrawScrollbar(::ListBoxImplementation * pThis, int);
-void __fastcall AddItem(::ListBoxImplementation * pThis, int, uint16_t * wszLine0, uint16_t * wszLine1, uint16_t * wszLine2, uint16_t * wszLine3, uint16_t * wszLine4, uint16_t * wszLine5, uint32_t dwItemData, int nColor, BOOL bUseDefaultColor, int nFont);
-int __fastcall OnMouseWheel(::ListBoxImplementation * pThis, int, struct D2UIMouseMsgStrc * pMsg);
-int __fastcall OnUpArrow(::ListBoxImplementation * pThis, int, struct D2UIMouseMsgStrc * pMsg);
-int __fastcall OnDownArrow(::ListBoxImplementation * pThis, int, struct D2UIMouseMsgStrc * pMsg);
-int __fastcall OnLeftArrow(::ListBoxImplementation * pThis, int, struct D2UIMouseMsgStrc * pMsg);
-int __fastcall OnRightArrow(::ListBoxImplementation * pThis, int, struct D2UIMouseMsgStrc * pMsg);
-int __fastcall OnMouseMove(::ListBoxImplementation * pThis, int, struct D2UIMouseMsgStrc * pMsg);
-int __fastcall OnChar(::ListBoxImplementation * pThis, int, struct D2UIMouseMsgStrc * pMsg);
-int __fastcall GetValue(::ListBoxImplementation * pThis, int);
-uint32_t __fastcall GetItemUserData(::ListBoxImplementation * pThis, int, int nIndex);
-void __fastcall Draw(::ListBoxImplementation * pThis, int);
-int __fastcall OnMouseDown(::ListBoxImplementation * pThis, int, struct D2UIMouseMsgStrc * pMsg);
-int __fastcall OnMouseUp(::ListBoxImplementation * pThis, int, struct D2UIMouseMsgStrc * pMsg);
-::ListBoxImplementation * __fastcall ScalarDeletingDestructor(::ListBoxImplementation * pThis, int, uint32_t nFlags);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
-void __fastcall Destructor(::ListBoxImplementation * pThis, int);
-int __fastcall GetVisibleItemCount(::ListBoxImplementation * pThis, int);
-void __fastcall DrawTruncatedText(::ListBoxImplementation * pThis, int, uint16_t * wszText, int nX, int nY, int nColor);
-BOOL __fastcall IsMouseOnScrollUp(::ListBoxImplementation * pThis, int, struct D2UIMouseMsgStrc * pMsg);
-BOOL __fastcall IsMouseOnScrollDown(::ListBoxImplementation * pThis, int, struct D2UIMouseMsgStrc * pMsg);
-BOOL __fastcall IsMouseOnScrollTrack(::ListBoxImplementation * pThis, int, struct D2UIMouseMsgStrc * pMsg);
-BOOL __fastcall IsMouseInBounds(::ListBoxImplementation * pThis, int, struct D2UIMouseMsgStrc * pMsg);
-void __fastcall EnsureSelectionVisible(::ListBoxImplementation * pThis, int);
-int __fastcall HitTestItem(::ListBoxImplementation * pThis, int, struct D2UIMouseMsgStrc * pMsg);
-int __fastcall HandleScrollTrackClick(::ListBoxImplementation * pThis, int, struct D2UIMouseMsgStrc * pMsg);
-::ListBoxImplementation * __fastcall Constructor(::ListBoxImplementation * pThis, int, int nPosX, int nPosY, int nWidth, int nHeight, int nItemSpacing, int nDefaultColor, int nDefaultFont, fpListBoxItemActivated pfnOnItemActivated, bool bTallRows);
 int __fastcall OnRightArrow2(::ListBoxImplementation * pThis, int, struct D2UIMouseMsgStrc * pMsg);
 int __fastcall OnRightArrow3(::ListBoxImplementation * pThis, int, struct D2UIMouseMsgStrc * pMsg);
 int __fastcall OnRightArrow4(::ListBoxImplementation * pThis, int, struct D2UIMouseMsgStrc * pMsg);
@@ -69,3 +41,14 @@ int __fastcall OnRightArrow7(::ListBoxImplementation * pThis, int, struct D2UIMo
 #endif // D2_MODULE_D2Client
 
 }}}} // namespace D2Client::UI::ListBox::ListBoxImplementation
+
+#include "Source/D2Client/UI/UIWidget.h"
+
+// UIWidget's pure destructor, as the list box sources see it: inline, so the list box destructors
+// expand its vfptr store (004becfe, and 004be090, the out-of-line copy of ListBoxImplementation's),
+// while their unwind funclets call the out-of-line copy (004be080). The other widget sources only
+// see the declaration and call that copy (UIWidget.cpp has the definition for other compilers).
+#if defined(_MSC_VER) && _MSC_VER < 1800
+inline UIWidget::~UIWidget() {
+}
+#endif

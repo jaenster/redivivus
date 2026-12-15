@@ -19,7 +19,7 @@ typedef int64_t __time64_t;
 #endif // _WIN32
 
 // crashy's crash report: the Report class.
-namespace Fog { namespace _3rdparty { namespace crashy {
+namespace crashy {
 
 #ifndef D2_DEFINED_Report
 #define D2_DEFINED_Report
@@ -47,4 +47,4 @@ public:
 };
 #endif // D2_DEFINED_Report
 
-}}} // namespace Fog::_3rdparty::crashy
+} // namespace crashy

@@ -524,3 +524,20 @@ static_assert(sizeof(void*) != 4 || sizeof(D2WinListItemDefStrc) == 0x10, "list 
 }
 
 }}} // namespace D2Win::Src::D2WinList
+
+namespace D2Win { namespace Forms {
+
+// Adds list item from narrow character string. Converts szCharName to wide string (max 256 chars), forwards to AddListItem.
+void __fastcall AddListItemFromCharName(::D2WinList * pList, char * szCharName, fpListEntryCallback nItemData, uint8_t bItemFlags, int32_t nUserData, int32_t bPrepend, int32_t bSelect) {
+    int nStrLen;
+    uint16_t* pWideStrBuf;
+    uint16_t wszCharName[256];
+    for (nStrLen = 0; nStrLen < (int)_countof(wszCharName); nStrLen++) {
+      wszCharName[nStrLen] = L'\0';
+    }
+
+    D2Lang::Unicode::UNISYS::win2Unicode(wszCharName, szCharName, _countof(wszCharName));
+    Src::D2WinList::AddListItem(pList, wszCharName, nItemData, bItemFlags, nUserData, bPrepend, bSelect);
+}
+
+}} // namespace D2Win::Forms

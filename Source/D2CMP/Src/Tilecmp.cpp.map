@@ -797,8 +797,7 @@
         "FixupMinimalPointers",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
-        "exit",
-        "FixupMinimalPointersHaltTail"
+        "exit"
       ],
       "usedTypes": [
         "D2TileLibraryHeaderStrc",
@@ -817,30 +816,6 @@
         [
           "szText",
           "Stack[0xc]:4"
-        ]
-      ]
-    },
-    {
-      "name": "FixupMinimalPointersHaltTail",
-      "address": "0060a3a0",
-      "lines": [
-        {
-          "line": 1,
-          "address": "0060a3a0"
-        }
-      ],
-      "namespace": "D2CMP::SRC::Tilecmp",
-      "calledFunctions": [
-        "FixupMinimalPointersHaltTail",
-        "GetInstructionPointer",
-        "UnrecoverableInternalErrorHalt",
-        "exit"
-      ],
-      "dh": "78962acb",
-      "paramStorage": [
-        [
-          "nLine",
-          "Stack[0x0]:4"
         ]
       ]
     },

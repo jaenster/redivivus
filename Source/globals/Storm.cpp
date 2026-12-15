@@ -231,9 +231,9 @@ char * gaSCMD_FallbackMessages[3] = { (char*)"Invalid argument: %s", (char*)"The
 
 } // namespace Storm::Source
 
-namespace Fog::_3rdparty::crashy {
+namespace crashy {
 
-} // namespace Fog::_3rdparty::crashy
+} // namespace crashy
 
 namespace Fog::Source::SSComp {
 

@@ -144,24 +144,51 @@ static int32_t gnSkillCalcMethodCount = 0x7; D2_STATIC_GUARD(gnSkillCalcMethodCo
 
 namespace D2Common::Skills {
 
-static D2_FORCEINLINE int32_t __stdcall D2GetSkillCalcInline(D2UnitStrc * pUnit, int32_t calc, eD2Skills eSkill, int32_t nSkillLvl) {
-    D2SkillCalcContextStrc sCalcCtx;
-    if (!ITEMS::Items::sgptDataTable->pSkillsCode) {
+int32_t __fastcall GetSkilParam2(eD2Skills eSkill) {
+    D2SkillsTxt* pSkillsTxt = TXT_Skills_GetLineInline(eSkill);
+    if (!pSkillsTxt) {
       return 0;
     }
-    if (!((uint32_t)calc < (uint32_t)ITEMS::Items::sgptDataTable->nSkillsCodeSize)) {
+
+    return pSkillsTxt->Param[2];
+}
+
+void __fastcall StoreLastSkillHit(eSkillEType pSkill, D2UnitStrc * pUnit, eD2UnitType nUnitType, uint32_t nUid) {
+    if (!(pUnit && pUnit->eUnitType == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer)) {
+      return;
+    }
+
+    pUnit->pUnitData.pUnitDataPlayer->bHasPendingInteract = 1;
+    pUnit->pUnitData.pUnitDataPlayer->eQueuedSkillId = pSkill;
+    pUnit->pUnitData.pUnitDataPlayer->eTargetUnitType = nUnitType;
+    pUnit->pUnitData.pUnitDataPlayer->nTargetUnitGUID = nUid;
+}
+
+// Skill calculations use a byte offset into the supplied tables. A missing
+// program or an offset outside the code buffer evaluates to zero.
+// codegen-chosen: pass the table pointer by reference. VC8 can then expand
+// the evaluator in the damage calculations and in the public entry point.
+static inline int32_t sEvaluateSkillCalc(D2DataTableTxtStrc * const& pTables, D2UnitStrc * pUnit, uint32_t nCalcOffset,
+                                        eD2Skills eSkill, int32_t nSkillLvl) {
+    D2SkillCalcContextStrc sCalcCtx;
+    if (!pTables->pSkillsCode) {
+      return 0;
+    }
+    if (nCalcOffset >= (uint32_t)pTables->nSkillsCodeSize) {
       return 0;
     }
 
     sCalcCtx.pUnit = pUnit;
     sCalcCtx.nSkillId = eSkill;
     sCalcCtx.nSkillLevel = nSkillLvl;
-    return Fog::Skills::EvaluateCalcExpression((uint32_t*)((uint8_t*)ITEMS::Items::sgptDataTable->pSkillsCode + calc), ITEMS::Items::sgptDataTable->nSkillsCodeSize - calc, (fnSkillCalcMethod)DescCalcCallbackEval, gaSkillCalcMethods, gnSkillCalcMethodCount, &sCalcCtx);
+    return Fog::Skills::EvaluateCalcExpression((uint32_t*)((uint8_t*)pTables->pSkillsCode + nCalcOffset),
+        pTables->nSkillsCodeSize - nCalcOffset, (fnSkillCalcMethod)DescCalcCallbackEval,
+        gaSkillCalcMethods, gnSkillCalcMethodCount, &sCalcCtx);
 }
 
 // 1.14d mac: 001860eb
 int32_t __stdcall D2GetSkillCalc(D2UnitStrc * pUnit, int32_t calc, eD2Skills eSkill, int32_t nSkillLvl) {
-    return D2GetSkillCalcInline(pUnit, calc, eSkill, nSkillLvl);
+    return sEvaluateSkillCalc(ITEMS::Items::sgptDataTable, pUnit, calc, eSkill, nSkillLvl);
 }
 
 // Calculates a skill parameter value using Param[6] and Param[7] from SkillsTxt. Formula: (level - 1) * Param[7] + Param[6]. Returns 0 if skill ID or level is invalid.
@@ -429,13 +456,9 @@ D2SkillStrc * __fastcall GetCurrentSkill(D2SkillListStrc * pSkillsList) {
     return pSkillsList->pCurrentSkill;
 }
 
+// Other files call it; AdjustSkillLevelBonus expands it (the Mac build calls it there).
 // 1.14d mac: 0018693f
-D2SkillStrc * __fastcall GetSkillByIdAndOwner(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nOwnerGUID) {
-    return FindSkillByIdAndOwner(pUnit, eSkill, nOwnerGUID);
-}
-
-// GetSkillByIdAndOwner's inline twin for the call sites that expand it (the Mac build calls GetSkillByIdAndOwner there).
-static D2_INLINE D2SkillStrc * GetSkillByIdAndOwnerInline(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nOwnerGUID) {
+D2_INLINE D2SkillStrc * __fastcall GetSkillByIdAndOwner(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nOwnerGUID) {
     return FindSkillByIdAndOwner(pUnit, eSkill, nOwnerGUID);
 }
 
@@ -632,15 +655,15 @@ eD2Skills __stdcall GetSkillId(D2SkillStrc * pSkill, char * szName, int32_t nLin
     return (int)pSkill->pRecord->skill;
 }
 
-using ::D2Common::Units::GetTypeInline;
-using ::D2Common::Units::GetClassIdInline;
+using ::D2Common::Units::GetType;
+using ::D2Common::Units::GetClassId;
 // 1.14d mac: 00187343
 uint32_t __fastcall GetSequenceId(D2UnitStrc * pUnit, D2SkillStrc * pSkill) {
     if (!pUnit || !pSkill) {
       return 0;
     }
-    eD2UnitType eUnitType = GetTypeInline(pUnit);
-    int nClassId = GetClassIdInline(pUnit);
+    eD2UnitType eUnitType = GetType(pUnit);
+    int nClassId = GetClassId(pUnit);
     if (eUnitType == UNIT_PLAYER) {
       return (uint32_t)(uint8_t)pSkill->pRecord->seqnum;
     }
@@ -894,7 +917,7 @@ static int32_t __stdcall sGetLevelBonus(D2SkillStrc * pSkill, D2UnitStrc * pUnit
 
         D2SkillDescTxt* pSkillDesc = GetSkillDescription((eD2Skills)nSkillId);
         if (pSkillDesc->skillpage) {
-          int32_t nTab = GetClassIdInline(pUnit) * 8 + pSkillDesc->skillpage - 1;
+          int32_t nTab = GetClassId(pUnit) * 8 + pSkillDesc->skillpage - 1;
           nSkillLevel += Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_item_addskill_tab, nTab);
         }
 
@@ -1033,7 +1056,7 @@ void __stdcall ClearUnknown1(D2SkillStrc * pSkill) {
 }
 
 // 1.14d mac: 00187e1a
-int32_t __stdcall GetParam1(D2SkillStrc * pSkill) {
+D2_INLINE int32_t __stdcall GetParam1(D2SkillStrc * pSkill) {
     if (!pSkill) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa52);
       exit(-1);
@@ -1043,7 +1066,7 @@ int32_t __stdcall GetParam1(D2SkillStrc * pSkill) {
 }
 
 // 1.14d mac: 00187e58
-int32_t __stdcall GetParam2(D2SkillStrc * pSkill) {
+D2_INLINE int32_t __stdcall GetParam2(D2SkillStrc * pSkill) {
     if (!pSkill) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa5b);
       exit(-1);
@@ -1073,7 +1096,7 @@ int32_t __stdcall GetParam4(D2SkillStrc * pSkill) {
 }
 
 // 1.14d mac: 00187f12
-void __stdcall SetParam1(D2SkillStrc * pSkill, int32_t nPar1) {
+D2_INLINE void __stdcall SetParam1(D2SkillStrc * pSkill, int32_t nPar1) {
     if (!pSkill) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa76);
       exit(-1);
@@ -1083,7 +1106,7 @@ void __stdcall SetParam1(D2SkillStrc * pSkill, int32_t nPar1) {
 }
 
 // 1.14d mac: 00187f55
-void __stdcall SetParam2(D2SkillStrc * pSkill, int32_t nPar2) {
+D2_INLINE void __stdcall SetParam2(D2SkillStrc * pSkill, int32_t nPar2) {
     if (!pSkill) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa7f);
       exit(-1);
@@ -1298,7 +1321,7 @@ uint32_t __stdcall CalcToHit(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkil
       return 0;
     }
     if (pSkillTxt->ToHitCalc != -1) {
-      return D2GetSkillCalcInline(pUnit, pSkillTxt->ToHitCalc, eSkill, nSkillLevel);
+      return sEvaluateSkillCalc(ITEMS::Items::sgptDataTable, pUnit, pSkillTxt->ToHitCalc, eSkill, nSkillLevel);
     }
 
     return (nSkillLevel - 1) * pSkillTxt->LevToHit + pSkillTxt->ToHit;
@@ -1448,12 +1471,8 @@ int32_t __stdcall MinDamage(D2UnitStrc * pUnit, int32_t eSkillId, int32_t nSkill
     int32_t nDamage = GetValueByLevelBreakpoints(nSkillLevel, pSkillTxt->EMinLev);
     nDamage = nDamage + pSkillTxt->EMin << D2_SHIFT_COUNT(pSkillTxt->HitShift);
     uint32_t uCalcResult = pSkillTxt->EDmgSymPerCalc;
-    if (uCalcResult != -1 && (nDamage > 0x100 || pSkillTxt->EMinLev[0]) && ITEMS::Items::sgptDataTable->pSkillsCode && uCalcResult < (uint32_t)ITEMS::Items::sgptDataTable->nSkillsCodeSize) {
-      D2SkillCalcContextStrc sCalcCtx;
-      sCalcCtx.pUnit = pUnit;
-      sCalcCtx.nSkillId = eSkillId;
-      sCalcCtx.nSkillLevel = nSkillLevel;
-      uCalcResult = Fog::Skills::EvaluateCalcExpression((uint32_t*)((uint8_t*)ITEMS::Items::sgptDataTable->pSkillsCode + uCalcResult), ITEMS::Items::sgptDataTable->nSkillsCodeSize - uCalcResult, (fnSkillCalcMethod)DescCalcCallbackEval, gaSkillCalcMethods, gnSkillCalcMethodCount, &sCalcCtx);
+    if (uCalcResult != -1 && (nDamage > 0x100 || pSkillTxt->EMinLev[0])) {
+      uCalcResult = sEvaluateSkillCalc(ITEMS::Items::sgptDataTable, pUnit, uCalcResult, (eD2Skills)eSkillId, nSkillLevel);
       if (uCalcResult) {
         nElemMasteryBonus = DATATBLS::DataTbls::D2ApplyPercent(nDamage, uCalcResult, 100);
         nDamage += nElemMasteryBonus;
@@ -1481,12 +1500,8 @@ int32_t __stdcall MaxDamage(D2UnitStrc * pUnit, int32_t eSkillId, int32_t nSkill
     int32_t nDamage = GetValueByLevelBreakpoints(nSkillLevel, pSkillTxt->EMaxLev);
     nDamage = nDamage + pSkillTxt->EMax << D2_SHIFT_COUNT(pSkillTxt->HitShift);
     uint32_t uCalcResult = pSkillTxt->EDmgSymPerCalc;
-    if (uCalcResult != -1 && ITEMS::Items::sgptDataTable->pSkillsCode && uCalcResult < (uint32_t)ITEMS::Items::sgptDataTable->nSkillsCodeSize) {
-      D2SkillCalcContextStrc sCalcCtx;
-      sCalcCtx.pUnit = pUnit;
-      sCalcCtx.nSkillId = eSkillId;
-      sCalcCtx.nSkillLevel = nSkillLevel;
-      uCalcResult = Fog::Skills::EvaluateCalcExpression((uint32_t*)((uint8_t*)ITEMS::Items::sgptDataTable->pSkillsCode + uCalcResult), ITEMS::Items::sgptDataTable->nSkillsCodeSize - uCalcResult, (fnSkillCalcMethod)DescCalcCallbackEval, gaSkillCalcMethods, gnSkillCalcMethodCount, &sCalcCtx);
+    if (uCalcResult != -1) {
+      uCalcResult = sEvaluateSkillCalc(ITEMS::Items::sgptDataTable, pUnit, uCalcResult, (eD2Skills)eSkillId, nSkillLevel);
       if (uCalcResult) {
         nElemMasteryBonus = DATATBLS::DataTbls::D2ApplyPercent(nDamage, uCalcResult, 100);
         nDamage += nElemMasteryBonus;
@@ -1521,7 +1536,7 @@ int32_t __stdcall GetElementalLength(D2UnitStrc * pUnit, int32_t eSkillId, int32
 
     int32_t nLength = pSkillTxt->ELen + nLevelLength;
     if (pSkillTxt->ELenSymPerCalc != -1) {
-      int32_t nPercent = D2GetSkillCalcInline(pUnit, pSkillTxt->ELenSymPerCalc, (eD2Skills)eSkillId, nSkillLevel);
+      int32_t nPercent = sEvaluateSkillCalc(ITEMS::Items::sgptDataTable, pUnit, pSkillTxt->ELenSymPerCalc, (eD2Skills)eSkillId, nSkillLevel);
       if (nPercent) {
         nLength += DATATBLS::DataTbls::D2ApplyPercent(nLength, nPercent, 100);
       }
@@ -1583,7 +1598,7 @@ void __stdcall SetQuantity(D2SkillStrc * pSkill, int32_t nQuantity) {
     pSkill->nQuantity = nQuantity;
 }
 
-static uint32_t __stdcall sGetAnimModeIndex(int32_t nPlayerClass, int32_t nMonMode) {
+static inline uint32_t __stdcall sGetAnimModeIndex(int32_t nPlayerClass, int32_t nMonMode) {
     if (nPlayerClass == 6 && nMonMode == 4) {
       return 0xc;
     }
@@ -1656,17 +1671,9 @@ int __stdcall CheckAnimModeForMonster(int32_t eAnimMode, int32_t nMonId) {
     return uAnimFlag;
 }
 
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_3(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlagsEx >> 3 & 1;
-}
-
 // Resolves the visual transform imposed on a unit by its active transformation state (flag 0x08 on eUnitFlagsEx). Iterates the global transform-state list; for each active state with gfxtype==1 (monster form) or gfxtype==2 (player form), writes the target unit type and gfx class to the out-params, and remaps *pAnimMode for cross-type animation compatibility. Returns without writing if no transform state is active or the unit lacks the transform flag.
 void __stdcall GetStateTransformGfx(D2UnitStrc * pUnit, eD2UnitType * pUnitType, int * pGfxClass, int * pAnimMode, char * szFile, int32_t nLine) {
-    if (!FlagBit_D2UnitStrc_eUnitFlagsEx_3(pUnit)) {
+    if (!Units::CheckFlagWithMask(pUnit, UNITFLAGEX_ISSHAPESHIFTED)) {
       return;
     }
 
@@ -1681,8 +1688,7 @@ void __stdcall GetStateTransformGfx(D2UnitStrc * pUnit, eD2UnitType * pUnitType,
               int32_t nGfxClass = pStatesTxt->gfxclass;
               *pGfxClass = nGfxClass;
               if (UnitGetType(pUnit) == UNIT_MONSTER) {
-                int32_t nAnimMode = *pAnimMode;
-                *pAnimMode = nGfxClass == 6 && nAnimMode == 4 ? 12 : INT_ARRAY_006eb308[nAnimMode];
+                *pAnimMode = sGetAnimModeIndex(nGfxClass, *pAnimMode);
               }
               return;
             }
@@ -1702,49 +1708,27 @@ void __stdcall GetStateTransformGfx(D2UnitStrc * pUnit, eD2UnitType * pUnitType,
     }
 }
 
-// Initialises or advances a skill sequence entry for a unit. Searches the unit's sequence list for the entry matching nSeqId that has not yet been committed (pSeqEntry[0xd] == -1). Derives a position seed from the unit's dynamic path sub-positions (or player-specific fields). If the seed matches the stored seed, advances the sequence frame by 7; otherwise resets both seed and frame to the new value. Writes the resulting frame and constant 0x29A into the unit param array. Halts fatally if no matching sequence entry is found.
-#if defined(_MSC_VER)
-extern "C" void _ReadWriteBarrier(void);
-#pragma intrinsic(_ReadWriteBarrier)
-#define SKILLS_COMPILER_BARRIER() _ReadWriteBarrier()
-#else
-#define SKILLS_COMPILER_BARRIER() __asm__ __volatile__("" ::: "memory")
-#endif
-
+// Parameter 1 records the last position or player seed. Repeating it advances
+// parameter 2 by seven. A different seed restarts the sequence there.
 void __stdcall InitSkillSequence(D2UnitStrc * pUnit, int32_t bIsPlayerUnit, int32_t nSeqId) {
-    // codegen-chosen: compiler barriers pin the original's load and store order
-    D2SkillStrc* pSeqEntry = FindSkillByIdAndOwner(pUnit, (eD2Skills)nSeqId, -1);
+    D2SkillStrc* pSeqEntry = GetSkillByIdAndOwner(pUnit, (eD2Skills)nSeqId, -1);
     int nPosSeed;
     if (bIsPlayerUnit) {
-      const int nType = UnitGetType(pUnit);
-      const int nId = UnitGetId(pUnit);
-      SKILLS_COMPILER_BARRIER();
-      nPosSeed = (nType << 0x10) + nId;
+      nPosSeed = (UnitGetType(pUnit) << 16) + Units::GetGUIDInline(pUnit);
     } else {
       const int nX = PATH::DynamicPath::GetXSP1(pUnit->pPath.pDynamicPath);
       const int nY = PATH::DynamicPath::GetYSP1(pUnit->pPath.pDynamicPath);
       nPosSeed = nX + 3 * nY;
     }
 
-    if (!pSeqEntry) {
-      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa52);
-      exit(-1);
-    }
-    if (pSeqEntry->nPar1 == nPosSeed) {
-      const int nInitSeed = pSeqEntry->nPar2 + 7;
-      pSeqEntry->nPar1 = nPosSeed;
-      SKILLS_COMPILER_BARRIER();
-      pSeqEntry->nPar2 = nInitSeed;
+    if (GetParam1(pSeqEntry) == nPosSeed) {
+      SetParam2(pSeqEntry, GetParam2(pSeqEntry) + 7);
     } else {
-      SKILLS_COMPILER_BARRIER();
-      pSeqEntry->nPar2 = nPosSeed;
-      pSeqEntry->nPar1 = nPosSeed;
+      SetParam2(pSeqEntry, nPosSeed);
     }
-
-    Seed::InitSeedParam666(&pUnit->sSeed, pSeqEntry->nPar2);
+    SetParam1(pSeqEntry, nPosSeed);
+    Seed::InitSeedParam666(&pUnit->sSeed, GetParam2(pSeqEntry));
 }
-
-#undef SKILLS_COMPILER_BARRIER
 
 // 1.14d mac: 00188f1e
 int32_t __stdcall GetSkillWeaponClass(D2UnitStrc * pUnit, D2SkillStrc * pSkill) {
@@ -1775,53 +1759,46 @@ int32_t __stdcall GetSkillWeaponClass(D2UnitStrc * pUnit, D2SkillStrc * pSkill) 
 }
 
 // 1.14d mac: 00188fcd
-static uint32_t __stdcall sCheckMonsterCorpseSelectable(int32_t bCheckDead, D2UnitStrc * pUnit) {
+static inline uint32_t __stdcall sCheckMonsterCorpseSelectable(int32_t bCheckDead, D2UnitStrc * pUnit) {
     if (!pUnit) {
       return 0;
     }
     if (UnitGetType(pUnit) != UNIT_MONSTER) {
       return 0;
     }
-    if (!(UnitGetMode(pUnit) == Kick || bCheckDead && UnitGetMode(pUnit) == Death)) {
+    if (UnitGetMode(pUnit) != eD2MonsterAnimMode_ns::Dead &&
+        (!bCheckDead || UnitGetMode(pUnit) != eD2MonsterAnimMode_ns::Death)) {
       return 0;
     }
 
-    int bHasPassiveState = DATATBLS::ItemStats::StatesHasUdeadFlagState(pUnit);
-    if (bHasPassiveState) {
+    if (DATATBLS::ItemStats::StatesHasUdeadFlagState(pUnit)) {
       return 0;
     }
 
-    BOOL bCorpseSelFlag = DATATBLS::MonsterTbls::MonStatsMonStats2GetFlagsByBitOffset(UnitGetClass(pUnit), corpseSel);
-    return (uint32_t)(bCorpseSelFlag != 0);
+    if (!DATATBLS::MonsterTbls::MonStatsMonStats2GetFlagsByBitOffset(UnitGetClass(pUnit), corpseSel)) {
+      return 0;
+    }
+
+    return 1;
 }
 
 uint32_t __stdcall D2CheckIfCorpseIsConsumable(D2UnitStrc * pUnit, int32_t bCheckDead) {
-    int32_t nMonStatsId;
-    BOOL bCorpseSelFlag = 0;
-    if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER && (UnitGetMode(pUnit) == eD2MonsterAnimMode_ns::Dead || (bCheckDead && UnitGetMode(pUnit) == eD2MonsterAnimMode_ns::Death)) && !DATATBLS::ItemStats::StatesHasUdeadFlagState(pUnit)) {
-      nMonStatsId = UnitGetClass(pUnit);
-      bCorpseSelFlag = DATATBLS::MonsterTbls::MonStatsMonStats2GetFlagsByBitOffset(nMonStatsId, corpseSel);
-    }
-    if (!bCorpseSelFlag) {
+    if (!sCheckMonsterCorpseSelectable(bCheckDead, pUnit)) {
       return 0;
     }
 
+    const int32_t nMonStatsId = UnitGetClass(pUnit);
     D2MonStatsTxt* pMonStatsTxt = nMonStatsId >= 0 && nMonStatsId < ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? &ITEMS::Items::sgptDataTable->pTxtMonStats[nMonStatsId] : nullptr;
     return pMonStatsTxt->Velocity != 0;
 }
 
 // 1.14d mac: 00189072
 uint32_t __stdcall IsCorpseValidForRevive(D2UnitStrc * pUnit) {
-    BOOL bCorpseSelFlag = 0;
-    if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER && UnitGetMode(pUnit) == Kick && !DATATBLS::ItemStats::StatesHasUdeadFlagState(pUnit)) {
-      bCorpseSelFlag = DATATBLS::MonsterTbls::MonStatsMonStats2GetFlagsByBitOffset(UnitGetClass(pUnit), corpseSel);
-    }
-
-    if (!bCorpseSelFlag) {
+    if (!sCheckMonsterCorpseSelectable(FALSE, pUnit)) {
       return 0;
     }
 
-    return (uint32_t)(Units::IsSoftMonster(pUnit) != 0);
+    return Units::IsSoftMonster(pUnit) != 0;
 }
 
 int __stdcall IsSelectableCorpse(D2UnitStrc * pUnit) {
@@ -1834,16 +1811,11 @@ int __stdcall IsSelectableCorpse(D2UnitStrc * pUnit) {
 }
 
 uint32_t __stdcall CanReviveMonster(D2UnitStrc * pUnit) {
-    BOOL bCorpseSelFlag = 0;
-    if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER && UnitGetMode(pUnit) == Kick && !DATATBLS::ItemStats::StatesHasUdeadFlagState(pUnit)) {
-      bCorpseSelFlag = DATATBLS::MonsterTbls::MonStatsMonStats2GetFlagsByBitOffset(UnitGetClass(pUnit), corpseSel);
-    }
-
-    if (!bCorpseSelFlag) {
+    if (!sCheckMonsterCorpseSelectable(FALSE, pUnit)) {
       return 0;
     }
 
-    return (uint32_t)(Units::IsSoftMonster(pUnit) != 0);
+    return Units::IsSoftMonster(pUnit) != 0;
 }
 
 // 1.14d mac: 001890f5
@@ -2151,13 +2123,13 @@ uint32_t __stdcall FindTeleportPosition(D2UnitStrc * pUnit, D2UnitStrc * pUnit2,
       return 0;
     }
 
-    int32_t nUnitX = Units::GetXPosFromDynamicPathUnitInline(pUnit);
-    int32_t nUnitY = Units::GetYPosFromDynamicPathUnitInline(pUnit);
+    int32_t nUnitX = Units::GetXPosFromDynamicPathUnit(pUnit);
+    int32_t nUnitY = Units::GetYPosFromDynamicPathUnit(pUnit);
     uint32_t nTargetX;
     uint32_t nTargetY;
     if (pUnit2) {
-      nTargetX = Units::GetXPosFromDynamicPathUnitInline(pUnit2);
-      nTargetY = Units::GetYPosFromDynamicPathUnitInline(pUnit2);
+      nTargetX = Units::GetXPosFromDynamicPathUnit(pUnit2);
+      nTargetY = Units::GetYPosFromDynamicPathUnit(pUnit2);
     } else {
       nTargetX = PATH::DynamicPath::GetXSP1(pUnit->pPath.pDynamicPath);
       nTargetY = PATH::DynamicPath::GetYSP1(pUnit->pPath.pDynamicPath);
@@ -2190,7 +2162,7 @@ uint32_t __stdcall FindTeleportPosition(D2UnitStrc * pUnit, D2UnitStrc * pUnit2,
       nY = ptFreeCoord.y;
     }
 
-    if (!HasLineOfSight(Units::GetXPosFromDynamicPathUnitInline(pUnit), Units::GetYPosFromDynamicPathUnitInline(pUnit), nX, nY, pRoom, 0x804)) {
+    if (!HasLineOfSight(Units::GetXPosFromDynamicPathUnit(pUnit), Units::GetYPosFromDynamicPathUnit(pUnit), nX, nY, pRoom, 0x804)) {
       return 0;
     }
 
@@ -2403,7 +2375,7 @@ void __stdcall CalcKickDamage(D2UnitStrc * pUnit, int * pnMinDamage, int * pnMax
 
     D2UnitStrc* pBoots = INVENTORY::Inventory::GetItemByGridOffset(pInventory, BODYLOC_FEET);
     if (pBoots && UnitGetType(pBoots) == UNIT_ITEM) {
-      D2ItemsTxt* pBootsTxt = DATATBLS::ItemTbls::ItemsGetLine(GetClassIdInline(pBoots));
+      D2ItemsTxt* pBootsTxt = DATATBLS::ItemTbls::ItemsGetLine(GetClassId(pBoots));
       if (pBootsTxt) {
         int32_t nMinDamage = nKickDamage + pBootsTxt->nMinDam;
         int32_t nMaxDamage = nKickDamage + pBootsTxt->nMaxDam;
@@ -2679,61 +2651,61 @@ uint32_t __stdcall EvalDescCalcValue(D2UnitStrc * pUnit, uint8_t byCalcType, eD2
         nResult = MaxDamage(pUnit, eSkill, nSkillLevel, 1);
         break;
       case 0x36:
-        nResult = D2GetSkillCalcInline(pUnit, pSkillTxt->auralencalc, eSkill, nSkillLevel);
+        nResult = sEvaluateSkillCalc(ITEMS::Items::sgptDataTable, pUnit, pSkillTxt->auralencalc, eSkill, nSkillLevel);
         break;
       case 0x37:
-        nResult = D2GetSkillCalcInline(pUnit, pSkillTxt->calc[0], eSkill, nSkillLevel);
+        nResult = sEvaluateSkillCalc(ITEMS::Items::sgptDataTable, pUnit, pSkillTxt->calc[0], eSkill, nSkillLevel);
         break;
       case 0x38:
-        nResult = D2GetSkillCalcInline(pUnit, pSkillTxt->calc[1], eSkill, nSkillLevel);
+        nResult = sEvaluateSkillCalc(ITEMS::Items::sgptDataTable, pUnit, pSkillTxt->calc[1], eSkill, nSkillLevel);
         break;
       case 0x39:
-        nResult = D2GetSkillCalcInline(pUnit, pSkillTxt->calc[2], eSkill, nSkillLevel);
+        nResult = sEvaluateSkillCalc(ITEMS::Items::sgptDataTable, pUnit, pSkillTxt->calc[2], eSkill, nSkillLevel);
         break;
       case 0x3a:
-        nResult = D2GetSkillCalcInline(pUnit, pSkillTxt->calc[3], eSkill, nSkillLevel);
+        nResult = sEvaluateSkillCalc(ITEMS::Items::sgptDataTable, pUnit, pSkillTxt->calc[3], eSkill, nSkillLevel);
         break;
       case 0x3b:
-        nResult = D2GetSkillCalcInline(pUnit, pSkillTxt->aurarangecalc, eSkill, nSkillLevel);
+        nResult = sEvaluateSkillCalc(ITEMS::Items::sgptDataTable, pUnit, pSkillTxt->aurarangecalc, eSkill, nSkillLevel);
         break;
       case 0x3c:
-        nResult = D2GetSkillCalcInline(pUnit, pSkillTxt->aurastatcalc[0], eSkill, nSkillLevel);
+        nResult = sEvaluateSkillCalc(ITEMS::Items::sgptDataTable, pUnit, pSkillTxt->aurastatcalc[0], eSkill, nSkillLevel);
         break;
       case 0x3d:
-        nResult = D2GetSkillCalcInline(pUnit, pSkillTxt->aurastatcalc[1], eSkill, nSkillLevel);
+        nResult = sEvaluateSkillCalc(ITEMS::Items::sgptDataTable, pUnit, pSkillTxt->aurastatcalc[1], eSkill, nSkillLevel);
         break;
       case 0x3e:
-        nResult = D2GetSkillCalcInline(pUnit, pSkillTxt->aurastatcalc[2], eSkill, nSkillLevel);
+        nResult = sEvaluateSkillCalc(ITEMS::Items::sgptDataTable, pUnit, pSkillTxt->aurastatcalc[2], eSkill, nSkillLevel);
         break;
       case 0x3f:
-        nResult = D2GetSkillCalcInline(pUnit, pSkillTxt->aurastatcalc[3], eSkill, nSkillLevel);
+        nResult = sEvaluateSkillCalc(ITEMS::Items::sgptDataTable, pUnit, pSkillTxt->aurastatcalc[3], eSkill, nSkillLevel);
         break;
       case 0x40:
-        nResult = D2GetSkillCalcInline(pUnit, pSkillTxt->aurastatcalc[4], eSkill, nSkillLevel);
+        nResult = sEvaluateSkillCalc(ITEMS::Items::sgptDataTable, pUnit, pSkillTxt->aurastatcalc[4], eSkill, nSkillLevel);
         break;
       case 0x41:
-        nResult = D2GetSkillCalcInline(pUnit, pSkillTxt->aurastatcalc[5], eSkill, nSkillLevel);
+        nResult = sEvaluateSkillCalc(ITEMS::Items::sgptDataTable, pUnit, pSkillTxt->aurastatcalc[5], eSkill, nSkillLevel);
         break;
       case 0x42:
-        nResult = D2GetSkillCalcInline(pUnit, pSkillTxt->passivecalc[0], eSkill, nSkillLevel);
+        nResult = sEvaluateSkillCalc(ITEMS::Items::sgptDataTable, pUnit, pSkillTxt->passivecalc[0], eSkill, nSkillLevel);
         break;
       case 0x43:
-        nResult = D2GetSkillCalcInline(pUnit, pSkillTxt->passivecalc[1], eSkill, nSkillLevel);
+        nResult = sEvaluateSkillCalc(ITEMS::Items::sgptDataTable, pUnit, pSkillTxt->passivecalc[1], eSkill, nSkillLevel);
         break;
       case 0x44:
-        nResult = D2GetSkillCalcInline(pUnit, pSkillTxt->passivecalc[2], eSkill, nSkillLevel);
+        nResult = sEvaluateSkillCalc(ITEMS::Items::sgptDataTable, pUnit, pSkillTxt->passivecalc[2], eSkill, nSkillLevel);
         break;
       case 0x45:
-        nResult = D2GetSkillCalcInline(pUnit, pSkillTxt->passivecalc[3], eSkill, nSkillLevel);
+        nResult = sEvaluateSkillCalc(ITEMS::Items::sgptDataTable, pUnit, pSkillTxt->passivecalc[3], eSkill, nSkillLevel);
         break;
       case 0x46:
-        nResult = D2GetSkillCalcInline(pUnit, pSkillTxt->passivecalc[4], eSkill, nSkillLevel);
+        nResult = sEvaluateSkillCalc(ITEMS::Items::sgptDataTable, pUnit, pSkillTxt->passivecalc[4], eSkill, nSkillLevel);
         break;
       case 0x47:
-        nResult = D2GetSkillCalcInline(pUnit, pSkillTxt->petmax, eSkill, nSkillLevel);
+        nResult = sEvaluateSkillCalc(ITEMS::Items::sgptDataTable, pUnit, pSkillTxt->petmax, eSkill, nSkillLevel);
         break;
       case 0x48:
-        nResult = D2GetSkillCalcInline(pUnit, pSkillTxt->skpoints, eSkill, nSkillLevel);
+        nResult = sEvaluateSkillCalc(ITEMS::Items::sgptDataTable, pUnit, pSkillTxt->skpoints, eSkill, nSkillLevel);
         break;
       default:
         nResult = 0;
@@ -3426,7 +3398,7 @@ void __stdcall SetSkillLevelBonus(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t 
 // Adjusts the +skill-level bonus (nLevelBonus) for the given skill on a unit's innate skill list (owner GUID -1). Searches the unit's skill list for the matching skill; if absent and nDelta>0, allocates it (initializing nLevel to 0 and updating passive stats). Adds nDelta to nLevelBonus, clamping the result to a floor of 0. No-op for negative delta when the skill isn't present.
 // 1.14d mac: 00187d68
 void __stdcall AdjustSkillLevelBonus(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nDelta) {
-    D2SkillStrc* pFoundSkill = GetSkillByIdAndOwnerInline(pUnit, eSkill, -1);
+    D2SkillStrc* pFoundSkill = GetSkillByIdAndOwner(pUnit, eSkill, -1);
     if (!pFoundSkill) {
       if (nDelta <= 0) {
         return;
@@ -3633,9 +3605,5 @@ void __stdcall FillSkillsList(D2UnitStrc * pUnit) {
 
     SelectSkillRight(pUnit, 0, -1);
 }
-
-static void * keep_006437e0 = (0 ? (FindSkillByIdAndOwner(*(D2UnitStrc * *)0, *(eD2Skills *)0, *(int32_t *)0), (void *)0) : (void *)0);
-static void * keep_00645160 = (0 ? (sGetAnimModeIndex(*(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
-static void * keep_006454c0 = (0 ? (sCheckMonsterCorpseSelectable(*(int32_t *)0, *(D2UnitStrc * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Common::Skills

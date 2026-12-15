@@ -33,7 +33,31 @@
       ]
     },
     {
-      "name": "~ButtonImplementationClass",
+      "name": "UIWidget",
+      "address": "004babe0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004babe0"
+        }
+      ],
+      "namespace": "UIWidget",
+      "calledFunctions": [
+        "Constructor"
+      ],
+      "usedTypes": [
+        "UIWidget"
+      ],
+      "dh": "ca4c7cdf",
+      "paramStorage": [
+        [
+          "pThis",
+          "ECX:4 (auto)"
+        ]
+      ]
+    },
+    {
+      "name": "~ButtonImplementation",
       "address": "004babf0",
       "lines": [
         {
@@ -41,7 +65,7 @@
           "address": "004babf0"
         }
       ],
-      "namespace": "ButtonImplementationClass",
+      "namespace": "ButtonImplementation",
       "calledFunctions": [
         "Destructor"
       ],
@@ -65,7 +89,7 @@
           "address": "004bac00"
         }
       ],
-      "namespace": "D2Client::UI::Button::ButtonImplementation",
+      "namespace": "ButtonImplementation",
       "calledFunctions": [
         "IsMouseInBounds"
       ],
@@ -95,7 +119,7 @@
           "address": "004bac50"
         }
       ],
-      "namespace": "D2Client::UI::Button::ButtonImplementation",
+      "namespace": "ButtonImplementation",
       "calledFunctions": [
         "GetValue"
       ],
@@ -119,7 +143,7 @@
           "address": "004bac60"
         }
       ],
-      "namespace": "D2Client::UI::Button::ButtonImplementation",
+      "namespace": "ButtonImplementation",
       "calledFunctions": [
         "SetAccelerator"
       ],
@@ -147,7 +171,7 @@
           "address": "004bac70"
         }
       ],
-      "namespace": "D2Client::UI::Button::ButtonImplementation",
+      "namespace": "ButtonImplementation",
       "calledFunctions": [
         "OnMouseDown",
         "SoundPlaySound"
@@ -178,7 +202,7 @@
           "address": "004bacd0"
         }
       ],
-      "namespace": "D2Client::UI::Button::ButtonImplementation",
+      "namespace": "ButtonImplementation",
       "calledFunctions": [
         "OnMouseUp"
       ],
@@ -208,7 +232,7 @@
           "address": "004bad40"
         }
       ],
-      "namespace": "D2Client::UI::Button::ButtonImplementation",
+      "namespace": "ButtonImplementation",
       "calledFunctions": [
         "OnChar"
       ],
@@ -237,7 +261,7 @@
           "address": "004bad70"
         }
       ],
-      "namespace": "D2Client::UI::Button::ButtonImplementation",
+      "namespace": "ButtonImplementation",
       "calledFunctions": [
         "OnMouseMove"
       ],
@@ -266,7 +290,7 @@
           "address": "004bad80"
         }
       ],
-      "namespace": "D2Client::UI::Button::ButtonImplementation",
+      "namespace": "ButtonImplementation",
       "calledFunctions": [
         "OnUpArrow"
       ],
@@ -295,7 +319,7 @@
           "address": "004bad90"
         }
       ],
-      "namespace": "D2Client::UI::Button::ButtonImplementation",
+      "namespace": "ButtonImplementation",
       "calledFunctions": [
         "OnDownArrow"
       ],
@@ -324,7 +348,7 @@
           "address": "004bada0"
         }
       ],
-      "namespace": "D2Client::UI::Button::ButtonImplementation",
+      "namespace": "ButtonImplementation",
       "calledFunctions": [
         "OnRightArrow"
       ],
@@ -353,7 +377,7 @@
           "address": "004badb0"
         }
       ],
-      "namespace": "D2Client::UI::Button::ButtonImplementation",
+      "namespace": "ButtonImplementation",
       "calledFunctions": [
         "OnLeftArrow"
       ],
@@ -382,7 +406,7 @@
           "address": "004badc0"
         }
       ],
-      "namespace": "D2Client::UI::Button::ButtonImplementation",
+      "namespace": "ButtonImplementation",
       "calledFunctions": [
         "OnMouseWheel"
       ],
@@ -403,7 +427,7 @@
       ]
     },
     {
-      "name": "ButtonImplementationClass",
+      "name": "ButtonImplementation",
       "address": "004baf20",
       "lines": [
         {
@@ -411,7 +435,7 @@
           "address": "004baf20"
         }
       ],
-      "namespace": "ButtonImplementationClass",
+      "namespace": "ButtonImplementation",
       "calledFunctions": [
         "Constructor",
         "memset",
@@ -454,7 +478,7 @@
       ]
     },
     {
-      "name": "ScalarDeletingDestructor",
+      "name": "`scalar deleting dtor`",
       "address": "004bafd0",
       "lines": [
         {
@@ -462,7 +486,7 @@
           "address": "004bafd0"
         }
       ],
-      "namespace": "D2Client::UI::Button::ButtonImplementation",
+      "namespace": "ButtonImplementation",
       "calledFunctions": [
         "ScalarDeletingDestructor",
         "Destructor",
@@ -493,7 +517,7 @@
           "address": "004bb000"
         }
       ],
-      "namespace": "D2Client::UI::Button::ButtonImplementation",
+      "namespace": "ButtonImplementation",
       "calledFunctions": [
         "Draw",
         "memset",
@@ -522,7 +546,7 @@
       ]
     },
     {
-      "name": "_unwindfunclet$??0ButtonImplementationClass@@QAE@HHHP6AHXZ@Z$0",
+      "name": "_unwindfunclet$??0ButtonImplementation@@QAE@HHHP6AHXZ@Z$0",
       "address": "006ca0d0",
       "lines": [
         {
@@ -533,7 +557,7 @@
       "namespace": ""
     },
     {
-      "name": "_ehhandler$??0ButtonImplementationClass@@QAE@HHHP6AHXZ@Z",
+      "name": "_ehhandler$??0ButtonImplementation@@QAE@HHHP6AHXZ@Z",
       "address": "006ca0d8",
       "lines": [
         {

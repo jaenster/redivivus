@@ -16,7 +16,6 @@
 #include "Source/D2CMP/Src/Tilecmp.h"
 #include "Source/D2Client/ClientModeInGame.h"
 #include "Source/D2Client/Engine/Cursor.h"
-#include "Source/D2Client/D2BNetGatewayAccessStr.h"
 #include "Source/D2Client/D2Client.globals.h"
 #include "Source/D2Client/D2SCmdTransactionResultsStrc.h"
 #include "Source/D2Client/D2GfxMemoryStrc.h"
@@ -134,135 +133,95 @@ typedef int (*fpButtonOnActivate)();
 typedef _EXCEPTION_DISPOSITION (*pfnEHHandlerRoutine)(EHExceptionRecord * pExceptionRecord, EHRegistrationNode * pRegistrationNode, _CONTEXT * pContext, void * pDispatcherContext);
 #endif
 
-namespace D2Client { namespace UI { namespace Button { namespace ButtonWrapper {
 
-void __fastcall Destructor(::ButtonWrapper * pThis, int) {
-    // Frame slots -16..-4 are ONE object: &pPrevExcList is passed out and the callee reaches the rest by byte offset.
-    // Separate locals let the compiler reorder them, so the run is one struct.
-    struct __frame0_t {
-      void* pPrevExcList;
-      PFN_CrtExceptionFilter* pcStack12;
-      int32_t nEhState;
-    };
-    static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 12, "frame group __frame0_t must reproduce the Ghidra frame layout");
-    __frame0_t __frame0;
-    struct EhState0 {
-      ::ButtonWrapper* pThis;
-      __forceinline EhState0(::ButtonWrapper* pThis_) {
-        this->pThis = pThis_;
-        pThis->pVtable = (ButtonWrapperVtable*)(void*)ButtonWrapper::vftable;
-      }
-      __forceinline ~EhState0() {
-        ((UIWidgetBase*)pThis)->~UIWidgetBase();
-      }
-    };
-    EhState0 eh0(pThis);
-    ::ButtonImplementation* this_00 = pThis->pImplementation;
-    if (this_00) {
-      vc8_thiscall(this_00->pVtable->ScalarDeletingDestructor)(this_00, 1);
+// 1.14d mac: 0009c750 D2Client::UI::Button::ButtonWrapper::ScalarDeletingDestructor (the compiler's)
+ButtonWrapper::~ButtonWrapper() {
+    if (pImplementation) {
+      delete pImplementation;
     }
-}
-
-// 1.14d mac: 0009c750 D2Client::UI::Button::ButtonWrapper::ScalarDeletingDestructor
-::ButtonWrapper * __fastcall ScalarDeletingDestructor(::ButtonWrapper * pThis, int, uint32_t nFlags) {
-    vc8_thiscall(ButtonWrapper::Destructor)(pThis);
-    if (nFlags & 1 && pThis) {
-      Storm::Source::SMem::SMemFree(pThis, "delete", -1, 0);
-    }
-
-    return pThis;
 }
 
 // 1.14d mac: 0009c824 D2Client::UI::Button::ButtonWrapper::OnMouseWheel
-int __fastcall OnMouseWheel(::ButtonWrapper * pThis, int, D2UIMouseMsgStrc * pMsg) {
-    int nResult = vc8_thiscall(pThis->pImplementation->pVtable->OnMouseWheel)(pThis->pImplementation, pMsg);
+int ButtonWrapper::OnMouseWheel(D2UIMouseMsgStrc * pMsg) {
+    int nResult = pImplementation->OnMouseWheel(pMsg);
     return nResult;
 }
 
 // 1.14d mac: 0009c844 D2Client::UI::Button::ButtonWrapper::OnMouseDown
-int __fastcall OnMouseDown(::ButtonWrapper * pThis, int, D2UIMouseMsgStrc * pMsg) {
-    int nResult = vc8_thiscall(pThis->pImplementation->pVtable->OnMouseDown)(pThis->pImplementation, pMsg);
+int ButtonWrapper::OnMouseDown(D2UIMouseMsgStrc * pMsg) {
+    int nResult = pImplementation->OnMouseDown(pMsg);
     return nResult;
 }
 
 // 1.14d mac: 0009c864 D2Client::UI::Button::ButtonWrapper::OnMouseUp
-int __fastcall OnMouseUp(::ButtonWrapper * pThis, int, D2UIMouseMsgStrc * pMsg) {
-    int nResult = vc8_thiscall(pThis->pImplementation->pVtable->OnMouseUp)(pThis->pImplementation, pMsg);
+int ButtonWrapper::OnMouseUp(D2UIMouseMsgStrc * pMsg) {
+    int nResult = pImplementation->OnMouseUp(pMsg);
     return nResult;
 }
 
 // 1.14d mac: 0009c884 D2Client::UI::Button::ButtonWrapper::OnMouseMove
-int __fastcall OnMouseMove(::ButtonWrapper * pThis, int, D2UIMouseMsgStrc * pMsg) {
-    int nResult = vc8_thiscall(pThis->pImplementation->pVtable->OnMouseMove)(pThis->pImplementation, pMsg);
+int ButtonWrapper::OnMouseMove(D2UIMouseMsgStrc * pMsg) {
+    int nResult = pImplementation->OnMouseMove(pMsg);
     return nResult;
 }
 
 // 1.14d mac: 0009c8a4 D2Client::UI::Button::ButtonWrapper::Draw
-void __fastcall Draw(::ButtonWrapper * pThis, int) {
-    vc8_thiscall(pThis->pImplementation->pVtable->Draw)(pThis->pImplementation);
+void ButtonWrapper::Draw() {
+    pImplementation->Draw();
 }
 
 // 1.14d mac: 0009c8be D2Client::UI::Button::ButtonWrapper::OnChar
-int __fastcall OnChar(::ButtonWrapper * pThis, int, D2UIMouseMsgStrc * pMsg) {
-    int nResult = vc8_thiscall(pThis->pImplementation->pVtable->OnChar)(pThis->pImplementation, pMsg);
+int ButtonWrapper::OnChar(D2UIMouseMsgStrc * pMsg) {
+    int nResult = pImplementation->OnChar(pMsg);
     return nResult;
 }
 
 // 1.14d mac: 0009c8de D2Client::UI::Button::ButtonWrapper::OnDownArrow
-int __fastcall OnDownArrow(::ButtonWrapper * pThis, int, D2UIMouseMsgStrc * pMsg) {
-    int nResult = vc8_thiscall(pThis->pImplementation->pVtable->OnDownArrow)(pThis->pImplementation, pMsg);
+int ButtonWrapper::OnDownArrow(D2UIMouseMsgStrc * pMsg) {
+    int nResult = pImplementation->OnDownArrow(pMsg);
     return nResult;
 }
 
 // 1.14d mac: 0009c8fe D2Client::UI::Button::ButtonWrapper::OnUpArrow
-int __fastcall OnUpArrow(::ButtonWrapper * pThis, int, D2UIMouseMsgStrc * pMsg) {
-    int nResult = vc8_thiscall(pThis->pImplementation->pVtable->OnUpArrow)(pThis->pImplementation, pMsg);
+int ButtonWrapper::OnUpArrow(D2UIMouseMsgStrc * pMsg) {
+    int nResult = pImplementation->OnUpArrow(pMsg);
     return nResult;
 }
 
 // 1.14d mac: 0009c91e D2Client::UI::Button::ButtonWrapper::OnRightArrow
-int __fastcall OnRightArrow(::ButtonWrapper * pThis, int, D2UIMouseMsgStrc * pMsg) {
-    int nResult = vc8_thiscall(pThis->pImplementation->pVtable->OnRightArrow)(pThis->pImplementation, pMsg);
+int ButtonWrapper::OnRightArrow(D2UIMouseMsgStrc * pMsg) {
+    int nResult = pImplementation->OnRightArrow(pMsg);
     return nResult;
 }
 
 // 1.14d mac: 0009c93e D2Client::UI::Button::ButtonWrapper::OnLeftArrow
-int __fastcall OnLeftArrow(::ButtonWrapper * pThis, int, D2UIMouseMsgStrc * pMsg) {
-    int nResult = vc8_thiscall(pThis->pImplementation->pVtable->OnLeftArrow)(pThis->pImplementation, pMsg);
+int ButtonWrapper::OnLeftArrow(D2UIMouseMsgStrc * pMsg) {
+    int nResult = pImplementation->OnLeftArrow(pMsg);
     return nResult;
 }
 
 // 1.14d mac: 0009c95e D2Client::UI::Button::ButtonWrapper::GetValue
-int __fastcall GetValue(::ButtonWrapper * pThis, int) {
-    int nResult = vc8_thiscall(pThis->pImplementation->pVtable->GetValue)(pThis->pImplementation);
+int ButtonWrapper::GetValue() {
+    int nResult = pImplementation->GetValue();
     return nResult;
 }
 
 // 1.14d mac: 0009c978 D2Client::UI::Button::ButtonWrapper::SetAccelerator
-void __fastcall SetAccelerator(::ButtonWrapper * pThis, int, BOOL bEnable) {
-    vc8_thiscall(pThis->pImplementation->pVtable->SetAccelerator)(pThis->pImplementation, bEnable);
+void ButtonWrapper::SetAccelerator(BOOL bEnable) {
+    pImplementation->SetAccelerator(bEnable);
 }
-
-}}}} // namespace D2Client::UI::Button::ButtonWrapper
-
-static_assert(sizeof(void*) != 4 || sizeof(ButtonWrapperClass) == sizeof(::ButtonWrapper), "ButtonWrapperClass is ::ButtonWrapper");
 
 // 1.14d mac: 0009c7ae D2Client::UI::Button::ButtonWrapper::Constructor
-ButtonWrapperClass::ButtonWrapperClass(int nPosX, int nPosY, int nButtonKind, int (*pfnOnActivate)()) {
-    pVtable = (UIWidgetVtable*)(void*)D2Client::UI::Button::ButtonWrapper::vftable;
-    pImplementation = (::ButtonImplementation*)new ButtonImplementationClass(nPosX, nPosY, nButtonKind, pfnOnActivate);
+ButtonWrapper::ButtonWrapper(int nPosX, int nPosY, int nButtonKind, int (*pfnOnActivate)()) {
+    pImplementation = new ButtonImplementation(nPosX, nPosY, nButtonKind, pfnOnActivate);
 }
-
-namespace D2Client { namespace UI { namespace Button { namespace ButtonWrapper {
-
-}}}} // namespace D2Client::UI::Button::ButtonWrapper
 
 #if !defined(_WIN32) && D2_OS_MAC
 namespace D2Client { namespace UI { namespace Button { namespace ButtonWrapper {
 
 // 1.14d mac: 0009c7a4
 void __stdcall BUTTON_ConstructWrapper(::ButtonWrapper * pButton, int nPosX, int nPosY, int nButtonKind, fpButtonOnActivate pfnOnActivate) {
-    ::new (pButton) ButtonWrapperClass(nPosX, nPosY, nButtonKind, pfnOnActivate);
+    ::new (pButton) ::ButtonWrapper(nPosX, nPosY, nButtonKind, pfnOnActivate);
 }
 
 }}}} // namespace D2Client::UI::Button::ButtonWrapper

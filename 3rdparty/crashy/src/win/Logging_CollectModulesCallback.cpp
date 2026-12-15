@@ -8,7 +8,7 @@
 #include "Source/Fog/Debug.h"
 #include "Source/D2Common/D2Common.h"
 
-namespace Fog::_3rdparty::crashy {
+namespace crashy {
 bool __fastcall CollectModulesCallback(D2FogDebugModuleEntryStrc * pSrcEntry, D2FogDebugModuleTableStrc * pTable) {
     int iVar1;
     if (!pTable) {
@@ -20,4 +20,4 @@ bool __fastcall CollectModulesCallback(D2FogDebugModuleEntryStrc * pSrcEntry, D2
     pTable->nCount++;
     return pTable->nCount < 0x100;
 }
-} // namespace Fog::_3rdparty::crashy
+} // namespace crashy

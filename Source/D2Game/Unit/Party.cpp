@@ -524,7 +524,7 @@ int16_t __fastcall GetPartyIdFromUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     }
 }
 
-using ::D2Common::Units::GetTypeInline;
+using ::D2Common::Units::GetType;
 using ::D2Common::Units::GetGUIDInline;
 // Removes a player unit from its current party. Looks up the unit's party ID, finds the D2UnitPartyControlSub, then walks the linked list of D2UnitPartyControlSubSub entries to find and unlink the matching GUID node. Broadcasts updated party info to all players via SendAllPlayersPartyInfo and sends packet 0x8D (AssignPlayerToParty) to notify the client. Frees the node from the server memory pool. If the party drops below 2 members, calls DisbandParty. Halts on null-unit or missing party sub (error lines 0x130/0x138).
 // @sourcefile .\UNIT\Party.cpp
@@ -536,7 +536,7 @@ void __fastcall RemoveUnitFromParty(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     D2UnitPartyControlSubSub* pSubSub;
     D2UnitPartyControlSubSub* pPrevSubSub = 0;
     nUnitGUID = GetGUIDInline(pUnit);
-    if (GetTypeInline(pUnit) != UNIT_PLAYER) {
+    if (GetType(pUnit) != UNIT_PLAYER) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x130);
       exit(-1);
     }

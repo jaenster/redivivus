@@ -50,10 +50,14 @@ BOOL __fastcall TaskIsListEmpty(D2LinkNodeStrc * pHead) {
 }
 
 // Returns the node before pHead (the list's last node), or NULL when the list is empty.
-// Unreferenced out-of-line copy at 005641f0; the queue readers expand it.
+// Out-of-line copy at 005641f0; the queue readers expand it.
 D2_INLINE D2LinkNodeStrc * __fastcall LinkListGetLast(D2LinkNodeStrc * pHead) {
     D2LinkNodeStrc* pLast = pHead->pPrev;
-    return pLast != pHead ? pLast : nullptr;
+    if (pLast != pHead) {
+      return pLast;
+    }
+
+    return nullptr;
 }
 
 // Returns the node after pHead (the list's first node), or NULL when the list is empty.
@@ -295,24 +299,6 @@ void __stdcall MoveTasksToSlotAndLinkSlot(D2TaskQueueSlotStrc * pSlot) {
     gsTaskQueueListHead.pPrev = pSlotLink;
 }
 
-// codegen-chosen: the empty-game expiry test, forced inline as the original expands it into the tick
-static D2_FORCEINLINE BOOL TASK_IsEmptyGameExpired(::SGAMEDATA * pGame) {
-    BOOL bExpired = FALSE;
-    const DWORD dwTick = GetTickCount();
-    if (!pGame->nClientsCount) {
-      if (!pGame->dwLastUpdateTick) {
-        pGame->dwLastUpdateTick = dwTick;
-      }
-      if (dwTick - pGame->dwLastUpdateTick > 300000 || pGame->dwGameFrame > 0x5dc && pGame->dwGameFrame < 0x1d4c) {
-        bExpired = TRUE;
-      }
-    } else {
-      pGame->dwLastUpdateTick = 0;
-    }
-
-    return bExpired;
-}
-
 // Scheduled-task callback that drives one game's server tick. Looks up+locks the game by token (pTaskNode->dwUserData), runs ServerGameLoop and FlushAllClientPackets, then either reschedules itself in the per-bucket task queue (nParam&0x1f) for the next tick, or — if the game is empty/expired (idle >300s or frame in the shutdown window) — disconnects all clients (0xB0 ConnectionTerminated + cleanup), destroys the game by token, and unlinks/frees its task node. Uses the task-queue critical sections; halts via Fog ErrorManager on queue-invariant violations.
 // @sourcefile .\GAME\Task.cpp
 void __stdcall GameTickCallback(uint32_t nParam, D2TaskNodeStrc * pTaskNode) {
@@ -346,23 +332,38 @@ io_timeout:
         Server::ServerCmd::SendSingleBytePacket(pClient->nClientNo);
         Clients::CleanUpClient(pGame, pClient->nClientNo, 0);
       }
-    } else if (!TASK_IsEmptyGameExpired(pGame)) {
-      Server::Unlock(pGame);
-      /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(aTaskQueueCriticalSections + (nParam & 0x1f));
-      pSlot = gaTaskQueueHeadArray[nParam & 0x1f];
-      if (!pSlot) {
-        /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(aTaskQueueCriticalSections + (nParam & 0x1f));
+    } else {
+      BOOL bExpired = FALSE;
+      const DWORD dwTick = GetTickCount();
+      if (!pGame->nClientsCount) {
+        if (!pGame->dwLastUpdateTick) {
+          pGame->dwLastUpdateTick = dwTick;
+        }
+        if (dwTick - pGame->dwLastUpdateTick > 300000 || pGame->dwGameFrame > 0x5dc && pGame->dwGameFrame < 0x1d4c) {
+          bExpired = TRUE;
+        }
+      } else {
+        pGame->dwLastUpdateTick = 0;
+      }
+
+      if (!bExpired) {
+        Server::Unlock(pGame);
+        /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(aTaskQueueCriticalSections + (nParam & 0x1f));
+        pSlot = gaTaskQueueHeadArray[nParam & 0x1f];
+        if (!pSlot) {
+          /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(aTaskQueueCriticalSections + (nParam & 0x1f));
+          return;
+        }
+
+        sInsertTaskAtTimestamp(pSlot, pTaskNode, 0x28);
+        if (!(pSlot->nSlotIndex < 0x20)) {
+          Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x97);
+          exit(-1);
+        }
+
+        /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(aTaskQueueCriticalSections + pSlot->nSlotIndex);
         return;
       }
-
-      sInsertTaskAtTimestamp(pSlot, pTaskNode, 0x28);
-      if (!(pSlot->nSlotIndex < 0x20)) {
-        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x97);
-        exit(-1);
-      }
-
-      /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(aTaskQueueCriticalSections + pSlot->nSlotIndex);
-      return;
     }
 
     Server::Unlock(pGame);
@@ -552,10 +553,8 @@ int32_t __fastcall DequeueReadyTask(uint32_t nSlotToken, D2TaskNodeStrc * * ppTa
       return nResult;
     }
 
-    // codegen-chosen: the list head held in a local
-    PD2TaskNodeLink const pListHead = &pQueueSlot->sTaskList;
-    PD2TaskNodeLink pReadyTask = pListHead->pPrev;
-    if (pReadyTask != pListHead && pReadyTask) {
+    PD2TaskNodeLink pReadyTask = LinkListGetLast(&pQueueSlot->sTaskList);
+    if (pReadyTask) {
       D2TaskNodeStrc* pTask = (D2TaskNodeStrc*)((char*)pReadyTask - offsetof(D2TaskNodeStrc, sLink));
       uint32_t nNow = GetTimestamp();
       nResult = pTask->dwTimestamp - nNow;
@@ -577,10 +576,8 @@ int __fastcall GetTimeUntilNextTask(uint32_t nQueueSlot) {
       return nTimeDelta;
     }
 
-    // codegen-chosen: the list head held in a local
-    PD2TaskNodeLink const pListHead = &pTaskSlot->sTaskList;
-    PD2TaskNodeLink pFirstTask = pListHead->pPrev;
-    if (pFirstTask != pListHead && pFirstTask) {
+    PD2TaskNodeLink pFirstTask = LinkListGetLast(&pTaskSlot->sTaskList);
+    if (pFirstTask) {
       uint32_t nNow = GetTimestamp();
       nTimeDelta = ((D2TaskNodeStrc*)((char*)pFirstTask - offsetof(D2TaskNodeStrc, sLink)))->dwTimestamp - nNow;
     }
@@ -632,10 +629,6 @@ void StaticFiniTaskQueueCriticalSections() {
 }
 #endif
 
-static void * keep_005641f0 = (0 ? (LinkListGetLast(*(D2LinkNodeStrc * *)0), (void *)0) : (void *)0);
-static void * keep_00564200 = (0 ? (LinkListGetFirst(*(D2LinkNodeStrc * *)0), (void *)0) : (void *)0);
-static void * keep_00564390 = (0 ? (EnterQueueCriticalSection(*(uint32_t *)0), (void *)0) : (void *)0);
-static void * keep_005643c0 = (0 ? (LeaveQueueCriticalSection(*(D2TaskQueueSlotStrc * *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Game::GAME::Task
 

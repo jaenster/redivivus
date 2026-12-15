@@ -19,31 +19,6 @@
 
 namespace D2CMP {
 
-// 1.14d mac: 00134c52
-void __fastcall SpriteCacheLRUFreeEntryCallback(D2LRUCacheNodeStrc * pEntry) {
-    D2TileLibraryEntryStrc* pCacheData = (D2TileLibraryEntryStrc*)pEntry->pUserData;
-    if (gpfnSpriteCacheFreeEntry) {
-      BOOL bBadPtr;
-      bBadPtr = IsBadCodePtr((FARPROC)gpfnSpriteCacheFreeEntry);
-      if (bBadPtr) {
-        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb4);
-        exit(-1);
-      }
-
-      (*gpfnSpriteCacheFreeEntry)(pCacheData);
-    }
-
-    pCacheData->pSubTiles = 0;
-    pCacheData->pLruNode = 0;
-}
-
-// 1.14d mac: 00132439
-void __fastcall SpriteCacheLRURemoveCacheEntryCallback(D2LRUCacheNodeStrc * pEntry) {
-    D2CelDataHashEntryStrc* pEntry_00 = (D2CelDataHashEntryStrc*)pEntry->pUserData;
-    pEntry_00->pData = 0;
-    SRC::CelDataHash::GfxRemoveCacheEntry((D2PoolManagerStrc*)gCelDataCacheLru.pAllocator, &gaCelDataHashTable, pEntry_00);
-}
-
 uint32_t __stdcall CelCmpAllocCelListKey(uint32_t nFormat, uint32_t dwNumDirections, void * * ppRawData, int32_t bRawData) {
     if (D2CMP_BITCOUNT(dwNumDirections) != 1) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1ff);
@@ -125,67 +100,6 @@ double __stdcall MinDouble(double fParam1, double fParam2) {
     }
 
     return fParam2;
-}
-
-int32_t __fastcall CountRunLength(char * pDataStart, char * pDataEnd, int32_t nMaxRunLength, BOOL * pIsAtEndFlag, uint32_t * pIsExactMatchFlag) {
-    int32_t nLine;
-    if (pDataStart >= pDataEnd) {
-      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x19);
-      exit(-1);
-    }
-
-    char cFirst = *pDataStart;
-    nLine = 0;
-    do {
-      if (cFirst != *pDataStart || nLine >= nMaxRunLength) {
-        break;
-      }
-
-      pDataStart++;
-      nLine++;
-    } while (pDataStart < pDataEnd);
-
-    if (pDataStart == pDataEnd) {
-      *pIsAtEndFlag = 1;
-      *pIsExactMatchFlag = 0;
-      return nLine;
-    }
-
-    *pIsAtEndFlag = 0;
-    for (; pDataStart < pDataEnd && cFirst == *pDataStart; pDataStart++) {}
-
-    *pIsExactMatchFlag = (uint32_t)(pDataStart == pDataEnd);
-    return nLine;
-}
-
-int32_t __fastcall SubtileCountRunLengthForByte(char * pCur, char * pEnd, char cSkipByte, int32_t nMaxRunLen, BOOL * pbAtEnd, uint32_t * pbExactMatch) {
-    int32_t nLine;
-    if (pCur >= pEnd) {
-      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6f);
-      exit(-1);
-    }
-
-    nLine = 0;
-    do {
-      if (*pCur == cSkipByte || nLine >= nMaxRunLen) {
-        break;
-      }
-
-      pCur++;
-      nLine++;
-    } while (pCur < pEnd);
-
-    if (pCur == pEnd) {
-      *pbAtEnd = 1;
-      *pbExactMatch = 0;
-      return nLine;
-    }
-
-    *pbAtEnd = 0;
-    for (; pCur < pEnd && *pCur == cSkipByte; pCur++) {}
-
-    *pbExactMatch = (uint32_t)(pCur == pEnd);
-    return nLine;
 }
 
 } // namespace D2CMP

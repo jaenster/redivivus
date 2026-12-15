@@ -141,7 +141,7 @@ BOOL __fastcall SrvStFuncImpInferno(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2
 }
 
 // Ends an inferno channel: drops the pending mode change and lets the AI think again thirteen frames on.
-static D2_FORCEINLINE void EndInfernoChannel(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+static inline void EndInfernoChannel(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     GAME::Event::RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_MODECHANGE, 0);
     GAME::Event::SetEvent(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, pGame->dwGameFrame + 0xd, 0, 0);
 }
@@ -249,7 +249,7 @@ BOOL __fastcall SrvStFuncSuckBlood(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2S
     return 1;
 }
 
-using ::D2Common::Units::GetTypeInline;
+using ::D2Common::Units::GetType;
 using ::D2Common::Skills::TXT_Skills_GetLineInline;
 
 // Server skill handler for Nihlathak's Corpse Explosion (skill 127). Finds the target unit via GetTargetEx, sets UNITFLAG_SKSRVDOFUNC, then checks for an existing combat entry. If the kill flag (bit 0 of entry+4) is set, heals the owner (or Nihlathak himself if no owner) by calc[0]% of the damage dealt, clamped to [1, max-hp]. Then processes the combat queue entry to apply the actual explosion damage. Returns TRUE if the combat entry existed.
@@ -276,7 +276,7 @@ BOOL __fastcall SrvDoFuncSuckBlood(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2S
 
     if (pDamage->wResultFlags & 1) {
       D2UnitStrc* pOwner = nullptr;
-      if (GetTypeInline(pUnit) == UNIT_MONSTER) {
+      if (GetType(pUnit) == UNIT_MONSTER) {
         pOwner = Ai::AiGeneral::GetOwnerUnit(pUnit);
         if (!pOwner) {
           pOwner = pUnit;
@@ -295,7 +295,7 @@ BOOL __fastcall SrvDoFuncSuckBlood(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2S
     return 1;
 }
 
-using ::D2Common::Units::GetTypeInline;
+using ::D2Common::Units::GetType;
 // SrvDoFunc 128: monster-side summon skill. Gets the skill's target unit, calculates a game-frame deadline via calc[0], issues CreateMinion AI command, and optionally applies srvoverlay to the target. Returns FALSE if no valid target or caster is not a monster.
 // 1.14d mac: 002567c6
 BOOL __fastcall SrvDoFuncMonsterCreateMinion(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
@@ -310,7 +310,7 @@ BOOL __fastcall SrvDoFuncMonsterCreateMinion(::SGAMEDATA * pGame, D2UnitStrc * p
       return 0;
     }
 
-    if (GetTypeInline(pUnit) != UNIT_MONSTER) {
+    if (GetType(pUnit) != UNIT_MONSTER) {
       return 0;
     }
 
@@ -559,7 +559,7 @@ static void __stdcall sApplyAuraBuff(D2UnitStrc * pUnit, D2UnitStrc * pTarget, e
     SkillDruid::D2SetAurastatsFromSkills(pUnit, pStatList, pSkillRecord, eSkill, nSkillLvl);
 }
 
-using ::D2Common::Units::GetClassIdInline;
+using ::D2Common::Units::GetClassId;
 
 // Transforms a target monster into a new class derived from the skill's summon monster class (difficulty-scaled). Calls TransformMonsterClass, reattaches AI, fires lifecycle transition, applies STATE_changeclass, attaches a stat list (UNITSTAT_shortparam1 = new class id), and initialises sumumod umod slots on the target.
 static void __stdcall sTransformMonsterClass(D2UnitStrc * pUnit, DWORD dwParam, ::SGAMEDATA * pGame, D2UnitStrc * pUnit2, int32_t nSkillId) {
@@ -569,12 +569,12 @@ static void __stdcall sTransformMonsterClass(D2UnitStrc * pUnit, DWORD dwParam, 
     }
 
     int32_t nNewClassId = SkillsServer::GetSummonMonsterClassId(pUnit, 0, nSkillId, dwParam, (int*)&dwParam, nullptr, nullptr);
-    if (nNewClassId < 0 || GetTypeInline(pUnit2) != UNIT_MONSTER) {
+    if (nNewClassId < 0 || GetType(pUnit2) != UNIT_MONSTER) {
       return;
     }
 
     int32_t nDifficulty;
-    D2Common::DATATBLS::MonsterTbls::GetUpgradeDataByMonStatsId(GetClassIdInline(pUnit2), nullptr, &nDifficulty);
+    D2Common::DATATBLS::MonsterTbls::GetUpgradeDataByMonStatsId(GetClassId(pUnit2), nullptr, &nDifficulty);
     DWORD nUpgradedClassId = D2Common::Monsters::MONSTERS::GetMonsterClassByDifficulty(nNewClassId, nDifficulty);
     Monster::TransformMonsterClass(pGame, pUnit2, nUpgradedClassId, dwParam);
     D2AiGeneralStrc* pMonsterAiGeneral;
@@ -1069,7 +1069,7 @@ BOOL __fastcall SrvDoFuncReturnToOwner(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
     return 1;
 }
 
-static void __stdcall RemoveBloodManaStatList(D2UnitStrc * pUnit) {
+static inline void __stdcall RemoveBloodManaStatList(D2UnitStrc * pUnit) {
     D2StatListExStrc* pStatListEx = D2Common::Stats::StatsEx::GetStatsByState(pUnit, STATE_blood_mana);
     if (!pStatListEx) {
       return;
@@ -1097,22 +1097,13 @@ int __fastcall ProcessBloodMana(D2UnitStrc * pUnit, int32_t nHpCost) {
 
       nCurrentHpAfter = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_hitpoints, 0);
       if (nCurrentHpAfter < pSkillRecord->Param[4] * 0x100) {
-        pBloodManaStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, STATE_blood_mana);
-        if (pBloodManaStatList) {
-          D2Common::Stats::StatsEx::RemoveAndRecalc(pUnit, pBloodManaStatList);
-          D2Common::Stats::StatsEx::FreeStatList(&pBloodManaStatList->sStatList);
-        }
+        RemoveBloodManaStatList(pUnit);
       }
 
       return 1;
     }
 
-    pBloodManaStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, STATE_blood_mana);
-    if (pBloodManaStatList) {
-      D2Common::Stats::StatsEx::RemoveAndRecalc(pUnit, pBloodManaStatList);
-      D2Common::Stats::StatsEx::FreeStatList(&pBloodManaStatList->sStatList);
-    }
-
+    RemoveBloodManaStatList(pUnit);
     D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_hitpoints, 0x100, 0);
     return 0;
 }
@@ -1142,9 +1133,9 @@ BOOL __fastcall SrvDoFuncBaalTentacle(::SGAMEDATA * pGame, D2UnitStrc * pUnit, e
     D2Common::Monsters::MONSTERS::GetSpawnParameters(pUnit, (int*)&nMonStatsId, &nOffsetX, &nOffsetY, &eSpawnAnimMode, (uint32_t)pGame->nDifficulty, nullptr);
     D2UnitStrc* pSpawnedMinion;
     pSpawnedMinion = UNIT::SUnit::GetTargetEx(pGame, pUnit);
-    nBaseX = pSpawnedMinion ? D2Common::Units::GetXPosFromDynamicPathUnitInline(pSpawnedMinion) : D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
+    nBaseX = pSpawnedMinion ? D2Common::Units::GetXPosFromDynamicPathUnit(pSpawnedMinion) : D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
     int nSpawnY;
-    nSpawnY = pSpawnedMinion ? D2Common::Units::GetYPosFromDynamicPathUnitInline(pSpawnedMinion) : D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
+    nSpawnY = pSpawnedMinion ? D2Common::Units::GetYPosFromDynamicPathUnit(pSpawnedMinion) : D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
     if (nSpawnCount <= 0) {
       return 1;
     }
@@ -1186,9 +1177,9 @@ BOOL __fastcall BaalWaveFunc(::SGAMEDATA * pGame, D2UnitStrc * pAttacker, D2Unit
 using ::D2Common::Skills::TXT_Skills_GetLineInline;
 
 
-using ::D2Common::Units::GetXPosFromDynamicPathUnitInline;
+using ::D2Common::Units::GetXPosFromDynamicPathUnit;
 
-using ::D2Common::Units::GetYPosFromDynamicPathUnitInline;
+using ::D2Common::Units::GetYPosFromDynamicPathUnit;
 
 static inline int GetLinearParam56Inline(eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillsTxt* pSkillsTxt = TXT_Skills_GetLineInline(eSkill);
@@ -1209,8 +1200,8 @@ BOOL __fastcall SrvDoFuncBaalCorpseExplosionWave(::SGAMEDATA * pGame, D2UnitStrc
     D2BaalWaveParamStrc sBaalWaveParam;
     memset(&sBaalWaveParam, 0, sizeof(sBaalWaveParam));
     sBaalWaveParam.nUnitFindFlags = 0x3002;
-    sBaalWaveParam.nX = GetXPosFromDynamicPathUnitInline(pUnit);
-    sBaalWaveParam.nY = GetYPosFromDynamicPathUnitInline(pUnit);
+    sBaalWaveParam.nX = GetXPosFromDynamicPathUnit(pUnit);
+    sBaalWaveParam.nY = GetYPosFromDynamicPathUnit(pUnit);
     sBaalWaveParam.pAttacker = pUnit;
     sBaalWaveParam.eSkillId = SKILL_BaalCorpseExplode;
     sBaalWaveParam.nSkillLevel = nSkillLvl;
@@ -1276,9 +1267,6 @@ D2UnitStrc * __fastcall FindNearbyCorpse(::SGAMEDATA * pGame, D2UnitStrc * pUnit
     return nullptr;
 }
 
-static void * keep_005d1320 = (0 ? (EndInfernoChannel(*(::SGAMEDATA * *)0, *(D2UnitStrc * *)0), (void *)0) : (void *)0);
-static void * keep_005d2b40 = (0 ? (RemoveBloodManaStatList(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
 
-static void * keep_005d1080 = (0 ? (GetThornsPercent(*(D2UnitStrc * *)0, *(D2UnitStrc * *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Game::SKILLS::SkillEMonst

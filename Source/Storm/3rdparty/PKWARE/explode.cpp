@@ -274,6 +274,10 @@ static uint8_t gaCRT_PKWareLitLenBitsTableC[256] = {
     0xd
 }; D2_STATIC_GUARD(gaCRT_PKWareLitLenBitsTableC, "gaCRT_PKWareLitLenBitsTableC");
 
+// The library's copyright notice. No code reads it. The text differs from
+// the implode notice (0074be60) by the period after "Reserved".
+static char s_PKWARE_Data_Compression_Library_f_0074b9e8[] = "PKWARE Data Compression Library for Win32\015\012Copyright 1989-1995 PKWARE Inc.  All Rights Reserved.\015\012Patent No. 5,051,745\015\012PKWARE Data Compression Library Reg. U.S. Pat. and Tm. Off.\015\012Version 1.11"; D2_STATIC_GUARD(s_PKWARE_Data_Compression_Library_f_0074b9e8, "s_PKWARE_Data_Compression_Library_f_0074b9e8");
+
 namespace Storm::_3rdparty::PKWARE::explode {
 
 // PKWARE Data Compression Library explode(): callback-driven decompressor.

@@ -11,129 +11,105 @@
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
-
 #ifndef RECON_FPTD_fpListBoxItemActivated
 #define RECON_FPTD_fpListBoxItemActivated
 typedef void (*fpListBoxItemActivated)();
 #endif
 
-namespace D2Client { namespace UI { namespace ListBox { namespace ListBoxWrapper {
-
-void __fastcall Destructor(::ListBoxWrapper * pThis, int) {
-    struct EhState0 {
-      ::ListBoxWrapper* pThis;
-      __forceinline EhState0(::ListBoxWrapper* pThis_) {
-        this->pThis = pThis_;
-        pThis->pVtable = (ListBoxWrapperVtable*)(void*)ListBoxWrapper::vftable;
-      }
-      // UIWidget's destructor is expanded here (the vtable store, no call), unlike in the other widgets' TUs.
-      __forceinline ~EhState0() {
-        pThis->pVtable = (ListBoxWrapperVtable*)(void*)UI::vftable;
-      }
-    };
-    EhState0 eh0(pThis);
-    ::ListBoxImplementation* this_00 = pThis->pImplementation;
-    if (this_00) {
-      vc8_thiscall(this_00->pVtable->ScalarDeletingDestructor)(this_00, 1);
+ListBoxWrapper::~ListBoxWrapper() {
+    if (pImplementation) {
+      delete pImplementation;
     }
-}
-
-// 1.14d mac: 000c1b52 D2Client::UI::ListBox::ListBoxWrapper::ScalarDeletingDestructor
-::ListBoxWrapper * __fastcall ScalarDeletingDestructor(::ListBoxWrapper * pThis, int, uint32_t nFlags) {
-    vc8_thiscall(ListBoxWrapper::Destructor)(pThis);
-    if (nFlags & 1 && pThis) {
-      Storm::Source::SMem::SMemFree(pThis, "delete", -1, 0);
-    }
-
-    return pThis;
 }
 
 // 1.14d mac: 000c1c42 D2Client::UI::ListBox::ListBoxWrapper::OnDownArrow
-int __fastcall OnDownArrow(::ListBoxWrapper * pThis, int, D2UIMouseMsgStrc * pMsg) {
-    int nResult = vc8_thiscall(pThis->pImplementation->pVtable->OnDownArrow)(pThis->pImplementation, pMsg);
+int ListBoxWrapper::OnDownArrow(D2UIMouseMsgStrc * pMsg) {
+    int nResult = this->pImplementation->OnDownArrow(pMsg);
     return nResult;
 }
 
 // 1.14d mac: 000c1c62 D2Client::UI::ListBox::ListBoxWrapper::OnUpArrow
-int __fastcall OnUpArrow(::ListBoxWrapper * pThis, int, D2UIMouseMsgStrc * pMsg) {
-    int nResult = vc8_thiscall(pThis->pImplementation->pVtable->OnUpArrow)(pThis->pImplementation, pMsg);
+int ListBoxWrapper::OnUpArrow(D2UIMouseMsgStrc * pMsg) {
+    int nResult = this->pImplementation->OnUpArrow(pMsg);
     return nResult;
 }
 
 // 1.14d mac: 000c1c82 D2Client::UI::ListBox::ListBoxWrapper::OnRightArrow
-int __fastcall OnRightArrow(::ListBoxWrapper * pThis, int, D2UIMouseMsgStrc * pMsg) {
-    int nResult = vc8_thiscall(pThis->pImplementation->pVtable->OnRightArrow)(pThis->pImplementation, pMsg);
+int ListBoxWrapper::OnRightArrow(D2UIMouseMsgStrc * pMsg) {
+    int nResult = this->pImplementation->OnRightArrow(pMsg);
     return nResult;
 }
 
 // 1.14d mac: 000c1ca2 D2Client::UI::ListBox::ListBoxWrapper::OnLeftArrow
-int __fastcall OnLeftArrow(::ListBoxWrapper * pThis, int, D2UIMouseMsgStrc * pMsg) {
-    int nResult = vc8_thiscall(pThis->pImplementation->pVtable->OnLeftArrow)(pThis->pImplementation, pMsg);
+int ListBoxWrapper::OnLeftArrow(D2UIMouseMsgStrc * pMsg) {
+    int nResult = this->pImplementation->OnLeftArrow(pMsg);
     return nResult;
 }
 
 // 1.14d mac: 000c1cc2 D2Client::UI::ListBox::ListBoxWrapper::OnMouseDown
-int __fastcall OnMouseDown(::ListBoxWrapper * pThis, int, D2UIMouseMsgStrc * pMsg) {
-    int nResult = vc8_thiscall(pThis->pImplementation->pVtable->OnMouseDown)(pThis->pImplementation, pMsg);
+int ListBoxWrapper::OnMouseDown(D2UIMouseMsgStrc * pMsg) {
+    int nResult = this->pImplementation->OnMouseDown(pMsg);
     return nResult;
 }
 
 // 1.14d mac: 000c1ce2 D2Client::UI::ListBox::ListBoxWrapper::OnMouseUp
-int __fastcall OnMouseUp(::ListBoxWrapper * pThis, int, D2UIMouseMsgStrc * pMsg) {
-    int nResult = vc8_thiscall(pThis->pImplementation->pVtable->OnMouseUp)(pThis->pImplementation, pMsg);
+int ListBoxWrapper::OnMouseUp(D2UIMouseMsgStrc * pMsg) {
+    int nResult = this->pImplementation->OnMouseUp(pMsg);
     return nResult;
 }
 
 // 1.14d mac: 000c1d02 D2Client::UI::ListBox::ListBoxWrapper::OnMouseMove
-int __fastcall OnMouseMove(::ListBoxWrapper * pThis, int, D2UIMouseMsgStrc * pMsg) {
-    int nResult = vc8_thiscall(pThis->pImplementation->pVtable->OnMouseMove)(pThis->pImplementation, pMsg);
+int ListBoxWrapper::OnMouseMove(D2UIMouseMsgStrc * pMsg) {
+    int nResult = this->pImplementation->OnMouseMove(pMsg);
     return nResult;
 }
 
 // 1.14d mac: 000c1d22 D2Client::UI::ListBox::ListBoxWrapper::OnChar
-int __fastcall OnChar(::ListBoxWrapper * pThis, int, D2UIMouseMsgStrc * pMsg) {
-    int nResult = vc8_thiscall(pThis->pImplementation->pVtable->OnChar)(pThis->pImplementation, pMsg);
+int ListBoxWrapper::OnChar(D2UIMouseMsgStrc * pMsg) {
+    int nResult = this->pImplementation->OnChar(pMsg);
     return nResult;
 }
 
 // 1.14d mac: 000c1d42 D2Client::UI::ListBox::ListBoxWrapper::GetValue
-int __fastcall GetValue(::ListBoxWrapper * pThis, int) {
-    int nValue = vc8_thiscall(pThis->pImplementation->pVtable->GetValue)(pThis->pImplementation);
+int ListBoxWrapper::GetValue() {
+    int nValue = this->pImplementation->GetValue();
     return nValue;
 }
 
 // 1.14d mac: 000c1d5c D2Client::UI::ListBox::ListBoxWrapper::Draw
-void __fastcall Draw(::ListBoxWrapper * pThis, int) {
-    vc8_thiscall(pThis->pImplementation->pVtable->Draw)(pThis->pImplementation);
+void ListBoxWrapper::Draw() {
+    this->pImplementation->Draw();
 }
 
 // 1.14d mac: 000c1d76 D2Client::UI::ListBox::ListBoxWrapper::AddItem
-void __fastcall AddItem(::ListBoxWrapper * pThis, int, uint16_t * wszLine0, uint16_t * wszLine1, uint16_t * wszLine2, uint16_t * wszLine3, uint16_t * wszLine4, uint16_t * wszLine5, uint32_t dwItemData, int nColor, BOOL bUseDefaultColor, int nFont) {
-    vc8_thiscall(pThis->pImplementation->pVtable->AddItem)(pThis->pImplementation, wszLine0, wszLine1, wszLine2, wszLine3, wszLine4, wszLine5, dwItemData, nColor, bUseDefaultColor, nFont);
+void ListBoxWrapper::AddItem(uint16_t * wszLine0, uint16_t * wszLine1, uint16_t * wszLine2, uint16_t * wszLine3, uint16_t * wszLine4, uint16_t * wszLine5, uint32_t dwItemData, int nColor, BOOL bUseDefaultColor, int nFont) {
+    this->pImplementation->AddItem(wszLine0, wszLine1, wszLine2, wszLine3, wszLine4, wszLine5, dwItemData, nColor, bUseDefaultColor, nFont);
 }
 
 // 1.14d mac: 000c1dd6
-uint32_t __fastcall GetItemUserData(::ListBoxWrapper * pThis, int, int nIndex) {
-    uint32_t dwUserData = vc8_thiscall(ListBoxImplementation::GetItemUserData)(pThis->pImplementation, nIndex);
+uint32_t ListBoxWrapper::GetItemUserData(int nIndex) {
+    uint32_t dwUserData = this->pImplementation->GetItemUserData(nIndex);
     return dwUserData;
 }
 
 // 1.14d mac: 000c1df6 D2Client::UI::ListBox::ListBoxWrapper::GetItemCount
-int __fastcall GetItemCount(::ListBoxWrapper * pThis, int) {
-    int nItemCount = vc8_thiscall(pThis->pImplementation->pVtable->GetItemCount)(pThis->pImplementation);
+int ListBoxWrapper::GetItemCount() {
+    int nItemCount = this->pImplementation->GetItemCount();
     return nItemCount;
 }
 
 // 1.14d mac: 000c1e10 D2Client::UI::ListBox::ListBoxWrapper::Clear
-void __fastcall Clear(::ListBoxWrapper * pThis, int) {
-    vc8_thiscall(pThis->pImplementation->pVtable->Clear)(pThis->pImplementation);
+void ListBoxWrapper::Clear() {
+    this->pImplementation->Clear();
 }
 
 // 1.14d mac: 000c1e2a D2Client::UI::ListBox::ListBoxWrapper::OnMouseWheel
-int __fastcall OnMouseWheel(::ListBoxWrapper * pThis, int, D2UIMouseMsgStrc * pMsg) {
-    int nResult = vc8_thiscall(pThis->pImplementation->pVtable->OnMouseWheel)(pThis->pImplementation, pMsg);
+int ListBoxWrapper::OnMouseWheel(D2UIMouseMsgStrc * pMsg) {
+    int nResult = this->pImplementation->OnMouseWheel(pMsg);
     return nResult;
 }
+
+namespace D2Client { namespace UI { namespace ListBox { namespace ListBoxWrapper {
 
 // Zeroes six consecutive 0x200-dword blocks. One loop over all 0xc00 dwords would compile
 // to a single rep stosd; the original has one per block.
@@ -162,10 +138,7 @@ uint32_t * __fastcall Unknown1(uint32_t * pObject) {
 
 }}}} // namespace D2Client::UI::ListBox::ListBoxWrapper
 
-static_assert(sizeof(void*) != 4 || sizeof(ListBoxWrapperClass) == sizeof(::ListBoxWrapper), "ListBoxWrapperClass is ::ListBoxWrapper");
-
 // 1.14d mac: 000c1bae
-ListBoxWrapperClass::ListBoxWrapperClass(int nPosX, int nPosY, int nWidth, int nHeight, int nItemSpacing, int nDefaultColor, int nDefaultFont, void (*pfnOnItemActivated)(), bool bTallRows) {
-    pVtable = (UIWidgetVtable*)(void*)D2Client::UI::ListBox::ListBoxWrapper::vftable;
-    pImplementation = (::ListBoxImplementation*)new ListBoxImplementationClass(nPosX, nPosY, nWidth, nHeight, nItemSpacing, nDefaultColor, nDefaultFont, pfnOnItemActivated, bTallRows);
+ListBoxWrapper::ListBoxWrapper(int nPosX, int nPosY, int nWidth, int nHeight, int nItemSpacing, int nDefaultColor, int nDefaultFont, void (*pfnOnItemActivated)(), bool bTallRows) {
+    pImplementation = new ListBoxImplementation(nPosX, nPosY, nWidth, nHeight, nItemSpacing, nDefaultColor, nDefaultFont, pfnOnItemActivated, bTallRows);
 }

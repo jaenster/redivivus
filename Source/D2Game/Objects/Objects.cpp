@@ -142,9 +142,6 @@
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Headers/D2UnitAccess.h"
 
-// codegen-chosen: an unused declaration sets VC8's symbol phase for PopulateGridObjects's load order
-extern int gnObjectsSymbolPhase0;
-
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
 #ifndef D2_ALLOC_POOL_AT
@@ -1002,7 +999,7 @@ void __fastcall InitFuncDoor2(D2ObjectInitFnArg * pInitArg) {
 
 }
 
-using ::D2Common::Units::GetAnimModeInline;
+using ::D2Common::Units::GetAnimMode;
 // 1.14d mac: 001ed3fe
 void __fastcall InitFuncTownPortal(D2ObjectInitFnArg * pInitArg) {
     eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pInitArg->pRoom);
@@ -1014,7 +1011,7 @@ void __fastcall InitFuncTownPortal(D2ObjectInitFnArg * pInitArg) {
     }
 
     pInitArg->pObject->pUnitData.pUnitDataObject->nShrineId = (uint8_t)eLevelId;
-    if (GetAnimModeInline(pInitArg->pObject) != eD2PlayerAnimMode_ns::Neutral) {
+    if (GetAnimMode(pInitArg->pObject) != eD2PlayerAnimMode_ns::Neutral) {
       return;
     }
 
@@ -1024,7 +1021,7 @@ void __fastcall InitFuncTownPortal(D2ObjectInitFnArg * pInitArg) {
 
 // 1.14d mac: 001edf81
 void __fastcall InitFuncTrappedSoul(D2ObjectInitFnArg * pInitArg) {
-    if (GetAnimModeInline(pInitArg->pObject) != Walk && GetAnimModeInline(pInitArg->pObject) != eD2PlayerAnimMode_ns::Neutral) {
+    if (GetAnimMode(pInitArg->pObject) != Walk && GetAnimMode(pInitArg->pObject) != eD2PlayerAnimMode_ns::Neutral) {
       return;
     }
 
@@ -1555,7 +1552,7 @@ D2UnitStrc * __fastcall PopulateFuncCorpse(::SGAMEDATA * pGame, D2RoomStrc * pRo
     return pUnit;
 }
 
-using ::D2Common::Units::GetAnimModeInline;
+using ::D2Common::Units::GetAnimMode;
 
 // Room-population helper (populate function index 8). Skips the room if a level quest-status check fails or nDensity exceeds 0x80. Advances the room seed and bails if the seed mod 100 exceeds nChancePercent. Otherwise calls PlaceWithCallback to spawn the object (nObjectClassId) in the room using a 2*SizeX+1 by 2*SizeY+1 footprint, sets UNITFLAG_TARGETABLE based on the object's Selectable field, then registers the spawn position via AddPointsToLevelRngPoints2.
 // 1.14d mac: 001ec011
@@ -1597,7 +1594,7 @@ D2UnitStrc * __fastcall PopulateFuncWell(::SGAMEDATA * pGame, D2RoomStrc * pRoom
 
     D2UnitStrc* pSpawnedUnit = PlaceWithCallback(pGameSave, nObjectClassId, nObjSizeX * 2 + 1, nObjSizeY * 2 + 1, pRoom, eLevelId, (pfnObjectPlaceTestCallback)ObjectsRgn::IsPositionClearOfPoints2);
     if (pSpawnedUnit) {
-      if (pObjectsTxt->Selectable[GetAnimModeInline(pSpawnedUnit)]) {
+      if (pObjectsTxt->Selectable[GetAnimMode(pSpawnedUnit)]) {
         pSpawnedUnit->eUnitFlags |= UNITFLAG_TARGETABLE;
       } else {
         pSpawnedUnit->eUnitFlags &= ~UNITFLAG_TARGETABLE;
@@ -2275,7 +2272,7 @@ D2UnitStrc * __fastcall PopulateFuncWaypointShrine(::SGAMEDATA * pGame, D2RoomSt
     while (nRetries > 0) {
       D2UnitStrc* pObject = PlaceAtBiasedPosition(pGame, nObjectClassId, nObjSizeX, nObjSizeY, pRoom, (uint8_t)pObjectsTxt->Orientation, eLevelId, (pfnObjectPlaceTestCallback)ObjectsRgn::IsPositionClearOfPoints1);
       if (pObject) {
-        if (pObjectsTxt->Selectable[D2Common::Units::GetAnimModeInline(pObject)]) {
+        if (pObjectsTxt->Selectable[D2Common::Units::GetAnimMode(pObject)]) {
           pObject->eUnitFlags |= UNITFLAG_TARGETABLE;
         } else {
           pObject->eUnitFlags &= ~UNITFLAG_TARGETABLE;
@@ -2293,7 +2290,7 @@ D2UnitStrc * __fastcall PopulateFuncWaypointShrine(::SGAMEDATA * pGame, D2RoomSt
           ObjectsRgn::IncrementLevelSpawnCount(pGame, eLevelId);
         }
 
-        ObjectsRgn::AddPointsToLevelRngPoints1(pGame, eLevelId, D2Common::Units::GetXPosFromDynamicPathUnitInline(pObject), D2Common::Units::GetYPosFromDynamicPathUnitInline(pObject));
+        ObjectsRgn::AddPointsToLevelRngPoints1(pGame, eLevelId, D2Common::Units::GetXPosFromDynamicPathUnit(pObject), D2Common::Units::GetYPosFromDynamicPathUnit(pObject));
         return pObject;
       }
       --nRetries;

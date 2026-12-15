@@ -112,14 +112,6 @@ void __fastcall Unknown1(int32_t nScreenMode) {
 
 }
 
-// The absolute value of nValue. Unreferenced in 1.14d.
-int __fastcall GetAbsoluteValue(int nValue) {
-    if (nValue < 0) {
-      nValue = -nValue;
-    }
-    return nValue;
-}
-
 // 1.14d mac: 000d2dda
 void __stdcall PfHandlerCallbackCloseActivePanels(D2UIMouseMsgStrc * pMsg) {
     ui::CloseActivePanels(1, 0);

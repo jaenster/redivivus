@@ -51,7 +51,6 @@
 #include "Source/D2CMP/Src/Tilecmp.h"
 #include "Source/D2Client/ClientModeInGame.h"
 #include "Source/D2Client/Engine/Cursor.h"
-#include "Source/D2Client/D2BNetGatewayAccessStr.h"
 #include "Source/D2Client/D2Client.globals.h"
 #include "Source/D2Client/D2SCmdTransactionResultsStrc.h"
 #include "Source/D2Client/D2GfxMemoryStrc.h"
@@ -214,14 +213,6 @@ int CalcPingDelay() {
 }
 
 // Client-side: requests a unit to move toward a clicked subtile (nX,nY low words), with eMoveType selecting an arrival threshold (1=walk:10, 2=run:0, else ping-scaled for the local player, or per-monster-anim for others). Records the click coords on the unit. Suppresses the move if already within the threshold or (for eMoveType 0) the previous target is closer than the click and the endpoints are on-screen. Otherwise finds the destination room (nearby or by subtile) and either: for the local player sends move packet 0x5f with current X/Y; for other players warps and continues the move; else updates the dynamic path collision flags. No return.
-// codegen-chosen: the animation mode read through a forced-inline null-tested accessor, as the original expands it
-static D2_FORCEINLINE int32_t PATH_GetAnimModeForced(D2UnitStrc * pUnit) {
-    if (pUnit) {
-      return (int32_t)UnitGetMode(pUnit);
-    }
-    return 0;
-}
-
 // codegen-chosen: written top to bottom in the original's order; the threshold takes its base per mode and the ping once
 void __fastcall MoveUnitToPoint(D2UnitStrc * pUnit, uint16_t nX, uint16_t nY, uint32_t eMoveType, int32_t nPrevTargetX, int32_t nPrevTargetY) {
     if (!nX || !nY) {
@@ -247,7 +238,7 @@ void __fastcall MoveUnitToPoint(D2UnitStrc * pUnit, uint16_t nX, uint16_t nY, ui
         break;
       default:
         if (pUnit == Player::GetPlayerUnitUI()) {
-          switch (PATH_GetAnimModeForced(pUnit)) {
+          switch (D2Common::Units::GetAnimMode(pUnit)) {
             case eD2PlayerAnimMode_ns::Neutral:
               nArriveThreshold = 3;
               break;
@@ -262,7 +253,7 @@ void __fastcall MoveUnitToPoint(D2UnitStrc * pUnit, uint16_t nX, uint16_t nY, ui
         } else {
           nArriveThreshold = 0xf;
           if (UnitGetType(pUnit) == UNIT_MONSTER) {
-            switch (PATH_GetAnimModeForced(pUnit)) {
+            switch (D2Common::Units::GetAnimMode(pUnit)) {
               case eD2PlayerAnimMode_ns::Run:
               case eD2PlayerAnimMode_ns::GetHit:
               case TownNeutral:
@@ -282,18 +273,20 @@ void __fastcall MoveUnitToPoint(D2UnitStrc * pUnit, uint16_t nX, uint16_t nY, ui
         break;
     }
 
-    int32_t nDeltaX = nX - nCurX;
+    int32_t nTargetX = nX;
+    int32_t nDeltaX = nTargetX - nCurX;
     if ((nDeltaX < 0 ? -nDeltaX : nDeltaX) > nArriveThreshold) {
       bMove = 1;
     }
-    int32_t nDeltaY = nY - nCurY;
+    int32_t nTargetY = nY;
+    int32_t nDeltaY = nTargetY - nCurY;
     if ((nDeltaY < 0 ? -nDeltaY : nDeltaY) > nArriveThreshold) {
       bMove = 1;
     }
 
     if (bMove) {
       if (!eMoveType && nPrevTargetX > 0) {
-        const int32_t nDistToClick = D2Common::PATH::DynamicPath::GetDistanceSquaredXY(nCurX, nCurY, nX, nY);
+        const int32_t nDistToClick = D2Common::PATH::DynamicPath::GetDistanceSquaredXY(nCurX, nCurY, nTargetX, nTargetY);
         if (nDistToClick < 100 && D2Common::PATH::DynamicPath::GetDistanceSquaredXY(nCurX, nCurY, nPrevTargetX, nPrevTargetY) < nDistToClick) {
           bMove = 0;
         }
@@ -303,10 +296,10 @@ void __fastcall MoveUnitToPoint(D2UnitStrc * pUnit, uint16_t nX, uint16_t nY, ui
     if (!bMove) {
       const int32_t nUnitScreenX = D2Common::Units::GetScreenX(pUnit);
       const int32_t nUnitScreenY = D2Common::Units::GetScreenY(pUnit);
-      int32_t nScreenX = nX;
-      int32_t nScreenY = nY;
+      int32_t nScreenX = nTargetX;
+      int32_t nScreenY = nTargetY;
       D2Common::Drlg::Transform::CoordsMapToScreen(&nScreenX, &nScreenY);
-      if (nX != nCurX && nY != nCurY && !Engine::GfxUtil::IsUnitSpriteOnScreen(pUnit, nUnitScreenX, nUnitScreenY) && !Engine::GfxUtil::IsUnitSpriteOnScreen(pUnit, nScreenX, nScreenY)) {
+      if (nTargetX != nCurX && nTargetY != nCurY && !Engine::GfxUtil::IsUnitSpriteOnScreen(pUnit, nUnitScreenX, nUnitScreenY) && !Engine::GfxUtil::IsUnitSpriteOnScreen(pUnit, nScreenX, nScreenY)) {
         bMove = 1;
       }
       if (!bMove) {
@@ -314,9 +307,9 @@ void __fastcall MoveUnitToPoint(D2UnitStrc * pUnit, uint16_t nX, uint16_t nY, ui
       }
     }
 
-    D2RoomStrc* pNewRoom = D2Common::Collision::DungeonFindRoomGame(pRoom, nX, nY);
+    D2RoomStrc* pNewRoom = D2Common::Collision::DungeonFindRoomGame(pRoom, nTargetX, nTargetY);
     if (!pNewRoom) {
-      pNewRoom = D2Common::DUNGEON::Dungeon::FindRoomBySubtileCoordinates(GAME::Game::sgpDrlgAct, nX, nY);
+      pNewRoom = D2Common::DUNGEON::Dungeon::FindRoomBySubtileCoordinates(GAME::Game::sgpDrlgAct, nTargetX, nTargetY);
       if (!pNewRoom) {
         return;
       }
@@ -328,10 +321,9 @@ void __fastcall MoveUnitToPoint(D2UnitStrc * pUnit, uint16_t nX, uint16_t nY, ui
     }
 
     if (UnitGetType(pUnit) == UNIT_PLAYER) {
-      // codegen-chosen: the coordinates go out as full words through a cast of the callee; it reads only the low half
-      ((void (__fastcall *)(D2UnitStrc *, D2RoomStrc *, int32_t, int32_t))&Player::WarpPlayerAndContinueMove)(pUnit, pNewRoom, nX, nY);
+      Player::WarpPlayerAndContinueMove(pUnit, pNewRoom, nTargetX, nTargetY);
     } else {
-      ((BOOL (__stdcall *)(D2DynamicPathStrc *, D2UnitStrc *, D2RoomStrc *, int32_t, int32_t))&D2Common::PATH::Path::MoveUnitToRoomPosition)(pUnit->pPath.pDynamicPath, pUnit, pNewRoom, nX, nY);
+      D2Common::PATH::Path::MoveUnitToRoomPosition(pUnit->pPath.pDynamicPath, pUnit, pNewRoom, nTargetX, nTargetY);
     }
 }
 
@@ -366,37 +358,13 @@ uint32_t __fastcall StepAndCreateTrailEffects(D2UnitStrc * pUnit) {
     return (uint32_t)!bPathAdvanced;
 }
 
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_23(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlags >> 23 & 1;
-}
-
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_5(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlagsEx >> 5 & 1;
-}
-
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_21(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlags >> 21 & 1;
-}
-
 // Per-frame client-side unit update dispatcher. Skips units with a pending-removal flag and sends packet 0x4B if flagged. For valid units: removes timed-out stat lists, updates particle position and overlay animations, then dispatches to the per-type frame handler (player mode, monster nameplate, object, missile, or item animation). After dispatch, resolves the unit via client/server hash table and flushes its incoming packet buffer.
 // 1.14d mac: 00127b18
 void __fastcall UpdateUnitFrame(D2UnitStrc * pDynamicPath) {
     eD2UnitType eUnitType;
     int32_t nUnitGUID;
     D2UnitStrc* pPlayerUnit_lcl = Player::GetPlayerUnitUI();
-    if (pPlayerUnit_lcl == pDynamicPath || !pDynamicPath || !FlagBit_D2UnitStrc_eUnitFlags_23(pDynamicPath)) {
+    if (pPlayerUnit_lcl == pDynamicPath || !pDynamicPath || !D2Common::Units::CheckFlags(pDynamicPath, 0x800000)) {
       uint32_t bIsServerSide;
       D2Common::Stats::StatsEx::RemoveStatListAfterTimeout(pDynamicPath, 0);
       Engine::Particle::UpdatePosition(pDynamicPath);
@@ -437,12 +405,12 @@ void __fastcall UpdateUnitFrame(D2UnitStrc * pDynamicPath) {
         GAME::SCmd::ProcessIncomingPacketBuffer(pPlayerUnit_lcl);
       }
     } else {
-      if (FlagBit_D2UnitStrc_eUnitFlagsEx_5(pDynamicPath)) {
+      if (D2Common::Units::CheckFlagWithMask(pDynamicPath, 0x20)) {
         GAME::Msg::D2GSSendIntInt(0x4b, !pDynamicPath ? UNIT_COUNT : UnitGetType(pDynamicPath), !pDynamicPath ? -1 : UnitGetId(pDynamicPath));
         pDynamicPath->eUnitFlags &= -8388609;
         pDynamicPath->eUnitFlagsEx &= -33;
       }
-      if (FlagBit_D2UnitStrc_eUnitFlags_21(pDynamicPath)) {
+      if (D2Common::Units::CheckFlags(pDynamicPath, UNITFLAG_ISASYNC)) {
         CUnit::RemoveFromClientHashTable(UnitGetId(pDynamicPath), UnitGetType(pDynamicPath));
         return;
       }

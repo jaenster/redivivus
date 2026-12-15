@@ -175,7 +175,6 @@ void __fastcall ObjmodeOnWaypointFinish(::SGAMEDATA * pGameStrc, struct D2UnitSt
 // Completes the two-phase town-portal link: given the GUID of a blue portal stub and the destination level, locates the stub object (classId 0x3b), verifies it is unlinked and has an owner unit, then stores the destination level in the portal's component data, sets the linked flag, frees the owner stub unit, and calls LinkPortal to establish the bidirectional connection. Halts with an internal error if preconditions fail.
 // Registers: pGame in ECX; pOwner in EDX is forwarded to LinkPortal.
 void __fastcall ObjmodeFinalizePortalLink(::SGAMEDATA * pGame, struct D2UnitStrc * pOwner, DWORD dwBluePortalGUID, eD2LevelId eLevel);
-void __stdcall ObjmodeFinalizePortalLinkHaltTail(int nLine);
 void __fastcall HandleUnitRevival(::SGAMEDATA * pGame, struct D2UnitStrc * pOwner, struct D2UnitStrc * pUnit, bool * pbRevived);
 BOOL __fastcall OperateFuncActivateHealingWell(struct D2ObjectOperateFnArg * pOperation);
 // Spawns a single item drop near a unit. Converts a 4-char item code to a class ID, finds the best nearby open spawn tile via FindBestSpotToSpawnItem, and calls CreateItemInstance with the given quality and a level derived from the source unit. No-ops silently if the item code is invalid or no spawn tile is found.

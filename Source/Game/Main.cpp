@@ -695,7 +695,7 @@ void * OperatorNewShim(uint32_t nSize) {
 
 #if !D2_MAC_CARBON
 // Builds the path of D2.ini beside the executable. Expanded inline by GetValueFromD2Ini;
-// 1.14d also keeps an unreferenced out-of-line copy (keep_ below).
+// 1.14d also keeps the unreferenced out-of-line copy that VC8 emits for it.
 static inline void GetD2IniPath(char * szIniPath) {
     Fog::Source::SFile::GetExecutableDirectory(szIniPath, MAX_PATH);
     Storm::Source::SSTR::SStrPack(szIniPath, "D2.ini", MAX_PATH);
@@ -736,18 +736,14 @@ void __stdcall GetValueFromD2Ini(D2IniConfigStrc * pD2IniData) {
 }
 #endif
 
-// Lower-cases an ASCII string in place. IniParseCommandLineArg expands it; the copy below is
-// unreferenced in 1.14d.
-static inline void INI_ToLowerInline(char * szString) {
+// Lower-cases an ASCII string in place. IniParseCommandLineArg expands it; 00405550 is the
+// out-of-line copy, unreferenced in 1.14d.
+inline void __fastcall ConvertToLowercase(char * szString) {
     for (int i = 0; szString[i]; i++) {
       if (szString[i] >= 'A' && szString[i] <= 'Z') {
         szString[i] += 'a' - 'A';
       }
     }
-}
-
-void __fastcall ConvertToLowercase(char * szString) {
-    INI_ToLowerInline(szString);
 }
 
 int32_t __stdcall IniFindConfigValueIndex(uint8_t * pbArgName) {
@@ -845,7 +841,7 @@ int __fastcall IniParseCommandLineArg(uint8_t * pbArgName, char * szCmdLine, cha
     strcpy((char*)pbArgName, szArgName);
     int nNameLen = strlen((char*)pbArgName);
     BOOL bSearching = TRUE;
-    INI_ToLowerInline((char*)pbArgName);
+    ConvertToLowercase((char*)pbArgName);
     for (; nNameLen != 0 && bSearching; nNameLen--) {
       pbArgName[nNameLen] = '\0';
       nConfigIdx = IniFindConfigValueIndex(pbArgName);
@@ -861,10 +857,6 @@ int __fastcall IniParseCommandLineArg(uint8_t * pbArgName, char * szCmdLine, cha
     pOutValue[nValueIdx] = '\0';
     sIniStripDelimiters(pOutValue);
     return nConfigIdx;
-}
-
-void __stdcall CloseDiablo() {
-    exit(-1);
 }
 
 void __thiscall ParseCommandLineAndPutIntoD2IniData(char * szText, D2IniConfigStrc * pD2IniData) {
@@ -1647,7 +1639,9 @@ void __stdcall CreateRegedit() {
     }
 }
 
-static uint32_t __stdcall sErrorManagerTryGetProcAddress(HMODULE hModule, FARPROC * ppfnProc, LPCSTR szText) {
+// Stores the named export of hModule in *ppfnProc. LibLoadAdvapi32 expands it
+// four times; 1.14d keeps the unreferenced out-of-line copy as well.
+static inline uint32_t __stdcall sErrorManagerTryGetProcAddress(HMODULE hModule, FARPROC * ppfnProc, LPCSTR szText) {
     FARPROC pfnProc = GetProcAddress(hModule, szText);
     if (!pfnProc) {
       return 0;
@@ -1676,14 +1670,10 @@ BOOL __stdcall LibLoadAdvapi32() {
     BOOL bResult = FALSE;
     HMODULE hModule = LoadLibraryA("advapi32.dll");
     if (hModule) {
-      /* LPCSTR lpProcName for GetProcAddress */ /* HMODULE hModule for GetProcAddress */ pfnAllocateSid = (pfnAllocateAndInitializeSid)GetProcAddress(hModule, "AllocateAndInitializeSid");
-      /* LPCSTR lpProcName for GetProcAddress */ /* HMODULE hModule for GetProcAddress */ /* LPCSTR lpProcName for GetProcAddress */ /* HMODULE hModule for GetProcAddress */ /* LPCSTR lpProcName for GetProcAddress */ /* HMODULE hModule for GetProcAddress */ if (pfnAllocateSid) {
-        pInitializeAcl = (pfnInitializeAcl)GetProcAddress(hModule, "InitializeAcl");
-        if (pInitializeAcl) {
-          pAddAccessDeniedAce = (pfnAddAccessDeniedAce)GetProcAddress(hModule, "AddAccessDeniedAce");
-          if (pAddAccessDeniedAce) {
-            pSetSecurityInfo = (pfnSetSecurityInfo)GetProcAddress(hModule, "SetSecurityInfo");
-            if (pSetSecurityInfo) {
+      if (sErrorManagerTryGetProcAddress(hModule, (FARPROC *)&pfnAllocateSid, "AllocateAndInitializeSid")) {
+        if (sErrorManagerTryGetProcAddress(hModule, (FARPROC *)&pInitializeAcl, "InitializeAcl")) {
+          if (sErrorManagerTryGetProcAddress(hModule, (FARPROC *)&pAddAccessDeniedAce, "AddAccessDeniedAce")) {
+            if (sErrorManagerTryGetProcAddress(hModule, (FARPROC *)&pSetSecurityInfo, "SetSecurityInfo")) {
               nResult = (*pfnAllocateSid)(&sSidAuthority, 1, 0, 0, 0, 0, 0, 0, 0, 0, &pSid);
               if (nResult) {
                 nResult = (*pInitializeAcl)(aclBuf, 0x200, 2);
@@ -1774,7 +1764,9 @@ void __stdcall ErrorManagerServiceControlHandler(int32_t nServiceControl) {
     }
 }
 
-static BOOL OpenDiablo2Service(SC_HANDLE * phSCManager, SC_HANDLE * phService) {
+// Opens the service manager and the DIABLO2SRV service. StartDiablo2ServerAsService
+// expands it; 1.14d keeps the unreferenced out-of-line copy as well.
+static inline BOOL OpenDiablo2Service(SC_HANDLE * phSCManager, SC_HANDLE * phService) {
     *phService = (SC_HANDLE)0x0;
     *phSCManager = (SC_HANDLE)0x0;
     DWORD dwVersion = GetVersion();
@@ -1863,59 +1855,49 @@ void __stdcall ServiceMainCallback(DWORD dwNumServicesArgs, LPSTR * lpServiceArg
 
 BOOL StartDiablo2ServerAsService() {
     SERVICE_TABLE_ENTRYA aServiceTable[2];
-    if (!(GetVersion() & 0x80000000)) {
-      SC_HANDLE hSCManager = OpenSCManagerA((LPCSTR)0x0, (LPCSTR)0x0, 0xf003f);
-      if (hSCManager) {
-        SC_HANDLE hSCObject = OpenServiceA(hSCManager, gszServiceName, 0xf01ff);
-        if (hSCObject) {
-          CloseServiceHandle(hSCObject);
-        }
+    SC_HANDLE hSCManager;
+    SC_HANDLE hSCObject;
+    if (OpenDiablo2Service(&hSCManager, &hSCObject)) {
+      if (hSCObject) {
+        CloseServiceHandle(hSCObject);
+      }
 
-        CloseServiceHandle(hSCManager);
-        if (hSCObject) {
-          aServiceTable[1].lpServiceName = (LPSTR)0x0;
-          aServiceTable[1].lpServiceProc = (LPSERVICE_MAIN_FUNCTIONA)0x0;
-          aServiceTable[0].lpServiceName = gszServiceName;
-          aServiceTable[0].lpServiceProc = (LPSERVICE_MAIN_FUNCTIONA)ServiceMainCallback;
-          return StartServiceCtrlDispatcherA(aServiceTable) != 0;
-        }
+      CloseServiceHandle(hSCManager);
+      if (hSCObject) {
+        aServiceTable[1].lpServiceName = (LPSTR)0x0;
+        aServiceTable[1].lpServiceProc = (LPSERVICE_MAIN_FUNCTIONA)0x0;
+        aServiceTable[0].lpServiceName = gszServiceName;
+        aServiceTable[0].lpServiceProc = (LPSERVICE_MAIN_FUNCTIONA)ServiceMainCallback;
+        return StartServiceCtrlDispatcherA(aServiceTable) != 0;
       }
     }
 
     return 0;
 }
 
-// WinMain: decide server/service vs client, load advapi, then PreInitApplication.
-int32_t __stdcall WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine, int32_t nShowCmd) {
-    // Static local variables (originally global data)
-    static BOOL WinMain_nShowCmd = 0x0; D2_STATIC_GUARD(WinMain_nShowCmd, "Game::Main::WinMain::WinMain_nShowCmd");
-
-    WinMain_hInstance = hInstance;
-    WinMain_nShowCmd = nShowCmd;
-    BOOL bStartedAsService = StartDiablo2ServerAsService();
-    if (!bStartedAsService) {
-      char* aszArgv[2];
-      aszArgv[0] = "d2server";
-      aszArgv[1] = lpCmdLine;
-      LibLoadAdvapi32();
-      PreInitApplication(2, aszArgv);
-    }
-
-    return 0;
-}
-
-static void * keep_00405430 = (0 ? (GetD2IniPath(*(char * *)0), (void *)0) : (void *)0);
-static void * keep_00406190 = (0 ? (sErrorManagerTryGetProcAddress(*(HMODULE *)0, *(FARPROC * *)0, *(LPCSTR *)0), (void *)0) : (void *)0);
-static void * keep_00406470 = (0 ? (OpenDiablo2Service(*(SC_HANDLE * *)0, *(SC_HANDLE * *)0), (void *)0) : (void *)0);
 #endif
 
 } // namespace Game::Main
 
 #if defined(_WIN32)
-// Process entry point — the linker resolves `WinMain` at root scope,
-// not `Game::Main::WinMain`.
+// The process entry point, which the C runtime's startup calls: decide
+// server/service vs client, load advapi, then PreInitApplication.
 extern "C" int32_t __stdcall WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine, int32_t nShowCmd) {
-    return Game::Main::WinMain(hInstance, hPrevInstance, lpCmdLine, nShowCmd);
+    // Static local variables (originally global data)
+    static BOOL WinMain_nShowCmd = 0x0; D2_STATIC_GUARD(WinMain_nShowCmd, "WinMain::WinMain_nShowCmd");
+
+    Game::Main::WinMain_hInstance = hInstance;
+    WinMain_nShowCmd = nShowCmd;
+    BOOL bStartedAsService = Game::Main::StartDiablo2ServerAsService();
+    if (!bStartedAsService) {
+      char* aszArgv[2];
+      aszArgv[0] = "d2server";
+      aszArgv[1] = lpCmdLine;
+      Game::Main::LibLoadAdvapi32();
+      Game::Main::PreInitApplication(2, aszArgv);
+    }
+
+    return 0;
 }
 #endif
 

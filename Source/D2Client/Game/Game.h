@@ -123,9 +123,9 @@ extern D2ClientGameDataStrc gClientGameData;
 
 // Declared here, where it stood before it moved to crashy: two D2Client units (DrawWaypoint,
 // TextDrawCashDisplay) break VC8 register ties by the declaration count and match only with it.
-namespace Fog::_3rdparty::crashy::NDebugHelp {
+namespace crashy::NDebugHelp {
 uint32_t __stdcall IsLoaded();
-} // namespace Fog::_3rdparty::crashy::NDebugHelp
+} // namespace crashy::NDebugHelp
 
 namespace D2Client::GAME::Game {
 
@@ -235,7 +235,7 @@ uint32_t __stdcall DrawBetaScreen(uint32_t dwUnused);
 void __stdcall CongratzSetOkClicked(struct D2UIMouseMsgStrc * pMsg);
 int32_t __fastcall GetCenteredTextX(uint16_t nStringId, int32_t nCenterX);
 void __stdcall DrawLoadingScreenText();
-// Set gExitCutscenePlayed flag.
+// Record that the exit cutscene has played.
 void __stdcall SetExitCutscenePlayed();
 void __stdcall SetExitVar3ToTrue();
 // Set pending exit cutscene id (quest/cutscene).
@@ -339,7 +339,7 @@ uint8_t __stdcall GetDificulity();
 // Clear in-game UI flags for several UI elements (data_0070f2c4/348/360).
 void __stdcall ClearInGameUIFlags();
 void __stdcall RegisterEventHandlers();
-void __fastcall ExitGame(int32_t nParam);
+void __fastcall ExitGame();
 int32_t __fastcall TimerGetRemaining(int32_t * pTimerStruct);
 uint32_t __fastcall CheckTimerExpired(struct D2ClientTimerStrc * pTimer);
 // Timer helper: checks [start,duration] pair, clears when expired, returns active status.

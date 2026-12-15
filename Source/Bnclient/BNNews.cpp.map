@@ -56,6 +56,48 @@
       ]
     },
     {
+      "name": "BnclientDebugTrace4",
+      "address": "0051d2d0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0051d2d0"
+        }
+      ],
+      "namespace": "Bnclient::Debug",
+      "calledFunctions": [
+        "BnclientDebugTrace4"
+      ],
+      "dh": "62771703",
+      "paramStorage": [
+        [
+          "str",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "BnclientDebugTrace5",
+      "address": "0051d2e0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0051d2e0"
+        }
+      ],
+      "namespace": "Bnclient::Debug",
+      "calledFunctions": [
+        "BnclientDebugTrace5"
+      ],
+      "dh": "3848a875",
+      "paramStorage": [
+        [
+          "str",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
       "name": "NewsRoundToPowerOfTwo",
       "address": "0051d2f0",
       "lines": [
@@ -577,6 +619,72 @@
         "uint32_t"
       ],
       "dh": "6866f8c4"
+    },
+    {
+      "name": "SendNewsInfo",
+      "address": "0051dbf0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0051dbf0"
+        }
+      ],
+      "namespace": "Bnclient::BnSend",
+      "calledFunctions": [
+        "SendNewsInfo",
+        "SMemFree",
+        "NewsLoadCachedNews",
+        "NewsInvokeCallbacks",
+        "Send"
+      ],
+      "usedTypes": [
+        "pfnNewsEntryCallback",
+        "pfnVoidNoArgCallback",
+        "uint32_t"
+      ],
+      "dh": "46a05df5",
+      "paramStorage": [
+        [
+          "pfnMotdCallback",
+          "ECX:4"
+        ],
+        [
+          "pfnNewsCallback",
+          "EDX:4"
+        ]
+      ]
+    },
+    {
+      "name": "StaticInitGpBNetNewsCache",
+      "address": "006caec0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006caec0"
+        }
+      ],
+      "namespace": "Bnclient::BnSend",
+      "calledFunctions": [
+        "StaticInitGpBNetNewsCache",
+        "atexit"
+      ],
+      "dh": "c9ef10fc"
+    },
+    {
+      "name": "StaticFiniGpBNetNewsCache",
+      "address": "006cb450",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006cb450"
+        }
+      ],
+      "namespace": "Bnclient::BnSend",
+      "calledFunctions": [
+        "StaticFiniGpBNetNewsCache",
+        "SMemFree"
+      ],
+      "dh": "9c3a448c"
     }
   ]
 }

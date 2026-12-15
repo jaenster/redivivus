@@ -16,7 +16,7 @@
 
 // Forward declarations
 struct D2CrashReportStrc;
-namespace Fog { namespace _3rdparty { namespace crashy { class Report; }}}
+namespace crashy { class Report; }
 #ifndef _WIN32  // provided by the Win32 SDK / CRT on Windows
 struct _EXCEPTION_POINTERS;
 #endif // _WIN32
@@ -26,7 +26,7 @@ typedef void (__fastcall *CONTAINER_TypeInitialValue)(void * pBuffer);
 #endif
 #ifndef RECON_FPTD_fnCrashOutputLine
 #define RECON_FPTD_fnCrashOutputLine
-typedef void (__fastcall *fnCrashOutputLine)(::Fog::_3rdparty::crashy::Report * pReport, char * szString);
+typedef void (__fastcall *fnCrashOutputLine)(::crashy::Report * pReport, char * szString);
 #endif
 #ifndef RECON_FPTD_pfnFogExceptionFilter
 #define RECON_FPTD_pfnFogExceptionFilter

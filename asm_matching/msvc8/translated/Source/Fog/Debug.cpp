@@ -93,14 +93,6 @@ typedef void * (__stdcall *pfnSymFunctionTableAccess64)(HANDLE hProcess, DWORD A
 typedef void * (__stdcall *pfnSymFunctionTableAccess64)(HANDLE hProcess, DWORD64 AddrBase);
 #endif
 #endif
-#ifndef RECON_FPTD_pfnSymGetLineFromAddr64
-#define RECON_FPTD_pfnSymGetLineFromAddr64
-#if D2_ARCH_X86
-typedef BOOL (__stdcall *pfnSymGetLineFromAddr64)(HANDLE hProcess, DWORD qwAddrLow, DWORD qwAddrHigh, DWORD * pdwDisplacement, void * pLine64);
-#elif D2_ARCH_X64 || D2_ARCH_ARM64
-typedef BOOL (__stdcall *pfnSymGetLineFromAddr64)(HANDLE hProcess, DWORD64 qwAddr, DWORD * pdwDisplacement, void * pLine64);
-#endif
-#endif
 #ifndef RECON_FPTD_pfnSymGetModuleBase64
 #define RECON_FPTD_pfnSymGetModuleBase64
 #if D2_ARCH_X86
@@ -109,25 +101,9 @@ typedef uint64_t (__stdcall *pfnSymGetModuleBase64)(HANDLE hProcess, DWORD qwAdd
 typedef uint64_t (__stdcall *pfnSymGetModuleBase64)(HANDLE hProcess, DWORD64 qwAddr);
 #endif
 #endif
-#ifndef RECON_FPTD_pfnSymGetModuleInfo64
-#define RECON_FPTD_pfnSymGetModuleInfo64
-#if D2_ARCH_X86
-typedef BOOL (__stdcall *pfnSymGetModuleInfo64)(HANDLE hProcess, DWORD qwAddrLow, DWORD qwAddrHigh, void * pModuleInfo);
-#elif D2_ARCH_X64 || D2_ARCH_ARM64
-typedef BOOL (__stdcall *pfnSymGetModuleInfo64)(HANDLE hProcess, DWORD64 qwAddr, void * pModuleInfo);
-#endif
-#endif
 #ifndef RECON_FPTD_pfnSymGetOptions
 #define RECON_FPTD_pfnSymGetOptions
 typedef DWORD (__stdcall *pfnSymGetOptions)();
-#endif
-#ifndef RECON_FPTD_pfnSymGetSymFromAddr64
-#define RECON_FPTD_pfnSymGetSymFromAddr64
-#if D2_ARCH_X86
-typedef BOOL (__stdcall *pfnSymGetSymFromAddr64)(HANDLE hProcess, DWORD AddressLow, DWORD AddressHigh, void * pDisplacement, void * pSymbol);
-#elif D2_ARCH_X64 || D2_ARCH_ARM64
-typedef BOOL (__stdcall *pfnSymGetSymFromAddr64)(HANDLE hProcess, DWORD64 Address, void * pDisplacement, void * pSymbol);
-#endif
 #endif
 #ifndef RECON_FPTD_pfnSymInitialize
 #define RECON_FPTD_pfnSymInitialize
@@ -179,7 +155,7 @@ typedef _EXCEPTION_DISPOSITION (*pfnEHHandlerRoutine)(EHExceptionRecord * pExcep
 #endif
 #ifndef RECON_FPTD_fnCrashOutputLine
 #define RECON_FPTD_fnCrashOutputLine
-typedef void (__fastcall *fnCrashOutputLine)(::Fog::_3rdparty::crashy::Report * pReport, char * szString);
+typedef void (__fastcall *fnCrashOutputLine)(::crashy::Report * pReport, char * szString);
 #endif
 #ifndef RECON_FPTD_pfnCreateToolhelp32Snapshot
 #define RECON_FPTD_pfnCreateToolhelp32Snapshot
@@ -1046,11 +1022,9 @@ BOOL __fastcall sShowStack(HANDLE hThread, CONTEXT * pContext) {
     tStackFrame.AddrFrame.Offset = D2_CONTEXT_FIELD(*pContext, Ebp);
     tStackFrame.AddrFrame.Mode = AddrModeFlat;
 
-    // codegen-chosen: the symbol record used through a pointer
     D2ImagehlpSymbolBufStrc sSymbol;
-    D2ImagehlpSymbolBufStrc* pSymbol = &sSymbol;
-    pSymbol->SizeOfStruct = FOG_IMAGEHLP_SYMBOL_SIZE;
-    pSymbol->MaxNameLength = 0x100;
+    sSymbol.SizeOfStruct = FOG_IMAGEHLP_SYMBOL_SIZE;
+    sSymbol.MaxNameLength = 0x100;
 
     IMAGEHLP_MODULE tModuleInfo;
     char szModulePath[MAX_PATH];
@@ -1070,8 +1044,8 @@ BOOL __fastcall sShowStack(HANDLE hThread, CONTEXT * pContext) {
       IMAGEHLP_LINE tLine;
       memset(&tLine, 0, sizeof(tLine));
       char* szSymbolName;
-      if (pSymGetSymFromAddr(hDupProcess, tStackFrame.AddrPC.Offset, &nSymDisplacement, pSymbol)) {
-        szSymbolName = pSymbol->Name;
+      if (pSymGetSymFromAddr(hDupProcess, tStackFrame.AddrPC.Offset, &nSymDisplacement, &sSymbol)) {
+        szSymbolName = sSymbol.Name;
         DWORD nLineDisplacement = (DWORD)nSymDisplacement;
         tLine.SizeOfStruct = sizeof(tLine);
         if (!sGetSourceLineWithRetry(hDupProcess, tStackFrame.AddrPC.Offset, &nLineDisplacement, &tLine)) {
@@ -1094,7 +1068,7 @@ BOOL __fastcall sShowStack(HANDLE hThread, CONTEXT * pContext) {
       }
 
       Src::LogManager::LogWithCategoryVarArgs("", "%s+%04X ", szSymbolName, nSymDisplacement);
-      if (pSymbol->Flags & 3) {
+      if (sSymbol.Flags & 3) {
         Src::LogManager::LogWithCategoryVarArgs("", "[omap] ");
       }
 

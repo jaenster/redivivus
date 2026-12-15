@@ -187,23 +187,18 @@ uint16_t * __fastcall strstri(uint16_t * pwszHaystack, uint16_t * pwszNeedle) {
       return nullptr;
     }
 
-    // codegen-chosen: the scan characters are held in a one-field struct, so VC8 keeps them as 16-bit values
-    struct WideChar {
-      uint16_t wChar;
-    };
-
     // the haystack character is carried across passes and not reloaded after a partial match: the original's behaviour
-    WideChar wHayCur = *(WideChar*)pwszHaystack;
+    UnicodeChar wHayCur = *(UnicodeChar*)pwszHaystack;
     while (true) {
-      const WideChar wNeedleFirst = *(WideChar*)pwszNeedle;
+      const UnicodeChar wNeedleFirst = *(UnicodeChar*)pwszNeedle;
       while (true) {
-        const uint16_t wHayMapped = wHayCur.wChar < 0x100 ? CharacterLookupTable[wHayCur.wChar] : wHayCur.wChar;
-        const uint16_t wNeedleMapped = wNeedleFirst.wChar < 0x100 ? CharacterLookupTable[wNeedleFirst.wChar] : wNeedleFirst.wChar;
+        const uint16_t wHayMapped = wHayCur.toUpper().wChar;
+        const uint16_t wNeedleMapped = wNeedleFirst.toUpper().wChar;
         if (wHayMapped == wNeedleMapped) {
           break;
         }
 
-        wHayCur = *(WideChar*)++pwszHaystack;
+        wHayCur = *(UnicodeChar*)++pwszHaystack;
         if (wHayCur.wChar == L'\0') {
           return nullptr;
         }
@@ -281,8 +276,8 @@ uint16_t * __fastcall strstr(uint16_t * pwszHaystack, uint16_t * pwszNeedle) {
     }
 }
 
-// codegen-chosen: forced-inline wide length and copy, which the original expands at each conversion
-static D2_FORCEINLINE int UNICODE_WideLenInl(const uint16_t * pwszText) {
+// codegen-chosen: inline wide length and copy, which the original expands at each conversion
+static inline int UNICODE_WideLenInl(const uint16_t * pwszText) {
     int nLen = 0;
     if (pwszText) {
       while (*pwszText) {
@@ -293,7 +288,7 @@ static D2_FORCEINLINE int UNICODE_WideLenInl(const uint16_t * pwszText) {
     return nLen;
 }
 
-static D2_FORCEINLINE void UNICODE_WideCopyInl(uint16_t * pwszDest, const uint16_t * pwszSource) {
+static inline void UNICODE_WideCopyInl(uint16_t * pwszDest, const uint16_t * pwszSource) {
     do {
       *pwszDest++ = *pwszSource;
     } while (*pwszSource++);
@@ -335,15 +330,10 @@ void sprintf(int32_t nMaxChars, uint16_t * wszDst, uint16_t * wszFmt, ...) {
       return;
     }
 
-    // codegen-chosen: the conversion character in a one-field struct, so VC8 keeps it as a 16-bit value
-    struct WideChar {
-      uint16_t wChar;
-    };
-
     uint16_t wszPercent[2];
     wszPercent[0] = L'%';
     wszPercent[1] = L'\0';
-    WideChar wSpec;
+    UnicodeChar wSpec;
 #if !defined(_WIN32) && D2_OS_LINUX
     intptr_t* pnArgCur = (intptr_t*)apVarArgs;
 #else
@@ -354,7 +344,7 @@ void sprintf(int32_t nMaxChars, uint16_t * wszDst, uint16_t * wszFmt, ...) {
       uint16_t* pNext = strstr(wszFmt, wszPercent);
       if (pNext) {
         pFmtSpecPos = pNext;
-        wSpec = *(WideChar*)&pNext[1];
+        wSpec = *(UnicodeChar*)&pNext[1];
       }
 
       while (wszFmt != pFmtSpecPos && *wszFmt != L'\0') {
@@ -512,7 +502,7 @@ uint16_t * __fastcall StringConvertCharToWchar(uint16_t * pwszBuffer, char * psz
 }
 
 // 1.14d mac: 002b7ac0
-uint16_t * __fastcall win2Unicode(uint16_t * pDestination, char * szSource, int32_t nSize) {
+D2_INLINE uint16_t * __fastcall win2Unicode(uint16_t * pDestination, char * szSource, int32_t nSize) {
     int i;
     for (i = 0; i < nSize && szSource[i]; i++) {
       pDestination[i] = (uint16_t)(uint8_t)szSource[i];
@@ -643,19 +633,6 @@ static bool sCheckLeadingPunctuation(char * pszTable, uint16_t * wszText) {
     return false;
 }
 
-// codegen-chosen: a forced-inline copy of the ASCII-to-wide copy for the default joiner, which the original expands
-static D2_FORCEINLINE void UNICODE_WidenAsciiInl(uint16_t * pwszDest, const char * szSource, int32_t nMax) {
-    int i;
-    for (i = 0; i < nMax && szSource[i] != '\0'; ++i) {
-      pwszDest[i] = (uint8_t)szSource[i];
-    }
-    if (szSource[i] != '\0') {
-      pwszDest[i - 1] = L'\0';
-    } else {
-      pwszDest[i] = L'\0';
-    }
-}
-
 // 1.14d mac: 002b7b38
 void __fastcall Personalize(uint16_t * wszText1, uint16_t * wszText2, uint16_t * wszSuffix, int32_t nMaxChars, int32_t nLang) {
     const int32_t nOwnerLen = strlen(wszText2);
@@ -758,14 +735,14 @@ void __fastcall Personalize(uint16_t * wszText1, uint16_t * wszText2, uint16_t *
         wszChar[1] = L'\0';
         char szChar[2];
         ::strcpy(szChar, "(");
-        UNICODE_WidenAsciiInl(wszChar, szChar, 2);
+        win2Unicode(wszChar, szChar, 2);
         strcpy(wszText1, wszChar);
         toUnicode(wszText1, wszText2);
         ::strcpy(szChar, ")");
-        UNICODE_WidenAsciiInl(wszChar, szChar, 2);
+        win2Unicode(wszChar, szChar, 2);
         toUnicode(wszText1, wszChar);
         ::strcpy(szChar, " ");
-        UNICODE_WidenAsciiInl(wszChar, szChar, 2);
+        win2Unicode(wszChar, szChar, 2);
         toUnicode(wszText1, wszChar);
         toUnicode(wszText1, wszSuffix);
         break;
@@ -1098,7 +1075,5 @@ int32_t __fastcall unicodeWidth(char * szText, int32_t szSourceFile) {
 
     return nCount;
 }
-
-static void * keep_00527b00 = (0 ? (sBinarySearchKamap(*(uint16_t *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Lang::Unicode::UNISYS

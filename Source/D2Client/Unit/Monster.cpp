@@ -91,7 +91,6 @@
 #include "Source/D2CMP/Src/Tilecmp.h"
 #include "Source/D2Client/ClientModeInGame.h"
 #include "Source/D2Client/Engine/Cursor.h"
-#include "Source/D2Client/D2BNetGatewayAccessStr.h"
 #include "Source/D2Client/D2Client.globals.h"
 #include "Source/D2Client/D2SCmdTransactionResultsStrc.h"
 #include "Source/D2Client/D2GfxMemoryStrc.h"
@@ -567,7 +566,7 @@ static void sInitSpecialMonster(D2UnitStrc * pUnit, int32_t nClassId) {
 // Returns the catapult's facing direction if pUnit2 is a Catapult (BaseId 0x12a), is within collision distance 2 of pUnit, and pUnit is positioned exactly 3*composite-sprite-dims ahead in the catapult's facing direction. Returns 0 if any condition fails, indicating pUnit is not at the valid firing position.
 // 1.14d mac: 00118b32
 uint32_t __fastcall CheckCatapultFiringPosition(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, uint32_t dwParam1, uint32_t dwParam2) {
-    if (D2Common::Units::GetTypeInline(pUnit2) != UNIT_MONSTER) {
+    if (D2Common::Units::GetType(pUnit2) != UNIT_MONSTER) {
       return 0;
     }
 
@@ -598,12 +597,12 @@ uint32_t __fastcall CheckCatapultFiringPosition(D2UnitStrc * pUnit, D2UnitStrc *
 // Core initialization of a freshly allocated monster unit from its MonStats/MonStats2 record. Validates nClassId against the MonStats table, allocates the unit stat list and sets base stats: level (per-difficulty from TreasureClass area), attackrate, velocity%, animrate, and the six per-difficulty resistances (dmg/magic/fire/light/cold/poison), then applies difficulty scaling and base maxhp/hitpoints. Allocates the dynamic path (room nParam1, mode/coords from params) and sets velocity. Creates a player inventory for NPCs/interactables (or special class ids). Sets the update flag (nParam2). For dead/no-deadCol monsters removes collision, shrinks width and switches to corpse collision. Randomizes start gfx frame; sets targetable/shadow/valid-target/can-be-attacked unit flags from MonStats2 isSel/shadow/isAtt. Sets monstats type, special-monster init, light map, creates skill list, applies unique modifiers, then adds the monster's up to 8 skills (level += difficulty MonsterSkillBonus) with their modes. Finally computes an initial facing direction (random or special-case per base/class id, e.g. catapult firing position) and sets the path direction. nParam1=room ptr, pSkillIdPtr/nOverrideMode feed path alloc.
 // 1.14d mac: 001181ee
 void __fastcall InitMonsterUnit(D2UnitStrc * pUnit, D2RoomStrc * pRoom, int32_t nOverrideMode, int32_t nY, int32_t nClassId, uint32_t nAnimMode) {
-    D2MonStatsTxt* pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(nClassId);
+    D2MonStatsTxt* pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(nClassId);
     if (!pMonStatsTxt) {
       return;
     }
 
-    D2MonStats2Txt* pMonStats2 = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2Inline(nClassId);
+    D2MonStats2Txt* pMonStats2 = D2Common::DATATBLS::MonsterTbls::MonStatsGetMonStats2(nClassId);
     if (!pMonStats2) {
       return;
     }
@@ -676,7 +675,7 @@ void __fastcall InitMonsterUnit(D2UnitStrc * pUnit, D2RoomStrc * pRoom, int32_t 
     }
 
     D2Common::Monsters::MONSTERS::OnInitMonster3(pUnit, nSkillBonus);
-    if (D2Common::DATATBLS::MonsterTbls::MONSTATS_TestFlagInline(D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(UnitGetClass(pUnit)), TxtMonStatsField0x0c_ns::npc)) {
+    if (D2Common::DATATBLS::MonsterTbls::MONSTATS_TestFlagInline(D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(UnitGetClass(pUnit)), TxtMonStatsField0x0c_ns::npc)) {
       return;
     }
 
@@ -741,12 +740,12 @@ void __fastcall FreeMonster(D2UnitStrc * pUnit) {
 // Morphs an existing unit into a different monster type (nClassId), used by polymorph/transform effects. Validates nClassId against MonStats/MonStats2 tables, then tears down the old unit's gfx, inventory, lightmap and AI param block, assigns the new classId, and rebuilds it: sets velocities/collision, recreates inventory if the new monster is interactive, allocates a fresh stat list and applies base stats (attackrate/velocity/animrate=100, per-difficulty resistances from MonStats, maxhp/hitpoints=0x8000), reseeds the gfx start frame, updates targetable/shadow/attackable unit flags from MonStats2, recreates the skill list adding the 8 MonStats skills, randomizes facing for non-NPCs, reinits gfx (InitUnitGfx) and computes a palette-shift index from TransLvl with special-case overrides for certain classIds/difficulties. Returns early without effect if the unit has no dynamic path.
 // 1.14d mac: 00118d91
 void __fastcall TransformToClassId(D2UnitStrc * pUnit, int32_t nClassId) {
-    D2MonStatsTxt* pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(nClassId);
+    D2MonStatsTxt* pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(nClassId);
     if (!pMonStatsTxt) {
       return;
     }
 
-    D2MonStats2Txt* pMonStats2Txt = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2Inline(nClassId);
+    D2MonStats2Txt* pMonStats2Txt = D2Common::DATATBLS::MonsterTbls::MonStatsGetMonStats2(nClassId);
     if (!pMonStats2Txt) {
       return;
     }
@@ -761,7 +760,7 @@ void __fastcall TransformToClassId(D2UnitStrc * pUnit, int32_t nClassId) {
       Draw::LightMap::FreeLightMap(pLightMap);
     }
 
-    if (D2Common::Units::GetTypeInline(pUnit) == UNIT_MONSTER) {
+    if (D2Common::Units::GetType(pUnit) == UNIT_MONSTER) {
       D2UnitDataMonsterStrc* pMonData = pUnit->pUnitData.pUnitDataMonster;
       if (pMonData && pMonData->pPathParamOrName.wszMonsterName) {
         D2_FREE_AT(pMonData->pPathParamOrName.wszMonsterName, ".\\UNIT\\Monster.cpp", 0x66);
@@ -873,25 +872,18 @@ void __fastcall TransformToClassId(D2UnitStrc * pUnit, int32_t nClassId) {
     CUnit::SetPalShiftIndex(pUnit, nPalShiftIdx);
 }
 
-static D2_FORCEINLINE D2MonStatsTxt * MONSTER_GetMonStatsLineForced(int32_t nClassId) {
-    if (nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
-      return D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId;
-    }
-    return nullptr;
-}
-
 // Spawns a spread of missiles for Fetish monsters (BaseId 0x3f). Reads the difficulty-scaled count from MonStatsTxt TreasureClass, seeds an RNG from the unit GUID, and fires nMissileId missiles at alternating X/Y offsets (±5 tiles) around (nTargetX, nTargetY) via MakeMissile.
 void __stdcall SpawnFetishMissileSpread(D2UnitStrc * pUnit, eMissilesId nMissileId, int32_t nTargetX, int32_t nTargetY) {
-    if (D2Common::Units::GetTypeInline(pUnit) != UNIT_MONSTER) {
+    if (D2Common::Units::GetType(pUnit) != UNIT_MONSTER) {
       return;
     }
 
     const int32_t nBaseId = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetBaseIdInline(UnitGetClass(pUnit));
-    if (nBaseId < 0 || nBaseId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize || nBaseId != MonsterUnitQuillRat1) {
+    if (D2Common::DATATBLS::MonsterTbls::CheckClassId(nBaseId) != MonsterUnitQuillRat1) {
       return;
     } else {
-      // codegen-chosen: the else arm of the base test and a forced-inline record lookup; VC8 then re-reads the table size
-      D2MonStatsTxt* pMonStatsTxt = MONSTER_GetMonStatsLineForced(UnitGetClass(pUnit));
+      // codegen-chosen: the else arm of the base test; without it VC8 lays the lookup out differently
+      D2MonStatsTxt* pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(UnitGetClass(pUnit));
       if (!pMonStatsTxt) {
         return;
       }
@@ -1170,7 +1162,7 @@ static D2ClientMonAnimModeEntryStrc * sGetAnimModeDataEntry(D2UnitStrc * pUnit) 
 
 // Client-side per-frame animation driver for monster skill casting. Advances trail effects (StepAndCreateTrailEffects) when the skill has the movement flag set, and calls CltSetSkillFromCurrent at appropriate action frames (1-4) or on UNITFLAG_SKSRVDOFUNC clearance. Handles three special srvdofunc overrides (0x5F looping animation clamp, 0x7E frame wrap at 0xBFF, 0x98 inferno-state frame randomisation using MonStats2 frame bounds).
 static void sProcessSkillAnimation(D2UnitStrc * pUnit) {
-    if (D2Common::Units::GetTypeInline(pUnit) != UNIT_MONSTER) {
+    if (D2Common::Units::GetType(pUnit) != UNIT_MONSTER) {
       return;
     }
 
@@ -1222,7 +1214,7 @@ static void sProcessSkillAnimation(D2UnitStrc * pUnit) {
             return;
 
           case 0x98: {
-            D2MonStats2Txt* pMonStats2 = D2Common::DATATBLS::MonsterTbls::MonStatsGetMonStats2(D2Common::Units::GetClassIdInline(pUnit));
+            D2MonStats2Txt* pMonStats2 = D2Common::DATATBLS::MonsterTbls::MonStatsGetMonStats2(D2Common::Units::GetClassId(pUnit));
             if (pMonStats2 && D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_inferno)) {
               int nCurrentFrame = pUnit->nGfxCurrentFrame >> 8;
               if (nCurrentFrame >= pMonStats2->byInfernoAnim) {
@@ -1243,17 +1235,13 @@ static void sProcessSkillAnimation(D2UnitStrc * pUnit) {
     SKILLS::Skills::CltSetSkillFromCurrent(pUnit);
 }
 
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_21(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlags >> 21 & 1;
-}
-
 // Called when a monster's skill/action animation completes (eAnimMode is one of the Skill1-3/attack/cast modes). Looks up the monster's base MonStats id and, with per-class special-case logic, decides the next animation mode. Skill1 (non-class-0x4e) snaps the unit's dynamic path to tile, restores velocity/path type and switches to Run. Otherwise it faces the confirmed target, and depending on the current anim mode and class id either: loops the current animation (returns without change for certain classes), transitions caster class 0x88 from Cast to Throw, fires special missiles for class 0x1f1 on GetHit (ExplodeOwnerMissile + SpawnRandomAttachedMissile), or transitions classes 0x193/0x194 into Attack2. Default fallthrough sets Neutral and re-inits the anim (InitAnimMode). No return; mutates unit anim state.
 static void sHandleSkillAnimEnd(D2UnitStrc * pUnit) {
-    if (D2Common::Units::GetTypeInline(pUnit) != UNIT_MONSTER) {
+    if (!pUnit) {
+      return;
+    }
+
+    if (D2Common::Units::GetType(pUnit) != UNIT_MONSTER) {
       return;
     }
 
@@ -1285,7 +1273,7 @@ static void sHandleSkillAnimEnd(D2UnitStrc * pUnit) {
     }
 
     if (pMonStatsTxt->SplClientEnd) {
-      switch (D2Common::Units::GetAnimModeInline(pUnit)) {
+      switch (D2Common::Units::GetAnimMode(pUnit)) {
         case eD2MonsterAnimMode_ns::Skill1:
           if (nMonsterId == 0x6e) {
             return;
@@ -1339,7 +1327,7 @@ static void sHandleSkillAnimEnd(D2UnitStrc * pUnit) {
       }
     }
 
-    if (D2Common::Units::CheckFlagsInline(pUnit, UNITFLAG_ISASYNC)) {
+    if (D2Common::Units::CheckFlags(pUnit, UNITFLAG_ISASYNC)) {
       UnitMode::SetAnimMode(pUnit, eD2MonsterAnimMode_ns::Neutral);
       D2Common::Units::InitAnimMode(pUnit);
       return;
@@ -1401,8 +1389,8 @@ void __fastcall SpawnBloodParticles(D2UnitStrc * pUnit, int nDefaultCount, int n
       int nX;
       int nY;
       while (true) {
-        nX = INT_ARRAY_006da610[nDir] + D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
-        nY = INT_ARRAY_006da5f0[nDir] + D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
+        nX = INT_ARRAY_006da610[nDir] + D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+        nY = INT_ARRAY_006da5f0[nDir] + D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
         if (!D2Common::Collision::CheckCollisionBlockPlayerMissile(pRoom, nX, nY, COLLIDE_BLOCK_PLAYER)) {
           break;
         }
@@ -1613,27 +1601,6 @@ static void sHandleBurrowTransition(D2UnitStrc * pUnit, int32_t nMsgType) {
     }
 }
 
-// The monstats.txt row for a class id, or null when the id is out of range.
-static inline D2MonStatsTxt * MONSTER_GetMonStatsTxt(int32_t nClassId) {
-    if (nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
-      return &D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nClassId];
-    }
-
-    return nullptr;
-}
-
-// The monstats2.txt row a class id's MonStatsEx column names, or null when either id is out of range.
-static inline D2MonStats2Txt * MONSTER_GetMonStats2Txt(int32_t nClassId) {
-    if (nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
-      const int32_t nMonStats2Id = D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nClassId].MonStatsEx;
-      if (nMonStats2Id >= 0 && nMonStats2Id < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsExSize) {
-        return &D2Common::ITEMS::Items::sgptDataTable->pTxtMonStatsEx[nMonStats2Id];
-      }
-    }
-
-    return nullptr;
-}
-
 // Nonzero when the monster's client type-flag word (the same word GetNameModifierStringId tests) has bit 0 set.
 static inline uint32_t MONSTER_HasTypeFlag1(D2UnitStrc * pUnit) {
     if (UnitGetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
@@ -1677,11 +1644,11 @@ void __fastcall MonsterMessage(int32_t nMessageType, D2UnitStrc * pUnit, D2Serve
       MonUniqueDispatchModIdle(pUnit);
     }
 
-    if (!MONSTER_GetMonStatsTxt(UnitGetClass(pUnit))) {
+    if (!D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(UnitGetClass(pUnit))) {
       return;
     }
 
-    pMonStats2 = MONSTER_GetMonStats2Txt(UnitGetClass(pUnit));
+    pMonStats2 = D2Common::DATATBLS::MonsterTbls::MonStatsGetMonStats2(UnitGetClass(pUnit));
     if (!pMonStats2) {
       return;
     }
@@ -2385,13 +2352,13 @@ void __fastcall MercInitFromPacket(D2UnitStrc * pUnit, D2MercInitArgStrc * pMerc
     RecalcAllEquippedItemsECX(pUnit);
 }
 
-using ::D2Common::Units::GetTypeInline;
+using ::D2Common::Units::GetType;
 // 1.14d mac: 0011c67c
 int __fastcall CanBeConverted(D2UnitStrc * pUnit) {
     if (!pUnit) {
       return 0;
     }
-    if (GetTypeInline(pUnit) != UNIT_MONSTER) {
+    if (GetType(pUnit) != UNIT_MONSTER) {
       return 0;
     }
 
@@ -2439,8 +2406,8 @@ uint32_t __fastcall UpdateMonsterAnimByMode(D2UnitStrc * pUnit, D2ClientMonAnimM
     if (!pUnit) {
       return 0;
     }
-    if (D2Common::Units::GetTypeInline(pUnit) == UNIT_MONSTER) {
-      D2MonStatsTxt* pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(UnitGetClass(pUnit));
+    if (D2Common::Units::GetType(pUnit) == UNIT_MONSTER) {
+      D2MonStatsTxt* pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(UnitGetClass(pUnit));
       if (!pMonStatsTxt) {
         return 0;
       }
@@ -2486,7 +2453,7 @@ uint32_t __fastcall UpdateMonsterAnimByMode(D2UnitStrc * pUnit, D2ClientMonAnimM
     return nResult;
 }
 
-using ::D2Common::Units::GetTypeInline;
+using ::D2Common::Units::GetType;
 
 // Client-side per-frame update tick for a monster/NPC unit (param is the unit; aliased as D2DynamicPathStrc). Skips if frozen-and-inactive; reads the unit's animation-mode entry, advances path/trail-effect stepping for walk modes, resolves the client-side target unit from the server path, periodically recalculates pathing, and faces the player when nearby. Computes name-color and the per-anim-mode completion flag, casts queued skill missiles, dispatches unique-mod get-hit handlers, interpolates path direction, fires the skill-anim-end handler, may spawn missile 0x1de on a DOUPDATE object, runs damage-state skill effects, and updates SFX/footstep sounds.
 // 1.14d mac: 0011b0cc
@@ -2504,7 +2471,7 @@ void __fastcall UpdateUnitNameplate(D2UnitStrc * pDynamicPath) {
     if (!pDynamicPath) {
       return;
     }
-    if (GetTypeInline(pDynamicPath) != UNIT_MONSTER) {
+    if (GetType(pDynamicPath) != UNIT_MONSTER) {
       return;
     }
 

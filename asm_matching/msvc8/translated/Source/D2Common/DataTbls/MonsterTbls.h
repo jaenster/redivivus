@@ -212,13 +212,13 @@ struct D2UniqueNameTablesStrc {
 namespace D2Common { namespace DATATBLS { namespace MonsterTbls {
 
 // Function declarations
-__declspec(noinline) inline struct D2MonStatsTxt * __fastcall MonStatsGetLine(int32_t nMonStatsId);
-__declspec(noinline) inline struct D2MonStats2Txt * __fastcall MonStatsGetMonStats2(int32_t nClassId);
+inline struct D2MonStatsTxt * __fastcall MonStatsGetLine(int32_t nMonStatsId);
+inline struct D2MonStats2Txt * __fastcall MonStatsGetMonStats2(int32_t nClassId);
 inline BOOL __fastcall MonStatsGetFlagsByBitOffset(int32_t nMonStatsId, TxtMonStatsField0x0c nBitOffset);
-__declspec(noinline) inline int32_t __fastcall MonStatsGetBaseId(struct D2UnitStrc * pUnit);
+inline int32_t __fastcall MonStatsGetBaseId(struct D2UnitStrc * pUnit);
 // The parameter arrives in a whole register; typing it from the single byte the body reads made the decompiler splice the indeterminate upper bytes back in as an uninitialised local, which then indexed an array with garbage in its high bits.
-__declspec(noinline) inline BOOL __fastcall MonStatsMonStats2GetFlagsByBitOffset(int32_t nMonStatsId, TXTMonStats2Field0x04DWORD nBitOffset);
-__declspec(noinline) inline int32_t __fastcall CheckClassId(int32_t nClassId);
+inline BOOL __fastcall MonStatsMonStats2GetFlagsByBitOffset(int32_t nMonStatsId, TXTMonStats2Field0x04DWORD nBitOffset);
+inline int32_t __fastcall CheckClassId(int32_t nClassId);
 inline uint32_t __fastcall GetSomeMonsterStatFlag(int32_t nMonsterClassId, uint32_t nStatBitIndex);
 inline int32_t __fastcall CheckMonStatId(int32_t nMonStatsId);
 int32_t __stdcall GetUpgradeDataByMonStatsId(int32_t nMonStatsId, uint32_t * pnMaxChainId, int32_t * pnChainId);

@@ -251,9 +251,9 @@ namespace Storm::Source {
 
 } // namespace Storm::Source
 
-namespace Fog::_3rdparty::crashy {
+namespace crashy {
 
-} // namespace Fog::_3rdparty::crashy
+} // namespace crashy
 
 namespace Fog::Source::SSComp {
 

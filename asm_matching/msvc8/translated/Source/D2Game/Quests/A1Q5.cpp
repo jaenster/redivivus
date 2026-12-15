@@ -30,6 +30,22 @@ typedef BOOL (__fastcall *fpExecuteOnUnitFunction)(::SGAMEDATA * pGame, D2UnitSt
 
 namespace D2Game { namespace Quests { namespace QUESTS { namespace A1Q5 {
 
+// A1Q5 "Forgotten Tower" — adds nPlayerGUID to the reward list (bForReward) or the in-tower list, if it has room.
+static inline void __stdcall sAddPlayerGUIDToTrackingList(uint32_t nPlayerGUID, int32_t bForReward, D2QuestDataA1Q5Strc * pQuestDataEx) {
+    if (bForReward) {
+      if (pQuestDataEx->nPlayersForRewardCount < 0xc) {
+        pQuestDataEx->aPlayersForRewardGUIDs[pQuestDataEx->nPlayersForRewardCount] = nPlayerGUID;
+        pQuestDataEx->nPlayersForRewardCount++;
+        return;
+      }
+    } else {
+      if (pQuestDataEx->nPlayersInTowerCount < 0xc) {
+        pQuestDataEx->aPlayersInTowerGUIDs[pQuestDataEx->nPlayersInTowerCount] = nPlayerGUID;
+        pQuestDataEx->nPlayersInTowerCount++;
+      }
+    }
+}
+
 // A1Q5 "Forgotten Tower" — removes a player from one of two in-quest GUID tracking lists (selected by nListSelector 0/1). Searches the list in nListBase for nPlayerGUID; if found, swaps it with the tail entry and decrements the count. Returns 1 if found+removed, 0 if not present. Used to deregister players who leave or are re-synced.
 // 1.14d mac: 00220e5e
 static BOOL __stdcall sRemovePlayerFromTrackingList(int32_t nListSelector, D2QuestDataA1Q5Strc * nListBase, int32_t nPlayerGUID) {
@@ -64,7 +80,7 @@ static BOOL __stdcall sRemovePlayerFromTrackingList(int32_t nListSelector, D2Que
 }
 
 // Quest item drop and callback functions for A1Q4 (Search for Cain), A1Q5 (Forgotten Tower), and A1Q6 (Sisters to the Slaughter)
-static uint32_t __stdcall sIsPlayerGUIDInTrackingList(D2QuestDataA1Q5Strc * pListBase, int32_t nListSelector, int32_t nPlayerGUID) {
+static inline uint32_t __stdcall sIsPlayerGUIDInTrackingList(D2QuestDataA1Q5Strc * pListBase, int32_t nListSelector, int32_t nPlayerGUID) {
     if (nListSelector) {
       for (int i = 0; i < pListBase->nPlayersForRewardCount; i++) {
         if (pListBase->aPlayersForRewardGUIDs[i] == nPlayerGUID) {
@@ -220,10 +236,7 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
               }
 
               pQuestSpecific->nPlayersForRewardCount--;
-              if (pQuestSpecific->nPlayersInTowerCount < 0xc) {
-                pQuestSpecific->aPlayersInTowerGUIDs[pQuestSpecific->nPlayersInTowerCount] = nPlayerGuid;
-                pQuestSpecific->nPlayersInTowerCount++;
-              }
+              sAddPlayerGUIDToTrackingList(nPlayerGuid, 0, pQuestSpecific);
               return;
             }
           }
@@ -309,36 +322,18 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
     }
 
     D2QuestDataA1Q5Strc* pA1Q5Data = pQuestData->pQuestSpecificData.pA1Q5;
-    if (pQuestData->nStateFlag >= 4) {
-      for (int i = 0; i < pA1Q5Data->nPlayersForRewardCount; i++) {
-        if (pA1Q5Data->aPlayersForRewardGUIDs[i] == nPlayerGUID) {
-          goto pick_gossip;
-        }
-      }
-
-      for (int i = 0; i < pA1Q5Data->nPlayersInTowerCount; i++) {
-        if (pA1Q5Data->aPlayersInTowerGUIDs[i] == nPlayerGUID) {
-          goto pick_gossip;
-        }
-      }
-
+    if (pQuestData->nStateFlag >= 4 && !sIsPlayerGUIDInTrackingList(pA1Q5Data, 1, nPlayerGUID) && !sIsPlayerGUIDInTrackingList(pA1Q5Data, 0, nPlayerGUID)) {
       return;
     }
 
-    pick_gossip:
-    for (int i = 0; i < pA1Q5Data->nPlayersForRewardCount; i++) {
-      if (pA1Q5Data->aPlayersForRewardGUIDs[i] == nPlayerGUID) {
-        AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nNpcClassId, 2);
-        return;
-      }
+    if (sIsPlayerGUIDInTrackingList(pA1Q5Data, 1, nPlayerGUID)) {
+      AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nNpcClassId, 2);
+      return;
     }
 
     if (bCompleted == 1 && bJustCompleted == 1) {
-      for (int i = 0; i < pA1Q5Data->nPlayersInTowerCount; i++) {
-        if (pA1Q5Data->aPlayersInTowerGUIDs[i] == nPlayerGUID) {
-          AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nNpcClassId, 3);
-          return;
-        }
+      if (sIsPlayerGUIDInTrackingList(pA1Q5Data, 0, nPlayerGUID)) {
+        AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nNpcClassId, 3);
       }
 
       return;
@@ -486,11 +481,7 @@ BOOL __fastcall MarkCompleteForPlayersInTower(::SGAMEDATA * pGame, D2UnitStrc * 
         } else {
           nPlayerGUID = UnitGetId(pUnit);
         }
-        if (pQuestSpecific->nPlayersForRewardCount < 0xc) {
-          pQuestSpecific->aPlayersForRewardGUIDs[pQuestSpecific->nPlayersForRewardCount] = nPlayerGUID;
-          pQuestSpecific->nPlayersForRewardCount++;
-          return 0;
-        }
+        sAddPlayerGUIDToTrackingList(nPlayerGUID, 1, pQuestSpecific);
       }
     } else {
       /* SetQuestState(ForgottenTower, CannotCompleteQuestInGame=0xe) — player NOT
@@ -507,7 +498,7 @@ BOOL __fastcall MarkCompleteForPlayersInTower(::SGAMEDATA * pGame, D2UnitStrc * 
 // state to QUESTSTATE_JustCompleted via SetQuestRecordState. Finally inspects quest-data: if a
 // sub-counter (+0x64) is nonzero it schedules the Q05_Callback_10 continuation (death-effect /
 // loot sequence still pending); otherwise it clears a busy flag (+0xa) marking the handler finished.
-static void __fastcall OnTowerComplete(D2QuestDataStrc * pQuestData) {
+static inline void __fastcall OnTowerComplete(D2QuestDataStrc * pQuestData) {
     UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)MarkCompleteForPlayersInTower);
     SetQuestRecordState(pQuestData->pGame, QUEST_ForgottenTower, QUESTSTATE_JustCompleted);
     if (!pQuestData->pQuestSpecificData.pA1Q5->nPlayersForRewardCount) {
@@ -854,13 +845,7 @@ void __fastcall MonsterKilledCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
       pQuestData->sStateFunctions.fpQuestStateHandler[2] = (QUESTCALLBACKFN)0x0;
       SetStateFlag(pQuestData, 5, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a1q5.cpp", 0x3b3);
       pA1Q5Data->bQuestCompleted = true;
-      UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)MarkCompleteForPlayersInTower);
-      SetQuestRecordState(pQuestData->pGame, QUEST_ForgottenTower, QUESTSTATE_JustCompleted);
-      if (!pQuestData->pQuestSpecificData.pA1Q5->nPlayersForRewardCount) {
-        pQuestData->bIsActive = '\0';
-      } else {
-        pQuestData->sStateFunctions.fpQuestStateHandler[10] = PlayerLeavesGameCallback;
-      }
+      OnTowerComplete(pQuestData);
 
       pA1Q5Data->bRewardDistributed = true;
       nQuestId = pQuestData->nQuestIdReal;
@@ -980,7 +965,5 @@ void __fastcall InitFuncTowerTome(D2ObjectInitFnArg * pInitArg) {
     exit(-1);
 }
 
-static void * keep_005947e0 = (0 ? (sIsPlayerGUIDInTrackingList(*(D2QuestDataA1Q5Strc * *)0, *(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
-static void * keep_00594fd0 = (0 ? (OnTowerComplete(*(D2QuestDataStrc * *)0), (void *)0) : (void *)0);
 
 }}}} // namespace D2Game::Quests::QUESTS::A1Q5

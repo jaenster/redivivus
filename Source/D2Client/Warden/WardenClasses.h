@@ -10,7 +10,8 @@
 
 #ifndef D2_DEFINED_Library
 #define D2_DEFINED_Library
-// NWardenClient::Library: the abstract interface a Warden module calls.
+namespace NWardenClient {
+// The abstract interface a Warden module calls.
 struct Library {
     virtual void SendPacket(void * pData, uint32_t nLen) = 0;
     virtual bool CheckModule(uint8_t * pModuleHash, void * pRc4Key) = 0;
@@ -20,12 +21,13 @@ struct Library {
     virtual void SetRC4Data(void * pData, uint32_t nSize) = 0;
     virtual bool GetRC4Data(void * pDest, uint32_t * pnSize) = 0;
 };
+} // namespace NWardenClient
 #endif // D2_DEFINED_Library
 
 #ifndef D2_DEFINED_WardenClient
 #define D2_DEFINED_WardenClient
 // WardenClient: the game's side of the interface (WARDEN\WardenClient.cpp).
-struct WardenClient : Library {
+struct WardenClient : NWardenClient::Library {
     virtual void SendPacket(void * pData, uint32_t nLen);
     virtual bool CheckModule(uint8_t * pModuleHash, void * pRc4Key);
     virtual void LoadModule(uint8_t * pModuleHash, void * pData, uint32_t nSize);

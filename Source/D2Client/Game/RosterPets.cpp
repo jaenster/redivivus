@@ -50,7 +50,8 @@ void __stdcall FreeRosterPet() {
     pRosterPet = 0;
 }
 
-static inline D2RosterPetStrc * FindRosterPetInline(int nRosterGUID) {
+// 00478a90 is the out-of-line copy, with no callers; AreUnitsHostile expands it.
+inline D2RosterPetStrc * __fastcall FindRosterPet(int nRosterGUID) {
     for (D2RosterPetStrc* pPet = pRosterPet; pPet; pPet = pPet->pNext) {
       if (pPet->nRosterGUID == nRosterGUID) {
         return pPet;
@@ -58,10 +59,6 @@ static inline D2RosterPetStrc * FindRosterPetInline(int nRosterGUID) {
     }
 
     return nullptr;
-}
-
-D2RosterPetStrc * __fastcall FindRosterPet(int nRosterGUID) {
-    return FindRosterPetInline(nRosterGUID);
 }
 
 // @sourcefile .\GAME\RosterPets.cpp
@@ -297,7 +294,7 @@ D2RosterPetSeedStrc * __fastcall GetSeed(int32_t nRosterGUID) {
 
 // Returns 1 (hostile) or 0 (friendly) for two units. If pRosterUnit is a roster pet, hostility is determined by whether pUnit is the pet's owner (0) or not (delegates to CheckRostersArePartied). For non-pet units, returns 1 unless both are monsters that are allies via IsAllyOf. Null unit arguments always yield hostile.
 uint32_t __fastcall AreUnitsHostile(D2UnitStrc * pUnit, D2UnitStrc * pRosterUnit) {
-    D2RosterPetStrc* pPet = FindRosterPetInline(!pRosterUnit ? -1 : UnitGetId(pRosterUnit));
+    D2RosterPetStrc* pPet = FindRosterPet(!pRosterUnit ? -1 : UnitGetId(pRosterUnit));
     if (!pRosterUnit || !pUnit) {
       return 1;
     }

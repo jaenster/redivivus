@@ -3,12 +3,10 @@
 #include "Source/Bnclient/BnSend.h"
 #include "Source/Bnclient/BNGatewayAccess.h"
 #include "Source/Bnclient/BnDownload.h"
-#include "Source/Bnclient/BnMessQueue.h"
 #include "Source/Bnclient/Bnet.h"
 #include "Source/Bnclient/Cache.h"
 #include "Source/Bnclient/Debug.h"
 #include "Source/D2Client/D2BNetGatewayAccessStr.h"
-#include "Source/D2Common/D2Common.h"
 #include "Source/Fog/Fog.h"
 #include "Source/globals/globals.h"
 #include "Source/Bnclient/Bnclient.globals.h"
@@ -44,6 +42,41 @@ typedef void (__stdcall *pfnVoidNoArgCallback)();
 #endif
 
 namespace Bnclient::BnSend {
+char gszTypeNameNewsTableItem[24] = {
+    '.',
+    '?',
+    'A',
+    'U',
+    'I',
+    't',
+    'e',
+    'm',
+    '@',
+    'N',
+    'e',
+    'w',
+    's',
+    'T',
+    'a',
+    'b',
+    'l',
+    'e',
+    '@',
+    '@',
+    '\x00',
+    '\x00',
+    '\x00',
+    '\x00'
+}; D2_GLOBAL_GUARD(gszTypeNameNewsTableItem, "Bnclient::BnSend::gszTypeNameNewsTableItem");
+} // namespace Bnclient::BnSend
+uint32_t g_pfnNewsChannelCallback = 0; D2_GLOBAL_GUARD(g_pfnNewsChannelCallback, "g_pfnNewsChannelCallback");
+pfnNewsEntryCallback g_pfnMotdCallback = (pfnNewsEntryCallback)0; D2_GLOBAL_GUARD(g_pfnMotdCallback, "g_pfnMotdCallback");
+pfnVoidNoArgCallback g_pfnNewsCallback = (pfnVoidNoArgCallback)0; D2_GLOBAL_GUARD(g_pfnNewsCallback, "g_pfnNewsCallback");
+D2BnNewsTableStrc g_nNewsMaxCacheSize = {}; D2_GLOBAL_GUARD(g_nNewsMaxCacheSize, "g_nNewsMaxCacheSize");
+uint32_t g_nFirstUnreadNewsIndex = 0; D2_GLOBAL_GUARD(g_nFirstUnreadNewsIndex, "g_nFirstUnreadNewsIndex");
+uint32_t g_dwNewsTimestamp = 0; D2_GLOBAL_GUARD(g_dwNewsTimestamp, "g_dwNewsTimestamp");
+
+namespace Bnclient::BnSend {
 
 // 1.14d mac: 0005c273
 void __fastcall NewsSetNewsChannel(int bIsClassic) {
@@ -63,6 +96,22 @@ void __fastcall NewsSetNewsChannel(int bIsClassic) {
 D2BnNewsEntryStrc * __thiscall NewsGetNewsEntryByIndex(D2BnNewsTableStrc * pNewsTable, int nIndex) {
     return &pNewsTable->pEntries[nIndex];
 }
+
+} // namespace Bnclient::BnSend
+
+namespace Bnclient::Debug {
+
+void BnclientDebugTrace4(char * str) {
+
+}
+
+void BnclientDebugTrace5(char * str) {
+
+}
+
+} // namespace Bnclient::Debug
+
+namespace Bnclient::BnSend {
 
 uint32_t __thiscall NewsRoundToPowerOfTwo(D2BnNewsTableStrc * pNewsTable, uint32_t dwSize) {
     if (dwSize < 8) {
@@ -509,6 +558,42 @@ BOOL __stdcall NewsLoadCachedNews() {
       Storm::Source::SMem::SMemFree(pCacheData, ".\\BNNews.cpp", 299, 0);
     }
     return bLoadSuccess;
+}
+
+// 1.14d mac: 0005c2ca
+int __fastcall SendNewsInfo(pfnNewsEntryCallback pfnMotdCallback, pfnVoidNoArgCallback pfnNewsCallback) {
+    g_pfnNewsChannelCallback = 1;
+    g_pfnMotdCallback = pfnMotdCallback;
+    g_pfnNewsCallback = pfnNewsCallback;
+    if (g_nNewsMaxCacheSize.pEntries) {
+      Storm::Source::SMem::SMemFree(g_nNewsMaxCacheSize.pEntries, gszTypeNameNewsTableItem, -2, 0);
+    }
+
+    g_nNewsMaxCacheSize.nCapacity = 0;
+    g_nNewsMaxCacheSize.nCount = 0;
+    g_nNewsMaxCacheSize.pEntries = 0;
+    g_dwNewsTimestamp = 0;
+    g_nFirstUnreadNewsIndex = 0;
+    BOOL bCacheLoaded = NewsLoadCachedNews();
+    if (bCacheLoaded) {
+      NewsInvokeCallbacks();
+    }
+
+    uint32_t dwTimestampPacket = g_dwNewsTimestamp;
+    Send(0x46, (char*)&dwTimestampPacket, 4);
+    return 1;
+}
+
+void StaticInitGpBNetNewsCache() {
+    atexit(StaticFiniGpBNetNewsCache);
+}
+
+void StaticFiniGpBNetNewsCache() {
+    if (!g_nNewsMaxCacheSize.pEntries) {
+      return;
+    }
+
+    Storm::Source::SMem::SMemFree(g_nNewsMaxCacheSize.pEntries, gszTypeNameNewsTableItem, -2, 0);
 }
 
 } // namespace Bnclient::BnSend

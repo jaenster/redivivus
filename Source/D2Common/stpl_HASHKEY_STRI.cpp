@@ -42,8 +42,3 @@ void HASHKEY_STRI::Destructor() {
     this->szString = pszDup;
     return this;
 }
-
-int32_t HASHKEY_STRI::Equals(::HASHKEY_STRI * pOther) {
-    int32_t nCmpResult = Storm::Source::SSTR::SStrCmpI(this->szString, pOther->szString, 0x7fffffff);
-    return (uint32_t)!nCmpResult;
-}

@@ -21,6 +21,7 @@
 #include "Source/D2Common/Items/Items.inline.h"
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Headers/D2UnitAccess.h"
+#include "Source/D2Lang/Unicode/UnicodeChar.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -986,7 +987,7 @@ BOOL __stdcall CalcStatGroupMinMax(D2UnitStrc * pUnit, D2StatListExStrc * pStatL
     }
 
     for (int32_t nStatId = D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize - 1; nStatId >= 0; --nStatId) {
-      D2ItemStatCostTxt* pStatCostEntry = D2Common::ITEMS::Items::TXT_ItemStatCost_GetLineInline((eD2UnitStat)nStatId);
+      D2ItemStatCostTxt* pStatCostEntry = D2Common::DATATBLS::ItemStats::ItemStatCostGetLine((eD2UnitStat)nStatId);
       if (!pStatCostEntry) {
         return 0;
       }
@@ -1545,7 +1546,7 @@ static BOOL __stdcall sItemStatCostDescFuncDGrpFunc(D2UnitStrc * pUnit, D2StatLi
     return 1;
 }
 
-static int32_t __stdcall GetBitCount(int32_t nIndex) {
+static inline int32_t __stdcall GetBitCount(int32_t nIndex) {
     if ((uint32_t)nIndex >= 0x40) {
       return 0;
     }
@@ -1684,12 +1685,6 @@ static int __stdcall sBuildStatDescription(eD2UnitStat eUnitStat, uint16_t * wsz
     return bAppend;
 }
 
-// codegen-chosen: one UTF-16 unit with a clearing constructor, so every text buffer below starts zeroed as the original's do
-struct ChargeDescCharStrc {
-    uint16_t wChar;
-    D2_FORCEINLINE ChargeDescCharStrc() : wChar(0) {}
-};
-
 static void __stdcall sBuildChargeSkillDesc(D2UnitStrc * pUnit, uint16_t * wszOutputBuffer, D2SkillChargeDescStrc * pnStatData) {
     // Static local variables (originally global data)
     static uint32_t gnSkillChargeDescCount = 0x6; D2_STATIC_GUARD(gnSkillChargeDescCount, "D2Client::UI::SkillDesc::sBuildChargeSkillDesc::gnSkillChargeDescCount");
@@ -1703,8 +1698,8 @@ static void __stdcall sBuildChargeSkillDesc(D2UnitStrc * pUnit, uint16_t * wszOu
       uint16_t* wszSpace;
     } sLocals;
     struct {
-      ChargeDescCharStrc wszTooltipLine[128];
-      ChargeDescCharStrc wszValueFormatted[128];
+      UnicodeChar wszTooltipLine[128];
+      UnicodeChar wszValueFormatted[128];
     } sText;
     sLocals.wszNewline = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
     sLocals.wszSpace = D2Lang::StrTable::strtable::GetLocaleString(0xf9b);
@@ -1739,7 +1734,7 @@ static void __stdcall sBuildChargeSkillDesc(D2UnitStrc * pUnit, uint16_t * wszOu
           }
 
           if (nStatValue) {
-            ChargeDescCharStrc wszValueStrBuf[10];
+            UnicodeChar wszValueStrBuf[10];
             uint16_t* const wszValueStr = (uint16_t*)wszValueStrBuf;
             char szValueBuffer[10];
             Storm::Source::SSTR::SStrPrintf(szValueBuffer, sizeof(szValueBuffer), "%i", nStatValue);
@@ -1776,9 +1771,8 @@ static void __stdcall sBuildChargeSkillDesc(D2UnitStrc * pUnit, uint16_t * wszOu
 
 // 1.14d mac: 000c28e9
 void __fastcall BuildStatBuffDesc(D2UnitStrc * pUnit, uint16_t * wszOutputBuffer, int32_t nMaxBufferSize, int32_t bIncludeUndeadDamage, eD2States eState, eD2States eState2, uint32_t eStatListFlags, int32_t bAppendNewline) {
-    // codegen-chosen: both lines are constructor-cleared UTF-16 units, as in sBuildChargeSkillDesc
-    ChargeDescCharStrc wszDescLineBuf[128];
-    ChargeDescCharStrc wszTempBufferBuf[128];
+    UnicodeChar wszDescLineBuf[128];
+    UnicodeChar wszTempBufferBuf[128];
     uint16_t* const wszDescLine = (uint16_t*)wszDescLineBuf;
     uint16_t* const wszTempBuffer = (uint16_t*)wszTempBufferBuf;
     int anStatValues[42];
@@ -1990,11 +1984,7 @@ void __fastcall AppendItemBuffText(D2UnitStrc * pUnit, D2UnitStrc * pItem, uint1
       case 2:
         {
           nEquippedSetMask = D2Common::ITEMS::Items::GetEquippedSetItemsMask(pUnit, pItem, 1);
-          if (nEquippedSetMask >= 0x40) {
-            nItemQuality = 0;
-          } else {
-            nItemQuality = gnPopCountBitTable[nEquippedSetMask];
-          }
+          nItemQuality = GetBitCount(nEquippedSetMask);
 
           nSetStateIndex = 0;
           if (nItemQuality - 1 > 0) {
@@ -2214,7 +2204,5 @@ void __fastcall BuildMagicAffixDesc(D2UnitStrc * pUnit, uint16_t * wszText, int3
 
 
 namespace D2Client::UI::SkillDesc {
-
-static void * keep_004e5a10 = (0 ? (GetBitCount(*(int32_t *)0), (void *)0) : (void *)0);
 
 } // namespace D2Client::UI::SkillDesc

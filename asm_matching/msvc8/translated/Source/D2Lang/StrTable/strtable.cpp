@@ -1226,6 +1226,51 @@ int __fastcall TablesLoadStrings(D2PoolManagerStrc * pPoolManager, char * szText
 
 }}} // namespace D2Lang::StrTable::strtable
 
+namespace D2Lang {
+
+void __stdcall UIFormatNumberWithCommas(uint16_t * wszText, int32_t nNumber, int32_t nMaxLen) {
+    char szDigitBuf[64];
+    int nCommaCounter = 0;
+    if (nMaxLen <= 2) {
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4b9);
+      exit(-1);
+    }
+    if (nNumber < 0) {
+      *wszText++ = L'-';
+      nMaxLen--;
+      nNumber = -nNumber;
+    }
+
+    _itoa(nNumber, szDigitBuf, 10);
+    int nDigitCount = (int)strlen(szDigitBuf);
+    int nOutPos;
+    if (nDigitCount && (nOutPos = (nDigitCount - 1) / 3 + nDigitCount) >= 1 && nOutPos < nMaxLen - 1) {
+      wszText[nOutPos] = L'\0';
+      while (nDigitCount) {
+        if (!nOutPos) {
+          Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4d3);
+          exit(-1);
+        }
+
+        wszText[--nOutPos] = szDigitBuf[--nDigitCount];
+        if (++nCommaCounter >= 3 && strlen(szDigitBuf) > 3) {
+          nCommaCounter = 0;
+          if (nOutPos > 0) {
+            wszText[--nOutPos] = L',';
+          }
+        }
+      }
+    } else {
+      uint16_t wszFallback[2];
+      wszFallback[0] = L'\0';
+      wszFallback[1] = L'\0';
+      toUnicode(wszFallback, "*", _countof(wszFallback));
+      Unicode::UNISYS::strcpy(wszText, wszFallback);
+    }
+}
+
+} // namespace D2Lang
+
 namespace D2Lang { namespace Unicode { namespace UNISYS {
 
 // 1.14d mac: 002ba130

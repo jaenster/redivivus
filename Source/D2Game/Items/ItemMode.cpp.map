@@ -5364,7 +5364,6 @@
         "UnitGetClient",
         "SendRemoveItemFromContainer",
         "RemoveItem",
-        "RemoveItemsFromCubeHaltTail",
         "GetInventoryRecordId",
         "GetYPos",
         "GetXPos",
@@ -5420,30 +5419,6 @@
         [
           "pUnit2",
           "EBX:4"
-        ]
-      ]
-    },
-    {
-      "name": "RemoveItemsFromCubeHaltTail",
-      "address": "00563864",
-      "lines": [
-        {
-          "line": 1,
-          "address": "00563864"
-        }
-      ],
-      "namespace": "D2Game::ITEMS::ItemMode",
-      "calledFunctions": [
-        "RemoveItemsFromCubeHaltTail",
-        "GetInstructionPointer",
-        "UnrecoverableInternalErrorHalt",
-        "exit"
-      ],
-      "dh": "4a243c5c",
-      "paramStorage": [
-        [
-          "nLine",
-          "Stack[0x0]:4"
         ]
       ]
     },
@@ -5685,36 +5660,6 @@
         [
           "dwParam",
           "Stack[0x4]:4"
-        ]
-      ]
-    },
-    {
-      "name": "IsSkillUsableCheck",
-      "address": "00580260",
-      "lines": [
-        {
-          "line": 1,
-          "address": "00580260"
-        }
-      ],
-      "namespace": "D2Game::ITEMS::ItemMode",
-      "calledFunctions": [
-        "IsSkillUsableCheck",
-        "CanUseSkill"
-      ],
-      "usedTypes": [
-        "D2SkillStrc",
-        "D2UnitStrc"
-      ],
-      "dh": "9beca8ce",
-      "paramStorage": [
-        [
-          "pUnit",
-          "ECX:4"
-        ],
-        [
-          "pSkill",
-          "EAX:4"
         ]
       ]
     },

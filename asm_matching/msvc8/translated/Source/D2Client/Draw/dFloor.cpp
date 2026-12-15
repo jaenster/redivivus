@@ -44,7 +44,7 @@ BOOL __stdcall DrawShouldDrawEdges(int32_t nParam) {
 // TRUE when left <= nX < right and top <= nY < bottom; halts (dFloor.cpp line 118, ptRect) on a NULL rect.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 // 1.14d mac: 0005fdfe
-static BOOL __stdcall DfloorIsPointInRect(RECT * pRect, int nX, int nY) {
+static inline BOOL __stdcall DfloorIsPointInRect(RECT * pRect, int nX, int nY) {
     if (!pRect) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x76);
       exit(-1);
@@ -55,8 +55,6 @@ static BOOL __stdcall DfloorIsPointInRect(RECT * pRect, int nX, int nY) {
 
     return 0;
 }
-
-static void * keep_004dde40 = (0 ? (DfloorIsPointInRect(*(RECT * *)0, *(int *)0, *(int *)0), (void *)0) : (void *)0);
 
 } // namespace D2Client
 
@@ -85,7 +83,7 @@ void __fastcall UpdateTileVisibilityBounds(D2DrawFloorStrc * pDrawFloor, int, D2
 }
 
 // Lights every cell of an 8x8 floor light grid at full white.
-static D2_FORCEINLINE void SetFloorLightGridFullBright(D2GfxLightExStrc * pLightGrid) {
+static inline void SetFloorLightGridFullBright(D2GfxLightExStrc * pLightGrid) {
     for (int nRow = 0; nRow < 8; nRow++) {
       for (int nCol = 0; nCol < 8; nCol++) {
         pLightGrid->sLight.nIntensity = 0xff;
@@ -290,12 +288,7 @@ void __fastcall DrawFloorTile(D2DrawFloorStrc * pFloor, int, D2DrlgTileDataStrc 
       return;
     }
 
-    RECT* pExtendedView = &pFloor->pGameView->rcExtendedView;
-    if (!pExtendedView) {
-      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x76);
-      exit(-1);
-    }
-    if (nScreenX < pExtendedView->left || nScreenX >= pExtendedView->right || nScreenY < pExtendedView->top || nScreenY >= pExtendedView->bottom) {
+    if (!DfloorIsPointInRect(&pFloor->pGameView->rcExtendedView, nScreenX, nScreenY)) {
       return;
     }
 
@@ -583,7 +576,5 @@ void __fastcall DRoofDraw(D2GameViewStrc * pGameView) {
       }
     }
 }
-
-static void * keep_004ddec0 = (0 ? (SetFloorLightGridFullBright(*(D2GfxLightExStrc * *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Client::GAME::Draw

@@ -44,25 +44,37 @@ typedef int (__fastcall *CalcGetLinkerIndex_t)(char * szText, int * pOutHasResol
 
 static unsigned int gItemCommon_i_ItemTypeId = 0x646461; D2_STATIC_GUARD(gItemCommon_i_ItemTypeId, "gItemCommon_i_ItemTypeId");
 static D2ItemsTableStrc gsItemsTable = {}; D2_STATIC_GUARD(gsItemsTable, "gsItemsTable");
-static D2ItemsTableStrc sgpTxtItems = {}; D2_STATIC_GUARD(sgpTxtItems, "sgpTxtItems");
 uint16_t * gpItemIndexOldToCurrent = 0; D2_GLOBAL_GUARD(gpItemIndexOldToCurrent, "gpItemIndexOldToCurrent");
 namespace D2Common::DATATBLS::ItemTbls {
 D2MagicAffixTableStrc gsMagicAffixTable = {}; D2_GLOBAL_GUARD(gsMagicAffixTable, "D2Common::DATATBLS::ItemTbls::gsMagicAffixTable");
-D2MagicAffixTableStrc pTxtMagicAffixes = {}; D2_GLOBAL_GUARD(pTxtMagicAffixes, "D2Common::DATATBLS::ItemTbls::pTxtMagicAffixes");
 D2GemsTableStrc nTxtGemsSize = {}; D2_GLOBAL_GUARD(nTxtGemsSize, "D2Common::DATATBLS::ItemTbls::nTxtGemsSize");
 D2RunesTxtTableStrc nTxtRunesSize = {}; D2_GLOBAL_GUARD(nTxtRunesSize, "D2Common::DATATBLS::ItemTbls::nTxtRunesSize");
 } // namespace D2Common::DATATBLS::ItemTbls
 static D2RareAffixTableStrc gsRareAffixTable = {}; D2_STATIC_GUARD(gsRareAffixTable, "gsRareAffixTable");
-static D2RareAffixTableStrc pTxtRareAffixes = {}; D2_STATIC_GUARD(pTxtRareAffixes, "pTxtRareAffixes");
 static D2GambleTableStrc nTxtGambleSize = {}; D2_STATIC_GUARD(nTxtGambleSize, "nTxtGambleSize");
 static int nTxtItemRatioSize = 0; D2_STATIC_GUARD(nTxtItemRatioSize, "nTxtItemRatioSize");
 static D2ItemRatioTxt * pTxtItemRatio = 0; D2_STATIC_GUARD(pTxtItemRatio, "pTxtItemRatio");
 static D2QualityItemsTableStrc nTxtQualityItemsSize = {}; D2_STATIC_GUARD(nTxtQualityItemsSize, "nTxtQualityItemsSize");
 static D2LowQualityItemsTableStrc nTxtLowQualityItemsSize = {}; D2_STATIC_GUARD(nTxtLowQualityItemsSize, "nTxtLowQualityItemsSize");
 static D2BooksTableStrc gsBooksTable = {}; D2_STATIC_GUARD(gsBooksTable, "gsBooksTable");
-static D2BooksTableStrc pTxtBooks = {}; D2_STATIC_GUARD(pTxtBooks, "pTxtBooks");
 
 namespace D2Common::DATATBLS::ItemTbls {
+
+D2SetItemsTxt * __fastcall GetSetItemsLine(int32_t nSetItemId) {
+    if (nSetItemId >= 0 && nSetItemId < ITEMS::Items::sgptDataTable->nTxtSetItemsSize) {
+      return ITEMS::Items::sgptDataTable->pTxtSetItems + nSetItemId;
+    }
+
+    return nullptr;
+}
+
+D2SetsTxt * __fastcall GetSetsLine(int32_t nSetId) {
+    if (nSetId >= 0 && nSetId < ITEMS::Items::sgptDataTable->nTxtSetsSize) {
+      return ITEMS::Items::sgptDataTable->pTxtSets + nSetId;
+    }
+
+    return nullptr;
+}
 
 // 1.14d mac: 001425b6
 int32_t __fastcall ParseItemStatCostOrBase(char * szFieldValue, int32_t * pResultType, int32_t nFieldType, int32_t nTableId) {
@@ -118,11 +130,10 @@ void __fastcall CompileItemCodeExpression(char * szExpression, char * pRecord, i
     *(uint32_t*)(pRecord + nOffset) = nCompiledLen;
 }
 
-// Loads and compiles items.txt into the engine's runtime ItemsTxt table. Builds the ~194-field D2BinFieldInputStrc schema (code/version/type/damage/req/inv/vendor min-max/quality columns, with code/string/sound/stat/state link resolvers and calc-string compilers), then compiles the weapons, armor and misc .txt files separately and memcpy-merges them into one contiguous sgpTxtItems array (sgpTxtWeapons/sgpTxtArmor/sgpTxtMisc point into it). Registers each item code in the items code link (FillUpTxtLinkSub0x08) unless bUseTxt, saves the itemscode bin, and builds sgpTxtItemsVersion: a short index table of all rows whose version==0 (classic items). __fastcall(pMemory).
+// Merge weapons, armor and miscellaneous items in gsItemsTable, register the codes and index the classic rows.
 // @sourcefile .\DATATBLS\ItemTbls.cpp
 // 1.14d mac: 00142777
 void __fastcall AllocTxtItems(D2PoolManagerStrc * pMemory) {
-    int nTxtByteOffset;
     int i;
     D2BinFieldInputStrc items[194] = {
       {"code", FIELDTYPE_CODE4, 0, 0x80, &MonsterTbls::sgtDataTable.sTxtItemsLink},
@@ -321,19 +332,20 @@ void __fastcall AllocTxtItems(D2PoolManagerStrc * pMemory) {
       {"end", FIELDTYPE_END, 0, 0, 0}
     };
     MonsterTbls::sgtDataTable.sTxtItemsLink = Fog::Src::Excel::CreateTxtLinkStrc(".\\DATATBLS\\ItemTbls.cpp", 0x188);
-    D2ItemsTxt* pTxtWeaponsTmp = (D2ItemsTxt*)DataTbls::CompileTxt(pMemory, "weapons", items, &gsItemsTable.nWeaponsSize, 0x1a8);
-    D2ItemsTxt* pTxtArmorTmp = (D2ItemsTxt*)DataTbls::CompileTxt(pMemory, "armor", items, &gsItemsTable.nArmorSize, 0x1a8);
-    D2ItemsTxt* pTxtMiscTmp = (D2ItemsTxt*)DataTbls::CompileTxt(pMemory, "misc", items, &gsItemsTable.nMiscSize, 0x1a8);
-    gsItemsTable.nSize = gsItemsTable.nMiscSize + gsItemsTable.nArmorSize + gsItemsTable.nWeaponsSize;
-    D2ItemsTxt* pTxtItemsMerged = (D2ItemsTxt*)D2_ALLOC_POOL_AT(nullptr, gsItemsTable.nSize * 0x1a8, ".\\DATATBLS\\ItemTbls.cpp", 399);
-    gsItemsTable.pWeapons = pTxtItemsMerged = gsItemsTable.pItems = pTxtItemsMerged;
-    memcpy(pTxtItemsMerged, pTxtWeaponsTmp, gsItemsTable.nWeaponsSize * 0x1a8);
+    D2ItemsTxt* pTxtWeaponsTmp = (D2ItemsTxt*)DataTbls::CompileTxt(pMemory, "weapons", items, &gsItemsTable.nWeaponsSize, sizeof(D2ItemsTxt));
+    D2ItemsTxt* pTxtArmorTmp = (D2ItemsTxt*)DataTbls::CompileTxt(pMemory, "armor", items, &gsItemsTable.nArmorSize, sizeof(D2ItemsTxt));
+    D2ItemsTxt* pTxtMiscTmp = (D2ItemsTxt*)DataTbls::CompileTxt(pMemory, "misc", items, &gsItemsTable.nMiscSize, sizeof(D2ItemsTxt));
+    gsItemsTable.nSize = gsItemsTable.nWeaponsSize + gsItemsTable.nArmorSize + gsItemsTable.nMiscSize;
+    gsItemsTable.pItems = (D2ItemsTxt*)D2_ALLOC_POOL_AT(nullptr, gsItemsTable.nSize * sizeof(D2ItemsTxt), ".\\DATATBLS\\ItemTbls.cpp", 399);
+    D2ItemsTxt* pTxtItemsMerged = gsItemsTable.pItems;
+    gsItemsTable.pWeapons = pTxtItemsMerged;
+    memcpy(pTxtItemsMerged, pTxtWeaponsTmp, gsItemsTable.nWeaponsSize * sizeof(D2ItemsTxt));
     pTxtItemsMerged += gsItemsTable.nWeaponsSize;
     gsItemsTable.pArmor = pTxtItemsMerged;
-    memcpy(pTxtItemsMerged, pTxtArmorTmp, gsItemsTable.nArmorSize * 0x1a8);
+    memcpy(pTxtItemsMerged, pTxtArmorTmp, gsItemsTable.nArmorSize * sizeof(D2ItemsTxt));
     pTxtItemsMerged += gsItemsTable.nArmorSize;
     gsItemsTable.pMisc = pTxtItemsMerged;
-    memcpy(pTxtItemsMerged, pTxtMiscTmp, gsItemsTable.nMiscSize * 0x1a8);
+    memcpy(pTxtItemsMerged, pTxtMiscTmp, gsItemsTable.nMiscSize * sizeof(D2ItemsTxt));
     DataTbls::UnloadBin(pTxtWeaponsTmp);
     DataTbls::UnloadBin(pTxtArmorTmp);
     DataTbls::UnloadBin(pTxtMiscTmp);
@@ -341,28 +353,26 @@ void __fastcall AllocTxtItems(D2PoolManagerStrc * pMemory) {
     if (!MonsterTbls::sgtDataTable.bUseTxt) {
       i = 0;
       if (gsItemsTable.nSize > 0) {
-        nTxtByteOffset = 0;
         do {
-          Fog::Src::Excel::AddTxtLinkRecord(MonsterTbls::sgtDataTable.sTxtItemsLink, *(uint32_t*)(gsItemsTable.pItems->szSetInvFile + (nTxtByteOffset + 0x20)));
+          Fog::Src::Excel::AddTxtLinkRecord(MonsterTbls::sgtDataTable.sTxtItemsLink, gsItemsTable.pItems[i].dwCode);
           i++;
-          nTxtByteOffset += 0x1a8;
         } while (i < gsItemsTable.nSize);
       }
     }
 
-    gpItemIndexOldToCurrent = (uint16_t*)D2_ALLOC_POOL_AT(nullptr, gsItemsTable.nSize * 2, ".\\DATATBLS\\ItemTbls.cpp", 0x1af);
-    memset(gpItemIndexOldToCurrent, 0, gsItemsTable.nSize * 2);
+    gpItemIndexOldToCurrent = (uint16_t*)D2_ALLOC_POOL_AT(nullptr, gsItemsTable.nSize * sizeof(*gpItemIndexOldToCurrent), ".\\DATATBLS\\ItemTbls.cpp", 0x1af);
+    memset(gpItemIndexOldToCurrent, 0, gsItemsTable.nSize * sizeof(*gpItemIndexOldToCurrent));
     i = 0;
     if (gsItemsTable.nSize <= 0) {
       return;
     }
 
     D2ItemsTxt* pRow = gsItemsTable.pItems;
-    nTxtByteOffset = 0;
+    int nClassicItems = 0;
     do {
       if (!pRow->wVersion) {
-        gpItemIndexOldToCurrent[nTxtByteOffset] = (uint16_t)i;
-        nTxtByteOffset++;
+        gpItemIndexOldToCurrent[nClassicItems] = (uint16_t)i;
+        nClassicItems++;
       }
 
       i++;
@@ -483,11 +493,7 @@ void __fastcall ParseSkillMonTypeOrStateId(char * szValue, char * pRecord, int32
     *pIdField = nId;
 }
 
-// codegen-chosen: 48 declarations ahead of the two affix loaders set VC8's symbol phase (evidence/flags.md
-// "Symbol phase"); at this count both pick the original's registers for the record-count sums
-enum ItemTblsSymbolPhase { ITEMTBLS_PHASE_0, ITEMTBLS_PHASE_1, ITEMTBLS_PHASE_2, ITEMTBLS_PHASE_3, ITEMTBLS_PHASE_4, ITEMTBLS_PHASE_5, ITEMTBLS_PHASE_6, ITEMTBLS_PHASE_7, ITEMTBLS_PHASE_8, ITEMTBLS_PHASE_9, ITEMTBLS_PHASE_10, ITEMTBLS_PHASE_11, ITEMTBLS_PHASE_12, ITEMTBLS_PHASE_13, ITEMTBLS_PHASE_14, ITEMTBLS_PHASE_15, ITEMTBLS_PHASE_16, ITEMTBLS_PHASE_17, ITEMTBLS_PHASE_18, ITEMTBLS_PHASE_19, ITEMTBLS_PHASE_20, ITEMTBLS_PHASE_21, ITEMTBLS_PHASE_22, ITEMTBLS_PHASE_23, ITEMTBLS_PHASE_24, ITEMTBLS_PHASE_25, ITEMTBLS_PHASE_26, ITEMTBLS_PHASE_27, ITEMTBLS_PHASE_28, ITEMTBLS_PHASE_29, ITEMTBLS_PHASE_30, ITEMTBLS_PHASE_31, ITEMTBLS_PHASE_32, ITEMTBLS_PHASE_33, ITEMTBLS_PHASE_34, ITEMTBLS_PHASE_35, ITEMTBLS_PHASE_36, ITEMTBLS_PHASE_37, ITEMTBLS_PHASE_38, ITEMTBLS_PHASE_39, ITEMTBLS_PHASE_40, ITEMTBLS_PHASE_41, ITEMTBLS_PHASE_42, ITEMTBLS_PHASE_43, ITEMTBLS_PHASE_44, ITEMTBLS_PHASE_45, ITEMTBLS_PHASE_46 };
-
-// Loads and concatenates the magicsuffix/magicprefix/automagic .txt files into a single pTxtMagicAffixes table. Builds a D2BinFieldInputStrc descriptor array (name/spawnable/level/itypeN/etypeN/modNcode..max, etc.), calls DataTbls::CompileTxt for each of the three files (0x90-byte rows), allocates one combined server buffer (count*0x90), memcpys the three blocks in order (suffix, prefix, automagic), frees the temporaries, then resolves each row's display-name string id via FindString. Sets global nTxtMagicAffixesSize/pTxtMagicAffixes. Part of D2Common item-data table initialization.
+// Load suffixes, prefixes and auto magic into gsMagicAffixTable and resolve each display name.
 // @sourcefile .\DATATBLS\ItemTbls.cpp
 // 1.14d mac: 00142d63
 void __fastcall AllocTxtMagicAffixes(D2PoolManagerStrc * pMemory) {
@@ -537,17 +543,17 @@ void __fastcall AllocTxtMagicAffixes(D2PoolManagerStrc * pMemory) {
       {"mod3max", FIELDTYPE_INT, 0, 0x50, 0},
       {"end", FIELDTYPE_END, 0, 0, 0}
     };
-    void* pTxtMagicSuffixTmp = DataTbls::CompileTxt(pMemory, "magicsuffix", affixes, &nTxtMagicSuffixSize, 0x90);
-    void* pTxtMagicPrefixTmp = DataTbls::CompileTxt(pMemory, "magicprefix", affixes, &nTxtMagicPrefixSize, 0x90);
-    void* pTxtAutoMagicTmp = DataTbls::CompileTxt(pMemory, "automagic", affixes, &nTxtAutoMagicSize, 0x90);
+    void* pTxtMagicSuffixTmp = DataTbls::CompileTxt(pMemory, "magicsuffix", affixes, &nTxtMagicSuffixSize, sizeof(D2MagicAffixTxt));
+    void* pTxtMagicPrefixTmp = DataTbls::CompileTxt(pMemory, "magicprefix", affixes, &nTxtMagicPrefixSize, sizeof(D2MagicAffixTxt));
+    void* pTxtAutoMagicTmp = DataTbls::CompileTxt(pMemory, "automagic", affixes, &nTxtAutoMagicSize, sizeof(D2MagicAffixTxt));
     gsMagicAffixTable.nSize = nTxtMagicSuffixSize + nTxtMagicPrefixSize + nTxtAutoMagicSize;
-    gsMagicAffixTable.pTable = (D2MagicAffixTxt*)D2_ALLOC_POOL_AT(nullptr, gsMagicAffixTable.nSize * 0x90, ".\\DATATBLS\\ItemTbls.cpp", 0x297);
+    gsMagicAffixTable.pTable = (D2MagicAffixTxt*)D2_ALLOC_POOL_AT(nullptr, gsMagicAffixTable.nSize * sizeof(D2MagicAffixTxt), ".\\DATATBLS\\ItemTbls.cpp", 0x297);
     gsMagicAffixTable.pSuffixStart = gsMagicAffixTable.pTable;
-    memcpy(gsMagicAffixTable.pTable, pTxtMagicSuffixTmp, nTxtMagicSuffixSize * 0x90);
+    memcpy(gsMagicAffixTable.pTable, pTxtMagicSuffixTmp, nTxtMagicSuffixSize * sizeof(D2MagicAffixTxt));
     gsMagicAffixTable.pPrefixStart = gsMagicAffixTable.pSuffixStart + nTxtMagicSuffixSize;
-    memcpy(gsMagicAffixTable.pPrefixStart, pTxtMagicPrefixTmp, nTxtMagicPrefixSize * 0x90);
+    memcpy(gsMagicAffixTable.pPrefixStart, pTxtMagicPrefixTmp, nTxtMagicPrefixSize * sizeof(D2MagicAffixTxt));
     gsMagicAffixTable.pAutoMagicStart = gsMagicAffixTable.pPrefixStart + nTxtMagicPrefixSize;
-    memcpy(gsMagicAffixTable.pAutoMagicStart, pTxtAutoMagicTmp, nTxtAutoMagicSize * 0x90);
+    memcpy(gsMagicAffixTable.pAutoMagicStart, pTxtAutoMagicTmp, nTxtAutoMagicSize * sizeof(D2MagicAffixTxt));
     DataTbls::UnloadBin(pTxtMagicSuffixTmp);
     DataTbls::UnloadBin(pTxtMagicPrefixTmp);
     DataTbls::UnloadBin(pTxtAutoMagicTmp);
@@ -587,7 +593,7 @@ D2MagicAffixTxt * __stdcall MagicaffixesGetLine(int32_t nAffixIndex) {
     return nullptr;
 }
 
-// Loads and compiles the rare-affix data tables. Defines the shared field schema (name, version, itype1-7, etype1-4 with itemtypes linker) and compiles both raresuffix.txt and rareprefix.txt via CompileTxt (row stride 0x48), then allocates one combined buffer (pTxtRareAffixes = suffix rows followed by prefix rows) and frees the temporaries. Finally resolves each row's name string into its string-table id (FindString) stored at row offset 0xc. Populates globals pTxtRareAffixes/pTxtRareSuffix/pTxtRarePrefix and nTxtRareAffixesSize.
+// Combine rare suffixes and prefixes in gsRareAffixTable and resolve each display name.
 // @sourcefile .\DATATBLS\ItemTbls.cpp
 // 1.14d mac: 00143058
 void __fastcall AllocTxtRareAffixes(D2PoolManagerStrc * pMemory) {
@@ -609,14 +615,14 @@ void __fastcall AllocTxtRareAffixes(D2PoolManagerStrc * pMemory) {
       {"etype4", FIELDTYPE_CODE_SHORT, 0, 0x24, &MonsterTbls::sgtDataTable.pTxtItemTypesLink},
       {"end", FIELDTYPE_END, 0, 0, 0}
     };
-    void* pTxtRareSuffixTmp = DataTbls::CompileTxt(pMemory, "raresuffix", rareaffixes, &nTxtRareSuffixSize, 0x48);
-    void* pTxtRarePrefixTmp = DataTbls::CompileTxt(pMemory, "rareprefix", rareaffixes, &nTxtRarePrefixSize, 0x48);
+    void* pTxtRareSuffixTmp = DataTbls::CompileTxt(pMemory, "raresuffix", rareaffixes, &nTxtRareSuffixSize, sizeof(D2RareAffixTxt));
+    void* pTxtRarePrefixTmp = DataTbls::CompileTxt(pMemory, "rareprefix", rareaffixes, &nTxtRarePrefixSize, sizeof(D2RareAffixTxt));
     gsRareAffixTable.nSize = nTxtRareSuffixSize + nTxtRarePrefixSize;
-    gsRareAffixTable.pTable = (D2RareAffixTxt*)D2_ALLOC_POOL_AT(nullptr, gsRareAffixTable.nSize * 0x48, ".\\DATATBLS\\ItemTbls.cpp", 0x2f4);
+    gsRareAffixTable.pTable = (D2RareAffixTxt*)D2_ALLOC_POOL_AT(nullptr, gsRareAffixTable.nSize * sizeof(D2RareAffixTxt), ".\\DATATBLS\\ItemTbls.cpp", 0x2f4);
     gsRareAffixTable.pSuffixStart = gsRareAffixTable.pTable;
-    memcpy(gsRareAffixTable.pTable, pTxtRareSuffixTmp, nTxtRareSuffixSize * 0x48);
+    memcpy(gsRareAffixTable.pTable, pTxtRareSuffixTmp, nTxtRareSuffixSize * sizeof(D2RareAffixTxt));
     gsRareAffixTable.pPrefixStart = gsRareAffixTable.pSuffixStart + nTxtRareSuffixSize;
-    memcpy(gsRareAffixTable.pPrefixStart, pTxtRarePrefixTmp, nTxtRarePrefixSize * 0x48);
+    memcpy(gsRareAffixTable.pPrefixStart, pTxtRarePrefixTmp, nTxtRarePrefixSize * sizeof(D2RareAffixTxt));
     DataTbls::UnloadBin(pTxtRareSuffixTmp);
     DataTbls::UnloadBin(pTxtRarePrefixTmp);
     uint16_t* pStringOut = 0;
@@ -624,10 +630,6 @@ void __fastcall AllocTxtRareAffixes(D2PoolManagerStrc * pMemory) {
       gsRareAffixTable.pTable[nIdx].wNameStrId = D2Lang::StrTable::strtable::FindString((uint8_t*)&gsRareAffixTable.pTable[nIdx].name[0], &pStringOut);
     }
 }
-
-// codegen-chosen: 16 more declarations bring the symbol phase back to where it was ahead of the loaders,
-// so the functions below compile as before
-enum ItemTblsSymbolPhaseRestore { ITEMTBLS_PHASE_RESTORE_0, ITEMTBLS_PHASE_RESTORE_1, ITEMTBLS_PHASE_RESTORE_2, ITEMTBLS_PHASE_RESTORE_3, ITEMTBLS_PHASE_RESTORE_4, ITEMTBLS_PHASE_RESTORE_5, ITEMTBLS_PHASE_RESTORE_6, ITEMTBLS_PHASE_RESTORE_7, ITEMTBLS_PHASE_RESTORE_8, ITEMTBLS_PHASE_RESTORE_9, ITEMTBLS_PHASE_RESTORE_10, ITEMTBLS_PHASE_RESTORE_11, ITEMTBLS_PHASE_RESTORE_12, ITEMTBLS_PHASE_RESTORE_13, ITEMTBLS_PHASE_RESTORE_14 };
 
 // @sourcefile .\DATATBLS\ItemTbls.cpp
 // 1.14d mac: 00143209
@@ -665,8 +667,6 @@ D2RareAffixTxt * __stdcall RareAffixesGetLine(int32_t nIndex) {
 // @sourcefile .\DATATBLS\ItemTbls.cpp
 // 1.14d mac: 001432c7
 void __fastcall AllocTxtUniqueitems(D2PoolManagerStrc * pMemory) {
-    uint16_t* pStringLookup;
-    D2UniqueItemsTxt* pCurRecord;
     D2BinFieldInputStrc uniqueitems[68] = {
       {"index", FIELDTYPE_ASCII, 0x1f, 2, 0},
       {"version", FIELDTYPE_SHORT, 0, 0x24, 0},
@@ -744,23 +744,16 @@ void __fastcall AllocTxtUniqueitems(D2PoolManagerStrc * pMemory) {
       exit(-1);
     }
 
-    int nIdx = 0;
-    if (MonsterTbls::sgtDataTable.nTxtUniqueItemsSize <= 0) {
-      return;
-    }
-
-    do {
-      pCurRecord = &MonsterTbls::sgtDataTable.pTxtUniqueItems[nIdx];
+    for (int nIdx = 0; nIdx < MonsterTbls::sgtDataTable.nTxtUniqueItemsSize; ++nIdx) {
+      D2UniqueItemsTxt* pCurRecord = &MonsterTbls::sgtDataTable.pTxtUniqueItems[nIdx];
       pCurRecord->wId = (int16_t)nIdx;
       Fog::Src::Excel::ParseStringField(MonsterTbls::sgtDataTable.pTxtUniqueItemsLink, pCurRecord->index);
-      pStringLookup = 0;
+      uint16_t* pStringLookup = nullptr;
       pCurRecord->wNameStr = D2Lang::StrTable::strtable::FindString((uint8_t*)pCurRecord->index, &pStringLookup);
       if (!pCurRecord->wNameStr) {
         pCurRecord->wNameStr = 0x1507;
       }
-
-      nIdx++;
-    } while (nIdx < MonsterTbls::sgtDataTable.nTxtUniqueItemsSize);
+    }
 }
 
 // 1.14d mac: 00143433
@@ -770,33 +763,10 @@ void __stdcall FreeUniqueItems() {
     MonsterTbls::sgtDataTable.nTxtUniqueItemsSize = 0;
 }
 
-// codegen-chosen: sixteen unused declarations set VC8's symbol phase for the set tables' register constants
-extern int gnItemTblsSymbolPhase0;
-extern int gnItemTblsSymbolPhase1;
-extern int gnItemTblsSymbolPhase2;
-extern int gnItemTblsSymbolPhase3;
-extern int gnItemTblsSymbolPhase4;
-extern int gnItemTblsSymbolPhase5;
-extern int gnItemTblsSymbolPhase6;
-extern int gnItemTblsSymbolPhase7;
-extern int gnItemTblsSymbolPhase8;
-extern int gnItemTblsSymbolPhase9;
-extern int gnItemTblsSymbolPhase10;
-extern int gnItemTblsSymbolPhase11;
-extern int gnItemTblsSymbolPhase12;
-extern int gnItemTblsSymbolPhase13;
-extern int gnItemTblsSymbolPhase14;
-extern int gnItemTblsSymbolPhase15;
-
 // Builds the field-descriptor tables for SetItems.txt (and the embedded Sets.txt schema) and compiles both into the global sgtDataTable bin tables via CompileTxt. Wires record links (pTxtSets/pTxtSetItems) and property/parameter linkers (ParseSkillMonTypeOrStateId). Post-compile: assigns each set-item record its row id, resolves its display string id (default 0x1507 if missing), and back-links each set-item into its parent Sets record (max 6 per set), copying version. Halts via Fog ErrorManager if a table exceeds 0x7fff rows. Called once at data-table load.
 // @sourcefile .\DATATBLS\ItemTbls.cpp
 // 1.14d mac: 00143470
 void __fastcall AllocTxtSetitems(D2PoolManagerStrc * pMemory) {
-    int nSetIdx;
-    uint16_t* pStringLookup;
-    int nIdx;
-    short int nSetItemSlot;
-    D2SetItemsTxt* pCurSetItem;
     D2BinFieldInputStrc sets[68] = {
       {"index", FIELDTYPE_NAME_I_WORD, 0, 0, &MonsterTbls::sgtDataTable.pTxtSetsLink},
       {"name", FIELDTYPE_KEY_WORD, 0, 2, (void*)DataTbls::FindStringId},
@@ -867,9 +837,8 @@ void __fastcall AllocTxtSetitems(D2PoolManagerStrc * pMemory) {
       {"fmax8", FIELDTYPE_INT, 0, 0x10c, 0},
       {"end", FIELDTYPE_END, 0, 0, 0}
     };
-    D2PoolManagerStrc* pPoolManager = pMemory;
     MonsterTbls::sgtDataTable.pTxtSetsLink = Fog::Src::Excel::CreateTxtLinkStrc(".\\DATATBLS\\ItemTbls.cpp", 0x3f2);
-    MonsterTbls::sgtDataTable.pTxtSets = (D2SetsTxt*)DataTbls::CompileTxt(pPoolManager, "sets", sets, &MonsterTbls::sgtDataTable.nTxtSetsSize, 0x128);
+    MonsterTbls::sgtDataTable.pTxtSets = (D2SetsTxt*)DataTbls::CompileTxt(pMemory, "sets", sets, &MonsterTbls::sgtDataTable.nTxtSetsSize, 0x128);
 #if D2_ARCH_X64 || D2_ARCH_ARM64
     {
       static const DataTbls::D2BinRecordSpanStrc aSetsSpans[] = {
@@ -878,7 +847,7 @@ void __fastcall AllocTxtSetitems(D2PoolManagerStrc * pMemory) {
       MonsterTbls::sgtDataTable.pTxtSets = (D2SetsTxt*)DataTbls::WidenBinTable(MonsterTbls::sgtDataTable.pTxtSets, MonsterTbls::sgtDataTable.nTxtSetsSize, 0x128, sizeof(D2SetsTxt), aSetsSpans, 1);
     }
 #endif
-    if (!(MonsterTbls::sgtDataTable.nTxtSetsSize < 0x7fff)) {
+    if (MonsterTbls::sgtDataTable.nTxtSetsSize >= 0x7fff) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3f4);
       exit(-1);
     }
@@ -980,45 +949,36 @@ void __fastcall AllocTxtSetitems(D2PoolManagerStrc * pMemory) {
         {"end", FIELDTYPE_END, 0, 0, 0}
       };
       MonsterTbls::sgtDataTable.pTxtSetItemsLink = Fog::Src::Excel::CreateTxtLinkStrc(".\\DATATBLS\\ItemTbls.cpp", 0x45d);
-      MonsterTbls::sgtDataTable.pTxtSetItems = (D2SetItemsTxt*)DataTbls::CompileTxt(pPoolManager, "setitems", setitems, &MonsterTbls::sgtDataTable.nTxtSetItemsSize, 0x1b8);
-      if (!(MonsterTbls::sgtDataTable.nTxtSetItemsSize < 0x7fff)) {
+      MonsterTbls::sgtDataTable.pTxtSetItems = (D2SetItemsTxt*)DataTbls::CompileTxt(pMemory, "setitems", setitems, &MonsterTbls::sgtDataTable.nTxtSetItemsSize, sizeof(D2SetItemsTxt));
+      if (MonsterTbls::sgtDataTable.nTxtSetItemsSize >= 0x7fff) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x45f);
         exit(-1);
       }
 
-      nIdx = 0;
-      if (MonsterTbls::sgtDataTable.nTxtSetItemsSize <= 0) {
-        return;
-      }
-
-      do {
-        pCurSetItem = &MonsterTbls::sgtDataTable.pTxtSetItems[nIdx];
-        pCurSetItem->nId = (short int)nIdx;
+      for (int nIdx = 0; nIdx < MonsterTbls::sgtDataTable.nTxtSetItemsSize; ++nIdx) {
+        D2SetItemsTxt* pCurSetItem = &MonsterTbls::sgtDataTable.pTxtSetItems[nIdx];
+        pCurSetItem->nId = (int16_t)nIdx;
         Fog::Src::Excel::ParseStringField(MonsterTbls::sgtDataTable.pTxtSetItemsLink, pCurSetItem->index);
-        pStringLookup = 0;
+        uint16_t* pStringLookup = nullptr;
         pCurSetItem->stringId = D2Lang::StrTable::strtable::FindString((uint8_t*)pCurSetItem->index, &pStringLookup);
         if (!pCurSetItem->stringId) {
           pCurSetItem->stringId = 0x1507;
         }
 
         if (pCurSetItem->set >= 0) {
-          nSetIdx = (int)pCurSetItem->set;
+          const int nSetIdx = (int)pCurSetItem->set;
           if (nSetIdx < MonsterTbls::sgtDataTable.nTxtSetsSize) {
             D2SetsTxt* pSet = &MonsterTbls::sgtDataTable.pTxtSets[nSetIdx];
-            if (pSet->nTxtSetItemsCount < 6) {
+            if (pSet->nTxtSetItemsCount < (int)_countof(pSet->pTxtSetItems)) {
               pCurSetItem->version = pSet->version;
-              nSetItemSlot = (short int)pSet->nTxtSetItemsCount;
+              const int16_t nSetItemSlot = (int16_t)pSet->nTxtSetItemsCount;
               pCurSetItem->setIndex = nSetItemSlot;
               pSet->pTxtSetItems[nSetItemSlot] = pCurSetItem;
               pSet->nTxtSetItemsCount++;
             }
           }
         }
-
-        nIdx++;
-      } while (nIdx < MonsterTbls::sgtDataTable.nTxtSetItemsSize);
-
-      return;
+      }
     }
 }
 
@@ -1110,7 +1070,7 @@ D2QualityItemsTxt * __stdcall QualityItemsGetLine(int32_t nIndex) {
     return nullptr;
 }
 
-// Compiles the gems.txt data table into the runtime pTxtGems array via CompileTxt with a 42-field schema (gem name/letter/code plus weapon/helm/shield mod triplets). For each row, resolves the 3-char gem letter code to a string-table index (FindString) stored at +0x2c, and links each gem to its owning item record: writes 0xFFFFFFFF placeholder gem-offset into the item's szCode area (+0x70) and sets sgpTxtItems[code].dwGemOffset to the gem's row index. Called once during item data-table init.
+// Compile the gem rows and store each gem index in the corresponding item in gsItemsTable.
 // 1.14d mac: 0014387c
 void __fastcall AllocTxtGems(D2PoolManagerStrc * pMemory) {
     int nGemsSize;
@@ -1213,7 +1173,7 @@ D2GemsTxt * __stdcall GemsGetLine(int32_t nIndex) {
     return nullptr;
 }
 
-// Defines the binary field schema for books.txt (name/KEY_WORD, scrollspellcode/RAW4, bookspellcode/RAW4, pSpell/INT, scrollskill/NAME_INT, bookskill/NAME_INT, spellicon/CHAR, basecost/INT, costpercharge/INT) and calls CompileTxt to parse it into pTxtBooks. In: pMemory pool.
+// Compile the book and scroll records into gsBooksTable.
 // 1.14d mac: 00143a8b
 void __fastcall AllocTxtBooks(D2PoolManagerStrc * pMemory) {
     D2BinFieldInputStrc books[10] = {

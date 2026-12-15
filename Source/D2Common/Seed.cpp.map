@@ -120,7 +120,7 @@
       ]
     },
     {
-      "name": "GetTime32",
+      "name": "time",
       "address": "00650dd0",
       "lines": [
         {
@@ -128,18 +128,15 @@
           "address": "00650dd0"
         }
       ],
-      "namespace": "D2Common::Seed",
       "calledFunctions": [
-        "_time32",
-        "GetTime32"
+        "_time32"
       ],
       "usedTypes": [
-        "__time32_t"
+        "time_t"
       ],
-      "dh": "81d50949",
       "paramStorage": [
         [
-          "pTime",
+          "_Time",
           "EAX:4"
         ]
       ]
@@ -156,7 +153,7 @@
       "namespace": "D2Common::Seed",
       "calledFunctions": [
         "GenerateRandomSeed",
-        "_time32",
+        "time",
         "GetTickCount"
       ],
       "usedTypes": [

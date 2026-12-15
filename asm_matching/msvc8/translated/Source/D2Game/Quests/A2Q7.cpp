@@ -199,7 +199,7 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
 // Q15 (Act2Guard4Gossip / Jerhyn gossip) primary dialog-select handler for Jerhyn (NPC 0x179). Chooses which gossip text to play based on Radament's Lair progress: if the Jerhyn-spoke record is unset and Radament is done/in-progress it picks a "post-Radament" line; otherwise a generic seeded line. Read-only on quest records (only Gets); advances the player RNG seed when speaking. Drives Jerhyn's act-progression chatter, not a real quest.
 // 1.14d mac: 0022a700
 void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
-    if (!pQuestArgs->pTarget || D2Common::Units::GetClassIdInline(pQuestArgs->pTarget) != 0x179) {
+    if (!pQuestArgs->pTarget || D2Common::Units::GetClassId(pQuestArgs->pTarget) != 0x179) {
       return;
     }
 

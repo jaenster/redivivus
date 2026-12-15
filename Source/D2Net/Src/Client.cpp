@@ -84,7 +84,7 @@ DWORD __stdcall ServerConnectionThreadLpStartAddress(void * lpThreadParam) {
 
     /* u_short netshort for ntohs */ memset(&gClientSockAddr, 0, sizeof(gClientSockAddr));
     gClientSockAddr.sin_family = AF_INET;
-    u_short wPortNetOrder = ntohs(4000);
+    u_short wPortNetOrder = htons(4000);
     gClientSockAddr.sin_port = wPortNetOrder;
     char* szResolvedIp = Fog::Src::Safesock::InetNameToIp((char*)lpThreadParam);
     /* char * cp for inet_addr */ gClientSockAddr.sin_addr = inet_addr(szResolvedIp);
@@ -96,10 +96,10 @@ DWORD __stdcall ServerConnectionThreadLpStartAddress(void * lpThreadParam) {
     return 1;
 }
 
-#if !D2_OS_MAC
+#if defined(_WIN32) || !D2_MAC_CARBON
 // Not in the 1.14d Mac binary; ConnectToServer (002dd101) starts the thread itself.
 // Creates server connection thread. Spawns thread via CreateThread with ServerConnectionThreadLpStartAddress entry point, stores handle in SERVER_THREAD.
-static HANDLE __stdcall CreateServerConnectionThread(void * pThreadParam) {
+static inline HANDLE __stdcall CreateServerConnectionThread(void * pThreadParam) {
     /* LPDWORD lpThreadId for CreateThread */ /* DWORD dwCreationFlags for CreateThread */ /* LPVOID lpParameter for CreateThread */ /* LPTHREAD_START_ROUTINE lpStartAddress for CreateThread */ /* SIZE_T dwStackSize for CreateThread */ /* LPSECURITY_ATTRIBUTES lpThreadAttributes for CreateThread */ SERVER_THREAD = CreateThread((LPSECURITY_ATTRIBUTES)0x0, 0, (LPTHREAD_START_ROUTINE)ServerConnectionThreadLpStartAddress, pThreadParam, 0, (LPDWORD)&::D2Net::SRC::Client::gdwNetThreadId);
     return SERVER_THREAD;
 }
@@ -123,7 +123,7 @@ void __stdcall ConnectToServer(eD2GSConnectionType neD2GSConnectionType, char * 
 #if !defined(_WIN32) && D2_MAC_CARBON
     SERVER_THREAD = CreateThread((LPSECURITY_ATTRIBUTES)0x0, 0, (LPTHREAD_START_ROUTINE)ServerConnectionThreadLpStartAddress, szIpAddress, 0, (LPDWORD)&::D2Net::SRC::Client::gdwNetThreadId, "ConnectThread");
 #else
-    /* LPDWORD lpThreadId for CreateThread */ /* DWORD dwCreationFlags for CreateThread */ /* LPVOID lpParameter for CreateThread */ /* LPTHREAD_START_ROUTINE lpStartAddress for CreateThread */ /* SIZE_T dwStackSize for CreateThread */ /* LPSECURITY_ATTRIBUTES lpThreadAttributes for CreateThread */ SERVER_THREAD = CreateThread((LPSECURITY_ATTRIBUTES)0x0, 0, (LPTHREAD_START_ROUTINE)ServerConnectionThreadLpStartAddress, szIpAddress, 0, (LPDWORD)&::D2Net::SRC::Client::gdwNetThreadId);
+    CreateServerConnectionThread(szIpAddress);
 #endif
 }
 
@@ -461,8 +461,18 @@ void __fastcall HandleIncomingBufferAndCreatePacket(char * pBytes, size_t pBytes
     }
 }
 
-#if !D2_OS_MAC
-static void * keep_0052a730 = (0 ? (CreateServerConnectionThread(*(void * *)0), (void *)0) : (void *)0);
-#endif
-
 } // namespace D2Net::SRC::Client
+
+namespace D2Net::SRC::D2Net {
+
+// Gets local IP address as string. Calls getsockname on CLIENT_SocketToServer, converts sockaddr to string via inet_ntoa, copies to output buffer.
+void __stdcall GetLocalIPAddressString(char * szIpAddressOut) {
+    sockaddr_in sSockAddr;
+    memset(&sSockAddr, 0, sizeof(sSockAddr));
+    int nAddrLen = 0x10;
+    getsockname(::D2Net::SRC::Client::CLIENT_SocketToServer, (sockaddr*)&sSockAddr, &nAddrLen);
+    char* szInetNtoaResult = inet_ntoa((in_addr)sSockAddr.sin_addr);
+    Storm::Source::SSTR::SStrCopy(szIpAddressOut, szInetNtoaResult, 0x7fffffff);
+}
+
+} // namespace D2Net::SRC::D2Net

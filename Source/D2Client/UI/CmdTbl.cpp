@@ -46,6 +46,7 @@
 static_assert(sizeof(void*) != 4 || sizeof(::D2CmdTbl_Line0x50f) == 0x47a, "D2_NEW_AT(D2CmdTbl_Line0x50f): the 32-bit layout must be the 0x47a bytes 1.14d allocates");
 
 
+int gnKeyBindingsDefaultCount = 114; D2_GLOBAL_GUARD(gnKeyBindingsDefaultCount, "gnKeyBindingsDefaultCount");
 static int gaKeyBindingsDefault[285] = {
     0x0,
     0x10041,
@@ -651,7 +652,6 @@ static pfnVoidNoArgCallback gpfnMouseMiddleButtonHandler = (pfnVoidNoArgCallback
 static D2KeyBindStrc g_KeyBindingsTable[114] = {}; D2_STATIC_GUARD(g_KeyBindingsTable, "g_KeyBindingsTable");
 static pfnVoidNoArgCallback gpfnScrollUpButtonHandler = (pfnVoidNoArgCallback)0; D2_STATIC_GUARD(gpfnScrollUpButtonHandler, "gpfnScrollUpButtonHandler");
 static pfnVoidNoArgCallback gpfnScrollDownButtonHandler = (pfnVoidNoArgCallback)0; D2_STATIC_GUARD(gpfnScrollDownButtonHandler, "gpfnScrollDownButtonHandler");
-static pfnVoidNoArgCallback gpKeyBindingsTableEnd = (pfnVoidNoArgCallback)0; D2_STATIC_GUARD(gpKeyBindingsTableEnd, "gpKeyBindingsTableEnd");
 static pfnVoidNoArgCallback gpfnMouseLeftButtonAltHandler = (pfnVoidNoArgCallback)0; D2_STATIC_GUARD(gpfnMouseLeftButtonAltHandler, "gpfnMouseLeftButtonAltHandler");
 static pfnVoidNoArgCallback gpfnMouseRightButtonAltHandler = (pfnVoidNoArgCallback)0; D2_STATIC_GUARD(gpfnMouseRightButtonAltHandler, "gpfnMouseRightButtonAltHandler");
 static pfnVoidNoArgCallback gpfnMouseMiddleButtonAltHandler = (pfnVoidNoArgCallback)0; D2_STATIC_GUARD(gpfnMouseMiddleButtonAltHandler, "gpfnMouseMiddleButtonAltHandler");
@@ -1126,14 +1126,14 @@ void __stdcall LoadDefaultKeyBindings(DWORD bUseInstallDir) {
 }
 
 // Loads the default key bindings and nothing else.
-static void LoadDefaultKeyBindingsOnly(DWORD bUseInstallDir) {
+static inline void LoadDefaultKeyBindingsOnly(DWORD bUseInstallDir) {
     LoadDefaultKeyBindings(bUseInstallDir);
 }
 
 // 1.14d mac: 000a14f7
 void __fastcall ResetKeyBindingsToDefaults(DWORD bUseInstallDir) {
     int nCount;
-    LoadDefaultKeyBindings(bUseInstallDir);
+    LoadDefaultKeyBindingsOnly(bUseInstallDir);
     uint16_t* pWKeyCode = &g_KeyBindingsTable[0].wKeyCode;
     do {
       *pWKeyCode = 0xffff;
@@ -2176,8 +2176,6 @@ void StaticInitGwKeyNameBuffer() {
     gwKeyNameBuffer[2] = L'\0';
     gwKeyNameBuffer[3] = L'\0';
 }
-
-static void * keep_00469a50 = (0 ? (LoadDefaultKeyBindingsOnly(*(DWORD *)0), (void *)0) : (void *)0);
 
 } // namespace D2Client::UI::CmdTbl
 

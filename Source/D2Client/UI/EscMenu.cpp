@@ -59021,7 +59021,7 @@ static int32_t sGetItemIndexFromMouseY(int32_t nParam) {
     return nFoundIndex;
 }
 
-static void SelectItemFromMouseY(int32_t nMouseY) {
+static inline void SelectItemFromMouseY(int32_t nMouseY) {
     int32_t nItemIndex = sGetItemIndexFromMouseY(nMouseY);
     if (nItemIndex == -1) {
       return;
@@ -59122,11 +59122,7 @@ void __stdcall InputEscMenuMouseDown(D2UIMouseMsgStrc * pMsg) {
     uint32_t nMouseX;
     uint32_t nMouseY = (uint32_t)pMsg->uLParam.sMousePos.nMouseY;
     uint32_t nMouseXPos = pMsg->uLParam.sMousePos.nMouseX;
-    int32_t nHitIndex = sGetItemIndexFromMouseY(nMouseY);
-    if (nHitIndex != -1) {
-      gnEscMenuSelectedIndex = nHitIndex;
-    }
-
+    SelectItemFromMouseY(nMouseY);
     sHandleSliderDrag(nMouseXPos, nMouseY);
     gbEscMenuSliderDragging = 1;
     pMsg->bHandled = 1;
@@ -59302,14 +59298,6 @@ void __fastcall LoadLocalizedImages(int * pMenuHeader, D2EscMenuItemStrc * pMenu
     }
 }
 
-// Shared fatal tail of LoadLocalizedImages: every failing check pushes its source line and enters here; reports UnrecoverableInternalErrorHalt("", ip, nLine) and exits.
-// Provenance: 1.14d asm 0047dbce (entered by fall-through from the first check and by JMP from 0047dbf1,0047dd56,0047dd60).
-// 1.14d mac: 000d9aa9
-void __stdcall LoadLocalizedImagesHaltTail(int nLine) {
-    Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), nLine);
-    exit(-1);
-}
-
 // Initializes escape menu system. Loads all DC6 images for 5 menu tables (main, options, help, and two save/exit variants for classic vs expansion). Loads widget decorations (OptBar progress bar, OptBarC colored bar, OptSkull slider marker). Measures rotating star cursor icon to determine maximum frame width for centering calculations. Sets gpEscMenuItemCount and gpEscMenuCurrentTable to main menu.
 // 1.14d mac: 000d9d91
 void __stdcall Init() {
@@ -59397,13 +59385,6 @@ void __fastcall FreeLoadedImages(int * pnItemCount, D2EscMenuItemStrc * pMenuTab
         }
       }
     }
-}
-
-// Shared fatal tail of FreeLoadedImages: every failing check pushes its source line and enters here; reports UnrecoverableInternalErrorHalt("", ip, nLine) and exits.
-// Provenance: 1.14d asm 0047df15 (entered by fall-through from the first check and by JMP from 0047df38,0047dfc2).
-void __stdcall FreeLoadedImagesHaltTail(int nLine) {
-    Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), nLine);
-    exit(-1);
 }
 
 // Shuts down escape menu system. Clears gpEscMenuItemCount and gpEscMenuCurrentTable pointers, frees all loaded DC6 images from all menu tables (main, options, save/exit variants), releases skull and bar decoration images.
@@ -59592,10 +59573,7 @@ void __stdcall DrawEscMenu() {
       if (gbEscMenuSliderDragging) {
         sHandleSliderDrag(nMouseX, nMouseY);
       } else {
-        int nSelectedIndex = sGetItemIndexFromMouseY(nMouseY);
-        if (nSelectedIndex != -1) {
-          gnEscMenuSelectedIndex = nSelectedIndex;
-        }
+        SelectItemFromMouseY(nMouseY);
       }
     }
 
@@ -59737,8 +59715,6 @@ void __fastcall SwitchToOptionsMenu(D2EscMenuItemStrc * pItem, D2UIMouseMsgStrc 
     gpEscMenuCurrentTable = gaEscMenuOptionsTable;
     gnEscMenuSelectedIndex = gaEscMenuHeaderOptions.nItemCount - 1;
 }
-
-static void * keep_0047d5b0 = (0 ? (SelectItemFromMouseY(*(int32_t *)0), (void *)0) : (void *)0);
 
 #if !defined(_WIN32) && D2_OS_MAC
 // 00450410: set by the quit-to-desktop item, cleared by its cancel item, read by SendExitGameRequest.

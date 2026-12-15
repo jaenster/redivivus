@@ -62,8 +62,8 @@ void __fastcall GetMissileTargetPosition(D2PathPointStrc * pOutPos, D2DynamicPat
       exit(-1);
     }
 
-    pOutPos->nX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pDynamicPath->pTargetUnit);
-    pOutPos->nY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pDynamicPath->pTargetUnit);
+    pOutPos->nX = D2Common::Units::GetXPosFromDynamicPathUnit(pDynamicPath->pTargetUnit);
+    pOutPos->nY = D2Common::Units::GetYPosFromDynamicPathUnit(pDynamicPath->pTargetUnit);
     if (pDynamicPath->nMissileOffset) {
       int nAngle = PATH::DynamicPath::GetDirection(pDynamicPath->pTargetUnit->pPath.pDynamicPath) * 8;
       nAngle = (nAngle - (pDynamicPath->nMissileOffset << 8)) & 0x1ff;
@@ -170,7 +170,7 @@ int32_t __stdcall GetWeightedDistancePacked(uint32_t nPackedPos1, uint32_t nPack
 // Given a triplet of candidate directions (from GetPathDirectionTriplet), checks each against collision and returns the first non-blocked direction. Used by path smoothing and movement.
 // 1.14d mac: 001815fb
 static BOOL __stdcall sFindNonBlockedDirectionFromTriplet(D2PathPointStrc tPoint, int * pnDirTriplet, int * pnChosenDir, D2PathTypeArg * pPathTypeArg) {
-    if (!(Units::GetTypeInline(pPathTypeArg->pDynamicPath->pOwner) == UNIT_PLAYER || Units::GetTypeInline(pPathTypeArg->pDynamicPath->pOwner) == UNIT_MONSTER)) {
+    if (!(Units::GetType(pPathTypeArg->pDynamicPath->pOwner) == UNIT_PLAYER || Units::GetType(pPathTypeArg->pDynamicPath->pOwner) == UNIT_MONSTER)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x34);
       exit(-1);
     }
@@ -386,7 +386,7 @@ static BOOL __stdcall sRaycastBresenhamLine(D2PathPointStrc tStartCoord, D2PathP
 // 1.14d mac: 001819a2
 static BOOL sCheckTargetReachable(D2PathPointStrc * pTargetPos, D2DynamicPathStrc * pDynamicPath) {
     D2PathPointStrc tPoint;
-    if (!(Units::GetTypeInline(pDynamicPath->pOwner) == UNIT_PLAYER || Units::GetTypeInline(pDynamicPath->pOwner) == UNIT_MONSTER)) {
+    if (!(Units::GetType(pDynamicPath->pOwner) == UNIT_PLAYER || Units::GetType(pDynamicPath->pOwner) == UNIT_MONSTER)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x144);
       exit(-1);
     }
@@ -650,8 +650,8 @@ int32_t __fastcall FindPathKnockback(D2PathTypeArg * pPathTypeArg) {
     D2PathPointStrc tFinal;
     if (pDynamicPath->pTargetUnit) {
       tFinal = pPathTypeArg->tStartCoord;
-      const int nTargetX = Units::GetXPosFromDynamicPathUnitInline(pDynamicPath->pTargetUnit);
-      const int nTargetY = Units::GetYPosFromDynamicPathUnitInline(pDynamicPath->pTargetUnit);
+      const int nTargetX = Units::GetXPosFromDynamicPathUnit(pDynamicPath->pTargetUnit);
+      const int nTargetY = Units::GetYPosFromDynamicPathUnit(pDynamicPath->pTargetUnit);
       nDeltaX = pPathTypeArg->tStartCoord.nX - nTargetX;
       nDeltaY = pPathTypeArg->tStartCoord.nY - nTargetY;
       if (const int nMax = (nDeltaX < 0 ? -nDeltaX : nDeltaX) > (nDeltaY < 0 ? -nDeltaY : nDeltaY) ? (nDeltaX < 0 ? -nDeltaX : nDeltaX) : (nDeltaY < 0 ? -nDeltaY : nDeltaY)) {

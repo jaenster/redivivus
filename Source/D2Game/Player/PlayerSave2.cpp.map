@@ -4,7 +4,7 @@
   "file": "Source/D2Game/Player/PlayerSave2.cpp",
   "functions": [
     {
-      "name": "PlrSaveGetTime32",
+      "name": "time",
       "address": "00568d60",
       "lines": [
         {
@@ -12,18 +12,15 @@
           "address": "00568d60"
         }
       ],
-      "namespace": "D2Game::PLAYER::PlayerSave2",
       "calledFunctions": [
-        "_time32",
-        "PlrSaveGetTime32"
+        "_time32"
       ],
       "usedTypes": [
-        "__time32_t"
+        "time_t"
       ],
-      "dh": "d021af23",
       "paramStorage": [
         [
-          "pTime",
+          "_Time",
           "EAX:4"
         ]
       ]
@@ -191,7 +188,7 @@
         "GetPlayerClassId",
         "StatsGetCurrentStat",
         "GetCreateTime",
-        "_time32",
+        "time",
         "ReturnFFFFFFFF",
         "HasWeaponSwapped",
         "GetHotKey",

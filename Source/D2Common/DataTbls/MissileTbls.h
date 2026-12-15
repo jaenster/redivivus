@@ -22,7 +22,7 @@ struct D2PoolManagerStrc;
 namespace D2Common::DATATBLS::MissileTbls {
 
 // Function declarations
-__attribute__((noinline)) inline struct D2MissilesTxt * __fastcall GetMissleById(int32_t nMissileId);
+inline struct D2MissilesTxt * __fastcall GetMissleById(int32_t nMissileId);
 int32_t __stdcall CalcVelocity(int32_t nMissileId, int32_t nLevel);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Common)

@@ -241,12 +241,12 @@ typedef int (__fastcall *UNITFINDTEST)(D2UnitStrc * pUnit, D2UnitFindArgStrc * p
 
 namespace D2Game { namespace Monster { namespace AI {
 
-using ::D2Common::Units::GetClassIdInline;
+using ::D2Common::Units::GetClassId;
 using ::D2Common::Units::GetGUIDInline;
-using ::D2Common::Units::GetTypeInline;
-using ::D2Common::Units::GetXPosFromDynamicPathUnitInline;
-using ::D2Common::Units::GetYPosFromDynamicPathUnitInline;
-using ::D2Common::Units::GetAnimModeInline;
+using ::D2Common::Units::GetType;
+using ::D2Common::Units::GetXPosFromDynamicPathUnit;
+using ::D2Common::Units::GetYPosFromDynamicPathUnit;
+using ::D2Common::Units::GetAnimMode;
 
 // 1.14d mac: 001a28ad
 D2UnitStrc * __fastcall FindTargetInRange(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiGeneralStrc * pAiGeneral, int * pDistanceOut, BOOL * bResult, int32_t nMaxDistance) {
@@ -261,7 +261,7 @@ D2UnitStrc * __fastcall FindTargetInRange(::SGAMEDATA * pGame, D2UnitStrc * pUni
 
 // 1.14d mac: 001a2971
 D2UnitStrc * __fastcall TargetCallbackFindNearbyPlayer(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pPlayerCandidate, D2MonsterAiParameterStruct * pSearchData) {
-    if (GetTypeInline(pPlayerCandidate) != UNIT_PLAYER) {
+    if (GetType(pPlayerCandidate) != UNIT_PLAYER) {
       return nullptr;
     }
 
@@ -533,10 +533,10 @@ int __fastcall MoveToDistance(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStr
       nMoveStep = nMaxStep;
     }
 
-    const int32_t nTargetX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pTarget);
-    const int32_t nTargetY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pTarget);
-    const int32_t nUnitX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
-    const int32_t nUnitY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
+    const int32_t nTargetX = D2Common::Units::GetXPosFromDynamicPathUnit(pTarget);
+    const int32_t nTargetY = D2Common::Units::GetYPosFromDynamicPathUnit(pTarget);
+    const int32_t nUnitX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+    const int32_t nUnitY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
     int32_t nStepX = 0;
     int32_t nStepY = 0;
     int32_t nAbsDX = nTargetX - nUnitX;
@@ -595,11 +595,11 @@ int __fastcall CommandWalkToDistance(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
 int32_t __fastcall WalkPartialTowardTarget(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiGeneralStrc * pAiGeneral, D2UnitStrc * pTarget, int32_t nDistanceFromTarget) {
     const int32_t nDistance = D2Common::Collision::GetCollisionDistance(pUnit, pTarget);
     D2CoordStrc sTargetCoord;
-    sTargetCoord.nX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pTarget);
-    sTargetCoord.nY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pTarget);
+    sTargetCoord.nX = D2Common::Units::GetXPosFromDynamicPathUnit(pTarget);
+    sTargetCoord.nY = D2Common::Units::GetYPosFromDynamicPathUnit(pTarget);
     if (nDistance) {
-      const int32_t nXOffset = nDistanceFromTarget * (D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit) - sTargetCoord.nX) / nDistance;
-      const int32_t nUnitY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
+      const int32_t nXOffset = nDistanceFromTarget * (D2Common::Units::GetXPosFromDynamicPathUnit(pUnit) - sTargetCoord.nX) / nDistance;
+      const int32_t nUnitY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
       D2ModeChangeStrc sModeChange;
       MonsterMode::MonmodeInitModeChange(pUnit, Walk, &sModeChange);
       sModeChange.nTargetX = sTargetCoord.nX + nXOffset;
@@ -729,7 +729,7 @@ D2UnitStrc * __fastcall GetTargetHidden(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
     nY = D2Common::Collision::CheckCollisionBlockPlayerType(D2Common::Units::UnitGetRoom(pUnit), nX, nY, nUnitWidth, 0x40);
     if (nY) {
       uint32_t bHasWanderFlag;
-      bHasWanderFlag = D2Common::DATATBLS::MonsterTbls::GetSomeMonsterStatFlag(GetClassIdInline(pUnit), 2);
+      bHasWanderFlag = D2Common::DATATBLS::MonsterTbls::GetSomeMonsterStatFlag(GetClassId(pUnit), 2);
       if (bHasWanderFlag) {
         WalkRandomOffset(pGame, pUnit, 5);
         return nullptr;
@@ -959,10 +959,10 @@ int32_t __fastcall WalkTowardsUnitOffset(::SGAMEDATA * pGame, D2UnitStrc * pUnit
       return 0;
     }
 
-    int32_t nUnitX = GetXPosFromDynamicPathUnitInline(pUnit);
-    int32_t nUnitY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
-    int32_t nTargetX = GetXPosFromDynamicPathUnitInline(pTarget);
-    int32_t nTargetY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pTarget);
+    int32_t nUnitX = GetXPosFromDynamicPathUnit(pUnit);
+    int32_t nUnitY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+    int32_t nTargetX = GetXPosFromDynamicPathUnit(pTarget);
+    int32_t nTargetY = D2Common::Units::GetYPosFromDynamicPathUnit(pTarget);
     int nDeltaX = 0;
     int nDeltaY = 0;
     if (nTargetX > nUnitX) {
@@ -992,7 +992,7 @@ int32_t __fastcall WalkTowardsUnitOffset(::SGAMEDATA * pGame, D2UnitStrc * pUnit
 }
 
 // codegen-chosen: position reads as the original expands them here, the dynamic-path fallback as one conditional
-static D2_FORCEINLINE uint32_t RunAwayGetX(D2UnitStrc * pUnit) {
+static inline uint32_t RunAwayGetX(D2UnitStrc * pUnit) {
     switch ((int32_t)pUnit->eUnitType) {
       case UNIT_OBJECT:
       case UNIT_ITEM:
@@ -1002,7 +1002,7 @@ static D2_FORCEINLINE uint32_t RunAwayGetX(D2UnitStrc * pUnit) {
     return pUnit->pPath.pDynamicPath ? D2Common::PATH::DynamicPath::GetXPos(pUnit->pPath.pDynamicPath) : 0;
 }
 
-static D2_FORCEINLINE uint32_t RunAwayGetY(D2UnitStrc * pUnit) {
+static inline uint32_t RunAwayGetY(D2UnitStrc * pUnit) {
     switch ((int32_t)pUnit->eUnitType) {
       case UNIT_OBJECT:
       case UNIT_ITEM:
@@ -1067,10 +1067,10 @@ int32_t __fastcall CommandRunAwayFromUnit(::SGAMEDATA * pGame, D2UnitStrc * pUni
 
 // Commands a monster to walk one step directly away from pFleeTarget. Reads both units' X/Y positions via path accessors, computes the flee direction sign in each axis, adds nFleeDistance in each axis to get a flee destination tile, sets the path step count to 1, then calls ExecuteLifecycleTransition with the Walk skill and the computed target coords to trigger the move animation and pathfinding.
 void __fastcall CommandWalkAwayFromUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pFleeTarget, uint8_t nFleeDistance) {
-    int32_t nPosX = GetXPosFromDynamicPathUnitInline(pUnit);
-    int32_t nPosY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
-    uint32_t nFleeTargetPosX = GetXPosFromDynamicPathUnitInline(pFleeTarget);
-    uint32_t nFleeTargetPosY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pFleeTarget);
+    int32_t nPosX = GetXPosFromDynamicPathUnit(pUnit);
+    int32_t nPosY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+    uint32_t nFleeTargetPosX = GetXPosFromDynamicPathUnit(pFleeTarget);
+    uint32_t nFleeTargetPosY = D2Common::Units::GetYPosFromDynamicPathUnit(pFleeTarget);
     D2Common::PATH::DynamicPath::UpdateDirection(pFleeTarget->pPath.pDynamicPath);
     int nDeltaY = 0;
     int nDeltaX = 0;
@@ -1095,8 +1095,8 @@ void __fastcall CommandWalkAwayFromUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
 // Tail-calls ExecuteLifecycleTransition (already fixed to return int32_t) as its final statement, dropping the result.
 // 1.14d mac: 001a34dd
 int32_t __fastcall CommandWalkRandomOffset(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pCenterUnit, uint8_t nRadius) {
-    int32_t nTargetX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
-    int32_t nTargetY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
+    int32_t nTargetX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+    int32_t nTargetY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
     int32_t nOffsetX;
     int32_t nOffsetY;
     D2SeedStrc* pSeed = &pUnit->sSeed;
@@ -1128,8 +1128,8 @@ int32_t __fastcall WalkRandomOffsetAroundUnit(::SGAMEDATA * pGame, D2UnitStrc * 
       return WalkRandomOffset(pGame, pUnit, 2);
     }
 
-    int32_t nTargetX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pOther);
-    int32_t nTargetY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pOther);
+    int32_t nTargetX = D2Common::Units::GetXPosFromDynamicPathUnit(pOther);
+    int32_t nTargetY = D2Common::Units::GetYPosFromDynamicPathUnit(pOther);
     int32_t nOffsetX;
     int32_t nOffsetY;
     D2SeedStrc* pSeed = &pUnit->sSeed;
@@ -1161,8 +1161,8 @@ namespace D2Game { namespace Monster { namespace AI { namespace BloodRaven {
 // Tail-calls ExecuteLifecycleTransition (already fixed to return int32_t) as its final statement, dropping the result.
 // 1.14d mac: 001a37bc
 int32_t __fastcall MoveRandomNearTarget(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarget, uint32_t nRadius) {
-    int32_t nTargetX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pTarget);
-    int32_t nTargetY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pTarget);
+    int32_t nTargetX = D2Common::Units::GetXPosFromDynamicPathUnit(pTarget);
+    int32_t nTargetY = D2Common::Units::GetYPosFromDynamicPathUnit(pTarget);
     int32_t nOffsetX;
     int32_t nOffsetY;
     D2SeedStrc* pSeed = &pUnit->sSeed;

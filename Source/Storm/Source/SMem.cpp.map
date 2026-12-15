@@ -4,29 +4,6 @@
   "file": "Source/Storm/Source/SMem.cpp",
   "functions": [
     {
-      "name": "OperatorDeleteShim",
-      "address": "004053f0",
-      "lines": [
-        {
-          "line": 1,
-          "address": "004053f0"
-        }
-      ],
-      "namespace": "Storm::Source::SMem",
-      "definedIn": "Storm/Source/SMem.inline.h",
-      "calledFunctions": [
-        "OperatorDeleteShim",
-        "SMemFree"
-      ],
-      "dh": "89f80f78",
-      "paramStorage": [
-        [
-          "p",
-          "Stack[0x4]:4"
-        ]
-      ]
-    },
-    {
       "name": "FatalError",
       "address": "00411620",
       "lines": [

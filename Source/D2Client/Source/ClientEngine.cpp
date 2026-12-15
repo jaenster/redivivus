@@ -73,7 +73,6 @@
 #include "Source/D2CMP/Src/Tilecmp.h"
 #include "Source/D2Client/ClientModeInGame.h"
 #include "Source/D2Client/Engine/Cursor.h"
-#include "Source/D2Client/D2BNetGatewayAccessStr.h"
 #include "Source/D2Client/D2Client.globals.h"
 #include "Source/D2Client/D2SCmdTransactionResultsStrc.h"
 #include "Source/D2Client/D2GfxMemoryStrc.h"
@@ -661,11 +660,11 @@ void __fastcall SpawnTowerMistEffect(D2UnitStrc * pUnit) {
     uint32_t nX;
     uint32_t nY;
     if (pTarget) {
-      nX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pTarget);
-      nY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pTarget);
+      nX = D2Common::Units::GetXPosFromDynamicPathUnit(pTarget);
+      nY = D2Common::Units::GetYPosFromDynamicPathUnit(pTarget);
     } else {
-      nX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit) - 15;
-      nY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit) - 15;
+      nX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit) - 15;
+      nY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit) - 15;
     }
 
     D2SkillArgStrc sSkillArg;
@@ -691,11 +690,11 @@ void __fastcall SpawnOrbMistEffect(D2UnitStrc * pUnit) {
     uint32_t nY;
     if (pTarget) {
       GAME::Wall2::ScheduleSoundSequence(0x124f, 0, 0x15e, 0, 0, 0, 0);
-      nX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pTarget);
-      nY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pTarget);
+      nX = D2Common::Units::GetXPosFromDynamicPathUnit(pTarget);
+      nY = D2Common::Units::GetYPosFromDynamicPathUnit(pTarget);
     } else {
-      nX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit) - 15;
-      nY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit) - 15;
+      nX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit) - 15;
+      nY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit) - 15;
     }
 
     D2SkillArgStrc sSkillArg;
@@ -1113,7 +1112,7 @@ static void __stdcall sRoomFindSpawnPositionForMonster(D2RoomStrc * pRoom, int32
 // 1.14d mac: 001162c0
 void __fastcall SpawnMonstersAroundUnit(D2UnitStrc * pUnit, int32_t nMonsterClassId, int32_t nSpawnCount) {
     D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
-    D2MonStats2Txt* pMonStats2 = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2Inline(nMonsterClassId);
+    D2MonStats2Txt* pMonStats2 = D2Common::DATATBLS::MonsterTbls::MonStatsGetMonStats2(nMonsterClassId);
     if (!pMonStats2) {
       return;
     }
@@ -1682,7 +1681,7 @@ static void __stdcall sMonsterAiIdleWanderBehavior(D2UnitStrc * pTarget, uint32_
 
 // codegen-chosen: the unit's seed rolled as high + a signed 64-bit multiplier * low, which
 // keeps the new high half in a register between the rolls as the original does
-static __forceinline uint32_t CLIENT_RollUnitSeed(D2UnitStrc * pUnit) {
+static inline uint32_t CLIENT_RollUnitSeed(D2UnitStrc * pUnit) {
     const uint64_t lNext = pUnit->sSeed.nSeedHigh + (int64_t)0x6ac690c5 * pUnit->sSeed.nSeedLow;
     pUnit->sSeed.nSeedHigh = (uint32_t)(lNext >> 32);
     pUnit->sSeed.nSeedLow = (uint32_t)lNext;
@@ -1700,7 +1699,7 @@ static void sMonsterIdleApproach(D2UnitStrc * pUnit) {
     int nUnitX;
     int nUnitY;
 
-    if (D2Common::Units::GetAnimModeInline(pUnit) != eD2MonsterAnimMode_ns::Neutral) {
+    if (D2Common::Units::GetAnimMode(pUnit) != eD2MonsterAnimMode_ns::Neutral) {
       return;
     }
 
@@ -1733,12 +1732,12 @@ static void sMonsterIdleApproach(D2UnitStrc * pUnit) {
       nOffsetY = -nOffsetY;
     }
 
-    nTargetX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pTarget);
-    nTargetY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pTarget);
+    nTargetX = D2Common::Units::GetXPosFromDynamicPathUnit(pTarget);
+    nTargetY = D2Common::Units::GetYPosFromDynamicPathUnit(pTarget);
     nTargetX += nOffsetX;
     nTargetY += nOffsetY;
-    nUnitX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
-    nUnitY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
+    nUnitX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+    nUnitY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
     D2Common::PATH::DynamicPath::OverwriteDistanceAndMaxDistance(pUnit->pPath.pDynamicPath, 90);
     sSendMonsterMoveToTargetMessage(1, pUnit, 3 * nTargetX - 2 * nUnitX, 0, 3 * nTargetY - 2 * nUnitY);
 }
@@ -1989,8 +1988,8 @@ static void sSpawnWorldstoneChipDebris(D2UnitStrc * pUnit) {
       rSeed.nSeedLow = sSeed.nSeedLow;
       rSeed.nSeedHigh = sSeed.nSeedHigh;
       nMissileId = (sSeed.nSeedLow & 3) + MISSILE_WorldStoneChip1;
-      nX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit) + D2_SeedRoll(&pUnit->sSeed) % 60 - 30;
-      nY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit) + D2_SeedRoll(&pUnit->sSeed) % 60 - 30;
+      nX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit) + D2_SeedRoll(&pUnit->sSeed) % 60 - 30;
+      nY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit) + D2_SeedRoll(&pUnit->sSeed) % 60 - 30;
       pMissile = UNIT::Missile::CastAttack(pUnit, (eMissilesId)nMissileId, nX, nY, SKILL_Attack, 1);
       if (pMissile) {
         if (D2_SeedRoll(&pUnit->sSeed) & 1) {
@@ -2173,16 +2172,8 @@ D2OverlayTxt * __fastcall OverlayGetLine(int nIndex) {
     return nullptr;
 }
 
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_3(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlagsEx >> 3 & 1;
-}
-
 eD2UnitType __fastcall GetEffectiveUnitType(D2UnitStrc * pUnit) {
-    if (pUnit && !FlagBit_D2UnitStrc_eUnitFlagsEx_3(pUnit)) {
+    if (pUnit && !D2Common::Units::CheckFlagWithMask(pUnit, UNITFLAGEX_ISSHAPESHIFTED)) {
       return UnitGetType(pUnit);
     }
 
@@ -2200,7 +2191,7 @@ eD2UnitType __fastcall GetEffectiveUnitType(D2UnitStrc * pUnit) {
 int __fastcall GetEffectiveAnimMode(D2UnitStrc * pUnit) {
     int nClassId;
     int32_t pnEffectiveAnimMode;
-    if (!FlagBit_D2UnitStrc_eUnitFlagsEx_3(pUnit)) {
+    if (!D2Common::Units::CheckFlagWithMask(pUnit, UNITFLAGEX_ISSHAPESHIFTED)) {
       return D2Common::Units::GetAnimOrSeqMode(pUnit);
     }
 
@@ -2213,7 +2204,7 @@ int __fastcall GetEffectiveAnimMode(D2UnitStrc * pUnit) {
 }
 
 DWORD __fastcall GetEffectiveClassId(D2UnitStrc * pUnit) {
-    if (pUnit && !FlagBit_D2UnitStrc_eUnitFlagsEx_3(pUnit)) {
+    if (pUnit && !D2Common::Units::CheckFlagWithMask(pUnit, UNITFLAGEX_ISSHAPESHIFTED)) {
       return UnitGetClass(pUnit);
     }
 
@@ -2251,7 +2242,5 @@ void __fastcall WardenFreeModuleLibrariesThunk2(D2WardenModuleStrc * pWardenModu
     Warden::FreeModuleLibraries(pWardenModule);
 }
 #endif
-
-static void * keep_0046bd20 = (0 ? (GetDiabloSpawnLightIntensity(*(char * *)0, *(char * *)0, *(char * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Client::Source::ClientEngine

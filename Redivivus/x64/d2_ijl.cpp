@@ -7,7 +7,7 @@
 // (DIBColor = IJL_RGB), rows padded to 4 bytes (DIBPadBytes), DIBWidth x
 // DIBHeight with DIBHeight positive, quality 100, the file name in JPGFile.
 // The renderers fill that buffer from their back buffer top row first
-// (DirectDraw.cpp GetBackBuffer 675, Windowed.cpp 238), and the original's
+// (DirectDraw.cpp GetBackBuffer 667, Windowed.cpp 238), and the original's
 // screenshots come out upright - so a positive DIBHeight is a top-down buffer
 // here, and a negative one is read bottom-up.
 #if !defined(_WIN32)

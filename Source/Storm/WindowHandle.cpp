@@ -282,31 +282,6 @@ void __fastcall LinkedListUnlinkSelf2(StormLinkStrc * pNode) {
     pNode->pNext = 0;
 }
 
-} // namespace Storm::WindowHandle
-
-template<> __attribute__((noinline)) inline void TSList<WNDREC, TSGetLink<WNDREC>>::UnlinkAll() {
-    TSLink<WNDREC>** pBacklink;
-    TSLink<WNDREC>* pNode;
-    while (true) {
-      TSLink<WNDREC>* nNext;
-      pNode = (intptr_t)(TSLink<WNDREC>*)this->m_terminator.m_next > 0 ? (TSLink<WNDREC>*)this->m_terminator.m_next : 0;
-      if (!pNode) {
-        break;
-      }
-
-      nNext = pNode->m_prevlink;
-      if (nNext) {
-        pBacklink = (TSLink<WNDREC>**)D2_StormNextLink(pNode, -1);
-        *pBacklink = nNext;
-        pNode->m_prevlink->m_next = pNode->m_next;
-        pNode->m_prevlink = 0;
-        pNode->m_next = 0;
-      }
-    }
-}
-
-namespace Storm::WindowHandle {
-
 void __fastcall WndDetachAndClearChildren(StormLinkedListStrc * pWindow) {
     StormLinkStrc** pBacklink;
     ((TSList<WNDREC, TSGetLink<WNDREC>>*)pWindow)->UnlinkAll();
@@ -432,10 +407,8 @@ static inline void* STORMLIST_Head(const StormLinkedListStrc* pList) {
 
 // @blizzard FindWindow (SMSG.CPP)
 StormWndRecStrc * __fastcall FindWindow(HWND nHandle) {
-    // ITERATELIST(WNDREC, s_wndlist, curr): the macro's second loop variable iterate_delete is never set here.
-    for (StormWndRecStrc *nRecord = (StormWndRecStrc*)STORMLIST_Head(&gpWndTrackingListHead), *iterate_delete = nullptr;
-         (intptr_t)nRecord > 0;
-         iterate_delete ? (nRecord = nullptr, iterate_delete = nullptr, nRecord) : nRecord = (StormWndRecStrc*)nRecord->link.pNext) {
+    STORM_ITERATE_LIST(StormWndRecStrc, nRecord, (StormWndRecStrc*)STORMLIST_Head(&gpWndTrackingListHead),
+                       (StormWndRecStrc*)nRecord->link.pNext, (StormWndRecStrc*)WndRemoveAndFreeRecord(&gpWndTrackingListHead, nRecord)) {
       if (nRecord->hWnd == nHandle) {
         return nRecord;
       }

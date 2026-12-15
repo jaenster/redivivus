@@ -242,8 +242,8 @@ static uint32_t gnGlideDebugFontTMU = 0; D2_STATIC_GUARD(gnGlideDebugFontTMU, "D
 
 
 // Rounds a texture-memory address up to the next multiple of nAlignment (a power of two).
-// codegen-chosen: one forced-inline helper for both roundings keeps the original register split
-static D2_FORCEINLINE uint32_t RENDERER_GLIDE_AlignTexAddress(uint32_t dwAddress, int32_t nAlignment) {
+// codegen-chosen: one inline helper for both roundings keeps the original register split
+static inline uint32_t RENDERER_GLIDE_AlignTexAddress(uint32_t dwAddress, int32_t nAlignment) {
     if (dwAddress & (nAlignment - 1)) {
       dwAddress = (dwAddress | (nAlignment - 1)) + 1;
     }

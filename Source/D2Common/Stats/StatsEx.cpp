@@ -291,7 +291,7 @@ D2_INLINE int32_t __stdcall GetUnitStat(D2UnitStrc * pUnit, eD2UnitStat eUnitSta
       return 0;
     }
 
-    D2ItemStatCostTxt* pItemStatCostTxt = ITEMS::Items::TXT_ItemStatCost_GetLineInline(eUnitStat);
+    D2ItemStatCostTxt* pItemStatCostTxt = DATATBLS::ItemStats::ItemStatCostGetLine(eUnitStat);
     if (!pItemStatCostTxt) {
       return 0;
     }
@@ -1297,7 +1297,7 @@ int32_t __stdcall GetItemStatBonusValues(D2UnitStrc * pItem, uint32_t nStatIndex
 // 1.14d mac: 00193e18
 int32_t __fastcall CalcCombinedStatValue(D2StatListExStrc * pStatList, int32_t nStatShifted) {
     const int nStatId = nStatShifted >> 0x10 & 0xffff;
-    D2ItemStatCostTxt* pItemStatCostLine = ITEMS::Items::TXT_ItemStatCost_GetLineInline(nStatId);
+    D2ItemStatCostTxt* pItemStatCostLine = DATATBLS::ItemStats::ItemStatCostGetLine(nStatId);
     if (!pItemStatCostLine) {
       return 0;
     }
@@ -1522,7 +1522,7 @@ int32_t __fastcall ApplyComplexStatFormula(D2StatListExStrc * pStatList, int32_t
         break;
       }
 
-      D2ItemStatCostTxt* pOpStatCostTxt = ITEMS::Items::TXT_ItemStatCost_GetLineInline(wOpStat);
+      D2ItemStatCostTxt* pOpStatCostTxt = DATATBLS::ItemStats::ItemStatCostGetLine(wOpStat);
       int32_t nOpStatKey = wOpStat << 0x10;
       int32_t nOpStatValue = ApplyComplexStatFormula(pStatList, nOpStatKey, pOpStatCostTxt, pUnitOwner);
       sSetFullStatValue(nOpStatKey, nOpStatValue, pOpStatCostTxt, pUnitOwner, pStatList);
@@ -1585,7 +1585,7 @@ int32_t __fastcall ApplyComplexStatFormula(D2StatListExStrc * pStatList, int32_t
           break;
         }
 
-        D2ItemStatCostTxt* pDependentStatCostTxt = ITEMS::Items::TXT_ItemStatCost_GetLineInline(wDependentStat);
+        D2ItemStatCostTxt* pDependentStatCostTxt = DATATBLS::ItemStats::ItemStatCostGetLine(wDependentStat);
         int32_t nDependentStatKey = wDependentStat << 0x10;
         int32_t nDependentValue = ApplyComplexStatFormula(pStatList, nDependentStatKey, pDependentStatCostTxt, pUnitOwner);
         sSetFullStatValue(nDependentStatKey, nDependentValue, pDependentStatCostTxt, pUnitOwner, pStatList);
@@ -1684,7 +1684,7 @@ void __stdcall DetachAndRecalc(D2StatListExStrc * pStatListEx) {
       D2StatStrc* pStat = pStatListEx->sFullStats.pStatInfo;
       D2StatStrc* pStatEnd = &pStat[pStatListEx->sFullStats.wStatCount];
       for (; pStat < pStatEnd; pStat++) {
-        D2ItemStatCostTxt* pItemStatCostTxt = ITEMS::Items::TXT_ItemStatCost_GetLineInline(pStat->uKey.nPackedStatId >> 16 & 0xffff);
+        D2ItemStatCostTxt* pItemStatCostTxt = DATATBLS::ItemStats::ItemStatCostGetLine(pStat->uKey.nPackedStatId >> 16 & 0xffff);
         if (pItemStatCostTxt && pItemStatCostTxt->bHasOp4Or5Dependency) {
           anOp45Stats[nOp45Count] = pStat->uKey.nPackedStatId;
           nOp45Count++;
@@ -1692,7 +1692,7 @@ void __stdcall DetachAndRecalc(D2StatListExStrc * pStatListEx) {
       }
 
       for (int32_t nOp45Idx = 0; nOp45Idx < nOp45Count; nOp45Idx++) {
-        D2ItemStatCostTxt* pItemStatCostTxt = ITEMS::Items::TXT_ItemStatCost_GetLineInline(anOp45Stats[nOp45Idx] >> 16 & 0xffff);
+        D2ItemStatCostTxt* pItemStatCostTxt = DATATBLS::ItemStats::ItemStatCostGetLine(anOp45Stats[nOp45Idx] >> 16 & 0xffff);
         if (pItemStatCostTxt) {
           ApplyComplexStatFormula(pStatListEx, anOp45Stats[nOp45Idx], pItemStatCostTxt, nullptr);
         }
@@ -1706,7 +1706,7 @@ void __stdcall DetachAndRecalc(D2StatListExStrc * pStatListEx) {
       D2StatStrc* pStatEnd = &pStat[pStatsArray->wStatCount];
       if (bNoDamageStats) {
         for (; pStat < pStatEnd; pStat++) {
-          D2ItemStatCostTxt* pItemStatCostTxt = ITEMS::Items::TXT_ItemStatCost_GetLineInline(pStat->uKey.nPackedStatId >> 16 & 0xffff);
+          D2ItemStatCostTxt* pItemStatCostTxt = DATATBLS::ItemStats::ItemStatCostGetLine(pStat->uKey.nPackedStatId >> 16 & 0xffff);
           if (pItemStatCostTxt && !(pItemStatCostTxt->aItemStatFlags[0] & Fog::BitBuffer::gadwBitMasks[2])) {
             PropagateStatChange(pParent, pStat->uKey.nPackedStatId, -pStat->nStatValue, pOwner);
           }
@@ -1834,11 +1834,13 @@ void __stdcall AttachStatListToUnit(D2UnitStrc * pOp45Owner, D2StatListExStrc * 
     }
 
     DetachAndRecalc(pStatsEx);
-    for (D2StatListExStrc* pAncestor = pUnitStatsEx; pAncestor; pAncestor = pAncestor->sStatList.pParent) {
+    D2StatListExStrc* pAncestor = pUnitStatsEx;
+    do {
       if (pStatsEx == pAncestor) {
         return;
       }
-    }
+      pAncestor = pAncestor->sStatList.pParent;
+    } while (pAncestor);
 
     if (pStatsEx->sStatList.nFlags & 4) {
       pUnitStatsEx->sStatList.nFlags |= 2;
@@ -1876,12 +1878,13 @@ void __stdcall AttachStatListToUnit(D2UnitStrc * pOp45Owner, D2StatListExStrc * 
       D2StatStrc* pStat = pEffectiveStats->pStatInfo;
       D2StatStrc* pStatEnd = &pStat[pEffectiveStats->wStatCount];
       int32_t nOp45Count = 0;
-      for (; pStat < pStatEnd; pStat++) {
+      while (pStat < pStatEnd) {
         int32_t nPackedStatId = pStat->uKey.nPackedStatId;
-        D2ItemStatCostTxt* pItemStatCostTxt = ITEMS::Items::TXT_ItemStatCost_GetLineInline(nPackedStatId >> 16 & 0xffff);
+        D2ItemStatCostTxt* pItemStatCostTxt = DATATBLS::ItemStats::ItemStatCostGetLine(nPackedStatId >> 16 & 0xffff);
         if (pItemStatCostTxt && pItemStatCostTxt->bHasOp4Or5Dependency) {
           anOp45Stats[nOp45Count++] = nPackedStatId;
         }
+        pStat++;
       }
 
       for (int32_t nOp45Idx = 0; nOp45Idx < nOp45Count; nOp45Idx++) {
@@ -1906,7 +1909,7 @@ void __stdcall AttachStatListToUnit(D2UnitStrc * pOp45Owner, D2StatListExStrc * 
       pStatsEx->sStatList.nFlags = dwListFlags | 0x40000000;
       for (; pStat < pStatEnd; pStat++) {
         int32_t nPackedStatId = pStat->uKey.nPackedStatId;
-        D2ItemStatCostTxt* pItemStatCostTxt = ITEMS::Items::TXT_ItemStatCost_GetLineInline(nPackedStatId >> 16 & 0xffff);
+        D2ItemStatCostTxt* pItemStatCostTxt = DATATBLS::ItemStats::ItemStatCostGetLine(nPackedStatId >> 16 & 0xffff);
         if (pItemStatCostTxt && !(pItemStatCostTxt->aItemStatFlags[0] & Fog::BitBuffer::gadwBitMasks[2])) {
           PropagateStatChange(pUnitStatsEx, nPackedStatId, pStat->nStatValue, pOwner);
         }
@@ -2276,7 +2279,7 @@ void __stdcall ItemUpdateStatsAfterSocketing(D2UnitStrc * pUnit, D2UnitStrc * pU
 
     for (D2StatStrc* pStat = pItemStatsEx->sFullStats.pStatInfo, *pStatEnd = &pStat[pItemStatsEx->sFullStats.wStatCount]; pStat < pStatEnd; pStat++) {
       uint16_t wStatIndex = pStat->uKey.sKey.wStatIndex;
-      D2ItemStatCostTxt* pStatCostTxt = ITEMS::Items::TXT_ItemStatCost_GetLineInline(wStatIndex);
+      D2ItemStatCostTxt* pStatCostTxt = DATATBLS::ItemStats::ItemStatCostGetLine(wStatIndex);
       switch (pStatCostTxt->op) {
         case STATOP_BY_TIME:
         case STATOP_BY_TIME_PERCENT: {
@@ -2288,7 +2291,7 @@ void __stdcall ItemUpdateStatsAfterSocketing(D2UnitStrc * pUnit, D2UnitStrc * pU
               break;
             }
 
-            D2ItemStatCostTxt* pOpStatCostTxt = ITEMS::Items::TXT_ItemStatCost_GetLineInline(wOpStat);
+            D2ItemStatCostTxt* pOpStatCostTxt = DATATBLS::ItemStats::ItemStatCostGetLine(wOpStat);
             int32_t nOpStatKey = wOpStat << 0x10;
             int32_t nOpStatValue = CalcCombinedStatValue(pUnit->pStatsEx, nOpStatKey);
             sSetFullStatValue(nOpStatKey, nOpStatValue, pOpStatCostTxt, pUnit, pUnit->pStatsEx);
@@ -2581,7 +2584,5 @@ int32_t __fastcall UnitsGetStatValueByType(eD2UnitStat eUnitStat, int32_t nQuery
 
     return 0;
 }
-
-static void * keep_00624c60 = (0 ? (FindStatByKeyInline(*(int32_t *)0, *(D2StatInfoStrc * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Common::Stats::StatsEx

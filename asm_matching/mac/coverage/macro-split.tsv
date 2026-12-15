@@ -100,9 +100,9 @@ Source/D2Client/Warden/WardenClient.cpp	817	NOTWIN	Win: Warden LoadModule writes
 Source/D2Client/Warden/WardenMac.cpp	12	NOTWIN	Mac: Update/Cleanup/Initialize/HandleServerPacket empty stubs = portable no-Warden replacement
 Source/D2Common/DataTbls/DataTbls.cpp	2195	MAC	Mac: DATATBLS_SwapTableRecords -> Fog TXT_SwapTableRecords (shared Fog Excel); no Carbon
 Source/D2Common/DataTbls/DataTbls.h	159	MAC	Mac: decl DATATBLS_SwapTableRecords
-Source/D2Common/DataTbls/MonsterTbls.cpp	463	MAC	Mac: monstats DATATBLS_SwapTableRecords fix-up
-Source/D2Common/DataTbls/MonsterTbls.cpp	2422	MAC	Mac: monpreset DATATBLS_SwapTableRecords fix-up
-Source/D2Common/Txt/Cube.cpp	851	MAC	Mac: cubemain DATATBLS_SwapTableRecords fix-up
+Source/D2Common/DataTbls/MonsterTbls.cpp	454	MAC	Mac: monstats DATATBLS_SwapTableRecords fix-up
+Source/D2Common/DataTbls/MonsterTbls.cpp	2292	MAC	Mac: monpreset DATATBLS_SwapTableRecords fix-up
+Source/D2Common/Txt/Cube.cpp	642	MAC	Mac: cubemain DATATBLS_SwapTableRecords fix-up
 Source/D2Game/Game/Server.cpp	2611	CARBON	Win: QServerPlayerMessageThread + CreateThread; absent from Mac binary; CreateThread is Win32PosixKernel.h
 Source/D2Game/Game/Task.cpp	590	CARBON	Win: StaticInitTaskQueueCriticalSections (_eh_vector_constructor_iterator_ shimmed in d2_platform.h, InitCriticalSection); modern needs CS init
 Source/D2Game/Game/Task.cpp	602	CARBON	Win: StaticFiniTaskQueueCriticalSections _eh_vector_destructor_iterator_ + DeleteCriticalSection thunk
@@ -181,8 +181,6 @@ Source/D2Launch/Src/MainMenus.cpp	30	CARBON	Mac: #include MacShell/MacShell.h
 Source/D2Launch/Src/MainMenus.cpp	4175	MAC	Mac: gbCinematicsMenuShown/fpInsertPlayCd uint8_t vs uint32_t (1.14d Mac data layout)
 Source/D2Launch/Src/MainMenus.cpp	4184	MAC	Mac: fpLoadAllMediaMpqCallback global vs Win static (1.14d Mac linkage)
 Source/D2Launch/Src/MainMenus.cpp	4190	MAC	Mac: gbCdCheckPassed uint8_t[25] vs uint32_t[25]
-Source/D2Launch/Src/MainMenus.cpp	4238	CARBON	Win: thunk -> Storm CompressDestroyEncoderContext (Windows Storm only, not StormMac)
-Source/D2Launch/Src/MainMenus.cpp	4244	CARBON	Win: thunk -> Storm CompressDestroyEncoderContext (Windows Storm only, not StormMac)
 Source/D2Launch/Src/MainMenus.cpp	5722	MAC	Mac: szFileNameBase[15] for "MacCredits.txt"
 Source/D2Launch/Src/MainMenus.cpp	5730	MAC	Mac: memcpy "MacCredits.txt" vs "Credits.txt"
 Source/D2Launch/Src/MainMenus.cpp	6099	CARBON	Mac: MAC_ProcessEvents (MacShell)
@@ -230,29 +228,29 @@ Source/D2Rave/Src/raveSmack.cpp	13	CARBON	Mac PPC: QuickDraw 3D RAVE (QA*), Draw
 Source/D2Rave/Src/raveSprite.cpp	16	CARBON	Mac PPC: QuickDraw 3D RAVE (QA*), DrawSprocket, D2Rave renderer internals
 Source/D2Rave/Src/raveVertex.cpp	8	CARBON	Mac PPC: QuickDraw 3D RAVE (QA*), DrawSprocket, D2Rave renderer internals
 Source/D2Rave/Src/raveWall.cpp	12	CARBON	Mac PPC: QuickDraw 3D RAVE (QA*), DrawSprocket, D2Rave renderer internals
-Source/D2Sound/D2SoundRoot.cpp	13	CARBON	Mac: gbSoundHardwareAccelerationOff byte, no driver scan (Win32Mac DirectSound); Win: gnSoundHardwareAcceleration
-Source/D2Sound/D2SoundRoot.cpp	24	NOTWIN	Win: DetectLegacySoundDrivers DirectSoundEnumerate callback matching Win9x .VXD driver names
-Source/D2Sound/D2SoundRoot.cpp	72	CARBON	Mac: no primary-buffer 3D mode (Win32Mac DirectSound); Win: gbDSoundPrimaryBufferMode
-Source/D2Sound/D2SoundRoot.cpp	87	CARBON	Mac: quality byte doubled, EAX2-only (Win32Mac DirectSound shape); Win: gnSoundQualityMode
-Source/D2Sound/D2SoundRoot.cpp	95	CARBON	Win: GetEAXEnabledFlag; Mac drops it, Win32Mac has no EAX set on samples
-Source/D2Sound/D2SoundRoot.cpp	103	CARBON	Mac: gbSoundHardwareAccelerationOff^1 (Win32Mac DirectSound); Win: gnSoundHardwareAcceleration
+Source/D2Sound/Sound.cpp	50	CARBON	Mac: gbSoundHardwareAccelerationOff byte, no driver scan (Win32Mac DirectSound); Win: gnSoundHardwareAcceleration
+Source/D2Sound/Sound.cpp	61	NOTWIN	Win: DetectLegacySoundDrivers DirectSoundEnumerate callback matching Win9x .VXD driver names
+Source/D2Sound/Sound.cpp	136	CARBON	Mac: no primary-buffer 3D mode (Win32Mac DirectSound); Win: gbDSoundPrimaryBufferMode
+Source/D2Sound/Sound.cpp	151	CARBON	Mac: quality byte doubled, EAX2-only (Win32Mac DirectSound shape); Win: gnSoundQualityMode
+Source/D2Sound/Sound.cpp	159	CARBON	Win: GetEAXEnabledFlag; Mac drops it, Win32Mac has no EAX set on samples
+Source/D2Sound/Sound.cpp	167	CARBON	Mac: gbSoundHardwareAccelerationOff^1 (Win32Mac DirectSound); Win: gnSoundHardwareAcceleration
 Source/D2Sound/D2SoundUntil.cpp	147	NOTWIN	Win: CreateFileMappingA/MapViewOfFile + VerQueryValueA reading a VXD/PE version resource
 Source/D2Sound/D2SoundUntil.cpp	271	MAC	Mac: SOUND_FreeAllSoundSmps loop over D2SoundSmpFree (Windows inlines); calls nothing Carbon
-Source/D2Sound/Sound.cpp	24	CARBON	Win: gpEAXInterface1 IDirectSound3DBuffer; Win32Mac DirectSound has no 3D buffer
-Source/D2Sound/Sound.cpp	33	CARBON	Mac: byte flags, no primary-buffer/driver-scan vars (Win32Mac DirectSound); Win: BOOL/uint32 set
-Source/D2Sound/Sound.cpp	58	CARBON	Win: gpEAXInterface1->Release (IDirectSound3DBuffer absent in Win32Mac)
-Source/D2Sound/Sound.cpp	80	CARBON	Win: EAX1 IKsPropertySet::Set + ClampAttenuation; Win32Mac offers EAX2 only
-Source/D2Sound/Sound.cpp	88	CARBON	SOUND_EAX_SET_IS_EAX2 macro: Mac byte flag vs ==2, follows Win32Mac EAX2-only shape
-Source/D2Sound/Sound.cpp	137	CARBON	Mac: InitDirectSound without 3D buffer/driver delay (Win32MacDirectSound.h); Win: DirectSoundCreate, QueryInterface 3D
-Source/D2Sound/Sound.cpp	381	MIXED	split: Mac Init CARBON (D2_MAC_CARBON); in the Windows one the VXD driver scan locals and code defined(_WIN32), the retry ladder for any !CARBON build. Mac: retry ladder (Win32Mac DS); Win: DirectSoundEnumerateA, GetWindowsDirectoryA, VXD version scan + retry ladder
+Source/D2Sound/Sound.cpp	25	CARBON	Win: gpEAXInterface1 IDirectSound3DBuffer; Win32Mac DirectSound has no 3D buffer
+Source/D2Sound/Sound.cpp	34	CARBON	Mac: byte flags, no primary-buffer/driver-scan vars (Win32Mac DirectSound); Win: BOOL/uint32 set
+Source/D2Sound/Sound.cpp	111	CARBON	Win: gpEAXInterface1->Release (IDirectSound3DBuffer absent in Win32Mac)
+Source/D2Sound/Sound.cpp	215	CARBON	Win: EAX1 IKsPropertySet::Set + ClampAttenuation; Win32Mac offers EAX2 only
+Source/D2Sound/Sound.cpp	223	CARBON	SOUND_EAX_SET_IS_EAX2 macro: Mac byte flag vs ==2, follows Win32Mac EAX2-only shape
+Source/D2Sound/Sound.cpp	320	CARBON	Mac: InitDirectSound without 3D buffer/driver delay (Win32MacDirectSound.h); Win: DirectSoundCreate, QueryInterface 3D
+Source/D2Sound/Sound.cpp	568	MIXED	split: Mac Init CARBON (D2_MAC_CARBON); in the Windows one the VXD driver scan locals and code defined(_WIN32), the retry ladder for any !CARBON build. Mac: retry ladder (Win32Mac DS); Win: DirectSoundEnumerateA, GetWindowsDirectoryA, VXD version scan + retry ladder
 Source/D2Sound/Sound.data.h	25	CARBON	Mac: bool externs for 3D/quality/EAX flags (Win32Mac DS shape); Win: BOOL + g_bSoundDriverScanComplete
 Source/D2Sound/Sound.h	20	CARBON	Win32 SDK stand-ins, off where a Win32 layer owns the types (Win32Mac or Win32Posix): fwd-declares WAVEFORMATEX for non-Win non-Mac.
 Source/D2Sound/Sound.h	45	CARBON	Win32 SDK stand-ins, off where a Win32 layer owns the types (Win32Mac or Win32Posix): defines packed WAVEFORMATEX for non-Win non-Mac.
-Source/D2Sound/Src/D2SoundFast.cpp	76	MAC	Mac: SOUND_AMBIENT_ENTRY_COUNT compile-time sizeof (clang folds the count); calls nothing Carbon
-Source/D2Sound/Src/D2SoundFast.cpp	88	MAC	Mac: folded ambient count check in sGetAmbientSoundEntry; Win: runtime count compare; both portable
-Source/D2Sound/Src/D2SoundFast.cpp	137	MAC	Mac: ResetAmbientSoundFlags loop over compile-time count; portable, 1.14d Mac shape
-Source/D2Sound/Src/D2SoundFast.cpp	226	MAC	Mac: PlayNextAmbientSound via PlayMusicFile, rand(); portable 1.14d Mac shape
-Source/D2Sound/Src/D2SoundFast.cpp	403	MAC	SOUND_MIXER_TYPE_COUNT 4 on Mac vs 3: the Mac 'Sound Mixer' pref limit (SRegLoadValue)
+Source/D2Sound/Src/D2SoundStrm.cpp	63	MAC	Mac: SOUND_AMBIENT_ENTRY_COUNT compile-time sizeof (clang folds the count); calls nothing Carbon
+Source/D2Sound/Src/D2SoundStrm.cpp	75	MAC	Mac: folded ambient count check in sGetAmbientSoundEntry; Win: runtime count compare; both portable
+Source/D2Sound/Src/D2SoundStrm.cpp	191	MAC	Mac: ResetAmbientSoundFlags loop over compile-time count; portable, 1.14d Mac shape
+Source/D2Sound/Src/D2SoundStrm.cpp	280	MAC	Mac: PlayNextAmbientSound via PlayMusicFile, rand(); portable 1.14d Mac shape
+Source/D2Sound/Src/D2SoundSettings.cpp	42	MAC	SOUND_MIXER_TYPE_COUNT 4 on Mac vs 3: the Mac 'Sound Mixer' pref limit (SRegLoadValue)
 Source/D2Sound/Src/D2SoundSmp.cpp	30	CARBON	static_assert D2SoundSmpStrc 0x58 on Mac vs 0x60: no 3D/EAX pointers, Win32Mac DirectSound shape
 Source/D2Sound/Src/D2SoundSmp.cpp	195	CARBON	Mac: sCreateSoundBuffer without 3D caps/QueryInterface (Win32Mac DS, clang fastcc); Win: QueryInterface/QuerySupport
 Source/D2Sound/Src/D2SoundSmp.cpp	459	CARBON	Win: pDS3DBuffer->SetPosition; Win32Mac DirectSound has no IDirectSound3DBuffer
@@ -263,7 +261,7 @@ Source/D2Sound/Src/D2SoundSmp.cpp	825	CARBON	Win: IDirectSound3DBuffer local; Wi
 Source/D2Sound/Src/D2SoundSmp.cpp	856	CARBON	Mac: SetPan(0x80); Win: SetMaxDistance/SetMinDistance/Set3DPosition (3D buffer absent in Win32Mac)
 Source/D2Sound/Src/D2SoundSmp.cpp	915	CARBON	Mac: Wnd_ReturnZero (Win32Mac IsIconic stub); Win: IsIconic
 Source/D2Sound/Src/D2SoundSmp.cpp	1038	CARBON	Mac: Win32Mac 7-arg CreateThread with thread name; Win: CreateThread
-Source/D2Sound/Src/D2SoundStrm.cpp	9	MAC	Mac: PlayMusicFile, Mac unit placement of the play step; portable SOUNDSMP_* calls only
+Source/D2Sound/Src/D2SoundStrm.cpp	51	MAC	Mac: PlayMusicFile, Mac unit placement of the play step; portable SOUNDSMP_* calls only
 Source/D2Uni/D2Uni.h	14	CARBON	classic PPC Toolbox: EventRecord/Point Mac renderer slots (ProcessEvent, GlobalToLocal)
 Source/D2Uni/Src/dspCore.cpp	19	CARBON	classic PPC: DrawSprocket DSpContext_*, QuickDraw CopyBits
 Source/D2Uni/Src/qdCore.cpp	17	CARBON	classic PPC: QuickDraw/Palette Mgr (ActivatePalette, CopyBits, GetDeviceList, HLock, DisposeWindow)
@@ -276,13 +274,13 @@ Source/D2Win/Src/D2WinEditBox.cpp	16	CARBON	Mac: #include <Carbon/Carbon.h>
 Source/D2Win/Src/D2WinEditBox.cpp	116	MIXED	split: Scrap Manager Get/SetClipboardText CARBON, Windows clipboard their !CARBON side; gbSuppressClipboardSet + HandleMenuCommand stay MAC. Mac: Carbon Scrap GetCurrentScrap/GetScrapFlavorData/PutScrapFlavor (CARBON) + D2WINEDITBOX_HandleMenuCommand Edit-menu keys (MAC)
 Source/D2Win/Src/D2WinEditBox.cpp	191	CARBON	Win: clipboard OpenClipboard/GetClipboardData/SetClipboardData/GlobalAlloc; nested in else of D2WinEditBox.cpp:116
 Source/D2Win/Src/D2WinEditBox.h	73	MAC	Mac: decl D2WINEDITBOX_HandleMenuCommand (Edit menu Cmd-X/C/V)
-Source/D2Win/Src/D2WinMain.cpp	40	CARBON	Mac: #include MacShell/MacShell.h
-Source/D2Win/Src/D2WinMain.cpp	845	CARBON	Mac: empty HandleSystemCommand; Win: SC_ handling MonitorFromWindow/GetMonitorInfoA/SetWindowPos/GetWindowPlacement
-Source/D2Win/Src/D2WinMain.cpp	1157	MAC	Mac: D2WIN_HandleEditMenuCommand -> D2WINEDITBOX_HandleMenuCommand, SMsgBreakHandlerChain
-Source/D2Win/Src/D2WinMain.cpp	1340	CARBON	Mac: MAC_ProcessEvents (MacShell)
-Source/D2Win/Src/D2WinMain.cpp	1399	CARBON	Win: tagTRACKMOUSEEVENT local for TrackMouseEvent (Win32Mac lacks it)
-Source/D2Win/Src/D2WinMain.cpp	1404	CARBON	Win: TrackMouseEvent(TME_LEAVE) (Win32Mac lacks it)
-Source/D2Win/Src/D2WinMain.cpp	1567	MAC	Mac: D2WINMAIN_SetActivationCallback + gpfnActivationCallback (app activate/deactivate)
+Source/D2Win/Src/D2WinMain.cpp	42	CARBON	Mac: #include MacShell/MacShell.h
+Source/D2Win/Src/D2WinMain.cpp	970	CARBON	Mac: empty HandleSystemCommand; Win: SC_ handling MonitorFromWindow/GetMonitorInfoA/SetWindowPos/GetWindowPlacement
+Source/D2Win/Src/D2WinMain.cpp	1279	MAC	Mac: D2WIN_HandleEditMenuCommand -> D2WINEDITBOX_HandleMenuCommand, SMsgBreakHandlerChain
+Source/D2Win/Src/D2WinMain.cpp	1445	CARBON	Mac: MAC_ProcessEvents (MacShell)
+Source/D2Win/Src/D2WinMain.cpp	1502	CARBON	Win: tagTRACKMOUSEEVENT local for TrackMouseEvent (Win32Mac lacks it)
+Source/D2Win/Src/D2WinMain.cpp	1502	CARBON	Win: TrackMouseEvent(TME_LEAVE) (Win32Mac lacks it)
+Source/D2Win/Src/D2WinMain.cpp	1656	MAC	Mac: D2WINMAIN_SetActivationCallback + gpfnActivationCallback (app activate/deactivate)
 Source/D2gfx/Mac/D2GFXMac.h	7	CARBON	Mac D2gfx renderer table/surface/tile blitter decls; includes StormMac/H/StormApi.h
 Source/D2gfx/Mac/D2GFXMacForward.cpp	11	CARBON	Mac renderer-table forwarders (pfnSlot2C.. take EventRecord/Point, Carbon types), FUN_002b6035
 Source/D2gfx/Mac/D2GFXMacHelper.cpp	12	CARBON	Mac renderer helper-table slots: surface, palette shift tables (Mac D2gfx renderer architecture)
@@ -402,14 +400,14 @@ Source/Fog/Memory.cpp	479	NOTWIN	Win: call to OutOfMemoryHandler (GlobalMemorySt
 Source/Fog/Memory.cpp	719	NOTWIN	Win: call to OutOfMemoryHandler (GlobalMemoryStatus report, NOTWIN def); Mac: nothing
 Source/Fog/Memory.cpp	722	NOTWIN	Win: RaiseException(0xe0000001) SEH on pool-system exhaustion; Mac: nothing
 Source/Fog/Memory.cpp	1038	MAC	Mac: MEMORY_HookReturnsZeroA/B, two empty 1.14d Mac hooks returning 0; plain C
-Source/Fog/Source/SFile.cpp	219	NOTWIN	Win: SHGetFolderPathA (shell folders), SafeCreateDirectoryTree
-Source/Fog/Source/SFile.cpp	261	NOTWIN	Win: SHGetFolderPathA, PathGetKnownFolderPath (shell folders)
-Source/Fog/Source/SFile.cpp	291	NOTWIN	Win: MoveDirectoryRecursive (FindFirstFileA/MoveFileA/RemoveDirectoryA), only for registry save-path migration
-Source/Fog/Source/SFile.cpp	369	NOTWIN	Win: GetAndCreateSavePath via SRegLoadString/SRegSaveString (registry) + shell-folder save path
-Source/Fog/Source/SFile.cpp	452	NOTWIN	Mac: FOG_AppendBackslash/GetInstallPath/GetSavePath, plain C; LAYER (GetExecutableDirectory->GetModuleFileNameA)
-Source/Fog/Source/SFile.cpp	664	NOTWIN	Win: LogCpuInfo (cpuid / rdtsc benchmark, Windows-only CPU query)
-Source/Fog/Source/SFile.cpp	668	MAC	Win: logs "Application Path" via FileToolsGetExecutableFolderPath (GetModuleFileNameA, in Win32Mac); 1.14d Mac omits it
-Source/Fog/Source/SFile.cpp	678	MAC	Mac: "BOOL" declaration of bGotName, needed because the preceding block (which declares it) is omitted on Mac
+Source/Fog/Src/ErrorManager.cpp	295	NOTWIN	Win: SHGetFolderPathA (shell folders), SafeCreateDirectoryTree
+Source/Fog/Src/ErrorManager.cpp	358	NOTWIN	Win: SHGetFolderPathA, PathGetKnownFolderPath (shell folders)
+Source/Fog/Src/ErrorManager.cpp	637	NOTWIN	Win: MoveDirectoryRecursive (FindFirstFileA/MoveFileA/RemoveDirectoryA), only for registry save-path migration
+Source/Fog/Src/ErrorManager.cpp	726	NOTWIN	Win: GetAndCreateSavePath via SRegLoadString/SRegSaveString (registry) + shell-folder save path
+Source/Fog/Src/ErrorManager.cpp	769	NOTWIN	Mac: FOG_AppendBackslash/GetInstallPath/GetSavePath, plain C; LAYER (GetExecutableDirectory->GetModuleFileNameA)
+Source/Fog/Src/ErrorManager.cpp	563	NOTWIN	Win: LogCpuInfo (cpuid / rdtsc benchmark, Windows-only CPU query)
+Source/Fog/Src/ErrorManager.cpp	567	MAC	Win: logs "Application Path" via FileToolsGetExecutableFolderPath (GetModuleFileNameA, in Win32Mac); 1.14d Mac omits it
+Source/Fog/Src/ErrorManager.cpp	577	MAC	Mac: "BOOL" declaration of bGotName, needed because the preceding block (which declares it) is omitted on Mac
 Source/Fog/Source/SFile.h	22	CARBON	Win32 SDK stand-ins, off where a Win32 layer owns the types (Win32Mac or Win32Posix): no-layer fallback _SYSTEM_INFO/_WIN32_FIND_DATAA; Win32Mac.h supplies them.
 Source/Fog/Source/SFile.h	105	NOTWIN	Win: GetAndCreateSavePath (registry+SHGetFolderPath); Mac: FOG_GetSavePath exe dir+"Save\" LAYER (GetModuleFileNameA)
 Source/Fog/Src/AsyncData.cpp	281	CARBON	Win: SetPriority -> Storm SetRequestPriorityByBuffer; absent from Mac binary (StormMac SFilePrioritizeRequest)
@@ -423,28 +421,38 @@ Source/Fog/Src/D2QSSocket.cpp	29	CARBON	Mac: D2_NEW_AT size 0x1a8, Win32Mac pthr
 Source/Fog/Src/D2QSSocket.cpp	33	CARBON	Win: D2_NEW_AT size 0x194, other half of Win32Mac layout split
 Source/Fog/Src/D2QSSocket.cpp	300	CARBON	Mac: CreateThread with extra thread-name arg (Win32MacKernel.h signature); Win: plain CreateThread
 Source/Fog/Src/D2QSSocket.cpp	313	CARBON	Win: Init (CreateEventA, CreateThread, normal Win32); absent from Mac binary; Win32PosixKernel.h declares both
-Source/Fog/Src/ErrorManager.cpp	21	CARBON	Mac: #include CoreServices.h + MacShell.h
-Source/Fog/Src/ErrorManager.cpp	49	CARBON	Mac: zero-init _RTL_CRITICAL_SECTION = Win32Mac pthread_mutex_t typedef
-Source/Fog/Src/ErrorManager.cpp	53	CARBON	Win: _RTL_CRITICAL_SECTION field initializer (DebugInfo/LockCount), Win layout vs Win32Mac pthread mutex
-Source/Fog/Src/ErrorManager.cpp	132	NOTWIN	Win: GetParentProcessId via CreateToolhelp32Snapshot/Process32First/Next (ToolHelp)
-Source/Fog/Src/ErrorManager.cpp	156	NOTWIN	Win: OpenProcess, GetModuleFileNameExA (process module query)
-Source/Fog/Src/ErrorManager.cpp	171	NOTWIN	Win: WriteCrashReportProcessInfo: AllocateAndInitializeSid, CheckTokenMembership, parent process (crash report)
-Source/Fog/Src/ErrorManager.cpp	277	MIXED	split: CRASHY_* prototypes CARBON; gaMacLanguageNames + portable WriteCrashReportProcessInfo NOTWIN (!defined(_WIN32)). Mac: CRASHY_* decls (Mac crash lib) + portable WriteCrashReportProcessInfo via _3rdparty::crashy::Printf
-Source/Fog/Src/ErrorManager.cpp	347	NOTWIN	Win: InitializeSystemInfo: GetVersionExA, GlobalMemoryStatus(Ex), GetSystemInfo (OS/version queries)
-Source/Fog/Src/ErrorManager.cpp	540	CARBON	Win: OutputDebugStringIfCapsLock: GetAsyncKeyState, OutputDebugStringA (in Win32Mac and Win32Posix); absent from Mac bin
-Source/Fog/Src/ErrorManager.cpp	569	NOTWIN	Win: Fog exception filter DumpLog: CRASH_DumpRegisters, CRASH_EnumerateThreads, CRASH_FormatStackTrace, CrashDumpWriterThread
-Source/Fog/Src/ErrorManager.cpp	680	CARBON	Mac: DumpLog via CRASHY_Exit/CRASHY_WriteThreadBacktrace/CRASHY_WriteModules (Mac crash library entry points)
-Source/Fog/Src/ErrorManager.cpp	764	NOTWIN	Win: CrashFillupCrashTxt: CRASH_DumpThreadContext, CRASH_DumpRegisters, CRASH_EnumerateThreads (crash dump)
-Source/Fog/Src/ErrorManager.cpp	873	CARBON	Mac: CrashFillupCrashTxt via CRASHY_WriteThreadBacktrace/Registers/OtherThreadBacktraces (Mac crash lib)
-Source/Fog/Src/ErrorManager.cpp	1075	NOTWIN	Win: InitErrorManager: LoadStackCrawlDbgHelp, CRASH_SetExceptionHandler, SRegLoadValue; the POSIX one is its own block after FOG_InitErrorManager (D2_BACKEND_POSIX)
-Source/Fog/Src/ErrorManager.cpp	5272	CARBON	Mac: FSFindFolder, FSGetCatalogInfo, PATH_MakeMacPathToken (Win32Mac), "\p" string
-Source/Fog/Src/ErrorManager.cpp	5295	NOTWIN	Mac: ERRORMANAGER_ReturnTrue/ReturnFalse stubs (no crash dump; Bnclient Mac caller); portable, any non-Windows build may call them
-Source/Fog/Src/ErrorManager.cpp	5308	CARBON	Mac: FOG_InitErrorManager: Gestalt, MAC_GetSharedSupportPath, CRASHY_SetCrashCallback, SERR_SetDisplayErrorCallback; its portable half is the POSIX InitErrorManager
-Source/Fog/Src/ErrorManager.cpp	5463	CARBON	Mac: FOG_GetFramePointer, only used by D2gfx/Mac renderer (fp_fatal / FRAMEPOINTER_FATAL)
+Source/Fog/Src/ErrorManager.cpp	22	CARBON	Mac: #include CoreServices.h + MacShell.h
+Source/Fog/Src/ErrorManager.cpp	55	CARBON	Mac: zero-init _RTL_CRITICAL_SECTION = Win32Mac pthread_mutex_t typedef
+Source/Fog/Src/ErrorManager.cpp	59	CARBON	Win: _RTL_CRITICAL_SECTION field initializer (DebugInfo/LockCount), Win layout vs Win32Mac pthread mutex
+Source/Fog/Src/ErrorManager.cpp	610	NOTWIN	Win: GetParentProcessId via CreateToolhelp32Snapshot/Process32First/Next (ToolHelp)
+Source/Fog/Src/ErrorManager.cpp	818	NOTWIN	Win: OpenProcess, GetModuleFileNameExA (process module query)
+Source/Fog/Src/ErrorManager.cpp	833	NOTWIN	Win: WriteCrashReportProcessInfo: AllocateAndInitializeSid, CheckTokenMembership, parent process (crash report)
+Source/Fog/Src/ErrorManager.cpp	939	MIXED	split: CRASHY_* prototypes CARBON; gaMacLanguageNames + portable WriteCrashReportProcessInfo NOTWIN (!defined(_WIN32)). Mac: CRASHY_* decls (Mac crash lib) + portable WriteCrashReportProcessInfo via crashy::Printf
+Source/Fog/Src/ErrorManager.cpp	1009	NOTWIN	Win: InitializeSystemInfo: GetVersionExA, GlobalMemoryStatus(Ex), GetSystemInfo (OS/version queries)
+Source/Fog/Src/ErrorManager.cpp	1220	CARBON	Win: OutputDebugStringIfCapsLock: GetAsyncKeyState, OutputDebugStringA (in Win32Mac and Win32Posix); absent from Mac bin
+Source/Fog/Src/ErrorManager.cpp	1249	NOTWIN	Win: Fog exception filter DumpLog: CRASH_DumpRegisters, CRASH_EnumerateThreads, CRASH_FormatStackTrace, CrashDumpWriterThread
+Source/Fog/Src/ErrorManager.cpp	1337	CARBON	Mac: DumpLog via CRASHY_Exit/CRASHY_WriteThreadBacktrace/CRASHY_WriteModules (Mac crash library entry points)
+Source/Fog/Src/ErrorManager.cpp	1419	NOTWIN	Win: CrashFillupCrashTxt: CRASH_DumpThreadContext, CRASH_DumpRegisters, CRASH_EnumerateThreads (crash dump)
+Source/Fog/Src/ErrorManager.cpp	1499	CARBON	Mac: CrashFillupCrashTxt via CRASHY_WriteThreadBacktrace/Registers/OtherThreadBacktraces (Mac crash lib)
+Source/Fog/Src/ErrorManager.cpp	1729	NOTWIN	Win: InitErrorManager: LoadStackCrawlDbgHelp, CRASH_SetExceptionHandler, SRegLoadValue; the POSIX one is its own block after FOG_InitErrorManager (D2_BACKEND_POSIX)
+Source/Fog/Src/ErrorManager.cpp	5921	CARBON	Mac: FSFindFolder, FSGetCatalogInfo, PATH_MakeMacPathToken (Win32Mac), "\p" string
+Source/Fog/Src/ErrorManager.cpp	5944	NOTWIN	Mac: ERRORMANAGER_ReturnTrue/ReturnFalse stubs (no crash dump; Bnclient Mac caller); portable, any non-Windows build may call them
+Source/Fog/Src/ErrorManager.cpp	5957	CARBON	Mac: FOG_InitErrorManager: Gestalt, MAC_GetSharedSupportPath, CRASHY_SetCrashCallback, SERR_SetDisplayErrorCallback; its portable half is the POSIX InitErrorManager
+Source/Fog/Src/ErrorManager.cpp	6122	CARBON	Mac: FOG_GetFramePointer, only used by D2gfx/Mac renderer (fp_fatal / FRAMEPOINTER_FATAL)
 Source/Fog/Src/ErrorManager.h	105	NOTWIN	Mac: void WriteCrashReportProcessInfo (portable crashy::Printf body); Win: bool (SID/process info)
 Source/Fog/Src/ErrorManager.h	140	CARBON	Mac: void DumpLog prototype = CRASHY_Exit-ending Mac filter; Win: int SEH disposition
 Source/Fog/Src/Excel/Excel.cpp	1344	MAC	Mac: EXCEL_WalkTable20, TXT_SwapTableRecords, FOG_GetStringFromLinkIndex, plain C 1.14d Mac-only functions
 Source/Fog/Src/Excel/Excel.h	82	MAC	Mac: TXT_SwapTableRecords prototype (plain C, 1.14d Mac)
+Source/Fog/Src/HighResTimer.cpp	38	MAC	Win: Atomic64Store (LOCK CMPXCHG8B); 1.14d Mac uses plain stores instead, no Carbon involved
+Source/Fog/Src/HighResTimer.cpp	73	MAC	Win: Atomic64Load (LOCK CMPXCHG8B); 1.14d Mac uses plain loads instead, no Carbon involved
+Source/Fog/Src/HighResTimer.cpp	115	NOTWIN	Win: GetDiskFreeSpaceA, LoadLibraryA/GetProcAddress GetDiskFreeSpaceEx (disk query)
+Source/Fog/Src/HighResTimer.cpp	148	NOTWIN	Win: GlobalMemoryStatus (Windows-only memory query)
+Source/Fog/Src/HighResTimer.cpp	156	NOTWIN	Win: IsWindowsNT via GetVersionExA (version query)
+Source/Fog/Src/HighResTimer.cpp	170	NOTWIN	Mac: IsWindowsNT stub returns 0 (portable replacement for GetVersionExA)
+Source/Fog/Src/HighResTimer.cpp	179	MAC	Mac: InitHighResTimer plain stores (InitializeCriticalSection, GetTickCount, _time32); Win: Atomic64 self-test
+Source/Fog/Src/HighResTimer.cpp	214	MAC	Mac: plain read of gHighResTimerInitTimestamp; Win: Atomic64Load
+Source/Fog/Src/HighResTimer.cpp	220	CARBON	Win: GetThreadPriority/SetThreadPriority (normal Win32; Win32Mac lacks GetThreadPriority)
+Source/Fog/Src/HighResTimer.cpp	230	MAC	Mac: plain store of gHighResTimerInitTimestamp; Win: Atomic64Store
 Source/Fog/Src/LogManager.cpp	5	NOTWIN	Mac: #include Debug.h for FileToolsGetExecutableFolderPath in the Mac logs-folder body (portable replacement) LAYER (pairs with the Mac logs-folder body at 893)
 Source/Fog/Src/LogManager.cpp	545	NOTWIN	Win: GetTimestamp = __rdtsc (Windows-only CPU query, x86)
 Source/Fog/Src/LogManager.cpp	552	NOTWIN	Win: BenchmarkCpuSpeed: QueryPerformanceCounter, rdtsc, thread priority (CPU speed query)
@@ -457,17 +465,6 @@ Source/Fog/Src/LogManager.cpp	1737	NOTWIN	Win: tSehFrame.TryLevel = 0 (SEH)
 Source/Fog/Src/LogManager.cpp	1742	NOTWIN	Win: tSehFrame.TryLevel = -2 (SEH)
 Source/Fog/Src/LogManager.cpp	1781	NOTWIN	Win: ExceptionList restore (SEH)
 Source/Fog/Src/LogManager.cpp	1789	CARBON	Mac: CreateThread with extra "LogThread" name arg (Win32MacKernel.h signature)
-Source/Fog/Src/LogManager.cpp	1885	MAC	Win: Atomic64Store (LOCK CMPXCHG8B); 1.14d Mac uses plain stores instead, no Carbon involved
-Source/Fog/Src/LogManager.cpp	1905	MAC	Win: Atomic64Load (LOCK CMPXCHG8B); 1.14d Mac uses plain loads instead, no Carbon involved
-Source/Fog/Src/LogManager.cpp	1927	NOTWIN	Win: GetDiskFreeSpaceA, LoadLibraryA/GetProcAddress GetDiskFreeSpaceEx (disk query)
-Source/Fog/Src/LogManager.cpp	1960	NOTWIN	Win: GlobalMemoryStatus (Windows-only memory query)
-Source/Fog/Src/LogManager.cpp	1968	NOTWIN	Win: IsWindowsNT via GetVersionExA (version query)
-Source/Fog/Src/LogManager.cpp	1982	MAC	Mac: InitHighResTimer plain stores (InitializeCriticalSection, GetTickCount, _time32); Win: Atomic64 self-test
-Source/Fog/Src/LogManager.cpp	2015	CARBON	Win: nPriority local for Get/SetThreadPriority (GetThreadPriority not in Win32Mac)
-Source/Fog/Src/LogManager.cpp	2021	MAC	Mac: plain read of gHighResTimerInitTimestamp; Win: Atomic64Load
-Source/Fog/Src/LogManager.cpp	2027	CARBON	Win: GetThreadPriority/SetThreadPriority (normal Win32; Win32Mac lacks GetThreadPriority)
-Source/Fog/Src/LogManager.cpp	2039	MAC	Mac: plain store of gHighResTimerInitTimestamp; Win: Atomic64Store
-Source/Fog/Src/LogManager.cpp	2049	NOTWIN	Mac: IsWindowsNT stub returns 0 (portable replacement for GetVersionExA)
 Source/Fog/Src/QServer/QServer.cpp	17	CARBON	Mac: sizeof(D2QServerClientContainerStrc)==0x678, Win32Mac pthread-mutex CRITICAL_SECTION
 Source/Fog/Src/QServer/QServer.cpp	20	CARBON	Win: sizeof(D2QServerClientContainerStrc)==0x664, other half of Win32Mac layout split
 Source/Fog/Src/QServer/QServer.cpp	42	CARBON	Mac: D2_NEW_AT D2QServerStrc 0xc9c, Win32Mac pthread-mutex layout
@@ -526,6 +523,8 @@ Source/MacSpecific/Source/MacShell/unknown_tsm.cpp	14	CARBON	whole file: MacShel
 Source/MacSpecific/Source/MacShell/unknown_util.cpp	13	CARBON	whole file: MacShell/CD2Textures, the Carbon Mac shell
 Source/Storm/Source/SBMP.h	122	CARBON	SBmpDecodeImage prototype: Mac const char*/const void* = StormMac API types; Win = Windows Storm source
 Source/Storm/Source/SBig.h	70	CARBON	SBigFromBinary prototype: Mac const char*/const void* = StormMac API types; Win = Windows Storm source
+Source/Storm/Source/SComp.cpp	3983	CARBON	Win: thunk -> Storm CompressDestroyEncoderContext (Windows Storm only, not StormMac)
+Source/Storm/Source/SComp.cpp	3989	CARBON	Win: thunk -> Storm CompressDestroyEncoderContext (Windows Storm only, not StormMac)
 Source/Storm/Source/SFile.h	360	CARBON	SFileSetBasePath prototype: Mac const char*/const void* = StormMac API types; Win = Windows Storm source
 Source/Storm/Source/SFile.h	383	CARBON	SFileOpenFileEx prototype: Mac const char*/const void* = StormMac API types; Win = Windows Storm source
 Source/Storm/Source/SFile.h	391	CARBON	SFileOpenFile prototype: Mac const char*/const void* = StormMac API types; Win = Windows Storm source

@@ -756,98 +756,8 @@ void __stdcall Rebuild() {
     Open();
 }
 
-// Reads and checks the cache entry in block nBlock for szKey and returns its data. On failure it
-// stores why: *pnRebuildReason for damage to the archive itself (bncache.dat is rebuilt),
-// *pnCorruptReason for a bad entry (only the entry is deleted). The header is re-stamped with the
-// current time and written back before the data is read. Expanded inline by ReadData.
-static D2_FORCEINLINE BOOL CACHE_ReadEntry(char * szKey, FILETIME * pFileTimeOut, uint32_t * * ppDataBuf, LPDWORD pDataSizeOut, uint32_t nBlock, int * pnRebuildReason, int * pnCorruptReason) {
-    if (nBlock >= gpCacheFileHeader->nBlockTableSize) {
-      *pnRebuildReason = 1;
-      return FALSE;
-    }
-
-    D2BnCacheEntryHeaderStrc tEntryHeader;
-    DWORD nBytesRead;
-    memset(&tEntryHeader, 0, sizeof(tEntryHeader));
-    if (gpCacheBlockTable[nBlock].dwFlags & 0xc0000000) {
-      SetFilePointer(ghCacheFileHandle, gpCacheBlockTable[nBlock].nFileOffset, NULL, FILE_BEGIN);
-      ReadFile(ghCacheFileHandle, &tEntryHeader, sizeof(tEntryHeader.dwHeaderSize), &nBytesRead, NULL);
-      if (nBytesRead != sizeof(tEntryHeader.dwHeaderSize)) {
-        *pnRebuildReason = 2;
-        return FALSE;
-      }
-      if (tEntryHeader.dwHeaderSize != sizeof(tEntryHeader)) {
-        *pnRebuildReason = 3;
-        return FALSE;
-      }
-
-      ReadFile(ghCacheFileHandle, &tEntryHeader.dwUnk04, sizeof(tEntryHeader) - sizeof(tEntryHeader.dwHeaderSize), &nBytesRead, NULL);
-      if (nBytesRead != sizeof(tEntryHeader) - sizeof(tEntryHeader.dwHeaderSize)) {
-        *pnRebuildReason = 4;
-        return FALSE;
-      }
-
-      uint32_t dwStoredCrc32 = tEntryHeader.dwHeaderCrc32;
-      tEntryHeader.dwHeaderCrc32 = 0;
-      if (dwStoredCrc32 != CACHE_Crc32((uint8_t*)&tEntryHeader, sizeof(tEntryHeader))) {
-        *pnCorruptReason = 1;
-        return FALSE;
-      }
-
-      tEntryHeader.dwHeaderCrc32 = dwStoredCrc32;
-    }
-
-    if (_stricmp(szKey, tEntryHeader.szKey)) {
-      *pnCorruptReason = 2;
-      return FALSE;
-    }
-    LPFILETIME pNow = sGetFileTime(0);
-    if (CompareFileTime(pNow, &tEntryHeader.ftCacheExpiry) > 0) {
-      *pnCorruptReason = 3;
-      return FALSE;
-    }
-    if (gpCacheBlockTable[nBlock].dwDataSize > 0x1000000) {
-      *pnRebuildReason = 5;
-      return FALSE;
-    }
-    if (pFileTimeOut) {
-      *pFileTimeOut = tEntryHeader.ftFileTime;
-    }
-
-    tEntryHeader.ftCurrent = *sGetFileTime(0);
-    SetFilePointer(ghCacheFileHandle, gpCacheBlockTable[nBlock].nFileOffset, NULL, FILE_BEGIN);
-    tEntryHeader.dwHeaderCrc32 = 0;
-    tEntryHeader.dwHeaderCrc32 = CACHE_Crc32((uint8_t*)&tEntryHeader, sizeof(tEntryHeader));
-    {
-      DWORD nHeaderWriteSize = tEntryHeader.dwHeaderSize;
-      if (nHeaderWriteSize > sizeof(tEntryHeader)) {
-        nHeaderWriteSize = sizeof(tEntryHeader);
-      }
-
-      DWORD nBytesWritten;
-      WriteFile(ghCacheFileHandle, &tEntryHeader, nHeaderWriteSize, &nBytesWritten, NULL);
-      if (nBytesWritten != nHeaderWriteSize) {
-        *pnRebuildReason = 6;
-        return FALSE;
-      }
-    }
-
-    *ppDataBuf = (uint32_t*)Storm::Source::SMem::SMemAlloc(gpCacheBlockTable[nBlock].dwDataSize, ".\\CACHE.CPP", 0x2b5, 0);
-    SetFilePointer(ghCacheFileHandle, gpCacheBlockTable[nBlock].nFileOffset + tEntryHeader.dwHeaderSize, NULL, FILE_BEGIN);
-    ReadFile(ghCacheFileHandle, *ppDataBuf, gpCacheBlockTable[nBlock].dwDataSize, pDataSizeOut, NULL);
-    if (*pDataSizeOut != gpCacheBlockTable[nBlock].dwDataSize) {
-      *pnRebuildReason = 7;
-      return FALSE;
-    }
-    if (tEntryHeader.dwDataCrc32 != sCalcCRC32((uint8_t*)*ppDataBuf, *pDataSizeOut)) {
-      *pnCorruptReason = 4;
-      return FALSE;
-    }
-
-    return TRUE;
-}
-
-// Reads cached data from bncache.dat using key lookup, validates CRC32, and returns decrypted data buffer
+// Looks up szKey in bncache.dat, checks the header and refreshes the access time before reading the data.
+// A malformed archive needs a rebuild. A bad key, expired entry or CRC failure removes just that entry.
 // @sourcefile .\CACHE.CPP
 // 1.14d mac: 000596e5
 BOOL __fastcall ReadData(char * szKey, FILETIME * pFileTimeOut, uint32_t * * ppDataBuf, LPDWORD pDataSizeOut) {
@@ -873,8 +783,92 @@ BOOL __fastcall ReadData(char * szKey, FILETIME * pFileTimeOut, uint32_t * * ppD
       return FALSE;
     }
 
-    uint32_t nBlock = ((D2BnCacheHashEntryStrc*)gpCacheBufferPoolFirst)[nHashSlot].dwBlockIndex;
-    if (!CACHE_ReadEntry(szKey, pFileTimeOut, ppDataBuf, pDataSizeOut, nBlock, &nRebuildReason, &nCorruptReason)) {
+    do {
+      uint32_t nBlock = ((D2BnCacheHashEntryStrc*)gpCacheBufferPoolFirst)[nHashSlot].dwBlockIndex;
+      if (nBlock >= gpCacheFileHeader->nBlockTableSize) {
+        nRebuildReason = 1;
+        break;
+      }
+
+      D2BnCacheEntryHeaderStrc tEntryHeader;
+      DWORD nBytesRead;
+      memset(&tEntryHeader, 0, sizeof(tEntryHeader));
+      if (gpCacheBlockTable[nBlock].dwFlags & 0xc0000000) {
+        SetFilePointer(ghCacheFileHandle, gpCacheBlockTable[nBlock].nFileOffset, NULL, FILE_BEGIN);
+        ReadFile(ghCacheFileHandle, &tEntryHeader, sizeof(tEntryHeader.dwHeaderSize), &nBytesRead, NULL);
+        if (nBytesRead != sizeof(tEntryHeader.dwHeaderSize)) {
+          nRebuildReason = 2;
+          break;
+        }
+        if (tEntryHeader.dwHeaderSize != sizeof(tEntryHeader)) {
+          nRebuildReason = 3;
+          break;
+        }
+
+        ReadFile(ghCacheFileHandle, &tEntryHeader.dwUnk04, sizeof(tEntryHeader) - sizeof(tEntryHeader.dwHeaderSize), &nBytesRead, NULL);
+        if (nBytesRead != sizeof(tEntryHeader) - sizeof(tEntryHeader.dwHeaderSize)) {
+          nRebuildReason = 4;
+          break;
+        }
+
+        uint32_t dwStoredCrc32 = tEntryHeader.dwHeaderCrc32;
+        tEntryHeader.dwHeaderCrc32 = 0;
+        if (dwStoredCrc32 != CACHE_Crc32((uint8_t*)&tEntryHeader, sizeof(tEntryHeader))) {
+          nCorruptReason = 1;
+          break;
+        }
+
+        tEntryHeader.dwHeaderCrc32 = dwStoredCrc32;
+      }
+
+      if (_stricmp(szKey, tEntryHeader.szKey)) {
+        nCorruptReason = 2;
+        break;
+      }
+      LPFILETIME pNow = sGetFileTime(0);
+      if (CompareFileTime(pNow, &tEntryHeader.ftCacheExpiry) > 0) {
+        nCorruptReason = 3;
+        break;
+      }
+      if (gpCacheBlockTable[nBlock].dwDataSize > 0x1000000) {
+        nRebuildReason = 5;
+        break;
+      }
+      if (pFileTimeOut) {
+        *pFileTimeOut = tEntryHeader.ftFileTime;
+      }
+
+      tEntryHeader.ftCurrent = *sGetFileTime(0);
+      SetFilePointer(ghCacheFileHandle, gpCacheBlockTable[nBlock].nFileOffset, NULL, FILE_BEGIN);
+      tEntryHeader.dwHeaderCrc32 = 0;
+      tEntryHeader.dwHeaderCrc32 = CACHE_Crc32((uint8_t*)&tEntryHeader, sizeof(tEntryHeader));
+      {
+        DWORD nHeaderWriteSize = tEntryHeader.dwHeaderSize;
+        if (nHeaderWriteSize > sizeof(tEntryHeader)) {
+          nHeaderWriteSize = sizeof(tEntryHeader);
+        }
+
+        DWORD nBytesWritten;
+        WriteFile(ghCacheFileHandle, &tEntryHeader, nHeaderWriteSize, &nBytesWritten, NULL);
+        if (nBytesWritten != nHeaderWriteSize) {
+          nRebuildReason = 6;
+          break;
+        }
+      }
+
+      *ppDataBuf = (uint32_t*)Storm::Source::SMem::SMemAlloc(gpCacheBlockTable[nBlock].dwDataSize, ".\\CACHE.CPP", 0x2b5, 0);
+      SetFilePointer(ghCacheFileHandle, gpCacheBlockTable[nBlock].nFileOffset + tEntryHeader.dwHeaderSize, NULL, FILE_BEGIN);
+      ReadFile(ghCacheFileHandle, *ppDataBuf, gpCacheBlockTable[nBlock].dwDataSize, pDataSizeOut, NULL);
+      if (*pDataSizeOut != gpCacheBlockTable[nBlock].dwDataSize) {
+        nRebuildReason = 7;
+        break;
+      }
+      if (tEntryHeader.dwDataCrc32 != sCalcCRC32((uint8_t*)*ppDataBuf, *pDataSizeOut)) {
+        nCorruptReason = 4;
+      }
+    } while (false);
+
+    if (nRebuildReason || nCorruptReason) {
       if (nRebuildReason) {
         Bnet::WriteLine("bncache.dat is corrupt (%d) - rebuilding archive", nRebuildReason);
         Rebuild();

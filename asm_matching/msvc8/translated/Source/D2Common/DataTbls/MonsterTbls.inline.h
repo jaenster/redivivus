@@ -20,7 +20,7 @@ namespace D2Common { namespace DATATBLS { namespace MonsterTbls {
 
 #ifndef D2_DEFINED_INLINE_00451f80
 #define D2_DEFINED_INLINE_00451f80
-__declspec(noinline) inline D2MonStatsTxt * __fastcall MonStatsGetLine(int32_t nMonStatsId) {
+inline D2MonStatsTxt * __fastcall MonStatsGetLine(int32_t nMonStatsId) {
     if (nMonStatsId >= 0 && nMonStatsId < ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
       return ITEMS::Items::sgptDataTable->pTxtMonStats + nMonStatsId;
     }
@@ -29,16 +29,7 @@ __declspec(noinline) inline D2MonStatsTxt * __fastcall MonStatsGetLine(int32_t n
 }
 #endif // D2_DEFINED_INLINE_00451f80
 
-// MonStatsGetLine as the game inlines it at its call sites.
-static inline D2MonStatsTxt * TXT_MonStats_GetLineInline(int32_t nMonStatsId) {
-    if (nMonStatsId >= 0 && nMonStatsId < ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
-      return ITEMS::Items::sgptDataTable->pTxtMonStats + nMonStatsId;
-    }
-
-    return nullptr;
-}
-
-__declspec(noinline) inline D2MonStats2Txt * __fastcall MonStatsGetMonStats2(int32_t nClassId) {
+inline D2MonStats2Txt * __fastcall MonStatsGetMonStats2(int32_t nClassId) {
     if (nClassId >= 0 && nClassId < ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
       int nMonStats2Id;
       nMonStats2Id = (int)ITEMS::Items::sgptDataTable->pTxtMonStats[nClassId].MonStatsEx;
@@ -72,7 +63,7 @@ inline uint32_t MONSTATS_TestFlagInline(const D2MonStatsTxt * pMonStatsTxt, TxtM
     return (uint32_t)pMonStatsTxt->aFlagBytes[(int)nFlag >> 3] & Fog::BitBuffer::gadwBitMasks[nFlag & 7];
 }
 
-__declspec(noinline) inline int32_t __fastcall MonStatsGetBaseId(D2UnitStrc * pUnit) {
+inline int32_t __fastcall MonStatsGetBaseId(D2UnitStrc * pUnit) {
     if (!pUnit || pUnit->eUnitType != UNIT_MONSTER) {
       return -1;
     }
@@ -83,7 +74,7 @@ __declspec(noinline) inline int32_t __fastcall MonStatsGetBaseId(D2UnitStrc * pU
 }
 
 // The parameter arrives in a whole register; typing it from the single byte the body reads made the decompiler splice the indeterminate upper bytes back in as an uninitialised local, which then indexed an array with garbage in its high bits.
-__declspec(noinline) inline BOOL __fastcall MonStatsMonStats2GetFlagsByBitOffset(int32_t nMonStatsId, TXTMonStats2Field0x04DWORD nBitOffset) {
+inline BOOL __fastcall MonStatsMonStats2GetFlagsByBitOffset(int32_t nMonStatsId, TXTMonStats2Field0x04DWORD nBitOffset) {
     D2MonStats2Txt* pMonStatsExTxt = nullptr;
     if (nMonStatsId >= 0 && nMonStatsId < ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
       int nMonStats2Id = (int)ITEMS::Items::sgptDataTable->pTxtMonStats[nMonStatsId].MonStatsEx;
@@ -98,25 +89,14 @@ __declspec(noinline) inline BOOL __fastcall MonStatsMonStats2GetFlagsByBitOffset
 
 #ifndef D2_DEFINED_INLINE_00463900
 #define D2_DEFINED_INLINE_00463900
-__declspec(noinline) inline int32_t __fastcall CheckClassId(int32_t nClassId) {
-    if (!(nClassId < 0 || nClassId >= ITEMS::Items::sgptDataTable->nTxtMonStatsSize)) {
-      return nClassId;
-    }
-
-    nClassId = -1;
-    return nClassId;
-}
-#endif // D2_DEFINED_INLINE_00463900
-
-// ValidateClassId as the game inlines it at its call sites: the class id, or -1 when it is
-// outside monstats.
-static inline int32_t ValidateClassIdInline(int32_t nClassId) {
+inline int32_t __fastcall CheckClassId(int32_t nClassId) {
     if (nClassId < 0 || nClassId >= ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
       return -1;
     }
 
     return nClassId;
 }
+#endif // D2_DEFINED_INLINE_00463900
 
 inline uint32_t __fastcall GetSomeMonsterStatFlag(int32_t nMonsterClassId, uint32_t nStatBitIndex) {
     D2MonStats2Txt* pMonStatsExTxt = nullptr;

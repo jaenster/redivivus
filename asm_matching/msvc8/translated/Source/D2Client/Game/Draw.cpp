@@ -337,20 +337,7 @@ void __stdcall DInitWallDraw() {
     gLightBlue = nRoomBlue;
 }
 
-static int32_t * __stdcall sGetIntensityTableForMode(int * pnTableMode, int32_t bPerspective, int * pnIntensityMode) {
-    *pnTableMode = gnIntensityTableModes[*pnIntensityMode];
-    if (bPerspective) {
-      return aIntensityTable_Mode1 + *pnIntensityMode * 0xc;
-    }
-
-    return aIntensityTable_Mode0 + *pnIntensityMode * 0xc;
-}
-
-static void * keep_004dedb0 = (0 ? (sGetIntensityTableForMode(*(int * *)0, *(int32_t *)0, *(int * *)0), (void *)0) : (void *)0);
-
-// codegen-chosen: a forced-inline twin of sGetIntensityTableForMode, which the original expands
-// into sWall2DrawUnderFloorTiles alone
-static __forceinline int32_t * DRAW_GetIntensityTableForModeInline(int * pnTableMode, int32_t bPerspective, int * pnIntensityMode) {
+static inline int32_t * __stdcall sGetIntensityTableForMode(int * pnTableMode, int32_t bPerspective, int * pnIntensityMode) {
     *pnTableMode = gnIntensityTableModes[*pnIntensityMode];
     if (bPerspective) {
       return aIntensityTable_Mode1 + *pnIntensityMode * 0xc;
@@ -382,7 +369,7 @@ static void __stdcall sWall2DrawUnderFloorTiles(D2GameViewStrc * pViewData, D2Wa
       }
 
       int nLightCount;
-      int32_t* pOffsets = DRAW_GetIntensityTableForModeInline(&nLightCount, pTileData->nTransitionFlags & 1, &pTileData->pTileLibraryEntry->nDirection);
+      int32_t* pOffsets = sGetIntensityTableForMode(&nLightCount, pTileData->nTransitionFlags & 1, &pTileData->pTileLibraryEntry->nDirection);
       // codegen-chosen: the lights as one struct of eight colour words
       struct { uint32_t aColor[8]; } tLights;
       for (uint32_t i = 0; i < (uint32_t)nLightCount; i++) {
@@ -471,7 +458,7 @@ D2_INLINE void __stdcall Wall2DrawWallTilesWithAlpha(D2Wall2CellStrc * pWall2Cel
       }
 
       int nLightCount;
-      int32_t* pOffsets = DRAW_GetIntensityTableForModeInline(&nLightCount, pTileData->nTransitionFlags & 1, &pTileData->pTileLibraryEntry->nDirection);
+      int32_t* pOffsets = sGetIntensityTableForMode(&nLightCount, pTileData->nTransitionFlags & 1, &pTileData->pTileLibraryEntry->nDirection);
       // codegen-chosen: the lights as one struct of eight colour words
       struct { uint32_t aColor[8]; } tLights;
       for (uint32_t i = 0; i < (uint32_t)nLightCount; i++) {
@@ -599,7 +586,5 @@ void __fastcall DShadowPass(D2GameViewStrc * pGameView) {
       pWall2Entry++;
     }
 }
-
-static void * keep_004df4b0 = (0 ? (DrawShadowNode(*(D2GameViewStrc * *)0, *(D2Wall2DrawEntryStrc * *)0, *(uint32_t *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Client::GAME::Draw

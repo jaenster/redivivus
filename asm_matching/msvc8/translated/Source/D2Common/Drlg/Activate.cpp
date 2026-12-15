@@ -182,17 +182,17 @@ static D2RoomExStrc * sDrlgRoomExMoveToActivationList(D2RoomExStrc * pRoomEx, ui
 }
 
 // Sets RoomEx activation priority to 0 (highest). Wrapper for sDrlgRoomExMoveToActivationList(pRoomEx, 0).
-static void sDrlgRoomExSetPriority0(D2RoomExStrc * pRoomEx) {
+static inline void sDrlgRoomExSetPriority0(D2RoomExStrc * pRoomEx) {
     sDrlgRoomExMoveToActivationList(pRoomEx, 0);
 }
 
 // Sets RoomEx activation priority to 1. Wrapper for sDrlgRoomExMoveToActivationList(pRoomEx, 1).
-static void __stdcall DrlgRoomExSetPriority1(D2RoomExStrc * pRoom) {
+static inline void __stdcall DrlgRoomExSetPriority1(D2RoomExStrc * pRoom) {
     sDrlgRoomExMoveToActivationList(pRoom, 1);
 }
 
 // Sets RoomEx activation priority to 3 (lowest). Wrapper for sDrlgRoomExMoveToActivationList(pRoomEx, 3).
-static D2RoomExStrc * __stdcall DrlgRoomExSetPriority3(D2RoomExStrc * pRoomExStrc) {
+static inline D2RoomExStrc * __stdcall DrlgRoomExSetPriority3(D2RoomExStrc * pRoomExStrc) {
     D2RoomExStrc* pResult = sDrlgRoomExMoveToActivationList(pRoomExStrc, 3);
     return pResult;
 }
@@ -200,7 +200,7 @@ static D2RoomExStrc * __stdcall DrlgRoomExSetPriority3(D2RoomExStrc * pRoomExStr
 // Alternate entry point to set RoomEx activation priority to 0 (highest). Uses fastcall convention. Wrapper for sDrlgRoomExMoveToActivationList(pRoomEx, 0).
 // 1.14d mac: 0014c29f
 void __fastcall ActivationHandler0SetRoomExPriority0(D2RoomExStrc * pRoomEx) {
-    sDrlgRoomExMoveToActivationList(pRoomEx, 0);
+    sDrlgRoomExSetPriority0(pRoomEx);
 }
 
 // Activates a RoomEx if it has no D2RoomStrc allocated and is not flagged 0x100000. Calls sDrlgRoomExInitRoomExData to fully initialize room data, then resets the activation cooldown timer based on client/server mode.
@@ -215,7 +215,7 @@ void __fastcall DrlgRoomExActivateRoomEx(D2RoomExStrc * pRoomEx) {
       return;
     }
 
-    sDrlgRoomExMoveToActivationList(pRoomEx, 1);
+    DrlgRoomExSetPriority1(pRoomEx);
 }
 
 // Ensure tile data and monster presets are initialized for RoomEx. If fRoomStatus > 3, move room into activation list (decompiler omits args).
@@ -231,7 +231,7 @@ void __fastcall DrlgRoomExInitTileDataAndPresets(D2RoomExStrc * pRoomEx) {
       return;
     }
 
-    sDrlgRoomExMoveToActivationList(pRoomEx, 3);
+    DrlgRoomExSetPriority3(pRoomEx);
 }
 
 static inline BOOL DRLGROOMEX_HasActivationRefInline(D2RoomExStrc * pRoomEx, int nPriority) {
@@ -562,46 +562,44 @@ void __stdcall DrlgRoomExUpdateClientRoomExActivation(D2DrlgStrc * pDrlg) {
     }
 }
 
-// eLevel in ESI: returns 0 when LevelCheckIfLevelIsTown(eLevel), else eLevel != LEVEL_ArreatSummit (0x78).
-// Provenance: asm 0061ba10..0061ba26 (RET), aligned entry after padding; unreferenced in 1.14d.
-static BOOL __stdcall LevelIsNotTownAndNotArreatSummit(eD2LevelId eLevel) {
-    BOOL bIsTown = Drlg::LevelCheckIfLevelIsTown(eLevel);
-    if (bIsTown) {
-      return 0;
+// Towns and the Arreat Summit keep their tiles while any room is active.
+static inline BOOL __stdcall LevelIsNotTownAndNotArreatSummit(eD2LevelId eLevel) {
+    if (Drlg::LevelCheckIfLevelIsTown(eLevel)) {
+      return FALSE;
     }
 
-    return (uint32_t)(eLevel != LEVEL_ArreatSummit);
+    if (eLevel == LEVEL_ArreatSummit) {
+      return FALSE;
+    }
+
+    return TRUE;
 }
 
 BOOL __fastcall DrlgRoomExTestCanUntile(D2RoomExStrc * pRoomEx) {
-    D2RoomExStrc* pRoomExIter;
     if (pRoomEx->eRoomExFlags & 0x400000U) {
-      return 0;
+      return FALSE;
     }
 
     D2DrlgStrc* pDrlg = Drlg::DrlgRoom::GetDrlgFromRoomEx(pRoomEx);
-    BOOL bIsFlagSet = Drlg::CheckFlag0x1(pDrlg);
-    if (bIsFlagSet) {
+    if (Drlg::CheckFlag0x1(pDrlg)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2e7);
       exit(-1);
     }
     if (pRoomEx->fRoomStatus <= 1) {
-      return 0;
+      return FALSE;
     }
 
-    eD2LevelId eLevelId = pRoomEx->pLevel->eD2LevelId;
-    bIsFlagSet = Drlg::LevelCheckIfLevelIsTown(eLevelId);
-    if (!(bIsFlagSet || eLevelId == LEVEL_ArreatSummit)) {
-      return 1;
+    if (LevelIsNotTownAndNotArreatSummit(pRoomEx->pLevel->eD2LevelId)) {
+      return TRUE;
     }
 
-    for (pRoomExIter = pRoomEx->pLevel->pRoomExFirst; pRoomExIter; pRoomExIter = pRoomExIter->pRoomExNext) {
+    for (D2RoomExStrc* pRoomExIter = pRoomEx->pLevel->pRoomExFirst; pRoomExIter; pRoomExIter = pRoomExIter->pRoomExNext) {
       if (pRoomExIter->fRoomStatus <= 1) {
-        return 0;
+        return FALSE;
       }
     }
 
-    return 1;
+    return TRUE;
 }
 
 // 1.14d mac: 0014bfe5
@@ -619,7 +617,7 @@ char __fastcall Get0x44FromRoomEx(D2RoomExStrc * pRoomEx) {
 }
 
 // Demotes a RoomEx to priority 2, then activates it if its init ref count is non-zero. Used to transition a RoomEx from a higher priority to the activation-ready state.
-static void sDrlgRoomExDemoteAndActivate(D2RoomExStrc * pRoomExStrc) {
+static inline void sDrlgRoomExDemoteAndActivate(D2RoomExStrc * pRoomExStrc) {
     D2RoomExStrc* pRoomEx = sDrlgRoomExMoveToActivationList(pRoomExStrc, 2);
     if (!pRoomEx->awRoomsInList[1]) {
       return;
@@ -635,47 +633,7 @@ void __fastcall DrlgRoomExDemoteIfReady(D2RoomExStrc * pRoomEx) {
       return;
     }
 
-    D2RoomExStrc* pDemotedRoomEx = sDrlgRoomExMoveToActivationList(pRoomEx, 2);
-    if (!pDemotedRoomEx->awRoomsInList[1]) {
-      return;
-    }
-
-    DrlgRoomExActivateRoomEx(pDemotedRoomEx);
+    sDrlgRoomExDemoteAndActivate(pRoomEx);
 }
-
-// JMP thunk
-void __fastcall DrlgRoomExActivateRoomExThunk(D2RoomExStrc * pRoomEx) {
-    ::D2Common::DUNGEON::Dungeon::DrlgRoomExActivateRoomEx(pRoomEx);
-}
-
-// Sets special RGB color values (0xF5, 0xF0, 0xFF) for the Arreat Summit level environment. Only applies when the level ID matches LEVEL_ArreatSummit.
-static void __stdcall sDrlgRoomSetArreatSummitColors(D2DrlgEnvironmentStrc * pAmbientColorBytes, eD2LevelId nLevelId) {
-    if (nLevelId != LEVEL_ArreatSummit) {
-      return;
-    }
-
-    pAmbientColorBytes->nGlobalLightRed = 0xf5;
-    pAmbientColorBytes->nGlobalLightGreen = 0xf0;
-    pAmbientColorBytes->nGlobalLightBlue = 0xff;
-}
-
-}}} // namespace D2Common::DUNGEON::Dungeon
-
-
-namespace D2Common { namespace DUNGEON { namespace Dungeon {
-
-static void * keep_0061b170 = (0 ? (DrlgRoomExResetActivationCountdown(*(D2DrlgStrc * *)0), (void *)0) : (void *)0);
-static void * keep_0061b1d0 = (0 ? (DrlgRoomExUnlinkFromStatusListInline(*(D2RoomExStrc * *)0), (void *)0) : (void *)0);
-static void * keep_0061b290 = (0 ? (sDrlgRoomExSetPriority0(*(D2RoomExStrc * *)0), (void *)0) : (void *)0);
-static void * keep_0061b2a0 = (0 ? (DrlgRoomExSetPriority1(*(D2RoomExStrc * *)0), (void *)0) : (void *)0);
-static void * keep_0061b2b0 = (0 ? (DrlgRoomExSetPriority3(*(D2RoomExStrc * *)0), (void *)0) : (void *)0);
-static void * keep_0061b360 = (0 ? (DrlgRoomExActivateIfUnreferencedInline(*(D2RoomExStrc * *)0, *(int *)0), (void *)0) : (void *)0);
-static void * keep_0061b5a0 = (0 ? (DrlgRoomExRunDeactivationHandlerInline(*(D2RoomExStrc * *)0, *(uint8_t *)0), (void *)0) : (void *)0);
-static void * keep_0061b610 = (0 ? (DrlgRoomExReleaseRefInline(*(D2RoomExStrc * *)0, *(uint8_t *)0), (void *)0) : (void *)0);
-static void * keep_0061b810 = (0 ? (DrlgActMiscGetFirstInStatusListInline(*(D2DrlgStrc * *)0, *(uint8_t *)0), (void *)0) : (void *)0);
-static void * keep_0061b8b0 = (0 ? (DrlgActMiscCopyRoomStatsInline(*(D2DrlgStrc * *)0), (void *)0) : (void *)0);
-static void * keep_0061ba10 = (0 ? (LevelIsNotTownAndNotArreatSummit(*(eD2LevelId *)0), (void *)0) : (void *)0);
-static void * keep_0061baf0 = (0 ? (sDrlgRoomExDemoteAndActivate(*(D2RoomExStrc * *)0), (void *)0) : (void *)0);
-static void * keep_0061bb60 = (0 ? (sDrlgRoomSetArreatSummitColors(*(D2DrlgEnvironmentStrc * *)0, *(eD2LevelId *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Common::DUNGEON::Dungeon

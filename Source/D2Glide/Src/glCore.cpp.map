@@ -44,6 +44,30 @@
       ]
     },
     {
+      "name": "UpdateScaleFactor",
+      "address": "005090a0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "005090a0"
+        }
+      ],
+      "namespace": "D2Glide::Renderer::Glide",
+      "calledFunctions": [
+        "UpdateScaleFactor"
+      ],
+      "usedTypes": [
+        "int32_t"
+      ],
+      "dh": "5104fcf4",
+      "paramStorage": [
+        [
+          "nScaleFactor",
+          "ECX:4"
+        ]
+      ]
+    },
+    {
       "name": "SetGamma",
       "address": "005090b0",
       "lines": [
@@ -423,6 +447,27 @@
         "IsPerspectiveMode"
       ],
       "dh": "caa86a58"
+    },
+    {
+      "name": "SetPerspectiveMode",
+      "address": "00509660",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00509660"
+        }
+      ],
+      "namespace": "D2Glide::Renderer::Glide",
+      "calledFunctions": [
+        "SetPerspectiveMode"
+      ],
+      "dh": "2755333b",
+      "paramStorage": [
+        [
+          "bCompactLineSpacingMode",
+          "ECX:4"
+        ]
+      ]
     },
     {
       "name": "InitTextureMemory",

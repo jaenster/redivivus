@@ -27,6 +27,7 @@
 #include "Source/D2Win/D2WinScrollbar.h"
 #include "Source/D2Win/D2WinTimer.h"
 #include "Source/D2Launch/Src/MainMenus.h"
+#include "Source/D2Lang/Unicode/UnicodeChar.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -76,6 +77,7 @@ static uint32_t gnChatRoomListSelectedBase = -0x1; D2_STATIC_GUARD(gnChatRoomLis
 static uint32_t gbLadderFilterPending = 0x1; D2_STATIC_GUARD(gbLadderFilterPending, "gbLadderFilterPending");
 static uint32_t gbLadderExpansionEnabled = 0x1; D2_STATIC_GUARD(gbLadderExpansionEnabled, "gbLadderExpansionEnabled");
 int gnChatTabCompletionIndex = -0x1; D2_GLOBAL_GUARD(gnChatTabCompletionIndex, "gnChatTabCompletionIndex");
+int INT_0070cd78 = -0x1; D2_GLOBAL_GUARD(INT_0070cd78, "INT_0070cd78");
 static int gnLadderBoardSelectedRank = -0x1; D2_STATIC_GUARD(gnLadderBoardSelectedRank, "gnLadderBoardSelectedRank");
 static uint32_t gnLadderRequestedCharIndex = -0x1; D2_STATIC_GUARD(gnLadderRequestedCharIndex, "gnLadderRequestedCharIndex");
 #if D2_MAC_CARBON
@@ -1585,7 +1587,6 @@ uint32_t ghBannerAdProcess = 0; D2_GLOBAL_GUARD(ghBannerAdProcess, "ghBannerAdPr
 static char * gapszProfileReadBuffers[3] = {}; D2_STATIC_GUARD(gapszProfileReadBuffers, "gapszProfileReadBuffers");
 char gszOogReplyCommandBuffer[256] = {}; D2_GLOBAL_GUARD(gszOogReplyCommandBuffer, "gszOogReplyCommandBuffer");
 static char gaChatDlgHistoryBuffer[10][256] = {}; D2_STATIC_GUARD(gaChatDlgHistoryBuffer, "gaChatDlgHistoryBuffer");
-static char gaChatDlgHistoryBuffer_1__0_[10][256] = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }; D2_STATIC_GUARD(gaChatDlgHistoryBuffer_1__0_, "gaChatDlgHistoryBuffer_1__0_");
 static int FORMS_nListExCount = 0; D2_STATIC_GUARD(FORMS_nListExCount, "FORMS_nListExCount");
 static uint32_t gbLadderNewsExpanded = 0; D2_STATIC_GUARD(gbLadderNewsExpanded, "gbLadderNewsExpanded");
 uint32_t gdwGameJoinRequestTick = 0; D2_GLOBAL_GUARD(gdwGameJoinRequestTick, "gdwGameJoinRequestTick");
@@ -1696,34 +1697,6 @@ static D2ChatDlgUnknown_0x10 * gpChatMessageQueueTail = 0; D2_STATIC_GUARD(gpCha
 static D2ChatPlayerNameNodeStrc * gpChatPlayerNameListHead = 0; D2_STATIC_GUARD(gpChatPlayerNameListHead, "gpChatPlayerNameListHead");
 
 namespace D2Multi::ChatDlg {
-
-// App mode multiplayer init: stash module handle and return pointer to AppModeMultiplayerReturnAppModeCaller.
-fnAppModeRun * (__fastcall AppModeMultiplayerInit)(HMODULE hModule) {
-    // Static local variables (originally global data)
-    static fnAppModeRun gpfnMultiplayerAppModeRun = &D2Multi::OOGUtilities::AppModeMultiplayerReturnAppModeCaller; D2_STATIC_GUARD(gpfnMultiplayerAppModeRun, "D2Multi::ChatDlg::AppModeMultiplayerInit::gpfnMultiplayerAppModeRun");
-    static HMODULE gbChatRoomListUIActive; D2_STATIC_GUARD_BSS(gbChatRoomListUIActive, "D2Multi::ChatDlg::AppModeMultiplayerInit::gbChatRoomListUIActive");
-
-    gbChatRoomListUIActive = hModule;
-    return &gpfnMultiplayerAppModeRun;
-}
-
-// Multiplayer app mode shutdown (no-op).
-void __stdcall AppModeMultiplayerShutdown() {
-
-}
-
-void __fastcall LauncherStringManipUtility(char * szText, char cSeparator, int32_t bFindLast) {
-    if (bFindLast) {
-      Storm::Source::SSTR::SStrChrR(szText, cSeparator);
-      return;
-    }
-
-    Storm::Source::SSTR::SStrChr(szText, cSeparator);
-}
-
-int __fastcall Unknown1(int nFlags) {
-    return nFlags & 4;
-}
 
 // Loads all predefined DC6 image resources for the Battle.net launcher UI. Constructs resource paths using sprintf into a reusable buffer, then loads each DC6 file via ImageLoadDC6 and stores the pointers in global variables (PTR_0077bc*). Resources include popup backgrounds, buttons, tabs for each character class, scrollbars, and selection/squelch auras.
 // 1.14d mac: 002ceb18
@@ -2342,12 +2315,6 @@ static void sLauncherGetDifficultyNameStringId(int32_t nDifficulty, uint16_t * w
     }
 }
 
-// A wide character that starts out cleared.
-struct ChatDlgWideChar {
-    uint16_t wChar;
-    ChatDlgWideChar() : wChar(0) {}
-};
-
 void __stdcall UIMenuCantTestItBeacuseItCrash() {
     // codegen-chosen: the seventeen control slots cleared as one dword array, as the original loops over them
     void** apLobbySlots = (void**)&gpLobbyForm0;
@@ -2371,8 +2338,7 @@ void __stdcall UIMenuCantTestItBeacuseItCrash() {
     gpCtlConfirmDialog = (::D2WinTextBox*)D2Win::Src::D2WinMain::FormsCreateAnyForm(OOGUtilities::gaPredefinedForms_b + 0x13);
     // codegen-chosen: the character record read once, ahead of the buffers, for the title lookup
     D2IniConfigStrc* pCharData = OOGUtilities::D2IniData_multiplayer;
-    // codegen-chosen: wide buffers of a one-field character type whose constructor clears it, as the original's arrays are
-    ChatDlgWideChar aClassName[100];
+    UnicodeChar aClassName[100];
     uint16_t* wszClassName = &aClassName[0].wChar;
     char szText[100];
     szText[0] = '\0';
@@ -2388,9 +2354,9 @@ void __stdcall UIMenuCantTestItBeacuseItCrash() {
     strcat(szText, OOGUtilities::D2IniData_multiplayer->szNAME);
     D2Win::Src::D2WinTextBox::SetTextFromAnsi(gpCtlConfirmDialog, szText, OOGUtilities::D2IniData_multiplayer->neD2PlayerStatus >> 2 & 1);
     sLauncherGetDifficultyNameStringId(OOGUtilities::D2IniData_multiplayer->eCTEMP_eD2PlayerClassID, wszClassName);
-    ChatDlgWideChar aLevelLine[100];
+    UnicodeChar aLevelLine[100];
     uint16_t* wszLevelLine = &aLevelLine[0].wChar;
-    ChatDlgWideChar aLevel[10];
+    UnicodeChar aLevel[10];
     uint16_t* wszLevel = &aLevel[0].wChar;
     uint8_t nLevel = OOGUtilities::D2IniData_multiplayer->nSelCharLevel;
     sprintf(szText, " %d ", nLevel ? nLevel : 1);
@@ -2508,7 +2474,8 @@ static D2ChatDlgUnknown_0x10 * __stdcall sStoreChatMsg(int32_t nColor, int32_t n
 }
 
 // @sourcefile .\Src\ChatDlg.cpp
-static void sFreeChatMsgNode(void * * pChatNode) {
+// 0043e2e0 is the out-of-line copy, with no callers; ProcessPendingMessages expands it.
+static inline void sFreeChatMsgNode(void * * pChatNode) {
     if (!pChatNode) {
       return;
     }
@@ -2569,12 +2536,9 @@ void __stdcall ProcessPendingMessages() {
       }
       if (pMemoryToFree->pszText) {
         sAddMultiLineText(gpChatMessagesTextBox, 0, pMemoryToFree->pszText, pMemoryToFree->nColor);
-        if (pMemoryToFree->pszText) {
-          D2_FREE_AT(pMemoryToFree->pszText, ".\\Src\\ChatDlg.cpp", 0xc38);
-        }
       }
 
-      D2_FREE_AT(pMemoryToFree, ".\\Src\\ChatDlg.cpp", 0xc39);
+      sFreeChatMsgNode((void**)pMemoryToFree);
       D2Win::Src::D2WinTextBox::ScrollToLine(gpChatMessagesTextBox, 0);
     }
 }
@@ -3432,6 +3396,18 @@ void __stdcall FreePlayerNameList() {
     gpChatPlayerNameListHead = 0;
 }
 
+} // namespace D2Multi::ChatDlg
+
+namespace D2MCPClient::McpConnect {
+
+BOOL __fastcall IncomingReturn(char * pBytes, uint32_t nSize) {
+    return 1;
+}
+
+} // namespace D2MCPClient::McpConnect
+
+namespace D2Multi::ChatDlg {
+
 // 1.14d mac: 002d1f3f
 int __stdcall CancelGameCreate() {
     D2MCPClient::McpConnect::SendCancelGameCreate();
@@ -3450,7 +3426,8 @@ static void __stdcall sParseCommandArgument(int32_t nMaxLen, char * szSource, ch
     *szDest = '\0';
 }
 
-static void __stdcall SafeDefaultChannel(char * pszChannel) {
+// 0043f8a0 is the out-of-line copy, with no callers; HandleChatCommands expands it.
+static inline void __stdcall SafeDefaultChannel(char * pszChannel) {
     Storm::Source::SReg::SRegSaveString("Diablo II", "Default Channel", 0, pszChannel);
 }
 
@@ -5054,26 +5031,6 @@ namespace D2Multi::ChatDlg {
 
 // Handles the /reply command for out-of-game chat. Parses the reply target from gszOogReplyCommandBuffer, validates token count is exactly 2 (command + message), and formats a whisper message ("/w *target message") to send via the network interface. Shows error messages if no reply target exists or if command syntax is incorrect.
 // 1.14d mac: 002d42cf
-// The second space-separated token of the typed line, located in a scratch copy and mapped back
-// into the line; 0 when the line has fewer than two tokens.
-// codegen-chosen: a forceinline token helper, as the reply handler inlines it
-static __forceinline int OOGUTIL_FindReplyMessage(char * szText, char * szCopy, char ** ppMessage) {
-    strcpy(szCopy, szText);
-    char szDelimiter[2] = " ";
-    char* pToken = strtok(szCopy, szDelimiter);
-    int nTokenCount = 0;
-    while (pToken) {
-      if (++nTokenCount == 2) {
-        *ppMessage = szText + (pToken - szCopy);
-        return 1;
-      }
-
-      pToken = strtok(nullptr, szDelimiter);
-    }
-
-    return 0;
-}
-
 // codegen-chosen: the typed line first and the command second, the original's register order
 static uint32_t sHandleReplyCommand(char * szText, char * szCommand) {
     const size_t nCommandLen = strlen(szCommand);
@@ -5081,8 +5038,7 @@ static uint32_t sHandleReplyCommand(char * szText, char * szCommand) {
       if (szText[nCommandLen] == ' ' || !szText[nCommandLen]) {
         char szMessageBuffer[260];
         if (!strlen(gszOogReplyCommandBuffer)) {
-          // codegen-chosen: an array of self-clearing wide characters, which VC8 clears with rep stosd
-          ChatDlgWideChar aOutput[0x100];
+          UnicodeChar aOutput[0x100];
           uint16_t* wszOutputBuffer = &aOutput[0].wChar;
           sprintf(szMessageBuffer, "Nobody to reply to!");
           D2Lang::toUnicode(wszOutputBuffer, szMessageBuffer, _countof(aOutput));
@@ -5097,7 +5053,22 @@ static uint32_t sHandleReplyCommand(char * szText, char * szCommand) {
         sprintf(szCommandBuffer, "%s ", szCommand);
         char szTokenBuffer[0x100];
         char* szMessage;
-        if (!OOGUTIL_FindReplyMessage(szText, szTokenBuffer, &szMessage)) {
+        strcpy(szTokenBuffer, szText);
+        char szDelimiter[2] = " ";
+        char* pToken = strtok(szTokenBuffer, szDelimiter);
+        int nTokenCount = 0;
+        BOOL bFound = FALSE;
+        while (pToken) {
+          if (++nTokenCount == 2) {
+            szMessage = szText + (pToken - szTokenBuffer);
+            bFound = TRUE;
+            break;
+          }
+
+          pToken = strtok(nullptr, szDelimiter);
+        }
+
+        if (!bFound) {
           uint16_t wszOutputBuffer[0x100];
           Fog::File::CONTAINER_InitializeBuffer(wszOutputBuffer, 2, 0x100, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
           sprintf(szMessageBuffer, "Correct usage is: %s (message)", szCommand);
@@ -5248,7 +5219,7 @@ void __fastcall HandleChatCommands(char * szText) {
     if (!sSomeStrCompare(szText, "/homechannel ") || !sSomeStrCompare(szText, "/defaultchannel ") || !sSomeStrCompare(szText, "/home ")) {
       char szChannelName[0x20];
       sParseCommandArgument(0x20, szText, szChannelName);
-      Storm::Source::SReg::SRegSaveString("Diablo II", "Default Channel", 0, szChannelName);
+      SafeDefaultChannel(szChannelName);
       return;
     }
 
@@ -5340,23 +5311,5 @@ int __fastcall SendChatMessage(char * szText, int32_t bUseChannelPrefix) {
 
     return OOGUtilities::ChatSendOutOfGameMessage();
 }
-
-void StaticInitChatMultiplayerUIActive() {
-    // Static local variables (originally global data)
-    static unsigned int gbChatMultiplayerUIActive; D2_STATIC_GUARD_BSS(gbChatMultiplayerUIActive, "D2Multi::ChatDlg::StaticInitChatMultiplayerUIActive::gbChatMultiplayerUIActive");
-
-    gbChatMultiplayerUIActive = Storm::Source::SSTR::SStrHash("Header", 0, 0);
-}
-
-void StaticInitGbChatLobbyInitialize() {
-    // Static local variables (originally global data)
-    static unsigned int gbChatLobbyInitialize; D2_STATIC_GUARD_BSS(gbChatLobbyInitialize, "D2Multi::ChatDlg::StaticInitGbChatLobbyInitialize::gbChatLobbyInitialize");
-
-    gbChatLobbyInitialize = Storm::Source::SSTR::SStrHash("Game Time", 0, 0);
-}
-
-static void * keep_0043e180 = (0 ? (UnixTimeToFileTime(*(uint32_t *)0, *(FILETIME * *)0), (void *)0) : (void *)0);
-static void * keep_0043e2e0 = (0 ? (sFreeChatMsgNode(*(void * * *)0), (void *)0) : (void *)0);
-static void * keep_0043f8a0 = (0 ? (SafeDefaultChannel(*(char * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Multi::ChatDlg

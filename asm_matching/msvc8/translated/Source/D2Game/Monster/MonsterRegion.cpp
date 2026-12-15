@@ -38,23 +38,19 @@ namespace D2Game { namespace Monster { namespace MonsterRegion {
 // codegen-chosen: this function's own seed roll and flag test; the 64-bit sum high + low * multiplier,
 // the limited roll masking the 64-bit value, and the flag byte tested against the mask's low byte
 // steer the register and spill choices the original makes.
-static D2_FORCEINLINE uint64_t MONREGION_RollSeed(D2SeedStrc * pSeed) {
+static inline uint64_t MONREGION_RollSeed(D2SeedStrc * pSeed) {
     uint64_t lSeed = pSeed->nSeedHigh + (int64_t)0x6ac690c5 * pSeed->nSeedLow;
     pSeed->nSeedHigh = (uint32_t)(lSeed >> 32);
     pSeed->nSeedLow = (uint32_t)lSeed;
     return lSeed;
 }
 
-static D2_FORCEINLINE uint32_t MONREGION_RollSeedLimited(D2SeedStrc * pSeed, int nMax) {
+static inline uint32_t MONREGION_RollSeedLimited(D2SeedStrc * pSeed, int nMax) {
     if (nMax <= 0) {
       return 0;
     }
 
     return (uint32_t)((((uint32_t)nMax - 1) & (uint32_t)nMax) ? (uint32_t)MONREGION_RollSeed(pSeed) % nMax : MONREGION_RollSeed(pSeed) & (nMax - 1));
-}
-
-static D2_FORCEINLINE int MONREGION_TestMonStatsFlag(const D2MonStatsTxt * pMonStatsTxt, int nFlag) {
-    return pMonStatsTxt && (pMonStatsTxt->aFlagBytes[nFlag >> 3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[nFlag & 7]);
 }
 
 // Picks the per-region monster type roster for a level. Copies the level's normal (mon) or nightmare/hell (nmon) candidate class-id pool into a stack buffer, then draws up to NumMon (capped 13) distinct entries using the seed RNG, removing each picked id from the pool. For the first pick on a rangedspawn level it retries (up to ~4 attempts) until it lands a ranged (rangedtype) monster. Each accepted spawnable (isSpawn) MonStats id is written into pMonsterRegion->pMonData with its Rarity, accumulating nTotalRarity/nSpawnCount/nCounter. Server-side seed-deterministic so all clients agree on the region's monster set.
@@ -89,7 +85,8 @@ static void __stdcall sPopulateMonsterTypes(D2SeedStrc * pSeed, BOOL bIsNotNorma
       short nMonClassId = aMonIdPool[nPick];
       if (!i && pTxtLevels->rangedspawn) {
         for (int nTry = 0; nTry < 20; ++nTry) {
-          if (MONREGION_TestMonStatsFlag(D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(nMonClassId), rangedtype)) {
+          D2MonStatsTxt* pRangedMonStats = D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(nMonClassId);
+          if (pRangedMonStats && (pRangedMonStats->aFlagBytes[rangedtype >> 3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[rangedtype & 7])) {
             break;
           }
 
@@ -103,8 +100,8 @@ static void __stdcall sPopulateMonsterTypes(D2SeedStrc * pSeed, BOOL bIsNotNorma
         memmove(&aMonIdPool[nPick], &aMonIdPool[nPick + 1], (nAvailable - nPick) * sizeof(aMonIdPool[0]));
       }
 
-      D2MonStatsTxt* pMonStats = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(nMonClassId);
-      if (MONREGION_TestMonStatsFlag(pMonStats, isSpawn)) {
+      D2MonStatsTxt* pMonStats = D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(nMonClassId);
+      if (pMonStats && (pMonStats->aFlagBytes[isSpawn >> 3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[isSpawn & 7])) {
         pMonField->nClassId = nMonClassId;
         pMonField->nRarity = pMonStats->Rarity;
         pMonsterRegion->nTotalRarity += pMonStats->Rarity;
@@ -179,9 +176,9 @@ D2MonsterRegionStrc * __fastcall ReturnMonsterRegionEntryForLevel(D2MonsterRegio
 // Looks up a monster's entry in the region spawn table by class ID, or registers a new entry if the monster qualifies as a multi-piece champion (TxtMonStatsEx.TotalPieces > 2). Returns a pointer to the matching D2MonsterRegionFieldStrc, or NULL if the monster is a special-cased superunique (IDs 0xC3, 0xC4, 0x126, 0x128) or the table is full. Rolls champion-pack seed via SeedRollChampionPack on insertion.
 // 1.14d mac: 001dffe7
 D2MonsterRegionFieldStrc * __fastcall InitSpawnCount(D2MonsterRegionStrc * * ppMonsterRegion, D2RoomStrc * pRoom, D2UnitStrc * pUnit) {
-    int32_t nClassId = D2Common::Units::GetClassIdInline(pUnit);
+    int32_t nClassId = D2Common::Units::GetClassId(pUnit);
     int nMonStatId = (int)(short int)nClassId;
-    switch (D2Common::DATATBLS::MonsterTbls::ValidateClassIdInline(nMonStatId)) {
+    switch (D2Common::DATATBLS::MonsterTbls::CheckClassId(nMonStatId)) {
       case 0xc3:
       case 0xc4:
       case 0x126:

@@ -223,6 +223,184 @@
           "Stack[0x4]:4"
         ]
       ]
+    },
+    {
+      "name": "sCreateMultiMissileDirected",
+      "address": "004f1a30",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004f1a30"
+        }
+      ],
+      "namespace": "D2Client::SKILLS",
+      "calledFunctions": [
+        "sCreateMultiMissileDirected",
+        "GetXPos",
+        "GetYPos",
+        "memset",
+        "CreateMissile",
+        "D2GetSkillCalc",
+        "UnitGetModuloFromSeed",
+        "SetPosVectorShifted",
+        "SetTargetX",
+        "SetTargetY"
+      ],
+      "usedTypes": [
+        "D2SeedStrc",
+        "D2SkillArgStrc",
+        "D2SkillsTxt",
+        "D2UnitStrc",
+        "eD2Skills",
+        "eD2UnitType",
+        "eMissilesId",
+        "int32_t",
+        "uint32_t"
+      ],
+      "dh": "983f2b5c",
+      "paramStorage": [
+        [
+          "pSkillsTxt",
+          "Stack[0x4]:4"
+        ],
+        [
+          "eSkill",
+          "Stack[0x8]:4"
+        ],
+        [
+          "nSkillLevel",
+          "Stack[0xc]:4"
+        ],
+        [
+          "pUnit",
+          "EAX:4"
+        ]
+      ]
+    },
+    {
+      "name": "CltDoFuncMultiMissileDirected",
+      "address": "004f1c80",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004f1c80"
+        }
+      ],
+      "namespace": "D2Client::SKILLS",
+      "calledFunctions": [
+        "CltDoFuncMultiMissileDirected",
+        "UnitGetRoom",
+        "DrlgRoomIsRoomInTown",
+        "GetMissileSound",
+        "SoundPlaySound",
+        "StopUnitSoundByIndex",
+        "D2GetSkillCalc",
+        "sCreateMultiMissileDirected"
+      ],
+      "usedTypes": [
+        "D2RoomStrc",
+        "D2SkillsTxt",
+        "D2UnitStrc",
+        "eD2Skills",
+        "int32_t"
+      ],
+      "dh": "46c51ff4",
+      "paramStorage": [
+        [
+          "pUnit",
+          "ECX:4"
+        ],
+        [
+          "eSkill",
+          "EDX:4"
+        ],
+        [
+          "nSkillLvl",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "CltDoFuncDualMissileWithZ",
+      "address": "004f1d80",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004f1d80"
+        }
+      ],
+      "namespace": "D2Client::SKILLS",
+      "calledFunctions": [
+        "CltDoFuncDualMissileWithZ",
+        "D2GetSkillCalc",
+        "GetCooordinates",
+        "memset",
+        "CreateMissile",
+        "SetPosVectorShifted",
+        "SetOffsetVector"
+      ],
+      "usedTypes": [
+        "D2SkillArgStrc",
+        "D2SkillsTxt",
+        "D2UnitStrc",
+        "eD2Skills",
+        "int32_t"
+      ],
+      "dh": "301bf513",
+      "paramStorage": [
+        [
+          "pUnit",
+          "ECX:4"
+        ],
+        [
+          "eSkill",
+          "EDX:4"
+        ],
+        [
+          "nSkillLvl",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "CltDoFuncDualMissileAtCoords",
+      "address": "004f1f20",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004f1f20"
+        }
+      ],
+      "namespace": "D2Client::SKILLS",
+      "calledFunctions": [
+        "CltDoFuncDualMissileAtCoords",
+        "GetCooordinates",
+        "memset",
+        "CreateMissile",
+        "SetTargetX"
+      ],
+      "usedTypes": [
+        "D2SkillArgStrc",
+        "D2SkillsTxt",
+        "D2UnitStrc",
+        "eD2Skills",
+        "int32_t"
+      ],
+      "dh": "3a60e526",
+      "paramStorage": [
+        [
+          "pUnit",
+          "ECX:4"
+        ],
+        [
+          "eSkill",
+          "EDX:4"
+        ],
+        [
+          "nSkillLvl",
+          "Stack[0x4]:4"
+        ]
+      ]
     }
   ]
 }

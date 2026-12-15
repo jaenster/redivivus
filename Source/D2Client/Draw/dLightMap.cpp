@@ -44,7 +44,6 @@
 #include "Source/D2CMP/Src/Tilecmp.h"
 #include "Source/D2Client/ClientModeInGame.h"
 #include "Source/D2Client/Engine/Cursor.h"
-#include "Source/D2Client/D2BNetGatewayAccessStr.h"
 #include "Source/D2Client/D2Client.globals.h"
 #include "Source/D2Client/D2SCmdTransactionResultsStrc.h"
 #include "Source/D2Client/D2GfxMemoryStrc.h"
@@ -179,10 +178,6 @@ int gnLightmapBufferState = 0; D2_GLOBAL_GUARD(gnLightmapBufferState, "D2Client:
 static int gnLightmapWorldMaxX = 0; D2_STATIC_GUARD(gnLightmapWorldMaxX, "gnLightmapWorldMaxX");
 static int gnLightmapWorldMaxY = 0; D2_STATIC_GUARD(gnLightmapWorldMaxY, "gnLightmapWorldMaxY");
 uint32_t gnLightmapInterpolationState[257] = {}; D2_GLOBAL_GUARD(gnLightmapInterpolationState, "gnLightmapInterpolationState");
-D2LightMapCellStrc gLightmapCellData[2304] = {}; D2_GLOBAL_GUARD(gLightmapCellData, "gLightmapCellData");
-D2LightMapCellStrc gLightmapCellDataRed[2304] = {}; D2_GLOBAL_GUARD(gLightmapCellDataRed, "gLightmapCellDataRed");
-D2LightMapCellStrc gLightmapCellDataGreen[2304] = {}; D2_GLOBAL_GUARD(gLightmapCellDataGreen, "gLightmapCellDataGreen");
-D2LightMapCellStrc gLightmapCellDataBlue[2304] = {}; D2_GLOBAL_GUARD(gLightmapCellDataBlue, "gLightmapCellDataBlue");
 
 namespace D2Client::Draw::LightMap {
 
@@ -222,14 +217,6 @@ static inline D2UnitStrc* GetLightUnit(D2LightMapStrc * pLightMap) {
 
 void __stdcall ToggleColorEnabled() {
     gbLightmapColorEnabled = (uint32_t)!gbLightmapColorEnabled;
-}
-
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_21(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlags >> 21 & 1;
 }
 
 // Whether pUnit is a server-side unit (bit 21 of its flags), 0 without a unit. A plain inline
@@ -1181,11 +1168,7 @@ void __stdcall FreeAll() {
 void __fastcall ActCallbackFunc(D2RoomStrc * pRoom) {
     for (D2LightMapStrc* pLightMap = gpLightMap; pLightMap; pLightMap = pLightMap->pPrev) {
       if (pLightMap->nLightType == 2) {
-        D2UnitStrc* pUnit = nullptr;
-        if (pLightMap->eUnitType != UNIT_COUNT) {
-          int32_t nUnitGUID = pLightMap->nUnitGUID;
-          pUnit = pLightMap->bServerSideUnit ? UNIT::CUnit::FindServerSideUnit(nUnitGUID, pLightMap->eUnitType) : UNIT::CUnit::UnitGetFromId(nUnitGUID, pLightMap->eUnitType);
-        }
+        D2UnitStrc* pUnit = GetLightUnit(pLightMap);
         if (!pUnit) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x591);
           exit(-1);
@@ -1193,8 +1176,8 @@ void __fastcall ActCallbackFunc(D2RoomStrc * pRoom) {
 
         D2RoomStrc* pUnitRoom = D2Common::Units::UnitGetRoom(pUnit);
         if (pUnitRoom != pRoom) {
-          uint32_t nUnitX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
-          uint32_t nUnitY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
+          uint32_t nUnitX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+          uint32_t nUnitY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
           int nRadiusCells = pLightMap->nRadiusX >> 3;
           if (D2Common::Collision::DungeonFindRoomGame(pUnitRoom, nUnitX + nRadiusCells, nUnitY) == pRoom) {
             pLightMap->bPixelMapReady = 0;
@@ -1221,9 +1204,6 @@ namespace D2Client::Draw::LightMap {
 // Initialized data
 
 D2LightMapCellStrc gaLightMapCells[2304] = {}; D2_GLOBAL_GUARD(gaLightMapCells, "D2Client::Draw::LightMap::gaLightMapCells");
-
-static void * keep_00474120 = (0 ? (GetLightUnit(*(D2LightMapStrc * *)0), (void *)0) : (void *)0);
-static void * keep_00474a30 = (0 ? (GetCellCollision(*(int *)0, *(int *)0), (void *)0) : (void *)0);
 
 } // namespace D2Client::Draw::LightMap
 

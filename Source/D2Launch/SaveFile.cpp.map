@@ -1,0 +1,269 @@
+{
+  "source": "Redivivus, https://github.com/jaenster/redivivus (MIT, the Redivivus contributors)",
+  "version": 2,
+  "file": "Source/D2Launch/SaveFile.cpp",
+  "functions": [
+    {
+      "name": "time",
+      "address": "0043c530",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0043c530"
+        }
+      ],
+      "calledFunctions": [
+        "_time32"
+      ],
+      "usedTypes": [
+        "time_t"
+      ],
+      "paramStorage": [
+        [
+          "_Time",
+          "EAX:4"
+        ]
+      ]
+    },
+    {
+      "name": "InitNewCharacterSaveFile",
+      "address": "0043c540",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0043c540"
+        }
+      ],
+      "namespace": "D2Launch::Launcher",
+      "calledFunctions": [
+        "InitNewCharacterSaveFile",
+        "memset",
+        "SStrCopy",
+        "time",
+        "WriteEncodedInt14Bit"
+      ],
+      "usedTypes": [
+        "uint16_t",
+        "uint32_t",
+        "uint8_t"
+      ],
+      "dh": "6cd74647",
+      "paramStorage": [
+        [
+          "szCharacterName",
+          "ECX:4"
+        ],
+        [
+          "nCharacterClass",
+          "DL:1"
+        ],
+        [
+          "pAppearanceBuffer",
+          "Stack[0x4]:4"
+        ],
+        [
+          "wStatusFlags",
+          "Stack[0x8]:2"
+        ]
+      ]
+    },
+    {
+      "name": "MarkCharacterHardcore",
+      "address": "0043c6a0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0043c6a0"
+        }
+      ],
+      "namespace": "D2Launch::Launcher",
+      "calledFunctions": [
+        "MarkCharacterHardcore"
+      ],
+      "usedTypes": [
+        "int32_t"
+      ],
+      "dh": "19e21f94",
+      "paramStorage": [
+        [
+          "bHardcore",
+          "ECX:4"
+        ]
+      ]
+    },
+    {
+      "name": "WriteSaveFileToD2s",
+      "address": "0043c6b0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0043c6b0"
+        }
+      ],
+      "namespace": "D2Launch::Launcher",
+      "calledFunctions": [
+        "WriteSaveFileToD2s",
+        "GetAndCreateSavePath",
+        "sprintf",
+        "CreateFileAThunk",
+        "CalcChecksum",
+        "WriteFileThunk",
+        "Win32CloseHandle"
+      ],
+      "usedTypes": [
+        "uint32_t"
+      ],
+      "dh": "fd60309b",
+      "paramStorage": [
+        [
+          "szCharacterName",
+          "ECX:4"
+        ]
+      ]
+    },
+    {
+      "name": "DeleteCharacterFiles",
+      "address": "0043c750",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0043c750"
+        }
+      ],
+      "namespace": "D2Launch::Launcher",
+      "calledFunctions": [
+        "DeleteCharacterFiles",
+        "GetInstructionPointer",
+        "UnrecoverableInternalErrorHalt",
+        "exit",
+        "GetAndCreateSavePath",
+        "SStrPrintf",
+        "SafeCreateDirectoryTree",
+        "SStrCopy",
+        "sprintf"
+      ],
+      "usedTypes": [
+        "D2CharSelStrc",
+        "_WIN32_FIND_DATAA",
+        "int32_t"
+      ],
+      "dh": "d46f1824",
+      "paramStorage": [
+        [
+          "pCharSel",
+          "ECX:4"
+        ],
+        [
+          "szSubdirectory",
+          "EDX:4"
+        ]
+      ]
+    },
+    {
+      "name": "LoadCharacterAppearanceFromD2s",
+      "address": "0043c8a0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0043c8a0"
+        }
+      ],
+      "namespace": "D2Launch::Launcher",
+      "calledFunctions": [
+        "LoadCharacterAppearanceFromD2s",
+        "GetInstructionPointer",
+        "UnrecoverableInternalErrorHalt",
+        "exit",
+        "GetAndCreateSavePath",
+        "sprintf",
+        "fopen",
+        "fread",
+        "WriteEncodedInt14Bit",
+        "fclose"
+      ],
+      "usedTypes": [
+        "D2SaveFileBufferStrc",
+        "FILE",
+        "int32_t",
+        "uint32_t",
+        "uint8_t"
+      ],
+      "dh": "370c564f",
+      "paramStorage": [
+        [
+          "szCharacterName",
+          "ECX:4"
+        ],
+        [
+          "pOutputBuffer",
+          "EDX:4"
+        ]
+      ]
+    },
+    {
+      "name": "UpdateSaveFileToExpansion",
+      "address": "0043caa0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0043caa0"
+        }
+      ],
+      "namespace": "D2Launch::Launcher",
+      "calledFunctions": [
+        "UpdateSaveFileToExpansion",
+        "GetAndCreateSavePath",
+        "sprintf",
+        "CreateFileAThunk",
+        "ReadFileThunk",
+        "Win32SetFilePointer",
+        "CalcChecksum",
+        "WriteFileThunk",
+        "Win32CloseHandle"
+      ],
+      "usedTypes": [
+        "D2SaveFileBufferStrc",
+        "uint32_t"
+      ],
+      "dh": "387d1270",
+      "paramStorage": [
+        [
+          "szCharname",
+          "ECX:4"
+        ]
+      ]
+    },
+    {
+      "name": "StaticInitChatMultiplayerUIActive",
+      "address": "006ca960",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006ca960"
+        }
+      ],
+      "namespace": "D2Multi::ChatDlg",
+      "calledFunctions": [
+        "StaticInitChatMultiplayerUIActive",
+        "SStrHash"
+      ],
+      "dh": "a767c6a7"
+    },
+    {
+      "name": "StaticInitGbChatLobbyInitialize",
+      "address": "006ca980",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006ca980"
+        }
+      ],
+      "namespace": "D2Multi::ChatDlg",
+      "calledFunctions": [
+        "StaticInitGbChatLobbyInitialize",
+        "SStrHash"
+      ],
+      "dh": "49685c70"
+    }
+  ]
+}

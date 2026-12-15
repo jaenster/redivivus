@@ -4,6 +4,296 @@
   "file": "Source/D2Common/Drlg/DrlgWarp.cpp",
   "functions": [
     {
+      "name": "GetWarpDestinationRoom",
+      "address": "0066ab00",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0066ab00"
+        }
+      ],
+      "namespace": "D2Common::Drlg::DrlgRoom",
+      "calledFunctions": [
+        "GetWarpDestinationRoom",
+        "InitRoomEx"
+      ],
+      "usedTypes": [
+        "D2DrlgRoomExRoomTileNodeStrc",
+        "D2LvlWarpTxt *",
+        "D2RoomExStrc",
+        "D2RoomStrc",
+        "eD2LevelId"
+      ],
+      "dh": "8ed2ee70",
+      "paramStorage": [
+        [
+          "pRoomEx",
+          "ECX:4"
+        ],
+        [
+          "eLevel",
+          "EDX:4"
+        ],
+        [
+          "ppOrth",
+          "Stack[0x4]:4"
+        ],
+        [
+          "ppRoomEx",
+          "Stack[0x8]:4"
+        ]
+      ]
+    },
+    {
+      "name": "SetAllWarpTilesSelectValue",
+      "address": "0066ab70",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0066ab70"
+        }
+      ],
+      "namespace": "D2Common::Drlg::DrlgRoom",
+      "calledFunctions": [
+        "SetAllWarpTilesSelectValue"
+      ],
+      "usedTypes": [
+        "D2DrlgRoomExRoomTileNodeStrc",
+        "D2RoomExStrc"
+      ],
+      "dh": "34381f82",
+      "paramStorage": [
+        [
+          "pRoomEx",
+          "ECX:4"
+        ],
+        [
+          "nSelectValue",
+          "EDX:4"
+        ]
+      ]
+    },
+    {
+      "name": "UpdateWarpRoomExSelect",
+      "address": "0066ab90",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0066ab90"
+        }
+      ],
+      "namespace": "D2Common::Drlg::DrlgRoom",
+      "calledFunctions": [
+        "UpdateWarpRoomExSelect"
+      ],
+      "usedTypes": [
+        "D2DrlgRoomExRoomTileNodeStrc",
+        "D2DrlgTileDataStrc",
+        "D2RoomExStrc",
+        "eD2LevelId"
+      ],
+      "dh": "c7c10097",
+      "paramStorage": [
+        [
+          "pRoomEx",
+          "ECX:4"
+        ],
+        [
+          "eLevel",
+          "EDX:4"
+        ]
+      ]
+    },
+    {
+      "name": "UpdateWarpRoomExDeselect",
+      "address": "0066abe0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0066abe0"
+        }
+      ],
+      "namespace": "D2Common::Drlg::DrlgRoom",
+      "calledFunctions": [
+        "UpdateWarpRoomExDeselect"
+      ],
+      "usedTypes": [
+        "D2DrlgRoomExRoomTileNodeStrc",
+        "D2DrlgTileDataStrc",
+        "D2RoomExStrc",
+        "eD2LevelId"
+      ],
+      "dh": "56eaf0fc",
+      "paramStorage": [
+        [
+          "pRoomEx",
+          "ECX:4"
+        ],
+        [
+          "eLevel",
+          "EDX:4"
+        ]
+      ]
+    },
+    {
+      "name": "InitAndGetRoomInline",
+      "address": "0066ac30",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0066ac30"
+        }
+      ],
+      "namespace": "D2Common::Drlg::DrlgRoom"
+    },
+    {
+      "name": "GetRandomPresetSpawnPoint",
+      "address": "0066ac40",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0066ac40"
+        }
+      ],
+      "namespace": "D2Common::Drlg::DrlgRoom",
+      "calledFunctions": [
+        "GetRandomPresetSpawnPoint",
+        "GetRoomOfCoords"
+      ],
+      "usedTypes": [
+        "D2DrlgLevelStrc",
+        "D2RoomExStrc",
+        "D2SeedStrc",
+        "int32_t",
+        "uint32_t",
+        "uint64_t"
+      ],
+      "dh": "797ac4bb",
+      "paramStorage": [
+        [
+          "pLevel",
+          "ECX:4"
+        ],
+        [
+          "nSpawnType",
+          "Stack[0x4]:4"
+        ],
+        [
+          "pnOutX",
+          "Stack[0x8]:4"
+        ],
+        [
+          "pnOutY",
+          "Stack[0xc]:4"
+        ]
+      ]
+    },
+    {
+      "name": "sFindWaypointRoomAndCoords",
+      "address": "0066ad80",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0066ad80"
+        }
+      ],
+      "namespace": "D2Common::Drlg::DrlgRoom",
+      "calledFunctions": [
+        "sFindWaypointRoomAndCoords",
+        "GetWaypointFlags",
+        "InitRoomEx",
+        "ObjectsGetLine"
+      ],
+      "usedTypes": [
+        "D2DrlgLevelStrc",
+        "D2ObjectsTxt",
+        "D2PresetUnitStrc",
+        "D2RoomExStrc",
+        "uint32_t"
+      ],
+      "dh": "e5943424",
+      "paramStorage": [
+        [
+          "pX",
+          "Stack[0x4]:4"
+        ],
+        [
+          "pY",
+          "Stack[0x8]:4"
+        ],
+        [
+          "pLevel",
+          "EAX:4"
+        ]
+      ]
+    },
+    {
+      "name": "GetRoomAtLevelCenterOffset",
+      "address": "0066ae30",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0066ae30"
+        }
+      ],
+      "namespace": "D2Common::Drlg::DrlgRoom",
+      "calledFunctions": [
+        "GetRoomAtLevelCenterOffset",
+        "GetRoomOfCoord"
+      ],
+      "usedTypes": [
+        "D2DrlgLevelStrc",
+        "D2RoomExStrc",
+        "int32_t"
+      ],
+      "dh": "a8ccdc9b",
+      "paramStorage": [
+        [
+          "pLevel",
+          "ECX:4"
+        ],
+        [
+          "nOffsetX",
+          "Stack[0x4]:4"
+        ],
+        [
+          "nOffsetY",
+          "Stack[0x8]:4"
+        ]
+      ]
+    },
+    {
+      "name": "sGetRandomRoomFromLevel",
+      "address": "0066ae70",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0066ae70"
+        }
+      ],
+      "namespace": "D2Common::Drlg::DrlgRoom",
+      "calledFunctions": [
+        "sGetRandomRoomFromLevel",
+        "RandomRandomNumberSelector",
+        "GetInstructionPointer",
+        "UnrecoverableInternalErrorHalt",
+        "exit"
+      ],
+      "usedTypes": [
+        "D2DrlgLevelStrc",
+        "D2RoomExStrc",
+        "int32_t",
+        "uint32_t"
+      ],
+      "dh": "e2341cd2",
+      "paramStorage": [
+        [
+          "pLevel",
+          "ESI:4"
+        ]
+      ]
+    },
+    {
       "name": "GetWarpsIdIfExists",
       "address": "0066aec0",
       "lines": [
@@ -248,6 +538,94 @@
         [
           "eLevelTarget",
           "Stack[0x8]:4"
+        ]
+      ]
+    },
+    {
+      "name": "sCheckWarpFlagsAgainstVis",
+      "address": "0066b1f0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0066b1f0"
+        }
+      ],
+      "namespace": "D2Common::Drlg::DrlgRoom",
+      "calledFunctions": [
+        "sCheckWarpFlagsAgainstVis",
+        "GetInstructionPointer",
+        "UnrecoverableInternalErrorHalt",
+        "exit",
+        "LevelDefsGetLine"
+      ],
+      "usedTypes": [
+        "D2DrlgActWarpsInfoStrc",
+        "D2DrlgLevelStrc",
+        "D2LevelDefsTxt",
+        "D2RoomExStrc",
+        "int32_t",
+        "uint32_t"
+      ],
+      "dh": "dd882d1a",
+      "paramStorage": [
+        [
+          "pLevel",
+          "EDI:4"
+        ]
+      ]
+    },
+    {
+      "name": "FindSpawnLocationInLevel",
+      "address": "0066b2b0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0066b2b0"
+        }
+      ],
+      "namespace": "D2Common::Drlg::DrlgRoom",
+      "calledFunctions": [
+        "FindSpawnLocationInLevel",
+        "LevelDefsGetLine",
+        "GetLevelAndAlloc",
+        "InitLevel",
+        "sFindWaypointRoomAndCoords",
+        "InitRoomEx",
+        "GetRandomPresetSpawnPoint",
+        "sCheckWarpFlagsAgainstVis",
+        "GetRoomOfCoord",
+        "sGetRandomRoomFromLevel"
+      ],
+      "usedTypes": [
+        "D2DrlgLevelStrc",
+        "D2DrlgStrc",
+        "D2LevelDefsTxt",
+        "D2RoomExStrc",
+        "D2RoomStrc",
+        "eD2LevelId",
+        "int32_t"
+      ],
+      "dh": "ea46ac25",
+      "paramStorage": [
+        [
+          "pDrlg",
+          "ECX:4"
+        ],
+        [
+          "eLevel",
+          "EDX:4"
+        ],
+        [
+          "nSpawnTypeOrMode",
+          "Stack[0x4]:4"
+        ],
+        [
+          "pX",
+          "Stack[0x8]:4"
+        ],
+        [
+          "pY",
+          "Stack[0xc]:4"
         ]
       ]
     }

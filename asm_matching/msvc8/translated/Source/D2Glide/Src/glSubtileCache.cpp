@@ -86,8 +86,9 @@ static void sAppendNodeToTail(GlSubtileCacheStrc * pCache, GlSubtileCacheNodeStr
     pCache->pActiveTail = pNode;
 }
 
-// Appends a node to the tail of the free list. Unreferenced in 1.14d.
-static void AppendNodeToFreeTail(GlSubtileCacheStrc * pCache, GlSubtileCacheNodeStrc * pNode) {
+// Appends a node to the tail of the free list.
+// 0050ef60 is the out-of-line copy, with no callers; EvictLRUInline and InvalidateByIndex expand it.
+static inline void AppendNodeToFreeTail(GlSubtileCacheStrc * pCache, GlSubtileCacheNodeStrc * pNode) {
     if (!pCache->pFreeHead) {
       pCache->pFreeHead = pNode;
     } else {
@@ -118,8 +119,9 @@ GlSubtileCacheNodeStrc * __fastcall RemoveNodeFromHead(GlSubtileCacheNodeStrc * 
     return pHeadNode;
 }
 
-// Unlinks and returns the head of the free list, or NULL when it is empty. Unreferenced in 1.14d.
-static GlSubtileCacheNodeStrc * PopFreeHead(GlSubtileCacheStrc * pCache) {
+// Unlinks and returns the head of the free list, or NULL when it is empty.
+// 0050efb0 is the out-of-line copy, with no callers; sAllocNode expands it.
+static inline GlSubtileCacheNodeStrc * PopFreeHead(GlSubtileCacheStrc * pCache) {
     GlSubtileCacheNodeStrc* pNode = pCache->pFreeHead;
     if (!pNode) {
       return nullptr;
@@ -175,18 +177,8 @@ static int sAllocNode(GlSubtileCacheStrc * pCache) {
       return 0;
     }
 
-    GlSubtileCacheNodeStrc* pNode = pCache->pFreeHead;
+    GlSubtileCacheNodeStrc* pNode = PopFreeHead(pCache);
     if (pNode) {
-      GlSubtileCacheNodeStrc* pNextFree = pNode->pNext;
-      pCache->pFreeHead = pNextFree;
-      if (pNextFree) {
-        pNextFree->pPrev = nullptr;
-      } else {
-        pCache->pFreeTail = 0;
-      }
-
-      pNode->pNext = 0;
-      pNode->pPrev = 0;
       if (!pCache->pActiveHead) {
         pCache->nUsedCount++;
         pCache->pActiveHead = pNode;
@@ -250,7 +242,7 @@ static inline GlSubtileCacheNodeStrc* GLSUBTILE_RemoveNodeFromHeadInline(GlSubti
     return pHeadNode;
 }
 
-// Expanded inline by its callers; 1.14d also keeps an unreferenced out-of-line copy (keep_ below).
+// Expanded inline by its callers; 1.14d also keeps an unreferenced out-of-line copy.
 static inline void EvictLRUInline(GlSubtileCacheStrc* pCache) {
     if (!pCache->nUsedCount) {
       return;
@@ -262,14 +254,7 @@ static inline void EvictLRUInline(GlSubtileCacheStrc* pCache) {
         pNode->pSubTile->nTextureCacheIndex = 0;
         pNode->pSubTile = 0;
       }
-      if (!pCache->pFreeHead) {
-        pCache->pFreeHead = pNode;
-      } else {
-        pCache->pFreeTail->pNext = pNode;
-        pNode->pPrev = pCache->pFreeTail;
-      }
-
-      pCache->pFreeTail = pNode;
+      AppendNodeToFreeTail(pCache, pNode);
     }
 
     pCache->nUsedCount--;
@@ -291,16 +276,7 @@ void __fastcall InvalidateByIndex(GlSubtileCacheStrc * pCache, int nNodeIndex) {
         pNode->pSubTile->nTextureCacheIndex = 0;
         pNode->pSubTile = 0;
       }
-      if (!pCache->pFreeHead) {
-        pCache->nUsedCount--;
-        pCache->pFreeHead = pNode;
-        pCache->pFreeTail = pNode;
-        return;
-      }
-
-      pCache->pFreeTail->pNext = pNode;
-      pNode->pPrev = pCache->pFreeTail;
-      pCache->pFreeTail = pNode;
+      AppendNodeToFreeTail(pCache, pNode);
     }
 
     pCache->nUsedCount--;
@@ -333,7 +309,4 @@ int __fastcall EnsureCapacity(GlSubtileCacheStrc * pCache) {
     return nNodeIndex;
 }
 
-static void * keep_0050f150 = (0 ? (EvictLRUInline(*(GlSubtileCacheStrc * *)0), (void *)0) : (void *)0);
-static void * keep_0050ef60 = (0 ? (AppendNodeToFreeTail(*(GlSubtileCacheStrc * *)0, *(GlSubtileCacheNodeStrc * *)0), (void *)0) : (void *)0);
-static void * keep_0050efb0 = (0 ? (PopFreeHead(*(GlSubtileCacheStrc * *)0), (void *)0) : (void *)0);
 }} // namespace D2Glide::glSubtileCache

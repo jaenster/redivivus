@@ -325,7 +325,7 @@ TSExplicitList<::SGAMEDATA, -572662307>* __thiscall CopyConstructor2(TSExplicitL
     return pThis;
 }
 
-template<> __attribute__((noinline)) inline void TSGrowableArray<SGAMEDATA>::ReallocData(uint32_t nAlloc) {
+template<> void TSGrowableArray<SGAMEDATA>::ReallocData(uint32_t nAlloc) {
     ::SGAMEDATA* pOldBuffer = this->m_data;
     for (uint32_t i = nAlloc; i < this->m_count; i++) {
       pOldBuffer[i].Destructor();
@@ -390,7 +390,7 @@ TSGrowableArray<::SGAMEDATA> * __fastcall Unknown6(TSGrowableArray<::SGAMEDATA> 
     return pArray;
 }
 
-template<> __attribute__((noinline)) inline ::SGAMEDATA * TSGrowableArray<SGAMEDATA>::New() {
+template<> ::SGAMEDATA * TSGrowableArray<SGAMEDATA>::New() {
     uint32_t nNeeded = this->m_count + 1;
     if (nNeeded > this->m_alloc) {
       uint32_t nGranularity;

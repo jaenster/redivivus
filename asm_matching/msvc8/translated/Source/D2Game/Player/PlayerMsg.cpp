@@ -728,7 +728,7 @@ void __fastcall UpgradeLifeAndHitClass(D2UnitStrc * pUnit, D2ClientStrc * pClien
 
 using ::D2Common::Units::GetGUIDInline;
 
-using ::D2Common::Units::GetTypeInline;
+using ::D2Common::Units::GetType;
 
 // 1.14d mac: 001fee3d
 void __fastcall SendReassignPlayer(D2UnitStrc * pUnitStrc, D2ClientStrc * pClient, uint8_t bWarpFade) {
@@ -752,7 +752,7 @@ void __fastcall SendReassignPlayer(D2UnitStrc * pUnitStrc, D2ClientStrc * pClien
       wPosX = 0;
     }
 
-    GAME::SCmd::SendWarpXY(pClient, '\x15', GetTypeInline(pUnitStrc), GetGUIDInline(pUnitStrc), (uint16_t)wPosX, (uint16_t)wPosY, bWarpFade);
+    GAME::SCmd::SendWarpXY(pClient, '\x15', GetType(pUnitStrc), GetGUIDInline(pUnitStrc), (uint16_t)wPosX, (uint16_t)wPosY, bWarpFade);
 }
 
 // Broadcasts the player's current skill cast to nearby clients. If the skill has a valid target unit visible to the client, sends packet 0x4C (target-entity cast). Otherwise sends packet 0x4D (XY cast) using the caster's SP1 path coordinates. Skips if the skill has flag bit 2 set and the caster is the client's own player unit.
@@ -778,7 +778,7 @@ void __fastcall SendUnitCast0x4d(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Clie
     uint8_t nSkillLevel = D2Common::Skills::GetSkillLevel(pUnit, pSkill, 1);
     if (pTarget && GAME::Clients::IsUnitNearClient(pTarget, pClient)) {
       uint32_t dwTargetGUID = UnitGetId(pTarget); // steer-ok: the original reads the target GUID before its type
-      GAME::SCmd::SendUnitCastSkillTarget0x4DUnitCastSkillXY(pClient, '\0', dwCasterGUID, GetTypeInline(pTarget), dwTargetGUID, (uint16_t)eSkillId, 0, nSkillLevel, 0);
+      GAME::SCmd::SendUnitCastSkillTarget0x4DUnitCastSkillXY(pClient, '\0', dwCasterGUID, GetType(pTarget), dwTargetGUID, (uint16_t)eSkillId, 0, nSkillLevel, 0);
     } else {
       GAME::SCmd::SendSkillXY(pClient, 0, dwCasterGUID, D2Common::PATH::DynamicPath::GetXSP1(pUnit->pPath.pDynamicPath), D2Common::PATH::DynamicPath::GetYSP1(pUnit->pPath.pDynamicPath), (uint16_t)eSkillId, 0, nSkillLevel, 0);
     }
@@ -795,8 +795,8 @@ void __fastcall SendPlayerMoveOrObject(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
         GAME::SCmd::SendUnitChangeIDPos(pClient, '\x10', '\0', nUnitGUID, (uint8_t)gaPlayerModeNetMsgTable[nModeIndex].nObjModeByte, (uint8_t)eTargetType, nTargetGUID, (uint16_t)D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), (uint16_t)D2Common::Units::GetYPosFromDynamicPathUnit(pUnit));
       } else {
         D2DynamicPathStrc* pDynamicPath = pUnit->pPath.pDynamicPath;
-        int nY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
-        int nX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
+        int nY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+        int nX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
         int nUnitGUID = UnitGetId(pUnit);
         GAME::SCmd::SendUnitChangeXYPos(pClient, '\x0f', '\0', nUnitGUID, (uint8_t)gaPlayerModeNetMsgTable[nModeIndex].nMoveModeByte, (uint16_t)D2Common::PATH::DynamicPath::GetXSP1(pDynamicPath), (uint16_t)D2Common::PATH::DynamicPath::GetYSP1(pDynamicPath), 0, nX, nY);
       }
@@ -807,8 +807,8 @@ void __fastcall SendPlayerMoveOrObject(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
 void __fastcall SendPlayerMove(::SGAMEDATA * pGame, D2UnitStrc * pUnitRaw, D2ClientStrc * pClient, int32_t nModeIndex) {
     D2DynamicPathStrc* pDynamicPath = pUnitRaw->pPath.pDynamicPath;
     uint8_t byHitClass = (uint8_t)pUnitRaw->dwLastHitClass;
-    int32_t nPosY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnitRaw);
-    int32_t nPosX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnitRaw);
+    int32_t nPosY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnitRaw);
+    int32_t nPosX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnitRaw);
     uint32_t dwUnitGUID = UnitGetId(pUnitRaw); // steer-ok: the original reads the GUID before the GetYSP1/GetXSP1 calls
     GAME::SCmd::SendUnitChangeXYPos(pClient, '\x0f', '\0', dwUnitGUID, (uint8_t)gaPlayerModeNetMsgTable[nModeIndex].nMoveModeByte, D2Common::PATH::DynamicPath::GetXSP1(pDynamicPath), D2Common::PATH::DynamicPath::GetYSP1(pDynamicPath), byHitClass, nPosX, nPosY);
 }
@@ -818,7 +818,7 @@ void __fastcall SendPlayerStop(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Client
     int32_t nMoveMode = gaPlayerModeNetMsgTable[eAnimMode].nMoveModeByte;
     uint8_t nLastHitClass = (uint8_t)pUnit->dwLastHitClass;
     uint8_t nLifePct = (uint8_t)D2Common::Units::GetCurrentLifePercentage(pUnit);
-    GAME::SCmd::SendUnitChangeXY(pClient, '\r', '\0', D2Common::Units::GetGUIDInline(pUnit), (uint8_t)nMoveMode, D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit), D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit), nLastHitClass, nLifePct);
+    GAME::SCmd::SendUnitChangeXY(pClient, '\r', '\0', D2Common::Units::GetGUIDInline(pUnit), (uint8_t)nMoveMode, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit), nLastHitClass, nLifePct);
 }
 
 // 1.14d mac: 00206421
@@ -829,8 +829,8 @@ void __fastcall PlrMsgSendPlayerStopToOtherClient(::SGAMEDATA * pGame, D2UnitStr
 
     uint8_t nLifePct = (uint8_t)D2Common::Units::GetCurrentLifePercentage(pUnit);
     int32_t dwMoveMode = gaPlayerModeNetMsgTable[nModeIndex].nMoveModeByte;
-    int32_t wPosY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
-    int32_t wPosX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
+    int32_t wPosY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+    int32_t wPosX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
     GAME::SCmd::SendUnitChangeXY(pClient, '\r', '\0', GetGUIDInline(pUnit), (uint8_t)dwMoveMode, wPosX, wPosY, '\0', nLifePct);
 }
 
@@ -878,8 +878,8 @@ void __fastcall SendAttributeUpdate(D2UnitStrc * pUnit, int nStatId, uint32_t dw
 }
 
 // The health-potion stat list's regen per frame, with the null guard the original's accessor keeps.
-// codegen-chosen: forced-inline null-guarded accessor at the expanded site
-static D2_FORCEINLINE int GetHPRegenPerFrameInline(D2StatListExStrc * pStatList) {
+// codegen-chosen: inline null-guarded accessor at the expanded site
+static inline int GetHPRegenPerFrameInline(D2StatListExStrc * pStatList) {
     if (pStatList) {
       return D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_hpregen, 0);
     }
@@ -1110,7 +1110,7 @@ eD2ServerIncomingStatus __fastcall InteractOrPick(D2UnitStrc * pUnit, eD2UnitTyp
         if (!pObject) {
           return SERVERSTATUS_BAD_TARGET;
         }
-        if (!D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(D2Common::Units::GetClassIdInline(pObject))) {
+        if (!D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(D2Common::Units::GetClassId(pObject))) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2bf);
           exit(-1);
         }
@@ -1368,7 +1368,11 @@ static inline eD2ServerIncomingStatus PlrMsgCheckRightSkill(D2UnitStrc * pUnit) 
 // Rejects chat text that fills the whole 256-byte buffer or carries a 0xFF colour-escape byte.
 static inline eD2ServerIncomingStatus PlrMsgCheckChatText(char * szMessage) {
     if (szMessage[0xff] == '\0') {
-      return Storm::Source::SSTR::SStrChr(szMessage, -1) ? SERVERSTATUS_BAD_DATA : SERVERSTATUS_OK;
+      if (Storm::Source::SSTR::SStrChr(szMessage, -1)) {
+        return SERVERSTATUS_BAD_DATA;
+      }
+
+      return SERVERSTATUS_OK;
     }
 
     return SERVERSTATUS_BAD_DATA;
@@ -1458,18 +1462,21 @@ static inline eD2ServerIncomingStatus PlrMsgCheckBodyLoc(uint32_t nBodyLoc) {
     return SERVERSTATUS_OK;
 }
 
-static BOOL __stdcall IsGridOffsetEmpty(D2UnitStrc * pUnit, int32_t nArg) {
+static inline BOOL __stdcall IsGridOffsetEmpty(D2UnitStrc * pUnit, int32_t nArg) {
     D2UnitStrc* pItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pUnit->pInventory, nArg);
-    return (uint32_t)!pItem;
+    if (pItem) {
+      return FALSE;
+    }
+
+    return TRUE;
 }
 
-static int32_t __stdcall sPlrMsgCheckWeaponSlotEmpty(D2UnitStrc * pUnit, int32_t nBodyLoc) {
+static inline int32_t __stdcall sPlrMsgCheckWeaponSlotEmpty(D2UnitStrc * pUnit, int32_t nBodyLoc) {
     if (nBodyLoc != 4 && nBodyLoc != 5) {
       return 3;
     }
 
-    D2UnitStrc* pBodyItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pUnit->pInventory, nBodyLoc);
-    return (uint32_t)!pBodyItem;
+    return IsGridOffsetEmpty(pUnit, nBodyLoc);
 }
 
 // 1.14d mac: 00205ab6
@@ -1533,7 +1540,7 @@ static uint32_t __stdcall sIsAccessableCheck(DWORD nItemGid, ::SGAMEDATA * pGame
     return SERVERSTATUS_OK;
 }
 
-static int32_t __stdcall sMonsterFindNearbyAllyUnit(::SGAMEDATA * pGame, int32_t bCheckRange, D2UnitStrc * * ppUnit, D2UnitStrc * pUnit, DWORD nUnitId) {
+static inline int32_t __stdcall sMonsterFindNearbyAllyUnit(::SGAMEDATA * pGame, int32_t bCheckRange, D2UnitStrc * * ppUnit, D2UnitStrc * pUnit, DWORD nUnitId) {
     eD2ServerIncomingStatus eStatus;
     D2UnitStrc* pAllyUnit = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, nUnitId);
     *ppUnit = pAllyUnit;
@@ -1660,7 +1667,7 @@ static int32_t __stdcall sPlayerCanInteractWithWaypoint(::SGAMEDATA * pGame, uin
         break;
     }
 
-    const int nY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pWaypointObj);
+    const int nY = D2Common::Units::GetYPosFromDynamicPathUnit(pWaypointObj);
     int nMaxDistance = 10;
     if (pUnit && UnitGetClass(pUnit) == 1) {
       nMaxDistance = 0x16;
@@ -1915,10 +1922,12 @@ static eD2ServerIncomingStatus __stdcall sCastSkillOnLocation(D2UnitStrc * pUnit
     return SERVERSTATUS_BAD_DATA;
 }
 
+#ifdef REDIVIVUS_DEV
 // Extern entry for hand-written callers: CastSkillOnLocation itself keeps its unit's linkage.
 eD2ServerIncomingStatus __stdcall CastSkillOnLocation_Extern(D2UnitStrc * pUnit, ::SGAMEDATA * pGame, int32_t nTargetX, int32_t nTargetY, D2SkillStrc * pSkill) {
     return ::D2Game::PLAYER::PlayerMsg::sCastSkillOnLocation(pUnit, pGame, pSkill, nTargetX, nTargetY);
 }
+#endif
 
 // Server-side skill dispatch for player targeting an entity. Resolves dual-swing substitution, checks skill usability (CanUseSkill), and if a skill is blocked by a flags4 condition falls back to SKILL_Attack. On usability==0 with a valid mode, looks up the target unit, follows attached-unit ownership, validates melee/range weapon class against target proximity, then routes to StartModeID or StartModeID. Returns 0 on success, 2 on failure.
 // @sourcefile .\PLAYER\PlrMsg.cpp
@@ -2456,11 +2465,7 @@ eD2ServerIncomingStatus __fastcall ReceiveChatMessage(::SGAMEDATA * pGame, D2Uni
     BOOL bIsWhisper = nTargetLen >= 1 && nTargetLen <= 0xf;
     sPacket.nColor = (uint8_t)D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0);
     sChatMsg.szTarget[0xf] = '\0';
-    if (sChatMsg.szMessage[0xff] == '\0') {
-      if (Storm::Source::SSTR::SStrChr(sChatMsg.szMessage, -1)) {
-        return SERVERSTATUS_OK;
-      }
-    } else {
+    if (PlrMsgCheckChatText(sChatMsg.szMessage)) {
       return SERVERSTATUS_OK;
     }
 
@@ -2926,17 +2931,12 @@ eD2ServerIncomingStatus __fastcall ReceiveEquipToWeaponSwap(::SGAMEDATA * pGame,
     if (eStatus != SERVERSTATUS_OK) {
       return eStatus;
     }
-    if (nGridOffset != 4 && nGridOffset != 5) {
-      return SERVERSTATUS_BAD_PARAMS;
+    eStatus = (eD2ServerIncomingStatus)sPlrMsgCheckWeaponSlotEmpty(pUnit, nGridOffset);
+    if (eStatus != SERVERSTATUS_OK) {
+      return eStatus;
     }
 
     D2UnitStrc* pItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pUnit->pInventory, nGridOffset);
-    eStatus = (eD2ServerIncomingStatus)(1 + (pItem ? -1 : 0));
-    if (eStatus != SERVERSTATUS_OK) {
-      return (eD2ServerIncomingStatus)eStatus;
-    }
-
-    pItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pUnit->pInventory, nGridOffset);
     uint32_t bCanMoveItem = Player::CheckItemMovePermission(pGame, pUnit, pItem);
     if (bCanMoveItem) {
       BOOL nResult;
@@ -3390,8 +3390,8 @@ void __fastcall LoadAreaOrSpawnPortal(::SGAMEDATA * pGame, D2UnitStrc * pUnit, e
       return;
     }
     if (eTargetAct == eCurrentAct) {
-      const int32_t nSpawnPosX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit) - 5;
-      const int32_t nUnitPosY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
+      const int32_t nSpawnPosX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit) - 5;
+      const int32_t nUnitPosY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
       SKILLS::SkillsServer::SpawnPortal(pGame, pUnit, pRoom, nSpawnPosX, nUnitPosY, eLevel, nullptr, 0x3b, 0);
       return;
     }
@@ -3411,40 +3411,25 @@ eD2ServerIncomingStatus __fastcall ReceiveReturnOk(::SGAMEDATA * pGame, D2UnitSt
 // Validates NPC target, range <=10, triggers NPC AI state change.
 // 1.14d mac: 002021c9
 eD2ServerIncomingStatus __fastcall ReceiveNpcInteract(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2CCmdGetQuestDialogStrc * pPacket, uint32_t nSize) {
-    int32_t nNpcPosY;
     D2MonsterAiStrc* pNpcAi;
+    D2UnitStrc* pNpc;
     if (nSize != 9) {
       return SERVERSTATUS_BAD_PARAMS;
     }
 
-    unsigned int dwNpcGUID = pPacket->dwNpcGUID;
-    D2UnitStrc* pNpc = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, dwNpcGUID);
-    if (!pNpc) {
-      return SERVERSTATUS_BAD_TARGET;
-    }
-    if (!(UnitGetType(pNpc) == UNIT_MONSTER && pNpc->pUnitData.pUnitDataMonster ? pNpc->pUnitData.pUnitDataMonster->pMonsterAi : 0)) {
-      return SERVERSTATUS_BAD_PARAMS;
+    int32_t nResult = sMonsterFindNearbyAllyUnit(pGame, 1, &pNpc, pUnit, pPacket->dwNpcGUID);
+    if (nResult) {
+      return (eD2ServerIncomingStatus)nResult;
     }
 
-    eD2ServerIncomingStatus nRangeResult = sIsOtherAct(pNpc, pUnit);
-    if (nRangeResult == SERVERSTATUS_OK) {
-      int32_t nNpcPosX;
-      nNpcPosX = D2Common::Units::GetXPosFromDynamicPathUnit(pNpc);
-      nNpcPosY = D2Common::Units::GetYPosFromDynamicPathUnit(pNpc);
-      nRangeResult = sCheckIfCoordsAreInRange(pUnit, 10, (uint16_t)nNpcPosX, (uint16_t)nNpcPosY);
-      if (nRangeResult == SERVERSTATUS_OK) {
-        if (UnitGetType(pNpc) == UNIT_MONSTER && pNpc->pUnitData.pUnitDataMonster) {
-          pNpcAi = pNpc->pUnitData.pUnitDataMonster->pMonsterAi;
-        } else {
-          pNpcAi = 0;
-        }
-
-        Monster::MonsterAI::NpcStateMoveState0To1(pGame, pUnit, pNpc, pNpcAi);
-        nRangeResult = SERVERSTATUS_OK;
-      }
+    if (UnitGetType(pNpc) == UNIT_MONSTER && pNpc->pUnitData.pUnitDataMonster) {
+      pNpcAi = pNpc->pUnitData.pUnitDataMonster->pMonsterAi;
+    } else {
+      pNpcAi = 0;
     }
 
-    return (eD2ServerIncomingStatus)nRangeResult;
+    Monster::MonsterAI::NpcStateMoveState0To1(pGame, pUnit, pNpc, pNpcAi);
+    return SERVERSTATUS_OK;
 }
 
 // C->S 0x30 NPC Cancel Dialog (9B). Packet: [op:1][pad:u32][npcGUID:u32]. Close NPC dialog, frees AI state, triggers quest callback.
@@ -3786,14 +3771,6 @@ eD2ServerIncomingStatus __fastcall ReceiveQuestItemPickup(::SGAMEDATA * pGame, D
     return (eD2ServerIncomingStatus)eStatus;
 }
 
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_10(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlags >> 10 & 1;
-}
-
 // C->S 0x3F Play Emote (3B). Packet: [op:1][emoteId:u16]. Values 0x19-0x20 only. Blocked if unit has flag bit 10.
 // 1.14d mac: 00202d41
 eD2ServerIncomingStatus __fastcall ReceivePlayEmote(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2CCmdPlaySoundStrc * pPacket, uint32_t nSize) {
@@ -3801,7 +3778,7 @@ eD2ServerIncomingStatus __fastcall ReceivePlayEmote(::SGAMEDATA * pGame, D2UnitS
       return SERVERSTATUS_BAD_PARAMS;
     }
     if ((uint32_t)(pPacket->nEmoteId - 0x19) <= 7) {
-      if (!FlagBit_D2UnitStrc_eUnitFlags_10(pUnit)) {
+      if (!D2Common::Units::CheckFlags(pUnit, UNITFLAG_HASEVENTSOUND)) {
         UNIT::SUnit::InitUpdateEventAttachEventSound(pUnit, (eD2TimerTypeDWORD)pPacket->nEmoteId, nullptr);
       } else {
         return SERVERSTATUS_BAD_TARGET;
@@ -4638,7 +4615,7 @@ static int32_t __stdcall sMercCanEquipItem(D2UnitStrc * pUnit, ::SGAMEDATA * pGa
       bCanEquip = TRUE;
     }
 
-    const uint32_t nMercClassId = D2Common::Units::GetClassIdInline(pUnit);
+    const uint32_t nMercClassId = D2Common::Units::GetClassId(pUnit);
     switch (nMercClassId) {
       case 0x10f:
         if (D2Common::ITEMS::Items::ITEMSIsA(pUnit2, ITEMTYPE_Bow)) {
@@ -4982,14 +4959,6 @@ void __fastcall SendPlayerStopAndAtributeUpdate(::SGAMEDATA * pGame, D2UnitStrc 
     SendAttributeUpdate(pUnit, 0xaf, nGoldLost, pUnit);
 }
 
-static void * keep_00549080 = (0 ? (PlrMsgCheckLeftSkill(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
-static void * keep_005490a0 = (0 ? (PlrMsgCheckRightSkill(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
-static void * keep_005494e0 = (0 ? (PlrMsgCheckOwnedSkill(*(D2UnitStrc * *)0, *(int *)0, *(uint32_t *)0), (void *)0) : (void *)0);
-static void * keep_00549290 = (0 ? (PlrMsgCheckBodyLoc(*(uint32_t *)0), (void *)0) : (void *)0);
-static void * keep_005490c0 = (0 ? (PlrMsgCheckChatText(*(char * *)0), (void *)0) : (void *)0);
-static void * keep_005492a0 = (0 ? (IsGridOffsetEmpty(*(D2UnitStrc * *)0, *(int32_t *)0), (void *)0) : (void *)0);
-static void * keep_005492c0 = (0 ? (sPlrMsgCheckWeaponSlotEmpty(*(D2UnitStrc * *)0, *(int32_t *)0), (void *)0) : (void *)0);
-static void * keep_00549410 = (0 ? (sMonsterFindNearbyAllyUnit(*(::SGAMEDATA * *)0, *(int32_t *)0, *(D2UnitStrc * * *)0, *(D2UnitStrc * *)0, *(DWORD *)0), (void *)0) : (void *)0);
 
 #if !defined(_WIN32) && D2_OS_MAC
 // 1.14d mac: 00205604

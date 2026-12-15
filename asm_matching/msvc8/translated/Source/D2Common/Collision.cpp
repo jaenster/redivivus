@@ -15,6 +15,7 @@
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
+#include "Source/D2Headers/D2Abs.h"
 #include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
@@ -146,9 +147,9 @@ int32_t __stdcall GetDistanceBetweenUnits(D2UnitStrc * pUnit, D2UnitStrc * pUnit
     0xb
 }; D2_STATIC_GUARD(gnCollisionGridMaxNodes, "D2Common::Collision::GetDistanceBetweenUnits::gnCollisionGridMaxNodes");
 
-    int32_t nDistX = Units::GetXPosFromDynamicPathUnitInline(pUnit2) - Units::GetXPosFromDynamicPathUnitInline(pUnit);
+    int32_t nDistX = Units::GetXPosFromDynamicPathUnit(pUnit2) - Units::GetXPosFromDynamicPathUnit(pUnit);
     int32_t nAbsX = nDistX >= 0 ? nDistX : -nDistX;
-    int32_t nAbsY = Units::GetYPosFromDynamicPathUnitInline(pUnit2) - Units::GetYPosFromDynamicPathUnitInline(pUnit);
+    int32_t nAbsY = Units::GetYPosFromDynamicPathUnit(pUnit2) - Units::GetYPosFromDynamicPathUnit(pUnit);
     if (nAbsY < 0) {
       nAbsY = -nAbsY;
     }
@@ -188,9 +189,9 @@ int32_t __stdcall GetDistanceBetweenUnits(D2UnitStrc * pUnit, D2UnitStrc * pUnit
 // Returns an isometric-style distance between two units suitable for collision/range checks. Fetches X and Y world positions for both units (handling static-path objects vs dynamic-path units), subtracts half the sum of their X-sizes to get edge-to-edge gaps, clamps negatives to zero, then applies the D2 diagonal approximation (shorter_axis + 2*longer_axis) / 2.
 // 1.14d mac: 00193551
 int32_t __stdcall GetCollisionDistance(D2UnitStrc * pUnit, D2UnitStrc * pTarget) {
-    int32_t nDistX = Units::GetXPosFromDynamicPathUnitInline(pTarget) - Units::GetXPosFromDynamicPathUnitInline(pUnit);
+    int32_t nDistX = Units::GetXPosFromDynamicPathUnit(pTarget) - Units::GetXPosFromDynamicPathUnit(pUnit);
     int32_t nAbsX = nDistX >= 0 ? nDistX : -nDistX;
-    int32_t nDistY = Units::GetYPosFromDynamicPathUnitInline(pTarget) - Units::GetYPosFromDynamicPathUnitInline(pUnit);
+    int32_t nDistY = Units::GetYPosFromDynamicPathUnit(pTarget) - Units::GetYPosFromDynamicPathUnit(pUnit);
     int32_t nAbsY = nDistY < 0 ? -nDistY : nDistY;
     int32_t nUnitSize = Units::GetUnitSizeX(pUnit);
     int32_t nTargetSize = Units::GetUnitSizeX(pTarget);
@@ -218,9 +219,9 @@ static inline int32_t GetApproxDistance(int32_t nAbsX, int32_t nAbsY) {
 // Returns the Chebyshev-approximated distance from pUnit's current position (static or dynamic path) to the world tile coordinate (nX, nY). Uses the formula max(|dx|,|dy|) blended as (shorter + longer*2)/2. Handles objects/items (static path) vs. moving units (dynamic path).
 // 1.14d mac: 00193679
 int32_t __stdcall GetDistanceToXY(D2UnitStrc * pUnit, int32_t nX, int32_t nY) {
-    int32_t nDistX = nX - Units::GetXPosFromDynamicPathUnitInline(pUnit);
+    int32_t nDistX = nX - Units::GetXPosFromDynamicPathUnit(pUnit);
     int32_t nAbsX = nDistX < 0 ? -nDistX : nDistX;
-    int32_t nDistY = nY - Units::GetYPosFromDynamicPathUnitInline(pUnit);
+    int32_t nDistY = nY - Units::GetYPosFromDynamicPathUnit(pUnit);
     int32_t nAbsY = nDistY < 0 ? -nDistY : nDistY;
     if (nAbsX < 0) {
       nAbsX = 0;
@@ -280,7 +281,7 @@ static BOOL sCoordIsInRoom(D2RoomStrc * pRoom, int32_t nX, int32_t nY, int32_t n
 
 // Whether a unit can be hit by a proximity scan: living players and monsters, and every missile.
 static inline BOOL IsUnitTargetable(D2UnitStrc * pUnit) {
-    switch (Units::GetTypeInline(pUnit)) {
+    switch (Units::GetType(pUnit)) {
       case UNIT_PLAYER:
         return UnitGetMode(pUnit) != eD2PlayerAnimMode_ns::Death && UnitGetMode(pUnit) != eD2PlayerAnimMode_ns::Dead;
       case UNIT_MONSTER:
@@ -297,9 +298,9 @@ static inline BOOL IsUnitTargetable(D2UnitStrc * pUnit) {
 }
 
 // Collision/proximity scan (apparently unreferenced): finds the first unit adjacent to pUnit that satisfies a caller-supplied predicate. Bails unless pUnit's X-size is 1..3. Gets pUnit's room and dynamic-path X/Y, enumerates the adjacent-room list (DrlgRoomGetAdjacentRoomsList), and for each living player/monster or missile in a room near the point computes a size-pair-indexed range test (switch on unitSizeX*3 - 3 + candidateSizeX) between the two units' positions. A candidate in range other than pUnit is passed to pfnCallback with pCallbackParam, and returned if the callback returns nonzero. Returns NULL if none match.
-// codegen-chosen: a range flag per size pair, the position reads as forced-inline helpers, and the
+// codegen-chosen: a range flag per size pair, the position reads as inline helpers, and the
 // box tests reading the scan point back through a volatile access, as the original reloads it
-static D2_FORCEINLINE int COLLISION_GetScanUnitX(D2UnitStrc * pUnit) {
+static inline int COLLISION_GetScanUnitX(D2UnitStrc * pUnit) {
     const eD2UnitType eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       return pUnit->pPath.pStaticPath->nPosX;
@@ -307,16 +308,12 @@ static D2_FORCEINLINE int COLLISION_GetScanUnitX(D2UnitStrc * pUnit) {
     return pUnit->pPath.pDynamicPath ? PATH::DynamicPath::GetXPos(pUnit->pPath.pDynamicPath) : 0;
 }
 
-static D2_FORCEINLINE int COLLISION_GetScanUnitY(D2UnitStrc * pUnit) {
+static inline int COLLISION_GetScanUnitY(D2UnitStrc * pUnit) {
     const eD2UnitType eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       return pUnit->pPath.pStaticPath->nPosY;
     }
     return pUnit->pPath.pDynamicPath ? PATH::DynamicPath::GetYPos(pUnit->pPath.pDynamicPath) : 0;
-}
-
-static D2_FORCEINLINE int COLLISION_ScanAbs(int n) {
-    return n < 0 ? -n : n;
 }
 
 D2UnitStrc * __stdcall FindNearbyUnitByCallback(D2UnitStrc * pUnit, pfnUnitProximityTest pfnCallback, void * pCallbackParam) {
@@ -366,7 +363,7 @@ D2UnitStrc * __stdcall FindNearbyUnitByCallback(D2UnitStrc * pUnit, pfnUnitProxi
             break;
           case 2:
           case 4:
-            if (COLLISION_ScanAbs(nPosX - nCandidateX) + COLLISION_ScanAbs(nPosY - nCandidateY) <= 1) {
+            if (GetAbsoluteValue(nPosX - nCandidateX) + GetAbsoluteValue(nPosY - nCandidateY) <= 1) {
               bInRange = TRUE;
             }
             break;
@@ -382,21 +379,21 @@ D2UnitStrc * __stdcall FindNearbyUnitByCallback(D2UnitStrc * pUnit, pfnUnitProxi
             break;
           }
           case 5:
-            if (COLLISION_ScanAbs(nPosX - nCandidateX) + COLLISION_ScanAbs(nPosY - nCandidateY) <= 2) {
+            if (GetAbsoluteValue(nPosX - nCandidateX) + GetAbsoluteValue(nPosY - nCandidateY) <= 2) {
               bInRange = TRUE;
             }
             break;
           case 6: {
-            const int nDx = COLLISION_ScanAbs(nPosX - nCandidateX);
-            const int nDy = COLLISION_ScanAbs(nPosY - nCandidateY);
+            const int nDx = GetAbsoluteValue(nPosX - nCandidateX);
+            const int nDy = GetAbsoluteValue(nPosY - nCandidateY);
             if ((nDx <= 2 && nDy <= 1) || (nDy <= 2 && nDx <= 1)) {
               bInRange = TRUE;
             }
             break;
           }
           case 8: {
-            const int nDx = COLLISION_ScanAbs(nPosX - nCandidateX);
-            const int nDy = COLLISION_ScanAbs(nPosY - nCandidateY);
+            const int nDx = GetAbsoluteValue(nPosX - nCandidateX);
+            const int nDy = GetAbsoluteValue(nPosY - nCandidateY);
             if ((nDx <= 2 && nDy <= 1) || (nDy <= 2 && nDx <= 1)) {
               bInRange = TRUE;
             }
@@ -453,8 +450,8 @@ D2UnitStrc * __stdcall CallCollisionFunc(D2RoomStrc * pRoom, int32_t nX, int32_t
             continue;
           }
 
-          int32_t nUnitX = Units::GetXPosFromDynamicPathUnitInline(pUnit);
-          int32_t nUnitY = Units::GetYPosFromDynamicPathUnitInline(pUnit);
+          int32_t nUnitX = Units::GetXPosFromDynamicPathUnit(pUnit);
+          int32_t nUnitY = Units::GetYPosFromDynamicPathUnit(pUnit);
           BOOL bInRange = FALSE;
           switch (nWidth + nUnitSize) {
             case 1:
@@ -522,7 +519,5 @@ D2UnitStrc * __stdcall CallCollisionFunc(D2RoomStrc * pRoom, int32_t nX, int32_t
 uint32_t Unknown1() {
     return 0;
 }
-
-static void * keep_006419a0 = (0 ? (IsUnitTargetable(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
 
 }} // namespace D2Common::Collision

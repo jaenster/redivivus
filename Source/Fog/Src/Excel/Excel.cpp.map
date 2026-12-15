@@ -4,6 +4,31 @@
   "file": "Source/Fog/Src/Excel/Excel.cpp",
   "functions": [
     {
+      "name": "PadItemCodeString",
+      "address": "006bcd50",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006bcd50"
+        }
+      ],
+      "namespace": "Fog::Src::Excel",
+      "calledFunctions": [
+        "PadItemCodeString"
+      ],
+      "dh": "0cbea488",
+      "paramStorage": [
+        [
+          "szText1",
+          "ECX:4"
+        ],
+        [
+          "szText2",
+          "EAX:4"
+        ]
+      ]
+    },
+    {
       "name": "FreeBinFieldExcel",
       "address": "006bcda0",
       "lines": [
@@ -612,6 +637,55 @@
         ],
         [
           "nEndOffset",
+          "Stack[0x14]:4"
+        ]
+      ]
+    },
+    {
+      "name": "FillArrayWithRandomInts",
+      "address": "006be190",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006be190"
+        }
+      ],
+      "namespace": "Fog::Src::DataArrays",
+      "calledFunctions": [
+        "FillArrayWithRandomInts",
+        "CRT_CIPow",
+        "GetInstructionPointer",
+        "UnrecoverableInternalErrorHalt",
+        "exit"
+      ],
+      "usedTypes": [
+        "uint32_t",
+        "uint8_t"
+      ],
+      "dh": "ae068954",
+      "paramStorage": [
+        [
+          "nArrayOffset",
+          "ECX:4"
+        ],
+        [
+          "pArrayData",
+          "EDX:4"
+        ],
+        [
+          "fParam",
+          "Stack[0x4]:8"
+        ],
+        [
+          "nElementSize",
+          "Stack[0xc]:4"
+        ],
+        [
+          "nCount",
+          "Stack[0x10]:4"
+        ],
+        [
+          "nMaxValue",
           "Stack[0x14]:4"
         ]
       ]

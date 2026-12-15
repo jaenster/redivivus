@@ -81,10 +81,7 @@ template<> void TSExplicitList<StringEntryNode, -572662307>::LinkNode(::StringEn
     }
 }
 
-template<> ::StringEntryNode * TSExplicitList<StringEntryNode, -572662307>::RawNext(::StringEntryNode * pNode) {
-    TSLink<::StringEntryNode>* pLink = pNode ? (TSLink<::StringEntryNode>*)((intptr_t)pNode + this->m_linkoffset) : &this->m_terminator;
-    return (::StringEntryNode*)pLink->m_next;
-}
+template ::StringEntryNode * TSExplicitList<StringEntryNode, -572662307>::RawNext(::StringEntryNode * pNode);
 
 template<> void TSExplicitList<StringEntryNode, -572662307>::UnlinkNode(::StringEntryNode * pNode) {
     TSLink<::StringEntryNode>* pSlot;
@@ -120,7 +117,7 @@ template<> ::StringEntryNode * TSExplicitList<StringEntryNode, -572662307>::Next
 }
 
 // 1.14d mac: 00198f16 TSHashTable<StringEntryNode, HASHKEY_STRI>::Unlink
-template<> __declspec(noinline) inline void TSHashTable<StringEntryNode, HASHKEY_STRI>::Unlink(::StringEntryNode * pNode) {
+template<> void TSHashTable<StringEntryNode, HASHKEY_STRI>::Unlink(::StringEntryNode * pNode) {
     if (pNode->m_linktoslot.m_next) {
       TSLink<::StringEntryNode>* pLink = &pNode->m_linktoslot;
       TSLink<::StringEntryNode>* pPrevLink = pLink->m_prevlink;

@@ -3,12 +3,10 @@
 
 #include "3rdparty/crashy/src/win/WinUtils.h"
 
-char gszCrashLogTempDir[1024] = {0}; D2_GLOBAL_GUARD(gszCrashLogTempDir, "gszCrashLogTempDir");
-
 // crashy's own report file and process calls: the modern builds take them from 3rdparty/modernstubs.
 
 #if defined(_WIN32)
-namespace Fog { namespace _3rdparty { namespace crashy {
+namespace crashy {
 
 void __fastcall localtime_s(uint8_t * pLocalTime, uint32_t * pTime) {
     _localtime64_s((tm*)pLocalTime, (__time64_t*)pTime);
@@ -20,28 +18,10 @@ __time64_t __cdecl time() {
 }
 
 bool __stdcall Report::set_errors_directory(char * pSrc) {
-    char cCh;
-    char* pDst = gszCrashLogTempDir;
-    char* pSrcCur = pSrc;
-    int nRemaining = 0x3ff;
-    do {
-      cCh = *pSrcCur;
-      *pDst = cCh;
-      ++pDst;
-      ++pSrcCur;
-      if (cCh == '\0') {
-        if (nRemaining) {
-          goto test_source_length;
-        }
-        break;
-      }
-      --nRemaining;
-    } while (nRemaining);
-    *pDst = '\0';
-    while (*pSrcCur++) {
+    if (internal::strlcpy(gszCrashLogTempDir, pSrc, sizeof(gszCrashLogTempDir)) >= sizeof(gszCrashLogTempDir)) {
+      return false;
     }
-    test_source_length:
-    return (size_t)(pSrcCur - pSrc - 1) < 0x400 ? true : false;
+    return true;
 }
 
 Report::Report() {
@@ -70,7 +50,7 @@ bool Report::open(char * szFileName) {
       if (!internal::GetTempDir(gszCrashLogTempDir)) {
         return false;
       }
-      if (!internal::PathAppend(gszCrashLogTempDir)) {
+      if (!internal::PathAppend(gszCrashLogTempDir, sizeof(gszCrashLogTempDir), "BlizzardError")) {
         return false;
       }
     }
@@ -106,52 +86,6 @@ bool Report::is_open() {
     return pFile != 0;
 }
 
-// Bounded copies as the attachment code inlines them; each returns the end of the source string.
-// codegen-chosen: forceinline copy helpers with a separate fixed-size form for the directory prefix
-static __forceinline const char * ReportCopyFixed(char * szDest, const char * szSrc) {
-    const char* pSrc = szSrc;
-    uint32_t nLeft = 0x3ff;
-    do {
-      const char c = *pSrc;
-      *szDest++ = c;
-      pSrc++;
-      if (!c) {
-        break;
-      }
-    } while (--nLeft);
-    if (nLeft) {
-      return pSrc;
-    }
-
-    *szDest = '\0';
-    while (*pSrc++) {
-    }
-    return pSrc;
-}
-
-static __forceinline void ReportCopyBounded(char * szDest, const char * szSrc, uint32_t nSize) {
-    const char* pSrc = szSrc;
-    if (nSize) {
-      if (--nSize) {
-        do {
-          const char c = *pSrc;
-          *szDest++ = c;
-          pSrc++;
-          if (!c) {
-            break;
-          }
-        } while (--nSize);
-      }
-      if (nSize) {
-        return;
-      }
-
-      *szDest = '\0';
-    }
-    while (*pSrc++) {
-    }
-}
-
 int8_t Report::add_attachment(char * szPath, int8_t bCopyToReportDir) {
     if (nAttachmentCount >= 16) {
       return false;
@@ -164,8 +98,7 @@ int8_t Report::add_attachment(char * szPath, int8_t bCopyToReportDir) {
         return false;
       }
 
-      const char* szDir = szReportDir;
-      const uint32_t nDirLen = ReportCopyFixed(szPathCopy, szDir) - szDir - 1;
+      size_t nDirLen = internal::strlcpy(szPathCopy, szReportDir, sizeof(szPathCopy));
       if (nDirLen >= sizeof(szPathCopy)) {
         return false;
       }
@@ -186,7 +119,7 @@ int8_t Report::add_attachment(char * szPath, int8_t bCopyToReportDir) {
       szSource = szPath;
     }
 
-    ReportCopyBounded(aszAttachmentPaths[nAttachmentCount], szSource, sizeof(aszAttachmentPaths[0]));
+    internal::strlcpy(aszAttachmentPaths[nAttachmentCount], szSource, sizeof(aszAttachmentPaths[0]));
     nAttachmentCount++;
     return true;
 }
@@ -198,8 +131,6 @@ int32_t Report::printf(char * szFormat, ...) {
     return nWritten;
 }
 
-static void * keep_00401020 = (0 ? (Report::set_errors_directory(*(char * *)0), (void *)0) : (void *)0);
-
-}}} // namespace Fog::_3rdparty::crashy
+} // namespace crashy
 
 #endif

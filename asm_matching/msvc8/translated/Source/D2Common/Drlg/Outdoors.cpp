@@ -107,19 +107,14 @@ int gnOutdoorsGridWidthByLevel[53] = {
 
 namespace D2Common { namespace Drlg { namespace Outdoors {
 
-// Gets primary wall grid flags at the given Y coordinate. Checks sGridMisc.nHeight before reading from the embedded wall grid at 0xA4.
-static int __stdcall sGetPrimaryWallGridFlags(int32_t nGridX, int32_t nGridY, D2LvlSubTxt * pLvlSub) {
-    return DRLGOUTDOOR_GetPrimaryWallGridFlagsInline(nGridX, nGridY, pLvlSub);
-}
-
 // Already documented — existing description is accurate and meaningful.
 static int __stdcall sCheckSubTilePlacement(D2UnkOutdoorStrc * pOutdoorCtx, int pBaseGridX, int pBaseGridY, D2DrlgCoordStrc * pSubRect, D2LvlSubTxt * pSubLvl) {
     pBaseGridX -= pBaseGridX % pSubLvl->GridSize;
     pBaseGridY -= pBaseGridY % pSubLvl->GridSize;
     for (int dy = 0; dy < pSubRect->nHeight; dy++) {
       for (int dx = 0; dx < pSubRect->nWidth; dx++) {
-        int nFloorFlags = DRLGOUTDOOR_GetSecondaryFloorGridFlagsInline(pSubRect->nPosX + dx, pSubRect->nPosY + dy, pSubLvl);
-        int nWallFlags = DRLGOUTDOOR_GetPrimaryWallGridFlagsInline(pSubRect->nPosX + dx, pSubRect->nPosY + dy, pSubLvl);
+        int nFloorFlags = sGetSecondaryFloorGridFlags(pSubRect->nPosX + dx, pSubRect->nPosY + dy, pSubLvl);
+        int nWallFlags = sGetPrimaryWallGridFlags(pSubRect->nPosX + dx, pSubRect->nPosY + dy, pSubLvl);
         int nX = pBaseGridX + dx * pSubLvl->GridSize;
         int nY = pBaseGridY + dy * pSubLvl->GridSize;
         int nGridFlags = DrlgGrid::GetGridFlags(pOutdoorCtx->pPrimaryFloorGrid, nX, nY);
@@ -1053,7 +1048,5 @@ void __fastcall InitAct4OutdoorLevel(D2DrlgLevelStrc * pLevel) {
       sSpawnAct4OutdoorPresets(pLevel);
     }
 }
-
-static void * keep_0066f380 = (0 ? (sGetPrimaryWallGridFlags(*(int32_t *)0, *(int32_t *)0, *(D2LvlSubTxt * *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Common::Drlg::Outdoors

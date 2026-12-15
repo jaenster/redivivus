@@ -243,12 +243,12 @@ typedef int (__fastcall *UNITFINDTEST)(D2UnitStrc * pUnit, D2UnitFindArgStrc * p
 
 namespace D2Game { namespace Monster { namespace AI {
 
-using ::D2Common::Units::GetClassIdInline;
+using ::D2Common::Units::GetClassId;
 using ::D2Common::Units::GetGUIDInline;
-using ::D2Common::Units::GetTypeInline;
-using ::D2Common::Units::GetXPosFromDynamicPathUnitInline;
-using ::D2Common::Units::GetYPosFromDynamicPathUnitInline;
-using ::D2Common::Units::GetAnimModeInline;
+using ::D2Common::Units::GetType;
+using ::D2Common::Units::GetXPosFromDynamicPathUnit;
+using ::D2Common::Units::GetYPosFromDynamicPathUnit;
+using ::D2Common::Units::GetAnimMode;
 
 static inline int MONSTERAI_ValidateMonStatsId(int nMonStatsId) {
     if (nMonStatsId < 0 || nMonStatsId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
@@ -310,7 +310,7 @@ void __fastcall ThinkMosquitoNest(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiP
       }
 
       if (pMonStats->aSkill[0] >= 0 && pGame->dwGameFrame > pAiGeneral->nArgs[0]
-        && CanSpawnMonsterAt(D2Common::DATATBLS::MonsterTbls::ValidateClassIdInline(MonsterUnitSuckerNest), D2Common::Units::UnitGetRoom(pUnit), D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit), 0)) {
+        && CanSpawnMonsterAt(D2Common::DATATBLS::MonsterTbls::CheckClassId(MonsterUnitSuckerNest), D2Common::Units::UnitGetRoom(pUnit), D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit), 0)) {
         pAiGeneral->nArgs[0] = pGame->dwGameFrame + pMonStats->aip[2][pGame->nDifficulty];
         ++pAiGeneral->nArgs[1];
         UnitCastSkill(pGame, pUnit, pMonStats->aSkMode[0], pMonStats->aSkill[0], pAttacker, 0, 0);
@@ -600,10 +600,10 @@ void __fastcall ThinkDesertTurret(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiP
       return;
     }
 
-    const int32_t nTargetX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pTargetUnit);
-    const int32_t nTargetY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pTargetUnit);
-    const int32_t nUnitX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
-    const int32_t nUnitY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
+    const int32_t nTargetX = D2Common::Units::GetXPosFromDynamicPathUnit(pTargetUnit);
+    const int32_t nTargetY = D2Common::Units::GetYPosFromDynamicPathUnit(pTargetUnit);
+    const int32_t nUnitX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+    const int32_t nUnitY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
     const int32_t nDirection = (uint8_t)D2Common::Units::GetDirectionToCoords(pUnit, nTargetX, nTargetY);
     const int32_t nFireSeqIdx = pAiGeneral->nArgs[2] % 8;
     const int32_t nOctant = D2Common::Monsters::MONSTERS::GetGfxOffsetTable2(nDirection) % 8;
@@ -926,7 +926,7 @@ D2UnitStrc * __fastcall FindUnassignedImpInRange(::SGAMEDATA * pGame, D2UnitStrc
     if (D2Common::Monsters::MONSTERS::CheckIfMonsterIsDead(pCandidate)) {
       return nullptr;
     }
-    if (D2Common::DATATBLS::MonsterTbls::MonStatsGetBaseId(pCandidate) != D2Common::DATATBLS::MonsterTbls::ValidateClassIdInline(MonsterUnitImp1)) {
+    if (D2Common::DATATBLS::MonsterTbls::MonStatsGetBaseId(pCandidate) != D2Common::DATATBLS::MonsterTbls::CheckClassId(MonsterUnitImp1)) {
       return nullptr;
     }
     if (!D2Common::PATH::Path::IsAllyOf(pUnit, pCandidate)) {
@@ -1540,7 +1540,7 @@ void __fastcall ThinkSpecialMounting(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
       return;
     }
 
-    D2MonStatsTxt* pMountMonStats[2] = { D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(492), D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(493) };
+    D2MonStatsTxt* pMountMonStats[2] = { D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(492), D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(493) };
     D2SeedStrc* pSeed = &pUnit->sSeed;
     if (nDistance > 24 || UnitIsDead(pOwner) || D2Common::Stats::StatsEx::StatsGetAlignment(pOwner) || !pAiGeneral->nArgs[1]) {
       CastSkillAtRandomOffset(pUnit, pMountMonStats[0]->aip[1][pGame->nDifficulty], pMountMonStats[0]->aSkill[0], pMountMonStats[0]->aSkMode[0]);
@@ -1584,10 +1584,10 @@ void __fastcall ThinkImp(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc 
     D2AiGeneralStrc* pAiGeneral = pAiParam->pMonsterAiGeneral;
     D2MonStatsTxt* pMonStats = pAiParam->pMonStats;
     D2MonStatsTxt* apImpMonStats[4] = {
-      D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(MonsterUnitImp1),
-      D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(MonsterUnitImp2),
-      D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(MonsterUnitImp3),
-      D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(MonsterUnitImp4),
+      D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(MonsterUnitImp1),
+      D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(MonsterUnitImp2),
+      D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(MonsterUnitImp3),
+      D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(MonsterUnitImp4),
     };
     if (pAiGeneral->nArgs[0] != -1 && !D2Common::Stats::StatsEx::StatsGetAlignment(pUnit)) {
       // codegen-chosen: the summoner GUID as its own temporary
@@ -2001,14 +2001,6 @@ int32_t __fastcall HirelingFollowOwnerAction(::SGAMEDATA * pGame, D2UnitStrc * p
 }
 
 // Execute pet AI movement behavior (6 modes). Mode 0: explore around unit. Mode 1: follow nearby NPCs. Mode 2: random wander. Mode 3: teleport to random loc. Mode 4: check adjacent units. Mode 5: random walk around player. Returns 1 if movement started, 0 if blocked/idle.
-// ValidateClassId as its callers expanded it in place.
-static D2_FORCEINLINE int32_t ValidateMonStatsIdInline(int32_t nMonStatsId) {
-    if (nMonStatsId < 0 || nMonStatsId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
-      return -1;
-    }
-    return nMonStatsId;
-}
-
 int32_t __fastcall PetExecuteMovementBehavior(::SGAMEDATA * pGame, D2UnitStrc * pOwner, D2UnitStrc * pPet, int32_t nBehaviorMode, int32_t bRun, int32_t nVelocity, int32_t nWalkRadius) {
     static uint8_t gaDirection8ToStepIndex[8] = { 0x4, 0x3, 0x2, 0x1, 0x0, 0x7, 0x6, 0x5 }; D2_STATIC_GUARD(gaDirection8ToStepIndex, "D2Game::Monster::AI::PetExecuteMovementBehavior::gaDirection8ToStepIndex");
 
@@ -2021,10 +2013,10 @@ int32_t __fastcall PetExecuteMovementBehavior(::SGAMEDATA * pGame, D2UnitStrc * 
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pOwner);
     int32_t nOwnerTargetX = D2Common::PATH::DynamicPath::GetXSP3(pOwnerPath);
     int32_t nOwnerTargetY = D2Common::PATH::DynamicPath::GetYSP3(pOwnerPath);
-    int32_t nPetX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
-    int32_t nPetY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
-    int32_t nOwnerX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pOwner);
-    int32_t nOwnerY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pOwner);
+    int32_t nPetX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+    int32_t nPetY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+    int32_t nOwnerX = D2Common::Units::GetXPosFromDynamicPathUnit(pOwner);
+    int32_t nOwnerY = D2Common::Units::GetYPosFromDynamicPathUnit(pOwner);
     switch (nBehaviorMode) {
       case 0: {
         uint8_t nDirection = D2Common::Units::GetDirectionToCoords(pOwner, nOwnerTargetX, nOwnerTargetY);
@@ -2173,7 +2165,7 @@ int32_t __fastcall PetExecuteMovementBehavior(::SGAMEDATA * pGame, D2UnitStrc * 
         D2RoomCoordListStrc* pCoordList = D2Common::DUNGEON::Dungeon::DrlgRoomGetCoordListFromSubtilePos(pRoom, D2Common::Units::GetXPosFromDynamicPathUnit(pOwner), D2Common::Units::GetYPosFromDynamicPathUnit(pOwner));
         int32_t nSpawnX;
         int32_t nSpawnY;
-        if (!Monsters::Spawn::FindRandomPositionForMonster(pGame, pRoom, pCoordList, ValidateMonStatsIdInline(0x16b), &nSpawnX, &nSpawnY, 0)) {
+        if (!Monsters::Spawn::FindRandomPositionForMonster(pGame, pRoom, pCoordList, D2Common::DATATBLS::MonsterTbls::CheckClassId(0x16b), &nSpawnX, &nSpawnY, 0)) {
           break;
         }
 
@@ -2336,14 +2328,6 @@ int __fastcall PetEvaluateMovementPriority(::SGAMEDATA * pGame, D2UnitStrc * pUn
     return 0;
 }
 
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_30(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlags >> 30 & 1;
-}
-
 // Per-tick combat+follow AI for a summoned pet/minion (server-side; returns BOOL from the chosen movement helper). Resolves the owning player via GetOwnerUnit (caching its GUID in pMonsterAiGeneral->nArgs[2]); if the owner is gone it tries to re-find the player by GUID and trails it, else replans. If owner distance >0x32 it just follows; within 0x1D it actively fights: picks the best target (FindBestTarget, skipping units flagged uninteractable) and a nearby melee target (FindTargetInRange dist<=6/0x24), confirms line of sight via TestIfMonsterCanHitTarget, rolls the seed to pick a near/far follow radius, then delegates to PetEvaluateMovementPriority. In-town vs. dungeon checks (DrlgRoomIsRoomInTown) decide whether to flee, end-attack, or replan. Otherwise it follows the owner with a random offset. Side effects: issues movement/combat commands, schedules next think.
 // 1.14d mac: 002a1d9d
 void __fastcall PetThinkCombatAndFollow(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
@@ -2388,7 +2372,7 @@ void __fastcall PetThinkCombatAndFollow(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
     int32_t nOwnerTargetDistance;
     BOOL bOwnerCombat;
     D2UnitStrc* pOwnerTarget = FindBestTarget(pGame, pOwner, pAiGeneral, &nOwnerTargetDistance, &bOwnerCombat);
-    if (pOwnerTarget && FlagBit_D2UnitStrc_eUnitFlags_30(pOwnerTarget)) {
+    if (pOwnerTarget && D2Common::Units::CheckFlags(pOwnerTarget, UNITFLAG_PETIGNORE)) {
       pOwnerTarget = nullptr;
     }
 
@@ -2472,7 +2456,7 @@ void __fastcall PetThinkCastSkillAndFollow(::SGAMEDATA * pGame, D2UnitStrc * pUn
     int32_t nOwnerTargetDistance;
     BOOL bOwnerCombat;
     D2UnitStrc* pOwnerTarget = FindBestTarget(pGame, pOwner, pAiGeneral, &nOwnerTargetDistance, &bOwnerCombat);
-    if (pOwnerTarget && FlagBit_D2UnitStrc_eUnitFlags_30(pOwnerTarget)) {
+    if (pOwnerTarget && D2Common::Units::CheckFlags(pOwnerTarget, UNITFLAG_PETIGNORE)) {
       pOwnerTarget = nullptr;
     }
 
@@ -2541,7 +2525,7 @@ void __fastcall ThinkNecroPet(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParam
 // Hireling (merc) AI: chooses and casts a skill from the hireling's level-appropriate Hireling.txt row. Validates nMonStatIdx against MonStats table. Looks up the row via GetHirelingText (expansion, type, merc level), then for each of up to 6 listed skills computes a weighted chance (defaultchance + per-level-diff scaling), skipping skills the unit lacks, aura skills whose state is already active, and Inferno when the target is out of range. Rolls the merc seed (*pnParam) modulo the cumulative chance and selects the matching skill; casts it via UnitCastSkill (or SelectSkill for flagged skills). If no weighted skill fires, falls back by MonStat id to a default skill cast, melee approach (CalledOnEndAiFunction1) when in range, or PlanNextAiMove otherwise.
 // 1.14d mac: 002a244d
 void __fastcall HirelingSelectAndCastSkill(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nMonStatIdx, int nHirelingType, D2UnitStrc * pUnit2, D2SeedStrc * pSeed) {
-    D2MonStatsTxt* pMonStats = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(nMonStatIdx);
+    D2MonStatsTxt* pMonStats = D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(nMonStatIdx);
     if (!pMonStats) {
       return;
     }
@@ -2615,7 +2599,7 @@ void __fastcall HirelingSelectAndCastSkill(::SGAMEDATA * pGame, D2UnitStrc * pUn
       }
     }
 
-    switch (D2Common::DATATBLS::MonsterTbls::ValidateClassIdInline(nMonStatIdx)) {
+    switch (D2Common::DATATBLS::MonsterTbls::CheckClassId(nMonStatIdx)) {
       case MonsterUnitRogueScout:
         UnitCastSkill(pGame, pUnit, pMonStats->aSkMode[0], pMonStats->aSkill[0], pUnit2, 0, 0);
         return;
@@ -2713,7 +2697,7 @@ void __fastcall NihlathakMercAiClearInfernoState(::SGAMEDATA * pGame, D2UnitStrc
 // Per-tick AI for hireable mercenary monsters. Resolves the owning unit; if none / owner not a player, re-attaches the appropriate non-hireling AI (mode 5 for class 0x10f, else 6) and idles. With a player owner: clears inferno state, then does follow logic by distance bands (warp/teleport at >100, run-follow / walk-follow at configurable min/max bands via HirelingFollowOwnerAction) and, when idle (Neutral), checks collision, looks for a combat target outside town (FindTargetAndDistance -> HirelingCombatThink within range 0x19), or wanders/repositions near the owner. Schedules the next think via PlanNextAiMove. No return.
 // 1.14d mac: 002a2b2a
 void __fastcall ThinkHireable(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
-    int32_t nClassId = D2Common::Units::GetClassIdInline(pUnit);
+    int32_t nClassId = D2Common::Units::GetClassId(pUnit);
     D2UnitStrc* pOwner = Ai::AiGeneral::GetOwnerUnit(pUnit);
     if (!pOwner) {
       if (nClassId == MonsterUnitRogueScout) {
@@ -2742,7 +2726,7 @@ void __fastcall ThinkHireable(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParam
       D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_inferno, 0);
     }
 
-    uint32_t nMode = D2Common::Units::GetAnimModeInline(pUnit);
+    uint32_t nMode = D2Common::Units::GetAnimMode(pUnit);
     if (nMode == eD2MonsterAnimMode_ns::Walk || nMode == eD2MonsterAnimMode_ns::Run) {
       return;
     }
@@ -3280,8 +3264,6 @@ void __fastcall ThinkSpecialCountess(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
     PlanNextAiMove(pGameLocal, pUnit, (int)pMonStats->aip[1][nDifficulty]);
 }
 
-// The monster class's genericSpawn flag bit, 0 without a MonStats line.
-// codegen-chosen: one forced-inline lookup-and-test, as the original expands it
 // The MonStats line with its two range checks apart, as the original's getter.
 static inline D2MonStatsTxt * MonStatsLineSplitChecks(int nClassId) {
     if (!(nClassId >= 0)) {
@@ -3293,7 +3275,8 @@ static inline D2MonStatsTxt * MonStatsLineSplitChecks(int nClassId) {
     return &D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nClassId];
 }
 
-static D2_FORCEINLINE uint32_t MonStatsGenericSpawnFlag(int nClassId) {
+// The monster class's genericSpawn flag bit, 0 without a MonStats line.
+static inline uint32_t MonStatsGenericSpawnFlag(int nClassId) {
     D2MonStatsTxt* pMonStatsTxt = MonStatsLineSplitChecks(nClassId);
     if (!pMonStatsTxt) {
       return 0;
@@ -3398,8 +3381,8 @@ void __fastcall ThinkBloodRaven(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiPar
     if (!pHomeCmd) {
       D2MonsterAiCmdStrc sHomeCmdArgs;
       sHomeCmdArgs.nCmdArg[0] = 10;
-      sHomeCmdArgs.nCmdArg[1] = GetXPosFromDynamicPathUnitInline(pUnit);
-      sHomeCmdArgs.nCmdArg[2] = GetYPosFromDynamicPathUnitInline(pUnit);
+      sHomeCmdArgs.nCmdArg[1] = GetXPosFromDynamicPathUnit(pUnit);
+      sHomeCmdArgs.nCmdArg[2] = GetYPosFromDynamicPathUnit(pUnit);
       Ai::AiGeneral::CreateAiCmdAndFill(pGame, pUnit, &sHomeCmdArgs);
       pHomeCmd = Ai::AiGeneral::FindMonsterAiCmd(pUnit, 10, 0);
     }
@@ -3916,7 +3899,7 @@ void __fastcall ThinkNpc(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc 
     }
 
     D2CoordStrc sQuestCoord;
-    switch (D2Common::Units::GetClassIdInline(pUnit)) {
+    switch (D2Common::Units::GetClassId(pUnit)) {
       case MonsterUnitOrmus:
         if (Quests::QUESTS::A3Q3::GetSerpentLocation(pGame, (uint32_t*)&sQuestCoord.nX)) {
           if (GetDistanceToCoords(pUnit, sQuestCoord.nX, sQuestCoord.nY) > 3) {
@@ -4338,7 +4321,7 @@ void __fastcall ThinkGoodNpcRanged(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Ai
 // AI Function1 for aggressive-neutral monsters (e.g. Barricade animals). Only acts in Neutral anim and outside town. If a target exists: 80% chance attack via CalledOnEndAiFunction1(4) when in combat range, else 30% walk toward target. Without a target: 20% random wander, else idle for 10 frames.
 // 1.14d mac: 002a62b4
 void __fastcall ThinkSpecialHireNoOwner(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
-    if (D2Common::Units::GetAnimModeInline(pUnit) != eD2MonsterAnimMode_ns::Neutral) {
+    if (D2Common::Units::GetAnimMode(pUnit) != eD2MonsterAnimMode_ns::Neutral) {
       PlanNextAiMove(pGame, pUnit, 5);
       return;
     }
@@ -4854,7 +4837,7 @@ int32_t __fastcall DiabloDecideAction(D2AiGeneralStrc * pDiabloAiCtx, D2UnitStrc
     pArenaMarkerUnit = 0;
     BOOL bMarkerNearArenaCenter;
     bMarkerNearArenaCenter = false;
-    if (GetTypeInline(pTargetEnemyUnit) == UNIT_PLAYER) {
+    if (GetType(pTargetEnemyUnit) == UNIT_PLAYER) {
       nGuidOrCollisionDist = PLAYER::Player::GetPlayerUniqueId(pTargetEnemyUnit);
       pArenaPlayerMarker = UNIT::SUnit::FindUnitFromTable(pGameFromTarget, UNIT_OBJECT, nGuidOrCollisionDist);
       pArenaMarkerUnit = pArenaPlayerMarker;
@@ -5101,8 +5084,8 @@ D2UnitStrc * __fastcall SelectTarget(::SGAMEDATA * pGame, D2UnitStrc * pUnit, in
     int nBestRisk = 0;
     D2UnitNodeStrc** ppUnitNodes = pGame->pUnitNodes;
     D2UnitNodeStrc* pNode = *ppUnitNodes;
-    const int32_t nUnitPosX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
-    const int32_t nUnitPosY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
+    const int32_t nUnitPosX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+    const int32_t nUnitPosY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
     const eAct eUnitAct = pUnit->nAct;
     for (int nNodeListIdx = 0; nNodeListIdx < 8; ++nNodeListIdx) {
       if (pNode) {
@@ -5354,7 +5337,7 @@ void __fastcall ThinkDiablo(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamSt
         break;
       case 15:
         {
-          if (GetTypeInline(pTarget) != UNIT_PLAYER) {
+          if (GetType(pTarget) != UNIT_PLAYER) {
             PlanNextAiMove(pGame, pUnit, 3);
             break;
           }
@@ -5455,7 +5438,7 @@ int32_t __fastcall BaalChooseCombatAction(D2AiGeneralStrc * nAiContext, D2UnitSt
     pArenaMarkerUnit = 0;
     BOOL bMarkerNearArenaCenter;
     bMarkerNearArenaCenter = false;
-    if (GetTypeInline(pTargetUnit) == UNIT_PLAYER) {
+    if (GetType(pTargetUnit) == UNIT_PLAYER) {
       nGuidOrCollisionDist = PLAYER::Player::GetPlayerUniqueId(pTargetUnit);
       pArenaPlayerMarker = UNIT::SUnit::FindUnitFromTable(pGameFromTarget, UNIT_OBJECT, nGuidOrCollisionDist);
       pArenaMarkerUnit = pArenaPlayerMarker;
@@ -6483,26 +6466,15 @@ void __fastcall InitShadowMaster(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiPa
 
     D2Common::Skills::SelectSkillLeft(pUnit, SKILL_Attack, -1);
     D2Common::Skills::SelectSkillRight(pUnit, 0, -1);
-    int nAiParam = 0x0;
-    uint32_t nClassId = D2Common::Units::GetClassId(pOwner);
-    int32_t nClassSkillCount = D2Common::Skills::AmountOfSkillsByClassId(nClassId);
-    if (nClassSkillCount <= 0) {
-      return;
-    }
-
-    do {
+    for (int nAiParam = 0; nAiParam < D2Common::Skills::AmountOfSkillsByClassId(D2Common::Units::GetClassId(pOwner)); nAiParam++) {
       eSkill = D2Common::Skills::GetClassSkillByIndex(D2Common::Units::GetClassId(pOwner), nAiParam);
       bCanSummonSkill = CanSummonPetType(pGame, pOwner, pUnit, eSkill);
       if (bCanSummonSkill) {
         D2Common::Skills::GetSkillByIdAndOwner(pUnit, eSkill, -1);
-        nClassSkillCount = CalcEffectiveSkillLevel(pGame, pUnit, pOwner, nBaseSkillLevel, eSkill);
-        D2Common::Skills::AddSkill(pUnit, eSkill, nClassSkillCount, 0, ".\\Ai\\AiThink4.cpp", 0xbfd);
+        int32_t nSkillLevel = CalcEffectiveSkillLevel(pGame, pUnit, pOwner, nBaseSkillLevel, eSkill);
+        D2Common::Skills::AddSkill(pUnit, eSkill, nSkillLevel, 0, ".\\Ai\\AiThink4.cpp", 0xbfd);
       }
-
-      nAiParam++;
-      nClassId = D2Common::Units::GetClassId(pOwner);
-      nClassSkillCount = D2Common::Skills::AmountOfSkillsByClassId(nClassId);
-    } while (nAiParam < nClassSkillCount);
+    }
 }
 
 // 1.14d mac: 002aa558
@@ -6538,7 +6510,7 @@ uint32_t __fastcall IsValidResurrectionTarget(D2UnitStrc * pUnit, D2UnitStrc * p
     if (pUnit == pUnit2) {
       return 0;
     }
-    if (GetTypeInline(pUnit2) != UNIT_MONSTER) {
+    if (GetType(pUnit2) != UNIT_MONSTER) {
       return 0;
     }
 
@@ -6587,7 +6559,7 @@ D2UnitStrc * __fastcall ShadowMasterScanCallback(::SGAMEDATA * pGame, D2UnitStrc
     if (!(!bIsAlly && pOtherUnit)) {
       return 0;
     }
-    if (GetTypeInline(pOtherUnit) == UNIT_MONSTER) {
+    if (GetType(pOtherUnit) == UNIT_MONSTER) {
       eD2MonsterClassId nBaseId;
       bIsAlly = D2Common::PATH::Path::IsAllyOf(pUnit, pOtherUnit);
       if (bIsAlly) {
@@ -6613,7 +6585,7 @@ D2UnitStrc * __fastcall ShadowMasterScanCallback(::SGAMEDATA * pGame, D2UnitStrc
         }
       }
     }
-    if (!FlagBit_D2UnitStrc_eUnitFlags_2(pOtherUnit)) {
+    if (!D2Common::Units::CheckFlags(pOtherUnit, UNITFLAG_CANBEATTACKED)) {
       return 0;
     }
 
@@ -6719,7 +6691,7 @@ int __fastcall CastSkillOnTarget(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Unit
       return 0;
     }
     if (pSkillTarget) {
-      if (!FlagBit_D2UnitStrc_eUnitFlags_2(pSkillTarget)) {
+      if (!D2Common::Units::CheckFlags(pSkillTarget, UNITFLAG_CANBEATTACKED)) {
         return 0;
       }
 
@@ -6802,7 +6774,7 @@ void __fastcall ThinkShadowMaster(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiP
             case 1:
               if (pSkillTxt->aitype == 1 && pSkillTxt->aurastate > 0 && !D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, (int)pSkillTxt->aurastate)) {
                 if (!HasConflictingStateInGroup(pUnit, (eD2States)pSkillTxt->aurastate) || (int)D2Common::Seed::UnitGetModuloFromSeed(pSeed, 100) < 4) {
-                  if ((int)(D2_SeedRoll(&pUnit->sSeed) % 100) < 60) {
+                  if ((int)D2_SeedRollLimited(&pUnit->sSeed, 100) < 60) {
                     D2SkillStrc* pUseSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, eSkillId, -1);
                     if (pUseSkill) {
                       int bCommanded;
@@ -7839,7 +7811,7 @@ void __fastcall ThinkTotem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStr
     }
 
     const int32_t nDistToOwner = D2Common::Collision::GetCollisionDistance(pUnit, pOwner);
-    if (nDistToOwner > pMonStats->aip[2][pGame->nDifficulty] && UNIT::SUnit::RelocateUnit(pGame, pUnit, D2Common::Units::UnitGetRoom(pOwner), D2Common::Units::GetXPosFromDynamicPathUnitInline(pOwner), D2Common::Units::GetYPosFromDynamicPathUnitInline(pOwner), 0, 0)) {
+    if (nDistToOwner > pMonStats->aip[2][pGame->nDifficulty] && UNIT::SUnit::RelocateUnit(pGame, pUnit, D2Common::Units::UnitGetRoom(pOwner), D2Common::Units::GetXPosFromDynamicPathUnit(pOwner), D2Common::Units::GetYPosFromDynamicPathUnit(pOwner), 0, 0)) {
       PlanNextAiMove(pGame, pUnit, 25);
       return;
     }
@@ -8206,9 +8178,9 @@ void __fastcall ThinkNihlathak(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiPara
         }
 
         if (pMonStats->aSkill[4] > 0) {
-          int32_t nMonsterId = D2Common::DATATBLS::MonsterTbls::ValidateClassIdInline(528);
+          int32_t nMonsterId = D2Common::DATATBLS::MonsterTbls::CheckClassId(528);
           if (CanSpawnMonsterAt(nMonsterId, D2Common::Units::UnitGetRoom(pUnit), D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit), 0)) {
-            pAiParam->pMonsterAiGeneral->nMinionSpawnClassId = D2Common::Monsters::MONSTERS::GetMonsterBaseId(D2Common::Units::UnitGetRoom(pUnit), D2Common::DATATBLS::MonsterTbls::ValidateClassIdInline(453));
+            pAiParam->pMonsterAiGeneral->nMinionSpawnClassId = D2Common::Monsters::MONSTERS::GetMonsterBaseId(D2Common::Units::UnitGetRoom(pUnit), D2Common::DATATBLS::MonsterTbls::CheckClassId(453));
             UnitCastSkill(pGame, pUnit, pMonStats->aSkMode[4], (int)pMonStats->aSkill[4], pTarget, 0, 0);
             return;
           }
@@ -8376,8 +8348,7 @@ void __fastcall ThinkAncientTalic(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiP
     if ((int)eSkill1 > 0 && (int)eSkill1 < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount) {
       pSkillTxt = D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill1;
       if (pSkillTxt && ((nAuraState = pSkillTxt->aurastate , nAuraState <= 0 || (int)nAuraState > D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize) || (bInMeleeRange = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, (int)nAuraState) , !bInMeleeRange)) && ((nAuraState = pSkillTxt->auratargetstate , nAuraState <= 0 || (int)nAuraState > D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize) || (bInMeleeRange = D2Common::DATATBLS::ItemStats::StatsGetState(pTarget, (int)nAuraState) , !bInMeleeRange))) {
-        seedNext = D2_SeedRoll(&pUnit->sSeed);
-        if ((int)(seedNext % 100) < (int)eAuraState->aip[2][pGame->nDifficulty]) {
+        if ((int)D2_SeedRollLimited(&pUnit->sSeed, 100) < (int)eAuraState->aip[2][pGame->nDifficulty]) {
           bInMeleeRange = UnitCastSkill(pGame, pUnit, eAuraState->aSkMode[0], eSkill1, nullptr, 0, 0);
           if (bInMeleeRange) {
             return;
@@ -8526,8 +8497,8 @@ void __fastcall InitBaalThrone(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiPara
 
 }
 
-// codegen-chosen: the superunique row's monster class, forced inline as the original expands it
-static D2_FORCEINLINE int32_t BaalThroneGetWaveClass(int32_t nSuperUnique) {
+// codegen-chosen: the superunique row's monster class, inline as the original expands it
+static inline int32_t BaalThroneGetWaveClass(int32_t nSuperUnique) {
     D2SuperUniquesTxt* pSuperUniqTxt = D2Common::DATATBLS::MonsterTbls::SuperUniquesGetLine(nSuperUnique);
     if (!pSuperUniqTxt) {
       return -1;
@@ -8591,7 +8562,7 @@ void __fastcall ThinkBaalThrone(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiPar
         TransformMonsterClass(pGame, pUnit, 0x22f, 1);
         AttachCorrectAiFuncToMonster(pGame, pUnit, UNIT::Monster::GetAiGeneral(pUnit), 0);
         D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_changeclass, 1);
-        D2StatListExStrc* pStatsEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 0, 0, GetTypeInline(pUnit), GetGUIDInline(pUnit));
+        D2StatListExStrc* pStatsEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 0, 0, GetType(pUnit), GetGUIDInline(pUnit));
         if (pStatsEx) {
           D2Common::Stats::StatsEx::AttachStatListToUnit(pUnit, pStatsEx, 1);
           D2Common::Stats::StatsEx::SetState(pStatsEx, STATE_changeclass);
@@ -8701,10 +8672,11 @@ void __fastcall ThinkBaalTaunt(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiPara
 
       if (!bTargetNeutral || bTaunt) {
         pAiParam->pMonsterAiGeneral->nArgs[0] = 0;
-        if (bTaunt) {
-          UnitCastSkill(pGame, pUnit, 4, SKILL_BaalTaunt, pTarget, 0, 0);
-          return;
-        }
+      }
+
+      if (bTaunt) {
+        UnitCastSkill(pGame, pUnit, 4, SKILL_BaalTaunt, pTarget, 0, 0);
+        return;
       }
 
       if (nDistanceToTarget > pMonStats->aip[2][pGame->nDifficulty] && UNIT::SUnit::RelocateUnit(pGame, pUnit, D2Common::Units::UnitGetRoom(pTarget), D2Common::Units::GetXPosFromDynamicPathUnit(pTarget), D2Common::Units::GetYPosFromDynamicPathUnit(pTarget), 0, 0)) {

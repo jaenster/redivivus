@@ -230,7 +230,7 @@ D2DrlgCoordListStrc * __thiscall AllocEmptyDrlgCoordList(D2PoolManagerStrc * pMe
 }
 
 // @sourcefile .\DRLG\DrlgLogic.cpp
-static void sAllocEmptyRoomCoordList(D2PoolManagerStrc * pMemory, D2DrlgCoordListStrc * pDrlgCoordList, int32_t nSize) {
+static inline void sAllocEmptyRoomCoordList(D2PoolManagerStrc * pMemory, D2DrlgCoordListStrc * pDrlgCoordList, int32_t nSize) {
     pDrlgCoordList->nListSize = nSize;
     D2RoomCoordListStrc* _Dst = (D2RoomCoordListStrc*)D2_ALLOC_POOL_AT(pMemory, nSize * sizeof(D2RoomCoordListStrc), ".\\DRLG\\DrlgLogic.cpp", 0xe9);
     pDrlgCoordList->pCoord = _Dst;
@@ -313,8 +313,9 @@ static void __stdcall sSetGridDoorFlags(D2DrlgGridStrc * pGrid, D2RoomExStrc * p
     }
 }
 
-// The wall-tile test as the original expands it in SetGridWallFlags.
-static inline int DRLGLOGIC_IsPlainWallTileInline(D2DrlgTileDataStrc * pTileData) {
+// The wall-tile test. SetGridWallFlags expands it; 0066c840 is the out-of-line copy,
+// unreferenced in 1.14d.
+inline int __fastcall IsPlainWallTile(D2DrlgTileDataStrc * pTileData) {
     if ((pTileData->nFlags & 0x1c000U) != 0x4000) {
       return 0;
     }
@@ -325,16 +326,12 @@ static inline int DRLGLOGIC_IsPlainWallTileInline(D2DrlgTileDataStrc * pTileData
     return ~((uint32_t)pTileData->nFlags >> 0xb) & 1;
 }
 
-int __fastcall IsPlainWallTile(D2DrlgTileDataStrc * pTileData) {
-    return DRLGLOGIC_IsPlainWallTileInline(pTileData);
-}
-
 // Two-pass wall flagging for DRLG layout grids. First pass: iterates pRoomEx's own wall tile array and calls AlterGridFlag for tiles that are standard left-side wall type (nFlags bits 0x1c000==0x4000, tileType!=15, non-special). Second pass: checks neighbouring rooms' map-link tile chains for matching wall tiles that project into pRoomEx bounds, flagging them with coordinate-transformed positions.
 void __stdcall SetGridWallFlags(D2RoomExStrc * pRoomEx, D2DrlgGridStrc * pGrid) {
     D2DrlgRoomTilesStrc* pRoomTiles = &pRoomEx->pRoomTiles->sRoomTiles;
     for (uint32_t nTileIndex = 0; nTileIndex < (uint32_t)pRoomTiles->nWallTilesCount; nTileIndex++) {
       D2DrlgTileDataStrc* pWallTile = &pRoomTiles->pWallTiles[nTileIndex];
-      if (DRLGLOGIC_IsPlainWallTileInline(pWallTile)) {
+      if (IsPlainWallTile(pWallTile)) {
         DrlgGrid::AlterGridFlag(pGrid, pWallTile->nPosX, pWallTile->nPosY, 1, 0);
       }
     }
@@ -345,7 +342,7 @@ void __stdcall SetGridWallFlags(D2RoomExStrc * pRoomEx, D2DrlgGridStrc * pGrid) 
         for (D2DrlgTileLinkStrc* pMapLink = pNearRoomEx->pRoomTiles->pMapLinks; pMapLink; pMapLink = pMapLink->pNext) {
           if (!*(int*)pMapLink) {
             for (D2DrlgTileDataStrc* pTileData = pMapLink->pTileData; pTileData; pTileData = pTileData->pNext) {
-              if (DRLGLOGIC_IsPlainWallTileInline(pTileData)) {
+              if (IsPlainWallTile(pTileData)) {
                 int nX = pNearRoomEx->sCoords.WorldPosition.x + pTileData->nPosX;
                 int nY = pNearRoomEx->sCoords.WorldPosition.y + pTileData->nPosY;
                 if (DrlgRoom::IsPointInside(&pRoomEx->sCoords, nX, nY)) {
@@ -445,7 +442,6 @@ void __stdcall BuildCoordRegions(D2RoomExStrc * pRoomEx, D2DrlgCoordListStrc * p
 
 // @sourcefile .\DRLG\DrlgLogic.cpp
 void __fastcall AllocDrlgCoordList(D2RoomExStrc * pRoomEx) {
-    D2RoomCoordListStrc* pCoord;
     D2DrlgLevelStrc* pLevel = pRoomEx->pLevel;
     D2PoolManagerStrc* pMemory = pLevel->pDrlg->pMemoryPool;
     D2DrlgCoordListStrc* pCoordList = D2_NEW_POOL_AT(pMemory, D2DrlgCoordListStrc, ".\\DRLG\\DrlgLogic.cpp", 0xdf);
@@ -453,10 +449,7 @@ void __fastcall AllocDrlgCoordList(D2RoomExStrc * pRoomEx) {
     pRoomEx->pDrlgCoordList = pCoordList;
     pCoordList->eFlags |= 1;
     pLevel->nLastRoomExCoordsIndex = 1;
-    pCoordList->nListSize = 1;
-    pCoord = D2_NEW_POOL_AT(pMemory, D2RoomCoordListStrc, ".\\DRLG\\DrlgLogic.cpp", 0xe9);
-    pCoordList->pCoord = pCoord;
-    memset(pCoord, 0, pCoordList->nListSize * sizeof(D2RoomCoordListStrc));
+    sAllocEmptyRoomCoordList(pMemory, pCoordList, 1);
     pCoordList->pCoord->nIndex = pLevel->nLastRoomExCoordsIndex;
     pCoordList->pCoord->pBox.top = pRoomEx->sCoords.WorldPosition.y;
     pCoordList->pCoord->pBox.bottom = pRoomEx->sCoords.WorldSize.y + pRoomEx->sCoords.WorldPosition.y;
@@ -468,8 +461,7 @@ void __fastcall AllocDrlgCoordList(D2RoomExStrc * pRoomEx) {
     pCoordList->pCoord->pRect.right = pRoomEx->sCoords.WorldSize.x + pRoomEx->sCoords.WorldPosition.x;
 }
 
-// pRoomEx in ESI, nY in ECX, nX in EDX: returns pCoord for a single-entry coord list (eFlags bit 0), otherwise the sCoordIndexGrid cell at the room-relative position. Halts (DrlgLogic.cpp line 668, ptLogicalRoomInfo) when the list is missing.
-// Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
+// The list grid is relative to the room origin in world coordinates.
 static D2_INLINE D2RoomCoordListStrc * __stdcall GetRoomCoordListAt(D2RoomExStrc * pRoomEx, int nX, int nY) {
     if (!pRoomEx->pDrlgCoordList) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 668);
@@ -485,9 +477,7 @@ static D2_INLINE D2RoomCoordListStrc * __stdcall GetRoomCoordListAt(D2RoomExStrc
     return DRLGLOGIC_GetCoordIndexCell(&pRoomEx->pDrlgCoordList->sCoordIndexGrid, nX, nY);
 }
 
-// pRoomEx in EDI, nX in ECX, nY in EAX: returns nIndex of the coord entry at that position (as in GetRoomCoordListAt), or -1. Halts (DrlgLogic.cpp line 668, ptLogicalRoomInfo) when the list is missing.
-// Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
-static int __stdcall GetRoomCoordIndexAt(D2RoomExStrc * pRoomEx, int nX, int nY) {
+static inline int __stdcall GetRoomCoordIndexAt(D2RoomExStrc * pRoomEx, int nX, int nY) {
     D2RoomCoordListStrc* pCoordEntry = GetRoomCoordListAt(pRoomEx, nX, nY);
     if (pCoordEntry) {
       return pCoordEntry->nIndex;
@@ -497,40 +487,12 @@ static int __stdcall GetRoomCoordIndexAt(D2RoomExStrc * pRoomEx, int nX, int nY)
 }
 
 int32_t __fastcall GetGridIndex(D2RoomExStrc * pRoomEx, int32_t nX, int32_t nY) {
-    D2RoomCoordListStrc* pCoordEntry;
-    D2DrlgCoordListStrc* pCoordList = pRoomEx->pDrlgCoordList;
-    if (!pCoordList) {
-      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x29c);
-      exit(-1);
-    }
-    if (pCoordList->eFlags & 1) {
-      pCoordEntry = pCoordList->pCoord;
-    } else {
-      nX = nX / 5 - pRoomEx->sCoords.WorldPosition.x;
-      nY = nY / 5 - pRoomEx->sCoords.WorldPosition.y;
-      pCoordEntry = DRLGLOGIC_GetCoordIndexCell(&pCoordList->sCoordIndexGrid, nX, nY);
-    }
-    if (pCoordEntry) {
-      return pCoordEntry->nIndex;
-    }
-
-    return -1;
+    return GetRoomCoordIndexAt(pRoomEx, nX / 5, nY / 5);
 }
 
 // Converts subtile coords to world coords and looks up coord list entry.
 D2RoomCoordListStrc * __fastcall GetCoordListFromSubtilePos(D2RoomExStrc * pRoomEx, int32_t nX, int32_t nY) {
-    D2DrlgCoordListStrc* pCoordList = pRoomEx->pDrlgCoordList;
-    if (!pCoordList) {
-      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x29c);
-      exit(-1);
-    }
-    if (pCoordList->eFlags & 1) {
-      return pCoordList->pCoord;
-    }
-
-    int nGridX = nX / 5 - pRoomEx->sCoords.WorldPosition.x; // steer-ok: the original computes nX/5 - x before nY/5 - y, against right-to-left argument order
-    int nGridY = nY / 5 - pRoomEx->sCoords.WorldPosition.y;
-    return DRLGLOGIC_GetCoordIndexCell(&pCoordList->sCoordIndexGrid, nGridX, nGridY);
+    return GetRoomCoordListAt(pRoomEx, nX / 5, nY / 5);
 }
 
 D2RoomCoordListStrc * __fastcall GetCoordList(D2RoomExStrc * pRoomEx) {
@@ -591,7 +553,6 @@ static void sLinkBorderCoordLists(D2RoomExStrc * pRoomEx) {
 // @sourcefile .\DRLG\DrlgLogic.cpp
 void __fastcall BuildRoomCoordList(D2RoomExStrc * pRoomEx, D2DrlgGridStrc * nOrientGridFlags, D2DrlgGridStrc * nFloorGridFlags, D2DrlgGridStrc * pGrid) {
     int nCoordCount;
-    D2RoomCoordListStrc* pAllocCoordArray;
     int aCellsFlags[1024];
     int aCellsRowOffsets[256];
     D2DrlgGridStrc sLocalGrid;
@@ -624,18 +585,11 @@ void __fastcall BuildRoomCoordList(D2RoomExStrc * pRoomEx, D2DrlgGridStrc * nOri
     sPopulateGridCoordIndices(&sCoordCtx);
     DrlgGrid::ResetGrid(&sLocalGrid);
     nCoordCount = sCoordCtx.nCoordIndex - nCoordIndexStart + 1;
-    pCoordListStrc->nListSize = nCoordCount;
-    pAllocCoordArray = (D2RoomCoordListStrc*)D2_ALLOC_POOL_AT(pPoolManagerStrc, nCoordCount * sizeof(D2RoomCoordListStrc), ".\\DRLG\\DrlgLogic.cpp", 0xe9);
-    pCoordListStrc->pCoord = pAllocCoordArray;
-    memset(pAllocCoordArray, 0, pCoordListStrc->nListSize * sizeof(D2RoomCoordListStrc));
+    sAllocEmptyRoomCoordList(pPoolManagerStrc, pCoordListStrc, nCoordCount);
     pLevel->nLastRoomExCoordsIndex += pCoordListStrc->nListSize;
     BuildCoordRegions(pRoomEx, pCoordListStrc);
     FillTileGridFlags(pRoomEx);
     sLinkBorderCoordLists(pRoomEx);
 }
-
-static void * keep_0066c6a0 = (0 ? (sAllocEmptyRoomCoordList(*(D2PoolManagerStrc * *)0, *(D2DrlgCoordListStrc * *)0, *(int32_t *)0), (void *)0) : (void *)0);
-static void * keep_0066cda0 = (0 ? (GetRoomCoordListAt(*(D2RoomExStrc * *)0, *(int *)0, *(int *)0), (void *)0) : (void *)0);
-static void * keep_0066cde0 = (0 ? (GetRoomCoordIndexAt(*(D2RoomExStrc * *)0, *(int *)0, *(int *)0), (void *)0) : (void *)0);
 
 } // namespace D2Common::Drlg::DrlgLogic

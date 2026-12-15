@@ -238,13 +238,13 @@ void __fastcall RescheduleThink(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     if (eMonAnimMode == eD2MonsterAnimMode_ns::Neutral) {
       GAME::Event::RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, 0);
       GAME::Event::SetEvent(pGame, pUnit, 2, pGame->dwGameFrame + 2, 0, 0);
-    } else {
-      if (eMonAnimMode == eD2MonsterAnimMode_ns::Dead) {
-        return;
-      }
-      if (eMonAnimMode == Death) {
-        return;
-      }
+    }
+
+    if (eMonAnimMode == eD2MonsterAnimMode_ns::Dead) {
+      return;
+    }
+    if (eMonAnimMode == Death) {
+      return;
     }
 
     eD2MonsterClassId nMonBaseId = D2Common::DATATBLS::MonsterTbls::MonStatsGetBaseId(pUnit);
@@ -325,8 +325,8 @@ void __fastcall InitLevelDifficultyScaling(::SGAMEDATA * pGame, D2MonsterLevelDa
 }
 
 // The monster's component bytes, or null for a missing unit, a non-monster or no monster data.
-// codegen-chosen: forced-inline getter with its own null-unit test
-static D2_FORCEINLINE uint8_t * MonsterComponentsOrNull(D2UnitStrc * pUnit) {
+// codegen-chosen: inline getter with its own null-unit test
+static inline uint8_t * MonsterComponentsOrNull(D2UnitStrc * pUnit) {
     if (!pUnit || UnitGetType(pUnit) != UNIT_MONSTER) {
       return nullptr;
     }
@@ -473,18 +473,6 @@ void __fastcall KillAllInLevel(::SGAMEDATA * pGame, int32_t nAltMonClassId, int3
 #define min(a, b) (((a) < (b)) ? (a) : (b))
 #endif
 
-// MONSTER_GetMonStats2Txt: the monstats2 record of a monstats class, inlined into its callers.
-static D2_FORCEINLINE D2MonStats2Txt * MONSTER_GetMonStats2Txt(int nClassId) {
-    if (nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
-      int nMonStats2Id = D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nClassId].MonStatsEx;
-      if (nMonStats2Id >= 0 && nMonStats2Id < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsExSize) {
-        return &D2Common::ITEMS::Items::sgptDataTable->pTxtMonStatsEx[nMonStats2Id];
-      }
-    }
-
-    return nullptr;
-}
-
 // MONSTER_GetUnitType: GetType as its callers inlined it: two returns, the value in a register of its own.
 static inline eD2UnitType MONSTER_GetUnitType(D2UnitStrc * pUnit) {
     if (pUnit) {
@@ -514,7 +502,14 @@ static void __stdcall sInitStats(::SGAMEDATA * pGame, D2RoomStrc * pRoom, D2Mons
       return;
     }
 
-    D2MonStats2Txt* pMonStats2Txt = MONSTER_GetMonStats2Txt(UnitGetClass(pUnit));
+    D2MonStats2Txt* pMonStats2Txt = nullptr;
+    const int nMonStatsId = D2Common::DATATBLS::MonsterTbls::CheckClassId(UnitGetClass(pUnit));
+    if (nMonStatsId >= 0) {
+      const D2DataTableTxtStrc* pTables = D2Common::ITEMS::Items::sgptDataTable;
+      const int nMonStats2Id = pTables->pTxtMonStats[nMonStatsId].MonStatsEx;
+      pMonStats2Txt = nMonStats2Id >= 0 && nMonStats2Id < pTables->nTxtMonStatsExSize
+          ? pTables->pTxtMonStatsEx + nMonStats2Id : nullptr;
+    }
     if (!pMonStats2Txt) {
       return;
     }
@@ -639,7 +634,7 @@ static void __stdcall sInitStats(::SGAMEDATA * pGame, D2RoomStrc * pRoom, D2Mons
         if (pPropEntry->prop < 0) {
           break;
         }
-        if ((uint8_t)pMonPropTxt->chance[nDifficulty][i] <= 0 || (int)(D2_SeedRoll(&pUnit->sSeed) % 100) < (uint8_t)pMonPropTxt->chance[nDifficulty][i]) {
+        if ((uint8_t)pMonPropTxt->chance[nDifficulty][i] <= 0 || (int)D2_SeedRollLimited(&pUnit->sSeed, 100) < (uint8_t)pMonPropTxt->chance[nDifficulty][i]) {
           D2Common::ITEMS::ItemMods::ApplyPropertyToUnitStatsExpansion(0, nullptr, pUnit, nullptr, 0, 0, (D2SetsTxtFStrc*)pPropEntry, 0, 0x40, nullptr);
         }
       }

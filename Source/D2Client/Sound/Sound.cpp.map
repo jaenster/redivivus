@@ -297,22 +297,6 @@
       "dh": "1efb4000"
     },
     {
-      "name": "SoundChaosDebug",
-      "address": "004babc0",
-      "lines": [
-        {
-          "line": 1,
-          "address": "004babc0"
-        }
-      ],
-      "namespace": "D2Client::Sound",
-      "calledFunctions": [
-        "SoundChaosDebug",
-        "DebugPrintChannels"
-      ],
-      "dh": "f5ef30e0"
-    },
-    {
       "name": "ToggleSoundMixerBinary",
       "address": "004e00d0",
       "lines": [

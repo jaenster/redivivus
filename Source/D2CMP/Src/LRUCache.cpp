@@ -63,7 +63,7 @@ void __fastcall Init(D2LRUCacheStrc * pCache, D2PoolManagerStrc * pMemory, uint3
 }
 
 // Appends a node to the tail of the LRU list. Unreferenced in 1.14d.
-static void AppendToLRUTail(D2LRUCacheStrc * pCache, D2LRUCacheNodeStrc * pNode) {
+static inline void AppendToLRUTail(D2LRUCacheStrc * pCache, D2LRUCacheNodeStrc * pNode) {
     if (!pCache->pLRUTail) {
       pCache->pLRUHead = pNode;
     } else {
@@ -75,7 +75,7 @@ static void AppendToLRUTail(D2LRUCacheStrc * pCache, D2LRUCacheNodeStrc * pNode)
 }
 
 // Appends a node to the tail of the free list. Unreferenced in 1.14d.
-static void AppendToFreeTail(D2LRUCacheStrc * pCache, D2LRUCacheNodeStrc * pNode) {
+static inline void AppendToFreeTail(D2LRUCacheStrc * pCache, D2LRUCacheNodeStrc * pNode) {
     if (!pCache->pFreeTail) {
       pCache->pFreeHead = pNode;
     } else {
@@ -106,7 +106,7 @@ static D2_INLINE D2LRUCacheNodeStrc * PopOldest(D2LRUCacheStrc * pCache) {
 }
 
 // Unlinks and returns the head of the free list, or NULL when it is empty. Unreferenced in 1.14d.
-static D2LRUCacheNodeStrc * PopFreeHead(D2LRUCacheStrc * pCache) {
+static inline D2LRUCacheNodeStrc * PopFreeHead(D2LRUCacheStrc * pCache) {
     D2LRUCacheNodeStrc* pNode = pCache->pFreeHead;
     if (!pNode) {
       return nullptr;
@@ -178,30 +178,8 @@ static D2LRUCacheNodeStrc * sAllocEntry(D2LRUCacheStrc * pCache, int32_t nEntryS
       return nullptr;
     }
 
-    D2LRUCacheNodeStrc* pEntry = pCache->pFreeHead;
-    if (!pEntry) {
-      pEntry = 0;
-    } else {
-      D2LRUCacheNodeStrc* pNextEntry;
-      pNextEntry = pEntry->pNext;
-      pCache->pFreeHead = pNextEntry;
-      if (pNextEntry) {
-        pNextEntry->pPrev = 0;
-      } else {
-        pCache->pFreeTail = 0;
-      }
-
-      pEntry->pNext = 0;
-      pEntry->pPrev = 0;
-    }
-    if (!pCache->pLRUTail) {
-      pCache->pLRUHead = pEntry;
-    } else {
-      pCache->pLRUTail->pNext = pEntry;
-      pEntry->pPrev = pCache->pLRUTail;
-    }
-
-    pCache->pLRUTail = pEntry;
+    D2LRUCacheNodeStrc* pEntry = PopFreeHead(pCache);
+    AppendToLRUTail(pCache, pEntry);
     if (!pEntry) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x9f);
       exit(-1);
@@ -234,14 +212,7 @@ void __fastcall FreeEntry(D2LRUCacheStrc * pCache, D2LRUCacheNodeStrc * pNode) {
         pNode->nBufSize = 0;
         pNode->pUserData = 0;
       }
-      if (!pCache->pFreeTail) {
-        pCache->pFreeHead = pNode;
-      } else {
-        pCache->pFreeTail->pNext = pNode;
-        pNode->pPrev = pCache->pFreeTail;
-      }
-
-      pCache->pFreeTail = pNode;
+      AppendToFreeTail(pCache, pNode);
     }
 
     pCache->nCount--;
@@ -260,14 +231,7 @@ void __fastcall MoveToFront(D2LRUCacheStrc * pCache, D2LRUCacheNodeStrc * pNode)
     }
 
     sUnlink(pCache, pNode);
-    if (!pCache->pLRUTail) {
-      pCache->pLRUHead = pNode;
-    } else {
-      pCache->pLRUTail->pNext = pNode;
-      pNode->pPrev = pCache->pLRUTail;
-    }
-
-    pCache->pLRUTail = pNode;
+    AppendToLRUTail(pCache, pNode);
 }
 
 // @sourcefile .\SRC\LRUCache.cpp
@@ -319,7 +283,4 @@ D2LRUCacheNodeStrc * __fastcall GetOrAlloc(D2LRUCacheStrc * pCache, uint32_t nEn
     }
 }
 
-static void * keep_006090e0 = (0 ? (AppendToLRUTail(*(D2LRUCacheStrc * *)0, *(D2LRUCacheNodeStrc * *)0), (void *)0) : (void *)0);
-static void * keep_00609100 = (0 ? (AppendToFreeTail(*(D2LRUCacheStrc * *)0, *(D2LRUCacheNodeStrc * *)0), (void *)0) : (void *)0);
-static void * keep_00609150 = (0 ? (PopFreeHead(*(D2LRUCacheStrc * *)0), (void *)0) : (void *)0);
 } // namespace D2CMP::SRC::LRUCache

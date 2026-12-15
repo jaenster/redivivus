@@ -221,7 +221,7 @@ BOOL __fastcall SrvStFuncStrafe(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skil
     nTargetCount = min(max(nTargetCount, nMinShots), nMaxShots);
     D2Common::Skills::SetParam1(pSkill, nTargetCount);
     if (pTarget) {
-      D2Common::Skills::SetParam2(pSkill, D2Common::Units::GetTypeInline(pTarget));
+      D2Common::Skills::SetParam2(pSkill, D2Common::Units::GetType(pTarget));
       D2Common::Skills::SetParam3(pSkill, D2Common::Units::GetGUIDInline(pTarget));
     } else {
       D2Common::Skills::SetParam2(pSkill, 1);
@@ -232,7 +232,7 @@ BOOL __fastcall SrvStFuncStrafe(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skil
     return 1;
 }
 
-using ::D2Common::Units::GetTypeInline;
+using ::D2Common::Units::GetType;
 
 using ::D2Common::Units::GetGUIDInline;
 
@@ -268,7 +268,7 @@ BOOL __fastcall SrvStFuncFend(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills
     }
 
     D2Common::Skills::SetParam1(pSkill, nHitCount);
-    D2Common::Skills::SetParam2(pSkill, GetTypeInline(pTarget));
+    D2Common::Skills::SetParam2(pSkill, GetType(pTarget));
     D2Common::Skills::SetParam3(pSkill, GetGUIDInline(pTarget));
     return 1;
 }
@@ -656,10 +656,10 @@ BOOL __fastcall SrvDoFuncChargedStrike(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
 
     UNIT::SUnitDmg::DamageProcessCombatQueueEntry(pGame, pUnit, pTarget, 0);
     int32_t nChargedBoltCount = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->calc[0], eSkill, nSkillLvl);
-    int nX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pTarget);
-    int nY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pTarget);
-    int nUnitX = nX * 2 - D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
-    int nUnitY = nY * 2 - D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
+    int nX = D2Common::Units::GetXPosFromDynamicPathUnit(pTarget);
+    int nY = D2Common::Units::GetYPosFromDynamicPathUnit(pTarget);
+    int nUnitX = nX * 2 - D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+    int nUnitY = nY * 2 - D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
     eMissilesId eMissileId = SkillAss::GetChargeUpMissile(pUnit, eSkill);
     if ((int)eMissileId < 0 || (int)eMissileId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize) {
       return 0;
@@ -748,7 +748,7 @@ BOOL __fastcall SrvDoFuncStrafeContinue(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
 
     D2UnitStrc* pNextTarget = SkillsServer::FindNextUnitInAreaByGUID(pGame, pUnit, 0, 0, nRange, 3, D2Common::Units::GetGUIDInline(pTarget), nullptr);
     if (pNextTarget) {
-      D2Common::Skills::SetParam2(pSkill, D2Common::Units::GetTypeInline(pNextTarget));
+      D2Common::Skills::SetParam2(pSkill, D2Common::Units::GetType(pNextTarget));
       D2Common::Skills::SetParam3(pSkill, D2Common::Units::GetGUIDInline(pNextTarget));
       SkillsServer::InitAnimTimerPercent(pUnit, D2Common::Skills::GetTxtSkillParam5(eSkill));
     }
@@ -809,7 +809,7 @@ BOOL __fastcall SrvDoFuncMultiHitAttack(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
 
         pNextTarget = SkillsServer::FindNextUnitInAreaByGUID(pGame, pUnit, 0, 0, nMeleeSearchRange, 0x20003, nHitResult, nullptr);
         if (pNextTarget) {
-          D2Common::Skills::SetParam2(pSkill, GetTypeInline(pNextTarget));
+          D2Common::Skills::SetParam2(pSkill, GetType(pNextTarget));
           D2Common::Skills::SetParam3(pSkill, GetGUIDInline(pNextTarget));
           nMeleeSearchRange = D2Common::Skills::GetSkilParam1(eSkill);
           SkillsServer::InitAnimTimerPercent(pUnit, nMeleeSearchRange);

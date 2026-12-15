@@ -47,6 +47,58 @@ uint32_t g_bSoundDriverScanComplete = 0; D2_GLOBAL_GUARD(g_bSoundDriverScanCompl
 static uint32_t gbDirectSoundDelayWorkaround = 0; D2_STATIC_GUARD(gbDirectSoundDelayWorkaround, "gbDirectSoundDelayWorkaround");
 #endif
 
+#if !defined(_WIN32) && D2_MAC_CARBON
+// The 1.14d Mac keeps the inverse as a byte nothing writes: GetHardwareAccelerationFlag (002e76e9)
+// returns it XOR 1, and the Mac has no driver scan to clear it.
+static bool gbSoundHardwareAccelerationOff = false; D2_STATIC_GUARD(gbSoundHardwareAccelerationOff, "gbSoundHardwareAccelerationOff");
+#else
+static uint32_t gnSoundHardwareAcceleration = 0x1; D2_STATIC_GUARD(gnSoundHardwareAcceleration, "gnSoundHardwareAcceleration");
+#endif
+
+namespace D2Sound {
+
+// Not in the 1.14d Mac binary: the DirectSoundEnumerate callback of the Windows driver scan.
+#if defined(_WIN32)
+BOOL __stdcall DetectLegacySoundDrivers(int nUnused, char * szDeviceName, char * szDriverVxd, DWORD dwUnused) {
+    if (!nUnused || g_bSoundDriverScanComplete) {
+      return 1;
+    }
+
+    bool bMatch = !strcmp(szDriverVxd, "EMU10K1.VXD");
+    if (bMatch) {
+      gbHasLegacyEMU10K1Driver = 1;
+    }
+
+    bMatch = !strcmp(szDriverVxd, "es197x.vxd");
+    if (bMatch) {
+      gbHasLegacySoundDriverCrlds3d = 1;
+    }
+
+    bMatch = !strcmp(szDeviceName, "Crystal SoundFusion(tm)");
+    if (bMatch) {
+      gbHasLegacySoundDriverCrlds3d = 1;
+    }
+
+    bMatch = !strcmp(szDriverVxd, "YDSXG.VXD");
+    if (bMatch) {
+      gnSoundHardwareAcceleration = 0;
+    }
+
+    bMatch = !strcmp(szDriverVxd, "RIPTIDE.VXD");
+    if (bMatch) {
+      gnSoundHardwareAcceleration = 0;
+    }
+
+    g_bSoundDriverScanComplete = 1;
+    return 1;
+}
+#endif
+
+DWORD __stdcall GetLanguageCode() {
+    return LanguageCode;
+}
+
+} // namespace D2Sound
 namespace D2Sound { namespace Sound {
 
 // Releases EAX interface objects. Calls Release() on gpDirectSoundEAXInterface and two related EAX globals (gpEAXInterface1, gpEAXInterface2), nulling pointers after release. Part of DirectSound shutdown sequence.
@@ -69,6 +121,88 @@ void __stdcall ReleaseEAXInterfaces() {
     gpEAXInterface2->Release();
     gpEAXInterface2 = 0;
 }
+
+}} // namespace D2Sound::Sound
+namespace D2Sound {
+
+// 1.14d mac: 002e76ab
+IDirectSound * __stdcall GetDirectSoundDevice() {
+    return gpDirectSound;
+}
+
+// 1.14d mac: 002e76bc
+// The Mac has no primary-buffer 3D mode.
+DWORD __stdcall GetPrimaryBufferModeFlag() {
+#if !defined(_WIN32) && D2_MAC_CARBON
+    return 0;
+#else
+    return gbDSoundPrimaryBufferMode;
+#endif
+}
+
+// 1.14d mac: 002e76c3
+DWORD __stdcall GetSound3DFlag() {
+    return gbSound3DEnabled;
+}
+
+// 1.14d mac: 002e76d5
+// On the Mac the quality is a byte that is set only for EAX 2; the getter doubles it.
+DWORD __stdcall GetSoundQualityFlag() {
+#if !defined(_WIN32) && D2_MAC_CARBON
+    return gnSoundQualityMode * 2;
+#else
+    return gnSoundQualityMode;
+#endif
+}
+
+// Not in the 1.14d Mac binary: its only reader, SetEaxRoomLevel, does not read it there.
+#if !(!defined(_WIN32) && D2_MAC_CARBON)
+DWORD __stdcall GetEAXEnabledFlag() {
+    return g_bEAXEnabled;
+}
+#endif
+
+// 1.14d mac: 002e76e9
+DWORD __stdcall GetHardwareAccelerationFlag() {
+#if !defined(_WIN32) && D2_MAC_CARBON
+    return gbSoundHardwareAccelerationOff ^ 1;
+#else
+    return gnSoundHardwareAcceleration;
+#endif
+}
+
+// Toggles EAX environment preset. Sets gpDirectSoundEAXInterface property based on param (1=generic, else=custom -10000 volume). Calls IDirectSound3DListener::Set() with EAX property GUIDs. Returns success flag.
+// 1.14d mac: 002e76fe
+BOOL __fastcall ToggleEAXEnvironmentPreset(int nPresetType) {
+    HRESULT hResult;
+    if (!Sound::gpDirectSoundEAXInterface) {
+      return 0;
+    }
+    if (nPresetType == 1) {
+      float fPropertyValue = 0.0f;
+      hResult = Sound::gpDirectSoundEAXInterface->Set(gEAXPropertyGuid_Reserved1, 2, nullptr, 0, &fPropertyValue, 4);
+      if (hResult < 0) {
+        return 0;
+      }
+    } else {
+      int32_t nPropertyValue = -10000;
+      hResult = Sound::gpDirectSoundEAXInterface->Set(Sound::gEAXPropertyGuid_Reserved2, 2, nullptr, 0, &nPropertyValue, 4);
+      if (hResult < 0) {
+        return 0;
+      }
+
+      hResult = Sound::gpDirectSoundEAXInterface->Set(Sound::gEAXPropertyGuid_Reserved2, 3, nullptr, 0, &nPropertyValue, 4);
+      if (hResult < 0) {
+        return 0;
+      }
+    }
+
+    g_bEAXEnabled = 1;
+    return 1;
+}
+
+} // namespace D2Sound
+namespace D2Sound { namespace Sound {
 
 // Applies EAX environment parameters to gpDirectSoundEAXInterface. Two modes: gnSoundQualityMode==1 (simple: vol/distance/flags), ==2 (full: 14 reverb properties including decay, reflections, room size). Calls Set() on EAX property GUIDs for each param.
 // 1.14d mac: 002e77fe
@@ -112,6 +246,54 @@ void __fastcall ApplyEAXEnvironment(D2SoundEaxEnvironStrc * pEnviron) {
 
     g_bEAXEnabled = (uint32_t)(pEnviron->nRoom == -10000);
 }
+
+}} // namespace D2Sound::Sound
+namespace D2Sound {
+
+// 1.14d mac: 002e7bbd
+char * __fastcall GetDirectSoundErrorString(int hResult) {
+    switch (hResult) {
+      case -0x7787fff6:
+        return "DSERR_ALLOCATED";
+      case -0x7787ff7e:
+        return "DSERR_ALREADYINITIALIZED";
+      case -0x7787ff9c:
+        return "DSERR_BADFORMAT";
+      case -0x7787ff6a:
+        return "DSERR_BUFFERLOST";
+      case -0x7787ffe2:
+        return "DSERR_CONTROLUNAVAIL";
+      case -0x7fffbffb:
+        return "DSERR_GENERIC";
+      case -0x7787ffce:
+        return "DSERR_INVALIDCALL";
+      case -0x7ff8ffa9:
+        return "DSERR_INVALIDPARAM";
+      case -0x7ffbfef0:
+        return "DSERR_NOAGGREGATION";
+      case -0x7787ff88:
+        return "DSERR_NODRIVER";
+      case -0x7fffbffe:
+        return "DSERR_NOINTERFACE";
+      case -0x7787ff60:
+        return "DSERR_OTHERAPPHASPRIO";
+      case -0x7ff8fff2:
+        return "DSERR_OUTOFMEMORY";
+      case -0x7787ffba:
+        return "DSERR_PRIOLEVELNEEDED";
+      case -0x7787ff56:
+        return "DSERR_UNINITIALIZED";
+      case -0x7fffbfff:
+        return "DSERR_UNSUPPORTED";
+      case 0:
+        return "DS_OK";
+    }
+
+    return nullptr;
+}
+
+} // namespace D2Sound
+namespace D2Sound { namespace Sound {
 
 void __stdcall ShutdownDirectSound() {
     gnDirectSoundInitialized = 0;

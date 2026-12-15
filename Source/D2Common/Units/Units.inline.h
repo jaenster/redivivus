@@ -19,15 +19,14 @@
 namespace D2Common::Units {
 
 inline eD2UnitType __fastcall GetType(D2UnitStrc * pUnit) {
-    eD2UnitType eUnitType = UNIT_COUNT;
-    if (pUnit) {
-      eUnitType = pUnit->eUnitType;
+    if (!pUnit) {
+      return UNIT_COUNT;
     }
 
-    return eUnitType;
+    return pUnit->eUnitType;
 }
 
-__attribute__((noinline)) inline uint32_t __fastcall CheckFlags(D2UnitStrc * pUnit, eD2UnitFlags nFlagsC4) {
+inline uint32_t __fastcall CheckFlags(D2UnitStrc * pUnit, eD2UnitFlags nFlagsC4) {
     if (!pUnit) {
       return 0;
     }
@@ -43,7 +42,7 @@ __attribute__((noinline)) inline int32_t __fastcall GetGUID(D2UnitStrc * pUnit) 
     return pUnit->nUnitGUID;
 }
 
-__attribute__((noinline)) inline int32_t __fastcall GetClassId(D2UnitStrc * pUnit) {
+inline int32_t __fastcall GetClassId(D2UnitStrc * pUnit) {
     if (!pUnit) {
       return -1;
     }
@@ -59,7 +58,7 @@ inline eD2PlayerAnimMode __fastcall GetAnimMode(D2UnitStrc * pUnit) {
     return pUnit->eAnimMode.ePlayerMode;
 }
 
-__attribute__((noinline)) inline int32_t __fastcall GetXPosFromDynamicPathUnit(D2UnitStrc * pUnit) {
+inline int32_t __fastcall GetXPosFromDynamicPathUnit(D2UnitStrc * pUnit) {
     eD2UnitType eUnitType = pUnit->eUnitType;
     if (eUnitType != UNIT_OBJECT && ((int)eUnitType <= 3 || (int)eUnitType > 5)) {
       int32_t nXPos;
@@ -74,7 +73,7 @@ __attribute__((noinline)) inline int32_t __fastcall GetXPosFromDynamicPathUnit(D
     return pUnit->pPath.pStaticPath->nPosX;
 }
 
-__attribute__((noinline)) inline int32_t __fastcall GetYPosFromDynamicPathUnit(D2UnitStrc * pUnit) {
+inline int32_t __fastcall GetYPosFromDynamicPathUnit(D2UnitStrc * pUnit) {
     eD2UnitType eUnitType = pUnit->eUnitType;
     if (eUnitType != UNIT_OBJECT && ((int)eUnitType <= 3 || (int)eUnitType > 5)) {
       int32_t nYPos;
@@ -89,7 +88,7 @@ __attribute__((noinline)) inline int32_t __fastcall GetYPosFromDynamicPathUnit(D
     return pUnit->pPath.pStaticPath->nPosY;
 }
 
-__attribute__((noinline)) inline uint32_t __fastcall CheckFlagWithMask(D2UnitStrc * pUnit, uint32_t dwMask) {
+inline uint32_t __fastcall CheckFlagWithMask(D2UnitStrc * pUnit, uint32_t dwMask) {
     if (!pUnit) {
       return 0;
     }

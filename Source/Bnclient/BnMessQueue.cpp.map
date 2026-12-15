@@ -4,15 +4,6 @@
   "file": "Source/Bnclient/BnMessQueue.cpp",
   "functions": [
     {
-      "name": "ShutdownThunk",
-      "address": "00518c20",
-      "lines": [],
-      "namespace": "Bnclient::BnMessQueue",
-      "calledFunctions": [
-        "Shutdown"
-      ]
-    },
-    {
       "name": "Init",
       "address": "005201e0",
       "lines": [

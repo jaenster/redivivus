@@ -38,7 +38,7 @@ namespace D2Client::UNIT::MonUnique {
 // 004ac730 is the out-of-line copy, with no callers; GetMonUModList and the name-seed and boss-id
 // getters and setters expand it.
 D2_INLINE D2UnitDataMonsterStrc * __fastcall GetMonsterData(D2UnitStrc * pUnit) {
-    return pUnit && UnitGetType(pUnit) == UNIT_MONSTER ? pUnit->pUnitData.pUnitDataMonster : nullptr;
+    return D2Common::Units::GetType(pUnit) == UNIT_MONSTER ? pUnit->pUnitData.pUnitDataMonster : nullptr;
 }
 
 // 1.14d mac: 0011c888 D2Client::UNIT::MonUnique::GetMonUModList
@@ -179,7 +179,7 @@ void __fastcall DefineSuperMonster(D2UnitStrc * pUnit, int32_t eModifier, int32_
     D2Lang::toUnicode(Monster::gnMonsterUniqueNameBuffer, szSpace, 2);
     D2SeedStrc* pSeed = &pUnit->sSeed;
     const uint16_t nNameSeed = MONUNIQUE_GetNameSeedInline(pUnit);
-    D2UnitDataMonsterStrc* pMonData = pUnit && D2Common::Units::GetTypeInline(pUnit) == UNIT_MONSTER ? pUnit->pUnitData.pUnitDataMonster : nullptr;
+    D2UnitDataMonsterStrc* pMonData = pUnit && D2Common::Units::GetType(pUnit) == UNIT_MONSTER ? pUnit->pUnitData.pUnitDataMonster : nullptr;
     if (pMonData && (pMonData->eMonsterType & 2)) {
       D2SuperUniquesTxt* pSuperUniqueTxt = D2Common::DATATBLS::MonsterTbls::SuperUniquesGetLine(MONUNIQUE_GetBossIdInline(pUnit));
       if (!pSuperUniqueTxt) {
@@ -194,7 +194,7 @@ void __fastcall DefineSuperMonster(D2UnitStrc * pUnit, int32_t eModifier, int32_
       return;
     }
 
-    const int nClassId = D2Common::Units::GetClassIdInline(pUnit);
+    const int nClassId = D2Common::Units::GetClassId(pUnit);
     if (Monster::IsMonsterChampion(pUnit)) {
       int nChampTitleIdx = 0;
       for (; nChampTitleIdx < 4; nChampTitleIdx++) {
@@ -203,7 +203,7 @@ void __fastcall DefineSuperMonster(D2UnitStrc * pUnit, int32_t eModifier, int32_
         }
       }
 
-      D2MonStatsTxt* pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(nClassId);
+      D2MonStatsTxt* pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(nClassId);
       UI::Inv::FormatWideString(wszName, D2Lang::StrTable::strtable::GetLocaleString(0x2b40), D2Lang::StrTable::strtable::GetLocaleString((uint16_t)gaChampionModifierTitles[nChampTitleIdx * 2 + 1]), D2Lang::StrTable::strtable::GetLocaleString(pMonStatsTxt->NameStr), nullptr);
       D2Common::Monsters::MONSTERS::SetSuperUniqueName(pUnit, wszName);
       return;
@@ -267,7 +267,6 @@ void __fastcall DefineSuperMonster(D2UnitStrc * pUnit, int32_t eModifier, int32_
 // 1.14d mac: 0011cdf0
 void __fastcall ApplyModifierBishbosh(D2UnitStrc * pUnit, int32_t eModifier, int32_t bApply) {
     D2LightMapStrc* pLightMap;
-    int nClassId;
     uint64_t uSeedStep1;
     uint64_t uSeedStep4;
     if (!bApply) {
@@ -275,28 +274,22 @@ void __fastcall ApplyModifierBishbosh(D2UnitStrc * pUnit, int32_t eModifier, int
     }
 
     CUnit::FreeLightMap(pUnit);
-    {
-      D2SeedStrc sNewSeed;
-      if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster && pUnit->pUnitData.pUnitDataMonster->eMonsterType & 4) {
-        uSeedStep1 = (uint64_t)pUnit->sSeed.nSeedLow * 0x6ac690c5 + (uint64_t)pUnit->sSeed.nSeedHigh;
-        uSeedStep4 = (uSeedStep1 & 0xffffffff) * 0x6ac690c5 + (uSeedStep1 >> 0x20);
-        sNewSeed = D2_SEED_NEXT_VAL(uSeedStep4);
-        pUnit->sSeed = sNewSeed;
-        pLightMap = Draw::LightMap::AllocLightMap(pUnit, 0, 7, 0xff, (uint8_t)sNewSeed.nSeedLow, (uint8_t)uSeedStep4, (uint8_t)uSeedStep1);
-        goto attach_light;
+    D2UnitDataMonsterStrc* pMonData = GetMonsterData(pUnit);
+    if (pMonData && pMonData->eMonsterType & MONTYPE_CHAMPION) {
+      uSeedStep1 = (uint64_t)pUnit->sSeed.nSeedLow * 0x6ac690c5 + (uint64_t)pUnit->sSeed.nSeedHigh;
+      uSeedStep4 = (uSeedStep1 & 0xffffffff) * 0x6ac690c5 + (uSeedStep1 >> 0x20);
+      D2SeedStrc sNewSeed = D2_SEED_NEXT_VAL(uSeedStep4);
+      pUnit->sSeed = sNewSeed;
+      pLightMap = Draw::LightMap::AllocLightMap(pUnit, 0, 7, 0xff, (uint8_t)sNewSeed.nSeedLow, (uint8_t)uSeedStep4, (uint8_t)uSeedStep1);
+    } else {
+      D2MonStats2Txt* pMonStats2 = D2Common::DATATBLS::MonsterTbls::MonStatsGetMonStats2(!pUnit ? -1 : UnitGetClass(pUnit));
+      if (!pMonStats2) {
+        return;
       }
 
-      nClassId = !pUnit ? -1 : UnitGetClass(pUnit);
+      pLightMap = Draw::LightMap::AllocLightMap(pUnit, 0, 7, 0xff, pMonStats2->byLgtR, pMonStats2->byLgtG, pMonStats2->byLgtB);
     }
 
-    D2MonStats2Txt* pMonStats2;
-    pMonStats2 = D2Common::DATATBLS::MonsterTbls::MonStatsGetMonStats2(nClassId);
-    if (!pMonStats2) {
-      return;
-    }
-
-    pLightMap = Draw::LightMap::AllocLightMap(pUnit, 0, 7, 0xff, pMonStats2->byLgtR, pMonStats2->byLgtG, pMonStats2->byLgtB);
-    attach_light:
     pUnit->uSideData.pClientSide.pLight = pLightMap;
     int32_t nLightRadiusX = Draw::LightMap::GetRadiusX(pLightMap);
     CUnit::SetLightRadius(pUnit, nLightRadiusX);
@@ -306,11 +299,11 @@ void __fastcall ApplyModifierBishbosh(D2UnitStrc * pUnit, int32_t eModifier, int
 
 namespace D2Client {
 
-using ::D2Common::Units::GetTypeInline;
+using ::D2Common::Units::GetType;
 
 // 1.14d mac: 0011d318
 void __fastcall MonUniqueCltClearMonsterOverride(D2UnitStrc * pUnit, int32_t eModifier, int32_t bApply) {
-    if (!(GetTypeInline(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster)) {
+    if (!(GetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster)) {
       return;
     }
 
@@ -454,22 +447,9 @@ void __fastcall SetResistances(D2UnitStrc * pUnit, int32_t eModifier, int32_t bA
     }
 }
 
-// codegen-chosen: the monster-data and type-flag reads are forced inline and take the unit type through a
-// local that starts at UNIT_COUNT, as the original expands them
-static D2_FORCEINLINE int MONUNIQUE_GetUnitTypeOrCount(D2UnitStrc * pUnit) {
-    int nType = UNIT_COUNT;
-    if (pUnit) {
-      nType = UnitGetType(pUnit);
-    }
-    return nType;
-}
-
-static D2_FORCEINLINE D2UnitDataMonsterStrc * MONUNIQUE_GetMonsterDataOfType(D2UnitStrc * pUnit) {
-    return MONUNIQUE_GetUnitTypeOrCount(pUnit) == UNIT_MONSTER ? pUnit->pUnitData.pUnitDataMonster : nullptr;
-}
-
-static D2_FORCEINLINE uint32_t MONUNIQUE_TestMonTypeFlag(D2UnitStrc * pUnit, uint8_t nFlag) {
-    D2UnitDataMonsterStrc* pMonData = MONUNIQUE_GetMonsterDataOfType(pUnit);
+// The monster type flag as ApplyModifierEffects and MonUniqueDispatchModifierByIndex expand it.
+static inline uint32_t MONUNIQUE_TestMonTypeFlag(D2UnitStrc * pUnit, uint8_t nFlag) {
+    D2UnitDataMonsterStrc* pMonData = GetMonsterData(pUnit);
     if (!pMonData) {
       return 0;
     }
@@ -532,7 +512,7 @@ void __fastcall ApplyModifierEffects(D2UnitStrc * pUnit) {
 }; D2_STATIC_GUARD(gapMonUniqueModInitFuncs, "D2Client::UNIT::MonUnique::ApplyModifierEffects::gapMonUniqueModInitFuncs");
 
     uint32_t bApply;
-    D2UnitDataMonsterStrc* pMonData = MONUNIQUE_GetMonsterDataOfType(pUnit);
+    D2UnitDataMonsterStrc* pMonData = GetMonsterData(pUnit);
     if (!pMonData) {
       return;
     }
@@ -572,7 +552,7 @@ void __fastcall MakeFireExposionAttack(D2UnitStrc * pUnit, int32_t nUMod, int32_
     }
 
     D2Common::Units::GetShiftedFrameMetrics(pUnit, &bApply, &nFrameCount);
-    if (!((!pUnit || UnitGetMode(pUnit) == Death) && bApply == 4)) {
+    if (!(D2Common::Units::GetAnimMode(pUnit) == Death && bApply == 4)) {
       return;
     }
 
@@ -596,7 +576,7 @@ void __fastcall MakeMonsterCorpseExplodeAttack(D2UnitStrc * pUnit, int32_t nUMod
     }
 
     D2Common::Units::GetShiftedFrameMetrics(pUnit, &nCurFrame, &nFrameCount);
-    if (!((!pUnit || UnitGetMode(pUnit) == Death) && nCurFrame == 4)) {
+    if (!(D2Common::Units::GetAnimMode(pUnit) == Death && nCurFrame == 4)) {
       return;
     }
 
@@ -726,7 +706,7 @@ void __fastcall SpawnDeathMissile(D2UnitStrc * pUnit, int32_t eModifier, int32_t
     }
 
     D2Common::Units::GetShiftedFrameMetrics(pUnit, &bApply, &nTotalFrames);
-    if (!((!pUnit || UnitGetMode(pUnit) == Death) && bApply == 4)) {
+    if (!(D2Common::Units::GetAnimMode(pUnit) == Death && bApply == 4)) {
       return;
     }
     if (eModifier == 10) {
@@ -747,7 +727,6 @@ void __fastcall SpawnDeathMissile(D2UnitStrc * pUnit, int32_t eModifier, int32_t
 // 1.14d mac: 0011dc9a
 void __fastcall DurielDeathAndSpawn(D2UnitStrc * pUnit, int32_t nUMod, int32_t nParam2) {
     int nCurrentFrame;
-    uint32_t sNewSeed;
     if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER)) {
       return;
     }
@@ -767,8 +746,7 @@ void __fastcall DurielDeathAndSpawn(D2UnitStrc * pUnit, int32_t nUMod, int32_t n
         return;
       }
     } else if (UnitGetMode(pUnit) == Kick) {
-      sNewSeed = D2_SeedRoll(&pUnit->sSeed);
-      if (sNewSeed % 100 == 0 && pMonData->nDurielUnk < 100) {
+      if (D2_SeedRollLimited(&pUnit->sSeed, 100) == 0 && pMonData->nDurielUnk < 100) {
         D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
         D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
         Source::ClientEngine::SpawnMonstersAroundUnit(pUnit, 0xe3, 4);
@@ -795,8 +773,8 @@ static void __stdcall sSpawnDirectionalMissiles(D2UnitStrc * pUnit, eMissilesId 
     memset(&sSkillArg, 0, sizeof(sSkillArg));
     sSkillArg.nFlags = 0x21;
     sSkillArg.pOwner = pUnit;
-    sSkillArg.nX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
-    sSkillArg.nY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
+    sSkillArg.nX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+    sSkillArg.nY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
     sSkillArg.eSkillNo = SKILL_Attack;
     sSkillArg.nSkillLevel = nToHit;
     sSkillArg.nMissileTxtNo = eMissileId;
@@ -809,8 +787,8 @@ static void __stdcall sSpawnDirectionalMissiles(D2UnitStrc * pUnit, eMissilesId 
     int nDir = 0;
     do {
       int32_t nMissileCopyIdx;
-      nPosX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
-      nPosY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
+      nPosX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+      nPosY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
 
       nDirX = anDirX[nDir] + nPosX;
       nDirY = anDirY[nDir] + nPosY;
@@ -992,7 +970,7 @@ void __fastcall SpawnSuicideExplosion(D2UnitStrc * pUnit, int32_t nUMod, uint32_
     nDifficulty = GAME::Game::GetDificulity();
     nClassId = (int)pMonStatsTxt->aip[0][nDifficulty];
     D2Common::Units::GetShiftedFrameMetrics(pUnit, &nCurrentFrame, &nTotalFrames);
-    if (pUnit && UnitGetMode(pUnit) != Death) {
+    if (D2Common::Units::GetAnimMode(pUnit) != Death) {
       return;
     }
     if (nCurrentFrame != 4) {
@@ -1289,8 +1267,8 @@ void __stdcall MonUniqueDispatchModifierByIndex(D2UnitStrc * pUnit, D2UnitStrc *
     nullptr
 }; D2_STATIC_GUARD(gapMonUniqueModDispatchTable, "D2Client::UNIT::Monster::MonUniqueDispatchModifierByIndex::gapMonUniqueModDispatchTable");
 
-    // codegen-chosen: the mod list and the champion flag come from forced-inline accessors that each test the unit afresh
-    D2UnitDataMonsterStrc* pMonData = UNIT::MonUnique::MONUNIQUE_GetMonsterDataOfType(pUnit);
+    // codegen-chosen: the mod list and the champion flag come from inline accessors that each test the unit afresh
+    D2UnitDataMonsterStrc* pMonData = UNIT::MonUnique::GetMonsterData(pUnit);
     uint8_t* pUModList = pMonData ? pMonData->MonUModList : nullptr;
     if (!pUModList) {
       return;

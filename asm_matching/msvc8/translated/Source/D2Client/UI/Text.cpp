@@ -2213,9 +2213,6 @@ D2SoundStringKeyStrc gaClassSoundStringKeys[7][74] = {
 static uint16_t gnQuestScrollLine[6] = {0}; D2_STATIC_GUARD(gnQuestScrollLine, "gnQuestScrollLine");
 static D2TextBoxStrc * gpTextScrollingBox = 0; D2_STATIC_GUARD(gpTextScrollingBox, "gpTextScrollingBox");
 static RECT gnTextBoxExclusionLeft[16] = {0}; D2_STATIC_GUARD(gnTextBoxExclusionLeft, "gnTextBoxExclusionLeft");
-static RECT gnTextBoxExclusionTop[16] = { 0 }; D2_STATIC_GUARD(gnTextBoxExclusionTop, "gnTextBoxExclusionTop");
-static RECT gnTextBoxExclusionRight[16] = { 0 }; D2_STATIC_GUARD(gnTextBoxExclusionRight, "gnTextBoxExclusionRight");
-static RECT gnTextBoxExclusionBottom[16] = { 0 }; D2_STATIC_GUARD(gnTextBoxExclusionBottom, "gnTextBoxExclusionBottom");
 static D2TextBoxStrc * gpStaticTextPopup = 0; D2_STATIC_GUARD(gpStaticTextPopup, "gpStaticTextPopup");
 static uint32_t gdwTextPopupExpireTime = 0; D2_STATIC_GUARD(gdwTextPopupExpireTime, "gdwTextPopupExpireTime");
 // The text UI state: ONE packed 0x9f-byte object. InitTextDisplaySettings clears it with a single
@@ -2320,6 +2317,28 @@ D2_INLINE D2HoverTextStrc * __fastcall GetHoverTextOfUnit(D2UnitStrc * pUnit) {
     return pUnit->pHoverText;
 }
 
+}}} // namespace D2Client::UI::Text
+
+namespace D2Client { namespace UI { namespace ui {
+
+static inline void __stdcall sReadLineFromShortArray(uint16_t* pLine, int nMaxChars, const uint16_t** ppText) {
+    int i = 0;
+    memset(pLine, 0, nMaxChars * sizeof(*pLine));
+    while (i < nMaxChars && **ppText != L'\n') {
+      memcpy(&pLine[i], *ppText, sizeof(*pLine));
+      (*ppText)++;
+      ++i;
+    }
+
+    if (i < nMaxChars && **ppText == L'\n') {
+      ++*ppText;
+    }
+}
+
+}}} // namespace D2Client::UI::ui
+
+namespace D2Client { namespace UI { namespace Text {
+
 static void sFreeTextLineList(D2TextLineStrc * pLine) {
     while (pLine) {
       D2TextLineStrc* pNextLine;
@@ -2362,7 +2381,7 @@ D2_INLINE void __stdcall FreeTextBox(D2TextBoxStrc * pTextBox) {
     D2_FREE_AT(pTextBox, ".\\UI\\text.cpp", 0x68e);
 }
 
-static D2_FORCEINLINE void __stdcall TEXT_FreeTextBoxInline(D2TextBoxStrc * pTextBox) {
+static inline void __stdcall TEXT_FreeTextBoxInline(D2TextBoxStrc * pTextBox) {
     if (!pTextBox) {
       return;
     }
@@ -2429,13 +2448,6 @@ void __fastcall SetTextDisplayMode(int32_t nDisplayMode) {
 
 D2_INLINE int __fastcall Unknown1(int nValue) {
     return 0x70 - ((uint32_t)nValue >> 10);
-}
-
-// codegen-chosen: a forced-inline draw taking the crop as arguments, which the original computes ahead of the visibility test
-static D2_FORCEINLINE void TEXT_DrawCroppedScrollLine(D2TextLineStrc * pLine, int nY, int nColor, int nCropStart, int nCropHeight) {
-    if (gTextState.nTextDisplayMode || gTextState.bTextScrollBoxVisible) {
-      D2Win::Src::D2WinFont::DrawVerticalCroppedText(pLine->wszLine, gnTextBoxExclusionX + 0x10, gnScrollingTextBoxTopY + nY, nColor, nCropStart, nCropHeight);
-    }
 }
 
 static BOOL sDrawScrollingTextBox(D2TextBoxStrc * pTextBox) {
@@ -2525,7 +2537,10 @@ static BOOL sDrawScrollingTextBox(D2TextBoxStrc * pTextBox) {
         if (pPrevLine) {
           int nY = Unknown1(nFirstPos) - 0x12;
           int nHeight = nY < 0x12 ? nY : 0x12;
-          TEXT_DrawCroppedScrollLine(pPrevLine, nY, 3, 0, nHeight);
+          if (gTextState.nTextDisplayMode || gTextState.bTextScrollBoxVisible) {
+            D2Win::Src::D2WinFont::DrawVerticalCroppedText(pPrevLine->wszLine,
+                gnTextBoxExclusionX + 0x10, gnScrollingTextBoxTopY + nY, 3, 0, nHeight);
+          }
         }
       }
 
@@ -2538,7 +2553,10 @@ static BOOL sDrawScrollingTextBox(D2TextBoxStrc * pTextBox) {
           if (nCropStart < nFontHeight) {
             const int nCropFirst = nCropStart;
             nCropStart = nFontHeight - nCropStart;
-            TEXT_DrawCroppedScrollLine(pNextLine, nY + 0x13, 0, nCropFirst, nCropStart);
+            if (gTextState.nTextDisplayMode || gTextState.bTextScrollBoxVisible) {
+              D2Win::Src::D2WinFont::DrawVerticalCroppedText(pNextLine->wszLine,
+                  gnTextBoxExclusionX + 0x10, gnScrollingTextBoxTopY + (nY + 0x13), 0, nCropFirst, nCropStart);
+            }
           }
         }
       }
@@ -2954,24 +2972,21 @@ static bool __stdcall sFindNonOverlappingRect(int32_t nRectCount, RECT * pRect) 
     return true;
 }
 
-// Whether text in nLanguage reads in the game's language: the same one, or 7 and 0xc either way.
-// sConvertCharToWideWithLanguage makes the same test inline; 1.14d also keeps this unreferenced
-// out-of-line copy (keep_ below).
+// Text in languages 7 and 12 can use either of the two language settings.
 static inline bool IsLanguageCompatible(uint32_t nLanguage) {
     const uint32_t nCurLanguage = D2Lang::StrTable::strtable::GetLanguageCode();
-    // codegen-chosen: the mismatch branch holds every test and the shared true return comes last
     if (nCurLanguage != nLanguage) {
-      if (nCurLanguage == 7) {
-        if (nLanguage == 0xc) {
-          return true;
-        }
-      } else if (nCurLanguage == 0xc) {
-        if (nLanguage == 7) {
-          return true;
-        }
+      if (nCurLanguage == 7 && nLanguage == 0xc) {
+        return true;
       }
+
+      if (nCurLanguage == 0xc && nLanguage == 7) {
+        return true;
+      }
+
       return false;
     }
+
     return true;
 }
 
@@ -2987,23 +3002,14 @@ static bool sConvertCharToWideWithLanguage(uint32_t nLanguage, uint16_t * pwszDe
 #else
     MultiByteToWideChar(0, 1, szText, 0x100, (LPWSTR)pwszDest, 0x100);
 #endif
-    const uint32_t nCurLanguage = D2Lang::StrTable::strtable::GetLanguageCode();
-    if (nCurLanguage == nLanguage) {
-      return true;
-    }
-    if (nCurLanguage == 7) {
-      if (nLanguage == 0xc) {
-        return true;
+    if (!IsLanguageCompatible(nLanguage)) {
+      for (; *pwszDest; ++pwszDest) {
+        if (!((UnicodeChar*)pwszDest)->isASCII()) {
+          return false;
+        }
       }
-    } else if (nCurLanguage == 0xc && nLanguage == 7) {
-      return true;
     }
 
-    for (; *pwszDest; ++pwszDest) {
-      if (!((UnicodeChar*)pwszDest)->isASCII()) {
-        return false;
-      }
-    }
     return true;
 }
 
@@ -3022,7 +3028,7 @@ void __stdcall FreeStaticTextBox() {
 void __stdcall DrawAllMessageLog() {
     ScreenMessage_t* pMessage;
     for (pMessage = gTextState.tAllMessagesMaybe.pHead; pMessage; pMessage = pMessage->pNext) {
-      vc8_thiscall(gTextState.pTextMessageLogHead->pVtable->AddItem)(gTextState.pTextMessageLogHead, pMessage->apwszLines[0], pMessage->apwszLines[1], pMessage->apwszLines[2], pMessage->apwszLines[3], pMessage->apwszLines[4], pMessage->apwszLines[5], 0, pMessage->color, 0, 0xd);
+      gTextState.pTextMessageLogHead->AddItem(pMessage->apwszLines[0], pMessage->apwszLines[1], pMessage->apwszLines[2], pMessage->apwszLines[3], pMessage->apwszLines[4], pMessage->apwszLines[5], 0, pMessage->color, 0, 0xd);
     }
 }
 
@@ -3104,7 +3110,7 @@ void __fastcall PrintGameString(uint16_t * wMessage, uint8_t nColor) {
 
     Sound::SoundPlaySound(SOUND_CURSOR_SWITCH, nullptr, 0, 0, 0);
     if (ui::GetUIFlag(UI_MSGLOG) && gTextState.pTextMessageLogHead) {
-      vc8_thiscall(gTextState.pTextMessageLogHead->pVtable->Clear)(gTextState.pTextMessageLogHead);
+      gTextState.pTextMessageLogHead->Clear();
       DrawAllMessageLog();
     }
 
@@ -3192,7 +3198,7 @@ void __fastcall PrintPartyMessage(uint16_t * wszText, uint8_t byColor) {
 
     bIsLineBreak = ui::GetUIFlag(UI_MSGLOG);
     if (bIsLineBreak && gTextState.pTextMessageLogHead) {
-      vc8_thiscall(gTextState.pTextMessageLogHead->pVtable->Clear)(gTextState.pTextMessageLogHead);
+      gTextState.pTextMessageLogHead->Clear();
       DrawAllMessageLog();
     }
 
@@ -6128,7 +6134,7 @@ void __stdcall OpenMessageLogDialog() {
       Dialog::SetHighlightStyle(gTextState.pDialogHandle, 1);
       Dialog::AddStringData(gTextState.pDialogHandle, D2Lang::StrTable::strtable::GetLocaleString(0xfc3), 0x15, 0, 4, 1, 0, 0);
       Dialog::AddStringData(gTextState.pDialogHandle, D2Lang::StrTable::strtable::GetLocaleString(0x1030), Inv::ScreenSizeY - 0xa5, 0, 0, 1, CloseMessageLogDialog, 1);
-      gTextState.pTextMessageLogHead = (::ListBoxWrapper*)new ListBoxWrapperClass(5, 0x41, ui::ScreenSizeX - 0x14, Inv::ScreenSizeY - 200, 2, 0, 0xd, nullptr, true);
+      gTextState.pTextMessageLogHead = new ListBoxWrapper(5, 0x41, ui::ScreenSizeX - 0x14, Inv::ScreenSizeY - 200, 2, 0, 0xd, nullptr, true);
       if (gTextState.pTextMessageLogHead) {
         Dialog::AllocDialogSub(gTextState.pDialogHandle, gTextState.pTextMessageLogHead, 0x19, 0x1e);
         DrawAllMessageLog();
@@ -6146,7 +6152,7 @@ void __stdcall FreeMessageLogDialog() {
       return;
     }
 
-    vc8_thiscall(gTextState.pTextMessageLogHead->pVtable->ScalarDeletingDestructor)(gTextState.pTextMessageLogHead, 1);
+    delete gTextState.pTextMessageLogHead;
     gTextState.pTextMessageLogHead = 0;
 }
 
@@ -6158,7 +6164,7 @@ void __stdcall ClearChatMessages() {
     }
 }
 
-using ::D2Common::Units::GetClassIdInline;
+using ::D2Common::Units::GetClassId;
 // 1.14d mac: 000f391e
 void __fastcall SetUnitOverheadFromSoundTable(D2UnitStrc * pUnitAnim, uint32_t nSoundId) {
     // Static local variables (originally global data)
@@ -6191,7 +6197,7 @@ void __fastcall SetUnitOverheadFromSoundTable(D2UnitStrc * pUnitAnim, uint32_t n
     }
     if (UnitGetType(pUnitAnim) == UNIT_PLAYER) {
       uint32_t dwScratch;
-      D2SoundStringKeyStrc* pKeys = gnTextAnimState[GetClassIdInline(pUnitAnim)];
+      D2SoundStringKeyStrc* pKeys = gnTextAnimState[GetClassId(pUnitAnim)];
       for (nTableIdx = 0; nTableIdx < 0x4a; nTableIdx++) {
         if (pKeys[nTableIdx].nSoundId == nSoundId) {
           sprintf(szSoundText, "%c%c%d", -1, -1, (uint32_t)pKeys[nTableIdx].nStringKey);
@@ -6227,25 +6233,6 @@ void __stdcall CloseMessageUI() {
     ui::SetUIFlag(UI_MSGLOG, UI_SET, 0);
 }
 
-// codegen-chosen: one UTF-16 unit stored through a constructor, which makes the reader loop unroll as the original's does
-struct TextLineCharStrc {
-    uint16_t wChar;
-    D2_FORCEINLINE TextLineCharStrc(uint16_t wValue) : wChar(wValue) {}
-};
-
-// codegen-chosen: the line reader is a forced-inline helper the original expands at both call sites
-static D2_FORCEINLINE const uint16_t * TEXT_ReadTextLine(TextLineCharStrc * pLine, const uint16_t * pwszInput) {
-    int iLineLen = 0;
-    memset(pLine, 0, 100 * sizeof(TextLineCharStrc));
-    for (; iLineLen < 100 && *pwszInput != L'\n'; iLineLen++) {
-      pLine[iLineLen] = *pwszInput++;
-    }
-    if (iLineLen < 100 && *pwszInput == L'\n') {
-      pwszInput++;
-    }
-    return pwszInput;
-}
-
 // 1.14d mac: 000f3a86
 D2TextLineStrc * __stdcall ParseMultilineString(uint16_t * wszText, int * pnLineCount, uint16_t * pnScrollRate) {
     uint16_t wszLineBuf[100];
@@ -6256,7 +6243,7 @@ D2TextLineStrc * __stdcall ParseMultilineString(uint16_t * wszText, int * pnLine
     D2TextLineStrc* pHead = 0;
     BOOL bIsFirstLine = TRUE;
     while (*pwszInput) {
-      pwszInput = TEXT_ReadTextLine((TextLineCharStrc*)wszLineBuf, pwszInput);
+      ui::sReadLineFromShortArray(wszLineBuf, _countof(wszLineBuf), &pwszInput);
       D2TextLineStrc* pNewNode = D2_NEW_AT(D2TextLineStrc, ".\\UI\\text.cpp", 0x5b8);
       if (bIsFirstLine == TRUE) {
         const int32_t nLineWStrLen = D2Lang::Unicode::UNISYS::strlen(wszLineBuf);
@@ -6278,7 +6265,7 @@ D2TextLineStrc * __stdcall ParseMultilineString(uint16_t * wszText, int * pnLine
         }
 
         bIsFirstLine = FALSE;
-        pwszInput = TEXT_ReadTextLine((TextLineCharStrc*)wszLineBuf, pwszInput);
+        ui::sReadLineFromShortArray(wszLineBuf, _countof(wszLineBuf), &pwszInput);
       }
 
       const int32_t nLineWStrLen = D2Lang::Unicode::UNISYS::strlen(wszLineBuf);
@@ -6349,7 +6336,7 @@ void __stdcall FreeEverything() {
       gTextState.pDialogHandle = 0;
     }
     if (gTextState.pTextMessageLogHead) {
-      vc8_thiscall(gTextState.pTextMessageLogHead->pVtable->ScalarDeletingDestructor)(gTextState.pTextMessageLogHead, 1);
+      delete gTextState.pTextMessageLogHead;
       gTextState.pTextMessageLogHead = 0;
     }
 
@@ -6897,7 +6884,7 @@ void __fastcall ShowStaticTextPopup(uint16_t wStringId) {
     gTextState.aTextStaticPopupRect[0] = 0x140 - (uint32_t)(gpStaticTextPopup->nWidth >> 1);
 }
 
-using ::D2Common::Units::GetClassIdInline;
+using ::D2Common::Units::GetClassId;
 void __fastcall HandleOverheadTextPacket(D2SCmdPresetTalkStrc * pPacket) {
     D2UnitStrc* pUnit;
     char szMsgBuffer[20];
@@ -6933,7 +6920,7 @@ void __fastcall HandleOverheadTextPacket(D2SCmdPresetTalkStrc * pPacket) {
       gTextState.nOverHeadUnitClassId = 0;
       gTextState.nOverHeadUnitGUID = pPacket->nUnitGUID;
       if (pUnit) {
-        gTextState.nOverHeadUnitClassId = GetClassIdInline(pUnit);
+        gTextState.nOverHeadUnitClassId = GetClassId(pUnit);
       }
 
       ShowScrollingText(pPacket->aMessages[0].nMessage, 0, 1);
@@ -7047,9 +7034,5 @@ void __stdcall InputTextKeyFilter(D2UIMouseMsgStrc * pMsg) {
 void StaticInitGnTextBoxExclusionX() {
     gnTextBoxExclusionX = (ui::ScreenSizeX - 0x145) / 2;
 }
-
-static void * keep_0049d3b0 = (0 ? (ResetScrollRate(*(D2TextBoxStrc * *)0), (void *)0) : (void *)0);
-static void * keep_0049d590 = (0 ? (Unknown1(*(int *)0), (void *)0) : (void *)0);
-static void * keep_0049e250 = (0 ? (IsLanguageCompatible(*(uint32_t *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Client::UI::Text

@@ -366,9 +366,9 @@ BOOL __fastcall PlayerCheckCompletionSendState(::SGAMEDATA * pGame, D2UnitStrc *
     return 0;
 }
 
-// [A4Q3 Terror's End — expansion] Warp player into the Pandemonium Fortress (LEVEL_ThePandemoniumFortress) and send 0x5D quest-state packet (quest 0x17, state 1). Standalone variant of the JustCompleted branch in PlayerEnterGame.
+// [A4Q3 Terror's End — expansion] Warp player into the Pandemonium Fortress (LEVEL_ThePandemoniumFortress) and send 0x5D quest-state packet (quest 0x17, state 1). PlayerEnterGame expands it in its JustCompleted branch.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a4q2.cpp
-static void __fastcall InitPandemoniumAndSendState(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+static inline void __fastcall InitPandemoniumAndSendState(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     GAME::Level::InitLevel(pGame, pUnit, LEVEL_ThePandemoniumFortress, 0);
     D2ClientStrc* pClient = UNIT::SUnit::UnitGetClient(pUnit, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a4q2.cpp", 0x1b8);
     D2SCmdQuestAlertStrc aQuestStatePacket;
@@ -395,14 +395,7 @@ BOOL __fastcall PlayerEnterGame(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * 
     pQuestData->pQuestSpecificData.pA4Q2->pPlayerUnit = pUnit;
     BOOL bJustCompleted = D2Common::QuestRecord::GetQuestState(GetQuestBitBuffer(pGame, pUnit), QUEST_TerrorsEnd, QUESTSTATE_JustCompleted);
     if (bJustCompleted) {
-      GAME::Level::InitLevel(pGame, pUnit, LEVEL_ThePandemoniumFortress, 0);
-      pClient = UNIT::SUnit::UnitGetClient(pUnit, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a4q2.cpp", 0x1b8);
-      D2SCmdQuestAlertStrc sPacket5D;
-      memset(&sPacket5D, 0, sizeof(sPacket5D));
-      sPacket5D.nPacketId = ']';
-      sPacket5D.nQuestId = '\x17';
-      sPacket5D.nAlertFlags = '\x01';
-      GAME::SCmd::SendQuestState(pClient, &sPacket5D);
+      InitPandemoniumAndSendState(pGame, pUnit);
     } else {
       sPacket50.nPacketId = 'P';
       sPacket50.nMessageType = 0x17;
@@ -827,7 +820,7 @@ static void __stdcall ActivateAllSealsKillChaos(D2QuestDataA4Q2Strc * pQuestSpec
     }
 }
 
-using ::D2Common::Units::GetClassIdInline;
+using ::D2Common::Units::GetClassId;
 // [A4Q3 Terror's End] Monster-kill handler (callback slot 0x08). If the killed unit is Diablo (0xf3): notify (classic), record Diablo's room, mark quest completed in the A4Q2 struct, set state 0xd (JustCompleted) & broadcast, then iterate players to credit/propagate completion and send state (PlayerCheckNearDiablo / PropagateCompletionToParty / SetCannotComplete / CheckCompletionSendState), and arm the QuitGameAfterDia timer. If a non-Diablo seal-boss dies: count it; once 3 bosses + all 5 seals are down, trigger ActivateAllSealsKillChaos and arm the spawn-Diablo timer.
 // 1.14d mac: 002366c8
 void __fastcall KillHandlerCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
@@ -837,7 +830,7 @@ void __fastcall KillHandlerCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
     int iNotify;
     bool bKillerNotCompleted;
     D2QuestDataA4Q2Strc* pQuestSpecificData = pQuestData->pQuestSpecificData.pA4Q2;
-    if (GetClassIdInline(pQuestArgs->pTarget) != 0xf3) {
+    if (GetClassId(pQuestArgs->pTarget) != 0xf3) {
       int iSealIdx;
       pQuestSpecificData->nSealBossKillCount++;
       if (pQuestSpecificData->nSealBossKillCount == 3) {
@@ -1200,6 +1193,5 @@ BOOL __fastcall OperateFuncPandemoniumFortressGate(D2ObjectOperateFnArg * pOpera
     return 0;
 }
 
-static void * keep_005b4a30 = (0 ? (InitPandemoniumAndSendState(*(::SGAMEDATA * *)0, *(D2UnitStrc * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Game::Quests::QUESTS::A4Q2

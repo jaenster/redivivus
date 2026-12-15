@@ -67,8 +67,7 @@ namespace D2CMP { namespace SRC { namespace GfxHash {
 // Function declarations
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2CMP)
-// Unlinks hash entry pEntry from its bucket (pHashTable->apBuckets[pEntry->nHashKey] -> pEntry->pNext), frees the cache block's
-// async frame buffer (+0x20 -> tDecode) and the entry itself. The entry node struct (+0 hash, +0x20 cache block, +0x28/+0x2c links) is untyped.
+// Unlink the bucket head if needed. Release decoded frames and the pending async request before freeing the entry.
 // @sourcefile .\SRC\GfxHash.cpp
 void __fastcall UnlinkCacheEntry(struct D2GfxHashTableStrc * pHashTable, int, struct D2PoolManagerStrc * pMemory, struct D2GfxHashEntryStrc * pEntry);
 void __fastcall InitHashTable(struct D2GfxHashTableStrc * pHashTable);

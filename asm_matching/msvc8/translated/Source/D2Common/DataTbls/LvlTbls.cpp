@@ -5,16 +5,13 @@
 #include "Source/D2Common/DataTbls/DataTbls.h"
 #include "Source/D2Common/Drlg/D2DrlgFileStrc.h"
 #include "Source/D2Common/Drlg/Drlg.h"
-#include "Source/D2Common/Drlg/DrlgRoom.h"
 #include "Source/D2Common/Drlg/Preset.h"
 #include "Source/D2Common/Seed.h"
-#include "Source/D2Common/Skills/Skills.h"
 #include "Source/D2Lang/D2Lang.h"
 #include "Source/Fog/Fog.h"
 #include "Source/D2Common/D2Common.globals.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Common/DataTbls/LvlTbls.data.h"
-#include "Source/D2Headers/D2Arch.h"
 #include "Source/D2Common/Seed.inline.h"
 
 // lvlsub.bin records are the 32-bit 0x15c-byte layout; pDrlgFile and the grids are runtime-only.
@@ -23,8 +20,6 @@ static_assert(sizeof(D2LvlSubTxt) == 0x15c, "D2LvlSubTxt: lvlsub.bin is loaded i
 #elif D2_ARCH_X64 || D2_ARCH_ARM64
 static_assert(offsetof(D2LvlSubTxt, pDrlgFile) == 0x50, "D2LvlSubTxt: the data fields before pDrlgFile keep their on-disk offsets");
 #endif
-
-#define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
 #ifndef D2_ALLOC_POOL_AT
 #define D2_ALLOC_POOL_AT(pPool, size, szFile, nLine) Fog::Memory::AllocServerMemory((pPool), (size), (szFile), (nLine), 0)
@@ -1690,14 +1685,6 @@ static int32_t sGetAutomapTileId(char * szTileName) {
     return 0;
 }
 
-// codegen-chosen: six unused declarations set VC8's symbol phase for AllocTxtAutomap's spill slots
-extern int gnLvlTblsSymbolPhase0;
-extern int gnLvlTblsSymbolPhase1;
-extern int gnLvlTblsSymbolPhase2;
-extern int gnLvlTblsSymbolPhase3;
-extern int gnLvlTblsSymbolPhase4;
-extern int gnLvlTblsSymbolPhase5;
-
 // Loads and compiles automap.txt into the runtime AutoMap level tables. Initializes the data-table seed, declares the column schema (LevelName, TileName, Style, Start/EndSequence, Cel1-4), and compiles it via CompileTxt. Allocates a 32-byte-per-row AutoMapLvlTbls array, then per row resolves the automap level id and tile id, copies style/sequence and cel fields, and counts the valid (non -1) cels (halts if a row has zero cels). Then resets the gpaAutoMapRelated index table to -1 and builds, per level type, the start index + count of contiguous same-type rows. Side effects: allocates server memory, fills global automap tables; unrecoverable-halt on bad rows. Server-side D2Common DataTbls (LvlTbls).
 // @sourcefile .\DATATBLS\LvlTbls.cpp
 // 1.14d mac: 0014617b
@@ -1705,7 +1692,6 @@ void __fastcall AllocTxtAutomap(D2PoolManagerStrc * pMemory) {
     // Static local variables (originally global data)
     static int nTxtAutoMapSize; D2_STATIC_GUARD_BSS(nTxtAutoMapSize, "D2Common::DATATBLS::LvlTbls::AllocTxtAutomap::nTxtAutoMapSize");
 
-    D2AutoMapLvlTbls* pAutoMapLvlTbls_lcl = nullptr;
     int nTxtAutomapSize;
     Seed::InitDefault(psDataTableSeed);
     Seed::InitSeedParam666(psDataTableSeed, 0);
@@ -1721,12 +1707,12 @@ void __fastcall AllocTxtAutomap(D2PoolManagerStrc * pMemory) {
       {"Cel4", FIELDTYPE_INT, 0, 0x28, 0},
       {"end", FIELDTYPE_END, 0, 0, 0}
     };
-    D2AutomapTxt* pTxtAutomap = (D2AutomapTxt*)DataTbls::CompileTxt(pMemory, "automap", automap, &nTxtAutomapSize, 0x2c);
-    pAutoMapLvlTbls_lcl = (D2AutoMapLvlTbls*)D2_ALLOC_POOL_AT(nullptr, nTxtAutomapSize * sizeof(D2AutoMapLvlTbls), ".\\DATATBLS\\LvlTbls.cpp", 0x4f7);
-    memset(pAutoMapLvlTbls_lcl, 0, nTxtAutomapSize * sizeof(D2AutoMapLvlTbls));
+    D2AutomapTxt* pTxtAutomap = (D2AutomapTxt*)DataTbls::CompileTxt(pMemory, "automap", automap, &nTxtAutomapSize, sizeof(D2AutomapTxt));
+    D2AutoMapLvlTbls* pAutomapRows = (D2AutoMapLvlTbls*)D2_ALLOC_POOL_AT(nullptr, nTxtAutomapSize * sizeof(D2AutoMapLvlTbls), ".\\DATATBLS\\LvlTbls.cpp", 0x4f7);
+    memset(pAutomapRows, 0, nTxtAutomapSize * sizeof(D2AutoMapLvlTbls));
     for (int nTxtRow = 0; nTxtRow < nTxtAutomapSize; nTxtRow++) {
       D2AutomapTxt* pTxtRow = &pTxtAutomap[nTxtRow];
-      D2AutoMapLvlTbls* pLvlRow = &pAutoMapLvlTbls_lcl[nTxtRow];
+      D2AutoMapLvlTbls* pLvlRow = &pAutomapRows[nTxtRow];
       pLvlRow->nLevelType = sGetAutomapLevelId(pTxtRow->LevelName);
       pLvlRow->nOrientation = sGetAutomapTileId(pTxtRow->TileName);
       pLvlRow->nStyle = pTxtRow->Style;
@@ -1752,7 +1738,7 @@ void __fastcall AllocTxtAutomap(D2PoolManagerStrc * pMemory) {
     }
 
     DataTbls::UnloadBin(pTxtAutomap);
-    pAutoMapLvlTbls = pAutoMapLvlTbls_lcl;
+    pAutoMapLvlTbls = pAutomapRows;
     nTxtAutoMapSize = nTxtAutomapSize;
     for (int nType = 0; nType < (int)_countof(gpaAutoMapRelated); nType++) {
       gpaAutoMapRelated[nType].nIndex = -1;
@@ -1761,9 +1747,9 @@ void __fastcall AllocTxtAutomap(D2PoolManagerStrc * pMemory) {
 
     int nAutoMapRow = 0;
     while (nAutoMapRow < nTxtAutomapSize) {
-      int nLevelType = pAutoMapLvlTbls_lcl[nAutoMapRow].nLevelType;
+      int nLevelType = pAutomapRows[nAutoMapRow].nLevelType;
       gpaAutoMapRelated[nLevelType].nIndex = nAutoMapRow;
-      while (nAutoMapRow + 1 < nTxtAutomapSize && nLevelType == pAutoMapLvlTbls_lcl[nAutoMapRow + 1].nLevelType) {
+      while (nAutoMapRow + 1 < nTxtAutomapSize && nLevelType == pAutomapRows[nAutoMapRow + 1].nLevelType) {
         nAutoMapRow++;
       }
 

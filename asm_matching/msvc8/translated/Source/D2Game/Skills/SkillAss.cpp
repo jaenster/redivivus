@@ -68,13 +68,13 @@ D2MonEquipTxt * __fastcall GetVelocityAndSpreadForMissile(int32_t nMonStatsId) {
     return D2Common::ITEMS::Items::sgptDataTable->pTxtMonEquip + nMonEquipId;
 }
 
-using ::D2Common::Units::GetTypeInline;
+using ::D2Common::Units::GetType;
 
 // 1.14d mac: 00248596
 BOOL __fastcall SrvStFuncPsychicHammer(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2UnitStrc* pTarget = UNIT::SUnit::GetTargetEx(pGame, pUnit);
     if (pTarget && !D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(D2Common::Units::UnitGetRoom(pUnit)) && !D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(D2Common::Units::UnitGetRoom(pTarget))) {
-      return GetTypeInline(pTarget) <= UNIT_MONSTER;
+      return GetType(pTarget) <= UNIT_MONSTER;
     }
 
     return 0;
@@ -734,7 +734,7 @@ static void __fastcall SpawnMissileRing(uint32_t dwUnused, int32_t pUnit, ::SGAM
 }
 
 // GetXPosFromDynamicPathUnit as BuildSpiralMissilePath expands it: the three arms meet in one
-// result that is stored once, where the D2Common twin GetXPosFromDynamicPathUnitInline stores each arm.
+// result that is stored once, where the D2Common twin GetXPosFromDynamicPathUnit stores each arm.
 static inline int32_t GetXPosFromDynamicPathUnitOneExit(D2UnitStrc * pUnit) {
     int32_t nXPos;
     eD2UnitType eUnitType = pUnit->eUnitType;
@@ -1338,7 +1338,7 @@ BOOL __fastcall CastScatterMissiles(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2U
     for (int i = 0; i < nMissileCount; i++) {
       sSkillArg.nUnitX = D2Common::Seed::RandomRandomNumberSelector(&pUnit->sSeed, nSpread * 2) + (nTargetX - nSpread);
       sSkillArg.nUnitY = D2Common::Seed::RandomRandomNumberSelector(&pUnit->sSeed, nSpread * 2) + (nTargetY - nSpread);
-      if (D2Common::PATH::DynamicPath::GetDistanceSquaredXY(D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit), D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit), sSkillArg.nUnitX, sSkillArg.nUnitY) >= 4) {
+      if (D2Common::PATH::DynamicPath::GetDistanceSquaredXY(D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit), sSkillArg.nUnitX, sSkillArg.nUnitY) >= 4) {
         MISSILES::Missiles::CreatingMissile(pGame, &sSkillArg);
       }
     }
@@ -1384,11 +1384,11 @@ D2UnitStrc * __fastcall CreateSummon(::SGAMEDATA * pGame, D2UnitStrc * pUnit, ui
 
     const uint32_t nPetMax = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->petmax, eSkill, nSkillLvl);
     if (!nX || !nSpawnY) {
-      nX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
-      nSpawnY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
+      nX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+      nSpawnY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
     }
 
-    while (D2Common::Units::GetTypeInline(pUnit) == UNIT_MONSTER) {
+    while (D2Common::Units::GetType(pUnit) == UNIT_MONSTER) {
       pUnit = Ai::AiGeneral::GetOwnerUnit(pUnit);
       if (!pUnit) {
         return nullptr;
@@ -1834,7 +1834,7 @@ BOOL __fastcall SrvStFuncBladeFury(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2S
 
       int32_t nExpireFrame = pGame->dwGameFrame + 21;
       int32_t nUnitGUID = D2Common::Units::GetGUIDInline(pUnit);
-      eD2UnitType eUnitType = D2Common::Units::GetTypeInline(pUnit);
+      eD2UnitType eUnitType = D2Common::Units::GetType(pUnit);
       pStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, nExpireFrame, eUnitType, nUnitGUID);
       if (!pStatList) {
         return 0;
@@ -2035,16 +2035,6 @@ BOOL __fastcall SrvDoFuncSummonShadowClone(::SGAMEDATA * pGame, D2UnitStrc * pUn
 
 using ::D2Common::Skills::TXT_Skills_GetLineInline;
 
-
-static inline int GetSkillParam4Inline(eD2Skills eSkill) {
-    D2SkillsTxt* pSkillsTxt = TXT_Skills_GetLineInline(eSkill);
-    if (pSkillsTxt) {
-      return pSkillsTxt->Param[3];
-    }
-
-    return 0;
-}
-
 // 1.14d mac: 0024cc82
 BOOL __fastcall SrvStFuncDragonTail(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillsTxt* pSkillsTxt = TXT_Skills_GetLineInline(eSkill);
@@ -2052,7 +2042,7 @@ BOOL __fastcall SrvStFuncDragonTail(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2
       return 0;
     }
 
-    SkillsServer::ApplyAttackRateBuff(pUnit, GetSkillParam4Inline(eSkill));
+    SkillsServer::ApplyAttackRateBuff(pUnit, D2Common::Skills::GetSkilParam3(eSkill));
     D2UnitStrc* pTarget = UNIT::SUnit::GetTargetEx(pGame, pUnit);
     if (!pTarget) {
       return 0;

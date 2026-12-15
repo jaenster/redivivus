@@ -168,6 +168,4 @@ void __fastcall AllocOutdoorRoomData(D2RoomExStrc * pRoomEx) {
     pRoomEx->pRoomExData.pRoomExDataOutdoorRoom = pRoomExDataOutRoom;
 }
 
-static void * keep_0067d5d0 = (0 ? (FreeOutdoorGridsAndVertices(*(D2PoolManagerStrc * *)0, *(D2DrlgOutdoorRoomStrc * *)0), (void *)0) : (void *)0);
-
 }}} // namespace D2Common::Drlg::OutRoom

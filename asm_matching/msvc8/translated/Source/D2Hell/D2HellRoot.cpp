@@ -70,12 +70,20 @@ StormLinkedListStrc gFaultHandlerList = {
 static CRITICAL_SECTION gcsErrorHandlerList = {0}; D2_STATIC_GUARD(gcsErrorHandlerList, "gcsErrorHandlerList");
 static uint32_t gbFaultHandlerListInitialized = 0; D2_STATIC_GUARD(gbFaultHandlerListInitialized, "gbFaultHandlerListInitialized");
 static pfnFaultError g_pfnFaultErrorCallback = (pfnFaultError)0; D2_STATIC_GUARD(g_pfnFaultErrorCallback, "g_pfnFaultErrorCallback");
+// The two message texts of the fault handlers below. No code reads the table.
+char * gaszFaultMessages_006dec58[2] = {
+    (char*)"An assertion has failed.\n\nFile:\t\t%s\nLine:\t\t%d\nExpression:\t%s\n\nAbort to exit, Retry to break, Ignore to continue",
+    (char*)"D2Hell Fault.cpp error."
+}; D2_GLOBAL_GUARD(gaszFaultMessages_006dec58, "gaszFaultMessages_006dec58");
 
 // Game.exe's global operator new is 00405410 (Source/Game/Main.cpp). Under VC8 it is the real
 // replacement and `D2HELL_NEW WCHAR[n]` is the original's plain `new WCHAR[n]`, which calls it
 // directly. Other compilers keep their own global operator new, so there the array new goes
 // through a tagged placement form to Game::Main::OperatorNewShim, the same function by name;
 // VC8 emits the checked count multiply (mul/seto/or) for both.
+// The blocks go back through the global operator delete, Game.exe's 004053f0 (STORM.H's), which
+// D2Hell calls out of line. Under VC8 `D2HELL_DELETE(p)` is that plain call; elsewhere the C
+// runtime's operator delete must not free Storm's blocks, so it is Storm's OperatorDeleteShim.
 namespace {
 enum D2HellNewArray { D2HELL_NEW_ARRAY };
 }
@@ -84,8 +92,10 @@ inline void * operator new[](size_t nSize, D2HellNewArray) {
 }
 #if defined(_MSC_VER) && _MSC_VER < 1800
 #define D2HELL_NEW new
+#define D2HELL_DELETE ::operator delete
 #else
 #define D2HELL_NEW new (D2HELL_NEW_ARRAY)
+#define D2HELL_DELETE Storm::Source::SMem::OperatorDeleteShim
 #endif
 
 namespace D2Hell {
@@ -212,7 +222,7 @@ DWORD __fastcall D2FileSeekFile(D2PoolManagerStrc * pMemory, D2MPQFileStrc * pFi
     exit(-1);
 }
 
-// Reads nBytesToRead from an open MPQ file into pBuffer and halts if the handle is null or the read is short. ESI is callee-saved scratch (00516f98 PUSH ESI, 00516f99 MOV ESI,EDX), not an argument. Each halt pushes its __LINE__ (0x87 at 00516fa5, 0x8f at 00516fef, 0x92 at 00517000) and enters the shared tail D2FileReadFileHaltTail at 00516faa.
+// Reads nBytesToRead from an open MPQ file into pBuffer and halts if the handle is null or the read is short. ESI is callee-saved scratch (00516f98 PUSH ESI, 00516f99 MOV ESI,EDX), not an argument. Each halt pushes its __LINE__ (0x87 at 00516fa5, 0x8f at 00516fef, 0x92 at 00517000) and enters the shared halt tail at 00516faa.
 // 1.14d mac: 002b678f
 void __fastcall D2FileReadFile(D2PoolManagerStrc * pMemory, D2MPQFileStrc * pFile, void * pBuffer, uint32_t nBytesToRead) {
     uint32_t nBytesRead;
@@ -232,11 +242,6 @@ void __fastcall D2FileReadFile(D2PoolManagerStrc * pMemory, D2MPQFileStrc * pFil
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x92);
       exit(-1);
     }
-}
-
-void __stdcall D2FileReadFileHaltTail(int nLine) {
-    Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), nLine);
-    exit(-1);
 }
 
 uint32_t __fastcall D2FileOpenAndReadFile(D2PoolManagerStrc * pMemory, char * szText, void * pBuffer, uint32_t nBufSize) {
@@ -278,8 +283,9 @@ void * __fastcall D2FileAllocAndLoadD2File(D2PoolManagerStrc * pMemory, char * s
 }
 
 #if defined(_WIN32) || !D2_MAC_CARBON
-static int __stdcall sFindMPQOnCd(char * pszMpqName, uint32_t nPriority, D2ArchiveStrc * * ppArchive, LPSTR szText) {
-    // First the directory the game was started from.
+// The directory the game was started from. sFindMPQOnCd expands it inline, and the 1.14d image
+// keeps the copy at 005170e7 that no code calls. That copy takes szText in EAX.
+static inline void sGetModuleDirectory(LPSTR szText) {
     GetModuleFileNameA(nullptr, szText, MAX_PATH);
     szText[MAX_PATH - 1] = '\0';
     char* pszLastSlash = szText;
@@ -288,6 +294,11 @@ static int __stdcall sFindMPQOnCd(char * pszMpqName, uint32_t nPriority, D2Archi
     }
 
     *pszLastSlash = '\0';
+}
+
+static int __stdcall sFindMPQOnCd(char * pszMpqName, uint32_t nPriority, D2ArchiveStrc * * ppArchive, LPSTR szText) {
+    // First the directory the game was started from.
+    sGetModuleDirectory(szText);
     Storm::Source::SSTR::SStrPack(szText, "\\", 0x7fffffff);
     Storm::Source::SSTR::SStrPack(szText, pszMpqName, 0x7fffffff);
     if (Storm::Source::SFile::SFileOpenArchive(szText, nPriority, 2, ppArchive)) {
@@ -416,16 +427,15 @@ pfnFaultError __fastcall RegisterExitFunc(pfnFaultError pfnNewCallback) {
 
 #if defined(_WIN32) || !D2_MAC_CARBON
 void __stdcall FaultTerminateCurrentProcess() {
-    UINT uExitCode = -1;
-    HANDLE hProcess = GetCurrentProcess();
-    /* HANDLE hProcess for TerminateProcess */ TerminateProcess(hProcess, uExitCode);
+    TerminateProcess(GetCurrentProcess(), -1);
 }
 #endif
 
 #if defined(_WIN32) || !D2_MAC_CARBON
-void __fastcall FaultShowErrorAndTerminate(LPCSTR szText) {
-    /* UINT uType for MessageBoxA */ /* LPCSTR lpCaption for MessageBoxA */ /* LPCSTR lpText for MessageBoxA */ /* HWND hWnd for MessageBoxA */ MessageBoxA((HWND)0x0, szText, "Diablo 2.EXE", 0x2010);
+int __fastcall FaultShowErrorAndTerminate(LPCSTR szText) {
+    /* UINT uType for MessageBoxA */ /* LPCSTR lpCaption for MessageBoxA */ /* LPCSTR lpText for MessageBoxA */ /* HWND hWnd for MessageBoxA */ MessageBoxA((HWND)0x0, szText, lpCaption_006cc848, 0x2010);
     FaultTerminateCurrentProcess();
+    return 0;
 }
 #endif
 
@@ -437,17 +447,20 @@ int __fastcall FaultShowErrorMessageBox(LPCSTR szText) {
 #endif
 
 #if defined(_WIN32) || !D2_MAC_CARBON
-void __fastcall FaultFormatAndShowError(LPCSTR szFile, int nLine, LPCSTR szExpression) {
+int __fastcall FaultFormatAndShowError(LPCSTR szFile, int nLine, LPCSTR szExpression) {
     char szBuffer[512];
     if (g_pfnFaultErrorCallback) {
       (*g_pfnFaultErrorCallback)(szFile, nLine, szExpression);
     }
 
     /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szBuffer, "An assertion has failed.\n\nFile:\t\t%s\nLine:\t\t%d\nExpression:\t%s\n\nAbort to exit, Retry to break, Ignore to continue", szFile, nLine, szExpression);
-    int nMsgBoxResult = MessageBoxA((HWND)0x0, szBuffer, "Diablo 2.EXE", 0x52212);
+    int nMsgBoxResult = MessageBoxA((HWND)0x0, szBuffer, lpCaption_006cc848, 0x52212);
     if (nMsgBoxResult == 3) {
       FaultTerminateCurrentProcess();
+      return 1;
     }
+
+    return nMsgBoxResult == 4;
 }
 #endif
 
@@ -597,7 +610,7 @@ void * __fastcall LinkedListAllocAndInsertNode(StormLinkedListStrc * pList, int,
 FILE * __fastcall LinkedListDetachNode(FILE * pFile, int, uint8_t bFree) {
     TSLinkTMessageSourceUnlink((StormLinkStrc*)pFile);
     if (bFree & 1) {
-      Storm::Source::SMem::OperatorDeleteShim(pFile);
+      D2HELL_DELETE(pFile);
     }
 
     return pFile;
@@ -639,6 +652,15 @@ void AtexitCleanupFreeLinkedListAndCritSec() {
     gbFaultHandlerListInitialized = 0;
 }
 
+// The initialization that FaultRegisterErrorHandler performs, out of line at 00517788. No code calls it.
+void InitializeFaultHandlerList() {
+    if (!gbFaultHandlerListInitialized) {
+      InitializeCriticalSection(&gcsErrorHandlerList);
+      atexit(AtexitCleanupFreeLinkedListAndCritSec);
+      gbFaultHandlerListInitialized = 1;
+    }
+}
+
 void __fastcall FaultRegisterErrorHandler(pfnStormErrorHandler pfnHandler) {
     if (!gbFaultHandlerListInitialized) {
       /* LPCRITICAL_SECTION lpCriticalSection for InitializeCriticalSection */ InitializeCriticalSection(&gcsErrorHandlerList);
@@ -670,17 +692,20 @@ void __fastcall FaultFindErrorString(uint32_t nErrorCode, char * szText, int32_t
 }
 
 #if defined(_WIN32) || !D2_MAC_CARBON
-void FaultShowFormattedError(uint32_t nErrorCode, ...) {
+int FaultShowFormattedError(uint32_t nErrorCode, ...) {
     va_list __va;
     va_start(__va, nErrorCode);
     char szFormattedMsg[512];
     char szErrorMsg[512];
     FaultFindErrorString(nErrorCode, szErrorMsg, 0x200);
     /* va_list arglist for wvsprintfA */ /* LPCSTR param_2 for wvsprintfA */ /* LPSTR param_1 for wvsprintfA */ wvsprintfA(szFormattedMsg, szErrorMsg, __va);
-    int nMsgBoxResult = MessageBoxA((HWND)0x0, szFormattedMsg, "Diablo 2.EXE", 0x2215);
-    if (nMsgBoxResult != 4) {
-      FaultTerminateCurrentProcess();
+    int nMsgBoxResult = MessageBoxA((HWND)0x0, szFormattedMsg, lpCaption_006cc848, 0x2215);
+    if (nMsgBoxResult == 4) {
+      return 1;
     }
+
+    FaultTerminateCurrentProcess();
+    return 0;
 }
 #endif
 
@@ -815,6 +840,64 @@ void __fastcall D2MemCopyRows(char * pCharSelComp, uint8_t * pSrc, int32_t nDstS
 }
 
 BOOL __fastcall D2MemCompareBytes(uint8_t * pBuf1, uint8_t * pBuf2, uint32_t nByteCount) {
+#if defined(_MSC_VER) && defined(_M_IX86)
+    // Like D2MemCopyRows, the original spills the two fastcall arguments and handles the leading bytes before
+    // the whole words. With no whole words CMPSD does not run, so JNE tests the result of SHR.
+    __asm {
+      mov edi, pBuf1
+      mov esi, pBuf2
+      mov edx, nByteCount
+      mov ecx, edx
+      and edx, 3
+      jz CompareDwords
+      cmp edx, 1
+      jz CompareOne
+      cmp edx, 2
+      jz CompareTwo
+
+      mov al, [esi]
+      mov bl, [edi]
+      cmp al, bl
+      jne Different
+      mov al, [esi+1]
+      mov bl, [edi+1]
+      cmp al, bl
+      jne Different
+      mov al, [esi+2]
+      mov bl, [edi+2]
+      cmp al, bl
+      jne Different
+      add edi, 3
+      add esi, 3
+      jmp CompareDwords
+    CompareTwo:
+      mov al, [esi]
+      mov bl, [edi]
+      cmp al, bl
+      jne Different
+      mov al, [esi+1]
+      mov bl, [edi+1]
+      cmp al, bl
+      jne Different
+      add edi, 2
+      add esi, 2
+      jmp CompareDwords
+    CompareOne:
+      mov al, [esi]
+      mov bl, [edi]
+      cmp al, bl
+      jne Different
+      inc edi
+      inc esi
+    CompareDwords:
+      shr ecx, 2
+      repe cmpsd
+      jne Different
+    }
+    return TRUE;
+Different:
+    return FALSE;
+#else
     uint32_t nRemainder = nByteCount & 3;
     if (nRemainder) {
       switch (nRemainder) {
@@ -877,6 +960,7 @@ BOOL __fastcall D2MemCompareBytes(uint8_t * pBuf1, uint8_t * pBuf2, uint32_t nBy
     }
 
     return 0;
+#endif
 }
 
 // 1.14d mac: 002b6eb6
@@ -957,7 +1041,7 @@ int32_t __fastcall D2FileVerifySignatureWinTrust(LPCSTR szText) {
           nVerifyResult = dwLastError != 0x800b0100 ? 2 : 1;
         }
 
-        Storm::Source::SMem::OperatorDeleteShim(pWideStr);
+        D2HELL_DELETE(pWideStr);
         return nVerifyResult;
       }
     }
@@ -1021,7 +1105,7 @@ bool __fastcall D2FileGetSignerOrganization(LPCSTR szFilePath, LPSTR szOrgOut, i
                     }
                   }
 
-                  Storm::Source::SMem::OperatorDeleteShim(wszOrgName);
+                  D2HELL_DELETE(wszOrgName);
                 }
               }
             }
@@ -3163,9 +3247,8 @@ int __fastcall StringLength(char * szText) {
     return nLength;
 }
 
-uint32_t __fastcall FogParseFieldValue(char * szText, char * * ppszCursor, int * pnOut) {
-    // Static local variables (originally global data)
-    static uint8_t gaCharTypeFlags[256] = {
+// The character classes of the helpers below: bit 0 is white space and bit 1 a decimal digit.
+static uint8_t gaCharTypeFlags[256] = {
     '\x00',
     '\x00',
     '\x00',
@@ -3422,43 +3505,98 @@ uint32_t __fastcall FogParseFieldValue(char * szText, char * * ppszCursor, int *
     '\x00',
     '\x00',
     '\x00'
-}; D2_STATIC_GUARD(gaCharTypeFlags, "D2Hell::FogParseFieldValue::gaCharTypeFlags");
+}; D2_STATIC_GUARD(gaCharTypeFlags, "D2Hell::gaCharTypeFlags");
 
-    bool uResult;
-    uint32_t bParsed;
-    char cCur = *szText;
-    if (!(gaCharTypeFlags[cCur] & 2)) {
-      bParsed = 0;
-    } else {
-      int iAccum;
-      iAccum = 0;
-      while (cCur != '\0' && gaCharTypeFlags[cCur] & 2) {
-        szText++;
-        iAccum = iAccum * 10 - 0x30 + (int)cCur;
-        cCur = *szText;
-      }
-
-      *pnOut = iAccum;
-      bParsed = 1;
+// The 1.14d image has ten text and path helpers after StringLength, from 006c9a46 to 006c9b6a. No code
+// calls them. Their names describe what they do.
+int __fastcall StringEqual(const char * szLeft, const char * szRight) {
+    while (*szLeft && *szRight && *szLeft == *szRight) {
+      ++szLeft;
+      ++szRight;
     }
 
+    return *szLeft == *szRight;
+}
+
+int __fastcall IsDigit(char cChar) {
+    return gaCharTypeFlags[cChar] & 2;
+}
+
+uint32_t __fastcall FogParseFieldValue(char * szText, char * * ppszCursor, int * pnOut) {
+    if (!(gaCharTypeFlags[*szText] & 2)) {
+      *ppszCursor = szText;
+      return 0;
+    }
+
+    int nValue = 0;
+    while (*szText && (gaCharTypeFlags[*szText] & 2)) {
+      nValue = nValue * 10 + *szText++ - '0';
+    }
+
+    *pnOut = nValue;
     *ppszCursor = szText;
-    return bParsed;
+    return 1;
+}
+
+int __fastcall IsSpace(char cChar) {
+    return gaCharTypeFlags[cChar] & 1;
+}
+
+char * __fastcall SkipSpace(char * szText) {
+    while (*szText && (gaCharTypeFlags[*szText] & 1)) {
+      ++szText;
+    }
+
+    return szText;
+}
+
+char * __fastcall CopyToken(char * szDest, char * szSrc) {
+    while (*szSrc && !(gaCharTypeFlags[*szSrc] & 1)) {
+      *szDest++ = *szSrc++;
+    }
+
+    *szDest = 0;
+    return szSrc;
 }
 
 char * __fastcall FogFindCharInString(char * szText, char cSearchChar) {
     char* pLastMatch = 0;
-    char cChar = *szText;
-    while (cChar != '\0') {
-      if (cChar == cSearchChar) {
-        pLastMatch = szText;
+    for (char* p = szText; *p; ++p) {
+      if (*p == cSearchChar) {
+        pLastMatch = p;
       }
-
-      szText++;
-      cChar = *szText;
     }
 
     return pLastMatch;
+}
+
+char * __fastcall PathDirname(char * szPath) {
+    char* pLast = FogFindCharInString(szPath, '\\');
+    if (!pLast) {
+      *szPath = 0;
+    } else {
+      *pLast = 0;
+    }
+
+    return szPath;
+}
+
+char * __fastcall PathFilename(char * szPath) {
+    char* pLast = FogFindCharInString(szPath, '\\');
+    if (!pLast) {
+      return szPath;
+    }
+
+    return pLast + 1;
+}
+
+char * __fastcall TrimTrailingSlash(char * szPath) {
+    char* pLast = FogFindCharInString(szPath, '\\');
+    if (pLast && !*CharNextA(pLast)) {
+      *pLast = 0;
+    }
+
+    return szPath;
 }
 
 // @evidence MOV EAX,0x72fa18 / NOT EAX / MOV [0x72fa1c],EAX - writes the
@@ -3481,6 +3619,74 @@ void StaticFiniGFaultHandlerList() {
     TSLinkTMessageSourceUnlink(&gFaultHandlerList.head);
 }
 
+} // namespace D2Hell
+
+// The TSLink and TSList members that 1.14d has out of line among the functions above. No code in this file
+// uses the classes, so the explicit instantiations below produce the members.
+namespace D2Hell {
+namespace MessageList {
+
+template<class T> struct Link : StormLinkStrc {
+    T * Front() const {
+        return pNext > 0 ? (T*)pNext : NULL;
+    }
+
+    intptr_t Next() const {
+        return pNext;
+    }
+
+    void Reset() {
+        pPrevLink = NULL;
+        pNext = 0;
+    }
+
+    Link() {
+        pPrevLink = NULL;
+        pNext = 0;
+    }
+
+    ~Link() {
+        TSLinkTMessageSourceUnlink(this);
+    }
+};
+
+template<class T> struct List {
+    int offset;
+    Link<T> head;
+
+    void ResetHead() {
+        head.pPrevLink = &head;
+        head.pNext = ~(intptr_t)&head;
+    }
+
+    T * Front() const {
+        return head.pNext > 0 ? (T*)head.pNext : NULL;
+    }
+
+    void Reset() {
+        offset = 0;
+        ResetHead();
+    }
+
+    List() {
+        offset = 0;
+        head.pPrevLink = &head;
+        head.pNext = ~(intptr_t)&head;
+    }
+};
+
+void * __fastcall Advance(void * p, int offset) {
+    return (char*)p + offset;
+}
+
+struct Message;
+template struct Link<void>;
+template Link<Message>::Link();
+template Link<Message>::~Link();
+template struct List<void>;
+template List<Message>::List();
+
+} // namespace MessageList
 } // namespace D2Hell
 
 // The Mac-only walk over the mounted volumes that the archive code runs before it opens the game

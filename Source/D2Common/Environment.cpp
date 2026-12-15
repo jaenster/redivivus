@@ -112,6 +112,22 @@ static D2DrlgActEnvironmentData aENVIRONMENTDATA2[6] = {
 
 namespace D2Common::Environment {
 
+// Sets the time rate from the current time-rate index.
+static inline void __stdcall sDrlgEnvSetTimeRate(D2DrlgEnvironmentStrc * pEnv) {
+    pEnv->nTimeRate = gnTimeRates[pEnv->nTimeRateIndex];
+}
+
+// Sets the fixed light colour of the Arreat Summit (0xF5, 0xF0, 0xFF).
+static inline void __stdcall sDrlgRoomSetArreatSummitColors(D2DrlgEnvironmentStrc * pAmbientColorBytes, eD2LevelId nLevelId) {
+    if (nLevelId != LEVEL_ArreatSummit) {
+      return;
+    }
+
+    pAmbientColorBytes->nGlobalLightRed = 0xf5;
+    pAmbientColorBytes->nGlobalLightGreen = 0xf0;
+    pAmbientColorBytes->nGlobalLightBlue = 0xff;
+}
+
 // Per-tick update of the environment's global light intensity (nGlobalLightIntensity). Act 3 (Hell): clamps intensity toward a level-specific cap (Pandemonium=0x80, Outer Steppes=0x40, etc.) by ±1 per tick, resets to cap if it reaches 0. Other acts: during eclipse, ramps down toward 0x20 by 8 per tick; otherwise computes a day/night cosine curve and scales between day and night light values from the environment txt, capped at 0xFF (0xAA in Act 4). Special case: Arreat Summit is fixed at 200.
 static void sDrlgEnvUpdateLightIntensity(D2DrlgEnvironmentStrc * pDrlgEnvironment, eD2LevelId eLevel, int32_t nActNo) {
     if (nActNo == 3) {
@@ -222,7 +238,7 @@ D2DrlgEnvironmentStrc * __fastcall DrlgEnvAllocEnvironment(D2PoolManagerStrc * p
     D2DrlgEnvironmentStrc* pEnv = D2_NEW_POOL_AT(pMemory, D2DrlgEnvironmentStrc, ".\\ENVIRONMENT\\Env.cpp", 0x12a);
     memset(pEnv, 0, sizeof(D2DrlgEnvironmentStrc));
     pEnv->nTimeIndex = 2;
-    pEnv->nTimeRate = gnTimeRates[pEnv->nTimeRateIndex];
+    sDrlgEnvSetTimeRate(pEnv);
     D2DrlgActEnvironmentData* pDataTable = (D2DrlgActEnvironmentData*)(aENVIRONMENTDATA1 + 6);
     if (pEnv->bEclipse) {
       pDataTable = aENVIRONMENTDATA2 + 2;
@@ -319,11 +335,7 @@ BOOL __stdcall DrlgEnvUpdatePeriodOfDay(D2DrlgActStrc * pDrlgAct, D2RoomStrc * p
     sDrlgEnvUpdateEnvironmentCycle(pEnv, dwActNo);
     sDrlgEnvUpdateLightIntensity(pEnv, nDrlgAct, dwActNo);
     sDrlgEnvUpdateLightColor(dwActNo, pEnv);
-    if (nDrlgAct == LEVEL_ArreatSummit) {
-      pEnv->nGlobalLightRed = 0xf5;
-      pEnv->nGlobalLightGreen = 0xf0;
-      pEnv->nGlobalLightBlue = 0xff;
-    }
+    sDrlgRoomSetArreatSummitColors(pEnv, nDrlgAct);
 
     return (uint32_t)(nPrevEnvironmentData != pEnv->nEnvironmentData);
 }
@@ -432,13 +444,7 @@ void __stdcall DrlgEnvNextEnvCycle(D2DrlgActStrc * pDrlgAct, D2RoomStrc * pRoom)
     eAct eActNo = Drlg::GetActNoFromLevelNumber(nDrlgAct);
     sDrlgEnvUpdateLightIntensity(pEnv, nDrlgAct, (uint32_t)eActNo);
     sDrlgEnvUpdateLightColor((uint32_t)eActNo, pEnv);
-    if (nDrlgAct != LEVEL_ArreatSummit) {
-      return;
-    }
-
-    pEnv->nGlobalLightRed = 0xf5;
-    pEnv->nGlobalLightGreen = 0xf0;
-    pEnv->nGlobalLightBlue = 0xff;
+    sDrlgRoomSetArreatSummitColors(pEnv, nDrlgAct);
 }
 
 int32_t __stdcall DrlgEnvGetCycleIndexFromAct(D2DrlgActStrc * pDrlgAct) {
@@ -492,13 +498,7 @@ void __stdcall DrlgEnvInitEnvironment(D2DrlgActStrc * pDrlgAct, D2RoomStrc * pRo
         sDrlgEnvUpdateLightIntensity(pEnv, nDrlgAct, nActNo);
         sDrlgEnvUpdateLightColor(nActNo, pEnv);
       }
-      if (nDrlgAct != LEVEL_ArreatSummit) {
-        return;
-      }
-
-      pEnv->nGlobalLightRed = 0xf5;
-      pEnv->nGlobalLightGreen = 0xf0;
-      pEnv->nGlobalLightBlue = 0xff;
+      sDrlgRoomSetArreatSummitColors(pEnv, nDrlgAct);
       return;
     }
 }
@@ -550,13 +550,7 @@ void __stdcall DrlgEnvSetNextTimeRate(D2DrlgActStrc * pDrlgAct, D2RoomStrc * pRo
     eAct eActNo = Drlg::GetActNoFromLevelNumber(nDrlgAct);
     sDrlgEnvUpdateLightIntensity(pEnv, nDrlgAct, (uint32_t)eActNo);
     sDrlgEnvUpdateLightColor((uint32_t)eActNo, pEnv);
-    if (nDrlgAct != LEVEL_ArreatSummit) {
-      return;
-    }
-
-    pEnv->nGlobalLightRed = 0xf5;
-    pEnv->nGlobalLightGreen = 0xf0;
-    pEnv->nGlobalLightBlue = 0xff;
+    sDrlgRoomSetArreatSummitColors(pEnv, nDrlgAct);
 }
 
 // 1.14d mac: 0016701d

@@ -37,21 +37,19 @@ static_assert(sizeof(D2D3DDeviceSlotStrc) == 0x3c0 && offsetof(D2D3DDeviceSlotSt
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
 #if defined(_WIN32)
-// Library code, not the program's own: out-of-line ATL members that 1.14d links into this
-// object although nothing calls them (the registry write below expands what it uses).
+// The VC8 ATL pieces used by the video registry writer. Keep this subset local so
+// Windows builds without the ATL headers use the same key operations.
 
 // ATL's check that _ATL_MIXED is set alike in every object.
 namespace Define_the_symbol__ATL_MIXED {
 struct Thank_you {
-    Thank_you() {
-    }
     virtual void one() {
     }
 };
+__declspec(selectany) Thank_you clash = Thank_you();
 } // namespace Define_the_symbol__ATL_MIXED
 
 namespace ATL {
-// The registry key wrapper.
 class CRegKey {
 public:
     HKEY m_hKey;
@@ -59,15 +57,15 @@ public:
     CRegKey();
     operator HKEY() const;
     LONG Close();
-    LONG Create(HKEY hKeyParent, LPCSTR lpszKeyName, LPSTR lpszClass, DWORD dwOptions, REGSAM samDesired, LPSECURITY_ATTRIBUTES lpSecAttr, LPDWORD lpdwDisposition);
+    LONG Create(HKEY hKeyParent, LPCSTR lpszKeyName, LPSTR lpszClass, DWORD dwOptions, REGSAM samDesired, LPSECURITY_ATTRIBUTES lpSecAttr = NULL, LPDWORD lpdwDisposition = NULL);
     LONG SetDWORDValue(LPCSTR pszValueName, DWORD dwValue);
-    LONG SetStringValue(LPCSTR pszValueName, LPCSTR pszValue, DWORD dwType);
+    LONG SetStringValue(LPCSTR pszValueName, LPCSTR pszValue, DWORD dwType = REG_SZ);
 };
 
-CRegKey::CRegKey() : m_hKey(NULL) {
+inline CRegKey::CRegKey() : m_hKey(NULL) {
 }
 
-CRegKey::operator HKEY() const {
+inline CRegKey::operator HKEY() const {
     return m_hKey;
 }
 
@@ -80,7 +78,7 @@ inline LONG CRegKey::Close() {
     return lRes;
 }
 
-LONG CRegKey::Create(HKEY hKeyParent, LPCSTR lpszKeyName, LPSTR lpszClass, DWORD dwOptions, REGSAM samDesired, LPSECURITY_ATTRIBUTES lpSecAttr, LPDWORD lpdwDisposition) {
+inline LONG CRegKey::Create(HKEY hKeyParent, LPCSTR lpszKeyName, LPSTR lpszClass, DWORD dwOptions, REGSAM samDesired, LPSECURITY_ATTRIBUTES lpSecAttr, LPDWORD lpdwDisposition) {
     DWORD dwDisposition;
     HKEY hKey = NULL;
     LONG lRes = RegCreateKeyExA(hKeyParent, lpszKeyName, 0, lpszClass, dwOptions, samDesired, lpSecAttr, &hKey, &dwDisposition);
@@ -94,11 +92,11 @@ LONG CRegKey::Create(HKEY hKeyParent, LPCSTR lpszKeyName, LPSTR lpszClass, DWORD
     return lRes;
 }
 
-LONG CRegKey::SetDWORDValue(LPCSTR pszValueName, DWORD dwValue) {
+inline LONG CRegKey::SetDWORDValue(LPCSTR pszValueName, DWORD dwValue) {
     return RegSetValueExA(m_hKey, pszValueName, 0, REG_DWORD, (const BYTE*)&dwValue, sizeof(DWORD));
 }
 
-LONG CRegKey::SetStringValue(LPCSTR pszValueName, LPCSTR pszValue, DWORD dwType) {
+inline LONG CRegKey::SetStringValue(LPCSTR pszValueName, LPCSTR pszValue, DWORD dwType) {
     if (pszValue == NULL) {
       AtlThrow(E_FAIL);
     }
@@ -106,9 +104,6 @@ LONG CRegKey::SetStringValue(LPCSTR pszValueName, LPCSTR pszValue, DWORD dwType)
 }
 } // namespace ATL
 
-static void * keep_006b1a00 = (0 ? (Define_the_symbol__ATL_MIXED::Thank_you(), (void *)0) : (void *)0);
-static void * keep_006b1a20 = (0 ? (ATL::CAtlException(*(HRESULT *)0), (void *)0) : (void *)0);
-static void * keep_006b1a70 = (0 ? ((*(ATL::CRegKey *)0).Close(), (void *)0) : (void *)0);
 #endif
 
 #ifndef D2_FREE_AT
@@ -254,7 +249,7 @@ void __fastcall UpdateScaleFactor(int nScaleFactor) {
 }
 
 int __fastcall CheckGamma() {
-    return Fog::BitBuffer::gadwBitMasks[4] & gnD3DTextureCapFlags;
+    return gnD3DTextureCapFlags & Fog::BitBuffer::gadwBitMasks[4];
 }
 
 BOOL __fastcall EndScene2() {
@@ -558,35 +553,19 @@ void __fastcall SaveDeviceConfigToRegistry(uint32_t nRenderMode, int nDeviceInde
     char szGuidKey[260];
     char szDeviceNameKey[260];
     char szFlagsKey[260];
-    DWORD dwDisposition;
     sprintf(szDeviceNameKey, "DeviceName");
     sprintf(szFlagsKey, "dwFlags");
     sprintf(szGuidKey, "GUID");
-    HKEY hCreatedKey = (HKEY)0x0;
-    LSTATUS nRegResult = RegCreateKeyExA(HKEY_CURRENT_USER, "SOFTWARE\\Blizzard Entertainment\\Diablo II\\VideoConfig", 0, (LPSTR)0x0, 0, 0x20006, (LPSECURITY_ATTRIBUTES)0x0, &hCreatedKey, &dwDisposition);
-    if (nRegResult) {
+    ATL::CRegKey key;
+    if (key.Create(HKEY_CURRENT_USER, "SOFTWARE\\Blizzard Entertainment\\Diablo II\\VideoConfig", NULL, REG_OPTION_NON_VOLATILE, KEY_WRITE) != ERROR_SUCCESS) {
       return;
     }
 
-    HKEY hKey = hCreatedKey;
-    uint32_t dwRegValue = nRenderMode;
-    /* BYTE * lpData for RegSetValueExA */ /* DWORD dwType for RegSetValueExA */ /* DWORD Reserved for RegSetValueExA */ /* LPCSTR lpValueName for RegSetValueExA */ /* HKEY hKey for RegSetValueExA */ RegSetValueExA(hCreatedKey, "Render", 0, 4, (uint8_t*)&dwRegValue, 4);
-    char* lpData = gdwD3DDeviceFlags[nDeviceIndex].szName;
-    if (!lpData) {
-      AtlThrow(0x80004005);
-    }
-
-    int nNameLen = lstrlenA(lpData);
-    nNameLen += 1;
-    /* DWORD cbData for RegSetValueExA */ /* BYTE * lpData for RegSetValueExA */ /* DWORD dwType for RegSetValueExA */ /* DWORD Reserved for RegSetValueExA */ /* LPCSTR lpValueName for RegSetValueExA */ /* HKEY hKey for RegSetValueExA */ RegSetValueExA(hKey, szDeviceNameKey, 0, 1, (uint8_t*)lpData, nNameLen);
-    dwRegValue = gdwD3DDeviceFlags[nDeviceIndex].dwFlags;
-    /* DWORD cbData for RegSetValueExA */ /* BYTE * lpData for RegSetValueExA */ /* DWORD dwType for RegSetValueExA */ /* DWORD Reserved for RegSetValueExA */ /* LPCSTR lpValueName for RegSetValueExA */ /* HKEY hKey for RegSetValueExA */ RegSetValueExA(hKey, szFlagsKey, 0, 4, (uint8_t*)&dwRegValue, 4);
-    /* DWORD cbData for RegSetValueExA */ /* BYTE * lpData for RegSetValueExA */ /* DWORD dwType for RegSetValueExA */ /* DWORD Reserved for RegSetValueExA */ /* LPCSTR lpValueName for RegSetValueExA */ /* HKEY hKey for RegSetValueExA */ RegSetValueExA(hKey, szGuidKey, 0, 3, (uint8_t*)&gdwD3DDeviceFlags[nDeviceIndex].guid, 0x10);
-    if (!hKey) {
-      return;
-    }
-
-    /* HKEY hKey for RegCloseKey */ RegCloseKey(hKey);
+    key.SetDWORDValue("Render", nRenderMode);
+    key.SetStringValue(szDeviceNameKey, gdwD3DDeviceFlags[nDeviceIndex].szName);
+    key.SetDWORDValue(szFlagsKey, gdwD3DDeviceFlags[nDeviceIndex].dwFlags);
+    RegSetValueExA(key, szGuidKey, 0, REG_BINARY, (const BYTE*)&gdwD3DDeviceFlags[nDeviceIndex].guid, sizeof(GUID));
+    key.Close();
 }
 
 void __stdcall AllocTextureCaches() {
@@ -1108,10 +1087,8 @@ Fallback:
 
 HRESULT __stdcall EnumDisplayModeCallback(DDSURFACEDESC2 * pDisplayModeDesc, D2D3DDeviceSlotStrc * pModeList) {
     // Static local variables (originally global data)
-    static uint32_t gnD3DEnumDisplayModeCacheWidth = 0x280; D2_STATIC_GUARD(gnD3DEnumDisplayModeCacheWidth, "D2Direct3D::Renderer::EnumDisplayModeCallback::gnD3DEnumDisplayModeCacheWidth");
-    static uint32_t gnD3DEnumDisplayModeCacheHeight = 0x320; D2_STATIC_GUARD(gnD3DEnumDisplayModeCacheHeight, "D2Direct3D::Renderer::EnumDisplayModeCallback::gnD3DEnumDisplayModeCacheHeight");
-    static uint32_t gnD3DEnumDisplayModeCacheFormat = 0x1e0; D2_STATIC_GUARD(gnD3DEnumDisplayModeCacheFormat, "D2Direct3D::Renderer::EnumDisplayModeCallback::gnD3DEnumDisplayModeCacheFormat");
-    static uint32_t gnD3DEnumDisplayModeCacheRefreshRate = 0x258; D2_STATIC_GUARD(gnD3DEnumDisplayModeCacheRefreshRate, "D2Direct3D::Renderer::EnumDisplayModeCallback::gnD3DEnumDisplayModeCacheRefreshRate");
+    static uint32_t gaD3DEnumDisplayModeWidths[4] = { 0x280, 0x320, 0x320 }; D2_STATIC_GUARD(gaD3DEnumDisplayModeWidths, "D2Direct3D::Renderer::EnumDisplayModeCallback::gaD3DEnumDisplayModeWidths");
+    static uint32_t gaD3DEnumDisplayModeHeights[4] = { 0x1e0, 0x258, 0x258 }; D2_STATIC_GUARD(gaD3DEnumDisplayModeHeights, "D2Direct3D::Renderer::EnumDisplayModeCallback::gaD3DEnumDisplayModeHeights");
 
     IDirectDrawSurface7* pTestSurface = 0;
     IDirectDrawSurface7* pEnumBackbuffer = 0;
@@ -1144,10 +1121,10 @@ HRESULT __stdcall EnumDisplayModeCallback(DDSURFACEDESC2 * pDisplayModeDesc, D2D
       } else if (pDisplayModeDesc->ddpfPixelFormat[3] == 0x18 && pDisplayModeDesc->dwWidth == 0x280 && pDisplayModeDesc->dwHeight == 0x1e0) {
         dwModeFlags = Fog::BitBuffer::gadwBitMasks[3];
       }
-      if (pDisplayModeDesc->ddpfPixelFormat[3] == 0x20 && pDisplayModeDesc->dwWidth == gnD3DEnumDisplayModeCacheWidth && pDisplayModeDesc->dwHeight == gnD3DEnumDisplayModeCacheFormat) {
+      if (pDisplayModeDesc->ddpfPixelFormat[3] == 0x20 && pDisplayModeDesc->dwWidth == gaD3DEnumDisplayModeWidths[0] && pDisplayModeDesc->dwHeight == gaD3DEnumDisplayModeHeights[0]) {
         dwModeFlags |= Fog::BitBuffer::gadwBitMasks[1];
       }
-      if (pDisplayModeDesc->ddpfPixelFormat[3] == 0x20 && pDisplayModeDesc->dwWidth == gnD3DEnumDisplayModeCacheHeight && pDisplayModeDesc->dwHeight == gnD3DEnumDisplayModeCacheRefreshRate) {
+      if (pDisplayModeDesc->ddpfPixelFormat[3] == 0x20 && pDisplayModeDesc->dwWidth == gaD3DEnumDisplayModeWidths[1] && pDisplayModeDesc->dwHeight == gaD3DEnumDisplayModeHeights[1]) {
         dwModeFlags |= Fog::BitBuffer::gadwBitMasks[0];
       }
       if (dwModeFlags) {
@@ -1655,31 +1632,6 @@ BOOL __fastcall Init(HINSTANCE hInstance) {
     }
 
     return 1;
-}
-
-void __stdcall ReleaseFontTextures() {
-    IDirectDrawSurface7* pFontHandle;
-    int nByteOffset = 0;
-    do {
-      IDirectDrawSurface7* pFontSurface;
-      pFontHandle = (IDirectDrawSurface7*)g_pFontTextureHandle[nByteOffset];
-      if (pFontHandle) {
-        pFontHandle->Release();
-        g_pFontTextureHandle[nByteOffset] = 0;
-      }
-
-      pFontSurface = (IDirectDrawSurface7*)g_pFontTextureSurface[nByteOffset];
-      if (pFontSurface) {
-        pFontSurface->Release();
-        g_pFontTextureSurface[nByteOffset] = 0;
-      }
-
-      nByteOffset++;
-    } while (nByteOffset < 96);
-}
-
-void __fastcall DrawLight(DWORD * pLight, DWORD * pPlayerLight, int nPosX, int nPosY) {
-
 }
 
 }} // namespace D2Direct3D::Renderer

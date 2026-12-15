@@ -352,9 +352,9 @@ uint32_t __stdcall GetCurrentFontHeight() {
     return (uint32_t)gaFontCache[gnLastUsedFontId].pFontTableHeader->nLineHeight;
 }
 
-// Thin wrapper around DrawSolidRectEx. Adjusts Y coordinates and forwards to renderer.
-static void __stdcall sDrawSolidRectFromBottomLeft(int32_t nX, DRAWMODE eDrawMode, int32_t nWidth, int32_t nY, int32_t nHeight, uint32_t dwColor) {
-    D2gfx::D2GFX::DrawSolidRectEx(nX, nWidth - nHeight, nY + nX, nWidth, dwColor, eDrawMode);
+// Fills the nWidth x nHeight rectangle whose bottom-left corner is (nX, nY).
+static inline void __stdcall sDrawSolidRectFromBottomLeft(int32_t nX, int32_t nY, int32_t nWidth, int32_t nHeight, uint32_t dwColor, DRAWMODE eDrawMode) {
+    D2gfx::D2GFX::DrawSolidRectEx(nX, nY - nHeight, nWidth + nX, nY, dwColor, eDrawMode);
 }
 
 // Core wide string renderer. Processes color codes (0xFF prefix), newlines (0x0A), glyph lookup via gpfnFontGetCharWidth callback, horizontal centering if enabled. Draws each character glyph from font DC6.
@@ -724,7 +724,7 @@ void __fastcall DrawTextWithBackgroundRect(uint16_t * wszText, uint32_t nX, int3
     }
     nY = D2_MIN(D2_MAX(nY, nTextHeight), nScreenHeight - 0x1f);
 
-    D2gfx::D2GFX::DrawSolidRectEx(nLeft, nY - nTextHeight, nWidth + nLeft, nY, dwBackgroundColor, eDrawMode);
+    sDrawSolidRectFromBottomLeft(nLeft, nY, nWidth, nTextHeight, dwBackgroundColor, eDrawMode);
     sDrawWideString(wszText, nLeft, nY - 3 * gaFontCache[gnLastUsedFontId].pFontTableHeader->nLineHeight / 10, nWidth, eGlobalPalette, 1);
 }
 
@@ -750,7 +750,7 @@ void __fastcall DrawTextWithSimpleBackground(uint16_t * wszText, int32_t nX, int
       nTop *= 2;
     }
 
-    D2gfx::D2GFX::DrawSolidRectEx(nLeft, nTop - nFontHeight, nLeft + nTextWidth, nTop, dwBackgroundColor, eDrawMode);
+    sDrawSolidRectFromBottomLeft(nLeft, nTop, nTextWidth, nFontHeight, dwBackgroundColor, eDrawMode);
     sDrawWideString(wszText, nLeft, nTop - 2, nTextWidth, eGlobalPalette, 1);
 }
 
@@ -884,7 +884,7 @@ void __fastcall DrawTextWithProgressBar(uint16_t * wszText, int nX, int32_t nY, 
         D2gfx::D2GFX::DrawSolidRectEx(nRight, nY - nHeight, nRight + nRest, nY, 0, DRAW_LESSTRANSPARENT);
       }
     } else {
-      D2gfx::D2GFX::DrawSolidRectEx(nLeft, nY - nHeight, nLeft + nWidth, nY, 0, DRAW_LESSTRANSPARENT);
+      sDrawSolidRectFromBottomLeft(nLeft, nY, nWidth, nHeight, 0, DRAW_LESSTRANSPARENT);
     }
 
     int nInset = 3 * gaFontCache[gnLastUsedFontId].pFontTableHeader->nLineHeight / 10;
@@ -903,8 +903,8 @@ void __fastcall FreeWordWrapList(void * * ppNodeList) {
     }
 }
 
-// codegen-chosen: a forced-inline copy of AllocWordWrapNode for the two word-wrap sites the original expands
-static D2_FORCEINLINE D2TextLineStrc * D2WINFONT_AllocWordWrapNodeInl(uint16_t * pwszText, uint32_t nSize, int32_t bTrimLeadingSpace) {
+// codegen-chosen: an inline copy of AllocWordWrapNode for the two word-wrap sites the original expands
+static inline D2TextLineStrc * D2WINFONT_AllocWordWrapNodeInl(uint16_t * pwszText, uint32_t nSize, int32_t bTrimLeadingSpace) {
     D2TextLineStrc* pNode = D2_NEW_AT(D2TextLineStrc, ".\\Src\\D2WinFont.cpp", 0x588);
     int nLen = nSize;
     uint16_t* pText = pwszText;
@@ -1234,7 +1234,7 @@ void __stdcall DrawUnitNameUnderCursor() {
         D2gfx::D2GFX::DrawSolidRectEx(nRight, nY - nHeight, nRight + nRest, nY, 0, DRAW_LESSTRANSPARENT);
       }
     } else {
-      D2gfx::D2GFX::DrawSolidRectEx(nX, nY - nHeight, nX + nWidth, nY, 0, DRAW_LESSTRANSPARENT);
+      sDrawSolidRectFromBottomLeft(nX, nY, nWidth, nHeight, 0, DRAW_LESSTRANSPARENT);
     }
 
     sDrawWideString(DisplayedTooltip.wszString, nX, nY - gnFontIdBody * gaFontCache[gnLastUsedFontId].pFontTableHeader->nLineHeight / 10, nWidth, DisplayedTooltip.nColor, 1);
@@ -1258,8 +1258,6 @@ void StaticInitGnFontTableCharWidthCache() {
     gnFontTableCharWidthCache[0] = 0;
     gnFontTableCharWidthCache[1] = 0;
 }
-
-static void * keep_00501a60 = (0 ? (sDrawSolidRectFromBottomLeft(*(int32_t *)0, *(DRAWMODE *)0, *(int32_t *)0, *(int32_t *)0, *(int32_t *)0, *(uint32_t *)0), (void *)0) : (void *)0);
 
 } // namespace D2Win::Src::D2WinFont
 

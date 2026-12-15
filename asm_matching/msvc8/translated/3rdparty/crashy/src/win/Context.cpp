@@ -4,7 +4,7 @@
 #include "3rdparty/crashy/src/win/WinUtils.h"
 
 #if defined(_WIN32)
-namespace Fog { namespace _3rdparty { namespace crashy {
+namespace crashy {
 
 bool GetThreadContext(uint32_t dwThreadId, LPCONTEXT pContext) {
     pContext->ContextFlags = 0x1003f;
@@ -32,6 +32,6 @@ bool GetThreadContext(uint32_t dwThreadId, LPCONTEXT pContext) {
     return bGotContext;
 }
 
-}}} // namespace Fog::_3rdparty::crashy
+} // namespace crashy
 
 #endif

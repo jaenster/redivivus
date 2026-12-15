@@ -196,7 +196,6 @@ void __fastcall SendPlayerRelation(int nActionType, uint32_t nPlayerGUID, int32_
 void __fastcall SendPartyAction(int nActionType, int32_t nPlayerGUID);
 void __fastcall D2GSSendChat(struct D2ChatPacketBuildStrc * pChatPacket);
 void __fastcall SendWardenResponse(void * pData, uint32_t nLen);
-void __stdcall SendWardenResponseHaltTail(int nLine);
 #endif // D2_MODULE_D2Client
 // 2 internal functions (defined in .cpp)
 

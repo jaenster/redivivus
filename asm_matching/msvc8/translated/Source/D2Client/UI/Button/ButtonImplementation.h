@@ -15,7 +15,7 @@
 #include "Source/D2Headers/d2_platform.h"
 
 // Forward declarations
-struct ButtonImplementation;
+class ButtonImplementation;
 struct D2UIMouseMsgStrc;
 #ifndef RECON_FPTD_fpButtonOnActivate
 #define RECON_FPTD_fpButtonOnActivate
@@ -25,23 +25,9 @@ typedef int (*fpButtonOnActivate)();
 namespace D2Client { namespace UI { namespace Button { namespace ButtonImplementation {
 
 // Function declarations
-int __fastcall GetValue(::ButtonImplementation * pThis, int);
-void __fastcall SetAccelerator(::ButtonImplementation * pThis, int, BOOL bEnable);
-int __fastcall OnMouseDown(::ButtonImplementation * pThis, int, struct D2UIMouseMsgStrc * pMsg);
-int __fastcall OnMouseUp(::ButtonImplementation * pThis, int, struct D2UIMouseMsgStrc * pMsg);
-int __fastcall OnChar(::ButtonImplementation * pThis, int, struct D2UIMouseMsgStrc * pMsg);
-int __fastcall OnMouseMove(::ButtonImplementation * pThis, int, struct D2UIMouseMsgStrc * pMsg);
-int __fastcall OnUpArrow(::ButtonImplementation * pThis, int, struct D2UIMouseMsgStrc * pMsg);
-int __fastcall OnDownArrow(::ButtonImplementation * pThis, int, struct D2UIMouseMsgStrc * pMsg);
-int __fastcall OnRightArrow(::ButtonImplementation * pThis, int, struct D2UIMouseMsgStrc * pMsg);
-int __fastcall OnLeftArrow(::ButtonImplementation * pThis, int, struct D2UIMouseMsgStrc * pMsg);
-int __fastcall OnMouseWheel(::ButtonImplementation * pThis, int, struct D2UIMouseMsgStrc * pMsg);
-::ButtonImplementation * __fastcall ScalarDeletingDestructor(::ButtonImplementation * pThis, int, uint32_t nFlags);
-void __fastcall Draw(::ButtonImplementation * pThis, int);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
 int __fastcall OnMouseMove2(::ButtonImplementation * pThis, int, struct D2UIMouseMsgStrc * pMsg);
-BOOL __fastcall IsMouseInBounds(::ButtonImplementation * pThis, int, struct D2UIMouseMsgStrc * pMsg);
 #endif // D2_MODULE_D2Client
 
 }}}} // namespace D2Client::UI::Button::ButtonImplementation

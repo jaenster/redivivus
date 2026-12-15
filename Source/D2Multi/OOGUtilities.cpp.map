@@ -1700,6 +1700,60 @@
       "dh": "afb26c1f"
     },
     {
+      "name": "ChatDlgDestroyFormsAndJoinGame",
+      "address": "00446780",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00446780"
+        }
+      ],
+      "namespace": "D2Multi",
+      "calledFunctions": [
+        "ChatDlgDestroyFormsAndJoinGame",
+        "FreeAllForms",
+        "UIMenuJoinGame",
+        "SetPressed"
+      ],
+      "usedTypes": [
+        "D2ControlMsg"
+      ],
+      "dh": "1bea48fb",
+      "paramStorage": [
+        [
+          "pControlMsg",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "ChatDlgDestroyFormsAndOpenCreateGameDialog",
+      "address": "004467d0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004467d0"
+        }
+      ],
+      "namespace": "D2Multi",
+      "calledFunctions": [
+        "ChatDlgDestroyFormsAndOpenCreateGameDialog",
+        "FreeAllForms",
+        "OpenCreateGameDialog",
+        "SetPressed"
+      ],
+      "usedTypes": [
+        "D2ControlMsg"
+      ],
+      "dh": "b9eebb26",
+      "paramStorage": [
+        [
+          "pControlMsg",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
       "name": "OOGUtilitiesStrChr",
       "address": "00446810",
       "lines": [
@@ -1831,6 +1885,32 @@
         "int32_t"
       ],
       "dh": "48110495",
+      "paramStorage": [
+        [
+          "pControlMsg",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "ChatDlgOpenChatCommandsDialogRestoreFocus",
+      "address": "00446950",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00446950"
+        }
+      ],
+      "namespace": "D2Multi",
+      "calledFunctions": [
+        "ChatDlgOpenChatCommandsDialogRestoreFocus",
+        "UIMenuDialogWindowChatCommands",
+        "LauncherRestoreFocusToControl"
+      ],
+      "usedTypes": [
+        "D2ControlMsg"
+      ],
+      "dh": "59fe2ab5",
       "paramStorage": [
         [
           "pControlMsg",

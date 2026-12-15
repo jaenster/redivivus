@@ -27,16 +27,6 @@ static_assert(sizeof(void*) != 4 || sizeof(DDSURFACEDESC2) == 0x7c, "DDSURFACEDE
 #endif
 
 
-#ifndef RECON_FPTD_fnBinkFrameCallback
-#define RECON_FPTD_fnBinkFrameCallback
-typedef void (__stdcall *fnBinkFrameCallback)();
-#endif
-
-static uint32_t gnD3DBinkVideoYOffset = 0; D2_STATIC_GUARD(gnD3DBinkVideoYOffset, "gnD3DBinkVideoYOffset");
-static uint32_t gnD3DBinkVideoXOffset = 0; D2_STATIC_GUARD(gnD3DBinkVideoXOffset, "gnD3DBinkVideoXOffset");
-static BINK * gpBinkVideoD3D = 0; D2_STATIC_GUARD(gpBinkVideoD3D, "gpBinkVideoD3D");
-static uint32_t gnBinkDDSurfaceType = 0; D2_STATIC_GUARD(gnBinkDDSurfaceType, "gnBinkDDSurfaceType");
-static uint32_t gbBinkVideoShouldStop = 0; D2_STATIC_GUARD(gbBinkVideoShouldStop, "gbBinkVideoShouldStop");
 
 namespace D2Direct3D { namespace d3dFloorCache {
 
@@ -134,8 +124,9 @@ static void __fastcall InsertNodeAtTail(D3DFloorCacheNodeStrc * pNode, D3DFloorC
     pCache->pUsedTail = pNode;
 }
 
-// Appends a node to the tail of the free list. Unreferenced in 1.14d.
-static void AppendNodeToFreeTail(D3DFloorCacheStrc * pCache, D3DFloorCacheNodeStrc * pNode) {
+// Appends a node to the tail of the free list.
+// 006bb170 is the out-of-line copy, with no callers; EvictLRU and InvalidateByIndex expand it.
+static inline void AppendNodeToFreeTail(D3DFloorCacheStrc * pCache, D3DFloorCacheNodeStrc * pNode) {
     if (!pCache->pFreeHead) {
       pCache->pFreeHead = pNode;
     } else {
@@ -146,7 +137,7 @@ static void AppendNodeToFreeTail(D3DFloorCacheStrc * pCache, D3DFloorCacheNodeSt
     pCache->pFreeTail = pNode;
 }
 
-// Expanded inline by its callers; 1.14d also keeps an unreferenced out-of-line copy (keep_ below).
+// Expanded inline by its callers; 1.14d also keeps an unreferenced out-of-line copy.
 static inline D3DFloorCacheNodeStrc* PopFreeHeadInline(D3DFloorCacheStrc * pCache) {
     D3DFloorCacheNodeStrc* pNode = pCache->pFreeHead;
     if (!pNode) {
@@ -277,14 +268,7 @@ inline void __fastcall EvictLRU(D3DFloorCacheStrc * pCache) {
         pEvictNode->pTile->nTextureCacheIndex = 0;
         pEvictNode->pTile = 0;
       }
-      if (!pCache->pFreeHead) {
-        pCache->pFreeHead = pEvictNode;
-      } else {
-        pCache->pFreeTail->pNext = pEvictNode;
-        pEvictNode->pPrev = pCache->pFreeTail;
-      }
-
-      pCache->pFreeTail = pEvictNode;
+      AppendNodeToFreeTail(pCache, pEvictNode);
     }
 
     pCache->nUsedCount--;
@@ -306,16 +290,7 @@ void __fastcall InvalidateByIndex(D3DFloorCacheStrc * pCache, int nTileIndex) {
         pNode->pTile->nTextureCacheIndex = 0;
         pNode->pTile = 0;
       }
-      if (!pCache->pFreeHead) {
-        pCache->nUsedCount--;
-        pCache->pFreeHead = pNode;
-        pCache->pFreeTail = pNode;
-        return;
-      }
-
-      pCache->pFreeTail->pNext = pNode;
-      pNode->pPrev = pCache->pFreeTail;
-      pCache->pFreeTail = pNode;
+      AppendNodeToFreeTail(pCache, pNode);
     }
 
     pCache->nUsedCount--;
@@ -393,163 +368,4 @@ int32_t __fastcall EnsureAvailableNode(D3DFloorCacheStrc * pCache) {
     return nAllocResult;
 }
 
-void __fastcall InvalidateTileCachesForEntry(D2TileLibraryEntryStrc * pTile) {
-    if (pTile->nTextureCacheIndex > 0) {
-      InvalidateByIndex(&gD3DFloorTextureCache, (int)(short int)(pTile->nTextureCacheIndex - 1));
-    }
-
-    int nOpEntryIndex = 0;
-    if (pTile->nSubTiles <= 0) {
-      return;
-    }
-
-    do {
-      short int wSubtileId;
-      wSubtileId = pTile->pSubTiles[nOpEntryIndex].nTextureCacheIndex;
-      if (wSubtileId > 0) {
-        d3dSubtileCache::InvalidateByIndex(&gD3DSubtileTextureCache, (int)(short int)(wSubtileId - 1));
-      }
-
-      nOpEntryIndex++;
-    } while (nOpEntryIndex < pTile->nSubTiles);
-}
-
-void __stdcall DrawBinkVideoFrame() {
-    DDSURFACEDESC2 dwSurfDescSize;
-    if (!gnGlideWindowHandle) {
-      return;
-    }
-
-    dwSurfDescSize.dwSize = sizeof(dwSurfDescSize);
-    memset(&dwSurfDescSize.dwFlags, 0, sizeof(dwSurfDescSize) - sizeof(dwSurfDescSize.dwSize));
-    BinkDoFrame(gpBinkVideoD3D);
-    if (!RENDERER_SelectedRendererCore) {
-      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3d);
-      exit(-1);
-    }
-
-    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&RENDERER_SelectedRendererCore->sLock);
-    HRESULT dwHResult = g_pD3DSurfaceBackbuffer->Lock(nullptr, &dwSurfDescSize, 0x21, nullptr);
-    if (!dwHResult) {
-      BinkCopyToBuffer(gpBinkVideoD3D, dwSurfDescSize.lpSurface, dwSurfDescSize.lPitch, gpBinkVideoD3D->Height, gnD3DBinkVideoXOffset, gnD3DBinkVideoYOffset, gnBinkDDSurfaceType);
-      g_pD3DSurfaceBackbuffer->Unlock(nullptr);
-    }
-
-    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&RENDERER_SelectedRendererCore->sLock);
-    if (gpBinkVideoD3D->FrameNum == gpBinkVideoD3D->Frames) {
-      gbBinkVideoShouldStop = 1;
-      return;
-    }
-
-    BinkNextFrame(gpBinkVideoD3D);
-}
-
-void __fastcall PlayBinkVideo(char * szVideoPath, int nAudioMode, fnBinkFrameCallback pfnCallback) {
-    // Static local variables (originally global data)
-    static uint32_t gbBinkVideoExitProcess; D2_STATIC_GUARD_BSS(gbBinkVideoExitProcess, "D2Direct3D::d3dFloorCache::PlayBinkVideo::gbBinkVideoExitProcess");
-    static unsigned int gdwBinkVideoClickTime; D2_STATIC_GUARD_BSS(gdwBinkVideoClickTime, "D2Direct3D::d3dFloorCache::PlayBinkVideo::gdwBinkVideoClickTime");
-
-    uint32_t dwBinkOpenFlags;
-    tagMSG sMsg;
-    HANDLE hVideoFile;
-    BOOL bSkipRequested = FALSE;
-    gbBinkVideoShouldStop = 0;
-    if (!(!gpBinkVideoD3D && !gnRenderState)) {
-      return;
-    }
-
-    gnBinkDDSurfaceType = BinkDDSurfaceType(g_pD3DSurfaceBackbuffer);
-    BinkSetSoundSystem(BinkOpenDirectSound, 0);
-    uint32_t nOpenFlags;
-    nOpenFlags = 4;
-    if (Fog::Source::SFile::GetUseDirectCommand()) {
-      nOpenFlags = 5;
-    }
-
-    Storm::Source::SFile::SFileOpenFileEx(nullptr, szVideoPath, nOpenFlags, &hVideoFile);
-    if (hVideoFile) {
-      dwBinkOpenFlags = 0x800000;
-      switch (nAudioMode) {
-        case 1:
-          {
-            dwBinkOpenFlags = 0x30800000;
-            break;
-          }
-        case 2:
-          {
-            dwBinkOpenFlags = 0x10800000;
-            break;
-          }
-        case 3:
-          {
-            dwBinkOpenFlags = 0x40800000;
-            break;
-          }
-      }
-
-      gpBinkVideoD3D = (BINK*)BinkOpen(hVideoFile, dwBinkOpenFlags);
-      if (!gpBinkVideoD3D) {
-        CloseHandle(hVideoFile);
-      } else {
-        gnD3DBinkVideoXOffset = RENDERER_nWindowWidth - gpBinkVideoD3D->Width >> 1;
-        if (gnD3DBinkVideoXOffset & 3) {
-          gnD3DBinkVideoXOffset = (gnD3DBinkVideoXOffset | 3) + 1;
-        }
-
-        gnD3DBinkVideoYOffset = RENDERER_nWindowHeight - gpBinkVideoD3D->Height >> 1;
-        uint32_t dwStopTick = GetTickCount() + 500;
-        while (true) {
-          if (gbBinkVideoShouldStop && GetTickCount() >= dwStopTick || gnRenderState || bSkipRequested) {
-            if (gpBinkVideoD3D) {
-              D2Sound::Src::D2SoundSmp::SetGlobalVolume(0);
-              BinkClose(gpBinkVideoD3D);
-              CloseHandle(hVideoFile);
-              D2Sound::Src::D2SoundSmp::SetGlobalVolume(0xff);
-              gpBinkVideoD3D = 0;
-            }
-            if (!gbBinkVideoExitProcess) {
-              return;
-            }
-
-            exit(-1);
-          }
-          if (pfnCallback) {
-            pfnCallback();
-          }
-
-          if (PeekMessageA(&sMsg, (HWND)0x0, 0, 0, 1)) {
-            switch (sMsg.message) {
-              case 0x12:
-                gbBinkVideoShouldStop = 1;
-                gbBinkVideoExitProcess = 1;
-                break;
-              case 0x102:
-              case 0x201:
-              case 0x204:
-              case 0x207:
-                bSkipRequested = TRUE;
-                gdwBinkVideoClickTime = GetTickCount();
-                break;
-            }
-
-            TranslateMessage(&sMsg);
-            DispatchMessageA(&sMsg);
-          } else if (!BinkWait(gpBinkVideoD3D)) {
-            DrawBinkVideoFrame();
-          } else {
-            Sleep(1);
-          }
-        }
-      }
-    }
-    if (!gpBinkVideoD3D) {
-      return;
-    }
-
-    BinkClose(gpBinkVideoD3D);
-    gpBinkVideoD3D = 0;
-}
-
-static void * keep_006bb1c0 = (0 ? (PopFreeHeadInline(*(D3DFloorCacheStrc * *)0), (void *)0) : (void *)0);
-static void * keep_006bb170 = (0 ? (AppendNodeToFreeTail(*(D3DFloorCacheStrc * *)0, *(D3DFloorCacheNodeStrc * *)0), (void *)0) : (void *)0);
 }} // namespace D2Direct3D::d3dFloorCache

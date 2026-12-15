@@ -686,7 +686,7 @@ static D2DrlgTileDataStrc * __stdcall sAddTileData(D2PoolManagerStrc * pPoolMana
 }
 
 // Wall tile types 8 and 9 carry a door.
-static D2_FORCEINLINE bool DRLGROOMTILE_IsDoorWallType(int nTileType) {
+static inline bool DRLGROOMTILE_IsDoorWallType(int nTileType) {
     return nTileType == 9 || nTileType == 8;
 }
 
@@ -1232,11 +1232,6 @@ void __fastcall InitTileData(D2RoomExStrc * pRoomEx) {
     pRoomEx->eRoomExFlags |= 0x1000000;
 }
 
-// Gets secondary floor grid flags at the given Y coordinate. Checks if the misc grid's sub-grid flag is set before reading from the embedded coords grid at 0xF4.
-static int __stdcall sGetSecondaryFloorGridFlags(int32_t nGridX, int32_t nGridY, D2LvlSubTxt * pLvlSub) {
-    return DRLGOUTDOOR_GetSecondaryFloorGridFlagsInline(nGridX, nGridY, pLvlSub);
-}
-
 // Paste preset units from a LvlSub definition into the active outdoor room. Converts bounds to world coordinates, then for each preset check if it falls inside the sub-rect and spawn a new preset unit offset into the room’s local space.
 static void __stdcall sCopyPresetUnitsFromSubTxt(int32_t roomX, int32_t roomY, D2DrlgWallLayerGridsStrc * pRoomCtx, D2PoolManagerStrc * pMemory, D2LvlSubTxt * pLvlSub, int * pRect) {
     int nSubX = roomX;
@@ -1280,7 +1275,7 @@ static void __stdcall ApplyLvlSubTileData(D2PoolManagerStrc * pMemory, int32_t b
 
     for (j = 0; j < pRect[3]; ++j) {
       for (i = 0; i < pRect[2]; ++i) {
-        nFlags = DRLGOUTDOOR_GetSecondaryFloorGridFlagsInline(nBaseX + i, nBaseY + j, pSubTxt);
+        nFlags = sGetSecondaryFloorGridFlags(nBaseX + i, nBaseY + j, pSubTxt);
         if (nFlags & 2) {
           DrlgGrid::AlterGridFlag(pRoomCtx->pFloorGrid, baseX + i, baseY + j, nFlags | 0x80, 3);
         }
@@ -1316,7 +1311,7 @@ static BOOL __stdcall sMatchSubTileTypes(int32_t nRoomX, int32_t nRoomY, D2DrlgW
           return FALSE;
         }
 
-        int nSubFloorFlags = DRLGOUTDOOR_GetSecondaryFloorGridFlagsInline(nX + pnGroupEntry[0], nY + pnGroupEntry[1], pLvlSubTxt);
+        int nSubFloorFlags = sGetSecondaryFloorGridFlags(nX + pnGroupEntry[0], nY + pnGroupEntry[1], pLvlSubTxt);
         if (nSubFloorFlags & 2) {
           int nRoomFloorFlags = DrlgGrid::GetGridFlags(pDrlgUnkn->pFloorGrid, nX + nRoomX, nY + nRoomY);
           if (!(nRoomFloorFlags & 2)) {
@@ -1328,7 +1323,7 @@ static BOOL __stdcall sMatchSubTileTypes(int32_t nRoomX, int32_t nRoomY, D2DrlgW
           }
         }
 
-        int nSubWallFlags = Outdoors::DRLGOUTDOOR_GetPrimaryWallGridFlagsInline(nX + pnGroupEntry[0], nY + pnGroupEntry[1], pLvlSubTxt);
+        int nSubWallFlags = Outdoors::sGetPrimaryWallGridFlags(nX + pnGroupEntry[0], nY + pnGroupEntry[1], pLvlSubTxt);
         if (nSubWallFlags & 1) {
           int nRoomWallFlags = DrlgGrid::GetGridFlags(pDrlgUnkn->apWallGrids[0], nX + nRoomX, nY + nRoomY);
           if (!(nRoomWallFlags & 1)) {
@@ -1404,8 +1399,8 @@ void __stdcall CheckAll(D2DrlgWallLayerGridsStrc * pWallLayerGrids, D2LvlSubTxt 
 }
 
 // DRLG outdoor preset placement - place multiple preset objects without overlap checking all positions
-// codegen-chosen: file-local and never inlined, beside its only caller; as an external function VC8 schedules its entry loads differently
-static __attribute__((noinline)) void __stdcall DoNotCheckAll(D2DrlgWallLayerGridsStrc * pRoomCtx, D2LvlSubTxt * pSubTxt) {
+// codegen-chosen: file-local beside its only caller so VC8 keeps the entry load order
+static void __stdcall DoNotCheckAll(D2DrlgWallLayerGridsStrc * pRoomCtx, D2LvlSubTxt * pSubTxt) {
     D2RoomExStrc* pRoomEx = pRoomCtx->pRoomEx;
     D2PoolManagerStrc* pMemory = pRoomEx->pLevel->pDrlg->pMemoryPool;
     D2DrlgFileStrc* pDsOneFile = pSubTxt->pDrlgFile;
@@ -1487,19 +1482,5 @@ void __fastcall SubTypeWpShrine(D2DrlgWallLayerGridsStrc * pWallLayerGrids) {
       pLvlSubTxtRecord++;
     }
 }
-
-} // namespace D2Common::Drlg
-
-namespace D2Common::Drlg::RoomTile {
-
-static void * keep_0066d800 = (0 ? (MiniMapToTileScreen(*(int * *)0, *(int * *)0), (void *)0) : (void *)0);
-static void * keep_0066dc10 = (0 ? (sWorldToTileScreenPos(*(D2DrlgTileDataStrc * *)0, *(D2RoomExStrc * *)0, *(int *)0, *(int *)0), (void *)0) : (void *)0);
-static void * keep_0066f180 = (0 ? (ClearSelectTileListsInline(*(D2RoomExStrc * *)0), (void *)0) : (void *)0);
-
-} // namespace D2Common::Drlg::RoomTile
-
-namespace D2Common::Drlg {
-
-static void * keep_0066f350 = (0 ? (sGetSecondaryFloorGridFlags(*(int32_t *)0, *(int32_t *)0, *(D2LvlSubTxt * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Common::Drlg

@@ -42,7 +42,6 @@ void __fastcall ConvertToLowercase(char * szString);
 int32_t __stdcall IniFindConfigValueIndex(uint8_t * pbArgName);
 uint32_t __fastcall IniIsDelimiterChar(char cChar);
 int __fastcall IniParseCommandLineArg(uint8_t * pbArgName, char * szCmdLine, char * pOutValue);
-void __stdcall CloseDiablo();
 void __thiscall ParseCommandLineAndPutIntoD2IniData(char * szText, struct D2IniConfigStrc * pD2IniData);
 void __fastcall InitD2IniAndIgnorelist(struct D2IniConfigStrc * D2IniData, char * szCommandLine);
 // Dispatch current app mode via ApplicationBootstrapArray: init -> run -> shutdown for selected mode.
@@ -64,8 +63,6 @@ void __fastcall PreInitApplication(int32_t argc, char * * argv);
 // lpServiceProc in StartDiablo2ServerAsService, so it is an LPSERVICE_MAIN_FUNCTIONA.
 void __stdcall ServiceMainCallback(DWORD dwNumServicesArgs, LPSTR * lpServiceArgVectors);
 BOOL StartDiablo2ServerAsService();
-// WinMain: decide server/service vs client, load advapi, then PreInitApplication.
-int32_t __stdcall WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine, int32_t nShowCmd);
 #endif // D2_MODULE_Game
 // 4 internal functions (defined in .cpp)
 

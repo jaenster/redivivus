@@ -1863,44 +1863,6 @@
       "dh": "5714f90f"
     },
     {
-      "name": "CUnitEventDispatchCallbacks",
-      "address": "004dc210",
-      "lines": [
-        {
-          "line": 1,
-          "address": "004dc210"
-        }
-      ],
-      "namespace": "D2Client",
-      "calledFunctions": [
-        "CUnitEventDispatchCallbacks"
-      ],
-      "usedTypes": [
-        "D2CUnitEventStrc",
-        "D2UnitStrc",
-        "int32_t"
-      ],
-      "dh": "1f8c7b1e",
-      "paramStorage": [
-        [
-          "nClientEvent",
-          "ECX:4"
-        ],
-        [
-          "pOwnerUnit",
-          "EDX:4"
-        ],
-        [
-          "pMissile",
-          "Stack[0x4]:4"
-        ],
-        [
-          "dwParam4",
-          "Stack[0x8]:4"
-        ]
-      ]
-    },
-    {
       "name": "UIGetDialogLineCount",
       "address": "004e0650",
       "lines": [

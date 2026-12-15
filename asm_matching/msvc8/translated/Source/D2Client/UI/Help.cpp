@@ -46,7 +46,7 @@ int32_t __stdcall GetSeenHelpMenuValue() {
     return bSeenHelpMenu;
 }
 
-static void __stdcall SetSeenHelpMenu(BOOL bSeenHelpMenu) {
+static inline void __stdcall SetSeenHelpMenu(BOOL bSeenHelpMenu) {
     Help::bSeenHelpMenu = bSeenHelpMenu;
     Storm::Source::SReg::SRegSaveValue("Diablo II", "Help Menu", 1, bSeenHelpMenu);
 }
@@ -311,7 +311,7 @@ void __stdcall HideMiniPanel() {
     gbMiniPanel = 0;
 }
 
-static BOOL __stdcall sMouseIsInRange(int32_t nX, int32_t nY, int32_t nSizeX, int32_t nSizeY) {
+static inline BOOL __stdcall sMouseIsInRange(int32_t nX, int32_t nY, int32_t nSizeX, int32_t nSizeY) {
     int nMouseX = Cursor::GetMouseX();
     int nMouseY = Cursor::GetMouseY();
     if (nMouseX >= nX && nMouseX <= nX + nSizeX && nMouseY >= nY - nSizeY && nMouseY <= nY) {
@@ -386,11 +386,7 @@ void __stdcall InputHelpScrollButtonDown(D2UIMouseMsgStrc * pMsg) {
       return;
     }
 
-    int nBottomY = Inv::ScreenSizeY - 0xa0;
-    int nLeftX = ui::ScreenSizeX - 0x4b;
-    int nMouseX = Cursor::GetMouseX();
-    int nMouseY = Cursor::GetMouseY();
-    if (nMouseX < nLeftX || nMouseX > nLeftX + 0x23 || nMouseY < nBottomY - 0x24 || nMouseY > nBottomY) {
+    if (!sMouseIsInRange(ui::ScreenSizeX - 0x4b, Inv::ScreenSizeY - 0xa0, 0x23, 0x24)) {
       return;
     }
 
@@ -406,18 +402,13 @@ void __stdcall InputHelpScrollButtonUp(D2UIMouseMsgStrc * pMsg) {
       return;
     }
 
-    int nBottomY = Inv::ScreenSizeY - 0xa0;
-    int nLeftX = ui::ScreenSizeX - 0x4b;
-    int nMouseX = Cursor::GetMouseX();
-    int nMouseY = Cursor::GetMouseY();
-    if (nMouseX < nLeftX || nMouseX > nLeftX + 0x23 || nMouseY < nBottomY - 0x24 || nMouseY > nBottomY) {
+    if (!sMouseIsInRange(ui::ScreenSizeX - 0x4b, Inv::ScreenSizeY - 0xa0, 0x23, 0x24)) {
       return;
     }
 
     ui::SetUIFlag(UI_HELPSCREENBTN, UI_RESET, 0);
     ui::SetUIFlag(UI_HELPSCREEN, UI_TOGGLE, 0);
-    bSeenHelpMenu = 1;
-    Storm::Source::SReg::SRegSaveValue("Diablo II", "Help Menu", 1, 1);
+    SetSeenHelpMenu(1);
     gpHelpScrollButtonDown = 0;
     pMsg->bHandled = 1;
     pMsg->dwResult = 0;
@@ -941,23 +932,8 @@ void __stdcall OnEscapeOrSpace(D2UIMouseMsgStrc * pMsg) {
     gbMiniPanel = 0;
 }
 
-// 1.14d mac: 000a8680
-void __fastcall SetUIVarW(eD2UIvars eUIVar, eD2UIvarsSetType eUIVarSetType, uint32_t dwArg1) {
-    DWORD dwUnused;
-    ui::SetUIFlag(eUIVar, eUIVarSetType, dwUnused);
-    if (!gbMiniPanel) {
-      return;
-    }
-
-    ui::SetUIFlag(UI_MINIPANEL, UI_RESET, 0);
-    gbMiniPanel = 0;
-}
-
 void __stdcall MiniPanelKey2(D2UIMouseMsgStrc * pMsg) {
 
 }
-
-static void * keep_00494300 = (0 ? (SetSeenHelpMenu(*(BOOL *)0), (void *)0) : (void *)0);
-static void * keep_00494ff0 = (0 ? (sMouseIsInRange(*(int32_t *)0, *(int32_t *)0, *(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Client::UI::Help

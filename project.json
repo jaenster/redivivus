@@ -770,7 +770,7 @@
     "crashy": {
       "kind": "3rdparty",
       "namespaces": [
-        "Fog::_3rdparty::crashy"
+        "crashy"
       ],
       "dir": "3rdparty/crashy",
       "linkOrder": 0,
@@ -789,7 +789,7 @@
       ],
       "exceptions": [],
       "strict": false,
-      "description": "The 1.14 crash-report library (Fog::_3rdparty::crashy)."
+      "description": "The 1.14 crash-report library (namespace ::crashy)."
     },
     "D2Headers": {
       "kind": "headers-only",

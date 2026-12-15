@@ -740,7 +740,7 @@ BOOL __fastcall CubeSpecialOutput2(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
 
 // D2ApplyPercent as CubeGenerateOutput expanded it in place.
 // steer-ok: 00565ab0 expands the ratio in place (cmp 0x100000, and -16, cmp 0x640, __alldiv) and has no call to 00483360
-static D2_FORCEINLINE int32_t CUBE_ApplyPercent(int32_t nValue, int32_t nPercent, int32_t n100Percent) {
+static inline int32_t CUBE_ApplyPercent(int32_t nValue, int32_t nPercent, int32_t n100Percent) {
     if (!n100Percent) {
       return 0;
     }
@@ -1616,7 +1616,7 @@ static void __stdcall sCreateStructure0xc(::SGAMEDATA * pGame, int nUID, uint32_
 }
 
 // Walks pUnit's trade copy item-pair list to its end without acting on any entry.
-static D2_FORCEINLINE void WalkUidPairs(D2UnitStrc * pUnit) {
+static inline void WalkUidPairs(D2UnitStrc * pUnit) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
     if (pPlayerData && pPlayerData->pTradeCopyInventory) {
       for (D2TradeItemUidPairStrc* pUidPair = pPlayerData->pTradeCopyInventory->pUidPairList; pUidPair; pUidPair = pUidPair->pNext) {}
@@ -1721,7 +1721,7 @@ int32_t __fastcall CopyInventory(D2UnitStrc * pUnit, uint8_t * pBuffer, int32_t 
     return pTradeCopy->nSaveSize;
 }
 
-using ::D2Common::Units::GetClassIdInline;
+using ::D2Common::Units::GetClassId;
 // Server-side guard and initiator for a player-to-player trade session. Verifies both parties are alive (flag 0x800000 clear), Diablo has not been killed (classic trade restriction), the other player's trade inventory exists, and no prohibited item (monster-dropped or quest item with the "box" cube exception) is being offered. On success sets both players' dwTradeState to 7, fires event 0xD on the next frame for each, and sends NET packet 0x77 opcode 6 (TradeAccepted) to both clients. Returns 1 if the offered item needs re-validation, 0 if trade is blocked, or <5 trade-state guard on early-out paths.
 // @sourcefile .\PLAYER\PlrTrade.cpp
 // 1.14d mac: 0021254a
@@ -1775,7 +1775,7 @@ uint32_t __fastcall PlrTradeCheckAndInitiateTrade(::SGAMEDATA * pGame, D2UnitStr
           bTradeAllowed = 0;
         }
         if (pItemUnit && UnitGetType(pItemUnit) == UNIT_ITEM) {
-          pItemTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(GetClassIdInline(pItemUnit));
+          pItemTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(GetClassId(pItemUnit));
           if (pItemTxt->bQuest != '\0') {
             /* box */ if (pItemTxt->dwCode == 0x20786f62) {
               _bInteractValid = sCubeHasAnyItemsInCube(pUnit);
@@ -2325,8 +2325,8 @@ void __fastcall PlrTradeAddItemToTrade(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
     }
 
     D2UnitStrc* pClonedItem = ITEMS::Items::Drop::DuplicateFromSerializedData(pGame, pItem, nullptr, 0);
-    const int32_t nClonePosX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pItem);
-    const int32_t nClonePosY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pItem);
+    const int32_t nClonePosX = D2Common::Units::GetXPosFromDynamicPathUnit(pItem);
+    const int32_t nClonePosY = D2Common::Units::GetYPosFromDynamicPathUnit(pItem);
     D2Common::Units::ChangeAnimMode(pClonedItem, 4);
     D2Common::ITEMS::Items::SetItemDataPage(pClonedItem, INVPAGE_TRADEGRID1);
 
@@ -2483,6 +2483,5 @@ void __fastcall RestoreInventoryAfterTrade(::SGAMEDATA * pGame, D2UnitStrc * pUn
     GAME::Event::SetEvent(pGame, pUnit, UNITEVENTCALLBACK_REFRESHVENDOR, pGame->dwGameFrame + 1, 0, 0);
 }
 
-static void * keep_005673a0 = (0 ? (WalkUidPairs(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Game::PLAYER::PlayerTrade

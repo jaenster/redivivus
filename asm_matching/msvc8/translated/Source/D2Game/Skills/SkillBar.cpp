@@ -923,7 +923,7 @@ BOOL __fastcall DeactivateAndRestoreCollision(::SGAMEDATA * pGameStrc, D2UnitStr
       return 0;
     }
 
-    int bIsPlayerUnit = D2Common::Units::GetTypeInline(pUnit) == UNIT_PLAYER;
+    int bIsPlayerUnit = D2Common::Units::GetType(pUnit) == UNIT_PLAYER;
     int nCollisionFlag = bIsPlayerUnit ? 0x80 : 0x100;
     int nMoveTestMask = bIsPlayerUnit ? 0x1c09 : 0x3c01;
     if (nCollideX && nCollideY) {
@@ -1108,8 +1108,8 @@ static BOOL __stdcall sFindValidLeapTarget(D2UnitStrc * pUnit, int32_t nSkillLvl
       return 0;
     }
 
-    int32_t nSrcX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
-    int32_t nSrcY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
+    int32_t nSrcX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+    int32_t nSrcY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
     int32_t nMaxLeapRange = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->aurarangecalc, eSkill, nSkillLvl);
 
     int32_t nDist = D2Common::Collision::GetDistanceToXY(pUnit, *pnTargetX, *pnTargetY);
@@ -1199,7 +1199,7 @@ static BOOL __stdcall sCanTargetPosition(D2UnitStrc * pUnit, int32_t nX, int32_t
     return 1;
 }
 
-using ::D2Common::Units::GetTypeInline;
+using ::D2Common::Units::GetType;
 using ::D2Common::Units::GetGUIDInline;
 // Server-side skill StFunc 40: start/setup handler for a charge-leap movement skill (e.g. Leap/Charge). Validates the skill id and the unit's current skill. For player units it resolves the target/cursor position and validates it (sCanTargetPosition / sFindValidLeapTarget). For monster units it derives a leap-past destination from the target's position (or cursor) and finds free collision coordinates. It then reserves the destination room, adds a COLLIDE_PLAYER collision marker at the landing point, sets the unit uninterruptible + STATE_skill_move, and stores the destination X/Y (and target type/GUID for monsters) into the skill params with flag 0x80. Returns TRUE on success, FALSE if validation fails (clearing the current skill).
 // 1.14d mac: 00251552
@@ -1294,7 +1294,7 @@ BOOL __fastcall SrvStFuncLeap(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills
     if (bIsMonsterUnit) {
       pTarget = UNIT::SUnit::GetTargetEx(pGame2, pUnit);
       if (pTarget) {
-        D2Common::Skills::SetParam3(pSkill, GetTypeInline(pTarget));
+        D2Common::Skills::SetParam3(pSkill, GetType(pTarget));
         D2Common::Skills::SetParam4(pSkill, GetGUIDInline(pTarget));
       }
     }
@@ -1579,7 +1579,7 @@ BOOL __fastcall SrvStFuncLeapAttack(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2
     D2Common::Skills::SetParam1(pSkill, eSkill);
     D2Common::Skills::SetParam2(pSkill, nDestY);
     if (pTarget) {
-      D2Common::Skills::SetParam3(pSkill, GetTypeInline(pTarget));
+      D2Common::Skills::SetParam3(pSkill, GetType(pTarget));
       D2Common::Skills::SetParam4(pSkill, GetGUIDInline(pTarget));
     } else {
       D2Common::Skills::SetParam3(pSkill, 6);

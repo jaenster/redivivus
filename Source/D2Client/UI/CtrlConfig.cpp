@@ -466,9 +466,11 @@ void __stdcall InitStatDescriptionPointers() {
 #define UI_CTRLCFG_TRACK_SPAN() (UI_CTRLCFG_TRACK_BOTTOM() - UI_CTRLCFG_TRACK_TOP() - UI_CTRLCFG_THUMB_HEIGHT())
 #define UI_CTRLCFG_VISIBLE_LINES() (((UI_CTRLCFG_LIST_TOP() + 0x136) - (UI_CTRLCFG_LIST_TOP() + 0x28)) / 0x12)
 
+// The scroll steps of the key-binding list. Its own scroll handlers call it;
+// ControlConfigCalcColumnBounds expands it.
 inline int __stdcall GetControlConfigRowCount() {
     int nRows = gnUICtrlConfigTotalRows;
-    for (int i = 0; i < UI_CTRLCFG_VISIBLE_LINES(); i++) {
+    for (int i = 0; i < UI_GetConfigVisibleLines(); i++) {
       if (--nRows <= 0) {
         return 0;
       }
@@ -709,7 +711,7 @@ static int sIsMouseBelowScrollThumb(int32_t nMouseX, int32_t nMouseY) {
 
 // Returns TRUE when (nMouseX, nMouseY) is over one of the control-config tabs: sGetControlConfigTabIndex(nMouseX@ESI, nMouseY@EDX) != 3 (SETNZ at 004a4a0a).
 // Was code outside any function; no direct reference reaches it in 1.14d.
-static BOOL IsMouseOverControlConfigTab(int32_t nMouseX, int32_t nMouseY) {
+static inline BOOL IsMouseOverControlConfigTab(int32_t nMouseX, int32_t nMouseY) {
     int32_t nTabIndex = sGetControlConfigTabIndex(nMouseX, nMouseY);
     return (uint32_t)(nTabIndex != 3);
 }
@@ -732,7 +734,7 @@ static uint32_t sIsControlConfigCellClickable(int32_t nMousePosX, int32_t nMouse
 
 // Returns TRUE when gnUICtrlConfigActiveButton is not 3 (none) and the tab under (nMouseX@ESI, nMouseY@EDX) is that button (004a4a87, 004a4a91); the same test sConfigHandleMouseClick makes inline at 004a5ead.
 // Was code outside any function; no direct reference reaches it in 1.14d.
-static BOOL IsMouseOverActiveControlConfigButton(int32_t nMouseX, int32_t nMouseY) {
+static inline BOOL IsMouseOverActiveControlConfigButton(int32_t nMouseX, int32_t nMouseY) {
     int nActiveButton = gnUICtrlConfigActiveButton;
     if (gnUICtrlConfigActiveButton != 3) {
       int32_t nTabIndex;
@@ -776,7 +778,7 @@ void __stdcall UpdateConfigControlsState(int32_t nMouseXStack, int32_t nMouseYSt
     int bAboveThumb = sIsMouseOnScrollBar(nMouseXStack, nMouseYStack);
     int bOnThumb = sIsMouseOnScrollThumb(nMouseXStack, nMouseYStack);
     int bBelowThumb = sIsMouseBelowScrollThumb(nMouseXStack, nMouseYStack);
-    int bOnButton = sGetControlConfigTabIndex(nMouseXStack, nMouseYStack) != 3;
+    int bOnButton = IsMouseOverControlConfigTab(nMouseXStack, nMouseYStack);
     if (AreOtherControlConfigRegionsIdle(7) && !bInList && !bOnUpArrow && !bOnDownArrow && !bAboveThumb && !bOnThumb && !bBelowThumb && !bOnButton) {
       gnUICtrlConfigButton3State = gnUICtrlConfigMouseButtonState;
       return;
@@ -892,18 +894,6 @@ void ControlConfigRevertAndClose() {
 }
 
 // 1.14d mac: 000cc609
-// codegen-chosen: a forced-inline twin of GetControlConfigRowCount, which the original expands here
-static __forceinline int UI_GetControlConfigRowCountInline() {
-    int nRows = gnUICtrlConfigTotalRows;
-    for (int i = 0; i < UI_GetConfigVisibleLines(); i++) {
-      if (--nRows <= 0) {
-        return 0;
-      }
-    }
-
-    return nRows;
-}
-
 void __stdcall ControlConfigCalcColumnBounds() {
     const int32_t nPrevFont = D2Win::Src::D2WinFont::SetAndReturnLastFont(0xd);
     // codegen-chosen: the panel geometry recomputed per column; the column count divides unsigned
@@ -917,7 +907,7 @@ void __stdcall ControlConfigCalcColumnBounds() {
     }
     D2Win::Src::D2WinFont::SetAndReturnLastFont(nPrevFont);
 
-    gnUICtrlConfigScrollPosition = (UI_GetConfigListRows() * 0x12 - gnUICtrlConfigScrollMaxLines * 12 - 0x4e) * gnUICtrlConfigScrollOffset / UI_GetControlConfigRowCountInline() + UI_GetConfigListTop() + 0x2f;
+    gnUICtrlConfigScrollPosition = (UI_GetConfigListRows() * 0x12 - gnUICtrlConfigScrollMaxLines * 12 - 0x4e) * gnUICtrlConfigScrollOffset / GetControlConfigRowCount() + UI_GetConfigListTop() + 0x2f;
 }
 
 // 1.14d mac: 000cc533
@@ -1288,7 +1278,6 @@ void __stdcall ConfigKeyBindModeCancelAndRevert() {
 // Control config click handler. Reads mouse button from params, updates g_nControlConfigMouseButtonState[0] to track primary button state. Entry point for config UI mouse interaction.
 // ECX is not an argument: first written at 004a5e6e (MOV ECX,EBX) before any read.
 static void sConfigHandleMouseClick(int32_t nMouseX, int32_t nMouseY) {
-    int32_t nTabIndex;
     if (gaControlConfigRegionMouseState[0]) {
       uint32_t bCellClickable;
       bCellClickable = sIsControlConfigCellClickable(nMouseX, nMouseY);
@@ -1298,13 +1287,9 @@ static void sConfigHandleMouseClick(int32_t nMouseX, int32_t nMouseY) {
       }
     }
 
-    int nActiveButton = gnUICtrlConfigActiveButton;
-    if (gaControlConfigRegionMouseState[6] && gnUICtrlConfigActiveButton != 3) {
-      nTabIndex = sGetControlConfigTabIndex(nMouseX, nMouseY);
-      if (nTabIndex == nActiveButton) {
-        g_UIConfigTabTable[nActiveButton].pfnAction();
-        Sound::SoundPlaySound(SOUND_CURSOR_SELECT, nullptr, 0, 0, 0);
-      }
+    if (gaControlConfigRegionMouseState[6] && IsMouseOverActiveControlConfigButton(nMouseX, nMouseY)) {
+      g_UIConfigTabTable[gnUICtrlConfigActiveButton].pfnAction();
+      Sound::SoundPlaySound(SOUND_CURSOR_SELECT, nullptr, 0, 0, 0);
     }
 
     gnUICtrlConfigButton3State = 0;
@@ -1537,9 +1522,5 @@ void __stdcall InputConfigMouseWheelScroll(D2UIMouseMsgStrc * pMsg) {
 void StaticInitGnUICtrlConfigScrollPosition() {
     gnUICtrlConfigScrollPosition = (WindowSizeY - 0x1a4) / 2 + 0x2f;
 }
-
-static void * keep_004a4a00 = (0 ? (IsMouseOverControlConfigTab(*(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
-static void * keep_004a4a80 = (0 ? (IsMouseOverActiveControlConfigButton(*(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
-static void * keep_004a4aa0 = (0 ? (AreOtherControlConfigRegionsIdle(*(int32_t *)0), (void *)0) : (void *)0);
 
 } // namespace D2Client::UI::ui

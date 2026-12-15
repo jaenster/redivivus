@@ -233,6 +233,59 @@ uint8_t gaSkillLevelCaps[60] = {
     0x0
 }; D2_GLOBAL_GUARD(gaSkillLevelCaps, "gaSkillLevelCaps");
 void* gapSkillDispatchTableBase = (void*)&gaSkillLevelCaps; D2_GLOBAL_GUARD(gapSkillDispatchTableBase, "gapSkillDispatchTableBase");
+// Component token lists and two tables that select a list by component. No code reads them.
+struct D2ComponentTokenListsStrc {
+    int aHead[7];
+    int aLimb[3];
+    int aRightHand[10];
+    int aShield[5];
+    int aNone[9];
+    int aSpare[3];
+    int aTorso[3];
+    int aArmor[3];
+    int * apByComponent[16];
+    int aAlternateNone[8];
+    int aAlternateSpare[3];
+    int nAlternateLeftHand;
+    int * apAlternateByComponent[16];
+};
+D2ComponentTokenListsStrc gComponentTokenLists_007415f4 = {
+    { 0x2074696c, 0x2074696c, 0x20736564, 0x20736564, 0x20797668, 0x20797668, 0x20797668 },
+    { 0x2074696c, 0x20736564, 0x20797668 },
+    { 0x20657861, 0x20657861, 0x20616c66, 0x20616c66, 0x20786168, 0x20786168, 0x2063616d, 0x2063616d, 0x206d6373, 0x206d6373 },
+    { 0x0, 0x20637562, 0x2067726c, 0x2074696b, 0x206c6d73 },
+    { 0x0 },
+    { 0x2074696c, 0x20736564, 0x20797668 },
+    { 0x2074696c, 0x2064656d, 0x20797668 },
+    { 0x2074696c, 0x20736564, 0x20797668 },
+    {
+        gComponentTokenLists_007415f4.aHead,
+        gComponentTokenLists_007415f4.aTorso,
+        gComponentTokenLists_007415f4.aLimb,
+        gComponentTokenLists_007415f4.aLimb,
+        gComponentTokenLists_007415f4.aLimb,
+        gComponentTokenLists_007415f4.aRightHand,
+        nullptr,
+        gComponentTokenLists_007415f4.aShield,
+        gComponentTokenLists_007415f4.aNone,
+        gComponentTokenLists_007415f4.aNone
+    },
+    { 0x0 },
+    { 0x2074696c, 0x20736564, 0x20797668 },
+    0x20776273,
+    {
+        gComponentTokenLists_007415f4.aArmor,
+        gComponentTokenLists_007415f4.aTorso,
+        gComponentTokenLists_007415f4.aArmor,
+        gComponentTokenLists_007415f4.aArmor,
+        gComponentTokenLists_007415f4.aArmor,
+        nullptr,
+        &gComponentTokenLists_007415f4.nAlternateLeftHand,
+        nullptr,
+        gComponentTokenLists_007415f4.aAlternateNone,
+        gComponentTokenLists_007415f4.aAlternateNone
+    }
+}; D2_GLOBAL_GUARD(gComponentTokenLists_007415f4, "gComponentTokenLists_007415f4");
 static D2ItemSpellStrc ITEMSPELLFUNCS[31] = {
     {
         /* .pSpellInit = */ nullptr,
@@ -470,7 +523,7 @@ int32_t __fastcall MonRegionRollRandomMonsterType(::SGAMEDATA * pGame, D2Monster
       D2LevelsTxt* pLevelsTxt = D2Common::DATATBLS::LvlTbls::LevelsGetLine(pMonsterRegion->eLevelId);
       if (pLevelsTxt->nValidUMonCount) {
         const int32_t nMonsterId = pLevelsTxt->umon[D2Common::Seed::RandomRandomNumberSelector(pSeed, (uint8_t)pLevelsTxt->nValidUMonCount)];
-        *ppMonStatLine = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(nMonsterId);
+        *ppMonStatLine = D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(nMonsterId);
         return nMonsterId;
       }
 
@@ -495,14 +548,14 @@ int32_t __fastcall MonRegionRollRandomMonsterType(::SGAMEDATA * pGame, D2Monster
     }
 
     short nMonsterId = pMonData->nClassId;
-    D2MonStatsTxt* pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(nMonsterId);
+    D2MonStatsTxt* pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(nMonsterId);
     if (pMonStatsTxt && pMonStatsTxt->spawn >= 0 && pMonStatsTxt->aFlagBytes[2] & (uint8_t)Fog::BitBuffer::gadwBitMasks[7]) {
       if ((int)(D2_SeedRoll(pSeed) % 100) > byBaseClassChance) {
         nMonsterId = pMonStatsTxt->spawn;
       }
     }
 
-    *ppMonStatLine = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(nMonsterId);
+    *ppMonStatLine = D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(nMonsterId);
     return nMonsterId;
 }
 
@@ -710,7 +763,7 @@ BOOL __fastcall TownPortalScrollSpell(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
 // Applies a consumed potion/consumable item's effects to pUnit. Looks up the item's ItemsTxt line, computes the effect duration (ITEMS_SearchItemCodeTable) and its state, then iterates the item's up-to-3 stat columns: each stat value is difficulty-scaled (potion value/regen), optionally doubled by a random crit roll vs the relevant attribute, and value-shifted. Instant stats (hp/mana) are added directly (capped at maxstat, with blood-golem leech for life); over-time stats are blended into a state-backed timed stat list (allocating/attaching one and scheduling regen/expire events). If HP changed on a player it sends the 0xAB hp-percent update when the delta exceeds 4. pItem is the consumed item unit (its +4 nClassId selects the ItemsTxt row).
 // 1.14d mac: 0025b174
 BOOL __fastcall ItemApplyConsumableEffects(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pItem, D2UnitStrc * pTarget, int nX, int nY, eD2Skills eSkill) {
-    D2ItemsTxt* pItemTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(D2Common::Units::GetClassIdInline(pItem));
+    D2ItemsTxt* pItemTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(D2Common::Units::GetClassId(pItem));
     if (!pItemTxt) {
       return FALSE;
     }
@@ -739,7 +792,7 @@ BOOL __fastcall ItemApplyConsumableEffects(::SGAMEDATA * pGame, D2UnitStrc * pUn
         break;
       }
 
-      D2ItemStatCostTxt* pStatCost = D2Common::ITEMS::Items::TXT_ItemStatCost_GetLineInline((eD2UnitStat)nStat);
+      D2ItemStatCostTxt* pStatCost = D2Common::DATATBLS::ItemStats::ItemStatCostGetLine((eD2UnitStat)nStat);
       if (!pStatCost) {
         continue;
       }
@@ -856,7 +909,7 @@ BOOL __fastcall ItemApplyConsumableEffects(::SGAMEDATA * pGame, D2UnitStrc * pUn
 // Applies a consumable/charm item's regen-and-stat effects to a unit. Reads the item's ItemsTxt (state + up to 3 stat entries), scales each value by valshift (mana/hp regen pre-shifted by 8), and either adds the stat instantly (clamped to its maxstat) or, for timed buffs, allocates/refreshes a state stat-list on the unit averaging the new value with any remaining buff. Player hitpoint/hpregen gains route through BloodGolemLifeLeech; on hp change for players, sends a 0xAB hp-percent update packet. Server-side. Returns bApplied: TRUE if any stat was applied (EAX from [EBP-0x1c] at 005beaa6).
 // 1.14d mac: 0025b6ab
 BOOL __fastcall ItemApplyConsumableEffectsSimple(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pItem, D2UnitStrc * pTarget, int nX, int nY, eD2Skills eSkill) {
-    D2ItemsTxt* pItemTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(D2Common::Units::GetClassIdInline(pItem));
+    D2ItemsTxt* pItemTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(D2Common::Units::GetClassId(pItem));
     if (!pItemTxt) {
       return FALSE;
     }
@@ -884,7 +937,7 @@ BOOL __fastcall ItemApplyConsumableEffectsSimple(::SGAMEDATA * pGame, D2UnitStrc
         break;
       }
 
-      D2ItemStatCostTxt* pStatCost = D2Common::ITEMS::Items::TXT_ItemStatCost_GetLineInline((eD2UnitStat)nStat);
+      D2ItemStatCostTxt* pStatCost = D2Common::DATATBLS::ItemStats::ItemStatCostGetLine((eD2UnitStat)nStat);
       if (!pStatCost) {
         continue;
       }
@@ -971,8 +1024,8 @@ BOOL __fastcall ItemApplyConsumableEffectsSimple(::SGAMEDATA * pGame, D2UnitStrc
     return bApplied;
 }
 
-// codegen-chosen: a forced-inline itemstatcost.txt lookup with the bounds tested as two early returns, as the original's accessor writes it.
-static D2_FORCEINLINE D2ItemStatCostTxt * SKILLITEM_GetItemStatCostLine(int nStat) {
+// codegen-chosen: test the two itemstatcost.txt bounds in separate early returns
+static inline D2ItemStatCostTxt * SKILLITEM_GetItemStatCostLine(int nStat) {
     if (nStat < 0) {
       return nullptr;
     }
@@ -985,7 +1038,7 @@ static D2_FORCEINLINE D2ItemStatCostTxt * SKILLITEM_GetItemStatCostLine(int nSta
 // Item-skill handler that restores a percentage of capped stats (e.g. healing/mana/rejuvenation potions). Looks up the item's ItemsTxt row, reads its state (wState) and a duration via ITEMS_SearchItemCodeTable. Iterates up to 3 stat slots encoded in the item's szCode block: for each, scales the stat's max value by a percent (D2ApplyPercent), applies BloodGolemLifeLeech adjustment when restoring HP/HP-regen on a player. If duration<=0 the restore is instant (AddUnitStat, clamped to max). If duration>0 it instead attaches/refreshes a timed state-list, blending the buffed amount over remaining frames and registering regen timer events. After processing all slots, if HP was modified on a player it sends the new HP-percent (UnitQueuePacket 0xAB) and updates UNITSTAT_last_sent_hp_pct. Returns bApplied: TRUE if any stat was applied (EAX from [EBP-0x24] at 005bed90).
 // 1.14d mac: 0025bb09
 BOOL __fastcall ItemApplyPercentRestoration(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pItem, D2UnitStrc * pTarget, int nX, int nY, eD2Skills eSkill) {
-    D2ItemsTxt* pItemTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(D2Common::Units::GetClassIdInline(pItem));
+    D2ItemsTxt* pItemTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(D2Common::Units::GetClassId(pItem));
     if (!pItemTxt) {
       return 0;
     }
@@ -1023,8 +1076,7 @@ BOOL __fastcall ItemApplyPercentRestoration(::SGAMEDATA * pGame, D2UnitStrc * pU
             case UNITSTAT_hitpoints:
               bHpModified = TRUE;
             case UNITSTAT_hpregen:
-              // codegen-chosen: the player tests written as the original's zero tests of the unit type.
-              if (!D2Common::Units::GetType(pUnit)) {
+              if (D2Common::Units::GetType(pUnit) == UNIT_PLAYER) {
                 nAddValue = SkillNec::BloodGolemLifeLeech(pGame, pUnit, nAddValue);
               }
               break;
@@ -1048,7 +1100,7 @@ BOOL __fastcall ItemApplyPercentRestoration(::SGAMEDATA * pGame, D2UnitStrc * pU
 
               D2Common::Stats::StatsEx::SetState(pStatList, eState);
               D2Common::DATATBLS::ItemStats::SetState(pUnit, eState, 1);
-              if (D2Common::Units::GetType(pUnit)) {
+              if (D2Common::Units::GetType(pUnit) != UNIT_PLAYER) {
                 GAME::Event::RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_STATREGEN, 0);
                 GAME::Event::SetEvent(pGame, pUnit, 3, pGame->dwGameFrame + 1, 0, 0);
               }
@@ -1315,8 +1367,8 @@ BOOL __fastcall CastExplosivePotionSkill(::SGAMEDATA * pGame, D2UnitStrc * pUnit
     return bResult;
 }
 
-using ::D2Common::Units::GetTypeInline;
-using ::D2Common::Units::GetClassIdInline;
+using ::D2Common::Units::GetType;
+using ::D2Common::Units::GetClassId;
 // Resolves and invokes the item-spell handler for using a book/scroll/charged item. Determines the spell index: for Book/Scroll item types it reads the Books.txt line (via magic-suffix) else falls back to Items.txt dwPSpell. Indexes the global ITEMSPELLFUNCS table; if not flagged ITEMFLAG_CURSOR runs the pSpellInit callback, otherwise sets the cursor flag and runs pSpellDestroy. Clears the cursor flag and notifies the client when a callback returns 0. Returns 0 on early reject/handled-init; returns the destroy callback result otherwise.
 // @sourcefile .\SKILLS\SkillItem.cpp
 // 1.14d mac: 00258a80
@@ -1335,7 +1387,7 @@ int32_t __fastcall DispatchItemSpell(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
     if (UnitGetType(pUnit) != UNIT_PLAYER && UnitGetType(pUnit) != UNIT_MONSTER) {
       return 0;
     }
-    if (!pItem || GetTypeInline(pItem) != UNIT_ITEM) {
+    if (!pItem || GetType(pItem) != UNIT_ITEM) {
       return 0;
     }
 
@@ -1355,7 +1407,7 @@ int32_t __fastcall DispatchItemSpell(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
     }
 
     D2ItemsTxt* pItemTxt;
-    pItemTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(GetClassIdInline(pUnit_00));
+    pItemTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(GetClassId(pUnit_00));
     if (pItemTxt) {
       nSpellIdx = pItemTxt->dwPSpell;
     }
@@ -1519,21 +1571,13 @@ void __fastcall DeactivateAura(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t 
     GAME::Event::RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_PERIODICSTATS, nOwnerGUID);
 }
 
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_2(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlags >> 2 & 1;
-}
-
 // 1.14d mac: 0025919b
 BOOL __fastcall ItemEventPhysDamageOnAttacked(::SGAMEDATA * pGame, uint32_t nUnitEvent, D2UnitStrc * pUnit, D2UnitStrc * pTarget, D2DamageStrc * pDamage, uint32_t eSkill, int32_t nSkillLvl) {
     D2DamageStrc sDamage;
     if (!pUnit || !pTarget) {
       return 0;
     }
-    if (!FlagBit_D2UnitStrc_eUnitFlags_2(pTarget)) {
+    if (!D2Common::Units::CheckFlags(pTarget, UNITFLAG_CANBEATTACKED)) {
       return 0;
     }
 
@@ -1557,7 +1601,7 @@ BOOL __fastcall ItemEventLightningDamageOnAttacked(::SGAMEDATA * pGame, uint32_t
     if (!pUnit || !pTarget) {
       return 0;
     }
-    if (!FlagBit_D2UnitStrc_eUnitFlags_2(pTarget)) {
+    if (!D2Common::Units::CheckFlags(pTarget, UNITFLAG_CANBEATTACKED)) {
       return 0;
     }
 
@@ -1581,7 +1625,7 @@ BOOL __fastcall ItemEventFireDamageOnAttacked(::SGAMEDATA * pGame, uint32_t nUni
     if (!pUnit || !pTarget) {
       return 0;
     }
-    if (!FlagBit_D2UnitStrc_eUnitFlags_2(pTarget)) {
+    if (!D2Common::Units::CheckFlags(pTarget, UNITFLAG_CANBEATTACKED)) {
       return 0;
     }
 
@@ -1606,7 +1650,7 @@ BOOL __fastcall ItemEventColdDamageWithFreezeLength(::SGAMEDATA * pGame, uint32_
     if (!pUnit || !pTarget) {
       return 0;
     }
-    if (!FlagBit_D2UnitStrc_eUnitFlags_2(pTarget)) {
+    if (!D2Common::Units::CheckFlags(pTarget, UNITFLAG_CANBEATTACKED)) {
       return 0;
     }
 
@@ -1644,9 +1688,9 @@ BOOL __fastcall ItemEventKnockback(::SGAMEDATA * pGame, uint32_t nUnitEvent, D2U
     }
 
     int nSizeThreshMask = 0x40;
-    if (GetTypeInline(pTarget) == UNIT_MONSTER) {
+    if (GetType(pTarget) == UNIT_MONSTER) {
       D2MonStats2Txt* pMonStats2;
-      pMonStats2 = D2Common::DATATBLS::MonsterTbls::MonStatsGetMonStats2(GetClassIdInline(pTarget));
+      pMonStats2 = D2Common::DATATBLS::MonsterTbls::MonStatsGetMonStats2(GetClassId(pTarget));
       if (pMonStats2) {
         if (Fog::BitBuffer::gadwBitMasks[3] & pMonStats2->aFlagBytes[1]) {
           nSizeThreshMask = 0x20;
@@ -1727,7 +1771,7 @@ BOOL __fastcall ItemEventChanceToDimVision(::SGAMEDATA * pGame, uint32_t nUnitEv
 
 // 1.14d mac: 002597f3
 BOOL __fastcall ItemEventDamageToMana(::SGAMEDATA * pGame, uint32_t nUnitEvent, D2UnitStrc * pUnit, D2UnitStrc * pTarget, D2DamageStrc * pDamage, uint32_t eSkill, int32_t nSkillLvl) {
-    if (!pUnit || GetTypeInline(pUnit) != UNIT_PLAYER) {
+    if (!pUnit || GetType(pUnit) != UNIT_PLAYER) {
       return 0;
     }
 
@@ -2227,7 +2271,7 @@ BOOL __fastcall ItemEventSetRestInPeace(::SGAMEDATA * pGame, uint32_t nUnitEvent
     return 0;
 }
 
-using ::D2Common::Units::GetTypeInline;
+using ::D2Common::Units::GetType;
 using ::D2Common::Units::GetGUIDInline;
 // Item reanimate event callback (not the Necromancer Revive skill): validates the corpse (consumable check, MonStats bounds), removes its collision, spawns a monster of class nMonsterClassId in a nearby room, sets ISREVIVE flags and STATE_revive, attaches minion AI, assigns the owner (GUID in nOwnerGUID) and schedules AI-think and expiry events. Returns 1 on success, 0 on any validation failure.
 // 1.14d mac: 0025a83e
@@ -2275,7 +2319,7 @@ BOOL __fastcall ReanimateMonsterCallback(::SGAMEDATA * pGame, uint32_t nUnitEven
     pRevived->eUnitFlags |= UNITFLAG_NOXP | UNITFLAG_NOTC | UNITFLAG_ISVALIDTARGET | UNITFLAG_CANBEATTACKED | UNITFLAG_TARGETABLE;
     Monster::AI::AttachCorrectAiFuncToMonster(pGame, pRevived, UNIT::Monster::GetAiGeneral(pRevived), 0);
     Monster::RescheduleThink(pGame, pRevived);
-    Ai::AiGeneral::AssignMinionOwner(pGame, pRevived, GetGUIDInline(pOwnerUnit), GetTypeInline(pOwnerUnit), 0, 0);
+    Ai::AiGeneral::AssignMinionOwner(pGame, pRevived, GetGUIDInline(pOwnerUnit), GetType(pOwnerUnit), 0, 0);
     Monster::AI::SetOwnerGUIDAndType(pRevived, pOwnerUnit);
     GAME::Event::RemoveUnitTimersByType(pGame, pRevived, UNITEVENTCALLBACK_AITHINK, 0);
     GAME::Event::SetEvent(pGame, pRevived, 2, pGame->dwGameFrame + 0x19, 0, 0);
@@ -2306,7 +2350,7 @@ BOOL __fastcall ReanimateMonsterCallback(::SGAMEDATA * pGame, uint32_t nUnitEven
 // Takes the address of a function whose signature changed in the 1167 issue batch.
 // 1.14d mac: 0025ad22
 BOOL __fastcall ItemEventReviveMonster(::SGAMEDATA * pGame, uint32_t nUnitEvent, D2UnitStrc * pUnit, D2UnitStrc * pTarget, D2DamageStrc * pDamage, uint32_t eSkill, int32_t nSkillLvl) {
-    if (!pUnit || !pTarget || D2Common::Units::GetTypeInline(pTarget) != UNIT_MONSTER) {
+    if (!pUnit || !pTarget || D2Common::Units::GetType(pTarget) != UNIT_MONSTER) {
       return 0;
     }
     if (Monsters::CheckMonsterType(pTarget, 0xc)) {
@@ -2322,7 +2366,7 @@ BOOL __fastcall ItemEventReviveMonster(::SGAMEDATA * pGame, uint32_t nUnitEvent,
     }
 
     while (pUnit) {
-      if (D2Common::Units::GetTypeInline(pUnit) == UNIT_PLAYER) {
+      if (D2Common::Units::GetType(pUnit) == UNIT_PLAYER) {
         const int32_t nOwnerGUID = UnitGetId(pUnit);
         // codegen-chosen: volatile read-backs reload the target and the game from their frame slots, as the original does.
         D2UnitStrc* pEventTarget = static_cast<D2UnitStrc* const volatile&>(pTarget);

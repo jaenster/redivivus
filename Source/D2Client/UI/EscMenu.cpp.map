@@ -1387,8 +1387,7 @@
         "TablesGetLangAbbreviation",
         "D2CheckExpansionGame",
         "sprintf",
-        "ImageLoadDC6Ex",
-        "LoadLocalizedImagesHaltTail"
+        "ImageLoadDC6Ex"
       ],
       "usedTypes": [
         "D2EscMenuItemStrc",
@@ -1404,30 +1403,6 @@
         [
           "pMenuTable",
           "EDX:4"
-        ]
-      ]
-    },
-    {
-      "name": "LoadLocalizedImagesHaltTail",
-      "address": "0047dbce",
-      "lines": [
-        {
-          "line": 1,
-          "address": "0047dbce"
-        }
-      ],
-      "namespace": "D2Client::UI::EscMenu",
-      "calledFunctions": [
-        "UnrecoverableInternalErrorHalt",
-        "LoadLocalizedImagesHaltTail",
-        "GetInstructionPointer",
-        "exit"
-      ],
-      "dh": "c21d85b7",
-      "paramStorage": [
-        [
-          "nLine",
-          "Stack[0x0]:4"
         ]
       ]
     },
@@ -1478,8 +1453,7 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "DC6FreeAndDelete",
-        "FreeLoadedImagesHaltTail"
+        "DC6FreeAndDelete"
       ],
       "usedTypes": [
         "D2EscMenuItemStrc",
@@ -1495,30 +1469,6 @@
         [
           "pMenuTable",
           "EDX:4"
-        ]
-      ]
-    },
-    {
-      "name": "FreeLoadedImagesHaltTail",
-      "address": "0047df15",
-      "lines": [
-        {
-          "line": 1,
-          "address": "0047df15"
-        }
-      ],
-      "namespace": "D2Client::UI::EscMenu",
-      "calledFunctions": [
-        "UnrecoverableInternalErrorHalt",
-        "FreeLoadedImagesHaltTail",
-        "GetInstructionPointer",
-        "exit"
-      ],
-      "dh": "ac004e06",
-      "paramStorage": [
-        [
-          "nLine",
-          "Stack[0x0]:4"
         ]
       ]
     },

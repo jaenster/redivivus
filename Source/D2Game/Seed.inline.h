@@ -19,7 +19,7 @@ namespace D2Game::Seed {
 
 #ifndef D2_DEFINED_INLINE_00472280
 #define D2_DEFINED_INLINE_00472280
-__attribute__((noinline)) inline int32_t __fastcall RollBetweenMinAndMax(D2SeedStrc * pSeed, int32_t nMin, uint32_t nMax) {
+inline int32_t __fastcall RollBetweenMinAndMax(D2SeedStrc * pSeed, int32_t nMin, uint32_t nMax) {
     return D2_SeedRollLimited(pSeed, nMax) + nMin;
 }
 #endif // D2_DEFINED_INLINE_00472280
@@ -42,17 +42,5 @@ inline int32_t __fastcall RollRange(D2SeedStrc * pSeed, int32_t nMin, int32_t nM
     return (nRangeWidth - 1 & dSeedResult) + nMin;
 }
 #endif // D2_DEFINED_INLINE_004bc500
-
-#ifndef D2_DEFINED_INLINE_004cc790
-#define D2_DEFINED_INLINE_004cc790
-__attribute__((noinline)) inline int32_t __fastcall RollRangeInclusive(D2SeedStrc * pSeed, int32_t nMinValue, int32_t nMaxValue) {
-    if (nMinValue >= nMaxValue) {
-      return nMinValue;
-    }
-
-    uint32_t nRandResult = D2Common::Seed::RandomRandomNumberSelector(pSeed, nMaxValue - nMinValue + 1);
-    return nRandResult + nMinValue;
-}
-#endif // D2_DEFINED_INLINE_004cc790
 
 } // namespace D2Game::Seed

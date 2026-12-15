@@ -111,6 +111,14 @@ GUID gIID_IKsPropertySet = {
     /* .Data4 = */ { 0xa9, 0xaa, '\x00', 0xaa, '\x00', 'a', 0xbe, 0x93 }
 }; D2_GLOBAL_GUARD(gIID_IKsPropertySet, "D2Sound::Sound::gIID_IKsPropertySet");
 
+// The class ID of the EAX DirectSound object, which precedes the EAX property sets. No code reads it.
+GUID gCLSID_EAXDirectSound = {
+    /* .Data1 = */ 0x4ff53b81,
+    /* .Data2 = */ 0x1ce0,
+    /* .Data3 = */ 0x11d3,
+    /* .Data4 = */ { 0xaa, 0xb8, 0x00, 0xa0, 0xc9, 0x59, 0x49, 0xd5 }
+}; D2_GLOBAL_GUARD(gCLSID_EAXDirectSound, "D2Sound::Sound::gCLSID_EAXDirectSound");
+
 uint8_t gEAXPropertyGuid_Reserved2[16] = {
     0xa8,
     0xa6,
@@ -214,9 +222,9 @@ namespace Storm { namespace Source {
 
 }} // namespace Storm::Source
 
-namespace Fog { namespace _3rdparty { namespace crashy {
+namespace crashy {
 
-}}} // namespace Fog::_3rdparty::crashy
+} // namespace crashy
 
 namespace Fog { namespace Source { namespace SSComp {
 

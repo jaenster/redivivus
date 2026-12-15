@@ -71,11 +71,11 @@ struct D2SrpServerSessionStrc {
 #endif // D2_DEFINED_D2SrpServerSessionStrc
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Bnclient)
 D2_PACKED_BEGIN struct __attribute__((packed)) D2SrpSeedEntropyStrc {
-    /* 0x00 */ __time32_t tTime; // _time32() result
+    /* 0x00 */ time_t tTime; // time() result
     /* 0x04 */ uint32_t dwSeed; // copy of InitRandomState's dwSeed
     /* 0x08 */ int32_t nRand; // rand() after srand(dwSeed)
 }; D2_PACKED_END
-static_assert(sizeof(D2SrpSeedEntropyStrc) == 0xC, "InitRandomState hashes the 12-byte seed run");
+static_assert(sizeof(D2SrpSeedEntropyStrc) == sizeof(time_t) + 8, "InitRandomState hashes the whole seed run");
 
 #endif // D2_MODULE_Bnclient
 #ifndef D2_DEFINED_TSGrowableArray_Uc
@@ -98,7 +98,7 @@ namespace Bnclient::SRP {
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Bnclient)
 // In-place constructor for the SRP context: zeroes bInitialized (+0) and nBytesAvailable (+0x48). It is MOV EAX,ECX / two stores / RET, i.e. the C++ ABI contract of returning `this` in EAX, and its sole caller CreateContext @005281c0 stores that return into *ppSrp. Typed void, the decompiler dropped EAX and emitted `*ppSrp = <uninitialised local>` - which put a stack address into the global g_pSrpContext and made the Battle.net teardown free garbage on the way into the main menu.
 struct D2Srp * __fastcall ConstructContext(struct D2Srp * pSrp);
-// Seeds the SRP random pool. Fills a 12-byte frame run sSeedEntropy {_time32(), dwSeed, rand()} (D2SrpSeedEntropyStrc),
+// Seeds the SRP random pool. Fills a 12-byte frame run sSeedEntropy {time(), dwSeed, rand()} (D2SrpSeedEntropyStrc),
 // calls srand(dwSeed) then rand(), SHA1s those 12 bytes into aRandomPoolA (this+0xc), copies
 // the 20-byte digest to aRandomPoolB (this+0x20), and clears aOutputBuffer (20 bytes) and nBytesAvailable.
 // Provenance: 1.14d asm 00527dd0..00527e60 (SHA1_Update(ctx, &sSeedEntropy, 0xc) at 00527e0c..00527e14).

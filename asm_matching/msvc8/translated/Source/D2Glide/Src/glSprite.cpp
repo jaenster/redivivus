@@ -289,8 +289,9 @@ void __fastcall PixelDataFreeCallbackClearCacheNodes(int * pCacheIndices) {
     }
 }
 
-// Rounds a sprite dimension up to the Glide texture size that holds it, 8 to 256. Unreferenced in 1.14d.
-static int32_t RoundUpToTextureSize(int32_t nSize) {
+// Rounds a sprite dimension up to the Glide texture size that holds it, 8 to 256.
+// 0050a1e0 is the out-of-line copy, with no callers; sCalcTextureSize expands it twice.
+static inline int32_t RoundUpToTextureSize(int32_t nSize) {
     if (nSize > 0x80) {
       return 0x100;
     }
@@ -307,7 +308,8 @@ static int32_t RoundUpToTextureSize(int32_t nSize) {
     return nSize > 8 ? 0x10 : 8;
 }
 
-static int32_t __stdcall CalcLodLog2(int32_t nValue) {
+// 0050a220 is the out-of-line copy, with no callers; sCalcTextureSize expands it.
+static inline int32_t __stdcall CalcLodLog2(int32_t nValue) {
     if (nValue == 0x100) {
       return 8;
     }
@@ -351,49 +353,14 @@ static void sCalcTextureSize(GlideTexInfoStrc * pTexInfo) {
     static int gnGlideCacheSizeB[4] = { 0x0, -0x1, -0x2, -0x3 }; D2_STATIC_GUARD(gnGlideCacheSizeB, "D2Glide::Renderer::Glide::sCalcTextureSize::gnGlideCacheSizeB");
     static int gnGlideCacheSizeA[4] = { 0x0, 0x1, 0x2, 0x3 }; D2_STATIC_GUARD(gnGlideCacheSizeA, "D2Glide::Renderer::Glide::sCalcTextureSize::gnGlideCacheSizeA");
 
-    int nTexWidthPow2;
-    if (pTexInfo->nWidth > 0x80) {
-      nTexWidthPow2 = 0x100;
-    } else if (pTexInfo->nWidth > 0x40) {
-      nTexWidthPow2 = 0x80;
-    } else if (pTexInfo->nWidth > 0x20) {
-      nTexWidthPow2 = 0x40;
-    } else if (pTexInfo->nWidth > 0x10) {
-      nTexWidthPow2 = 0x20;
-    } else {
-      nTexWidthPow2 = pTexInfo->nWidth > 8 ? 0x10 : 8;
-    }
+    int nTexWidthPow2 = RoundUpToTextureSize(pTexInfo->nWidth);
 
     pTexInfo->nTexWidth = nTexWidthPow2;
-    int nTexHeightPow2;
-    if (pTexInfo->nHeight > 0x80) {
-      nTexHeightPow2 = 0x100;
-    } else if (pTexInfo->nHeight > 0x40) {
-      nTexHeightPow2 = 0x80;
-    } else if (pTexInfo->nHeight > 0x20) {
-      nTexHeightPow2 = 0x40;
-    } else if (pTexInfo->nHeight > 0x10) {
-      nTexHeightPow2 = 0x20;
-    } else {
-      nTexHeightPow2 = pTexInfo->nHeight > 8 ? 0x10 : 8;
-    }
+    int nTexHeightPow2 = RoundUpToTextureSize(pTexInfo->nHeight);
 
     pTexInfo->nTexHeight = nTexHeightPow2;
     const int nMaxDimPow2 = nTexWidthPow2 > nTexHeightPow2 ? nTexWidthPow2 : nTexHeightPow2;
-    int nLodLevel;
-    if (nMaxDimPow2 == 0x100) {
-      nLodLevel = 8;
-    } else if (nMaxDimPow2 == 0x80) {
-      nLodLevel = 7;
-    } else if (nMaxDimPow2 == 0x40) {
-      nLodLevel = 6;
-    } else if (nMaxDimPow2 == 0x20) {
-      nLodLevel = 5;
-    } else {
-      nLodLevel = nMaxDimPow2 == 0x10 ? 4 : 3;
-    }
-
-    pTexInfo->nLodLevel = nLodLevel;
+    pTexInfo->nLodLevel = CalcLodLog2(nMaxDimPow2);
     if (nTexWidthPow2 == nTexHeightPow2) {
       pTexInfo->nAspect = 0;
     } else if (nTexWidthPow2 < nTexHeightPow2) {
@@ -474,15 +441,14 @@ static int32_t __stdcall sUploadTextureToCache(BYTE * pPalette, uint8_t nOutline
     }
 
     int nSizeClass = pSlot->nSizeClass;
-    // codegen-chosen: the caches indexed by size class from one before the first, as the original addresses them
-    GlTextureCacheStrc* pCache = &(&gGlideVertex0.aTextureCache[-1])[nSizeClass];
+    GlTextureCacheStrc* pCache = &gGlideVertex0.aTextureCache[nSizeClass - 1];
     if (gnGlideSpriteSecondaryTMUEnabled) {
         gnGlideTMUIndex = nSizeClass == 1;
     }
 
     uint32_t dwTmuAddress;
     if (pCellNode->aModes[nMode].nCacheNode && (pCache->pNodes[pCellNode->aModes[nMode].nCacheNode - 1].pPalette == pPalette || nRequestedMode == 4)) {
-        glTextureCache::GlTexCachePromoteNodeToMRU(&(&gGlideVertex0.aTextureCache[-1])[nSizeClass], pSlot->nCacheNode);
+        glTextureCache::GlTexCachePromoteNodeToMRU(&gGlideVertex0.aTextureCache[nSizeClass - 1], pSlot->nCacheNode);
         dwTmuAddress = pCache->pNodes[pSlot->nCacheNode - 1].dwAddress;
     } else {
         if (!pSlot->nCacheNode) {
@@ -745,7 +711,7 @@ static void sSetDrawMode(int32_t nDrawMode) {
 }
 
 // TRUE when a sprite at (nPosX, nPosY) lies wholly outside the window. Expanded inline by the draw
-// functions; 1.14d also keeps an unreferenced out-of-line copy (keep_ below).
+// functions; 1.14d also keeps an unreferenced out-of-line copy.
 static inline BOOL IsSpriteOffscreen(GlideTexInfoStrc * pTexInfo, int32_t nPosX, int32_t nPosY) {
     nPosX += pTexInfo->nLeft;
     if (nPosX > RENDERER_nWindowWidth || nPosX + pTexInfo->nWidth < 0) {
@@ -1146,8 +1112,4 @@ void __stdcall InitSpriteCache() {
     }
 }
 
-static void * keep_0050ac90 = (0 ? (IsSpriteOffscreen(*(GlideTexInfoStrc * *)0, *(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
-static void * keep_0050a220 = (0 ? (CalcLodLog2(*(int32_t *)0), (void *)0) : (void *)0);
-
-static void * keep_0050a1e0 = (0 ? (RoundUpToTextureSize(*(int32_t *)0), (void *)0) : (void *)0);
 }}} // namespace D2Glide::Renderer::Glide

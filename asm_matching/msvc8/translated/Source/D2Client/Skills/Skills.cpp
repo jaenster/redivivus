@@ -76,7 +76,6 @@
 #include "Source/D2CMP/Src/Tilecmp.h"
 #include "Source/D2Client/ClientModeInGame.h"
 #include "Source/D2Client/Engine/Cursor.h"
-#include "Source/D2Client/D2BNetGatewayAccessStr.h"
 #include "Source/D2Client/D2SCmdTransactionResultsStrc.h"
 #include "Source/D2Client/D2GfxMemoryStrc.h"
 #include "Source/D2Client/D2GfxSettingsStrc.h"
@@ -487,8 +486,8 @@ void __fastcall GetPositionNextToPlayerDirection(D2UnitStrc * pUnit, int32_t * p
     int nDirection = D2Common::Units::GetDirection(pUnit) >> 3;
     int32_t aOffsetsX[8] = { 0, -1, -2, -1, 0, 1, 2, 1 };
     int32_t aOffsetsY[8] = { 2, 1, 0, -1, -2, -1, 0, 1 };
-    *pX = aOffsetsX[nDirection] + D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
-    *pY = aOffsetsY[nDirection] + D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
+    *pX = aOffsetsX[nDirection] + D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+    *pY = aOffsetsY[nDirection] + D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
 }
 
 // Resolves the target coordinates for a skill cast. If pUnit has a confirmed target, returns that target's world position; otherwise uses the unit's sub-tile path SP1 destination (cursor position). If both coordinates are zero, falls back to GetPositionNextToPlayerDirection. Always returns TRUE.
@@ -846,23 +845,7 @@ uint32_t __fastcall GetTargetTypeForSkill(D2UnitStrc * pUnit, D2UnitStrc * pTarg
     return (uint32_t)(bInSameParty != 0);
 }
 
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_2(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlags >> 2 & 1;
-}
-
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_3(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlags >> 3 & 1;
-}
-
-using ::D2Common::Units::GetTypeInline;
+using ::D2Common::Units::GetType;
 
 using ::D2Common::Units::GetGUIDInline;
 
@@ -881,7 +864,7 @@ uint32_t __fastcall CheckTarget(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, uint32_
     eD2PlayerAnimMode ePlayerMode;
     D2UnitStrc* pCasterForY;
     D2UnitStrc* pCasterSaved = pUnit;
-    switch (GetTypeInline(pUnit2)) {
+    switch (GetType(pUnit2)) {
       case UNIT_PLAYER:
         if (!(nTargetFlags & 1)) {
           return 0;
@@ -972,7 +955,7 @@ uint32_t __fastcall CheckTarget(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, uint32_
       break;
     }
 
-    if ((!(nTargetFlags & 0x80) || FlagBit_D2UnitStrc_eUnitFlags_2(pUnit2)) && (!(nTargetFlags & 0x400) || FlagBit_D2UnitStrc_eUnitFlags_3(pUnit2))) {
+    if ((!(nTargetFlags & 0x80) || D2Common::Units::CheckFlags(pUnit2, UNITFLAG_CANBEATTACKED)) && (!(nTargetFlags & 0x400) || D2Common::Units::CheckFlags(pUnit2, UNITFLAG_ISVALIDTARGET))) {
       D2RoomStrc* pCasterRoom;
       if (nTargetFlags & 0x100) {
         pCasterRoom = D2Common::Units::UnitGetRoom(pUnit2);
@@ -1063,7 +1046,7 @@ void __fastcall ForEachUnitInRadius(D2UnitStrc * pUnit, int32_t nCenterX, int32_
       while (pTarget) {
         D2UnitStrc* pNext = pTarget->pRoomNext;
         if (pTarget != pUnit
-            && nRadiusSq >= D2Common::PATH::DynamicPath::GetDistanceSquaredXY(nCenterX, nCenterY, D2Common::Units::GetXPosFromDynamicPathUnitInline(pTarget), D2Common::Units::GetYPosFromDynamicPathUnitInline(pTarget))
+            && nRadiusSq >= D2Common::PATH::DynamicPath::GetDistanceSquaredXY(nCenterX, nCenterY, D2Common::Units::GetXPosFromDynamicPathUnit(pTarget), D2Common::Units::GetYPosFromDynamicPathUnit(pTarget))
             && Skills::CheckTarget(pUnit, pTarget, nTargetFlags)
             && (!bExcludeAuraImmune || UnitGetType(pTarget) != UNIT_MONSTER || !D2Common::DATATBLS::MonsterTbls::MonStatsGetFlagsByBitOffset(UnitGetClass(pTarget), noaura))
             && (*fpCallback)(&sCallbackArg, pTarget)) {
@@ -1492,7 +1475,7 @@ static int32_t __stdcall sCastSkillClient(D2UnitStrc * pUnit, eD2Skills eSkill, 
       }
 
       const short nClassSound = pSkillTxt->stsoundclass;
-      if ((nOwnerGUID == -1 || pSkillTxt->ItemCastSound <= 0) && nClassSound > 0 && D2Common::Units::GetTypeInline(pUnit) == UNIT_PLAYER && D2Common::Units::GetClassIdInline(pUnit) == (uint8_t)pSkillTxt->charclass) {
+      if ((nOwnerGUID == -1 || pSkillTxt->ItemCastSound <= 0) && nClassSound > 0 && D2Common::Units::GetType(pUnit) == UNIT_PLAYER && D2Common::Units::GetClassId(pUnit) == (uint8_t)pSkillTxt->charclass) {
         if (pSkillTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[5]) {
           const uint32_t nHitClass = D2Common::Units::GetHitClassForPlayerOrMonster(pUnit);
           UNIT::UnitSnd::GetSkillStartSound(pUnit, nHitClass);
@@ -1519,10 +1502,12 @@ static int32_t __stdcall sCastSkillClient(D2UnitStrc * pUnit, eD2Skills eSkill, 
     return eSkillResult;
 }
 
+#ifdef REDIVIVUS_DEV
 // Extern entry for hand-written callers: sCastSkillClient itself keeps its unit's linkage.
 int32_t __stdcall SKILLS_CastSkillClient_Extern(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nOwnerGUID, uint32_t nSkillLevel) {
     return ::D2Client::SKILLS::Skills::sCastSkillClient(pUnit, eSkill, nOwnerGUID, nSkillLevel);
 }
+#endif
 
 // 1.14d mac: 00081f19
 int32_t __fastcall CastSkillClientArgsReversed(D2UnitStrc * pUnit, eD2Skills eSkill, uint32_t nSkillLevel, int32_t nOwnerGUID) {
@@ -1744,7 +1729,7 @@ void __fastcall ExecuteClientProgressWithAura(D2UnitStrc * pUnit, D2UnitStrc * p
 
     D2StatListExStrc* pAuraStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, (int)nAuraState);
     if (!pAuraStatList) {
-      pAuraStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(nullptr, 0, 0, GetTypeInline(pUnit), GetGUIDInline(pUnit));
+      pAuraStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(nullptr, 0, 0, GetType(pUnit), GetGUIDInline(pUnit));
       if (!pAuraStatList) {
         return;
       }
@@ -1918,7 +1903,7 @@ int32_t __fastcall ProcessCastFromPacket(D2UnitStrc * pUnit, int * pnCastArgs) {
     D2MonStatsTxt* pMonStatsTxt = nullptr;
     const eD2UnitType eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_MONSTER) {
-      pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(UnitGetClass(pUnit));
+      pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(UnitGetClass(pUnit));
     } else if (eUnitType == UNIT_PLAYER) {
       pMonStatsTxt = nullptr;
     }
@@ -2243,7 +2228,7 @@ uint32_t __fastcall SpawnRandomMissilesInArea(D2UnitStrc * pUnit, eMissilesId pM
     for (int i = 0; i < nCount; i++) {
       nSpawnX = D2_SeedRollLimited(pSeed, nRadius * 2) - nRadius + nBaseX;
       nSpawnY = D2_SeedRollLimited(pSeed, nRadius * 2) - nRadius + nBaseY;
-      if (D2Common::PATH::DynamicPath::GetDistanceSquaredXY(D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit), D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit), nSpawnX, nSpawnY) >= 4) {
+      if (D2Common::PATH::DynamicPath::GetDistanceSquaredXY(D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit), nSpawnX, nSpawnY) >= 4) {
         UNIT::Missile::CreateFromUnitWithOffset(pUnit, pMissileId, 0, 0, nSpawnX, nSpawnY, eSkill, nSkillLevel, 0);
       }
     }

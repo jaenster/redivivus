@@ -5,9 +5,7 @@
 
 #if defined(_WIN32)
 
-static char gszSystemGlobalString[1024] = {0}; D2_STATIC_GUARD(gszSystemGlobalString, "gszSystemGlobalString");
-
-namespace Fog { namespace _3rdparty { namespace crashy {
+namespace crashy {
 
 // JMP thunk
 void __stdcall Initialize() {
@@ -132,6 +130,6 @@ bool __fastcall SubmitReport(char * szText, D2BlizzardErrorArgument * pArg) {
     return internal::LaunchApplication(szExePath, szCmdLine);
 }
 
-}}} // namespace Fog::_3rdparty::crashy
+} // namespace crashy
 
 #endif

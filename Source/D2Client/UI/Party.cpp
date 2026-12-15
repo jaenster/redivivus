@@ -79,13 +79,13 @@ void __stdcall DrawPartyPanelBackground() {
     sGfxData.pDC6 = pMenu_party;
     sGfxData.nDirection = 0;
     sGfxData.nFrameNumber = 0;
-    D2gfx::D2GFX::DrawImage(&sGfxData, Inv::gnPanelOffsetX, Inv::gnPanelOffsetY - 0xe0 + Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, Inv::gnPanelOffsetX, Inv::ScreenSizeY + Inv::gnPanelOffsetY - 0xe0, -1, DRAW_SOLID, nullptr);
     sGfxData.nFrameNumber = 1;
-    D2gfx::D2GFX::DrawImage(&sGfxData, Inv::gnPanelOffsetX + 0x100, Inv::gnPanelOffsetY - 0xe0 + Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, Inv::gnPanelOffsetX + 0x100, Inv::ScreenSizeY + Inv::gnPanelOffsetY - 0xe0, -1, DRAW_SOLID, nullptr);
     sGfxData.nFrameNumber = 2;
-    D2gfx::D2GFX::DrawImage(&sGfxData, Inv::gnPanelOffsetX, Inv::gnPanelOffsetY - 0x30 + Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, Inv::gnPanelOffsetX, Inv::ScreenSizeY + Inv::gnPanelOffsetY - 0x30, -1, DRAW_SOLID, nullptr);
     sGfxData.nFrameNumber = 3;
-    D2gfx::D2GFX::DrawImage(&sGfxData, Inv::gnPanelOffsetX + 0x100, Inv::gnPanelOffsetY - 0x30 + Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, Inv::gnPanelOffsetX + 0x100, Inv::ScreenSizeY + Inv::gnPanelOffsetY - 0x30, -1, DRAW_SOLID, nullptr);
 }
 
 static void sDrawPartyMemberSeparatorBar(int32_t nBaseY) {
@@ -121,17 +121,7 @@ void __stdcall FreeAllUiParty() {
     pUiParty = 0;
 }
 
-static void __stdcall sInitPartyButtonStruct(uint32_t nX, uint32_t nY, uint32_t nDC6OrCallback, uint32_t nFrame, uint32_t nButtonType, uint32_t nData1, uint32_t nData2, uint32_t * pButton) {
-    *pButton = nX;
-    pButton[1] = nY;
-    pButton[2] = nDC6OrCallback;
-    pButton[3] = nFrame;
-    pButton[4] = nButtonType;
-    pButton[5] = nData1;
-    pButton[6] = nData2;
-}
-
-static inline void PARTY_InitButton(D2UiPartyBoxStrc * pButton, int bIsPartyButton, int nX, int nY, DC6 * pDC6, int nIndexDC6, int nButtonType, int bIsActive) {
+static inline void __stdcall sInitPartyButtonStruct(int bIsPartyButton, int nX, int nY, DC6 * pDC6, int nIndexDC6, int nButtonType, int bIsActive, D2UiPartyBoxStrc * pButton) {
     pButton->bIsPartyButton = bIsPartyButton;
     pButton->nX = nX;
     pButton->nY = nY;
@@ -143,11 +133,11 @@ static inline void PARTY_InitButton(D2UiPartyBoxStrc * pButton, int bIsPartyButt
 
 static void sInitPartyButtons(D2RosterStrc * pRoster, D2UiPartyStrc * pUiParty, int32_t nPositionY) {
     pUiParty->nScreenY = nPositionY + 0xd;
-    PARTY_InitButton(&pUiParty->pPartyButtons[0], 1, 0xbe, nPositionY, pMenu_partybuttons, 0, 0, GAME::Roster::GetRosterInPartyBool(pRoster));
-    PARTY_InitButton(&pUiParty->pPartyButtons[1], 0, 0xe, nPositionY + 7, pMenu_partyboxes, GAME::Roster::GetHostileFlag(pRoster) ? 6 : 4, 1, 0);
-    PARTY_InitButton(&pUiParty->pPartyButtons[2], 0, 0xf5, nPositionY, pMenu_partyboxes, GAME::Roster::GetLootFlag(pRoster) ? 0xe : 0xc, 2, 0);
-    PARTY_InitButton(&pUiParty->pPartyButtons[3], 0, 0x10a, nPositionY, pMenu_partyboxes, GAME::Roster::GetListenFlag(pRoster) ? 2 : 0, 3, 0);
-    PARTY_InitButton(&pUiParty->pPartyButtons[4], 0, 0x11f, nPositionY, pMenu_partyboxes, GAME::Roster::GetMuteFlag(pRoster) ? 0xa : 8, 4, 0);
+    sInitPartyButtonStruct(1, 0xbe, nPositionY, pMenu_partybuttons, 0, 0, GAME::Roster::GetRosterInPartyBool(pRoster), &pUiParty->pPartyButtons[0]);
+    sInitPartyButtonStruct(0, 0xe, nPositionY + 7, pMenu_partyboxes, GAME::Roster::GetHostileFlag(pRoster) ? 6 : 4, 1, 0, &pUiParty->pPartyButtons[1]);
+    sInitPartyButtonStruct(0, 0xf5, nPositionY, pMenu_partyboxes, GAME::Roster::GetLootFlag(pRoster) ? 0xe : 0xc, 2, 0, &pUiParty->pPartyButtons[2]);
+    sInitPartyButtonStruct(0, 0x10a, nPositionY, pMenu_partyboxes, GAME::Roster::GetListenFlag(pRoster) ? 2 : 0, 3, 0, &pUiParty->pPartyButtons[3]);
+    sInitPartyButtonStruct(0, 0x11f, nPositionY, pMenu_partyboxes, GAME::Roster::GetMuteFlag(pRoster) ? 0xa : 8, 4, 0, &pUiParty->pPartyButtons[4]);
     pUiParty->nRosterGUID = GAME::Roster::GetRosterGUID(pRoster);
 }
 
@@ -1323,8 +1313,5 @@ void __stdcall DrawPartyWindow() {
     nMouseX = Inv::gnPanelOffsetX + 0x125;
     D2Win::Src::D2WinFont::TextTooltipSetAttributes(D2Lang::StrTable::strtable::GetLocaleString(0x102f), nMouseX, nMouseY, nTooltipFlag, nTooltipFlag2);
 }
-
-static void * keep_0049a060 = (0 ? (sInitPartyButtonStruct(*(uint32_t *)0, *(uint32_t *)0, *(uint32_t *)0, *(uint32_t *)0, *(uint32_t *)0, *(uint32_t *)0, *(uint32_t *)0, *(uint32_t * *)0), (void *)0) : (void *)0);
-static void * keep_0049bb40 = (0 ? (ShowPartyButtonPressed(*(D2UiPartyStrc * *)0, *(int32_t *)0), (void *)0) : (void *)0);
 
 } // namespace D2Client::UI::Party

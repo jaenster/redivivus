@@ -792,7 +792,6 @@
       "namespace": "D2Client::GAME::Msg",
       "calledFunctions": [
         "SendWardenResponse",
-        "SendWardenResponseHaltTail",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -812,30 +811,6 @@
         [
           "nLen",
           "EDX:4"
-        ]
-      ]
-    },
-    {
-      "name": "SendWardenResponseHaltTail",
-      "address": "00478852",
-      "lines": [
-        {
-          "line": 1,
-          "address": "00478852"
-        }
-      ],
-      "namespace": "D2Client::GAME::Msg",
-      "calledFunctions": [
-        "SendWardenResponseHaltTail",
-        "GetInstructionPointer",
-        "UnrecoverableInternalErrorHalt",
-        "exit"
-      ],
-      "dh": "1cbb1ed2",
-      "paramStorage": [
-        [
-          "nLine",
-          "Stack[0x0]:4"
         ]
       ]
     }

@@ -76,7 +76,7 @@ D2TileCmpTileNodeStrc * __stdcall AllocTileNode() {
 }
 
 // @sourcefile .\SRC\Tilecmp.cpp
-static void sFreeTileNode(D2TileCmpTileNodeStrc * pTileNode) {
+static inline void sFreeTileNode(D2TileCmpTileNodeStrc * pTileNode) {
     if (!pTileNode) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x31);
       exit(-1);
@@ -113,11 +113,7 @@ static void sFreeTileSet(D2TileCmpTileSetStrc * pTileSet) {
     D2TileCmpTileNodeStrc* pMemoryToFree = pTileSet->pNodeHead;
     while (pMemoryToFree) {
       pNextNode = pMemoryToFree->pNext;
-      if (pMemoryToFree->pPixelBuf) {
-        D2_FREE_AT(pMemoryToFree->pPixelBuf, ".\\SRC\\Tilecmp.cpp", 0x35);
-      }
-
-      D2_FREE_AT(pMemoryToFree, ".\\SRC\\Tilecmp.cpp", 0x38);
+      sFreeTileNode(pMemoryToFree);
       pMemoryToFree = pNextNode;
     }
 
@@ -492,7 +488,7 @@ void __stdcall InitTileSetFromDT1(D2TileCmpTileSetStrc * pTileSet, void * nDT1Da
 
 // Copies a tile-set node into its serialized subtile record and moves the pixel buffer with it: the
 // node gives up pPixelBuf. Expanded inline by sSerializeTileSet; 1.14d also keeps an
-// unreferenced out-of-line copy (keep_ below).
+// unreferenced out-of-line copy.
 static inline void MoveNodeToSubTile(D2GroundSubTileStrc * pDstSubTile, D2TileCmpTileNodeStrc * pSrcNode) {
     pDstSubTile->nOffsetX = pSrcNode->wOffsetX;
     pDstSubTile->nOffsetY = pSrcNode->wOffsetY;
@@ -555,13 +551,12 @@ static void __stdcall sSerializeTileSet(D2TileCmpTileSetStrc * pSrcTileSet, D2Ti
 }
 
 // @sourcefile .\SRC\Tilecmp.cpp
-// @note ESI nErrLine is not a real input (ESI is only saved, then overwritten at 00609df0). It stays because the halt tail at 00609d71 is reached at several stack depths (0x224/0x22d/0x239/0x247); without it the decompiler reads the 0x239 line as unaff_ESI.
-static uint32_t __stdcall sExportCacheToBuffer(D2TileCmpTileSetListStrc * pTileSetList, D2TileLibraryHeaderStrc * * ppOutBuffer, DWORD nErrLine) {
+// Nothing in 1.14d calls it: an external function, kept by the /OPT:NOREF link (RET 8, two stack arguments).
+uint32_t __stdcall sExportCacheToBuffer(D2TileCmpTileSetListStrc * pTileSetList, D2TileLibraryHeaderStrc * * ppOutBuffer) {
     D2TileLibraryEntryStrc* pSerialTileSetArray;
     size_t nTileSetArrayBytes;
     D2TileCmpTileSetStrc* pCurTileSetChain;
     int nSerializedTileSets;
-    DWORD nSerialOffset;
     if (!pTileSetList) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x224);
       exit(-1);
@@ -589,7 +584,6 @@ static uint32_t __stdcall sExportCacheToBuffer(D2TileCmpTileSetListStrc * pTileS
         pExportHeader->nTiles = pTileSetList->nTileSetCount;
         pSerialTileSetArray = (D2TileLibraryEntryStrc*)D2_ALLOC_AT(nTileSetArrayBytes, ".\\SRC\\Tilecmp.cpp", 0x238);
         pExportHeader->pTiles = pSerialTileSetArray;
-        nSerialOffset = nErrLine;
         if (!pSerialTileSetArray) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x239);
           exit(-1);
@@ -775,7 +769,7 @@ void __fastcall DeserializeAndFixup(int32_t pThis, int, D2TileLibraryHeaderStrc 
 // Turns each subtile's pPixelData from an offset into the tile's block data into a pointer by adding
 // pBlockData, and returns the bytes the tile takes in the image: its subtile records plus every
 // subtile's pixel data. Expanded inline by FixupPointersInPlace; 1.14d also keeps an
-// unreferenced out-of-line copy (keep_ below).
+// unreferenced out-of-line copy.
 static inline int RelocateBlockPixelData(D2TileLibraryEntryStrc * pTile, uint8_t * pBlockData) {
     int nTileDataSize = pTile->nSubTiles * sizeof(D2GroundSubTileStrc);
     for (int iSubTile = 0; iSubTile < pTile->nSubTiles; iSubTile++) {
@@ -884,11 +878,6 @@ void __stdcall FixupMinimalPointers(D2TileLibraryHeaderStrc * pTileCmpHdr, D2Til
 
     pTileCmpHdr->dwFlags = pTileCmpHdr->dwFlags & 0xfffffffdU | 4;
     *ppTileCmpHdrOut = pTileCmpHdr;
-}
-
-void __stdcall FixupMinimalPointersHaltTail(int nLine) {
-    Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), nLine);
-    exit(-1);
 }
 
 // Allocates the 128-slot tile hash table (AllocHashTable) and registers every tile of the loaded DT1 library, pTiles[0..nTiles) at a 0x60 stride, with Register; halts on line 0x3b9 (no table) or 0x3ba (null header). Returns the table, which TileProjects Alloc stores as the project node's pHash.
@@ -1155,12 +1144,5 @@ void __stdcall ShallowCopyZeroPointers(D2TileLibraryHeaderStrc * pSrcDt1, void *
       return;
     }
 }
-
-static void * keep_00609500 = (0 ? (sFreeTileNode(*(D2TileCmpTileNodeStrc * *)0), (void *)0) : (void *)0);
-static void * keep_0060a260 = (0 ? (RelocateBlockPixelData(*(D2TileLibraryEntryStrc * *)0, *(uint8_t * *)0), (void *)0) : (void *)0);
-static void * keep_00609bf0 = (0 ? (MoveNodeToSubTile(*(D2GroundSubTileStrc * *)0, *(D2TileCmpTileNodeStrc * *)0), (void *)0) : (void *)0);
-static void * keep_00609d60 = (0 ? (sExportCacheToBuffer(*(D2TileCmpTileSetListStrc * *)0, *(D2TileLibraryHeaderStrc * * *)0, *(DWORD *)0), (void *)0) : (void *)0);
-
-static void * keep_0060a620 = (0 ? (IsSubTileBlank(*(D2GroundSubTileStrc * *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2CMP::SRC::Tilecmp

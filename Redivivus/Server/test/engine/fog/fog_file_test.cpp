@@ -1,6 +1,6 @@
 // Redivivus' own code, not recovered from any Blizzard binary.
 //
-// Fog's file helpers (Source/SFile.cpp) and its synchronous async-data reads (Src/AsyncData.cpp):
+// Fog's file helpers (Src/ErrorManager.cpp) and its synchronous async-data reads (Src/AsyncData.cpp):
 // the calendar conversions and path helpers without the tables, then reading PlayerClass.txt from
 // the MPQs through the Storm thunks, through AllocAsyncDataLine0x128 with bAsync 0 (no thread is
 // involved: the read happens in the call), and through the txt parser.

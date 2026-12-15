@@ -14,6 +14,7 @@
 #include "Source/D2Client/Unit/Monster.h"
 #include "Source/D2Common/D2Common.h"
 #include "Source/D2Common/D2UnitStrc.h"
+#include "Source/D2Game/D2Game.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Client/D2ClientRoot.h"
 #include "Source/D2Client/Skills/SkillsMon.h"
@@ -132,7 +133,7 @@ BOOL __fastcall CltDoFuncEMonFallingMissileWithZ(D2UnitStrc * pUnit, eD2Skills e
             sSkillArg.nMissileTxtNo = (eMissilesId)nAltMissile;
           }
 
-          sSkillArg.nVelocityOverride = pMissileTxt->Vel + gnSkillEMonFallingMissileZ[D2_SeedRoll(pSeed) % 5];
+          sSkillArg.nVelocityOverride = pMissileTxt->Vel + gnSkillEMonFallingMissileZ[D2_SeedRollLimited(pSeed, 5)];
           D2UnitStrc* pMissile = UNIT::Missile::CreateMissile(&sSkillArg);
           if (pMissile) {
             D2Common::PATH::DynamicPath::OverwriteDistanceAndMaxDistance(pMissile->pPath.pDynamicPath, (uint8_t)nFrames);
@@ -653,7 +654,7 @@ BOOL __fastcall CltDoFuncEMonMissileAtParam(D2UnitStrc * pUnit, eD2Skills eSkill
     return 1;
 }
 
-using ::D2Common::Units::GetClassIdInline;
+using ::D2Common::Units::GetClassId;
 
 // 1.14d mac: 0008bd4e
 BOOL __fastcall CltStFuncCheckReviveCorpseSetParams(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
@@ -674,7 +675,7 @@ BOOL __fastcall CltStFuncCheckReviveCorpseSetParams(D2UnitStrc * pUnit, eD2Skill
       D2Common::Skills::SetParam1(pSkill, nPos);
       nPos = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit_00);
       D2Common::Skills::SetParam2(pSkill, nPos);
-      D2Common::Skills::SetParam3(pSkill, GetClassIdInline(pUnit_00));
+      D2Common::Skills::SetParam3(pSkill, GetClassId(pUnit_00));
       return 1;
     }
 
@@ -724,7 +725,7 @@ BOOL __fastcall CltDoFuncEMonHomingToOwner(D2UnitStrc * pUnit, eD2Skills eSkill,
 
 namespace D2Client {
 
-using ::D2Common::Units::GetClassIdInline;
+using ::D2Common::Units::GetClassId;
 
 // 1.14d mac: 0008c2b8
 int __fastcall SkillsCltCheckSkillIsValid(D2UnitStrc * pUnit, ::SGAMEDATA * pGame) {
@@ -732,7 +733,7 @@ int __fastcall SkillsCltCheckSkillIsValid(D2UnitStrc * pUnit, ::SGAMEDATA * pGam
       return 0;
     }
 
-    return (uint32_t)(GetClassIdInline(pUnit) == 0x1d4);
+    return (uint32_t)(GetClassId(pUnit) == 0x1d4);
 }
 
 } // namespace D2Client
@@ -945,3 +946,95 @@ BOOL __fastcall CltDoFuncEMonPerpendicularMissile2(D2UnitStrc * pUnit, eD2Skills
 }
 
 } // namespace D2Client::SKILLS::SkillsEMon
+
+namespace D2Client::SKILLS {
+
+// Client-side skill handler for Baal's Corpse Explosion (skill 0x11D). Finds all units within the explosion radius centred on pUnit using UnitFinds, then casts MISSILE_Baalcorpseexplodedelay at each corpse position. Randomises the missile start frame using the unit seed to stagger the visual burst. Returns TRUE always.
+// 1.14d mac: 0008c74c
+BOOL __fastcall CltDoFuncBaalCorpseExplosion(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+    int32_t nPosY;
+    D2UnitStrc* pCorpse;
+    int nExplosionRadius;
+    D2UnitFindArgStrc sUnitFindArg;
+    D2UnitFindDataStrc sUnitFindData;
+    int32_t nCorpseMissileFrames;
+    int32_t nCorpseIdx;
+    D2SkillsTxt* pSkillTxt;
+    pSkillTxt = D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount > 0x11d ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + 0x11d : nullptr;
+    if (!pSkillTxt) {
+      nExplosionRadius = 0;
+    } else if (nSkillLvl <= 0) {
+      nExplosionRadius = 0;
+    } else {
+      nExplosionRadius = (nSkillLvl - 1) * pSkillTxt->Param[5] + pSkillTxt->Param[4];
+    }
+
+    eD2UnitType eUnitType = UnitGetType(pUnit);
+    eD2Skills eSavedSkillNo = eSkill;
+    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
+      nCorpseIdx = pUnit->pPath.pStaticPath->nPosX;
+    } else if (pUnit->pPath.pDynamicPath) {
+      nCorpseIdx = D2Common::PATH::DynamicPath::GetXPos(pUnit->pPath.pDynamicPath);
+    } else {
+      nCorpseIdx = 0;
+    }
+
+    eD2UnitType eUnitTypeTmp = UnitGetType(pUnit);
+    if (eUnitTypeTmp == UNIT_OBJECT || (int)eUnitTypeTmp > 3 && (int)eUnitTypeTmp <= 5) {
+      nPosY = pUnit->pPath.pStaticPath->nPosY;
+    } else if (pUnit->pPath.pDynamicPath) {
+      nPosY = D2Common::PATH::DynamicPath::GetYPos(pUnit->pPath.pDynamicPath);
+    } else {
+      nPosY = 0;
+    }
+
+    memset(&sUnitFindArg, 0, sizeof(sUnitFindArg));
+    D2UnitFindArgStrc* pUnitFindArg = &sUnitFindArg;
+    UNITFINDTEST fpUnitTest = 0;
+    sUnitFindArg.nFlags = 0x3002;
+    sUnitFindArg.pAttacker = pUnit;
+    sUnitFindArg.nX = nCorpseIdx;
+    int32_t nCorpsePosY = nCorpseIdx;
+    sUnitFindArg.nY = nPosY;
+    sUnitFindArg.nDistance = nExplosionRadius;
+    D2Common::Units::UnitFinds::InitUnitFindData(nullptr, &sUnitFindData, D2Common::Units::UnitGetRoom(pUnit), nCorpsePosY, nPosY, nExplosionRadius, fpUnitTest, pUnitFindArg);
+    sUnitFindData.nFlags = sUnitFindArg.nFlags;
+    D2Common::Units::UnitFinds::UnitFindCullRange(&sUnitFindData);
+    for (nCorpseIdx = 0; nCorpseIdx < sUnitFindData.nCountedUnits; nCorpseIdx = nPosY + 1) {
+      int32_t nCorpsePosX;
+      nPosY = nCorpseIdx;
+      pCorpse = sUnitFindData.pUnitsArray->aFoundUnitsList[nCorpseIdx];
+      eUnitTypeTmp = UnitGetType(pCorpse);
+      if (eUnitTypeTmp == UNIT_OBJECT || (int)eUnitTypeTmp > 3 && (int)eUnitTypeTmp <= 5) {
+        nCorpsePosY = pCorpse->pPath.pStaticPath->nPosY;
+      } else if (pCorpse->pPath.pDynamicPath) {
+        nCorpsePosY = D2Common::PATH::DynamicPath::GetYPos(pCorpse->pPath.pDynamicPath);
+      } else {
+        nCorpsePosY = 0;
+      }
+
+      pCorpse = sUnitFindData.pUnitsArray->aFoundUnitsList[nPosY];
+      eUnitTypeTmp = UnitGetType(pCorpse);
+      if (eUnitTypeTmp == UNIT_OBJECT || (int)eUnitTypeTmp > 3 && (int)eUnitTypeTmp <= 5) {
+        nCorpsePosX = pCorpse->pPath.pStaticPath->nPosX;
+      } else if (pCorpse->pPath.pDynamicPath) {
+        nCorpsePosX = D2Common::PATH::DynamicPath::GetXPos(pCorpse->pPath.pDynamicPath);
+      } else {
+        nCorpsePosX = 0;
+      }
+
+      pCorpse = UNIT::Missile::CastAttack(pUnit, MISSILE_Baalcorpseexplodedelay, nCorpsePosX, nCorpsePosY, eSavedSkillNo, nSkillLvl);
+      if (pCorpse) {
+        nCorpseMissileFrames = D2Common::Units::Missile::GetTotalFrames(pCorpse);
+        nCorpseMissileFrames = nCorpseMissileFrames + D2_SeedRoll(&pUnit->sSeed) % 20 - 10;
+        D2Common::Units::Missile::SetTotalFrames(pCorpse, nCorpseMissileFrames);
+        D2Common::Units::Missile::SetCurrentFrame(pCorpse, nCorpseMissileFrames);
+        nPosY = nCorpseIdx;
+      }
+    }
+
+    D2Common::Units::UnitFinds::FreeUnitFindData(&sUnitFindData);
+    return 1;
+}
+
+} // namespace D2Client::SKILLS

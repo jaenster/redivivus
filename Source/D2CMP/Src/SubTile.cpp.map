@@ -5,6 +5,50 @@
   "functions": [
     {
       "name": "CountRunLength",
+      "address": "0060d280",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0060d280"
+        }
+      ],
+      "namespace": "D2CMP",
+      "calledFunctions": [
+        "CountRunLength",
+        "GetInstructionPointer",
+        "UnrecoverableInternalErrorHalt",
+        "exit"
+      ],
+      "usedTypes": [
+        "int32_t",
+        "uint32_t"
+      ],
+      "dh": "24c34631",
+      "paramStorage": [
+        [
+          "pDataStart",
+          "ECX:4"
+        ],
+        [
+          "pDataEnd",
+          "EDX:4"
+        ],
+        [
+          "nMaxRunLength",
+          "Stack[0x4]:4"
+        ],
+        [
+          "pIsAtEndFlag",
+          "Stack[0x8]:4"
+        ],
+        [
+          "pIsExactMatchFlag",
+          "Stack[0xc]:4"
+        ]
+      ]
+    },
+    {
+      "name": "CountRunLength",
       "address": "0060d310",
       "lines": [
         {
@@ -36,6 +80,54 @@
         [
           "pEnd",
           "Stack[0x4]:4"
+        ],
+        [
+          "nMaxRunLen",
+          "Stack[0x8]:4"
+        ],
+        [
+          "pbAtEnd",
+          "Stack[0xc]:4"
+        ],
+        [
+          "pbExactMatch",
+          "Stack[0x10]:4"
+        ]
+      ]
+    },
+    {
+      "name": "SubtileCountRunLengthForByte",
+      "address": "0060d3a0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0060d3a0"
+        }
+      ],
+      "namespace": "D2CMP",
+      "calledFunctions": [
+        "SubtileCountRunLengthForByte",
+        "GetInstructionPointer",
+        "UnrecoverableInternalErrorHalt",
+        "exit"
+      ],
+      "usedTypes": [
+        "int32_t",
+        "uint32_t"
+      ],
+      "dh": "b3fcad13",
+      "paramStorage": [
+        [
+          "pCur",
+          "ECX:4"
+        ],
+        [
+          "pEnd",
+          "EDX:4"
+        ],
+        [
+          "cSkipByte",
+          "Stack[0x4]:1"
         ],
         [
           "nMaxRunLen",

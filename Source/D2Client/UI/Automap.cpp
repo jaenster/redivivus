@@ -96,7 +96,6 @@
 #include "Source/D2CMP/Src/Tilecmp.h"
 #include "Source/D2Client/ClientModeInGame.h"
 #include "Source/D2Client/Engine/Cursor.h"
-#include "Source/D2Client/D2BNetGatewayAccessStr.h"
 #include "Source/D2Client/D2Client.globals.h"
 #include "Source/D2Client/D2SCmdTransactionResultsStrc.h"
 #include "Source/D2Client/D2GfxMemoryStrc.h"
@@ -199,6 +198,7 @@
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Game/Monster/Ai/AI.h"
+#include "Source/D2Headers/D2Abs.h"
 #include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
@@ -502,14 +502,14 @@ int32_t __fastcall SetPartyNames(int32_t nAutoMapPartyNames) {
 }
 
 // Takes the automap scroll off a point.
-static void SubtractScroll(int * pX, int * pY) {
+static inline void SubtractScroll(int * pX, int * pY) {
     *pX -= nAutoMapScrollX;
     *pY -= nAutoMapScrollY;
 }
 
 // Scales a point down by the zoom, moves it eight pixels right and up, and takes the scroll off.
-// Unreferenced in 1.14d (keep_ below).
-static void ApplyScaleAndScroll(int * pX, int * pY) {
+// Unreferenced in 1.14d: the roster marker draw expands it.
+static inline void ApplyScaleAndScroll(int * pX, int * pY) {
     const int nDivisor = nAutoMapZoomDivisor;
     *pX /= nDivisor;
     *pY /= nDivisor;
@@ -1299,13 +1299,13 @@ static D2AutomapLayerStrc * sAddLayer(int32_t nLayer) {
 
 void __stdcall RevealUnitsInRoom(D2RoomStrc * pRoom, D2AutomapCellStrc * * pAutomapCell) {
     for (D2UnitStrc* pUnit = pRoom->pUnitList; pUnit; pUnit = pUnit->pRoomNext) {
-      uint32_t bOnAutomap = D2Common::Units::CheckFlagsInline(pUnit, UNITFLAG_AUTOMAP);
-      eD2UnitType eUnitType = D2Common::Units::GetTypeInline(pUnit);
+      uint32_t bOnAutomap = D2Common::Units::CheckFlags(pUnit, UNITFLAG_AUTOMAP);
+      eD2UnitType eUnitType = D2Common::Units::GetType(pUnit);
       if (!bAutoMapRevealAll) {
         if (!bOnAutomap) {
           continue;
         }
-        if (D2Common::Units::CheckFlagsInline(pUnit, UNITFLAG_AUTOMAP2)) {
+        if (D2Common::Units::CheckFlags(pUnit, UNITFLAG_AUTOMAP2)) {
           continue;
         }
       }
@@ -1328,7 +1328,7 @@ void __stdcall RevealUnitsInRoom(D2RoomStrc * pRoom, D2AutomapCellStrc * * pAuto
           break;
         case UNIT_OBJECT:
           {
-            int nClassId = D2Common::Units::GetClassIdInline(pUnit);
+            int nClassId = D2Common::Units::GetClassId(pUnit);
             D2ObjectsTxt* pObjectTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(nClassId);
             int nAutomapCel = pObjectTxt->AutoMap;
             if (!nAutomapCel) {
@@ -1345,7 +1345,7 @@ void __stdcall RevealUnitsInRoom(D2RoomStrc * pRoom, D2AutomapCellStrc * * pAuto
                 }
                 break;
               case 0x16e:
-                if (D2Common::Units::GetAnimModeInline(pUnit) == eD2ObjectAnimMode_ns::Opened) {
+                if (D2Common::Units::GetAnimMode(pUnit) == eD2ObjectAnimMode_ns::Opened) {
                   sAddCellForUnit(nAutomapCel, pAutomapCell, pUnit);
                 }
                 break;
@@ -1675,11 +1675,6 @@ void __stdcall AutoMapAddTown(eD2LevelId eLevel, uint32_t nCellNo, int32_t nX, i
     }
 }
 
-// The absolute value. Unreferenced in 1.14d: DrawCellTree expands it.
-static inline int GetAbsoluteValue(int nValue) {
-    return nValue < 0 ? -nValue : nValue;
-}
-
 // Recursively draws automap cell tree using AVL node traversal. Applies fade effects, draws tiles with alpha based on game state. Checks viewport clipping and player proximity for highlight.
 // 1.14d mac: 0009b92e
 void __fastcall DrawCellTree(D2AutomapCellStrc * pCell, D2AutomapDrawCtxStrc * apDC6Layers) {
@@ -1699,8 +1694,7 @@ void __fastcall DrawCellTree(D2AutomapCellStrc * pCell, D2AutomapDrawCtxStrc * a
 
     int nPosX = pCell->xPixel * 10 / nAutoMapZoomDivisor;
     int nPosY = pCell->yPixel * 10 / nAutoMapZoomDivisor;
-    nPosX -= nAutoMapScrollX;
-    nPosY -= nAutoMapScrollY;
+    SubtractScroll(&nPosX, &nPosY);
     if (nPosY >= apDC6Layers->nClipTop) {
       DrawCellTree(pCell->pLess, apDC6Layers);
     }
@@ -1953,14 +1947,6 @@ void __stdcall DrawMap() {
     DrawCellTree(sgpAutomapLayerEx->pExtras, &pDC6);
 }
 
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_21(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlags >> 21 & 1;
-}
-
 // sGetUnitColor - Determines the automap marker color for a unit.
 // Players: blue=self, green=party, red=hostile, magenta=corpse.
 // Monsters: white=NPC, teal=own pet/merc, dark green=ally pet, red=hostile transformed.
@@ -1969,7 +1955,7 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_21(D2UnitStrc * p) 
 // Source: .\\UI\\automap.cpp
 // @sourcefile .\UI\automap.cpp
 static uint32_t sGetUnitColor(D2UnitStrc * pUnit, uint8_t * pbColorOut) {
-    switch (D2Common::Units::GetTypeInline(pUnit)) {
+    switch (D2Common::Units::GetType(pUnit)) {
       case UNIT_PLAYER:
         {
           if (pUnit && UnitGetMode(pUnit) == eD2PlayerAnimMode_ns::Dead) {
@@ -2001,12 +1987,12 @@ static uint32_t sGetUnitColor(D2UnitStrc * pUnit, uint8_t * pbColorOut) {
             if (UnitGetMode(pUnit) == eD2MonsterAnimMode_ns::Dead) {
               return 0;
             }
-            if (FlagBit_D2UnitStrc_eUnitFlags_21(pUnit)) {
+            if (D2Common::Units::CheckFlags(pUnit, UNITFLAG_ISASYNC)) {
               return 0;
             }
           }
 
-          if (D2Common::DATATBLS::MonsterTbls::MonStatsGetFlagsByBitOffset(D2Common::Units::GetClassIdInline(pUnit), interact)) {
+          if (D2Common::DATATBLS::MonsterTbls::MonStatsGetFlagsByBitOffset(D2Common::Units::GetClassId(pUnit), interact)) {
             if (pUnit) {
               int nClassId = UnitGetClass(pUnit);
               if (nClassId == 0x219 || nClassId == 0x21a || nClassId == 0x21b) {
@@ -2018,9 +2004,9 @@ static uint32_t sGetUnitColor(D2UnitStrc * pUnit, uint8_t * pbColorOut) {
             return 1;
           }
 
-          eD2UnitType eTransformType = D2Common::Units::GetTypeInline(pUnit);
-          int nTransformClassId = D2Common::Units::GetClassIdInline(pUnit);
-          int nTransformMode = D2Common::Units::GetAnimModeInline(pUnit);
+          eD2UnitType eTransformType = D2Common::Units::GetType(pUnit);
+          int nTransformClassId = D2Common::Units::GetClassId(pUnit);
+          int nTransformMode = D2Common::Units::GetAnimMode(pUnit);
           D2Common::Skills::GetStateTransformGfx(pUnit, &eTransformType, &nTransformClassId, &nTransformMode, ".\\UI\\automap.cpp", 0x92d);
           if (eTransformType == UNIT_PLAYER && D2Common::DATATBLS::ItemStats::CheckUnitHasStateFlagIndex(pUnit, 0x25) && UNIT::CUnit::MissileGetOwnerUnit(pUnit)) {
             uint16_t nMyPartyId = UNIT::CUnit::GetPlayerUnitPartyId(UNIT::Player::GetPlayerUnitUI());
@@ -2057,7 +2043,7 @@ static uint32_t sGetUnitColor(D2UnitStrc * pUnit, uint8_t * pbColorOut) {
           return 1;
         }
       case UNIT_OBJECT:
-        switch (D2Common::Units::GetClassIdInline(pUnit)) {
+        switch (D2Common::Units::GetClassId(pUnit)) {
           case 0x3b:
             *pbColorOut = nAutoMapColorShrine;
             return 1;
@@ -2480,8 +2466,8 @@ void __stdcall Free() {
       D2_FREE_AT(pMemoryToFree, ".\\UI\\automap.cpp", 0xc06);
     }
 
-    sgpAutomapLayerEx = 0;
     sgpAutomapLayer = 0;
+    sgpAutomapLayerEx = 0;
 }
 
 // InitPaletteColors - Sets up palette color indices for automap markers.
@@ -2622,7 +2608,7 @@ static void sDrawUnitMarker(D2UnitStrc * pUnit) {
           break;
         }
 
-        if (D2Common::DATATBLS::MonsterTbls::MonStatsGetFlagsByBitOffset(D2Common::Units::GetClassIdInline(pUnit), interact)) {
+        if (D2Common::DATATBLS::MonsterTbls::MonStatsGetFlagsByBitOffset(D2Common::Units::GetClassId(pUnit), interact)) {
           int32_t nPrevFont = D2Win::Src::D2WinFont::SetAndReturnLastFont(6);
           uint16_t* wszName = UNIT::CUnit::GetName(pUnit);
           D2Win::Src::D2WinFont::D2WinFontDrawText(wszName, nX - D2Win::Src::D2WinFont::DrawText0(wszName) / 2, nY - 10, 4, 0);
@@ -2630,9 +2616,9 @@ static void sDrawUnitMarker(D2UnitStrc * pUnit) {
         }
 
         if (AutoMapPartyNames && nAutoMapParty) {
-          eD2UnitType eGfxType = D2Common::Units::GetTypeInline(pUnit);
-          int nGfxClass = D2Common::Units::GetClassIdInline(pUnit);
-          int nGfxMode = D2Common::Units::GetAnimModeInline(pUnit);
+          eD2UnitType eGfxType = D2Common::Units::GetType(pUnit);
+          int nGfxClass = D2Common::Units::GetClassId(pUnit);
+          int nGfxMode = D2Common::Units::GetAnimMode(pUnit);
           D2Common::Skills::GetStateTransformGfx(pUnit, &eGfxType, &nGfxClass, &nGfxMode, ".\\UI\\automap.cpp", 0xa15);
           if (eGfxType || !D2Common::DATATBLS::ItemStats::CheckUnitHasStateFlagIndex(pUnit, 0x25)) {
             break;
@@ -2681,8 +2667,7 @@ static void sDrawPartyMember(D2RosterStrc * pRoster) {
 
     GAME::Roster::GetRosterPosition(pRoster, &nScreenX, &nScreenY);
     D2Common::Drlg::Transform::CoordsMapToScreen(&nScreenX, &nScreenY);
-    nScreenX = nScreenX / nAutoMapZoomDivisor - nAutoMapScrollX + 8;
-    nScreenY = nScreenY / nAutoMapZoomDivisor - nAutoMapScrollY - 8;
+    ApplyScaleAndScroll(&nScreenX, &nScreenY);
     if (!(nScreenX >= gnAutomapClipLeft && nScreenX <= gnAutomapClipRight && nScreenY >= gnAutomapClipTop && nScreenY <= gnAutomapClipBottom)) {
       return;
     }
@@ -2790,20 +2775,20 @@ BOOL __stdcall GetPartyForEscMenuItem() {
     return ::D2Client::UI::Automap::GetParty();
 }
 
-static void * keep_00457e40 = (0 ? (AddCellByCoords(*(int16_t *)0, *(int16_t *)0, *(int16_t *)0, *(D2AutomapCellStrc * * *)0, *(BOOL *)0), (void *)0) : (void *)0);
-static void * keep_00457450 = (0 ? (GetAbsoluteValue(*(int *)0), (void *)0) : (void *)0);
-static void * keep_00457810 = (0 ? (SubtractScroll(*(int * *)0, *(int * *)0), (void *)0) : (void *)0);
-static void * keep_00457830 = (0 ? (ApplyScaleAndScroll(*(int * *)0, *(int * *)0), (void *)0) : (void *)0);
 
+#ifdef REDIVIVUS_DEV
 // Not in 1.14d: the scroll for the control channel, which cannot name the file-static.
 int AUTOMAP_GetScrollY() {
     return nAutoMapScrollY;
 }
+#endif
 
+#ifdef REDIVIVUS_DEV
 // The current layer for the debug control channel (Redivivus/d2_control.cpp); not in the original.
 D2AutomapLayerStrc * __stdcall AUTOMAP_GetCurrentLayerForDebug() {
     return sgpAutomapLayerEx;
 }
+#endif
 
 } // namespace D2Client::UI::Automap
 

@@ -155,7 +155,7 @@ static int gnActCount = 0x5; D2_STATIC_GUARD(gnActCount, "gnActCount");
 
 namespace D2Game { namespace UNIT { namespace SUnitMsg {
 
-static void __stdcall sPlayerSetStartingLevelForAct(uint8_t nAct, ::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+static inline void __stdcall sPlayerSetStartingLevelForAct(uint8_t nAct, ::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     if (nAct >= 5) {
       nAct = 4;
     }
@@ -166,7 +166,7 @@ static void __stdcall sPlayerSetStartingLevelForAct(uint8_t nAct, ::SGAMEDATA * 
     SUnitDmg::DamageSetUnitToLevel(pGame, pUnit, gaStartingLevelByAct[nAct]);
 }
 
-using ::D2Common::Units::GetClassIdInline;
+using ::D2Common::Units::GetClassId;
 
 // Sets all base stats for a newly created player unit from CharStats.txt (str, dex, vit, energy, HP, mana, stamina at fixed-point *256, level=1, nextexp for level 1, attack/velocity/animrate=100). If nAct != 0, also raises the unit to gaStartingLevelByAct[nAct] via DamageSetUnitToLevel. The third argument is the act (both call sites pass D2Game::Game::Clients::GetAct(pClient)), not a character class.
 // 1.14d mac: 001faa79
@@ -197,22 +197,15 @@ void __fastcall PlayerInitBaseStats(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uin
     D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_stamina, nStatValue, 0);
     D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_maxstamina, nStatValue, 0);
     D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_level, 1, 0);
-    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_nextexp, D2Common::DATATBLS::DataTbls::ExperienceGetLineLevel(GetClassIdInline(pUnit), 1), 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_nextexp, D2Common::DATATBLS::DataTbls::ExperienceGetLineLevel(GetClassId(pUnit), 1), 0);
     D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_attackrate, 100, 0);
     D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_velocitypercent, 100, 0);
     D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_other_animrate, 100, 0);
     if (nAct <= 0) {
       return;
     }
-    uint8_t nActIndex = nAct;
-    if (nActIndex >= 5) {
-      nActIndex = 4;
-    }
-    if ((int)nActIndex >= gnActCount) {
-      nActIndex = 0;
-    }
 
-    SUnitDmg::DamageSetUnitToLevel(pGame, pUnit, gaStartingLevelByAct[nActIndex]);
+    sPlayerSetStartingLevelForAct(nAct, pGame, pUnit);
 }
 
 // 1.14d mac: 001fb62c
@@ -227,7 +220,7 @@ static inline void PlayerBroadcastPartyInfo(::SGAMEDATA * pGame, D2UnitStrc * pU
 
 // Server-side level-up handler: recomputes pUnit's level from accumulated experience, updates UNITSTAT_level and UNITSTAT_nextexp, then — if the unit gained one or more levels — scales up max HP/mana/stamina (and restores them to max), awards stat points and skill points, refreshes NPC gamble inventories, broadcasts party info (0x75) to all players, recalculates equipped item stats, and calls the BattleNet UpdateGameInformation callback. Called from the SUnitMsg message-processing layer.
 void __fastcall PlayerStatsLevelUp(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    const int nClassId = D2Common::Units::GetClassIdInline(pUnit);
+    const int nClassId = D2Common::Units::GetClassId(pUnit);
     const int32_t nPreviousLevel = D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_level, 0);
     const int nLevel = D2Common::DATATBLS::DataTbls::GetLevelFromExperience(nClassId, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_experience, 0));
     D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_level, nLevel, 0);
@@ -416,7 +409,7 @@ void __fastcall PlayerSendStateListToClient(D2UnitStrc * pUnit, D2ClientStrc * p
     memcpy(aStateFlags, pStateFlags, nFlagWordCount * sizeof(aStateFlags[0]));
     D2SCmdUnitStateAllExStrc sPacket;
     sPacket.nPacketId = 0xaa;
-    sPacket.nUnitType = D2Common::Units::GetTypeInline(pUnit);
+    sPacket.nUnitType = D2Common::Units::GetType(pUnit);
     sPacket.nUnitGUID = UnitGetId(pUnit);
     Fog::BitBuffer::InitBitBuffer(&sBitBuffer, sPacket.aBitStream, sizeof(sPacket.aBitStream));
     for (int i = 0, nStateBase = 0; i < nFlagWordCount; i++, nStateBase += 32) {
@@ -446,7 +439,7 @@ void __fastcall PlayerSendStateListToClient(D2UnitStrc * pUnit, D2ClientStrc * p
               const int nStatId = (uint32_t)aStats[j].uKey.sKey >> 16;
               const uint16_t nLayer = aStats[j].uKey.sKey.wSubIndex;
               int nValue = aStats[j].nStatValue;
-              D2ItemStatCostTxt* pItemStatCost = D2Common::ITEMS::Items::TXT_ItemStatCost_GetLineInline(nStatId);
+              D2ItemStatCostTxt* pItemStatCost = D2Common::DATATBLS::ItemStats::ItemStatCostGetLine(nStatId);
               if (pItemStatCost && pItemStatCost->sendBits > 0) {
                 if (pItemStatCost->sendBits < 32) {
                   if (pItemStatCost->aItemStatFlags[0] & Fog::BitBuffer::gadwBitMasks[1]) {
@@ -519,7 +512,7 @@ void __fastcall PlayerSendStateDeltaToClient(D2UnitStrc * pUnit, D2ClientStrc * 
                   const int nStatId = (uint32_t)aStats[j].uKey.sKey >> 16;
                   const uint16_t nLayer = aStats[j].uKey.sKey.wSubIndex;
                   int nValue = aStats[j].nStatValue;
-                  D2ItemStatCostTxt* pItemStatCost = D2Common::ITEMS::Items::TXT_ItemStatCost_GetLineInline(nStatId);
+                  D2ItemStatCostTxt* pItemStatCost = D2Common::DATATBLS::ItemStats::ItemStatCostGetLine(nStatId);
                   if (pItemStatCost && pItemStatCost->sendBits > 0) {
                     if (pItemStatCost->sendBits < 32) {
                       if (pItemStatCost->aItemStatFlags[0] & Fog::BitBuffer::gadwBitMasks[1]) {
@@ -601,7 +594,7 @@ void __fastcall PlayerSendHoverTextToClient(D2UnitStrc * pUnit, D2ClientStrc * p
       memset(&sPacket, 0, sizeof(sPacket));
 #endif
       sPacket.nUnitGUID = D2Common::Units::GetGUIDInline(pUnit);
-      const eD2UnitType eUnitType = D2Common::Units::GetTypeInline(pUnit);
+      const eD2UnitType eUnitType = D2Common::Units::GetType(pUnit);
       sPacket.nPacketId = 0x26;
       sPacket.nMsgSubType = (uint8_t)eUnitType;
       sPacket.szName[0] = '\0';
@@ -615,7 +608,7 @@ void __fastcall PlayerSendHoverTextToClient(D2UnitStrc * pUnit, D2ClientStrc * p
     }
 }
 
-using ::D2Common::Units::GetTypeInline;
+using ::D2Common::Units::GetType;
 
 void __fastcall SendSoundPacketToClient(D2UnitStrc * pUnit, D2ClientStrc * pClient) {
     D2SCmdPlaySoundStrc sPacket;
@@ -631,7 +624,7 @@ void __fastcall SendSoundPacketToClient(D2UnitStrc * pUnit, D2ClientStrc * pClie
     sPacket.nUnitGUID = UnitGetId(pUnit);
     sPacket.nSoundId = (uint16_t)pUnit->uSideData.pServerSide.nEventSound;
     sPacket.nPacketId = ',';
-    sPacket.nUnitType = GetTypeInline(pUnit);
+    sPacket.nUnitType = GetType(pUnit);
     GAME::SCmd::SendPlaySound(pClient, &sPacket);
 }
 
@@ -770,12 +763,12 @@ void __fastcall SendUnitMessagePacket(D2UnitStrc * pUnit, D2UnitStrc * pTarget, 
     pMsg->uArgs.sA3.nProgressParam = byParam;
     pMsg->uArgs.sA3.nSkillId = wArg1;
     pMsg->uArgs.sA3.nSkillLevel = wArg2;
-    pMsg->uArgs.sA3.eUnitType = D2Common::Units::GetTypeInline(pUnit);
+    pMsg->uArgs.sA3.eUnitType = D2Common::Units::GetType(pUnit);
     pMsg->uArgs.sA3.nUnitGUID = D2Common::Units::GetGUIDInline(pUnit);
     pMsg->uArgs.sA3.dwParam1 = dwParam1;
     pMsg->uArgs.sA3.dwParam2 = dwParam2;
     if (pTarget) {
-      pMsg->uArgs.sA3.eTargetType = D2Common::Units::GetTypeInline(pTarget);
+      pMsg->uArgs.sA3.eTargetType = D2Common::Units::GetType(pTarget);
       pMsg->uArgs.sA3.nTargetGUID = D2Common::Units::GetGUIDInline(pTarget);
     } else {
       pMsg->uArgs.sA3.nTargetGUID = -1;
@@ -928,14 +921,6 @@ void __fastcall UnitQueuePacketFree(D2UnitStrc * pUnit) {
     pUnit->pMsgFirst = nullptr;
 }
 
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_4(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlags >> 4 & 1;
-}
-
 // Server-side: sends the full set of init packets describing one unit (pUnit) to a single client when the unit enters that client's view. Switches on unit type: players get 0x59 AssignPlayer; monsters get 0xAC AddMonster plus seeded pierce stat, optional 0x98 EvilHut, and 0x21 oskill grants for each SendSkills bit; objects get 0x51 WorldObject and, for portals, 0x60 state and 0x82 ownership; missiles get a missile packet; ground items get 0x9C add/refresh. A second switch then sends follow-up state: player attributes/items/corpse-assign/state-list/mode/hover-text, monster updates and item lists, item drop packets. Halts via Fog ErrorManager if a player corpse's cursor item owner can't be found.
 void __fastcall SendInitUnitPacket(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2ClientStrc * pClient) {
     const int32_t nClassId = !pUnit ? -1 : UnitGetClass(pUnit);
@@ -947,7 +932,7 @@ void __fastcall SendInitUnitPacket(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Cl
         GAME::SCmd::SendAssignPlayer(pClient, UnitGetId(pUnit), UnitGetClass(pUnit), pUnit->pUnitData.pUnitDataPlayer->szCharName, ptCoords.x, ptCoords.y);
         break;
       case UNIT_ITEM:
-        if (FlagBit_D2UnitStrc_eUnitFlags_4(pUnit)) {
+        if (D2Common::Units::CheckFlags(pUnit, UNITFLAG_INITSEEDSET)) {
           if (UnitGetMode(pUnit) == eD2ItemAnimMode_ns::Ground && D2Common::Units::CheckFlags(pUnit, UNITFLAG_SENDREFRESHMSG)) {
             GAME::SCmd::SendItemDroppedToGround(pClient, pPlayer, pUnit, 0);
           } else {
@@ -1045,11 +1030,5 @@ void __fastcall SendInitUnitPacket(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Cl
     }
 }
 
-static void * keep_005706a0 = (0 ? (sPlayerSetStartingLevelForAct(*(uint8_t *)0, *(::SGAMEDATA * *)0, *(D2UnitStrc * *)0), (void *)0) : (void *)0);
-static void * keep_00570870 = (0 ? (PlayerBroadcastPartyInfo(*(::SGAMEDATA * *)0, *(D2UnitStrc * *)0), (void *)0) : (void *)0);
-static void * keep_00570a50 = (0 ? (PlayerSpendStatPointsOnStrength(*(D2UnitStrc * *)0, *(int32_t *)0), (void *)0) : (void *)0);
-static void * keep_00570b30 = (0 ? (PlayerSpendStatPointsOnDexterity(*(D2UnitStrc * *)0, *(int32_t *)0), (void *)0) : (void *)0);
-static void * keep_00570e10 = (0 ? (GetStateFlagWordCount(), (void *)0) : (void *)0);
-static void * keep_00571790 = (0 ? (AppendMessage(*(D2UnitStrc * *)0, *(D2SUnitMsgStrc * *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Game::UNIT::SUnitMsg

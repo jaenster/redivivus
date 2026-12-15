@@ -7,7 +7,7 @@
       "name": "Initialize",
       "address": "004016a0",
       "lines": [],
-      "namespace": "Fog::_3rdparty::crashy",
+      "namespace": "crashy",
       "calledFunctions": [
         "Initialize"
       ]
@@ -21,7 +21,7 @@
           "address": "004016b0"
         }
       ],
-      "namespace": "Fog::_3rdparty::crashy",
+      "namespace": "crashy",
       "calledFunctions": [
         "Terminate"
       ],
@@ -49,7 +49,7 @@
           "address": "004016c0"
         }
       ],
-      "namespace": "Fog::_3rdparty::crashy",
+      "namespace": "crashy",
       "calledFunctions": [
         "IsHostOnBlizzardInternalNetwork",
         "__security_check_cookie",
@@ -71,7 +71,7 @@
           "address": "00401740"
         }
       ],
-      "namespace": "Fog::_3rdparty::crashy",
+      "namespace": "crashy",
       "calledFunctions": [
         "SetSearchPath"
       ],
@@ -92,7 +92,7 @@
           "address": "00401790"
         }
       ],
-      "namespace": "Fog::_3rdparty::crashy",
+      "namespace": "crashy",
       "calledFunctions": [
         "SubmitReport",
         "strlcat",

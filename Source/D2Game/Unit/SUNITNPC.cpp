@@ -402,7 +402,8 @@ D2UnitStrc * __fastcall GenerateNpcItems(D2UnitStrc * pUnit, uint32_t dwItemCode
     }
 
     D2UnitStrc* pItem;
-    for (int nAttempt = 0; nAttempt < 2; ++nAttempt) {
+    int nAttempt = 0;
+    while (nAttempt < 2) {
       BOOL bAccepted;
       int nTry = 0;
       do {
@@ -431,6 +432,8 @@ D2UnitStrc * __fastcall GenerateNpcItems(D2UnitStrc * pUnit, uint32_t dwItemCode
       } else {
         nAttempt = 2;
       }
+
+      ++nAttempt;
     }
 
     if (pItem) {
@@ -720,7 +723,7 @@ int __fastcall RollTradeListItemCode(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
       D2NpcTradeStateStrc* pTradeState = &pGameNpc->sTrade;
       if (pTradeState && pTradeState->bHasStore && pTradeState->nTradeList1 && pTradeState->pTradeList1) {
         int nRollIdx = D2Common::Seed::RandomRandomNumberSelector(pSeed, pTradeState->nTradeList1);
-        D2_SeedRoll(pSeed);
+        *pSeed = D2_SEED_NEXT(*pSeed);
         int nItemClassId;
         D2Common::DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(pTradeState->pTradeList1[nRollIdx].dwItemCode, &nItemClassId);
         D2Common::ITEMS::Items::GetBitFieldAnd0x01(nItemClassId);
@@ -1026,7 +1029,7 @@ void __fastcall UpdateHirelingPosition(::SGAMEDATA * pGame, D2UnitStrc * pPlayer
     }
 
     eUnitType = UnitGetType(pPlayer);
-    nPosX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pPlayer);
+    nPosX = D2Common::Units::GetXPosFromDynamicPathUnit(pPlayer);
     PLAYER::PlayerPets::PetsManagePetsByType(pGame, pPlayer, (uint16_t)nPosX, (uint16_t)wPosY);
 }
 
@@ -1121,21 +1124,13 @@ D2UnitStrc * __fastcall CreateMerc(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint
     return pNewMerc;
 }
 
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_4(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlagsEx >> 4 & 1;
-}
-
 D2UnitStrc * __fastcall GetBuyableStackSize(D2UnitStrc * pNpcUnit, int32_t nTargetClassId) {
     if (pNpcUnit->pInventory) {
       D2UnitStrc* pNextItem;
       for (D2UnitStrc* pCurItem = D2Common::INVENTORY::Inventory::GetFirstItem(pNpcUnit->pInventory); pCurItem; pCurItem = pNextItem) {
         D2UnitStrc* pCarriedItem = D2Common::INVENTORY::Inventory::GetCarriedItem(pCurItem);
         pNextItem = D2Common::INVENTORY::Inventory::GetNextItem(pCurItem);
-        if ((!pCarriedItem ? -1 : UnitGetClass(pCarriedItem)) == nTargetClassId && (!pCarriedItem || !FlagBit_D2UnitStrc_eUnitFlagsEx_4(pCarriedItem))) {
+        if ((!pCarriedItem ? -1 : UnitGetClass(pCarriedItem)) == nTargetClassId && (!pCarriedItem || !D2Common::Units::CheckFlagWithMask(pCarriedItem, UNITFLAGEX_ITEMINIT))) {
           return pCarriedItem;
         }
       }
@@ -1767,8 +1762,8 @@ void __fastcall GambleGenerateGambleInventory(::SGAMEDATA * pGame, D2UnitStrc * 
         D2Common::ITEMS::Items::SetItemDataPage(pCreatedItem, INVPAGE_INVENTORY);
         RepairItem(pGame, pCreatedItem, nullptr);
         D2Common::ITEMS::Items::EditItemDataItemFlag(pCreatedItem, ITEMFLAG_IDENTIFIED, 0);
-        int32_t nPosY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pCreatedItem);
-        int32_t nPosX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pCreatedItem);
+        int32_t nPosY = D2Common::Units::GetYPosFromDynamicPathUnit(pCreatedItem);
+        int32_t nPosX = D2Common::Units::GetXPosFromDynamicPathUnit(pCreatedItem);
         if (!ITEMS::ItemMode::ItemToInventory(".\\UNIT\\SUNITNPC.CPP", 0xde4, pGame, pUnit, D2Common::Units::GetGUIDInline(pCreatedItem), nPosX, nPosY, 1, 0, pGambleEntry->pInventory)) {
           ITEMS::Items::Drop::DeleteItemAndFreeUnit(pGame, pCreatedItem);
           return;
@@ -2248,7 +2243,7 @@ void __fastcall HandleTradeAction(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Uni
 // Handle NPC sell transaction - transfer item from NPC to player inventory with cost calculation
 // @sourcefile .\UNIT\SUNITNPC.CPP
 // 1.14d mac: 00286953
-using ::D2Common::Units::GetAnimModeInline;
+using ::D2Common::Units::GetAnimMode;
 
 eD2ServerIncomingStatus __fastcall SellItem(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, int32_t nNpcGUID, int32_t nItemGUID, uint16_t nMode, int32_t nPrice) {
     if (!pGame) {
@@ -2266,7 +2261,7 @@ eD2ServerIncomingStatus __fastcall SellItem(::SGAMEDATA * pGame, D2UnitStrc * pP
           return SERVERSTATUS_BAD_PARAMS;
         }
 
-        if (GetAnimModeInline(pItem) == nMode) {
+        if (GetAnimMode(pItem) == nMode) {
           if (!D2Common::ITEMS::Items::CheckItemDataD2ItemFlagMonster(pItem)) {
             GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClient(pPlayer, ".\\UNIT\\SUNITNPC.CPP", 0x4de), 0x2a, 9, D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayer, UNITSTAT_gold, 0), -1, 0);
             return SERVERSTATUS_BAD_PARAMS;
@@ -2440,8 +2435,8 @@ void __fastcall ResurrectHireling(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, D2U
     pHireling->eUnitFlags |= UNITFLAG_NOXP | UNITFLAG_NOTC | UNITFLAG_ISVALIDTARGET | UNITFLAG_CANBEATTACKED | UNITFLAG_TARGETABLE;
     pHireling->eUnitFlagsEx &= ~UNITFLAGEX_NODRAW;
     RefreshHirelingItemStats(pHireling);
-    wPosY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pPlayer);
-    nPosX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pPlayer);
+    wPosY = D2Common::Units::GetYPosFromDynamicPathUnit(pPlayer);
+    nPosX = D2Common::Units::GetXPosFromDynamicPathUnit(pPlayer);
     PLAYER::PlayerPets::PetsManagePetsByType(pGame, pPlayer, nPosX, wPosY);
     D2Game::Monster::MonsterAI::SendMercPackets(pGame, pPlayer, 0);
 }
@@ -2887,6 +2882,5 @@ int __fastcall UseMenu(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2QuestState pQ
     return 0;
 }
 
-static void * keep_00576320 = (0 ? (GetItemStorePage(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Game::UNIT::SUNITNPC

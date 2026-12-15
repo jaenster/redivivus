@@ -69,7 +69,6 @@ namespace D2CMP { namespace Draw {
 uint8_t __stdcall FindNearestPaletteIndex(LPPALETTEENTRY pPallete, uint32_t nPaletteSize, int32_t nRed, int32_t nGreen, int32_t nBlue);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2CMP)
-void __fastcall ConvertPaletteRGBtoHSL(struct D2HSLColorStrc * pHSLOut, uint8_t * pRGBIn);
 // No register arguments: EAX is first written by FNSTSW AX at 00604fee and only carries the x87 status word (1.14d asm).
 double __stdcall GetHueSector(double m1, double m2, double dHue);
 void __stdcall D2MemVirtualFreeThunk(LPVOID pMemory);

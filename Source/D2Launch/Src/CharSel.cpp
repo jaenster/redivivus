@@ -2,7 +2,7 @@
 
 #include "Source/D2Launch/Src/CharSel.h"
 #include "Source/Bnclient/Bnclient.h"
-#include "Source/D2Client/D2BNetGatewayAccessStr.h"
+#include "Source/D2Client/BNGatewayAccess.h"
 #include "Source/D2Client/D2IniConfigStrc.h"
 #include "Source/D2Lang/D2Lang.h"
 #include "Source/D2Launch/Launcher.h"
@@ -94,6 +94,16 @@ uint32_t gnCharSelLoadedCharCount = 0; D2_GLOBAL_GUARD(gnCharSelLoadedCharCount,
 uint32_t gnCharSelCreateNewButtonClickCount = 0; D2_GLOBAL_GUARD(gnCharSelCreateNewButtonClickCount, "gnCharSelCreateNewButtonClickCount");
 D2RealmCharListCacheEntryStrc * gpRealmCharListCache = 0; D2_GLOBAL_GUARD(gpRealmCharListCache, "gpRealmCharListCache");
 static uint16_t pBetaRealmNames[7][256] = {}; D2_STATIC_GUARD(pBetaRealmNames, "pBetaRealmNames");
+
+namespace D2Launch::MainMenus {
+
+// Returns dwFlags & 0x20.
+// Provenance: asm 004379d0..004379d5; unreferenced in 1.14d.
+uint32_t __fastcall TestFlag0x20(uint32_t dwFlags) {
+    return dwFlags & 0x20;
+}
+
+} // namespace D2Launch::MainMenus
 
 namespace D2Launch::CharSel {
 
@@ -369,8 +379,8 @@ void __stdcall FreeSelectedChar() {
 }
 
 static uint32_t sGetDaysUntilExpiry(uint32_t nExpiryTime) {
-    __time32_t nTimeBuf;
-    uint32_t dwNow = _time32(&nTimeBuf);
+    time_t nTimeBuf;
+    uint32_t dwNow = (uint32_t)time(&nTimeBuf);
     if (nExpiryTime <= dwNow) {
       return 0;
     }
@@ -488,8 +498,8 @@ void __stdcall DrawLocalCharsInSelectionScreen() {
           // before the clock, as an argument is) and calls 004380b0 from
           // DrawLocalCharsInSelectionScreen0.
           const uint32_t nExpiryTime = pCharSel->dwRealmParam;
-          __time32_t nTimeBuf;
-          const uint32_t nNow = _time32(&nTimeBuf);
+          time_t nTimeBuf;
+          const uint32_t nNow = (uint32_t)time(&nTimeBuf);
           uint32_t nDaysUntilExpire;
           if (nExpiryTime <= nNow) {
             nDaysUntilExpire = 0;
@@ -1515,9 +1525,9 @@ BOOL __stdcall InitRealmSelection() {
           gpControlCharSelList = (::D2WinTextBox*)MainMenus::FormsCreateAnyFormFromListExEx(0x6c);
           D2Win::Src::D2WinTextBox::SetText((::D2WinTextBox*)MainMenus::FormsCreateAnyFormFromListExEx(0x6a), D2Lang::StrTable::strtable::GetLocaleString(0x2b32), 4, false, 0);
           if (!Storm::Source::SReg::SRegLoadString("Diablo II", "Preferred Realm", 0, PreferredClosedRealm, sizeof(PreferredClosedRealm)) || !sFindRealmByName(PreferredClosedRealm)) {
-            D2BNetGatewayAccessStr* pBNetGateway = (D2BNetGatewayAccessStr*)Launcher::gpBNetCallbacks->pfnBnetLoadAndReturn();
+            BNGatewayAccess* pBNetGateway = (BNGatewayAccess*)Launcher::gpBNetCallbacks->pfnBnetLoadAndReturn();
             const int nGatewayIdx = pBNetGateway->nCurGatewayIdx;
-            Storm::Source::SSTR::SStrCopy(PreferredClosedRealm, Bnclient::BNGatewayAccess::Realm(pBNetGateway, nGatewayIdx), 0x7fffffff);
+            Storm::Source::SSTR::SStrCopy(PreferredClosedRealm, (char*)pBNetGateway->Realm(nGatewayIdx), 0x7fffffff);
             Storm::Source::SReg::SRegSaveString("Diablo II", "Preferred Realm", 0, PreferredClosedRealm);
             if (!sFindRealmByName(PreferredClosedRealm)) {
               char* pszRealmName = MainMenus::GetRealmCount() > 0 ? MainMenus::GetRealmName(0) : 0;
@@ -1992,7 +2002,7 @@ void __stdcall UIMenuCharacterSelectAllGameTypes() {
     int nSlotIndex;
     uint16_t* pwszLabel;
     ::D2WinTextBox* pSlotControl;
-    D2BNetGatewayAccessStr* pGatewayAccess;
+    BNGatewayAccess* pGatewayAccess;
     char* szRealmName;
     int nSlotY;
     BOOL bIsExpansion;
@@ -2079,8 +2089,8 @@ void __stdcall UIMenuCharacterSelectAllGameTypes() {
       }
 
       if (bIsExpansion == 0) {
-        pGatewayAccess = (D2BNetGatewayAccessStr*)Launcher::gpBNetCallbacks->pfnBnetLoadAndReturn();
-        Storm::Source::SSTR::SStrCopy(PreferredClosedRealm, Bnclient::BNGatewayAccess::Realm(pGatewayAccess, pGatewayAccess->nCurGatewayIdx), 0x7fffffff);
+        pGatewayAccess = (BNGatewayAccess*)Launcher::gpBNetCallbacks->pfnBnetLoadAndReturn();
+        Storm::Source::SSTR::SStrCopy(PreferredClosedRealm, (char*)pGatewayAccess->Realm(pGatewayAccess->nCurGatewayIdx), 0x7fffffff);
         Storm::Source::SReg::SRegSaveString("Diablo II", "Preferred Realm", 0, PreferredClosedRealm);
         bIsExpansion = sFindRealmByName(PreferredClosedRealm);
       }
@@ -2311,8 +2321,5 @@ void __stdcall CHARSEL_ClearSelectionScreen() {
     }
 }
 #endif
-
-static void * keep_00437a00 = (0 ? (MainMenuGetRealmNameIfValid(*(int *)0), (void *)0) : (void *)0);
-static void * keep_00437c90 = (0 ? (ResetRealmLineColors(), (void *)0) : (void *)0);
 
 } // namespace D2Launch::CharSel

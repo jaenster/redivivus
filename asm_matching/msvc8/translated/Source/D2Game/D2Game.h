@@ -760,7 +760,7 @@ struct D2MissileDamageDataStrc {
 #ifndef D2_DEFINED_D2ModeChangeStrc
 #define D2_DEFINED_D2ModeChangeStrc
 D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2ModeChangeStrc {
-    /* 0x00 */ eD2MonsterAnimMode nUnitMode;
+    /* 0x00 */ int32_t nUnitMode; // signed: MonmodeInitModeChange tests it with jl
     /* 0x04 */ struct D2UnitStrc * pUnit;
     /* 0x08 */ struct D2UnitStrc * pTargetUnit;
     /* 0x0C */ int nTargetX;
@@ -2693,9 +2693,9 @@ namespace D2Game { namespace Quests { namespace QUESTS { namespace A1Q2 {
 void __fastcall ExecuteOnUnitFunc(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
 }}}} // namespace D2Game::Quests::QUESTS::A1Q2
 namespace D2Game { namespace Seed {
-__declspec(noinline) inline int32_t __fastcall RollBetweenMinAndMax(struct D2SeedStrc * pSeed, int32_t nMin, uint32_t nMax);
+inline int32_t __fastcall RollBetweenMinAndMax(struct D2SeedStrc * pSeed, int32_t nMin, uint32_t nMax);
 inline int32_t __fastcall RollRange(struct D2SeedStrc * pSeed, int32_t nMin, int32_t nMax);
-__declspec(noinline) inline int32_t __fastcall RollRangeInclusive(struct D2SeedStrc * pSeed, int32_t nMinValue, int32_t nMaxValue);
+int32_t __fastcall RollRangeInclusive(struct D2SeedStrc * pSeed, int32_t nMinValue, int32_t nMaxValue);
 }} // namespace D2Game::Seed
 namespace D2Game { namespace SKILLS { namespace SkillEMonst {
 BOOL __fastcall BaalWaveFunc(::SGAMEDATA * pGame, struct D2UnitStrc * pAttacker, struct D2UnitStrc * pUnit, int32_t nSkillLvl, uint32_t dwParam);
@@ -2705,7 +2705,7 @@ BOOL __fastcall BaalWaveFunc(::SGAMEDATA * pGame, struct D2UnitStrc * pAttacker,
 namespace D2Game { namespace Seed {
 #ifndef D2_DEFINED_INLINE_00472280
 #define D2_DEFINED_INLINE_00472280
-__declspec(noinline) inline int32_t __fastcall RollBetweenMinAndMax(D2SeedStrc * pSeed, int32_t nMin, uint32_t nMax) {
+inline int32_t __fastcall RollBetweenMinAndMax(D2SeedStrc * pSeed, int32_t nMin, uint32_t nMax) {
     return D2_SeedRollLimited(pSeed, nMax) + nMin;
 }
 #endif // D2_DEFINED_INLINE_00472280
@@ -2727,15 +2727,4 @@ inline int32_t __fastcall RollRange(D2SeedStrc * pSeed, int32_t nMin, int32_t nM
     return (nRangeWidth - 1 & dSeedResult) + nMin;
 }
 #endif // D2_DEFINED_INLINE_004bc500
-#ifndef D2_DEFINED_INLINE_004cc790
-#define D2_DEFINED_INLINE_004cc790
-__declspec(noinline) inline int32_t __fastcall RollRangeInclusive(D2SeedStrc * pSeed, int32_t nMinValue, int32_t nMaxValue) {
-    if (nMinValue >= nMaxValue) {
-      return nMinValue;
-    }
-
-    uint32_t nRandResult = D2Common::Seed::RandomRandomNumberSelector(pSeed, nMaxValue - nMinValue + 1);
-    return nRandResult + nMinValue;
-}
-#endif // D2_DEFINED_INLINE_004cc790
 }} // namespace D2Game::Seed

@@ -143,6 +143,4 @@ void __fastcall IgnorelistInit(D2CelDataHashTableStrc * pHashTable) {
 
 }
 
-static void * keep_0060ae80 = (0 ? (GetBucketIndex(*(char * *)0), (void *)0) : (void *)0);
-
 }}} // namespace D2CMP::SRC::CelDataHash

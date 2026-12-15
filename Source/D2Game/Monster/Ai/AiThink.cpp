@@ -243,12 +243,12 @@ typedef int (__fastcall *UNITFINDTEST)(D2UnitStrc * pUnit, D2UnitFindArgStrc * p
 
 namespace D2Game::Monster::AI {
 
-using ::D2Common::Units::GetClassIdInline;
+using ::D2Common::Units::GetClassId;
 using ::D2Common::Units::GetGUIDInline;
-using ::D2Common::Units::GetTypeInline;
-using ::D2Common::Units::GetXPosFromDynamicPathUnitInline;
-using ::D2Common::Units::GetYPosFromDynamicPathUnitInline;
-using ::D2Common::Units::GetAnimModeInline;
+using ::D2Common::Units::GetType;
+using ::D2Common::Units::GetXPosFromDynamicPathUnit;
+using ::D2Common::Units::GetYPosFromDynamicPathUnit;
+using ::D2Common::Units::GetAnimMode;
 
 uint32_t __fastcall ReturnFirstArgument2(uint32_t * pdwParam) {
     return *pdwParam;
@@ -257,8 +257,8 @@ uint32_t __fastcall ReturnFirstArgument2(uint32_t * pdwParam) {
 // Returns the squared Euclidean distance between two units' world positions. Reads static path coords for objects/items (unit types 2, 4-5) and dynamic path coords for monsters/players. Used by monster AI range checks.
 // 1.14d mac: 001a6e42
 int32_t __fastcall GetDistanceBetween(D2UnitStrc * pUnit, D2UnitStrc * pOther) {
-    int nDiffX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit) - D2Common::Units::GetXPosFromDynamicPathUnitInline(pOther);
-    int nDiffY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit) - D2Common::Units::GetYPosFromDynamicPathUnitInline(pOther);
+    int nDiffX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit) - D2Common::Units::GetXPosFromDynamicPathUnit(pOther);
+    int nDiffY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit) - D2Common::Units::GetYPosFromDynamicPathUnit(pOther);
     return nDiffY * nDiffY + nDiffX * nDiffX;
 }
 
@@ -356,7 +356,7 @@ void __fastcall AttachCorrectAiFuncToMonster(::SGAMEDATA * pGame, D2UnitStrc * p
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1a6);
       exit(-1);
     }
-    if (!pGame || !pUnit || !pMonsterAiGeneral || nFunctionId >= 0x12 || D2Common::Units::GetTypeInline(pUnit) != UNIT_MONSTER) {
+    if (!pGame || !pUnit || !pMonsterAiGeneral || nFunctionId >= 0x12 || D2Common::Units::GetType(pUnit) != UNIT_MONSTER) {
       return;
     }
 
@@ -418,7 +418,7 @@ BOOL __fastcall MonsterNeedsToOpenDoor(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
         params.nBestDistance = 9;
         ForEach(pGame, pUnit, &params, nullptr, 8);
         D2UnitStrc* pDoor = params.pBestUnit;
-        if (pDoor && D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(GetClassIdInline(pDoor))->MonsterOK) {
+        if (pDoor && D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(GetClassId(pDoor))->MonsterOK) {
           Objects::ObjectsMode::Interact(pGame, pUnit, 2, GetGUIDInline(pDoor));
           PlanNextAiMove(pGame, pUnit, 5);
           return 1;

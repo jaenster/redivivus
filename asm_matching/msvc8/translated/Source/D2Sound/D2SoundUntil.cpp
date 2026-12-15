@@ -35,23 +35,21 @@ extern float gnSoundQuality_Low;
 namespace D2Sound { namespace Src { namespace D2SoundSmp {
 
 float __stdcall LogVolumeToLinear(float fVolume) {
-    long double dResult = log((double)fVolume);
-    return (float)dResult;
+    return (float)log((double)fVolume);
 }
 
 float __stdcall LinearToLogVolume(float fLinearValue, float fScale) {
-    long double dResult = pow((double)fLinearValue, (double)fScale);
-    return (float)dResult;
+    return (float)pow((double)fLinearValue, (double)fScale);
 }
 
-float LogToLinearNoParam(float fValue) {
-    long double dResult = log((double)fValue);
-    return (float)dResult;
+// CalcVolumeAndPan expands both functions. The copies at 005165b0 and
+// 005165d0 have no out-of-line callers in 1.14d.
+D2_INLINE float LogToLinearNoParam(float fValue) {
+    return (float)log((double)fValue);
 }
 
-float LinearToLogNoParam(float fValue, float fValue2) {
-    long double dResult = pow((double)fValue, (double)fValue2);
-    return (float)dResult;
+D2_INLINE float LinearToLogNoParam(float fValue, float fValue2) {
+    return (float)pow((double)fValue, (double)fValue2);
 }
 
 // No register arguments: EAX is first written by FNSTSW AX at 00516607 and only carries the x87 status word (1.14d asm).
@@ -165,52 +163,28 @@ int * __fastcall ParseWavHeader(int * pWavData, uint32_t * pDataSize, WAVEFORMAT
     return nullptr;
 }
 
-// codegen-chosen: the distance, attenuation and float math helpers are forced-inline, as the original expands them here
-static D2_FORCEINLINE float SOUNDSMP_SqrtF(float fValue) {
-    return (float)sqrt((double)fValue);
-}
-
-static D2_FORCEINLINE float SOUNDSMP_LogF(float fValue) {
-    return log(fValue);
-}
-
-static D2_FORCEINLINE float SOUNDSMP_Log2F(float fValue) {
-    return SOUNDSMP_LogF(fValue) / 0.6931472f;
-}
-
-static D2_FORCEINLINE float SOUNDSMP_PowF(float fBase, float fExponent) {
-    return pow(fBase, fExponent);
-}
-
-static D2_FORCEINLINE float SOUNDSMP_GetDistance(float fDeltaX, float fDeltaY, float fDeltaZ) {
-    return SOUNDSMP_SqrtF(fDeltaX * fDeltaX + fDeltaY * fDeltaY + fDeltaZ * fDeltaZ);
-}
-
-static D2_FORCEINLINE float SOUNDSMP_GetAttenuation(float fDistance) {
+// 1.14d mac: 002e9ee5
+void __fastcall CalcVolumeAndPan(uint32_t * pnVolume, uint32_t * pnPan, float fDeltaX, float fDeltaY, float fDeltaZ) {
+    float fDistance = sqrtf(fDeltaX * fDeltaX + fDeltaY * fDeltaY + fDeltaZ * fDeltaZ);
     if (fDistance > 100.0) {
       fDistance = gnSoundQuality_Low;
     }
+    float fAttenuation;
     if (fDistance < 2.0f) {
-      return 0.0f;
+      fAttenuation = 0.0f;
+    } else {
+      const float fLogDistance = LogToLinearNoParam(fDistance * 0.5f) / 0.6931472f;
+      fAttenuation = fLogDistance * 6.0f;
     }
 
-    return SOUNDSMP_Log2F(fDistance * 0.5f) * 6.0f;
-}
-
-// 1.14d mac: 002e9ee5
-void __fastcall CalcVolumeAndPan(uint32_t * pnVolume, uint32_t * pnPan, float fDeltaX, float fDeltaY, float fDeltaZ) {
-    // codegen-chosen: volatile stores through the parameter slots, which the original reuses for the distance and the pan
-    *(volatile float*)&fDeltaY = SOUNDSMP_GetDistance(fDeltaX, fDeltaY, fDeltaZ);
-    const float fAttenuation = SOUNDSMP_GetAttenuation(*(volatile float*)&fDeltaY);
-
-    int nVolume = (int)(255.0f / SOUNDSMP_PowF(10.0f, fAttenuation / 20.0f));
+    int nVolume = (int)(255.0f / LinearToLogNoParam(10.0f, fAttenuation / 20.0f));
     nVolume = nVolume > 0 ? nVolume : 0;
     if (nVolume >= 0xff) {
       nVolume = 0xff;
     }
 
-    *(volatile float*)&fDeltaX = fDeltaX * 127.0f / 1.25f + 128.0f;
-    int nPan = (int)*(volatile float*)&fDeltaX;
+    const float fPan = fDeltaX * 127.0f / 1.25f + 128.0f;
+    int nPan = (int)fPan;
     nPan = nPan > 0 ? nPan : 0;
     if (nPan >= 0xff) {
       nPan = 0xff;

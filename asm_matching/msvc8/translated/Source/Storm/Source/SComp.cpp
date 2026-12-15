@@ -1282,32 +1282,11 @@ void __fastcall LinkedListMoveNode(int * * pListHead, int, int * * pNode, int32_
 
 }}} // namespace Storm::Source::SComp
 
-struct HUFFNODE;
-
 // TSList<HUFFNODE>::UnlinkAll on the encoder's node lists. HUFFNODE is SComp.cpp's own node type
 // (PowerPC symbol TSList<?%...Scomp.cpp...::HUFFNODE, 0>::UnlinkAll). The original declares it in an
 // anonymous namespace; it is global here because the anonymous namespace's mangled name depends
 // on the compile path, which would make the symbol differ between checkouts.
-template<> __declspec(noinline) inline void TSList<HUFFNODE, TSGetLink<HUFFNODE>>::UnlinkAll() {
-    TSLink<HUFFNODE>** ppPrevSlot;
-    TSLink<HUFFNODE>* pNode;
-    while (true) {
-      TSLink<HUFFNODE>* pNextNode;
-      pNode = (intptr_t)(TSLink<HUFFNODE>*)this->m_terminator.m_next > 0 ? (TSLink<HUFFNODE>*)this->m_terminator.m_next : 0;
-      if (!pNode) {
-        break;
-      }
-
-      pNextNode = pNode->m_prevlink;
-      if (pNextNode) {
-        ppPrevSlot = (TSLink<HUFFNODE>**)D2_StormNextLink(pNode, -1);
-        *ppPrevSlot = pNextNode;
-        pNode->m_prevlink->m_next = pNode->m_next;
-        pNode->m_prevlink = 0;
-        pNode->m_next = 0;
-      }
-    }
-}
+struct HUFFNODE;
 
 namespace Storm { namespace Source { namespace SComp {
 
@@ -3975,6 +3954,26 @@ D2CompressEncoderStrc * __fastcall HuffmanConstructor(D2CompressEncoderStrc * pE
     HuffmanInitContext(pEncoder);
     return pEncoder;
 }
+
+}}} // namespace Storm::Source::SComp
+
+namespace D2Launch { namespace MainMenus {
+
+#if !D2_MAC_CARBON
+void __fastcall FormsFreeEncoderContextThunk(uint32_t * pEncoder) {
+    Storm::Source::SComp::CompressDestroyEncoderContext((D2CompressEncoderStrc*)pEncoder);
+}
+#endif
+
+#if !D2_MAC_CARBON
+void __fastcall FormsFreeEncoderContextThunk2(uint32_t * pEncoder) {
+    Storm::Source::SComp::CompressDestroyEncoderContext((D2CompressEncoderStrc*)pEncoder);
+}
+#endif
+
+}} // namespace D2Launch::MainMenus
+
+namespace Storm { namespace Source { namespace SComp {
 
 D2HuffmanContextStrc * __fastcall HuffmanConstructorWithTable(D2HuffmanContextStrc * pHuffCtx) {
     HuffmanInitContext((D2CompressEncoderStrc*)pHuffCtx);

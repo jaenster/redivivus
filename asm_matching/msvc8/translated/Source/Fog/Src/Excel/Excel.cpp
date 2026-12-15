@@ -96,7 +96,7 @@ uint32_t __stdcall GetLinesCountFromBinFieldExcel(D2BinFieldExcelStrc * pBinFiel
 }
 
 // The Storm hash of szName (EAX), as ParseBinField keys its columns. Nothing in 1.14d calls it.
-static uint32_t HashFieldName(char * szName) {
+static inline uint32_t HashFieldName(char * szName) {
     return Storm::Source::SSTR::SStrHash(szName, 0, 0);
 }
 
@@ -108,8 +108,7 @@ static inline uint32_t HashBucket(uint32_t nHashKey) {
 
 // Maps each column of the txt header to its field index in pBinFieldInput (0x7fff when no field
 // has that name), then appends the fields no column named. Returns the number of entries written.
-// codegen-chosen: file-static and not inlined; only this file calls it
-static __declspec(noinline) int __stdcall ParseBinField(short * pOutMapping, D2BinFieldExcelStrc * pBinFieldExcel, D2BinFieldInputStrc * pBinFieldInput) {
+static int __stdcall ParseBinField(short * pOutMapping, D2BinFieldExcelStrc * pBinFieldExcel, D2BinFieldInputStrc * pBinFieldInput) {
     D2BinFieldHashNodeStrc* aHashBuckets[256];
     D2BinFieldHashNodeStrc aFieldHashNodes[280];
     uint32_t nFieldCount = 0;
@@ -145,8 +144,8 @@ static __declspec(noinline) int __stdcall ParseBinField(short * pOutMapping, D2B
         nFieldCount++;
         D2BinFieldHashNodeStrc* pNode = pNextFreeNode++;
         char* szFieldName = pField->szName;
-        uint32_t nHash = Storm::Source::SSTR::SStrHash(szFieldName, 0, 0);
-        uint32_t nBucket = ((nHash >> 8 ^ nHash) >> 0x10 ^ nHash >> 8 ^ nHash) & 0xff;
+        uint32_t nHash = HashFieldName(szFieldName);
+        uint32_t nBucket = HashBucket(nHash);
         pNode->nHash = nHash;
         pNode->pField = pField;
         pNode->pNext = aHashBuckets[nBucket];
@@ -157,19 +156,22 @@ static __declspec(noinline) int __stdcall ParseBinField(short * pOutMapping, D2B
 
     char* szColumnName = pBinFieldExcel->pD2Archive;
     for (uint32_t nColumnIndex = 0; nColumnIndex < pBinFieldExcel->nColumnCount; nColumnIndex++) {
-      uint32_t nHash = Storm::Source::SSTR::SStrHash(szColumnName, 0, 0);
-      uint32_t nBucket = (((nHash >> 8 ^ nHash) >> 8 ^ nHash) >> 8 ^ nHash) & 0xff;
-      // codegen-chosen: the match written in the search loop with a goto past the miss, as the original lays it out
-      for (D2BinFieldHashNodeStrc* pNode = aHashBuckets[nBucket]; pNode; pNode = pNode->pNext) {
+      uint32_t nHash = HashFieldName(szColumnName);
+      uint32_t nBucket = HashBucket(nHash);
+      D2BinFieldHashNodeStrc* pNode;
+      for (pNode = aHashBuckets[nBucket]; pNode; pNode = pNode->pNext) {
         if (pNode->nHash == nHash && !Storm::Source::SSTR::SStrCmpI(szColumnName, pNode->pField->szName, 0x7fffffff)) {
-          pNode->nHash = 0;
-          pOutMapping[nOutputIndex++] = (short)(pNode->pField - pBinFieldInput);
-          goto NextColumn;
+          break;
         }
       }
 
-      pOutMapping[nOutputIndex++] = 0x7fff;
-NextColumn:
+      if (pNode) {
+        pNode->nHash = 0;
+        pOutMapping[nOutputIndex++] = (short)(pNode->pField - pBinFieldInput);
+      } else {
+        pOutMapping[nOutputIndex++] = 0x7fff;
+      }
+
       while (*szColumnName) {
         szColumnName++;
       }
@@ -586,6 +588,31 @@ D2BinFieldExcelStrc * __stdcall CreateBinFieldExcelAndFillData(char * pD2Archive
     } \
   }
 
+// Copies a code of up to four characters from szText1 to szText2, padding the characters after its
+// end with spaces.
+static inline void PadItemCodeString(char * szText1, char * szText2) {
+    if (!szText1[0]) {
+      szText2[0] = ' '; szText2[1] = ' '; szText2[2] = ' '; szText2[3] = ' ';
+    } else {
+      szText2[0] = szText1[0];
+      if (!szText1[1]) {
+        szText2[1] = ' '; szText2[2] = ' '; szText2[3] = ' ';
+      } else {
+        szText2[1] = szText1[1];
+        if (!szText1[2]) {
+          szText2[2] = ' '; szText2[3] = ' ';
+        } else {
+          szText2[2] = szText1[2];
+          if (!szText1[3]) {
+            szText2[3] = ' ';
+          } else {
+            szText2[3] = szText1[3];
+          }
+        }
+      }
+    }
+}
+
 // Two passes over the txt rows: pass 1 resolves link-type columns (CODE*/NAME_I*), pass 2 parses every
 // mapped column into the record and pass 2b default-fills the mapped fields that had no column.
 void __stdcall ParseDataAndPutIntoStructure(D2BinFieldExcelStrc * pBinFieldExcel, D2BinFieldInputStrc * pBinFieldInput, char * pRecord, uint32_t nLinesCount, int nEndOffset) {
@@ -738,26 +765,7 @@ void __stdcall ParseDataAndPutIntoStructure(D2BinFieldExcelStrc * pBinFieldExcel
             break;
           case FIELDTYPE_RAW4:
             TXT_READ_CODE(pCursor, szCell);
-            if (!szCell[0]) {
-              pDst[0] = ' '; pDst[1] = ' '; pDst[2] = ' '; pDst[3] = ' ';
-            } else {
-              pDst[0] = szCell[0];
-              if (!szCell[1]) {
-                pDst[1] = ' '; pDst[2] = ' '; pDst[3] = ' ';
-              } else {
-                pDst[1] = szCell[1];
-                if (!szCell[2]) {
-                  pDst[2] = ' '; pDst[3] = ' ';
-                } else {
-                  pDst[2] = szCell[2];
-                  if (!szCell[3]) {
-                    pDst[3] = ' ';
-                  } else {
-                    pDst[3] = szCell[3];
-                  }
-                }
-              }
-            }
+            PadItemCodeString(szCell, pDst);
             break;
           case FIELDTYPE_CODE4:
           case FIELDTYPE_CODE1:
@@ -1084,7 +1092,54 @@ int FOG_GetStringFromLinkIndex(D2ExcelLinkerStrc* pLinker, int nIndex, char* szC
 }
 #endif
 
-static void * keep_006bcdf0 = (0 ? (HashFieldName(*(char * *)0), (void *)0) : (void *)0);
-static void * keep_006bce00 = (0 ? (HashBucket(*(uint32_t *)0), (void *)0) : (void *)0);
-
 }}} // namespace Fog::Src::Excel
+
+namespace Fog { namespace Src { namespace DataArrays {
+
+void __fastcall FillArrayWithRandomInts(int nArrayOffset, uint32_t * pArrayData, double fParam, int nElementSize, int nCount, int nMaxValue) {
+    if (nElementSize != 1 && nElementSize != 2 && nElementSize != 4) {
+      ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0xe);
+      exit(-1);
+    }
+
+    if (nArrayOffset < 0) {
+      ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0xf);
+      exit(-1);
+    }
+
+    if (!(fParam >= 0.0 && fParam <= 100.0)) {
+      ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x10);
+      exit(-1);
+    }
+
+    uint8_t* pByteOut = (uint8_t*)pArrayData;
+    uint16_t* pWordOut = (uint16_t*)pArrayData;
+    uint32_t* pDwordOut = pArrayData;
+    double fCurveWeight = 100.0 - fParam;
+    double fLinearScale = (double)nArrayOffset / 100.0;
+    double fCurveExponent = 100.0 / (double)nArrayOffset;
+    double fLast = (double)nCount - 1.0;
+    double fMax = (double)nMaxValue;
+    for (double fIndex = 0.0; fIndex <= fLast; fIndex += 1.0) {
+      double fLinear = fIndex * fLinearScale * fMax / fLast;
+      double fClamped = fLinear < fMax ? fLinear : fMax;
+      double fCurve = pow(fIndex / fLast, fCurveExponent);
+      int nOutValue = (int)((fClamped * fParam + fCurve * fMax * fCurveWeight) / 100.0);
+      switch (nElementSize) {
+        case 1:
+          *pByteOut = (uint8_t)nOutValue;
+          pByteOut++;
+          break;
+        case 2:
+          *pWordOut = (uint16_t)nOutValue;
+          pWordOut++;
+          break;
+        case 4:
+          *pDwordOut = (uint32_t)nOutValue;
+          pDwordOut++;
+          break;
+      }
+    }
+}
+
+}}} // namespace Fog::Src::DataArrays

@@ -310,7 +310,7 @@ BOOL __fastcall IsKhalimsWillNotComplete(::SGAMEDATA * pGame) {
 // Slot from objects.txt OperateFn 45.
 // 1.14d mac: 0022df85
 BOOL __fastcall OperateFuncPullSewerLever(D2ObjectOperateFnArg * pOperation) {
-    if (D2Common::Units::GetAnimModeInline(pOperation->sArg.pVictim) == eD2ObjectAnimMode_ns::Neutral) {
+    if (D2Common::Units::GetAnimMode(pOperation->sArg.pVictim) == eD2ObjectAnimMode_ns::Neutral) {
       D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pOperation->sArg.pGame, QUESTINT_KhalimsWill);
       if (pQuestData) {
         D2QuestDataA3Q2Strc* pQuestSpecific = pQuestData->pQuestSpecificData.pA3Q2;
@@ -699,13 +699,13 @@ bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassI
     return false;
 }
 
-using ::D2Common::Units::GetClassIdInline;
+using ::D2Common::Units::GetClassId;
 
 // 1.14d mac: 0022d70a
 void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     ::SGAMEDATA* pGame = pQuestArgs->pGame;
     D2BitBufferStrc* pQuestRecord = D2Common::Units::GetPlayerData(pQuestArgs->pPlayer)->pQuestRecord[pGame->nDifficulty];
-    if (GetClassIdInline(pQuestArgs->pTarget) != 0xf5) {
+    if (GetClassId(pQuestArgs->pTarget) != 0xf5) {
       return;
     }
     if (pQuestData->nStateFlag >= 1 && !D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_KhalimsWill, QUESTSTATE_Step0x02)) {

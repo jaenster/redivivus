@@ -16,7 +16,7 @@
 
 // Forward declarations
 struct D2UIMouseMsgStrc;
-struct SpinnerImplementation;
+class SpinnerImplementation;
 #ifndef RECON_FPTD_fpSpinnerRepeatAction
 #define RECON_FPTD_fpSpinnerRepeatAction
 typedef void (*fpSpinnerRepeatAction)();
@@ -25,24 +25,8 @@ typedef void (*fpSpinnerRepeatAction)();
 namespace D2Client { namespace UI { namespace Spinner { namespace SpinnerImplementation {
 
 // Function declarations
-void __fastcall Draw(::SpinnerImplementation * pThis, int);
-int __fastcall GetValue(::SpinnerImplementation * pThis, int);
-int __fastcall GetRepeatDelta(::SpinnerImplementation * pThis, int);
-int __fastcall OnMouseWheel(::SpinnerImplementation * pThis, int, struct D2UIMouseMsgStrc * pMsg);
-int __fastcall OnMouseDown(::SpinnerImplementation * pThis, int, struct D2UIMouseMsgStrc * pMsg);
-int __fastcall OnMouseUp(::SpinnerImplementation * pThis, int, struct D2UIMouseMsgStrc * pMsg);
-int __fastcall OnChar(::SpinnerImplementation * pThis, int, struct D2UIMouseMsgStrc * pMsg);
-int __fastcall OnMouseMove(::SpinnerImplementation * pThis, int, struct D2UIMouseMsgStrc * pMsg);
-int __fastcall OnUpArrow(::SpinnerImplementation * pThis, int, struct D2UIMouseMsgStrc * pMsg);
-int __fastcall OnDownArrow(::SpinnerImplementation * pThis, int, struct D2UIMouseMsgStrc * pMsg);
-int __fastcall OnRightArrow(::SpinnerImplementation * pThis, int, struct D2UIMouseMsgStrc * pMsg);
-int __fastcall OnLeftArrow(::SpinnerImplementation * pThis, int, struct D2UIMouseMsgStrc * pMsg);
-::SpinnerImplementation * __fastcall ScalarDeletingDestructor(::SpinnerImplementation * pThis, int, uint32_t nFlags);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
-void __fastcall Destructor(::SpinnerImplementation * pThis, int);
-BOOL __fastcall IsMouseOnUpButton(::SpinnerImplementation * pThis, int, struct D2UIMouseMsgStrc * pMsg);
-BOOL __fastcall IsMouseOnDownButton(::SpinnerImplementation * pThis, int, struct D2UIMouseMsgStrc * pMsg);
 #endif // D2_MODULE_D2Client
 
 }}}} // namespace D2Client::UI::Spinner::SpinnerImplementation

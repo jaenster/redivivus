@@ -165,9 +165,9 @@ void __stdcall DrlgRoomSetWarpTileSelect(D2RoomStrc * pRoom, BOOL bSelect) {
     Drlg::DrlgRoom::SetAllWarpTilesSelectValue(pRoom->pRoomEx, bSelect);
 }
 
-using ::D2Common::Units::GetTypeInline;
+using ::D2Common::Units::GetType;
 
-using ::D2Common::Units::GetClassIdInline;
+using ::D2Common::Units::GetClassId;
 
 // The unit-list search loop leaves its found (or NULL) D2UnitStrc* result in EAX at the fallthrough return, unused by the body itself; caller evidence names the read pStaircaseUnit.
 // 1.14d mac: 00164e75
@@ -187,8 +187,8 @@ D2UnitStrc * __stdcall TakeStairsInternal(D2RoomStrc * pRoom, eD2LevelId eLevelI
 
     D2UnitStrc* pWarp;
     for (pWarp = pDestRoom->pUnitList; pWarp; pWarp = pWarp->pRoomNext) {
-      eD2UnitType eType = GetTypeInline(pWarp);
-      int nClassId = GetClassIdInline(pWarp); // steer-ok: the original reads the type and the class id together, before the type test
+      eD2UnitType eType = GetType(pWarp);
+      int nClassId = GetClassId(pWarp); // steer-ok: the original reads the type and the class id together, before the type test
       if (eType == UNIT_WARP && nClassId == nOrth) {
         break;
       }
@@ -1053,7 +1053,7 @@ void __stdcall DrlgRoomAddClientToRoom(D2RoomStrc * pRoom, D2ClientStrc * nClien
     }
 }
 
-// Removes nClientId from the room's pClients array by linear search. Fills the vacated slot with the last element, decrements nClientsCount, then re-sorts the client list. Halts if the room pointer is null, the client ID is zero, the client is not found (assertion 0x490), or validation fails. Each halt pushes its __LINE__ and enters the shared tail DrlgRoomRemoveClientFromRoomHaltTail.
+// Removes nClientId from the room's pClients array by linear search. Fills the vacated slot with the last element, decrements nClientsCount, then re-sorts the client list. Halts if the room pointer is null, the client ID is zero, the client is not found (assertion 0x490), or validation fails. Each halt pushes its __LINE__ and enters the shared halt tail.
 void __stdcall DrlgRoomRemoveClientFromRoom(D2RoomStrc * pRoom, D2ClientStrc * nClientId) {
     if (!pRoom) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x487);
@@ -1083,12 +1083,6 @@ void __stdcall DrlgRoomRemoveClientFromRoom(D2RoomStrc * pRoom, D2ClientStrc * n
     pRoom->pClients[i] = pRoom->pClients[pRoom->nClientsCount - 1];
     pRoom->nClientsCount--;
     sDrlgRoomSortClientList(pRoom);
-}
-
-// 1.14d mac: 00165fb1
-void __stdcall DrlgRoomRemoveClientFromRoomHaltTail(int nLine) {
-    Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), nLine);
-    exit(-1);
 }
 
 // 1.14d mac: 00166071
@@ -1123,21 +1117,13 @@ BOOL __fastcall DrlgRoomHasUniqueClient(D2RoomStrc * pRoom1, D2RoomStrc * pRoom2
     return 0;
 }
 
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_22(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlags >> 22 & 1;
-}
-
 // @sourcefile .\DUNGEON\Dungeon.cpp
 // 1.14d mac: 00164d8a
 void __fastcall FreeRoom(D2PoolManagerStrc * pMemory, D2RoomStrc * pRoom) {
     D2UnitStrc* pUnit = pRoom->pUnitList;
     while (pUnit) {
       uint32_t nFlags = pUnit->eUnitFlags;
-      if (!FlagBit_D2UnitStrc_eUnitFlags_22(pUnit)) {
+      if (!Units::CheckFlags(pUnit, UNITFLAG_ISCLIENTUNIT)) {
         pUnit->eUnitFlagsEx |= 0x20;
       }
 

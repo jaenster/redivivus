@@ -17,10 +17,8 @@
 #include "Source/Storm/Storm.h"
 
 // Forward declarations
-struct ButtonImplementation;
-struct ButtonImplementationVtable;
-struct ButtonWrapper;
-struct ButtonWrapperVtable;
+class ButtonImplementation;
+class ButtonWrapper;
 struct D2AiGeneralStrc;
 struct D2AutomapCellStrc;
 struct D2BNetClientCallbacksStrc;
@@ -97,10 +95,8 @@ struct D2WardenModuleObjectStrc;
 struct D2WaypointStrc;
 struct DC6;
 struct DC6Block;
-struct EditBoxImplementation;
-struct EditBoxImplementationVtable;
-struct EditBoxWrapper;
-struct EditBoxWrapperVtable;
+class EditBoxImplementation;
+class EditBoxWrapper;
 struct IDirectDraw;
 struct IDirectSound3DBuffer;
 struct IDirectSound3DBufferVtbl;
@@ -108,18 +104,13 @@ struct IDirectSoundBuffer;
 struct IKsPropertySet;
 struct IKsPropertySetVtbl;
 struct Library;
-struct ListBoxImplementation;
-struct ListBoxImplementationVtable;
-struct ListBoxWrapper;
-struct ListBoxWrapperVtable;
+class ListBoxImplementation;
+class ListBoxWrapper;
 struct SGAMEDATA;
 struct ScreenMessage_t;
-struct SpinnerImplementation;
-struct SpinnerImplementationVtable;
-struct SpinnerWrapper;
-struct SpinnerWrapperVtable;
-struct UIWidget;
-struct UIWidgetVtable;
+class SpinnerImplementation;
+class SpinnerWrapper;
+class UIWidget;
 struct WardenClient;
 
 #ifndef RECON_FPTD_ACTCALLBACKFN
@@ -173,69 +164,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) BetaScreenEntry {
     /* 0x09 */ char * fileName; // path token for wsprintf
 }; D2_PACKED_END
 #endif // D2_DEFINED_BetaScreenEntry
-#ifndef D2_DEFINED_ButtonImplementation
-#define D2_DEFINED_ButtonImplementation
-D2_PACKED_BEGIN struct __attribute__((packed)) ButtonImplementation {
-    /* 0x00 */ struct ButtonImplementationVtable * pVtable; // virtual function table
-    /* 0x04 */ int (__fastcall *pfnCharFilter)(::UIWidget *, struct D2UIMouseMsgStrc *);
-    /* 0x08 */ int nPosX;
-    /* 0x0C */ int nPosY;
-    /* 0x10 */ uint32_t nUnused10;
-    /* 0x14 */ uint32_t nUnused14;
-    /* 0x18 */ int nHeight;
-    /* 0x1C */ int nWidth;
-    /* 0x20 */ int bPressed;
-    /* 0x24 */ int bAcceptEnterKey;
-    /* 0x28 */ int (*pfnOnActivate)();
-    /* 0x2C */ int nActivationState;
-    /* 0x30 */ uint16_t nFrameBase;
-    /* 0x32 */ int nButtonKind;
-}; D2_PACKED_END
-#endif // D2_DEFINED_ButtonImplementation
-#ifndef D2_DEFINED_ButtonImplementationVtable
-#define D2_DEFINED_ButtonImplementationVtable
-struct ButtonImplementationVtable {
-    /* 0x00 */ ::ButtonImplementation * (__thiscall *ScalarDeletingDestructor)(::ButtonImplementation *, uint32_t);
-    /* 0x04 */ void (__thiscall *Draw)(::ButtonImplementation *);
-    /* 0x08 */ int (__thiscall *OnMouseWheel)(::ButtonImplementation *, struct D2UIMouseMsgStrc *);
-    /* 0x0C */ int (__thiscall *OnMouseDown)(::ButtonImplementation *, struct D2UIMouseMsgStrc *);
-    /* 0x10 */ int (__thiscall *OnMouseUp)(::ButtonImplementation *, struct D2UIMouseMsgStrc *);
-    /* 0x14 */ int (__thiscall *OnMouseMove)(::ButtonImplementation *, struct D2UIMouseMsgStrc *);
-    /* 0x18 */ int (__thiscall *OnChar)(::ButtonImplementation *, struct D2UIMouseMsgStrc *);
-    /* 0x1C */ int (__thiscall *OnUpArrow)(::ButtonImplementation *, struct D2UIMouseMsgStrc *);
-    /* 0x20 */ int (__thiscall *OnDownArrow)(::ButtonImplementation *, struct D2UIMouseMsgStrc *);
-    /* 0x24 */ int (__thiscall *OnRightArrow)(::ButtonImplementation *, struct D2UIMouseMsgStrc *);
-    /* 0x28 */ int (__thiscall *OnLeftArrow)(::ButtonImplementation *, struct D2UIMouseMsgStrc *);
-    /* 0x2C */ int (__thiscall *GetValue)(::ButtonImplementation *);
-    /* 0x30 */ void (__thiscall *SetAccelerator)(::ButtonImplementation *, BOOL);
-};
-#endif // D2_DEFINED_ButtonImplementationVtable
-#ifndef D2_DEFINED_ButtonWrapper
-#define D2_DEFINED_ButtonWrapper
-struct ButtonWrapper {
-    /* 0x00 */ struct ButtonWrapperVtable * pVtable; // virtual function table
-    /* 0x04 */ uint32_t nUnused04;
-    /* 0x08 */ struct ButtonImplementation * pImplementation;
-};
-#endif // D2_DEFINED_ButtonWrapper
-#ifndef D2_DEFINED_ButtonWrapperVtable
-#define D2_DEFINED_ButtonWrapperVtable
-struct ButtonWrapperVtable {
-    /* 0x00 */ ::ButtonWrapper * (__thiscall *ScalarDeletingDestructor)(::ButtonWrapper *, uint32_t);
-    /* 0x04 */ void (__thiscall *Draw)(::ButtonWrapper *);
-    /* 0x08 */ int (__thiscall *OnMouseWheel)(::ButtonWrapper *, struct D2UIMouseMsgStrc *);
-    /* 0x0C */ int (__thiscall *OnMouseDown)(::ButtonWrapper *, struct D2UIMouseMsgStrc *);
-    /* 0x10 */ int (__thiscall *OnMouseUp)(::ButtonWrapper *, struct D2UIMouseMsgStrc *);
-    /* 0x14 */ int (__thiscall *OnMouseMove)(::ButtonWrapper *, struct D2UIMouseMsgStrc *);
-    /* 0x18 */ int (__thiscall *OnChar)(::ButtonWrapper *, struct D2UIMouseMsgStrc *);
-    /* 0x1C */ int (__thiscall *OnUpArrow)(::ButtonWrapper *, struct D2UIMouseMsgStrc *);
-    /* 0x20 */ int (__thiscall *OnDownArrow)(::ButtonWrapper *, struct D2UIMouseMsgStrc *);
-    /* 0x24 */ int (__thiscall *OnRightArrow)(::ButtonWrapper *, struct D2UIMouseMsgStrc *);
-    /* 0x28 */ int (__thiscall *OnLeftArrow)(::ButtonWrapper *, struct D2UIMouseMsgStrc *);
-    /* 0x2C */ int (__thiscall *GetValue)(::ButtonWrapper *);
-    /* 0x30 */ void (__thiscall *SetAccelerator)(::ButtonWrapper *, BOOL);
-};
-#endif // D2_DEFINED_ButtonWrapperVtable
+#include "Source/D2Client/UI/UIWidget.h"
 #ifndef D2_DEFINED_CMDPARAMS
 #define D2_DEFINED_CMDPARAMS
 D2_PACKED_BEGIN struct __attribute__((packed)) CMDPARAMS {
@@ -452,20 +381,6 @@ struct D2BNetClientCallbacksStrc {
     /* 0xD4 */ void * pfnReserved;
 };
 #endif // D2_DEFINED_D2BNetClientCallbacksStrc
-#ifndef D2_DEFINED_D2BNetGatewayAccessStr
-#define D2_DEFINED_D2BNetGatewayAccessStr
-struct D2BNetGatewayAccessStr {
-    /* 0x00 */ int nCurrentGateway; // Selected gateway index (1-based); stored as char-sized int
-    /* 0x04 */ int bDirty; // 1 = selection was modified and needs to be saved
-    /* 0x08 */ int nGatewayCount; // Number of gateways in the loaded list
-    /* 0x0C */ int nCurGatewayIdx; // Current gateway index; returned by CurGateway(), set by SetCurGateway()
-    /* 0x10 */ char * pGatewayData; // Allocated buffer containing raw registry gateway list data
-    /* 0x14 */ uint32_t nGatewayDataSize; // Size in bytes of pGatewayData buffer
-    /* 0x18 */ uint32_t nFormatVersion; // Parsed version number from list header; must be >= 1000 or list is auto-deleted
-    /* 0x1C */ int bIsOverride; // 1 = loaded from Override Battle.net gateways key; 0 = default Diablo II key
-    /* 0x20 */ void * pRealmsData; // Realms.bin loaded into memory; iterated as double-null-terminated string list
-};
-#endif // D2_DEFINED_D2BNetGatewayAccessStr
 #ifndef D2_DEFINED_D2CharSelSaveDataStrc
 #define D2_DEFINED_D2CharSelSaveDataStrc
 struct D2CharSelSaveDataStrc {
@@ -2145,8 +2060,8 @@ struct D2ItemsTableStrc {
 #ifndef D2_DEFINED_D2ItemTypeDefaultSlotStrc
 #define D2_DEFINED_D2ItemTypeDefaultSlotStrc
 struct D2ItemTypeDefaultSlotStrc {
-    /* 0x00 */ int nItemTypeEquiv;
-    /* 0x04 */ char szItemCode[4];
+    /* 0x00 */ char szItemCode[4];
+    /* 0x04 */ int nItemTypeEquiv;
 };
 #endif // D2_DEFINED_D2ItemTypeDefaultSlotStrc
 #ifndef D2_DEFINED_D2ItemWeaponClassCodeStrc
@@ -3366,90 +3281,6 @@ struct D2WeatherLineOffsetStrc {
 struct Direct3D {
 };
 #endif // D2_DEFINED_Direct3D
-#ifndef D2_DEFINED_EditBoxImplementation
-#define D2_DEFINED_EditBoxImplementation
-D2_PACKED_BEGIN struct __attribute__((packed)) EditBoxImplementation {
-    /* 0x00 */ struct EditBoxImplementationVtable * pVtable; // virtual function table
-    /* 0x04 */ int (__fastcall *pfnCharFilter)(::UIWidget *, struct D2UIMouseMsgStrc *);
-    /* 0x08 */ int nPosX;
-    /* 0x0C */ int nPosY;
-    /* 0x10 */ int nTextX;
-    /* 0x14 */ int nTextY;
-    /* 0x18 */ int nWidth;
-    /* 0x1C */ int nMaxLines;
-    /* 0x20 */ int bNumericOnly;
-    /* 0x24 */ int bAllowKeyRepeat;
-    /* 0x28 */ uint16_t * wszString;
-    /* 0x2C */ uint16_t * wszScratch;
-    /* 0x30 */ int nMaxValue;
-    /* 0x34 */ uint16_t nMaxLength;
-    /* 0x36 */ int nCursorPos;
-    /* 0x3A */ int nTextLength;
-    /* 0x3E */ uint32_t bHasFocus;
-    /* 0x42 */ int (*pfnOnEnter)();
-    /* 0x46 */ uint32_t nBlinkTick;
-    /* 0x4A */ uint32_t bCursorVisible;
-    /* 0x4E */ int nFont;
-    /* 0x52 */ int * pDC6;
-    /* 0x56 */ int bDrawFrame;
-}; D2_PACKED_END
-#endif // D2_DEFINED_EditBoxImplementation
-#ifndef D2_DEFINED_EditBoxImplementationVtable
-#define D2_DEFINED_EditBoxImplementationVtable
-struct EditBoxImplementationVtable {
-    /* 0x00 */ ::EditBoxImplementation * (__thiscall *ScalarDeletingDestructor)(::EditBoxImplementation *, uint32_t);
-    /* 0x04 */ void (__thiscall *Draw)(::EditBoxImplementation *);
-    /* 0x08 */ int (__thiscall *OnMouseWheel)(::EditBoxImplementation *, struct D2UIMouseMsgStrc *);
-    /* 0x0C */ int (__thiscall *OnMouseDown)(::EditBoxImplementation *, struct D2UIMouseMsgStrc *);
-    /* 0x10 */ int (__thiscall *OnMouseUp)(::EditBoxImplementation *, struct D2UIMouseMsgStrc *);
-    /* 0x14 */ int (__thiscall *OnMouseMove)(::EditBoxImplementation *, struct D2UIMouseMsgStrc *);
-    /* 0x18 */ int (__thiscall *OnChar)(::EditBoxImplementation *, struct D2UIMouseMsgStrc *);
-    /* 0x1C */ int (__thiscall *OnUpArrow)(::EditBoxImplementation *, struct D2UIMouseMsgStrc *);
-    /* 0x20 */ int (__thiscall *OnDownArrow)(::EditBoxImplementation *, struct D2UIMouseMsgStrc *);
-    /* 0x24 */ int (__thiscall *OnRightArrow)(::EditBoxImplementation *, struct D2UIMouseMsgStrc *);
-    /* 0x28 */ int (__thiscall *OnLeftArrow)(::EditBoxImplementation *, struct D2UIMouseMsgStrc *);
-    /* 0x2C */ int (__thiscall *GetValue)(::EditBoxImplementation *);
-    /* 0x30 */ void (__thiscall *GetText)(::EditBoxImplementation *, char *);
-    /* 0x34 */ int (__thiscall *GetRepeatDelta)(::EditBoxImplementation *);
-    /* 0x38 */ void (__thiscall *SetText)(::EditBoxImplementation *, char *);
-    /* 0x3C */ void (__thiscall *SetNumber)(::EditBoxImplementation *, int);
-    /* 0x40 */ void (__thiscall *SetWidth)(::EditBoxImplementation *, int);
-    /* 0x44 */ void (__thiscall *SetKeyRepeat)(::EditBoxImplementation *, BOOL);
-    /* 0x48 */ void (__thiscall *SetNumericOnly)(::EditBoxImplementation *, BOOL);
-};
-#endif // D2_DEFINED_EditBoxImplementationVtable
-#ifndef D2_DEFINED_EditBoxWrapper
-#define D2_DEFINED_EditBoxWrapper
-struct EditBoxWrapper {
-    /* 0x00 */ struct EditBoxWrapperVtable * pVtable; // virtual function table
-    /* 0x04 */ uint32_t nUnused04;
-    /* 0x08 */ struct EditBoxImplementation * pImplementation;
-};
-#endif // D2_DEFINED_EditBoxWrapper
-#ifndef D2_DEFINED_EditBoxWrapperVtable
-#define D2_DEFINED_EditBoxWrapperVtable
-struct EditBoxWrapperVtable {
-    /* 0x00 */ ::EditBoxWrapper * (__thiscall *ScalarDeletingDestructor)(::EditBoxWrapper *, uint32_t);
-    /* 0x04 */ void (__thiscall *Draw)(::EditBoxWrapper *);
-    /* 0x08 */ int (__thiscall *OnMouseWheel)(::EditBoxWrapper *, struct D2UIMouseMsgStrc *);
-    /* 0x0C */ int (__thiscall *OnMouseDown)(::EditBoxWrapper *, struct D2UIMouseMsgStrc *);
-    /* 0x10 */ int (__thiscall *OnMouseUp)(::EditBoxWrapper *, struct D2UIMouseMsgStrc *);
-    /* 0x14 */ int (__thiscall *OnMouseMove)(::EditBoxWrapper *, struct D2UIMouseMsgStrc *);
-    /* 0x18 */ int (__thiscall *OnChar)(::EditBoxWrapper *, struct D2UIMouseMsgStrc *);
-    /* 0x1C */ int (__thiscall *OnUpArrow)(::EditBoxWrapper *, struct D2UIMouseMsgStrc *);
-    /* 0x20 */ int (__thiscall *OnDownArrow)(::EditBoxWrapper *, struct D2UIMouseMsgStrc *);
-    /* 0x24 */ int (__thiscall *OnRightArrow)(::EditBoxWrapper *, struct D2UIMouseMsgStrc *);
-    /* 0x28 */ int (__thiscall *OnLeftArrow)(::EditBoxWrapper *, struct D2UIMouseMsgStrc *);
-    /* 0x2C */ int (__thiscall *GetValue)(::EditBoxWrapper *);
-    /* 0x30 */ int (__thiscall *GetRepeatDelta)(::EditBoxWrapper *, int);
-    /* 0x34 */ void (__thiscall *SetText)(::EditBoxWrapper *, char *);
-    /* 0x38 */ void (__thiscall *SetNumber)(::EditBoxWrapper *, int);
-    /* 0x3C */ void (__thiscall *GetText)(::EditBoxWrapper *, char *);
-    /* 0x40 */ void (__thiscall *SetWidth)(::EditBoxWrapper *, int);
-    /* 0x44 */ void (__thiscall *SetKeyRepeat)(::EditBoxWrapper *, BOOL);
-    /* 0x48 */ void (__thiscall *SetNumericOnly)(::EditBoxWrapper *, BOOL);
-};
-#endif // D2_DEFINED_EditBoxWrapperVtable
 #ifndef D2_DEFINED_IDirectSound3DBuffer
 #define D2_DEFINED_IDirectSound3DBuffer
 struct IDirectSound3DBuffer {
@@ -3505,92 +3336,6 @@ struct Item {
 };
 #endif // D2_DEFINED_Item
 #include "Source/D2Client/Warden/WardenClasses.h"
-#ifndef D2_DEFINED_ListBoxImplementation
-#define D2_DEFINED_ListBoxImplementation
-D2_PACKED_BEGIN struct __attribute__((packed)) ListBoxImplementation {
-    /* 0x000000 */ struct ListBoxImplementationVtable * pVtable; // 004bf678 MOV [ESI],0x6daaec (LISTBOX_Create); 004bf8ca MOV [ESI],0x6da6c0 (LISTBOX_BaseDeletingDestructor)
-    /* 0x000004 */ int (__fastcall *pfnCharFilter)(::UIWidget *, struct D2UIMouseMsgStrc *);
-    /* 0x000008 */ D2ListBoxItemStrc aItems[128]; // 128 entries of 0x300e. Base this+8: LISTBOX_Create @004bf67e LEA EDI,[ESI+8] with counter 0x7f; LISTBOX_AddItem @004be500 guards nItemCount < 0x80 and indexes IMUL idx,0x300e. 8 + 128*0x300e = 0x180708, exactly where the header fields below begin.
-    /* 0x180708 */ int nPosX;
-    /* 0x18070C */ int nPosY;
-    /* 0x180710 */ int nWidth;
-    /* 0x180714 */ int nHeight;
-    /* 0x180718 */ int32_t nScrollTrackSegments; // 004be206 LISTBOX_DrawScrollbar
-    /* 0x18071C */ uint32_t bMouseDown; // 004bf483 LISTBOX_OnMouseDown
-    /* 0x180720 */ uint32_t bScrollUpPressed; // 004beeff LISTBOX_Draw
-    /* 0x180724 */ uint32_t bScrollDownPressed; // 004bef7e LISTBOX_Draw / 004bf4xx OnMouseDown - scroll-down pending flag
-    /* 0x180728 */ uint32_t bScrollTrackPressed; // 004bf4fc LISTBOX_OnMouseDown - scroll-track pending flag
-    /* 0x18072C */ uint32_t nTrackPressMouseY; // 004bf502 LISTBOX_OnMouseDown
-    /* 0x180730 */ int32_t nFirstVisibleIndex; // 004be11a LISTBOX_DrawScrollbar
-    /* 0x180734 */ int nPressedItemIndex; // 004bf521 OnMouseDown stores the hit-tested index; OnMouseUp compares it and resets it to -1
-    /* 0x180738 */ int nSelectedIndex; // LISTBOX_GetSelectedIndex @004bec30 returns it; compared against -1 in AddItem/OnMouseClick
-    /* 0x18073C */ uint32_t nTotalLineCount; // 004be579 LISTBOX_AddItem increments it once per non-null column
-    /* 0x180740 */ uint32_t nDefaultTextColor; // 004be6cb LISTBOX_AddItem - default value used when bUseDefaultValue
-    /* 0x180744 */ uint32_t nDefaultFont; // 004beed2 LISTBOX_Draw
-    /* 0x180748 */ uint16_t nItemCount; // ushort. LISTBOX_GetItemCount @004be0a0 MOVZX EAX,word ptr[ECX+0x180748]; AddItem guards <0x80 and increments; ClearAllItems zeroes it
-    /* 0x18074A */ void (*pfnOnItemActivated)(); // 004bec07 MOV EAX,[EDI+0x18074a] / 004bec0d CALL EAX, no arguments pushed. Also the null guard at the head of LISTBOX_OnMouseClick, SelectPrevItem @004be913, SelectNextItem @004be993, HitTestItem @004bea6c.
-    /* 0x18074E */ int nVisibleRows;
-    /* 0x180752 */ int32_t nThumbStartSegment; // 004be12c LISTBOX_DrawScrollbar
-    /* 0x180756 */ int32_t nThumbEndSegment; // 004be132 LISTBOX_DrawScrollbar
-    /* 0x18075A */ int nScrollBarX; // 004be26f DrawScrollbar; hit-test left/x origin in IsMouseOnScrollUp/Down/Track, HitTestItem, Draw
-    /* 0x18075E */ int nScrollBarY; // 004be269 DrawScrollbar; hit-test top/y origin in IsMouseOnScrollUp/Down/Track, Draw
-    /* 0x180762 */ uint32_t nScrollBarTileCount; // 004be790 IsMouseOnScrollDown / 004bef2d Draw
-    /* 0x180766 */ int nLineHeight;
-    /* 0x18076A */ int nItemSpacing;
-    /* 0x18076E */ uint32_t nScrollRepeatCount; // 004bf252 LISTBOX_Draw
-    /* 0x180772 */ uint32_t nDrawCount; // 004bebe7 CMP [EDI+0x180772],0x2 in LISTBOX_OnMouseClick - guards the pfnOnItemActivated dispatch
-}; D2_PACKED_END
-#endif // D2_DEFINED_ListBoxImplementation
-#ifndef D2_DEFINED_ListBoxImplementationVtable
-#define D2_DEFINED_ListBoxImplementationVtable
-struct ListBoxImplementationVtable {
-    /* 0x00 */ ::ListBoxImplementation * (__thiscall *ScalarDeletingDestructor)(::ListBoxImplementation *, uint32_t);
-    /* 0x04 */ void (__thiscall *Draw)(::ListBoxImplementation *);
-    /* 0x08 */ int (__thiscall *OnMouseWheel)(::ListBoxImplementation *, struct D2UIMouseMsgStrc *);
-    /* 0x0C */ int (__thiscall *OnMouseDown)(::ListBoxImplementation *, struct D2UIMouseMsgStrc *);
-    /* 0x10 */ int (__thiscall *OnMouseUp)(::ListBoxImplementation *, struct D2UIMouseMsgStrc *);
-    /* 0x14 */ int (__thiscall *OnMouseMove)(::ListBoxImplementation *, struct D2UIMouseMsgStrc *);
-    /* 0x18 */ int (__thiscall *OnChar)(::ListBoxImplementation *, struct D2UIMouseMsgStrc *);
-    /* 0x1C */ int (__thiscall *OnUpArrow)(::ListBoxImplementation *, struct D2UIMouseMsgStrc *);
-    /* 0x20 */ int (__thiscall *OnDownArrow)(::ListBoxImplementation *, struct D2UIMouseMsgStrc *);
-    /* 0x24 */ int (__thiscall *OnRightArrow)(::ListBoxImplementation *, struct D2UIMouseMsgStrc *);
-    /* 0x28 */ int (__thiscall *OnLeftArrow)(::ListBoxImplementation *, struct D2UIMouseMsgStrc *);
-    /* 0x2C */ int (__thiscall *GetValue)(::ListBoxImplementation *);
-    /* 0x30 */ void (__thiscall *DrawScrollbar)(::ListBoxImplementation *);
-    /* 0x34 */ int (__thiscall *GetItemCount)(::ListBoxImplementation *);
-    /* 0x38 */ void (__thiscall *Clear)(::ListBoxImplementation *);
-    /* 0x3C */ void (__thiscall *AddItem)(::ListBoxImplementation *, uint16_t *, uint16_t *, uint16_t *, uint16_t *, uint16_t *, uint16_t *, uint32_t, int, BOOL, int);
-};
-#endif // D2_DEFINED_ListBoxImplementationVtable
-#ifndef D2_DEFINED_ListBoxWrapper
-#define D2_DEFINED_ListBoxWrapper
-struct ListBoxWrapper {
-    /* 0x00 */ struct ListBoxWrapperVtable * pVtable; // virtual function table
-    /* 0x04 */ uint32_t nUnused04;
-    /* 0x08 */ struct ListBoxImplementation * pImplementation;
-};
-#endif // D2_DEFINED_ListBoxWrapper
-#ifndef D2_DEFINED_ListBoxWrapperVtable
-#define D2_DEFINED_ListBoxWrapperVtable
-struct ListBoxWrapperVtable {
-    /* 0x00 */ ::ListBoxWrapper * (__thiscall *ScalarDeletingDestructor)(::ListBoxWrapper *, uint32_t);
-    /* 0x04 */ void (__thiscall *Draw)(::ListBoxWrapper *);
-    /* 0x08 */ int (__thiscall *OnMouseWheel)(::ListBoxWrapper *, struct D2UIMouseMsgStrc *);
-    /* 0x0C */ int (__thiscall *OnMouseDown)(::ListBoxWrapper *, struct D2UIMouseMsgStrc *);
-    /* 0x10 */ int (__thiscall *OnMouseUp)(::ListBoxWrapper *, struct D2UIMouseMsgStrc *);
-    /* 0x14 */ int (__thiscall *OnMouseMove)(::ListBoxWrapper *, struct D2UIMouseMsgStrc *);
-    /* 0x18 */ int (__thiscall *OnChar)(::ListBoxWrapper *, struct D2UIMouseMsgStrc *);
-    /* 0x1C */ int (__thiscall *OnUpArrow)(::ListBoxWrapper *, struct D2UIMouseMsgStrc *);
-    /* 0x20 */ int (__thiscall *OnDownArrow)(::ListBoxWrapper *, struct D2UIMouseMsgStrc *);
-    /* 0x24 */ int (__thiscall *OnRightArrow)(::ListBoxWrapper *, struct D2UIMouseMsgStrc *);
-    /* 0x28 */ int (__thiscall *OnLeftArrow)(::ListBoxWrapper *, struct D2UIMouseMsgStrc *);
-    /* 0x2C */ int (__thiscall *GetValue)(::ListBoxWrapper *);
-    /* 0x30 */ void (__thiscall *AddItem)(::ListBoxWrapper *, uint16_t *, uint16_t *, uint16_t *, uint16_t *, uint16_t *, uint16_t *, uint32_t, int, BOOL, int);
-    /* 0x34 */ uint32_t (__thiscall *GetItemUserData)(::ListBoxWrapper *, int);
-    /* 0x38 */ int (__thiscall *GetItemCount)(::ListBoxWrapper *);
-    /* 0x3C */ void (__thiscall *Clear)(::ListBoxWrapper *);
-};
-#endif // D2_DEFINED_ListBoxWrapperVtable
 #ifndef D2_DEFINED_mcp0x03data
 #define D2_DEFINED_mcp0x03data
 D2_PACKED_BEGIN struct __attribute__((packed)) mcp0x03data {
@@ -3599,7 +3344,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) mcp0x03data {
     /* 0x20 */ char szGameDescription[32];
     /* 0x40 */ int nGameFlags;
     /* 0x44 */ uint8_t nAlways1;
-    /* 0x45 */ char nDifference;
+    /* 0x45 */ uint8_t nDifference;
     /* 0x46 */ char nMaxPlayers;
 }; D2_PACKED_END
 #endif // D2_DEFINED_mcp0x03data
@@ -3639,76 +3384,6 @@ struct SMemHeapDetailsStrc {
     /* 0x124 */ uint32_t dwAllocatedBytes; // summed per region like the fields before it
 };
 #endif // D2_DEFINED_SMemHeapDetailsStrc
-#ifndef D2_DEFINED_SpinnerImplementation
-#define D2_DEFINED_SpinnerImplementation
-struct SpinnerImplementation {
-    /* 0x00 */ struct SpinnerImplementationVtable * pVtable; // virtual function table
-    /* 0x04 */ int (__fastcall *pfnCharFilter)(::UIWidget *, struct D2UIMouseMsgStrc *);
-    /* 0x08 */ uint32_t nX;
-    /* 0x0C */ uint32_t nY;
-    /* 0x10 */ int nUpButtonX; // SPINNER_IsMouseOnUpButton compares mouseX against this and this+nButtonWidth; SPINNER_Draw draws the up image at (this, nUpButtonY)
-    /* 0x14 */ int nUpButtonY; // bottom edge of the up button; SPINNER_IsMouseOnUpButton tests nUpButtonY-nButtonHeight < mouseY <= nUpButtonY
-    /* 0x18 */ int nDownButtonX; // SPINNER_IsMouseOnDownButton / SPINNER_OnMouseDown second hit-test
-    /* 0x1C */ int nDownButtonY;
-    /* 0x20 */ int bSingleStep;
-    /* 0x24 */ int nButtonHeight; // subtracted from nUpButtonY/nDownButtonY in both hit tests
-    /* 0x28 */ int nButtonWidth; // added to nUpButtonX/nDownButtonX in both hit tests
-    /* 0x2C */ uint32_t bHorizontal;
-    /* 0x30 */ int bMouseCaptured; // set by SPINNER_OnMouseDown, required and cleared by SPINNER_OnMouseUp
-    /* 0x34 */ int bUpPressed; // SPINNER_GetActiveButton returns 1 when set; SPINNER_Draw uses it as the up-image frame index (frame = this*2)
-    /* 0x38 */ int bDownPressed; // SPINNER_GetActiveButton returns 2 when set; SPINNER_Draw frame = this*2+1
-    /* 0x3C */ void (*pfnRepeatAction)(); // called with no pushed arguments by SPINNER_Draw (004bbe8c) and SPINNER_OnMouseDown. NOTE: at both call sites ECX still holds this, so the real convention may be __thiscall(struct SpinnerImplementation*) rather than a 0-arg cdecl - not provable from these two sites.
-    /* 0x40 */ int nRepeatStep; // incremented by SPINNER_Draw before each pfnRepeatAction call; SPINNER_GetRepeatDelta scales it by the hold duration; cleared by SPINNER_OnMouseUp
-    /* 0x44 */ uint32_t dwPressStartTick; // GetTickCount at SPINNER_OnMouseDown; SPINNER_GetRepeatDelta measures the hold against it
-    /* 0x48 */ uint32_t dwLastRepeatTick; // GetTickCount of the last repeat; SPINNER_GetRepeatDelta rate-limits to 0x46 ms
-    /* 0x4C */ int bInRepeatAction; // reentrancy guard set around the pfnRepeatAction call in SPINNER_OnMouseDown
-    /* 0x50 */ struct DC6 * pDC6; // image handed to DrawImage as sGfxData.pDC6 by SPINNER_Draw
-};
-#endif // D2_DEFINED_SpinnerImplementation
-#ifndef D2_DEFINED_SpinnerImplementationVtable
-#define D2_DEFINED_SpinnerImplementationVtable
-struct SpinnerImplementationVtable {
-    /* 0x00 */ ::SpinnerImplementation * (__thiscall *ScalarDeletingDestructor)(::SpinnerImplementation *, uint32_t);
-    /* 0x04 */ void (__thiscall *Draw)(::SpinnerImplementation *);
-    /* 0x08 */ int (__thiscall *OnMouseWheel)(::SpinnerImplementation *, struct D2UIMouseMsgStrc *);
-    /* 0x0C */ int (__thiscall *OnMouseDown)(::SpinnerImplementation *, struct D2UIMouseMsgStrc *);
-    /* 0x10 */ int (__thiscall *OnMouseUp)(::SpinnerImplementation *, struct D2UIMouseMsgStrc *);
-    /* 0x14 */ int (__thiscall *OnMouseMove)(::SpinnerImplementation *, struct D2UIMouseMsgStrc *);
-    /* 0x18 */ int (__thiscall *OnChar)(::SpinnerImplementation *, struct D2UIMouseMsgStrc *);
-    /* 0x1C */ int (__thiscall *OnUpArrow)(::SpinnerImplementation *, struct D2UIMouseMsgStrc *);
-    /* 0x20 */ int (__thiscall *OnDownArrow)(::SpinnerImplementation *, struct D2UIMouseMsgStrc *);
-    /* 0x24 */ int (__thiscall *OnRightArrow)(::SpinnerImplementation *, struct D2UIMouseMsgStrc *);
-    /* 0x28 */ int (__thiscall *OnLeftArrow)(::SpinnerImplementation *, struct D2UIMouseMsgStrc *);
-    /* 0x2C */ int (__thiscall *GetValue)(::SpinnerImplementation *);
-    /* 0x30 */ int (__thiscall *GetRepeatDelta)(::SpinnerImplementation *);
-};
-#endif // D2_DEFINED_SpinnerImplementationVtable
-#ifndef D2_DEFINED_SpinnerWrapper
-#define D2_DEFINED_SpinnerWrapper
-struct SpinnerWrapper {
-    /* 0x00 */ struct SpinnerWrapperVtable * pVtable; // virtual function table
-    /* 0x04 */ uint32_t nUnused04;
-    /* 0x08 */ struct SpinnerImplementation * pImplementation;
-};
-#endif // D2_DEFINED_SpinnerWrapper
-#ifndef D2_DEFINED_SpinnerWrapperVtable
-#define D2_DEFINED_SpinnerWrapperVtable
-struct SpinnerWrapperVtable {
-    /* 0x00 */ ::SpinnerWrapper * (__thiscall *ScalarDeletingDestructor)(::SpinnerWrapper *, uint32_t);
-    /* 0x04 */ void (__thiscall *Draw)(::SpinnerWrapper *);
-    /* 0x08 */ int (__thiscall *OnMouseWheel)(::SpinnerWrapper *, struct D2UIMouseMsgStrc *);
-    /* 0x0C */ int (__thiscall *OnMouseDown)(::SpinnerWrapper *, struct D2UIMouseMsgStrc *);
-    /* 0x10 */ int (__thiscall *OnMouseUp)(::SpinnerWrapper *, struct D2UIMouseMsgStrc *);
-    /* 0x14 */ int (__thiscall *OnMouseMove)(::SpinnerWrapper *, struct D2UIMouseMsgStrc *);
-    /* 0x18 */ int (__thiscall *OnChar)(::SpinnerWrapper *, struct D2UIMouseMsgStrc *);
-    /* 0x1C */ int (__thiscall *OnUpArrow)(::SpinnerWrapper *, struct D2UIMouseMsgStrc *);
-    /* 0x20 */ int (__thiscall *OnDownArrow)(::SpinnerWrapper *, struct D2UIMouseMsgStrc *);
-    /* 0x24 */ int (__thiscall *OnRightArrow)(::SpinnerWrapper *, struct D2UIMouseMsgStrc *);
-    /* 0x28 */ int (__thiscall *OnLeftArrow)(::SpinnerWrapper *, struct D2UIMouseMsgStrc *);
-    /* 0x2C */ int (__thiscall *GetValue)(::SpinnerWrapper *);
-    /* 0x30 */ int (__thiscall *GetRepeatDelta)(::SpinnerWrapper *, int);
-};
-#endif // D2_DEFINED_SpinnerWrapperVtable
 #ifndef D2_DEFINED_uD2UnitMode
 #define D2_DEFINED_uD2UnitMode
 union uD2UnitMode {
@@ -3721,37 +3396,13 @@ union uD2UnitMode {
     /* 0x00 */ uint32_t field_3; // decompiler cast: mode value at byte offset 3
 };
 #endif // D2_DEFINED_uD2UnitMode
-#ifndef D2_DEFINED_UIWidget
-#define D2_DEFINED_UIWidget
-struct UIWidget {
-    /* 0x00 */ struct UIWidgetVtable * pVtable;
-    /* 0x04 */ int (__fastcall *pfnCharFilter)(::UIWidget *, struct D2UIMouseMsgStrc *);
-};
-#endif // D2_DEFINED_UIWidget
-#ifndef D2_DEFINED_UIWidgetVtable
-#define D2_DEFINED_UIWidgetVtable
-struct UIWidgetVtable {
-    /* 0x00 */ ::UIWidget * (__thiscall *ScalarDeletingDestructor)(::UIWidget *, uint32_t);
-    /* 0x04 */ void (__thiscall *Draw)(::UIWidget *);
-    /* 0x08 */ int (__thiscall *OnMouseWheel)(::UIWidget *, struct D2UIMouseMsgStrc *);
-    /* 0x0C */ int (__thiscall *OnMouseDown)(::UIWidget *, struct D2UIMouseMsgStrc *);
-    /* 0x10 */ int (__thiscall *OnMouseUp)(::UIWidget *, struct D2UIMouseMsgStrc *);
-    /* 0x14 */ int (__thiscall *OnMouseMove)(::UIWidget *, struct D2UIMouseMsgStrc *);
-    /* 0x18 */ int (__thiscall *OnChar)(::UIWidget *, struct D2UIMouseMsgStrc *);
-    /* 0x1C */ int (__thiscall *OnUpArrow)(::UIWidget *, struct D2UIMouseMsgStrc *);
-    /* 0x20 */ int (__thiscall *OnDownArrow)(::UIWidget *, struct D2UIMouseMsgStrc *);
-    /* 0x24 */ int (__thiscall *OnRightArrow)(::UIWidget *, struct D2UIMouseMsgStrc *);
-    /* 0x28 */ int (__thiscall *OnLeftArrow)(::UIWidget *, struct D2UIMouseMsgStrc *);
-    /* 0x2C */ int (__thiscall *GetValue)(::UIWidget *);
-};
-#endif // D2_DEFINED_UIWidgetVtable
 
 // Functions
 namespace D2Client::_Message {
 LRESULT __stdcall WndProcB(HWND hWnd, uint32_t uMsg, WPARAM wParam, LPARAM lParam);
 } // namespace D2Client::_Message
 namespace D2Client::Archive {
-__attribute__((noinline)) inline void __fastcall ClearList(struct StormLinkedListStrc * nList);
+inline void __fastcall ClearList(struct StormLinkedListStrc * nList);
 } // namespace D2Client::Archive
 namespace D2Client::ClientModeInGame {
 fnAppModeRun * (__fastcall AppModeClientInit)(HMODULE hModule);
@@ -3783,151 +3434,6 @@ void __stdcall ResetStats();
 namespace D2Client::Source::ClientEngine {
 void __fastcall DenOfEvilLight(struct D2RoomStrc * pRoom);
 } // namespace D2Client::Source::ClientEngine
-namespace D2Client::UI::Button::ButtonImplementation {
-int __thiscall GetValue(::ButtonImplementation * pThis);
-void __thiscall SetAccelerator(::ButtonImplementation * pThis, BOOL bEnable);
-int __thiscall OnMouseDown(::ButtonImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnMouseUp(::ButtonImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnChar(::ButtonImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnMouseMove(::ButtonImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnUpArrow(::ButtonImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnDownArrow(::ButtonImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnRightArrow(::ButtonImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnLeftArrow(::ButtonImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnMouseWheel(::ButtonImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
-::ButtonImplementation * __thiscall ScalarDeletingDestructor(::ButtonImplementation * pThis, uint32_t nFlags);
-void __thiscall Draw(::ButtonImplementation * pThis);
-} // namespace D2Client::UI::Button::ButtonImplementation
-namespace D2Client::UI::Button::ButtonWrapper {
-::ButtonWrapper * __thiscall ScalarDeletingDestructor(::ButtonWrapper * pThis, uint32_t nFlags);
-int __thiscall OnMouseWheel(::ButtonWrapper * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnMouseDown(::ButtonWrapper * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnMouseUp(::ButtonWrapper * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnMouseMove(::ButtonWrapper * pThis, struct D2UIMouseMsgStrc * pMsg);
-void __thiscall Draw(::ButtonWrapper * pThis);
-int __thiscall OnChar(::ButtonWrapper * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnDownArrow(::ButtonWrapper * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnUpArrow(::ButtonWrapper * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnRightArrow(::ButtonWrapper * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnLeftArrow(::ButtonWrapper * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall GetValue(::ButtonWrapper * pThis);
-void __thiscall SetAccelerator(::ButtonWrapper * pThis, BOOL bEnable);
-} // namespace D2Client::UI::Button::ButtonWrapper
-namespace D2Client::UI::Editbox::EditBoxImplementation {
-void __thiscall SetNumericOnly(::EditBoxImplementation * pThis, BOOL bNumericOnly);
-void __thiscall Draw(::EditBoxImplementation * pThis);
-// Formats nNumber as decimal text and stores it as the edit box text.
-// EditBoxImplementation vtable slot 15.
-void __thiscall SetNumber(::EditBoxImplementation * pThis, int nNumber);
-// Converts the narrow string szText to wide text and stores it as the edit box text.
-// EditBoxImplementation vtable slot 14.
-void __thiscall SetText(::EditBoxImplementation * pThis, char * szText);
-int __thiscall GetValue(::EditBoxImplementation * pThis);
-void __thiscall GetText(::EditBoxImplementation * pThis, char * szBuffer);
-int __thiscall GetRepeatDelta(::EditBoxImplementation * pThis);
-int __thiscall OnMouseDown(::EditBoxImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnMouseWheel(::EditBoxImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnMouseUp(::EditBoxImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnChar(::EditBoxImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnMouseMove(::EditBoxImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnUpArrow(::EditBoxImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnDownArrow(::EditBoxImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
-void __thiscall SetWidth(::EditBoxImplementation * pThis, int nWidth);
-void __thiscall SetKeyRepeat(::EditBoxImplementation * pThis, BOOL bAllow);
-int __thiscall OnRightArrow(::EditBoxImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnLeftArrow(::EditBoxImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
-::EditBoxImplementation * __thiscall ScalarDeletingDestructor(::EditBoxImplementation * pThis, uint32_t nFlags);
-} // namespace D2Client::UI::Editbox::EditBoxImplementation
-namespace D2Client::UI::Editbox::EditBoxWrapper {
-::EditBoxWrapper * __thiscall ScalarDeletingDestructor(::EditBoxWrapper * pThis, uint32_t nFlags);
-int __thiscall OnMouseWheel(::EditBoxWrapper * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnMouseDown(::EditBoxWrapper * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnMouseUp(::EditBoxWrapper * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnMouseMove(::EditBoxWrapper * pThis, struct D2UIMouseMsgStrc * pMsg);
-void __thiscall Draw(::EditBoxWrapper * pThis);
-int __thiscall OnChar(::EditBoxWrapper * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnDownArrow(::EditBoxWrapper * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnUpArrow(::EditBoxWrapper * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnRightArrow(::EditBoxWrapper * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnLeftArrow(::EditBoxWrapper * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall GetValue(::EditBoxWrapper * pThis);
-int __thiscall GetRepeatDelta(::EditBoxWrapper * pThis, int nUnused);
-// Forwards SetNumber to the wrapped EditBoxImplementation through vtable slot 15.
-void __thiscall SetNumber(::EditBoxWrapper * pThis, int nNumber);
-// Forwards SetText to the wrapped EditBoxImplementation through vtable slot 14.
-void __thiscall SetText(::EditBoxWrapper * pThis, char * szText);
-void __thiscall GetText(::EditBoxWrapper * pThis, char * szBuffer);
-void __thiscall SetWidth(::EditBoxWrapper * pThis, int nWidth);
-void __thiscall SetKeyRepeat(::EditBoxWrapper * pThis, BOOL bAllow);
-void __thiscall SetNumericOnly(::EditBoxWrapper * pThis, BOOL bNumericOnly);
-} // namespace D2Client::UI::Editbox::EditBoxWrapper
-namespace D2Client::UI::ListBox::ListBoxImplementation {
-int __thiscall GetItemCount(::ListBoxImplementation * pThis);
-void __thiscall Clear(::ListBoxImplementation * pThis);
-void __thiscall DrawScrollbar(::ListBoxImplementation * pThis);
-void __thiscall AddItem(::ListBoxImplementation * pThis, uint16_t * wszLine0, uint16_t * wszLine1, uint16_t * wszLine2, uint16_t * wszLine3, uint16_t * wszLine4, uint16_t * wszLine5, uint32_t dwItemData, int nColor, BOOL bUseDefaultColor, int nFont);
-int __thiscall OnMouseWheel(::ListBoxImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnUpArrow(::ListBoxImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnDownArrow(::ListBoxImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnLeftArrow(::ListBoxImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnRightArrow(::ListBoxImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnMouseMove(::ListBoxImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnChar(::ListBoxImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall GetValue(::ListBoxImplementation * pThis);
-uint32_t __thiscall GetItemUserData(::ListBoxImplementation * pThis, int nIndex);
-void __thiscall Draw(::ListBoxImplementation * pThis);
-int __thiscall OnMouseDown(::ListBoxImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnMouseUp(::ListBoxImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
-::ListBoxImplementation * __thiscall ScalarDeletingDestructor(::ListBoxImplementation * pThis, uint32_t nFlags);
-} // namespace D2Client::UI::ListBox::ListBoxImplementation
-namespace D2Client::UI::ListBox::ListBoxWrapper {
-::ListBoxWrapper * __thiscall ScalarDeletingDestructor(::ListBoxWrapper * pThis, uint32_t nFlags);
-int __thiscall OnDownArrow(::ListBoxWrapper * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnUpArrow(::ListBoxWrapper * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnRightArrow(::ListBoxWrapper * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnLeftArrow(::ListBoxWrapper * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnMouseDown(::ListBoxWrapper * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnMouseUp(::ListBoxWrapper * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnMouseMove(::ListBoxWrapper * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnChar(::ListBoxWrapper * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall GetValue(::ListBoxWrapper * pThis);
-void __thiscall Draw(::ListBoxWrapper * pThis);
-void __thiscall AddItem(::ListBoxWrapper * pThis, uint16_t * wszLine0, uint16_t * wszLine1, uint16_t * wszLine2, uint16_t * wszLine3, uint16_t * wszLine4, uint16_t * wszLine5, uint32_t dwItemData, int nColor, BOOL bUseDefaultColor, int nFont);
-uint32_t __thiscall GetItemUserData(::ListBoxWrapper * pThis, int nIndex);
-int __thiscall GetItemCount(::ListBoxWrapper * pThis);
-void __thiscall Clear(::ListBoxWrapper * pThis);
-int __thiscall OnMouseWheel(::ListBoxWrapper * pThis, struct D2UIMouseMsgStrc * pMsg);
-} // namespace D2Client::UI::ListBox::ListBoxWrapper
-namespace D2Client::UI::Spinner::SpinnerImplementation {
-void __thiscall Draw(::SpinnerImplementation * pThis);
-int __thiscall GetValue(::SpinnerImplementation * pThis);
-int __thiscall GetRepeatDelta(::SpinnerImplementation * pThis);
-int __thiscall OnMouseWheel(::SpinnerImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnMouseDown(::SpinnerImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnMouseUp(::SpinnerImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnChar(::SpinnerImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnMouseMove(::SpinnerImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnUpArrow(::SpinnerImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnDownArrow(::SpinnerImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnRightArrow(::SpinnerImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnLeftArrow(::SpinnerImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
-::SpinnerImplementation * __thiscall ScalarDeletingDestructor(::SpinnerImplementation * pThis, uint32_t nFlags);
-} // namespace D2Client::UI::Spinner::SpinnerImplementation
-namespace D2Client::UI::Spinner::SpinnerWrapper {
-::SpinnerWrapper * __thiscall ScalarDeletingDestructor(::SpinnerWrapper * pThis, uint32_t nFlags);
-int __thiscall OnMouseWheel(::SpinnerWrapper * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnMouseDown(::SpinnerWrapper * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnMouseUp(::SpinnerWrapper * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnMouseMove(::SpinnerWrapper * pThis, struct D2UIMouseMsgStrc * pMsg);
-void __thiscall Draw(::SpinnerWrapper * pThis);
-int __thiscall OnChar(::SpinnerWrapper * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnDownArrow(::SpinnerWrapper * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnUpArrow(::SpinnerWrapper * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnRightArrow(::SpinnerWrapper * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnLeftArrow(::SpinnerWrapper * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall GetValue(::SpinnerWrapper * pThis);
-int __thiscall GetRepeatDelta(::SpinnerWrapper * pThis, int nUnused);
-} // namespace D2Client::UI::Spinner::SpinnerWrapper
 namespace D2Client::UI::ui {
 void __stdcall ControlConfigCalcColumnBounds();
 void __stdcall DrawConfigControlsMenu();
@@ -3976,7 +3482,7 @@ extern D2WaypointStrc * pWaypoint;
 namespace D2Client::Archive {
 #ifndef D2_DEFINED_INLINE_0045bd00
 #define D2_DEFINED_INLINE_0045bd00
-__attribute__((noinline)) inline void __fastcall ClearList(StormLinkedListStrc * nList) {
+inline void __fastcall ClearList(StormLinkedListStrc * nList) {
     StormLinkStrc** pPrevLink;
     StormLinkStrc* pNode;
     while (true) {

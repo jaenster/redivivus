@@ -19,11 +19,7 @@
 #include "Source/D2Headers/D2MinMax.h"
 #include "Source/Storm/Source/SFile.data.h"
 #include "Source/Storm/Source/SList.inline.h"
-// codegen-chosen: this file is built /Ob2 (asm_matching/msvc8/flags.tsv), which gives SFileReadFileEx2
-// the original's order of loads; no function of it is expanded automatically, as under /Ob1
-#if defined(_MSC_VER) && _MSC_VER < 1800
-#pragma auto_inline(off)
-#endif
+
 static_assert(sizeof(void*) != 4 || sizeof(D2StormCryptApiStrc) == 0x24, "SMemAlloc(sizeof(D2StormCryptApiStrc)): the 32-bit layout must be the 0x24 bytes 1.14d allocates");
 static_assert(sizeof(void*) != 4 || sizeof(D2MPQFileStrc) == 0x158, "SMemAlloc(sizeof(D2MPQFileStrc)): the 32-bit layout must be the 0x158 bytes 1.14d allocates");
 static_assert(sizeof(void*) != 4 || sizeof(D2ArchiveStrc) == 0x25c, "SMemAlloc(sizeof(D2ArchiveStrc)): the 32-bit layout must be the 0x25c bytes 1.14d allocates");
@@ -414,14 +410,14 @@ void __fastcall AddRefArchiveRecord(D2ArchiveStrc * pArchive) {
 }
 
 // Takes one reference on an MPQ file record (EAX); nothing in 1.14d calls it.
-static void AddRefFileRecord(D2MPQFileStrc * pFile) {
+static inline void AddRefFileRecord(D2MPQFileStrc * pFile) {
     if (pFile) {
       pFile->nRefCount++;
     }
 }
 
 // Takes one reference on an audio-stream record (EAX); nothing in 1.14d calls it.
-static void AddRefAudioStream(D2StormAudioStreamRec * pAudioStream) {
+static inline void AddRefAudioStream(D2StormAudioStreamRec * pAudioStream) {
     if (pAudioStream) {
       pAudioStream->nRefCount++;
     }
@@ -2403,19 +2399,16 @@ void __fastcall TSListUnlinkNode(StormLinkedListStrc * pThis, int, StormLinkStrc
     pLink->pNext = 0;
 }
 
-// The first node of a Storm list, or null when the head link holds the end marker (a non-positive value).
-static D2_FORCEINLINE uint32_t * SFILE_ListFirstNode(StormLinkStrc * pHead) {
-    return (uint32_t*)(pHead->pNext <= 0 ? 0 : pHead->pNext);
+// TSLink<T>::Prev() on a request: the request queued before it, or NULL at the head.
+static inline D2StormAsyncOpStrc* SFILE_GetPrevRequest(D2StormAsyncOpStrc* pRequest) {
+    StormLinkStrc* pPrevLink = pRequest->pPrevLink->pPrevLink;
+    return pPrevLink->pNext > 0 ? (D2StormAsyncOpStrc*)pPrevLink->pNext : nullptr;
 }
 
-// Whether a record's key at +0x24 is unset or differs from the key of the first node of the list
-// its first field leads to. Unreferenced in 1.14d (keep_ below).
-static BOOL Unknown7(uint32_t * pRecord) {
-    // codegen-chosen: the first node is fetched twice through the helper, as the test and as the key source
-    if (pRecord[9] && SFILE_ListFirstNode(**(StormLinkStrc***)pRecord) && pRecord[9] == SFILE_ListFirstNode(**(StormLinkStrc***)pRecord)[9]) {
-      return 0;
-    }
-    return 1;
+// A request reading into the same buffer as the request before it has to wait.
+static inline BOOL CanProcessRequest(D2StormAsyncOpStrc* pRequest) {
+    return !pRequest->pReadBufferBase || !SFILE_GetPrevRequest(pRequest) ||
+           pRequest->pReadBufferBase != SFILE_GetPrevRequest(pRequest)->pReadBufferBase;
 }
 
 static int __stdcall GetFileBlockEntry(D2ArchiveStrc * pArchive, char * szFileName, uint32_t dwSearchFlags, D2ArchiveStrc * * ppArchiveOut, D2MPQBlockEntryStrc * * ppBlockEntryOut, char * szDiskPathOut) {
@@ -2918,127 +2911,6 @@ void __fastcall CloseAllOpenFiles1I(D2ArchiveStrc * pArchive) {
     pArchive->pNext = 0;
 }
 
-}}} // namespace Storm::Source::SFile
-
-template<> __declspec(noinline) inline void TSList<ARCHIVEREC, TSGetLink<ARCHIVEREC>>::UnlinkAll() {
-    TSLink<::ARCHIVEREC>** ppPrevSlot;
-    TSLink<::ARCHIVEREC>* pNode;
-    while (true) {
-      TSLink<::ARCHIVEREC>* pNextNode;
-      pNode = (intptr_t)(TSLink<::ARCHIVEREC>*)this->m_terminator.m_next > 0 ? (TSLink<::ARCHIVEREC>*)this->m_terminator.m_next : 0;
-      if (!pNode) {
-        break;
-      }
-
-      pNextNode = pNode->m_prevlink;
-      if (pNextNode) {
-        ppPrevSlot = (TSLink<::ARCHIVEREC>**)D2_StormNextLink(pNode, -1);
-        *ppPrevSlot = pNextNode;
-        pNode->m_prevlink->m_next = pNode->m_next;
-        pNode->m_prevlink = 0;
-        pNode->m_next = 0;
-      }
-    }
-}
-
-struct REQUEST;
-
-// TSList<REQUEST>::UnlinkAll on the async request queue. T from the 1997 SFILE.CPP list
-// LIST(REQUEST) s_cdreqlist and the 1.14d delete tag .?AUREQUEST@@.
-template<> __declspec(noinline) inline void TSList<REQUEST, TSGetLink<REQUEST>>::UnlinkAll() {
-    TSLink<::REQUEST>** ppPrevSlot;
-    TSLink<::REQUEST>* pNode;
-    while (true) {
-      TSLink<::REQUEST>* pNextNode;
-      pNode = (intptr_t)(TSLink<::REQUEST>*)this->m_terminator.m_next > 0 ? (TSLink<::REQUEST>*)this->m_terminator.m_next : 0;
-      if (!pNode) {
-        break;
-      }
-
-      pNextNode = pNode->m_prevlink;
-      if (pNextNode) {
-        ppPrevSlot = (TSLink<::REQUEST>**)D2_StormNextLink(pNode, -1);
-        *ppPrevSlot = pNextNode;
-        pNode->m_prevlink->m_next = pNode->m_next;
-        pNode->m_prevlink = 0;
-        pNode->m_next = 0;
-      }
-    }
-}
-
-template<> __declspec(noinline) inline void TSList<FILEREC, TSGetLink<FILEREC>>::UnlinkAll() {
-    TSLink<::FILEREC>** ppPrevSlot;
-    TSLink<::FILEREC>* pNode;
-    while (true) {
-      TSLink<::FILEREC>* pNextNode;
-      pNode = (intptr_t)(TSLink<::FILEREC>*)this->m_terminator.m_next > 0 ? (TSLink<::FILEREC>*)this->m_terminator.m_next : 0;
-      if (!pNode) {
-        break;
-      }
-
-      pNextNode = pNode->m_prevlink;
-      if (pNextNode) {
-        ppPrevSlot = (TSLink<::FILEREC>**)D2_StormNextLink(pNode, -1);
-        *ppPrevSlot = pNextNode;
-        pNode->m_prevlink->m_next = pNode->m_next;
-        pNode->m_prevlink = 0;
-        pNode->m_next = 0;
-      }
-    }
-}
-
-namespace Storm { namespace Source { namespace SFile {
-
-}}} // namespace Storm::Source::SFile
-
-template<> __declspec(noinline) inline void TSList<EVENTREC, TSGetLink<EVENTREC>>::UnlinkAll() {
-    TSLink<::EVENTREC>** ppPrevSlot;
-    TSLink<::EVENTREC>* pNode;
-    while (true) {
-      TSLink<::EVENTREC>* pNextNode;
-      pNode = (intptr_t)(TSLink<::EVENTREC>*)this->m_terminator.m_next > 0 ? (TSLink<::EVENTREC>*)this->m_terminator.m_next : 0;
-      if (!pNode) {
-        break;
-      }
-
-      pNextNode = pNode->m_prevlink;
-      if (pNextNode) {
-        ppPrevSlot = (TSLink<::EVENTREC>**)D2_StormNextLink(pNode, -1);
-        *ppPrevSlot = pNextNode;
-        pNode->m_prevlink->m_next = pNode->m_next;
-        pNode->m_prevlink = 0;
-        pNode->m_next = 0;
-      }
-    }
-}
-
-struct AUDIOSTREAM;
-
-// TSList<AUDIOSTREAM>::UnlinkAll on the audio stream list. T from the 1997 SFILE.CPP list
-// LIST(AUDIOSTREAM) s_streamlist and the 1.14d delete tag .?AUAUDIOSTREAM@@.
-template<> __declspec(noinline) inline void TSList<AUDIOSTREAM, TSGetLink<AUDIOSTREAM>>::UnlinkAll() {
-    TSLink<::AUDIOSTREAM>** ppPrevSlot;
-    TSLink<::AUDIOSTREAM>* pNode;
-    while (true) {
-      TSLink<::AUDIOSTREAM>* pNextNode;
-      pNode = (intptr_t)(TSLink<::AUDIOSTREAM>*)this->m_terminator.m_next > 0 ? (TSLink<::AUDIOSTREAM>*)this->m_terminator.m_next : 0;
-      if (!pNode) {
-        break;
-      }
-
-      pNextNode = pNode->m_prevlink;
-      if (pNextNode) {
-        ppPrevSlot = (TSLink<::AUDIOSTREAM>**)D2_StormNextLink(pNode, -1);
-        *ppPrevSlot = pNextNode;
-        pNode->m_prevlink->m_next = pNode->m_next;
-        pNode->m_prevlink = 0;
-        pNode->m_next = 0;
-      }
-    }
-}
-
-namespace Storm { namespace Source { namespace SFile {
-
 StormLinkStrc * __fastcall TSLinkConstruct8(StormLinkStrc * pLink) {
     pLink->pPrevLink = 0;
     pLink->pNext = 0;
@@ -3157,6 +3029,8 @@ struct TSLinkedNode {
     }
 };
 
+// The 1997 SFILE.CPP list LIST(AUDIOSTREAM) s_streamlist and the 1.14d delete tag
+// .?AUAUDIOSTREAM@@ identify the audio stream list's element.
 // AUDIOSTREAM: same layout as D2StormAudioStreamRec, which the rest of Storm uses.
 struct AUDIOSTREAM : TSLinkedNode<AUDIOSTREAM> {
     D2MPQFileStrc* pMpqFile;
@@ -3183,6 +3057,8 @@ struct AUDIOSTREAM : TSLinkedNode<AUDIOSTREAM> {
 };
 static_assert(sizeof(void*) != 4 || sizeof(AUDIOSTREAM) == sizeof(D2StormAudioStreamRec), "AUDIOSTREAM is D2StormAudioStreamRec");
 
+// The 1997 SFILE.CPP list LIST(REQUEST) s_cdreqlist and the 1.14d delete tag
+// .?AUREQUEST@@ identify the async request queue's element.
 // REQUEST: same layout as D2StormAsyncOpStrc.
 #if !defined(_WIN32) || defined(_WIN64)
 // The request is the queue's D2StormAsyncOpStrc seen as itself, and that record is packed
@@ -3542,14 +3418,14 @@ D2ArchiveStrc * __fastcall FreeArchiveRecord3(D2ArchiveStrc * pArchive, int, uin
 }
 
 // A fresh archive record starts unlinked.
-static D2_FORCEINLINE D2ArchiveStrc* SFILE_ConstructArchiveRec(D2ArchiveStrc* pRecord) {
+static inline D2ArchiveStrc* SFILE_ConstructArchiveRec(D2ArchiveStrc* pRecord) {
     pRecord->pPrevLink = 0;
     pRecord->pNext = 0;
     return pRecord;
 }
 
 // Moves an archive record into the archive list just before pBefore, or to the end when pBefore is 0.
-static D2_FORCEINLINE void SFILE_LinkArchiveBefore(D2ArchiveStrc* pRecord, D2ArchiveStrc* pBefore) {
+static inline void SFILE_LinkArchiveBefore(D2ArchiveStrc* pRecord, D2ArchiveStrc* pBefore) {
     D2ArchiveStrc* pPrev = pRecord->pPrevLink;
     if (pPrev) {
       *(D2ArchiveStrc**)D2_StormNextLink(pRecord, -1) = pPrev;
@@ -3571,7 +3447,7 @@ static D2_FORCEINLINE void SFILE_LinkArchiveBefore(D2ArchiveStrc* pRecord, D2Arc
 }
 
 // The item after a link, or 0 at the end of the list.
-static D2_FORCEINLINE char* SFILE_LinkNext(const StormLinkStrc* pLink) {
+static inline char* SFILE_LinkNext(const StormLinkStrc* pLink) {
     return pLink->pNext <= 0 ? nullptr : (char*)pLink->pNext;
 }
 
@@ -3622,28 +3498,6 @@ int __stdcall EnumFilesInternal(D2ArchiveStrc * pArchive, char * szText, int nPr
     return 1;
 }
 
-// Opens szDiskPath, the loose disk file GetFileBlockEntry found in place of an archive entry. With
-// dwFlags & 4 the caller gets the raw handle, otherwise a file record that wraps it. Returns 2 (opened
-// from disk) or 0. SFileOpenFileEx expands it inline: the original has no out-of-line copy.
-static D2_FORCEINLINE int SFILE_OpenDiskFile(char* szFileName, uint32_t dwFlags, void** phFile, char* szDiskPath) {
-    HANDLE hFile = CreateFileA(szDiskPath, 0x80000000, 1, nullptr, 3, 0x8000000, nullptr);
-    if (hFile != INVALID_HANDLE_VALUE) {
-      if (dwFlags & 4) {
-        *phFile = hFile;
-      } else {
-        D2MPQFileStrc* pFile = vc8_thiscall(AllocFileRecord)((int**)&gSFileOpenFileList, 1, 0, 0);
-        SSTR::SStrCopy(pFile->szFileName, szFileName, MAX_PATH);
-        pFile->szFilePath = SSTR::SStrDup(szDiskPath);
-        pFile->hFile = hFile;
-        pFile->nRefCount = 1;
-        pFile->bChecksumEnabled = FALSE;
-        *phFile = pFile;
-      }
-      return 2;
-    }
-    return 0;
-}
-
 // @sourcefile .\SOURCE\SFILE.CPP
 // @blizzard SFileOpenFileEx (SFILE.CPP)
 // 1.14d mac: 00013dd3
@@ -3673,7 +3527,24 @@ int __stdcall SFileOpenFileEx(D2ArchiveStrc * pArchive, char * szFileName, uint3
     int nFound = GetFileBlockEntry(pArchive, szFileName, dwFlags, &pArchiveFound, &pBlockEntry, szDiskPath);
     if (nFound) {
       if (nFound == 2) {
-        nResult = SFILE_OpenDiskFile(szFileName, dwFlags, phFile, szDiskPath);
+        // A loose file can be returned as a raw handle or wrapped in a file record.
+        HANDLE hFile = CreateFileA(szDiskPath, 0x80000000, 1, nullptr, 3, 0x8000000, nullptr);
+        if (hFile != INVALID_HANDLE_VALUE) {
+          if (dwFlags & 4) {
+            *phFile = hFile;
+          } else {
+            D2MPQFileStrc* pFile = vc8_thiscall(AllocFileRecord)((int**)&gSFileOpenFileList, 1, 0, 0);
+            SSTR::SStrCopy(pFile->szFileName, szFileName, MAX_PATH);
+            pFile->szFilePath = SSTR::SStrDup(szDiskPath);
+            pFile->hFile = hFile;
+            pFile->nRefCount = 1;
+            pFile->bChecksumEnabled = FALSE;
+            *phFile = pFile;
+          }
+          nResult = 2;
+        } else {
+          nResult = 0;
+        }
       } else if (dwFlags & 4) {
         HANDLE hFile = CreateFileA(pArchiveFound->szArchivePath, 0x80000000, 1, nullptr, 3, 0x8000000, nullptr);
         nResult = hFile != INVALID_HANDLE_VALUE;
@@ -3788,7 +3659,7 @@ D2MPQFileStrc * * __fastcall AllocFileRecord4(int * * ppArchive, int, int32_t nI
 }
 
 // Drops one reference on an MPQ file record (ESI); at zero frees it. Nothing in 1.14d calls it.
-static void ReleaseFileRecord(D2MPQFileStrc * pFile) {
+static inline void ReleaseFileRecord(D2MPQFileStrc * pFile) {
     if (pFile && !--pFile->nRefCount) {
       FreeFileRecord(pFile);
       SMem::SMemFree(pFile, "delete", -1, 0);
@@ -3847,10 +3718,8 @@ static D2StormAsyncOpStrc * __stdcall IssueRequest(D2MPQFileStrc * pMPQFile, uin
     pRequest->nBytesToRead = nChunkSize;
     pRequest->bAutoFree = bQueueImmediately;
     pRequest->pCompletion = pCompletion;
-    pMPQFile->nRefCount++;
-    if (pParentStream) {
-      pParentStream->nRefCount++;
-    }
+    AddRefFileRecord(pMPQFile);
+    AddRefAudioStream(pParentStream);
 
     /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gSFileCritSect);
     if (bIsLastChunk) {
@@ -3912,11 +3781,7 @@ int32_t __stdcall SFileOpenFile(char * szFilename, D2MPQFileStrc * * ppFile) {
 // Provenance: 004199ca..00419a34 field accesses on the 0x50-byte stream record.
 // Name from the PowerPC 1.13c Storm traceback table (AUDIOSTREAM::~AUDIOSTREAM @1001d280).
 AUDIOSTREAM::~AUDIOSTREAM() {
-    D2MPQFileStrc* pFile = pMpqFile;
-    if (pFile && !--pFile->nRefCount) {
-      Storm::Source::SFile::FreeFileRecord(pFile);
-      Storm::Source::SMem::SMemFree(pFile, "delete", -1, 0);
-    }
+    Storm::Source::SFile::ReleaseFileRecord(pMpqFile);
     if (pStream && bAllocatedStream) {
       pStream->Release();
     }
@@ -3997,7 +3862,7 @@ D2StormAudioStreamRec * __fastcall AudioStreamListDeleteNode(StormLinkedListStrc
 
 // Drops one reference (nRefCount +0x4c) on pAudioStream (ESI); at zero runs SFILE_DestroyAudioStream and SMemFree.
 // No call, jump or stored pointer reaches it in 1.14d (rel32 and pointer-byte scans of the image are empty); body ends at the RET 0x419bf0 before INT3 padding.
-static void __stdcall ReleaseAudioStream(D2StormAudioStreamRec * pAudioStream) {
+static inline void __stdcall ReleaseAudioStream(D2StormAudioStreamRec * pAudioStream) {
     if (!pAudioStream) {
       return;
     }
@@ -4019,10 +3884,8 @@ void __stdcall CheckAudioStreams() {
       return;
     }
 
-    D2StormAudioStreamRec* pRequest;
-    D2StormAudioStreamRec* iterate_delete;
-    // ITERATELIST: the macro's second loop variable iterate_delete is never set here.
-    for (pRequest = (D2StormAudioStreamRec*)STORMLIST_Head(&gSFileStreamRecordList), iterate_delete = nullptr; (intptr_t)pRequest > 0; iterate_delete ? (pRequest = nullptr, iterate_delete = nullptr, pRequest) : pRequest = pRequest->pNext) {
+    STORM_ITERATE_LIST(D2StormAudioStreamRec, pRequest, (D2StormAudioStreamRec*)STORMLIST_Head(&gSFileStreamRecordList),
+                       pRequest->pNext, vc8_thiscall(AudioStreamListDeleteNode)(&gSFileStreamRecordList, pRequest)) {
       if (pRequest->nStreamType == 3 || (pRequest->nStreamType == 2 && pRequest->pMpqFile->nFilePos >= pRequest->nDataChunkSize + pRequest->nDataChunkOffset)) {
         if (pRequest->nNoCleanupFlag) {
           pRequest->pMpqFile->nFilePos = pRequest->nDataChunkOffset;
@@ -4155,17 +4018,9 @@ BOOL __stdcall SFileDdaDestroy() {
 
 // The async request's destructor: drops its references to its file record (+0xc) and parent audio stream (+0x30), freeing either at zero; its TSLinkedNode base then unlinks it from its list. Provenance: 1.14d asm 0041a04a/0041a077.
 REQUEST::~REQUEST() {
-    D2MPQFileStrc* pRequestFile = pFile;
-    if (pRequestFile && !--pRequestFile->nRefCount) {
-      Storm::Source::SFile::FreeFileRecord(pRequestFile);
-      Storm::Source::SMem::SMemFree(pRequestFile, "delete", -1, 0);
-    }
+    Storm::Source::SFile::ReleaseFileRecord(pFile);
 
-    AUDIOSTREAM* pStream = pParentStream;
-    if (pStream && !--pStream->nRefCount) {
-      pStream->~AUDIOSTREAM();
-      Storm::Source::SMem::SMemFree(pStream, "delete", -1, 0);
-    }
+    Storm::Source::SFile::ReleaseAudioStream((D2StormAudioStreamRec*)pParentStream);
 }
 
 namespace Storm { namespace Source { namespace SFile {
@@ -4297,24 +4152,15 @@ int __stdcall CancelRequest(void * hFileHandle, D2MPQFileStrc * pMPQFile) {
     return nCancelled;
 }
 
-// TSLink<T>::Prev() on a request: the request queued before it, or NULL at the head.
-static inline D2StormAsyncOpStrc* SFILE_GetPrevRequest(D2StormAsyncOpStrc* pRequest) {
-    StormLinkStrc* pPrevLink = pRequest->pPrevLink->pPrevLink;
-    return pPrevLink->pNext > 0 ? (D2StormAsyncOpStrc*)pPrevLink->pNext : nullptr;
-}
-
 void __stdcall CheckRequests(D2ArchiveStrc * nFileHandle, uint32_t nCurrentFilePos, D2StormAsyncOpStrc * * ppReadyRequest, D2StormAsyncOpStrc * * ppTimeoutRequest, int32_t * ppMinTimeout) {
     *ppReadyRequest = nullptr;
     *ppTimeoutRequest = nullptr;
     *ppMinTimeout = 0x7fffffff;
     uint32_t nBestSeek = (uint32_t)-1;
     DWORD dwTickNow = GetTickCount();
-    D2StormAsyncOpStrc* pRequest;
-    D2StormAsyncOpStrc* iterate_delete;
-    // ITERATELIST: the macro's second loop variable iterate_delete is never set here.
-    for (pRequest = (D2StormAsyncOpStrc*)STORMLIST_Head(&gSFileAsyncReqQueue), iterate_delete = nullptr; (intptr_t)pRequest > 0; iterate_delete ? (pRequest = nullptr, iterate_delete = nullptr, pRequest) : pRequest = pRequest->pNext) {
-      // A request reading into the same buffer as the one queued before it waits for that one.
-      if (pRequest->pReadBufferBase && SFILE_GetPrevRequest(pRequest) && pRequest->pReadBufferBase == SFILE_GetPrevRequest(pRequest)->pReadBufferBase) {
+    STORM_ITERATE_LIST(D2StormAsyncOpStrc, pRequest, (D2StormAsyncOpStrc*)STORMLIST_Head(&gSFileAsyncReqQueue),
+                       pRequest->pNext, vc8_thiscall(DeleteAsyncRequestGetNext)(&gSFileAsyncReqQueue, pRequest)) {
+      if (!CanProcessRequest(pRequest)) {
         continue;
       }
 
@@ -4471,15 +4317,13 @@ int __fastcall GetCdThread(DWORD * pThreadId, HANDLE * pThreadHandle) {
 
 // Under the SFile lock, sets the urgent flag (+0x1c) of every queued Storm read request whose buffer base (+0x24, IssueRequest) is pReadBuffer. No-op if pReadBuffer is NULL. CheckRequests caps an urgent request's deadline at 1000 ms (0041a51a).
 static void SetRequestUrgentByBuffer(void * pReadBuffer, BOOL bUrgent) {
-    D2StormAsyncOpStrc* pAsyncRequest;
     if (!pReadBuffer) {
       return;
     }
 
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gSFileCritSect);
-    D2StormAsyncOpStrc* iterate_delete;
-    // ITERATELIST: the macro's second loop variable iterate_delete is never set here.
-    for (pAsyncRequest = (D2StormAsyncOpStrc*)STORMLIST_Head(&gSFileAsyncReqQueue), iterate_delete = nullptr; (intptr_t)pAsyncRequest > 0; iterate_delete ? (pAsyncRequest = nullptr, iterate_delete = nullptr, pAsyncRequest) : pAsyncRequest = pAsyncRequest->pNext) {
+    STORM_ITERATE_LIST(D2StormAsyncOpStrc, pAsyncRequest, (D2StormAsyncOpStrc*)STORMLIST_Head(&gSFileAsyncReqQueue),
+                       pAsyncRequest->pNext, vc8_thiscall(DeleteAsyncRequestGetNext)(&gSFileAsyncReqQueue, pAsyncRequest)) {
       if (pAsyncRequest->pReadBufferBase == pReadBuffer) {
         pAsyncRequest->bUrgent = bUrgent;
       }
@@ -4985,7 +4829,7 @@ BOOL __stdcall SFileDdaBeginEx(D2MPQFileStrc * hFile, uint32_t dwBufferBytes, ui
           pAudioStreamRec->bAllocatedStream = bAllocatedStream;
           pAudioStreamRec->bIs16Bit = sWaveFormat.wBitsPerSample == 8 ? 0x80 : 0;
           pAudioStreamRec->nRefCount = 1;
-          pValidatedFile->nRefCount++;
+          AddRefFileRecord(pValidatedFile);
           lpDSB->SetCurrentPosition(0);
           pValidatedFile->bStreamActive = 1;
           LeaveCriticalSection(&gSFileCritSect);
@@ -5348,11 +5192,5 @@ void StaticFiniGSFileStreamRecordList() {
     gSFileStreamRecordList.head.pPrevLink = 0;
     gSFileStreamRecordList.head.pNext = 0;
 }
-
-static void * keep_00419bd0 = (0 ? (ReleaseAudioStream(*(D2StormAudioStreamRec * *)0), (void *)0) : (void *)0);
-static void * keep_00415740 = (0 ? (AddRefFileRecord(*(D2MPQFileStrc * *)0), (void *)0) : (void *)0);
-static void * keep_00415750 = (0 ? (AddRefAudioStream(*(D2StormAudioStreamRec * *)0), (void *)0) : (void *)0);
-static void * keep_00419760 = (0 ? (ReleaseFileRecord(*(D2MPQFileStrc * *)0), (void *)0) : (void *)0);
-static void * keep_00417ee0 = (0 ? (Unknown7(*(uint32_t * *)0), (void *)0) : (void *)0);
 
 }}} // namespace Storm::Source::SFile

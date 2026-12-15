@@ -4,6 +4,142 @@
   "file": "Source/Bnclient/BnSend.cpp",
   "functions": [
     {
+      "name": "time",
+      "address": "0051a470",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0051a470"
+        }
+      ],
+      "calledFunctions": [
+        "_time32"
+      ],
+      "usedTypes": [
+        "time_t"
+      ],
+      "paramStorage": [
+        [
+          "_Time",
+          "EAX:4"
+        ]
+      ]
+    },
+    {
+      "name": "BnclientDebugTrace3",
+      "address": "0051a480",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0051a480"
+        }
+      ],
+      "namespace": "Bnclient::Debug",
+      "calledFunctions": [
+        "BnclientDebugTrace3"
+      ],
+      "dh": "a863fce5"
+    },
+    {
+      "name": "SendClientId2",
+      "address": "0051a490",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0051a490"
+        }
+      ],
+      "namespace": "Bnclient::BnSend",
+      "calledFunctions": [
+        "SendClientId2",
+        "SRegLoadValue",
+        "Send",
+        "__security_check_cookie"
+      ],
+      "usedTypes": [
+        "SID_C2S_ClientId"
+      ],
+      "dh": "cd3b775c"
+    },
+    {
+      "name": "SetServerToken",
+      "address": "0051a540",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0051a540"
+        }
+      ],
+      "namespace": "Bnclient::BnSend",
+      "calledFunctions": [
+        "SetServerToken"
+      ],
+      "usedTypes": [
+        "uint32_t"
+      ],
+      "dh": "b06055ba",
+      "paramStorage": [
+        [
+          "nServerToken",
+          "ECX:4"
+        ]
+      ]
+    },
+    {
+      "name": "GetServerToken",
+      "address": "0051a550",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0051a550"
+        }
+      ],
+      "namespace": "Bnclient::BnSend",
+      "calledFunctions": [
+        "GetServerToken"
+      ],
+      "usedTypes": [
+        "uint32_t"
+      ],
+      "dh": "e9847f4a"
+    },
+    {
+      "name": "SetClientToken",
+      "address": "0051a560",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0051a560"
+        }
+      ],
+      "namespace": "Bnclient::BnSend",
+      "calledFunctions": [
+        "SetClientToken"
+      ],
+      "dh": "51bfd8f4",
+      "paramStorage": [
+        [
+          "nClientToken",
+          "ECX:4"
+        ]
+      ]
+    },
+    {
+      "name": "GetBNetClientToken",
+      "address": "0051a570",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0051a570"
+        }
+      ],
+      "namespace": "Bnclient::BnSend",
+      "calledFunctions": [
+        "GetBNetClientToken"
+      ],
+      "dh": "147e3a0c"
+    },
+    {
       "name": "SendLogonResponse",
       "address": "0051a580",
       "lines": [
@@ -532,7 +668,7 @@
       "calledFunctions": [
         "SendCheckAd",
         "D2CheckExpansionGame",
-        "_time32",
+        "time",
         "Send"
       ],
       "usedTypes": [
@@ -628,35 +764,6 @@
         "Send"
       ],
       "dh": "2614c197"
-    },
-    {
-      "name": "SIDSendThunk",
-      "address": "0051b1b6",
-      "lines": [
-        {
-          "line": 1,
-          "address": "0051b1b6"
-        }
-      ],
-      "namespace": "Bnclient::BnSend",
-      "calledFunctions": [
-        "SIDSendThunk",
-        "Send"
-      ],
-      "usedTypes": [
-        "uint8_t"
-      ],
-      "dh": "9d3aa98e",
-      "paramStorage": [
-        [
-          "nPacketId",
-          "CL:1"
-        ],
-        [
-          "szText",
-          "EDX:4"
-        ]
-      ]
     },
     {
       "name": "SendLeaveGame",
@@ -1513,7 +1620,7 @@
         "Load"
       ],
       "usedTypes": [
-        "D2BNetGatewayAccessStr"
+        "BNGatewayAccess"
       ],
       "dh": "32407d43"
     },
@@ -2255,583 +2362,6 @@
         "BnclientDebugTrace3"
       ],
       "dh": "55d1a6e1"
-    },
-    {
-      "name": "SendNewsInfo",
-      "address": "0051dbf0",
-      "lines": [
-        {
-          "line": 1,
-          "address": "0051dbf0"
-        }
-      ],
-      "namespace": "Bnclient::BnSend",
-      "calledFunctions": [
-        "SendNewsInfo",
-        "SMemFree",
-        "NewsLoadCachedNews",
-        "NewsInvokeCallbacks",
-        "Send"
-      ],
-      "usedTypes": [
-        "pfnNewsEntryCallback",
-        "pfnVoidNoArgCallback",
-        "uint32_t"
-      ],
-      "dh": "46a05df5",
-      "paramStorage": [
-        [
-          "pfnMotdCallback",
-          "ECX:4"
-        ],
-        [
-          "pfnNewsCallback",
-          "EDX:4"
-        ]
-      ]
-    },
-    {
-      "name": "GetTime32",
-      "address": "0051dc70",
-      "lines": [
-        {
-          "line": 1,
-          "address": "0051dc70"
-        }
-      ],
-      "namespace": "Bnclient::BnSend",
-      "calledFunctions": [
-        "_time32",
-        "GetTime32"
-      ],
-      "usedTypes": [
-        "__time32_t"
-      ],
-      "dh": "9302d741",
-      "paramStorage": [
-        [
-          "pTime",
-          "EAX:4"
-        ]
-      ]
-    },
-    {
-      "name": "HashCDKeyData",
-      "address": "0051dc80",
-      "lines": [
-        {
-          "line": 1,
-          "address": "0051dc80"
-        }
-      ],
-      "namespace": "Bnclient::BnSend",
-      "calledFunctions": [
-        "HashCDKeyData",
-        "Sha1Init",
-        "Sha1Append",
-        "Sha1Finalize",
-        "__security_check_cookie"
-      ],
-      "usedTypes": [
-        "D2Sha1ContextStrc",
-        "uint32_t"
-      ],
-      "dh": "ed6ba967",
-      "paramStorage": [
-        [
-          "pOutHash",
-          "ECX:4"
-        ],
-        [
-          "pTokenData",
-          "EDX:4"
-        ],
-        [
-          "nDataLength",
-          "Stack[0x4]:4"
-        ]
-      ]
-    },
-    {
-      "name": "sNewsTransformCDKeyCharacter",
-      "address": "0051dcd0",
-      "lines": [
-        {
-          "line": 1,
-          "address": "0051dcd0"
-        }
-      ],
-      "namespace": "Bnclient::BnSend",
-      "calledFunctions": [
-        "sNewsTransformCDKeyCharacter",
-        "toupper"
-      ],
-      "usedTypes": [
-        "uint32_t",
-        "uint8_t"
-      ],
-      "dh": "79b3cbd5",
-      "paramStorage": [
-        [
-          "bKeyChar",
-          "Stack[0x4]:1"
-        ],
-        [
-          "pValue",
-          "EDI:4"
-        ],
-        [
-          "pOutChar",
-          "ESI:4"
-        ]
-      ]
-    },
-    {
-      "name": "NibbleToHexDigit",
-      "address": "0051dd10",
-      "lines": [
-        {
-          "line": 1,
-          "address": "0051dd10"
-        }
-      ],
-      "namespace": "Bnclient::BnSend",
-      "calledFunctions": [
-        "NibbleToHexDigit"
-      ],
-      "usedTypes": [],
-      "paramStorage": [
-        [
-          "nValue",
-          "EAX:4"
-        ]
-      ]
-    },
-    {
-      "name": "HexDigitToNibble",
-      "address": "0051dd20",
-      "lines": [
-        {
-          "line": 1,
-          "address": "0051dd20"
-        }
-      ],
-      "namespace": "Bnclient::BnSend",
-      "calledFunctions": [
-        "HexDigitToNibble",
-        "tolower"
-      ],
-      "usedTypes": [
-        "int32_t"
-      ],
-      "dh": "7c4eb12f",
-      "paramStorage": [
-        [
-          "cHexDigit",
-          "AL:1"
-        ]
-      ]
-    },
-    {
-      "name": "FindCDKeyChar",
-      "address": "0051dd40",
-      "lines": [
-        {
-          "line": 1,
-          "address": "0051dd40"
-        }
-      ],
-      "namespace": "Bnclient::BnSend",
-      "calledFunctions": [
-        "FindCDKeyChar"
-      ],
-      "paramStorage": [
-        [
-          "chKey",
-          "AL:4"
-        ]
-      ]
-    },
-    {
-      "name": "sCalcCDKeyChecksum",
-      "address": "0051dd50",
-      "lines": [
-        {
-          "line": 1,
-          "address": "0051dd50"
-        }
-      ],
-      "namespace": "Bnclient::BnSend",
-      "calledFunctions": [
-        "sCalcCDKeyChecksum"
-      ],
-      "usedTypes": [
-        "uint32_t",
-        "uint8_t"
-      ],
-      "dh": "575bd139",
-      "paramStorage": [
-        [
-          "szCDKey",
-          "EDX:4"
-        ],
-        [
-          "pOutChecksum",
-          "EDI:4"
-        ]
-      ]
-    },
-    {
-      "name": "DecodeCDKeyString",
-      "address": "0051ddd0",
-      "lines": [
-        {
-          "line": 1,
-          "address": "0051ddd0"
-        }
-      ],
-      "namespace": "Bnclient::BnSend",
-      "calledFunctions": [
-        "DecodeCDKeyString",
-        "__security_check_cookie",
-        "SStrCopy",
-        "sCalcCDKeyChecksum",
-        "tolower",
-        "toupper",
-        "strtoul"
-      ],
-      "usedTypes": [
-        "uint32_t",
-        "uint8_t"
-      ],
-      "dh": "35edad14",
-      "paramStorage": [
-        [
-          "pOutProduct",
-          "ECX:4"
-        ],
-        [
-          "pOutPublic",
-          "EDX:4"
-        ],
-        [
-          "szCDKey",
-          "Stack[0x4]:4"
-        ],
-        [
-          "pOutPrivate",
-          "Stack[0x8]:4"
-        ]
-      ]
-    },
-    {
-      "name": "NewsDecodeCDKey26Char",
-      "address": "0051df90",
-      "lines": [
-        {
-          "line": 1,
-          "address": "0051df90"
-        }
-      ],
-      "namespace": "Bnclient::BnSend",
-      "calledFunctions": [
-        "NewsDecodeCDKey26Char",
-        "TransformCdKeyToken"
-      ],
-      "usedTypes": [
-        "uint16_t",
-        "uint32_t"
-      ],
-      "dh": "68c75678",
-      "paramStorage": [
-        [
-          "szCDKey",
-          "ECX:4"
-        ],
-        [
-          "pOutValue1",
-          "EDX:4"
-        ],
-        [
-          "pOutValue2",
-          "Stack[0x4]:4"
-        ],
-        [
-          "pOutValue3",
-          "Stack[0x8]:4"
-        ]
-      ]
-    },
-    {
-      "name": "sPrepareCDKeyHash",
-      "address": "0051dfc0",
-      "lines": [
-        {
-          "line": 1,
-          "address": "0051dfc0"
-        }
-      ],
-      "namespace": "Bnclient::BnSend",
-      "calledFunctions": [
-        "sPrepareCDKeyHash",
-        "SStrLen",
-        "DecodeCDKeyString",
-        "XSHA1",
-        "__security_check_cookie",
-        "TransformCdKeyToken",
-        "HashCDKeyData"
-      ],
-      "usedTypes": [
-        "BnCDKeyHashInput",
-        "D2CDKeyHashStrc",
-        "int32_t",
-        "uint32_t"
-      ],
-      "dh": "ae3a1bc0",
-      "paramStorage": [
-        [
-          "nToken",
-          "Stack[0x4]:4"
-        ],
-        [
-          "szCDKey",
-          "EDI:4"
-        ],
-        [
-          "nServerToken",
-          "EBX:4"
-        ],
-        [
-          "pOutHash",
-          "ESI:4"
-        ]
-      ]
-    },
-    {
-      "name": "SendCDKey3",
-      "address": "0051e0b0",
-      "lines": [
-        {
-          "line": 1,
-          "address": "0051e0b0"
-        }
-      ],
-      "namespace": "Bnclient::BnSend",
-      "calledFunctions": [
-        "SendCDKey3",
-        "GetCdKeyOwner",
-        "GetCdKeyByType",
-        "GetProductId",
-        "_time32",
-        "GetTickCount",
-        "D2CheckExpansionGame",
-        "GetServerToken",
-        "sPrepareCDKeyHash",
-        "SStrCopy",
-        "Send",
-        "__security_check_cookie"
-      ],
-      "usedTypes": [
-        "D2CDKeyHashStrc",
-        "int32_t",
-        "uint32_t",
-        "uint8_t"
-      ],
-      "dh": "82563349"
-    },
-    {
-      "name": "DecodeAndSendCDKey3",
-      "address": "0051e240",
-      "lines": [
-        {
-          "line": 1,
-          "address": "0051e240"
-        }
-      ],
-      "namespace": "Bnclient::BnSend",
-      "calledFunctions": [
-        "DecodeAndSendCDKey3",
-        "DecodeAndLoadKeys",
-        "SendCDKey3",
-        "FreeKeys",
-        "SetStateFlag1"
-      ],
-      "dh": "f45fdfb9"
-    },
-    {
-      "name": "NewsDecodeCDKeys",
-      "address": "0051e270",
-      "lines": [
-        {
-          "line": 1,
-          "address": "0051e270"
-        }
-      ],
-      "namespace": "Bnclient::BnSend",
-      "calledFunctions": [
-        "NewsDecodeCDKeys",
-        "DecodeAndLoadKeys",
-        "GetCdKeyByType",
-        "SStrLen",
-        "DecodeCDKeyString",
-        "TransformCdKeyToken",
-        "D2CheckExpansionGame",
-        "FreeKeys",
-        "__security_check_cookie"
-      ],
-      "usedTypes": [
-        "uint32_t"
-      ],
-      "dh": "7e4c7e93"
-    },
-    {
-      "name": "HashCDKeyByType",
-      "address": "0051e340",
-      "lines": [
-        {
-          "line": 1,
-          "address": "0051e340"
-        }
-      ],
-      "namespace": "Bnclient::BnSend",
-      "calledFunctions": [
-        "HashCDKeyByType",
-        "GetServerToken",
-        "GetCdKeyByType",
-        "sPrepareCDKeyHash"
-      ],
-      "usedTypes": [
-        "D2CDKeyHashStrc",
-        "int32_t",
-        "uint32_t"
-      ],
-      "dh": "9fabb9a7",
-      "paramStorage": [
-        [
-          "pOutHash",
-          "ECX:4"
-        ],
-        [
-          "nToken",
-          "EDX:4"
-        ],
-        [
-          "nCDKeyType",
-          "Stack[0x4]:4"
-        ]
-      ]
-    },
-    {
-      "name": "SendRawBytes",
-      "address": "0051e370",
-      "lines": [
-        {
-          "line": 1,
-          "address": "0051e370"
-        }
-      ],
-      "namespace": "Bnclient::BnSend",
-      "calledFunctions": [
-        "SendRawBytes",
-        "SMemCopy"
-      ],
-      "dh": "821e0639",
-      "paramStorage": [
-        [
-          "pBytes",
-          "ECX:4"
-        ],
-        [
-          "nSize",
-          "EDX:4"
-        ]
-      ]
-    },
-    {
-      "name": "SendString",
-      "address": "0051e3b0",
-      "lines": [
-        {
-          "line": 1,
-          "address": "0051e3b0"
-        }
-      ],
-      "namespace": "Bnclient::BnSend",
-      "calledFunctions": [
-        "SendString",
-        "SStrCopy"
-      ],
-      "dh": "b5d376e9",
-      "paramStorage": [
-        [
-          "szString",
-          "ECX:4"
-        ]
-      ]
-    },
-    {
-      "name": "SendGetFileTime",
-      "address": "0051e3d0",
-      "lines": [
-        {
-          "line": 1,
-          "address": "0051e3d0"
-        }
-      ],
-      "namespace": "Bnclient::BnSend",
-      "calledFunctions": [
-        "SendGetFileTime",
-        "SStrCopy",
-        "Send",
-        "__security_check_cookie"
-      ],
-      "usedTypes": [
-        "SID_C2S_GetFileTime",
-        "uint32_t"
-      ],
-      "dh": "6c959c92",
-      "paramStorage": [
-        [
-          "szText",
-          "ECX:4"
-        ],
-        [
-          "dwRequestId",
-          "EDX:4"
-        ]
-      ]
-    },
-    {
-      "name": "StaticInitGpBNetNewsCache",
-      "address": "006caec0",
-      "lines": [
-        {
-          "line": 1,
-          "address": "006caec0"
-        }
-      ],
-      "namespace": "Bnclient::BnSend",
-      "calledFunctions": [
-        "StaticInitGpBNetNewsCache",
-        "atexit"
-      ],
-      "dh": "c9ef10fc"
-    },
-    {
-      "name": "StaticFiniGpBNetNewsCache",
-      "address": "006cb450",
-      "lines": [
-        {
-          "line": 1,
-          "address": "006cb450"
-        }
-      ],
-      "namespace": "Bnclient::BnSend",
-      "calledFunctions": [
-        "StaticFiniGpBNetNewsCache",
-        "SMemFree"
-      ],
-      "dh": "9c3a448c"
     }
   ]
 }

@@ -177,17 +177,13 @@ void __stdcall SetPerIpConnectionLimit(D2QServerStrc * pQServer, int nPerIpConne
     LeaveCriticalSection(&pQServer->csClientLifecycle);
 }
 
-// WaitForEmptyEventOrPumpIo 006bebc0 expands this body in place.
-static inline DWORD WaitForEmptyEventInline(D2QServerStrc * pQServer, DWORD dwTimeoutMs) {
+// Other files call it; WaitForEmptyEventOrPumpIo 006bebc0 expands it.
+D2_INLINE DWORD __stdcall WaitForEmptyEvent(D2QServerStrc * pQServer, DWORD dwTimeoutMs) {
     if (pQServer->bUseNtLocalMode) {
       return 0;
     }
 
     return WaitForSingleObject(pQServer->hEmptyEvent, dwTimeoutMs);
-}
-
-DWORD __stdcall WaitForEmptyEvent(D2QServerStrc * pQServer, DWORD dwTimeoutMs) {
-    return WaitForEmptyEventInline(pQServer, dwTimeoutMs);
 }
 
 FogCritSectLockStrc * __thiscall EnterCriticalSectionQServer(FogCritSectLockStrc * pQServer, LPCRITICAL_SECTION pCriticalSection) {
@@ -534,7 +530,7 @@ uint32_t __stdcall WaitForEmptyEventOrPumpIo(D2QServerStrc * pQServer, DWORD dwT
       return nResult;
     }
 
-    return !WaitForEmptyEventInline(pQServer, dwTimeoutMs);
+    return !WaitForEmptyEvent(pQServer, dwTimeoutMs);
 }
 
 D2QServerClientConnectionStrc * __fastcall GetTokenHashMapByTokenId(D2QServerStrc * pQServer, uint32_t nToken, D2TSExplicitListHeadStrc * * pBucket) {
@@ -576,7 +572,7 @@ uint16_t __stdcall GetClientLocalPortByToken(D2QServerStrc * pQServer, uint32_t 
     D2QServerClientConnectionStrc* pClient = GetTokenHashMapByTokenId(pQServer, nToken, (D2TSExplicitListHeadStrc**)&pBucketLock);
     u_short uLocalPort = 0;
     if (pClient) {
-      /* u_short hostshort for htons */ uLocalPort = htons(pClient->localSockaddr.sin_port);
+      /* u_short hostshort for htons */ uLocalPort = ntohs(pClient->localSockaddr.sin_port);
     }
     if (pBucketLock) {
       /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(pBucketLock);
@@ -604,7 +600,7 @@ uint16_t __stdcall GetClientPeerPortByToken(D2QServerStrc * pQServer, uint32_t n
     D2QServerClientConnectionStrc* pClient = GetTokenHashMapByTokenId(pQServer, nToken, (D2TSExplicitListHeadStrc**)&pBucketLock);
     u_short uPeerPort = 0;
     if (pClient) {
-      /* u_short hostshort for htons */ uPeerPort = htons(pClient->peerSockaddr.sin_port);
+      /* u_short hostshort for htons */ uPeerPort = ntohs(pClient->peerSockaddr.sin_port);
     }
     if (pBucketLock) {
       /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(pBucketLock);
@@ -934,7 +930,7 @@ void __stdcall SetHackMode(D2QServerStrc * pQServer, BOOL bUseQServerHack) {
 }
 
 // Sends to pQServerClient (EDX) through the NT or the 98 path unless it is closing. Nothing in 1.14d calls it.
-static BOOL SendToClient(D2QServerStrc * pQServer, D2QServerClientConnectionStrc * pQServerClient, char * pBytes, int nSize) {
+static inline BOOL SendToClient(D2QServerStrc * pQServer, D2QServerClientConnectionStrc * pQServerClient, char * pBytes, int nSize) {
     if (!pQServerClient || pQServerClient->bClosePending) {
       return 0;
     }
@@ -945,7 +941,7 @@ static BOOL SendToClient(D2QServerStrc * pQServer, D2QServerClientConnectionStrc
     return QServer::QServer98::SendToClientOnline(pQServer, pQServerClient, pBytes, nSize);
 }
 
-static void sListen98Nt(D2QServerStrc * pQServer, int pPort) {
+static inline void sListen98Nt(D2QServerStrc * pQServer, int pPort) {
     WSADATA wsaData;
     int nResult = WSAStartup(0x101, &wsaData);
     if (!nResult) {
@@ -1095,7 +1091,6 @@ void __stdcall Unknown7() {
 // @sourcefile .\Src\QServer\QServer.cpp
 // 1.14d mac: 002f3494
 D2QServerStrc * __stdcall QSInit(eD2GSConnectionType neD2GSConnectionType, int nType, int nPort, eD2GSGameType eD2GameType, fpD2QServerPacketClassifier pfnPacketClassifier, fpD2QServerSourceLineHook pfnOnClientAcceptedHook, fpD2QServerSourceLineHook pfnOnClientFreedHook, fpD2QServerSinglePlayerSendHook pfnSinglePlayerSendHook) {
-    WSADATA wsaData;
     D2QServerStrc* pQServer = D2_NEW_AT(D2QServerStrc, ".\\Src\\QServer\\QServer.cpp", 0x94);
     memset(pQServer, 0, sizeof(D2QServerStrc));
     pQServer->nClientBucketCount = TokenHashMapBucketSize;
@@ -1160,13 +1155,7 @@ D2QServerStrc * __stdcall QSInit(eD2GSConnectionType neD2GSConnectionType, int n
 
     pQServer->neD2GSConnectionType = neD2GSConnectionType;
     if (neD2GSConnectionType != CONNECTIONTYPE_SINGLEPLAYER && neD2GSConnectionType != CONNECTIONTYPE_SINGLEPLAYERUNCAPPED) {
-      if (!WSAStartup(0x101, &wsaData)) {
-        if (pQServer->bUseNtLocalMode) {
-          QServer::QServerNT::CreateSocketLocal(pQServer, nPort);
-        } else {
-          QServer::QServer98::CreateSocketOnline(pQServer, (u_short)nPort);
-        }
-      }
+      sListen98Nt(pQServer, nPort);
     }
 
     return pQServer;
@@ -1181,13 +1170,7 @@ int __stdcall BroadcastToAllClients(D2QServerStrc * pQServer, char * pBytes, int
           break;
         }
 
-        if (!pQServerClient->bClosePending) {
-          if (pQServer->bUseNtLocalMode) {
-            QServer::QServerNT::SendToClientLocal(pQServer, pQServerClient, pBytes, nSize);
-          } else {
-            QServer::QServer98::SendToClientOnline(pQServer, pQServerClient, pBytes, nSize);
-          }
-        }
+        SendToClient(pQServer, pQServerClient, pBytes, nSize);
 
         pQServerClient = pQServerClient->pNextByToken;
       } while (pQServerClient);
@@ -1427,7 +1410,7 @@ static BOOL __stdcall SpamCheck(D2QServerClientConnectionStrc * pQServerClientCo
 }
 
 // SendPacketByClientId without the single-player hook: looks nClientId up and sends to it. Nothing in 1.14d calls it.
-static BOOL SendToClientById(D2QServerStrc * pQServer, int nClientId, char * pBytes, int nSize) {
+static inline BOOL SendToClientById(D2QServerStrc * pQServer, int nClientId, char * pBytes, int nSize) {
     if (!pQServer) {
       return 0;
     }
@@ -1535,7 +1518,6 @@ void __fastcall RemoveClientAndClearLog(D2QServerStrc * pQServer, D2QServerClien
 
 // 1.14d mac: 002f50d9
 int __stdcall SendPacketByClientId(D2QServerStrc * pQServer, int nClientId, char * pBytes, uint32_t nSize) {
-    BOOL nClientSendResult;
     if (!pQServer) {
       return 0;
     }
@@ -1545,18 +1527,7 @@ int __stdcall SendPacketByClientId(D2QServerStrc * pQServer, int nClientId, char
       return nSinglePlayerSendResult;
     }
 
-    D2QServerClientConnectionStrc* pQServerClient = FindClientByClientId(pQServer, nClientId);
-    if (pQServerClient && !pQServerClient->bClosePending) {
-      if (pQServer->bUseNtLocalMode) {
-        nClientSendResult = QServer::QServerNT::SendToClientLocal(pQServer, pQServerClient, pBytes, nSize);
-        return nClientSendResult;
-      }
-
-      nClientSendResult = QServer::QServer98::SendToClientOnline(pQServer, pQServerClient, pBytes, nSize);
-      return nClientSendResult;
-    }
-
-    return 0;
+    return SendToClientById(pQServer, nClientId, pBytes, nSize);
 }
 
 // Holds a critical section for its scope: the frame and unwind entry in CloseRemoteConnection.
@@ -1806,9 +1777,5 @@ void __fastcall QSrvProcessMsg(D2QServerStrc * pQServer, D2QServerClientConnecti
       nSpamCharge = 0;
     }
 }
-
-static void * keep_006bf520 = (0 ? (sListen98Nt(*(D2QServerStrc * *)0, *(int *)0), (void *)0) : (void *)0);
-static void * keep_006bf500 = (0 ? (SendToClient(*(D2QServerStrc * *)0, *(D2QServerClientConnectionStrc * *)0, *(char * *)0, *(int *)0), (void *)0) : (void *)0);
-static void * keep_006c0140 = (0 ? (SendToClientById(*(D2QServerStrc * *)0, *(int *)0, *(char * *)0, *(int *)0), (void *)0) : (void *)0);
 
 } // namespace Fog::Src

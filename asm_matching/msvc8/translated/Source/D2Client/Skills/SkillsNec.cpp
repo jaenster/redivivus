@@ -238,7 +238,7 @@ BOOL __fastcall CltDoFuncNecTargetedMissileAtParam(D2UnitStrc * pUnit, eD2Skills
     return 0;
 }
 
-using ::D2Common::Units::GetClassIdInline;
+using ::D2Common::Units::GetClassId;
 
 // Client StFunc for Necromancer corpse-targeting skills. Verifies current skill and confirmed target exist; if caster is the local player, requires target to be a selectable corpse. Writes target X, Y, and classId into skill params 1/2/3 for server use. Returns TRUE if all checks pass.
 // 1.14d mac: 000903c6
@@ -282,7 +282,7 @@ BOOL __fastcall CltStFuncCheckSelectableCorpseSetParams(D2UnitStrc * pUnit, eD2S
     }
 
     D2Common::Skills::SetParam2(pSkill, nTargetPos);
-    D2Common::Skills::SetParam3(pSkill, GetClassIdInline(pTarget));
+    D2Common::Skills::SetParam3(pSkill, GetClassId(pTarget));
     return 1;
 }
 

@@ -1,15 +1,10 @@
 // crashy src/win/BlizzardError.cpp: the process and thread queries of the error path.
-// 1.14d 004013a0-00401685, and the static initializer at 006ca6f0; the functions are in 1.14d address order.
+// 1.14d 004013c0-00401685; the functions are in 1.14d address order.
 
 #include "3rdparty/crashy/src/win/WinUtils.h"
 
 #if defined(_WIN32)
-namespace Fog::_3rdparty::crashy {
-
-uint32_t __stdcall IsDebuggerPresent() {
-    BOOL bPresent = ::IsDebuggerPresent();
-    return (uint32_t)(bPresent == 1);
-}
+namespace crashy {
 
 // @wasnamed TerminateProcess - named after the Win32 API it calls; the body read as infinite recursion.
 // @evidence PUSH ECX; CALL GetCurrentProcess [0x006cc13c]; PUSH EAX; CALL TerminateProcess [0x006cc274].
@@ -48,7 +43,7 @@ int __stdcall GetThreadCount() {
     return -1;
 }
 
-static uint8_t __stdcall GetStackAddresses(LPCVOID * ppStackBase, LPCVOID pAddress, LPCVOID * ppStackTop) {
+uint8_t __stdcall GetStackAddresses(LPCVOID * ppStackBase, LPCVOID pAddress, LPCVOID * ppStackTop) {
     _MEMORY_BASIC_INFORMATION mbi;
     SIZE_T pVqResult = VirtualQuery(pAddress, &mbi, 0x1c);
     if (!(pVqResult && mbi.State == 0x1000 && mbi.Type == 0x20000 && mbi.Protect == 4)) {
@@ -80,7 +75,6 @@ static uint8_t __stdcall GetStackAddresses(LPCVOID * ppStackBase, LPCVOID pAddre
     return 0;
 }
 
-// NOTE: Return type changed void→char (1 callers, MEDIUM confidence)
 char __stdcall GetThreadStackInfo(int * pStackSize, DWORD dwThreadId, LPCVOID * pnStackTop, LPCVOID * ppEsp) {
     // codegen-chosen: the size first and the top third, the original's parameter order
     CONTEXT ctx;
@@ -119,7 +113,7 @@ char __stdcall GetThreadStackInfo(int * pStackSize, DWORD dwThreadId, LPCVOID * 
     return bResult;
 }
 
-static bool __stdcall GetThreadName(int32_t wThreadId, char * pBuffer) {
+bool __stdcall GetThreadName(int32_t wThreadId, char * pBuffer) {
     if (dwCurrentThreadId == wThreadId) {
       strncpy_s(pBuffer, 0x80, "Main Thread", -1);
     } else {
@@ -139,12 +133,6 @@ DWORD __stdcall GetCurrentThreadId() {
     return ::GetCurrentThreadId();
 }
 
-void __stdcall StaticInitS_mainThread() {
-    dwCurrentThreadId = ::GetCurrentThreadId();
-}
-
-static void * keep_00401640 = (0 ? (GetThreadName(*(int32_t *)0, *(char * *)0), (void *)0) : (void *)0);
-
-} // namespace Fog::_3rdparty::crashy
+} // namespace crashy
 
 #endif

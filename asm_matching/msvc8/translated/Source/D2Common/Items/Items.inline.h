@@ -45,7 +45,7 @@ static inline void ITEM_GetItemsTxt_nWidthAndHeightInline(D2UnitStrc * pUnit, ui
     *pHeight = pItemsTxt->bInvHeight;
 }
 
-static D2_FORCEINLINE eD2ItemFlag ITEM_GetItemData_eD2ItemFlagInline(D2UnitStrc * pUnit) {
+static inline eD2ItemFlag ITEM_GetItemData_eD2ItemFlagInline(D2UnitStrc * pUnit) {
     if (pUnit && pUnit->eUnitType == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
       return pUnit->pUnitData.pUnitDataItem->dwItemFlags;
     }
@@ -63,17 +63,7 @@ static inline uint32_t ITEM_CheckItemDataFlagInline(D2UnitStrc * pItem, eD2ItemF
     return 0;
 }
 
-static inline D2ItemStatCostTxt * TXT_ItemStatCost_GetLineInline(eD2UnitStat eUnitStat) {
-    if ((int)eUnitStat >= 0 && (int)eUnitStat < sgptDataTable->nTxtItemStatCostSize) {
-      return sgptDataTable->pTxtItemStatCost + eUnitStat;
-    }
-
-    return nullptr;
-}
-
-// Two more stat-cost line getters that DeserializeFromBitBuffer (0062cbe0) expands, each with
-// its own bounds-test order (the asm tells the three apart). The reader halts, so VC8 refuses a
-// plain inline there.
+// DeserializeFromBitBuffer (0062cbe0) expands this size-first test only with forced inlining.
 static D2_FORCEINLINE D2ItemStatCostTxt * ITEMS_GetStatCostRecordInline(eD2UnitStat eUnitStat) {
     if ((int)eUnitStat < sgptDataTable->nTxtItemStatCostSize && (int)eUnitStat >= 0) {
       return sgptDataTable->pTxtItemStatCost + eUnitStat;
@@ -82,7 +72,8 @@ static D2_FORCEINLINE D2ItemStatCostTxt * ITEMS_GetStatCostRecordInline(eD2UnitS
     return nullptr;
 }
 
-static D2_FORCEINLINE D2ItemStatCostTxt * ITEMS_GetItemStatCostTxtInline(eD2UnitStat eUnitStat) {
+// SerializeComplexItem (0062fff0) tests the lower bound first.
+static inline D2ItemStatCostTxt * ITEMS_GetItemStatCostTxtInline(eD2UnitStat eUnitStat) {
     if ((int)eUnitStat < 0 || (int)eUnitStat >= sgptDataTable->nTxtItemStatCostSize) {
       return nullptr;
     }
@@ -99,15 +90,6 @@ static inline void SetMagixPrefixInline(D2UnitStrc * pUnit, int32_t wMagicPrefix
     if (pUnit && pUnit->eUnitType == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
       pUnit->pUnitData.pUnitDataItem->wMagicPrefix[nIndex] = wMagicPrefix;
     }
-}
-
-// Whether an item lies on the floor (on the ground or still dropping).
-static inline BOOL ITEMS_IsOnGroundInline(D2UnitStrc * pItem) {
-    if (pItem && (pItem->eAnimMode.eItemMode == Ground || pItem->eAnimMode.eItemMode == Dropped)) {
-      return TRUE;
-    }
-
-    return FALSE;
 }
 
 // GetLine (D2Common::ITEMS::Items) as the game inlines it: sGetItemQuality 00558640.

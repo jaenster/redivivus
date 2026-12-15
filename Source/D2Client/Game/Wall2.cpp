@@ -64,7 +64,6 @@
 #include "Source/D2CMP/Src/Tilecmp.h"
 #include "Source/D2Client/ClientModeInGame.h"
 #include "Source/D2Client/Engine/Cursor.h"
-#include "Source/D2Client/D2BNetGatewayAccessStr.h"
 #include "Source/D2Client/D2Client.globals.h"
 #include "Source/D2Client/D2SCmdTransactionResultsStrc.h"
 #include "Source/D2Client/D2GfxMemoryStrc.h"
@@ -312,21 +311,13 @@ static uint32_t __stdcall DrawWorldIsUnitInLineOfSight(D2UnitStrc * pOtherUnit) 
     return 1;
 }
 
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_18(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlagsEx >> 18 & 1;
-}
-
 // Client-side world-render entry for a single unit. Performs visibility culling first: skips drawing if the no-draw flag is set, a dead player whose body has no playerbody state, or a player/merc with attached/invis state; honors perspective bounds and a line-of-sight check. Computes screen X/Y (perspective-scaled with world offsets, or target X/Y otherwise) then dispatches by unit type to the gfx draw routine DrawWorldUnit1: players run the whip/leap skill-trail pre/post hooks; monsters pass an IsMonsterGhostly palette-shift flag and run charge-trail hooks; missiles apply the MissilesTxt x/y/z offsets. On a successful draw sets UNITFLAG_AUTOMAP on the unit. Restores the default perspective factor on exit when perspective was active.
 // 1.14d mac: 00126ea2
 void __fastcall DrawWorldUnit(D2UnitStrc * pUnit, uint32_t nGamma, uint32_t bForce) {
     int nY;
     int nScaledY;
     int nX;
-    if (!bForce && FlagBit_D2UnitStrc_eUnitFlagsEx_18(pUnit)) {
+    if (!bForce && D2Common::Units::CheckFlagWithMask(pUnit, UNITFLAGEX_NODRAW)) {
       return;
     }
 
@@ -354,11 +345,11 @@ void __fastcall DrawWorldUnit(D2UnitStrc * pUnit, uint32_t nGamma, uint32_t bFor
       return;
     }
 
-    const eD2UnitType eUnitType = D2Common::Units::GetTypeInline(pUnit);
+    const eD2UnitType eUnitType = D2Common::Units::GetType(pUnit);
     if (bPerspective) {
       BOOL bOrder = 0;
       if (pUnit && UnitGetType(pUnit) == UNIT_OBJECT) {
-        D2ObjectsTxt* pObjectsTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(D2Common::Units::GetClassIdInline(pUnit));
+        D2ObjectsTxt* pObjectsTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(D2Common::Units::GetClassId(pUnit));
         const int32_t nAnimMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
         if (pObjectsTxt->OrderFlag[nAnimMode] == 2) {
           bOrder = 1;
@@ -394,7 +385,7 @@ void __fastcall DrawWorldUnit(D2UnitStrc * pUnit, uint32_t nGamma, uint32_t bFor
         UNIT::PlrSkills::DrawChargeTrailIfSecondary(pUnit, nGamma);
         break;
       case UNIT_MISSILE: {
-        D2MissilesTxt* pMissilesTxt = D2Common::DATATBLS::MissileTbls::GetMissleById(D2Common::Units::GetClassIdInline(pUnit));
+        D2MissilesTxt* pMissilesTxt = D2Common::DATATBLS::MissileTbls::GetMissleById(D2Common::Units::GetClassId(pUnit));
         if (!pMissilesTxt) {
           break;
         }
@@ -652,10 +643,12 @@ static D2_INLINE BOOL sIsInDrawGrid(D2Wall2DrawListStrc * pDrawList, int nX, int
     return 1;
 }
 
+#ifdef REDIVIVUS_DEV
 // Extern entry for hand-written callers: sIsInDrawGrid itself keeps its unit's linkage.
 BOOL WALL2_IsInDrawGrid_Extern(int nX, int nY, D2Wall2DrawListStrc * pDrawList) {
     return ::D2Client::GAME::Wall2::sIsInDrawGrid(pDrawList, nX, nY);
 }
+#endif
 
 // Inserts a unit draw entry into the "draw below wall" linked list of a draw-list buffer. Allocates the next entry slot (capped at 3000), stores unit type 0, records the unit pointer, and resolves the unit's world X/Y position (in sub-tile units *8) from its dynamic path or static coordinates. Appends the entry to the tail of pWall2Cell->pUnitBelowList (+0x18). Does not touch the pass mask.
 static void sInsertUnitDrawBelow(D2Wall2DrawListStrc * pDrawList, D2UnitStrc * pUnit, D2Wall2CellStrc * pWall2Cell) {
@@ -1070,20 +1063,18 @@ static void __stdcall sInsertUnitShadowDraw(D2Wall2DrawListStrc * pDrawList, D2W
     pTail->pNext = pEntry;
 }
 
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_20(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
+// The draw grid cell at grid-relative (nX,nY); halts when either is outside the grid.
+static D2_INLINE D2Wall2CellStrc* sGetDrawGridCell(D2Wall2DrawListStrc * pDrawList, int nX, int nY) {
+    if (nX < 0 || nX >= pDrawList->nWall2GridDim) {
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x300);
+      exit(-1);
     }
-    return p->eUnitFlags >> 20 & 1;
-}
+    if (nY < 0 || nY >= pDrawList->nWall2GridDim) {
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x301);
+      exit(-1);
+    }
 
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_7(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlagsEx >> 7 & 1;
+    return &pDrawList->pWall2[nX + pDrawList->nWall2GridDim * nY];
 }
 
 // Client-side draw-list builder for a single dungeon room within the wall2 (low-perspective wall/roof culling) view. Given pRoom and pnParam (game-view ptr + screen cull rectangle), early-rejects rooms outside the minimap rect, then walks the room's wall tiles and roof tiles: for each on-screen tile it computes iso grid coords (OrthToIsoCoordsDiv160), clears the grid cell's dwFlags, and dispatches to sAddShadowPassTile/AddRoofTile/AddLowerWallTile/AddWallTile by tile type/flags. Then (when pnParam[6]==0) inserts each unit in the room into its grid cell (draw/draw-below/shadow) based on alive state and unit flags. Halts via Fog error if a unit's grid index is out of range. Always returns 1.
@@ -1197,22 +1188,14 @@ BOOL __stdcall CollectRoomTilesAndUnits(D2RoomStrc * pRoom, D2Wall2DrawContextSt
       }
       nIsoX -= pWall2->nWall2GridOriginX;
       nIsoY -= pWall2->nWall2GridOriginY;
-      if (nIsoX < 0 || nIsoX >= pWall2->nWall2GridDim) {
-        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x300);
-        exit(-1);
-      }
-      if (nIsoY < 0 || nIsoY >= pWall2->nWall2GridDim) {
-        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x301);
-        exit(-1);
-      }
-      D2Wall2CellStrc* pCell = &pWall2->pWall2[nIsoX + pWall2->nWall2GridDim * nIsoY];
+      D2Wall2CellStrc* pCell = sGetDrawGridCell(pWall2, nIsoX, nIsoY);
       if (UNIT::CUnit::IsAlive(pUnit)) {
         sInsertUnitDraw(pWall2, pCell, pUnit);
-      } else if (FlagBit_D2UnitStrc_eUnitFlags_20(pUnit)) {
+      } else if (D2Common::Units::CheckFlags(pUnit, UNITFLAG_PREDRAW)) {
         sInsertUnitDraw(pWall2, pCell, pUnit);
       } else {
         sInsertUnitDrawBelow(pWall2, pUnit, pCell);
-        if (FlagBit_D2UnitStrc_eUnitFlagsEx_7(pUnit)) {
+        if (D2Common::Units::CheckFlagWithMask(pUnit, UNITFLAGEX_ISINLOS)) {
           sInsertUnitShadowDraw(pWall2, pCell, pUnit);
         }
       }
@@ -1265,9 +1248,9 @@ void __fastcall BuildSceneDrawList(D2GameViewStrc * pGameView, uint32_t nTickCou
     }
 
     sContext.pRoom = UNIT::CUnit::GetCurrentRoom();
-    UNIT_CenterXCoordsDiv5 = (uint32_t)D2Common::Units::GetXPosFromDynamicPathUnitInline(pPlayer) / 5;
-    UNIT_CenterYCoordsDiv5 = (uint32_t)D2Common::Units::GetYPosFromDynamicPathUnitInline(pPlayer) / 5;
-    gnPlayerTileGridIndex = D2Common::DUNGEON::Dungeon::GetGridIndex(D2Common::Units::UnitGetRoom(pPlayer), D2Common::Units::GetXPosFromDynamicPathUnitInline(pPlayer), D2Common::Units::GetYPosFromDynamicPathUnitInline(pPlayer));
+    UNIT_CenterXCoordsDiv5 = (uint32_t)D2Common::Units::GetXPosFromDynamicPathUnit(pPlayer) / 5;
+    UNIT_CenterYCoordsDiv5 = (uint32_t)D2Common::Units::GetYPosFromDynamicPathUnit(pPlayer) / 5;
+    gnPlayerTileGridIndex = D2Common::DUNGEON::Dungeon::GetGridIndex(D2Common::Units::UnitGetRoom(pPlayer), D2Common::Units::GetXPosFromDynamicPathUnit(pPlayer), D2Common::Units::GetYPosFromDynamicPathUnit(pPlayer));
     D2Common::DUNGEON::Dungeon::CallRoomCallback(sContext.pRoom, (ROOMCALLBACKFN)CollectRoomTilesAndUnits, &sContext);
 }
 

@@ -7,7 +7,11 @@
 #include "Source/D2Common/D2Common.h"
 #include "Source/D2Common/D2UnitStrc.h"
 #include "Source/D2Client/Unit/Missile.h"
+#include "Source/D2Client/Engine/Particle.h"
+#include "Source/D2Client/Sound/Sound.h"
+#include "Source/D2Client/Unit/UnitSnd.h"
 #include "Source/D2Headers/d2_platform.h"
+#include "Source/D2Common/DataTbls/MonsterTbls.twin.inline.h"
 #include "Source/D2Client/Skills/SkillsMon.h"
 #include "Source/D2Headers/D2UnitAccess.h"
 
@@ -193,3 +197,226 @@ BOOL __fastcall CltDoFuncDruTornado(D2UnitStrc * pUnit, eD2Skills eSkill, int32_
 }
 
 } // namespace D2Client::SKILLS::SkillsDru
+
+namespace D2Client::SKILLS {
+
+// Spawns a single directed missile as part of a multi-missile/spread skill effect. Advances the owner unit's RNG seed to pick one of 8 directional offsets (gnSkillBaseTableIndex/Offset), derives the spawn X/Y from the owner's static or dynamic path position, and selects a missile id from a 3-entry table at nParam1+0xEA/0xEC/0xEE (seed-randomized choice). Builds a zeroed D2SkillArgStrc, calls MakeMissile, then sets a seed-derived Z position (via D2GetSkillCalc + UnitGetModuloFromSeed) and the missile target X/Y to the owner's current position. No return value; nParam1 points to the skill/missile parameter record.
+// 1.14d mac: 0008a007
+static void __stdcall sCreateMultiMissileDirected(D2SkillsTxt * pSkillsTxt, eD2Skills eSkill, int32_t nSkillLevel, D2UnitStrc * pUnit) {
+    // Static local variables (originally global data)
+    static int gnSkillBaseTableOffset[8] = { 0x7, 0x5, 0x0, -0x5, -0x7, -0x5, 0x0, 0x5 }; D2_STATIC_GUARD(gnSkillBaseTableOffset, "D2Client::SKILLS::sCreateMultiMissileDirected::gnSkillBaseTableOffset");
+    static int gnSkillBaseTableIndex[8] = { 0x0, 0x5, 0x7, 0x5, 0x0, -0x5, -0x7, -0x5 }; D2_STATIC_GUARD(gnSkillBaseTableIndex, "D2Client::SKILLS::sCreateMultiMissileDirected::gnSkillBaseTableIndex");
+
+    uint32_t nIndex = D2_SeedRoll(&pUnit->sSeed) & 7;
+    D2CoordStrc sUnitCoord;
+    sUnitCoord.nX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+    sUnitCoord.nY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+    int32_t nOffsetX = gnSkillBaseTableOffset[nIndex];
+    int32_t nOffsetY = gnSkillBaseTableIndex[nIndex];
+    int32_t nSpawnX = sUnitCoord.nX + nOffsetX;
+    int32_t nSpawnY = sUnitCoord.nY + nOffsetY;
+    int32_t nMissile = pSkillsTxt->cltmissile[1];
+    if (nMissile < 0) {
+      return;
+    }
+
+    if (pSkillsTxt->cltmissile[2] >= 0) {
+      if (pSkillsTxt->cltmissile[3] >= 0) {
+        switch (D2_SeedRoll(&pUnit->sSeed) % 3) {
+          case 0:
+            nMissile = pSkillsTxt->cltmissile[2];
+            break;
+          case 1:
+            nMissile = pSkillsTxt->cltmissile[3];
+            break;
+        }
+      } else if (!(D2_SeedRoll(&pUnit->sSeed) & 1)) {
+        nMissile = pSkillsTxt->cltmissile[2];
+      }
+    }
+
+    D2SkillArgStrc sSkillArg;
+    memset(&sSkillArg, 0, sizeof(sSkillArg));
+    sSkillArg.nFlags = 3;
+    sSkillArg.pOwner = pUnit;
+    sSkillArg.nMissileTxtNo = (eMissilesId)nMissile;
+    sSkillArg.nX = nSpawnX;
+    sSkillArg.nY = nSpawnY;
+    sSkillArg.nSkillLevel = nSkillLevel;
+    sSkillArg.nUnitX = nOffsetY;
+    sSkillArg.nUnitY = -nOffsetX;
+    D2UnitStrc* pMissile = UNIT::Missile::CreateMissile(&sSkillArg);
+    if (!pMissile) {
+      return;
+    }
+
+    int32_t nSpread = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->cltcalc[1], eSkill, nSkillLevel);
+    Engine::Particle::SetPosVectorShifted(pMissile, 0, 0, D2Common::Seed::UnitGetModuloFromSeed(&pUnit->sSeed, nSpread));
+    D2Common::Units::Missile::SetTargetX(pMissile, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit));
+    D2Common::Units::Missile::SetTargetY(pMissile, D2Common::Units::GetYPosFromDynamicPathUnit(pUnit));
+}
+
+// Client-side do-function for multi-missile directed skills (e.g. Strafe, multi-shot variants). Validates skill id and txt row, checks room/town status, manages the progressive missile sound (plays if out of town, stops if in town). If not in town, evaluates cltcalc[0] for the repeat count and calls sCreateMultiMissileDirected three times per iteration for nSkillLvl calc rounds. Returns 0 if in town or skill invalid, 1 on success.
+// 1.14d mac: 00089ea7
+BOOL __fastcall CltDoFuncMultiMissileDirected(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+    BOOL bInTown;
+    int32_t nCount;
+    D2SkillsTxt* pSkillTxt;
+    pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    if (!pSkillTxt) {
+      return 0;
+    }
+
+    D2RoomStrc* pRoom;
+    pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    if (!pRoom || D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom)) {
+      bInTown = 1;
+    } else {
+      bInTown = 0;
+    }
+    if (pSkillTxt->prgsound > 0) {
+      int32_t nMissileSound;
+      nMissileSound = UNIT::UnitSnd::GetMissileSound(pUnit, (int)pSkillTxt->prgsound);
+      if (bInTown) {
+        if (nMissileSound) {
+          Sound::StopUnitSoundByIndex(nMissileSound, pUnit, 1);
+        }
+      } else {
+        if (!nMissileSound) {
+          Sound::SoundPlaySound((int)pSkillTxt->prgsound, pUnit, 0, 0, 0);
+        }
+
+        goto spawn_missile_rounds;
+      }
+    }
+    if (bInTown) {
+      return 0;
+    }
+
+    spawn_missile_rounds:
+    nCount = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->cltcalc[0], eSkill, nSkillLvl);
+    for (int32_t i = 0; i < nCount; i++) {
+      sCreateMultiMissileDirected(pSkillTxt, eSkill, nSkillLvl, pUnit);
+      sCreateMultiMissileDirected(pSkillTxt, eSkill, nSkillLvl, pUnit);
+      sCreateMultiMissileDirected(pSkillTxt, eSkill, nSkillLvl, pUnit);
+    }
+
+    return 1;
+}
+
+// Client-side skill do-function that spawns two missiles (cltmissilea / cltmissileb) with 3D positional offsets derived from aurarangecalc and the first three cltcalc[] entries. After creation, repositions each missile via SetPosVectorShifted and SetOffsetVector to produce the characteristic paired-projectile-with-Z-axis-spread effect. Returns 1 on success, 0 if skill data or coordinates are invalid.
+// 1.14d mac: 0008a265
+BOOL __fastcall CltDoFuncDualMissileWithZ(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+    D2UnitStrc* pMissile;
+    D2SkillArgStrc sSkillArg;
+    int nCoordY;
+    int nCoordX;
+    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    if (!pSkillTxt) {
+      return 0;
+    }
+
+    D2UnitStrc* pUnitSaved = pUnit;
+    int32_t nAuraRange = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->aurarangecalc, eSkill, nSkillLvl);
+    if (nAuraRange <= 0) {
+      return 0;
+    }
+
+    int32_t nCalcA = D2Common::Skills::D2GetSkillCalc(pUnitSaved, pSkillTxt->cltcalc[0], eSkill, nSkillLvl);
+    if (nCalcA <= 0) {
+      return 0;
+    }
+
+    int nCalcB = D2Common::Skills::D2GetSkillCalc(pUnitSaved, pSkillTxt->cltcalc[1], eSkill, nSkillLvl);
+    if (nCalcB <= 0) {
+      return 0;
+    }
+
+    int32_t nAuraRange2 = D2Common::Skills::D2GetSkillCalc(pUnitSaved, pSkillTxt->cltcalc[2], eSkill, nSkillLvl);
+    if (nAuraRange2 <= 0) {
+      return 0;
+    }
+
+    int nOffsetX = nCalcB * nCalcA;
+    int32_t nCalcA2 = nAuraRange2 * nCalcA;
+    BOOL bGotCoords = Skills::GetCooordinates(pUnitSaved, &nCoordX, &nCoordY);
+    if (!bGotCoords) {
+      return 0;
+    }
+
+    memset(&sSkillArg, 0, sizeof(sSkillArg));
+    sSkillArg.pOwner = pUnitSaved;
+    sSkillArg.nFlags = 1;
+    sSkillArg.nX = nCoordX;
+    sSkillArg.nY = nCoordY;
+    sSkillArg.eSkillNo = eSkill;
+    sSkillArg.nSkillLevel = nSkillLvl;
+    int nCalcC = nCalcB;
+    if (pSkillTxt->cltmissile[1] >= 0) {
+      sSkillArg.nMissileTxtNo = (eMissilesId)pSkillTxt->cltmissile[1];
+      pMissile = UNIT::Missile::CreateMissile(&sSkillArg);
+      nCalcC = nCalcB;
+      if (pMissile) {
+        Engine::Particle::SetPosVectorShifted(pMissile, nCalcA2, 0, nOffsetX);
+        nCalcC = nCalcB;
+        Engine::Particle::SetOffsetVector(pMissile, -nAuraRange2, 0, -nCalcB, 1);
+      }
+    }
+    if (pSkillTxt->cltmissile[2] >= 0) {
+      sSkillArg.nMissileTxtNo = (eMissilesId)pSkillTxt->cltmissile[2];
+      pMissile = UNIT::Missile::CreateMissile(&sSkillArg);
+      if (pMissile) {
+        Engine::Particle::SetPosVectorShifted(pMissile, nCalcA2, 0, nOffsetX);
+        Engine::Particle::SetOffsetVector(pMissile, -nAuraRange2, 0, -nCalcC, 1);
+      }
+    }
+
+    return 1;
+}
+
+// Client skill do-function: resolves the cast target coordinates then fires two missiles defined by SkillsTxt cltmissilea and cltmissileb at those coordinates. For the second missile, if it spawns successfully, seeds its targetX with the caster's nInitSeed (used for synchronized randomness). Returns TRUE on success, FALSE if coords or skill entry are invalid.
+// 1.14d mac: 0008a4cc
+BOOL __fastcall CltDoFuncDualMissileAtCoords(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+    D2SkillArgStrc sSkillArg;
+    int nCoordY;
+    int nCoordX;
+    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    if (!pSkillTxt) {
+      return 0;
+    }
+
+    BOOL bGotCoords = Skills::GetCooordinates(pUnit, &nCoordX, &nCoordY);
+    if (!bGotCoords) {
+      return 0;
+    }
+
+    memset(&sSkillArg, 0, sizeof(sSkillArg));
+    sSkillArg.nFlags = 1;
+    sSkillArg.pOwner = pUnit;
+    sSkillArg.nX = nCoordX;
+    sSkillArg.nY = nCoordY;
+    sSkillArg.eSkillNo = eSkill;
+    sSkillArg.nSkillLevel = nSkillLvl;
+    if (pSkillTxt->cltmissile[1] >= 0) {
+      if ((int)(eMissilesId)pSkillTxt->cltmissile[1] < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize) {
+        sSkillArg.nMissileTxtNo = (eMissilesId)pSkillTxt->cltmissile[1];
+        UNIT::Missile::CreateMissile(&sSkillArg);
+      }
+    }
+    if (pSkillTxt->cltmissile[2] < 0) {
+      return 1;
+    }
+    if ((int)(eMissilesId)pSkillTxt->cltmissile[2] >= D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize) {
+      return 1;
+    }
+
+    sSkillArg.nMissileTxtNo = (eMissilesId)pSkillTxt->cltmissile[2];
+    D2UnitStrc* pUnit_00 = UNIT::Missile::CreateMissile(&sSkillArg);
+    if (pUnit_00) {
+      D2Common::Units::Missile::SetTargetX(pUnit_00, pUnit->nInitSeed);
+    }
+
+    return 1;
+}
+
+} // namespace D2Client::SKILLS

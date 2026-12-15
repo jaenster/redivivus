@@ -4,7 +4,31 @@
   "file": "Source/D2Client/UI/ListBox/ListBoxImplementation.cpp",
   "functions": [
     {
-      "name": "Destructor",
+      "name": "~UIWidget",
+      "address": "004be080",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004be080"
+        }
+      ],
+      "namespace": "UIWidget",
+      "calledFunctions": [
+        "Destructor"
+      ],
+      "usedTypes": [
+        "UIWidget"
+      ],
+      "dh": "0ebf4b6b",
+      "paramStorage": [
+        [
+          "pThis",
+          "ECX:4 (auto)"
+        ]
+      ]
+    },
+    {
+      "name": "~ListBoxImplementation",
       "address": "004be090",
       "lines": [
         {
@@ -12,7 +36,7 @@
           "address": "004be090"
         }
       ],
-      "namespace": "D2Client::UI::ListBox::ListBoxImplementation",
+      "namespace": "ListBoxImplementation",
       "calledFunctions": [
         "Destructor"
       ],
@@ -36,7 +60,7 @@
           "address": "004be0a0"
         }
       ],
-      "namespace": "D2Client::UI::ListBox::ListBoxImplementation",
+      "namespace": "ListBoxImplementation",
       "calledFunctions": [
         "GetItemCount"
       ],
@@ -60,7 +84,7 @@
           "address": "004be0b0"
         }
       ],
-      "namespace": "D2Client::UI::ListBox::ListBoxImplementation",
+      "namespace": "ListBoxImplementation",
       "calledFunctions": [
         "Clear"
       ],
@@ -85,7 +109,7 @@
           "address": "004be110"
         }
       ],
-      "namespace": "D2Client::UI::ListBox::ListBoxImplementation",
+      "namespace": "ListBoxImplementation",
       "calledFunctions": [
         "DrawScrollbar",
         "memset",
@@ -114,7 +138,7 @@
           "address": "004be340"
         }
       ],
-      "namespace": "D2Client::UI::ListBox::ListBoxImplementation",
+      "namespace": "ListBoxImplementation",
       "calledFunctions": [
         "GetVisibleItemCount"
       ],
@@ -140,7 +164,7 @@
           "address": "004be410"
         }
       ],
-      "namespace": "D2Client::UI::ListBox::ListBoxImplementation",
+      "namespace": "ListBoxImplementation",
       "calledFunctions": [
         "DrawTruncatedText",
         "strcpy",
@@ -186,7 +210,7 @@
           "address": "004be500"
         }
       ],
-      "namespace": "D2Client::UI::ListBox::ListBoxImplementation",
+      "namespace": "ListBoxImplementation",
       "calledFunctions": [
         "AddItem",
         "strncpy"
@@ -253,7 +277,7 @@
           "address": "004be720"
         }
       ],
-      "namespace": "D2Client::UI::ListBox::ListBoxImplementation",
+      "namespace": "ListBoxImplementation",
       "calledFunctions": [
         "IsMouseOnScrollUp"
       ],
@@ -283,7 +307,7 @@
           "address": "004be770"
         }
       ],
-      "namespace": "D2Client::UI::ListBox::ListBoxImplementation",
+      "namespace": "ListBoxImplementation",
       "calledFunctions": [
         "IsMouseOnScrollDown"
       ],
@@ -313,7 +337,7 @@
           "address": "004be7c0"
         }
       ],
-      "namespace": "D2Client::UI::ListBox::ListBoxImplementation",
+      "namespace": "ListBoxImplementation",
       "calledFunctions": [
         "IsMouseOnScrollTrack"
       ],
@@ -343,7 +367,7 @@
           "address": "004be810"
         }
       ],
-      "namespace": "D2Client::UI::ListBox::ListBoxImplementation",
+      "namespace": "ListBoxImplementation",
       "calledFunctions": [
         "IsMouseInBounds"
       ],
@@ -373,7 +397,7 @@
           "address": "004be860"
         }
       ],
-      "namespace": "D2Client::UI::ListBox::ListBoxImplementation",
+      "namespace": "ListBoxImplementation",
       "calledFunctions": [
         "OnMouseWheel",
         "SMsgBreakHandlerChain"
@@ -403,7 +427,7 @@
           "address": "004be8d0"
         }
       ],
-      "namespace": "D2Client::UI::ListBox::ListBoxImplementation",
+      "namespace": "ListBoxImplementation",
       "calledFunctions": [
         "EnsureSelectionVisible"
       ],
@@ -427,7 +451,7 @@
           "address": "004be910"
         }
       ],
-      "namespace": "D2Client::UI::ListBox::ListBoxImplementation",
+      "namespace": "ListBoxImplementation",
       "calledFunctions": [
         "OnUpArrow",
         "SoundPlaySound"
@@ -457,7 +481,7 @@
           "address": "004be990"
         }
       ],
-      "namespace": "D2Client::UI::ListBox::ListBoxImplementation",
+      "namespace": "ListBoxImplementation",
       "calledFunctions": [
         "OnDownArrow",
         "SoundPlaySound"
@@ -487,7 +511,7 @@
           "address": "004bea30"
         }
       ],
-      "namespace": "D2Client::UI::ListBox::ListBoxImplementation",
+      "namespace": "ListBoxImplementation",
       "calledFunctions": [
         "OnLeftArrow"
       ],
@@ -516,7 +540,7 @@
           "address": "004bea40"
         }
       ],
-      "namespace": "D2Client::UI::ListBox::ListBoxImplementation",
+      "namespace": "ListBoxImplementation",
       "calledFunctions": [
         "OnRightArrow"
       ],
@@ -545,7 +569,7 @@
           "address": "004bea50"
         }
       ],
-      "namespace": "D2Client::UI::ListBox::ListBoxImplementation",
+      "namespace": "ListBoxImplementation",
       "calledFunctions": [
         "HitTestItem"
       ],
@@ -576,7 +600,7 @@
           "address": "004beb70"
         }
       ],
-      "namespace": "D2Client::UI::ListBox::ListBoxImplementation",
+      "namespace": "ListBoxImplementation",
       "calledFunctions": [
         "OnMouseMove",
         "HitTestItem"
@@ -607,7 +631,7 @@
           "address": "004bebc0"
         }
       ],
-      "namespace": "D2Client::UI::ListBox::ListBoxImplementation",
+      "namespace": "ListBoxImplementation",
       "calledFunctions": [
         "OnChar",
         "SMsgBreakHandlerChain"
@@ -637,7 +661,7 @@
           "address": "004bec30"
         }
       ],
-      "namespace": "D2Client::UI::ListBox::ListBoxImplementation",
+      "namespace": "ListBoxImplementation",
       "calledFunctions": [
         "GetValue"
       ],
@@ -661,7 +685,7 @@
           "address": "004bec40"
         }
       ],
-      "namespace": "D2Client::UI::ListBox::ListBoxImplementation",
+      "namespace": "ListBoxImplementation",
       "calledFunctions": [
         "GetItemUserData",
         "GetInstructionPointer",
@@ -694,7 +718,7 @@
           "address": "004bee90"
         }
       ],
-      "namespace": "D2Client::UI::ListBox::ListBoxImplementation",
+      "namespace": "ListBoxImplementation",
       "calledFunctions": [
         "Draw",
         "DrawDirectRectFrame",
@@ -734,7 +758,7 @@
           "address": "004bf2f0"
         }
       ],
-      "namespace": "D2Client::UI::ListBox::ListBoxImplementation",
+      "namespace": "ListBoxImplementation",
       "calledFunctions": [
         "HandleScrollTrackClick",
         "SoundPlaySound",
@@ -767,7 +791,7 @@
           "address": "004bf430"
         }
       ],
-      "namespace": "D2Client::UI::ListBox::ListBoxImplementation",
+      "namespace": "ListBoxImplementation",
       "calledFunctions": [
         "OnMouseDown",
         "IsMouseOnScrollDown",
@@ -802,7 +826,7 @@
           "address": "004bf530"
         }
       ],
-      "namespace": "D2Client::UI::ListBox::ListBoxImplementation",
+      "namespace": "ListBoxImplementation",
       "calledFunctions": [
         "OnMouseUp",
         "IsMouseOnScrollUp",
@@ -828,7 +852,7 @@
       ]
     },
     {
-      "name": "ListBoxImplementationClass",
+      "name": "ListBoxImplementation",
       "address": "004bf650",
       "lines": [
         {
@@ -836,7 +860,7 @@
           "address": "004bf650"
         }
       ],
-      "namespace": "ListBoxImplementationClass",
+      "namespace": "ListBoxImplementation",
       "calledFunctions": [
         "Constructor",
         "CONTAINER_InitializeBuffer",
@@ -893,7 +917,7 @@
       ]
     },
     {
-      "name": "ScalarDeletingDestructor",
+      "name": "`scalar deleting dtor`",
       "address": "004bf8c0",
       "lines": [
         {
@@ -901,7 +925,7 @@
           "address": "004bf8c0"
         }
       ],
-      "namespace": "D2Client::UI::ListBox::ListBoxImplementation",
+      "namespace": "ListBoxImplementation",
       "calledFunctions": [
         "ScalarDeletingDestructor",
         "SMemFree"
@@ -1097,7 +1121,7 @@
       ]
     },
     {
-      "name": "_unwindfunclet$??0ListBoxImplementationClass@@QAE@HHHHHHHP6AXXZ_N@Z$0",
+      "name": "_unwindfunclet$??0ListBoxImplementation@@QAE@HHHHHHHP6AXXZ_N@Z$0",
       "address": "006ca230",
       "lines": [
         {
@@ -1108,7 +1132,7 @@
       "namespace": ""
     },
     {
-      "name": "_ehhandler$??0ListBoxImplementationClass@@QAE@HHHHHHHP6AXXZ_N@Z",
+      "name": "_ehhandler$??0ListBoxImplementation@@QAE@HHHHHHHP6AXXZ_N@Z",
       "address": "006ca238",
       "lines": [
         {

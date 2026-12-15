@@ -88,22 +88,19 @@ BOOL __fastcall InternalDeleteEntry(DWORD byFlags, char * pszSubKey, LPCSTR szVa
       }
 
       if (!nMachineError) {
-        return TRUE;
+        bSuccess = TRUE;
       }
     }
 
-    if (bSuccess) {
-      return bSuccess;
+    if (!bSuccess) {
+      if (nUserError) {
+        SetLastError(nUserError);
+      } else {
+        SetLastError(nMachineError);
+      }
     }
 
-    if (nUserError) {
-      SetLastError(nUserError);
-    } else {
-      SetLastError(nMachineError);
-    }
-
-    // codegen-chosen: the result reread from its stack slot
-    return *(volatile BOOL*)&bSuccess;
+    return bSuccess;
 }
 
 // @wasnamed SSTR_RegistryReadValue

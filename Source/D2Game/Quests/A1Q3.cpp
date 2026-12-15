@@ -719,6 +719,5 @@ void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     SetPlayerCountToZero(&pQuestSpecificData->sQuestGUID);
 }
 
-static void * keep_005919c0 = (0 ? (SetMalusInHandState(*(D2QuestDataStrc * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Game::Quests::QUESTS::A1Q3

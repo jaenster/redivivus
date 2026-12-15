@@ -2849,7 +2849,6 @@
         "D2MercForHire",
         "D2UnitStrc",
         "ListBoxWrapper",
-        "ListBoxWrapperVtable",
         "WCHAR",
         "eD2UnitStat",
         "fpDialogFunc",

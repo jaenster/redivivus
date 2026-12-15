@@ -400,10 +400,12 @@ static void __stdcall sD2GSSend(uint8_t * pBytes, int32_t nSize) {
     }
 }
 
+#ifdef REDIVIVUS_DEV
 // Extern entry for hand-written callers: sD2GSSend itself keeps its unit's linkage.
 void __stdcall NET_D2GS_CLIENT_Send_Extern(uint8_t * pBytes, int32_t nSize) {
     ::D2Client::GAME::Msg::sD2GSSend(pBytes, nSize);
 }
+#endif
 
 // 1.14d mac: 0007359e
 void __fastcall D2GSSendCmd(uint8_t nOpcode) {
@@ -545,11 +547,6 @@ void __fastcall SendWardenResponse(void * pData, uint32_t nLen) {
     }
 
     Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x452);
-    exit(-1);
-}
-
-void __stdcall SendWardenResponseHaltTail(int nLine) {
-    Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), nLine);
     exit(-1);
 }
 

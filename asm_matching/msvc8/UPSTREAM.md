@@ -222,7 +222,7 @@ use.
 function whose original takes `this` in ECX is a member function
 (`__thiscall`), whatever the tree declares; VC8 refuses `__thiscall` on a free
 function, so the generator has to emit it as a member
-(`Fog::_3rdparty::crashy::Constructor`, 00401070, and the rest of that class).
+(`crashy::Constructor`, 00401070, and the rest of that class).
 1b24c75 took the convention off functions whose original shows it, and
 every caller then cleans up after them or pushes what the original passes in
 registers: CheckItemFlag (006280a0), GetSkillId (0064a280),

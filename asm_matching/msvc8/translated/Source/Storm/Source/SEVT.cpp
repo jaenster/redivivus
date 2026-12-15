@@ -13,6 +13,16 @@ static_assert(sizeof(void*) != 4 || sizeof(StormBreakCmdStrc) == 0xc, "SMemAlloc
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
+// The handler nodes and event records come from SMemAlloc and go back through the global
+// operator delete, Game.exe's 004053f0 (STORM.H's), which SEVT calls out of line. Under VC8
+// `SEVT_DELETE(p)` is that plain call; elsewhere the C runtime's operator delete must not free
+// Storm's blocks, so it is SMem::OperatorDeleteShim.
+#if defined(_MSC_VER) && _MSC_VER < 1800
+#define SEVT_DELETE ::operator delete
+#else
+#define SEVT_DELETE SMem::OperatorDeleteShim
+#endif
+
 
 #ifndef RECON_FPTD_pfnSEvtHandler
 #define RECON_FPTD_pfnSEvtHandler
@@ -162,10 +172,11 @@ void __fastcall LinkedListUnlinkSelf4(StormLinkStrc * pNode) {
 }
 
 // Calculates the next power of 2 greater than or equal to a given value passed in ECX. Used for sizing hash tables and event handler arrays. Returns the smallest power of 2 that can contain the input value times 2 plus 2.
-uint32_t __fastcall NextPowerOf2(uint32_t nValue) {
+// SEvtRegisterHandler expands it; 00426160 is the out-of-line copy, unreferenced in 1.14d.
+inline uint32_t __fastcall NextPowerOf2(uint32_t nValue) {
     uint32_t nPowerOf2 = 1;
-    while (nPowerOf2 <= nValue * 2 + 2) {
-      nPowerOf2 *= 2;
+    while (nPowerOf2 <= (nValue + 1) << 1) {
+      nPowerOf2 <<= 1;
     }
 
     return nPowerOf2;
@@ -294,16 +305,6 @@ BOOL __stdcall SEvtPushState(uint32_t nEventId, uintptr_t nSubId) {
     return bSuccess;
 }
 
-// The smallest power of two above twice the current count plus one.
-static inline uint32_t SEVT_ComputeNewTableSize(uint32_t nCurrent) {
-    uint32_t nNewSize = 1;
-    while (nNewSize <= (nCurrent + 1) << 1) {
-      nNewSize <<= 1;
-    }
-
-    return nNewSize;
-}
-
 // Registers an event handler: allocates a handler node keyed by dwKey and links it into the handler table for (dwEventId, dwSubId); pfnHandler must be non-NULL and dwReserved zero. SEvtDispatch matches its key argument against the stored key.
 // Storm export SEvtRegisterHandler (export name list and Mac PPC 1.10b traceback).
 int __stdcall SEvtRegisterHandler(uint32_t dwEventId, uintptr_t dwSubId, uint32_t dwKey, int dwReserved, pfnSEvtHandler pfnHandler) {
@@ -319,7 +320,7 @@ int __stdcall SEvtRegisterHandler(uint32_t dwEventId, uintptr_t dwSubId, uint32_
     if (!pEvent) {
       // Grow the type hash table when it is half full.
       if (gnSevtRegisteredEventCount >= gaEventRegistryHead >> 1) {
-        uint32_t nNewSize = SEVT_ComputeNewTableSize(gnSevtRegisteredEventCount);
+        uint32_t nNewSize = NextPowerOf2(gnSevtRegisteredEventCount);
         D2SevtTypeEntryStrc** pNewBuckets = (D2SevtTypeEntryStrc**)SMem::SMemAlloc(nNewSize * sizeof(D2SevtTypeEntryStrc*), ".\\SOURCE\\SEVT.CPP", 0x143, 8);
         if (gpEventHashBuckets && gaEventRegistryHead) {
           for (uint32_t nBucket = 0; nBucket < gaEventRegistryHead; ++nBucket) {
@@ -428,7 +429,7 @@ BOOL __stdcall SEvtUnregisterHandler(uint32_t nEventId, uintptr_t nSubId, uint32
         if ((*ppNext)->dwKey == dwKey && (!pfnHandler || (*ppNext)->pfnHandler == pfnHandler)) {
           D2SevtHandlerNodeStrc* pCur = *ppNext;
           *ppNext = pCur->pNext;
-          SMem::OperatorDeleteShim(pCur);
+          SEVT_DELETE(pCur);
           gnSevtSnapshotActive = 1;
           bSuccess = TRUE;
           --pTypeEntry->pHandlerTable->nHandlerCount;
@@ -475,7 +476,7 @@ BOOL __stdcall SEvtUnregisterType(uint32_t nEventId, uintptr_t nSubId) {
         if (*ppNext == pTypeEntry) {
           D2SevtTypeEntryStrc* pCur = *ppNext;
           *ppNext = pCur->pNext;
-          SMem::OperatorDeleteShim(pCur);
+          SEVT_DELETE(pCur);
           --gnSevtRegisteredEventCount;
         } else {
           ppNext = &(*ppNext)->pNext;
@@ -736,31 +737,6 @@ void __fastcall LinkedListUnlinkSelf8(StormLinkStrc * pNode) {
     pNode->pNext = 0;
 }
 
-}}} // namespace Storm::Source::SEVT
-
-template<> __declspec(noinline) inline void TSList<BREAKCMD, TSGetLink<BREAKCMD>>::UnlinkAll() {
-    TSLink<BREAKCMD>** pLinkSlot;
-    TSLink<BREAKCMD>* pNode;
-    while (true) {
-      TSLink<BREAKCMD>* nPrevLink;
-      pNode = (intptr_t)(TSLink<BREAKCMD>*)this->m_terminator.m_next > 0 ? (TSLink<BREAKCMD>*)this->m_terminator.m_next : 0;
-      if (!pNode) {
-        break;
-      }
-
-      nPrevLink = pNode->m_prevlink;
-      if (nPrevLink) {
-        pLinkSlot = (TSLink<BREAKCMD>**)D2_StormNextLink(pNode, -1);
-        *pLinkSlot = nPrevLink;
-        pNode->m_prevlink->m_next = pNode->m_next;
-        pNode->m_prevlink = 0;
-        pNode->m_next = 0;
-      }
-    }
-}
-
-namespace Storm { namespace Source { namespace SEVT {
-
 void __fastcall LinkedListInsertHead(StormLinkedListStrc * pList) {
     StormLinkStrc** pLinkSlot;
     ((TSList<BREAKCMD, TSGetLink<BREAKCMD>>*)pList)->UnlinkAll();
@@ -898,19 +874,19 @@ static inline void* STORMLIST_Head(const StormLinkedListStrc* pList) {
 }
 
 // The item after a link, or 0 at the end of the list.
-static D2_FORCEINLINE char* SEVT_LinkNext(const StormLinkStrc* pLink) {
+static inline char* SEVT_LinkNext(const StormLinkStrc* pLink) {
     return pLink->pNext <= 0 ? nullptr : (char*)pLink->pNext;
 }
 
 // The first break command, or 0.
 // codegen-chosen: the head read through a local of its own, so it stays a value and is not folded into the loop test
-static D2_FORCEINLINE char* SEVT_BreakCmdHead() {
+static inline char* SEVT_BreakCmdHead() {
     char* pHead = SEVT_LinkNext(&gpSevtBreakCmdListHead.head);
     return pHead;
 }
 
 // Takes a break command out of the list and frees it, returning the node after it.
-static D2_FORCEINLINE BREAKCMD* SEVT_DeleteBreakCmdInline(BREAKCMD* pBreakCmd) {
+static inline BREAKCMD* SEVT_DeleteBreakCmdInline(BREAKCMD* pBreakCmd) {
     StormLinkStrc* pLink = pBreakCmd ? &pBreakCmd->m_link : &gpSevtBreakCmdListHead.head;
     BREAKCMD* pNext = pLink->pNext > 0 ? (BREAKCMD*)pLink->pNext : nullptr;
     StormLinkStrc* pPrev = pBreakCmd->m_link.pPrevLink;
@@ -1006,14 +982,12 @@ BOOL __stdcall SEvtDispatch(uint32_t dwEventId, uintptr_t dwSubId, uint32_t dwKe
 
     /* LONG * lpAddend for InterlockedDecrement */ InterlockedDecrement(&nDispatchesInProgress);
     if (SEVT_LinkNext(&gpSevtBreakCmdListHead.head)) {
-      BREAKCMD* nNode;
       /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gSevtCritSect);
-      BREAKCMD* iterate_delete;
-      for (nNode = (BREAKCMD*)STORMLIST_Head(&gpSevtBreakCmdListHead), iterate_delete = nullptr;
-           (intptr_t)nNode > 0;
-           iterate_delete ? (nNode = vc8_thiscall(LinkedListUnlinkFreeAndGetCount)(&gpSevtBreakCmdListHead, &nNode->m_link), iterate_delete = nullptr, nNode) : nNode = (BREAKCMD*)vc8_thiscall(LinkedListGetValueAtIndex)(&gpSevtBreakCmdListHead, &nNode->m_link)) {
+      STORM_ITERATE_LIST(BREAKCMD, nNode, (BREAKCMD*)STORMLIST_Head(&gpSevtBreakCmdListHead),
+                         (BREAKCMD*)vc8_thiscall(LinkedListGetValueAtIndex)(&gpSevtBreakCmdListHead, &nNode->m_link),
+                         vc8_thiscall(LinkedListUnlinkFreeAndGetCount)(&gpSevtBreakCmdListHead, &nNode->m_link)) {
         if (nNode->pData == pData) {
-          iterate_delete = nNode;
+          STORM_DELETE_CURRENT(nNode);
         }
       }
 

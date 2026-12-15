@@ -20,7 +20,7 @@ static_assert(sizeof(void*) != 4 || sizeof(SErrAppFatalContextStrc) == 0xc, "SMe
 
 #ifndef RECON_FPTD_pfnBlizzardError
 #define RECON_FPTD_pfnBlizzardError
-typedef void (__fastcall *pfnBlizzardError)(char * szMessage, char * szTitle, char * * ppszButtonText, uint32_t dwFlags, uint32_t dwErrorCode, bool bIsFatal);
+typedef void (__fastcall *pfnBlizzardError)(const char * szMessage, const char * szTitle, const char * * const ppszButtonText, uint32_t dwFlags, uint32_t dwErrorCode, bool bIsFatal);
 #endif
 #ifndef RECON_FPTD_pfnSErrDisplayCallback
 #define RECON_FPTD_pfnSErrDisplayCallback
@@ -37,8 +37,6 @@ static uint32_t gbFormatErrorModulesInitialized = 0; D2_STATIC_GUARD(gbFormatErr
 BOOL gbSSystemShutdownInProgress = 0; D2_GLOBAL_GUARD(gbSSystemShutdownInProgress, "gbSSystemShutdownInProgress");
 DWORD dwLastErrorCode = 0; D2_GLOBAL_GUARD(dwLastErrorCode, "dwLastErrorCode");
 static pfnBlizzardError pfnBlizzardErrorCallback = (pfnBlizzardError)0; D2_STATIC_GUARD(pfnBlizzardErrorCallback, "pfnBlizzardErrorCallback");
-
-namespace Storm::Source::SErr {
 
 // Stores the caller's function pointer into pfnBlizzardErrorCallback, which SErrDisplayError 0041caf0 invokes via CALL dword ptr [0x007790f8].
 // @name-authority CONFIRMED FROM THIS BINARY, not from the oracle. Game.exe has its own (24-entry) export table and this is ordinal 17 at RVA 0x1c0e0, mangled ?SErrSetBlizzardErrorFunction@@YIXP6IXPBD0QAPBDII_N@Z@Z (the literal lives at 007048b4). That decodes to __fastcall void (*)(void (__fastcall*)(const char*, const char*, const char* const*, unsigned, unsigned, bool)) - one function-pointer argument, matching the body exactly. This name is as authoritative as a name can get.
@@ -59,6 +57,8 @@ namespace Storm::Source::SErr {
 void __fastcall SErrSetBlizzardErrorFunction(pfnBlizzardError pfnFunc) {
     /* 0x1c0e0  17  ?SErrSetBlizzardErrorFunction@@YIXP6IXPBD0QAPBDII_N@Z@Z */ pfnBlizzardErrorCallback = pfnFunc;
 }
+
+namespace Storm::Source::SErr {
 
 // Walks gpErrorModuleList to its tail and appends a 12-byte node {wModuleId, GetModuleHandleA(NULL), NULL}. Self-registration of the running module as a message source.
 // @was SSYSTEM_RegisterErrorModule (pass 6, 2026.08.28) - operation verified from the body, only the module prefix was wrong.
@@ -408,33 +408,6 @@ void __fastcall LinkedListUnlinkSelf2(StormLinkStrc * pNode) {
     pNode->pPrevLink = 0;
     pNode->pNext = 0;
 }
-
-} // namespace Storm::Source::SErr
-
-// TSList<HANDLER>::UnlinkAll on SErr's handler list: unlinks every node without freeing it.
-// Named per redivivus issue #35; T from the list's delete tag .?AUHANDLER@@ (00708434).
-template<> __attribute__((noinline)) inline void TSList<HANDLER, TSGetLink<HANDLER>>::UnlinkAll() {
-    TSLink<::HANDLER>** pPrevLink;
-    TSLink<::HANDLER>* nPrevLink;
-    while (true) {
-      TSLink<::HANDLER>* pNode;
-      pNode = (intptr_t)(TSLink<::HANDLER>*)this->m_terminator.m_next > 0 ? (TSLink<::HANDLER>*)this->m_terminator.m_next : 0;
-      if (!pNode) {
-        break;
-      }
-
-      nPrevLink = pNode->m_prevlink;
-      if (nPrevLink) {
-        pPrevLink = (TSLink<::HANDLER>**)D2_StormNextLink(pNode, -1);
-        *pPrevLink = nPrevLink;
-        pNode->m_prevlink->m_next = pNode->m_next;
-        pNode->m_prevlink = 0;
-        pNode->m_next = 0;
-      }
-    }
-}
-
-namespace Storm::Source::SErr {
 
 // TSList<HANDLER>::~TSList: UnlinkAll, then unlinks the list's terminator link.
 // Named per redivivus issue #35; T from the UnlinkAll it calls (SErr's .?AUHANDLER@@ list).
@@ -829,12 +802,11 @@ static inline void* STORMLIST_Head(const StormLinkedListStrc* pList) {
 // @oracle-basis Callee set {EnterCriticalSection, <free>, LeaveCriticalSection} with arity 1, operating on the same list SErrRegisterHandler 0041c900 builds. The oracle calls SMemFree directly; MSVC factored the unlink+free into SSystemListRemoveAndFree 0041ca10, which calls SMemFree - the same operation one level down. SSystemListRemoveAndFree has this function as its only caller.
 void __stdcall SErrUnregisterHandler(pfnSErrDisplayCallback nCallbackId) {
     InternalEnterCriticalSection();
-    // ITERATELIST: the macro's second loop variable iterate_delete marks the node to delete before the step.
-    for (::HANDLER *piEntry = (::HANDLER*)STORMLIST_Head(&gnStormErrorCallbackCount), *iterate_delete = nullptr;
-         (intptr_t)piEntry > 0;
-         iterate_delete ? (piEntry = SSystemListRemoveAndFree(&gnStormErrorCallbackCount, &piEntry->m_link), iterate_delete = nullptr, piEntry) : piEntry = (::HANDLER*)piEntry->m_link.pNext) {
+    STORM_ITERATE_LIST(::HANDLER, piEntry, (::HANDLER*)STORMLIST_Head(&gnStormErrorCallbackCount),
+                       (::HANDLER*)piEntry->m_link.pNext,
+                       SSystemListRemoveAndFree(&gnStormErrorCallbackCount, &piEntry->m_link)) {
       if (piEntry->pfnHandler == nCallbackId) {
-        iterate_delete = piEntry;
+        STORM_DELETE_CURRENT(piEntry);
       }
     }
 

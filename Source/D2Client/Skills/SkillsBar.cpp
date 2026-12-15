@@ -252,8 +252,8 @@ static BOOL __stdcall sCheckTeleportDestination(D2UnitStrc * pUnit, int32_t nSki
       return 0;
     }
 
-    const int32_t nUnitX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
-    const int32_t nUnitY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
+    const int32_t nUnitX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+    const int32_t nUnitY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
     const int32_t nRange = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->aurarangecalc, eSkill, nSkillLevel);
     int32_t nDistance = D2Common::Collision::GetDistanceToXY(pUnit, *pnDestX, *pnDestY);
     if (nDistance <= 1) {
@@ -348,7 +348,7 @@ BOOL __fastcall CltStFuncInitLeapTeleportDest(D2UnitStrc * pUnit, eD2Skills eSki
       }
     }
 
-    BOOL bIsMonster = D2Common::Units::GetTypeInline(pUnit) == UNIT_MONSTER;
+    BOOL bIsMonster = D2Common::Units::GetType(pUnit) == UNIT_MONSTER;
     int32_t nDestX;
     int32_t nDestY;
     if (bIsMonster) {
@@ -396,7 +396,7 @@ BOOL __fastcall CltStFuncInitLeapTeleportDest(D2UnitStrc * pUnit, eD2Skills eSki
     if (bIsMonster) {
       D2UnitStrc* pTarget = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
       if (pTarget) {
-        D2Common::Skills::SetParam3(pSkill, D2Common::Units::GetTypeInline(pTarget));
+        D2Common::Skills::SetParam3(pSkill, D2Common::Units::GetType(pTarget));
         D2Common::Skills::SetParam4(pSkill, D2Common::Units::GetGUIDInline(pTarget));
       }
     }
@@ -524,8 +524,8 @@ static void __stdcall sUpdateSkillMissilePosition(D2SkillStrc * pSkill, int32_t 
     D2Common::PATH::DynamicPath::OverwriteDistanceAndMaxDistance(pDynamicPath, 5);
     D2Common::PATH::DynamicPath::SetStepNum(pDynamicPath, 1);
     D2Common::PATH::DynamicPath::SetTarget(pDynamicPath, nullptr);
-    nDestX = 3 * nDestX - 2 * D2Common::Units::GetXPosFromDynamicPathUnitInline(pTargetUnit);
-    nDestY = 3 * nDestY - 2 * D2Common::Units::GetYPosFromDynamicPathUnitInline(pTargetUnit);
+    nDestX = 3 * nDestX - 2 * D2Common::Units::GetXPosFromDynamicPathUnit(pTargetUnit);
+    nDestY = 3 * nDestY - 2 * D2Common::Units::GetYPosFromDynamicPathUnit(pTargetUnit);
     D2RoomStrc* pRoom = D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pUnit), nDestX, nDestY);
     if (!pRoom || !D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom)) {
       D2Common::PATH::DynamicPath::SetSP1(pDynamicPath, nDestX, nDestY);
@@ -576,7 +576,7 @@ static BOOL __stdcall sPlaySkillSound(D2SkillStrc * pSkill, int32_t bAddDust, D2
     int32_t nDestX = D2Common::Skills::GetParam1(pSkill);
     int32_t nDestY = D2Common::Skills::GetParam2(pSkill);
     int32_t nPosZ = Engine::Particle::GetPosZShifted(pUnit);
-    BOOL bMonster = D2Common::Units::GetTypeInline(pUnit) == UNIT_MONSTER;
+    BOOL bMonster = D2Common::Units::GetType(pUnit) == UNIT_MONSTER;
     int32_t nBaseId;
     if (bMonster) {
       nBaseId = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetUnitBaseIdInline(pUnit);
@@ -584,7 +584,7 @@ static BOOL __stdcall sPlaySkillSound(D2SkillStrc * pSkill, int32_t bAddDust, D2
       nBaseId = -1;
     }
 
-    if (nPosZ && (D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit) != nDestX || D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit) != nDestY)) {
+    if (nPosZ && (D2Common::Units::GetXPosFromDynamicPathUnit(pUnit) != nDestX || D2Common::Units::GetYPosFromDynamicPathUnit(pUnit) != nDestY)) {
       if (bMonster) {
         int32_t nFrame = 0;
         if (nBaseId == MonsterUnitSandLeaper) {
@@ -637,8 +637,8 @@ void __fastcall HandleTeleportLanding(D2UnitStrc * pUnit) {
     }
 
     D2SkillStrc* pSkill = D2Common::Units::GetCurrentSkill(pUnit);
-    int32_t nDestX = pSkill ? D2Common::Skills::GetParam1(pSkill) : D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
-    int32_t nDestY = pSkill ? D2Common::Skills::GetParam2(pSkill) : D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
+    int32_t nDestX = pSkill ? D2Common::Skills::GetParam1(pSkill) : D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+    int32_t nDestY = pSkill ? D2Common::Skills::GetParam2(pSkill) : D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
     D2Common::Collision::RemoveCollisionType(D2Common::Units::UnitGetRoom(pUnit), nDestX, nDestY, D2Common::PATH::DynamicPath::GetUnitCollisionPattern(pUnit), nLandingCollision);
     UNIT::CUnit::TeleportUnitToPosition(pUnit, nDestX, nDestY, 0);
     sPathResetCollisionOnLanding(pUnit, nDestX, nDestY);
@@ -658,7 +658,7 @@ BOOL __fastcall CltDoFuncBarLeapArcParticle(D2UnitStrc * pUnit, eD2Skills eSkill
     }
 
     if (nSkillFlags & 2) {
-      sPathResetCollisionOnLanding(pUnit, D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit), D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit));
+      sPathResetCollisionOnLanding(pUnit, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit));
       D2Common::Skills::SetFlags(pSkill, 0);
       return 1;
     }
@@ -669,14 +669,14 @@ BOOL __fastcall CltDoFuncBarLeapArcParticle(D2UnitStrc * pUnit, eD2Skills eSkill
       return 1;
     }
 
-    if (D2Common::Units::GetTypeInline(pUnit) != UNIT_MONSTER) {
+    if (D2Common::Units::GetType(pUnit) != UNIT_MONSTER) {
       D2Common::Skills::SetFlags(pSkill, 0x1000);
     }
 
     return 1;
 }
 
-using ::D2Common::Units::GetTypeInline;
+using ::D2Common::Units::GetType;
 
 using ::D2Common::Units::GetGUIDInline;
 
@@ -735,7 +735,7 @@ BOOL __fastcall CltStFuncFindTeleportPositionForTarget(D2UnitStrc * pUnit, eD2Sk
         D2Common::Skills::SetParam1(pSkill, nTeleportX);
         D2Common::Skills::SetParam2(pSkill, nTeleportY);
         if (pPlayerUnit_lcl) {
-          D2Common::Skills::SetParam3(pSkill, GetTypeInline(pPlayerUnit_lcl));
+          D2Common::Skills::SetParam3(pSkill, GetType(pPlayerUnit_lcl));
           D2Common::Skills::SetParam4(pSkill, GetGUIDInline(pPlayerUnit_lcl));
         } else {
           D2Common::Skills::SetParam3(pSkill, 6);
@@ -799,8 +799,8 @@ BOOL __fastcall CltDoFuncBarLeapAttackArcParticle(D2UnitStrc * pUnit, eD2Skills 
     }
     if (nSkillFlags & 2) {
       finish_landing:
-      nDestY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
-      sPathResetCollisionOnLanding(pUnit, D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit), nDestY);
+      nDestY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+      sPathResetCollisionOnLanding(pUnit, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), nDestY);
       D2Common::Skills::SetFlags(pSkill, 0);
       return 1;
     }
@@ -840,7 +840,7 @@ void __fastcall DrawUnitAtRotatedAngle(D2UnitStrc * pUnit, uint32_t nGamma, int3
       nScreenY = D2Common::Units::GetScreenY(pUnit);
     }
 
-    Engine::Gfx::DrawWorldUnit1(pUnit, nGamma, nScreenX, (DRAWMODE)nScreenY, GetTypeInline(pUnit) == UNIT_PLAYER, 0);
+    Engine::Gfx::DrawWorldUnit1(pUnit, nGamma, nScreenX, (DRAWMODE)nScreenY, GetType(pUnit) == UNIT_PLAYER, 0);
     D2Common::PATH::DynamicPath::SetDirectionAndNewDirection(pDynamicPath, nDirection);
 }
 
@@ -849,7 +849,7 @@ void __fastcall DrawUnitAtRotatedAngle(D2UnitStrc * pUnit, uint32_t nGamma, int3
 // @sourcefile .\SKILLS\SkillsBar.cpp
 // 1.14d mac: 00089505
 BOOL __fastcall CltStFuncCalcWhirlwindDestViaPathfind(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    eD2UnitType eUnitType = D2Common::Units::GetTypeInline(pUnit);
+    eD2UnitType eUnitType = D2Common::Units::GetType(pUnit);
     if (eUnitType != UNIT_PLAYER && eUnitType != UNIT_MONSTER) {
       return 0;
     }
@@ -881,7 +881,7 @@ BOOL __fastcall CltStFuncCalcWhirlwindDestViaPathfind(D2UnitStrc * pUnit, eD2Ski
       return Skills::StartNormalAttackOnTarget(pUnit, pTarget);
     }
 
-    BOOL bIsPlayer = D2Common::Units::GetTypeInline(pUnit) == UNIT_PLAYER;
+    BOOL bIsPlayer = D2Common::Units::GetType(pUnit) == UNIT_PLAYER;
     int32_t nRestoreMask = bIsPlayer ? 0x1c09 : 0x3c01;
     int32_t nCollisionFlag = bIsPlayer ? 0x80 : 0x100;
     D2Common::PATH::DynamicPath::SetMoveTestCollisionMask(pPath, 0xc01);
@@ -928,7 +928,7 @@ BOOL __fastcall CltDoFuncBarWhirlwindEndCollision(D2UnitStrc * pUnit, eD2Skills 
     D2SkillStrc* pSkill = D2Common::Skills::GetSkillByEnum(pUnit, eSkill);
     if (pSkill && pDynamicPath) {
       int32_t nParam1X;
-      bIsPlayer = GetTypeInline(pUnit) == UNIT_PLAYER;
+      bIsPlayer = GetType(pUnit) == UNIT_PLAYER;
       eCollisionFlag = bIsPlayer ? 0x80 : 0x100;
       nParam1X = D2Common::Skills::GetParam1(pSkill);
       nY = D2Common::Skills::GetParam2(pSkill);

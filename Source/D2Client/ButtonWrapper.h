@@ -15,62 +15,9 @@
 #include "Source/D2Headers/d2_platform.h"
 
 // Forward declarations
-struct ButtonImplementationVtable;
 struct D2UIMouseMsgStrc;
-struct UIWidget;
-struct ButtonWrapper;
-#ifndef RECON_FPTD_ButtonWrapper_Draw
-#define RECON_FPTD_ButtonWrapper_Draw
-typedef void (__thiscall *ButtonWrapper_Draw)(::ButtonWrapper * pThis);
-#endif
-#ifndef RECON_FPTD_ButtonWrapper_GetValue
-#define RECON_FPTD_ButtonWrapper_GetValue
-typedef int (__thiscall *ButtonWrapper_GetValue)(::ButtonWrapper * pThis);
-#endif
-#ifndef RECON_FPTD_ButtonWrapper_OnChar
-#define RECON_FPTD_ButtonWrapper_OnChar
-typedef int (__thiscall *ButtonWrapper_OnChar)(::ButtonWrapper * pThis, struct D2UIMouseMsgStrc * pMsg);
-#endif
-#ifndef RECON_FPTD_ButtonWrapper_OnDownArrow
-#define RECON_FPTD_ButtonWrapper_OnDownArrow
-typedef int (__thiscall *ButtonWrapper_OnDownArrow)(::ButtonWrapper * pThis, struct D2UIMouseMsgStrc * pMsg);
-#endif
-#ifndef RECON_FPTD_ButtonWrapper_OnLeftArrow
-#define RECON_FPTD_ButtonWrapper_OnLeftArrow
-typedef int (__thiscall *ButtonWrapper_OnLeftArrow)(::ButtonWrapper * pThis, struct D2UIMouseMsgStrc * pMsg);
-#endif
-#ifndef RECON_FPTD_ButtonWrapper_OnMouseDown
-#define RECON_FPTD_ButtonWrapper_OnMouseDown
-typedef int (__thiscall *ButtonWrapper_OnMouseDown)(::ButtonWrapper * pThis, struct D2UIMouseMsgStrc * pMsg);
-#endif
-#ifndef RECON_FPTD_ButtonWrapper_OnMouseMove
-#define RECON_FPTD_ButtonWrapper_OnMouseMove
-typedef int (__thiscall *ButtonWrapper_OnMouseMove)(::ButtonWrapper * pThis, struct D2UIMouseMsgStrc * pMsg);
-#endif
-#ifndef RECON_FPTD_ButtonWrapper_OnMouseUp
-#define RECON_FPTD_ButtonWrapper_OnMouseUp
-typedef int (__thiscall *ButtonWrapper_OnMouseUp)(::ButtonWrapper * pThis, struct D2UIMouseMsgStrc * pMsg);
-#endif
-#ifndef RECON_FPTD_ButtonWrapper_OnMouseWheel
-#define RECON_FPTD_ButtonWrapper_OnMouseWheel
-typedef int (__thiscall *ButtonWrapper_OnMouseWheel)(::ButtonWrapper * pThis, struct D2UIMouseMsgStrc * pMsg);
-#endif
-#ifndef RECON_FPTD_ButtonWrapper_OnRightArrow
-#define RECON_FPTD_ButtonWrapper_OnRightArrow
-typedef int (__thiscall *ButtonWrapper_OnRightArrow)(::ButtonWrapper * pThis, struct D2UIMouseMsgStrc * pMsg);
-#endif
-#ifndef RECON_FPTD_ButtonWrapper_OnUpArrow
-#define RECON_FPTD_ButtonWrapper_OnUpArrow
-typedef int (__thiscall *ButtonWrapper_OnUpArrow)(::ButtonWrapper * pThis, struct D2UIMouseMsgStrc * pMsg);
-#endif
-#ifndef RECON_FPTD_ButtonWrapper_ScalarDeletingDestructor
-#define RECON_FPTD_ButtonWrapper_ScalarDeletingDestructor
-typedef ::ButtonWrapper * (__thiscall *ButtonWrapper_ScalarDeletingDestructor)(::ButtonWrapper * pThis, uint32_t nFlags);
-#endif
-#ifndef RECON_FPTD_ButtonWrapper_SetAccelerator
-#define RECON_FPTD_ButtonWrapper_SetAccelerator
-typedef void (__thiscall *ButtonWrapper_SetAccelerator)(::ButtonWrapper * pThis, BOOL bEnable);
-#endif
+class UIWidget;
+class ButtonWrapper;
 #ifndef RECON_FPTD_fpButtonOnActivate
 #define RECON_FPTD_fpButtonOnActivate
 typedef int (*fpButtonOnActivate)();
@@ -80,54 +27,6 @@ typedef int (*fpButtonOnActivate)();
 typedef int (__fastcall *fpUIWidgetCharFilter)(::UIWidget * pWidget, struct D2UIMouseMsgStrc * pMsg);
 #endif
 
-struct ButtonWrapperVtable;
 
 // Data types
-#ifndef D2_DEFINED_ButtonImplementation
-#define D2_DEFINED_ButtonImplementation
-D2_PACKED_BEGIN struct __attribute__((packed)) ButtonImplementation {
-    /* 0x00 */ struct ButtonImplementationVtable * pVtable; // virtual function table
-    /* 0x04 */ int (__fastcall *pfnCharFilter)(::UIWidget *, struct D2UIMouseMsgStrc *);
-    /* 0x08 */ int nPosX;
-    /* 0x0C */ int nPosY;
-    /* 0x10 */ uint32_t nUnused10;
-    /* 0x14 */ uint32_t nUnused14;
-    /* 0x18 */ int nHeight;
-    /* 0x1C */ int nWidth;
-    /* 0x20 */ int bPressed;
-    /* 0x24 */ int bAcceptEnterKey;
-    /* 0x28 */ int (*pfnOnActivate)();
-    /* 0x2C */ int nActivationState;
-    /* 0x30 */ uint16_t nFrameBase;
-    /* 0x32 */ int nButtonKind;
-}; D2_PACKED_END
-
-#endif // D2_DEFINED_ButtonImplementation
-#ifndef D2_DEFINED_ButtonWrapper
-#define D2_DEFINED_ButtonWrapper
-struct ButtonWrapper {
-    /* 0x00 */ struct ButtonWrapperVtable * pVtable; // virtual function table
-    /* 0x04 */ uint32_t nUnused04;
-    /* 0x08 */ struct ButtonImplementation * pImplementation;
-};
-
-#endif // D2_DEFINED_ButtonWrapper
-#ifndef D2_DEFINED_ButtonWrapperVtable
-#define D2_DEFINED_ButtonWrapperVtable
-struct ButtonWrapperVtable {
-    /* 0x00 */ ::ButtonWrapper * (__thiscall *ScalarDeletingDestructor)(::ButtonWrapper *, uint32_t);
-    /* 0x04 */ void (__thiscall *Draw)(::ButtonWrapper *);
-    /* 0x08 */ int (__thiscall *OnMouseWheel)(::ButtonWrapper *, struct D2UIMouseMsgStrc *);
-    /* 0x0C */ int (__thiscall *OnMouseDown)(::ButtonWrapper *, struct D2UIMouseMsgStrc *);
-    /* 0x10 */ int (__thiscall *OnMouseUp)(::ButtonWrapper *, struct D2UIMouseMsgStrc *);
-    /* 0x14 */ int (__thiscall *OnMouseMove)(::ButtonWrapper *, struct D2UIMouseMsgStrc *);
-    /* 0x18 */ int (__thiscall *OnChar)(::ButtonWrapper *, struct D2UIMouseMsgStrc *);
-    /* 0x1C */ int (__thiscall *OnUpArrow)(::ButtonWrapper *, struct D2UIMouseMsgStrc *);
-    /* 0x20 */ int (__thiscall *OnDownArrow)(::ButtonWrapper *, struct D2UIMouseMsgStrc *);
-    /* 0x24 */ int (__thiscall *OnRightArrow)(::ButtonWrapper *, struct D2UIMouseMsgStrc *);
-    /* 0x28 */ int (__thiscall *OnLeftArrow)(::ButtonWrapper *, struct D2UIMouseMsgStrc *);
-    /* 0x2C */ int (__thiscall *GetValue)(::ButtonWrapper *);
-    /* 0x30 */ void (__thiscall *SetAccelerator)(::ButtonWrapper *, BOOL);
-};
-
-#endif // D2_DEFINED_ButtonWrapperVtable
+#include "Source/D2Client/UI/UIWidget.h"

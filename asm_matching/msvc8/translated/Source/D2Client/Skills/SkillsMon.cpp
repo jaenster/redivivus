@@ -868,46 +868,45 @@ BOOL __fastcall CltDoFuncMonRingMissileSpray(D2UnitStrc * pUnit, eD2Skills eSkil
     }
 
     int32_t nMissile = pSkillTxt->cltmissile[1];
-    D2MissilesTxt* pMissileTxt = nullptr;
     if (nMissile >= 0 && nMissile < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize) {
-      pMissileTxt = &D2Common::ITEMS::Items::sgptDataTable->pTxtMissiles[nMissile];
-    }
-    if (pMissileTxt) {
-      if (pUnit) {
-        pUnit->eUnitFlags |= UNITFLAG_SKSRVDOFUNC;
-      }
+      D2MissilesTxt* pMissileTxt = &D2Common::ITEMS::Items::sgptDataTable->pTxtMissiles[nMissile];
+      if (pMissileTxt) {
+        if (pUnit) {
+          pUnit->eUnitFlags |= UNITFLAG_SKSRVDOFUNC;
+        }
 
-      memset(&sSkillArg, 0, sizeof(sSkillArg));
-      sSkillArg.nFlags = 0x1f;
-      sSkillArg.pOwner = pUnit;
-      sSkillArg.pMissile = pUnit;
-      sSkillArg.nMissileTxtNo = nMissile;
-      sSkillArg.nX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-      sSkillArg.nY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
-      sSkillArg.nSkillLevel = nSkillLvl;
-      sSkillArg.nSubLoopMult = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->calc[0], eSkill, nSkillLvl);
-      sSkillArg.nVelocityOverride = pMissileTxt->Param1 << 6;
-      int32_t nStep = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->calc[1], eSkill, nSkillLvl);
-      if (nStep < 1) {
-        nStep = 1;
-      }
+        memset(&sSkillArg, 0, sizeof(sSkillArg));
+        sSkillArg.nFlags = 0x1f;
+        sSkillArg.pOwner = pUnit;
+        sSkillArg.pMissile = pUnit;
+        sSkillArg.nMissileTxtNo = nMissile;
+        sSkillArg.nX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+        sSkillArg.nY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+        sSkillArg.nSkillLevel = nSkillLvl;
+        sSkillArg.nSubLoopMult = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->calc[0], eSkill, nSkillLvl);
+        sSkillArg.nVelocityOverride = pMissileTxt->Param1 << 6;
+        int32_t nStep = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->calc[1], eSkill, nSkillLvl);
+        if (nStep < 1) {
+          nStep = 1;
+        }
 
-      for (int i = 0; i < (int)_countof(gaSkillRingMissileSpreadConstY); i += 2) {
-        sSkillArg.nUnitX = gaSkillRingMissileSpreadConstY[i];
-        sSkillArg.nUnitY = gaSkillRingMissileSpreadConstZ[i];
-        UNIT::Missile::CreateMissile(&sSkillArg);
-      }
-
-      sSkillArg.nVelocityOverride = pMissileTxt->Param2 << 6;
-      if (nStep > 1) {
-        for (int i = 0; i < 15; i += nStep) {
-          sSkillArg.nUnitX = gaSkillRingMissileSpreadConstY[i + 1];
-          sSkillArg.nUnitY = gaSkillRingMissileSpreadConstZ[i + 1];
+        for (int i = 0; i < (int)_countof(gaSkillRingMissileSpreadConstY); i += 2) {
+          sSkillArg.nUnitX = gaSkillRingMissileSpreadConstY[i];
+          sSkillArg.nUnitY = gaSkillRingMissileSpreadConstZ[i];
           UNIT::Missile::CreateMissile(&sSkillArg);
         }
-      }
 
-      return 1;
+        sSkillArg.nVelocityOverride = pMissileTxt->Param2 << 6;
+        if (nStep > 1) {
+          for (int i = 0; i < 15; i += nStep) {
+            sSkillArg.nUnitX = gaSkillRingMissileSpreadConstY[i + 1];
+            sSkillArg.nUnitY = gaSkillRingMissileSpreadConstZ[i + 1];
+            UNIT::Missile::CreateMissile(&sSkillArg);
+          }
+        }
+
+        return 1;
+      }
     }
 
     return 0;
@@ -1920,8 +1919,8 @@ D2UnitStrc * __fastcall CltCreateSpiderLay(D2UnitStrc * pUnit) {
     if (pPath && D2Common::PATH::Path::Get8FlagsFromDynamicPath(pPath)) {
       int32_t nSkillLevel = D2Common::Skills::GetSkillLevel(pUnit, D2Common::Skills::GetSkillByEnum(pUnit, SKILL_SpiderLay), 1);
       D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
-      int32_t nUnitX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
-      int32_t nUnitY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
+      int32_t nUnitX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+      int32_t nUnitY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
       uint8_t nDirOffset[8];
       nDirOffset[0] = 10;
       nDirOffset[1] = 8;

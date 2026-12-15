@@ -1,0 +1,530 @@
+"""Resolve COFF order and section layout in disposable VC8 links.
+
+Run after build.py --ordered-only. The actual LINK results of the probes
+supply symbol sizes, import permutations and the untagged BSS prefix.
+"""
+
+import json
+import os
+import re
+import struct
+from pathlib import Path
+
+import coff
+import compare
+import crashy
+import d2hell
+import debug_directory
+import exception_order
+import import_order
+import initialized as data
+import metadata
+import pkware
+import records
+import regions
+import supplement
+import unwind
+import zerofill
+from build import CACHE, KB971090, ORDERED, response, run
+from compare import OUTPUT, evidence
+
+PROBES = OUTPUT / "probes"
+HEAD_END = 0x4053F0
+FUNCTION = re.compile(r"^ 0001:\w+ +(\S+) +(\w+) f +(?:i )?([^\r\n]+)", re.M)
+
+
+class Link:
+    """Start each experiment from another link's response file, never its binary."""
+
+    def __init__(self, base, out, replacements=None):
+        self.base = base
+        self.out = out
+        out.mkdir(parents=True, exist_ok=True)
+        self.map = (base / "Game.map").read_text("latin1")
+        self.args = [x.strip('"') for x in (base / "link.rsp").read_text("ascii").splitlines()]
+        self.objects = [
+            (i, Path(x))
+            for i, x in enumerate(self.args)
+            if x.endswith(".obj")
+            and not x.endswith(("languages.obj", "\\obj\\types.obj"))
+            and Path(x).parent != base / "obj/guids"
+        ]
+        units = [row.split("\t")[1] for row in (OUTPUT / "modules.tsv").read_text("utf-8-sig").splitlines()]
+        self.modules = units
+        if len(self.objects) != len(units) + 4:
+            raise ValueError("Unexpected object count in response file")
+        if replacements:
+            if replacements.keys() - set(units):
+                raise ValueError("Unknown replacement units")
+            for j, tu in enumerate(units):
+                if tu in replacements:
+                    i = self.objects[j][0]
+                    self.objects[j] = i, replacements[tu]
+                    self.args[i] = str(replacements[tu])
+        self.units = [(i, f, tu) for (i, f), tu in zip(self.objects, units) if not f.name.endswith(".il.obj")]
+        option = next(x for x in self.args if x.startswith("/ORDER:@"))
+        self.order = Path(option[8:]).read_text("latin1").splitlines()
+
+    def save(self, i, tu, obj):
+        f = self.out / "obj" / (tu + ".obj")
+        obj.write(f)
+        self.args[i] = str(f)
+
+    def link(self):
+        print(f"Linking {self.out.name}", flush=True)
+        order = self.out / "Game.order"
+        order.write_text("\n".join(self.order) + "\n", encoding="latin1")
+        index = next(i for i, x in enumerate(self.args) if x.startswith("/ORDER:@"))
+        self.args[index] = "/ORDER:@" + str(order)
+        exe = Path(os.environ["VC8_NATIVE_CL"]).with_name("link.exe")
+        log = self.out / "link.log"
+        messages = run([exe, response(self.out / "link.rsp", self.args)], log, cwd=self.out)
+        if re.search(r"LNK\d+", messages):
+            raise ValueError(f"Unexpected LINK warning in {log}")
+
+
+def tail_symbols(text, ordered=()):
+    """Unordered contributions between StringLength and .text$x."""
+    end = 0x401000 + int(re.search(r"^ 0001:(\w+) \w+H \.text\$x ", text, re.M)[1], 16)
+    # A preliminary link can move an entire alignment group. Use its
+    # actual last ordered entry, not that entry's address in the final PE.
+    symbols = FUNCTION.findall(text)
+    (last,) = [int(va, 16) for name, va, _ in symbols if name.startswith("?StringLength@D2Hell@")]
+    keys = set(ordered)
+    return sorted(
+        (int(va, 16), name, src.strip())
+        for name, va, src in symbols
+        if last < int(va, 16) < end and name not in keys
+    )
+
+
+def discard_unused_text(obj, candidates):
+    """Drop private and unordered functions once their last caller is gone."""
+    pending = {
+        sec
+        for at, value, sec, kind, storage, aux in obj.symbols()
+        if sec in obj.text
+        and not value
+        and not aux
+        and kind == 32
+        and (storage == 3 or storage == 2 and obj.name(at) in candidates)
+    }
+    removed = 0
+    while pending:
+        # A relocation can name the section symbol, the function, or a local label.
+        used = obj.references(skip_removed=True)
+        live = {struct.unpack_from("<h", obj.data, obj.table + 18 * index + 12)[0] for index in used}
+        unused = pending - live
+        if not unused:
+            break
+        for sec in unused:
+            obj.discard(sec)
+        removed += len(unused)
+        pending -= unused
+    return removed
+
+
+def shared_references(objects):
+    """Keep referenced names that cross an object boundary or have multiple definitions.
+
+    A reference to a function defined only in the same object belongs to
+    discard_unused_text. That caller may itself be removed.
+    """
+    defined = set()
+    shared = set()
+    referenced = set()
+    for obj in objects:
+        used = obj.references()
+        for at, _, section, _, storage, _ in obj.symbols():
+            if storage != 2:
+                continue
+            name = obj.name(at)
+            if section <= 0 or name in defined:
+                shared.add(name)
+            if section > 0:
+                defined.add(name)
+            if (at - obj.table) // 18 in used:
+                referenced.add(name)
+    return shared & referenced
+
+
+def discard_unused(link):
+    """Prune out-of-line copies left over by /OPT:NOREF.
+
+    Keep the game order keys and all non-debug COFF references from
+    retained sections. LINK checks undefined externals, including those
+    from the IL and the libraries.
+    """
+    live = shared_references(
+        coff.Object(path.read_bytes()) for _, path in link.objects if not path.name.endswith(".il.obj")
+    )
+    candidates = {
+        name
+        for _, name, src in tail_symbols(link.map, link.order)
+        if name not in live
+        and "CIL" not in src
+        and ".il." not in src
+        and ".dll" not in src.lower()
+        and not name.startswith("?Static")
+    }
+    removed = 0
+    for i, path, tu in link.units:
+        obj = coff.Object(path.read_bytes())
+        count = discard_unused_text(obj, candidates)
+        if count:
+            link.save(i, tu, obj)
+            removed += count
+    print(f"{removed} unreferenced text contributions removed from layout copies")
+
+
+def ctor_table(f, out):
+    """Represent the compiler's straight call list as a .CRT$XCU pointer array.
+
+    Accept only a chain of relocated calls ending with a tail call. The
+    order and targets come entirely from the compiled d2_static_init.obj.
+    """
+    b = coff.Object(f.read_bytes())
+    sym = {(at - b.table) // 18: b.name(at) for at, v, s, k, c, aux in b.symbols()}
+    h = next(h for h in b.headers if b.data[h : h + 8] == b".text\0\0\0")
+    r = b.uint(h + 24)
+    n = b.uint(h + 32) & 65535
+    src = b.uint(h + 20)
+    if not n or b.data[src : src + b.uint(h + 16)] != b"\xe8\0\0\0\0" * (n - 1) + b"\xe9\0\0\0\0":
+        raise ValueError("Unrecognized initializer calls")
+    strings = bytearray()
+    symbols = bytearray()
+    rels = bytearray()
+    for i in range(n):
+        pos, idx, ty = struct.unpack_from("<IIH", b.data, r + 10 * i)
+        if pos != 5 * i + 1 or ty != 20:
+            raise ValueError("Unrecognized initializer relocation")
+        symbols += struct.pack("<IIIhHBB", 0, 4 + len(strings), 0, 0, 32, 2, 0)
+        strings += sym[idx].encode() + b"\0"
+        rels += struct.pack("<IIH", i * 4, i, 6)
+    head = struct.pack("<HHIIIHH", 332, 1, 0, 60 + 14 * n, n, 0, 0) + struct.pack(
+        "<8sIIIIIIHHI", b".CRT$XCU", 0, 0, n * 4, 60, 60 + 4 * n, 0, n, 0, 0x40300040
+    )
+    data = head + bytes(4 * n) + rels + symbols + struct.pack("<I", len(strings) + 4) + strings
+    p = out / "startup.obj"
+    p.write_bytes(data)
+    return p
+
+
+def place_head(link):
+    names = compare.function_map(link.map)
+    early = {int(r["start"], 16): r["symbol"] for r in evidence("funcmap") if int(r["start"], 16) < HEAD_END}
+    if len(early) != 109 or any(len(names[k]) != 1 for k in early.values()):
+        raise ValueError("Missing or ambiguous crashy symbols")
+    pos = link.order.index("??3@YAXPAX@Z")
+    link.order[:pos] = [k.removeprefix("_") for _, k in sorted(early.items())]
+    for i, f in link.objects:
+        if f.name == "d2_static_init.obj":
+            link.args[i] = str(ctor_table(f, link.out))
+    for i, f, tu in link.units:
+        b = coff.Object(f.read_bytes())
+        for at, _, s, ty, _, _ in b.symbols():
+            if s in b.text and ty == 32 and b.name(at) == "??3@YAXPAX@Z":
+                # With the complete crashy order, restore 16-byte alignment.
+                h = b.text[s]
+                b.put(h + 36, (b.uint(h + 36) & ~0xF00000) | 0x500000)
+                link.save(i, tu, b)
+                return
+    raise ValueError("Storm alignment anchor missing")
+
+
+def fold_equal(link):
+    """Fold verified COMDAT pairs without a global /OPT:ICF pass.
+
+    Each pair is in one object and has byte-identical code and COFF
+    relocations. The linker must still keep physically distinct instances
+    of many other COMDATs with identical contents.
+    """
+    cases = {
+        "Source/Storm/Source/SSTR": ("?pow@@YANNH@Z", "?PowDoubleInt@SSTR@"),
+        "Source/D2Client/UI/SkillDesc": ("?SKILLDESC_AddWeaponDamageRatio@", "_r4e9660"),
+    }
+    for i, path, tu in link.units:
+        if tu not in cases:
+            continue
+        obj = coff.Object(Path(link.args[i]).read_bytes())
+
+        def contribution(prefix):
+            ((index, sec),) = [
+                ((at - obj.table) // 18, s)
+                for at, v, s, t, _, _ in obj.symbols()
+                if not v and t == 32 and s > 0 and obj.name(at).startswith(prefix)
+            ]
+            h = obj.headers[sec - 1]
+            if not obj.data[h : h + 5] == b".text" or not obj.uint(h + 36) & coff.COMDAT:
+                raise ValueError(prefix)
+            a, r = obj.uint(h + 20), obj.uint(h + 24)
+            return (
+                index,
+                h,
+                (obj.data[a : a + obj.uint(h + 16)], obj.data[r : r + 10 * (obj.uint(h + 32) & 65535)]),
+            )
+
+        source, old, first = contribution(cases[tu][0])
+        target, _, second = contribution(cases[tu][1])
+        if first != second:
+            raise ValueError("COMDATs no longer identical in " + tu)
+        for h in obj.headers:
+            for j in range(obj.uint(h + 32) & 65535):
+                at = obj.uint(h + 24) + j * 10 + 4
+                if obj.uint(at) == source:
+                    obj.put(at, target)
+        obj.put(old + 36, obj.uint(old + 36) | 0x800)
+        obj.data[old : old + 8] = b".discard"
+        link.save(i, tu, obj)
+
+
+def order_types(link):
+    """Keep UI class metadata between the two adjacent sets of tables."""
+    entry = next(k for k in link.args if k.endswith("\\obj\\types.obj"))
+    link.args.remove(entry)
+    index = next(j for j, v in enumerate(link.args) if v.endswith("\\WardenClient.obj"))
+    link.args.insert(index + 1, entry)
+    # A local debug database with a short basename keeps the beginning
+    # of .rdata$r aligned to the observed complete-object locator.
+    for option in ("/PDB:", "/PDBALTPATH:"):
+        link.args[link.args.index(option + "Game.pdb")] = option + "D2.pdb"
+
+
+def place_initializers(link):
+    """Order the initialization and cleanup routines after the EH handlers.
+
+    Use a subsection for each order key so we can interleave ordinary .text
+    and compiler-generated .text$yc and .text$yd functions. Out-of-line
+    helpers remain in the image after this run.
+    """
+    tags = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
+    symbols = compare.function_map(link.map)
+    init = {
+        row["symbol"]: int(row["start"], 16)
+        for row in evidence("funcmap")
+        if int(row["start"], 16) >= 0x6CA6F0
+    }
+    order = {n: (".text$" + ("y" if j < 62 else "z") + tags[j % 62]).encode() for j, n in enumerate(init)}
+    excess = {n for _, n, _ in tail_symbols(link.map, link.order) if n not in init and len(symbols[n]) == 1}
+    # Each handler shares a section with its unwind funclets. Order each
+    # group by the handler's VA. The CRT's CallUnexpected handler belongs
+    # at 006ca4fc (runtime.py), between Ignorelist and the final three.
+    handlers = {
+        int(row["start"], 16): row["symbol"]
+        for row in evidence("funcmap")
+        if row["symbol"].startswith("__ehhandler$") and int(row["start"], 16) < 0x6CA570
+    }
+    if len(handlers) != 53:
+        raise ValueError("Unexpected exception handler set")
+    prefix = [name for addr, name in sorted(handlers.items()) if addr < 0x6C9D30]
+    middle = [name for addr, name in sorted(handlers.items()) if 0x6C9D30 <= addr < 0x6CA500]
+    tail = [name for addr, name in sorted(handlers.items()) if 0x6CA500 < addr]
+    order.update({n: (".text$v" + tags[j]).encode() for j, n in enumerate(prefix)})
+    order.update({n: (".text$w" + tags[j]).encode() for j, n in enumerate(middle)})
+    order.update(dict(zip(tail, (b".text$ww", b".text$wx", b".text$wy"), strict=True)))
+    done = set()
+    for i, _, tu in link.units:
+        obj = coff.Object(Path(link.args[i]).read_bytes())
+        defs = {}
+        sections = {}
+        for at, _, s, ty, _, aux in obj.symbols():
+            if s <= 0:
+                continue
+            if aux:
+                defs[s] = at
+            if ty != 32:
+                continue
+            name = obj.name(at)
+            if name in order:
+                sections[s] = order[name]
+                done.add(name)
+            elif name in excess and s in obj.text:
+                sections[s] = b".text$zz"
+        for s, h in enumerate(obj.headers, 1):
+            key = bytes(obj.data[h : h + 8]).rstrip(b"\0")
+            if key in (b".text$yc", b".text$yd"):
+                sections.setdefault(s, b".text$zx")
+        for s, key in sections.items():
+            struct.pack_into("<8s", obj.data, 20 + (s - 1) * 40, key)
+            struct.pack_into("<8s", obj.data, defs[s], key)
+        if sections:
+            link.save(i, tu, obj)
+    if set(order) != done:
+        raise ValueError("Changed exception or startup subsections")
+    # Leave the support library's vector destructor after the handlers.
+    # Its 0x45 bytes otherwise displace the first ordered group by 0x50.
+    i, path = next((i, p) for i, p in link.objects if p.name == "d2_crt_impl.obj")
+    obj = coff.Object(path.read_bytes())
+    (section,) = [
+        s for at, _, s, _, _, _ in obj.symbols() if obj.name(at) == "__eh_vector_destructor_iterator_@16"
+    ]
+    h = obj.text[section]
+    if obj.uint(h + 16) != 0x45:
+        raise ValueError("Unexpected vector destructor size")
+    (definition,) = [at for at, _, s, _, _, aux in obj.symbols() if s == section and aux]
+    for pos in (h, definition):
+        struct.pack_into("<8s", obj.data, pos, b".text$zz")
+    link.save(i, "d2_crt_impl", obj)
+
+
+def include_imports(link, original):
+    """Make every import reachable during the initialized-data probe."""
+    native = compare.read_pe((link.base / "Game.exe").read_bytes())
+    labels = {int(va, 16): n for n, va in re.findall(r"^ 0002:\w+ +(__imp__\S+) +(\w+) +", link.map, re.M)}
+    aliases = dict(x.split(":", 1)[1].split("=", 1) for x in link.args if x.startswith("/alternatename:"))
+    keys = {name: aliases.get(labels[va], labels[va]) for va, name in compare.imports(native).items()}
+    wanted = [name for _, name in sorted(compare.imports(original).items())]
+    if len(wanted) != len(set(keys.values())):
+        raise ValueError("Incomplete import order")
+    link.args = [x for x in link.args if not x.startswith("/INCLUDE:")]
+    at = next(i for i, x in enumerate(link.args) if x.startswith("/DEF:"))
+    link.args[at:at] = ["/INCLUDE:" + keys[n] for n in wanted]
+
+
+def tag_bss(link):
+    for i, _, tu in link.units:
+        b = coff.Object(Path(link.args[i]).read_bytes())
+        sections = set()
+        for s, h in enumerate(b.headers, 1):
+            if b.data[h : h + 8].rstrip(b"\0") == b".bss" and b.uint(h + 16):
+                sections.add(s)
+                struct.pack_into("<8s", b.data, h, b".bss$G")
+        if sections:
+            for at, _, s, _, _, aux in b.symbols():
+                if s in sections and aux:
+                    struct.pack_into("<8s", b.data, at, b".bss$G")
+            link.save(i, tu, b)
+
+
+def align_imports(original, pilot, out):
+    """Keep .idata at its reference RVA without manufacturing missing RTTI.
+
+    Keep the zero-filled interval between the exception tables and
+    import directory. Its bytes are included in the file measurement.
+    """
+    target = original.OPTIONAL_HEADER.DATA_DIRECTORY[1].VirtualAddress
+    actual = pilot.OPTIONAL_HEADER.DATA_DIRECTORY[1].VirtualAddress
+    gap = target - actual
+    if not 0 < gap < 0x1000 or gap % 8:
+        raise ValueError(f"Unexpected gap before the import tables: {gap:#x}")
+    obj = struct.pack("<HHIIIHH", 0x14C, 1, 0, 0, 0, 0, 0)
+    obj += struct.pack("<8sIIIIIIHHI", b".xdata$z", 0, 0, gap, 60, 0, 0, 0, 0, 0x40300040)
+    path = out / "interval.obj"
+    path.write_bytes(obj + bytes(gap))
+    return str(path)
+
+
+def finish(root=OUTPUT):
+    original = compare.reference()[1]
+    final = Link(root / "probes/initialized", root / "layout")
+    probe = compare.read_pe((final.base / "Game.exe").read_bytes())
+    if [s.VirtualAddress for s in probe.sections[:3]] != [s.VirtualAddress for s in original.sections[:3]]:
+        raise ValueError("Probe section bases differ")
+    import_order.place(final, original, probe)
+    final.order.extend(metadata.type_order(original, probe, final.map))
+    planned = zerofill.place(final)
+    exception_order.game(final)
+    supplement.runtime(final)
+    unwind.share(final)
+    supplement.completion_thunk(final)
+    supplement.constructors(final)
+    pkware.place(final)
+    records.atl(final)
+    records.unplaced(final)
+    names, objects = debug_directory.inputs(final)
+    crashy.discard_inlines(final, objects)
+    debug_directory.place(final, names, objects)
+    final.args.insert(final.objects[0][0], str(final.out / "storage.obj"))
+    # LINK consumes Game.res directly. The Win32 resource update in the
+    # packaging step supplies the final packing and directory sizes.
+    final.args.append(align_imports(original, probe, final.out))
+    debug_directory.fresh_pdb(final.out)
+    final.link()
+    pkware.verify(final.out)
+    zerofill.verify(final.out, planned)
+    result = compare.compare(final.out)
+    image = compare.read_pe((final.out / "Game.exe").read_bytes())
+    exception_order.verify(final.out, original, image)
+    debug_directory.verify(final, original, image)
+    return verify_result(result, original, image)
+
+
+def verify_result(result, original, image):
+    if not result["same_section_headers"] and not result["vc8_resource_layout"]:
+        raise ValueError("Section sizes, addresses or characteristics changed")
+    compare.require_exact_sections(result, ".data")
+    regions.check_layout(result)
+    if compare.imports(original) != compare.imports(image):
+        raise ValueError("Import slots moved")
+    if compare.exports(original) != compare.exports(image):
+        raise ValueError("Export addresses moved")
+    if (
+        not result["same_resource_payloads"]
+        or result["linked_certificate_bytes"]
+        or result["game"]["unlocated"]
+    ):
+        raise ValueError("Unexpected resource, certificate or symbol changes")
+    # The old CRT wrapper used to resolve to the image base. Check the
+    # actual call as well as every CRT instruction and exception table.
+    for lo, hi in [(0x1000, 0x2B01B0), (0x2B1344, 0x2CC000)]:
+        if image.get_data(lo, hi - lo) != original.get_data(lo, hi - lo):
+            raise ValueError(f"Unexpected mismatch at RVA {lo:#x}..{hi:#x}")
+    # Every absolute relocation, including the contents of the data
+    # tables, must agree. Only the replacement for the old IMPLODE.LIB
+    # has a different instruction layout and thus different operand RVAs.
+    if result["changed_values_at_shared_fixup_sites"]:
+        raise ValueError("Mismatched relocation values. See fixups.tsv")
+    different = compare.relocations(original) ^ compare.relocations(image)
+    if any(not 0x2B01B0 <= rva <= 0x2B1344 - 4 for rva in different):
+        raise ValueError("Relocations moved outside of PKWARE. See fixups.tsv")
+    if not result["game"]["identical"]:
+        raise ValueError("Game function bytes or file positions changed. See residuals.tsv")
+    return result
+
+
+def main():
+    replacements = pkware.probe(PROBES / "pkware")
+    replacements[d2hell.UNIT] = CACHE / "obj" / (d2hell.UNIT + ".obj")
+    targets = {
+        int(row["start"], 16): (row["tu"], row["symbol"])
+        for row in evidence("funcmap")
+        if row["tu"] in replacements
+    }
+    targets.update(d2hell.PRIVATE)
+    paths, _ = coff.game_objects(list(replacements.items()), targets, PROBES / "support-order")
+    scratch = dict(zip(replacements, paths, strict=True))
+    trim = Link(ORDERED, PROBES / "trim", scratch)
+    trim.order = [pkware.wide(name) for name in trim.order]
+    d2hell.order(trim)
+    discard_unused(trim)
+    d2hell.align_root(trim)
+    trim.link()
+    grouped = Link(trim.out, PROBES / "startup")
+    place_head(grouped)
+    grouped.link()
+    compare.compare(grouped.out)
+    return from_startup(OUTPUT)
+
+
+def from_startup(root):
+    """Place the initialized data on the startup objects, then finish the layout."""
+    initialized = Link(PROBES / "startup", root / "probes/initialized")
+    hashes = json.loads((OUTPUT / "tools.json").read_text(encoding="utf-8"))
+    if any(hashes[k] != v for k, v in KB971090.items()):
+        raise ValueError("The final layout needs the KB971090 libraries")
+    data.place(initialized)
+    fold_equal(initialized)
+    place_initializers(initialized)
+    # Keep the ordinary game BSS identifiable in this probe.
+    tag_bss(initialized)
+    include_imports(initialized, compare.reference()[1])
+    order_types(initialized)
+    initialized.link()
+    result = finish(root)
+    if result["differing_bytes_by_reference_detail"]["Embedded data"]:
+        raise ValueError("The embedded module data did not match after linking")
+    return result
+
+
+if __name__ == "__main__":
+    main()

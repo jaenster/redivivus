@@ -562,7 +562,6 @@ static uint32_t gaCelCmpDirectionLookupByDirectionAndFrame[512] = {
     0x3f
 }; D2_STATIC_GUARD(gaCelCmpDirectionLookupByDirectionAndFrame, "gaCelCmpDirectionLookupByDirectionAndFrame");
 static pfnCelPixelDataFree gpCelPixelDataFreeCallback = (pfnCelPixelDataFree)0; D2_STATIC_GUARD(gpCelPixelDataFreeCallback, "gpCelPixelDataFreeCallback");
-static LONG lpAddend_008f03e4 = 0; D2_STATIC_GUARD(lpAddend_008f03e4, "lpAddend_008f03e4");
 
 namespace D2CMP::SRC::CelCmp {
 
@@ -2523,9 +2522,9 @@ void __stdcall AddCelFrameToCache(uint32_t nCelListKey, uint32_t * pSrcPixels, u
 }
 
 // STORM.H's inline TSHashTable::Delete expanded on the cache: unlink, then free through the
-// vtable. codegen-chosen: a forced-inline helper, since VC8 binds a virtual call on the global
+// vtable. codegen-chosen: an inline helper, since VC8 binds a virtual call on the global
 // itself statically and the original calls through the vtable.
-static D2_FORCEINLINE void CelCmpCacheDelete(TSHashTable<::CELLIST, HASHKEY_NONE>* pTable, ::CELLIST* pEntry) {
+static inline void CelCmpCacheDelete(TSHashTable<::CELLIST, HASHKEY_NONE>* pTable, ::CELLIST* pEntry) {
     pTable->Unlink(pEntry);
     pTable->InternalDelete(pEntry);
 }
@@ -2606,78 +2605,8 @@ void __stdcall GfxSetSpriteCacheFreeCallback(pfnLruFreeEntry pfnFreeEntry) {
     SpriteCache::SetFreeEntryCallback(pfnFreeEntry);
 }
 
-static void __stdcall sBitStreamInitWriter(uint32_t * pBitStream, int32_t nByteSize, D2CodecBitStateStrc * pBitState) {
-    pBitState->pStreamStart = pBitStream;
-    pBitState->pCurWord = pBitStream;
-    pBitState->nReserved08 = nByteSize * 8;
-    pBitState->nBitOffset = 0;
-}
-
-static void __fastcall BitStreamCopyState(D2CodecBitStateStrc * dest, D2CodecBitStateStrc * src) {
-    dest->pStreamStart = src->pStreamStart;
-    dest->pCurWord = src->pCurWord;
-    dest->nReserved08 = src->nReserved08;
-    dest->nBitOffset = src->nBitOffset;
-}
-
-uint8_t * __fastcall BitStreamGetByteOffset(D2CodecBitStateStrc * pBitState) {
-    int nBitPosAligned = pBitState->nBitOffset + 7;
-    return (uint8_t*)(nBitPosAligned / 8 + (char*)pBitState->pCurWord);
-}
-
-void __thiscall BitStreamAdvanceBits(D2CodecBitStateStrc * pThis, int32_t nBitCount) {
-    uint32_t nNewBitPos = pThis->nBitOffset + nBitCount;
-    pThis->nBitOffset = nNewBitPos & 0x1f;
-    pThis->pCurWord += (int)nNewBitPos / 32;
-}
-
-// Rounds the bit position up to a whole byte. 0060b1d0 has no callers; a sibling of BitStreamAdvanceBits.
-void __fastcall BitStreamAlignToByte(D2CodecBitStateStrc * pBitState) {
-    uint32_t nAligned = pBitState->nBitOffset + 7 & ~7;
-    pBitState->nBitOffset = nAligned & 0x1f;
-    pBitState->pCurWord += nAligned >> 5;
-}
-
-// The bit position: 32 bits per word walked, plus the offset into the current word. 0060b1f0 has no callers; a sibling of BitStreamAdvanceBits.
-int __fastcall BitStreamGetBitPosition(D2CodecBitStateStrc * pBitState) {
-    return (pBitState->pCurWord - pBitState->pStreamStart) * 32 + pBitState->nBitOffset;
-}
-
-void __stdcall GfxInitGlobalCriticalSection() {
-    LONG nTmp = InterlockedIncrement(&lpAddend_008f03e4);
-    if (nTmp != 1) {
-      return;
-    }
-
-    /* LPCRITICAL_SECTION lpCriticalSection for InitializeCriticalSection */ InitializeCriticalSection(&gCelDecompressCritSect);
-}
-
-void __stdcall GfxFreeGlobalCriticalSection() {
-    LONG nTmp = InterlockedDecrement(&lpAddend_008f03e4);
-    if (nTmp) {
-      return;
-    }
-
-    /* LPCRITICAL_SECTION lpCriticalSection for DeleteCriticalSection */ DeleteCriticalSection(&gCelDecompressCritSect);
-}
-
-void __fastcall ApplyColorKeyToAllPixels(void * pFrameData, pfnTilecmpPixelCallback pfnPixelCallback, uint32_t dwColorKey) {
-    uint32_t dwColorKeyRGB = (((uint8_t)(dwColorKey >> 0x10) << 8) + (uint8_t)(dwColorKey >> 8) << 8) + (uint8_t)dwColorKey;
-    uint8_t* pPixel = (uint8_t*)pFrameData + sizeof(DC6Block);
-    for (dwColorKey = 0; dwColorKey < (uint32_t)(((DC6Block*)pFrameData)->nWidth * ((DC6Block*)pFrameData)->nHeight); dwColorKey++) {
-      uint32_t dwPixelRGB = ((pPixel[2] << 8) + pPixel[1] << 8) + pPixel[0];
-      pPixel += 3;
-      if (dwPixelRGB != dwColorKeyRGB) {
-        (*pfnPixelCallback)(dwPixelRGB);
-      }
-    }
-}
-
 // The cel-list cache: a real object, built by the compiler's dynamic initializer (006cafc0) and
 // destroyed by its atexit destructor (006cb4c0).
 TSExportTableSync<::CELLIST, HCELLIST__*, HLOCKEDCELLIST__*, CCritSect, 0> gCelCmpCacheHandler; D2_GLOBAL_GUARD(gCelCmpCacheHandler, "D2CMP::SRC::CelCmp::gCelCmpCacheHandler");
-
-static void * keep_0060b140 = (0 ? (sBitStreamInitWriter(*(uint32_t * *)0, *(int32_t *)0, *(D2CodecBitStateStrc * *)0), (void *)0) : (void *)0);
-static void * keep_0060b160 = (0 ? (BitStreamCopyState(*(D2CodecBitStateStrc * *)0, *(D2CodecBitStateStrc * *)0), (void *)0) : (void *)0);
 
 } // namespace D2CMP::SRC::CelCmp

@@ -199,6 +199,31 @@
       ]
     },
     {
+      "name": "IncomingReturn2",
+      "address": "004473f0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004473f0"
+        }
+      ],
+      "namespace": "D2MCPClient::McpConnect",
+      "calledFunctions": [
+        "IncomingReturn2"
+      ],
+      "dh": "be8dd2de",
+      "paramStorage": [
+        [
+          "pBytes",
+          "ECX:4"
+        ],
+        [
+          "nSize",
+          "EDX:4"
+        ]
+      ]
+    },
+    {
       "name": "AddOrUpdateChannelUser",
       "address": "00447400",
       "lines": [
@@ -267,6 +292,31 @@
         [
           "szFormattedOutput",
           "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "IncomingReturn3",
+      "address": "004476f0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004476f0"
+        }
+      ],
+      "namespace": "D2MCPClient::McpConnect",
+      "calledFunctions": [
+        "IncomingReturn3"
+      ],
+      "dh": "a6662b8d",
+      "paramStorage": [
+        [
+          "pBytes",
+          "ECX:4"
+        ],
+        [
+          "nSize",
+          "EDX:4"
         ]
       ]
     },
@@ -1743,6 +1793,40 @@
         [
           "szChannelName",
           "Stack[0x8]:4"
+        ]
+      ]
+    },
+    {
+      "name": "UpdateUserFlags",
+      "address": "004497f0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004497f0"
+        }
+      ],
+      "namespace": "D2Client::ComCallback",
+      "calledFunctions": [
+        "UpdateUserFlags",
+        "toupper"
+      ],
+      "usedTypes": [
+        "uint32_t",
+        "uint8_t"
+      ],
+      "dh": "bf1ec585",
+      "paramStorage": [
+        [
+          "pbHexChar",
+          "ECX:4"
+        ],
+        [
+          "byKeyByte",
+          "EDX:4"
+        ],
+        [
+          "pdwShiftReg",
+          "Stack[0x4]:4"
         ]
       ]
     },

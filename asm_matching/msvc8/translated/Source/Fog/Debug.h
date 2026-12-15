@@ -16,10 +16,10 @@
 
 // Forward declarations
 struct D2SkillsTxt;
-namespace Fog { namespace _3rdparty { namespace crashy { class Report; }}}
+namespace crashy { class Report; }
 #ifndef RECON_FPTD_fnCrashOutputLine
 #define RECON_FPTD_fnCrashOutputLine
-typedef void (__fastcall *fnCrashOutputLine)(::Fog::_3rdparty::crashy::Report * pReport, char * szString);
+typedef void (__fastcall *fnCrashOutputLine)(::crashy::Report * pReport, char * szString);
 #endif
 
 #ifndef _WIN32  // provided by the Win32 SDK / CRT on Windows

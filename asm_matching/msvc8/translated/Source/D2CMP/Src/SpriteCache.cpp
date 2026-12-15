@@ -106,6 +106,33 @@ void __stdcall Init(BOOL bFreeAll) {
 
     TileProjects::Free();
 }
+
+}}} // namespace D2CMP::SRC::SpriteCache
+
+namespace D2CMP {
+
+// 1.14d mac: 00134c52
+void __fastcall SpriteCacheLRUFreeEntryCallback(D2LRUCacheNodeStrc * pEntry) {
+    D2TileLibraryEntryStrc* pCacheData = (D2TileLibraryEntryStrc*)pEntry->pUserData;
+    if (gpfnSpriteCacheFreeEntry) {
+      BOOL bBadPtr;
+      bBadPtr = IsBadCodePtr((FARPROC)gpfnSpriteCacheFreeEntry);
+      if (bBadPtr) {
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb4);
+        exit(-1);
+      }
+
+      (*gpfnSpriteCacheFreeEntry)(pCacheData);
+    }
+
+    pCacheData->pSubTiles = 0;
+    pCacheData->pLruNode = 0;
+}
+
+} // namespace D2CMP
+
+namespace D2CMP { namespace SRC { namespace SpriteCache {
+
 // 1.14d mac: 00134d0f
 BOOL __stdcall AllocEntry(D2TileLibraryEntryStrc * pTile, uint32_t dwFlags, uint32_t dwReserved) {
     D2TileLibraryEntryStrc* pTileSlot;
@@ -229,6 +256,21 @@ void __fastcall ReleaseHashEntry(D2GfxHashEntryStrc * pHashEntry) {
 
     GfxHash::UnlinkCacheEntry2(gSpriteCacheMemory.pMemory, &gaGfxHashTable, pHashEntry);
 }
+
+}}} // namespace D2CMP::SRC::SpriteCache
+
+namespace D2CMP {
+
+// 1.14d mac: 00132439
+void __fastcall SpriteCacheLRURemoveCacheEntryCallback(D2LRUCacheNodeStrc * pEntry) {
+    D2CelDataHashEntryStrc* pEntry_00 = (D2CelDataHashEntryStrc*)pEntry->pUserData;
+    pEntry_00->pData = 0;
+    SRC::CelDataHash::GfxRemoveCacheEntry((D2PoolManagerStrc*)gCelDataCacheLru.pAllocator, &gaCelDataHashTable, pEntry_00);
+}
+
+} // namespace D2CMP
+
+namespace D2CMP { namespace SRC { namespace SpriteCache {
 
 char * __stdcall ImageReturnImageExtension(int32_t bUseDcc) {
     char* pszExtension;
@@ -386,18 +428,17 @@ static BOOL sFindOrLoad(D2GfxDataStrc * pGfxData, char * szText) {
 static const char gszSpriteCacheItemsFormat[] = "%s\\items\\%s.dc6";
 
 // Writes the flat path of a missile or overlay sprite, as .dcc when compressed data is in use.
-static D2_FORCEINLINE BOOL SPRITECACHE_BuildFlatPath(LPSTR szOut, const char* szDir, const char* szName, D2GfxDataStrc * pGfxData) {
+static inline void SPRITECACHE_BuildFlatPath(LPSTR szOut, eD2UnitType eType, const char* szName, D2GfxDataStrc * pGfxData) {
+    const char* szDir = eType == UNIT_MISSILE ? "DATA\\GLOBAL\\MISSILES" : "DATA\\GLOBAL\\OVERLAYS";
     if (gbUseCompressedData) {
       wsprintfA(szOut, "%s\\%s.dcc", szDir, szName);
       pGfxData->dwRenderFlags |= 1;
     } else {
       wsprintfA(szOut, "%s\\%s.dc6", szDir, szName);
     }
-    return 1;
 }
 
 static BOOL __stdcall sLoadDC6(char * szText, D2GfxDataStrc * pGfxData, LPSTR szText2) {
-    // codegen-chosen: every unhandled case breaks to the one failure tail, as the original lays out its blocks
     if (!szText[0]) {
       *szText2 = '\0';
       return 0;
@@ -408,7 +449,8 @@ static BOOL __stdcall sLoadDC6(char * szText, D2GfxDataStrc * pGfxData, LPSTR sz
         if (!pGfxData->szFilename) {
           break;
         }
-        return SPRITECACHE_BuildFlatPath(szText2, "DATA\\GLOBAL\\MISSILES", pGfxData->szFilename, pGfxData);
+        SPRITECACHE_BuildFlatPath(szText2, UNIT_MISSILE, pGfxData->szFilename, pGfxData);
+        return 1;
 
       case UNIT_ITEM:
         {
@@ -440,7 +482,8 @@ static BOOL __stdcall sLoadDC6(char * szText, D2GfxDataStrc * pGfxData, LPSTR sz
           wsprintfA(szText2, "%s\\%s.dc6", "DATA\\GLOBAL\\OVERLAYS", szText);
           return 1;
         }
-        return SPRITECACHE_BuildFlatPath(szText2, "DATA\\GLOBAL\\OVERLAYS", szText, pGfxData);
+        SPRITECACHE_BuildFlatPath(szText2, UNIT_COUNT, szText, pGfxData);
+        return 1;
 
       default:
         {
@@ -490,7 +533,12 @@ static BOOL __stdcall sLoadDC6(char * szText, D2GfxDataStrc * pGfxData, LPSTR sz
               break;
 
             default:
-              goto fail;
+              szBasePath = nullptr;
+              break;
+          }
+
+          if (!szBasePath) {
+            break;
           }
 
           char szUnitToken[4];
@@ -513,7 +561,6 @@ static BOOL __stdcall sLoadDC6(char * szText, D2GfxDataStrc * pGfxData, LPSTR sz
         }
     }
 
-fail:
     *szText2 = '\0';
     return 0;
 }
@@ -822,7 +869,7 @@ static void __stdcall sEvictOldest(int32_t bPriority, D2GfxMemoryStrc * pGfxMemo
 }
 
 // Appends an entry to the tail of the free list. Unreferenced in 1.14d.
-static void AppendToFreeTail(D2GfxMemoryStrc * pGfxMemory, D2SpriteCacheEntryStrc * pEntry) {
+static inline void AppendToFreeTail(D2GfxMemoryStrc * pGfxMemory, D2SpriteCacheEntryStrc * pEntry) {
     if (!pGfxMemory->pFreeTail) {
       pGfxMemory->pFreeHead = pEntry;
     } else {
@@ -875,7 +922,7 @@ static inline D2SpriteCacheEntryStrc * __fastcall AddToLRU(D2GfxMemoryStrc * pGf
 }
 
 // Unlinks and returns the head of the free list; NULL when it is empty or its head is in use. Unreferenced in 1.14d.
-static D2SpriteCacheEntryStrc * PopFreeHead(D2GfxMemoryStrc * pGfxMemory) {
+static inline D2SpriteCacheEntryStrc * PopFreeHead(D2GfxMemoryStrc * pGfxMemory) {
     D2SpriteCacheEntryStrc* pEntry = pGfxMemory->pFreeHead;
     if (!pEntry) {
       return nullptr;
@@ -1037,27 +1084,10 @@ void __stdcall CancelPendingLoads() {
 }
 
 static D2SpriteCacheEntryStrc * __stdcall sQuery(int32_t nSize, int32_t bPriority, D2GfxMemoryStrc * pGfxMemory) {
-    D2SpriteCacheEntryStrc* nNextNode;
     D2SpriteCacheEntryStrc* nEntry = 0;
     EnterCriticalSection(&pGfxMemory->lpCriticalSection);
     if (pGfxMemory->nCounter != 0x1400 && pGfxMemory->nUsedMemory + nSize <= pGfxMemory->pMaxMemory) {
-      nEntry = pGfxMemory->pFreeHead;
-      if (!nEntry) {
-        nEntry = 0;
-      } else if (nEntry->dwFlags & 2) {
-        nEntry = 0;
-      } else {
-        nNextNode = nEntry->pNext;
-        pGfxMemory->pFreeHead = nNextNode;
-        if (nNextNode) {
-          nNextNode->pPrev = 0;
-        } else {
-          pGfxMemory->pFreeTail = 0;
-        }
-
-        nEntry->pNext = 0;
-        nEntry->pPrev = 0;
-      }
+      nEntry = PopFreeHead(pGfxMemory);
 
       sEvictOldest(bPriority, pGfxMemory, nEntry);
       if (!nEntry) {
@@ -1118,16 +1148,8 @@ D2SpriteCacheEntryStrc * __fastcall EvictEntry(D2GfxMemoryStrc * pGfxMemory, D2S
       pCandidate->pData = 0;
     }
 
-    if (!pGfxMemory->pFreeTail) {
-      pGfxMemory->nCounter--;
-      pGfxMemory->pFreeHead = pCandidate;
-      pGfxMemory->pFreeTail = pCandidate;
-    } else {
-      pGfxMemory->pFreeTail->pNext = pCandidate;
-      pCandidate->pPrev = pGfxMemory->pFreeTail;
-      pGfxMemory->nCounter--;
-      pGfxMemory->pFreeTail = pCandidate;
-    }
+    AppendToFreeTail(pGfxMemory, pCandidate);
+    pGfxMemory->nCounter--;
 
     return pCandidate;
 }
@@ -1751,10 +1773,14 @@ static BOOL __stdcall sLoadCelAndCache(D2CelFileCacheEntryStrc * pCelEntry, int3
     return 0;
 }
 
-// Whether a sprite is loaded in a second, converted direction set: not for players in the plain modes
-// (or with conversion off), never for a frame group past the first or a single-frame sprite.
-// codegen-chosen: a forced-inline helper with an unsigned flag, as the original tests it
-static D2_FORCEINLINE int SPRITECACHE_ShouldLoadConverted(D2GfxDataStrc * pGfxData, int32_t nFrameGroupIndex, uint32_t nFrameStep) {
+// codegen-chosen: parameter order; VC8 then gives the cel entry ECX in this static's register convention, as the original
+static void __stdcall sLoadSpriteWithConversion(int32_t nFrameGroupIndex, uint32_t nFrameStep, char * szText, int32_t bLoadAsCel, D2GfxDataStrc * pGfxData, D2CelFileCacheEntryStrc * pCelEntry, LPSTR szText2) {
+    if (!pCelEntry || !pGfxData) {
+      return;
+    }
+
+    // a second, converted direction set: not for players in the plain modes (or with conversion
+    // off), never for a frame group past the first or a single-frame sprite
     uint32_t bNeedsConversion = 1;
     if (!(pGfxData->eUnitType == UNIT_COUNT && (pGfxData->dwFlags & 2))) {
       if (pGfxData->eUnitType == UNIT_PLAYER && (!(pGfxData->dwFlags & 8) || !pGfxData->nMode || pGfxData->nMode == 0x11 || gbSpriteCacheConversionEnabled)) {
@@ -1763,19 +1789,6 @@ static D2_FORCEINLINE int SPRITECACHE_ShouldLoadConverted(D2GfxDataStrc * pGfxDa
     }
 
     if (nFrameGroupIndex || nFrameStep <= 1 || !bNeedsConversion) {
-      return 0;
-    }
-
-    return 1;
-}
-
-// codegen-chosen: parameter order; VC8 then gives the cel entry ECX in this static's register convention, as the original
-static void __stdcall sLoadSpriteWithConversion(int32_t nFrameGroupIndex, uint32_t nFrameStep, char * szText, int32_t bLoadAsCel, D2GfxDataStrc * pGfxData, D2CelFileCacheEntryStrc * pCelEntry, LPSTR szText2) {
-    if (!pCelEntry || !pGfxData) {
-      return;
-    }
-
-    if (!SPRITECACHE_ShouldLoadConverted(pGfxData, nFrameGroupIndex, nFrameStep)) {
       return;
     }
 
@@ -1972,8 +1985,6 @@ BOOL __stdcall PrecacheSpriteSync(D2GfxDataStrc * pGfxData) {
     return sLoadCelAndCache(pCodecHeader, nFrames, nDirections, szFileName, pGfxData);
 }
 
-static void * keep_005ff0d0 = (0 ? (AppendToFreeTail(*(D2GfxMemoryStrc * *)0, *(D2SpriteCacheEntryStrc * *)0), (void *)0) : (void *)0);
-static void * keep_005ff170 = (0 ? (PopFreeHead(*(D2GfxMemoryStrc * *)0), (void *)0) : (void *)0);
 }}} // namespace D2CMP::SRC::SpriteCache
 #if !defined(_WIN32) && D2_MAC_CARBON
 

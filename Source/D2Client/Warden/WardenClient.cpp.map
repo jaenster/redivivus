@@ -269,7 +269,7 @@
           "address": "0047fc30"
         }
       ],
-      "namespace": "Library",
+      "namespace": "NWardenClient::Library",
       "calledFunctions": [
         "Constructor"
       ],

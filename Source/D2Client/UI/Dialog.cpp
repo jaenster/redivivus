@@ -163,7 +163,7 @@ static void sScrollNpcMenuList(D2DialogStrc * pDialog, int32_t nScrollDelta) {
 }
 
 // Selects the dialog's first line that can be clicked.
-static D2_FORCEINLINE void SelectFirstClickableLine(D2DialogStrc * pDialog) {
+static inline void SelectFirstClickableLine(D2DialogStrc * pDialog) {
     for (int nLine = 0; nLine < pDialog->nSubCounter; nLine++) {
       if (pDialog->aStringData[nLine].nCallbackParam) {
         pDialog->nSelectedLine = nLine;
@@ -224,7 +224,7 @@ void __stdcall InputDialogClickHandler(D2UIMouseMsgStrc * pMsg) {
       ::UIWidget* self;
       self = pDialogSubItem->pWidget;
       if (self) {
-        nSubResult = self->pVtable->OnMouseMove(self, pMsg);
+        nSubResult = self->OnMouseMove(pMsg);
         if (nSubResult == 1) {
           pMsg->bHandled = 1;
           pMsg->dwResult = 0;
@@ -267,7 +267,7 @@ void __stdcall InputDialogMouseUp(D2UIMouseMsgStrc * pMsg) {
         while (true) {
           self = pSubEntry->pWidget;
           if (self) {
-            nResult = self->pVtable->OnMouseUp(self, pMsg);
+            nResult = self->OnMouseUp(pMsg);
             if (nResult == 1) {
               break;
             }
@@ -339,7 +339,7 @@ void __stdcall InputDialogMouseDown(D2UIMouseMsgStrc * pMsg) {
     }
 
     for (pDialogSubItem = pDialog->pDialogSub; pDialogSubItem; pDialogSubItem = pDialogSubItem->pNext) {
-      if (pDialogSubItem->pWidget && pDialogSubItem->pWidget->pVtable->OnMouseDown(pDialogSubItem->pWidget, pMsg) == 1) {
+      if (pDialogSubItem->pWidget && pDialogSubItem->pWidget->OnMouseDown(pMsg) == 1) {
         pMsg->bHandled = 1;
         pMsg->dwResult = 0;
         Storm::SMsgBreakHandlerChain(pMsg);
@@ -450,7 +450,7 @@ void __stdcall InputDialogMouseWheel(D2UIMouseMsgStrc * pMsg) {
 
         for (D2DialogSubStrc* pDialogSub = gpDialogActual->pDialogSub; pDialogSub; pDialogSub = pDialogSub->pNext) {
           ::UIWidget* self = pDialogSub->pWidget;
-          if (self && self->pVtable->OnMouseWheel(self, pMsg) == 1) {
+          if (self && self->OnMouseWheel(pMsg) == 1) {
             return;
           }
         }
@@ -520,7 +520,7 @@ void __stdcall InputDialogNavigateUp(D2UIMouseMsgStrc * pMsg) {
 
       self = pDialogSub->pWidget;
       if (self) {
-        nSubResult = self->pVtable->OnRightArrow(self, pMsg);
+        nSubResult = self->OnRightArrow(pMsg);
         if (nSubResult == 1) {
           break;
         }
@@ -552,7 +552,7 @@ void __stdcall InputDialogNavigateDown(D2UIMouseMsgStrc * pMsg) {
 
       self = pDialogSub->pWidget;
       if (self) {
-        nSubResult = self->pVtable->OnLeftArrow(self, pMsg);
+        nSubResult = self->OnLeftArrow(pMsg);
         if (nSubResult == 1) {
           break;
         }
@@ -584,7 +584,7 @@ void __stdcall InputDialogPageUp(D2UIMouseMsgStrc * pMsg) {
 
       self = pDialogSub->pWidget;
       if (self) {
-        nSubResult = self->pVtable->OnUpArrow(self, pMsg);
+        nSubResult = self->OnUpArrow(pMsg);
         if (nSubResult == 1) {
           break;
         }
@@ -616,7 +616,7 @@ void __stdcall InputDialogPageDown(D2UIMouseMsgStrc * pMsg) {
 
       self = pDialogSub->pWidget;
       if (self) {
-        nSubResult = self->pVtable->OnDownArrow(self, pMsg);
+        nSubResult = self->OnDownArrow(pMsg);
         if (nSubResult == 1) {
           break;
         }
@@ -700,7 +700,7 @@ void __stdcall InputDialogKeyHandler(D2UIMouseMsgStrc * pMsg) {
       ::UIWidget* self;
       self = pDialogSub->pWidget;
       if (self) {
-        iResult = self->pVtable->OnChar(self, pMsg);
+        iResult = self->OnChar(pMsg);
         if (iResult) {
           return;
         }
@@ -751,17 +751,17 @@ void __stdcall ShutdownSystem() {
     gpDialogActual = 0;
 }
 
-static void InitDialog(D2DialogStrc * pDialog) {
+static inline void InitDialog(D2DialogStrc * pDialog) {
     memset(pDialog, 0, sizeof(*pDialog));
     pDialog->nBackgroundWidth = 0;
     pDialog->nBackgroundHeight = 0;
     pDialog->nSubCounter = 0;
     pDialog->nClickableCount = 0;
+    pDialog->nSelectedLine = -1;
+    pDialog->nHighlightStyle = 2;
     pDialog->pCoords2.x = 0;
     pDialog->pCoords2.y = 0;
     pDialog->pDialogSub = 0;
-    pDialog->nSelectedLine = -1;
-    pDialog->nHighlightStyle = 2;
 }
 
 // 1.14d mac: 000a32a7
@@ -825,16 +825,7 @@ D2DialogStrc * __fastcall AllocDialogStrcWithBackground(int32_t nX, int32_t nY, 
     memset(pDialog, 0, sizeof(*pDialog));
     pDialog->pPrev = gpDialogActual;
     gpDialogActual = pDialog;
-    memset(pDialog, 0, sizeof(*pDialog));
-    pDialog->nBackgroundWidth = 0;
-    pDialog->nBackgroundHeight = 0;
-    pDialog->nSubCounter = 0;
-    pDialog->nClickableCount = 0;
-    pDialog->nSelectedLine = -1;
-    pDialog->nHighlightStyle = 2;
-    pDialog->pCoords2.x = 0;
-    pDialog->pCoords2.y = 0;
-    pDialog->pDialogSub = 0;
+    InitDialog(pDialog);
     pDialog->fpDialogFunc1 = nfpDialogFunc;
     pDialog->fpDialogFunc2 = fpDialogFunc2;
     pDialog->nAutoLayout = 0;
@@ -893,18 +884,12 @@ D2DialogStrc * __fastcall AllocDialogStrc(int32_t nX, int32_t nY, fpDialogFunc f
     memset(pDialog, 0, sizeof(*pDialog));
     pDialog->pPrev = gpDialogActual;
     gpDialogActual = pDialog;
-    memset(pDialog, 0, sizeof(*pDialog));
+    InitDialog(pDialog);
     pDialog->pCoords.x = nX;
     pDialog->pCoords2.x = nX;
     pDialog->fpDialogFunc1 = fpDialogFunc1;
     pDialog->fpDialogFunc2 = fpDialogFunc2;
     pDialog->nAutoLayout = nAutoLayout;
-    pDialog->nBackgroundHeight = 0;
-    pDialog->nSubCounter = 0;
-    pDialog->nClickableCount = 0;
-    pDialog->nSelectedLine = -1;
-    pDialog->nHighlightStyle = 2;
-    pDialog->pDialogSub = 0;
     pDialog->pCoords.y = nY;
     pDialog->pCoords2.y = nY;
     pDialog->nLayoutMode = nLayoutMode;
@@ -1013,7 +998,7 @@ void __fastcall DrawBackground(D2DialogStrc * pDialog) {
       for (pSub = pDialog->pDialogSub; pSub; pSub = pSub->pNext) {
         self = pSub->pWidget;
         if (self) {
-          self->pVtable->Draw(self);
+          self->Draw();
         }
       }
 
@@ -1268,8 +1253,5 @@ void __fastcall AddStringData(D2DialogStrc * pDialog, uint16_t * szString, uint3
 void __stdcall ClearReceivedQuestAvailabilityPacket() {
     bReceivedQuestAvailabilityPacket = 0;
 }
-
-static void * keep_004b7150 = (0 ? (SelectFirstClickableLine(*(D2DialogStrc * *)0), (void *)0) : (void *)0);
-static void * keep_004b7bc0 = (0 ? (InitDialog(*(D2DialogStrc * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Client::UI::Dialog

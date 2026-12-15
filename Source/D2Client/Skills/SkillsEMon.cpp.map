@@ -1095,6 +1095,57 @@
           "Stack[0x4]:4"
         ]
       ]
+    },
+    {
+      "name": "CltDoFuncBaalCorpseExplosion",
+      "address": "004f1430",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004f1430"
+        }
+      ],
+      "namespace": "D2Client::SKILLS",
+      "calledFunctions": [
+        "CltDoFuncBaalCorpseExplosion",
+        "GetXPos",
+        "GetYPos",
+        "memset",
+        "UnitGetRoom",
+        "InitUnitFindData",
+        "UnitFindCullRange",
+        "CastAttack",
+        "GetTotalFrames",
+        "SetTotalFrames",
+        "SetCurrentFrame",
+        "FreeUnitFindData"
+      ],
+      "usedTypes": [
+        "D2RoomStrc",
+        "D2SeedStrc",
+        "D2SkillsTxt",
+        "D2UnitFindArgStrc",
+        "D2UnitFindDataStrc",
+        "D2UnitStrc",
+        "eD2Skills",
+        "eD2UnitType",
+        "int32_t"
+      ],
+      "dh": "11afcf34",
+      "paramStorage": [
+        [
+          "pUnit",
+          "ECX:4"
+        ],
+        [
+          "eSkill",
+          "EDX:4"
+        ],
+        [
+          "nSkillLvl",
+          "Stack[0x4]:4"
+        ]
+      ]
     }
   ]
 }

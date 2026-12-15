@@ -84,7 +84,7 @@ static void sPlaceAct5SpecialPresets(D2DrlgLevelStrc * pLevel) {
 
 // Checks if the grid cell at (nX, nY) is flagged, and if so spawns a preset at that location.
 // 1.14d mac: 0015d15e
-static BOOL __stdcall sSpawnPresetIfGridFlagged(D2DrlgLevelStrc * pLevel, D2DrlgLevelDataWildernessLevel * pWildData, int nX, int nY, int nPresetId) {
+static inline BOOL __stdcall sSpawnPresetIfGridFlagged(D2DrlgLevelStrc * pLevel, D2DrlgLevelDataWildernessLevel * pWildData, int nX, int nY, int nPresetId) {
     uint32_t nGridFlags = DrlgGrid::GetGridFlags(&pWildData->sGridOutdoor, nX, nY);
     if (nGridFlags & 0x400) {
       Outdoors::SpawnOutdoorLevelPresetEx(pLevel, nX, nY, nPresetId, pLevel->eD2LevelId == 0x6e ? 0x1U : 0xffffffff, 0);
@@ -101,26 +101,20 @@ void __stdcall PlaceAct5BorderPresets(D2DrlgLevelStrc * pLevel) {
     int nXIter;
     D2DrlgLevelDataWildernessLevel* pWildData = pLevel->pDrlgLevelData.pDrlgLevelOutdoorsData;
     for (nXCur = 0; nXCur < pWildData->nGridCoordsWidth; nXCur++) {
-      nGridFlags = DrlgGrid::GetGridFlags(&pWildData->sGridOutdoor, nXCur, 0);
-      if (nGridFlags & 0x400) {
-        Outdoors::SpawnOutdoorLevelPresetEx(pLevel, nXCur, 0, 0x38d, pLevel->eD2LevelId == 0x6e ? 0x1U : 0xffffffff, 0);
+      if (sSpawnPresetIfGridFlagged(pLevel, pWildData, nXCur, 0, 0x38d)) {
         break;
       }
     }
 
     nXCur = pWildData->nGridCoordsHeight - 2;
     for (nXIter = 0; nXIter < pWildData->nGridCoordsWidth; nXIter++) {
-      nGridFlags = DrlgGrid::GetGridFlags(&pWildData->sGridOutdoor, nXIter, nXCur);
-      if (nGridFlags & 0x400) {
-        Outdoors::SpawnOutdoorLevelPresetEx(pLevel, nXIter, nXCur, 0x38c, pLevel->eD2LevelId == 0x6e ? 0x1U : 0xffffffff, 0);
+      if (sSpawnPresetIfGridFlagged(pLevel, pWildData, nXIter, nXCur, 0x38c)) {
         break;
       }
     }
 
     for (nXCur = 0; nXCur < pWildData->nGridCoordsHeight; nXCur++) {
-      nGridFlags = DrlgGrid::GetGridFlags(&pWildData->sGridOutdoor, 0, nXCur);
-      if (nGridFlags & 0x400) {
-        Outdoors::SpawnOutdoorLevelPresetEx(pLevel, 0, nXCur, 0x38e, pLevel->eD2LevelId == 0x6e ? 0x1U : 0xffffffff, 0);
+      if (sSpawnPresetIfGridFlagged(pLevel, pWildData, 0, nXCur, 0x38e)) {
         break;
       }
     }
@@ -556,9 +550,5 @@ void __fastcall InitAct5OutdoorLevel(D2DrlgLevelStrc * pLevel) {
     sPlaceAct5BloodyFoothillsRandomPresets(pLevel);
     PlaceAct5SceneryPresets(pLevel);
 }
-
-static void * keep_0067db00 = (0 ? (sSpawnPresetIfGridFlagged(*(D2DrlgLevelStrc * *)0, *(D2DrlgLevelDataWildernessLevel * *)0, *(int *)0, *(int *)0, *(int *)0), (void *)0) : (void *)0);
-static void * keep_0067dca0 = (0 ? (MarkFrigidHighlandsExitInline(*(D2DrlgLevelStrc * *)0), (void *)0) : (void *)0);
-static void * keep_0067e210 = (0 ? (SpawnFoothillsVariantInline(*(D2DrlgLevelStrc * *)0, *(int *)0, *(int *)0), (void *)0) : (void *)0);
 
 } // namespace D2Common::Drlg::OutSiege

@@ -13,13 +13,6 @@
 
 namespace Bnclient::SRP {
 
-// Returns _time32(pTime) with pTime passed in EAX (CRT inline time() copy).
-// Provenance: asm 00527db0..00527db9; unreferenced in 1.14d.
-static __time32_t __stdcall GetTime32(__time32_t * pTime) {
-    __time32_t _Var1 = _time32(pTime);
-    return _Var1;
-}
-
 // In-place constructor for the SRP context: zeroes bInitialized (+0) and nBytesAvailable (+0x48). It is MOV EAX,ECX / two stores / RET, i.e. the C++ ABI contract of returning `this` in EAX, and its sole caller CreateContext @005281c0 stores that return into *ppSrp. Typed void, the decompiler dropped EAX and emitted `*ppSrp = <uninitialised local>` - which put a stack address into the global g_pSrpContext and made the Battle.net teardown free garbage on the way into the main menu.
 D2Srp * __fastcall ConstructContext(D2Srp * pSrp) {
     pSrp->bInitialized = 0;
@@ -27,17 +20,17 @@ D2Srp * __fastcall ConstructContext(D2Srp * pSrp) {
     return pSrp;
 }
 
-// Seeds the SRP random pool. Fills a 12-byte frame run sSeedEntropy {_time32(), dwSeed, rand()} (D2SrpSeedEntropyStrc),
+// Seeds the SRP random pool. Fills a 12-byte frame run sSeedEntropy {time(), dwSeed, rand()} (D2SrpSeedEntropyStrc),
 // calls srand(dwSeed) then rand(), SHA1s those 12 bytes into aRandomPoolA (this+0xc), copies
 // the 20-byte digest to aRandomPoolB (this+0x20), and clears aOutputBuffer (20 bytes) and nBytesAvailable.
 // Provenance: 1.14d asm 00527dd0..00527e60 (SHA1_Update(ctx, &sSeedEntropy, 0xc) at 00527e0c..00527e14).
-// The length is the record's size, 0xc on a 32-bit target; where the C library's __time32_t is a
-// 64-bit long the record is 16 bytes, and all of it is hashed.
+// The length is the record's size, 0xc with the original's 32-bit time_t; where time_t has
+// 64 bits the record is 16 bytes, and all of it is hashed.
 // 1.14d mac: 002f8bca
 void __thiscall InitRandomState(D2Srp * pThis, uint32_t dwSeed) {
     D2SrpSeedEntropyStrc sSeedEntropy;
     D2BnSha1ContextStrc aShaCtx;
-    _time32(&sSeedEntropy.tTime);
+    time(&sSeedEntropy.tTime);
     sSeedEntropy.dwSeed = dwSeed;
     srand(dwSeed);
     sSeedEntropy.nRand = rand();
@@ -257,6 +250,22 @@ D2Srp * * __fastcall CreateContext(D2Srp * * ppSrp) {
     return ppSrp;
 }
 
+} // namespace Bnclient::SRP
+
+namespace Bnclient {
+
+void __fastcall SrpFreeContext(D2Srp * * ppContext) {
+    if (!*ppContext) {
+      return;
+    }
+
+    Storm::Source::SMem::SMemFree(*ppContext, "delete", -1, 0);
+}
+
+} // namespace Bnclient
+
+namespace Bnclient::SRP {
+
 BOOL __thiscall ExportPublicValues(D2Srp * * ppSrp, uint32_t * pnGeneratorLen, void * pGeneratorOut, uint32_t * pnModulusLen, void * pModulusOut) {
     if (!(*ppSrp)->bInitialized) {
       return 0;
@@ -442,7 +451,5 @@ void __stdcall GlobalInit() {
 void AtexitCleanup() {
     SrpFreeContext(&g_pSrpContext);
 }
-
-static void * keep_00527db0 = (0 ? (GetTime32(*(__time32_t * *)0), (void *)0) : (void *)0);
 
 } // namespace Bnclient::SRP

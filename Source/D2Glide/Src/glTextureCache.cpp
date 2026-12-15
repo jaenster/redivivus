@@ -82,8 +82,9 @@ static void sGlTexCacheAppendNodeToTail(GlTextureCacheStrc * pCache, GlTextureCa
     pCache->pActiveTail = pNode;
 }
 
-// Appends a node to the tail of the free list. Unreferenced in 1.14d.
-static void GlTexCacheAppendNodeToFreeTail(GlTextureCacheStrc * pCache, GlTextureCacheNodeStrc * pNode) {
+// Appends a node to the tail of the free list.
+// 0050ea60 is the out-of-line copy, with no callers; GlTexCacheEvictLRU and GlTexCacheEnsureCapacity expand it.
+static inline void GlTexCacheAppendNodeToFreeTail(GlTextureCacheStrc * pCache, GlTextureCacheNodeStrc * pNode) {
     if (!pCache->pFreeHead) {
       pCache->pFreeHead = pNode;
     } else {
@@ -94,8 +95,9 @@ static void GlTexCacheAppendNodeToFreeTail(GlTextureCacheStrc * pCache, GlTextur
     pCache->pFreeTail = pNode;
 }
 
-// Unlinks and returns the head of the active list, or NULL when it is empty. Unreferenced in 1.14d.
-static GlTextureCacheNodeStrc * GlTexCachePopActiveHead(GlTextureCacheStrc * pCache) {
+// Unlinks and returns the head of the active list, or NULL when it is empty.
+// 0050ea80 is the out-of-line copy, with no callers; GlTexCacheEvictLRU and GlTexCacheEnsureCapacity expand it.
+static inline GlTextureCacheNodeStrc * GlTexCachePopActiveHead(GlTextureCacheStrc * pCache) {
     GlTextureCacheNodeStrc* pNode = pCache->pActiveHead;
     if (!pNode) {
       return nullptr;
@@ -114,8 +116,9 @@ static GlTextureCacheNodeStrc * GlTexCachePopActiveHead(GlTextureCacheStrc * pCa
     return pNode;
 }
 
-// Unlinks and returns the head of the free list, or NULL when it is empty. Unreferenced in 1.14d.
-static GlTextureCacheNodeStrc * GlTexCachePopFreeHead(GlTextureCacheStrc * pCache) {
+// Unlinks and returns the head of the free list, or NULL when it is empty.
+// 0050eab0 is the out-of-line copy, with no callers; sGlTexCacheAllocNode expands it.
+static inline GlTextureCacheNodeStrc * GlTexCachePopFreeHead(GlTextureCacheStrc * pCache) {
     GlTextureCacheNodeStrc* pNode = pCache->pFreeHead;
     if (!pNode) {
       return nullptr;
@@ -175,19 +178,8 @@ static int sGlTexCacheAllocNode(GlTextureCacheStrc * pCache) {
       return 0;
     }
 
-    GlTextureCacheNodeStrc* pNode = pCache->pFreeHead;
+    GlTextureCacheNodeStrc* pNode = GlTexCachePopFreeHead(pCache);
     if (pNode) {
-      GlTextureCacheNodeStrc* pNewFreeHead;
-      pNewFreeHead = pNode->pNext;
-      pCache->pFreeHead = pNewFreeHead;
-      if (pNewFreeHead) {
-        pNewFreeHead->pPrev = 0;
-      } else {
-        pCache->pFreeTail = 0;
-      }
-
-      pNode->pNext = 0;
-      pNode->pPrev = 0;
       if (!pCache->pActiveHead) {
         pCache->nUsedCount++;
         pCache->pActiveHead = pNode;
@@ -238,35 +230,14 @@ void __fastcall GlTexCacheEvictLRU(GlTextureCacheStrc * pCache) {
       return;
     }
 
-    GlTextureCacheNodeStrc* pEvictNode = pCache->pActiveHead;
+    GlTextureCacheNodeStrc* pEvictNode = GlTexCachePopActiveHead(pCache);
     if (pEvictNode) {
-      GlTextureCacheNodeStrc* pNextNode;
-      pNextNode = pEvictNode->pNext;
-      pCache->pActiveHead = pNextNode;
-      if (pNextNode) {
-        pNextNode->pPrev = 0;
-      } else {
-        pCache->pActiveTail = 0;
-      }
-
-      GlTextureCacheNodeStrc** ppLink = &pEvictNode->pNext;
-      ppLink[0] = 0;
-      ppLink[1] = 0;
       if (pEvictNode->pHashTable) {
         pEvictNode->pHashTable->aModes[pEvictNode->nHashIndex].nSizeClass = 0;
         pEvictNode->pHashTable->aModes[pEvictNode->nHashIndex].nCacheNode = 0;
         pEvictNode->pHashTable = 0;
       }
-      if (!pCache->pFreeHead) {
-        pCache->nUsedCount--;
-        pCache->pFreeHead = pEvictNode;
-        pCache->pFreeTail = pEvictNode;
-        return;
-      }
-
-      pCache->pFreeTail->pNext = pEvictNode;
-      pEvictNode->pPrev = pCache->pFreeTail;
-      pCache->pFreeTail = pEvictNode;
+      GlTexCacheAppendNodeToFreeTail(pCache, pEvictNode);
     }
 
     pCache->nUsedCount--;
@@ -294,36 +265,17 @@ void __fastcall GlTexCacheDestroy(GlTextureCacheStrc * pCacheData, GlTextureCach
 // Ensures cache has free capacity by allocating a node. If cache is full, evicts LRU entry first.
 int __fastcall GlTexCacheEnsureCapacity(GlTextureCacheStrc * pCache) {
     GlTextureCacheNodeStrc* pEvictNode;
-    GlTextureCacheNodeStrc* pNextNode;
     int nAllocResult = sGlTexCacheAllocNode(pCache);
     while (!nAllocResult) {
       if (pCache->nUsedCount) {
-        pEvictNode = pCache->pActiveHead;
+        pEvictNode = GlTexCachePopActiveHead(pCache);
         if (pEvictNode) {
-          pNextNode = pEvictNode->pNext;
-          pCache->pActiveHead = pNextNode;
-          if (pNextNode) {
-            pNextNode->pPrev = 0;
-          } else {
-            pCache->pActiveTail = 0;
-          }
-
-          GlTextureCacheNodeStrc** ppLink = &pEvictNode->pNext;
-          ppLink[0] = 0;
-          ppLink[1] = 0;
           if (pEvictNode->pHashTable) {
             pEvictNode->pHashTable->aModes[pEvictNode->nHashIndex].nSizeClass = 0;
             pEvictNode->pHashTable->aModes[pEvictNode->nHashIndex].nCacheNode = 0;
             pEvictNode->pHashTable = 0;
           }
-          if (!pCache->pFreeHead) {
-            pCache->pFreeHead = pEvictNode;
-          } else {
-            pCache->pFreeTail->pNext = pEvictNode;
-            pEvictNode->pPrev = pCache->pFreeTail;
-          }
-
-          pCache->pFreeTail = pEvictNode;
+          GlTexCacheAppendNodeToFreeTail(pCache, pEvictNode);
         }
 
         pCache->nUsedCount--;
@@ -335,7 +287,4 @@ int __fastcall GlTexCacheEnsureCapacity(GlTextureCacheStrc * pCache) {
     return nAllocResult;
 }
 
-static void * keep_0050ea60 = (0 ? (GlTexCacheAppendNodeToFreeTail(*(GlTextureCacheStrc * *)0, *(GlTextureCacheNodeStrc * *)0), (void *)0) : (void *)0);
-static void * keep_0050ea80 = (0 ? (GlTexCachePopActiveHead(*(GlTextureCacheStrc * *)0), (void *)0) : (void *)0);
-static void * keep_0050eab0 = (0 ? (GlTexCachePopFreeHead(*(GlTextureCacheStrc * *)0), (void *)0) : (void *)0);
 } // namespace D2Glide::glTextureCache

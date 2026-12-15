@@ -164,14 +164,6 @@ void __fastcall SendSummonLog(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2PetArgS
     GAME::SCmd::SendUpdatePet(UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlayerPets.cpp", 0x43), '\0', pPetArgs->nPetType, pPetArgs->nPetGUID, pPetArgs->nOwnerGUID, pPetArgs->nPetClassId);
 }
 
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_8(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlagsEx >> 8 & 1;
-}
-
 // 1.14d mac: 001f95b3
 static void sKillHandlerPet(DWORD nUid, ::SGAMEDATA * pGame) {
     D2ModeChangeStrc killData;
@@ -180,7 +172,7 @@ static void sKillHandlerPet(DWORD nUid, ::SGAMEDATA * pGame) {
     if (!pUnit) {
       return;
     }
-    if (FlagBit_D2UnitStrc_eUnitFlagsEx_8(pUnit)) {
+    if (D2Common::Units::CheckFlagWithMask(pUnit, UNITFLAGEX_HASBEENDELETED)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x5a);
       exit(-1);
     }
@@ -490,7 +482,7 @@ BOOL __fastcall PetsResummonPetByUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
           memset(&sPetArgs, 0, sizeof(sPetArgs));
           sPetArgs.nPetType = nPetType;
           sPetArgs.nPetGUID = pPet->nPetGUID;
-          sPetArgs.nPetClassId = (uint16_t)D2Common::Units::GetClassIdInline(pPetUnit);
+          sPetArgs.nPetClassId = (uint16_t)D2Common::Units::GetClassId(pPetUnit);
           sPetArgs.nOwnerGUID = D2Common::Units::GetGUIDInline(pUnit);
           sPetArgs.nSeed = pPet->pPetData.nSeed;
           sPetArgs.nNameId = pPet->pPetData.nNameId;
@@ -1073,8 +1065,8 @@ void __fastcall SendAllyInfo(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
 }
 
 // The body of GetUnitPetByTypeId, expanded where the original expands it.
-// codegen-chosen: forced-inline twin of an out-of-line function
-static D2_FORCEINLINE D2UnitStrc * PLAYERPETS_GetFirstPetInline(::SGAMEDATA * pGame, D2UnitStrc * pUnit, ePetType nePetType, int32_t bIncludeDead) {
+// codegen-chosen: inline copy of GetUnitPetByTypeId for the pet group check
+static inline D2UnitStrc * PLAYERPETS_GetFirstPetInline(::SGAMEDATA * pGame, D2UnitStrc * pUnit, ePetType nePetType, int32_t bIncludeDead) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
     if (!(pPlayerData && (int)nePetType >= 0 && (int)nePetType < D2Common::ITEMS::Items::sgptDataTable->nTxtPetTypeSize && pPlayerData->pPets)) {
       return nullptr;
@@ -1351,7 +1343,7 @@ static BOOL __stdcall sKillPetOnRecast(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
 // Handles re-cast of a summoning skill onto an existing pet unit (pPet may be null for a fresh summon). Removes conflicting pets by group, trims excess via PetsSetMaxAndTrimExcess, checks for valid recast via KillPetOnRecast, then iterates all units calling SummonAndAssign to bind the new/existing minion to the owner. pPet==null summons a fresh minion; non-null re-assigns the specified monster.
 // 1.14d mac: 001f9b42
 void __fastcall SkillResummonPet(::SGAMEDATA * pGame, D2UnitStrc * pOwner, D2UnitStrc * pPet, int32_t nPetTypeId, int32_t nSkillCalc) {
-    if (D2Common::Units::GetTypeInline(pOwner) != UNIT_PLAYER) {
+    if (D2Common::Units::GetType(pOwner) != UNIT_PLAYER) {
       return;
     }
 
@@ -1380,7 +1372,7 @@ void __fastcall SkillResummonPet(::SGAMEDATA * pGame, D2UnitStrc * pOwner, D2Uni
       memset(&sPetArgs, 0, sizeof(sPetArgs));
       sPetArgs.nPetType = nPetTypeId;
       sPetArgs.nPetGUID = D2Common::Units::GetGUIDInline(pPet);
-      sPetArgs.nPetClassId = (uint16_t)D2Common::Units::GetClassIdInline(pPet);
+      sPetArgs.nPetClassId = (uint16_t)D2Common::Units::GetClassId(pPet);
       sPetArgs.nOwnerGUID = UnitGetId(pOwner);
       UNIT::SUnit::IterateAllUnits(pGame, (fpSUnitIterateCallback)SendPetUpdateCallback, &sPetArgs);
     }

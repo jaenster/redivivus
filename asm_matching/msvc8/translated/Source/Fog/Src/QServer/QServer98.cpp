@@ -253,7 +253,7 @@ BOOL __fastcall CreateSocketOnline(D2QServerStrc * pQServer, u_short nPort) {
     ioctlsocket(s, -0x7ffb9982, &ulNonBlocking);
     memset(&bindAddr, 0, sizeof(bindAddr));
     bindAddr.sa_family = 2;
-    *(u_short*)bindAddr.sa_data = ntohs(nPort);
+    *(u_short*)bindAddr.sa_data = htons(nPort);
     pQServer->aListenPorts[0] = nPort;
     if (_Wrappers::bind(pQServer->aListenSockets[0], &bindAddr, 0x10) == -1) {
       Safesock::CloseSocket(s);
@@ -274,7 +274,5 @@ BOOL __fastcall CreateSocketOnline(D2QServerStrc * pQServer, u_short nPort) {
     ErrorManager::RegisterThread(pQServer->aAcceptThreadIds[0], hThread);
     return 1;
 }
-
-static void * keep_006c3440 = (0 ? (AllocConnectionStruct(*(int *)0, *(in_addr *)0, *(D2QServerStrc * *)0), (void *)0) : (void *)0);
 
 }}}} // namespace Fog::Src::QServer::QServer98

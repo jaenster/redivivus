@@ -58,7 +58,7 @@ void __stdcall UpdateGlobalAlwaysRun() {
 }
 
 // 1.14d mac: 000dae51
-static void sDrawBackground(int32_t nPanelSection) {
+static inline void sDrawBackground(int32_t nPanelSection) {
     int nXOffset;
     D2GfxDataStrc sGfxData;
     if (!nPanelSection) {
@@ -814,42 +814,22 @@ static void sHandleMouseHover(int32_t nLayout) {
 
 // 1.14d mac: 000dab1f
 void __stdcall DrawMiniPanel() {
-    D2GfxDataStrc sGfxData;
-    int nButtonX;
     BOOL bLeftOpen = IsLeftScreenOpen();
     BOOL bRightOpen = IsRightScreenOpen();
     if (bLeftOpen && !bRightOpen) {
-      memset(&sGfxData, 0, sizeof(sGfxData));
-      sGfxData.pDC6 = gpMiniPanelBackgroundDC6;
-      if (gbMiniPanelSinglePlayer) {
-        nButtonX = ui::ScreenSizeX / 2 + 0x38;
-      } else {
-        nButtonX = ui::ScreenSizeX / 2 + 0x23;
-      }
-
-      D2gfx::D2GFX::DrawImage(&sGfxData, nButtonX - 2, Inv::ScreenSizeY - 0x2f, -1, DRAW_SOLID, nullptr);
+      sDrawBackground(3);
       sCalcButtonPositions(3);
       DrawAllButtons(1);
       sHandleMouseHover(3);
       gnMiniPanelMouseOverButton = 0;
     } else if (!bLeftOpen && !bRightOpen) {
-      memset(&sGfxData, 0, sizeof(sGfxData));
-      sGfxData.pDC6 = gpMiniPanelBackgroundDC6;
-      if (gbMiniPanelSinglePlayer) {
-        nButtonX = ui::ScreenSizeX / 2 - 0x4a;
-      } else {
-        nButtonX = ui::ScreenSizeX / 2 - 0x54;
-      }
-
-      D2gfx::D2GFX::DrawImage(&sGfxData, nButtonX - 3, Inv::ScreenSizeY - 0x2f, -1, DRAW_SOLID, nullptr);
+      sDrawBackground(2);
       sCalcButtonPositions(2);
       DrawAllButtons(1);
       sHandleMouseHover(2);
       gnMiniPanelMouseOverButton = 0;
     } else if (!bLeftOpen) {
-      memset(&sGfxData, 0, sizeof(sGfxData));
-      sGfxData.pDC6 = gpMiniPanelBackgroundDC6;
-      D2gfx::D2GFX::DrawImage(&sGfxData, ui::ScreenSizeX / 2 - 0xcd, Inv::ScreenSizeY - 0x2f, -1, DRAW_SOLID, nullptr);
+      sDrawBackground(1);
       sCalcButtonPositions(1);
       DrawAllButtons(1);
       sHandleMouseHover(1);
@@ -860,7 +840,5 @@ void __stdcall DrawMiniPanel() {
       gnMiniPanelMouseOverButton = 1;
     }
 }
-
-static void * keep_0047e770 = (0 ? (sDrawBackground(*(int32_t *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Client::UI::MiniPanel

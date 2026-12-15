@@ -18,7 +18,7 @@
 #include "Source/D2Game/Quests/QUESTS.inline.h"
 #include "Source/D2Headers/D2UnitAccess.h"
 
-using ::D2Common::Units::GetClassIdInline;
+using ::D2Common::Units::GetClassId;
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -407,7 +407,7 @@ void __fastcall SendQuestStatePacket(D2UnitStrc * pUnit) {
     GAME::SCmd::SendQuestState(pClient, &abyPacketBuf);
 }
 
-using ::D2Common::Units::GetTypeInline;
+using ::D2Common::Units::GetType;
 
 // A1Q4 — Q04_DespawnRogueGuards (per-monster iterate callback).
 // For each Rogue guard monster (classId 0x92) escorting/blocking near Tristram:
@@ -421,7 +421,7 @@ BOOL __fastcall RemoveCainFromTristram(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
     if (!pUnit || UnitGetClass(pUnit) != 0x92) {
       return 0;
     }
-    if (GetTypeInline(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
+    if (GetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
       pMonsterAi = pUnit->pUnitData.pUnitDataMonster->pMonsterAi;
     } else {
       pMonsterAi = 0;
@@ -1085,7 +1085,7 @@ BOOL __fastcall OperateFuncOpenCainGibbet(D2ObjectOperateFnArg * pOperation) {
 void __fastcall InitFuncCairnStone(D2ObjectInitFnArg * pInitArg) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pInitArg->pGame, QUESTINT_TheSearchForCain);
     if (pQuestData) {
-      int32_t nClassId = GetClassIdInline(pInitArg->pObject);
+      int32_t nClassId = GetClassId(pInitArg->pObject);
       D2QuestDataA1Q4Strc* pA1Q4Data = pQuestData->pQuestSpecificData.pA1Q4;
       if (pQuestData->bIsNotIntroduction && !pA1Q4Data->sSub.bStonesRestorePending) {
         if (pA1Q4Data->sSub.bStonesSolved) {

@@ -4,6 +4,52 @@
   "file": "Source/D2Launch/Src/CharSel.cpp",
   "functions": [
     {
+      "name": "time",
+      "address": "004379c0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004379c0"
+        }
+      ],
+      "calledFunctions": [
+        "_time32"
+      ],
+      "usedTypes": [
+        "time_t"
+      ],
+      "paramStorage": [
+        [
+          "_Time",
+          "EAX:4"
+        ]
+      ]
+    },
+    {
+      "name": "TestFlag0x20",
+      "address": "004379d0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004379d0"
+        }
+      ],
+      "namespace": "D2Launch::MainMenus",
+      "calledFunctions": [
+        "TestFlag0x20"
+      ],
+      "usedTypes": [
+        "uint32_t"
+      ],
+      "dh": "6879bff7",
+      "paramStorage": [
+        [
+          "dwFlags",
+          "ECX:4"
+        ]
+      ]
+    },
+    {
       "name": "MainMenuGetRealmNameIfValid",
       "address": "00437a00",
       "lines": [
@@ -359,10 +405,10 @@
       "namespace": "D2Launch::CharSel",
       "calledFunctions": [
         "sGetDaysUntilExpiry",
-        "_time32"
+        "time"
       ],
       "usedTypes": [
-        "__time32_t",
+        "time_t",
         "uint32_t"
       ],
       "dh": "a37b0db5",
@@ -400,13 +446,12 @@
         "win2Unicode",
         "strcpy",
         "toUnicode",
-        "_time32",
-        "sprintf"
+        "time"
       ],
       "usedTypes": [
         "D2CharSelStrc",
         "WCHAR",
-        "__time32_t",
+        "time_t",
         "eD2PlayerClassID",
         "int32_t",
         "uint16_t",
@@ -1241,7 +1286,7 @@
         "ShowPopupWithCancel"
       ],
       "usedTypes": [
-        "D2BNetGatewayAccessStr",
+        "BNGatewayAccess",
         "D2WinTextBox",
         "D2WinTimer",
         "WCHAR",
@@ -1731,31 +1776,13 @@
         "SetMusicEnabled"
       ],
       "usedTypes": [
-        "D2BNetGatewayAccessStr",
+        "BNGatewayAccess",
         "D2WinTextBox",
         "D2WinTimer",
         "WCHAR",
         "int32_t"
       ],
       "dh": "ce848aa4"
-    },
-    {
-      "name": "StaticInitBetaRealmNames",
-      "address": "006ca940",
-      "lines": [
-        {
-          "line": 1,
-          "address": "006ca940"
-        }
-      ],
-      "namespace": "D2Launch::CharSel",
-      "calledFunctions": [
-        "StaticInitBetaRealmNames"
-      ],
-      "usedTypes": [
-        "WCHAR"
-      ],
-      "dh": "64b219b0"
     },
     {
       "name": "OnPressLoadCharListForPreferredRealm",
@@ -1890,6 +1917,24 @@
           "Stack[0x4]:4"
         ]
       ]
+    },
+    {
+      "name": "StaticInitBetaRealmNames",
+      "address": "006ca940",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006ca940"
+        }
+      ],
+      "namespace": "D2Launch::CharSel",
+      "calledFunctions": [
+        "StaticInitBetaRealmNames"
+      ],
+      "usedTypes": [
+        "WCHAR"
+      ],
+      "dh": "64b219b0"
     }
   ]
 }

@@ -14,8 +14,8 @@
 
 namespace D2Common::Drlg {
 
-// sGetSecondaryFloorGridFlags (0066f350) as the game expands it in sMatchSubTileTypes.
-static inline int DRLGOUTDOOR_GetSecondaryFloorGridFlagsInline(int32_t nGridX, int32_t nGridY, D2LvlSubTxt * pLvlSub) {
+// A sub-tile with no floor layer has no secondary floor flags. (0066f350)
+static inline int __stdcall sGetSecondaryFloorGridFlags(int32_t nGridX, int32_t nGridY, D2LvlSubTxt * pLvlSub) {
     if (pLvlSub->pDrlgFile->nFloorLayers) {
       return DrlgGrid::GetGridFlags(&pLvlSub->pFloorGrid, nGridX, nGridY);
     }
@@ -27,14 +27,13 @@ static inline int DRLGOUTDOOR_GetSecondaryFloorGridFlagsInline(int32_t nGridX, i
 
 namespace D2Common::Drlg::Outdoors {
 
-// sGetPrimaryWallGridFlags (0066f380) as the game expands it in sMatchSubTileTypes.
-static inline int DRLGOUTDOOR_GetPrimaryWallGridFlagsInline(int32_t nGridX, int32_t nGridY, D2LvlSubTxt * pLvlSub) {
+// Wall flags come from the first wall layer of the sub-tile. (0066f380)
+static inline int __stdcall sGetPrimaryWallGridFlags(int32_t nGridX, int32_t nGridY, D2LvlSubTxt * pLvlSub) {
     if (pLvlSub->pDrlgFile->nWallLayers) {
       return DrlgGrid::GetGridFlags(&pLvlSub->pWallGrid[0], nGridX, nGridY);
     }
 
     return 0;
 }
-
 
 } // namespace D2Common::Drlg::Outdoors

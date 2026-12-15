@@ -4,236 +4,6 @@
   "file": "Source/D2Common/Merc.cpp",
   "functions": [
     {
-      "name": "sGetWeaponAnimIndex",
-      "address": "006632c0",
-      "lines": [
-        {
-          "line": 1,
-          "address": "006632c0"
-        }
-      ],
-      "namespace": "D2Common::Merc",
-      "calledFunctions": [
-        "sGetWeaponAnimIndex",
-        "GetWeaponClassWithTransform"
-      ],
-      "usedTypes": [
-        "D2UnitStrc",
-        "int32_t"
-      ],
-      "dh": "8736b307",
-      "paramStorage": [
-        [
-          "pUnit",
-          "EAX:4"
-        ]
-      ]
-    },
-    {
-      "name": "GetMonsterSequenceTable",
-      "address": "00663310",
-      "lines": [
-        {
-          "line": 1,
-          "address": "00663310"
-        }
-      ],
-      "namespace": "D2Common::Merc",
-      "calledFunctions": [
-        "GetMonsterSequenceTable",
-        "GetCurrentSkill",
-        "GetSequenceId",
-        "sGetWeaponAnimIndex",
-        "GetInstructionPointer",
-        "UnrecoverableInternalErrorHalt",
-        "exit",
-        "MonStatsGetLine",
-        "GetMonsterSequenceTableByIndex"
-      ],
-      "usedTypes": [
-        "D2MonSeqMonsterTbls",
-        "D2MonStatsTxt",
-        "D2SkillStrc",
-        "D2UnitStrc",
-        "eD2UnitType",
-        "int32_t",
-        "uint32_t"
-      ],
-      "dh": "2994ba84",
-      "paramStorage": [
-        [
-          "pUnit",
-          "ESI:4"
-        ]
-      ]
-    },
-    {
-      "name": "GetSequenceTxt",
-      "address": "006633b0",
-      "lines": [
-        {
-          "line": 1,
-          "address": "006633b0"
-        }
-      ],
-      "namespace": "D2Common::Merc",
-      "calledFunctions": [
-        "GetSequenceTxt",
-        "GetMonsterSequenceTable"
-      ],
-      "usedTypes": [
-        "D2MonSeqMonsterTbls",
-        "D2MonSeqTxt",
-        "D2UnitStrc"
-      ],
-      "dh": "2226ee0f",
-      "paramStorage": [
-        [
-          "pUnit",
-          "Stack[0x4]:4"
-        ]
-      ]
-    },
-    {
-      "name": "GetCounter1",
-      "address": "006633d0",
-      "lines": [
-        {
-          "line": 1,
-          "address": "006633d0"
-        }
-      ],
-      "namespace": "D2Common::Merc",
-      "calledFunctions": [
-        "GetCounter1",
-        "GetMonsterSequenceTable"
-      ],
-      "usedTypes": [
-        "D2MonSeqMonsterTbls",
-        "D2UnitStrc",
-        "int32_t"
-      ],
-      "dh": "3188fba6",
-      "paramStorage": [
-        [
-          "pUnit",
-          "Stack[0x4]:4"
-        ]
-      ]
-    },
-    {
-      "name": "GetCounter2",
-      "address": "006633f0",
-      "lines": [
-        {
-          "line": 1,
-          "address": "006633f0"
-        }
-      ],
-      "namespace": "D2Common::Merc",
-      "calledFunctions": [
-        "GetCounter2",
-        "GetMonsterSequenceTable"
-      ],
-      "usedTypes": [
-        "D2MonSeqMonsterTbls",
-        "D2UnitStrc",
-        "int32_t"
-      ],
-      "dh": "2bf75f7c",
-      "paramStorage": [
-        [
-          "pUnit",
-          "Stack[0x4]:4"
-        ]
-      ]
-    },
-    {
-      "name": "AnimGetSequenceFrameInfo",
-      "address": "00663410",
-      "lines": [
-        {
-          "line": 1,
-          "address": "00663410"
-        }
-      ],
-      "namespace": "D2Common::Merc",
-      "calledFunctions": [
-        "AnimGetSequenceFrameInfo"
-      ],
-      "usedTypes": [
-        "D2MonSeqTxt",
-        "int32_t",
-        "uint32_t",
-        "uint8_t"
-      ],
-      "dh": "161ac9dc",
-      "paramStorage": [
-        [
-          "pSeqData",
-          "Stack[0x4]:4"
-        ],
-        [
-          "nStartFrame",
-          "Stack[0x8]:4"
-        ],
-        [
-          "nEndFrame",
-          "Stack[0xc]:4"
-        ],
-        [
-          "pnMode",
-          "Stack[0x10]:4"
-        ],
-        [
-          "pnFrame",
-          "Stack[0x14]:4"
-        ],
-        [
-          "pnDirection",
-          "Stack[0x18]:4"
-        ],
-        [
-          "pnEvent",
-          "Stack[0x1c]:4"
-        ]
-      ]
-    },
-    {
-      "name": "AnimGetEventFrame",
-      "address": "006634c0",
-      "lines": [
-        {
-          "line": 1,
-          "address": "006634c0"
-        }
-      ],
-      "namespace": "D2Common::Merc",
-      "calledFunctions": [
-        "AnimGetEventFrame"
-      ],
-      "usedTypes": [
-        "D2MonSeqTxt",
-        "int32_t",
-        "uint32_t"
-      ],
-      "dh": "ce9c5b1a",
-      "paramStorage": [
-        [
-          "pSeqData",
-          "Stack[0x4]:4"
-        ],
-        [
-          "nFrameIdx",
-          "Stack[0x8]:4"
-        ],
-        [
-          "pnEvent",
-          "Stack[0xc]:4"
-        ]
-      ]
-    },
-    {
       "name": "GenerateStatsFromSeed",
       "address": "006634f0",
       "lines": [
@@ -295,6 +65,30 @@
         [
           "nIndex",
           "ECX:4"
+        ]
+      ]
+    },
+    {
+      "name": "FieldTblsAllocPlayerData",
+      "address": "00663740",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00663740"
+        }
+      ],
+      "namespace": "D2Common::Txt::Cube",
+      "calledFunctions": [
+        "FieldTblsAllocPlayerData"
+      ],
+      "usedTypes": [
+        "D2UnitStrc"
+      ],
+      "dh": "fcecab4b",
+      "paramStorage": [
+        [
+          "dwUnused",
+          "Stack[0x4]:4"
         ]
       ]
     },

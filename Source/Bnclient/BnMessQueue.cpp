@@ -26,11 +26,6 @@ static_assert(sizeof(void*) != 4 || sizeof(::BnMessQueue) == 0x12c, "D2_NEW_AT(B
 
 namespace Bnclient {
 
-// JMP thunk
-void __stdcall ShutdownThunk() {
-    ::Bnclient::Shutdown();
-}
-
 // Initializes Battle.net message queue. Resets global queue pointers (nLobbyChatCurrentMessage, nLobbyChatQueueMessages), connection state flag, and critical section for thread-safe queue access.
 // 1.14d mac: 000557ec
 void __stdcall Init() {

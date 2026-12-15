@@ -104,22 +104,6 @@
 
 namespace D2Game { namespace UNIT {
 
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_2(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlagsEx >> 2 & 1;
-}
-
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_4(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlagsEx >> 4 & 1;
-}
-
 // Server-side item-action dispatcher: given an item and the player that just acted on it, determines the pending item command (via CheckItemDataD2ItemCmd) and sends the matching 0x9C/0x9D item-state network packet to the client. Handles the full item-interaction matrix: shop buy/sell trade-screen open (0x9C with '8'/'9' when the targeted NPC matches the interacted NPC), ground pickup, copy-to-cursor, put/take in inventory container, equip/unequip/swap body-loc items, stack quantity, swap-in-container, belt put/take/swap, set-to-cursor, weapon switch, auto-unequip, and move-to-bodyloc. For broken/restored/reload item flags it instead sends a 0x7D set-item-flags or generic update-item packet, gated on the item's anim mode (Neutral/Walk/Death) and whether pUnit is the acting player. Most actions require pUnit==pPlayer. Returns 1 when a packet was sent/handled, 0 otherwise. __fastcall-style register params (pClient EBX, pUnit EDI, pItem ESI).
 // @sourcefile .\INVENTORY\InvMode.cpp
 static BOOL sPre0x9DAnd0x9CPacket(D2ClientStrc * pClient, D2UnitStrc * pUnit, D2UnitStrc * pItem) {
@@ -128,7 +112,7 @@ static BOOL sPre0x9DAnd0x9CPacket(D2ClientStrc * pClient, D2UnitStrc * pUnit, D2
     ::SGAMEDATA* pGame = GAME::Clients::GetGame(pClient);
     D2UnitStrc* pNpc = SUnit::GetInteractedNpc(pGame, pPlayer);
     if (pItem) {
-      if (FlagBit_D2UnitStrc_eUnitFlagsEx_2(pItem)) {
+      if (D2Common::Units::CheckFlagWithMask(pItem, UNITFLAGEX_ISVENDORITEM)) {
         if (pNpc != pUnit) {
           return 1;
         }
@@ -141,7 +125,7 @@ static BOOL sPre0x9DAnd0x9CPacket(D2ClientStrc * pClient, D2UnitStrc * pUnit, D2
         GAME::SCmd::SendItemHandleInShop(pClient, pUnit, pItem, '8');
         return 1;
       }
-      if (FlagBit_D2UnitStrc_eUnitFlagsEx_4(pItem)) {
+      if (D2Common::Units::CheckFlagWithMask(pItem, UNITFLAGEX_ITEMINIT)) {
         if (pNpc != pUnit) {
           return 1;
         }
@@ -405,25 +389,9 @@ void __fastcall ClearFlagsAndCommands(::SGAMEDATA * pGameStrc, D2UnitStrc * pUni
     }
 }
 
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_22(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlagsEx >> 22 & 1;
-}
-
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_23(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlagsEx >> 23 & 1;
-}
-
 // 1.14d mac: 001b58ac
 BOOL __fastcall HasPendingInventoryUpdates(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    if (!FlagBit_D2UnitStrc_eUnitFlagsEx_22(pUnit) && !FlagBit_D2UnitStrc_eUnitFlagsEx_23(pUnit)) {
+    if (!D2Common::Units::CheckFlagWithMask(pUnit, 0x400000) && !D2Common::Units::CheckFlagWithMask(pUnit, 0x800000)) {
       D2InventoryToBeUpdatedStrc* pUpdateEntry = D2Common::INVENTORY::Inventory::GetUpdates(pUnit->pInventory);
       while (pUpdateEntry) {
         D2UnitStrc* pFoundItem = SUnit::FindUnitFromTable(pGame, UNIT_ITEM, D2Common::INVENTORY::Inventory::GetUpdatesUUid(pUpdateEntry));
@@ -441,38 +409,13 @@ BOOL __fastcall HasPendingInventoryUpdates(::SGAMEDATA * pGame, D2UnitStrc * pUn
     return TRUE;
 }
 
-static void __stdcall ClearBodyLocForPendingCmd(D2UnitStrc * pItem) {
-    uint32_t uResult;
-    uResult = D2Common::ITEMS::Items::CheckItemDataD2ItemCmd(pItem, ITEMCMD_BODYLOC_TAKE_ITEM);
-    if (!uResult) {
-      uResult = D2Common::ITEMS::Items::CheckItemDataD2ItemCmd(pItem, ITEMCMD_INVENTORY_SET_ITEM);
-      if (!uResult) {
-        goto LAB_00597ac3;
-      }
+static inline void __stdcall ClearBodyLocForPendingCmd(D2UnitStrc * pItem) {
+    if (D2Common::ITEMS::Items::CheckItemDataD2ItemCmd(pItem, ITEMCMD_BODYLOC_TAKE_ITEM) || D2Common::ITEMS::Items::CheckItemDataD2ItemCmd(pItem, ITEMCMD_INVENTORY_SET_ITEM)) {
+      D2Common::ITEMS::Items::SetBodyLoc(pItem, BODYLOC_NONE);
     }
-
-    D2Common::ITEMS::Items::SetBodyLoc(pItem, BODYLOC_NONE);
-    LAB_00597ac3:
-    uResult = D2Common::ITEMS::Items::CheckItemDataD2ItemCmd(pItem, ITEMCMD_BODYLOC_EXCHANGE_ITEM);
-    if (!uResult) {
-      return;
+    if (D2Common::ITEMS::Items::CheckItemDataD2ItemCmd(pItem, ITEMCMD_BODYLOC_EXCHANGE_ITEM) && D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEMFLAG_TAKEN, 0x180, ".\\INVENTORY\\InvMode.cpp")) {
+      D2Common::ITEMS::Items::SetBodyLoc(pItem, BODYLOC_NONE);
     }
-
-    BOOL bIsTaken = D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEMFLAG_TAKEN, 0x180, ".\\INVENTORY\\InvMode.cpp");
-    if (!bIsTaken) {
-      return;
-    }
-
-    D2Common::ITEMS::Items::SetBodyLoc(pItem, BODYLOC_NONE);
-}
-
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-// steer-ok: generated-form FlagBit getter
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_0(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlagsEx >> 0 & 1;
 }
 
 // Drains the pending-update queue on pUnit's inventory. For each queued GUID, looks up the item unit and clears body-loc overrides for TAKE/SET/EXCHANGE commands, then calls ClearFlagsAndCommands. Recursively processes socketed-item sub-inventories. Finally deletes items marked ITEMCMD_DELETE. Called server-side after inventory transactions to apply deferred state changes.
@@ -490,15 +433,9 @@ void __fastcall ProcessInventoryUpdates(::SGAMEDATA * pGame, D2UnitStrc * pUnit)
       if (!pItem) {
         continue;
       }
-      if (D2Common::ITEMS::Items::CheckItemDataD2ItemCmd(pItem, ITEMCMD_BODYLOC_TAKE_ITEM) || D2Common::ITEMS::Items::CheckItemDataD2ItemCmd(pItem, ITEMCMD_INVENTORY_SET_ITEM)) {
-        D2Common::ITEMS::Items::SetBodyLoc(pItem, BODYLOC_NONE);
-      }
-      if (D2Common::ITEMS::Items::CheckItemDataD2ItemCmd(pItem, ITEMCMD_BODYLOC_EXCHANGE_ITEM) && D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEMFLAG_TAKEN, 0x180, ".\\INVENTORY\\InvMode.cpp")) {
-        D2Common::ITEMS::Items::SetBodyLoc(pItem, BODYLOC_NONE);
-      }
-
+      ClearBodyLocForPendingCmd(pItem);
       ClearFlagsAndCommands(pGame, pItem);
-      if (FlagBit_D2UnitStrc_eUnitFlagsEx_0(pItem)) {
+      if (D2Common::Units::CheckFlagWithMask(pItem, UNITFLAGEX_HASINV)) {
         D2Common::Units::RefreshInventory(pItem, 0);
         D2InventoryStrc* pSubInventory = pItem->pInventory;
         if (!pSubInventory) {
@@ -523,175 +460,5 @@ void __fastcall ProcessInventoryUpdates(::SGAMEDATA * pGame, D2UnitStrc * pUnit)
     D2Common::INVENTORY::Inventory::FreeUpdatesFromInventory(pInventory);
 }
 
-static void __stdcall sMonsterSendNpcEnchantsToClient(D2ClientStrc * pClient, D2UnitStrc * pUnit) {
-    uint32_t nUnitGUID;
-    uint32_t nMonFlags = D2Game::Monster::GetMonsterFlags(pUnit, 1);
-    if (!nMonFlags) {
-      return;
-    }
-
-    uint8_t* pModArray = (uint8_t*)Monsters::GetMonUModList(pUnit);
-    if (!pModArray) {
-      return;
-    }
-
-    uint16_t wNameSeed = Monsters::GetNameSeed(pUnit);
-    uint16_t wEnchant1 = (uint16_t)(pModArray[1] << 8 | pModArray[0]); // steer-ok: the original reads mods[0..1] before mods[2] and the CheckMonsterType call; folded OUR-1
-    uint16_t wEnchant2 = pModArray[2];
-    uint16_t wIsChampion = (uint16_t)Monsters::CheckMonsterType(pUnit, 4);
-    if (!pUnit) {
-      nUnitGUID = -1;
-    } else {
-      nUnitGUID = UnitGetId(pUnit);
-    }
-
-    GAME::SCmd::SendChangeMonsterUnit(pClient, nUnitGUID, '\x01', wNameSeed, wEnchant1, wEnchant2, wIsChampion);
-}
-
-using ::D2Common::Units::GetGUIDInline;
-
-static void __stdcall sMonsterSendNpcHealthUpdate(D2ClientStrc * pClient, D2UnitStrc * pUnit) {
-    uint8_t nHitClass = (uint8_t)pUnit->dwLastHitClass;
-    uint8_t byHpPct = Monsters::GetHpPercent128(pUnit);
-    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_last_sent_hp_pct, (uint32_t)byHpPct, 0);
-    if (byHpPct > 1) {
-      byHpPct--;
-    }
-
-    uint32_t bIsMiniBoss = Monsters::CheckMonsterType(pUnit, 0x100);
-    if (bIsMiniBoss) {
-      byHpPct |= 0x80;
-    }
-
-    GAME::SCmd::SendUnitChange(pClient, '\f', '\x01', GetGUIDInline(pUnit), '\x13', nHitClass, byHpPct);
-}
-
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_8(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlags >> 8 & 1;
-}
-
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_10(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlags >> 10 & 1;
-}
-
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_15(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlags >> 15 & 1;
-}
-
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_11(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlags >> 11 & 1;
-}
-
-using ::D2Common::Units::GetTypeInline;
-
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-// steer-ok: generated-form FlagBit getter
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_16(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlagsEx >> 16 & 1;
-}
-
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-// steer-ok: generated-form FlagBit getter
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_0(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlags >> 0 & 1;
-}
-
-// Server-side per-unit update flush: emits all pending network packets for one unit to one client (pClient) based on the unit's eUnitFlags/eUnitFlagsEx. Sends a 0x15 reassign packet on UNITFLAGEX_TELEPORTED (with current x/y) and refreshes room visibility; flushes monster update (DOUPDATE), queued unit messages, hover text, proxy/merc inventory items (HASINV), sound, NPC health, and (when nIsNew==0) state/overlay/enchant updates. Reads StatesHasAnyGfxFlag / STATLIST_HasChangedStats to decide state/overlay sends, and clears UNITFLAG_MONMODEISCHANGING.
-// 1.14d mac: 001dd4dd D2Game::UNIT::Item::PacketUpdateForClient
-void __fastcall PacketUpdateForClient(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2ClientStrc * pClient, int32_t nIsNew) {
-    int32_t wPosX;
-    D2UnitStrc* pPlayer;
-    uint32_t bIsInNpcState2;
-    D2UnitStrc* pOwner;
-    int fHasGfxFlag;
-    uint32_t nMercType;
-    if (pUnit) {
-      int32_t wPosY;
-      if (FlagBit_D2UnitStrc_eUnitFlagsEx_16(pUnit)) {
-        wPosY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
-        wPosX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
-        GAME::SCmd::SendWarpXY(pClient, '\x15', GetTypeInline(pUnit), GetGUIDInline(pUnit), wPosX, wPosY, '\x01');
-        SUnit::UpdateRoomClientVisibility(pGame, pUnit, nullptr);
-      }
-      if (FlagBit_D2UnitStrc_eUnitFlags_0(pUnit)) {
-        D2Game::Monster::MonsterMsg::SendUpdateToClient(pGame, pUnit, pClient);
-      }
-
-      pUnit->eUnitFlags &= ~UNITFLAG_MONMODEISCHANGING;
-    }
-
-    SUnitMsg::UnitQueuePacketSend(pUnit, pClient);
-    if (pUnit) {
-      if (FlagBit_D2UnitStrc_eUnitFlags_8(pUnit)) {
-        SUnitMsg::PlayerSendHoverTextToClient(pUnit, pClient);
-      }
-      if (FlagBit_D2UnitStrc_eUnitFlagsEx_0(pUnit)) {
-        pPlayer = GAME::Clients::ClientGetControlUnit(pClient, 0);
-        if (pPlayer) {
-          bIsInNpcState2 = D2Game::Monster::MonsterAI::NpcStateIs2(pUnit, pPlayer);
-          if (bIsInNpcState2) {
-            sunitproxy::SendProxyItemsToClient(pGame, pUnit, pPlayer, pClient);
-            goto send_sound_and_health;
-          }
-        }
-
-        nMercType = D2Common::Monsters::MONSTERS::GetMercType(pUnit);
-        if (nMercType) {
-          pOwner = Ai::AiGeneral::GetOwnerUnit(pUnit);
-          if (pOwner == pPlayer) {
-            SendUpdatedItemsToClient(pGame, pUnit, pClient, nullptr);
-          }
-        }
-      }
-
-      send_sound_and_health:
-      if (FlagBit_D2UnitStrc_eUnitFlags_10(pUnit)) {
-        SUnitMsg::SendSoundPacketToClient(pUnit, pClient);
-      }
-      if (FlagBit_D2UnitStrc_eUnitFlags_15(pUnit)) {
-        sMonsterSendNpcHealthUpdate(pClient, pUnit);
-      }
-    }
-    if (!nIsNew) {
-      fHasGfxFlag = D2Common::DATATBLS::ItemStats::StatesHasAnyGfxFlag(pUnit);
-      if (fHasGfxFlag) {
-        SUnitMsg::PlayerSendStateUpdate(pUnit, pClient, 0);
-      }
-    }
-
-    nMercType = D2Common::Stats::StatsEx::IsOverlayPending(pUnit);
-    if (nMercType) {
-      SUnitMsg::PlayerSendOverlayToClient(pUnit, pClient);
-    }
-    if (!(pUnit && FlagBit_D2UnitStrc_eUnitFlags_11(pUnit))) {
-      return;
-    }
-
-    sMonsterSendNpcEnchantsToClient(pClient, pUnit);
-}
-
-static void * keep_00597aa0 = (0 ? (ClearBodyLocForPendingCmd(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
 
 }} // namespace D2Game::UNIT

@@ -19,7 +19,7 @@
 struct StormLinkedListStrc;
 #ifndef RECON_FPTD_pfnBlizzardError
 #define RECON_FPTD_pfnBlizzardError
-typedef void (__fastcall *pfnBlizzardError)(char * szMessage, char * szTitle, char * * ppszButtonText, uint32_t dwFlags, uint32_t dwErrorCode, bool bIsFatal);
+typedef void (__fastcall *pfnBlizzardError)(const char * szMessage, const char * szTitle, const char * * const ppszButtonText, uint32_t dwFlags, uint32_t dwErrorCode, bool bIsFatal);
 #endif
 #ifndef RECON_FPTD_pfnSErrDisplayCallback
 #define RECON_FPTD_pfnSErrDisplayCallback
@@ -63,9 +63,6 @@ struct StormSErrHandlerNode {
 };
 
 #endif // D2_MODULE_Storm
-namespace Storm { namespace Source { namespace SErr {
-
-// Function declarations
 // Stores the caller's function pointer into pfnBlizzardErrorCallback, which SErrDisplayError 0041caf0 invokes via CALL dword ptr [0x007790f8].
 // @name-authority CONFIRMED FROM THIS BINARY, not from the oracle. Game.exe has its own (24-entry) export table and this is ordinal 17 at RVA 0x1c0e0, mangled ?SErrSetBlizzardErrorFunction@@YIXP6IXPBD0QAPBDII_N@Z@Z (the literal lives at 007048b4). That decodes to __fastcall void (*)(void (__fastcall*)(const char*, const char*, const char* const*, unsigned, unsigned, bool)) - one function-pointer argument, matching the body exactly. This name is as authoritative as a name can get.
 // @oracle-negative 2026-08-28 pass 5, RECONFIRMED pass 6. NOT SErrSuppressErrors, despite an exact shape match. The PPC export SErrSuppressErrors @10015510 is also a single 'store the one argument to a global, return' (stw r3,-0x6644(r2); blr), byte-for-byte this function's shape (MOV [0x007790f8],ECX; RET) and the only such shape among the 19 SErr exports. Still refuted: the PPC global at r2-0x6644 is read in exactly one place, .SErrDisplayError @10015f80, as 'lwz r0; cmpwi r0,0; beq' - a boolean suppression flag - whereas 0x007790f8 here is CALLed. A flag and a callback slot are not the same thing. Pass 6 adds the decisive point: the binary's own export table names this function, and the name it gives is SErrSetBlizzardErrorFunction.
@@ -81,7 +78,10 @@ namespace Storm { namespace Source { namespace SErr {
 //   SErrDestroy 10016a10, 384 B, 0 args, callees {SMemFree, GetProcessHeap, HeapFree, DeleteCriticalSection} - a distinctive four-callee teardown set; nothing in the 1.14d SErr run matches it.
 // Five of the eight have no callees at all, so callee-set fingerprinting cannot place them; they will need global-usage analysis instead.
 // @oracle-absent The PPC SErr.cpp also contains a crash-log writer that 1.14d does NOT have: .WriteErrorLog @10016bd0 (2 args, CreateFile/CreateDirectory/GetLocalTime), .WriteMessageToLog @10016e30, .LogComputerInfoHeader, .LogMachineState. 1.14d's SErrDisplayError has no counterpart call - it ends in TerminateProcess where the PPC ends in WriteErrorLog then ExitProcess. Do not go looking for these in 1.14d.
-void __fastcall SErrSetBlizzardErrorFunction(pfnBlizzardError pfnFunc);
+__declspec(dllexport) void __fastcall SErrSetBlizzardErrorFunction(pfnBlizzardError pfnFunc);
+namespace Storm { namespace Source { namespace SErr {
+
+// Function declarations
 // Heap-allocates a 12-byte node {wModuleId, hModule, pNext} and pushes it on gpErrorModuleList, the list SErrGetErrorStr 0041c430 searches to pick FormatMessage's lpSource. Returns 1.
 // @was SSYSTEM_RegisterErrorHandler (pass 6, 2026.08.28) - it registers a message source, not a handler; the real SErrRegisterHandler is 0041c900.
 // @oracle Storm 1.10b PPC export SErrRegisterMessageSource, code vector 10015890 (TVector 100cbeac).

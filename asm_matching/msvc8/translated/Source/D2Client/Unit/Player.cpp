@@ -85,7 +85,6 @@
 #include "Source/D2CMP/Src/Tilecmp.h"
 #include "Source/D2Client/ClientModeInGame.h"
 #include "Source/D2Client/Engine/Cursor.h"
-#include "Source/D2Client/D2BNetGatewayAccessStr.h"
 #include "Source/D2Client/D2Client.globals.h"
 #include "Source/D2Client/D2SCmdTransactionResultsStrc.h"
 #include "Source/D2Client/D2GfxMemoryStrc.h"
@@ -267,7 +266,7 @@ void __fastcall OnStatChanged(uint32_t dwUnused, D2UnitStrc * pUnit, D2UnitStrc 
       case UNITSTAT_item_nonclassskill:
 
       case UNITSTAT_item_singleskill:
-        if (D2Common::Units::GetTypeInline(pUnit) == UNIT_PLAYER) {
+        if (D2Common::Units::GetType(pUnit) == UNIT_PLAYER) {
           int nSkillId = (uint16_t)dwStatIdAndSubIndex;
           D2SkillStrc* pSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, nSkillId, -1);
           if (!nValue) {
@@ -276,14 +275,14 @@ void __fastcall OnStatChanged(uint32_t dwUnused, D2UnitStrc * pUnit, D2UnitStrc 
             }
           } else if (!pSkill) {
             D2SkillsTxt* pSkillsTxt = D2Common::Skills::GetLine((eD2Skills)nSkillId);
-            if (eUnitStat == UNITSTAT_item_nonclassskill || pSkillsTxt && (int)pSkillsTxt->charclass == D2Common::Units::GetClassIdInline(pUnit)) {
+            if (eUnitStat == UNITSTAT_item_nonclassskill || pSkillsTxt && (int)pSkillsTxt->charclass == D2Common::Units::GetClassId(pUnit)) {
               D2Common::Skills::AddSkill(pUnit, nSkillId, 0, 0, ".\\UNIT\\Player.cpp", 0xe8);
             }
           }
         }
         break;
       case UNITSTAT_item_charged_skill:
-        if (D2Common::Units::GetTypeInline(pUnit) == UNIT_PLAYER) {
+        if (D2Common::Units::GetType(pUnit) == UNIT_PLAYER) {
           int nLayer = (uint16_t)dwStatIdAndSubIndex;
           int nSkillId = nLayer >> D2Common::ITEMS::Items::sgptDataTable->nChargedSkillLevelBits;
           int nSkillLevel = nLayer & D2Common::ITEMS::Items::sgptDataTable->dwChargedSkillLevelMask;
@@ -384,8 +383,8 @@ void __fastcall FreePlayerUnit(D2UnitStrc * pUnit) {
 }
 
 static void sUpdateUnitRoomPops(D2UnitStrc * pUnit) {
-    int32_t nX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
-    int32_t nY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
+    int32_t nX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+    int32_t nY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
     D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     uint32_t bOtherRoom = D2Common::Units::NeedsRoomUpdate(pUnit);
     D2Common::DUNGEON::Dungeon::UpdatePops(pRoom, nX, nY, bOtherRoom);
@@ -556,24 +555,18 @@ static uint32_t __stdcall sCheckSkillUsability(D2SkillStrc * * ppSkill, int * pn
     return 0;
 }
 
-// The skill check over an under-mouse record. Its callers expand it; the original also keeps an
-// uncalled copy, which VC8 gives the original's register convention only as a file-local function
-// it sees called, so that copy exists for VC8 with a keeper that calls it.
-// codegen-chosen: file-local under VC8 with an added caller
-#if defined(_MSC_VER) && _MSC_VER < 1800
-static __declspec(noinline) uint32_t __stdcall CheckUnderMouseSkill(D2UnderMouseStrc * pUnderMouse, int * pnUsabilityCode) {
+// The skill check over an under-mouse record. Its callers expand it, and the original keeps
+// the out-of-line copy too.
+static inline uint32_t __stdcall CheckUnderMouseSkill(D2UnderMouseStrc * pUnderMouse, int * pnUsabilityCode) {
     return sCheckSkillUsability(&pUnderMouse->pSkill, pnUsabilityCode, pUnderMouse->pPlayer);
 }
 
-void __fastcall PLAYER_KeepCheckUnderMouseSkill(D2UnderMouseStrc * pUnderMouse, int * pnUsabilityCode) {
-    CheckUnderMouseSkill(pUnderMouse, pnUsabilityCode);
-}
-#endif
-
+#ifdef REDIVIVUS_DEV
 // Extern entry for hand-written callers: sCheckSkillUsability itself keeps its unit's linkage.
 uint32_t __stdcall PLAYER_CheckSkillUsability_Extern(int * pnUsabilityCode, D2UnitStrc * pUnit, D2SkillStrc * * ppSkill) {
     return ::D2Client::UNIT::Player::sCheckSkillUsability(ppSkill, pnUsabilityCode, pUnit);
 }
+#endif
 
 // @sourcefile .\UNIT\Player.cpp
 // 1.14d mac: 001220e4
@@ -598,18 +591,12 @@ static uint32_t __stdcall sCheckSkillMessage(int * pnUsabilityCode, D2UnitStrc *
     return 1;
 }
 
+#ifdef REDIVIVUS_DEV
 // Extern entry for hand-written callers: sCheckSkillMessage itself keeps its unit's linkage.
 uint32_t __stdcall PLAYER_ValidateSkillMessage_Extern(int * pnUsabilityCode, D2UnitStrc * pUnit, D2ServerMessageHandleStrc * pServerMessageHandle) {
     return ::D2Client::UNIT::Player::sCheckSkillMessage(pnUsabilityCode, pUnit, pServerMessageHandle);
 }
-
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_6(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlags >> 6 & 1;
-}
+#endif
 
 static void __stdcall sApplyCurrentSkillFlags(int32_t bIsLocalPlayer, D2UnitStrc * pUnit) {
     D2SkillStrc* pSkill = D2Common::Units::GetCurrentSkill(pUnit);
@@ -623,7 +610,7 @@ static void __stdcall sApplyCurrentSkillFlags(int32_t bIsLocalPlayer, D2UnitStrc
       SKILLS::Skills::CltSetSkillFromCurrent(pUnit);
       return;
     }
-    if (!(!bIsLocalPlayer && (!pUnit || !FlagBit_D2UnitStrc_eUnitFlags_6(pUnit)))) {
+    if (!(!bIsLocalPlayer && (!pUnit || !D2Common::Units::CheckFlags(pUnit, UNITFLAG_SKSRVDOFUNC)))) {
       return;
     }
 
@@ -791,7 +778,7 @@ static void __stdcall sExecuteModeBasedAction(int32_t nActionContext, D2UnderMou
     }
 
     if (nActionContext == 1) {
-      eD2UnitType eTargetType = D2Common::Units::GetTypeInline(pUnderMouse->pTarget);
+      eD2UnitType eTargetType = D2Common::Units::GetType(pUnderMouse->pTarget);
       int32_t nTargetGUID = D2Common::Units::GetGUIDInline(pUnderMouse->pTarget);
       if (pUnderMouse->flags & 1) {
         if (pUnderMouse->flags & 0x20) {
@@ -859,10 +846,12 @@ static BOOL __stdcall sMovePlayerToPosition(int32_t nSkillActionMode, D2UnitStrc
     return 1;
 }
 
+#ifdef REDIVIVUS_DEV
 // Extern entry for hand-written callers: sMovePlayerToPosition itself keeps its unit's linkage.
 BOOL __stdcall CLIENT_MovePlayerToPosition_Extern(D2UnitStrc * pUnit, int16_t nX, int16_t nY, int32_t nSkillActionMode) {
     return ::D2Client::UNIT::Player::sMovePlayerToPosition(nSkillActionMode, pUnit, nX, nY);
 }
+#endif
 
 // Client-side handler for a player attempting to interact with a world object (by unit ID nParam1). Looks up the object, checks the just_portaled curse state for waypoints (classId 0x3b). If within range and line-of-sight, executes UNITMODEACTION_ITEM_INTERACT; otherwise moves the player toward the object's tile position. Stores last skill hit via D2Client for the interaction. Returns without action if object not found.
 static void __stdcall sInteractWithObject(int32_t nObjectGUID, D2UnderMouseStrc * pUnderMouse) {
@@ -871,13 +860,13 @@ static void __stdcall sInteractWithObject(int32_t nObjectGUID, D2UnderMouseStrc 
       return;
     }
 
-    if (!D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(D2Common::Units::GetClassIdInline(pObject))) {
+    if (!D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(D2Common::Units::GetClassId(pObject))) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4c4);
       exit(-1);
     }
 
     BOOL bCanInteract = TRUE;
-    if (D2Common::Units::GetClassIdInline(pObject) == 0x3b && D2Common::DATATBLS::ItemStats::StatsGetState(GetPlayerUnitUI(), STATE_just_portaled)) {
+    if (D2Common::Units::GetClassId(pObject) == 0x3b && D2Common::DATATBLS::ItemStats::StatsGetState(GetPlayerUnitUI(), STATE_just_portaled)) {
       bCanInteract = FALSE;
     }
 
@@ -890,7 +879,7 @@ static void __stdcall sInteractWithObject(int32_t nObjectGUID, D2UnderMouseStrc 
 
     
     
-    sMovePlayerToPosition(pUnderMouse->nMoveActionType, pUnderMouse->pPlayer, (int32_t)(D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnderMouse->pTarget)), (int32_t)(D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnderMouse->pTarget)));
+    sMovePlayerToPosition(pUnderMouse->nMoveActionType, pUnderMouse->pPlayer, (int32_t)(D2Common::Units::GetXPosFromDynamicPathUnit(pUnderMouse->pTarget)), (int32_t)(D2Common::Units::GetYPosFromDynamicPathUnit(pUnderMouse->pTarget)));
     if (bCanInteract) {
       D2Common::Skills::StoreLastSkillHit(0x13, pUnderMouse->pPlayer, UNIT_OBJECT, nObjectGUID);
     }
@@ -1009,7 +998,7 @@ static int sExecuteSkillWithAura(D2UnderMouseStrc * pUnderMouse, eD2UnitType eTa
 // 1.14d mac: 00123acd
 static void __stdcall sExecuteSkillAtUnit(eD2UnitType eTargetUnitType, int32_t nTargetGUID, D2UnderMouseStrc * pUnderMouse) {
     D2SkillStrc** ppSkill = &pUnderMouse->pSkill;
-    uint32_t bUsable = sCheckSkillUsability(ppSkill, nullptr, pUnderMouse->pPlayer);
+    uint32_t bUsable = CheckUnderMouseSkill(pUnderMouse, nullptr);
     if (!bUsable) {
       return;
     }
@@ -1056,12 +1045,12 @@ static void __stdcall sExecuteSkillAtUnit(eD2UnitType eTargetUnitType, int32_t n
     sExecuteModeBasedAction(1, pUnderMouse);
 }
 
-using ::D2Common::Units::GetTypeInline;
+using ::D2Common::Units::GetType;
 
 // 1.14d mac: 00124498
 BOOL __stdcall CheckPendingInteraction(int32_t nTargetType, int32_t nTargetGUID) {
     D2UnitStrc* pPlayer = GetPlayerUnitUI();
-    if (GetTypeInline(pPlayer) != UNIT_PLAYER) {
+    if (GetType(pPlayer) != UNIT_PLAYER) {
       return 0;
     }
 
@@ -1070,20 +1059,12 @@ BOOL __stdcall CheckPendingInteraction(int32_t nTargetType, int32_t nTargetGUID)
       return 0;
     }
 
-    int nQueuedTargetType = GetTypeInline(pPlayer) == UNIT_PLAYER ? pPlayerData->eTargetUnitType : 0;
-    int nQueuedTargetGUID = GetTypeInline(pPlayer) == UNIT_PLAYER ? pPlayerData->nTargetUnitGUID : 0;
+    int nQueuedTargetType = GetType(pPlayer) == UNIT_PLAYER ? pPlayerData->eTargetUnitType : 0;
+    int nQueuedTargetGUID = GetType(pPlayer) == UNIT_PLAYER ? pPlayerData->nTargetUnitGUID : 0;
     if (nQueuedTargetType == nTargetType && nQueuedTargetGUID == nTargetGUID) {
       return 1;
     }
 
-    return 0;
-}
-
-// codegen-chosen: the monstats line lookup as the original expands it in the shared range check
-static D2_FORCEINLINE D2MonStatsTxt * PLAYER_GetMonStatsLineInline(int nClassId) {
-    if (nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
-      return &D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nClassId];
-    }
     return 0;
 }
 
@@ -1177,7 +1158,7 @@ static void __stdcall sInteractWithUnitByType(eD2UnitType eTargetUnitType, int32
     nInteractRange = 5;
 check_range:
     if (pTarget && UnitGetType(pTarget) == UNIT_MONSTER) {
-      D2MonStatsTxt* pMonStatsTxt = PLAYER_GetMonStatsLineInline(!pTargetUnit ? -1 : UnitGetClass(pTargetUnit));
+      D2MonStatsTxt* pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(!pTargetUnit ? -1 : UnitGetClass(pTargetUnit));
       if (pMonStatsTxt && (pMonStatsTxt->aFlagBytes[1] & Fog::BitBuffer::gadwBitMasks[1]) && (pMonStatsTxt->aFlagBytes[1] & Fog::BitBuffer::gadwBitMasks[0])) {
         if (pTarget->pPath.pDynamicPath) {
           D2Common::PATH::DynamicPath::ZeroPathPointsSize(pTarget->pPath.pDynamicPath);
@@ -1210,23 +1191,23 @@ check_range:
     UnitMode::ExecuteSkillAction(UNITMODEACTION_ITEM_INTERACT, pUnderMouse->pPlayer, eTargetUnitType, nTargetGUID, 0);
 }
 
-// codegen-chosen: the queued-skill accessors are forced inline and each tests the unit afresh, as the original expands them
-static D2_FORCEINLINE int PLAYER_GetQueuedSkill(D2UnitStrc * pUnit) {
+// codegen-chosen: the queued-skill accessors are inline and each tests the unit afresh, as the original expands them
+static inline int PLAYER_GetQueuedSkill(D2UnitStrc * pUnit) {
     if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer) {
       return pUnit->pUnitData.pUnitDataPlayer->eQueuedSkillId;
     }
     return 0;
 }
 
-static D2_FORCEINLINE int PLAYER_GetQueuedTargetType(D2UnitStrc * pUnit) {
+static inline int PLAYER_GetQueuedTargetType(D2UnitStrc * pUnit) {
     return pUnit ? (UnitGetType(pUnit) == UNIT_PLAYER ? (pUnit->pUnitData.pUnitDataPlayer ? pUnit->pUnitData.pUnitDataPlayer->eTargetUnitType : 0) : 0) : 0;
 }
 
-static D2_FORCEINLINE int PLAYER_GetQueuedTargetGUID(D2UnitStrc * pUnit) {
+static inline int PLAYER_GetQueuedTargetGUID(D2UnitStrc * pUnit) {
     return pUnit ? (UnitGetType(pUnit) == UNIT_PLAYER ? (pUnit->pUnitData.pUnitDataPlayer ? pUnit->pUnitData.pUnitDataPlayer->nTargetUnitGUID : 0) : 0) : 0;
 }
 
-static D2_FORCEINLINE void PLAYER_ClearQueuedSkill(D2UnitStrc * pUnit) {
+static inline void PLAYER_ClearQueuedSkill(D2UnitStrc * pUnit) {
     if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer) {
       pUnit->pUnitData.pUnitDataPlayer->bHasPendingInteract = 0;
       pUnit->pUnitData.pUnitDataPlayer->eQueuedSkillId = 0;
@@ -1340,8 +1321,8 @@ static BOOL __stdcall sCalcMovementTarget(D2UnitStrc * pPlayerUnit, D2UnderMouse
     static uint32_t gnLastMovementTargetEntryIndex; D2_STATIC_GUARD_BSS(gnLastMovementTargetEntryIndex, "D2Client::UNIT::Player::sCalcMovementTarget::gnLastMovementTargetEntryIndex");
 
     D2CoordStrc sSrcCoord;
-    sSrcCoord.nX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pPlayerUnit);
-    sSrcCoord.nY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pPlayerUnit);
+    sSrcCoord.nX = D2Common::Units::GetXPosFromDynamicPathUnit(pPlayerUnit);
+    sSrcCoord.nY = D2Common::Units::GetYPosFromDynamicPathUnit(pPlayerUnit);
     int nDeltaX = pMouseCtx->nX - sSrcCoord.nX;
     int nDeltaY = pMouseCtx->nY - sSrcCoord.nY;
     if ((nDeltaX < 0 ? -nDeltaX : nDeltaX) >= 0x100 || (nDeltaY < 0 ? -nDeltaY : nDeltaY) >= 0x100) {
@@ -1434,47 +1415,48 @@ static void sInputExecuteSkillCommand(D2UnderMouseStrc * pUnderMouse) {
     BOOL bForceInteract = FALSE;
     const int nWeaponClass = D2Common::Skills::GetSkillWeaponClass(pPlayerUnit_lcl, *ppSkill);
     D2SkillsTxt* pSkillsTxt = 0;
-    // codegen-chosen: the original's shape - three exits by goto to the point-target and unit-target paths
+    int bUseOnTarget = 0;
+    int bSkillValid = 1;
     if (*ppSkill) {
       pSkillsTxt = D2Common::Skills::GetSkillsTxt(*ppSkill);
       if (!pSkillsTxt) {
-        goto cast_or_move_to_point;
+        bSkillValid = 0;
       }
     }
 
-    if (!pUnit) {
-      goto cast_or_move_to_point;
-    }
-
-    if (!pSkillsTxt) {
-      goto use_on_target_unit;
-    }
-
-    if ((pUnderMouse->flags & 2) && nWeaponClass != 1) {
-      switch ((int)UnitGetType(pUnit)) {
-        case UNIT_OBJECT:
-        case UNIT_ITEM:
-          if (!(pSkillsTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[3])) {
-            goto cast_or_move_to_point;
+    if (bSkillValid && pUnit) {
+      if (!pSkillsTxt) {
+        bUseOnTarget = 1;
+      } else {
+        int bToPoint = 0;
+        if ((pUnderMouse->flags & 2) && nWeaponClass != 1) {
+          switch ((int)UnitGetType(pUnit)) {
+            case UNIT_OBJECT:
+            case UNIT_ITEM:
+              if (!(pSkillsTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[3])) {
+                bToPoint = 1;
+              } else {
+                bForceInteract = TRUE;
+              }
+              break;
+            case UNIT_WARP:
+              dwFlags |= 0x100;
+              bToPoint = 1;
+              break;
           }
-          bForceInteract = TRUE;
-          break;
-        case UNIT_WARP:
-          dwFlags |= 0x100;
-          goto cast_or_move_to_point;
+        }
+
+        if (!bToPoint && (UnitGetType(pUnit) != UNIT_MONSTER || !CUnit::IsActive(pUnit) || (pSkillsTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0]))) {
+          bUseOnTarget = 1;
+        }
       }
     }
 
-    if (UnitGetType(pUnit) != UNIT_MONSTER || !CUnit::IsActive(pUnit) || (pSkillsTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0])) {
-      goto use_on_target_unit;
-    }
-
-cast_or_move_to_point:
-    {
+    if (!bUseOnTarget) {
       const uint32_t bNoTarget = dwFlags & 0x20;
       if (bNoTarget || ((dwFlags & 2) && nWeaponClass != 1)) {
         int nUseState = 0;
-        if (!sCheckSkillUsability(ppSkill, &nUseState, pUnderMouse->pPlayer)) {
+        if (!CheckUnderMouseSkill(pUnderMouse, &nUseState)) {
           return;
         }
         D2SkillStrc* pSkill = *ppSkill;
@@ -1499,7 +1481,6 @@ cast_or_move_to_point:
       return;
     }
 
-use_on_target_unit:
     {
       const int nTargetType = UnitGetType(pUnit);
       const int nTargetUnitGUID = UnitGetId(pUnit);
@@ -1520,7 +1501,7 @@ use_on_target_unit:
         if (pSkill) {
           D2SkillsTxt* pSkillsTxt2 = D2Common::Skills::GetSkillsTxt(pSkill);
           if (pSkillsTxt2 && (pSkillsTxt2->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[3])) {
-            if (!sCheckSkillUsability(ppSkill, nullptr, pUnderMouse->pPlayer)) {
+            if (!CheckUnderMouseSkill(pUnderMouse, nullptr)) {
               return;
             }
             sExecuteModeBasedAction(1, pUnderMouse);
@@ -1564,7 +1545,7 @@ use_on_target_unit:
         }
 
         if (dwFlags & 0x20) {
-          if (!sCheckSkillUsability(ppSkill, nullptr, pUnderMouse->pPlayer)) {
+          if (!CheckUnderMouseSkill(pUnderMouse, nullptr)) {
             return;
           }
           sExecuteModeBasedAction(0, pUnderMouse);
@@ -2117,7 +2098,7 @@ static void sCancelRunAndWalk(D2UnitStrc * pUnit) {
     D2DynamicPathStrc* pDynamicPath = pUnit->pPath.pDynamicPath;
     D2UnitStrc* pTargetUnit = CUnit::GetConfirmedTargetUnit(pUnit);
     if (D2Common::PATH::DynamicPath::GetTargetUnit(pDynamicPath)) {
-      tMessage.nSkillId = D2Common::Units::GetTypeInline(pTargetUnit);
+      tMessage.nSkillId = D2Common::Units::GetType(pTargetUnit);
       tMessage.nItemId = D2Common::Units::GetGUIDInline(pTargetUnit);
       PlayerMessage(0, pUnit, &tMessage, 0);
       return;
@@ -2126,14 +2107,6 @@ static void sCancelRunAndWalk(D2UnitStrc * pUnit) {
     tMessage.nSkillId = D2Common::PATH::DynamicPath::GetXSP1(pDynamicPath);
     tMessage.nItemId = D2Common::PATH::DynamicPath::GetYSP1(pDynamicPath);
     PlayerMessage(1, pUnit, &tMessage, 0);
-}
-
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_14(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlags >> 14 & 1;
 }
 
 // Per-frame client-side state machine driving a player unit's current animation mode. Uses gaPlayerInitStats[playerMode] flag columns to decide behavior: steps the path and plays footstep sounds for moving modes, advances/handles the skill cast step (setting skill flags and re-issuing the current skill) for action modes, and advances or clamps the animation frame per the mode's loop/freeze attribute. On animation completion it transitions the mode: KnockBack restores position/velocity and reverts to GetHit; players with a queued skill set a pending-interact flag; otherwise it clears the current skill, frees the light map, and reverts to Neutral/TownNeutral. Also reloads the COF when needed, handles room-change updates, interpolates facing direction, cancels run/walk, applies active damage-state skill effects, and resolves player collision.
@@ -2264,7 +2237,7 @@ void __fastcall UnitProcessPlayerModeSimulation(D2UnitStrc * pUnit) {
         }
 
         int32_t nActionFrame = pUnit->nActionFrame;
-        if (bSetFromCurrent && !FlagBit_D2UnitStrc_eUnitFlags_6(pUnit) && (nActionFrame == 1 || nActionFrame == 2 || nActionFrame == 3)) {
+        if (bSetFromCurrent && !D2Common::Units::CheckFlags(pUnit, UNITFLAG_SKSRVDOFUNC) && (nActionFrame == 1 || nActionFrame == 2 || nActionFrame == 3)) {
           SKILLS::Skills::CltSetSkillFromCurrent(pUnit);
         }
       }
@@ -2293,7 +2266,7 @@ void __fastcall UnitProcessPlayerModeSimulation(D2UnitStrc * pUnit) {
         break;
     }
 
-    if (UnitGetMode(pUnit) == eD2PlayerAnimMode_ns::Sequence && FlagBit_D2UnitStrc_eUnitFlags_14(pUnit)) {
+    if (UnitGetMode(pUnit) == eD2PlayerAnimMode_ns::Sequence && D2Common::Units::CheckFlags(pUnit, UNITFLAG_SQGFXCHANGE)) {
       Engine::Gfx::LoadUnitModeCof(pUnit, 0);
     }
 
@@ -2315,12 +2288,12 @@ void __fastcall UnitProcessPlayerModeSimulation(D2UnitStrc * pUnit) {
       if (UnitGetMode(pUnit) == KnockBack) {
         D2ServerMessageHandleStrc tMessage;
         memset(&tMessage, 0, sizeof(tMessage));
-        tMessage.nSkillId = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
-        tMessage.nItemId = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
+        tMessage.nSkillId = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+        tMessage.nItemId = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
         D2Common::PATH::Path::SnapPositionToTile(pDynamicPath);
         D2Common::PATH::DynamicPath::RestoreVelocityAndPathType(pDynamicPath);
         PlayerMessage(6, pUnit, &tMessage, 1);
-      } else if (!(D2Common::Units::GetTypeInline(pUnit) == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer ? pUnit->pUnitData.pUnitDataPlayer->eQueuedSkillId : 0)) {
+      } else if (!(D2Common::Units::GetType(pUnit) == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer ? pUnit->pUnitData.pUnitDataPlayer->eQueuedSkillId : 0)) {
         PlayerMessage(7, pUnit, nullptr, 1);
       } else if (UnitGetType(pUnit) == UNIT_PLAYER) {
         pUnit->pUnitData.pUnitDataPlayer->bHasPendingInteract = 1;
@@ -2346,7 +2319,5 @@ void __fastcall UnitProcessPlayerModeSimulation(D2UnitStrc * pUnit) {
     sResolvePlayerCollision(pUnit);
 }
 
-
-static void * keep_00460ff0 = (0 ? (FreeUnitLightMap(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Client::UNIT::Player

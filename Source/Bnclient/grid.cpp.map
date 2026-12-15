@@ -4,6 +4,59 @@
   "file": "Source/Bnclient/grid.cpp",
   "functions": [
     {
+      "name": "time",
+      "address": "00522bb0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00522bb0"
+        }
+      ],
+      "calledFunctions": [
+        "_time32"
+      ],
+      "usedTypes": [
+        "time_t"
+      ],
+      "paramStorage": [
+        [
+          "_Time",
+          "EAX:4"
+        ]
+      ]
+    },
+    {
+      "name": "GenerateRandomString",
+      "address": "00522bc0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00522bc0"
+        }
+      ],
+      "namespace": "Bnclient::_net_sid",
+      "calledFunctions": [
+        "GenerateRandomString",
+        "srand",
+        "rand",
+        "time"
+      ],
+      "usedTypes": [
+        "int32_t"
+      ],
+      "dh": "a126e02c",
+      "paramStorage": [
+        [
+          "szOutBuf",
+          "ECX:4"
+        ],
+        [
+          "nLength",
+          "EDX:4"
+        ]
+      ]
+    },
+    {
       "name": "InitializeKeys",
       "address": "00522c30",
       "lines": [
@@ -20,7 +73,7 @@
         "exit",
         "srand",
         "rand",
-        "_time32",
+        "time",
         "ShaInitialize",
         "ShaHash",
         "ShaDestroy",

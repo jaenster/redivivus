@@ -546,33 +546,6 @@ BOOL __stdcall UIShowPopupDialog() {
     return bResult;
 }
 
-// Sets draw function mode, registers event handlers, runs game loop with custom fpGameLoopFunction, then cleans up
-BOOL __fastcall RunDrawModeGameLoop(int32_t nDrawMode) {
-    GAME::Game::SetDrawFunc(nDrawMode);
-    _Message::RegisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gsUIEngineFlagInit, 4);
-    _Message::MessageGameLoop((::fpGameLoopFunction)GameLoopFunc);
-    _Message::UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gsUIEngineFlagInit, 4);
-    GAME::Game::SetDrawFunc(0);
-    LoaderFreePopupImages();
-    return 1;
-}
-
-// Alternate draw mode game loop with different event handler table and loop function
-// 1.14d mac: 000aaffc
-static uint32_t RunDrawModeGameLoopAlt(int32_t nDrawMode, uint32_t dwRetVal) {
-    GAME::Game::SetDrawFunc(nDrawMode);
-    _Message::RegisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gsUIEngineFlagInit2, 4);
-    _Message::MessageGameLoop((::fpGameLoopFunction)LoaderPopupGameLoopCallback);
-    if (gbCharScreenCancelPressed) {
-      dwRetVal = 0;
-    }
-
-    _Message::UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gsUIEngineFlagInit2, 4);
-    GAME::Game::SetDrawFunc(0);
-    LoaderFreePopupImages();
-    return dwRetVal;
-}
-
 void __fastcall SetUnitFlag(D2UnitStrc * pUnit, uint16_t wFlag, BOOL bSet) {
     if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster)) {
       return;
@@ -625,7 +598,7 @@ int __fastcall GetPlayerTargetUnitGUID(D2UnitStrc * pUnit) {
     return 0;
 }
 
-using ::D2Common::Units::GetTypeInline;
+using ::D2Common::Units::GetType;
 
 // 1.14d mac: 00121391
 void __stdcall PreloadMonsterCofsInAdjacentRooms() {
@@ -646,7 +619,7 @@ void __stdcall PreloadMonsterCofsInAdjacentRooms() {
     D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pRoom, &pAdjacentRooms, (int*)&nRoomCount);
     for (nCount = 0; nCount < nRoomCount; nCount++) {
       for (pUnit = pAdjacentRooms[nCount]->pUnitList; pUnit; pUnit = pUnit->pRoomNext) {
-        if (GetTypeInline(pUnit) == UNIT_MONSTER) {
+        if (GetType(pUnit) == UNIT_MONSTER) {
           eState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_dopplezon);
           if (eState) {
             Gfx::LoadUnitModeCof(pUnit, 0);
@@ -718,8 +691,5 @@ void __fastcall SetUnitLightColor(D2UnitStrc * pUnit, int32_t dwRGB) {
 void __fastcall CursorSetInitialized(BOOL bConnectionLost) {
     Cursor::gnCursorInitialized = bConnectionLost;
 }
-
-static void * keep_0045fb80 = (0 ? (sUIIsMouseInRect(*(int32_t *)0, *(int32_t *)0, *(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
-static void * keep_004606de = (0 ? (RunDrawModeGameLoopAlt(*(int32_t *)0, *(uint32_t *)0), (void *)0) : (void *)0);
 
 }} // namespace D2Client::Engine

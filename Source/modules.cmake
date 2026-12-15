@@ -66,21 +66,20 @@ set(D2_MODULE_Fog_GENERATED ON)
 set(D2_MODULE_Fog_DATA "Source/globals/Fog.cpp")
 set(D2_MODULE_Fog_UNIT_ORDER "original-address")
 set(D2_MODULE_Fog_UNITS
-    Source/Fog/Src/ErrorManager.cpp  # 004016b0, 9 runs
+    Source/Fog/Src/ErrorManager.cpp  # 00406870, 5 runs
     Source/Fog/Debug.cpp  # 00401a70, 7 runs
     Source/Fog/Engine/Application.cpp  # 004046d0, 2 runs
-    Source/Fog/Source/SFile.cpp  # 00406870, 2 runs
     Source/Fog/Src/QServer/QServer.cpp  # 004080a0, 4 runs
-    Source/Fog/FogRoot.cpp  # 00408f20, 10 runs
-    Source/Fog/Memory.cpp  # 00409020, 6 runs
+    Source/Fog/FogRoot.cpp  # 00409c70, 9 runs
+    Source/Fog/Memory.cpp  # 00409020, 5 runs
     Source/Fog/Src/AsyncData.cpp  # 0040a390, 1 run
     Source/Fog/Source/SSComp.cpp  # 0040abf0, 2 runs
     Source/Fog/Src/D2Net.cpp  # 0040b0c0, 2 runs
     Source/Fog/Src/Safesock.cpp  # 0040d880, 1 run
     Source/Fog/Src/LogManager.cpp  # 0040e250, 11 runs
-    Source/Fog/Src/HighResTimer.cpp  # 004109d0, 1 run
+    Source/Fog/Src/HighResTimer.cpp  # 00410790, 1 run
     Source/Fog/BitBuffer.cpp  # 00410b10, 1 run
-    Source/Fog/Save.cpp  # 00411130, 2 runs
+    Source/Fog/Save.cpp  # 006bbf20, 1 run
     Source/Fog/SMem.cpp  # 004111a0, 1 run
     Source/Fog/Src/String/FogString.cpp  # 00411320, 1 run
     Source/Fog/Src/D2QSSocket.cpp  # 006bc010, 2 runs
@@ -140,7 +139,7 @@ set(D2_MODULE_Storm_UNITS
     Source/Storm/Source/SSystem.cpp  # 0041beb0, 5 runs
     Source/Storm/Source/SErr.cpp  # 0041c0e0, 9 runs
     Source/Storm/WindowHandle.cpp  # 0041c2a0, 8 runs
-    Source/Storm/Source/SComp.cpp  # 0041c3d0, 10 runs
+    Source/Storm/Source/SComp.cpp  # 0041c3d0, 9 runs
     Source/Storm/Source/SMemOps.cpp  # 0041d200, 1 run
     Source/Storm/Source/SSignature.cpp  # 0041d320, 3 runs
     Source/Storm/Source/SLog.cpp  # 0041fa40, 1 run
@@ -188,8 +187,6 @@ set(D2_MODULE_D2Client_GENERATED ON)
 set(D2_MODULE_D2Client_DATA "Source/globals/D2Client.cpp")
 set(D2_MODULE_D2Client_UNIT_ORDER "original-address")
 set(D2_MODULE_D2Client_UNITS
-    Source/D2Client/BNGatewayAccess.cpp  # 0042e680 (outside the module's runs), 2 runs
-    Source/D2Client/ComCallback.cpp  # 004497f0 (outside the module's runs), 1 run
     Source/D2Client/McpConnect.cpp  # 0044b1f0 (outside the module's runs), 1 run
     Source/D2Client/ClientModeInGame.cpp  # 0044b430, 5 runs
     Source/D2Client/Core/WINMAIN.cpp  # 0044b440, 1 run
@@ -240,7 +237,6 @@ set(D2_MODULE_D2Client_UNITS
     Source/D2Client/Unit/Path.cpp  # 00480420, 1 run
     Source/D2Client/Unit/UnitMode.cpp  # 00480930, 1 run
     Source/D2Client/Sound/SoundHdr.cpp  # 00481720, 2 runs
-    Source/D2Client/SkillHelpers.cpp  # 004834a0, 1 run
     Source/D2Client/UI/Inv.cpp  # 004835b0, 5 runs
     Source/D2Client/UI/npcmenu.cpp  # 00486e00, 12 runs
     Source/D2Client/UI/Hireables.cpp  # 00492c10, 1 run
@@ -295,7 +291,6 @@ set(D2_MODULE_D2Client_UNITS
     Source/D2Client/Skills/SkillsAss.cpp  # 004f2010, 2 runs
     Source/D2Client/Skills/SkillsNec.cpp  # 004f34d0, 1 run
     Source/D2Client/Skills/SkillsAma.cpp  # 004f4140, 1 run
-    Source/D2Client/net_sid.cpp  # 00523ac0 (outside the module's runs), 2 runs
     Source/D2Client/Renderer/Direct3D.cpp  # 006b1d80 (outside the module's runs), 2 runs
 )
 
@@ -321,10 +316,13 @@ set(D2_MODULE_D2Launch_GENERATED ON)
 set(D2_MODULE_D2Launch_DATA "Source/globals/D2Launch.cpp")
 set(D2_MODULE_D2Launch_UNIT_ORDER "original-address")
 set(D2_MODULE_D2Launch_UNITS
-    Source/D2Launch/Src/MainMenus.cpp  # 0042e5d0, 10 runs
-    Source/D2Launch/D2LaunchRoot.cpp  # 0042f7a0, 7 runs
-    Source/D2Launch/Src/CharSel.cpp  # 00437a20, 3 runs
-    Source/D2Launch/Launcher.cpp  # 0043b490, 2 runs
+    Source/D2Launch/D2LaunchRoot.cpp  # 0042e590, 1 run
+    Source/D2Launch/Src/MainMenus.cpp  # 0042e5c0, 3 runs
+    Source/D2Launch/Src/BnetDialogs.cpp  # 00436ac0, 1 run
+    Source/D2Launch/Src/CharSel.cpp  # 004379c0, 3 runs
+    Source/D2Launch/Launcher.cpp  # 0043b7a0, 1 run
+    Source/D2Launch/LogoScreen.cpp  # 0043c4f0, 1 run
+    Source/D2Launch/SaveFile.cpp  # 0043c530, 2 runs
 )
 
 # D2Multi -> Storm (import): 1.13d D2Multi import table: 11 symbol(s) from Storm; also in 1.13c, 1.10f
@@ -347,10 +345,10 @@ set(D2_MODULE_D2Multi_GENERATED ON)
 set(D2_MODULE_D2Multi_DATA "Source/globals/D2Multi.cpp")
 set(D2_MODULE_D2Multi_UNIT_ORDER "original-address")
 set(D2_MODULE_D2Multi_UNITS
-    Source/D2Multi/Src/ChatDlg.cpp  # 0043cc30, 16 runs
+    Source/D2Multi/D2MultiRoot.cpp  # 0043cbe0, 1 run
+    Source/D2Multi/Src/ChatDlg.cpp  # 0043cc30, 1 run
     Source/D2Multi/OOGUtilities.cpp  # 0043da50, 10 runs
-    Source/D2Multi/Src/ComCallback.cpp  # 0043db90, 5 runs
-    Source/D2Multi/D2MultiRoot.cpp  # 0043f970, 6 runs
+    Source/D2Multi/Src/ComCallback.cpp  # 00446b70, 1 run
 )
 
 # D2MCPClient -> Storm (import): 1.13d D2MCPClient import table: 2 symbol(s) from Storm; also in 1.13c, 1.10f
@@ -369,7 +367,7 @@ set(D2_MODULE_D2MCPClient_GENERATED ON)
 set(D2_MODULE_D2MCPClient_DATA "Source/globals/D2MCPClient.cpp")
 set(D2_MODULE_D2MCPClient_UNIT_ORDER "original-address")
 set(D2_MODULE_D2MCPClient_UNITS
-    Source/D2MCPClient/Src/McpConnect.cpp  # 00449ad0, 6 runs
+    Source/D2MCPClient/Src/McpConnect.cpp  # 00449ac0, 2 runs
     Source/D2MCPClient/Src/ToMCP.cpp  # 0044a170, 1 run
 )
 
@@ -392,7 +390,7 @@ set(D2_MODULE_D2gfx_GENERATED ON)
 set(D2_MODULE_D2gfx_DATA "Source/globals/D2gfx.cpp")
 set(D2_MODULE_D2gfx_UNIT_ORDER "original-address")
 set(D2_MODULE_D2gfx_UNITS
-    Source/D2gfx/Src/D2GFX.cpp  # 004f5030, 6 runs
+    Source/D2gfx/Src/D2GFX.cpp  # 004f4ff0, 5 runs
 )
 
 # D2Win -> Storm (import): 1.13d D2Win import table: 18 symbol(s) from Storm; also in 1.13c, 1.10f
@@ -414,8 +412,7 @@ set(D2_MODULE_D2Win_GENERATED ON)
 set(D2_MODULE_D2Win_DATA "Source/globals/D2Win.cpp")
 set(D2_MODULE_D2Win_UNIT_ORDER "original-address")
 set(D2_MODULE_D2Win_UNITS
-    Source/D2Win/D2GFX.cpp  # 004f8fe0, 1 run
-    Source/D2Win/Src/D2WinMain.cpp  # 004f9140, 2 runs
+    Source/D2Win/Src/D2WinMain.cpp  # 004f8f10, 1 run
     Source/D2Win/Src/D2WinArchive.cpp  # 004fa9b0, 1 run
     Source/D2Win/Src/D2WinPalette.cpp  # 004fb010, 1 run
     Source/D2Win/Src/D2WinTextBox.cpp  # 004fb5a0, 1 run
@@ -457,6 +454,7 @@ set(D2_MODULE_D2Glide_UNITS
     Source/D2Glide/Src/glSprite.cpp  # 0050a0c0, 1 run
     Source/D2Glide/Src/glDebugFont.cpp  # 0050b860, 1 run
     Source/D2Glide/Src/glEngine.cpp  # 0050bf50, 1 run
+    Source/D2Glide/Src/glWall.cpp  # 0050c690, 1 run
     Source/D2Glide/Src/glVertex.cpp  # 0050db20, 1 run
     Source/D2Glide/Src/glPerspective.cpp  # 0050dc80, 1 run
     Source/D2Glide/Src/glSmack.cpp  # 0050df10, 1 run
@@ -483,9 +481,10 @@ set(D2_MODULE_D2DDraw_GENERATED ON)
 set(D2_MODULE_D2DDraw_DATA "Source/globals/D2DDraw.cpp")
 set(D2_MODULE_D2DDraw_UNIT_ORDER "original-address")
 set(D2_MODULE_D2DDraw_UNITS
-    Source/D2DDraw/Renderer/DirectDraw.cpp  # 00510020, 6 runs
+    Source/D2DDraw/Renderer/DirectDraw.cpp  # 00510020, 5 runs
     Source/D2DDraw/Src/ddSprite.cpp  # 00511d70, 1 run
     Source/D2DDraw/Src/ddDebugFont.cpp  # 00512430, 1 run
+    Source/D2DDraw/Src/ddSmack.cpp  # 00512f90, 1 run
 )
 
 # D2Sound -> Storm (import): 1.13d D2Sound import table: 13 symbol(s) from Storm; also in 1.13c, 1.10f
@@ -504,10 +503,11 @@ set(D2_MODULE_D2Sound_GENERATED ON)
 set(D2_MODULE_D2Sound_DATA "Source/globals/D2Sound.cpp")
 set(D2_MODULE_D2Sound_UNIT_ORDER "original-address")
 set(D2_MODULE_D2Sound_UNITS
-    Source/D2Sound/D2SoundRoot.cpp  # 00513a20, 4 runs
-    Source/D2Sound/Sound.cpp  # 00513af0, 5 runs
-    Source/D2Sound/Src/D2SoundFast.cpp  # 00514710, 2 runs
-    Source/D2Sound/Src/D2SoundSmp.cpp  # 00515180, 2 runs
+    Source/D2Sound/Sound.cpp  # 00513a20, 3 runs
+    Source/D2Sound/Src/D2SoundStrm.cpp  # 00514710, 1 run
+    Source/D2Sound/Src/D2SoundSettings.cpp  # 00514b60, 1 run
+    Source/D2Sound/Src/D2SoundFast.cpp  # 00514db0, 1 run
+    Source/D2Sound/Src/D2SoundSmp.cpp  # 00515180, 1 run
     Source/D2Sound/D2SoundUntil.cpp  # 00516950, 1 run
 )
 
@@ -547,20 +547,21 @@ set(D2_MODULE_Bnclient_GENERATED ON)
 set(D2_MODULE_Bnclient_DATA "Source/globals/Bnclient.cpp")
 set(D2_MODULE_Bnclient_UNIT_ORDER "original-address")
 set(D2_MODULE_Bnclient_UNITS
-    Source/Bnclient/BNetGW.cpp  # 00517e60, 1 run
-    Source/Bnclient/Debug.cpp  # 00518ba0, 4 runs
-    Source/Bnclient/BnMessQueue.cpp  # 00518c20, 2 runs
-    Source/Bnclient/Bnet.cpp  # 00518c70, 3 runs
+    Source/Bnclient/BNetGW.cpp  # 00517e40, 1 run
+    Source/Bnclient/Bnet.cpp  # 00518b60, 4 runs
     Source/Bnclient/Cache.cpp  # 00518de0, 3 runs
-    Source/Bnclient/BnSend.cpp  # 0051a490, 5 runs
-    Source/Bnclient/BNNews.cpp  # 0051d260, 1 run
+    Source/Bnclient/BnSend.cpp  # 0051a470, 1 run
+    Source/Bnclient/BNNews.cpp  # 0051d260, 4 runs
+    Source/Bnclient/CDKey.cpp  # 0051dc70, 1 run
     Source/Bnclient/BnDownload.cpp  # 0051e440, 3 runs
-    Source/Bnclient/net_sid.cpp  # 005205f0, 4 runs
-    Source/Bnclient/grid.cpp  # 00522c30, 1 run
-    Source/Bnclient/XSha1.cpp  # 00523af0, 1 run
+    Source/Bnclient/BnMessQueue.cpp  # 005201e0, 1 run
+    Source/Bnclient/net_sid.cpp  # 005205f0, 1 run
+    Source/Bnclient/SidAuth.cpp  # 00521b40, 1 run
+    Source/Bnclient/CdKeyTransform.cpp  # 00522500, 1 run
+    Source/Bnclient/grid.cpp  # 00522bb0, 2 runs
+    Source/Bnclient/XSha1.cpp  # 00523ac0, 1 run
     Source/Bnclient/Idea.cpp  # 005242c0, 1 run
-    Source/Bnclient/SRP/SRP.cpp  # 00527dc0, 4 runs
-    Source/Bnclient/BnclientRoot.cpp  # 00528530, 1 run
+    Source/Bnclient/SRP/SRP.cpp  # 00527db0, 3 runs
     Source/Bnclient/SHA1.cpp  # 00528c90, 1 run
     Source/Bnclient/SRP/SHA.cpp  # 0052a120, 1 run
 )
@@ -581,7 +582,7 @@ set(D2_MODULE_D2Lang_DATA "Source/globals/D2Lang.cpp")
 set(D2_MODULE_D2Lang_UNIT_ORDER "original-address")
 set(D2_MODULE_D2Lang_UNITS
     Source/D2Lang/StrTable/strtable.cpp  # 00524930, 1 run
-    Source/D2Lang/D2LangRoot.cpp  # 00525fb0, 1 run
+    Source/D2Lang/D2LangRoot.cpp  # 00526100, 1 run
     Source/D2Lang/Unicode/UNISYS.cpp  # 005264f0, 1 run
 )
 
@@ -601,8 +602,8 @@ set(D2_MODULE_D2Net_DATA "Source/globals/D2Net.cpp")
 set(D2_MODULE_D2Net_UNIT_ORDER "original-address")
 set(D2_MODULE_D2Net_UNITS
     Source/D2Net/Src/Client.cpp  # 0052a610, 1 run
-    Source/D2Net/Src/D2Net.cpp  # 0052afe0, 2 runs
-    Source/D2Net/Src/Server.cpp  # 0052b050, 2 runs
+    Source/D2Net/Src/D2Net.cpp  # 0052b820, 2 runs
+    Source/D2Net/Src/Server.cpp  # 0052b050, 1 run
 )
 
 # D2Game -> Storm (import): 1.13d D2Game import table: 10 symbol(s) from Storm; also in 1.13c, 1.10f
@@ -698,7 +699,6 @@ set(D2_MODULE_D2Game_UNITS
     Source/D2Game/Monster/Monsters.cpp  # 005a0000, 3 runs
     Source/D2Game/Player/PlayerScreen.cpp  # 005a5690, 1 run
     Source/D2Game/Monster/MonsterMode.cpp  # 005a6190, 2 runs
-    Source/D2Game/Game/Event/Dispatch/Monster.cpp  # 005a7ef0, 1 run
     Source/D2Game/Missiles/MissilesMode/SrvDoFunc.cpp  # 005a8730, 1 run
     Source/D2Game/Missiles/MissilesMode.cpp  # 005a88e0, 3 runs
     Source/D2Game/Monster/Ai/AiThink.cpp  # 005b0bd0, 1 run
@@ -757,11 +757,11 @@ set(D2_MODULE_D2CMP_GENERATED ON)
 set(D2_MODULE_D2CMP_DATA "Source/globals/D2CMP.cpp")
 set(D2_MODULE_D2CMP_UNIT_ORDER "original-address")
 set(D2_MODULE_D2CMP_UNITS
-    Source/D2CMP/Src/SpriteCache.cpp  # 005fde10, 5 runs
-    Source/D2CMP/D2CMPRoot.cpp  # 005fde50, 6 runs
+    Source/D2CMP/Src/SpriteCache.cpp  # 005fde10, 3 runs
+    Source/D2CMP/D2CMPRoot.cpp  # 00604940, 2 runs
     Source/D2CMP/Src/TileProjects.cpp  # 006006b0, 1 run
     Source/D2CMP/Pallete.cpp  # 006008d0, 1 run
-    Source/D2CMP/Src/CelCmp.cpp  # 00600c90, 12 runs
+    Source/D2CMP/Src/CelCmp.cpp  # 00600c90, 10 runs
     Source/D2CMP/Src/stpl_CELLIST.cpp  # 00601b80, 17 runs
     Source/D2CMP/Src/stpl_TCELENTRY.cpp  # 00601fa0, 6 runs
     Source/D2CMP/Src/CelCmp/TCELENTRY.cpp  # 00602a40, 1 run
@@ -776,10 +776,10 @@ set(D2_MODULE_D2CMP_UNITS
     Source/D2CMP/Src/Tilecmp.cpp  # 006094b0, 1 run
     Source/D2CMP/Src/GfxHash.cpp  # 0060a9d0, 2 runs
     Source/D2CMP/Src/CelDataHash.cpp  # 0060aeb0, 1 run
-    Source/D2CMP/Src/Codec.cpp  # 0060b200, 1 run
+    Source/D2CMP/Src/Codec.cpp  # 0060b140, 1 run
     Source/D2CMP/Src/FindTiles.cpp  # 0060cd70, 1 run
-    Source/D2CMP/Src/Raw.cpp  # 0060d190, 1 run
-    Source/D2CMP/Src/SubTile.cpp  # 0060d310, 2 runs
+    Source/D2CMP/Src/Raw.cpp  # 0060d110, 1 run
+    Source/D2CMP/Src/SubTile.cpp  # 0060d280, 1 run
 )
 
 # D2Common -> Storm (import): 1.13d D2Common import table: 19 symbol(s) from Storm; also in 1.13c, 1.10f
@@ -812,7 +812,7 @@ set(D2_MODULE_D2Common_UNITS
     Source/D2Common/Drlg/stpl_MappingEntryNode.cpp  # 0060e300, 9 runs
     Source/D2Common/Chat/Ignorelist/MappingEntryNode.cpp  # 0060ed30, 3 runs
     Source/D2Common/Chat/Ignorelist/StringEntryNode.cpp  # 0060f160, 1 run
-    Source/D2Common/Logging/ProfCore.cpp  # 00611600, 4 runs
+    Source/D2Common/Logging/ProfCore.cpp  # 00611600, 3 runs
     Source/D2Common/Inventory/Inventory.cpp  # 00611610, 11 runs
     Source/D2Common/DataTbls/DataTbls.cpp  # 00611760, 2 runs
     Source/D2Common/Dungeon/Dungeon.cpp  # 006194a0, 2 runs
@@ -824,14 +824,14 @@ set(D2_MODULE_D2Common_UNITS
     Source/D2Common/Logging/Logging.cpp  # 00624700, 2 runs
     Source/D2Common/Src/LogManager.cpp  # 00624b50, 1 run
     Source/D2Common/Stats/StatsEx.cpp  # 00624b90, 1 run
-    Source/D2Common/Items/Items.cpp  # 00627c20, 5 runs
+    Source/D2Common/Items/Items.cpp  # 00627c20, 4 runs
     Source/D2Common/DataTbls/ItemTbls.cpp  # 006314a0, 3 runs
     Source/D2Common/DataTbls/ItemStats.cpp  # 00639db0, 1 run
     Source/D2Common/Monsters/MONSTERS.cpp  # 0063db80, 3 runs
     Source/D2Common/DataTbls/ObjectTbls.cpp  # 0063f690, 1 run
     Source/D2Common/Collision.cpp  # 00641530, 3 runs
     Source/D2Common/Drlg/Drlg.cpp  # 00641f20, 17 runs
-    Source/D2Common/Txt/Cube.cpp  # 006429d0, 11 runs
+    Source/D2Common/Txt/Cube.cpp  # 006429d0, 9 runs
     Source/D2Common/Drlg/Transform.cpp  # 00643260, 1 run
     Source/D2Common/Skills/Skills.cpp  # 00643580, 7 runs
     Source/D2Common/Path/Path.cpp  # 00647fb0, 3 runs
@@ -840,7 +840,7 @@ set(D2_MODULE_D2Common_UNITS
     Source/D2Common/Collisn/Collisn.cpp  # 0064c4c0, 2 runs
     Source/D2Common/Composit/Composit.cpp  # 0064efe0, 1 run
     Source/D2Common/Path/Step.cpp  # 0064fad0, 1 run
-    Source/D2Common/DataTbls/MonsterTbls.cpp  # 00650eb0, 4 runs
+    Source/D2Common/DataTbls/MonsterTbls.cpp  # 00650eb0, 1 run
     Source/D2Common/Units/UnitFinds.cpp  # 0065a590, 1 run
     Source/D2Common/DataTbls/TokTbls.cpp  # 0065adc0, 2 runs
     Source/D2Common/DataTbls/InvTbls.cpp  # 0065b660, 1 run
@@ -851,7 +851,8 @@ set(D2_MODULE_D2Common_UNITS
     Source/D2Common/Chat/Chat.cpp  # 00661110, 2 runs
     Source/D2Common/Text/Text.cpp  # 00661240, 1 run
     Source/D2Common/DataTbls/MissileTbls.cpp  # 006617b0, 1 run
-    Source/D2Common/Merc.cpp  # 006632c0, 2 runs
+    Source/D2Common/DataTbls/SequenceTbls.cpp  # 006632c0, 1 run
+    Source/D2Common/Merc.cpp  # 006634f0, 1 run
     Source/D2Common/Item.cpp  # 00663a20, 1 run
     Source/D2Common/Units/MisStream.cpp  # 00663d40, 1 run
     Source/D2Common/DataTbls/OverlayTbls.cpp  # 00664150, 1 run
@@ -897,10 +898,10 @@ set(D2_MODULE_D2Direct3D_GENERATED ON)
 set(D2_MODULE_D2Direct3D_DATA "Source/globals/D2Direct3D.cpp")
 set(D2_MODULE_D2Direct3D_UNIT_ORDER "original-address")
 set(D2_MODULE_D2Direct3D_UNITS
-    Source/D2Direct3D/Renderer/Direct3D.cpp  # 006b1b60, 4 runs
+    Source/D2Direct3D/Renderer/Direct3D.cpp  # 006b1b60, 3 runs
     Source/D2Direct3D/Src/d3dCore.cpp  # 006b4fd0, 1 run
     Source/D2Direct3D/Src/d3dSprite.cpp  # 006b5b10, 1 run
-    Source/D2Direct3D/Src/d3dEngine.cpp  # 006b72a0, 1 run
+    Source/D2Direct3D/Src/d3dEngine.cpp  # 006b7250, 1 run
     Source/D2Direct3D/Src/d3dWall.cpp  # 006b7f20, 1 run
     Source/D2Direct3D/Src/d3dVertex.cpp  # 006b96c0, 1 run
     Source/D2Direct3D/Src/d3dPerspective.cpp  # 006b97d0, 1 run

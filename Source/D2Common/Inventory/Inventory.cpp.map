@@ -3584,11 +3584,11 @@
       "dh": "80a30106",
       "paramStorage": [
         [
-          "nParam1",
+          "pItem",
           "Stack[0x4]:4"
         ],
         [
-          "nParam2",
+          "pSlotItem",
           "EAX:4"
         ]
       ]

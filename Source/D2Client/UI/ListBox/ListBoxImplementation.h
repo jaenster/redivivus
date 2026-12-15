@@ -16,7 +16,7 @@
 
 // Forward declarations
 struct D2UIMouseMsgStrc;
-struct ListBoxImplementation;
+class ListBoxImplementation;
 #ifndef RECON_FPTD_fpListBoxItemActivated
 #define RECON_FPTD_fpListBoxItemActivated
 typedef void (*fpListBoxItemActivated)();
@@ -30,36 +30,8 @@ typedef uint32_t * PD2ListBoxItemAuxData;
 namespace D2Client::UI::ListBox::ListBoxImplementation {
 
 // Function declarations
-int __thiscall GetItemCount(::ListBoxImplementation * pThis);
-void __thiscall Clear(::ListBoxImplementation * pThis);
-void __thiscall DrawScrollbar(::ListBoxImplementation * pThis);
-void __thiscall AddItem(::ListBoxImplementation * pThis, uint16_t * wszLine0, uint16_t * wszLine1, uint16_t * wszLine2, uint16_t * wszLine3, uint16_t * wszLine4, uint16_t * wszLine5, uint32_t dwItemData, int nColor, BOOL bUseDefaultColor, int nFont);
-int __thiscall OnMouseWheel(::ListBoxImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnUpArrow(::ListBoxImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnDownArrow(::ListBoxImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnLeftArrow(::ListBoxImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnRightArrow(::ListBoxImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnMouseMove(::ListBoxImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnChar(::ListBoxImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall GetValue(::ListBoxImplementation * pThis);
-uint32_t __thiscall GetItemUserData(::ListBoxImplementation * pThis, int nIndex);
-void __thiscall Draw(::ListBoxImplementation * pThis);
-int __thiscall OnMouseDown(::ListBoxImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnMouseUp(::ListBoxImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
-::ListBoxImplementation * __thiscall ScalarDeletingDestructor(::ListBoxImplementation * pThis, uint32_t nFlags);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
-void __thiscall Destructor(::ListBoxImplementation * pThis);
-int __thiscall GetVisibleItemCount(::ListBoxImplementation * pThis);
-void __thiscall DrawTruncatedText(::ListBoxImplementation * pThis, uint16_t * wszText, int nX, int nY, int nColor);
-BOOL __thiscall IsMouseOnScrollUp(::ListBoxImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
-BOOL __thiscall IsMouseOnScrollDown(::ListBoxImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
-BOOL __thiscall IsMouseOnScrollTrack(::ListBoxImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
-BOOL __thiscall IsMouseInBounds(::ListBoxImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
-void __thiscall EnsureSelectionVisible(::ListBoxImplementation * pThis);
-int __thiscall HitTestItem(::ListBoxImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall HandleScrollTrackClick(::ListBoxImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
-::ListBoxImplementation * __thiscall Constructor(::ListBoxImplementation * pThis, int nPosX, int nPosY, int nWidth, int nHeight, int nItemSpacing, int nDefaultColor, int nDefaultFont, fpListBoxItemActivated pfnOnItemActivated, bool bTallRows);
 int __thiscall OnRightArrow2(::ListBoxImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
 int __thiscall OnRightArrow3(::ListBoxImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
 int __thiscall OnRightArrow4(::ListBoxImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
@@ -69,3 +41,14 @@ int __thiscall OnRightArrow7(::ListBoxImplementation * pThis, struct D2UIMouseMs
 #endif // D2_MODULE_D2Client
 
 } // namespace D2Client::UI::ListBox::ListBoxImplementation
+
+#include "Source/D2Client/UI/UIWidget.h"
+
+// UIWidget's pure destructor, as the list box sources see it: inline, so the list box destructors
+// expand its vfptr store (004becfe, and 004be090, the out-of-line copy of ListBoxImplementation's),
+// while their unwind funclets call the out-of-line copy (004be080). The other widget sources only
+// see the declaration and call that copy (UIWidget.cpp has the definition for other compilers).
+#if defined(_MSC_VER) && _MSC_VER < 1800
+inline UIWidget::~UIWidget() {
+}
+#endif

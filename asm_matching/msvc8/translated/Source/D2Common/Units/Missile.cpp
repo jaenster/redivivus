@@ -222,7 +222,7 @@ void __stdcall SetOwner(D2UnitStrc * pUnit, D2UnitStrc * pOwner) {
     pUnitData->nOwnerGUID = -1;
 }
 
-using ::D2Common::Units::GetTypeInline;
+using ::D2Common::Units::GetType;
 using ::D2Common::Units::GetGUIDInline;
 // 1.14d mac: 0018b2c5
 BOOL __stdcall CheckUnitIfOwner(D2UnitStrc * pMissile, D2UnitStrc * pUnit) {
@@ -233,7 +233,7 @@ BOOL __stdcall CheckUnitIfOwner(D2UnitStrc * pMissile, D2UnitStrc * pUnit) {
       D2MissilesTxt* pMissilesTxt;
       if ((pMissilesTxt = nClassId >= 0 && nClassId < ITEMS::Items::sgptDataTable->nTxtMissilesSize ? ITEMS::Items::sgptDataTable->pTxtMissiles + nClassId : nullptr) && pMissilesTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0]) {
         pMissileData = pMissile->pUnitData.pUnitDataMissile;
-        if (pMissileData && pMissileData->eOwnerType == GetTypeInline(pUnit) && pMissileData->nOwnerGUID == GetGUIDInline(pUnit)) {
+        if (pMissileData && pMissileData->eOwnerType == GetType(pUnit) && pMissileData->nOwnerGUID == GetGUIDInline(pUnit)) {
           return 1;
         }
       }
@@ -592,10 +592,10 @@ void __stdcall SetDamageStats(D2UnitStrc * pUnit, D2UnitStrc * pMissile, D2Missi
     uint32_t dwMissileFlags;
     int iBonusLayer;
     D2StatStrc awBonusLayers[128];
-    if (GetTypeInline(pMissile) != UNIT_MISSILE) {
+    if (GetType(pMissile) != UNIT_MISSILE) {
       return;
     }
-    if (GetTypeInline(pMissile) == UNIT_MISSILE && pMissile->pUnitData.pUnitDataMissile) {
+    if (GetType(pMissile) == UNIT_MISSILE && pMissile->pUnitData.pUnitDataMissile) {
       dwMissileFlags = pMissile->pUnitData.pUnitDataMissile->dwMissileFlags;
     } else {
       dwMissileFlags = 0;
@@ -606,7 +606,7 @@ void __stdcall SetDamageStats(D2UnitStrc * pUnit, D2UnitStrc * pMissile, D2Missi
     if (pMissileDamageData->nFlags & 4U) {
       dwMissileFlags |= 2;
     }
-    if (GetTypeInline(pMissile) == UNIT_MISSILE && pMissile->pUnitData.pUnitDataMissile) {
+    if (GetType(pMissile) == UNIT_MISSILE && pMissile->pUnitData.pUnitDataMissile) {
       pMissile->pUnitData.pUnitDataMissile->dwMissileFlags = dwMissileFlags;
     }
 
@@ -1075,7 +1075,7 @@ int32_t __stdcall EvalMissileCalc(D2UnitStrc * pMissile, D2UnitStrc * pOwner, ui
     D2MissileCalcContextStrc sCalcCtx;
 #endif
     if (pMissile) {
-      if (GetTypeInline(pMissile) != UNIT_MISSILE) {
+      if (GetType(pMissile) != UNIT_MISSILE) {
         return 0;
       }
       if (nMissileId < 0) {

@@ -500,7 +500,7 @@ uint32_t __fastcall AuraCallbackOffensiveAura(D2SkillCallbackContextStrc * pCont
     return 1;
 }
 
-using ::D2Common::Units::GetTypeInline;
+using ::D2Common::Units::GetType;
 // Server skill handler for Conviction - reduces enemy resistances in area of effect
 // 1.14d mac: 00273424
 BOOL __fastcall SrvDoFuncConviction(::SGAMEDATA * pGame, D2UnitStrc * pCaster, eD2Skills eSkill, int32_t nSkillLvl) {
@@ -594,7 +594,7 @@ BOOL __fastcall SrvDoFuncConviction(::SGAMEDATA * pGame, D2UnitStrc * pCaster, e
 
       nCalcVal = D2Common::Skills::D2GetSkillCalc(pCaster, pSkillsTxt->aurarangecalc, eSkill, nSkillLvl);
       SkillsServer::ApplyAreaEffect(pGame, pCaster, 0, 0, nCalcVal, pSkillsTxt->aurafilter, AuraCallbackOffensiveAura, &nAuraTargetStateId, 0, ".\\SKILLS\\SkilPal.cpp", 0x2ba);
-      if (!(nManaCost > 0 && GetTypeInline(pCaster) == UNIT_PLAYER)) {
+      if (!(nManaCost > 0 && GetType(pCaster) == UNIT_PLAYER)) {
         return 1;
       }
       if (nAuraTargetStateId.nAppliedCount > 0) {
@@ -652,7 +652,7 @@ BOOL __fastcall SrvStFuncCharge(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skil
       }
 
       if (!D2Common::DATATBLS::ItemStats::StatsGetState(pTarget, STATE_uninterruptable)) {
-        D2Common::Skills::SetParam1(pSkill, GetTypeInline(pTarget));
+        D2Common::Skills::SetParam1(pSkill, GetType(pTarget));
         D2Common::Skills::SetParam2(pSkill, GetGUIDInline(pTarget));
       } else {
         D2Common::Skills::SetParam1(pSkill, 6);
@@ -760,7 +760,7 @@ BOOL __fastcall SrvDoFuncCharge(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skil
         UNIT::SUnitMsg::QueueEndSkillMove(pUnit, eSkill);
         pHitTarget = FindChargeTarget(pGame, pUnit, nTargetGUID);
         if (pHitTarget && D2Common::Units::IsInMeleeRange(pUnit, pHitTarget, 0)) {
-          D2Common::Skills::SetParam1(pSkill, GetTypeInline(pHitTarget));
+          D2Common::Skills::SetParam1(pSkill, GetType(pHitTarget));
           D2Common::Skills::SetParam2(pSkill, GetGUIDInline(pHitTarget));
         } else {
           if (!pUnit || UnitGetType(pUnit) != UNIT_MONSTER || D2Common::DATATBLS::MonsterTbls::CheckClassId(D2Common::DATATBLS::MonsterTbls::MonStatsGetBaseId(pUnit)) != 0x1b4 || D2Common::DATATBLS::MonsterTbls::CheckClassId(D2Common::DATATBLS::MonsterTbls::MonStatsGetBaseId(pUnit)) != 0x1b9) {
@@ -1080,7 +1080,7 @@ static BOOL __stdcall sCanConvertTarget(D2UnitStrc * pUnit, int32_t nSkillLvl, i
       return 0;
     }
 
-    if (D2Common::Monsters::MONSTERS::GetMercType(pUnit2) || GetTypeInline(pUnit2) != UNIT_MONSTER) {
+    if (D2Common::Monsters::MONSTERS::GetMercType(pUnit2) || GetType(pUnit2) != UNIT_MONSTER) {
       return 0;
     }
 
@@ -1142,7 +1142,7 @@ ProcessCombatQueue:
     D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatsByState(pTarget, (int)pSkillsTxt->auratargetstate);
     if (!pStatList) {
       const int32_t nUnitGUID = D2Common::Units::GetGUIDInline(pUnit);
-      const eD2UnitType eUnitType = D2Common::Units::GetTypeInline(pUnit);
+      const eD2UnitType eUnitType = D2Common::Units::GetType(pUnit);
       pStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 0x802, nExpireFrame, eUnitType, nUnitGUID);
       if (!pStatList) {
         return 0;
@@ -1228,7 +1228,7 @@ BOOL __fastcall SrvDoFuncFistOfTheHeavens(::SGAMEDATA * pGame, D2UnitStrc * pUni
       return 0;
     }
 
-    D2Common::Units::Missile::SetTargetX(pUnit_01, GetTypeInline(pUnit_00));
+    D2Common::Units::Missile::SetTargetX(pUnit_01, GetType(pUnit_00));
     D2Common::Units::Missile::SetTargetY(pUnit_01, GetGUIDInline(pUnit_00));
     short int nOverlayId = pSkillsTxt->srvoverlay;
     if (nOverlayId >= 0 && (int)nOverlayId < D2Common::ITEMS::Items::sgptDataTable->nTxtOverlaySize) {
@@ -1392,7 +1392,7 @@ using ::D2Common::Skills::TXT_Skills_GetLineInline;
 
 // Redemption effect on one corpse. Checks pCorpse is a selectable corpse, optionally rolls a chance check against calc[0], then heals pUnit by calc[1] life and calc[2] mana (both capped to txt max), sets STATE_redeemed on the corpse, and clears its CANBEATTACKED/TARGETABLE flags. Returns 1 if redemption was applied.
 // Called from RedemptionHitNoMana/WithMana and AuraCallbackRedemption.
-inline BOOL __fastcall ApplyRedemptionEffect(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pCorpse, eD2Skills eSkill, int32_t nSkillLvl, int32_t bSkipChanceRoll) {
+D2_INLINE BOOL __fastcall ApplyRedemptionEffect(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pCorpse, eD2Skills eSkill, int32_t nSkillLvl, int32_t bSkipChanceRoll) {
     D2SkillsTxt* pSkillsTxt = TXT_Skills_GetLineInline(eSkill);
     if (!pSkillsTxt) {
       return 0;
@@ -1446,8 +1446,8 @@ uint32_t __fastcall AuraCallbackRedemption(D2SkillCallbackContextStrc * pContext
     return bResult;
 }
 
-// codegen-chosen: a forced-inline skills.txt lookup with the bounds tested as two early returns, as the original's accessor writes it.
-static D2_FORCEINLINE D2SkillsTxt * SKILLPAL_GetSkillsTxtLine(int nSkill) {
+// codegen-chosen: test the two skills.txt bounds in separate early returns
+static inline D2SkillsTxt * SKILLPAL_GetSkillsTxtLine(int nSkill) {
     if (!(nSkill >= 0)) {
       return nullptr;
     }
@@ -1499,7 +1499,7 @@ BOOL __fastcall SrvDoFuncRedemption(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2
     const int32_t nAuraRange = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->aurarangecalc, eSkill, nSkillLvl);
     SkillsServer::ApplyAreaEffect(pGame, pUnit, 0, 0, nAuraRange, pSkillsTxt->aurafilter, AuraCallbackRedemption, &sRedemptionArgs, 1, ".\\SKILLS\\SkilPal.cpp", 0x753);
     if (nManaCost > 0) {
-      if (pUnit && D2Common::Units::GetTypeInline(pUnit) == UNIT_PLAYER) {
+      if (pUnit && D2Common::Units::GetType(pUnit) == UNIT_PLAYER) {
         if (sRedemptionArgs.nHitCount > 0) {
           D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_nomanaregen, 1);
           SkillsServer::DeductManaCost(pUnit, nManaCost);
@@ -1512,7 +1512,5 @@ BOOL __fastcall SrvDoFuncRedemption(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2
     return 1;
 }
 
-static void * keep_005cf280 = (0 ? (IsUnitOutsideTown(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
-static void * keep_005cf8a0 = (0 ? (FindChargeTarget(*(::SGAMEDATA * *)0, *(D2UnitStrc * *)0, *(uint32_t *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Game::SKILLS::SkillPal

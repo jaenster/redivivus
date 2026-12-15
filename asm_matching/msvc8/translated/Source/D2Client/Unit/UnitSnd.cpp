@@ -21,10 +21,8 @@
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Client/Unit/UnitSnd.data.h"
 #include "Source/D2Common/DataTbls/MonsterTbls.inline.h"
-#include "Source/D2Common/Units/Units.twin.inline.h"
+#include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Headers/D2UnitAccess.h"
-
-#define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
 
 static int gaUnitSoundTable[28] = {
@@ -99,6 +97,20 @@ eD2Sounds eD2Sounds_ARRAY_00727fa8[12] = {
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_00727fa8, "eD2Sounds_ARRAY_00727fa8");
+eD2Sounds eD2Sounds_ARRAY_00727fd8[12] = {
+    SOUND_NONE,
+    SOUND_SORCERESS_ACT2_FIND_TOMB_TRUE,
+    SOUND_NONE,
+    SOUND_NONE,
+    SOUND_NONE,
+    SOUND_NONE,
+    SOUND_NONE,
+    SOUND_NONE,
+    SOUND_NONE,
+    SOUND_NONE,
+    SOUND_NONE,
+    SOUND_NONE
+}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_00727fd8, "eD2Sounds_ARRAY_00727fd8");
 eD2Sounds eD2Sounds_ARRAY_00728008[12] = {
     SOUND_NONE,
     SOUND_PALADIN_ACT1_FIND_BURIAL,
@@ -197,6 +209,20 @@ eD2Sounds eD2Sounds_ARRAY_00728128[12] = {
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_00728128, "eD2Sounds_ARRAY_00728128");
+eD2Sounds eD2Sounds_ARRAY_00728158[12] = {
+    SOUND_NONE,
+    SOUND_PALADIN_ACT4_FREE_IZUAL,
+    SOUND_NONE,
+    SOUND_NONE,
+    SOUND_NONE,
+    SOUND_NONE,
+    SOUND_NONE,
+    SOUND_NONE,
+    SOUND_NONE,
+    SOUND_NONE,
+    SOUND_NONE,
+    SOUND_NONE
+}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_00728158, "eD2Sounds_ARRAY_00728158");
 eD2Sounds eD2Sounds_ARRAY_00728188[12] = {
     SOUND_NONE,
     SOUND_SORCERESS_ACT2_FIND_TOMB_DECOY,
@@ -253,6 +279,20 @@ eD2Sounds eD2Sounds_ARRAY_00728218[12] = {
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_00728218, "eD2Sounds_ARRAY_00728218");
+eD2Sounds eD2Sounds_ARRAY_00728248[12] = {
+    SOUND_NONE,
+    SOUND_NONE,
+    SOUND_PALADIN_ACT2_FIND_CLAWVIPER,
+    SOUND_NONE,
+    SOUND_NONE,
+    SOUND_NONE,
+    SOUND_NONE,
+    SOUND_NONE,
+    SOUND_NONE,
+    SOUND_NONE,
+    SOUND_NONE,
+    SOUND_NONE
+}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_00728248, "eD2Sounds_ARRAY_00728248");
 eD2Sounds eD2Sounds_ARRAY_00728278[12] = {
     SOUND_NONE,
     SOUND_NONE,
@@ -659,6 +699,20 @@ eD2Sounds eD2Sounds_ARRAY_007287e8[12] = {
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_007287e8, "eD2Sounds_ARRAY_007287e8");
+eD2Sounds eD2Sounds_ARRAY_00728818[12] = {
+    SOUND_NONE,
+    SOUND_SORCERESS_ACT1_FIND_BURIAL,
+    SOUND_NONE,
+    SOUND_NONE,
+    SOUND_NONE,
+    SOUND_NONE,
+    SOUND_NONE,
+    SOUND_NONE,
+    SOUND_NONE,
+    SOUND_NONE,
+    SOUND_NONE,
+    SOUND_NONE
+}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_00728818, "eD2Sounds_ARRAY_00728818");
 eD2Sounds eD2Sounds_ARRAY_00728848[12] = {
     SOUND_NONE,
     SOUND_PALADIN_ACT4_FREE_IZUAL,
@@ -1079,6 +1133,20 @@ eD2Sounds eD2Sounds_ARRAY_00728db8[12] = {
     SOUND_NONE,
     SOUND_NONE
 }; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_00728db8, "eD2Sounds_ARRAY_00728db8");
+eD2Sounds eD2Sounds_ARRAY_00728de8[12] = {
+    SOUND_NONE,
+    SOUND_SORCERESS_ACT1_FIND_TRISTRAM,
+    SOUND_NONE,
+    SOUND_NONE,
+    SOUND_NONE,
+    SOUND_NONE,
+    SOUND_NONE,
+    SOUND_NONE,
+    SOUND_NONE,
+    SOUND_NONE,
+    SOUND_NONE,
+    SOUND_NONE
+}; D2_GLOBAL_GUARD(eD2Sounds_ARRAY_00728de8, "eD2Sounds_ARRAY_00728de8");
 eD2Sounds eD2Sounds_ARRAY_00728e18[12] = {
     SOUND_NONE,
     SOUND_SORCERESS_ACT1_FIND_WILDERNESS,
@@ -2504,18 +2572,10 @@ D2_INLINE int __fastcall GetLevelsTxtCount() {
 
 // 1.14d mac: 00128cfe
 static DWORD sGetSndUnitClassId(D2UnitStrc * pUnit) {
-    eD2UnitType eUnitType;
-    int nClassId;
-    int32_t nAnimMode;
-    eD2UnitType eTypeValue = UNIT_COUNT;
-    if (pUnit) {
-      eTypeValue = UnitGetType(pUnit);
-    }
-    eUnitType = eTypeValue;
-    const int nClassValue = !pUnit ? -1 : UnitGetClass(pUnit);
-    nClassId = nClassValue;
-    nAnimMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
-    if (!eUnitType) {
+    eD2UnitType eUnitType = D2Common::Units::GetType(pUnit);
+    int nClassId = D2Common::Units::GetClassId(pUnit);
+    int32_t nAnimMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
+    if (eUnitType == UNIT_PLAYER) {
       D2Common::Skills::GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nAnimMode, ".\\UNIT\\UnitSnd.cpp", 0xb01);
     }
     return nClassId;
@@ -2523,18 +2583,10 @@ static DWORD sGetSndUnitClassId(D2UnitStrc * pUnit) {
 
 // 1.14d mac: 00128c80
 static eD2UnitType sGetSndUnitType(D2UnitStrc * pUnit) {
-    eD2UnitType eUnitType;
-    int nClassId;
-    int32_t nAnimMode;
-    eD2UnitType eTypeValue = UNIT_COUNT;
-    if (pUnit) {
-      eTypeValue = UnitGetType(pUnit);
-    }
-    eUnitType = eTypeValue;
-    const int nClassValue = !pUnit ? -1 : UnitGetClass(pUnit);
-    nClassId = nClassValue;
-    nAnimMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
-    if (!eUnitType) {
+    eD2UnitType eUnitType = D2Common::Units::GetType(pUnit);
+    int nClassId = D2Common::Units::GetClassId(pUnit);
+    int32_t nAnimMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
+    if (eUnitType == UNIT_PLAYER) {
       D2Common::Skills::GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nAnimMode, ".\\UNIT\\UnitSnd.cpp", 0xb0d);
     }
     return eUnitType;
@@ -2542,8 +2594,8 @@ static eD2UnitType sGetSndUnitType(D2UnitStrc * pUnit) {
 
 // 1.14d mac: 0012962f
 static int32_t sGetSndUnitMode(D2UnitStrc * pUnit) {
-    eD2UnitType eUnitType = D2Common::Units::GetTypeInline(pUnit);
-    int nClassId = D2Common::Units::GetClassIdInline(pUnit);
+    eD2UnitType eUnitType = D2Common::Units::GetType(pUnit);
+    int nClassId = D2Common::Units::GetClassId(pUnit);
     int32_t nAnimMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
     if (eUnitType == UNIT_PLAYER) {
       D2Common::Skills::GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nAnimMode, ".\\UNIT\\UnitSnd.cpp", 0xb19);
@@ -2659,8 +2711,6 @@ uint32_t __fastcall GetSkillStartSound(D2UnitStrc * pUnit, uint32_t nAnimMode) {
 // Maps a unit's animation/event flag word to a pair of sound ids. Resolves the unit's sound type; for monsters that are critters, returns no sound. The low nibble (nAnimFlags & 0xf) selects a base sound id into *pnSoundIdOut (0 if none); the high nibble (&0xf0) selects a secondary/param sound into *pnParam, with several cases branching on whether a base sound exists and whether the unit is a player/monster (gated by bExcludePlayerMonster). Both outputs default to 0. Halts via ErrorManager if pUnit is null.
 // 1.14d mac: 00128a00
 void __fastcall ResolveSoundFromFlags(D2UnitStrc * pUnit, uint32_t nAnimFlags, int32_t bExcludePlayerMonster, int * pnSoundIdOut, int * pnSecondarySoundIdOut) {
-    DWORD nMonStatsId;
-    BOOL bIsCritter;
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb82);
       exit(-1);
@@ -2670,9 +2720,8 @@ void __fastcall ResolveSoundFromFlags(D2UnitStrc * pUnit, uint32_t nAnimFlags, i
     *pnSoundIdOut = 0;
     *pnSecondarySoundIdOut = 0;
     if (eUnitType == UNIT_MONSTER) {
-      nMonStatsId = sGetSndUnitClassId(pUnit);
-      bIsCritter = D2Common::DATATBLS::MonsterTbls::MonStatsMonStats2GetFlagsByBitOffset(nMonStatsId, TXTMonStats2Field0x04DWORD_ns::critter);
-      if (bIsCritter) {
+      const DWORD nMonStatsId = sGetSndUnitClassId(pUnit);
+      if (D2Common::DATATBLS::MonsterTbls::MonStatsMonStats2GetFlagsByBitOffset(nMonStatsId, TXTMonStats2Field0x04DWORD_ns::critter)) {
         return;
       }
     }
@@ -2920,7 +2969,7 @@ static inline int __stdcall GetUnitSfxFlag(D2UnitStrc * pUnit) {
     return (uint32_t)pUnit->uSideData.pClientSide.bUnitSfx;
 }
 
-static void __stdcall sSetUnitSfx(uint8_t bParam, D2UnitStrc * pUnit) {
+static inline void __stdcall sSetUnitSfx(uint8_t bParam, D2UnitStrc * pUnit) {
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xc9a);
       exit(-1);
@@ -2932,7 +2981,7 @@ static void __stdcall sSetUnitSfx(uint8_t bParam, D2UnitStrc * pUnit) {
 // Returns pUnit's client-side nSfxMode (+0x74); halts (UnitSnd.cpp line 3237) on NULL.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 // 1.14d mac: 00129c3d
-static uint32_t __stdcall GetSfxMode(D2UnitStrc * pUnit) {
+static inline uint32_t __stdcall GetSfxMode(D2UnitStrc * pUnit) {
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xca5);
       exit(-1);
@@ -2941,7 +2990,7 @@ static uint32_t __stdcall GetSfxMode(D2UnitStrc * pUnit) {
     return pUnit->uSideData.pClientSide.nSfxMode;
 }
 
-static void __stdcall sSetSfxMode(uint32_t dwParam, D2UnitStrc * pUnit) {
+static inline void __stdcall sSetSfxMode(uint32_t dwParam, D2UnitStrc * pUnit) {
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xcb0);
       exit(-1);
@@ -2990,7 +3039,7 @@ static void __stdcall sSetSfxAsyncTicks(uint32_t dwSfxAsyncTicks, D2UnitStrc * p
 
 // Returns pUnit's client-side dwSfxStepTicks (+0x84, the field SetSfxStepTicks writes); halts (UnitSnd.cpp line 3303) on NULL.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
-static uint32_t __stdcall GetSfxStepTicks(D2UnitStrc * pUnit) {
+static inline uint32_t __stdcall GetSfxStepTicks(D2UnitStrc * pUnit) {
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xce7);
       exit(-1);
@@ -3021,7 +3070,7 @@ static inline BOOL __stdcall HasActiveSound(D2UnitStrc * pUnit) {
 
 // Sets pUnit's client-side bHasActiveSound (+0x24 of the client side data, unit +0x88); halts (UnitSnd.cpp line 3336) on a NULL unit.
 // Provenance: asm 004caca0..004cacd0 (pUnit in EAX, value at [EBP+8], RET 4); unreferenced in 1.14d.
-static void __stdcall sSetHasActiveSound(D2UnitStrc * pUnit, BOOL bHasActiveSound) {
+static inline void __stdcall sSetHasActiveSound(D2UnitStrc * pUnit, BOOL bHasActiveSound) {
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd08);
       exit(-1);
@@ -3093,8 +3142,8 @@ int32_t __fastcall GetGroundMaterial(D2UnitStrc * pUnit) {
       nFallbackMaterial = pSoundEnvLine->Material_1;
     }
 
-    int nPosX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
-    int nPosY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
+    int nPosX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+    int nPosY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
     D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return 0;
@@ -3227,7 +3276,7 @@ void __fastcall PlayUnitFootstepSound(D2UnitStrc * pUnit) {
 
     uint32_t nRecordingIdx = GAME::Game::GnRecordingIndex();
     uint32_t nStepInterval = nFrameCount / (nFsCount * nAnimSpeed);
-    uint32_t nElapsedTicks = nRecordingIdx - pUnit->uSideData.pClientSide.dwSfxStepTicks;
+    uint32_t nElapsedTicks = nRecordingIdx - GetSfxStepTicks(pUnit);
     if (nFsCount > 1 && nElapsedTicks < nStepInterval * 2 / 3) {
       return;
     }
@@ -3271,7 +3320,7 @@ void __fastcall PlayUnitFootstepSound(D2UnitStrc * pUnit) {
     sSetSfxStepTicks(nRecordingIdx, pUnit);
 }
 
-static int GetNeutralSound(D2UnitStrc * pUnit) {
+static inline int GetNeutralSound(D2UnitStrc * pUnit) {
     D2MonSoundsTxt* pMonSoundsTxt = sTxtGetSoundIdLineFromUnit(pUnit);
     if (!pMonSoundsTxt) {
       return 0;
@@ -3280,7 +3329,7 @@ static int GetNeutralSound(D2UnitStrc * pUnit) {
     return pMonSoundsTxt->Neutral;
 }
 
-static int GetTauntSound(D2UnitStrc * pUnit) {
+static inline int GetTauntSound(D2UnitStrc * pUnit) {
     D2MonSoundsTxt* pMonSoundsTxt = sTxtGetSoundIdLineFromUnit(pUnit);
     if (!pMonSoundsTxt) {
       return 0;
@@ -3486,7 +3535,7 @@ void __fastcall UpdateUnitSfxOnModeChange(D2UnitStrc * pUnit) {
           }
         }
       }
-      if (GetUnitSfxFlag(pUnit) && nUnitMode == pUnit->uSideData.pClientSide.nSfxMode) {
+      if (GetUnitSfxFlag(pUnit) && nUnitMode == GetSfxMode(pUnit)) {
         return;
       }
 
@@ -3505,14 +3554,14 @@ void __fastcall UpdateUnitSfxOnModeChange(D2UnitStrc * pUnit) {
         bIsClass3b = TRUE;
       }
       if (pUnit->uSideData.pClientSide.bUnitSfx || bIsClass3b) {
-        eSpecialSound = sGetModeChangeSound(pUnit->uSideData.pClientSide.nSfxMode, pUnit, nUnitMode);
+        eSpecialSound = sGetModeChangeSound(GetSfxMode(pUnit), pUnit, nUnitMode);
         if (eSpecialSound != SOUND_NONE) {
           Sound::SoundPlaySound(eSpecialSound, pUnit, 0, 0, 0);
         }
       }
 
-      pUnit->uSideData.pClientSide.nSfxMode = nUnitMode;
-      pUnit->uSideData.pClientSide.bUnitSfx = 1;
+      sSetSfxMode(nUnitMode, pUnit);
+      sSetUnitSfx(1, pUnit);
       return;
     }
 
@@ -3551,12 +3600,7 @@ void __fastcall UpdateUnitSfxOnModeChange(D2UnitStrc * pUnit) {
       return;
     }
 
-    D2MonSoundsTxt* pMonSoundsLine2 = sTxtGetSoundIdLineFromUnit(pUnit);
-    if (!pMonSoundsLine2) {
-      eNeutralSound = SOUND_NONE;
-    } else {
-      eNeutralSound = pMonSoundsLine2->Neutral;
-    }
+    eNeutralSound = (eD2Sounds)GetNeutralSound(pUnit);
 
     nCurrentTick = GAME::Game::GnRecordingIndex();
     uint32_t nNeuTime = pMonSoundsLine->NeuTime;
@@ -3788,7 +3832,7 @@ static void sPlayFleeSound(D2UnitStrc * pUnit) {
 // Plays the appropriate player/character sound effect for a given animation-mode/event code (nAnimModeParam, low 16 bits). Looks up the per-class sound table (gaUnitSoundTableByClassId indexed by nClassId 0-6); aborts loudly for invalid units. Maps the code into one of three ranges: anim modes 0x19-0x20 (footstep/run sounds gated by channel availability), special scheduled sequences 0x21-0x53 (ScheduleSoundSequence for timed multi-part sounds), and small codes 1-0x18 (cursor/UI/item sounds and the class voice/attack sounds from the table, with duplicate-suppression within ~75ms via gnSoundLastPlayerAnimModeTime). Plays via SoundPlaySound and routes the result to overhead-text display. Skips if the local player is dead.
 // 1.14d mac: 0012a5cd
 void __fastcall PlayPlayerSound(D2UnitStrc * pUnit, uint16_t nAnimModeParam) {
-    int* pSoundTable = sGetBaseSoundId(D2Common::Units::GetClassIdInline(pUnit));
+    int* pSoundTable = sGetBaseSoundId(D2Common::Units::GetClassId(pUnit));
     if (!pSoundTable) {
       return;
     }
@@ -4039,8 +4083,7 @@ void __fastcall PlaySoundForMercenary(int32_t nUnitGUID, uint8_t eUnitType, int3
         return;
       case 0x10:
         if (sGetSndUnitType(pMercUnit) == UNIT_MONSTER) {
-          D2MonSoundsTxt* pMonSoundsLine = sTxtGetSoundIdLineFromUnit(pMercUnit);
-          Sound::SoundPlaySound(!pMonSoundsLine ? SOUND_NONE : pMonSoundsLine->Taunt, pMercUnit, 0, 0, 0);
+          Sound::SoundPlaySound((eD2Sounds)GetTauntSound(pMercUnit), pMercUnit, 0, 0, 0);
         }
         return;
       case 0x11:
@@ -4085,7 +4128,7 @@ void __fastcall MuteOrUnmuteUnitSounds(D2UnitStrc * pUnit, int32_t nMuteDelta) {
       }
     }
 
-    pUnit->uSideData.pClientSide.bHasActiveSound = nMuteDelta > 0;
+    sSetHasActiveSound(pUnit, nMuteDelta > 0);
     if (nUnitType == 1) {
       D2MonSoundsTxt* pMonSoundsLine;
       pMonSoundsLine = sTxtGetSoundIdLineFromUnit(pUnit);
@@ -4458,14 +4501,5 @@ void __fastcall DispatchModeChangeSound(D2UnitStrc * pUnit, int32_t nAnimMode, i
     play_attack_sound:
     PlayAttackSound(pUnit, nAttackMode, 1);
 }
-
-static void * keep_004caaa0 = (0 ? (sSetUnitSfx(*(uint8_t *)0, *(D2UnitStrc * *)0), (void *)0) : (void *)0);
-static void * keep_004caad0 = (0 ? (GetSfxMode(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
-static void * keep_004cab00 = (0 ? (sSetSfxMode(*(uint32_t *)0, *(D2UnitStrc * *)0), (void *)0) : (void *)0);
-static void * keep_004cac00 = (0 ? (GetSfxStepTicks(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
-static void * keep_004caca0 = (0 ? (sSetHasActiveSound(*(D2UnitStrc * *)0, *(BOOL *)0), (void *)0) : (void *)0);
-static void * keep_004cb170 = (0 ? (GetNeutralSound(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
-static void * keep_004cb180 = (0 ? (GetTauntSound(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
-static void * keep_004cc250 = (0 ? (IsLevelInMusicSet(*(int * *)0, *(eD2LevelId *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Client::UNIT::UnitSnd

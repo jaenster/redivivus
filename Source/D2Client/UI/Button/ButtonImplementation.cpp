@@ -40,16 +40,10 @@ int __thiscall OnMouseMove2(::ButtonImplementation * pThis, D2UIMouseMsgStrc * p
 
 } // namespace D2Client::UI::Button::ButtonImplementation
 
-ButtonImplementationClass::~ButtonImplementationClass() {
-    pVtable = (UIWidgetVtable*)(void*)D2Client::UI::Button::ButtonImplementation::vftable;
-}
-
-namespace D2Client::UI::Button::ButtonImplementation {
-
-BOOL __thiscall IsMouseInBounds(::ButtonImplementation * pThis, D2UIMouseMsgStrc * pMsg) {
+BOOL ButtonImplementation::IsMouseInBounds(D2UIMouseMsgStrc * pMsg) {
     uint32_t nMouseX = (uint32_t)pMsg->uLParam.sMousePos.nMouseX;
     uint32_t nMouseY = (uint32_t)pMsg->uLParam.sMousePos.nMouseY;
-    if ((int)nMouseX >= pThis->nPosX && (int)nMouseX <= pThis->nWidth + pThis->nPosX && (int)nMouseY >= pThis->nPosY - pThis->nHeight && (int)nMouseY <= pThis->nPosY) {
+    if ((int)nMouseX >= nPosX && (int)nMouseX <= nWidth + nPosX && (int)nMouseY >= nPosY - nHeight && (int)nMouseY <= nPosY) {
       return 1;
     }
 
@@ -57,22 +51,22 @@ BOOL __thiscall IsMouseInBounds(::ButtonImplementation * pThis, D2UIMouseMsgStrc
 }
 
 // 1.14d mac: 0009c63a D2Client::UI::Button::ButtonImplementation::GetValue
-int __thiscall GetValue(::ButtonImplementation * pThis) {
+int ButtonImplementation::GetValue() {
     return 0;
 }
 
 // 1.14d mac: 0009c642 D2Client::UI::Button::ButtonImplementation::SetAccelerator
-void __thiscall SetAccelerator(::ButtonImplementation * pThis, BOOL bEnable) {
-    pThis->bAcceptEnterKey = bEnable;
+void ButtonImplementation::SetAccelerator(BOOL bEnable) {
+    bAcceptEnterKey = bEnable;
 }
 
 // 1.14d mac: 0009c650 D2Client::UI::Button::ButtonImplementation::OnMouseDown
-int __thiscall OnMouseDown(::ButtonImplementation * pThis, D2UIMouseMsgStrc * pMsg) {
+int ButtonImplementation::OnMouseDown(D2UIMouseMsgStrc * pMsg) {
     int32_t nMouseX = (int32_t)pMsg->uLParam.sMousePos.nMouseX;
     int32_t nMouseY = (int32_t)pMsg->uLParam.sMousePos.nMouseY;
-    if (nMouseX >= pThis->nPosX && nMouseX <= pThis->nWidth + pThis->nPosX && nMouseY >= pThis->nPosY - pThis->nHeight && nMouseY <= pThis->nPosY) {
-      pThis->bPressed = 1;
-      Sound::SoundPlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
+    if (nMouseX >= nPosX && nMouseX <= nWidth + nPosX && nMouseY >= nPosY - nHeight && nMouseY <= nPosY) {
+      bPressed = 1;
+      D2Client::Sound::SoundPlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
       return 1;
     }
 
@@ -80,30 +74,30 @@ int __thiscall OnMouseDown(::ButtonImplementation * pThis, D2UIMouseMsgStrc * pM
 }
 
 // 1.14d mac: 0009c6b0 D2Client::UI::Button::ButtonImplementation::OnMouseUp
-int __thiscall OnMouseUp(::ButtonImplementation * pThis, D2UIMouseMsgStrc * pMsg) {
-    if (!pThis->bPressed) {
+int ButtonImplementation::OnMouseUp(D2UIMouseMsgStrc * pMsg) {
+    if (!bPressed) {
       return 0;
     }
 
     int32_t nMouseX = (int32_t)pMsg->uLParam.sMousePos.nMouseX;
     int32_t nMouseY = (int32_t)pMsg->uLParam.sMousePos.nMouseY;
-    if (nMouseX >= pThis->nPosX && nMouseX <= pThis->nWidth + pThis->nPosX && nMouseY >= pThis->nPosY - pThis->nHeight && nMouseY <= pThis->nPosY) {
+    if (nMouseX >= nPosX && nMouseX <= nWidth + nPosX && nMouseY >= nPosY - nHeight && nMouseY <= nPosY) {
       int dwCallbackResult;
-      pThis->bPressed = 0;
-      dwCallbackResult = pThis->pfnOnActivate();
+      bPressed = 0;
+      dwCallbackResult = pfnOnActivate();
       return dwCallbackResult;
     }
 
-    pThis->nActivationState = 0;
-    pThis->bPressed = 0;
+    nActivationState = 0;
+    bPressed = 0;
     return 0;
 }
 
 // 1.14d mac: 0009c6fa D2Client::UI::Button::ButtonImplementation::OnChar
-int __thiscall OnChar(::ButtonImplementation * pThis, D2UIMouseMsgStrc * pMsg) {
-    if (pThis->bAcceptEnterKey && !(pMsg->uLParam.nLParam & 0x40000000U) && pMsg->nWParam == 0xd) {
+int ButtonImplementation::OnChar(D2UIMouseMsgStrc * pMsg) {
+    if (bAcceptEnterKey && !(pMsg->uLParam.nLParam & 0x40000000U) && pMsg->nWParam == 0xd) {
       int dwCallbackResult;
-      dwCallbackResult = pThis->pfnOnActivate();
+      dwCallbackResult = pfnOnActivate();
       return dwCallbackResult;
     }
 
@@ -111,43 +105,38 @@ int __thiscall OnChar(::ButtonImplementation * pThis, D2UIMouseMsgStrc * pMsg) {
 }
 
 // 1.14d mac: 0009c720 D2Client::UI::Button::ButtonImplementation::OnMouseMove
-int __thiscall OnMouseMove(::ButtonImplementation * pThis, D2UIMouseMsgStrc * pMsg) {
+int ButtonImplementation::OnMouseMove(D2UIMouseMsgStrc * pMsg) {
     return 0;
 }
 
 // 1.14d mac: 0009c728 D2Client::UI::Button::ButtonImplementation::OnUpArrow
-int __thiscall OnUpArrow(::ButtonImplementation * pThis, D2UIMouseMsgStrc * pMsg) {
+int ButtonImplementation::OnUpArrow(D2UIMouseMsgStrc * pMsg) {
     return 0;
 }
 
 // 1.14d mac: 0009c730 D2Client::UI::Button::ButtonImplementation::OnDownArrow
-int __thiscall OnDownArrow(::ButtonImplementation * pThis, D2UIMouseMsgStrc * pMsg) {
+int ButtonImplementation::OnDownArrow(D2UIMouseMsgStrc * pMsg) {
     return 0;
 }
 
 // 1.14d mac: 0009c738 D2Client::UI::Button::ButtonImplementation::OnRightArrow
-int __thiscall OnRightArrow(::ButtonImplementation * pThis, D2UIMouseMsgStrc * pMsg) {
+int ButtonImplementation::OnRightArrow(D2UIMouseMsgStrc * pMsg) {
     return 0;
 }
 
 // 1.14d mac: 0009c740 D2Client::UI::Button::ButtonImplementation::OnLeftArrow
-int __thiscall OnLeftArrow(::ButtonImplementation * pThis, D2UIMouseMsgStrc * pMsg) {
+int ButtonImplementation::OnLeftArrow(D2UIMouseMsgStrc * pMsg) {
     return 0;
 }
 
 // 1.14d mac: 0009c748 D2Client::UI::Button::ButtonImplementation::OnMouseWheel
-int __thiscall OnMouseWheel(::ButtonImplementation * pThis, D2UIMouseMsgStrc * pMsg) {
+int ButtonImplementation::OnMouseWheel(D2UIMouseMsgStrc * pMsg) {
     return 0;
 }
 
-} // namespace D2Client::UI::Button::ButtonImplementation
-
-static_assert(sizeof(void*) != 4 || sizeof(ButtonImplementationClass) == sizeof(::ButtonImplementation), "ButtonImplementationClass is ::ButtonImplementation");
-
 // 1.14d mac: 0009c410 D2Client::UI::Button::ButtonImplementation::Constructor
-ButtonImplementationClass::ButtonImplementationClass(int nPosX, int nPosY, int nButtonKind, int (*pfnOnActivate)()) {
+ButtonImplementation::ButtonImplementation(int nPosX, int nPosY, int nButtonKind, int (*pfnOnActivate)()) {
     D2GfxDataStrc aGfxParams;
-    pVtable = (UIWidgetVtable*)(void*)D2Client::UI::Button::ButtonImplementation::vftable;
     nFrameBase = ::gaButtonDescriptors[nButtonKind * 2];
     this->pfnOnActivate = pfnOnActivate;
     bPressed = 0;
@@ -165,41 +154,26 @@ ButtonImplementationClass::ButtonImplementationClass(int nPosX, int nPosY, int n
     nWidth = D2CMP::SRC::CelCmp::GetDC6Width(pDC6Block);
 }
 
-namespace D2Client::UI::Button::ButtonImplementation {
-
-// 1.14d mac: 0009c4c4 D2Client::UI::Button::ButtonImplementation::ScalarDeletingDestructor
-::ButtonImplementation * __thiscall ScalarDeletingDestructor(::ButtonImplementation * pThis, uint32_t nFlags) {
-    pThis->pVtable = (ButtonImplementationVtable*)(void*)ButtonImplementation::vftable;
-    ((UIWidgetBase*)pThis)->~UIWidgetBase();
-    if (nFlags & 1) {
-      Storm::Source::SMem::SMemFree(pThis, "delete", -1, 0);
-    }
-
-    return pThis;
-}
-
 // 1.14d mac: 0009c4e8 D2Client::UI::Button::ButtonImplementation::Draw
-void __thiscall Draw(::ButtonImplementation * pThis) {
+void ButtonImplementation::Draw() {
     D2GfxDataStrc sGfxData;
     memset(&sGfxData, 0, sizeof(sGfxData));
-    sGfxData.pDC6 = ui::GetBuySellBtnDC6();
-    sGfxData.nFrameNumber = (uint32_t)pThis->nFrameBase + pThis->bPressed;
+    sGfxData.pDC6 = D2Client::UI::ui::GetBuySellBtnDC6();
+    sGfxData.nFrameNumber = (uint32_t)nFrameBase + bPressed;
     sGfxData.nDirection = 0;
-    D2gfx::D2GFX::DrawImage(&sGfxData, pThis->nPosX, pThis->nPosY, -1, DRAW_SOLID, nullptr);
-    int nMouseX = Cursor::GetMouseX();
-    int nMouseY = Cursor::GetMouseY();
+    D2gfx::D2GFX::DrawImage(&sGfxData, nPosX, nPosY, -1, DRAW_SOLID, nullptr);
+    int nMouseX = D2Client::Cursor::GetMouseX();
+    int nMouseY = D2Client::Cursor::GetMouseY();
     DWORD dwMousePos = MAKELONG(nMouseX, nMouseY); // steer-ok: the original packs the cursor position into one dword and unpacks both words before the tests
     int nPointX = LOWORD(dwMousePos);
     int nPointY = HIWORD(dwMousePos); // steer-ok: windef.h HIWORD
-    if (nPointX < pThis->nPosX || nPointX > pThis->nWidth + pThis->nPosX || nPointY < pThis->nPosY - pThis->nHeight || nPointY > pThis->nPosY) {
+    if (nPointX < nPosX || nPointX > nWidth + nPosX || nPointY < nPosY - nHeight || nPointY > nPosY) {
       return;
     }
 
     int32_t nPrevFont = D2Win::Src::D2WinFont::SetAndReturnLastFont(1);
-    uint16_t* pszLabel = D2Lang::StrTable::strtable::GetLocaleString(gaButtonDescriptors[pThis->nButtonKind * 2 + 1]);
+    uint16_t* pszLabel = D2Lang::StrTable::strtable::GetLocaleString(gaButtonDescriptors[nButtonKind * 2 + 1]);
     int32_t nLabelPixelWidth = D2Win::Src::D2WinFont::DrawText0(pszLabel);
-    D2Win::Src::D2WinFont::D2WinFontDrawText(pszLabel, (pThis->nWidth - nLabelPixelWidth) / 2 + pThis->nPosX, pThis->nPosY - pThis->nHeight - 5, 0, 0);
+    D2Win::Src::D2WinFont::D2WinFontDrawText(pszLabel, (nWidth - nLabelPixelWidth) / 2 + nPosX, nPosY - nHeight - 5, 0, 0);
     D2Win::Src::D2WinFont::SetAndReturnLastFont(nPrevFont);
 }
-
-} // namespace D2Client::UI::Button::ButtonImplementation

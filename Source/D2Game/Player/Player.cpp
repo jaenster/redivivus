@@ -203,70 +203,57 @@ void __fastcall MoveToLocationWithTimeout(::SGAMEDATA * pGame, D2UnitStrc * pUni
 // @sourcefile .\PLAYER\Player.cpp
 // 1.14d mac: 001f763d
 static uint32_t __stdcall sPlaceItemInInventory(::SGAMEDATA * pGame, int32_t nParam, D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
-    int32_t nErrorLine;
     if (!pUnit2) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb4);
       exit(-1);
-    } else {
-      int bItemPlaced;
-      if (!pUnit) {
-        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb5);
-        exit(-1);
-      }
-
-      D2Common::ITEMS::Items::SetItemDataPage(pUnit2, INVPAGE_INVENTORY);
-      nErrorLine = UnitGetId(pUnit2);
-      bItemPlaced = ITEMS::ItemMode::ItemToInventory(".\\PLAYER\\Player.cpp", 0xba, pGame, pUnit, nErrorLine, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit2), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit2), nParam, 1, 0);
-      return (uint32_t)(bItemPlaced != 0);
     }
+    if (!pUnit) {
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb5);
+      exit(-1);
+    }
+
+    if (pUnit2) {
+      D2Common::ITEMS::Items::SetItemDataPage(pUnit2, INVPAGE_INVENTORY);
+      return ITEMS::ItemMode::ItemToInventory(".\\PLAYER\\Player.cpp", 0xba, pGame, pUnit, D2Common::Units::GetGUIDInline(pUnit2),
+          D2Common::Units::GetXPosFromDynamicPathUnit(pUnit2), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit2),
+          nParam, 1, 0) != 0;
+    }
+
+    return 0;
 }
 
 static BOOL __stdcall sEquipItemToBodyLoc(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
-    BOOL bEquipResult;
-    uint32_t dwEquipResultOut;
-    uint32_t* pResultOut;
     if (!pUnit2) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xc6);
       exit(-1);
-    } else {
-      DWORD nItemGUID_00;
-      if (!pUnit) {
-        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 199);
-        exit(-1);
-      }
-
-      nItemGUID_00 = UnitGetId(pUnit2);
-      pResultOut = &dwEquipResultOut;
-      bEquipResult = ITEMS::ItemMode::EquipItemToBodyLoc(pGame, pUnit, nItemGUID_00, D2Common::ITEMS::Items::GetBodyLocation(pUnit2), 1, (BOOL*)pResultOut);
-      return (uint32_t)(bEquipResult != 0);
     }
+    if (!pUnit) {
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 199);
+      exit(-1);
+    }
+
+    BOOL bBadParams;
+    return ITEMS::ItemMode::EquipItemToBodyLoc(pGame, pUnit, D2Common::Units::GetGUIDInline(pUnit2),
+        D2Common::ITEMS::Items::GetBodyLocation(pUnit2), 1, &bBadParams) != 0;
 }
 
-static uint32_t __stdcall sPlaceItemInBelt(::SGAMEDATA * pGame, int32_t bAutoPlace, D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
-    BOOL bBeltPlaced;
-    int32_t dwGUID;
-    int32_t* pnBeltSlot;
+static inline uint32_t __stdcall sPlaceItemInBelt(::SGAMEDATA * pGame, int32_t bAutoPlace, D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
     if (!pUnit2) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd8);
       exit(-1);
-    } else {
-      DWORD nItemGUID;
-      if (!pUnit) {
-        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd9);
-        exit(-1);
-      }
-
-      nItemGUID = UnitGetId(pUnit2);
-      pnBeltSlot = &bAutoPlace;
-      dwGUID = bAutoPlace;
-      bBeltPlaced = ITEMS::ItemMode::TryPlaceInBelt(pGame, pUnit, nItemGUID, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit2), dwGUID, pnBeltSlot);
-      return (uint32_t)(bBeltPlaced != 0);
     }
+    if (!pUnit) {
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd9);
+      exit(-1);
+    }
+
+    BOOL bBadParams;
+    return pUnit2 && ITEMS::ItemMode::TryPlaceInBelt(pGame, pUnit,
+        D2Common::Units::GetGUIDInline(pUnit2), D2Common::Units::GetXPosFromDynamicPathUnit(pUnit2),
+        bAutoPlace, &bBadParams);
 }
 
 static D2UnitStrc * __stdcall sCreateStartItemUnit(::SGAMEDATA * pGame, int32_t nItemIndex, int32_t nItemClassId, D2CharStatsTxt * pTemplateTxt, D2UnitStrc * pUnit) {
-    BOOL bIsStackable;
-    int nValue;
     if (!pUnit) {
       return nullptr;
     }
@@ -281,20 +268,19 @@ static D2UnitStrc * __stdcall sCreateStartItemUnit(::SGAMEDATA * pGame, int32_t 
         D2Common::Stats::StatsEx::FreeStatList(&pStatList->sStatList);
       }
       if (!nItemIndex && pTemplateTxt->StartSkill >= 0 && (int)pTemplateTxt->StartSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount) {
-        // codegen-chosen: the unit's null guards spelled out on the allocation arguments
         pStatList = D2Common::Stats::StatsEx::GetStatList(pCreatedItem, STATE_none, 0x40);
         if (!pStatList) {
-          pStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(!pCreatedItem ? nullptr : pCreatedItem->pMemory, 0x40, 0, UNIT_ITEM, !pCreatedItem ? -1 : UnitGetId(pCreatedItem));
+          pStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(D2Common::Units::GetMemPool(pCreatedItem), 0x40, 0,
+            UNIT_ITEM, D2Common::Units::GetGUIDInline(pCreatedItem));
           D2Common::Stats::StatsEx::AttachStatListToUnit(pCreatedItem, pStatList, 1);
         }
 
         D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatList, UNITSTAT_item_singleskill, 1, (uint32_t)(uint16_t)pTemplateTxt->StartSkill);
       }
 
-      bIsStackable = D2Common::ITEMS::Items::IsStackable(pCreatedItem);
-      if (bIsStackable) {
-        nValue = D2Common::ITEMS::Items::GetMaxStack(pCreatedItem);
-        D2Common::Stats::StatsEx::SetUnitStat(pCreatedItem, UNITSTAT_quantity, nValue, 0);
+      if (D2Common::ITEMS::Items::IsStackable(pCreatedItem)) {
+        const int nMaxStack = D2Common::ITEMS::Items::GetMaxStack(pCreatedItem);
+        D2Common::Stats::StatsEx::SetUnitStat(pCreatedItem, UNITSTAT_quantity, nMaxStack, 0);
       }
     }
 
@@ -314,20 +300,7 @@ void __fastcall CreateStarterItems(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Ch
       D2Common::ITEMS::Items::EditItemDataItemFlag(pItem, ITEMFLAG_BEGINNER, 1);
       D2Common::ITEMS::Items::SetBodyLoc(pItem, pCharItem->nBodyLoc);
       if (D2Common::ITEMS::Items::GetTxtItemTypesBeltable(pItem)) {
-        if (!pItem) {
-          Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd8);
-          exit(-1);
-        }
-        if (!pUnit) {
-          Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd9);
-          exit(-1);
-        }
-
-        BOOL bBadParams;
-        // codegen-chosen: position and id read into locals first, in this order
-        const int32_t nXPos = D2Common::Units::GetXPosFromDynamicPathUnitInline(pItem);
-        const int32_t nItemId = UnitGetId(pItem);
-        if (!ITEMS::ItemMode::TryPlaceInBelt(pGame, pUnit, nItemId, nXPos, 1, &bBadParams)) {
+        if (!sPlaceItemInBelt(pGame, 1, pUnit, pItem)) {
           sPlaceItemInInventory(pGame, 1, pUnit, pItem);
         }
       } else if (pCharItem->nBodyLoc) {
@@ -1136,8 +1109,6 @@ void __fastcall WeaponApplyEquippedWeaponStats(D2UnitStrc * pUnit, int32_t bRese
 
     D2Common::Stats::StatsEx::SetItemStatActive(pUnit, pSwitch, 0);
 }
-
-static void * keep_00534c10 = (0 ? (sPlaceItemInBelt(*(::SGAMEDATA * *)0, *(int32_t *)0, *(D2UnitStrc * *)0, *(D2UnitStrc * *)0), (void *)0) : (void *)0);
 
 #if !defined(_WIN32) && D2_OS_MAC
 // Smallest player count the server starts a game with (0..8).

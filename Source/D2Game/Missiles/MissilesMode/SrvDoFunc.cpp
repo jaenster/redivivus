@@ -86,6 +86,7 @@
 #include "Source/Storm/StormRoot.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Game/Monster/Ai/AI.h"
+#include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
@@ -93,30 +94,14 @@
 
 namespace D2Game::MISSILES::MissilesMode::SrvDoFunc {
 
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_3(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlags >> 3 & 1;
-}
-
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_2(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlags >> 2 & 1;
-}
-
 // 1.14d mac: 001d6df5
 static BOOL __stdcall sMissileDoSrvFuncHandler(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pUnit1, D2MissilesTxt * pMissileTxt, D2UnitStrc * pUnit2) {
     bool bIsOwner;
     BOOL eState;
-    if (!FlagBit_D2UnitStrc_eUnitFlags_3(pUnit2)) {
+    if (!D2Common::Units::CheckFlags(pUnit2, UNITFLAG_ISVALIDTARGET)) {
       return 0;
     }
-    if (!FlagBit_D2UnitStrc_eUnitFlags_2(pUnit2)) {
+    if (!D2Common::Units::CheckFlags(pUnit2, UNITFLAG_CANBEATTACKED)) {
       return 0;
     }
     if (pMissileTxt->NextHit != '\0') {

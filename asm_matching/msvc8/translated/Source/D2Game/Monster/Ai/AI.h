@@ -327,7 +327,7 @@ struct D2MinionForEachCtx {
 #ifndef D2_DEFINED_D2ModeChangeStrc
 #define D2_DEFINED_D2ModeChangeStrc
 D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2ModeChangeStrc {
-    /* 0x00 */ eD2MonsterAnimMode nUnitMode;
+    /* 0x00 */ int32_t nUnitMode; // signed: MonmodeInitModeChange tests it with jl
     /* 0x04 */ struct D2UnitStrc * pUnit;
     /* 0x08 */ struct D2UnitStrc * pTargetUnit;
     /* 0x0C */ int nTargetX;

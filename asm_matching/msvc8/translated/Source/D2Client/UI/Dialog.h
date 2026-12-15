@@ -18,55 +18,7 @@
 struct D2DialogStrc;
 struct D2DialogStringData;
 struct D2UIMouseMsgStrc;
-struct UIWidget;
-#ifndef RECON_FPTD_UIWidget_Draw
-#define RECON_FPTD_UIWidget_Draw
-typedef void (__fastcall *UIWidget_Draw)(::UIWidget * pThis, int);
-#endif
-#ifndef RECON_FPTD_UIWidget_GetValue
-#define RECON_FPTD_UIWidget_GetValue
-typedef int (__fastcall *UIWidget_GetValue)(::UIWidget * pThis, int);
-#endif
-#ifndef RECON_FPTD_UIWidget_OnChar
-#define RECON_FPTD_UIWidget_OnChar
-typedef int (__fastcall *UIWidget_OnChar)(::UIWidget * pThis, int, struct D2UIMouseMsgStrc * pMsg);
-#endif
-#ifndef RECON_FPTD_UIWidget_OnDownArrow
-#define RECON_FPTD_UIWidget_OnDownArrow
-typedef int (__fastcall *UIWidget_OnDownArrow)(::UIWidget * pThis, int, struct D2UIMouseMsgStrc * pMsg);
-#endif
-#ifndef RECON_FPTD_UIWidget_OnLeftArrow
-#define RECON_FPTD_UIWidget_OnLeftArrow
-typedef int (__fastcall *UIWidget_OnLeftArrow)(::UIWidget * pThis, int, struct D2UIMouseMsgStrc * pMsg);
-#endif
-#ifndef RECON_FPTD_UIWidget_OnMouseDown
-#define RECON_FPTD_UIWidget_OnMouseDown
-typedef int (__fastcall *UIWidget_OnMouseDown)(::UIWidget * pThis, int, struct D2UIMouseMsgStrc * pMsg);
-#endif
-#ifndef RECON_FPTD_UIWidget_OnMouseMove
-#define RECON_FPTD_UIWidget_OnMouseMove
-typedef int (__fastcall *UIWidget_OnMouseMove)(::UIWidget * pThis, int, struct D2UIMouseMsgStrc * pMsg);
-#endif
-#ifndef RECON_FPTD_UIWidget_OnMouseUp
-#define RECON_FPTD_UIWidget_OnMouseUp
-typedef int (__fastcall *UIWidget_OnMouseUp)(::UIWidget * pThis, int, struct D2UIMouseMsgStrc * pMsg);
-#endif
-#ifndef RECON_FPTD_UIWidget_OnMouseWheel
-#define RECON_FPTD_UIWidget_OnMouseWheel
-typedef int (__fastcall *UIWidget_OnMouseWheel)(::UIWidget * pThis, int, struct D2UIMouseMsgStrc * pMsg);
-#endif
-#ifndef RECON_FPTD_UIWidget_OnRightArrow
-#define RECON_FPTD_UIWidget_OnRightArrow
-typedef int (__fastcall *UIWidget_OnRightArrow)(::UIWidget * pThis, int, struct D2UIMouseMsgStrc * pMsg);
-#endif
-#ifndef RECON_FPTD_UIWidget_OnUpArrow
-#define RECON_FPTD_UIWidget_OnUpArrow
-typedef int (__fastcall *UIWidget_OnUpArrow)(::UIWidget * pThis, int, struct D2UIMouseMsgStrc * pMsg);
-#endif
-#ifndef RECON_FPTD_UIWidget_ScalarDeletingDestructor
-#define RECON_FPTD_UIWidget_ScalarDeletingDestructor
-typedef ::UIWidget * (__fastcall *UIWidget_ScalarDeletingDestructor)(::UIWidget * pThis, int, uint32_t nFlags);
-#endif
+class UIWidget;
 #ifndef RECON_FPTD_fpDialogFunc
 #define RECON_FPTD_fpDialogFunc
 typedef int (__stdcall *fpDialogFunc)();
@@ -76,8 +28,7 @@ typedef int (__stdcall *fpDialogFunc)();
 typedef int (__fastcall *fpUIWidgetCharFilter)(::UIWidget * pWidget, struct D2UIMouseMsgStrc * pMsg);
 #endif
 
-struct UIWidget;
-struct UIWidgetVtable;
+class UIWidget;
 
 // Data types
 #ifndef D2_DEFINED_D2DialogSubStrc
@@ -88,32 +39,7 @@ struct D2DialogSubStrc {
 };
 
 #endif // D2_DEFINED_D2DialogSubStrc
-#ifndef D2_DEFINED_UIWidget
-#define D2_DEFINED_UIWidget
-struct UIWidget {
-    /* 0x00 */ struct UIWidgetVtable * pVtable;
-    /* 0x04 */ int (__fastcall *pfnCharFilter)(::UIWidget *, struct D2UIMouseMsgStrc *);
-};
-
-#endif // D2_DEFINED_UIWidget
-#ifndef D2_DEFINED_UIWidgetVtable
-#define D2_DEFINED_UIWidgetVtable
-struct UIWidgetVtable {
-    /* 0x00 */ ::UIWidget * (__fastcall *ScalarDeletingDestructor)(::UIWidget *, int, uint32_t);
-    /* 0x04 */ void (__fastcall *Draw)(::UIWidget *, int);
-    /* 0x08 */ int (__fastcall *OnMouseWheel)(::UIWidget *, int, struct D2UIMouseMsgStrc *);
-    /* 0x0C */ int (__fastcall *OnMouseDown)(::UIWidget *, int, struct D2UIMouseMsgStrc *);
-    /* 0x10 */ int (__fastcall *OnMouseUp)(::UIWidget *, int, struct D2UIMouseMsgStrc *);
-    /* 0x14 */ int (__fastcall *OnMouseMove)(::UIWidget *, int, struct D2UIMouseMsgStrc *);
-    /* 0x18 */ int (__fastcall *OnChar)(::UIWidget *, int, struct D2UIMouseMsgStrc *);
-    /* 0x1C */ int (__fastcall *OnUpArrow)(::UIWidget *, int, struct D2UIMouseMsgStrc *);
-    /* 0x20 */ int (__fastcall *OnDownArrow)(::UIWidget *, int, struct D2UIMouseMsgStrc *);
-    /* 0x24 */ int (__fastcall *OnRightArrow)(::UIWidget *, int, struct D2UIMouseMsgStrc *);
-    /* 0x28 */ int (__fastcall *OnLeftArrow)(::UIWidget *, int, struct D2UIMouseMsgStrc *);
-    /* 0x2C */ int (__fastcall *GetValue)(::UIWidget *, int);
-};
-
-#endif // D2_DEFINED_UIWidgetVtable
+#include "Source/D2Client/UI/UIWidget.h"
 namespace D2Client { namespace UI { namespace Dialog {
 
 // Function declarations

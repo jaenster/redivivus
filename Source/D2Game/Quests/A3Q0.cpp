@@ -39,12 +39,12 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
     SetQuestRecordState(pQuestData->pGame, QUEST_SpokeToHratli, QUESTSTATE_JustCompleted);
 }
 
-using ::D2Common::Units::GetClassIdInline;
+using ::D2Common::Units::GetClassId;
 
 // A3Q0 handler [0x00] — on-interact gossip. If target is Hratli (0xfd) and this player has NOT yet completed SpokeToHratli, queue a gossip line on him: variant 1 for Amazon (nClassId==1), variant 0 otherwise. Pure flavor; no state change.
 // 1.14d mac: 0022bf99
 void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
-    if (!(GetClassIdInline(pQuestArgs->pTarget) == 0xfd)) {
+    if (!(GetClassId(pQuestArgs->pTarget) == 0xfd)) {
       return;
     }
 
@@ -55,7 +55,7 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
     if (bQuestCompleted) {
       return;
     }
-    if (GetClassIdInline(pQuestArgs->pPlayer) == 1) {
+    if (GetClassId(pQuestArgs->pPlayer) == 1) {
       AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, 0xfd, 1);
       return;
     }

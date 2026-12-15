@@ -1,17 +1,15 @@
 // crashy src/win/Module.cpp: the module walk: PE headers, debug directories, the loader lists.
-// 1.14d 004046d0-0040505a; the functions are in 1.14d address order.
+// 1.14d 004046d0-0040505a.
 
 #include "3rdparty/crashy/src/win/WinUtils.h"
 
-HMODULE gaEnumProcessModuleHandles[1024] = {}; D2_GLOBAL_GUARD(gaEnumProcessModuleHandles, "gaEnumProcessModuleHandles");
+namespace crashy {
 
-namespace Fog::_3rdparty::crashy {
+uint8_t ExtractDebugInfo(CV_INFO_PDB20 * pDebugRecord, D2FogDebugModuleEntryStrc * pModuleInfo);
 
-static uint8_t ExtractDebugInfo(CV_INFO_PDB20 * pDebugRecord, D2FogDebugModuleEntryStrc * pModuleInfo);
+uint8_t ExtractDebugInfo(CV_INFO_PDB70 * pDebugRecord, D2FogDebugModuleEntryStrc * pModuleInfo);
 
-static uint8_t ExtractDebugInfo(CV_INFO_PDB70 * pDebugRecord, D2FogDebugModuleEntryStrc * pModuleInfo);
-
-} // namespace Fog::_3rdparty::crashy
+} // namespace crashy
 
 namespace Fog::Engine::Application {
 
@@ -19,45 +17,12 @@ namespace Fog::Engine::Application {
 
 } // namespace Fog::Engine::Application
 
-#if defined(_WIN32)
-namespace Fog::Engine::Application {
+// 004046d0 is not a crashy function: it is the copy of winnt.h's inline NtCurrentTeb that the
+// code generator keeps. EnumModuleDebugInfo_Undocumented expands it.
 
-struct _TEB * Unknown1() {
-    return NtCurrentTeb();
-}
+namespace crashy {
 
-} // namespace Fog::Engine::Application
-
-#endif
-
-namespace Fog::_3rdparty::crashy::internal {
-
-// The file-name part of szPath (EDI): what follows the last '/', '\' or ':'. Nothing in 1.14d calls it.
-static char * GetPathLeaf(char * szPath) {
-    char* pSeparator = 0;
-    char* pFound = strrchr(szPath, '/');
-    if (pFound && pFound > pSeparator) {
-      pSeparator = pFound;
-    }
-
-    pFound = strrchr(szPath, '\\');
-    if (pFound && pFound > pSeparator) {
-      pSeparator = pFound;
-    }
-
-    pFound = strrchr(szPath, ':');
-    if (pFound && pFound > pSeparator) {
-      pSeparator = pFound;
-    }
-
-    return pSeparator ? pSeparator + 1 : szPath;
-}
-
-} // namespace Fog::_3rdparty::crashy::internal
-
-namespace Fog::_3rdparty::crashy {
-
-static uint32_t CheckPE32(short * nMagic) {
+uint32_t CheckPE32(short * nMagic) {
     if (*nMagic == 0x10b) {
       return 1;
     }
@@ -65,13 +30,14 @@ static uint32_t CheckPE32(short * nMagic) {
     return *nMagic == 0x20b ? 0x2 : 0;
 }
 
-} // namespace Fog::_3rdparty::crashy
+} // namespace crashy
 
 #if defined(_WIN32)
-namespace Fog::_3rdparty::crashy {
+namespace crashy {
 
-// Whether pDosHeader (ESI) is readable and carries the MZ signature. Nothing in 1.14d calls it.
-static bool CheckDosHeader(IMAGE_DOS_HEADER * pDosHeader) {
+// Whether pDosHeader is readable and carries the MZ signature. GetModuleDebugInfo expands it;
+// 00404760 is the copy the code generator keeps.
+inline bool CheckDosHeader(IMAGE_DOS_HEADER * pDosHeader) {
     if (IsBadReadPtr(pDosHeader, sizeof(IMAGE_DOS_HEADER))) {
       return false;
     }
@@ -82,8 +48,9 @@ static bool CheckDosHeader(IMAGE_DOS_HEADER * pDosHeader) {
     return true;
 }
 
-// Whether pNtHeader (ESI) is readable, carries the PE signature and has a known optional header. Nothing in 1.14d calls it.
-static bool CheckNtHeaders(IMAGE_NT_HEADERS32 * pNtHeader) {
+// Whether pNtHeader is readable, carries the PE signature and has a known optional header.
+// GetModuleDebugInfo expands it; 00404780 is the copy the code generator keeps.
+inline bool CheckNtHeaders(IMAGE_NT_HEADERS32 * pNtHeader) {
     if (IsBadReadPtr(pNtHeader, sizeof(pNtHeader->Signature))) {
       return false;
     }
@@ -103,28 +70,24 @@ static bool CheckNtHeaders(IMAGE_NT_HEADERS32 * pNtHeader) {
     return true;
 }
 
-// codegen-chosen: a forced-inline twin of DEBUG_IsValidDebugDirectorySize, which the original expands here
-static __forceinline bool __stdcall DEBUG_IsValidDebugDirectorySizeInline(uint32_t nDirSize) {
-    return nDirSize >= 0x1c ? true : false;
-}
-
-// codegen-chosen: the entry copied whole, both stores volatile so the size is stored first and read back
-// through its pointer, as the original does without knowing the caller's two slots apart
-static __forceinline bool DEBUG_ReadDebugDirectoryEntry(IMAGE_DATA_DIRECTORY * pDir, uint32_t * pnRVA, uint32_t * pnSize) {
-    IMAGE_DATA_DIRECTORY tDir = *pDir;
-    *(volatile uint32_t*)pnSize = tDir.Size;
-    *(volatile uint32_t*)pnRVA = tDir.VirtualAddress;
-    return (!tDir.VirtualAddress && !tDir.Size) || (tDir.VirtualAddress && *pnSize >= 0x1c);
+// PE32 and PE32+ store the data directories at different offsets. The two
+// instantiations also survive out of line at 00404f40 and 00404f60.
+template <typename THeader>
+inline void __stdcall GetDebugDirectoryDetails(const THeader * pOptHeader, uint32_t * pnRVA, uint32_t * pnSize) {
+    if (pOptHeader->NumberOfRvaAndSizes > IMAGE_DIRECTORY_ENTRY_DEBUG) {
+      const IMAGE_DATA_DIRECTORY& dir = pOptHeader->DataDirectory[IMAGE_DIRECTORY_ENTRY_DEBUG];
+      *pnRVA = dir.VirtualAddress;
+      *pnSize = dir.Size;
+    }
 }
 
 // codegen-chosen: the header first and the size last, the order /LTCG gives EAX, ESI and EDX as the original
-static bool GetDebugDirectoryRVA(short * pOptHeader, int * pnRVA, uint32_t * pnSize) {
-    int nDirRVA;
-    // codegen-chosen: the image kind as one value, 1 or 2 or 0, tested apart, as the original's ECX holds it
+bool GetDebugDirectoryRVA(const WORD * pOptHeader, uint32_t * pnRVA, uint32_t * pnSize) {
+    // codegen-chosen: keep the image kind in ECX through the check for an invalid header
     int nKind;
-    if (*pOptHeader == 0x10b) {
+    if (*pOptHeader == IMAGE_NT_OPTIONAL_HDR32_MAGIC) {
       nKind = 1;
-    } else if (*pOptHeader == 0x20b) {
+    } else if (*pOptHeader == IMAGE_NT_OPTIONAL_HDR64_MAGIC) {
       nKind = 2;
     } else {
       nKind = 0;
@@ -132,51 +95,51 @@ static bool GetDebugDirectoryRVA(short * pOptHeader, int * pnRVA, uint32_t * pnS
     if (!nKind) {
       return false;
     }
-    nDirRVA = nKind;
 
+    // A missing slot is invalid. An empty slot has a zero address and size.
     *pnRVA = 0;
-    *pnSize = -1;
-    if (nDirRVA == 2) {
-      IMAGE_OPTIONAL_HEADER64* pHeader64 = (IMAGE_OPTIONAL_HEADER64*)pOptHeader;
-      return pHeader64->NumberOfRvaAndSizes > 6 && DEBUG_ReadDebugDirectoryEntry(&pHeader64->DataDirectory[IMAGE_DIRECTORY_ENTRY_DEBUG], (uint32_t*)pnRVA, pnSize);
+    *pnSize = (uint32_t)-1;
+    if (nKind == 2) {
+      GetDebugDirectoryDetails((const IMAGE_OPTIONAL_HEADER64*)pOptHeader, pnRVA, pnSize);
+    } else {
+      GetDebugDirectoryDetails((const IMAGE_OPTIONAL_HEADER32*)pOptHeader, pnRVA, pnSize);
     }
-    IMAGE_OPTIONAL_HEADER32* pHeader32 = (IMAGE_OPTIONAL_HEADER32*)pOptHeader;
-    return pHeader32->NumberOfRvaAndSizes > 6 && DEBUG_ReadDebugDirectoryEntry(&pHeader32->DataDirectory[IMAGE_DIRECTORY_ENTRY_DEBUG], (uint32_t*)pnRVA, pnSize);
+    return (!*pnRVA && !*pnSize) || (*pnRVA && Fog::Engine::Application::DEBUG_IsValidDebugDirectorySize(*pnSize));
 }
 
-} // namespace Fog::_3rdparty::crashy
+} // namespace crashy
 
 #endif
 
 namespace Fog::Engine::Application {
 
-bool __stdcall DEBUG_IsValidDebugDirectorySize(uint32_t nDirSize) {
+D2_INLINE bool __stdcall DEBUG_IsValidDebugDirectorySize(uint32_t nDirSize) {
     return nDirSize >= 0x1c ? true : false;
 }
 
 } // namespace Fog::Engine::Application
 
 #if defined(_WIN32)
-namespace Fog::_3rdparty::crashy {
+namespace crashy {
 
 // An NB10 record's signature into pModuleInfo (EAX), with no GUID. Nothing in 1.14d calls it.
-static void CopySignature(D2FogDebugModuleEntryStrc * pModuleInfo, CV_INFO_PDB20 * pDebugRecord) {
+void CopySignature(D2FogDebugModuleEntryStrc * pModuleInfo, CV_INFO_PDB20 * pDebugRecord) {
     pModuleInfo->dwPdbSignature = pDebugRecord->Signature;
     memset(&pModuleInfo->guidPdb, 0, sizeof(pModuleInfo->guidPdb));
 }
 
 // An RSDS record's GUID (EAX) into pModuleInfo. Nothing in 1.14d calls it.
-static void CopySignature(D2FogDebugModuleEntryStrc * pModuleInfo, CV_INFO_PDB70 * pDebugRecord) {
+void CopySignature(D2FogDebugModuleEntryStrc * pModuleInfo, CV_INFO_PDB70 * pDebugRecord) {
     pModuleInfo->guidPdb = pDebugRecord->Signature;
 }
 
-} // namespace Fog::_3rdparty::crashy
+} // namespace crashy
 
 #endif
 
-namespace Fog::_3rdparty::crashy {
+namespace crashy {
 
-static uint8_t __fastcall GetDebugInfo(uint32_t nDataSize, uint32_t * pDebugData, D2FogDebugModuleEntryStrc * pModuleInfoOut) {
+uint8_t __fastcall GetDebugInfo(uint32_t nDataSize, uint32_t * pDebugData, D2FogDebugModuleEntryStrc * pModuleInfoOut) {
     uint8_t bVar1;
     if (nDataSize < 4) {
       return 0;
@@ -198,7 +161,7 @@ static uint8_t __fastcall GetDebugInfo(uint32_t nDataSize, uint32_t * pDebugData
     return 0;
 }
 
-static uint8_t __stdcall GetFirstDebugInfo(uint32_t nCount, uint8_t * nBaseAddress, uint8_t * pDirEntries, D2FogDebugModuleEntryStrc * pOutput) {
+uint8_t __stdcall GetFirstDebugInfo(uint32_t nCount, uint8_t * nBaseAddress, uint8_t * pDirEntries, D2FogDebugModuleEntryStrc * pOutput) {
     uint32_t nEntries = nCount / 0x1c;
     uint32_t nIter = 0;
     if (nEntries) {
@@ -227,49 +190,18 @@ static uint8_t __stdcall GetFirstDebugInfo(uint32_t nCount, uint8_t * nBaseAddre
     return 0;
 }
 
-} // namespace Fog::_3rdparty::crashy
+} // namespace crashy
 
 #if defined(_WIN32)
-namespace Fog::_3rdparty::crashy {
+namespace crashy {
 
-// codegen-chosen: forced-inline twins of CheckDosHeader and CheckNtHeaders, which the
-// original expands into GetModuleDebugInfo with a return block of its own after each
-static __forceinline bool DEBUG_IsValidDosHeaderInline(IMAGE_DOS_HEADER * pDosHeader) {
-    if (IsBadReadPtr(pDosHeader, sizeof(IMAGE_DOS_HEADER))) {
-      return false;
-    }
-    if (pDosHeader->e_magic != IMAGE_DOS_SIGNATURE) {
-      return false;
-    }
-    return true;
-}
-
-static __forceinline bool DEBUG_IsValidNtHeadersInline(IMAGE_NT_HEADERS32 * pNtHeader) {
-    if (IsBadReadPtr(pNtHeader, sizeof(pNtHeader->Signature))) {
-      return false;
-    }
-    if (pNtHeader->Signature != IMAGE_NT_SIGNATURE) {
-      return false;
-    }
-    if (IsBadReadPtr(&pNtHeader->FileHeader, sizeof(pNtHeader->FileHeader))) {
-      return false;
-    }
-    if (IsBadReadPtr(&pNtHeader->OptionalHeader, pNtHeader->FileHeader.SizeOfOptionalHeader)) {
-      return false;
-    }
-    if (!CheckPE32((short*)&pNtHeader->OptionalHeader)) {
-      return false;
-    }
-    return true;
-}
-
-static uint8_t __stdcall GetModuleDebugInfo(D2FogDebugModuleEntryStrc * ppModuleBase, short * pModuleBase) {
+uint8_t __stdcall GetModuleDebugInfo(D2FogDebugModuleEntryStrc * ppModuleBase, short * pModuleBase) {
     ppModuleBase->pImageBase = pModuleBase;
-    if (!DEBUG_IsValidDosHeaderInline((IMAGE_DOS_HEADER*)pModuleBase)) {
+    if (!CheckDosHeader((IMAGE_DOS_HEADER*)pModuleBase)) {
       return 0;
     }
     IMAGE_NT_HEADERS32* pNtHeader = (IMAGE_NT_HEADERS32*)((char*)pModuleBase + ((IMAGE_DOS_HEADER*)pModuleBase)->e_lfanew);
-    if (!DEBUG_IsValidNtHeadersInline(pNtHeader)) {
+    if (!CheckNtHeaders(pNtHeader)) {
       return 0;
     }
 
@@ -283,16 +215,12 @@ static uint8_t __stdcall GetModuleDebugInfo(D2FogDebugModuleEntryStrc * ppModule
       }
     }
 
-    int nDirRVA = 0;
+    uint32_t nDirRVA = 0;
     uint32_t nDirSize = 0;
-    bool bVar1 = GetDebugDirectoryRVA((short int*)&pNtHeader->OptionalHeader, &nDirRVA, &nDirSize);
-    uint32_t nCount = nDirSize;
-    if (bVar1 && nDirRVA && nDirSize) {
-      uint8_t* pDebugDir;
-      pDebugDir = (uint8_t*)(nDirRVA + (char*)pModuleBase);
-      BOOL bIsBadPtr = IsBadReadPtr(pDebugDir, nDirSize);
-      if (!bIsBadPtr && nCount >= 0x1c) {
-        GetFirstDebugInfo(nCount, (uint8_t*)pModuleBase, pDebugDir, ppModuleBase);
+    if (GetDebugDirectoryRVA(&pNtHeader->OptionalHeader.Magic, &nDirRVA, &nDirSize) && nDirRVA && nDirSize) {
+      uint8_t * pDebugDir = (uint8_t*)pModuleBase + nDirRVA;
+      if (!IsBadReadPtr(pDebugDir, nDirSize) && Fog::Engine::Application::DEBUG_IsValidDebugDirectorySize(nDirSize)) {
+        GetFirstDebugInfo(nDirSize, (uint8_t*)pModuleBase, pDebugDir, ppModuleBase);
       }
     }
 
@@ -379,11 +307,11 @@ bool __stdcall ExecuteEnumCallback(int * pModuleList, short * pModuleBase, LPCWS
     return true;
 }
 
-} // namespace Fog::_3rdparty::crashy
+} // namespace crashy
 
 #endif
 
-namespace Fog::_3rdparty::crashy {
+namespace crashy {
 
 // The loader structures EnumModuleDebugInfo_Undocumented walks, declared up to the last field it reads.
 // The VC8 Platform SDK's winternl.h hides every one of these fields behind Reserved arrays.
@@ -393,10 +321,10 @@ struct D2LdrUnicodeStringStrc {
     LPCWSTR wszBuffer;
 };
 
-} // namespace Fog::_3rdparty::crashy
+} // namespace crashy
 
 #if defined(_WIN32)
-namespace Fog::_3rdparty::crashy {
+namespace crashy {
 
 // LDR_DATA_TABLE_ENTRY seen from its InMemoryOrderLinks member, which is what the list links point at.
 struct D2LdrMemOrderEntryStrc {
@@ -463,35 +391,7 @@ bool __fastcall EnumModuleDebugInfo_Undocumented(int * pModuleList) {
     return true;
 }
 
-static void __stdcall GetDebugDirectoryDetails(uint32_t dwParam, uint32_t * pnRVA, uint32_t * pnSize, uint8_t * pOptHeader) {
-    IMAGE_OPTIONAL_HEADER64* pOptHeader64 = (IMAGE_OPTIONAL_HEADER64*)pOptHeader; // steer-ok: winnt.h IMAGE_OPTIONAL_HEADER64
-    if (pOptHeader64->NumberOfRvaAndSizes > 6) {
-      IMAGE_DATA_DIRECTORY dir = pOptHeader64->DataDirectory[6];
-      *pnRVA = dir.VirtualAddress;
-      *pnSize = dir.Size;
-    }
-}
-
-} // namespace Fog::_3rdparty::crashy
-
-#endif
-
-namespace Fog::_3rdparty::crashy {
-
-static void __stdcall GetDebugDirectoryDetails(uint32_t dwUnused, uint32_t * pnRVA, uint32_t * pnSize, IMAGE_OPTIONAL_HEADER32 * pOptHeader) {
-    if (pOptHeader->NumberOfRvaAndSizes > 6) {
-      IMAGE_DATA_DIRECTORY dir = pOptHeader->DataDirectory[6];
-      *pnRVA = dir.VirtualAddress;
-      *pnSize = dir.Size;
-    }
-}
-
-} // namespace Fog::_3rdparty::crashy
-
-#if defined(_WIN32)
-namespace Fog::_3rdparty::crashy {
-
-static uint8_t ExtractDebugInfo(CV_INFO_PDB20 * pDebugRecord, D2FogDebugModuleEntryStrc * pModuleInfo) {
+uint8_t ExtractDebugInfo(CV_INFO_PDB20 * pDebugRecord, D2FogDebugModuleEntryStrc * pModuleInfo) {
     BOOL bIsBadPtr = IsBadReadPtr(pDebugRecord, 0x14);
     if (bIsBadPtr) {
       return 0;
@@ -509,7 +409,7 @@ static uint8_t ExtractDebugInfo(CV_INFO_PDB20 * pDebugRecord, D2FogDebugModuleEn
     return 1;
 }
 
-static uint8_t ExtractDebugInfo(CV_INFO_PDB70 * pDebugRecord, D2FogDebugModuleEntryStrc * pModuleInfo) {
+uint8_t ExtractDebugInfo(CV_INFO_PDB70 * pDebugRecord, D2FogDebugModuleEntryStrc * pModuleInfo) {
     if (IsBadReadPtr(pDebugRecord, 0x1c)) {
       return 0;
     }
@@ -523,44 +423,6 @@ static uint8_t ExtractDebugInfo(CV_INFO_PDB70 * pDebugRecord, D2FogDebugModuleEn
     return 1;
 }
 
-} // namespace Fog::_3rdparty::crashy
-
-#endif
-
-namespace Fog::_3rdparty::crashy {
-
-static void * keep_004048c0 = (0 ? (GetDebugInfo(*(uint32_t *)0, *(uint32_t * *)0, *(D2FogDebugModuleEntryStrc * *)0), (void *)0) : (void *)0);
-
-} // namespace Fog::_3rdparty::crashy
-
-#if defined(_WIN32)
-namespace Fog::_3rdparty::crashy {
-
-static void * keep_00404f40 = (0 ? (GetDebugDirectoryDetails(*(uint32_t *)0, *(uint32_t * *)0, *(uint32_t * *)0, *(uint8_t * *)0), (void *)0) : (void *)0);
-
-} // namespace Fog::_3rdparty::crashy
-
-#endif
-
-namespace Fog::_3rdparty::crashy {
-
-static void * keep_00404f60 = (0 ? (GetDebugDirectoryDetails(*(uint32_t *)0, *(uint32_t * *)0, *(uint32_t * *)0, *(IMAGE_OPTIONAL_HEADER32 * *)0), (void *)0) : (void *)0);
-
-static void * keep_004046e0 = (0 ? (internal::GetPathLeaf(*(char * *)0), (void *)0) : (void *)0);
-
-} // namespace Fog::_3rdparty::crashy
-
-#if defined(_WIN32)
-namespace Fog::_3rdparty::crashy {
-
-static void * keep_00404760 = (0 ? (CheckDosHeader(*(IMAGE_DOS_HEADER * *)0), (void *)0) : (void *)0);
-
-static void * keep_00404780 = (0 ? (CheckNtHeaders(*(IMAGE_NT_HEADERS32 * *)0), (void *)0) : (void *)0);
-
-static void * keep_00404860 = (0 ? (CopySignature(*(D2FogDebugModuleEntryStrc * *)0, *(CV_INFO_PDB20 * *)0), (void *)0) : (void *)0);
-
-static void * keep_00404890 = (0 ? (CopySignature(*(D2FogDebugModuleEntryStrc * *)0, *(CV_INFO_PDB70 * *)0), (void *)0) : (void *)0);
-
-} // namespace Fog::_3rdparty::crashy
+} // namespace crashy
 
 #endif

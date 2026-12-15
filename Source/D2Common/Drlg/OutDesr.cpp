@@ -415,7 +415,7 @@ static void sPlaceFillsInDryHills(D2DrlgLevelStrc * pLevel) {
 }
 
 // Places Act 2 desert scenery variant presets (0x18C and 0x18D) using the PlacePresetVariants system. Simple wrapper that configures the preset ID array and delegates.
-static void sPlaceAct2DesertVariants(D2DrlgLevelStrc * pLevel) {
+static inline void sPlaceAct2DesertVariants(D2DrlgLevelStrc * pLevel) {
     D2LvlPrestId nPresetId0[2];
     nPresetId0[0] = LVLPREST_ACT_2_DESERT_OASIS_2;
     nPresetId0[1] = 0x18d;
@@ -506,9 +506,7 @@ void __fastcall InitAct2OutdoorLevel(D2DrlgLevelStrc * pLevel) {
         sPlaceCliffs(pLevel);
       sAddAct124SecondaryBorderSubId213(pLevel);
       AddExits(pLevel);
-      nPresetId0[0] = LVLPREST_ACT_2_DESERT_OASIS_2;
-      nPresetId0[1] = 0x18d;
-      sPlacePresetVariants(pLevel, nPresetId0, 2, 0);
+      sPlaceAct2DesertVariants(pLevel);
       Outdoors::SpawnAct12Waypoint(pLevel);
       Outdoors::SpawnAct12Shrines(pLevel, 5);
       sPlaceFillsInFarOasis(pLevel);
@@ -715,7 +713,5 @@ void __fastcall InitAct2OutdoorLevel(D2DrlgLevelStrc * pLevel) {
         return;
     }
 }
-
-static void * keep_0067f7a0 = (0 ? (sPlaceAct2DesertVariants(*(D2DrlgLevelStrc * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Common::Drlg::OutDesr

@@ -478,7 +478,7 @@ void __fastcall AllocNpcControl(::SGAMEDATA * pGame) {
     }
 
     D2Common::DATATBLS::ItemTbls::ItemsGetSize();
-    // codegen-chosen: the original's loop shape - every monstats row visited with continue, the control-table search as a while loop with a found flag, and one switch over the trading NPCs with a shared goto arm.
+    // codegen-chosen: the original's loop shape - every monstats row visited with continue, the control-table search as a while loop with a found flag, and one switch over the trading NPCs with case 0x195 written before 0x93, so that VC8 merges the 0x93 and 0x200 arms into its tail.
     int nNpcCount = 0;
     const int nMonStatsTotal = D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize;
     for (int nMonStatsIdx = 0; nMonStatsIdx < nMonStatsTotal; ++nMonStatsIdx) {
@@ -531,7 +531,6 @@ void __fastcall AllocNpcControl(::SGAMEDATA * pGame) {
         pNpc->sTrade.unk0x06 = gaNpcControlInitTable[nControlTableIdx].nName;
         pNpc->sTrade.bRefillStorePending = 0;
         if (pNpc->sTrade.bHasStore == 1) {
-          int32_t nTradeItemIdx;
           switch (pNpc->nMonStatsId) {
             case 0x101:
               sInitNpcTradeItems(0xc, pGame, (D2NpcItemTablesStrc*)&pNpc->sTrade.pTradeList1);
@@ -574,19 +573,20 @@ void __fastcall AllocNpcControl(::SGAMEDATA * pGame) {
             case 0xff:
               sInitNpcTradeItems(8, pGame, (D2NpcItemTablesStrc*)&pNpc->sTrade.pTradeList1);
               break;
-            case 0x93:
-              nTradeItemIdx = 1;
-              goto init_trade_with_all_flags;
-            case 199:
-              sInitNpcTradeItems(9, pGame, (D2NpcItemTablesStrc*)&pNpc->sTrade.pTradeList1);
-              pNpc->bGambler = 1;
-              break;
             case 0x195:
-              nTradeItemIdx = 0xd;
-init_trade_with_all_flags:
-              sInitNpcTradeItems(nTradeItemIdx, pGame, (D2NpcItemTablesStrc*)&pNpc->sTrade.pTradeList1);
+              sInitNpcTradeItems(0xd, pGame, (D2NpcItemTablesStrc*)&pNpc->sTrade.pTradeList1);
               pNpc->sTrade.unk0x04 = 1;
               pNpc->sTrade.unk0x05 = 1;
+              pNpc->bGambler = 1;
+              break;
+            case 0x93:
+              sInitNpcTradeItems(1, pGame, (D2NpcItemTablesStrc*)&pNpc->sTrade.pTradeList1);
+              pNpc->sTrade.unk0x04 = 1;
+              pNpc->sTrade.unk0x05 = 1;
+              pNpc->bGambler = 1;
+              break;
+            case 199:
+              sInitNpcTradeItems(9, pGame, (D2NpcItemTablesStrc*)&pNpc->sTrade.pTradeList1);
               pNpc->bGambler = 1;
               break;
             case 0x1ff:
@@ -1122,7 +1122,7 @@ void __stdcall BuildNpcItemTables(int32_t nNpcIndex) {
 void __stdcall InitAllNpcItemTables() {
     const int32_t nMonStatsCount = D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize;
     for (int32_t nMonIdx = 0; nMonIdx < nMonStatsCount; ++nMonIdx) {
-      if (D2Common::DATATBLS::MonsterTbls::MONSTATS_TestFlagInline(D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(nMonIdx), interact)) {
+      if (D2Common::DATATBLS::MonsterTbls::MONSTATS_TestFlagInline(D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(nMonIdx), interact)) {
         switch (nMonIdx) {
           case MonsterUnitHalbu:
             BuildNpcItemTables(12);
@@ -1241,7 +1241,7 @@ void __fastcall RemovePlayerProxyInventory(::SGAMEDATA * pGame, D2UnitStrc * pPr
     }
 }
 
-using ::D2Common::Units::GetClassIdInline;
+using ::D2Common::Units::GetClassId;
 
 // Refreshes all NPC proxies that belong to act nAct. When bResult==0 and 240 s have elapsed since last update, marks the proxy dirty. When bResult!=0, verifies the backing live monster still exists with the correct class; if not, resets the proxy inventory; if yes and no AI-counted monsters remain, resets via ResetNpcProxy; otherwise marks proxy dirty. Iterates pGame->pNpcControl->pNpc using GetTickCount for time checks.
 // 1.14d mac: 0028c553
@@ -1263,7 +1263,7 @@ void __stdcall UpdateNpcProxiesForAct(::SGAMEDATA * pGame, char nAct, BOOL bResu
       if (pTrade && pTrade->nAct == (uint8_t)nAct && pTrade->bHasStore == 1 && pNpc->bTrading == 1 && pTrade->bStoreFilled == 1) {
         if (bResult) {
           pLiveUnit = SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, pNpc->nNpcGUID);
-          if (!pLiveUnit || GetClassIdInline(pLiveUnit) != pNpc->nMonStatsId) {
+          if (!pLiveUnit || GetClassId(pLiveUnit) != pNpc->nMonStatsId) {
             sFreeNpcProxyData(pGame, pNpc);
             pTrade->bStoreFilled = 0;
             pTrade->dwLastTradeTick = 0;

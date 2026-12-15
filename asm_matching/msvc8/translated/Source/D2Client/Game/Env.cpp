@@ -40,7 +40,6 @@ int gnWeatherRngRangeMaxAct5 = 0; D2_GLOBAL_GUARD(gnWeatherRngRangeMaxAct5, "D2C
 static float gnWeatherTransitionInitialized = 0; D2_STATIC_GUARD(gnWeatherTransitionInitialized, "gnWeatherTransitionInitialized");
 static char gWeatherPaletteMudDuskColors[12] = {0}; D2_STATIC_GUARD(gWeatherPaletteMudDuskColors, "gWeatherPaletteMudDuskColors");
 static DC6 * DC6_UncompOverlays_Rain[4] = {0}; D2_STATIC_GUARD(DC6_UncompOverlays_Rain, "DC6_UncompOverlays_Rain");
-static DC6 * DC6_UncompOverlays_Rain2[4] = { 0 }; D2_STATIC_GUARD(DC6_UncompOverlays_Rain2, "DC6_UncompOverlays_Rain2");
 namespace D2Client { namespace Draw { namespace Weather {
 int gnWeatherOffsetXModulo = 0; D2_GLOBAL_GUARD(gnWeatherOffsetXModulo, "D2Client::Draw::Weather::gnWeatherOffsetXModulo");
 int gnWeatherParticleOffsetYModulo = 0; D2_GLOBAL_GUARD(gnWeatherParticleOffsetYModulo, "D2Client::Draw::Weather::gnWeatherParticleOffsetYModulo");
@@ -549,7 +548,7 @@ void __fastcall SpawnBubble(int nScreenX, int nScreenY, int nWorldX, int nWorldY
 
 static void __stdcall sGetLightingTint(int nIntensity, uint8_t * pOutTint, uint8_t * pOutAlpha) {
     // Static local variables (originally global data)
-    static uint8_t gaWeatherLightTintData[7] = { 0xc8, 0x40, 0xa0, 0x20, 0x50, 0x40, 0xa0 }; D2_STATIC_GUARD(gaWeatherLightTintData, "D2Client::Draw::Weather::sGetLightingTint::gaWeatherLightTintData");
+    static uint8_t gaWeatherLightTintData[8] = { 0x50, 0xc8, 0x40, 0xa0, 0x20, 0x50, 0x40, 0xa0 }; D2_STATIC_GUARD(gaWeatherLightTintData, "D2Client::Draw::Weather::sGetLightingTint::gaWeatherLightTintData");
 
     int bUseSoftwareRenderer;
     eD2RendererMode eRenderer = D2gfx::D2GFX::GetRendererMode();
@@ -563,7 +562,7 @@ static void __stdcall sGetLightingTint(int nIntensity, uint8_t * pOutTint, uint8
     uint32_t nPeriodOfDay = D2Common::Environment::DrlgEnvGetPeriodOfDayFromAct(GAME::Game::sgpDrlgAct, nullptr);
     if (nPeriodOfDay <= 3) {
       if (pOutTint) {
-        *pOutTint = gaWeatherLightTintData[nPeriodOfDay * 2];
+        *pOutTint = gaWeatherLightTintData[nPeriodOfDay * 2 + 1];
       }
       if (!pOutAlpha) {
         return;
@@ -838,8 +837,9 @@ static void DrawBlizzardWhiteout() {
     D2gfx::D2GFX::DrawSolidRectEx(nLeft, 0, nRight, nBottom, 0xff, DRAW_SOLID);
 }
 
-// WEATHER_GetLevelWeatherFlags (Mac 0006d327): the weather callers of this file expand it; the Mac calls it.
-static inline void WEATHER_GetLevelWeatherFlags(BOOL * pbCanRain, BOOL * pbCanMud) {
+// The weather callers of this file expand it (the Mac calls it, from 0006d327); 00473720 is
+// the out-of-line copy, unreferenced in 1.14d.
+static inline void GetCurrentLevelRainMud(BOOL * pbCanRain, BOOL * pbCanMud) {
     D2UnitStrc* pUnit = UNIT::Player::UnitGetControlUnit();
     *pbCanRain = 0;
     *pbCanMud = 0;
@@ -853,15 +853,11 @@ static inline void WEATHER_GetLevelWeatherFlags(BOOL * pbCanRain, BOOL * pbCanMu
     *pbCanMud = D2Common::DATATBLS::LvlTbls::LevelCanHaveMud(eLevel) != 0;
 }
 
-static void GetCurrentLevelRainMud(BOOL * pbCanRain, BOOL * pbCanMud) {
-    WEATHER_GetLevelWeatherFlags(pbCanRain, pbCanMud);
-}
-
 // 1.14d mac: 0006d327
 uint32_t __stdcall GetCurrentLevelWeatherFlags() {
     BOOL bCanRain;
     BOOL bCanMud;
-    WEATHER_GetLevelWeatherFlags(&bCanRain, &bCanMud);
+    GetCurrentLevelRainMud(&bCanRain, &bCanMud);
     return bCanMud;
 }
 
@@ -918,7 +914,7 @@ static void sUpdateParticleCount(D2SeedStrc * pSeed) {
 void __stdcall OverlayWeather() {
     BOOL bIsRainLevel;
     BOOL bIsMudLevel;
-    WEATHER_GetLevelWeatherFlags(&bIsRainLevel, &bIsMudLevel);
+    GetCurrentLevelRainMud(&bIsRainLevel, &bIsMudLevel);
     D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
     if (!pPlayer) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x573);
@@ -1034,7 +1030,7 @@ uint32_t __stdcall CanHaveRain() {
 
     BOOL bCanRain;
     BOOL bCanMud;
-    WEATHER_GetLevelWeatherFlags(&bCanRain, &bCanMud);
+    GetCurrentLevelRainMud(&bCanRain, &bCanMud);
     return bCanRain;
 }
 
@@ -1193,7 +1189,7 @@ void __stdcall WeatherEffects() {
 
     BOOL bCanRain;
     BOOL bCanMud;
-    WEATHER_GetLevelWeatherFlags(&bCanRain, &bCanMud);
+    GetCurrentLevelRainMud(&bCanRain, &bCanMud);
     if (!bCanRain && WEATHER_bCanRain) {
       if (pEnvironmentParticles->nUsedCount) {
         Fog::Src::DataArrays::InitDataArray(pEnvironmentParticles);
@@ -1249,8 +1245,5 @@ int __fastcall ApproximateDistance(int nDeltaX, int nDeltaY) {
 
     return (uint32_t)(nAbsY * 0x3d7 + nAbsX * 0x197) >> 10;
 }
-
-static void * keep_00472530 = (0 ? (SetBlizzardState(*(int *)0), (void *)0) : (void *)0);
-static void * keep_00473720 = (0 ? (GetCurrentLevelRainMud(*(BOOL * *)0, *(BOOL * *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Client::Draw::Weather

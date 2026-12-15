@@ -33,7 +33,7 @@
 #include "Source/D2Headers/D2UnitAccess.h"
 #include "Source/D2Game/Game/GameType.h"
 
-using ::D2Common::Units::GetTypeInline;
+using ::D2Common::Units::GetType;
 
 using ::D2Common::Units::GetGUIDInline;
 
@@ -258,7 +258,7 @@ BOOL __fastcall SrvStFuncIsRevivableCorpse(::SGAMEDATA * pGame, D2UnitStrc * pUn
     return bIsRevivable;
 }
 
-using ::D2Common::Units::GetTypeInline;
+using ::D2Common::Units::GetType;
 
 // 1.14d mac: 00262b10
 void __fastcall OnCurseExpire(D2UnitStrc * pUnit, eD2States eState, D2StatListExStrc * dwParam) {
@@ -267,8 +267,8 @@ void __fastcall OnCurseExpire(D2UnitStrc * pUnit, eD2States eState, D2StatListEx
     }
 
     UNIT::SUnitEvent::RemoveEventsByQueueAndOwner(UNIT::SUnit::GetGamePointer(pUnit), pUnit, 1, eState);
-    if (GetTypeInline(pUnit) == UNIT_MONSTER) {
-      D2UnitDataMonsterStrc* pMonsterData = GetTypeInline(pUnit) == UNIT_MONSTER ? pUnit->pUnitData.pUnitDataMonster : nullptr;
+    if (GetType(pUnit) == UNIT_MONSTER) {
+      D2UnitDataMonsterStrc* pMonsterData = GetType(pUnit) == UNIT_MONSTER ? pUnit->pUnitData.pUnitDataMonster : nullptr;
       D2AiGeneralStrc* pAiGeneral = pMonsterData ? pMonsterData->pAiGeneralOrClientFlags.pAiGeneral : nullptr;
       Monster::AI::AttachCorrectAiFuncToMonster(UNIT::SUnit::GetGamePointer(pUnit), pUnit, pAiGeneral, 0);
     }
@@ -301,39 +301,12 @@ uint32_t __fastcall IsReviveOrRaiseSkeleton(eD2Skills eSkill) {
     return 1;
 }
 
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-// steer-ok: generated-form FlagBit getter
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_1(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlags >> 1 & 1;
-}
-
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-// steer-ok: generated-form FlagBit getter
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_2(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlags >> 2 & 1;
-}
-
-// The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-// steer-ok: generated-form FlagBit getter
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_3(D2UnitStrc * p) {
-    if (!p) {
-        return 0;
-    }
-    return p->eUnitFlags >> 3 & 1;
-}
-
 // 1.14d mac: 00262b8c
 uint32_t __fastcall CheckAttackableTarget(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarget) {
     if (!pTarget) {
       return 0;
     }
-    if (GetTypeInline(pTarget) == UNIT_MONSTER) {
+    if (GetType(pTarget) == UNIT_MONSTER) {
       if (!D2Common::DATATBLS::MonsterTbls::GetSomeMonsterStatFlag(UnitGetClass(pTarget), 2)) {
         return 0;
       }
@@ -341,13 +314,13 @@ uint32_t __fastcall CheckAttackableTarget(::SGAMEDATA * pGame, D2UnitStrc * pUni
         return 0;
       }
     }
-    if (!FlagBit_D2UnitStrc_eUnitFlags_2(pTarget)) {
+    if (!D2Common::Units::CheckFlags(pTarget, UNITFLAG_CANBEATTACKED)) {
       return 0;
     }
-    if (!FlagBit_D2UnitStrc_eUnitFlags_3(pTarget)) {
+    if (!D2Common::Units::CheckFlags(pTarget, UNITFLAG_ISVALIDTARGET)) {
       return 0;
     }
-    if (!FlagBit_D2UnitStrc_eUnitFlags_1(pTarget)) {
+    if (!D2Common::Units::CheckFlags(pTarget, UNITFLAG_TARGETABLE)) {
       return 0;
     }
     if (UnitIsDead(pTarget)) {
@@ -671,7 +644,7 @@ BOOL __fastcall SrvDoFuncCastCorpseSkill(::SGAMEDATA * pGame, D2UnitStrc * pUnit
     sCorpseEventArg.eSkill = eSkill;
     sCorpseEventArg.nSkillLvl = nSkillLvl;
     sCorpseEventArg.nDuration = nLength;
-    sCorpseEventArg.nCorpseUnitType = D2Common::Units::GetTypeInline(pCorpse);
+    sCorpseEventArg.nCorpseUnitType = D2Common::Units::GetType(pCorpse);
     sCorpseEventArg.nCorpseGUID = D2Common::Units::GetGUIDInline(pCorpse);
     SkillsServer::ApplyEffectToUnitsInRange(pGame, pSkillsTxt->aurafilter, pUnit, nRadius, (pfnSkillRangeCb)CorpseTargetCheckAndScheduleEvent, &sCorpseEventArg);
     D2StateExArgStrc sStateExArg;
@@ -784,9 +757,7 @@ BOOL __fastcall SrvDoFuncCastConvertAoE(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
     int iAuraStatIdx;
     D2SkillsTxt* pSkillsTxt;
     D2SkillAuraCtxStrc pGameArg;
-    int* pAuraStatCalc;
     short int wCurAuraStatId;
-    short int* pSkill;
     pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (pSkillsTxt && pSkillsTxt->aurastat[0] >= -1 && (int)pSkillsTxt->aurastat[0] < D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize && pSkillsTxt->auratargetstate >= 0 && (int)pSkillsTxt->auratargetstate < D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize) {
       int32_t nRadius;
@@ -804,11 +775,8 @@ BOOL __fastcall SrvDoFuncCastConvertAoE(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
       pGameArg.eSkill = eSkill;
       pGameArg.nSkillLvl = nSkillLvl;
       pGameArg.bUpdateAnimRate = 0;
-      iAuraStatIdx = 1;
-      pAuraStatCalc = &pSkillsTxt->aurastatcalc[1];
-      pSkill = (short int*)&pSkillsTxt->aurastat[1];
-      do {
-        wCurAuraStatId = *pSkill;
+      for (iAuraStatIdx = 1; iAuraStatIdx < 6; iAuraStatIdx++) {
+        wCurAuraStatId = pSkillsTxt->aurastat[iAuraStatIdx];
         if (wCurAuraStatId < 0 || (int)wCurAuraStatId >= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
           pGameArg.anStatIds[iAuraStatIdx] = -1;
           break;
@@ -822,13 +790,10 @@ BOOL __fastcall SrvDoFuncCastConvertAoE(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
           pGameArg.bUpdateAnimRate = 1;
         }
 
-        pGameArg.anStatIds[iAuraStatIdx] = (int)*pSkill;
-        nDurationCalc = D2Common::Skills::D2GetSkillCalc(pUnit, *pAuraStatCalc, eSkill, nSkillLvl);
+        pGameArg.anStatIds[iAuraStatIdx] = (int)pSkillsTxt->aurastat[iAuraStatIdx];
+        nDurationCalc = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->aurastatcalc[iAuraStatIdx], eSkill, nSkillLvl);
         pGameArg.anStatValues[iAuraStatIdx] = nDurationCalc;
-        iAuraStatIdx++;
-        pSkill++;
-        pAuraStatCalc++;
-      } while (iAuraStatIdx < 6);
+      }
 
       pGameArg.eAuraState = (int32_t)pSkillsTxt->auratargetstate;
       bResult = SkillsServer::ApplyEffectToUnitsInRange(pGame, pSkillsTxt->aurafilter, pUnit, nRadius, (pfnSkillRangeCb)ApplyConvertToUnit, &pGameArg);
@@ -1436,16 +1401,16 @@ BOOL __fastcall SrvDoFuncIronGolem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2S
     return 1;
 }
 
-using ::D2Common::Units::GetXPosFromDynamicPathUnitInline;
+using ::D2Common::Units::GetXPosFromDynamicPathUnit;
 
-using ::D2Common::Units::GetYPosFromDynamicPathUnitInline;
+using ::D2Common::Units::GetYPosFromDynamicPathUnit;
 
 // Necromancer Revive skill server handler. Removes the corpse's collision footprint, finds a free spawn coordinate near the corpse via GetFreeCoordinatesWithNeighboorRooms, sets UNITFLAG_TARGETABLE/CANBEATTACKED/etc, triggers mage-think AI, transitions the unit through a Death lifecycle event, frees its minions and clears its right skill, then relocates the unit to the new position — effectively converting a corpse into a living Revived monster.
 static BOOL __stdcall sReviveCorpse(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    D2Common::Collision::RemoveCollisionType(D2Common::Units::UnitGetRoom(pUnit), GetXPosFromDynamicPathUnitInline(pUnit), GetYPosFromDynamicPathUnitInline(pUnit), D2Common::PATH::DynamicPath::GetUnitCollisionPattern(pUnit), 0x8000);
+    D2Common::Collision::RemoveCollisionType(D2Common::Units::UnitGetRoom(pUnit), GetXPosFromDynamicPathUnit(pUnit), GetYPosFromDynamicPathUnit(pUnit), D2Common::PATH::DynamicPath::GetUnitCollisionPattern(pUnit), 0x8000);
     POINT ptRevivePos;
-    ptRevivePos.x = GetXPosFromDynamicPathUnitInline(pUnit);
-    ptRevivePos.y = GetYPosFromDynamicPathUnitInline(pUnit);
+    ptRevivePos.x = GetXPosFromDynamicPathUnit(pUnit);
+    ptRevivePos.y = GetYPosFromDynamicPathUnit(pUnit);
     D2RoomStrc* pRoom = D2Common::Collision::GetFreeCoordinatesWithNeighboorRooms(D2Common::Units::UnitGetRoom(pUnit), &ptRevivePos, D2Common::Units::GetUnitSizeX(pUnit), 0x3c01, 1);
     if (!pRoom) {
       return 0;
@@ -1739,12 +1704,12 @@ BOOL __fastcall SrvDoFuncBonePrison(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2
           pFirstMinion = pMinion;
           Ai::AiGeneral::AssignMinionOwner(pGame, pMinion, D2Common::Units::GetGUID(pUnit), D2Common::Units::GetType(pUnit), 0, 1);
         } else {
-          Ai::AiGeneral::AssignMinionOwner(pGame, pMinion, GetGUIDInline(pFirstMinion), GetTypeInline(pFirstMinion), 0, 0);
+          Ai::AiGeneral::AssignMinionOwner(pGame, pMinion, GetGUIDInline(pFirstMinion), GetType(pFirstMinion), 0, 0);
           Ai::AiGeneral::AddMinionToList(pGame, pFirstMinion, pMinion);
         }
 
         D2Common::Units::StoreOwner(pMinion, pUnit);
-        D2Common::PATH::DynamicPath::SetDirectionAndNewDirection(pMinion->pPath.pDynamicPath, (uint8_t)D2Common::PATH::Path::DrlgPathGetDirectionFromCoords(GetXPosFromDynamicPathUnitInline(pMinion), GetYPosFromDynamicPathUnitInline(pMinion), nCursorX, nCursorY));
+        D2Common::PATH::DynamicPath::SetDirectionAndNewDirection(pMinion->pPath.pDynamicPath, (uint8_t)D2Common::PATH::Path::DrlgPathGetDirectionFromCoords(GetXPosFromDynamicPathUnit(pMinion), GetYPosFromDynamicPathUnit(pMinion), nCursorX, nCursorY));
       }
     }
 
@@ -1845,7 +1810,7 @@ BOOL __fastcall ItemEventAuraThornsWithLifeSteal(::SGAMEDATA * pGame, uint32_t n
     sDamage.dwHitClass = pSkillTxt->HitClass;
     UNIT::SUnitDmg::DamageApplyDamageToUnit(pGame, pTarget, pUnit, 1, &sDamage);
     UNIT::SUnitDmg::GetHitCalculation(pGame, pTarget, pUnit, &sDamage);
-    if (GetTypeInline(pTarget) != UNIT_MONSTER || UnitGetClass(pTarget) != 0x122) {
+    if (GetType(pTarget) != UNIT_MONSTER || UnitGetClass(pTarget) != 0x122) {
       return 1;
     }
 
@@ -2132,7 +2097,7 @@ BOOL __fastcall ItemEventBloodGolemLifeSteal(::SGAMEDATA * pGame, uint32_t nUnit
     return 1;
 }
 
-using ::D2Common::Units::GetTypeInline;
+using ::D2Common::Units::GetType;
 // Item-event callback that drains life from a revived necromancer minion back to its owner. Fires when pUnit is a monster with pParam->offset_0x4c damage dealt. Looks up the owner via GetOwnerUnit, checks owner is alive and above 0xFF HP, reads the monster's Skill1 leech rate from MonStats.txt via GetSkillParam4, subtracts a percentage of the dealt damage from owner HP (floor 0x100), and reduces the tracked damage value in pParam.
 // 1.14d mac: 002676d5
 BOOL __fastcall ItemEventBloodGolemShareDamage(::SGAMEDATA * pGame, uint32_t nUnitEvent, D2UnitStrc * pUnit, D2UnitStrc * pTarget, D2DamageStrc * pDamage, eD2Skills eSkill, int32_t nSkillLvl) {
@@ -2141,7 +2106,7 @@ BOOL __fastcall ItemEventBloodGolemShareDamage(::SGAMEDATA * pGame, uint32_t nUn
       return 0;
     }
 
-    if (GetTypeInline(pUnit) != UNIT_MONSTER) {
+    if (GetType(pUnit) != UNIT_MONSTER) {
       return 0;
     }
 
@@ -2237,10 +2202,6 @@ BOOL __fastcall ItemEventItemSlowTarget(::SGAMEDATA * pGame, uint32_t nUnitEvent
     return 1;
 }
 
-static inline int SKILLNEC_IsBloodGolem(D2UnitStrc * pUnit) {
-    return pUnit && UnitGetType(pUnit) == UNIT_MONSTER && (!pUnit ? -1 : UnitGetClass(pUnit)) == 0x122;
-}
-
 // 1.14d mac: 00267a19
 int32_t __fastcall BloodGolemLifeLeech(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nHealAmount) {
     if (!pUnit) {
@@ -2248,7 +2209,13 @@ int32_t __fastcall BloodGolemLifeLeech(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
     }
 
     D2UnitStrc* pGolem = PLAYER::PlayerPets::GetUnitPetByTypeId(pGame, pUnit, PETTYPE_golem, 0);
-    if (!SKILLNEC_IsBloodGolem(pGolem)) {
+    if (!pGolem) {
+      return nHealAmount;
+    }
+    if (UnitGetType(pGolem) != UNIT_MONSTER) {
+      return nHealAmount;
+    }
+    if (D2Common::Units::GetClassId(pGolem) != 0x122) {
       return nHealAmount;
     }
     if (nHealAmount) {

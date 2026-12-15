@@ -246,7 +246,8 @@ extern int RENDERER_nWindowWidth;
 extern D2RendererCoreStrc * RENDERER_SelectedRendererCore;
 // struct tagRECT rInitialWindowRect
 // lpRect parameter of GetWindowRect
-extern tagRECT rInitialWindowRect;
+// Game.exe exports it as data (?rInitialWindowRect@@3UtagRECT@@A).
+extern __declspec(dllexport) tagRECT rInitialWindowRect;
 namespace D2gfx { namespace D2GFX {
 extern eD2RendererMode eRendererMode;
 }} // namespace D2gfx::D2GFX

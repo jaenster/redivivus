@@ -4,6 +4,24 @@
   "file": "Source/D2Direct3D/Src/d3dEngine.cpp",
   "functions": [
     {
+      "name": "ReleaseFontTextures",
+      "address": "006b7250",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006b7250"
+        }
+      ],
+      "namespace": "D2Direct3D::Renderer::Direct3D",
+      "calledFunctions": [
+        "ReleaseFontTextures"
+      ],
+      "usedTypes": [
+        "IDirectDrawSurface7"
+      ],
+      "dh": "65f3df0e"
+    },
+    {
       "name": "CreateFontTextures",
       "address": "006b72a0",
       "lines": [
@@ -125,6 +143,39 @@
         ],
         [
           "va",
+          "Stack[0x8]:4"
+        ]
+      ]
+    },
+    {
+      "name": "DrawLight",
+      "address": "006b76c0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006b76c0"
+        }
+      ],
+      "namespace": "D2Direct3D::Renderer::Direct3D",
+      "calledFunctions": [
+        "DrawLight"
+      ],
+      "dh": "8e7e0a46",
+      "paramStorage": [
+        [
+          "pLight",
+          "ECX:4"
+        ],
+        [
+          "pPlayerLight",
+          "EDX:4"
+        ],
+        [
+          "nPosX",
+          "Stack[0x4]:4"
+        ],
+        [
+          "nPosY",
           "Stack[0x8]:4"
         ]
       ]

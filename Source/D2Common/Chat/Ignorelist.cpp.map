@@ -4,6 +4,32 @@
   "file": "Source/D2Common/Chat/Ignorelist.cpp",
   "functions": [
     {
+      "name": "Equals",
+      "address": "0060dd20",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0060dd20"
+        }
+      ],
+      "namespace": "HASHKEY_STRI",
+      "calledFunctions": [
+        "Equals",
+        "SStrCmpI"
+      ],
+      "usedTypes": [
+        "HASHKEY_STRI",
+        "int32_t"
+      ],
+      "dh": "7fa6bdb9",
+      "paramStorage": [
+        [
+          "pOther",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
       "name": "~ChatIgnoreList",
       "address": "0060dd50",
       "lines": [

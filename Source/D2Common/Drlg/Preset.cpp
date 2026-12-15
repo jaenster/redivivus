@@ -911,7 +911,7 @@ void __fastcall AllocDrlgFile(D2DrlgFileStrc * * ppDrlgFile, D2PoolManagerStrc *
 
 // Finds the file cache's node of a loaded preset file, and the node before it (nullptr when it is the first).
 // *ppCurrent is nullptr when the file is not in the cache.
-static D2_FORCEINLINE void FindCachedFile(D2DrlgFileStrc * * ppDrlgFile, D2DrlgFileCacheNodeStrc * * ppPrevious, D2DrlgFileCacheNodeStrc * * ppCurrent) {
+static inline void FindCachedFile(D2DrlgFileStrc * * ppDrlgFile, D2DrlgFileCacheNodeStrc * * ppPrevious, D2DrlgFileCacheNodeStrc * * ppCurrent) {
     *ppPrevious = nullptr;
     for (*ppCurrent = gpDrlgFileCache; *ppCurrent; *ppCurrent = (*ppCurrent)->pNext) {
       if ((*ppCurrent)->pDrlgFile == *ppDrlgFile) {
@@ -955,16 +955,11 @@ void __fastcall FreeSpawnPointList(D2PoolManagerStrc * pMemory, D2MapAIStrc * pM
     D2_FREE_POOL_AT(pMemory, pMapAI, ".\\DRLG\\Preset.cpp", 0x598);
 }
 
-// sCreatePresetObject (00666170) as the original expands it in CreateObjectPresets2 (00666220).
-static inline void CreatePresetObjectInline(int32_t nPosX, int32_t nClassId, D2PoolManagerStrc * pMemory, int32_t nPosY, D2DrlgMapStrc * pDrlgMap) {
+static inline void __stdcall sCreatePresetObject(int32_t nPosX, int32_t nClassId, D2PoolManagerStrc * pMemory, int32_t nPosY, D2DrlgMapStrc * pDrlgMap) {
     D2PresetUnitStrc* pPresetUnit = DrlgRoom::AllocPresetUnit(nullptr, pMemory, UNIT_OBJECT, nClassId, 0, nPosX, nPosY);
     pPresetUnit->nFlags |= 1;
     pPresetUnit->pPresetUnitNext = pDrlgMap->pPresetUnit;
     pDrlgMap->pPresetUnit = pPresetUnit;
-}
-
-static void __stdcall sCreatePresetObject(int32_t nPosX, int32_t nClassId, D2PoolManagerStrc * pMemory, int32_t nPosY, D2DrlgMapStrc * pDrlgMap) {
-    CreatePresetObjectInline(nPosX, nClassId, pMemory, nPosY, pDrlgMap);
 }
 
 // Spawns repeated object presets (class 0x41) along a vertical line in world coords from start to end, spaced by 0x28. Prepends each to pMap->pPresetUnit and marks flag bit 0x1.
@@ -994,11 +989,11 @@ static void __stdcall sCreateObjectPresets2(uint32_t xOffset, D2DrlgGridStrc * p
       int nObjectY = pMapStrc->nRealOffsetY + nY;
       Transform::CoordsRoomToWorld(&nObjectX, &nObjectY);
       nObjectX -= 5;
-      CreatePresetObjectInline(nObjectX, 40, pMemory, nObjectY, pMapStrc);
-      CreatePresetObjectInline(nObjectX + 5, 41, pMemory, nObjectY, pMapStrc);
-      CreatePresetObjectInline(nObjectX + 10, 41, pMemory, nObjectY, pMapStrc);
-      CreatePresetObjectInline(nObjectX + 15, 41, pMemory, nObjectY, pMapStrc);
-      CreatePresetObjectInline(nObjectX + 20, 42, pMemory, nObjectY, pMapStrc);
+      sCreatePresetObject(nObjectX, 40, pMemory, nObjectY, pMapStrc);
+      sCreatePresetObject(nObjectX + 5, 41, pMemory, nObjectY, pMapStrc);
+      sCreatePresetObject(nObjectX + 10, 41, pMemory, nObjectY, pMapStrc);
+      sCreatePresetObject(nObjectX + 15, 41, pMemory, nObjectY, pMapStrc);
+      sCreatePresetObject(nObjectX + 20, 42, pMemory, nObjectY, pMapStrc);
       uint32_t nCellFlags = DrlgGrid::GetGridFlags(pGrid, nX, nY);
       if (((uint8_t)(nCellFlags >> 20) & 0x3f) == 4) {
         switch ((uint8_t)(nCellFlags >> 8)) {
@@ -2229,9 +2224,5 @@ void StaticInitDrlgFileCriticalSection() {
 void StaticFiniDrlgFileCriticalSection() {
     DeleteCriticalSection(&gDrlgFileCritSect);
 }
-
-static void * keep_00665900 = (0 ? (MapTileTypes(*(int * *)0, *(int *)0), (void *)0) : (void *)0);
-static void * keep_00666070 = (0 ? (FindCachedFile(*(D2DrlgFileStrc * * *)0, *(D2DrlgFileCacheNodeStrc * * *)0, *(D2DrlgFileCacheNodeStrc * * *)0), (void *)0) : (void *)0);
-static void * keep_00666170 = (0 ? (sCreatePresetObject(*(int32_t *)0, *(int32_t *)0, *(D2PoolManagerStrc * *)0, *(int32_t *)0, *(D2DrlgMapStrc * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Common::Drlg::Preset

@@ -69,7 +69,7 @@ namespace Storm::Source {
 void StaticInitGStormCmdListBackslash();
 void StaticInitGStormCmdListSlash();
 }
-namespace Fog::_3rdparty::crashy {
+namespace crashy {
 void __stdcall StaticInitS_mainThread();
 }
 
@@ -94,5 +94,5 @@ extern "C" __attribute__((constructor(200))) void D2VideoTestRunStaticInitialize
     D2Hell::StaticInitGFaultHandlerList();
     Storm::Source::StaticInitGStormCmdListBackslash();
     Storm::Source::StaticInitGStormCmdListSlash();
-    Fog::_3rdparty::crashy::StaticInitS_mainThread();
+    crashy::StaticInitS_mainThread();
 }

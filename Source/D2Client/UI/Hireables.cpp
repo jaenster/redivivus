@@ -875,8 +875,6 @@ void __stdcall DrawHireableIcons() {
     }
 }
 
-static void * keep_00493220 = (0 ? (HirelingToggleNameRow(*(int * *)0, *(int * *)0), (void *)0) : (void *)0);
-
 } // namespace D2Client::UI::Hireables
 
 // =============================================================================

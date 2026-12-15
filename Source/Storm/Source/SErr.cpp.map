@@ -12,7 +12,7 @@
           "address": "0041c0e0"
         }
       ],
-      "namespace": "Storm::Source::SErr",
+      "namespace": "",
       "calledFunctions": [
         "SErrSetBlizzardErrorFunction"
       ],
