@@ -6,6 +6,9 @@
 #include <stdio.h>
 #include <string.h>
 
+#include <map>
+#include <tuple>
+
 #include "Redivivus/Replay/ReplayClock.h"
 
 namespace Replay {
@@ -53,6 +56,16 @@ void Append(OutsideWrites * pa, OutsideWrites && b) {
     for (auto & x : b) {
         pa->push_back(std::move(x));
     }
+}
+
+// What makes a window the same one in another walk: where its rows are and how they lie.
+using WindowKey = std::tuple<uintptr_t, uintptr_t, uint32_t, uint32_t, uint32_t>;
+WindowKey KeyOf(const Object & o) {
+    return WindowKey(o.nAddr, o.nRowStarts, o.nCount, o.nRowLen, o.nElemSize);
+}
+
+void PointCursor(const Object & o) {
+    gtWalkCursor = WalkCursor{"<outside window>", "rows", o.nAddr};
 }
 
 bool SameTable(const std::vector<Object> & a, const std::vector<Object> & b) {
@@ -144,6 +157,7 @@ void Recorder::TurnStart() {
     std::vector<uint8_t> a;
     for (size_t k = 0; k < m_aOutside.size(); k++) {
         const uint32_t nId = m_aOutside[k];
+        PointCursor(m_tPrev.aObjects[nId]);
         ReadElements(m_tPrev.aObjects[nId], &a);
         if (a == m_aOutsideBase[k]) {
             continue;
@@ -168,15 +182,52 @@ void Recorder::TurnStart() {
 }
 
 void Recorder::TurnEnd() {
+    const bool bStale = m_bTurnPackets && !m_bTurnFrame;
+    m_bTurnPackets = false;
+    m_bTurnFrame = false;
+    if (bStale && m_pGame) {
+        FindOutsideAgain();
+        return;
+    }
     for (size_t k = 0; k < m_aOutside.size(); k++) {
+        PointCursor(m_tPrev.aObjects[m_aOutside[k]]);
         ReadElements(m_tPrev.aObjects[m_aOutside[k]], &m_aOutsideBase[k]);
     }
+}
+
+// The last snapshot's addresses are not to be read after packets ran without a frame: a fresh
+// walk says which of its windows are still there (its IDs stay those of the last logged table,
+// which the replay applies outside records to), and what they hold now.
+void Recorder::FindOutsideAgain() {
+    m_nTurnWalks++;
+    const Snapshot s = Take(GeneratedSchema(), m_pGame);
+    std::map<WindowKey, size_t> tLive;
+    for (size_t j = 0; j < s.aObjects.size(); j++) {
+        if (s.aObjects[j].bOutside) {
+            tLive.emplace(KeyOf(s.aObjects[j]), j);
+        }
+    }
+    size_t w = 0;
+    for (size_t k = 0; k < m_aOutside.size(); k++) {
+        const auto it = tLive.find(KeyOf(m_tPrev.aObjects[m_aOutside[k]]));
+        if (it == tLive.end()) {
+            m_nOutsideDropped++;
+            continue;
+        }
+        m_aOutside[w] = m_aOutside[k];
+        m_aOutsideBase[w] = s.aBlobs[it->second];
+        w++;
+    }
+    m_aOutside.resize(w);
+    m_aOutsideBase.resize(w);
 }
 
 void Recorder::FrameZero(const void * pGame, uint32_t nGameFrame, const std::vector<SharedGlobal> & aShared) {
     m_aShared = aShared;
     WriteShared(true);
     m_tPrev = Take(GeneratedSchema(), pGame);
+    m_pGame = pGame;
+    m_bTurnFrame = true;
     Bytes b;
     b.U32(nGameFrame);
     PutTable(b, m_tPrev.aObjects);
@@ -211,6 +262,7 @@ void Recorder::Packet(uint32_t nClientId, const uint8_t * pBuffer, uint32_t nSiz
         b.U8(nForm);
     }
     m_tLog.Write(Tag::PacketIn, b);
+    m_bTurnPackets = true;
 }
 
 void Recorder::FileRead(const std::string & sName, const void * p, uint32_t n) {
@@ -267,6 +319,8 @@ void Recorder::EndFrame(const void * pGame, uint32_t nGameFrame) {
     m_tLog.Write(Tag::Delta, b);
     m_tLog.Flush();
     m_tPrev = std::move(s);
+    m_pGame = pGame;
+    m_bTurnFrame = true;
     TakeOutsideBase();
     m_nFrames++;
 }

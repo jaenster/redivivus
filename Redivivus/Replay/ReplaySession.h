@@ -85,7 +85,10 @@ public:
     // logged (kOutside). BeginFrame does this too.
     void TurnStart();
     // The server's turn ended (packets taken, the frame and its flush run, or only packets): what
-    // the windows hold now is the server's own writing.
+    // the windows hold now is the server's own writing. A turn that took packets and ran no frame
+    // may have freed what the last snapshot holds (a handler frees rooms, and with them a grid's
+    // row starts): the windows are then found again by a walk of the game the last frame ended
+    // with, and a window that is gone is no longer checked (the next frame's table has the truth).
     void TurnEnd();
     // A packet as the server's receive path hands it on: the whole buffer and the size it read.
     // nForm: 0, or 1 + the dequeue mode for a buffer taken at the dequeue (ReplayLog.h).
@@ -106,6 +109,8 @@ public:
     uint32_t Frames() const { return m_nFrames; }
     uint32_t OutsideLogged() const { return m_nOutsideWrites; }   // objects logged in kOutside records
     uint32_t OutsideWindows() const { return (uint32_t)m_aOutside.size(); }  // windows checked now
+    uint32_t TurnWalks() const { return m_nTurnWalks; }          // turns of packets only, walked at their end
+    uint32_t OutsideDropped() const { return m_nOutsideDropped; }  // windows such a turn left behind
     uint64_t LogBytes() const { return m_tLog.Size(); }
     const Snapshot & Last() const { return m_tPrev; }
 
@@ -113,11 +118,17 @@ private:
     void StopClock();
     void WriteShared(bool bAll);
     void TakeOutsideBase();
+    void FindOutsideAgain();
 
     LogWriter m_tLog;
     std::vector<uint32_t> m_aOutside;                    // the windows checked (IDs in m_tPrev)
     std::vector<std::vector<uint8_t>> m_aOutsideBase;    // what each held when the last turn ended
     uint32_t m_nOutsideWrites = 0;
+    const void * m_pGame = nullptr;  // the game the last snapshot walked
+    bool m_bTurnPackets = false;     // since the last turn ended: a packet was logged
+    bool m_bTurnFrame = false;       // since the last turn ended: a frame's snapshot was taken
+    uint32_t m_nTurnWalks = 0;
+    uint32_t m_nOutsideDropped = 0;
     Snapshot m_tPrev;
     std::vector<SharedGlobal> m_aShared;
     std::vector<std::vector<uint8_t>> m_aSharedLast;

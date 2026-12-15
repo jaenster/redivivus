@@ -27,6 +27,7 @@
 #include "Source/D2Client/D2ClientStrc.h"
 #include "Source/D2Client/Game/Game/SGAMEDATA.h"
 #include "Source/D2Common/D2UnitStrc.h"
+#include "Source/D2Common/Drlg/D2DrlgGridStrc.h"
 #include "Source/D2Common/Inventory/Inventory.h"
 #include "Source/D2Common/Items/Items.h"
 #include "Source/D2Common/Seed.h"
@@ -48,6 +49,7 @@
 #include "Redivivus/Server/test/engine/engine_test.h"
 #include "Redivivus/Server/test/engine/engine_world.h"
 
+#include <stddef.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -58,6 +60,12 @@
 #include <string>
 #include <type_traits>
 #include <vector>
+
+#if defined(_WIN32)
+#include <windows.h>
+#else
+#include <sys/mman.h>
+#endif
 
 namespace {
 
@@ -1086,6 +1094,158 @@ TEST_CASE("replay: a write from outside the server between frames is logged and 
     }
 }
 
+namespace {
+
+// Pages of their own, so that memory given back faults when it is read.
+void * MapPages(size_t n) {
+#if defined(_WIN32)
+    return VirtualAlloc(nullptr, n, MEM_COMMIT | MEM_RESERVE, PAGE_READWRITE);
+#else
+    void * p = mmap(nullptr, n, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANON, -1, 0);
+    return p == MAP_FAILED ? nullptr : p;
+#endif
+}
+
+void UnmapPages(void * p, size_t n) {
+#if defined(_WIN32)
+    (void)n;
+    VirtualFree(p, 0, MEM_RELEASE);
+#else
+    munmap(p, n);
+#endif
+}
+
+// The tree's recorder with a turn of packets only that frees memory the last snapshot holds, as
+// 1.14d's single player does when the client's queued packets are taken between two frames (the
+// first recording of a fresh character stopped there: its turn end read a freed window). Before
+// frame kStaleAt one window's cells move to pages of their own (a grid of the game points there),
+// that frame's snapshot holds them; then a turn takes a packet and runs no frame, and inside it
+// the grid points back and the pages are given back.
+constexpr int kStaleAt = 60;
+struct StaleStats {
+    bool bMoved = false;        // a window was moved to its own pages before kStaleAt
+    bool bSnapped = false;      // the frame's snapshot held it there, as an outside window
+    bool bFreed = false;        // the pages were given back inside the turn
+    uint32_t nWalks = 0;
+    uint32_t nDropped = 0;
+    uint32_t nWindowsBefore = 0, nWindowsAfter = 0;
+};
+StaleStats gtStale;
+struct StaleRecorder : TreeRecorder {
+    int nFrame = 0;
+    uintptr_t pGrid = 0;      // the grid (4-aligned: grids sit inside packed records)
+    uintptr_t pOld = 0;
+    void * pPages = nullptr;
+    size_t nPages = 0;
+    void Move() {
+        const Replay::Snapshot & t = r.Last();
+        for (const Replay::Object & w : t.aObjects) {
+            if (!w.bOutside || w.nCount < 2 * w.nRowLen) {
+                continue;
+            }
+            // The grid it is a window of: a record that holds the cells pointer and the row starts
+            // pointer one after the other (grids are records of their own or inside others).
+            for (const Replay::Object & g : t.aObjects) {
+                if (g.nRecord == Replay::kBytesRecord) {
+                    continue;
+                }
+                const size_t nSpan = (size_t)g.nCount * g.nElemSize;
+                for (size_t k = 0; k + sizeof(D2DrlgGridStrc) <= nSpan && !pGrid; k += 4) {
+                    uintptr_t aPtr[2];
+                    memcpy(&aPtr[0], (const void *)(g.nAddr + k + offsetof(D2DrlgGridStrc, pCellsFlags)), sizeof(uintptr_t));
+                    memcpy(&aPtr[1], (const void *)(g.nAddr + k + offsetof(D2DrlgGridStrc, pCellsRowOffsets)), sizeof(uintptr_t));
+                    if (aPtr[0] == w.nAddr && aPtr[1] == w.nRowStarts) {
+                        pGrid = g.nAddr + k;
+                    }
+                }
+            }
+            if (!pGrid) {
+                continue;
+            }
+            nPages = ((size_t)w.nCapacity * w.nElemSize + 0xFFFF) & ~(size_t)0xFFFF;
+            pPages = MapPages(nPages);
+            if (!pPages) {
+                pGrid = 0;
+                return;
+            }
+            memcpy(pPages, (const void *)w.nAddr, (size_t)w.nCapacity * w.nElemSize);
+            pOld = w.nAddr;
+            Point((uintptr_t)pPages);
+            gtStale.bMoved = true;
+            return;
+        }
+    }
+    void Point(uintptr_t p) {
+        memcpy((void *)(pGrid + offsetof(D2DrlgGridStrc, pCellsFlags)), &p, sizeof(p));
+    }
+    void BeginFrame(const ::SGAMEDATA * pGame) {
+        if (nFrame == kStaleAt) {
+            Move();
+        }
+        TreeRecorder::BeginFrame(pGame);
+    }
+    void EndFrame(const ::SGAMEDATA * pGame) {
+        TreeRecorder::EndFrame(pGame);
+        if (nFrame++ != kStaleAt || !pPages) {
+            return;
+        }
+        for (const Replay::Object & o : r.Last().aObjects) {
+            gtStale.bSnapped |= o.bOutside && o.nAddr == (uintptr_t)pPages;
+        }
+        gtStale.nWindowsBefore = r.OutsideWindows();
+        // The turn: a packet taken, no frame. The packet is only logged (this log is not replayed).
+        r.TurnStart();
+        uint8_t aBuffer[512] = {0x4b};
+        r.Packet(kClientId, aBuffer, 9);
+        Point(pOld);
+        UnmapPages(pPages, nPages);
+        pPages = nullptr;
+        gtStale.bFreed = true;
+        r.TurnEnd();
+        gtStale.nWalks = r.TurnWalks();
+        gtStale.nDropped = r.OutsideDropped();
+        gtStale.nWindowsAfter = r.OutsideWindows();
+    }
+    ~StaleRecorder() {
+        if (pPages) {
+            Point(pOld);
+            UnmapPages(pPages, nPages);
+        }
+    }
+};
+
+}  // namespace
+
+// A turn that takes packets and runs no frame may free what the last snapshot holds: its end walks
+// the game again instead of reading the snapshot's windows, stops checking the one that is gone, and
+// the turns after it read only live memory. Read through the snapshot, the freed pages fault.
+TEST_CASE("replay: a turn of packets only that frees a window is walked again, not read") {
+    ENGINE_TEST_REQUIRE_DATA();
+    TreeHostScope tHost;
+    gtStale = StaleStats();
+    uint32_t nFrames = 0;
+    uint64_t nBytes = 0;
+    SessionTrace t;
+    const std::string sLog = Record<StaleRecorder>(&nFrames, &nBytes, &t, "stale");
+    REQUIRE_MESSAGE(!sLog.empty(), "the session could not be recorded");
+    REQUIRE(gtStale.bMoved);
+    CHECK(gtStale.bSnapped);
+    CHECK(gtStale.bFreed);
+    CHECK(gtStale.nWalks == 1);
+    CHECK(gtStale.nDropped == 1);
+    CHECK(gtStale.nWindowsAfter == gtStale.nWindowsBefore - 1);
+    // The frames after it ran and were logged.
+    CHECK(nFrames == (uint32_t)kFrames);
+    Replay::LogHeader h;
+    std::vector<Replay::LogRecord> aRecords;
+    std::string sError;
+    REQUIRE_MESSAGE(Replay::ReadLog(sLog, &h, &aRecords, &sError), sError);
+    CHECK_FALSE(h.bTruncated);
+    if (!getenv("REPLAY_KEEP_LOG")) {
+        remove(sLog.c_str());
+    }
+}
+
 // The flush after a frame sends each queued list; a send that fails is not sent (no outgoing
 // record), the game keeps the list and counts the failure, and its next flush sends it.
 TEST_CASE("replay: a send that fails is no outgoing packet, and the next flush sends the list") {
@@ -1359,6 +1519,7 @@ TEST_CASE("replay: the recorder DLL records what the tree's recorder records") {
         remove(sDll.c_str());
     }
 }
+
 #endif
 
 namespace {
