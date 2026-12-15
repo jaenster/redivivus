@@ -218,16 +218,17 @@ BOOL __stdcall SRegDeleteValue(char * pszSubKey, LPCSTR szValueName, DWORD byFla
 // Storm module with its own nine exported symbols; nothing in this family belongs to the string module.
 // The SReg block occupies 00414930-0041513f, contiguous, between SStr and SFile.
 int32_t __stdcall SRegLoadData(char * pszSubKey, char * szValueName, int32_t nFlags, LPBYTE pbData, DWORD dwBufSize, LPDWORD pdwDataLen) {
-    D2_CHECKS_BEGIN;
-    D2_CHECK(pszSubKey);
+    int nArgsValid = -1;
+    STORM_CHECK(nArgsValid, pszSubKey);
     D2_CHECKS_ASSUME_(pszSubKey);
-    D2_CHECK(*pszSubKey != '\0');
+    STORM_CHECK(nArgsValid, *pszSubKey != '\0');
     D2_CHECKS_ASSUME_(*pszSubKey != '\0');
-    D2_CHECK(szValueName);
+    STORM_CHECK(nArgsValid, szValueName);
     D2_CHECKS_ASSUME_(szValueName);
-    D2_CHECK(*szValueName != '\0');
-    D2_CHECKS_ASSUME_(*szValueName != '\0');
-    D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
+    STORM_CHECK(nArgsValid, *szValueName != '\0');
+    if (!SErr::CheckParameters(nArgsValid)) {
+      return 0;
+    }
     LPDWORD pdwDataLenActual = pdwDataLen;
     if (!pdwDataLen) {
       pdwDataLenActual = (LPDWORD)&pszSubKey;
