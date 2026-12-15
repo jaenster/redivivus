@@ -312,6 +312,10 @@ void rr_turn_end(rr_recorder * r) {
     if (!r) {
         return;
     }
+    // A host that marks a turn's end marks turns: what runs after it is between turns even before
+    // its first turn start (Charon opens the log and takes frame zero at the end of a turn, and
+    // single player's client loads its act before the next one starts).
+    r->bTurns = true;
     r->bInTurn = false;
     if (r->bFrameZero) {
         Walking w(r);

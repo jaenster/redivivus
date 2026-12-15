@@ -1337,6 +1337,8 @@ struct DllRecorder {
     decltype(&rr_close) pfnClose = nullptr;
     decltype(&rr_turn_start) pfnTurnStart = nullptr;
     decltype(&rr_turn_end) pfnTurnEnd = nullptr;
+    decltype(&rr_clock_from) pfnClockFrom = nullptr;
+    decltype(&rr_clocks_between_turns) pfnClocksBetweenTurns = nullptr;
     rr_stats tStats = {};
 
     static int TxtRange(void *, uint32_t nTable, const void ** ppBase, uint32_t * pnCount) {
@@ -1375,7 +1377,10 @@ struct DllRecorder {
         Get(&pfnClose, "rr_close");
         Get(&pfnTurnStart, "rr_turn_start");
         Get(&pfnTurnEnd, "rr_turn_end");
-        if (!pfnTurnStart || !pfnTurnEnd || !pfnOpen || !pfnFrameZero || !pfnFrame || !pfnPacketIn || !pfnPacketOut || !pfnStats || !pfnClose) {
+        Get(&pfnClockFrom, "rr_clock_from");
+        Get(&pfnClocksBetweenTurns, "rr_clocks_between_turns");
+        if (!pfnClockFrom || !pfnClocksBetweenTurns || !pfnTurnStart || !pfnTurnEnd || !pfnOpen || !pfnFrameZero || !pfnFrame ||
+            !pfnPacketIn || !pfnPacketOut || !pfnStats || !pfnClose) {
             return false;
         }
         tHost.size = sizeof(tHost);
@@ -1520,6 +1525,48 @@ TEST_CASE("replay: the recorder DLL records what the tree's recorder records") {
     }
 }
 
+// Charon takes frame zero at the end of a server turn, before it has marked any turn start; the
+// client's act load that follows reads the clock through D2Common. A turn end marks the host as
+// one that marks turns: those reads are counted, not logged, and the next turn's are logged.
+TEST_CASE("replay: the recorder DLL logs no clock read after a turn end, before the first turn start") {
+    ENGINE_TEST_REQUIRE_DATA();
+    TreeHostScope tHost;
+    const std::string sPath = LogPath("dll-turn-end");
+    std::string sError;
+    {
+        DllRecorder d;
+        REQUIRE_MESSAGE(d.Open(sPath), "redivivus_recorder.dll did not load or open (build the redivivus_recorder target)");
+        Session s;
+        REQUIRE(s.Join("replay-dll-turn"));
+        d.FrameZero(s.pGame);
+        d.pfnTurnEnd(d.r);
+        d.pfnClockFrom(d.r, 0, 1234, 0x61beb1);
+        d.pfnClockFrom(d.r, 0, 1239, 0x6671fe);
+        CHECK(d.pfnClocksBetweenTurns(d.r) == 2);
+        d.pfnTurnStart(d.r);
+        d.pfnClockFrom(d.r, 0, 1400, 0x52d727);
+        CHECK(d.pfnClocksBetweenTurns(d.r) == 2);
+        uint32_t nFrames = 0;
+        uint64_t nBytes = 0;
+        d.End(&nFrames, &nBytes);
+        CHECK(s.Leave());
+    }
+    Replay::LogHeader h;
+    std::vector<Replay::LogRecord> a;
+    REQUIRE_MESSAGE(Replay::ReadLog(sPath, &h, &a, &sError), sError);
+    std::vector<uint64_t> aClock;
+    for (const Replay::LogRecord & x : a) {
+        if (x.eTag == Replay::Tag::Clock) {
+            Replay::Reader rd(x.aPayload);
+            rd.U8();
+            aClock.push_back(rd.U64());
+        }
+    }
+    CHECK(aClock == std::vector<uint64_t>{1400});
+    if (!getenv("REPLAY_KEEP_LOG")) {
+        remove(sPath.c_str());
+    }
+}
 #endif
 
 namespace {
