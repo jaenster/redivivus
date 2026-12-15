@@ -6,6 +6,7 @@
 #include "Source/globals/globals.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/Storm/Source/SSTR.data.h"
+#include "Source/Storm/ParameterChecks.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -1061,9 +1062,11 @@ namespace Storm { namespace Source { namespace SSTR {
 // @sourcefile-storm .\SOURCE\SSTR.CPP  (first-party: SStrDup's own SMemAlloc call site names it)
 // @wasnamed STRING_CutStringBeginingTillFoundString
 char * __stdcall SStrChr(char * szText, char cTarget) {
-    D2_CHECKS_BEGIN;
-    D2_CHECK(szText);
-    D2_CHECKS_END(SErr::SErrSetLastError(0x57), nullptr);
+    int nArgsValid = -1;
+    STORM_CHECK(nArgsValid, szText);
+    if (!SErr::CheckParameters(nArgsValid)) {
+      return nullptr;
+    }
     char cCur = *szText;
     while (true) {
       if (cCur == '\0') {
