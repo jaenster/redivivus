@@ -462,8 +462,8 @@ void __fastcall AddMinionToList(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitS
 
 // The monster's AI block, read the way the minion-list functions expand it: type test first, then the
 // monster data's null test.
-// codegen-chosen: forced-inline accessor copy at the expanded sites
-static D2_FORCEINLINE D2AiGeneralStrc * GetAiGeneralFromMonsterInline(D2UnitStrc * pUnit) {
+// codegen-chosen: inline accessor at the expanded sites
+static inline D2AiGeneralStrc * GetAiGeneralFromMonsterInline(D2UnitStrc * pUnit) {
     if (!pUnit || pUnit->eUnitType != UNIT_MONSTER) {
       return nullptr;
     }
