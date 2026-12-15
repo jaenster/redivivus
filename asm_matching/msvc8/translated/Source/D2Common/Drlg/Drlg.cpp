@@ -513,29 +513,22 @@ static void sApplyRoomExStateFlags(D2DrlgLevelStrc * pLevel) {
     }
 }
 
-// Iterates all RoomEx entries in pDrlgLevelStrc to compute and store warp entry-point world coordinates. For each room bearing a warp flag, calls GetWarpDestinationFromArray to resolve destination, then records the room center (transformed to world space via CoordsRoomToWorld) into sWarpCoordinates.anX/anY. Returns the last resolved destination level ID.
 static void sInitLevelWarpCoordinates(D2DrlgLevelStrc * pDrlgLevelStrc) {
-    int32_t* pY;
-    int destLevelId;
-    uint32_t roomFlagMask;
-    uint8_t warpIndex;
-    int32_t* pWarpX;
-    D2RoomExStrc* pRoomEx;
-    pRoomEx = pDrlgLevelStrc->pRoomExFirst;
     BOOL foundWarpRoom;
     foundWarpRoom = 0;
-    for (; pRoomEx; pRoomEx = pRoomEx->pRoomExNext) {
+    for (D2RoomExStrc* pRoomEx = pDrlgLevelStrc->pRoomExFirst; pRoomEx; pRoomEx = pRoomEx->pRoomExNext) {
       if (pRoomEx->eRoomExFlags & 0x30000U) {
         foundWarpRoom = 1;
       }
       if ((pRoomEx->eRoomExFlags & 0xff0U) && !foundWarpRoom) {
-        roomFlagMask = 0x10;
-        warpIndex = 0;
+        uint32_t roomFlagMask = 0x10;
+        uint8_t warpIndex = 0;
         do {
           if (pRoomEx->eRoomExFlags & roomFlagMask) {
-            destLevelId = DrlgWarp::GetWarpDestinationFromArray(pDrlgLevelStrc, warpIndex);
+            const int destLevelId = DrlgWarp::GetWarpDestinationFromArray(pDrlgLevelStrc, warpIndex);
             if (destLevelId != -1) {
-              goto record_warp_coords;
+              foundWarpRoom = 1;
+              break;
             }
           }
 
@@ -544,18 +537,15 @@ static void sInitLevelWarpCoordinates(D2DrlgLevelStrc * pDrlgLevelStrc) {
         } while (roomFlagMask & 0xff0);
       }
       if (foundWarpRoom) {
-        record_warp_coords:
-        destLevelId = pDrlgLevelStrc->sWarpCoordinates.nEntriesCount;
-        pWarpX = pDrlgLevelStrc->sWarpCoordinates.anX + destLevelId;
-        pY = pDrlgLevelStrc->sWarpCoordinates.anY + destLevelId;
+        const int nIndex = pDrlgLevelStrc->sWarpCoordinates.nEntriesCount;
+        int32_t* pWarpX = &pDrlgLevelStrc->sWarpCoordinates.anX[nIndex];
+        int32_t* pY = &pDrlgLevelStrc->sWarpCoordinates.anY[nIndex];
         *pWarpX = pRoomEx->sCoords.WorldSize.x / 2 + pRoomEx->sCoords.WorldPosition.x;
         foundWarpRoom = 0;
         *pY = pRoomEx->sCoords.WorldSize.y / 2 + pRoomEx->sCoords.WorldPosition.y;
         Transform::CoordsRoomToWorld(pWarpX, pY);
-        pWarpX = &pDrlgLevelStrc->sWarpCoordinates.nEntriesCount;
-        (*pWarpX)++;
+        ++pDrlgLevelStrc->sWarpCoordinates.nEntriesCount;
       }
-
     }
 }
 
