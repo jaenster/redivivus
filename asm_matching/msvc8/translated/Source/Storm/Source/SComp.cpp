@@ -11,6 +11,7 @@
 #include "Source/Storm/StormRoot.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/Storm/Source/SList.inline.h"
+#include "Source/Storm/ParameterChecks.h"
 static_assert(sizeof(void*) != 4 || sizeof(TCmpStruct) == 0x8dd8, "SMemAlloc(sizeof(TCmpStruct)): the 32-bit layout must be the 0x8dd8 bytes 1.14d allocates");
 static_assert(sizeof(void*) != 4 || sizeof(TDcmpStruct) == 0x3134, "SMemAlloc(sizeof(TDcmpStruct)): the 32-bit layout must be the 0x3134 bytes 1.14d allocates");
 static_assert(sizeof(void*) != 4 || sizeof(D2CompressHuffNodeStrc) == 0x18, "eh vector iterator sizeof(D2CompressHuffNodeStrc): the 32-bit layout must be the 0x18-byte element 1.14d steps by");
@@ -852,16 +853,16 @@ BOOL __stdcall SCompCompress(uint8_t * pDst, uint32_t * pnDstLen, uint32_t * pSr
     }
 }; D2_STATIC_GUARD(paSCompCompressCodecTable, "Storm::Source::SComp::SCompCompress::paSCompCompressCodecTable");
 
-    D2_CHECKS_BEGIN;
-    D2_CHECK(pDst);
-    D2_CHECKS_ASSUME_(pDst);
-    D2_CHECK(pnDstLen);
+    int nArgsValid = -1;
+    STORM_CHECK(nArgsValid, pDst);
+    STORM_CHECK(nArgsValid, pnDstLen);
     D2_CHECKS_ASSUME_(pnDstLen);
-    D2_CHECK(*pnDstLen >= nSrcLen);
+    STORM_CHECK(nArgsValid, *pnDstLen >= nSrcLen);
     D2_CHECKS_ASSUME_(*pnDstLen >= nSrcLen);
-    D2_CHECK(pSrc);
-    D2_CHECKS_ASSUME_(pSrc);
-    D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
+    STORM_CHECK(nArgsValid, pSrc);
+    if (!SErr::CheckParameters(nArgsValid)) {
+      return 0;
+    }
 
     uint32_t nPasses = 0;
     uint32_t dwUnsupported = nMethodMask;
