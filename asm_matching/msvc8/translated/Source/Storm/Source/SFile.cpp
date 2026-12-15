@@ -4317,15 +4317,13 @@ int __fastcall GetCdThread(DWORD * pThreadId, HANDLE * pThreadHandle) {
 
 // Under the SFile lock, sets the urgent flag (+0x1c) of every queued Storm read request whose buffer base (+0x24, IssueRequest) is pReadBuffer. No-op if pReadBuffer is NULL. CheckRequests caps an urgent request's deadline at 1000 ms (0041a51a).
 static void SetRequestUrgentByBuffer(void * pReadBuffer, BOOL bUrgent) {
-    D2StormAsyncOpStrc* pAsyncRequest;
     if (!pReadBuffer) {
       return;
     }
 
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gSFileCritSect);
-    D2StormAsyncOpStrc* iterate_delete;
-    // ITERATELIST: the macro's second loop variable iterate_delete is never set here.
-    for (pAsyncRequest = (D2StormAsyncOpStrc*)STORMLIST_Head(&gSFileAsyncReqQueue), iterate_delete = nullptr; (intptr_t)pAsyncRequest > 0; iterate_delete ? (pAsyncRequest = nullptr, iterate_delete = nullptr, pAsyncRequest) : pAsyncRequest = pAsyncRequest->pNext) {
+    STORM_ITERATE_LIST(D2StormAsyncOpStrc, pAsyncRequest, (D2StormAsyncOpStrc*)STORMLIST_Head(&gSFileAsyncReqQueue),
+                       pAsyncRequest->pNext, vc8_thiscall(DeleteAsyncRequestGetNext)(&gSFileAsyncReqQueue, pAsyncRequest)) {
       if (pAsyncRequest->pReadBufferBase == pReadBuffer) {
         pAsyncRequest->bUrgent = bUrgent;
       }
