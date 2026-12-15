@@ -2950,24 +2950,21 @@ static bool __stdcall sFindNonOverlappingRect(int32_t nRectCount, RECT * pRect) 
     return true;
 }
 
-// Whether text in nLanguage reads in the game's language: the same one, or 7 and 0xc either way.
-// sConvertCharToWideWithLanguage makes the same test inline; 1.14d also keeps this unreferenced
-// out-of-line copy (keep_ below).
+// Text in languages 7 and 12 can use either of the two language settings.
 static inline bool IsLanguageCompatible(uint32_t nLanguage) {
     const uint32_t nCurLanguage = D2Lang::StrTable::strtable::GetLanguageCode();
-    // codegen-chosen: the mismatch branch holds every test and the shared true return comes last
     if (nCurLanguage != nLanguage) {
-      if (nCurLanguage == 7) {
-        if (nLanguage == 0xc) {
-          return true;
-        }
-      } else if (nCurLanguage == 0xc) {
-        if (nLanguage == 7) {
-          return true;
-        }
+      if (nCurLanguage == 7 && nLanguage == 0xc) {
+        return true;
       }
+
+      if (nCurLanguage == 0xc && nLanguage == 7) {
+        return true;
+      }
+
       return false;
     }
+
     return true;
 }
 
@@ -2983,23 +2980,14 @@ static bool sConvertCharToWideWithLanguage(uint32_t nLanguage, uint16_t * pwszDe
 #else
     MultiByteToWideChar(0, 1, szText, 0x100, (LPWSTR)pwszDest, 0x100);
 #endif
-    const uint32_t nCurLanguage = D2Lang::StrTable::strtable::GetLanguageCode();
-    if (nCurLanguage == nLanguage) {
-      return true;
-    }
-    if (nCurLanguage == 7) {
-      if (nLanguage == 0xc) {
-        return true;
+    if (!IsLanguageCompatible(nLanguage)) {
+      for (; *pwszDest; ++pwszDest) {
+        if (!((UnicodeChar*)pwszDest)->isASCII()) {
+          return false;
+        }
       }
-    } else if (nCurLanguage == 0xc && nLanguage == 7) {
-      return true;
     }
 
-    for (; *pwszDest; ++pwszDest) {
-      if (!((UnicodeChar*)pwszDest)->isASCII()) {
-        return false;
-      }
-    }
     return true;
 }
 
@@ -7037,7 +7025,5 @@ void __stdcall InputTextKeyFilter(D2UIMouseMsgStrc * pMsg) {
 void StaticInitGnTextBoxExclusionX() {
     gnTextBoxExclusionX = (ui::ScreenSizeX - 0x145) / 2;
 }
-
-static void * keep_0049e250 = (0 ? (IsLanguageCompatible(*(uint32_t *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Client::UI::Text
