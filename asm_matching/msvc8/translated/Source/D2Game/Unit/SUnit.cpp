@@ -2225,14 +2225,11 @@ void __fastcall UnlinkUnitFromRoom(D2UnitStrc * pUnit, ::SGAMEDATA * pGame, int3
     switch (UnitGetType(pUnit)) {
       case UNIT_PLAYER:
         sClearInteractOnFreePlayer(pUnit, pGame);
-        D2Common::PATH::DynamicPath::RemoveCollision(pUnit);
-        break;
+        // fall through
       case UNIT_MONSTER:
         D2Common::PATH::DynamicPath::RemoveCollision(pUnit);
         break;
       case UNIT_OBJECT:
-        D2Common::PATH::DynamicPath::RemoveCollision(pUnit);
-        break;
       case UNIT_MISSILE:
         D2Common::PATH::DynamicPath::RemoveCollision(pUnit);
         break;
