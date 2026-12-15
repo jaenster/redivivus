@@ -163,7 +163,7 @@ static char __stdcall StackTraceThreadStack(int * pStackSize, DWORD dwThreadId, 
 }
 
 // dbghelp loaded and its symbol handler initialised, loading and initialising as needed.
-D2_FORCEINLINE bool StackTraceSymbolsReady() {
+inline bool StackTraceSymbolsReady() {
     if (!Fog::Debug::hDbgHelpDll && !LoadLibrary()) {
       return false;
     }
