@@ -1012,9 +1012,11 @@ void __stdcall SFileRegisterLoadNotifyProc(pfnSFileOpenCallback pfnCallback, voi
 
 // Installs the process-wide IDirectSound device used by the Storm DDA (Direct Digital Audio) streaming service: rejects NULL with SetLastError(0x57) and otherwise stores it in g_pDirectSound. Counterpart of SFileDdaDestroy, which clears the same global.
 BOOL __stdcall SFileDdaInitialize(IDirectSound * lpDS) {
-    D2_CHECKS_BEGIN;
-    D2_CHECK(lpDS);
-    D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
+    int nArgsValid = -1;
+    STORM_CHECK(nArgsValid, lpDS);
+    if (!SErr::CheckParameters(nArgsValid)) {
+      return 0;
+    }
     g_pDirectSound = lpDS;
     return 1;
 }
