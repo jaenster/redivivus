@@ -560,7 +560,7 @@ template<> __declspec(noinline) inline void TSExplicitList<SGAMEDATA, -572662307
 template<> StormLinkedListStrc * __fastcall TSExplicitList<SGAMEDATA, -572662307>::TSListConstructor(StormLinkedListStrc * pList);
 template<> void TSExplicitList<SGAMEDATA, -572662307>::HashObjectDestructorThunk();
 template<> void TSExplicitList<SGAMEDATA, -572662307>::PlacementConstructor();
-template<> __declspec(noinline) inline void TSExplicitList<SGAMEDATA, -572662307>::Clear();
+template<> inline void TSExplicitList<SGAMEDATA, -572662307>::Clear();
 // Scalar deleting destructor: destructs, then SMemFree when dwFlags & 1; returns this.
 // Same code as TSExplicitList<CELLIST,..>::ScalarDeletingDestructor 00602b70; T from its call to UnlinkAll 0044f8e0.
 template<> TSExplicitList<::SGAMEDATA, -572662307>* TSExplicitList<SGAMEDATA, -572662307>::ScalarDeletingDestructor(uint32_t dwFlags);
