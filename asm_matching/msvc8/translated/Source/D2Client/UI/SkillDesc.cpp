@@ -11,11 +11,11 @@
 #include "Source/D2Common/D2UnitStrc.h"
 #include "Source/D2Game/D2Game.h"
 #include "Source/D2Lang/D2Lang.h"
+#include "Source/D2Lang/Unicode/UnicodeChar.h"
 #include "Source/D2Win/D2Win.h"
 #include "Source/globals/globals.h"
 #include "Source/D2Client/D2Client.globals.h"
 #include "Source/D2Headers/d2_platform.h"
-#include "Source/D2Client/UI/Help.data.h"
 #include "Source/D2Client/UI/SkillDesc.data.h"
 #include "Source/D2Common/DataTbls/DataTbls.inline.h"
 #include "Source/D2Common/Units/Units.inline.h"
@@ -3351,13 +3351,6 @@ static BOOL IsSkillGrantedOnly(D2UnitStrc * pUnit, eD2Skills eSkill) {
     return FALSE;
 }
 
-// codegen-chosen: a self-clearing wide character, so VC8 clears the name buffer the way the original does
-struct SkillDescWideChar {
-    uint16_t wChar;
-
-    SkillDescWideChar(uint16_t wValue = 0) : wChar(wValue) {}
-};
-
 // Draws skill tooltip info panel with 3 sections: skill name, damage description (via gSkillDamageDescFuncTable dispatch), and attack rating text (via gpSkillDescAttackFuncTable dispatch). Layout positions from int32_t_ARRAY_ARRAY_0072d840. Validates descdam/descatt indices (<144/<72) and checks CanUseSkill result (0/1/6/8) to enable/disable sections.
 // @sourcefile .\UI\SkillDesc.cpp
 // 1.14d mac: 000e6927
@@ -3374,7 +3367,7 @@ void __fastcall DrawSkillInfo(D2UnitStrc * pPlayerUnit, D2SkillStrc * pActiveSki
     }
 
     D2Win::Src::D2WinFont::SetAndReturnLastFont(6);
-    SkillDescWideChar aSkillName[32];
+    UnicodeChar aSkillName[32];
     uint16_t* wszSkillName = &aSkillName[0].wChar;
     D2Lang::Unicode::UNISYS::strcpy(wszSkillName, D2Lang::StrTable::strtable::GetLocaleString(sGetAltSkillDescription(eSkillId)));
     ui::TranslateWideCharacterLookup(wszSkillName);
