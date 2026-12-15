@@ -1942,9 +1942,11 @@ void __stdcall SStrInitialize() {
 // @caveat PPC SStrToInt64 @10048440 is a 36-byte delegation to an MSL routine whereas 1.14d hand-rolls
 // the parse; the implementations diverge even though the contract does not.
 int64_t __stdcall SStrToInt64(char * pStr) {
-    D2_CHECKS_BEGIN;
-    D2_CHECK(pStr);
-    D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
+    int nArgsValid = -1;
+    STORM_CHECK(nArgsValid, pStr);
+    if (!SErr::CheckParameters(nArgsValid)) {
+      return 0;
+    }
     BOOL bNegative = *pStr == '-';
     if (bNegative) {
       pStr++;
