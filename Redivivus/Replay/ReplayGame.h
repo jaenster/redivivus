@@ -98,6 +98,14 @@ private:
 void Flush(::SGAMEDATA * pGame);
 constexpr const char * kCallbackTableKey = "callbacks";
 
+// The frame period SrvProcessAllGames gates on, in milliseconds (Frames_TimeBetweenFrames, 1.14d
+// 0x883d60; 40 at the stock 25 frames a second; Charon's TargetFPS sets it through SetFrameRate):
+// the header key and shared global a recording logs it under, and its value in this process. A
+// replay does not run SrvProcessAllGames, so the value changes no frame; it says how fast the
+// recording ran. A log from before it has neither.
+constexpr const char * kFrameTimeKey = "Frames_TimeBetweenFrames";
+std::string FrameTime();
+
 // Builds the game in pGame (EmptyForRestore'd) from the player's frame zero (Player::Open, before
 // the first NextFrame). pFunctions: the log's function IDs (null: this tree's table).
 RestoreReport RestoreFrameZero(Player & tPlayer, ::SGAMEDATA * pGame, const FunctionTable * pFunctions = nullptr);

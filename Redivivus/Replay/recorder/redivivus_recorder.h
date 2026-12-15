@@ -40,6 +40,11 @@
  * before the tick (their values when the last frame ended) and before each packet (their values
  * then).
  *
+ * The shared globals' names are those of Replay::Game::SharedGlobals (Redivivus/Replay/ReplayGame.h);
+ * a replay sets each by name and leaves those a log lacks as they are. Among them the frame period
+ * "Frames_TimeBetweenFrames" (Game.exe 0x883d60, written by SetFrameRate: TargetFPS), which the
+ * host also passes as a header pair of that name with its value when the log opens.
+ *
  * Everything the walk reads that differs between processes comes from rr_host: the txt tables'
  * rows and the 1.14d address of a function (in Game.exe a code pointer IS that address).
  */

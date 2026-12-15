@@ -59,6 +59,7 @@ uint8_t * HostElementalDamageTypeCallCount();
 namespace D2Game::GAME::Server {
 unsigned short * HostQServerNextToken();
 uint32_t * HostQServerGameTokens(uint32_t * pnCount);
+uint32_t * HostFramesTimeBetweenFrames();
 }  // namespace D2Game::GAME::Server
 namespace D2Game::GAME::Clients {
 D2ClientStrc ** HostClientBucketByName(CRITICAL_SECTION ** ppLock);
@@ -293,7 +294,13 @@ std::vector<SharedGlobal> SharedGlobals() {
         {"gHighResTimerInitTimestamp", &gHighResTimerInitTimestamp, (uint32_t)sizeof(gHighResTimerInitTimestamp)},
         // The /players count (1.14d 0x883d70): single player's client writes it between turns.
         {"PlayerCountOverride", D2Game::PLAYER::Player::HostPlayerCountOverride(), (uint32_t)sizeof(int32_t)},
+        // The frame period (1.14d 0x883d60): Charon's TargetFPS sets it through SetFrameRate.
+        {kFrameTimeKey, D2Game::GAME::Server::HostFramesTimeBetweenFrames(), (uint32_t)sizeof(uint32_t)},
     };
+}
+
+std::string FrameTime() {
+    return std::to_string(*D2Game::GAME::Server::HostFramesTimeBetweenFrames());
 }
 
 std::vector<SharedGlobal> FrameGlobals() {

@@ -293,6 +293,7 @@ std::vector<std::pair<std::string, std::string>> Config() {
         {"players", "1"},
         {"tables", "MPQ txt (engine test server)"},
         {Replay::Game::kCallbackTableKey, Replay::Game::CallbackTableSlots()},
+        {Replay::Game::kFrameTimeKey, Replay::Game::FrameTime()},
     };
 }
 
@@ -2119,4 +2120,64 @@ TEST_CASE_FIXTURE(ReplayIsolation, "replay: a log recorded from the original Gam
     CHECK(bClosed);
     CHECK_MESSAGE(tZero.Green(), "frame zero differs from the recording after the restore");
     CHECK_MESSAGE(nGreen == nFrames, "frames that differ from the recording: " << nFrames - nGreen);
+}
+
+// The frame period (Frames_TimeBetweenFrames, 1.14d 0x883d60) is in the log's header and in frame
+// zero's shared globals, from the tree's recorder and (i686 Windows) from the recorder DLL, at the
+// value SetFrameRate gave it: Charon's TargetFPS 175 is 1000 / 175 = 5 ms.
+TEST_CASE_FIXTURE(ReplayIsolation, "replay: the frame period is logged in the header and with the shared globals") {
+    ENGINE_TEST_REQUIRE_DATA();
+    TreeHostScope tHost;
+    D2Game::GAME::Server::SetFrameRate(175);
+    auto Check = [](const std::string & sPath) {
+        Replay::LogHeader h;
+        std::vector<Replay::LogRecord> a;
+        std::string sError;
+        REQUIRE_MESSAGE(Replay::ReadLog(sPath, &h, &a, &sError), sError);
+        CHECK(h.Get(Replay::Game::kFrameTimeKey) == "5");
+        bool bShared = false;
+        for (const Replay::LogRecord & x : a) {
+            if (x.eTag != Replay::Tag::Shared) {
+                continue;
+            }
+            Replay::Reader rd(x.aPayload);
+            for (uint32_t i = 0, n = rd.U32(); i < n && !rd.Bad(); i++) {
+                const std::string sName = rd.Str();
+                const uint32_t nSize = rd.U32();
+                const uint8_t * p = rd.Raw(nSize);
+                if (sName == Replay::Game::kFrameTimeKey && nSize == 4 && p) {
+                    bShared = p[0] == 5 && !p[1] && !p[2] && !p[3];
+                }
+            }
+            break;  // frame zero's
+        }
+        CHECK(bShared);
+    };
+    auto RecordShort = [](auto & r, const std::string & sPath) {
+        REQUIRE(r.Open(sPath));
+        Session s;
+        REQUIRE(s.Join("replay-fps"));
+        r.FrameZero(s.pGame);
+        uint32_t nFrames = 0;
+        uint64_t nBytes = 0;
+        r.End(&nFrames, &nBytes);
+        CHECK(s.Leave());
+    };
+    const std::string sTree = LogPath("frametime-tree");
+    {
+        TreeRecorder r;
+        RecordShort(r, sTree);
+    }
+    Check(sTree);
+    remove(sTree.c_str());
+#if defined(_WIN32) && defined(__i386__)
+    const std::string sDll = LogPath("frametime-dll");
+    {
+        DllRecorder d;
+        RecordShort(d, sDll);
+    }
+    Check(sDll);
+    remove(sDll.c_str());
+#endif
+    D2Game::GAME::Server::SetFrameRate(25);
 }

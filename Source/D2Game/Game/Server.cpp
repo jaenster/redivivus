@@ -117,6 +117,11 @@ uint32_t * HostQServerGameTokens(uint32_t * pnCount) {
     *pnCount = (uint32_t)(sizeof(gaQServerGameTokens) / sizeof(gaQServerGameTokens[0]));
     return gaQServerGameTokens;
 }
+// The frame period SrvProcessAllGames gates on (1.14d 0x883d60, SetFrameRate): a recording logs it
+// with the shared globals (single player's TargetFPS speed-up writes it).
+uint32_t * HostFramesTimeBetweenFrames() {
+    return &Frames_TimeBetweenFrames;
+}
 #endif
 
 void * __fastcall QServerGetTaskQueuePointer(uint8_t * pObject) {
