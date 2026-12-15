@@ -5522,9 +5522,9 @@ static void __stdcall SerializeComplexItem(D2UnitStrc * pItemUnit, D2BitBufferSt
     ITEMS_WriteBitsInline(pBitBuffer, Units::GetAnimMode(pItemUnit), 3);
     if (Units::GetAnimMode(pItemUnit) != Ground && Units::GetAnimMode(pItemUnit) != Dropped) {
       ITEMS_WriteBitsInline(pBitBuffer, GetBodyLocation(pItemUnit), 4);
-      // min(max(x, 0), 15) with the first of its four reads expanded and the others called.
-      ITEMS_WriteBitsInline(pBitBuffer, (((uint32_t)Units::GetXPosFromDynamicPathUnit(pItemUnit) > 0u ? (uint32_t)Units::GetXPosFromDynamicPathUnit(pItemUnit) : 0u) < 15u) ? ((uint32_t)Units::GetXPosFromDynamicPathUnit(pItemUnit) > 0u ? (uint32_t)Units::GetXPosFromDynamicPathUnit(pItemUnit) : 0u) : 15u, 4);
-      ITEMS_WriteBitsInline(pBitBuffer, (((uint32_t)Units::GetYPosFromDynamicPathUnit(pItemUnit) > 0u ? (uint32_t)Units::GetYPosFromDynamicPathUnit(pItemUnit) : 0u) < 15u) ? ((uint32_t)Units::GetYPosFromDynamicPathUnit(pItemUnit) > 0u ? (uint32_t)Units::GetYPosFromDynamicPathUnit(pItemUnit) : 0u) : 15u, 4);
+      // The min/max macros keep the original four reads per axis. VC8 inlines the first.
+      ITEMS_WriteBitsInline(pBitBuffer, min(max((uint32_t)Units::GetXPosFromDynamicPathUnit(pItemUnit), 0u), 15u), 4);
+      ITEMS_WriteBitsInline(pBitBuffer, min(max((uint32_t)Units::GetYPosFromDynamicPathUnit(pItemUnit), 0u), 15u), 4);
       ITEMS_WriteBitsInline(pBitBuffer, (char)(ITEMS_GetInvPageInline(pItemUnit) + 1), 3);
     } else {
       ITEMS_WriteBitsInline(pBitBuffer, Units::GetXPosFromDynamicPathUnit(pItemUnit), 16);
