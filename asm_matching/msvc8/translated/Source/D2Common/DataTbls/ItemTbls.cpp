@@ -57,7 +57,6 @@ static D2ItemRatioTxt * pTxtItemRatio = 0; D2_STATIC_GUARD(pTxtItemRatio, "pTxtI
 static D2QualityItemsTableStrc nTxtQualityItemsSize = {0}; D2_STATIC_GUARD(nTxtQualityItemsSize, "nTxtQualityItemsSize");
 static D2LowQualityItemsTableStrc nTxtLowQualityItemsSize = {0}; D2_STATIC_GUARD(nTxtLowQualityItemsSize, "nTxtLowQualityItemsSize");
 static D2BooksTableStrc gsBooksTable = {0}; D2_STATIC_GUARD(gsBooksTable, "gsBooksTable");
-static D2BooksTableStrc pTxtBooks = {0}; D2_STATIC_GUARD(pTxtBooks, "pTxtBooks");
 
 namespace D2Common { namespace DATATBLS { namespace ItemTbls {
 
@@ -1194,7 +1193,7 @@ D2GemsTxt * __stdcall GemsGetLine(int32_t nIndex) {
     return nullptr;
 }
 
-// Defines the binary field schema for books.txt (name/KEY_WORD, scrollspellcode/RAW4, bookspellcode/RAW4, pSpell/INT, scrollskill/NAME_INT, bookskill/NAME_INT, spellicon/CHAR, basecost/INT, costpercharge/INT) and calls CompileTxt to parse it into pTxtBooks. In: pMemory pool.
+// Compile the book and scroll records into gsBooksTable.
 // 1.14d mac: 00143a8b
 void __fastcall AllocTxtBooks(D2PoolManagerStrc * pMemory) {
     D2BinFieldInputStrc books[10] = {

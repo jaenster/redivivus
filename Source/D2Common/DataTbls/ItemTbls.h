@@ -281,7 +281,7 @@ void __stdcall UnloadQualityItemsTxt();
 void __fastcall AllocTxtGems(struct D2PoolManagerStrc * pMemory);
 void __stdcall UnloadGemsTxt();
 void * __stdcall GetGemDataTables();
-// Defines the binary field schema for books.txt (name/KEY_WORD, scrollspellcode/RAW4, bookspellcode/RAW4, pSpell/INT, scrollskill/NAME_INT, bookskill/NAME_INT, spellicon/CHAR, basecost/INT, costpercharge/INT) and calls CompileTxt to parse it into pTxtBooks. In: pMemory pool.
+// Compile the book and scroll records into gsBooksTable.
 void __fastcall AllocTxtBooks(struct D2PoolManagerStrc * pMemory);
 void __stdcall UnloadBooksTxt();
 void __fastcall AllocTxtLowqualityitems(struct D2PoolManagerStrc * pMemory);
