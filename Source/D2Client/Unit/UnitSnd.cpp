@@ -24,8 +24,6 @@
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Headers/D2UnitAccess.h"
 
-#define DEFAULT_SECURITY_COOKIE 0xBB40E64E
-
 
 static int gaUnitSoundTable[28] = {
     0x0,
@@ -2713,8 +2711,6 @@ uint32_t __fastcall GetSkillStartSound(D2UnitStrc * pUnit, uint32_t nAnimMode) {
 // Maps a unit's animation/event flag word to a pair of sound ids. Resolves the unit's sound type; for monsters that are critters, returns no sound. The low nibble (nAnimFlags & 0xf) selects a base sound id into *pnSoundIdOut (0 if none); the high nibble (&0xf0) selects a secondary/param sound into *pnParam, with several cases branching on whether a base sound exists and whether the unit is a player/monster (gated by bExcludePlayerMonster). Both outputs default to 0. Halts via ErrorManager if pUnit is null.
 // 1.14d mac: 00128a00
 void __fastcall ResolveSoundFromFlags(D2UnitStrc * pUnit, uint32_t nAnimFlags, int32_t bExcludePlayerMonster, int * pnSoundIdOut, int * pnSecondarySoundIdOut) {
-    DWORD nMonStatsId;
-    BOOL bIsCritter;
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb82);
       exit(-1);
@@ -2724,9 +2720,8 @@ void __fastcall ResolveSoundFromFlags(D2UnitStrc * pUnit, uint32_t nAnimFlags, i
     *pnSoundIdOut = 0;
     *pnSecondarySoundIdOut = 0;
     if (eUnitType == UNIT_MONSTER) {
-      nMonStatsId = sGetSndUnitClassId(pUnit);
-      bIsCritter = D2Common::DATATBLS::MonsterTbls::MonStatsMonStats2GetFlagsByBitOffset(nMonStatsId, TXTMonStats2Field0x04DWORD_ns::critter);
-      if (bIsCritter) {
+      const DWORD nMonStatsId = sGetSndUnitClassId(pUnit);
+      if (D2Common::DATATBLS::MonsterTbls::MonStatsMonStats2GetFlagsByBitOffset(nMonStatsId, TXTMonStats2Field0x04DWORD_ns::critter)) {
         return;
       }
     }
