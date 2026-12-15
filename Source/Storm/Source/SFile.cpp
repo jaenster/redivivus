@@ -19,6 +19,7 @@
 #include "Source/D2Headers/D2MinMax.h"
 #include "Source/Storm/Source/SFile.data.h"
 #include "Source/Storm/Source/SList.inline.h"
+#include "Source/Storm/ParameterChecks.h"
 
 static_assert(sizeof(void*) != 4 || sizeof(D2StormCryptApiStrc) == 0x24, "SMemAlloc(sizeof(D2StormCryptApiStrc)): the 32-bit layout must be the 0x24 bytes 1.14d allocates");
 static_assert(sizeof(void*) != 4 || sizeof(D2MPQFileStrc) == 0x158, "SMemAlloc(sizeof(D2MPQFileStrc)): the 32-bit layout must be the 0x158 bytes 1.14d allocates");
@@ -950,12 +951,13 @@ uint32_t __stdcall SFileCalcFileCrc(LPCSTR szFileName) {
     uint32_t nChunkSize;
     DWORD nBytesRead;
     LPCSTR szFileNameLocal = szFileName;
-    D2_CHECKS_BEGIN;
-    D2_CHECK(szFileName);
+    int nArgsValid = -1;
+    STORM_CHECK(nArgsValid, szFileName);
     D2_CHECKS_ASSUME_(szFileName);
-    D2_CHECK(*szFileName != '\0');
-    D2_CHECKS_ASSUME_(*szFileName != '\0');
-    D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
+    STORM_CHECK(nArgsValid, *szFileName != '\0');
+    if (!SErr::CheckParameters(nArgsValid)) {
+      return 0;
+    }
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gSFileCritSect);
     HANDLE hFileResult = CreateFileA(szFileNameLocal, 0x80000000, 1, (LPSECURITY_ATTRIBUTES)0x0, 3, 0x8000000, (HANDLE)0x0);
     if (hFileResult == (HANDLE)-1) {
