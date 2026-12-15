@@ -1647,20 +1647,12 @@ static BOOL __stdcall DamageShouldSkipHitRecovery(D2UnitStrc * pUnit, D2DamageSt
     int32_t nKbDivisor;
     switch (nHitClass) {
       case 2:
-        nKbDivisor = 8;
-        break;
       case 6:
-        nKbDivisor = 8;
-        break;
       case 10:
-        nKbDivisor = 8;
-        break;
       case 11:
         nKbDivisor = 8;
         break;
       case 4:
-        nKbDivisor = 0x20;
-        break;
       case 8:
         nKbDivisor = 0x20;
         break;
@@ -1668,14 +1660,10 @@ static BOOL __stdcall DamageShouldSkipHitRecovery(D2UnitStrc * pUnit, D2DamageSt
         nKbDivisor = 0x40;
         break;
       case 1:
-        nKbDivisor = 0x10;
-        break;
       case 3:
         nKbDivisor = 0x10;
         break;
       case 7:
-        nKbDivisor = 0x10;
-        break;
       case 9:
         nKbDivisor = 0x10;
         break;
