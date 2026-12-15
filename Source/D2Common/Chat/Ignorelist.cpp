@@ -180,7 +180,7 @@ template void TSExplicitList<StringEntryNode, -572662307>::Destructor();
 template TSExplicitList<::MappingEntryNode, -572662307>* TSExplicitList<MappingEntryNode, -572662307>::Constructor();
 
 // 1.14d mac: 00199f2a TSHashTable<MappingEntryNode, HASHKEY_STRI>::InternalClear
-template<> __attribute__((noinline)) inline void TSHashTable<MappingEntryNode, HASHKEY_STRI>::InternalClear(int32_t bUnlinkOnly) {
+template<> void TSHashTable<MappingEntryNode, HASHKEY_STRI>::InternalClear(int32_t bUnlinkOnly) {
     this->nFullnessIndicator = 0;
     this->tFullList.UnlinkAll();
     for (uint32_t i = 0; i < this->tSlotListArray.m_count; i++) {
