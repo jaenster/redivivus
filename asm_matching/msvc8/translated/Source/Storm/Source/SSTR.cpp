@@ -2005,9 +2005,11 @@ void __stdcall EnsureInitialized() {
 // (923 tvect + 13 data) and the build carries 1999 traceback names. An earlier note here cited a
 // "337-name TVector export table" and 1228 names; both were wrong.
 double __stdcall SStrToDouble(char * pStr) {
-    D2_CHECKS_BEGIN;
-    D2_CHECK(pStr);
-    D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0.0);
+    int nArgsValid = -1;
+    STORM_CHECK(nArgsValid, pStr);
+    if (!SErr::CheckParameters(nArgsValid)) {
+      return 0.0;
+    }
     if (!gbSStrConversionTablesInitialized) {
       SStrInitialize();
     }
