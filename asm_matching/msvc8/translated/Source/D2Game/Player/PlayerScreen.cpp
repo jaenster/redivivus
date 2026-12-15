@@ -45,8 +45,6 @@ void __fastcall SendPlayerEvent(D2ClientStrc * pThis, int, uint32_t pUnitGid, ui
     sEventPacket.nArgTypes = nEventCode;
     switch (nEventCode) {
       case 1:
-        sEventPacket.nColor = '\x04';
-        break;
       case 2:
         sEventPacket.nColor = '\x04';
         break;
@@ -57,23 +55,15 @@ void __fastcall SendPlayerEvent(D2ClientStrc * pThis, int, uint32_t pUnitGid, ui
         sEventPacket.nColor = '\0';
         break;
       case 5:
+      case 7:
+      case 8:
         sEventPacket.nColor = '\x02';
         break;
       case 6:
         sEventPacket.nColor = '\t';
         break;
-      case 7:
-        sEventPacket.nColor = '\x02';
-        break;
-      case 8:
-        sEventPacket.nColor = '\x02';
-        break;
       case 9:
-        sEventPacket.nColor = '\t';
-        break;
       case 10:
-        sEventPacket.nColor = '\t';
-        break;
       case 11:
         sEventPacket.nColor = '\t';
         break;
