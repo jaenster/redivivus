@@ -28,6 +28,19 @@
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
 
+namespace D2Game::Seed {
+
+int32_t __fastcall RollRangeInclusive(D2SeedStrc * pSeed, int32_t nMinValue, int32_t nMaxValue) {
+    if (nMinValue >= nMaxValue) {
+      return nMinValue;
+    }
+
+    uint32_t nRandResult = D2Common::Seed::RandomRandomNumberSelector(pSeed, nMaxValue - nMinValue + 1);
+    return nRandResult + nMinValue;
+}
+
+} // namespace D2Game::Seed
+
 namespace D2Game::Monster::Create {
 
 int32_t __fastcall MonStatsGetBaseIdNoChecks(int32_t nMonsterId) {
