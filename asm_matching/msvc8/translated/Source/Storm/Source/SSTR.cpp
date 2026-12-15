@@ -1671,9 +1671,11 @@ uint32_t __stdcall SStrHash(char * pszText, uint8_t bCaseSensitive, uint32_t nSe
     0xe4444563
 }; D2_STATIC_GUARD(gnHashLowTable, "Storm::Source::SSTR::SStrHash::gnHashLowTable");
 
-    D2_CHECKS_BEGIN;
-    D2_CHECK(pszText);
-    D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
+    int nArgsValid = -1;
+    STORM_CHECK(nArgsValid, pszText);
+    if (!SErr::CheckParameters(nArgsValid)) {
+      return 0;
+    }
     if (!nSeed) {
       nSeed = 0x7fed7fed;
     }
