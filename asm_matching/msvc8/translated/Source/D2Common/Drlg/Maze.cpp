@@ -167,12 +167,12 @@ static inline BOOL IsPresetUnsetInline(D2RoomExStrc * pRoomEx) {
     return ~(pRoomEx->pRoomExData.pRoomExDataPreset->nFlags >> 1) & 1;
 }
 
-// Directly sets a room's preset ID and variant in pRoomExData. Writes nPresetId and nVariant (stack arg) to the room data, and sets or clears the 'has preset' flag based on bHasPreset (stack arg). Returns the room pointer. No callers found (dead code).
-static D2_INLINE D2RoomExStrc * __stdcall sSetRoomPresetDirect(D2RoomExStrc * pRoomEx, int nPresetId, int32_t nVariant, int32_t bHasPreset) {
+// Set the room preset and variant. A nonzero last argument clears the preset flag.
+static D2_INLINE D2RoomExStrc * __stdcall sSetRoomPresetDirect(D2RoomExStrc * pRoomEx, int nPresetId, int32_t nVariant, int32_t bClearPreset) {
     D2DrlgPresetRoomStrc* pPresetRoom = pRoomEx->pRoomExData.pRoomExDataPreset;
     pPresetRoom->nLevelPrest = nPresetId;
     pPresetRoom->nPickedFile = nVariant;
-    if (bHasPreset) {
+    if (bClearPreset) {
       pPresetRoom->nFlags &= -3;
       return pRoomEx;
     }
@@ -341,12 +341,12 @@ static D2RoomExStrc * __stdcall sPickRoomPreset(D2RoomExStrc * pRoomEx, int dwPa
     return pRoomEx;
 }
 
-// Searches the room's preset list for a matching preset ID, then replaces it with the new values from the stack args. Returns the matching node or 0.
+// Find the first room with a matching preset ID and no preset flag set.
 // 1.14d mac: 001532ed
-static D2_INLINE D2RoomExStrc * __stdcall sFindAndReplacePreset(D2DrlgLevelStrc * pCtx, int nPresetId, int nNewPresetId, int nNewArg1, int nEnableFlag) {
+static D2_INLINE D2RoomExStrc * __stdcall sFindAndReplacePreset(D2DrlgLevelStrc * pCtx, int nPresetId, int nNewPresetId, int nNewArg1, int bClearPreset) {
     for (D2RoomExStrc* pRoomEx = pCtx->pRoomExFirst; pRoomEx; pRoomEx = pRoomEx->pRoomExNext) {
       if (IsPresetUnsetInline(pRoomEx) && pRoomEx->pRoomExData.pRoomExDataPreset->nLevelPrest == nPresetId) {
-        return sSetRoomPresetDirect(pRoomEx, nNewPresetId, nNewArg1, nEnableFlag);
+        return sSetRoomPresetDirect(pRoomEx, nNewPresetId, nNewArg1, bClearPreset);
       }
     }
 
@@ -418,20 +418,16 @@ static D2_INLINE D2RoomExStrc * __stdcall sAllocRoomEx(D2RoomExStrc * pSourceRoo
 }
 
 // 1.14d mac: 0015337a
-static D2RoomExStrc * __stdcall sAllocRoomExAndPickPreset(D2RoomExStrc * pSourceRoom, eDrlgDirection eDir, uint32_t argPresetIndex, uint32_t argVariant, int32_t argPickSource) {
+static D2_INLINE D2RoomExStrc * __stdcall sAllocRoomExAndPickPreset(D2RoomExStrc * pSourceRoom, eDrlgDirection eDir, uint32_t argPresetIndex, uint32_t argVariant, int32_t argPickSource) {
     D2RoomExStrc* pNewRoom = sAllocRoomEx(pSourceRoom, eDir, FALSE);
-    if (!pNewRoom) {
-      return nullptr;
+    if (pNewRoom) {
+      if (argPickSource) {
+        sPickRoomPreset(pSourceRoom, 1);
+      }
+
+      sSetRoomPresetDirect(pNewRoom, argPresetIndex, argVariant, FALSE);
     }
 
-    if (argPickSource) {
-      sPickRoomPreset(pSourceRoom, 1);
-    }
-
-    D2DrlgPresetRoomStrc* pPreset = pNewRoom->pRoomExData.pRoomExDataPreset;
-    pPreset->nFlags |= 2;
-    pPreset->nLevelPrest = argPresetIndex;
-    pPreset->nPickedFile = argVariant;
     return pNewRoom;
 }
 
@@ -459,35 +455,13 @@ static D2_INLINE D2RoomExStrc * __stdcall sAllocRoomAndPickPreset(D2RoomExStrc *
     return pNewRoom;
 }
 
-// Scans the level's room list for the first non-preset room, allocates a new RoomEx at the maze tile size, attempts to place it adjacent in nDirection via ReplaceRoomWithNewRoom, and on success links both rooms, adds the new room to the level, assigns nPresetIndex/nVariant, and marks it as having a preset DS1. Returns the new room pointer or NULL on failure.
-// codegen-chosen: the room setup as an expanded helper, so the search loop leaves by break
-static D2_FORCEINLINE D2RoomExStrc * DRLGMAZE_AllocSpecialPresetRoom(D2RoomExStrc * pRoomEx, int32_t nDirection, int32_t nPresetIndex, int32_t nVariant) {
-    D2RoomExStrc* pNewRoom = DrlgRoom::AllocRoomEx(pRoomEx->pLevel, 2);
-    D2LvlMazeTxt* pMazeTxt = pNewRoom->pLevel->pDrlgLevelData.pTxtLvlMaze;
-    pNewRoom->sCoords.WorldSize.x = pMazeTxt->SizeX;
-    pNewRoom->sCoords.WorldSize.y = pMazeTxt->SizeY;
-    if (!PlaceRoomAdjacent(pRoomEx, nDirection, pNewRoom)) {
-      DrlgRoom::FreeDrlgRoomEx2(pNewRoom);
-      pNewRoom = 0;
-    } else {
-      DrlgRoom::AllocNodesForBothRoomEx(pRoomEx, pNewRoom, nDirection);
-      DrlgRoom::AddRoomExToLevel(pRoomEx->pLevel, pNewRoom);
-      sPickRoomPreset(pRoomEx, 1);
-      D2DrlgPresetRoomStrc* pPreset = pNewRoom->pRoomExData.pRoomExDataPreset;
-      pPreset->nLevelPrest = nPresetIndex;
-      pPreset->nPickedFile = nVariant;
-      pPreset->nFlags |= 2;
-    }
-
-    return pNewRoom;
-}
-
+// Try each unassigned room until an adjacent room can take the special preset.
 static D2RoomExStrc * __stdcall sAddSpecialPreset(int32_t nDirection, int32_t nPresetIndex, int32_t nVariant, D2DrlgLevelStrc * pLevel) {
     D2RoomExStrc* pRoomEx = pLevel->pRoomExFirst;
     D2RoomExStrc* pNewRoom = 0;
     while (pRoomEx) {
       if (IsPresetUnsetInline(pRoomEx)) {
-        pNewRoom = DRLGMAZE_AllocSpecialPresetRoom(pRoomEx, nDirection, nPresetIndex, nVariant);
+        pNewRoom = sAllocRoomExAndPickPreset(pRoomEx, (eDrlgDirection)nDirection, nPresetIndex, nVariant, TRUE);
         if (pNewRoom) {
           break;
         }
