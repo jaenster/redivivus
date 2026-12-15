@@ -1151,10 +1151,12 @@ int32_t __stdcall SStrCmp(char * str_1, char * str_2, uint32_t nMaxCount) {
 // @sourcefile-storm .\SOURCE\SSTR.CPP  (first-party: SStrDup's own SMemAlloc call site names it)
 // @wasnamed STRING_CompareTwoStringNoCaseSensitive
 int32_t __stdcall SStrCmpI(char * str_1, char * str_2, uint32_t nMaxCount) {
-    D2_CHECKS_BEGIN;
-    D2_CHECK(str_1);
-    D2_CHECK(str_2);
-    D2_CHECKS_END(SErr::SErrSetLastError(0x57), (int32_t)(str_1 - str_2));
+    int nArgsValid = -1;
+    STORM_CHECK(nArgsValid, str_1);
+    STORM_CHECK(nArgsValid, str_2);
+    if (!SErr::CheckParameters(nArgsValid)) {
+      return (int32_t)(str_1 - str_2);
+    }
     int nResult = _strnicmp(str_1, str_2, nMaxCount);
     return nResult;
 }
