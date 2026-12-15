@@ -2506,19 +2506,26 @@ static inline uint32_t SBigUiChunkSizeInline(BigBuffer * pBig, uint32_t nCount) 
     return 0x40;
 }
 
-// BigBuffer::operator[] for writing, growing and zero-filling up to the digit, CalcChunkSize expanded.
-// codegen-chosen: forced inline with the chunk size expanded
-static D2_FORCEINLINE uint32_t & SBigAtExpanded(BigBuffer * pBig, uint32_t nIndex) {
-    const uint32_t nPosition = pBig->nStartWord + nIndex;
+// Reserve space for nCount more digits without changing the length.
+static inline void SBigReserveDigits(BigBuffer * pBig, uint32_t nCount) {
+    nCount += pBig->nCount;
+    if (nCount > pBig->nCapacity) {
+      const uint32_t nChunk = pBig->nGrowStep ? pBig->nGrowStep : SBigUiChunkSizeInline(pBig, nCount);
+      vc8_thiscall(TSFixedArrayUiReallocData)(pBig, D2_RoundUp(nCount, nChunk));
+    }
+}
+
+static inline void SBigGrowToFit(BigBuffer * pBig, uint32_t nPosition) {
     if (nPosition >= pBig->nCount) {
-      const uint32_t nNewCount = nPosition + 1;
-      if (nNewCount > pBig->nCapacity) {
-        const uint32_t nChunk = pBig->nGrowStep ? pBig->nGrowStep : SBigUiChunkSizeInline(pBig, nNewCount);
-        vc8_thiscall(TSFixedArrayUiReallocData)(pBig, D2_RoundUp(nNewCount, nChunk));
-      }
+      SBigReserveDigits(pBig, nPosition - pBig->nCount + 1);
       SMem::SMemZero(&pBig->pData[pBig->nCount], (nPosition - pBig->nCount + 1) * sizeof(uint32_t));
       pBig->nCount = nPosition + 1;
     }
+}
+
+// A writable digit relative to the start word. Growth uses an absolute array index.
+static inline uint32_t & SBigAtExpanded(BigBuffer * pBig, uint32_t nIndex) {
+    SBigGrowToFit(pBig, pBig->nStartWord + nIndex);
     return pBig->pData[pBig->nStartWord + nIndex];
 }
 
@@ -2660,17 +2667,10 @@ static void __stdcall BigBufferPow(BigBuffer * pnResult, BigBuffer * pnBase, uin
     }
 }
 
-// BigBuffer::SetCount with the reserve and its chunk size expanded in place.
-// codegen-chosen: the reserve written as the count added to the shortfall
 static inline void SBigSetCountExpanded(BigBuffer * pBig, uint32_t nCount) {
     const uint32_t nLength = pBig->nStartWord + nCount;
     if (nLength > pBig->nCount) {
-      uint32_t nNeeded = nLength - pBig->nCount;
-      nNeeded += pBig->nCount;
-      if (nNeeded > pBig->nCapacity) {
-        const uint32_t nChunk = pBig->nGrowStep ? pBig->nGrowStep : SBigUiChunkSizeInline(pBig, nNeeded);
-        vc8_thiscall(TSFixedArrayUiReallocData)(pBig, D2_RoundUp(nNeeded, nChunk));
-      }
+      SBigReserveDigits(pBig, nLength - pBig->nCount);
     }
     pBig->nCount = nLength;
 }
