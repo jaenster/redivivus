@@ -8,6 +8,7 @@
 
 #include <algorithm>
 #include <map>
+#include <unordered_map>
 
 #include "Redivivus/Replay/ReplayHost.h"
 
@@ -250,13 +251,17 @@ public:
             }
         }
         m_tSnap.aBlobs.resize(m_tSnap.aObjects.size());
+        // Every object is written into one buffer that keeps its capacity, then copied out at its
+        // exact size: growing each object's vector field by field cost most of a walk.
+        std::vector<uint8_t> a;
+        a.reserve(1u << 20);
         for (size_t i = 0; i < m_tSnap.aObjects.size(); i++) {
             const Object & o = m_tSnap.aObjects[i];
-            std::vector<uint8_t> & a = m_tSnap.aBlobs[i];
             if (o.nRecord == kBytesRecord) {
-                ReadElements(o, &a);
+                ReadElements(o, &m_tSnap.aBlobs[i]);
                 continue;
             }
+            a.clear();
             for (uint32_t e = 0; e < o.nCount; e++) {
                 if (e >= o.nUsed) {
                     EncodeNull(o.nRecord, a);
@@ -264,35 +269,85 @@ public:
                 }
                 EncodeRecord(o.nRecord, o.nAddr + (uintptr_t)e * o.nElemSize, a);
             }
+            m_tSnap.aBlobs[i].assign(a.begin(), a.end());
         }
     }
 
     // The object holding address p, or -1: the one starting last at or before p that covers it
     // (objects nest: a timer in its pool, a grid's cells in its block).
+    // Objects are found through the pages they span, the few that span very many on their own: a
+    // search back through every object that starts within the largest object's size of p cost
+    // most of a walk.
     int Find(uintptr_t p) const {
-        auto it = m_tByAddr.upper_bound(p);
-        while (it != m_tByAddr.begin()) {
-            --it;
-            if (it->first + m_nMaxBytes < p) {
-                break;
+        int nFound = -1;
+        auto Consider = [&](uint32_t i) {
+            const Object & o = m_tSnap.aObjects[i];
+            if (o.nAddr > p || !m_aCurrent[i] || !Covers(o, p)) {
+                return;
             }
-            const Object & o = m_tSnap.aObjects[it->second];
-            if (o.nRowLen) {
-                // A window: its span holds other rooms' cells between its rows.
-                if (p == o.nAddr) {
-                    return (int)it->second;
-                }
-                continue;
+            if (nFound < 0 || o.nAddr > m_tSnap.aObjects[nFound].nAddr) {
+                nFound = (int)i;
             }
-            const uintptr_t nEnd = o.nAddr + (uintptr_t)o.nCapacity * o.nElemSize;
-            if (p < nEnd || p == o.nAddr) {
-                return (int)it->second;
+        };
+        auto it = m_tPages.find(p >> kPageBits);
+        if (it != m_tPages.end()) {
+            for (const uint32_t i : it->second) {
+                Consider(i);
             }
         }
-        return -1;
+        for (const uint32_t i : m_aHuge) {
+            Consider(i);
+        }
+        return nFound;
     }
 
 private:
+    static constexpr uint32_t kPageBits = 12;
+    static constexpr uintptr_t kHugePages = 64;   // objects spanning more are searched one by one
+
+    static uintptr_t Bytes(const Object & o) { return (uintptr_t)o.nCapacity * o.nElemSize; }
+
+    // Whether o holds p: a window only at its start (its span holds other rooms' cells between its
+    // rows), any other object anywhere in its allocation.
+    static bool Covers(const Object & o, uintptr_t p) {
+        if (o.nRowLen) {
+            return p == o.nAddr;
+        }
+        return p < o.nAddr + Bytes(o) || p == o.nAddr;
+    }
+
+    // Object i becomes the one found at its start, in place of the one there before.
+    void Place(uint32_t i) {
+        const Object & o = m_tSnap.aObjects[i];
+        if (m_aCurrent.size() <= i) {
+            m_aCurrent.resize(i + 1, false);
+        }
+        auto it = m_tByAddr.find(o.nAddr);
+        if (it != m_tByAddr.end()) {
+            m_aCurrent[it->second] = false;
+            it->second = i;
+        } else {
+            m_tByAddr.emplace(o.nAddr, i);
+        }
+        m_aCurrent[i] = true;
+        const uintptr_t nFirst = o.nAddr >> kPageBits;
+        const uintptr_t nLast = o.nRowLen || !Bytes(o) ? nFirst : (o.nAddr + Bytes(o) - 1) >> kPageBits;
+        if (nLast - nFirst >= kHugePages) {
+            m_aHuge.push_back(i);
+            return;
+        }
+        for (uintptr_t n = nFirst; n <= nLast; n++) {
+            m_tPages[n].push_back(i);
+        }
+    }
+
+    void Unindex() {
+        m_tByAddr.clear();
+        m_tPages.clear();
+        m_aHuge.clear();
+        m_aCurrent.clear();
+    }
+
     // bRunsPast: add it even when it starts inside a known object, if it runs past that object's
     // end (an array in the tail of the block its record starts). An array is added with no
     // elements too: the game allocates arrays of a count that can be 0 (an NPC's empty trade
@@ -333,9 +388,8 @@ private:
         o.nRowLen = nRowLen;
         o.nRowStarts = nRowStarts;
         o.sPath = std::move(sPath);
-        m_nMaxBytes = std::max<uintptr_t>(m_nMaxBytes, (uintptr_t)o.nCapacity * o.nElemSize);
-        m_tByAddr[p] = (uint32_t)m_tSnap.aObjects.size();
         m_tSnap.aObjects.push_back(std::move(o));
+        Place((uint32_t)m_tSnap.aObjects.size() - 1);
         return true;
     }
 
@@ -406,11 +460,11 @@ private:
             }
         }
         a = std::move(aKept);
-        m_tByAddr.clear();
+        Unindex();
         for (size_t i = 0; i < a.size(); i++) {
             auto it = m_tByAddr.find(a[i].nAddr);
             if (it == m_tByAddr.end() || (uint64_t)a[it->second].nCapacity * a[it->second].nElemSize < (uint64_t)a[i].nCapacity * a[i].nElemSize) {
-                m_tByAddr[a[i].nAddr] = (uint32_t)i;
+                Place((uint32_t)i);
             }
         }
         m_tSnap.tStats.nInside = 0;
@@ -602,7 +656,7 @@ private:
         case FieldKind::Func:
             for (uint32_t i = 0; i < f.nCount; i++) {
                 const uintptr_t q = ReadPtr(p + (uintptr_t)i * f.nElemSize);
-                const uint32_t nId = q ? FunctionId((const void *)q) : 0;
+                const uint32_t nId = q ? Function(q) : 0;
                 if (!q) {
                     Put8(a, 0);
                 } else if (!nId) {
@@ -639,15 +693,14 @@ private:
             return;
         }
         if (f.eLabel == Label::Asset) {
-            std::string sName;
-            uint32_t nIndex = 0, nOffset = 0;
-            if (f.nTxt >= 0 && (uint32_t)f.nTxt < S.nAssetKinds && HostAssetKey(S.pAssetKinds[f.nTxt], (const void *)q, &sName, &nIndex, &nOffset)) {
+            const AssetHit * h = f.nTxt >= 0 && (uint32_t)f.nTxt < S.nAssetKinds ? Asset((uint32_t)f.nTxt, q) : nullptr;
+            if (h) {
                 Put8(a, 6);
                 Put16(a, (uint16_t)f.nTxt);
-                Put16(a, (uint16_t)sName.size());
-                a.insert(a.end(), sName.begin(), sName.end());
-                Put32(a, nIndex);
-                Put32(a, nOffset);
+                Put16(a, (uint16_t)h->sName.size());
+                a.insert(a.end(), h->sName.begin(), h->sName.end());
+                Put32(a, h->nIndex);
+                Put32(a, h->nOffset);
                 return;
             }
             Put8(a, 5);
@@ -676,12 +729,11 @@ private:
                 if (strcmp(S.pTxt[t].szRecord, szRecord) != 0) {
                     continue;
                 }
-                const void * pBase = nullptr;
+                uintptr_t b = 0;
                 uint32_t nCount = 0;
-                if (!S.pfnTxtRange(t, &pBase, &nCount)) {
+                if (!TxtRange(t, &b, &nCount)) {
                     continue;
                 }
-                const uintptr_t b = (uintptr_t)pBase;
                 const uint32_t nRow = S.pTxt[t].nRowSize;
                 if (q >= b && q < b + (uintptr_t)nCount * nRow) {
                     Put8(a, 3);
@@ -706,11 +758,77 @@ private:
         m_tSnap.tStats.nUnresolved++;
     }
 
+    // What the host says is asked once a walk: a txt table's rows, a function's ID, an asset's key
+    // (the host's lookups are the host's code, unoptimised in Charon, and a walk asks the same
+    // things thousands of times; within one walk the answers cannot change).
+    struct AssetHit {
+        std::string sName;
+        uint32_t nIndex = 0;
+        uint32_t nOffset = 0;
+    };
+
+    // A table's rows, false when the host has none.
+    bool TxtRange(uint32_t t, uintptr_t * pnBase, uint32_t * pnCount) {
+        if (m_aTxt.empty()) {
+            m_aTxt.assign(S.nTxt, TxtRows{});
+        }
+        TxtRows & r = m_aTxt[t];
+        if (!r.bAsked) {
+            r.bAsked = true;
+            const void * pBase = nullptr;
+            uint32_t nCount = 0;
+            if (S.pfnTxtRange(t, &pBase, &nCount)) {
+                r.nBase = (uintptr_t)pBase;
+                r.nCount = nCount;
+                r.bHas = true;
+            }
+        }
+        *pnBase = r.nBase;
+        *pnCount = r.nCount;
+        return r.bHas;
+    }
+
+    uint32_t Function(uintptr_t q) {
+        auto it = m_tFunctions.find(q);
+        if (it != m_tFunctions.end()) {
+            return it->second;
+        }
+        const uint32_t nId = FunctionId((const void *)q);
+        m_tFunctions.emplace(q, nId);
+        return nId;
+    }
+
+    // Null when the host has no key for it.
+    const AssetHit * Asset(uint32_t nKind, uintptr_t q) {
+        if (m_aAssets.size() <= nKind) {
+            m_aAssets.resize(nKind + 1);
+        }
+        auto it = m_aAssets[nKind].find(q);
+        if (it == m_aAssets[nKind].end()) {
+            AssetHit h;
+            const bool bHit = HostAssetKey(S.pAssetKinds[nKind], (const void *)q, &h.sName, &h.nIndex, &h.nOffset);
+            it = m_aAssets[nKind].emplace(q, std::make_pair(bHit, std::move(h))).first;
+        }
+        return it->second.first ? &it->second.second : nullptr;
+    }
+
+    struct TxtRows {
+        bool bAsked = false;
+        bool bHas = false;
+        uintptr_t nBase = 0;
+        uint32_t nCount = 0;
+    };
+
     const Schema & S;
     const WalkOptions & O;
     Snapshot & m_tSnap;
-    std::map<uintptr_t, uint32_t> m_tByAddr;
-    uintptr_t m_nMaxBytes = 0;   // the largest object, which bounds the search for a container
+    std::vector<TxtRows> m_aTxt;
+    std::unordered_map<uintptr_t, uint32_t> m_tFunctions;
+    std::vector<std::unordered_map<uintptr_t, std::pair<bool, AssetHit>>> m_aAssets;
+    std::unordered_map<uintptr_t, uint32_t> m_tByAddr;   // the object found at each start
+    std::unordered_map<uintptr_t, std::vector<uint32_t>> m_tPages;   // the objects on each page
+    std::vector<uint32_t> m_aHuge;   // the objects spanning kHugePages and more
+    std::vector<bool> m_aCurrent;   // whether an object is still the one found at its start
 };
 
 // ---------- compare ----------
