@@ -23,28 +23,16 @@
 
 static_assert(sizeof(void*) != 4 || sizeof(::D2GfxHashEntryStrc) == 0x30, "D2_NEW_AT(D2GfxHashEntryStrc): the 32-bit layout must be the 0x30 bytes 1.14d allocates");
 
-
-#ifndef RECON_FPTD_pfnCelPixelDataFree
-#define RECON_FPTD_pfnCelPixelDataFree
-typedef void (__fastcall *pfnCelPixelDataFree)(int * pPixelData);
-#endif
-
-// codegen-chosen: two unused declarations set VC8's symbol phase for UnlinkCacheEntry's reload order
-extern int gnGfxHashSymbolPhase0;
-extern int gnGfxHashSymbolPhase1;
-
 namespace D2CMP { namespace SRC { namespace GfxHash {
 
-// Unlinks hash entry pEntry from its bucket (pHashTable->apBuckets[pEntry->nHashKey] -> pEntry->pNext), frees the cache block's
-// async frame buffer (+0x20 -> tDecode) and the entry itself. The entry node struct (+0 hash, +0x20 cache block, +0x28/+0x2c links) is untyped.
+static inline uint32_t GetFrameCount(const D2CelCacheBlockStrc* pCacheBlock) {
+    return (uint32_t)pCacheBlock->tDecode.nFramesPerDir * (uint32_t)pCacheBlock->tDecode.nDirCount;
+}
+
+// Unlink the bucket head if needed. Release decoded frames and the pending async request before freeing the entry.
 // @sourcefile .\SRC\GfxHash.cpp
 // 1.14d mac: 001318ac
 void __fastcall UnlinkCacheEntry(D2GfxHashTableStrc * pHashTable, int, D2PoolManagerStrc * pMemory, D2GfxHashEntryStrc * pEntry) {
-    pfnCelPixelDataFree pFreeCallback;
-    uint8_t* pFrameData;
-    void* nErrAddress;
-    int nFrameByteOffset;
-    uint32_t nFrameIdx;
     if (pHashTable->apBuckets[pEntry->nHashKey] == pEntry) {
       pHashTable->apBuckets[pEntry->nHashKey] = pEntry->pNext;
     }
@@ -53,17 +41,17 @@ void __fastcall UnlinkCacheEntry(D2GfxHashTableStrc * pHashTable, int, D2PoolMan
     D2AsyncData_Line0x128* pAsyncData = pCacheBlock->tDecode.pAsyncData;
     if (pAsyncData) {
       if (pCacheBlock->tDecode.bFramesBuilt) {
-        pFreeCallback = CelCmp::GetPixelDataFreeCallback(pHashTable);
-        pFrameData = (uint8_t*)Fog::Src::AsyncData::GetResult(pAsyncData);
+        pfnCelPixelDataFree pFreeCallback = CelCmp::GetPixelDataFreeCallback(pHashTable);
+        uint8_t* pFrameData = (uint8_t*)Fog::Src::AsyncData::GetResult(pAsyncData);
         if (!pFrameData) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5f);
           exit(-1);
         }
 
-        nErrAddress = (void*)((DC6Block*)pFrameData)->nNextBlock;
-        nFrameByteOffset = 0;
-        nFrameIdx = 0;
-        if ((uint32_t)((uint32_t)pCacheBlock->tDecode.nFramesPerDir * (uint32_t)pCacheBlock->tDecode.nDirCount) > 0) {
+        void* pPixelData = (void*)((DC6Block*)pFrameData)->nNextBlock;
+        int nFrameByteOffset = 0;
+        uint32_t nFrameIdx = 0;
+        if (GetFrameCount(pCacheBlock) > 0) {
           do {
             DC6Block* pFrameBlock = (DC6Block*)(pFrameData + nFrameByteOffset);
             if (pFrameBlock->nNextBlock) {
@@ -76,10 +64,10 @@ void __fastcall UnlinkCacheEntry(D2GfxHashTableStrc * pHashTable, int, D2PoolMan
 
             nFrameByteOffset = nFrameByteOffset + sizeof(DC6Block) + 3 + pFrameBlock->nLength + pFrameBlock->nAllocSize;
             nFrameIdx++;
-          } while (nFrameIdx < (uint32_t)pCacheBlock->tDecode.nFramesPerDir * (uint32_t)pCacheBlock->tDecode.nDirCount);
+          } while (nFrameIdx < GetFrameCount(pCacheBlock));
         }
-        if (nErrAddress) {
-          D2_FREE_POOL_AT(pMemory, nErrAddress, ".\\SRC\\GfxHash.cpp", 0x82);
+        if (pPixelData) {
+          D2_FREE_POOL_AT(pMemory, pPixelData, ".\\SRC\\GfxHash.cpp", 0x82);
         }
       }
 
