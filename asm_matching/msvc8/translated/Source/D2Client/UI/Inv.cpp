@@ -2,6 +2,7 @@
 
 #include "Source/D2Client/UI/Inv.h"
 #include "Source/globals/globals.h"
+#include "Source/D2Client/D2Client.globals.h"
 #include "Source/D2Client/Core/Archive.h"
 #include "Source/D2Client/Engine/Cursor.h"
 #include "Source/D2Client/D2ClientRoot.h"
@@ -34,7 +35,6 @@
 #include "Source/D2Lang/D2Lang.h"
 #include "Source/D2Win/D2Win.h"
 #include "Source/D2gfx/D2gfx.public.h"
-#include "Source/D2Client/D2Client.globals.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Client/UI/Help.data.h"
 #include "Source/D2Client/UI/Inv.data.h"
@@ -54,14 +54,33 @@ int32_t gpInventoryContextUi = -0x1; D2_GLOBAL_GUARD(gpInventoryContextUi, "D2Cl
 }}} // namespace D2Client::UI::Inv
 static int gaInventorySelectState = -0x1; D2_STATIC_GUARD(gaInventorySelectState, "gaInventorySelectState");
 static uint32_t gnStashNpcGuid = -0x1; D2_STATIC_GUARD(gnStashNpcGuid, "gnStashNpcGuid");
-static uint32_t gnHirelingLArmSlotImageOffsetY = 0x2; D2_STATIC_GUARD(gnHirelingLArmSlotImageOffsetY, "gnHirelingLArmSlotImageOffsetY");
-static uint32_t gnHirelingLArmSlotImageOffsetX = -0x2; D2_STATIC_GUARD(gnHirelingLArmSlotImageOffsetX, "gnHirelingLArmSlotImageOffsetX");
-static uint32_t gnHirelingHeadSlotImageOffsetY = 0x0; D2_STATIC_GUARD(gnHirelingHeadSlotImageOffsetY, "gnHirelingHeadSlotImageOffsetY");
-static uint32_t gnInvMercWeaponSlot2ImageOffsetY = -0x1; D2_STATIC_GUARD(gnInvMercWeaponSlot2ImageOffsetY, "gnInvMercWeaponSlot2ImageOffsetY");
-static uint32_t gnHirelingRArmSlotImageOffsetX = 0x0; D2_STATIC_GUARD(gnHirelingRArmSlotImageOffsetX, "gnHirelingRArmSlotImageOffsetX");
-static uint32_t gnHirelingRArmSlotImageOffsetY = -0x2; D2_STATIC_GUARD(gnHirelingRArmSlotImageOffsetY, "gnHirelingRArmSlotImageOffsetY");
-static uint32_t gnInvLArmSlotImageOffsetX = 0x0; D2_STATIC_GUARD(gnInvLArmSlotImageOffsetX, "gnInvLArmSlotImageOffsetX");
-static uint32_t gnInvLArmSlotImageOffsetY = -0x2; D2_STATIC_GUARD(gnInvLArmSlotImageOffsetY, "gnInvLArmSlotImageOffsetY");
+
+struct D2InventorySlotOffsetsStrc {
+    POINT tTorso;
+    POINT tBelt;
+    POINT tFeet;
+    POINT tHead;
+    POINT tGloves;
+    POINT tNeck;
+    POINT tLeftRing;
+    POINT tRightRing;
+    POINT tRightArm;
+    POINT tLeftArm;
+};
+
+static D2InventorySlotOffsetsStrc gInventorySlotOffsets = {
+    { 2, -2 }, // Torso
+    { 0, -1 }, // Belt
+    { -1, -4 }, // Feet
+    { 0, -1 }, // Head
+    { -1, -2 }, // Gloves
+    { 0, -1 }, // Neck
+    { 0, -1 }, // LeftRing
+    { 0, -1 }, // RightRing
+    { 0, -2 }, // RightArm
+    { 0, -2 }, // LeftArm
+}; D2_STATIC_GUARD(gInventorySlotOffsets, "gInventorySlotOffsets");
+
 static D2NpcShopTabStrc gaNpcShopTabs[4] = {
     {
         /* .nTextX = */ 0x2a,
@@ -1271,15 +1290,15 @@ void __fastcall InitInventory() {
         case 5:
           pOtherHandItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, 4);
           if (bDualWield && !D2Common::ITEMS::Items::GetTxtItemTypesQuiver(pOtherHandItem) && !D2Common::ITEMS::Items::GetTxtItemTypesQuiver(pSlotItem)) {
-            Engine::Gfx::DrawItemGfx(pSlotItem, gaPlayerBodySlotScreenCoords[4].nLeft + ((gaPlayerBodySlotScreenCoords[5].nWidth - pInventoryGridScreenCoordinated.nCellWidth * nItemWidth) >> 1) + nXpacOffsetX, gaPlayerBodySlotScreenCoords[4].nTop + ((gaPlayerBodySlotScreenCoords[5].nHeight - pInventoryGridScreenCoordinated.nCellHeight * nItemHeight) >> 1) + nXpacOffsetY);
-            sDrawBodySlotHighlight(&gaPlayerBodySlotScreenCoords[4], 0);
+            Engine::Gfx::DrawItemGfx(pSlotItem, gaPlayerBodySlotScreenCoords[BODYLOC_R_ARM].nLeft + ((gaPlayerBodySlotScreenCoords[BODYLOC_L_ARM].nWidth - pInventoryGridScreenCoordinated.nCellWidth * nItemWidth) >> 1) + nXpacOffsetX, gaPlayerBodySlotScreenCoords[BODYLOC_R_ARM].nTop + ((gaPlayerBodySlotScreenCoords[BODYLOC_L_ARM].nHeight - pInventoryGridScreenCoordinated.nCellHeight * nItemHeight) >> 1) + nXpacOffsetY);
+            sDrawBodySlotHighlight(&gaPlayerBodySlotScreenCoords[BODYLOC_R_ARM], 0);
           }
           break;
         case 4:
           pOtherHandItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, 5);
           if (bDualWield && !D2Common::ITEMS::Items::GetTxtItemTypesQuiver(pOtherHandItem) && !D2Common::ITEMS::Items::GetTxtItemTypesQuiver(pSlotItem)) {
-            Engine::Gfx::DrawItemGfx(pSlotItem, gaPlayerBodySlotScreenCoords[5].nLeft + ((gaPlayerBodySlotScreenCoords[4].nWidth - pInventoryGridScreenCoordinated.nCellWidth * nItemWidth) >> 1) + nXpacOffsetX, gaPlayerBodySlotScreenCoords[5].nTop + ((gaPlayerBodySlotScreenCoords[4].nHeight - pInventoryGridScreenCoordinated.nCellHeight * nItemHeight) >> 1) + nXpacOffsetY);
-            sDrawBodySlotHighlight(&gaPlayerBodySlotScreenCoords[5], 0);
+            Engine::Gfx::DrawItemGfx(pSlotItem, gaPlayerBodySlotScreenCoords[BODYLOC_L_ARM].nLeft + ((gaPlayerBodySlotScreenCoords[BODYLOC_R_ARM].nWidth - pInventoryGridScreenCoordinated.nCellWidth * nItemWidth) >> 1) + nXpacOffsetX, gaPlayerBodySlotScreenCoords[BODYLOC_L_ARM].nTop + ((gaPlayerBodySlotScreenCoords[BODYLOC_R_ARM].nHeight - pInventoryGridScreenCoordinated.nCellHeight * nItemHeight) >> 1) + nXpacOffsetY);
+            sDrawBodySlotHighlight(&gaPlayerBodySlotScreenCoords[BODYLOC_L_ARM], 0);
           }
           break;
       }
@@ -2567,10 +2586,10 @@ static D2_INLINE BOOL __stdcall sIsMouseInRect(int32_t nLeftX, int32_t nBottomY,
 
 // 1.14d mac: 000b507a
 static BOOL sIsMouseOverWeaponSwapSlot(int32_t nX, int32_t nY) {
-    if (nX >= gaPlayerBodySlotScreenCoords[5].nLeft && nX <= gaPlayerBodySlotScreenCoords[5].nRight && nY >= gaPlayerBodySlotScreenCoords[5].nTop - 0x18 && nY < gaPlayerBodySlotScreenCoords[5].nTop) {
+    if (nX >= gaPlayerBodySlotScreenCoords[BODYLOC_L_ARM].nLeft && nX <= gaPlayerBodySlotScreenCoords[BODYLOC_L_ARM].nRight && nY >= gaPlayerBodySlotScreenCoords[BODYLOC_L_ARM].nTop - 0x18 && nY < gaPlayerBodySlotScreenCoords[BODYLOC_L_ARM].nTop) {
       return 1;
     }
-    if (nX >= gaPlayerBodySlotScreenCoords[4].nLeft && nX <= gaPlayerBodySlotScreenCoords[4].nRight && nY >= gaPlayerBodySlotScreenCoords[4].nTop - 0x18 && nY < gaPlayerBodySlotScreenCoords[4].nTop) {
+    if (nX >= gaPlayerBodySlotScreenCoords[BODYLOC_R_ARM].nLeft && nX <= gaPlayerBodySlotScreenCoords[BODYLOC_R_ARM].nRight && nY >= gaPlayerBodySlotScreenCoords[BODYLOC_R_ARM].nTop - 0x18 && nY < gaPlayerBodySlotScreenCoords[BODYLOC_R_ARM].nTop) {
       return 1;
     }
 
@@ -5650,13 +5669,13 @@ void __stdcall DrawHirelingEmptySlots(D2UnitStrc * pUnit) {
     if (!pInventory || !D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, 3)) {
       sGfxData.pDC6 = gpInvMercHelmetSlotImage;
       sGfxData.nFrameNumber = 0;
-      D2gfx::D2GFX::DrawImage(&sGfxData, gaHirelingBodySlotScreenCoords[3].nLeft + gnHirelingLArmSlotImageOffsetY, gaHirelingBodySlotScreenCoords[3].nBottom + gnHirelingLArmSlotImageOffsetX, -1, DRAW_SOLID, nullptr);
+      D2gfx::D2GFX::DrawImage(&sGfxData, gaHirelingBodySlotScreenCoords[BODYLOC_TORSO].nLeft + gInventorySlotOffsets.tTorso.x, gaHirelingBodySlotScreenCoords[BODYLOC_TORSO].nBottom + gInventorySlotOffsets.tTorso.y, -1, DRAW_SOLID, nullptr);
     }
 
     if (!pInventory || !D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, 1)) {
       sGfxData.pDC6 = gpInvMercWeaponSlotImage2;
       sGfxData.nFrameNumber = 1;
-      D2gfx::D2GFX::DrawImage(&sGfxData, gaHirelingBodySlotScreenCoords[1].nLeft + gnHirelingHeadSlotImageOffsetY, gaHirelingBodySlotScreenCoords[1].nBottom + gnInvMercWeaponSlot2ImageOffsetY, -1, DRAW_SOLID, nullptr);
+      D2gfx::D2GFX::DrawImage(&sGfxData, gaHirelingBodySlotScreenCoords[BODYLOC_HEAD].nLeft + gInventorySlotOffsets.tHead.x, gaHirelingBodySlotScreenCoords[BODYLOC_HEAD].nBottom + gInventorySlotOffsets.tHead.y, -1, DRAW_SOLID, nullptr);
     }
 
     D2UnitStrc* pRArmItem = pInventory ? D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, 4) : nullptr;
@@ -5668,10 +5687,10 @@ void __stdcall DrawHirelingEmptySlots(D2UnitStrc * pUnit) {
       sGfxData.nFrameNumber = 0;
       if (pRArmItem) {
         if (!bTwoHanded) {
-          D2gfx::D2GFX::DrawImage(&sGfxData, gaHirelingBodySlotScreenCoords[5].nLeft + gnInvLArmSlotImageOffsetX, gaHirelingBodySlotScreenCoords[5].nBottom + gnInvLArmSlotImageOffsetY, -1, DRAW_SOLID, nullptr);
+          D2gfx::D2GFX::DrawImage(&sGfxData, gaHirelingBodySlotScreenCoords[BODYLOC_L_ARM].nLeft + gInventorySlotOffsets.tLeftArm.x, gaHirelingBodySlotScreenCoords[BODYLOC_L_ARM].nBottom + gInventorySlotOffsets.tLeftArm.y, -1, DRAW_SOLID, nullptr);
         }
       } else {
-        D2gfx::D2GFX::DrawImage(&sGfxData, gaHirelingBodySlotScreenCoords[5].nLeft + gnInvLArmSlotImageOffsetX, gaHirelingBodySlotScreenCoords[5].nBottom + gnInvLArmSlotImageOffsetY, -1, DRAW_SOLID, nullptr);
+        D2gfx::D2GFX::DrawImage(&sGfxData, gaHirelingBodySlotScreenCoords[BODYLOC_L_ARM].nLeft + gInventorySlotOffsets.tLeftArm.x, gaHirelingBodySlotScreenCoords[BODYLOC_L_ARM].nBottom + gInventorySlotOffsets.tLeftArm.y, -1, DRAW_SOLID, nullptr);
       }
     }
 
@@ -5680,10 +5699,10 @@ void __stdcall DrawHirelingEmptySlots(D2UnitStrc * pUnit) {
       sGfxData.nFrameNumber = 0;
       if (pLArmItem) {
         if (!bTwoHanded) {
-          D2gfx::D2GFX::DrawImage(&sGfxData, gaHirelingBodySlotScreenCoords[4].nLeft + gnHirelingRArmSlotImageOffsetX, gaHirelingBodySlotScreenCoords[4].nBottom + gnHirelingRArmSlotImageOffsetY, -1, DRAW_SOLID, nullptr);
+          D2gfx::D2GFX::DrawImage(&sGfxData, gaHirelingBodySlotScreenCoords[BODYLOC_R_ARM].nLeft + gInventorySlotOffsets.tRightArm.x, gaHirelingBodySlotScreenCoords[BODYLOC_R_ARM].nBottom + gInventorySlotOffsets.tRightArm.y, -1, DRAW_SOLID, nullptr);
         }
       } else {
-        D2gfx::D2GFX::DrawImage(&sGfxData, gaHirelingBodySlotScreenCoords[4].nLeft + gnHirelingRArmSlotImageOffsetX, gaHirelingBodySlotScreenCoords[4].nBottom + gnHirelingRArmSlotImageOffsetY, -1, DRAW_SOLID, nullptr);
+        D2gfx::D2GFX::DrawImage(&sGfxData, gaHirelingBodySlotScreenCoords[BODYLOC_R_ARM].nLeft + gInventorySlotOffsets.tRightArm.x, gaHirelingBodySlotScreenCoords[BODYLOC_R_ARM].nBottom + gInventorySlotOffsets.tRightArm.y, -1, DRAW_SOLID, nullptr);
       }
     }
 }
@@ -7433,18 +7452,6 @@ void __stdcall LoadItemDesc(D2UnitStrc * pUnit, int32_t bUsePlayer) {
 // 1.14d mac: 000acef9
 void __stdcall DrawInventory() {
     // Static local variables (originally global data)
-    static uint32_t gnHirelingHeadSlotImageSizeWidth = 0x0; D2_STATIC_GUARD(gnHirelingHeadSlotImageSizeWidth, "D2Client::UI::Inv::DrawInventory::gnHirelingHeadSlotImageSizeWidth");
-    static uint32_t gnInvMercArmorSlotImageOffsetY = -0x1; D2_STATIC_GUARD(gnInvMercArmorSlotImageOffsetY, "D2Client::UI::Inv::DrawInventory::gnInvMercArmorSlotImageOffsetY");
-    static uint32_t gHirelingHeadSlotImageOffsetZ = -0x1; D2_STATIC_GUARD(gHirelingHeadSlotImageOffsetZ, "D2Client::UI::Inv::DrawInventory::gHirelingHeadSlotImageOffsetZ");
-    static uint32_t gHirelingHeadSlotImageOffsetX = -0x4; D2_STATIC_GUARD(gHirelingHeadSlotImageOffsetX, "D2Client::UI::Inv::DrawInventory::gHirelingHeadSlotImageOffsetX");
-    static uint32_t gHirelingRArmSlotImageOffsetR = -0x1; D2_STATIC_GUARD(gHirelingRArmSlotImageOffsetR, "D2Client::UI::Inv::DrawInventory::gHirelingRArmSlotImageOffsetR");
-    static uint32_t gHirelingRArmSlotImageOffsetS = -0x2; D2_STATIC_GUARD(gHirelingRArmSlotImageOffsetS, "D2Client::UI::Inv::DrawInventory::gHirelingRArmSlotImageOffsetS");
-    static uint32_t gHirelingRArmSlotImageOffsetT = 0x0; D2_STATIC_GUARD(gHirelingRArmSlotImageOffsetT, "D2Client::UI::Inv::DrawInventory::gHirelingRArmSlotImageOffsetT");
-    static uint32_t gHirelingRArmSlotImageOffsetU = -0x1; D2_STATIC_GUARD(gHirelingRArmSlotImageOffsetU, "D2Client::UI::Inv::DrawInventory::gHirelingRArmSlotImageOffsetU");
-    static uint32_t gHirelingRArmSlotImageOffsetV = 0x0; D2_STATIC_GUARD(gHirelingRArmSlotImageOffsetV, "D2Client::UI::Inv::DrawInventory::gHirelingRArmSlotImageOffsetV");
-    static uint32_t gHirelingRArmSlotImageOffsetW = -0x1; D2_STATIC_GUARD(gHirelingRArmSlotImageOffsetW, "D2Client::UI::Inv::DrawInventory::gHirelingRArmSlotImageOffsetW");
-    static uint32_t gHirelingRArmSlotImageOffsetZ = 0x0; D2_STATIC_GUARD(gHirelingRArmSlotImageOffsetZ, "D2Client::UI::Inv::DrawInventory::gHirelingRArmSlotImageOffsetZ");
-    static uint32_t gHirelingRArmSlotImageOffsetY = -0x1; D2_STATIC_GUARD(gHirelingRArmSlotImageOffsetY, "D2Client::UI::Inv::DrawInventory::gHirelingRArmSlotImageOffsetY");
     static uint32_t gShopItemNameOffsetC = -0x5; D2_STATIC_GUARD(gShopItemNameOffsetC, "D2Client::UI::Inv::DrawInventory::gShopItemNameOffsetC");
     static uint32_t gShopItemNameOffsetB = 0x4; D2_STATIC_GUARD(gShopItemNameOffsetB, "D2Client::UI::Inv::DrawInventory::gShopItemNameOffsetB");
     static uint32_t gShopItemNameOffsetA = -0x5; D2_STATIC_GUARD(gShopItemNameOffsetA, "D2Client::UI::Inv::DrawInventory::gShopItemNameOffsetA");
@@ -7601,10 +7608,10 @@ void __stdcall DrawInventory() {
     if (gbInvExpansionTabVisible && Fog::D2CheckExpansionGame() && GAME::Game::CheckExpansion()) {
       sGfxData.pDC6 = gpInvBodySlotImage4;
       sGfxData.nFrameNumber = 0;
-      D2gfx::D2GFX::DrawImage(&sGfxData, gaPlayerBodySlotScreenCoords[5].nLeft + gShopItemNameOffsetA, gaPlayerBodySlotScreenCoords[5].nBottom + gShopItemNameOffsetX, -1, DRAW_SOLID, nullptr);
+      D2gfx::D2GFX::DrawImage(&sGfxData, gaPlayerBodySlotScreenCoords[BODYLOC_L_ARM].nLeft + gShopItemNameOffsetA, gaPlayerBodySlotScreenCoords[BODYLOC_L_ARM].nBottom + gShopItemNameOffsetX, -1, DRAW_SOLID, nullptr);
       sGfxData.pDC6 = gpInvBodySlotImage4;
       sGfxData.nFrameNumber = 1;
-      D2gfx::D2GFX::DrawImage(&sGfxData, gaPlayerBodySlotScreenCoords[4].nLeft + gShopItemNameOffsetC, gaPlayerBodySlotScreenCoords[4].nBottom + gShopItemNameOffsetB, -1, DRAW_SOLID, nullptr);
+      D2gfx::D2GFX::DrawImage(&sGfxData, gaPlayerBodySlotScreenCoords[BODYLOC_R_ARM].nLeft + gShopItemNameOffsetC, gaPlayerBodySlotScreenCoords[BODYLOC_R_ARM].nBottom + gShopItemNameOffsetB, -1, DRAW_SOLID, nullptr);
     }
 
     D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
@@ -7613,42 +7620,42 @@ void __stdcall DrawInventory() {
     if (!D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, 3)) {
       sGfxData.pDC6 = gpInvMercHelmetSlotImage;
       sGfxData.nFrameNumber = 0;
-      D2gfx::D2GFX::DrawImage(&sGfxData, gaPlayerBodySlotScreenCoords[3].nLeft + gnHirelingLArmSlotImageOffsetY, gaPlayerBodySlotScreenCoords[3].nBottom + gnHirelingLArmSlotImageOffsetX, -1, DRAW_SOLID, nullptr);
+      D2gfx::D2GFX::DrawImage(&sGfxData, gaPlayerBodySlotScreenCoords[BODYLOC_TORSO].nLeft + gInventorySlotOffsets.tTorso.x, gaPlayerBodySlotScreenCoords[BODYLOC_TORSO].nBottom + gInventorySlotOffsets.tTorso.y, -1, DRAW_SOLID, nullptr);
     }
     if (!D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, 8)) {
       sGfxData.pDC6 = gpInvMercArmorSlotImage;
       sGfxData.nFrameNumber = 0;
-      D2gfx::D2GFX::DrawImage(&sGfxData, gaPlayerBodySlotScreenCoords[8].nLeft + gnHirelingHeadSlotImageSizeWidth, gaPlayerBodySlotScreenCoords[8].nBottom + gnInvMercArmorSlotImageOffsetY, -1, DRAW_SOLID, nullptr);
+      D2gfx::D2GFX::DrawImage(&sGfxData, gaPlayerBodySlotScreenCoords[BODYLOC_BELT].nLeft + gInventorySlotOffsets.tBelt.x, gaPlayerBodySlotScreenCoords[BODYLOC_BELT].nBottom + gInventorySlotOffsets.tBelt.y, -1, DRAW_SOLID, nullptr);
     }
     if (!D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, 9)) {
       sGfxData.pDC6 = gpInvMercWeaponSlotImage1;
       sGfxData.nFrameNumber = 0;
-      D2gfx::D2GFX::DrawImage(&sGfxData, gaPlayerBodySlotScreenCoords[9].nLeft + gHirelingHeadSlotImageOffsetZ, gaPlayerBodySlotScreenCoords[9].nBottom + gHirelingHeadSlotImageOffsetX, -1, DRAW_SOLID, nullptr);
+      D2gfx::D2GFX::DrawImage(&sGfxData, gaPlayerBodySlotScreenCoords[BODYLOC_FEET].nLeft + gInventorySlotOffsets.tFeet.x, gaPlayerBodySlotScreenCoords[BODYLOC_FEET].nBottom + gInventorySlotOffsets.tFeet.y, -1, DRAW_SOLID, nullptr);
     }
     if (!D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, 1)) {
       sGfxData.pDC6 = gpInvMercWeaponSlotImage2;
       sGfxData.nFrameNumber = 1;
-      D2gfx::D2GFX::DrawImage(&sGfxData, gaPlayerBodySlotScreenCoords[1].nLeft + gnHirelingHeadSlotImageOffsetY, gaPlayerBodySlotScreenCoords[1].nBottom + gnInvMercWeaponSlot2ImageOffsetY, -1, DRAW_SOLID, nullptr);
+      D2gfx::D2GFX::DrawImage(&sGfxData, gaPlayerBodySlotScreenCoords[BODYLOC_HEAD].nLeft + gInventorySlotOffsets.tHead.x, gaPlayerBodySlotScreenCoords[BODYLOC_HEAD].nBottom + gInventorySlotOffsets.tHead.y, -1, DRAW_SOLID, nullptr);
     }
     if (!D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, 10)) {
       sGfxData.pDC6 = gpInvMercWeaponSlotImage2;
       sGfxData.nFrameNumber = 0;
-      D2gfx::D2GFX::DrawImage(&sGfxData, gaPlayerBodySlotScreenCoords[10].nLeft + gHirelingRArmSlotImageOffsetR, gaPlayerBodySlotScreenCoords[10].nBottom + gHirelingRArmSlotImageOffsetS, -1, DRAW_SOLID, nullptr);
+      D2gfx::D2GFX::DrawImage(&sGfxData, gaPlayerBodySlotScreenCoords[BODYLOC_GLOVES].nLeft + gInventorySlotOffsets.tGloves.x, gaPlayerBodySlotScreenCoords[BODYLOC_GLOVES].nBottom + gInventorySlotOffsets.tGloves.y, -1, DRAW_SOLID, nullptr);
     }
     if (!D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, 2)) {
       sGfxData.pDC6 = gpInvBodySlotImage1;
       sGfxData.nFrameNumber = 0;
-      D2gfx::D2GFX::DrawImage(&sGfxData, gaPlayerBodySlotScreenCoords[2].nLeft + gHirelingRArmSlotImageOffsetT, gaPlayerBodySlotScreenCoords[2].nBottom + gHirelingRArmSlotImageOffsetU, -1, DRAW_SOLID, nullptr);
+      D2gfx::D2GFX::DrawImage(&sGfxData, gaPlayerBodySlotScreenCoords[BODYLOC_NECK].nLeft + gInventorySlotOffsets.tNeck.x, gaPlayerBodySlotScreenCoords[BODYLOC_NECK].nBottom + gInventorySlotOffsets.tNeck.y, -1, DRAW_SOLID, nullptr);
     }
     if (!D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, 6)) {
       sGfxData.pDC6 = gpInvBodySlotImage1;
       sGfxData.nFrameNumber = 1;
-      D2gfx::D2GFX::DrawImage(&sGfxData, gaPlayerBodySlotScreenCoords[6].nLeft + gHirelingRArmSlotImageOffsetZ, gaPlayerBodySlotScreenCoords[6].nBottom + gHirelingRArmSlotImageOffsetY, -1, DRAW_SOLID, nullptr);
+      D2gfx::D2GFX::DrawImage(&sGfxData, gaPlayerBodySlotScreenCoords[BODYLOC_R_RING].nLeft + gInventorySlotOffsets.tRightRing.x, gaPlayerBodySlotScreenCoords[BODYLOC_R_RING].nBottom + gInventorySlotOffsets.tRightRing.y, -1, DRAW_SOLID, nullptr);
     }
     if (!D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, 7)) {
       sGfxData.pDC6 = gpInvBodySlotImage1;
       sGfxData.nFrameNumber = 1;
-      D2gfx::D2GFX::DrawImage(&sGfxData, gaPlayerBodySlotScreenCoords[7].nLeft + gHirelingRArmSlotImageOffsetV, gaPlayerBodySlotScreenCoords[7].nBottom + gHirelingRArmSlotImageOffsetW, -1, DRAW_SOLID, nullptr);
+      D2gfx::D2GFX::DrawImage(&sGfxData, gaPlayerBodySlotScreenCoords[BODYLOC_L_RING].nLeft + gInventorySlotOffsets.tLeftRing.x, gaPlayerBodySlotScreenCoords[BODYLOC_L_RING].nBottom + gInventorySlotOffsets.tLeftRing.y, -1, DRAW_SOLID, nullptr);
     }
 
     int nOffsetX = 0;
@@ -7667,10 +7674,10 @@ void __stdcall DrawInventory() {
       sGfxData.nFrameNumber = 0;
       if (pRightHandItem) {
         if (!bTwoHanded) {
-          D2gfx::D2GFX::DrawImage(&sGfxData, gaPlayerBodySlotScreenCoords[5].nLeft + gnInvLArmSlotImageOffsetX + nOffsetX, gaPlayerBodySlotScreenCoords[5].nBottom + gnInvLArmSlotImageOffsetY + nOffsetY, -1, DRAW_SOLID, nullptr);
+          D2gfx::D2GFX::DrawImage(&sGfxData, gaPlayerBodySlotScreenCoords[BODYLOC_L_ARM].nLeft + gInventorySlotOffsets.tLeftArm.x + nOffsetX, gaPlayerBodySlotScreenCoords[BODYLOC_L_ARM].nBottom + gInventorySlotOffsets.tLeftArm.y + nOffsetY, -1, DRAW_SOLID, nullptr);
         }
       } else {
-        D2gfx::D2GFX::DrawImage(&sGfxData, gaPlayerBodySlotScreenCoords[5].nLeft + gnInvLArmSlotImageOffsetX + nOffsetX, gaPlayerBodySlotScreenCoords[5].nBottom + gnInvLArmSlotImageOffsetY + nOffsetY, -1, DRAW_SOLID, nullptr);
+        D2gfx::D2GFX::DrawImage(&sGfxData, gaPlayerBodySlotScreenCoords[BODYLOC_L_ARM].nLeft + gInventorySlotOffsets.tLeftArm.x + nOffsetX, gaPlayerBodySlotScreenCoords[BODYLOC_L_ARM].nBottom + gInventorySlotOffsets.tLeftArm.y + nOffsetY, -1, DRAW_SOLID, nullptr);
       }
     }
     if (!D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, 4)) {
@@ -7678,10 +7685,10 @@ void __stdcall DrawInventory() {
       sGfxData.nFrameNumber = 0;
       if (pLeftHandItem) {
         if (!bTwoHanded) {
-          D2gfx::D2GFX::DrawImage(&sGfxData, gaPlayerBodySlotScreenCoords[4].nLeft + gnHirelingRArmSlotImageOffsetX + nOffsetX, gaPlayerBodySlotScreenCoords[4].nBottom + gnHirelingRArmSlotImageOffsetY + nOffsetY, -1, DRAW_SOLID, nullptr);
+          D2gfx::D2GFX::DrawImage(&sGfxData, gaPlayerBodySlotScreenCoords[BODYLOC_R_ARM].nLeft + gInventorySlotOffsets.tRightArm.x + nOffsetX, gaPlayerBodySlotScreenCoords[BODYLOC_R_ARM].nBottom + gInventorySlotOffsets.tRightArm.y + nOffsetY, -1, DRAW_SOLID, nullptr);
         }
       } else {
-        D2gfx::D2GFX::DrawImage(&sGfxData, gaPlayerBodySlotScreenCoords[4].nLeft + gnHirelingRArmSlotImageOffsetX + nOffsetX, gaPlayerBodySlotScreenCoords[4].nBottom + gnHirelingRArmSlotImageOffsetY + nOffsetY, -1, DRAW_SOLID, nullptr);
+        D2gfx::D2GFX::DrawImage(&sGfxData, gaPlayerBodySlotScreenCoords[BODYLOC_R_ARM].nLeft + gInventorySlotOffsets.tRightArm.x + nOffsetX, gaPlayerBodySlotScreenCoords[BODYLOC_R_ARM].nBottom + gInventorySlotOffsets.tRightArm.y + nOffsetY, -1, DRAW_SOLID, nullptr);
       }
     }
 
@@ -7690,19 +7697,19 @@ void __stdcall DrawInventory() {
     if (pRightHandItem && pLeftHandItem) {
       if (!bTwoHanded) {
         if (!D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, 5)) {
-          D2gfx::D2GFX::DrawImage(&sGfxData, gaPlayerBodySlotScreenCoords[5].nLeft + gnInvLArmSlotImageOffsetX, gaPlayerBodySlotScreenCoords[5].nBottom + gnInvLArmSlotImageOffsetY, -1, DRAW_SOLID, nullptr);
+          D2gfx::D2GFX::DrawImage(&sGfxData, gaPlayerBodySlotScreenCoords[BODYLOC_L_ARM].nLeft + gInventorySlotOffsets.tLeftArm.x, gaPlayerBodySlotScreenCoords[BODYLOC_L_ARM].nBottom + gInventorySlotOffsets.tLeftArm.y, -1, DRAW_SOLID, nullptr);
         }
         if (!D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, 4)) {
-          D2gfx::D2GFX::DrawImage(&sGfxData, gaPlayerBodySlotScreenCoords[4].nLeft + gnHirelingRArmSlotImageOffsetX, gaPlayerBodySlotScreenCoords[4].nBottom + gnHirelingRArmSlotImageOffsetY, -1, DRAW_SOLID, nullptr);
+          D2gfx::D2GFX::DrawImage(&sGfxData, gaPlayerBodySlotScreenCoords[BODYLOC_R_ARM].nLeft + gInventorySlotOffsets.tRightArm.x, gaPlayerBodySlotScreenCoords[BODYLOC_R_ARM].nBottom + gInventorySlotOffsets.tRightArm.y, -1, DRAW_SOLID, nullptr);
         }
       }
     } else if (!pRightHandItem && pLeftHandItem) {
       if (!D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, 5)) {
-        D2gfx::D2GFX::DrawImage(&sGfxData, gaPlayerBodySlotScreenCoords[5].nLeft + gnInvLArmSlotImageOffsetX, gaPlayerBodySlotScreenCoords[5].nBottom + gnInvLArmSlotImageOffsetY, -1, DRAW_SOLID, nullptr);
+        D2gfx::D2GFX::DrawImage(&sGfxData, gaPlayerBodySlotScreenCoords[BODYLOC_L_ARM].nLeft + gInventorySlotOffsets.tLeftArm.x, gaPlayerBodySlotScreenCoords[BODYLOC_L_ARM].nBottom + gInventorySlotOffsets.tLeftArm.y, -1, DRAW_SOLID, nullptr);
       }
     } else if (pRightHandItem && !pLeftHandItem) {
       if (!D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, 4)) {
-        D2gfx::D2GFX::DrawImage(&sGfxData, gaPlayerBodySlotScreenCoords[4].nLeft + gnHirelingRArmSlotImageOffsetX, gaPlayerBodySlotScreenCoords[4].nBottom + gnHirelingRArmSlotImageOffsetY, -1, DRAW_SOLID, nullptr);
+        D2gfx::D2GFX::DrawImage(&sGfxData, gaPlayerBodySlotScreenCoords[BODYLOC_R_ARM].nLeft + gInventorySlotOffsets.tRightArm.x, gaPlayerBodySlotScreenCoords[BODYLOC_R_ARM].nBottom + gInventorySlotOffsets.tRightArm.y, -1, DRAW_SOLID, nullptr);
       }
     }
 

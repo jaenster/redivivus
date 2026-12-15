@@ -9,6 +9,7 @@ Source/globals/globals	?gnAtlRegistryRootKeyCount@@3HA	006faff4	4
 Source/globals/globals	?gszServiceDisplayName@@3PADA	007065e8	17
 Source/D2Client/Engine/Cursor	?gnCursorPathOffsetCount@@3HA	007121d8	4
 Source/D2Client/UI/CmdTbl	?gnKeyBindingsDefaultCount@@3HA	0071221c	4
+Source/D2Client/UI/Inv	_gInventorySlotOffsets	007220b0	80
 Source/D2Client/UI/Panel	?gawStringIds_00722368@@3PAGA	00722368	10
 Source/D2Client/UI/npcmenu	?gNPCMenuMouseWheelOffsetY@?1??FindNextUnhandledMessage@npcmenu@UI@D2Client@@YIGF@Z@4PAGA	00727398	16
 Source/D2Client/Unit/Object	?INT_ARRAY_00727748@@3PAHA	00727748	84

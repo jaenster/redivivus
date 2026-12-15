@@ -255,74 +255,6 @@ EARLY = 0x74C6C8
 BSS_START = 0x74C700
 MESSAGE = 0x74C848
 PROCESS_HANDLE = 0x74C6F0
-SLOTS = {
-    0x7220B8: "?gnHirelingHeadSlotImageSizeWidth@?1??DrawInventory@",
-    0x7220C8: "_gnHirelingHeadSlotImageOffsetY",
-    0x7220D8: "?gHirelingRArmSlotImageOffsetT@?1??DrawInventory@",
-    0x7220E0: "?gHirelingRArmSlotImageOffsetV@?1??DrawInventory@",
-    0x7220E8: "?gHirelingRArmSlotImageOffsetZ@?1??DrawInventory@",
-    0x7220F0: "_gnHirelingRArmSlotImageOffsetX",
-    0x7220F8: "_gnInvLArmSlotImageOffsetX",
-}
-
-
-def slot_offsets(link, b, part, at):
-    """Keep zero-valued inventory coordinates with the initialized ones.
-
-    All seven belong to Inv.cpp. The probe verifies a spare zero word
-    after each preceding four-byte contribution before we use it.
-    """
-    if part.tu != "Source/D2Client/UI/Inv" or not part.symbol.startswith(SLOTS[part.addr]) or part.size != 4:
-        raise ValueError("Unexpected inventory coordinates")
-    keys = set(re.findall(r"^ 0003:\w+ +(_u\d+) +%08x +" % (part.addr - 4), link.map, re.M))
-    (sec,) = [s for pos, v, s, _, _, aux in b.symbols() if not aux and b.name(pos) in keys]
-    h = b.headers[sec - 1]
-    start = b.uint(h + 20)
-    if b.uint(h + 16) != 8 or b.uint(h + 32) or b.uint(start + 4):
-        raise ValueError("No spare word for X")
-    struct.pack_into("<Ih", b.data, at + 8, 4, sec)
-
-
-def order_interior_symbols(obj):
-    """Move the coordinate labels after the definitions of their new COMDATs.
-
-    LINK requires the auxiliary section symbol before any interior name.
-    Preserve the identities of the relocation targets, including debug info.
-    """
-    tail = []
-    ordinary = []
-    for at, v, s, k, cl, aux in obj.symbols():
-        if obj.name(at).startswith(tuple(SLOTS.values())):
-            if aux or cl != 3 or v != 4:
-                raise ValueError("Unexpected coordinate symbol")
-            tail.append(at)
-        else:
-            ordinary.extend(at + 18 * i for i in range(aux + 1))
-    if len(tail) != len(SLOTS):
-        raise ValueError("Missing coordinate symbol")
-    order = ordinary + tail
-    new = {(at - obj.table) // 18: i for i, at in enumerate(order)}
-
-    def update(at):
-        obj.put(at, new[obj.uint(at)])
-
-    for at, _, _, _, cl, aux in obj.symbols():
-        if aux and cl == 105:
-            update(at + 18)
-        elif aux and cl != 3:
-            raise ValueError("Unexpected auxiliary symbol")
-    for h in obj.headers:
-        rel = obj.uint(h + 24)
-        count = obj.uint(h + 32)
-        if count >= 65535:
-            raise ValueError("Unexpected line numbers or relocation overflow")
-        for j in range(count):
-            update(rel + 10 * j + 4)
-        if obj.data[h : h + 8].rstrip(b"\0") == b".sxdata":
-            p = obj.uint(h + 20)
-            for j in range(p, p + obj.uint(h + 16), 4):
-                update(j)
-    obj.data[obj.table : obj.table + 18 * obj.count] = b"".join(obj.data[at : at + 18] for at in order)
 
 
 def aggregate(files, link, planned):
@@ -409,9 +341,6 @@ def aggregate(files, link, planned):
                     # undefined external would still need a definition.
                     b.put(at + 8, 0)
                     continue
-                if part.addr in SLOTS:
-                    slot_offsets(link, b, part, at)
-                    continue
                 if part.addr in READ_ONLY:
                     prefix, span, key = READ_ONLY[part.addr]
                     if not name.startswith(prefix) or part.size != span or v != part.start:
@@ -435,8 +364,6 @@ def aggregate(files, link, planned):
                 symbols += struct.pack("<IIIhHBB", 0, 4 + len(strings), addr - start, 1, 0, 2, 0)
                 strings += name.encode("latin1") + b"\0"
                 log.append((name, addr))
-        if tu == "Source/D2Client/UI/Inv":
-            order_interior_symbols(b)
         if i is None:
             b.write(link.out / "obj" / (tu + ".obj"))
         else:
@@ -608,7 +535,7 @@ def place(link):
     readonly = [p.addr for p in allparts if p.addr in READ_ONLY]
     if sorted(readonly) != sorted(READ_ONLY):
         raise ValueError("Changed read-only zero-initializers")
-    remaining = [p for p in allparts if not p.dest and p.addr not in SLOTS and p.addr not in READ_ONLY]
+    remaining = [p for p in allparts if not p.dest and p.addr not in READ_ONLY]
     planned = plan(unused_storage(link, remaining, rows), BSS_START, link.out)
     ret = aggregate(files, link, planned)
     save_archive(link, paths)
