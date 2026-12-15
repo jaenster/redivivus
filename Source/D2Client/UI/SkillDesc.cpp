@@ -28,9 +28,6 @@
 #define max(a, b) (((a) > (b)) ? (a) : (b))
 #endif
 
-#define DEFAULT_SECURITY_COOKIE 0xBB40E64E
-
-
 #ifndef RECON_FPTD_pfnSkillDescWeaponDmgCalc
 #define RECON_FPTD_pfnSkillDescWeaponDmgCalc
 typedef void (__fastcall *pfnSkillDescWeaponDmgCalc)(D2UnitStrc * pUnit, int * pnParam, uint32_t * pnOut1, int32_t * dwParam0, uint32_t dwParam1, int32_t nParam, D2SkillStrc * pSkill, uint32_t dwParam2, D2UnitStrc * pUnit2);
@@ -158,23 +155,13 @@ D2QuestLogStrc * __fastcall InitMissileBuffers(D2QuestLogStrc * pQuestLog) {
 
 // 1.14d mac: 000dd54c
 uint16_t __fastcall GetStatNameString(int32_t nSkillId, int32_t nStatOffset) {
-    int nSkillDescId;
-    D2SkillDescTxt* pSkillDescTxt;
-    D2SkillsTxt* pSkillsTxt = nSkillId >= 0 && nSkillId < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + nSkillId : nullptr;
-    if (!pSkillsTxt) {
-      goto missing_stat_name;
-    }
-
-    nSkillDescId = (int)pSkillsTxt->skilldesc;
-    pSkillDescTxt = nSkillDescId >= 0 && nSkillDescId < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillDescSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkillDesc + nSkillDescId : nullptr;
+    D2SkillDescTxt* pSkillDescTxt = D2Common::Skills::GetSkillDescription(nSkillId);
     if (!pSkillDescTxt) {
-      goto missing_stat_name;
+      return 0x1506;
     }
 
-    return *(uint16_t*)(pSkillDescTxt->dmelem + nStatOffset * 2 - 0x18);
-
-    missing_stat_name:
-    return 0x1506;
+    const size_t nOffset = offsetof(D2SkillDescTxt, strName) + nStatOffset * sizeof(uint16_t);
+    return *(const uint16_t*)((const uint8_t*)pSkillDescTxt + nOffset);
 }
 
 static inline uint16_t GetSkillNameDescription(eD2Skills eSkill) {
