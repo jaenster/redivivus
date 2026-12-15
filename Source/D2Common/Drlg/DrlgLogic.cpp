@@ -461,8 +461,7 @@ void __fastcall AllocDrlgCoordList(D2RoomExStrc * pRoomEx) {
     pCoordList->pCoord->pRect.right = pRoomEx->sCoords.WorldSize.x + pRoomEx->sCoords.WorldPosition.x;
 }
 
-// pRoomEx in ESI, nY in ECX, nX in EDX: returns pCoord for a single-entry coord list (eFlags bit 0), otherwise the sCoordIndexGrid cell at the room-relative position. Halts (DrlgLogic.cpp line 668, ptLogicalRoomInfo) when the list is missing.
-// Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
+// The list grid is relative to the room origin in world coordinates.
 static D2_INLINE D2RoomCoordListStrc * __stdcall GetRoomCoordListAt(D2RoomExStrc * pRoomEx, int nX, int nY) {
     if (!pRoomEx->pDrlgCoordList) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 668);
@@ -478,9 +477,7 @@ static D2_INLINE D2RoomCoordListStrc * __stdcall GetRoomCoordListAt(D2RoomExStrc
     return DRLGLOGIC_GetCoordIndexCell(&pRoomEx->pDrlgCoordList->sCoordIndexGrid, nX, nY);
 }
 
-// pRoomEx in EDI, nX in ECX, nY in EAX: returns nIndex of the coord entry at that position (as in GetRoomCoordListAt), or -1. Halts (DrlgLogic.cpp line 668, ptLogicalRoomInfo) when the list is missing.
-// Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
-static int __stdcall GetRoomCoordIndexAt(D2RoomExStrc * pRoomEx, int nX, int nY) {
+static inline int __stdcall GetRoomCoordIndexAt(D2RoomExStrc * pRoomEx, int nX, int nY) {
     D2RoomCoordListStrc* pCoordEntry = GetRoomCoordListAt(pRoomEx, nX, nY);
     if (pCoordEntry) {
       return pCoordEntry->nIndex;
@@ -490,24 +487,7 @@ static int __stdcall GetRoomCoordIndexAt(D2RoomExStrc * pRoomEx, int nX, int nY)
 }
 
 int32_t __fastcall GetGridIndex(D2RoomExStrc * pRoomEx, int32_t nX, int32_t nY) {
-    D2RoomCoordListStrc* pCoordEntry;
-    D2DrlgCoordListStrc* pCoordList = pRoomEx->pDrlgCoordList;
-    if (!pCoordList) {
-      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x29c);
-      exit(-1);
-    }
-    if (pCoordList->eFlags & 1) {
-      pCoordEntry = pCoordList->pCoord;
-    } else {
-      nX = nX / 5 - pRoomEx->sCoords.WorldPosition.x;
-      nY = nY / 5 - pRoomEx->sCoords.WorldPosition.y;
-      pCoordEntry = DRLGLOGIC_GetCoordIndexCell(&pCoordList->sCoordIndexGrid, nX, nY);
-    }
-    if (pCoordEntry) {
-      return pCoordEntry->nIndex;
-    }
-
-    return -1;
+    return GetRoomCoordIndexAt(pRoomEx, nX / 5, nY / 5);
 }
 
 // Converts subtile coords to world coords and looks up coord list entry.
@@ -622,7 +602,5 @@ void __fastcall BuildRoomCoordList(D2RoomExStrc * pRoomEx, D2DrlgGridStrc * nOri
     FillTileGridFlags(pRoomEx);
     sLinkBorderCoordLists(pRoomEx);
 }
-
-static void * keep_0066cde0 = (0 ? (GetRoomCoordIndexAt(*(D2RoomExStrc * *)0, *(int *)0, *(int *)0), (void *)0) : (void *)0);
 
 } // namespace D2Common::Drlg::DrlgLogic
