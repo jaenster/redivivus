@@ -1695,7 +1695,7 @@ static BOOL __stdcall sCheckSkillTarget(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
 }
 
 // 1.14d mac: 0026beb5
-inline int32_t __fastcall CalcPerDelayInterval(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2SkillsTxt * pSkillData, eD2Skills eSkill, int32_t nSkillLvl) {
+D2_INLINE int32_t __fastcall CalcPerDelayInterval(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2SkillsTxt * pSkillData, eD2Skills eSkill, int32_t nSkillLvl) {
     int32_t nPerDelay = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillData->perdelay, eSkill, nSkillLvl);
     if (nPerDelay <= 5) {
       nPerDelay = 5;
