@@ -12,11 +12,16 @@ namespace crashy::NDebugHelp {
 // releases it on each return; the C++ EH frame and unwind entry of each holder are its destructor.
 class CDbgHelpLock {
   public:
-    CDbgHelpLock() { EnterCriticalSection(&gDbgHelpCritSect); }
+    CDbgHelpLock();
+    ~CDbgHelpLock();
+
     // codegen-chosen: the symbol-name lookup (00401f10) enters the section through its second
     // name, lpStackTraceLockEnter (src/win/DebugHelp.cpp), which gives the original's registers
     explicit CDbgHelpLock(LPCRITICAL_SECTION pLock) { EnterCriticalSection(pLock); }
-    ~CDbgHelpLock() { LeaveCriticalSection(&gDbgHelpCritSect); }
 };
+
+inline CDbgHelpLock::CDbgHelpLock() { EnterCriticalSection(&gDbgHelpCritSect); }
+
+inline CDbgHelpLock::~CDbgHelpLock() { LeaveCriticalSection(&gDbgHelpCritSect); }
 
 } // namespace crashy::NDebugHelp
