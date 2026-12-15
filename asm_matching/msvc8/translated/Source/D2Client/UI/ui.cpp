@@ -5769,116 +5769,40 @@ void __stdcall InitUI() {
       if (Fog::D2CheckExpansionGame()) {
         GAME::Game::CheckExpansion();
       }
-      if (gnUIFlagCount != 0x26) {
-        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1397);
-        exit(-1);
-      }
-      // codegen-chosen: an open scrolling text or a panel that keeps the game closed skips to the mini panel by jump
-      if (Text::IsScrollingTextActive()) {
-        goto init_mini_panel;
-      }
-      for (int eUI = UI_GAME; eUI < gnUIFlagCount; eUI++) {
-        if ((&GFX_bShowUIFlag.Game)[eUI] == 1) {
-          switch (gUIFlagDismissModeTable[eUI]->anDismissMode[0]) {
-            case 0:
-              break;
-            case 4: {
-              int32_t nInteractGuid;
-              if (npcmenu::GetInteractedUnitGuid(&nInteractGuid)) {
-                npcmenu::CloseNpcInteraction(nInteractGuid);
-              }
-              break;
-            }
-            case 1:
-              ui::SetUIFlag((eD2UIvars)eUI, UI_RESET, 0);
-              break;
-            case 2:
-              goto init_mini_panel;
-            default:
-              Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x13e6);
-              exit(-1);
-          }
+      if (ui::sHandleKeyInputAndDismiss(UI_SET, UI_GAME)) {
+        if (sCanChangePanel()) {
+          GFX_bShowUIFlag.Game = 1;
         }
-      }
-
-      D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
-      if (!pPlayer || (UnitGetType(pPlayer) == UNIT_PLAYER && !UNIT::CUnit::IsActive(pPlayer))) {
-        GFX_bShowUIFlag.Game = 1;
-      }
-      if (!bWasOn) {
-        if (GFX_bShowUIFlag.Game) {
-          _Message::RegisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), g_UIFlagInitDrawMouseDown, 4);
+        if (!bWasOn && GFX_bShowUIFlag.Game) {
+          ui::SetUiFlagInit(UI_GAME);
+        } else if (bWasOn && !GFX_bShowUIFlag.Game) {
+          ui::UnregisterHandlersForPanel(UI_GAME);
         }
-      } else {
-        if (!GFX_bShowUIFlag.Game) {
-          _Message::UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), g_UIFlagInitDrawMouseDown, 4);
-        }
+        Cursor::GetMouseX();
+        Cursor::GetMouseY();
       }
-      Cursor::GetMouseX();
-      Cursor::GetMouseY();
     }
 
-init_mini_panel:
     ToggleMiniPanel();
     {
       const BOOL bWasOn = GFX_bShowUIFlag.HelpScreenRedButton;
       if (Fog::D2CheckExpansionGame()) {
         GAME::Game::CheckExpansion();
       }
-      if (gnUIFlagCount != 0x26) {
-        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1397);
-        exit(-1);
-      }
-      if (Text::IsScrollingTextActive()) {
-        goto load_ui_resources;
-      }
-      for (int eUI = UI_GAME; eUI < gnUIFlagCount; eUI++) {
-        if ((&GFX_bShowUIFlag.Game)[eUI] == 1) {
-          BOOL bDismissed = TRUE;
-          switch (gUIFlagDismissModeTable[eUI]->anDismissMode[0x22]) {
-            case 0:
-              break;
-            case 4: {
-              int32_t nInteractGuid;
-              if (npcmenu::GetInteractedUnitGuid(&nInteractGuid)) {
-                npcmenu::CloseNpcInteraction(nInteractGuid);
-              }
-              break;
-            }
-            case 1:
-              ui::SetUIFlag((eD2UIvars)eUI, UI_RESET, 0);
-              break;
-            case 2:
-            case 3:
-              bDismissed = FALSE;
-              break;
-            default:
-              goto load_ui_resources;
-          }
-          if (!bDismissed) {
-            goto load_ui_resources;
-          }
+      if (ui::sHandleKeyInputAndDismiss(UI_SET, UI_HELPSCREENBTN)) {
+        if (sCanChangePanel()) {
+          GFX_bShowUIFlag.HelpScreenRedButton = 1;
         }
-      }
-
-      D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
-      if (!pPlayer || (UnitGetType(pPlayer) == UNIT_PLAYER && !UNIT::CUnit::IsActive(pPlayer))) {
-        GFX_bShowUIFlag.HelpScreenRedButton = 1;
-      }
-      if (!bWasOn) {
-        if (GFX_bShowUIFlag.HelpScreenRedButton) {
-          _Message::RegisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gsUIDrawFlagInit1, 2);
+        if (!bWasOn && GFX_bShowUIFlag.HelpScreenRedButton) {
+          ui::SetUiFlagInit(UI_HELPSCREENBTN);
+        } else if (bWasOn && !GFX_bShowUIFlag.HelpScreenRedButton) {
+          ui::UnregisterHandlersForPanel(UI_HELPSCREENBTN);
         }
-      } else {
-        if (!GFX_bShowUIFlag.HelpScreenRedButton) {
-          _Message::UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gsUIDrawFlagInit1, 2);
-        }
+        Cursor::GetMouseX();
+        Cursor::GetMouseY();
       }
-      Cursor::GetMouseX();
-      Cursor::GetMouseY();
     }
 
-load_ui_resources:
     wsprintfA(szPath, "%s\\UI\\CURSOR\\Pentspin", "DATA\\GLOBAL");
     gpUiCursorFocus16DC6 = Core::Archive::ImageLoadDC6Ex(szPath, 0);
     wsprintfA(szPath, "%s\\UI\\CURSOR\\focus16", "DATA\\GLOBAL");
