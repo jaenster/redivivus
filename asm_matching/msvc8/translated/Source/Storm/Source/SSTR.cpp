@@ -1489,10 +1489,12 @@ static uint32_t ISStrVPrintf(char * szFormat, size_t nSize, char * pBuffer, va_l
 uint32_t SStrPrintf(char * szOutput, uint32_t nSize, char * Format, ...) {
     va_list __va;
     va_start(__va, Format);
-    D2_CHECKS_BEGIN;
-    D2_CHECK(szOutput);
-    D2_CHECK(Format);
-    D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
+    int nArgsValid = -1;
+    STORM_CHECK(nArgsValid, szOutput);
+    STORM_CHECK(nArgsValid, Format);
+    if (!SErr::CheckParameters(nArgsValid)) {
+      return 0;
+    }
     uint32_t nWritten = ISStrVPrintf(Format, nSize, szOutput, __va);
     return nWritten;
 }
