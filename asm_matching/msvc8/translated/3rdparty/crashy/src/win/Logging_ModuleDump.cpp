@@ -7,7 +7,6 @@
 namespace crashy {
 static bool EnumModuleDebugInfo_TH32(int * pModuleList);
 
-namespace {
 struct EnumModuleData : D2FogDebugModuleTableStrc {
   EnumModuleData() {
     D2FogDebugModuleEntryStrc* pEntry = aEntries;
@@ -30,7 +29,6 @@ struct EnumModuleData : D2FogDebugModuleTableStrc {
     }
   }
 };
-} // namespace
 
 static void FormatModuleDebugInfo(char * szText, D2FogDebugModuleEntryStrc * pModule) {
     char szGuidStr[40];

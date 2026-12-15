@@ -6,7 +6,6 @@ alone cannot identify the original source file or archive boundaries.
 
 import csv
 import os
-import re
 import shutil
 import struct
 from pathlib import Path
@@ -150,19 +149,6 @@ def archive(dest, name, items):
     return lib, members
 
 
-def correct_logging_order(args, labels):
-    """Anonymous namespace decoration depends on the file compiled for LTCG."""
-    (arg,) = [k for k in args if k.startswith("/ORDER:@")]
-    path = Path(arg[8:])
-    (label,) = [s for s in labels if s.startswith("??0EnumModuleData@?A0")]
-    text, count = re.subn(
-        rb"\?\?0EnumModuleData@\?A0[^\r\n]+", lambda _: label.encode("latin1"), path.read_bytes()
-    )
-    if count != 1:
-        raise ValueError("Missing Logging constructor order key")
-    path.write_bytes(text)
-
-
 def packages(args, dest):
     crt = select(args, "libcmt.lib")[1]
     first = select(args, "00kernel32.lib")[1]
@@ -186,10 +172,8 @@ def packages(args, dest):
     for key, files in groups.items():
         lib, labels = archive(dest, key, files)
         inserts[key] = str(lib)
-        for path, names in labels:
-            if path.name == "Logging.il.obj":
-                correct_logging_order(args, names)
-            if key != "Crash":
+        if key != "Crash":
+            for _, names in labels:
                 anchor = next((k for k in names if not k.startswith(("??", "__", "@"))), names[0])
                 pending.append("/INCLUDE:" + anchor)
     at = next(i for i, x in enumerate(args) if x.endswith("binkw32.lib"))

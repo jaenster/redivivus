@@ -375,10 +375,6 @@ def compare_functions(original, built, link_map, report):
             previous_end = start + size
             name = row["symbol"]
             candidates = symbols.get(f"_r{start:06x}") or symbols.get(name, [])
-            if not candidates and name.startswith("??0EnumModuleData@"):
-                candidates = [
-                    va for key in symbols if key.startswith("??0EnumModuleData@") for va in symbols[key]
-                ]
             target = candidates[0] if len(candidates) == 1 else None
             rva = start - 0x400000
             left, right = original.get_data(rva, size), built.get_data(rva, size)

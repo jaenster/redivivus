@@ -150,9 +150,8 @@ so a function or such a global renamed in the tree needs no stand-in. It
 also runs the data audit into `audit/data-audit.tsv`, which pairs the
 definitions named after the tracked `evidence/data-audit.tsv` was made. The tracked
 `evidence/funcmap.tsv` only lists the addresses that the run's map must
-pair again. Anonymous namespace names can differ between directories:
-a map from another checkout can name the constructor at `00402fe0`
-differently and make an 86-byte function appear missing. To repeat the
+pair again. The constructor at `00402fe0` belongs to `crashy`, so VC8 uses
+the same decorated name in each build directory. To repeat the
 audit by hand, with `VC8_ORACLE` set to the executable, run
 
 ```powershell
@@ -698,9 +697,8 @@ Neither step copies the original Rich block or supplies product IDs.
 * [historical_groups.py](historical_groups.py) rebuilds two of the three
   whole-program logging fragments as one translation unit. That leaves
   the twelve whole-program objects of the record. LIB creates four
-  indexed archives. The builder checks each member against the input,
-  uses the actual anonymous
-  constructor name in the order file and excludes 20 units with no live
+  indexed archives. The builder checks each member against the input
+  and excludes 20 units with no live
   payload. [owners.tsv](owners.tsv) groups 17 global data fragments and
   16 template fragments with units in the same modules. The link has the
   512 C++ objects of the record. Nine additional sections or groups from

@@ -246,16 +246,11 @@ def expose_il(link):
         seen.extend(hits)
     if set(seen) != tags or len(seen) != 20:
         raise ValueError("Unexpected number of declarations")
-    # The anonymous namespace of this constructor depends on source path.
-    # Resolve it from the probe instead of carrying over the old name.
-    link.order = [k for k in link.order if not k.startswith("??0EnumModuleData@")]
 
 
 def place_head(link):
     names = compare.function_map(link.map)
-    ctor = next(k for k in names if k.startswith("??0EnumModuleData@"))
     early = {int(r["start"], 16): r["symbol"] for r in evidence("funcmap") if int(r["start"], 16) < HEAD_END}
-    early[0x402FE0] = ctor
     if len(early) != 109 or any(len(names[k]) != 1 for k in early.values()):
         raise ValueError("Missing or ambiguous crashy symbols")
     pos = link.order.index("??3@YAXPAX@Z")

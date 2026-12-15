@@ -209,15 +209,12 @@ def link(vc, directory, objects, support, third_party, options=()):
 
 
 def targets_for_order(link_map):
-    # Anonymous namespace hashes depend on the compiler's source path.
-    ctor = re.search(r"\?\?0EnumModuleData@\?A0x\w+@crashy@\S+", link_map)[0]
     targets = {}
     for entry in evidence("funcmap"):
         va = int(entry["start"], 16)
         if va >= 0x6C9BF0:  # .text$x and later subsections have their own ordering
             continue
-        name = entry["symbol"]
-        targets[va] = entry["tu"], ctor if name.startswith("??0EnumModuleData@") else name
+        targets[va] = entry["tu"], entry["symbol"]
     # Additional small functions in the byte-aligned D2Hell run have source
     # sidecar entries but no separate audited function boundary.
     tu = "Source/D2Hell/D2HellRoot"
