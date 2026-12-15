@@ -286,10 +286,9 @@ static inline BOOL IsUnitTargetable(D2UnitStrc * pUnit) {
         return UnitGetMode(pUnit) != eD2PlayerAnimMode_ns::Death && UnitGetMode(pUnit) != eD2PlayerAnimMode_ns::Dead;
       case UNIT_MONSTER:
         return UnitGetMode(pUnit) != eD2MonsterAnimMode_ns::Death && UnitGetMode(pUnit) != eD2MonsterAnimMode_ns::Dead;
-      case UNIT_OBJECT:
-        return FALSE;
       case UNIT_MISSILE:
         return TRUE;
+      case UNIT_OBJECT:
       case UNIT_ITEM:
         return FALSE;
     }
