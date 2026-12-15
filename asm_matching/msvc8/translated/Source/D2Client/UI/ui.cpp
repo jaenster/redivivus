@@ -3812,16 +3812,12 @@ static D2_INLINE uint32_t sHandleKeyInputAndDismiss(int32_t nKeyAction, int32_t 
     DWORD dwTickCount;
     D2UnitStrc* pPlayerUnit_lcl;
     uint32_t bTextScrolling;
-    BOOL bGotInteractGuid;
-    int32_t nInteractGuid;
     if (gnUIFlagCount != 0x26) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1397);
       exit(-1);
     }
 
-    eD2UIvars eCurrentUI;
-    eCurrentUI = UI_GAME;
-    if (!(!nKeyAction || nKeyAction == 2 && !(&Draw::GFX_bShowUIFlag.Game)[nUIFlagToCheck])) {
+    if (nKeyAction != UI_SET && (nKeyAction != UI_TOGGLE || (&Draw::GFX_bShowUIFlag.Game)[nUIFlagToCheck])) {
       return 1;
     }
     if (nUIFlagToCheck == 5 || nUIFlagToCheck == 9) {
@@ -3863,43 +3859,33 @@ static D2_INLINE uint32_t sHandleKeyInputAndDismiss(int32_t nKeyAction, int32_t 
     if (bTextScrolling && nUIFlagToCheck != 10 && nUIFlagToCheck != 0x13 && nUIFlagToCheck != 0x11 && nUIFlagToCheck != 6 && nUIFlagToCheck != 7) {
       return 0;
     }
-    if (gnUIFlagCount <= 0) {
-      return 1;
-    }
 
-    do {
+    for (eD2UIvars eCurrentUI = UI_GAME; (int)eCurrentUI < gnUIFlagCount; ++eCurrentUI) {
       if ((&Draw::GFX_bShowUIFlag.Game)[eCurrentUI] == 1) {
-        if (false) {
-          default_case:
-          if (nUIFlagToCheck) {
-            return 0;
-          }
-          Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x13e6);
-          exit(-1);
-        }
-
         switch (gUIFlagDismissModeTable[eCurrentUI]->anDismissMode[nUIFlagToCheck]) {
           case 0:
             break;
           case 2:
             return 0;
-          default:
-            goto default_case;
-          case 4:
-            bGotInteractGuid = npcmenu::GetInteractedUnitGuid(&nInteractGuid);
-          if (bGotInteractGuid) {
-            npcmenu::CloseNpcInteraction(nInteractGuid);
+          case 4: {
+            int32_t nInteractGuid;
+            if (npcmenu::GetInteractedUnitGuid(&nInteractGuid)) {
+              npcmenu::CloseNpcInteraction(nInteractGuid);
+            }
+            break;
           }
-
-          break;
           case 1:
             SetUIFlag(eCurrentUI, UI_RESET, 0);
-          break;
+            break;
+          default:
+            if (nUIFlagToCheck != UI_GAME) {
+              return 0;
+            }
+            Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x13e6);
+            exit(-1);
         }
       }
-
-      eCurrentUI += UI_INVENTORY;
-    } while ((int)eCurrentUI < gnUIFlagCount);
+    }
 
     return 1;
 }
