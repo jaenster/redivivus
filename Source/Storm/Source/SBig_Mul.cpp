@@ -137,7 +137,7 @@ static_assert(sizeof(SBigMulStack) == sizeof(BigStack) && offsetof(SBigMulStack,
 // @module-history Pass 5 established the module: this function sits in the contiguous COMDAT run 00420eb0-00421d80 that SBig.cpp instantiates, and it was moved out of D2Client::WindowHandle into Storm::Source::SBig with a mechanical WND_ -> SBIG_ prefix swap, its descriptive tail left unverified. Pass 6 bound the tail.
 // @oracle-method NOUN CORRECTION ONLY. Reads a limb at an offset. Tail unchanged and unverified.
 // @struct The container header is {+0 m_alloc, +4 m_count, +8 m_data, +0xc m_chunk}. BigBuffer extends it with {+0x10 m_offset}, proven by the oracle's .Count__9BigBuffer being m_count - m_offset. The Ghidra type still called D2WndBitSetStrc IS BigBuffer; it is not a bitset. Chunk cap = 256/sizeof(element).
-__attribute__((noinline)) uint32_t __thiscall BigBufferGetWord(BigBuffer * pThis, int32_t nOffset) {
+uint32_t __thiscall BigBufferGetWord(BigBuffer * pThis, int32_t nOffset) {
     if (pThis->nStartWord + nOffset < pThis->nCount) {
       return pThis->pData[pThis->nStartWord + nOffset];
     }
