@@ -254,8 +254,6 @@ static inline uint32_t __stdcall sPlaceItemInBelt(::SGAMEDATA * pGame, int32_t b
 }
 
 static D2UnitStrc * __stdcall sCreateStartItemUnit(::SGAMEDATA * pGame, int32_t nItemIndex, int32_t nItemClassId, D2CharStatsTxt * pTemplateTxt, D2UnitStrc * pUnit) {
-    BOOL bIsStackable;
-    int nValue;
     if (!pUnit) {
       return nullptr;
     }
@@ -270,20 +268,19 @@ static D2UnitStrc * __stdcall sCreateStartItemUnit(::SGAMEDATA * pGame, int32_t 
         D2Common::Stats::StatsEx::FreeStatList(&pStatList->sStatList);
       }
       if (!nItemIndex && pTemplateTxt->StartSkill >= 0 && (int)pTemplateTxt->StartSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount) {
-        // codegen-chosen: the unit's null guards spelled out on the allocation arguments
         pStatList = D2Common::Stats::StatsEx::GetStatList(pCreatedItem, STATE_none, 0x40);
         if (!pStatList) {
-          pStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(!pCreatedItem ? nullptr : pCreatedItem->pMemory, 0x40, 0, UNIT_ITEM, !pCreatedItem ? -1 : UnitGetId(pCreatedItem));
+          pStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(D2Common::Units::GetMemPool(pCreatedItem), 0x40, 0,
+            UNIT_ITEM, D2Common::Units::GetGUIDInline(pCreatedItem));
           D2Common::Stats::StatsEx::AttachStatListToUnit(pCreatedItem, pStatList, 1);
         }
 
         D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatList, UNITSTAT_item_singleskill, 1, (uint32_t)(uint16_t)pTemplateTxt->StartSkill);
       }
 
-      bIsStackable = D2Common::ITEMS::Items::IsStackable(pCreatedItem);
-      if (bIsStackable) {
-        nValue = D2Common::ITEMS::Items::GetMaxStack(pCreatedItem);
-        D2Common::Stats::StatsEx::SetUnitStat(pCreatedItem, UNITSTAT_quantity, nValue, 0);
+      if (D2Common::ITEMS::Items::IsStackable(pCreatedItem)) {
+        const int nMaxStack = D2Common::ITEMS::Items::GetMaxStack(pCreatedItem);
+        D2Common::Stats::StatsEx::SetUnitStat(pCreatedItem, UNITSTAT_quantity, nMaxStack, 0);
       }
     }
 
