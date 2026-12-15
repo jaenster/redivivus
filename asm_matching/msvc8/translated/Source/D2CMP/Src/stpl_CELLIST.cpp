@@ -591,7 +591,7 @@ template<> __declspec(noinline) inline void TSGrowableArray<CELLIST>::Destructor
     Storm::Source::SMem::SMemFree(this->m_data, D2CMP::SRC::CelCmp::CELLIST::gszTypeNameCELLIST, -2, 0);
 }
 
-template<> __declspec(noinline) inline void TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, STPL_CHUNK_LINK_OFFSET>::Clear() {
+template<> void TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, STPL_CHUNK_LINK_OFFSET>::Clear() {
     while (TSHashObjectChunk<::CELLIST, HASHKEY_NONE>* pObject = (intptr_t)this->m_terminator.m_next > 0 ? (TSHashObjectChunk<::CELLIST, HASHKEY_NONE>*)this->m_terminator.m_next : nullptr) {
       TSLink<TSHashObjectChunk<::CELLIST, HASHKEY_NONE>>* pLink = &pObject->m_link;
       if (pLink->m_prevlink) {
