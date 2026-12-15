@@ -101,15 +101,15 @@ void __fastcall AllocTxtMonmode(D2PoolManagerStrc * pMemory) {
 // @sourcefile .\DATATBLS\TokTbls.cpp
 // 1.14d mac: 0014b4c6
 void __fastcall AllocTxtObjtypeObjmode(D2PoolManagerStrc * pMemory) {
-    int nObjModeSize;
-    int nObjTypeSize;
-    D2BinFieldInputStrc obj[3] = {
+    D2BinFieldInputStrc obj[] = {
       {"name", FIELDTYPE_ASCII, 0x1f, 0, 0},
-      {"token", FIELDTYPE_RAW4, 0, 0x20, 0},
+      {"token", FIELDTYPE_RAW4, 0, offsetof(D2ObjTypeTxt, token), 0},
       {"end", FIELDTYPE_END, 0, 0, 0}
     };
-    D2ObjTypeTxt* pTxtObjType_lcl = (D2ObjTypeTxt*)DataTbls::CompileTxt(pMemory, "objtype", obj, &nObjTypeSize, 0x34);
-    D2ObjModeTxt* pTxtObjMode_lcl = (D2ObjModeTxt*)DataTbls::CompileTxt(pMemory, "objmode", obj, &nObjModeSize, 0x34);
+    int nObjTypeSize;
+    D2ObjTypeTxt* pTxtObjTypeRows = (D2ObjTypeTxt*)DataTbls::CompileTxt(pMemory, "objtype", obj, &nObjTypeSize, sizeof(D2ObjTypeTxt));
+    int nObjModeSize;
+    D2ObjModeTxt* pTxtObjModeRows = (D2ObjModeTxt*)DataTbls::CompileTxt(pMemory, "objmode", obj, &nObjModeSize, sizeof(D2ObjModeTxt));
     uint32_t nTotalSize = nObjModeSize + nObjTypeSize;
     D2ObjTypeTxt* pTxtObjType2 = (D2ObjTypeTxt*)D2_ALLOC_POOL_AT(nullptr, nTotalSize * sizeof(D2ObjTypeTxt), ".\\DATATBLS\\TokTbls.cpp", 0x94);
     if (!pTxtObjType2) {
@@ -117,11 +117,11 @@ void __fastcall AllocTxtObjtypeObjmode(D2PoolManagerStrc * pMemory) {
       exit(-1);
     }
 
-    memcpy(pTxtObjType2, pTxtObjType_lcl, nObjTypeSize * sizeof(D2ObjTypeTxt));
+    memcpy(pTxtObjType2, pTxtObjTypeRows, nObjTypeSize * sizeof(D2ObjTypeTxt));
     D2ObjModeTxt* pModes = (D2ObjModeTxt*)(pTxtObjType2 + nObjTypeSize);
-    memcpy(pModes, pTxtObjMode_lcl, nObjModeSize * sizeof(D2ObjModeTxt));
-    DataTbls::UnloadBin(pTxtObjType_lcl);
-    DataTbls::UnloadBin(pTxtObjMode_lcl);
+    memcpy(pModes, pTxtObjModeRows, nObjModeSize * sizeof(D2ObjModeTxt));
+    DataTbls::UnloadBin(pTxtObjTypeRows);
+    DataTbls::UnloadBin(pTxtObjModeRows);
     pTxtObjMode = pModes;
     pTxtObjTypeMode = pTxtObjType2;
     pTxtObjType = pTxtObjType2;
