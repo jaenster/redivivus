@@ -612,13 +612,16 @@ static inline void BigBuffer_Assign(BigBuffer * pDest, BigBuffer * pSrc) {
     pDest->nStartWord = pSrc->nStartWord;
 }
 
-// The same assignment with the source limbs read into a {data, count} view first, which frees the
-// source pointer's register for the count. codegen-chosen: volatile view loads at the sites that need them
+// The source digits and their count, captured together before the copy.
+struct SBigDigitView {
+    uint32_t * pData;
+    uint32_t nCount;
+};
+
 static inline void BigBuffer_AssignView(BigBuffer * pDest, BigBuffer * pSrc) {
     if (pDest != pSrc) {
-      uint32_t* const pData = *(uint32_t* const volatile*)&pSrc->pData;
-      const uint32_t nCount = *(const volatile uint32_t*)&pSrc->nCount;
-      vc8_thiscall(TSBaseArrayUiCopy)((TSGrowableArray_Ui*)pDest, nCount, pData);
+      const SBigDigitView tView = { pSrc->pData, pSrc->nCount };
+      vc8_thiscall(TSBaseArrayUiCopy)((TSGrowableArray_Ui*)pDest, tView.nCount, tView.pData);
     }
     pDest->nGrowStep = pSrc->nGrowStep;
     pDest->nStartWord = pSrc->nStartWord;
@@ -2528,12 +2531,6 @@ static inline uint32_t & SBigAtExpanded(BigBuffer * pBig, uint32_t nIndex) {
     SBigGrowToFit(pBig, pBig->nStartWord + nIndex);
     return pBig->pData[pBig->nStartWord + nIndex];
 }
-
-// A view of a digit array: its data and its count.
-struct SBigDigitView {
-    uint32_t * pData;
-    uint32_t nCount;
-};
 
 // BigBuffer's digit nIndex for writing, grown through the out-of-line GrowToIndex.
 static inline uint32_t & SBigRef(BigBuffer * pBig, int nIndex) {
