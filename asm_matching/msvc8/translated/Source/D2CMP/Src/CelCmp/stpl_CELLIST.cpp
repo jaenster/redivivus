@@ -195,7 +195,7 @@ template<> void TSGrowableArray<TSExplicitList<CELLIST, -572662307>>::Destructor
 }
 
 // 1.14d mac: 001af15c
-template<> __declspec(noinline) inline uint32_t TSExportTableSimple<CELLIST, HCELLIST__*, 0>::GenerateUniqueHandle() {
+template<> uint32_t TSExportTableSimple<CELLIST, HCELLIST__*, 0>::GenerateUniqueHandle() {
     while (true) {
       uint32_t& nSequence = this->nSequence;
       const uint32_t nHandle = ++nSequence;
