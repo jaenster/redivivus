@@ -18,17 +18,6 @@
 
 namespace D2Common::DATATBLS::ItemTbls {
 
-#ifndef D2_DEFINED_INLINE_00483440
-#define D2_DEFINED_INLINE_00483440
-__attribute__((noinline)) inline D2SetItemsTxt * __fastcall GetSetItemsLine(int32_t nSetItemId) {
-    if (nSetItemId >= 0 && nSetItemId < ITEMS::Items::sgptDataTable->nTxtSetItemsSize) {
-      return ITEMS::Items::sgptDataTable->pTxtSetItems + nSetItemId;
-    }
-
-    return nullptr;
-}
-#endif // D2_DEFINED_INLINE_00483440
-
 #ifndef D2_DEFINED_INLINE_00483470
 #define D2_DEFINED_INLINE_00483470
 inline D2UniqueItemsTxt * __fastcall InvGetUniqueItemsTxtLine(int32_t nFileIndex) {
