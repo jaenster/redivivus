@@ -895,7 +895,8 @@ void __fastcall CltRecalcAllEquippedItems(D2SCmdItemUpdateModifiersStrc * pBytes
     RecalcAllEquippedItemsThunk(pUnit);
 }
 
-static void RecalcAllEquippedItemsThunk2(D2UnitStrc * pUnit) {
+// The second pass of the equipment update, also used by the 0x48 handler.
+static inline void RecalcAllEquippedItemsThunk2(D2UnitStrc * pUnit) {
     sRecalcAllEquippedItemsEBX(pUnit);
 }
 
@@ -906,7 +907,7 @@ void __fastcall CltRecalcAllEquippedItems2(D2SCmdItemUpdateRequirementsMetStrc *
       return;
     }
 
-    sRecalcAllEquippedItemsEBX(pUnit);
+    RecalcAllEquippedItemsThunk2(pUnit);
 }
 
 // 1.14d mac: 001021fc
@@ -1813,7 +1814,7 @@ void __fastcall HandleItemEquip(uint8_t * pBytes) {
     }
 
     RecalcAllEquippedItemsThunk(pOwnerUnit);
-    sRecalcAllEquippedItemsEBX(pOwnerUnit);
+    RecalcAllEquippedItemsThunk2(pOwnerUnit);
     UI::ui::SendMouseMoveMessage();
     RemoveUninterruptableState(pItem);
     if (!pItem) {
@@ -1945,7 +1946,7 @@ void __fastcall HandleItemIndirectSwapBodyItem(uint8_t * pBytes) {
     sSaveWeaponHandClassId(pNewItem, stItemDetails.nBodyLoc);
     sApplySocketableAndEquipStats(pNewItem, pOwnerUnit, 0);
     RecalcAllEquippedItemsThunk(pOwnerUnit);
-    sRecalcAllEquippedItemsEBX(pOwnerUnit);
+    RecalcAllEquippedItemsThunk2(pOwnerUnit);
     UI::ui::SendMouseMoveMessage();
     RemoveUninterruptableState(pNewItem);
 }
@@ -2012,7 +2013,7 @@ void __fastcall HandleItemUnequip(uint8_t * pBytes) {
         D2Common::INVENTORY::Inventory::SetCursorItem(pInventory, pItem);
         Cursor::ItemSetItemOnHand(D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pInventory));
         RecalcAllEquippedItemsThunk(pOwnerUnit);
-        sRecalcAllEquippedItemsEBX(pOwnerUnit);
+        RecalcAllEquippedItemsThunk2(pOwnerUnit);
         bToCursor = 1;
       } else {
         CUnit::RemoveObjectFromServerObjectTable(pPacket->nItemGUID, UNIT_ITEM);
@@ -2078,7 +2079,7 @@ void __stdcall HandleSwapBodyEquipItem(uint8_t * pPacket, D2UnitDataItemDetailsS
     Engine::Gfx::SetAllGfxInfoFlags(pOwnerUnit, 0);
     sApplySocketableAndEquipStats(pItem, pOwnerUnit, 0);
     RecalcAllEquippedItemsThunk(pOwnerUnit);
-    sRecalcAllEquippedItemsEBX(pOwnerUnit);
+    RecalcAllEquippedItemsThunk2(pOwnerUnit);
     sSaveWeaponHandClassId(pItem, pItemDetails->nBodyLoc);
     Engine::Gfx::LoadUnitModeCof(pOwnerUnit, 0);
     UI::ui::SendMouseMoveMessage();
@@ -2219,13 +2220,13 @@ static void __stdcall sHandleWeaponSwitchItems(D2UnitDataItemDetailsStrc * pUnit
 
     if (pUnitDataItemDetails->nBodyLoc != BODYLOC_R_ARM && pUnitDataItemDetails->nBodyLoc != BODYLOC_L_ARM) {
       RecalcAllEquippedItemsThunk(pOwnerUnit);
-      sRecalcAllEquippedItemsEBX(pOwnerUnit);
+      RecalcAllEquippedItemsThunk2(pOwnerUnit);
     } else {
       D2Common::INVENTORY::Inventory::UpdatePrimaryWeapon(pInventory, pNewItem);
       Engine::Gfx::SetAllGfxInfoFlags(pOwnerUnit, '\0');
       sApplySocketableAndEquipStats(pNewItem, pOwnerUnit, 0);
       RecalcAllEquippedItemsThunk(pOwnerUnit);
-      sRecalcAllEquippedItemsEBX(pOwnerUnit);
+      RecalcAllEquippedItemsThunk2(pOwnerUnit);
       sSaveWeaponHandClassId(pNewItem, pUnitDataItemDetails->nBodyLoc);
       Engine::Gfx::LoadUnitModeCof(pOwnerUnit, 0);
     }
@@ -2849,7 +2850,7 @@ void __fastcall HandleItemAutoUnequip(uint8_t * pPacketData) {
             pItem = D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pInventory);
             Cursor::ItemSetItemOnHand(pItem);
             RecalcAllEquippedItemsThunk(pOwnerUnit);
-            sRecalcAllEquippedItemsEBX(pOwnerUnit);
+            RecalcAllEquippedItemsThunk2(pOwnerUnit);
             RemoveUninterruptableState(pBodyItem);
             return;
           }
@@ -2987,7 +2988,7 @@ void __fastcall HandleItemMoveToBodyLoc(uint8_t * pPacket) {
     Engine::Gfx::LoadUnitModeCof(pUnit, 0);
     sApplySocketableAndEquipStats(pItem, pUnit, 0);
     RecalcAllEquippedItemsThunk(pUnit);
-    sRecalcAllEquippedItemsEBX(pUnit);
+    RecalcAllEquippedItemsThunk2(pUnit);
     RemoveUninterruptableState(pItem);
 }
 
@@ -3107,7 +3108,7 @@ D2UnitStrc * __fastcall HandleItemUpdateStats(uint8_t * pbPacket) {
 
       sApplySocketableAndEquipStats(pItem, pUnit, 0);
       RecalcAllEquippedItemsThunk(pUnit);
-      sRecalcAllEquippedItemsEBX(pUnit);
+      RecalcAllEquippedItemsThunk2(pUnit);
       UI::ui::SendMouseMoveMessage();
     } else if (pUnit == pLocalPlayer) {
       if (nAnimMode == 2) {
@@ -3187,7 +3188,5 @@ void __fastcall HandleServerItemAction(D2SCmdSetItemUnusedStrc * pPacket) {
 
     RemoveUninterruptableState(pUnit);
 }
-
-static void * keep_004c1be0 = (0 ? (RecalcAllEquippedItemsThunk2(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
 
 }} // namespace D2Client::UNIT
