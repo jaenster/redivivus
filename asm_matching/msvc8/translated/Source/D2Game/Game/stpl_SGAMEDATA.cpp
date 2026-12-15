@@ -22,7 +22,7 @@ template<> void TSExportTableSync<SGAMEDATA, HSGAMEDATA__*, HSGAMEDATALOCK__*, C
 
 // Unlinks a SGAMEDATA from up to two intrusive hash-table chains (pHashLink1/pHashLink2 with their corresponding nHashLinkOffset fields). For each non-null link, computes the back-pointer using the stored offset, patches the predecessor's next pointer to skip this node, then zeroes the game's own link field and offset. Called during game teardown to remove the game from name/token lookup tables before freeing memory.
 // 1.14d mac: 001af0c4 TSHashTable<SGAMEDATA, HASHKEY_NONE>::Unlink
-template<> __declspec(noinline) inline void TSHashTable<SGAMEDATA, HASHKEY_NONE>::Unlink(::SGAMEDATA * pNode) {
+template<> void TSHashTable<SGAMEDATA, HASHKEY_NONE>::Unlink(::SGAMEDATA * pNode) {
     if (pNode->m_linktoslot.m_next) {
       TSLink<::SGAMEDATA>* pLink = &pNode->m_linktoslot;
       TSLink<::SGAMEDATA>* pPrevLink = pLink->m_prevlink;
