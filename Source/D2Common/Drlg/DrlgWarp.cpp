@@ -161,7 +161,7 @@ void __fastcall UpdateWarpRoomExDeselect(D2RoomExStrc * pRoomEx, eD2LevelId eLev
 
 // The seed roll of SEED_RollLimitedRandomNumber, written with the high word read first.
 // codegen-chosen: this operand order decides the spawn point walk's registers below
-static D2_FORCEINLINE uint32_t DRLGSPAWN_RollSeedLimited(D2SeedStrc * pSeed, int nMax) {
+static inline uint32_t DRLGSPAWN_RollSeedLimited(D2SeedStrc * pSeed, int nMax) {
     if (nMax <= 0) {
       return 0;
     }
