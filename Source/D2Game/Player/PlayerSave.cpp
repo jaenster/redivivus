@@ -1575,6 +1575,7 @@ int __fastcall PlrSaveRestoreItemsFromStream(::SGAMEDATA * pGame, D2UnitStrc * p
       nStreamSize -= nRead + 2;
       pStreamPos += nRead;
       nBytesRead += nRead + 2;
+      bool bDuplicate = false;
       for (int nCacheIdx = 0; nCacheIdx < nCached; nCacheIdx++) {
         if (*(uint32_t*)sItemRecord.szCode == aDupeCache[nCacheIdx].dwCode && sItemRecord.dwFileIndex == aDupeCache[nCacheIdx].dwFileIndex && sItemRecord.nItemLevel == aDupeCache[nCacheIdx].nItemLevel
             && sItemRecord.nInitSeed == aDupeCache[nCacheIdx].nInitSeed && sItemRecord.nModSeed == aDupeCache[nCacheIdx].nModSeed) {
@@ -1592,7 +1593,8 @@ int __fastcall PlrSaveRestoreItemsFromStream(::SGAMEDATA * pGame, D2UnitStrc * p
             nBytesRead += nRead + 2;
           }
 
-          goto next_item;
+          bDuplicate = true;
+          break;
         }
 
         // A record is cached only from inside this scan, and the scan never runs on an empty cache,
@@ -1603,6 +1605,10 @@ int __fastcall PlrSaveRestoreItemsFromStream(::SGAMEDATA * pGame, D2UnitStrc * p
         aDupeCache[nCached].nInitSeed = sItemRecord.nInitSeed;
         aDupeCache[nCached].nModSeed = sItemRecord.nModSeed;
         nCached++;
+      }
+
+      if (bDuplicate) {
+        continue;
       }
 
       nSockets = 0;
@@ -1641,8 +1647,6 @@ int __fastcall PlrSaveRestoreItemsFromStream(::SGAMEDATA * pGame, D2UnitStrc * p
           return nResult;
         }
       }
-
-      next_item:;
     }
 
     *pBytesRead = nBytesRead;
