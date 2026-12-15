@@ -23,7 +23,6 @@ D2_INLINE uint32_t __stdcall IsDebuggerPresent() {
 namespace crashy::NDebugHelp {
 
 void __stdcall DebuggerSetThreadName() {
-    void* pSavedEsp;
     if (crashy::IsDebuggerPresent()) {
       THREADNAME_INFO tThreadNameInfo;
       tThreadNameInfo.dwType = 0x1000;
