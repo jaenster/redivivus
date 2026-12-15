@@ -74,7 +74,7 @@ inline int32_t __fastcall MonStatsGetBaseId(D2UnitStrc * pUnit) {
 }
 
 // The parameter arrives in a whole register; typing it from the single byte the body reads made the decompiler splice the indeterminate upper bytes back in as an uninitialised local, which then indexed an array with garbage in its high bits.
-__declspec(noinline) inline BOOL __fastcall MonStatsMonStats2GetFlagsByBitOffset(int32_t nMonStatsId, TXTMonStats2Field0x04DWORD nBitOffset) {
+inline BOOL __fastcall MonStatsMonStats2GetFlagsByBitOffset(int32_t nMonStatsId, TXTMonStats2Field0x04DWORD nBitOffset) {
     D2MonStats2Txt* pMonStatsExTxt = nullptr;
     if (nMonStatsId >= 0 && nMonStatsId < ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
       int nMonStats2Id = (int)ITEMS::Items::sgptDataTable->pTxtMonStats[nMonStatsId].MonStatsEx;

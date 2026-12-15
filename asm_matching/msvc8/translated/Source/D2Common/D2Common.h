@@ -4476,7 +4476,7 @@ inline struct D2MonStats2Txt * __fastcall MonStatsGetMonStats2(int32_t nClassId)
 inline BOOL __fastcall MonStatsGetFlagsByBitOffset(int32_t nMonStatsId, TxtMonStatsField0x0c nBitOffset);
 inline int32_t __fastcall MonStatsGetBaseId(struct D2UnitStrc * pUnit);
 // The parameter arrives in a whole register; typing it from the single byte the body reads made the decompiler splice the indeterminate upper bytes back in as an uninitialised local, which then indexed an array with garbage in its high bits.
-__declspec(noinline) inline BOOL __fastcall MonStatsMonStats2GetFlagsByBitOffset(int32_t nMonStatsId, TXTMonStats2Field0x04DWORD nBitOffset);
+inline BOOL __fastcall MonStatsMonStats2GetFlagsByBitOffset(int32_t nMonStatsId, TXTMonStats2Field0x04DWORD nBitOffset);
 inline int32_t __fastcall CheckClassId(int32_t nClassId);
 inline uint32_t __fastcall GetSomeMonsterStatFlag(int32_t nMonsterClassId, uint32_t nStatBitIndex);
 inline int32_t __fastcall CheckMonStatId(int32_t nMonStatsId);
