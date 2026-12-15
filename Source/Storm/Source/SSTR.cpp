@@ -1588,14 +1588,15 @@ uint32_t __stdcall SStrToUnsigned(char * szText) {
 // @sourcefile-storm .\SOURCE\SSTR.CPP  (first-party: SStrDup's own SMemAlloc call site names it)
 // @wasnamed SSTR_ExtractQuotedToken
 void __stdcall SStrTokenize(char * * ppszCursor, char * szTokenOut, uint32_t nMaxLen, char * szDelimiters, uint32_t * pbWasQuoted) {
-    D2_CHECKS_BEGIN;
-    D2_CHECK(ppszCursor);
+    int nArgsValid = -1;
+    STORM_CHECK(nArgsValid, ppszCursor);
     D2_CHECKS_ASSUME_(ppszCursor);
-    D2_CHECK(*ppszCursor);
-    D2_CHECKS_ASSUME_(*ppszCursor);
-    D2_CHECK(szTokenOut || !nMaxLen);
-    D2_CHECK(szDelimiters);
-    D2_CHECKS_END_VOID(SErr::SErrSetLastError(0x57));
+    STORM_CHECK(nArgsValid, *ppszCursor);
+    STORM_CHECK(nArgsValid, szTokenOut || !nMaxLen);
+    STORM_CHECK(nArgsValid, szDelimiters);
+    if (!SErr::CheckParameters(nArgsValid)) {
+      return;
+    }
 
     BOOL bHasQuoteDelim = SStrChr(szDelimiters, '\"') != nullptr;
     char* pRead = *ppszCursor;
