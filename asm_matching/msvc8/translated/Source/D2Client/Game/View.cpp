@@ -394,8 +394,8 @@ static inline uint32_t VIEW_SeedStepFrom(D2SeedStrc * pSeed, uint32_t nLow, uint
 }
 
 // A seeded roll below nMax (0 for an empty range); modulo for other sizes, a mask for powers of two.
-// codegen-chosen: forced-inline roll that reads both seed words before the power-of-two test
-static D2_FORCEINLINE uint32_t VIEW_SeedRollBelow(D2SeedStrc * pSeed, int32_t nMax) {
+// codegen-chosen: read both seed words before testing for a power of two
+static inline uint32_t VIEW_SeedRollBelow(D2SeedStrc * pSeed, int32_t nMax) {
     if (nMax <= 0) {
       return 0;
     }
