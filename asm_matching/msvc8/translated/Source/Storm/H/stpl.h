@@ -555,7 +555,6 @@ template<> uint32_t * __fastcall TSExplicitList<SGAMEDATA, -572662307>::TSLinkCo
 // Unlinks pNode from this list and clears its link.
 // Byte-identical to TSExplicitList<CELLIST,..>::UnlinkNode 006022a0; T not proven (no xrefs), filed with the SGAMEDATA block.
 template<> void TSExplicitList<SGAMEDATA, -572662307>::UnlinkNode(::SGAMEDATA * pNode);
-template<> __declspec(noinline) inline void TSExplicitList<SGAMEDATA, -572662307>::UnlinkAll();
 template<> StormLinkedListStrc * __fastcall TSExplicitList<SGAMEDATA, -572662307>::TSListConstructor(StormLinkedListStrc * pList);
 template<> void TSExplicitList<SGAMEDATA, -572662307>::HashObjectDestructorThunk();
 template<> void TSExplicitList<SGAMEDATA, -572662307>::PlacementConstructor();
