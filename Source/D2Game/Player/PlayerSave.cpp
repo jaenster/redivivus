@@ -729,26 +729,8 @@ static inline int __stdcall sPlrSaveCreateSaveFileReturnBuffer(int32_t bUseTrade
 }
 
 void __fastcall ByteToHexChar(char * pszHexOut, uint8_t nByteValue) {
-    int nGuardResult;
-    uint8_t aHexDigits[16];
-    uint32_t dwStackCookie;
-    aHexDigits[0] = 0x30;
-    aHexDigits[1] = 0x31;
-    aHexDigits[2] = 0x32;
-    aHexDigits[3] = 0x33;
-    aHexDigits[4] = 0x34;
-    aHexDigits[5] = 0x35;
-    aHexDigits[6] = 0x36;
-    aHexDigits[7] = 0x37;
-    aHexDigits[8] = 0x38;
-    aHexDigits[9] = 0x39;
-    aHexDigits[10] = 0x61;
-    aHexDigits[0xb] = 0x62;
-    aHexDigits[0xc] = 99;
-    aHexDigits[0xd] = 100;
-    aHexDigits[0xe] = 0x65;
-    aHexDigits[0xf] = 0x66;
-    uint8_t byLowHexDigit = aHexDigits[nByteValue & 0xf];
+    const uint8_t aHexDigits[16] = { '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f' };
+    const uint8_t byLowHexDigit = aHexDigits[nByteValue & 0xf];
     *pszHexOut = aHexDigits[nByteValue >> 4];
     pszHexOut[1] = byLowHexDigit;
 }
