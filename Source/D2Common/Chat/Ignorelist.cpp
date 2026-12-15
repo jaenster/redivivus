@@ -598,7 +598,7 @@ template<> void TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>>::D
     Storm::Source::SMem::SMemFree(this->m_data, D2Common::Chat::Ignorelist::gszTypeNameExplicitListMappingEntryNode, -2, 0);
 }
 
-template<> __attribute__((noinline)) inline void TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>>::SetCount(uint32_t nCount) {
+template<> void TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>>::SetCount(uint32_t nCount) {
     if (nCount > this->m_count) {
       uint32_t nGranularity;
       if (nCount > this->m_alloc) {
