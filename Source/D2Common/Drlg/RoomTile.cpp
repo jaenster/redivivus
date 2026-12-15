@@ -1323,7 +1323,7 @@ static BOOL __stdcall sMatchSubTileTypes(int32_t nRoomX, int32_t nRoomY, D2DrlgW
           }
         }
 
-        int nSubWallFlags = Outdoors::DRLGOUTDOOR_GetPrimaryWallGridFlagsInline(nX + pnGroupEntry[0], nY + pnGroupEntry[1], pLvlSubTxt);
+        int nSubWallFlags = Outdoors::sGetPrimaryWallGridFlags(nX + pnGroupEntry[0], nY + pnGroupEntry[1], pLvlSubTxt);
         if (nSubWallFlags & 1) {
           int nRoomWallFlags = DrlgGrid::GetGridFlags(pDrlgUnkn->apWallGrids[0], nX + nRoomX, nY + nRoomY);
           if (!(nRoomWallFlags & 1)) {

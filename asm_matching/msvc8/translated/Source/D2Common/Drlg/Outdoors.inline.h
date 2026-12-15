@@ -27,14 +27,13 @@ static inline int __stdcall sGetSecondaryFloorGridFlags(int32_t nGridX, int32_t 
 
 namespace D2Common { namespace Drlg { namespace Outdoors {
 
-// sGetPrimaryWallGridFlags (0066f380) as the game expands it in sMatchSubTileTypes.
-static inline int DRLGOUTDOOR_GetPrimaryWallGridFlagsInline(int32_t nGridX, int32_t nGridY, D2LvlSubTxt * pLvlSub) {
+// Wall flags come from the first wall layer of the sub-tile. (0066f380)
+static inline int __stdcall sGetPrimaryWallGridFlags(int32_t nGridX, int32_t nGridY, D2LvlSubTxt * pLvlSub) {
     if (pLvlSub->pDrlgFile->nWallLayers) {
       return DrlgGrid::GetGridFlags(&pLvlSub->pWallGrid[0], nGridX, nGridY);
     }
 
     return 0;
 }
-
 
 }}} // namespace D2Common::Drlg::Outdoors
