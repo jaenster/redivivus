@@ -928,16 +928,17 @@ BOOL __stdcall SCompCompress(uint8_t * pDst, uint32_t * pnDstLen, uint32_t * pSr
 // 1.14d mac: 0000f32f
 BOOL __stdcall SCompDecompress(uint32_t * pDst, uint32_t * pnDstSize, uint32_t * pSrc, uint32_t nSrcSizeIn, void * pvUserData) {
     uint32_t nDestSize = *pnDstSize;
-    D2_CHECKS_BEGIN;
-    D2_CHECK(pDst);
+    int nArgsValid = -1;
+    STORM_CHECK(nArgsValid, pDst);
     D2_CHECKS_ASSUME_(pDst);
-    D2_CHECK(nDestSize >= nSrcSizeIn);
+    STORM_CHECK(nArgsValid, nDestSize >= nSrcSizeIn);
     D2_CHECKS_ASSUME_(nDestSize >= nSrcSizeIn);
-    D2_CHECK(pSrc);
+    STORM_CHECK(nArgsValid, pSrc);
     D2_CHECKS_ASSUME_(pSrc);
-    D2_CHECK(nSrcSizeIn >= sizeof(uint8_t));
-    D2_CHECKS_ASSUME_(nSrcSizeIn >= sizeof(uint8_t));
-    D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
+    STORM_CHECK(nArgsValid, nSrcSizeIn >= sizeof(uint8_t));
+    if (!SErr::CheckParameters(nArgsValid)) {
+      return 0;
+    }
 
     // Stored uncompressed.
     if (nSrcSizeIn == nDestSize) {
