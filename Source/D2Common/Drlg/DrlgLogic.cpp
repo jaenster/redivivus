@@ -492,18 +492,7 @@ int32_t __fastcall GetGridIndex(D2RoomExStrc * pRoomEx, int32_t nX, int32_t nY) 
 
 // Converts subtile coords to world coords and looks up coord list entry.
 D2RoomCoordListStrc * __fastcall GetCoordListFromSubtilePos(D2RoomExStrc * pRoomEx, int32_t nX, int32_t nY) {
-    D2DrlgCoordListStrc* pCoordList = pRoomEx->pDrlgCoordList;
-    if (!pCoordList) {
-      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x29c);
-      exit(-1);
-    }
-    if (pCoordList->eFlags & 1) {
-      return pCoordList->pCoord;
-    }
-
-    int nGridX = nX / 5 - pRoomEx->sCoords.WorldPosition.x; // steer-ok: the original computes nX/5 - x before nY/5 - y, against right-to-left argument order
-    int nGridY = nY / 5 - pRoomEx->sCoords.WorldPosition.y;
-    return DRLGLOGIC_GetCoordIndexCell(&pCoordList->sCoordIndexGrid, nGridX, nGridY);
+    return GetRoomCoordListAt(pRoomEx, nX / 5, nY / 5);
 }
 
 D2RoomCoordListStrc * __fastcall GetCoordList(D2RoomExStrc * pRoomEx) {
