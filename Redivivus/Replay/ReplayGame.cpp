@@ -3,6 +3,7 @@
 // The game's side of a replay (ReplayGame.h): the asset keys of the process-wide data a game
 // points into, emptying a new game, and building one from frame zero.
 #include "Redivivus/Replay/ReplayGame.h"
+#include "Redivivus/Replay/ReplayTreeHost.h"
 
 #include <stdio.h>
 #include <string.h>
@@ -152,6 +153,16 @@ std::string Name8(const char * sz) {
 }
 
 }  // namespace
+
+uint32_t TreeServerPacketSize(const uint8_t * p, uint32_t nAvail) {
+    // The client splits the server stream with this (ParseReceiveBufferIntoPacketQueues); it only
+    // reads the bytes it is given.
+    int nSize = 0;
+    if (!D2Net::Game::Server::GetIncomingPacketSizeFromTableAndVariableSize((char *)p, nAvail, &nSize) || nSize <= 0) {
+        return 0;
+    }
+    return (uint32_t)nSize;
+}
 
 bool AssetKey(const char * szKind, const void * p, std::string * psName, uint32_t * pnIndex, uint32_t * pnOffset) {
     const uintptr_t q = (uintptr_t)p;

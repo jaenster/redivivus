@@ -67,6 +67,18 @@ struct PacketOut {
     std::vector<uint8_t> aBytes;
 };
 
+// A recorded outgoing batch against a sent one. The batch is split into packets by the host
+// (HostEnv::pfnServerPacketSize); where both split into the same opcodes and sizes, the bytes the
+// schema marks as never written by 1.14d (ReplaySchema.h PacketMask) are counted, not compared.
+struct OutgoingCompare {
+    bool bEqual = false;      // equal, but for masked bytes
+    uint32_t nMasked = 0;     // masked bytes that differ
+    size_t nFirstDiff = 0;    // the first byte that differs and counts (when not bEqual)
+};
+OutgoingCompare CompareOutgoing(const PacketOut & tRecorded, const PacketOut & tSent);
+// Whether byte nAt of the packet p (nSize bytes, p[0] its opcode) is one 1.14d never writes.
+bool PacketByteMasked(const uint8_t * p, uint32_t nSize, uint32_t nAt);
+
 // Both take the clock capture over while they record or serve it, and give it back in End,
 // EndFrame and their destructors, so a case that fails halfway leaves no hook installed.
 class Recorder {
@@ -149,6 +161,7 @@ struct FrameResult {
     uint32_t nGameFrame = 0;
     CompareResult tState;
     uint32_t nPacketMismatches = 0;    // outgoing packets that differ, are missing or extra
+    uint32_t nPacketMasked = 0;        // bytes 1.14d never writes that differ: not compared
     std::string sPacketReport;
     uint32_t nClockMismatches = 0;     // clock reads the log could not serve in order
     uint32_t nClockLeft = 0;           // logged clock reads the replay did not make

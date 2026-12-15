@@ -26,6 +26,12 @@ export interface Poly { field: string; mask: number; ifSet: string }
 export interface Rows { field: string; len: Len }
 export interface Label { kind: LabelKind; asset?: string; len?: Len; as?: string; of?: { kind: LabelKind; target?: string }; poly?: Poly; first?: number; limit?: Len; cap?: Len; rows?: Rows; line: number; note: string }
 export interface Case { values: number[]; members: string[] }
+// packet <opcode> [when <offset>=<value>] unwritten <spec>: bytes of an outgoing packet 1.14d never
+// writes before it sends it (a stack buffer queued at a fixed size larger than what it fills), for
+// every packet of the opcode or only those whose byte at offset holds value (a sub-type). spec:
+// offsets and ranges (2,10 or 3-6), or after_nul=<first>-<last>: the string at first..last, the
+// bytes after its NUL.
+export interface PacketMask { opcode: number; when?: { at: number; value: number }; kind: "bytes" | "after_nul"; first: number; last: number; line: number; note: string }
 export interface When { owner: string; field: string; on: string; cases: Case[]; otherwise: "skip" | "raw"; line: number }
 export interface TxtTable { rec: string; name: string; base: string; count: string; line: number }
 export interface UnitKey { rec: string; type: string; guid: string }
@@ -41,6 +47,7 @@ export interface Schema {
   txt: TxtTable[];
   unit?: UnitKey;
   always: Set<string>;
+  packets: PacketMask[];
 }
 
 export class SchemaError extends Error {}
@@ -66,7 +73,7 @@ function parseLen(s: string, line: number): Len {
 
 export function parseSchema(path: string): Schema {
   const text = readFileSync(path, "utf8");
-  const s: Schema = { text, includes: [], codeIncludes: [], defines: [], root: "", labels: new Map(), whens: new Map(), txt: [], always: new Set() };
+  const s: Schema = { text, includes: [], codeIncludes: [], defines: [], root: "", labels: new Map(), whens: new Map(), txt: [], always: new Set(), packets: [] };
   text.split("\n").forEach((raw, i) => {
     const line = i + 1;
     const hash = raw.indexOf("#");
@@ -92,6 +99,33 @@ export function parseSchema(path: string): Schema {
         const [rec, name] = parts[0].split(/\s+/);
         if (parts.length !== 3 || !rec || !name) throw new SchemaError(`line ${line}: txt <Rec> <name> | <base> | <count>`);
         s.txt.push({ rec, name, base: parts[1], count: parts[2], line });
+        return;
+      }
+      case "packet": {
+        const num = (t: string) => /^(0x[0-9a-fA-F]+|\d+)$/.test(t) ? Number(t) : NaN;
+        const op = num(words[1] ?? "");
+        let when: PacketMask["when"];
+        if (words[2] === "when") {
+          const m = (words[3] ?? "").match(/^(\w+)=(\w+)$/);
+          const at = m ? num(m[1]) : NaN, value = m ? num(m[2]) : NaN;
+          if (!(at >= 1 && at < 0x204 && value >= 0 && value < 0x100)) throw new SchemaError(`line ${line}: when <offset>=<byte value>`);
+          when = { at, value };
+          words.splice(2, 2);
+        }
+        if (!(op >= 0 && op < 0x100) || words[2] !== "unwritten" || words.length !== 4) {
+          throw new SchemaError(`line ${line}: packet <opcode> [when <offset>=<value>] unwritten <offsets | after_nul=<first>-<last>>`);
+        }
+        if (!note) throw new SchemaError(`line ${line}: packet ${words[1]} needs its evidence after #`);
+        const add = (kind: PacketMask["kind"], first: number, last: number) => {
+          if (!(first >= 0 && last >= first && last < 0x204)) throw new SchemaError(`line ${line}: bad range ${first}-${last}`);
+          s.packets.push({ opcode: op, when, kind, first, last, line, note });
+        };
+        const nul = words[3].match(/^after_nul=(\w+)-(\w+)$/);
+        if (nul) { add("after_nul", num(nul[1]), num(nul[2])); return; }
+        for (const part of words[3].split(",")) {
+          const [a, b] = part.split("-");
+          add("bytes", num(a), b === undefined ? num(a) : num(b));
+        }
         return;
       }
       case "when": {

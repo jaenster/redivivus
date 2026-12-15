@@ -10,6 +10,8 @@
 #include <tuple>
 
 #include "Redivivus/Replay/ReplayClock.h"
+#include "Redivivus/Replay/ReplayHost.h"
+#include "Redivivus/Replay/ReplaySchema.h"
 #include "Redivivus/Replay/ReplaySchemaDesc.h"
 
 namespace Replay {
@@ -357,6 +359,74 @@ void Player::StopClock() {
     }
 }
 
+bool PacketByteMasked(const uint8_t * p, uint32_t nSize, uint32_t nAt) {
+    if (!nSize || nAt >= nSize) {
+        return false;
+    }
+    uint32_t n = 0;
+    const PacketMask * a = PacketMasks(&n);
+    for (uint32_t i = 0; i < n; i++) {
+        const PacketMask & m = a[i];
+        if (m.nOpcode != p[0] || nAt < m.nFirst || nAt > m.nLast || (m.nWhenAt && (m.nWhenAt >= nSize || p[m.nWhenAt] != m.nWhenValue))) {
+            continue;
+        }
+        if (m.eKind == PacketMask::kBytes) {
+            return true;
+        }
+        // kAfterNul: masked when a NUL of the string lies before nAt.
+        for (uint32_t k = m.nFirst; k < nAt; k++) {
+            if (!p[k]) {
+                return true;
+            }
+        }
+    }
+    return false;
+}
+
+OutgoingCompare CompareOutgoing(const PacketOut & tRecorded, const PacketOut & tSent) {
+    OutgoingCompare r;
+    const std::vector<uint8_t> & a = tRecorded.aBytes;
+    const std::vector<uint8_t> & b = tSent.aBytes;
+    size_t k = 0;
+    while (k < a.size() && k < b.size() && a[k] == b[k]) {
+        k++;
+    }
+    r.nFirstDiff = k;
+    if (k == a.size() && k == b.size()) {
+        r.bEqual = true;
+        return r;
+    }
+    if (a.size() != b.size()) {
+        return r;
+    }
+    // Split both by the client's sizes; each packet must have the same opcode and size in both
+    // (a masked byte that moved a boundary is a real difference).
+    uint32_t nMasked = 0;
+    for (size_t nAt = 0; nAt < a.size();) {
+        const uint32_t nAvail = (uint32_t)(a.size() - nAt);
+        const uint32_t nSizeA = HostServerPacketSize(&a[nAt], nAvail);
+        const uint32_t nSizeB = HostServerPacketSize(&b[nAt], nAvail);
+        if (!nSizeA || nSizeA != nSizeB || nSizeA > nAvail || a[nAt] != b[nAt]) {
+            return r;
+        }
+        for (uint32_t i = 0; i < nSizeA; i++) {
+            if (a[nAt + i] == b[nAt + i]) {
+                continue;
+            }
+            // Masked by what 1.14d wrote: the recorded packet decides where its string ends.
+            if (!PacketByteMasked(&a[nAt], nSizeA, i)) {
+                r.nFirstDiff = nAt + i;
+                return r;
+            }
+            nMasked++;
+        }
+        nAt += nSizeA;
+    }
+    r.bEqual = true;
+    r.nMasked = nMasked;
+    return r;
+}
+
 std::string FrameResult::Report(uint32_t nMax) const {
     std::string s = FormatReport(tState, nGameFrame, nMax) + sPacketReport;
     char sz[128];
@@ -672,20 +742,26 @@ FrameResult Player::EndFrame(const void * pGame, const std::vector<PacketOut> & 
     for (size_t i = 0; i < nOut; i++) {
         const PacketOut * a = i < m_aExpectedOut.size() ? &m_aExpectedOut[i] : nullptr;
         const PacketOut * b = i < aOutgoing.size() ? &aOutgoing[i] : nullptr;
-        if (a && b && a->nClientId == b->nClientId && a->aBytes == b->aBytes) {
-            continue;
+        OutgoingCompare t;
+        if (a && b && a->nClientId == b->nClientId) {
+            t = CompareOutgoing(*a, *b);
+            res.nPacketMasked += t.nMasked;
+            if (t.bEqual) {
+                continue;
+            }
         }
         res.nPacketMismatches++;
         if (!a || !b) {
             snprintf(sz, sizeof(sz), "frame %u: error: outgoing batch %zu: %s\n", m_nFrame, i, a ? "recorded, not sent" : "sent, not recorded");
         } else {
-            size_t k = 0;
-            while (k < a->aBytes.size() && k < b->aBytes.size() && a->aBytes[k] == b->aBytes[k]) {
-                k++;
-            }
             snprintf(sz, sizeof(sz), "frame %u: error: outgoing batch %zu to client %u: differs at byte %zu (recorded %zu bytes, sent %zu)\n",
-                m_nFrame, i, b->nClientId, k, a->aBytes.size(), b->aBytes.size());
+                m_nFrame, i, b->nClientId, t.nFirstDiff, a->aBytes.size(), b->aBytes.size());
         }
+        res.sPacketReport += sz;
+    }
+    if (res.nPacketMasked) {
+        snprintf(sz, sizeof(sz), "frame %u: note: %u outgoing packet bytes 1.14d never writes differ (not compared)\n", m_nFrame,
+            res.nPacketMasked);
         res.sPacketReport += sz;
     }
     return res;

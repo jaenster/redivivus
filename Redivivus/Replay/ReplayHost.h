@@ -30,6 +30,10 @@ struct HostEnv {
     // None: asset pointers are written unresolved.
     bool (*pfnAssetKey)(void * pUser, const char * szKind, const void * p, std::string * psName, uint32_t * pnIndex,
         uint32_t * pnOffset) = nullptr;
+    // The size of the server-to-client packet at p (nAvail bytes there), as the client splits what
+    // it receives; 0 when it cannot tell. None: an outgoing batch is compared as one run of bytes,
+    // without the packet masks (ReplaySchema.h PacketMask).
+    uint32_t (*pfnServerPacketSize)(void * pUser, const uint8_t * p, uint32_t nAvail) = nullptr;
 };
 
 // The host the serializer asks from now on (copied). Without one no txt row and no function is
@@ -42,6 +46,8 @@ bool HostTxtRange(uint32_t nTable, const void ** ppBase, uint32_t * pnCount);
 // The data tables through the host (the schema's length expressions); null without them.
 const void * HostDataTables();
 bool HostAssetKey(const char * szKind, const void * p, std::string * psName, uint32_t * pnIndex, uint32_t * pnOffset);
+// The server-to-client packet size through the host; 0 without one.
+uint32_t HostServerPacketSize(const uint8_t * p, uint32_t nAvail);
 
 // A function a code-pointer field can hold: its name in the tree and its 1.14d address.
 struct FunctionName {

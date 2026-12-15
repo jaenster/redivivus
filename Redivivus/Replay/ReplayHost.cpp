@@ -29,6 +29,10 @@ bool HostAssetKey(const char * szKind, const void * p, std::string * psName, uin
     return gtHost.pfnAssetKey && gtHost.pfnAssetKey(gtHost.pUser, szKind, p, psName, pnIndex, pnOffset);
 }
 
+uint32_t HostServerPacketSize(const uint8_t * p, uint32_t nAvail) {
+    return gtHost.pfnServerPacketSize ? gtHost.pfnServerPacketSize(gtHost.pUser, p, nAvail) : 0;
+}
+
 const char * FunctionNameAt(uint32_t nAddress) {
     uint32_t n = 0;
     const FunctionName * a = Functions(&n);

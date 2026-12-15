@@ -237,7 +237,9 @@ function fnv(s: string): bigint {
 // Scalar labels (unread) are left out: they change the compare, not what a log holds, so a log
 // recorded before one was added is read as before.
 const scalarLabelLine = (l: string) => { const w = l.split(/\s+/); return /^[^.\s]+\.\S+$/.test(w[0]) && SCALAR_LABELS.includes(w[1] as Label["kind"]); };
-const normSchema = S.text.split("\n").map(l => l.replace(/#.*$/, "").trim()).filter(Boolean).filter(l => !scalarLabelLine(l)).join("\n");
+// Packet masks (packet ... unwritten) likewise change only the compare of the outgoing packets.
+const packetLine = (l: string) => /^packet\s/.test(l);
+const normSchema = S.text.split("\n").map(l => l.replace(/#.*$/, "").trim()).filter(Boolean).filter(l => !scalarLabelLine(l) && !packetLine(l)).join("\n");
 
 const rules: { w: When; owner: string; text: string }[] = [];
 const out: string[] = [];
@@ -484,6 +486,23 @@ out.push(`        kRecords, ${reach.length}, kRules, ${rules.length}, kTxt, ${S.
 out.push(`        0x${hash.toString(16).padStart(16, "0")}ull, HostTxtRange, UnitKey, Expr, kAssetKinds, ${assetKinds.length},`);
 out.push(`        0x${hashBeforeRows.toString(16).padStart(16, "0")}ull};`);
 out.push("    return s;");
+out.push("}");
+out.push("");
+// The outgoing packet bytes 1.14d never writes (packet ... unwritten), by opcode.
+out.push("const PacketMask * PacketMasks(uint32_t * pnCount) {");
+if (S.packets.length) {
+  const masks = [...S.packets].sort((x, y) => x.opcode - y.opcode || (x.when?.at ?? 0) - (y.when?.at ?? 0) || (x.when?.value ?? 0) - (y.when?.value ?? 0) || x.first - y.first);
+  out.push("    static const PacketMask a[] = {");
+  for (const m of masks) {
+    out.push(`        {0x${m.opcode.toString(16).padStart(2, "0")}, ${m.kind === "bytes" ? "PacketMask::kBytes" : "PacketMask::kAfterNul"}, ${m.first}, ${m.last}, ${m.when ? m.when.at : 0}, ${m.when ? "0x" + m.when.value.toString(16).padStart(2, "0") : 0}},`);
+  }
+  out.push("    };");
+  out.push(`    *pnCount = ${masks.length};`);
+  out.push("    return a;");
+} else {
+  out.push("    *pnCount = 0;");
+  out.push("    return nullptr;");
+}
 out.push("}");
 out.push("");
 out.push("}  // namespace Replay");

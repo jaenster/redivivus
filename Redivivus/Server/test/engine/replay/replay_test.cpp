@@ -1345,6 +1345,91 @@ TEST_CASE_FIXTURE(ReplayIsolation, "replay: a roof tile's coord-list pointer is 
     CHECK(s.Leave());
 }
 
+// An outgoing batch is split into packets by the client's sizes; a byte the schema marks as never
+// written by 1.14d (packet ... unwritten) that differs is counted, not compared, and any other
+// byte is a difference. The batch is the first one the original sent in the act1-town recording:
+// 0x21 (byte 11 is what SendSetSkillLevel 0053c4a0 never writes), 0x67 and 0x1D.
+TEST_CASE("replay: an outgoing packet differs only where 1.14d writes it") {
+    TreeHostScope tHost;
+    const std::vector<uint8_t> aRecorded = {0x21, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x26, 0x00, 0x01, 0x13, 0x03, 0x67, 0x01, 0x00, 0x00,
+        0x00, 0x01, 0x22, 0x14, 0x56, 0x14, 0x01, 0x00, 0x07, 0x46, 0x00, 0x05, 0x1d, 0x05, 0x12};
+    REQUIRE(Replay::HostServerPacketSize(aRecorded.data(), (uint32_t)aRecorded.size()) == 12);
+    const Replay::PacketOut tRec{0, aRecorded};
+    Replay::PacketOut tSent{0, aRecorded};
+    {
+        const Replay::OutgoingCompare t = Replay::CompareOutgoing(tRec, tSent);
+        CHECK(t.bEqual);
+        CHECK(t.nMasked == 0);
+    }
+    // Byte 11 of the 0x21: masked, counted.
+    tSent.aBytes[11] = 0;
+    {
+        const Replay::OutgoingCompare t = Replay::CompareOutgoing(tRec, tSent);
+        CHECK(t.bEqual);
+        CHECK(t.nMasked == 1);
+    }
+    // Byte 10 of the 0x21 (the level SendSetSkillLevel writes): a difference, and where.
+    tSent.aBytes[10] ^= 1;
+    {
+        const Replay::OutgoingCompare t = Replay::CompareOutgoing(tRec, tSent);
+        CHECK_FALSE(t.bEqual);
+        CHECK(t.nFirstDiff == 10);
+    }
+    tSent.aBytes[10] ^= 1;
+    // Byte 11 of the next packet (0x67) is not masked although it is byte 23 of the batch.
+    tSent.aBytes[12 + 11] ^= 1;
+    {
+        const Replay::OutgoingCompare t = Replay::CompareOutgoing(tRec, tSent);
+        CHECK_FALSE(t.bEqual);
+        CHECK(t.nFirstDiff == 23);
+    }
+    tSent.aBytes[12 + 11] ^= 1;
+    // A batch of another length is a difference whatever the masks say.
+    tSent.aBytes.push_back(0);
+    CHECK_FALSE(Replay::CompareOutgoing(tRec, tSent).bEqual);
+
+    // A sub-type: 0x58 with byte 5 = 5 is the one sender that writes byte 6 (ReceiveItemToObject's
+    // success send 005853ed); with byte 5 = 6 (UseMenu) byte 6 is masked.
+    const Replay::PacketOut tAccept{0, {0x58, 0x11, 0x22, 0x33, 0x44, 0x05, 0x01}};
+    Replay::PacketOut tAcceptSent = tAccept;
+    tAcceptSent.aBytes[6] = 0;
+    CHECK_FALSE(Replay::CompareOutgoing(tAccept, tAcceptSent).bEqual);
+    Replay::PacketOut tMenu = tAccept, tMenuSent = tAcceptSent;
+    tMenu.aBytes[5] = tMenuSent.aBytes[5] = 6;
+    CHECK(Replay::CompareOutgoing(tMenu, tMenuSent).bEqual);
+
+    // after_nul: 0x82's name (5..20) is masked after its NUL only.
+    std::vector<uint8_t> aPortal(29, 0);
+    aPortal[0] = 0x82;
+    aPortal[5] = 'a';
+    aPortal[6] = 'b';
+    aPortal[7] = 0;
+    for (size_t i = 8; i <= 20; i++) {
+        aPortal[i] = (uint8_t)(0xc0 + i);
+    }
+    const Replay::PacketOut tPortal{0, aPortal};
+    Replay::PacketOut tPortalSent{0, aPortal};
+    for (size_t i = 8; i <= 20; i++) {
+        tPortalSent.aBytes[i] = 0;
+    }
+    {
+        const Replay::OutgoingCompare t = Replay::CompareOutgoing(tPortal, tPortalSent);
+        CHECK(t.bEqual);
+        CHECK(t.nMasked == 13);
+    }
+    tPortalSent.aBytes[6] = 'c';
+    CHECK_FALSE(Replay::CompareOutgoing(tPortal, tPortalSent).bEqual);
+    tPortalSent.aBytes[6] = 'b';
+    tPortalSent.aBytes[21] ^= 1;  // past the name: written by 1.14d
+    CHECK_FALSE(Replay::CompareOutgoing(tPortal, tPortalSent).bEqual);
+
+    // Without a host that splits the batch, every byte counts.
+    Replay::SetHost(Replay::HostEnv());
+    Replay::PacketOut tSkill{0, aRecorded};
+    tSkill.aBytes[11] = 0;
+    CHECK_FALSE(Replay::CompareOutgoing(tRec, tSkill).bEqual);
+}
+
 // The flush after a frame sends each queued list; a send that fails is not sent (no outgoing
 // record), the game keeps the list and counts the failure, and its next flush sends it.
 TEST_CASE_FIXTURE(ReplayIsolation, "replay: a send that fails is no outgoing packet, and the next flush sends the list") {
@@ -1747,6 +1832,11 @@ void Count(std::map<std::string, Cause> & t, const std::string & sKey, uint32_t 
 // the client in the server's tables as the join does, so their lookups find the restored game.
 // A log written by a 32-bit recorder is widened to this build's layout when it is read
 // (ReplayWidth.h).
+// The compare runs main's game code as it is. Where main deliberately differs from 1.14d (the
+// fixes that once sat under D2_HARDENED, 96e8ba229), the only visible difference on well-formed
+// input is the packet bytes 1.14d's senders never write and ours zero: the schema's packet masks
+// leave exactly those out, counted in the totals (game.schema, "packet ... unwritten"). Every other
+// byte of every packet, and every state field not labelled unread, is compared.
 // REDIVIVUS_ORIGINAL_REPLAY_FRAMES limits the frames; REDIVIVUS_ORIGINAL_REPLAY_REPORT names a file
 // for the full report (the mismatches by cause, the first frames in full).
 TEST_CASE_FIXTURE(ReplayIsolation, "replay: a log recorded from the original Game.exe") {
@@ -1808,6 +1898,7 @@ TEST_CASE_FIXTURE(ReplayIsolation, "replay: a log recorded from the original Gam
     // Totals over all frames: differing state fields (of them, cells of a grid), outgoing batches
     // that differ, clock reads not served in order, logged reads not made.
     uint64_t nFields = 0, nGridFields = 0, nPacketsOut = 0, nClockOrder = 0, nClockLeft = 0;
+    uint64_t nPacketMasked = 0, nUnread = 0;  // bytes and fields 1.14d never writes that differ (not compared)
     uint32_t nOutside = 0;  // outside writes the log carries, written into the game
     while (nFrames < nLimit && p.NextFrame(&in)) {
         Replay::Game::Network tNet;
@@ -1838,6 +1929,8 @@ TEST_CASE_FIXTURE(ReplayIsolation, "replay: a log recorded from the original Gam
         const std::vector<Replay::PacketOut> aOut = s.Flush(tNet);
         const Replay::FrameResult r = p.EndFrame(s.pGame, aOut, false);
         nFrames++;
+        nPacketMasked += r.nPacketMasked;
+        nUnread += r.tState.nUnread;
         if (nFrames % 500 == 0) {
             fprintf(stderr, "replay: %u frames, %u green\n", nFrames, nGreen);
         }
@@ -1889,6 +1982,11 @@ TEST_CASE_FIXTURE(ReplayIsolation, "replay: a log recorded from the original Gam
     snprintf(szLine, sizeof(szLine), "totals: %llu state fields differ (%llu of them grid cells), %llu outgoing batches, %llu clock reads out of order, %llu logged reads not made\n",
         (unsigned long long)nFields, (unsigned long long)nGridFields, (unsigned long long)nPacketsOut, (unsigned long long)nClockOrder,
         (unsigned long long)nClockLeft);
+    sSummary += szLine;
+    uint32_t nMasks = 0;
+    Replay::PacketMasks(&nMasks);
+    snprintf(szLine, sizeof(szLine), "not compared: %llu outgoing packet bytes 1.14d never writes (%u packet masks), %llu fields labelled unread\n",
+        (unsigned long long)nPacketMasked, nMasks, (unsigned long long)nUnread);
     sSummary += szLine;
     sSummary += "causes (first frame, frames, cause, first example):\n";
     for (const auto & kv : aCauses) {

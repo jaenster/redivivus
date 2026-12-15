@@ -6278,4 +6278,36 @@ const Schema & GeneratedSchema() {
     return s;
 }
 
+const PacketMask * PacketMasks(uint32_t * pnCount) {
+    static const PacketMask a[] = {
+        {0x21, PacketMask::kBytes, 11, 11, 0, 0},
+        {0x22, PacketMask::kBytes, 2, 2, 0, 0},
+        {0x22, PacketMask::kBytes, 10, 10, 0, 0},
+        {0x26, PacketMask::kBytes, 2, 2, 1, 0x01},
+        {0x26, PacketMask::kBytes, 9, 9, 1, 0x01},
+        {0x26, PacketMask::kBytes, 9, 9, 1, 0x04},
+        {0x26, PacketMask::kBytes, 8, 9, 1, 0x05},
+        {0x26, PacketMask::kBytes, 9, 9, 1, 0x06},
+        {0x27, PacketMask::kBytes, 7, 7, 0, 0},
+        {0x27, PacketMask::kBytes, 9, 9, 0, 0},
+        {0x27, PacketMask::kBytes, 12, 39, 0, 0},
+        {0x2a, PacketMask::kBytes, 3, 6, 0, 0},
+        {0x50, PacketMask::kBytes, 5, 14, 1, 0x02},
+        {0x50, PacketMask::kBytes, 13, 14, 1, 0x04},
+        {0x50, PacketMask::kBytes, 5, 14, 1, 0x0d},
+        {0x50, PacketMask::kBytes, 3, 14, 1, 0x17},
+        {0x50, PacketMask::kBytes, 5, 14, 1, 0x24},
+        {0x58, PacketMask::kBytes, 6, 6, 5, 0x00},
+        {0x58, PacketMask::kBytes, 6, 6, 5, 0x01},
+        {0x58, PacketMask::kBytes, 6, 6, 5, 0x04},
+        {0x58, PacketMask::kBytes, 6, 6, 5, 0x06},
+        {0x58, PacketMask::kBytes, 6, 6, 5, 0x07},
+        {0x62, PacketMask::kBytes, 6, 6, 0, 0},
+        {0x7e, PacketMask::kBytes, 1, 4, 0, 0},
+        {0x82, PacketMask::kAfterNul, 5, 20, 0, 0},
+    };
+    *pnCount = 25;
+    return a;
+}
+
 }  // namespace Replay

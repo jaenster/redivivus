@@ -41,6 +41,10 @@ const void * DataTables(void *) {
     return TreeDataTables();
 }
 
+uint32_t ServerPacketSize(void *, const uint8_t * p, uint32_t nAvail) {
+    return TreeServerPacketSize(p, nAvail);
+}
+
 uint32_t FunctionAddress(void *, const void * pFunction) {
     const std::vector<Pair> & a = ByPointer();
     const auto it = std::lower_bound(a.begin(), a.end(), Pair((uintptr_t)pFunction, 0));
@@ -56,6 +60,7 @@ const HostEnv & TreeHost() {
         h.pfnFunctionAddress = FunctionAddress;
         h.pfnDataTables = DataTables;
         h.pfnAssetKey = TreeAssetKey;
+        h.pfnServerPacketSize = ServerPacketSize;
         return h;
     }();
     return t;

@@ -52,6 +52,17 @@
 #                        in 1.14d's asm; the evidence after '#' names the proof. Not part of the
 #                        schema hash: it changes the compare, not what a log holds.
 #
+#   packet <opcode> unwritten <offsets> | after_nul=<first>-<last>
+#                        bytes of an outgoing (server-to-client) packet 1.14d never writes before it
+#                        sends it: a stack buffer queued at a size larger than what its sender
+#                        fills, so the original sends whatever its stack held there (our code
+#                        zeroes them). Offsets are a list of bytes and ranges (2,10 or 3-6);
+#                        after_nul names a string at first..last whose bytes after its NUL are left.
+#                        A batch is split into packets by the client's sizes; a masked byte that
+#                        differs is counted in the report, not compared. Per opcode: the union over
+#                        its senders, each named in the evidence with its 1.14d address and the asm
+#                        (which bytes it stores, which size it sends). Not part of the schema hash.
+#
 #   A <len> is a product of terms joined by '*': a constant, an unsigned field of the record,
 #   field[i] (the i-th element of an array field, i the pointer's own index in an array of
 #   pointers), or @<C++ expression> in which $ is the record and %i that index.
@@ -793,3 +804,29 @@ ReplayObjectTimerNode.pNext link # list owned through D2TimerArgStrc.pTimerList 
 # == D2CombatEntryStrc ==
 D2CombatEntryStrc.field_0 backref # owning game, written on insert and never read (SUnitDmg.h:36, SUnitDmg.cpp AddCombat)
 D2CombatEntryStrc.pNext own # next entry of the unit's pCombat list: alloc and unlink with free in SUnitDmg.cpp:1575-1630 (FreeCombat)
+
+# == Outgoing packets: the bytes 1.14d never writes ==
+# Every sender below fills a stack buffer and queues it through 0x53b280 (the send of the client
+# in EDI: PUSH buffer, PUSH size) or a copy into one; nothing zeroes the buffer first. Offset 0 is
+# the opcode. The addresses are 1.14d Game.exe; "-0xNN" is [EBP-0xNN].
+packet 0x21 unwritten 11 # SendSetSkillLevel 0053c4a0 (buffer -0xc): opcode 0053c4f9, N=12 0053c508; stores 0,1,2, 3-6 (dword 0053c4fd), 7-8 (word 0053c4f0), 9, 10 (0053c50e, 00644300's result); never 11. Six callers (AllocSkillPoint, ClearSkills, ReceiveAllocSkillPoint x2, StatsListExFuncCallback, SendInitUnitPacket)
+packet 0x22 unwritten 2,10 # SendUpdateItemSkill 0053c520 (buffer -0xc): opcode 0053c53e, N=12 0053c571; stores 0,1, 3-6 (dword 0053c545), 7-8 (word 0053c531), 9, 11 (0053c567/0053c56d); never 2 or 10
+packet 0x26 when 1=1 unwritten 2,9 # chat type 1. All 0x26 go through SendChatStart 0053c750, which copies header bytes 0-9 from the staging struct as they are, the name by SStrCopy(+10, 16) 0053c805 and the message 0053c818, and sends 10+name+1+message+1 (no gap). PrepareClientMessage 0054a930 writes 0,1(=1),2,3,4-7,8, name byte 10, never 9; SendDebugMessageToEveryone 00546ff0 writes 0,1(=1),3,4-7,8,9 (00547016), name byte 10, never 2; ReceiveChatMessage's broadcast 0054a5d0 (type 1 or 2) writes every header byte (9 at 0054a6d3)
+packet 0x26 when 1=4 unwritten 9 # ChatBroadcastMessageToAllClients 0054a9b0: writes 0, 1(=4) 0054a9df, 2 0054aa0c, 3 0054a9f0, 4-7 0054a9e6, 8 0054a9ca, the message at 26 0054aa02; never 9, and never the name (10-25): it goes out as stack garbage cut at its first NUL (at most 15), so even the length varies. That name is not masked here: such a packet differs in its length and is reported
+packet 0x26 when 1=5 unwritten 8-9 # PlayerSendHoverTextToClient 00571620: writes 0 005716a4, 1(=5) 005716b8, 2 005716d2, 3 005716ab, 4-7 0057169b, name byte 10 005716b1, the message (memset then copy 006611e0); never 8 (color) or 9
+packet 0x26 when 1=6 unwritten 9 # ReceiveChatMessage 0054a5d0, the whisper echo (buffer -0x378): writes 0 0054a895, 1(=6) 0054a89c, 2 0054a8c3, 3 0054a8a9, 4-7 0054a8a3, 8 0054a8b0, the name at 10 0054a8b7, the message 0054a8db; never 9
+packet 0x27 unwritten 7,9,12-39 # NPC info, copied to 0x28 bytes by SendNpcInfo 0053c8d0 (REP MOVSD) and sent with N=0x28. SendNpcInfoPacket 005456a0 writes 0, 1(=2) 005456d8, 2-5 005456d5, 6 005456e0, 8 005456dc, 10-11 005456cc; SendNpcMessageOrHoverText 005de330 writes 0, 1(=1) 005de381, 2-5 005de38c, 6 005de384, 8 005de38f, 10-11 005de393. Both: only message slot 0; 7, 9 and slots 1-7 (12-39) never written
+packet 0x2a unwritten 3-6 # SendNpcTransaction 0053d740 (buffer -0x10): opcode from DL 0053d750, N=15 0053d75f; stores 0, 1 0053d767, 2 0053d749, 7-10 (dword 0053d756), 11-14 (dword 0053d759); never 3-6
+packet 0x50 when 1=0x02 unwritten 5-14 # quest special, always sent by SendQuestSpecial 0053d7e0 (copies 15 bytes, PUSH 0xf 0053d80f). HireMercFromNpc (send 005792d7): opcode 005792bc, type word 2 at 1-2 005792c0, a word at 3-4 005792ac; never 5-14
+packet 0x50 when 1=0x04 unwritten 13-14 # A1Q4 SendStonesOrderToClient (send 00593d34): opcode 00593cf2, type word 4 at 1-2 00593cf6, five words at 3-12 (loop 00593d20); never 13-14
+packet 0x50 when 1=0x0d unwritten 5-14 # A2Q6 SendTombLevelInfo (send 0059d708): opcode 0059d6cf, type word 0xd at 1-2 0059d6d3, a word at 3-4 (0059d6f0 / 0059d6f9); never 5-14
+packet 0x50 when 1=0x17 unwritten 3-14 # A4Q2 PlayerEnterGame (send 005b4b47): opcode 005b4b33, type word 0x17 at 1-2 005b4b37; nothing else
+packet 0x50 when 1=0x24 unwritten 5-14 # A5Q6 sSendQuestSpecialPacket (send 0058e169): opcode 0058e149, type word 0x24 at 1-2 0058e14d, a word at 3-4 0058e160; never 5-14. (RefreshQuestDataForUnit's packet is zero-filled first: 00546159..00546166)
+packet 0x58 when 5=0 unwritten 6 # item accept, always sent by SendItemAccept 0053d8d0 (copies 7 bytes, PUSH 7 0053d8e7). OperateFuncUseObelisk (send 005826f3): opcode 005826d9, 1-4 005826ec, 5(=0) 005826ef; OperateFuncUseHoradricOrifice (send 0059dd6e): opcode 0059dd54, 1-4 0059dd67, 5(=0) 0059dd6a; never 6. The one sender that writes 6 is ReceiveItemToObject's success send 005853ed, with 5=5 (005853bb), so 5=5 is not masked
+packet 0x58 when 5=1 unwritten 6 # ReceiveItemToObject (send 00585480): opcode 00585348, 1-4 0058533c, 5(=1) 0058547c; never 6
+packet 0x58 when 5=4 unwritten 6 # ReceiveItemToObject (send 00585396, the failure path): opcode 00585348, 1-4 0058533c, 5(=4) 00585392; never 6
+packet 0x58 when 5=6 unwritten 6 # UseMenu, nine sends (00579fcd 0057a009 0057a0e9 0057a1bb on buffer -0xf4; 0057a2ed 0057a342 0057a48f 0057a551 0057a646 on -0x104): opcode, 1-4, 5 set to 6 or 7 before each call (e.g. 00579fc6, 0057a2e6, 0057a54a); no store to byte 6 of either buffer in the function
+packet 0x58 when 5=7 unwritten 6 # UseMenu, the same nine sends with 5=7
+packet 0x62 unwritten 6 # SendInteractionStop 0053d6d0 (buffer -8): opcode from DL 0053d6dd, N=7; stores 0, 1, 2-5 (dword 0053d6eb); never 6
+packet 0x7e unwritten 1-4 # SendLoadMonsterCof 0053db70 (buffer -8): opcode 0053db7f, N=5 0053db77; stores byte 0 only (dwMonSeed in EDX is never read)
+packet 0x82 unwritten after_nul=5-20 # SendPortalOwnership 0053db90 (buffer -0x24): opcode 0053dbb0, N=29 0053dbf0; stores 1-4 0053dbf6, 21-24 0053dbf9, 25-28 0053dbfc, the name at 5 by SStrCopy(+5, name, 16) 0053dbe5 (Storm 004135d0: the string and one NUL, no fill); the bytes after the NUL through 20 never written

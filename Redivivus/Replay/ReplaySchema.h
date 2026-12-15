@@ -184,4 +184,23 @@ void * AssetFind(const char * szKind, const std::string & sName, uint32_t nIndex
 
 const Schema & GeneratedSchema();
 
+// Bytes of an outgoing packet that 1.14d never writes before it sends it (a stack buffer queued at a
+// fixed size larger than what its sender fills), from the schema's `packet <opcode> unwritten` lines:
+// the original sends whatever its stack held there, so they are counted, not compared. Like the
+// unread label they are not part of the schema hash.
+struct PacketMask {
+    enum Kind : uint8_t {
+        kBytes,     // offsets nFirst..nLast
+        kAfterNul,  // the string at nFirst..nLast: the bytes after its first NUL, through nLast
+    };
+    uint8_t nOpcode;
+    uint8_t eKind;
+    uint16_t nFirst;
+    uint16_t nLast;
+    uint16_t nWhenAt;    // 0: every packet of the opcode; else only those whose byte here is nWhenValue
+    uint8_t nWhenValue;
+};
+// Sorted by opcode; null when there are none.
+const PacketMask * PacketMasks(uint32_t * pnCount);
+
 }  // namespace Replay
