@@ -1180,35 +1180,23 @@ int __stdcall CalcElemDamageRange(D2UnitStrc * pUnit, int * pnMinDamage, int * p
     // Static local variables (originally global data)
     static int gaSkillElemDamageTypeIds[4] = { 0x1, 0x9, 0x3, 0x3 }; D2_STATIC_GUARD(gaSkillElemDamageTypeIds, "D2Client::UI::SkillDesc::CalcElemDamageRange::gaSkillElemDamageTypeIds");
     static D2ElemDmgStatTripleStrc gaSkillElemDamageStatTriples[4] = {
-    {
-        /* .nMinDamageStat = */ 0x30,
-        /* .nMaxDamageStat = */ 0x31,
-        /* .nMasteryStat = */ 0x149
-    },
-    {
-        /* .nMinDamageStat = */ 0x32,
-        /* .nMaxDamageStat = */ 0x33,
-        /* .nMasteryStat = */ 0x14a
-    },
-    {
-        /* .nMinDamageStat = */ 0x36,
-        /* .nMaxDamageStat = */ 0x37,
-        /* .nMasteryStat = */ 0x14b
-    },
-    {
-        /* .nMinDamageStat = */ 0x34,
-        /* .nMaxDamageStat = */ 0x35,
-        /* .nMasteryStat = */ -0x1
-    }
-}; D2_STATIC_GUARD(gaSkillElemDamageStatTriples, "D2Client::UI::SkillDesc::CalcElemDamageRange::gaSkillElemDamageStatTriples");
+        { UNITSTAT_firemindam, UNITSTAT_firemaxdam, UNITSTAT_passive_fire_mastery },
+        { UNITSTAT_lightmindam, UNITSTAT_lightmaxdam, UNITSTAT_passive_ltng_mastery },
+        { UNITSTAT_coldmindam, UNITSTAT_coldmaxdam, UNITSTAT_passive_cold_mastery },
+        { UNITSTAT_magicmindam, UNITSTAT_magicmaxdam, -1 },
+    }; D2_STATIC_GUARD(gaSkillElemDamageStatTriples, "D2Client::UI::SkillDesc::CalcElemDamageRange::gaSkillElemDamageStatTriples");
 
-    int* pElemDmgTypeTable = gaSkillElemDamageTypeIds;
-    int* pElemStatTable = &gaSkillElemDamageStatTriples[0].nMasteryStat;
+    const int* pElemDmgTypeTable = gaSkillElemDamageTypeIds;
+    const D2ElemDmgStatTripleStrc* pStats = gaSkillElemDamageStatTriples;
+    // The loop compares signed addresses of the mastery column. At the end
+    // only the row pointer goes one past the array, never a member access.
+    const intptr_t nMasteryOffset = offsetof(D2ElemDmgStatTripleStrc, nMasteryStat);
+    const intptr_t nMasteryEnd = (intptr_t)&gaSkillElemDamageStatTriples[0].nMasteryStat + (intptr_t)sizeof(gaSkillElemDamageStatTriples);
     do {
-      int nElemMinDmg = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, ((D2ElemDmgStatTripleStrc*)(pElemStatTable - 2))->nMinDamageStat, 0);
-      int nElemMaxDmg = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, pElemStatTable[-1], 0);
-      if (*pElemStatTable != ~UNITSTAT_strength) {
-        int nMasteryPct = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, *pElemStatTable, 0);
+      int nElemMinDmg = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, pStats->nMinDamageStat, 0);
+      int nElemMaxDmg = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, pStats->nMaxDamageStat, 0);
+      if (pStats->nMasteryStat != -1) {
+        int nMasteryPct = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, pStats->nMasteryStat, 0);
         if (nMasteryPct) {
           nElemMinDmg += D2Common::DATATBLS::DataTbls::D2ApplyPercentInline(nElemMinDmg, nMasteryPct, 100);
           nElemMaxDmg += D2Common::DATATBLS::DataTbls::D2ApplyPercentInline(nElemMaxDmg, nMasteryPct, 100);
@@ -1224,9 +1212,9 @@ int __stdcall CalcElemDamageRange(D2UnitStrc * pUnit, int * pnMinDamage, int * p
         *pnColor = *pElemDmgTypeTable;
       }
 
-      pElemStatTable += 3;
-      pElemDmgTypeTable++;
-    } while ((intptr_t)pElemStatTable < (intptr_t)((char*)&gaSkillElemDamageStatTriples + sizeof(gaSkillElemDamageStatTriples) + 8));
+      ++pStats;
+      ++pElemDmgTypeTable;
+    } while ((intptr_t)pStats + nMasteryOffset < nMasteryEnd);
 
     int nPoisonMin = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_poisonmindam, 0);
     int nPoisonMax = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_poisonmaxdam, 0);
