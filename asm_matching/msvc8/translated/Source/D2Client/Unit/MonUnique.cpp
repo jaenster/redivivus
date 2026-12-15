@@ -448,7 +448,7 @@ void __fastcall SetResistances(D2UnitStrc * pUnit, int32_t eModifier, int32_t bA
 }
 
 // The monster type flag as ApplyModifierEffects and MonUniqueDispatchModifierByIndex expand it.
-static D2_FORCEINLINE uint32_t MONUNIQUE_TestMonTypeFlag(D2UnitStrc * pUnit, uint8_t nFlag) {
+static inline uint32_t MONUNIQUE_TestMonTypeFlag(D2UnitStrc * pUnit, uint8_t nFlag) {
     D2UnitDataMonsterStrc* pMonData = GetMonsterData(pUnit);
     if (!pMonData) {
       return 0;
@@ -1269,7 +1269,7 @@ void __stdcall MonUniqueDispatchModifierByIndex(D2UnitStrc * pUnit, D2UnitStrc *
     nullptr
 }; D2_STATIC_GUARD(gapMonUniqueModDispatchTable, "D2Client::UNIT::Monster::MonUniqueDispatchModifierByIndex::gapMonUniqueModDispatchTable");
 
-    // codegen-chosen: the mod list and the champion flag come from forced-inline accessors that each test the unit afresh
+    // codegen-chosen: the mod list and the champion flag come from inline accessors that each test the unit afresh
     D2UnitDataMonsterStrc* pMonData = UNIT::MonUnique::GetMonsterData(pUnit);
     uint8_t* pUModList = pMonData ? pMonData->MonUModList : nullptr;
     if (!pUModList) {
