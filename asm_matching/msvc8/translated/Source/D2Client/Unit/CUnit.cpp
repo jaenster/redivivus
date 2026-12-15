@@ -2283,19 +2283,6 @@ D2UnitStrc * __fastcall CreateObject(int32_t nUnitGUID, int32_t nClassId, int32_
     return pUnit;
 }
 
-// MonStatsGetMonStats2 as CreateMonster expands it at its palette-shift lookup; there a plain
-// inline call stays a call (00466360 keeps no call to 00451fe0).
-static D2_FORCEINLINE D2MonStats2Txt * CUNIT_GetMonStats2Txt(int32_t nClassId) {
-    if (nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
-      const int32_t nMonStats2Id = D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nClassId].MonStatsEx;
-      if (nMonStats2Id >= 0 && nMonStats2Id < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsExSize) {
-        return D2Common::ITEMS::Items::sgptDataTable->pTxtMonStatsEx + nMonStats2Id;
-      }
-    }
-
-    return nullptr;
-}
-
 // Client-side monster unit creation from a network create-monster packet. 00466723 is MOV EAX,ESI immediately before the epilogue: it returns the unit it made, and 0045f40c stores that into ESI and tests it. Typed void, the created monster was thrown away and sSCmd_NewMonsterEx read an uninitialised pUnit. The SIXTH parameter is real: 00466429 is CMP dword ptr [EBP+0x14],EBX - a client-unit flag at Stack[0x10]. Omitting it made the reconstruction read it as an uninitialised local and take the wrong branch.
 // 1.14d mac: 000fd102
 D2UnitStrc * __fastcall CreateMonster(D2CreateMonsterUnitStrc * pCreateData, uint8_t * pItemSeed, uint8_t * pMonUModList, uint16_t nNameSeed, int16_t nBossId, int32_t bClientUnit) {
@@ -2388,7 +2375,15 @@ D2UnitStrc * __fastcall CreateMonster(D2CreateMonsterUnitStrc * pCreateData, uin
       nPalShiftIdx = GAME::PalShift::GenerateShiftDuration(pUnit, (uint16_t)nNameSeed);
     }
 
-    D2MonStats2Txt* pUtransTxt = CUNIT_GetMonStats2Txt(nClassId);
+    const D2MonStats2Txt* pUtransTxt = nullptr;
+    const int nMonStatsId = D2Common::DATATBLS::MonsterTbls::CheckClassId(nClassId);
+    if (nMonStatsId >= 0) {
+      const D2DataTableTxtStrc* pTables = D2Common::ITEMS::Items::sgptDataTable;
+      const int nMonStats2Id = pTables->pTxtMonStats[nMonStatsId].MonStatsEx;
+      if (nMonStats2Id >= 0 && nMonStats2Id < pTables->nTxtMonStatsExSize) {
+        pUtransTxt = pTables->pTxtMonStatsEx + nMonStats2Id;
+      }
+    }
     if (pUtransTxt && pUtransTxt->byUtrans[GAME::Game::GetDificulity()]) {
       nPalShiftIdx = pUtransTxt->byUtrans[GAME::Game::GetDificulity()];
       if (nPalShiftIdx == 0xff) {
