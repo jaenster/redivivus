@@ -37,14 +37,6 @@
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
 
-// The clamps use the Windows SDK min/max macros, as windef.h defines them for VC8.
-#ifndef min
-#define min(a, b) (((a) < (b)) ? (a) : (b))
-#endif
-#ifndef max
-#define max(a, b) (((a) > (b)) ? (a) : (b))
-#endif
-
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
 #ifndef D2_ALLOC_POOL_AT
@@ -1836,7 +1828,6 @@ void __fastcall LinkOutdoorRoomExits(D2DrlgLevelStrc * pLevel) {
     }
 }
 
-// Estimates path distance between two grid positions (nX1,nY1) and (nX2,nY2 on stack). Uses a weighted Manhattan heuristic: min(dx,dy) + 2*max(dx,dy), which approximates diagonal+cardinal movement cost. Used by outdoor room pathfinding to rank exit connections.
 // Takes the next node of the search's pool, cleared; nullptr once every node is in use.
 static inline D2DrlgOutRoomPathNodeStrc * AllocPathNodeInline(D2DrlgOutRoomPathPoolStrc * pPool) {
     int nNodeIndex = pPool->nNodeCount;
@@ -1850,18 +1841,17 @@ static inline D2DrlgOutRoomPathNodeStrc * AllocPathNodeInline(D2DrlgOutRoomPathP
     return pNode;
 }
 
+// Diagonal steps cost three and steps along one axis cost two.
 static inline int __stdcall sEstimatePathDistance(int nX1, int nY1, int nX2, int nY2) {
-    int nDx = nX1 - nX2;
-    if (nDx < 0) {
-      nDx = -nDx;
-    }
+    const int nDeltaX = nX1 - nX2;
+    const int nDx = nDeltaX < 0 ? -nDeltaX : nDeltaX;
 
-    int nDy = nY1 - nY2;
-    if (nDy < 0) {
-      nDy = -nDy;
-    }
+    const int nDeltaY = nY1 - nY2;
+    const int nDy = nDeltaY < 0 ? -nDeltaY : nDeltaY;
 
-    return min(nDx, nDy) + max(nDx, nDy) * 2; // steer-ok: windef.h min/max macros
+    const int nMin = nDx < nDy ? nDx : nDy;
+    const int nMax = nDx > nDy ? nDx : nDy;
+    return nMin + 2 * nMax;
 }
 
 // NOTE: Register params: pNode (EAX)
@@ -1952,19 +1942,7 @@ D2DrlgOutRoomPathNodeStrc * __stdcall PathSearchStep(D2DrlgOutRoomPathPoolStrc *
       }
 
       const int nGCost = pNode->nGCost + sGetDirectionChangeCost(pNode, nX, nY);
-      // codegen-chosen: the distance estimate written out with branches at this site
-      const int nRawDx = nX - nTargetX;
-      int nDx = nRawDx < 0 ? -nRawDx : nRawDx;
-      const int nRawDy = nY - nTargetY;
-      int nDy = nRawDy < 0 ? -nRawDy : nRawDy;
-      int nShorter = nDx;
-      if (nDx >= nDy) {
-        nShorter = nDy;
-        if (nDx > nDy) {
-          nDy = nDx;
-        }
-      }
-      const int nHCost = nShorter + 2 * nDy;
+      const int nHCost = sEstimatePathDistance(nX, nY, nTargetX, nTargetY);
       const int nFCost = nHCost + nGCost;
       if (nFCost > nMaxFCost) {
         pNode = sAdvancePathDirection(ppNodeList, pNode);
@@ -2091,7 +2069,6 @@ BOOL __fastcall FindPathBetweenExits(D2DrlgLevelStrc * pLevel, int32_t nExitInde
     return FALSE;
 }
 static void * keep_00680950 = (0 ? (sSlideGridNeighborBuffer(*(D2DrlgGridStrc * *)0, *(int32_t *)0, *(int32_t *)0, *(int * *)0), (void *)0) : (void *)0);
-static void * keep_006814e0 = (0 ? (sEstimatePathDistance(*(int *)0, *(int *)0, *(int *)0, *(int *)0), (void *)0) : (void *)0);
 
 static void * keep_00642780 = (0 ? (Unknown2(*(D2DrlgStrc * *)0), (void *)0) : (void *)0);
 
