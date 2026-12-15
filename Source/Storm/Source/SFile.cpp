@@ -4158,10 +4158,8 @@ void __stdcall CheckRequests(D2ArchiveStrc * nFileHandle, uint32_t nCurrentFileP
     *ppMinTimeout = 0x7fffffff;
     uint32_t nBestSeek = (uint32_t)-1;
     DWORD dwTickNow = GetTickCount();
-    D2StormAsyncOpStrc* pRequest;
-    D2StormAsyncOpStrc* iterate_delete;
-    // ITERATELIST: the macro's second loop variable iterate_delete is never set here.
-    for (pRequest = (D2StormAsyncOpStrc*)STORMLIST_Head(&gSFileAsyncReqQueue), iterate_delete = nullptr; (intptr_t)pRequest > 0; iterate_delete ? (pRequest = nullptr, iterate_delete = nullptr, pRequest) : pRequest = pRequest->pNext) {
+    STORM_ITERATE_LIST(D2StormAsyncOpStrc, pRequest, (D2StormAsyncOpStrc*)STORMLIST_Head(&gSFileAsyncReqQueue),
+                       pRequest->pNext, DeleteAsyncRequestGetNext(&gSFileAsyncReqQueue, pRequest)) {
       if (!CanProcessRequest(pRequest)) {
         continue;
       }
