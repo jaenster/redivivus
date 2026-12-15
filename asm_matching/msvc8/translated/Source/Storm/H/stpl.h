@@ -343,6 +343,12 @@ inline void TSLink<T>::Unlink() {
     }
 }
 
+template<class T, int OFFSET>
+inline T* TSExplicitList<T, OFFSET>::RawNext(T* pNode) {
+    TSLink<T>* pLink = pNode ? (TSLink<T>*)((char*)pNode + this->m_linkoffset) : &this->m_terminator;
+    return (T*)pLink->m_next;
+}
+
 // Sets the link offset and resets the terminator to empty: it links to itself and its next
 // is the complement of its address.
 template<class T, int OFFSET>
@@ -537,7 +543,6 @@ inline TSExportTableSync<T, THandle, TLockedHandle, TSync, N>::TSExportTableSync
 template<> void TSExplicitList<CELLIST, -572662307>::Assign(TSExplicitList<::CELLIST, -572662307>* pSource);
 template<> TSLink<::CELLIST>* TSExplicitList<CELLIST, -572662307>::Link(::CELLIST * pNode);
 template<> void __fastcall TSExplicitList<CELLIST, -572662307>::LinkedListUnlinkSelf2(StormLinkStrc * pNode);
-template<> ::CELLIST * TSExplicitList<CELLIST, -572662307>::RawNext(::CELLIST * pNode);
 template<> void TSExplicitList<CELLIST, -572662307>::UnlinkNode(::CELLIST * pNode);
 template<> ::CELLIST * TSExplicitList<CELLIST, -572662307>::Next(::CELLIST * pNode);
 template<> void TSExplicitList<CELLIST, -572662307>::LinkNode(::CELLIST * pNode, uint32_t nLinkType, ::CELLIST * pExisting);
@@ -555,7 +560,6 @@ template<> void TSExplicitList<MappingEntryNode, -572662307>::Assign(TSExplicitL
 template<> TSLink<::MappingEntryNode>* TSExplicitList<MappingEntryNode, -572662307>::Link(::MappingEntryNode * pNode);
 template<> ::MappingEntryNode * TSExplicitList<MappingEntryNode, -572662307>::Next(::MappingEntryNode * pNode);
 template<> void TSExplicitList<MappingEntryNode, -572662307>::LinkNode(::MappingEntryNode * pNode, uint32_t nLinkType, ::MappingEntryNode * pExisting);
-template<> ::MappingEntryNode * TSExplicitList<MappingEntryNode, -572662307>::RawNext(::MappingEntryNode * pNode);
 template<> void TSExplicitList<MappingEntryNode, -572662307>::UnlinkNode(::MappingEntryNode * pNode);
 // @sourcefile .\Chat\Ignorelist.cpp
 template<> ::MappingEntryNode * TSExplicitList<MappingEntryNode, -572662307>::DeleteNode(::MappingEntryNode * pNode);
@@ -588,7 +592,6 @@ template<> void TSExplicitList<SGAMEDATA, -572662307>::LinkNode(::SGAMEDATA * pN
 template<> uint32_t * __fastcall TSExplicitList<SGAMEDATA, -572662307>::Unknown1(uint32_t * pData);
 template<> uint32_t * __fastcall TSExplicitList<SGAMEDATA, -572662307>::Unknown2(uint32_t * pData);
 template<> ::SGAMEDATA * TSExplicitList<SGAMEDATA, -572662307>::NewNode(uint32_t nLocation, uint32_t nExtraBytes, uint32_t dwFlags);
-template<> ::SGAMEDATA * TSExplicitList<SGAMEDATA, -572662307>::RawNext(::SGAMEDATA * pNode);
 template<> ::SGAMEDATA * TSExplicitList<SGAMEDATA, -572662307>::Next(::SGAMEDATA * pNode);
 template<> ::SGAMEDATA * TSExplicitList<SGAMEDATA, -572662307>::DeleteNode(::SGAMEDATA * pNode);
 
@@ -596,7 +599,6 @@ template<> ::SGAMEDATA * TSExplicitList<SGAMEDATA, -572662307>::DeleteNode(::SGA
 template<> void TSExplicitList<StringEntryNode, -572662307>::Assign(TSExplicitList<::StringEntryNode, -572662307>* pSource);
 template<> TSLink<::StringEntryNode>* TSExplicitList<StringEntryNode, -572662307>::Link(::StringEntryNode * pNode);
 template<> void TSExplicitList<StringEntryNode, -572662307>::LinkNode(::StringEntryNode * pNode, uint32_t nLinkType, ::StringEntryNode * pExisting);
-template<> ::StringEntryNode * TSExplicitList<StringEntryNode, -572662307>::RawNext(::StringEntryNode * pNode);
 template<> void TSExplicitList<StringEntryNode, -572662307>::UnlinkNode(::StringEntryNode * pNode);
 template<> ::StringEntryNode * TSExplicitList<StringEntryNode, -572662307>::Next(::StringEntryNode * pNode);
 template<> TSExplicitList<::StringEntryNode, -572662307>* TSExplicitList<StringEntryNode, -572662307>::ScalarDeletingDestructor(uint32_t dwFlags);

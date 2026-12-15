@@ -81,10 +81,7 @@ template<> void TSExplicitList<StringEntryNode, -572662307>::LinkNode(::StringEn
     }
 }
 
-template<> ::StringEntryNode * TSExplicitList<StringEntryNode, -572662307>::RawNext(::StringEntryNode * pNode) {
-    TSLink<::StringEntryNode>* pLink = pNode ? (TSLink<::StringEntryNode>*)((intptr_t)pNode + this->m_linkoffset) : &this->m_terminator;
-    return (::StringEntryNode*)pLink->m_next;
-}
+template ::StringEntryNode * TSExplicitList<StringEntryNode, -572662307>::RawNext(::StringEntryNode * pNode);
 
 template<> void TSExplicitList<StringEntryNode, -572662307>::UnlinkNode(::StringEntryNode * pNode) {
     TSLink<::StringEntryNode>* pSlot;

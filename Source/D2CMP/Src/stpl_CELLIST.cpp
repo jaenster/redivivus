@@ -228,10 +228,7 @@ template<> void TSHashTable<CELLIST, HASHKEY_NONE>::Unlink(::CELLIST * pNode) {
     }
 }
 
-template<> ::CELLIST * TSExplicitList<CELLIST, -572662307>::RawNext(::CELLIST * pNode) {
-    TSLink<::CELLIST>* pLink = pNode ? (TSLink<::CELLIST>*)((intptr_t)pNode + this->m_linkoffset) : &this->m_terminator;
-    return (::CELLIST*)pLink->m_next;
-}
+template ::CELLIST * TSExplicitList<CELLIST, -572662307>::RawNext(::CELLIST * pNode);
 
 // stpl-orphan: a COMDAT copy in TSExplicitList<CELLIST, -572662307> that no member owns
 TSLink<::CELLIST>* __thiscall Link2(TSExplicitList<::CELLIST, -572662307>* pThis, ::CELLIST * ptr) {
