@@ -1340,9 +1340,11 @@ DWORD __stdcall SFileGetFileSize(D2MPQFileStrc * pMPQFile, LPDWORD pdwFileSizeHi
 
 int __stdcall GetFileTimestamp(D2MPQFileStrc * pArchive, LPFILETIME pFileTime) {
     D2MPQFileStrc * pFileSlot;
-    D2_CHECKS_BEGIN;
-    D2_CHECK(pFileTime);
-    D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
+    int nArgsValid = -1;
+    STORM_CHECK(nArgsValid, pFileTime);
+    if (!SErr::CheckParameters(nArgsValid)) {
+      return 0;
+    }
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gSFileCritSect);
     int bIsValidHandle = CheckFileHandle(pArchive, &pFileSlot);
     if (!bIsValidHandle) {
