@@ -2129,15 +2129,7 @@ static inline uint8_t * DigitBuffer_New(TSGrowableArray_Uc * pArray) {
 
 static void __stdcall BigBufferToStr(BigStack * pStack, BigBuffer * pValue, TSGrowableArray_Uc * pOutBuffer) {
     BigBuffer* pDividend = &pStack->aBuffers[pStack->nUsed++];
-    // codegen-chosen: the limbs handed over through a two-field view, which picks the original's scratch registers
-    if (pDividend != pValue) {
-      struct { uint32_t* pData; uint32_t nCount; } tView;
-      tView.pData = pValue->pData;
-      tView.nCount = pValue->nCount;
-      TSBaseArrayUiCopy((TSGrowableArray_Ui*)pDividend, tView.nCount, tView.pData);
-    }
-    pDividend->nGrowStep = pValue->nGrowStep;
-    pDividend->nStartWord = pValue->nStartWord;
+    BigBuffer_AssignView(pDividend, pValue);
     pOutBuffer->nLen = 0;
     do {
       uint32_t nDigit;
