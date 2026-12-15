@@ -646,7 +646,7 @@ template<> uint32_t TSGrowableArray<CELLIST>::CalcChunkSize(uint32_t nCount);
 // Resize the pool block array to nNewCapacity slots; realloc or alloc+copy; re-init moved nodes
 template<> void TSGrowableArray<CELLIST>::ReallocData(uint32_t nAlloc);
 template<> void TSGrowableArray<CELLIST>::Reserve(uint32_t nCount, int32_t bRound);
-template<> __declspec(noinline) inline ::CELLIST * TSGrowableArray<CELLIST>::New();
+template<> ::CELLIST * TSGrowableArray<CELLIST>::New();
 template<> void TSGrowableArray<CELLIST>::ReserveNoRound(uint32_t nCount);
 
 // TSGrowableArray<SGAMEDATA>
