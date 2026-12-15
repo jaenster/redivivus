@@ -2112,16 +2112,9 @@ uint32_t __stdcall GetEquippedSetItemsMask(D2UnitStrc * pUnit, D2UnitStrc * pIte
     return nSetMask;
 }
 
-static inline D2UnitDataItemStrc * GetItemDataInline(D2UnitStrc * pUnit) {
-    if (pUnit && UnitGetType(pUnit) == UNIT_ITEM) {
-        return pUnit->pUnitData.pUnitDataItem;
-    }
-    return nullptr;
-}
-
 // 1.14d mac: 00175c1f
 D2SetItemsTxt * __stdcall GetSetItemsLine(D2UnitStrc * pUnit) {
-    if (!(GetType(pUnit) == UNIT_ITEM && GetItemDataInline(pUnit) && GetItemDataInline(pUnit)->eQuality == QUALITY_SET)) {
+    if (!(GetType(pUnit) == UNIT_ITEM && ITEMS_GetItemQuality(pUnit) == QUALITY_SET)) {
       return nullptr;
     }
 
@@ -2668,7 +2661,7 @@ static void __stdcall SerializeSimpleItem(D2UnitStrc * pItem, D2BitBufferStrc * 
 
 // 1.14d mac: 001795d5
 int32_t __stdcall GetTxtSetItemsSetIndex(D2UnitStrc * pUnit) {
-    if (!(GetType(pUnit) == UNIT_ITEM && GetItemDataInline(pUnit) && GetItemDataInline(pUnit)->eQuality == QUALITY_SET)) {
+    if (!(GetType(pUnit) == UNIT_ITEM && ITEMS_GetItemQuality(pUnit) == QUALITY_SET)) {
       return -1;
     }
 
