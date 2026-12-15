@@ -602,7 +602,7 @@ static void sSpawnMinionGroup(D2UnknownCreateMonsterStrc * pGame, D2UnitStrc * p
     }
 }
 
-static D2_FORCEINLINE uint32_t CreateMonster_RollSeed(D2SeedStrc * pSeed) {
+static inline uint32_t CreateMonster_RollSeed(D2SeedStrc * pSeed) {
     const uint64_t lSeed = (uint64_t)pSeed->nSeedHigh + (uint64_t)0x6ac690c5 * (uint32_t)pSeed->nSeedLow;
     pSeed->nSeedHigh = (uint32_t)(lSeed >> 32);
     pSeed->nSeedLow = (uint32_t)lSeed;
