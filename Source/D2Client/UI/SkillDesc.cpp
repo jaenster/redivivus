@@ -481,43 +481,30 @@ static inline void __stdcall FormatDecimalRange(uint16_t * wszText, int32_t bPre
       wsprintfA(szBuf, "%d.%d-%d.%d", nMinInt, nMinFrac, nMaxInt, nMaxFrac);
     }
 
-    D2Lang::toUnicode(wszText, szBuf, 0x20);
+    D2Lang::toUnicode(wszText, szBuf, _countof(szBuf));
 }
 
 static BOOL __stdcall sFormatRangeWithStrings(uint16_t * wszText, uint16_t nStatNameId, int32_t nBonusRatio, int32_t nBonusValue) {
     uint16_t wszNumBuf[32];
-    char szBuf[32];
     for (int iFill = 0; iFill < (int)_countof(wszNumBuf); iFill++) {
       wszNumBuf[iFill] = L'\0';
     }
 
-    int nRatioInt;
-    nRatioInt = nBonusRatio / 0x19;
-    int nRatioFrac;
-    nRatioFrac = nBonusRatio % 0x19 * 10 / 0x19;
-    int nValueInt;
-    nValueInt = nBonusValue / 0x19;
-    int nValueFrac;
-    nValueFrac = nBonusValue % 0x19 * 10 / 0x19;
+    const int nRatioInt = nBonusRatio / 0x19;
+    const int nRatioFrac = nBonusRatio % 0x19 * 10 / 0x19;
+    const int nValueInt = nBonusValue / 0x19;
+    const int nValueFrac = nBonusValue % 0x19 * 10 / 0x19;
     if (!nRatioInt) {
-      if (!nRatioFrac) {
-        if (!nValueInt) {
-          return 0;
-        }
-
-        try_whole_range:
-        if (!nValueFrac) {
-          /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szBuf, "%d-%d", nRatioInt, nValueInt);
-          goto append_range_line;
-        }
+      if (!nRatioFrac && !nValueInt) {
+        return 0;
       }
-    } else if (!nRatioFrac) {
-      goto try_whole_range;
     }
 
-    /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szBuf, "%d.%d-%d.%d", nRatioInt, nRatioFrac, nValueInt, nValueFrac);
-    append_range_line:
-    D2Lang::toUnicode(wszNumBuf, szBuf, _countof(wszNumBuf));
+    if (nRatioFrac || nValueFrac) {
+      FormatDecimalRange(wszNumBuf, FALSE, nRatioInt, nRatioFrac, nValueInt, nValueFrac);
+    } else {
+      sFormatDamageRange(FALSE, wszNumBuf, FALSE, nRatioInt, nValueInt);
+    }
     uint16_t* pWszLabel = D2Lang::StrTable::strtable::GetLocaleString(nStatNameId);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, pWszLabel);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, wszNumBuf);
