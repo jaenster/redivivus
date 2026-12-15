@@ -4468,10 +4468,11 @@ int __stdcall SFileReadFileEx2(D2MPQFileStrc * pFileHandle, void * pOutputBuffer
       *pBytesRead = 0;
     }
 
-    D2_CHECKS_BEGIN;
-    D2_CHECK(pOutputBuffer);
-    D2_CHECKS_ASSUME_(pOutputBuffer);
-    D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
+    int nArgsValid = -1;
+    STORM_CHECK(nArgsValid, pOutputBuffer);
+    if (!SErr::CheckParameters(nArgsValid)) {
+      return 0;
+    }
     EnterCriticalSection(&gSFileCritSect);
     D2MPQFileStrc* pFile;
     if (!CheckFileHandle(pFileHandle, &pFile)) {
