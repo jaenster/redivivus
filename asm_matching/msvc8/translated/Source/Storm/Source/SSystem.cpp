@@ -10,6 +10,7 @@
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/Storm/Source/SErr.data.h"
 #include "Source/Storm/Source/SFile.data.h"
+#include "Source/Storm/ParameterChecks.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -44,10 +45,12 @@ HMODULE __stdcall GetInstance() {
 }
 
 BOOL __stdcall GetSystemOption(uint32_t nOptionId, uint32_t * pOutValue, uint32_t * pnBufferSize) {
-    D2_CHECKS_BEGIN;
-    D2_CHECK(pOutValue);
-    D2_CHECK(pnBufferSize);
-    D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
+    int nArgsValid = -1;
+    STORM_CHECK(nArgsValid, pOutValue);
+    STORM_CHECK(nArgsValid, pnBufferSize);
+    if (!SErr::CheckParameters(nArgsValid)) {
+      return 0;
+    }
     SErr::SErrSetLastError(0x57);
     switch (nOptionId) {
       case 1:
