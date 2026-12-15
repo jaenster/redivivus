@@ -55,19 +55,6 @@ inline D2SkillDescTxt * __fastcall GetSkillDescription(eD2Skills eSkillId) {
 }
 #endif // D2_DEFINED_INLINE_004a89d0
 
-#ifndef D2_DEFINED_INLINE_004aa8b0
-#define D2_DEFINED_INLINE_004aa8b0
-__declspec(noinline) inline int32_t __fastcall GetMaxLevelForSkill(int32_t skillId) {
-    int32_t nMaxLevel;
-    if (!(skillId < 0 || skillId >= ITEMS::Items::sgptDataTable->nTxtSkillsCount || (nMaxLevel = (int32_t)ITEMS::Items::sgptDataTable->pTxtSkills[skillId].maxlvl , nMaxLevel <= 0))) {
-      return nMaxLevel;
-    }
-
-    nMaxLevel = 0x14;
-    return nMaxLevel;
-}
-#endif // D2_DEFINED_INLINE_004aa8b0
-
 #ifndef D2_DEFINED_INLINE_004c9460
 #define D2_DEFINED_INLINE_004c9460
 inline int32_t __fastcall GetManaCostMultiplier(int32_t nSkillId) {

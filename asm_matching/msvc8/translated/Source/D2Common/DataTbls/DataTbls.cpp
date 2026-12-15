@@ -82,6 +82,22 @@ extern int gnTxtSkillsCount;
 #define gnTxtSkillsCount sgtDataTable.nTxtSkillsCount
 #endif
 
+// The level cap comes from the table loaded by AllocTxtSkillSkilldesc.
+namespace D2Common { namespace Skills {
+
+int32_t __fastcall GetMaxLevelForSkill(int32_t skillId) {
+    if (skillId >= 0 && skillId < ITEMS::Items::sgptDataTable->nTxtSkillsCount) {
+      const int32_t nMaxLevel = ITEMS::Items::sgptDataTable->pTxtSkills[skillId].maxlvl;
+      if (nMaxLevel > 0) {
+        return nMaxLevel;
+      }
+    }
+
+    return 20;
+}
+
+}} // namespace D2Common::Skills
+
 namespace D2Common { namespace DATATBLS { namespace DataTbls {
 
 D2StatesTxt * __fastcall StatesGetLine(eD2States eState) {
