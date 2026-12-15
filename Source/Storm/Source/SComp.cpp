@@ -1282,32 +1282,11 @@ void __thiscall LinkedListMoveNode(int * * pListHead, int * * pNode, int32_t nIn
 
 } // namespace Storm::Source::SComp
 
-struct HUFFNODE;
-
 // TSList<HUFFNODE>::UnlinkAll on the encoder's node lists. HUFFNODE is SComp.cpp's own node type
 // (PowerPC symbol TSList<?%...Scomp.cpp...::HUFFNODE, 0>::UnlinkAll). The original declares it in an
 // anonymous namespace; it is global here because the anonymous namespace's mangled name depends
 // on the compile path, which would make the symbol differ between checkouts.
-template<> __attribute__((noinline)) inline void TSList<HUFFNODE, TSGetLink<HUFFNODE>>::UnlinkAll() {
-    TSLink<HUFFNODE>** ppPrevSlot;
-    TSLink<HUFFNODE>* pNode;
-    while (true) {
-      TSLink<HUFFNODE>* pNextNode;
-      pNode = (intptr_t)(TSLink<HUFFNODE>*)this->m_terminator.m_next > 0 ? (TSLink<HUFFNODE>*)this->m_terminator.m_next : 0;
-      if (!pNode) {
-        break;
-      }
-
-      pNextNode = pNode->m_prevlink;
-      if (pNextNode) {
-        ppPrevSlot = (TSLink<HUFFNODE>**)D2_StormNextLink(pNode, -1);
-        *ppPrevSlot = pNextNode;
-        pNode->m_prevlink->m_next = pNode->m_next;
-        pNode->m_prevlink = 0;
-        pNode->m_next = 0;
-      }
-    }
-}
+struct HUFFNODE;
 
 namespace Storm::Source::SComp {
 
