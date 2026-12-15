@@ -586,9 +586,11 @@ LRESULT __stdcall GenericWndProc(HWND hWnd, uint32_t nMsg, WPARAM nWParam, LPARA
 }
 
 uint8_t * __stdcall WndGetWndProc(int32_t nResourceId) {
-    D2_CHECKS_BEGIN;
-    D2_CHECK(!nResourceId);
-    D2_CHECKS_END(Source::SErr::SErrSetLastError(0x57), nullptr);
+    int nArgsValid = -1;
+    STORM_CHECK(nArgsValid, !nResourceId);
+    if (!Source::SErr::CheckParameters(nArgsValid)) {
+      return nullptr;
+    }
     return (uint8_t*)GenericWndProc;
 }
 
