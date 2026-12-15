@@ -1,15 +1,6 @@
-// crashy src/win/DbgHelpLock.h: the lock around crashy's calls into dbghelp, which is not
-// thread-safe. src/win/DebugHelp.cpp and the stack trace lookups (src/win/Logging_StackTrace.cpp)
-// hold it.
-// 1.14d 00401a40 (the constructor) and 00401a60 (the destructor).
-//
-// The binary shows one class, not two free functions: 00401a40 returns its stack argument
-// (mov eax,[ebp+8]; ret 4), a constructor returning this, and 00401a60 is the target of the bare
-// jmp in every lock holder's unwind funclet (006ca570-006ca6c0), DebugHelp.cpp's wrappers and the
-// three lookups of Logging_StackTrace.cpp alike: one destructor for both files. Nothing calls
-// 00401a40; it is the out-of-line copy the /LTCG code generator keeps, with a convention of its own.
-// codegen-chosen: included where each file defined the class before, not at the top: the /GL
-// object of each file changes with the position of the definition.
+// crashy src/win/DbgHelpLock.h: the scoped lock around calls into dbghelp.
+// The constructor returns its argument (00401a40). All eleven unwind
+// funclets of DebugHelp.cpp end in a jump to the destructor (00401a60).
 
 #pragma once
 
@@ -23,7 +14,7 @@ class CDbgHelpLock {
   public:
     CDbgHelpLock() { EnterCriticalSection(&gDbgHelpCritSect); }
     // codegen-chosen: the symbol-name lookup (00401f10) enters the section through its second
-    // name, lpStackTraceLockEnter (src/win/Logging_StackTrace.cpp), which gives the original's registers
+    // name, lpStackTraceLockEnter (src/win/DebugHelp.cpp), which gives the original's registers
     explicit CDbgHelpLock(LPCRITICAL_SECTION pLock) { EnterCriticalSection(pLock); }
     ~CDbgHelpLock() { LeaveCriticalSection(&gDbgHelpCritSect); }
 };

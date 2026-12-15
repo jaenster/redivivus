@@ -3,6 +3,7 @@
 // and their exception handlers (006ca570-006ca6ea).
 
 #include "3rdparty/crashy/src/win/WinUtils.h"
+#include "3rdparty/crashy/src/win/DbgHelpLock.h"
 
 // Three pointers that no code reads, in front of the process handle (0074c6e4-0074c6ef): the error
 // reporter's check host and the minidump thread's name and file stem.
@@ -290,10 +291,107 @@ void __stdcall UnloadSymbols() {
 
 #endif
 
-#include "3rdparty/crashy/src/win/DbgHelpLock.h"
-
 #if defined(_WIN32)
+// GetAddressSymbol checks and calls the same dbghelp function and both lock operations
+// refer to gDbgHelpCritSect. VC8 gives the lookup its original registers only when the
+// call and the lock entry each have a second name.
+#if defined(_MSC_VER) && _MSC_VER < 1800
+extern pfnSymGetModuleInfo64 pStackTraceGetModuleInfoCall;
+#pragma comment(linker, "/alternatename:?pStackTraceGetModuleInfoCall@@3P6GHPAX_KPAUIMAGEHLP_MODULE64@@@ZA=?pSymGetModuleInfo64@@3P6GHPAX_KPAUIMAGEHLP_MODULE64@@@ZA")
+extern _RTL_CRITICAL_SECTION lpStackTraceLockEnter;
+#pragma comment(linker, "/alternatename:?lpStackTraceLockEnter@@3U_RTL_CRITICAL_SECTION@@A=?gDbgHelpCritSect@@3U_RTL_CRITICAL_SECTION@@A")
+#else
+static pfnSymGetModuleInfo64 & pStackTraceGetModuleInfoCall = pSymGetModuleInfo64;
+static _RTL_CRITICAL_SECTION & lpStackTraceLockEnter = gDbgHelpCritSect;
+#endif
+
 namespace crashy::NDebugHelp {
+
+// codegen-chosen: the name second and the base third, the parameter order of the original's caller
+bool __stdcall GetAddressModule(uintptr_t dwQueryAddr, char * szModuleName, uintptr_t * pdwModuleBase) {
+    szModuleName[0] = '\0';
+    *pdwModuleBase = 0;
+    CDbgHelpLock tLock;
+    if (!Fog::Debug::hDbgHelpDll && !LoadLibrary()) {
+      return false;
+    }
+    if (!bDebugSymbolsInitialized && !LoadSymbols()) {
+      return false;
+    }
+    if (pSymGetModuleInfo64) {
+      IMAGEHLP_MODULE64 sModuleInfo;
+      memset(&sModuleInfo, 0, sizeof(sModuleInfo));
+      sModuleInfo.SizeOfStruct = sizeof(sModuleInfo);
+      if ((*pSymGetModuleInfo64)(ghCurrentProcessHandle, dwQueryAddr, &sModuleInfo)) {
+        if (GetModuleHandleA(sModuleInfo.LoadedImageName)) {
+          *pdwModuleBase = (uintptr_t)sModuleInfo.BaseOfImage;
+        }
+        strncpy_s(szModuleName, 0x100, sModuleInfo.ImageName, -1);
+        return true;
+      }
+    }
+    return false;
+}
+
+// codegen-chosen: the lock entered through its second name and the module info read through its
+// second name, which give this function the original's registers
+bool __stdcall GetAddressSymbol(char * szSymbolName, DWORD_PTR dwQueryAddr, uint32_t * pdwSymDisplacement) {
+    szSymbolName[0] = '\0';
+    *pdwSymDisplacement = 0;
+    CDbgHelpLock tLock(&lpStackTraceLockEnter);
+    if (!Fog::Debug::hDbgHelpDll && !LoadLibrary()) {
+      return false;
+    }
+    if (!bDebugSymbolsInitialized && !LoadSymbols()) {
+      return false;
+    }
+    if (pSymGetSymFromAddr64) {
+      D2ImagehlpSymbol64BufStrc sSymbol;
+      memset(&sSymbol, 0, sizeof(sSymbol));
+      sSymbol.SizeOfStruct = 0x20;
+      sSymbol.Address = dwQueryAddr;
+      sSymbol.MaxNameLength = 0x400;
+      uint64_t qwDisplacement = 0;
+      if ((*pSymGetSymFromAddr64)(ghCurrentProcessHandle, dwQueryAddr, &qwDisplacement, &sSymbol)) {
+        if (pSymGetModuleInfo64) {
+          IMAGEHLP_MODULE64 moduleInfo;
+          memset(&moduleInfo, 0, sizeof(moduleInfo));
+          moduleInfo.SizeOfStruct = sizeof(moduleInfo);
+          if ((*pStackTraceGetModuleInfoCall)(ghCurrentProcessHandle, dwQueryAddr, &moduleInfo)
+              && moduleInfo.SymType && moduleInfo.SymType != 4 && moduleInfo.SymType != 5) {
+            strncpy_s(szSymbolName, 0x200, sSymbol.Name, -1);
+            *pdwSymDisplacement = (uint32_t)qwDisplacement;
+            return true;
+          }
+        }
+      }
+    }
+    return false;
+}
+
+bool __stdcall GetAddressFileAndLine(uintptr_t dwQueryAddr, char * szFileName, uint32_t * pdwLineNumber) {
+    DWORD dwDisplacement;
+    szFileName[0] = '\0';
+    *pdwLineNumber = 0;
+    CDbgHelpLock tLock;
+    if (!Fog::Debug::hDbgHelpDll && !LoadLibrary()) {
+      return false;
+    }
+    if (!bDebugSymbolsInitialized && !LoadSymbols()) {
+      return false;
+    }
+    if (pSymGetLineFromAddr64) {
+      IMAGEHLP_LINE64 sLineInfo;
+      memset(&sLineInfo, 0, sizeof(sLineInfo));
+      sLineInfo.SizeOfStruct = sizeof(sLineInfo);
+      if ((*pSymGetLineFromAddr64)(ghCurrentProcessHandle, dwQueryAddr, &dwDisplacement, &sLineInfo)) {
+        strncpy_s(szFileName, 0x100, sLineInfo.FileName, -1);
+        *pdwLineNumber = sLineInfo.LineNumber;
+        return true;
+      }
+    }
+    return false;
+}
 
 bool __stdcall EnumerateModules(void * pfnModuleCallback, void * pUserContext) {
     CDbgHelpLock tLock;

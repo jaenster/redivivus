@@ -15,7 +15,6 @@ import coff
 INLINE = (
     "?ReportCopyFixed@",
     "?DEBUG_ReadDebugDirectoryEntry@",
-    "?StackTraceSymbolsReady@",
     "??0CDbgHelpLock@NDebugHelp@crashy@@QAE@P",
 )
 
