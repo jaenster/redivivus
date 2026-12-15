@@ -7,6 +7,8 @@
 //   node --experimental-strip-types replay-dump.ts <log> --frame <n>  one frame in full (n: the
 //                                                                     game frame, or #k for the k-th)
 //   --objects   with no --frame: the frame-zero object table, record by record
+//   --clocks    every clock read's caller (the 1.14d address it returned to, when the host logged
+//               it), with how many reads and in how many frames
 //
 // A log with no end record (the recorder's process exited or was killed) is read to its last whole
 // record and reported as truncated; a frame it cut off before its delta is left out.
@@ -15,7 +17,7 @@ import { readFileSync } from "node:fs";
 
 const TAGS: Record<number, string> = {
   1: "frame-zero", 2: "tick", 3: "packet-in", 4: "clock", 5: "file-read", 6: "shared",
-  7: "packet-out", 8: "file-write", 9: "delta", 10: "end",
+  7: "packet-out", 8: "file-write", 9: "delta", 10: "end", 11: "outside",
 };
 const CLOCKS: Record<number, string> = {
   1: "GetTickCount", 2: "timeGetTime", 3: "QueryPerformanceCounter", 5: "GetSystemTime", 6: "GetLocalTime", 7: "_time32",
@@ -39,7 +41,7 @@ interface Rec { tag: number; off: number; len: number }
 interface Frame { game: number; recs: Rec[] }
 
 function usage(): never {
-  process.stderr.write("usage: replay-dump.ts <log> [--frames | --frame <n> | --objects]\n");
+  process.stderr.write("usage: replay-dump.ts <log> [--frames | --frame <n> | --objects | --clocks]\n");
   process.exit(2);
 }
 
@@ -50,7 +52,7 @@ const r = new R(buf);
 const magic = r.raw(8).toString("latin1");
 if (magic !== "D2RPLAY\0") { process.stderr.write(`${args[0]}: not a replay log\n`); process.exit(1); }
 const version = r.u32();
-if (version !== 2) { process.stderr.write(`${args[0]}: log format ${version}, this tool reads 2\n`); process.exit(1); }
+if (version !== 2 && version !== 3) { process.stderr.write(`${args[0]}: log format ${version}, this tool reads 2 and 3\n`); process.exit(1); }
 const hash = r.u64();
 const names: string[] = [];
 for (let i = 0, n = r.u32(); i < n; i++) names.push(r.str());
@@ -74,12 +76,15 @@ const ended = recs.some(x => x.tag === 10);
 
 const at = (x: Rec) => Object.assign(new R(buf, x.off + x.len), { at: x.off });
 
-// Frames: a tick opens one, its delta closes it.
+// Frames: a tick opens one, its delta closes it. Outside writes and shared globals logged before a
+// tick are that frame's (they are set before its packets).
 const frames: Frame[] = [];
 let cur: Frame | null = null;
+let before: Rec[] = [];
 for (const x of recs) {
-  if (x.tag === 2) { cur = { game: at(x).u32(), recs: [] }; frames.push(cur); continue; }
+  if (x.tag === 2) { cur = { game: at(x).u32(), recs: before }; before = []; frames.push(cur); continue; }
   if (cur) cur.recs.push(x);
+  else if (x.tag === 11 || x.tag === 6) before.push(x);
   if (x.tag === 9) cur = null;
 }
 // The frame a truncated log stops inside: its records are there, its delta is not.
@@ -126,6 +131,17 @@ if (!mode || mode === "--objects") {
     for (const o of zeroTable) { const e = per.get(o.rec) ?? { objs: 0, elems: 0 }; e.objs++; e.elems += o.count; per.set(o.rec, e); }
     for (const [rec, e] of [...per].sort((a, b) => b[1].objs - a[1].objs)) console.log(`  ${String(e.objs).padStart(6)} x ${recName(rec)}${e.elems !== e.objs ? ` (${e.elems} elements)` : ""}`);
   }
+} else if (mode === "--clocks") {
+  const per = new Map<number, { reads: number; frames: Set<number> }>();
+  for (const f of frames) for (const x of f.recs) {
+    if (x.tag !== 4) continue;
+    const p = at(x); p.u8(); p.u64();
+    const caller = p.at < p.end ? p.u32() : 0;
+    const e = per.get(caller) ?? { reads: 0, frames: new Set<number>() };
+    e.reads++; e.frames.add(f.game); per.set(caller, e);
+  }
+  console.log("caller     reads  frames");
+  for (const [c, e] of [...per].sort((a, b) => b[1].reads - a[1].reads)) console.log(`${c ? c.toString(16).padStart(8, "0") : "(none)  "} ${String(e.reads).padStart(7)} ${String(e.frames.size).padStart(7)}`);
 } else if (mode === "--frames") {
   console.log("frame   in  clock  out  out-bytes  changed  table");
   for (const f of frames) {
@@ -144,12 +160,21 @@ if (!mode || mode === "--objects") {
   const f = want.startsWith("#") ? frames[+want.slice(1)] : frames.find(x => x.game === +want);
   if (!f) { process.stderr.write(`no frame ${want}\n`); process.exit(1); }
   console.log(`game frame ${f.game}`);
+  // The object table as the frames before this one left it.
   let objTable = zeroTable;
+  for (const g of frames) {
+    if (g === f) break;
+    const d = g.recs.find(x => x.tag === 9);
+    if (!d) continue;
+    const q = at(d); q.u32();
+    if (q.u8()) objTable = table(q);
+  }
   for (const x of f.recs) {
     const p = at(x);
     switch (x.tag) {
       case 3: { const c = p.u32(), n = p.u32(); const b = p.raw(512); const form = p.at < p.end ? p.u8() : 0; console.log(`  packet-in  client ${c.toString(16)} size ${n}${form ? ` (dequeue mode ${form - 1})` : ""}: ${hex(b, Math.min(n, 64))}`); break; }
-      case 4: { const c = p.u8(); console.log(`  clock      ${CLOCKS[c] ?? c} = ${p.u64()}`); break; }
+      case 4: { const c = p.u8(); const v = p.u64(); const caller = p.at < p.end ? p.u32() : 0; console.log(`  clock      ${CLOCKS[c] ?? c} = ${v}${caller ? ` (returned to ${caller.toString(16).padStart(8, "0")})` : ""}`); break; }
+      case 11: { for (let i = 0, n = p.u32(); i < n; i++) { const id = p.u32(), k = p.u32(); p.raw(k); console.log(`  outside    object #${id} (${recName(objTable[id]?.rec ?? -1)}): ${k} bytes`); } break; }
       case 5: case 8: { const s = p.str(), n = p.u32(); console.log(`  ${TAGS[x.tag].padEnd(10)} ${s}: ${n} bytes`); break; }
       case 6: { for (let i = 0, n = p.u32(); i < n; i++) { const s = p.str(), k = p.u32(); console.log(`  shared     ${s}: ${hex(p.raw(k))}`); } break; }
       case 7: { const c = p.u32(), n = p.u32(); const b = p.raw(n); console.log(`  packet-out client ${c.toString(16)} ${n} bytes: ${hex(b, Math.min(n, 48))}${n > 48 ? " ..." : ""}`); break; }
