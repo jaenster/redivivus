@@ -843,13 +843,13 @@ static inline intptr_t D2_StormNextLink(const void* pLink, intptr_t nLinkOffset)
 #define D2_SEED_NEXT(seed) ((D2SeedStrc)((uint64_t)(uint32_t)(seed).nSeedLow * 0x6ac690c5u + (uint64_t)(uint32_t)(seed).nSeedHigh))
 #define D2_SEED_NEXT_VAL(sv) ((D2SeedStrc)((uint64_t)(uint32_t)(sv) * 0x6ac690c5u + ((uint64_t)(sv) >> 32)))
 
-template <class TSeed> static inline uint32_t D2_SeedRoll(TSeed* pSeed) {
+template <class TSeed> inline uint32_t D2_SeedRoll(TSeed* pSeed) {
     uint64_t lNext = (uint64_t)(uint32_t)pSeed->nSeedLow * 0x6ac690c5u + (uint64_t)(uint32_t)pSeed->nSeedHigh;
     pSeed->nSeedHigh = (uint32_t)(lNext >> 32);
     pSeed->nSeedLow = (uint32_t)lNext;
     return (uint32_t)lNext;
 }
-template <class TSeed> static D2_FORCEINLINE uint32_t D2_SeedRollLimited(TSeed* pSeed, int nMax) {
+template <class TSeed> D2_FORCEINLINE uint32_t D2_SeedRollLimited(TSeed* pSeed, int nMax) {
     if (nMax <= 0) return 0;
     if ((nMax - 1) & nMax) return D2_SeedRoll(pSeed) % (uint32_t)nMax;
     return D2_SeedRoll(pSeed) & (uint32_t)(nMax - 1);
