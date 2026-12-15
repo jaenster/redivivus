@@ -724,7 +724,7 @@ template<> void TSGrowableArray<TSExplicitList<CELLIST, -572662307>>::SetCount(u
     this->m_count = nCount;
 }
 
-template<> __declspec(noinline) inline TSHashTable<CELLIST, HASHKEY_NONE>::TSHashTable() {
+template<> TSHashTable<CELLIST, HASHKEY_NONE>::TSHashTable() {
     this->tFullList.Constructor();
     this->tSlotListArray.Constructor();
     this->nFullnessIndicator = 0;
