@@ -570,7 +570,7 @@ void __fastcall DestructorThunk(TSGrowableArray<TSExplicitList<StringEntryNode, 
 
 template TSGrowableArray<TSExplicitList<::StringEntryNode, -572662307>>* TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>>::Constructor();
 
-template<> __declspec(noinline) inline void TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>>::Destructor() {
+template<> void TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>>::Destructor() {
     TSExplicitList<::MappingEntryNode, -572662307>* pBucket;
     TSLink<::MappingEntryNode>* nHead;
     uint32_t nBucketIdx = 0;
