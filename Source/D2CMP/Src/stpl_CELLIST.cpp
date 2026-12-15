@@ -395,25 +395,6 @@ template<> void TSHashTable<CELLIST, HASHKEY_NONE>::Delete(::CELLIST * pNode) {
     this->InternalDelete(pNode);
 }
 
-template<> __attribute__((noinline)) inline void TSExplicitList<TSHashObjectChunk<CELLIST, HASHKEY_NONE>, STPL_CHUNK_LINK_OFFSET>::UnlinkAll() {
-    while (true) {
-      intptr_t nNode = this->m_terminator.m_next > 0 ? this->m_terminator.m_next : 0;
-      if (!nNode) {
-        break;
-      }
-
-      TSLink<TSHashObjectChunk<::CELLIST, HASHKEY_NONE>>* pLink = (TSLink<TSHashObjectChunk<::CELLIST, HASHKEY_NONE>>*)(this->m_linkoffset + nNode);
-      TSLink<TSHashObjectChunk<::CELLIST, HASHKEY_NONE>>* pPrevLink = pLink->m_prevlink;
-      if (pPrevLink) {
-        TSLink<TSHashObjectChunk<::CELLIST, HASHKEY_NONE>>** ppNextBack = (TSLink<TSHashObjectChunk<::CELLIST, HASHKEY_NONE>>**)D2_StormNextLink(pLink, -1);
-        *ppNextBack = pPrevLink;
-        pLink->m_prevlink->m_next = pLink->m_next;
-        pLink->m_prevlink = 0;
-        pLink->m_next = 0;
-      }
-    }
-}
-
 template void TSExplicitList<CELLIST, -572662307>::ChangeLinkOffset(int32_t nLinkOffset);
 
 // The list constructor: an empty list with link offset 0.
