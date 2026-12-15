@@ -1306,9 +1306,8 @@ int __fastcall OldSaveGameLoadingPart4(D2UnitStrc * pUnit, uint32_t * pdwSaveCur
     return 0;
 }
 
-// Consumes nothing: clears the byte count at pnBytesConsumed (in eax) and returns 0.
-// Unreferenced in 1.14d.
-static int Unknown1(uint32_t * pnBytesConsumed) {
+// Reset the legacy section byte count. The empty section consumes nothing and succeeds.
+static inline int Unknown1(uint32_t* pnBytesConsumed) {
     *pnBytesConsumed = 0;
     return 0;
 }
@@ -2215,7 +2214,7 @@ int32_t __fastcall SeverLoadFromOldSavegame(::SGAMEDATA * pGame, D2ClientStrc * 
         nResult = sOldSaveGameLoadingPart8(pUnit, pSection, nVersion, nSavefileSize, &nRead, pGame);
         if (!nResult) {
           pSection += nRead;
-          nRead = 0;
+          Unknown1(&nRead);
           OldSaveGameLoadingPart9(pUnit, pSection, nVersion, (int*)&nRead);
         }
       }
@@ -2369,7 +2368,5 @@ BOOL __fastcall LoadOrCreatePlayerUnit(::SGAMEDATA * pGame, D2ClientStrc * pClie
 void __stdcall WapperSaveGameAllGameTypes(::SGAMEDATA * pGame, D2UnitStrc * pUnit, char * szText) {
     SaveGameAllGameTypes(pGame, pUnit, szText, 0);
 }
-
-static void * keep_00532d90 = (0 ? (Unknown1(*(uint32_t * *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Game::PLAYER::PlayerSave
