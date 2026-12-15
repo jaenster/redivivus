@@ -502,7 +502,7 @@ uint16_t * __fastcall StringConvertCharToWchar(uint16_t * pwszBuffer, char * psz
 }
 
 // 1.14d mac: 002b7ac0
-inline uint16_t * __fastcall win2Unicode(uint16_t * pDestination, char * szSource, int32_t nSize) {
+D2_INLINE uint16_t * __fastcall win2Unicode(uint16_t * pDestination, char * szSource, int32_t nSize) {
     int i;
     for (i = 0; i < nSize && szSource[i]; i++) {
       pDestination[i] = (uint16_t)(uint8_t)szSource[i];
