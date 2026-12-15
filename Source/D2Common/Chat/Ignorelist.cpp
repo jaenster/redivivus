@@ -896,7 +896,7 @@ void __thiscall SetCount2(TSGrowableArray<TSExplicitList<StringEntryNode, -57266
 
 template TSGrowableArray<TSExplicitList<::MappingEntryNode, -572662307>>* TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>>::Constructor();
 
-template<> __attribute__((noinline)) inline void TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>>::SetCount(uint32_t nCount) {
+template<> void TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>>::SetCount(uint32_t nCount) {
     if (nCount > this->m_count) {
       uint32_t nGranularity;
       if (nCount > this->m_alloc) {
