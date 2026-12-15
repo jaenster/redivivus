@@ -727,7 +727,6 @@ void __fastcall SpawnDeathMissile(D2UnitStrc * pUnit, int32_t eModifier, int32_t
 // 1.14d mac: 0011dc9a
 void __fastcall DurielDeathAndSpawn(D2UnitStrc * pUnit, int32_t nUMod, int32_t nParam2) {
     int nCurrentFrame;
-    uint32_t sNewSeed;
     if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER)) {
       return;
     }
@@ -747,8 +746,7 @@ void __fastcall DurielDeathAndSpawn(D2UnitStrc * pUnit, int32_t nUMod, int32_t n
         return;
       }
     } else if (UnitGetMode(pUnit) == Kick) {
-      sNewSeed = D2_SeedRoll(&pUnit->sSeed);
-      if (sNewSeed % 100 == 0 && pMonData->nDurielUnk < 100) {
+      if (D2_SeedRollLimited(&pUnit->sSeed, 100) == 0 && pMonData->nDurielUnk < 100) {
         D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
         D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
         Source::ClientEngine::SpawnMonstersAroundUnit(pUnit, 0xe3, 4);
