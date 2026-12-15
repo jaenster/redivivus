@@ -129,6 +129,7 @@ struct CompareResult {
     uint32_t nObjectsDiffering = 0;
     uint32_t nFields = 0;          // scalar fields that differ (all of them, not only the reported)
     uint32_t nRestored = 0;        // of those, written back
+    uint32_t nUnread = 0;          // fields labelled unread that differ: not compared, not in nFields
     bool bShape = false;           // the object set or a pointer differs
     std::string sShape;            // what differs in the object set
     std::vector<Mismatch> aMismatches;  // the first nMaxReport

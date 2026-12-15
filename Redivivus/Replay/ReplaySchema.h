@@ -42,6 +42,8 @@ enum class Label : uint8_t {
     Infra,     // locks, pools, the allocator: skipped
     Client,    // client-only: skipped
     Undefined, // ownership not established: skipped and counted
+    Unread,    // a Scalar 1.14d never reads and never initialises: written, not compared (a
+               // differing one is counted in CompareResult::nUnread)
 };
 
 // One factor of a length: a constant, a sibling field of the record holding the pointer, element

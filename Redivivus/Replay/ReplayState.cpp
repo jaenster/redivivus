@@ -817,7 +817,12 @@ private:
             }
             const uint8_t * a = m_pRec + m_nRecAt;
             const uint8_t * b = m_pLive + m_nLiveAt;
-            if (memcmp(a, b, n) != 0) {
+            if (f.eLabel == Label::Unread) {
+                // What the allocator left there (ReplaySchema.h): counted, never a mismatch.
+                for (uint32_t i = 0; i < f.nCount; i++) {
+                    m_tR.nUnread += memcmp(a + (size_t)i * f.nElemSize, b + (size_t)i * f.nElemSize, f.nElemSize) != 0;
+                }
+            } else if (memcmp(a, b, n) != 0) {
                 for (uint32_t i = 0; i < f.nCount; i++) {
                     if (memcmp(a + (size_t)i * f.nElemSize, b + (size_t)i * f.nElemSize, f.nElemSize) != 0) {
                         Scalar(sField + Index(f, i), p + (uintptr_t)i * f.nElemSize, a + (size_t)i * f.nElemSize,
@@ -1036,6 +1041,10 @@ std::string FormatReport(const CompareResult & r, uint32_t nFrame, uint32_t nMax
     if (r.nFields > n) {
         snprintf(sz, sizeof(sz), "frame %u: note: %u more differing fields in %u objects not shown\n", nFrame, r.nFields - n,
             r.nObjectsDiffering);
+        s += sz;
+    }
+    if (r.nUnread) {
+        snprintf(sz, sizeof(sz), "frame %u: note: %u fields labelled unread differ (not compared)\n", nFrame, r.nUnread);
         s += sz;
     }
     if (r.bShape) {

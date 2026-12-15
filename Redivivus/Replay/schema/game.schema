@@ -45,6 +45,13 @@
 #     undefined          ownership not established: not written, counted (see the lane notes)
 #   An embedded record or union field may take infra, client or undefined to leave it out.
 #
+#   <Record>.<field> unread
+#                        a scalar field 1.14d never reads and never initialises (its bytes are what
+#                        the allocator left there): written to the log as it is, so a report can
+#                        still show it, but left out of the compare. Only for a field proven unread
+#                        in 1.14d's asm; the evidence after '#' names the proof. Not part of the
+#                        schema hash: it changes the compare, not what a log holds.
+#
 #   A <len> is a product of terms joined by '*': a constant, an unsigned field of the record,
 #   field[i] (the i-th element of an array field, i the pointer's own index in an array of
 #   pointers), or @<C++ expression> in which $ is the record and %i that index.
@@ -378,6 +385,7 @@ D2RoomStrc.pDrlgRoomNext link # next room in D2DrlgActStrc.pRoom list (Dungeon.c
 # == D2DrlgTileDataStrc ==
 D2DrlgTileDataStrc.pRoomCoordList link # entry of the room's D2DrlgCoordListStrc.pCoord list (header comment)
 D2DrlgTileDataStrc.pTileLibraryEntry asset dt1 # DT1 tile library entry: a tile of a process-wide loaded tile project (TileProjects::Alloc), never freed by a game
+D2DrlgTileDataStrc.nIntensity unread # +0x2B: the only byte accesses at [reg+0x2b] in 1.14d are 0x53f152 ProcessClientMessageGameSetup, 0x59e9d6 PlayerJoinedGameCallback, 0x59ea64/0x59eae1/0x59eaed PlayerDroppedWithQuestItemCallback, 0x64f79a BuildCofPath (none on a tile); the tile initialisers write +0x28..+0x2a only, and roof tiles come from a realloc (RoomTile.cpp 0x25f/0x561) whose tail nothing fills
 D2DrlgTileDataStrc.pNext link # next tile in list / array, tiles owned by D2DrlgRoomTilesStrc arrays
 
 # == D2DrlgStrc ==

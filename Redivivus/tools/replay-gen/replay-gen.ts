@@ -27,7 +27,7 @@ import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
 import { buildModel, evalConsts, TARGETS, type Field, type Rec } from "./layout.ts";
 import { takenFunctions } from "./functions.ts";
-import { parseSchema, normName, SchemaError, WALK_LABELS, SKIP_LABELS, type Label, type Len, type Schema, type When } from "./schema.ts";
+import { parseSchema, normName, SchemaError, WALK_LABELS, SKIP_LABELS, SCALAR_LABELS, type Label, type Len, type Schema, type When } from "./schema.ts";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2);
@@ -159,6 +159,7 @@ for (let i = 0; i < reach.length; i++) {
     if (k === "pointer" || k === "funcptr" || intPtr(f)) {
       const L = labelOf(n, f);
       if (!L) { problems.push(`${where}: ${f.type}: no label`); continue; }
+      if (SCALAR_LABELS.includes(L.kind)) { problems.push(`${where}: ${L.kind} labels a value, not a pointer`); continue; }
       if (L.kind === "data") continue;
       if (L.first !== undefined || L.limit) {
         if (f.kind !== "array") problems.push(`${where}: first=/limit= need an array of pointers`);
@@ -201,9 +202,10 @@ for (let i = 0; i < reach.length; i++) {
       if (k === "pointer" && L.kind === "txt" && !S.txt.some(t => t.rec === f.target)) problems.push(`${where}: no txt table of ${f.target} in the schema`);
       continue;
     }
-    // A plain value: only a skip label (left out of the state, e.g. what names the game to the host).
+    // A plain value: only a skip label (left out of the state, e.g. what names the game to the host)
+    // or a scalar label (written, not compared).
     const L = labelOf(n, f);
-    if (L && !SKIP_LABELS.includes(L.kind)) problems.push(`${where}: a value takes only a skip label`);
+    if (L && !SKIP_LABELS.includes(L.kind) && !SCALAR_LABELS.includes(L.kind)) problems.push(`${where}: a value takes only a skip or a scalar label`);
   }
 }
 if (S.unit) need(S.unit.rec);
@@ -232,7 +234,10 @@ function fnv(s: string): bigint {
   for (const b of Buffer.from(s)) { h ^= BigInt(b); h = (h * 0x100000001b3n) & 0xffffffffffffffffn; }
   return h;
 }
-const normSchema = S.text.split("\n").map(l => l.replace(/#.*$/, "").trim()).filter(Boolean).join("\n");
+// Scalar labels (unread) are left out: they change the compare, not what a log holds, so a log
+// recorded before one was added is read as before.
+const scalarLabelLine = (l: string) => { const w = l.split(/\s+/); return /^[^.\s]+\.\S+$/.test(w[0]) && SCALAR_LABELS.includes(w[1] as Label["kind"]); };
+const normSchema = S.text.split("\n").map(l => l.replace(/#.*$/, "").trim()).filter(Boolean).filter(l => !scalarLabelLine(l)).join("\n");
 
 const rules: { w: When; owner: string; text: string }[] = [];
 const out: string[] = [];
@@ -269,6 +274,7 @@ out.push("");
 const labelCxx: Record<string, string> = {
   own: "Label::Own", own_array: "Label::OwnArray", link: "Label::Link", backref: "Label::Backref", unit: "Label::Unit",
   txt: "Label::Txt", func: "Label::Func", infra: "Label::Infra", client: "Label::Client", undefined: "Label::Undefined",
+  unread: "Label::Unread",
 };
 
 const DATA_TABLES = "D2Common::ITEMS::Items::sgptDataTable";
@@ -333,7 +339,7 @@ reach.forEach((n, ri) => {
       }
     } else if (!(k === "pointer" || k === "funcptr" || intPtr(f))) {
       const L = S.labels.get(`${normName(n)}.${f.name}`);
-      if (L) { kind = "kSkip"; label = labelCxxAll[L.kind]; bump(L.kind); }
+      if (L) { kind = SCALAR_LABELS.includes(L.kind) ? "kScalar" : "kSkip"; label = labelCxxAll[L.kind]; bump(L.kind); }
     } else {
       const L = S.labels.get(`${normName(n)}.${f.name}`)!;
       label = labelCxxAll[L.kind];
@@ -365,7 +371,9 @@ reach.forEach((n, ri) => {
     lay.push({ at: probe.length, signed: kind === "kScalar" && label !== "Label::Data" && SIGNED.test(stripCv(f.kind === "array" ? classifyElem(f) : (f.target ?? ""))) });
     probe.push(off, size, tsize);
     rows.push(`    {"${name}", ${off}, ${size}, ${count}, {${dims.join(", ")}}, ${kind}, ${label}, ${target}, ${tsize}, ${rule}, ${txt}, ${len}, ${poly}, ${first}, ${limit}, ${cap}, ${rowsAt}, ${rowLen}},`);
-    shape.push(`${n}.${f.name}:${kind}:${label}:${target}:${count}`);
+    // A scalar label changes the compare, not what is written: the shape (and the hash a log is
+    // read by) names such a field as a plain scalar.
+    shape.push(`${n}.${f.name}:${kind}:${label === "Label::Unread" ? "Label::None" : label}:${target}:${count}`);
   }
   if (!rows.length) rows.push(`    {"<empty>", 0, 0, 0, {0, 0, 0}, kSkip, Label::None, -1, 0, -1, -1, ${NOLEN}, -1, 0, 0, 0, 0, ${NOLEN}, ${NOLEN}, 0, ${NOLEN}},`);
   out.push(`// ${ri}: ${n} (i686 ${R.size.i686}, x86_64 ${R.size.x86_64})`);

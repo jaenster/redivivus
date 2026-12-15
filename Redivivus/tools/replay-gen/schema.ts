@@ -5,10 +5,13 @@
 
 import { readFileSync } from "node:fs";
 
-export type LabelKind = "own" | "own_array" | "link" | "backref" | "unit" | "txt" | "func" | "ref" | "data" | "asset" | "infra" | "client" | "undefined";
-export const ALL_LABELS: LabelKind[] = ["own", "own_array", "link", "backref", "unit", "txt", "func", "ref", "data", "asset", "infra", "client", "undefined"];
+export type LabelKind = "own" | "own_array" | "link" | "backref" | "unit" | "txt" | "func" | "ref" | "data" | "asset" | "infra" | "client" | "undefined" | "unread";
+export const ALL_LABELS: LabelKind[] = ["own", "own_array", "link", "backref", "unit", "txt", "func", "ref", "data", "asset", "infra", "client", "undefined", "unread"];
 export const WALK_LABELS: LabelKind[] = ["own", "own_array", "link", "backref"];
 export const SKIP_LABELS: LabelKind[] = ["infra", "client", "undefined"];
+// Labels of a scalar field: written as it is, and left out of the compare (unread: a field 1.14d
+// never reads and leaves uninitialised, so its bytes are whatever the allocator held).
+export const SCALAR_LABELS: LabelKind[] = ["unread"];
 
 // A length factor: a constant, a sibling field (field[i]: element i of a sibling array, i the index
 // of the pointer in its array), or a C++ expression evaluated when the snapshot is taken (%i the
