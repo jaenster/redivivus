@@ -4467,7 +4467,7 @@ void __stdcall GetLvlTypeFilename(int32_t nLvlType, int32_t nFileIndex, uint8_t 
 int32_t __fastcall GetRandomCellNo(int32_t nLevelType, int32_t nOrientation, int32_t nIndex, int32_t nSubIndex);
 } // namespace D2Common::DATATBLS::LvlTbls
 namespace D2Common::DATATBLS::MissileTbls {
-__attribute__((noinline)) inline struct D2MissilesTxt * __fastcall GetMissleById(int32_t nMissileId);
+inline struct D2MissilesTxt * __fastcall GetMissleById(int32_t nMissileId);
 int32_t __stdcall CalcVelocity(int32_t nMissileId, int32_t nLevel);
 } // namespace D2Common::DATATBLS::MissileTbls
 namespace D2Common::DATATBLS::MonsterTbls {
@@ -5735,7 +5735,7 @@ inline D2UniqueItemsTxt * __fastcall InvGetUniqueItemsTxtLine(int32_t nFileIndex
 namespace D2Common::DATATBLS::MissileTbls {
 #ifndef D2_DEFINED_INLINE_0046ace0
 #define D2_DEFINED_INLINE_0046ace0
-__attribute__((noinline)) inline D2MissilesTxt * __fastcall GetMissleById(int32_t nMissileId) {
+inline D2MissilesTxt * __fastcall GetMissleById(int32_t nMissileId) {
     if (nMissileId >= 0 && nMissileId < ITEMS::Items::sgptDataTable->nTxtMissilesSize) {
       return ITEMS::Items::sgptDataTable->pTxtMissiles + nMissileId;
     }

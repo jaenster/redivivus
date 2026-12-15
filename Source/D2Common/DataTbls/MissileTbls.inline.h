@@ -20,7 +20,7 @@ namespace D2Common::DATATBLS::MissileTbls {
 
 #ifndef D2_DEFINED_INLINE_0046ace0
 #define D2_DEFINED_INLINE_0046ace0
-__attribute__((noinline)) inline D2MissilesTxt * __fastcall GetMissleById(int32_t nMissileId) {
+inline D2MissilesTxt * __fastcall GetMissleById(int32_t nMissileId) {
     if (nMissileId < 0 || nMissileId >= ITEMS::Items::sgptDataTable->nTxtMissilesSize) {
       return nullptr;
     }
