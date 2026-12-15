@@ -579,7 +579,7 @@ template<> __declspec(noinline) inline void TSList<TCELENTRY, TSGetLink<TCELENTR
     }
 }
 
-template<> __declspec(noinline) inline void TSGrowableArray<CELLIST>::Destructor() {
+template<> void TSGrowableArray<CELLIST>::Destructor() {
     for (uint32_t nIdx = 0; nIdx < this->m_count; nIdx++) {
       this->m_data[nIdx].Destructor();
     }

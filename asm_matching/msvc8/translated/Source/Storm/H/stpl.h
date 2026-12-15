@@ -641,7 +641,7 @@ template<> ::SGAMEDATA * TSExportTableSync<SGAMEDATA, HSGAMEDATA__*, HSGAMEDATAL
 template<> ::SGAMEDATA * TSExportTableSync<SGAMEDATA, HSGAMEDATA__*, HSGAMEDATALOCK__*, CCritSect, 0>::NewLock(uint32_t * pHandle, int32_t * pLockedHandle);
 
 // TSGrowableArray<CELLIST>
-template<> __declspec(noinline) inline void TSGrowableArray<CELLIST>::Destructor();
+template<> void TSGrowableArray<CELLIST>::Destructor();
 template<> uint32_t TSGrowableArray<CELLIST>::CalcChunkSize(uint32_t nCount);
 // Resize the pool block array to nNewCapacity slots; realloc or alloc+copy; re-init moved nodes
 template<> __declspec(noinline) inline void TSGrowableArray<CELLIST>::ReallocData(uint32_t nAlloc);
