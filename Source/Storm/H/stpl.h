@@ -849,7 +849,7 @@ template<> inline void TSHashTableReuse<SGAMEDATA, HASHKEY_NONE, 0>::InternalDel
 template<> inline ::SGAMEDATA * TSHashTableReuse<SGAMEDATA, HASHKEY_NONE, 0>::InternalNew(TSExplicitList<::SGAMEDATA, -572662307>* pList, uint32_t nExtraBytes, uint32_t dwFlags);
 // @blizzard TSHashTableReuse<SGAMEDATA,HASHKEY_NONE,0>::Destroy (STORM.H)
 template<> inline void TSHashTableReuse<SGAMEDATA, HASHKEY_NONE, 0>::Destroy();
-template<> __attribute__((noinline)) inline TSHashTableReuse<SGAMEDATA, HASHKEY_NONE, 0>::TSHashTableReuse();
+template<> inline TSHashTableReuse<SGAMEDATA, HASHKEY_NONE, 0>::TSHashTableReuse();
 template<> void TSHashTableReuse<SGAMEDATA, HASHKEY_NONE, 0>::DestructorThunk();
 
 // TSLink<CELLIST>
