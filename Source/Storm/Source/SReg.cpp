@@ -379,16 +379,17 @@ BOOL __stdcall SRegSaveString(char * pszSubKey, LPCSTR szValueName, int32_t nFla
 // Storm module with its own nine exported symbols; nothing in this family belongs to the string module.
 // The SReg block occupies 00414930-0041513f, contiguous, between SStr and SFile.
 BOOL __stdcall SRegSaveValue(char * szRegistry, LPCSTR szRegistryKey, int32_t nFlags, int32_t nValue) {
-    D2_CHECKS_BEGIN;
-    D2_CHECK(szRegistry);
+    int nArgsValid = -1;
+    STORM_CHECK(nArgsValid, szRegistry);
     D2_CHECKS_ASSUME_(szRegistry);
-    D2_CHECK(*szRegistry != '\0');
+    STORM_CHECK(nArgsValid, *szRegistry != '\0');
     D2_CHECKS_ASSUME_(*szRegistry != '\0');
-    D2_CHECK(szRegistryKey);
+    STORM_CHECK(nArgsValid, szRegistryKey);
     D2_CHECKS_ASSUME_(szRegistryKey);
-    D2_CHECK(*szRegistryKey != '\0');
-    D2_CHECKS_ASSUME_(*szRegistryKey != '\0');
-    D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
+    STORM_CHECK(nArgsValid, *szRegistryKey != '\0');
+    if (!SErr::CheckParameters(nArgsValid)) {
+      return 0;
+    }
     int nResult = InternalSaveEntry(szRegistry, szRegistryKey, 4, (uint8_t*)&nValue, 4, nFlags);
     return nResult;
 }
