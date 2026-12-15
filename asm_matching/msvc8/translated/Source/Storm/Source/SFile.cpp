@@ -3505,28 +3505,6 @@ int __stdcall EnumFilesInternal(D2ArchiveStrc * pArchive, char * szText, int nPr
     return 1;
 }
 
-// Opens szDiskPath, the loose disk file GetFileBlockEntry found in place of an archive entry. With
-// dwFlags & 4 the caller gets the raw handle, otherwise a file record that wraps it. Returns 2 (opened
-// from disk) or 0. SFileOpenFileEx expands it inline: the original has no out-of-line copy.
-static D2_FORCEINLINE int SFILE_OpenDiskFile(char* szFileName, uint32_t dwFlags, void** phFile, char* szDiskPath) {
-    HANDLE hFile = CreateFileA(szDiskPath, 0x80000000, 1, nullptr, 3, 0x8000000, nullptr);
-    if (hFile != INVALID_HANDLE_VALUE) {
-      if (dwFlags & 4) {
-        *phFile = hFile;
-      } else {
-        D2MPQFileStrc* pFile = vc8_thiscall(AllocFileRecord)((int**)&gSFileOpenFileList, 1, 0, 0);
-        SSTR::SStrCopy(pFile->szFileName, szFileName, MAX_PATH);
-        pFile->szFilePath = SSTR::SStrDup(szDiskPath);
-        pFile->hFile = hFile;
-        pFile->nRefCount = 1;
-        pFile->bChecksumEnabled = FALSE;
-        *phFile = pFile;
-      }
-      return 2;
-    }
-    return 0;
-}
-
 // @sourcefile .\SOURCE\SFILE.CPP
 // @blizzard SFileOpenFileEx (SFILE.CPP)
 // 1.14d mac: 00013dd3
@@ -3556,7 +3534,24 @@ int __stdcall SFileOpenFileEx(D2ArchiveStrc * pArchive, char * szFileName, uint3
     int nFound = GetFileBlockEntry(pArchive, szFileName, dwFlags, &pArchiveFound, &pBlockEntry, szDiskPath);
     if (nFound) {
       if (nFound == 2) {
-        nResult = SFILE_OpenDiskFile(szFileName, dwFlags, phFile, szDiskPath);
+        // A loose file can be returned as a raw handle or wrapped in a file record.
+        HANDLE hFile = CreateFileA(szDiskPath, 0x80000000, 1, nullptr, 3, 0x8000000, nullptr);
+        if (hFile != INVALID_HANDLE_VALUE) {
+          if (dwFlags & 4) {
+            *phFile = hFile;
+          } else {
+            D2MPQFileStrc* pFile = vc8_thiscall(AllocFileRecord)((int**)&gSFileOpenFileList, 1, 0, 0);
+            SSTR::SStrCopy(pFile->szFileName, szFileName, MAX_PATH);
+            pFile->szFilePath = SSTR::SStrDup(szDiskPath);
+            pFile->hFile = hFile;
+            pFile->nRefCount = 1;
+            pFile->bChecksumEnabled = FALSE;
+            *phFile = pFile;
+          }
+          nResult = 2;
+        } else {
+          nResult = 0;
+        }
       } else if (dwFlags & 4) {
         HANDLE hFile = CreateFileA(pArchiveFound->szArchivePath, 0x80000000, 1, nullptr, 3, 0x8000000, nullptr);
         nResult = hFile != INVALID_HANDLE_VALUE;
