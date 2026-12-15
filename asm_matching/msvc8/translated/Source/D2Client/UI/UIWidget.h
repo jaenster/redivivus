@@ -291,6 +291,12 @@ public:
 
 #ifndef D2_DEFINED_ListBoxImplementation
 #define D2_DEFINED_ListBoxImplementation
+D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2ListBoxScrollBarStrc {
+    /* 0x00 */ int nX; // hit-test left and drawing origin
+    /* 0x04 */ int nY; // hit-test top and drawing origin
+    /* 0x08 */ uint32_t nTileCount; // 004be790 IsMouseOnScrollDown / 004bef2d Draw
+}; __pragma(pack(pop)) D2_PACKED_END
+
 // ListBoxImplementation (vftable 006daaec). Its destructor is the implicit one.
 D2_PACKED_BEGIN __pragma(pack(push, 1)) class ListBoxImplementation : public UIWidget {
 public:
@@ -343,9 +349,7 @@ public:
     /* 0x18074E */ int nVisibleRows;
     /* 0x180752 */ int32_t nThumbStartSegment; // 004be12c DrawScrollbar
     /* 0x180756 */ int32_t nThumbEndSegment; // 004be132 DrawScrollbar
-    /* 0x18075A */ int nScrollBarX; // hit-test left/x origin of the scroll bar
-    /* 0x18075E */ int nScrollBarY; // hit-test top/y origin of the scroll bar
-    /* 0x180762 */ uint32_t nScrollBarTileCount; // 004be790 IsMouseOnScrollDown / 004bef2d Draw
+    /* 0x18075A */ D2ListBoxScrollBarStrc tScrollBar;
     /* 0x180766 */ int nLineHeight;
     /* 0x18076A */ int nItemSpacing;
     /* 0x18076E */ uint32_t nScrollRepeatCount; // 004bf252 Draw

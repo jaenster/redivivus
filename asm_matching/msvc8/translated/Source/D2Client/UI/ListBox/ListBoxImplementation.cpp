@@ -109,8 +109,8 @@ void ListBoxImplementation::DrawScrollbar() {
       nThumbEnd = this->nScrollTrackSegments < nThumbLength + nThumbStart ? this->nScrollTrackSegments : nThumbLength + nThumbStart;
     }
 
-    int nTop = this->nScrollBarY + 13;
-    int nLeft = this->nScrollBarX - 1;
+    int nTop = this->tScrollBar.nY + 13;
+    int nLeft = this->tScrollBar.nX - 1;
     D2GfxDataStrc sGfxData;
     memset(&sGfxData, 0, sizeof(sGfxData));
     sGfxData.pDC6 = D2Client::UNIT::Object::gpMessageLogDC6;
@@ -246,7 +246,7 @@ void ListBoxImplementation::AddItem(uint16_t * wszLine0, uint16_t * wszLine1, ui
 BOOL ListBoxImplementation::IsMouseOnScrollUp(D2UIMouseMsgStrc * pMsg) {
     int32_t nMouseX = (int32_t)pMsg->uLParam.sMousePos.nMouseX;
     int32_t nMouseY = (int32_t)pMsg->uLParam.sMousePos.nMouseY;
-    if (nMouseX > this->nScrollBarX && nMouseX < this->nScrollBarX + 0x10 && nMouseY > this->nScrollBarY - 0xc && nMouseY < this->nScrollBarY) {
+    if (nMouseX > this->tScrollBar.nX && nMouseX < this->tScrollBar.nX + 0x10 && nMouseY > this->tScrollBar.nY - 0xc && nMouseY < this->tScrollBar.nY) {
       return 1;
     }
 
@@ -257,9 +257,9 @@ BOOL ListBoxImplementation::IsMouseOnScrollUp(D2UIMouseMsgStrc * pMsg) {
 BOOL ListBoxImplementation::IsMouseOnScrollDown(D2UIMouseMsgStrc * pMsg) {
     int32_t nMouseX = (int32_t)pMsg->uLParam.sMousePos.nMouseX;
     int32_t nMouseY = (int32_t)pMsg->uLParam.sMousePos.nMouseY;
-    if (nMouseX > this->nScrollBarX && nMouseX < this->nScrollBarX + 0x10) {
+    if (nMouseX > this->tScrollBar.nX && nMouseX < this->tScrollBar.nX + 0x10) {
       int nScrollDownBtnBottom;
-      nScrollDownBtnBottom = this->nScrollBarY + this->nScrollBarTileCount * 0xc;
+      nScrollDownBtnBottom = this->tScrollBar.nY + this->tScrollBar.nTileCount * 0xc;
       if (nMouseY > nScrollDownBtnBottom - 0xc && nMouseY < nScrollDownBtnBottom) {
         return 1;
       }
@@ -272,7 +272,7 @@ BOOL ListBoxImplementation::IsMouseOnScrollDown(D2UIMouseMsgStrc * pMsg) {
 BOOL ListBoxImplementation::IsMouseOnScrollTrack(D2UIMouseMsgStrc * pMsg) {
     int32_t nMouseX = (int32_t)pMsg->uLParam.sMousePos.nMouseX;
     int32_t nMouseY = (int32_t)pMsg->uLParam.sMousePos.nMouseY;
-    if (nMouseX > this->nScrollBarX && nMouseX < this->nScrollBarX + 0x10 && nMouseY < (int)(this->nScrollBarY - 0xc + this->nScrollBarTileCount * 0xc) && nMouseY > this->nScrollBarY) {
+    if (nMouseX > this->tScrollBar.nX && nMouseX < this->tScrollBar.nX + 0x10 && nMouseY < (int)(this->tScrollBar.nY - 0xc + this->tScrollBar.nTileCount * 0xc) && nMouseY > this->tScrollBar.nY) {
       return 1;
     }
 
@@ -386,7 +386,7 @@ int ListBoxImplementation::OnRightArrow(D2UIMouseMsgStrc * pMsg) {
 
 // 1.14d mac: 000c1626
 int ListBoxImplementation::HitTestItem(D2UIMouseMsgStrc * pMsg) {
-    if (pMsg->uLParam.sMousePos.nMouseX > this->nScrollBarX - 0xf || !this->pfnOnItemActivated) {
+    if (pMsg->uLParam.sMousePos.nMouseX > this->tScrollBar.nX - 0xf || !this->pfnOnItemActivated) {
       return -1;
     }
 
@@ -477,20 +477,6 @@ uint32_t ListBoxImplementation::GetItemUserData(int nIndex) {
     return 0;
 }
 
-// The scroll bar's middle tiles. The original addresses the scroll bar's three fields through
-// one base pointer here, which decides the operand order of the row address.
-// codegen-chosen: forced-inline tile loop over a pointer to nScrollBarX/nScrollBarY/nScrollBarTileCount
-static D2_FORCEINLINE int LISTBOX_DrawScrollBarTiles(int * pScrollBar, D2GfxDataStrc * pGfxData) {
-    // pScrollBar: nScrollBarX, nScrollBarY, nScrollBarTileCount
-    int nTile;
-    for (nTile = 0; nTile < pScrollBar[2]; nTile++) {
-      pGfxData->nFrameNumber = 13;
-      D2gfx::D2GFX::DrawImage(pGfxData, pScrollBar[0], pScrollBar[1] + 12 * (nTile + 1), -1, DRAW_SOLID, nullptr);
-    }
-
-    return nTile;
-}
-
 void ListBoxImplementation::Draw() {
     RECT rcFrame;
     rcFrame.top = this->nPosY;
@@ -504,14 +490,20 @@ void ListBoxImplementation::Draw() {
     D2GfxDataStrc sGfxData;
     memset(&sGfxData, 0, sizeof(sGfxData));
     sGfxData.pDC6 = D2Client::UNIT::Object::gpMessageLogDC6;
+
+    const D2ListBoxScrollBarStrc& tBar = this->tScrollBar;
     sGfxData.nFrameNumber = this->bScrollUpPressed ? 11 : 9;
     sGfxData.nDirection = 0;
-    D2gfx::D2GFX::DrawImage(&sGfxData, this->nScrollBarX, this->nScrollBarY, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, tBar.nX, tBar.nY, -1, DRAW_SOLID, nullptr);
 
-    int nTile = LISTBOX_DrawScrollBarTiles(&this->nScrollBarX, &sGfxData);
+    int nTile;
+    for (nTile = 0; nTile < (int)tBar.nTileCount; nTile++) {
+      sGfxData.nFrameNumber = 13;
+      D2gfx::D2GFX::DrawImage(&sGfxData, tBar.nX, tBar.nY + 12 * (nTile + 1), -1, DRAW_SOLID, nullptr);
+    }
 
     sGfxData.nFrameNumber = this->bScrollDownPressed ? 10 : 8;
-    D2gfx::D2GFX::DrawImage(&sGfxData, this->nScrollBarX, this->nScrollBarY + 12 * nTile, -1, DRAW_SOLID, nullptr);
+    D2gfx::D2GFX::DrawImage(&sGfxData, tBar.nX, tBar.nY + 12 * nTile, -1, DRAW_SOLID, nullptr);
 
     int nDrawnLines = 0;
     const int nVisibleItemCount = GetVisibleItemCount();
@@ -561,11 +553,11 @@ void ListBoxImplementation::Draw() {
     tMsg.uLParam.nLParam = nMousePos;
     const int nMouseX = (uint16_t)nMousePos;
     const int nMouseY = nMousePos >> 16;
-    if (nMouseX > this->nScrollBarX && nMouseX < this->nScrollBarX + 16 && nMouseY > this->nScrollBarY - 12 && nMouseY < this->nScrollBarY && this->bScrollUpPressed == 1) {
+    if (nMouseX > tBar.nX && nMouseX < tBar.nX + 16 && nMouseY > tBar.nY - 12 && nMouseY < tBar.nY && this->bScrollUpPressed == 1) {
       if (++this->nScrollRepeatCount && this->nScrollRepeatCount % 10) {
         this->OnUpArrow(&tMsg);
       }
-    } else if (nMouseX > this->nScrollBarX && nMouseX < this->nScrollBarX + 16 && nMouseY > this->nScrollBarY + 12 * (int)this->nScrollBarTileCount - 12 && nMouseY < this->nScrollBarY + 12 * (int)this->nScrollBarTileCount && this->bScrollDownPressed == 1) {
+    } else if (nMouseX > tBar.nX && nMouseX < tBar.nX + 16 && nMouseY > tBar.nY + 12 * (int)tBar.nTileCount - 12 && nMouseY < tBar.nY + 12 * (int)tBar.nTileCount && this->bScrollDownPressed == 1) {
       if (++this->nScrollRepeatCount && this->nScrollRepeatCount % 10) {
         this->OnDownArrow(&tMsg);
       }
@@ -578,7 +570,7 @@ void ListBoxImplementation::Draw() {
 int ListBoxImplementation::HandleScrollTrackClick(D2UIMouseMsgStrc * pMsg) {
     int32_t nMouseY = pMsg->uLParam.sMousePos.nMouseY;
     uint16_t nItemCount = this->nItemCount;
-    int32_t nTop = this->nScrollBarY;
+    int32_t nTop = this->tScrollBar.nY;
     if (nItemCount && this->nVisibleRows <= nItemCount && nMouseY - nTop > 0) {
       if (this->nThumbStartSegment != this->nThumbEndSegment) {
         if (nMouseY < nTop + 12 * this->nThumbStartSegment + 13) {
@@ -588,7 +580,7 @@ int ListBoxImplementation::HandleScrollTrackClick(D2UIMouseMsgStrc * pMsg) {
             this->nSelectedIndex = 0;
           }
         } else {
-          if (nMouseY <= this->nScrollBarY + 12 * this->nThumbEndSegment + 13) {
+          if (nMouseY <= this->tScrollBar.nY + 12 * this->nThumbEndSegment + 13) {
             return 0;
           }
 
@@ -632,7 +624,7 @@ int ListBoxImplementation::OnMouseDown(D2UIMouseMsgStrc * pMsg) {
     this->bMouseDown = 1;
     int32_t nMouseX = (int32_t)pMsg->uLParam.sMousePos.nMouseX;
     int32_t nMouseY = (int32_t)pMsg->uLParam.sMousePos.nMouseY;
-    if (nMouseX > this->nScrollBarX && nMouseX < this->nScrollBarX + 0x10 && nMouseY > this->nScrollBarY - 0xc && nMouseY < this->nScrollBarY) {
+    if (nMouseX > this->tScrollBar.nX && nMouseX < this->tScrollBar.nX + 0x10 && nMouseY > this->tScrollBar.nY - 0xc && nMouseY < this->tScrollBar.nY) {
       this->bScrollUpPressed = 1;
       this->nScrollRepeatCount = 0;
       return 1;
@@ -759,13 +751,13 @@ ListBoxImplementation::ListBoxImplementation(int nPosX, int nPosY, int nWidth, i
 
     this->pfnOnItemActivated = pfnOnItemActivated;
     this->nItemSpacing = nItemSpacing;
-    nScrollBarX = this->nPosX - 0x12 + this->nWidth;
-    nScrollBarY = this->nPosY + 0x10;
+    tScrollBar.nX = this->nPosX - 0x12 + this->nWidth;
+    tScrollBar.nY = this->nPosY + 0x10;
     nLineHeight = 0xe;
     if (this->nHeight < 0x20) {
-      nScrollBarTileCount = 1;
+      tScrollBar.nTileCount = 1;
     } else {
-      nScrollBarTileCount = (this->nHeight - 0x10) / 0xc - 1;
+      tScrollBar.nTileCount = (this->nHeight - 0x10) / 0xc - 1;
     }
 
     nVisibleRows = 1;
