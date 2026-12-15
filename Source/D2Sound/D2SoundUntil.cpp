@@ -39,8 +39,7 @@ float __stdcall LogVolumeToLinear(float fVolume) {
 }
 
 float __stdcall LinearToLogVolume(float fLinearValue, float fScale) {
-    long double dResult = pow((double)fLinearValue, (double)fScale);
-    return (float)dResult;
+    return (float)pow((double)fLinearValue, (double)fScale);
 }
 
 float LogToLinearNoParam(float fValue) {
