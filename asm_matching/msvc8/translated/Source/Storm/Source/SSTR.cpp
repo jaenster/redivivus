@@ -1171,10 +1171,12 @@ int32_t __stdcall SStrCmpI(char * str_1, char * str_2, uint32_t nMaxCount) {
 // Control flow as in the 1997 Storm source (SOURCE/SSTR.CPP:254 SStrCopy, built from the
 // COPYLEADINGBYTES/COPYALIGNEDDWORDS/COPYTRAILINGBYTES macros at :164-226): the gotos are the original's.
 uint32_t __stdcall SStrCopy(char * szBufferOutput, char * szBufferInput, int32_t nBufferOutputLength) {
-    D2_CHECKS_BEGIN;
-    D2_CHECK(szBufferOutput);
-    D2_CHECK(szBufferInput);
-    D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
+    int nArgsValid = -1;
+    STORM_CHECK(nArgsValid, szBufferOutput);
+    STORM_CHECK(nArgsValid, szBufferInput);
+    if (!SErr::CheckParameters(nArgsValid)) {
+      return 0;
+    }
     if (!nBufferOutputLength) {
       return 0;
     }
