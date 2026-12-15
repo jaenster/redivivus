@@ -821,7 +821,7 @@ template<> void TSHashTable<StringEntryNode, HASHKEY_STRI>::Destroy();
 template<> void TSHashTable<StringEntryNode, HASHKEY_STRI>::GrowListArray();
 template<> TSHashTable<StringEntryNode, HASHKEY_STRI>::TSHashTable();
 // Check load factor and rehash the string entry hash table if chain length exceeds threshold
-template<> __declspec(noinline) inline int32_t TSHashTable<StringEntryNode, HASHKEY_STRI>::MonitorFullness(uint32_t nSlot);
+template<> int32_t TSHashTable<StringEntryNode, HASHKEY_STRI>::MonitorFullness(uint32_t nSlot);
 template<> ::StringEntryNode * TSHashTable<StringEntryNode, HASHKEY_STRI>::New(uint32_t dwHashVal, ::HASHKEY_STRI * pKey, uint32_t nExtraBytes, uint32_t dwFlags);
 template<> ::StringEntryNode * TSHashTable<StringEntryNode, HASHKEY_STRI>::New2(char * szKey, uint32_t nExtraBytes, uint32_t dwFlags);
 

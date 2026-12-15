@@ -1147,7 +1147,7 @@ template<class T> static inline intptr_t IGNORELIST_FirstEntry(TSLink<T>* pLink)
 }
 
 // Check load factor and rehash the string entry hash table if chain length exceeds threshold
-template<> __declspec(noinline) inline int32_t TSHashTable<StringEntryNode, HASHKEY_STRI>::MonitorFullness(uint32_t nSlot) {
+template<> int32_t TSHashTable<StringEntryNode, HASHKEY_STRI>::MonitorFullness(uint32_t nSlot) {
     if (this->nSlotMask >= 0x3ff) {
       return 0;
     }
