@@ -3061,40 +3061,6 @@
       "dh": "e5618773"
     },
     {
-      "name": "sReadLineFromShortArray",
-      "address": "0049d310",
-      "lines": [
-        {
-          "line": 1,
-          "address": "0049d310"
-        }
-      ],
-      "namespace": "D2Client::UI::ui",
-      "calledFunctions": [
-        "sReadLineFromShortArray",
-        "memset"
-      ],
-      "usedTypes": [
-        "int32_t",
-        "short *"
-      ],
-      "dh": "b459e996",
-      "paramStorage": [
-        [
-          "pnDest",
-          "Stack[0x4]:4"
-        ],
-        [
-          "nMaxChars",
-          "EBX:4"
-        ],
-        [
-          "ppnShort",
-          "EDI:4"
-        ]
-      ]
-    },
-    {
       "name": "CharFreePanelAssets2",
       "address": "004b3330",
       "lines": [

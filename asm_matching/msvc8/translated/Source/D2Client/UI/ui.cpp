@@ -6276,20 +6276,6 @@ void __fastcall Unknown4(int32_t nArg1, int32_t nArg2) {
 
 }
 
-static void __stdcall sReadLineFromShortArray(short * pnDest, int32_t nMaxChars, short * * ppnShort) {
-    int i = 0;
-    memset(pnDest, 0, nMaxChars * sizeof(*pnDest));
-    while (i < nMaxChars && **ppnShort != 10) {
-      pnDest[i] = **ppnShort;
-      (*ppnShort)++;
-      i++;
-    }
-
-    if (i < nMaxChars && **ppnShort == 10) {
-      (*ppnShort)++;
-    }
-}
-
 void __stdcall CharFreePanelAssets2() {
 
 }
@@ -6335,7 +6321,5 @@ void StaticInitWindowSizeX() {
 void StaticInitWindowSizeY() {
     WindowSizeY = Inv::ScreenSizeY - 0x28;
 }
-
-static void * keep_0049d310 = (0 ? (sReadLineFromShortArray(*(short * *)0, *(int32_t *)0, *(short * * *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Client::UI::ui

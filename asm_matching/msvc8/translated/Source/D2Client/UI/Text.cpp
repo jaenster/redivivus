@@ -2317,6 +2317,28 @@ D2_INLINE D2HoverTextStrc * __fastcall GetHoverTextOfUnit(D2UnitStrc * pUnit) {
     return pUnit->pHoverText;
 }
 
+}}} // namespace D2Client::UI::Text
+
+namespace D2Client { namespace UI { namespace ui {
+
+static inline void __stdcall sReadLineFromShortArray(uint16_t* pLine, int nMaxChars, const uint16_t** ppText) {
+    int i = 0;
+    memset(pLine, 0, nMaxChars * sizeof(*pLine));
+    while (i < nMaxChars && **ppText != L'\n') {
+      memcpy(&pLine[i], *ppText, sizeof(*pLine));
+      (*ppText)++;
+      ++i;
+    }
+
+    if (i < nMaxChars && **ppText == L'\n') {
+      ++*ppText;
+    }
+}
+
+}}} // namespace D2Client::UI::ui
+
+namespace D2Client { namespace UI { namespace Text {
+
 static void sFreeTextLineList(D2TextLineStrc * pLine) {
     while (pLine) {
       D2TextLineStrc* pNextLine;
@@ -6211,19 +6233,6 @@ void __stdcall CloseMessageUI() {
     ui::SetUIFlag(UI_MSGLOG, UI_SET, 0);
 }
 
-// codegen-chosen: the line reader is a forced-inline helper the original expands at both call sites
-static D2_FORCEINLINE const uint16_t * TEXT_ReadTextLine(UnicodeChar * pLine, const uint16_t * pwszInput) {
-    int iLineLen = 0;
-    memset(pLine, 0, 100 * sizeof(UnicodeChar));
-    for (; iLineLen < 100 && *pwszInput != L'\n'; iLineLen++) {
-      pLine[iLineLen] = *pwszInput++;
-    }
-    if (iLineLen < 100 && *pwszInput == L'\n') {
-      pwszInput++;
-    }
-    return pwszInput;
-}
-
 // 1.14d mac: 000f3a86
 D2TextLineStrc * __stdcall ParseMultilineString(uint16_t * wszText, int * pnLineCount, uint16_t * pnScrollRate) {
     uint16_t wszLineBuf[100];
@@ -6234,7 +6243,7 @@ D2TextLineStrc * __stdcall ParseMultilineString(uint16_t * wszText, int * pnLine
     D2TextLineStrc* pHead = 0;
     BOOL bIsFirstLine = TRUE;
     while (*pwszInput) {
-      pwszInput = TEXT_ReadTextLine((UnicodeChar*)wszLineBuf, pwszInput);
+      ui::sReadLineFromShortArray(wszLineBuf, _countof(wszLineBuf), &pwszInput);
       D2TextLineStrc* pNewNode = D2_NEW_AT(D2TextLineStrc, ".\\UI\\text.cpp", 0x5b8);
       if (bIsFirstLine == TRUE) {
         const int32_t nLineWStrLen = D2Lang::Unicode::UNISYS::strlen(wszLineBuf);
@@ -6256,7 +6265,7 @@ D2TextLineStrc * __stdcall ParseMultilineString(uint16_t * wszText, int * pnLine
         }
 
         bIsFirstLine = FALSE;
-        pwszInput = TEXT_ReadTextLine((UnicodeChar*)wszLineBuf, pwszInput);
+        ui::sReadLineFromShortArray(wszLineBuf, _countof(wszLineBuf), &pwszInput);
       }
 
       const int32_t nLineWStrLen = D2Lang::Unicode::UNISYS::strlen(wszLineBuf);
