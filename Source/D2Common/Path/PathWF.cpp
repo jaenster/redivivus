@@ -192,11 +192,12 @@ static BOOL sTryStepWithFallbackDirections(D2PathTypeArg * pPathTypeArg, D2DrlgP
     return !Collision::CheckCollisionBlockPlayerType(pRoom, pScannerState->sCurPos.nX, pScannerState->sCurPos.nY, nCollisionPattern, nCollisionMask);
 }
 
-// Exchanges two path points. No callers.
-static void SwapPoints(D2PathPointStrc * pPointA, D2PathPointStrc * pPointB) {
-    D2PathPointStrc tPoint = *pPointA;
-    *pPointA = *pPointB;
-    *pPointB = tPoint;
+// Inferred from the exchange of the two active scanner pointers in FindPathDualScan.
+// The standalone copy at 0067bd70 swaps one 32-bit word per argument.
+static inline void SwapScanners(D2DrlgPathScannerStrc*& pFirst, D2DrlgPathScannerStrc*& pSecond) {
+    D2DrlgPathScannerStrc* pSwap = pFirst;
+    pFirst = pSecond;
+    pSecond = pSwap;
 }
 
 // Inserts a set of waypoints from a path node into the main waypoint buffer at a given index. Uses memmove to shift existing data and memcpy to copy the new points. Updates the insertion index and total count.
@@ -386,10 +387,8 @@ int32_t __fastcall FindPathDualScan(D2PathTypeArg * pPathTypeArg, D2PathPointStr
         }
       }
 
-      D2DrlgPathScannerStrc* pSwap = pOtherScanner;
       if (!pScanner->nFlags) {
-        pOtherScanner = pScanner;
-        pScanner = pSwap;
+        SwapScanners(pOtherScanner, pScanner);
       }
     } while (!(tScannerA.nDone || tScannerB.nDone));
 
@@ -520,7 +519,5 @@ int32_t __fastcall FindPathTowardFallback(D2PathTypeArg * pPathTypeArg) {
 
     return SimplifyCollinearWaypoints(tStart, pDynamicPath->PathPoints, aPathPoints, nPoints);
 }
-
-static void * keep_0067bd70 = (0 ? (SwapPoints(*(D2PathPointStrc * *)0, *(D2PathPointStrc * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Common::Drlg::Path
