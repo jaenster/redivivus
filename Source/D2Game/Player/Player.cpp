@@ -223,24 +223,18 @@ static uint32_t __stdcall sPlaceItemInInventory(::SGAMEDATA * pGame, int32_t nPa
 }
 
 static BOOL __stdcall sEquipItemToBodyLoc(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
-    BOOL bEquipResult;
-    uint32_t dwEquipResultOut;
-    uint32_t* pResultOut;
     if (!pUnit2) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xc6);
       exit(-1);
-    } else {
-      DWORD nItemGUID_00;
-      if (!pUnit) {
-        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 199);
-        exit(-1);
-      }
-
-      nItemGUID_00 = UnitGetId(pUnit2);
-      pResultOut = &dwEquipResultOut;
-      bEquipResult = ITEMS::ItemMode::EquipItemToBodyLoc(pGame, pUnit, nItemGUID_00, D2Common::ITEMS::Items::GetBodyLocation(pUnit2), 1, (BOOL*)pResultOut);
-      return (uint32_t)(bEquipResult != 0);
     }
+    if (!pUnit) {
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 199);
+      exit(-1);
+    }
+
+    BOOL bBadParams;
+    return ITEMS::ItemMode::EquipItemToBodyLoc(pGame, pUnit, D2Common::Units::GetGUIDInline(pUnit2),
+        D2Common::ITEMS::Items::GetBodyLocation(pUnit2), 1, &bBadParams) != 0;
 }
 
 static inline uint32_t __stdcall sPlaceItemInBelt(::SGAMEDATA * pGame, int32_t bAutoPlace, D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
