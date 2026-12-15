@@ -735,7 +735,7 @@ template<> void TSHashObject<StringEntryNode, HASHKEY_STRI>::Destructor();
 
 // TSHashTable<CELLIST, HASHKEY_NONE>
 template<> uint32_t TSHashTable<CELLIST, HASHKEY_NONE>::CalcSlot(uint32_t dwHashVal);
-template<> __attribute__((noinline)) inline void TSHashTable<CELLIST, HASHKEY_NONE>::Unlink(::CELLIST * pNode);
+template<> void TSHashTable<CELLIST, HASHKEY_NONE>::Unlink(::CELLIST * pNode);
 template<> void TSHashTable<CELLIST, HASHKEY_NONE>::Delete(::CELLIST * pNode);
 template<> void TSHashTable<CELLIST, HASHKEY_NONE>::InternalClear(int32_t bUnlinkOnly);
 template<> __attribute__((noinline)) inline ::CELLIST * TSHashTable<CELLIST, HASHKEY_NONE>::Ptr(uint32_t dwHashVal, HASHKEY_NONE * pKey);

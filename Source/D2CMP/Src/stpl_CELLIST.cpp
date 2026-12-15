@@ -204,7 +204,7 @@ uint32_t * __fastcall InitLink2(uint32_t * pData) {
     return pData;
 }
 
-template<> __attribute__((noinline)) inline void TSHashTable<CELLIST, HASHKEY_NONE>::Unlink(::CELLIST * pNode) {
+template<> void TSHashTable<CELLIST, HASHKEY_NONE>::Unlink(::CELLIST * pNode) {
     if (pNode->m_linktoslot.m_next) {
       TSLink<::CELLIST>* pLink = &pNode->m_linktoslot;
       TSLink<::CELLIST>* pPrevLink = pLink->m_prevlink;
