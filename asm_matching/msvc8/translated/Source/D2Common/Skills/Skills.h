@@ -1287,7 +1287,7 @@ namespace D2Common { namespace Skills {
 
 // Function declarations
 __declspec(noinline) inline struct D2SkillsTxt * __fastcall GetLine(eD2Skills eSkill);
-__declspec(noinline) inline void __fastcall StoreLastSkillHit(eSkillEType pSkill, struct D2UnitStrc * pUnit, eD2UnitType nUnitType, uint32_t nUid);
+void __fastcall StoreLastSkillHit(eSkillEType pSkill, struct D2UnitStrc * pUnit, eD2UnitType nUnitType, uint32_t nUid);
 inline struct D2SkillDescTxt * __fastcall GetSkillDescription(eD2Skills eSkillId);
 __declspec(noinline) inline int32_t __fastcall GetMaxLevelForSkill(int32_t skillId);
 inline int32_t __fastcall GetManaCostMultiplier(int32_t nSkillId);

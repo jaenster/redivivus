@@ -39,17 +39,6 @@ static inline D2SkillsTxt * TXT_Skills_GetLineInline(eD2Skills eSkill) {
     return nullptr;
 }
 
-__declspec(noinline) inline void __fastcall StoreLastSkillHit(eSkillEType pSkill, D2UnitStrc * pUnit, eD2UnitType nUnitType, uint32_t nUid) {
-    if (!(pUnit && pUnit->eUnitType == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer)) {
-      return;
-    }
-
-    pUnit->pUnitData.pUnitDataPlayer->bHasPendingInteract = 1;
-    pUnit->pUnitData.pUnitDataPlayer->eQueuedSkillId = pSkill;
-    pUnit->pUnitData.pUnitDataPlayer->eTargetUnitType = nUnitType;
-    pUnit->pUnitData.pUnitDataPlayer->nTargetUnitGUID = nUid;
-}
-
 #ifndef D2_DEFINED_INLINE_004a89d0
 #define D2_DEFINED_INLINE_004a89d0
 inline D2SkillDescTxt * __fastcall GetSkillDescription(eD2Skills eSkillId) {

@@ -144,6 +144,17 @@ static int32_t gnSkillCalcMethodCount = 0x7; D2_STATIC_GUARD(gnSkillCalcMethodCo
 
 namespace D2Common { namespace Skills {
 
+void __fastcall StoreLastSkillHit(eSkillEType pSkill, D2UnitStrc * pUnit, eD2UnitType nUnitType, uint32_t nUid) {
+    if (!(pUnit && pUnit->eUnitType == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer)) {
+      return;
+    }
+
+    pUnit->pUnitData.pUnitDataPlayer->bHasPendingInteract = 1;
+    pUnit->pUnitData.pUnitDataPlayer->eQueuedSkillId = pSkill;
+    pUnit->pUnitData.pUnitDataPlayer->eTargetUnitType = nUnitType;
+    pUnit->pUnitData.pUnitDataPlayer->nTargetUnitGUID = nUid;
+}
+
 static D2_FORCEINLINE int32_t __stdcall D2GetSkillCalcInline(D2UnitStrc * pUnit, int32_t calc, eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillCalcContextStrc sCalcCtx;
     if (!ITEMS::Items::sgptDataTable->pSkillsCode) {
