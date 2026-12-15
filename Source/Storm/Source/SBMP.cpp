@@ -5,6 +5,7 @@
 #include "Source/Storm/Source/SMem.h"
 #include "Source/Storm/Source/SSTR.h"
 #include "Source/D2Headers/d2_platform.h"
+#include "Source/Storm/ParameterChecks.h"
 static_assert(sizeof(void*) != 4 || sizeof(D2GifLzwEncoderStrc) == 0x134, "SMemZero(sizeof(D2GifLzwEncoderStrc)): the 32-bit layout must be the 0x134 bytes 1.14d clears");
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
@@ -411,20 +412,17 @@ static int __stdcall WriteTGA(HANDLE hFile, uint8_t * pPixels, PALETTEENTRY * pP
 
 // @blizzard FlipImage (SBMP.CPP)
 static void __stdcall FlipImage(void * dst, uint8_t * src, int dstSize, int rowWidth, int srcStride, int numRows) {
-    D2_CHECKS_BEGIN;
-    D2_CHECK(dst);
-    D2_CHECKS_ASSUME_(dst);
-    D2_CHECK(src);
-    D2_CHECKS_ASSUME_(src);
-    D2_CHECK(dstSize);
-    D2_CHECKS_ASSUME_(dstSize);
-    D2_CHECK(rowWidth);
-    D2_CHECKS_ASSUME_(rowWidth);
-    D2_CHECK(srcStride);
+    int nArgsValid = -1;
+    STORM_CHECK(nArgsValid, dst);
+    STORM_CHECK(nArgsValid, src);
+    STORM_CHECK(nArgsValid, dstSize);
+    STORM_CHECK(nArgsValid, rowWidth);
+    STORM_CHECK(nArgsValid, srcStride);
     D2_CHECKS_ASSUME_(srcStride);
-    D2_CHECK(numRows);
-    D2_CHECKS_ASSUME_(numRows);
-    D2_CHECKS_END_VOID(SErr::SErrSetLastError(0x57));
+    STORM_CHECK(nArgsValid, numRows);
+    if (!SErr::CheckParameters(nArgsValid)) {
+      return;
+    }
     src += (numRows - 1) * srcStride;
     uint8_t* pDstEnd = (uint8_t*)dst + dstSize;
     do {
