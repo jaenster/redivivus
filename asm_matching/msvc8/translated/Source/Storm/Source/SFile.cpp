@@ -2920,31 +2920,6 @@ void __fastcall CloseAllOpenFiles1I(D2ArchiveStrc * pArchive) {
 
 }}} // namespace Storm::Source::SFile
 
-struct REQUEST;
-
-// TSList<REQUEST>::UnlinkAll on the async request queue. T from the 1997 SFILE.CPP list
-// LIST(REQUEST) s_cdreqlist and the 1.14d delete tag .?AUREQUEST@@.
-template<> __declspec(noinline) inline void TSList<REQUEST, TSGetLink<REQUEST>>::UnlinkAll() {
-    TSLink<::REQUEST>** ppPrevSlot;
-    TSLink<::REQUEST>* pNode;
-    while (true) {
-      TSLink<::REQUEST>* pNextNode;
-      pNode = (intptr_t)(TSLink<::REQUEST>*)this->m_terminator.m_next > 0 ? (TSLink<::REQUEST>*)this->m_terminator.m_next : 0;
-      if (!pNode) {
-        break;
-      }
-
-      pNextNode = pNode->m_prevlink;
-      if (pNextNode) {
-        ppPrevSlot = (TSLink<::REQUEST>**)D2_StormNextLink(pNode, -1);
-        *ppPrevSlot = pNextNode;
-        pNode->m_prevlink->m_next = pNode->m_next;
-        pNode->m_prevlink = 0;
-        pNode->m_next = 0;
-      }
-    }
-}
-
 struct AUDIOSTREAM;
 
 // TSList<AUDIOSTREAM>::UnlinkAll on the audio stream list. T from the 1997 SFILE.CPP list
@@ -3116,6 +3091,8 @@ struct AUDIOSTREAM : TSLinkedNode<AUDIOSTREAM> {
 };
 static_assert(sizeof(void*) != 4 || sizeof(AUDIOSTREAM) == sizeof(D2StormAudioStreamRec), "AUDIOSTREAM is D2StormAudioStreamRec");
 
+// The 1997 SFILE.CPP list LIST(REQUEST) s_cdreqlist and the 1.14d delete tag
+// .?AUREQUEST@@ identify the async request queue's element.
 // REQUEST: same layout as D2StormAsyncOpStrc.
 #if !defined(_WIN32) || defined(_WIN64)
 // The request is the queue's D2StormAsyncOpStrc seen as itself, and that record is packed
