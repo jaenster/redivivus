@@ -215,7 +215,7 @@ def place_head(link):
     raise ValueError("Storm alignment anchor missing")
 
 
-def fold_equal(link, *, final=False):
+def fold_equal(link):
     """Fold verified COMDAT pairs without a global /OPT:ICF pass.
 
     Each pair is in one object and has byte-identical code and COFF
@@ -226,10 +226,6 @@ def fold_equal(link, *, final=False):
         "Source/Storm/Source/SSTR": ("?pow@@YANNH@Z", "?PowDoubleInt@SSTR@"),
         "Source/D2Client/UI/SkillDesc": ("?SKILLDESC_AddWeaponDamageRatio@", "_r4e9660"),
     }
-    if final:
-        cases = {
-            "Source/Storm/Source/SBig": ("?CalcChunkSize@SBigLenBytes", "?TSGrowableArrayUcCalcChunkSize@")
-        }
     for i, path, tu in link.units:
         if tu not in cases:
             continue
@@ -410,7 +406,6 @@ def finish(root=OUTPUT):
     import_order.place(final, original, probe)
     final.order.extend(metadata.type_order(original, probe, final.map))
     planned = zerofill.place(final)
-    fold_equal(final, final=True)
     exception_order.game(final)
     supplement.runtime(final)
     unwind.share(final)
